@@ -920,6 +920,22 @@ body.tstop canvas{filter:grayscale(.7) contrast(1.2)}
 #sabar{z-index:58!important;bottom:calc(118px + env(safe-area-inset-bottom))!important}
 @media (max-height:500px){#sabar{bottom:calc(100px + env(safe-area-inset-bottom))!important}}
 html.apk,html.apk body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+/* ================= TELEFON DÜZENİ ================= */
+body.mob #bCodex{left:calc(158px + env(safe-area-inset-left))!important;top:12px!important;width:32px!important;height:32px!important}
+body.mob #xact{left:calc(8px + env(safe-area-inset-left))!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;height:auto!important;display:flex!important;flex-direction:row!important;gap:6px!important}
+body.mob #xact>*{position:relative!important;left:auto!important;top:auto!important;width:42px!important;height:42px!important;margin:0!important}
+body.mob #xact>* small,body.mob #xact>* b{font-size:9px!important}
+body.mob #pka{left:calc(8px + env(safe-area-inset-left))!important;top:auto!important;bottom:calc(58px + env(safe-area-inset-bottom))!important;width:38px!important;height:38px!important}
+body.mob #sabar{left:calc(8px + env(safe-area-inset-left))!important;top:66px!important;bottom:auto!important;transform:none!important;flex-direction:column!important;gap:6px!important}
+body.mob #sabar button{width:38px!important;height:38px!important;font-size:16px!important}
+body.mob #sabar button b{font-size:9px!important;right:-5px!important}
+body.mobs #sabar{top:58px!important;gap:4px!important}body.mobs #sabar button{width:34px!important;height:34px!important}
+body.mob #labels>*{transform-origin:50% 100%;font-size:11px!important}
+body.mob #msgs{top:auto!important;bottom:calc(128px + env(safe-area-inset-bottom))!important}
+body.mob #padhint{bottom:auto;top:calc(62px + env(safe-area-inset-top))}
+body.mob #cmdO .cg{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+body.mob #sarad{transform:scale(.85)}
+body.mobs #sabar{top:74px!important}body.mob:not(.mobs) #sabar{top:78px!important}
 
 </style>
 </head>
@@ -10746,10 +10762,10 @@ function saCast(i){if(!P||P.dead||!Z||Z.kind==='town'){if(Z&&Z.kind==='town')msg
  /* yön: en yakın düşmana dön */let b=null,bd=10;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
  try{SA_ARCH[m.arch](m);}catch(e){console.warn(e);}bigMsg(m.n,'#'+m.c.toString(16).padStart(6,'0'));try{stat('super');}catch(x){}rumble&&rumble(.6,.5,160);saUI();}
 function saUI(){if(!SAEL){SAEL=document.createElement('div');SAEL.id='sabar';document.body.appendChild(SAEL);SAEL.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sa]');if(b){e.preventDefault();e.stopPropagation();saCast(+b.dataset.sa);}});}
- const L=saList(),show=P&&Z&&Z.kind!=='town'&&MODE==='play';SAEL.style.display=show?'flex':'none';if(!show)return;const sig=P.cls+L.map((m,i)=>Math.ceil(SACD[i]||0)).join(',');if(SAEL.dataset.s===sig)return;SAEL.dataset.s=sig;
+ const L=saList(),show=P&&Z&&Z.kind!=='town'&&MODE==='play'&&!PANEL&&!BOON_OPEN&&!(P.dead)&&!(typeof padOverlay==='function'&&padOverlay());SAEL.style.display=show?'flex':'none';if(!show)return;const sig=P.cls+L.map((m,i)=>Math.ceil(SACD[i]||0)).join(',');if(SAEL.dataset.s===sig)return;SAEL.dataset.s=sig;
  SAEL.innerHTML=L.map((m,i)=>{const cd=SACD[i]||0;const col='#'+m.c.toString(16).padStart(6,'0');return`<button data-sa="${i}" class="${cd>0?'cd':''}" style="--c:${col}" title="${m.n}"><i>${m.ic}</i><b>${cd>0?Math.ceil(cd):['5','6','7','8','9'][i]}</b></button>`;}).join('');}
 XTICK.push(dt=>{let ch=false;for(const k in SACD)if(SACD[k]>0){SACD[k]-=dt;ch=true;}saUI();});
-setInterval(()=>{if(!Z||Z.kind==='town'||MODE!=='play')saUI();},700);
+setInterval(()=>saUI(),400);
 addEventListener('keydown',e=>{if(e.repeat||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;const i={Digit5:0,Digit6:1,Digit7:2,Digit8:3,Digit9:4}[e.code];if(i!=null&&MODE==='play'&&!PANEL)saCast(i);});
 /* kol: D-pad SOL (kısa bas-bırak) → süper halka. Halka açıkken ✕/○/□/△/R1 hareket seçer.
    seçimde kullanılan tuş BIRAKILANA kadar oyundan gizlenir → saldırı/takla/iksir asla aynı anda tetiklenmez */
@@ -10978,6 +10994,9 @@ window.KMResume=function(){try{if(AU&&AU.ctx&&AU.ctx.state!=='running')AU.ctx.re
 if(IS_APK){document.documentElement.classList.add('apk');
  /* dokunmatik titreşim: kol yoksa telefonun motoru */const _rb=rumble;rumble=function(s,w,ms){_rb(s,w,ms);if(!padGet()&&window.KMAndroid&&SET.rumble!==false&&Math.max(s||0,w||0)>.35)try{KMAndroid.vibrate(Math.round(ms||60));}catch(e){}};
  /* metin seçimi / uzun basma menüsü kapalı */document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('selectstart',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault();});}
+/* ---------- telefon düzeni: sol kenar joystick'e boş, düğmeler kenarlara toplanır ---------- */
+function mobLayout(){const ph=(MOBILE||IS_APK)&&Math.min(innerWidth,innerHeight)<=560;document.body.classList.toggle('mob',ph);document.body.classList.toggle('mobs',ph&&innerHeight<=400);}
+addEventListener('resize',()=>setTimeout(mobLayout,60));addEventListener('orientationchange',()=>setTimeout(mobLayout,300));setTimeout(mobLayout,100);setInterval(mobLayout,3000);
 
 })();
 </script>
