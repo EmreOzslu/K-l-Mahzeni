@@ -10266,9 +10266,9 @@ const PBRT={};
 function pbr(name,kind){const k=name+'_'+kind;if(PBRT[k])return PBRT[k];const t=new THREE.TextureLoader().load(ASSET_BASE+'tex/'+name+'_'+kind+'.webp');t.wrapS=t.wrapT=THREE.RepeatWrapping;if(kind==='diff')t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return PBRT[k]=t;}
 /* ---------- ortam: zemin + duvar PBR ---------- */
 const ENVPBR={0:['monastery_stone_floor','cobblestone_floor_04','medieval_blocks_05'],1:['mossy_cobblestone','old_stone_wall','castle_wall_varriation'],3:['dark_rock','cobblestone_floor_04','old_stone_wall'],4:['monastery_stone_floor','medieval_blocks_05','medieval_wall_02'],5:['cobblestone_floor_04','mossy_cobblestone','castle_wall_varriation']};
-{const _am=actMats;actMats=function(a){const fresh=!ACTMAT[a];const M=_am(a);if(fresh&&!LOW&&ENVPBR[a]&&SET.q!=='low'){try{const A=ACTS[a],L=ENVPBR[a];const tint=(c,f)=>{const v=c.b;const mx=Math.max(v[0],v[1],v[2],1);return new THREE.Color(v[0]/mx*.55+.45,v[1]/mx*.55+.45,v[2]/mx*.55+.45).multiplyScalar(f);};
+{const _am=actMats;actMats=function(a){const fresh=!ACTMAT[a];const M=_am(a);if(fresh&&!LOW&&ENVPBR[a]&&SET.q!=='low'&&(a==='town'||!ACTS[a].outdoor||ENVPBR[a].out)){try{const A=a==='town'?TOWNPAL:ACTS[a],L=ENVPBR[a];const tint=(c,f)=>{const v=c.b;const mx=Math.max(v[0],v[1],v[2],1);return new THREE.Color(v[0]/mx*.55+.45,v[1]/mx*.55+.45,v[2]/mx*.55+.45).multiplyScalar(f);};
   const ap=(m,n,c,f,rep)=>{m.map=pbr(n,'diff');m.normalMap=pbr(n,'nor');m.normalScale=new THREE.Vector2(1.1,1.1);if(m.isMeshStandardMaterial){m.roughnessMap=pbr(n,'rough');m.roughness=1;}m.bumpMap=null;m.color=tint(c,f);m.needsUpdate=true;};
-  ap(M.floor[0],L[0],A.floor,.62);ap(M.floor[1],L[0],A.floor2||A.floor,.5);ap(M.wall,L[2],A.wall,.5);M.cap.color=tint(A.wall,.42);M.cap.map=pbr(L[2],'diff');M.cap.normalMap=pbr(L[2],'nor');M.cap.needsUpdate=true;}catch(e){console.warn(e);}}return M;};}
+  ap(M.floor[0],L[0],A.floor,.62);ap(M.floor[1],L[0],A.floor,.56);ap(M.wall,L[2],A.wall,.5);M.cap.color=tint(A.wall,.42);M.cap.map=pbr(L[2],'diff');M.cap.normalMap=pbr(L[2],'nor');M.cap.needsUpdate=true;}catch(e){console.warn(e);}}return M;};}
 /* ---------- prosedürel eşya malzemelerini de gerçek dokuyla güçlendir ---------- */
 {const _pm=propMats;let up=false;propMats=function(){const M=_pm();if(!up&&!LOW){up=true;try{const ap=(m,n,c)=>{if(!m)return;m.map=pbr(n,'diff');m.normalMap=pbr(n,'nor');if(c!=null)m.color.setHex(c);m.bumpMap=null;m.needsUpdate=true;};
   ap(M.wood,'medieval_wood',0xb09070);ap(M.woodD,'old_planks_02',0x6a5040);ap(M.stone,'medieval_blocks_05',0xb0a898);ap(M.stoneD,'old_stone_wall',0x7a7068);ap(M.metal,'metal_plate',0x9a9aa4);}catch(e){}}return M;};}
@@ -10614,9 +10614,9 @@ function decorateWorld(z){const W=z.W,M=propMats();
  /* yol şeridi (tek mesh) */
  {const pos=[],uv=[];for(let y=0;y<W;y++)for(let x=0;x<W;x++){if(!z.road[y*W+x]||z.grid[y*W+x]!==0)continue;pos.push(x,0,y,x+1,0,y+1,x+1,0,y,x,0,y,x,0,y+1,x+1,0,y+1);const u=(x%4)/4,v=(y%4)/4,d=.25;uv.push(u,v,u+d,v+d,u+d,v,u,v,u,v+d,u+d,v+d);}
   const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.computeVertexNormals();
-  const mt=new (HIGH?THREE.MeshStandardMaterial:THREE.MeshLambertMaterial)({map:LOW?null:pbr('cobblestone_floor_04','diff'),color:0x8a7258,polygonOffset:true,polygonOffsetFactor:-2});const m=new THREE.Mesh(G,mt);m.position.y=.012;z.group.add(m);}
+  const mt=new (HIGH?THREE.MeshStandardMaterial:THREE.MeshLambertMaterial)({map:LOW?null:pbr('dirt_floor','diff'),normalMap:LOW||!HIGH?null:pbr('dirt_floor','nor'),color:0xa08a6a,polygonOffset:true,polygonOffsetFactor:-2});const m=new THREE.Mesh(G,mt);m.position.y=.012;z.group.add(m);}
  /* orman zemini */
- {const pos=[];for(let y=0;y<W;y++)for(let x=0;x<W;x++){if(z.grid[y*W+x]!==1)continue;pos.push(x,0,y,x+1,0,y+1,x+1,0,y,x,0,y,x,0,y+1,x+1,0,y+1);}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.computeVertexNormals();z.group.add(new THREE.Mesh(G,new THREE.MeshLambertMaterial({color:0x1c2414})));}
+ {const pos=[],uv=[];for(let y=0;y<W;y++)for(let x=0;x<W;x++){if(z.grid[y*W+x]!==1)continue;pos.push(x,0,y,x+1,0,y+1,x+1,0,y,x,0,y,x,0,y+1,x+1,0,y+1);const u=(x%3)/3,v=(y%3)/3,d=1/3;uv.push(u,v,u+d,v+d,u+d,v,u,v,u,v+d,u+d,v+d);}const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.computeVertexNormals();z.group.add(new THREE.Mesh(G,new THREE.MeshLambertMaterial({color:0x4a5038,map:LOW?null:pbr('brown_mud_leaves_01','diff')})));}
  /* su */
  {const mat=new THREE.MeshStandardMaterial({map:TEX.water.clone(),color:0x2a6a6e,transparent:true,opacity:.9,roughness:.15,metalness:.35,emissive:0x041616});mat.map.needsUpdate=true;mat.map.wrapS=mat.map.wrapT=THREE.RepeatWrapping;mat.map.repeat.set(W/4,W/4);
   const pl=new THREE.Mesh(FXG.plane,mat);pl.rotation.x=-Math.PI/2;pl.position.set(W/2,-.18,W/2);pl.scale.set(W,W,1);z.group.add(pl);z.anim.push({t:'liquid',o:mat.map,s:.03});
@@ -10812,6 +10812,30 @@ XTICK.push(dt=>{if(!P||!P.rig)return;const m=gCount(5),d=gCount(6);const sig=m+'
 {const _ehp=enemyHitPlayer;enemyHitPlayer=function(e,dmg,a,b,c){if(GOD.dv>=2&&P.hp-dmg<=ST.maxHp*.15&&!(GOD.imm>0)){GOD.imm=25;P.ifr=Math.max(P.ifr||0,2.2);P.hp=Math.max(P.hp,ST.maxHp*.6);bigMsg('TANRILAR ÖLMEZ','#fff4d0');ringFx(P.x,P.z,0xffffff,.3,7,.6);sfx('myth');const s=uS();if(s)hitArea(P.x,P.z,6,s,6,{kb:10});return 0;}if(P.ifr>0&&GOD.imm>22)return 0;return _ehp(e,dmg,a,b,c);};}
 SYSL.push(['✦','Tanrısallık','Mitik parçalar yarı tanrılaştırır: güç ve saldıran ruh küreleri. İlahi: hale, 2 parçada alev kanatları ve ölümsüzlük anı, 3 parçada yükselme ve Tanrı Gazabı.',null]);
 window.__god=GOD;
+
+/* ================= DOKU DETAY PAKETİ =================
+   1K PBR zemin/duvar · orman, kasaba ve dökümhane zemini · ağaç kabuğu · düşmanlarda gerçek kumaş/deri/metal · moloz ve döküntü */
+ENVPBR[2]=Object.assign(['forest_ground_04','leafy_grass','old_stone_wall','leafy_grass'],{out:1});
+ENVPBR[3]=['burned_ground_01','dark_rock','old_stone_wall','burned_ground_01'];
+ENVPBR[1]=['mossy_cobblestone','old_stone_wall','castle_wall_varriation','dirt_floor'];
+ENVPBR.town=['cobblestone_floor_04','grass_path_3','medieval_wall_02','mossy_cobblestone'];
+/* zemin/duvar: daha keskin filtre */
+{const _am3=actMats;actMats=function(a){const M=_am3(a);if(HIGH&&!M._an){M._an=1;[M.floor[0],M.floor[1],M.wall].forEach(m=>{if(m&&m.map)m.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());});}return M;};}
+/* ağaç gövdesi kabuğu + kaya dokusu */
+{const _bt3=buildTiles;buildTiles=function(z){_bt3(z);if(LOW)return;z.group.traverse(o=>{if(!o.isInstancedMesh||!o.geometry)return;const g=o.geometry;
+ if(g.type==='CylinderGeometry'&&g.parameters&&Math.abs(g.parameters.radiusTop-.12)<.001){o.material=o.material.clone();o.material.map=pbr('bark_brown_02','diff');o.material.normalMap=HIGH||o.material.isMeshPhongMaterial?pbr('bark_brown_02','nor'):null;o.material.color.setHex(0x9a8a7a);o.material.needsUpdate=true;}});
+ if(z.kind==='dungeon'&&!z.world)rubble(z);};}
+/* moloz, taş kırıntısı, kemik parçası: duvar diplerine */
+function rubble(z){const W=z.W,H=z.H,spots=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){if(z.grid[y*W+x]!==0)continue;let w=0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(z.grid[(y+b)*W+x+a]===1)w++;if(w&&hash2(x,y,z.id+5)<.32)spots.push([x,y,w]);}
+ if(!spots.length)return;const M=propMats();const n=Math.min(900,spots.length*3);const st=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),M.stone,n);const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color(),e=new THREE.Euler();let k=0;
+ for(const[x,y]of spots){for(let i=0;i<3&&k<n;i++){let ox=R(.1,.9),oy=R(.1,.9);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(z.grid[(y+b)*W+x+a]===1){if(a)ox=a>0?R(.7,.95):R(.05,.3);if(b)oy=b>0?R(.7,.95):R(.05,.3);}
+  const sc=R(.04,.14);e.set(R(0,3),R(0,3),R(0,3));q.setFromEuler(e);p.set(x+ox,sc*.5,y+oy);s.set(sc,sc*R(.5,.9),sc);m.compose(p,q,s);st.setMatrixAt(k,m);const v=R(.55,.95);c.setRGB(v,v*.96,v*.9);st.setColorAt(k,c);k++;}}
+ st.count=k;st.instanceColor.needsUpdate=true;z.group.add(st);
+ /* kemik kırıntısı */const bn=Math.min(160,Math.floor(spots.length*.4));if(bn){const bi=new THREE.InstancedMesh(new THREE.CylinderGeometry(.018,.022,1,5),M.bone||mkMat(0xd8ccb0),bn);for(let i=0;i<bn;i++){const[x,y]=pick(spots);e.set(Math.PI/2,R(0,6),0);q.setFromEuler(e);p.set(x+R(.15,.85),.02,y+R(.15,.85));s.set(1,R(.12,.3),1);m.compose(p,q,s);bi.setMatrixAt(i,m);c.setRGB(1,1,1);bi.setColorAt(i,c);}z.group.add(bi);}}
+/* düşmanlar ve NPC'ler: prosedürel kumaş/deri/metal → gerçek PBR */
+const ENTEX={cloth:'rough_linen',leather:'brown_leather',metal:'metal_plate',chain:null,fur:null};
+{const _br5=buildRig;buildRig=function(o){const r=_br5(o);if(LOW||(o&&o.hero))return r;try{const done=new Set();r.root.traverse(m=>{const mt=m.material;if(!mt||done.has(mt)||!mt.map)return;done.add(mt);
+  for(const k in ENTEX){if(!ENTEX[k]||mt.map!==CHTEX[k])continue;mt.map=pbr(ENTEX[k],'diff');if(mt.isMeshStandardMaterial||mt.isMeshPhongMaterial){mt.normalMap=pbr(ENTEX[k],'nor');mt.bumpMap=null;}mt.needsUpdate=true;break;}});}catch(e){}return r;};}
 
 })();
 </script>
