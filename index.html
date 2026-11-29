@@ -10220,7 +10220,7 @@ window.__f2={kill:e=>killEnemy(e),descend:()=>descend(),Z:()=>Z,BUFF,FEV,fev:k=>
 
 /* ================= GERÇEK 3D VARLIKLAR (Poly Haven · CC0) =================
    silahlar, eşyalar, dekor, kalıntılar + PBR zemin/duvar/karakter dokuları. yüklenemezse prosedürel hali kalır. */
-const ASSET_BASE='assets/';
+const ASSET_BASE=/github\.io|localhost|127\.0/.test(location.hostname)?'assets/':'https://emreozslu.github.io/K-l-Mahzeni/assets/';
 const GLBC={},GLBW={};let GLTFL=null;
 function glbLoader(){if(GLTFL||!THREE.GLTFLoader)return GLTFL;GLTFL=new THREE.GLTFLoader();if(window.MeshoptDecoder)GLTFL.setMeshoptDecoder(MeshoptDecoder);return GLTFL;}
 const PHMAT=new Map();
