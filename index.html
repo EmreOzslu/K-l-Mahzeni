@@ -712,6 +712,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nroom small{font:800 11px Cinzel,serif;letter-spacing:.4em;color:#c8a878}
 .nroom b{font:900 clamp(40px,7vw,64px)/1 Cinzel,serif;letter-spacing:.3em;color:#ffe0a8;text-shadow:0 0 18px #ff8a3a88;user-select:all;-webkit-user-select:all}
 .nroom span{color:#bfe8ff;font-weight:700;text-align:center}
+/* ---- skill slot görünürlüğü v2 ---- */
+.hs .ic{background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--ec) 55%,#1a0e06) 0%,color-mix(in srgb,var(--ec) 22%,#0a0604) 55%,#050302 100%)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ec) 55%,transparent),inset 0 0 16px rgba(0,0,0,.85)!important}
+.hs .ic svg{width:70%!important;height:70%!important;color:#fff6e0;filter:drop-shadow(0 0 6px var(--ec)) drop-shadow(0 0 2px var(--ec)) drop-shadow(0 1px 1px #000)!important;opacity:1!important}
+.hs.no .ic{filter:none!important}.hs.no .ic svg{opacity:.75!important}
+.hs.no::after{content:'';position:absolute;left:12%;right:12%;bottom:10%;height:3px;border-radius:2px;background:#ff4a3a;box-shadow:0 0 6px #ff4a3a;pointer-events:none}
+.hs.empty .ic{background:radial-gradient(circle,#140c07,#050302)!important;box-shadow:inset 0 0 0 1px #3a2a1a!important}
+.hs.empty .ic.lk svg{opacity:.32!important;filter:grayscale(1) drop-shadow(0 1px 1px #000)!important;color:#c8b090}
+.hs .lkv{font-size:12px;color:#ffd890;background:rgba(0,0,0,.55);border-radius:4px;left:14%;right:14%;padding:1px 0}
+@supports not (color:color-mix(in srgb,red 50%,blue)){.hs .ic{background:radial-gradient(circle at 50% 38%,#4a2e16,#140c06 60%,#050302)!important}}
 
 </style>
 </head>
