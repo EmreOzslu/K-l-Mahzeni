@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Kül Mahzeni v1.03</title>
+<title>Kül Mahzeni v1.04</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:ital,wght@0,400;0,700;0,800;1,700&display=swap" rel="stylesheet">
 <style>
@@ -897,6 +897,17 @@ body.tstop canvas{filter:grayscale(.7) contrast(1.2)}
 @keyframes kmIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
 .godflash{position:fixed;inset:0;z-index:998;pointer-events:none;background:radial-gradient(circle,rgba(255,250,230,.95),rgba(255,120,40,.55) 45%,rgba(120,0,0,0) 80%);animation:godF 1.6s ease-out forwards}
 @keyframes godF{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
+#cmdO{position:fixed;inset:0;z-index:90;background:rgba(6,3,2,.78);display:flex;align-items:center;justify-content:center;animation:sarIn .15s ease-out}
+#cmdO .cw{width:min(760px,94vw);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#1c120b,#0d0805);border:1px solid #8a5a2a;border-radius:14px;padding:14px}
+#cmdO .ch{font:700 16px/1 serif;letter-spacing:3px;color:#f0b060;margin-bottom:10px}#cmdO .ch small{float:right;font:600 11px sans-serif;letter-spacing:0;color:#b09070}
+#cmdO .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+#cmdO button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;background:#24170e;border:1px solid #5a3a1e;border-radius:10px;color:#e8d8c0;min-height:70px}
+#cmdO button i{font-style:normal;font-size:22px}#cmdO button b{font:600 12px/1.2 sans-serif}#cmdO button small{font:600 9px sans-serif;color:#c8a060;background:#120a06;border-radius:6px;padding:1px 5px}
+#padhint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(6px + env(safe-area-inset-bottom));z-index:95;display:none;gap:12px;background:rgba(10,6,4,.82);border:1px solid #5a3a1e;border-radius:12px;padding:5px 12px;pointer-events:none}
+#padhint span{font:600 11px sans-serif;color:#e8d8c0;white-space:nowrap}#padhint b{display:inline-block;min-width:16px;text-align:center;background:#e8c890;color:#120a06;border-radius:7px;padding:1px 5px;margin-right:4px;font-size:10px}
+.pfoc{outline:3px solid #ffd070!important;outline-offset:2px;box-shadow:0 0 16px rgba(255,200,90,.8)!important;position:relative;z-index:2}
+.xbk textarea{width:100%;box-sizing:border-box;background:#0a0604;color:#c8b090;border:1px solid #5a3a1e;border-radius:8px;font:11px monospace;margin:8px 0;word-break:break-all}
+.xbkb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.xbk em,.xst h4,.xst p{display:block;font:12px sans-serif;color:#b09070;margin:6px 0}
 
 </style>
 </head>
@@ -8782,7 +8793,7 @@ function updatePad(dt){const g=padGet();if(!g){if(PAD.active){PAD.active=false;I
  const dz=v=>Math.abs(v)<.16?0:v;const lx=dz(g.axes[0]||0),ly=dz(g.axes[1]||0),rx=dz(g.axes[2]||0),ry=dz(g.axes[3]||0);
  if(!PAD.active&&(lx||ly||g.buttons.some(b=>b&&b.pressed))){PAD.active=true;if(!PAD.glyph)setPadGlyphs(true);}
  if(vcurStep(g,B,dt,lx,ly,rx,ry)){PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
- const menu=MODE!=='play'||PANEL||P.dead||BOON_OPEN;
+ const menu=MODE!=='play'||PANEL||P.dead||BOON_OPEN||!!padOverlay();
  if(menu){INP.pad=null;for(let i=0;i<5;i++)INP.hold[i]=false;
   if(!PFE||!document.body.contains(PFE)){const L=focusables();if(L.length)padMark(L[0]);}
   if(down(12))padDir(0,-1);if(down(13))padDir(0,1);if(down(14))padDir(-1,0);if(down(15))padDir(1,0);PAD.nav=(PAD.nav||0)-dt;
@@ -8791,18 +8802,19 @@ function updatePad(dt){const g=padGet();if(!g){if(PAD.active){PAD.active=false;I
   if(PANEL){const fi=PFE&&PFE.dataset&&PFE.dataset.i!=null?P.inv[+PFE.dataset.i]:null;if(down(2)&&PANEL==='inv'){if(fi)quickAct(fi);else smartEquip();}if(down(3)&&PANEL==='inv'){if(fi&&!fi.lock){P.gold+=itemValue(fi);P.inv.splice(P.inv.indexOf(fi),1);SEL=null;sfx('gold');renderPanel();}else sellJunk();}
    if(down(4)||down(5)){const d=down(5)?1:-1;if(PANEL==='inv'){const ks=ITABS.map(x=>x[0]);ITAB=ks[(ks.indexOf(ITAB)+d+ks.length)%ks.length];}else{const tb=$$('#pTabs [data-tab]');if(tb.length){const i=tb.findIndex(b=>b.classList.contains('on'));PTAB=tb[(i+d+tb.length)%tb.length].dataset.tab;}}SEL=null;sfx('ui_tab');renderPanel();PAD.focus=-1;}
    if((down(6)||down(7))&&PANEL!=='npc'){const L=['inv','skills','pas'];const i=L.indexOf(PANEL);const n=L[(i+(down(7)?1:-1)+L.length)%L.length];SEL=null;PTAB=null;openPanel(n);PAD.focus=-1;}}
-  if(down(0))padClick();if(down(1)&&PANEL)closePanel();if(down(9))PANEL==='inv'?closePanel():(PANEL?closePanel():togglePanel('inv'));
+  if(down(0))padClick();if(down(1)){if(padOverlay())padBack();else if(PANEL)closePanel();}if(down(9))PANEL==='inv'?closePanel():(PANEL?closePanel():togglePanel('inv'));
   PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
  PAD.focus=-1;if(PFE){PFE.classList.remove('pfoc');PFE=null;}padBar(null);
  if(down(2)&&$('#upq').classList.contains('on')&&!INP.hold[1]){}
  INP.pad=(lx||ly)?{x:lx,y:ly}:null;
  if(rx||ry){INP.mouse=true;INP.mAim=true;INP.padAim=true;INP.mw.x=P.x+rx*6;INP.mw.z=P.z+ry*6;P.face=Math.atan2(rx,ry);}else if(INP.padAim){INP.padAim=false;INP.mAim=false;}
+ if(typeof DLG!=='undefined'&&DLG.on&&down(0)){dlgNext();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
  const near=nearestInter();
  if(down(0)&&near){near.act();PAD.cross=false;}else if(down(0))PAD.cross=true;if(!B(0))PAD.cross=false;
  INP.hold[0]=PAD.cross;INP.hold[1]=B(2);INP.hold[2]=B(3);INP.hold[3]=B(5);INP.hold[4]=B(7);
  if(down(1)){if(P.riding)dismount();else doRoll();}if(down(4))flask(0);if(down(6))flask(1);
- if(down(12)&&near)near.act();if(down(13))townPortal();if(down(15))toggleMount();if(PAD.rel14)togglePanel('skills');
- if(down(9))togglePanel('inv');if(down(8))togglePanel('pas');if(down(17))togglePanel('skills');if(PAD.rel10){SET.filt=SET.filt?0:2;msg(SET.filt?'Etiketler: Nadir+':'Etiketler: hepsi');}if(down(11)&&typeof castSpear==='function')castSpear();
+ if(down(12)&&near)near.act();if(down(13))townPortal();if(down(15))toggleMount();if(PAD.rel14&&typeof saRing==='function')saRing();
+ padStart(B(9));if(down(8))togglePanel('pas');if(down(17))togglePanel('skills');if(PAD.rel10){SET.filt=SET.filt?0:2;msg(SET.filt?'Etiketler: Nadir+':'Etiketler: hepsi');}if(down(11)&&typeof castSpear==='function')castSpear();
  PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));}
 
 // ---- sanal imleç: L3 ya da d-pad sol 3 sn basılı tut → aç/kapa ----
@@ -10727,28 +10739,37 @@ function saUI(){if(!SAEL){SAEL=document.createElement('div');SAEL.id='sabar';doc
 XTICK.push(dt=>{let ch=false;for(const k in SACD)if(SACD[k]>0){SACD[k]-=dt;ch=true;}saUI();});
 setInterval(()=>{if(!Z||Z.kind==='town'||MODE!=='play')saUI();},700);
 addEventListener('keydown',e=>{if(e.repeat||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;const i={Digit5:0,Digit6:1,Digit7:2,Digit8:3,Digit9:4}[e.code];if(i!=null&&MODE==='play'&&!PANEL)saCast(i);});
-/* kol: D-pad SOL → süper halka; açıkken A/B/X/Y/R1 hareketi seçer, oyun bu tuşları görmez */
-let SAR=null;const _gp=navigator.getGamepads?navigator.getGamepads.bind(navigator):null;
-if(_gp){navigator.getGamepads=function(){const L=_gp();if(!SAR)return L;return Array.from(L).map(g=>{if(!g)return g;return new Proxy(g,{get(t,k){if(k==='buttons')return t.buttons.map((b,i)=>[0,1,2,3,5,14].includes(i)?{pressed:false,value:0,touched:false}:b);const v=t[k];return typeof v==='function'?v.bind(t):v;}});});};
- let prev=[];setInterval(()=>{const g=Array.from(_gp()).find(x=>x);if(!g)return;const pr=i=>g.buttons[i]&&g.buttons[i].pressed;const dn=i=>pr(i)&&!prev[i];
-  if(MODE==='play'&&!PANEL&&Z&&Z.kind!=='town'){if(dn(14)){SAR=SAR?null:performance.now();radial();}else if(SAR){const map={0:0,1:1,2:2,3:3,5:4};for(const b in map)if(dn(+b)){const i=map[b];SAR=null;radial();saCast(i);break;}if(SAR&&performance.now()-SAR>4000){SAR=null;radial();}}}
-  prev=g.buttons.map(b=>b.pressed);},33);}
-function radial(){let el=document.getElementById('sarad');if(!SAR){if(el)el.remove();return;}if(!el){el=document.createElement('div');el.id='sarad';document.body.appendChild(el);}const L=saList(),keys=['A','B','X','Y','R1'];
+/* kol: D-pad SOL (kısa bas-bırak) → süper halka. Halka açıkken ✕/○/□/△/R1 hareket seçer.
+   seçimde kullanılan tuş BIRAKILANA kadar oyundan gizlenir → saldırı/takla/iksir asla aynı anda tetiklenmez */
+let SAR=null;const SWAL=new Set();const SAMAP={0:0,1:1,2:2,3:3,5:4};const SAMASK=[0,1,2,3,5,12,13,14,15];
+const _gp=navigator.getGamepads?navigator.getGamepads.bind(navigator):null;
+function gpRaw(){return _gp?Array.from(_gp()).find(x=>x&&x.connected!==false):null;}
+if(_gp){const OFF={pressed:false,value:0,touched:false};navigator.getGamepads=function(){const L=_gp();if(!SAR&&!SWAL.size)return L;return Array.from(L).map(g=>{if(!g)return g;
+  return new Proxy(g,{get(t,k){if(k==='buttons')return t.buttons.map((b,i)=>(SAR&&SAMASK.includes(i))||SWAL.has(i)?OFF:b);const v=t[k];return typeof v==='function'?v.bind(t):v;}});});};
+ let prev=[];const poll=()=>{const g=gpRaw();if(g){const pr=i=>!!(g.buttons[i]&&g.buttons[i].pressed);const dn=i=>pr(i)&&!prev[i];
+   for(const b of [...SWAL])if(!pr(b))SWAL.delete(b);
+   if(SAR){if(MODE!=='play'||PANEL||P.dead){SAR=null;radial();}else{for(const b in SAMAP)if(dn(+b)){SWAL.add(+b);const i=SAMAP[b];SAR=null;radial();saCast(i);break;}
+     if(SAR&&dn(14)){SWAL.add(14);SAR=null;radial();}if(SAR&&performance.now()-SAR>5000){SAR=null;radial();}}}
+   prev=g.buttons.map(b=>b&&b.pressed);}requestAnimationFrame(poll);};requestAnimationFrame(poll);}
+function saRing(){if(MODE!=='play'||PANEL||!Z||Z.kind==='town'){if(Z&&Z.kind==='town')msg('Süper hareketler kasabada kapalı');return;}SAR=SAR?null:performance.now();if(SAR){const g=gpRaw();if(g)SAMASK.forEach(i=>{if(g.buttons[i]&&g.buttons[i].pressed)SWAL.add(i);});sfx('ui_open');}radial();}
+function radial(){let el=document.getElementById('sarad');if(!SAR){if(el)el.remove();return;}if(!el){el=document.createElement('div');el.id='sarad';document.body.appendChild(el);}const L=saList(),keys=['✕','○','□','△','R1'];
  el.innerHTML='<div class="t">SÜPER HAREKET</div>'+L.map((m,i)=>`<div class="o ${SACD[i]>0?'cd':''}" style="--c:#${m.c.toString(16).padStart(6,'0')};--a:${i/5*360-90}deg"><b>${keys[i]}</b><i>${m.ic}</i><span>${m.n}${SACD[i]>0?' · '+Math.ceil(SACD[i]):''}</span></div>`).join('');}
 SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-9, ekranın solundaki yuvarlak tuşlar, kolda D-pad SOL ile halka.',null]);
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='1.03';
+const KMVER='1.04';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
  setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Bu gece eklenenler</div>
- <ul><li><b>🐎 Kül Bozkırı</b> · kasabanın güneyindeki Bozkır Kapısı'ndan açık dünyaya çık: 10 önemli yer, nehir, göl, yollar, gece-gündüz, seviyene göre canavarlar, tiran patron.</li>
- <li><b>✺ Süper Hareketler</b> · her sınıfa 5 aksiyon hareketi. Klavyede 5-9, ekranın solunda yuvarlak tuşlar, kolda D-pad SOL ile halka.</li>
- <li><b>🗺 9 zindan tipi</b> · mağara, göbek salonu, yılan geçit, sütunlu manastır, halka kuyu, uçurum adaları, kemik labirenti, mezar galerisi. Her kata ayrı hava.</li>
- <li><b>⚔ Gerçek 3D silah ve eşyalar</b> · Poly Haven modelleri, PBR taş ve zırh dokuları, yeni katmanlı kahraman gövdesi, dalgalanan pelerin.</li>
- <li><b>🎲 30 kat mekaniği</b> · kader zarı, ayna yansıman, koşan sandık, kızıl ay, ejderha geçişi ve daha fazlası.</li>
- <li><b>🛠 Düzeltmeler</b> · 25. kat muhafızı inişi, iPad'deki "t.elements" hatası, orman bölgesindeki çizim çökmesi.</li></ul>
+ <ul><li><b>🎮 Kolla her şey</b> · Bütün pencere, panel ve seçim ekranları D-pad/analogla gezilir, ✕ seç, ○ geri. START basılı tut: Komuta Menüsü, oyunun bütün işlevleri tek yerde. Ekranın altında o an hangi tuşun ne yaptığı yazar.</li>
+ <li><b>✺ Süper halka düzeltildi</b> · D-pad ◀ kısa bas: halka açılır, ✕ ○ □ △ R1 ile seç. Seçim tuşu artık saldırı, takla ya da iksirle çakışmaz. ◀ tekrar: kapat.</li>
+ <li><b>✦ Tanrısallık</b> · Mitik parçalar yarı tanrı yapar, ilahi parçalar tanrı: hale, alev kanatları, yükselme, Tanrı Gazabı.</li>
+ <li><b>👑 Patron huyları</b> · Kalkanlı, bölünen, ışınlanan, daralan arena, öfkeli, gölge ikiz.</li>
+ <li><b>📜 Bozkır görevleri</b> · Kapıdaki Gözcü Ayla'dan 5 görevlik zincir, sonunda Bozkır Hükümdarı unvanı.</li>
+ <li><b>💾 Yedekle / Aktar</b> · Komuta Menüsü'nden kayıt kodu al ya da dosya indir. 5 dakikada bir otomatik yedek.</li>
+ <li><b>🖼 Doku paketi</b> · 1K taş zeminler, orman ve dökümhane toprağı, ağaç kabuğu, düşmanlarda gerçek kumaş ve deri, moloz.</li>
+ <li><b>⚖ Denge</b> · %30 daha zor, kademe yükseldikçe ganimet katlanarak artar. Çanta dolarken gereksizler otomatik altına çevrilir.</li></ul>
  <button id="kmnewok">Mahzene in</button></div>`;document.body.appendChild(d);const ok=()=>{d.remove();try{localStorage.setItem('km_ver_seen',KMVER);}catch(e){}};d.querySelector('#kmnewok').onclick=ok;d.addEventListener('click',e=>{if(e.target===d)ok();});
   const iv=setInterval(()=>{if(!document.body.contains(d)){clearInterval(iv);return;}const g=navigator.getGamepads&&Array.from(navigator.getGamepads()).find(x=>x);if(g&&g.buttons[0]&&g.buttons[0].pressed){ok();clearInterval(iv);}},100);},1200);})();
 
@@ -10836,6 +10857,105 @@ function rubble(z){const W=z.W,H=z.H,spots=[];for(let y=1;y<H-1;y++)for(let x=1;
 const ENTEX={cloth:'rough_linen',leather:'brown_leather',metal:'metal_plate',chain:null,fur:null};
 {const _br5=buildRig;buildRig=function(o){const r=_br5(o);if(LOW||(o&&o.hero))return r;try{const done=new Set();r.root.traverse(m=>{const mt=m.material;if(!mt||done.has(mt)||!mt.map)return;done.add(mt);
   for(const k in ENTEX){if(!ENTEX[k]||mt.map!==CHTEX[k])continue;mt.map=pbr(ENTEX[k],'diff');if(mt.isMeshStandardMaterial||mt.isMeshPhongMaterial){mt.normalMap=pbr(ENTEX[k],'nor');mt.bumpMap=null;}mt.needsUpdate=true;break;}});}catch(e){}return r;};}
+
+/* ================= KOLLA HER ŞEY =================
+   her pencere/panel/seçim ekranı D-pad + analogla gezilir · ✕ seç · ○ geri/kapat · START basılı tut: Komuta Menüsü (bütün işlevler) */
+const OV_IDS=['#cmdO','#kmnew','#rcO','#slotO','#boonO','#deadO','#createO','#startO'];
+const OV_SKIP=new Set(['panel','hud','sabar','padbar','padhint','vcur','tip','xhud','grain','dlg','kmver','sarad','minimap','mm']);
+function ovVisible(el){if(!el||el.classList.contains('hide'))return false;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return false;const r=el.getBoundingClientRect();return r.width>40&&r.height>40;}
+let OVC={t:0,el:null};
+function padOverlay(){const now=performance.now();if(now-OVC.t<120)return OVC.el&&document.body.contains(OVC.el)?OVC.el:null;OVC.t=now;let found=null;
+ for(const id of OV_IDS){const e=$(id);if(e&&ovVisible(e)&&e.querySelector('button,[data-door],[data-sl],[data-bc]')){found=e;break;}}
+ if(!found){const vw=innerWidth*innerHeight;for(const e of document.body.children){if(OV_SKIP.has(e.id)||e.tagName==='CANVAS'||e.tagName==='SCRIPT')continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='absolute')continue;if(!ovVisible(e))continue;const r=e.getBoundingClientRect();if(r.width*r.height<vw*.12)continue;if(!e.querySelector('button,[data-door],input,select'))continue;if((+cs.zIndex||0)<15)continue;found=e;}}
+ OVC.el=found;return found;}
+function navCands(root){const sel='button,a[href],input,select,textarea,[data-node],.ic5[data-i],.ic5[data-eq],[role=button],[tabindex]:not([tabindex="-1"]),[data-door],[data-sl],[data-bc]';const L=[...root.querySelectorAll(sel)];
+ /* tıklanabilir div'ler: data-* + el imleci */for(const e of root.querySelectorAll('[class] [data-k],[data-act],[data-x],[data-id],[data-t],[data-tab],[data-upk],[data-n],[data-c],[data-v]')){if(L.includes(e))continue;const cs=getComputedStyle(e);if(cs.cursor==='pointer')L.push(e);}
+ return [...new Set(L)].filter(b=>{if(b.disabled||b.classList.contains('hide'))return false;const r=b.getBoundingClientRect();if(r.width<3||r.height<3)return false;const cs=getComputedStyle(b);return cs.visibility!=='hidden'&&cs.display!=='none'&&cs.pointerEvents!=='none';});}
+{const _fo=focusables;focusables=function(){const ov=padOverlay();if(ov)return navCands(ov);if(BOON_OPEN&&$('#boonO')&&!$('#boonO').classList.contains('hide'))return navCands($('#boonO'));if(PANEL){const p=$('#panel');return p?navCands(p):_fo();}return _fo();};}
+/* seç: select döner, range artar, checkbox değişir, metin klavye açar, div'lere işaretçi olayı */
+{const _pc=padClick;padClick=function(){const b=PFE&&document.body.contains(PFE)?PFE:focusables()[0];if(!b)return;
+ if(b.tagName==='SELECT'){b.selectedIndex=(b.selectedIndex+1)%b.options.length;b.dispatchEvent(new Event('change',{bubbles:true}));b.dispatchEvent(new Event('input',{bubbles:true}));sfx('ui_tab');return;}
+ if(b.tagName==='INPUT'&&b.type==='range'){const mn=+b.min||0,mx=+b.max||100,st=+b.step||((mx-mn)/10);let v=+b.value+st;if(v>mx+1e-9)v=mn;b.value=v;b.dispatchEvent(new Event('input',{bubbles:true}));b.dispatchEvent(new Event('change',{bubbles:true}));sfx('ui_tab');return;}
+ if(b.tagName==='INPUT'&&(b.type==='text'||b.type==='search'||b.type==='number'||!b.type)||b.tagName==='TEXTAREA'){b.focus();return;}
+ if(b.tagName!=='BUTTON'&&b.tagName!=='A'&&b.tagName!=='INPUT'&&b.dataset.node==null){const r=b.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,pointerType:'mouse',pointerId:1,isPrimary:true,button:0,buttons:1};b.dispatchEvent(new PointerEvent('pointerdown',o));b.dispatchEvent(new PointerEvent('pointerup',Object.assign({},o,{buttons:0})));}
+ _pc();OVC.t=0;};}
+/* geri: kapat düğmesi → yoksa bilinen kapatma */
+function padBack(){const ov=padOverlay();if(!ov)return;sfx('ui_close');
+ const btns=[...ov.querySelectorAll('button,[data-sl="x"]')];const cl=btns.find(b=>/^(✕|×|x|kapat|geri|iptal|vazgeç|tamam|mahzene in|devam)$/i.test((b.textContent||'').trim())||b.matches('.x,.close,.cls,[data-close],[data-sl="x"],#kmnewok,[aria-label="Kapat"]'));
+ if(ov.id==='rcO'){if(ov.querySelector('[data-door]')){msg('Bir kapı seç (✕)');return;}modalClose();BOON_OPEN=false;}
+ else if(ov.id==='boonO'||ov.id==='deadO'||ov.id==='createO'||ov.id==='startO'){if(ov.id==='createO'&&typeof backToTitle==='function')backToTitle();return;}
+ else if(cl)cl.click();else{ov.classList.add('hide');if(ov.id==='cmdO')ov.remove();}
+ OVC.t=0;if(PFE){PFE.classList.remove('pfoc');PFE=null;}}
+/* START: kısa bas = envanter, basılı tut = Komuta Menüsü */
+const PST={h:0,done:0};
+function padStart(held){const now=performance.now();if(held){if(!PST.h)PST.h=now;if(!PST.done&&now-PST.h>450){PST.done=1;cmdMenu();rumble(.4,.3,80);}}else if(PST.h){if(!PST.done)togglePanel('inv');PST.h=0;PST.done=0;}}
+const CMDS=[['🎒','Envanter','START kısa',()=>togglePanel('inv')],['✦','Beceriler','',()=>togglePanel('skills')],['⌘','Pasif Ağaç','SELECT',()=>togglePanel('pas')],['✺','Süper Halka','D-pad ◀',()=>saRing()],
+ ['🏰','Kasabaya Dön','D-pad ▼',()=>townPortal()],['🐎','Binek','D-pad ▶',()=>{if(P.mount)toggleMount();else msg('Önce ahırdan binek al');}],['⚗','İksir 1','L1',()=>flask(0)],['⚗','İksir 2','L2',()=>flask(1)],
+ ['⇪','Akıllı Kuşan','',()=>smartEquip()],['💰','Gereksizi Sat','',()=>sellJunk()],['🧲','Hepsini Topla','',()=>pickAll()],['🏷','Ganimet Etiketi','L3',()=>{SET.filt=SET.filt?0:2;msg(SET.filt?'Etiketler: Nadir+':'Etiketler: hepsi');}],
+ ['🖱','Sanal İmleç','L3 3sn',()=>vcToggle()],['💾','Kaydet','',()=>{save();msg('Kaydedildi');}],['📦','Yedekle / Aktar','',()=>openBackup()],['📊','İstatistik','',()=>openStats()]];
+function cmdMenu(){if(MODE!=='play'){return;}let o=$('#cmdO');if(o){o.remove();return;}o=document.createElement('div');o.id='cmdO';
+ /* HUD'daki bütün düğmeleri de topla */const extra=[];const seen=new Set(CMDS.map(c=>c[1]));for(const b of $$('#hud button,body > button,.dia,#side button')){const r=b.getBoundingClientRect();if(r.width<4)continue;const lab=(b.getAttribute('aria-label')||b.title||b.textContent||'').trim().slice(0,22);if(!lab||seen.has(lab))continue;seen.add(lab);extra.push(['•',lab,'',()=>b.click()]);}
+ const all=CMDS.concat(extra);o.innerHTML=`<div class="cw"><div class="ch">KOMUTA MENÜSÜ <small>✕ seç · ○ kapat</small></div><div class="cg">${all.map((c,i)=>`<button data-cmd="${i}"><i>${c[0]}</i><b>${esc(c[1])}</b>${c[2]?`<small>${c[2]}</small>`:''}</button>`).join('')}</div></div>`;
+ document.body.appendChild(o);o.addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(b){o.remove();OVC.t=0;try{all[+b.dataset.cmd][3]();}catch(x){console.warn(x);}}else if(e.target===o){o.remove();}});OVC.t=0;}
+/* ekran altı ipucu çubuğu: o an hangi tuş ne yapar */
+let PH=null,PHs='';setInterval(()=>{if(!PAD.active){if(PH)PH.style.display='none';return;}if(!PH){PH=document.createElement('div');PH.id='padhint';document.body.appendChild(PH);}
+ const ov=padOverlay();let t;if(ov||PANEL||BOON_OPEN||MODE!=='play'||(P&&P.dead))t=`<span><b>✛</b>Gez</span><span><b>✕</b>Seç</span><span><b>○</b>${ov||PANEL?'Geri':'—'}</span>${PANEL?'<span><b>L1 R1</b>Sekme</span><span><b>L2 R2</b>Panel</span>':''}${PANEL==='inv'?'<span><b>□</b>Kuşan</span><span><b>△</b>Sat</span>':''}`;
+ else if(typeof SAR!=='undefined'&&SAR)t='<span><b>✕ ○ □ △ R1</b>Hareket seç</span><span><b>◀</b>Kapat</span>';else if(typeof DLG!=='undefined'&&DLG.on)t='<span><b>✕</b>Konuşmayı geç</span>';else t='<span><b>◀</b>Süper halka</span><span><b>START</b>basılı: Komuta</span>';if(t!==PHs){PHs=t;PH.innerHTML=t;}PH.style.display=t?'flex':'none';},150);
+/* yedekleme ve istatistik pencereleri (kolla da kullanılır) */
+function openBackup(){let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(slotDump()))));}catch(e){code='';}
+ modal(`<div class="rcw xbk"><small>KAYIT GÜVENLİĞİ</small><h3>Yedekle / Aktar</h3><span>Kodu kopyala, notlarına yapıştır. Başka cihazda ya da tarayıcı temizlenince geri yükle.</span><textarea id="bkT" rows="5">${code}</textarea><div class="xbkb"><button class="btn" data-bk="c">Kopyala</button><button class="btn" data-bk="f">Dosya indir</button><button class="btn pri" data-bk="i">Koddan yükle</button><button class="btn" data-bk="x">Kapat</button></div><em>Otomatik yedek: ${autoBkInfo()}</em></div>`,o=>{
+  o.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bk,T=o.querySelector('#bkT');
+   if(k==='c'){T.select();try{navigator.clipboard.writeText(T.value);}catch(e){document.execCommand('copy');}msg('Kopyalandı');}
+   if(k==='f'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([T.value],{type:'text/plain'}));a.download='kul-mahzeni-yedek-'+new Date().toISOString().slice(0,10)+'.txt';a.click();}
+   if(k==='i'){try{const d=JSON.parse(decodeURIComponent(escape(atob(T.value.trim()))));if(!d||typeof d!=='object'||!d.v)throw 0;slotRestore(d);msg('Yedek yüklendi · yeniden başlatılıyor');setTimeout(()=>location.reload(),900);}catch(e){msg('Kod geçersiz');sfx('ui_err');}}
+   if(k==='x')modalClose();});});}
+function slotDump(){const o={v:1,t:Date.now(),k:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^km|kul|mahzen/i.test(k)&&!/^km_bk/.test(k))o.k[k]=localStorage.getItem(k);}return o;}
+function slotRestore(d){for(const k in d.k)try{localStorage.setItem(k,d.k[k]);}catch(e){}}
+function autoBkInfo(){try{const t=+localStorage.getItem('km_bk_t');return t?new Date(t).toLocaleString('tr-TR'):'henüz yok';}catch(e){return'—';}}
+/* her 5 dk otomatik yedek (son 3) */
+setInterval(()=>{if(MODE!=='play')return;try{const d=JSON.stringify(slotDump());const n=((+localStorage.getItem('km_bk_n')||0)+1)%3;localStorage.setItem('km_bk_'+n,d);localStorage.setItem('km_bk_n',n);localStorage.setItem('km_bk_t',Date.now());}catch(e){}},300000);
+PERSIST.push('tel');
+function openStats(){const T=P.tel||{};const rows=Object.entries(T.deaths||{}).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ modal(`<div class="rcw xst"><small>İSTATİSTİK</small><h3>${esc(P.name||'')}</h3><div class="xrg"><div><b>${fmtN(T.kills||0)}</b><small>öldürme</small></div><div><b>${T.dn||0}</b><small>ölüm</small></div><div><b>${fmtN(Math.round(T.maxHit||0))}</b><small>en büyük vuruş</small></div><div><b>${Math.round((T.play||0)/60)} dk</b><small>oyun süresi</small></div></div>
+ <h4>En çok öldüğün yerler</h4>${rows.length?rows.map(([k,v])=>`<p>${esc(k)} · <b>${v}</b></p>`).join(''):'<p>Henüz ölüm yok</p>'}<button class="btn" onclick="modalClose()">Kapat</button></div>`);}
+XTICK.push(dt=>{P.tel=P.tel||{};P.tel.play=(P.tel.play||0)+dt;});
+{const _kt9=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kt9(e,s,i);if(e&&!w){P.tel=P.tel||{};P.tel.kills=(P.tel.kills||0)+1;}};}
+{const _pd9=playerDie;playerDie=function(){const was=P.dead;_pd9();if(!was&&P.dead){P.tel=P.tel||{};P.tel.dn=(P.tel.dn||0)+1;const k=Z?(Z.name||Z.kind):'?';P.tel.deaths=P.tel.deaths||{};P.tel.deaths[k]=(P.tel.deaths[k]||0)+1;}};}
+{const _dh8=dealHit;dealHit=function(e,s,m,o){const h=e&&e.hp;const r=_dh8(e,s,m,o);if(e&&h!=null){const d=h-Math.max(0,e.hp);if(d>0&&d<1e12){P.tel=P.tel||{};if(d>(P.tel.maxHit||0))P.tel.maxHit=d;}}return r;};}
+window.__pn={padOverlay,focusables:()=>focusables(),cmdMenu,openBackup,openStats};
+
+/* ================= PAKET: kol odağı düzeltme · performans · patron huyları · bozkır görevleri · otomatik eritme ================= */
+/* kol: odak görünmeyen bir öğede kaldıysa ilk öğeye taşı */
+setInterval(()=>{if(!PAD.active)return;const menu=MODE!=='play'||PANEL||(P&&P.dead)||BOON_OPEN||padOverlay();if(!menu)return;const L=focusables();if(!L.length)return;if(!PFE||!L.includes(PFE))padMark(L[0]);},200);
+/* performans: uzaktaki düşmanların çizimini kapat */
+XTICK.push(()=>{if(!Z||!Z.enemies)return;const lim=Z.world?30:26;for(const e of Z.enemies){if(!e.rig||e.boss)continue;const v=Math.abs(e.x-P.x)<lim&&Math.abs(e.z-P.z)<lim*.8;if(e.rig.root.visible!==v)e.rig.root.visible=v;}});
+/* patron huyları: her patron rastgele 1 (derinde 2) huy alır */
+const BAFF={kalkan:{n:'Kalkanlı',d:'Her %25 canda 3 sn dokunulmaz kalkan, yardımcı çağırır'},bolun:{n:'Bölünen',d:'%50 canda iki kopyasını çıkarır'},isin:{n:'Işınlanan',d:'6 sn\'de bir arkana ışınlanır'},arena:{n:'Daralan Arena',d:'Ateş çemberi giderek daralır'},ofke:{n:'Öfkeli',d:'%30 canın altında çok hızlanır ve sertleşir'},ayna:{n:'Gölge İkiz',d:'Yanında hasarını paylaşan bir gölge dolaşır'}};
+{const _se9=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se9(z,t,x,y,rar,o);if(e&&o&&o.boss&&!e.mid&&!(z&&(z.train||z.pvp))){const ks=shuffle(Object.keys(BAFF));e.baff=ks.slice(0,(z.ff||0)>30||(P.tier||0)>=6?2:1);e.bsh=[.75,.5,.25];
+  after(1.2,()=>{if(!e.dead&&Z===z)msg('<b style="color:#ff7a3a">'+esc(e.name||e.d.n)+'</b> · '+e.baff.map(k=>BAFF[k].n).join(' · '));});}return e;};}
+XTICK.push(dt=>{if(!Z||!Z.enemies)return;for(const e of Z.enemies){if(!e.baff||e.dead)continue;const f=e.hp/e.max;
+ if(e.baff.includes('kalkan')){if(e.bsh.length&&f<e.bsh[0]){e.bsh.shift();e.bshT=3;e.shieldT=3;bigMsg('KALKAN','#9fd8ff');ringFx(e.x,e.z,0x9fd8ff,.5,3,.6);for(let i=0;i<3;i++){const fp=freeSpot(Z,e.x+R(-3,3),e.z+R(-3,3));const m=spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,1,{aggro:1});if(m)m.summon=1;}}}
+ if(e.baff.includes('bolun')&&!e.split&&f<.5){e.split=1;for(let i=0;i<2;i++){const fp=freeSpot(Z,e.x+R(-2,2),e.z+R(-2,2));const c=spawnEnemy(Z,e.d===BOSS[e.t]?e.t:pick(ACTS[Z.act].mobs),fp.x,fp.z,2,{hpMul:1});if(c){c.max=e.max*.2;c.hp=c.max;c.name='Yarım '+(e.name||'');c.summon=1;c.rig.root.scale.setScalar(.8);}}bigMsg('BÖLÜNDÜ','#ff9a5a');shake(.5);}
+ if(e.baff.includes('isin')){e.bt=(e.bt||6)-dt;if(e.bt<=0&&dist(e.x,e.z,P.x,P.z)<18){e.bt=6;smoke(e.x,.5,e.z,12,[.1,.08,.12],1,.7);const a=P.face+Math.PI;const fp=freeSpot(Z,P.x+Math.sin(a)*1.8,P.z+Math.cos(a)*1.8);e.x=fp.x;e.z=fp.z;if(e.rig)e.rig.root.position.set(e.x,0,e.z);smoke(e.x,.5,e.z,12,[.1,.08,.12],1,.7);sfx('tele');}}
+ if(e.baff.includes('arena')){if(!e.ar){e.ar={x:e.x,z:e.z,r:15};}e.ar.r=Math.max(6,e.ar.r-dt*.25);if(chance(dt*6))ringFx(e.ar.x,e.ar.z,0xff4a1a,e.ar.r-.2,e.ar.r,.25,.05,.6);if(dist(P.x,P.z,e.ar.x,e.ar.z)>e.ar.r&&!(P.ifr>0)){P.hp=Math.max(1,P.hp-ST.maxHp*.06*dt);if(chance(dt*8))fireBurst(P.x,.3,P.z,.4);}}
+ if(e.baff.includes('ofke')&&f<.3&&!e.enr){e.enr=1;e.spd=(e.spd||1)*1.5;e.dmg*=1.35;bigMsg('ÖFKE','#ff3a1a');if(e.rig)e.rig.root.traverse(m=>{if(m.material&&m.material.emissive&&!m.material.isMeshBasicMaterial){m.material=m.material.clone();m.material.emissive.setHex(0x601000);}});}
+ if(e.baff.includes('ayna')&&!e.twin){e.twin=1;const fp=freeSpot(Z,e.x+2,e.z);const t2=spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,2,{hpMul:3});if(t2){t2.summon=1;t2.name='Gölge İkiz';t2.twinOf=e;}}}});
+{const _dh7=dealHit;dealHit=function(e,s,m,o){if(e&&e.twinOf&&!e.twinOf.dead&&!e.dead){const r=_dh7(e,s,m,o);_dh7(e.twinOf,s,(m||1)*.5,Object.assign({},o||{},{kb:0}));return r;}return _dh7(e,s,m,o);};}
+/* Bozkır görev zinciri: kapıdaki Gözcü Ayla */
+PERSIST.push('wq');
+const WQ=[{n:'Haydut Belası',d:'Haydut Kampı\'nı temizle',k:'bandit',r:'gold'},{n:'Sessiz Dua',d:'Harabe Şapel\'i temizle',k:'chapel',r:'leg'},{n:'Ulu Kurt',d:'Kurt İni\'ni temizle',k:'wolf',r:'leg'},{n:'Ölü Köyün Laneti',d:'Terk Edilmiş Köy\'ü temizle',k:'village',r:'leg2'},{n:'Kraterin Tiranı',d:'Kül Krateri\'ni temizle',k:'crater',r:'final'}];
+function wqStep(){return P.wq||0;}
+function wqGive(r){const il=Math.max(Z.alvl,P.lvl);if(r==='gold')dropGold(Math.round(300*(1+P.lvl*.8)),P.x,P.z+1);if(r==='leg'){dropItem(makeGear(il+1,4),P.x,P.z+1);}if(r==='leg2'){for(let i=0;i<2;i++)dropItem(makeGear(il+2,4),P.x+R(-1,1),P.z+1);}
+ if(r==='final'){for(let i=0;i<3;i++)dropItem(makeGear(il+3,4),P.x+R(-1,1),P.z+1);if(chance(.25))dropItem(makeMythic(il),P.x,P.z+1.5);P.titles=P.titles||{};P.titles.bozkir=1;bigMsg('BOZKIR HÜKÜMDARI','#ffd060');}}
+{const _ew=enterWorld;enterWorld=function(){_ew();const z=Z;if(!z||!z.world)return;const g=WPOI[0];const rig=buildRig({hero:1,cls:'avci',rig:'hum',col:0x3a3424,skin:0xc89a78,eye:0x222222,hood:0x2e2a1e,cloak:0x26301e});const x=g.x+3.5,y=g.y-2.5;rig.root.position.set(x,0,y);rig.root.rotation.y=-1.2;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
+  z.inter.push({kind:'npc',x,z:y,r:2.2,label:'Gözcü Ayla',act:()=>{const s=wqStep();if(s>=WQ.length){say('Gözcü Ayla',['Bozkır artık senin, hükümdar. Yine de gözünü açık tut.'],'#9fe07a');return;}const q=WQ[s];
+   if(P.wqDone===s){P.wq=s+1;P.wqDone=null;say('Gözcü Ayla',['İşte bu! Ödülünü al.'],'#9fe07a');wqGive(q.r);sfx('vo_win');save();return;}say('Gözcü Ayla',[s===0?'Bozkır kana bulandı. Yardım edersen hem altın hem şan var.':'Bir iş daha var.','Görev: '+q.n+' · '+q.d],'#9fe07a');}});
+  z.labels.push({x,y:2.3,z:y,t:'Gözcü Ayla',sub:'Bozkır görevleri'});};}
+XTICK.push(()=>{if(!Z||!Z.world)return;const s=wqStep();if(s>=WQ.length||P.wqDone===s)return;const q=WQ[s];const p=WPOI.find(o=>o.k===q.k);if(p&&p.cleared){P.wqDone=s;bigMsg('GÖREV TAMAM · '+q.n,'#9fe07a');msg('Gözcü Ayla\'ya dön');sfx('lvl');}});
+{const _xh9=xhud;xhud=function(dt){_xh9(dt);const el=$('#xhud');if(!el)return;let s=el.querySelector('.xwq');const show=Z&&Z.world&&wqStep()<WQ.length;if(!show){if(s)s.remove();return;}const q=WQ[wqStep()];const h=`📜 ${q.n}${P.wqDone===wqStep()?' ✓ Ayla\'ya dön':' · '+q.d}`;if(!s){el.insertAdjacentHTML('beforeend','<span class="xc x2 xwq" style="color:#9fe07a"></span>');s=el.querySelector('.xwq');}if(s.textContent!==h)s.textContent=h;};}
+/* çanta dolmak üzereyken gereksizleri otomatik altına çevir */
+let AJ=0;XTICK.push(dt=>{AJ-=dt;if(AJ>0||!Z||Z.kind==='town')return;AJ=3;try{if(invCnt()>=INV_MAX-2){const g0=P.gold;sellJunk();if(P.gold>g0)msg('Çanta doluyordu · gereksizler <b>'+fmtN(P.gold-g0)+'</b> altına çevrildi');}}catch(e){}});
+SYSL.push(['🎮','Kol','Her pencere D-pad/analogla gezilir, ✕ seç, ○ geri. START basılı tut: Komuta Menüsü (her işlev). Ekranın altında o an hangi tuşun ne yaptığı yazar.',null],['👑','Patron huyları','Kalkanlı, bölünen, ışınlanan, daralan arena, öfkeli, gölge ikiz.',null],['📜','Bozkır görevleri','Bozkır Kapısı\'ndaki Gözcü Ayla: 5 görevlik zincir, sonunda Bozkır Hükümdarı unvanı.',null]);
 
 })();
 </script>
