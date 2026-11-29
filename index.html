@@ -4210,9 +4210,9 @@ function dropLoot(x,z,rar,boss){const Ti=TIERS[P.tier];const q=(1+(Z.wq||0)/100)
  if(chance(rar>=1?.6:.1))dropOrb(x+R(-.5,.5),z+R(-.5,.5),'life');
  if(chance(boss?1:rar===2?.5:.04))dropMat(boss||rar===2&&chance(.3)?'ruh':'demir',boss?RI(3,6):1,x+R(-.6,.6),z+R(-.6,.6));if(boss&&chance(.5))dropMat('kor',1,x,z+1);}
 function removeGround(i){const o=Z.ground[i];Z.group.remove(o.g);o.g.traverse(m=>{if(m.material&&m.material.dispose)m.material.dispose();if(m.userData.own)m.geometry.dispose();});if(o.el)o.el.remove();Z.ground.splice(i,1);}
-function wantAuto(it){if(it.kind!=='gear')return SET.pick>0;if(!it.unid&&isUpgrade(it)>0)return true;if(SET.pick===2)return true;if(SET.pick===1)return it.rar>=1;return false;}
+function wantAuto(it){if(it.kind==='charm')return SET.pick>0&&charmCnt()<CHARM_MAX;if(it.kind!=='gear')return SET.pick>0;if(SET.pick===3)return !it.unid?isUpgrade(it)>0:it.rar>=2;if(!it.unid&&isUpgrade(it)>0)return true;if(SET.pick===2)return true;if(SET.pick===1)return it.rar>=1;return false;}
 function pickup(o,manual){const i=Z.ground.indexOf(o);if(i<0)return;
- if(o.kind==='item'){if(P.inv.length>=INV_MAX){if(manual||!P.fullWarn){msg('Çanta dolu');P.fullWarn=3;}return;}P.inv.push(o.it);o.it.nw=1;sfx('pick');if(o.it.kind==='gear'&&!o.it.unid&&isUpgrade(o.it)>0)upToast(o.it);msg(`<span class="${rarCls(o.it)}">${esc(labelText(o.it))}</span> alındı`);}
+ if(o.kind==='item'){if(o.it.kind==='charm'?charmCnt()>=CHARM_MAX:invCnt()>=INV_MAX){if(manual||!P.fullWarn){msg('Çanta dolu');P.fullWarn=3;}return;}P.inv.push(o.it);o.it.nw=1;sfx('pick');if(o.it.kind==='gear'&&!o.it.unid&&isUpgrade(o.it)>0)upToast(o.it);msg(`<span class="${rarCls(o.it)}">${esc(labelText(o.it))}</span> alındı`);}
  else if(o.kind==='cur'){P.cur[o.ck]=(P.cur[o.ck]||0)+1;sfx('pick');if(o.ck!=='splinter')msg(`<span class="rc">${CURR[o.ck].n}</span>`);}
  else if(o.kind==='mat'){P.mats[o.mk]=(P.mats[o.mk]||0)+o.n;sfx('pick');msg(`<span style="color:${MATS[o.mk].c}">+${o.n} ${MATS[o.mk].n}</span>`);}
  else if(o.kind==='gold'){P.gold+=o.n;sfx('gold');dmgNum(o.x,o.z,'+'+o.n,'gold',false,1);}
@@ -4227,9 +4227,9 @@ function updatePickups(dt){if(!Z)return;if(P.fullWarn>0)P.fullWarn-=dt;
   if(o.g.userData.bm)o.g.userData.bm.material.opacity=(o.it.rar>=3?.6:.35)+Math.sin(o.t*3)*.12;if(o.it&&o.it.rar===5&&chance(.7))PA.emit(o.x+R(-.3,.3),R(.1,.6),o.z+R(-.3,.3),R(-.2,.2),R(1,2.6),R(-.2,.2),R(.4,.9),R(.08,.2),C_MY,-.4,1,0);
   let d=dist(o.x,o.z,P.x,P.z);if(P.dead)continue;if((o.kind==='gold'||o.kind==='orb'||o.kind==='cur'||o.kind==='mat')&&d<3.6&&o.vy==null&&o.t>.35){const sp=Math.min(d,dt*(5+(3.6-d)*4));o.x+=(P.x-o.x)/d*sp;o.z+=(P.z-o.z)/d*sp;o.g.position.x=o.x;o.g.position.z=o.z;d=dist(o.x,o.z,P.x,P.z);}
   if((o.kind==='mat'&&d<1.3)||(o.kind==='gold'&&d<1.4)||(o.kind==='orb'&&d<1.3)||(o.kind==='cur'&&d<1.2)){pickup(o);continue;}
-  if(o.kind==='item'&&d<.95&&o.vy==null&&wantAuto(o.it)&&P.inv.length<INV_MAX){pickup(o);continue;}}}
+  if(o.kind==='item'&&d<.95&&o.vy==null&&wantAuto(o.it)&&(o.it.kind==='charm'||invCnt()<INV_MAX)){pickup(o);continue;}}}
 function updateLabels(){if(!Z)return;const used=[];
- for(const o of Z.ground){if(!o.el)continue;const d=dist(o.x,o.z,P.x,P.z);const hide=d>23||(SET.hideNormal&&o.kind==='item'&&o.it.kind==='gear'&&o.it.rar===0);
+ for(const o of Z.ground){if(!o.el)continue;const d=dist(o.x,o.z,P.x,P.z);const hide=d>23||(SET.hideNormal&&o.kind==='item'&&o.it.kind==='gear'&&o.it.rar===0)||(SET.pick===3&&o.kind==='item'&&o.it.kind==='gear'&&!o.it.unid&&o.it.rar<3&&isUpgrade(o.it)<=0);
   if(hide){o.el.style.display='none';continue;}const[sx,sy0,v]=toScreen(o.x,.45+(o.g.position.y||0),o.z);if(!v){o.el.style.display='none';continue;}
   let sy=sy0;for(const u of used)if(Math.abs(u[0]-sx)<90&&Math.abs(u[1]-sy)<17)sy=u[1]-18;used.push([sx,sy]);
   o.el.style.display='block';o.el.style.transform=`translate(${sx|0}px,${sy|0}px) translate(-50%,-100%)`;}
@@ -4290,7 +4290,7 @@ function openVault(it){if(!(P.keys>0)){msg('<b style="color:#7fe0ff">Mühür Ana
  const mk=Object.keys(MATS);dropMat(pick(mk),RI(3,6),it.x+.8,it.z+.8);banner('Mühürlü Sandık','Yalnızca senin için');save();}
 
 /* ================= UI ================= */
-const INV_MAX=48,STASH_MAX=80;
+const INV_MAX=48,CHARM_MAX=48,STASH_MAX=80;
 function msg(h){const d=document.createElement('div');d.className='msg';d.innerHTML=h;$('#msgs').appendChild(d);setTimeout(()=>d.remove(),3500);while($('#msgs').children.length>5)$('#msgs').firstChild.remove();}
 function banner(t,s){const b=$('#banner');b.innerHTML=`<h2>${esc(t)}</h2>${s?`<p>${s}</p>`:''}`;b.classList.remove('show');void b.offsetWidth;b.classList.add('show');}
 const DNS=[];const DNC={phys:'#f4eee2',fire:'#ffa050',cold:'#8fe0ff',light:'#f0e070',hurt:'#ff4a4a',evade:'#d0d0d0',stun:'#fff0b0',gold:'#f1c15a'};
@@ -4325,8 +4325,9 @@ function renderPanel(){const T2={inv:'Çanta',skills:'Beceriler',pas:'Gelişim',
 function cellHTML(it,attr,sel){if(!it)return`<div class="ic5 e" ${attr}></div>`;const up=it.kind==='gear'?isUpgrade(it):0;
  return `<button class="ic5 r${it.kind==='gear'?it.rar:'x'}${it.unid?' unid':''}${it.cor?' cor':''}${sel?' sel':''}${it.nw?' nw':''}" style="--rc:${itemCol(it)}" ${attr} title="${esc(labelText(it))}">${iconSVG(it)}${up>0?'<b class="up">▲</b>':up<0?'<b class="dn">▼</b>':''}${it.kind==='waystone'?`<i>T${it.tier}</i>`:it.kind==='gear'&&it.q?`<i>%${it.q}</i>`:''}</button>`;}
 const DOLL=['weapon','helm','amulet','gloves','armor','ring1','boots','belt','ring2'];
-let ITAB='all';const ITABS=[['all','Tümü'],['gear','Ekipman'],['jew','Takı'],['gem','Taş & Tılsım']];
-let itabOk=it=>ITAB==='all'||(ITAB==='gear'&&it.kind==='gear'&&!['ring','amulet','belt'].includes(it.slot))||(ITAB==='jew'&&it.kind==='gear'&&['ring','amulet','belt'].includes(it.slot))||(ITAB==='gem'&&it.kind!=='gear');
+let ITAB='all';const ITABS=[['all','Çanta'],['gear','Ekipman'],['jew','Takı'],['gem','Taş'],['charm','Tılsımlar']];
+function invCnt(){return P.inv.reduce((a,i)=>a+(i&&i.kind!=='charm'?1:0),0);}function charmCnt(){return P.inv.reduce((a,i)=>a+(i&&i.kind==='charm'?1:0),0);}
+let itabOk=it=>(ITAB==='all'&&it.kind!=='charm')||(ITAB==='charm'&&it.kind==='charm')||(ITAB==='gear'&&it.kind==='gear'&&!['ring','amulet','belt'].includes(it.slot))||(ITAB==='jew'&&it.kind==='gear'&&['ring','amulet','belt'].includes(it.slot))||(ITAB==='gem'&&it.kind!=='gear'&&it.kind!=='charm');
 const DPOS={helm:[50,3],amulet:[78,8],weapon:[18,30],armor:[50,30],gloves:[18,56],ring1:[78,36],ring2:[82,60],belt:[50,56],boots:[50,79]};
 function invHTML(){const sel=SEL&&SEL.it;
  let h=`<div class="inv5"><div class="dollw"><div class="doll5"><svg class="sil" viewBox="0 0 100 120"><path d="M50 6c-8 0-12 6-12 13s5 12 12 12 12-5 12-12-4-13-12-13zM34 34c-8 2-14 8-16 18l-4 30 8 2 6-26 2 40-4 34h12l6-30 6 30h12l-4-34 2-40 6 26 8-2-4-30c-2-10-8-16-16-18z" fill="currentColor"/></svg>`;
@@ -4335,7 +4336,7 @@ function invHTML(){const sel=SEL&&SEL.it;
  const sn=statSnap(),bar=(n,v,mx,c)=>`<div class="sb5"><span>${n}</span><i><u style="width:${Math.min(100,v/mx*100).toFixed(0)}%;background:${c}"></u></i><b>${Math.round(v)}</b></div>`;
  h+=`<div class="st5">${bar('Can',sn.maxHp,Math.max(200,P.lvl*30),'#d03a2a')}${sn.maxEs?bar('Kalkan',sn.maxEs,Math.max(100,P.lvl*20),'#7fd0ff'):''}${bar('Zırh',sn.armor,Math.max(200,P.lvl*25),'#b0a080')}${bar('Kaçınma',sn.eva,Math.max(200,P.lvl*25),'#9fe07a')}${bar('Saldırı',sn.atk,Math.max(40,P.lvl*6),'#ff8a3c')}${bar('Büyü',sn.spell,Math.max(40,P.lvl*6),'#7a8aff')}
   <div class="res5"><span style="color:#ff8a4a">🔥 ${sn.fire}%</span><span style="color:#8fe0ff">❄ ${sn.cold}%</span><span style="color:#f0e070">⚡ ${sn.light}%</span></div></div></div>`;
- const cnt=P.inv.length;let cells='';const shown=P.inv.map((it,i)=>[it,i]).filter(([it])=>itabOk(it));for(const[it,i]of shown)cells+=cellHTML(it,`data-i="${i}"`,sel===it);for(let k=shown.length;k<(ITAB==='all'?INV_MAX:Math.max(16,Math.ceil(shown.length/8)*8));k++)cells+='<div class="ic5 e"></div>';
+ const cnt=ITAB==='charm'?charmCnt():invCnt();let cells='';const shown=P.inv.map((it,i)=>[it,i]).filter(([it])=>itabOk(it));for(const[it,i]of shown)cells+=cellHTML(it,`data-i="${i}"`,sel===it);for(let k=shown.length;k<(ITAB==='all'||ITAB==='charm'?INV_MAX:Math.max(16,Math.ceil(shown.length/8)*8));k++)cells+='<div class="ic5 e"></div>';
  h+=`<div class="bagw"><div class="row bt5">${ITABS.map(([k,n])=>`<button class="tab${ITAB===k?' on':''}" data-itab="${k}">${n}</button>`).join('')}<span class="cap5"><i style="width:${cnt/INV_MAX*100}%"></i><b>${cnt}/${INV_MAX}</b></span></div><div class="bag5">${cells}</div>
   <div class="cur5">${Object.keys(CURR).map((k,ix)=>`<span title="${esc(CURR[k].n)}" class="${P.cur[k]?'':'z'}"><i style="--cc:hsl(${(ix*47+20)%360},65%,62%)">${CURR[k].s.slice(0,2)}</i><b>${P.cur[k]||0}</b></span>`).join('')}${Object.keys(MATS).map(k=>`<span title="${esc(MATS[k].n)}" style="--mc:${MATS[k].c}"><i class="mt"></i><b>${P.mats[k]||0}</b></span>`).join('')}<span class="gd5"><i></i><b>${fmtN(P.gold)}</b></span></div>
   <div class="row" style="margin-top:6px;justify-content:center"><button class="btn sm pri" data-bulk="smart">⚡ Akıllı kuşan</button><button class="btn sm" data-bulk="junk">Gereksizleri sat</button><button class="btn sm" data-bulk="0">Normalleri sat</button><button class="btn sm" data-bulk="1">Büyülüleri sat</button><button class="btn sm" data-bulk="id">Tümünü tanımla</button><button class="btn sm" data-bulk="sort">Sırala</button></div>${MOBILE&&!PAD.glyph?'<div class="ihint">Çift dokun: kuşan · Basılı tut: hızlı işlem</div>':PAD.glyph?'':'<div class="ihint"><b>Çift tık</b>/<b>sağ tık</b> kuşan · <b>Shift+tık</b> sat · <b>G</b> akıllı kuşan · <b>J</b> gereksizi sat · <b>Z</b> hepsini topla · <b>Tab</b> panel</div>'}</div>`;
@@ -4360,12 +4361,12 @@ function tipFull(S){const it=S.it;let h=tipHTML(it),acts='';
  return h;}
 function itemAction(a){const S=SEL;if(!S)return;const it=S.it;
  if(a.startsWith('eq:')){const sl=a.slice(3);if(it.cls&&it.cls!==P.cls){msg('Bu silahı yalnızca '+CLASSES[it.cls].n+' kullanabilir');return;}const old=P.eq[sl];P.eq[sl]=it;P.inv.splice(P.inv.indexOf(it),1);if(old)P.inv.push(old);SEL={src:'eq',it,slot:sl};sfx(/weapon|off/.test(sl)?'eq_w':'eq_a');}
- else if(a==='uneq'){if(P.inv.length>=INV_MAX){msg('Çanta dolu');return;}P.inv.push(it);delete P.eq[S.slot];SEL=null;}
+ else if(a==='uneq'){if(invCnt()>=INV_MAX){msg('Çanta dolu');return;}P.inv.push(it);delete P.eq[S.slot];SEL=null;}
  else if(a==='charm'){let i=P.charms.findIndex((c,k)=>!c&&k<ST.charm);if(i<0){if(ST.charm<1){msg('Tılsım yuvası yok (kemer gerekli)');return;}i=0;}const old=P.charms[i];P.charms[i]=it;P.charmCh[i]=1;P.inv.splice(P.inv.indexOf(it),1);if(old)P.inv.push(old);SEL=null;}
- else if(a==='unch'){if(P.inv.length>=INV_MAX)return;P.inv.push(it);P.charms[S.idx]=null;SEL=null;}
+ else if(a==='unch'){if(charmCnt()>=CHARM_MAX)return;P.inv.push(it);P.charms[S.idx]=null;SEL=null;}
  else if(a==='sell'){if(it.lock){msg('Kilitli eşya satılamaz');return;}P.gold+=itemValue(it);P.inv.splice(P.inv.indexOf(it),1);SEL=null;sfx('gold');}
  else if(a==='stash'){P.stash.push(it);P.inv.splice(P.inv.indexOf(it),1);SEL=null;}
- else if(a==='unstash'){if(P.inv.length>=INV_MAX){msg('Çanta dolu');return;}P.inv.push(it);P.stash.splice(P.stash.indexOf(it),1);SEL=null;}
+ else if(a==='unstash'){if(invCnt()>=INV_MAX){msg('Çanta dolu');return;}P.inv.push(it);P.stash.splice(P.stash.indexOf(it),1);SEL=null;}
  calcStats();renderPanel();}
 function bindPanel(){const B=$('#pBody');
  B.querySelectorAll('[data-i]').forEach(b=>{const it=()=>P.inv[+b.dataset.i];
@@ -4410,7 +4411,7 @@ function skillsHTML(){const BL=boonListHTML();const KEYS=PAD.glyph?['✕','□',
  return h+'</div></div>';}
 function bindSkills(B){B.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{SKSEL=+b.dataset.ls;SOCK=null;renderPanel();});
  B.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const k=b.dataset.pick||null;if(k){const j=P.load.indexOf(k);if(j>=0)P.load[j]=P.load[SKSEL];}P.load[SKSEL]=k;SKSEL=null;refreshSkillBtns();renderPanel();});
- B.querySelectorAll('[data-sock]').forEach(b=>b.onclick=()=>{const[k,j]=b.dataset.sock.split(':');const arr=P.sup[k];if(arr[+j]){if(P.inv.length>=INV_MAX){msg('Çanta dolu');return;}P.inv.push(arr[+j]);arr[+j]=null;SOCK=null;}else SOCK={k,j:+j};renderPanel();});
+ B.querySelectorAll('[data-sock]').forEach(b=>b.onclick=()=>{const[k,j]=b.dataset.sock.split(':');const arr=P.sup[k];if(arr[+j]){if(invCnt()>=INV_MAX){msg('Çanta dolu');return;}P.inv.push(arr[+j]);arr[+j]=null;SOCK=null;}else SOCK={k,j:+j};renderPanel();});
  B.querySelectorAll('[data-put]').forEach(b=>b.onclick=()=>{const it=P.inv.find(x=>x.id==b.dataset.put);if(!it||!SOCK)return;P.sup[SOCK.k][SOCK.j]=it;P.inv.splice(P.inv.indexOf(it),1);SOCK=null;sfx('craft');renderPanel();});
  B.querySelectorAll('[data-aura]').forEach(b=>b.onclick=()=>{const k=b.dataset.aura;if(P.auras.includes(k))P.auras=P.auras.filter(x=>x!==k);else{if(ST.spiritUsed+AURAS[k].sp>ST.spiritTot){msg('Ruh yetmiyor');return;}P.auras.push(k);}calcStats();renderPanel();});}
 
@@ -4459,7 +4460,7 @@ function setHTML(){return`<div class="list">
  <div class="li"><span>Arayüz boyutu</span><div class="row">${[['.82','Küçük'],['1','Orta'],['1.15','Büyük']].map(([k,n])=>`<button class="btn sm${String(SET.hudS||1)===k?' pri':''}" data-set="hudS:${k}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Ekran sarsıntısı</span><button class="btn sm" data-set="shake">${SET.shake===false?'Kapalı':'Açık'}</button></div>
  <div class="li"><span>Karakter · slot ${SLOT+1}/16</span><button class="btn sm" data-set="slots">Karakter değiştir</button></div><div class="li" style="flex-wrap:wrap"><span>Kayıt kodu</span><div class="row"><button class="btn sm" data-set="exp">Dışa aktar</button><button class="btn sm" data-set="imp">İçe aktar</button></div><textarea id="saveTx" style="width:100%;min-height:60px;background:#100a06;color:#eadfc8;border:1px solid #4a3a26;border-radius:6px;font:11px monospace" placeholder="Kayıt kodu"></textarea></div>
- <div class="li"><span>Otomatik toplama</span><div class="row">${['Kapalı','Büyülü+','Hepsi'].map((n,i)=>`<button class="btn sm${SET.pick===i?' pri':''}" data-set="pick:${i}">${n}</button>`).join('')}</div></div>
+ <div class="li"><span>Otomatik toplama</span><div class="row">${['Kapalı','Büyülü+','Hepsi','Sadece daha iyiler'].map((n,i)=>`<button class="btn sm${SET.pick===i?' pri':''}" data-set="pick:${i}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Kaydı sil ve baştan başla</span><button class="btn sm" data-set="reset" style="${RESET2?'border-color:#f44;color:#f88':''}">${RESET2?'Emin misin? Tekrar dokun':'Sil'}</button></div>
  <div class="li" style="display:block;color:var(--dim);font-size:12.5px">DualShock 4 (Diablo IV düzeni): sol çubuk hareket · sağ çubuk nişan · ✕ temel vuruş/etkileşim · □ ana beceri · △ beceri 2 · R1 beceri 3 · R2 beceri 4 · ○ takla/inme · L1 can iksiri · L2 mana iksiri · ↓ portal · → binek · ← beceriler · ↑ etkileşim · Options çanta · Share gelişim · L3 etiket filtresi · R3 yakınlaştır · menüde yön tuşları + ✕, ○ kapat.<br>Sesler: ElevenLabs ile üretilmiş efektler + Kenney (CC0) Impact, RPG ve Sci-Fi ses paketleri.<br>Klavye: WASD hareket · Space/fare temel beceri · 1–4 beceriler · Shift takla · Q/E iksir · F etkileşim · T portal · I çanta · K beceriler · P gelişim. Fare imleci nişan alır; dokunmatikte en yakın düşmana kendiliğinden nişan alınır.</div></div>`;}
 function bindSet(B){B.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.set.split(':');
@@ -4521,12 +4522,12 @@ function invSellHTML(){return`<div class="row" style="margin-bottom:8px"><button
 function bindNpc(B){
  B.querySelectorAll('[data-salv]').forEach(b=>b.onclick=()=>{const it=P.inv.find(i=>i.id==b.dataset.salv);if(it){salvage(it);SEL=null;renderPanel();}});
  B.querySelectorAll('[data-salvr]').forEach(b=>b.onclick=()=>{const r=+b.dataset.salvr;P.inv.filter(it=>it.kind==='gear'&&it.rar===r&&!it.unid).forEach(salvage);SEL=null;renderPanel();});
- B.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const v=b.dataset.craft;const rc=craftCost();if(P.inv.length>=INV_MAX){msg('Çanta dolu');return;}
+ B.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>{const v=b.dataset.craft;const rc=craftCost();if(invCnt()>=INV_MAX){msg('Çanta dolu');return;}
   if(v==='charm'){if(!pay({gold:400,demir:12,ruh:3}))return;const c=makeCharm(P.lvl);P.inv.push(c);SEL={src:'inv',it:c};}
   else{const[r,sl]=v.split(':');const cost=r==='3'?{gold:rc.gold*2,ruh:rc.ruh*2,kor:rc.kor}:{gold:rc.gold,demir:rc.demir,ruh:rc.ruh};if(!pay(cost))return;const it=makeGear(P.lvl,+r,sl);it.unid=false;P.inv.push(it);SEL={src:'inv',it};msg('Üretildi: <span class="r'+it.rar+'">'+esc(it.name)+'</span>');}
   sfx('craft');shake(.1);renderPanel();});
  B.querySelectorAll('[data-flask]').forEach(b=>b.onclick=()=>{if(P.flaskLv>=5||!pay(flaskCost()))return;P.flaskLv++;P.flMax=3+Math.floor(P.flaskLv/2);P.fl=[P.flMax,P.flMax];sfx('lvl');renderPanel();});
- B.querySelectorAll('[data-gemcut]').forEach(b=>b.onclick=()=>{if(P.inv.length>=INV_MAX)return;if(!pay({gold:250,ruh:6}))return;const g=makeSupport();P.inv.push(g);sfx('craft');msg('Kesildi: <span class="rs">'+esc(g.name)+'</span>');renderPanel();});
+ B.querySelectorAll('[data-gemcut]').forEach(b=>b.onclick=()=>{if(invCnt()>=INV_MAX)return;if(!pay({gold:250,ruh:6}))return;const g=makeSupport();P.inv.push(g);sfx('craft');msg('Kesildi: <span class="rs">'+esc(g.name)+'</span>');renderPanel();});
  B.querySelectorAll('[data-buym]').forEach(b=>b.onclick=()=>{const m=b.dataset.buym;if(!pay(MOUNTS[m].cost))return;P.mounts=P.mounts||[];P.mounts.push(m);P.mount=m;sfx('whinny');banner(MOUNTS[m].n,'Artık senin');renderPanel();});
  B.querySelectorAll('[data-mnt]').forEach(b=>b.onclick=()=>{P.mount=b.dataset.mnt;if(P.riding)dismount();renderPanel();});
  B.querySelectorAll('[data-tsel]').forEach(b=>b.onclick=()=>{TMPSEL=[...EQS.map(s=>P.eq[s]),...P.inv].find(i=>i&&i.id==b.dataset.tsel);renderPanel();});
@@ -4537,7 +4538,7 @@ function bindNpc(B){
  B.querySelectorAll('[data-extr]').forEach(b=>b.onclick=()=>{const it=P.inv.find(i=>i.id==b.dataset.extr);if(!it)return;const a=it.asp;const was=P.codex[a.k];if(!was||a.v>was)P.codex[a.k]=a.v;P.inv.splice(P.inv.indexOf(it),1);sfx('unique');msg(`<span class="r3">${ASP[a.k].n}</span> Kodekse ${was&&a.v<=was?'(daha iyisi zaten var)':'kaydedildi'}`);renderPanel();});
  B.querySelectorAll('[data-osel]').forEach(b=>b.onclick=()=>{OCCSEL=b.dataset.osel;renderPanel();});
  B.querySelectorAll('[data-imp]').forEach(b=>b.onclick=()=>{const it=[...EQS.map(s=>P.eq[s]),...P.inv].find(i=>i&&i.id==b.dataset.imp);const cost=150+P.lvl*15;if(!it||P.gold<cost)return;P.gold-=cost;it.asp={k:OCCSEL,v:P.codex[OCCSEL]};it.rar=3;nameItem(it);sfx('unique');msg('<span class="r3">Öz işlendi</span>');calcStats();renderPanel();});
- B.querySelectorAll('[data-gam]').forEach(b=>b.onclick=()=>{const c=gambleCost();if(P.gold<c)return;if(P.inv.length>=INV_MAX){msg('Çanta dolu');return;}P.gold-=c;const r=Math.random();const it=makeGear(Math.max(1,P.lvl),r<.03?4:r<.09?3:r<.4?2:1,b.dataset.gam);it.unid=it.rar>=2;P.inv.push(it);SEL={src:'inv',it};sfx('gold');msg('Kumar: '+esc(labelText(it)));renderPanel();});
+ B.querySelectorAll('[data-gam]').forEach(b=>b.onclick=()=>{const c=gambleCost();if(P.gold<c)return;if(invCnt()>=INV_MAX){msg('Çanta dolu');return;}P.gold-=c;const r=Math.random();const it=makeGear(Math.max(1,P.lvl),r<.03?4:r<.09?3:r<.4?2:1,b.dataset.gam);it.unid=it.rar>=2;P.inv.push(it);SEL={src:'inv',it};sfx('gold');msg('Kumar: '+esc(labelText(it)));renderPanel();});
  B.querySelectorAll('[data-wp]').forEach(b=>b.onclick=()=>{closePanel();enterFloor(+b.dataset.wp);});
  B.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{P.tier=+b.dataset.tier;calcStats();msg('Kademe: '+TIERS[P.tier].n);renderPanel();});
  B.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{DEVSEL=P.inv.find(i=>i.id==b.dataset.dev);SEL={src:'inv',it:DEVSEL};renderPanel();});
@@ -5646,8 +5647,8 @@ const pct=v=>`<span class="${v>.001?'up':v<-.001?'dn':''}">${v>0?'+':''}${(v*100
 {const _tf3=tipFull;tipFull=function(sel){let h=_tf3(sel);try{if(sel&&sel.it&&sel.src==='inv'&&sel.it.kind==='gear'){const c=compareIt(sel.it);if(c)h=h.replace('<div class="xlk">',`<div class="xcmp"><b>Takarsan</b><span>DPS ${pct(c.d)}</span><span>Can ${pct(c.h)}</span><span>Savunma ${pct(c.a)}</span><em style="--s:${c.sc}">${c.sc}</em></div><div class="xlk">`);}}catch(e){}return h;};}
 {const _ch2=cellHTML;cellHTML=function(it,attr,sel){let h=_ch2(it,attr,sel);if(it&&it.kind==='gear'&&!it.unid&&PANEL==='inv'){const c=CMP.c[it.id];if(c&&c.sc)h=h.replace(/<\/button>$/,`<b class="scb" style="--s:${c.sc}">${c.sc}</b></button>`);}return h;};}
 let UPONLY=false;
-{const _ih=invHTML;invHTML=function(){X1();try{let n=0;for(const it of P.inv)if(it.kind==='gear'&&!it.unid&&!CMP.c[it.id]&&n++<12)compareIt(it);}catch(e){}let h=_ih();h=h.replace('<div class="ihint"',`<div class="xflt"><button class="btn sm${UPONLY?' pri':''}" data-upo="1">▲ Sadece yükseltmeler</button><small>Köşedeki sayı: senin builde uygunluk puanı (50 = aynı)</small></div><div class="ihint"`);return h;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-upo]');if(!b)return;UPONLY=!UPONLY;renderPanel();});
+{const _ih=invHTML;invHTML=function(){X1();try{let n=0;for(const it of P.inv)if(it.kind==='gear'&&!it.unid&&!CMP.c[it.id]&&n++<12)compareIt(it);}catch(e){}let h=_ih();h=h.replace('<div class="ihint"',`<div class="xflt"><button class="btn sm${UPONLY?' pri':''}" data-upo="1">▲ Sadece yükseltmeleri göster</button><button class="btn sm${SET.pick===3?' pri':''}" data-upk="1">⇣ Sadece daha iyileri topla</button><small>Köşedeki sayı: senin builde uygunluk puanı (50 = aynı)</small></div><div class="ihint"`);return h;};}
+document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('[data-upk]');if(k){SET.pick=SET.pick===3?1:3;saveSet();msg(SET.pick===3?'Oto-toplama: sadece daha iyi eşyalar (kötüler yerde gizlenir)':'Oto-toplama: büyülü+');renderPanel();return;}const b=e.target.closest&&e.target.closest('[data-upo]');if(!b)return;UPONLY=!UPONLY;renderPanel();});
 {const _io=itabOk;itabOk=it=>_io(it)&&(!UPONLY||(it.kind==='gear'&&isUpgrade(it)>0));}
 let DCQ=0;
 {const _di2=dropItem;dropItem=function(it,x,z){const r=_di2(it,x,z);try{if(it&&it.kind==='gear'&&it.rar>=2&&Z&&Z.kind!=='town'){const up=isUpgrade(it)>0;const el=document.createElement('div');el.className='xdc r'+it.rar;el.style.top=(130+(DCQ++%4)*52)+'px';el.innerHTML=`<i>${iconSVG(it)}</i><b class="${rarCls(it)}">${esc(labelText(it))}</b>${up?'<u>▲ yükseltme</u>':''}`;document.body.appendChild(el);setTimeout(()=>{el.remove();DCQ=Math.max(0,DCQ-1);},3800);}}catch(e){}return r;};}
