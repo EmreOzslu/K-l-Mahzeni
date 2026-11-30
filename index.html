@@ -1170,6 +1170,17 @@ body.calm .dia,body.calm #s1btn{opacity:.4;transition:opacity .5s}
 #mpot2.empty{filter:grayscale(1) brightness(.5)}#mpot2.hit{animation:mpotH .25s}
 #mpot::after,#mpot2::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 #s1btn.inplate img{height:auto;width:54px}
+#bossin{position:fixed;inset:0;z-index:95;pointer-events:none;display:grid;place-items:center}
+#bossin .bar{position:absolute;left:0;right:0;height:12vh;background:#000;transition:transform .5s}#bossin .t{top:0;animation:bbt .45s ease-out}#bossin .b{bottom:0;animation:bbb .45s ease-out}
+@keyframes bbt{from{transform:translateY(-100%)}}@keyframes bbb{from{transform:translateY(100%)}}
+#bossin .mid{text-align:center;animation:bmi 2.6s ease-out both}#bossin small{font:700 11px 'Alegreya Sans',sans-serif;letter-spacing:.4em;color:var(--bc)}
+#bossin h1{margin:4px 0;font:900 clamp(30px,6vw,64px)/1 Cinzel,serif;color:#fff2e0;text-shadow:0 0 24px var(--bc),0 4px 10px #000;letter-spacing:.06em}
+#bossin p{margin:0;font:italic 600 clamp(13px,2vw,18px) 'Alegreya Sans',serif;color:#e8c8a0}
+#bossin.out{opacity:0;transition:opacity .7s}#bossin.out .t{transform:translateY(-100%)}#bossin.out .b{transform:translateY(100%)}
+@keyframes bmi{0%{opacity:0;transform:scale(1.25);filter:blur(6px)}15%{opacity:1;transform:scale(1);filter:none}100%{opacity:1}}
+#bwipe{position:fixed;inset:0;z-index:96;background:linear-gradient(90deg,#000 45%,#2a0604 50%,#000 55%);background-size:300% 100%;animation:bw .26s linear forwards;pointer-events:none}#bwipe.out{animation:bwo .4s linear forwards}
+@keyframes bw{from{background-position:100% 0;opacity:.4}to{background-position:50% 0;opacity:1}}@keyframes bwo{to{opacity:0}}
+body.bossroom #vig{box-shadow:inset 0 0 140px rgba(160,20,10,.55)!important}
 
 </style>
 </head>
@@ -11047,7 +11058,7 @@ const KMVER='1.3';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
  setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Sezon 1 · Kül Yağmurları</div>
- <ul><li><b>Kül Fırtınası</b> · Zindanlarda aralıklarla kopar; gökten kor yağar, öldürdüklerin Kül Kristali ve fazladan ganimet bırakır.</li><li><b>Sezon Yolculuğu</b> · 10 adım, son adımda mitik eşya ve kalıcı mitik/ilahi şansı. Kristal Takası ile efsanevi sandıklar. Panel: U.</li><li><b>Haftalık Sefer</b> · Herkes aynı zindanda: temizlik, hız, hasar, ölüm → puan. Çevrimiçi tablo; haftanın ilk 3’üne mitik ve efsanevi ödüller.</li><li><b>Ganimet yenilendi</b> · Yerde %70 daha az çöp, daha yüksek kalite; akıllı zar, güçlü mavi eşyalar, tanımlama derdi yok, boss ganimeti halka halka saçılır.</li><li><b>Build derinliği</b> · Efektif Can ve kırılma noktaları, temel saldırı zırh parçalar, kaynak beklemek yok, hız eksenlerinde azalan verim.</li><li><b>Üretim Tezgâhı</b> · Demircide: etikete odaklı yeniden atma, mühürleme, kesin işleme, riskli Yüce Dokunuş, üretim potansiyeli, parıltı (merhamet), canlı olasılık tablosu.</li><li><b>Setler, kovalamaca eşyaları, yeminler</b> · 2–3 parçalık sınıf üstü setler; kuralı büken 3 kovalamaca eşyası ve 60 Kehanet Parçasıyla kesin yol; 4 kilit taşı yemini, eşik ustalıkları; gelişmiş ipucu (kademe, aralık, yerel/küresel).</li><li><b>Ölüm kaydı, profiller, komboler</b> · Son 5 saniyenin ayrıntılı ölüm kaydı ve can grafiği; 2 donanım profili; av odağı; zırh kırığı patlatma kombosu; boss ölünce çemberler silinir; çantada arama; 30. seviyeye kadar ücretsiz pasif sıfırlama.</li><li><b>Su gibi akış</b> · Girdi tamponu, köşe kaydırma, akış hızı ve savaş dışı tempo, akıllı hedefleme, ileri görüş kamerası, hasar sayısı birleştirme, bekleme süresi parlaması ve ondalık sayaç, titreşim, takip eden joystick, geniş dokunma alanları, mıknatıslı ganimet, performans katmanı (F3) ve ilk açılışta cihaz profili.</li><li><b>Akıcılık</b> · Daha hafif ışıma, Android’de dengeli çözünürlük, ani kalite düşüşleri yok.</li><li><b>Bulut Kayıt</b> · Ayarlar → GitHub ile kayıtların her cihazda.</li><li><b>Kâhya Nedim</b> · 1000 altına odağını seç, bütün buildini o kursun.</li><li><b>Ferah ekran</b> · Bildirimler sağ şeritte, kare etkinlik simgeleri, katlanır günlük görevler.</li></ul>
+ <ul><li><b>Kül Fırtınası</b> · Zindanlarda aralıklarla kopar; gökten kor yağar, öldürdüklerin Kül Kristali ve fazladan ganimet bırakır.</li><li><b>Sezon Yolculuğu</b> · 10 adım, son adımda mitik eşya ve kalıcı mitik/ilahi şansı. Kristal Takası ile efsanevi sandıklar. Panel: U.</li><li><b>Haftalık Sefer</b> · Herkes aynı zindanda: temizlik, hız, hasar, ölüm → puan. Çevrimiçi tablo; haftanın ilk 3’üne mitik ve efsanevi ödüller.</li><li><b>Ganimet yenilendi</b> · Yerde %70 daha az çöp, daha yüksek kalite; akıllı zar, güçlü mavi eşyalar, tanımlama derdi yok, boss ganimeti halka halka saçılır.</li><li><b>Build derinliği</b> · Efektif Can ve kırılma noktaları, temel saldırı zırh parçalar, kaynak beklemek yok, hız eksenlerinde azalan verim.</li><li><b>Üretim Tezgâhı</b> · Demircide: etikete odaklı yeniden atma, mühürleme, kesin işleme, riskli Yüce Dokunuş, üretim potansiyeli, parıltı (merhamet), canlı olasılık tablosu.</li><li><b>Setler, kovalamaca eşyaları, yeminler</b> · 2–3 parçalık sınıf üstü setler; kuralı büken 3 kovalamaca eşyası ve 60 Kehanet Parçasıyla kesin yol; 4 kilit taşı yemini, eşik ustalıkları; gelişmiş ipucu (kademe, aralık, yerel/küresel).</li><li><b>Ölüm kaydı, profiller, komboler</b> · Son 5 saniyenin ayrıntılı ölüm kaydı ve can grafiği; 2 donanım profili; av odağı; zırh kırığı patlatma kombosu; boss ölünce çemberler silinir; çantada arama; 30. seviyeye kadar ücretsiz pasif sıfırlama.</li><li><b>Boss Mahzeni</b> · Kat Lordları artık ayrı bir mahzende: çıkış odasındaki mühürlü kapıdan girilir. Arenaya adım atınca kapılar mühürlenir, sinematik giriş kartı gelir; boss ölünce mühür kırılır ve portal açılır. Bölge patronları da aynı mühürlü akışla.</li><li><b>Su gibi akış</b> · Girdi tamponu, köşe kaydırma, akış hızı ve savaş dışı tempo, akıllı hedefleme, ileri görüş kamerası, hasar sayısı birleştirme, bekleme süresi parlaması ve ondalık sayaç, titreşim, takip eden joystick, geniş dokunma alanları, mıknatıslı ganimet, performans katmanı (F3) ve ilk açılışta cihaz profili.</li><li><b>Akıcılık</b> · Daha hafif ışıma, Android’de dengeli çözünürlük, ani kalite düşüşleri yok.</li><li><b>Bulut Kayıt</b> · Ayarlar → GitHub ile kayıtların her cihazda.</li><li><b>Kâhya Nedim</b> · 1000 altına odağını seç, bütün buildini o kursun.</li><li><b>Ferah ekran</b> · Bildirimler sağ şeritte, kare etkinlik simgeleri, katlanır günlük görevler.</li></ul>
  <button id="kmnewok">Mahzene in</button></div>`;document.body.appendChild(d);const ok=()=>{d.remove();try{localStorage.setItem('km_ver_seen',KMVER);}catch(e){}};d.querySelector('#kmnewok').onclick=ok;d.addEventListener('click',e=>{if(e.target===d)ok();});
   const iv=setInterval(()=>{if(!document.body.contains(d)){clearInterval(iv);return;}const g=navigator.getGamepads&&Array.from(navigator.getGamepads()).find(x=>x);if(g&&g.buttons[0]&&g.buttons[0].pressed){ok();clearInterval(iv);}},100);},1200);})();
 
@@ -12545,6 +12556,37 @@ if(SET.la!=null)CLA.m=SET.la;
   const n=P&&P.fl?P.fl[1]:0;m2.querySelector('b').textContent=n;m2.classList.toggle('empty',n<1);},300);})();
 /* takla güvenliği: takla bölünürse gövde konumu sıfırlanır */
 XTICK.push(()=>{try{if(P&&P.rig&&!(P.roll>0)){const Y=P.rig.yaw;if(Y.position.x||Y.position.y||Y.position.z){Y.position.set(0,0,0);P.rig.body.scale.set(1,1,1);}if(P.rig.body.rotation.x&&!P.leap)P.rig.body.rotation.x=0;}}catch(e){}});
+
+/* ================= BOSS MAHZENİ: her lord ve patron ayrı bir odada · giriş kartı · mühürlenen kapı ================= */
+/* 1) Kat Lordları artık katın içinde değil: çıkış odasındaki mühürlü kapıdan ayrı mahzene girilir */
+{const _ls=lordSpawn;lordSpawn=function(z){if(z&&z.lordArena)return _ls.apply(this,arguments);if(!z||!z.lord)return;z.lord.started=false;if(z.lord.door)return;z.lord.door=1;
+ const l=z.lord;const g=makePortal(l.L.c||0xff4020,true);g.position.set(l.x,0,l.z);g.scale.setScalar(1.25);z.group.add(g);
+ z.inter.push({kind:'bossdoor',x:l.x,z:l.z,r:2.2,label:'Mühürlü Kapı · '+l.L.n+' · içeri gir',g,act(){bossRoomEnter(z);}});
+ z.labels.push({x:l.x,y:3.2,z:l.z,t:'⚠ BOSS MAHZENİ',sub:l.L.n});sfx('door');banner('Mühürlü Kapı','Kat Lordu '+l.L.n+' içeride bekliyor · hazır olunca gir');};}
+/* XTICK'teki yakınlık tetiği kapıyı bir kez açar; sonra tekrar tetiklenmesin */
+function bossRoomEnter(pz){if(!pz||!pz.lord||pz.lord.dead)return;const l=pz.lord;bossWipe(()=>{
+ const az=newZone('dungeon',{act:pz.act,alvl:pz.alvl,floor:pz.floor,boss:true});az.seed=(pz.seed||1)+77;az.ff=pz.ff;az.depth=pz.depth;seeded(az.seed,()=>genDungeon(az));seeded(az.seed+1,()=>decorate(az));buildTiles(az);
+ az.bossOn=1;az.lordArena=1;az.name=ACTS[pz.act].n+' · Lord Mahzeni';az.lord={L:l.L,x:az.arena.x,z:az.arena.z,started:true,dead:false};az.lordWait=1;
+ if(DZ&&DZ!==az)disposeZone(DZ);DZ=az;P.ret=null;switchZone(az,az.start);setAmbience('boss');});}
+/* 2) Ortak boss odası akışı: arenaya adım atınca kapı mühürlenir, kart gelir, boss doğar */
+XTICK.push(()=>{if(!Z||!Z.arena||!P||P.dead||MODE!=='play')return;const inA=dist(P.x,P.z,Z.arena.x,Z.arena.z)<Z.arena.r-2.2;
+ if(Z.lordArena&&Z.lordWait&&inA){Z.lordWait=0;bossSeal(Z);const L=Z.lord.L;bossCard(L.n,'Kat Lordu · '+(LD_ARCH[L.k]?LD_ARCH[L.k].n:''),L.c);const zz=Z;setTimeout(()=>{if(Z===zz&&zz.lord&&!zz.lord.e)lordSpawn(zz);},1600);}
+ if(Z.boss&&!Z.lordArena&&Z.bossOn&&!Z.sealed&&Z.bossE&&!Z.bossE.dead){bossSeal(Z);const b=BOSS[ACTS[Z.act].boss];bossCard(b?b.n:'Patron','Bölge Patronu · '+ACTS[Z.act].n,0xff4020);}
+ if(Z.sealed){const e=Z.lordArena?Z.lord&&Z.lord.e:Z.bossE;if((Z.lordArena&&Z.lord&&Z.lord.dead)||(e&&e.dead&&!Z.lordArena)){bossUnseal(Z);}
+  /* mühür içinde kal: dışarı çıkış yok */if(!inA&&dist(P.x,P.z,Z.arena.x,Z.arena.z)>Z.arena.r+.5){const a=Math.atan2(P.z-Z.arena.z,P.x-Z.arena.x);P.x=Z.arena.x+Math.cos(a)*(Z.arena.r-1);P.z=Z.arena.z+Math.sin(a)*(Z.arena.r-1);}}});
+function bossSeal(z){if(z.sealed)return;z.sealed=[];const W=z.W,A=z.arena,cx=Math.floor(A.x),cy=Math.floor(A.z);
+ for(let y=cy-17;y<=cy+17;y++)for(let x=cx-17;x<=cx+17;x++){const d=Math.hypot(x+.5-A.x,y+.5-A.z);if(d>A.r-.2&&d<A.r+2.2&&z.grid[y*W+x]===0){z.grid[y*W+x]=1;z.sealed.push(y*W+x);
+  const m=new THREE.Mesh(RG.box,new THREE.MeshStandardMaterial({color:0x200806,emissive:0xff3010,emissiveIntensity:.9,transparent:true,opacity:.85}));m.position.set(x+.5,1.2,y+.5);m.scale.set(.95,2.4,.95);z.group.add(m);(z.sealM=z.sealM||[]).push(m);}}
+ sfx('door');sfx('boom');shake(.7);hitstop(.12);flashFx(P.x,2,P.z,0xff3010,2.5,.4);try{ringFx(A.x,A.z,0xff3010,.4,A.r,1);}catch(e){}document.body.classList.add('bossroom');}
+function bossUnseal(z){if(!z.sealed)return;for(const i of z.sealed)z.grid[i]=0;for(const m of z.sealM||[])z.group.remove(m);z.sealed=null;z.sealM=null;document.body.classList.remove('bossroom');
+ sfx('door');banner('Mühür kırıldı','Mahzen açıldı');if(z.lordArena&&!z.exitDone){z.exitDone=1;setTimeout(()=>{if(Z!==z)return;addExit(z,z.arena.x,z.arena.z,z.floor<MAXFLOOR?'bossexit':'town');msg(`<b style="color:#7fe0ff">Portal açıldı</b> · bir sonraki kata`);},2500);}}
+/* 3) Giriş kartı: sinematik şerit, isim, unvan, “BOSS ODASI” */
+function bossCard(n,sub,col){const c='#'+(col||0xff4020).toString(16).padStart(6,'0');let d=document.getElementById('bossin');if(d)d.remove();d=document.createElement('div');d.id='bossin';d.style.setProperty('--bc',c);
+ d.innerHTML=`<div class="bar t"></div><div class="bar b"></div><div class="mid"><small>BOSS ODASI · KAPILAR MÜHÜRLENDİ</small><h1>${esc(n)}</h1><p>${esc(sub)}</p></div>`;document.body.appendChild(d);
+ try{cine(2.6);}catch(e){}sfx('roar');after(.3,()=>sfx('boss'));setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3400);}
+function bossWipe(fn){const w=document.createElement('div');w.id='bwipe';document.body.appendChild(w);sfx('portal');setTimeout(()=>{try{fn();}catch(e){console.error(e);}w.classList.add('out');},260);setTimeout(()=>w.remove(),700);}
+/* ölünce mühür kalkar */
+{const _rs=respawn;respawn=function(){document.body.classList.remove('bossroom');return _rs.apply(this,arguments);};}
 
 })();
 </script>
