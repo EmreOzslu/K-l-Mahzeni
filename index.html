@@ -953,6 +953,26 @@ body.mob #sabar button{background:radial-gradient(circle at 50% 35%,rgba(40,28,2
 body.mob #hud .dia{opacity:.78}
 body.mob #labels>*{opacity:.85}
 body.mob #grain{display:none}
+/* telefonda sade ekran */
+body.mob #msgs{width:min(60vw,360px)!important;gap:2px!important}
+body.mob #msgs .msg{font-size:11px!important;padding:2px 18px!important;animation-duration:2.6s!important;opacity:.9}
+body.mob #msgs .msg:nth-last-child(n+3){display:none!important}
+body.mob .dn{font-size:12px!important}
+body.mob .lbl{font-size:10px!important;padding:1px 5px!important;opacity:.88}
+body.mob #labels .sub,body.mob #labels small{display:none!important}
+body.mob #xqt{display:none!important}
+body.mob #xhud>.xc:nth-child(n+6){display:none!important}
+body.mob #cmbfx b{font-size:clamp(20px,6vw,34px)!important}
+body.mob .xfn .xc:nth-child(n+3){display:none}
+body.mob #dlg{top:calc(54px + env(safe-area-inset-top))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(56vw,430px)!important;max-width:56vw!important;padding:6px 12px!important;background:rgba(14,9,6,.72)!important;font-size:12px!important;border-radius:10px!important}
+body.mob #dlg *{font-size:12px!important;line-height:1.35!important}
+body.mob #dlg b,body.mob #dlg h4,body.mob #dlg .n{font-size:12px!important}
+body.mob #styl{transform:scale(.55);transform-origin:0 0;opacity:.6}
+body.mob #bb{top:calc(var(--st) + 40px)!important;width:min(42vw,340px)!important;max-width:42vw!important;opacity:.92}
+body.mob #bbN{font-size:11px!important;line-height:1.1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mob #bbA{font-size:9px!important;line-height:1!important}
+body.mob #bbH,body.mob #bb .bar,body.mob #bb [class*=bar]{height:6px!important;min-height:6px!important;border-width:1px!important}
+body.mob #streak{transform:scale(.6);transform-origin:100% 50%;opacity:.8}
 
 </style>
 </head>
@@ -7083,7 +7103,7 @@ function decorate(z){
   for(let k=0;k<RI(0,2);k++){const p=randIn(z,r);if(p)decal(pick(TEX.blood),p.x,p.z,R(.8,1.8),0xffffff,.75,1e9,false,z);}
   if(chance(.3)){const p=randIn(z,r);if(p)decal(TEX.crack,p.x,p.z,R(1.2,2.2),0xffffff,.6,1e9,false,z);}
   if(r.pool){const lq=ACTS[z.act].liquid;const pw=r.pool.round?5:r.w-3.6,ph=r.pool.round?5:r.h-3.6;
-   const mat=lq==='lava'?new THREE.MeshBasicMaterial({map:TEX.lava.clone(),color:0xffffff}):new THREE.MeshStandardMaterial({map:TEX.water.clone(),color:0x6ad0c8,transparent:true,opacity:.82,roughness:.08,metalness:.5,emissive:0x0a3a3a});
+   const mat=lq==='lava'?new THREE.MeshBasicMaterial({map:TEX.lava.clone(),color:0xffffff}):new THREE.MeshStandardMaterial({map:TEX.water.clone(),color:0x2f7470,transparent:true,opacity:.88,roughness:.12,metalness:.45,emissive:0x041a1a});
    mat.map.needsUpdate=true;mat.map.wrapS=mat.map.wrapT=THREE.RepeatWrapping;mat.map.repeat.set(pw/3,ph/3);
    const pl=new THREE.Mesh(FXG.plane,mat);pl.rotation.x=-Math.PI/2;pl.position.set(r.pool.x,lq==='lava'?-.28:-.2,r.pool.z);pl.scale.set(pw,ph,1);z.group.add(pl);z.anim.push({t:'liquid',o:mat.map,s:lq==='lava'?.03:.05});
    const dk=new THREE.Mesh(FXG.plane,new THREE.MeshBasicMaterial({color:lq==='lava'?0x300800:0x020606}));dk.rotation.x=-Math.PI/2;dk.position.set(r.pool.x,-.6,r.pool.z);dk.scale.set(pw,ph,1);z.group.add(dk);
@@ -11019,6 +11039,18 @@ if(IS_APK){const pr=Math.min(devicePixelRatio||1,1.75);renderer.setPixelRatio(pr
  [200,700,1500,3000,6000].forEach(t=>setTimeout(()=>{try{resize();hudLayout();mobLayout();}catch(e){}},t));}
 /* telefon: HUD ölçeği küçük (oyun alanı büyük) — kullanıcı ayarı yoksa */
 setTimeout(()=>{if(document.body.classList.contains('mob')&&SET.hudS==null){SET.hudS=.82;try{hudLayout();}catch(e){}}},400);
+
+/* ================= TELEFON: SADE EKRAN ================= */
+const MOBQ=()=>document.body.classList.contains('mob');
+/* ilk açılışta telefona uygun varsayılanlar (kullanıcı değiştirmediyse) */
+setTimeout(()=>{if(!MOBQ()||SET.mobInit)return;SET.mobInit=1;SET.hideNormal=true;if(SET.filt==null||SET.filt===0)SET.filt=2;try{saveSet();}catch(e){}},1500);
+/* hasar sayıları: telefonda yalnız kritik ve büyük vuruşlar */
+{const _dn=dmgNum;dmgNum=function(x,z,v,type,crit,size,dx,dz){if(MOBQ()){if(typeof v==='string'&&!/^\+/.test(v))return;if(!crit&&type!=='heal'&&type!=='player'&&chance(.65))return;}return _dn(x,z,v,type,crit,size,dx,dz);};}
+/* düşman can barı: telefonda sıradan düşmanlarda sadece vurulduktan sonra 1.5 sn, ince */
+{const _dh6=dealHit;dealHit=function(e,s,m,o){if(e)e.lhT=performance.now();return _dh6(e,s,m,o);};}
+{const _ue=updateEnemies;updateEnemies=function(dt){_ue(dt);if(!MOBQ()||!Z)return;const now=performance.now();for(const e of Z.enemies){if(!e.bar||!e.bar.visible)continue;if(!e.boss&&!e.champ&&(e.rar||0)<2&&now-(e.lhT||0)>1500)e.bar.visible=false;if(!e.mbS){e.mbS=1;e.bar.scale.y=.55;}}};}
+/* yer etiketleri: telefonda uzaktaki büyülüleri de gizle (7 birimden yakın olunca göster) */
+setInterval(()=>{if(!MOBQ()||!Z||!Z.ground)return;for(const o of Z.ground){if(!o.el||o.kind!=='item'||!o.it||o.it.kind!=='gear')continue;if((o.it.rar||0)===1&&dist(o.x,o.z,P.x,P.z)>7)o.el.style.display='none';}},250);
 
 })();
 </script>
