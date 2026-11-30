@@ -11473,19 +11473,19 @@ XTICK.push(()=>{if(Z&&Z.world&&!Z.p2)try{p2Dress(Z);}catch(e){Z.p2=1;}});
 
 /* ================= SESLİ ANLATIM (ElevenLabs): bariton anlatıcı + karakterler, hafif yankı, yazı sesle senkron akar ================= */
 const VO={
- intro:{f:'intro',n:'Anlatıcı',t:'Kül ilk yağdığında kimse korkmadı. Sıcaktı; çocuklar avuçlarına aldı, yaşlılar pencereleri açtı. Sonra ateş, aşağıdan konuşmaya başladı. Fısıltıyla değil… bir annenin çocuğunu çağırdığı gibi. Ve Kül Kalesi\'nde herkes, o sesi bir kez duyduktan sonra, bir daha uyuyamadı.'},
- ozan0:{f:'ozan0',n:'Demirci Ozan',t:'Uyandın demek. Mahzenin kapısı yine açık; ben üç kez mühürledim, üçünde de sabah aralık buldum. Kasabanın güneyindeki portal seni doğrudan girişe götürür. Yanına iksir al, evlat. Aşağıda kimse sana su vermez.'},
- a1pro:{f:'a1pro',n:'Anlatıcı',t:'Kül Mahzeni. Taşlar ıslak, ama buraya yağmur hiç ulaşmaz. Duvarlarda tırnak izleri var; dışarı çıkmaya değil, daha derine inmeye çalışanların izleri.'},
- a1ozan:{f:'a1ozan',n:'Demirci Ozan',t:'O kapıyı ben mühürledim. Üç kez. Aşağıda kim varsa dışarı çıkmak istemiyor… Bizi içeri çağırıyor. Ve en kötüsü ne, biliyor musun? Bazı geceler, gitmek istiyorum.'},
- hask:{f:'hask',n:'Kapı Bekçisi Hask',t:'Ozan seni mi gönderdi? Kapıyı kapatmaya mı? Ha! Kapı içeriden açılır, evlat. Ve ben… içeriyim.'},
- a1mid:{f:'a1mid',n:'Anlatıcı',t:'Muhafızın küllerinin arasında bir mühür parçası parlıyor. Üzerindeki damga tanıdık: Ozan\'ın çekici. Kapıyı ilk açan da oydu.'},
- a1pre:{f:'a1pre',n:'Mezar Kralı Vorh',t:'Yukarıda hâlâ yağmur yağıyor mu? Ben unuttum. Kül her şeyi unutturur; önce yüzleri, sonra isimleri… en son da neden burada beklediğini.'},
- a1epi:{f:'a1epi',n:'Mezar Kralı Vorh',t:'Ben… kapıyı tutuyordum. Bin yıl, tek başıma. Şimdi kim tutacak?'},
- a1epi2:{f:'a1epi2',n:'Anlatıcı',t:'Taht boşaldı, ama kül durmadı. Daha aşağıdan, suyun altından, boğuk bir çan sesi yükseliyor. Biri hâlâ dua ediyor.'}};
+ intro:{f:'intro',n:'Anlatıcı',t:'Dinle… Kül ilk yağdığında, kimse korkmadı. Sıcaktı. Çocuklar onu avuçlarına aldı… yaşlılar pencerelerini ardına kadar açtı. Sonra… ateş konuştu. Aşağıdan. Derinden. Bir annenin, kaybettiği çocuğunu çağırdığı gibi. Ve o gece Kül Kalesi\'nde… hiç kimse… bir daha uyumadı.'},
+ ozan0:{f:'ozan0',n:'Demirci Ozan',t:'Demek uyandın… Kapı yine açık, evlat. Üç kez mühürledim onu… üçünde de şafakta aralık buldum. Güneydeki portal seni ağzına kadar götürür. Yanına iksir al. Çünkü aşağıda… kimse sana su vermez.'},
+ a1pro:{f:'a1pro',n:'Anlatıcı',t:'Kül Mahzeni. Taşlar ıslak… oysa buraya tek bir yağmur damlası bile ulaşmadı. Duvarlardaki tırnak izlerine bak. Kaçmak isteyenlerin değil bunlar… daha derine inmek isteyenlerin.'},
+ a1ozan:{f:'a1ozan',n:'Demirci Ozan',t:'O kapıyı ben mühürledim. Üç kez. Aşağıdaki şey çıkmak istemiyor… bizi çağırıyor. Ve en korkuncu ne, biliyor musun? Bazı geceler… gitmek istiyorum.'},
+ hask:{f:'hask',n:'Kapı Bekçisi Hask',t:'Ozan mı gönderdi seni? Kapıyı kapatasın diye mi? Ha! Kapı içeriden açılır, evlat… Ve ben… içerideyim.'},
+ a1mid:{f:'a1mid',n:'Anlatıcı',t:'Muhafızın küllerinin arasında… bir mühür parçası parlıyor. Üzerindeki damga tanıdık. Ozan\'ın çekici. Kapıyı ilk açan… oydu.'},
+ a1pre:{f:'a1pre',n:'Mezar Kralı Vorh',t:'Yukarıda… hâlâ yağmur yağıyor mu? Ben unuttum. Kül her şeyi unutturur, ölümlü. Önce yüzleri… sonra isimleri… ve en son… neden burada beklediğini.'},
+ a1epi:{f:'a1epi',n:'Mezar Kralı Vorh',t:'Ben… kapıyı tutuyordum. Bin yıl… tek başıma. Şimdi… kim tutacak?'},
+ a1epi2:{f:'a1epi2',n:'Anlatıcı',t:'Taht boşaldı. Ama kül… durmadı. Daha derinden, suyun altından… boğuk bir çan yükseliyor. Biri hâlâ dua ediyor.'}};
 /* hikâye satırlarını seslendirilmiş metinle değiştir */
 try{const S=STORY[0];S.pro=[['Anlatıcı',VO.a1pro.t,'a1pro'],['Demirci Ozan',VO.a1ozan.t,'a1ozan']];S.mid=[S.mid[0],['Anlatıcı',VO.a1mid.t,'a1mid']];S.pre=[['Mezar Kralı Vorh',VO.a1pre.t,'a1pre']];S.epi=[['Mezar Kralı Vorh',VO.a1epi.t,'a1epi'],['Anlatıcı',VO.a1epi2.t,'a1epi2']];}catch(e){}
-const VOB={};let VOCUR=null;
-function voBuf(k){if(VOB[k])return VOB[k];const v=VO[k];if(!v||!AU.ctx)return Promise.reject();return VOB[k]=fetch(ASSET_BASE+'vo/'+v.f+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AU.ctx.decodeAudioData(b,ok,no)));}
+const VOV='v2';const VOB={};let VOCUR=null;
+function voBuf(k){if(VOB[k])return VOB[k];const v=VO[k];if(!v||!AU.ctx)return Promise.reject();return VOB[k]=fetch(ASSET_BASE+'vo/'+v.f+'_'+VOV+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AU.ctx.decodeAudioData(b,ok,no)));}
 function voStop(){if(VOCUR){try{VOCUR.src.stop();}catch(e){}VOCUR=null;}}
 function voPlay(k,onDur){if(!SET.sound||!AU.ctx){onDur&&onDur(0);return;}voBuf(k).then(buf=>{voStop();const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=buf;g.gain.value=1.25;s.connect(g);g.connect(AU.out||c.destination);
  /* hafif yankı: ayrı küçük bir gönderim */if(AU.rv){const sg=c.createGain();sg.gain.value=.18;g.connect(sg);sg.connect(AU.rv);}
