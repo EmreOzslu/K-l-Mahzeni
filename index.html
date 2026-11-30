@@ -973,6 +973,23 @@ body.mob #bbN{font-size:11px!important;line-height:1.1!important;white-space:now
 body.mob #bbA{font-size:9px!important;line-height:1!important}
 body.mob #bbH,body.mob #bb .bar,body.mob #bb [class*=bar]{height:6px!important;min-height:6px!important;border-width:1px!important}
 body.mob #streak{transform:scale(.6);transform-origin:100% 50%;opacity:.8}
+/* telefon: daha da sade */
+body.mob #vig{opacity:.35!important}
+body.mob #lowhp{opacity:.5}
+body.mob #msgs .msg:nth-last-child(n+2){display:none!important}
+body.mob #xhud>.xc:nth-child(n+4){display:none!important}
+body.mob #xhud .xc{font-size:10px!important;padding:2px 7px!important}
+body.mob #cmbfx{opacity:.85}
+body.mob #cmbfx b{font-size:clamp(16px,4.4vw,26px)!important}
+body.mob #banner{opacity:.85;font-size:70%!important}
+body.mob #hL,body.mob #hR,body.mob #hC{opacity:.9}
+body.mob #sabar{opacity:.75}body.mob #sabar button{width:32px!important;height:32px!important;font-size:14px!important}
+body.mob #xact>*{width:36px!important;height:36px!important}
+body.mob #pka{width:32px!important;height:32px!important;bottom:calc(50px + env(safe-area-inset-bottom))!important}
+body.mob #labels>*{font-size:10px!important;opacity:.7}
+body.mob #mmw{opacity:.7}
+body.mob #styl,body.mob #streak{display:none!important}
+body.mob .dn{font-size:11px!important;opacity:.9}
 
 </style>
 </head>
@@ -6495,7 +6512,7 @@ try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 const QL=SET.q==='auto'?(MOBILE?'mid':'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
-const renderer=new THREE.WebGLRenderer({antialias:HIGH,powerPreference:'high-performance',stencil:false});
+const renderer=new THREE.WebGLRenderer({antialias:HIGH||/KulMahzeniAndroid/.test(navigator.userAgent),powerPreference:'high-performance',stencil:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?1.6:MID?1.3:1));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
 $('#wrap').appendChild(renderer.domElement);
@@ -11035,7 +11052,7 @@ if(IS_APK){document.documentElement.classList.add('apk');
 function mobLayout(){const ph=(MOBILE||IS_APK)&&Math.min(innerWidth,innerHeight)<=560;document.body.classList.toggle('mob',ph);document.body.classList.toggle('mobs',ph&&innerHeight<=400);}
 addEventListener('resize',()=>setTimeout(mobLayout,60));addEventListener('orientationchange',()=>setTimeout(mobLayout,300));setTimeout(mobLayout,100);setInterval(mobLayout,3000);
 /* APK: keskin çözünürlük + HUD yerleşimini garantiye al */
-if(IS_APK){const pr=Math.min(devicePixelRatio||1,1.75);renderer.setPixelRatio(pr);try{DRS.base=pr;DRS.pr=pr;}catch(e){}resize();
+if(IS_APK){const pr=Math.min(devicePixelRatio||1,2.25);renderer.setPixelRatio(pr);try{DRS.base=pr;DRS.pr=pr;}catch(e){}resize();
  [200,700,1500,3000,6000].forEach(t=>setTimeout(()=>{try{resize();hudLayout();mobLayout();}catch(e){}},t));}
 /* telefon: HUD ölçeği küçük (oyun alanı büyük) — kullanıcı ayarı yoksa */
 setTimeout(()=>{if(document.body.classList.contains('mob')&&SET.hudS==null){SET.hudS=.82;try{hudLayout();}catch(e){}}},400);
@@ -11045,12 +11062,19 @@ const MOBQ=()=>document.body.classList.contains('mob');
 /* ilk açılışta telefona uygun varsayılanlar (kullanıcı değiştirmediyse) */
 setTimeout(()=>{if(!MOBQ()||SET.mobInit)return;SET.mobInit=1;SET.hideNormal=true;if(SET.filt==null||SET.filt===0)SET.filt=2;try{saveSet();}catch(e){}},1500);
 /* hasar sayıları: telefonda yalnız kritik ve büyük vuruşlar */
-{const _dn=dmgNum;dmgNum=function(x,z,v,type,crit,size,dx,dz){if(MOBQ()){if(typeof v==='string'&&!/^\+/.test(v))return;if(!crit&&type!=='heal'&&type!=='player'&&chance(.65))return;}return _dn(x,z,v,type,crit,size,dx,dz);};}
+{const _dn=dmgNum;dmgNum=function(x,z,v,type,crit,size,dx,dz){if(MOBQ()){if(typeof v==='string'&&!/^\+/.test(v))return;if(!crit&&type!=='heal'&&type!=='player')return;}return _dn(x,z,v,type,crit,size,dx,dz);};}
 /* düşman can barı: telefonda sıradan düşmanlarda sadece vurulduktan sonra 1.5 sn, ince */
 {const _dh6=dealHit;dealHit=function(e,s,m,o){if(e)e.lhT=performance.now();return _dh6(e,s,m,o);};}
 {const _ue=updateEnemies;updateEnemies=function(dt){_ue(dt);if(!MOBQ()||!Z)return;const now=performance.now();for(const e of Z.enemies){if(!e.bar||!e.bar.visible)continue;if(!e.boss&&!e.champ&&(e.rar||0)<2&&now-(e.lhT||0)>1500)e.bar.visible=false;if(!e.mbS){e.mbS=1;e.bar.scale.y=.55;}}};}
 /* yer etiketleri: telefonda uzaktaki büyülüleri de gizle (7 birimden yakın olunca göster) */
 setInterval(()=>{if(!MOBQ()||!Z||!Z.ground)return;for(const o of Z.ground){if(!o.el||o.kind!=='item'||!o.it||o.it.kind!=='gear')continue;if((o.it.rar||0)===1&&dist(o.x,o.z,P.x,P.z)>7)o.el.style.display='none';}},250);
+
+/* büyük ekran yazıları: telefonda 2.5 sn'de en fazla bir tane */
+{const _bm=bigMsg;let lt=0;bigMsg=function(t,c){if(MOBQ()){const n=performance.now();if(n-lt<2500)return;lt=n;}return _bm(t,c);};}
+/* telefonda biraz daha parlak ve net görüntü */
+setInterval(()=>{if(MOBQ()&&renderer.toneMappingExposure<1.45)renderer.toneMappingExposure=1.45;},2000);
+/* doku keskinliği: telefonda en yüksek anizotropi */
+setTimeout(()=>{if(!MOBQ())return;const mx=renderer.capabilities.getMaxAnisotropy();for(const k in PBRT)PBRT[k].anisotropy=mx;},3000);
 
 })();
 </script>
