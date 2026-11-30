@@ -1102,6 +1102,32 @@ body.mob #xhud2 .xs{width:30px;height:30px}body.mob #xhud2 .xs svg{width:16px;he
 .khr{display:flex;flex-direction:column;align-items:center;gap:4px}.khr small{color:#998a70;font-size:11px;text-align:center}
 .khrep{background:rgba(10,6,4,.55);border:1px solid #3a2a18;border-radius:10px;padding:10px;font-size:12.5px;display:flex;flex-direction:column;gap:4px;color:#d8ccb0}
 .khd{display:flex;gap:14px}.khd .up{color:#5fef6a}.khd .dn{color:#ff6a5a}
+/* ===== Sezon 1 ===== */
+#s1title{display:block;width:min(560px,82vw);margin:0 auto -6px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(255,80,20,.25));animation:s1glow 4s ease-in-out infinite}
+#startO h1.s1h{font-size:clamp(16px,2.6vw,24px)!important;letter-spacing:.35em;opacity:.8;margin:2px 0 8px}
+@keyframes s1glow{50%{filter:drop-shadow(0 6px 18px rgba(0,0,0,.8)) drop-shadow(0 0 34px rgba(255,90,20,.45))}}
+#s1fx{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.5s;background:radial-gradient(ellipse at 50% 120%,rgba(255,70,10,.18),transparent 60%),linear-gradient(180deg,rgba(60,20,8,.25),transparent 40%)}
+body.s1storm #s1fx{opacity:1}
+#s1fx i{position:absolute;inset:-50%;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#ffb070,transparent),radial-gradient(1px 1px at 70% 10%,#ff8a40,transparent),radial-gradient(2px 2px at 40% 70%,#ffd0a0,transparent),radial-gradient(1px 1px at 85% 55%,#ff9a50,transparent),radial-gradient(1.5px 1.5px at 10% 85%,#c8c0b8,transparent);background-size:180px 180px;animation:s1fall 6s linear infinite;opacity:.75}
+#s1fx i+i{background-size:260px 260px;animation-duration:9s;opacity:.5}
+@keyframes s1fall{to{transform:translate(-90px,180px)}}
+.s1splash{position:fixed;left:50%;top:13%;transform:translateX(-50%);z-index:30;pointer-events:none;animation:s1sp 3.2s ease forwards}.s1splash img{width:min(420px,60vw);filter:drop-shadow(0 4px 14px #000)}
+@keyframes s1sp{0%{opacity:0;transform:translateX(-50%) scale(.9)}15%{opacity:1;transform:translateX(-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-12px)}}
+.s1p{display:flex;flex-direction:column;gap:9px}.s1hd{width:min(520px,100%);align-self:center;margin:-6px 0 -4px}
+.s1st{display:flex;justify-content:center;gap:18px;font-size:13px;color:#d8c8a8}.s1st b{color:#ff9a50}
+.s1bar{height:6px;border-radius:4px;background:#24160c;overflow:hidden}.s1bar i{display:block;height:100%;background:linear-gradient(90deg,#a02010,#ff7a30,#ffc070)}
+.s1j{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px}
+.s1q{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;background:rgba(20,12,8,.7);border:1px solid #3a2416}
+.s1q em{font:700 15px Cinzel,serif;color:#8a6040;width:20px;text-align:center;font-style:normal}.s1q>div{flex:1;display:flex;flex-direction:column}.s1q b{color:#f0d0a0;font-size:13px}.s1q small{color:#a89878;font-size:11px}.s1q .rw{color:#ff9a50}
+.s1q.ok{border-color:#ff7a30;box-shadow:0 0 10px rgba(255,100,30,.3)}.s1q.cl{opacity:.55}.s1q .ck{color:#5fef6a;font-weight:900}
+.s1sh{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}.s1sh .btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}.s1sh small{font-size:10.5px;opacity:.8}.s1sh i{font-style:normal;color:#ff9a50;font-size:11px}
+#s1btn{position:fixed;left:calc(var(--sl,0px) + 8px);top:calc(var(--st,0px) + 150px);z-index:6;width:86px;padding:0;border:0;background:none;opacity:.75;cursor:pointer}#s1btn img{width:100%;display:block;filter:drop-shadow(0 2px 4px #000)}
+#s1btn u{position:absolute;right:-2px;top:-4px;min-width:16px;height:16px;border-radius:8px;background:#ff5a20;color:#fff;font:700 10px/16px sans-serif;text-decoration:none;text-align:center}#s1btn u:empty{display:none}#s1btn.rdy{opacity:1;animation:s1glow 2s infinite}
+#s1intro{position:fixed;inset:0;z-index:120;background:radial-gradient(ellipse at center,rgba(40,10,4,.88),rgba(0,0,0,.95));display:grid;place-items:center;padding:16px}
+#s1intro .in{max-width:640px;text-align:center;color:#e8dcc4;display:flex;flex-direction:column;align-items:center;gap:10px;max-height:94vh;overflow:auto}
+#s1intro img{width:min(560px,90vw)}#s1intro p{font-style:italic;color:#d8b890;margin:0}#s1intro ul{text-align:left;font-size:13px;margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}#s1intro li b{color:#ff9a50}#s1intro small{opacity:.6}
+.clw{display:flex;flex-direction:column;gap:7px;padding:8px 10px;border:1px solid #2a3a48;border-radius:10px;background:rgba(10,18,26,.5)}.clw small{color:#a8b8c0;font-size:11.5px}.clw a{color:#7fe0ff}
+.clw input{flex:1;min-width:160px;background:#0c0a08;border:1px solid #4a3a28;border-radius:7px;color:#eadfc8;padding:6px 9px;font:13px monospace}
 
 </style>
 </head>
@@ -10973,11 +10999,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='1.05';
+const KMVER='1.1';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 1.05 · bu sürümde</div>
- <ul><li><b>Kat Lordları</b> · Her bölümün 5, 10, 15, 20, 30, 35, 40, 45. katlarında bir lord: toplam 32. Halka, totem, hücum, gölge ikiz, taş yağmuru, zincir, ayna, zehir bahçesi. Her biri yenildiğinde kalıcı bir yetenek verir; dünya kademesi yükseldikçe yetenek ve ganimet büyür. Defter: H.</li><li><b>Külün On Mührü</b> · Kâhin Selvi'nin 10 parçalık görev serisi; ilk 5'i eşya rehberi. Her görev mitik şansını +%1, ilahi şansını +%0,1 kalıcı artırır. Defter: L.</li><li><b>Kül Kalesi ×3</b> · Çarşı Mahallesi, Kül Bahçeleri &amp; Mezarlık, Kanal Rıhtımı; 12 yeni NPC.</li><li><b>Yaşayan zindanlar</b> · Çatlaklar, moloz, çukurlar, merdivenli platformlar, kilit odalar, sırlar, patlayan fıçılar, balkon nişancıları, yüzlerce yeni eşya.</li><li><b>Hikâye ve ses</b> · 4 perdelik hikâye, sinematik açılış ve 1. perdenin seslendirmesi.</li><li><b>Kontroller</b> · K beceriler, P pasif, O ayarlar, L görevler, H lordlar · Kolda R3 beceriler, R3 basılı ayarlar. Y, V ve 5–9 artık kombo ile otomatik.</li></ul>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Sezon 1 · Kül Yağmurları</div>
+ <ul><li><b>Kül Fırtınası</b> · Zindanlarda aralıklarla kopar; gökten kor yağar, öldürdüklerin Kül Kristali ve fazladan ganimet bırakır.</li><li><b>Sezon Yolculuğu</b> · 10 adım, son adımda mitik eşya ve kalıcı mitik/ilahi şansı. Kristal Takası ile efsanevi sandıklar. Panel: U.</li><li><b>Bulut Kayıt</b> · Ayarlar → GitHub ile kayıtların her cihazda.</li><li><b>Kâhya Nedim</b> · 1000 altına odağını seç, bütün buildini o kursun.</li><li><b>Ferah ekran</b> · Bildirimler sağ şeritte, kare etkinlik simgeleri, katlanır günlük görevler.</li></ul>
  <button id="kmnewok">Mahzene in</button></div>`;document.body.appendChild(d);const ok=()=>{d.remove();try{localStorage.setItem('km_ver_seen',KMVER);}catch(e){}};d.querySelector('#kmnewok').onclick=ok;d.addEventListener('click',e=>{if(e.target===d)ok();});
   const iv=setInterval(()=>{if(!document.body.contains(d)){clearInterval(iv);return;}const g=navigator.getGamepads&&Array.from(navigator.getGamepads()).find(x=>x);if(g&&g.buttons[0]&&g.buttons[0].pressed){ok();clearInterval(iv);}},100);},1200);})();
 
@@ -12072,6 +12098,97 @@ function khSpawn(z){if(!z||z.khN)return;z.khN=1;const fp=freeSpot(z,46,46);const
  z.labels.push({x:fp.x,y:2.2,z:fp.z,t:'Kâhya Nedim',sub:'Build Ustası'});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:'Kâhya Nedim · buildini kur',g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);sfx('ui_tab');openX('kahya');}});}
 try{if(typeof TOWN!=='undefined'&&TOWN)khSpawn(TOWN);}catch(e){console.error(e);}
 {const _wn=w6Npcs;w6Npcs=function(z){const r=_wn.apply(this,arguments);try{khSpawn(z);}catch(e){}return r;};}
+
+/* ================= SEZON 1 · KÜL YAĞMURLARI ================= */
+const S1IMG=n=>ASSET_BASE+'season/'+n+'.webp';
+PERSIST.push('s1');
+function S1(){P.s1=P.s1||{kr:0,krT:0,rk:0,re:0,cl:[],shop:0};return P.s1;}
+/* 1) Başlık ekranı: sezon logosu */
+(function(){const st=document.querySelector('#startO>div');if(!st)return;const tag=st.querySelector('.tag');const im=document.createElement('img');im.id='s1title';im.src=S1IMG('s1_logo');im.alt='Kül Yağmurları · Sezon 1';
+ if(tag)tag.replaceWith(im);else st.prepend(im);const h=st.querySelector('h1');if(h)h.classList.add('s1h');
+ const p=st.querySelector('p');if(p)p.innerHTML='<b style="color:#ff9a50">Sezon 1 · Kül Yağmurları</b> başladı. Zindanlarda kül fırtınaları kopuyor; fırtınada öldürdüğün her şey <b>Kül Kristali</b> bırakır. Sezon Yolculuğu’nu bitir, kalıcı ödülleri topla.';})();
+/* 2) Kül Fırtınası: her zindan katında aralıklarla kopar */
+const S1F={t:40,on:0,e:0,acc:0};
+function s1fx(){let d=document.getElementById('s1fx');if(!d){d=document.createElement('div');d.id='s1fx';d.innerHTML='<i></i><i></i>';document.body.appendChild(d);}return d;}
+XTICK.push(dt=>{if(!P||MODE!=='play')return;const ind=inDungeon()&&!P.dead;
+ if(!ind){if(S1F.on){S1F.on=0;document.body.classList.remove('s1storm');}return;}
+ if(!S1F.on){S1F.t-=dt;if(S1F.t<=0){S1F.on=22;S1F.e=0;document.body.classList.add('s1storm');s1fx();s1Splash();sfx('vo_win');banner('Kül Fırtınası','22 saniye · öldürdüğün her şey Kül Kristali bırakır, ganimet bollaşır');}}
+ else{S1F.on-=dt;S1F.e-=dt;if(S1F.e<=0){S1F.e=1.3;for(let i=0;i<2;i++){const an=R(0,6.28),d=R(2,7);const x=P.x+Math.cos(an)*d,z=P.z+Math.sin(an)*d;if(!blocked(x,z,.2))after(i*.3,()=>{tele({shape:'circle',x,z,r:1.3,delay:1.15,dmg:ST.maxHp*.045,el:'fire',own:'e',src:null,net:1,col:0xff5a20,onRes:()=>{smoke(x,.1,z,4);}});flashFx(x,6,z,0xff7a30,.7,.5);});}}
+  if(S1F.on<=0){S1F.on=0;S1F.t=R(55,85);document.body.classList.remove('s1storm');if(S1F.acc){llPush(`<b style="color:#ff9a50">Fırtına dindi</b> · +${S1F.acc} Kül Kristali`);S1F.acc=0;}save();}}});
+function s1Splash(){const d=document.createElement('div');d.className='s1splash';d.innerHTML=`<img src="${S1IMG('s1_smoke')}">`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200);}
+{const _ke=killEnemy;killEnemy=function(e,s,info){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&S1F.on>0&&!e.summon){const S=S1();const n=e.boss?20:e.rar>=2?5:1;S.kr+=n;S.krT+=n;S.rk++;S1F.acc+=n;if(e.rar>=2||e.boss)S.re++;
+ if(chance(e.boss?1:e.rar>=2?.35:.06))dropItem(makeGear(Math.max(2,Z.alvl||P.lvl),chance(.25)?3:2),e.x,e.z);
+ if(n>=5)llPush(`<b style="color:#ff9a50">+${n} Kül Kristali</b>`);}}catch(err){}return r;};}
+/* 3) Sezon Yolculuğu: 10 adım */
+const S1J=[
+ {n:'İlk Kül',d:'Kül Fırtınasında 25 düşman öldür',v:S=>[S.rk,25],r:{g:300,wis:3}},
+ {n:'Derinlere',d:'5. kata ulaş',v:()=>[P.maxFloor||1,5],r:{g:400,mat:{demir:20}}},
+ {n:'Kristal Toplayıcı',d:'Toplam 60 Kül Kristali topla',v:S=>[S.krT,60],r:{g:500,gear:2}},
+ {n:'Lord Avcısı',d:'Bir Kat Lordunu devir',v:()=>[Object.keys(P.lords||{}).length,1],r:{g:600,mat:{ruh:10}}},
+ {n:'Fırtına Çocuğu',d:'Kül Fırtınasında 150 düşman öldür',v:S=>[S.rk,150],r:{g:800,gear:3}},
+ {n:'Dökümhane Kapısı',d:'15. kata ulaş',v:()=>[P.maxFloor||1,15],r:{g:1000,wis:8,mat:{kor:3}}},
+ {n:'Üç Taç',d:'3 Kat Lordunu devir',v:()=>[Object.keys(P.lords||{}).length,3],r:{g:1400,gear:3}},
+ {n:'Fırtınanın Gözü',d:'Fırtınada 12 seçkin ya da patron öldür',v:S=>[S.re,12],r:{g:1800,mat:{sir:2},my:.5}},
+ {n:'Katedralin Eşiği',d:'25. kata ulaş',v:()=>[P.maxFloor||1,25],r:{g:2500,gear:4}},
+ {n:'Kül Taşıyıcı',d:'8 Kat Lordunu devir',v:()=>[Object.keys(P.lords||{}).length,8],r:{g:5000,myth:1,my:1,dv:.1}}];
+function s1Claim(i){const S=S1(),q=S1J[i];if(S.cl.includes(i))return;const[a,b]=q.v(S);if(a<b)return;S.cl.push(i);const r=q.r;
+ if(r.g)P.gold+=Math.round(r.g*(1+P.lvl*.05));if(r.wis)P.cur.wis=(P.cur.wis||0)+r.wis;if(r.mat)for(const k in r.mat)P.mats[k]=(P.mats[k]||0)+r.mat[k];
+ if(r.gear)P.inv.push(makeGear(Math.max(2,P.lvl+1),r.gear));if(r.myth)P.inv.push(makeMythic(Math.max(3,P.lvl+2)));
+ if(r.my||r.dv){P.qb=P.qb||{my:0,dv:0};P.qb.my=+(P.qb.my+(r.my||0)).toFixed(2);P.qb.dv=+(P.qb.dv+(r.dv||0)).toFixed(2);}
+ sfx('myth');bigMsg('SEZON · '+q.n,'#ff9a50');save();renderPanel();}
+const S1SHOP=[['Kül Sandığı','Seviyene göre efsanevi eşya',40,()=>P.inv.push(makeGear(Math.max(2,P.lvl+1),3))],['Sarı Sandık','Üç nadir eşya',15,()=>{for(let i=0;i<3;i++)P.inv.push(makeGear(Math.max(2,P.lvl+1),2));}],['Bilge Parşömenleri','10 tanımlama parşömeni',8,()=>{P.cur.wis=(P.cur.wis||0)+10;}],['Kor Yığını','4 kor, 10 ruh',20,()=>{P.mats.kor=(P.mats.kor||0)+4;P.mats.ruh=(P.mats.ruh||0)+10;}]];
+XP.s1={t:'Sezon 1 · Kül Yağmurları',html(){const S=S1();const done=S.cl.length;
+ let h=`<div class="s1p"><img class="s1hd" src="${S1IMG('s1_banner')}"><div class="s1st"><span><b>${S.kr}</b> Kül Kristali</span><span>Yolculuk <b>${done}/10</b></span><span>Fırtına öldürmesi <b>${S.rk}</b></span></div><div class="s1bar"><i style="width:${done*10}%"></i></div><div class="s1j">`;
+ S1J.forEach((q,i)=>{const[a,b]=q.v(S);const ok=a>=b,cl=S.cl.includes(i);const r=q.r;const rw=[r.g?Math.round(r.g*(1+P.lvl*.05))+' altın':'',r.wis?r.wis+' parşömen':'',r.gear?['','','nadir eşya','efsanevi eşya','eşsiz eşya'][r.gear]:'',r.myth?'MİTİK eşya':'',r.mat?Object.entries(r.mat).map(([k,v])=>v+' '+k).join(', '):'',r.my?'mitik şansı +%'+r.my:'',r.dv?'ilahi şansı +%'+r.dv:''].filter(Boolean).join(' · ');
+  h+=`<div class="s1q${cl?' cl':ok?' ok':''}"><em>${i+1}</em><div><b>${esc(q.n)}</b><small>${esc(q.d)} · ${Math.min(a,b)}/${b}</small><small class="rw">${rw}</small></div>${cl?'<span class="ck">✓</span>':ok?`<button class="btn sm pri" data-s1c="${i}">Al</button>`:''}</div>`;});
+ h+=`</div><div class="sub">Kül Kristali Takası</div><div class="s1sh">${S1SHOP.map((x,i)=>`<button class="btn sm" data-s1s="${i}" ${S.kr<x[2]?'disabled':''}><b>${x[0]}</b><small>${x[1]}</small><i>${x[2]} kristal</i></button>`).join('')}</div></div>`;return h;},
+ bind(B){B.querySelectorAll('[data-s1c]').forEach(b=>b.onclick=()=>s1Claim(+b.dataset.s1c));B.querySelectorAll('[data-s1s]').forEach(b=>b.onclick=()=>{const S=S1(),x=S1SHOP[+b.dataset.s1s];if(S.kr<x[2])return;if(invCnt()>=INV_MAX-2){msg('Çanta dolu');return;}S.kr-=x[2];x[3]();sfx('gold');save();renderPanel();});}};
+addEventListener('keydown',e=>{if(MODE==='play'&&!e.repeat&&e.code==='KeyU'){if(PANEL==='x'&&XK==='s1')closePanel();else openX('s1');}});
+setTimeout(()=>{try{if(!CMDS.some(c=>c[1]==='Sezon 1'))CMDS.unshift(['✹','Sezon 1','U',()=>openX('s1')]);}catch(e){}},800);
+/* hazır ödül varsa küçük uyarı */
+setInterval(()=>{try{if(MODE!=='play'||!P)return;const S=S1();const n=S1J.filter((q,i)=>!S.cl.includes(i)&&q.v(S)[0]>=q.v(S)[1]).length;let b=document.getElementById('s1btn');if(!b){b=document.createElement('button');b.id='s1btn';b.innerHTML=`<img src="${S1IMG('s1_full')}"><u></u>`;b.onclick=()=>openX('s1');document.body.appendChild(b);}b.querySelector('u').textContent=n||'';b.classList.toggle('rdy',n>0);}catch(e){}},1000);
+/* 4) sezon açılış ekranı (bir kez) */
+setTimeout(()=>{let s=null;try{s=localStorage.getItem('km_s1_seen');}catch(e){}if(s)return;const go=()=>{if(MODE!=='play'||document.getElementById('kmnew')){setTimeout(go,1500);return;}
+ const d=document.createElement('div');d.id='s1intro';d.innerHTML=`<div class="in"><img src="${S1IMG('s1_full')}"><p>Gökyüzü yine yanıyor. Kül, zindanların içine yağmaya başladı ve mahzen her fırtınada biraz daha cömert, biraz daha acımasız.</p><ul><li><b>Kül Fırtınası</b> · Her zindan katında aralıklarla kopar. Gökten kor yağar; fırtınada öldürdüğün düşmanlar Kül Kristali ve fazladan ganimet bırakır.</li><li><b>Sezon Yolculuğu</b> · 10 adım. Son adım mitik eşya ve kalıcı mitik/ilahi şansı verir.</li><li><b>Kristal Takası</b> · Kristalleri efsanevi sandığa, parşömene ve malzemeye çevir.</li><li><b>Bulut Kayıt</b> · Ayarlar’dan GitHub ile kayıtlarını cihazlar arasında taşı.</li></ul><button class="btn pri">Fırtınaya yürü</button><small>U · Sezon paneli</small></div>`;document.body.appendChild(d);
+ d.querySelector('button').onclick=()=>{d.remove();try{localStorage.setItem('km_s1_seen','1');}catch(e){}};};go();},2500);
+
+/* ================= BULUT KAYIT · GitHub Gist (oyuncunun kendi hesabı) ================= */
+const CL={tok:'',gid:'',auto:true,last:0,busy:0,st:''};
+try{const o=JSON.parse(localStorage.getItem('km_cloud')||'{}');Object.assign(CL,o);}catch(e){}
+function clSave(){try{localStorage.setItem('km_cloud',JSON.stringify({tok:CL.tok,gid:CL.gid,auto:CL.auto,last:CL.last}));}catch(e){}}
+const CL_DESC='Kül Mahzeni · Bulut Kayıt',CL_FILE='kul-mahzeni-kayit.json';
+async function clApi(path,opt={}){const r=await fetch('https://api.github.com'+path,Object.assign({},opt,{headers:Object.assign({'Authorization':'Bearer '+CL.tok,'Accept':'application/vnd.github+json'},opt.body?{'Content-Type':'application/json'}:{})}));
+ if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(r.status===401?'Anahtar geçersiz ya da süresi dolmuş':r.status===404?'Gist bulunamadı (anahtarda "gist" izni var mı?)':'GitHub '+r.status+' '+t.slice(0,80));}return r.json();}
+function clPack(){if(MODE==='play')try{save();}catch(e){}const o={v:1,t:Date.now(),slots:{},set:null};for(let i=0;i<NSLOT;i++){const s=localStorage.getItem(slotKey(i));if(s)o.slots[i]=s;}o.set=localStorage.getItem('km2set');return JSON.stringify(o);}
+async function clFind(){if(CL.gid)return CL.gid;for(let p=1;p<=5;p++){const L=await clApi('/gists?per_page=100&page='+p);const g=L.find(x=>x.description===CL_DESC&&x.files&&x.files[CL_FILE]);if(g){CL.gid=g.id;clSave();return g.id;}if(L.length<100)break;}return null;}
+async function clUp(quiet){if(!CL.tok||CL.busy)return;CL.busy=1;clSt('Yükleniyor…');try{const content=clPack();const id=await clFind();
+ if(id)await clApi('/gists/'+id,{method:'PATCH',body:JSON.stringify({files:{[CL_FILE]:{content}}})});
+ else{const g=await clApi('/gists',{method:'POST',body:JSON.stringify({description:CL_DESC,public:false,files:{[CL_FILE]:{content}}})});CL.gid=g.id;}
+ CL.last=Date.now();clSave();clSt('Buluta kaydedildi · '+new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}));if(!quiet)msg('<b style="color:#7fe0ff">☁ Bulut kayıt güncellendi</b>');}
+ catch(e){clSt('Hata: '+e.message);if(!quiet)msg('Bulut kayıt hatası: '+esc(e.message));}finally{CL.busy=0;}}
+async function clDown(){if(!CL.tok||CL.busy)return;CL.busy=1;clSt('İndiriliyor…');try{const id=await clFind();if(!id)throw new Error('Bulutta kayıt yok, önce yükle');const g=await clApi('/gists/'+id);const f=g.files[CL_FILE];
+ let txt=f.content;if(f.truncated){txt=await (await fetch(f.raw_url)).text();}const o=JSON.parse(txt);
+ const when=new Date(o.t).toLocaleString('tr-TR');const n=Object.keys(o.slots||{}).length;
+ if(!confirm(`Buluttaki kayıt: ${n} karakter · ${when}\nBu cihazdaki kayıtların yerine geçsin mi?`)){clSt('İptal edildi');return;}
+ for(let i=0;i<NSLOT;i++){if(o.slots[i])localStorage.setItem(slotKey(i),o.slots[i]);}if(o.set)localStorage.setItem('km2set',o.set);
+ CL.last=Date.now();clSave();clSt('Buluttan alındı · yeniden yükleniyor');setTimeout(()=>location.reload(),700);}
+ catch(e){clSt('Hata: '+e.message);}finally{CL.busy=0;}}
+function clSt(t){CL.st=t;const e=document.getElementById('clst');if(e)e.textContent=t;}
+function cloudHTML(){return`<div class="sub">☁ Bulut Kayıt · GitHub</div><div class="clw">
+ <small>Kayıtların GitHub hesabındaki <b>gizli bir Gist</b>’te tutulur; iPad, telefon, her cihazda aynı karakter. Bir kez anahtar oluştur: <a href="https://github.com/settings/tokens/new?scopes=gist&description=Kul%20Mahzeni%20Kayit" target="_blank" rel="noopener">github.com → yeni anahtar (yalnızca “gist” izni)</a>, kopyala, aşağı yapıştır. Anahtar yalnızca bu cihazda saklanır.</small>
+ <div class="row"><input id="cltok" type="password" placeholder="ghp_… anahtarını yapıştır" value="${CL.tok?'••••••••••••':''}" autocomplete="off"><button class="btn sm" data-cl="link">${CL.tok?'Değiştir':'Bağla'}</button>${CL.tok?'<button class="btn sm" data-cl="off">Çıkış</button>':''}</div>
+ ${CL.tok?`<div class="row"><button class="btn sm pri" data-cl="up">☁↑ Buluta kaydet</button><button class="btn sm" data-cl="down">☁↓ Buluttan al</button><button class="btn sm${CL.auto?' pri':''}" data-cl="auto">Otomatik: ${CL.auto?'açık':'kapalı'}</button></div>`:''}
+ <small id="clst">${esc(CL.st||(CL.last?'Son eşitleme: '+new Date(CL.last).toLocaleString('tr-TR'):''))}</small></div>`;}
+{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+cloudHTML();};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cl]');if(!b)return;const k=b.dataset.cl;
+ if(k==='link'){const v=(document.getElementById('cltok').value||'').trim();if(!v||/^•+$/.test(v)){clSt('Önce anahtarı yapıştır');return;}CL.tok=v;CL.gid='';clSave();clSt('Bağlanıyor…');clApi('/user').then(u=>{clSt('Bağlandı: '+u.login);renderPanel();return clFind();}).catch(er=>{clSt('Hata: '+er.message);CL.tok='';clSave();});}
+ if(k==='off'){CL.tok='';CL.gid='';clSave();clSt('Bağlantı kesildi');renderPanel();}
+ if(k==='up')clUp();if(k==='down')clDown();if(k==='auto'){CL.auto=!CL.auto;clSave();renderPanel();}});
+/* otomatik: oyundayken 4 dakikada bir ve uygulamadan çıkarken */
+setInterval(()=>{if(CL.tok&&CL.auto&&MODE==='play'&&Date.now()-CL.last>240000)clUp(true);},30000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&CL.tok&&CL.auto&&MODE==='play'&&Date.now()-CL.last>20000)clUp(true);});
+/* başlık ekranında hızlı erişim */
+(function(){const r=document.querySelector('#startO .row');if(!r)return;const b=document.createElement('button');b.className='btn';b.textContent='☁ Bulut';b.onclick=()=>{if(!CL.tok){const t=prompt('GitHub anahtarı (yalnızca "gist" izni). Oluşturmak için: github.com/settings/tokens');if(!t)return;CL.tok=t.trim();CL.gid='';clSave();}clDown();};r.appendChild(b);})();
 
 })();
 </script>
