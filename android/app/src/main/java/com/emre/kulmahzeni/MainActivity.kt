@@ -54,7 +54,6 @@ class MainActivity : AppCompatActivity() {
 
         web = WebView(this).apply {
             setBackgroundColor(0xFF0D0805.toInt())
-            setLayerType(View.LAYER_TYPE_HARDWARE, null)
             isFocusable = true
             isFocusableInTouchMode = true
             overScrollMode = View.OVER_SCROLL_NEVER
@@ -69,7 +68,7 @@ class MainActivity : AppCompatActivity() {
             allowFileAccess = false
             allowContentAccess = false
             cacheMode = WebSettings.LOAD_DEFAULT
-            loadWithOverviewMode = true
+            loadWithOverviewMode = false
             useWideViewPort = true
             setSupportZoom(false)
             builtInZoomControls = false
@@ -93,6 +92,7 @@ class MainActivity : AppCompatActivity() {
             override fun onConsoleMessage(m: ConsoleMessage): Boolean = true
         }
         setContentView(web)
+        WebView.setWebContentsDebuggingEnabled(false)
         if (savedInstanceState != null) web.restoreState(savedInstanceState)
         else web.loadUrl("https://$HOST/index.html")
 

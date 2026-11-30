@@ -936,6 +936,23 @@ body.mob #padhint{bottom:auto;top:calc(62px + env(safe-area-inset-top))}
 body.mob #cmdO .cg{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 body.mob #sarad{transform:scale(.85)}
 body.mobs #sabar{top:74px!important}body.mob:not(.mobs) #sabar{top:78px!important}
+/* ================= TELEFON: MİNİMAL HUD ================= */
+body.mob #xhud{opacity:.9}body.mob #xhud .xc{font-size:11px!important;padding:3px 8px!important;line-height:1.2!important}
+body.mob #xhud .xc{background:rgba(10,6,4,.45)!important;border-color:rgba(255,200,140,.18)!important;backdrop-filter:none}
+body.mob #mmw{transform:scale(.72);transform-origin:100% 0;opacity:.82}
+body.mob #xqt{transform:scale(.78);transform-origin:100% 0;opacity:.7}
+body.mob #xqt:active{opacity:1}
+body.mob #plate{transform:scale(.82);transform-origin:0 0;opacity:.9}
+body.mob #bCodex{left:calc(132px + env(safe-area-inset-left))!important;opacity:.8}
+body.mob #msgs{font-size:12px!important;opacity:.92}
+body.mob #banner{font-size:80%!important}
+body.mob #info,body.mob #kmver{display:none!important}
+body.mob #tsk .sk,body.mob #tsk button{opacity:.92}
+body.mob #xact>*,body.mob #pka{opacity:.78;background:rgba(14,8,5,.55)!important}
+body.mob #sabar button{background:radial-gradient(circle at 50% 35%,rgba(40,28,20,.6),rgba(10,6,4,.7))!important}
+body.mob #hud .dia{opacity:.78}
+body.mob #labels>*{opacity:.85}
+body.mob #grain{display:none}
 
 </style>
 </head>
@@ -10997,6 +11014,11 @@ if(IS_APK){document.documentElement.classList.add('apk');
 /* ---------- telefon düzeni: sol kenar joystick'e boş, düğmeler kenarlara toplanır ---------- */
 function mobLayout(){const ph=(MOBILE||IS_APK)&&Math.min(innerWidth,innerHeight)<=560;document.body.classList.toggle('mob',ph);document.body.classList.toggle('mobs',ph&&innerHeight<=400);}
 addEventListener('resize',()=>setTimeout(mobLayout,60));addEventListener('orientationchange',()=>setTimeout(mobLayout,300));setTimeout(mobLayout,100);setInterval(mobLayout,3000);
+/* APK: keskin çözünürlük + HUD yerleşimini garantiye al */
+if(IS_APK){const pr=Math.min(devicePixelRatio||1,1.75);renderer.setPixelRatio(pr);try{DRS.base=pr;DRS.pr=pr;}catch(e){}resize();
+ [200,700,1500,3000,6000].forEach(t=>setTimeout(()=>{try{resize();hudLayout();mobLayout();}catch(e){}},t));}
+/* telefon: HUD ölçeği küçük (oyun alanı büyük) — kullanıcı ayarı yoksa */
+setTimeout(()=>{if(document.body.classList.contains('mob')&&SET.hudS==null){SET.hudS=.82;try{hudLayout();}catch(e){}}},400);
 
 })();
 </script>
