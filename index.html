@@ -1227,6 +1227,7 @@ body.ofke5 #vig{box-shadow:inset 0 0 130px rgba(255,40,10,.5)!important}body.cc5
 .lbl{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lootlog .ll{overflow-wrap:anywhere}
 .inv5{width:max-content;max-width:92vw}.inv5 small{display:block;white-space:normal}
 .pb5{position:fixed;z-index:5;width:46px;height:4px;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);border:1px solid rgba(160,200,230,.5);border-radius:2px;pointer-events:none;display:none}.pb5 i{display:block;height:100%;background:linear-gradient(90deg,#9fd8ff,#e8f6ff)}.pb5.brk{border-color:#fff;box-shadow:0 0 8px #bfe8ff}.pb5.brk i{background:#fff}
+body.mob #sT{opacity:.7}
 
 </style>
 </head>
@@ -12597,8 +12598,8 @@ if(SET.la!=null)CLA.m=SET.la;
 (function(){const m2=document.createElement('button');m2.id='mpot2';m2.innerHTML='<i></i><b></b>';document.body.appendChild(m2);
  m2.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(1);m2.classList.remove('hit');void m2.offsetWidth;m2.classList.add('hit');});
  setInterval(()=>{const a=document.getElementById('mpot');const show=a&&a.style.display!=='none';m2.style.display=show?'flex':'none';if(!show||!HTH)return;
-  const T=HTH,z=Math.round(38*T.u);const x=T.bx-T.R2-T.util/2-16*T.u-z/2,y1=T.by+4*T.u,y2=y1-z-12*T.u;
-  a.style.cssText+=`;left:${x-z/2}px;top:${y1-z/2}px;right:auto;bottom:auto;width:${z}px;height:${z}px`;m2.style.left=(x-z/2)+'px';m2.style.top=(y2-z/2)+'px';m2.style.width=z+'px';m2.style.height=z+'px';
+  const T=HTH,z=Math.round(38*T.u*.8);const P2=(ang)=>[T.bx+Math.cos(ang*Math.PI/180)*T.R2,T.by-Math.sin(ang*Math.PI/180)*T.R2];const[x1,y1]=P2(152),[xm,y2]=P2(133);const x=x1;
+  a.style.cssText+=`;left:${x1-z/2}px;top:${y1-z/2}px;right:auto;bottom:auto;width:${z}px;height:${z}px`;m2.style.left=(xm-z/2)+'px';m2.style.top=(y2-z/2)+'px';m2.style.width=z+'px';m2.style.height=z+'px';
   const n=P&&P.fl?P.fl[1]:0;m2.querySelector('b').textContent=n;m2.classList.toggle('empty',n<1);},300);})();
 /* takla güvenliği: takla bölünürse gövde konumu sıfırlanır */
 XTICK.push(()=>{try{if(P&&P.rig&&!(P.roll>0)){const Y=P.rig.yaw;if(Y.position.x||Y.position.y||Y.position.z){Y.position.set(0,0,0);P.rig.body.scale.set(1,1,1);}if(P.rig.body.rotation.x&&!P.leap)P.rig.body.rotation.x=0;}}catch(e){}});
@@ -13027,9 +13028,7 @@ XTICK.push(dt=>{if(!P||!P.rig)return;const on=P.buff.ofke>0;P.rig.root.scale.set
 /* ===== ÇAKIŞMA ÖNLEME ===== */
 /* büyük yazılar tek sırada: aynı anda en fazla 1 büyük ortalı yazı, diğerleri yukarı kayar */
 setInterval(()=>{const L=[...document.querySelectorAll('.inv5,.ph5,.ach5,#w1title')].filter(x=>x.isConnected);L.forEach((el,i)=>{el.style.marginTop=(i*64)+'px';});},120);
-/* mobil podlar: mana küresi ya da alt barla çakışırsa yukarı al */
-setInterval(()=>{try{const hr=document.getElementById('hR');if(!hr)return;const R0=hr.getBoundingClientRect();for(const id of['mpot','mpot2']){const b=document.getElementById(id);if(!b||b.style.display==='none')continue;const r=b.getBoundingClientRect();
- if(r.right>R0.left+10&&r.left<R0.right&&r.bottom>R0.top+20){b.style.top=(R0.top-r.height-(id==='mpot2'?r.height+14:6))+'px';}}}catch(e){}},500);
+
 
 /* ================= v1.7 · kalan 10 öneri ================= */
 /* 1) SİLAH AĞIRLIĞI: hafif / orta / ağır */
