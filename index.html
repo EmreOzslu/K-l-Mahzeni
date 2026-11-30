@@ -8847,6 +8847,7 @@ function goTown(){if(Z===TOWN)return;P.ret=Z.kind!=='town'?{x:P.x,z:P.z}:null;sw
 function returnToDungeon(){if(!DZ)return;switchZone(DZ,P.ret||DZ.start);sfx('portal');}
 function townPortal(){if(P.dead)return;if(Z.kind==='town'){returnToDungeon();return;}if(P.tpCast>0)return;P.tpCast=.9;ringFx(P.x,P.z,0x3fe0cc,.3,1.5,.9);sfx('portal');msg('Portal açılıyor…');}
 function cine(t){const c=$('#cine');c.classList.add('on');cam.zoomT=.78;setTimeout(()=>{c.classList.remove('on');cam.zoomT=1;},t*1000);}
+let RLB=null;
 function playerDie(){if(P.dead)return;rumble(1,1,600);P.dead=true;P.hp=0;sfx('die');sfx('p_die');after(.8,()=>sfx('vo_lose'));shake(.6);if(P.riding)dismount();const xl=Math.floor(P.xp*.08),gl=Math.floor(P.gold*.1);P.xp-=xl;P.gold-=gl;
  $('#deadT').textContent=`${P.lastKiller?P.lastKiller+' seni öldürdü. ':''}${xl} tecrübe ve ${gl} altın kaybettin.`;P.deathF=Z.kind==='dungeon'?Z.floor:0;{const b=$('#bCk');if(P.deathF){const c=Math.min(ckptOf(P.deathF),P.ckpt[floorAct(P.deathF)]||1);b.dataset.f=c;b.textContent=`Kontrol noktasından devam · ${floorFF(c)}. kat`;b.classList.remove('hide');}else b.classList.add('hide');}$('#deadO').classList.remove('hide');for(let i=0;i<6;i++)spawnDebris(P.x,1,P.z,R(-3,3),R(3,6),R(-3,3),'gore',0x6a0a0a);P.rig.root.visible=false;save();}
 function respawn(){P.dead=false;P.rig.root.visible=true;calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;P.ail={chill:0,frozen:0,ign:0,ignD:0,shock:0};P.ret=null;$('#deadO').classList.add('hide');switchZone(TOWN,{x:23.5,z:23.5});}
@@ -8910,9 +8911,9 @@ function updatePlayer(dt){const K=INP.keys;
   if(d.back){d.vt-=dt;if(d.vt<=0&&d.volley>0){d.vt=.05;d.volley--;const e=nearestEnemy(P.x,P.z,12);const a=e?Math.atan2(e.x-P.x,e.z-P.z):Math.atan2(-d.dx,-d.dz);P.face=a;spawnProj({kind:'arrow',x:P.x,z:P.z,y:1.2,ang:a+R(-.1,.1),spd:24,life:.7,own:'p',s:d.s,r:.28,pierce:0,bounce:0});sfx('arrow');}}
   else for(const e of Z.enemies){if(e.dead||d.hit.has(e))continue;if(dist(e.x,e.z,P.x,P.z)<d.w/2+e.r+.3){d.hit.add(e);dealHit(e,d.s,1,{fx:P.x-d.dx,fz:P.z-d.dz,kb:4});}}
   if(d.t<=0)P.dashS=null;}
- else if(P.roll>0){P.roll-=dt;const rk=Math.max(0,Math.min(1,1-P.roll/.34));const rv=rk<.8?1.12:lerp(1.12,.42,(rk-.8)/.2);const rs=13*ST.rollDist*(hasM('ghost')?1.15:1)*rv;moveEnt(P,P.rdx*rs*dt,P.rdz*rs*dt,.3);{const B=P.rig.body,Y=P.rig.yaw;if(P.rig.gm){B.rotation.x=0;Y.position.y=Math.sin(rk*Math.PI)*.12;Y.position.x=0;Y.position.z=0;}else{const a=rk*Math.PI*2,h=.55;B.rotation.x=a;Y.position.y=h-h*Math.cos(a)+Math.sin(rk*Math.PI)*.1;const f=-h*Math.sin(a),yr=Y.rotation.y;Y.position.x=Math.sin(yr)*f;Y.position.z=Math.cos(yr)*f;}}
+ else if(P.roll>0){P.roll-=dt;const rk=Math.max(0,Math.min(1,1-P.roll/.34));const rv=rk<.8?1.12:lerp(1.12,.42,(rk-.8)/.2);const rs=13*ST.rollDist*(hasM('ghost')?1.15:1)*rv;moveEnt(P,P.rdx*rs*dt,P.rdz*rs*dt,.3);{const B=P.rig.body,Y=P.rig.yaw;if(P.rig.gm){B.rotation.x=0;Y.position.y=Math.sin(rk*Math.PI)*.12;Y.position.x=0;Y.position.z=0;}else{const a=rk*Math.PI*2,h=.72,tk=Math.sin(rk*Math.PI);B.rotation.x=a;B.scale.set(1,1-.22*tk,1-.12*tk);const f=-h*Math.sin(a),yr=Y.rotation.y;Y.position.set(Math.sin(yr)*f,0,Math.cos(yr)*f);try{P.rig.root.updateMatrixWorld(true);if(!RLB)RLB=new THREE.Box3();RLB.setFromObject(B);const gy=P.rig.root.position.y||0;Y.position.y=Math.max(0,gy-RLB.min.y+.01)+tk*.06;}catch(e){}}}
   if(ST.asp.alevizi&&chance(.4))hazard({x:P.x,z:P.z,r:.6,t:2.5,s:Object.assign(skillInst(P.load[0]||CLASSES[P.cls].load[0]),{}),mult:ST.asp.alevizi/100,own:'p',kind:'fire'});
-  if(P.roll<=0){P.rig.body.rotation.x=0;P.rig.yaw.position.set(0,0,0);if(ST.rollDmg)buff('golge',2,'Gölge Takla','#b090ff');}}
+  if(P.roll<=0){P.rig.body.rotation.x=0;P.rig.yaw.position.set(0,0,0);P.rig.body.scale.set(1,1,1);if(ST.rollDmg)buff('golge',2,'Gölge Takla','#b090ff');}}
  else if(spd>0&&(INP.mv.x||INP.mv.z)){moveEnt(P,INP.mv.x*spd*dt,INP.mv.z*spd*dt,.3);if(P.busy<=0&&!P.whirl&&!INP.padAim&&!(INP.mAim&&(INP.mDown||INP.rDown)))P.face=Math.atan2(INP.mv.x,INP.mv.z);P.moving=spd;
   P.stepT-=dt*spd;if(P.stepT<=0){P.stepT=P.riding?1.6:1.5;sfx(P.riding?'gallop':'step');if(P.riding&&P.mount==='aygir')for(let i=0;i<3;i++)PA.emit(P.x+R(-.3,.3),.2,P.z+R(-.3,.3),0,R(.5,1.5),0,R(.4,.8),R(.15,.3),pick(C_FIRE),-.3,1,-.4);}}
  else P.moving=0;
@@ -12543,7 +12544,7 @@ if(SET.la!=null)CLA.m=SET.la;
   a.style.cssText+=`;left:${x-z/2}px;top:${y1-z/2}px;right:auto;bottom:auto;width:${z}px;height:${z}px`;m2.style.left=(x-z/2)+'px';m2.style.top=(y2-z/2)+'px';m2.style.width=z+'px';m2.style.height=z+'px';
   const n=P&&P.fl?P.fl[1]:0;m2.querySelector('b').textContent=n;m2.classList.toggle('empty',n<1);},300);})();
 /* takla güvenliği: takla bölünürse gövde konumu sıfırlanır */
-XTICK.push(()=>{try{if(P&&P.rig&&!(P.roll>0)){const Y=P.rig.yaw;if(Y.position.x||Y.position.y||Y.position.z)Y.position.set(0,0,0);if(P.rig.body.rotation.x&&!P.leap)P.rig.body.rotation.x=0;}}catch(e){}});
+XTICK.push(()=>{try{if(P&&P.rig&&!(P.roll>0)){const Y=P.rig.yaw;if(Y.position.x||Y.position.y||Y.position.z){Y.position.set(0,0,0);P.rig.body.scale.set(1,1,1);}if(P.rig.body.rotation.x&&!P.leap)P.rig.body.rotation.x=0;}}catch(e){}});
 
 })();
 </script>
