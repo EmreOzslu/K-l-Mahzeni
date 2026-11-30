@@ -990,6 +990,27 @@ body.mob #labels>*{font-size:10px!important;opacity:.7}
 body.mob #mmw{opacity:.7}
 body.mob #styl,body.mob #streak{display:none!important}
 body.mob .dn{font-size:11px!important;opacity:.9}
+/* en sade telefon */
+body.mob #pTx,body.mob #lvN,body.mob #lvC,body.mob #lvS{display:none!important}
+body.mob #plate{opacity:.75!important}
+body.mob #xhud>.xc:nth-child(n+3){display:none!important}
+body.mob #xhud{opacity:.7}
+body.mob #mmw{transform:scale(.55)!important;opacity:.6!important}
+body.mob #bSet,body.mob #bMnt,body.mob #bFs,body.mob #bNet,body.mob #bSk2,body.mob #bPas2{opacity:.5}
+body.mob #banner{display:none!important}
+body.mob #labels .npc,body.mob #labels>div:not(.lbl){opacity:.55}
+body.mob.calm #sabar,body.mob.calm #xact{opacity:.18!important;transition:opacity .4s}
+body.mob:not(.calm) #sabar,body.mob:not(.calm) #xact{transition:opacity .2s}
+body.mob.noloot #pka{opacity:0!important;pointer-events:none}
+body.mob #vig{opacity:.2!important}
+#mpot{position:fixed;display:none;right:calc(14px + env(safe-area-inset-right));bottom:calc(178px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:2px solid #c0303a;background:radial-gradient(circle at 50% 35%,rgba(90,14,18,.85),rgba(20,4,6,.9));z-index:57;align-items:center;justify-content:center;padding:0;box-shadow:0 0 10px rgba(200,40,50,.45);touch-action:none}
+#mpot i{width:14px;height:20px;border-radius:3px 3px 8px 8px;background:linear-gradient(#ff5a5a,#a01020);box-shadow:0 0 8px #ff3a3a}
+#mpot b{position:absolute;right:-3px;bottom:-3px;font:700 10px/1 sans-serif;background:#120a06;color:#ffd0c0;border:1px solid #c0303a;border-radius:8px;padding:2px 4px}
+#mpot.empty{filter:grayscale(1) brightness(.5)}
+#mpot.low{animation:mpotP .8s infinite}
+#mpot.hit{animation:mpotH .25s}
+@keyframes mpotP{50%{box-shadow:0 0 22px #ff3a3a;transform:scale(1.08)}}
+@keyframes mpotH{50%{transform:scale(.85)}}
 
 </style>
 </head>
@@ -6511,7 +6532,7 @@ const SET={q:'auto',sound:true,hideNormal:false,pick:1};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
-const QL=SET.q==='auto'?(MOBILE?'mid':'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
+const QL=SET.q==='auto'?(MOBILE&&!/KulMahzeniAndroid/.test(navigator.userAgent)?'mid':'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
 const renderer=new THREE.WebGLRenderer({antialias:HIGH||/KulMahzeniAndroid/.test(navigator.userAgent),powerPreference:'high-performance',stencil:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?1.6:MID?1.3:1));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
@@ -11052,10 +11073,10 @@ if(IS_APK){document.documentElement.classList.add('apk');
 function mobLayout(){const ph=(MOBILE||IS_APK)&&Math.min(innerWidth,innerHeight)<=560;document.body.classList.toggle('mob',ph);document.body.classList.toggle('mobs',ph&&innerHeight<=400);}
 addEventListener('resize',()=>setTimeout(mobLayout,60));addEventListener('orientationchange',()=>setTimeout(mobLayout,300));setTimeout(mobLayout,100);setInterval(mobLayout,3000);
 /* APK: keskin çözünürlük + HUD yerleşimini garantiye al */
-if(IS_APK){const pr=Math.min(devicePixelRatio||1,2.25);renderer.setPixelRatio(pr);try{DRS.base=pr;DRS.pr=pr;}catch(e){}resize();
+if(IS_APK){const pr=Math.min(devicePixelRatio||1,HIGH?2:2.25);renderer.setPixelRatio(pr);try{DRS.base=pr;DRS.pr=pr;}catch(e){}resize();
  [200,700,1500,3000,6000].forEach(t=>setTimeout(()=>{try{resize();hudLayout();mobLayout();}catch(e){}},t));}
 /* telefon: HUD ölçeği küçük (oyun alanı büyük) — kullanıcı ayarı yoksa */
-setTimeout(()=>{if(document.body.classList.contains('mob')&&SET.hudS==null){SET.hudS=.82;try{hudLayout();}catch(e){}}},400);
+setTimeout(()=>{if(document.body.classList.contains('mob')&&SET.hudS==null){SET.hudS=.72;try{hudLayout();}catch(e){}}},400);
 
 /* ================= TELEFON: SADE EKRAN ================= */
 const MOBQ=()=>document.body.classList.contains('mob');
@@ -11075,6 +11096,19 @@ setInterval(()=>{if(!MOBQ()||!Z||!Z.ground)return;for(const o of Z.ground){if(!o
 setInterval(()=>{if(MOBQ()&&renderer.toneMappingExposure<1.45)renderer.toneMappingExposure=1.45;},2000);
 /* doku keskinliği: telefonda en yüksek anizotropi */
 setTimeout(()=>{if(!MOBQ())return;const mx=renderer.capabilities.getMaxAnisotropy();for(const k in PBRT)PBRT[k].anisotropy=mx;},3000);
+/* ===== telefon: en sade mod ===== */
+/* hasar sayıları tamamen kapalı (aldığın hasar ve iyileşme hariç) */
+{const _dn2=dmgNum;dmgNum=function(x,z,v,type,crit,size,dx,dz){if(MOBQ()&&type!=='player'&&type!=='heal')return;return _dn2(x,z,v,type,crit,size,dx,dz);};}
+/* büyük yazılar sadece önemli anlarda */
+{const _bm2=bigMsg;bigMsg=function(t,c){if(MOBQ()&&!/İLAHİ|MİTİK|TANRI|ÖLMEZ|SEVİYE|GÖREV|TEMİZLENDİ|BÖLÜNDÜ|KALKAN|ÖFKE/i.test(String(t)))return;return _bm2(t,c);};}
+/* süper sütun + yan tuşlar: yakında düşman yokken neredeyse görünmez */
+setInterval(()=>{if(!MOBQ()||!Z||!Z.enemies)return;let n=false;for(const e of Z.enemies)if(!e.dead&&Math.abs(e.x-P.x)<12&&Math.abs(e.z-P.z)<12){n=true;break;}document.body.classList.toggle('calm',!n);
+ let g=false;if(Z.ground)for(const o of Z.ground)if(o.el&&Math.abs(o.x-P.x)<6&&Math.abs(o.z-P.z)<6){g=true;break;}document.body.classList.toggle('noloot',!g);},300);
+/* yer etiketleri: telefonda sadece nadir+ (sarı ve üstü) */
+setInterval(()=>{if(!MOBQ()||!Z||!Z.ground)return;for(const o of Z.ground){if(!o.el||o.kind!=='item'||!o.it||o.it.kind!=='gear')continue;if((o.it.rar||0)<3&&!(o.it.rar===2&&dist(o.x,o.z,P.x,P.z)<5))o.el.style.display='none';}},200);
+/* sağ tarafa iksir tuşu */
+(function(){const b=document.createElement('button');b.id='mpot';b.innerHTML='<i></i><b></b>';document.body.appendChild(b);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(0);b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');});
+ setInterval(()=>{const show=MOBQ()&&MODE==='play'&&P&&!P.dead&&!PANEL;b.style.display=show?'flex':'none';if(show){const n=P.fl?P.fl[0]:0;b.querySelector('b').textContent=n;b.classList.toggle('empty',n<1);b.classList.toggle('low',P.hp<ST.maxHp*.4&&n>0);}},250);})();
 
 })();
 </script>
