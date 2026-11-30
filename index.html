@@ -1212,7 +1212,7 @@ body.srank #vig{box-shadow:inset 0 0 120px rgba(255,60,100,.45)!important}body.l
 @keyframes sl5{0%{clip-path:inset(0 100% 0 0)}60%{clip-path:inset(0 0 0 0);opacity:1}100%{opacity:0}}
 .ph5{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:96;pointer-events:none;font:900 clamp(30px,6vw,60px) Cinzel,serif;color:#fff0e0;text-shadow:0 0 26px #ff2a1a,0 4px 10px #000;letter-spacing:.15em;animation:bmi 1.8s ease-out both}
 body.imp #vig{animation:impv .14s ease-out}@keyframes impv{0%{box-shadow:inset 0 0 90px rgba(255,240,220,.45)}100%{box-shadow:inset 0 0 0 rgba(255,240,220,0)}}
-.inv5{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:92;pointer-events:none;text-align:center;animation:bmi 1.8s ease-out both}.inv5 b{display:block;font:900 clamp(24px,4.5vw,44px) Cinzel,serif;color:#fff;text-shadow:0 0 18px var(--c),0 3px 8px #000;letter-spacing:.1em}.inv5 small{font:700 12px 'Alegreya Sans',sans-serif;color:var(--c);text-shadow:0 1px 3px #000}.inv5.out{opacity:0;transition:opacity .5s}
+.tst5{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:92;pointer-events:none;text-align:center;animation:bmi 1.8s ease-out both}.tst5 b{display:block;font:900 clamp(24px,4.5vw,44px) Cinzel,serif;color:#fff;text-shadow:0 0 18px var(--c),0 3px 8px #000;letter-spacing:.1em}.tst5 small{font:700 12px 'Alegreya Sans',sans-serif;color:var(--c);text-shadow:0 1px 3px #000}.tst5.out{opacity:0;transition:opacity .5s}
 body.ghost5 canvas{filter:grayscale(.85) brightness(.9) contrast(1.1)}body.ghost5 #vig{box-shadow:inset 0 0 160px rgba(80,200,255,.45)!important}
 #gh5,#bet5{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--st,0px) + 92px);z-index:9;background:rgba(6,16,26,.85);border:1px solid #3a8aaa;border-radius:9px;padding:5px 12px;color:#bfefff;font:700 13px 'Alegreya Sans',sans-serif}
 #bet5{top:calc(var(--st,0px) + 126px);background:rgba(26,18,6,.85);border-color:#a08030;color:#ffe0a0}#bet5 b{color:#ffd070;margin-right:6px}
@@ -1225,9 +1225,27 @@ body.ofke5 #vig{box-shadow:inset 0 0 130px rgba(255,40,10,.5)!important}body.cc5
 #pTabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;min-width:0}#pTabs::-webkit-scrollbar{display:none}#pTabs .tab{flex:0 0 auto;white-space:nowrap}
 #pTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:40vw}.ph{min-width:0}
 .lbl{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lootlog .ll{overflow-wrap:anywhere}
-.inv5{width:max-content;max-width:92vw}.inv5 small{display:block;white-space:normal}
+.tst5{width:max-content;max-width:92vw}.tst5 small{display:block;white-space:normal}
 .pb5{position:fixed;z-index:5;width:46px;height:4px;transform:translate(-50%,-50%);background:rgba(0,0,0,.65);border:1px solid rgba(160,200,230,.5);border-radius:2px;pointer-events:none;display:none}.pb5 i{display:block;height:100%;background:linear-gradient(90deg,#9fd8ff,#e8f6ff)}.pb5.brk{border-color:#fff;box-shadow:0 0 8px #bfe8ff}.pb5.brk i{background:#fff}
 body.mob #sT{opacity:.7}
+.bagx{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:-2px 0 8px}.bagx .bgxf,.bagx .bgxs{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.bagx small{color:#8a7a5a;font-size:10.5px;margin-right:2px}
+.bagx .tg.r0{color:#ddd}.bagx .tg.r1{color:#8ab4ff}.bagx .tg.r2{color:#ffe070}.bagx .tg.r3{color:#ff9a40}.bagx .tg.act{border-color:#6a5030;color:#f0d0a0}
+.bagx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bagx::-webkit-scrollbar{display:none}.bagx .bgxf,.bagx .bgxs{flex-wrap:nowrap}.bagx .tg{white-space:nowrap;flex:0 0 auto}
+/* ===== MOBİL SADELİK: paneller %30 saydam, büyük yazılar ve efekt yazıları küçük ===== */
+body.mob #panel{background:rgba(14,9,6,.7)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+body.mob #panel .pbody{background:transparent!important}
+body.mob .tst5 b{font-size:clamp(16px,3vw,26px)!important}body.mob .tst5 small{font-size:10px!important}
+body.mob .ph5{font-size:clamp(20px,3.6vw,34px)!important}
+body.mob #bossin h1{font-size:clamp(22px,4vw,40px)!important}body.mob #bossin .bar{height:8vh}
+body.mob #w1title .n{font-size:clamp(16px,3vw,28px)!important}body.mob #w1title{transform:translateX(-50%) scale(.8)!important}
+body.mob #cmbfx b{font-size:clamp(14px,2.6vw,22px)!important}
+body.mob #banner{transform:translateX(-50%) scale(.75)!important;transform-origin:top center}
+body.mob .dn{font-size:.78em!important}
+body.mob #fcard5{transform:translateY(-50%) scale(.78);transform-origin:right center}body.mob .ach5,body.mob .xdc{transform:translateX(-50%) scale(.75)!important}
+body.mob #streak{transform:scale(.75);transform-origin:right top}
+body.mob .slash5{height:2px}body.mob .slash5.big{height:3px}
+body.mob #sfhud,body.mob #cch5,body.mob #gh5,body.mob #bet5{font-size:11px;padding:3px 9px}
+.bagx .bgxf,.bagx .bgxs{flex:0 0 auto}
 
 </style>
 </head>
@@ -12886,7 +12904,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 /* ================= YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı ================= */
 PERSIST.push('adEss');
-function inv5Toast(t,sub,col){const d=document.createElement('div');d.className='inv5';d.style.setProperty('--c',col||'#7fe0ff');d.innerHTML=`<b>${t}</b>${sub?`<small>${sub}</small>`:''}`;document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),1800);setTimeout(()=>d.remove(),2300);}
+function inv5Toast(t,sub,col){const d=document.createElement('div');d.className='tst5';d.style.setProperty('--c',col||'#7fe0ff');d.innerHTML=`<b>${t}</b>${sub?`<small>${sub}</small>`:''}`;document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),1800);setTimeout(()=>d.remove(),2300);}
 /* ---------- A) İKİNCİ NEFES: ölünce 6 sn hayalet olursun; bir düşman öldürürsen %30 canla geri dönersin (kat başına 1) ---------- */
 let GHZ5=null;
 function ghostVis(on){try{P.rig.root.traverse(m=>{if(m.material&&!m.userData.own){if(on){m.userData.go=m.material;m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.38;if(m.material.emissive){m.material.emissive.setHex(0x7fe0ff);m.material.emissiveIntensity=.8;}}else if(m.userData.go){m.material.dispose&&m.material.dispose();m.material=m.userData.go;m.userData.go=null;}}});}catch(e){}document.body.classList.toggle('ghost5',on);}
@@ -13027,8 +13045,23 @@ XTICK.push(dt=>{if(!P||!P.rig)return;const on=P.buff.ofke>0;P.rig.root.scale.set
 {let lt=0;const _dh=dealHit;dealHit=function(e,s,m,o){const r=_dh.apply(this,arguments);try{const now=performance.now();if(now-lt>90&&s&&s.sk){const el=s.sk.el;if(el==='fire'){sfx('fire');lt=now;}else if(el==='cold'){sfx('ice');lt=now;}else if(el==='light'){sfx('zap');lt=now;}}}catch(x){}return r;};}
 /* ===== ÇAKIŞMA ÖNLEME ===== */
 /* büyük yazılar tek sırada: aynı anda en fazla 1 büyük ortalı yazı, diğerleri yukarı kayar */
-setInterval(()=>{const L=[...document.querySelectorAll('.inv5,.ph5,.ach5,#w1title')].filter(x=>x.isConnected);L.forEach((el,i)=>{el.style.marginTop=(i*64)+'px';});},120);
+setInterval(()=>{const L=[...document.querySelectorAll('.tst5,.ph5,.ach5,#w1title')].filter(x=>x.isConnected);L.forEach((el,i)=>{el.style.marginTop=(i*64)+'px';});},120);
 
+/* panel açıkken oyun duraklıyor: R ve ganimet şeridi panelin üstünde kalmasın */
+setInterval(()=>{const pan=!!PANEL;const b=document.getElementById('ofk5');if(b&&pan)b.style.display='none';const l=document.getElementById('lootlog');if(l)l.style.visibility=pan?'hidden':'';},150);
+/* ===== ÇANTA 2.0: nadirlik filtresi, sıralama, hızlı işlemler ===== */
+let BAGF=-1,BAGS='rar';
+{const _io=itabOk;itabOk=it=>{if(!_io(it))return false;if(BAGF<0||!it||it.kind!=='gear')return true;return BAGF===3?it.rar>=3:it.rar===BAGF;};}
+function bagSort(){const sc=it=>{try{const c=it.kind==='gear'&&!it.unid&&compareIt(it);return c?c.sc:0;}catch(e){return 0;}};const kind={gear:0,charm:1,support:2,waystone:3};
+ P.inv.sort((a,b)=>BAGS==='rar'?((b.rar||0)-(a.rar||0))||((kind[a.kind]||0)-(kind[b.kind]||0)):BAGS==='score'?(sc(b)-sc(a)):BAGS==='slot'?((a.slot||'z').localeCompare(b.slot||'z'))||((b.rar||0)-(a.rar||0)):((b.il||0)-(a.il||0)));}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='inv'){const b=$('#pBody');if(b&&!b.querySelector('.bagx')){const RN=['Normal','Büyülü','Nadir','Efsanevi+'];
+ const h=`<div class="bagx"><div class="bgxf">${[-1,0,1,2,3].map(k=>`<button class="tg${BAGF===k?' on':''} r${k<0?'':k}" data-bf="${k}">${k<0?'Tümü':RN[k]}</button>`).join('')}</div><div class="bgxs"><small>Sırala</small>${[['rar','Nadirlik'],['score','Uygunluk'],['slot','Yuva'],['il','Seviye']].map(([k,n])=>`<button class="tg${BAGS===k?' on':''}" data-bs="${k}">${n}</button>`).join('')}<button class="tg act" data-bx="smart">⚡ Akıllı kuşan</button><button class="tg act" data-bx="junk">Gereksizi sat</button><button class="tg act" data-bx="salv">Normal+büyülüyü sök</button></div></div>`;
+ const q=b.querySelector('#invq');if(q)q.insertAdjacentHTML('afterend',h);else b.insertAdjacentHTML('afterbegin',h);
+ b.querySelectorAll('[data-bf]').forEach(x=>x.onclick=()=>{BAGF=+x.dataset.bf;renderPanel();});b.querySelectorAll('[data-bs]').forEach(x=>x.onclick=()=>{BAGS=x.dataset.bs;bagSort();sfx('ui_tab');renderPanel();});
+ b.querySelectorAll('[data-bx]').forEach(x=>x.onclick=()=>{const k=x.dataset.bx;if(k==='smart')smartEquip();else if(k==='junk')sellJunk();else{let n=0;for(const it of P.inv.slice())if(it.kind==='gear'&&it.rar<=1&&!it.lock&&!(it.kind==='gear'&&isUpgrade(it)>0)){salvage(it);n++;}msg(n?n+' eşya söküldü':'Sökülecek eşya yok');renderPanel();}});}}}catch(e){}return r;};}
+/* mobilde efekt ölçeği: parlama ve halkalar %25 küçük, parçacık bütçesi tabanı %75 */
+{const mob=()=>document.body.classList.contains('mob');const _ff=flashFx;flashFx=function(x,y,z,col,r,life){return _ff.call(this,x,y,z,col,mob()?r*.72:r,life);};const _rf=ringFx;ringFx=function(x,z,col,r0,r1,life,y,op){return _rf.call(this,x,z,col,r0,mob()?r1*.8:r1,life,y,mob()&&op==null?.7:op);};
+ setInterval(()=>{if(mob()&&typeof PBUD!=='undefined')PBUD=Math.min(PBUD,.75);},520);}
 
 /* ================= v1.7 · kalan 10 öneri ================= */
 /* 1) SİLAH AĞIRLIĞI: hafif / orta / ağır */
