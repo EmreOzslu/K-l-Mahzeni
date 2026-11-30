@@ -13158,6 +13158,8 @@ function confNote(it){let d=document.getElementById('conf5');if(!d){d=document.c
 XTICK.push(()=>{if(!Z||!Z.inter)return;for(const it of Z.inter){if(it._cw||!it.act)continue;const f=CONF_KINDS[it.kind];if(!f||!f(it))continue;it._cw=1;const orig=it.act;it.act=function(){const now=performance.now();if(CONFP&&CONFP.it===it&&now-CONFP.t<3000&&now-CONFP.t>250){CONFP=null;const d=document.getElementById('conf5');if(d)d.classList.remove('on');return orig.apply(this,arguments);}
  CONFP={it,t:now};confNote(it);try{sfx('ui_tab');}catch(e){}};}});
 /* yürüyerek portala değince otomatik geçiş varsa onu da durdur: portalAct doğrudan çağrılırsa (etkileşimsiz) ikinci adım iste */
+/* Dünya kademeleri: ilk 4 kademe baştan açık */
+setInterval(()=>{try{if(P&&typeof TIERS!=='undefined'&&(P.tiersOpen||0)<Math.min(4,TIERS.length))P.tiersOpen=Math.min(4,TIERS.length);}catch(e){}},500);
 
 })();
 </script>
