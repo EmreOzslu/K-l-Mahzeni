@@ -1011,6 +1011,26 @@ body.mob #vig{opacity:.2!important}
 #mpot.hit{animation:mpotH .25s}
 @keyframes mpotP{50%{box-shadow:0 0 22px #ff3a3a;transform:scale(1.08)}}
 @keyframes mpotH{50%{transform:scale(.85)}}
+/* pasif ağaç bilgi kutusu: taşmasın, kaydırılsın, "Ayır" hep görünsün */
+#treeInfo{max-height:calc(100% - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#treeInfo [data-alloc]{position:sticky;bottom:0}
+body.mob #treeInfo{top:6px;bottom:auto;left:6px;right:auto;max-width:min(42vw,300px);max-height:calc(100% - 12px);font-size:11px!important;line-height:1.3;padding:6px 8px}
+body.mob #treeInfo b{font-size:12px}
+body.mob #treeInfo [data-alloc]{font-size:13px!important;padding:8px 18px!important;width:100%}
+body.mob #treeZoom{top:6px;right:6px;gap:3px}body.mob #treeZoom .btn{font-size:11px!important;padding:4px 8px!important;min-height:0!important}
+body.mob #treeWrap{min-height:0}
+/* telefonda paneller: başlık, sekme ve kartlar küçük */
+body.mob #panel{font-size:12px}
+body.mob #pTitle{font-size:18px!important}
+body.mob #pTabs .tab,body.mob #pTabs button,body.mob #pClose,body.mob #pGold{font-size:12px!important;padding:5px 9px!important;min-height:0!important}
+body.mob #pBody .cards{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:6px!important}
+body.mob #pBody .card{font-size:11px!important;padding:7px!important;min-width:0!important}
+body.mob #pBody .card b{font-size:12px!important}body.mob #pBody .card small{font-size:10.5px!important;line-height:1.3!important}
+body.mob #pBody .btn{font-size:12px!important;padding:6px 10px!important}
+body.mob #pBody .sub{font-size:12px!important}
+body.mob:has(#panel:not(.hide)) #dlg{display:none!important}
+body.mob #pBody #treeZoom .btn{font-size:11px!important;padding:3px 8px!important;min-height:0!important;height:auto!important}
+body.mob #pBody #treeZoom{width:auto!important}
 
 </style>
 </head>
@@ -6619,7 +6639,7 @@ function updateLights(dt,T){
 const cam={x:0,z:0,shake:0,zoom:1,px:0,pz:0};function camPunch(dx,dz,a){if(SET.shake===false)return;const l=Math.hypot(dx,dz)||1;cam.px+=dx/l*a;cam.pz+=dz/l*a;}let HS=0;
 function shake(a){if(typeof rumble==='function')rumble(Math.min(1,a*1.6),Math.min(1,a*1.2),70+a*220);if(SET.shake===false)return;cam.shake=Math.min(1.1,cam.shake+a);}
 function hitstop(t){HS=Math.max(HS,t);}
-function updateCamera(dt,snap){const port=innerWidth<innerHeight,h=(port?19:13.8)*cam.zoom*1.35,back=(port?9:7.6)*cam.zoom*1.35;
+function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.body.classList.contains('mob')?.81:1.35,h=(port?19:13.8)*cam.zoom*cm,back=(port?9:7.6)*cam.zoom*cm;
  const k=snap?1:1-Math.exp(-dt*7);cam.x=lerp(cam.x,P.x,k);cam.z=lerp(cam.z,P.z,k);
  const s=cam.shake*cam.shake*.6,sx=R(-s,s),sz=R(-s,s);cam.shake=Math.max(0,cam.shake-dt*2.2);
  cam.px*=Math.exp(-dt*14);cam.pz*=Math.exp(-dt*14);camera.position.set(cam.x+sx+cam.px,h+R(-s,s)*.5,cam.z+back+sz+cam.pz);camera.lookAt(cam.x+sx*.5+cam.px*.6,0,cam.z+sz*.5+cam.pz*.6);
