@@ -1055,6 +1055,8 @@ body.w2low::before{content:'';position:fixed;inset:0;pointer-events:none;z-index
 #w4intro .vt{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:min(860px,88vw);text-align:center;transition:opacity 1.2s}
 #w4intro .vt p{animation-delay:0s!important}
 #dlg.vo p{min-height:3.2em}
+svg.kg{width:1.05em;height:1.05em;vertical-align:-.16em;display:inline-block;fill:currentColor;color:inherit;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
+.kgw{display:inline}
 
 </style>
 </head>
@@ -11508,6 +11510,166 @@ function voPre(){['intro','ozan0','a1pro','a1ozan','hask'].forEach(k=>voBuf(k).c
 {const _sg2=startGame;startGame=function(p,fresh){if(!fresh)return _sg2.apply(this,arguments);const _say0=say;let once=0;say=function(n,l,c,vk){if(!once&&n==='Demirci Ozan'&&!vk&&l&&l.length===2){once=1;say=_say0;return _say0(n,[VO.ozan0.t],c,'ozan0');}return _say0.apply(this,arguments);};const r=_sg2.apply(this,arguments);setTimeout(()=>{if(say!==_say0&&!once)say=_say0;},60000);return r;};}
 /* Hask repliği seslendirilmiş */
 {const _s3=say;say=function(n,l,c,vk){if(!vk&&n==='Kapı Bekçisi Hask'&&l&&l.length===1)return _s3(n,[VO.hask.t],c,'hask');return _s3.apply(this,arguments);};}
+
+/* ================= KONTROL: K/P/Ayar tuşları + Z kaldırıldı · DÜNYA: çatlaklar, moloz, çukurlar, merdivenli platformlar, yüzlerce küçük ayrıntı · ŞEHİR: canlı sokaklar + 5 yeni NPC ================= */
+/* --- kontroller --- */
+(function(){const st=document.createElement('style');st.textContent='#pka{display:none!important}';document.head.appendChild(st);})();
+addEventListener('keydown',e=>{if(MODE!=='play'||e.repeat)return;if(e.code==='KeyO'||e.code==='F10'){e.preventDefault();togglePanel('set');}});
+{let r3=0,r3t=0,r3d=0;XTICK.push(()=>{try{const g=padGet&&padGet();if(!g)return;const p=g.buttons[11]&&g.buttons[11].pressed;const n=performance.now();
+ if(p&&!r3){r3t=n;r3d=0;}if(p&&!r3d&&n-r3t>600){r3d=1;togglePanel('set');rumble&&rumble(.3,.2,60);}if(!p&&r3&&!r3d){togglePanel('skills');}r3=p;}catch(e){}});}
+/* sabit tuş sinyalleri */
+setTimeout(()=>{try{if(typeof CMDS!=='undefined'){const b=CMDS.find(c=>c[1]==='Beceriler');if(b)b[2]='R3';if(!CMDS.some(c=>c[1]==='Ayarlar'))CMDS.push(['⚙','Ayarlar','R3 basılı',()=>togglePanel('set')]);}}catch(e){}},500);
+SYSL.push(['🎮','Tuşlar','Klavye: K beceriler · P pasif ağaç · O ayarlar. Kol: R3 beceriler · R3 basılı ayarlar · SELECT pasif ağaç · START basılı komuta menüsü.',null]);
+/* --- çatlak dokusu (dallanan kırıklar) --- */
+let CRK=null;function crackTex(){if(CRK)return CRK;const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.lineCap='round';
+ const br=(x,y,a,len,w,d)=>{if(d>5||len<6)return;const nx=x+Math.cos(a)*len,ny=y+Math.sin(a)*len;g.lineWidth=w;g.strokeStyle='rgba(0,0,0,.95)';g.beginPath();g.moveTo(x,y);let px=x,py=y;for(let i=1;i<=4;i++){const t=i/4;const qx=x+(nx-x)*t+R(-5,5),qy=y+(ny-y)*t+R(-5,5);g.lineTo(qx,qy);px=qx;py=qy;}g.stroke();
+  g.lineWidth=w*.45;g.strokeStyle='rgba(255,230,200,.10)';g.beginPath();g.moveTo(x+1,y+1);g.lineTo(px+1,py+1);g.stroke();
+  br(px,py,a+R(-.6,.6),len*R(.55,.8),w*.7,d+1);if(chance(.6))br(px,py,a+R(.5,1.3)*(chance(.5)?1:-1),len*R(.35,.6),w*.55,d+1);};
+ for(let k=0;k<3;k++)br(128,128,R(0,6.28),R(40,70),R(3,4.5),0);CRK=new THREE.CanvasTexture(c);return CRK;}
+/* --- moloz: tek InstancedMesh ile yüzlerce taş --- */
+function w5Rubble(z,pts){if(!pts.length)return;const M=propMats();const geo=new THREE.DodecahedronGeometry(1,0);const im=new THREE.InstancedMesh(geo,M.stoneD||M.stone,pts.length);const o=new THREE.Object3D();
+ pts.forEach((p,i)=>{o.position.set(p[0],p[2]*.4,p[1]);o.rotation.set(R(0,3),R(0,3),R(0,3));o.scale.set(p[2]*R(.8,1.3),p[2]*R(.5,.9),p[2]*R(.8,1.3));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.instanceMatrix.needsUpdate=true;z.group.add(im);}
+function w5Bones(z,pts){if(!pts.length)return;const geo=new THREE.CylinderGeometry(.025,.03,.32,5);const im=new THREE.InstancedMesh(geo,mkMat(0xd8ccb0,{nomap:1}),pts.length);const o=new THREE.Object3D();
+ pts.forEach((p,i)=>{o.position.set(p[0],.03,p[1]);o.rotation.set(Math.PI/2,0,R(0,6.28));o.scale.setScalar(R(.7,1.4));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.instanceMatrix.needsUpdate=true;z.group.add(im);}
+const free=(z,x,y)=>cellAt(z,Math.floor(x),Math.floor(y))===0;
+const nearWall=(z,x,y)=>!free(z,x+.7,y)||!free(z,x-.7,y)||!free(z,x,y+.7)||!free(z,x,y-.7);
+/* --- çukur: kenarı kırık taşlı, içi zifiri; geçilmez --- */
+function w5Pit(z,r){const cx=r.cx+R(-1.5,1.5),cy=r.cy+R(-1.5,1.5);const fx=Math.floor(cx),fy=Math.floor(cy);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)if(!free(z,fx+a,fy+b))return;
+ if(Math.hypot(fx-z.start.x,fy-z.start.z)<4)return;z.grid[fy*z.W+fx]=1;
+ const hole=new THREE.Mesh(new THREE.CircleGeometry(.95,18),new THREE.MeshBasicMaterial({color:0x000000}));hole.rotation.x=-Math.PI/2;hole.position.set(fx+.5,.02,fy+.5);z.group.add(hole);
+ const gl=new THREE.Mesh(new THREE.CircleGeometry(.7,18),new THREE.MeshBasicMaterial({color:0xff4010,transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false}));gl.rotation.x=-Math.PI/2;gl.position.set(fx+.5,.025,fy+.5);z.group.add(gl);
+ const pts=[];for(let i=0;i<16;i++){const a=i/16*6.28;pts.push([fx+.5+Math.cos(a)*R(.95,1.15),fy+.5+Math.sin(a)*R(.95,1.15),R(.12,.24)]);}w5Rubble(z,pts);
+ decal(crackTex(),fx+.5,fy+.5,3.4,0xffffff,.9,9999);z.emit&&z.emit.push({x:fx+.5,y:.1,z:fy+.5,k:'smoke',c:[.2,.15,.12],a:0});}
+/* --- merdivenli yükselti: duvara yaslı platform + 3 basamak; üstünde heykel/mangal --- */
+function w5Dais(z,r){const s=edgeSpot(z,r);if(!s)return;const M=propMats();const fx=Math.floor(s.x),fy=Math.floor(s.z);if(!free(z,fx-s.nx,fy-s.nz))return;
+ const g=new THREE.Group();g.position.set(fx+.5,0,fy+.5);g.rotation.y=Math.atan2(-s.nx,-s.nz);
+ mesh(RG.box,M.stoneD,g,0,.35,.15,1.9,.7,1.3);mesh(RG.box,M.stone||M.stoneD,g,0,.72,.15,2,.06,1.4);
+ for(let k=0;k<3;k++)mesh(RG.box,M.stone||M.stoneD,g,0,.11+k*.2,-.65-.0+(2-k)*-.22,1.5-k*.06,.22,.24);
+ z.group.add(g);z.grid[fy*z.W+fx]=1;
+ const top=new THREE.Group();top.position.set(fx+.5+s.nx*.15,.72,fy+.5+s.nz*.15);z.group.add(top);
+ if(chance(.5))placeGLB(top,pick(['gothic_statue','marble_bust_01','horse_statue_01','brass_vase_03']),{h:chance(.5)?1.3:.6,ry:Math.atan2(-s.nx,-s.nz)});else{brazier(z,fx+.5+s.nx*.15,fy+.5+s.nz*.15,0xff8a3a);top.position.y=0;}
+ z.lights.push({x:fx+.5,y:1.6,z:fy+.5,c:0xffa050,i:.9,r:4});}
+/* --- zindan giydirme --- */
+const CLUT=['moon_rock_01','moon_rock_02','moon_rock_03','moon_rock_04','moon_rock_05','stone_01','sand_rocks_small_01','rock_moss_set_02','coast_rocks_01','dry_branches_medium_01','bark_debris_01','can_rusted','old_gas_mask','CheeseBox_01','wooden_bucket_02','brass_candleholders','wicker_basket_02','ceramic_vase_04','brass_vase_04','seadogs_compass','fishermans_hat','rubber_boots','small_oil_can_01','oil_tin','crowbar_01','rusted_hacksaw','wooden_hammer_01'];
+const CLH={moon_rock_01:.35,moon_rock_02:.3,moon_rock_03:.4,moon_rock_04:.25,moon_rock_05:.3,stone_01:.2,sand_rocks_small_01:.15,rock_moss_set_02:.3,coast_rocks_01:.35,dry_branches_medium_01:.3,bark_debris_01:.1};
+function w5Dress(z){if(!z||z.w5||z.kind!=='dungeon'||!z.rooms)return;z.w5=1;const lite=typeof P2L==='function'&&P2L();const W=z.W,H=z.H;
+ /* çatlaklar: zemine ve duvar diplerine onlarca */
+ const nc=lite?45:80;let c=0;for(let t=0;t<nc*6&&c<nc;t++){const x=R(1,W-1),y=R(1,H-1);if(!free(z,x,y))continue;const nw=nearWall(z,x,y);if(!nw&&chance(.45))continue;decal(crackTex(),x,y,R(1,2.6)*(nw?1.2:1),chance(.25)?0x3fe0cc:0xffffff,R(.55,.85),9999);c++;}
+ /* moloz yığınları: duvar dipleri ve köşeler */
+ const rub=[],bones=[];for(let t=0;t<(lite?900:1600);t++){const x=R(1,W-1),y=R(1,H-1);if(!free(z,x,y)||!nearWall(z,x,y))continue;const k=RI(2,6);for(let i=0;i<k;i++)rub.push([x+R(-.35,.35),y+R(-.35,.35),R(.04,.16)]);if(chance(.25))bones.push([x+R(-.4,.4),y+R(-.4,.4)]);if(rub.length>(lite?350:700))break;}
+ w5Rubble(z,rub);w5Bones(z,bones);
+ /* kırık zemin taşları: hafif yükselen/çökmüş levhalar */
+ const M=propMats();for(let t=0;t<(lite?30:60);t++){const x=RI(1,W-2),y=RI(1,H-2);if(!free(z,x,y))continue;const h=R(-.02,.07);const m=mesh(RG.box,M.stoneD,z.group,x+.5+R(-.2,.2),h/2+.005,y+.5+R(-.2,.2),R(.4,.8),Math.abs(h)+.03,R(.4,.8));m.rotation.y=R(0,.6);m.rotation.z=R(-.08,.08);}
+ /* çukurlar ve merdivenli platformlar */
+ const big=z.rooms.filter(r=>r!==z.rooms[0]&&!r.circ&&(r.w||0)>=8&&(r.h||0)>=8);shuffle(big);
+ big.slice(0,lite?1:2).forEach(r=>{try{w5Pit(z,r);}catch(e){}});big.slice(0,lite?2:4).forEach(r=>{try{w5Dais(z,r);}catch(e){}});
+ /* yüzlerce küçük alakasız ayrıntı: GLB küçük parçalar (paylaşılan geometri) */
+ const n=lite?40:90;let k=0;for(let t=0;t<n*8&&k<n;t++){const x=R(1,W-1),y=R(1,H-1);if(!free(z,x,y))continue;if(!nearWall(z,x,y)&&chance(.6))continue;const name=pick(CLUT);const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,name,{h:CLH[name]||R(.12,.3),ry:R(0,6.28)});z.group.add(g);k++;}}
+{const _ef5=enterFloor;enterFloor=function(f,s){const b=Z;_ef5(f,s);if(Z!==b&&!LOW)try{w5Dress(Z);}catch(e){console.warn('w5',e);}};}
+/* --- ŞEHİR --- */
+const NPC2={
+ murat:{n:'Fener Bekçisi Murat',col:0x2a3a4a,skin:0xb08060,lines:['Fenerleri ben yakarım, kül söndürür. Yirmi yıldır aynı kavga.','Gece portalın yanında bir gölge gördüm. Sana benziyordu… ama daha yorgun.','Turkuaz ışık mı? O fener değil evlat. Ona bakma.']},
+ leman:{n:'Çamaşırcı Leman',col:0x6a4a5a,skin:0xc89a78,lines:['Çamaşırlar asla kurumuyor. Yağmur yok, ama her şey ıslak.','Kocam mahzene indi. Gömleğini hâlâ yıkıyorum, dönerse temiz olsun.','Ozan\'a güvenme. Ellerinde hep kurum vardı, örse dokunmadığı günlerde bile.']},
+ tavsan:{n:'Sokak Çocuğu Tavşan',col:0x5a4a2a,skin:0xd0a080,lines:['Bir altın ver, sana sırrı söyleyeyim: çatlak duvarlar parlar!','Fareler aşağıdan geliyor. Onlar da kaçıyor bence.','Büyüyünce senin gibi olacağım. Ya da… hiç büyümeyeceğim.']},
+ kemal:{n:'Emekli Muhafız Kemal',col:0x4a4a40,skin:0xa87858,lines:['Ağır düşman yere vurmadan önce omzunu kaldırır. Gördüğün an çekil.','Şamanı ilk sen indir. Yoksa sürü bitmez.','Kırmızı fıçıların yanında savaşma. Ya da… tam onların yanında savaş.']},
+ aras:{n:'Gezgin Ozan Aras',col:0x3a2a5a,skin:0xc8a080,lines:['Bir türkü yazıyorum: "Kül yağdı, kimse korkmadı…" Sonunu bulamadım.','Kemik Katedrali\'nde çanlar kendi kendine çalarmış. Ben buna şarkı derim.','Bana bir hikâye getir, sana bir şarkı vereyim. Adil değiş tokuş.']}};
+function w5Town(z){if(!z||z.w5t||z.kind!=='town')return;z.w5t=1;const lite=typeof P2L==='function'&&P2L();
+ /* çatlak + su birikintisi + moloz */
+ for(let i=0;i<(lite?25:45);i++){const x=R(4,42),y=R(4,36);if(!free(z,x,y))continue;decal(crackTex(),x,y,R(1,2.2),0xffffff,.6,9999);}
+ for(let i=0;i<(lite?10:18);i++){const x=R(5,41),y=R(5,35);if(!free(z,x,y))continue;const m=new THREE.Mesh(new THREE.CircleGeometry(R(.4,.9),14),new THREE.MeshStandardMaterial({color:0x0a1418,roughness:.05,metalness:.6,transparent:true,opacity:.75}));m.rotation.x=-Math.PI/2;m.scale.y=R(.6,1);m.position.set(x,.015,y);z.group.add(m);}
+ const rub=[];for(let t=0;t<800&&rub.length<(lite?150:300);t++){const x=R(3,43),y=R(3,37);if(!free(z,x,y)||!nearWall(z,x,y))continue;for(let i=0;i<RI(2,4);i++)rub.push([x+R(-.3,.3),y+R(-.3,.3),R(.04,.12)]);}w5Rubble(z,rub);
+ /* sokak eşyaları */
+ const SP=[['street_lamp_01',2.8],['street_lamp_02',2.8],['wooden_crate_02',.6],['barrel_03',.9],['painted_wooden_bench',.45],['planter_pot_clay',.45],['fire_hydrant',.8],['wooden_picnic_table',.75],['metal_jerrycan',.45],['wicker_basket_02',.3],['wooden_bucket_02',.35],['wooden_ladder',2.2],['cement_bag',.25],['brass_diya_lantern',.4],['propane_tank',1.1],['painted_wooden_stool',.45]];
+ let n=0;for(let t=0;t<600&&n<(lite?35:70);t++){const x=R(4,42),y=R(4,36);if(!free(z,x,y)||dist(x,y,23,20)<5)continue;const lamp=chance(.18);if(!lamp&&!nearWall(z,x,y)&&chance(.7))continue;const it=lamp?pick(SP.slice(0,2)):pick(SP.slice(2));const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,it[0],{h:it[1],ry:R(0,6.28)});z.group.add(g);if(lamp)z.lights.push({x,y:2.6,z:y,c:0xffc070,i:1.2,r:6});n++;}
+ /* yeni NPC'ler */
+ for(const k in NPC2){const N=NPC2[k];let p=null;for(let t=0;t<200;t++){const x=R(8,38),y=R(8,32);if(free(z,x,y)&&free(z,x+.6,y)&&free(z,x,y+.6)&&dist(x,y,23,20)>4){p={x,y};break;}}if(!p)continue;
+  const rig=buildRig({rig:'hum',col:N.col,skin:N.skin,eye:0x222222,hood:k==='aras'?0x3a2a5a:null,cloak:k==='murat'?0x1a2a3a:k==='aras'?0x2a1a3a:null,pads:k==='kemal'?0x5a5a60:null,wpn:k==='kemal'?'sword':k==='murat'?'staff':null});
+  if(k==='tavsan')rig.root.scale.setScalar(.72);rig.root.position.set(p.x,0,p.y);rig.yaw.rotation.y=R(0,6.28);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
+  if(k==='murat'){const L={x:p.x+.4,y:1.8,z:p.y,c:0xffc060,i:1.3,r:5};z.lights.push(L);}
+  z.labels.push({x:p.x,y:2.2,z:p.y,t:N.n,sub:''});let li=0;
+  z.inter.push({kind:'npc2',x:p.x,z:p.y,r:1.8,label:N.n+' · konuş',g:rig.root,act(){say(N.n,[N.lines[li%N.lines.length]],'#e8c890');li++;rig.yaw.rotation.y=Math.atan2(P.x-p.x,P.z-p.y);sfx('ui_tab');}});}}
+{const _sz=switchZone;switchZone=function(z,p){const r=_sz.apply(this,arguments);try{if(z&&z.kind==='town')w5Town(z);}catch(e){console.warn('w5t',e);}return r;};}
+XTICK.push(()=>{if(Z&&Z.kind==='town'&&!Z.w5t)try{w5Town(Z);}catch(e){Z.w5t=1;}});
+
+/* ================= İKONLAR: her beceriye benzersiz amblem · emoji yerine özel çizim glifler ================= */
+/* --- 1) beceriler: aynı temel ikonu paylaşanlara ayırt edici motif + öğe mührü --- */
+(function(){
+ const EL={phys:'<path d="M3.2 20.8l3.6-3.6M4.4 17.4l2.2 2.2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>',
+  fire:'<path d="M4.6 21.2c-1.6-.6-2-2.4-1-3.6.2.8.7 1 1 1 .1-1.1.5-2 1.4-2.7-.1 1.2.6 1.7 1 2.4.6 1.2-.5 2.7-2.4 2.9z" fill="currentColor"/>',
+  cold:'<path d="M5 15.6v5.6M2.6 16.8l4.8 3.2M2.6 20l4.8-3.2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>',
+  light:'<path d="M5.6 15.4l-2.2 3h1.8l-1 3 3-3.6H5.4l1.2-2.4z" fill="currentColor"/>',
+  chaos:'<circle cx="5" cy="18.4" r="2.2" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="5" cy="18.4" r=".8" fill="currentColor"/>'};
+ const MOT=[null,
+  '<path d="M2 2h4M2 2v4M22 2h-4M22 2v4M2 22h4M2 22v-4M22 22h-4M22 22v-4" stroke="currentColor" stroke-width="1" opacity=".6"/>',
+  '<circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2" opacity=".55"/>',
+  '<path d="M17.5 2.6l1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.1 1.2.4-2.4-1.7-1.6 2.4-.3z" fill="currentColor" opacity=".8"/>',
+  '<path d="M12 .8l2 2.2h-4zM12 23.2l2-2.2h-4zM.8 12l2.2 2v-4zM23.2 12l-2.2 2v-4z" fill="currentColor" opacity=".7"/>',
+  '<path d="M18 18l3.4 3.4M20 17l2 2M17 20l2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".75"/>',
+  '<path d="M7 3.4l1.6 2 2-2.4 1.4 2.6 1.4-2.6 2 2.4 1.6-2" stroke="currentColor" stroke-width="1" fill="none" opacity=".7"/>',
+  '<circle cx="20" cy="4" r="1.1" fill="currentColor"/><circle cx="17" cy="3" r=".7" fill="currentColor" opacity=".7"/><circle cx="21" cy="7" r=".7" fill="currentColor" opacity=".7"/>',
+  '<path d="M12 2.4 21.6 12 12 21.6 2.4 12z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/>'];
+ const TF=['','translate(24 0) scale(-1 1)','rotate(-18 12 12)','translate(1.2 1.2) scale(.9)','rotate(14 12 12) translate(24 0) scale(-1 1)','translate(.6 .6) scale(.95)','rotate(-30 12 12)','translate(24 0) scale(-1 1) rotate(10 12 12)','translate(1.8 1.8) scale(.85)'];
+ const grp={};for(const k in SKILLS){const s=SKILLS[k];if(!s||!s.ic||!ICON[s.ic])continue;(grp[s.ic]=grp[s.ic]||[]).push(k);}
+ for(const ic in grp){const L=grp[ic];if(L.length<2)continue;L.forEach((k,j)=>{const s=SKILLS[k];const base=ICON[ic];const m=MOT[j%MOT.length]||'';const t=TF[j%TF.length];
+  ICON['sk_'+k]=`<g transform="${t}">${base}</g>${m}${j>0?(EL[s.el]||''):''}`;s.ic0=ic;s.ic='sk_'+k;});}
+})();
+/* --- 2) emoji yerine özel glifler (oyunun çizgi-ateş dilinde) --- */
+const KG={
+ fire:'<path d="M12 22c-4 0-6-3-5-6.5.6 1.6 1.7 2 2.4 2-.3-3 1.2-5.4 3.6-7.5-.2 3 1.6 4.2 2.6 5.8 1.6 2.8-.4 6.2-3.6 6.2z" fill="currentColor"/>',
+ skull:'<path d="M12 3c-4.4 0-7 3-7 7 0 2 1 3.4 2 4.2V18h2v-2h1.5v2h3v-2H15v2h2v-3.8c1-.8 2-2.2 2-4.2 0-4-2.6-7-7-7z" fill="currentColor"/><circle cx="9.3" cy="10.6" r="1.6" fill="#120c08"/><circle cx="14.7" cy="10.6" r="1.6" fill="#120c08"/>',
+ crown:'<path d="M3 18l1.5-10 4.5 4 3-6 3 6 4.5-4L21 18z" fill="currentColor"/><path d="M3 20h18" stroke="currentColor" stroke-width="1.6"/>',
+ key:'<circle cx="7.5" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 12h10M17 12v3M20 12v2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="1.5" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" fill="none"/>',
+ unlock:'<rect x="5" y="10" width="14" height="11" rx="1.5" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 7.6-1.6" stroke="currentColor" stroke-width="2" fill="none"/>',
+ scroll:'<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h7M9 11h7M9 14h5" stroke="currentColor" stroke-width="1.4"/>',
+ book:'<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v14" stroke="currentColor" stroke-width="1.4"/>',
+ pad:'<path d="M6 8h12a4 4 0 0 1 4 4l-1 4a2.5 2.5 0 0 1-4.4 1L15 15H9l-1.6 2a2.5 2.5 0 0 1-4.4-1L2 12a4 4 0 0 1 4-4z" fill="currentColor"/><path d="M7 11v3M5.5 12.5h3" stroke="#120c08" stroke-width="1.3"/><circle cx="16" cy="11.4" r="1" fill="#120c08"/><circle cx="18" cy="13.2" r="1" fill="#120c08"/>',
+ gear:'<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ bolt:'<path d="M13 2 5 13h5l-2 9 9-12h-5z" fill="currentColor"/>',
+ heart:'<path d="M12 20s-8-5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15 12 20 12 20z" fill="currentColor"/>',
+ coin:'<ellipse cx="12" cy="7" rx="7" ry="3" fill="currentColor"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+ map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.2"/>',
+ horse:'<path d="M6 20l1-6-3-1 4-6 2-3 2 2 5 1 3 4-2 1-3-2-1 3 1 7h-2l-1-5-3 1-1 4z" fill="currentColor"/>',
+ chest:'<path d="M3 10a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v9H3z" fill="currentColor"/><path d="M3 11h18" stroke="#120c08" stroke-width="1.4"/><rect x="10.5" y="10" width="3" height="4" fill="#120c08"/>',
+ boat:'<path d="M3 15h18l-3 5H6z" fill="currentColor"/><path d="M12 3v11M12 4l6 9h-6" fill="currentColor" stroke="currentColor" stroke-width="1"/>',
+ mug:'<path d="M5 7h10v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M15 9h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+ tree:'<path d="M12 2l6 8h-3l4 6H5l4-6H6z" fill="currentColor"/><path d="M12 16v6" stroke="currentColor" stroke-width="2"/>',
+ leaf:'<path d="M5 19C5 9 12 4 20 4c0 9-6 15-15 15z" fill="currentColor"/><path d="M5 19 14 10" stroke="#120c08" stroke-width="1.2"/>',
+ wave:'<path d="M2 9c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-2 5 0M2 15c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-2 5 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ moon:'<path d="M15 3a9 9 0 1 0 6 13A7 7 0 0 1 15 3z" fill="currentColor"/>',
+ star:'<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="currentColor"/>',
+ ghost:'<path d="M5 21V11a7 7 0 0 1 14 0v10l-2.3-2-2.3 2-2.4-2-2.3 2-2.4-2z" fill="currentColor"/><circle cx="9.5" cy="11" r="1.3" fill="#120c08"/><circle cx="14.5" cy="11" r="1.3" fill="#120c08"/>',
+ clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ save:'<path d="M4 4h13l3 3v13H4z" fill="currentColor"/><rect x="7" y="4" width="8" height="5" fill="#120c08"/><rect x="7" y="13" width="10" height="6" fill="#120c08" opacity=".6"/>',
+ target:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
+ warn:'<path d="M12 3 22 20H2z" fill="currentColor"/><path d="M12 9v5" stroke="#120c08" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="#120c08"/>',
+ swords:'<path d="M4 3l9 9M20 3l-9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6 15l-3 3 3 3 3-3M18 15l3 3-3 3-3-3" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+ hammer:'<path d="M5 21 13 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M11 6l6-3 4 4-3 6z" fill="currentColor"/>',
+ castle:'<path d="M3 21V9h3V6h2v3h2V6h4v3h2V6h2v3h3v12h-6v-5a2 2 0 0 0-4 0v5z" fill="currentColor"/>',
+ bag:'<path d="M7 8a5 5 0 0 1 10 0" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M4 8h16l-1.5 13h-13z" fill="currentColor"/>',
+ bell:'<path d="M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6z" fill="currentColor"/><circle cx="12" cy="20" r="2" fill="currentColor"/>',
+ dice:'<rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor"/><circle cx="8.5" cy="8.5" r="1.4" fill="#120c08"/><circle cx="12" cy="12" r="1.4" fill="#120c08"/><circle cx="15.5" cy="15.5" r="1.4" fill="#120c08"/>',
+ dragon:'<path d="M3 17c4-1 6-4 7-8l3 3 3-6 2 4 3-1-3 6c-2 4-7 6-15 5z" fill="currentColor"/>',
+ box:'<path d="M12 2 21 7v10l-9 5-9-5V7z" fill="currentColor"/><path d="M3 7l9 5 9-5M12 12v10" stroke="#120c08" stroke-width="1.2" fill="none"/>',
+ chart:'<path d="M4 20V4M4 20h16" stroke="currentColor" stroke-width="1.8"/><rect x="7" y="12" width="3" height="6" fill="currentColor"/><rect x="12" y="8" width="3" height="10" fill="currentColor"/><rect x="17" y="5" width="3" height="13" fill="currentColor"/>',
+ door:'<path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="#120c08"/>',
+ bulb:'<path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="2"/>',
+ pin:'<path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#120c08"/>',
+ weather:'<path d="M7 17a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1.5A3.5 3.5 0 0 1 17 17z" fill="currentColor"/>',
+ sun:'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ magnet:'<path d="M6 3v9a6 6 0 0 0 12 0V3h-4v9a2 2 0 0 1-4 0V3z" fill="currentColor"/>',
+ tag:'<path d="M3 12V3h9l9 9-9 9z" fill="currentColor"/><circle cx="7.5" cy="7.5" r="1.6" fill="#120c08"/>',
+ note:'<path d="M9 18V5l10-2v13" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="7" cy="18" r="2.4" fill="currentColor"/><circle cx="17" cy="16" r="2.4" fill="currentColor"/>',
+ flask:'<path d="M9 3h6M10 3v6L4.5 19A2 2 0 0 0 6.3 22h11.4a2 2 0 0 0 1.8-3L14 9V3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 15h10l2.5 4.5H4.5z" fill="currentColor"/>',
+ flag:'<path d="M5 22V3" stroke="currentColor" stroke-width="2"/><path d="M6 4h12l-3 4 3 4H6z" fill="currentColor"/>',
+ rune:'<path d="M12 2 20 12 12 22 4 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M9 10l3-3 3 3" stroke="currentColor" stroke-width="1.5" fill="none"/>'};
+const KGMAP={'🔥':'fire','♨':'fire','☄':'fire','☠':'skull','👻':'ghost','👑':'crown','♛':'crown','🗝':'key','🔒':'lock','🔓':'unlock','📜':'scroll','📖':'book','🎮':'pad','⚙':'gear','⚡':'bolt','❤':'heart','♥':'heart','♡':'heart','💰':'coin','⛃':'coin','🗺':'map','📍':'pin','🐎':'horse','🎁':'chest','📦':'box','⛵':'boat','🍺':'mug','🌳':'tree','🌱':'leaf','🌊':'wave','☾':'moon','🌕':'moon','★':'star','☆':'star','✪':'star','✶':'star','⏱':'clock','💾':'save','🎯':'target','⚠':'warn','⚔':'swords','⚒':'hammer','🏰':'castle','♜':'castle','🎒':'bag','🔔':'bell','🎲':'dice','🐉':'dragon','📊':'chart','🚪':'door','💡':'bulb','☁':'weather','🌧':'weather','🌫':'weather','☀':'sun','🧲':'magnet','🏷':'tag','♪':'note','⚗':'flask','⚑':'flag','🏆':'crown','❄':'rune','🖼':'scroll','🖱':'pad','⚖':'rune','🔴':'rune','⛓':'rune','⛬':'rune','⛧':'rune','☸':'rune','☯':'rune','✝':'rune','☈':'bolt','⌘':'rune','⛨':'rune','✧':'star','✦':'star','✺':'sun','✹':'sun','❖':'rune','✛':'rune','☰':'scroll'};
+const KGRE=new RegExp('('+Object.keys(KGMAP).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+'|[\\u{1F300}-\\u{1FAFF}])\\uFE0F?','gu');
+function kgSvg(ch){const k=KGMAP[ch]||'rune';return `<svg class="kg" viewBox="0 0 24 24" aria-hidden="true"><title>${ch}</title>${KG[k]}</svg>`;}
+function kgFix(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|svg)$/i.test(p.nodeName)||p.closest&&p.closest('svg'))return NodeFilter.FILTER_REJECT;KGRE.lastIndex=0;return KGRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}});
+ const L=[];while(w.nextNode())L.push(w.currentNode);for(const n of L){const s=n.nodeValue;KGRE.lastIndex=0;const span=document.createElement('span');span.className='kgw';span.innerHTML=esc(s).replace(KGRE,m=>kgSvg(m.replace('️','')));n.parentNode.replaceChild(span,n);}}
+{let pend=new Set(),raf=0;const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')pend.add(m.target.parentNode);else m.addedNodes.forEach(n=>pend.add(n.nodeType===3?n.parentNode:n));}if(!raf)raf=requestAnimationFrame(()=>{raf=0;const s=pend;pend=new Set();mo.disconnect();try{s.forEach(n=>n&&n.isConnected&&kgFix(n));}catch(e){}mo.observe(document.body,{childList:true,subtree:true,characterData:true});});});
+ kgFix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true});}
 
 })();
 </script>
