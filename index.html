@@ -1073,6 +1073,32 @@ svg.kg{width:1.05em;height:1.05em;vertical-align:-.16em;display:inline-block;fil
 #lootlog .ll.out{opacity:0;transform:translateY(-6px)}
 @keyframes llin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 body.mob #lootlog .ll{font-size:10px;padding:1px 7px}
+/* ===== ferah ekran ===== */
+#msgs{display:none!important}
+#lootlog{left:auto!important;right:10px!important;transform:none!important;align-items:flex-end;max-width:min(320px,40vw)}#lootlog .ll{white-space:normal;text-align:right}
+#mmw{transform:scale(.8);transform-origin:top right;opacity:.8}
+#cmbfx b{font-size:clamp(17px,3.2vw,30px)!important}#cmbfx small{font-size:10px!important}
+#banner h2{font-size:clamp(18px,3.4vw,34px)!important}#banner p{font-size:12px!important}
+#w1title .n{font-size:clamp(22px,4.4vw,46px)!important}
+#xhud.xsrc{opacity:0!important;pointer-events:none!important;position:fixed!important;top:-200px!important}
+#xhud2{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--st,0px) + 8px);z-index:6;display:flex;gap:5px;transition:opacity .35s;pointer-events:auto}
+#xhud2 .xs{position:relative;width:34px;height:34px;border-radius:7px;background:linear-gradient(180deg,rgba(30,20,12,.82),rgba(10,6,4,.82));box-shadow:inset 0 0 0 1px rgba(200,150,90,.35),0 2px 6px rgba(0,0,0,.6);display:grid;place-items:center;color:var(--c,#e8c890)}
+#xhud2 .xs svg{width:18px;height:18px;margin-top:-6px;fill:currentColor;filter:drop-shadow(0 1px 1px #000)}
+#xhud2 .xs small{position:absolute;bottom:1px;left:0;right:0;text-align:center;font:700 8.5px/1 'Alegreya Sans',sans-serif;color:#eadfc8;text-shadow:0 1px 1px #000;white-space:nowrap;overflow:hidden}
+body.pmove #xhud2{opacity:.6}
+#xstt{position:fixed;transform:translateX(-50%);z-index:99;pointer-events:none;background:rgba(12,8,5,.94);border:1px solid #6a4a24;color:#eadfc8;font:600 11px 'Alegreya Sans',sans-serif;padding:4px 9px;border-radius:7px;opacity:0;transition:opacity .2s;white-space:nowrap}
+body.mob #xhud2 .xs{width:30px;height:30px}body.mob #xhud2 .xs svg{width:16px;height:16px}
+/* günlük görevler: sağa katlanır */
+#xqt{transition:transform .3s,opacity .3s}
+#xqt.closed{transform:translateX(calc(100% - 30px));opacity:.75}
+#xqt.closed>div{display:none}
+#xqt.closed>b{writing-mode:vertical-rl;padding:8px 4px!important;font-size:11px!important}
+/* alt bar: biraz aşağı ve kenarlara */
+#hL{transform:translate(-14px,6px)!important}#hR{transform:translate(14px,6px)!important}#hC{transform:translateY(6px)!important}
+/* mana tarafındaki siyah kare: yumuşak geçiş */
+#hR,#hL{background:transparent!important}
+#hR img,#hL img{-webkit-mask-image:radial-gradient(ellipse 85% 95% at 50% 60%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 85% 95% at 50% 60%,#000 72%,transparent 100%)}
+#bb .hb{height:8px!important}#bb .sb{height:3px!important}#bb .nm{font-size:14px!important}
 
 </style>
 </head>
@@ -11106,7 +11132,7 @@ window.__pn={padOverlay,focusables:()=>focusables(),cmdMenu,openBackup,openStats
 
 /* ================= PAKET: kol odağı düzeltme · performans · patron huyları · bozkır görevleri · otomatik eritme ================= */
 /* kol: odak görünmeyen bir öğede kaldıysa ilk öğeye taşı */
-setInterval(()=>{if(!PAD.active)return;const menu=MODE!=='play'||PANEL||(P&&P.dead)||BOON_OPEN||padOverlay();if(!menu)return;const L=focusables();if(!L.length)return;if(!PFE||!L.includes(PFE))padMark(L[0]);},200);
+setInterval(()=>{if(!PAD.active)return;const menu=MODE!=='play'||PANEL||(P&&P.dead)||BOON_OPEN||padOverlay();if(!menu)return;const L=focusables();if(!L.length)return;if(!PFE||!L.includes(PFE)){if(typeof pfRestore==='function'&&PFSIG){pfRestore();if(PFE&&L.includes(PFE))return;}padMark(L[0]);}},200);
 /* performans: uzaktaki düşmanların çizimini kapat */
 XTICK.push(()=>{if(!Z||!Z.enemies)return;const lim=Z.world?30:26;for(const e of Z.enemies){if(!e.rig||e.boss)continue;const v=Math.abs(e.x-P.x)<lim&&Math.abs(e.z-P.z)<lim*.8;if(e.rig.root.visible!==v)e.rig.root.visible=v;}});
 /* patron huyları: her patron rastgele 1 (derinde 2) huy alır */
@@ -11921,14 +11947,42 @@ function llPush(h){const d=document.createElement('div');d.className='ll';d.inne
 /* --- 2) kol: panel yeniden çizilince odak aynı ya da en yakın öğede kalsın --- */
 let PFSIG=null;
 function pfSig(b){if(!b)return null;const r=b.getBoundingClientRect();const ds={};for(const k in b.dataset)ds[k]=b.dataset[k];return{tag:b.tagName,cls:(b.className||'').toString().replace(/\bpfoc\b/,'').trim(),ds:JSON.stringify(ds),tx:(b.textContent||'').trim().slice(0,40),x:r.left+r.width/2,y:r.top+r.height/2};}
-{const _pm=padMark;padMark=function(b){const r=_pm.apply(this,arguments);if(b)PFSIG=pfSig(b);return r;};}
-function pfRestore(){if(!PFSIG||!PFE||PFE.isConnected)return;const L=typeof focusables==='function'?focusables():[];let cand=null;
+{const _pm=padMark;padMark=function(b){const r=_pm.apply(this,arguments);if(b){PFSIG=pfSig(b);if(b.dataset&&b.dataset.i!=null)PFSLOT=+b.dataset.i;else if(!(b.closest&&b.closest('#tip,.acts,[data-act]')||b.dataset.act))PFSLOT=null;}return r;};}
+let PFSLOT=null;function pfRestore(){if(!PFSIG)return;const L=typeof focusables==='function'?focusables():[];if(PFE&&PFE.isConnected&&L.includes(PFE))return;let cand=null;
+ /* envanterde: önce aynı yuva sırasındaki eşya */if(PANEL==='inv'&&PFSLOT!=null){const sl=[...document.querySelectorAll('#panel .ic5[data-i]')].filter(b=>L.includes(b));if(sl.length){const ix=sl.map(b=>+b.dataset.i);let best=sl[0],bd=1e9;sl.forEach((b,k)=>{const d=Math.abs(ix[k]-PFSLOT);if(d<bd){bd=d;best=b;}});cand=best;}}
+ if(!cand)
  if(L.length){const S=PFSIG;cand=L.find(b=>{const s=pfSig(b);return s.ds===S.ds&&s.tag===S.tag&&s.ds!=='{}';})||L.find(b=>{const s=pfSig(b);return s.tx===S.tx&&s.tag===S.tag&&S.tx;});
   if(!cand){let bd=1e9;for(const b of L){const s=pfSig(b);const d=Math.hypot(s.x-S.x,s.y-S.y);if(d<bd){bd=d;cand=b;}}}}
  if(cand){const sv=sfx;sfx=()=>{};try{padMark(cand);}finally{sfx=sv;}if(typeof PAD!=='undefined'){const i=L.indexOf(cand);if(i>=0)PAD.focus=i;}}}
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{requestAnimationFrame(pfRestore);}catch(e){}return r;};}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{pfRestore();requestAnimationFrame(pfRestore);}catch(e){}return r;};}
 XTICK.push(()=>{try{pfRestore();}catch(e){}});
 setInterval(()=>{try{if(MODE!=='play')pfRestore();}catch(e){}},200);
+
+/* ================= FERAH EKRAN: tüm bildirimler sağdaki günlük şeridine · küçük kare etkinlik simgeleri · daha küçük büyük yazılar · katlanır günlük görevler · kare hızı koruması ================= */
+/* 1) msg(): alt ortadaki bildirimler yerine sağdaki şerit (mana üstü) */
+{const _msg0=msg;msg=function(h){try{if(typeof llPush==='function'&&MODE==='play'){llPush(h);return;}}catch(e){}return _msg0.apply(this,arguments);};}
+/* 2) çözünürlük düşürme kapalı: görüntü kalitesi asla kendiliğinden düşmez */
+try{if(typeof W2DR!=='undefined'){W2DR.f=1;W2DR.low=-1e9;}}catch(e){}
+XTICK.push(()=>{try{if(typeof W2DR!=='undefined'&&W2DR.base&&W2DR.f!==1){W2DR.f=1;renderer.setPixelRatio(W2DR.base);renderer.setSize(innerWidth,innerHeight,false);}if(typeof W2DR!=='undefined')W2DR.low=-1e9;}catch(e){}});
+/* 3) etkinlik çipleri → Diablo tarzı küçük kare simgeler; üstüne gelince açıklama */
+const XKW=[[/Muhafız/,'skull'],[/Lordu?/,'crown'],[/Sır/,'star'],[/Temizlik/,'target'],[/Kül Yağmuru|Yağmur|Sis|Kar|Fırtına|hava/i,'weather'],[/Zorluk/,'warn'],[/[0-9]+:[0-9]{2}/,'clock'],[/Anahtar|🗝|\/3$/,'key'],[/Mühür/,'rune'],[/Görev|◆|✓/,'scroll'],[/➤/,'pin'],[/Ganimet|Altın/,'coin'],[/Katliam|Seri/,'fire']];
+let XH2=null,XHS='';
+function xh2(){const src=document.getElementById('xhud');if(!src)return;if(!XH2){XH2=document.createElement('div');XH2.id='xhud2';document.body.appendChild(XH2);}
+ src.classList.add('xsrc');const chips=[...src.querySelectorAll('.xc')].filter(c=>c.offsetParent!==null||c.textContent.trim());
+ const items=chips.map(c=>{const full=(c.textContent||'').replace(/\s+/g,' ').trim();if(!full)return null;let ic=null;const sv=c.querySelector('svg.kg');for(const[re,k]of XKW)if(re.test(full)){ic=k;break;}
+  const nums=full.match(/[×x]?[0-9]+(?:[.,:][0-9]+)?(?:\s*\/\s*[0-9]+)?%?|%[0-9]+/g);const cap=nums?nums[nums.length-1].replace(/\s/g,''):'';
+  const col=getComputedStyle(c).color;return{full,cap,ic,sv:sv?sv.innerHTML:null,col};}).filter(Boolean);
+ const sig=JSON.stringify(items);if(sig===XHS)return;XHS=sig;
+ XH2.innerHTML=items.map(it=>`<div class="xs" title="${esc(it.full)}" data-tt="${esc(it.full)}" style="--c:${it.col}"><svg viewBox="0 0 24 24">${it.ic&&KG[it.ic]?KG[it.ic]:(it.sv||KG.rune)}</svg>${it.cap?`<small>${esc(it.cap)}</small>`:''}</div>`).join('');}
+setInterval(()=>{try{xh2();}catch(e){}},350);
+document.addEventListener('pointerover',e=>{const x=e.target.closest&&e.target.closest('#xhud2 .xs');let tt=document.getElementById('xstt');if(!x){if(tt)tt.style.opacity=0;return;}if(!tt){tt=document.createElement('div');tt.id='xstt';document.body.appendChild(tt);}const r=x.getBoundingClientRect();tt.textContent=x.dataset.tt;tt.style.left=(r.left+r.width/2)+'px';tt.style.top=(r.bottom+6)+'px';tt.style.opacity=1;});
+document.addEventListener('pointerdown',e=>{const x=e.target.closest&&e.target.closest('#xhud2 .xs');if(x){let tt=document.getElementById('xstt');if(!tt){tt=document.createElement('div');tt.id='xstt';document.body.appendChild(tt);}const r=x.getBoundingClientRect();tt.textContent=x.dataset.tt;tt.style.left=(r.left+r.width/2)+'px';tt.style.top=(r.bottom+6)+'px';tt.style.opacity=1;clearTimeout(tt._t);tt._t=setTimeout(()=>tt.style.opacity=0,2200);}},true);
+/* hareket halindeyken simgeler %40 saydam */
+{let lx=0,lz=0,mv=0;XTICK.push(dt=>{if(!P)return;const d=Math.hypot(P.x-lx,P.z-lz);lx=P.x;lz=P.z;mv=d>0.01?.25:Math.max(0,mv-dt);document.body.classList.toggle('pmove',mv>0);});}
+/* 4) günlük görevler: sağa katlanır sekme, varsayılan kapalı */
+{let first=1;XTICK.push(()=>{const el=document.getElementById('xqt');if(!el)return;if(first&&P){first=0;if(P.qtrack==null){P.qtrack=false;try{qTracker();}catch(e){}}}el.classList.toggle('closed',P&&P.qtrack===false);});}
+/* 5) elit/düşman can barları daha ince */
+try{barGeo.scale(1,.55,1);}catch(e){}
 
 })();
 </script>
