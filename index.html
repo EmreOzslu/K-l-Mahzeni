@@ -10299,7 +10299,7 @@ function midArena(){const z=Z;const rm=z.rooms[z.rooms.length-1]||z.rooms[0];con
  z.group.add(ar);z.mid={x:p.x,z:p.z,dead:false,started:false};z.labels.push({x:p.x,y:3.4,z:p.z,t:'☠ Bölüm Muhafızı',sub:ACTS[z.act].n+' · ilk faz'});}
 {const _efm=enterFloor;enterFloor=function(f,s){const b=Z;_efm(f,s);if(Z===b||!realFloor(Z)||guestNet())return;if(Z.ff===25){midArena();after(2,()=>{banner('Bölüm Ortası','Bu bölümün patronu ilk fazıyla bekliyor — kırmızı arena');sfx('vo_boss');});}};}
 XTICK.push(dt=>{const M2=Z&&Z.mid;if(!M2||M2.dead||guestNet())return;
- if(!M2.started&&Math.hypot(P.x-M2.x,P.z-M2.z)<9){M2.started=true;const bk=ACTS[Z.act].boss;const b=spawnEnemy(Z,bk,M2.x,M2.z,3,{boss:1,aggro:1});if(!b)return;b.mid=1;b.ph2=1;b.ph3=1;b.max*=.5;b.hp=b.max;b.dmg*=.5;b.aggro=true;b.name=(b.name||b.d.n)+' · Gölge';b.champ=b.name;M2.e=b;
+ if(!M2.started&&Math.hypot(P.x-M2.x,P.z-M2.z)<9){M2.started=true;const bk=ACTS[Z.act].boss;const b=spawnEnemy(Z,bk,M2.x,M2.z,3,{boss:1,aggro:1,mid:1});if(!b)return;b.mid=1;b.ph2=1;b.ph3=1;b.max*=.5;b.hp=b.max;b.dmg*=.5;b.aggro=true;b.name=(b.name||b.d.n)+' · Gölge';b.champ=b.name;M2.e=b;
   cine&&cine(1.4);hitstop(.3);shake(.8);sfx('roar');sfx('bgrowl');vRune(M2.x,M2.z,'magic_02',0xff2a1a,10,2,2);banner(b.name,'İLK FAZ · Bölüm sonunda tam gücüyle döner');say(b.d.n||'Patron',[pick(['Daha bitmedi. Sadece tadına baktın.','Seni ölçüyorum, böcek.','Yarısıyla bile yeterim sana.'])],'#ff5a3a');}
  const b=M2.e;if(!b||b.dead)return;
  b.mcl=(b.mcl==null?10:b.mcl)-dt;if(b.mcl<=0&&b.aggro){b.mcl=R(12,15);const fp=freeSpot(Z,b.x+R(-3,3),b.z+R(-3,3));const c=spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,2,{aggro:1});if(c){c.max*=2.5;c.hp=c.max;c.name='Gölge Klonu';c.aggro=true;if(c.rig)c.rig.root.traverse(m=>{if(m.material&&m.material.color){m.material=m.material.clone();m.material.color.setHex(0x1a0a0a);}});}smoke(fp.x,.4,fp.z,8,[.3,0,0]);banner('Gölge Klonu','Muhafız yardım çağırdı');}
@@ -10394,7 +10394,7 @@ function fevRoll(){if(!inDungeon()||guestNet()||Z.boss||Z.pvp||Z.train)return;F(
  let s=el.querySelector('.xfn');if(!h){if(s)s.remove();return;}if(!s){el.insertAdjacentHTML('beforeend','<span class="xfn"></span>');s=el.querySelector('.xfn');}if(s.dataset.h!==h){s.dataset.h=h;s.innerHTML=h;}};}
 SYSL.push(['🎲','Yeni kat olayları','Altın fıçı, kurban taşı, kader zarı, ayna yansıman, koşan sandık, öfke totemi, diken tuzakları, kızıl ay, üç kilitli kasa, lanetli kafatası, iskelet ozan, ejderha, kristal bulmaca, gökkuşağı goblini, düello, cüzdan hırsızı, zıplatan mantar, kül böcekleri.',null],['✪','Sürekli bonuslar','Güç küreleri, ruh novası, kemik kalkanı, pinyata, ceset patlaması, kan gölü, kum saati, ruh feneri, son nefes, ateş dominosu.',null]);
 /* muhafız güvenliği: başlamış ama ölmüş/kaybolmuşsa kilidi aç */
-XTICK.push(()=>{const m=Z&&Z.mid;if(!m||m.dead||!m.started)return;if(!m.e||m.e.dead||m.e.hp<=0||Z.enemies.indexOf(m.e)<0){m.dead=true;const ex=Z.exitIt;if(ex){ex.hidden=false;if(ex.g)ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0x3fe0cc,.3,3,.8);}msg('<b style="color:#3fe0cc">Muhafız düştü · iniş açıldı</b>');}});
+XTICK.push(()=>{const m=Z&&Z.mid;if(m&&m.dead&&Z.exitIt&&Z.exitIt.hidden){Z.exitIt.hidden=false;if(Z.exitIt.g)Z.exitIt.g.visible=true;if(Z.seal)Z.seal.visible=false;}if(m&&m.e&&!m.e.dead&&m.e.hp<=0)killEnemy(m.e);if(m&&m.e&&!m.e.dead&&m.e.bm&&m.e.bm.pil&&m.e.shieldT>0){m.e.mshT=(m.e.mshT||0)+1/60;if(m.e.mshT>25){m.e.bm.pil.forEach(q=>{if(!q.dead){q.hp=0;killEnemy(q);}});m.e.shieldT=0;m.e.mshT=0;}}else if(m&&m.e)m.e.mshT=0;if(!m||m.dead||!m.started)return;if(!m.e||m.e.dead||m.e.hp<=0||Z.enemies.indexOf(m.e)<0){m.dead=true;const ex=Z.exitIt;if(ex){ex.hidden=false;if(ex.g)ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0x3fe0cc,.3,3,.8);}msg('<b style="color:#3fe0cc">Muhafız düştü · iniş açıldı</b>');}});
 {const _dm3=descend;descend=function(){const m=Z&&Z.mid;if(m&&!m.dead&&m.started&&(!m.e||m.e.dead))m.dead=true;_dm3();};}
 window.__f2={kill:e=>killEnemy(e),descend:()=>descend(),Z:()=>Z,BUFF,FEV,fev:k=>FEV[k](Z)};
 
@@ -11044,7 +11044,7 @@ function cmdMenu(){if(MODE!=='play'){return;}let o=$('#cmdO');if(o){o.remove();r
 /* ekran altı ipucu çubuğu: o an hangi tuş ne yapar */
 let PH=null,PHs='';setInterval(()=>{if(!PAD.active){if(PH)PH.style.display='none';return;}if(!PH){PH=document.createElement('div');PH.id='padhint';document.body.appendChild(PH);}
  const ov=padOverlay();let t;if(ov||PANEL||BOON_OPEN||MODE!=='play'||(P&&P.dead))t=`<span><b>✛</b>Gez</span><span><b>✕</b>Seç</span><span><b>○</b>${ov||PANEL?'Geri':'—'}</span>${PANEL?'<span><b>L1 R1</b>Sekme</span><span><b>L2 R2</b>Panel</span>':''}${PANEL==='inv'?'<span><b>□</b>Kuşan</span><span><b>△</b>Sat</span>':''}`;
- else if(typeof SAR!=='undefined'&&SAR)t='<span><b>✕ ○ □ △ R1</b>Hareket seç</span><span><b>◀</b>Kapat</span>';else if(typeof DLG!=='undefined'&&DLG.on)t='<span><b>✕</b>Konuşmayı geç</span>';else t='<span><b>◀</b>Süper halka</span><span><b>START</b>basılı: Komuta</span>';if(t!==PHs){PHs=t;PH.innerHTML=t;}PH.style.display=t?'flex':'none';},150);
+ else if(typeof SAR!=='undefined'&&SAR)t='<span><b>✕ ○ □ △ R1</b>Hareket seç</span><span><b>◀</b>Kapat</span>';else if(typeof DLG!=='undefined'&&DLG.on)t='<span><b>✕</b>Konuşmayı geç</span>';else t='';if(t!==PHs){PHs=t;PH.innerHTML=t;}PH.style.display=t?'flex':'none';},150);
 /* yedekleme ve istatistik pencereleri (kolla da kullanılır) */
 function openBackup(){let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(slotDump()))));}catch(e){code='';}
  modal(`<div class="rcw xbk"><small>KAYIT GÜVENLİĞİ</small><h3>Yedekle / Aktar</h3><span>Kodu kopyala, notlarına yapıştır. Başka cihazda ya da tarayıcı temizlenince geri yükle.</span><textarea id="bkT" rows="5">${code}</textarea><div class="xbkb"><button class="btn" data-bk="c">Kopyala</button><button class="btn" data-bk="f">Dosya indir</button><button class="btn pri" data-bk="i">Koddan yükle</button><button class="btn" data-bk="x">Kapat</button></div><em>Otomatik yedek: ${autoBkInfo()}</em></div>`,o=>{
@@ -11076,7 +11076,7 @@ setInterval(()=>{if(!PAD.active)return;const menu=MODE!=='play'||PANEL||(P&&P.de
 XTICK.push(()=>{if(!Z||!Z.enemies)return;const lim=Z.world?30:26;for(const e of Z.enemies){if(!e.rig||e.boss)continue;const v=Math.abs(e.x-P.x)<lim&&Math.abs(e.z-P.z)<lim*.8;if(e.rig.root.visible!==v)e.rig.root.visible=v;}});
 /* patron huyları: her patron rastgele 1 (derinde 2) huy alır */
 const BAFF={kalkan:{n:'Kalkanlı',d:'Her %25 canda 3 sn dokunulmaz kalkan, yardımcı çağırır'},bolun:{n:'Bölünen',d:'%50 canda iki kopyasını çıkarır'},isin:{n:'Işınlanan',d:'6 sn\'de bir arkana ışınlanır'},arena:{n:'Daralan Arena',d:'Ateş çemberi giderek daralır'},ofke:{n:'Öfkeli',d:'%30 canın altında çok hızlanır ve sertleşir'},ayna:{n:'Gölge İkiz',d:'Yanında hasarını paylaşan bir gölge dolaşır'}};
-{const _se9=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se9(z,t,x,y,rar,o);if(e&&o&&o.boss&&!e.mid&&!(z&&(z.train||z.pvp))){const ks=shuffle(Object.keys(BAFF));e.baff=ks.slice(0,(z.ff||0)>30||(P.tier||0)>=6?2:1);e.bsh=[.75,.5,.25];
+{const _se9=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se9(z,t,x,y,rar,o);if(e&&o&&o.boss&&!o.mid&&!e.mid&&!(z&&(z.train||z.pvp))){const ks=shuffle(Object.keys(BAFF));e.baff=ks.slice(0,(z.ff||0)>30||(P.tier||0)>=6?2:1);e.bsh=[.75,.5,.25];
   after(1.2,()=>{if(!e.dead&&Z===z)msg('<b style="color:#ff7a3a">'+esc(e.name||e.d.n)+'</b> · '+e.baff.map(k=>BAFF[k].n).join(' · '));});}return e;};}
 XTICK.push(dt=>{if(!Z||!Z.enemies)return;for(const e of Z.enemies){if(!e.baff||e.dead)continue;const f=e.hp/e.max;
  if(e.baff.includes('kalkan')){if(e.bsh.length&&f<e.bsh[0]){e.bsh.shift();e.bshT=3;e.shieldT=3;bigMsg('KALKAN','#9fd8ff');ringFx(e.x,e.z,0x9fd8ff,.5,3,.6);for(let i=0;i<3;i++){const fp=freeSpot(Z,e.x+R(-3,3),e.z+R(-3,3));const m=spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,1,{aggro:1});if(m)m.summon=1;}}}
@@ -11157,6 +11157,24 @@ setInterval(()=>{if(!MOBQ()||!Z||!Z.ground)return;for(const o of Z.ground){if(!o
  if(typeof SA_ARCH!=='undefined')for(const k in SAS){const f=SA_ARCH[k];if(typeof f!=='function')continue;SA_ARCH[k]=function(m){pS(SAS[k][0],SAS[k][1]);if(Math.random()<.5)pS('el_warcry',.35);return f.apply(this,arguments);};}
  if(typeof salvage==='function'){const o=salvage;salvage=function(it){const n=P&&P.inv?P.inv.length:0;const r=o.apply(this,arguments);if(P&&P.inv&&P.inv.length<n)pS('el_salvage',.7);return r;};}
  if(typeof respawn==='function'){const o=respawn;respawn=function(){const r=o.apply(this,arguments);pS('el_revive',.8);return r;};}
+})();
+window.__ev=function(s){return eval(s);};
+
+/* Y (Tanrı Çağrısı), V (Kül Mızrağı) ve 5-9 süper hareketler ekrandan kalktı: artık otomatik ve kombo ile tetiklenir */
+(function(){const st=document.createElement('style');st.textContent='#bCall,#bSpear,#sabar{display:none!important}';document.head.appendChild(st);
+ const near=(r)=>(Z&&Z.enemies?Z.enemies.filter(e=>!e.dead&&!e.ally&&Math.hypot(e.x-P.x,e.z-P.z)<r):[]);
+ const AU2={sp:2,call:0,hits:0,last:0,next:0,sa:3};
+ /* kombo sayacı: art arda vuruşlar (1,4 sn içinde) */
+ if(typeof dealHit==='function'){const o=dealHit;dealHit=function(e,s,m,x){const r=o.apply(this,arguments);try{if(r>0&&s&&!s.cosm&&!s.call&&!s.sa&&P&&!P.dead){const n=performance.now();AU2.hits=(n-AU2.last<1400)?AU2.hits+1:1;AU2.last=n;}}catch(_){}return r;};}
+ XTICK.push(dt=>{if(!P||P.dead||MODE!=='play'||PANEL||BOON_OPEN||!inDungeon())return;
+  /* Tanrı Çağrısı: dolunca, etrafta kalabalık ya da güçlü düşman varken kendiliğinden */
+  if(typeof CALL!=='undefined'&&CALL>=100){const L=near(7);if(L.length>=4||L.some(e=>e.boss||e.rar>=2))godCall();}
+  /* Kül Mızrağı: 4,5 sn'de bir en yakın hedefe */
+  AU2.sp-=dt;if(AU2.sp<=0&&typeof SPEAR!=='undefined'&&!SPEAR.out){const L=near(11);if(L.length){castSpear();AU2.sp=4.5;}else AU2.sp=.5;}
+  /* Süper hareketler: 10'luk kombo zinciri ya da yakındaki patron/elit → sıradaki hazır hareket */
+  if(typeof saCast==='function'&&typeof SACD!=='undefined'){AU2.next-=dt;const big=near(8).some(e=>e.boss||e.rar>=3);
+   if(AU2.next<=0&&(AU2.hits>=10||(big&&AU2.hits>=4))){const L=saList();for(let k=0;k<L.length;k++){const i=(AU2.sa+k)%L.length;if(!(SACD[i]>0)&&near(9).length){AU2.sa=i+1;AU2.hits=0;AU2.next=2.5;try{saCast(i);}catch(_){}if(typeof bigMsg==='function'&&L[i])bigMsg('KOMBO · '+L[i].n,'#'+L[i].c.toString(16).padStart(6,'0'));break;}}}}});
+ if(typeof SYSL!=='undefined')SYSL.push(['⚡','Otomatik güçler','Tanrı Çağrısı dolunca kalabalıkta kendiliğinden patlar; Kül Mızrağı 4,5 sn\'de bir fırlar; 10 vuruşluk kombo (patron/elite karşı 4) sıradaki süper hareketi tetikler.',null]);
 })();
 
 })();
