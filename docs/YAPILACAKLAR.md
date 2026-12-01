@@ -22,7 +22,7 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 
 **⬜ Kalanlar (öncelik sırası)**
 1. 2 dk oynanabilir prolog (P1) — yeni `92+` modül, mevcut `say()`/`42_vo` ile
-2. 3B engebeli arazi + merdivenler (P1) → ardından açık dünya (F)
+2. 🟡 3B arazi: temel yükseklik/basamak ✅; uçurum, köprü, doğal kaya ve açık dünya (F) kaldı
 3. Co-op etkinlikleri: Kül Yarığı, Lanetli Sunak (P2)
 4. EKSIKLER mimari: ✅ hata kaydı (#5, `99i_safe10`: Ayarlar → "Hata kaydını kopyala") · ✅ kayıt yedeği (#6: 3 dk'da bir sağlam kopya, bozuk kayıtta otomatik geri yükleme; tam şema göçü ⬜) · ⬜ ulaşılabilirlik/kumanda testlerinin `qa.py`'ye taşınması (#4)
 5. P3: eşya/üretim/build/patron derinliği
@@ -180,7 +180,9 @@ Sorun: küt/robotik hareket, "kule" siluet, silah tek elde sopa gibi, ayak cübb
 
 ---
 
-## P1 — 3B engebeli arazi, merdivenler, kutu/labirent hissini kırma — ⬜
+## P1 — 3B engebeli arazi, merdivenler, kutu/labirent hissini kırma — 🟡
+- ✅ (`99j_terrain10.js`) Zindan katlarında deterministik yükseklik alanı: odaların ~%58'i 0,42/0,84 yükseltilmiş, büyük odalarda +0,42 tapınak platformu, aradaki geçişlerde 0,21'lik basamaklar; karolar yükselir, duvarlar/sütunlar komşu zemin kadar uzar; oyuncu, düşman, uzak oyuncu, dekor, ganimet, kan izi, uyarı halkası, efekt ve ışıklar zemine oturur (`gY10`). Çarpışma 2B (oynanış aynı). Kale, arena, patron katı, açık dünya düz.
+- ⬜ Rampada gövde eğimi/adım uyumu, uçurum ve köprüler, dış mekân doğal kaya yüzleri, doku katmanlama (aşağıdaki şartname).
 Hedef: `06_world.js`, `24_layouts.js`, `24b_regions.js`, `75_biomes.js`, `84_regions2.js`, `41_props.js`, `30_tex.js`
 
 1. **Sürekli yükseklik haritası `getGroundY(x,z)`:** üretimde (seeded) hücre/köşe yükseklikleri: çukurlar, yükseltilmiş tapınak platformları, inen/çıkan basamaklı taş merdivenler, eğimli orman patikaları, uçurum kenarları, köprüler, çökük avlu havuzları. Karakter, düşman, ganimet, dekal, tehlike halkaları ve kamera hedefi her karede zemine oturur; merdivende adım yüksekliği/eğim uyumu. Zemin karoları yükseklikli ızgara mesh'ine (chunk'lı) dönüşür.
