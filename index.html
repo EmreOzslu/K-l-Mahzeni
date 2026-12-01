@@ -9286,8 +9286,8 @@ let CURK=null;function setCur(k){if(CURK===k)return;CURK=k;document.body.classLi
 /* ================= GAMEPAD (DualShock 4 / standard mapping) ================= */
 const PAD={on:false,prev:[],idx:-1,focus:-1,aimT:0};
 function padGet(){const gs=navigator.getGamepads?navigator.getGamepads():[];for(const g of gs)if(g&&g.connected&&g.mapping==='standard')return g;for(const g of gs)if(g&&g.connected)return g;return null;}
-function rumble(strong,weak,ms){const g=padGet();if(!g||SET.rumble===false)return;try{const a=g.vibrationActuator;if(a&&a.playEffect)a.playEffect('dual-rumble',{startDelay:0,duration:ms||80,strongMagnitude:clamp(strong,0,1),weakMagnitude:clamp(weak,0,1)}).catch(()=>{});
- else if(g.hapticActuators&&g.hapticActuators[0])g.hapticActuators[0].pulse(Math.max(strong,weak),ms||80);}catch(e){}}
+function rumble(strong,weak,ms){const g=padGet();if(!g||SET.rumble===false)return;try{const a=g.vibrationActuator;if(a&&a.playEffect&&!PAD.noHap)a.playEffect('dual-rumble',{startDelay:0,duration:ms||80,strongMagnitude:clamp(strong,0,1),weakMagnitude:clamp(weak,0,1)}).catch(()=>{PAD.noHap=1;});
+ else if(g.hapticActuators&&g.hapticActuators[0]&&!PAD.noHap){const r=g.hapticActuators[0].pulse(Math.max(strong,weak),ms||80);if(r&&r.catch)r.catch(()=>{PAD.noHap=1;});}}catch(e){PAD.noHap=1;}}
 addEventListener('gamepadconnected',e=>{PAD.on=true;auInit();setPadGlyphs(true);msg('Kumanda bağlandı: '+esc((e.gamepad.id||'').split('(')[0].slice(0,40)));rumble(.6,.6,250);});
 addEventListener('gamepaddisconnected',()=>{PAD.on=!!padGet();if(!PAD.on){setPadGlyphs(false);msg('Kumanda ayrıldı');}});
 function setPadGlyphs(on){PAD.glyph=on;if(typeof hudLayout==='function')hudLayout();else if(typeof refreshSkillBtns==='function'&&P)refreshSkillBtns();}
@@ -14061,8 +14061,14 @@ for(const id of['s0','s1','s2','s3','s4','sR','sT','oH','oM','f0','f1','ctx']){c
  b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;try{b.setPointerCapture(e.pointerId);}catch(x){}},{capture:true});}
 {const t=$('#touch');if(t){t.style.touchAction='none';t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')try{t.setPointerCapture(e.pointerId);}catch(x){}});}}
 /* bekçi: parmak yokken basılı kalan beceri/joystick bırakılır (klavye ve kumanda hariç) */
-setInterval(()=>{try{if(IN9.ptr.size)return;const kb=Object.values(INP.keys||{}).some(Boolean);if(kb||INP.pad||INP.mouse&&INP.mDown)return;
+setInterval(()=>{try{if(IN9.ptr.size)return;const kb=Object.values(INP.keys||{}).some(Boolean);if(kb||INP.pad||(typeof padGet==='function'&&padGet())||INP.mouse&&INP.mDown)return;
  const stuck=INP.joy||INP.hold.some(Boolean)||(typeof AIMO!=='undefined'&&AIMO.i>=0);if(stuck&&performance.now()-IN9.last>400)relAll9('watchdog');}catch(e){}},300);
+/* kumanda sağlamlığı: updatePad hata atarsa tuş durumu yine güncellenir (takılma yok); Safari'de donan (zaman damgası ilerlemeyen) kumanda bırakılmış sayılır; paylaş/touchpad menüdeyken paneli kapatır */
+{const _up=updatePad;let lastTs=0,lastCh=0;updatePad=function(dt){const g=padGet();
+ if(g){const ts=g.timestamp||0;if(ts!==lastTs){if(lastTs)PAD.tsOk=1;lastTs=ts;lastCh=performance.now();}else if(PAD.tsOk&&ts>0&&performance.now()-lastCh>4000&&g.buttons.some(b=>b&&b.pressed)){for(let i=0;i<5;i++)INP.hold[i]=false;INP.pad=null;PAD.prev=g.buttons.map(()=>true);return;}}
+ try{if(g&&(PANEL||MODE!=='play')){const B=i=>{const b=g.buttons[i];return!!b&&(b.pressed||b.value>.5);};if(B(8)&&!PAD.prev[8]&&PANEL==='pas'){closePanel();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}if(B(17)&&!PAD.prev[17]&&PANEL==='skills'){closePanel();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}}
+  return _up.apply(this,arguments);}catch(e){try{if(g)PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));}catch(x){}if(!window.__pe9){window.__pe9=1;console.warn('pad',e);}}};}
+/* bekçi kumandayı engellemesin */
 
 /* ================= MOBİL RAHATLIK: sade HUD + otomatik kuşanma + 20 parçalı savaş otomasyonu (sadece mobil) ================= */
 const MOB9=()=>document.body.classList.contains('mob');
