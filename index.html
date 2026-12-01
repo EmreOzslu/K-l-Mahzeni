@@ -1379,6 +1379,17 @@ body.mob.mh9 #xact button{width:36px!important;height:36px!important}
 body.mh9 #lootlog .ll{white-space:normal;text-align:right;max-width:44vw}
 #orb9{transform-origin:0 0!important}
 #orb9{opacity:.65}
+/* ===== 0.9.7.2 mobil ferahlık ===== */
+body.mh9 #lowhp{background:radial-gradient(ellipse at 50% 50%,transparent 72%,rgba(160,0,0,.32) 100%)!important}
+body.mh9.w2low::before{box-shadow:inset 0 0 46px 6px rgba(160,0,0,.32)!important}
+body.mh9.apoc #vig{background:radial-gradient(circle,transparent 62%,rgba(120,0,0,.28) 100%)!important}
+body.mh9 #vig{background:radial-gradient(ellipse at 50% 50%,transparent 68%,rgba(0,0,0,.35) 100%)}
+body.mh9.redmoon #grade,body.mh9.redmoon canvas{filter:sepia(.18) hue-rotate(-12deg) saturate(1.2)}
+body.mh9 #xtip{top:calc(var(--st,0px) + 62px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:42vw!important;padding:6px 12px!important;font-size:12px!important;background:rgba(10,14,20,.55)!important;backdrop-filter:blur(2px)}
+body.mh9 #xtip b{font-size:11px!important}body.mh9 #xtip span{font-size:12px!important}
+body.mh9 #cmbfx{top:56%!important}body.mh9 #cmbfx b{font-size:clamp(16px,3vw,26px)!important}body.mh9 #cmbfx small{font-size:9px!important}
+body.mh9 .lbl{opacity:.72;font-size:9.5px!important}body.mh9 .lbl.dim9{opacity:.18!important}
+body.mh9 #sT{position:fixed!important;z-index:9}
 
 </style>
 </head>
@@ -11252,10 +11263,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.7.1';
+const KMVER='0.9.7.2';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.7.1</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.7.2</div>
+ <ul><li><b>Mobil ferahlık</b> · İnce kenar kızarmaları, küçük ve saydam ipucu/kombo yazıları, tuşların üstüne düşen etiketler soluk, portal tuşu haritanın sağ altında; savaş otomasyonu artık varsayılan kapalı, Ayarlar ya da OTO ile açılır.</li></ul><div class="s">Alfa 0.9.7.1</div>
  <ul><li><b>Mobil</b> · Can/mana küreleri %8 aşağıda, %20 küçük, %35 daha saydam.</li></ul><div class="s">Alfa 0.9.7 · Yerleşim</div>
  <ul><li><b>Mobil</b> · Küreler sol üstte (analog alanı boş), bildirimler harita ile savaş tuşları arasında, çanta/OTO haritanın soluna; yeni sürüm artık önbellekte takılı kalmıyor.</li></ul><div class="s">Alfa 0.9.6 · Mobil Rahatlık</div>
  <ul><li><b>Sade mobil HUD</b> · Can/mana küreleri sol kenarda, alt bar ve flasklar kalktı, çanta harita sütununda; savaş tuşları %60 saydam.</li><li><b>Otomatik kuşanma</b> · Daha iyi eşya gelince kendiliğinden giyilir.</li><li><b>20 parçalı savaş otomasyonu</b> · Temel saldırı, yaklaşma, alan/tek hedef/güçlendirme/çağrı/lanet becerileri, küme nişanı, elit önceliği, işaretli alandan ve kuşatmadan takla, Öfke Kalbi, boss hazırlığı, sandık açma, çanta temizliği. Harita yanındaki OTO düğmesiyle aç/kapat.</li></ul><div class="s">Alfa 0.9.5 · Kontrol Düzeltmesi</div>
@@ -14043,10 +14055,10 @@ function mobHud9(){try{const on=MOB9()&&HMODE==='touch';document.body.classList.
  const vh=innerHeight,sz=Math.max(52,Math.min(76,vh*.15))*.8,k=sz/176;c.style.transform=`scale(${k})`;c.style.height=(176*2+30)+'px';const pl=$('#plate');const pb=pl?pl.getBoundingClientRect().bottom:60;c.style.top=Math.round(Math.max(56,pb+8)+vh*.08)+'px';c.style.bottom='auto';document.documentElement.style.setProperty('--xt9',Math.round(Math.max(56,pb+8))+'px');
  const oH=$('#oH'),oM=$('#oM');if(oH)oH.style.cssText='left:0;top:0;width:176px;height:176px';if(oM)oM.style.cssText='left:0;top:206px;width:176px;height:176px';
  let b=$('#bInv9');if(!b){b=document.createElement('button');b.className='dia';b.id='bInv9';b.setAttribute('aria-label','Çanta');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 13H4L5 8zm2 0h4V6a2 2 0 0 0-4 0z" fill="currentColor"/></svg>';b.style.cssText='left:-30px;top:55px';b.onclick=()=>togglePanel('inv');$('#mmw').appendChild(b);}
- let a=$('#bAuto9');if(!a){a=document.createElement('button');a.className='dia';a.id='bAuto9';a.setAttribute('aria-label','Otomasyon');a.innerHTML='<b>OTO</b>';a.style.cssText='left:-30px;top:100px';a.onclick=()=>{SET.auto9=SET.auto9===false;saveSet();au9Chip();llPush(SET.auto9===false?'⏸ Savaş otomasyonu kapalı':'▶ Savaş otomasyonu açık');};$('#mmw').appendChild(a);}
+ let a=$('#bAuto9');if(!a){a=document.createElement('button');a.className='dia';a.id='bAuto9';a.setAttribute('aria-label','Otomasyon');a.innerHTML='<b>OTO</b>';a.style.cssText='left:-30px;top:100px';a.onclick=()=>{SET.auto9=!SET.auto9;saveSet();au9Chip();llPush(!SET.auto9?'⏸ Savaş otomasyonu kapalı':'▶ Savaş otomasyonu açık');};$('#mmw').appendChild(a);}
  au9Chip();const xp=$('#xpb');if(xp)xp.style.cssText=`position:fixed;left:30vw;width:34vw;bottom:calc(var(--sb) + 3px);top:auto;right:auto`;
  document.documentElement.style.setProperty('--hudH','0px');setTimeout(llFit,30);}catch(e){}}
-function au9Chip(){const a=$('#bAuto9');if(a)a.classList.toggle('on9',SET.auto9!==false);}
+function au9Chip(){const a=$('#bAuto9');if(a)a.classList.toggle('on9',!!SET.auto9);}
 {const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);mobHud9();return r;};}
 setTimeout(mobHud9,300);setInterval(()=>{if(MOB9()&&!document.body.classList.contains('mh9'))mobHud9();},2000);
 /* ---- B) OTOMATİK KUŞANMA: daha iyi eşya gelince kendiliğinden giyilir ---- */
@@ -14067,7 +14079,7 @@ function au9Cast(i,tgt){const k=P.load[i];if(!k)return false;AU9.aim=tgt?{x:tgt.
 function au9Roll(dx,dz){if(P.rollCd>0||P.roll>0)return false;const l=Math.hypot(dx,dz)||1;P.face=Math.atan2(dx/l,dz/l);const mv={x:INP.mv.x,z:INP.mv.z};INP.mv.x=0;INP.mv.z=0;try{doRoll();}catch(e){}INP.mv.x=mv.x;INP.mv.z=mv.z;AU9.roll=performance.now();return true;}
 function au9Escape(test){let best=null,bs=-1;for(let a=0;a<16;a++){const an=a/16*6.283,dx=Math.sin(an),dz=Math.cos(an),x=P.x+dx*3.2,z=P.z+dz*3.2;if(blocked(x,z,.35)||test(x,z))continue;let s=0;for(const e of Z.enemies)if(!e.dead&&!e.ally)s+=Math.min(6,dist(e.x,e.z,x,z));if(s>bs){bs=s;best=[dx,dz];}}return best;}
 setInterval(()=>{try{
- if(!MOB9()||SET.auto9===false||MODE!=='play'||!Z||Z.kind==='town'||!P||P.dead||PANEL||P.riding)return;if(au9Busy())return;
+ if(!MOB9()||!SET.auto9||MODE!=='play'||!Z||Z.kind==='town'||!P||P.dead||PANEL||P.riding)return;if(au9Busy())return;
  const L=au9Targets();const now=performance.now();const moving=!!INP.joy&&Math.hypot(INP.mv.x,INP.mv.z)>.2;
  /* 12) işaretli alan / 14) zemin tehlikesi → takla */
  if(!moving&&now-AU9.roll>700){const danger=(x,z)=>{for(const o of Z.tele||[]){if(o.own!=='e')continue;if((o.delay-o.t)<.55&&teleHits(o,x,z,.35))return true;}for(const h of Z.hazards||[]){if(h.own==='p'||h.own==null&&h.s)continue;if(dist(h.x,h.z,x,z)<(h.r||1)+.2)return true;}return false;};
@@ -14096,18 +14108,27 @@ setInterval(()=>{try{
  if(!moving&&tgt&&!(CLK.mm6&&CLK.kind==='move')){const d=dist(tgt.x,tgt.z,P.x,P.z);if(d<7.5){CLK.kind='enemy';CLK.tgt=tgt;CLK.atkT=0;if(!CLK.path)CLK.repath=0;}}
 }catch(e){}},110);
 /* 17) yürürken sandık/sunak/mezar aç (kat değiştiren ve kumar/lanet etkileşimleri hariç) */
-setInterval(()=>{try{if(!MOB9()||SET.auto9===false||MODE!=='play'||!Z||P.dead||PANEL)return;for(const it of Z.inter||[]){if(it.used||it.hidden||!it.act)continue;if(!/chest|shrine|well|urn|grave|echo8|w3secret|kuyu|sandik/i.test(it.kind||''))continue;if(/cchest5|curse|bet/.test(it.kind))continue;if(dist(it.x,it.z,P.x,P.z)<Math.min(1.3,it.r||1.3)){it.act();break;}}}catch(e){}},300);
+setInterval(()=>{try{if(!MOB9()||!SET.auto9||MODE!=='play'||!Z||P.dead||PANEL)return;for(const it of Z.inter||[]){if(it.used||it.hidden||!it.act)continue;if(!/chest|shrine|well|urn|grave|echo8|w3secret|kuyu|sandik/i.test(it.kind||''))continue;if(/cchest5|curse|bet/.test(it.kind))continue;if(dist(it.x,it.z,P.x,P.z)<Math.min(1.3,it.r||1.3)){it.act();break;}}}catch(e){}},300);
 /* 19) çanta dolunca sıradan (beyaz) eşyaları sök */
-setInterval(()=>{try{if(!MOB9()||SET.auto9===false||MODE!=='play'||!P)return;if(invCnt()<INV_MAX-1)return;let n=0;for(const it of P.inv.slice()){if(it.kind==='gear'&&it.rar===0&&!it.lock&&!(isUpgrade(it)>0)){salvage(it);n++;}}if(n){llPush(`♻ Çanta doluydu · ${n} sıradan eşya söküldü`);calcStats();}}catch(e){}},2500);
+setInterval(()=>{try{if(!MOB9()||!SET.auto9||MODE!=='play'||!P)return;if(invCnt()<INV_MAX-1)return;let n=0;for(const it of P.inv.slice()){if(it.kind==='gear'&&it.rar===0&&!it.lock&&!(isUpgrade(it)>0)){salvage(it);n++;}}if(n){llPush(`♻ Çanta doluydu · ${n} sıradan eşya söküldü`);calcStats();}}catch(e){}},2500);
 /* ayarlar */
-{const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);if(!MOB9())return h;return h.replace('<div class="list">',`<div class="list"><div class="li"><span>Mobil savaş otomasyonu <small style="color:var(--dim)">(20 sistem · ${AUTO9_LIST.slice(0,4).join(', ')}…)</small></span><button class="btn sm${SET.auto9===false?'':' pri'}" data-s9="auto">${SET.auto9===false?'Kapalı':'Açık'}</button></div><div class="li"><span>Daha iyi eşyayı otomatik kuşan</span><button class="btn sm${SET.aeq9===false?'':' pri'}" data-s9="aeq">${SET.aeq9===false?'Kapalı':'Açık'}</button></div>`);};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-s9]');if(!b)return;if(b.dataset.s9==='auto')SET.auto9=SET.auto9===false;else SET.aeq9=SET.aeq9===false;saveSet();au9Chip();try{renderPanel();}catch(x){}},true);
+{const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);if(!MOB9())return h;return h.replace('<div class="list">',`<div class="list"><div class="li"><span>Mobil savaş otomasyonu <small style="color:var(--dim)">(20 sistem · ${AUTO9_LIST.slice(0,4).join(', ')}…)</small></span><button class="btn sm${SET.auto9?' pri':''}" data-s9="auto">${SET.auto9?'Açık':'Kapalı'}</button></div><div class="li"><span>Daha iyi eşyayı otomatik kuşan</span><button class="btn sm${SET.aeq9===false?'':' pri'}" data-s9="aeq">${SET.aeq9===false?'Kapalı':'Açık'}</button></div>`);};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-s9]');if(!b)return;if(b.dataset.s9==='auto')SET.auto9=!SET.auto9;else SET.aeq9=SET.aeq9===false;saveSet();au9Chip();try{renderPanel();}catch(x){}},true);
 
 /* bildirim şeridi: mobilde harita ile savaş tuşları arasındaki boşlukta, sağa yaslı */
 {const _lf=llFit;llFit=function(){if(!document.body.classList.contains('mh9'))return _lf.apply(this,arguments);try{const m=$('#mmw').getBoundingClientRect();let top=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(r.width&&r.top<top)top=r.top;}
  const o=$('#ofk5');if(o&&o.offsetParent){const r=o.getBoundingClientRect();if(r.width&&r.top<top&&r.left>innerWidth*.6)top=r.top;}if(top>9e8)top=innerHeight*.55;
- const y0=Math.round(m.bottom+4),h=Math.max(28,Math.round(top-y0-6));const L=LLOG.style;L.display='flex';L.left='auto';L.right='calc(var(--sr,0px) + 6px)';L.top=y0+'px';L.bottom='auto';L.transform='none';L.maxHeight=h+'px';L.maxWidth='44vw';L.overflow='hidden';L.alignItems='flex-end';L.justifyContent='flex-end';}catch(e){}};}
+ const y0=Math.round(m.bottom+4),h=Math.max(28,Math.round(top-y0-6));const L=LLOG.style;L.display='flex';L.left='auto';L.right='calc(var(--sr,0px) + 58px)';L.top=y0+'px';L.bottom='auto';L.transform='none';L.maxHeight=h+'px';L.maxWidth='44vw';L.overflow='hidden';L.alignItems='flex-end';L.justifyContent='flex-end';}catch(e){}};}
 setInterval(()=>{if(document.body.classList.contains('mh9'))llFit();},1500);
+
+/* portal tuşu: haritanın altında, sağa yaslı (parti düğmesiyle çakışmasın) */
+function sT9(){if(!document.body.classList.contains('mh9'))return;const t=$('#sT'),m=$('#mmw');if(!t||!m)return;const r=m.getBoundingClientRect(),w=t.offsetWidth||40;const sr=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sr'))||0;
+ t.style.left=(innerWidth-sr-w-6)+'px';t.style.top=(r.bottom+4)+'px';}
+{const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);try{sT9();llFit();}catch(e){}return r;};}
+setInterval(sT9,1500);setTimeout(sT9,400);
+/* savaş tuşlarının üstüne düşen dünya etiketleri soluklaşır */
+setInterval(()=>{if(!document.body.classList.contains('mh9'))return;let top=1e9,left=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(!r.width)continue;top=Math.min(top,r.top);left=Math.min(left,r.left);}
+ for(const l of document.querySelectorAll('#labels .lbl')){const r=l.getBoundingClientRect();l.classList.toggle('dim9',r.right>left-10&&r.bottom>top-10);}},250);
 
 })();
 </script>
