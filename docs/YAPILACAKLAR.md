@@ -155,7 +155,9 @@ Hedef: `06_world.js`, `24_layouts.js`, `24b_regions.js`, `75_biomes.js`, `84_reg
 5. Yeni CC0 merdiven/kemer/uçurum modülleri `assets/CREDITS.md` standardıyla.
 - Kabul: her diyar tipinde en az 2 kot seviyesi ve 1 merdiven/rampa; aynı zemin dokusu 8×8 hücreden büyük alanda kesintisiz tekrar etmiyor; mobil çizim çağrısı < 60.
 
-## P1 — Lv 1–20 "zayıf başlangıç" eğrisi ve VFX disiplini (anti-"Çin pavyonu") — ⬜
+## P1 — Lv 1–20 "zayıf başlangıç" eğrisi ve VFX disiplini (anti-"Çin pavyonu") — 🟡
+- ✅ VFX disiplini (`99_vfx10.js`): kıvılcım/duman sayısı, saçılma ve büyük flaş boyutu seviyeye bağlı (Lv 1–15 ×0,45 → Lv 35 ×0,75 → Lv 45 ×1,0; Mitik 1,15; İlah 1,3); erken oyunda neon renkler sıcak çelik/kor tonuna çekilir. Telgraf halkaları ölçeklenmez. Ayarlar → "Efekt yoğunluğu: Seviyeye göre / Tam".
+- ⬜ Güç eğrisi dengesi (beceri kilitleri, temel saldırı sıkılığı): ölçmeden ayarlanmamalı; önce kabul testi (Lv 5, 4 düşman ≥ 8 sn) için otomatik ölçüm yazılmalı.
 Hedef: `02_data.js`, `02b_data.js`, `07_combat.js`, `07b_skills.js`, `07e_vfx.js`, `62_impact.js`, `67_balance.js`
 
 1. **Lv 1–20 kırılgan başlangıç:** temel saldırı menzil/hız/hasarı sıkı; 3–4 düşmanlık paket konumlanma ve takla ister, tek tuşla ekran silinmez. Lv 1: çıplak temel saldırı + sade kaçınma; Lv ~4: abartısız ilk beceri (ateşli ok, ağır darbe, tek kıvılcım, küçük kan emme kesiği). Destek taşları, çoklu mermi, zincirleme patlama, element reaksiyonu, otomatik tetikleme Lv 20'ye kadar kilitli/mikro; Lv 20–50 kademeli; ekranı sarsan ölçek yalnız oyun sonu ve İlah/Mitik aşamasında.
