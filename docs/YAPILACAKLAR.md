@@ -110,11 +110,14 @@ Sorun: küt/robotik hareket, "kule" siluet, silah tek elde sopa gibi, ayak cübb
 - ✅ Cübbe 4 yırtmaçlı panel, `DoubleSide`, bacak itme çözücüsü (+0,14 rad), yay-sönümleyici pelerin/etek, dönüş ataleti, sıçrama tepkisi, sırta girme kilidi, uzakta 20 Hz.
 - ⬜ Pelerinin 3–4 segmentli tam zincir sürümü (şu an tepe vertex deformasyonu + yay); kemer şeritleri.
 
-### 5. Harita ve nesne penetrasyonu — ⬜
-- Katı engeller (duvar, sütun, kaya, bina, büyük mobilya, kapalı kapı) görsel sınırla birebir çarpışma; takla/sıçrama/düşman hiçbir katının içine giremez (`06_world.js` ızgara + prop silindirleri).
-- Karakter–düşman ve düşman–düşman yumuşak ayırma yarıçapı (iç içe gömülme yok); kapı eşiğinde kapsül kaydırma + köşe düzeltme (gövde yarıçapının %30'u kadar sürtünmede otomatik kaydırma).
-- Mermi ve yakın dövüş vuruşları duvar/sütun ızgara DDA taramasıyla kesilir: duvar arkasından vuruş ve duvardan geçen mermi yok.
-- Kabul: 10 dk otomatik dolaşma testinde hiçbir varlık katı hücrenin içinde kalmıyor; duvar arkasındaki düşmana yakın dövüş isabet etmiyor.
+### 5. Harita ve nesne penetrasyonu — 🟡 (`95_col10.js`)
+- ✅ Katı dekor: tabut, heykel, örs, kristal, mangal, büyük duvar dibi ve zemin mobilyaları çarpışma dairesi alır; sağlam kırılabilirler (fıçı/sandık/küp) kırılana kadar engeldir. Oyuncu ve düşmanlar dairenin kenarında kayar, duvara itilmez.
+- ✅ Sıkışma güvencesi: kapı/koridor ağzında ve dar geçitte daire konmaz; kat kurulunca bileşen taraması, dekorla kesilen her cebi (kilitli kısımlar dâhil) bulup o daireleri kapatır. 25 kat × 5 diyarda kesilen cep 0, tarama 1–5 ms.
+- ✅ Oyuncu–düşman yumuşak ayırma (takla/sıçramada kapalı, içinden takla atılabilir; patron ve iri düşman itilmez; online konukta düşman itilmez).
+- ✅ Duvar arkasına yakın dövüş yok (kaynağı oyuncu olan vuruşlar, ızgara görüş taraması). Düşman yakın dövüşü de duvardan geçmez. Mermi/patlama davranışı değişmedi (zaten duvarda duruyorlar).
+- ⬜ Kapı eşiğinde kapsül kaydırma zaten `56_flow.js` köşe düzeltmesiyle kısmen var; ölçülmedi.
+- ⬜ Dekor yerleşimi (`41_props`) seed'siz rastgele: online'da konuklar farklı dekor ve dolayısıyla farklı çarpışma görebilir (görsel fark zaten vardı).
+- Kabul: 10 dk otomatik dolaşma testi henüz yazılmadı; ulaşılabilirlik testi scratchpad'de (`reach.py` mantığı) — `tools/qa.py`'ye taşınabilir.
 
 ---
 
