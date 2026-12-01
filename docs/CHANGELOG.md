@@ -2,6 +2,14 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.0.3 · Karakter estetiği
+
+- **Yetişkin oranlar** · Kahramanların başı %16 küçüldü, bacaklar %14, kollar %7 uzadı, bel inceldi: kutu-oyuncak görünümünden ~7 kafa boylu karanlık fantezi siluetine. Parti arkadaşları da aynı oranla görünür.
+- **Sınıf siluetleri** · Uzaktan bile ayırt edilir: Şövalye katmanlı çelik omuzluk ve yaka; Cadı yere uzanan cübbe, altın bordür ve yüksek yaka; Avcı tek omuzdan düşen asimetrik pelerin, sadak ve oklar, çapraz kayış; Rahip uzun kızıl etek, kemik omuzluk ve dikenler; Arbaletçi çapraz mühimmat kayışları, pirinç fişek keseleri ve deri omuzluk.
+- **Kenar ışığı** · Yüksek grafik profilinde kahraman zırhına sınıf renginde ince Fresnel kenar ışığı: karanlık zindanda siluet ayrılır, neon gibi parlamaz.
+- **Duruş** · Koşarken gövde öne eğilir, keskin dönüşlerde viraj yatması, cübbe adımla salınır.
+- **Düşman doğuşu** · Yaratıklar pıt diye belirmez; 300 ms'de toz içinde zeminden yükselir.
+
 ## Alfa 1.0.2 · Dikey ekran
 
 - **Dikey oynanış** · Yön kilidi kalktı: telefon dik de yatay da tutulabilir (APK ve web). Ayarlar → Ekran yönü: Otomatik / Yatay kilitle / Dikey kilitle. Dikeyde kamera karakteri ekranın üst-ortasına alır, alttaki başparmak alanı boş kalır. Döndürmede basılı kalan dokunuşlar bırakılır, tuval ve arayüz yeniden kurulur.
