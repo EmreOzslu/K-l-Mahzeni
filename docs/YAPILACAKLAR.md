@@ -200,7 +200,7 @@ Hedef: yeni `src/js/92_prologue.js` (son numara), `42_vo.js`, `10_main.js`, `73_
 Hedef: `12_net.js`, `12b_room.js`, `12c_party.js`, `18_km2.js`, `81_online.js`, `08_events.js`
 
 1. **Paylaşımlı co-op etkinlikleri — ⬜:** Kül Yarığı (Breach) dalgaları, Lanetli Sunak savunması (tüm parti çemberdeyken hızlanan ilerleme), rastgele Pusu/Elit İkilisi, "Parti toplanma işareti" (Rally Ping: haritada ve ekran kenarında yön oku). Kişisel ganimet + parti yakınlık bonusu (birlikte savaşana artan ganimet/XP).
-2. **Üç katmanlı bildirim — ⬜:** Kritik (oylama, arkadaş düştü/diriltme, boss odası, Mitik/İlahi düşüş: ayırt edici ses + kısa titreşim + üst şerit) · Orta (etkinlik başladı, ping: 4 sn kompakt sağ şerit + kenar pusula oku) · Düşük (sıradan ganimet: sessiz, yavaş akan şerit). ✅ Oylama güvenli tuş (LB+RB / LT+RT) + 600 ms koruma (1.0.1).
+2. **Üç katmanlı bildirim — ✅ (`99h_ntf10.js`):** kritik üst şerit + ses + titreşim (mitik düşüş, patron uyandı, arkadaş düştü); orta kompakt şerit + kenar yön oku; düşük = mevcut sessiz günlük. **Rally Ping ✅:** G / D-pad sol / mobil ⬥ düğmesi, P2P'de ev sahibi diğerlerine iletir (iki sekmede denendi). Eski şartname: Kritik (oylama, arkadaş düştü/diriltme, boss odası, Mitik/İlahi düşüş: ayırt edici ses + kısa titreşim + üst şerit) · Orta (etkinlik başladı, ping: 4 sn kompakt sağ şerit + kenar pusula oku) · Düşük (sıradan ganimet: sessiz, yavaş akan şerit). ✅ Oylama güvenli tuş (LB+RB / LT+RT) + 600 ms koruma (1.0.1).
 3. **PvP görünüm/tokluk — ✅ (1.0.1):** `lk` zorunlu senkron, birleştirme, sınıf varsayılanı; çift yönlü darbe tepkisi, yönlü tehlike yayı, kalkan kırılması. ⬜ silah/aura parıltısının uzakta birebir görünmesi.
 
 ## P2 — Mobil dikey mod ve HUD cilası — 🟡
