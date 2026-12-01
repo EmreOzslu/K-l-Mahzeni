@@ -10397,16 +10397,31 @@ const ARENA={on:false,round:0,score:{},prox:{}};
 ENEMY.pvpd=Object.assign({},ENEMY.zombie,{n:'Rakip',spd:0,dmg:0,xp:0,hp:100});
 function arenaStart(){if(!NET.on||!NET.host){msg('Arena: önce oda kur, arkadaşın katılsın; lider başlatır');return;}const seed=(Math.random()*1e9)|0;bcast({k:'arena',seed,r:1});arenaEnter(seed,1);}
 function arenaEnter(seed,r){const z=newZone('dungeon',{act:3,alvl:P.lvl,floor:151});z.seed=seed;z.ff=1;seeded(seed,()=>genDungeon(z));seeded(seed+1,()=>decorate(z));buildTiles(z);z.netReady=1;z.pvp=1;z.name='Kül Arenası · Raunt '+r;
- if(DZ)disposeZone(DZ);DZ=z;NET.lock=1;switchZone(z,z.start);NET.lock=0;ARENA.on=true;ARENA.round=r;ARENA.prox={};calcStats();P.hp=ST.maxHp;const fp=freeSpot(z,z.start.x+R(-5,5),z.start.z+R(-5,5));P.x=fp.x;P.z=fp.z;banner('KÜL ARENASI','Raunt '+r+' / 3 · Savaş!');sfx('bell');sfx('roar');}
+ if(DZ)disposeZone(DZ);DZ=z;NET.lock=1;switchZone(z,z.start);NET.lock=0;ARENA.on=true;ARENA.round=r;ARENA.prox={};ARENA.lock=3.2;ARENA.rlock=0;if(r===1){ARENA.score={};ARENA.resolved=0;}calcStats();P.hp=ST.maxHp;const fp=freeSpot(z,z.start.x+R(-5,5),z.start.z+R(-5,5));P.x=fp.x;P.z=fp.z;banner('KÜL ARENASI','Raunt '+r+' / 3 · hazırlan');sfx('bell');sfx('roar');}
 XSTAT.push(add=>{if(Z&&Z.pvp){add('lifeP',200);}});
-XTICK.push(dt=>{if(!Z||!Z.pvp)return;const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];let e=ARENA.prox[k];if(r.zk!==zk||!r.alive){if(e){e.x=-999;e.z=-999;}continue;}
+XTICK.push(dt=>{if(!Z||!Z.pvp)return;if(ARENA.lock>0){const p0=Math.ceil(ARENA.lock);ARENA.lock-=dt;const p1=Math.ceil(ARENA.lock);if(p1!==p0){if(p1>0){bigMsg(String(p1),'#ffd070');sfx('ui_tab');}else{bigMsg('SAVAŞ!','#ff5a3a');sfx('roar');shake(.4);}}}
+ const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];let e=ARENA.prox[k];if(r.zk!==zk||!r.alive){if(e){e.x=-999;e.z=-999;}continue;}
   if(!e||e.dead){e=spawnEnemy(Z,'pvpd',r.x,r.z,0,{});if(!e)continue;e.pvp=+k;e.max=e.hp=1e9;e.name=r.name;if(e.rig)e.rig.root.visible=false;if(e.bar)e.bar.visible=false;ARENA.prox[k]=e;}e.x=r.x;e.z=r.z;e.hp=1e9;e.ail.frozen=0;e.aggro=false;}});
-{const _dp=dealHit;dealHit=function(e,s,m,o){if(e&&e.pvp!=null){const h0=e.hp;const r=_dp(e,s,m,o);const d=Math.max(0,h0-e.hp);e.hp=1e9;if(d>0){const msg2={k:'pvph',to:e.pvp,d:Math.round(d*.35),by:P.name};if(NET.host)toPid(e.pvp,msg2);else sendP(NET.peers[0],msg2);}return r;}return _dp(e,s,m,o);};}
-function pvpHurt(m){if(!Z||!Z.pvp||P.dead)return;let d=m.d*(1-Math.min(.6,(ST.armor||0)/((ST.armor||0)+3000)));if(P.ifr>0)return;P.hp-=d;P.hurt=1;sfx('hurt');if(P.hp<=0){P.hp=0;arenaLose(m.by);}}
-function arenaLose(by){const m={k:'arwin',by,loser:P.name};bcast(m);arenaRound(by);}
-function arenaRound(winner){ARENA.score[winner]=(ARENA.score[winner]||0)+1;banner(esc(winner)+' raundu aldı',Object.entries(ARENA.score).map(([n,v])=>esc(n)+' '+v).join(' · '));sfx('vo_win');
- const done=Object.values(ARENA.score).some(v=>v>=2);setTimeout(()=>{if(done){const w=Object.entries(ARENA.score).sort((a,b)=>b[1]-a[1])[0][0];banner('ARENA ŞAMPİYONU',esc(w));if(w===P.name){X3();P.stt.pvpWin=(P.stt.pvpWin||0)+1;P.gold+=Math.round(500*(1+P.lvl*.5));}ARENA.score={};ARENA.on=false;setTimeout(()=>goTown(),3500);}else if(NET.host){const seed=(Math.random()*1e9)|0;bcast({k:'arena',seed,r:ARENA.round+1});arenaEnter(seed,ARENA.round+1);}},3000);}
-{const _rr4=rcRecv;rcRecv=function(p,m){if(m.k==='arena'){arenaEnter(m.seed,m.r);return true;}if(m.k==='pvph'){if(NET.host&&m.to!==0){toPid(m.to,m);return true;}pvpHurt(m);return true;}if(m.k==='arwin'){if(m.loser!==P.name)arenaRound(m.by);return true;}return _rr4(p,m);};}
+/* tok vuruş: vuran tarafta anında geri bildirim (rakip modelinde parlama, kıvılcım, sayı, kısa duraksama) */
+function pvpFx9(e,d,big){try{const r=NET.remote[e.pvp];const x=r?r.x:e.x,z=r?r.z:e.z;sparks(x,1.1,z,[[1,.9,.6],[1,.5,.2]],big?14:8,big?3.2:2.2,.35,.09);flashFx(x,1.1,z,0xffd0a0,big?1.6:1.1,.12);dmgNum(x,z,d,'phys',big,big?1.35:1.1);
+ hitstop(big?.07:.045);shake(big?.22:.12);rumble(.5,.35,70);try{sfx('punchH');}catch(x){}
+ if(r&&r.rig){const ms=[];r.rig.root.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive&&ms.length<12)ms.push(o.material);});ms.forEach(m=>{if(m.userData.pe9==null)m.userData.pe9=m.emissiveIntensity;m.emissive.setRGB(1,.85,.7);m.emissiveIntensity=1.4;});setTimeout(()=>ms.forEach(m=>{m.emissive.setRGB(0,0,0);m.emissiveIntensity=m.userData.pe9||1;}),90);
+  const dx=x-P.x,dz=z-P.z,l=Math.hypot(dx,dz)||1;r.rig.root.position.x+=dx/l*.18;r.rig.root.position.z+=dz/l*.18;}}catch(x){}}
+{const _dp=dealHit;dealHit=function(e,s,m,o){if(e&&e.pvp!=null){if(ARENA.lock>0||ARENA.rlock)return 0;const h0=e.hp;const r=_dp(e,s,m,o);const d=Math.max(0,h0-e.hp);e.hp=1e9;if(d>0){const dd=Math.max(1,Math.round(d*.35));const big=dd>ST.maxHp*.08;const msg2={k:'pvph',to:e.pvp,d:dd,by:P.name,fx:P.x,fz:P.z,big:big?1:0,rd:ARENA.round};if(NET.host)toPid(e.pvp,msg2);else sendP(NET.peers[0],msg2);pvpFx9(e,dd,big);}return r;}return _dp(e,s,m,o);};}
+function pvpHurt(m){if(!Z||!Z.pvp||P.dead||ARENA.lock>0||ARENA.rlock)return;if(m.rd&&m.rd!==ARENA.round)return;let d=m.d*(1-Math.min(.6,(ST.armor||0)/((ST.armor||0)+3000)));if(P.ifr>0){sparks(P.x,1,P.z,[[.7,.9,1]],5,2,.3,.08);return;}
+ P.hp-=d;P.hurt=1;sfx('hurt');const big=!!m.big;try{if(m.fx!=null){const dx=P.x-m.fx,dz=P.z-m.fz,l=Math.hypot(dx,dz)||1;moveEnt(P,dx/l*(big?.7:.4),dz/l*(big?.7:.4),.35);}
+  flashFx(P.x,1.1,P.z,0xff3a20,big?1.5:1,.14);sparks(P.x,1,P.z,[[1,.3,.2]],big?12:7,2.6,.35,.09);dmgNum(P.x,P.z,Math.round(d),'phys',big,big?1.3:1.05);hitstop(big?.08:.05);shake(big?.35:.2);rumble(big?1:.7,big?.8:.5,big?140:90);}catch(x){}
+ if(P.hp<=0){P.hp=1;arenaLose(m.by);}}
+function arenaLose(by){if(ARENA.rlock)return;ARENA.rlock=1;P.hp=Math.max(1,P.hp);if(NET.host)arenaResolve(by,P.name,ARENA.round);else sendP(NET.peers[0],{k:'arlose',by,loser:P.name,r:ARENA.round});}
+/* skor tek elden (oda sahibi) yönetilir: herkes aynı skoru ve aynı raundu görür */
+function arenaResolve(by,loser,round){if(round!==ARENA.round||ARENA.resolved===round)return;ARENA.resolved=round;ARENA.score[by]=(ARENA.score[by]||0)+1;const done=Object.values(ARENA.score).some(v=>v>=2)||round>=3;
+ let champ=null;if(done){const E=Object.entries(ARENA.score).sort((a,b)=>b[1]-a[1]);champ=E.length?E[0][0]:by;}const m={k:'arscore',score:ARENA.score,round,by,done:done?1:0,champ};bcast(m);arenaApply(m);}
+function arenaApply(m){ARENA.score=Object.assign({},m.score||{});ARENA.rlock=1;banner(esc(m.by||'?')+' raundu aldı',Object.entries(ARENA.score).map(([n,v])=>esc(n)+' '+v).join(' · '));sfx('vo_win');
+ setTimeout(()=>{if(m.done){const w=m.champ||'?';banner('ARENA ŞAMPİYONU',esc(w));if(w===P.name){X3();P.stt.pvpWin=(P.stt.pvpWin||0)+1;P.gold+=Math.round(500*(1+P.lvl*.5));sfx('lvl');}ARENA.score={};ARENA.on=false;setTimeout(()=>{if(Z&&Z.pvp)goTown();},3500);}
+  else if(NET.host){const seed=(Math.random()*1e9)|0;const r=(m.round||ARENA.round)+1;bcast({k:'arena',seed,r});arenaEnter(seed,r);}},3000);}
+function arenaRound(winner){arenaApply({score:Object.assign({},ARENA.score,{[winner]:(ARENA.score[winner]||0)+1}),by:winner,round:ARENA.round,done:0});}
+{const _rr4=rcRecv;rcRecv=function(p,m){if(m.k==='arena'){arenaEnter(m.seed,m.r);return true;}if(m.k==='pvph'){if(NET.host&&m.to!==0){toPid(m.to,m);return true;}pvpHurt(m);return true;}
+ if(m.k==='arlose'){if(NET.host)arenaResolve(m.by,m.loser,m.r);return true;}if(m.k==='arscore'){if(!NET.host)arenaApply(m);return true;}if(m.k==='arwin')return true;return _rr4(p,m);};}
 {const _pd3=playerDie;playerDie=function(){if(Z&&Z.pvp){P.hp=1;return;}_pd3();};}
 {const _eh6=enemyHitPlayer;enemyHitPlayer=function(s,d,el,k){if(Z&&Z.pvp)return;return _eh6(s,d,el,k);};}
 {const _nh=netHTML;netHTML=function(){let h=_nh();if(NET.on)h=h.replace('<div class="nnote">',`<div class="xarena"><b>⚔ Kül Arenası (PvP)</b><small>Odadaki herkes arenaya ışınlanır. 3 raunt, 2 kazanan alır. Arenada can 3 kat, rakibe verdiğin hasarın %35'i işler.</small>${NET.host?'<button class="btn pri" data-arena="1">Arenayı başlat</button>':'<small>Lider başlatır.</small>'}</div><div class="nnote">`);return h;};}
@@ -11285,10 +11300,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.8.2';
+const KMVER='0.9.8.3';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.8.1</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.8.3 · Arena</div>
+ <ul><li><b>Kül Arenası</b> · Skor hatası giderildi; skor ve raunt tek elden (oda sahibi) yönetilir, herkes aynısını görür. 3 sn geri sayım, raunt başına tek sonuç.</li><li><b>Tok PvP vuruşu</b> · Vuranda rakip modeli parlar, kıvılcım, hasar sayısı, kısa duraksama, sarsıntı; vurulan geri itilir, kırmızı parlar, titreşir. Büyük vuruşlar daha sert.</li></ul><div class="s">Alfa 0.9.8.1</div>
  <ul><li><b>Paylaşım</b> · X, Facebook, WhatsApp gibi yerlerde link önizlemesi Kül Yağmurları Sezon 1 görseliyle çıkar.</li><li><b>Kumanda</b> · iPad Safari'de tuş donması düzeltildi.</li></ul><div class="s">Alfa 0.9.8 · Sağlam Online</div>
  <ul><li><b>Hata düzeltme</b> · iPad/Safari'de ses ve tam ekran izin uyarılarının hata kutusu açması bitti; zararsız tarayıcı uyarıları artık gösterilmiyor.</li><li><b>Oda oturumu</b> · Oda kodu kalıcı: uygulama kapanıp açılınca oda sahibi aynı kodla odayı yeniden açar, misafir kendiliğinden yeniden bağlanır; kopmada artan aralıklarla 14 deneme.</li><li><b>Açık odalar</b> · Hesabı olanların odaları parti panelinde listelenir, tek dokunuşla katılınır.</li><li><b>Bulut kaydı</b> · Kapanırken son yükleme garantili gider; oyunda 2 dakikada bir güvenlik yüklemesi.</li></ul><div class="s">Alfa 0.9.7.4</div>
  <ul><li><b>Portal</b> · Işınlanma 2,5 sn sürer (kasabaya da mahzene de); hareket, hasar ya da tekrar basma iptal eder.</li></ul><div class="s">Alfa 0.9.7.3</div>
