@@ -9,8 +9,13 @@ Kullanım:
   python3 tools/build.py            # index.html üret
   python3 tools/build.py --check    # ayrıca JS sözdizimini node ile denetle
   python3 tools/build.py --verify   # üretmeden, mevcut index.html güncel mi bak
+  python3 tools/build.py --single YOL  # her şey gömülü tek dosya (Claude artifact / çevrimdışı paylaşım)
+
+Web/APK çıktısında (index.html) ses örnekleri ve müzikler gömülmez: assets/snd/ altına
+içerik özetiyle adlandırılmış .mp3 olarak yazılır ve oyun bunları "@yol" işaretiyle
+arka planda kademeli yükler. --single çıktısı her şeyi base64 olarak içinde taşır.
 """
-import glob, os, re, subprocess, sys, tempfile
+import glob, hashlib, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, VENDOR, OUT = (os.path.join(ROOT, p) for p in ('src', 'vendor/three-r128', 'index.html'))
@@ -25,14 +30,47 @@ def modules():
     return sorted(glob.glob(os.path.join(SRC, 'js', '[0-9]*.js')), key=os.path.basename)
 
 
+AUDIO_MODULES = ('01b_samples.js', '01c_eleven.js', '58_sfx2.js', '59_music.js', '59b_bossmusic.js')
+SND = os.path.join(ROOT, 'assets', 'snd')
+B64_MP3 = re.compile(r'(["\'])((?:SUQz|//[s-u])[A-Za-z0-9+/=]{1500,})\1')
+
+
+def externalize(name, text, written):
+    """Gömülü mp3 base64 dizgilerini assets/snd/<özet>.mp3 dosyalarına taşır, yerine "@yol" koyar."""
+    import base64
+    if name not in AUDIO_MODULES:
+        return text
+    known = {}
+    for f in ('dungeon_music.mp3', 'boss_music.mp3'):
+        fp = os.path.join(ROOT, 'assets', f)
+        if os.path.exists(fp):
+            with open(fp, 'rb') as fh:
+                known[hashlib.sha1(fh.read()).hexdigest()] = 'assets/' + f
+
+    def rep(m):
+        raw = base64.b64decode(m.group(2))
+        h = hashlib.sha1(raw).hexdigest()
+        rel = known.get(h) or 'assets/snd/' + h[:16] + '.mp3'
+        if rel.startswith('assets/snd/') and rel not in written:
+            os.makedirs(SND, exist_ok=True)
+            fp = os.path.join(ROOT, rel)
+            if not os.path.exists(fp):
+                with open(fp, 'wb') as fh:
+                    fh.write(raw)
+            written.add(rel)
+        return m.group(1) + '@' + rel + m.group(1)
+    return B64_MP3.sub(rep, text)
+
+
 def vendor_script(m):
     url = m.group(1)
     rel = 'build/three.min.js' if url.endswith('three.min.js') else url.split('three@0.128.0/')[1]
     return '<script>' + read(os.path.join(VENDOR, rel)).replace('</script', '<\\/script') + '</script>'
 
 
-def build():
-    js = '\n'.join(read(f) for f in modules())
+def build(single=False):
+    written = set()
+    js = '\n'.join(read(f) if single else externalize(os.path.basename(f), read(f), written) for f in modules())
     html = read(os.path.join(SRC, 'template.html')).replace('/*CSS*/', read(os.path.join(SRC, 'style.css'))).replace('/*JS*/', js)
     html = re.sub(r'<script src="([^"]+)"[^>]*></script>', vendor_script, html)
     if 'src="https' in html:
@@ -65,6 +103,15 @@ def check(js):
 
 
 def main():
+    if '--single' in sys.argv:
+        out = sys.argv[sys.argv.index('--single') + 1]
+        js, html = build(single=True)
+        if '--check' in sys.argv:
+            check(js)
+        with open(out, 'w', encoding='utf-8') as f:
+            f.write(html)
+        print(f'{out} · {len(html)/1e6:.1f} MB (tek dosya, her şey gömülü)')
+        return
     js, html = build()
     if '--verify' in sys.argv:
         same = os.path.exists(OUT) and read(OUT) == html

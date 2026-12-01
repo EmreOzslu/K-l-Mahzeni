@@ -2,6 +2,15 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.0.4 · Performans
+
+- **13,5 MB → 2,8 MB** · Oyun dosyası artık sesleri ve müzikleri içinde taşımıyor: 376 ses ayrı dosya olarak arka planda, önce vuruş/arayüz sesleri, sonra diğerleri kademeli yükleniyor. Açılış ve Android WebView belleği belirgin hafifledi; ilk birkaç saniye bazı sesler yedek sentezle çalabilir. Müzik ikinci kez gömülmüyor, dosyadan akıyor.
+- **Önbellek** · Ses, doku ve modeller ilk indirmeden sonra cihazda kalır: ikinci açılış anlık. Oyunun kendisi her açılışta en yeni sürümü çeker.
+- **Android profili** · APK artık her cihaza zorla Yüksek grafik vermiyor: 6 GB+ bellek ve 8+ çekirdekte Yüksek, diğerlerinde Orta başlar (Ayarlar'dan değiştirilebilir). Çözünürlük tavanı mobilde Yüksek 1,35, Orta 1,15; yüksek yoğunluklu ekranda kenar yumuşatma kapalı.
+- **Devasa katlar** · Aynı anda canlı düşman tavanı Düşük 90 / Orta 120 / Yüksek 150. Fazlası kaybolmaz: "dalga yedeği" olarak uyur, sen temizledikçe görüş dışında uyanır; katın toplam aksiyonu korunur.
+- **Takılma avcılığı** · Dinamik ışıklar her karede yeni nesne üretmiyor. 0,5 sn'de 12'den fazla düşman ölürse parçacıklar kırpılır. 30 sn'lik kare süresi başlangıca göre %35 artarsa (ısınma) ikincil efektler sessizce azaltılır. Arka plana alınınca ses tamamen durur. Mobilde canlı savaş kutularında bulanıklık filtresi yok.
+- **Performans katmanı** · F3 ya da Ayarlar: ortalama FPS, %1 düşük, kare ms, çizim çağrısı, üçgen sayısı, profil.
+
 ## Alfa 1.0.3 · Karakter estetiği
 
 - **Yetişkin oranlar** · Kahramanların başı %16 küçüldü, bacaklar %14, kollar %7 uzadı, bel inceldi: kutu-oyuncak görünümünden ~7 kafa boylu karanlık fantezi siluetine. Parti arkadaşları da aynı oranla görünür.

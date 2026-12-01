@@ -5,9 +5,9 @@ const SET={q:'auto',sound:true,hideNormal:false,pick:1};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
-const QL=SET.q==='auto'?(MOBILE&&!/KulMahzeniAndroid/.test(navigator.userAgent)?'mid':'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
-const renderer=new THREE.WebGLRenderer({antialias:HIGH||/KulMahzeniAndroid/.test(navigator.userAgent),powerPreference:'high-performance',stencil:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?1.6:MID?1.3:1));
+const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QL=SET.q==='auto'?(MOBILE?(APK10&&(navigator.deviceMemory||4)>=6&&(navigator.hardwareConcurrency||4)>=8?'high':'mid'):'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
+const renderer=new THREE.WebGLRenderer({antialias:HIGH&&(!MOBILE||(devicePixelRatio||1)<2.2),powerPreference:'high-performance',stencil:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?(MOBILE?1.35:1.6):MID?(MOBILE?1.15:1.3):1));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
 $('#wrap').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07080a);scene.fog=new THREE.Fog(0x07080a,15,31);
