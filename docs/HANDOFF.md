@@ -2,6 +2,8 @@
 
 Yeni oturum bu dosyayı okuyup soru sormadan devam edebilmeli. Kullanıcı: Emre. Ona Türkçe yaz.
 
+Detaylı geliştirme yol haritası: `docs/YAPILACAKLAR.md`
+
 ## 1. Özet
 Diablo/Path of Exile tarzı izometrik ARPG, tamamen Türkçe. Hedef platformlar: iPad Safari (dokunmatik + kumanda), Android Chrome ve APK (WebView); masaüstü de çalışır. Vanilla JS + three.js r128, framework yok. Çıktı tek, çevrimdışı çalışan bir HTML dosyası. Hesap ve bulut kaydı Firebase REST ile, online oyun MQTT röle + WebRTC P2P ile.
 

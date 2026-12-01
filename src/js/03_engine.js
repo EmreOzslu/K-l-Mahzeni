@@ -5,10 +5,10 @@ const SET={q:'auto',sound:true,hideNormal:false,pick:1};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
-const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QL=SET.q==='auto'?(MOBILE?(APK10&&(navigator.deviceMemory||4)>=6&&(navigator.hardwareConcurrency||4)>=8?'high':'mid'):'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
+const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QL=SET.q==='auto'?(MOBILE?('mid'):'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
 const renderer=new THREE.WebGLRenderer({antialias:HIGH&&(!MOBILE||(devicePixelRatio||1)<2.2),powerPreference:'high-performance',stencil:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?(MOBILE?1.35:1.6):MID?(MOBILE?1.15:1.3):1));
-renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.3;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?1.75:MID?1.5:1.15));
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=MOBILE?1.22:1.3;
 $('#wrap').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07080a);scene.fog=new THREE.Fog(0x07080a,15,31);
 const camera=new THREE.PerspectiveCamera(40,1,.1,120);scene.add(camera);
@@ -17,9 +17,9 @@ const dirL=new THREE.DirectionalLight(0x6fd0c8,.3);dirL.position.set(-6,12,3);sc
 const torch=new THREE.PointLight(0xffb070,1.3,11,1.6);scene.add(torch);
 const LP=[];for(let i=0;i<(LOW?2:MID?3:5);i++){const l=new THREE.PointLight(0xff9050,0,8.5,2);scene.add(l);LP.push(l);}
 let composer=null,NEEDG=false;
-function setupComposer(){composer=null;if(LOW||!THREE.EffectComposer||!THREE.UnrealBloomPass)return;
+function setupComposer(){composer=null;if(LOW||MOBILE||!THREE.EffectComposer||!THREE.UnrealBloomPass)return;/* mobilde tam ekran bloom pus yapıyordu: doğrudan keskin render */
  try{composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));
-  const bp=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.55,.5,.86);if(true){const o=bp.setSize.bind(bp);const dv=(/Android|iPhone|iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1)?3:2;bp.setSize=(w,h)=>o(Math.max(2,w/dv|0),Math.max(2,h/dv|0));}composer.addPass(bp);
+  const bp=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.32,.25,.92);if(true){const o=bp.setSize.bind(bp);const dv=(/Android|iPhone|iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1)?3:2;bp.setSize=(w,h)=>o(Math.max(2,w/dv|0),Math.max(2,h/dv|0));}composer.addPass(bp);
   if(THREE.GammaCorrectionShader)composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));}catch(e){composer=null;}}
 function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(composer)composer.setSize(innerWidth,innerHeight);
  const sc=renderer.getDrawingBufferSize(new THREE.Vector2()).y/(2*Math.tan(camera.fov*Math.PI/360));if(window.PA){PA.mat.uniforms.scale.value=sc;PN.mat.uniforms.scale.value=sc;}}
@@ -43,6 +43,7 @@ class PSys{
    if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;continue;}
    v[k3+1]-=this.g[k]*dt;const dr=1-this.d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
    const t=this.l[k]/this.ml[k];this.a[k]=Math.min(1,t*2.2);this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));}
+  let live=0;for(let k=0;k<this.n;k++)if(this.l[k]>0){live=1;break;}if(!live&&!this.wasLive)return;this.wasLive=live;
   const at=this.geo.attributes;at.position.needsUpdate=at.color.needsUpdate=at.size.needsUpdate=at.alpha.needsUpdate=true;}
  clear(){for(let k=0;k<this.n;k++){this.l[k]=0;this.p[k*3+1]=-999;this.a[k]=0;}}
 }
@@ -70,10 +71,11 @@ function boltFx(pts,col,w){const g=new THREE.BufferGeometry();const arr=[];for(l
 
 /* ---------- decals ---------- */
 const decalGeo=new THREE.PlaneGeometry(1,1);
-function decal(tex,x,z,size,col,op,life,blend,zone){const ZZ=zone||Z;if(!ZZ)return;const m=new THREE.Mesh(decalGeo,new THREE.MeshBasicMaterial({map:tex,color:col||0xffffff,transparent:true,opacity:op||1,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,blending:blend?THREE.AdditiveBlending:THREE.NormalBlending}));
+const DMP10=[];function decalFree10(m){if(m&&m.material&&DMP10.length<160){m.material.map=null;DMP10.push(m.material);}}
+function decal(tex,x,z,size,col,op,life,blend,zone){const ZZ=zone||Z;if(!ZZ)return;const dm=DMP10.pop()||new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});dm.map=tex;dm.color.set(col||0xffffff);dm.opacity=op||1;const bl=blend?THREE.AdditiveBlending:THREE.NormalBlending;if(dm.blending!==bl){dm.blending=bl;dm.needsUpdate=true;}const m=new THREE.Mesh(decalGeo,dm);
  m.rotation.x=-Math.PI/2;m.rotation.z=R(0,6.28);m.position.set(x,.012+(ZZ.decals.length%40)*.0003,z);m.scale.setScalar(size);ZZ.group.add(m);const d={m,life:life||25,max:life||25,op:op||1};ZZ.decals.push(d);
- if(ZZ.decals.length>90){const i=ZZ.decals.findIndex(o=>o.life<900);if(i>=0){const o=ZZ.decals.splice(i,1)[0];ZZ.group.remove(o.m);o.m.material.dispose();}}return d;}
-function updateDecals(dt){if(!Z)return;for(let i=Z.decals.length-1;i>=0;i--){const d=Z.decals[i];if(d.life>900)continue;d.life-=dt;if(d.life<4)d.m.material.opacity=d.op*Math.max(0,d.life/4);if(d.life<=0){Z.group.remove(d.m);d.m.material.dispose();Z.decals.splice(i,1);}}}
+ if(ZZ.decals.length>90){const i=ZZ.decals.findIndex(o=>o.life<900);if(i>=0){const o=ZZ.decals.splice(i,1)[0];ZZ.group.remove(o.m);decalFree10(o.m);}}return d;}
+function updateDecals(dt){if(!Z)return;for(let i=Z.decals.length-1;i>=0;i--){const d=Z.decals[i];if(d.life>900)continue;d.life-=dt;if(d.life<4)d.m.material.opacity=d.op*Math.max(0,d.life/4);if(d.life<=0){Z.group.remove(d.m);decalFree10(d.m);Z.decals.splice(i,1);}}}
 
 /* ---------- lights ---------- */
 const DL=[];let lightSort=0,lightCand=[];
@@ -100,3 +102,8 @@ function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.bod
  dirL.position.set(cam.x-6,12,cam.z+3);dirL.target.position.set(cam.x,0,cam.z);}
 const _v3=new THREE.Vector3();
 function toScreen(x,y,z){_v3.set(x,y,z).project(camera);return[(_v3.x+1)/2*innerWidth,(1-_v3.y)/2*innerHeight,_v3.z<1&&Math.abs(_v3.x)<1.15&&Math.abs(_v3.y)<1.15];}
+
+/* sis kamera mesafesine bağlı: oyuncu ve yakın çatışma asla sise gömülmez; bölge/hava daha uzak sis istiyorsa o korunur */
+const FOG10={bn:15,bf:31,sn:-1,sf:-1};
+{const _r=render;render=function(){try{const f=scene.fog;if(f&&typeof cam!=='undefined'){if(f.near!==FOG10.sn)FOG10.bn=f.near;if(f.far!==FOG10.sf)FOG10.bf=f.far;
+ const d=Math.hypot(camera.position.x-cam.x,camera.position.y,camera.position.z-cam.z);f.near=FOG10.sn=Math.max(FOG10.bn,d+5,18);f.far=FOG10.sf=Math.max(FOG10.bf,d+24,42);}}catch(e){}return _r.apply(this,arguments);};}

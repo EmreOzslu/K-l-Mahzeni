@@ -18,11 +18,11 @@ function lodSet(r,core){if(!!r.lodC5===core)return;r.lodC5=core;const cs=lodCore
 function lodFreeze(r,off){if(!!r.off5===off)return;r.off5=off;if(off){if(!r.umw5){r.umw5=r.root.updateMatrixWorld;r.root.updateMatrixWorld=function(f){if(this.__r5&&this.__r5.off5)return;return r.umw5.call(this,f);};r.root.__r5=r;}}}
 function lodTick(){if(typeof Z==='undefined'||!Z||!Z.enemies||!P)return;camera.updateMatrixWorld();LOD5.mx.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);LOD5.fr.setFromProjectionMatrix(LOD5.mx);
  const lv=typeof FGOV!=='undefined'?FGOV.lv:0,mobile=typeof IS_APK!=='undefined'&&IS_APK||/Android|iPad|iPhone|Mobile/.test(navigator.userAgent)||('ontouchend' in document&&innerWidth<1400);
- const N=Math.max(3,(mobile?8:16)-lv*2);const L=[];const st=LOD5.stat;st.full=st.core=st.off=0;
+ LOD5.mob=mobile;const N=Math.max(3,(mobile?(Z.enemies.length>100?6:8):16)-lv*2);const L=[];const st=LOD5.stat;st.full=st.core=st.off=0;
  for(const e of Z.enemies){const r=e.rig;if(!r||!r.root)continue;LOD5.sp.center.set(e.x,1,e.z);const vis=LOD5.fr.intersectsSphere(LOD5.sp);
   if(!vis&&!e.dead){lodFreeze(r,true);st.off++;continue;}lodFreeze(r,false);if(e.dead){lodSet(r,false);continue;}e.__d5=(e.x-P.x)**2+(e.z-P.z)**2;L.push(e);}
  L.sort((a,b)=>a.__d5-b.__d5);for(let i=0;i<L.length;i++){const e=L[i];const full=i<N||e.boss||e.rar>=2||e.__d5<36;lodSet(e.rig,!full);full?st.full++:st.core++;}}
-{const _ar=animRig;animRig=function(r){if(r&&r.off5)return;return _ar.apply(this,arguments);};}
+{const _ar=animRig;animRig=function(r,dt){if(r&&r.off5)return;/* mobilde çekirdek-LOD (uzak) düşmanlar 20 Hz anime edilir */if(r&&r.lodC5&&LOD5.mob){r.sk5=(r.sk5||0)+1;if(r.sk5%3)return;arguments[1]=dt*3;}return _ar.apply(this,arguments);};}
 {const _rn=render;render=function(){if(++LOD5.f%5===0){try{lodTick();}catch(e){}}return _rn.apply(this,arguments);};}
 /* 4) Yük altında hasar sayılarını ve kıvılcımları kıs */
 {const _dn=dmgNum;dmgNum=function(){try{const cap=typeof FGOV!=='undefined'&&FGOV.lv>=2?16:28;while(DNS.length>cap){const o=DNS.shift();o.el.remove();}}catch(e){}return _dn.apply(this,arguments);};}
