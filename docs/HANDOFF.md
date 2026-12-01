@@ -104,7 +104,8 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - **Safari'de müzik sesi sorunu bildirildi** (belirti belirsiz; `76_r1.js` MediaElementSource zinciri şüpheli) → `docs/YAPILACAKLAR.md` B maddesi. Mobil HUD düğmelerinin panel üstünde pırpırı → A maddesi.
 
 ## 9. Sürüm numarası artırılmadan yapılanlar (1.0.7 sonrası)
-- (henüz yok)
+- 1.0.7 notlarına sonradan eklenenler: kumanda donması, arena vekil zombisi, bildirim katmanları/Rally Ping (`99h_ntf10`), ışık harmanlaması (`99f_light10`), dikey şerit (`99g_port10`), TV (`99d_tv10`), hata düzeltmeleri (`99e_fix10`), genişletilmiş STUN.
+- Güncel durum ve sıralı kalanlar: `docs/YAPILACAKLAR.md` en üstteki **Durum özeti**.
 
 ### 1.0.7'de öğrenilenler (sonraki yapay zekâ için)
 - **Kalite yöneticisi tuzağı:** `FGOV.base`'i renderer'dan okumak, düşük kademede her `resize`'da DPR'ı üst üste küçültüyordu. Taban hep `dprBase10()`.
@@ -112,6 +113,8 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - **`dealHit` `fx/fz` = itme kaynağı, saldırgan konumu değil:** mermide `p.x-p.vx` (bir saniye geri). Görüş kontrolünü yalnız `fx===P.x` vuruşlarına uygula.
 - **Dekor çarpışması koyarken mutlaka ulaşılabilirlik taraması** (`colFix10`): kapı ağzındaki tek bir sandık bölüm kesebilir.
 - **iOS Safari:** `<audio>.play()` dokunuş dışında reddedilir ve `.catch(()=>{})` bunu gizler; AudioContext `interrupted` durumunda kalabilir.
+- **Kumanda bekçisi tuzağı:** Safari kumanda `timestamp`'ı yalnız değişince ilerler; "zaman damgası durdu = donmuş" varsayımı basılı tutmayı öldürür.
+- **Arena vekili (`ENEMY.pvpd`):** `07_combat` her kare düşman görünürlüğünü açar; gizlenecek modeli sahneden ayır, `visible=false` yetmez.
 - **Playwright testinde:** `BOON_OPEN`, sürüm notu (`#kmnew`) ve günlük mühür pencereleri oyunu duraklatır/örter; `79_input` bekçisi gerçek parmak yokken basılı tuşu bırakır (`IN9.ptr.add(99)`). İsim en az 2 harf.
 - Yazılım GL'de iki sekme ~3–5 FPS çizer: ping/FPS ölçümleri burada anlamsız, gerçek cihazda ölç.
 

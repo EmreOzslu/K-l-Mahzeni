@@ -13,6 +13,12 @@ Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi no
 - **Çarpışma** · Heykel, tabut, örs, mobilya ve fıçılar artık katı; duvar arkasındaki düşmana yakın dövüş geçmez. Hiçbir dekor yolunu kesemez (her katta otomatik denetim).
 - **Görüntü bozulması** · Sekme değiştirip dönünce görüntünün her seferinde biraz daha bulanıklaşması düzeldi; kalite geçici düşüşten sonra kendini toparlar.
 - **Online** · Daha doğru ping, uzak oyuncular daha az gecikmeli (sabit 110 ms yerine bağlantına göre), arenada 30 Hz, kısa kopmalarda partiden düşmeme, P2P/RÖLE göstergesi, taklaya karşı adil PvP vuruşu.
+- **Kumanda donması düzeldi** · R1 ya da başka bir tuşu basılı tutup çubuğa dokunmayınca birkaç saniye sonra kumandanın tamamen kilitlenmesi giderildi.
+- **Arena** · Rakibin üstünde beliren yapışık zombi gitti; görünmez pencere yüzünden oyunun duraklatılmış kalması düzeldi.
+- **Bildirimler ve toplanma işareti** · Mitik düşüş, patron uyanışı ve düşen arkadaş üstte ayrı şeritte, sesli; partide G / D-pad sol / ⬥ ile toplanma işareti koy, ekran dışındaysa kenarda ok çıkar.
+- **Işık** · Bölge geçişlerinde ışık ve sis 1,5 sn yumuşakça değişir; meşale sıcak kor, zindan soğuk ay ışığı.
+- **Dikey ekran** · Büyük küreler yerine üstte ince can/kaynak şeridi, küçük harita: oyun alanı genişledi.
+- **Android TV** · TV başlatıcısında görünür; TV'de 720p keskin profil, dokunmatik düğmeler kapalı.
 - **Sade erken efektler** · Düşük seviyede efektler sade ve koyu, güçlendikçe görkemli (Ayarlar → Efekt yoğunluğu). Panel açıkken mobil düğmeler artık titremez. iPad/iPhone'da müzik ilk dokunuşta başlar.
 
 ## Alfa 1.0.6 · İnsansı iskelet

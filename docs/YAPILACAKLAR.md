@@ -5,6 +5,34 @@ Kurallar için `docs/HANDOFF.md`. Her madde: hedef dosyalar, kabul ölçütü, t
 Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 **Devralınan yeni notlar (A–G) en üstteki "P0 — Acil" ve "Yeni maddeler" bölümlerinde; A, B ve C önce yapılır.**
 
+
+## ⭐ Durum özeti · Alfa 1.0.7 (önce bunu oku)
+
+**✅ Bitenler**
+1. Kumanda donması (R1 vb. basılı tutunca) · arenada yapışık "Rakip" zombisi · görünmez pencereyle takılı kalan duraklatma (`79_input`, `99e_fix10`)
+2. Sekme dönüşünde kademeli görüntü bozulması (H) · mobil HUD pırpırı + panel kilidi (A) · hızlı performans kazanımları (C)
+3. Kırbaç zinciri + sınıfa özel takla · silah tutuşları + Ateş Topu şarjı · dekor çarpışması + duvar arkası vuruş yok (P0 §2–§5)
+4. Yaşayan Kül Kalesi (J) · nihai beceriler (E) · 25/50. kat patron kartı (D) · VFX disiplini · ışık harmanlaması · dikey ince şerit · 3 katmanlı bildirim + Rally Ping
+5. Ağ: hızlı kanal ping, uyarlanır enterpolasyon, 30/20/10 Hz, P2P sabrı + yeniden deneme, genişletilmiş STUN, PvP takla telafisi (I) · Android TV kabuğu ve profili (G)
+
+**🟡 Kısmen (kalan kısım)**
+- Safari müzik (B): kod düzeltildi, iPad'de dinlenmeli · Diegetik arayüz (D): çerçeve/ikon/portre görselleri bekleniyor
+- Ağ (I): TURN sunucusu yok (simetrik NAT → röle 120–220 ms), saat farkı kalibrasyonu yok · TV (G): uzaktan kumanda ok tuşlarıyla menü
+- İskelet (§1): ayrı `waist`/`footL/R`, `LatheGeometry` gövde · Güç eğrisi Lv 1–20 (ölçüm testi önce)
+
+**⬜ Kalanlar (öncelik sırası)**
+1. 2 dk oynanabilir prolog (P1) — yeni `92+` modül, mevcut `say()`/`42_vo` ile
+2. 3B engebeli arazi + merdivenler (P1) → ardından açık dünya (F)
+3. Co-op etkinlikleri: Kül Yarığı, Lanetli Sunak (P2)
+4. EKSIKLER mimari: hata kaydı (#5), kayıt şeması göçü (#6), ulaşılabilirlik/kumanda testlerinin `qa.py`'ye taşınması (#4)
+5. P3: eşya/üretim/build/patron derinliği
+
+**📱 Gerçek cihazda bakılacaklar**
+- iPad + DualShock: R1'i 10 sn basılı tut (donmamalı) · Safari'de müzik ilk dokunuşta başlamalı, arka plandan dönünce sürmeli
+- Telefon: 10 kez sekme/uygulama değiştir, görüntü bulanıklaşmamalı · dikey modda üst şerit
+- İki cihaz: aynı Wi-Fi'de parti çerçevesinde `P2P` ve düşük ping; arenada rakipte zombi görünmemeli; G/D-pad sol ile toplanma işareti
+- Android TV: başlatıcıda afiş, kolla oynanış, kare hızı
+
 ---
 
 ## P0 — Acil: mobil HUD pırpırı ve Safari müzik sesi (yeni, devralınan notlardan)

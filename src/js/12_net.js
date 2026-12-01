@@ -1,6 +1,7 @@
 /* ================= ONLINE CO-OP (up to 4) — WebRTC P2P, serverless copy-paste invite codes =================
    host-authoritative enemies; every client simulates the same seeded floor, loot is personal (each client rolls its own) */
-const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}];
+/* daha çok STUN → farklı ağlarda P2P (düşük ping) kurulma şansı artar; TURN yok, simetrik NAT'ta röle kullanılır */
+const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302']},{urls:['stun:stun.cloudflare.com:3478']},{urls:['stun:global.stun.twilio.com:3478']}];
 function partyN(){if(!NET.on)return 1;let n=1;for(const k in NET.remote)if(NET.remote[k].alive)n++;return Math.min(4,n);}
 function partyMul(){return[1,1,1.5,1.75,2][partyN()];}
 function zoneKey(z){z=z||Z;return!z?'':z.kind==='dungeon'?'f'+z.floor+':'+(z.seed||0):z.kind==='town'?'town':'x'+z.id;}
