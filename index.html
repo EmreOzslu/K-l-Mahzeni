@@ -1416,6 +1416,27 @@ body.mh9 #qkb6{display:none!important}
 #rcV .rcw{pointer-events:auto;min-width:min(380px,90vw);max-width:94vw;padding:12px 16px;background:linear-gradient(180deg,rgba(28,18,10,.96),rgba(10,6,4,.96))}
 #rcV .rcw h3{font-size:17px}#rcV .rcl{flex-direction:row;flex-wrap:wrap;justify-content:center;margin:8px 0}#rcV .rcl div{padding:4px 9px;font-size:12px}
 body.mob #rcV .rcw{padding:8px 12px;min-width:min(340px,80vw)}body.mob #rcV .rcw h3{font-size:14px}body.mob #rcV .big{min-height:38px;font-size:13px;padding:0 14px}
+/* 1.0 · vuruş/hasar geri bildirimi */
+#harc10{position:fixed;left:50%;top:50%;width:min(62vmin,520px);height:min(62vmin,520px);margin:calc(min(62vmin,520px)/-2) 0 0 calc(min(62vmin,520px)/-2);border-radius:50%;pointer-events:none;z-index:6;opacity:0;transform:rotate(var(--a,0deg));
+ background:conic-gradient(from -26deg,rgba(255,60,40,.0) 0deg,rgba(255,70,40,.55) 26deg,rgba(255,60,40,0) 52deg,transparent 52deg);-webkit-mask:radial-gradient(circle,transparent 61%,#000 63%,#000 66%,transparent 68%);mask:radial-gradient(circle,transparent 61%,#000 63%,#000 66%,transparent 68%)}
+#harc10.on{animation:harc10 .22s ease-out}
+@keyframes harc10{0%{opacity:1}100%{opacity:0}}
+#oH.jolt10{animation:jolt10 .18s}
+@keyframes jolt10{0%{translate:0 0}30%{translate:-2px 1px}60%{translate:2px -1px}100%{translate:0 0}}
+#oH.dot10{box-shadow:0 0 0 2px rgba(255,140,40,.55),0 0 10px rgba(255,120,30,.45)!important;animation:dot10 1s infinite}
+@keyframes dot10{50%{filter:brightness(1.18)}}
+.pulse10{animation:pulse10 1.1s infinite}
+@keyframes pulse10{0%,100%{filter:none}50%{filter:brightness(1.45) drop-shadow(0 0 6px #ff4a3a)}}
+#esR.hit10{animation:esh10 .15s}
+@keyframes esh10{0%{filter:brightness(2.2) drop-shadow(0 0 8px #7fe0ff)}100%{filter:none}}
+#bbT10{position:absolute;left:0;top:0;bottom:0;background:rgba(255,236,190,.7);transition:width .35s ease-out;pointer-events:none}
+#bb .hb{position:relative}#bb .hb #bbH{position:relative;z-index:1}
+#arh10{position:fixed;top:calc(env(safe-area-inset-top) + 4px);left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:3px 12px;border-radius:12px;background:rgba(10,6,4,.55);font:700 12px Cinzel,serif;color:#ffe0a8;z-index:9;pointer-events:none;white-space:nowrap}
+#arh10 span{color:#e8d8c0}#arh10 i{display:inline-block;width:46px;height:5px;border-radius:3px;background:linear-gradient(90deg,#d83a2a var(--h),rgba(255,255,255,.12) var(--h));vertical-align:middle;margin-left:4px}
+.lbl.pl[data-pq]::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:5px;vertical-align:middle;background:#666}
+.lbl.pl[data-pq="g"]::after{background:#5fdc6a}.lbl.pl[data-pq="y"]::after{background:#f0c040}.lbl.pl[data-pq="r"]::after{background:#ff5040}
+#nb10{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;padding:4px 10px;border-radius:10px;background:rgba(20,12,8,.8);color:#ffd890;font:600 11px system-ui;z-index:60;opacity:0;pointer-events:none}
+#nb10.on{animation:nb10 3.2s ease-out}@keyframes nb10{0%,80%{opacity:1}100%{opacity:0}}
 
 </style>
 </head>
@@ -9493,7 +9514,7 @@ function netSkill(m){if(m.i===NET.pid)return;const r=NET.remote[m.i];if(!r||r.zk
 function netUseSkill(key,t){if(!NET.on)return;bcast({k:'sk',i:NET.pid,key,f:P.face,tx:t?t.x:P.x+Math.sin(P.face)*4,tz:t?t.z:P.z+Math.cos(P.face)*4});}
 /* ---- per-frame ---- */
 function netTick(dt){partyFrames(dt);if(!NET.on)return;updateRemotes(dt);rcTick(dt);pingTick();const now=performance.now();
- if(now-NET.tps>(NET.peers.some(p=>p.p2p)?40:66)){NET.tps=now;NET.seq=(NET.seq||0)+1;const sg=eqSig();const lkNeed=sg!==NET.lkS||now-(NET.lkT||0)>3000;if(lkNeed){NET.lkS=sg;NET.lkT=now;}const pm={k:'ps',s:NET.seq,as:P.actStamp||0,y:P.rig?Math.round(Math.max(0,P.rig.root.position.y)*100)/100:0,w:P.whirl?1:0,lk:lkNeed?netLook():undefined,i:NET.pid,x:Math.round(P.x*100)/100,z:Math.round(P.z*100)/100,f:Math.round(P.face*100)/100,a:P.act,t:P.act?clamp(P.actT/(P.actDur||1),0,1):0,ro:P.roll>0?Math.round(clamp(1-P.roll/.34,0,1)*100)/100:0,va:P.rig&&P.rig.vA?P.rig.vA.n+'|'+P.rig.vA.d+'|'+(P.rig.vAs||0):'',h:Math.round(P.hp/ST.maxHp*100)/100,
+ if(now-NET.tps>(Z&&Z.pvp?50:(NET.peers.some(p=>p.p2p)?66:83))){NET.tps=now;NET.seq=(NET.seq||0)+1;const sg=eqSig();const lkNeed=sg!==NET.lkS||now-(NET.lkT||0)>4000;if(lkNeed){NET.lkS=sg;NET.lkT=now;}const pm={k:'ps',s:NET.seq,as:P.actStamp||0,y:P.rig?Math.round(Math.max(0,P.rig.root.position.y)*100)/100:0,w:P.whirl?1:0,lk:lkNeed?netLook():undefined,i:NET.pid,x:Math.round(P.x*100)/100,z:Math.round(P.z*100)/100,f:Math.round(P.face*100)/100,a:P.act,t:P.act?clamp(P.actT/(P.actDur||1),0,1):0,iv:P.ifr>0&&P.roll>0?1:0,ro:P.roll>0?Math.round(clamp(1-P.roll/.34,0,1)*100)/100:0,va:P.rig&&P.rig.vA?P.rig.vA.n+'|'+P.rig.vA.d+'|'+(P.rig.vAs||0):'',h:Math.round(P.hp/ST.maxHp*100)/100,
   d:P.act?(P.actDur||.45):0,zk:zoneKey(),n:P.name,l:P.lvl,c:P.cls,q:eqSig(),my:P.mythic?1:0,dead:P.dead?1:0};bcast(pm,true);}
  if(NET.host&&Z.kind==='dungeon'&&now-NET.tsnap>(NET.peers.some(p=>p.p2p)?50:83)){NET.tsnap=now;netSnap();}
  for(const k in NET.remote)if(now-NET.remote[k].t>8000)dropRemote(k);for(const p of NET.peers.slice())if(p.mq&&p.open&&now-p.last>12000)peerGone(p);}
@@ -9576,7 +9597,7 @@ async function p2pRecv(p,m){try{if(m.t==='o'){if(!hasRTC())return;if(p.pc){try{p
 /* ---- parti oylaması: iniş, arena, kaleye dönüş · herkes onaylarsa birlikte geçilir ---- */
 function rcName(pid){if(pid===0)return NET.host?P.name:((NET.remote[0]&&NET.remote[0].name)||'Lider');if(pid===NET.pid)return P.name;return (NET.remote[pid]&&NET.remote[pid].name)||'Bir oyuncu';}
 function rcStart(f,seed,o){o=o||{};if(NET.rc){msg('Zaten bir oylama sürüyor');return;}seed=seed||((Math.random()*1e9)|0);const id=(Math.random()*1e6)|0;const by=o.by!=null?o.by:0,kind=o.kind||'fl';
- NET.rc={id,f,seed,kind,by,ok:{[by]:1},no:{},t:25,p0:1,p1:1,lead:o.lead||P.name};bcast({k:'rc',id,f,kind,by,lead:NET.rc.lead});rcShow();rcPing();if(by!==0)rcAlert();}
+ NET.rc={id,f,seed,kind,by,ok:{[by]:1},no:{},t:20,t0:performance.now(),p0:1,p1:1,lead:o.lead||P.name};bcast({k:'rc',id,f,kind,by,lead:NET.rc.lead});rcShow();rcPing();if(by!==0)rcAlert();}
 function rcPeers(){return NET.peers.filter(p=>p.open).map(p=>p.pid);}
 function rcAll(){return[0].concat(rcPeers());}
 function rcGo(R){const{f,seed,kind}=R;NET.rcGo=1;try{if(kind==='ar'){arenaStart();}else if(kind==='tw'){goTown();}else enterFloor(f,seed);}catch(e){console.warn('rcGo',e);}finally{NET.rcGo=0;}}
@@ -9591,16 +9612,16 @@ function rcShow(){let o=$('#rcV');if(!o){o=document.createElement('div');o.id='r
  const me=NET.host?0:NET.pid;const mine=!!R.ok[me];const ids=NET.host?rcAll():[0].concat(Object.values(NET.remote).filter(r=>r.i!==0).map(r=>r.i),[NET.pid]);const rows=[...new Set(ids)].map(pid=>[pid,rcName(pid)+(pid===me?' (sen)':'')]);
  o.innerHTML=`<div class="rcw rcv"><small>PARTİ OYLAMASI</small><h3>${rcTitle(R)}</h3><span>${rcSub(R)}</span>
  <div class="rcl">${rows.map(([pid,n])=>`<div class="${R.ok[pid]?'ok':''}"><i>${R.ok[pid]?'✔':'…'}</i>${esc(n)}</div>`).join('')}</div>
- ${mine?'<div class="rcwait">Diğerleri bekleniyor…</div>':'<div class="row"><button class="btn pri big" data-rc="1">✔ Kabul <b class="pk">✕</b></button><button class="btn" data-rc="0">Reddet <b class="pk">○</b></button></div>'}${(NET.host||R.by===me)?'<button class="btn sm" data-rc="c" style="margin-top:6px">Oylamayı iptal et</button>':''}</div>`;
+ ${mine?'<div class="rcwait">Diğerleri bekleniyor…</div>':'<div class="row"><button class="btn pri big" data-rc="1">✔ Kabul <b class="pk">LB+RB</b></button><button class="btn" data-rc="0">Reddet <b class="pk">LT+RT</b></button></div>'}${(NET.host||R.by===me)?'<button class="btn sm" data-rc="c" style="margin-top:6px">Oylamayı iptal et</button>':''}</div>`;
  o.querySelectorAll('[data-rc]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();rcAnswer(b.dataset.rc);});}
 function rcAnswer(v){const R=NET.rc;if(!R)return;if(v==='c'){if(NET.host){bcast({k:'rcx',id:R.id,why:rcName(NET.host?0:NET.pid)+' iptal etti'});rcEnd('oylama iptal edildi');}else{sendP(NET.peers[0],{k:'rcr',id:R.id,i:NET.pid,ok:0});rcEnd();msg('Oylamayı iptal ettin');}return;}
- const ok=v==='1';sfx(ok?'ui_ok':'ui_close');
+ if(performance.now()-(R.t0||0)<600)return;const ok=v==='1';sfx(ok?'ui_ok':'ui_close');
  if(NET.host){if(ok)R.ok[0]=1;else R.no[0]=1;rcCheck();return;}R.ok[NET.pid]=ok?1:0;sendP(NET.peers[0],{k:'rcr',id:R.id,i:NET.pid,ok:ok?1:0});if(!ok){rcEnd();msg('Reddettin · herkese iletildi');}else rcShow();}
 /* herhangi bir oyuncu istek açabilir; lider oylamayı yürütür */
 function rcAsk(kind,f){if(!NET.on||!NET.peers.some(p=>p.open)){return false;}if(NET.rc){msg('Zaten bir oylama sürüyor');return true;}
  if(NET.host){rcStart(f||0,0,{kind});}else{sendP(NET.peers[0],{k:'rq3',kind,f:f||0,i:NET.pid,n:P.name});msg('İstek gönderildi · parti onayı bekleniyor');sfx('ui_ok');}return true;}
 function rcRecv(p,m){switch(m.k){
- case'rc':if(NET.host)return true;NET.rc={id:m.id,f:m.f,kind:m.kind||'fl',by:m.by||0,ok:{[m.by||0]:1},no:{},t:25,p0:1,p1:1,lead:m.lead};rcShow();if((m.by||0)!==NET.pid)rcAlert();break;
+ case'rc':if(NET.host)return true;NET.rc={id:m.id,f:m.f,kind:m.kind||'fl',by:m.by||0,ok:{[m.by||0]:1},no:{},t:20,t0:performance.now(),p0:1,p1:1,lead:m.lead};rcShow();if((m.by||0)!==NET.pid)rcAlert();break;
  case'rcs':if(NET.rc&&NET.rc.id===m.id){for(const i of m.ok)NET.rc.ok[i]=1;rcShow();}break;
  case'rcx':if(NET.rc&&NET.rc.id===m.id)rcEnd(m.why);break;
  case'rcg':if(NET.rc&&NET.rc.id===m.id){const k=NET.rc.kind;rcEnd();if(k==='tw'&&!NET.host){NET.rcGo=1;try{goTown();}finally{NET.rcGo=0;}}}break;
@@ -9613,7 +9634,7 @@ function rcRecv(p,m){switch(m.k){
  default:return false;}return true;}
 function rcTick(dt){const R=NET.rc;if(!R)return;R.t-=dt;if(R.t<=0){if(NET.host){bcast({k:'rcx',id:R.id,why:'süre doldu, herkes onaylamadı'});rcEnd('süre doldu, herkes onaylamadı');}else rcEnd();return;}
  R.ui=(R.ui||0)-dt;if(R.ui<=0){R.ui=.5;const s=$('#rcV .rcw>span');if(s)s.textContent=rcSub(R);}
- try{const g=padGet&&padGet();if(g){const b=i=>g.buttons[i]&&g.buttons[i].pressed;const me=NET.host?0:NET.pid;if(!R.ok[me]){if(b(0)&&!R.p0)rcAnswer('1');if(b(1)&&!R.p1)rcAnswer('0');}if(NET.rc){NET.rc.p0=b(0);NET.rc.p1=b(1);}}}catch(e){}}
+ try{const g=padGet&&padGet();if(g){const b=i=>g.buttons[i]&&g.buttons[i].pressed;const me=NET.host?0:NET.pid;const ya=b(4)&&b(5),no=b(6)&&b(7);if(!R.ok[me]&&performance.now()-(R.t0||0)>600){if(ya&&!R.p0)rcAnswer('1');if(no&&!R.p1)rcAnswer('0');}if(NET.rc){NET.rc.p0=ya;NET.rc.p1=no;}}}catch(e){}}
 /* ---- yumuşak takip: zaman damgalı tampon + gecikmeli enterpolasyon ---- */
 const IDELAY=110;
 function snapPush(r,m){const now=performance.now();r.buf=r.buf||[];const last=r.buf[r.buf.length-1];if(last&&Math.hypot(m.x-last.x,m.z-last.z)>12)r.buf.length=0;r.buf.push({t:now,x:m.x,z:m.z,f:m.f});if(r.buf.length>12)r.buf.shift();}
@@ -11459,10 +11480,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.9';
+const KMVER='1.0.1';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.9 · Diyarlar</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 1.0.1 · Tokluk ve PvP</div>
+ <ul><li><b>Vuruş tokluğu</b> · Her isabette hedefte anlık parlama, sıkışıp uzama ve ağır darbede şok halkası. Silah ağırlığına göre duraksama (hançer/yay hafif, kılıç orta, balta/gürz/tırpan ağır). Üst üste binen duraksamalar 240 ms pencerede sınırlanır, oyun donmaz. Orta yaratıklar 3 vuruşta bir sendeler; zırhlılardan metal kıvılcım çıkar.</li><li><b>Element ölümleri</b> · Soğukla ölen buz parçalarına dağılır, ateşle ölen korlaşıp yere çöker, yıldırımla ölen parlayarak söner. Boss barında 280 ms gecikmeli eriyen hasar izi.</li><li><b>Hasar alma</b> · Darbe yönünü gösteren ince yay, can küresinde sarsıntı, üst gövde irkilmesi (yürüyüş kilitlenmez). Canının %15'inden büyük darbede kısa duraksama, kamera itişi ve tok ses. Enerji kalkanı turkuaz kıvılcımla emer, kırılınca halka ve uyarı. Takla ile savuşturulan darbede "SIYRILDI". Can %30'un altında kalp atışı ve iksir nabzı. Yanma/zehirde ekran sarsılmaz, küre kenarında nabız.</li><li><b>Kül Arenası</b> · Raunt başında can, mana, kalkan, bekleme süreleri ve iksirler sıfırlanır. Takla dokunulmazlığı ağ paketinde işaretli: o anda gelen vuruş "KAÇTI" olur. Arenada paket hızı 20 Hz, zindanda 12-15 Hz. Üstte ince raunt/skor/rakip can şeridi, maç sonunda hasar/isabet/en yüksek vuruş özeti. Rakibe vurunca zırhlıysa metal kıvılcım, değilse kan; rakip modeli sıkışıp uzar.</li><li><b>Arkadaş görünümü</b> · Görünüm paketi artık birleştirilir (eksik alan eskisini silmez), sırası geç gelse bile atılmaz, ilk paket gelince beklemeden model kurulur. Kat ve arena geçişinde herkes görünümünü yeniden yollar; sahneden kopan model geri takılır. İsim yanında bağlantı noktası (yeşil/sarı/kırmızı).</li><li><b>Parti güvenliği</b> · Oylama kumandada artık LB+RB (kabul) ve LT+RT (red) ile; ilk 600 ms girdi kilitli, 20 sn sonra kendiliğinden iptal. Parti üyeleri aynı noktaya üst üste doğmaz. Patron arenası mühürlendikten sonra gelen misafir içeri alınır. Ağ hataları oyunu durduran kutu yerine köşede söner. Bozuk ağ paketleri yutulur. Açık oda listesi yalnız son 45 sn'de canlı odaları gösterir.</li></ul><div class="s">Alfa 0.9.9 · Diyarlar</div>
  <ul><li><b>Her 5 katta yeni diyar</b> · 250 kat 50 diyara bölündü; harita tipi 5 katta bir değişir: Yıkık Tapınak, Kara Orman, Ölü Şehir, Derin Mağara, Terk Köy, Mezar Galerisi, Sütunlu Manastır, Uçurum Adaları, Demir Dökümhane, Kemik Labirenti, Halka Kuyu, Göbek Sarayı.</li><li><b>Devasa katlar</b> · Her diyarın 5. katı 2-3 kısımdan oluşan dev bir haritadır (ör. Orman → Köy → Tapınak); kısıma girince duyurulur. Haritalar derinleştikçe büyür.</li><li><b>Patron mahzenleri</b> · Patron katları artık devasa: düşmanlarla dolu iki kısımlık bir yaklaşma yolu ve sütunlu, çok daha geniş bir arena.</li><li><b>Yeni yapılar</b> · Köylerde çatılı evler, yıkık evler, kuyu ve ağaç kümeleri; şehirde sokaklar, içine girilen binalar, çeşmeli meydanlar, bahçeler; tapınakta avlu, sütunlu nef, transept, şapeller ve kutsal oda; ormanda kıvrımlı patika, açıklıklar ve gölcükler; mağarada yeraltı gölü ve köprü.</li><li><b>Ruh Yoldaşı</b> · Artık baştan gelmiyor; 1. bölümün 25. katını geçince kazanılır.</li></ul><div class="s">Alfa 0.9.8.5 · Parti</div>
  <ul><li><b>Online görüntü</b> · Arkadaşların artık kendi zırh ve silahlarıyla görünür; eşya değişince model bozulmadan yenilenir. Sırası karışan paketler atılır, saldırılar baştan başa akar, sıçrama ve fırıldak dönüşü yansır, ölen arkadaş yerde yatar. Uzak takla ya da bölge değişiminde bozuk kalan duruş düzeltildi.</li><li><b>Parti oylaması</b> · Kat inişi, Kül Arenası ve "herkes kaleye" isteğini kim açarsa açsın herkese bildirim gider (ses + titreşim), oyunu durdurmayan üst kart açılır. Herkes kabul ederse birlikte geçilir; biri reddederse iptal.</li></ul><div class="s">Alfa 0.9.8.4</div>
  <ul><li><b>Online animasyonlar</b> · Arkadaşlarının takla, saldırı ve beceri animasyonları artık sende de oynar.</li></ul><div class="s">Alfa 0.9.8.3 · Arena</div>
@@ -14385,9 +14407,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){const s=r
 async function rm9Pub(){try{if(!NET.on||!NET.host||!accOn()||!accReady()||SET.rpub9===false)return;const t=await accTok();const f={code:{stringValue:NET.code},uid:{stringValue:ACC.uid},n:{stringValue:String(P.name||'').slice(0,20)},u:{stringValue:String(ACC.user||'').slice(0,20)},c:{stringValue:P.cls},l:{integerValue:String(P.lvl)},fl:{integerValue:String(Z&&Z.floor||0)},cnt:{integerValue:String(partyN())},t:{integerValue:String(Date.now())}};
  await fetch(`https://firestore.googleapis.com/v1/projects/${FB5.projectId}/databases/(default)/documents/rooms/${NET.code}`,{method:'PATCH',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({fields:f})});}catch(e){}}
 async function rm9Unpub(){try{if(!NET.code||!accOn()||!accReady())return;const t=await accTok();await fetch(`https://firestore.googleapis.com/v1/projects/${FB5.projectId}/databases/(default)/documents/rooms/${NET.code}`,{method:'DELETE',headers:{'Authorization':'Bearer '+t}});}catch(e){}}
-setInterval(()=>{if(NET.on&&NET.host)rm9Pub();},30000);
+setInterval(()=>{if(NET.on&&NET.host)rm9Pub();},20000);
 async function rm9List(){if(!accOn()||!accReady())return[];if(Date.now()-RM9.listT<8000)return RM9.lastList;RM9.listT=Date.now();try{const t=await accTok();
- const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB5.projectId}/databases/(default)/documents:runQuery`,{method:'POST',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'rooms'}],where:{fieldFilter:{field:{fieldPath:'t'},op:'GREATER_THAN',value:{integerValue:String(Date.now()-90000)}}},limit:20}})});
+ const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB5.projectId}/databases/(default)/documents:runQuery`,{method:'POST',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'rooms'}],where:{fieldFilter:{field:{fieldPath:'t'},op:'GREATER_THAN',value:{integerValue:String(Date.now()-45000)}}},limit:20}})});
  const j=await r.json();RM9.lastList=(Array.isArray(j)?j:[]).filter(x=>x.document).map(x=>{const F=x.document.fields;const g=k=>F[k]&&(F[k].stringValue!=null?F[k].stringValue:+F[k].integerValue);return{code:g('code'),n:g('n'),u:g('u'),c:g('c'),l:g('l'),fl:g('fl'),cnt:g('cnt'),uid:g('uid')};}).filter(o=>o.code&&o.uid!==ACC.uid);}catch(e){}return RM9.lastList;}
 {const _nh=netHTML;netHTML=function(){let h=_nh.apply(this,arguments);try{const s=rm9Get();const L=RM9.lastList||[];
  const box=`<div class="rm9"><div class="rm9h"><b>Açık odalar</b><button class="btn sm" data-r9="ref">⟳ Yenile</button></div>${!accOn()?'<small>Listeyi görmek ve odanı listeye koymak için Hesap ile giriş yap.</small>':L.length?L.map(o=>`<div class="rm9r"><span><b>${esc(o.n||'?')}</b> <em>${esc((CLASSES[o.c]||{}).n||'')} · Sv ${o.l} · ${o.fl?o.fl+'. kat':'kasaba'} · ${o.cnt}/4</em></span><button class="btn sm pri" data-r9="j:${esc(o.code)}">Katıl</button></div>`).join(''):'<small>Şu an açık oda yok. Kendi odanı açarsan burada görünür.</small>'}
@@ -14423,6 +14445,113 @@ PERSIST.push('petUnl');
 function petUnlock9(){if(P.petUnl)return;P.petUnl=1;P.pet=true;banner('Ödül: Ruh Yoldaşı','Arkanda süzülür ve yakındaki düşmanlara şimşek atar');sfx('lvl');save();}
 XTICK.push(()=>{if(!P||P.petUnl)return;if((P.maxFloor||0)>=26||(Z&&Z.kind==='dungeon'&&Z.floor>=26))petUnlock9();});
 {const _kE=killEnemy;killEnemy=function(e){const w=e&&e.dead;const r=_kE.apply(this,arguments);try{if(e&&!w&&e.guard&&Z&&Z.kind==='dungeon'&&Z.floor===25)after(.8,petUnlock9);}catch(x){}return r;};}
+
+/* ================= ALFA 1.0 · Faz 1a: Vuruş tokluğu (PvE+PvP tek boru hattı) ve hasar alma geri bildirimi =================
+   impactFeedback10(hedef, hasar, element, yön, ağırlık, kritik) · takenFx10(hasar, element, kaynak, tür)
+   Not: 62_impact.js'teki savrulma/saçılma katmanı korunur; burada eksik katmanlar eklenir. */
+const FEEL10={hsWin:0,hsSum:0,lastTaken:0,lastSnd:0,hb:0,trailT:0,esFull:0,pvp:{d:0,h:0,mx:0,tk:0}};
+/* silah ağırlığı: hafif / orta / ağır → yerel duraksama ms */
+function wpnW10(){try{const w=P.eq&&P.eq.weapon;const m=w?(w.m||(baseOf(w.base)||{}).m||''):((CLASSES[P.cls]||{}).wpn||[''])[0];
+ if(/dagger|hancer|bow|yay|wand|orb/.test(m))return 0;if(/axe|balta|mace|gurz|hammer|cekic|great|iki|scythe|tirpan|maul/.test(m))return 2;return 1;}catch(e){return 1;}}
+const HSW10=[.018,.032,.05];
+/* küresel duraksama tavanı: 240 ms pencerede toplam en fazla 0,12 sn */
+{const _hs=hitstop;hitstop=function(t){const now=performance.now();if(now-FEEL10.hsWin>240){FEEL10.hsWin=now;FEEL10.hsSum=0;}const lv=SET.impact==null?1:SET.impact;t*=lv?(lv<1?.6:1):0;const room=Math.max(0,.12-FEEL10.hsSum);t=Math.min(t,room);if(t<=0)return;FEEL10.hsSum+=t;return _hs.call(this,t);};}
+/* düşman tepki katmanları: sıkış-uza, parlama sprite'ı, şok halkası, element ölümü */
+const ELC10={phys:0xfff0d8,fire:0xff7a30,cold:0x9fe8ff,light:0xd8b8ff,chaos:0x9aff7a};
+function impactFeedback10(e,dmg,el,dx,dz,w,crit){if(!e||!SET.impact)return;el=el||'phys';const mx=e.max||1,pct=Math.min(1,dmg/mx),heavy=pct>.15||crit;
+ if(!(e.sq10>0)&&e.rig)e.sc10=e.rig.root.scale.x||1;e.sq10=heavy?.16:.1;e.sqT10=0;
+ try{flashFx(e.x,1.05,e.z,heavy?0xffffff:0xfff2d8,heavy?1.25:.8,.04);}catch(x){}
+ if(heavy)try{ringFx(e.x,e.z,ELC10[el]||0xfff0d0,.12,1.3,.09,.95,.7);}catch(x){}
+ /* zırhlı hedefte metal kıvılcım, etli hedefte koyu damla */const metal=e.armorT||/golem|knight|sovalye|zirh|iron|demir|skel|kemik/.test(String(e.t||''));
+ if(metal)try{sparks(e.x,1.1,e.z,[[1,.95,.7],[1,.7,.3]],heavy?8:4,3,.25,.06);}catch(x){}
+ /* duruş: orta yaratık 3 vuruşta bir sendeler (hasar artırmayan kısa yavaşlatma) */
+ if(!e.boss&&!e.dead){e.hc10=(e.hc10||0)+1;if(e.rar===1&&e.hc10%3===0){e.jit=Math.max(e.jit||0,.14);if(e.ail)e.ail.chill=Math.max(e.ail.chill||0,.35);}}
+ if(heavy&&!e.dead){try{camPunch(dx,dz,.14*SET.impact);}catch(x){}if(crit)try{rumble(.55,.4,30);}catch(x){}}
+ if(e.dead&&!e.dth10&&!e.boss){if(el==='cold'){e.dth10='cold';for(let i=0;i<14;i++)PA.emit(e.x,R(.4,1.5),e.z,R(-4,4),R(1,5),R(-4,4),R(.4,.8),R(.06,.12),[.75,.92,1],16,1,0);try{sfx('ice');}catch(x){}}
+  else if(el==='fire'){e.dth10='fire';for(let i=0;i<12;i++)PA.emit(e.x+R(-.3,.3),R(.3,1.6),e.z+R(-.3,.3),R(-.6,.6),R(1.5,3.5),R(-.6,.6),R(.8,1.4),R(.08,.16),pick([[.2,.18,.16],[1,.45,.1],[.35,.3,.28]]),-1,.4,0);}
+  else if(el==='light'){e.dth10='light';try{flashFx(e.x,1.2,e.z,0xd8c0ff,2,.12);}catch(x){}}}}
+{const _dh=dealHit;dealHit=function(e,s,m,o){if(!e||e.dead||(s&&s.cosm))return _dh.apply(this,arguments);const h0=e.hp;const r=_dh.apply(this,arguments);try{
+ const d=Math.max(0,h0-Math.max(0,e.hp));if(e.pvp!=null){/* PvP: istatistik (hasar e.hp=1e9 ile sıfırlanıyor; r döner) */return r;}
+ if(d>0){const fx=(o&&o.fx!=null)?o.fx:P.x,fz=(o&&o.fz!=null)?o.fz:P.z;let dx=e.x-fx,dz=e.z-fz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const melee=s&&s.sk&&s.sk.tags&&s.sk.tags.includes('melee');
+  if(melee&&!e.boss){const w=wpnW10();hitstop(HSW10[w]*(e.dead?1.2:1));}
+  impactFeedback10(e,d,(s&&s.sk&&s.sk.el)||'phys',dx,dz,0,!!(o&&o.cr));}}catch(x){}return r;};}
+/* kare: sıkış-uza ve element ölüm sönümlemesi (animRig sonrası) */
+function feelFrame10(dt){if(!Z||!Z.enemies)return;for(const e of Z.enemies){const R0=e.rig&&e.rig.root;if(!R0)continue;
+ if(e.sq10>0){e.sqT10+=dt;const k=Math.max(0,1-e.sqT10/.12);const s=e.sq10*k*Math.sin(Math.min(1,e.sqT10/.12)*Math.PI);const b=e.sc10||1;R0.scale.set(b*(1+s),b*(1-s),b*(1+s));if(k<=0){e.sq10=0;R0.scale.setScalar(b);}}
+ if(e.dead&&e.dth10&&!e.dthD10){e.dthT10=(e.dthT10||0)+dt;const b=e.sc10||1;if(e.dth10==='cold'){const k=Math.max(0,1-e.dthT10/.22);R0.scale.setScalar(b*Math.max(.01,k));if(k<=0){R0.visible=false;e.dthD10=1;}}
+  else if(e.dth10==='fire'&&e.dthT10>.5){const k=Math.max(0,1-(e.dthT10-.5)/.9);R0.position.y=-(1-k)*.9;if(k<=0){R0.visible=false;e.dthD10=1;}}}
+}}
+
+/* ---------------- hasar alma ---------------- */
+function hitArcEl10(){let a=$('#harc10');if(!a){a=document.createElement('div');a.id='harc10';document.body.appendChild(a);}return a;}
+function dirArc10(sx,sz){try{const v=new THREE.Vector3(sx,1,sz).project(camera);const p=new THREE.Vector3(P.x,1,P.z).project(camera);const ang=Math.atan2(-(v.y-p.y),v.x-p.x);const a=hitArcEl10();a.style.setProperty('--a',(ang*180/Math.PI+90)+'deg');a.classList.remove('on');void a.offsetWidth;a.classList.add('on');}catch(e){}}
+function orbTrail10(){const o=$('#oH');if(!o)return;o.classList.remove('jolt10');void o.offsetWidth;o.classList.add('jolt10');}
+function takenFx10(a,el,src,o){o=o||{};if(!(a>0)||P.dead&&!o.kill)return;const now=performance.now();const frac=a/Math.max(1,ST.maxHp);const quiet=now-FEEL10.lastTaken<140;FEEL10.lastTaken=now;
+ /* oyuncu irkilmesi (yalnız üst gövde, hareket kilitlenmez) */P.flin10=.12;const sx=src&&src.x!=null?src.x:(o.fx!=null?o.fx:P.x+Math.sin(P.face||0)),sz=src&&src.z!=null?src.z:(o.fz!=null?o.fz:P.z+Math.cos(P.face||0));P.flinDx10=P.x-sx;P.flinDz10=P.z-sz;
+ const col=el==='fire'?[[1,.5,.15]]:el==='cold'?[[.7,.9,1]]:el==='light'?[[.85,.75,1]]:el==='chaos'?[[.5,1,.4]]:[[1,.25,.18],[.7,.05,.05]];try{sparks(P.x,1.1,P.z,col,quiet?3:7,2.4,.3,.08);}catch(x){}
+ if(src||o.fx!=null)dirArc10(sx,sz);orbTrail10();
+ if(frac>.15&&!quiet){hitstop(.025);try{camPunch(P.x-sx,P.z-sz,.32);}catch(x){}try{sfx('slam');}catch(x){}try{rumble(.8,.6,35);}catch(x){}}
+ else if(!quiet&&frac>.05)try{rumble(.35,.25,20);}catch(x){}}
+function esFx10(ab,broke){const now=performance.now();if(now-(FEEL10.esT||0)<120&&!broke)return;FEEL10.esT=now;try{sparks(P.x,1.2,P.z,[[.5,.95,1],[.8,1,1]],broke?16:5,broke?4:2.2,.3,.07);}catch(x){}const r=$('#esR');if(r){r.classList.remove('hit10');void r.offsetWidth;r.classList.add('hit10');}
+ if(broke){try{ringFx(P.x,P.z,0x7fe0ff,.2,2.4,.15,.95,.9);}catch(x){}try{sfx('shatter');}catch(x){try{sfx('ice');}catch(y){}}msg('<b style="color:#7fe0ff">Enerji kalkanı kırıldı</b>');}else{try{sfx('ui_tab');}catch(x){}}}
+{const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(Z&&Z.pvp)return _eh.apply(this,arguments);const h0=P.hp,e0=P.es||0,if0=P.ifr>0&&!P.dead;const r=_eh.apply(this,arguments);try{
+ const dh=Math.max(0,h0-P.hp),de=Math.max(0,e0-(P.es||0));if(if0&&dh===0&&de===0&&P.roll>0){const now=performance.now();if(now-(FEEL10.sy||0)>500){FEEL10.sy=now;dmgNum(P.x,P.z,'SIYRILDI','evade',false,1.6);try{sfx('evade');}catch(x){}}}
+ if(de>0)esFx10(de,e0>0&&(P.es||0)<=0);if(dh>0)takenFx10(dh,el,src,{});}catch(x){}return r;};}
+{const _ph=pvpHurt;pvpHurt=function(m){const h0=P.hp;const r=_ph.apply(this,arguments);try{const d=h0-P.hp;if(d>0){FEEL10.pvp.tk+=d;takenFx10(d,m.el||'phys',null,{fx:m.fx,fz:m.fz});if(m.big)try{rumble(.9,.7,35);}catch(x){}}
+ else if(P.ifr>0&&Z&&Z.pvp){dmgNum(P.x,P.z,'KAÇTI','evade',false,1.6);const pid=Object.values(NET.remote).find(r=>r.name===m.by);const mm={k:'pvpev',to:pid?pid.i:0,by:P.name,x:P.x,z:P.z};if(NET.host){if(pid)toPid(pid.i,mm);}else sendP(NET.peers[0],mm);}}catch(x){}return r;};}
+/* düşük can: kalp atışı alt-sesi ve iksir nabzı */
+XTICK.push(dt=>{if(!P||P.dead||!ST.maxHp)return;const low=P.hp<ST.maxHp*.3;const f0=$('#f0')||$('#mpot');if(f0)f0.classList.toggle('pulse10',low);if(!low){FEEL10.hb=0;return;}FEEL10.hb-=dt;if(FEEL10.hb<=0){FEEL10.hb=1.1-Math.max(0,.3-P.hp/ST.maxHp)*1.5;try{if(AU.ctx&&SET.sound){const t=AU.ctx.currentTime,g=AU.ctx.createGain(),o=AU.ctx.createOscillator();o.frequency.value=52;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*(SET.sfxV==null?1:SET.sfxV),t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(AU.sfx||AU.ctx.destination);o.start(t);o.stop(t+.2);}}catch(e){}}});
+/* yanma/zehir: ekranı sarsmak yerine ayakta element parçacığı + küre nabzı */
+XTICK.push(dt=>{if(!P||!P.ail)return;const o=$('#oH');if(!o)return;const dot=P.ail.ign>0||P.ail.poison>0||P.ail.bleed>0;o.classList.toggle('dot10',!!dot);});
+/* oyuncu irkilmesi: yalnız üst gövde, animRig sonrasında */
+function playerFlinch10(dt){if(!P||!P.rig||!(P.flin10>0))return;P.flin10-=dt;const k=Math.max(0,P.flin10/.12),B=P.rig.body;if(!B)return;const yr=P.rig.yaw?P.rig.yaw.rotation.y:0;const lx=P.flinDx10||0,lz=P.flinDz10||0,l=Math.hypot(lx,lz)||1;const fw=(Math.sin(yr)*lx+Math.cos(yr)*lz)/l;B.rotation.x+=-.22*k*fw;}
+/* ölüm: kısa ağır çekim */
+{const _pd=playerDie;playerDie=function(){if(!(Z&&Z.pvp)){try{hitstop(.3);flashFx(P.x,1,P.z,0x601010,3,.35);}catch(e){}}return _pd.apply(this,arguments);};}
+{const _rn=render;render=function(){try{const now=performance.now(),dt=Math.min(.05,(now-(FEEL10.rl||now))/1000);FEEL10.rl=now;if(typeof MODE==='undefined'||MODE==='play'){feelFrame10(dt);playerFlinch10(dt);}}catch(e){}return _rn.apply(this,arguments);};}
+/* boss barı hasar izi */
+XTICK.push(()=>{const h=$('#bbH');if(!h)return;let t=$('#bbT10');if(!t){t=document.createElement('i');t.id='bbT10';h.parentNode.insertBefore(t,h);}const w=h.style.width;if(w!==FEEL10.bw){const now=performance.now();if(parseFloat(w)<parseFloat(FEEL10.bw||'100')){clearTimeout(FEEL10.bwT);FEEL10.bwT=setTimeout(()=>{t.style.width=h.style.width;},280);}else t.style.width=w;FEEL10.bw=w;}});
+
+/* ================= ALFA 1.0 · Faz 1b: Uzak oyuncu görünümü, arena akışı, ağ dayanıklılığı ================= */
+/* --- görünüm paketi: birleştir, düşürme, ilk geleni beklemeden kur --- */
+function lkMerge10(a,b){const o=Object.assign({},a||{});for(const k in b){const v=b[k];if(v!==null&&v!==undefined&&v!=='')o[k]=v;}return o;}
+{const _ps=netPS;netPS=function(p,m){try{if(m&&m.i!==NET.pid){const r=NET.remote[m.i];if(!r)NET.lkT=0;/* yeni oyuncu: bizim görünümümüzü hemen yolla */
+  if(m.lk&&typeof m.lk==='object'){if(r){const first=!r.lkS;m.lk=lkMerge10(r.lk,m.lk);if(first)r.rb=0;
+    /* sırası geç gelmiş paket görünüm taşıyorsa görünümü yine uygula */if(m.s!=null&&r.s!=null&&m.s<=r.s&&r.s-m.s<5000){const js=JSON.stringify(m.lk);if(js!==r.lkS){r.lkS=js;r.lk=m.lk;r.rb=0;r.sig='';}return;}}}
+  if(r)r.iv=!!m.iv;}}catch(e){}return _ps.apply(this,arguments);};}
+/* sahne temizlenince kopan modeli geri tak */
+{const _ur=updateRemotes;updateRemotes=function(dt){try{for(const k in NET.remote){const r=NET.remote[k];if(r.rig&&!r.rig.root.parent)scene.add(r.rig.root);}}catch(e){}return _ur.apply(this,arguments);};}
+{const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);try{if(NET.on){NET.lkT=0;/* parti doğuşu: üst üste binme yok */if(NET.pid>0&&Z&&Z.kind==='dungeon'){const a=NET.pid*2.1;const fp=freeSpot(Z,P.x+Math.cos(a)*1.6,P.z+Math.sin(a)*1.6);if(fp){P.x=fp.x;P.z=fp.z;}}}}catch(e){}return r;};}
+/* --- Kül Arenası --- */
+{const _ae=arenaEnter;arenaEnter=function(seed,r){const out=_ae.apply(this,arguments);try{NET.lkT=0;for(const k in NET.remote){const q=NET.remote[k];q.rb=0;q.dead=false;q.lay=0;}
+  /* atomik sıfırlama: can, mana, kalkan, bekleme süreleri, iksirler, durumlar */P.dead=false;P.hp=ST.maxHp;P.mp=ST.maxMp;P.es=ST.maxEs||0;P.cds={};if(P.fl&&P.flMax)P.fl=[P.flMax,P.flMax];if(P.ail)for(const k in P.ail)P.ail[k]=0;P.ifr=0;P.busy=0;
+  if(r===1)FEEL10.pvp={d:0,h:0,mx:0,tk:0};}catch(e){}return out;};}
+/* PvP vuruşu: rakip takla dokunulmazlığındaysa "KAÇTI"; istatistik; zırh kıvılcımı */
+{const _dh=dealHit;dealHit=function(e,s,m,o){if(e&&e.pvp!=null&&!(ARENA.lock>0||ARENA.rlock)){const r=NET.remote[e.pvp];if(r&&r.iv){const now=performance.now();if(now-(r.ivT||0)>350){r.ivT=now;dmgNum(r.x,r.z,'KAÇTI','evade',false,1.5);try{sfx('evade');}catch(x){}}return 0;}}
+ const h0=e&&e.pvp!=null?1:0;const res=_dh.apply(this,arguments);return res;};}
+{const _fx=pvpFx9;pvpFx9=function(e,d,big){const out=_fx.apply(this,arguments);try{FEEL10.pvp.d+=d;FEEL10.pvp.h++;FEEL10.pvp.mx=Math.max(FEEL10.pvp.mx,d);const r=NET.remote[e.pvp];if(r){const metal=r.lk&&(r.lk.helm||r.lk.pads);if(metal)sparks(r.x,1.2,r.z,[[1,1,.85],[1,.75,.35]],big?10:5,3.4,.25,.06);else PA&&PA.emit&&[0,1,2,3].forEach(()=>PA.emit(r.x,1.1,r.z,R(-2,2),R(1,3),R(-2,2),R(.3,.5),R(.06,.1),[.55,.03,.03],14,1.2,0));
+  if(r.rig){r.sqP10=big?.16:.1;r.sqPT10=0;}}}catch(x){}return out;};}
+{const _rr=rcRecv;rcRecv=function(p,m){if(m&&m.k==='pvpev'){if(NET.host&&m.to!==0){toPid(m.to,m);return true;}const r=Object.values(NET.remote).find(q=>q.name===m.by);dmgNum(r?r.x:m.x,r?r.z:m.z,'KAÇTI','evade',false,1.5);return true;}return _rr.apply(this,arguments);};}
+/* uzak modelde PvP sıkış-uza */
+{const _rn=render;render=function(){try{for(const k in NET.remote){const r=NET.remote[k];if(!(r.sqP10>0)||!r.rig)continue;r.sqPT10+=1/60;const k2=Math.max(0,1-r.sqPT10/.12),s=r.sqP10*k2*Math.sin(Math.min(1,r.sqPT10/.12)*Math.PI);r.rig.root.scale.set(1+s,1-s,1+s);if(k2<=0){r.sqP10=0;r.rig.root.scale.set(1,1,1);}}}catch(e){}return _rn.apply(this,arguments);};}
+/* arena şeridi: raunt, skor, rakip can */
+XTICK.push(()=>{let h=$('#arh10');if(!Z||!Z.pvp){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='arh10';document.body.appendChild(h);}const rs=Object.values(NET.remote).filter(r=>r.zk===zoneKey());
+ const sc=ARENA.score||{};const html=`<b>Raunt ${ARENA.round||1}/3</b><span>${esc(P.name)} ${sc[P.name]||0}</span>`+rs.map(r=>`<span>${esc(r.name||'?')} ${sc[r.name]||0} <i style="--h:${Math.round((r.hp||0)*100)}%"></i></span>`).join('');if(h._h!==html){h._h=html;h.innerHTML=html;}});
+/* maç sonu özeti */
+{const _ap=arenaApply;arenaApply=function(m){const r=_ap.apply(this,arguments);try{if(m&&m.done){const S=FEEL10.pvp;setTimeout(()=>{msg(`<b style="color:#ffd890">Arena özeti</b> · verilen hasar ${fmtN(Math.round(S.d))} · isabet ${S.h} · en yüksek vuruş ${fmtN(Math.round(S.mx))} · alınan ${fmtN(Math.round(S.tk))}`);},1200);}}catch(e){}return r;};}
+/* isim yanında bağlantı noktası */
+XTICK.push(()=>{if(!NET.on)return;for(const k in NET.remote){const r=NET.remote[k];if(!r.el)continue;const ping=NET.host?((NET.peers.find(p=>p.pid===r.i)||{}).ping):(NET.pings&&NET.pings[r.i]!=null?NET.pings[r.i]:(r.i===0?NET.ping:null));const c=ping==null?'':ping<90?'g':ping<180?'y':'r';if(r.el.dataset.pq!==c){r.el.dataset.pq=c;}}});
+/* geç gelen misafir: mühürlü patron arenasının dışında kalmasın */
+XTICK.push(dt=>{if(!NET.on||!Z||!Z.boss||!Z.arena||!Z.bossOn||P.dead)return;FEEL10.bt=(FEEL10.bt||0)-dt;if(FEEL10.bt>0)return;FEEL10.bt=1;const A=Z.arena;if(dist(P.x,P.z,A.x,A.z)>A.r+1.5&&Z.sealed&&Z.sealed.length){const a=Math.atan2(P.z-A.z,P.x-A.x);const fp=freeSpot(Z,A.x+Math.cos(a)*(A.r-2.5),A.z+Math.sin(a)*(A.r-2.5));if(fp){P.x=fp.x;P.z=fp.z;msg('Patron arenasına alındın');}}});
+/* ağ hataları oyunu durduran kutu yerine rozet */
+function netBadge10(t){let b=$('#nb10');if(!b){b=document.createElement('div');b.id='nb10';document.body.appendChild(b);}b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');}
+window.addEventListener('error',e=>{const m=String(e.message||'');if(NET&&NET.on&&/RTC|ICE|DataChannel|WebSocket|mqtt|SDP|peer/i.test(m)){e.preventDefault&&e.preventDefault();e.stopImmediatePropagation&&e.stopImmediatePropagation();netBadge10('Bağlantı dalgalandı · onarılıyor');}},true);
+window.addEventListener('unhandledrejection',e=>{const m=String(e.reason&&e.reason.message||e.reason||'');if(NET&&NET.on&&/RTC|ICE|DataChannel|WebSocket|mqtt|SDP|peer|firestore|identitytoolkit/i.test(m)){e.preventDefault();e.stopImmediatePropagation&&e.stopImmediatePropagation();netBadge10('Bağlantı dalgalandı · onarılıyor');}},true);
+/* ağ mesajlarında şema koruması */
+{const _nr=netRecv;netRecv=function(p,m){if(!m||typeof m!=='object'||typeof m.k!=='string')return;try{return _nr.apply(this,arguments);}catch(e){console.warn('netRecv',m.k,e);}};}
+/* tanı: window.__ev('KMDIAG10.fake("buyucu")') */
+const KMDIAG10={fake(cls,lk){cls=cls||'sovalye';const i=90+((Math.random()*8)|0);const zk=zoneKey();const L=lk||Object.assign(netLook()||{},{col:0x5a3a2a});const m={k:'ps',s:1,i,x:P.x+2,z:P.z+1,f:0,h:1,zk,n:'Test '+cls,l:P.lvl,c:cls,q:'x',lk:L};const had=NET.on;NET.on=true;netPS({},m);NET.on=had;return i;},
+ equip(i,patch){const r=NET.remote[i];if(!r)return'yok';const m={k:'ps',s:(r.s||1)+1,i,x:r.x,z:r.z,f:0,h:1,zk:r.zk,n:r.name,l:r.lvl,c:r.cls,q:'y'+Math.random(),lk:Object.assign({},r.lk,patch||{col:0x203a6a})};netPS({},m);return!!r.rig;},drop(i){dropRemote(i);}};
+window.KMDIAG10=KMDIAG10;
 
 })();
 </script>

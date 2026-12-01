@@ -2,7 +2,7 @@
 /* ---- parti oylaması: iniş, arena, kaleye dönüş · herkes onaylarsa birlikte geçilir ---- */
 function rcName(pid){if(pid===0)return NET.host?P.name:((NET.remote[0]&&NET.remote[0].name)||'Lider');if(pid===NET.pid)return P.name;return (NET.remote[pid]&&NET.remote[pid].name)||'Bir oyuncu';}
 function rcStart(f,seed,o){o=o||{};if(NET.rc){msg('Zaten bir oylama sürüyor');return;}seed=seed||((Math.random()*1e9)|0);const id=(Math.random()*1e6)|0;const by=o.by!=null?o.by:0,kind=o.kind||'fl';
- NET.rc={id,f,seed,kind,by,ok:{[by]:1},no:{},t:25,p0:1,p1:1,lead:o.lead||P.name};bcast({k:'rc',id,f,kind,by,lead:NET.rc.lead});rcShow();rcPing();if(by!==0)rcAlert();}
+ NET.rc={id,f,seed,kind,by,ok:{[by]:1},no:{},t:20,t0:performance.now(),p0:1,p1:1,lead:o.lead||P.name};bcast({k:'rc',id,f,kind,by,lead:NET.rc.lead});rcShow();rcPing();if(by!==0)rcAlert();}
 function rcPeers(){return NET.peers.filter(p=>p.open).map(p=>p.pid);}
 function rcAll(){return[0].concat(rcPeers());}
 function rcGo(R){const{f,seed,kind}=R;NET.rcGo=1;try{if(kind==='ar'){arenaStart();}else if(kind==='tw'){goTown();}else enterFloor(f,seed);}catch(e){console.warn('rcGo',e);}finally{NET.rcGo=0;}}
@@ -17,16 +17,16 @@ function rcShow(){let o=$('#rcV');if(!o){o=document.createElement('div');o.id='r
  const me=NET.host?0:NET.pid;const mine=!!R.ok[me];const ids=NET.host?rcAll():[0].concat(Object.values(NET.remote).filter(r=>r.i!==0).map(r=>r.i),[NET.pid]);const rows=[...new Set(ids)].map(pid=>[pid,rcName(pid)+(pid===me?' (sen)':'')]);
  o.innerHTML=`<div class="rcw rcv"><small>PARTİ OYLAMASI</small><h3>${rcTitle(R)}</h3><span>${rcSub(R)}</span>
  <div class="rcl">${rows.map(([pid,n])=>`<div class="${R.ok[pid]?'ok':''}"><i>${R.ok[pid]?'✔':'…'}</i>${esc(n)}</div>`).join('')}</div>
- ${mine?'<div class="rcwait">Diğerleri bekleniyor…</div>':'<div class="row"><button class="btn pri big" data-rc="1">✔ Kabul <b class="pk">✕</b></button><button class="btn" data-rc="0">Reddet <b class="pk">○</b></button></div>'}${(NET.host||R.by===me)?'<button class="btn sm" data-rc="c" style="margin-top:6px">Oylamayı iptal et</button>':''}</div>`;
+ ${mine?'<div class="rcwait">Diğerleri bekleniyor…</div>':'<div class="row"><button class="btn pri big" data-rc="1">✔ Kabul <b class="pk">LB+RB</b></button><button class="btn" data-rc="0">Reddet <b class="pk">LT+RT</b></button></div>'}${(NET.host||R.by===me)?'<button class="btn sm" data-rc="c" style="margin-top:6px">Oylamayı iptal et</button>':''}</div>`;
  o.querySelectorAll('[data-rc]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();rcAnswer(b.dataset.rc);});}
 function rcAnswer(v){const R=NET.rc;if(!R)return;if(v==='c'){if(NET.host){bcast({k:'rcx',id:R.id,why:rcName(NET.host?0:NET.pid)+' iptal etti'});rcEnd('oylama iptal edildi');}else{sendP(NET.peers[0],{k:'rcr',id:R.id,i:NET.pid,ok:0});rcEnd();msg('Oylamayı iptal ettin');}return;}
- const ok=v==='1';sfx(ok?'ui_ok':'ui_close');
+ if(performance.now()-(R.t0||0)<600)return;const ok=v==='1';sfx(ok?'ui_ok':'ui_close');
  if(NET.host){if(ok)R.ok[0]=1;else R.no[0]=1;rcCheck();return;}R.ok[NET.pid]=ok?1:0;sendP(NET.peers[0],{k:'rcr',id:R.id,i:NET.pid,ok:ok?1:0});if(!ok){rcEnd();msg('Reddettin · herkese iletildi');}else rcShow();}
 /* herhangi bir oyuncu istek açabilir; lider oylamayı yürütür */
 function rcAsk(kind,f){if(!NET.on||!NET.peers.some(p=>p.open)){return false;}if(NET.rc){msg('Zaten bir oylama sürüyor');return true;}
  if(NET.host){rcStart(f||0,0,{kind});}else{sendP(NET.peers[0],{k:'rq3',kind,f:f||0,i:NET.pid,n:P.name});msg('İstek gönderildi · parti onayı bekleniyor');sfx('ui_ok');}return true;}
 function rcRecv(p,m){switch(m.k){
- case'rc':if(NET.host)return true;NET.rc={id:m.id,f:m.f,kind:m.kind||'fl',by:m.by||0,ok:{[m.by||0]:1},no:{},t:25,p0:1,p1:1,lead:m.lead};rcShow();if((m.by||0)!==NET.pid)rcAlert();break;
+ case'rc':if(NET.host)return true;NET.rc={id:m.id,f:m.f,kind:m.kind||'fl',by:m.by||0,ok:{[m.by||0]:1},no:{},t:20,t0:performance.now(),p0:1,p1:1,lead:m.lead};rcShow();if((m.by||0)!==NET.pid)rcAlert();break;
  case'rcs':if(NET.rc&&NET.rc.id===m.id){for(const i of m.ok)NET.rc.ok[i]=1;rcShow();}break;
  case'rcx':if(NET.rc&&NET.rc.id===m.id)rcEnd(m.why);break;
  case'rcg':if(NET.rc&&NET.rc.id===m.id){const k=NET.rc.kind;rcEnd();if(k==='tw'&&!NET.host){NET.rcGo=1;try{goTown();}finally{NET.rcGo=0;}}}break;
@@ -39,7 +39,7 @@ function rcRecv(p,m){switch(m.k){
  default:return false;}return true;}
 function rcTick(dt){const R=NET.rc;if(!R)return;R.t-=dt;if(R.t<=0){if(NET.host){bcast({k:'rcx',id:R.id,why:'süre doldu, herkes onaylamadı'});rcEnd('süre doldu, herkes onaylamadı');}else rcEnd();return;}
  R.ui=(R.ui||0)-dt;if(R.ui<=0){R.ui=.5;const s=$('#rcV .rcw>span');if(s)s.textContent=rcSub(R);}
- try{const g=padGet&&padGet();if(g){const b=i=>g.buttons[i]&&g.buttons[i].pressed;const me=NET.host?0:NET.pid;if(!R.ok[me]){if(b(0)&&!R.p0)rcAnswer('1');if(b(1)&&!R.p1)rcAnswer('0');}if(NET.rc){NET.rc.p0=b(0);NET.rc.p1=b(1);}}}catch(e){}}
+ try{const g=padGet&&padGet();if(g){const b=i=>g.buttons[i]&&g.buttons[i].pressed;const me=NET.host?0:NET.pid;const ya=b(4)&&b(5),no=b(6)&&b(7);if(!R.ok[me]&&performance.now()-(R.t0||0)>600){if(ya&&!R.p0)rcAnswer('1');if(no&&!R.p1)rcAnswer('0');}if(NET.rc){NET.rc.p0=ya;NET.rc.p1=no;}}}catch(e){}}
 /* ---- yumuşak takip: zaman damgalı tampon + gecikmeli enterpolasyon ---- */
 const IDELAY=110;
 function snapPush(r,m){const now=performance.now();r.buf=r.buf||[];const last=r.buf[r.buf.length-1];if(last&&Math.hypot(m.x-last.x,m.z-last.z)>12)r.buf.length=0;r.buf.push({t:now,x:m.x,z:m.z,f:m.f});if(r.buf.length>12)r.buf.shift();}

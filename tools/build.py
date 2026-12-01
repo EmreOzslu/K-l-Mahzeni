@@ -40,6 +40,21 @@ def build():
     return js, html
 
 
+def changelog():
+    """docs/CHANGELOG.md'yi oyun içi sürüm notlarından (27_v103.js) üretir: tek kaynak."""
+    import html as H
+    src = read(os.path.join(SRC, 'js', '27_v103.js'))
+    out = ['# Sürüm Notları', '', 'Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.', '']
+    for t, ul in re.findall(r'<div class="s">(.*?)</div>\s*<ul>(.*?)</ul>', src, re.S):
+        out += ['## ' + H.unescape(re.sub('<[^>]+>', '', t)).strip(), '']
+        for li in re.findall(r'<li>(.*?)</li>', ul, re.S):
+            li = re.sub(r'<b>(.*?)</b>', r'**\1**', li).replace("\\'", "'")
+            out.append('- ' + H.unescape(re.sub('<[^>]+>', '', li)).strip())
+        out.append('')
+    with open(os.path.join(ROOT, 'docs', 'CHANGELOG.md'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(out))
+
+
 def check(js):
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as t:
         t.write('(function(){' + js + '})();')
@@ -59,6 +74,7 @@ def main():
         check(js)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(html)
+    changelog()
     print(f'index.html · {len(html)/1e6:.1f} MB · {len(modules())} modül')
 
 

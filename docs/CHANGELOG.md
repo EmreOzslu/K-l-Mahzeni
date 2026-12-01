@@ -1,6 +1,15 @@
 # Sürüm Notları
 
-Oyun içi "Yenilikler" penceresiyle aynı içerik (kaynak: `src/js/27_v103.js`). En yeni en üstte.
+Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
+
+## Alfa 1.0.1 · Tokluk ve PvP
+
+- **Vuruş tokluğu** · Her isabette hedefte anlık parlama, sıkışıp uzama ve ağır darbede şok halkası. Silah ağırlığına göre duraksama (hançer/yay hafif, kılıç orta, balta/gürz/tırpan ağır). Üst üste binen duraksamalar 240 ms pencerede sınırlanır, oyun donmaz. Orta yaratıklar 3 vuruşta bir sendeler; zırhlılardan metal kıvılcım çıkar.
+- **Element ölümleri** · Soğukla ölen buz parçalarına dağılır, ateşle ölen korlaşıp yere çöker, yıldırımla ölen parlayarak söner. Boss barında 280 ms gecikmeli eriyen hasar izi.
+- **Hasar alma** · Darbe yönünü gösteren ince yay, can küresinde sarsıntı, üst gövde irkilmesi (yürüyüş kilitlenmez). Canının %15'inden büyük darbede kısa duraksama, kamera itişi ve tok ses. Enerji kalkanı turkuaz kıvılcımla emer, kırılınca halka ve uyarı. Takla ile savuşturulan darbede "SIYRILDI". Can %30'un altında kalp atışı ve iksir nabzı. Yanma/zehirde ekran sarsılmaz, küre kenarında nabız.
+- **Kül Arenası** · Raunt başında can, mana, kalkan, bekleme süreleri ve iksirler sıfırlanır. Takla dokunulmazlığı ağ paketinde işaretli: o anda gelen vuruş "KAÇTI" olur. Arenada paket hızı 20 Hz, zindanda 12-15 Hz. Üstte ince raunt/skor/rakip can şeridi, maç sonunda hasar/isabet/en yüksek vuruş özeti. Rakibe vurunca zırhlıysa metal kıvılcım, değilse kan; rakip modeli sıkışıp uzar.
+- **Arkadaş görünümü** · Görünüm paketi artık birleştirilir (eksik alan eskisini silmez), sırası geç gelse bile atılmaz, ilk paket gelince beklemeden model kurulur. Kat ve arena geçişinde herkes görünümünü yeniden yollar; sahneden kopan model geri takılır. İsim yanında bağlantı noktası (yeşil/sarı/kırmızı).
+- **Parti güvenliği** · Oylama kumandada artık LB+RB (kabul) ve LT+RT (red) ile; ilk 600 ms girdi kilitli, 20 sn sonra kendiliğinden iptal. Parti üyeleri aynı noktaya üst üste doğmaz. Patron arenası mühürlendikten sonra gelen misafir içeri alınır. Ağ hataları oyunu durduran kutu yerine köşede söner. Bozuk ağ paketleri yutulur. Açık oda listesi yalnız son 45 sn'de canlı odaları gösterir.
 
 ## Alfa 0.9.9 · Diyarlar
 
