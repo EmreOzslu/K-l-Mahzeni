@@ -1,4 +1,4 @@
-/* ================= ENGINE ================= */
+/* ================= MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi ================= */
 let SLOW=0;function slowmo(t){SLOW=Math.max(SLOW,t);}
 let Z=null,TOWN=null,DZ=null,P=null,ST={},T=0;
 const SET={q:'auto',sound:true,hideNormal:false,pick:1};

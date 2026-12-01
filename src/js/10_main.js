@@ -1,4 +1,4 @@
-/* ================= MAIN ================= */
+/* ================= ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render ================= */
 {const n=document.getElementById('nojs');if(n)n.remove();}
 const NSLOT=16;function slotKey(i){return i===0?'kulmahzeni_v3':'kulmahzeni_v3_s'+i;}let SLOT=0;try{SLOT=Math.max(0,Math.min(NSLOT-1,+localStorage.getItem('km_slot')||0));}catch(e){}let SAVEK=slotKey(SLOT);
 function setSlot(i){SLOT=i;SAVEK=slotKey(i);try{localStorage.setItem('km_slot',String(i));}catch(e){}}

@@ -1,4 +1,4 @@
-/* ================= DATA ================= */
+/* ================= VERİ 1: elementler, nadirlik, elit/aura/sunak, para birimleri, eşya tabanları (BASES), özellikler (AFF), benzersizler (UNI/BUNI) ================= */
 const ELS=['phys','fire','cold','light'];
 const ELN={phys:'fiziksel',fire:'ateş',cold:'soğuk',light:'yıldırım'};
 const ELC={phys:'#f2ece0',fire:'#ff9a4a',cold:'#8fe0ff',light:'#f0e070'};

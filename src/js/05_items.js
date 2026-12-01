@@ -1,5 +1,5 @@
+/* ================= EŞYA: özellik atma, isimlendirme, ekipman/benzersiz/tılsım/destek üretimi, ipucu HTML, para birimi uygulama ================= */
 let NORIG=false;
-/* ================= ITEMS ================= */
 let UID=(Date.now()%1e8)|0;
 const tierM=(il,p)=>p?Math.sqrt(1+(il-1)*.12):1+(il-1)*.15;
 function rollAff(a,il){const v=R(a.a,a.b)*tierM(il,a.p);return a.f?Math.round(v*10)/10:Math.max(1,Math.round(v));}

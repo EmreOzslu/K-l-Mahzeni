@@ -1,4 +1,4 @@
-/* ================= RIGS ================= */
+/* ================= İSKELET: prosedürel rig (buildRig), silah modelleri (setWeapon), temel animasyon (animRig), malzeme yardımcıları (mkMat) ================= */
 const RG={box:new THREE.BoxGeometry(1,1,1),sph:new THREE.SphereGeometry(1,14,10),cyl:new THREE.CylinderGeometry(1,1,1,10),cone:new THREE.ConeGeometry(1,1,10),
  coneO:new THREE.ConeGeometry(1,1,12,1,true),torso:new THREE.CylinderGeometry(.27,.21,.62,10),oct:new THREE.OctahedronGeometry(1,0),blob:new THREE.CircleGeometry(.5,20),
  bow:new THREE.TorusGeometry(.42,.025,4,14,Math.PI),tor:new THREE.TorusGeometry(1,.12,6,18)};

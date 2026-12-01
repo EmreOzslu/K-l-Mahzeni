@@ -1,4 +1,4 @@
-/* ================= COMBAT ================= */
+/* ================= SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) ================= */
 const PROJ=[],TIMERS=[];
 function after(t,fn){TIMERS.push({t,fn,z:Z});}
 function updateTimers(dt){for(let i=TIMERS.length-1;i>=0;i--){const o=TIMERS[i];o.t-=dt;if(o.t<=0){TIMERS.splice(i,1);if(o.z===Z)try{o.fn();}catch(e){console.error(e);}}}}

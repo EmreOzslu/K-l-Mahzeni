@@ -116,6 +116,35 @@ def dup_check(js):
             seen[n] = os.path.basename(f)
 
 
+GROUPS = [
+    (1, 5, 'Temel: yardımcılar, veri, motor, iskelet, eşya'),
+    (6, 12, 'Dünya, savaş, olaylar, arayüz, ana döngü, girdi, online'),
+    (13, 68, 'İçerik ve sistem paketleri (eklendikleri sırayla)'),
+    (69, 99, 'Alfa dönemi: performans, hesap, ön yüz, biyomlar, mobil, online, 1.0 modülleri'),
+]
+
+
+def modules_doc():
+    """docs/MODULES.md: her modülün ilk yorum satırından otomatik modül haritası."""
+    rows = {g: [] for g in GROUPS}
+    for f in modules():
+        name = os.path.basename(f)
+        head = read(f)[:1200]
+        m = re.search(r'/\*+\s*=*\s*(.*?)\s*=*\s*(?:\*/|\n)', head, re.S)
+        title = re.sub(r'\s+', ' ', m.group(1)).strip(' =·') if m else ''
+        num = int(re.match(r'\d+', name).group())
+        kb = os.path.getsize(f) // 1024
+        g = next(g for g in GROUPS if g[0] <= num <= g[1])
+        rows[g].append(f'| `{name}` | {title.replace("|", "/")} | {kb} |')
+    out = ['# Modül haritası', '',
+           '`tools/build.py` tarafından her modülün ilk yorum satırından üretilir; elle düzenleme. '
+           'Modüller ada göre sıralı tek kapsamda birleşir: sonra gelen dosya öncekinin fonksiyonlarını sarmalar (bkz. `docs/HANDOFF.md`).', '']
+    for g in GROUPS:
+        out += [f'## {g[0]:02d}–{g[1]:02d} · {g[2]}', '', '| Dosya | Ne yapar | KB |', '|---|---|---:|'] + rows[g] + ['']
+    with open(os.path.join(ROOT, 'docs', 'MODULES.md'), 'w', encoding='utf-8') as fh:
+        fh.write('\n'.join(out))
+
+
 def check(js):
     css_check()
     dup_check(js)
@@ -147,6 +176,7 @@ def main():
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(html)
     changelog()
+    modules_doc()
     snd = len(glob.glob(os.path.join(SND, '*.mp3')))
     print(f'index.html · {len(html)/1e6:.1f} MB · {len(modules())} modül · {snd} harici ses')
 

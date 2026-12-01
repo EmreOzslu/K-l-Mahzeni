@@ -1,4 +1,4 @@
-/* ================= WORLD / CLASS DATA ================= */
+/* ================= VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç ================= */
 const ACTS=[
  {n:'Kül Mahzeni',floor:{b:[96,86,76],m:[34,30,26]},floor2:{b:[84,80,74],m:[36,42,28]},wall:{b:[100,86,72],m:[38,32,26]},fog:0x0b0806,hemi:[0x4a546e,0x180c06,.6],dir:[0x6fd0c8,.28],flame:0xff8a2a,liquid:null,
   mobs:['zombie','fiend','caster','archer','brute','bomber','cultist','gravedog','knight','crawler'],props:['urn','coffin','bones','candles','banner','statue','web'],ban:'#6a1a14',boss:'king',amb:'crypt'},

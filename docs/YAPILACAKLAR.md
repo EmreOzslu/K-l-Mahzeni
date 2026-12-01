@@ -89,7 +89,8 @@ Hedef: `12_net.js`, `12b_room.js`, `12c_party.js`, `18_km2.js`, `81_online.js`, 
 ## P2 — Mobil dikey mod ve HUD cilası — 🟡
 Hedef: `AndroidManifest.xml`, `manifest.webmanifest`, `style.css`, `80_mobile.js`, `34_mobclean.js`, `09b_hud.js`, `87_portrait.js`
 
-- ✅ (1.0.2) Otomatik/Yatay/Dikey yön; dikey paneller; tek el modu (`87_portrait.js`, 3 acil tuş); başparmak yayı; iksirler haritadan ayrı; dikey kamera %24 uzak (1.0.6).
+- ✅ (1.0.2) Otomatik/Yatay/Dikey yön; dikey paneller; tek el modu (`87_portrait.js`, 3 acil tuş); başparmak yayı; iksirler haritadan ayrı.
+- ✅ Dikey kamera: 1.0.6'da %24, ardından +%20 daha uzak (`K=1.24×1.2`); karakter ortaya %55 daha yakın (önceden ekranın üst kısmındaydı). Kabul: dikeyde karakter dikey ortanın hafif üstünde, alttaki başparmak alanı boş.
 - ⬜ Dikeyde üst HUD'ı tek ince şeride sıkıştırma (ekranın ≤ %9'u), açılır menü çekmecesi (Çanta/Beceriler/Pasif/Ayarlar/Portal tek düğmede).
 - ⬜ `#s1btn` logosunun isim bloğunun hemen sağında %45–55 küçük hizalanması (her modda).
 - ⬜ `style.css`'teki çakışan `!important` katmanlarını (v3/v4/v5, body.mob, mh9) tek otorite bloğuna indirme; Voronoi dokunma çözümleyici; analog çift kaydırmayla takla.

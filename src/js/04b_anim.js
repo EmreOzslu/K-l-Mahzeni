@@ -1,4 +1,4 @@
-/* ================= procedural skill animation library =================
+/* ================= BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) =================
    every skill gets its own keyframed motion (anticipation → strike ≈ 0.3 → follow-through)
    pose fields: aL/aR arm pitch (− = forward/up), aLz/aRz arm roll, chX lean, chY twist, chZ side lean,
    y hop, sp spin (rad), fw lunge, lg kneel, lk leg kick, hd head pitch */

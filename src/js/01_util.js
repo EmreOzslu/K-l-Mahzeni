@@ -1,3 +1,4 @@
+/* ================= ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx ================= */
 const NET={on:false,host:false,pid:0,peers:[],remote:{},pend:null,cosm:false,tg:null,tsnap:0,tps:0,hostKey:'',pup:false,name:''};
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));

@@ -1,4 +1,4 @@
-/* ================= LOOT & EVENTS ================= */
+/* ================= GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim ================= */
 const LBL=$('#labels');
 const RCOL=[0xd6d6d6,0x8f8fff,0xffef6a,0xff8a24,0xd4a35a,0x3dffd0];
 function labelText(it){if(it.kind==='gear'&&it.unid)return it.rar===4?'Eşsiz '+it.base:it.base;return it.name;}

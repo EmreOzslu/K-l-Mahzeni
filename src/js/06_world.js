@@ -1,4 +1,4 @@
-/* ================= WORLD ================= */
+/* ================= DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak ================= */
 let ZID=0;
 function newZone(kind,o){o=o||{};return{id:++ZID,kind,act:o.act||0,alvl:o.alvl||1,floor:o.floor||0,mods:o.mods||null,boss:!!o.boss,tier:o.tier||0,W:0,H:0,grid:null,rooms:[],pil:new Set(),
  start:{x:0,z:0},group:new THREE.Group(),enemies:[],ground:[],inter:[],lights:[],hazards:[],tele:[],brk:[],decals:[],anim:[],emit:[],seen:null,ev:{},name:'',labels:[],allies:[],corpses:[]};}

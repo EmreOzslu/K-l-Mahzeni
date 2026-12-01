@@ -1,0 +1,133 @@
+# Modül haritası
+
+`tools/build.py` tarafından her modülün ilk yorum satırından üretilir; elle düzenleme. Modüller ada göre sıralı tek kapsamda birleşir: sonra gelen dosya öncekinin fonksiyonlarını sarmalar (bkz. `docs/HANDOFF.md`).
+
+## 01–05 · Temel: yardımcılar, veri, motor, iskelet, eşya
+
+| Dosya | Ne yapar | KB |
+|---|---|---:|
+| `01_util.js` | ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx | 18 |
+| `01b_samples.js` | Samples: ElevenLabs (hit,crit,swing,slam) + Kenney CC0 (Impact Sounds, RPG Audio, Sci-Fi Sounds) + Meta Open Sound CC0 + Kenney Voiceover Fighter CC0 | 4679 |
+| `01c_eleven.js` | GÖMÜLÜ SES: ElevenLabs özel efektleri (ELSFX, base64 mp3; web derlemesinde assets/snd/ dosyalarına taşınır) | 1194 |
+| `02_data.js` | VERİ 1: elementler, nadirlik, elit/aura/sunak, para birimleri, eşya tabanları (BASES), özellikler (AFF), benzersizler (UNI/BUNI) | 18 |
+| `02b_data.js` | VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç | 49 |
+| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 13 |
+| `03b_vfxtex.js` | GÖMÜLÜ GÖRSEL: efekt sprite dokuları (VFXIMG, base64 webp) | 93 |
+| `04_rig.js` | İSKELET: prosedürel rig (buildRig), silah modelleri (setWeapon), temel animasyon (animRig), malzeme yardımcıları (mkMat) | 12 |
+| `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
+| `04c_glb.js` | GLB karakter modeli yuvası (GLB64 şu an boş: prosedürel rig kullanılıyor) | 0 |
+| `04d_models.js` | KayKit (CC0, Kay Lousberg) animated character models | 6 |
+| `05_items.js` | EŞYA: özellik atma, isimlendirme, ekipman/benzersiz/tılsım/destek üretimi, ipucu HTML, para birimi uygulama | 17 |
+
+## 06–12 · Dünya, savaş, olaylar, arayüz, ana döngü, girdi, online
+
+| Dosya | Ne yapar | KB |
+|---|---|---:|
+| `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 31 |
+| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 47 |
+| `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 22 |
+| `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
+| `07d_extra.js` | combos · unique green effects · chapter boon cards · enemy variants · item variety | 21 |
+| `07e_vfx.js` | Kenney Particle Pack (CC0) sprite VFX | 1 |
+| `07f_ilah.js` | Level 100 → İlah I–IX | 3 |
+| `07g_mythic.js` | MİTİK EŞYALAR (rar 5) | 5 |
+| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 16 |
+| `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 48 |
+| `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
+| `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 15 |
+| `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
+| `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 32 |
+| `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 5 |
+| `11_pad.js` | GAMEPAD (DualShock 4 / standard mapping) | 11 |
+| `12_net.js` | ONLINE CO-OP (up to 4) — WebRTC P2P, serverless copy-paste invite codes | 21 |
+| `12b_room.js` | ODA SİSTEMİ — 5 haneli oda kodu, MQTT (WebSocket) üzerinden röle; sunucu kurulumu yok | 7 |
+| `12c_party.js` | PARTİ v2: hazır onayı, ping, yumuşak takip, parti çerçeveleri, harita işaretleri | 9 |
+
+## 13–68 · İçerik ve sistem paketleri (eklendikleri sırayla)
+
+| Dosya | Ne yapar | KB |
+|---|---|---:|
+| `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 38 |
+| `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 16 |
+| `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 39 |
+| `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 31 |
+| `17_gfx.js` | GRAFİK 5 + MEKANİK 5 | 14 |
+| `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 47 |
+| `19_ascend.js` | YÜCE USTALIKLAR: 40-100 her 10 seviye + İlah 1-9 her seviye, üstel büyüyen | 10 |
+| `20_mid.js` | BÖLÜM ORTASI MUHAFIZI (25. kat) + 25 sonrası zorluk rampası | 5 |
+| `21_fun2.js` | HATA DÜZELTME + 30 EĞLENCELİ MEKANİK | 19 |
+| `22_assets.js` | GERÇEK 3D VARLIKLAR (Poly Haven · CC0) | 10 |
+| `23_hero.js` | DETAYLI KAHRAMAN GÖVDESİ | 19 |
+| `24_layouts.js` | ZİNDAN ÇEŞİTLİLİĞİ: 8 farklı yerleşim + kat havası | 10 |
+| `24b_regions.js` | ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri | 14 |
+| `25_world.js` | AÇIK DÜNYA: KÜL BOZKIRI | 17 |
+| `26_action.js` | SÜPER AKSİYON HAREKETLERİ: her sınıfa 5 | 10 |
+| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 22 |
+| `28_balance.js` | DENGE: oyun %30 daha zor · kademe arttıkça ganimet üstel artar | 0 |
+| `29_godhood.js` | TANRISALLIK: mitik = yarı tanrı, ilahi = tanrı | 7 |
+| `30_tex.js` | DOKU DETAY PAKETİ | 3 |
+| `31_padnav.js` | KOLLA HER ŞEY | 11 |
+| `32_more.js` | PAKET: kol odağı düzeltme · performans · patron huyları · bozkır görevleri · otomatik eritme | 6 |
+| `33_android.js` | ANDROID KABUĞU KÖPRÜSÜ | 2 |
+| `34_mobclean.js` | TELEFON: SADE EKRAN | 3 |
+| `35_sfxhooks.js` | ElevenLabs: süper hareketlere ve olaylara özel tok sesler | 0 |
+| `36_auto.js` | Y (Tanrı Çağrısı), V (Kül Mızrağı) ve 5-9 süper hareketler ekrandan kalktı: artık otomatik ve kombo ile tetiklenir | 2 |
+| `37_wave1.js` | DALGA 1: kilit odalar · ritim (gerilim→doruk→nefes) · çevre etkileşimi · taktik düşman rolleri · sahnelenmiş patronlar | 11 |
+| `38_wave2.js` | DALGA 2: yol gösterme · ödül ritmi · sinematik atmosfer/ses · arayüz cilası + dinamik çözünürlük | 6 |
+| `39_wave3.js` | DALGA 3: dikeylik (okçu balkonları, çatlak zemin) · sırlar · build kimliği/sinerji · oyun sonu (mühürler, sezon kuralı, rekorlar) | 10 |
+| `40_wave4.js` | DALGA 4: hikâye omurgası (4 perde) · sinematik açılış · ilk 10 dakika | 8 |
+| `41_props.js` | ALFA ETİKETİ + 100 YENİ PROP (Poly Haven CC0, GitHub aynası) — temaya göre kümelenmiş yerleşim | 6 |
+| `42_vo.js` | SESLİ ANLATIM (ElevenLabs): bariton anlatıcı + karakterler, hafif yankı, yazı sesle senkron akar | 6 |
+| `43_world2.js` | KONTROL: K/P/Ayar tuşları + Z kaldırıldı · DÜNYA: çatlaklar, moloz, çukurlar, merdivenli platformlar, yüzlerce küçük ayrıntı · ŞEHİR: canlı sokaklar + 5 yeni NPC | 12 |
+| `44_icons.js` | İKONLAR: her beceriye benzersiz amblem · emoji yerine özel çizim glifler | 12 |
+| `45_town3.js` | KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Selvi'nin 10 parçalık görev serisi | 20 |
+| `46_lords.js` | KAT LORDLARI: her 5 katta bir (25 ve 50 hariç) · 32 lord · 8 mekanik · her biri özel bir yetenek verir · dünya kademesine göre ödül | 18 |
+| `47_fix.js` | Ganimet günlüğü mananın üstünde · kol odağı tıklamadan sonra yerinde kalır | 3 |
+| `48_ui2.js` | FERAH EKRAN: tüm bildirimler sağdaki günlük şeridine · küçük kare etkinlik simgeleri · daha küçük büyük yazılar · katlanır günlük görevler · kare hızı koruması | 4 |
+| `49_kahya.js` | KÂHYA NEDİM: 1000 altına tüm buildi kurar | 10 |
+| `49z_s1img.js` | GÖMÜLÜ GÖRSEL: Sezon 1 · Kül Yağmurları tanıtım görseli | 266 |
+| `50_season.js` | SEZON 1 · KÜL YAĞMURLARI | 8 |
+| `51_cloud.js` | BULUT KAYIT · GitHub Gist (oyuncunun kendi hesabı) | 5 |
+| `52_sefer.js` | HAFTALIK SEFER · çevrimiçi skor tablosu (GitHub Issues) | 11 |
+| `53_design.js` | TASARIM YÖNERGELERİ: ganimet, eşya, build derinliği, akış | 4 |
+| `54_craft.js` | ÜRETİM TEZGÂHI · SETLER · KOVALAMACA EŞYALARI · YEMİNLER · GELİŞMİŞ İPUCU | 16 |
+| `55_qol.js` | ÖLÜM KAYDI · DONANIM PROFİLLERİ · PATLATMA KOMBOSU · AV ODAĞI · ARAMA | 7 |
+| `56_flow.js` | AKIŞ: mobil ergonomi, tempo, vuruş hissi, performans katmanı | 10 |
+| `57_bossroom.js` | BOSS MAHZENİ: her lord ve patron ayrı bir odada · giriş kartı · mühürlenen kapı | 4 |
+| `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 191 |
+| `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2171 |
+| `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 2237 |
+| `60_final.js` | v1.4 · ON YÖNERGE | 9 |
+| `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 22 |
+| `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 4 |
+| `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 8 |
+| `64_anim.js` | v1.6 · 15 OYUNCU + 15 DÜŞMAN ANİMASYONU (anahtar kareli, ANIMS biçiminde) | 7 |
+| `65_combat2.js` | v1.6 · combat derinliği: duvara çarptırma, aşırı öldürme, arkadan vuruş, kritik zinciri, ruh emme, Öfke Kalbi, nefes anı | 10 |
+| `66_combat3.js` | v1.7 · kalan 10 öneri | 10 |
+| `67_balance.js` | DENGE: 50. seviyeye kadar %40 daha az ama %40 daha güçlü düşman; sonrasında yavaşça normale | 3 |
+| `68_guard.js` | İSTEMSİZ TIKLAMA KORUMASI | 3 |
+
+## 69–99 · Alfa dönemi: performans, hesap, ön yüz, biyomlar, mobil, online, 1.0 modülleri
+
+| Dosya | Ne yapar | KB |
+|---|---|---:|
+| `69_fps.js` | 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi | 1 |
+| `70_perf.js` | v1.8.4 Performans çekirdeği: shader ısınması, efekt havuzu, düşman LOD, ekran dışı dondurma | 5 |
+| `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
+| `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
+| `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
+| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 23 |
+| `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 13 |
+| `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 25 |
+| `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |
+| `79_input.js` | KONTROL SAĞLAMLAŞTIRMA: takılı kalan tuş/joystick/beceri yok | 4 |
+| `80_mobile.js` | MOBİL RAHATLIK: sade HUD + otomatik kuşanma + 20 parçalı savaş otomasyonu (sadece mobil) | 13 |
+| `81_online.js` | 0.9.8 ONLINE: kalıcı oda oturumu, otomatik yeniden bağlanma, açık oda listesi, sağlam bulut kaydı | 8 |
+| `84_regions2.js` | ALFA 0.9.9 · Diyarlar (çalışma zamanı): çatılar, patron yolu, kısım geçişleri, Ruh Yoldaşı ödülü | 2 |
+| `85_feel.js` | ALFA 1.0 · Faz 1a: Vuruş tokluğu (PvE+PvP tek boru hattı) ve hasar alma geri bildirimi | 9 |
+| `86_net10.js` | ALFA 1.0 · Faz 1b: Uzak oyuncu görünümü, arena akışı, ağ dayanıklılığı | 6 |
+| `87_portrait.js` | ALFA 1.0 · Faz 2: Dikey ekran, tek el modu, mobil HUD düzeni, başparmak yayı | 7 |
+| `88_look.js` | ALFA 1.0 · Faz 3: Karakter estetiği — oranlar, sınıf siluetleri, kenar ışığı, duruş; düşman doğuşu | 5 |
+| `89_perf10.js` | ALFA 1.0 · Faz 4: Performans — kademeli ses, harici varlık, sıfır tahsisli ışık, devasa kat dalga yedeği, ısınma koruması | 7 |
+| `90_flow10.js` | ALFA 1.0 · Faz 5: Akıcılık, adil ölüm, boss, ses miksajı, geçiş kemerleri | 4 |
+| `91_rig10.js` | ALFA 1.0.6 · İnsansı iskelet: diz/dirsek eklemleri, yırtmaçlı çok panelli cübbe + bacak itme çözücüsü, | 14 |

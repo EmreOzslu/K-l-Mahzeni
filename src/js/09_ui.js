@@ -1,4 +1,4 @@
-/* ================= UI ================= */
+/* ================= ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası ================= */
 const INV_MAX=48,CHARM_MAX=48,STASH_MAX=80;
 function msg(h){const d=document.createElement('div');d.className='msg';d.innerHTML=h;$('#msgs').appendChild(d);setTimeout(()=>d.remove(),3500);while($('#msgs').children.length>5)$('#msgs').firstChild.remove();}
 function banner(t,s){const b=$('#banner');b.innerHTML=`<h2>${esc(t)}</h2>${s?`<p>${s}</p>`:''}`;b.classList.remove('show');void b.offsetWidth;b.classList.add('show');}
