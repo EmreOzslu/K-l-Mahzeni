@@ -5,7 +5,8 @@ Kül Mahzeni: vanilla JS + three.js r128 ile yazılmış, Türkçe, tek dosyalı
 ## Önce oku (sırayla)
 1. `docs/HANDOFF.md` — mimari, iş akışı, kurallar, kararlar (zorunlu)
 2. `docs/YAPILACAKLAR.md` — öncelikli yol haritası; "P0'dan başla" denirse buradan
-3. `docs/MODULES.md` — hangi işin hangi dosyada olduğu
+3. `docs/EKSIKLER.md` — 50 maddelik eksik analizi: her maddede durum, kök neden, çözüm adımları, kabul ölçütü
+4. `docs/MODULES.md` — hangi işin hangi dosyada olduğu
 
 ## Altın kurallar
 - Kaynak `src/`'de; `index.html` derleme çıktısıdır, **elle düzenleme**.

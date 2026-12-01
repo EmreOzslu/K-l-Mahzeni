@@ -48,6 +48,7 @@ docs/        belgeler
 | [AGENTS.md](AGENTS.md) | Bu depoda çalışacak yapay zekâ için kısa kılavuz |
 | [docs/HANDOFF.md](docs/HANDOFF.md) | Mimari, iş akışı, kurallar ve kararlar: devralan herkes buradan başlar |
 | [docs/YAPILACAKLAR.md](docs/YAPILACAKLAR.md) | Öncelikli yol haritası ve kabul ölçütleri |
+| [docs/EKSIKLER.md](docs/EKSIKLER.md) | Tespit edilen 50 eksik: durum, kök neden, çözüm ve kabul ölçütü |
 | [docs/MODULES.md](docs/MODULES.md) | Modül haritası |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Sürüm notları |
 | [docs/FIRESTORE_RULES.md](docs/FIRESTORE_RULES.md) | Firebase güvenlik kuralları |

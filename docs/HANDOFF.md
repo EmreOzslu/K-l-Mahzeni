@@ -7,6 +7,7 @@ Sürüm: **Alfa 1.0.6** (+ sürüm numarası artırılmadan yapılan düzeltmele
 |---|---|
 | `docs/HANDOFF.md` | (bu dosya) mimari, iş akışı, kurallar, kararlar |
 | `docs/YAPILACAKLAR.md` | öncelikli yol haritası (P0–P3), kabul ölçütleri, ✅/🟡/⬜ durumları |
+| `docs/EKSIKLER.md` | 50 maddelik eksik analizi (mimari, performans, görsel, denge, içerik, mobil, online) |
 | `docs/MODULES.md` | 110 modülün tek satırlık haritası (otomatik üretilir) |
 | `docs/CHANGELOG.md` | sürüm notları (oyun içi "Yenilikler"den otomatik üretilir) |
 | `docs/FIRESTORE_RULES.md` | Firebase güvenlik kuralları, kopyala-yapıştır |

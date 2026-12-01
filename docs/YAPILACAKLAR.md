@@ -2,6 +2,7 @@
 
 Durum etiketleri: ✅ yapıldı (sürüm) · 🟡 kısmen · ⬜ yapılmadı. Öncelik: P0 en yüksek → P3.
 Kurallar için `docs/HANDOFF.md`. Her madde: hedef dosyalar, kabul ölçütü, teknik not.
+Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 
 ---
 
