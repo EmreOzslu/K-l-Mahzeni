@@ -1400,6 +1400,8 @@ body.mh9 #lootlog .ll9.out{opacity:0;transform:translateY(-4px)}
 .ach5{padding:6px 14px!important;gap:8px!important;max-width:78vw;white-space:nowrap;background:linear-gradient(90deg,rgba(26,16,8,.74),rgba(42,26,10,.74))!important;border-color:rgba(208,160,64,.7)!important;backdrop-filter:blur(2px)}
 .ach5 i{font-size:18px!important}.ach5>div{display:flex;align-items:baseline;gap:8px;overflow:hidden}.ach5 small,.ach5 b{display:inline!important}.ach5 b{font-size:14px!important}.ach5 span{overflow:hidden;text-overflow:ellipsis}
 body.mob .achT,body.mob .ach5{top:calc(var(--st,0px) + 56px)!important}
+#tpc9{position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:30;width:min(220px,50vw);padding:6px 10px 5px;border-radius:10px;background:rgba(10,20,22,.6);border:1px solid rgba(63,224,204,.5);text-align:center;pointer-events:none}
+#tpc9 i{position:absolute;left:0;bottom:0;height:3px;background:#3fe0cc;border-radius:0 0 0 10px}#tpc9 b{display:block;font:800 13px Cinzel,serif;color:#bff7ef}#tpc9 small{font-size:10px;color:#8ab8b0}
 
 </style>
 </head>
@@ -9075,7 +9077,7 @@ function openMap(ws){const tier=ws.tier,act=RI(0,ACTS.length-1),mods={};for(cons
 function descend(){if(Z.kind==='map'){goTown();return;}if(Z.floor>=MAXFLOOR){goTown();return;}enterFloor(Z.floor+1);}
 function goTown(){if(Z===TOWN)return;P.ret=Z.kind!=='town'?{x:P.x,z:P.z}:null;switchZone(TOWN,{x:23.5,z:23.5});banner('Kül Kalesi','Güvendesin');sfx('portal');save();}
 function returnToDungeon(){if(!DZ)return;switchZone(DZ,P.ret||DZ.start);sfx('portal');}
-function townPortal(){if(P.dead)return;if(Z.kind==='town'){returnToDungeon();return;}if(P.tpCast>0)return;P.tpCast=.9;ringFx(P.x,P.z,0x3fe0cc,.3,1.5,.9);sfx('portal');msg('Portal açılıyor…');}
+function townPortal(){if(P.dead)return;if(Z.kind==='town'){if(P.tpBack>0){P.tpBack=0;msg('Portal iptal edildi');return;}P.tpBack=2.5;ringFx(P.x,P.z,0xffa040,.3,1.5,2.5);sfx('portal');msg('Mahzene portal açılıyor… (hareket edersen iptal)');return;}if(P.tpCast>0){P.tpCast=0;msg('Portal iptal edildi');return;}P.tpCast=2.5;ringFx(P.x,P.z,0x3fe0cc,.3,1.5,2.5);sfx('portal');msg('Portal açılıyor…');}
 function cine(t){const c=$('#cine');c.classList.add('on');cam.zoomT=.78;setTimeout(()=>{c.classList.remove('on');cam.zoomT=1;},t*1000);}
 let RLB=null;
 function playerDie(){if(P.dead)return;rumble(1,1,600);P.dead=true;P.hp=0;sfx('die');sfx('p_die');after(.8,()=>sfx('vo_lose'));shake(.6);if(P.riding)dismount();const xl=Math.floor(P.xp*.08),gl=Math.floor(P.gold*.1);P.xp-=xl;P.gold-=gl;
@@ -11273,10 +11275,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.7.3';
+const KMVER='0.9.7.4';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.7.3</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.7.4</div>
+ <ul><li><b>Portal</b> · Işınlanma 2,5 sn sürer (kasabaya da mahzene de); hareket, hasar ya da tekrar basma iptal eder.</li></ul><div class="s">Alfa 0.9.7.3</div>
  <ul><li><b>Bildirimler</b> · Mobilde sağdaki şerit yavaş akar, satırlar ~10 sn kalır ve üstte yumuşakça silinir. Başarım kutuları yatay, ince ve %20 daha saydam.</li></ul><div class="s">Alfa 0.9.7.2</div>
  <ul><li><b>Mobil ferahlık</b> · İnce kenar kızarmaları, küçük ve saydam ipucu/kombo yazıları, tuşların üstüne düşen etiketler soluk, portal tuşu haritanın sağ altında; savaş otomasyonu artık varsayılan kapalı, Ayarlar ya da OTO ile açılır.</li></ul><div class="s">Alfa 0.9.7.1</div>
  <ul><li><b>Mobil</b> · Can/mana küreleri %8 aşağıda, %20 küçük, %35 daha saydam.</li></ul><div class="s">Alfa 0.9.7 · Yerleşim</div>
@@ -14143,6 +14146,9 @@ setInterval(()=>{if(!document.body.classList.contains('mh9'))return;let top=1e9,
 /* mobil bildirim şeridi: satırlar yavaş akar, ~10 sn kalır, üstte yumuşakça silinir */
 {const _ll=llPush;llPush=function(h){if(!document.body.classList.contains('mh9'))return _ll.apply(this,arguments);try{const d=document.createElement('div');d.className='ll ll9';d.innerHTML=h;LLOG.appendChild(d);
  while(LLOG.children.length>14)LLOG.removeChild(LLOG.firstChild);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),900);},10000);}catch(e){}};}
+/* portal ışınlanması 2,5 sn: hareket, hasar ya da tekrar basma iptal eder; ilerleme halkası */
+XTICK.push(dt=>{try{if(!P)return;if(P.tpBack>0){P.tpBack-=dt;if(INP.mv.x||INP.mv.z||P.dead){P.tpBack=0;msg('Portal bozuldu');}else if(P.tpBack<=0){P.tpBack=0;returnToDungeon();}}
+ const t=P.tpCast>0?P.tpCast:P.tpBack>0?P.tpBack:0;let el=$('#tpc9');if(t>0){if(!el){el=document.createElement('div');el.id='tpc9';el.innerHTML='<i></i><b></b><small>hareket edersen iptal</small>';document.body.appendChild(el);}el.querySelector('b').textContent='Portal · '+t.toFixed(1)+' sn';el.querySelector('i').style.width=((1-t/2.5)*100)+'%';}else if(el)el.remove();}catch(e){}});
 
 })();
 </script>
