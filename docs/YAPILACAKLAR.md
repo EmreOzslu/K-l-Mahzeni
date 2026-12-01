@@ -208,7 +208,8 @@ Hedef: `AndroidManifest.xml`, `manifest.webmanifest`, `style.css`, `80_mobile.js
 
 - ✅ (1.0.2) Otomatik/Yatay/Dikey yön; dikey paneller; tek el modu (`87_portrait.js`, 3 acil tuş); başparmak yayı; iksirler haritadan ayrı.
 - ✅ Dikey kamera: 1.0.6'da %24, ardından +%20 daha uzak (`K=1.24×1.2`); karakter ortaya %55 daha yakın (önceden ekranın üst kısmındaydı). Kabul: dikeyde karakter dikey ortanın hafif üstünde, alttaki başparmak alanı boş.
-- ⬜ Dikeyde üst HUD'ı tek ince şeride sıkıştırma (ekranın ≤ %9'u), açılır menü çekmecesi (Çanta/Beceriler/Pasif/Ayarlar/Portal tek düğmede).
+- ✅ (`99g_port10.js`) Dikeyde büyük can/kaynak küreleri yerine profil kartı ile harita arasında ince can (+enerji kalkanı) / kaynak şeridi, düşük canda nabız; harita 0,36 ölçek → üst HUD ≈ %11 (≤ %9 için simge satırı da tek şeride alınmalı).
+- ⬜ Açılır menü çekmecesi (Çanta/Beceriler/Pasif/Ayarlar/Portal tek düğmede).
 - ⬜ `#s1btn` logosunun isim bloğunun hemen sağında %45–55 küçük hizalanması (her modda).
 - ⬜ `style.css`'teki çakışan `!important` katmanlarını (v3/v4/v5, body.mob, mh9) tek otorite bloğuna indirme; Voronoi dokunma çözümleyici; analog çift kaydırmayla takla.
 

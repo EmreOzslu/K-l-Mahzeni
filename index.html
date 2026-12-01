@@ -1505,6 +1505,19 @@ body.pnlo10 #bark10{display:none!important}
 /* 99d_tv10: Android TV — dokunmatik öğeler kapalı, overscan güvenli alanı */
 body.tv10{--st:4vh;--sb:4vh;--sl:4vw;--sr:4vw}
 body.tv10 :is(#touch,#joy,#tsk,#mpot,#mpot2,#aimx,#ofk5,#xact,#pka,#sT,#orb9,#tpc9){display:none!important}
+/* 99g_port10: dikey mobil ince can/kaynak şeridi */
+#pst10{position:fixed;display:none;flex-direction:column;gap:3px;left:calc(var(--sl,0px) + 126px);right:calc(var(--sr,0px) + 108px);top:calc(var(--st,0px) + 42px);z-index:7;pointer-events:none}
+#pst10>div{position:relative;height:10px;border-radius:5px;background:rgba(10,6,4,.62);box-shadow:inset 0 0 0 1px rgba(200,176,144,.35);overflow:hidden}
+#pst10 .mp{height:7px}
+#pst10 i,#pst10 s{position:absolute;left:0;top:0;bottom:0;display:block;transition:width .15s}
+#pst10 .hp i{background:linear-gradient(180deg,#e0483a,#8a120c)}#pst10 .hp s{background:rgba(127,224,255,.55);height:3px;top:auto}
+#pst10 .mp i{background:var(--rc,#4a8aff);opacity:.85}
+#pst10 b{position:absolute;right:5px;top:50%;transform:translateY(-50%);font:700 9px/1 sans-serif;color:#ffe0a8;text-shadow:0 1px 2px #000}
+#pst10 .mp b{font-size:7px;color:#e8d8c0}
+#pst10.low .hp{animation:pst10l 1s infinite}@keyframes pst10l{50%{box-shadow:inset 0 0 0 1px #ff5a3a,0 0 6px rgba(255,60,40,.6)}}
+body.port.mob #orb9{display:none!important}
+body.port.mob #mmw{transform:scale(.36)!important;transform-origin:top right!important}
+body.port.mob.pnlo10 #pst10{display:none!important}
 
 </style>
 </head>
@@ -15361,6 +15374,15 @@ function lbTick10(dt){if(LB10.t>=1||!LB10.old)return;LB10.t=Math.min(1,LB10.t+dt
 {let lt=performance.now();const _rn=render;render=function(){const now=performance.now(),dt=Math.min(.25,(now-lt)/1000);lt=now;try{lbTick10(dt);}catch(e){LB10.t=1;}return _rn.apply(this,arguments);};}
 /* sıcak kor: oyuncu meşalesi Orta/Yüksek profilde #ff9c4a */
 if(!LOW)try{torch.color.setHex(0xff9c4a);}catch(e){}
+
+/* ================= 1.0.7+ · Dikey mobil: büyük can/kaynak küreleri yerine profil kartı ile harita arasında ince şerit; harita küçülür → üst HUD ekranın ~%10'u ================= */
+const PST10={el:null,t:0,sig:''};
+function pstEl10(){if(PST10.el)return PST10.el;const d=document.createElement('div');d.id='pst10';d.innerHTML='<div class="hp"><i></i><s></s><b></b></div><div class="mp"><i></i><b></b></div>';document.body.appendChild(d);PST10.el=d;return d;}
+XTICK.push(dt=>{if(!P||MODE!=='play'||typeof ST==='undefined')return;PST10.t-=dt;if(PST10.t>0)return;PST10.t=.1;const on=document.body.classList.contains('port')&&document.body.classList.contains('mob');const d=pstEl10();
+ if(!on){if(d.style.display!=='none')d.style.display='none';return;}if(d.style.display!=='flex')d.style.display='flex';
+ const hp=clamp(P.hp/Math.max(1,ST.maxHp),0,1),es=ST.maxEs?clamp((P.es||0)/ST.maxEs,0,1):0,mp=clamp(P.mp/Math.max(1,ST.maxMp||1),0,1);const sig=[Math.round(hp*200),Math.round(es*100),Math.round(mp*200),Math.round(P.hp),Math.round(P.mp)].join(',');if(sig===PST10.sig)return;PST10.sig=sig;
+ const q=s=>d.querySelector(s);q('.hp i').style.width=(hp*100).toFixed(1)+'%';q('.hp s').style.width=(es*100).toFixed(1)+'%';q('.hp b').textContent=Math.round(P.hp)+(es>0?' +'+Math.round(P.es):'');
+ q('.mp i').style.width=(mp*100).toFixed(1)+'%';q('.mp b').textContent=Math.round(P.mp)+' '+((CLASSES[P.cls]||{}).res||'');d.classList.toggle('low',hp<.3);d.style.setProperty('--rc',(CLASSES[P.cls]||{}).rc||'#4a8aff');});
 
 })();
 </script>
