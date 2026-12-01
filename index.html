@@ -1485,6 +1485,9 @@ body.mob #xtip,body.mob .achT,body.mob .ach5,body.mob #lootlog,body.mob .ll9,bod
 /* 1.0.6+ panel kilidi (92_fix10.js): panel/kayıt ekranı açıkken mobil aksiyon düğmeleri gizli, animasyonsuz, dokunulmaz */
 body.mob.pnlo10 :is(#touch,#joy,#tsk,#slots,#mpot,#mpot2,#ofk5,#xact,#pka,#sT,#sabar,#sarad,#aimx,#lootlog,#xtip,#qk6,#qkb6,#orb9,#tpc9,#streakB){visibility:hidden!important;pointer-events:none!important;animation:none!important;transition:none!important}
 
+/* 97_net10: bağlantı yolu göstergesi (P2P yeşil, röle turuncu) */
+.pf .rly10{color:#ffb060;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -9480,6 +9483,9 @@ async function guestJoin(code){const d=JSON.parse(await u64(code));if(d.t!=='o')
  NET.on=true;NET.host=false;const pc=new (window.RTCPeerConnection||window.webkitRTCPeerConnection)({iceServers:ICE});const p=mkPeer(pc);pc.ondatachannel=ev=>wireDC(p,ev.channel);NET.peers=[p];
  await pc.setRemoteDescription({type:'offer',sdp:d.s});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);return await z64(JSON.stringify({t:'a',s:pc.localDescription.sdp}));}
 /* ---- transport ---- */
+/* gönderim aralığı: P2P'de arena 30 Hz, zindan 20 Hz, kale 10 Hz; rölede arena 20 Hz, diğerleri 12 Hz */
+function isP2P10(p){return!!p&&(!!p.p2p||(!p.mq&&!!p.rel&&p.rel.readyState==='open'));}
+function netHz10(){const p2p=NET.peers.some(isP2P10);if(Z&&Z.pvp)return p2p?33:50;if(Z&&Z.kind==='town')return 100;return p2p?50:83;}
 function sendP(p,m,un){if(p.mq&&!(p.rel&&p.rel.readyState==='open')){mqPeerSend(p,typeof m==='string'?m:JSON.stringify(m));return;}const c=un&&p.st&&p.st.readyState==='open'?p.st:p.rel;if(c&&c.readyState==='open')try{c.send(typeof m==='string'?m:JSON.stringify(m));}catch(e){}}
 function bcast(m,un,except){const s=JSON.stringify(m);for(const p of NET.peers)if(p!==except&&p.open)sendP(p,s,un);}
 function toPid(pid,m){if(NET.host){const p=NET.peers.find(q=>q.pid===pid);if(p)sendP(p,m);}else{m.to=pid;sendP(NET.peers[0],m);}}
@@ -9575,7 +9581,7 @@ function netSkill(m){if(m.i===NET.pid)return;const r=NET.remote[m.i];if(!r||r.zk
 function netUseSkill(key,t){if(!NET.on)return;bcast({k:'sk',i:NET.pid,key,f:P.face,tx:t?t.x:P.x+Math.sin(P.face)*4,tz:t?t.z:P.z+Math.cos(P.face)*4});}
 /* ---- per-frame ---- */
 function netTick(dt){partyFrames(dt);if(!NET.on)return;updateRemotes(dt);rcTick(dt);pingTick();const now=performance.now();
- if(now-NET.tps>(Z&&Z.pvp?50:(NET.peers.some(p=>p.p2p)?66:83))){NET.tps=now;NET.seq=(NET.seq||0)+1;const sg=eqSig();const lkNeed=sg!==NET.lkS||now-(NET.lkT||0)>4000;if(lkNeed){NET.lkS=sg;NET.lkT=now;}const pm={k:'ps',s:NET.seq,as:P.actStamp||0,y:P.rig?Math.round(Math.max(0,P.rig.root.position.y)*100)/100:0,w:P.whirl?1:0,lk:lkNeed?netLook():undefined,i:NET.pid,x:Math.round(P.x*100)/100,z:Math.round(P.z*100)/100,f:Math.round(P.face*100)/100,a:P.act,t:P.act?clamp(P.actT/(P.actDur||1),0,1):0,iv:P.ifr>0&&P.roll>0?1:0,ro:P.roll>0?Math.round(clamp(1-P.roll/.34,0,1)*100)/100:0,va:P.rig&&P.rig.vA?P.rig.vA.n+'|'+P.rig.vA.d+'|'+(P.rig.vAs||0):'',h:Math.round(P.hp/ST.maxHp*100)/100,
+ if(now-NET.tps>netHz10()){NET.tps=now;NET.seq=(NET.seq||0)+1;const sg=eqSig();const lkNeed=sg!==NET.lkS||now-(NET.lkT||0)>4000;if(lkNeed){NET.lkS=sg;NET.lkT=now;}const pm={k:'ps',s:NET.seq,as:P.actStamp||0,y:P.rig?Math.round(Math.max(0,P.rig.root.position.y)*100)/100:0,w:P.whirl?1:0,lk:lkNeed?netLook():undefined,i:NET.pid,x:Math.round(P.x*100)/100,z:Math.round(P.z*100)/100,f:Math.round(P.face*100)/100,a:P.act,t:P.act?clamp(P.actT/(P.actDur||1),0,1):0,iv:P.ifr>0&&P.roll>0?1:0,ro:P.roll>0?Math.round(clamp(1-P.roll/.34,0,1)*100)/100:0,va:P.rig&&P.rig.vA?P.rig.vA.n+'|'+P.rig.vA.d+'|'+(P.rig.vAs||0):'',h:Math.round(P.hp/ST.maxHp*100)/100,
   d:P.act?(P.actDur||.45):0,zk:zoneKey(),n:P.name,l:P.lvl,c:P.cls,q:eqSig(),my:P.mythic?1:0,dead:P.dead?1:0};bcast(pm,true);}
  if(NET.host&&Z.kind==='dungeon'&&now-NET.tsnap>(NET.peers.some(p=>p.p2p)?50:83)){NET.tsnap=now;netSnap();}
  for(const k in NET.remote)if(now-NET.remote[k].t>8000)dropRemote(k);for(const p of NET.peers.slice())if(p.mq&&p.open&&now-p.last>12000)peerGone(p);}
@@ -9708,7 +9714,7 @@ function partyFrames(dt){let el=$('#pfrm');if(!NET.on||!Object.keys(NET.remote).
  if(!el){el=document.createElement('div');el.id='pfrm';$('#hud').appendChild(el);}el.classList.remove('hide');PF_T-=dt;if(PF_T>0)return;PF_T=.25;const zk=zoneKey();
  el.innerHTML=Object.values(NET.remote).slice(0,3).map(r=>{const C=CLASSES[r.cls]||{};const hp=Math.max(0,Math.min(1,r.hp||0));const here=r.zk===zk;const d=here?Math.round(Math.hypot(r.x-P.x,r.z-P.z)):null;
   const ping=NET.host?((NET.peers.find(p=>p.pid===r.i)||{}).ping):(NET.pings&&NET.pings[r.i]!=null?NET.pings[r.i]:(r.i===0?NET.ping:null));
-  return `<div class="pf${r.alive?'':' dead'}${here?'':' away'}" style="--cc:${C.rc||'#ccc'}"><svg viewBox="0 0 48 48">${EMBLEM[r.cls]||''}</svg><div class="pfi"><b>${esc(r.name||'Oyuncu')}${r.i===0?' <u>♛</u>':''}</b><div class="pfh"><i style="width:${(hp*100)|0}%"></i></div><small>Sv ${r.lvl||'?'} · ${here?(d+' m'):(r.zk&&r.zk[0]==='f'?r.zk.slice(1).split(':')[0]+'. kat':r.zk==='town'?'Kale':'başka bölge')}${ping!=null?` · <span class="${ping>220?'bad':ping>120?'mid':''}">${ping} ms</span>`:''}${(NET.host?(NET.peers.find(p=>p.pid===r.i)||{}).p2p:(NET.peers[0]||{}).p2p)?' · <span class="p2p">P2P</span>':''}</small></div></div>`;}).join('');}
+  return `<div class="pf${r.alive?'':' dead'}${here?'':' away'}" style="--cc:${C.rc||'#ccc'}"><svg viewBox="0 0 48 48">${EMBLEM[r.cls]||''}</svg><div class="pfi"><b>${esc(r.name||'Oyuncu')}${r.i===0?' <u>♛</u>':''}</b><div class="pfh"><i style="width:${(hp*100)|0}%"></i></div><small>Sv ${r.lvl||'?'} · ${here?(d+' m'):(r.zk&&r.zk[0]==='f'?r.zk.slice(1).split(':')[0]+'. kat':r.zk==='town'?'Kale':'başka bölge')}${ping!=null?` · <span class="${ping>220?'bad':ping>120?'mid':''}">${ping} ms</span>`:''}${isP2P10(NET.host?NET.peers.find(p=>p.pid===r.i):NET.peers[0])?' · <span class="p2p">P2P</span>':' · <span class="rly10">RÖLE</span>'}</small></div></div>`;}).join('');}
 /* ---- harita işaretleri ---- */
 function mmParty(ox,oy,s){if(!NET.on)return;const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];if(r.zk!==zk||!r.alive)continue;let X=ox+r.x*s,Y=oy+r.z*s;const dx=X-100,dy=Y-100,d=Math.hypot(dx,dy);const C=(CLASSES[r.cls]||{}).rc||'#7fe0ff';
   if(d>86){X=100+dx/d*86;Y=100+dy/d*86;mmc.save();mmc.translate(X,Y);mmc.rotate(Math.atan2(dy,dx));mmc.fillStyle=C;mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(7,0);mmc.lineTo(-5,-5);mmc.lineTo(-5,5);mmc.closePath();mmc.fill();mmc.stroke();mmc.restore();continue;}
@@ -15068,6 +15074,39 @@ function colFix10(z){if(!z||!z.col10||!z.col10.length||!z.start||!z.grid)return;
   if(!n)break;}}finally{Z=prevZ;}}
 {const _ef=enterFloor;enterFloor=function(){const b=Z;const r=_ef.apply(this,arguments);try{if(Z!==b)colFix10(Z);}catch(e){console.warn('col10',e);}return r;};}
 if(typeof enterWorld==='function'){const _ew=enterWorld;enterWorld=function(){const r=_ew.apply(this,arguments);try{colFix10(Z);}catch(e){}return r;};}
+
+/* ================= 1.0.6+ · Ağ: hızlı kanaldan ping (EMA + sarsıntı), uyarlanır enterpolasyon gecikmesi, P2P geçici kopmada sabır + yeniden deneme, yol göstergesi, PvP takla gecikme telafisi ================= */
+/* --- ping: 1 sn'de bir sırasız/yeniden göndermesiz 'st' kanalından (sıralı kanalın kuyruk beklemesi ölçüme girmesin) --- */
+pingTick=function(){if(!NET.on)return;const now=performance.now();if(now-(NET.tpi||0)<1000)return;NET.tpi=now;
+ if(NET.host){bcast({k:'pi',t:now},true);const pm={};for(const p of NET.peers)if(p.ping!=null)pm[p.pid]=p.ping;bcast({k:'pg',p:pm});}else if(NET.peers[0])sendP(NET.peers[0],{k:'pi',t:now},true);};
+{const _nr=netRecv;netRecv=function(p,m){if(m&&m.k==='pi'&&p){sendP(p,{k:'po',t:m.t},true);return true;}
+ if(m&&m.k==='po'&&p){const rtt=performance.now()-m.t;if(rtt>=0&&rtt<5000){p.rtt10=p.rtt10==null?rtt:p.rtt10+(rtt-p.rtt10)*.25;p.jit10=(p.jit10||0)+(Math.abs(rtt-p.rtt10)-(p.jit10||0))*.25;p.ping=Math.round(p.rtt10);NET.ping=p.ping;}return true;}
+ return _nr.apply(this,arguments);};}
+/* --- enterpolasyon: sabit 110 ms yerine her uzak oyuncunun paket aralığı ve sarsıntısına göre (30 Hz P2P'de ~45 ms, rölede ~100 ms) --- */
+{const _sp=snapPush;snapPush=function(r,m){const now=performance.now();if(r.at10){const ia=Math.min(400,now-r.at10);r.ia10=r.ia10==null?ia:r.ia10+(ia-r.ia10)*.1;r.ja10=(r.ja10||0)+(Math.abs(ia-r.ia10)-(r.ja10||0))*.1;}r.at10=now;return _sp.apply(this,arguments);};}
+function idelay10(r){const ia=r.ia10||66,ja=r.ja10||10;return clamp(ia*1.1+ja*2+5,28,140);}
+snapAt=function(r){const b=r.buf;if(!b||!b.length)return null;const T=performance.now()-idelay10(r);if(T<=b[0].t)return b[0];
+ for(let i=b.length-1;i>0;i--){const a=b[i-1],c=b[i];if(T>=a.t&&T<=c.t){const k=(T-a.t)/Math.max(1,c.t-a.t);return{x:lerp(a.x,c.x,k),z:lerp(a.z,c.z,k),f:a.f+angDiff(c.f,a.f)*k};}}
+ /* paket gecikti: en fazla 90 ms hız tabanlı öngörü */
+ const L=b[b.length-1],P2=b[b.length-2];if(!P2)return L;const ex=Math.min(.09,(T-L.t)/1000),dt=Math.max(.001,(L.t-P2.t)/1000);return{x:L.x+(L.x-P2.x)/dt*ex,z:L.z+(L.z-P2.z)/dt*ex,f:L.f};};
+/* --- P2P: 'disconnected' çoğu zaman geçicidir → 4 sn sabret (bu sürede röleden gönder); kopunca oda sahibi arka planda yeniden dener --- */
+p2pWire=function(p,pc){p.pc=pc;const drop=()=>{if(p.pc!==pc)return;p.p2p=false;p.rel=null;p.st=null;try{pc.close();}catch(e){}p.pc=null;p.p2pF10=(p.p2pF10||0)+1;try{renderPanelIf('net');}catch(e){}};
+ pc.onconnectionstatechange=()=>{const s=pc.connectionState;clearTimeout(p.dcT10);
+  if(s==='connected'){p.p2p=true;p.p2pF10=0;renderPanelIf('net');}
+  else if(s==='disconnected'){p.dcT10=setTimeout(()=>{if(pc.connectionState!=='connected')drop();},4000);}
+  else if(s==='failed'||s==='closed')drop();};};
+{const _sp=sendP;sendP=function(p,m,un){try{if(p&&p.mq&&p.pc&&p.pc.connectionState==='disconnected'&&typeof mqPeerSend==='function'){mqPeerSend(p,typeof m==='string'?m:JSON.stringify(m));return;}}catch(e){}return _sp.apply(this,arguments);};}
+setInterval(()=>{try{if(!NET.on||!NET.host||!hasRTC())return;const now=performance.now();for(const p of NET.peers){if(!p.mq||!p.open||p.pc||p.p2p)continue;
+  if(now<(p.p2pN10||0))continue;p.p2pN10=now+Math.min(60000,5000*Math.pow(2,Math.min(4,p.p2pF10||0)));p2pOffer(p);}}catch(e){}},1000);
+/* kopyala-yapıştır davetiyle kurulan doğrudan bağlantı: geçici 'disconnected' partiden atmasın (4 sn sabır) */
+mkPeer=function(pc){const p={pc,rel:null,st:null,pid:0,open:false};pc.onconnectionstatechange=()=>{const s=pc.connectionState;clearTimeout(p.dcT10);
+ if(s==='failed'||s==='closed')peerGone(p);else if(s==='disconnected')p.dcT10=setTimeout(()=>{if(pc.connectionState!=='connected')peerGone(p);},4000);};return p;};
+/* --- PvP gecikme telafisi: vuruş paketi geldiğinde kurbanın takla dokunulmazlığına, saldırganın vurduğu ana (tek yönlü gecikme kadar önce) göre bakılır --- */
+const IVH10={t:new Float64Array(48),v:new Uint8Array(48),i:0};
+XTICK.push(()=>{if(!NET.on||!P)return;const i=IVH10.i=(IVH10.i+1)%48;IVH10.t[i]=performance.now();IVH10.v[i]=P.ifr>0?1:0;});
+function ivAt10(t){let best=-1,bd=1e9;for(let k=0;k<48;k++){const d=Math.abs(IVH10.t[k]-t);if(IVH10.t[k]&&d<bd){bd=d;best=k;}}return best<0||bd>120?null:!!IVH10.v[best];}
+{const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){let lag=false;try{if(src&&src.net&&Z&&Z.pvp&&P&&P.ifr>0)lag=ivAt10(performance.now()-Math.min(150,(NET.ping||80)/2))===false;}catch(e){}
+ if(!lag)return _eh.apply(this,arguments);const f=P.ifr;P.ifr=0;try{return _eh.apply(this,arguments);}finally{P.ifr=f;}};}
 
 })();
 </script>

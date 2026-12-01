@@ -26,6 +26,9 @@ async function guestJoin(code){const d=JSON.parse(await u64(code));if(d.t!=='o')
  NET.on=true;NET.host=false;const pc=new (window.RTCPeerConnection||window.webkitRTCPeerConnection)({iceServers:ICE});const p=mkPeer(pc);pc.ondatachannel=ev=>wireDC(p,ev.channel);NET.peers=[p];
  await pc.setRemoteDescription({type:'offer',sdp:d.s});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);return await z64(JSON.stringify({t:'a',s:pc.localDescription.sdp}));}
 /* ---- transport ---- */
+/* gönderim aralığı: P2P'de arena 30 Hz, zindan 20 Hz, kale 10 Hz; rölede arena 20 Hz, diğerleri 12 Hz */
+function isP2P10(p){return!!p&&(!!p.p2p||(!p.mq&&!!p.rel&&p.rel.readyState==='open'));}
+function netHz10(){const p2p=NET.peers.some(isP2P10);if(Z&&Z.pvp)return p2p?33:50;if(Z&&Z.kind==='town')return 100;return p2p?50:83;}
 function sendP(p,m,un){if(p.mq&&!(p.rel&&p.rel.readyState==='open')){mqPeerSend(p,typeof m==='string'?m:JSON.stringify(m));return;}const c=un&&p.st&&p.st.readyState==='open'?p.st:p.rel;if(c&&c.readyState==='open')try{c.send(typeof m==='string'?m:JSON.stringify(m));}catch(e){}}
 function bcast(m,un,except){const s=JSON.stringify(m);for(const p of NET.peers)if(p!==except&&p.open)sendP(p,s,un);}
 function toPid(pid,m){if(NET.host){const p=NET.peers.find(q=>q.pid===pid);if(p)sendP(p,m);}else{m.to=pid;sendP(NET.peers[0],m);}}
@@ -121,7 +124,7 @@ function netSkill(m){if(m.i===NET.pid)return;const r=NET.remote[m.i];if(!r||r.zk
 function netUseSkill(key,t){if(!NET.on)return;bcast({k:'sk',i:NET.pid,key,f:P.face,tx:t?t.x:P.x+Math.sin(P.face)*4,tz:t?t.z:P.z+Math.cos(P.face)*4});}
 /* ---- per-frame ---- */
 function netTick(dt){partyFrames(dt);if(!NET.on)return;updateRemotes(dt);rcTick(dt);pingTick();const now=performance.now();
- if(now-NET.tps>(Z&&Z.pvp?50:(NET.peers.some(p=>p.p2p)?66:83))){NET.tps=now;NET.seq=(NET.seq||0)+1;const sg=eqSig();const lkNeed=sg!==NET.lkS||now-(NET.lkT||0)>4000;if(lkNeed){NET.lkS=sg;NET.lkT=now;}const pm={k:'ps',s:NET.seq,as:P.actStamp||0,y:P.rig?Math.round(Math.max(0,P.rig.root.position.y)*100)/100:0,w:P.whirl?1:0,lk:lkNeed?netLook():undefined,i:NET.pid,x:Math.round(P.x*100)/100,z:Math.round(P.z*100)/100,f:Math.round(P.face*100)/100,a:P.act,t:P.act?clamp(P.actT/(P.actDur||1),0,1):0,iv:P.ifr>0&&P.roll>0?1:0,ro:P.roll>0?Math.round(clamp(1-P.roll/.34,0,1)*100)/100:0,va:P.rig&&P.rig.vA?P.rig.vA.n+'|'+P.rig.vA.d+'|'+(P.rig.vAs||0):'',h:Math.round(P.hp/ST.maxHp*100)/100,
+ if(now-NET.tps>netHz10()){NET.tps=now;NET.seq=(NET.seq||0)+1;const sg=eqSig();const lkNeed=sg!==NET.lkS||now-(NET.lkT||0)>4000;if(lkNeed){NET.lkS=sg;NET.lkT=now;}const pm={k:'ps',s:NET.seq,as:P.actStamp||0,y:P.rig?Math.round(Math.max(0,P.rig.root.position.y)*100)/100:0,w:P.whirl?1:0,lk:lkNeed?netLook():undefined,i:NET.pid,x:Math.round(P.x*100)/100,z:Math.round(P.z*100)/100,f:Math.round(P.face*100)/100,a:P.act,t:P.act?clamp(P.actT/(P.actDur||1),0,1):0,iv:P.ifr>0&&P.roll>0?1:0,ro:P.roll>0?Math.round(clamp(1-P.roll/.34,0,1)*100)/100:0,va:P.rig&&P.rig.vA?P.rig.vA.n+'|'+P.rig.vA.d+'|'+(P.rig.vAs||0):'',h:Math.round(P.hp/ST.maxHp*100)/100,
   d:P.act?(P.actDur||.45):0,zk:zoneKey(),n:P.name,l:P.lvl,c:P.cls,q:eqSig(),my:P.mythic?1:0,dead:P.dead?1:0};bcast(pm,true);}
  if(NET.host&&Z.kind==='dungeon'&&now-NET.tsnap>(NET.peers.some(p=>p.p2p)?50:83)){NET.tsnap=now;netSnap();}
  for(const k in NET.remote)if(now-NET.remote[k].t>8000)dropRemote(k);for(const p of NET.peers.slice())if(p.mq&&p.open&&now-p.last>12000)peerGone(p);}

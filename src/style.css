@@ -1469,3 +1469,6 @@ body.mob #xtip,body.mob .achT,body.mob .ach5,body.mob #lootlog,body.mob .ll9,bod
 
 /* 1.0.6+ panel kilidi (92_fix10.js): panel/kayıt ekranı açıkken mobil aksiyon düğmeleri gizli, animasyonsuz, dokunulmaz */
 body.mob.pnlo10 :is(#touch,#joy,#tsk,#slots,#mpot,#mpot2,#ofk5,#xact,#pka,#sT,#sabar,#sarad,#aimx,#lootlog,#xtip,#qk6,#qkb6,#orb9,#tpc9,#streakB){visibility:hidden!important;pointer-events:none!important;animation:none!important;transition:none!important}
+
+/* 97_net10: bağlantı yolu göstergesi (P2P yeşil, röle turuncu) */
+.pf .rly10{color:#ffb060;font-weight:700}
