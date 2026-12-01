@@ -9424,7 +9424,7 @@ function netRecv(p,m){
 /* ---- player avatars ---- */
 function netPS(p,m){if(m.i===NET.pid)return;let r=NET.remote[m.i];
  if(!r){r=NET.remote[m.i]={i:m.i,via:p,x:m.x,z:m.z,f:m.f,alive:true,rig:null,cls:null,el:null,sig:''};setTimeout(()=>renderPanelIf('net'),50);}
- snapPush(r,m);r.tx=m.x;r.tz=m.z;r.tf=m.f;r.act=m.a;r.ar=m.t;r.hp=m.h;r.zk=m.zk;r.name=m.n;r.lvl=m.l;r.cls=m.c;r.myt=m.my;r.mv=m.mv;r.t=performance.now();r.alive=!m.dead;
+ snapPush(r,m);r.tx=m.x;r.tz=m.z;r.tf=m.f;r.act=m.a;r.ar=m.t;if(m.ro>0&&!(r.rl>0)&&!r.rlDone){r.rl=.34*(1-m.ro);}if(!(m.ro>0))r.rlDone=0;if(m.va&&m.va!==r.va0){r.va0=m.va;const[vn,vd]=m.va.split('|');if(r.rig&&typeof vPlay==='function')vPlay(r.rig,vn,+vd||.5,true);}else if(!m.va)r.va0='';r.hp=m.h;r.zk=m.zk;r.name=m.n;r.lvl=m.l;r.cls=m.c;r.myt=m.my;r.mv=m.mv;r.t=performance.now();r.alive=!m.dead;
  const sig=m.c+'|'+m.q;if(r.sig!==sig){r.sig=sig;if(r.rig){scene.remove(r.rig.root);disposeRig(r.rig);}const C=CLASSES[m.c];if(C){const L=C.look;r.rig=buildRig({hero:1,cls:m.c,rig:'hum',col:L.col,skin:L.skin,eye:0x202020,cloak:L.cloak,hood:L.hood,pads:L.pads,helm:L.helm});setWeapon(r.rig,C.wpn[0],0xffd090);
    const ring=new THREE.Mesh(FXG.ring,fadeMat(0x7fe0ff,.35));ring.rotation.x=-Math.PI/2;ring.position.y=.03;ring.scale.setScalar(.55);r.rig.root.add(ring);r.rig.root.position.set(m.x,0,m.z);scene.add(r.rig.root);}}
  if(!r.el){r.el=document.createElement('div');r.el.className='lbl npc pl';LBL.appendChild(r.el);}r.el.innerHTML=`${esc(m.n||'Oyuncu')} <small>Sv ${m.l}</small><i style="width:${Math.round((m.h||0)*100)}%"></i>`;}
@@ -9433,7 +9433,8 @@ function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r
   const ox=r.x,oz=r.z;const sn=snapAt(r);if(sn){const kx=1-Math.exp(-dt*25);r.x=lerp(r.x,sn.x,kx);r.z=lerp(r.z,sn.z,kx);r.vf=sn.f;}else{const kx=1-Math.exp(-dt*12);r.x=lerp(r.x,r.tx,kx);r.z=lerp(r.z,r.tz,kx);r.vf=r.tf;}const sp=Math.hypot(r.x-ox,r.z-oz)/Math.max(dt,.001);r.spS=lerp(r.spS||0,sp,1-Math.exp(-dt*10));
   r.rig.root.position.set(r.x,0,r.z);r.rig.yaw.rotation.y+=angDiff(r.vf,r.rig.yaw.rotation.y)*Math.min(1,dt*16);
   if(r.la){r.lt=(r.lt||0)+dt/(r.ld||.45);if(r.lt>=1)r.la=null;}
-  animRig(r.rig,dt,{spd:Math.min(4,r.spS),act:r.la||null,actT:Math.min(.999,r.lt||0),actDur:1,hurt:0,T});
+  const ra=r.la||(r.act||null),rt=r.la?(r.lt||0):(r.ar||0);if(!r.la&&r.act){r.ar=Math.min(1,(r.ar||0)+dt/.45);}animRig(r.rig,dt,{spd:Math.min(4,r.spS),act:ra,actT:Math.min(.999,rt),actDur:1,hurt:r.hurt9>0?1:0,T});if(r.hurt9>0)r.hurt9-=dt;
+  {const B=r.rig.body,Y=r.rig.yaw;if(r.rl>0){r.rl-=dt;const rk=clamp(1-r.rl/.34,0,1),a=rk*Math.PI*2,tk=Math.sin(rk*Math.PI);B.rotation.x=a;B.scale.set(1,1-.22*tk,1-.12*tk);const f=-.72*Math.sin(a),yr=Y.rotation.y;Y.position.set(Math.sin(yr)*f,tk*.25,Math.cos(yr)*f);if(r.rl<=0){r.rlDone=1;B.rotation.x=0;B.scale.set(1,1,1);Y.position.set(0,0,0);}}}
   const[sx,sy,v]=toScreen(r.x,2.3,r.z);if(v)r.el.style.transform=`translate(${sx|0}px,${sy|0}px) translate(-50%,-100%)`;}}
 function nearestPlayerFor(e){let best=null,bd=Math.hypot(P.x-e.x,P.z-e.z)+(P.dead?999:0);const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];if(r.zk!==zk||!r.alive)continue;const d=Math.hypot(r.x-e.x,r.z-e.z);if(d<bd-.5){bd=d;best=r;}}return best;}
 /* ---- enemies: host snapshots, guest puppets ---- */
@@ -9458,7 +9459,7 @@ function netSkill(m){if(m.i===NET.pid)return;const r=NET.remote[m.i];if(!r||r.zk
 function netUseSkill(key,t){if(!NET.on)return;bcast({k:'sk',i:NET.pid,key,f:P.face,tx:t?t.x:P.x+Math.sin(P.face)*4,tz:t?t.z:P.z+Math.cos(P.face)*4});}
 /* ---- per-frame ---- */
 function netTick(dt){partyFrames(dt);if(!NET.on)return;updateRemotes(dt);rcTick(dt);pingTick();const now=performance.now();
- if(now-NET.tps>(NET.peers.some(p=>p.p2p)?40:66)){NET.tps=now;const pm={k:'ps',i:NET.pid,x:Math.round(P.x*100)/100,z:Math.round(P.z*100)/100,f:Math.round(P.face*100)/100,a:P.act,t:P.act?clamp(P.actT/(P.actDur||1),0,1):0,h:Math.round(P.hp/ST.maxHp*100)/100,
+ if(now-NET.tps>(NET.peers.some(p=>p.p2p)?40:66)){NET.tps=now;const pm={k:'ps',i:NET.pid,x:Math.round(P.x*100)/100,z:Math.round(P.z*100)/100,f:Math.round(P.face*100)/100,a:P.act,t:P.act?clamp(P.actT/(P.actDur||1),0,1):0,ro:P.roll>0?Math.round(clamp(1-P.roll/.34,0,1)*100)/100:0,va:P.rig&&P.rig.vA?P.rig.vA.n+'|'+P.rig.vA.d+'|'+(P.rig.vAs||0):'',h:Math.round(P.hp/ST.maxHp*100)/100,
   d:P.act?(P.actDur||.45):0,zk:zoneKey(),n:P.name,l:P.lvl,c:P.cls,q:eqSig(),my:P.mythic?1:0,dead:P.dead?1:0};bcast(pm,true);}
  if(NET.host&&Z.kind==='dungeon'&&now-NET.tsnap>(NET.peers.some(p=>p.p2p)?50:83)){NET.tsnap=now;netSnap();}
  for(const k in NET.remote)if(now-NET.remote[k].t>8000)dropRemote(k);for(const p of NET.peers.slice())if(p.mq&&p.open&&now-p.last>12000)peerGone(p);}
@@ -11300,10 +11301,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.8.3';
+const KMVER='0.9.8.4';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.8.3 · Arena</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.8.4</div>
+ <ul><li><b>Online animasyonlar</b> · Arkadaşlarının takla, saldırı ve beceri animasyonları artık sende de oynar.</li></ul><div class="s">Alfa 0.9.8.3 · Arena</div>
  <ul><li><b>Kül Arenası</b> · Skor hatası giderildi; skor ve raunt tek elden (oda sahibi) yönetilir, herkes aynısını görür. 3 sn geri sayım, raunt başına tek sonuç.</li><li><b>Tok PvP vuruşu</b> · Vuranda rakip modeli parlar, kıvılcım, hasar sayısı, kısa duraksama, sarsıntı; vurulan geri itilir, kırmızı parlar, titreşir. Büyük vuruşlar daha sert.</li></ul><div class="s">Alfa 0.9.8.1</div>
  <ul><li><b>Paylaşım</b> · X, Facebook, WhatsApp gibi yerlerde link önizlemesi Kül Yağmurları Sezon 1 görseliyle çıkar.</li><li><b>Kumanda</b> · iPad Safari'de tuş donması düzeltildi.</li></ul><div class="s">Alfa 0.9.8 · Sağlam Online</div>
  <ul><li><b>Hata düzeltme</b> · iPad/Safari'de ses ve tam ekran izin uyarılarının hata kutusu açması bitti; zararsız tarayıcı uyarıları artık gösterilmiyor.</li><li><b>Oda oturumu</b> · Oda kodu kalıcı: uygulama kapanıp açılınca oda sahibi aynı kodla odayı yeniden açar, misafir kendiliğinden yeniden bağlanır; kopmada artan aralıklarla 14 deneme.</li><li><b>Açık odalar</b> · Hesabı olanların odaları parti panelinde listelenir, tek dokunuşla katılınır.</li><li><b>Bulut kaydı</b> · Kapanırken son yükleme garantili gider; oyunda 2 dakikada bir güvenlik yüklemesi.</li></ul><div class="s">Alfa 0.9.7.4</div>
@@ -14093,6 +14095,8 @@ setInterval(()=>{try{if(IN9.ptr.size)return;const kb=Object.values(INP.keys||{})
  try{if(g&&(PANEL||MODE!=='play')){const B=i=>{const b=g.buttons[i];return!!b&&(b.pressed||b.value>.5);};if(B(8)&&!PAD.prev[8]&&PANEL==='pas'){closePanel();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}if(B(17)&&!PAD.prev[17]&&PANEL==='skills'){closePanel();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}}
   return _up.apply(this,arguments);}catch(e){try{if(g)PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));}catch(x){}if(!window.__pe9){window.__pe9=1;console.warn('pad',e);}}};}
 /* bekçi kumandayı engellemesin */
+/* online: her yeni animasyon sayaçla işaretlenir; aynı animasyon art arda oynasa da arkadaşta da tekrar oynar */
+{const _vp=vPlay;vPlay=function(rig,n,d,force){const before=rig&&rig.vA;const r=_vp.apply(this,arguments);try{if(rig&&rig.vA&&rig.vA!==before)rig.vAs=(rig.vAs||0)+1;}catch(e){}return r;};}
 
 /* ================= MOBİL RAHATLIK: sade HUD + otomatik kuşanma + 20 parçalı savaş otomasyonu (sadece mobil) ================= */
 const MOB9=()=>document.body.classList.contains('mob');
