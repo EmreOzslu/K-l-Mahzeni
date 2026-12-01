@@ -1402,6 +1402,8 @@ body.mh9 #lootlog .ll9.out{opacity:0;transform:translateY(-4px)}
 body.mob .achT,body.mob .ach5{top:calc(var(--st,0px) + 56px)!important}
 #tpc9{position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:30;width:min(220px,50vw);padding:6px 10px 5px;border-radius:10px;background:rgba(10,20,22,.6);border:1px solid rgba(63,224,204,.5);text-align:center;pointer-events:none}
 #tpc9 i{position:absolute;left:0;bottom:0;height:3px;background:#3fe0cc;border-radius:0 0 0 10px}#tpc9 b{display:block;font:800 13px Cinzel,serif;color:#bff7ef}#tpc9 small{font-size:10px;color:#8ab8b0}
+.rm9{margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(30,18,8,.6);border:1px solid #5a4020}.rm9h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.rm9h b{font:800 15px Cinzel,serif;color:#ffd9b0}
+.rm9r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #2a1e12}.rm9r em{font-style:normal;font-size:12px;color:#a08a6a}.rm9 small{display:block;color:#8a7660;font-size:12px}.rm9s{margin-top:6px}
 
 </style>
 </head>
@@ -1410,8 +1412,9 @@ body.mob .achT,body.mob .ach5{top:calc(var(--st,0px) + 56px)!important}
 <div id="errBox" style="display:none;position:fixed;z-index:99;left:8px;right:8px;bottom:8px;max-height:40vh;overflow:auto;background:#300;color:#fdd;font:12px/1.4 monospace;padding:8px;border:1px solid #f66;border-radius:6px;white-space:pre-wrap"></div>
 <script>
 window.__errs=[];function __showErr(m){try{var b=document.getElementById('errBox');window.__errs.push(m);b.style.display='block';b.textContent='Hata (ekran görüntüsünü at):\n'+window.__errs.slice(-4).join('\n');}catch(e){}}
-window.addEventListener('error',function(e){__showErr((e.message||'hata')+' @'+(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno);});
-window.addEventListener('unhandledrejection',function(e){__showErr('Promise: '+(e.reason&&e.reason.message||e.reason));});
+window.addEventListener('error',function(e){if(window.__benign&&window.__benign(e.error||e.message))return;if(!e.message&&e.target&&e.target!==window)return;__showErr((e.message||'hata')+' @'+(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno);});
+window.__benign=function(r){var n=r&&r.name||'',m=String(r&&r.message||r||'');return /NotAllowedError|AbortError|NotSupportedError|SecurityError/.test(n)||/not allowed by the user agent|denied permission|decode audio|play\(\) request|interrupted by|The operation was aborted|user gesture|Failed to fetch|NetworkError|Load failed|ResizeObserver loop/i.test(m);};
+window.addEventListener('unhandledrejection',function(e){if(window.__benign(e.reason)){e.preventDefault();return;}__showErr('Promise: '+(e.reason&&e.reason.message||e.reason));});
 </script>
 <div id="vig"></div><div id="lowhp"></div><div id="critfx"></div><div id="lvlfx"></div><div id="mythfx"><b>MİTİK</b><span>efsanelerin ötesinden</span></div><div id="cmbfx"></div><div id="boonO" class="hide"></div>
 <div id="touch"></div>
@@ -6208,7 +6211,7 @@ function fbm(x,y,o,s){let t=0,a=.5,f=1;for(let i=0;i<o;i++){t+=vnoise(x*f,y*f,s+
 
 /* ---------- audio ---------- */
 const AU={ctx:null,last:{}};
-function auInit(){if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return;}try{const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();AU.out=AU.ctx.createDynamicsCompressor();AU.out.connect(AU.ctx.destination);AU.m=AU.ctx.createGain();AU.m.gain.value=.34;AU.m.connect(AU.out);
+function auInit(){if(AU.ctx){if(AU.ctx.state==='suspended'){try{const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}return;}try{const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();AU.out=AU.ctx.createDynamicsCompressor();AU.out.connect(AU.ctx.destination);AU.m=AU.ctx.createGain();AU.m.gain.value=.34;AU.m.connect(AU.out);
  {const L=AU.ctx.sampleRate*2.2,ir=AU.ctx.createBuffer(2,L,AU.ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6);}AU.rv=AU.ctx.createConvolver();AU.rv.buffer=ir;AU.rvg=AU.ctx.createGain();AU.rvg.gain.value=.32;AU.rv.connect(AU.rvg);AU.rvg.connect(AU.out);}
  setTimeout(()=>{try{loadBgm();}catch(e){}try{loadSamples();}catch(e){}},0);
  const n=AU.ctx.sampleRate;const b=AU.ctx.createBuffer(1,n,n);const d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;AU.nb=b;}catch(e){AU.ctx=null;}}
@@ -11275,10 +11278,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.7.4';
+const KMVER='0.9.8';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.7.4</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.8 · Sağlam Online</div>
+ <ul><li><b>Hata düzeltme</b> · iPad/Safari'de ses ve tam ekran izin uyarılarının hata kutusu açması bitti; zararsız tarayıcı uyarıları artık gösterilmiyor.</li><li><b>Oda oturumu</b> · Oda kodu kalıcı: uygulama kapanıp açılınca oda sahibi aynı kodla odayı yeniden açar, misafir kendiliğinden yeniden bağlanır; kopmada artan aralıklarla 14 deneme.</li><li><b>Açık odalar</b> · Hesabı olanların odaları parti panelinde listelenir, tek dokunuşla katılınır.</li><li><b>Bulut kaydı</b> · Kapanırken son yükleme garantili gider; oyunda 2 dakikada bir güvenlik yüklemesi.</li></ul><div class="s">Alfa 0.9.7.4</div>
  <ul><li><b>Portal</b> · Işınlanma 2,5 sn sürer (kasabaya da mahzene de); hareket, hasar ya da tekrar basma iptal eder.</li></ul><div class="s">Alfa 0.9.7.3</div>
  <ul><li><b>Bildirimler</b> · Mobilde sağdaki şerit yavaş akar, satırlar ~10 sn kalır ve üstte yumuşakça silinir. Başarım kutuları yatay, ince ve %20 daha saydam.</li></ul><div class="s">Alfa 0.9.7.2</div>
  <ul><li><b>Mobil ferahlık</b> · İnce kenar kızarmaları, küçük ve saydam ipucu/kombo yazıları, tuşların üstüne düşen etiketler soluk, portal tuşu haritanın sağ altında; savaş otomasyonu artık varsayılan kapalı, Ayarlar ya da OTO ile açılır.</li></ul><div class="s">Alfa 0.9.7.1</div>
@@ -11422,7 +11426,7 @@ let PH=null,PHs='';setInterval(()=>{if(!PAD.active){if(PH)PH.style.display='none
 function openBackup(){let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(slotDump()))));}catch(e){code='';}
  modal(`<div class="rcw xbk"><small>KAYIT GÜVENLİĞİ</small><h3>Yedekle / Aktar</h3><span>Kodu kopyala, notlarına yapıştır. Başka cihazda ya da tarayıcı temizlenince geri yükle.</span><textarea id="bkT" rows="5">${code}</textarea><div class="xbkb"><button class="btn" data-bk="c">Kopyala</button><button class="btn" data-bk="f">Dosya indir</button><button class="btn pri" data-bk="i">Koddan yükle</button><button class="btn" data-bk="x">Kapat</button></div><em>Otomatik yedek: ${autoBkInfo()}</em></div>`,o=>{
   o.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bk,T=o.querySelector('#bkT');
-   if(k==='c'){T.select();try{navigator.clipboard.writeText(T.value);}catch(e){document.execCommand('copy');}msg('Kopyalandı');}
+   if(k==='c'){T.select();try{const p=navigator.clipboard.writeText(T.value);if(p&&p.catch)p.catch(()=>{try{document.execCommand('copy');}catch(x){}});}catch(e){document.execCommand('copy');}msg('Kopyalandı');}
    if(k==='f'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([T.value],{type:'text/plain'}));a.download='kul-mahzeni-yedek-'+new Date().toISOString().slice(0,10)+'.txt';a.click();}
    if(k==='i'){try{const d=JSON.parse(decodeURIComponent(escape(atob(T.value.trim()))));if(!d||typeof d!=='object'||!d.v)throw 0;slotRestore(d);msg('Yedek yüklendi · yeniden başlatılıyor');setTimeout(()=>location.reload(),900);}catch(e){msg('Kod geçersiz');sfx('ui_err');}}
    if(k==='x')modalClose();});});}
@@ -11479,7 +11483,7 @@ SYSL.push(['🎮','Kol','Her pencere D-pad/analogla gezilir, ✕ seç, ○ geri.
 const IS_APK=/KulMahzeniAndroid/.test(navigator.userAgent);
 window.KMBack=function(){try{if(typeof SAR!=='undefined'&&SAR){SAR=null;radial();return true;}const ov=padOverlay();if(ov){padBack();return true;}if(PANEL){closePanel();return true;}if(typeof DLG!=='undefined'&&DLG.on){dlgNext();return true;}}catch(e){}return false;};
 window.KMPause=function(){try{if(P&&MODE==='play')save();}catch(e){}try{if(AU&&AU.ctx&&AU.ctx.state==='running')AU.ctx.suspend();}catch(e){}};
-window.KMResume=function(){try{if(AU&&AU.ctx&&AU.ctx.state!=='running')AU.ctx.resume();}catch(e){}};
+window.KMResume=function(){try{if(AU&&AU.ctx&&AU.ctx.state!=='running'){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}}catch(e){}};
 if(IS_APK){document.documentElement.classList.add('apk');
  /* dokunmatik titreşim: kol yoksa telefonun motoru */const _rb=rumble;rumble=function(s,w,ms){_rb(s,w,ms);if(!padGet()&&window.KMAndroid&&SET.rumble!==false&&Math.max(s||0,w||0)>.35)try{KMAndroid.vibrate(Math.round(ms||60));}catch(e){}};
  /* metin seçimi / uzun basma menüsü kapalı */document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('selectstart',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault();});}
@@ -14149,6 +14153,56 @@ setInterval(()=>{if(!document.body.classList.contains('mh9'))return;let top=1e9,
 /* portal ışınlanması 2,5 sn: hareket, hasar ya da tekrar basma iptal eder; ilerleme halkası */
 XTICK.push(dt=>{try{if(!P)return;if(P.tpBack>0){P.tpBack-=dt;if(INP.mv.x||INP.mv.z||P.dead){P.tpBack=0;msg('Portal bozuldu');}else if(P.tpBack<=0){P.tpBack=0;returnToDungeon();}}
  const t=P.tpCast>0?P.tpCast:P.tpBack>0?P.tpBack:0;let el=$('#tpc9');if(t>0){if(!el){el=document.createElement('div');el.id='tpc9';el.innerHTML='<i></i><b></b><small>hareket edersen iptal</small>';document.body.appendChild(el);}el.querySelector('b').textContent='Portal · '+t.toFixed(1)+' sn';el.querySelector('i').style.width=((1-t/2.5)*100)+'%';}else if(el)el.remove();}catch(e){}});
+
+/* ================= 0.9.8 ONLINE: kalıcı oda oturumu, otomatik yeniden bağlanma, açık oda listesi, sağlam bulut kaydı ================= */
+const RM9K='km_room9';
+const RM9={retry:0,timer:0,busy:0,userLeave:false,hb:0,lastList:[],listT:0};
+function rm9Get(){try{const d=JSON.parse(localStorage.getItem(RM9K)||'null');if(d&&Date.now()-d.t<3*3600e3)return d;}catch(e){}return null;}
+function rm9Set(host){try{localStorage.setItem(RM9K,JSON.stringify({code:NET.code,host:!!host,t:Date.now()}));}catch(e){}}
+function rm9Clear(){try{localStorage.removeItem(RM9K);}catch(e){}}
+/* 1) Oda sahibi aynı kodla odayı yeniden açabilir (uygulama kapanıp açılınca kod değişmez) */
+roomHost=async function(fixed){if(NET.on)netLeave();let code=fixed&&/^[A-Z]{4}[1-9]$/.test(fixed)?fixed:'';const bi=await mqConnect(code?(+code[4])-1:undefined);
+ if(!code){for(let i=0;i<4;i++)code+=RCH[Math.random()*RCH.length|0];code+=String(bi+1);}
+ NET.on=true;NET.host=true;NET.pid=0;NET.room=code.slice(0,4);NET.code=code;NET.peers=[];MQ.cid='h';
+ MQ.onmsg=(t,pl)=>{let o;try{o=JSON.parse(pl);}catch(e){return;}if(!o||!o.c)return;let p=NET.peers.find(q=>q.cid===o.c);
+  if(o.j){if(!p){if(NET.peers.length>=3){mqPub(roomTopic('g/'+o.c),JSON.stringify({k:'full'}));return;}p={mq:1,cid:o.c,pid:[1,2,3].find(i=>!NET.peers.some(q=>q.pid===i)),open:true,last:performance.now()};NET.peers.push(p);onPeerOpen(p);setTimeout(()=>p2pOffer(p),300);}else{p.last=performance.now();try{onPeerOpen(p);}catch(e){}}return;}
+  if(!p)return;p.last=performance.now();if(o.m)netRecv(p,o.m);};
+ mqSub(roomTopic('h'));mqPub(roomTopic('b'),JSON.stringify({k:'hostback'}));rm9Set(true);RM9.retry=0;rm9Pub();return code;};
+{const _rj=roomJoin;roomJoin=async function(code){const r=await _rj.apply(this,arguments);try{mqSub(roomTopic('b'));rm9Set(false);RM9.retry=0;}catch(e){}return r;};}
+/* 2) Bilinçli ayrılma ile kopmayı ayır: kullanıcı "ayrıl" derse oturum silinir, kopmada saklanır */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-net="leave"]');if(b){RM9.userLeave=true;rm9Clear();rm9Unpub();}},true);
+{const _rl=roomLost;roomLost=function(){const s=rm9Get();const r=_rl.apply(this,arguments);if(s&&!RM9.userLeave){llPush('🔌 Oda bağlantısı koptu · yeniden bağlanılıyor…');rm9Schedule(1500);}return r;};}
+function rm9Schedule(ms){clearTimeout(RM9.timer);RM9.timer=setTimeout(rm9Reconnect,ms);}
+async function rm9Reconnect(){const s=rm9Get();if(!s||RM9.userLeave||RM9.busy||(NET.on&&NET.room===s.code.slice(0,4)))return;if(MODE!=='play'){rm9Schedule(3000);return;}if(document.hidden){rm9Schedule(4000);return;}
+ RM9.busy=1;try{if(s.host)await roomHost(s.code);else{await roomJoin(s.code);const t0=performance.now();while(performance.now()-t0<9500){if(NET.on&&NET.peers[0]&&NET.peers[0].open)break;await new Promise(r=>setTimeout(r,300));}if(!(NET.on&&NET.peers[0]&&NET.peers[0].open))throw new Error('oda sahibi yok');}llPush(`🔗 Odaya ${s.host?'yeniden açıldı':'yeniden bağlanıldı'} · ${s.code}`);try{renderPanelIf('net');}catch(e){}}
+ catch(e){RM9.retry++;const wait=Math.min(60000,2000*Math.pow(1.7,RM9.retry));if(RM9.retry<=14){llPush(`🔌 Bağlanamadı (${RM9.retry}/14) · ${Math.round(wait/1000)} sn sonra tekrar`);rm9Schedule(wait);}else{llPush('🔌 Odaya ulaşılamadı; parti panelinden yeniden deneyebilirsin');}}
+ RM9.busy=0;}
+/* misafir: oda sahibi sessizleşirse ya da oda kapanırsa bekle ve tekrar dene (sahip uygulamayı yeniden açabilir) */
+setInterval(()=>{try{if(!NET.on||NET.host||!NET.peers[0])return;const hp=NET.peers[0];if(hp.open&&performance.now()-(hp.last||0)>15000&&!RM9.busy){llPush('⏳ Oda sahibinden ses yok · bekleniyor');hp.last=performance.now();const s=rm9Get();if(s){netLeave();rm9Schedule(3000);}}}catch(e){}},4000);
+/* uygulama açılınca / sekmeye dönünce oturumu sürdür */
+setInterval(()=>{const s=rm9Get();if(s&&!RM9.userLeave&&MODE==='play'&&!NET.on&&!RM9.busy&&!RM9.timer)rm9Schedule(800);},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const s=rm9Get();if(s&&!NET.on&&!RM9.userLeave)rm9Schedule(600);}else if(NET.on){const s=rm9Get();if(s)s.t=Date.now(),localStorage.setItem(RM9K,JSON.stringify(s));}});
+{const _t=rm9Reconnect;rm9Reconnect=async function(){RM9.timer=0;return _t.apply(this,arguments);};}
+/* 3) AÇIK ODALAR: hesabı olan oda sahipleri odayı listeye koyar (Firestore), herkes listeden tek dokunuşla katılır */
+async function rm9Pub(){try{if(!NET.on||!NET.host||!accOn()||!accReady()||SET.rpub9===false)return;const t=await accTok();const f={code:{stringValue:NET.code},uid:{stringValue:ACC.uid},n:{stringValue:String(P.name||'').slice(0,20)},u:{stringValue:String(ACC.user||'').slice(0,20)},c:{stringValue:P.cls},l:{integerValue:String(P.lvl)},fl:{integerValue:String(Z&&Z.floor||0)},cnt:{integerValue:String(partyN())},t:{integerValue:String(Date.now())}};
+ await fetch(`https://firestore.googleapis.com/v1/projects/${FB5.projectId}/databases/(default)/documents/rooms/${NET.code}`,{method:'PATCH',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({fields:f})});}catch(e){}}
+async function rm9Unpub(){try{if(!NET.code||!accOn()||!accReady())return;const t=await accTok();await fetch(`https://firestore.googleapis.com/v1/projects/${FB5.projectId}/databases/(default)/documents/rooms/${NET.code}`,{method:'DELETE',headers:{'Authorization':'Bearer '+t}});}catch(e){}}
+setInterval(()=>{if(NET.on&&NET.host)rm9Pub();},30000);
+async function rm9List(){if(!accOn()||!accReady())return[];if(Date.now()-RM9.listT<8000)return RM9.lastList;RM9.listT=Date.now();try{const t=await accTok();
+ const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB5.projectId}/databases/(default)/documents:runQuery`,{method:'POST',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'rooms'}],where:{fieldFilter:{field:{fieldPath:'t'},op:'GREATER_THAN',value:{integerValue:String(Date.now()-90000)}}},limit:20}})});
+ const j=await r.json();RM9.lastList=(Array.isArray(j)?j:[]).filter(x=>x.document).map(x=>{const F=x.document.fields;const g=k=>F[k]&&(F[k].stringValue!=null?F[k].stringValue:+F[k].integerValue);return{code:g('code'),n:g('n'),u:g('u'),c:g('c'),l:g('l'),fl:g('fl'),cnt:g('cnt'),uid:g('uid')};}).filter(o=>o.code&&o.uid!==ACC.uid);}catch(e){}return RM9.lastList;}
+{const _nh=netHTML;netHTML=function(){let h=_nh.apply(this,arguments);try{const s=rm9Get();const L=RM9.lastList||[];
+ const box=`<div class="rm9"><div class="rm9h"><b>Açık odalar</b><button class="btn sm" data-r9="ref">⟳ Yenile</button></div>${!accOn()?'<small>Listeyi görmek ve odanı listeye koymak için Hesap ile giriş yap.</small>':L.length?L.map(o=>`<div class="rm9r"><span><b>${esc(o.n||'?')}</b> <em>${esc((CLASSES[o.c]||{}).n||'')} · Sv ${o.l} · ${o.fl?o.fl+'. kat':'kasaba'} · ${o.cnt}/4</em></span><button class="btn sm pri" data-r9="j:${esc(o.code)}">Katıl</button></div>`).join(''):'<small>Şu an açık oda yok. Kendi odanı açarsan burada görünür.</small>'}
+ ${s?`<small class="rm9s">Kayıtlı oturum: <b>${esc(s.code)}</b> (${s.host?'sahip':'misafir'}) · kapanıp açılınca otomatik bağlanır</small>`:''}</div>`;h=box+h;}catch(e){}return h;};}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-r9]');if(!b)return;const k=b.dataset.r9;
+ if(k==='ref'){RM9.listT=0;await rm9List();try{renderPanelIf('net');}catch(x){}return;}
+ if(k.startsWith('j:')){RM9.userLeave=false;try{NETUI.busy=true;renderPanelIf('net');await roomJoin(k.slice(2));}catch(x){NETUI.err=x.message;}NETUI.busy=false;try{renderPanelIf('net');}catch(x){}}},true);
+{const _tp=togglePanel;togglePanel=function(k){const r=_tp.apply(this,arguments);if(k==='net'){RM9.userLeave=false;rm9List().then(()=>renderPanelIf('net'));}return r;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-net="rhost"],[data-net="rjoin"]');if(b)RM9.userLeave=false;},true);
+/* 4) Bulut kaydı: arka plana geçerken/kapanırken son yükleme keepalive ile gider; oyunda 2 dakikada bir güvenlik yüklemesi */
+{const _put=accPut;accPut=async function(i){if(!document.hidden)return _put.apply(this,arguments);try{const k=slotKey(i);const s=localStorage.getItem(k);if(!s)return _put.apply(this,arguments);const p=await gz5(s);const body={fields:{t:{integerValue:String(slotT(s)||Date.now())},del:{booleanValue:false},...(p.z?{z:{bytesValue:p.z}}:{s:{stringValue:p.s}})}};const js=JSON.stringify(body);
+ const t=await accTok();await fetch(FS5()+'/slots/'+i,{method:'PATCH',keepalive:js.length<63000,headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:js});}catch(e){return _put.apply(this,arguments);}};}
+setInterval(()=>{try{if(MODE==='play'&&accOn()&&accReady()&&!document.hidden){try{window.__saveNow&&window.__saveNow();}catch(e){}accQueue(SLOT);}}catch(e){}},120000);
 
 })();
 </script>
