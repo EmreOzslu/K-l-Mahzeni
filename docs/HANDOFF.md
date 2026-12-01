@@ -1,14 +1,14 @@
 # HANDOFF · Kül Mahzeni
 
 Bu belge projeyi devralan kişi ya da yapay zekâ içindir: okuduktan sonra soru sormadan çalışmaya başlayabilmelisin.
-Sürüm: **Alfa 1.0.6** (+ sürüm numarası artırılmadan yapılan düzeltmeler, §9). Kullanıcı: **Emre**. Ona **Türkçe** yaz.
+Sürüm: **Alfa 1.0.7** (+ sürüm numarası artırılmadan yapılan düzeltmeler, §9). Kullanıcı: **Emre**. Ona **Türkçe** yaz.
 
 | Belge | Ne için |
 |---|---|
 | `docs/HANDOFF.md` | (bu dosya) mimari, iş akışı, kurallar, kararlar |
 | `docs/YAPILACAKLAR.md` | öncelikli yol haritası (P0–P3), kabul ölçütleri, ✅/🟡/⬜ durumları |
 | `docs/EKSIKLER.md` | 50 maddelik eksik analizi (mimari, performans, görsel, denge, içerik, mobil, online) |
-| `docs/MODULES.md` | 110 modülün tek satırlık haritası (otomatik üretilir) |
+| `docs/MODULES.md` | 119 modülün tek satırlık haritası (otomatik üretilir) |
 | `docs/CHANGELOG.md` | sürüm notları (oyun içi "Yenilikler"den otomatik üretilir) |
 | `docs/FIRESTORE_RULES.md` | Firebase güvenlik kuralları, kopyala-yapıştır |
 
@@ -25,7 +25,7 @@ Diablo / Path of Exile tarzı izometrik aksiyon RPG; tamamen Türkçe. **Vanilla
 
 ## 2. Depo düzeni
 ```
-src/js/NN_ad.js     110 modül; ada göre sıralı birleşir (yükleme sırası = dosya sırası)
+src/js/NN_ad.js     119 modül; ada göre sıralı birleşir (yükleme sırası = dosya sırası)
 src/style.css       tüm stiller (tek dosya)
 src/template.html   sayfa iskeleti: /*CSS*/ ve /*JS*/ yer tutucuları
 tools/build.py      derleyici (aşağıda)
@@ -77,6 +77,7 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 | Online | `12_net` (P2P, `ps` paketi), `12b_room` (MQTT oda), `12c_party` (oylama `rcAsk`, enterpolasyon), `18_km2` (arena), `81_online`, `86_net10` |
 | Hesap, kayıt | `10_main` (kayıt), `72_account` (Firebase), `51_cloud` (Gist) |
 | Ön yüz, sürüm | `73_front` (başlık, yaratma), `27_v103` (`KMVER` + sürüm notları) |
+| 1.0.7 modülleri | `92_fix10` (panel kilidi, iOS müzik kilidi), `93_anim10` (kırbaç, sınıf taklası), `94_grip10` (silah tutuşları, Ateş Topu şarjı `CHGSK10`), `95_col10` (dekor çarpışması + `colFix10` ulaşılabilirlik güvencesi, duvar arkası vuruş), `97_net10` (ping, uyarlanır enterpolasyon, P2P sabır/yeniden deneme, PvP gecikme telafisi), `98_town10` (yaşayan kale, görev verenler `tq10`), `99_vfx10` (seviyeye bağlı VFX), `99b_capstone10` (nihai beceriler), `99c_wpboss10` (25/50 patron kartı). Sekme dönüşü: `69_fps` (`dprBase10`, ısınma, histerezis). |
 
 ## 6. Online ve hesap
 - **Bağlantı:** MQTT genel röle (oda kodu) + WebRTC P2P. Oda sahibi otoritedir (düşmanlar, arena skoru `arenaResolve`). Oyuncu durumu `ps` paketi: `s` sıra no (eskiler atılır), `as` saldırı damgası, `lk` görünüm (değişince ve 4 sn'de bir), `iv` takla dokunulmazlığı, `y`/`w` sıçrama/fırıldak. Paket hızı arenada 20 Hz, zindanda 12–15 Hz.
@@ -102,11 +103,17 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - Artifact görüntüleyicisinde indirme linkleri çalışmaz (GitHub sürümü etkilenmez).
 - **Safari'de müzik sesi sorunu bildirildi** (belirti belirsiz; `76_r1.js` MediaElementSource zinciri şüpheli) → `docs/YAPILACAKLAR.md` B maddesi. Mobil HUD düğmelerinin panel üstünde pırpırı → A maddesi.
 
-## 9. Sürüm numarası artırılmadan yapılanlar (1.0.6 sonrası)
-- Pus/çözünürlük: sis `near ≥ kamera+5`, `far ≥ kamera+24`; mobil bloom kapalı ve pozlama 1,22; DPR tavanı 1,15 / 1,5 / 1,75; dokunmatikte gren kapalı; boş parçacık karesi atlanır; dekal materyal havuzu; mobilde uzak düşman animasyonu 20 Hz.
-- Kenar yumuşatma: MSAA Orta/Yüksek profilde mobilde de açık (`AA10`, Ayarlar'dan kapatılabilir); bloom kalkınca görünen testere kenar/çatlakları gideriyor.
-- Dikey kamera: yatay moda göre ~%49 daha uzak (`K=1.24×1.2`), karakter ortaya %55 daha yakın (`87_portrait.js`).
-- Depo düzeni: `docs/MODULES.md` üretimi, çekirdek modül başlıkları, `AGENTS.md`, bu belge baştan yazıldı.
+## 9. Sürüm numarası artırılmadan yapılanlar (1.0.7 sonrası)
+- (henüz yok)
+
+### 1.0.7'de öğrenilenler (sonraki yapay zekâ için)
+- **Kalite yöneticisi tuzağı:** `FGOV.base`'i renderer'dan okumak, düşük kademede her `resize`'da DPR'ı üst üste küçültüyordu. Taban hep `dprBase10()`.
+- **Aynı sınıfı iki modül açıp kapatmasın:** `calm` sınıfı `34_mobclean` ve `56_flow`'da farklı yarıçapla toggle ediliyordu → pırpır. Bir sınıfın tek sahibi olsun.
+- **`dealHit` `fx/fz` = itme kaynağı, saldırgan konumu değil:** mermide `p.x-p.vx` (bir saniye geri). Görüş kontrolünü yalnız `fx===P.x` vuruşlarına uygula.
+- **Dekor çarpışması koyarken mutlaka ulaşılabilirlik taraması** (`colFix10`): kapı ağzındaki tek bir sandık bölüm kesebilir.
+- **iOS Safari:** `<audio>.play()` dokunuş dışında reddedilir ve `.catch(()=>{})` bunu gizler; AudioContext `interrupted` durumunda kalabilir.
+- **Playwright testinde:** `BOON_OPEN`, sürüm notu (`#kmnew`) ve günlük mühür pencereleri oyunu duraklatır/örter; `79_input` bekçisi gerçek parmak yokken basılı tuşu bırakır (`IN9.ptr.add(99)`). İsim en az 2 harf.
+- Yazılım GL'de iki sekme ~3–5 FPS çizer: ping/FPS ölçümleri burada anlamsız, gerçek cihazda ölç.
 
 ## 10. Emre'nin tercihleri ve kuralları
 - **İletişim:** Türkçe, doğal, kısa; yapay zekâ klişesi yok. Test edemediğini açıkça söyle. Birden çok soru varsa çoktan seçmeli form.

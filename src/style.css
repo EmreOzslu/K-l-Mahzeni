@@ -1476,3 +1476,14 @@ body.mob.pnlo10 :is(#touch,#joy,#tsk,#slots,#mpot,#mpot2,#ofk5,#xact,#pka,#sT,#s
 /* 98_town10: kasaba bark balonu */
 #bark10{position:fixed;display:none;transform:translate(-50%,-100%);background:rgba(14,9,6,.8);color:#ffe0a8;border:1px solid rgba(200,176,144,.35);padding:4px 10px;border-radius:8px;font-size:12px;line-height:1.3;pointer-events:none;z-index:28;white-space:nowrap;max-width:70vw;text-overflow:ellipsis;overflow:hidden}
 body.pnlo10 #bark10{display:none!important}
+/* 99c_wpboss10: 25. kat kehribar, 50. kat kızıl parıltı + patron önizleme kartı */
+.wpn.g2510{box-shadow:inset 0 0 0 1px #ff9a30,0 0 12px rgba(255,154,48,.55);color:#ffd09a;background:radial-gradient(#3a2208,#100802)}
+.wpn.g5010{box-shadow:inset 0 0 0 1px #ff2a20,0 0 16px rgba(255,42,32,.65);color:#ffb0a0;background:radial-gradient(#3a0a06,#100202)}
+.wpn.on10{outline:2px solid #ffe0a8;outline-offset:2px}
+.wpw10{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:12px;align-items:start}
+.wpc10{position:sticky;top:0;border:1px solid var(--wc);box-shadow:0 0 18px color-mix(in srgb,var(--wc) 40%,transparent);background:linear-gradient(180deg,rgba(26,14,8,.95),rgba(10,6,4,.95));border-radius:6px;overflow:hidden}
+.wpi10{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--wc) 35%,#000),#060302);display:grid;place-items:center}
+.wpi10 img{width:100%;height:100%;object-fit:cover;display:block}.wpi10 span{display:none;font-size:56px;color:var(--wc);text-shadow:0 0 18px var(--wc)}.wpi10.nop span{display:block}
+.wpt10{padding:10px 12px}.wpt10 small{color:#c8b090;display:block}.wpt10 b{font-family:Cinzel,Georgia,serif;font-size:18px;color:#ffe0a8;display:block;margin:2px 0 6px}
+.wpt10 p{margin:8px 0;color:#e8d8c0;font-style:italic;font-size:12px}.wpt10 p i{color:#9a8a70}.wpt10 .wpr10{font-style:normal;color:#c8b090}.wpt10 .row{display:flex;gap:8px;margin-top:8px}
+@media (max-width:700px),(orientation:portrait){.wpw10{grid-template-columns:1fr}.wpc10{position:static}}

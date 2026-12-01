@@ -2,6 +2,19 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.0.7 · Yaşayan Kale
+
+- **Yaşayan Kül Kalesi** · 30'a kadar canlı aktör: nöbet tutan ve devriye gezen muhafızlar, sandık taşıyan işçiler, ateş başında ısınan sığınmacılar, köpekler (sevebilirsin), atlar, fareler, kuzgunlar. Yanlarından geçerken sana göre konuşurlar. Demirci örse vurur, Simyacı karıştırır, Okültist rün küresine odaklanır; yaklaşınca sana dönerler. Devirdiğin her bölge patronunun sancağı meydanda.
+- **3 yeni görev veren** · Sur Komutanı Barlas (seçkin avı), Kör Ozan İlyas (lord/patron avı, ateş başında lavta çalar), Yaralı İzci Mira (keşif). Başlarında ! ve ? işaretleri; ödül altın ve nadir eşya.
+- **Nihai beceriler** · Süper hareketler artık beceri ağacında: Lv 24, 28, 32, 36 ve 40'ta açılan, yüksek bedelli nihai beceriler. Süper çubuğu ve kol çarkı kalktı.
+- **Patron önizlemesi** · Geçit Taşı'nda 25. katlar kehribar, 50. katlar kızıl parlar; dokununca patron kartı ve "Mahzene Gir".
+- **Silah tutuşları** · Asa her zaman dik, yay çekilip bırakılır, arbalet iki elle nişan alıp geri teper ve kurulur, iki elli silahlarda sol el sapta. **Ateş Topu** basılı tutulunca şarj olur: 1 sn'de iki kat hasar ve büyük patlama.
+- **Kırbaç ve sınıf taklası** · Saldırıda kalça önden döner, dirsek kurulup açılır. Takla sınıfa göre: Şövalye omuz atılması, Cadı faz süzülmesi, Rahip gölge süzülmesi, Arbaletçi kayma, Avcı perende.
+- **Çarpışma** · Heykel, tabut, örs, mobilya ve fıçılar artık katı; duvar arkasındaki düşmana yakın dövüş geçmez. Hiçbir dekor yolunu kesemez (her katta otomatik denetim).
+- **Görüntü bozulması** · Sekme değiştirip dönünce görüntünün her seferinde biraz daha bulanıklaşması düzeldi; kalite geçici düşüşten sonra kendini toparlar.
+- **Online** · Daha doğru ping, uzak oyuncular daha az gecikmeli (sabit 110 ms yerine bağlantına göre), arenada 30 Hz, kısa kopmalarda partiden düşmeme, P2P/RÖLE göstergesi, taklaya karşı adil PvP vuruşu.
+- **Sade erken efektler** · Düşük seviyede efektler sade ve koyu, güçlendikçe görkemli (Ayarlar → Efekt yoğunluğu). Panel açıkken mobil düğmeler artık titremez. iPad/iPhone'da müzik ilk dokunuşta başlar.
+
 ## Alfa 1.0.6 · İnsansı iskelet
 
 - **Diz ve dirsek** · Bacaklar artık uyluk → diz → baldır+çizme, kollar omuz → dirsek → ön kol+eldiven olarak iki parçalı; eklemlerde zırhlı kapak. "Kule/tek parça figür" görünümü gitti. Eski sistemlerin kullandığı tüm parça adları korundu.

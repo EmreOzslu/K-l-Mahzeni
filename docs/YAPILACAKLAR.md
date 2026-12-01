@@ -39,7 +39,9 @@ Hedef: `src/js/76_r1.js` (`MU6`, `mel6`), `src/js/01_util.js` (`auInit`, `AU.m` 
 
 ## P1 — Yeni maddeler
 
-### D. Diegetik arayüz, ikonografi ve 25/50. kat patron önizleme kartı — ⬜
+### D. Diegetik arayüz, ikonografi ve 25/50. kat patron önizleme kartı — 🟡
+- ✅ (`99c_wpboss10.js`) Geçit Taşı'nda 25. kat kehribar, 50. kat kızıl parıltı (kilitliler soluk); tıklayınca sağda (dikey/dar ekranda altta) patron kartı: ad, unvan, element, alan seviyesi, hikâye repliği (`STORY`), ödül, "Mahzene Gir". Portre `assets/bosses/actN_25.webp`/`actN_50.webp` eklenince kendiliğinden görünür; yoksa simge.
+- ⬜ 9-slice çerçeveler ve el boyaması ikonlar: görsel dosyalar gerekiyor (Emre üretecek).
 Hedef: `src/style.css`, `src/template.html`, `src/js/09_ui.js`, `09b_hud.js`, `09c_icons.js`, `44_icons.js`, `assets/ui/`, `assets/icons/`, `assets/bosses/`
 - Envanter, stat, beceri, pasif ve mahzen ekranları düz CSS kutusu yerine `assets/ui/*.webp` dövme demir/taş `border-image` (9-slice) çerçeveleri ve dokulu arka planlarla (tasarım Google Stitch ile).
 - Kodla çizilen SVG eşya ikonları yerine `assets/icons/` (veya tek `items_atlas.webp`) altında 128×128 şeffaf el boyaması ikonlar (ChatGPT Image ile üretilecek); dosya yoksa mevcut SVG fallback.
