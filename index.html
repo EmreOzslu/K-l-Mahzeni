@@ -1482,6 +1482,9 @@ body.mob #xtip,body.mob .achT,body.mob .ach5,body.mob #lootlog,body.mob .ll9,bod
 .cdx10 h3{font:700 15px Cinzel,serif;color:#ffd890;margin:12px 0 6px}.cdx10 p{font-size:13px;line-height:1.5;margin:4px 0}.cdx10 table{width:100%;font-size:12.5px;border-collapse:collapse}.cdx10 td,.cdx10 th{padding:4px 6px;border-bottom:1px solid rgba(255,220,160,.12);text-align:left;vertical-align:top}
 @media (pointer:coarse){#grain{display:none!important}}
 
+/* 1.0.6+ panel kilidi (92_fix10.js): panel/kayıt ekranı açıkken mobil aksiyon düğmeleri gizli, animasyonsuz, dokunulmaz */
+body.mob.pnlo10 :is(#touch,#joy,#tsk,#slots,#mpot,#mpot2,#ofk5,#xact,#pka,#sT,#sabar,#sarad,#aimx,#lootlog,#xtip,#qk6,#qkb6,#orb9,#tpc9,#streakB){visibility:hidden!important;pointer-events:none!important;animation:none!important;transition:none!important}
+
 </style>
 </head>
 <body>
@@ -11791,7 +11794,8 @@ setTimeout(()=>{if(!MOBQ())return;const mx=renderer.capabilities.getMaxAnisotrop
 /* büyük yazılar sadece önemli anlarda */
 {const _bm2=bigMsg;bigMsg=function(t,c){if(MOBQ()&&!/İLAHİ|MİTİK|TANRI|ÖLMEZ|SEVİYE|GÖREV|TEMİZLENDİ|BÖLÜNDÜ|KALKAN|ÖFKE/i.test(String(t)))return;return _bm2(t,c);};}
 /* süper sütun + yan tuşlar: yakında düşman yokken neredeyse görünmez */
-setInterval(()=>{if(!MOBQ()||!Z||!Z.enemies)return;let n=false;for(const e of Z.enemies)if(!e.dead&&Math.abs(e.x-P.x)<12&&Math.abs(e.z-P.z)<12){n=true;break;}document.body.classList.toggle('calm',!n);
+/* 'calm' sınıfının tek otoritesi 56_flow.js (iki farklı yarıçaplı toggle düğmeleri pırpır ettiriyordu) */
+setInterval(()=>{if(!MOBQ()||!Z||!Z.enemies)return;
  let g=false;if(Z.ground)for(const o of Z.ground)if(o.el&&Math.abs(o.x-P.x)<6&&Math.abs(o.z-P.z)<6){g=true;break;}document.body.classList.toggle('noloot',!g);},300);
 /* yer etiketleri: telefonda sadece nadir+ (sarı ve üstü) */
 setInterval(()=>{if(!MOBQ()||!Z||!Z.ground)return;for(const o of Z.ground){if(!o.el||o.kind!=='item'||!o.it||o.it.kind!=='gear')continue;if((o.it.rar||0)<3&&!(o.it.rar===2&&dist(o.x,o.z,P.x,P.z)<5))o.el.style.display='none';}},200);
@@ -13012,8 +13016,8 @@ XTICK.push(()=>{if(IBUF.i<0||!P||P.dead)return;const now=performance.now();if(no
 /* 4) Akış: kesintisiz öldürmede 3 sn %12 hareket; savaş dışı koridorlarda %22 tempo */
 const FLW={t:0,calm:0,ck:0,near:false};
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if((P.streak||0)>=3)FLW.t=3;}catch(x){}return r;};}
-XTICK.push(dt=>{if(!P||MODE!=='play')return;if(FLW.t>0)FLW.t-=dt;FLW.ck-=dt;if(FLW.ck<=0){FLW.ck=.4;let n=false;if(Z&&Z.enemies)for(const e of Z.enemies){if(!e.dead&&Math.abs(e.x-P.x)<13&&Math.abs(e.z-P.z)<13){n=true;break;}}FLW.near=n;}
- FLW.calm=(!FLW.near&&(P.lastHit||0)>3&&Z&&Z.kind!=='town')?Math.min(1,FLW.calm+dt*.8):Math.max(0,FLW.calm-dt*3);document.body.classList.toggle('calm',!FLW.near);});
+XTICK.push(dt=>{if(!P||MODE!=='play')return;if(FLW.t>0)FLW.t-=dt;FLW.ck-=dt;if(FLW.ck<=0){FLW.ck=.4;let n=false;const rr=FLW.near?16:13;/* histerezis: sınırda açık/kapalı titremesin */if(Z&&Z.enemies)for(const e of Z.enemies){if(!e.dead&&Math.abs(e.x-P.x)<rr&&Math.abs(e.z-P.z)<rr){n=true;break;}}FLW.near=n;}
+ FLW.calm=(!FLW.near&&(P.lastHit||0)>3&&Z&&Z.kind!=='town')?Math.min(1,FLW.calm+dt*.8):Math.max(0,FLW.calm-dt*3);if(document.body.classList.contains('calm')===FLW.near)document.body.classList.toggle('calm',!FLW.near);});
 {const _ms=mSpeed;mSpeed=function(){return _ms()*(FLW.t>0?1.12:1)*(1+.22*FLW.calm);};}
 /* 5) Köşe düzeltme: köşeye sürtünce açık tarafa kay */
 {const _me=moveEnt;moveEnt=function(o,dx,dz,r){if(o!==P)return _me.apply(this,arguments);const x0=o.x,z0=o.z;const hit=_me.apply(this,arguments);try{if(hit){const mvd=Math.hypot(o.x-x0,o.z-z0),want=Math.hypot(dx,dz);if(want>1e-4&&mvd<want*.35){
@@ -14898,6 +14902,27 @@ function clothStep10(r,dt,a){const far=typeof P!=='undefined'&&P&&r!==P.rig&&r.r
  <tr><td><b>Sersemleme</b></td><td>Düşman kısa süre saldıramaz; sersem düşmana %50 fazla hasar.</td></tr></table>
  <h3>Hız eksenleri</h3><p>Saldırı/büyü hızı ve bekleme süresi azaltma bir noktadan sonra azalan verim gösterir: animasyonlar görsel tavanla sınırlanır, aşırı yığmak yerine dengele.</p>
  <h3>Diyarlar</h3><p>250 kat = 50 diyar; harita tipi 5 katta bir değişir. Her diyarın 5. katı 2–3 kısımlı devasa haritadır; patron katlarında iki kısımlık yaklaşma yolu ve geniş arena vardır. Devasa katlarda aynı anda en fazla 90/120/150 düşman (grafik profiline göre) canlıdır, fazlası sen ilerledikçe uyanır.</p></div>`;};}
+
+/* ================= 1.0.6+ · Düzeltmeler: panel açıkken mobil düğme kilidi (pırpır), Safari/iOS müzik kilidi ve kesinti sonrası ses ================= */
+/* --- panel kilidi: #panel ya da #slotO açıkken body.pnlo10 → mobil aksiyon düğmeleri gizli ve hareketsiz (style.css) --- */
+function pnlSync10(){const p=$('#panel'),s=$('#slotO');const o=!!(p&&!p.classList.contains('hide'))||!!(s&&!s.classList.contains('hide'));if(document.body.classList.contains('pnlo10')!==o)document.body.classList.toggle('pnlo10',o);}
+try{const mo=new MutationObserver(pnlSync10);for(const id of['#panel','#slotO']){const el=$(id);if(el)mo.observe(el,{attributes:true,attributeFilter:['class']});}pnlSync10();}catch(e){}
+
+/* --- iOS Safari: <audio> öğesi yalnız dokunuş içinde play() çağrılırsa açılır. Müzik setInterval'dan başlatıldığı için
+       reddediliyordu (hata sessizce yutuluyordu). İlk dokunuşta iki müzik öğesini de sessiz kazançla bir kez çalıp kilidini aç. --- */
+const MUL10={d:false,b:false};
+function musUnlock10(){const c=AU.ctx;if(!c)return;
+ if(c.state!=='running'){try{const p=c.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+ if(!SET.sound)return;
+ try{if(!MU6.d&&typeof DMUS64!=='undefined'){MU6.d=mel6(DMUS64);MU6.dn=c.createMediaElementSource(MU6.d);DMG=c.createGain();DMG.gain.value=0;DMF=c.createBiquadFilter();DMF.type='lowpass';DMF.frequency.value=18000;MU6.dn.connect(DMF);DMF.connect(DMG);DMG.connect(AU.m);}}catch(e){}
+ try{if(!MU6.b&&typeof BMUS64!=='undefined'){MU6.b=mel6(BMUS64);MU6.bn=c.createMediaElementSource(MU6.b);MU6.bg=c.createGain();MU6.bg.gain.value=0;MU6.bn.connect(MU6.bg);MU6.bg.connect(AU.m);}}catch(e){}
+ const tryEl=(el,k,keep)=>{if(!el||MUL10[k])return;if(!el.paused){MUL10[k]=true;return;}try{const p=el.play();if(p&&p.then)p.then(()=>{MUL10[k]=true;if(!keep())el.pause();}).catch(()=>{});}catch(e){}};
+ tryEl(MU6.d,'d',()=>typeof dmusWant==='function'&&dmusWant()&&!MU6.bOn);
+ tryEl(MU6.b,'b',()=>MU6.bOn);}
+{const h=()=>{try{musUnlock10();}catch(e){}if(MUL10.d&&MUL10.b&&AU.ctx&&AU.ctx.state==='running')for(const t of['pointerup','touchend','click','keydown']){removeEventListener(t,h,true);removeEventListener(t,h,false);}};
+ for(const t of['pointerup','touchend','click','keydown']){addEventListener(t,h,true);addEventListener(t,h,false);}}
+/* --- iOS arama/kilit/uygulama değişimi sonrası AudioContext 'interrupted' kalır ('suspended' değil): dönüşte ve ilk dokunuşta yeniden başlat --- */
+document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&AU.ctx&&AU.ctx.state!=='running'&&SET.sound){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});setTimeout(()=>{try{dmusSync();}catch(e){}},300);}}catch(e){}});
 
 })();
 </script>

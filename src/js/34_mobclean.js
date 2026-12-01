@@ -22,7 +22,8 @@ setTimeout(()=>{if(!MOBQ())return;const mx=renderer.capabilities.getMaxAnisotrop
 /* büyük yazılar sadece önemli anlarda */
 {const _bm2=bigMsg;bigMsg=function(t,c){if(MOBQ()&&!/İLAHİ|MİTİK|TANRI|ÖLMEZ|SEVİYE|GÖREV|TEMİZLENDİ|BÖLÜNDÜ|KALKAN|ÖFKE/i.test(String(t)))return;return _bm2(t,c);};}
 /* süper sütun + yan tuşlar: yakında düşman yokken neredeyse görünmez */
-setInterval(()=>{if(!MOBQ()||!Z||!Z.enemies)return;let n=false;for(const e of Z.enemies)if(!e.dead&&Math.abs(e.x-P.x)<12&&Math.abs(e.z-P.z)<12){n=true;break;}document.body.classList.toggle('calm',!n);
+/* 'calm' sınıfının tek otoritesi 56_flow.js (iki farklı yarıçaplı toggle düğmeleri pırpır ettiriyordu) */
+setInterval(()=>{if(!MOBQ()||!Z||!Z.enemies)return;
  let g=false;if(Z.ground)for(const o of Z.ground)if(o.el&&Math.abs(o.x-P.x)<6&&Math.abs(o.z-P.z)<6){g=true;break;}document.body.classList.toggle('noloot',!g);},300);
 /* yer etiketleri: telefonda sadece nadir+ (sarı ve üstü) */
 setInterval(()=>{if(!MOBQ()||!Z||!Z.ground)return;for(const o of Z.ground){if(!o.el||o.kind!=='item'||!o.it||o.it.kind!=='gear')continue;if((o.it.rar||0)<3&&!(o.it.rar===2&&dist(o.x,o.z,P.x,P.z)<5))o.el.style.display='none';}},200);

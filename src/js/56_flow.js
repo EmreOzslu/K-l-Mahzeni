@@ -17,8 +17,8 @@ XTICK.push(()=>{if(IBUF.i<0||!P||P.dead)return;const now=performance.now();if(no
 /* 4) Akış: kesintisiz öldürmede 3 sn %12 hareket; savaş dışı koridorlarda %22 tempo */
 const FLW={t:0,calm:0,ck:0,near:false};
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if((P.streak||0)>=3)FLW.t=3;}catch(x){}return r;};}
-XTICK.push(dt=>{if(!P||MODE!=='play')return;if(FLW.t>0)FLW.t-=dt;FLW.ck-=dt;if(FLW.ck<=0){FLW.ck=.4;let n=false;if(Z&&Z.enemies)for(const e of Z.enemies){if(!e.dead&&Math.abs(e.x-P.x)<13&&Math.abs(e.z-P.z)<13){n=true;break;}}FLW.near=n;}
- FLW.calm=(!FLW.near&&(P.lastHit||0)>3&&Z&&Z.kind!=='town')?Math.min(1,FLW.calm+dt*.8):Math.max(0,FLW.calm-dt*3);document.body.classList.toggle('calm',!FLW.near);});
+XTICK.push(dt=>{if(!P||MODE!=='play')return;if(FLW.t>0)FLW.t-=dt;FLW.ck-=dt;if(FLW.ck<=0){FLW.ck=.4;let n=false;const rr=FLW.near?16:13;/* histerezis: sınırda açık/kapalı titremesin */if(Z&&Z.enemies)for(const e of Z.enemies){if(!e.dead&&Math.abs(e.x-P.x)<rr&&Math.abs(e.z-P.z)<rr){n=true;break;}}FLW.near=n;}
+ FLW.calm=(!FLW.near&&(P.lastHit||0)>3&&Z&&Z.kind!=='town')?Math.min(1,FLW.calm+dt*.8):Math.max(0,FLW.calm-dt*3);if(document.body.classList.contains('calm')===FLW.near)document.body.classList.toggle('calm',!FLW.near);});
 {const _ms=mSpeed;mSpeed=function(){return _ms()*(FLW.t>0?1.12:1)*(1+.22*FLW.calm);};}
 /* 5) Köşe düzeltme: köşeye sürtünce açık tarafa kay */
 {const _me=moveEnt;moveEnt=function(o,dx,dz,r){if(o!==P)return _me.apply(this,arguments);const x0=o.x,z0=o.z;const hit=_me.apply(this,arguments);try{if(hit){const mvd=Math.hypot(o.x-x0,o.z-z0),want=Math.hypot(dx,dz);if(want>1e-4&&mvd<want*.35){

@@ -9,25 +9,31 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 
 ## P0 — Acil: mobil HUD pırpırı ve Safari müzik sesi (yeni, devralınan notlardan)
 
-### A. Mobil HUD düğmeleri panel üstünde pırpır ediyor (z-index ve katman izolasyonu) — ⬜
+### A. Mobil HUD düğmeleri panel üstünde pırpır ediyor (z-index ve katman izolasyonu) — 🟡
+- ✅ Asıl pırpır kaynağı: `calm` sınıfını `34_mobclean.js` (12 birim, 300 ms) ve `56_flow.js` (13 birim, her kare) birbirine zıt açıp kapatıyordu. Tek otorite `56_flow.js`, 13/16 birim histerezisle.
+- ✅ `92_fix10.js`: `#panel`/`#slotO` açıkken `body.pnlo10` → mobil aksiyon düğmeleri gizli, animasyonsuz, dokunulmaz. `tools/qa.py` bunu denetliyor.
+- ⬜ Tüm z-index ölçeğinin yeniden düzenlenmesi (aşağıdaki şartname) — kilit sorunu çözdüğü için şimdilik ertelendi.
 Hedef: `src/style.css`, `src/js/09_ui.js`, `src/js/80_mobile.js`, `src/js/56_flow.js`
 - Kök neden (önceki yapay zekânın tespiti; yeniden doğrula): `#panel` düşük z-index'te, `#mpot`/`#mpot2` (57), `#ofk5`/`#sabar` (58 `!important`), `#aimx` (70) panelin üstünde kalıyor; `body.mob.calm` ve animasyon değişimleri panel açıkken pırpır ettiriyor. (`style.css`'te `#slotO` 40, `#sabar` 40→58 görülüyor.)
 - Çözüm: tek bir global z-index ölçeği: 1–9 sahne/etiket · 10–29 canlı HUD (hiçbiri 29'u aşmaz) · 30–39 geçici ipucu · 40–59 tam paneller (`#panel` 45, `#slotO` 50, `#boonO`/`#atl7` 52) · 60–89 sistem/hesap/oylama (`#accO` 65, `#rcV` 70, `#cmdO` 80) · 90+ sinematik ve hata.
 - Panel açılışını tek noktadan `body.panel-open` ile yönet; sınıf aktifken `#tsk #mpot #mpot2 #ofk5 #xact #pka #joy #sT` → `visibility:hidden;pointer-events:none;animation:none!important`. Hızlı acil yama: `body:has(#panel:not(.hide))` / `body:has(#slotO:not(.hide))` ile aynı kural.
 - Kabul: telefonda her panel açılışında hiçbir HUD düğmesi görünmez/titremez; panel kapanınca eski yerine döner.
 
-### B. Safari'de (iPad/iPhone) müzik sesi sorunu — ⬜ (araştırılacak)
+### B. Safari'de (iPad/iPhone) müzik sesi sorunu — 🟡 (cihazda doğrulanmadı)
+- ✅ `92_fix10.js`: zindan/patron müziği `setInterval` içinden `play()` ediliyordu; iOS bunu dokunuş dışı sayıp reddediyordu (hata yutuluyordu). İlk dokunuşta iki müzik öğesi sessiz kazançla bir kez çalınıp kilidi açılıyor.
+- ✅ iOS'un `interrupted` AudioContext durumu (arama/kilit/uygulama değişimi) artık dönüşte ve dokunuşta `resume` ediliyor.
+- ⬜ Belirti hâlâ sürüyorsa (kısık/dalgalı ses) Emre'den ayrıntı al; sonraki aday: müziği MediaElementSource yerine doğrudan `<audio>` ile çalmak.
 Hedef: `src/js/76_r1.js` (`MU6`, `mel6`), `src/js/01_util.js` (`auInit`, `AU.m` ana kazanç 0,34), `src/js/59_music.js`, `src/js/59b_bossmusic.js`, `src/js/89_perf10.js`
 - Belirti: Emre, önceki oturumda Safari'de müzik sesinde sorun olduğunu söyledi (tam belirti belirsiz: çok kısık / hiç yok / ses dalgalanması). **Önce Emre'den ne duyduğunu sor.**
 - Kod gerçeği: müzik `<audio>` öğesi → `createMediaElementSource` → `GainNode` → `AU.m` zinciriyle çalıyor (`76_r1.js`). iOS Safari'de MediaElementSource zinciri sessiz kalabilir, `<audio>.volume` iOS'ta işlemez, AudioContext kullanıcı hareketi olmadan `suspended` kalır, sessiz/telefon modunda WebAudio susabilir. Bunlar **hipotez**, hiçbiri bu depoda doğrulanmadı.
 - Çözüm adayları: iOS'ta müziği `AudioBuffer`/`decodeAudioData` ile çal (büyük dosya için parça parça) ya da `<audio>`'yu zincire sokmadan doğrudan çal ve sesi yalnız `gain` ile değil `volume` ile yönet; ilk dokunuşta `AU.ctx.resume()`; `visibilitychange` sonrası yeniden başlatma; ana kazanç ve patron/zindan müziği dengesini Safari'de ayrı kalibre et.
 - Kabul: iPad Safari'de müzik ve efektler birlikte duyulur, ses ayarı çalışır, arka plana alıp dönünce müzik devam eder. Gerçek cihazda test şart.
 
-### C. Kalan cerrahi hızlı kazanımlar (4 dosya) — 🟡
+### C. Kalan cerrahi hızlı kazanımlar (4 dosya) — ✅
 - ✅ Zaten yapıldı (1.0.6 sonrası): sis kamera mesafesine bağlı, mobil bloom kapalı, DPR 1,15/1,5/1,75, APK auto=mid, dokunmatikte gren kapalı, PSys boş kare atlama, dekal materyal havuzu.
-- ⬜ `03_engine.js:88` `updateLights` her karede `DL.slice().sort(...)` tahsis ediyor → sıfır tahsisli tek döngü.
-- ⬜ `style.css`: canlı savaş bildirimlerinden (`#xtip`, `.achT`, `.ach5`) `backdrop-filter:blur` kaldır.
-- ⬜ `ringFx`/`flashFx` materyal üretimini havuzla sınırla.
+- ✅ `updateLights` zaten `89_perf10.js`'te sıfır tahsisli olarak yeniden tanımlı (03'teki sürüm ölü kod).
+- ✅ `backdrop-filter` mobilde zaten kapalı (`style.css` `body.mob #xtip,.achT,.ach5…`).
+- ✅ `ringFx`/`flashFx` havuzlu `fadeMat` kullanıyor.
 
 ---
 

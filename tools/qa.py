@@ -72,7 +72,14 @@ async def run(p, port, name, w, h, mob):
             await ev(f"(()=>{{openPanel('{tab}');return 1}})()")
             await pg.wait_for_timeout(1200)
             await pg.screenshot(path=os.path.join(OUT, f'{name}-{tab}.png'))
+            if mob:
+                # panel açıkken mobil aksiyon düğmeleri görünmemeli (pırpır kilidi, 92_fix10.js)
+                vis = await pg.evaluate("()=>document.body.classList.contains('pnlo10')?['mpot','mpot2','ofk5','tsk','slots'].filter(id=>{const e=document.getElementById(id);return e&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none'}):['pnlo10 yok']")
+                overlaps += [f'panel açıkken görünür: {v}' for v in vis]
             await ev("(()=>{closePanel();return 1})()")
+            await pg.wait_for_timeout(200)
+            if mob and await pg.evaluate("()=>document.body.classList.contains('pnlo10')"):
+                overlaps.append('panel kapandı ama pnlo10 kaldı')
         except Error as e:
             errs.append(f'{tab}: {e}'[:200])
     await b.close()
