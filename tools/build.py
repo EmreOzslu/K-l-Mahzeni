@@ -93,7 +93,32 @@ def changelog():
         f.write('\n'.join(out))
 
 
+def css_check():
+    css = read(os.path.join(SRC, 'style.css'))
+    body = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    depth = 0
+    for ch in body:
+        depth += (ch == '{') - (ch == '}')
+        if depth < 0:
+            sys.exit('hata: style.css içinde fazladan }')
+    if depth:
+        sys.exit(f'hata: style.css içinde {depth} kapanmamış {{')
+
+
+def dup_check(js):
+    """Aynı ada sahip üst düzey const/let iki kez tanımlanırsa derleme kırılır; erkenden yakala."""
+    seen = {}
+    for f in modules():
+        for m in re.finditer(r'^(?:const|let) ([A-Za-z_$][\w$]*)\s*=', read(f), re.M):
+            n = m.group(1)
+            if n in seen and seen[n] != os.path.basename(f):
+                sys.exit(f'hata: {n} hem {seen[n]} hem {os.path.basename(f)} içinde tanımlı')
+            seen[n] = os.path.basename(f)
+
+
 def check(js):
+    css_check()
+    dup_check(js)
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as t:
         t.write('(function(){' + js + '})();')
     try:
@@ -122,7 +147,8 @@ def main():
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(html)
     changelog()
-    print(f'index.html · {len(html)/1e6:.1f} MB · {len(modules())} modül')
+    snd = len(glob.glob(os.path.join(SND, '*.mp3')))
+    print(f'index.html · {len(html)/1e6:.1f} MB · {len(modules())} modül · {snd} harici ses')
 
 
 if __name__ == '__main__':

@@ -90,7 +90,7 @@ const GEN9={
 /* ---------- birleştirici: bir ya da daha çok kısım ---------- */
 function sections9(z,S,list,extra){const L=LG(z,S);masks9(z,S);const n=list.length,top=extra?extra.h:0;const ih=Math.floor((S-4-top)/n);const secs=[],all=[];
  for(let i=0;i<n;i++){/* 0. kısım en altta */const b={x:2,y:2+top+(n-1-i)*ih,w:S-4,h:ih};const r=GEN9[list[i]](L,z,b);secs.push({k:list[i],y0:b.y,y1:b.y+b.h,r});}
- for(let i=1;i<n;i++){const p=secs[i-1].r.e,q=secs[i].r.a;L.line(p.cx,p.cy,q.cx,q.cy,3);const gy=secs[i-1].y0;for(const dx of[-2,2])L.pil(Math.round((p.cx+q.cx)/2)+dx,gy);}
+ z.gates9=[];for(let i=1;i<n;i++){const p=secs[i-1].r.e,q=secs[i].r.a;L.line(p.cx,p.cy,q.cx,q.cy,3);const gy=secs[i-1].y0,gx=Math.round((p.cx+q.cx)/2);for(const dx of[-2,2])L.pil(gx+dx,gy);z.gates9.push({x:gx,y:gy,w:4});}
  for(const s of secs)all.push(...s.r.rooms);z.sec9=secs.map((s,i)=>({n:GEN9N[s.k],y0:s.y0,y1:s.y1,i}));return{L,secs,all};}
 function singleGen9(z,info){const S=70+Math.min(36,info.ri);const k=info.T.g||info.T.k;const{L,secs,all}=sections9(z,S,[k]);z.sec9=null;layoutFinish(z,L,all,0,secs[0].r.e);z.layout9=k;}
 function bigGen9(z,info){const n=info.ri>=4?3:2;const list=info.T.big.slice(3-n);const S=n===3?Math.min(140,104+info.ri):Math.min(118,92+info.ri);

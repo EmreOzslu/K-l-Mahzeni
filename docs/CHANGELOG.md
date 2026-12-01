@@ -2,6 +2,17 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.0.5 · Akış ve cila
+
+- **Girdi tamponu** · Animasyonun ya da takla beklemesinin son 140 ms'sinde bastığın takla/beceri kaybolmaz, izin verilen ilk anda çıkar; takla her zaman önceliklidir.
+- **Akış temposu** · Art arda kesişte 3,5 sn +%12 hareket hızı; çevrende düşman kalmayınca 3 sn sonra +%18 "savaş dışı tempo".
+- **Adil zafer** · Patron ya da Kat Lordu öldüğü an sahnedeki düşman mermileri ve zemin tehlikeleri silinir, 1 sn dokunulmazlık: zafer anında ucuz ölüm yok.
+- **Patron arenası** · Kamera arenada %12 geniş: tüm saldırılar aynı kadrajda okunur.
+- **Ses miksajı** · Aynı ses aynı anda en fazla 3 kez; kritik, nadir düşüş, faz ve kükremede müzik 250 ms hafifçe çekilir.
+- **Devasa kat geçişleri** · Kısımlar arası kapıya meşaleli taş kemer.
+- **Ölüm kaydı** · "Panoya kopyala" düğmesi.
+- **Bakım** · Otomatik kalite kontrol (3 görünüm, hata + HUD çakışma testi), CSS ve yinelenen tanım denetimi, sürüm notları tek kaynaktan.
+
 ## Alfa 1.0.4 · Performans
 
 - **13,5 MB → 2,8 MB** · Oyun dosyası artık sesleri ve müzikleri içinde taşımıyor: 376 ses ayrı dosya olarak arka planda, önce vuruş/arayüz sesleri, sonra diğerleri kademeli yükleniyor. Açılış ve Android WebView belleği belirgin hafifledi; ilk birkaç saniye bazı sesler yedek sentezle çalabilir. Müzik ikinci kez gömülmüyor, dosyadan akıyor.

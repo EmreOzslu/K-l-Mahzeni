@@ -1,4 +1,4 @@
-# HANDOFF · Kül Mahzeni (Alfa 0.9.9)
+# HANDOFF · Kül Mahzeni (Alfa 1.0.5)
 
 Yeni oturum bu dosyayı okuyup soru sormadan devam edebilmeli. Kullanıcı: Emre. Ona Türkçe yaz.
 
@@ -13,10 +13,12 @@ Diablo/Path of Exile tarzı izometrik ARPG, tamamen Türkçe. Hedef platformlar:
 **Depo**
 - `src/js/NN_ad.js`: 103 modül. Ada göre sıralı birleşir; yükleme sırası = dosya sırası.
 - `src/style.css`, `src/template.html`: `/*CSS*/` ve `/*JS*/` yer tutucuları burada.
-- `tools/build.py`: modülleri birleştirir, `vendor/three-r128/` betiklerini gömer, kökteki `index.html`'i yazar.
-  - `--check`: `node --check` ile sözdizimi denetimi.
-  - `--verify`: `index.html` kaynakla aynı mı.
-- `index.html`: derleme çıktısı (~13,5 MB). **Elle düzenleme.**
+- `tools/build.py`: modülleri birleştirir, `vendor/three-r128/` betiklerini gömer, kökteki `index.html`'i yazar, `docs/CHANGELOG.md`'yi `27_v103.js`'ten üretir.
+  - Web/APK çıktısında sesler gömülmez: `01b/01c/58/59/59b` modüllerindeki base64 mp3'ler `assets/snd/<sha1>.mp3`'ye yazılır, JS'te `"@assets/snd/…"` olarak kalır; `89_perf10.js` bunları öncelik sırasıyla `fetch`+decode eder. Müzik `assets/dungeon_music.mp3` / `boss_music.mp3`'ten akar.
+  - `--check`: `node --check` + style.css parantez dengesi + modüller arası yinelenen üst düzey `const/let` taraması.
+  - `--verify`: `index.html` kaynakla aynı mı. `--single YOL`: her şey gömülü tek dosya (artifact için, ~13,5 MB).
+- `tools/qa.py`: Playwright duman testi (yatay mobil, dikey mobil, masaüstü): sayfa hatası ve mobil HUD çakışması arar, `qa_out/`'a görüntü yazar. Yerel Chrome için `KM_CHROME=/usr/bin/google-chrome`.
+- `index.html`: derleme çıktısı (~2,9 MB). **Elle düzenleme.**
 - `assets/`: dokular `tex/`, sesler `vo/`, müzik, `.glb` modeller, sezon görselleri. Çalışma anında göreli yolla yüklenir; taşıma.
 - `sw.js`: önbellek `km-v2`, ağ öncelikli, `cache:'no-cache'`.
 - `manifest.webmanifest`, `icon-*.png`: PWA dosyaları.
@@ -29,10 +31,9 @@ Diablo/Path of Exile tarzı izometrik ARPG, tamamen Türkçe. Hedef platformlar:
 
 **Her değişiklikte**
 1. `src/` içinde düzenle.
-2. `python3 tools/build.py --check`
-3. Tarayıcı testi.
-4. Commit ve push (`index.html` de commit edilir).
-5. Erişim varsa artifact'i yeni `index.html` ile güncelle.
+2. `python3 tools/build.py --check` ve gerekirse `python3 tools/qa.py`
+3. Commit ve push (`index.html`, `assets/snd/`, `docs/CHANGELOG.md` de commit edilir).
+4. Erişim varsa artifact'i `python3 tools/build.py --single /tmp/km.html` çıktısıyla güncelle (web `index.html`'i assets'siz çalışmaz).
 6. Emre'ye kısa özet + gerekirse APK linki.
 
 **Test**
@@ -69,6 +70,7 @@ Diablo/Path of Exile tarzı izometrik ARPG, tamamen Türkçe. Hedef platformlar:
 - `76_r1`, `77_r2`, `78_r3`: öneri turları. `77_r2` İniş Dalları'nı (`ATL7`) içerir.
 - `80_mobile`: mobil HUD, otomasyon `AU9`. `81_online`: kalıcı oda, yeniden bağlanma, açık oda listesi.
 - `84_regions2`: çatılar, patron yolu düşmanları, kısım duyurusu, Ruh Yoldaşı ödülü.
+- **1.0 modülleri:** `85_feel` vuruş tokluğu (`impactFeedback10`, silah ağırlığı duraksaması, 240 ms duraksama tavanı, element ölümleri) ve hasar alma (`takenFx10`, yön yayı, ES kırılması, SIYRILDI, kalp atışı). `86_net10` uzak görünüm birleştirme, arena atomik sıfırlama, i-frame "KAÇTI", arena şeridi, ping noktası, ağ hata rozeti, `KMDIAG10` tanı aracı. `87_portrait` yön (body.port/land, `SET.ori10`, `KMAndroid.setOrientation`), dikey kamera, `layoutMobileHud10` (tek HUD otoritesi: başparmak yayı + iksirler), tek el modu (`SET.oneHand10`). `88_look` kahraman oranları, sınıf siluet kiti, kenar ışığı (`rim10`), koşu eğilmesi, düşman doğuşu. `89_perf10` kademeli ses, sıfır tahsisli ışık, devasa kat dalga yedeği (`z.res10`, profil tavanı 90/120/150), ısınma koruması, F3 performans katmanı. `90_flow10` 140 ms girdi tamponu, akış hızı bonusu, patron ölünce mermi/tehlike temizliği, patron arenasında geniş kamera, ses kanal sınırı ve müzik bastırma, ölüm kaydı kopyalama, kısım geçiş kemerleri (`z.gates9`).
 
 ## 3. Mevcut durum
 **Çalışan**
@@ -84,9 +86,10 @@ Diablo/Path of Exile tarzı izometrik ARPG, tamamen Türkçe. Hedef platformlar:
 - Pet artık 1. bölüm 25. kat ödülü (`P.petUnl`; `maxFloor≥26` olan eski karakterlerde otomatik açık).
 
 **Doğrulanmamış**
-- 0.9.8.4–0.9.9 online değişiklikleri iki gerçek cihazla denenmedi.
-- Devasa katlarda 150–190 düşman var; mobil FPS ölçülmedi.
-- Köy/çimen görünümü cihazda kontrol edilmedi.
+- 0.9.8.4–1.0.x online değişiklikleri iki gerçek cihazla denenmedi (sahte uzak oyuncuyla test edildi).
+- Dikey mod ve tek el modu gerçek telefonda denenmedi (393x851 öykünmesiyle test edildi).
+- Devasa katlar artık profil tavanıyla (90/120/150) çalışıyor; gerçek cihaz FPS'i ölçülmedi.
+- Harici seslerin APK WebViewAssetLoader üzerinden fetch'i cihazda denenmedi.
 - Emre Firestore kurallarını konsola yapıştırmalı:
   - `users`: kişi yalnız kendi belgesine erişir.
   - `echoes`: giriş yapan okur, uid + m≤80 ile oluşturur.
@@ -108,16 +111,15 @@ Diablo/Path of Exile tarzı izometrik ARPG, tamamen Türkçe. Hedef platformlar:
 
 ## 5. Bilinen sorunlar
 - Uzak oyuncu modeli en fazla 700 ms'de bir yeniden kurulur; hızlı eşya değişiminde bir an eski görünüm kalabilir.
-- Oylama kumandada A/B ile cevaplanıyor; savaş sırasında yanlışlıkla kabul riski var.
 - Devasa katlarda biyom süsü yok; tek kısımlı katlarda var.
+- İlk birkaç saniye bazı sesler yedek sentezle çalar (harici sesler arka planda yükleniyor).
+- Oylama kumandada LB+RB / LT+RT; ilk 600 ms kilitli.
 - Artifact sürümünde indirme linkleri çalışmaz (görüntüleyici izin vermiyor). GitHub sürümü etkilenmez.
 
 ## 6. Sıradaki adımlar (öncelik sırasıyla)
-1. İki gerçek cihazla online test; çıkan sorunları düzelt.
-2. Devasa katlarda mobil FPS. Kasarsa düşman sınırını düşür (`84_regions2`, `spawnZone` sınırı 150) ya da `LOD5` N değerini küçült.
-3. Cihazda köy/şehir/orman görsel cilası: çatı, çimen, çit, tarla.
-4. Devasa katlarda kısım başına biyom süsü; kısım geçişlerine kapı/kemer modeli.
-5. Emre'den gelecek yeni istekler.
+1. Gerçek cihazda: iki telefonla online, dikey/tek el modu, harici seslerin APK'da yüklenmesi.
+2. 30 maddelik listeden yapılmayanlar (bkz. CHANGELOG 1.0.1–1.0.5 ve aşağı): PvP dead-reckoning ve CC azalan süre, Voronoi dokunma çözümleyici, anatomik rig baştan yazımı, 3 adımlı kombo ve sınıfa özel takla, düşman/patron yeniden modelleme, zemin chunk'lama ve InstancedMesh dekor birleştirme, hasar sayıları DOM havuzu, eşya kademe/özellik derinliği (P25), üretim olasılık tablosu ve merhamet (P26), antrenman kuklası DPS ölçer genişletmesi (P27), Uber patron kademesi ve antrenman denemesi (P29), kodeks formül ansiklopedisi (P30).
+3. Emre'den gelecek yeni istekler.
 
 ## 7. Emre'nin tercihleri ve kuralları
 **İletişim**
