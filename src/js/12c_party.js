@@ -45,7 +45,7 @@ const IDELAY=110;
 function snapPush(r,m){const now=performance.now();r.buf=r.buf||[];const last=r.buf[r.buf.length-1];if(last&&Math.hypot(m.x-last.x,m.z-last.z)>12)r.buf.length=0;r.buf.push({t:now,x:m.x,z:m.z,f:m.f});if(r.buf.length>12)r.buf.shift();}
 function snapAt(r){const b=r.buf;if(!b||!b.length)return null;const T=performance.now()-IDELAY;if(T<=b[0].t)return b[0];
  for(let i=b.length-1;i>0;i--){const a=b[i-1],c=b[i];if(T>=a.t&&T<=c.t){const k=(T-a.t)/Math.max(1,c.t-a.t);return{x:lerp(a.x,c.x,k),z:lerp(a.z,c.z,k),f:a.f+angDiff(c.f,a.f)*k};}}
- const L=b[b.length-1],P2=b[b.length-2];if(!P2)return L;const ex=Math.min(.18,(T-L.t)/1000),dt=Math.max(.001,(L.t-P2.t)/1000);return{x:L.x+(L.x-P2.x)/dt*ex,z:L.z+(L.z-P2.z)/dt*ex,f:L.f};}
+ const L=b[b.length-1],P2=b[b.length-2];if(!P2)return L;const ex=Math.min(.12,(T-L.t)/1000),dt=Math.max(.001,(L.t-P2.t)/1000);return{x:L.x+(L.x-P2.x)/dt*ex,z:L.z+(L.z-P2.z)/dt*ex,f:L.f};}
 /* ---- parti çerçeveleri (sol) ---- */
 let PF_T=0;
 function partyFrames(dt){let el=$('#pfrm');if(!NET.on||!Object.keys(NET.remote).length){if(el)el.classList.add('hide');return;}

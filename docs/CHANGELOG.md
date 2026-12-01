@@ -2,6 +2,18 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.0.6 · İnsansı iskelet
+
+- **Diz ve dirsek** · Bacaklar artık uyluk → diz → baldır+çizme, kollar omuz → dirsek → ön kol+eldiven olarak iki parçalı; eklemlerde zırhlı kapak. "Kule/tek parça figür" görünümü gitti. Eski sistemlerin kullandığı tüm parça adları korundu.
+- **İnsansı koşu** · Salınım fazında diz 45–65° bükülür, bekleyişte hafif kırık; dirsekler ritmik bükülü sallanır; kalça ve göğüs zıt döner (kontrapost), gövde öne eğilir, dönüşte viraja yatar; bükük dizle ayak zemine oturur.
+- **Yumuşak geçişler** · Tüm eklemler hedef açıya sönümlü yayla gider: bekleme/koşu/saldırı/takla arasında küt sıçrama yok; saldırıda harmanlama hızlanır, kırbaç etkisi kalır.
+- **Canlı bekleme ve sınıf duruşları** · Nefes, omuz mikro hareketi, etrafı süzen baş. Şövalye ağır gard, Cadı asayı/küreyi dengeli tutar, Avcı alçak çevik, Rahip tırpanı omzunda, Arbaletçi nişan hattında.
+- **3'lü kombo** · Temel saldırı 0,9 sn içinde tekrarlanınca: sağ kesik → sol ters kesik → ağır çapraz bitirici. Koşarken atış/büyüde bacaklar koşu yönünde kalır, üst gövde hedefe döner.
+- **Yırtmaçlı cübbe** · Cadı, Rahip ve Rahibe cübbesi tek parça koni değil: ön, arka, sol, sağ 4 sarkan panel, aralarında yürüyüş yırtmaçları. Bacak itme çözücüsü öne adımda ön paneli, geriye adımda arka paneli bacağın 8° ötesine iter: ayak artık kumaştan dışarı fırlamaz.
+- **Kumaş fiziği** · Etek panelleri ve pelerin yay-sönümleyiciyle sallanır: koşunca geriye savrulur, alt kısım gecikmeli takip eder, hızlı dönüşte ters yöne savrulur, dururken hafif esinti, sıçrayınca aşağı çekilip inince havalanır; pelerin sırta asla girmez. Uzaktaki karakterlerde kumaş 20 Hz.
+- **Dikey kamera %24 daha uzak**.
+- **Kodeks → Formüller** · Zırhın darbe büyüklüğüne göre azalan etkisi (senin zırhınla örnek tablo), direnç, kaçınma şansı, enerji kalkanı, hasar çarpanları, durum etkileri ve diyar kuralları.
+
 ## Alfa 1.0.5 · Akış ve cila
 
 - **Girdi tamponu** · Animasyonun ya da takla beklemesinin son 140 ms'sinde bastığın takla/beceri kaybolmaz, izin verilen ilk anda çıkar; takla her zaman önceliklidir.

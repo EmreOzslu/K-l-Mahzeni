@@ -1,4 +1,4 @@
-# HANDOFF · Kül Mahzeni (Alfa 1.0.5)
+# HANDOFF · Kül Mahzeni (Alfa 1.0.6)
 
 Yeni oturum bu dosyayı okuyup soru sormadan devam edebilmeli. Kullanıcı: Emre. Ona Türkçe yaz.
 
@@ -70,7 +70,7 @@ Diablo/Path of Exile tarzı izometrik ARPG, tamamen Türkçe. Hedef platformlar:
 - `76_r1`, `77_r2`, `78_r3`: öneri turları. `77_r2` İniş Dalları'nı (`ATL7`) içerir.
 - `80_mobile`: mobil HUD, otomasyon `AU9`. `81_online`: kalıcı oda, yeniden bağlanma, açık oda listesi.
 - `84_regions2`: çatılar, patron yolu düşmanları, kısım duyurusu, Ruh Yoldaşı ödülü.
-- **1.0 modülleri:** `85_feel` vuruş tokluğu (`impactFeedback10`, silah ağırlığı duraksaması, 240 ms duraksama tavanı, element ölümleri) ve hasar alma (`takenFx10`, yön yayı, ES kırılması, SIYRILDI, kalp atışı). `86_net10` uzak görünüm birleştirme, arena atomik sıfırlama, i-frame "KAÇTI", arena şeridi, ping noktası, ağ hata rozeti, `KMDIAG10` tanı aracı. `87_portrait` yön (body.port/land, `SET.ori10`, `KMAndroid.setOrientation`), dikey kamera, `layoutMobileHud10` (tek HUD otoritesi: başparmak yayı + iksirler), tek el modu (`SET.oneHand10`). `88_look` kahraman oranları, sınıf siluet kiti, kenar ışığı (`rim10`), koşu eğilmesi, düşman doğuşu. `89_perf10` kademeli ses, sıfır tahsisli ışık, devasa kat dalga yedeği (`z.res10`, profil tavanı 90/120/150), ısınma koruması, F3 performans katmanı. `90_flow10` 140 ms girdi tamponu, akış hızı bonusu, patron ölünce mermi/tehlike temizliği, patron arenasında geniş kamera, ses kanal sınırı ve müzik bastırma, ölüm kaydı kopyalama, kısım geçiş kemerleri (`z.gates9`).
+- **1.0 modülleri:** `85_feel` vuruş tokluğu (`impactFeedback10`, silah ağırlığı duraksaması, 240 ms duraksama tavanı, element ölümleri) ve hasar alma (`takenFx10`, yön yayı, ES kırılması, SIYRILDI, kalp atışı). `86_net10` uzak görünüm birleştirme, arena atomik sıfırlama, i-frame "KAÇTI", arena şeridi, ping noktası, ağ hata rozeti, `KMDIAG10` tanı aracı. `87_portrait` yön (body.port/land, `SET.ori10`, `KMAndroid.setOrientation`), dikey kamera, `layoutMobileHud10` (tek HUD otoritesi: başparmak yayı + iksirler), tek el modu (`SET.oneHand10`). `88_look` kahraman oranları, sınıf siluet kiti, kenar ışığı (`rim10`), koşu eğilmesi, düşman doğuşu. `89_perf10` kademeli ses, sıfır tahsisli ışık, devasa kat dalga yedeği (`z.res10`, profil tavanı 90/120/150), ısınma koruması, F3 performans katmanı. `90_flow10` 140 ms girdi tamponu, akış hızı bonusu, patron ölünce mermi/tehlike temizliği, patron arenasında geniş kamera, ses kanal sınırı ve müzik bastırma, ölüm kaydı kopyalama, kısım geçiş kemerleri (`z.gates9`). `91_rig10` insansı iskelet: `splitLimb10` uzuvları diz/dirsekten böler (birleşik kahraman geometrisini üçgen ağırlık merkezine göre ikiye ayırır, `GEO_CACHE10`), takma adlar `thighL/R kneeL/R shinL/R upperArmL/R elbowL/R forearmL/R pelvis waist`; `robePanels10` cübbeli sınıflarda kapalı eteği gizleyip 4 panelli yırtmaçlı etek kurar; `animRig` sarmalayıcısı sönümlü harmanlama (`sm10`), diz/dirsek, kontrapost, sınıf duruşları (`STANCE10`), 3'lü kombo, üst gövde ayrışması ve `clothStep10` (bacak itme çözücüsü + yay-sönümleyici pelerin/etek, uzakta 20 Hz). Kodeks 'Formüller' sekmesi de burada. Dikey kamera `87_portrait`'te `K=1.24` ile uzaklaştırılır.
 
 ## 3. Mevcut durum
 **Çalışan**
@@ -118,7 +118,7 @@ Diablo/Path of Exile tarzı izometrik ARPG, tamamen Türkçe. Hedef platformlar:
 
 ## 6. Sıradaki adımlar (öncelik sırasıyla)
 1. Gerçek cihazda: iki telefonla online, dikey/tek el modu, harici seslerin APK'da yüklenmesi.
-2. 30 maddelik listeden yapılmayanlar (bkz. CHANGELOG 1.0.1–1.0.5 ve aşağı): PvP dead-reckoning ve CC azalan süre, Voronoi dokunma çözümleyici, anatomik rig baştan yazımı, 3 adımlı kombo ve sınıfa özel takla, düşman/patron yeniden modelleme, zemin chunk'lama ve InstancedMesh dekor birleştirme, hasar sayıları DOM havuzu, eşya kademe/özellik derinliği (P25), üretim olasılık tablosu ve merhamet (P26), antrenman kuklası DPS ölçer genişletmesi (P27), Uber patron kademesi ve antrenman denemesi (P29), kodeks formül ansiklopedisi (P30).
+2. 30 maddelik listeden yapılmayanlar (bkz. CHANGELOG 1.0.1–1.0.5 ve aşağı): Voronoi dokunma çözümleyici, sınıfa özel takla animasyonları, düşman/patron yeniden modelleme, zemin chunk'lama ve InstancedMesh dekor birleştirme, hasar sayıları DOM havuzu, eşya kademe/özellik derinliği (P25), üretim olasılık tablosu ve merhamet (P26), antrenman kuklası DPS ölçer genişletmesi (P27), Uber patron kademesi ve antrenman denemesi (P29), patlayan düşmanı dondurup ölüm patlamasını iptal etme (P24), PvP'de CC azalan süresi (oyuncuya CC uygulanmadığı için şu an gereksiz).
 3. Emre'den gelecek yeni istekler.
 
 ## 7. Emre'nin tercihleri ve kuralları

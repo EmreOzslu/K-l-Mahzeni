@@ -10,14 +10,12 @@ function classKit10(r,o){const C=o.cls;if(!C||!r.chest||!r.hips)return;const ch=
   for(const[a,sd]of[[r.armL,-1],[r.armR,1]]){if(!a)continue;add(cap,st,a,sd*.02,.02,0,.2,.15,.21,0,0,sd*.35);add(cap,st,a,sd*.03,-.06,0,.17,.11,.18,0,0,sd*.5);add(box,tr,a,sd*.04,.06,0,.035,.02,.3,0,0,sd*.35);}
   add(ring,st,ch,0,.69,0,.17,.12,.15);/* yaka/gorget */}
  else if(C==='cadi'){const rb=M(0x23305a,{r:.85}),tr=M(0x9a7a3a,{m:.6,r:.4});const hgt=leg+.04;
-  r.robe10=add(cone,rb,hp,0,-hgt/2+.02,0,.36,hgt,.32);add(ring,tr,hp,0,-hgt+.06,0,.37,.05,.33);
   add(ring,rb,ch,0,.7,-.02,.2,.2,.17,-.25,0,0);/* yüksek yaka */}
  else if(C==='avci'){const cl=M(0x26301e,{r:.9,ds:1}),lt=M(0x4a3420,{r:.75});
   const pl=lg10('half',()=>{const g=new THREE.PlaneGeometry(1,1,1,4);g.translate(0,-.5,0);return g;});const c=add(pl,cl,ch,-.12,.66,-.17,.3,.78,1,.08,0,.18);c.material.side=THREE.DoubleSide;
   const q=add(cyl,lt,ch,.1,.38,-.2,.06,.42,.06,.25,0,-.35);for(let i=0;i<4;i++)add(box,M(0xd8c8a0),ch,.13+i*.012-.02,.64,-.25+i*.01,.012,.16,.012,.25,0,-.35);
   add(box,lt,ch,0,.3,.17,.36,.035,.03,0,0,.62);}
  else if(C==='rahip'){const rb=M(0x4a0e10,{r:.85}),bn=M(0xd8ccb0,{r:.7});const hgt=leg+.02;
-  r.robe10=add(cone,rb,hp,0,-hgt/2+.04,0,.33,hgt,.3);
   for(const[a,sd]of[[r.armL,-1],[r.armR,1]]){if(!a)continue;add(cap,bn,a,sd*.02,.03,0,.17,.1,.17);for(let i=0;i<3;i++)add(spk,bn,a,sd*(.06+i*.05),.1+i*.01,(i-1)*.06,.025,.14-i*.02,.025,0,0,-sd*(.35+i*.25));}
   add(spk,bn,ch,0,.9,-.08,.03,.16,.03,-.3,0,0);}
  else if(C==='arbalet'){const lt=M(0x5a3a1e,{r:.7}),br=M(0xa8843a,{m:.85,r:.35});

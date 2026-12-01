@@ -10,7 +10,7 @@ addEventListener('resize',()=>{oriClass10();setTimeout(()=>{try{hudLayout();}cat
 addEventListener('orientationchange',()=>{try{if(typeof relAll9==='function')relAll9();}catch(e){}setTimeout(()=>{oriClass10();try{resize();hudLayout();}catch(e){}},260);});
 oriClass10();setTimeout(oriApply10,1500);
 /* --- kamera: dikeyde karakter ekranın üst-orta %44'ünde; alttaki başparmak alanı boş kalır --- */
-{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(PT10.port&&MODE==='play'){const off=2.6*cam.zoom*(document.body.classList.contains('mob')?.81:1);camera.position.z+=off;camera.lookAt(cam.x+cam.px*.6,0,cam.z+off+cam.pz*.6);}}catch(e){}return r;};}
+{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(PT10.port&&MODE==='play'){const K=1.24;const off=2.6*K*cam.zoom*(document.body.classList.contains('mob')?.81:1);const tx=cam.x+cam.px*.6,tz=cam.z+off+cam.pz*.6;camera.position.x=tx+(camera.position.x-tx)*K;camera.position.y*=K;camera.position.z=tz+(camera.position.z+off-tz)*K;camera.lookAt(tx,0,tz);}}catch(e){}return r;};}
 /* --- dokunmatik HUD: tek otorite. Başparmak yayı + iksirler + harita koridoru --- */
 function layoutMobileHud10(){try{if(HMODE!=='touch'||!document.body.classList.contains('mob'))return;const vw=innerWidth,vh=innerHeight,cs=getComputedStyle(document.documentElement);
  const sr=parseFloat(cs.getPropertyValue('--sr'))||0,sb=Math.max(parseFloat(cs.getPropertyValue('--sbp'))||0,0);const port=isPort10();const u=Math.max(.82,Math.min(1.15,Math.min(vw,vh)/400));
