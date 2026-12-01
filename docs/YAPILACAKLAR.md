@@ -47,7 +47,9 @@ Hedef: `src/style.css`, `src/template.html`, `src/js/09_ui.js`, `09b_hud.js`, `0
 - Not: görsel varlıkları Emre ya da dış araçlar üretir; ben üretemem. Çerçeve/ikon yokken sistem çalışmalı.
 - Kabul: tüm paneller çerçeveli görünür, eksik dosyada oyun bozulmaz; 25/50. katta kart açılır.
 
-### E. Süper hareketleri sınıf becerisine dönüştürme (`#sabar` / `#sarad` kalksın) — ⬜
+### E. Süper hareketleri sınıf becerisine dönüştürme (`#sabar` / `#sarad` kalksın) — ✅ (`99b_capstone10.js`)
+- ✅ Her sınıfın 5 süper hareketi (animasyon/efekt/ses aynen `SA_ARCH`) beceri ağacında Lv 24/28/32/36/40 nihai beceri: bedel 45–65, bekleme 11–16 sn, `attack/spell + area` etiketleri (destek taşı uyumlu). Kumanda süper çarkı, `#sabar`, 5–9 tuşları ve kombo ile otomatik tetikleme kapandı (aynı hareket iki yoldan çıkmasın).
+- ⬜ Uzak oyunculara nihai becerinin özel efekti yalnız sonuç olarak gidiyor (`SA_ARCH` ağdan yayınlanmıyordu, eskisi gibi).
 Hedef: `02b_data.js`, `07_combat.js`, `07b_skills.js`, `19_ascend.js`, `26_action.js`, `29_godhood.js`, `11_pad.js`, `style.css`
 - Konsolda sağ tuşla açılan `#sarad` radyal çarkı ve `#sabar` çubuğu kalkar.
 - Her sınıfın süper hareketi (animasyon, VFX, ses aynen) o sınıfın `SKILLS` ağacına ileri seviyede (Lv ~24/32/40) **nihai beceri** olarak taşınır: 45–65 kaynak, 10–16 sn bekleme, destek taşı ve mühür uyumlu.
