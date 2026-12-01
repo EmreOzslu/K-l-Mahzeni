@@ -1378,6 +1378,7 @@ body.mob.mh9 #xact button{width:36px!important;height:36px!important}
 #orb9{bottom:auto}
 body.mh9 #lootlog .ll{white-space:normal;text-align:right;max-width:44vw}
 #orb9{transform-origin:0 0!important}
+#orb9{opacity:.65}
 
 </style>
 </head>
@@ -11251,10 +11252,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.7';
+const KMVER='0.9.7.1';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.7 · Yerleşim</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.7.1</div>
+ <ul><li><b>Mobil</b> · Can/mana küreleri %8 aşağıda, %20 küçük, %35 daha saydam.</li></ul><div class="s">Alfa 0.9.7 · Yerleşim</div>
  <ul><li><b>Mobil</b> · Küreler sol üstte (analog alanı boş), bildirimler harita ile savaş tuşları arasında, çanta/OTO haritanın soluna; yeni sürüm artık önbellekte takılı kalmıyor.</li></ul><div class="s">Alfa 0.9.6 · Mobil Rahatlık</div>
  <ul><li><b>Sade mobil HUD</b> · Can/mana küreleri sol kenarda, alt bar ve flasklar kalktı, çanta harita sütununda; savaş tuşları %60 saydam.</li><li><b>Otomatik kuşanma</b> · Daha iyi eşya gelince kendiliğinden giyilir.</li><li><b>20 parçalı savaş otomasyonu</b> · Temel saldırı, yaklaşma, alan/tek hedef/güçlendirme/çağrı/lanet becerileri, küme nişanı, elit önceliği, işaretli alandan ve kuşatmadan takla, Öfke Kalbi, boss hazırlığı, sandık açma, çanta temizliği. Harita yanındaki OTO düğmesiyle aç/kapat.</li></ul><div class="s">Alfa 0.9.5 · Kontrol Düzeltmesi</div>
  <ul><li><b>Dokunmatik</b> · Android tarayıcıda joystick ve basılı becerilerin kopması/donması düzeltildi; takılı kalan tuşlar için güvenlik ağı (parmak kalkınca, odak kaybında, tam ekran geçişinde her şey bırakılır).</li></ul><div class="s">Alfa 0.9.4 · Üç Tur</div>
@@ -14038,7 +14040,7 @@ const MOB9=()=>document.body.classList.contains('mob');
 function mobHud9(){try{const on=MOB9()&&HMODE==='touch';document.body.classList.toggle('mh9',on);if(!on)return;
  let c=$('#orb9');if(!c){c=document.createElement('div');c.id='orb9';$('#hud').appendChild(c);}
  for(const id of['oH','oM']){const o=$('#'+id);if(o&&o.parentNode!==c)c.appendChild(o);}
- const vh=innerHeight,sz=Math.max(52,Math.min(76,vh*.15)),k=sz/176;c.style.transform=`scale(${k})`;c.style.height=(176*2+30)+'px';const pl=$('#plate');const pb=pl?pl.getBoundingClientRect().bottom:60;c.style.top=Math.round(Math.max(56,pb+8))+'px';c.style.bottom='auto';document.documentElement.style.setProperty('--xt9',Math.round(Math.max(56,pb+8))+'px');
+ const vh=innerHeight,sz=Math.max(52,Math.min(76,vh*.15))*.8,k=sz/176;c.style.transform=`scale(${k})`;c.style.height=(176*2+30)+'px';const pl=$('#plate');const pb=pl?pl.getBoundingClientRect().bottom:60;c.style.top=Math.round(Math.max(56,pb+8)+vh*.08)+'px';c.style.bottom='auto';document.documentElement.style.setProperty('--xt9',Math.round(Math.max(56,pb+8))+'px');
  const oH=$('#oH'),oM=$('#oM');if(oH)oH.style.cssText='left:0;top:0;width:176px;height:176px';if(oM)oM.style.cssText='left:0;top:206px;width:176px;height:176px';
  let b=$('#bInv9');if(!b){b=document.createElement('button');b.className='dia';b.id='bInv9';b.setAttribute('aria-label','Çanta');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 13H4L5 8zm2 0h4V6a2 2 0 0 0-4 0z" fill="currentColor"/></svg>';b.style.cssText='left:-30px;top:55px';b.onclick=()=>togglePanel('inv');$('#mmw').appendChild(b);}
  let a=$('#bAuto9');if(!a){a=document.createElement('button');a.className='dia';a.id='bAuto9';a.setAttribute('aria-label','Otomasyon');a.innerHTML='<b>OTO</b>';a.style.cssText='left:-30px;top:100px';a.onclick=()=>{SET.auto9=SET.auto9===false;saveSet();au9Chip();llPush(SET.auto9===false?'⏸ Savaş otomasyonu kapalı':'▶ Savaş otomasyonu açık');};$('#mmw').appendChild(a);}
