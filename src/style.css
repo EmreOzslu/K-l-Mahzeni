@@ -1512,3 +1512,5 @@ body.port.mob.pnlo10 #pst10{display:none!important}
 #rpb10{position:fixed;right:calc(var(--sr,0px) + 108px);top:calc(var(--st,0px) + 112px);width:34px;height:34px;z-index:8;color:#7fe0ff;font-size:16px}
 body.port.mob #ntm10{top:calc(var(--st,0px) + 110px)}
 body.pnlo10 :is(#rpb10,#ntm10){display:none!important}
+/* 99k_prolog10 */
+#pro10{position:fixed;right:calc(var(--sr,0px) + 12px);bottom:calc(var(--sb,0px) + 12px);z-index:30;opacity:.7}

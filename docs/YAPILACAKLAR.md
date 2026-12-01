@@ -21,7 +21,7 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 - İskelet (§1): ayrı `waist`/`footL/R`, `LatheGeometry` gövde · Güç eğrisi Lv 1–20 (ölçüm testi önce)
 
 **⬜ Kalanlar (öncelik sırası)**
-1. 2 dk oynanabilir prolog (P1) — yeni `92+` modül, mevcut `say()`/`42_vo` ile
+1. 🟡 Prolog: oynanabilir akış ✅ (`99k_prolog10`); sinematik kamera ve seslendirme kaldı
 2. 🟡 3B arazi: temel yükseklik/basamak ✅; uçurum, köprü, doğal kaya ve açık dünya (F) kaldı
 3. Co-op etkinlikleri: Kül Yarığı, Lanetli Sunak (P2)
 4. EKSIKLER mimari: ✅ hata kaydı (#5, `99i_safe10`: Ayarlar → "Hata kaydını kopyala") · ✅ kayıt yedeği (#6: 3 dk'da bir sağlam kopya, bozuk kayıtta otomatik geri yükleme; tam şema göçü ⬜) · ⬜ ulaşılabilirlik/kumanda testlerinin `qa.py`'ye taşınması (#4)
@@ -214,7 +214,8 @@ Hedef: `03_engine.js`, `17_gfx.js`, `75_biomes.js`, `style.css`
    - Kabul: Orta profilde 1080p telefonda duvar kenarları ve karo birleşimleri yakın çekimde basamaklı/çatlak görünmüyor; FPS 60'ta kalıyor (MSAA maliyeti `F3` katmanıyla ölçülür).
 - Kabul: telefon ekran görüntüsünde karakter ve 8 birim çevresi sisle solmuyor; metal zırh MID profilde de yansıma alıyor.
 
-## P1 — 2 dakikalık oynanabilir prolog (şehir öncesi organik giriş) — ⬜
+## P1 — 2 dakikalık oynanabilir prolog (şehir öncesi organik giriş) — 🟡
+- ✅ (`99k_prolog10.js`) Yeni karakter (Sv 1, çevrimdışı) Kül Yolu'nda başlar: anlatıcı → tek yavaş Çürümüş → telgraflı Mezar Devi (takla/iksir ipucu) → Kül Kalesi Kapısı → kale; ölüm yok, "Prologu atla" düğmesi, bir kez (`PERSIST: prolog10`). ⬜ Sinematik kamera kayışı, seslendirme, özel engebeli patika ve barikat.
 Hedef: yeni `src/js/92_prologue.js` (son numara), `42_vo.js`, `10_main.js`, `73_front.js`, `45_town3.js`
 
 1. **Kurgu:** Kül Yağmurları başlamış; ekipmanı kırık, yorgun bir sürgün Kül Kalesi'ne varmak üzere, yıkık Kül Yolu geçidinde başlar. Kısa, vurucu Türkçe seslendirme (`42_vo.js`): kale düşmek üzere, mahzenler uyanıyor, neden kapıdan girdiği.
