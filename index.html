@@ -1390,6 +1390,16 @@ body.mh9 #xtip b{font-size:11px!important}body.mh9 #xtip span{font-size:12px!imp
 body.mh9 #cmbfx{top:56%!important}body.mh9 #cmbfx b{font-size:clamp(16px,3vw,26px)!important}body.mh9 #cmbfx small{font-size:9px!important}
 body.mh9 .lbl{opacity:.72;font-size:9.5px!important}body.mh9 .lbl.dim9{opacity:.18!important}
 body.mh9 #sT{position:fixed!important;z-index:9}
+body.mh9 #lootlog{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34%);mask-image:linear-gradient(180deg,transparent 0,#000 34%);gap:1px}
+body.mh9 #lootlog .ll9{animation:ll9in .9s cubic-bezier(.2,.7,.2,1);transition:opacity .9s,transform .9s;background:rgba(10,6,4,.32)}
+body.mh9 #lootlog .ll9.out{opacity:0;transform:translateY(-4px)}
+@keyframes ll9in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* başarım kutuları: yatay, ince, %20 daha saydam */
+.achT{display:flex!important;align-items:baseline;gap:10px;flex-wrap:nowrap;white-space:nowrap;max-width:78vw;padding:6px 16px!important;text-align:left!important;background:linear-gradient(90deg,rgba(42,28,12,.74),rgba(18,10,5,.74))!important;border-color:rgba(255,208,96,.7)!important;box-shadow:0 0 18px rgba(255,176,48,.25),0 6px 18px rgba(0,0,0,.5)!important;backdrop-filter:blur(2px)}
+.achT small{letter-spacing:.2em!important}.achT b{display:inline!important;font-size:15px!important}.achT span,.achT i{display:inline!important;overflow:hidden;text-overflow:ellipsis;margin:0!important}
+.ach5{padding:6px 14px!important;gap:8px!important;max-width:78vw;white-space:nowrap;background:linear-gradient(90deg,rgba(26,16,8,.74),rgba(42,26,10,.74))!important;border-color:rgba(208,160,64,.7)!important;backdrop-filter:blur(2px)}
+.ach5 i{font-size:18px!important}.ach5>div{display:flex;align-items:baseline;gap:8px;overflow:hidden}.ach5 small,.ach5 b{display:inline!important}.ach5 b{font-size:14px!important}.ach5 span{overflow:hidden;text-overflow:ellipsis}
+body.mob .achT,body.mob .ach5{top:calc(var(--st,0px) + 56px)!important}
 
 </style>
 </head>
@@ -11263,10 +11273,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.7.2';
+const KMVER='0.9.7.3';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.7.2</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.7.3</div>
+ <ul><li><b>Bildirimler</b> · Mobilde sağdaki şerit yavaş akar, satırlar ~10 sn kalır ve üstte yumuşakça silinir. Başarım kutuları yatay, ince ve %20 daha saydam.</li></ul><div class="s">Alfa 0.9.7.2</div>
  <ul><li><b>Mobil ferahlık</b> · İnce kenar kızarmaları, küçük ve saydam ipucu/kombo yazıları, tuşların üstüne düşen etiketler soluk, portal tuşu haritanın sağ altında; savaş otomasyonu artık varsayılan kapalı, Ayarlar ya da OTO ile açılır.</li></ul><div class="s">Alfa 0.9.7.1</div>
  <ul><li><b>Mobil</b> · Can/mana küreleri %8 aşağıda, %20 küçük, %35 daha saydam.</li></ul><div class="s">Alfa 0.9.7 · Yerleşim</div>
  <ul><li><b>Mobil</b> · Küreler sol üstte (analog alanı boş), bildirimler harita ile savaş tuşları arasında, çanta/OTO haritanın soluna; yeni sürüm artık önbellekte takılı kalmıyor.</li></ul><div class="s">Alfa 0.9.6 · Mobil Rahatlık</div>
@@ -14129,6 +14140,9 @@ setInterval(sT9,1500);setTimeout(sT9,400);
 /* savaş tuşlarının üstüne düşen dünya etiketleri soluklaşır */
 setInterval(()=>{if(!document.body.classList.contains('mh9'))return;let top=1e9,left=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(!r.width)continue;top=Math.min(top,r.top);left=Math.min(left,r.left);}
  for(const l of document.querySelectorAll('#labels .lbl')){const r=l.getBoundingClientRect();l.classList.toggle('dim9',r.right>left-10&&r.bottom>top-10);}},250);
+/* mobil bildirim şeridi: satırlar yavaş akar, ~10 sn kalır, üstte yumuşakça silinir */
+{const _ll=llPush;llPush=function(h){if(!document.body.classList.contains('mh9'))return _ll.apply(this,arguments);try{const d=document.createElement('div');d.className='ll ll9';d.innerHTML=h;LLOG.appendChild(d);
+ while(LLOG.children.length>14)LLOG.removeChild(LLOG.firstChild);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),900);},10000);}catch(e){}};}
 
 })();
 </script>
