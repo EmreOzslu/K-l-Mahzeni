@@ -144,3 +144,4 @@
 | `99e_fix10.js` | 1.0.7+ · Hata düzeltmeleri: arenada rakibin üstüne yapışık görünen "Rakip" vekil zombisi; görünmez pencere yüzünden takılı kalan oyun duraklatması | 1 |
 | `99f_light10.js` | 1.0.7+ · Işık: bölge/kısım geçişinde sis, gök, yönlü ışık 1,5 sn harmanlanır (sıçrama yok); oyuncu çevresinde sıcak kor, ortamda soğuk ay dolgusu | 2 |
 | `99g_port10.js` | 1.0.7+ · Dikey mobil: büyük can/kaynak küreleri yerine profil kartı ile harita arasında ince şerit; harita küçülür → üst HUD ekranın ~%10'u | 1 |
+| `99h_ntf10.js` | 1.0.7+ · Üç katmanlı bildirim + Parti toplanma işareti (Rally Ping) | 5 |

@@ -1503,3 +1503,12 @@ body.tv10 :is(#touch,#joy,#tsk,#mpot,#mpot2,#aimx,#ofk5,#xact,#pka,#sT,#orb9,#tp
 body.port.mob #orb9{display:none!important}
 body.port.mob #mmw{transform:scale(.36)!important;transform-origin:top right!important}
 body.port.mob.pnlo10 #pst10{display:none!important}
+/* 99h_ntf10: kritik üst şerit, orta kompakt şerit, toplanma işareti oku */
+#ntc10{position:fixed;left:50%;top:calc(var(--st,0px) + 56px);transform:translate(-50%,-14px);z-index:62;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;padding:6px 18px;border-radius:4px;background:linear-gradient(90deg,transparent,rgba(14,8,4,.88) 18%,rgba(14,8,4,.88) 82%,transparent);border-top:1px solid var(--c);border-bottom:1px solid var(--c);white-space:nowrap;max-width:90vw}
+#ntc10.on{opacity:1;transform:translate(-50%,0)}#ntc10 b{font:700 14px Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--c);text-shadow:0 0 10px var(--c)}
+#ntm10{position:fixed;right:calc(var(--sr,0px) + 10px);top:calc(var(--st,0px) + 160px);z-index:27;display:flex;flex-direction:column;gap:4px;pointer-events:none;align-items:flex-end}
+#ntm10 .nm{font-size:11px;padding:3px 9px;border-radius:3px;background:rgba(10,8,6,.72);border-left:2px solid var(--c);color:#e8f6ff;transition:opacity .4s}#ntm10 .nm.out{opacity:0}
+#rpa10{position:fixed;display:none;z-index:26;pointer-events:none;font-size:22px;color:#7fe0ff;text-shadow:0 0 8px #7fe0ff,0 0 2px #000}
+#rpb10{position:fixed;right:calc(var(--sr,0px) + 108px);top:calc(var(--st,0px) + 112px);width:34px;height:34px;z-index:8;color:#7fe0ff;font-size:16px}
+body.port.mob #ntm10{top:calc(var(--st,0px) + 110px)}
+body.pnlo10 :is(#rpb10,#ntm10){display:none!important}
