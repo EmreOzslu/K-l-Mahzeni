@@ -3,6 +3,72 @@
 Durum etiketleri: ✅ yapıldı (sürüm) · 🟡 kısmen · ⬜ yapılmadı. Öncelik: P0 en yüksek → P3.
 Kurallar için `docs/HANDOFF.md`. Her madde: hedef dosyalar, kabul ölçütü, teknik not.
 Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
+**Devralınan yeni notlar (A–G) en üstteki "P0 — Acil" ve "Yeni maddeler" bölümlerinde; A, B ve C önce yapılır.**
+
+---
+
+## P0 — Acil: mobil HUD pırpırı ve Safari müzik sesi (yeni, devralınan notlardan)
+
+### A. Mobil HUD düğmeleri panel üstünde pırpır ediyor (z-index ve katman izolasyonu) — ⬜
+Hedef: `src/style.css`, `src/js/09_ui.js`, `src/js/80_mobile.js`, `src/js/56_flow.js`
+- Kök neden (önceki yapay zekânın tespiti; yeniden doğrula): `#panel` düşük z-index'te, `#mpot`/`#mpot2` (57), `#ofk5`/`#sabar` (58 `!important`), `#aimx` (70) panelin üstünde kalıyor; `body.mob.calm` ve animasyon değişimleri panel açıkken pırpır ettiriyor. (`style.css`'te `#slotO` 40, `#sabar` 40→58 görülüyor.)
+- Çözüm: tek bir global z-index ölçeği: 1–9 sahne/etiket · 10–29 canlı HUD (hiçbiri 29'u aşmaz) · 30–39 geçici ipucu · 40–59 tam paneller (`#panel` 45, `#slotO` 50, `#boonO`/`#atl7` 52) · 60–89 sistem/hesap/oylama (`#accO` 65, `#rcV` 70, `#cmdO` 80) · 90+ sinematik ve hata.
+- Panel açılışını tek noktadan `body.panel-open` ile yönet; sınıf aktifken `#tsk #mpot #mpot2 #ofk5 #xact #pka #joy #sT` → `visibility:hidden;pointer-events:none;animation:none!important`. Hızlı acil yama: `body:has(#panel:not(.hide))` / `body:has(#slotO:not(.hide))` ile aynı kural.
+- Kabul: telefonda her panel açılışında hiçbir HUD düğmesi görünmez/titremez; panel kapanınca eski yerine döner.
+
+### B. Safari'de (iPad/iPhone) müzik sesi sorunu — ⬜ (araştırılacak)
+Hedef: `src/js/76_r1.js` (`MU6`, `mel6`), `src/js/01_util.js` (`auInit`, `AU.m` ana kazanç 0,34), `src/js/59_music.js`, `src/js/59b_bossmusic.js`, `src/js/89_perf10.js`
+- Belirti: Emre, önceki oturumda Safari'de müzik sesinde sorun olduğunu söyledi (tam belirti belirsiz: çok kısık / hiç yok / ses dalgalanması). **Önce Emre'den ne duyduğunu sor.**
+- Kod gerçeği: müzik `<audio>` öğesi → `createMediaElementSource` → `GainNode` → `AU.m` zinciriyle çalıyor (`76_r1.js`). iOS Safari'de MediaElementSource zinciri sessiz kalabilir, `<audio>.volume` iOS'ta işlemez, AudioContext kullanıcı hareketi olmadan `suspended` kalır, sessiz/telefon modunda WebAudio susabilir. Bunlar **hipotez**, hiçbiri bu depoda doğrulanmadı.
+- Çözüm adayları: iOS'ta müziği `AudioBuffer`/`decodeAudioData` ile çal (büyük dosya için parça parça) ya da `<audio>`'yu zincire sokmadan doğrudan çal ve sesi yalnız `gain` ile değil `volume` ile yönet; ilk dokunuşta `AU.ctx.resume()`; `visibilitychange` sonrası yeniden başlatma; ana kazanç ve patron/zindan müziği dengesini Safari'de ayrı kalibre et.
+- Kabul: iPad Safari'de müzik ve efektler birlikte duyulur, ses ayarı çalışır, arka plana alıp dönünce müzik devam eder. Gerçek cihazda test şart.
+
+### C. Kalan cerrahi hızlı kazanımlar (4 dosya) — 🟡
+- ✅ Zaten yapıldı (1.0.6 sonrası): sis kamera mesafesine bağlı, mobil bloom kapalı, DPR 1,15/1,5/1,75, APK auto=mid, dokunmatikte gren kapalı, PSys boş kare atlama, dekal materyal havuzu.
+- ⬜ `03_engine.js:88` `updateLights` her karede `DL.slice().sort(...)` tahsis ediyor → sıfır tahsisli tek döngü.
+- ⬜ `style.css`: canlı savaş bildirimlerinden (`#xtip`, `.achT`, `.ach5`) `backdrop-filter:blur` kaldır.
+- ⬜ `ringFx`/`flashFx` materyal üretimini havuzla sınırla.
+
+---
+
+## P1 — Yeni maddeler
+
+### D. Diegetik arayüz, ikonografi ve 25/50. kat patron önizleme kartı — ⬜
+Hedef: `src/style.css`, `src/template.html`, `src/js/09_ui.js`, `09b_hud.js`, `09c_icons.js`, `44_icons.js`, `assets/ui/`, `assets/icons/`, `assets/bosses/`
+- Envanter, stat, beceri, pasif ve mahzen ekranları düz CSS kutusu yerine `assets/ui/*.webp` dövme demir/taş `border-image` (9-slice) çerçeveleri ve dokulu arka planlarla (tasarım Google Stitch ile).
+- Kodla çizilen SVG eşya ikonları yerine `assets/icons/` (veya tek `items_atlas.webp`) altında 128×128 şeffaf el boyaması ikonlar (ChatGPT Image ile üretilecek); dosya yoksa mevcut SVG fallback.
+- Mahzen/waypoint ekranında 25. katlar turuncu/kehribar parıltı (`#ff9a30`), 50. katlar kızıl (`#ff2a20`); tıklayınca sağda (dikey mobilde altta) patron kartı: portre (`assets/bosses/actN_25.webp`, `actN_50.webp`), ad/unvan, element, lore sözü, özel ganimet, **"Mahzene Gir"** düğmesi.
+- Not: görsel varlıkları Emre ya da dış araçlar üretir; ben üretemem. Çerçeve/ikon yokken sistem çalışmalı.
+- Kabul: tüm paneller çerçeveli görünür, eksik dosyada oyun bozulmaz; 25/50. katta kart açılır.
+
+### E. Süper hareketleri sınıf becerisine dönüştürme (`#sabar` / `#sarad` kalksın) — ⬜
+Hedef: `02b_data.js`, `07_combat.js`, `07b_skills.js`, `19_ascend.js`, `26_action.js`, `29_godhood.js`, `11_pad.js`, `style.css`
+- Konsolda sağ tuşla açılan `#sarad` radyal çarkı ve `#sabar` çubuğu kalkar.
+- Her sınıfın süper hareketi (animasyon, VFX, ses aynen) o sınıfın `SKILLS` ağacına ileri seviyede (Lv ~24/32/40) **nihai beceri** olarak taşınır: 45–65 kaynak, 10–16 sn bekleme, destek taşı ve mühür uyumlu.
+- Dikkat: `36_auto.js` Y/V ve 5-9 süper hareketlerini zaten otomatik/kombo tetiklemeye çevirmişti; çakışmayı önce haritala.
+- Kabul: çark/çubuk yok; her sınıf nihai becerisini yuvaya koyup kullanabilir; eski kayıtlar bozulmaz (`PERSIST` göçü).
+
+---
+
+## P2 — Büyük özellikler (sonra)
+
+### F. Kül Kalesi'nden 4 yöne açık dünya ve Büyük Mahzenler — ⬜
+Hedef: yeni `src/js/87_openworld.js`, `88_ow_stream.js` (son numaralardan sonrası; çakışma varsa kaydır), `45_town3.js`, `06_world.js`, `25_world.js` (Kül Bozkırı zaten var), `75_biomes.js`
+- Kuzey (Kül Dağları), Güney (Solgun Orman/bataklık), Batı (Kurumuş Ovalar), Doğu (Yanık Topraklar); yürüyerek veya binekle (`MOUNTS`) çıkış.
+- Deterministik `WORLD_SEED` ile 64×64 parça akışı, oyuncu çevresinde 3×3 (yüksekte 5×5), uzaklaşanlar havuza; `InstancedMesh`; online partide herkes aynı dünyada.
+- Mağara/kuyu girişlerinden 2–3 kat geniş **Büyük Mahzen**'ler; çıkış aynı girişe. Sis perdeli dünya haritası.
+- Önkoşul: P1 arazi (`getGroundY`) ve chunk'lı zemin işi.
+- Kabul: dört yönde 30 dk yürüyüşte bellek sabit, partide haritalar birebir aynı.
+
+### G. Android TV portu (en az 45 FPS, algısal kalite kaybı olmadan) — ⬜
+Hedef: `AndroidManifest.xml`, `MainActivity.kt`, `res/drawable/tv_banner.xml`, `03_engine.js`, `69_fps.js`, `70_perf.js`, `11_pad.js`, `31_padnav.js`, `style.css`
+- Donanım varsayımı: Xiaomi Mi Smart TV sınıfı, 4 çekirdek ARM, düşük dolgu hızlı Mali, 1,5–2 GB RAM. Hedef 60, sert taban 45 FPS (22,2 ms).
+- Kabuk: `LEANBACK_LAUNCHER`, `uses-feature leanback required=false`, `touchscreen required=false`, `android:banner`; `UiModeManager` ile TV tespiti → UA'ya `KulMahzeniTV/1`; D-Pad ve BT kol tuşları sistem geri/menüsüne takılmadan oyuna.
+- Grafik profili `TV`: iç çözünürlük en çok 1280×720 (güçlüyse 1440×810), `setPixelRatio(1)`, MSAA kapalı, anizotropi 2; `EffectComposer`/bloom kapalı, `ACES` + pozlama ~1,22, ışıltı için mevcut additive `TEX.dot` sprite'ları.
+- `TV_FGOV` kare koruyucu: 1,5 sn boyunca kare süresi >21 ms ise sırayla: görüş dışı AI/anim uyku mesafesi 22→15, parçacık çarpanı 0,65→0,40, dinamik ışık 3→2, devasa katta eşzamanlı aktif düşman 75–85.
+- Bellek: ~11 MB gömülü base64 ses/müziği APK/TV'de `assets/`'ten tembel yükle; kat değişiminde eski doku/tamponları bırak.
+- 10 feet arayüz: `KulMahzeniTV`'de dokunmatik HUD kapalı, %4 overscan güvenli kenar, tüm akış (başlık, hesap, yaratma, envanter, pasif, demirci, oylama) kumandayla `.pfoc` odak halkasıyla.
+- Kabul: gerçek TV'de 10 dk oynayışta kare süresi p95 < 22 ms; tüm menüler fare/dokunma olmadan gezilir. **Gerçek TV olmadan doğrulanamaz.**
 
 ---
 

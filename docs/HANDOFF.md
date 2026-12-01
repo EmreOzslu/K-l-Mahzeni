@@ -100,6 +100,7 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - Devasa (çok kısımlı) katlarda biyom süsü yok.
 - İlk birkaç saniye bazı sesler yedek sentezle çalar.
 - Artifact görüntüleyicisinde indirme linkleri çalışmaz (GitHub sürümü etkilenmez).
+- **Safari'de müzik sesi sorunu bildirildi** (belirti belirsiz; `76_r1.js` MediaElementSource zinciri şüpheli) → `docs/YAPILACAKLAR.md` B maddesi. Mobil HUD düğmelerinin panel üstünde pırpırı → A maddesi.
 
 ## 9. Sürüm numarası artırılmadan yapılanlar (1.0.6 sonrası)
 - Pus/çözünürlük: sis `near ≥ kamera+5`, `far ≥ kamera+24`; mobil bloom kapalı ve pozlama 1,22; DPR tavanı 1,15 / 1,5 / 1,75; dokunmatikte gren kapalı; boş parçacık karesi atlanır; dekal materyal havuzu; mobilde uzak düşman animasyonu 20 Hz.
