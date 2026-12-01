@@ -1,6 +1,17 @@
+# Android derleme çıktıları ve imza (anahtar CI'da gizli taslak sürümde tutulur)
 android/km.keystore
 android/ks.txt
 android/.gradle/
 android/build/
 android/app/build/
 android/app/src/main/assets/
+*.apk
+
+# Araç ve sistem artıkları
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

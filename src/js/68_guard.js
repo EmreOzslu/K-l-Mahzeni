@@ -1,0 +1,21 @@
+/* ================= İSTEMSİZ TIKLAMA KORUMASI ================= */
+/* 1) Yeni açılan pencere/panel/ödül ekranı: ilk 550 ms dokunuş ve tıklama yutulur (pad ve klavye dahil) */
+const GUARD_MS=550;const GSEL='#boonO,#rcO,#panel,#deadO,#sfres,#s1intro,#dly5,#kmnew,#w4intro,.modal,#createO';
+const GSHOW=new WeakMap();
+function gVisible(el){if(!el||!el.isConnected)return false;if(el.classList.contains('hide'))return false;const cs=getComputedStyle(el);return cs.display!=='none'&&cs.visibility!=='hidden';}
+const GST=new WeakMap();
+function gScan(){for(const el of document.querySelectorAll(GSEL)){const v=gVisible(el);const was=GST.get(el);if(v&&!was){GSHOW.set(el,performance.now());el.classList.add('gwait');setTimeout(()=>el.classList.remove('gwait'),GUARD_MS);}GST.set(el,v);}}
+new MutationObserver(()=>gScan()).observe(document.body,{childList:true,subtree:false,attributes:true,attributeFilter:['class','style'],});
+for(const id of['boonO','panel','deadO','rcO'])(function w(){const el=document.getElementById(id);if(el)new MutationObserver(gScan).observe(el,{attributes:true,attributeFilter:['class','style']});else setTimeout(w,1000);})();
+setInterval(gScan,100);
+function gBlocked(t){const el=t&&t.closest&&t.closest(GSEL);if(!el)return false;const s=GSHOW.get(el);if(s==null){gScan();return false;}return performance.now()-s<GUARD_MS;}
+for(const ev of['pointerdown','pointerup','click','touchstart','touchend','mousedown'])addEventListener(ev,e=>{if(gBlocked(e.target)){e.stopImmediatePropagation();if(ev==='click'||ev==='touchend')e.preventDefault();}},true);
+/* 2) Kat değiştiren ve geri alınamayan etkileşimler iki adımlı: ilk basışta uyarı, 3 sn içinde ikinci basış onaylar */
+const CONF_KINDS={portal:it=>['exit','bossexit','town','back','next','descend'].includes(it.pk)||!it.pk,bossdoor:()=>true,bet5:()=>true,curse5:()=>true,cchest5:()=>true,stairs:()=>true,exit:()=>true,waystone:()=>true};
+let CONFP=null;
+function confNote(it){let d=document.getElementById('conf5');if(!d){d=document.createElement('div');d.id='conf5';document.body.appendChild(d);}d.innerHTML=`<b>${esc(it.label||'Onayla')}</b><small>Onaylamak için tekrar bas</small>`;d.classList.remove('out');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('on');},2800);}
+XTICK.push(()=>{if(!Z||!Z.inter)return;for(const it of Z.inter){if(it._cw||!it.act)continue;const f=CONF_KINDS[it.kind];if(!f||!f(it))continue;it._cw=1;const orig=it.act;it.act=function(){const now=performance.now();if(CONFP&&CONFP.it===it&&now-CONFP.t<3000&&now-CONFP.t>250){CONFP=null;const d=document.getElementById('conf5');if(d)d.classList.remove('on');return orig.apply(this,arguments);}
+ CONFP={it,t:now};confNote(it);try{sfx('ui_tab');}catch(e){}};}});
+/* yürüyerek portala değince otomatik geçiş varsa onu da durdur: portalAct doğrudan çağrılırsa (etkileşimsiz) ikinci adım iste */
+/* Dünya kademeleri: ilk 4 kademe baştan açık */
+setInterval(()=>{try{if(P&&typeof TIERS!=='undefined'&&(P.tiersOpen||0)<Math.min(4,TIERS.length))P.tiersOpen=Math.min(4,TIERS.length);}catch(e){}},500);

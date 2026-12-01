@@ -1,0 +1,18 @@
+name: Derleme kontrolü
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'tools/**', 'vendor/**', 'index.html', '.github/workflows/check.yml']
+  pull_request:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Sözdizimi
+        run: python3 tools/build.py --check
+      - name: index.html kaynakla aynı mı
+        run: git diff --exit-code --stat index.html || (echo "::error::index.html güncel değil — python3 tools/build.py çalıştırıp commit et" && exit 1)

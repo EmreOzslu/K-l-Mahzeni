@@ -1,0 +1,106 @@
+# Sürüm Notları
+
+Oyun içi "Yenilikler" penceresiyle aynı içerik (kaynak: `src/js/27_v103.js`). En yeni en üstte.
+
+## Alfa 0.9.9 · Diyarlar
+
+- **Her 5 katta yeni diyar** · 250 kat 50 diyara bölündü; harita tipi 5 katta bir değişir: Yıkık Tapınak, Kara Orman, Ölü Şehir, Derin Mağara, Terk Köy, Mezar Galerisi, Sütunlu Manastır, Uçurum Adaları, Demir Dökümhane, Kemik Labirenti, Halka Kuyu, Göbek Sarayı.
+- **Devasa katlar** · Her diyarın 5. katı 2-3 kısımdan oluşan dev bir haritadır (ör. Orman → Köy → Tapınak); kısıma girince duyurulur. Haritalar derinleştikçe büyür.
+- **Patron mahzenleri** · Patron katları artık devasa: düşmanlarla dolu iki kısımlık bir yaklaşma yolu ve sütunlu, çok daha geniş bir arena.
+- **Yeni yapılar** · Köylerde çatılı evler, yıkık evler, kuyu ve ağaç kümeleri; şehirde sokaklar, içine girilen binalar, çeşmeli meydanlar, bahçeler; tapınakta avlu, sütunlu nef, transept, şapeller ve kutsal oda; ormanda kıvrımlı patika, açıklıklar ve gölcükler; mağarada yeraltı gölü ve köprü.
+- **Ruh Yoldaşı** · Artık baştan gelmiyor; 1. bölümün 25. katını geçince kazanılır.
+
+## Alfa 0.9.8.5 · Parti
+
+- **Online görüntü** · Arkadaşların artık kendi zırh ve silahlarıyla görünür; eşya değişince model bozulmadan yenilenir. Sırası karışan paketler atılır, saldırılar baştan başa akar, sıçrama ve fırıldak dönüşü yansır, ölen arkadaş yerde yatar. Uzak takla ya da bölge değişiminde bozuk kalan duruş düzeltildi.
+- **Parti oylaması** · Kat inişi, Kül Arenası ve "herkes kaleye" isteğini kim açarsa açsın herkese bildirim gider (ses + titreşim), oyunu durdurmayan üst kart açılır. Herkes kabul ederse birlikte geçilir; biri reddederse iptal.
+
+## Alfa 0.9.8.4
+
+- **Online animasyonlar** · Arkadaşlarının takla, saldırı ve beceri animasyonları artık sende de oynar.
+
+## Alfa 0.9.8.3 · Arena
+
+- **Kül Arenası** · Skor hatası giderildi; skor ve raunt tek elden (oda sahibi) yönetilir, herkes aynısını görür. 3 sn geri sayım, raunt başına tek sonuç.
+- **Tok PvP vuruşu** · Vuranda rakip modeli parlar, kıvılcım, hasar sayısı, kısa duraksama, sarsıntı; vurulan geri itilir, kırmızı parlar, titreşir. Büyük vuruşlar daha sert.
+
+## Alfa 0.9.8.1
+
+- **Paylaşım** · X, Facebook, WhatsApp gibi yerlerde link önizlemesi Kül Yağmurları Sezon 1 görseliyle çıkar.
+- **Kumanda** · iPad Safari'de tuş donması düzeltildi.
+
+## Alfa 0.9.8 · Sağlam Online
+
+- **Hata düzeltme** · iPad/Safari'de ses ve tam ekran izin uyarılarının hata kutusu açması bitti; zararsız tarayıcı uyarıları artık gösterilmiyor.
+- **Oda oturumu** · Oda kodu kalıcı: uygulama kapanıp açılınca oda sahibi aynı kodla odayı yeniden açar, misafir kendiliğinden yeniden bağlanır; kopmada artan aralıklarla 14 deneme.
+- **Açık odalar** · Hesabı olanların odaları parti panelinde listelenir, tek dokunuşla katılınır.
+- **Bulut kaydı** · Kapanırken son yükleme garantili gider; oyunda 2 dakikada bir güvenlik yüklemesi.
+
+## Alfa 0.9.7.4
+
+- **Portal** · Işınlanma 2,5 sn sürer (kasabaya da mahzene de); hareket, hasar ya da tekrar basma iptal eder.
+
+## Alfa 0.9.7.3
+
+- **Bildirimler** · Mobilde sağdaki şerit yavaş akar, satırlar ~10 sn kalır ve üstte yumuşakça silinir. Başarım kutuları yatay, ince ve %20 daha saydam.
+
+## Alfa 0.9.7.2
+
+- **Mobil ferahlık** · İnce kenar kızarmaları, küçük ve saydam ipucu/kombo yazıları, tuşların üstüne düşen etiketler soluk, portal tuşu haritanın sağ altında; savaş otomasyonu artık varsayılan kapalı, Ayarlar ya da OTO ile açılır.
+
+## Alfa 0.9.7.1
+
+- **Mobil** · Can/mana küreleri %8 aşağıda, %20 küçük, %35 daha saydam.
+
+## Alfa 0.9.7 · Yerleşim
+
+- **Mobil** · Küreler sol üstte (analog alanı boş), bildirimler harita ile savaş tuşları arasında, çanta/OTO haritanın soluna; yeni sürüm artık önbellekte takılı kalmıyor.
+
+## Alfa 0.9.6 · Mobil Rahatlık
+
+- **Sade mobil HUD** · Can/mana küreleri sol kenarda, alt bar ve flasklar kalktı, çanta harita sütununda; savaş tuşları %60 saydam.
+- **Otomatik kuşanma** · Daha iyi eşya gelince kendiliğinden giyilir.
+- **20 parçalı savaş otomasyonu** · Temel saldırı, yaklaşma, alan/tek hedef/güçlendirme/çağrı/lanet becerileri, küme nişanı, elit önceliği, işaretli alandan ve kuşatmadan takla, Öfke Kalbi, boss hazırlığı, sandık açma, çanta temizliği. Harita yanındaki OTO düğmesiyle aç/kapat.
+
+## Alfa 0.9.5 · Kontrol Düzeltmesi
+
+- **Dokunmatik** · Android tarayıcıda joystick ve basılı becerilerin kopması/donması düzeltildi; takılı kalan tuşlar için güvenlik ağı (parmak kalkınca, odak kaybında, tam ekran geçişinde her şey bırakılır).
+
+## Alfa 0.9.4 · Üç Tur
+
+- **Performans** · Düşman iskeletleri birleştirildi (~%38 daha az çizim), konum ızgarası, mobilde HUD yarı yük, ucuz bloom, müzik akışı (~170 MB bellek), PWA önbelleği.
+- **Eğlence** · Derinleş ya da çık (kese + ganimet çarpanı, ölünce yanar), isimli elitler ve sözleri, boss kartında özel ganimet, Yankı Ruhları (online ölüm notları), Demirci ve Kâhya görev zincirleri, Sefer build vitrini.
+- **İçerik** · Davranış mühürleri (rünlere ek, 9 mühür), 20 kural değiştiren eşsiz, İniş Dalları (5 katta bir 3 daldan seçim), yaşayan silah (500/2000/6000 öldürme), bestiary araştırması, mahzen olayları (rehine, tüccar, düello, çöken tavan).
+- **Akıcılık** · Animasyon geçişleri, kor gibi yanarak ölüm, kalabalıkta uzaklaşan kamera, sis perdeli mini harita, zemine göre adım sesi, kısaltılmış büyük sayılar.
+- **Rahatlık** · Pil modu, hazır profiller, bildirim yoğunluğu, ganimet profilleri, kaldığın yerden devam, Kasaba turu, haritaya dokun-yürü, Hızlı Mahzen.
+- **Biyomlar** · Her kat başka bir dünya: 10 biyom, 10 duvar biçimi, uçurumlar ve köprüler, nişler, kürsüler, 12 zemin dokusu, 20 yeni obje, sis/huzme/zincir ve biyoma özel ortam parçacıkları.
+- **Kahramanlar** · Zırh ve kıyafetler 8 kat poligon; perçin, yaka, mücevher, toka, dirsek/diz kanatları.
+- **Android Chrome** · Tam ekran + yatay kilit, titreşim, seçim/çekip-yenileme kapalı, adres çubuğuna dayanıklı düzen.
+- **Kodeks** · Yeni "Eşya Seviyesi" rehberi, canlı örnek tablo.
+- **Hesap** · Kullanıcı adı + şifreyle giriş; karakterlerin buluta kaydolur, iPad, telefon ve APK'da aynı kayıt.
+- **Yeni başlangıç ve yaratma ekranı** · Sinematik menü, devam kartı, sınıf plakası, sabit "Maceraya başla".
+- **Performans** · 60 FPS kilidi, shader ısınması, düşman LOD'u, ertelenmiş kayıt.
+- **Denge** · 45. seviyeye kadar mahzenlerde %40 daha az ama %82 daha güçlü düşman; kombolar ve patlamalar 20. seviyeden sonra kademeli açılır (20–35) (tecrübe +%25); 45–65 arası yavaşça normale döner.
+- **Geniş mahzenler** · Zindanlar %30 büyük, koridorlar daha geniş, büyük odalarda siper sütunları, daha fazla bağlantı döngüsü.
+- **v1.7** · Silah ağırlığı (hafif/orta/ağır), duruş barı ve kırma, ritim bitiricisi, takla saldırısı, elementsel zemin (yanan iz, buz, yüklü göl), savaşa tepki veren müzik, bağlı elit ikilileri, kırılganlık yığını, meydan okuma cezası, silah çarpışması.
+- **45 yeni animasyon** · Her sınıfa 15 hareket (balyoz, kasırga, sıçrama darbesi, çapraz kesik, saplama, nara, büyü dokuma, yer yarma, zafer pozu, sendeleme...) ve düşmanlara 15 hareket (kükreme, göğüs dövme, siper, ısırık, kuyruk savurma, sıçrama, büyü, ırkılma, sendeleme, ölüm çırpınması...).
+- **Öfke Kalbi** · Hasarla dolar, R ya da kırmızı kalp: 8 sn devleşme. Duvara çarptırma, aşırı öldürme sıçraması, arkadan vuruş +%40, kritik zinciri ve fırtınası, ruh emme, nefes anı, element vuruş sesleri.
+- **Düzen** · Sekmeler taşmaz, büyük yazılar üst üste binmez, iksir podları mana küresine çakışmaz.
+- **Vuruş hissi 8×** · Yönlü kıvılcım ve kan saçılması, temas halkası, hafif düşmanlarda zıplatan savrulma, ağırlarda sarsılma, geri eğilme, ölümde havaya fırlayıp dönerek düşme, ağırlıklı duraksama, kamera itişi ve yakınlaşma, yakın dövüşte ileri hamle. Ayarlardan ayarlanır.
+- **Yenilikçi** · İkinci Nefes (hayalet olup geri dönme), Yankı (geçmiş becerilerin tekrar vurur), Uyum (mahzen tek elemente yaslanmanı öğrenir), Zincir (3 beceri → nova), Kader Zarı (altın bahsi).
+- **Ayrıca** · Element reaksiyonları, İntikamcı, Kan Avı, Lanet Sunağı, son vuruş kamerası, saldırı uyarı ikonları, takla gölgeleri, Günlük Mühür, kat özeti, seviye aurası, kritik kesik, akıllı iksir, boss faz kartları.
+- **v1.4** · Sürükle-nişan ve iptal bölgesi, çift dokunuşla hedef kilidi, gecikmeli hasar izi, ganimet ışık sütunları, ★ T1 etiketi, kopya eşsiz eritme, çıkış pusulası ve ekran dışı tehdit okları, vuruş sıkışması, dinamik parçacık bütçesi. Zindan ve boss müzikleri, portal girdabı, Boss Mahzeni.
+- **Kül Fırtınası** · Zindanlarda aralıklarla kopar; gökten kor yağar, öldürdüklerin Kül Kristali ve fazladan ganimet bırakır.
+- **Sezon Yolculuğu** · 10 adım, son adımda mitik eşya ve kalıcı mitik/ilahi şansı. Kristal Takası ile efsanevi sandıklar. Panel: U.
+- **Haftalık Sefer** · Herkes aynı zindanda: temizlik, hız, hasar, ölüm → puan. Çevrimiçi tablo; haftanın ilk 3’üne mitik ve efsanevi ödüller.
+- **Ganimet yenilendi** · Yerde %70 daha az çöp, daha yüksek kalite; akıllı zar, güçlü mavi eşyalar, tanımlama derdi yok, boss ganimeti halka halka saçılır.
+- **Build derinliği** · Efektif Can ve kırılma noktaları, temel saldırı zırh parçalar, kaynak beklemek yok, hız eksenlerinde azalan verim.
+- **Üretim Tezgâhı** · Demircide: etikete odaklı yeniden atma, mühürleme, kesin işleme, riskli Yüce Dokunuş, üretim potansiyeli, parıltı (merhamet), canlı olasılık tablosu.
+- **Setler, kovalamaca eşyaları, yeminler** · 2–3 parçalık sınıf üstü setler; kuralı büken 3 kovalamaca eşyası ve 60 Kehanet Parçasıyla kesin yol; 4 kilit taşı yemini, eşik ustalıkları; gelişmiş ipucu (kademe, aralık, yerel/küresel).
+- **Ölüm kaydı, profiller, komboler** · Son 5 saniyenin ayrıntılı ölüm kaydı ve can grafiği; 2 donanım profili; av odağı; zırh kırığı patlatma kombosu; boss ölünce çemberler silinir; çantada arama; 30. seviyeye kadar ücretsiz pasif sıfırlama.
+- **Boss Mahzeni** · Kat Lordları artık ayrı bir mahzende: çıkış odasındaki mühürlü kapıdan girilir. Arenaya adım atınca kapılar mühürlenir, sinematik giriş kartı gelir; boss ölünce mühür kırılır ve portal açılır. Bölge patronları da aynı mühürlü akışla.
+- **Su gibi akış** · Girdi tamponu, köşe kaydırma, akış hızı ve savaş dışı tempo, akıllı hedefleme, ileri görüş kamerası, hasar sayısı birleştirme, bekleme süresi parlaması ve ondalık sayaç, titreşim, takip eden joystick, geniş dokunma alanları, mıknatıslı ganimet, performans katmanı (F3) ve ilk açılışta cihaz profili.
+- **Akıcılık** · Daha hafif ışıma, Android’de dengeli çözünürlük, ani kalite düşüşleri yok.
+- **Bulut Kayıt** · Ayarlar → GitHub ile kayıtların her cihazda.
+- **Kâhya Nedim** · 1000 altına odağını seç, bütün buildini o kursun.
+- **Ferah ekran** · Bildirimler sağ şeritte, kare etkinlik simgeleri, katlanır günlük görevler.
