@@ -89,11 +89,11 @@ Sorun: küt/robotik hareket, "kule" siluet, silah tek elde sopa gibi, ayak cübb
 - ⬜ Gövde/uyluk/baldırda kutu yerine incelen `LatheGeometry` profilleri (kollar ve gövde hâlâ silindirik).
 - Kabul: yakın çekimde hiçbir uzuv düz kutu/prizma görünmez; eski modüllerin kullandığı tüm düğüm adları çalışır.
 
-### 2. Animasyonun 12 ilkesi — 🟡 (1.0.6)
+### 2. Animasyonun 12 ilkesi — 🟡 (1.0.6, çoğu ✅)
 - ✅ Tüm eklemler `1-exp(-k·dt)` ile harmanlanıyor (`sm10`); koşuda 45–65° diz, kontrapost, öne eğim, viraj yatması, çift frekanslı pelvis.
 - ✅ 3'lü kombo (sağ → sol ters → ağır çapraz), üst/alt gövde ayrışması (koşarken atış).
-- ⬜ Gerçek hazırlık → patlama → takip zamanlaması: `04b_anim.js` saldırı eğrilerinde %20 kurulum (omuz+bel geri), %15 patlama, %65 takip; kalça → göğüs → omuz → dirsek → bilek sırasıyla 30–40 ms faz kaymalı "kırbaç" (overlapping action).
-- ⬜ Sınıfa özel takla: Şövalye omuz atılması, Cadı faz kayması, Avcı akrobatik takla, Rahip gölge süzülmesi, Arbaletçi geri tepmeli kayma.
+- ✅ Hazırlık → patlama → takip: `04b_anim.js` eğrileri zaten ~%22 kurulum / %12 patlama / takip yapısında. `93_anim10.js` kırbaç zincirini ekledi: kalça göğüsten ~80 ms önce döner, dirsek hazırlıkta kurulur (1,05 rad) patlamada açılır; iki elli pozlarda iki dirsek. Zarflı, başta/sonda sıçrama yok.
+- ✅ Sınıfa özel takla (`93_anim10.js`, yalnız görsel; mesafe/dokunulmazlık aynı): Şövalye omuz atılması, Cadı mavi izli faz süzülmesi, Rahip koyu dumanlı gölge süzülmesi, Arbaletçi ayak önde kayma, Avcı klasik perende. ⬜ Uzak oyuncular hâlâ klasik perendeyi görüyor (ağ paketine sınıf zaten gidiyor; uzak rig'e de uygulanabilir).
 - Kabul: 60 FPS'te kare kare izlendiğinde hiçbir eklemde tek karede >0,35 rad sıçrama yok (saldırının patlama karesi hariç).
 
 ### 3. Silaha özgü tutuşlar ve iki el pozlaması — ⬜
