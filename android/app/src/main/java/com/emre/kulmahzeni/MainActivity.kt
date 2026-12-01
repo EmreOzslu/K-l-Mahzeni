@@ -1,6 +1,9 @@
 package com.emre.kulmahzeni
 
 import android.annotation.SuppressLint
+import android.app.UiModeManager
+import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.content.Context
 import android.content.pm.ActivityInfo
 import android.os.Build
@@ -61,6 +64,9 @@ class MainActivity : AppCompatActivity() {
             isVerticalScrollBarEnabled = false
             isHorizontalScrollBarEnabled = false
         }
+        // Android TV: oyun TV profiline geçsin (720p iç çözünürlük, dokunmatik HUD kapalı, ekran kenarı güvenli alanı)
+        val isTv = (getSystemService(Context.UI_MODE_SERVICE) as UiModeManager).currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
+            packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
         with(web.settings) {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -76,7 +82,7 @@ class MainActivity : AppCompatActivity() {
             displayZoomControls = false
             textZoom = 100
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
-            userAgentString = "$userAgentString KulMahzeniAndroid/1"
+            userAgentString = "$userAgentString KulMahzeniAndroid/1" + (if (isTv) " KulMahzeniTV/1" else "")
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false)

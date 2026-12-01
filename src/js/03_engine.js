@@ -7,7 +7,8 @@ function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QL=SET.q==='auto'?(MOBILE?('mid'):'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
 /* kenar yumuşatma (MSAA): mobilde bloom'un bulanıklığı kalkınca kenarlar testere/çatlak gibi görünüyordu → Orta ve Yüksek'te her cihazda açık; Ayarlar'dan kapatılabilir (yeniden açılışta) */
-const AA10=SET.aa10!=null?!!SET.aa10:!LOW;
+const TV10=/KulMahzeniTV/.test(navigator.userAgent);/* Android TV: düşük dolgu hızlı GPU → MSAA varsayılan kapalı */
+const AA10=SET.aa10!=null?!!SET.aa10:(!LOW&&!TV10);
 const renderer=new THREE.WebGLRenderer({antialias:AA10,powerPreference:'high-performance',stencil:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?1.75:MID?1.5:1.15));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=MOBILE?1.22:1.3;

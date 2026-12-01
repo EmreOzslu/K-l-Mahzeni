@@ -1487,3 +1487,6 @@ body.pnlo10 #bark10{display:none!important}
 .wpt10{padding:10px 12px}.wpt10 small{color:#c8b090;display:block}.wpt10 b{font-family:Cinzel,Georgia,serif;font-size:18px;color:#ffe0a8;display:block;margin:2px 0 6px}
 .wpt10 p{margin:8px 0;color:#e8d8c0;font-style:italic;font-size:12px}.wpt10 p i{color:#9a8a70}.wpt10 .wpr10{font-style:normal;color:#c8b090}.wpt10 .row{display:flex;gap:8px;margin-top:8px}
 @media (max-width:700px),(orientation:portrait){.wpw10{grid-template-columns:1fr}.wpc10{position:static}}
+/* 99d_tv10: Android TV — dokunmatik öğeler kapalı, overscan güvenli alanı */
+body.tv10{--st:4vh;--sb:4vh;--sl:4vw;--sr:4vw}
+body.tv10 :is(#touch,#joy,#tsk,#mpot,#mpot2,#aimx,#ofk5,#xact,#pka,#sT,#orb9,#tpc9){display:none!important}

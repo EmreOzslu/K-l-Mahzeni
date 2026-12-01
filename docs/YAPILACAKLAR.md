@@ -70,7 +70,10 @@ Hedef: yeni `src/js/87_openworld.js`, `88_ow_stream.js` (son numaralardan sonras
 - Önkoşul: P1 arazi (`getGroundY`) ve chunk'lı zemin işi.
 - Kabul: dört yönde 30 dk yürüyüşte bellek sabit, partide haritalar birebir aynı.
 
-### G. Android TV portu (en az 45 FPS, algısal kalite kaybı olmadan) — ⬜
+### G. Android TV portu (en az 45 FPS, algısal kalite kaybı olmadan) — 🟡
+- ✅ Kabuk: `LEANBACK_LAUNCHER`, `android.software.leanback` (zorunlu değil), 320×180 dp afiş (`res/drawable-xhdpi/tv_banner.png`), `UiModeManager`/`FEATURE_LEANBACK` ile TV algılama → UA'ya `KulMahzeniTV/1`.
+- ✅ Oyun (`03_engine` `TV10`, `69_fps` `dprBase10`, `99d_tv10.js`): iç tampon en çok 1280 px genişlik, MSAA varsayılan kapalı, bloom kapalı (mobil yolu), parçacık bütçesi ≤0,65, telefon düzeni ve dokunmatik HUD kapalı, %4 overscan güvenli alanı. Kalite yöneticisi (H) 52 FPS altında kademe düşürür.
+- ⬜ TV kumandası D-pad ile tam menü gezintisi (Bluetooth kol `31_padnav` ile zaten çalışıyor; uzaktan kumandanın ok tuşları denenmedi). ⬜ Gerçek TV'de 10 dk p95 kare süresi ölçümü.
 Hedef: `AndroidManifest.xml`, `MainActivity.kt`, `res/drawable/tv_banner.xml`, `03_engine.js`, `69_fps.js`, `70_perf.js`, `11_pad.js`, `31_padnav.js`, `style.css`
 - Donanım varsayımı: Xiaomi Mi Smart TV sınıfı, 4 çekirdek ARM, düşük dolgu hızlı Mali, 1,5–2 GB RAM. Hedef 60, sert taban 45 FPS (22,2 ms).
 - Kabuk: `LEANBACK_LAUNCHER`, `uses-feature leanback required=false`, `touchscreen required=false`, `android:banner`; `UiModeManager` ile TV tespiti → UA'ya `KulMahzeniTV/1`; D-Pad ve BT kol tuşları sistem geri/menüsüne takılmadan oyuna.
