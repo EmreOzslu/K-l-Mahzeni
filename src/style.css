@@ -1456,7 +1456,12 @@ body.oh10 #s0,body.oh10 #s1,body.oh10 #s2,body.oh10 #s3,body.oh10 #s4,body.oh10 
 }
 /* 1.0 · Faz 4: canlı savaşta pahalı bulanıklık yok; sık güncellenen HUD öğeleri kendi katmanında */
 body.mob #xtip,body.mob .achT,body.mob .ach5,body.mob #lootlog,body.mob .ll9,body.mob #msgs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#oH,#oM,#xpb,#bb,#mmw,#slots .hs,#pf10{contain:layout paint}
+#oH,#oM,#xpb,#bb,#slots .hs,#pf10{contain:layout paint}
+/* #mmw paint-contain dışarıda: harita yanındaki çanta düğmesini (#bInv9) kırpıyordu */
+#bInv9{width:44px!important;height:44px!important;left:-50px!important;top:46px!important;opacity:1!important}
+#bInv9 svg{width:26px!important;height:26px!important}
+#plate{pointer-events:auto;cursor:pointer}
+#plate:active #pfr{filter:brightness(1.25)}
 #oH,#oM,#mmw{will-change:transform}
 #pf10{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 2px);transform:translateX(-50%);z-index:80;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.65);color:#9fe8a0;font:600 11px ui-monospace,monospace;pointer-events:none;white-space:nowrap}
 .cdx10 h3{font:700 15px Cinzel,serif;color:#ffd890;margin:12px 0 6px}.cdx10 p{font-size:13px;line-height:1.5;margin:4px 0}.cdx10 table{width:100%;font-size:12.5px;border-collapse:collapse}.cdx10 td,.cdx10 th{padding:4px 6px;border-bottom:1px solid rgba(255,220,160,.12);text-align:left;vertical-align:top}

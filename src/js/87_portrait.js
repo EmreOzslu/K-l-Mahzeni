@@ -47,3 +47,6 @@ document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')&&document.body.classList.contains('mob'))setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
 /* --- yön değişince yeniden kur: tuval, composer, HUD tek karede --- */
 addEventListener('resize',()=>{try{resize();}catch(e){}});
+
+/* Sol üstteki karakter kartına dokununca karakter (statlar + envanter) paneli açılır */
+{const pl=document.getElementById('plate');if(pl)pl.addEventListener('click',e=>{if(e.target.closest('button,a,#s1btn'))return;if(typeof MODE!=='undefined'&&MODE!=='play')return;togglePanel('inv');});}
