@@ -96,13 +96,15 @@ Sorun: küt/robotik hareket, "kule" siluet, silah tek elde sopa gibi, ayak cübb
 - ✅ Sınıfa özel takla (`93_anim10.js`, yalnız görsel; mesafe/dokunulmazlık aynı): Şövalye omuz atılması, Cadı mavi izli faz süzülmesi, Rahip koyu dumanlı gölge süzülmesi, Arbaletçi ayak önde kayma, Avcı klasik perende. ⬜ Uzak oyuncular hâlâ klasik perendeyi görüyor (ağ paketine sınıf zaten gidiyor; uzak rig'e de uygulanabilir).
 - Kabul: 60 FPS'te kare kare izlendiğinde hiçbir eklemde tek karede >0,35 rad sıçrama yok (saldırının patlama karesi hariç).
 
-### 3. Silaha özgü tutuşlar ve iki el pozlaması — ⬜
-- **Yay (Avcı):** sol kol yayı ileri uzatır (dikey/hafif açılı), gövde hedefe 45° yan döner, sağ el kirişi çene/omuz hizasına çeker (draw 0,25 sn), bırakışta geri tepme. Ok mermisi sağ elin bırakış noktasından çıkar.
-- **Arbalet (Arbaletçi):** dipçik sağ omuz boşluğunda, sol el kundağı alttan destekler (iki el nişan), atışta 0,08 sn omuz tepmesi + 0,3 sn kurma hareketi.
-- **Asa/Değnek (Cadı, Rahip):** dikey/hafif eğik bilge tutuşu; büyüde asa ucundan enerji çekip ileri yönlendiren bilek hareketi; asa asla balta gibi savrulmaz.
-- **Şarjlı ateş (hold-to-charge):** asa ve seçili becerilerde basılı tutunca iki el kanalize pozu, asa ucunda büyüyen ışık/rün halkası, yükselen ses perdesi; kısa basış = hızlı zayıf atış, tam şarj 0,6–1,1 sn = güçlü/delici atış; şarj ederken hareket %40 yavaş. (`07_combat.js useSkill` + `79_input.js` basılı tutma süresi + yeni `chargeT` alanı; ağ paketine `ch` alanı.)
-- **1H/2H ayrımı:** hançer/tek el kılıç/gürz çevik tek el + kalkan/boş el dengesi; iki elli kılıç, savaş baltası, tırpan sol elin kabzayı kavradığı ağır poz (sol el → silah sapı üzerindeki ikinci kavrama noktasına basit iki kemik IK).
-- Kabul: 5 sınıfın her biri yakın çekimde silahını o silaha özgü tutuyor; yay/arbalet atışı iki el kullanıyor; şarjlı atış sesli/görsel olarak okunuyor.
+### 3. Silaha özgü tutuşlar ve iki el pozlaması — 🟡 (`94_grip10.js`)
+- ✅ **Yay (Avcı):** atışta sol kol hedefe düz uzanır, gövde ~20° yan döner, sağ el kirişi çene hizasına çeker (ilk %30), bırakışta geri tepme.
+- ✅ **Arbalet:** iki elli nişan, atışta omuz tepmesi (gövde geri + kollar yukarı), ardından sol elle kısa kurma hareketi.
+- ✅ **Asa (Cadı/Rahip `staff`):** bilek ters açısıyla her pozda dik bilge tutuşu; büyüde uç hafifçe ileri eğilir, asla mızrak/balta gibi yatmaz.
+- ✅ **Şarjlı ateş:** şimdilik yalnız **Ateş Topu**. Basılı tut → asa önde dik, sol el kanalize, asa ucunda büyüyen ışık çekirdeği, yükselen ses; hareket %40 yavaş. Kısa basış = bugünkü normal atış (×1); 1 sn tam şarj = ×2 hasar + %50 büyük patlama + kıvılcım/sarsıntı. Panel/ölüm/takla şarjı iptal eder. Başka beceri eklemek: `CHGSK10` listesine anahtar.
+- ✅ **2H:** büyük kılıç, balta, tırpan, çekiçte sol el sağ elin altında sapı kavrar (kol/dirsek kopyalama; gerçek IK değil).
+- ⬜ Şarjın ağ paketine (`ch`) eklenmesi: uzak oyuncular şarj pozunu görmüyor, yalnız sonucu görüyor.
+- ⬜ Gerçek iki kemik IK; yay/arbalet için gövdenin tam 45° yan dönüşü; Avcı hançer ve 1H kalkan dengesi.
+- Kabul: 5 sınıf yakın çekimde silahını o silaha özgü tutuyor (Playwright yakın çekimleriyle kontrol edildi; gerçek cihazda bakılmalı).
 
 ### 4. Kıyafet dalgalanması ve sıfır bacak-cübbe çakışması — ✅ (1.0.6)
 - ✅ Cübbe 4 yırtmaçlı panel, `DoubleSide`, bacak itme çözücüsü (+0,14 rad), yay-sönümleyici pelerin/etek, dönüş ataleti, sıçrama tepkisi, sırta girme kilidi, uzakta 20 Hz.
