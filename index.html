@@ -7654,16 +7654,16 @@ function actMats(a){if(ACTMAT[a])return ACTMAT[a];const A=a==='town'?TOWNPAL:ACT
  const fm=t=>{const m=new SM(Object.assign({map:t.map,bumpMap:t.bump,bumpScale:HIGH?.045:.6},sp));if(t.em){m.emissiveMap=t.em;m.emissive=new THREE.Color(0xffffff);m.emissiveIntensity=1.1;}return m;};
  ACTMAT[a]={floor:[fm(f1),fm(f2)],wall:new SM(Object.assign({map:w.map,bumpMap:w.bump,bumpScale:HIGH?.05:.7},sp)),cap:new SM(Object.assign({map:w.map,color:0xd8ccc0,emissive:0x1a1410},sp))};return ACTMAT[a];}
 const nearOpen=(z,x,y)=>{for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const c=cellAt(z,x+a,y+b);if(c===0||c===2)if(!(a===0&&b===0))return true;}return false;};
-function buildTiles(z){const M=actMats(z.kind==='town'?'town':z.act),W=z.W,H=z.H;const fl=[[],[]],wl=[];
+function buildTiles(z){const M=actMats(z.kind==='town'?'town':z.act),W=z.W,H=z.H;const fl=[[],[],[],[]],wl=[];const MG=(z.gr9||z.tr9)?actMats(2):null;
  const OUT=z.kind!=='town'&&ACTS[z.act]&&ACTS[z.act].outdoor,trees=[];
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=z.grid[y*W+x];if(c===0)fl[hash2(x,y,z.id)<.68?0:1].push([x,y]);else if(c===1&&!(z.bld&&z.bld.has(y*W+x))){if(OUT&&!z.pil.has(y*W+x)){if(nearOpen2(z,x,y,3))trees.push([x,y]);}else if(nearOpen(z,x,y))wl.push([x,y]);}}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,c=z.grid[i];if(c===0)fl[(MG&&z.gr9&&z.gr9[i]?2:0)+(hash2(x,y,z.id)<.68?0:1)].push([x,y]);else if(c===1&&!(z.bld&&z.bld.has(i))){const OC=z.tr9?z.tr9[i]:OUT;if(OC&&!z.pil.has(i)){if(nearOpen2(z,x,y,3))trees.push([x,y]);}else if(nearOpen(z,x,y))wl.push([x,y]);}}
  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color(),Y=new THREE.Vector3(0,1,0);
  const warm=(x,y)=>{let w=0;for(const l of z.lights){const d=dist(l.x,l.z,x,y);if(d<4.5)w+=(1-d/4.5)*.6;}return Math.min(1,w);};
  const fg=new THREE.BoxGeometry(1,.6,1);
- fl.forEach((arr,v)=>{const im=new THREE.InstancedMesh(fg,M.floor[v],arr.length);arr.forEach(([x,y],k)=>{q.setFromAxisAngle(Y,RI(0,3)*Math.PI/2);p.set(x+.5,-.3+R(-.012,.012),y+.5);s.set(1,1,1);m.compose(p,q,s);im.setMatrixAt(k,m);
+ fl.forEach((arr,v)=>{if(!arr.length)return;const im=new THREE.InstancedMesh(fg,v>=2?MG.floor[v-2]:M.floor[v],arr.length);arr.forEach(([x,y],k)=>{q.setFromAxisAngle(Y,RI(0,3)*Math.PI/2);p.set(x+.5,-.3+R(-.012,.012),y+.5);s.set(1,1,1);m.compose(p,q,s);im.setMatrixAt(k,m);
   const w=warm(x+.5,y+.5),b=R(.82,1.04);c.setRGB(b*(1+w*.5),b*(1+w*.22),b*(1+w*.02));im.setColorAt(k,c);});z.group.add(im);});
  const wim=new THREE.InstancedMesh(RG.box,M.wall,wl.length),cim=new THREE.InstancedMesh(RG.box,M.cap,wl.length);
- wl.forEach(([x,y],k)=>{const pl=z.pil.has(y*W+x),h=pl?2.6:(z.kind==='town'?R(2.2,2.6)+(x%3===0?.4:0):R(.95,1.4)),sw=pl?.78:1;q.identity();p.set(x+.5,h/2-.05,y+.5);s.set(sw,h,sw);m.compose(p,q,s);wim.setMatrixAt(k,m);
+ wl.forEach(([x,y],k)=>{const pl=z.pil.has(y*W+x),h=pl?2.6:(z.kind==='town'||(z.hs9&&z.hs9.has(y*W+x))?R(2.2,2.6)+(x%3===0?.4:0):R(.95,1.4)),sw=pl?.78:1;q.identity();p.set(x+.5,h/2-.05,y+.5);s.set(sw,h,sw);m.compose(p,q,s);wim.setMatrixAt(k,m);
   const w=warm(x+.5,y+.5),b=R(.75,1.05);c.setRGB(b*(1+w*.45),b*(1+w*.2),b);wim.setColorAt(k,c);p.set(x+.5,h,y+.5);s.set(sw+.08,.1,sw+.08);m.compose(p,q,s);cim.setMatrixAt(k,m);cim.setColorAt(k,c);});
  z.group.add(wim,cim);
  if(trees.length){const tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.2,1,6),mkMat(0x3a2a1c),trees.length),fo1=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),mkMat(0x2a4a2a,{r:.95}),trees.length),fo2=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),mkMat(0x325a30,{r:.95}),trees.length);
@@ -7674,7 +7674,7 @@ function buildTiles(z){const M=actMats(z.kind==='town'?'town':z.act),W=z.W,H=z.H
   z.group.add(tr,fo1,fo2);
   if(rk.length){const ri=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),M.wall,rk.length);rk.forEach(([x,y],k)=>{q.setFromEuler(new THREE.Euler(R(0,3),R(0,3),R(0,3)));p.set(x,.3,y);const sc=R(.5,.8);s.set(sc,sc*R(.6,1),sc);m.compose(p,q,s);ri.setMatrixAt(k,m);});z.group.add(ri);}
   // grass tufts
-  const tufts=[];fl.flat().forEach(([x,y])=>{if(hash2(x,y,3)<.35)tufts.push([x+R(.1,.9),y+R(.1,.9)]);});
+  const tufts=[];(MG?fl[2].concat(fl[3]):fl.flat()).forEach(([x,y])=>{if(hash2(x,y,3)<.35)tufts.push([x+R(.1,.9),y+R(.1,.9)]);});
   const gi=new THREE.InstancedMesh(new THREE.ConeGeometry(.08,.35,4),mkMat(0x5a7a3a),tufts.length);tufts.forEach(([x,y],k)=>{q.setFromEuler(new THREE.Euler(R(-.3,.3),R(0,3),R(-.3,.3)));p.set(x,.12,y);s.set(1,R(.6,1.3),1);m.compose(p,q,s);gi.setMatrixAt(k,m);c.setRGB(R(.7,1.1),R(.8,1.1),R(.6,.9));gi.setColorAt(k,c);});z.group.add(gi);}
 }
 const nearOpen2=(z,x,y,r)=>{for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){const c=cellAt(z,x+a,y+b);if(c===0||c===2)return true;}return false;};
@@ -9948,7 +9948,7 @@ XP.wheel={t:'Şans Çarkı',html(){X0();const free=P.wheelDay!==today();const co
 townStation('wheel',23,33.5,0xffd040,'Şans Çarkı','Günde bir bedava',()=>openX('wheel'));
 /* ===== YENİ 5) RUH YOLDAŞI ===== */
 const PET={m:null,x:0,z:0,cd:0,y:1.6};
-XTICK.push(dt=>{X0();const on=P.lvl>=5&&P.pet!==false;if(!on||!P.rig){if(PET.m){PET.m.parent&&PET.m.parent.remove(PET.m);PET.m=null;}return;}
+XTICK.push(dt=>{X0();const on=P.petUnl&&P.pet!==false;if(!on||!P.rig){if(PET.m){PET.m.parent&&PET.m.parent.remove(PET.m);PET.m=null;}return;}
  if(!PET.m||PET.m.parent!==scene){PET.m=new THREE.Group();const c=mesh(RG.sph,mkMat(0x9fe8ff,{e:0x7fe0ff,ei:2,nomap:1}),PET.m,0,0,0,.16,.16,.16);PET.m.userData.core=c;scene.add(PET.m);PET.x=P.x;PET.z=P.z;}
  const tx=P.x-Math.sin(P.face)*.9+Math.cos(T*1.3)*.4,tz=P.z-Math.cos(P.face)*.9+Math.sin(T*1.3)*.4;const k=1-Math.exp(-dt*4);PET.x=lerp(PET.x,tx,k);PET.z=lerp(PET.z,tz,k);PET.m.position.set(PET.x,PET.y+Math.sin(T*3)*.15,PET.z);
  if(chance(dt*12))PA.emit(PET.x,PET.m.position.y,PET.z,R(-.2,.2),R(.1,.5),R(-.2,.2),.5,.08,[[.6,.95,1],[.9,1,1]],0,1,0);
@@ -9984,8 +9984,8 @@ XTICK.push(dt=>{const now=performance.now();while(DPS.w.length&&now-DPS.w[0][0]>
 {const _kE2=killEnemy;killEnemy=function(e,s,info){const was=e&&e.dead;_kE2(e,s,info);if(!e||was)return;if(inDungeon()&&!e.summon&&Z.clrK!=null)Z.clrK++;champKill(e);};}
 {const _re=respawn;respawn=function(){_re();const r=$('#deadO .xrc');if(r)r.innerHTML='';};}
 /* gardırop: yoldaş anahtarı */
-{const _wh=XP.ward.html;XP.ward.html=function(){return _wh().replace('<p class="xnote">',`<div class="xw"><h4>Ruh Yoldaşı</h4><div class="xwr"><button class="xwo${P.pet!==false?' on':''}" data-pet="1"><span>${P.lvl>=5?(P.pet!==false?'Açık':'Kapalı'):'🔒 5. seviye'}</span></button></div></div><p class="xnote">`);};
- const _wb=XP.ward.bind;XP.ward.bind=function(B){_wb(B);const p=B.querySelector('[data-pet]');if(p)p.onclick=()=>{P.pet=P.pet===false?true:false;renderPanel();save();};};}
+{const _wh=XP.ward.html;XP.ward.html=function(){return _wh().replace('<p class="xnote">',`<div class="xw"><h4>Ruh Yoldaşı</h4><div class="xwr"><button class="xwo${P.pet!==false?' on':''}" data-pet="1"><span>${P.petUnl?(P.pet!==false?'Açık':'Kapalı'):'🔒 1. bölüm 25. kat ödülü'}</span></button></div></div><p class="xnote">`);};
+ const _wb=XP.ward.bind;XP.ward.bind=function(B){_wb(B);const p=B.querySelector('[data-pet]');if(p)p.onclick=()=>{if(!P.petUnl){msg('Ruh Yoldaşı 1. bölümün 25. katında kazanılır');return;}P.pet=P.pet===false?true:false;calcStats();renderPanel();save();};};}
 
 /* ================= BÜYÜK PAKET 2: 10 öneri ================= */
 PERSIST.push('path','rst','rsock','notes','ngp','merc','mercLv','seas','shards','mparts','gems','tips','bk','heartDone','riftT');
@@ -10310,7 +10310,7 @@ XTICK.push(dt=>{if(REIN.cd>0)REIN.cd-=dt;actBtns();});
 
 /* ===== 16) EVCİL KOLEKSİYONU ===== */
 const PETS={isik:{n:'Işık Ruhu',c:0x9fe8ff,d:'Şimşek atar'},kuzgun:{n:'Kuzgun',c:0x2a2a3a,d:'+%15 altın',st:{}},alev:{n:'Alev Ruhu',c:0xff7a20,d:'Ateş topları atar, +%10 ateş hasarı',st:{fireP:10}},kedi:{n:'Kül Kedisi',c:0xb0a080,d:'+%8 hareket, +%10 nadirlik',st:{move:8,rares:10}},kristal:{n:'Kristal Ruh',c:0xc080ff,d:'+%5 kritik',st:{crit:5}}};
-XSTAT.push(add=>{const p=PETS[P.petSel||'isik'];if(p&&p.st)for(const k in p.st)add(k,p.st[k]);});
+XSTAT.push(add=>{if(!P.petUnl||P.pet===false)return;const p=PETS[P.petSel||'isik'];if(p&&p.st)for(const k in p.st)add(k,p.st[k]);});
 {const _dg4=dropGold;dropGold=function(n,x,z){return _dg4(n*((P.petSel==='kuzgun')?1.15:1),x,z);};}
 {const _kP=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kP(e,s,i);if(!e||w)return;X2();if((e.boss||e.champ)&&chance(.12)){const lk=Object.keys(PETS).filter(k=>!P.pets[k]);if(lk.length){const k=pick(lk);P.pets[k]=1;banner('Yeni evcil: '+PETS[k].n,'Gardıroptan seç');sfx('myth');}}};}
 XTICK.push(dt=>{if(PET.m&&PET.m.userData.core){const c=PETS[P.petSel||'isik'].c;const mt=PET.m.userData.core.material;if(mt.color.getHex()!==c){mt.color.setHex(c);if(mt.emissive)mt.emissive.setHex(c);}}});
@@ -11162,6 +11162,119 @@ const MOODS=[null,null,{n:'Sisli',fog:0x6a7a7a,fm:.55,h:1},{n:'Kan Işığı',fo
   Z.mood=MOODS[(Math.imul(Z.seed||1,2654435761)>>>0)%MOODS.length];if(Z.mood)applyEnv(Z);const t=[lay,Z.mood&&Z.mood.n].filter(Boolean).join(' · ');if(t)after(.8,()=>msg(`<b style="color:#c8b090">${t}</b>`));}};}
 window.__lay={LGEN,LAYOUTS};
 
+/* ================= ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri =================
+   250 kat = 50 diyar. Her diyar 5 kat sürer; 5. katı "devasa"dır ve 2-3 farklı kısımdan oluşur.
+   Kutu üreticileri: tapınak, ölü şehir, köy, orman, mağara, salonlar. Hücre maskeleri: tr9 (duvar → ağaç), gr9 (zemin → çimen), hs9 (yüksek ev duvarı). */
+const THEMES9=[
+ {k:'temple',n:'Yıkık Tapınak',bio:[0,8],big:['village','forest','temple']},
+ {k:'forest',n:'Kara Orman',out:1,big:['forest','village','forest']},
+ {k:'city',n:'Ölü Şehir',bio:[7],big:['forest','village','city']},
+ {k:'cavern',n:'Derin Mağara',bio:[1,2,5],big:['cavern','halls','cavern']},
+ {k:'village',n:'Terk Köy',out:1,big:['forest','village','temple']},
+ {k:'crypt',n:'Mezar Galerisi',lg:'crypt',bio:[3,9],big:['cavern','halls','temple']},
+ {k:'cloister',n:'Sütunlu Manastır',lg:'cloister',bio:[0,8],big:['village','halls','temple']},
+ {k:'chasm',n:'Uçurum Adaları',lg:'chasm',bio:[6],big:['cavern','forest','cavern']},
+ {k:'forge',n:'Demir Dökümhane',g:'halls',bio:[4],big:['city','halls','cavern']},
+ {k:'maze',n:'Kemik Labirenti',lg:'maze',bio:[3],big:['halls','cavern','halls']},
+ {k:'ring',n:'Halka Kuyu',lg:'ring',bio:[9],big:['forest','cavern','temple']},
+ {k:'hub',n:'Göbek Sarayı',lg:'hub',bio:[8,0],big:['village','city','temple']}];
+const GEN9N={temple:'Yıkık Tapınak',city:'Ölü Şehir',village:'Terk Köy',forest:'Kara Orman',cavern:'Derin Mağara',halls:'Taş Salonlar'};
+function region9(z){if(!z||z.kind!=='dungeon')return null;const f=z.floor||1,ri=Math.floor((f-1)/5);return{ri,T:THEMES9[(ri*5+5)%THEMES9.length],last:f%5===0};}
+/* ---------- yardımcılar ---------- */
+function masks9(z,W){z.tr9=new Uint8Array(W*W);z.gr9=new Uint8Array(W*W);z.hs9=new Set();z.roof9=[];z.noScale9=1;}
+function boxFill9(L,b,v){for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++)L.set(x,y,v);}
+function grass9(z,L,b){for(let y=b.y-1;y<=b.y+b.h;y++)for(let x=b.x-1;x<=b.x+b.w;x++)if(x>=0&&y>=0&&x<L.W&&y<L.W)z.gr9[y*L.W+x]=1;}
+function tree9(z,L,x,y){if(x<1||y<1||x>=L.W-1||y>=L.W-1)return;L.set(x,y,1);z.tr9[y*L.W+x]=1;}
+function pocket9(L,b,n,sp){const pts=[];for(let t=0;t<n*120&&pts.length<n;t++){const x=RI(b.x+4,b.x+b.w-5),y=RI(b.y+4,b.y+b.h-5);if(L.get(x,y))continue;let o=0;for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++)o+=L.get(x+a,y+c)?0:1;if(o<18||pts.some(p=>dist(p[0],p[1],x,y)<sp))continue;pts.push([x,y]);}
+ return pts.map(([x,y])=>L.mk(x-4,y-4,8,8));}
+const ord9=rs=>rs.sort((a,b)=>b.cy-a.cy);/* aşağıdan (giriş) yukarıya (çıkış) */
+/* ---------- kutu üreticileri: {rooms,a(giriş),e(çıkış)} ---------- */
+const GEN9={
+ halls(L,z,b){const rooms=[];const n=Math.max(5,Math.round(b.w*b.h/170));
+  for(let t=0;t<900&&rooms.length<n;t++){const w=RI(7,14),h=RI(7,13),x=RI(b.x+1,b.x+b.w-w-1),y=RI(b.y+1,b.y+b.h-h-1);if(rooms.some(r=>x<r.x+r.w+2&&x+w+2>r.x&&y<r.y+r.h+2&&y+h+2>r.y))continue;const r=L.mk(x,y,w,h,w>=9&&h>=9&&chance(.3));L.rect(r);rooms.push(r);
+   if(w>=11&&h>=11&&chance(.6))for(const[fx,fy]of[[.3,.3],[.7,.3],[.3,.7],[.7,.7]])L.pil(Math.floor(x+w*fx),Math.floor(y+h*fy));}
+  ord9(rooms);for(let i=1;i<rooms.length;i++)L.cor(rooms[i-1].cx,rooms[i-1].cy,rooms[i].cx,rooms[i].cy,chance(.4)?4:3);
+  for(let k=0;k<Math.ceil(rooms.length/4);k++){const a=pick(rooms),c=pick(rooms);if(a!==c)L.cor(a.cx,a.cy,c.cx,c.cy,2);}
+  return{rooms,a:rooms[0],e:rooms[rooms.length-1]};},
+ temple(L,z,b){const cx=Math.floor(b.x+b.w/2),rooms=[];const cw=Math.min(18,b.w-6);
+  const court=L.mk(cx-(cw>>1),b.y+b.h-14,cw,12);L.rect(court);
+  const sr=Math.min(9,Math.floor(b.w/5));const sanct=L.mk(cx-sr,b.y+2,sr*2,sr*2,1);L.rect(sanct);
+  const ny=sanct.y+sanct.h-3,nh=court.y-ny+1;const nave=L.mk(cx-6,ny,12,nh);L.rect(nave);
+  /* sütun sıraları: bazıları yıkık */for(let y=ny+2;y<ny+nh-2;y+=3){if(chance(.82))L.pil(cx-4,y);if(chance(.82))L.pil(cx+3,y);}
+  const ty=Math.floor(ny+nh*.32);const tw=Math.min(b.w-6,Math.max(24,Math.floor(b.w*.8)));const tr=L.mk(cx-(tw>>1),ty,tw,8);L.rect(tr);for(let x=tr.x+3;x<tr.x+tr.w-3;x+=4){L.pil(x,ty+1);L.pil(x,ty+6);}
+  const chL=L.mk(tr.x,ty-5,9,18,chance(.4)),chR=L.mk(tr.x+tr.w-9,ty-5,9,18,chance(.4));if(tr.w>=30){L.rect(chL);L.rect(chR);}
+  const side=[];if(b.w>=46){for(let y=ty+12;y<court.y-6;y+=11){for(const sx of[b.x+3,b.x+b.w-12]){const r=L.mk(sx,y,9,8);if(r.x<b.x+1||r.x+r.w>b.x+b.w-1)continue;L.rect(r);L.line(r.cx,r.cy,cx,r.cy,2);side.push(r);}}}
+  /* avlu: iki yanda havuz */if(court.w>=16){for(const px of[court.x+3,court.x+court.w-4])for(let a=0;a<2;a++)for(let c=0;c<2;c++)L.set(px+a-1,court.y+4+c,2);}
+  /* yıkıntı: transeptte göçük kümeleri */for(let k=0;k<4;k++){const x=RI(tr.x+2,tr.x+tr.w-3),y=RI(ty+2,ty+5);if(Math.abs(x-cx)>3)L.pil(x,y);}
+  L.line(cx,court.y,cx,court.y+court.h-1,4);
+  const lowNave=L.mk(cx-6,ty+9,12,Math.max(6,court.y-ty-9));
+  rooms.push(court,lowNave,...side,L.mk(tr.x,ty,Math.min(10,tr.w),8),L.mk(tr.x+tr.w-10,ty,10,8));if(tr.w>=30)rooms.push(chL,chR);rooms.push(L.mk(cx-6,ny,12,Math.max(6,ty-ny)),sanct);
+  return{rooms,a:court,e:sanct};},
+ city(L,z,b){const rooms=[];boxFill9(L,{x:b.x+1,y:b.y+1,w:b.w-2,h:b.h-2},0);const sw=3,bs=RI(9,12);
+  for(let y=b.y+2;y+bs<=b.y+b.h-2;y+=bs+sw)for(let x=b.x+2;x+bs<=b.x+b.w-2;x+=bs+sw){const w=Math.min(bs,b.x+b.w-2-x),h=Math.min(bs,b.y+b.h-2-y);if(w<6||h<6)continue;const r=L.mk(x,y,w,h);const roll=Math.random();
+   if(roll<.5){/* bina: dış duvar dolu, içi oda, bir kapı */boxFill9(L,r,1);for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)z.hs9.add(yy*L.W+xx);
+    if(w>=7&&h>=7&&chance(.75)){const inr=L.mk(x+1,y+1,w-2,h-2);L.rect(inr);const sd=RI(0,3);const dx=sd===0?r.cx:sd===1?r.cx:sd===2?x:x+w-1,dy=sd===0?y:sd===1?y+h-1:r.cy;for(let k=-1;k<=0;k++)L.set(sd<2?dx+k:dx,sd<2?dy:dy+k,0);
+     if(chance(.3))for(let k=0;k<RI(2,5);k++){const xx=RI(x,x+w-1),yy=RI(y,y+h-1);if(xx===x||yy===y||xx===x+w-1||yy===y+h-1)L.set(xx,yy,0);}/* yıkık duvar delikleri */
+     rooms.push(inr);}else z.roof9.push({x,y,w,h,c:0x3a2a22});}
+   else if(roll<.68){/* meydan + çeşme */const px=r.cx,py=r.cy;L.disk(px+.5,py+.5,1.6,2);r.pool={x:px+.5,z:py+.5,w:4,h:4,round:1};rooms.push(r);for(const[a,c]of[[1,1],[w-2,1],[1,h-2],[w-2,h-2]])L.pil(x+a,y+c);}
+   else if(roll<.82){/* harabe: yarım duvarlar */for(let k=0;k<RI(4,8);k++){const xx=RI(x,x+w-1),yy=RI(y,y+h-1);L.set(xx,yy,1);}rooms.push(r);}
+   else{/* bahçe: çimen + ağaç */grass9(z,L,r);for(let k=0;k<RI(2,5);k++)tree9(z,L,RI(x+1,x+w-2),RI(y+1,y+h-2));rooms.push(r);}}
+  if(rooms.length<3){const r=L.mk(b.x+3,b.y+3,8,8);L.rect(r);rooms.push(r);}
+  ord9(rooms);const a=L.mk(Math.floor(b.x+b.w/2)-4,b.y+b.h-9,8,7);L.rect(a);const e=L.mk(Math.floor(b.x+b.w/2)-4,b.y+2,8,7);L.rect(e);
+  return{rooms:[a].concat(rooms,[e]),a,e};},
+ village(L,z,b){const rooms=[],W=L.W,sd=z.seed||1;boxFill9(L,{x:b.x+1,y:b.y+1,w:b.w-2,h:b.h-2},0);grass9(z,L,b);
+  /* orman kenarı */for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++){const e=Math.min(x-b.x,y-b.y,b.x+b.w-1-x,b.y+b.h-1-y);if(e<2||(e<5&&vnoise(x*.3,y*.3,sd)>.45+e*.06))tree9(z,L,x,y);}
+  const hs=[];for(let t=0;t<500&&hs.length<Math.round(b.w*b.h/150);t++){const w=RI(5,8),h=RI(4,6),x=RI(b.x+6,b.x+b.w-w-6),y=RI(b.y+6,b.y+b.h-h-6);if(hs.some(o=>x<o.x+o.w+3&&x+w+3>o.x&&y<o.y+o.h+3&&y+h+3>o.y))continue;hs.push({x,y,w,h});}
+  for(const o of hs){if(chance(.28)&&o.w>=6){/* yıkık ev: duvar halkası, çatı yok */for(let x=o.x;x<o.x+o.w;x++)for(let y=o.y;y<o.y+o.h;y++){const ed=x===o.x||y===o.y||x===o.x+o.w-1||y===o.y+o.h-1;if(ed&&chance(.7)){L.set(x,y,1);z.hs9.add(y*W+x);}}rooms.push(L.mk(o.x,o.y,o.w,o.h));}
+   else{for(let x=o.x;x<o.x+o.w;x++)for(let y=o.y;y<o.y+o.h;y++){L.set(x,y,1);z.hs9.add(y*W+x);}z.roof9.push({x:o.x,y:o.y,w:o.w,h:o.h,c:pick([0x5a2a1a,0x4a3a2a,0x3a2a1c,0x6a3a20])});}}
+  /* ağaç kümeleri */for(let k=0;k<Math.round(b.w*b.h/260);k++){const x=RI(b.x+6,b.x+b.w-7),y=RI(b.y+6,b.y+b.h-7);if(hs.some(o=>x>o.x-3&&x<o.x+o.w+3&&y>o.y-3&&y<o.y+o.h+3))continue;const rad=R(.8,2);for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++)if(a*a+c*c<=rad*rad)tree9(z,L,x+a,y+c);}
+  /* kuyu */{const x=Math.floor(b.x+b.w/2)+RI(-4,4),y=Math.floor(b.y+b.h/2)+RI(-3,3);let ok=true;for(let a=-3;a<=3;a++)for(let c=-3;c<=3;c++)if(L.get(x+a,y+c))ok=false;if(ok){L.disk(x+.5,y+.5,1.2,2);const r=L.mk(x-4,y-4,8,8);r.pool={x:x+.5,z:y+.5,w:3,h:3,round:1};rooms.push(r);}}
+  /* ana yol */const mx=Math.floor(b.x+b.w/2);L.line(mx,b.y+b.h-3,mx+RI(-6,6),b.y+Math.floor(b.h/2),3);L.line(mx+RI(-6,6),b.y+Math.floor(b.h/2),mx,b.y+2,3);
+  rooms.push(...pocket9(L,b,Math.max(4,Math.round(b.w*b.h/300)),9));ord9(rooms);
+  const a=L.mk(mx-4,b.y+b.h-9,8,7),e=L.mk(mx-4,b.y+2,8,7);L.rect(a);L.rect(e);return{rooms:[a].concat(rooms,[e]),a,e};},
+ forest(L,z,b){const W=L.W,sd=(z.seed||1)+7;grass9(z,L,b);
+  for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++){const e=Math.min(x-b.x,y-b.y,b.x+b.w-1-x,b.y+b.h-1-y);const n=vnoise(x*.11,y*.11,sd)*.7+vnoise(x*.35,y*.35,sd+3)*.3;if(e<2||n>.5||hash2(x,y,sd)<.07)tree9(z,L,x,y);else L.set(x,y,0);}
+  /* kıvrımlı patika */let px=Math.floor(b.x+b.w/2),py=b.y+b.h-3;const path=[];while(py>b.y+2){const nx=clamp(px+RI(-5,5),b.x+5,b.x+b.w-6),ny=Math.max(b.y+2,py-RI(5,9));L.line(px,py,nx,ny,3);path.push([nx,ny]);px=nx;py=ny;}
+  const rooms=[];for(let k=0;k<Math.max(4,Math.round(b.w*b.h/260));k++){const rad=R(3.5,6),x=RI(b.x+7,b.x+b.w-8),y=RI(b.y+7,b.y+b.h-8);if(rooms.some(r=>dist(r.cx,r.cy,x,y)<rad+7))continue;L.disk(x+.5,y+.5,rad,0);
+   for(let a=-Math.ceil(rad);a<=rad;a++)for(let c=-Math.ceil(rad);c<=rad;c++)if(a*a+c*c<=rad*rad)z.tr9[(y+c)*W+x+a]=0;
+   const r=L.mk(Math.floor(x-rad),Math.floor(y-rad),Math.ceil(rad*2),Math.ceil(rad*2),1);let q=path[0]||[px,py],qd=1e9;for(const p of path){const d=dist(p[0],p[1],x,y);if(d<qd){qd=d;q=p;}}L.line(x,y,q[0],q[1],2);
+   if(rad>4.6&&chance(.35)){L.disk(x+.5+1.5,y+.5,1.6,2);r.pool={x:x+2,z:y+.5,w:4,h:4,round:1};}rooms.push(r);}
+  ord9(rooms);const mx=Math.floor(b.x+b.w/2);const a=L.mk(mx-4,b.y+b.h-9,8,7),e=L.mk(clamp(px-4,b.x+2,b.x+b.w-10),b.y+2,8,7);L.rect(a);L.rect(e);L.line(e.cx,e.cy,px,py,3);
+  for(const r of[a,e])for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)z.tr9[y*W+x]=0;return{rooms:[a].concat(rooms,[e]),a,e};},
+ cavern(L,z,b){const W=L.W;for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++)L.set(x,y,chance(.43)?1:0);
+  for(let it=0;it<5;it++){const n=L.g.slice();for(let y=b.y+1;y<b.y+b.h-1;y++)for(let x=b.x+1;x<b.x+b.w-1;x++){let c=0;for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++)c+=n[(y+d)*W+x+a]?1:0;L.set(x,y,c>=5?1:0);}}
+  for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++)if(x<b.x+2||y<b.y+2||x>b.x+b.w-3||y>b.y+b.h-3)L.set(x,y,1);
+  /* büyük mağara + yeraltı gölü */const gx=b.x+b.w/2+R(-4,4),gy=b.y+b.h/2,gr=Math.min(b.w,b.h)*.22;L.disk(gx,gy,gr,0);if(gr>7){L.disk(gx+R(-2,2),gy+R(-2,2),gr*.45,2);L.line(gx-gr,gy,gx+gr,gy,2,0);}
+  /* ana tünel */let px=Math.floor(b.x+b.w/2),py=b.y+b.h-4;while(py>b.y+3){const nx=clamp(px+RI(-6,6),b.x+4,b.x+b.w-5),ny=Math.max(b.y+3,py-RI(5,8));L.line(px,py,nx,ny,3);px=nx;py=ny;}
+  const lake=L.mk(Math.floor(gx-gr),Math.floor(gy-gr),Math.ceil(gr*2),Math.ceil(gr*2),1);
+  const rooms=pocket9(L,b,Math.max(5,Math.round(b.w*b.h/220)),9);rooms.push(lake);
+  for(let k=0;k<Math.round(b.w*b.h/120);k++){const x=RI(b.x+3,b.x+b.w-4),y=RI(b.y+3,b.y+b.h-4);let o=0;for(let a=-1;a<=1;a++)for(let d=-1;d<=1;d++)o+=L.get(x+a,y+d)?0:1;if(o===9&&chance(.4))L.pil(x,y);}
+  ord9(rooms);const mx=Math.floor(b.x+b.w/2);const a=L.mk(mx-4,b.y+b.h-9,8,6),e=L.mk(clamp(px-4,b.x+2,b.x+b.w-10),b.y+2,8,6);L.rect(a);L.rect(e);L.line(a.cx,a.cy,mx,b.y+b.h-4,3);L.line(e.cx,e.cy,px,py,3);
+  return{rooms:[a].concat(rooms,[e]),a,e};}};
+/* ---------- birleştirici: bir ya da daha çok kısım ---------- */
+function sections9(z,S,list,extra){const L=LG(z,S);masks9(z,S);const n=list.length,top=extra?extra.h:0;const ih=Math.floor((S-4-top)/n);const secs=[],all=[];
+ for(let i=0;i<n;i++){/* 0. kısım en altta */const b={x:2,y:2+top+(n-1-i)*ih,w:S-4,h:ih};const r=GEN9[list[i]](L,z,b);secs.push({k:list[i],y0:b.y,y1:b.y+b.h,r});}
+ for(let i=1;i<n;i++){const p=secs[i-1].r.e,q=secs[i].r.a;L.line(p.cx,p.cy,q.cx,q.cy,3);const gy=secs[i-1].y0;for(const dx of[-2,2])L.pil(Math.round((p.cx+q.cx)/2)+dx,gy);}
+ for(const s of secs)all.push(...s.r.rooms);z.sec9=secs.map((s,i)=>({n:GEN9N[s.k],y0:s.y0,y1:s.y1,i}));return{L,secs,all};}
+function singleGen9(z,info){const S=70+Math.min(36,info.ri);const k=info.T.g||info.T.k;const{L,secs,all}=sections9(z,S,[k]);z.sec9=null;layoutFinish(z,L,all,0,secs[0].r.e);z.layout9=k;}
+function bigGen9(z,info){const n=info.ri>=4?3:2;const list=info.T.big.slice(3-n);const S=n===3?Math.min(140,104+info.ri):Math.min(118,92+info.ri);
+ const{L,secs,all}=sections9(z,S,list);layoutFinish(z,L,all,0,secs[n-1].r.e);z.big9=n;}
+function bossGen9(z,info){const list=info.T.big.slice(1);const S=Math.min(132,100+Math.floor(info.ri*.6)),ar=16;const top=ar*2+6;
+ const{L,secs,all}=sections9(z,S,list,{h:top});const cx=Math.floor(S/2),cy=2+3+ar;L.disk(cx+.5,cy+.5,ar+.5,0);
+ for(let i=0;i<8;i++){const a=i/8*6.283+.4;L.pil(Math.floor(cx+.5+Math.cos(a)*ar*.66),Math.floor(cy+.5+Math.sin(a)*ar*.66));}
+ const e=secs[secs.length-1].r.e;L.line(e.cx,e.cy,cx,cy+ar,4);const arena=L.mk(cx-ar,cy-ar,ar*2,ar*2,1);
+ layoutFinish(z,L,all.concat([arena]),0,arena);z.arena={x:cx+.5,z:cy+.5,r:ar-.5};z.big9=list.length+1;z.sec9.push({n:'Patron Arenası',y0:2,y1:2+top,i:list.length});}
+/* ---------- üretimi devral ---------- */
+const REG9={on:0};
+{const _ef=enterFloor;enterFloor=function(){const o=REG9.on;REG9.on=1;try{return _ef.apply(this,arguments);}finally{REG9.on=o;}};}
+{const _gd=genDungeon;genDungeon=function(z){if(!z||z.world||z.noVar||z.pvp||!(z.kind==='map'||(z.kind==='dungeon'&&REG9.on)))return _gd(z);
+ let info=null;if(z.kind==='map')info={ri:RI(0,40),T:pick(THEMES9),last:chance(.3)};else info=region9(z);if(!info)return _gd(z);
+ if(z.boss&&z.kind!=='dungeon')return _gd(z);
+ z.reg9=info;try{if(z.boss){bossGen9(z,info);return;}if(info.last){bigGen9(z,info);return;}
+  if(info.T.lg){LGEN[info.T.lg](z);z.layout=info.T.lg;if(!z.rooms||z.rooms.length<3)throw new Error('lg');return;}
+  singleGen9(z,info);if(!z.rooms||z.rooms.length<3)throw new Error('few');}
+ catch(e){console.warn('region9',e);z.pil=new Set();z.tr9=z.gr9=null;z.hs9=null;z.roof9=null;z.noScale9=0;z.sec9=null;z.big9=0;z.arena=null;z.reg9=null;return _gd(z);}};}
+
 /* ================= AÇIK DÜNYA: KÜL BOZKIRI =================
    kasabanın dışında, atla ~10 dakikada turlanan bölge. seviye ile ölçeklenen canavarlar, 10 önemli yer, nehir, göl, yollar, gece-gündüz. */
 PERSIST.push('wpoi','mountLend');
@@ -11346,10 +11459,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.8.5';
+const KMVER='0.9.9';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.8.5 · Parti</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.9 · Diyarlar</div>
+ <ul><li><b>Her 5 katta yeni diyar</b> · 250 kat 50 diyara bölündü; harita tipi 5 katta bir değişir: Yıkık Tapınak, Kara Orman, Ölü Şehir, Derin Mağara, Terk Köy, Mezar Galerisi, Sütunlu Manastır, Uçurum Adaları, Demir Dökümhane, Kemik Labirenti, Halka Kuyu, Göbek Sarayı.</li><li><b>Devasa katlar</b> · Her diyarın 5. katı 2-3 kısımdan oluşan dev bir haritadır (ör. Orman → Köy → Tapınak); kısıma girince duyurulur. Haritalar derinleştikçe büyür.</li><li><b>Patron mahzenleri</b> · Patron katları artık devasa: düşmanlarla dolu iki kısımlık bir yaklaşma yolu ve sütunlu, çok daha geniş bir arena.</li><li><b>Yeni yapılar</b> · Köylerde çatılı evler, yıkık evler, kuyu ve ağaç kümeleri; şehirde sokaklar, içine girilen binalar, çeşmeli meydanlar, bahçeler; tapınakta avlu, sütunlu nef, transept, şapeller ve kutsal oda; ormanda kıvrımlı patika, açıklıklar ve gölcükler; mağarada yeraltı gölü ve köprü.</li><li><b>Ruh Yoldaşı</b> · Artık baştan gelmiyor; 1. bölümün 25. katını geçince kazanılır.</li></ul><div class="s">Alfa 0.9.8.5 · Parti</div>
  <ul><li><b>Online görüntü</b> · Arkadaşların artık kendi zırh ve silahlarıyla görünür; eşya değişince model bozulmadan yenilenir. Sırası karışan paketler atılır, saldırılar baştan başa akar, sıçrama ve fırıldak dönüşü yansır, ölen arkadaş yerde yatar. Uzak takla ya da bölge değişiminde bozuk kalan duruş düzeltildi.</li><li><b>Parti oylaması</b> · Kat inişi, Kül Arenası ve "herkes kaleye" isteğini kim açarsa açsın herkese bildirim gider (ses + titreşim), oyunu durdurmayan üst kart açılır. Herkes kabul ederse birlikte geçilir; biri reddederse iptal.</li></ul><div class="s">Alfa 0.9.8.4</div>
  <ul><li><b>Online animasyonlar</b> · Arkadaşlarının takla, saldırı ve beceri animasyonları artık sende de oynar.</li></ul><div class="s">Alfa 0.9.8.3 · Arena</div>
  <ul><li><b>Kül Arenası</b> · Skor hatası giderildi; skor ve raunt tek elden (oda sahibi) yönetilir, herkes aynısını görür. 3 sn geri sayım, raunt başına tek sonuç.</li><li><b>Tok PvP vuruşu</b> · Vuranda rakip modeli parlar, kıvılcım, hasar sayısı, kısa duraksama, sarsıntı; vurulan geri itilir, kırmızı parlar, titreşir. Büyük vuruşlar daha sert.</li></ul><div class="s">Alfa 0.9.8.1</div>
@@ -12879,7 +12993,7 @@ XTICK.push(()=>{if(!Z||!Z.arena||!P||P.dead||MODE!=='play')return;const inA=dist
  if(Z.sealed){const e=Z.lordArena?Z.lord&&Z.lord.e:Z.bossE;if((Z.lordArena&&Z.lord&&Z.lord.dead)||(e&&e.dead&&!Z.lordArena)){bossUnseal(Z);}
   /* mühür içinde kal: dışarı çıkış yok */if(!inA&&dist(P.x,P.z,Z.arena.x,Z.arena.z)>Z.arena.r+.5){const a=Math.atan2(P.z-Z.arena.z,P.x-Z.arena.x);P.x=Z.arena.x+Math.cos(a)*(Z.arena.r-1);P.z=Z.arena.z+Math.sin(a)*(Z.arena.r-1);}}});
 function bossSeal(z){if(z.sealed)return;z.sealed=[];const W=z.W,A=z.arena,cx=Math.floor(A.x),cy=Math.floor(A.z);
- for(let y=cy-17;y<=cy+17;y++)for(let x=cx-17;x<=cx+17;x++){const d=Math.hypot(x+.5-A.x,y+.5-A.z);if(d>A.r-.2&&d<A.r+2.2&&z.grid[y*W+x]===0){z.grid[y*W+x]=1;z.sealed.push(y*W+x);
+ const RR=Math.ceil(A.r+3);for(let y=cy-RR;y<=cy+RR;y++)for(let x=cx-RR;x<=cx+RR;x++){if(x<0||y<0||x>=W||y>=z.H)continue;const d=Math.hypot(x+.5-A.x,y+.5-A.z);if(d>A.r-.2&&d<A.r+2.2&&z.grid[y*W+x]===0){z.grid[y*W+x]=1;z.sealed.push(y*W+x);
   const m=new THREE.Mesh(RG.box,new THREE.MeshStandardMaterial({color:0x200806,emissive:0xff3010,emissiveIntensity:.9,transparent:true,opacity:.85}));m.position.set(x+.5,1.2,y+.5);m.scale.set(.95,2.4,.95);z.group.add(m);(z.sealM=z.sealM||[]).push(m);}}
  sfx('b_seal');sfx('boom');shake(.7);hitstop(.12);flashFx(P.x,2,P.z,0xff3010,2.5,.4);try{ringFx(A.x,A.z,0xff3010,.4,A.r,1);}catch(e){}document.body.classList.add('bossroom');}
 function bossUnseal(z){if(!z.sealed)return;for(const i of z.sealed)z.grid[i]=0;for(const m of z.sealM||[])z.group.remove(m);z.sealed=null;z.sealM=null;document.body.classList.remove('bossroom');
@@ -13361,7 +13475,7 @@ let SPZ=null;
  try{if(e&&f>1&&!(o&&o.summon)){e.max*=f;e.hp=e.max;e.dmg*=f;e.xpm=(e.xpm==null?1:e.xpm)*1.25;}}catch(x){}return e;};}
 /* ================= GENİŞ LABİRENT: zindan ızgarası ×1,3 büyütülür (koridorlar 2→3, odalar daha geniş) ================= */
 const GSC=1.3;
-{const _gd=genDungeon;genDungeon=function(z){const r=_gd.apply(this,arguments);try{if(!z||z.boss||z.world||z.kind!=='dungeon'&&z.kind!=='map'||z.chasm||!z.grid||(ACTS[z.act]&&ACTS[z.act].outdoor))return r;
+{const _gd=genDungeon;genDungeon=function(z){const r=_gd.apply(this,arguments);try{if(!z||z.boss||z.noScale9||z.world||z.kind!=='dungeon'&&z.kind!=='map'||z.chasm||!z.grid||(ACTS[z.act]&&ACTS[z.act].outdoor))return r;
  const W=z.W,H=z.H,g=z.grid,W2=Math.round(W*GSC),H2=Math.round(H*GSC),g2=new Uint8Array(W2*H2).fill(1);
  for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){const sx=Math.min(W-1,Math.floor(x/GSC)),sy=Math.min(H-1,Math.floor(y/GSC));g2[y*W2+x]=g[sy*W+sx];}
  for(let x=0;x<W2;x++){g2[x]=1;g2[(H2-1)*W2+x]=1;}for(let y=0;y<H2;y++){g2[y*W2]=1;g2[y*W2+W2-1]=1;}
@@ -13682,7 +13796,7 @@ const BIOMES=[
  {n:'Yıkık Kale',wall:'ruin',wt:[.95,.9,.85],ft:[.95,.9,.85],dec:['crack','blood'],props:['column','banner','rocks','grave','spikes'],amb:'dust',fx:['shaft'],ter:['island','alcove'],fog:0x22201c},
  {n:'Taş Teraslar',wall:'terrace',wt:[1.2,1.02,.78],ft:[1.15,1,.8],dec:['sand','mosaic'],props:['obelisk','runestone','column','statue'],amb:'dust',fx:['shaft'],ter:['dais','erode'],fog:0x2e2416},
  {n:'Batık Türbe',wall:'rock',wt:[.7,.82,.74],ft:[.7,.8,.75],dec:['puddle','moss'],props:['grave','sarco','mushroom','candles','web'],amb:'firefly',fx:['mist'],ter:['pit','erode'],fog:0x10201c}];
-function biomeOf(z){if(!z||z.kind==='town'||z.world||z.boss||!z.rooms)return null;if(ACTS[z.act]&&ACTS[z.act].outdoor)return null;const f=(z.floor||1)+(z.act||0)*3+(z.tier||0)*5+((z.mods&&z.mods.length)||0);return BIOMES[(f*7)%BIOMES.length];}
+function biomeOf(z){if(!z||z.kind==='town'||z.world||z.boss||!z.rooms)return null;if(z.reg9){const T=z.reg9.T;if(T.out||z.big9||(ACTS[z.act]&&ACTS[z.act].outdoor)||!T.bio)return null;return BIOMES[T.bio[(z.floor||0)%T.bio.length]];}if(ACTS[z.act]&&ACTS[z.act].outdoor)return null;const f=(z.floor||1)+(z.act||0)*3+(z.tier||0)*5+((z.mods&&z.mods.length)||0);return BIOMES[(f*7)%BIOMES.length];}
 /* ---------- arazi şekillendiriciler (ızgara) ---------- */
 {const _gd=genDungeon;genDungeon=function(z){const r=_gd.apply(this,arguments);try{const B=biomeOf(z);if(!B)return r;z.biome5=B;terrain5(z,B);}catch(e){console.warn('terrain5',e);}return r;};}
 function terrain5(z,B){const W=z.W,H=z.H,g=z.grid,id=z.id||1;z.void5=new Set();z.bridge5=[];z.dais5=[];
@@ -13971,11 +14085,11 @@ const ATL7=[{k:'kor',n:'Kor Dalı',b:'Demir Dökümhane',risk:'Düşman hasarı 
 function atlSeg7(f){return Math.floor((f-1)/5);}
 function atlCur7(){if(!P||!Z||Z.kind!=='dungeon'||!Z.floor)return null;const k=(P.atl7||{})[atlSeg7(Z.floor)];return ATL7.find(a=>a.k===k)||null;}
 function atlOpts7(seg){const r=mulberry(seg*131+7);const L=ATL7.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]];}return L.slice(0,3);}
-{const _bo=biomeOf;biomeOf=function(z){const B=_bo.apply(this,arguments);try{if(B&&P&&P.atl7&&z.floor){const k=P.atl7[atlSeg7(z.floor)];const a=ATL7.find(x=>x.k===k);if(a){const bb=BIOMES.find(x=>x.n===a.b);if(bb&&((z.floor||1)%2===1))return bb;}}}catch(e){}return B;};}
+{const _bo=biomeOf;biomeOf=function(z){const B=_bo.apply(this,arguments);try{if(B&&P&&P.atl7&&z.floor&&!z.reg9){const k=P.atl7[atlSeg7(z.floor)];const a=ATL7.find(x=>x.k===k);if(a){const bb=BIOMES.find(x=>x.n===a.b);if(bb&&((z.floor||1)%2===1))return bb;}}}catch(e){}return B;};}
 {const _ef=enterFloor;enterFloor=function(f){const r=_ef.apply(this,arguments);setTimeout(()=>{try{if(!Z||Z.kind!=='dungeon'||!Z.floor)return;const seg=atlSeg7(Z.floor);P.atl7=P.atl7||{};
   if(Z.floor>=6&&P.atl7[seg]==null&&!$('#atl7'))atlShow7(seg);const a=atlCur7();if(a){Z.wq=(Z.wq||0)+a.wq;Z.atl7=a;}}catch(e){}},700);return r;};}
 function atlShow7(seg){const O=atlOpts7(seg);const d=document.createElement('div');d.id='atl7';
- d.innerHTML=`<div class="atl7"><small>İNİŞ DALLARI · ${seg*5+1}–${seg*5+5}. katlar</small><h2>Hangi dala ineceksin?</h2><div class="atl7r">${O.map(a=>`<button data-a="${a.k}"><b>${a.n}</b><em>${a.b}</em><span class="r">⚠ ${a.risk}</span><span class="g">✦ ${a.rew}</span></button>`).join('')}</div><p>Seçim bu 5 katlık bölüm boyunca geçerli; biyom, risk ve ödül birlikte gelir.</p></div>`;
+ d.innerHTML=`<div class="atl7"><small>İNİŞ DALLARI · ${seg*5+1}–${seg*5+5}. katlar</small><h2>Hangi dala ineceksin?</h2>${(()=>{try{const T=THEMES9[(seg*5+5)%THEMES9.length];return '<em class="rg9">Diyar: '+T.n+'</em>';}catch(e){return '';}})()}<div class="atl7r">${O.map(a=>`<button data-a="${a.k}"><b>${a.n}</b><span class="r">⚠ ${a.risk}</span><span class="g">✦ ${a.rew}</span></button>`).join('')}</div><p>Seçim bu 5 katlık diyar boyunca geçerli; risk ve ödül birlikte gelir. 5. kat devasadır.</p></div>`;
  document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;P.atl7[seg]=b.dataset.a;const a=ATL7.find(x=>x.k===b.dataset.a);if(Z){Z.wq=(Z.wq||0)+a.wq;Z.atl7=a;}d.remove();save();llPush(`🗺 ${a.n} seçildi · ${a.rew}`);sfx('click');};}
 {const _se=spawnEnemy;spawnEnemy=function(z){const e=_se.apply(this,arguments);try{const a=z&&z.atl7;if(e&&a&&!e.ally){e.hp*=a.hp;e.max*=a.hp;e.dmg*=a.dm;if(a.xp)e.xpm=(e.xpm||1)*(1+a.xp/100);}}catch(x){}return e;};}
 /* ---- 4) YAŞAYAN SİLAH: her silah öldürdükçe uyanır (500 / 2000 / 6000) ---- */
@@ -14287,6 +14401,28 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 {const _put=accPut;accPut=async function(i){if(!document.hidden)return _put.apply(this,arguments);try{const k=slotKey(i);const s=localStorage.getItem(k);if(!s)return _put.apply(this,arguments);const p=await gz5(s);const body={fields:{t:{integerValue:String(slotT(s)||Date.now())},del:{booleanValue:false},...(p.z?{z:{bytesValue:p.z}}:{s:{stringValue:p.s}})}};const js=JSON.stringify(body);
  const t=await accTok();await fetch(FS5()+'/slots/'+i,{method:'PATCH',keepalive:js.length<63000,headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:js});}catch(e){return _put.apply(this,arguments);}};}
 setInterval(()=>{try{if(MODE==='play'&&accOn()&&accReady()&&!document.hidden){try{window.__saveNow&&window.__saveNow();}catch(e){}accQueue(SLOT);}}catch(e){}},120000);
+
+/* ================= ALFA 0.9.9 · Diyarlar (çalışma zamanı): çatılar, patron yolu, kısım geçişleri, Ruh Yoldaşı ödülü ================= */
+/* köy ve şehir çatıları */
+{const _bt=buildTiles;buildTiles=function(z){_bt.apply(this,arguments);try{const L=z.roof9;if(!L||!L.length)return;const geo=new THREE.ConeGeometry(.71,1,4);geo.rotateY(Math.PI/4);
+ const im=new THREE.InstancedMesh(geo,mkMat(0xffffff,{r:.95}),L.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color();
+ L.forEach((o,k)=>{p.set(o.x+o.w/2,2.75+.75,o.y+o.h/2);s.set(o.w+.7,1.5,o.h+.7);m.compose(p,q,s);im.setMatrixAt(k,m);c.setHex(o.c||0x5a2a1a);im.setColorAt(k,c);});z.group.add(im);}catch(e){console.warn('roof9',e);}};}
+/* devasa patron katı: arenaya giden yolda düşman sürüleri */
+{const _sz=spawnZone;spawnZone=function(z){const r=_sz.apply(this,arguments);try{if(!z||!z.boss||!z.big9||z.kind!=='dungeon')return r;const A=ACTS[z.act];
+ z.rooms.forEach((rm,i)=>{if(i===0||rm===z.exitRoom||z.enemies.length>(LOW?90:130))return;const n=RI(4,7)+Math.floor(Math.min(z.alvl,30)/10);const mt=pick(A.mobs);
+  for(let k=0;k<n;k++){const p=randIn(z,rm);if(p)spawnEnemy(z,chance(.65)?mt:pick(A.mobs),p.x,p.z,chance(.12)?1:0,{});}});
+ for(let i=0;i<3;i++){const rm=pick(z.rooms.slice(1,-1));const p=rm&&randIn(z,rm);if(p)spawnEnemy(z,pick(A.mobs),p.x,p.z,2);}}catch(e){console.warn('boss9 spawn',e);}return r;};}
+/* kat açılış duyurusu */
+{const _ef=enterFloor;enterFloor=function(f){const b=Z;const r=_ef.apply(this,arguments);try{if(Z!==b&&Z&&Z.kind==='dungeon'&&Z.reg9){const I=Z.reg9,ff=Z.floor||f,k=(ff-1)%5+1;const nm=Z.layout9&&!I.T.lg?GEN9N[Z.layout9]||I.T.n:I.T.n;
+   const t=Z.boss?`Devasa patron mahzeni · ${Z.big9} kısım`:I.last?`DEVASA KAT · ${Z.big9} kısım: ${(Z.sec9||[]).map(s=>s.n).join(' → ')}`:`${I.T.n} · diyar katı ${k}/5`;
+   after(2.4,()=>{if(Z.floor!==ff)return;if(k===1||I.last||Z.boss)banner(k===1?'Yeni diyar: '+I.T.n:I.T.n,t);else msg(`<b style="color:#c8b090">${t}</b>`);});Z.sec9i=-1;}}catch(e){}return r;};}
+XTICK.push(dt=>{if(!Z||!Z.sec9||!P||Z.kind!=='dungeon')return;Z.sec9t=(Z.sec9t||0)-dt;if(Z.sec9t>0)return;Z.sec9t=.5;const s=Z.sec9.find(o=>P.z>=o.y0&&P.z<o.y1);if(!s||s.i===Z.sec9i)return;const first=Z.sec9i==null||Z.sec9i<0;Z.sec9i=s.i;if(first)return;
+ banner('Kısım '+(s.i+1)+' / '+Z.sec9.length,s.n);sfx('bell');});
+/* Ruh Yoldaşı: 1. bölüm 25. katın ödülü */
+PERSIST.push('petUnl');
+function petUnlock9(){if(P.petUnl)return;P.petUnl=1;P.pet=true;banner('Ödül: Ruh Yoldaşı','Arkanda süzülür ve yakındaki düşmanlara şimşek atar');sfx('lvl');save();}
+XTICK.push(()=>{if(!P||P.petUnl)return;if((P.maxFloor||0)>=26||(Z&&Z.kind==='dungeon'&&Z.floor>=26))petUnlock9();});
+{const _kE=killEnemy;killEnemy=function(e){const w=e&&e.dead;const r=_kE.apply(this,arguments);try{if(e&&!w&&e.guard&&Z&&Z.kind==='dungeon'&&Z.floor===25)after(.8,petUnlock9);}catch(x){}return r;};}
 
 })();
 </script>
