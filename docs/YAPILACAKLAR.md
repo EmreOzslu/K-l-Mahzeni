@@ -78,6 +78,30 @@ Hedef: `AndroidManifest.xml`, `MainActivity.kt`, `res/drawable/tv_banner.xml`, `
 
 ---
 
+## Devralınan 3 blok (Emre'nin son talimatı, KİP B ile uygulandı)
+
+### H. Sekme/arka plan dönüşünde görüntünün kademeli bozulması — ✅ (`69_fps.js`, `89_perf10.js`)
+- Kök neden 1: `fgApply` DPR tabanını renderer'ın **zaten düşürülmüş** değerinden okuyordu → her `resize`/sekme dönüşünde çözünürlük üst üste küçülüyordu. Şimdi taban her zaman profilin hedefi (`dprBase10`).
+- Kök neden 2: geri yükselme 4 sn boyunca >59,3 FPS istiyordu (telefonda neredeyse hiç) → tek yönlü düşüş. Şimdi <52 FPS'te iner, 8 sn kesintisiz 55+ FPS'te çıkar; kısa sürede yeniden düşerse bekleme ikiye katlanır.
+- Kök neden 3: `PBUD` (parçacık bütçesi) ve ısı koruması (`TH10`) geri dönmüyordu → artık toparlanıyor.
+- Dönüşte 3,5 sn ısınma koruması, ölçüm arka planda donuk, bir kare sonra `fgApply()+resize()`; `pageshow`/`focus`; `webglcontextlost/restored`.
+- Test: 5 sekme dönüşünde DPR sabit (Playwright). ⬜ Gerçek telefonda 10 kez sekme değiştirip görüntüye bak.
+
+### I. PvP/co-op gecikme — 🟡 (`97_net10.js`, `12_net.js`, `12c_party.js`)
+- Teşhis: çift kanal zaten vardı (`rel` sıralı, `st` sırasız/yeniden göndermesiz); MQTT yalnız P2P açık değilken. Sorunlar: ping sıralı kanaldan (kuyruk beklemesi ölçüme giriyordu), enterpolasyon sabit 110 ms, `disconnected` anında P2P kapatılıp bir daha denenmiyordu, kopyala-yapıştır P2P bağlantıları "röle" hızında gönderiyordu.
+- ✅ Ping/pong 1 sn'de bir `st` kanalından, EMA + sarsıntı. ✅ Enterpolasyon gecikmesi paket aralığına göre (30 Hz P2P ≈ 45 ms, röle ≈ 100 ms), öngörü en fazla 90 ms. ✅ Gönderim: P2P'de arena 30, zindan 20, kale 10 Hz; rölede 20/12/10. ✅ Geçici kopmada 4 sn sabır (bu sürede röleden gönderim), oda sahibi 5 sn'den başlayıp artan aralıkla P2P'yi yeniden dener. ✅ Parti çerçevesinde `P2P` / `RÖLE` etiketi. ✅ PvP gecikme telafisi: vuruş paketi geldiğinde kurbanın takla dokunulmazlığına saldırganın vurduğu ana göre bakılır (tek yönlü gecikme, en fazla 150 ms).
+- ⬜ Paket biçimi küçültme (`ps` ≈ 200 bayt; 30 Hz'de ~6 KB/sn, darboğaz değil; eski sürümlerle uyumluluk riski yüzünden yapılmadı). ⬜ Saat farkı (`clockOffset`) kalibrasyonu. ⬜ TURN sunucusu (simetrik NAT'ta P2P olmaz → röle).
+- **Gerçek iki cihazda test:** aynı Wi-Fi'de oda kur → parti çerçevesinde `P2P` ve ping (beklenen 2–15 ms); mobil veri + Wi-Fi → `P2P` mi `RÖLE` mi; arenada taklaya karşı vuruşların sayılması; telefonu 2–3 sn kilitleyip açınca partiden düşmeme.
+
+### J. Yaşayan Kül Kalesi — 🟡 (`98_town10.js`)
+- ✅ NPC iş döngüleri: Demirci çekiç (her 3. darbede kıvılcım + ses), Simyacı karıştırır, Okültist dönen rün küresi, Kumarbaz para atar, Seyis atla ilgilenir, Kâhya not alır; 4 birimde baş/üst gövde oyuncuya döner.
+- ✅ 3 görev veren: Sur Komutanı Barlas (elit/şampiyon), Kör Ozan İlyas (lord/patron, ateş başında lavta), Yaralı İzci Mira (kat keşfi); `!` altın / `?` gümüş / `?` turkuaz simgeleri; tekrarlanabilir, ödül altın + nadir eşya; `PERSIST: tq10`.
+- ✅ 18 → 30 aktör (bölüm ilerledikçe; Düşük/Pil profilinde en çok 16): 6 muhafız (nöbet + devriye), 8 işçi (sandık taşıyan, kazan/süpüren), 6 sığınmacı (ateşte ısınan, panoya bakan), 3 köpek ("Köpeği sev", uyuyan, kapı köpeği), 3 at, 2 fare (oyuncudan kaçar), 2 kuzgun. Düz yolda ulaşılabilir ilgi noktaları arasında dolaşma, 6–16 sn rutin, oyuncuya yol verme.
+- ✅ Bark balonları (en fazla 1, 12–18 sn soğuma, panelde gizli; seviye, devrilen bölüm, Mitik, sezon). ✅ Devrilen bölüm başına meydanda sancak kaidesi. ✅ Mesafeli sesler (örs, lavta, ateş), panel/diyalogda kısılır. ✅ LOD: 24+ birim gizli/5 Hz, 14–24 arası 20 Hz.
+- ⬜ Konuklar için online senkron (aktörler yerel ve süs). ⬜ Kasaba aktörleri için `InstancedMesh`/basit rig (şu an tam rig; mobil çizim çağrısı gerçek cihazda ölçülmeli). ⬜ Sıcak-soğuk renk derecelendirmesi.
+
+---
+
 ## P0 — İnsansı animasyon, gerçekçi silah tutuşları, şarjlı asa, sıfır penetrasyon
 Hedef: `04_rig.js`, `04b_anim.js`, `23_hero.js`, `64_anim.js`, `74_alpha.js`, `07_combat.js`, `06_world.js`, `12c_party.js`, `91_rig10.js`
 Sorun: küt/robotik hareket, "kule" siluet, silah tek elde sopa gibi, ayak cübbeden, karakter/düşman nesnelerin içinden geçiyor.
