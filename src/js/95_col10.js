@@ -26,7 +26,7 @@ function pushOut10(o,r,cx,cz,cr,c){const dx=o.x-cx,dz=o.z-cz,d=Math.hypot(dx,dz)
 {const _me=moveEnt;moveEnt=function(o,dx,dz,r){const hit=_me.apply(this,arguments);try{if(o&&!o.fly&&!o.dead&&(dx||dz))colPush10(o,r||.3);}catch(e){}return hit;};}
 /* oyuncu–düşman yumuşak ayırma: takla ve sıçramada kapalı (içinden takla atılabilir); konuk istemcide düşman itilmez */
 XTICK.push(dt=>{if(!P||P.dead||P.roll>0||P.leap||P.dashS||!Z||Z.kind==='town'||!Z.enemies)return;const pr=.32;
- for(const e of Z.enemies){if(e.dead||e.fly||e.ghost)continue;const dx=P.x-e.x,dz=P.z-e.z;if(Math.abs(dx)>2||Math.abs(dz)>2)continue;const d=Math.hypot(dx,dz),mn=(e.r||.35)+pr;if(d>=mn||d<.001)continue;
+ for(const e of Z.enemies){if(e.dead||e.fly||e.ghost||e.pvp!=null)continue;const dx=P.x-e.x,dz=P.z-e.z;if(Math.abs(dx)>2||Math.abs(dz)>2)continue;const d=Math.hypot(dx,dz),mn=(e.r||.35)+pr;if(d>=mn||d<.001)continue;
   const ov=mn-d,nx=dx/d,nz=dz/d;const heavy=e.boss||e.lord||(e.r||0)>.6;const pe=(NET.on&&!NET.host)||heavy?0:.35;
   moveEnt(P,nx*ov*(1-pe)*Math.min(1,dt*14),nz*ov*(1-pe)*Math.min(1,dt*14),pr);if(pe)moveEnt(e,-nx*ov*pe*Math.min(1,dt*14),-nz*ov*pe*Math.min(1,dt*14),e.r||.35);}});
 /* duvar arkasına vuruş yok: yalnız kaynağı oyuncunun kendisi olan vuruşlar (yakın dövüş yayları, çevresel darbeler: fx===P.x).

@@ -22,9 +22,13 @@ setInterval(()=>{try{if(IN9.ptr.size)return;const kb=Object.values(INP.keys||{})
  const stuck=INP.joy||INP.hold.some(Boolean)||(typeof AIMO!=='undefined'&&AIMO.i>=0);if(stuck&&performance.now()-IN9.last>400)relAll9('watchdog');}catch(e){}},300);
 /* kumanda sağlamlığı: updatePad hata atarsa tuş durumu yine güncellenir (takılma yok); Safari'de donan (zaman damgası ilerlemeyen) kumanda bırakılmış sayılır; paylaş/touchpad menüdeyken paneli kapatır */
 {const _up=updatePad;let lastTs=0,lastCh=0;updatePad=function(dt){const g=padGet();
- if(g){const ts=g.timestamp||0;if(ts!==lastTs){if(lastTs)PAD.tsOk=1;lastTs=ts;lastCh=performance.now();}else if(PAD.tsOk&&ts>0&&performance.now()-lastCh>4000&&g.buttons.some(b=>b&&b.pressed)){for(let i=0;i<5;i++)INP.hold[i]=false;INP.pad=null;PAD.prev=g.buttons.map(()=>true);return;}}
+ /* Safari zaman damgasını yalnız bir şey değişince günceller: basılı tutulan R1 vb. 'donmuş' sanılıp tüm girdi kesiliyordu (kumanda donması).
+    Artık yalnız arka plandan dönüşte, dönüşten önceki eski basılı durum için uygulanır. */
+ if(g){const ts=g.timestamp||0;if(ts!==lastTs){if(lastTs)PAD.tsOk=1;lastTs=ts;lastCh=performance.now();}else if(PAD.tsOk&&ts>0&&PAD.visT10&&lastCh<PAD.visT10&&performance.now()-PAD.visT10>1500&&g.buttons.some(b=>b&&b.pressed)){for(let i=0;i<5;i++)INP.hold[i]=false;INP.pad=null;PAD.prev=g.buttons.map(()=>true);return;}}
  try{if(g&&(PANEL||MODE!=='play')){const B=i=>{const b=g.buttons[i];return!!b&&(b.pressed||b.value>.5);};if(B(8)&&!PAD.prev[8]&&PANEL==='pas'){closePanel();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}if(B(17)&&!PAD.prev[17]&&PANEL==='skills'){closePanel();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}}
   return _up.apply(this,arguments);}catch(e){try{if(g)PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));}catch(x){}if(!window.__pe9){window.__pe9=1;console.warn('pad',e);}}};}
 /* bekçi kumandayı engellemesin */
 /* online: her yeni animasyon sayaçla işaretlenir; aynı animasyon art arda oynasa da arkadaşta da tekrar oynar */
 {const _vp=vPlay;vPlay=function(rig,n,d,force){const before=rig&&rig.vA;const r=_vp.apply(this,arguments);try{if(rig&&rig.vA&&rig.vA!==before)rig.vAs=(rig.vAs||0)+1;}catch(e){}return r;};}
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)PAD.visT10=performance.now();});

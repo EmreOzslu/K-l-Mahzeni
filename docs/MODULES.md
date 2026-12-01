@@ -141,3 +141,4 @@
 | `99b_capstone10.js` | 1.0.6+ · Süper hareketler → yüksek bedelli nihai sınıf becerileri (Lv 24/28/32/36/40). #sabar çubuğu, kumanda süper çarkı (#sarad), | 3 |
 | `99c_wpboss10.js` | 1.0.6+ · Kontrol noktası ekranı: 25. kat kehribar, 50. kat kızıl parıltı; tıklayınca doğrudan inmek yerine patron önizleme kartı ve "Mahzene Gir". | 2 |
 | `99d_tv10.js` | 1.0.7+ · Android TV profili (UA "KulMahzeniTV"): telefon düzeni ve dokunmatik HUD kapalı, %4 ekran kenarı güvenli alanı, düşük parçacık bütçesi | 0 |
+| `99e_fix10.js` | 1.0.7+ · Hata düzeltmeleri: arenada rakibin üstüne yapışık görünen "Rakip" vekil zombisi; görünmez pencere yüzünden takılı kalan oyun duraklatması | 1 |
