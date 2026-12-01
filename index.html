@@ -1361,6 +1361,18 @@ html,body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-
 .qc8 .row{display:flex;gap:8px;flex-wrap:wrap}.qc8 .btn small{display:block;font:600 10.5px 'Alegreya Sans',sans-serif;letter-spacing:0;color:#e8d0a8;opacity:.85}
 .qp8{position:relative;height:16px;border-radius:8px;background:#0a0604;border:1px solid #3a2a18;margin-bottom:8px;overflow:hidden}.qp8 i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#c86a20,#ffb060)}.qp8 span{position:relative;display:block;text-align:center;font:700 11px 'Alegreya Sans',sans-serif;line-height:16px;color:#fff}
 .sfb8{margin:-2px 0 6px 34px;font-size:12px;color:#c8aa80}.sfb8 summary{cursor:pointer;color:#ffb060}.sfb8 div{margin:3px 0}
+/* ===== mobil sade HUD ===== */
+body.mh9 #hL>img,body.mh9 #hR>img,body.mh9 #hL .fk,body.mh9 #hR .fk,body.mh9 #f0,body.mh9 #f1,body.mh9 #f2,body.mh9 #f3,body.mh9 #bInv,body.mh9 #bSk,body.mh9 #bPas,body.mh9 #hL>.sq,body.mh9 #hR>.sq{display:none!important}
+body.mh9 #hL,body.mh9 #hR{pointer-events:none}
+#orb9{position:fixed;left:calc(var(--sl,0px) + 6px);bottom:calc(var(--sb,0px) + 8px);width:176px;transform-origin:0 100%;pointer-events:none;z-index:6}
+#orb9 .orbx{position:absolute}
+body.mh9 #tsk .hs,body.mh9 #sR,body.mh9 #sT,body.mh9 #ofk5,body.mh9 #mpot,body.mh9 #mpot2{opacity:.4;transition:opacity .12s}
+body.mh9 #tsk .hs.on,body.mh9 #tsk .hs:active,body.mh9 #sR:active,body.mh9 #ofk5:active,body.mh9 #mpot:active,body.mh9 #mpot2:active,body.mh9 #ofk5.full{opacity:.95}
+#bAuto9 b{font:800 9px Cinzel,serif;letter-spacing:.04em;color:#8a7a66}#bAuto9.on9 b{color:#7fe08a;text-shadow:0 0 6px #3fa04a}
+#orb9 .orbx{background:radial-gradient(circle at 38% 30%,#ff8a70 0%,#d0201a 38%,#7a0806 70%,#2a0202 100%);box-shadow:0 0 0 10px #1a120a,0 0 0 14px #8a6a3a,0 0 0 18px #120b06,0 10px 30px rgba(0,0,0,.8)}
+#orb9 .orbx.mp{background:radial-gradient(circle at 38% 30%,#9ad0ff 0%,color-mix(in srgb,var(--rc,#2a6aff) 85%,#000) 40%,color-mix(in srgb,var(--rc,#1a3a9a) 45%,#000) 75%,#04060e 100%)}
+#orb9 .orbx b{font-size:58px!important}#orb9 .orbx em{font-size:24px!important}
+body.mh9 #hud.touch #bSk,body.mh9 #hud.touch #bPas,body.mh9 #hud.touch #bInv,body.mh9 #hud.touch #f0,body.mh9 #hud.touch #f1,body.mh9 #hud.touch #f2,body.mh9 #hud.touch #f3{display:none!important}
 
 </style>
 </head>
@@ -11234,10 +11246,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.5';
+const KMVER='0.9.6';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.5 · Kontrol Düzeltmesi</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.6 · Mobil Rahatlık</div>
+ <ul><li><b>Sade mobil HUD</b> · Can/mana küreleri sol kenarda, alt bar ve flasklar kalktı, çanta harita sütununda; savaş tuşları %60 saydam.</li><li><b>Otomatik kuşanma</b> · Daha iyi eşya gelince kendiliğinden giyilir.</li><li><b>20 parçalı savaş otomasyonu</b> · Temel saldırı, yaklaşma, alan/tek hedef/güçlendirme/çağrı/lanet becerileri, küme nişanı, elit önceliği, işaretli alandan ve kuşatmadan takla, Öfke Kalbi, boss hazırlığı, sandık açma, çanta temizliği. Harita yanındaki OTO düğmesiyle aç/kapat.</li></ul><div class="s">Alfa 0.9.5 · Kontrol Düzeltmesi</div>
  <ul><li><b>Dokunmatik</b> · Android tarayıcıda joystick ve basılı becerilerin kopması/donması düzeltildi; takılı kalan tuşlar için güvenlik ağı (parmak kalkınca, odak kaybında, tam ekran geçişinde her şey bırakılır).</li></ul><div class="s">Alfa 0.9.4 · Üç Tur</div>
  <ul><li><b>Performans</b> · Düşman iskeletleri birleştirildi (~%38 daha az çizim), konum ızgarası, mobilde HUD yarı yük, ucuz bloom, müzik akışı (~170 MB bellek), PWA önbelleği.</li><li><b>Eğlence</b> · Derinleş ya da çık (kese + ganimet çarpanı, ölünce yanar), isimli elitler ve sözleri, boss kartında özel ganimet, Yankı Ruhları (online ölüm notları), Demirci ve Kâhya görev zincirleri, Sefer build vitrini.</li><li><b>İçerik</b> · Davranış mühürleri (rünlere ek, 9 mühür), 20 kural değiştiren eşsiz, İniş Dalları (5 katta bir 3 daldan seçim), yaşayan silah (500/2000/6000 öldürme), bestiary araştırması, mahzen olayları (rehine, tüccar, düello, çöken tavan).</li><li><b>Akıcılık</b> · Animasyon geçişleri, kor gibi yanarak ölüm, kalabalıkta uzaklaşan kamera, sis perdeli mini harita, zemine göre adım sesi, kısaltılmış büyük sayılar.</li><li><b>Rahatlık</b> · Pil modu, hazır profiller, bildirim yoğunluğu, ganimet profilleri, kaldığın yerden devam, Kasaba turu, haritaya dokun-yürü, Hızlı Mahzen.</li><li><b>Biyomlar</b> · Her kat başka bir dünya: 10 biyom, 10 duvar biçimi, uçurumlar ve köprüler, nişler, kürsüler, 12 zemin dokusu, 20 yeni obje, sis/huzme/zincir ve biyoma özel ortam parçacıkları.</li><li><b>Kahramanlar</b> · Zırh ve kıyafetler 8 kat poligon; perçin, yaka, mücevher, toka, dirsek/diz kanatları.</li><li><b>Android Chrome</b> · Tam ekran + yatay kilit, titreşim, seçim/çekip-yenileme kapalı, adres çubuğuna dayanıklı düzen.</li><li><b>Kodeks</b> · Yeni "Eşya Seviyesi" rehberi, canlı örnek tablo.</li><li><b>Hesap</b> · Kullanıcı adı + şifreyle giriş; karakterlerin buluta kaydolur, iPad, telefon ve APK'da aynı kayıt.</li><li><b>Yeni başlangıç ve yaratma ekranı</b> · Sinematik menü, devam kartı, sınıf plakası, sabit "Maceraya başla".</li><li><b>Performans</b> · 60 FPS kilidi, shader ısınması, düşman LOD'u, ertelenmiş kayıt.</li><li><b>Denge</b> · 45. seviyeye kadar mahzenlerde %40 daha az ama %82 daha güçlü düşman; kombolar ve patlamalar 20. seviyeden sonra kademeli açılır (20–35) (tecrübe +%25); 45–65 arası yavaşça normale döner.</li><li><b>Geniş mahzenler</b> · Zindanlar %30 büyük, koridorlar daha geniş, büyük odalarda siper sütunları, daha fazla bağlantı döngüsü.</li><li><b>v1.7</b> · Silah ağırlığı (hafif/orta/ağır), duruş barı ve kırma, ritim bitiricisi, takla saldırısı, elementsel zemin (yanan iz, buz, yüklü göl), savaşa tepki veren müzik, bağlı elit ikilileri, kırılganlık yığını, meydan okuma cezası, silah çarpışması.</li><li><b>45 yeni animasyon</b> · Her sınıfa 15 hareket (balyoz, kasırga, sıçrama darbesi, çapraz kesik, saplama, nara, büyü dokuma, yer yarma, zafer pozu, sendeleme...) ve düşmanlara 15 hareket (kükreme, göğüs dövme, siper, ısırık, kuyruk savurma, sıçrama, büyü, ırkılma, sendeleme, ölüm çırpınması...).</li><li><b>Öfke Kalbi</b> · Hasarla dolar, R ya da kırmızı kalp: 8 sn devleşme. Duvara çarptırma, aşırı öldürme sıçraması, arkadan vuruş +%40, kritik zinciri ve fırtınası, ruh emme, nefes anı, element vuruş sesleri.</li><li><b>Düzen</b> · Sekmeler taşmaz, büyük yazılar üst üste binmez, iksir podları mana küresine çakışmaz.</li><li><b>Vuruş hissi 8×</b> · Yönlü kıvılcım ve kan saçılması, temas halkası, hafif düşmanlarda zıplatan savrulma, ağırlarda sarsılma, geri eğilme, ölümde havaya fırlayıp dönerek düşme, ağırlıklı duraksama, kamera itişi ve yakınlaşma, yakın dövüşte ileri hamle. Ayarlardan ayarlanır.</li><li><b>Yenilikçi</b> · İkinci Nefes (hayalet olup geri dönme), Yankı (geçmiş becerilerin tekrar vurur), Uyum (mahzen tek elemente yaslanmanı öğrenir), Zincir (3 beceri → nova), Kader Zarı (altın bahsi).</li><li><b>Ayrıca</b> · Element reaksiyonları, İntikamcı, Kan Avı, Lanet Sunağı, son vuruş kamerası, saldırı uyarı ikonları, takla gölgeleri, Günlük Mühür, kat özeti, seviye aurası, kritik kesik, akıllı iksir, boss faz kartları.</li><li><b>v1.4</b> · Sürükle-nişan ve iptal bölgesi, çift dokunuşla hedef kilidi, gecikmeli hasar izi, ganimet ışık sütunları, ★ T1 etiketi, kopya eşsiz eritme, çıkış pusulası ve ekran dışı tehdit okları, vuruş sıkışması, dinamik parçacık bütçesi. Zindan ve boss müzikleri, portal girdabı, Boss Mahzeni.</li><li><b>Kül Fırtınası</b> · Zindanlarda aralıklarla kopar; gökten kor yağar, öldürdüklerin Kül Kristali ve fazladan ganimet bırakır.</li><li><b>Sezon Yolculuğu</b> · 10 adım, son adımda mitik eşya ve kalıcı mitik/ilahi şansı. Kristal Takası ile efsanevi sandıklar. Panel: U.</li><li><b>Haftalık Sefer</b> · Herkes aynı zindanda: temizlik, hız, hasar, ölüm → puan. Çevrimiçi tablo; haftanın ilk 3’üne mitik ve efsanevi ödüller.</li><li><b>Ganimet yenilendi</b> · Yerde %70 daha az çöp, daha yüksek kalite; akıllı zar, güçlü mavi eşyalar, tanımlama derdi yok, boss ganimeti halka halka saçılır.</li><li><b>Build derinliği</b> · Efektif Can ve kırılma noktaları, temel saldırı zırh parçalar, kaynak beklemek yok, hız eksenlerinde azalan verim.</li><li><b>Üretim Tezgâhı</b> · Demircide: etikete odaklı yeniden atma, mühürleme, kesin işleme, riskli Yüce Dokunuş, üretim potansiyeli, parıltı (merhamet), canlı olasılık tablosu.</li><li><b>Setler, kovalamaca eşyaları, yeminler</b> · 2–3 parçalık sınıf üstü setler; kuralı büken 3 kovalamaca eşyası ve 60 Kehanet Parçasıyla kesin yol; 4 kilit taşı yemini, eşik ustalıkları; gelişmiş ipucu (kademe, aralık, yerel/küresel).</li><li><b>Ölüm kaydı, profiller, komboler</b> · Son 5 saniyenin ayrıntılı ölüm kaydı ve can grafiği; 2 donanım profili; av odağı; zırh kırığı patlatma kombosu; boss ölünce çemberler silinir; çantada arama; 30. seviyeye kadar ücretsiz pasif sıfırlama.</li><li><b>Boss Mahzeni</b> · Kat Lordları artık ayrı bir mahzende: çıkış odasındaki mühürlü kapıdan girilir. Arenaya adım atınca kapılar mühürlenir, sinematik giriş kartı gelir; boss ölünce mühür kırılır ve portal açılır. Bölge patronları da aynı mühürlü akışla.</li><li><b>Su gibi akış</b> · Girdi tamponu, köşe kaydırma, akış hızı ve savaş dışı tempo, akıllı hedefleme, ileri görüş kamerası, hasar sayısı birleştirme, bekleme süresi parlaması ve ondalık sayaç, titreşim, takip eden joystick, geniş dokunma alanları, mıknatıslı ganimet, performans katmanı (F3) ve ilk açılışta cihaz profili.</li><li><b>Akıcılık</b> · Daha hafif ışıma, Android’de dengeli çözünürlük, ani kalite düşüşleri yok.</li><li><b>Bulut Kayıt</b> · Ayarlar → GitHub ile kayıtların her cihazda.</li><li><b>Kâhya Nedim</b> · 1000 altına odağını seç, bütün buildini o kursun.</li><li><b>Ferah ekran</b> · Bildirimler sağ şeritte, kare etkinlik simgeleri, katlanır günlük görevler.</li></ul>
  <button id="kmnewok">Mahzene in</button></div>`;document.body.appendChild(d);const ok=()=>{d.remove();try{localStorage.setItem('km_ver_seen',KMVER);}catch(e){}};d.querySelector('#kmnewok').onclick=ok;d.addEventListener('click',e=>{if(e.target===d)ok();});
@@ -14012,6 +14025,75 @@ for(const id of['s0','s1','s2','s3','s4','sR','sT','oH','oM','f0','f1','ctx']){c
 /* bekçi: parmak yokken basılı kalan beceri/joystick bırakılır (klavye ve kumanda hariç) */
 setInterval(()=>{try{if(IN9.ptr.size)return;const kb=Object.values(INP.keys||{}).some(Boolean);if(kb||INP.pad||INP.mouse&&INP.mDown)return;
  const stuck=INP.joy||INP.hold.some(Boolean)||(typeof AIMO!=='undefined'&&AIMO.i>=0);if(stuck&&performance.now()-IN9.last>400)relAll9('watchdog');}catch(e){}},300);
+
+/* ================= MOBİL RAHATLIK: sade HUD + otomatik kuşanma + 20 parçalı savaş otomasyonu (sadece mobil) ================= */
+const MOB9=()=>document.body.classList.contains('mob');
+/* ---- A) HUD: can/mana küreleri sol kenara, alt bar/flask/çanta kalkar; çanta harita sütununa ---- */
+function mobHud9(){try{const on=MOB9()&&HMODE==='touch';document.body.classList.toggle('mh9',on);if(!on)return;
+ let c=$('#orb9');if(!c){c=document.createElement('div');c.id='orb9';$('#hud').appendChild(c);}
+ for(const id of['oH','oM']){const o=$('#'+id);if(o&&o.parentNode!==c)c.appendChild(o);}
+ const vh=innerHeight,sz=Math.max(62,Math.min(86,vh*.19)),k=sz/176;c.style.transform=`scale(${k})`;c.style.height=(176*2+30)+'px';
+ const oH=$('#oH'),oM=$('#oM');if(oH)oH.style.cssText='left:0;top:0;width:176px;height:176px';if(oM)oM.style.cssText='left:0;top:206px;width:176px;height:176px';
+ let b=$('#bInv9');if(!b){b=document.createElement('button');b.className='dia';b.id='bInv9';b.setAttribute('aria-label','Çanta');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 13H4L5 8zm2 0h4V6a2 2 0 0 0-4 0z" fill="currentColor"/></svg>';b.style.cssText='left:17px;top:266px';b.onclick=()=>togglePanel('inv');$('#mmw').appendChild(b);}
+ let a=$('#bAuto9');if(!a){a=document.createElement('button');a.className='dia';a.id='bAuto9';a.setAttribute('aria-label','Otomasyon');a.innerHTML='<b>OTO</b>';a.style.cssText='left:17px;top:307px';a.onclick=()=>{SET.auto9=SET.auto9===false;saveSet();au9Chip();llPush(SET.auto9===false?'⏸ Savaş otomasyonu kapalı':'▶ Savaş otomasyonu açık');};$('#mmw').appendChild(a);}
+ au9Chip();const xp=$('#xpb');if(xp)xp.style.cssText=`position:fixed;left:30vw;width:34vw;bottom:calc(var(--sb) + 3px);top:auto;right:auto`;
+ document.documentElement.style.setProperty('--hudH','0px');}catch(e){}}
+function au9Chip(){const a=$('#bAuto9');if(a)a.classList.toggle('on9',SET.auto9!==false);}
+{const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);mobHud9();return r;};}
+setTimeout(mobHud9,300);setInterval(()=>{if(MOB9()&&!document.body.classList.contains('mh9'))mobHud9();},2000);
+/* ---- B) OTOMATİK KUŞANMA: daha iyi eşya gelince kendiliğinden giyilir ---- */
+let AEQ9=0;
+function autoEq9(){if(!MOB9()||SET.aeq9===false||!P||P.dead||MODE!=='play')return;const now=performance.now();if(now-AEQ9<1200)return;
+ const up=P.inv.some(it=>it&&it.kind==='gear'&&!it.unid&&!(it.cls&&it.cls!==P.cls)&&isUpgrade(it)>0);if(!up)return;AEQ9=now;const sig=()=>Object.keys(P.eq).map(k=>P.eq[k]&&P.eq[k].id).join(',');const s0=sig();
+ try{smartEquip();}catch(e){return;}if(sig()!==s0){calcStats();llPush('🛡 Daha iyi eşya otomatik kuşanıldı');try{sfx('eq_a');}catch(e){}}}
+setInterval(autoEq9,700);
+/* ---- C) 20 PARÇALI SAVAŞ OTOMASYONU ---- */
+const AU9={aim:null,last:{},roll:0,bossPrep:null,step:0};
+const AUTO9_LIST=['Otomatik temel saldırı','Yakındaki düşmana otomatik yaklaşma','Alan becerileri (3+ düşman ya da elit)','Tek hedef becerileri','Güçlendirme becerilerini yenileme','Çağrı / totem / tuzak yenileme','Elit ve boss\'a lanet','Mana koruma (%25 altı)','Alan becerilerini en kalabalık kümeye nişanlama','Elit ve boss önceliği','Hedef ölünce sıradakine geçme','İşaretli saldırı alanından takla','Kuşatılınca kaçış taklası','Zemin tehlikesinden çıkış','Öfke Kalbi\'ni doğru anda açma','Uzak hedefe atılma becerisi','Sandık, sunak, mezar açma','Daha iyi eşyayı kuşanma','Çanta dolunca sıradanları sökme','Boss başında hazırlık'];
+{const _at=aimTarget;aimTarget=function(){if(AU9.aim)return AU9.aim;return _at.apply(this,arguments);};}
+function au9Busy(){if(Object.values(INP.keys||{}).some(Boolean)||INP.pad)return true;if(INP.hold&&INP.hold.some(Boolean))return true;if(typeof AIMO!=='undefined'&&AIMO.i>=0)return true;return false;}
+function au9Targets(){const L=[];for(const e of Z.enemies){if(e.dead||e.ally||e.hidden||e.gone)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<12)L.push([e,d]);}L.sort((a,b)=>a[1]-b[1]);return L;}
+function au9Pick(L){let best=null,bs=1e9;for(const[e,d]of L){if(d>9)continue;const s=d-(e.boss?6:e.rar>=2||e.champ?3.5:e.rar>=1?2:0)+(e.hp/e.max)*.4;if(s<bs){bs=s;best=e;}}return best;}
+function au9Cluster(L,r){let best=null,bn=0;for(const[e,d]of L){if(d>11)continue;let n=0;for(const[o]of L)if(dist(o.x,o.z,e.x,e.z)<r)n++;if(n>bn){bn=n;best=e;}}return best?{x:best.x,z:best.z,e:best,n:bn}:null;}
+function au9Cast(i,tgt){const k=P.load[i];if(!k)return false;AU9.aim=tgt?{x:tgt.x,z:tgt.z,e:tgt.e||tgt}:null;let ok=false;try{ok=useSkill(i);}catch(e){}AU9.aim=null;if(ok)AU9.last[k]=performance.now();return ok;}
+function au9Roll(dx,dz){if(P.rollCd>0||P.roll>0)return false;const l=Math.hypot(dx,dz)||1;P.face=Math.atan2(dx/l,dz/l);const mv={x:INP.mv.x,z:INP.mv.z};INP.mv.x=0;INP.mv.z=0;try{doRoll();}catch(e){}INP.mv.x=mv.x;INP.mv.z=mv.z;AU9.roll=performance.now();return true;}
+function au9Escape(test){let best=null,bs=-1;for(let a=0;a<16;a++){const an=a/16*6.283,dx=Math.sin(an),dz=Math.cos(an),x=P.x+dx*3.2,z=P.z+dz*3.2;if(blocked(x,z,.35)||test(x,z))continue;let s=0;for(const e of Z.enemies)if(!e.dead&&!e.ally)s+=Math.min(6,dist(e.x,e.z,x,z));if(s>bs){bs=s;best=[dx,dz];}}return best;}
+setInterval(()=>{try{
+ if(!MOB9()||SET.auto9===false||MODE!=='play'||!Z||Z.kind==='town'||!P||P.dead||PANEL||P.riding)return;if(au9Busy())return;
+ const L=au9Targets();const now=performance.now();const moving=!!INP.joy&&Math.hypot(INP.mv.x,INP.mv.z)>.2;
+ /* 12) işaretli alan / 14) zemin tehlikesi → takla */
+ if(!moving&&now-AU9.roll>700){const danger=(x,z)=>{for(const o of Z.tele||[]){if(o.own!=='e')continue;if((o.delay-o.t)<.55&&teleHits(o,x,z,.35))return true;}for(const h of Z.hazards||[]){if(h.own==='p'||h.own==null&&h.s)continue;if(dist(h.x,h.z,x,z)<(h.r||1)+.2)return true;}return false;};
+  if(danger(P.x,P.z)){const d=au9Escape(danger);if(d&&au9Roll(d[0],d[1]))return;}}
+ if(!L.length)return;const near=L.filter(([e,d])=>d<2.2).length;
+ /* 13) kuşatılınca kaçış */
+ if(!moving&&near>=5&&P.hp<ST.maxHp*.5&&now-AU9.roll>1500){const d=au9Escape((x,z)=>Z.enemies.some(e=>!e.dead&&!e.ally&&dist(e.x,e.z,x,z)<1.6));if(d&&au9Roll(d[0],d[1]))return;}
+ const tgt=au9Pick(L);const bossNear=L.some(([e,d])=>e.boss&&d<12);const eliteNear=L.some(([e,d])=>(e.rar>=1||e.champ)&&d<9);
+ /* 20) boss başında hazırlık · 15) öfke kalbi */
+ if(bossNear&&AU9.bossPrep!==Z){AU9.bossPrep=Z;if(tgt)TLOCK=L.find(([e])=>e.boss)[0];}
+ if(typeof OFK!=='undefined'&&OFK.v>=100&&(bossNear||L.filter(([e,d])=>d<5).length>=4)){try{ofkGo();}catch(e){}}
+ /* 10/11) hedef önceliği ve geçiş */
+ if(tgt&&(!TLOCK||TLOCK.dead||!Z.enemies.includes(TLOCK)||dist(TLOCK.x,TLOCK.z,P.x,P.z)>12))TLOCK=(tgt.boss||tgt.rar>=1||tgt.champ)?tgt:null;
+ const mpF=ST.maxMp?P.mp/ST.maxMp:1,saveMana=mpF<.25&&!bossNear&&!ST.bloodMagic;
+ /* 3–9, 16) beceriler */
+ for(let i=1;i<5;i++){const k=P.load[i];if(!k)continue;const sk=SKILLS[k];if(!sk||(P.cds[k]||0)>0)continue;const a=sk.a,rng=ARCH_RANGE[a]||((sk.p&&sk.p.r)||3)+1.2,lt=AU9.last[k]||0;
+  if(saveMana&&!['buff'].includes(a))continue;
+  if(a==='buff'){if(L.some(([e,d])=>d<8)&&now-lt>Math.max(6000,(sk.dur||8)*1000)){if(au9Cast(i))break;}continue;}
+  if(a==='summon'||a==='totem'||a==='trap'){if(L.some(([e,d])=>d<7)&&now-lt>10000){const c=au9Cluster(L,3);if(au9Cast(i,c||tgt))break;}continue;}
+  if(a==='curse'){const el=L.find(([e,d])=>(e.boss||e.rar>=1||e.champ)&&d<rng);if(el&&now-lt>6000){if(au9Cast(i,el[0]))break;}continue;}
+  if(a==='dash'||a==='leap'){if(!moving&&tgt&&ARCH_RANGE.proj&&basicRange()<3){const d=dist(tgt.x,tgt.z,P.x,P.z);if(d>4&&d<rng&&now-lt>3000){if(au9Cast(i,tgt))break;}}continue;}
+  const area=['circle','cone','rain','ground','nova','whirl','arc','wall','orbit','line','corpse'].includes(a);
+  if(area){const c=au9Cluster(L,2.6);if(c&&dist(c.x,c.z,P.x,P.z)<rng&&(c.n>=3||(c.e.boss||c.e.rar>=1)&&!moving)){if(au9Cast(i,c))break;}continue;}
+  if(!moving&&tgt&&dist(tgt.x,tgt.z,P.x,P.z)<rng){if(au9Cast(i,tgt))break;}}
+ /* 1–2) temel saldırı ve yaklaşma (joystick boşken, tıklama yürüyüşünün mantığıyla) */
+ if(!moving&&tgt&&!(CLK.mm6&&CLK.kind==='move')){const d=dist(tgt.x,tgt.z,P.x,P.z);if(d<7.5){CLK.kind='enemy';CLK.tgt=tgt;CLK.atkT=0;if(!CLK.path)CLK.repath=0;}}
+}catch(e){}},110);
+/* 17) yürürken sandık/sunak/mezar aç (kat değiştiren ve kumar/lanet etkileşimleri hariç) */
+setInterval(()=>{try{if(!MOB9()||SET.auto9===false||MODE!=='play'||!Z||P.dead||PANEL)return;for(const it of Z.inter||[]){if(it.used||it.hidden||!it.act)continue;if(!/chest|shrine|well|urn|grave|echo8|w3secret|kuyu|sandik/i.test(it.kind||''))continue;if(/cchest5|curse|bet/.test(it.kind))continue;if(dist(it.x,it.z,P.x,P.z)<Math.min(1.3,it.r||1.3)){it.act();break;}}}catch(e){}},300);
+/* 19) çanta dolunca sıradan (beyaz) eşyaları sök */
+setInterval(()=>{try{if(!MOB9()||SET.auto9===false||MODE!=='play'||!P)return;if(invCnt()<INV_MAX-1)return;let n=0;for(const it of P.inv.slice()){if(it.kind==='gear'&&it.rar===0&&!it.lock&&!(isUpgrade(it)>0)){salvage(it);n++;}}if(n){llPush(`♻ Çanta doluydu · ${n} sıradan eşya söküldü`);calcStats();}}catch(e){}},2500);
+/* ayarlar */
+{const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);if(!MOB9())return h;return h.replace('<div class="list">',`<div class="list"><div class="li"><span>Mobil savaş otomasyonu <small style="color:var(--dim)">(20 sistem · ${AUTO9_LIST.slice(0,4).join(', ')}…)</small></span><button class="btn sm${SET.auto9===false?'':' pri'}" data-s9="auto">${SET.auto9===false?'Kapalı':'Açık'}</button></div><div class="li"><span>Daha iyi eşyayı otomatik kuşan</span><button class="btn sm${SET.aeq9===false?'':' pri'}" data-s9="aeq">${SET.aeq9===false?'Kapalı':'Açık'}</button></div>`);};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-s9]');if(!b)return;if(b.dataset.s9==='auto')SET.auto9=SET.auto9===false;else SET.aeq9=SET.aeq9===false;saveSet();au9Chip();try{renderPanel();}catch(x){}},true);
 
 })();
 </script>
