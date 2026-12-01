@@ -1409,6 +1409,8 @@ body.mob .achT,body.mob .ach5{top:calc(var(--st,0px) + 56px)!important}
 #tpc9 i{position:absolute;left:0;bottom:0;height:3px;background:#3fe0cc;border-radius:0 0 0 10px}#tpc9 b{display:block;font:800 13px Cinzel,serif;color:#bff7ef}#tpc9 small{font-size:10px;color:#8ab8b0}
 .rm9{margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(30,18,8,.6);border:1px solid #5a4020}.rm9h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.rm9h b{font:800 15px Cinzel,serif;color:#ffd9b0}
 .rm9r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #2a1e12}.rm9r em{font-style:normal;font-size:12px;color:#a08a6a}.rm9 small{display:block;color:#8a7660;font-size:12px}.rm9s{margin-top:6px}
+body.mh9 #qkb6{display:none!important}
+#qk9 b{font-size:14px;color:#ffd060;text-shadow:0 0 6px #ff9a20}
 
 </style>
 </head>
@@ -11283,7 +11285,7 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='0.9.8.1';
+const KMVER='0.9.8.2';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
  setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 0.9.8.1</div>
@@ -14165,6 +14167,10 @@ setInterval(()=>{if(!document.body.classList.contains('mh9'))return;let top=1e9,
 /* portal ışınlanması 2,5 sn: hareket, hasar ya da tekrar basma iptal eder; ilerleme halkası */
 XTICK.push(dt=>{try{if(!P)return;if(P.tpBack>0){P.tpBack-=dt;if(INP.mv.x||INP.mv.z||P.dead){P.tpBack=0;msg('Portal bozuldu');}else if(P.tpBack<=0){P.tpBack=0;returnToDungeon();}}
  const t=P.tpCast>0?P.tpCast:P.tpBack>0?P.tpBack:0;let el=$('#tpc9');if(t>0){if(!el){el=document.createElement('div');el.id='tpc9';el.innerHTML='<i></i><b></b><small>hareket edersen iptal</small>';document.body.appendChild(el);}el.querySelector('b').textContent='Portal · '+t.toFixed(1)+' sn';el.querySelector('i').style.width=((1-t/2.5)*100)+'%';}else if(el)el.remove();}catch(e){}});
+/* mobil: Hızlı Mahzen alt-orta yerine haritanın solundaki küçük sütunda (etkileşim düğmesiyle çakışmasın) */
+setInterval(()=>{try{const on=document.body.classList.contains('mh9');let d=$('#qk9');const show=on&&MODE==='play'&&Z&&Z.kind==='town'&&!PANEL&&(P.maxFloor||0)>=2;
+ if(show&&!d){d=document.createElement('button');d.className='dia';d.id='qk9';d.setAttribute('aria-label','Hızlı Mahzen');d.innerHTML='<b>⚡</b>';d.style.cssText='left:-30px;top:145px';d.onclick=()=>{try{quick6();}catch(e){}};$('#mmw').appendChild(d);}
+ else if(!show&&d)d.remove();}catch(e){}},600);
 
 /* ================= 0.9.8 ONLINE: kalıcı oda oturumu, otomatik yeniden bağlanma, açık oda listesi, sağlam bulut kaydı ================= */
 const RM9K='km_room9';
