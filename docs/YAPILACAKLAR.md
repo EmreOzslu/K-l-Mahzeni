@@ -24,7 +24,7 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 1. 2 dk oynanabilir prolog (P1) — yeni `92+` modül, mevcut `say()`/`42_vo` ile
 2. 3B engebeli arazi + merdivenler (P1) → ardından açık dünya (F)
 3. Co-op etkinlikleri: Kül Yarığı, Lanetli Sunak (P2)
-4. EKSIKLER mimari: hata kaydı (#5), kayıt şeması göçü (#6), ulaşılabilirlik/kumanda testlerinin `qa.py`'ye taşınması (#4)
+4. EKSIKLER mimari: ✅ hata kaydı (#5, `99i_safe10`: Ayarlar → "Hata kaydını kopyala") · ✅ kayıt yedeği (#6: 3 dk'da bir sağlam kopya, bozuk kayıtta otomatik geri yükleme; tam şema göçü ⬜) · ⬜ ulaşılabilirlik/kumanda testlerinin `qa.py`'ye taşınması (#4)
 5. P3: eşya/üretim/build/patron derinliği
 
 **📱 Gerçek cihazda bakılacaklar**
