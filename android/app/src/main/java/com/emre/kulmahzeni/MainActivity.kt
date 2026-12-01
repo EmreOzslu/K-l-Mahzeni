@@ -2,6 +2,7 @@ package com.emre.kulmahzeni
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
@@ -165,6 +166,16 @@ class MainActivity : AppCompatActivity() {
                 (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
             else getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
             v.vibrate(VibrationEffect.createOneShot(ms.coerceIn(5, 600), VibrationEffect.DEFAULT_AMPLITUDE))
+        }
+
+        /** Ekran yönü: "auto" | "land" | "port" (oyun ayarından) */
+        @JavascriptInterface
+        fun setOrientation(m: String) = runOnUiThread {
+            requestedOrientation = when (m) {
+                "land" -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                "port" -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+                else -> ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+            }
         }
 
         @JavascriptInterface

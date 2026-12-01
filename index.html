@@ -152,7 +152,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ov p{color:var(--dim);max-width:560px;margin:10px auto 16px}
 .ov .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #rot{position:fixed;z-index:30;top:calc(var(--st) + 4px);left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12px;color:var(--dim);display:none;pointer-events:none}
-@media(orientation:portrait){#rot{display:block}}
+@media(orientation:portrait){#rot{display:none!important}}
 @media(max-height:430px){.orb{width:56px;height:56px}#mm{width:100px;height:100px}#skills{transform:scale(.86);transform-origin:right bottom}#belt{transform:translateX(-50%) scale(.9);transform-origin:center bottom}#buffs{top:calc(var(--st) + 72px)}}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .list{display:flex;flex-direction:column;gap:5px}
@@ -1437,6 +1437,38 @@ body.mob #rcV .rcw{padding:8px 12px;min-width:min(340px,80vw)}body.mob #rcV .rcw
 .lbl.pl[data-pq="g"]::after{background:#5fdc6a}.lbl.pl[data-pq="y"]::after{background:#f0c040}.lbl.pl[data-pq="r"]::after{background:#ff5040}
 #nb10{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;padding:4px 10px;border-radius:10px;background:rgba(20,12,8,.8);color:#ffd890;font:600 11px system-ui;z-index:60;opacity:0;pointer-events:none}
 #nb10.on{animation:nb10 3.2s ease-out}@keyframes nb10{0%,80%{opacity:1}100%{opacity:0}}
+/* ===== 1.0 · Faz 2: dikey düzen (yalnız portrait; yatay ve masaüstü etkilenmez) ===== */
+#slots .hs.lack10 .ic{filter:saturate(.25) brightness(.55) hue-rotate(190deg)}
+#slots .hs::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+body.oh10 #s0,body.oh10 #s1,body.oh10 #s2,body.oh10 #s3,body.oh10 #s4,body.oh10 #sT,body.oh10 #ofk5{display:none!important}
+#oh10{left:-30px;top:145px}#oh10 b{font-size:10px}
+@media (orientation:portrait){
+ .fr5l{left:50%!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%)!important;width:min(92vw,420px)!important}
+ .fr5logo{max-width:78vw;margin:0 auto}.fr5tag{text-align:center;font-size:9px!important}
+ .fr5i{width:100%!important;min-height:46px}.fr5i::after,.fr5i[data-sub]::after{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .fr5hint{display:none}.fr5acc{max-width:70vw;right:10px!important}
+ #createO.cr5:not(.hide){display:flex!important;flex-direction:column!important;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px)!important;gap:8px}
+ #createO.cr5>*{width:100%!important;max-width:none!important;max-height:none!important}
+ #createO.cr5 .cl{order:2}#createO.cr5 .cr{order:3}
+ #createO.cr5 .cl .clsl,#createO.cr5 .cl>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #createO.cr5 .clsc{margin:0!important}
+ #createO.cr5 .cr .cgo{position:sticky;bottom:0;margin:8px -8px -8px}
+ #createO.cr5 .cgo .btn{min-height:44px}
+ #panel{left:0!important;right:0!important;top:calc(env(safe-area-inset-top) + 4px)!important;bottom:calc(env(safe-area-inset-bottom) + 4px)!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;transform:none!important}
+ #panel .ph{flex-wrap:wrap;gap:6px}#panel .ph h2{flex:1 1 auto;font-size:16px}#panel .ph #pClose{order:2}#panel .ph .gold{order:1}
+ #panel .ph .tabs{order:3;flex:1 0 100%;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ #panel .ph .tabs::-webkit-scrollbar{display:none}
+ #panel .pbody{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ #panel .btn,#panel button{min-height:40px}
+ .inv5,.inv5>div{grid-template-columns:1fr!important}
+ #boonO .bcards,#boonO>div>div,.xdr,#atl7 .cards,#atl7>div>div{flex-direction:column!important;align-items:stretch!important}
+ #boonO .bc,#atl7 .card,.xdr>*{width:100%!important;max-width:none!important}
+ #slotO>div{grid-template-columns:1fr 1fr!important}
+ #deadO .dlog{max-height:34vh;overflow-y:auto;font-size:11px}#deadO .dlog table{width:100%;table-layout:fixed}
+ #treeInfo{position:fixed!important;left:6px!important;right:6px!important;bottom:calc(env(safe-area-inset-bottom) + 6px)!important;top:auto!important;max-height:32vh;overflow-y:auto}
+ #rcV .rcw{min-width:0!important;width:92vw}
+ body.mob #lootlog,body.mob .ll9{max-height:2.6em;overflow:hidden}
+}
 
 </style>
 </head>
@@ -11480,10 +11512,11 @@ SYSL.push(['✺','Süper Hareketler','Her sınıfa 5 aksiyon hareketi: klavye 5-
 window.__sa={saCast,saList,SAM};
 
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
-const KMVER='1.0.1';
+const KMVER='1.0.2';
 (function(){const t=document.createElement('div');t.id='kmver';t.textContent='v'+KMVER;document.body.appendChild(t);
  let seen=null;try{seen=localStorage.getItem('km_ver_seen');}catch(e){}if(seen===KMVER)return;
- setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 1.0.1 · Tokluk ve PvP</div>
+ setTimeout(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>v${KMVER}</span></div><div class="s">Alfa 1.0.2 · Dikey ekran</div>
+ <ul><li><b>Dikey oynanış</b> · Yön kilidi kalktı: telefon dik de yatay da tutulabilir (APK ve web). Ayarlar → Ekran yönü: Otomatik / Yatay kilitle / Dikey kilitle. Dikeyde kamera karakteri ekranın üst-ortasına alır, alttaki başparmak alanı boş kalır. Döndürmede basılı kalan dokunuşlar bırakılır, tuval ve arayüz yeniden kurulur.</li><li><b>Tek el modu</b> · Dikeyde harita sütunundaki 1✋ düğmesi ya da Ayarlar ile açılır: beceri yayı gizlenir, hareket ettikçe en yakın düşmana otomatik saldırır, hazır beceriyi (mana %35 üstündeyse) akıllıca kullanır; takla ve iksirler kalır. Yalnız sen açarsan çalışır.</li><li><b>Başparmak yayı</b> · Ana saldırı sağ altta, 4 beceri 95° yay üzerinde, takla solunda. Can ve mana iksiri birlikte, yayın sol-iç kenarında; haritadan tamamen ayrı. Harita ile yay arasında her zaman 16 px koridor. Düğmelerin görünmez dokunma payı büyüdü. Bekleme süresi son 3 saniyede ondalıklı; mana yetmiyorsa simge koyulaşır, basınca kısa titreşim.</li><li><b>Dikey ekranlar</b> · Başlangıç menüsü tek sütun, karakter yaratma kaydırılabilir tek sütun ve sabit "Maceraya başla". Paneller tam ekran; başlık+Kapat üstte, sekmeler yatay kaydırmalı ikinci satırda. Lütuf/dal kartları alt alta, kayıt slotları 2 sütun, ölüm kaydı ve pasif ağaç bilgi kartı taşmaz. Klavye açılınca yazılan kutu görünür kalır.</li></ul><div class="s">Alfa 1.0.1 · Tokluk ve PvP</div>
  <ul><li><b>Vuruş tokluğu</b> · Her isabette hedefte anlık parlama, sıkışıp uzama ve ağır darbede şok halkası. Silah ağırlığına göre duraksama (hançer/yay hafif, kılıç orta, balta/gürz/tırpan ağır). Üst üste binen duraksamalar 240 ms pencerede sınırlanır, oyun donmaz. Orta yaratıklar 3 vuruşta bir sendeler; zırhlılardan metal kıvılcım çıkar.</li><li><b>Element ölümleri</b> · Soğukla ölen buz parçalarına dağılır, ateşle ölen korlaşıp yere çöker, yıldırımla ölen parlayarak söner. Boss barında 280 ms gecikmeli eriyen hasar izi.</li><li><b>Hasar alma</b> · Darbe yönünü gösteren ince yay, can küresinde sarsıntı, üst gövde irkilmesi (yürüyüş kilitlenmez). Canının %15'inden büyük darbede kısa duraksama, kamera itişi ve tok ses. Enerji kalkanı turkuaz kıvılcımla emer, kırılınca halka ve uyarı. Takla ile savuşturulan darbede "SIYRILDI". Can %30'un altında kalp atışı ve iksir nabzı. Yanma/zehirde ekran sarsılmaz, küre kenarında nabız.</li><li><b>Kül Arenası</b> · Raunt başında can, mana, kalkan, bekleme süreleri ve iksirler sıfırlanır. Takla dokunulmazlığı ağ paketinde işaretli: o anda gelen vuruş "KAÇTI" olur. Arenada paket hızı 20 Hz, zindanda 12-15 Hz. Üstte ince raunt/skor/rakip can şeridi, maç sonunda hasar/isabet/en yüksek vuruş özeti. Rakibe vurunca zırhlıysa metal kıvılcım, değilse kan; rakip modeli sıkışıp uzar.</li><li><b>Arkadaş görünümü</b> · Görünüm paketi artık birleştirilir (eksik alan eskisini silmez), sırası geç gelse bile atılmaz, ilk paket gelince beklemeden model kurulur. Kat ve arena geçişinde herkes görünümünü yeniden yollar; sahneden kopan model geri takılır. İsim yanında bağlantı noktası (yeşil/sarı/kırmızı).</li><li><b>Parti güvenliği</b> · Oylama kumandada artık LB+RB (kabul) ve LT+RT (red) ile; ilk 600 ms girdi kilitli, 20 sn sonra kendiliğinden iptal. Parti üyeleri aynı noktaya üst üste doğmaz. Patron arenası mühürlendikten sonra gelen misafir içeri alınır. Ağ hataları oyunu durduran kutu yerine köşede söner. Bozuk ağ paketleri yutulur. Açık oda listesi yalnız son 45 sn'de canlı odaları gösterir.</li></ul><div class="s">Alfa 0.9.9 · Diyarlar</div>
  <ul><li><b>Her 5 katta yeni diyar</b> · 250 kat 50 diyara bölündü; harita tipi 5 katta bir değişir: Yıkık Tapınak, Kara Orman, Ölü Şehir, Derin Mağara, Terk Köy, Mezar Galerisi, Sütunlu Manastır, Uçurum Adaları, Demir Dökümhane, Kemik Labirenti, Halka Kuyu, Göbek Sarayı.</li><li><b>Devasa katlar</b> · Her diyarın 5. katı 2-3 kısımdan oluşan dev bir haritadır (ör. Orman → Köy → Tapınak); kısıma girince duyurulur. Haritalar derinleştikçe büyür.</li><li><b>Patron mahzenleri</b> · Patron katları artık devasa: düşmanlarla dolu iki kısımlık bir yaklaşma yolu ve sütunlu, çok daha geniş bir arena.</li><li><b>Yeni yapılar</b> · Köylerde çatılı evler, yıkık evler, kuyu ve ağaç kümeleri; şehirde sokaklar, içine girilen binalar, çeşmeli meydanlar, bahçeler; tapınakta avlu, sütunlu nef, transept, şapeller ve kutsal oda; ormanda kıvrımlı patika, açıklıklar ve gölcükler; mağarada yeraltı gölü ve köprü.</li><li><b>Ruh Yoldaşı</b> · Artık baştan gelmiyor; 1. bölümün 25. katını geçince kazanılır.</li></ul><div class="s">Alfa 0.9.8.5 · Parti</div>
  <ul><li><b>Online görüntü</b> · Arkadaşların artık kendi zırh ve silahlarıyla görünür; eşya değişince model bozulmadan yenilenir. Sırası karışan paketler atılır, saldırılar baştan başa akar, sıçrama ve fırıldak dönüşü yansır, ölen arkadaş yerde yatar. Uzak takla ya da bölge değişiminde bozuk kalan duruş düzeltildi.</li><li><b>Parti oylaması</b> · Kat inişi, Kül Arenası ve "herkes kaleye" isteğini kim açarsa açsın herkese bildirim gider (ses + titreşim), oyunu durdurmayan üst kart açılır. Herkes kabul ederse birlikte geçilir; biri reddederse iptal.</li></ul><div class="s">Alfa 0.9.8.4</div>
@@ -12990,7 +13023,7 @@ if(SET.la!=null)CLA.m=SET.la;
 /* 13) Mobil: çift iksir podu (can + mana), %22 küçük, beceri yayının iç-sol kenarında; mini haritayla sıfır çakışma */
 (function(){const m2=document.createElement('button');m2.id='mpot2';m2.innerHTML='<i></i><b></b>';document.body.appendChild(m2);
  m2.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(1);m2.classList.remove('hit');void m2.offsetWidth;m2.classList.add('hit');});
- setInterval(()=>{const a=document.getElementById('mpot');const show=a&&a.style.display!=='none';m2.style.display=show?'flex':'none';if(!show||!HTH)return;
+ setInterval(()=>{const a=document.getElementById('mpot');const show=a&&a.style.display!=='none';m2.style.display=show?'flex':'none';if(!show||!HTH)return;if(typeof PT10!=='undefined'&&HMODE==='touch'&&document.body.classList.contains('mob')){const n=P&&P.fl?P.fl[1]:0;m2.querySelector('b').textContent=n;m2.classList.toggle('empty',n<1);return;}
   const T=HTH,z=Math.round(38*T.u*.8);const P2=(ang)=>[T.bx+Math.cos(ang*Math.PI/180)*T.R2,T.by-Math.sin(ang*Math.PI/180)*T.R2];const[x1,y1]=P2(152),[xm,y2]=P2(133);const x=x1;
   a.style.cssText+=`;left:${x1-z/2}px;top:${y1-z/2}px;right:auto;bottom:auto;width:${z}px;height:${z}px`;m2.style.left=(xm-z/2)+'px';m2.style.top=(y2-z/2)+'px';m2.style.width=z+'px';m2.style.height=z+'px';
   const n=P&&P.fl?P.fl[1]:0;m2.querySelector('b').textContent=n;m2.classList.toggle('empty',n<1);},300);})();
@@ -14552,6 +14585,56 @@ window.addEventListener('unhandledrejection',e=>{const m=String(e.reason&&e.reas
 const KMDIAG10={fake(cls,lk){cls=cls||'sovalye';const i=90+((Math.random()*8)|0);const zk=zoneKey();const L=lk||Object.assign(netLook()||{},{col:0x5a3a2a});const m={k:'ps',s:1,i,x:P.x+2,z:P.z+1,f:0,h:1,zk,n:'Test '+cls,l:P.lvl,c:cls,q:'x',lk:L};const had=NET.on;NET.on=true;netPS({},m);NET.on=had;return i;},
  equip(i,patch){const r=NET.remote[i];if(!r)return'yok';const m={k:'ps',s:(r.s||1)+1,i,x:r.x,z:r.z,f:0,h:1,zk:r.zk,n:r.name,l:r.lvl,c:r.cls,q:'y'+Math.random(),lk:Object.assign({},r.lk,patch||{col:0x203a6a})};netPS({},m);return!!r.rig;},drop(i){dropRemote(i);}};
 window.KMDIAG10=KMDIAG10;
+
+/* ================= ALFA 1.0 · Faz 2: Dikey ekran, tek el modu, mobil HUD düzeni, başparmak yayı ================= */
+if(SET.ori10==null)SET.ori10='auto';if(SET.oneHand10==null)SET.oneHand10=false;
+const PT10={port:false,last:0,asT:0,skT:0};
+function isPort10(){return innerHeight>innerWidth*1.05;}
+/* --- yön: sınıflar, kilit, döndürme uyarısı yok --- */
+function oriApply10(){const m=SET.ori10||'auto';try{if(window.KMAndroid&&KMAndroid.setOrientation)KMAndroid.setOrientation(m);}catch(e){}
+ try{if(screen.orientation&&screen.orientation.lock){if(m==='auto')screen.orientation.unlock&&screen.orientation.unlock();else screen.orientation.lock(m==='land'?'landscape':'portrait').catch(()=>{});}}catch(e){}}
+function oriClass10(){const p=isPort10();PT10.port=p;document.body.classList.toggle('port',p);document.body.classList.toggle('land',!p);document.body.classList.toggle('oh10',!!(SET.oneHand10&&p&&document.body.classList.contains('mob')));}
+addEventListener('resize',()=>{oriClass10();setTimeout(()=>{try{hudLayout();}catch(e){}},90);});
+addEventListener('orientationchange',()=>{try{if(typeof relAll9==='function')relAll9();}catch(e){}setTimeout(()=>{oriClass10();try{resize();hudLayout();}catch(e){}},260);});
+oriClass10();setTimeout(oriApply10,1500);
+/* --- kamera: dikeyde karakter ekranın üst-orta %44'ünde; alttaki başparmak alanı boş kalır --- */
+{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(PT10.port&&MODE==='play'){const off=2.6*cam.zoom*(document.body.classList.contains('mob')?.81:1);camera.position.z+=off;camera.lookAt(cam.x+cam.px*.6,0,cam.z+off+cam.pz*.6);}}catch(e){}return r;};}
+/* --- dokunmatik HUD: tek otorite. Başparmak yayı + iksirler + harita koridoru --- */
+function layoutMobileHud10(){try{if(HMODE!=='touch'||!document.body.classList.contains('mob'))return;const vw=innerWidth,vh=innerHeight,cs=getComputedStyle(document.documentElement);
+ const sr=parseFloat(cs.getPropertyValue('--sr'))||0,sb=Math.max(parseFloat(cs.getPropertyValue('--sbp'))||0,0);const port=isPort10();const u=Math.max(.82,Math.min(1.15,Math.min(vw,vh)/400));
+ const big=Math.round(72*u),sm=Math.round(52*u),util=Math.round(44*u);const bx=vw-big/2-14-sr,by=vh-big/2-(port?22:14)-sb;const R1=big/2+sm/2+12*u,R2=R1+sm/2+util/2+8*u;
+ const P2=(r,a)=>[Math.cos(a*Math.PI/180)*r,-Math.sin(a*Math.PI/180)*r];const A=[183,151,119,88];/* 95° yay */
+ const pos={s0:[0,0,big],s1:[...P2(R1,A[0]),sm],s2:[...P2(R1,A[1]),sm],s3:[...P2(R1,A[2]),sm],s4:[...P2(R1,A[3]),sm],sR:[...P2(R2,172),util]};
+ for(const id in pos){const b=$('#'+id);if(!b)continue;const[dx,dy,z]=pos[id];const st=b.style;st.setProperty('left',(bx+dx-z/2).toFixed(1)+'px','important');st.setProperty('top',(by+dy-z/2).toFixed(1)+'px','important');st.setProperty('width',z+'px','important');st.setProperty('height',z+'px','important');}
+ /* iksirler: yayın sol-iç kenarında, haritadan ayrı, ikisi birlikte */const pz=Math.round(36*u);const px0=bx-R2-util/2-pz-14,py0=vh-pz-16-sb;
+ [['mpot',px0,py0],['mpot2',px0-pz-10,py0]].forEach(([id,x,y])=>{const b=$('#'+id);if(!b)return;if(b.parentNode!==document.body&&b.closest('#mmw,[style*="transform"]'))document.body.appendChild(b);const st=b.style;st.setProperty('display','flex','important');st.setProperty('left',x+'px','important');st.setProperty('top',y+'px','important');st.setProperty('right','auto','important');st.setProperty('bottom','auto','important');st.setProperty('width',pz+'px','important');st.setProperty('height',pz+'px','important');});
+ /* harita ile yay arasında en az 16 px koridor */const mm=$('#mmw');if(mm){const r=mm.getBoundingClientRect();const top=by-R2-util/2;if(r.bottom>top-16){const k=Math.max(.4,(top-16-r.top)/Math.max(1,r.height));const cur=parseFloat((mm.style.transform.match(/scale\(([\d.]+)/)||[])[1]||1);mm.style.transform=`scale(${(cur*k).toFixed(3)})`;}}
+ HTH={bx,by,R1,R2,big,sm,util,u};PT10.last=performance.now();}catch(e){console.warn('hud10',e);}}
+{const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);oriClass10();layoutMobileHud10();return r;};}
+XTICK.push(()=>{if(performance.now()-PT10.last>500)layoutMobileHud10();});
+/* --- bekleme süresi: son 3 sn ondalıklı; kaynak yetmiyorsa koyulaş --- */
+XTICK.push(()=>{if(!P||!P.load||HMODE!=='touch')return;for(let i=0;i<5;i++){const k=P.load[i],b=$('#s'+i);if(!b||!k)continue;const cd=P.cds[k]||0;const t=b.querySelector('.ct');if(t&&cd>0&&cd<3){const v=cd.toFixed(1);if(t.textContent!==v)t.textContent=v;}
+ let c=0;try{c=skillInst(k).cost||0;}catch(e){}const lack=c>0&&!ST.bloodMagic&&P.mp<c;if(b._lk10!==lack){b._lk10=lack;b.classList.toggle('lack10',lack);}}});
+/* yetersiz kaynağa basınca mikro titreşim */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#slots .lack10');if(b){try{rumble(.2,.1,18);}catch(x){}}},true);
+/* --- TEK EL MODU (dikey): hareket sende, saldırı akıllı --- */
+function oneHandOn10(){return !!(SET.oneHand10&&PT10.port&&document.body.classList.contains('mob')&&MODE==='play');}
+XTICK.push(dt=>{if(!oneHandOn10()||!P||P.dead||!Z||Z.kind==='town')return;PT10.asT-=dt;PT10.skT-=dt;if(PT10.asT>0)return;PT10.asT=.12;if(P.busy>0||P.roll>0||P.whirl)return;
+ const k0=P.load&&P.load[0];if(!k0)return;let rng=2.5;try{rng=Math.max(2.2,skillInst(k0).range||2.5);}catch(e){}const t=aimTarget(Math.min(14,rng+1.5));if(!t||!t.e||t.e.dead)return;
+ /* hazır beceri: en uzun bekleme süreli olanı önce, mana %35 üstündeyse */if(PT10.skT<=0&&P.mp>ST.maxMp*.35){let best=-1,bc=-1;for(let i=1;i<5;i++){const k=P.load[i];if(!k||(P.cds[k]||0)>0)continue;const sk=SKILLS[k];if(!sk||sk.buff||sk.tags&&sk.tags.includes('move'))continue;const c=sk.cd||0;if(c>bc){bc=c;best=i;}}
+  if(best>0){if(useSkill(best)!==false){PT10.skT=1.1;return;}}}
+ useSkill(0);});
+/* tek el modunda yalnız 3 acil buton: takla + 2 iksir */
+function ohStrip10(){let s=$('#oh10');if(!s){s=document.createElement('button');s.id='oh10';s.className='dia';s.setAttribute('aria-label','Tek el modu');s.innerHTML='<b>1✋</b>';s.onclick=()=>{SET.oneHand10=!SET.oneHand10;saveSet();oriClass10();llPush(SET.oneHand10?'✋ Tek el modu: hareket sende, saldırı akıllı':'Tek el modu kapalı');};const mm=$('#mmw');if(mm)mm.appendChild(s);}s.classList.toggle('on9',!!SET.oneHand10);}
+XTICK.push(()=>{if(document.body.classList.contains('mob'))ohStrip10();});
+/* --- ayarlar: ekran yönü + tek el --- */
+{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Ekran yönü ${[['auto','Otomatik'],['land','Yatay kilitle'],['port','Dikey kilitle']].map(([v,n])=>`<button class="btn sm${(SET.ori10||'auto')===v?' pri':''}" data-ori10="${v}">${n}</button>`).join('')}</div>
+ <div class="row">Dikeyde tek el modu <button class="btn sm${SET.oneHand10?' pri':''}" data-oh10="1">${SET.oneHand10?'Açık':'Kapalı'}</button><small style="opacity:.7">Beceri yayı gizlenir; hareket ettikçe en yakın düşmana otomatik saldırır, hazır beceriyi akıllıca kullanır. Takla ve iksirler kalır.</small></div></div>`;};}
+document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-ori10]');if(o){SET.ori10=o.dataset.ori10;saveSet();oriApply10();renderPanel();return;}const h=e.target.closest&&e.target.closest('[data-oh10]');if(h){SET.oneHand10=!SET.oneHand10;saveSet();oriClass10();renderPanel();}});
+/* --- sanal klavye açılınca giriş kutusu görünür kalsın --- */
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')&&document.body.classList.contains('mob'))setTimeout(()=>{try{t.scrollIntoView({block:'center',behavior:'smooth'});}catch(x){}},320);});
+/* --- yön değişince yeniden kur: tuval, composer, HUD tek karede --- */
+addEventListener('resize',()=>{try{resize();}catch(e){}});
 
 })();
 </script>

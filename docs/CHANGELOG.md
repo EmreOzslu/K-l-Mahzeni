@@ -2,6 +2,13 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.0.2 · Dikey ekran
+
+- **Dikey oynanış** · Yön kilidi kalktı: telefon dik de yatay da tutulabilir (APK ve web). Ayarlar → Ekran yönü: Otomatik / Yatay kilitle / Dikey kilitle. Dikeyde kamera karakteri ekranın üst-ortasına alır, alttaki başparmak alanı boş kalır. Döndürmede basılı kalan dokunuşlar bırakılır, tuval ve arayüz yeniden kurulur.
+- **Tek el modu** · Dikeyde harita sütunundaki 1✋ düğmesi ya da Ayarlar ile açılır: beceri yayı gizlenir, hareket ettikçe en yakın düşmana otomatik saldırır, hazır beceriyi (mana %35 üstündeyse) akıllıca kullanır; takla ve iksirler kalır. Yalnız sen açarsan çalışır.
+- **Başparmak yayı** · Ana saldırı sağ altta, 4 beceri 95° yay üzerinde, takla solunda. Can ve mana iksiri birlikte, yayın sol-iç kenarında; haritadan tamamen ayrı. Harita ile yay arasında her zaman 16 px koridor. Düğmelerin görünmez dokunma payı büyüdü. Bekleme süresi son 3 saniyede ondalıklı; mana yetmiyorsa simge koyulaşır, basınca kısa titreşim.
+- **Dikey ekranlar** · Başlangıç menüsü tek sütun, karakter yaratma kaydırılabilir tek sütun ve sabit "Maceraya başla". Paneller tam ekran; başlık+Kapat üstte, sekmeler yatay kaydırmalı ikinci satırda. Lütuf/dal kartları alt alta, kayıt slotları 2 sütun, ölüm kaydı ve pasif ağaç bilgi kartı taşmaz. Klavye açılınca yazılan kutu görünür kalır.
+
 ## Alfa 1.0.1 · Tokluk ve PvP
 
 - **Vuruş tokluğu** · Her isabette hedefte anlık parlama, sıkışıp uzama ve ağır darbede şok halkası. Silah ağırlığına göre duraksama (hançer/yay hafif, kılıç orta, balta/gürz/tırpan ağır). Üst üste binen duraksamalar 240 ms pencerede sınırlanır, oyun donmaz. Orta yaratıklar 3 vuruşta bir sendeler; zırhlılardan metal kıvılcım çıkar.

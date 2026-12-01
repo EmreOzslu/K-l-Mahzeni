@@ -59,7 +59,7 @@ if(SET.la!=null)CLA.m=SET.la;
 /* 13) Mobil: çift iksir podu (can + mana), %22 küçük, beceri yayının iç-sol kenarında; mini haritayla sıfır çakışma */
 (function(){const m2=document.createElement('button');m2.id='mpot2';m2.innerHTML='<i></i><b></b>';document.body.appendChild(m2);
  m2.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(1);m2.classList.remove('hit');void m2.offsetWidth;m2.classList.add('hit');});
- setInterval(()=>{const a=document.getElementById('mpot');const show=a&&a.style.display!=='none';m2.style.display=show?'flex':'none';if(!show||!HTH)return;
+ setInterval(()=>{const a=document.getElementById('mpot');const show=a&&a.style.display!=='none';m2.style.display=show?'flex':'none';if(!show||!HTH)return;if(typeof PT10!=='undefined'&&HMODE==='touch'&&document.body.classList.contains('mob')){const n=P&&P.fl?P.fl[1]:0;m2.querySelector('b').textContent=n;m2.classList.toggle('empty',n<1);return;}
   const T=HTH,z=Math.round(38*T.u*.8);const P2=(ang)=>[T.bx+Math.cos(ang*Math.PI/180)*T.R2,T.by-Math.sin(ang*Math.PI/180)*T.R2];const[x1,y1]=P2(152),[xm,y2]=P2(133);const x=x1;
   a.style.cssText+=`;left:${x1-z/2}px;top:${y1-z/2}px;right:auto;bottom:auto;width:${z}px;height:${z}px`;m2.style.left=(xm-z/2)+'px';m2.style.top=(y2-z/2)+'px';m2.style.width=z+'px';m2.style.height=z+'px';
   const n=P&&P.fl?P.fl[1]:0;m2.querySelector('b').textContent=n;m2.classList.toggle('empty',n<1);},300);})();
