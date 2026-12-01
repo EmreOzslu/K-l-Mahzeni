@@ -65,6 +65,12 @@ Hedef: `03_engine.js`, `17_gfx.js`, `75_biomes.js`, `style.css`
 
 1. **Keskinlik:** ✅ (bu tur) sis gerçek kamera mesafesine bağlı (`near ≥ d+5`, `far ≥ d+24`); ✅ mobilde tam ekran bloom kapalı, doğrudan render; ✅ masaüstü bloom eşik 0,92, güç 0,32, yarıçap 0,25; ✅ DPR tavanı LOW 1,15 / MID 1,5 / HIGH 1,75; ✅ dokunmatik cihazlarda gren kapalı. ⬜ biyom bazında renk derecelendirmesi (LUT) kalibrasyonu.
 2. **Üç noktalı ışık:** ⬜ oyuncu çevresi sıcak kor (`#ff9c4a`) / ortam soğuk ay dolgusu (`#3a5478`) kontrastı; 🟡 PMREM ortam haritası (HIGH'ta var, MID/LOW'da yok); 🟡 rim light (kahramanlarda HIGH, düşmanlarda yok); ✅ temas gölgesi; ⬜ kısım/bölge geçişinde sis, yönlü ışık ve meşale renginin 1,5 sn harmanlanması.
+3. **Kenar kırılmaları / çatlak görünümü (mobil):** mobilde bloom kalkınca bulanıklığın gizlediği testere kenarlar ve karo aralarında çatlak gibi parlayan çizgiler görünür oldu.
+   - ✅ MSAA kenar yumuşatma Orta ve Yüksek profilde her cihazda açık (`03_engine.js` `AA10`); Ayarlar → "Kenar yumuşatma" ile kapatılabilir (yeniden açılışta uygulanır). Düşük profilde kapalı.
+   - ⬜ Gerçek cihazda kontrol: kalan çatlaklar varsa sebep zemin karoları arasındaki alt-piksel boşluklar olabilir → zemini karo başına kutu yerine chunk başına tek birleşik yüzeyle çiz (P1 arazi işiyle birlikte) ya da karo ölçeğini 1,002 yapıp üst yüzlerde z-çakışmasını test et.
+   - ⬜ Düşük profil için ucuz FXAA geçişi (yalnız MSAA kapalıyken), uzak zemin dokularında anizotropiyi cihaz desteğine göre 4→8.
+   - ⬜ İnce geometride (çimen tutamı, saç, zincir) parıldama: uzakta LOD ile gizle.
+   - Kabul: Orta profilde 1080p telefonda duvar kenarları ve karo birleşimleri yakın çekimde basamaklı/çatlak görünmüyor; FPS 60'ta kalıyor (MSAA maliyeti `F3` katmanıyla ölçülür).
 - Kabul: telefon ekran görüntüsünde karakter ve 8 birim çevresi sisle solmuyor; metal zırh MID profilde de yansıma alıyor.
 
 ## P1 — 2 dakikalık oynanabilir prolog (şehir öncesi organik giriş) — ⬜

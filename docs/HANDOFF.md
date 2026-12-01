@@ -102,6 +102,7 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 
 ## 9. Sürüm numarası artırılmadan yapılanlar (1.0.6 sonrası)
 - Pus/çözünürlük: sis `near ≥ kamera+5`, `far ≥ kamera+24`; mobil bloom kapalı ve pozlama 1,22; DPR tavanı 1,15 / 1,5 / 1,75; dokunmatikte gren kapalı; boş parçacık karesi atlanır; dekal materyal havuzu; mobilde uzak düşman animasyonu 20 Hz.
+- Kenar yumuşatma: MSAA Orta/Yüksek profilde mobilde de açık (`AA10`, Ayarlar'dan kapatılabilir); bloom kalkınca görünen testere kenar/çatlakları gideriyor.
 - Dikey kamera: yatay moda göre ~%49 daha uzak (`K=1.24×1.2`), karakter ortaya %55 daha yakın (`87_portrait.js`).
 - Depo düzeni: `docs/MODULES.md` üretimi, çekirdek modül başlıkları, `AGENTS.md`, bu belge baştan yazıldı.
 

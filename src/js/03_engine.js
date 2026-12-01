@@ -6,7 +6,9 @@ try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QL=SET.q==='auto'?(MOBILE?('mid'):'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
-const renderer=new THREE.WebGLRenderer({antialias:HIGH&&(!MOBILE||(devicePixelRatio||1)<2.2),powerPreference:'high-performance',stencil:false});
+/* kenar yumuşatma (MSAA): mobilde bloom'un bulanıklığı kalkınca kenarlar testere/çatlak gibi görünüyordu → Orta ve Yüksek'te her cihazda açık; Ayarlar'dan kapatılabilir (yeniden açılışta) */
+const AA10=SET.aa10!=null?!!SET.aa10:!LOW;
+const renderer=new THREE.WebGLRenderer({antialias:AA10,powerPreference:'high-performance',stencil:false});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?1.75:MID?1.5:1.15));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=MOBILE?1.22:1.3;
 $('#wrap').appendChild(renderer.domElement);
