@@ -57,7 +57,7 @@ XTICK.push(dt=>{RF12F.t-=dt;if(RF12F.t>0||!Z||!P)return;RF12F.t=.12;try{
 /* --- 8) Kül Fırtınası --- */
 const ST12={t:240,on:0,left:0};
 XTICK.push(dt=>{if(!Z||!Z.world){if(ST12.on)ST12.on=0;return;}if(NET.on&&!NET.host)return;
- if(!ST12.on){ST12.t-=dt;if(ST12.t<=0){ST12.on=1;ST12.left=60;banner('KÜL FIRTINASI','60 sn · düşmanlar sert, ganimet ×2');try{sfx('roar');ntfMid10('🌪 Kül Fırtınası başladı','#ffb060');}catch(e){}}return;}
+ if(!ST12.on){ST12.t-=dt;if(ST12.t<=0&&typeof MODE!=='undefined'&&MODE==='play'){ST12.on=1;ST12.left=60;banner('KÜL FIRTINASI','60 sn · düşmanlar sert, ganimet ×2');try{sfx('roar');ntfMid10('🌪 Kül Fırtınası başladı','#ffb060');}catch(e){}}return;}
  ST12.left-=dt;if(scene.fog){scene.fog.far=Math.max(scene.fog.near+6,scene.fog.far-dt*8);}if(Math.random()<dt*14)try{PA.emit(P.x+R(-9,9),R(2,5),P.z+R(-7,7),R(-3,-1),R(-1,0),R(0,1),R(.8,1.4),R(.1,.2),[.5,.45,.42],-.1,0,0);}catch(e){}
  if(ST12.left<=0){ST12.on=0;ST12.t=R(300,420);try{applyEnv(Z);}catch(e){}ntfMid10('Fırtına dindi','#c8c0b0');}});
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&ST12.on&&z&&z.world){e.dmg=(e.dmg||0)*1.3;e.st12=1;}}catch(x){}return e;};}

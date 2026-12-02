@@ -10,6 +10,15 @@ Sürüm **Alfa 1.2** · Sezon **Kül Yağmurları S1**
 ---
 
 ## Oyun
+**Alfa 1.2 öne çıkanlar**
+- **Ocak ve üs.** Kül Ocağı'nı kur, duvarları 4 kademede yükselt, işçi ve muhafız çalıştır; çevrimdışı üretim.
+- **Uber kademe ve haftalık patron.** Oyun sonunda kademeler, her hafta değişen patron ve üretim olasılığı.
+- **İngilizce.** `?lang=en` ile arayüz ve dünya metinleri (kısmi).
+- **Efektler ve dokular.** Büyü ve kan efektleri, yer ve duvar dokuları, stokastik zemin.
+- **Yeni düşmanlar.** 20 yeni düşman ve türevleri; düşman rolleri (menzilli, ağır, zıplayan).
+- **Açık dünya ve parti.** Partiyle açık dünyada birlikte dolaşma; Kül Fırtınası olayı.
+- **Erişilebilirlik.** Tuş atama, kontrol noktası, dokunmatik ergonomi, 60 FPS hedefi.
+- **Ses.** CC0 Kenney efektleri ve açık dünya müziği (CREDITS).
 - **250 kat, 50 diyar.** Harita tipi her 5 katta değişir (yıkık tapınak, kara orman, ölü şehir, terk köy, derin mağara…). Her diyarın son katı çok kısımlı devasa bir haritadır; patron katlarında geniş arenalar vardır.
 - **8 sınıf, derin gelişim.** Kül Şövalyesi, Fırtına Cadısı, Gölge Avcısı, Kan Rahibi, Demir Arbaletçi, Kül Mızrakçısı, Zincir Bekçisi, Ayna Dansçısı. Beceriler, pasif ağaç, mühürler, kural değiştiren benzersiz eşyalar, üretim tezgâhı, dünya kademeleri.
 - **Online.** 5 haneli oda koduyla 4 kişiye kadar parti; kat inişi, arena ve kaleye dönüş için parti oylaması; Kül Arenası'nda PvP.
@@ -23,7 +32,7 @@ Sürüm **Alfa 1.2** · Sezon **Kül Yağmurları S1**
 | Masaüstü | Güncel bir tarayıcıda aç |
 
 ## Geliştirme
-Vanilla JavaScript + three.js r128; framework ve sunucu yok. Kaynak `src/` altında, derleyici tek dosyalık `index.html` üretir.
+Vanilla JavaScript + three.js r147; framework ve sunucu yok. Kaynak `src/` altında, derleyici tek dosyalık `index.html` üretir.
 
 ```bash
 python3 tools/build.py --check   # derle ve denetle (node gerekir)

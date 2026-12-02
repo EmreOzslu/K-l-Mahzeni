@@ -8,7 +8,7 @@
 <meta property="og:title" content="Kül Mahzeni · Kül Yağmurları Sezon 1"><meta property="og:description" content="Tarayıcıda ücretsiz karanlık ARPG · iPad · Android · PC — Alfa 0.9.8.1">
 <meta property="og:image" content="https://emreozslu.github.io/K-l-Mahzeni/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kül Yağmurları · Sezon 1">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kül Mahzeni · Kül Yağmurları Sezon 1"><meta name="twitter:description" content="Tarayıcıda ücretsiz karanlık ARPG · iPad · Android · PC — Alfa 0.9.8.1"><meta name="twitter:image" content="https://emreozslu.github.io/K-l-Mahzeni/og.jpg">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0805"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0805"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Kül Mahzeni · Kül Yağmurları Sezon 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:ital,wght@0,400;0,700;0,800;1,700&display=swap" rel="stylesheet">
@@ -8417,8 +8417,8 @@ function killEnemy(e,s,info){if(e.dead)return;if(NET.on&&!NET.host&&e.nid!=null&
  if(ST.killNova&&chance(ST.killNova))novaAt(e.x,e.z,skillInst('c_buzhalka'),.7);
  if(ST.manaOrb&&chance(ST.manaOrb))dropOrb(e.x,e.z,'mana');
  if(e.breach){const n=e.rar>=2?RI(4,8):RI(1,3);for(let i=0;i<n;i++)dropCur('splinter',e.x+R(-.6,.6),e.z+R(-.6,.6));}
- if(!e.summon&&!e.mapBoss&&!e.boss)dropLoot(e.x,e.z,e.rar);
- else if(e.summon&&chance(.15))dropGold(RI(2,6),e.x,e.z);
+ if(!e.summon&&!e.mapBoss&&!e.boss&&!e.noDrop12)dropLoot(e.x,e.z,e.rar);
+ else if(e.summon&&!e.noDrop12&&chance(.15))dropGold(RI(2,6),e.x,e.z);
  if(e.boss)bossDefeated(e);
  mOnKill(e,info);uKill(e);
  if(e.guard)after(.7,()=>addGuardChest(Z,e.x,e.z));
@@ -15727,7 +15727,7 @@ let WPC10=null;
 function wpCard10(f){const ai=floorAct(f),ff=floorFF(f),A=ACTS[ai],B=BOSS[A.boss]||{},st=(typeof STORY!=='undefined'&&STORY[ai])||{};
  const big=ff===50,name=big?(B.n||'Bölüm Patronu'):'Bölüm Ortası Muhafızı',title=big?`${A.n} · Bölüm Patronu`:`${A.n} · ${B.n?B.n+'’in gölgesi':'kapı muhafızı'}`;
  const lore=((big?st.pre:st.mid)||[])[0];const el=ELN[B.el]||'fiziksel',col=big?'#ff2a20':'#ff9a30';
- return`<div class="wpc10" style="--wc:${col}"><div class="wpi10"><img src="assets/bosses/act${ai+1}_${ff}.webp" alt="" onerror="this.parentNode.classList.add('nop');this.remove()"><span>${big?'☠':'⚔'}</span></div>
+ return`<div class="wpc10" style="--wc:${col}"><div class="wpi10"><span>${big?'☠':'⚔'}</span></div>
   <div class="wpt10"><small>${ff}. kat · ${esc(title)}</small><b>${esc(name)}</b><div class="chips"><span>Element: ${el}</span><span>Alan sv ${floorAlvl(f)}</span>${big&&B.hp?`<span>Ağır patron</span>`:''}</div>
   ${lore?`<p>“${esc(lore[1])}”<i> — ${esc(lore[0])}</i></p>`:''}<p class="wpr10">${big?'Ödül: patron ganimeti ve sonraki bölgenin kilidi.':'Ödül: muhafız ganimeti ve kontrol noktası.'}</p>
   <div class="row"><button class="btn pri" data-wp="${f}">Mahzene Gir</button><button class="btn" data-wpx10="1">Vazgeç</button></div></div></div>`;}
@@ -16709,7 +16709,7 @@ for(const[k,n,base,act,port,col,eye,el,hpm,dmm,tr]of EN12){const B=ENEMY[base];i
   else if(t==='curse'){P.cur12=3;}
   else if(t==='stagger'&&!(P.ifr>0)){P.busy=Math.max(P.busy||0,.35);try{shake(.2);}catch(e){}}}catch(e){}return r;};}
 {const _ke=killEnemy;killEnemy=function(e){const t=e&&!e.dead&&e.d&&e.d.tr12;const r=_ke.apply(this,arguments);try{if(t==='poison'&&Z){tele({shape:'circle',x:e.x,z:e.z,r:2.2,t:.8,dmg:(e.dmg||5)*1.2,el:'phys', col:0x8aff50});}}catch(x){}return r;};}
-{const _dh=dealHit;dealHit=function(e,s,m,o){const r=_dh.apply(this,arguments);try{if(e&&e.d&&e.d.tr12==='mirror'&&!e.dead&&!e.mir12&&e.hp<e.max*.5&&Z){e.mir12=1;const fp=freeSpot(Z,e.x+R(-1.5,1.5),e.z+R(-1.5,1.5));const c=spawnEnemy(Z,'wraith',fp.x,fp.z,0,{aggro:1,summon:1});if(c){c.max*=.4;c.hp=c.max;c.name='Yansıma';}}}catch(x){}return r;};}
+{const _dh=dealHit;dealHit=function(e,s,m,o){const r=_dh.apply(this,arguments);try{if(e&&e.d&&e.d.tr12==='mirror'&&!e.dead&&!e.mir12&&e.hp<e.max*.5&&Z){e.mir12=1;const fp=freeSpot(Z,e.x+R(-1.5,1.5),e.z+R(-1.5,1.5));const c=spawnEnemy(Z,'wraith',fp.x,fp.z,0,{aggro:1,summon:1});if(c){c.max*=.4;c.xpm=0;c.noDrop12=1;c.hp=c.max;c.name='Yansıma';}}}catch(x){}return r;};}
 XTICK.push(dt=>{if(!Z||!Z.enemies||(NET.on&&!NET.host))return;for(const e of Z.enemies){if(e.dead||!e.aggro||!e.d||e.d.tr12!=='summon')continue;e.sm12=(e.sm12||6)-dt;if(e.sm12>0)continue;e.sm12=9;
  let n=0;for(const a of Z.enemies)if(a.summon&&!a.dead)n++;if(n>=8)continue;for(let i=0;i<2;i++){const fp=freeSpot(Z,e.x+R(-2,2),e.z+R(-2,2));const c=spawnEnemy(Z,pick(['zombie','crawler','archer']),fp.x,fp.z,0,{aggro:1,summon:1});if(c){c.max*=.5;c.hp=c.max;}}}});
 /* lanet: oyuncu zırhı 3 sn %30 düşük */
@@ -16732,7 +16732,7 @@ function enterUber12(){if(!uberOk12()){msg('Uber Sunağı 250. katı geçince a�
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&UB12.on&&o&&o.boss&&z&&z.floor===MAXFLOOR){e.max*=3;e.hp=e.max;e.dmg=(e.dmg||0)*1.6;e.uber12=1;e.name='Uber '+(e.name||'');}}catch(x){}return e;};}
 {const _bd=bossDefeated;bossDefeated=function(e){const r=_bd.apply(this,arguments);try{
   if(e&&e.uber12){P.uber12=(P.uber12||0)+1;UB12.on=false;for(let i=0;i<2;i++)after(.8+i*.3,()=>{try{dropItem(makeMythic(Z.alvl+5,null,P.cls),e.x+R(-1,1),e.z+1.5);}catch(x){}});banner('UBER YENİLDİ','Uber Nişanı ×'+P.uber12);try{ntfCrit10('◆ UBER PATRON DÜŞTÜ','#3dffd0','uber');}catch(x){}}
-  const wk='w'+weekNo();P.wk12=P.wk12||{};if(e&&!e.mapBoss&&Z&&Z.act===weekBoss12()&&!P.wk12[wk]){P.wk12={[wk]:1};
+  const wk='w'+weekNo();P.wk12=P.wk12||{};if(e&&!e.mapBoss&&Z&&Z.act===weekBoss12()&&!P.wk12[wk]&&!(typeof NET!=='undefined'&&NET.on&&!NET.host)){P.wk12={[wk]:1};
    after(1.4,()=>{try{const u=makeUnique(Z.alvl+2);u.unid=false;dropItem(u,e.x+1,e.z+1);P.mats.kor=(P.mats.kor||0)+10;dropGold(Math.round(1200*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x+1,e.z-1);banner('HAFTANIN PATRONU','Haftalık ödül: eşsiz eşya · +10 Kor Özü · altın');}catch(x){}});}
   save();}catch(x){console.warn('end12',x);}return r;};}
 try{townStation('uber12',15,27,0xff3a7a,'Uber Sunağı','oyun sonu · haftanın patronu',()=>openUber12());}catch(e){console.warn('uber12 st',e);}
@@ -16764,7 +16764,7 @@ const ADD13={ember:1,bolt:1,frost:1,rune:1,shatter:1};
 function spr13(k,x,y,z,sc,life,o){if(!FX13.on||FX13.live>=FX13.max||typeof scene==='undefined')return null;o=o||{};FX13.live++;
  const m=new THREE.SpriteMaterial({map:fxt13(k,o.i),transparent:true,depthWrite:false,blending:ADD13[k]?THREE.AdditiveBlending:THREE.NormalBlending,opacity:o.op||1,color:o.col!=null?o.col:0xffffff,rotation:R(0,6.28)});
  const s=new THREE.Sprite(m);s.position.set(x,y,z);s.scale.setScalar(sc);s.renderOrder=6;const rv=o.rv!=null?o.rv:R(-1,1),gr=o.gr!=null?o.gr:.6,up=o.up||0,op=o.op||1;
- addFx(s,life,(q,kk,dt)=>{q.material.rotation+=rv*(dt||.016);q.scale.setScalar(sc*(1+gr*kk));q.position.y+=up*(dt||.016);q.material.opacity=op*(kk<.15?kk/.15:1-(kk-.15)/.85);if(kk>=.999)FX13.live=Math.max(0,FX13.live-1);});
+ addFx(s,life,(q,kk,dt)=>{q.material.rotation+=rv*(dt||.016);q.scale.setScalar(sc*(1+gr*kk));q.position.y+=up*(dt||.016);q.material.opacity=op*(kk<.15?kk/.15:1-(kk-.15)/.85);});
  return s;}
 /* sızıntı güvencesi: addFx bitince sayaç düşmezse (sahne temizliği) her saniye gerçek sayıyla eşitle */
 setInterval(()=>{try{if(typeof fxl!=='undefined')FX13.live=fxl.filter(f=>f.mesh&&f.mesh.isSprite).length;}catch(e){}},1000);
@@ -17166,7 +17166,7 @@ const CLOTH12=new Map();{const _ct=clothTex;clothTex=function(col,emb){const k=c
 const DN12={pool:[],act:[]};
 function dnSprite12(){let s=DN12.pool.pop();if(s)return s;const c=document.createElement('canvas');c.width=128;c.height=48;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.userData={cache12:1};
  const m=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false});s=new THREE.Sprite(m);s.renderOrder=999;s.userData.c=c;return s;}
-{const _dn=dmgNum;dmgNum=function(){const n0=DNS.length,last=DNS[n0-1];const r=_dn.apply(this,arguments);try{if(SET.dnGL12===false)return r;const o=DNS[DNS.length-1];if(!o||o===last||!o.el)return r;
+{const _dn=dmgNum;dmgNum=function(){const n0=DNS.length,last=DNS[n0-1];const r=_dn.apply(this,arguments);try{{const o0=DNS[DNS.length-1];if(o0&&o0!==last&&o0.el&&typeof LANG12!=='undefined'&&LANG12==='en'&&/^\d{4,}$/.test(o0.el.textContent))o0.el.textContent=o0.el.textContent.replace(/\B(?=(\d{3})+(?!\d))/g,',');}if(SET.dnGL12===false)return r;const o=DNS[DNS.length-1];if(!o||o===last||!o.el)return r;
   const el=o.el,txt=el.textContent,col=el.style.color||'#fff',fs=parseFloat(el.style.fontSize)||15;el.style.visibility='hidden';
   const s=dnSprite12(),c=s.userData.c,x=c.getContext('2d');x.clearRect(0,0,128,48);x.font=`900 ${Math.round(fs*1.9)}px Cinzel,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.85)';x.strokeText(txt,64,25);x.fillStyle=col;x.fillText(txt,64,25);
   s.material.map.needsUpdate=true;s.material.opacity=1;const k=fs/15;s.scale.set(1.5*k,.56*k,1);scene.add(s);DN12.act.push({s,o});}catch(e){}return r;};}
@@ -17393,7 +17393,7 @@ XTICK.push(dt=>{RF12F.t-=dt;if(RF12F.t>0||!Z||!P)return;RF12F.t=.12;try{
 /* --- 8) Kül Fırtınası --- */
 const ST12={t:240,on:0,left:0};
 XTICK.push(dt=>{if(!Z||!Z.world){if(ST12.on)ST12.on=0;return;}if(NET.on&&!NET.host)return;
- if(!ST12.on){ST12.t-=dt;if(ST12.t<=0){ST12.on=1;ST12.left=60;banner('KÜL FIRTINASI','60 sn · düşmanlar sert, ganimet ×2');try{sfx('roar');ntfMid10('🌪 Kül Fırtınası başladı','#ffb060');}catch(e){}}return;}
+ if(!ST12.on){ST12.t-=dt;if(ST12.t<=0&&typeof MODE!=='undefined'&&MODE==='play'){ST12.on=1;ST12.left=60;banner('KÜL FIRTINASI','60 sn · düşmanlar sert, ganimet ×2');try{sfx('roar');ntfMid10('🌪 Kül Fırtınası başladı','#ffb060');}catch(e){}}return;}
  ST12.left-=dt;if(scene.fog){scene.fog.far=Math.max(scene.fog.near+6,scene.fog.far-dt*8);}if(Math.random()<dt*14)try{PA.emit(P.x+R(-9,9),R(2,5),P.z+R(-7,7),R(-3,-1),R(-1,0),R(0,1),R(.8,1.4),R(.1,.2),[.5,.45,.42],-.1,0,0);}catch(e){}
  if(ST12.left<=0){ST12.on=0;ST12.t=R(300,420);try{applyEnv(Z);}catch(e){}ntfMid10('Fırtına dindi','#c8c0b0');}});
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&ST12.on&&z&&z.world){e.dmg=(e.dmg||0)*1.3;e.st12=1;}}catch(x){}return e;};}

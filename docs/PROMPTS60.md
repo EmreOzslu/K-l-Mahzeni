@@ -20,7 +20,7 @@ Token: oturumun toplam tahmini tüketimi (girdi + çıktı, AGENT_QUICK + kx.py 
 
 | Sıra | Parça | Görevler | Model | Çaba | ~Token | Değer |
 |---|---|---|---|---|---|---|
-| 1 | **K1** Temizlik + QA + küçük hatalar | A1 A2 A3 A4 A5 A6 A20 A9 A11 A17 A18 A19 B26 | Haiku | low | 100K | ★★★ |
+| 1 | ✅ **K1** Temizlik + QA + küçük hatalar | A1 A2 A3 A4 A5 A6 A20 A9 A11 A17 A18 A19 B26 | Haiku | low | 100K | ★★★ |
 | 2 | **K2** Ayar tekrarları + pencereler + kumanda + etiketler | E5 A7 A8 P5 A12 A13 P1 P11 A14 A15 A16 P12 E9 P7 | Haiku | medium | 150K | ★★★★ |
 | 3 | **K3** Kalede yön bulma + NPC başlıkları | E1 E2 | Sonnet | medium | 120K | ★★★★★ |
 | 4 | **K4** Envanter + sekmeli ayarlar | E6 P2 P3 P4 P6 E7 P13 | Sonnet | high | 250K | ★★★★★ |

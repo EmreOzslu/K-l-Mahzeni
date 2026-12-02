@@ -14,7 +14,7 @@ function enterUber12(){if(!uberOk12()){msg('Uber Sunağı 250. katı geçince a�
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&UB12.on&&o&&o.boss&&z&&z.floor===MAXFLOOR){e.max*=3;e.hp=e.max;e.dmg=(e.dmg||0)*1.6;e.uber12=1;e.name='Uber '+(e.name||'');}}catch(x){}return e;};}
 {const _bd=bossDefeated;bossDefeated=function(e){const r=_bd.apply(this,arguments);try{
   if(e&&e.uber12){P.uber12=(P.uber12||0)+1;UB12.on=false;for(let i=0;i<2;i++)after(.8+i*.3,()=>{try{dropItem(makeMythic(Z.alvl+5,null,P.cls),e.x+R(-1,1),e.z+1.5);}catch(x){}});banner('UBER YENİLDİ','Uber Nişanı ×'+P.uber12);try{ntfCrit10('◆ UBER PATRON DÜŞTÜ','#3dffd0','uber');}catch(x){}}
-  const wk='w'+weekNo();P.wk12=P.wk12||{};if(e&&!e.mapBoss&&Z&&Z.act===weekBoss12()&&!P.wk12[wk]){P.wk12={[wk]:1};
+  const wk='w'+weekNo();P.wk12=P.wk12||{};if(e&&!e.mapBoss&&Z&&Z.act===weekBoss12()&&!P.wk12[wk]&&!(typeof NET!=='undefined'&&NET.on&&!NET.host)){P.wk12={[wk]:1};
    after(1.4,()=>{try{const u=makeUnique(Z.alvl+2);u.unid=false;dropItem(u,e.x+1,e.z+1);P.mats.kor=(P.mats.kor||0)+10;dropGold(Math.round(1200*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x+1,e.z-1);banner('HAFTANIN PATRONU','Haftalık ödül: eşsiz eşya · +10 Kor Özü · altın');}catch(x){}});}
   save();}catch(x){console.warn('end12',x);}return r;};}
 try{townStation('uber12',15,27,0xff3a7a,'Uber Sunağı','oyun sonu · haftanın patronu',()=>openUber12());}catch(e){console.warn('uber12 st',e);}

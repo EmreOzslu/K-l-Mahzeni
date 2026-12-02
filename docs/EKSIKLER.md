@@ -73,7 +73,7 @@ Her madde aynı düzende yazıldı: **Durum** (bugün ne var), **Neden önemli**
 | 6 | ✅ | `a11y12` sürümlü göç zinciri (MIG12) |
 | 7 | 🟡 | Dışarıdan doğrulandı (403); oda ele geçirme açığı `firestore.rules`'ta düzeltildi — konsola yapıştırılmalı |
 | 8 | ✅ | Oda sahibi hasar paketi tavanı (`net12`) |
-| 9 | ⬜ | three.js r128 kalıyor; r128 instanceColor çökmesi kökten çözüldü |
+| 9 | ✅ r147 | three.js r147'ye yükseltildi (vendor/three-r147); r128 instanceColor çökmesi kökten çözüldü |
 | 10 | 🟡 | Sesler/ikonlar harici dosya; index 3,1 MB |
 | 11 | ✅ | Parçalı zemin + elle eleme (`perf12`) |
 | 12 | ✅ | Statik dekor örnekleme |
@@ -102,9 +102,9 @@ Her madde aynı düzende yazıldı: **Durum** (bugün ne var), **Neden önemli**
 | 35 | ✅ | 9 rol + destekçi (Şifacı) |
 | 36 | ✅ | Sinematik prolog: Mahzen Çıkışı → Kül Kalesi |
 | 37 | ✅ | 6 görev veren |
-| 38 | 🟡 | Sentez sesler; açık kaynak paket yok |
+| 38 | ✅ | CC0 Kenney SFX varyantları + açık dünya müziği (assets/sfx12, CREDITS) |
 | 39 | ✅ | Bölgeye göre müzik tonu |
-| 40 | ⬜ | Yerelleştirme |
+| 40 | 🟡 | İngilizce (?lang=en) çalışıyor; tüm paneller ve prolog tamamlanmadı (B28–B30, K6) |
 | 41 | ✅ | Dikey şerit, çekmece |
 | 42 | ✅ | Düğme boyutu |
 | 43 | ✅ | Tuş atama |

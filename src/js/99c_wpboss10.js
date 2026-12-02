@@ -4,7 +4,7 @@ let WPC10=null;
 function wpCard10(f){const ai=floorAct(f),ff=floorFF(f),A=ACTS[ai],B=BOSS[A.boss]||{},st=(typeof STORY!=='undefined'&&STORY[ai])||{};
  const big=ff===50,name=big?(B.n||'Bölüm Patronu'):'Bölüm Ortası Muhafızı',title=big?`${A.n} · Bölüm Patronu`:`${A.n} · ${B.n?B.n+'’in gölgesi':'kapı muhafızı'}`;
  const lore=((big?st.pre:st.mid)||[])[0];const el=ELN[B.el]||'fiziksel',col=big?'#ff2a20':'#ff9a30';
- return`<div class="wpc10" style="--wc:${col}"><div class="wpi10"><img src="assets/bosses/act${ai+1}_${ff}.webp" alt="" onerror="this.parentNode.classList.add('nop');this.remove()"><span>${big?'☠':'⚔'}</span></div>
+ return`<div class="wpc10" style="--wc:${col}"><div class="wpi10"><span>${big?'☠':'⚔'}</span></div>
   <div class="wpt10"><small>${ff}. kat · ${esc(title)}</small><b>${esc(name)}</b><div class="chips"><span>Element: ${el}</span><span>Alan sv ${floorAlvl(f)}</span>${big&&B.hp?`<span>Ağır patron</span>`:''}</div>
   ${lore?`<p>“${esc(lore[1])}”<i> — ${esc(lore[0])}</i></p>`:''}<p class="wpr10">${big?'Ödül: patron ganimeti ve sonraki bölgenin kilidi.':'Ödül: muhafız ganimeti ve kontrol noktası.'}</p>
   <div class="row"><button class="btn pri" data-wp="${f}">Mahzene Gir</button><button class="btn" data-wpx10="1">Vazgeç</button></div></div></div>`;}

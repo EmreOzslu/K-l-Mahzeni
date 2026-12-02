@@ -35,7 +35,7 @@ for(const[k,n,base,act,port,col,eye,el,hpm,dmm,tr]of EN12){const B=ENEMY[base];i
   else if(t==='curse'){P.cur12=3;}
   else if(t==='stagger'&&!(P.ifr>0)){P.busy=Math.max(P.busy||0,.35);try{shake(.2);}catch(e){}}}catch(e){}return r;};}
 {const _ke=killEnemy;killEnemy=function(e){const t=e&&!e.dead&&e.d&&e.d.tr12;const r=_ke.apply(this,arguments);try{if(t==='poison'&&Z){tele({shape:'circle',x:e.x,z:e.z,r:2.2,t:.8,dmg:(e.dmg||5)*1.2,el:'phys', col:0x8aff50});}}catch(x){}return r;};}
-{const _dh=dealHit;dealHit=function(e,s,m,o){const r=_dh.apply(this,arguments);try{if(e&&e.d&&e.d.tr12==='mirror'&&!e.dead&&!e.mir12&&e.hp<e.max*.5&&Z){e.mir12=1;const fp=freeSpot(Z,e.x+R(-1.5,1.5),e.z+R(-1.5,1.5));const c=spawnEnemy(Z,'wraith',fp.x,fp.z,0,{aggro:1,summon:1});if(c){c.max*=.4;c.hp=c.max;c.name='Yansıma';}}}catch(x){}return r;};}
+{const _dh=dealHit;dealHit=function(e,s,m,o){const r=_dh.apply(this,arguments);try{if(e&&e.d&&e.d.tr12==='mirror'&&!e.dead&&!e.mir12&&e.hp<e.max*.5&&Z){e.mir12=1;const fp=freeSpot(Z,e.x+R(-1.5,1.5),e.z+R(-1.5,1.5));const c=spawnEnemy(Z,'wraith',fp.x,fp.z,0,{aggro:1,summon:1});if(c){c.max*=.4;c.xpm=0;c.noDrop12=1;c.hp=c.max;c.name='Yansıma';}}}catch(x){}return r;};}
 XTICK.push(dt=>{if(!Z||!Z.enemies||(NET.on&&!NET.host))return;for(const e of Z.enemies){if(e.dead||!e.aggro||!e.d||e.d.tr12!=='summon')continue;e.sm12=(e.sm12||6)-dt;if(e.sm12>0)continue;e.sm12=9;
  let n=0;for(const a of Z.enemies)if(a.summon&&!a.dead)n++;if(n>=8)continue;for(let i=0;i<2;i++){const fp=freeSpot(Z,e.x+R(-2,2),e.z+R(-2,2));const c=spawnEnemy(Z,pick(['zombie','crawler','archer']),fp.x,fp.z,0,{aggro:1,summon:1});if(c){c.max*=.5;c.hp=c.max;}}}});
 /* lanet: oyuncu zırhı 3 sn %30 düşük */

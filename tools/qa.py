@@ -35,6 +35,8 @@ async def run(p, port, name, w, h, mob):
     pg = await ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:240]))
+    pg.on('console', lambda m: errs.append('konsol: ' + m.text[:200]) if m.type == 'error' else None)
+    pg.on('response', lambda r: errs.append(f'HTTP {r.status}: {r.url[-90:]}') if r.status >= 400 else None)
     await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
     await pg.goto(f'http://127.0.0.1:{port}/index.html')
     await pg.wait_for_timeout(4000)
@@ -96,6 +98,8 @@ async def main():
             ok = not errs and not ov
             bad += not ok
             print(f"{'✔' if ok else '✘'} {name:12} hata {len(errs)} · çakışma {len(ov)}" + (f"  {errs[:2]} {ov[:4]}" if not ok else ''))
+            if errs:
+                print('   hata sayısı:', len(errs), '· ilk:', errs[0][:160])
     srv.shutdown()
     print(f'Ekran görüntüleri: {OUT}')
     sys.exit(1 if bad else 0)

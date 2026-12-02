@@ -11,7 +11,7 @@ const ADD13={ember:1,bolt:1,frost:1,rune:1,shatter:1};
 function spr13(k,x,y,z,sc,life,o){if(!FX13.on||FX13.live>=FX13.max||typeof scene==='undefined')return null;o=o||{};FX13.live++;
  const m=new THREE.SpriteMaterial({map:fxt13(k,o.i),transparent:true,depthWrite:false,blending:ADD13[k]?THREE.AdditiveBlending:THREE.NormalBlending,opacity:o.op||1,color:o.col!=null?o.col:0xffffff,rotation:R(0,6.28)});
  const s=new THREE.Sprite(m);s.position.set(x,y,z);s.scale.setScalar(sc);s.renderOrder=6;const rv=o.rv!=null?o.rv:R(-1,1),gr=o.gr!=null?o.gr:.6,up=o.up||0,op=o.op||1;
- addFx(s,life,(q,kk,dt)=>{q.material.rotation+=rv*(dt||.016);q.scale.setScalar(sc*(1+gr*kk));q.position.y+=up*(dt||.016);q.material.opacity=op*(kk<.15?kk/.15:1-(kk-.15)/.85);if(kk>=.999)FX13.live=Math.max(0,FX13.live-1);});
+ addFx(s,life,(q,kk,dt)=>{q.material.rotation+=rv*(dt||.016);q.scale.setScalar(sc*(1+gr*kk));q.position.y+=up*(dt||.016);q.material.opacity=op*(kk<.15?kk/.15:1-(kk-.15)/.85);});
  return s;}
 /* sızıntı güvencesi: addFx bitince sayaç düşmezse (sahne temizliği) her saniye gerçek sayıyla eşitle */
 setInterval(()=>{try{if(typeof fxl!=='undefined')FX13.live=fxl.filter(f=>f.mesh&&f.mesh.isSprite).length;}catch(e){}},1000);
