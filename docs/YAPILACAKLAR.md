@@ -156,8 +156,8 @@ Sorun: küt/robotik hareket, "kule" siluet, silah tek elde sopa gibi, ayak cübb
 - Kabul: 60 FPS'te kare kare izlendiğinde hiçbir eklemde tek karede >0,35 rad sıçrama yok (saldırının patlama karesi hariç).
 
 ### 3. Silaha özgü tutuşlar ve iki el pozlaması — 🟡 (`94_grip10.js`)
-- ✅ **Yay (Avcı):** atışta sol kol hedefe düz uzanır, gövde ~20° yan döner, sağ el kirişi çene hizasına çeker (ilk %30), bırakışta geri tepme.
-- ✅ **Arbalet:** iki elli nişan, atışta omuz tepmesi (gövde geri + kollar yukarı), ardından sol elle kısa kurma hareketi.
+- ✅ **Yay (Avcı):** (1.0.7 düzeltmesi) yay yönü göğse kilitli, her pozda dik; sol kol iki kemik IK ile yayı ileri uzatır, atışta sağ el kirişi çeneye çeker, bırakışta geri teper. Önceki sürümde yalnız kol açıları değişiyordu ve yalnız atış anındaydı.
+- ✅ **Arbalet:** (1.0.7 düzeltmesi) silah yönü göğse kilitli (yatay, ileri), dipçik sağ omuz boşluğunda; sağ el kabzada, sol el kundak altında (IK), beklerken/yürürken de; atışta omuz tepmesi, sonra sol elle kurma. Önceki sürümde silah kolla birlikte yukarı bakıyordu.
 - ✅ **Asa (Cadı/Rahip `staff`):** bilek ters açısıyla her pozda dik bilge tutuşu; büyüde uç hafifçe ileri eğilir, asla mızrak/balta gibi yatmaz.
 - ✅ **Şarjlı ateş:** şimdilik yalnız **Ateş Topu**. Basılı tut → asa önde dik, sol el kanalize, asa ucunda büyüyen ışık çekirdeği, yükselen ses; hareket %40 yavaş. Kısa basış = bugünkü normal atış (×1); 1 sn tam şarj = ×2 hasar + %50 büyük patlama + kıvılcım/sarsıntı. Panel/ölüm/takla şarjı iptal eder. Başka beceri eklemek: `CHGSK10` listesine anahtar.
 - ✅ **2H:** büyük kılıç, balta, tırpan, çekiçte sol el sağ elin altında sapı kavrar (kol/dirsek kopyalama; gerçek IK değil).

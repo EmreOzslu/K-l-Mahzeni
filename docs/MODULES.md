@@ -133,7 +133,7 @@
 | `91_rig10.js` | ALFA 1.0.6 · İnsansı iskelet: diz/dirsek eklemleri, yırtmaçlı çok panelli cübbe + bacak itme çözücüsü, | 14 |
 | `92_fix10.js` | 1.0.6+ · Düzeltmeler: panel açıkken mobil düğme kilidi (pırpır), Safari/iOS müzik kilidi ve kesinti sonrası ses | 2 |
 | `93_anim10.js` | 1.0.6+ · Animasyon: kırbaç zinciri (kalça → göğüs → kol → dirsek faz kayması) ve sınıfa özel takla | 3 |
-| `94_grip10.js` | 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı | 5 |
+| `94_grip10.js` | 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı | 6 |
 | `95_col10.js` | 1.0.6+ · Çarpışma: katı dekor daireleri (kapı/koridor ağzında asla), oyuncu–düşman yumuşak ayırma, duvar arkasına vuruş yok | 6 |
 | `97_net10.js` | 1.0.6+ · Ağ: hızlı kanaldan ping (EMA + sarsıntı), uyarlanır enterpolasyon gecikmesi, P2P geçici kopmada sabır + yeniden deneme, yol göstergesi, PvP takla gecikme telafisi | 4 |
 | `98_town10.js` | 1.0.6+ · Yaşayan Kül Kalesi: NPC iş döngüleri + oyuncuya dönme, 3 görev veren (Barlas/İlyas/Mira), 18→30 canlı aktör (muhafız, işçi, sığınmacı, köpek, at, fare, kuzgun), bark balonları, konumsal ses, patron sancakları | 20 |

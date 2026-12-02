@@ -15028,8 +15028,16 @@ function whipElbow10(t){if(t<.22)return 1.05*smooth(t/.22);if(t<.36)return lerp(
 
 /* ================= 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı ================= */
 const GRIP10={k:{staffTilt:.22,twoX:.92,twoZ:.62,twoE:.55}};
-{const _sw=setWeapon;setWeapon=function(r,m,col){_sw.apply(this,arguments);try{r.wm10=m||'sword';if(r.weapon)r.weapon.userData.rx10=r.weapon.rotation.x;}catch(e){}};}
+{const _sw=setWeapon;setWeapon=function(r,m,col){_sw.apply(this,arguments);try{r.wm10=m||'sword';if(r.weapon)r.weapon.userData.rx10=r.weapon.rotation.x;if(r.knee10&&r.bowHand)r.bowHand=false;/* 10_main beklemede sol kolu ezmesin; tutuşu 94 yönetir */}catch(e){}};}
 const TWOH10={great:1,axe:1,scythe:1,hammer:1};
+/* iki kemikli düzlemsel IK: göğüs-yerel hedef [x,y,z] → omuz eğimi (x), yana açılım (z), dirsek bükümü; kol 0,3 + ön kol 0,3 */
+function ik10(r,arm,elb,T){if(!T||!arm||!elb)return;const sx=arm.position.x,sy=arm.position.y,sz=arm.position.z;const lx=T[0]-sx,f=T[2]-sz,d=sy-T[1];
+ const D=Math.min(.595,Math.max(.12,Math.hypot(f,d,lx))),a=.3,b=.3;const eps=Math.acos(clamp((a*a+b*b-D*D)/(2*a*b),-1,1)),al=Math.acos(clamp((a*a+D*D-b*b)/(2*a*D),-1,1));
+ const beta=Math.atan2(f,Math.max(.001,Math.hypot(d,0)))+(d<0?0:0);const phi=Math.atan2(f,d)-al;arm.rotation.set(-phi,0,Math.asin(clamp(lx/D,-.9,.9)));elb.rotation.set(-(Math.PI-eps),0,0);}
+/* silahın dünya yönünü göğse kilitle: kol nasıl dönerse dönsün arbalet yatay/ileri, yay dik kalır */
+const GQ10={c:new THREE.Quaternion(),p:new THREE.Quaternion(),w0:new THREE.Quaternion(),e:new THREE.Euler()};
+function gripLock10(r,W){if(!W.parent)return;r.root.updateMatrixWorld(true);r.chest.getWorldQuaternion(GQ10.c);W.parent.getWorldQuaternion(GQ10.p);
+ GQ10.w0.setFromEuler(GQ10.e.set(W.userData.rx10||0,0,0));W.quaternion.copy(GQ10.p.invert().multiply(GQ10.c).multiply(GQ10.w0));}
 function shootAct10(a){return a==='shoot'||a==='xfire'||/^k_[ab]_/.test(a||'');}
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);if(!r||!r.knee10||!r.weapon||!r.wm10)return;try{
  const m=r.wm10,W=r.weapon,K=GRIP10.k,act=s.act,t=act&&s.actDur>0?clamp(s.actT/s.actDur,0,1):0;const rx0=W.userData.rx10||0;
@@ -15041,13 +15049,15 @@ function shootAct10(a){return a==='shoot'||a==='xfire'||/^k_[ab]_/.test(a||'');}
   const pitch=r.armR.rotation.x+r.elbowR.rotation.x;const fw=act?Math.sin(t*Math.PI)*.45:0;W.rotation.x=rx0+(-Math.PI/2+K.staffTilt+fw)-pitch;}
  /* --- iki elli yakın dövüş: sol el sağ elin hemen altında sapı kavrar --- */
  else if(TWOH10[m]){r.armL.rotation.x=r.armR.rotation.x*K.twoX;r.armL.rotation.z=-r.armR.rotation.z-K.twoZ;r.elbowL.rotation.x=Math.min(r.elbowR.rotation.x,-K.twoE);W.rotation.x=rx0;}
- /* --- yay (sol el): çekişte sol kol hedefe düz, sağ el kirişi çene hizasına çeker; bırakışta geri tepme --- */
- else if(m==='bow'&&act&&shootAct10(act)){const draw=t<.3?smooth(t/.3):1,rel=t<.36?0:Math.min(1,(t-.36)/.12),fol=t>.36?1-Math.min(1,(t-.36)/.64):0;
-  r.armL.rotation.x=-1.52;r.armL.rotation.z=.04;r.elbowL.rotation.x=-.04;r.chest.rotation.y+=.35;
-  r.armR.rotation.x=lerp(-1.25,-1.5,draw)+rel*.12;r.armR.rotation.z=lerp(-.1,-.35,draw)-rel*.25*fol;r.elbowR.rotation.x=-lerp(.6,2.05,draw)*(1-rel*.55);W.rotation.x=rx0;}
- /* --- arbalet: iki elli nişan, atışta omuz tepmesi, sonra kısa kurma --- */
- else if(m==='xbow'&&act){const kick=t>.3&&t<.55?Math.sin((t-.3)/.25*Math.PI):0,rl=t>.6&&t<.95?Math.sin((t-.6)/.35*Math.PI):0;
-  r.armL.rotation.x=-1.4+kick*.28+rl*.75;r.armR.rotation.x=-1.32+kick*.3;r.armL.rotation.z=-.25;r.armR.rotation.z=.12;r.elbowL.rotation.x=-(.25+rl*.6);r.elbowR.rotation.x=-.55;r.chest.rotation.x-=kick*.16;W.rotation.x=rx0;}
+ /* --- yay ve arbalet: silahın yönü kola değil gövdeye (göğüs) kilitli; eller iki kemikli IK ile hedef noktaya gider (beklerken, yürürken, atarken) --- */
+ else if(m==='bow'||m==='xbow'){const sw=s.spd>0?Math.sin(r.ph||0):0,a2=clamp((s.spd||0)/2.4,0,1);let L,Rt;
+  if(m==='xbow'){/* dipçik sağ omuz boşluğunda, sağ el kabzada, sol el kundağın altında; atışta omuz tepmesi, sonra sol elle kurma */
+   const kick=act&&t>.3&&t<.55?Math.sin((t-.3)/.25*Math.PI):0,rl=act&&t>.6&&t<.95?Math.sin((t-.6)/.35*Math.PI):0,low=act?0:.06+a2*.04;
+   Rt=[.15,.5-low+kick*.05,.16-kick*.06];L=rl>0?[.02,.34-rl*.12,.3]:[.07,.48-low+kick*.05,.44-kick*.06];r.chest.rotation.x-=kick*.14;}
+  else{/* sol kol yayı ileri uzatır; atışta sağ el kirişi çene hizasına çeker, bırakışta geri teper */
+   const draw=act&&shootAct10(act)?(t<.3?smooth(t/.3):t<.36?1:Math.max(0,1-(t-.36)/.2)):0,rel=act&&t>=.36&&t<.6?Math.sin((t-.36)/.24*Math.PI):0;
+   L=draw>0||act?[-.14,.56,.56]:[-.2,.12+sw*.03,.2];Rt=draw>0?[lerp(.1,.04,draw),lerp(.4,.66,draw),lerp(.42,.1,draw)-rel*.08]:(act?[.12,.45,.35]:null);if(draw>0)r.chest.rotation.y+=.3*draw;}
+  ik10(r,r.armL,r.elbowL,L);if(Rt)ik10(r,r.armR,r.elbowR,Rt);gripLock10(r,W);}
  else W.rotation.x=rx0;
  }catch(e){if(!r.err94){r.err94=1;console.warn('grip94',e);}}};}
 
