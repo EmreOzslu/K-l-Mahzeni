@@ -11,7 +11,7 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 | K4 | Envanter + sekmeli ayarlar | ✅ `f2dcea5` `512095a` | Sonnet · high |
 | K5 | Performans + denge doğrulama | 🟡 `55970e6` (yalnız depo sayfalama + pil ayarı) | Sonnet · medium |
 | K6 | Bildirim/Kodeks/Beceri paneli + İngilizce | 🟡 `18577e3` (yalnız İngilizce sözlük) | Sonnet · medium |
-| K7 | Silah tutuşu ve duruş | ⬜ | Opus · high |
+| K7 | Silah tutuşu ve duruş | ✅ `7b4ac11` (3. tur; gerçek cihazda bakılmalı) | Opus · high |
 | K8 | Kayıt/online sağlamlık + oynanış | ⬜ | Sonnet · high |
 | K9 | Panel kabuğu + kod sağlığı + three.js | ⬜ (K4 ve K6'dan sonra) | Opus · high |
 | K10 | Üs baskını, TURN, büyük dünya, iOS | ⬜ | Opus · xhigh |
@@ -20,7 +20,7 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 ## 2 · Sıradaki (önerilen sıra)
 1. **H · Hata paketi** (aşağıdaki 1–4, 6): oyuncuyu en çok rahatsız eden şeyler. Sonnet · medium.
 2. **K5 kalanı + K6 kalanı**: `kx.py pk K5` / `pk K6` ile yapılmayanları seç.
-3. **K7**: silah tutuşu/postür (Emre'nin "en büyük sorun" dediği; bkz. hata 8).
+3. **K7 sonrası**: büyücü duruşları ve sınıfa göre postür (hata 8'in kalanı), `tools/pose.py` ile yakın çekim.
 4. K8 → K9 → K10.
 
 ## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
@@ -33,7 +33,7 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 | 5 | Orb/Kaos/İlahi/Vaal üstüne gelince kısa "ne işe yarar" ipucu | istek |
 | 6 | Safari: tam ekrandan çıkıyor, oyun "medya" sanılıyor | Media Session / tam ekran kilidi |
 | 7 | Fontlar özensiz, karakter yaratma ekranı sönük | büyük ARPG'lerdeki yaratma ekranı tarzında yeniden tasarım |
-| 8 | Silah tutuşu/postür kukla gibi (en büyük sorun) | K7 |
+| 8 | Silah tutuşu/postür kukla gibi (en büyük sorun) | K7'de kılıç tutuşu yapıldı; büyücü/sınıf postürü kaldı |
 
 ## 4 · İş akışı (değişmez)
 `/paket K7` (ya da `kx.py pk K7`) → `kx.py d/g/s` ile bul-oku-düzenle → `tools/ship.sh "K7: …" --perf` → bu sayfada satırı ✅ yap + commit kimliği yaz.

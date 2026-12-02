@@ -28,7 +28,7 @@ Token: oturumun toplam tahmini tüketimi (girdi + çıktı, AGENT_QUICK + kx.py 
 | 4 | ✅ **K4** Envanter + sekmeli ayarlar | E6 P2 P3 P4 P6 E7 P13 | Sonnet | high | 250K | ★★★★★ |
 | 5 | 🟡 **K5** Performans + denge doğrulama | B21 B22 B23 B24 B25 B27 B35 C39 C40 C42 | Sonnet | medium | 220K | ★★★★ |
 | 6 | 🟡 **K6** Bildirim/Kodeks/Beceri paneli + İngilizce | P10 P9 P8 P15 B28 B29 B30 | Sonnet | medium | 220K | ★★★ |
-| 7 | **K7** Silah tutuşu ve duruş | E3 D55 | Opus | high | 200K | ★★★★ |
+| 7 | ✅ **K7** Silah tutuşu ve duruş | E3 D55 | Opus | high | 200K | ★★★★ |
 | 8 | **K8** Kayıt/online sağlamlık + oynanış | B31 B32 B33 B34 C36 C37 C43 C41 C44 C45 C46 C47 C48 | Sonnet | high | 400K | ★★★ |
 | 9 | **K9** Panel kabuğu + kod sağlığı + three.js r160 | E8 P14 C49 C50 D56 | Opus | high | 450K | ★★ |
 | 10 | **K10** Üs baskını, TURN, büyük dünya, iOS | D57 D58 D59 D60 | Opus | xhigh | 600K | ★★ |
