@@ -3,6 +3,14 @@
 Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe ARPG. Kullanıcı **Emre**, ona **Türkçe**, kısa ve doğal yaz. Test edemediğini açıkça söyle.
 Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde ilgili başlığı oku (aşağıdaki "Nerede ne var").
 
+## ⚡ 60 FPS ŞİARI (kırmızı çizgi; her şeyden önce gelir)
+60 FPS altına düşen hiçbir değişiklik kabul edilmez; güzellik, özellik ve detay bütçesi FPS'ten sonra gelir. Hedef cihaz: orta sınıf Android + iPad (MID kalite).
+1. **Ölç, tahmin etme.** Shader, efekt, kare başına çalışan kod (XTICK, render sarmalayıcısı), sahneye nesne/ışık/doku ekleyen her iş için `python3 tools/perf.py` (kale + zindan; `-v` ayrıntı). Bitirirken `tools/ship.sh "…" --perf`. Kapı geçmeden commit yok.
+2. **Kademeli kalite.** Her pahalı özellik kademeli olsun ve FPS yöneticisine (`69_fps.js` `fgApply`) bağlansın: `TX12.q` 1 tam · .5 hafif · 0 tek örnek; `FX13.max`; DPR. Pahalı yol varsayılan olmasın: MID/LOW varsayılanı hafif kademe.
+3. **Bütçe (MID):** kare başına JS < 6 ms (masaüstü ölçümü), çizim çağrısı kalede ≤ 500, zindanda ≤ 260, her yeni piksel-başı doku okuması en çok 2 örnek; yeni dinamik ışık ekleme. Kare başına `new`/büyük dizi yok; DOM'a her karede yazma yok.
+4. **Statik şeyleri birleştir/örnekle:** tekrar eden dekor `InstancedMesh`, küçük prop için çokgen sayısı < 1500.
+5. **Gerçek cihaz ölçümü** olmadan "60 FPS" deme; yazılım çizici yalnız göreli (regresyon) kapısıdır, gerçek FPS'i garanti etmez. Doğrulanmadıysa açıkça "gerçek cihazda ölçülmedi" yaz.
+
 ## Görev nasıl başlar (en ucuz yol)
 1. Kullanıcı bir parça adı verdiyse (`K1`…`K10`, eski `H1`, `S2`…): `python3 tools/kx.py pk K1` → paketin tüm görevleri tam metinle. Başka bir şey okumana gerek yok.
 2. Tek görev: `python3 tools/kx.py t A12 E6`.

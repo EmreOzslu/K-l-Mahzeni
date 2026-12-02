@@ -5,6 +5,8 @@ Kül Mahzeni: vanilla JS + three.js r147, Türkçe ARPG. Kullanıcıyla **Türk�
 **Yalnız `docs/AGENT_QUICK.md` dosyasını oku ve başla.** Kurallar, komutlar, kancalar ve token kuralları orada.
 Diğer belgeleri (HANDOFF, YAPILACAKLAR, EKSIKLER, MODULES, HOOKS) baştan sona okuma; gerektiğinde ilgili başlığı `grep -n` ile bul.
 
+**60 FPS şiarı (kırmızı çizgi):** FPS düşüren hiçbir değişiklik yapılmaz; kurallar `docs/AGENT_QUICK.md` başında, kapı `python3 tools/perf.py`.
+
 Kısayollar:
 ```bash
 python3 tools/kx.py pk H1          # paket kartı (görevlerin tam metni)

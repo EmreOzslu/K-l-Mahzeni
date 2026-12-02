@@ -4,12 +4,13 @@
 #   tools/ship.sh "mesaj" --full             üç görünüm QA
 #   tools/ship.sh "mesaj" --noqa             yalnız belge/araç değişikliği
 #   tools/ship.sh "mesaj" --nomain           main'e itme
+#   tools/ship.sh "mesaj" --perf             60 FPS kapısı (shader, efekt, kare başı iş, sahne nesnesi eklendiyse ZORUNLU)
 set -eo pipefail
 cd "$(dirname "$0")/.."
 MSG="$1"; shift || true
 [ -z "$MSG" ] && { echo 'kullanım: tools/ship.sh "mesaj" [--full|--noqa] [--nomain]'; exit 2; }
-QA=quick; MAIN=1
-for a in "$@"; do case $a in --full) QA=full;; --noqa) QA=no;; --nomain) MAIN=0;; esac; done
+QA=quick; MAIN=1; PERF=0
+for a in "$@"; do case $a in --full) QA=full;; --noqa) QA=no;; --nomain) MAIN=0;; --perf) PERF=1;; esac; done
 BR=$(git rev-parse --abbrev-ref HEAD)
 python3 tools/build.py --check 2>&1 | tail -3
 mkdir -p qa_out
@@ -21,6 +22,7 @@ if [ $QA != no ]; then
   if ! timeout $T python3 tools/qa.py $F > qa_out/ship.log 2>&1; then grep -E '✔|✘|Error' qa_out/ship.log | head -8; echo '✘ QA geçmedi: commit yapılmadı (qa_out/ship.log)'; exit 1; fi
   grep -E '✔' qa_out/ship.log
 fi
+if [ $PERF = 1 ]; then timeout 600 python3 tools/perf.py 2>&1 | grep -E "✔|✘" ; [ ${PIPESTATUS[0]} = 0 ] || { echo "✘ 60 FPS şiarı: perf kapısı geçmedi, commit yapılmadı"; exit 1; }; fi
 git add -A
 git commit -q -m "$MSG
 
