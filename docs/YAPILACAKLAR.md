@@ -275,3 +275,45 @@ Hedef: `AndroidManifest.xml`, `manifest.webmanifest`, `style.css`, `80_mobile.js
 - Build: ✅ 3 antrenman kuklası (tek hedef / 4'lü / zırhlı patron) + canlı 5 sn DPS sayacı (`99u_train10`, kaledeki Talim Alanı taşı) · ✅ Lv 30'a kadar ücretsiz pasif sıfırlama (1.0.4'ten beri) · ⬜ temel saldırının taktik faydası, off-meta dengesi.
 - Patron: Uber kademesi, sıfır ganimetli antrenman denemesi, faz 2 müzik yoğunluğu, ölüm kaydında "kaçınılabilir telgraf mı" bilgisi.
 - ✅ Kodeks "Formüller" sekmesi (1.0.6).
+
+---
+
+## 🏰 Üs (Ocak) sistemi · açık dünya · `src/js/99zzz_base11.js`
+
+V Rising / Conan Exiles / Rust çizgisinde, yalnız açık dünyada (zindanda yok) kurulan kişisel üs. Çapı ~14 adım (R=7), etrafında yürümek 2 dk'nın çok altında.
+
+### 1. aşama ✅ (oynanabilir)
+| Özellik | Durum |
+|---|---|
+| Arsa + Ocak: açık dünyada sağ alttaki **⌂ Üs** düğmesi → "Ocak yak". Kale yoluna 12 adımdan yakın ve engebeli zemine kurulmaz; bölge başına değil hesap başına 1 üs (taşınabilir, sur 1 kademe düşer) | ✅ |
+| 4 kademeli sur halkası (kapı boşluğu kaleye bakar, çarpışmalı; düşman da geçemez), 2. kademeden itibaren kule + meşale | ✅ |
+| Düzenli üs deposu: 120 + 40/kademe yer; yuvaya → nadirliğe → değere göre sıralı, **set vitrini**, değer analizi ve öneriler (yükseltme, çöp, eksik set parçası, en değerli eşya, doluluk); "Değersizleri depoya / Çöpü sat / Yükseltmeleri kuşan" | ✅ |
+| **Hizmetkâr** (en çok 3): çanta dolunca her yerde (arena hariç) en değersiz eşyaları eve taşır (hizmetkâr başına 4 eşya / 2,5 sn) | ✅ |
+| **Muhafız** (en çok 6): sur çevresine giren düşmanı keser (kademeyle güçlenir); üsse girince **eksikleri raporlar** (sur malzemesi, nöbet sayısı, depo, çöp, bekleyen yükseltme, dolu ambar) | ✅ |
+| **İşçi** (en çok 6): saatte 8 odun + 6 taş, kademe başına +%15, **çevrimdışı 24 saate kadar**; üsse girince ambar otomatik toplanır | ✅ |
+| Toplanabilir kaynak: her açık dünyada 34 ağaç/kaya (deterministik), 2 dk'da yeniden büyür | ✅ |
+| Hafif hayatta kalma: ocak başında ısınma → can yenilenmesi (gece 2,3×) | ✅ |
+| Görünürlük: üs ağları yalnız sahibinin istemcisinde kurulur, hiçbir ağ paketine yazılmaz → başkaları göremez | ✅ |
+
+### Sur dayanımı (kırma süresi modeli)
+Sur canı = `s × DPS30` (DPS30 = 420, Sv30 referans oyuncunun sur hasarı/sn).
+Güç katsayısı `f(Sv, ortNadirlik) = (Sv/30)^3.36 × 7.5^(ortNadirlik−2)` → f(Sv30, nadir) = 1, **f(Sv100, tam mitik) ≈ 24 000**.
+
+| Kademe | Sv30 oyuncu | Sv100 mitik | Bedel |
+|---|---|---|---|
+| 1 · Kazık Çit | 10 dk | <1 sn | bedava |
+| 2 · Taş Sur | 90 dk | <1 sn | 60 odun · 80 taş · 100 altın |
+| 3 · Demir Kaplı Sur | 400 saat | **60 sn** | 200 taş · 80 odun · 60 demir · 600 altın |
+| 4 · Kül Kalesi Suru | 4000 saat | 10 dk | 500 taş · 150 demir · 30 kor · 60 ruh · 3000 altın |
+
+(Altın değerleri %99 deflasyon sonrası gösterim. Panelde oyuncunun kendi kırma süresi de gösterilir.)
+
+### 2. aşama (sıradaki)
+- **Baskın:** başka oyuncunun üssüne saldırı (sunucu doğrulaması gerekir → Firestore kuralları + sur canı sunucuda). Sahibi çevrimdışıyken muhafızlar savunur.
+- **Zemin üretimi:** ocak yanına tezgâh / örs / simya masası; odun-taş-demir ile iksir, ok, bileme taşı, sur onarım kiti.
+- **Hayatta kalma:** açlık/soğuk göstergesi yalnız açık dünyada, ocak ve yemekle giderilir (zindanda kapalı).
+- Muhafız devriyesi (rig + animasyon), işçilerin ağaç/kayaya gidip gelmesi.
+
+### 3. aşama
+- Tam otomasyon: kâhya, eşyaları değerine göre otomatik satar / söker / sete göre vitrine dizer; "build öneri" (eksik set + en iyi yükseltme listesi).
+- Üs genişletme (R 7 → 10), ikinci halka, kapı kademeleri.
