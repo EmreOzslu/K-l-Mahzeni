@@ -6,6 +6,8 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 **Devralınan yeni notlar (A–G) en üstteki "P0 — Acil" ve "Yeni maddeler" bölümlerinde; A, B ve C önce yapılır.**
 
 
+> **Sıradaki işler:** [`docs/PROMPTS60.md`](PROMPTS60.md) — 60 görev, kritik+basit (Haiku) → büyük+görsel (Opus) sırasıyla. Art/doku işleri şimdilik bekletiliyor.
+
 ## ⭐ Durum özeti · Alfa 1.2 (önce bunu oku)
 
 **Alfa 1.2'de gelenler (modüller `src/js/99zzz_*`):**
