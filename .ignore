@@ -1,6 +1,7 @@
 # ripgrep / Claude Grep bunları atlar: derleme çıktısı ve gömülü veri (MB'larca base64, tek satır)
 index.html
 docs/CHANGELOG.md
+docs/arsiv/
 src/js/01b_samples.js
 src/js/01c_eleven.js
 src/js/59_music.js

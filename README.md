@@ -40,10 +40,10 @@ python3 tools/qa.py              # otomatik duman testi (Playwright)
 ```
 
 ```
-src/js/      144 oyun modülü (ada göre sıralı birleşir) → docs/MODULES.md
+src/js/      166 oyun modülü (ada göre sıralı birleşir) → docs/MODULES.md
 src/         style.css, template.html
-tools/       build.py (derleyici), qa.py (test)
-vendor/      three.js r128
+tools/       build.py (derleyici), qa.py (test), perf.py (FPS kapısı), kx.py (kod arama), ship.sh (gönder)
+vendor/      three.js r147
 assets/      doku, ses, müzik, 3B model
 android/     Android WebView kabuğu
 docs/        belgeler
@@ -56,8 +56,9 @@ docs/        belgeler
 |---|---|
 | [AGENTS.md](AGENTS.md) | Bu depoda çalışacak yapay zekâ için kısa kılavuz |
 | [docs/HANDOFF.md](docs/HANDOFF.md) | Mimari, iş akışı, kurallar ve kararlar: devralan herkes buradan başlar |
-| [docs/YAPILACAKLAR.md](docs/YAPILACAKLAR.md) | Öncelikli yol haritası ve kabul ölçütleri |
-| [docs/EKSIKLER.md](docs/EKSIKLER.md) | Tespit edilen 50 eksik: durum, kök neden, çözüm ve kabul ölçütü |
+| [docs/PLAN.md](docs/PLAN.md) | **Tek sayfa plan:** durum, sıradaki iş, bekleyen hatalar |
+| [docs/PROMPTS60.md](docs/PROMPTS60.md) | Görev metinleri (K1–K10 parçaları) |
+| [docs/arsiv/](docs/arsiv/) | Eski yol haritası (YAPILACAKLAR) ve 50 eksik analizi (EKSIKLER) |
 | [docs/MODULES.md](docs/MODULES.md) | Modül haritası |
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | Sürüm notları |
 | [docs/FIRESTORE_RULES.md](docs/FIRESTORE_RULES.md) | Firebase güvenlik kuralları |

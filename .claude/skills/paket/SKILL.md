@@ -11,5 +11,5 @@ description: Kül Mahzeni iş parçasını (K1…K10; eski H/S/O paketleri de ol
    Bağımsız aramaları tek mesajda paralel çalıştır. Aynı dosyayı iki kez okuma.
 4. Tüm görevler bitince bir kez: `KM_COAUTHOR="…" KM_SESSION="…" tools/ship.sh "<AD>: kısa Türkçe özet"` (ortak yazar ve oturum satırlarını sistemin verdiği gibi doldur).
    QA geçmezse `qa_out/ship.log` içinden yalnız hata satırlarını oku, düzelt, tekrar çalıştır.
-5. `docs/PROMPTS60.md` paket satırındaki adın önüne ✅ koy (aynı commit'e girmediyse `tools/ship.sh "…" --noqa`).
+5. `docs/PLAN.md` tablosunda parçanın durumunu ✅ (ya da kısmen 🟡 + yapılmayanlar) yap, commit kimliğini yaz; `docs/PROMPTS60.md` satırına da ✅ koy (aynı commit'e girmediyse `tools/ship.sh "…" --noqa`).
 6. Emre'ye Türkçe 3–6 satır: yapılan, doğrulanamayan, commit kimliği. Ekran görüntüsü yalnız görsel işte.
