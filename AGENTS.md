@@ -1,24 +1,15 @@
 # AGENTS.md · Bu depoda çalışacak yapay zekâ için
 
-Kül Mahzeni: vanilla JS + three.js r128 ile yazılmış, Türkçe, tek dosyalık bir ARPG. Kullanıcıyla **Türkçe** konuş.
+Kül Mahzeni: vanilla JS + three.js r147, Türkçe ARPG. Kullanıcıyla **Türkçe** konuş.
 
-## Önce oku (sırayla)
-1. `docs/HANDOFF.md` — mimari, iş akışı, kurallar, kararlar (zorunlu)
-2. `docs/YAPILACAKLAR.md` — öncelikli yol haritası; "P0'dan başla" denirse buradan
-3. `docs/EKSIKLER.md` — 50 maddelik eksik analizi: her maddede durum, kök neden, çözüm adımları, kabul ölçütü
-4. `docs/MODULES.md` — hangi işin hangi dosyada olduğu
+**Yalnız `docs/AGENT_QUICK.md` dosyasını oku ve başla.** Kurallar, komutlar, kancalar ve token kuralları orada.
+Diğer belgeleri (HANDOFF, YAPILACAKLAR, EKSIKLER, MODULES, HOOKS) baştan sona okuma; gerektiğinde ilgili başlığı `grep -n` ile bul.
 
-## Altın kurallar
-- Kaynak `src/`'de; `index.html` derleme çıktısıdır, **elle düzenleme**.
-- Tüm modüller tek kapsamda birleşir: yeni global eklemeden önce `grep`, benzersiz sonek kullan (`…10`).
-- Davranışı fonksiyonu **sarmalayarak** genişlet; baştan atama önceki sarmalayıcıları siler.
-- Harita üretimi deterministik kalmalı (`seeded`), online misafirler aynı haritayı üretir.
-- `index.html`, `assets/`, `sw.js`, `og.jpg`, `s1/`, `manifest.webmanifest`, `icon-*.png` yollarını taşıma.
-- Kullanıcı adına şifre/token girme, hesap açma.
-
-## Komutlar
+Kısayollar:
 ```bash
-python3 tools/build.py --check   # her değişiklikten sonra (sözdizimi, CSS, yinelenen tanım)
-python3 tools/qa.py              # 3 görünümde duman testi (Playwright)
+python3 tools/kx.py pk H1          # paket kartı (görevlerin tam metni)
+python3 tools/kx.py d ad           # tanım + sarmalayıcılar
+python3 tools/kx.py g 'desen'      # kesik bağlamlı arama (uzun satırları basmaz)
+tools/ship.sh "mesaj"              # derle + kontrol + hızlı QA + commit + push (dal ve main)
 ```
-Commit: `index.html`, `assets/snd/`, `docs/` değişiklikleriyle birlikte; `main`'e push → Pages + APK + CI otomatik.
+Claude Code'da: `/paket H1` aynı akışı başlatır.

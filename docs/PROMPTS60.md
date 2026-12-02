@@ -148,10 +148,9 @@ Yürütme sırası (önce bunlar, sonra aşağıdaki A grubu): **E1 → E2 → E
 
 ---
 ## Her görevde ortak kurallar (prompta eklemeye gerek yok, model önce bunu okusun)
-1. `AGENTS.md` ve `docs/HANDOFF.md` oku. Yalnız `src/` düzenle; `index.html` derleme çıktısıdır.
-2. Yeni global isimlerde benzersiz sonek kullan (`…14`), eklemeden önce `grep` ile çakışma ara. Fonksiyonu **sar**, üzerine yazma (`{const _x=f;f=function(){…return _x.apply(this,arguments)}}`).
-3. Bitince: `python3 tools/build.py --check` → `KM_CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome python3 tools/qa.py` (üç düzen "hata 0") → `python3 tools/hooks.py` ("Silinen sarmalayıcılar" boş kalmalı).
-4. Commit, `claude/…` dalına ve `main`e push. Commit mesajı Türkçe.
+1. Yalnız `docs/AGENT_QUICK.md` oku (kurallar + araçlar). Paket kartı: `python3 tools/kx.py pk <PAKET>`; Claude Code'da `/paket <PAKET>`.
+2. Kodu `tools/kx.py d|g|s` ile bul ve oku (uzun satırları basmaz). Yeni global = benzersiz sonek (`…14`); fonksiyonu **sar**, üzerine yazma.
+3. Bitince tek komut: `tools/ship.sh "Türkçe mesaj"` (derle, sarmalama denetimi, hızlı QA, commit, dal + main push). Büyük işte `--full`.
 
 ---
 

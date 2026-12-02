@@ -1,0 +1,50 @@
+# AGENT_QUICK · tek okumada başla (≈2K token)
+
+Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe ARPG. Kullanıcı **Emre**, ona **Türkçe**, kısa ve doğal yaz. Test edemediğini açıkça söyle.
+Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde ilgili başlığı oku (aşağıdaki "Nerede ne var").
+
+## Görev nasıl başlar (en ucuz yol)
+1. Kullanıcı bir paket adı verdiyse (`H1`, `S2`, `O1`…): `python3 tools/kx.py pk H1` → paketin tüm görevleri tam metinle. Başka bir şey okumana gerek yok.
+2. Tek görev: `python3 tools/kx.py t A12 E6`.
+3. Kodu bul: `python3 tools/kx.py d killEnemy` (tanım + tüm sarmalayıcılar), `python3 tools/kx.py g 'desen' [-f dosya] [-w 60]` (kesik bağlamlı arama).
+4. Satırı oku: `python3 tools/kx.py s src/js/07_combat.js:204@1500` (satırın o ofsetten 600 karakterlik dilimi, `;` ile bölünmüş).
+5. Bitir: `tools/ship.sh "Türkçe mesaj"` (derle + kontrol + hızlı QA + commit + dala ve main'e push). Belge/araç işinde `--noqa`, büyük işte `--full`.
+   Ortak yazar satırı: `KM_COAUTHOR="Claude <Model> <noreply@anthropic.com>" KM_SESSION=<oturum url> tools/ship.sh "…"` (sistemin verdiği satırları kullan).
+
+## Token kuralları
+- **Kod satırları çok uzun** (1600+ satır >2 KB). `Read`'i tüm dosyaya, `cat`/düz `grep`'i src/js'e uygulama → `kx.py g` / `kx.py s` kullan.
+- `index.html` (3 MB derleme çıktısı) ve gömülü veri modülleri (`01b,01c,03b,09a,49z,58,59,59b`) `.ignore`'da; onları asla okuma.
+- `docs/EKSIKLER.md` (150 KB), `YAPILACAKLAR.md` (44 KB), `CHANGELOG.md` okunmaz; gerekirse `grep -n` ile tek madde.
+- Ekran görüntüsünü yalnız görsel iş gerektiriyorsa al, ölçek 1. QA çıktısını kendin okuma, `ship.sh` özetler.
+- Bir paketi bitirince durma noktası: kısa Türkçe özet (ne yapıldı / doğrulanmadı) + commit kimliği.
+
+## Altın kurallar
+- Yalnız `src/` (ve `tools/`, `docs/`) düzenle; `index.html` derleyici üretir. Şu yolları taşıma: `index.html assets/ sw.js og.jpg s1/ manifest.webmanifest icon-*.png`.
+- **Tek kapsam:** tüm `src/js/NN_*.js` ada göre sıralı tek fonksiyonda birleşir. Yeni global = benzersiz sonek (`…14`), önce `kx.py g '\bAD\b'`.
+- **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` önceki sarmalayıcıları siler (ship.sh uyarır).
+- **Determinizm:** harita üretimi `seeded()` içinde; online misafir aynı seed'den üretir.
+- Materyalleri her karede `new` yapma (dispose işlemsiz; önbellekle). Düşük kalite (`QL`) de kapsanmalı.
+- Emre adına şifre/token girme, hesap açma. PR yalnız istenirse. Sürüm (`KMVER`, `27_v103.js`) yalnız özellik paketinde artar.
+
+## Sık kullanılan kancalar
+| İş | Nasıl |
+|---|---|
+| Her kare | `XTICK.push(dt=>…)` (13_content sonrası dosyalarda) |
+| Kayıt alanı | `PERSIST.push('alan')`; ayar `SET.x` + `saveSet()`; ayar satırı `setHTML` sarmalayıcısı |
+| Pencere, mesaj | `modal(html)` / `modalClose()`; `msg(h)`, `banner(t,s)`, `say(ad,satırlar)`; bildirim `ntfCrit10` / `ntfMid10` |
+| Efekt | `addFx(mesh,life,upd)`, `flashFx`, `boltFx`, `spr13(...)`, `decal13` |
+| Savaş | `dealHit`, `killEnemy`, `spawnProj` |
+| Model | `buildRig(o)` (`r.mats`), kahraman malzemesi `hMat(kind,col)`, doku `pbr(ad,tür)`, `txSet12(m,ad)` |
+| Zemin/duvar | `actMats(act|'town')`, shader `wuv12` (99zzz_tex12) |
+| Bölge | `switchZone(z,p)`, `inDungeon()`, `Z.act` |
+| Test | Playwright'ta `window.__ev("kod")`; açılış pencereleri: localStorage `km_ver_seen=<KMVER>`, `km_s1_seen=1`; yeni karakter `#bNew → #cName → #cGo` |
+
+## Nerede ne var (yalnız gerektiğinde)
+- Modül → iş: `python3 tools/kx.py m 'anahtar'` (docs/MODULES.md'den satır).
+- Sarmalama zinciri: `docs/HOOKS.md` (`python3 tools/hooks.py` üretir) — yalnız ilgili fonksiyon satırını `grep`le.
+- Mimari/karar/öğrenilenler: `docs/HANDOFF.md` §4 (kurallar), §7 (kararlar), §8 (bilinen sorunlar), "Öğrenilenler" başlıkları.
+- İş listesi ve paketler: `docs/PROMPTS60.md` (kartı `kx.py pk` verir).
+- Tasarım dili: karanlık fantezi; Cinzel; altın `#ffe0a8`, kahve `#c8b090`, vurgu `#7fe0ff`; mobil HUD sade, öğeler üst üste binmez.
+
+## Model seçimi (Emre'nin bütçesi)
+Haiku: H paketleri, tek dosyalık net düzeltmeler. Sonnet: S paketleri, birkaç modüllü özellikler. Opus: O paketleri (animasyon, shader, mimari). Görevin ötesine geçme; büyük yeniden yazım sorulmadan yapılmaz.

@@ -6,7 +6,7 @@ yeni karakter → kasaba → zindan → çanta → pasif ağaç → arena hazır
 sayfa hatası olmadığını ve mobil HUD düğmelerinin birbirine binmediğini doğrular.
 
 Kurulum:  pip install playwright && playwright install chromium
-Kullanım: python3 tools/qa.py            (kökte derlenmiş index.html'i kendi sunucusuyla test eder)
+Kullanım: python3 tools/qa.py [--quick: yalnız yatay mobil]           (kökte derlenmiş index.html'i kendi sunucusuyla test eder)
 Çıkış kodu: hata varsa 1. Ekran görüntüleri: qa_out/
 """
 import asyncio, functools, http.server, os, socketserver, sys, threading
@@ -30,7 +30,7 @@ def serve():
 
 async def run(p, port, name, w, h, mob):
     from playwright.async_api import Error
-    b = await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or None, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
+    b = await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or next(iter(sorted(__import__('glob').glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))), None), args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
     ctx = await b.new_context(viewport={'width': w, 'height': h}, is_mobile=mob, has_touch=mob, user_agent=UA if mob else None)
     pg = await ctx.new_page()
     errs = []
@@ -91,7 +91,7 @@ async def main():
     srv, port = serve()
     bad = 0
     async with async_playwright() as p:
-        for name, w, h, mob in VIEWS:
+        for name, w, h, mob in (VIEWS[:1] if '--quick' in sys.argv else VIEWS):
             errs, ov = await run(p, port, name, w, h, mob)
             ok = not errs and not ov
             bad += not ok

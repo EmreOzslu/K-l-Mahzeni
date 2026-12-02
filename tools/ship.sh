@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# ship · derle + denetle + (isteğe bağlı QA) + commit + dala ve main'e push. Tek komut, kısa çıktı.
+#   tools/ship.sh "commit mesajı"            derleme denetimi + qa --quick
+#   tools/ship.sh "mesaj" --full             üç görünüm QA
+#   tools/ship.sh "mesaj" --noqa             yalnız belge/araç değişikliği
+#   tools/ship.sh "mesaj" --nomain           main'e itme
+set -eo pipefail
+cd "$(dirname "$0")/.."
+MSG="$1"; shift || true
+[ -z "$MSG" ] && { echo 'kullanım: tools/ship.sh "mesaj" [--full|--noqa] [--nomain]'; exit 2; }
+QA=quick; MAIN=1
+for a in "$@"; do case $a in --full) QA=full;; --noqa) QA=no;; --nomain) MAIN=0;; esac; done
+BR=$(git rev-parse --abbrev-ref HEAD)
+python3 tools/build.py --check 2>&1 | tail -3
+mkdir -p qa_out
+python3 tools/hooks.py >/dev/null 2>&1 || true
+if grep -q '| — |' docs/HOOKS.md && awk '/Sarmalamadan üzerine yazma/,/En çok sarılanlar/' docs/HOOKS.md | grep -E '^\| `' | grep -vq '| — |$'; then
+  echo '⚠ HOOKS: bir üzerine yazma önceki sarmalayıcıları siliyor (docs/HOOKS.md)'; fi
+if [ $QA != no ]; then
+  F=$([ $QA = quick ] && echo --quick); T=$([ $QA = quick ] && echo 400 || echo 900)
+  if ! timeout $T python3 tools/qa.py $F > qa_out/ship.log 2>&1; then grep -E '✔|✘|Error' qa_out/ship.log | head -8; echo '✘ QA geçmedi: commit yapılmadı (qa_out/ship.log)'; exit 1; fi
+  grep -E '✔' qa_out/ship.log
+fi
+git add -A
+git commit -q -m "$MSG
+
+Co-Authored-By: ${KM_COAUTHOR:-Claude <noreply@anthropic.com>}${KM_SESSION:+
+Claude-Session: $KM_SESSION}"
+for i in 1 2 3 4; do git push -q -u origin "$BR" && break || sleep $((2**i)); done
+[ $MAIN = 1 ] && for i in 1 2 3 4; do git push -q origin "$BR:main" && break || sleep $((2**i)); done
+git log --oneline -1
