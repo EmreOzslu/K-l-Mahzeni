@@ -12,7 +12,32 @@ Art/doku işleri token yediği için bekletildi (D grubunun sonunda).
 
 
 
-## ▶ Ekonomik paketler (her paket = tek oturum; aynı dosyalar birlikte, bağlam bir kez okunur)
+
+## ▶▶ 10 parça · fiyat/performans sırası (önce: en gerekli + en ucuz → sonra: en az gerekli + en pahalı)
+
+Başlatma: oturumu tablodaki model ve çaba ayarıyla aç, `/paket K1` yaz (ya da `python3 tools/kx.py pk K1`).
+Token: oturumun toplam tahmini tüketimi (girdi + çıktı, AGENT_QUICK + kx.py ile). Değer: ★ oyuncuya etkisi.
+
+| Sıra | Parça | Görevler | Model | Çaba | ~Token | Değer |
+|---|---|---|---|---|---|---|
+| 1 | **K1** Temizlik + QA + küçük hatalar | A1 A2 A3 A4 A5 A6 A20 A9 A11 A17 A18 A19 B26 | Haiku | low | 100K | ★★★ |
+| 2 | **K2** Ayar tekrarları + pencereler + kumanda + etiketler | E5 A7 A8 P5 A12 A13 P1 P11 A14 A15 A16 P12 E9 P7 | Haiku | medium | 150K | ★★★★ |
+| 3 | **K3** Kalede yön bulma + NPC başlıkları | E1 E2 | Sonnet | medium | 120K | ★★★★★ |
+| 4 | **K4** Envanter + sekmeli ayarlar | E6 P2 P3 P4 P6 E7 P13 | Sonnet | high | 250K | ★★★★★ |
+| 5 | **K5** Performans + denge doğrulama | B21 B22 B23 B24 B25 B27 B35 C39 C40 C42 | Sonnet | medium | 220K | ★★★★ |
+| 6 | **K6** Bildirim/Kodeks/Beceri paneli + İngilizce | P10 P9 P8 P15 B28 B29 B30 | Sonnet | medium | 220K | ★★★ |
+| 7 | **K7** Silah tutuşu ve duruş | E3 D55 | Opus | high | 200K | ★★★★ |
+| 8 | **K8** Kayıt/online sağlamlık + oynanış | B31 B32 B33 B34 C36 C37 C43 C41 C44 C45 C46 C47 C48 | Sonnet | high | 400K | ★★★ |
+| 9 | **K9** Panel kabuğu + kod sağlığı + three.js r160 | E8 P14 C49 C50 D56 | Opus | high | 450K | ★★ |
+| 10 | **K10** Üs baskını, TURN, büyük dünya, iOS | D57 D58 D59 D60 | Opus | xhigh | 600K | ★★ |
+| ⏸ | Art (Emre bekletti) | D51 D52 D53 D54 C38 | Opus | high | 400K | — |
+
+**Toplam:** Haiku 250K · Sonnet 1,21M · Opus 1,25M (bekletilen art hariç ≈ 2,7M).
+**Kural:** K1–K2 birbirinden bağımsız; K4, K2'den sonra (ayar tekrarları önce temizlenmeli); K9, K4 ve K6'dan sonra. Diğerleri her sırada yapılabilir.
+**Çaba ayarı neden böyle:** low = tarifi verilmiş mekanik iş; medium = birkaç dosyada karar gerektiren iş; high = tasarım + çok modül; xhigh = mimari risk (ağ, dünya üretimi). Daha yükseği gereksiz token yakar.
+Not: A10 (`qa.py --quick`) yapıldı.
+
+## ▶ Ayrıntılı 26 paket (eski bölüm; K parçaları bunları birleştirir) (her paket = tek oturum; aynı dosyalar birlikte, bağlam bir kez okunur)
 
 Sıra yukarıdan aşağı. Token tahmini oturum başına. Art/doku paketleri (O3, O4) bekletiliyor.
 

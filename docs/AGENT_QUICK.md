@@ -4,7 +4,7 @@ Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe ARPG. Kullanıcı **Emre*
 Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde ilgili başlığı oku (aşağıdaki "Nerede ne var").
 
 ## Görev nasıl başlar (en ucuz yol)
-1. Kullanıcı bir paket adı verdiyse (`H1`, `S2`, `O1`…): `python3 tools/kx.py pk H1` → paketin tüm görevleri tam metinle. Başka bir şey okumana gerek yok.
+1. Kullanıcı bir parça adı verdiyse (`K1`…`K10`, eski `H1`, `S2`…): `python3 tools/kx.py pk K1` → paketin tüm görevleri tam metinle. Başka bir şey okumana gerek yok.
 2. Tek görev: `python3 tools/kx.py t A12 E6`.
 3. Kodu bul: `python3 tools/kx.py d killEnemy` (tanım + tüm sarmalayıcılar), `python3 tools/kx.py g 'desen' [-f dosya] [-w 60]` (kesik bağlamlı arama).
 4. Satırı oku: `python3 tools/kx.py s src/js/07_combat.js:204@1500` (satırın o ofsetten 600 karakterlik dilimi, `;` ile bölünmüş).

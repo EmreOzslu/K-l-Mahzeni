@@ -1,9 +1,9 @@
 ---
 name: paket
-description: Kül Mahzeni iş paketini (H1…H7, S1…S11, O1…O8) en az tokenla baştan sona yap. Kullanım: /paket H1
+description: Kül Mahzeni iş parçasını (K1…K10; eski H/S/O paketleri de olur) en az tokenla baştan sona yap. Kullanım: /paket K1
 ---
 
-# /paket <AD>
+# /paket <AD>  (ör. K1)
 
 1. `docs/AGENT_QUICK.md` bu oturumda okunmadıysa oku (tek dosya, başka belge okuma).
 2. `python3 tools/kx.py pk <AD>` → görev listesi. Bu senin tüm iş tanımın; kapsamı genişletme.
