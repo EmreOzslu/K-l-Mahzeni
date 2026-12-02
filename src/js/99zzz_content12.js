@@ -8,7 +8,7 @@
 const VAR12={c:new THREE.Color(),h:{h:0,s:0,l:0}};
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(!e||e.boss||!e.rig||!z||z.kind!=='dungeon')return e;
   const h1=hash2(Math.floor(x*13),Math.floor(y*13),(z.floor|0)+7),h2=hash2(Math.floor(y*11),Math.floor(x*17),(z.floor|0)+3);const kad=(z.floor|0)>=100&&h1<.22;
-  const sc=(kad?1.1:1)*(.93+h2*.14);e.rig.root.scale.multiplyScalar(sc);
+  const sc=(kad?1.1:1)*(.93+h2*.14);if(!isFinite(sc)||!isFinite(h1))return e;e.rig.root.scale.multiplyScalar(sc);
   const m=e.rig.mats&&e.rig.mats[0];if(m&&m.color){m.color.getHSL(VAR12.h);m.color.setHSL((VAR12.h.h+(h1-.5)*.06+1)%1,clamp(VAR12.h.s*(.85+h2*.3),0,1),clamp(VAR12.h.l*(kad?.55:.88+h1*.24),0,1));}
   if(kad){e.kad12=1;if(e.rig.eye&&e.rig.eye.color)e.rig.eye.color.setHex(0xff6a1a);e.name='Kadim '+(e.name||'');e.max*=1.25;e.hp=e.max;}}catch(x){}return e;};}
 /* ---- müzik çeşitliliği ---- */

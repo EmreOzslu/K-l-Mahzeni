@@ -5,7 +5,7 @@ const IC12={b:'assets/ic12/',u:'assets/ui12/',on:SET.ic12!==false,
  m:{w:[4,4],a:[4,4],cur:[4,4],u1:[4,4],sk1:[4,4],sp:[4,4],misc:[4,4],wp2:[5,5],skm:[5,5],skd:[5,5],gem:[5,6],acc:[5,6],ban:[4,5],en:[5,5],st:[3,4],cls:[2,4],poi:[3,4],set:[3,4],pas:[5,5],u2:[5,5],craft:[5,5]}};
 function h12(s){s=String(s||'');let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function ic12Svg(sh,i,f,sz){const d=IC12.m[sh];if(!d)return'';const[R,C]=d,r=Math.floor(i/C),c=i%C,S=sz||24;
- return`<svg x="0" y="0" width="${S}" height="${S}" viewBox="0 0 24 24" overflow="hidden"><image href="${IC12.b+sh}.webp" x="${-c*24}" y="${-r*24}" width="${C*24}" height="${R*24}" preserveAspectRatio="none"${f?` style="filter:${f}"`:''}/></svg>`;}
+ return`<svg x="0" y="0" width="${S}" height="${S}" viewBox="0 0 24 24" overflow="hidden"><image href="${IC12.b+sh}.webp" x="${-c*24}" y="${-r*24}" width="${C*24}" height="${R*24}" preserveAspectRatio="none"/></svg>`;}/* not: filtre büyük atlas <image>'ına değil dış küçük svg'ye uygulanır (atlasın tamamına filtre her ikonda dev ara bellek açıp sayfayı çökertiyordu) */
 function ic12Css(sh,i){const[R,C]=IC12.m[sh],r=Math.floor(i/C),c=i%C;return`background-image:url(${IC12.b+sh}.webp);background-size:${C*100}% ${R*100}%;background-position:${C>1?c/(C-1)*100:0}% ${R>1?r/(R-1)*100:0}%;background-repeat:no-repeat`;}
 const P12=(sh,...ix)=>ix.map(i=>[sh,i]);
 /* --- eşya havuzları (kademe sırasıyla: düşük → yüksek) --- */
@@ -28,7 +28,7 @@ function itemIc12(it){if(!it)return null;try{
  if((it.rar||0)>=4){const L=IU12[key]||IP12[key];if(!L)return null;const u=String(it.uid||it.base||'');const echo=/_y(\d)$/.exec(u);const p=L[h12(u.replace(/_y\d$/,''))%L.length];if(echo)f=EF12[+echo[1]]+' '+f;return{s:p[0],i:p[1],f};}
  const L=IP12[key];if(!L)return null;const t=clamp((it.bt||0)-v,0,4);const base=Math.min(L.length-1,Math.floor(t/4*(L.length-1)+.5));const p=L[(base+(h12(it.base)%2&&L.length>2?1:0))%L.length];
  if(v)f=VF12[v]+' '+f;return{s:p[0],i:p[1],f};}catch(e){return null;}}
-{const _is=iconSVG;iconSVG=function(it){if(IC12.on){const m=itemIc12(it);if(m)return`<svg viewBox="0 0 24 24">${ic12Svg(m.s,m.i,m.f)}</svg>`;}return _is.apply(this,arguments);};}
+{const _is=iconSVG;iconSVG=function(it){if(IC12.on){const m=itemIc12(it);if(m)return`<svg viewBox="0 0 24 24"${m.f?` style="filter:${m.f}"`:''}>${ic12Svg(m.s,m.i)}</svg>`;}return _is.apply(this,arguments);};}
 /* --- beceriler: sınıf başına kendi görsel dili; Mızrakçı ve Ayna Dansçısı kendi 25'lik paketleri --- */
 const SKP12={sovalye:[...P12('sk1',0,1,2,3,4,5,6,7),...P12('sp',13,14,15,8),...P12('st',0,8,11)],avci:[...P12('sk1',8,9,10,11,12),...P12('sp',4,5,7,6,1),...P12('st',9,6,7)],
  arbalet:[...P12('sk1',13,14,15,10,11,8,9),...P12('sp',7,1,2),...P12('st',7,0)],cadi:[...P12('sp',0,1,2,3,4,5,6,7,12,15),...P12('st',1,2,3)],

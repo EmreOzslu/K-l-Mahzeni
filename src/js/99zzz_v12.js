@@ -19,19 +19,20 @@ let TCH12=0;addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')TCH12=
 {const _up=updatePad;updatePad=function(){const r=_up.apply(this,arguments);try{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&performance.now()-TCH12>1500){const g=navigator.getGamepads&&[...navigator.getGamepads()].find(x=>x&&x.buttons.some(b=>b.pressed));if(g)a.blur();}}catch(e){}return r;};}
 document.addEventListener('focusin',e=>{const a=e.target;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.closest&&!a.closest('#panel,#rcO,#accO,#createO,#chat,.acc5')&&performance.now()-TCH12>800){try{const g=navigator.getGamepads&&[...navigator.getGamepads()].find(x=>x);if(g)a.blur();}catch(x){}}});
 /* --- 3) aç-kapa döngüsü --- */
-const PG12={t:0};
+const PG12={t:0};/* yalnız dokunmatik: kapatan dokunuşun hemen ardından (30–450 ms) gelen yeniden açılış yutulur; kodun aynı anda kapat-aç geçişi etkilenmez */
+function pgBlock12(){const d=performance.now()-PG12.t;return!PANEL&&d>30&&d<450&&performance.now()-TCH12<600;}
 {const _cp=closePanel;closePanel=function(){PG12.t=performance.now();return _cp.apply(this,arguments);};}
-{const _ox=openX;openX=function(k,tab){if(performance.now()-PG12.t<450&&!PANEL)return;return _ox.apply(this,arguments);};}
-{const _on=openNpc;openNpc=function(k){if(performance.now()-PG12.t<450&&!PANEL)return;return _on.apply(this,arguments);};}
+{const _ox=openX;openX=function(k,tab){if(pgBlock12())return;return _ox.apply(this,arguments);};}
+{const _on=openNpc;openNpc=function(k){if(pgBlock12())return;return _on.apply(this,arguments);};}
 /* --- 4) klasik can/mana çubuğu --- */
 let HB12=null;
 function hb12Make(){const d=document.createElement('div');d.id='hb12';d.innerHTML=`<div class="b hp"><i></i><span></span></div><div class="b mp"><i></i><span></span></div>`;document.body.appendChild(d);HB12=d;}
 setInterval(()=>{try{if(MODE!=='play'||!P||!ST){if(HB12)HB12.style.display='none';return;}const o=$('#oH');const orbOk=o&&o.offsetParent&&o.getBoundingClientRect().width>18&&getComputedStyle(o).opacity>.3;
- const pad=!!(navigator.getGamepads&&[...navigator.getGamepads()].find(x=>x));const show=SET.hb12==='on'||(SET.hb12!=='off'&&(!orbOk||pad));if(!HB12){if(!show)return;hb12Make();}HB12.style.display=show?'':'none';if(!show)return;
+ const pad=!!(navigator.getGamepads&&[...navigator.getGamepads()].find(x=>x));const ps=$('#pst10');const strip=ps&&ps.offsetParent&&getComputedStyle(ps).display!=='none';const show=SET.hb12==='on'||(SET.hb12!=='off'&&!strip&&(!orbOk||pad));if(!HB12){if(!show)return;hb12Make();}HB12.style.display=show?'':'none';if(!show)return;
  const hp=Math.max(0,P.hp)/(ST.maxHp||1),mp=ST.rage?(P.mp/(ST.maxMp||100)):(Math.max(0,P.mp)/(ST.maxMp||1));const[h,m]=HB12.children;h.firstChild.style.width=(hp*100).toFixed(1)+'%';m.firstChild.style.width=(clamp(mp,0,1)*100).toFixed(1)+'%';
  h.lastChild.textContent=Math.ceil(P.hp)+' / '+Math.round(ST.maxHp);m.lastChild.textContent=Math.floor(P.mp)+' / '+Math.round(ST.maxMp||0);h.classList.toggle('low',hp<.3);}catch(e){}},90);
 /* --- 5) yenilikler rozeti haritanın altında --- */
-setInterval(()=>{try{const t=$('#kmver'),m=$('#mmw');if(!t)return;if(m&&m.offsetParent){const r=m.getBoundingClientRect();t.style.top=Math.round(r.bottom+4)+'px';t.style.right=Math.max(6,Math.round(innerWidth-r.right))+'px';}else{t.style.top='6px';t.style.right='6px';}}catch(e){}},1500);
+setInterval(()=>{try{const t=$('#kmver'),m=$('#mmw');if(!t)return;t.style.visibility=(PANEL||(typeof BOON_OPEN!=='undefined'&&BOON_OPEN))?'hidden':'';if(m&&m.offsetParent){const r=m.getBoundingClientRect();t.style.top=Math.round(r.bottom+4)+'px';t.style.right=Math.max(6,Math.round(innerWidth-r.right))+'px';}else{t.style.top='6px';t.style.right='6px';}}catch(e){}},1500);
 /* --- 6) çatı saydamlığı --- */
 const RF12F={L:[],ghost:null,hid:new Map(),fm:new Map(),t:0};
 function roofNear12(x,y,w,h){return P.x>x-1.2&&P.x<x+w+1.2&&P.z>y-1.2&&P.z<y+h+3.6;}
