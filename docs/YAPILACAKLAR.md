@@ -145,7 +145,7 @@ Sorun: küt/robotik hareket, "kule" siluet, silah tek elde sopa gibi, ayak cübb
 - ✅ Diz/dirsek: `hips → legL(thigh) → kneeL(shin+foot)`, `armL(upperArm) → elbowL(forearm+hand)`; eski adlar korunuyor (`91_rig10.js splitLimb10`).
 - ✅ Baş %16 küçük, bacak %14 uzun, bel ince (`88_look.js`); diz 8–12° kırık bekleme, nefes, kontrapost.
 - ⬜ Ayrı `waist` kemiği (şimdilik `waist=chest` takma adı), `footL/R` bilek kemiği, `weaponSocket` düğümü.
-- ⬜ Gövde/uyluk/baldırda kutu yerine incelen `LatheGeometry` profilleri (kollar ve gövde hâlâ silindirik).
+- 🟡 Ön kol ve baldır uca doğru incelir (`99m_taper10`). ⬜ Gövde/uyluk için `LatheGeometry` profilleri.
 - Kabul: yakın çekimde hiçbir uzuv düz kutu/prizma görünmez; eski modüllerin kullandığı tüm düğüm adları çalışır.
 
 ### 2. Animasyonun 12 ilkesi — 🟡 (1.0.6, çoğu ✅)
@@ -195,6 +195,7 @@ Hedef: `06_world.js`, `24_layouts.js`, `24b_regions.js`, `75_biomes.js`, `84_reg
 
 ## P1 — Lv 1–20 "zayıf başlangıç" eğrisi ve VFX disiplini (anti-"Çin pavyonu") — 🟡
 - ✅ VFX disiplini (`99_vfx10.js`): kıvılcım/duman sayısı, saçılma ve büyük flaş boyutu seviyeye bağlı (Lv 1–15 ×0,45 → Lv 35 ×0,75 → Lv 45 ×1,0; Mitik 1,15; İlah 1,3); erken oyunda neon renkler sıcak çelik/kor tonuna çekilir. Telgraf halkaları ölçeklenmez. Ayarlar → "Efekt yoğunluğu: Seviyeye göre / Tam".
+- ✅ Seviye eğrisi (`07_combat.js` `xpNeed`): Sv 20'ye kadar aynı; sonra kademeli (Sv 50 ×1,75, Sv 80 ×2,6), 80'den sonra ciddi (Sv 99 ×3,8). İlah kapısı (`99l_ilahgate10`): IV · İşkence'de 250. kat patronu (Mitik ya da zaten İlah olanlar açık).
 - ⬜ Güç eğrisi dengesi (beceri kilitleri, temel saldırı sıkılığı): ölçmeden ayarlanmamalı; önce kabul testi (Lv 5, 4 düşman ≥ 8 sn) için otomatik ölçüm yazılmalı.
 Hedef: `02_data.js`, `02b_data.js`, `07_combat.js`, `07b_skills.js`, `07e_vfx.js`, `62_impact.js`, `67_balance.js`
 

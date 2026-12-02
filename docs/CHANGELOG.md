@@ -13,6 +13,8 @@ Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi no
 - **Çarpışma** · Heykel, tabut, örs, mobilya ve fıçılar artık katı; duvar arkasındaki düşmana yakın dövüş geçmez. Hiçbir dekor yolunu kesemez (her katta otomatik denetim).
 - **Görüntü bozulması** · Sekme değiştirip dönünce görüntünün her seferinde biraz daha bulanıklaşması düzeldi; kalite geçici düşüşten sonra kendini toparlar.
 - **Online** · Daha doğru ping, uzak oyuncular daha az gecikmeli (sabit 110 ms yerine bağlantına göre), arenada 30 Hz, kısa kopmalarda partiden düşmeme, P2P/RÖLE göstergesi, taklaya karşı adil PvP vuruşu.
+- **Seviye eğrisi ve İlah kapısı** · Sv 20'den sonra seviye kademeli zorlaşır, 80'den sonra ciddi biçimde. Sv 100'den İlah'a geçmek için en zor kademede (IV · İşkence) Kemik Katedrali'nin 50. kat patronunu yenmelisin.
+- **Arazi gölgeleri** · Basamak diplerinde gölge, kenarlarda taş kenarlık, uçlarda incelen uzuvlar.
 - **Prolog** · Yeni karakterler Kül Yolu geçidinde başlar: ilk dövüş, ağır düşmana takla, kale kapısı. İstersen atlayabilirsin.
 - **Engebeli arazi** · Zindanlarda yükseltilmiş odalar, tapınak platformları ve koridorlara inen taş basamaklar; karakterler, düşmanlar, ganimet ve uyarı halkaları zemine oturur.
 - **Kumanda donması düzeldi** · R1 ya da başka bir tuşu basılı tutup çubuğa dokunmayınca birkaç saniye sonra kumandanın tamamen kilitlenmesi giderildi.

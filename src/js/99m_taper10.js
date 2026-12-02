@@ -1,0 +1,2 @@
+/* ================= 1.0.7+ · Uzuv incelmesi: kahraman iskeletinde ön kol ve baldır uca doğru incelir ("kutu/sopa" uzuv siluetini kırar) ================= */
+{const _br=buildRig;buildRig=function(o){const r=_br.apply(this,arguments);try{if(r&&r.knee10&&!r.tp10){r.tp10=1;if(r.kneeL){r.kneeL.scale.set(.88,1,.88);r.kneeR.scale.set(.88,1,.88);}if(r.elbowL){r.elbowL.scale.set(.86,1,.86);r.elbowR.scale.set(.86,1,.86);}}}catch(e){}return r;};}
