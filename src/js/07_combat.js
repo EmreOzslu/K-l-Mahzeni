@@ -237,7 +237,7 @@ function gainXp(n){if(P.lvl>=100){ilahXp(n);return;}P.xp+=n;while(P.xp>=xpNeed(P
  banner('Seviye '+P.lvl,'+1 pasif puanı');sfx('lvl');levelUpFx();masteryLevelUp();after(.35,()=>sfx('vo_lvl'));ringFx(P.x,P.z,0xffc060,.5,3.5,.8);sparks(P.x,1,P.z,[[1,.85,.4]],30,4,.9,.12,-1);
  for(const k in SKILLS)if(SKILLS[k].lvl===P.lvl)msg(`Yeni beceri: <span style="color:#ffd890">${SKILLS[k].n}</span>`);for(const k in AURAS)if(AURAS[k].lvl===P.lvl)msg(`Yeni aura: <span style="color:#7fe0ff">${AURAS[k].n}</span>`);}}
 /* seviye eğrisi: 20'ye kadar hızlı; 20'den sonra kademeli zorlaşır (80'de ×2,5); 80'den sonra ciddi zorlaşır; 95+ en ağır */
-const xpNeed=l=>Math.floor(45*Math.pow(l,1.62)*(l>20?1+(l-20)*.025:1)*(l>=80?Math.pow(1+(l-79)*.13,2):1)*(l>=95?1.6:1));
+const xpNeed=l=>Math.floor(45*Math.pow(l,1.62)*(l>20?1+(l-20)*.032:1)*(l>=80?Math.pow(1+(l-79)*.15,2):1)*(l>=95?1.6:1));
 
 /* ---------- player damage ---------- */
 function evadeChance(){return Math.min(.7,ST.eva/(ST.eva+90+22*(Z?Z.alvl:1)));}

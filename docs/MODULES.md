@@ -151,3 +151,4 @@
 | `99l_ilahgate10.js` | 1.0.7+ · İlah kapısı: Sv 100'den İlah'a geçmek için En zor kademede (IV · İşkence) 5. bölgenin 50. kat patronunu (250. kat) yenmek gerekir | 0 |
 | `99m_taper10.js` | 1.0.7+ · Uzuv incelmesi: kahraman iskeletinde ön kol ve baldır uca doğru incelir ("kutu/sopa" uzuv siluetini kırar) | 0 |
 | `99n_drawer10.js` | 1.0.7+ · Mobil menü çekmecesi: tek ☰ düğmesi → Çanta, Beceriler, Pasif, Parti, Ayarlar, Kale Portalı | 1 |
+| `99o_gfx10.js` | 1.0.7+ · Grafik: zemin/duvar/PBR dokularında 8× anizotropik filtre; Yüksek profilde bloom yoluna FXAA kenar yumuşatma | 2 |

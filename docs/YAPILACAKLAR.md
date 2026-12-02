@@ -197,7 +197,7 @@ Hedef: `06_world.js`, `24_layouts.js`, `24b_regions.js`, `75_biomes.js`, `84_reg
 
 ## P1 — Lv 1–20 "zayıf başlangıç" eğrisi ve VFX disiplini (anti-"Çin pavyonu") — 🟡
 - ✅ VFX disiplini (`99_vfx10.js`): kıvılcım/duman sayısı, saçılma ve büyük flaş boyutu seviyeye bağlı (Lv 1–15 ×0,45 → Lv 35 ×0,75 → Lv 45 ×1,0; Mitik 1,15; İlah 1,3); erken oyunda neon renkler sıcak çelik/kor tonuna çekilir. Telgraf halkaları ölçeklenmez. Ayarlar → "Efekt yoğunluğu: Seviyeye göre / Tam".
-- ✅ Seviye eğrisi (`07_combat.js` `xpNeed`): Sv 20'ye kadar aynı; sonra kademeli (Sv 50 ×1,75, Sv 80 ×2,6), 80'den sonra ciddi (Sv 99 ×3,8). İlah kapısı (`99l_ilahgate10`): IV · İşkence'de 250. kat patronu (Mitik ya da zaten İlah olanlar açık).
+- ✅ Seviye eğrisi (`07_combat.js` `xpNeed`, 2 Ara bir tık daha zor): Sv 20'ye kadar aynı; sonra kademeli (ilk sürüme göre Sv 50 ×2, Sv 80 ×3,1), 80'den sonra ciddi (Sv 99 ×5,5). İlah kapısı (`99l_ilahgate10`): IV · İşkence'de 250. kat patronu (Mitik ya da zaten İlah olanlar açık).
 - ⬜ Güç eğrisi dengesi (beceri kilitleri, temel saldırı sıkılığı): ölçmeden ayarlanmamalı; önce kabul testi (Lv 5, 4 düşman ≥ 8 sn) için otomatik ölçüm yazılmalı.
 Hedef: `02_data.js`, `02b_data.js`, `07_combat.js`, `07b_skills.js`, `07e_vfx.js`, `62_impact.js`, `67_balance.js`
 
@@ -213,7 +213,7 @@ Hedef: `03_engine.js`, `17_gfx.js`, `75_biomes.js`, `style.css`
 3. **Kenar kırılmaları / çatlak görünümü (mobil):** mobilde bloom kalkınca bulanıklığın gizlediği testere kenarlar ve karo aralarında çatlak gibi parlayan çizgiler görünür oldu.
    - ✅ MSAA kenar yumuşatma Orta ve Yüksek profilde her cihazda açık (`03_engine.js` `AA10`); Ayarlar → "Kenar yumuşatma" ile kapatılabilir (yeniden açılışta uygulanır). Düşük profilde kapalı.
    - ⬜ Gerçek cihazda kontrol: kalan çatlaklar varsa sebep zemin karoları arasındaki alt-piksel boşluklar olabilir → zemini karo başına kutu yerine chunk başına tek birleşik yüzeyle çiz (P1 arazi işiyle birlikte) ya da karo ölçeğini 1,002 yapıp üst yüzlerde z-çakışmasını test et.
-   - ⬜ Düşük profil için ucuz FXAA geçişi (yalnız MSAA kapalıyken), uzak zemin dokularında anizotropiyi cihaz desteğine göre 4→8.
+   - ✅ (`99o_gfx10`) Yüksek profilde bloom yoluna FXAA (bloom ara katmanlarında MSAA işlemiyordu); zemin/duvar/PBR dokularında anizotropi Düşük 2 · Orta 4 · Yüksek 8.
    - ⬜ İnce geometride (çimen tutamı, saç, zincir) parıldama: uzakta LOD ile gizle.
    - Kabul: Orta profilde 1080p telefonda duvar kenarları ve karo birleşimleri yakın çekimde basamaklı/çatlak görünmüyor; FPS 60'ta kalıyor (MSAA maliyeti `F3` katmanıyla ölçülür).
 - Kabul: telefon ekran görüntüsünde karakter ve 8 birim çevresi sisle solmuyor; metal zırh MID profilde de yansıma alıyor.
