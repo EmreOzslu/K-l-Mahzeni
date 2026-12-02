@@ -185,3 +185,4 @@
 | `99zzzz_set14.js` | K2 · Ayarlar düzeni: "Görsel" alt başlığı (A7), tek ekran sarsıntısı kontrolü (E5), Kasaba turu + Profiller Ayarlar'da (P5), yeni satırların İngilizcesi (A8). | 5 |
 | `99zzzzz_inv14.js` | K4a · Envanter sadeleşmesi (E6 P2 P3 P4 I20 I29) | 3 |
 | `99zzzzz_nav14.js` | K3 · Kalede yön bulma + NPC başlıkları | 4 |
+| `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 2 |

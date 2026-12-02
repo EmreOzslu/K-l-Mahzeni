@@ -1556,6 +1556,15 @@ body.cine11::before,body.cine11::after{height:9vh}
 #undo14{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;z-index:60;display:flex;gap:10px;align-items:center;padding:6px 12px;border:1px solid #c89a50;border-radius:10px;background:#1a110aee;color:#f0d0a0;font-size:13px;transition:opacity .2s,transform .2s}#undo14.on{opacity:1;transform:translateX(-50%);pointer-events:auto}#undo14 button{padding:4px 10px;border:1px solid #c89a50;border-radius:8px;background:#3a2814;color:#ffe0a8;font-weight:700}
 body.pan14 #plate,body.pan14 #mmw,body.pan14 #buffs,body.pan14 #info,body.pan14 #msgs,body.pan14 #gold,body.pan14 #hL,body.pan14 #hR,body.pan14 #bb,body.pan14 #streak{opacity:.5;transition:opacity .2s}
 @media(pointer:coarse){.ib14{width:44px;height:44px}}
+/* K4b · sekmeli ayarlar */
+.tabs15{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 8px;position:sticky;top:0;z-index:2;background:#0e0906}.tabs15 .tab{padding:4px 10px;font-size:12.5px}
+.adv15{margin:6px 0;border:1px solid #3a2a18;border-radius:8px;padding:4px 8px}.adv15>summary{cursor:pointer;color:#c8b090;font-size:12.5px}
+#pBody[data-st15="oyun"]>[data-t14]:not([data-t14="oyun"]){display:none}
+#pBody[data-st15="gorsel"]>[data-t14]:not([data-t14="gorsel"]){display:none}
+#pBody[data-st15="ses"]>[data-t14]:not([data-t14="ses"]){display:none}
+#pBody[data-st15="kontrol"]>[data-t14]:not([data-t14="kontrol"]){display:none}
+#pBody[data-st15="erisim"]>[data-t14]:not([data-t14="erisim"]){display:none}
+#pBody[data-st15="hesap"]>[data-t14]:not([data-t14="hesap"]){display:none}
 
 </style>
 </head>
@@ -17530,6 +17539,27 @@ function hat14(r,o){if(!r||!r.head||r.hero||(o&&(o.hero||o.helm||o.hood)))return
  else{m=new THREE.Mesh(HAT14.cap,hm);m.scale.set(.215,.2,.22);m.position.set(0,.1,0);}                 /* işçi kasketi / bere */
  r.head.add(m);}
 {const _br=buildRig;buildRig=function(o){const r=_br.apply(this,arguments);try{if(!LOW&&o&&o.rig==='hum'&&!o.hero&&!o.cls&&r&&!r.hero)hat14(r,o);}catch(e){}return r;};}
+
+/* ================= K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap =================
+   Mevcut satırlar yeniden yazılmaz; anahtar sözcüğe göre sekmelere etiketlenir (data-t14), aktif sekme dışındakiler CSS ile gizlenir.
+   Görsel sekmesinde teknik satırlar "Gelişmiş" katlanır bölümüne taşınır. */
+const ST15={tab:'oyun',tabs:[['oyun','Oyun'],['gorsel','Görsel'],['ses','Ses'],['kontrol','Kontrol'],['erisim','Erişilebilirlik'],['hesap','Hesap']]};
+const RX15=[['oyun',/Yankı|Vuruş|sarsıntı|Akış ve his|iksir/i],['kontrol',/Kısayol|Kasaba turu|Tuş|Kontrol|Ekran yönü|Kumanda|Dokunmatik|Gamepad|Joystick|Titreşim/i],['ses',/Müzik|Efektler %|\bSes\b|vol10/i],['erisim',/Erişilebilirlik|Yazı boyutu|Dil \/|Renk körü|Okunak|Kontrast/i],
+ ['hesap',/Bulut|GitHub|Hesap|Profil|Hata kaydı|Çevrimiçi|Online/i],['gorsel',/Görsel|Kenar|Efekt|doku|fiziği|Hasar sayıları|Klasik|ikonlar|Parlaklık|Kalite|FPS/i]];
+const ADV15=/Kenar yumuşatma|Efekt dokuları|Çizim ikonlar|Çizim dokular|Karakter fiziği|Hasar sayıları|Efekt yoğunluğu/i;
+function tab15(t){t=t.trim().slice(0,26);for(const[k,rx]of RX15)if(rx.test(t))return k;return'oyun';}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.tabs15'))return r;
+ const kids=[...b.children];let carry=null,adv=null;
+ for(let i=kids.length-1;i>=0;i--){const e=kids[i],t=e.textContent||'';let k;if(e.classList.contains('sub')){const o=RX15.find(([,rx])=>rx.test(t.trim().slice(0,26)));k=o?o[0]:(carry||'oyun');}else{k=tab15(t);if(e.classList.contains('vol10'))k='ses';carry=k;}
+  e.dataset.t14=k;
+  if(k==='gorsel'&&!e.classList.contains('sub')&&ADV15.test(t)){if(!adv){adv=document.createElement('details');adv.className='adv15';adv.dataset.t14='gorsel';adv.innerHTML='<summary>Gelişmiş</summary>';}}}
+ if(adv){const first=kids.find(e=>e.dataset.t14==='gorsel'&&!e.classList.contains('sub')&&ADV15.test(e.textContent||''));first.parentNode.insertBefore(adv,first);
+  for(const e of kids)if(e.dataset.t14==='gorsel'&&!e.classList.contains('sub')&&ADV15.test(e.textContent||''))adv.appendChild(e);}
+ const bar=document.createElement('div');bar.className='tabs15';
+ bar.innerHTML=ST15.tabs.map(([k,n])=>`<button type="button" class="tab${ST15.tab===k?' on':''}" data-st="${k}">${n}</button>`).join('');
+ b.insertAdjacentElement('afterbegin',bar);b.dataset.st15=ST15.tab;
+ bar.onclick=ev=>{const x=ev.target.closest('[data-st]');if(!x)return;ST15.tab=x.dataset.st;b.dataset.st15=ST15.tab;for(const t of bar.children)t.classList.toggle('on',t===x);try{sfx('ui_tab');}catch(e){}b.scrollTop=0;};
+ }catch(e){console.warn('set15',e);}return r;};}
 
 })();
 </script>
