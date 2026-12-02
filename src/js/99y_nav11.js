@@ -27,6 +27,6 @@ function stoneTp11(i){const s=NAV11.stones[i];if(!s)return;modalClose();try{flas
 function stoneOpen11(cur){modal(`<div class="rcw"><small>DİKİLİ TAŞ</small><h3>Nereye gideceksin?</h3><div class="row" style="flex-wrap:wrap;gap:6px;justify-content:center">${NAV11.stones.map((s,i)=>`<button class="btn${i===cur?'':' pri'}" data-st11="${i}" ${i===cur?'disabled':''}>${s.n}</button>`).join('')}<button class="btn" data-st11x="1">Kapat</button></div></div>`,
  o=>{o.querySelectorAll('[data-st11]').forEach(b=>b.onclick=()=>stoneTp11(+b.dataset.st11));const x=o.querySelector('[data-st11x]');if(x)x.onclick=()=>modalClose();});}
 function stonesBuild11(z){if(!z||z.st11)return;z.st11=1;STN11.forEach(([n,x,y],i)=>{const fp=freeSpot(z,x,y);if(!fp)return;const g=stoneMesh11();g.position.set(fp.x,0,fp.z);z.group.add(g);z.lights.push({x:fp.x,y:2,z:fp.z,c:0x7fe0ff,i:1.2,r:5,fl:1});
- z.labels.push({x:fp.x,y:3.5,z:fp.z,t:'Dikili Taş',sub:n});NAV11.stones.push({n,x:fp.x,z:fp.z,g});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:'Dikili Taş · '+n,g,act(){stoneOpen11(i);}});});}
+ z.labels.push({x:fp.x,y:3.5,z:fp.z,t:'Işınlanma Taşı',sub:n});NAV11.stones.push({n,x:fp.x,z:fp.z,g});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:'Işınlanma Taşı · '+n,g,act(){stoneOpen11(i);}});});}
 try{if(typeof TOWN!=='undefined'&&TOWN)stonesBuild11(TOWN);}catch(e){console.warn('st11',e);}
 XTICK.push(dt=>{if(Z!==TOWN)return;for(const s of NAV11.stones){const u=s.g.userData;u.cr.rotation.y+=dt*1.5;u.cr.position.y=3.1+Math.sin(T*2+s.x)*.08;u.band.rotation.z+=dt*.8;}});
