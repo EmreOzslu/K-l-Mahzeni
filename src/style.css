@@ -1527,3 +1527,7 @@ body.pnlo10 #drwb10{display:none!important}
 #dps10 b{font:700 16px Cinzel,Georgia,serif;color:#ffe0a8}
 /* 99v_vol10 ses kaydırıcıları */
 .vol10 .row{display:flex;align-items:center;gap:10px}.vol10 input[type=range]{flex:1;accent-color:#ffb060;min-width:120px}.vol10 b{min-width:38px;text-align:right;color:#ffe0a8}
+/* 99z_boss11 sinematik bantlar */
+body::before,body::after{content:"";position:fixed;left:0;right:0;height:0;background:#000;z-index:61;pointer-events:none;transition:height .45s ease}
+body::before{top:0}body::after{bottom:0}
+body.cine11::before,body.cine11::after{height:9vh}
