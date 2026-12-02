@@ -15940,6 +15940,17 @@ function scaleImp11(imp,f){if(!imp)return imp;const o={};for(const k in imp){con
 {const _ar=ashRain11;ashRain11=function(b,n){const live=Z&&Z.tele?Z.tele.length:0;if(live>=14)return;return _ar.call(this,b,Math.min(n,14-live));};}
 {const _cm=coopMob10;coopMob10=function(z,x,y,list){let live=0;for(const e of z.enemies)if(!e.dead)live++;const cap=typeof cap10==='function'?cap10():120;if(live>=cap)return null;return _cm.apply(this,arguments);};}
 
+/* ================= Alfa 1.2 · Denge düzeltmeleri (denetim betiğiyle ölçüldü)
+   1) Bölge testere dişi: her bölgenin (50 kat) içinde derinlik 1,022^(kat-1) × (25. kattan sonra 1+0,1·(kat-25)) birikip 50. katta ×10'a çıkıyor,
+      sonraki bölgenin 1. katında ×1'e düşüyordu (ölçüm: 45. kat ort. düşman canı 7221 → 60. kat 879). Artık genel kat sayısına bağlı, kesintisiz ve monoton:
+      bölge başına ×1,6 taban, bölge içinde en çok ×1,6 (sonraki bölgenin başlangıcına eşit)'e yumuşak artış. Patron katları eskisi gibi (patron dengesi korunur).
+   2) Haftalık/uber ve diğer sistemlerin ortak yardımcıları ================= */
+function oldDepth12(ff){return Math.pow(1.022,ff-1)*(ff>25?1+.1*(ff-25):1);}
+function newDepth12(f){const act=floorAct(f),ff=floorFF(f);return Math.pow(1.6,act)*(1+.6*smooth(clamp((ff-1)/49,0,1)));}
+{const _zm=zoneMul;zoneMul=function(z){const m=_zm.apply(this,arguments);try{if(m&&typeof m==='object'&&z&&realFloor(z)&&!z.boss&&z.ff>0&&z.floor>0&&!z.world){
+  const o=oldDepth12(z.ff),n=newDepth12(z.floor),od=Math.pow(1.022,z.ff-1);/* hasar: eskisi depth^.62 × k */const odm=Math.pow(od,.62)*(z.ff>25?1+.1*(z.ff-25):1);
+  m.hp*=n/o;m.dmg*=Math.pow(n,.7)/odm;}}catch(e){}return m;};}
+
 /* ================= Alfa 1.2 · ÜS (Ocak) · 1. aşama — yalnız açık dünyada, zindanda yok
    Arsa + Ocak · 4 kademeli sur (kapı boşluklu halka, çarpışmalı) · düzenli üs deposu (sıralama, değer analizi, öneri, set vitrini)
    Hizmetkâr: çanta dolunca en değersiz eşyaları eve taşır · Muhafız: üsse yaklaşanı keser, eksikleri raporlar · İşçi: gerçek zamanlı (çevrimdışı dahil) odun/taş üretir
@@ -15951,9 +15962,9 @@ MATS.odun={n:'Kül Odunu',c:'#b08850'};MATS.tas={n:'Yontma Taş',c:'#b8b0a4'};
 /* sur kademeleri: s = Sv30 referans oyuncunun kırma süresi (sn). T3 = 400 saat; mitik setli Sv100 = 24000× güç → T3'ü 60 sn'de kırar */
 const BT11=[
  {n:'Kazık Çit',c:0x6a4a2a,h:1.5,s:600,cost:null},
- {n:'Taş Sur',c:0x8a8276,h:2.1,s:5400,cost:{odun:60,tas:80,g:10000}},
- {n:'Demir Kaplı Sur',c:0x4e565e,h:2.5,s:1.44e6,cost:{tas:200,demir:60,odun:80,g:60000}},
- {n:'Kül Kalesi Suru',c:0x2e2238,h:2.9,s:1.44e7,cost:{tas:500,kor:30,ruh:60,demir:150,g:300000}}];
+ {n:'Taş Sur',c:0x8a8276,h:2.1,s:5400,cost:{odun:60,tas:80,g:5000}},
+ {n:'Demir Kaplı Sur',c:0x4e565e,h:2.5,s:1.44e6,cost:{tas:200,demir:60,odun:80,g:30000}},
+ {n:'Kül Kalesi Suru',c:0x2e2238,h:2.9,s:1.44e7,cost:{tas:500,kor:30,ruh:60,demir:150,g:150000}}];
 const DPS30_11=420;/* Sv30 referans oyuncunun sur hasarı/sn → sur canı = s × DPS30 */
 function wallHp11(t){return Math.round(BT11[t].s*DPS30_11);}
 /* güç katsayısı: f(Sv30, nadir ort. 2) = 1 · f(Sv100, mitik ort. 5) = (100/30)^3.36 × 7.5^3 ≈ 24000 */
@@ -15967,9 +15978,9 @@ function bcap11(b){return 120+40*(b.t||0);}
 function hasM11(c){for(const k in c){if(k==='g'){if((P.gold||0)<c.g)return false;}else if((P.mats[k]||0)<c[k])return false;}return true;}
 function payM11(c){for(const k in c){if(k==='g')P.gold-=c.g;else P.mats[k]-=c[k];}}
 function costT11(c){return Object.keys(c).map(k=>k==='g'?`<b>${c.g}</b> altın`:`<b>${c[k]}</b> ${MATS[k].n}`).join(' · ');}
-const HIRE11={srv:{n:'Hizmetkâr',max:3,g:n=>6000*(n+1),d:'Çanta dolunca en değersiz eşyaları üs deposuna taşır'},
- gd:{n:'Muhafız',max:6,g:n=>4000*(n+1),d:'Sur içine giren canavarı keser, eksikleri sana raporlar'},
- wk:{n:'İşçi',max:6,g:n=>3000*(n+1),d:'Saatte 8 odun + 6 taş üretir (çevrimdışı 24 saate kadar)'}};
+const HIRE11={srv:{n:'Hizmetkâr',max:3,g:n=>3000*(n+1),d:'Çanta dolunca en değersiz eşyaları üs deposuna taşır'},
+ gd:{n:'Muhafız',max:6,g:n=>2000*(n+1),d:'Sur içine giren canavarı keser, eksikleri sana raporlar'},
+ wk:{n:'İşçi',max:6,g:n=>1500*(n+1),d:'Saatte 8 odun + 6 taş üretir (çevrimdışı 24 saate kadar)'}};
 /* ---------- işçi üretimi (gerçek zaman) ---------- */
 function bWork11(b){const now=Date.now();if(!b.wt){b.wt=now;return;}const h=Math.min(24,(now-b.wt)/3.6e6);if(h<.01)return;b.wt=now;const w=b.wk||0;if(!w)return;
  const m=1+.15*(b.t||0);b.ms=b.ms||{};b.ms.odun=(b.ms.odun||0)+w*8*m*h;b.ms.tas=(b.ms.tas||0)+w*6*m*h;const cap=400+200*(b.t||0);b.ms.odun=Math.min(cap,b.ms.odun);b.ms.tas=Math.min(cap,b.ms.tas);}

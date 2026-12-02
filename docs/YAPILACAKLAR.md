@@ -302,9 +302,9 @@ Güç katsayısı `f(Sv, ortNadirlik) = (Sv/30)^3.36 × 7.5^(ortNadirlik−2)` �
 | Kademe | Sv30 oyuncu | Sv100 mitik | Bedel |
 |---|---|---|---|
 | 1 · Kazık Çit | 10 dk | <1 sn | bedava |
-| 2 · Taş Sur | 90 dk | <1 sn | 60 odun · 80 taş · 100 altın |
-| 3 · Demir Kaplı Sur | 400 saat | **60 sn** | 200 taş · 80 odun · 60 demir · 600 altın |
-| 4 · Kül Kalesi Suru | 4000 saat | 10 dk | 500 taş · 150 demir · 30 kor · 60 ruh · 3000 altın |
+| 2 · Taş Sur | 90 dk | <1 sn | 60 odun · 80 taş · 50 altın |
+| 3 · Demir Kaplı Sur | 400 saat | **60 sn** | 200 taş · 80 odun · 60 demir · 300 altın |
+| 4 · Kül Kalesi Suru | 4000 saat | 10 dk | 500 taş · 150 demir · 30 kor · 60 ruh · 1500 altın |
 
 (Altın değerleri %99 deflasyon sonrası gösterim. Panelde oyuncunun kendi kırma süresi de gösterilir.)
 
