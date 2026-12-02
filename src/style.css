@@ -1522,3 +1522,6 @@ body.pnlo10 :is(#rpb10,#ntm10){display:none!important}
 #drw10 button{display:flex;align-items:center;gap:10px;min-width:150px;padding:8px 12px;border:0;border-radius:4px;background:rgba(60,40,24,.45);color:#ffe0a8;font:600 13px/1 sans-serif;text-align:left}
 #drw10 button i{font-style:normal;width:20px;text-align:center;color:#7fe0ff}
 body.pnlo10 #drwb10{display:none!important}
+/* 99u_train10 DPS sayacı */
+#dps10{position:fixed;left:50%;bottom:calc(var(--sb,0px) + 150px);transform:translateX(-50%);z-index:26;padding:5px 12px;border-radius:4px;background:rgba(14,9,6,.85);border:1px solid rgba(200,176,144,.4);color:#e8d8c0;font-size:12px;white-space:nowrap}
+#dps10 b{font:700 16px Cinzel,Georgia,serif;color:#ffe0a8}

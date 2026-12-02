@@ -253,6 +253,6 @@ Hedef: `AndroidManifest.xml`, `manifest.webmanifest`, `style.css`, `80_mobile.js
 ## P3 — Eşya, üretim, build, patron, kodeks — ⬜ (ayrıntı: 30 maddelik liste P25–P29)
 - Eşya kademe kırpması (yüksek katta ölü düşük kademeler düşmez), ★T1 yer etiketi, Artırılmış/Daha fazla/yerel etiketleri, karşılaştırmada DPS/EHP/direnç yüzde etkisi.
 - Üretim: canlı olasılık tablosu, merhamet çubuğu, özellik mühürleme; benzersiz eşyada fırsat maliyeti; kopya benzersizi eritme.
-- Build: temel saldırının taktik faydası, off-meta dengesi, 3 antrenman kuklası (tek hedef / 4'lü / zırhlı boss) ve 5 sn DPS sayacı, Lv 30'a kadar ücretsiz pasif sıfırlama.
+- Build: ✅ 3 antrenman kuklası (tek hedef / 4'lü / zırhlı patron) + canlı 5 sn DPS sayacı (`99u_train10`, kaledeki Talim Alanı taşı) · ✅ Lv 30'a kadar ücretsiz pasif sıfırlama (1.0.4'ten beri) · ⬜ temel saldırının taktik faydası, off-meta dengesi.
 - Patron: Uber kademesi, sıfır ganimetli antrenman denemesi, faz 2 müzik yoğunluğu, ölüm kaydında "kaçınılabilir telgraf mı" bilgisi.
 - ✅ Kodeks "Formüller" sekmesi (1.0.6).
