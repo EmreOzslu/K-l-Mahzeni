@@ -18,3 +18,9 @@ function tab15(t){t=t.trim().slice(0,26);for(const[k,rx]of RX15)if(rx.test(t))re
  b.insertAdjacentElement('afterbegin',bar);b.dataset.st15=ST15.tab;
  bar.onclick=ev=>{const x=ev.target.closest('[data-st]');if(!x)return;ST15.tab=x.dataset.st;b.dataset.st15=ST15.tab;for(const t of bar.children)t.classList.toggle('on',t===x);try{sfx('ui_tab');}catch(e){}b.scrollTop=0;};
  }catch(e){console.warn('set15',e);}return r;};}
+/* I86 · Pil tasarrufu: kareler 30 FPS'e sınırlanır (SET.bat14) */
+let LB14=0;{const _l=loop;loop=function(now){if(SET.bat14&&now-LB14<30){requestAnimationFrame(loop);return;}LB14=now;return _l.apply(this,arguments);};}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.bat14'))return r;
+ const d=document.createElement('div');d.className='clw bat14';d.dataset.t14='oyun';const f=()=>`Pil tasarrufu (30 FPS) <button type="button" class="btn sm">${SET.bat14?'Açık':'Kapalı'}</button><small style="display:block;color:#8a7a5a">Telefon ısınıyorsa ya da pil azsa kareleri yarıya indirir.</small>`;d.innerHTML=f();
+ d.onclick=ev=>{if(!ev.target.closest('button'))return;SET.bat14=!SET.bat14;saveSet();d.innerHTML=f();};
+ const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}catch(e){}return r;};}
