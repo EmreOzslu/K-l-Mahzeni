@@ -24,6 +24,7 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 **✅ 2 Aralık sabah turu**
 - Seviye eğrisi bir tık daha zor (Sv 50 ×2, Sv 80 ×3,1, Sv 99 ×5,5) · 8× anizotropi + Yüksek profilde FXAA (`99o_gfx10`) · 11 yeni sentez ses (`99p_sfx10`)
 - Açık dünya 4 kapı + Büyük Mahzen (`99t_world10`) · Lanetli Sunak + Kül Yarığı + parti tecrübe bonusu (`99r_coop10`) · oda sahibi göçü (`99s_mig10`) · şarj pozu/nihai beceri online (`99q_netfx10`)
+- Ses ayarı: ayrı müzik/efekt kanalları ve kaydırıcıları, varsayılan müzik %60 · efekt %80 (`99v_vol10`)
 - Talim Alanı: 3 kukla + DPS sayacı + ganimetsiz patron provası (`99u_train10`) · ölüm kaydında uyarı halkalı vuruş "kaçınılabilirdi"
 
 **⬜ Kalanlar**

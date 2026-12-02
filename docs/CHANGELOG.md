@@ -13,6 +13,7 @@ Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi no
 - **Çarpışma** · Heykel, tabut, örs, mobilya ve fıçılar artık katı; duvar arkasındaki düşmana yakın dövüş geçmez. Hiçbir dekor yolunu kesemez (her katta otomatik denetim).
 - **Görüntü bozulması** · Sekme değiştirip dönünce görüntünün her seferinde biraz daha bulanıklaşması düzeldi; kalite geçici düşüşten sonra kendini toparlar.
 - **Online** · Daha doğru ping, uzak oyuncular daha az gecikmeli (sabit 110 ms yerine bağlantına göre), arenada 30 Hz, kısa kopmalarda partiden düşmeme, P2P/RÖLE göstergesi, taklaya karşı adil PvP vuruşu.
+- **Ses ayarı** · Ayarlar'da ayrı Müzik ve Efekt kaydırıcıları; varsayılan müzik %60, efektler %80.
 - **Co-op etkinlikleri** · Lanetli Sunak (çemberde kalan oyuncu sayısıyla hızlanan savunma) ve Kül Yarığı (30 sn gölge akını); partide yakındaki her üye +%15 tecrübe. Oda sahibi ayrılırsa en küçük numaralı oyuncu odayı devralır.
 - **Açık dünya** · Kaleden 4 yöne kapı: Kuzey/Kül Dağları, Doğu/Yanık Topraklar, Batı/Kurumuş Ovalar, Güney/Kül Bozkırı; her dünyada Büyük Mahzen girişi.
 - **Talim Alanı** · Üç kukla, canlı DPS sayacı ve ganimetsiz patron provası.
