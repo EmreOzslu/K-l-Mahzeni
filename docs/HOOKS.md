@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-194 fonksiyon sarılıyor, toplam 679 sarmalayıcı.
+194 fonksiyon sarılıyor, toplam 681 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -40,8 +40,8 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `buildRig` | 04_rig.js | 13 | 17_gfx → 23_hero → 30_tex → 74_alpha → 76_r1 → 88_look → 91_rig10 → 91_rig10 → 99m_taper10 → 99zzz_body12 → 99zzz_body12 → 99zzz_tex13 → 99zzzzz_nav14 |
 | `render` | 10_main.js | 12 | 03_engine → 62_impact → 70_perf → 85_feel → 86_net10 → 88_look → 89_perf10 → 89_perf10 → 99e_fix10 → 99f_light10 → 99j_terrain10 → 99zzz_perf12 |
 | `switchZone` | 10_main.js | 12 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 |
+| `renderPanel` | 09_ui.js | 11 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_ic12 → 99zzzzz_inv14 |
 | `dropItem` | 08_events.js | 10 | 13_content → 15_big → 16_fun → 18_km2 → 18_km2 → 38_wave2 → 53_design → 60_final → 99h_ntf10 → 99x_bal11 |
-| `renderPanel` | 09_ui.js | 10 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_ic12 |
 | `xhud` | 14_more.js | 9 | 16_fun → 18_km2 → 20_mid → 21_fun2 → 32_more → 39_wave3 → 40_wave4 → 45_town3 → 46_lords |
 | `dmgNum` | 09_ui.js | 9 | 34_mobclean → 34_mobclean → 56_flow → 61_v15 → 65_combat2 → 70_perf → 77_r2 → 99zzz_perf12 → 99zzz_v12 |
 | `descend` | 10_main.js | 8 | 13_content → 18_km2 → 18_km2 → 20_mid → 21_fun2 → 45_town3 → 46_lords → 52_sefer |
@@ -82,6 +82,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `goTown` | 10_main.js | 3 | 59_music → 78_r3 → 99zzz_end12 |
 | `sparks` | 03_engine.js | 3 | 60_final → 70_perf → 99_vfx10 |
 | `sfx` | 01_util.js | 3 | 90_flow10 → 99p_sfx10 → 99zzz_snd12 |
+| `closePanel` | 09_ui.js | 3 | 99c_wpboss10 → 99zzz_v12 → 99zzzzz_inv14 |
 | `proStart10` | 99k_prolog10.js | 3 | 99p_sfx10 → 99zzz_content12 → 99zzz_v12 |
 | `uCast` | 07d_extra.js | 2 | 13_content → 15_big |
 | `skillsHTML` | 09_ui.js | 2 | 13_content → 39_wave3 |
@@ -117,7 +118,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `rm9Reconnect` | 81_online.js | 2 | 81_online → 99s_mig10 |
 | `netPS` | 12_net.js | 2 | 86_net10 → 99q_netfx10 |
 | `updateCamera` | 03_engine.js | 2 | 87_portrait → 90_flow10 |
-| `closePanel` | 09_ui.js | 2 | 99c_wpboss10 → 99zzz_v12 |
 | `loadSave` | 10_main.js | 2 | 99i_safe10 → 99w_cls10 |
 | `updateLabels` | 08_events.js | 2 | 99zz_perf11 → 99zzzz_set14 |
 | `proGate10` | 99k_prolog10.js | 2 | 99zzz_content12 → 99zzz_v12 |

@@ -1535,3 +1535,9 @@ body.cine11::before,body.cine11::after{height:9vh}
 .x14{position:absolute;top:6px;right:8px;width:34px;height:34px;min-width:34px;border-radius:50%;padding:0;font-size:16px;line-height:1;background:rgba(0,0,0,.45);border:1px solid #6a4a2a;color:#e8d4b0;z-index:2;cursor:pointer}
 @media(pointer:coarse){.x14{width:44px;height:44px}#panel .btn,#rcO .btn,#panel button.tab{min-height:44px;min-width:44px}#pClose{min-width:44px}}
 .cur5>span:not(.gd5){display:none}
+/* K4a · envanter ikon çubuğu + ⚙ menüsü + panel odağı */
+.bar14{display:flex;gap:4px;align-items:center;margin-left:6px}.ib14{width:36px;height:30px;padding:0;border:1px solid #6a5030;border-radius:8px;background:#1a110a;color:#f0d0a0;font-size:16px;line-height:1;cursor:pointer}.ib14:active,.ib14.on{background:#3a2814;border-color:#c89a50}
+.menu14{display:none;margin:4px 0 6px;padding:6px;border:1px solid #3a2a18;border-radius:8px;background:#120c08;overflow-x:auto}.menu14.on{display:block}.menu14 .bagx{margin:0 0 4px}.menu14 .bgxs{display:flex;gap:4px;align-items:center;flex-wrap:nowrap}.menu14 small{color:#8a7a5a;font-size:11px}
+#undo14{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;z-index:60;display:flex;gap:10px;align-items:center;padding:6px 12px;border:1px solid #c89a50;border-radius:10px;background:#1a110aee;color:#f0d0a0;font-size:13px;transition:opacity .2s,transform .2s}#undo14.on{opacity:1;transform:translateX(-50%);pointer-events:auto}#undo14 button{padding:4px 10px;border:1px solid #c89a50;border-radius:8px;background:#3a2814;color:#ffe0a8;font-weight:700}
+body.pan14 #plate,body.pan14 #mmw,body.pan14 #buffs,body.pan14 #info,body.pan14 #msgs,body.pan14 #gold,body.pan14 #hL,body.pan14 #hR,body.pan14 #bb,body.pan14 #streak{opacity:.5;transition:opacity .2s}
+@media(pointer:coarse){.ib14{width:44px;height:44px}}
