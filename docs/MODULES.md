@@ -62,7 +62,7 @@
 | `24b_regions.js` | ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri | 14 |
 | `25_world.js` | AÇIK DÜNYA: KÜL BOZKIRI | 17 |
 | `26_action.js` | SÜPER AKSİYON HAREKETLERİ: her sınıfa 5 | 10 |
-| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 26 |
+| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 27 |
 | `28_balance.js` | DENGE: oyun %30 daha zor · kademe arttıkça ganimet üstel artar | 0 |
 | `29_godhood.js` | TANRISALLIK: mitik = yarı tanrı, ilahi = tanrı | 7 |
 | `30_tex.js` | DOKU DETAY PAKETİ | 3 |
@@ -157,4 +157,4 @@
 | `99r_coop10.js` | 1.0.7+ · Co-op etkinlikleri: Lanetli Sunak (çemberde kalan oyuncu sayısıyla hızlanan savunma) ve Kül Yarığı (30 sn gölge akını); | 5 |
 | `99s_mig10.js` | 1.0.7+ · Oda sahibi göçü: oda sahibi ayrılıp geri gelmezse en küçük oyuncu numaralı konuk aynı oda koduyla odayı devralır, diğerleri ona bağlanır. | 1 |
 | `99t_world10.js` | 1.0.7+ · Açık dünya: Kül Kalesi'nden 4 yöne çıkış (her yön ayrı seed + bölge paleti) ve her açık dünyada Büyük Mahzen girişi | 2 |
-| `99u_train10.js` | 1.0.7+ · Antrenman alanı: 3 kukla (tek hedef, 4'lü grup, zırhlı patron) + canlı 5 sn DPS sayacı. Kaledeki "Talim Alanı" taşından girilir, kale portalıyla çıkılır | 2 |
+| `99u_train10.js` | 1.0.7+ · Antrenman alanı: 3 kukla (tek hedef, 4'lü grup, zırhlı patron) + canlı 5 sn DPS sayacı. Kaledeki "Talim Alanı" taşından girilir, kale portalıyla çıkılır | 4 |

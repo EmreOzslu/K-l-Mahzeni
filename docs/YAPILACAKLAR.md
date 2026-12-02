@@ -21,12 +21,16 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 - İskelet (§1): ayrı `waist`/`footL/R`, `LatheGeometry` gövde/uyluk · Arazi: uçurum, köprü, doğal kaya, rampada gövde eğimi
 - Prolog: sinematik kamera ve seslendirme · Mobil: `style.css` `!important` katman temizliği, tam z-index ölçeği · Güç dengesi Lv 1–20 (ölçüm testi önce)
 
-**⬜ Kalanlar (Emre'nin belirlediği sıra)**
-1. Açık dünya (F): kaleden 4 yöne çıkış, parça akışı, büyük mahzenler, dünya haritası
-2. Co-op etkinlikleri: Kül Yarığı dalgaları, Lanetli Sunak savunması, elit pusuları
-3. Oda sahibi çıkınca partinin dağılmaması (EKSIKLER #46)
-4. Şarj pozu ve nihai beceri efektinin uzak oyunculara gitmesi
-5. Sonra: P3 eşya/üretim/build/patron derinliği ve `docs/EKSIKLER.md`'deki ⬜ maddeler
+**✅ 2 Aralık sabah turu**
+- Seviye eğrisi bir tık daha zor (Sv 50 ×2, Sv 80 ×3,1, Sv 99 ×5,5) · 8× anizotropi + Yüksek profilde FXAA (`99o_gfx10`) · 11 yeni sentez ses (`99p_sfx10`)
+- Açık dünya 4 kapı + Büyük Mahzen (`99t_world10`) · Lanetli Sunak + Kül Yarığı + parti tecrübe bonusu (`99r_coop10`) · oda sahibi göçü (`99s_mig10`) · şarj pozu/nihai beceri online (`99q_netfx10`)
+- Talim Alanı: 3 kukla + DPS sayacı + ganimetsiz patron provası (`99u_train10`) · ölüm kaydında uyarı halkalı vuruş "kaçınılabilirdi"
+
+**⬜ Kalanlar**
+1. Açık dünyada parça akışı (kesintisiz büyük harita), dünya haritası, partide açık dünya senkronu
+2. Elit pusuları; eşya kademe kırpması, ★T1 etiketi, üretim olasılık tablosu/merhamet çubuğu, Uber patron kademesi, ekonomi
+3. EKSIKLER ⬜ maddeleri (mimari #1–3, #9–13, #15, #20, #26–29, #32–33, #35, #39–40, #42, #44–45, #49)
+4. Oda sahibi göçü gerçek MQTT odasıyla en az 3 cihazda denenmeli (burada test edilemedi)
 
 **📱 Gerçek cihazda bakılacaklar**
 - iPad + DualShock: R1'i 10 sn basılı tut (donmamalı) · Safari'de menü müziği ilk dokunuşta, arka plandan dönünce sürmeli

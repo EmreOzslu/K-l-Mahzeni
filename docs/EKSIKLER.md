@@ -60,7 +60,7 @@ Her madde aynı düzende yazıldı: **Durum** (bugün ne var), **Neden önemli**
 
 ---
 
-## Durum · Alfa 1.0.7 (2 Aralık 2026)
+## Durum · Alfa 1.0.7 (2 Aralık 2026, sabah turu sonrası)
 ✅ kapandı · 🟡 kısmen · ⬜ açık. Ayrıntı ve sıralı kalanlar: `docs/YAPILACAKLAR.md` en üstteki özet.
 
 | # | Durum | Not |
@@ -85,28 +85,30 @@ Her madde aynı düzende yazıldı: **Durum** (bugün ne var), **Neden önemli**
 | 18 | ✅ | Yay/arbalet göğse kilitli + IK, asa dik, 2H sol el |
 | 19 | ✅ | Kırbaç zinciri, hazırlık-patlama-takip |
 | 20 | ⬜ | Düşman/patron görsel çeşitliliği |
-| 21 | 🟡 | Engebeli arazi + gölgelendirme; uçurum/köprü yok |
+| 21 | 🟡 | Engebeli arazi + gölgelendirme; açık dünyada 4 yön + Büyük Mahzen; uçurum/köprü/parça akışı yok |
 | 22 | 🟡 | Sıcak/soğuk ışık, geçiş harmanlaması |
 | 23 | ✅ | Seviyeye bağlı VFX |
 | 24 | 🟡 | Patron kartı; diegetik çerçeveler görsel bekliyor |
 | 25 | 🟡 | Seviye eğrisi yeniden ayarlandı; Lv 1–20 güç dengesi yok |
-| 26–29 | ⬜ | Eşya özellikleri, üretim, build ölçümü, ekonomi |
-| 30 | 🟡 | 25/50. kat patron kartı; telgraf ayrıntısı yok |
+| 26–27 | ⬜ | Eşya özellikleri, üretim |
+| 28 | 🟡 | Talim Alanı: 3 kukla + 5 sn DPS sayacı; off-meta denge ölçümü yok |
+| 29 | ⬜ | Ekonomi |
+| 30 | 🟡 | 25/50. kat patron kartı, ganimetsiz patron provası, ölüm kaydında "kaçınılabilirdi"; Uber kademe yok |
 | 31 | 🟡 | İlah kapısı (IV · İşkence 250. kat); oyun sonu döngüsü yok |
 | 32–33 | ⬜ | Parti ölçekleme, ölüm cezası |
 | 34 | ✅ | Dekor çarpışması, ulaşılabilirlik güvencesi, duvar arkası vuruş yok |
 | 35 | ⬜ | Düşman yapay zekâsı |
 | 36 | 🟡 | Oynanabilir prolog; sinematik kamera/seslendirme yok |
 | 37 | 🟡 | 3 görev veren (Barlas/İlyas/Mira) |
-| 38 | 🟡 | Menü/kale müziği düzeldi; konumsal kasaba sesleri |
+| 38 | 🟡 | Menü/kale müziği düzeldi; konumsal kasaba sesleri; 11 yeni sentez ses (yay, arbalet, görev, kapı, hayvanlar) |
 | 39–40 | ⬜ | Müzik çeşitliliği, yerelleştirme |
 | 41 | 🟡 | Dikey ince şerit, ☰ çekmece |
 | 42 | ⬜ | Dokunmatik ergonomi |
 | 43 | 🟡 | R1 donması düzeldi; tuş atama yok |
 | 44–45 | ⬜ | Erişilebilirlik, klavye-fare |
-| 46 | ⬜ | Oda sahibi düşünce oturum bitiyor (sırada) |
+| 46 | 🟡 | Oda sahibi göçü (`99s_mig10`); gerçek odada 3+ cihazla doğrulanmadı |
 | 47 | ⬜ | TURN sunucusu (ücretli hizmet gerekir) |
-| 48 | 🟡 | Rally Ping + bildirim katmanları; Kül Yarığı/Lanetli Sunak yok (sırada) |
+| 48 | ✅ | Rally Ping, bildirim katmanları, Lanetli Sunak, Kül Yarığı, parti tecrübe bonusu (elit pusuları ⬜) |
 | 49 | ⬜ | Hesap kurtarma/silme |
 | 50 | 🟡 | Android TV kabuğu; mağaza/iOS yok |
 

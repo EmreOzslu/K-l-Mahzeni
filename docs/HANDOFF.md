@@ -116,6 +116,8 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - **Kumanda bekçisi tuzağı:** Safari kumanda `timestamp`'ı yalnız değişince ilerler; "zaman damgası durdu = donmuş" varsayımı basılı tutmayı öldürür.
 - **Arena vekili (`ENEMY.pvpd`):** `07_combat` her kare düşman görünürlüğünü açar; gizlenecek modeli sahneden ayır, `visible=false` yetmez.
 - **Playwright testinde:** `BOON_OPEN`, sürüm notu (`#kmnew`) ve günlük mühür pencereleri oyunu duraklatır/örter; `79_input` bekçisi gerçek parmak yokken basılı tuşu bırakır (`IN9.ptr.add(99)`). İsim en az 2 harf.
+- **Bilinen aralıklı hata:** uzun oturumda nadiren tek karelik `isInterleavedBufferAttribute of null` (çizimde null geometri özelliği; sahne taramasında yakalanamadı, büyük olasılıkla eşzamansız GLB). Hata kaydında görülürse kaynağı bulunmalı.
+- **Yeni sabah modülleri:** `99o_gfx10` (anizotropi, FXAA), `99p_sfx10` (sentez sesler `SYN10`), `99q_netfx10`, `99r_coop10` (`EV.altar10/breach10`), `99s_mig10`, `99t_world10` (`enterDir10`), `99u_train10` (`enterTrain10`, `practiceBoss10`).
 - Yazılım GL'de iki sekme ~3–5 FPS çizer: ping/FPS ölçümleri burada anlamsız, gerçek cihazda ölç.
 
 ## 10. Emre'nin tercihleri ve kuralları

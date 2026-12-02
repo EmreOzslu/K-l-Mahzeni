@@ -16,3 +16,9 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
 /* kuklalar ölmez, saldırmaz, ganimet/tecrübe vermez */
 {const _ke=killEnemy;killEnemy=function(e){if(e&&e.dummy10){e.hp=e.max;e.dead=false;return;}return _ke.apply(this,arguments);};}
 try{townStation('train10',29,36,0xd0b080,'Talim Alanı','kukla + DPS sayacı',()=>enterTrain10());}catch(e){console.warn('train10',e);}
+/* patron provası: antrenman alanında ganimet/tecrübe vermeyen bölge patronu; saldırı kalıplarını güvenle öğren */
+function practiceBoss10(){if(!Z||!Z.train)return;const old=Z.enemies.find(e=>e.practice10&&!e.dead);if(old){msg('Prova patronu zaten sahnede');return;}const a=Math.min(ACTS.length-1,Math.max(0,P.acts||0));const fp=freeSpot(Z,P.x+Math.sin(P.face||0)*7,P.z+Math.cos(P.face||0)*7);
+ const e=spawnEnemy(Z,ACTS[a].boss,fp.x,fp.z,3,{boss:1,aggro:1});if(!e)return;e.practice10=1;e.name=(BOSS[ACTS[a].boss]||{}).n+' · prova';banner('PATRON PROVASI','Ganimet ve tecrübe yok · saldırı kalıplarını öğren');}
+{const _ke=killEnemy;killEnemy=function(e){if(e&&e.practice10){e.dead=true;e.hp=0;try{if(e.rig&&e.rig.root.parent)e.rig.root.parent.remove(e.rig.root);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}catch(x){}msg('<b style="color:#7fe0ff">Prova tamam · patron yenildi</b>');return;}return _ke.apply(this,arguments);};}
+{const _et=enterTrain10;enterTrain10=function(){const r=_et.apply(this,arguments);try{const z=Z;if(z&&z.train){const fp=freeSpot(z,z.start.x-3,z.start.z+2);const g=new THREE.Group();g.position.set(fp.x,0,fp.z);mesh(RG.box,propMats().stoneD,g,0,.5,0,.8,1,.8);z.group.add(g);
+  z.labels.push({x:fp.x,y:1.6,z:fp.z,t:'Patron provası',sub:'ganimetsiz'});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.6,label:'Patron provası · çağır',g,act(){practiceBoss10();}});}}catch(e){}return r;};}
