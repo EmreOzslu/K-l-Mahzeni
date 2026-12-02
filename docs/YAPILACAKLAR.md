@@ -6,39 +6,53 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 **Devralınan yeni notlar (A–G) en üstteki "P0 — Acil" ve "Yeni maddeler" bölümlerinde; A, B ve C önce yapılır.**
 
 
-## ⭐ Durum özeti · Alfa 1.0.7 (2 Aralık 2026 itibarıyla · önce bunu oku)
+## ⭐ Durum özeti · Alfa 1.1 (önce bunu oku)
 
-**✅ Bitenler**
-1. Hatalar: kumanda donması (R1 vb. basılı) · arenada yapışık "Rakip" zombisi · görünmez pencereyle takılı duraklatma · sekme dönüşünde görüntü bozulması (H) · mobil HUD pırpırı + panel kilidi (A) · açılış konuşması ile prologun üst üste binmesi · menü/kale müziğinin hiç çalmaması (`99e_fix10`)
-2. Karakter: kırbaç zinciri + sınıf taklası · silah tutuşları (yay ve arbalet göğse kilitli + iki kemik IK, dipçik omuzda; asa dik; 2H sol el) · Ateş Topu şarjı · uzuv incelmesi
-3. Dünya: dekor çarpışması + duvar arkası vuruş yok · engebeli arazi (yükseltilmiş odalar, platformlar, basamaklar) + gölgelendirme (AO, kenar taşı, kaya yığıntısı) · ışık harmanlaması · yaşayan Kül Kalesi (J)
-4. Oynanış: prolog (sinematik açılış → Kül Yolu → kale) · nihai beceriler (E) · 25/50. kat patron kartı (D) · seviye eğrisi (20 sonrası kademeli, 80 sonrası ciddi) + İlah kapısı (IV · İşkence 250. kat patronu) · VFX disiplini
-5. Arayüz/altyapı: dikey ince can şeridi + mobil ☰ çekmecesi · 3 katmanlı bildirim + Rally Ping · ağ (ping, enterpolasyon, Hz, P2P sabrı, STUN, PvP telafisi) · Android TV · hata kaydı + kayıt yedeği
+**Alfa 1.1'de gelenler:** destansı patron savaşları (`99z_boss11`) · Kül Mızrakçısı + Zincir Bekçisi seti + yeni sınıf Ayna Dansçısı (`99w_cls10`) · zor başlangıç, 15. kata kadar yarı tempo, 25. kata kadar yarı düşüş, son 5 kat ×2,6/×1,9 (`99x_bal11`) · eşya ×4 (`99zz_items11`) · yön bulma + dikili taşlar (`99y_nav11`) · kalede silah sırtta · 60 FPS korumaları (`99zz_perf11`). 1.0.7'den: tutuşlar, prolog, arazi, co-op etkinlikleri, oda sahibi göçü, açık dünya 4 kapı, Talim Alanı, ses ayarı, FXAA/anizotropi.
 
-**🟡 Kısmen (kalan kısım)**
-- Safari müzik (B): kod düzeltildi, iPad'de dinlenmeli · Diegetik arayüz (D): çerçeve/ikon/portre görselleri bekleniyor
-- Ağ (I): TURN sunucusu yok (simetrik NAT → röle 120–220 ms), saat farkı kalibrasyonu yok · TV (G): uzaktan kumanda ok tuşlarıyla menü
-- İskelet (§1): ayrı `waist`/`footL/R`, `LatheGeometry` gövde/uyluk · Arazi: uçurum, köprü, doğal kaya, rampada gövde eğimi
-- Prolog: sinematik kamera ve seslendirme · Mobil: `style.css` `!important` katman temizliği, tam z-index ölçeği · Güç dengesi Lv 1–20 (ölçüm testi önce)
+### 10 öneri (oyunu uçuracaklar)
+| # | Öneri | Durum |
+|---|---|---|
+| 1 | Destansı, fazlı patron savaşları | ✅ 1.1 |
+| 2 | Her sınıfa özgü beceri/animasyon kimliği | ✅ 1.1 (Mızrakçı, Bekçi, Dansçı) |
+| 3 | Zor ve ödüllendirici başlangıç eğrisi | ✅ 1.1 |
+| 4 | Co-op etkinlikleri ve toplanma işareti | ✅ 1.0.7 |
+| 5 | Açık dünyada 4 yön + Büyük Mahzen | ✅ 1.0.7 (parça akışı ⬜) |
+| 6 | Patron provası ve DPS kuklası | ✅ 1.0.7 |
+| 7 | Uber patron kademesi (IV üstü, özel ödül) | ⬜ |
+| 8 | Haftalık sezon görevleriyle patron rotasyonu | ⬜ |
+| 9 | Eşya kademe kırpması + ★T1 yer etiketi | ⬜ |
+| 10 | Üretimde olasılık tablosu + merhamet çubuğu | ⬜ |
 
-**✅ 2 Aralık sabah turu**
-- Seviye eğrisi bir tık daha zor (Sv 50 ×2, Sv 80 ×3,1, Sv 99 ×5,5) · 8× anizotropi + Yüksek profilde FXAA (`99o_gfx10`) · 11 yeni sentez ses (`99p_sfx10`)
-- Açık dünya 4 kapı + Büyük Mahzen (`99t_world10`) · Lanetli Sunak + Kül Yarığı + parti tecrübe bonusu (`99r_coop10`) · oda sahibi göçü (`99s_mig10`) · şarj pozu/nihai beceri online (`99q_netfx10`)
-- Ses ayarı: ayrı müzik/efekt kanalları ve kaydırıcıları, varsayılan müzik %60 · efekt %80 (`99v_vol10`)
-- Talim Alanı: 3 kukla + DPS sayacı + ganimetsiz patron provası (`99u_train10`) · ölüm kaydında uyarı halkalı vuruş "kaçınılabilirdi"
+### 10 eksik (kapanması gerekenler)
+| # | Eksik | Durum |
+|---|---|---|
+| 1 | Oda sahibi göçü gerçek 3+ cihazla doğrulanmadı | 🟡 |
+| 2 | TURN sunucusu yok (simetrik NAT → röle) | ⬜ ücretli hizmet |
+| 3 | Görsel varlıklar: panel çerçeveleri, ikonlar, patron portreleri | ⬜ Emre üretecek |
+| 4 | Açık dünyaya parti olarak girme | ⬜ |
+| 5 | Safari müzik/iPad gerçek cihaz testi | 🟡 |
+| 6 | Kayıt şeması göçü (yedek var) | 🟡 |
+| 7 | Firestore kuralları doğrulaması | ⬜ |
+| 8 | Erişilebilirlik (renk körlüğü, yazı boyutu) | ⬜ |
+| 9 | Hesap kurtarma / silme | ⬜ |
+| 10 | Nadir tek karelik çizim hatası (`isInterleavedBufferAttribute`) | 🟡 izleniyor |
 
-**⬜ Kalanlar**
-1. Açık dünyada parça akışı (kesintisiz büyük harita), dünya haritası, partide açık dünya senkronu
-2. Eşya kademe kırpması, ★T1 etiketi, üretim olasılık tablosu/merhamet çubuğu, Uber patron kademesi, ekonomi
-3. EKSIKLER ⬜ maddeleri (mimari #1–3, #9–13, #15, #20, #26–29, #32–33, #35, #39–40, #42, #44–45, #49)
-4. Oda sahibi göçü gerçek MQTT odasıyla en az 3 cihazda denenmeli (burada test edilemedi)
+### 10 optimizasyon (60 FPS'ten düşmemek)
+| # | Optimizasyon | Durum |
+|---|---|---|
+| 1 | Sekme dönüşünde DPR üst üste küçülmesi | ✅ 1.0.7 |
+| 2 | Kalite yöneticisi histerezisi + ısınma | ✅ 1.0.7 |
+| 3 | Mobilde etiket güncellemesi 30 Hz | ✅ 1.1 |
+| 4 | Patron yağmuru ≤ 14 halka, co-op dalgası tavan sınırlı | ✅ 1.1 |
+| 5 | Kasaba aktörleri LOD (24+ gizli, 5/20 Hz) | ✅ 1.0.7 |
+| 6 | Mini harita 5 Hz | ✅ (vardı) |
+| 7 | Anizotropi profil bazlı (2/4/8), FXAA yalnız Yüksek | ✅ 1.0.7 |
+| 8 | Zemini parça (chunk) başına tek mesh | ⬜ |
+| 9 | Dekorlarda `InstancedMesh` | ⬜ |
+| 10 | DOM hasar sayıları yerine WebGL atlası | ⬜ |
 
-**📱 Gerçek cihazda bakılacaklar**
-- iPad + DualShock: R1'i 10 sn basılı tut (donmamalı) · Safari'de menü müziği ilk dokunuşta, arka plandan dönünce sürmeli
-- Yeni karakter: açılış → prolog → kale sırası, tek müzik · Arbaletçi/Avcı tutuşu yakın çekimde
-- Telefon: 10 kez sekme/uygulama değiştir, görüntü bulanıklaşmamalı · dikey şerit ve ☰ çekmece
-- İki cihaz: parti çerçevesinde `P2P` ve ping; arenada rakipte zombi yok; G/D-pad sol ile toplanma işareti
-- Android TV: başlatıcıda afiş, kolla oynanış, kare hızı
+**📱 Gerçek cihazda bakılacaklar:** iPad + kumanda (R1 basılı, müzik) · yeni karakter (açılış → prolog → kale) · Mızrakçı/Dansçı yakın çekim · 50. kat patronunda fazlar ve sinema bantları · iki cihazda P2P ve oda sahibi göçü · Android TV.
 
 ---
 

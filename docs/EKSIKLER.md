@@ -60,7 +60,7 @@ Her madde aynı düzende yazıldı: **Durum** (bugün ne var), **Neden önemli**
 
 ---
 
-## Durum · Alfa 1.0.7 (2 Aralık 2026, sabah turu sonrası)
+## Durum · Alfa 1.1 (2 Aralık 2026)
 ✅ kapandı · 🟡 kısmen · ⬜ açık. Ayrıntı ve sıralı kalanlar: `docs/YAPILACAKLAR.md` en üstteki özet.
 
 | # | Durum | Not |
@@ -84,17 +84,18 @@ Her madde aynı düzende yazıldı: **Durum** (bugün ne var), **Neden önemli**
 | 17 | 🟡 | Diz/dirsek (1.0.6) + uzuv incelmesi; gövde profili yok |
 | 18 | ✅ | Yay/arbalet göğse kilitli + IK, asa dik, 2H sol el |
 | 19 | ✅ | Kırbaç zinciri, hazırlık-patlama-takip |
-| 20 | ⬜ | Düşman/patron görsel çeşitliliği |
+| 20 | 🟡 | Patronlara faz/sinematik (1.1); düşman model çeşitliliği yok |
 | 21 | 🟡 | Engebeli arazi + gölgelendirme; açık dünyada 4 yön + Büyük Mahzen; uçurum/köprü/parça akışı yok |
 | 22 | 🟡 | Sıcak/soğuk ışık, geçiş harmanlaması |
 | 23 | ✅ | Seviyeye bağlı VFX |
 | 24 | 🟡 | Patron kartı; diegetik çerçeveler görsel bekliyor |
-| 25 | 🟡 | Seviye eğrisi yeniden ayarlandı; Lv 1–20 güç dengesi yok |
-| 26–27 | ⬜ | Eşya özellikleri, üretim |
+| 25 | ✅ | Seviye eğrisi + Sv 30'a kadar zor başlangıç, otomatik saldırılar kapalı, 15. kata kadar yarı tempo |
+| 26 | 🟡 | Eşya çeşitliliği ×4 (1.908 taban, 328 benzersiz); özellik şişkinliği ayıklanmadı |
+| 27 | ⬜ | Üretim şeffaflığı |
 | 28 | 🟡 | Talim Alanı: 3 kukla + 5 sn DPS sayacı; off-meta denge ölçümü yok |
-| 29 | ⬜ | Ekonomi |
-| 30 | 🟡 | 25/50. kat patron kartı, ganimetsiz patron provası, ölüm kaydında "kaçınılabilirdi"; Uber kademe yok |
-| 31 | 🟡 | İlah kapısı (IV · İşkence 250. kat); oyun sonu döngüsü yok |
+| 29 | 🟡 | 25. kata kadar düşüş yarı; genel ekonomi ayarı yok |
+| 30 | ✅ | Fazlı sinematik patronlar, şok halkaları, kademeye göre mekanik; patron kartı, prova; Uber kademe ⬜ |
+| 31 | 🟡 | İlah kapısı + son 5 kat mitik/build şartı; oyun sonu döngüsü yok |
 | 32–33 | ⬜ | Parti ölçekleme, ölüm cezası |
 | 34 | ✅ | Dekor çarpışması, ulaşılabilirlik güvencesi, duvar arkası vuruş yok |
 | 35 | ⬜ | Düşman yapay zekâsı |

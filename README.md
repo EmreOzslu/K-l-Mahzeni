@@ -5,13 +5,13 @@ Diablo ve Path of Exile ruhunda: 250 katlık mahzen, ganimet, build, online part
 
 **[▶ Tarayıcıda oyna](https://emreozslu.github.io/K-l-Mahzeni/)** · **[⬇ Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk)** · [Sürüm notları](docs/CHANGELOG.md)
 
-Sürüm **Alfa 1.0.7** · Sezon **Kül Yağmurları S1**
+Sürüm **Alfa 1.1** · Sezon **Kül Yağmurları S1**
 
 ---
 
 ## Oyun
 - **250 kat, 50 diyar.** Harita tipi her 5 katta değişir (yıkık tapınak, kara orman, ölü şehir, terk köy, derin mağara…). Her diyarın son katı çok kısımlı devasa bir haritadır; patron katlarında geniş arenalar vardır.
-- **5 sınıf, derin gelişim.** Kül Şövalyesi, Fırtına Cadısı, Gölge Avcısı, Kan Rahibi, Demir Arbaletçi. Beceriler, pasif ağaç, mühürler, kural değiştiren benzersiz eşyalar, üretim tezgâhı, dünya kademeleri.
+- **8 sınıf, derin gelişim.** Kül Şövalyesi, Fırtına Cadısı, Gölge Avcısı, Kan Rahibi, Demir Arbaletçi, Kül Mızrakçısı, Zincir Bekçisi, Ayna Dansçısı. Beceriler, pasif ağaç, mühürler, kural değiştiren benzersiz eşyalar, üretim tezgâhı, dünya kademeleri.
 - **Online.** 5 haneli oda koduyla 4 kişiye kadar parti; kat inişi, arena ve kaleye dönüş için parti oylaması; Kül Arenası'nda PvP.
 - **Hesap ve bulut kaydı.** İsteğe bağlı; karakterler cihazlar arasında taşınır.
 - **Her cihazda.** Dokunmatik (yatay ve dikey, tek el modu), kumanda (iPad dahil), klavye-fare. 60 FPS kilidi.
@@ -31,7 +31,7 @@ python3 tools/qa.py              # otomatik duman testi (Playwright)
 ```
 
 ```
-src/js/      119 oyun modülü (ada göre sıralı birleşir) → docs/MODULES.md
+src/js/      144 oyun modülü (ada göre sıralı birleşir) → docs/MODULES.md
 src/         style.css, template.html
 tools/       build.py (derleyici), qa.py (test)
 vendor/      three.js r128

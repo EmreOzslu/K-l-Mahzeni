@@ -2,6 +2,17 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.1 · Destansı Patronlar
+
+- **Destansı patron savaşları** · Sinematik giriş (sinema bantları, ağır çekim, isim kartı), 3–4 faz, faz geçişinde takla gerektiren şok halkaları; kademe arttıkça yardımcı çağırma, kül yağmuru ve öfke fazı.
+- **Yeni ve yenilenen sınıflar** · Kül Rahibesi artık **Kül Mızrakçısı** (uzun mızrak); Zincir Bekçisi kendi zincirli gürz setine kavuştu; yeni sınıf **Ayna Dansçısı** (çift hilal bıçak, yansımalar). Her birine 12 özel beceri, özel animasyonlar ve 5 nihai beceri.
+- **Zor başlangıç** · Sv 30'a kadar hasar %60'tan başlar, otomatik Kül Mızrağı ve Tanrı Çağrısı kapalı: düşmanlar artık kendiliğinden ölmez. 15. kata kadar mahzen temposu yarı, 25. kata kadar düşmanlardan eşya düşüşü yarı.
+- **Son beş kat** · En zor kademede 246–250. katlarda düşmanlar ×2,6 can, ×1,9 hasar: mitik eşya ve doğru build olmadan geçilmez.
+- **Eşya çeşitliliği ×4** · 1.908 taban eşya (Kadim, Kararmış, Külden Dövülme türevleri) ve 328 benzersiz (yankı türevleri).
+- **Yön bulma** · Geçit Taşı ve kat çıkışı ışık sütunuyla işaretli, mini haritada nabız atan hedef ve kenar oku; kalede 5 bölge arasında ışınlayan dikili taşlar.
+- **Güvenli bölge** · Kalede silah sırta alınır, mahzende ele döner.
+- **60 FPS** · Mobilde etiket güncellemesi yarıya indi, patron yağmuru ve co-op dalgaları sınırlı.
+
 ## Alfa 1.0.7 · Yaşayan Kale
 
 - **Yaşayan Kül Kalesi** · 30'a kadar canlı aktör: nöbet tutan ve devriye gezen muhafızlar, sandık taşıyan işçiler, ateş başında ısınan sığınmacılar, köpekler (sevebilirsin), atlar, fareler, kuzgunlar. Yanlarından geçerken sana göre konuşurlar. Demirci örse vurur, Simyacı karıştırır, Okültist rün küresine odaklanır; yaklaşınca sana dönerler. Devirdiğin her bölge patronunun sancağı meydanda.

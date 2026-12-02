@@ -1,14 +1,14 @@
 # HANDOFF · Kül Mahzeni
 
 Bu belge projeyi devralan kişi ya da yapay zekâ içindir: okuduktan sonra soru sormadan çalışmaya başlayabilmelisin.
-Sürüm: **Alfa 1.0.7** (+ sürüm numarası artırılmadan yapılan düzeltmeler, §9). Kullanıcı: **Emre**. Ona **Türkçe** yaz.
+Sürüm: **Alfa 1.1** (+ sürüm numarası artırılmadan yapılan düzeltmeler, §9). Kullanıcı: **Emre**. Ona **Türkçe** yaz.
 
 | Belge | Ne için |
 |---|---|
 | `docs/HANDOFF.md` | (bu dosya) mimari, iş akışı, kurallar, kararlar |
 | `docs/YAPILACAKLAR.md` | öncelikli yol haritası (P0–P3), kabul ölçütleri, ✅/🟡/⬜ durumları |
 | `docs/EKSIKLER.md` | 50 maddelik eksik analizi (mimari, performans, görsel, denge, içerik, mobil, online) |
-| `docs/MODULES.md` | 119 modülün tek satırlık haritası (otomatik üretilir) |
+| `docs/MODULES.md` | 144 modülün tek satırlık haritası (otomatik üretilir) |
 | `docs/CHANGELOG.md` | sürüm notları (oyun içi "Yenilikler"den otomatik üretilir) |
 | `docs/FIRESTORE_RULES.md` | Firebase güvenlik kuralları, kopyala-yapıştır |
 
@@ -25,7 +25,7 @@ Diablo / Path of Exile tarzı izometrik aksiyon RPG; tamamen Türkçe. **Vanilla
 
 ## 2. Depo düzeni
 ```
-src/js/NN_ad.js     119 modül; ada göre sıralı birleşir (yükleme sırası = dosya sırası)
+src/js/NN_ad.js     144 modül; ada göre sıralı birleşir (yükleme sırası = dosya sırası)
 src/style.css       tüm stiller (tek dosya)
 src/template.html   sayfa iskeleti: /*CSS*/ ve /*JS*/ yer tutucuları
 tools/build.py      derleyici (aşağıda)
@@ -77,6 +77,7 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 | Online | `12_net` (P2P, `ps` paketi), `12b_room` (MQTT oda), `12c_party` (oylama `rcAsk`, enterpolasyon), `18_km2` (arena), `81_online`, `86_net10` |
 | Hesap, kayıt | `10_main` (kayıt), `72_account` (Firebase), `51_cloud` (Gist) |
 | Ön yüz, sürüm | `73_front` (başlık, yaratma), `27_v103` (`KMVER` + sürüm notları) |
+| 1.1 modülleri | `99w_cls10` (Mızrakçı/Bekçi/Dansçı becerileri, silah modelleri `spear/flail/blades`), `99x_bal11` (erken oyun, tempo, düşüş, son 5 kat, silah sırtta), `99y_nav11` (ışık sütunu, mini harita hedefi, dikili taşlar), `99z_boss11` (fazlar, sinematik), `99zz_items11` (eşya ×4), `99zz_perf11`. |
 | 1.0.7 modülleri | `92_fix10` (panel kilidi, iOS müzik kilidi), `93_anim10` (kırbaç, sınıf taklası), `94_grip10` (silah tutuşları, Ateş Topu şarjı `CHGSK10`), `95_col10` (dekor çarpışması + `colFix10` ulaşılabilirlik güvencesi, duvar arkası vuruş), `97_net10` (ping, uyarlanır enterpolasyon, P2P sabır/yeniden deneme, PvP gecikme telafisi), `98_town10` (yaşayan kale, görev verenler `tq10`), `99_vfx10` (seviyeye bağlı VFX), `99b_capstone10` (nihai beceriler), `99c_wpboss10` (25/50 patron kartı). Sekme dönüşü: `69_fps` (`dprBase10`, ısınma, histerezis). |
 
 ## 6. Online ve hesap
