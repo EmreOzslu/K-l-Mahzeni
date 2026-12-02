@@ -1,7 +1,7 @@
 /* ================= 1.0.7+ · Engebeli arazi: zindan katlarında deterministik yükseklik alanı (yükseltilmiş odalar, tapınak platformları, koridora inen basamaklar).
    Karolar yükselir, duvarlar komşu zemin kadar uzar; karakterler, düşmanlar, dekor, ganimet, kan izi, uyarı halkaları ve efektler zemine oturur.
    Çarpışma 2B kalır (oynanış değişmez). Kale, arena, patron katları ve açık dünya düz kalır. Math.random kullanılmaz → online'da herkes aynı araziyi görür ================= */
-const TER10={step:.21,q:.07};
+const TER10={step:.21,q:.07};const TCOL10=new THREE.Color();
 function terOk10(z){return z&&z.kind==='dungeon'&&!z.pvp&&!z.boss&&!z.world&&!z.sea&&z.grid&&z.rooms&&z.rooms.length>=3;}
 function terGen10(z){z.h10=null;if(!terOk10(z))return;const W=z.W,H=z.H,L=new Float32Array(W*H),sd=((z.seed|0)^(z.floor*7919))|0;
  z.rooms.forEach((r,i)=>{if(i===0||r.pool||r.circ||!r.w||!r.h)return;const hv=hash2(i,77,sd);const lv=hv<.42?0:hv<.78?.42:.84;
@@ -22,10 +22,20 @@ function gY10(x,z,zone){const Zn=zone||Z;if(!Zn||!Zn.h10)return 0;const fx=x-.5,
   const nb=(x,y)=>{let h=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const v=terCell10(z,x+i,y+j);if(v>h)h=v;}return h;};
   for(const o of z.group.children){if(!o.isInstancedMesh||!o.count)continue;const g=o.geometry,pr=g&&g.parameters;const isFloor=pr&&pr.height===.6&&pr.width===1;const isWall=o.material===M.wall||o.material===M.cap;
    for(let k=0;k<o.count;k++){o.getMatrixAt(k,m);m.decompose(p,q,s);const cx=Math.floor(p.x),cy=Math.floor(p.z);
-    if(isFloor){const h=terCell10(z,cx,cy);if(h>0){s.y=(.6+h)/.6;p.y=(h-.6)/2;}else continue;}
+    if(isFloor){const h=terCell10(z,cx,cy);let ao=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=terCell10(z,cx+dx,cy+dy);if(n>h)ao+=Math.min(.6,n-h);}
+     if(o.instanceColor&&(h>0||ao>0)){o.getColorAt(k,TCOL10);TCOL10.multiplyScalar((1+h*.09)*(1-Math.min(.42,ao*.38)));o.setColorAt(k,TCOL10);o.instanceColor.needsUpdate=true;}
+     if(h>0){s.y=(.6+h)/.6;p.y=(h-.6)/2;}else{continue;}}
     else if(isWall){const h=nb(cx,cy);if(h<=0)continue;p.y+=h;}
     else{const h=gY10(p.x,p.z,z);if(h<=0)continue;p.y+=h;}
-    m.compose(p,q,s);o.setMatrixAt(k,m);}o.instanceMatrix.needsUpdate=true;if(o.computeBoundingSphere)o.computeBoundingSphere();}}catch(e){console.warn('ter10',e);z.h10=null;}};}
+    m.compose(p,q,s);o.setMatrixAt(k,m);}o.instanceMatrix.needsUpdate=true;if(o.computeBoundingSphere)o.computeBoundingSphere();}
+  terEdges10(z,M);}catch(e){console.warn('ter10',e);z.h10=null;}};}
+/* basamak/platform kenarı: koyu taş kenarlık (yükseklik okunur), büyük düşüşün dibinde kaya yığıntısı */
+function terEdges10(z,M){const W=z.W,H=z.H,lips=[],rocks=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const h=terCell10(z,x,y);if(h<=0)continue;
+  for(const[dx,dy,ry]of[[1,0,Math.PI/2],[-1,0,Math.PI/2],[0,1,0],[0,-1,0]]){const n=terCell10(z,x+dx,y+dy);if(n<0||n>=h-.05)continue;lips.push([x+.5+dx*.47,h,y+.5+dy*.47,ry]);
+   if(h-n>=.4&&hash2(x*3+dx,y*3+dy,z.floor||1)<.35)rocks.push([x+.5+dx*.75,n,y+.5+dy*.75,hash2(x,y,9)*6.28,.18+(h-n)*.22]);}}
+ const m=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0),c=new THREE.Color();
+ if(lips.length){const im=new THREE.InstancedMesh(RG.box,M.cap,lips.length);lips.forEach(([x,h,y,ry],k)=>{q.setFromAxisAngle(Y,ry);p.set(x,h-.015,y);s.set(1.02,.07,.09);m.compose(p,q,s);im.setMatrixAt(k,m);c.setRGB(.5,.46,.42);im.setColorAt(k,c);});im.userData.ter10=1;z.group.add(im);}
+ if(rocks.length){const im=new THREE.InstancedMesh(RG.oct||RG.sph,M.wall,rocks.length);rocks.forEach(([x,h,y,r,sc],k)=>{q.setFromAxisAngle(Y,r);p.set(x,h+sc*.25,y);s.set(sc*1.3,sc*.7,sc);m.compose(p,q,s);im.setMatrixAt(k,m);c.setRGB(.55,.5,.46);im.setColorAt(k,c);});im.userData.ter10=1;z.group.add(im);}}
 /* her kare: nesnenin kodca konan yüksekliği + zemin; başka kod yüksekliği yeniden yazarsa onu taban alır (zıplama/sallanma ile çakışmaz) */
 function terLift10(o,zone){if(!o||!o.position)return;const u=o.userData;const g=gY10(o.position.x,o.position.z,zone);
  if(u.w10===undefined||o.position.y!==u.w10)u.b10=o.position.y;const y=u.b10+g;o.position.y=y;u.w10=y;}

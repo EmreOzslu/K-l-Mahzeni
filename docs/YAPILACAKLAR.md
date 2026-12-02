@@ -182,6 +182,7 @@ Sorun: küt/robotik hareket, "kule" siluet, silah tek elde sopa gibi, ayak cübb
 
 ## P1 — 3B engebeli arazi, merdivenler, kutu/labirent hissini kırma — 🟡
 - ✅ (`99j_terrain10.js`) Zindan katlarında deterministik yükseklik alanı: odaların ~%58'i 0,42/0,84 yükseltilmiş, büyük odalarda +0,42 tapınak platformu, aradaki geçişlerde 0,21'lik basamaklar; karolar yükselir, duvarlar/sütunlar komşu zemin kadar uzar; oyuncu, düşman, uzak oyuncu, dekor, ganimet, kan izi, uyarı halkası, efekt ve ışıklar zemine oturur (`gY10`). Çarpışma 2B (oynanış aynı). Kale, arena, patron katı, açık dünya düz.
+- ✅ Gölgelendirme: yükselen zemin hafif aydınlık, basamak/platform diplerinde ortam gölgesi (AO), basamak kenarlarında koyu taş kenarlık, büyük düşüşlerin dibinde kaya yığıntısı.
 - ⬜ Rampada gövde eğimi/adım uyumu, uçurum ve köprüler, dış mekân doğal kaya yüzleri, doku katmanlama (aşağıdaki şartname).
 Hedef: `06_world.js`, `24_layouts.js`, `24b_regions.js`, `75_biomes.js`, `84_regions2.js`, `41_props.js`, `30_tex.js`
 

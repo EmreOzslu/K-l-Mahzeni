@@ -146,5 +146,5 @@
 | `99g_port10.js` | 1.0.7+ · Dikey mobil: büyük can/kaynak küreleri yerine profil kartı ile harita arasında ince şerit; harita küçülür → üst HUD ekranın ~%10'u | 1 |
 | `99h_ntf10.js` | 1.0.7+ · Üç katmanlı bildirim + Parti toplanma işareti (Rally Ping) | 5 |
 | `99i_safe10.js` | 1.0.7+ · Güvenlik ağı: cihazdaki hataları yakala (Ayarlar → "Hata kaydını kopyala"), kayıt bozulursa son sağlam yedekten yükle | 2 |
-| `99j_terrain10.js` | 1.0.7+ · Engebeli arazi: zindan katlarında deterministik yükseklik alanı (yükseltilmiş odalar, tapınak platformları, koridora inen basamaklar). | 4 |
+| `99j_terrain10.js` | 1.0.7+ · Engebeli arazi: zindan katlarında deterministik yükseklik alanı (yükseltilmiş odalar, tapınak platformları, koridora inen basamaklar). | 6 |
 | `99k_prolog10.js` | 1.0.7+ · Oynanabilir prolog (~2 dk): yeni karakter Kül Yolu geçidinde başlar → tek yavaş düşman → telgraflı ağır düşmana takla → kale kapısı → kesintisiz Kül Kalesi. | 3 |
