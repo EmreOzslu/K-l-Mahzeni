@@ -16920,7 +16920,7 @@ setTimeout(()=>{try{const t=document.createElement('button');t.id='lang12';t.typ
 /* ================= Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları)
    Eşya (taban/kademe/nadirlik/türev renk varyantı), beceri (sınıf başına), sınıf amblemi, para/malzeme, görev işaretleri, patron portreleri,
    düşman bestiyeri, dünya haritası, envanter nadirlik çerçeveleri, panel dokusu. Görsel yüklenemezse eski vektör ikonlara düşer. ================= */
-const IC12={b:'assets/ic12/',u:'assets/ui12/',on:SET.ic12!==false,
+const IC12={b:'assets/ic12/',u:'assets/ui12/',on:SET.ic12===true,
  m:{w:[4,4],a:[4,4],cur:[4,4],u1:[4,4],sk1:[4,4],sp:[4,4],misc:[4,4],wp2:[5,5],skm:[5,5],skd:[5,5],gem:[5,6],acc:[5,6],ban:[4,5],en:[5,5],st:[3,4],cls:[2,4],poi:[3,4],set:[3,4],pas:[5,5],u2:[5,5],craft:[5,5]}};
 function h12(s){s=String(s||'');let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function ic12Svg(sh,i,f,sz){const d=IC12.m[sh];if(!d)return'';const[R,C]=d,r=Math.floor(i/C),c=i%C,S=sz||24;
