@@ -1,7 +1,7 @@
 /* ================= Alfa 1.2 · Oyun sonu döngüsü
    • Uber kademe: 250. katı bir kez geçen, Kül Kalesi'ndeki Uber Sunağı'ndan son patronu ×3 can, ×1,6 hasar ile çağırır; garanti mitik + Uber Nişanı
    • Haftalık rotasyon: her hafta bir bölge patronu "haftanın patronu"; o hafta ilk yenişte ek ödül (eşsiz + kor + altın)
-   • ★T1: en üst %15'lik dilimde atılmış özelliği olan eşya yerde ve ipucunda ★ ile işaretlenir
+   • ★T1 yer etiketi 60_final.js'te zaten vardı (burada tekrar eklenmez)
    • Kademe kırpması: 20+ eşya seviyesinde, en yüksek kademenin 2 altındaki tabanlar artık düşmez
    • Üretim tezgâhında seçili etiketin isabet olasılığı tablosu (merhamet: 5 Parıltı → garanti, zaten vardı) ================= */
 PERSIST.push('uber12','wk12');
@@ -25,8 +25,7 @@ function openUber12(){const wb=weekBoss12(),done=P.wk12&&P.wk12['w'+weekNo()];co
  <div class="row" style="gap:8px;margin-top:12px;justify-content:center"><button class="btn pri" data-u12 ${uberOk12()?'':'disabled'}>Uber'e gir</button><button class="btn" data-u12x>Kapat</button></div></div>`,o=>{o.querySelector('[data-u12]').onclick=()=>{modalClose();enterUber12();};o.querySelector('[data-u12x]').onclick=modalClose;});}
 /* ---- ★T1 ---- */
 function t1Of12(it){if(!it||it.kind!=='gear'||!it.mods)return 0;let n=0;for(const m of it.mods){const a=AFFK[m.k];if(!a||typeof m.v!=='number'||a.b===a.a)continue;const tm=tierM(it.il,a.p)||1;if((m.v/tm-a.a)/(a.b-a.a)>=.85)n++;}return n;}
-{const _lt=labelText;labelText=function(it){const s=_lt.apply(this,arguments);try{return t1Of12(it)>0?'★ '+s:s;}catch(e){return s;}};}
-{const _th=tipHTML;tipHTML=function(it){let h=_th.apply(this,arguments);try{const n=t1Of12(it);if(n&&!it.unid)h+=`<div style="color:#ffd860;font-size:11px">★ ${n} özellik en üst dilimde (T1)</div>`;}catch(e){}return h;};}
+/* ★T1 etiketi 60_final.js'te (hasT1) zaten var: yerde ve ipucunda gösteriliyor */
 /* ---- kademe kırpması ---- */
 {const _mg=makeGear;makeGear=function(il,rar,slot){if(il>=20&&rar!==4&&rar!==5){const tmx=Math.min(4,Math.floor(il/10));for(let i=0;i<4;i++){const it=_mg.apply(this,arguments);if((it.bt||0)>=tmx-2||i===3)return it;}}return _mg.apply(this,arguments);};}
 /* ---- üretim olasılık tablosu ---- */

@@ -27,7 +27,7 @@ XTICK.push(dt=>{if(!NTF10.pings.length){if(NTF10.arrow)NTF10.arrow.style.display
  RPV10.set(best.x,1,best.z).project(camera);const sx=(RPV10.x+1)/2*innerWidth,sy=(1-RPV10.y)/2*innerHeight,m=28;const off=RPV10.z>1||sx<m||sy<m||sx>innerWidth-m||sy>innerHeight-m;
  if(!off){a.style.display='none';return;}const cx=innerWidth/2,cy=innerHeight/2;let dx=sx-cx,dy=sy-cy;if(RPV10.z>1){dx=-dx;dy=-dy;}const k=Math.min((cx-m)/Math.max(1,Math.abs(dx)),(cy-m)/Math.max(1,Math.abs(dy)));
  a.style.display='block';a.style.left=(cx+dx*k)+'px';a.style.top=(cy+dy*k)+'px';a.style.transform=`translate(-50%,-50%) rotate(${Math.atan2(dy,dx)}rad)`;});
-/* girişler: klavye G · kumanda D-pad sol (eski süper çarkı) · dokunmatik: partideyken harita altındaki küçük düğme */
-addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||PANEL||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;if(e.code==='KeyG')rallyPing10();});
+/* girişler: klavye V · kumanda D-pad sol (eski süper çarkı) · dokunmatik: partideyken harita altındaki küçük düğme */
+addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||PANEL||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;if(e.code==='KeyV')rallyPing10();});
 saRing=function(){if(MODE==='play'&&!PANEL&&Z&&Z.kind!=='town')rallyPing10();};
 setInterval(()=>{try{let b=$('#rpb10');const show=NET.on&&MODE==='play'&&document.body.classList.contains('mob')&&Z&&Z.kind!=='town';if(!b){if(!show)return;b=document.createElement('button');b.id='rpb10';b.className='dia';b.setAttribute('aria-label','Toplanma işareti');b.textContent='⬥';b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();rallyPing10();});document.body.appendChild(b);}b.style.display=show?'':'none';}catch(e){}},1000);
