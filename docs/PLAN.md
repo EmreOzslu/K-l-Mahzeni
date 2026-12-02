@@ -22,6 +22,7 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 2. **K5 kalanı + K6 kalanı**: `kx.py pk K5` / `pk K6` ile yapılmayanları seç.
 3. **K7 sonrası**: büyücü duruşları ve sınıfa göre postür (hata 8'in kalanı), `tools/pose.py` ile yakın çekim.
 4. K8 → K9 → K10.
+5. **Alfa 1.3 (K11)**: fikirlerin kararları ve önerilen dört maddelik paket `docs/ALFA13_FIKIRLER.md` içinde; paket onaylanınca bu sayfaya K11 satırı eklenir.
 
 ## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
 | # | Sorun | İpucu |
