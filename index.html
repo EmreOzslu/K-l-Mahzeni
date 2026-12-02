@@ -11224,7 +11224,7 @@ function heroBuild(r,o){const H=hg(),S=HSTY[o.cls]||HSTY.merc,mats=[];
   /* omuz bağlantısı / yaka */add(r.chest,[PT(H.tor,0,.6,-.08,Math.PI/2+.25,0,0,.2,.12,.08)],CM);}
  r.hero=1;r.hairM=hairM;r.mats.push(...mats.filter(m=>m&&m.emissive&&!m.alphaMap));r.heroT=0;r.capeV=0;
  return r;}
-{const _br2=buildRig;buildRig=function(o){const r=_br2(o);if(!o||!o.hero||o.rig!=='hum'||LOW||SET.q==='low')return r;try{heroBuild(r,o);if(o.cls)heroShield(r,o.cls);}catch(e){console.warn('hero',e);}return r;};}
+{const _br2=buildRig;buildRig=function(o){const r=_br2(o);if(!o||!o.hero||o.rig!=='hum')return r;/* düşük kalitede de kahraman gövdesi: eski basit karakter görünmesin */try{heroBuild(r,o);if(o.cls)heroShield(r,o.cls);}catch(e){console.warn('hero',e);}return r;};}
 /* ikincil hareket: pelerin rüzgârı, tabard salınımı, saç */
 {const _ar=animRig;animRig=function(r,dt,s){_ar(r,dt,s);if(!r.hero)return;r.heroT+=dt;const sp=clamp(s.spd/2.4,0,1),T=r.heroT;r.capeV=lerp(r.capeV,sp,Math.min(1,dt*3));const lL=r.legL?r.legL.rotation.x:0,lR=r.legR?r.legR.rotation.x:0;
  if(r.cape){const g=r.cape.geometry,P=g.attributes.position,B=r.cape.userData.base;for(let i=0;i<P.count;i++){const y=B[i*3+1],x=B[i*3],t=-y/1.06;const lift=r.capeV*.55*t*t+(.04+r.capeV*.06)*t*Math.sin(T*(3+r.capeV*5)+x*6+t*4);P.array[i*3+2]=B[i*3+2]-lift-t*.06;P.array[i*3+1]=y+lift*.25*t;P.array[i*3]=x+Math.sin(T*2.3+t*3)*.02*t;}P.needsUpdate=true;g.computeVertexNormals();}
@@ -13920,7 +13920,7 @@ function heroDetail(r,o){const H=hg(),S=HSTY[o.cls]||HSTY.merc,cc=(CLASSES[o.cls
   if(o.cls==='avci')add(hd,[PT(H.box,.12,.02,.1,0,.4,0,.004,.08,.03)],lea);}
  if(rar>=4&&r.chest){const aura=[];for(let i=0;i<5;i++)aura.push(PT(H.torT,0,.1+i*.12,0,Math.PI/2,0,0,.29,.25,.25));add(r.chest,aura,new THREE.MeshBasicMaterial({color:rar>=5?0x3dffd0:0xd4a35a,transparent:true,opacity:.18,depthWrite:false,blending:THREE.AdditiveBlending}));}
 }
-{const _br=buildRig;buildRig=function(o){const r=_br(o);try{if(r&&r.hero&&o&&o.hero&&!LOW&&SET.q!=='low')heroDetail(r,o);}catch(e){console.warn('heroDetail',e);}return r;};}
+{const _br=buildRig;buildRig=function(o){const r=_br(o);try{if(r&&r.hero&&o&&o.hero)heroDetail(r,o);}catch(e){console.warn('heroDetail',e);}return r;};}
 /* ---- 2) Android Chrome (web) = APK gibi: seçim/uzun basma yok, çekip-yenileme yok, tam ekran + yatay kilit, titreşim, adres çubuğu oynamalarına dayanıklı ---- */
 const AND_WEB=/Android/i.test(navigator.userAgent)&&!IS_APK;
 if(AND_WEB){document.documentElement.classList.add('andweb');
@@ -15849,8 +15849,10 @@ let KILL11=0;{const _ke=killEnemy;killEnemy=function(){KILL11++;try{return _ke.a
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&z&&z.kind==='dungeon'&&P&&P.tier>=TIERS.length-1&&z.floor>=MAXFLOOR-4&&!e.pvp&&!e.dummy10){e.max*=2.6;e.hp=e.max;e.dmg=(e.dmg||0)*1.9;e.end11=1;}}catch(x){}return e;};}
 {const _ef=enterFloor;enterFloor=function(f){const r=_ef.apply(this,arguments);try{if(Z&&Z.floor>=MAXFLOOR-4&&P.tier>=TIERS.length-1)after(1.2,()=>{banner('SON BEŞ KAT','Düşmanlar ×2,6 can · ×1,9 hasar — mitik eşya ve doğru build olmadan geçilmez');try{sfx('roar');}catch(e){}});}catch(e){}return r;};}
 /* 6) Güvenli bölgede (kale) silah sırtta; mahzende ele döner */
-const WB11={p:new THREE.Vector3(.02,.28,-.2),q:new THREE.Quaternion().setFromEuler(new THREE.Euler(.15,0,2.4))};
-function wBack11(r,W,on,side){if(!W)return;const u=W.userData;if(on){if(!u.home11)u.home11=W.parent;if(W.parent!==r.chest){r.chest.add(W);}W.position.set(WB11.p.x+(side||0)*.14,WB11.p.y,WB11.p.z);W.quaternion.copy(WB11.q);if(side)W.rotateZ(.5*side);}
+/* silahın kendi ekseni +z (kabzadan uca). Sırtta: kabza sağ omuz üstünde, uç sol kalçaya doğru aşağı, gövdenin arkasında (göğüs-yerel z<0) */
+const WB11={p:new THREE.Vector3(.12,.42,-.26),q:new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-.55).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2))};
+const WQ11=new THREE.Quaternion();
+function wBack11(r,W,on,side){if(!W)return;const u=W.userData;if(on){if(!u.home11)u.home11=W.parent;if(W.parent!==r.chest){r.chest.add(W);}W.position.set(side?-WB11.p.x:WB11.p.x,WB11.p.y,WB11.p.z-(side?.05:0));W.quaternion.copy(WB11.q);if(side)W.quaternion.premultiply(WQ11.set(0,0,Math.sin(.55),Math.cos(.55)));}
  else if(u.home11&&W.parent===r.chest){u.home11.add(W);W.position.set(0,0,0);W.rotation.set(u.rx10||0,0,0);}}
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);try{if(!r||!r.weapon||!r.chest||!r.knee10)return;const safe=typeof MODE!=='undefined'&&MODE==='play'&&Z&&Z.kind==='town';wBack11(r,r.weapon,safe,0);if(r.weaponL10)wBack11(r,r.weaponL10,safe,-1);}catch(e){}};}
 

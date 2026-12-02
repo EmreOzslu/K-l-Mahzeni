@@ -18,7 +18,9 @@ let KILL11=0;{const _ke=killEnemy;killEnemy=function(){KILL11++;try{return _ke.a
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&z&&z.kind==='dungeon'&&P&&P.tier>=TIERS.length-1&&z.floor>=MAXFLOOR-4&&!e.pvp&&!e.dummy10){e.max*=2.6;e.hp=e.max;e.dmg=(e.dmg||0)*1.9;e.end11=1;}}catch(x){}return e;};}
 {const _ef=enterFloor;enterFloor=function(f){const r=_ef.apply(this,arguments);try{if(Z&&Z.floor>=MAXFLOOR-4&&P.tier>=TIERS.length-1)after(1.2,()=>{banner('SON BEŞ KAT','Düşmanlar ×2,6 can · ×1,9 hasar — mitik eşya ve doğru build olmadan geçilmez');try{sfx('roar');}catch(e){}});}catch(e){}return r;};}
 /* 6) Güvenli bölgede (kale) silah sırtta; mahzende ele döner */
-const WB11={p:new THREE.Vector3(.02,.28,-.2),q:new THREE.Quaternion().setFromEuler(new THREE.Euler(.15,0,2.4))};
-function wBack11(r,W,on,side){if(!W)return;const u=W.userData;if(on){if(!u.home11)u.home11=W.parent;if(W.parent!==r.chest){r.chest.add(W);}W.position.set(WB11.p.x+(side||0)*.14,WB11.p.y,WB11.p.z);W.quaternion.copy(WB11.q);if(side)W.rotateZ(.5*side);}
+/* silahın kendi ekseni +z (kabzadan uca). Sırtta: kabza sağ omuz üstünde, uç sol kalçaya doğru aşağı, gövdenin arkasında (göğüs-yerel z<0) */
+const WB11={p:new THREE.Vector3(.12,.42,-.26),q:new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-.55).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2))};
+const WQ11=new THREE.Quaternion();
+function wBack11(r,W,on,side){if(!W)return;const u=W.userData;if(on){if(!u.home11)u.home11=W.parent;if(W.parent!==r.chest){r.chest.add(W);}W.position.set(side?-WB11.p.x:WB11.p.x,WB11.p.y,WB11.p.z-(side?.05:0));W.quaternion.copy(WB11.q);if(side)W.quaternion.premultiply(WQ11.set(0,0,Math.sin(.55),Math.cos(.55)));}
  else if(u.home11&&W.parent===r.chest){u.home11.add(W);W.position.set(0,0,0);W.rotation.set(u.rx10||0,0,0);}}
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);try{if(!r||!r.weapon||!r.chest||!r.knee10)return;const safe=typeof MODE!=='undefined'&&MODE==='play'&&Z&&Z.kind==='town';wBack11(r,r.weapon,safe,0);if(r.weaponL10)wBack11(r,r.weaponL10,safe,-1);}catch(e){}};}

@@ -153,7 +153,7 @@ function heroBuild(r,o){const H=hg(),S=HSTY[o.cls]||HSTY.merc,mats=[];
   /* omuz bağlantısı / yaka */add(r.chest,[PT(H.tor,0,.6,-.08,Math.PI/2+.25,0,0,.2,.12,.08)],CM);}
  r.hero=1;r.hairM=hairM;r.mats.push(...mats.filter(m=>m&&m.emissive&&!m.alphaMap));r.heroT=0;r.capeV=0;
  return r;}
-{const _br2=buildRig;buildRig=function(o){const r=_br2(o);if(!o||!o.hero||o.rig!=='hum'||LOW||SET.q==='low')return r;try{heroBuild(r,o);if(o.cls)heroShield(r,o.cls);}catch(e){console.warn('hero',e);}return r;};}
+{const _br2=buildRig;buildRig=function(o){const r=_br2(o);if(!o||!o.hero||o.rig!=='hum')return r;/* düşük kalitede de kahraman gövdesi: eski basit karakter görünmesin */try{heroBuild(r,o);if(o.cls)heroShield(r,o.cls);}catch(e){console.warn('hero',e);}return r;};}
 /* ikincil hareket: pelerin rüzgârı, tabard salınımı, saç */
 {const _ar=animRig;animRig=function(r,dt,s){_ar(r,dt,s);if(!r.hero)return;r.heroT+=dt;const sp=clamp(s.spd/2.4,0,1),T=r.heroT;r.capeV=lerp(r.capeV,sp,Math.min(1,dt*3));const lL=r.legL?r.legL.rotation.x:0,lR=r.legR?r.legR.rotation.x:0;
  if(r.cape){const g=r.cape.geometry,P=g.attributes.position,B=r.cape.userData.base;for(let i=0;i<P.count;i++){const y=B[i*3+1],x=B[i*3],t=-y/1.06;const lift=r.capeV*.55*t*t+(.04+r.capeV*.06)*t*Math.sin(T*(3+r.capeV*5)+x*6+t*4);P.array[i*3+2]=B[i*3+2]-lift-t*.06;P.array[i*3+1]=y+lift*.25*t;P.array[i*3]=x+Math.sin(T*2.3+t*3)*.02*t;}P.needsUpdate=true;g.computeVertexNormals();}

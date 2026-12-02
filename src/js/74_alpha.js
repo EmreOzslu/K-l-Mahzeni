@@ -38,7 +38,7 @@ function heroDetail(r,o){const H=hg(),S=HSTY[o.cls]||HSTY.merc,cc=(CLASSES[o.cls
   if(o.cls==='avci')add(hd,[PT(H.box,.12,.02,.1,0,.4,0,.004,.08,.03)],lea);}
  if(rar>=4&&r.chest){const aura=[];for(let i=0;i<5;i++)aura.push(PT(H.torT,0,.1+i*.12,0,Math.PI/2,0,0,.29,.25,.25));add(r.chest,aura,new THREE.MeshBasicMaterial({color:rar>=5?0x3dffd0:0xd4a35a,transparent:true,opacity:.18,depthWrite:false,blending:THREE.AdditiveBlending}));}
 }
-{const _br=buildRig;buildRig=function(o){const r=_br(o);try{if(r&&r.hero&&o&&o.hero&&!LOW&&SET.q!=='low')heroDetail(r,o);}catch(e){console.warn('heroDetail',e);}return r;};}
+{const _br=buildRig;buildRig=function(o){const r=_br(o);try{if(r&&r.hero&&o&&o.hero)heroDetail(r,o);}catch(e){console.warn('heroDetail',e);}return r;};}
 /* ---- 2) Android Chrome (web) = APK gibi: seçim/uzun basma yok, çekip-yenileme yok, tam ekran + yatay kilit, titreşim, adres çubuğu oynamalarına dayanıklı ---- */
 const AND_WEB=/Android/i.test(navigator.userAgent)&&!IS_APK;
 if(AND_WEB){document.documentElement.classList.add('andweb');
