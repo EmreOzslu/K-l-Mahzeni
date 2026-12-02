@@ -62,7 +62,7 @@
 | `24b_regions.js` | ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri | 14 |
 | `25_world.js` | AÇIK DÜNYA: KÜL BOZKIRI | 17 |
 | `26_action.js` | SÜPER AKSİYON HAREKETLERİ: her sınıfa 5 | 10 |
-| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 29 |
+| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 31 |
 | `28_balance.js` | DENGE: oyun %30 daha zor · kademe arttıkça ganimet üstel artar | 0 |
 | `29_godhood.js` | TANRISALLIK: mitik = yarı tanrı, ilahi = tanrı | 7 |
 | `30_tex.js` | DOKU DETAY PAKETİ | 3 |
@@ -166,9 +166,13 @@
 | `99zz_econ11.js` | Alfa 1.1 · Para deflasyonu %99: iç ekonomi (gelir/gider oranları, denge) aynen korunur, oyuncunun gördüğü her altın miktarı 100'e bölünür. | 2 |
 | `99zz_items11.js` | Alfa 1.1 · Eşya çeşitliliği ×4: her taban eşyanın 3 üst kademe türevi (Kadim / Kararmış / Külden Dövülme) ve her benzersizin 3 "yankı" türevi | 1 |
 | `99zz_perf11.js` | Alfa 1.1 · 60 FPS korumaları: mobilde etiket güncellemesi 30 Hz; patron kül yağmurunda en fazla 14 uyarı halkası; co-op dalgaları eşzamanlı düşman tavanını aşmaz | 0 |
-| `99zzz_a11y12.js` | Alfa 1.2 · Erişilebilirlik, tuş atama, dokunmatik ergonomi, bölüm kontrol noktası, kayıt şeması göçü, destekçi düşman rolü | 8 |
+| `99zzz_a11y12.js` | Alfa 1.2 · Erişilebilirlik, tuş atama, dokunmatik ergonomi, bölüm kontrol noktası, kayıt şeması göçü, destekçi düşman rolü | 9 |
 | `99zzz_bal12.js` | Alfa 1.2 · Denge düzeltmeleri (denetim betiğiyle ölçüldü) | 1 |
 | `99zzz_base11.js` | Alfa 1.2 · ÜS (Ocak) · 1. aşama — yalnız açık dünyada, zindanda yok | 23 |
+| `99zzz_content12.js` | Alfa 1.2 · İçerik | 5 |
+| `99zzz_en12.js` | Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne | 5 |
 | `99zzz_end12.js` | Alfa 1.2 · Oyun sonu döngüsü | 4 |
+| `99zzz_ic12.js` | Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları) | 14 |
 | `99zzz_net12.js` | Alfa 1.2 · Çevrimiçi | 5 |
 | `99zzz_perf12.js` | Alfa 1.2 · Performans | 10 |
+| `99zzz_v12.js` | Alfa 1.2 · His ve arayüz düzeltmeleri | 10 |

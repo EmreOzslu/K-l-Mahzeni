@@ -2,7 +2,7 @@
 /* ---- ayarlar ---- */
 const A12={fs:[.9,1,1.15,1.3],tb:[.85,1,1.15,1.3]};
 function a11yApply12(){const b=document.body;if(!b)return;const fs=SET.fs12||1,tb=SET.tb12||1;b.style.setProperty('--fs12',fs);b.style.setProperty('--tb12',tb);
- b.classList.toggle('fs12',fs!==1);b.classList.toggle('tb12',tb!==1);b.classList.toggle('cb12',!!SET.cb12);b.classList.toggle('nf12',!!SET.nf12);}
+ b.classList.toggle('fs12',fs!==1);b.classList.toggle('tb12',tb!==1);b.classList.toggle('cb12',!!(SET.cb12||(typeof P!=='undefined'&&P&&P.opt&&P.opt.cb)));b.classList.toggle('nf12',!!SET.nf12);}
 (function(){const st=document.createElement('style');st.textContent=`
 body.fs12 #panel,body.fs12 #rcO>div,body.fs12 #msgs,body.fs12 #banner,body.fs12 #deadO>div,body.fs12 .lbl,body.fs12 #tsk,body.fs12 #ntm10,body.fs12 #ntc10{zoom:var(--fs12)}
 body.tb12.mob #slots,body.tb12.mob #hR{transform:scale(var(--tb12));transform-origin:100% 100%}
@@ -15,6 +15,8 @@ body.nf12 #critfx,body.nf12 #lvlfx,body.nf12 #mythfx,body.nf12 #cmbfx{display:no
 {const _cf=critFlash;critFlash=function(){if(SET.nf12)return;return _cf.apply(this,arguments);};}
 {const _ff=flashFx;flashFx=function(x,y,z,col,r,life){if(SET.nf12)r=(r||1)*.45;return _ff.call(this,x,y,z,col,r,life);};}
 setTimeout(a11yApply12,0);
+/* eski "Renk körlüğü filtresi" (P.opt.cb) tek ayar: açılınca nadirlik paleti + şekil önekleri de gelir */
+{const _oa=optApply;optApply=function(){const r=_oa.apply(this,arguments);try{a11yApply12();}catch(e){}return r;};}
 /* ---- tuş atama: kullanıcının tuşu, oyunun varsayılan koduna çevrilir (yakalama aşamasında); yeniden atanan varsayılan tuş susar ---- */
 const KB12=[['Yukarı','KeyW'],['Sol','KeyA'],['Aşağı','KeyS'],['Sağ','KeyD'],['Temel saldırı','Space'],['Beceri 1','Digit1'],['Beceri 2','Digit2'],['Beceri 3','Digit3'],['Beceri 4','Digit4'],
  ['Takla','ShiftLeft'],['Can iksiri','KeyQ'],['Mana iksiri','KeyE'],['Etkileşim','KeyF'],['Kasaba portalı','KeyT'],['Akıllı kuşan','KeyG'],['Öfke','KeyR'],['Binek','KeyH'],['Toplanma işareti','KeyV'],
@@ -36,7 +38,6 @@ function kbOpen12(){const m=SET.kb12||{};modal(`<div class="rcw" style="max-widt
  return _sh.apply(this,arguments)+`<div class="clw"><div class="sub">Erişilebilirlik</div>
  <div class="row">Yazı boyutu <button class="btn sm" data-a1="fs">${pct(SET.fs12)}</button></div>
  <div class="row">Dokunmatik düğme boyutu <button class="btn sm" data-a1="tb">${pct(SET.tb12)}</button></div>
- <div class="row">Renk körlüğü modu <button class="btn sm" data-a1="cb">${SET.cb12?'Açık':'Kapalı'}</button></div>
  <div class="row">Parlama/flaş azalt <button class="btn sm" data-a1="nf">${SET.nf12?'Açık':'Kapalı'}</button></div>
  <div class="row">Tuş atamaları <button class="btn sm" data-a1="kb">Düzenle</button></div></div>`;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a1]');if(!b)return;const k=b.dataset.a1;const cyc=(a,v)=>a[(a.indexOf(v||1)+1)%a.length];

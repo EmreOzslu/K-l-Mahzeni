@@ -2,6 +2,19 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.2 · Ocak, Uber ve Çizim İkonlar
+
+- **Çizim ikonografi** · Tüm eşya, beceri, sınıf amblemi, para, malzeme, görev işareti, patron portresi ve dünya haritası elde çizilmiş görsellerle; eşyalar kademe, türev (Kadim/Kararmış/Külden) ve nadirliğe göre renk alır. Ayarlardan vektör ikonlara dönülebilir.
+- **Ocak (üs)** · Açık dünyada kendi üssün: 4 kademeli sur, düzenli depo ve öneriler, hizmetkâr (dolu çantayı eve taşır), muhafız (raporlar, savunur), işçi (çevrimdışı üretir), kaynak toplama.
+- **Oyun sonu** · Uber Sunağı (×3 can son patron, garanti mitik) ve haftanın patronu.
+- **20 yeni düşman** · Kendi portresi ve özelliğiyle: zehir bulutu, yansıma, çağırma, lanet, ayaz, can çekme… Kodeks → Bestiyer.
+- **Dünya haritası (M)** · Kaleden 4 bölgeye tek dokunuşla yolculuk; partiyle açık dünyaya birlikte girme.
+- **Kül Fırtınası** · Açık dünyada ara ara fırtına: düşmanlar sertleşir, ganimet ve malzeme ikiye katlanır.
+- **Denge** · Bölge sonu ×10 duvarı ve bölge başı çöküşü kalktı; kat zorluğu kesintisiz artar. Para gösterimi %99 sade.
+- **His** · Sıradan vuruş sarsıntısı %40 kısa, tam sarsıntı yalnız kritikte; klasik can/mana çubuğu her kontrol modunda; çatılar karakterin önünde %75 saydam.
+- **Performans** · Zemin parçalı çizim (üçgen −%50), dekor örnekleme, kat belleği bırakma, WebGL hasar sayıları, nadir çizim çökmesinin kökü düzeldi.
+- **Erişilebilirlik** · Yazı ve düğme boyutu, renk körlüğü paleti, flaş azaltma, tuş atama; hesap kurtarma e-postası ve hesap silme.
+
 ## Alfa 1.1 · Destansı Patronlar
 
 - **Destansı patron savaşları** · Sinematik giriş (sinema bantları, ağır çekim, isim kartı), 3–4 faz, faz geçişinde takla gerektiren şok halkaları; kademe arttıkça yardımcı çağırma, kül yağmuru ve öfke fazı.
