@@ -14,9 +14,11 @@ function proGate10(){const z=PRO10.z;let best=z.start,bd=0;for(const r of z.room
  z.labels.push({x:fp.x,y:3,z:fp.z,t:'Kül Kalesi Kapısı',sub:'gir'});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:2,label:'Kül Kalesi Kapısı · gir',g,act(){proEnd10(false);}});
  try{ringFx(fp.x,fp.z,0xffc060,.4,2.4,1.2);}catch(e){}proHint10('Kapı açık. Kül Kalesi Kapısı\'na git.');}
 function proEnd10(skip){if(!PRO10.on)return;PRO10.on=false;P.prolog10=1;if(PRO10.btn)PRO10.btn.style.display='none';try{goTown();const pz=PRO10.z;setTimeout(()=>{try{if(Z!==pz&&DZ===pz){disposeZone(pz);DZ=null;}P.ret=null;}catch(e){}},2500);}catch(e){}
- if(!skip){banner('KÜL KALESİ','Ağır demir kapı ardından kapanır');say('Kâhya Nedim',['Hoş geldin, sürgün. Burada nefes alabilirsin… şimdilik.'],'#e8c890');}try{save();}catch(e){}}
+ const aft=PRO10.after;PRO10.after=null;if(!skip)banner('KÜL KALESİ','Ağır demir kapı ardından kapanır');
+ if(aft)setTimeout(()=>{try{aft();}catch(e){}},1800);else if(!skip)say('Kâhya Nedim',['Hoş geldin, sürgün. Burada nefes alabilirsin… şimdilik.'],'#e8c890');try{save();}catch(e){}}
 XTICK.push(dt=>{if(!P||MODE!=='play')return;
- if(!PRO10.on){if(P.prolog10)return;if(P.lvl>1||(P.xp||0)>0||(P.maxFloor||1)>1||(typeof NET!=='undefined'&&NET.on)){P.prolog10=1;return;}if(Z===TOWN&&!PRO10.wait){PRO10.wait=1;setTimeout(()=>{PRO10.wait=0;if(!P.prolog10&&Z===TOWN&&MODE==='play')proStart10();},600);}return;}
+ if(!PRO10.on){if(P.prolog10)return;if(P.lvl>1||(P.xp||0)>0||(P.maxFloor||1)>1||(typeof NET!=='undefined'&&NET.on)){P.prolog10=1;return;}if(PRO10.intro||document.getElementById('w4intro')||(typeof DLG!=='undefined'&&DLG.on))return;/* açılış konuşması bitmeden başlama */
+  if(Z===TOWN&&!PRO10.wait){PRO10.wait=1;setTimeout(()=>{PRO10.wait=0;if(!P.prolog10&&Z===TOWN&&MODE==='play')proStart10();},600);}return;}
  if(Z!==PRO10.z){if(Z===TOWN&&!P.prolog10){P.prolog10=1;PRO10.on=false;if(PRO10.btn)PRO10.btn.style.display='none';}return;}
  PRO10.t+=dt;const s=PRO10.st;
  if(s===0&&PRO10.t>4){PRO10.st=1;PRO10.e=proSpawn10('zombie',7);proHint10('Bir Çürümüş yaklaşıyor. Temel saldırınla vur.');}
@@ -24,3 +26,5 @@ XTICK.push(dt=>{if(!P||MODE!=='play')return;
  else if(s===2&&PRO10.t>2.5){PRO10.st=3;PRO10.e=proSpawn10('brute',8);proHint10('Mezar Devi yere vurmadan önce kızıl halka belirir: takla at ve kaç. Canın azalırsa iksir iç.');}
  else if(s===3&&PRO10.e&&(PRO10.e.dead||PRO10.t>75)){PRO10.st=4;proGate10();}
  if(P.dead&&s<4){P.dead=false;P.hp=ST.maxHp;}});
+/* sıra: sinematik açılış (w4Intro) → prolog → kale; Demirci Ozan'ın kale konuşması prolog bitince */
+if(typeof w4Intro==='function'){const _wi=w4Intro;w4Intro=function(done){if(P&&!P.prolog10&&P.lvl<=1&&!(P.xp>0)&&!(typeof NET!=='undefined'&&NET.on)){PRO10.intro=1;return _wi.call(this,()=>{PRO10.intro=0;PRO10.after=done;setTimeout(()=>{if(!P.prolog10&&MODE==='play')proStart10();else if(done)done();},400);});}return _wi.apply(this,arguments);};}

@@ -141,12 +141,12 @@
 | `99b_capstone10.js` | 1.0.6+ · Süper hareketler → yüksek bedelli nihai sınıf becerileri (Lv 24/28/32/36/40). #sabar çubuğu, kumanda süper çarkı (#sarad), | 3 |
 | `99c_wpboss10.js` | 1.0.6+ · Kontrol noktası ekranı: 25. kat kehribar, 50. kat kızıl parıltı; tıklayınca doğrudan inmek yerine patron önizleme kartı ve "Mahzene Gir". | 2 |
 | `99d_tv10.js` | 1.0.7+ · Android TV profili (UA "KulMahzeniTV"): telefon düzeni ve dokunmatik HUD kapalı, %4 ekran kenarı güvenli alanı, düşük parçacık bütçesi | 0 |
-| `99e_fix10.js` | 1.0.7+ · Hata düzeltmeleri: arenada rakibin üstüne yapışık görünen "Rakip" vekil zombisi; görünmez pencere yüzünden takılı kalan oyun duraklatması | 1 |
+| `99e_fix10.js` | 1.0.7+ · Hata düzeltmeleri: arenada rakibin üstüne yapışık görünen "Rakip" vekil zombisi; görünmez pencere yüzünden takılı kalan oyun duraklatması | 2 |
 | `99f_light10.js` | 1.0.7+ · Işık: bölge/kısım geçişinde sis, gök, yönlü ışık 1,5 sn harmanlanır (sıçrama yok); oyuncu çevresinde sıcak kor, ortamda soğuk ay dolgusu | 2 |
 | `99g_port10.js` | 1.0.7+ · Dikey mobil: büyük can/kaynak küreleri yerine profil kartı ile harita arasında ince şerit; harita küçülür → üst HUD ekranın ~%10'u | 1 |
 | `99h_ntf10.js` | 1.0.7+ · Üç katmanlı bildirim + Parti toplanma işareti (Rally Ping) | 5 |
 | `99i_safe10.js` | 1.0.7+ · Güvenlik ağı: cihazdaki hataları yakala (Ayarlar → "Hata kaydını kopyala"), kayıt bozulursa son sağlam yedekten yükle | 2 |
 | `99j_terrain10.js` | 1.0.7+ · Engebeli arazi: zindan katlarında deterministik yükseklik alanı (yükseltilmiş odalar, tapınak platformları, koridora inen basamaklar). | 6 |
-| `99k_prolog10.js` | 1.0.7+ · Oynanabilir prolog (~2 dk): yeni karakter Kül Yolu geçidinde başlar → tek yavaş düşman → telgraflı ağır düşmana takla → kale kapısı → kesintisiz Kül Kalesi. | 3 |
+| `99k_prolog10.js` | 1.0.7+ · Oynanabilir prolog (~2 dk): yeni karakter Kül Yolu geçidinde başlar → tek yavaş düşman → telgraflı ağır düşmana takla → kale kapısı → kesintisiz Kül Kalesi. | 4 |
 | `99l_ilahgate10.js` | 1.0.7+ · İlah kapısı: Sv 100'den İlah'a geçmek için En zor kademede (IV · İşkence) 5. bölgenin 50. kat patronunu (250. kat) yenmek gerekir | 0 |
 | `99m_taper10.js` | 1.0.7+ · Uzuv incelmesi: kahraman iskeletinde ön kol ve baldır uca doğru incelir ("kutu/sopa" uzuv siluetini kırar) | 0 |

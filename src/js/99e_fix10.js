@@ -7,3 +7,9 @@ XTICK.push(pvpProxyHide10);
 /* "İki Kapı"/ruh kartı oyunu BOON_OPEN ile durdurur; penceresi başka bir şeyle kapanır ya da üstüne başka pencere gelirse bayrak açık kalıp oyun donuyordu */
 setInterval(()=>{try{if(!BOON_OPEN||MODE!=='play')return;const b=$('#boonO');const boonVis=b&&!b.classList.contains('hide')&&getComputedStyle(b).display!=='none';const door=document.querySelector('[data-door]');
  if(!boonVis&&!door){BOON_OPEN=false;}}catch(e){}},1000);
+/* menü ve kale müziği: web derlemesinde BGM64 dosya yoludur ("@assets/snd/…"); eski loadBgm onu base64 sanıp atob'da sessizce düşüyordu → hiç çalmıyordu */
+let BGML10=0;
+loadBgm=function(){if(!AU.ctx||BGM||BGML10)return;BGML10=1;sndBytes10(BGM64).then(ab=>new Promise((res,rej)=>{try{const p=AU.ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);}catch(e){rej(e);}}))
+ .then(buf=>{BGM=buf;window.__bgmOk=1;startBgm();try{dmusSync();}catch(e){}}).catch(e=>{BGML10=0;errPush10&&errPush10('müzik',e);});};
+/* menüde ilk herhangi bir dokunuş/tıklama/tuş sesi başlatsın (eskiden yalnız oyun tuvali ve bazı düğmeler başlatıyordu → menü sessiz kalıyordu) */
+{const go=()=>{try{auInit();if(AU.ctx&&!BGM)loadBgm();}catch(e){}};for(const t of['pointerdown','keydown','touchend'])addEventListener(t,go,{capture:true,passive:true});}
