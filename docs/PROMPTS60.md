@@ -11,6 +11,44 @@ Art/doku işleri token yediği için bekletildi (D grubunun sonunda).
 | **D** | 51–60 | Büyük/riskli ya da görsel kalite; güçlü model şart | Opus | büyük |
 
 
+
+## ▶ Ekonomik paketler (her paket = tek oturum; aynı dosyalar birlikte, bağlam bir kez okunur)
+
+Sıra yukarıdan aşağı. Token tahmini oturum başına. Art/doku paketleri (O3, O4) bekletiliyor.
+
+| Sıra | Paket | İçerik | Ana dosyalar | Model | ~Token |
+|---|---|---|---|---|---|
+| 1 | **H1 Temizlik** | A1 (404 portre), A2 (efekt sayacı), A3–A4 (kullanılmayan dokuları sil), A5–A6, A20 (belgeler, README) | 99c_wpboss10, fx13, assets/tex, docs | Haiku | 40K |
+| 2 | **H2 Ayar tekrarları** | E5 (sarsıntı ×3, ganimet filtresi ×3, can gösterimi), A7 (Görsel alt başlığı), A8 (EN ayar metinleri), P5 | setHTML sarmalayıcıları, 09_ui, 18_km2, 56_flow | Haiku | 50K |
+| 3 | **H3 QA araçları** | A9 (hata sayısı kırmızı), A10 (--quick), A11 (fırtına testi) | tools/qa.py, v12 | Haiku | 35K |
+| 4 | **H4 Pencereler** | A12–A13 (confirm/prompt → modal), P1 (tek tip kapatma), P11 (pencere kuyruğu) | 16_fun modal, base11, net12, 27_v103, 50_season | Haiku | 50K |
+| 5 | **H5 Kumanda/kayıt/mobil** | A14, A15, A16, P12 | 31_padnav, i18n12, a11y12, style | Haiku | 40K |
+| 6 | **H6 Küçük oyun hataları** | A17 (yansıma ganimeti), A18 (haftalık ödül), A19 (kukla sayıları), B26 (EN sayı biçimi) | en12, end12, perf12 | Haiku | 40K |
+| 7 | **H7 Kale etiketleri** | E9, P7 | 08_events etiket, 98_town10, 09_ui | Haiku | 30K |
+| 8 | **S1 Kale yönlendirme + NPC** | E1 (portal + yer izi), E2 (NPC başlıkları) | 99y_nav11, 06_world, 98_town10, body12, fx13 | Sonnet | 120K |
+| 9 | **S2 Envanter** | E6, P2, P3, P4, P6 | 09_ui, 09c_icons, style | Sonnet | 150K |
+| 10 | **S3 Ayarlar sekmeli** | E7, P13 (H2'den sonra) | 09_ui setHTML, tüm setHTML sarmalayıcıları | Sonnet | 100K |
+| 11 | **S4 Performans kademesi** | B21 (ön derleme), B22, B23, B24 | tex12, fx13, 69_fps, 10_main | Sonnet | 100K |
+| 12 | **S5 Bildirim + Kodeks + Beceri paneli** | P10, P9, P8, P15 | 09_ui, ntf10, 13_content | Sonnet | 120K |
+| 13 | **S6 İngilizce tamamlama** | B28, B29, B30 | i18n12, tools | Sonnet | 100K |
+| 14 | **S7 Kayıt ve online sağlamlık** | B31, B32, B33, B34 | safe10, net12, base11, 72_account, rules | Sonnet | 120K |
+| 15 | **S8 Dengeleme ve doğrulama** | B25, B27, B35, C39, C40, C42 | tex13, base11, v12, fx13, en12 | Sonnet | 120K |
+| 16 | **S9 Oynanış I (üs + hayatta kalma)** | C36, C37, C43 | base11, v12, end12 | Sonnet | 120K |
+| 17 | **S10 Oynanış II (YZ + sosyal)** | C41, C44, C45, C46, C47, C48 | 07_combat sarmalayıcı, 12_net, ntf10, 55_qol, content12, 50_season | Sonnet | 150K |
+| 18 | **S11 Kod sağlığı** | C49 (CSS !important), C50 (üzerine yazmalar) | style.css, çeşitli | Sonnet | 80K |
+| 19 | **O1 Silah tutuşu ve duruş** | E3, D55 | 94_grip10, 93_anim10, body12, 04_rig | Opus | 200K |
+| 20 | **O2 Panel kabuğu** | E8, P14 (S2–S5'ten sonra) | style, 09_ui, 13_content | Opus | 150K |
+| 21 | **O5 three.js r160+** | D56 | vendor, build.py, ışıklar | Opus | 250K |
+| 22 | **O6 Çok oyunculu büyük** | D57 (üs baskını), D58 (TURN) | base11, 12_net, 97_net10, rules | Opus | 250K |
+| 23 | **O7 Büyük dünya** | D59 | 25_world, 99t_world10 | Opus | 200K |
+| 24 | **O8 iOS/mağaza** | D60 | android, ios | Opus | 150K |
+| ⏸ | **O3 Zemin/duvar shader sınıfı** | D51, D52, D53 | tex12, 75_biomes, terrain10 | Opus | 200K |
+| ⏸ | **O4 Gövde kalitesi** | D54, C38 | body12, 23_hero, 98_town10 | Opus | 200K |
+
+**Özet:** 7 Haiku paketi (~285K) → 11 Sonnet paketi (~1,3M) → 6 Opus paketi (~1,2M) + 2 bekletilen art paketi (~400K).
+Haiku paketleri birbirinden bağımsız; her biri tek oturumda biter. S3, H2'den; O2, S2–S5'ten sonra gelmeli.
+
+---
 ## ★ Emre'nin notları → görevler (bunlar listenin önüne geçer)
 
 Yürütme sırası (önce bunlar, sonra aşağıdaki A grubu): **E1 → E2 → E5 → E6 → E3 → E4 → E7 → E8 → E9**
