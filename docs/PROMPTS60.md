@@ -10,6 +10,105 @@ Art/doku işleri token yediği için bekletildi (D grubunun sonunda).
 | **C** | 36–50 | Orta önem, birden çok modül, tasarım kararı içerir | Sonnet | orta-büyük |
 | **D** | 51–60 | Büyük/riskli ya da görsel kalite; güçlü model şart | Opus | büyük |
 
+
+## ★ Emre'nin notları → görevler (bunlar listenin önüne geçer)
+
+Yürütme sırası (önce bunlar, sonra aşağıdaki A grubu): **E1 → E2 → E5 → E6 → E3 → E4 → E7 → E8 → E9**
+
+| # | Not | Görev (prompt) | Model | Grup / sıra | Kabul |
+|---|---|---|---|---|---|
+| E1 | Mahzene gitme anlaşılmıyor | Geçit Taşı'nı (kale `wp`, 26,13) belirgin bir **portala** çevir: dikey dönen halka (fx13 `rune` + mor ışık), üstünde büyük "MAHZENE İN" yazısı. Yeni oyuncu (maxFloor≤1) kaledeyken yerde oyuncudan portala uzanan parlayan iz (her 0,5 sn birkaç toz/kor sprite'ı). Dikili taşların etiketi "Işınlanma Taşı" olsun. | Sonnet | A1 (ilk iş) | İlk kez giren oyuncu nereye gideceğini 5 sn içinde görüyor |
+| E2 | NPC kafaları top gibi | Kahraman gövdesi almayan tüm insan NPC'lere (`buildRig` hum, hero değil) role göre başlık tak: muhafız miğfer, işçi kasket/bere, sığınmacı kukuleta, tüccar geniş şapka, kâhya/ozan yumuşak şapka; renk hash ile çeşitlenir. Basit 2–3 parçalı geometri, `mergeRig6`'ya uygun. | Sonnet (Haiku da yapabilir) | A2 | Kalede top kafa kalmıyor |
+| E3 | Kılıç sopa gibi tutuluyor | Silah tutuş ve duruş 3. tur: tek elli kılıç kabzadan, bilek açısı doğru (namlu ön kola ~70°, sopa gibi dik değil); iki elli (great/axe/hammer) iki elle kabzada, savaş duruşu (bıçak çapraz önde, ağırlık arka ayakta); savaş dışında rahat duruş (kılıç aşağı/omuzda). Savaşta/değil geçişi 0,4 sn harmanlı. `94_grip10` + `93_anim10` + `stance12`. | **Opus** | C başı (C36'dan önce) | Yakın çekimde kılıç kabzadan, 2H iki elle, iki duruş farklı |
+| E4 | Paneller ekranı dolduruyor, kullanıcı dostu değil | Aşağıdaki "Panel sadeleştirme" P1–P15'i uygula (önce P1–P6). | Sonnet (P1–P6), Opus (P7+) | B başı | Ayarlar/envanter tek bakışta anlaşılır |
+| E5 | Aynı işi yapan iki şey var | Tekrarları kaldır: **Ekran sarsıntısı** 3 yerde (`09_ui` açık/kapalı, `18_km2` kapalı/az/normal, `56_flow` 0/.5/1) → tek satır (56_flow kalsın). **Ganimet filtresi / Ganimet profili / Hazır profil** → tek "Ganimet filtresi". **Renk körlüğü** tek yer (oldu). **Klasik can çubuğu + küreler + dikey ince şerit** → düzen başına tek gösterim. **Sürüm rozeti + #info** → tek. | Haiku | A3 | `grep` ile her ayar tek tanım |
+| E6 | Envanter karmaşık | Envanter tam ekran: sol kuşanılan (bebek), orta çanta, sağ seçili eşya ipucu. Üst şeritte yalnız arama + sekmeler; **Akıllı kuşan / Çöpü sat / Sök** köşede ikon düğme (tek dokunuş, onay yok, geri al 5 sn). Filtre ve sıralama tek "⚙" açılır menüde. | Sonnet | A4 | Envanterde görünür düğme ≤ 6 |
+| E7 | Ayar ekranı anlaşılmıyor | Ayarlar sekmeli: **Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap**. Her satır: ad + tek kontrol + 1 satır açıklama (gri). "Gelişmiş" katlanır. Önerilen varsayılan düğmesi. | Sonnet | B1 | Ayarlar sekmeli, her sekme bir ekrana sığar |
+| E8 | Paneller zarif değil | Ortak panel kabuğu: yarı saydam koyu cam (blur), ince altın kenar, başlık solda, kapat sağda; mobilde alttan açılan sayfa (%85 yükseklik), masaüstünde ortada max 960 px. Tüm `openPanel`/`modal` bu kabuğu kullanır. | Opus | C | Tüm paneller aynı aileden |
+| E9 | Kalede NPC/taşlar anlaşılmıyor | Kale NPC'lerinin üstündeki etiketleri sadeleştir: yalnız yakındakiler (6 birim) tam etiket, uzaktakiler küçük ikon (⚒ demirci, ⚗ simya, ✦ görev…). Görevi olan NPC'de ! / ? ikonu öne çıkar. | Haiku | A5 | Kalede üst üste binen etiket yok |
+
+### Panel sadeleştirme önerileri (E4)
+| # | Öneri | Model |
+|---|---|---|
+| P1 | Tek tip "kapat" davranışı: Esc / kumanda B / panel dışına dokun / sağ üst ✕; ikinci "Kapat" yazılı düğmeleri kaldır | Haiku |
+| P2 | Panel açıkken HUD'u (beceri çubuğu hariç) %50 soluklaştır, oyun bulanıklaşsın → odak panelde | Haiku |
+| P3 | Envanter: sekmeler kalır, filtre çipleri (Tümü/Normal/Büyülü/Nadir/Efsanevi+) ve sıralama çipleri tek ⚙ menüye | Sonnet |
+| P4 | Eylem düğmeleri ikonlu ve köşede (Akıllı kuşan, Çöpü sat, Sök, Tümünü tanımla); metin yalnız uzun basınca/üstüne gelince | Sonnet |
+| P5 | "Kasaba turu" ve "Profiller" düğmeleri envanterden çıkar → Ayarlar/Yardım | Haiku |
+| P6 | Eşya ipucu sağda sabit kart; karşılaştırma tek satır renkli fark (+%12 hasar ▲ / −40 can ▼), uzun özellik listesi katlanır | Sonnet |
+| P7 | Para/malzeme şeridi yalnız ilgili panelde (tezgâh, demirci, üs), envanterde yalnız altın | Haiku |
+| P8 | Beceri paneli: yalnız seçili yuvanın uygun becerileri, kilitliler soluk ve alt satırda | Sonnet |
+| P9 | Kodeks sekmeleri (12+) → 4 ana başlık: Rehber, Formüller, Bestiyer, Koleksiyon | Sonnet |
+| P10 | Bildirim şeritleri (msgs, ntm10, ntc10, banner, bigMsg) → 2 katman: üst orta önemli, sol alt akış; aynı anda en çok 3 satır | Sonnet |
+| P11 | Açılışta üst üste açılan pencereler (günlük mühür, sezon, yenilikler, dal seçimi) → kuyruk, aynı anda tek | Haiku |
+| P12 | Mobilde panel düğmeleri en az 44 px, iki sütun yerine tek sütun liste | Haiku |
+| P13 | Ayarlar'da yalnız gerçekten değiştirilen 12 ayar görünür, kalanı "Gelişmiş" | Sonnet |
+| P14 | Kale istasyon panelleri (demirci, simyacı, kumar…) aynı şablon: sol liste, sağ önizleme + tek ana eylem düğmesi | Opus |
+| P15 | Tüm panellerde arama/geri/kapat aynı yerde; kumandada L1/R1 sekme, X eylem, B geri — ekranın altında ipucu çubuğu | Sonnet |
+
+## ◆ Master plan · 50 geliştirme önerisi (henüz yapılmayacak; sırası sonra belirlenir)
+
+**Savaş hissi ve mekanik**
+1. Kusursuz takla (perfect dodge): son 0,15 sn'de kaçarsan zaman yavaşlar, sonraki vuruş kritik.
+2. Karşı vuruş (parry): kalkanlı/2H sınıflarda telgraflı saldırıyı doğru anda bloklayınca sersemletme.
+3. Kombo bitirici: 3. vuruşta silaha özgü bitiriş (2H yere çakma, hançer çift saplama).
+4. Düşman zırh kırılması: ağır düşmanların zırh çubuğu, kırılınca savunmasız.
+5. Çevre etkileşimi: patlayan fıçı, devrilen sütun, avize düşürme, yağ birikintisini tutuşturma.
+6. Elementel etkileşim: ıslak + şimşek = sersemletme, yağ + ateş = alev alanı, buz + ağır vuruş = kırılma.
+7. İnfaz animasyonu: canı %10 altındaki elitte kısa sinematik bitiriş.
+8. Silah ustalık ağacı: her silah türünde kullanıldıkça açılan 3 pasif.
+9. Öfke modu (sınıf ultisi dolum çubuğu): öldürdükçe dolar, 8 sn güçlü form.
+10. Düşman grupları ve liderleri: lider ölünce sürü dağılır/korkar.
+
+**İlerleme ve build**
+11. Rün kelimeleri: soket sırası doğruysa ek özellik (yuva bulmacası).
+12. Build kaydı ve paylaşım kodu (zaten var) + topluluk "haftanın buildi" panosu.
+13. Yetenek değiştiriciler: her beceriye 2 dallı yükseltme seçimi (ör. Ateş Topu → 3'e bölün / büyük patlama).
+14. Set eşyalarının 4/5 parça bonusu ve görünür set aurası.
+15. Efsanevi özellik çıkarma ve başka eşyaya basma (Diablo 3 küp benzeri).
+16. Prestij (Yeniden doğuş) sistemi: Sv 100 sonrası sıfırla, kalıcı küçük bonus.
+17. Sezonluk özel mekanik: her sezon bir kural (ör. "lanetli sandıklar").
+18. Paragon/İlah ağacına görsel yıldız haritası.
+19. Eşya geçmişi: "bu kılıç 1.240 düşman öldürdü" ve isimlendirme.
+20. Craft şansında "kilit/korun" malzemesi (en iyi özelliği koru).
+
+**Dünya ve keşif**
+21. Gizli odalar: sahte duvar, kaldıraç bulmacası, ödül sandığı.
+22. Dinamik dünya olayları: istila, kervan koruma, kayıp çocuk arama.
+23. Gece/gündüz döngüsüne göre değişen düşman türleri (gece hayaletler).
+24. Hava durumu: yağmur (ıslaklık), sis (görüş), kül fırtınası (var) — oynanışa etkili.
+25. Açık dünyada binekle yarış/zamana karşı görevler.
+26. Harita parçaları toplayıp gizli zindan açma.
+27. Kale gelişimi görsel: yükseltikçe yeni binalar, ışıklar, NPC'ler ekleniyor.
+28. Yan karakter hikâyeleri: 6 görev vereninin 3'er bölümlük zinciri.
+29. Lore taşları: okununca kodekse sayfa + küçük kalıcı bonus.
+30. Balıkçılık/toplayıcılık gibi rahatlatıcı yan etkinlik (üs malzemesi verir).
+
+**Üs (Ocak) ve sosyal**
+31. Üs dekorasyonu: ganimet ve kupa vitrini (patron kafaları, mitik eşya standı).
+32. Muhafızlara isim ve seviye; ölünce yas, yenisi eğitilir.
+33. Üs ziyareti: arkadaşın üssünü gez (yalnız sahibi izin verirse).
+34. Klan/kardeşlik: ortak depo, haftalık klan görevi.
+35. Ticaret pazarı (Firestore): eşya ilanı, altınla takas, vergi.
+36. Arena sıralaması ve sezonluk ödül.
+37. Co-op'a özel patron mekanikleri (iki kişi aynı anda iki şalter).
+38. Emote ve hızlı mesaj tekerleği (P15/45 ile birlikte).
+
+**Zevk, his ve sunum**
+39. Ganimet patlaması: mitik düşüşte ışık sütunu + özel ses + kısa yavaş çekim.
+40. Seviye atlama sinematiği: kısa kamera dönüşü, yeni beceri tanıtım kartı.
+41. Patron ölüm sahnesi ve ganimet yağmuru.
+42. Ses: düşman türüne özel ölüm sesleri, adım sesleri zemine göre (taş, toprak, ahşap).
+43. Müzik: savaş yoğunluğuna göre katmanlı müzik (sakin → çatışma → patron).
+44. Kamera: çatışmada hafif yakınlaşma, patron girişinde geniş açı.
+45. Foto modu: HUD gizle, kamerayı serbest döndür, poz.
+46. Günlük/haftalık başarım rozetleri profil kartında.
+47. Yeni oyuncu öğreticisi: ilk 10 dk adım adım ipuçları (gösterilmeyeni tekrar gösterme).
+48. Zorluk ayarı: "Hikâye / Normal / Zalim" + tek ölümlük kahraman (Hardcore) zaten var, rozetle ödüllendir.
+49. Erişilebilirlik: tek elle oynanış modu (otomatik hedef + takla tek düğme).
+50. Oturum özeti: çıkışta "bu oturumda: 3 kat, 2 efsanevi, +4 seviye" kartı ve bir sonraki hedef önerisi.
+
+---
 ## Her görevde ortak kurallar (prompta eklemeye gerek yok, model önce bunu okusun)
 1. `AGENTS.md` ve `docs/HANDOFF.md` oku. Yalnız `src/` düzenle; `index.html` derleme çıktısıdır.
 2. Yeni global isimlerde benzersiz sonek kullan (`…14`), eklemeden önce `grep` ile çakışma ara. Fonksiyonu **sar**, üzerine yazma (`{const _x=f;f=function(){…return _x.apply(this,arguments)}}`).
