@@ -23,13 +23,8 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 ## Token kuralları
 - **Kod satırları çok uzun** (1600+ satır >2 KB). `Read`'i tüm dosyaya, `cat`/düz `grep`'i src/js'e uygulama → `kx.py g` / `kx.py s` kullan.
 - `index.html` (3 MB derleme çıktısı) ve gömülü veri modülleri (`01b,01c,03b,09a,49z,58,59,59b`) `.ignore`'da; onları asla okuma.
-<<<<<<< HEAD
 - `docs/arsiv/` (EKSIKLER 150 KB, YAPILACAKLAR 44 KB) ve `CHANGELOG.md` okunmaz; gerekirse `grep -n` ile tek madde.
-- Ekran görüntüsünü yalnız görsel iş gerektiriyorsa al, ölçek 1. QA çıktısını kendin okuma, `ship.sh` özetler.
-=======
-- `docs/EKSIKLER.md` (150 KB), `YAPILACAKLAR.md` (44 KB), `CHANGELOG.md` okunmaz; gerekirse `grep -n` ile tek madde.
 - Ekran görüntüsünü yalnız görsel iş gerektiriyorsa al, ölçek 1. Duruş/tutuş yakın çekimi: `python3 tools/pose.py sovalye sword great --dun` (KM_HL=1 silahı pembe boyar, KM_CB=1 savaş duruşu, `--act swing@.5`), şerit: `tools/montage.py`. QA çıktısını kendin okuma, `ship.sh` özetler.
->>>>>>> origin/main
 - Bir paketi bitirince durma noktası: kısa Türkçe özet (ne yapıldı / doğrulanmadı) + commit kimliği.
 
 ## Altın kurallar
