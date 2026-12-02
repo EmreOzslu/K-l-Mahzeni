@@ -16109,6 +16109,144 @@ function baseOpen11(tab){if(tab)BTAB11=tab;const b=bget11();
   o.querySelectorAll('[data-b11h]').forEach(x=>x.onclick=()=>{const k=x.dataset.b11h,H=HIRE11[k],n=b[k]||0,c=H.g(n);if(P.gold<c||n>=H.max)return;P.gold-=c;bWork11(b);b[k]=n+1;baseBuild11(Z,b);msg(H.n+' tutuldu');try{sfx('gold');}catch(e){}save();baseOpen11();});});}
 /* üs ağları paket akışına girmez: güvence için z.labels/z.inter üs kayıtları yalnız yerel */
 
+/* ================= Alfa 1.2 · Oyun sonu döngüsü
+   • Uber kademe: 250. katı bir kez geçen, Kül Kalesi'ndeki Uber Sunağı'ndan son patronu ×3 can, ×1,6 hasar ile çağırır; garanti mitik + Uber Nişanı
+   • Haftalık rotasyon: her hafta bir bölge patronu "haftanın patronu"; o hafta ilk yenişte ek ödül (eşsiz + kor + altın)
+   • ★T1: en üst %15'lik dilimde atılmış özelliği olan eşya yerde ve ipucunda ★ ile işaretlenir
+   • Kademe kırpması: 20+ eşya seviyesinde, en yüksek kademenin 2 altındaki tabanlar artık düşmez
+   • Üretim tezgâhında seçili etiketin isabet olasılığı tablosu (merhamet: 5 Parıltı → garanti, zaten vardı) ================= */
+PERSIST.push('uber12','wk12');
+const UB12={on:false};
+function weekBoss12(){return weekNo()%ACTS.length;}
+function uberOk12(){return(P.maxFloor||1)>=MAXFLOOR;}
+function enterUber12(){if(!uberOk12()){msg('Uber Sunağı 250. katı geçince açılır');return;}if(typeof guestNet==='function'&&guestNet()){msg('Partide lider girer');return;}
+ UB12.on=true;enterFloor(MAXFLOOR);banner('UBER KADEME','Son patron ×3 can · ×1,6 hasar · garanti mitik');try{sfx('roar');}catch(e){}}
+{const _gt=goTown;goTown=function(){UB12.on=false;return _gt.apply(this,arguments);};}
+{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&UB12.on&&o&&o.boss&&z&&z.floor===MAXFLOOR){e.max*=3;e.hp=e.max;e.dmg=(e.dmg||0)*1.6;e.uber12=1;e.name='Uber '+(e.name||'');}}catch(x){}return e;};}
+{const _bd=bossDefeated;bossDefeated=function(e){const r=_bd.apply(this,arguments);try{
+  if(e&&e.uber12){P.uber12=(P.uber12||0)+1;UB12.on=false;for(let i=0;i<2;i++)after(.8+i*.3,()=>{try{dropItem(makeMythic(Z.alvl+5,null,P.cls),e.x+R(-1,1),e.z+1.5);}catch(x){}});banner('UBER YENİLDİ','Uber Nişanı ×'+P.uber12);try{ntfCrit10('◆ UBER PATRON DÜŞTÜ','#3dffd0','uber');}catch(x){}}
+  const wk='w'+weekNo();P.wk12=P.wk12||{};if(e&&!e.mapBoss&&Z&&Z.act===weekBoss12()&&!P.wk12[wk]){P.wk12={[wk]:1};
+   after(1.4,()=>{try{const u=makeUnique(Z.alvl+2);u.unid=false;dropItem(u,e.x+1,e.z+1);P.mats.kor=(P.mats.kor||0)+10;dropGold(Math.round(1200*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x+1,e.z-1);banner('HAFTANIN PATRONU','Haftalık ödül: eşsiz eşya · +10 Kor Özü · altın');}catch(x){}});}
+  save();}catch(x){console.warn('end12',x);}return r;};}
+try{townStation('uber12',15,27,0xff3a7a,'Uber Sunağı','oyun sonu · haftanın patronu',()=>openUber12());}catch(e){console.warn('uber12 st',e);}
+function openUber12(){const wb=weekBoss12(),done=P.wk12&&P.wk12['w'+weekNo()];const nx=7-((Date.now()/864e5+3)%7);
+ modal(`<div class="rcw" style="border-color:#ff3a7a88;max-width:520px"><small>UBER SUNAĞI</small><h3>Oyun sonu</h3>
+ <div style="text-align:left;line-height:1.6;font-size:13px"><b>Haftanın patronu:</b> ${esc(ACTS[wb].n)} bölge patronu (${(wb+1)*50}. kat) · ${done?'<span style="color:#7f7">bu hafta alındı</span>':'ilk yenişte eşsiz eşya + 10 Kor + altın'} · yenilenmeye ${Math.ceil(nx)} gün<br>
+ <b>Uber kademe:</b> son patron ×3 can, ×1,6 hasar · 2 garanti mitik · yenilen: ${P.uber12||0}<br>${uberOk12()?'':'<span style="color:#ffb060">Açılması için 250. katı geç.</span>'}</div>
+ <div class="row" style="gap:8px;margin-top:12px;justify-content:center"><button class="btn pri" data-u12 ${uberOk12()?'':'disabled'}>Uber'e gir</button><button class="btn" data-u12x>Kapat</button></div></div>`,o=>{o.querySelector('[data-u12]').onclick=()=>{modalClose();enterUber12();};o.querySelector('[data-u12x]').onclick=modalClose;});}
+/* ---- ★T1 ---- */
+function t1Of12(it){if(!it||it.kind!=='gear'||!it.mods)return 0;let n=0;for(const m of it.mods){const a=AFFK[m.k];if(!a||typeof m.v!=='number'||a.b===a.a)continue;const tm=tierM(it.il,a.p)||1;if((m.v/tm-a.a)/(a.b-a.a)>=.85)n++;}return n;}
+{const _lt=labelText;labelText=function(it){const s=_lt.apply(this,arguments);try{return t1Of12(it)>0?'★ '+s:s;}catch(e){return s;}};}
+{const _th=tipHTML;tipHTML=function(it){let h=_th.apply(this,arguments);try{const n=t1Of12(it);if(n&&!it.unid)h+=`<div style="color:#ffd860;font-size:11px">★ ${n} özellik en üst dilimde (T1)</div>`;}catch(e){}return h;};}
+/* ---- kademe kırpması ---- */
+{const _mg=makeGear;makeGear=function(il,rar,slot){if(il>=20&&rar!==4&&rar!==5){const tmx=Math.min(4,Math.floor(il/10));for(let i=0;i<4;i++){const it=_mg.apply(this,arguments);if((it.bt||0)>=tmx-2||i===3)return it;}}return _mg.apply(this,arguments);};}
+/* ---- üretim olasılık tablosu ---- */
+{const _h=XP.tezgah.html;XP.tezgah.html=function(){let h=_h.apply(this,arguments);try{const it=tzCur();if(!it||!TZ.tag)return h;const L=craftPool(it,TZ.tag);const hit=L.filter(x=>TAGS[TZ.tag][1].includes(x.a.k)).reduce((s,x)=>s+x.p,0);
+  const top=L.slice().sort((a,b)=>b.p-a.p).slice(0,6);
+  h+=`<div class="tzp12" style="margin-top:8px;padding:6px 8px;background:#0006;border-radius:6px;font-size:12px"><b>Olasılık</b> · "${TAGS[TZ.tag][0]}" etiketi tutma: <b>%${Math.round(hit*100)}</b> · Parıltı ${P.par||0}/5 (5'te garanti)<br>${top.map(x=>`${esc(modText(x.a.k,'#').replace('#','').trim())} %${(x.p*100).toFixed(1)}`).join(' · ')}<br>Yüce Dokunuş: %70 +%18 · %30 kırılma</div>`;}catch(e){}return h;};}
+
+/* ================= Alfa 1.2 · Çevrimiçi
+   1) Partiyle açık dünya: lider açık dünyaya (4 yön) girince konuklar aynı dünyaya götürülür. Canavarları yalnız lider doğurur ve yayınlar;
+      konukta yerel (eşitlenmemiş) doğum olmaz. Geç gelen konuk için lider canlı düşmanları yeniden yayınlar.
+   2) Oda sahibi doğrulaması: konuktan gelen hasar paketleri (dm) makul tavanla sınırlanır, saniyelik bütçe aşılırsa kırpılır ================= */
+{const _zk=zoneKey;zoneKey=function(z){z=z||Z;if(z&&z.world){const d=z.dir10?WDIR10.list[z.dir10]:WDIR10.p;return'w:'+(d?d.seed:9091);}return _zk.apply(this,arguments);};}
+const NW12={sp:0};
+function worldDir12(){return Z&&Z.world?(Z.dir10||'bozkir'):null;}
+function hostWorld12(){if(!NET.on||!NET.host)return;const d=worldDir12();if(!d)return;try{bcast({k:'w12',d,lead:P.name},false);}catch(e){}}
+{const _ed=enterDir10;enterDir10=function(k){const r=_ed.apply(this,arguments);hostWorld12();return r;};}
+{const _ew=enterWorld;enterWorld=function(){const r=_ew.apply(this,arguments);if(!WDIR10.p)setTimeout(hostWorld12,0);return r;};}
+function guestWorld12(d){if(P.dead)return;if(worldDir12()===d)return;NET.lock=1;try{if(d==='bozkir')enterWorld();else enterDir10(d);}finally{NET.lock=0;}
+ if(Z&&Z.world){for(const e of Z.enemies.slice())if(e.nid==null){if(e.rig&&e.rig.root.parent)e.rig.root.parent.remove(e.rig.root);Z.enemies.splice(Z.enemies.indexOf(e),1);}
+  banner('Parti','Lider seni açık dünyaya götürdü');try{bcast({k:'w12ok',z:zoneKey()},false);}catch(e){}}}
+{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){if(NET.on&&!NET.host&&z&&z.world&&!NW12.sp)return null;return _se.apply(this,arguments);};}
+{const _nr=netRecv;netRecv=function(p,m){if(m){if(m.k==='w12'){if(!NET.host)guestWorld12(m.d);return true;}
+  if(m.k==='w12ok'){if(NET.host&&zoneKey()===m.z){for(const e of Z.enemies)if(e.nid!=null&&!e.dead)try{sendP(p,{k:'sp',z:m.z,n:e.nid,t:e.t,x:e.x,y:e.z,r:e.rar,o:{boss:e.boss,aggro:1}});}catch(x){}}return true;}
+  if(m.k==='sp'){NW12.sp++;try{return _nr.apply(this,arguments);}finally{NW12.sp--;}}
+  if(m.k==='dm'&&NET.host&&typeof m.v==='number'){const now=performance.now(),b=p.b12||(p.b12={t:now,s:0});if(now-b.t>1000){b.t=now;b.s=0;}
+   const cap=Math.max(5000,(ST.maxHp||1000)*40);m.v=Math.max(0,Math.min(m.v,cap,cap*3-b.s));b.s+=m.v;if(!m.v)return true;}}
+ return _nr.apply(this,arguments);};}
+/* konukta dünya doğurucusu çalışmaz (WT.sp hiç sıfırlanmaz) */
+XTICK.push(()=>{if(NET.on&&!NET.host&&Z&&Z.world&&typeof WT!=='undefined')WT.sp=5;});
+/* ---- Hesap: kurtarma e-postası bağla (kullanıcı adıyla açılmış hesaplar) · hesabı ve bulut kayıtlarını kalıcı sil ---- */
+async function accIdt12(body,kind){const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+kind+'?key='+FB5.apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(accErr(j.error&&j.error.message));return j;}
+async function accLinkMail12(mail){mail=String(mail||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(mail))throw new Error('Geçerli bir e-posta yaz');const t=await accTok();
+ const j=await accIdt12({idToken:t,email:mail,returnSecureToken:true},'update');if(j.idToken){ACC.it=j.idToken;ACC.rt=j.refreshToken||ACC.rt;}ACC.email=mail;accStore();
+ try{await accIdt12({requestType:'VERIFY_EMAIL',idToken:ACC.it},'sendOobCode');}catch(e){}return mail;}
+async function accDelete12(){const L=await accFS('/slots?pageSize=50');for(const d of(L&&L.documents)||[]){const i=d.name.split('/').pop();await accFS('/slots/'+i,{method:'DELETE'});}
+ await accFS('',{method:'DELETE'});const t=await accTok();await accIdt12({idToken:t},'delete');ACC.uid='';ACC.rt='';ACC.it='';ACC.user='';ACC.email='';accStore();}
+{const _ar=accPanelRender;accPanelRender=function(){_ar.apply(this,arguments);try{if(!accOn())return;const box=$('#accO .acc5');if(!box||box.querySelector('.acc12'))return;const real=ACC.email&&!/@kulmahzeni\.oyun$/.test(ACC.email);
+  box.insertAdjacentHTML('beforeend',`<div class="acc12" style="margin-top:12px;border-top:1px solid #fff2;padding-top:10px;font-size:12px">
+  ${real?`<div>Kurtarma e-postası: <b>${esc(ACC.email)}</b> · girişte bunu da kullanabilirsin; "Şifremi unuttum" bu adrese gider.</div>`:`<label>Kurtarma e-postası (şifreni unutursan)<input id="acc12m" type="email" autocomplete="email" maxlength="80" placeholder="ornek@posta.com"></label><button class="btn sm" data-a12="mail">E-postayı bağla</button>`}
+  <div class="acce" id="acc12e" style="margin:6px 0"></div><button class="btn sm" data-a12="del" style="background:#5a1a14">Hesabı kalıcı sil</button><small style="display:block;opacity:.7;margin-top:4px">Silme: buluttaki tüm karakterlerin ve hesabın silinir; bu cihazdaki kayıtlar kalır.</small></div>`);}catch(e){}};}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-a12]');if(!b)return;const E=$('#acc12e');const say=(t,ok)=>{if(E){E.textContent=t;E.classList.add('on');E.style.color=ok?'#9fe07a':'';}};
+ try{if(b.dataset.a12==='mail'){const m=await accLinkMail12($('#acc12m').value);say('Bağlandı: '+m+' · doğrulama e-postası gönderildi. Artık bu adresle de giriş yapabilirsin.',true);}
+  else if(b.dataset.a12==='del'){if(!confirm('Hesabın ve buluttaki TÜM karakterlerin kalıcı olarak silinsin mi? Bu geri alınamaz.'))return;if(prompt('Onay için kullanıcı adını yaz: '+ACC.user)!==ACC.user){say('Kullanıcı adı eşleşmedi, silinmedi.');return;}
+   await accDelete12();say('Hesap silindi.',true);accUI();}}catch(x){say(String(x.message||x));}});
+ACC_ERR.CREDENTIAL_TOO_OLD_LOGIN_AGAIN='Güvenlik için çıkış yapıp tekrar giriş yap, sonra yeniden dene';
+
+/* ================= Alfa 1.2 · Performans
+   1) Bellek: bırakılan katın geometri/malzeme/dokuları GPU'dan serbest bırakılır (ölçüm: 10 katta doku 114 → 410 birikiyordu).
+      Kasaba ve o anki bölgenin kullandıkları korunur; paylaşılan önbellek nesneleri yeniden kullanılırsa three.js otomatik yeniden yükler.
+   2) Parçalı zemin: büyük InstancedMesh'ler (zemin, duvar, örneklenmiş süs) 16×16 karelik parçalara bölünür → kamera dışı parçalar çizilmez
+      (açık dünyada da aynı: görünürlük parça yönetimi).
+   3) Statik dekor örnekleme: aynı geometri+malzemeyi paylaşan ≥6 statik süs tek InstancedMesh'e toplanır (etkileşimli/animasyonlu olanlar hariç). ================= */
+const PF12={chunk:24,stats:{}};
+function resOf12(root,S){root.traverse(o=>{if(o.geometry)S.g.add(o.geometry);const ms=Array.isArray(o.material)?o.material:o.material?[o.material]:[];for(const m of ms){S.m.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture)S.t.add(v);}}});return S;}
+function freeZone12(z){if(!z||z===TOWN||z===Z)return;try{const keep=resOf12(TOWN.group,{g:new Set(),m:new Set(),t:new Set()});if(Z&&Z.group)resOf12(Z.group,keep);if(P&&P.rig)resOf12(P.rig.root,keep);
+  const RGs=new Set(Object.values(typeof RG!=='undefined'?RG:{}));const S=resOf12(z.group,{g:new Set(),m:new Set(),t:new Set()});for(const e of z.enemies||[])if(e&&e.rig&&e.rig.root)resOf12(e.rig.root,S);for(const o of z.ground||[])if(o&&o.g&&o.g.isObject3D)resOf12(o.g,S);let n=0;
+  for(const g of S.g)if(!keep.g.has(g)&&!RGs.has(g)){g.dispose();n++;}for(const m of S.m)if(!keep.m.has(m)){m.dispose();n++;}for(const t of S.t)if(!keep.t.has(t)&&!(t.userData&&t.userData.cache12)&&!(t.image&&(t.image.src||t.image instanceof (window.ImageBitmap||Object)))){t.dispose();n++;}PF12.stats.freed=(PF12.stats.freed||0)+n;}catch(e){console.warn('free12',e);}}
+{const _dz=disposeZone;disposeZone=function(z){const r=_dz.apply(this,arguments);if(z&&z!==TOWN)setTimeout(()=>freeZone12(z),1200);return r;};}
+/* --- r128'de InstancedMesh sınır küresi yok: örnek konumlarından küre hesapla, kare başına elle kamera elemesi --- */
+const CUL12={L:[],fr:new THREE.Frustum(),pm:new THREE.Matrix4(),s:new THREE.Sphere()};
+/* r128: aynı malzemeyi paylaşan örneklerden biri instanceColor taşıyıp diğeri taşımazsa program paylaşımı yüzünden null özniteliğe takılır
+   ("isInterleavedBufferAttribute of null" — 1.0.7'den beri izlenen nadir hata). Çare: her örneklenmiş mesh'e beyaz renk tamponu. */
+function icFix12(im){if(im&&im.isInstancedMesh&&!im.instanceColor){const c=new THREE.Color(1,1,1);for(let i=0;i<im.count;i++)im.setColorAt(i,c);im.instanceColor.needsUpdate=true;}}
+function icFixAll12(root){if(root)root.traverse(icFix12);}
+function sph12(im){icFix12(im);const m=new THREE.Matrix4(),p=new THREE.Vector3(),b=new THREE.Box3();if(!im.geometry.boundingSphere)im.geometry.computeBoundingSphere();const gr=im.geometry.boundingSphere.radius;
+ for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);p.setFromMatrixPosition(m);b.expandByPoint(p);}const c=new THREE.Vector3();b.getCenter(c);let r=0;for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);p.setFromMatrixPosition(m);const sc=m.getMaxScaleOnAxis();r=Math.max(r,p.distanceTo(c)+gr*sc);}
+ im.userData.sph12=new THREE.Sphere(c,r);im.frustumCulled=false;CUL12.L.push(im);}
+{const _rn=render;render=function(){try{if(CUL12.L.length){CUL12.pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);CUL12.fr.setFromProjectionMatrix(CUL12.pm);let w=0;
+  for(const im of CUL12.L){if(!im.parent)continue;CUL12.L[w++]=im;const sp=im.userData.sph12;CUL12.s.copy(sp).applyMatrix4(im.parent.matrixWorld);im.visible=CUL12.fr.intersectsSphere(CUL12.s);}CUL12.L.length=w;}}catch(e){}return _rn.apply(this,arguments);};}
+/* --- parçalı InstancedMesh --- */
+function chunkInst12(z){if(!z||!z.group)return;const C=PF12.chunk;const m=new THREE.Matrix4(),p=new THREE.Vector3(),c=new THREE.Color();
+ for(const o of z.group.children.slice()){if(!o.isInstancedMesh||o.count<300||o.userData.ch12||o.userData.keep12)continue;const B=new Map();
+  for(let k=0;k<o.count;k++){o.getMatrixAt(k,m);p.setFromMatrixPosition(m);const key=Math.floor(p.x/C)+','+Math.floor(p.z/C);let L=B.get(key);if(!L)B.set(key,L=[]);L.push(k);}
+  if(B.size<2)continue;for(const L of B.values()){const im=new THREE.InstancedMesh(o.geometry,o.material,L.length);im.castShadow=o.castShadow;im.receiveShadow=o.receiveShadow;im.renderOrder=o.renderOrder;im.userData=Object.assign({},o.userData,{ch12:1});
+   L.forEach((k,i)=>{o.getMatrixAt(k,m);im.setMatrixAt(i,m);if(o.instanceColor){o.getColorAt(k,c);im.setColorAt(i,c);}});im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;sph12(im);z.group.add(im);}
+  z.group.remove(o);PF12.stats.chunks=(PF12.stats.chunks||0)+B.size;}}
+/* --- statik dekor örnekleme --- */
+function refSet12(z){const R=new Set();const add=x=>{if(x&&x.isObject3D)x.traverse(o=>R.add(o));};for(const key in z){const L=z[key];if(!Array.isArray(L)||key==='rooms')continue;for(const it of L){if(!it||typeof it!=='object')continue;if(it.isObject3D){add(it);continue;}for(const f in it){const v=it[f];if(v&&v.isObject3D)add(v);else if(v&&v.root&&v.root.isObject3D)add(v.root);}}}return R;}
+function INSTOK12(o){const g=o.geometry,m=o.material;if(!g.isBufferGeometry||g.isInstancedBufferGeometry||!g.attributes.position||!g.attributes.normal)return false;if(g.morphAttributes&&Object.keys(g.morphAttributes).length)return false;
+ for(const k in g.attributes){const a=g.attributes[k];if(!a||a.isInterleavedBufferAttribute)return false;}if(g.index===undefined)return false;
+ return !!(m&&(m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshBasicMaterial)&&!m.isShaderMaterial&&!m.morphTargets&&!m.skinning&&m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile);}
+const WP12=new THREE.Vector3();
+function instDecor12(z){if(!z||!z.group||z===TOWN)return;z.group.updateMatrixWorld(true);const ref=refSet12(z);const G=new Map();const inv=new THREE.Matrix4().copy(z.group.matrixWorld).invert();
+ z.group.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||ref.has(o)||Array.isArray(o.material)||!o.geometry||o.userData.dyn||o.material.transparent||o.onBeforeRender!==THREE.Object3D.prototype.onBeforeRender||!INSTOK12(o))return;
+  let a=o.parent,bad=false;while(a&&a!==z.group){if(ref.has(a)||a.userData.dyn||a.isBone){bad=true;break;}a=a.parent;}if(bad||!a)return;o.getWorldPosition(WP12);const k=o.geometry.uuid+'|'+o.material.uuid+'|'+Math.floor(WP12.x/PF12.chunk)+','+Math.floor(WP12.z/PF12.chunk);let L=G.get(k);if(!L)G.set(k,L=[]);L.push(o);});
+ let saved=0;for(const L of G.values()){if(L.length<4)continue;const o0=L[0];const im=new THREE.InstancedMesh(o0.geometry,o0.material,L.length);im.castShadow=o0.castShadow;im.receiveShadow=o0.receiveShadow;im.userData.keep12=1;const m=new THREE.Matrix4();
+  L.forEach((o,i)=>{m.multiplyMatrices(inv,o.matrixWorld);im.setMatrixAt(i,m);o.visible=false;o.userData.inst12=1;});im.instanceMatrix.needsUpdate=true;sph12(im);z.group.add(im);saved+=L.length-1;}
+ PF12.stats.decor=saved;}
+{const _bt=buildTiles;buildTiles=function(z){const r=_bt.apply(this,arguments);try{icFixAll12(z&&z.group);if(z&&z!==TOWN)chunkInst12(z);}catch(e){console.warn('chunk12',e);}return r;};}
+{const _sz=switchZone;switchZone=function(z,p){const r=_sz.apply(this,arguments);try{if(z&&z!==TOWN&&!z.inst12&&SET.inst12!==false){z.inst12=1;setTimeout(()=>{try{icFixAll12(z.group);if(Z===z)instDecor12(z);}catch(e){console.warn('inst12',e);}},50);}}catch(e){}return r;};}
+/* sonradan oluşturulan tüm örneklenmiş meshler de renk tamponuyla doğsun (efekt, kan izi, arazi kenarı…) */
+{const IM=THREE.InstancedMesh;THREE.InstancedMesh=class extends IM{constructor(g,m,c){super(g,m,c);try{const w=new THREE.Color(1,1,1);for(let i=0;i<c;i++)this.setColorAt(i,w);}catch(e){}}};
+ try{icFixAll12(scene);if(TOWN)icFixAll12(TOWN.group);}catch(e){}}
+/* kumaş/sancak dokusu her prop için yeniden üretiliyordu (her katta ~15 yeni doku + 64×128 fbm döngüsü): renk başına 8 desenle önbellek */
+const CLOTH12=new Map();{const _ct=clothTex;clothTex=function(col,emb){const k=col+'|'+((emb|0)%8);let t=CLOTH12.get(k);if(!t){t=_ct.call(this,col,(emb|0)%8);t.userData=Object.assign(t.userData||{},{cache12:1});CLOTH12.set(k,t);}return t;};}
+/* WebGL hasar sayıları: mevcut tüm süzgeç/biçim sarmalayıcıları aynen çalışır; en dışta DOM öğesi gizlenir, aynı yörüngeyi sprite izler (Ayarlar → "Hasar sayıları: WebGL") */
+const DN12={pool:[],act:[]};
+function dnSprite12(){let s=DN12.pool.pop();if(s)return s;const c=document.createElement('canvas');c.width=128;c.height=48;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.userData={cache12:1};
+ const m=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false});s=new THREE.Sprite(m);s.renderOrder=999;s.userData.c=c;return s;}
+{const _dn=dmgNum;dmgNum=function(){const n0=DNS.length,last=DNS[n0-1];const r=_dn.apply(this,arguments);try{if(SET.dnGL12===false)return r;const o=DNS[DNS.length-1];if(!o||o===last||!o.el)return r;
+  const el=o.el,txt=el.textContent,col=el.style.color||'#fff',fs=parseFloat(el.style.fontSize)||15;el.style.visibility='hidden';
+  const s=dnSprite12(),c=s.userData.c,x=c.getContext('2d');x.clearRect(0,0,128,48);x.font=`900 ${Math.round(fs*1.9)}px Cinzel,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.85)';x.strokeText(txt,64,25);x.fillStyle=col;x.fillText(txt,64,25);
+  s.material.map.needsUpdate=true;s.material.opacity=1;const k=fs/15;s.scale.set(1.5*k,.56*k,1);scene.add(s);DN12.act.push({s,o});}catch(e){}return r;};}
+XTICK.push(dt=>{const A=DN12.act;for(let i=A.length-1;i>=0;i--){const a=A[i],n=a.o;const gone=!n.el.isConnected||n.t>1.2;if(gone){scene.remove(a.s);DN12.pool.push(a.s);A.splice(i,1);continue;}
+ a.s.position.set(n.x+n.vx*n.t,n.y+n.t*3.2-n.t*n.t*3.4+(typeof gY10==='function'?gY10(n.x,n.z):0),n.z+(n.vz||0)*n.t);const sc=n.crit?(n.t<.12?1.8-n.t*6.6:1):(n.t<.08?1.3:1);a.s.material.opacity=Math.max(0,1-Math.max(0,n.t-.55)/.5);
+ if(!a.s.userData.b)a.s.userData.b=a.s.scale.x;a.s.scale.set(a.s.userData.b*sc,a.s.userData.b*sc*.375,1);}});
+{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Hasar sayıları <button class="btn sm" data-dn12="1">${SET.dnGL12===false?'DOM':'WebGL'}</button></div></div>`;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dn12]');if(!b)return;SET.dnGL12=SET.dnGL12===false;saveSet();b.textContent=SET.dnGL12===false?'DOM':'WebGL';});
+
 })();
 </script>
 </body>
