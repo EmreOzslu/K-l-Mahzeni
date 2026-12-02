@@ -37,6 +37,164 @@ Token: oturumun toplam tahmini tüketimi (girdi + çıktı, AGENT_QUICK + kx.py 
 **Çaba ayarı neden böyle:** low = tarifi verilmiş mekanik iş; medium = birkaç dosyada karar gerektiren iş; high = tasarım + çok modül; xhigh = mimari risk (ağ, dünya üretimi). Daha yükseği gereksiz token yakar.
 Not: A10 (`qa.py --quick`) yapıldı.
 
+
+## ◇ Diablo Immortal'dan alınabilecek 100 fikir (yalnız mekanik ilham; ürünlerini, adlarını, görsellerini birebir kopyalamıyoruz)
+
+Seçme ölçütü: oyuncuya doğrudan fark ettiren, bizim kod yapımıza (tek kapsam, sarmalama) oturan ve parayla güç satmayan fikirler. Kodları **I1…I100**; paket kartı: `python3 tools/kx.py pk K11`.
+Yeni parçalar (fiyat/performans sırasına göre araya girer):
+
+| Sıra | Parça | İçerik | Model | Çaba | ~Token | Değer |
+|---|---|---|---|---|---|---|
+| K4'ten sonra | **K11** Dokunmatik + HUD + rahatlık | I1–12 I14–15 I18 I21–22 I30–32 I40 I45–46 I52–53 I82–85 I88–89 I91 I93 I97–99 | Sonnet | medium | 350K | ★★★★★ |
+| K8'den sonra | **K12** Derinlik: mücevher, rün, yapı kaydı | I23–27 I35 I37–38 I41 I43–44 I57 | Opus | high | 500K | ★★★★ |
+| K12'den sonra | **K13** Dünya olayları ve oyun sonu döngüsü | I47–51 I54–56 I58–69 | Sonnet | high | 450K | ★★★ |
+| K10'dan önce | **K14** Sosyal: birlik, takas, liderlik | I70–81 I100 | Opus | high | 450K | ★★ |
+
+Not: K3–K8 parçalarına dağılan maddeler (K3: 1, K4: 7, K5: 3, K6: 2, K7: 2, K8: 4) kendi parçasının işi sayılır; `python3 tools/kx.py pk K4` gibi çağırınca ilgili I kodlarını da gösterir.
+
+
+### Dokunmatik kumanda ve HUD
+
+| # | Fikir (bizde nasıl) | Parça | Model |
+|---|---|---|---|
+| I1 | Yüzer sanal joystick: başparmak nereye basarsa orada belirir | K11 | Sonnet |
+| I2 | Beceri düğmesini basılı tutup sürükleyerek nişan alma (bırakınca fırlat) | K11 | Sonnet |
+| I3 | Beceri düğmesine çift dokunuş = en yakın hedefe otomatik | K11 | Sonnet |
+| I4 | Otomatik hedef kilidi + hedefin altında halka | K11 | Sonnet |
+| I5 | İksir düğmesinde bekleme dairesi ve kalan sayı | K11 | Haiku |
+| I6 | Beceri hazır olunca kısa parıltı | K11 | Haiku |
+| I7 | Ekran kenarında ok: elit, patron ve görev yönü | K11 | Sonnet |
+| I8 | Mini harita simgeleri: görev, portal, NPC, ışınlanma taşı; dokununca büyür | K11 | Sonnet |
+| I9 | Haritada bir yere dokununca oraya otomatik yürüme | K11 | Sonnet |
+| I10 | Görev takibi: sağ üstte 3 satır; dokununca görev hedefine otomatik yol | K11 | Sonnet |
+| I11 | HUD yerleşimini düzenleme modu (sürükle, boyutlandır, kaydet) | K11 | Sonnet |
+| I12 | Kumandada radyal beceri halkası | K11 | Sonnet |
+| I13 | Tüm ikonlarda basılı tutunca ayrıntı baloncuğu | K4 | Sonnet |
+| I14 | Patron savaşında kamera hafif uzaklaşır, bitince geri gelir | K11 | Haiku |
+| I15 | Kamera uzaklığı kaydırıcısı (Ayarlar > Görsel) | K11 | Haiku |
+
+### Eşya ve ganimet
+
+| # | Fikir (bizde nasıl) | Parça | Model |
+|---|---|---|---|
+| I16 | Eşya karşılaştırması: yanında kart, yeşil ▲ / kırmızı ▼ | K4 | Sonnet |
+| I17 | 'En iyisini kuşan' önerisi: üstünde yeşil ok | K4 | Sonnet |
+| I18 | Yeni eşyada NEW rozeti, görülünce kaybolur | K11 | Haiku |
+| I19 | Çöp önerisi: açık şekilde daha kötü eşyaya çöp işareti | K4 | Sonnet |
+| I20 | Toplu sök: nadire kadar tek dokunuş | K4 | Haiku |
+| I21 | Yerde ganimet ışık sütunu: renk kaliteyi gösterir, efsanevide ses | K11 | Sonnet |
+| I22 | Altın ve malzeme için otomatik toplama yarıçapı | K11 | Haiku |
+| I23 | Mücevher yuvaları: eşyalara 1-3 yuva, taş takılır | K12 | Opus |
+| I24 | Efsanevi mücevherler: oyun sonu hedefi, her biri bir beceriyi değiştirir | K12 | Opus |
+| I25 | Eşya güçlendirme +1…+10; yükseldikçe maliyet ve başarı oranı | K12 | Sonnet |
+| I26 | Set bonusları 2/4/6 parça; çantada eksik parça silueti | K12 | Sonnet |
+| I27 | Tek özelliği yeniden yuvarlama (kilitli özellikler kalır) | K12 | Sonnet |
+| I28 | Depoda sekmeler + sınırsız malzeme çantası | K4 | Sonnet |
+| I29 | Hızlı 'Onar ve Sat' tek düğme | K4 | Haiku |
+| I30 | Ganimet filtresi önerileri: seviyeye göre otomatik ayar | K11 | Haiku |
+
+### Savaş hissi ve beceri derinliği
+
+| # | Fikir (bizde nasıl) | Parça | Model |
+|---|---|---|---|
+| I31 | Kritik, ezici ve zayıf noktaya vuruşlar için ayrı hasar yazısı rengi ve boyutu | K11 | Haiku |
+| I32 | Elit düşmanlarda önek rengi + isim şeridi | K11 | Sonnet |
+| I33 | Patron: aşama çubuğu ve her aşamada telgraf uyarısı | K8 | Sonnet |
+| I34 | Yerde tehlike alanı: dolan kırmızı çember, bitince patlar | K8 | Sonnet |
+| I35 | Patron sersemletme çubuğu: dolunca birkaç sn savunmasız | K12 | Sonnet |
+| I36 | Takla/atılma tuşu: kısa dokunulmazlık, bekleme süreli | K7 | Opus |
+| I37 | Beceri kombosu: ilk vuruş kuvvet birikimi, kapanış vuruşu | K12 | Opus |
+| I38 | Her beceriye 3 rün/değiştirici seçeneği | K12 | Opus |
+| I39 | Beceriler arası geçişte kısa iptal penceresi (akıcı his) | K7 | Sonnet |
+| I40 | Hedefte durum etkisi ikonları (yanma, donma, zehir) küçük şeritte | K11 | Haiku |
+| I41 | Ölen düşmandan sağlık küresi ve 'vuruş serisi' bonusu | K12 | Sonnet |
+| I42 | Büyük sürü (50+ düşman) senaryosu: örnekleme ve kalabalık AI sadeleşmesi | K5 | Sonnet |
+
+### İlerleme ve oyun sonu
+
+| # | Fikir (bizde nasıl) | Parça | Model |
+|---|---|---|---|
+| I43 | Paragon: seviye sınırından sonra sonsuz puan, dallara dağıtım | K12 | Sonnet |
+| I44 | Yapı kayıtları: 3 slot (beceri + pasif + eşya seti), tek dokunuşla geçiş | K12 | Sonnet |
+| I45 | Ücretsiz beceri sıfırlama (kalede), yalnız ilk 30 seviyede kolay | K11 | Haiku |
+| I46 | Başarım listesi ve kilometre taşı ödülleri | K11 | Sonnet |
+| I47 | Sezon ödül yolu: belirli puanda ödül (ücretsiz hat) | K13 | Sonnet |
+| I48 | Zindan sonu 3 sandık: birini seç | K13 | Sonnet |
+| I49 | Çatlak zindanı: süre içinde düşman sayacı doldur, sandık açılır | K13 | Opus |
+| I50 | Kasaba gelişimi: NPC seviyeleri, yeni ürünler açılır | K13 | Sonnet |
+| I51 | Çevrimdışı ilerleme özeti: dönüşte 'Ocak şunu üretti' | K13 | Haiku |
+| I52 | Sonraki 5 hedef listesi (yeni oyuncuya ne yapacağını söyler) | K11 | Sonnet |
+| I53 | Kat/diyar tamamlama yüzdesi ve haritada işaret | K11 | Haiku |
+| I54 | Zorluk kademesi seçici: ödül çarpanı açıkça yazılı | K13 | Sonnet |
+| I55 | Günlük giriş ödülü ve seri (hafif) | K13 | Haiku |
+| I56 | Efsane seviye: ödül sandığı için anahtar toplama | K13 | Sonnet |
+| I57 | Boss kalıntısı/tılsım: patrona özel kalıcı bonus (koleksiyon) | K12 | Sonnet |
+
+### Dünya ve olaylar
+
+| # | Fikir (bizde nasıl) | Parça | Model |
+|---|---|---|---|
+| I58 | Rastgele dünya olayı: ateş yağmuru, beliren patron, süre sayacı + bildirim | K13 | Sonnet |
+| I59 | Gizli mini zindan girişi (haritada soru işareti) | K13 | Sonnet |
+| I60 | Lanetli sandık mini olayı: sandık açılınca dalga gelir | K13 | Haiku |
+| I61 | Zindan tuzakları çeşidi (dikenli zemin, ok yuvası, alev borusu) | K13 | Sonnet |
+| I62 | Champion grubu: aynı özellikli 3-5 elit birlikte gelir | K13 | Sonnet |
+| I63 | Üs savunma dalgası: ocak saldırı alır, muhafızlar savunur | K13 | Opus |
+| I64 | Gece/gündüz döngüsü etkisi: gece daha fazla elit | K13 | Sonnet |
+| I65 | Işınlanma taşı ağı: bulduğun taş harita ile hızlı seyahat | K13 | Sonnet |
+| I66 | Gizli görev zinciri 'Mahzen Sırları' (ipuçları dünyada) | K13 | Sonnet |
+| I67 | Anlatı sandığı/günlük sayfaları: dünya öyküsü toplanabilir | K13 | Haiku |
+| I68 | Elit avı: haritada işaretli ödüllü elit | K13 | Sonnet |
+| I69 | Hava olayları (sis, kar, kül fırtınası) savaşı etkiler | K13 | Sonnet |
+
+### Sosyal
+
+| # | Fikir (bizde nasıl) | Parça | Model |
+|---|---|---|---|
+| I70 | Arkadaş listesi ve çevrimiçi göstergesi | K14 | Sonnet |
+| I71 | Mahzen Birliği (klan): ortak depo, haftalık hedef, üye listesi | K14 | Opus |
+| I72 | Sohbet kanalları: dünya, parti, yakın | K14 | Sonnet |
+| I73 | Güvenli takas penceresi | K14 | Opus |
+| I74 | Liderlik tablosu: kat, hız, hasar (sezonluk) | K14 | Sonnet |
+| I75 | Parti bonusu: her ek oyuncu +%x ganimet, +%y düşman canı | K14 | Haiku |
+| I76 | Unvanlar ve profil çerçeveleri (başarım ödülü) | K14 | Haiku |
+| I77 | Davet: kısa kod / bağlantı ile partiye katıl | K14 | Haiku |
+| I78 | Partide ayağa kaldırma: düşen arkadaşı birkaç sn basılı tutarak kaldır | K14 | Sonnet |
+| I79 | Parti iş birliği olayı: hepsi aynı anda şalteri çevirir | K14 | Sonnet |
+| I80 | Yakındaki oyuncuyu haritada gösterme (parti için) | K14 | Haiku |
+| I81 | Haftalık klan patronu: ortak hasar çubuğu | K14 | Opus |
+
+### Rahatlık ve yönlendirme
+
+| # | Fikir (bizde nasıl) | Parça | Model |
+|---|---|---|---|
+| I82 | Menüde kırmızı nokta: yeni içerik, harcanmamış puan | K11 | Haiku |
+| I83 | Süreli her şeyde ilerleme çubuğu (üretim, bekleme, olay) | K11 | Haiku |
+| I84 | Yeni özellik açılınca bildirim ve yönlendirme | K11 | Sonnet |
+| I85 | 'Tümünü topla' tek düğme (posta, ödüller, üs) | K11 | Haiku |
+| I86 | Pil tasarruf modu: 30 FPS, ekran kararır | K5 | Sonnet |
+| I87 | Veri tasarrufu: ses ve büyük dokular isteğe bağlı iner | K5 | Sonnet |
+| I88 | Hasar yazıları filtresi: yalnız kritik / yalnız büyük | K11 | Haiku |
+| I89 | Yükleme ekranında ipuçları ve kısa ilerleme çubuğu | K11 | Haiku |
+| I90 | İlk 30 dakika kılavuzu: 5 adımlı yönlendirme (kale, mahzen, ilk eşya, ilk beceri, ilk patron) | K3 | Sonnet |
+| I91 | Akıllı ipucu: aynı hatayı tekrar edince (ölüm nedeni) öneri | K11 | Sonnet |
+| I92 | Ses: kanal ayrı (efekt, müzik, konuşma), kulaklık modu | K6 | Haiku |
+| I93 | Okunabilirlik: büyük yazı ve yüksek karşıtlık hazır ayarı | K11 | Haiku |
+| I94 | Kayıt/yedek durumu simgesi ve son yedekleme saati | K8 | Haiku |
+| I95 | Hata raporu düğmesi ekran görüntüsüyle (isteğe bağlı) | K8 | Sonnet |
+| I96 | Bildirimleri dilediğin kadar sustur (önemli olmayan) | K6 | Haiku |
+
+### Ek fikirler
+
+| # | Fikir (bizde nasıl) | Parça | Model |
+|---|---|---|---|
+| I97 | Zindan girişinde önizleme kartı: kat, tavsiye edilen güç, ödül çarpanı | K11 | Haiku |
+| I98 | Düşman can çubuğunda direnç göstergesi: zayıf olduğu unsurun küçük ikonu | K11 | Sonnet |
+| I99 | Beceri/pasif yükseltirken önce-sonra hasar karşılaştırması | K11 | Sonnet |
+| I100 | Yeni oyuncuya yardım rozeti: deneyimli oyuncu partide ipucu verebilir | K14 | Haiku |
+
+---
+
 ## ▶ Ayrıntılı 26 paket (eski bölüm; K parçaları bunları birleştirir) (her paket = tek oturum; aynı dosyalar birlikte, bağlam bir kez okunur)
 
 Sıra yukarıdan aşağı. Token tahmini oturum başına. Art/doku paketleri (O3, O4) bekletiliyor.

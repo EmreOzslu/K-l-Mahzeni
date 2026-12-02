@@ -93,11 +93,11 @@ SEC = {'A': (1, 20), 'B': (21, 35), 'C': (36, 50), 'D': (51, 60)}
 def task(code):
     code = code.strip()
     L, num = code[0], code[1:]
-    for l in (rows() if L in 'EP' else rows(True)):
+    for l in (rows() if L in 'EPI' else rows(True)):
         cells = [x.strip() for x in l.split('|')[1:]]
         if not cells:
             continue
-        if L in 'EP' and cells[0] == code:
+        if L in 'EPI' and cells[0] == code:
             return l.rstrip()
         if L in SEC and cells[0] == num:
             return f'{code}: ' + l.rstrip()
@@ -106,7 +106,7 @@ def task(code):
 
 def expand(spec):
     out = []
-    for m in re.finditer(r'([ABCDEP])(\d+)(?:[–-]\1?(\d+))?', spec):
+    for m in re.finditer(r'([ABCDEPI])(\d+)(?:[–-]\1?(\d+))?', spec):
         L, a, b = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
         out += [f'{L}{i}' for i in range(a, b + 1)]
     return list(dict.fromkeys(out))
@@ -119,7 +119,12 @@ def pkg(a):
             cells = [x.strip() for x in l.split('|')[1:-1]]
             print('# Paket', ' | '.join(cells))
             print('\nKurallar: docs/AGENT_QUICK.md (zaten okuduysan atla). Bitince: tools/ship.sh "mesaj"\n')
-            for c in expand(cells[2]):
+            codes = expand(cells[2])
+            for l2 in rows():  # ilham maddeleri: 'Parça' sütunu bu paketi gösterenler
+                c2 = [x.strip() for x in l2.split('|')[1:-1]]
+                if len(c2) == 4 and re.fullmatch(r'I\d+', c2[0]) and c2[2] == key and c2[0] not in codes:
+                    codes.append(c2[0])
+            for c in codes:
                 print('-', task(c))
             return
     print('paket bulunamadı; docs/PROMPTS60.md "Ekonomik paketler" tablosuna bak')
