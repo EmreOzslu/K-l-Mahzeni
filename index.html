@@ -15908,6 +15908,23 @@ XTICK.push(dt=>{if(typeof guestNet==='function'&&guestNet())return;const b=bossO
  if(tier>=2&&BOSS11.ph>=1){BOSS11.rain-=dt;if(BOSS11.rain<=0){BOSS11.rain=Math.max(1.5,3.8-tier*.55-BOSS11.ph*.3);ashRain11(b,1+tier+BOSS11.ph);}}});
 {const _dh=dealHit;dealHit=function(e,s,m,o){if(e&&e.inv11>0){const now=performance.now();if(now-(e.invT11||0)>500){e.invT11=now;try{dmgNum(e.x,e.z,'BAĞIŞIK','evade',false,1.3);}catch(x){}}return 0;}return _dh.apply(this,arguments);};}
 
+/* ================= Alfa 1.1 · Para deflasyonu %99: iç ekonomi (gelir/gider oranları, denge) aynen korunur, oyuncunun gördüğü her altın miktarı 100'e bölünür.
+   Tek dönüşüm katmanı: HUD, panel başlığı ve "N altın" geçen her yazı (mesaj, ipucu, fiyat, ödül, diyalog). Düğme bağları bozulmasın diye yalnız yazı düğümleri değişir ================= */
+const ECO11={k:100,done:new WeakMap()};
+function gNum11(v){const x=v/ECO11.k;if(x>=100)return Math.round(x);if(x>=1)return Math.round(x*10)/10;if(x>0)return Math.max(.01,Math.round(x*100)/100);return 0;}
+function gFmt11(v){const x=gNum11(v);return x>=1e6?(x/1e6).toFixed(1).replace('.',',')+'M':x>=1e4?Math.round(x/1e3)+'K':String(x).replace('.',',');}
+function gParse11(s){const m=/^(\d[\d.,]*)([KkMm]?)$/.exec(s.trim());if(!m)return NaN;let v=+m[1].replace(/\./g,'').replace(',','.');if(/k/i.test(m[2]))v*=1e3;if(/m/i.test(m[2]))v*=1e6;return v;}
+const GRX11=/(\d[\d.,]*[KkMm]?)(\s*)(altın|ALTIN|Altın)/g,GPX11=/(altın|ALTIN|Altın)(\s*\+)(\d[\d.,]*)/g;
+function gText11(s){return s.replace(GRX11,(m,n,sp,w)=>{const v=gParse11(n);return isFinite(v)?gFmt11(v)+sp+w:m;}).replace(GPX11,(m,w,pl,n)=>{const v=gParse11(n);return isFinite(v)?w+pl+gFmt11(v):m;});}
+function gNode11(t){const v=t.nodeValue;if(!v||!/altın|ALTIN|Altın/.test(v)||ECO11.done.get(t)===v)return;let nv=gText11(v);
+ /* "<b>1000</b> altın": sayı önceki kardeşte */if(/^\s*(altın|ALTIN|Altın)/.test(v)){const pv=t.previousSibling;if(pv&&pv.nodeType===1&&!ECO11.done.get(pv)){const n=gParse11(pv.textContent||'');if(isFinite(n)){pv.textContent=gFmt11(n);ECO11.done.set(pv,1);}}}
+ if(nv!==v)t.nodeValue=nv;ECO11.done.set(t,nv);}
+function gWalk11(root){if(!root)return;if(root.nodeType===3){gNode11(root);return;}if(root.nodeType!==1||!/altın|ALTIN|Altın/.test(root.textContent||''))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))gNode11(n);}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')gNode11(m.target);else for(const n of m.addedNodes)gWalk11(n);}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+/* HUD sayacı ve panel başlığı */
+{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{const g=$('#gold'),s=gFmt11(P.gold);if(g&&g.textContent!==s)g.textContent=s;}catch(e){}return r;};}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const g=$('#pGold');if(g){const v=gFmt11(P.gold)+' altın';if(g.textContent!==v){g.textContent=v;ECO11.done.set(g.firstChild,v);}}gWalk11($('#pBody'));}catch(e){}return r;};}
+
 /* ================= Alfa 1.1 · Eşya çeşitliliği ×4: her taban eşyanın 3 üst kademe türevi (Kadim / Kararmış / Külden Dövülme) ve her benzersizin 3 "yankı" türevi ================= */
 const IV11={pre:['Kadim','Kararmış','Külden Dövülme'],echo:['Gölge Yankısı','Kor Yankısı','Ay Yankısı'],n0:0,n1:0};
 function scaleImp11(imp,f){if(!imp)return imp;const o={};for(const k in imp){const v=imp[k];o[k]=Array.isArray(v)?v.map(x=>typeof x==='number'?Math.round(x*f*(Math.abs(x)<5?10:1))/(Math.abs(x)<5?10:1):x):(typeof v==='number'?Math.round(v*f*10)/10:v);}return o;}
