@@ -21,7 +21,7 @@ Token: oturumun toplam tahmini tüketimi (girdi + çıktı, AGENT_QUICK + kx.py 
 | Sıra | Parça | Görevler | Model | Çaba | ~Token | Değer |
 |---|---|---|---|---|---|---|
 | 1 | ✅ **K1** Temizlik + QA + küçük hatalar | A1 A2 A3 A4 A5 A6 A20 A9 A11 A17 A18 A19 B26 | Haiku | low | 100K | ★★★ |
-| 2 | **K2** Ayar tekrarları + pencereler + kumanda + etiketler | E5 A7 A8 P5 A12 A13 P1 P11 A14 A15 A16 P12 E9 P7 | Haiku | medium | 150K | ★★★★ |
+| 2 | ✅ (kısmen, bkz. not) **K2** Ayar tekrarları + pencereler + kumanda + etiketler | E5 A7 A8 P5 A12 A13 P1 P11 A14 A15 A16 P12 E9 P7 | Haiku | medium | 150K | ★★★★ |
 | 3 | **K3** Kalede yön bulma + NPC başlıkları | E1 E2 | Sonnet | medium | 120K | ★★★★★ |
 | 4 | **K4** Envanter + sekmeli ayarlar | E6 P2 P3 P4 P6 E7 P13 | Sonnet | high | 250K | ★★★★★ |
 | 5 | **K5** Performans + denge doğrulama | B21 B22 B23 B24 B25 B27 B35 C39 C40 C42 | Sonnet | medium | 220K | ★★★★ |
@@ -194,6 +194,8 @@ Not: K3–K8 parçalarına dağılan maddeler (K3: 1, K4: 7, K5: 3, K6: 2, K7: 2
 | I100 | Yeni oyuncuya yardım rozeti: deneyimli oyuncu partide ipucu verebilir | K14 | Haiku |
 
 ---
+
+> **K2 notu (yapılan / kalan):** Yapıldı: A7, A8, A12, A13, A14, A15, A16, P1 (modal pencerelerde ✕ + Esc + dışarı dokun, panelde ✕), P5, P7, P11 (günlük mühür ve sezon girişi başka panel açıkken bekler), P12 (44 px düğme), E5 (yalnız ekran sarsıntısı tek kontrole indi), E9 (uzaktaki kale etiketleri ikon). Kalan: E5'in ganimet profili / hazır profil / can çubuğu / sürüm rozeti tekrarları (hangisinin yinelenen olduğu netleşmedi), P12 tek sütun, P1 panel dışına dokunarak kapatma, E9'daki görev "!" ikonu. Bunlar K4 (envanter + sekmeli ayarlar) ile birlikte yapılacak.
 
 ## ▶ Ayrıntılı 26 paket (eski bölüm; K parçaları bunları birleştirir) (her paket = tek oturum; aynı dosyalar birlikte, bağlam bir kez okunur)
 

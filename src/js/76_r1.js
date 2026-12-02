@@ -73,7 +73,7 @@ function townTour6(){if(!Z||Z.kind!=='town'){msg('Kasaba turu sadece kasabada');
   else if(it.kind==='gear'&&it.rar===1&&!(isUpgrade(it)>0)){salvage(it);sv++;}
   else if(it.kind==='support'||it.kind==='waystone'||it.kind==='charm'){P.stash.push(it);P.inv.splice(P.inv.indexOf(it),1);st++;}}
  calcStats();save();try{renderPanel();}catch(e){}sfx('gold');llPush(`🧺 Kasaba turu · ${so} satıldı (+${P.gold-g0} altın) · ${sv} söküldü · ${st} sandığa${eq?' · ekipman yükseltildi':''}`);}
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='inv'&&Z&&Z.kind==='town'){const bar=document.querySelector('.bagx');if(bar&&!bar.querySelector('[data-tt6]')){const b=document.createElement('button');b.className='btn sm pri';b.dataset.tt6=1;b.textContent='🧺 Kasaba turu';b.onclick=townTour6;bar.prepend(b);}}}catch(e){}return r;};}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(0&&PANEL==='inv'&&Z&&Z.kind==='town'){/* P5: Kasaba turu artık Ayarlar > Kısayollar */const bar=document.querySelector('.bagx');if(bar&&!bar.querySelector('[data-tt6]')){const b=document.createElement('button');b.className='btn sm pri';b.dataset.tt6=1;b.textContent='🧺 Kasaba turu';b.onclick=townTour6;bar.prepend(b);}}}catch(e){}return r;};}
 /* ---- 9) Mini haritaya dokun → oraya yürü (hasar alınca / joystick'le durur) ---- */
 {const mm=$('#mm');if(mm){mm.style.pointerEvents='auto';
  mm.addEventListener('pointerdown',e=>{if(MODE!=='play'||!Z||P.dead||PANEL)return;e.stopPropagation();e.preventDefault();const r=mm.getBoundingClientRect(),cw=200,px=(e.clientX-r.left)*cw/r.width,py=(e.clientY-r.top)*cw/r.height;

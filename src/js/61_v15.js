@@ -89,7 +89,7 @@ setInterval(()=>{const c=document.getElementById('lvC');if(!c||!P)return;let t=c
 setTimeout(()=>{try{}catch(e){}},1000);
 /* ---------- 13) Günlük Mühür ---------- */
 function dayKey(t){const d=new Date(t||Date.now());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-setTimeout(function dly(){if(MODE!=='play'||!P||document.getElementById('kmnew')||document.getElementById('s1intro')){setTimeout(dly,3000);return;}P.daily=P.daily||{last:'',st:0};const today=dayKey();if(P.daily.last===today)return;
+setTimeout(function dly(){if(MODE!=='play'||!P||document.getElementById('kmnew')||document.getElementById('s1intro')||(typeof busy14==='function'&&busy14())){setTimeout(dly,3000);return;}P.daily=P.daily||{last:'',st:0};const today=dayKey();if(P.daily.last===today)return;
  const yest=dayKey(Date.now()-864e5);P.daily.st=P.daily.last===yest?P.daily.st+1:1;P.daily.last=today;const d=((P.daily.st-1)%7)+1;let rw;
  if(d===7){P.mats.keh=(P.mats.keh||0)+6;try{S1().kr+=40;}catch(_){}rw='6 Kehanet Parçası + 40 Kül Kristali';}else if(d===5){P.inv.push(makeGear(Math.max(2,P.lvl+1),3));rw='Efsanevi eşya';}else if(d===3){P.cur.wis=(P.cur.wis||0)+8;P.gold+=400+P.lvl*20;rw='8 parşömen + altın';}else{const g=300+P.lvl*25*d;P.gold+=g;rw=g+' altın';}
  const o=document.createElement('div');o.id='dly5';o.innerHTML=`<div class="in"><small>GÜNLÜK MÜHÜR</small><h2>${P.daily.st}. gün</h2><div class="dd">${[1,2,3,4,5,6,7].map(i=>`<i class="${i<d?'ok':i===d?'now':''}">${i}</i>`).join('')}</div><p>${esc(rw)}</p><button class="btn pri">Al</button></div>`;document.body.appendChild(o);sfx('chest');o.querySelector('button').onclick=()=>{o.remove();sfx('coins');save();};},5000);

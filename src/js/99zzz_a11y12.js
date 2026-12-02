@@ -50,11 +50,12 @@ setInterval(()=>{try{const o=$('#deadO');if(!o||o.classList.contains('hide'))ret
  const b=document.createElement('button');b.className='btn';b.id='bCp12';b.textContent='Bölüm başında diril';b.onclick=()=>{const g=Z.cp12;P.gold=Math.floor(P.gold*.97);P.dead=false;P.rig.root.visible=true;calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;
   P.ail={chill:0,frozen:0,ign:0,ignD:0,shock:0};o.classList.add('hide');const fp=freeSpot(Z,g.x+.5,g.y+.5);P.x=fp.x;P.z=fp.z;P.ifr=2;updateCamera(0,true);banner('Bölüm başı','Kontrol noktasından devam · altının %3\'ü');};row.insertBefore(b,row.firstChild);}catch(e){}},300);
 /* ---- kayıt şeması göçü: her kayıt sürüm numarası taşır; eski kayıtlar sırayla yükseltilir ---- */
-const SAVEV12=3;PERSIST.push('sv12');
+const SAVEV12=4;PERSIST.push('sv12');
 const MIG12=[
  p=>{p.mats=p.mats||{};for(const k of['demir','ruh','kor','sir','keh','odun','tas'])if(typeof p.mats[k]!=='number'||!isFinite(p.mats[k]))p.mats[k]=Math.max(0,+p.mats[k]||0);},
  p=>{if(p.base11){const b=p.base11;b.st=Array.isArray(b.st)?b.st.filter(Boolean):[];b.t=clamp(b.t|0,0,3);for(const k of['srv','gd','wk'])b[k]=clamp(b[k]|0,0,6);b.ms=b.ms||{};}},
- p=>{if(typeof p.gold!=='number'||!isFinite(p.gold)||p.gold<0)p.gold=0;p.inv=(p.inv||[]).filter(Boolean);p.stash=(p.stash||[]).filter(Boolean);if(p.wk12&&typeof p.wk12!=='object')p.wk12={};}];
+ p=>{if(typeof p.gold!=='number'||!isFinite(p.gold)||p.gold<0)p.gold=0;p.inv=(p.inv||[]).filter(Boolean);p.stash=(p.stash||[]).filter(Boolean);if(p.wk12&&typeof p.wk12!=='object')p.wk12={};},
+ p=>{if(!p.kills12||typeof p.kills12!=='object'||Array.isArray(p.kills12))p.kills12={};}];
 function migrate12(p){if(!p||typeof p!=='object')return p;let v=p.sv12|0;for(;v<SAVEV12;v++){try{MIG12[v](p);}catch(e){console.warn('göç',v,e);}}p.sv12=SAVEV12;return p;}
 {const _sg=startGame;startGame=function(p,fresh){try{migrate12(p);}catch(e){}return _sg.apply(this,arguments);};}
 /* ---- destekçi rol: 20. kattan itibaren menzilli/çağırıcıların bir kısmı "Kül Şifacısı": 5 sn'de bir yakındaki dostlarını %10 iyileştirir ---- */

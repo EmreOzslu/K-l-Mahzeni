@@ -163,3 +163,5 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 setTimeout(()=>{try{const t=document.createElement('button');t.id='lang12';t.type='button';t.textContent=LANG12==='en'?'TR':'EN';t.title=LANG12==='en'?'Türkçe':'English';t.onclick=()=>setLang12(LANG12==='en'?'tr':'en');document.body.appendChild(t);
  const st=document.createElement('style');st.textContent='#lang12{position:fixed;left:8px;top:8px;z-index:40;background:rgba(20,14,10,.75);border:1px solid #6a4a2a;color:#e8c890;font:600 11px Cinzel,Georgia,serif;border-radius:6px;padding:4px 8px;cursor:pointer}body.playing #lang12{display:none}';document.head.appendChild(st);
  setInterval(()=>{t.style.display=MODE==='play'?'none':'';},700);}catch(e){}},300);
+/* A14 · başlık ekranındaki TR/EN düğmesi kumandayla seçilebilsin */
+{const _fo12=focusables;focusables=function(){const L=_fo12.apply(this,arguments);try{const b=$('#lang12'),st=$('#startO');if(b&&st&&!st.classList.contains('hide')&&Array.isArray(L)&&L.length&&!L.includes(b))L.push(b);}catch(e){}return L;};}

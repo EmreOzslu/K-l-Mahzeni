@@ -99,3 +99,5 @@ function banTex12(i){const t=new THREE.TextureLoader().load(IC12.b+'ban.webp');t
 function townBanners12(){if(!IC12.on||!TOWN||TOWN.ban12)return;TOWN.ban12=1;let n=0;TOWN.group.traverse(o=>{const mp=o.material&&o.material.map;if(!o.isMesh||!mp||!((mp.userData&&mp.userData.cache12)||(mp.image&&mp.image.width===64&&mp.image.height===128)))return;
  const m=o.material.clone();m.map=banTex12(h12(o.uuid+n)%10);m.transparent=true;m.alphaTest=.25;m.side=THREE.DoubleSide;o.material=m;n++;});BAN12N=n;}
 let BAN12N=0;setTimeout(townBanners12,1500);
+/* A15 · kumanda çark menüsüne Harita */
+try{if(typeof CMDS!=='undefined'&&!CMDS.some(c=>c[1]==='Harita'))CMDS.splice(4,0,['🗺','Harita','M',()=>{if(MODE==='play')openMap12();}]);}catch(e){}
