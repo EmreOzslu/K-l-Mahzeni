@@ -15,6 +15,8 @@ Art/doku işleri token yediği için bekletildi (D grubunun sonunda).
 
 ## ▶▶ 10 parça · fiyat/performans sırası (önce: en gerekli + en ucuz → sonra: en az gerekli + en pahalı)
 
+> **Bekleyen hatalar (Emre bildirdi, sıra gelince çöz):** (1) karakterin kafası bazen yamuluyor; (2) Safari'de tuşlar/tetik tuşları sebepsiz donuyor, ekrana dokununca düzeliyor; (3) kat patronuyla dövüşürken ölüp canlanınca karakter görünmez oluyor ama vurmaya devam ediyor.
+
 Başlatma: oturumu tablodaki model ve çaba ayarıyla aç, `/paket K1` yaz (ya da `python3 tools/kx.py pk K1`).
 Token: oturumun toplam tahmini tüketimi (girdi + çıktı, AGENT_QUICK + kx.py ile). Değer: ★ oyuncuya etkisi.
 
