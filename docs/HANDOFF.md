@@ -161,3 +161,9 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 | `99zzz_tex12` | Emre'nin doku paketleri `assets/tex/em_*` (renk+normal+pürüzlülük); her kalitede renk haritası |
 
 **Öğrenilen:** `pbr()`/`hMat` dokuları eskiden yalnız Orta/Yüksek kalitede yükleniyordu; telefonlar Düşük'e düştüğünden hiç doku görmüyordu. Yeni malzeme işi Düşük kaliteyi de kapsamalı.
+
+## Doku sistemi (sx_*)
+- Kaynak: Emre'nin fotoğraf sayfaları → `gensx.py` (karo kesme, etiket/gökyüzü filtresi, dikişsiz, çukur + kavite AO, normal/pürüzlülük). Seçim listesi: `sx_pick.json` (scratchpad; gerekirse yeniden üret).
+- Kategoriler (22): floor_flag/cobble/moss/ash/soil, wall_block/stone, dun_wall, castle_wall, brick_ruin, cave, cliff, rock_face, bark, wood, leather, cloth_dark, knit, linen, drape, burlap, plate, iron, scratch. Her biri `_0` / `_1` varyant.
+- `99zzz_tex12`: `TX12.dun` (bölge/kat → zemin, zemin2, duvar), `TX12.kind` (kahraman malzemesi), `TX12.props` (sahne eşyaları). Shader: `wuv12` (stokastik döşeme, yükseklik tabanlı AO, mikro çukur).
+- Öğrenilen: r147 `ShaderMaterial` dışındaki `onBeforeCompile` yerinde değişiklikte uniform nesnelerini paylaşılan `userData.u12` üzerinden güncelle; aksi halde zemin değişince eski değer kalır.
