@@ -173,8 +173,9 @@
 | `99zzz_content12.js` | Alfa 1.2 · İçerik | 5 |
 | `99zzz_en12.js` | Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne | 5 |
 | `99zzz_end12.js` | Alfa 1.2 · Oyun sonu döngüsü | 4 |
+| `99zzz_i18n12.js` | Alfa 1.2+ · English / İngilizce (Ayarlar → Dil · başlık ekranında TR/EN) | 39 |
 | `99zzz_ic12.js` | Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları) | 15 |
 | `99zzz_net12.js` | Alfa 1.2 · Çevrimiçi | 5 |
 | `99zzz_perf12.js` | Alfa 1.2 · Performans | 10 |
 | `99zzz_snd12.js` | Alfa 1.2+ · Açık kaynak ses (CC0, assets/sfx12/CREDITS.md): Kenney kayıtları mevcut ses havuzlarına ek varyant olarak girer | 3 |
-| `99zzz_v12.js` | Alfa 1.2 · His ve arayüz düzeltmeleri | 10 |
+| `99zzz_v12.js` | Alfa 1.2 · His ve arayüz düzeltmeleri | 11 |
