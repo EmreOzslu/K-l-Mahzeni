@@ -167,3 +167,9 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - Kategoriler (22): floor_flag/cobble/moss/ash/soil, wall_block/stone, dun_wall, castle_wall, brick_ruin, cave, cliff, rock_face, bark, wood, leather, cloth_dark, knit, linen, drape, burlap, plate, iron, scratch. Her biri `_0` / `_1` varyant.
 - `99zzz_tex12`: `TX12.dun` (bölge/kat → zemin, zemin2, duvar), `TX12.kind` (kahraman malzemesi), `TX12.props` (sahne eşyaları). Shader: `wuv12` (stokastik döşeme, yükseklik tabanlı AO, mikro çukur).
 - Öğrenilen: r147 `ShaderMaterial` dışındaki `onBeforeCompile` yerinde değişiklikte uniform nesnelerini paylaşılan `userData.u12` üzerinden güncelle; aksi halde zemin değişince eski değer kalır.
+
+## Doku ve efekt katmanı (son durum)
+- `99zzz_tex12`: zemin/duvar ana katmanı 1K gerçek PBR (Poly Haven), lekeler em_/nf_/sx_ (ton eşlemeli `tone13`, `TX12.avg` = tüm dokuların ortalama rengi). Shader: stokastik döşeme, yakın detay katmanı, harita AO (`gao13`: duvar ızgarası bulanık doku → zemin duvar dibinde koyulaşır), duvar tabanı gölgesi, duvarda örnek renginden sonra doygunluk kısma.
+- `99zzz_tex13`: eşya, düşman/NPC gövdesi (iskelet türüne göre), silah, su dokuları.
+- `99zzz_fx13`: `assets/fx13` sprite'ları — kan (vuruş + yer lekesi), mermi çekirdeği (elemente göre), patlama (renk tonuna göre), rün çemberi (büyü), donma/şok/tutuşma katmanı, donmuş ölümde kırılma. Ayarlar → "Efekt dokuları".
+- Kaynak sayfaların kareleri ~200 px: bu yüzden zemin ana katmanı olarak değil, leke/ikincil olarak kullanılır.
