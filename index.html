@@ -15663,13 +15663,16 @@ XTICK.push(dt=>{if(!Z||!COOP10.list.length)return;const host=!(typeof guestNet==
    else if(o.on)o.p=Math.max(0,o.p-dt*.012);
    o.fill.scale.setScalar(Math.max(.01,4*Math.min(1,o.p)));const q=Math.floor(o.p*4);if(q>(o.q||0)&&q<4){o.q=q;coopMsg10('⛧ Sunak %'+q*25,'#ff6a8a');}
    if(o.p>=1){o.done=true;o.ring.material.color.setHex(0x7fe0ff);o.gl.material.color.setHex(0x7fe0ff);coopMsg10('⛧ Sunak arındı · ödül!','#7fe0ff');coopReward10(o.x,o.y,2);}}
+  else if(o.k==='ambush'){if(!host)continue;if(partyNear10(o.x,o.y,6)>0){o.done=true;for(const e of o.es){if(e.dead)continue;e.aggro=true;e.spd=e.spd0||2;}coopMsg10('⚔ PUSU · iki seçkin!','#ff5a3a');try{shake(.25);sfx('roar');}catch(x){}}}
   else if(o.k==='breach'){o.m.rotation.y+=dt*(o.on?6:1.2);o.m.scale.setScalar(o.on?1.4+Math.sin(T*8)*.1:1);if(!o.on||!host)continue;o.t-=dt;o.sp-=dt;
    if(o.sp<=0){o.sp=1.1;for(let i=0;i<2;i++){const e=coopMob10(Z,o.x,o.y,['shade','wraith','fiend']);if(e)e.br10=o;}}
    if(o.t<=0){o.done=true;o.on=false;o.g.visible=false;coopMsg10('◈ Yarık kapandı · '+o.kills+' gölge','#c890ff');coopReward10(o.x,o.y,1+o.kills/12);}}}});
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&e.br10)e.br10.kills++;}catch(x){}return r;};}
+/* elit pusu: iki seçkin gizlice bekler; biri 6 birim içine girince birlikte saldırır */
+EV.ambush10=function(z,x,y){const es=[];for(let i=0;i<2;i++){const fp=freeSpot(z,x+(i?1.6:-1.6),y);const e=spawnEnemy(z,pick(ACTS[z.act].mobs),fp.x,fp.z,2,{});if(e){e.aggro=false;e.amb10=1;e.spd0=e.spd;e.spd=0;es.push(e);}}COOP10.list.push({k:'ambush',z,x,y,es,done:false});};
 /* etkinlik zarı: katta %22 (partide %50) bir co-op etkinliği */
 {const _er=evRoll;evRoll=function(){const r=_er.apply(this,arguments);try{if(!inDungeon()||(typeof guestNet==='function'&&guestNet())||Z.boss||Z.pvp||Z.prolog10)return r;const z=Z;const pr=NET.on?.5:.22;
-  after(2,()=>{if(Z!==z||!chance(pr))return;const rooms=z.rooms.slice(2);if(!rooms.length)return;const rm=pick(rooms);const p=randIn(z,rm,2);if(!p)return;(chance(.5)?EV.altar10:EV.breach10)(z,p.x,p.z);});}catch(e){}return r;};}
+  after(2,()=>{if(Z!==z||!chance(pr))return;const rooms=z.rooms.slice(2);if(!rooms.length)return;const rm=pick(rooms);const p=randIn(z,rm,2);if(!p)return;(chance(.4)?EV.altar10:chance(.55)?EV.breach10:EV.ambush10)(z,p.x,p.z);});}catch(e){}return r;};}
 {const _ef=enterFloor;enterFloor=function(){COOP10.list=COOP10.list.filter(o=>o.z===Z&&!o.done);return _ef.apply(this,arguments);};}
 /* parti yakınlık bonusu */
 {const _gx=gainXp;gainXp=function(n){try{if(NET.on&&P&&Z){const k=partyNear10(P.x,P.z,16)-1;if(k>0)n=Math.round(n*(1+.15*k));}}catch(e){}return _gx.call(this,n);};}

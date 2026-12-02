@@ -28,7 +28,7 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 
 **⬜ Kalanlar**
 1. Açık dünyada parça akışı (kesintisiz büyük harita), dünya haritası, partide açık dünya senkronu
-2. Elit pusuları; eşya kademe kırpması, ★T1 etiketi, üretim olasılık tablosu/merhamet çubuğu, Uber patron kademesi, ekonomi
+2. Eşya kademe kırpması, ★T1 etiketi, üretim olasılık tablosu/merhamet çubuğu, Uber patron kademesi, ekonomi
 3. EKSIKLER ⬜ maddeleri (mimari #1–3, #9–13, #15, #20, #26–29, #32–33, #35, #39–40, #42, #44–45, #49)
 4. Oda sahibi göçü gerçek MQTT odasıyla en az 3 cihazda denenmeli (burada test edilemedi)
 

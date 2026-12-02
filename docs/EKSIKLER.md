@@ -108,7 +108,7 @@ Her madde aynı düzende yazıldı: **Durum** (bugün ne var), **Neden önemli**
 | 44–45 | ⬜ | Erişilebilirlik, klavye-fare |
 | 46 | 🟡 | Oda sahibi göçü (`99s_mig10`); gerçek odada 3+ cihazla doğrulanmadı |
 | 47 | ⬜ | TURN sunucusu (ücretli hizmet gerekir) |
-| 48 | ✅ | Rally Ping, bildirim katmanları, Lanetli Sunak, Kül Yarığı, parti tecrübe bonusu (elit pusuları ⬜) |
+| 48 | ✅ | Rally Ping, bildirim katmanları, Lanetli Sunak, Kül Yarığı, elit pusu, parti tecrübe bonusu |
 | 49 | ⬜ | Hesap kurtarma/silme |
 | 50 | 🟡 | Android TV kabuğu; mağaza/iOS yok |
 
