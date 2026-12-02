@@ -169,6 +169,7 @@
 | `99zzz_a11y12.js` | Alfa 1.2 · Erişilebilirlik, tuş atama, dokunmatik ergonomi, bölüm kontrol noktası, kayıt şeması göçü, destekçi düşman rolü | 9 |
 | `99zzz_bal12.js` | Alfa 1.2 · Denge düzeltmeleri (denetim betiğiyle ölçüldü) | 1 |
 | `99zzz_base11.js` | Alfa 1.2 · ÜS (Ocak) · 1. aşama — yalnız açık dünyada, zindanda yok | 23 |
+| `99zzz_body12.js` | Alfa 1.2+ · Karakter detayı: gerçek pelerin fiziği, doğal duruş (contrapposto + nefes + ağırlık aktarımı), anatomik yüz/boyun katmanı | 12 |
 | `99zzz_content12.js` | Alfa 1.2 · İçerik | 5 |
 | `99zzz_en12.js` | Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne | 5 |
 | `99zzz_end12.js` | Alfa 1.2 · Oyun sonu döngüsü | 4 |
