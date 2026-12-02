@@ -6,31 +6,33 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 **Devralınan yeni notlar (A–G) en üstteki "P0 — Acil" ve "Yeni maddeler" bölümlerinde; A, B ve C önce yapılır.**
 
 
-## ⭐ Durum özeti · Alfa 1.0.7 (önce bunu oku)
+## ⭐ Durum özeti · Alfa 1.0.7 (2 Aralık 2026 itibarıyla · önce bunu oku)
 
 **✅ Bitenler**
-1. Kumanda donması (R1 vb. basılı tutunca) · arenada yapışık "Rakip" zombisi · görünmez pencereyle takılı kalan duraklatma (`79_input`, `99e_fix10`)
-2. Sekme dönüşünde kademeli görüntü bozulması (H) · mobil HUD pırpırı + panel kilidi (A) · hızlı performans kazanımları (C)
-3. Kırbaç zinciri + sınıfa özel takla · silah tutuşları + Ateş Topu şarjı · dekor çarpışması + duvar arkası vuruş yok (P0 §2–§5)
-4. Yaşayan Kül Kalesi (J) · nihai beceriler (E) · 25/50. kat patron kartı (D) · VFX disiplini · ışık harmanlaması · dikey ince şerit · 3 katmanlı bildirim + Rally Ping
-5. Ağ: hızlı kanal ping, uyarlanır enterpolasyon, 30/20/10 Hz, P2P sabrı + yeniden deneme, genişletilmiş STUN, PvP takla telafisi (I) · Android TV kabuğu ve profili (G)
+1. Hatalar: kumanda donması (R1 vb. basılı) · arenada yapışık "Rakip" zombisi · görünmez pencereyle takılı duraklatma · sekme dönüşünde görüntü bozulması (H) · mobil HUD pırpırı + panel kilidi (A) · açılış konuşması ile prologun üst üste binmesi · menü/kale müziğinin hiç çalmaması (`99e_fix10`)
+2. Karakter: kırbaç zinciri + sınıf taklası · silah tutuşları (yay ve arbalet göğse kilitli + iki kemik IK, dipçik omuzda; asa dik; 2H sol el) · Ateş Topu şarjı · uzuv incelmesi
+3. Dünya: dekor çarpışması + duvar arkası vuruş yok · engebeli arazi (yükseltilmiş odalar, platformlar, basamaklar) + gölgelendirme (AO, kenar taşı, kaya yığıntısı) · ışık harmanlaması · yaşayan Kül Kalesi (J)
+4. Oynanış: prolog (sinematik açılış → Kül Yolu → kale) · nihai beceriler (E) · 25/50. kat patron kartı (D) · seviye eğrisi (20 sonrası kademeli, 80 sonrası ciddi) + İlah kapısı (IV · İşkence 250. kat patronu) · VFX disiplini
+5. Arayüz/altyapı: dikey ince can şeridi + mobil ☰ çekmecesi · 3 katmanlı bildirim + Rally Ping · ağ (ping, enterpolasyon, Hz, P2P sabrı, STUN, PvP telafisi) · Android TV · hata kaydı + kayıt yedeği
 
 **🟡 Kısmen (kalan kısım)**
 - Safari müzik (B): kod düzeltildi, iPad'de dinlenmeli · Diegetik arayüz (D): çerçeve/ikon/portre görselleri bekleniyor
 - Ağ (I): TURN sunucusu yok (simetrik NAT → röle 120–220 ms), saat farkı kalibrasyonu yok · TV (G): uzaktan kumanda ok tuşlarıyla menü
-- İskelet (§1): ayrı `waist`/`footL/R`, `LatheGeometry` gövde · Güç eğrisi Lv 1–20 (ölçüm testi önce)
+- İskelet (§1): ayrı `waist`/`footL/R`, `LatheGeometry` gövde/uyluk · Arazi: uçurum, köprü, doğal kaya, rampada gövde eğimi
+- Prolog: sinematik kamera ve seslendirme · Mobil: `style.css` `!important` katman temizliği, tam z-index ölçeği · Güç dengesi Lv 1–20 (ölçüm testi önce)
 
-**⬜ Kalanlar (öncelik sırası)**
-1. 🟡 Prolog: oynanabilir akış ✅ (`99k_prolog10`); sinematik kamera ve seslendirme kaldı
-2. 🟡 3B arazi: temel yükseklik/basamak ✅; uçurum, köprü, doğal kaya ve açık dünya (F) kaldı
-3. Co-op etkinlikleri: Kül Yarığı, Lanetli Sunak (P2)
-4. EKSIKLER mimari: ✅ hata kaydı (#5, `99i_safe10`: Ayarlar → "Hata kaydını kopyala") · ✅ kayıt yedeği (#6: 3 dk'da bir sağlam kopya, bozuk kayıtta otomatik geri yükleme; tam şema göçü ⬜) · ⬜ ulaşılabilirlik/kumanda testlerinin `qa.py`'ye taşınması (#4)
-5. P3: eşya/üretim/build/patron derinliği
+**⬜ Kalanlar (Emre'nin belirlediği sıra)**
+1. Açık dünya (F): kaleden 4 yöne çıkış, parça akışı, büyük mahzenler, dünya haritası
+2. Co-op etkinlikleri: Kül Yarığı dalgaları, Lanetli Sunak savunması, elit pusuları
+3. Oda sahibi çıkınca partinin dağılmaması (EKSIKLER #46)
+4. Şarj pozu ve nihai beceri efektinin uzak oyunculara gitmesi
+5. Sonra: P3 eşya/üretim/build/patron derinliği ve `docs/EKSIKLER.md`'deki ⬜ maddeler
 
 **📱 Gerçek cihazda bakılacaklar**
-- iPad + DualShock: R1'i 10 sn basılı tut (donmamalı) · Safari'de müzik ilk dokunuşta başlamalı, arka plandan dönünce sürmeli
-- Telefon: 10 kez sekme/uygulama değiştir, görüntü bulanıklaşmamalı · dikey modda üst şerit
-- İki cihaz: aynı Wi-Fi'de parti çerçevesinde `P2P` ve düşük ping; arenada rakipte zombi görünmemeli; G/D-pad sol ile toplanma işareti
+- iPad + DualShock: R1'i 10 sn basılı tut (donmamalı) · Safari'de menü müziği ilk dokunuşta, arka plandan dönünce sürmeli
+- Yeni karakter: açılış → prolog → kale sırası, tek müzik · Arbaletçi/Avcı tutuşu yakın çekimde
+- Telefon: 10 kez sekme/uygulama değiştir, görüntü bulanıklaşmamalı · dikey şerit ve ☰ çekmece
+- İki cihaz: parti çerçevesinde `P2P` ve ping; arenada rakipte zombi yok; G/D-pad sol ile toplanma işareti
 - Android TV: başlatıcıda afiş, kolla oynanış, kare hızı
 
 ---

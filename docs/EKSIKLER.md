@@ -60,6 +60,56 @@ Her madde aynı düzende yazıldı: **Durum** (bugün ne var), **Neden önemli**
 
 ---
 
+## Durum · Alfa 1.0.7 (2 Aralık 2026)
+✅ kapandı · 🟡 kısmen · ⬜ açık. Ayrıntı ve sıralı kalanlar: `docs/YAPILACAKLAR.md` en üstteki özet.
+
+| # | Durum | Not |
+|---|---|---|
+| 1 | ⬜ | Sarmalama zinciri hâlâ görünmez (HANDOFF'a "öğrenilenler" eklendi) |
+| 2 | ⬜ | Çakışan katmanlar; `calm` çift toggle örneği düzeltildi |
+| 3 | ⬜ | CSS `!important` katmanları |
+| 4 | 🟡 | `qa.py` panel kilidi denetimi; ulaşılabilirlik/kumanda testleri scratchpad'de kaldı |
+| 5 | ✅ | `99i_safe10`: Ayarlar → "Hata kaydını kopyala" |
+| 6 | 🟡 | 3 dk'da bir kayıt yedeği + bozuk kayıtta geri yükleme; şema göçü yok |
+| 7 | ⬜ | Firestore kuralları doğrulanmadı |
+| 8 | 🟡 | PvP takla gecikme telafisi; oda sahibi doğrulaması yok |
+| 9 | ⬜ | three.js r128 |
+| 10 | ⬜ | Depo şişmesi |
+| 11 | ⬜ | Zemin chunk'sız (arazi karo başına yükseltiliyor) |
+| 12 | ⬜ | Dekor örnekleme |
+| 13 | ⬜ | DOM hasar sayıları |
+| 14 | 🟡 | `FGOV` histerezis, sabit DPR tabanı, ısınma koruması |
+| 15 | ⬜ | Uzun oturum belleği |
+| 16 | ⬜ | Açılış istek fırtınası (menü müziği artık dosyadan, ilk dokunuşta) |
+| 17 | 🟡 | Diz/dirsek (1.0.6) + uzuv incelmesi; gövde profili yok |
+| 18 | ✅ | Yay/arbalet göğse kilitli + IK, asa dik, 2H sol el |
+| 19 | ✅ | Kırbaç zinciri, hazırlık-patlama-takip |
+| 20 | ⬜ | Düşman/patron görsel çeşitliliği |
+| 21 | 🟡 | Engebeli arazi + gölgelendirme; uçurum/köprü yok |
+| 22 | 🟡 | Sıcak/soğuk ışık, geçiş harmanlaması |
+| 23 | ✅ | Seviyeye bağlı VFX |
+| 24 | 🟡 | Patron kartı; diegetik çerçeveler görsel bekliyor |
+| 25 | 🟡 | Seviye eğrisi yeniden ayarlandı; Lv 1–20 güç dengesi yok |
+| 26–29 | ⬜ | Eşya özellikleri, üretim, build ölçümü, ekonomi |
+| 30 | 🟡 | 25/50. kat patron kartı; telgraf ayrıntısı yok |
+| 31 | 🟡 | İlah kapısı (IV · İşkence 250. kat); oyun sonu döngüsü yok |
+| 32–33 | ⬜ | Parti ölçekleme, ölüm cezası |
+| 34 | ✅ | Dekor çarpışması, ulaşılabilirlik güvencesi, duvar arkası vuruş yok |
+| 35 | ⬜ | Düşman yapay zekâsı |
+| 36 | 🟡 | Oynanabilir prolog; sinematik kamera/seslendirme yok |
+| 37 | 🟡 | 3 görev veren (Barlas/İlyas/Mira) |
+| 38 | 🟡 | Menü/kale müziği düzeldi; konumsal kasaba sesleri |
+| 39–40 | ⬜ | Müzik çeşitliliği, yerelleştirme |
+| 41 | 🟡 | Dikey ince şerit, ☰ çekmece |
+| 42 | ⬜ | Dokunmatik ergonomi |
+| 43 | 🟡 | R1 donması düzeldi; tuş atama yok |
+| 44–45 | ⬜ | Erişilebilirlik, klavye-fare |
+| 46 | ⬜ | Oda sahibi düşünce oturum bitiyor (sırada) |
+| 47 | ⬜ | TURN sunucusu (ücretli hizmet gerekir) |
+| 48 | 🟡 | Rally Ping + bildirim katmanları; Kül Yarığı/Lanetli Sunak yok (sırada) |
+| 49 | ⬜ | Hesap kurtarma/silme |
+| 50 | 🟡 | Android TV kabuğu; mağaza/iOS yok |
+
 ## A. Mimari ve kod sağlığı
 
 ### 1. Sarmalama zincirinin görünmezliği
