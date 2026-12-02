@@ -92,7 +92,9 @@ Hedef: `02b_data.js`, `07_combat.js`, `07b_skills.js`, `19_ascend.js`, `26_actio
 
 ## P2 — Büyük özellikler (sonra)
 
-### F. Kül Kalesi'nden 4 yöne açık dünya ve Büyük Mahzenler — ⬜
+### F. Kül Kalesi'nden 4 yöne açık dünya ve Büyük Mahzenler — 🟡
+- ✅ (`99t_world10`) 4 kapı: Kuzey/Kül Dağları, Doğu/Yanık Topraklar, Batı/Kurumuş Ovalar, Güney/Kül Bozkırı (mevcut); her yön ayrı seed + bölge paleti + ayrı bölge anahtarı. Her açık dünyada Büyük Mahzen girişi (açılmış en derin devasa kat).
+- ⬜ Parça akışlı kesintisiz dünya (64×64 chunk), dünya haritası, partide açık dünya senkronu (eskiden de yoktu: konuk "Partide lider girer" alır).
 Hedef: yeni `src/js/87_openworld.js`, `88_ow_stream.js` (son numaralardan sonrası; çakışma varsa kaydır), `45_town3.js`, `06_world.js`, `25_world.js` (Kül Bozkırı zaten var), `75_biomes.js`
 - Kuzey (Kül Dağları), Güney (Solgun Orman/bataklık), Batı (Kurumuş Ovalar), Doğu (Yanık Topraklar); yürüyerek veya binekle (`MOUNTS`) çıkış.
 - Deterministik `WORLD_SEED` ile 64×64 parça akışı, oyuncu çevresinde 3×3 (yüksekte 5×5), uzaklaşanlar havuza; `InstancedMesh`; online partide herkes aynı dünyada.
