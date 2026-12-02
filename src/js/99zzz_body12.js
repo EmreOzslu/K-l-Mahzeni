@@ -57,7 +57,7 @@ function stance12(r,dt,s){const st=r.st12||(r.st12={side:1,t:6,w:0,brk:0,lsp:0,h
  st.br+=dt*(idle?1.55:2.6+sp*.8);const br=Math.sin(st.br),wv=st.w;
  /* dönüşte kalça önce, gövde gecikmeli */const yw=r.yaw?r.yaw.rotation.y:0;const dy=angDiff(yw,st.hy==null?yw:st.hy);st.hy=yw-dy*Math.exp(-dt*7);const lag=clamp(dy,-.35,.35);
  if(r.hips){off12(r.hips.rotation,'z',wv*.065,'hz');off12(r.hips.position,'x',wv*.028,'hx');}
- if(r.chest){off12(r.chest.rotation,'z',-wv*.055,'cz');off12(r.chest.rotation,'x',st.brk*.16+br*.012,'cx');off12(r.chest.rotation,'y',lag*.5,'cy');off12(r.chest.scale,'y',1+br*.012,'sy');off12(r.chest.scale,'x',1+br*.008,'sx');}
+ if(r.chest){off12(r.chest.rotation,'z',-wv*.055,'cz');off12(r.chest.rotation,'x',st.brk*.16+br*.012,'cx');off12(r.chest.rotation,'y',lag*.5,'cy');off12(r.chest.scale,'y',br*.012,'sy');off12(r.chest.scale,'x',br*.008,'sx');}
  if(r.head){off12(r.head.rotation,'z',wv*.04,'hz');off12(r.head.rotation,'x',-st.brk*.1,'hx');}
  /* yük bacağı düz, serbest bacağın dizi kırık ve hafif önde */if(r.kneeL&&r.kneeR&&idle){const fL=Math.max(0,wv),fR=Math.max(0,-wv);off12(r.kneeR.rotation,'x',fL*.2,'kr');off12(r.kneeL.rotation,'x',fR*.2,'kl');
   off12(r.legR.rotation,'x',-fL*.09,'lr');off12(r.legL.rotation,'x',-fR*.09,'ll');}

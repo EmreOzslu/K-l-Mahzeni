@@ -15,7 +15,7 @@ Sürüm: **Alfa 1.2** (+ sürüm numarası artırılmadan yapılan düzeltmeler,
 ---
 
 ## 1. Proje bir bakışta
-Diablo / Path of Exile tarzı izometrik aksiyon RPG; tamamen Türkçe. **Vanilla JS + three.js r128**, framework yok, sunucu yok.
+Diablo / Path of Exile tarzı izometrik aksiyon RPG; tamamen Türkçe. **Vanilla JS + three.js r147** (r128'den yükseltildi; `examples/js` biçimini taşıyan son sürüm), framework yok, sunucu yok.
 Çıktı tek bir `index.html`; GitHub Pages'te yayınlanır, Android'de WebView kabuğuyla APK olur, iPad'de Safari'den "Ana Ekrana Ekle" ile oynanır.
 
 - Canlı: https://emreozslu.github.io/K-l-Mahzeni/
@@ -30,7 +30,7 @@ src/style.css       tüm stiller (tek dosya)
 src/template.html   sayfa iskeleti: /*CSS*/ ve /*JS*/ yer tutucuları
 tools/build.py      derleyici (aşağıda)
 tools/qa.py         Playwright duman testi
-vendor/three-r128/  three.js ve kullanılan eklentiler; derlemede satır içine gömülür
+vendor/three-r147/  three.js ve kullanılan eklentiler; derlemede satır içine gömülür
 assets/             dokular (tex/), sesler (snd/: derleyici üretir), müzik, .glb modeller, seslendirme (vo/)
 android/            Kotlin WebView kabuğu (MainActivity.kt: KMAndroid köprüsü)
 docs/               belgeler (yukarıdaki tablo)
@@ -127,7 +127,7 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - **Sürüm:** özellik paketinde `KMVER` artar ve `27_v103.js`'e not eklenir; küçük düzeltmede **artmaz**.
 - **Platform:** iPad + kumanda ve Android dokunmatik birinci sınıf. Mobil HUD sade; öğeler üst üste binmez.
 - **Tasarım dili:** karanlık fantezi (Diablo/PoE); Cinzel başlıklar; altın/kahve `#ffe0a8` `#c8b090`, vurgu turkuaz `#7fe0ff`; mobilde saydam ince öğeler; sert kırmızı kenar efekti yok; erken oyunda abartılı renkli efekt yok.
-- **Kod stili:** mevcut sıkıştırılmış tek satır JS, sarmalama, benzersiz sonek; framework/CDN yok; three r128 API'si.
+- **Kod stili:** mevcut sıkıştırılmış tek satır JS, sarmalama, benzersiz sonek; framework/CDN yok; three r147 API'si (sRGBEncoding ve eski ışık modeli hâlâ geçerli; r152+ colorSpace, r155+ fiziksel ışık değişir).
 - **Yapma:** Emre adına şifre/token girme, hesap açma (GitHub token'ını oyunda kendisi girer); otomasyonu kendiliğinden başlatma; hızlı akan bildirim; sorulmamış büyük yeniden yazım.
 
 ## Alfa 1.2 · modüller ve öğrenilenler
@@ -151,3 +151,13 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - Kodun aynı anda yaptığı `closePanel(); openX()` geçişini engelleyen koruma yazma; dokunmatik çift tetik koruması 30–450 ms ve son dokunuşla sınırlı.
 - Yeni sarmalayıcı eklemeden önce `python3 tools/hooks.py` çalıştır; "Silinen sarmalayıcılar" sütunu boş kalmalı.
 - **Alan otoriteleri:** mobil düzen `layoutMobileHud10`, vuruş hissi `99zzz_v12` (sarsıntı tavanı), iskelet harmanlama `sm10`, ikonlar `IC12`, zemin çizimi `perf12`.
+
+## Alfa 1.2+ ek modüller
+| Modül | İş |
+|---|---|
+| `99zzz_body12` | Verlet pelerin (`clothStep12`), doğal duruş (`stance12`, `off12` = taban değere **ofset** ekler — ölçek için 1+x değil x ver), anatomik yüz katmanı, adlı NPC'lere kahraman gövdesi (Orta/Yüksek) |
+| `99zzz_snd12` | CC0 Kenney sesleri varyant olarak, açık dünya müziği; `assets/sfx12/CREDITS.md` |
+| `99zzz_i18n12` | İngilizce: veri çevirisi + DOM gözlemcisi; `?lang=en` |
+| `99zzz_tex12` | Emre'nin doku paketleri `assets/tex/em_*` (renk+normal+pürüzlülük); her kalitede renk haritası |
+
+**Öğrenilen:** `pbr()`/`hMat` dokuları eskiden yalnız Orta/Yüksek kalitede yükleniyordu; telefonlar Düşük'e düştüğünden hiç doku görmüyordu. Yeni malzeme işi Düşük kaliteyi de kapsamalı.

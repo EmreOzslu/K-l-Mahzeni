@@ -2,7 +2,7 @@
 """Kül Mahzeni derleyicisi.
 
 src/js/NN_*.js modüllerini ada göre sıralı birleştirir, src/style.css ile
-src/template.html içine yerleştirir, three.js r128 betiklerini vendor/ klasöründen
+src/template.html içine yerleştirir, three.js r147 betiklerini vendor/ klasöründen
 satır içine gömer ve depo kökündeki index.html'i (çevrimdışı tek dosya) üretir.
 
 Kullanım:
@@ -18,7 +18,7 @@ arka planda kademeli yükler. --single çıktısı her şeyi base64 olarak için
 import glob, hashlib, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC, VENDOR, OUT = (os.path.join(ROOT, p) for p in ('src', 'vendor/three-r128', 'index.html'))
+SRC, VENDOR, OUT = (os.path.join(ROOT, p) for p in ('src', 'vendor/three-r147', 'index.html'))
 
 
 def read(p):
@@ -64,7 +64,7 @@ def externalize(name, text, written):
 
 def vendor_script(m):
     url = m.group(1)
-    rel = 'build/three.min.js' if url.endswith('three.min.js') else url.split('three@0.128.0/')[1]
+    rel = 'build/three.min.js' if url.endswith('three.min.js') else re.split(r'three@[\d.]+/', url)[1]
     return '<script>' + read(os.path.join(VENDOR, rel)).replace('</script', '<\\/script') + '</script>'
 
 
