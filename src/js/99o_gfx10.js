@@ -2,7 +2,7 @@
    (bloom ara katmanlarında tuvalin MSAA'sı işlemiyordu → masaüstünde testere kenarlar) ================= */
 const GFX10={an:1,fx:null};
 try{GFX10.an=Math.min(8,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);}catch(e){}
-function anis10(t){if(t&&t.isTexture&&t.anisotropy<GFX10.an){t.anisotropy=LOW?Math.min(2,GFX10.an):MID?Math.min(4,GFX10.an):GFX10.an;t.needsUpdate=true;}}
+function anis10(t){if(t&&t.isTexture&&t.anisotropy<GFX10.an){t.anisotropy=LOW?Math.min(2,GFX10.an):MID?Math.min(4,GFX10.an):GFX10.an;if(t.image)t.needsUpdate=true;}}
 function anisMat10(m){if(!m)return;for(const k of['map','bumpMap','normalMap','roughnessMap','emissiveMap','aoMap'])anis10(m[k]);}
 {const _am=actMats;actMats=function(){const M=_am.apply(this,arguments);try{if(M&&!M.an10){M.an10=1;(M.floor||[]).forEach(anisMat10);anisMat10(M.wall);anisMat10(M.cap);}}catch(e){}return M;};}
 if(typeof pbr==='function'){const _pb=pbr;pbr=function(){const t=_pb.apply(this,arguments);try{anis10(t);}catch(e){}return t;};}
