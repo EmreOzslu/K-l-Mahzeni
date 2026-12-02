@@ -16394,6 +16394,11 @@ body.ic12 .ic5.r0,body.ic12 .ic5.e{background-image:url(${u}slot0.webp)}body.ic1
 body.ic12 #panel{background-image:linear-gradient(rgba(14,10,8,.9),rgba(10,7,6,.94)),url(${u}tex_leather.webp);background-size:auto,256px}`;document.head.appendChild(st);if(IC12.on)document.body.classList.add('ic12');})();
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Çizim ikonlar <button class="btn sm" data-ic12="1">${IC12.on?'Açık':'Kapalı (vektör)'}</button></div><small style="opacity:.7">Kapatınca eski vektör ikonlara döner (yeniden açılışta tam uygulanır).</small></div>`;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ic12]');if(!b)return;IC12.on=!IC12.on;SET.ic12=IC12.on;saveSet();document.body.classList.toggle('ic12',IC12.on);b.textContent=IC12.on?'Açık':'Kapalı (vektör)';});
+/* --- Kül Kalesi sancakları: kumaş dokulu sancaklara arma paketi (ban atlası ilk 10: kurt, oraklar, mızraklar, taç, boğa, anka, tutulma, eldiven, yılan, ayna) --- */
+function banTex12(i){const t=new THREE.TextureLoader().load(IC12.b+'ban.webp');t.repeat.set(1/5,1/4);t.offset.set((i%5)/5,1-(Math.floor(i/5)+1)/4);t.encoding=THREE.sRGBEncoding;return t;}
+function townBanners12(){if(!IC12.on||!TOWN||TOWN.ban12)return;TOWN.ban12=1;let n=0;TOWN.group.traverse(o=>{const mp=o.material&&o.material.map;if(!o.isMesh||!mp||!((mp.userData&&mp.userData.cache12)||(mp.image&&mp.image.width===64&&mp.image.height===128)))return;
+ const m=o.material.clone();m.map=banTex12(h12(o.uuid+n)%10);m.transparent=true;m.alphaTest=.25;m.side=THREE.DoubleSide;o.material=m;n++;});BAN12N=n;}
+let BAN12N=0;setTimeout(townBanners12,1500);
 
 /* ================= Alfa 1.2 · Çevrimiçi
    1) Partiyle açık dünya: lider açık dünyaya (4 yön) girince konuklar aynı dünyaya götürülür. Canavarları yalnız lider doğurur ve yayınlar;

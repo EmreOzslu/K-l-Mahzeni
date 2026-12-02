@@ -1,7 +1,7 @@
 # HANDOFF · Kül Mahzeni
 
 Bu belge projeyi devralan kişi ya da yapay zekâ içindir: okuduktan sonra soru sormadan çalışmaya başlayabilmelisin.
-Sürüm: **Alfa 1.1** (+ sürüm numarası artırılmadan yapılan düzeltmeler, §9). Kullanıcı: **Emre**. Ona **Türkçe** yaz.
+Sürüm: **Alfa 1.2** (+ sürüm numarası artırılmadan yapılan düzeltmeler, §9). Kullanıcı: **Emre**. Ona **Türkçe** yaz.
 
 | Belge | Ne için |
 |---|---|
@@ -129,3 +129,25 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - **Tasarım dili:** karanlık fantezi (Diablo/PoE); Cinzel başlıklar; altın/kahve `#ffe0a8` `#c8b090`, vurgu turkuaz `#7fe0ff`; mobilde saydam ince öğeler; sert kırmızı kenar efekti yok; erken oyunda abartılı renkli efekt yok.
 - **Kod stili:** mevcut sıkıştırılmış tek satır JS, sarmalama, benzersiz sonek; framework/CDN yok; three r128 API'si.
 - **Yapma:** Emre adına şifre/token girme, hesap açma (GitHub token'ını oyunda kendisi girer); otomasyonu kendiliğinden başlatma; hızlı akan bildirim; sorulmamış büyük yeniden yazım.
+
+## Alfa 1.2 · modüller ve öğrenilenler
+| Modül | İş |
+|---|---|
+| `99zzz_base11` | Ocak (üs): arsa, 4 kademeli sur, depo + öneri, hizmetkâr/muhafız/işçi, kaynak, ısınma |
+| `99zzz_bal12` | Kat zorluğu kesintisiz (bölge testere dişi kalktı; patron katları eski çarpanla) |
+| `99zzz_end12` | Uber Sunağı, haftanın patronu, kademe kırpması, üretim olasılık tablosu |
+| `99zzz_perf12` | Parçalı InstancedMesh + elle kamera elemesi (`CUL12`), dekor örnekleme, `freeZone12`, kumaş önbelleği, WebGL hasar sayıları, `icFix12` |
+| `99zzz_net12` | Partiyle açık dünya (`w12`/`w12ok`), dm tavanı, hesap kurtarma/silme |
+| `99zzz_a11y12` | Erişilebilirlik, tuş atama (`KB12`), kontrol noktası, `MIG12` göçleri, Şifacı rolü |
+| `99zzz_content12` | Düşman çeşitliliği, müzik tonu, sinematik prolog, Beceri gücü, 3 görev veren |
+| `99zzz_en12` | 20 yeni düşman (`EN12` tablosu, `tr12` özellikleri) |
+| `99zzz_ic12` | İkon atlasları (`IC12`, `ic12Svg`, `itemIc12`, `SKP12`), patron kartı, Bestiyer, dünya haritası (`openMap12`), sancaklar |
+| `99zzz_v12` | Sarsıntı ayarı, iPad klavye, aç-kapa koruması, klasik çubuk (`#hb12`), rozet, çatı saydamlığı, prolog metni, Kül Fırtınası |
+
+**Öğrenilenler:**
+- three.js r128: aynı malzemeyi paylaşan iki InstancedMesh'ten biri `instanceColor` taşıyıp diğeri taşımazsa "isInterleavedBufferAttribute of null" ile çizim çöker. Artık her InstancedMesh beyaz renk tamponuyla doğar (`perf12`).
+- r128 InstancedMesh'te sınır küresi yok; kamera elemesi yanlış çalışır. Parçalara `sph12` ile elle küre ver, `frustumCulled=false`.
+- SVG `<image>` atlasına CSS filtresi verme: filtre atlasın tamamına uygulanır, her ikon dev ara bellek açar ve sayfa çöker. Filtre dış küçük `<svg>` üstünde.
+- Kodun aynı anda yaptığı `closePanel(); openX()` geçişini engelleyen koruma yazma; dokunmatik çift tetik koruması 30–450 ms ve son dokunuşla sınırlı.
+- Yeni sarmalayıcı eklemeden önce `python3 tools/hooks.py` çalıştır; "Silinen sarmalayıcılar" sütunu boş kalmalı.
+- **Alan otoriteleri:** mobil düzen `layoutMobileHud10`, vuruş hissi `99zzz_v12` (sarsıntı tavanı), iskelet harmanlama `sm10`, ikonlar `IC12`, zemin çizimi `perf12`.

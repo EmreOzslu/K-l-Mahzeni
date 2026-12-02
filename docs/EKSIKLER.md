@@ -65,53 +65,56 @@ Her madde aynı düzende yazıldı: **Durum** (bugün ne var), **Neden önemli**
 
 | # | Durum | Not |
 |---|---|---|
-| 1 | ⬜ | Sarmalama zinciri hâlâ görünmez (HANDOFF'a "öğrenilenler" eklendi) |
-| 2 | ⬜ | Çakışan katmanlar; `calm` çift toggle örneği düzeltildi |
-| 3 | ⬜ | CSS `!important` katmanları |
-| 4 | 🟡 | `qa.py` panel kilidi denetimi; ulaşılabilirlik/kumanda testleri scratchpad'de kaldı |
-| 5 | ✅ | `99i_safe10`: Ayarlar → "Hata kaydını kopyala" |
-| 6 | 🟡 | 3 dk'da bir kayıt yedeği + bozuk kayıtta geri yükleme; şema göçü yok |
-| 7 | ⬜ | Firestore kuralları doğrulanmadı |
-| 8 | 🟡 | PvP takla gecikme telafisi; oda sahibi doğrulaması yok |
-| 9 | ⬜ | three.js r128 |
-| 10 | ⬜ | Depo şişmesi |
-| 11 | ⬜ | Zemin chunk'sız (arazi karo başına yükseltiliyor) |
-| 12 | ⬜ | Dekor örnekleme |
-| 13 | ⬜ | DOM hasar sayıları |
-| 14 | 🟡 | `FGOV` histerezis, sabit DPR tabanı, ısınma koruması |
-| 15 | ⬜ | Uzun oturum belleği |
-| 16 | ⬜ | Açılış istek fırtınası (menü müziği artık dosyadan, ilk dokunuşta) |
-| 17 | 🟡 | Diz/dirsek (1.0.6) + uzuv incelmesi; gövde profili yok |
-| 18 | ✅ | Yay/arbalet göğse kilitli + IK, asa dik, 2H sol el |
-| 19 | ✅ | Kırbaç zinciri, hazırlık-patlama-takip |
-| 20 | 🟡 | Patronlara faz/sinematik (1.1); düşman model çeşitliliği yok |
-| 21 | 🟡 | Engebeli arazi + gölgelendirme; açık dünyada 4 yön + Büyük Mahzen; uçurum/köprü/parça akışı yok |
-| 22 | 🟡 | Sıcak/soğuk ışık, geçiş harmanlaması |
-| 23 | ✅ | Seviyeye bağlı VFX |
-| 24 | 🟡 | Patron kartı; diegetik çerçeveler görsel bekliyor |
-| 25 | ✅ | Seviye eğrisi + Sv 30'a kadar zor başlangıç, otomatik saldırılar kapalı, 15. kata kadar yarı tempo |
-| 26 | 🟡 | Eşya çeşitliliği ×4 (1.908 taban, 328 benzersiz); özellik şişkinliği ayıklanmadı |
-| 27 | ⬜ | Üretim şeffaflığı |
-| 28 | 🟡 | Talim Alanı: 3 kukla + 5 sn DPS sayacı; off-meta denge ölçümü yok |
-| 29 | 🟡 | 25. kata kadar düşüş yarı; genel ekonomi ayarı yok |
-| 30 | ✅ | Fazlı sinematik patronlar, şok halkaları, kademeye göre mekanik; patron kartı, prova; Uber kademe ⬜ |
-| 31 | 🟡 | İlah kapısı + son 5 kat mitik/build şartı; oyun sonu döngüsü yok |
-| 32–33 | ⬜ | Parti ölçekleme, ölüm cezası |
-| 34 | ✅ | Dekor çarpışması, ulaşılabilirlik güvencesi, duvar arkası vuruş yok |
-| 35 | ⬜ | Düşman yapay zekâsı |
-| 36 | 🟡 | Oynanabilir prolog; sinematik kamera/seslendirme yok |
-| 37 | 🟡 | 3 görev veren (Barlas/İlyas/Mira) |
-| 38 | 🟡 | Menü/kale müziği düzeldi; konumsal kasaba sesleri; 11 yeni sentez ses (yay, arbalet, görev, kapı, hayvanlar) |
-| 39–40 | ⬜ | Müzik çeşitliliği, yerelleştirme |
-| 41 | 🟡 | Dikey ince şerit, ☰ çekmece |
-| 42 | ⬜ | Dokunmatik ergonomi |
-| 43 | 🟡 | R1 donması düzeldi; tuş atama yok |
-| 44–45 | ⬜ | Erişilebilirlik, klavye-fare |
-| 46 | 🟡 | Oda sahibi göçü (`99s_mig10`); gerçek odada 3+ cihazla doğrulanmadı |
-| 47 | ⬜ | TURN sunucusu (ücretli hizmet gerekir) |
-| 48 | ✅ | Rally Ping, bildirim katmanları, Lanetli Sunak, Kül Yarığı, elit pusu, parti tecrübe bonusu |
-| 49 | ⬜ | Hesap kurtarma/silme |
-| 50 | 🟡 | Android TV kabuğu; mağaza/iOS yok |
+| 1 | ✅ | `tools/hooks.py` → `docs/HOOKS.md`: 174 fonksiyon, 610 sarmalayıcı; silinen sarmalayıcı 0 |
+| 2 | ✅ | Zincir haritası + HANDOFF'ta alan otoriteleri |
+| 3 | 🟡 | `tools/css_audit.py` → `docs/CSS_AUDIT.md` (378 `!important` izleniyor); azaltma yapılmadı |
+| 4 | 🟡 | `qa.py` 3 düzen; mantık testleri scratchpad'de |
+| 5 | ✅ | Hata kaydı |
+| 6 | ✅ | `a11y12` sürümlü göç zinciri (MIG12) |
+| 7 | 🟡 | Dışarıdan doğrulandı (403); oda ele geçirme açığı `firestore.rules`'ta düzeltildi — konsola yapıştırılmalı |
+| 8 | ✅ | Oda sahibi hasar paketi tavanı (`net12`) |
+| 9 | ⬜ | three.js r128 kalıyor; r128 instanceColor çökmesi kökten çözüldü |
+| 10 | 🟡 | Sesler/ikonlar harici dosya; index 3,1 MB |
+| 11 | ✅ | Parçalı zemin + elle eleme (`perf12`) |
+| 12 | ✅ | Statik dekor örnekleme |
+| 13 | ✅ | WebGL hasar sayıları (ayardan DOM) |
+| 14 | ✅ | FGOV |
+| 15 | ✅ | Kat belleği bırakma + kumaş doku önbelleği |
+| 16 | 🟡 | Menü müziği dosyadan; ikon atlasları tembel |
+| 17 | 🟡 | Diz/dirsek, incelme; derin anatomi yok |
+| 18 | ✅ | Tutuşlar |
+| 19 | ✅ | Kırbaç |
+| 20 | ✅ | 20 yeni düşman + portre + görünüm çeşitliliği |
+| 21 | 🟡 | Engebe, açık dünya; uçurum/köprü yok |
+| 22 | ✅ | Işık |
+| 23 | ✅ | VFX |
+| 24 | ✅ | Çizim ikonografi, patron portresi, çerçeveler, harita (Emre'nin görselleri) |
+| 25 | ✅ | Seviye eğrisi |
+| 26 | 🟡 | Kademe kırpması; özellik ayıklaması yok |
+| 27 | ✅ | Olasılık tablosu + merhamet |
+| 28 | ✅ | Kodeks → Beceri gücü |
+| 29 | ✅ | Bölge testere dişi kalktı, %99 gösterim, üs fiyatları |
+| 30 | ✅ | Fazlı patronlar + Uber |
+| 31 | ✅ | Uber + haftanın patronu + Ocak |
+| 32 | ✅ | `partyMul` (2/3/4 kişi ×1,5/1,75/2 can) |
+| 33 | ✅ | Bölüm kontrol noktası + ölüm özeti |
+| 34 | ✅ | Çarpışma |
+| 35 | ✅ | 9 rol + destekçi (Şifacı) |
+| 36 | ✅ | Sinematik prolog: Mahzen Çıkışı → Kül Kalesi |
+| 37 | ✅ | 6 görev veren |
+| 38 | 🟡 | Sentez sesler; açık kaynak paket yok |
+| 39 | ✅ | Bölgeye göre müzik tonu |
+| 40 | ⬜ | Yerelleştirme |
+| 41 | ✅ | Dikey şerit, çekmece |
+| 42 | ✅ | Düğme boyutu |
+| 43 | ✅ | Tuş atama |
+| 44 | ✅ | Yazı boyutu, renk körlüğü, flaş |
+| 45 | ✅ | Klavye-fare tuş atama |
+| 46 | 🟡 | Göç; gerçek 3+ cihaz testi yok |
+| 47 | ⬜ | TURN (ücretli) |
+| 48 | ✅ | Co-op |
+| 49 | ✅ | Kurtarma e-postası + hesap silme |
+| 50 | 🟡 | Android/TV; mağaza/iOS yok |
 
 ## A. Mimari ve kod sağlığı
 

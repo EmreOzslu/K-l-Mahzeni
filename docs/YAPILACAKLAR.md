@@ -6,7 +6,33 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 **Devralınan yeni notlar (A–G) en üstteki "P0 — Acil" ve "Yeni maddeler" bölümlerinde; A, B ve C önce yapılır.**
 
 
-## ⭐ Durum özeti · Alfa 1.1 (önce bunu oku)
+## ⭐ Durum özeti · Alfa 1.2 (önce bunu oku)
+
+**Alfa 1.2'de gelenler (modüller `src/js/99zzz_*`):**
+| Alan | Ne yapıldı | Modül |
+|---|---|---|
+| Çizim ikonografi | Emre'nin 30+ görsel paketi 21 atlasa (`assets/ic12`, 128 px hücre) ve arayüz parçalarına (`assets/ui12`) kesildi. Eşya ikonları taban/kademe/türev (Kadim, Kararmış, Külden: renk filtresi) ve nadirliğe göre; beceriler sınıf başına (Mızrakçı ve Ayna Dansçısı kendi 25'lik paketleri); sınıf amblemleri; para/malzeme; görev işaretleri (! ? ✓); patron portre kartı + patron çubuğu; Kodeks → Bestiyer; dünya haritası (M); nadirlik çerçeveli envanter hücreleri; deri panel dokusu; kale sancaklarında arma paketi. Ayarlar → "Çizim ikonlar" ile vektöre dönülür. | `ic12` |
+| 20 yeni düşman | Kendi portreleri, rengi, elementi, direnci ve özelliğiyle (can çekme, zehir bulutu, yansıma, çağırma, lanet, ayaz, yakma, sendeletme, zırh); 5 bölgeye dağıtıldı | `en12` |
+| Ocak (üs) | 1. aşama (aşağıda ayrıntı) | `base11` |
+| Denge | Bölge testere dişi kaldırıldı (kesintisiz kat zorluğu), üs fiyatları gelire göre | `bal12` |
+| Oyun sonu | Uber Sunağı, haftanın patronu, kademe kırpması, üretim olasılık tablosu | `end12` |
+| Performans | Parçalı zemin + elle eleme (üçgen −%50), dekor örnekleme, kat belleği bırakma, kumaş doku önbelleği, WebGL hasar sayıları, r128 instanceColor çökmesinin kökü | `perf12` |
+| Çevrimiçi/hesap | Partiyle açık dünya, hasar paketi tavanı, kurtarma e-postası, hesap silme, Firestore oda kuralı açığı | `net12`, `firestore.rules` |
+| Erişilebilirlik | Yazı/düğme boyutu, renk körlüğü paleti (eski filtreye bağlı), flaş azaltma, tuş atama, G/H çakışması, bölüm kontrol noktası, kayıt şeması göçü, destekçi düşman | `a11y12` |
+| İçerik | Düşman görünüm çeşitliliği + kadim varyant, bölgeye göre müzik tonu, sinematik prolog, Beceri gücü tablosu, 3 yeni görev veren | `content12` |
+| His/arayüz | Sıradan vuruş sarsıntısı %40 kısa + tavan (tam sarsıntı yalnız kritikte), iPad kumandada klavye açılmaz, dokunmatik aç-kapa döngüsü, klasik can/mana çubuğu (otomatik/hep/kapalı), yenilikler sağ üst rozette, çatılar %75 saydam, prolog "Mahzen Çıkışı → Kül Kalesi", Kül Fırtınası | `v12` |
+| Araçlar | `tools/hooks.py` → `docs/HOOKS.md` (sarmalama zinciri, silinen sarmalayıcı 0), `tools/css_audit.py` → `docs/CSS_AUDIT.md` | — |
+
+**8 radikal yenilik (1.2):** 1) Ocak: kendi üssün + hizmetkâr/muhafız/işçi otomasyonu · 2) Uber kademe · 3) Haftanın patronu rotasyonu · 4) Partiyle açık dünya · 5) 20 özellikli yeni düşman (yansıma, zehir, çağırma, lanet…) · 6) Dünya haritasıyla hızlı yolculuk · 7) Kül Fırtınası olayı (risk/ödül) · 8) Bestiyer + öldürme kaydı.
+
+### Kalanlar (3 başlık)
+1. **Emre'nin yapacakları / dış hizmet:** `firestore.rules` içeriğini Firebase konsoluna yapıştırıp Publish (oda ele geçirme açığı kapanır) · TURN sunucusu (ücretli) · mağaza/iOS hesapları.
+2. **Gerçek cihaz testleri:** iPad + kumanda (R1, klavye, müzik), Android APK (ikonlar, sancaklar, fırtına), 3+ cihazla oda sahibi göçü, 60 FPS ölçümü (yazılım GL'de ölçülemiyor).
+3. **Büyük teknik işler:** İngilizce yerelleştirme (metinler kodda gömülü), three.js r128 → güncel sürüm, karakter modelinin daha derin anatomik detayı ve kumaş fiziği (mevcut: diz/dirsek, uzuv incelmesi, çok panelli cübbe, yay-sönümlü pelerin), açık kaynak ses paketi (ağ izni gerekir), üs 2. aşama (baskın için sunucu).
+
+---
+
+## Önceki özet · Alfa 1.1 (önce bunu oku)
 
 **Alfa 1.1'de gelenler:** destansı patron savaşları (`99z_boss11`) · Kül Mızrakçısı + Zincir Bekçisi seti + yeni sınıf Ayna Dansçısı (`99w_cls10`) · zor başlangıç, 15. kata kadar yarı tempo, 25. kata kadar yarı düşüş, son 5 kat ×2,6/×1,9 (`99x_bal11`) · eşya ×4 (`99zz_items11`) · yön bulma + dikili taşlar (`99y_nav11`) · kalede silah sırtta · 60 FPS korumaları (`99zz_perf11`). 1.0.7'den: tutuşlar, prolog, arazi, co-op etkinlikleri, oda sahibi göçü, açık dünya 4 kapı, Talim Alanı, ses ayarı, FXAA/anizotropi.
 
