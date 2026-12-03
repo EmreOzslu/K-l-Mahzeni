@@ -23,7 +23,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 ## Token kuralları
 - **Kod satırları çok uzun** (1600+ satır >2 KB). `Read`'i tüm dosyaya, `cat`/düz `grep`'i src/js'e uygulama → `kx.py g` / `kx.py s` kullan.
 - `index.html` (3 MB derleme çıktısı) ve gömülü veri modülleri (`01b,01c,03b,09a,49z,58,59,59b`) `.ignore`'da; onları asla okuma.
-- `docs/arsiv/` (EKSIKLER 150 KB, YAPILACAKLAR 44 KB) ve `CHANGELOG.md` okunmaz; gerekirse `grep -n` ile tek madde.
+- `docs/arsiv/` (EKSIKLER 150 KB, YAPILACAKLAR 44 KB) ve `docs/oto/CHANGELOG.md` okunmaz; gerekirse `grep -n` ile tek madde.
 - Ekran görüntüsünü yalnız görsel iş gerektiriyorsa al, ölçek 1. Duruş/tutuş yakın çekimi: `python3 tools/pose.py sovalye sword great --dun` (KM_HL=1 silahı pembe boyar, KM_CB=1 savaş duruşu, `--act swing@.5`), şerit: `tools/montage.py`. QA çıktısını kendin okuma, `ship.sh` özetler.
 - Bir paketi bitirince durma noktası: kısa Türkçe özet (ne yapıldı / doğrulanmadı) + commit kimliği.
 
@@ -33,6 +33,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 - **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` önceki sarmalayıcıları siler (ship.sh uyarır).
 - **Determinizm:** harita üretimi `seeded()` içinde; online misafir aynı seed'den üretir.
 - Materyalleri her karede `new` yapma (dispose işlemsiz; önbellekle). Düşük kalite (`QL`) de kapsanmalı.
+- **Düzen:** `docs/` köküne yeni belge açma. Durum/sıra → `docs/PLAN.md` (tek kaynak, kısa tut). Yeni fikir/paket ayrıntısı → `docs/fikir/AD.md`. Araç çıktısı → `docs/oto/`. Biten/eskiyen → `docs/arsiv/`. Kök dizine dosya ekleme.
 - Emre adına şifre/token girme, hesap açma. PR yalnız istenirse. Sürüm (`KMVER`, `27_v103.js`) yalnız özellik paketinde artar.
 
 ## Sık kullanılan kancalar
@@ -49,10 +50,10 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 | Test | Playwright'ta `window.__ev("kod")`; açılış pencereleri: localStorage `km_ver_seen=<KMVER>`, `km_s1_seen=1`; yeni karakter `#bNew → #cName → #cGo` |
 
 ## Nerede ne var (yalnız gerektiğinde)
-- Modül → iş: `python3 tools/kx.py m 'anahtar'` (docs/MODULES.md'den satır).
-- Sarmalama zinciri: `docs/HOOKS.md` (`python3 tools/hooks.py` üretir) — yalnız ilgili fonksiyon satırını `grep`le.
+- Modül → iş: `python3 tools/kx.py m 'anahtar'` (docs/oto/MODULES.md'den satır).
+- Sarmalama zinciri: `docs/oto/HOOKS.md` (`python3 tools/hooks.py` üretir) — yalnız ilgili fonksiyon satırını `grep`le.
 - Mimari/karar/öğrenilenler: `docs/HANDOFF.md` §4 (kurallar), §7 (kararlar), §8 (bilinen sorunlar), "Öğrenilenler" başlıkları.
-- Plan: `docs/PLAN.md`. Görev metinleri: `docs/PROMPTS60.md` (kartı `kx.py pk` verir).
+- Plan: `docs/PLAN.md`. Görev metinleri: `docs/PROMPTS60.md` (kartı `kx.py pk` verir). Fikir/paket ayrıntısı: `docs/fikir/`.
 - Tasarım dili: karanlık fantezi; Cinzel; altın `#ffe0a8`, kahve `#c8b090`, vurgu `#7fe0ff`; mobil HUD sade, öğeler üst üste binmez.
 
 ## Model seçimi (Emre'nin bütçesi)

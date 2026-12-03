@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-204 fonksiyon sarılıyor, toplam 718 sarmalayıcı.
+206 fonksiyon sarılıyor, toplam 755 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -14,6 +14,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `dmusLoad` | 59_music.js | 76_r1.js | — |
 | `dmusSync` | 59_music.js | 76_r1.js | — |
 | `dropCur` | 08_events.js | 99zzzzzz_dov16.js | — |
+| `dropItem` | 08_events.js | 99zzzzzz_dov16.js | 13_content.js, 15_big.js, 16_fun.js, 18_km2.js, 18_km2.js, 38_wave2.js, 53_design.js, 60_final.js, 99h_ntf10.js, 99x_bal11.js |
 | `dropOrb` | 08_events.js | 99zzzzzz_dov16.js | — |
 | `drsTick` | 12c_party.js | 69_fps.js | — |
 | `loadBgm` | 01b_samples.js | 99e_fix10.js | — |
@@ -30,46 +31,50 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 
 | Fonksiyon | Tanım | Sarmalayıcı sayısı | Zincir (içten dışa) |
 |---|---|---|---|
-| `killEnemy` | 07_combat.js | 72 | 13_content → 14_more → 15_big → 15_big → 15_big → 15_big → 15_big → 15_big → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 17_gfx → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 19_ascend → 20_mid → 21_fun2 → 21_fun2 → 21_fun2 → 29_godhood → 31_padnav → 38_wave2 → 39_wave3 → 40_wave4 → 40_wave4 → 45_town3 → 46_lords → 46_lords → 50_season → 52_sefer → 54_craft → 55_qol → 56_flow → 61_v15 → 63_innov → 63_innov → 64_anim → 65_combat2 → 65_combat2 → 76_r1 → 77_r2 → 77_r2 → 77_r2 → 77_r2 → 78_r3 → 84_regions2 → 89_perf10 → 90_flow10 → 90_flow10 → 98_town10 → 99l_ilahgate10 → 99r_coop10 → 99u_train10 → 99u_train10 → 99x_bal11 → 99zzz_content12 → 99zzz_en12 → 99zzz_fx13 → 99zzz_ic12 → 99zzz_snd12 → 99zzz_v12 |
-| `dealHit` | 07_combat.js | 57 | 14_more → 15_big → 16_fun → 16_fun → 17_gfx → 17_gfx → 17_gfx → 17_gfx → 17_gfx → 17_gfx → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 19_ascend → 29_godhood → 31_padnav → 32_more → 34_mobclean → 36_auto → 46_lords → 46_lords → 52_sefer → 53_design → 54_craft → 55_qol → 60_final → 61_v15 → 61_v15 → 62_impact → 63_innov → 63_innov → 64_anim → 65_combat2 → 65_combat2 → 65_combat2 → 65_combat2 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 77_r2 → 77_r2 → 85_feel → 86_net10 → 95_col10 → 99u_train10 → 99x_bal11 → 99z_boss11 → 99zzz_en12 → 99zzz_fx13 → 99zzz_v12 → 99zzzzzz_dov16 |
+| `killEnemy` | 07_combat.js | 77 | 13_content → 14_more → 15_big → 15_big → 15_big → 15_big → 15_big → 15_big → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 16_fun → 17_gfx → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 19_ascend → 20_mid → 21_fun2 → 21_fun2 → 21_fun2 → 29_godhood → 31_padnav → 38_wave2 → 39_wave3 → 40_wave4 → 40_wave4 → 45_town3 → 46_lords → 46_lords → 50_season → 52_sefer → 54_craft → 55_qol → 56_flow → 61_v15 → 63_innov → 63_innov → 64_anim → 65_combat2 → 65_combat2 → 76_r1 → 77_r2 → 77_r2 → 77_r2 → 77_r2 → 78_r3 → 84_regions2 → 89_perf10 → 90_flow10 → 90_flow10 → 98_town10 → 99l_ilahgate10 → 99r_coop10 → 99u_train10 → 99u_train10 → 99x_bal11 → 99zzz_content12 → 99zzz_di15b → 99zzz_di15e → 99zzz_di15f → 99zzz_di15f → 99zzz_di15f → 99zzz_en12 → 99zzz_fx13 → 99zzz_ic12 → 99zzz_snd12 → 99zzz_v12 |
+| `dealHit` | 07_combat.js | 61 | 14_more → 15_big → 16_fun → 16_fun → 17_gfx → 17_gfx → 17_gfx → 17_gfx → 17_gfx → 17_gfx → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 19_ascend → 29_godhood → 31_padnav → 32_more → 34_mobclean → 36_auto → 46_lords → 46_lords → 52_sefer → 53_design → 54_craft → 55_qol → 60_final → 61_v15 → 61_v15 → 62_impact → 63_innov → 63_innov → 64_anim → 65_combat2 → 65_combat2 → 65_combat2 → 65_combat2 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 77_r2 → 77_r2 → 85_feel → 86_net10 → 95_col10 → 99u_train10 → 99x_bal11 → 99z_boss11 → 99zzz_di15b → 99zzz_di15c → 99zzz_di15e → 99zzz_di15f → 99zzz_di15f → 99zzz_en12 → 99zzz_fx13 → 99zzz_v12 |
 | `enterFloor` | 10_main.js | 36 | 13_content → 13_content → 14_more → 15_big → 15_big → 16_fun → 18_km2 → 18_km2 → 20_mid → 21_fun2 → 24_layouts → 24b_regions → 37_wave1 → 38_wave2 → 39_wave3 → 39_wave3 → 40_wave4 → 41_props → 43_world2 → 46_lords → 61_v15 → 63_innov → 63_innov → 66_combat3 → 70_perf → 77_r2 → 77_r2 → 78_r3 → 78_r3 → 78_r3 → 84_regions2 → 86_net10 → 95_col10 → 98_town10 → 99r_coop10 → 99x_bal11 |
-| `enemyHitPlayer` | 07_combat.js | 25 | 13_content → 13_content → 14_more → 15_big → 16_fun → 17_gfx → 17_gfx → 18_km2 → 18_km2 → 29_godhood → 39_wave3 → 39_wave3 → 46_lords → 54_craft → 55_qol → 61_v15 → 64_anim → 65_combat2 → 66_combat3 → 76_r1 → 85_feel → 95_col10 → 97_net10 → 99zzz_en12 → 99zzzzzz_dov16 |
-| `setHTML` | 09_ui.js | 24 | 18_km2 → 51_cloud → 56_flow → 61_v15 → 62_impact → 76_r1 → 78_r3 → 80_mobile → 87_portrait → 89_perf10 → 99_vfx10 → 99i_safe10 → 99v_vol10 → 99zzz_a11y12 → 99zzz_body12 → 99zzz_fx13 → 99zzz_i18n12 → 99zzz_ic12 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_v12 → 99zzzz_set14 → 99zzzzzz_dov16 → 99zzzzzz_fix16 |
-| `spawnEnemy` | 07_combat.js | 18 | 16_fun → 18_km2 → 20_mid → 32_more → 39_wave3 → 67_balance → 77_r2 → 78_r3 → 78_r3 → 78_r3 → 88_look → 99x_bal11 → 99zzz_a11y12 → 99zzz_content12 → 99zzz_end12 → 99zzz_net12 → 99zzz_v12 → 99zzzzzz_dov16 |
-| `animRig` | 04_rig.js | 17 | 23_hero → 64_anim → 70_perf → 77_r2 → 88_look → 91_rig10 → 93_anim10 → 94_grip10 → 98_town10 → 98_town10 → 99p_sfx10 → 99q_netfx10 → 99x_bal11 → 99zzz_body12 → 99zzzzz_grip15 → 99zzzzzz_dov16 → 99zzzzzz_fix16 |
+| `enemyHitPlayer` | 07_combat.js | 24 | 13_content → 13_content → 14_more → 15_big → 16_fun → 17_gfx → 17_gfx → 18_km2 → 18_km2 → 29_godhood → 39_wave3 → 39_wave3 → 46_lords → 54_craft → 55_qol → 61_v15 → 64_anim → 65_combat2 → 66_combat3 → 76_r1 → 85_feel → 95_col10 → 97_net10 → 99zzz_en12 |
+| `setHTML` | 09_ui.js | 22 | 18_km2 → 51_cloud → 56_flow → 61_v15 → 62_impact → 76_r1 → 78_r3 → 80_mobile → 87_portrait → 89_perf10 → 99_vfx10 → 99i_safe10 → 99v_vol10 → 99zzz_a11y12 → 99zzz_body12 → 99zzz_fx13 → 99zzz_i18n12 → 99zzz_ic12 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_v12 → 99zzzz_set14 |
+| `spawnEnemy` | 07_combat.js | 19 | 16_fun → 18_km2 → 20_mid → 32_more → 39_wave3 → 67_balance → 77_r2 → 78_r3 → 78_r3 → 78_r3 → 88_look → 99x_bal11 → 99zzz_a11y12 → 99zzz_content12 → 99zzz_di15f → 99zzz_end12 → 99zzz_net12 → 99zzz_v12 → 99zzzzzz_dov16 |
+| `animRig` | 04_rig.js | 19 | 23_hero → 64_anim → 70_perf → 77_r2 → 88_look → 91_rig10 → 93_anim10 → 94_grip10 → 98_town10 → 98_town10 → 99p_sfx10 → 99q_netfx10 → 99x_bal11 → 99zzz_body12 → 99zzzzz_grip15 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 99zzzzzz_r2 → 99zzzzzz_y16 |
+| `useSkill` | 07_combat.js | 18 | 15_big → 15_big → 18_km2 → 19_ascend → 54_craft → 56_flow → 62_impact → 63_innov → 63_innov → 64_anim → 90_flow10 → 94_grip10 → 99b_capstone10 → 99zzz_di15b → 99zzz_di15e → 99zzz_di15f → 99zzz_fx13 → 99zzzzzz_r2 |
+| `renderPanel` | 09_ui.js | 18 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_di15c → 99zzz_di15d → 99zzz_di15e → 99zzz_ic12 → 99zzzzz_inv14 → 99zzzzz_set15 → 99zzzzz_set15 → 99zzzzzz_fix16 → 99zzzzzz_r2 |
 | `playerDie` | 10_main.js | 15 | 13_content → 14_more → 16_fun → 18_km2 → 18_km2 → 31_padnav → 52_sefer → 55_qol → 61_v15 → 63_innov → 76_r1 → 78_r3 → 78_r3 → 85_feel → 99zzz_snd12 |
-| `useSkill` | 07_combat.js | 15 | 15_big → 15_big → 18_km2 → 19_ascend → 54_craft → 56_flow → 62_impact → 63_innov → 63_innov → 64_anim → 90_flow10 → 94_grip10 → 99b_capstone10 → 99zzz_fx13 → 99zzzzzz_dov16 |
+| `switchZone` | 10_main.js | 14 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_di15d → 99zzz_perf12 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzz_fix16 |
 | `buildRig` | 04_rig.js | 13 | 17_gfx → 23_hero → 30_tex → 74_alpha → 76_r1 → 88_look → 91_rig10 → 91_rig10 → 99m_taper10 → 99zzz_body12 → 99zzz_body12 → 99zzz_tex13 → 99zzzzz_nav14 |
-| `renderPanel` | 09_ui.js | 13 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_ic12 → 99zzzzz_inv14 → 99zzzzz_set15 → 99zzzzz_set15 |
 | `render` | 10_main.js | 12 | 03_engine → 62_impact → 70_perf → 85_feel → 86_net10 → 88_look → 89_perf10 → 89_perf10 → 99e_fix10 → 99f_light10 → 99j_terrain10 → 99zzz_perf12 |
-| `switchZone` | 10_main.js | 12 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 |
-| `dropItem` | 08_events.js | 11 | 13_content → 15_big → 16_fun → 18_km2 → 18_km2 → 38_wave2 → 53_design → 60_final → 99h_ntf10 → 99x_bal11 → 99zzzzzz_dov16 |
+| `dmgNum` | 09_ui.js | 11 | 34_mobclean → 34_mobclean → 56_flow → 61_v15 → 65_combat2 → 70_perf → 77_r2 → 99zzz_di15b → 99zzz_di15e → 99zzz_perf12 → 99zzz_v12 |
+| `dropItem` | 08_events.js | 10 | 13_content → 15_big → 16_fun → 18_km2 → 18_km2 → 38_wave2 → 53_design → 60_final → 99h_ntf10 → 99x_bal11 |
 | `dropGold` | 08_events.js | 9 | 13_content → 15_big → 16_fun → 16_fun → 18_km2 → 21_fun2 → 39_wave3 → 99zzz_v12 → 99zzzzzz_dov16 |
 | `xhud` | 14_more.js | 9 | 16_fun → 18_km2 → 20_mid → 21_fun2 → 32_more → 39_wave3 → 40_wave4 → 45_town3 → 46_lords |
-| `dmgNum` | 09_ui.js | 9 | 34_mobclean → 34_mobclean → 56_flow → 61_v15 → 65_combat2 → 70_perf → 77_r2 → 99zzz_perf12 → 99zzz_v12 |
 | `descend` | 10_main.js | 8 | 13_content → 18_km2 → 18_km2 → 20_mid → 21_fun2 → 45_town3 → 46_lords → 52_sefer |
+| `gainXp` | 07_combat.js | 7 | 15_big → 17_gfx → 18_km2 → 21_fun2 → 99r_coop10 → 99zzz_di15b → 99zzz_di15f |
 | `buildTiles` | 06_world.js | 7 | 25_world → 30_tex → 75_biomes → 84_regions2 → 90_flow10 → 99j_terrain10 → 99zzz_perf12 |
+| `calcStats` | 05_items.js | 7 | 53_design → 54_craft → 65_combat2 → 65_combat2 → 66_combat3 → 99zzz_di15c → 99zzz_en12 |
 | `dropLoot` | 08_events.js | 6 | 13_content → 15_big → 18_km2 → 28_balance → 39_wave3 → 45_town3 |
-| `calcStats` | 05_items.js | 6 | 53_design → 54_craft → 65_combat2 → 65_combat2 → 66_combat3 → 99zzz_en12 |
 | `netRecv` | 12_net.js | 6 | 86_net10 → 97_net10 → 99h_ntf10 → 99q_netfx10 → 99r_coop10 → 99zzz_net12 |
+| `tipHTML` | 05_items.js | 5 | 13_content → 15_big → 18_km2 → 77_r2 → 99zzz_di15c |
 | `hud` | 09b_hud.js | 5 | 13_content → 18_km2 → 18_km2 → 76_r1 → 99zz_econ11 |
-| `gainXp` | 07_combat.js | 5 | 15_big → 17_gfx → 18_km2 → 21_fun2 → 99r_coop10 |
+| `makeGear` | 05_items.js | 5 | 18_km2 → 54_craft → 55_qol → 99zzz_di15c → 99zzz_end12 |
+| `bossDefeated` | 07_combat.js | 5 | 21_fun2 → 99zzz_di15d → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
-| `tipHTML` | 05_items.js | 4 | 13_content → 15_big → 18_km2 → 77_r2 |
 | `tipFull` | 09_ui.js | 4 | 13_content → 14_more → 15_big → 54_craft |
 | `respawn` | 10_main.js | 4 | 14_more → 35_sfxhooks → 57_bossroom → 99zzzzzz_fix16 |
 | `rollRarity` | 05_items.js | 4 | 15_big → 17_gfx → 28_balance → 99zzzzzz_dov16 |
 | `zoneMul` | 07_combat.js | 4 | 15_big → 20_mid → 28_balance → 99zzz_bal12 |
-| `doRoll` | 07_combat.js | 4 | 16_fun → 19_ascend → 90_flow10 → 99zzzzzz_dov16 |
-| `makeGear` | 05_items.js | 4 | 18_km2 → 54_craft → 55_qol → 99zzz_end12 |
+| `doRoll` | 07_combat.js | 4 | 16_fun → 19_ascend → 90_flow10 → 99zzz_di15e |
 | `setWeapon` | 04_rig.js | 4 | 22_assets → 94_grip10 → 99w_cls10 → 99zzz_tex13 |
 | `genDungeon` | 06_world.js | 4 | 24_layouts → 24b_regions → 67_balance → 75_biomes |
 | `bigMsg` | 16_fun.js | 4 | 34_mobclean → 34_mobclean → 61_v15 → 66_combat3 |
 | `hudLayout` | 09b_hud.js | 4 | 48_ui2 → 80_mobile → 80_mobile → 87_portrait |
+| `mSpeed` | 07c_mastery.js | 4 | 56_flow → 94_grip10 → 99zzz_di15b → 99zzz_di15e |
+| `aimTarget` | 07_combat.js | 4 | 56_flow → 60_final → 80_mobile → 99zzz_di15b |
+| `tele` | 07_combat.js | 4 | 61_v15 → 99zzz_fx13 → 99zzzzzz_r2 → 99zzzzzz_r2 |
 | `flashFx` | 03_engine.js | 4 | 65_combat2 → 99_vfx10 → 99zzz_a11y12 → 99zzz_fx13 |
 | `spawnZone` | 07_combat.js | 4 | 67_balance → 84_regions2 → 89_perf10 → 99x_bal11 |
 | `updatePad` | 11_pad.js | 4 | 79_input → 99zzz_v12 → 99zzzzzz_fix16 → 99zzzzzz_fix16 |
-| `sfx` | 01_util.js | 4 | 90_flow10 → 99p_sfx10 → 99zzz_snd12 → 99zzzzzz_dov16 |
+| `sfx` | 01_util.js | 4 | 90_flow10 → 99p_sfx10 → 99zzz_snd12 → 99zzzzzz_r2 |
 | `uEffOf` | 07d_extra.js | 3 | 13_content → 15_big → 77_r2 |
 | `updateEnemies` | 07_combat.js | 3 | 13_content → 34_mobclean → 76_r1 |
 | `rcRecv` | 12c_party.js | 3 | 13_content → 18_km2 → 86_net10 |
@@ -79,15 +84,16 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `applyEnv` | 10_main.js | 3 | 18_km2 → 24_layouts → 99f_light10 |
 | `shake` | 03_engine.js | 3 | 18_km2 → 56_flow → 99zzz_v12 |
 | `actMats` | 06_world.js | 3 | 22_assets → 30_tex → 99o_gfx10 |
+| `padClick` | 11_pad.js | 3 | 31_padnav → 99zzzzzz_fix16 → 99zzzzzz_fix16 |
 | `startGame` | 10_main.js | 3 | 40_wave4 → 42_vo → 99zzz_a11y12 |
 | `say` | 13_content.js | 3 | 42_vo → 42_vo → 42_vo |
 | `gatherStats` | 05_items.js | 3 | 54_craft → 77_r2 → 78_r3 |
-| `aimTarget` | 07_combat.js | 3 | 56_flow → 60_final → 80_mobile |
 | `hitstop` | 03_engine.js | 3 | 56_flow → 85_feel → 99zzz_v12 |
 | `goTown` | 10_main.js | 3 | 59_music → 78_r3 → 99zzz_end12 |
 | `sparks` | 03_engine.js | 3 | 60_final → 70_perf → 99_vfx10 |
-| `tele` | 07_combat.js | 3 | 61_v15 → 99zzz_fx13 → 99zzzzzz_dov16 |
+| `updateCamera` | 03_engine.js | 3 | 87_portrait → 90_flow10 → 99zzz_di15f |
 | `closePanel` | 09_ui.js | 3 | 99c_wpboss10 → 99zzz_v12 → 99zzzzz_inv14 |
+| `loadSave` | 10_main.js | 3 | 99i_safe10 → 99w_cls10 → 99zzz_di15f |
 | `proStart10` | 99k_prolog10.js | 3 | 99p_sfx10 → 99zzz_content12 → 99zzz_v12 |
 | `uCast` | 07d_extra.js | 2 | 13_content → 15_big |
 | `skillsHTML` | 09_ui.js | 2 | 13_content → 39_wave3 |
@@ -97,19 +103,15 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `netHTML` | 12_net.js | 2 | 18_km2 → 81_online |
 | `renderCreate` | 10_main.js | 2 | 18_km2 → 73_front |
 | `godCall` | 16_fun.js | 2 | 18_km2 → 99x_bal11 |
-| `bossDefeated` | 07_combat.js | 2 | 21_fun2 → 99zzz_end12 |
 | `propMats` | 06_world.js | 2 | 22_assets → 99zzz_tex13 |
 | `weaponMesh` | 04_rig.js | 2 | 22_assets → 99w_cls10 |
 | `propMesh` | 06_world.js | 2 | 22_assets → 95_col10 |
 | `focusables` | 11_pad.js | 2 | 31_padnav → 99zzz_i18n12 |
-| `padClick` | 11_pad.js | 2 | 31_padnav → 99zzzzzz_fix16 |
 | `rumble` | 11_pad.js | 2 | 33_android → 74_alpha |
 | `flask` | 10_main.js | 2 | 40_wave4 → 56_flow |
 | `saCast` | 26_action.js | 2 | 40_wave4 → 99q_netfx10 |
 | `w4Intro` | 40_wave4.js | 2 | 42_vo → 99k_prolog10 |
 | `msg` | 09_ui.js | 2 | 47_fix → 48_ui2 |
-| `padMark` | 11_pad.js | 2 | 47_fix → 99zzzzzz_fix16 |
-| `mSpeed` | 07c_mastery.js | 2 | 56_flow → 94_grip10 |
 | `moveEnt` | 06_world.js | 2 | 56_flow → 95_col10 |
 | `playS` | 01b_samples.js | 2 | 56_flow → 90_flow10 |
 | `smoke` | 03_engine.js | 2 | 60_final → 99_vfx10 |
@@ -123,8 +125,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `npcHTML` | 09_ui.js | 2 | 78_r3 → 99c_wpboss10 |
 | `rm9Reconnect` | 81_online.js | 2 | 81_online → 99s_mig10 |
 | `netPS` | 12_net.js | 2 | 86_net10 → 99q_netfx10 |
-| `updateCamera` | 03_engine.js | 2 | 87_portrait → 90_flow10 |
-| `loadSave` | 10_main.js | 2 | 99i_safe10 → 99w_cls10 |
+| `arenaEnter` | 18_km2.js | 2 | 86_net10 → 99zzzzzz_fix16 |
 | `evRoll` | 13_content.js | 2 | 99r_coop10 → 99zzzzzz_dov16 |
 | `updateLabels` | 08_events.js | 2 | 99zz_perf11 → 99zzzz_set14 |
 | `proGate10` | 99k_prolog10.js | 2 | 99zzz_content12 → 99zzz_v12 |
@@ -155,6 +156,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `w4Story` | 40_wave4.js | 1 | 42_vo |
 | `applyCurrency` | 05_items.js | 1 | 45_town3 |
 | `pickup` | 08_events.js | 1 | 47_fix |
+| `padMark` | 11_pad.js | 1 | 47_fix |
 | `w6Npcs` | 45_town3.js | 1 | 49_kahya |
 | `addRandMod` | 05_items.js | 1 | 53_design |
 | `rollAff` | 05_items.js | 1 | 53_design |
@@ -177,7 +179,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `accPut` | 72_account.js | 1 | 81_online |
 | `pvpHurt` | 18_km2.js | 1 | 85_feel |
 | `updateRemotes` | 12_net.js | 1 | 86_net10 |
-| `arenaEnter` | 18_km2.js | 1 | 86_net10 |
 | `pvpFx9` | 18_km2.js | 1 | 86_net10 |
 | `arenaApply` | 18_km2.js | 1 | 86_net10 |
 | `mel6` | 76_r1.js | 1 | 89_perf10 |
@@ -208,6 +209,8 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `qgSpawn10` | 98_town10.js | 1 | 99zzz_body12 |
 | `gather11` | 99zzz_base11.js | 1 | 99zzz_content12 |
 | `tzDone` | 54_craft.js | 1 | 99zzz_content12 |
+| `v5Floor` | 61_v15.js | 1 | 99zzz_di15f |
+| `kdxRows15` | 99zzz_di15d.js | 1 | 99zzz_di15f |
 | `spawnProj` | 07_combat.js | 1 | 99zzz_fx13 |
 | `iconSVG` | 09c_icons.js | 1 | 99zzz_ic12 |
 | `qIcon10` | 98_town10.js | 1 | 99zzz_ic12 |
@@ -224,13 +227,13 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `openX` | 13_content.js | 1 | 99zzz_v12 |
 | `openNpc` | 09_ui.js | 1 | 99zzz_v12 |
 | `modal` | 16_fun.js | 1 | 99zzzz_set14 |
-| `addFx` | 03_engine.js | 1 | 99zzzzzz_dov16 |
-| `upd` | ? | 1 | 99zzzzzz_dov16 |
-| `updateAllies` | 07b_skills.js | 1 | 99zzzzzz_dov16 |
-| `bossPhase` | 07_combat.js | 1 | 99zzzzzz_dov16 |
 | `enemyModel` | 04d_models.js | 1 | 99zzzzzz_dov16 |
 | `gmFlash` | 04d_models.js | 1 | 99zzzzzz_dov16 |
 | `basicAI` | 07_combat.js | 1 | 99zzzzzz_dov16 |
 | `killAlly` | 07b_skills.js | 1 | 99zzzzzz_dov16 |
 | `bWork11` | 99zzz_base11.js | 1 | 99zzzzzz_fix16 |
 | `errPush10` | 99i_safe10.js | 1 | 99zzzzzz_fix16 |
+| `addFx` | 03_engine.js | 1 | 99zzzzzz_r2 |
+| `upd` | ? | 1 | 99zzzzzz_r2 |
+| `updateAllies` | 07b_skills.js | 1 | 99zzzzzz_r2 |
+| `bossPhase` | 07_combat.js | 1 | 99zzzzzz_r2 |

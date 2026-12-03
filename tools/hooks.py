@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sarmalama zinciri haritası: her global fonksiyonun hangi modülde tanımlandığını ve hangi modüllerin
-hangi sırayla sardığını (const _x=fn; fn=function(){..._x..}) listeler. Çıktı: docs/HOOKS.md
+hangi sırayla sardığını (const _x=fn; fn=function(){..._x..}) listeler. Çıktı: docs/oto/HOOKS.md
 Ayrıca sarmalamadan üzerine yazılan (önceki sarmalayıcıları silen) atamaları uyarı olarak işaretler."""
 import re, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -31,5 +31,5 @@ if over:
 out += ['## En çok sarılanlar', '', '| Fonksiyon | Tanım | Sarmalayıcı sayısı | Zincir (içten dışa) |', '|---|---|---|---|']
 for n, L in sorted(wraps.items(), key=lambda x: -len(x[1])):
     out.append(f'| `{n}` | {defs.get(n, "?")} | {len(L)} | {" → ".join(x.replace(".js", "") for x in L)} |')
-(ROOT / 'docs' / 'HOOKS.md').write_text('\n'.join(out) + '\n', encoding='utf-8')
-print(f'docs/HOOKS.md · {len(wraps)} fonksiyon · {sum(len(v) for v in wraps.values())} sarmalayıcı · {len(over)} üzerine yazma')
+(ROOT / 'docs' / 'oto' / 'HOOKS.md').write_text('\n'.join(out) + '\n', encoding='utf-8')
+print(f'docs/oto/HOOKS.md · {len(wraps)} fonksiyon · {sum(len(v) for v in wraps.values())} sarmalayıcı · {len(over)} üzerine yazma')

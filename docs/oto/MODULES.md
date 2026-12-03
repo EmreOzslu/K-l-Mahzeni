@@ -171,6 +171,12 @@
 | `99zzz_base11.js` | Alfa 1.2 · ÜS (Ocak) · 1. aşama — yalnız açık dünyada, zindanda yok | 24 |
 | `99zzz_body12.js` | Alfa 1.2+ · Karakter detayı: gerçek pelerin fiziği, doğal duruş (contrapposto + nefes + ağırlık aktarımı), anatomik yüz/boyun katmanı | 12 |
 | `99zzz_content12.js` | Alfa 1.2 · İçerik | 5 |
+| `99zzz_di15.js` | DI · Diablo Immortal esinli özellikler (docs/fikir/DI50.md) | 5 |
+| `99zzz_di15b.js` | DI2 · savaş akışı (docs/fikir/DI50.md) | 5 |
+| `99zzz_di15c.js` | DI3 · eşya ve build derinliği (docs/fikir/DI50.md) | 7 |
+| `99zzz_di15d.js` | DI4 · zindan/etkinlik akışı (docs/fikir/DI50.md) | 8 |
+| `99zzz_di15e.js` | DI5 · beceri ve build gücü (docs/fikir/DI50.md) | 10 |
+| `99zzz_di15f.js` | DI6 · uzun ömür (docs/fikir/DI50.md) | 12 |
 | `99zzz_en12.js` | Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne | 5 |
 | `99zzz_end12.js` | Alfa 1.2 · Oyun sonu döngüsü | 4 |
 | `99zzz_fx13.js` | Alfa 1.2+ · Efekt dokuları (assets/fx13, Emre'nin efekt sayfalarından saydam sprite'lar) | 8 |
@@ -188,5 +194,7 @@
 | `99zzzzz_inv14.js` | K4a · Envanter sadeleşmesi (E6 P2 P3 P4 I20 I29) | 3 |
 | `99zzzzz_nav14.js` | K3 · Kalede yön bulma + NPC başlıkları | 4 |
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |
-| `99zzzzzz_dov16.js` | Paket 1 · Dövüş, düşman ve zindan oynanışı (dov16) | 26 |
-| `99zzzzzz_fix16.js` | R1 · bekleyen hatalar (Alfa 1.2 sonrası). En dış katman: dov16'dan sonra sıralanır. | 16 |
+| `99zzzzzz_dov16.js` | Paket 1 · Dövüş, düşman ve zindan oynanışı (dov16) | 14 |
+| `99zzzzzz_fix16.js` | R1 · Hata avı (Y1 Y2 Y3 Y4 Y6 Y9 F19) | 17 |
+| `99zzzzzz_r2.js` | R2 · Dövüş hissi | 13 |
+| `99zzzzzz_y16.js` | Y16 · R1 tamamlayıcısı (main'deki 99zzzzzz_fix16.js'in üstüne, ondan sonra sıralanır). | 2 |

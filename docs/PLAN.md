@@ -1,56 +1,62 @@
-# PLAN · tek sayfa (yaşayan plan; ≈1K token)
+# PLAN · tek sayfa (yaşayan plan)
 
-Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı güncelle. Ayrıntılar yalnız gerektiğinde: görev metni `python3 tools/kx.py pk K7`, eski analizler `docs/arsiv/`.
+**Tek plan kaynağı.** İş bitince satırı güncelle (durum + commit). Görev metni: `python3 tools/kx.py pk R2` / `kx.py t Y5`. Fikir ayrıntısı: `docs/fikir/`.
 
-## 1 · Durum (2 Aralık 2026 · Alfa 1.2)
-| Parça | Konu | Durum | Model · çaba |
-|---|---|---|---|
-| K1 | Temizlik + QA + küçük hatalar | ✅ | Haiku · low |
-| K2 | Ayar tekrarları, pencereler, kumanda, etiketler | ✅ (kısmen) | Haiku · medium |
-| K3 | Kalede yön bulma + NPC başlıkları | ✅ `1ded32c` | Sonnet · medium |
-| K4 | Envanter + sekmeli ayarlar | ✅ `f2dcea5` `512095a` | Sonnet · high |
-| K5 | Performans + denge doğrulama | 🟡 `55970e6` (yalnız depo sayfalama + pil ayarı) | Sonnet · medium |
-| K6 | Bildirim/Kodeks/Beceri paneli + İngilizce | 🟡 `18577e3` (yalnız İngilizce sözlük) | Sonnet · medium |
-| K7 | Silah tutuşu ve duruş | ✅ `7b4ac11` (3. tur; gerçek cihazda bakılmalı) | Opus · high |
-| K8 | Kayıt/online sağlamlık + oynanış | ⬜ | Sonnet · high |
-| K9 | Panel kabuğu + kod sağlığı + three.js | ⬜ (K4 ve K6'dan sonra) | Opus · high |
-| K10 | Üs baskını, TURN, büyük dünya, iOS | ⬜ | Opus · xhigh |
-| ⏸ | Art/doku (Emre bekletti) | ⏸ | Opus · high |
+## 0 · 🔴 Önce bu: FPS
+Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 FPS üstünde sabit.** Bu bitmeden yeni özellik (K11+) başlamaz; FPS düşüren commit yok.
+1. **Gerçek ölçüm (Emre'nin cihazı):** Chrome DevTools Performance ile kale ve zindanı kaydet; cihaz/tarayıcı, `TX12.q`, `FX13.max`, DPR'ı not et. Kare dökümü: JS mi, çizim mi, GC mi, DOM mu?
+2. **Şüpheliler (kodla doğrula):** `XTICK` içindeki pahalı döngüler · kare başına `new`/dizi/materyal · her karede DOM yazımı · dinamik ışık, shader, piksel başına doku okuma · ağ/zamanlayıcı takılması · harita yüklerken ana iş parçacığını bloke etmek.
+3. En büyük paydan başla, her düzeltmeden sonra aynı sahnede yeniden ölç. LOW kalitede 60 FPS `fgApply` (`69_fps.js`) ile sabit tutulsun.
+4. **Kabul:** gerçek cihazda kale + zindan 60+, belirgin drop yok. Önce/sonra tablosunu buraya yaz.
 
-## 2 · Sıradaki: 3 paket (R1 + 2 yeni paket; 2026-12-03)
-| Sıra | Paket | İçerik | Model · çaba | ~Token | Durum |
-|---|---|---|---|---|---|
-| 1 | **R1** Hata avı + Safari + kayıt | bekleyen hatalar 1–4, 6 + Safari müziği + kumanda geçişi (F19) + yedekler | Opus · high | 350K | ✅ `99zzzzzz_fix16.js` (Safari/kumanda gerçek cihazda denenmedi) |
-| 2 | **Paket 1** Dövüş, düşman ve zindan oynanışı | sınıf duruşları (Y8), 2H kalkan (Y10), mükemmel kaçınma (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), silah animasyonları (D55), takla (I36), dövüş geçişi (I39), patron aşamaları (I33), tehlike alanı (I34); elit kimliği (F3), kırılabilir sandık (F5), sürü YZ (F6), unique etkiler (F11), sunaklar (F13), zindan olayları (F16), düşman dengesi (C41, C42) | Opus · high | 650K | ✅ `99zzzzzz_dov16.js` (gerçek cihazda hissedilmedi) |
-| 3 | **Paket 2** Arayüz, zindan atmosferi ve içerik → ayrıntı: `docs/PAKET_2.md` | Y5 Y7 E8 Y11 P1 P6 P8 P9 P10 P12 P15 E5 E9 I13 I19 I29 I96 F12 F15 F20 B28 + void masking (F1), fener havuzu (F2), Kül biyomu (F4), mermi çekirdekleri (C39), düşman UV (B25), ölüm ekranı (C46) | Sonnet · high | 650K | ⬜ |
+`tools/perf.py` yalnız göreli (regresyon) kapısıdır. Gerçek ölçüm yoksa commit'e "gerçek cihazda ölçülmedi" yazılır.
 
-Kaynak: eski R2 (Paket 1 çekirdeği), eski R3 ve R4'ün kalanı (Paket 2). Toplam 46 görev, eski R2–R4 ile birebir. Paket 1 ve Paket 2 ayrı oturumlarda, sırasıyla yapılır; Paket 2 için sıra `docs/PAKET_2.md` §1'de.
-R1 notu: Y1 kafa (her kare z sıfır + sınır), Y2 dokunma uzlaştırma, Y3 `revive14` + bekçi, Y4 odak koruma, F19 Ayarlar'da L1/R1, Y6/Y9 Safari'de müzik Web Audio tamponu + medya oturumu boş, B33 3 döngüsel yedek (Ayarlar › Hesap), I94 💾 simgesi, B31 isteğe bağlı hata raporu (`firestore.rules`'a kural eklendi: Emre konsola yapıştırmalı), B34 ileri saatli `wt` düzeltmesi.
-Paket 1 notu: F9 (3'lü kombo), I36 (takla), F16 (kafes/lanetli sandık) zaten vardı; üstüne eklendi. Denge ölçümü: `python3 tools/denge.py` (C42; 20 tür, 0 aykırı). Kusursuz kaçış penceresi Ayarlar › Oyun'da (Dar/Normal/Geniş).
-Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_FIKIRLER.md` (F1–F20; ⏸ F8 F14 F17 dışarıda). Paketler bitince K8 → K9 → K10 → K11–K14.
+## 1 · Sıradaki
+| Sıra | Paket | İçerik | Model · çaba | Durum |
+|---|---|---|---|---|
+| 1 | 🔴 **FPS** | §0 | Opus · high | ⬜ |
+| 2 | **R2** Dövüş hissi (Paket 1) | sınıf duruşları, 2H kalkan, kusursuz kaçış (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), saldırı eğrileri | Opus · high | 🟡 `89db983` (yalnız savaş duruşu görsel doğrulandı) |
+| 3 | **Paket 2** Arayüz + zindan atmosferi + içerik | 46 görev; sıra ve ayrıntı `docs/fikir/PAKET_2.md` §1 | Sonnet · high | ⬜ |
+| 4 | K5 / K6 kalanı | `kx.py pk K5`, `pk K6` (yapılmayanlar) | Sonnet · medium | 🟡 |
+| 5 | K8 → K9 → K10 → K11–K14 | kayıt/online, panel kabuğu + three.js, büyük dünya/iOS, derinlik/olay/sosyal | Sonnet/Opus | ⬜ |
+| ⏸ | Bekleyen | Art/doku (D51–D54, C38) · dövüş parçalanması + saplı oklar (K12 adayı, `docs/fikir/DOVUS_POSE.md`) | Opus | ⏸ |
 
-## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
-| # | Sorun | İpucu |
+## 2 · Bitenler
+| Parça | Commit | Not |
 |---|---|---|
-| 1 | ✅ Karakterin kafası bazen yamuluyor | hero rig kafa/boyun dönüşü |
-| 2 | ✅ Safari'de tetik/beceri tuşları donuyor, ekrana dokununca düzeliyor | pointer/touch olayı takılıyor |
-| 3 | ✅ Kat patronunda ölüp canlanınca karakter görünmez ama vuruyor | canlanmada rig görünürlüğü sıfırlanmıyor |
-| 4 | ✅ Kumandayla panelde düğmeye basınca odak ilk düğmeye atlıyor | render sonrası odağı koru |
-| 5 | Orb/Kaos/İlahi/Vaal üstüne gelince kısa "ne işe yarar" ipucu | istek |
-| 6 | ✅ Safari: tam ekrandan çıkıyor, oyun "medya" sanılıyor | Media Session / tam ekran kilidi |
-| 7 | Fontlar özensiz, karakter yaratma ekranı sönük | büyük ARPG'lerdeki yaratma ekranı tarzında yeniden tasarım |
-| 8 | Silah tutuşu/postür kukla gibi (en büyük sorun) | K7'de kılıç tutuşu yapıldı; büyücü/sınıf postürü kaldı |
+| K1–K4, K7 | `1ded32c` `f2dcea5` `512095a` `7b4ac11` | K2 kısmen; K7 kılıç tutuşu 3. tur |
+| K5 · K6 | `55970e6` · `18577e3` | 🟡 yalnız depo sayfalama + pil ayarı · İngilizce sözlük |
+| R1 Hata avı | `aa5ea70` | canlanınca görünmezlik, kumanda odağı, Safari medya/tam ekran, kafa sınırı, yedekler |
+| DI1–DI6 (Diablo Immortal esinli) | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md`; bekleyen #23 #27 #31–40 #46 (K8), #47 (art) |
+| Mobil HUD sadeleştirme | `5f8589b` | tek can çubuğu, küçük rozetler |
+| R1 tamamlayıcısı (sweet-mccarthy) | bu birleştirme | `99zzzzzz_y16.js`: Y1 kök neden (kafa z dönüşü her kare sıfırdan; 30 sn'de 0,64 rad birikiyordu → artık en çok 0,02), Y2 dokunmatik uzlaştırma (parmağı kalmayan beceri tuşu/joystick bırakılır) |
+| Paket 1'in R2 dışı kalanı (sweet-mccarthy) | `447f546` + bu birleştirme | `99zzzzzz_dov16.js`: F3 elit rün halkası + ton, F6/C41 sürü yuvaları + kite + ezici kilidi, F5 kırılabilir havuz + ödül tavanı, F13 Kanlı Sunak, F16 Kafes Tüccarı, F11 üç unique etki, C42 denge (`python3 tools/denge.py`, 0 aykırı). R2 ile örtüşen katmanlar çıkarıldı |
 
-## 4 · İş akışı (değişmez)
-`/paket K7` (ya da `kx.py pk K7`) → `kx.py d/g/s` ile bul-oku-düzenle → `tools/ship.sh "K7: …" --perf` → bu sayfada satırı ✅ yap + commit kimliği yaz.
+Hiçbiri gerçek cihazda ölçülmedi.
+
+## 3 · Açık hatalar ve istekler (Emre bildirdi)
+| # | Sorun | Durum |
+|---|---|---|
+| 1 | Kafa bazen yamuluyor | ✅ yeniden üretildi (koşu + takla + geçişlerde z birikiyordu); `99zzzzzz_y16.js` her kare sıfırlar. Cihazda bakılmalı |
+| 2 | Safari'de tetik/beceri tuşları donuyor | R1: kumanda odak koruması + `y16` dokunmatik uzlaştırma (cihazda doğrulanacak) |
+| 5 | Orb/Kaos/İlahi/Vaal üstünde kısa "ne işe yarar" ipucu | istek (Y5, Paket 2) |
+| 6 | Safari tam ekrandan çıkıyor, oyun "medya" sanılıyor | R1: Media Session + ⛶ dönüş (cihazda doğrulanacak) |
+| 7 | Fontlar ve karakter yaratma ekranı sönük | yeniden tasarım (Y7, Paket 2) |
+| 8 | Postür kukla gibi (en büyük sorun) | K7 + R2 yapıldı; gerçek cihazda bakılmalı |
+
+Kapananlar: 3 (canlanınca görünmezlik) ve 4 (kumanda odağı), R1'de.
+
+## 4 · İş akışı
+`/paket R2` (ya da `kx.py pk R2`) → `kx.py d/g/s` ile bul, oku, düzenle → `tools/ship.sh "R2: …" --perf` → bu sayfada satırı güncelle.
 Kurallar: `docs/AGENT_QUICK.md` (60 FPS şiarı önce gelir).
 
 ## 5 · Belge haritası
-| Belge | Ne zaman |
-|---|---|
-| `docs/AGENT_QUICK.md` | her oturum başında (tek zorunlu okuma) |
-| `docs/PLAN.md` | ne yapılacağına karar verirken (bu sayfa) |
-| `docs/PROMPTS60.md` | görev metinleri; doğrudan okuma, `kx.py pk/t` kullan |
-| `docs/HANDOFF.md` | mimari/karar; yalnız ilgili başlık |
-| `docs/MODULES.md`, `HOOKS.md`, `CSS_AUDIT.md`, `CHANGELOG.md` | araçların ürettiği; elle düzenleme |
-| `docs/arsiv/` | eski yol haritası (YAPILACAKLAR) ve 50 eksik analizi (EKSIKLER); yalnız `grep -n` |
+| Yer | Ne | Nasıl okunur |
+|---|---|---|
+| `docs/AGENT_QUICK.md` | kurallar, komutlar, kancalar | her oturumda bir kez |
+| `docs/PLAN.md` | durum ve sıra (bu sayfa) | `kx.py plan` |
+| `docs/PROMPTS60.md` | tüm görev metinleri (A–E, P, I, Y, F kodları) | yalnız `kx.py pk/t` |
+| `docs/HANDOFF.md` | mimari, kararlar, öğrenilenler | yalnız ilgili başlık |
+| `docs/fikir/` | ALFA13 (F1–F20), DI50, DOVUS_POSE, PAKET_2 | `grep -n` ile tek madde |
+| `docs/oto/` | MODULES, HOOKS, CSS_AUDIT, CHANGELOG | araçlar üretir; elle düzenleme |
+| `docs/arsiv/` | eski yol haritası, 50 eksik analizi | okunmaz; gerekirse `grep -n` |

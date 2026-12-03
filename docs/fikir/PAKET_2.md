@@ -44,7 +44,7 @@ Her görevde: **ne**, **nasıl** (ilk bakılacak yer; kod gerçeği farklıysa k
 
 #### Y11 · z-index ölçeği
 - **Sorun:** Katman sayıları dağınık; panel açıkken HUD düğmeleri görünebiliyor.
-- **Nasıl:** Tek global ölçek: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik. `body.panel-open` tek otorite olur. İlk bakılacak yer: `src/js/31_padnav.js` (zIndex kullanımı), `docs/CSS_AUDIT.md`, `tools/css_audit.py`.
+- **Nasıl:** Tek global ölçek: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik. `body.panel-open` tek otorite olur. İlk bakılacak yer: `src/js/31_padnav.js` (zIndex kullanımı), `docs/oto/CSS_AUDIT.md`, `tools/css_audit.py`.
 - **Kabul:** Panel açıkken hiçbir HUD düğmesi görünmez ve tıklanmaz.
 
 #### E8 · Ortak panel kabuğu

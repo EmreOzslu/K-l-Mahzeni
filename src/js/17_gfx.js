@@ -46,7 +46,7 @@ XTICK.push(dt=>{if(!inDungeon()){STY.p=0;STY.r=0;}STY.t-=dt;if(STY.t<=0)STY.p=Ma
 {const _rr3=rollRarity;rollRarity=function(b){return _rr3((b||0)+RANKS[STY.r][2]*.6);};}
 /* ---------- M2: KUSURSUZ KAÇIŞ ---------- */
 let PDC=0;
-{const _ep=enemyHitPlayer;enemyHitPlayer=function(src,d,el,k){if(P.roll>0&&P.ifr>0&&inDungeon()&&PDC<=0&&!P.dead){PDC=1.2;P.pdBuff=2.5;hitstop(.18);flashFx(P.x,1,P.z,0xbfefff,2.2,.2);ringFx(P.x,P.z,0xbfefff,.3,2.6,.4);bigMsg('KUSURSUZ KAÇIŞ','#bfefff');sfx('padnav');sfx('swing');styAdd(35);return;}return _ep(src,d,el,k);};}
+{const _ep=enemyHitPlayer;enemyHitPlayer=function(src,d,el,k){if(P.roll>0&&P.ifr>0&&inDungeon()&&PDC<=0&&!P.dead&&(.34-P.roll)<=(SET.pdWin||.25)){PDC=1.2;P.pdBuff=2.5;hitstop(.06);flashFx(P.x,1,P.z,0xbfefff,2.2,.2);ringFx(P.x,P.z,0xbfefff,.3,2.6,.4);bigMsg('KUSURSUZ KAÇIŞ','#bfefff');sfx('padnav');sfx('swing');styAdd(35);return;}return _ep(src,d,el,k);};}
 XTICK.push(dt=>{if(PDC>0)PDC-=dt;if(P.pdBuff>0){P.pdBuff-=dt;if(chance(dt*20))PA.emit(P.x+R(-.3,.3),R(.2,1.6),P.z+R(-.3,.3),0,.6,0,.4,.1,[[.75,.95,1]],0,1,0);}});
 {const _pdh=dealHit;dealHit=function(e,s,m,o){if(P.pdBuff>0&&s&&!s.cosm){m=(m||1)*2;o=Object.assign({},o||{},{cr:1});P.pdBuff=0;}return _pdh(e,s,m,o);};}
 /* ---------- M3: DUVARA ÇARPMA ---------- */

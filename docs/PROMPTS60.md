@@ -16,14 +16,14 @@ Art/doku işleri token yediği için bekletildi (D grubunun sonunda).
 
 ## ▶▶▶ REVİZE · 4 paket / 4 prompt (2026-12-03) — önce bunlar, eski K8–K14 sonra
 
-Kaynaklar harmanlandı: Emre'nin bildirdiği 8 sorun (**Y1–Y8**) + belgelerdeki açıklar (**Y9–Y11**) + K2/K4/K5/K6/K7'den kalanlar + **Alfa 1.3 fikirleri** (`docs/ALFA13_FIKIRLER.md`, 20 madde → **F1–F20**; ✅/✏️ olanlar alındı, ⏸ olan F8 F14 F17 dışarıda).
+Kaynaklar harmanlandı: Emre'nin bildirdiği 8 sorun (**Y1–Y8**) + belgelerdeki açıklar (**Y9–Y11**) + K2/K4/K5/K6/K7'den kalanlar + **Alfa 1.3 fikirleri** (`docs/fikir/ALFA13.md`, 20 madde → **F1–F20**; ✅/✏️ olanlar alındı, ⏸ olan F8 F14 F17 dışarıda).
 Altyapı devleri (three.js r160, TURN, iOS, üs baskını, büyük dünya = D56–D60) ve K11–K14 bilinçli olarak dışarıda: oyun önce "sorunsuz + güzel + dövüşü tok" olsun.
 Her paket tek oturumda, tek prompt'la biter. Oturumu tablodaki **model + çaba** ile aç, aşağıdaki prompt'u yapıştır. Sıra: R1 → R2 → R3 → R4 (R3 ile R4 yer değiştirebilir).
 
 | Sıra | Paket | Görevler | Model | Çaba | ~Token | Değer |
 |---|---|---|---|---|---|---|
 | 1 | **R1** Hata avı + Safari + kayıt sağlamlığı | Y1 Y2 Y3 Y4 Y6 Y9 F19 B33 B34 B31 I94 | Opus | high | 350K | ★★★★★ |
-| 2 | **R2** Dövüş hissi: duruş, combo, kaçınma, okunabilirlik | Y8 Y10 F7 F9 F10 F18 D55 I36 I39 I33 I34 | Opus | high | 400K | ★★★★★ |
+| 2 ✅ `89db983` | **R2** Dövüş hissi: duruş, combo, kaçınma, okunabilirlik | Y8 Y10 F7 F9 F10 F18 D55 I36 I39 I33 I34 | Opus | high | 400K | ★★★★★ |
 | 3 | **R3** Arayüz cilası: font, karakter yaratma, paneller | Y5 Y7 E8 Y11 P6 P8 P9 P10 P15 P1 P12 E5 E9 I13 I19 I29 I96 F12 F15 F20 B28 | Sonnet | high | 450K | ★★★★ |
 | 4 | **R4** Zindan atmosferi + içerik + denge | F1 F2 F3 F4 F5 F6 F11 F13 F16 C41 C42 C39 B25 C46 | Sonnet | high | 450K | ★★★★ |
 
@@ -47,7 +47,7 @@ Her paket tek oturumda, tek prompt'la biter. Oturumu tablodaki **model + çaba**
 | Y10 | İki elli silahta şövalye kalkanı görünüyor | Kalkanın hangi parça olduğunu bul (`99w_cls10` weaponL10 değil olabilir) ve 2H'de gizle | 2H tutuşta kalkan yok |
 | Y11 | z-index ölçeği (YAPILACAKLAR P0-A ertelenen) | Tek global ölçek: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik; `body.panel-open` tek otorite | Panel açıkken hiçbir HUD düğmesi görünmüyor |
 
-### F · Alfa 1.3 fikirleri (ayrıntı, FPS riski ve kabul: `docs/ALFA13_FIKIRLER.md` aynı numara)
+### F · Alfa 1.3 fikirleri (ayrıntı, FPS riski ve kabul: `docs/fikir/ALFA13.md` aynı numara)
 
 | Kod | Fikir | Pakette nasıl | Kabul |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Yeni kod 99zzzzz_fix16.js içinde, sarmalayıcıyla. Bitince tools/ship.sh "R1: 
 ### R2 prompt'u (Opus · high)
 ```
 /paket R2
-Dövüş hissi: Y8 Y10 F7 F9 F10 F18 D55 I36 I39 I33 I34. docs/ALFA13_FIKIRLER.md'de 7, 9, 10, 18 numaralı maddelerin kararlarını oku (başka belge okuma).
+Dövüş hissi: Y8 Y10 F7 F9 F10 F18 D55 I36 I39 I33 I34. docs/fikir/ALFA13.md'de 7, 9, 10, 18 numaralı maddelerin kararlarını oku (başka belge okuma).
 Duruş: K7'deki 99zzzzz_grip15.js katmanını genişlet; her sınıfı (sovalye cadi avci rahip arbalet) tools/pose.py <sınıf> --dun ile savaşta (KM_CB=1) ve dışında (KM_CB=0) çek, montajla karşılaştır; kukla gibi duran tek kare kalmasın.
 Sonra sırayla: I36 takla → F7 mükemmel kaçınma (önce düşman telgraf süresini kodda bul) → F9 üç vuruş + D55 silaha özel hazırlık–darbe–takip → I39 iptal penceresi → F10 okunabilirlik + I33/I34 patron telgrafları → F18 jsfxr imza sesler (vendor/jsfxr ayrı commit, lisans dosyasıyla).
 Bitince tools/ship.sh "R2: …" --perf, Emre'ye önce/sonra montajını gönder, PLAN.md'yi güncelle.
@@ -100,10 +100,10 @@ B28 için tools/i18n_audit.py çıktısını sıfıra yaklaştır. Her paneli ya
 ### R4 prompt'u (Sonnet · high)
 ```
 /paket R4
-Zindan atmosferi + içerik + denge: F1 F2 F3 F4 F5 F6 F11 F13 F16 C41 C42 C39 B25 C46. docs/ALFA13_FIKIRLER.md'de 1–6, 11, 13, 16 numaralı maddelerin kararlarını oku.
+Zindan atmosferi + içerik + denge: F1 F2 F3 F4 F5 F6 F11 F13 F16 C41 C42 C39 B25 C46. docs/fikir/ALFA13.md'de 1–6, 11, 13, 16 numaralı maddelerin kararlarını oku.
 Kurallar: yeni dinamik ışık yok (F2 decal + CSS), partiküller sabit havuz, kare başına new yok, her pahalı şey fgApply'a bağlı ve LOW'da sade. Her alt işten sonra python3 tools/perf.py.
 Sıra: F1+F2 (atmosfer) → F3 (önce hit-flash ile kalıcı beyazlığı ayırt et) → F6+C41 (sürü YZ) → C42 ölçüm betiği + aykırı ayar → F16 + F13 (olay ve sunak) → F5 → F11 → F4 pilot → B25 C39 C46.
-Bitince tools/ship.sh "R4: …" --perf, PLAN.md ve ALFA13_FIKIRLER.md kararlarını işaretle.
+Bitince tools/ship.sh "R4: …" --perf, PLAN.md ve fikir/ALFA13.md kararlarını işaretle.
 ```
 
 ## ▶▶ 10 parça · fiyat/performans sırası (önce: en gerekli + en ucuz → sonra: en az gerekli + en pahalı)
@@ -496,8 +496,8 @@ Yürütme sırası (önce bunlar, sonra aşağıdaki A grubu): **E1 → E2 → E
 | 46 | Ölüm ekranına "ölüm nedeni" grafiği (son 5 sn hasar kaynakları) ve öneri satırı. | 55_qol sarmalayıcı | Ekran bilgilendirici |
 | 47 | Kodeks → Beceri gücü tablosuna "alan becerisi 5 hedefte" sütunu ve sınıflar arası karşılaştırma. | content12 | Tablo genişledi |
 | 48 | Haftalık sezon görevleri: her hafta 3 görev (öldür/kat/patron), ödül sezon puanı. | end12, 50_season | Görevler dönüyor |
-| 49 | CSS `!important` (189 adet) azaltma: `docs/CSS_AUDIT.md` en çok tekrarlanan 10 seçiciyi tek bloğa topla. | style.css | Sayı ↓, QA 0 |
-| 50 | `docs/HOOKS.md` "üzerine yazma" 14 kaydı: bilinçli olanlara yorum ekle, gereksizleri sarmalayıcıya çevir. | çeşitli | Rapor temiz |
+| 49 | CSS `!important` (189 adet) azaltma: `docs/oto/CSS_AUDIT.md` en çok tekrarlanan 10 seçiciyi tek bloğa topla. | style.css | Sayı ↓, QA 0 |
+| 50 | `docs/oto/HOOKS.md` "üzerine yazma" 14 kaydı: bilinçli olanlara yorum ekle, gereksizleri sarmalayıcıya çevir. | çeşitli | Rapor temiz |
 
 ## D · Büyük/riskli ya da görsel kalite (Opus)
 
