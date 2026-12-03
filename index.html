@@ -1725,9 +1725,6 @@ body.ml17 #alfa{visibility:hidden}
 #kdx15 .k19q{font-size:11.5px;color:#ffd070;margin:2px 0 4px}#kdx15 .k19>.btn{margin-top:8px;width:100%}
 
 /* busy-clarke 42d4a56 (R3) + e2f7a4d (R4 C46) */
-/* R1 kalanı · kayıt simgesi */
-#sv14{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:40;font-size:16px;opacity:0;pointer-events:none}
-#sv14.on{animation:sv14 1.4s ease-out}@keyframes sv14{0%{opacity:0}15%{opacity:.85}70%{opacity:.85}100%{opacity:0}}
 /* ================= R3 · Arayüz cilası =================
    z-index ölçeği: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik. body.pan14 (panel açık) tek otorite. */
 :root{--fs-xs:11px;--fs-s:13px;--fs-m:15px;--fs-l:20px;--fs-xl:26px;--lh:1.45;--gold14:#ffe0a8;--brown14:#c8b090}
@@ -18515,56 +18512,6 @@ function auEl16(el){try{if(!el||el.__f16)return;el.__f16=1;el.disableRemotePlayb
 {const AC=window.AudioContext||window.webkitAudioContext;if(AC&&AC.prototype.createMediaElementSource){const _c=AC.prototype.createMediaElementSource;AC.prototype.createMediaElementSource=function(el){auEl16(el);return _c.apply(this,arguments);};}}
 try{if(typeof MU6!=='undefined'){auEl16(MU6.d);auEl16(MU6.b);}if(typeof SN12!=='undefined')auEl16(SN12.mus);}catch(e){}
 
-/* ================= R1 kalanı · kayıt sağlamlığı (B33 B34 B31 I94; main'de karşılığı yoktu). Y1–Y9 ve F19 main'de 99zzzzzz_fix16 / y16 ile çözüldü, buradan çıkarıldı. ================= */
-/* ---------- B33 · Döngüsel 3 yedek + Ayarlar'da "Yedekten geri yükle" ---------- */
-const BK14={n:3,key:i=>SAVEK+'_bk14_'+i,meta:()=>SAVEK+'_bk14m'};
-function bkMeta14(){try{return JSON.parse(localStorage.getItem(BK14.meta())||'[]')||[];}catch(e){return[];}}
-function bkTake14(force){try{if(!force&&MODE!=='play')return false;const raw=localStorage.getItem(SAVEK);if(!raw)return false;const d=JSON.parse(raw);if(!d||!CLASSES[d.cls]||!(d.lvl>0))return false;
- const M=bkMeta14();const h=raw.length+':'+raw.slice(-64);if(M.length&&M[0].h===h)return false;
- /* en eski yuvanın üzerine yaz (M[0] en yeni) */let slot=0;const used=new Set(M.map(m=>m.s));for(let i=0;i<BK14.n;i++)if(!used.has(i)){slot=i;break;}if(used.size>=BK14.n)slot=M[M.length-1].s;
- localStorage.setItem(BK14.key(slot),raw);const m={s:slot,t:Date.now(),lv:d.lvl,n:String(d.name||'').slice(0,20),h};const M2=[m,...M.filter(x=>x.s!==slot)].slice(0,BK14.n);localStorage.setItem(BK14.meta(),JSON.stringify(M2));SV14.bk=m.t;return true;}
- catch(e){return false;}}
-setInterval(()=>bkTake14(false),180000);
-function bkRestore14(slot){try{const raw=localStorage.getItem(BK14.key(slot));if(!raw)return;const d=JSON.parse(raw);if(!d||!CLASSES[d.cls])return;
- bkTake14(true);/* önce şimdiki durumu da yedekle */localStorage.setItem(SAVEK,raw);msg('Yedek yüklendi · yeniden başlatılıyor');setTimeout(()=>location.reload(),700);}catch(e){msg('Yedek yüklenemedi');}}
-function tm14(t){if(!t)return'—';const d=new Date(t);return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});}
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.bk14'))return r;
- const d=document.createElement('div');d.className='clw bk14';d.dataset.t14='hesap';
- const f=()=>{const M=bkMeta14();return`<div class="row">Kayıt yedekleri <button type="button" class="btn sm" data-bk14="now">Şimdi yedekle</button></div><small style="display:block;color:#8a7a5a">Son kayıt: ${tm14(SV14.t)} · son yedek: ${tm14(M[0]&&M[0].t)}. Oyun 3 dakikada bir otomatik yedekler (son 3 tutulur).</small>`+
-  (M.length?M.map(m=>`<div class="row" style="gap:6px"><span>${tm14(m.t)} · Sv ${m.lv} ${esc(m.n)}</span><button type="button" class="btn sm" data-bk14="${m.s}">Geri yükle</button></div>`).join(''):'<small>Henüz yedek yok.</small>');};
- d.innerHTML=f();d.onclick=ev=>{const x=ev.target.closest('[data-bk14]');if(!x)return;const v=x.dataset.bk14;
-  if(v==='now'){try{save();}catch(e){}bkTake14(true);d.innerHTML=f();msg('Yedek alındı');return;}
-  if(x.dataset.ok!=='1'){x.dataset.ok='1';x.textContent='Emin misin? (şimdiki ilerleme de yedeklenir)';return;}bkRestore14(+v);};
- b.appendChild(d);}catch(e){}return r;};}
-
-/* ---------- I94 · Kayıt durumu simgesi + son kayıt saati ---------- */
-const SV14={t:0,bk:0,shown:0};
-{const _sv=save;save=function(){const r=_sv.apply(this,arguments);try{const now=Date.now();SV14.t=now;if(now-SV14.shown>20000&&typeof MODE!=='undefined'&&MODE==='play'){SV14.shown=now;
-   let e=document.getElementById('sv14');if(!e){e=document.createElement('div');e.id='sv14';e.textContent='💾';document.body.appendChild(e);}e.title='Kaydedildi '+tm14(now);e.classList.remove('on');void e.offsetWidth;e.classList.add('on');}}catch(e){}return r;};}
-
-/* ---------- B34 · Üs işçileri: aynı zaman aralığı iki kez üretilmesin ----------
-   Cihaz, işlediği en son üretim zamanını (wt) yuva başına saklar; bulut eşitlemesi daha eski wt'li kayıt indirirse
-   o aralık bu cihazda zaten üretildiği için yeniden üretilmez (en yeni wt kazanır). */
-if(typeof bWork11==='function'){const _bw=bWork11;bWork11=function(b){try{if(b&&b.wt){const k='km_wt14_'+SAVEK,m=+localStorage.getItem(k)||0;if(m>b.wt&&m<=Date.now())b.wt=m;}}catch(e){}
-  const r=_bw.apply(this,arguments);try{if(b&&b.wt){const k='km_wt14_'+SAVEK,m=+localStorage.getItem(k)||0;if(b.wt>m)localStorage.setItem(k,String(b.wt));}}catch(e){}return r;};}
-
-/* ---------- B31 · İsteğe bağlı hata raporu (varsayılan kapalı) ----------
-   Açıksa ve hesapla giriş yapılmışsa, tekilleştirilmiş hatalar dakikada en çok bir kez Firestore errors/{gün}_{uid6}_{özet} belgesine yazılır.
-   Kural: firestore.rules → match /errors/{id}. */
-const ER14={sent:new Set(),q:0};
-function erHash14(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36);}
-async function erFlush14(){try{if(!SET.errRep14||typeof ACC==='undefined'||!ACC.uid||typeof accOn!=='function'||!accOn()||typeof FB5==='undefined'||!ERR10.length)return;
- const t=await accTok();const day=new Date().toISOString().slice(0,10);let n=0;
- for(const e of ERR10){if(n>=5)break;const m=String(e.m||'').slice(0,400);const id=day+'_'+ACC.uid.slice(0,6)+'_'+erHash14(e.k+m);if(ER14.sent.has(id))continue;ER14.sent.add(id);n++;
-  const f={uid:{stringValue:ACC.uid},d:{stringValue:day},k:{stringValue:String(e.k).slice(0,10)},m:{stringValue:m},n:{integerValue:String(e.n||1)},v:{stringValue:String(typeof KMVER!=='undefined'?KMVER:'?')},z:{stringValue:String(e.z||'').slice(0,20)}};
-  fetch('https://firestore.googleapis.com/v1/projects/'+FB5.projectId+'/databases/(default)/documents/errors/'+encodeURIComponent(id),{method:'PATCH',headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({fields:f})}).catch(()=>{});}}catch(e){}}
-setInterval(erFlush14,60000);
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.er14'))return r;
- const d=document.createElement('div');d.className='clw er14';d.dataset.t14='hesap';
- const f=()=>`<div class="row">Hata raporu gönder <button type="button" class="btn sm">${SET.errRep14?'Açık':'Kapalı'}</button></div><small style="display:block;color:#8a7a5a">Açıksa ve hesabınla giriş yaptıysan, oyundaki hata kayıtları (yalnız hata metni, sürüm, bölge) geliştiriciye gider. Kişisel veri gönderilmez.</small>`;
- d.innerHTML=f();d.onclick=ev=>{if(!ev.target.closest('button'))return;SET.errRep14=!SET.errRep14;saveSet();d.innerHTML=f();if(SET.errRep14)erFlush14();};
- b.appendChild(d);}catch(e){}return r;};}
-
 /* ================= R2 · Dövüş hissi =================
    Y8  sınıf duruşları (asa/değnek/yay/arbalet; rahipte kitap): savaşta/dışında iki duruş, ~0,4 sn harman. grip15'in dışında son katman.
    Y10 iki elli silahta kalkan gizlenir.
@@ -19548,6 +19495,31 @@ function mmIco16(ch){let o=MMIC16.c[ch];if(o)return o.cv;
       mmc.drawImage(mmIco16(ch),X-S/2,Y-S/2,S,S)}
   }catch(e){}return r}}
 
+/* ================= EN20 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) ================= */
+Object.assign(EN12D.ui,{
+ 'MİTİK':'MYTHIC','efsanelerin ötesinden':'from beyond the legends','Ateş başında':'By the fire','Kül simyası':'Ash alchemy',
+ "➤ Mahzene inmek için ışık sütunlu Geçit Taşı'na git (haritada ⬇)":'➤ To descend into the crypt, go to the Gate Stone with the pillar of light (⬇ on the map)',
+ 'Bugünün hedefleri':"Today's goals",'Haftanın patronu':'Boss of the week','Haftanın patronu:':'Boss of the week:','bu hafta alındı':'claimed this week','ödül hazır':'reward ready',
+ 'Köşedeki sayı: senin builde uygunluk puanı (50 = aynı)':'Corner number: fit score for your build (50 = same)','kuşan ·':'equip ·','Shift+tık':'Shift+click','akıllı kuşan ·':'smart equip ·','sat ·':'sell ·','gereksizi sat ·':'sell junk ·','hepsini topla ·':'pick up all ·','panel':'panel',
+ 'Turuncu çerçeveli düğümler ayrılabilir. Sürükleyerek gez.':'Nodes with an orange frame can be allocated. Drag to pan.',
+ 'Önemsiz bildirimleri sustur':'Mute minor notifications','Susturuldu':'Muted','Akış şeridi (sol alt) susar; patron, efsanevi düşüş ve uyarılar yine görünür.':'The feed (bottom left) goes quiet; bosses, legendary drops and warnings still show.',
+ 'Kalede hedef kartı':'Goals card in the castle','Kusursuz kaçış penceresi':'Perfect dodge window','Dar':'Narrow','Geniş':'Wide',
+ 'Takla, saldırının vurmasından hemen önce atılırsa kusursuz kaçış sayılır; sonraki vuruşun kritik olur. Dar = daha zor, ödülü aynı.':'Rolling just before an attack lands counts as a perfect dodge and your next hit crits. Narrow = harder, same reward.',
+ '(hesaplıysan ölüm notun başkalarına görünür)':'(with an account, your death note is visible to others)','(30 FPS, bloom kapalı)':'(30 FPS, bloom off)','(yeniden yüklemede uygulanır)':'(applied on reload)',
+ 'DualShock 4 (Diablo IV düzeni): sol çubuk hareket · sağ çubuk nişan · ✕ temel vuruş/etkileşim · □ ana beceri · △ beceri 2 · R1 beceri 3 · R2 beceri 4 · ○ takla/inme · L1 can iksiri · L2 mana iksiri · ↓ portal · → binek · ← beceriler · ↑ etkileşim · Options çanta · Share gelişim · L3 etiket filtresi · R3 yakınlaştır · menüde yön tuşları + ✕, ○ kapat.':
+  'DualShock 4 (Diablo IV layout): left stick move · right stick aim · ✕ basic attack/interact · □ main skill · △ skill 2 · R1 skill 3 · R2 skill 4 · ○ roll/dismount · L1 health potion · L2 mana potion · ↓ portal · → mount · ← skills · ↑ interact · Options bag · Share progress · L3 label filter · R3 zoom · in menus: d-pad + ✕, ○ close.',
+ 'Sesler: ElevenLabs ile üretilmiş efektler + Kenney (CC0) Impact, RPG ve Sci-Fi ses paketleri.':'Sounds: effects generated with ElevenLabs + Kenney (CC0) Impact, RPG and Sci-Fi sound packs.',
+ 'Klavye: WASD hareket · Space/fare temel beceri · 1–4 beceriler · Shift takla · Q/E iksir · F etkileşim · T portal · I çanta · K beceriler · P gelişim. Fare imleci nişan alır; dokunmatikte en yakın düşmana kendiliğinden nişan alınır.':
+  'Keyboard: WASD move · Space/mouse basic skill · 1–4 skills · Shift roll · Q/E potions · F interact · T portal · I bag · K skills · P progress. The mouse cursor aims; on touch, the nearest enemy is aimed at automatically.',
+ 'Titreşim: açık':'Vibration: on','Titreşim: kapalı':'Vibration: off','İleri görüş kamerası: açık':'Look-ahead camera: on','İleri görüş kamerası: kapalı':'Look-ahead camera: off',
+ 'Performans katmanı (F3)':'Performance overlay (F3)','Akıllı iksir: açık':'Smart potion: on','Akıllı iksir: kapalı':'Smart potion: off','Vuruş hissi':'Hit feel','kapalı':'off','yumuşak':'soft','tam':'full',
+ /* K8 metinleri */
+ 'Haftalık görevler':'Weekly quests','Düşman öldür':'Kill enemies','Zindan katı in':'Descend dungeon floors','Patron yen':'Defeat bosses','Tezgâh':'Workbench','Üretim':'Crafting','Üret':'Craft','Ocağa dön':'Back to hearth',
+ 'Ocak İksiri':'Hearth Potion','Bileme Taşı':'Whetstone','Sur Onarım Kiti':'Wall Repair Kit','Can ve mana iksirlerini tam doldurur.':'Fully refills health and mana potions.','10 dakika +%12 fiziksel hasar (Örs).':'+12% physical damage for 10 minutes (Anvil).',
+ 'Baskında sur canını onarır (baskınlar 2. aşamada). Depoda birikir.':'Repairs wall health during raids (raids come in phase 2). Stored in your stash.',
+ 'Buraya':'Here','Yardım':'Help','İksir yok':'No potions','Patron':'Boss','Elinde mitik eşya yok.':'You have no mythic items.',
+ 'Sınıflar arası (senin donanım ve pasiflerinle, tahmini)':'Across classes (with your gear and passives, estimate)','Başka sınıfın becerileri senin silahınla hesaplanır; yalnız kaba kıyas içindir.':"Other classes' skills are computed with your weapon; rough comparison only."});
+
 /* ================= Alfa 1.8 · (1) yerdeki ateşler: düz turuncu koniler → repo dokusu (fx_ember_0), toplamsal karışım
    (2) dokusuz kutu yapılar: renk tonuna göre repo dokusu (kuru taş / yaşlı taş / yaşlı tahta)
    (3) vuruş efektleri: vuruş cinsine göre şekil (kesik, darbe halkası, delici iz, mermi patlaması, büyü çemberi, girdap, yıldırım),
@@ -19589,6 +19561,23 @@ function hitFx18(e,s,o){if(LOW&&chance(.5))return;if(!fxBudget18())return;const 
 {const _dh=dealHit;dealHit=function(e,s,mult,o){const r=_dh.apply(this,arguments);try{if(r>0&&e&&s)hitFx18(e,s,o||{});}catch(err){}return r;};}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{fire18();struct18();setTimeout(()=>{fire18();struct18();},700);}catch(err){}return r;};}
 XTICK.push(dt=>{FX18.last+=dt;if(FX18.last<1.5)return;FX18.last=0;try{fire18();}catch(err){}});
+
+/* ================= ROT20 · Dokunmatikte (Android) karakterin hedefler arasında fırıl fırıl dönmesi
+   Masaüstünde nişanı fare belirler; dokunmatikte otomatik nişan zinciri çalışır (56_flow yapışkanlık → di15b öncelik → mobil oto-savaş).
+   di15b'nin öncelik seçimi 3 birimden uzak yapışkan hedefi her vuruşta değiştirebiliyordu; oto-savaşın au9Pick seçicisinde yapışkanlık yoktu.
+   Burada en dış katmanda tek bir yapışkan hedef tutulur: son hedef 1,5 sn içinde menzildeyse korunur; yalnız belirgin yakın (2,5 birim)
+   ya da patron olan yeni hedefe geçilir. Oyuncunun açık seçimleri (fare, kumanda nişanı, kilit, yönlü atış) hiç değiştirilmez. ================= */
+const ROT20={e:null,t:0,au:null,aut:0};
+function rotOk20(o){return o&&!o.dead&&!o.ally&&o.rig&&o.rig.root&&o.rig.root.visible&&Z&&Z.enemies.indexOf(o)>=0;}
+{const _at=aimTarget;aimTarget=function(range){const r=_at.apply(this,arguments);try{
+  if((INP.mouse&&INP.mAim)||INP.padAim||(INP.lockE&&!INP.lockE.dead)||(typeof AIMO!=='undefined'&&AIMO.fire)||(typeof AU9!=='undefined'&&AU9.aim))return r;
+  const now=performance.now(),o=ROT20.e;
+  if(rotOk20(o)&&now-ROT20.t<1500&&(!r||r.e!==o)){const od=dist(o.x,o.z,P.x,P.z);if(od<=(range||8)*1.15){const n=r&&r.e,nd=n?dist(n.x,n.z,P.x,P.z):1e9;
+    if(!(n&&((n.boss&&!o.boss)||nd<od-2.5))){ROT20.t=now;return{x:o.x,z:o.z,e:o};}}}
+  if(r&&r.e){ROT20.e=r.e;ROT20.t=now;}}catch(e){}return r;};}
+{const _p=au9Pick;au9Pick=function(L){const b=_p.apply(this,arguments);try{const now=performance.now(),o=ROT20.au;
+  if(b!==o&&rotOk20(o)&&now-ROT20.aut<2000){const it=L.find(x=>x[0]===o);if(it&&it[1]<=9){const nd=b?dist(b.x,b.z,P.x,P.z):1e9;if(!(b&&((b.boss&&!o.boss)||nd<it[1]-2.5))){ROT20.aut=now;return o;}}}
+  if(b){ROT20.au=b;ROT20.aut=now;}}catch(e){}return b;};}
 
 })();
 </script>

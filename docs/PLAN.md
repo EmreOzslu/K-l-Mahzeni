@@ -52,6 +52,8 @@ Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı i�
 | Paket 1'in R2 dışı kalanı (`99zzzzzz_dov16.js`) | `447f546` `d91b8c5` | F3 elit rün halkası + ton, F6/C41 sürü yuvaları + ezici kilidi, F5 kırılabilir havuz, F13 Kanlı Sunak, F16 Kafes Tüccarı, F11 üç unique, C42 denge (`tools/denge.py`) |
 | **R3** Arayüz cilası (`99zzzzzz_r3.js`) | `42d4a56` → `526098f` | 🟡 Y5 para ipuçları · Y7 yazı ölçeği + karakter yaratma · E8 panel kabuğu · Y11 z-index ölçeği (panel açıkken HUD gizli) · dışarı dokununca kapanma · pasif ağaç renkleri · F20 kalede hedef kartı · P10 bildirim 3 satır · mobil 44 px · çöp önerisi · İngilizce diyaloglar |
 | **R4** Zindan atmosferi (`99zzzzzz_r4a.js` `r4b.js`) | `e2f7a4d` → `526098f` | 🟡 F1 boşluk maskesi · CC0 oda süsü · C39 patlama saydamlığı · B25 kutu-UV · C46 ölüm nedeni payları (F3 C41 F13 C42 dov16'da) |
+| **K8 kalanı** (`99zzzzzz_r5k8.js`) | `9c5e34e` + birleştirme | 🟡 C43 Uber Nişanı harcama · C47 beceri gücü 5 hedef + sınıflar arası · C48 haftalık sezon görevleri · C36 üs tezgâhı/örs · C37 açık dünya soğuğu · C45 hızlı mesaj (T / 💬) · B32 Kuyu + Uber parti oylamasıyla. B31 B33 B34 I94 fix16'da, C41 C46 dov16/r4b'de, C44 zaten vardı. Sefer partide tek kişilik bırakıldı (liderlik tablosu). Gerçek partide denenmedi |
+| ROT20 dokunmatik nişan yapışkanlığı · EN20 İngilizce eksikleri (`99zzzzzzzz_rot20.js` `en20.js`) | bu commit | 🟡 hata 11 için önlem (aşağıda); i18n denetiminde kalan Türkçe metinler |
 | Alfa 1.8 efektler (`99zzzzzzzz_fx18.js`) | `0bfe035` | ateşlere doku, dokusuz kutulara doku, vuruş cinsine göre 7 efekt şekli, element rengi |
 | Oto-hedef yapışkanlığı (56_flow) | `3c7f7aa` | savaşta karakter vuruştan vuruşa başka düşmana dönmez (1,5 sn) |
 | DI1–DI6 Diablo Immortal esinli | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md` |
@@ -73,6 +75,7 @@ Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı i�
 | 7 | Fontlar ve karakter yaratma ekranı sönük | 🟡 R3 Y7; Emre'nin gözüyle bakılmalı |
 | 8 | Postür kukla gibi (en büyük sorun) | 🟡 K7 + R2; büyücü/sınıf duruşları gerçek cihazda bakılmalı |
 | 9 | Menüde tıklama çalışıyor ama odak görünmüyor | 🟡 H15: odak işareti tıklanan düğmeye taşınıyor; iPad + DualShock'ta doğrulanacak |
+| 11 | Android'de karakter dönme (rotasyon) sorunu sürüyor | 🟡 Yeniden üretilemedi (Android dokunmatik öykünmesi, halka/dağınık düşman, basılı saldırı ve oto-savaş: 6 sn'de en çok 1 büyük dönüş). Dokunmatiğe özgü fark otomatik nişan zinciri: `di15b` öncelik katmanı 3 birimden uzak yapışkan hedefi değiştirebiliyordu, oto-savaş `au9Pick` yapışkansızdı → `rot20` tek yapışkan hedef (1,5 sn; yalnız 2,5 birim yakın ya da patron hedefe geçer). Gövde burkulması (göğüs ~60°, kalça ~40°) masaüstüyle aynı. **Emre'den:** ne zaman oluyor (koşarken mi, vururken mi, oto-savaşta mı, dururken mi), tüm gövde mi dönüyor yoksa kafa/gövde mi burkuluyor? |
 
 Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can çubuğu, `5f8589b`).
 
@@ -90,7 +93,7 @@ Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can ç
 **Dal durumu (2026-12-03 toparlama):** main'e girmemiş iş kalmadı. `claude/busy-clarke-w0hyi0` yalnız seçerek alındı (R1 kopyası, `11_pad.js` ve `firestore.rules` farkı, `tools/enemy_audit.py` bilerek alınmadı; main'deki R1 = `fix16`). Diğer `claude/*` dalları main'de.
 
 **Global sonek kaydı** (yeni modülün global adları bu sonekle biter; oturum başına bir tane al, buraya yaz):
-14–19 kullanıldı (16 ve 18 birden çok oturumda; çakışma yok ama tekrar etme). **Sıradaki boş: 20.** Alan: —
+14–19 kullanıldı (16 ve 18 birden çok oturumda; çakışma yok ama tekrar etme). 20 kullanıldı (busy-clarke: rot20, en20). **Sıradaki boş: 21.** Alan: —
 
 ## 6 · Belge haritası
 | Yer | Ne | Nasıl okunur |

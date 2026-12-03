@@ -1710,9 +1710,6 @@ body.ml17 #alfa{visibility:hidden}
 #kdx15 .k19q{font-size:11.5px;color:#ffd070;margin:2px 0 4px}#kdx15 .k19>.btn{margin-top:8px;width:100%}
 
 /* busy-clarke 42d4a56 (R3) + e2f7a4d (R4 C46) */
-/* R1 kalanı · kayıt simgesi */
-#sv14{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:40;font-size:16px;opacity:0;pointer-events:none}
-#sv14.on{animation:sv14 1.4s ease-out}@keyframes sv14{0%{opacity:0}15%{opacity:.85}70%{opacity:.85}100%{opacity:0}}
 /* ================= R3 · Arayüz cilası =================
    z-index ölçeği: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik. body.pan14 (panel açık) tek otorite. */
 :root{--fs-xs:11px;--fs-s:13px;--fs-m:15px;--fs-l:20px;--fs-xl:26px;--lh:1.45;--gold14:#ffe0a8;--brown14:#c8b090}
