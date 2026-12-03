@@ -33,6 +33,8 @@ Anahtar: ✅ al · ✏️ düzeltilerek al · ⏸ sonraya · ❌ şimdilik alma.
 | 19 | Kumanda ve dokunmatik sürtünme | ✅ | düşük | H paketi (hata 2 ve 4) ile birlikte |
 | 20 | 5 dakikalık oturum hedefleri | ✅ | düşük | Tasarım ağırlıklı; S1 ve mühür varlığı doğrulanmalı |
 
+> **Durum (2026-12-03, R1–R4):** ✅ uygulandı: 1, 2, 5, 7, 9, 10, 11, 12 (dal rengi), 13, 15 (çöp önerisi), 16, 18 (imza sesler), 19, 20 · 🟡 kısmi: 3 (rün halkası var; kalıcı beyazlık tonu açık soru 1'i bekliyor), 4 (mevcut biyom partikülleri; sancak salınımı yok), 6 (kite + ağır vuruş kilidi; kuşatma yok) · ⏸ 8, 14, 17. Hepsi gerçek cihazda ölçülmedi.
+
 ## Ayrıntılar
 
 ### 1 · Void masking

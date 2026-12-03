@@ -1601,3 +1601,10 @@ body.pan14 :is(#hud,#touch,#joy,#labels,#mmw,#msgs,#bb,#streak,#ctx,#info,#drw10
 #createO .step{font-weight:700!important}
 .trash14{position:absolute;left:2px;bottom:1px;font-size:11px;font-style:normal;opacity:.85;filter:drop-shadow(0 0 2px #000);pointer-events:none}
 .trash14n{display:block;color:#e0a080}
+/* R4 · C46 ölüm nedeni kaynak payı + öneri */
+.dcw14{margin:6px 0 2px;display:grid;gap:3px}
+.dc14{display:grid;grid-template-columns:minmax(80px,38%) 1fr 38px;align-items:center;gap:6px;font-size:12px}
+.dc14 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8d8c0}
+.dc14 i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff5a3a,#b0201a)}
+.dc14 b{text-align:right;color:#ffb090;font-weight:600}
+.dtip14{margin:6px 0 0;font-size:13px;color:#ffe0a8;line-height:1.35}

@@ -192,3 +192,4 @@
 | `99zzzzzz_r2.js` | R2 · Dövüş hissi | 13 |
 | `99zzzzzz_r3.js` | R3 · Arayüz cilası | 18 |
 | `99zzzzzz_r4a.js` | R4 ön iş · Kullanılmayan CC0 modelleri oda süslemesine bağla | 0 |
+| `99zzzzzz_r4b.js` | R4 · Zindan atmosferi + içerik + denge | 8 |
