@@ -46,14 +46,16 @@ Kalan: prop başına ayrı CanvasTexture olan tekil dekor (atlas gerekir) · say
 | H15 HUD yerleşim çözücü | `0582dce` | `99zzzzzzz_hud16.js`: bağlam yazısı, yön hapı, görev sekmesi, simge şeridi, ganimet günlüğü çakışınca itilir (0,05 ms/kare); kapalı yükseltme bildirimi, iOS yazı büyütmesi, `dvh`; menü odağı (hata 9). Test `python3 tools/hud.py` (7 ekran) |
 | MMIC16 minimap NPC simgeleri | `fb9bfa2` | `99zzzzzzz_mmic16.js`: kasabada uzak etiketteki simge (⚒ ⚗ ✦ 🗺 …) minimapte de aynı koyu disk + altın çerçeveyle; glif başına önbellekli tuval, kare başına iş yok. H15 düzeltmesi: ganimet günlüğü minimapten aşağı kaçar |
 | YOL18 · 48 yükseliş yolu (Alfa 1.3) | `4a92980` + 1.3 paketi | `99zzzzzz_yol18.js`; kartlar `assets/ui/paths/` (`tools/slice_paths.py`); Sv 50 yol + Sv 100 ilahlık, görev zinciri, beceri/nihai kombo, eşya, aura/taç. İngilizce, online aura/taç, altınla sıfırlama, yol görünümü, imza hareketleri 1.3'te; stres FPS: zindan 221 çağrı. 🟡 4 kişilik partide uzak oyuncu iskeletleri ~41 çağrı/kişi |
+| R1 tamamlayıcısı (sweet-mccarthy) | `d91b8c5` | `99zzzzzz_y16.js`: Y1 kök neden (kafa z dönüşü her kare sıfırdan; 30 sn'de 0,64 rad birikiyordu → artık en çok 0,02), Y2 dokunmatik uzlaştırma (parmağı kalmayan beceri tuşu/joystick bırakılır) |
+| Paket 1'in R2 dışı kalanı (sweet-mccarthy) | `447f546` `d91b8c5` | `99zzzzzz_dov16.js`: F3 elit rün halkası + ton, F6/C41 sürü yuvaları + kite + ezici kilidi, F5 kırılabilir havuz + ödül tavanı, F13 Kanlı Sunak, F16 Kafes Tüccarı, F11 üç unique etki, C42 denge (`python3 tools/denge.py`, 0 aykırı). R2 ile örtüşen katmanlar çıkarıldı |
 
 Hiçbiri gerçek cihazda ölçülmedi.
 
 ## 3 · Açık hatalar ve istekler (Emre bildirdi)
 | # | Sorun | Durum |
 |---|---|---|
-| 1 | Kafa bazen yamuluyor | R1'de tekrar üretilemedi; sınır + NaN koruması eklendi. Yine olursa ne yaparken olduğunu not et |
-| 2 | Safari'de tetik/beceri tuşları donuyor | R1: odak koruması (cihazda doğrulanacak) |
+| 1 | Kafa bazen yamuluyor | ✅ yeniden üretildi (koşu + takla + geçişlerde z birikiyordu); `99zzzzzz_y16.js` her kare sıfırlar. Cihazda bakılmalı |
+| 2 | Safari'de tetik/beceri tuşları donuyor | R1: kumanda odak koruması + `y16` dokunmatik uzlaştırma (cihazda doğrulanacak) |
 | 5 | Orb/Kaos/İlahi/Vaal üstünde kısa "ne işe yarar" ipucu | istek (Y5, Paket 2) |
 | 6 | Safari tam ekrandan çıkıyor, oyun "medya" sanılıyor | R1: Media Session + ⛶ dönüş (cihazda doğrulanacak) |
 | 7 | Fontlar ve karakter yaratma ekranı sönük | yeniden tasarım (Y7, Paket 2) |
