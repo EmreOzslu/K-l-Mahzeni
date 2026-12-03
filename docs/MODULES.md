@@ -196,3 +196,4 @@
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |
 | `99zzzzzz_fix16.js` | R1 · Hata avı (Y1 Y2 Y3 Y4 Y6 Y9 F19) | 17 |
 | `99zzzzzz_r2.js` | R2 · Dövüş hissi | 13 |
+| `99zzzzzzz_hud16.js` | HUD16 · HUD yerleşim çözücü + kararlılık (2026-12-03) | 5 |

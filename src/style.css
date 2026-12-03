@@ -1588,3 +1588,10 @@ body.pan14 #plate,body.pan14 #mmw,body.pan14 #buffs,body.pan14 #info,body.pan14 
 /* DI6 */
 #cr15,#lr15{position:fixed;left:50%;top:calc(var(--st,0px) + 96px);transform:translateX(-50%);z-index:40;pointer-events:none;padding:3px 12px;border-radius:10px;background:rgba(10,8,6,.6);font:700 13px 'Alegreya Sans',sans-serif;color:#ffe2a0;text-shadow:0 1px 3px #000}
 #lr15{top:calc(var(--st,0px) + 120px);color:#a8ccff}#cr15{display:none}
+/* HUD16 · kararlılık (2026-12-03): iOS'ta yatayda yazı büyütme kapalı; kapalı yükseltme bildirimi tıklanamaz ve parlaması kenarda şerit bırakmaz; ipucu yüksekliği mobil Safari araç çubuğuna göre */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#upq{transition:transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s linear .35s}
+#upq:not(.on){visibility:hidden;pointer-events:none}
+#upq.on{visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s}
+@supports(height:100dvh){.tipw{max-height:calc(100dvh - 80px)}}
+@media(max-width:520px){#lootlog{max-width:36vw!important}}
