@@ -1560,3 +1560,8 @@ body.pan14 #plate,body.pan14 #mmw,body.pan14 #buffs,body.pan14 #info,body.pan14 
 /* R2 · patron aşama işaretleri (#bb .hb içinde %50 ve %22) */
 #bb .hb{position:relative}.ph34{display:none;position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:#ffd890;box-shadow:0 0 4px #000,0 0 6px rgba(255,160,60,.7);pointer-events:none;z-index:3}
 #bb.boss .ph34{display:block}
+/* DI1 (99zzz_di15): iksir dolum çizgisi, yerde ▲, ölüm ekranı önerileri */
+.fk::after{content:'';position:absolute;left:4px;right:4px;bottom:3px;height:3px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,#7fe0ff calc(var(--fp,0)*100%),rgba(255,255,255,.14) 0);opacity:calc(var(--fp,0)*20)}
+.lbl .up15{color:#5fef6a;font-weight:800}
+#dth15{margin:6px auto 10px;max-width:420px;font:600 13px/1.45 'Alegreya Sans',sans-serif;color:#e8d8b8;text-align:left}
+#dth15 div{padding:4px 8px;margin:3px 0;border-left:2px solid #c89a50;background:rgba(30,20,10,.55);border-radius:4px}
