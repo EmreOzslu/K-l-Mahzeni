@@ -20,7 +20,7 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 ## 2 · Sıradaki: revize 4 paket (2026-12-03; tam prompt'lar `docs/PROMPTS60.md` "REVİZE", kart `kx.py pk R1`)
 | Sıra | Paket | İçerik | Model · çaba | ~Token | Durum |
 |---|---|---|---|---|---|
-| 1 | **R1** Hata avı + Safari + kayıt | bekleyen hatalar 1–4, 6 + Safari müziği + kumanda geçişi (F19) + yedekler | Opus · high | 350K | ⬜ |
+| 1 | **R1** Hata avı + Safari + kayıt | bekleyen hatalar 1–4, 6 + Safari müziği + kumanda geçişi (F19) + yedekler | Opus · high | 350K | ✅ aa5ea70 |
 | 2 | **R2** Dövüş hissi | sınıf duruşları (8), 2H kalkan, mükemmel kaçınma (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), takla, saldırı eğrileri | Opus · high | 400K | ⬜ |
 | 3 | **R3** Arayüz cilası | para ipucu (5), font + karakter yaratma (7), panel kabuğu, z-index, pasif ağaç rengi (F12), oturum hedefleri (F20), İngilizce | Sonnet · high | 450K | ⬜ |
 | 4 | **R4** Zindan atmosferi + içerik | void masking + fener havuzu (F1–F2), elit kimliği (F3), biyom (F4), kırılabilir (F5), sürü YZ (F6), unique (F11), sunak (F13), olaylar (F16), denge ölçümü | Sonnet · high | 450K | ⬜ |
