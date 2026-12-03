@@ -1,4 +1,4 @@
-/* ================= DI5 · beceri ve build gücü (docs/FIKIR_DI50.md) =================
+/* ================= DI5 · beceri ve build gücü (docs/fikir/DI50.md) =================
    #1 Nihai şarj (ULT15): temel saldırı vuruşlarıyla dolar, %100'de temel saldırı düğmesi parlar; sonraki temel saldırı 8 sn süper formu açar (+%20 hasar, +%20 saldırı hızı, havuzlu aura halkası)
    #4 sürükle-bırak nişan + iptal: MEVCUT (60_final AIMO) · #5 öz çıkar/aktar: MEVCUT (Efsun Masası → Öz Aktarma)
    #6 beceri rütbesi: kullanım sayısıyla Rütbe 1→3 (+%3 hasar/rütbe, dökümde rütbe renginde halka; ölçek büyür, parçacık sayısı değil)

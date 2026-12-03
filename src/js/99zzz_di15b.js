@@ -1,4 +1,4 @@
-/* ================= DI2 · savaş akışı (docs/FIKIR_DI50.md) =================
+/* ================= DI2 · savaş akışı (docs/fikir/DI50.md) =================
    #2 seri kademeleri (15/30/60: hız + öldürme XP'si, bozulunca bonus) · #3 elit %50 can küresi, kürelere ömür/üst sınır
    #8 ağır silah kırılganlığı (vuln15) · #9 hareketle toparlanma iptali · #10 öncelikli otomatik hedef + halka
    Mevcut: STREAKS kilometre taşları (07b), küre mıknatısı (08_events), I39 beceri iptali (r2), 56_flow ağırlıklı nişan korunur. */

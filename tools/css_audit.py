@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CSS denetimi: aynı seçicinin kaç kez tanımlandığı, !important sayısı, en çok çakışan seçiciler. Çıktı: docs/CSS_AUDIT.md"""
+"""CSS denetimi: aynı seçicinin kaç kez tanımlandığı, !important sayısı, en çok çakışan seçiciler. Çıktı: docs/oto/CSS_AUDIT.md"""
 import re, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 s = (ROOT / 'src' / 'style.css').read_text(encoding='utf-8')
@@ -17,5 +17,5 @@ for k, v in cnt.most_common(40):
     if v < 3: break
     out.append(f'| `{k[:60]}` | {v} | {imp[k]} | {", ".join(map(str, lines[k][:8]))}{"…" if len(lines[k]) > 8 else ""} |')
 out += ['', '## Kural', 'Yeni stil eklerken önce bu tabloda seçiciyi ara; aynı seçiciyi yeni bir blokta yeniden tanımlama, var olan bloğu düzenle. `!important` yalnız satır içi stili ezmek için.']
-(ROOT / 'docs' / 'CSS_AUDIT.md').write_text('\n'.join(out) + '\n', encoding='utf-8')
-print(f'docs/CSS_AUDIT.md · !important {tot} · seçici {len(cnt)}')
+(ROOT / 'docs' / 'oto' / 'CSS_AUDIT.md').write_text('\n'.join(out) + '\n', encoding='utf-8')
+print(f'docs/oto/CSS_AUDIT.md · !important {tot} · seçici {len(cnt)}')
