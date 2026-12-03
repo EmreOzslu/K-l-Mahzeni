@@ -23,22 +23,24 @@ Neler: rig parçaları malzeme başına tek SkinnedMesh (`SET.sk17=false` kapat�
 Kalan: prop başına ayrı CanvasTexture olan tekil dekor (atlas gerekir) · saydam zemin lekeleri · DOM yazımları (~150/sn).
 **Son ölçüm (2026-12-03 toparlama sonrası, yazılım çizici):** kale 51 kare · 223 çağrı; zindan 73 kare · 137 çağrı (R4 boşluk maskesi + Paket 1 ile 113'ten çıktı, bütçe 260).
 
-## 1 · Sıradaki
-Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı işi iki ajan yapmasın).
+## 1 · Sıradaki: 100 maddelik vizyon planı (V1–V5)
 
-| Sıra | Paket | İçerik | Model · çaba | Durum | Kim |
-|---|---|---|---|---|---|
-| 1 | 🔴 **FPS** | §0 | Opus · high | 🟡 Emre'nin cihaz kaydı bekleniyor | — |
-| 2 | **R3 kalanı** (Paket 2 arayüz yarısı) | `kx.py pk R3` ile §2'deki R3 satırını karşılaştır; açık görünenler P6 eşya ipucu kartı · P8 beceri paneli süzme · P9 Kodeks 4 başlık · E5 E9 · I-maddeleri | Sonnet · high | 🟡 | — |
-| 3 | **R4 kalanı** (Paket 2 atmosfer yarısı) | F2 fener havuzu + vinyet · F4 Kül biyomu canlılığı (pilot) | Sonnet · high | 🟡 | — |
-| 4 | **R2 kalanı** | `kx.py pk R2` ile karşılaştır; gerçek cihazda savaş duruşu + kaçınma | Opus · high | 🟡 | — |
-| 5 | K5 / K6 kalanı | K5 performans ve denge doğrulama · K6 bildirim şeritleri, Kodeks sekmeleri, panel arama/geri/kapat tutarlılığı | Sonnet · medium | 🟡 | — |
-| 6 | **D4_POE2 fikirleri** | `docs/fikir/D4_POE2.md`: önce C1 (oyun içi XTICK profil modu, FPS'e yardım), sonra G36 G37 G39 G40 | Sonnet · medium | ⬜ | — |
-| 7 | K8 → K9 → K10 → K11–K14 | K8 kayıt/online sağlamlık + DI kalanı (#23 #27 #31–40 #46, B31–B34, C36–C48) · K9 panel kabuğu, kod sağlığı, three.js r160 (D56 C49 C50 P14) · K10 üs baskını, TURN, büyük dünya, iOS (D57–D60) · K11 dokunmatik/HUD (`docs/fikir/ALFA13.md`) · K12 mücevher, rün, yapı kaydı · K13 dünya olayları · K14 birlik, takas, liderlik | Sonnet/Opus | ⬜ | — |
-| ⏸ | Bekleyen | Art/doku (D51–D54, C38) · dövüş parçalanması + saplı oklar (K12 adayı, `docs/fikir/DOVUS_POSE.md`) | Opus | ⏸ Emre bekletti | — |
-| 🧰 | **Dış varlık (Emre yapar, Claude entegre eder)** | Meshy/Tripo karakter → Mixamo animasyon → retarget. `docs/fikir/ARAC_KAYNAKLARI.md` §7 | Emre + Opus · high | ⬜ FPS'ten sonra | — |
+Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 maddedir (en çok oyunu büyütecek olandan başlayarak). Durum bu sayfada değil, madde başına ayrı dosyalarda tutulur (çoklu ajan çakışması olmasın diye):
+
+| Paket | Konu | Neden |
+|---|---|---|
+| **V1** `docs/plan/V1_canli_dunya.md` | Canlı Dünya: gerçek animasyon, modeller, duvar/doku, atmosfer | Oyunun en zayıf yanı görüntü; hata 8 "kukla" hâlâ açık |
+| **V2** `docs/plan/V2_sonsuz_yapi.md` | Sonsuz Yapı: beceri taşı, mücevher, paragon, atlas, çukur | Oyuncuyu aylarca tutan build katmanı |
+| **V3** `docs/plan/V3_akici_arayuz.md` | Akıcı Arayüz: ilk 5 dk, kontrol, erişilebilirlik | Mobil dahil her cihazda güvenilir his; çoğu madde küçük |
+| **V4** `docs/plan/V4_buyuk_dunya.md` | Büyük Dünya: kesintisiz dünya, olaylar, sosyal, online | En riskli; gerçek ağda denenmedi |
+| **V5** `docs/plan/V5_saglam_temel.md` | Sağlam Temel: kayıt, test, performans, yayın, CI | Diğer dördünü ayakta tutar; "kapı" maddeleri paralel yürür |
+
+**Şu anki durum:** `python3 tools/plan.py durum` · alınabilecek işler: `python3 tools/plan.py siradaki` · kurallar ve ilk hamleler: `docs/plan/README.md`.
+**Sıra kuralı:** 🔴 §0 (FPS) ve V1-01 (gerçek cihaz ölçümü) her şeyin kapısıdır; ağır görsel/dünya işleri ondan önce başlamaz. Küçük kazanımlar (`siradaki --hizli`) hemen yapılabilir.
 
 **Emre'nin cevabı bekleyen kararlar:** (1) karakter yaratmada sınıf önizlemesi tek kamera açısı mı (öneri: evet) · (2) F2 fener havuzu LOW'da tamamen kapalı mı (öneri: evet) · (3) F4 yalnız Kül biyomu pilotu mu · (4) B28 İngilizce: yalnız prolog/görev diyalogları mı, tüm `say()` mı · (5) dış varlık lisansları (Meshy, Tripo, Mixamo, Hunyuan3D ticari kullanım) kontrol edilmedi.
+
+**100'e sığmayan adaylar** (bilerek dışarıda, nedenleri `docs/plan/README.md` sonunda): G9 G14 G17 G18 G23 G32 G33 G34 G35 · D58 · K8 B32 B34 C36 C37 C43 · DI50 #23 #27 #31–40 #46 #47 · Art D51–D54 C38 ⏸.
 
 ## 2 · Bitenler
 | Parça | Commit | Not |
@@ -52,6 +54,7 @@ Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı i�
 | Paket 1'in R2 dışı kalanı (`99zzzzzz_dov16.js`) | `447f546` `d91b8c5` | F3 elit rün halkası + ton, F6/C41 sürü yuvaları + ezici kilidi, F5 kırılabilir havuz, F13 Kanlı Sunak, F16 Kafes Tüccarı, F11 üç unique, C42 denge (`tools/denge.py`) |
 | **R3** Arayüz cilası (`99zzzzzz_r3.js`) | `42d4a56` → `526098f` | 🟡 Y5 para ipuçları · Y7 yazı ölçeği + karakter yaratma · E8 panel kabuğu · Y11 z-index ölçeği (panel açıkken HUD gizli) · dışarı dokununca kapanma · pasif ağaç renkleri · F20 kalede hedef kartı · P10 bildirim 3 satır · mobil 44 px · çöp önerisi · İngilizce diyaloglar |
 | **R4** Zindan atmosferi (`99zzzzzz_r4a.js` `r4b.js`) | `e2f7a4d` → `526098f` | 🟡 F1 boşluk maskesi · CC0 oda süsü · C39 patlama saydamlığı · B25 kutu-UV · C46 ölüm nedeni payları (F3 C41 F13 C42 dov16'da) |
+| Postür/dövüş/panel düzeltmeleri (başka oturum) | `490d6ba` `95e7684` `138a5c1` `50cefe8` `bf651ee` `f0cf6da` `4c6ff55` | UI20 panel basışı yutma + ✕ HUD kaybolması · CMB23 hareketteyken tek düşmana bakma · POSE24 a–e gövde/göğüs eğim sınırları (hata 8'e yardım; cihazda bakılmalı) |
 | Alfa 1.8 efektler (`99zzzzzzzz_fx18.js`) | `0bfe035` | ateşlere doku, dokusuz kutulara doku, vuruş cinsine göre 7 efekt şekli, element rengi |
 | Oto-hedef yapışkanlığı (56_flow) | `3c7f7aa` | savaşta karakter vuruştan vuruşa başka düşmana dönmez (1,5 sn) |
 | DI1–DI6 Diablo Immortal esinli | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md` |
@@ -84,22 +87,22 @@ Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can ç
 - **Test:** `tools/qa.py` duman testi, `tools/hud.py` HUD çakışma testi, `tools/perf.py` göreli FPS kapısı. Oynanış regresyon testi yok.
 - **Arşiv:** `docs/arsiv/` eski; yeni iş yalnız bu sayfaya.
 
-## 5 · İş akışı ve dallar
-`/paket R3` (ya da `kx.py pk R3`) → §1'de "Kim"e adını yaz → `kx.py d/g/s` ile bul, oku, düzenle → `tools/ship.sh "R3: …" --perf` (main'i otomatik alır, derler, dala ve main'e gönderir) → bu sayfada satırı güncelle.
-
-**Dal durumu (2026-12-03 toparlama):** main'e girmemiş iş kalmadı. `claude/busy-clarke-w0hyi0` yalnız seçerek alındı (R1 kopyası, `11_pad.js` ve `firestore.rules` farkı, `tools/enemy_audit.py` bilerek alınmadı; main'deki R1 = `fix16`). Diğer `claude/*` dalları main'de.
-
-**Global sonek kaydı** (yeni modülün global adları bu sonekle biter; oturum başına bir tane al, buraya yaz):
-14–19 kullanıldı (16 ve 18 birden çok oturumda; çakışma yok ama tekrar etme). **Sıradaki boş: 20.** Alan: —
+## 5 · İş akışı
+Ayrıntılı kural: `docs/AGENT_QUICK.md` §Koordinasyon. Kısaca:
+1. `tools/sync.sh` (main'i al) → `python3 tools/plan.py siradaki` → `plan.py al V?-??` (sahiplen).
+2. Yeni modül: `plan.py sonek <ad>` → `src/js/x/<NN>_<ad>.js`; yeni stil: `src/css/<NN>_<ad>.css` (style.css'e ekleme).
+3. `tools/ship.sh "mesaj" --perf` (main'i alır, derler, dala ve main'e gönderir) → `plan.py bitir V?-?? "not"`.
+4. Bu sayfayı yalnız Emre hata/karar bildirince, ya da §2 tarihçeye eski işleri eklerken düzenle; durum için asla.
 
 ## 6 · Belge haritası
 | Yer | Ne | Nasıl okunur |
 |---|---|---|
 | `docs/AGENT_QUICK.md` | kurallar, komutlar, kancalar, koordinasyon | her oturumda bir kez |
-| `docs/PLAN.md` | durum, sıra, bitenler, hatalar, eksikler (bu sayfa) | `kx.py plan` |
+| `docs/PLAN.md` | FPS kapısı, tarihçe (§2), açık hatalar, eksikler (bu sayfa; seyrek değişir) | `kx.py plan` |
+| `docs/plan/` | **100 maddelik V1–V5 planı + madde başına durum dosyaları** | `plan.py durum / siradaki` |
 | `docs/PROMPTS60.md` | tüm görev metinleri (A–E, P, I, Y, F kodları) | yalnız `kx.py pk/t` |
 | `docs/HANDOFF.md` | mimari, kararlar, öğrenilenler | yalnız ilgili başlık |
 | `docs/FIRESTORE_RULES.md` | Firestore kurallarının açıklaması | gerekirse |
-| `docs/fikir/` | ALFA13 (F1–F20), DI50, DOVUS_POSE, PAKET_2 (R3+R4 ayrıntısı), ARAC_KAYNAKLARI, D4_POE2 (G1–G40 + C1–C10) | `grep -n` ile tek madde |
-| `docs/oto/` | MODULES, HOOKS, CSS_AUDIT, CHANGELOG | araçlar üretir; elle düzenleme |
+| `docs/fikir/` | ALFA13 (F1–F20), DI50, DOVUS_POSE, PAKET_2, ARAC_KAYNAKLARI (§8 bedava paketler), D4_POE2 (G1–G40, C1–C10), DOKU_PAKET, GEMINI_ORTAK | `grep -n` ile tek madde |
+| `docs/oto/` | CHANGELOG izlenir; MODULES, HOOKS, CSS_AUDIT yerelde üretilir (izlenmez) | araçlar üretir; elle düzenleme |
 | `docs/arsiv/` | eski yol haritası, 50 eksik analizi, eski YAPILACAK_EKSIK | okunmaz; gerekirse `grep -n` |

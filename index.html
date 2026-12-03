@@ -1724,6 +1724,11 @@ body.ml17 #alfa{visibility:hidden}
 #kdx15 .k19c.on{box-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent);border-color:var(--c)}#kdx15 .k19c.off .k19t{filter:grayscale(.7) brightness(.75)}
 #kdx15 .k19q{font-size:11.5px;color:#ffd070;margin:2px 0 4px}#kdx15 .k19>.btn{margin-top:8px;width:100%}
 
+/* UI20: basış geri bildirimi + ayar onayı */
+.prs20{filter:brightness(1.35);transform:scale(.96);transition:transform .08s,filter .08s}
+#st20{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);z-index:5;pointer-events:none;opacity:0;padding:5px 12px;border-radius:14px;background:rgba(20,14,8,.94);border:1px solid #c89a50;color:#ffe0a0;font:700 12.5px 'Alegreya Sans',sans-serif;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s,transform .15s}
+#st20.on{opacity:1;transform:translate(-50%,0)}
+
 /* busy-clarke 42d4a56 (R3) + e2f7a4d (R4 C46) */
 /* ================= R3 · Arayüz cilası =================
    z-index ölçeği: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik. body.pan14 (panel açık) tek otorite. */
@@ -1775,10 +1780,6 @@ body.pan14 :is(#hud,#touch,#joy,#labels,#mmw,#msgs,#bb,#streak,#ctx,#info,#drw10
 .dc14 i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff5a3a,#b0201a)}
 .dc14 b{text-align:right;color:#ffb090;font-weight:600}
 .dtip14{margin:6px 0 0;font-size:13px;color:#ffe0a8;line-height:1.35}
-/* UI20: basış geri bildirimi + ayar onayı */
-.prs20{filter:brightness(1.35);transform:scale(.96);transition:transform .08s,filter .08s}
-#st20{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);z-index:5;pointer-events:none;opacity:0;padding:5px 12px;border-radius:14px;background:rgba(20,14,8,.94);border:1px solid #c89a50;color:#ffe0a0;font:700 12.5px 'Alegreya Sans',sans-serif;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s,transform .15s}
-#st20.on{opacity:1;transform:translate(-50%,0)}
 
 </style>
 </head>
