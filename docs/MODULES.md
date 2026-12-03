@@ -190,4 +190,5 @@
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |
 | `99zzzzzz_r1.js` | R1 · Hata avı + Safari + kayıt sağlamlığı | 16 |
 | `99zzzzzz_r2.js` | R2 · Dövüş hissi | 13 |
+| `99zzzzzz_r3.js` | R3 · Arayüz cilası | 18 |
 | `99zzzzzz_r4a.js` | R4 ön iş · Kullanılmayan CC0 modelleri oda süslemesine bağla | 0 |
