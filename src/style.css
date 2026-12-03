@@ -1608,3 +1608,15 @@ body.pan14 :is(#hud,#touch,#joy,#labels,#mmw,#msgs,#bb,#streak,#ctx,#info,#drw10
 .dc14 i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff5a3a,#b0201a)}
 .dc14 b{text-align:right;color:#ffb090;font-weight:600}
 .dtip14{margin:6px 0 0;font-size:13px;color:#ffe0a8;line-height:1.35}
+/* K8 · Uber Nişanı, beceri gücü, haftalık görev, tezgâh, soğuk, hızlı mesaj */
+.ub14{margin:10px 0 0;text-align:left;font-size:13px;line-height:1.5}.ub14l{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+table.sk14{width:100%;font-size:12px;border-collapse:collapse}table.sk14 tr:first-child{opacity:.7}table.sk14 td{padding:2px 4px}table.sk14 i{display:block;height:6px;background:#ffb060;border-radius:3px}
+.wq14{margin:0 0 12px;padding:8px 10px;border:1px solid #ff9a5055;border-radius:8px;background:rgba(40,16,6,.5);font-size:13px}.wq14>small{opacity:.7;margin-left:6px}
+.wq14r{display:grid;grid-template-columns:1fr 34% 54px 36px;gap:6px;align-items:center;margin-top:5px}.wq14r i{display:block;height:7px;border-radius:4px;background:#2a1a12;overflow:hidden}.wq14r u{display:block;height:100%;background:#ff9a50}
+.wq14r em{font-style:normal;opacity:.8;text-align:right}.wq14r b{text-align:right;color:#ffc070}.wq14r.ok{opacity:.6}.wq14r.ok b{color:#7f7}
+.tz14{display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:left;padding:8px 0;border-bottom:1px solid #ffffff14}.tz14 span{display:block;font-size:12px;opacity:.8}.tz14 small{display:block;font-size:12px;color:#ffd090}
+#cold14{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 58px);transform:translateX(-50%);display:flex;gap:5px;align-items:center;font-size:13px;pointer-events:none;z-index:3}
+#cold14 i{display:block;width:90px;height:6px;border-radius:3px;background:rgba(0,0,0,.5);overflow:hidden}#cold14 u{display:block;height:100%;background:linear-gradient(90deg,#6ab0ff,#ffb060);transition:width .5s}
+#cold14.lo u{background:#6ab0ff}#cold14.lo span{animation:cold14 1s infinite alternate}@keyframes cold14{to{opacity:.35}}#cold14.warm span{filter:sepia(1) saturate(4) hue-rotate(-20deg)}#cold14.hide,#qm14.hide{display:none}
+#qm14{position:fixed;right:max(12px,env(safe-area-inset-right));top:45%;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid #c8b090;background:rgba(20,12,6,.85);font-size:20px}
+#qmw14{position:fixed;right:max(64px,calc(env(safe-area-inset-right) + 64px));top:calc(45% - 70px);z-index:41;display:grid;gap:6px}#qmw14 .btn{min-height:44px;text-align:left}

@@ -193,3 +193,4 @@
 | `99zzzzzz_r3.js` | R3 · Arayüz cilası | 18 |
 | `99zzzzzz_r4a.js` | R4 ön iş · Kullanılmayan CC0 modelleri oda süslemesine bağla | 0 |
 | `99zzzzzz_r4b.js` | R4 · Zindan atmosferi + içerik + denge | 8 |
+| `99zzzzzz_r5k8.js` | K8 · Kayıt/online sağlamlık + oynanış (kalanlar; B31 B33 B34 → R1, C41 C46 → R4, C44 zaten vardı) | 13 |

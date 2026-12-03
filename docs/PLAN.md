@@ -12,7 +12,7 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 | K5 | Performans + denge doğrulama | 🟡 `55970e6` (yalnız depo sayfalama + pil ayarı) | Sonnet · medium |
 | K6 | Bildirim/Kodeks/Beceri paneli + İngilizce | 🟡 `18577e3` (yalnız İngilizce sözlük) | Sonnet · medium |
 | K7 | Silah tutuşu ve duruş | ✅ `7b4ac11` (3. tur; gerçek cihazda bakılmalı) | Opus · high |
-| K8 | Kayıt/online sağlamlık + oynanış | ⬜ | Sonnet · high |
+| K8 | Kayıt/online sağlamlık + oynanış | 🟡 K8 commit'i (gerçek cihazda ve gerçek partide ölçülmedi). B31 B33 B34 → R1; C41 C46 → R4; C44 zaten vardı (kişisel ganimet + parti çerçevesi). Yeni: C43 Uber Nişanı, C47 5 hedef + sınıflar arası, C48 haftalık görevler, C36 tezgâh/örs, C37 soğuk, C45 hızlı mesaj (T / 💬), B32 Kuyu + Uber parti oylamasıyla. Yapılmadı: Sefer partide (liderlik tablosu adaleti için tek kişilik bırakıldı) | Sonnet · high |
 | K9 | Panel kabuğu + kod sağlığı + three.js | ⬜ (K4 ve K6'dan sonra) | Opus · high |
 | K10 | Üs baskını, TURN, büyük dünya, iOS | ⬜ | Opus · xhigh |
 | ⏸ | Art/doku (Emre bekletti) | ⏸ | Opus · high |
