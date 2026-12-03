@@ -9897,7 +9897,7 @@ function updatePlayer(dt){const K=INP.keys;
  else if(P.roll>0){P.roll-=dt;const rk=Math.max(0,Math.min(1,1-P.roll/.34));const rv=rk<.8?1.12:lerp(1.12,.42,(rk-.8)/.2);const rs=13*ST.rollDist*(hasM('ghost')?1.15:1)*rv;moveEnt(P,P.rdx*rs*dt,P.rdz*rs*dt,.3);{const B=P.rig.body,Y=P.rig.yaw;if(P.rig.gm){B.rotation.x=0;Y.position.y=Math.sin(rk*Math.PI)*.12;Y.position.x=0;Y.position.z=0;}else{const a=rk*Math.PI*2,h=.72,tk=Math.sin(rk*Math.PI);B.rotation.x=a;B.scale.set(1,1-.22*tk,1-.12*tk);const f=-h*Math.sin(a),yr=Y.rotation.y;Y.position.set(Math.sin(yr)*f,0,Math.cos(yr)*f);try{P.rig.root.updateMatrixWorld(true);if(!RLB)RLB=new THREE.Box3();RLB.setFromObject(B);const gy=P.rig.root.position.y||0;Y.position.y=Math.max(0,gy-RLB.min.y+.01)+tk*.06;}catch(e){}}}
   if(ST.asp.alevizi&&chance(.4))hazard({x:P.x,z:P.z,r:.6,t:2.5,s:Object.assign(skillInst(P.load[0]||CLASSES[P.cls].load[0]),{}),mult:ST.asp.alevizi/100,own:'p',kind:'fire'});
   if(P.roll<=0){P.rig.body.rotation.x=0;P.rig.yaw.position.set(0,0,0);P.rig.body.scale.set(1,1,1);if(ST.rollDmg)buff('golge',2,'Gölge Takla','#b090ff');}}
- else if(spd>0&&(INP.mv.x||INP.mv.z)){moveEnt(P,INP.mv.x*spd*dt,INP.mv.z*spd*dt,.3);if(P.busy<=0&&!P.whirl&&!INP.padAim&&!(INP.mAim&&(INP.mDown||INP.rDown)))P.face=Math.atan2(INP.mv.x,INP.mv.z);P.moving=spd;
+ else if(spd>0&&(INP.mv.x||INP.mv.z)){moveEnt(P,INP.mv.x*spd*dt,INP.mv.z*spd*dt,.3);if(P.busy<=0&&!P.whirl&&!INP.padAim&&!(INP.mAim&&(INP.mDown||INP.rDown)))P.face=cmbFace23(INP.mv.x,INP.mv.z);P.moving=spd;
   P.stepT-=dt*spd;if(P.stepT<=0){P.stepT=P.riding?1.6:1.5;sfx(P.riding?'gallop':'step');if(P.riding&&P.mount==='aygir')for(let i=0;i<3;i++)PA.emit(P.x+R(-.3,.3),.2,P.z+R(-.3,.3),0,R(.5,1.5),0,R(.4,.8),R(.15,.3),pick(C_FIRE),-.3,1,-.4);}}
  else P.moving=0;
  if(P.whirl){const w=P.whirl;w.t-=dt;w.tick-=dt;P.rig.yaw.rotation.y+=dt*18;if(w.tick<=0){w.tick=.22;sfx('swing');hitArea(P.x,P.z,w.r,w.s,1,{kb:1.5});const g=new THREE.Mesh(FXG.ring,fadeMat(ELFX[w.s.sk.el],.5));g.rotation.x=-Math.PI/2;g.position.set(P.x,.7,P.z);addFx(g,.2,(o,k)=>{o.scale.setScalar(w.r*(.7+k*.4));o.material.opacity=.5*(1-k);});}if(w.t<=0)P.whirl=null;}
@@ -19465,6 +19465,19 @@ document.addEventListener('click',e=>{try{if(PANEL!=='set')return;const b=e.targ
 /* HUD onarımı */
 {let t20=0;XTICK.push(()=>{const now=performance.now();if(now<t20)return;t20=now+500;try{const p=document.getElementById('panel'),open=!!(p&&!p.classList.contains('hide'));const B=document.body.classList;
  if(!open&&!PANEL&&B.contains('pan14'))B.remove('pan14');if(typeof pnlSync10==='function')pnlSync10();}catch(e){}});}
+
+/* ================= CMB23 · Kombatta yön sabitliği =================
+   Sorun: hareket ederken karakter yüzünü hareket yönüne çeviriyordu; kombat sırasında (saldırı arası, busy=0) bu yön
+   yakındaki düşman yönüyle sürekli yer değiştirip karakteri döndürüyordu.
+   Çözüm: 9 m içinde canlı düşman varsa yüz, KİLİTLİ tek düşmana döner (hedef 11 m'ye kadar tutulur → titreme yok).
+   Düşman yoksa eski davranış (hareket yönü). Kare başına tek mesafe taraması; yeni nesne yok. */
+const CF23={t:null};
+function cmbFace23(mx,mz){try{if(!P)return Math.atan2(mx,mz);
+ let t=CF23.t;if(t&&(t.dead||!Z||Z.enemies.indexOf(t)<0||dist(t.x,t.z,P.x,P.z)>11))t=null;
+ if(!t){let bd=9;for(const e of (Z&&Z.enemies)||[]){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;t=e;}}}
+ CF23.t=t||null;
+ if(t)return Math.atan2(t.x-P.x,t.z-P.z);
+ return Math.atan2(mx,mz);}catch(e){return Math.atan2(mx,mz);}}
 
 })();
 </script>
