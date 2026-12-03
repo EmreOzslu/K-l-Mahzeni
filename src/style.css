@@ -1614,3 +1614,30 @@ body.port.mob #pst10 .mp{height:4px}
 body.port.mob #pst10 .mp b{display:none}
 body.port.mob #pst10 .hp b{font-size:8px;right:4px;opacity:.9}
 body.port.mob.calm #pst10{opacity:.7;transition:opacity .5s}
+/* ===== Mobil HUD 2 · can/mana şeridi, sezon logosu, bildirim köşesi ===== */
+/* sezon açılış görseli: %40 küçük, %20 yukarı, %30 saydam */
+.s1splash{top:10.4%!important}.s1splash img{width:min(252px,36vw)!important;opacity:.7}
+/* yatay mobil: toplar yerine plaka yanında ince şerit */
+body.land.mob .orbx,body.land.mob #esR{display:none!important}
+body.land.mob #pst10{display:flex!important;left:calc(var(--sl,0px) + 98px);right:auto;width:150px;top:calc(var(--st,0px) + 14px);gap:2px}
+body.land.mob #pst10>div{height:7px;border-radius:4px;background:rgba(10,6,4,.5);box-shadow:inset 0 0 0 1px rgba(200,176,144,.22)}
+body.land.mob #pst10 .mp{height:4px}body.land.mob #pst10 .mp b{display:none}body.land.mob #pst10 .hp b{font-size:8px;right:4px}
+body.land.mob #pst10 .hp i{background:linear-gradient(180deg,#e0483a,#8a120c)}body.land.mob #pst10 .mp i{background:var(--rc,#4a8aff);opacity:.85}
+/* sezon logosu plakanın altına */
+body.mob #s1btn.inplate{position:absolute!important;left:8px!important;top:100%!important;margin:0!important;width:44px!important}
+body.mob #s1btn.inplate img{width:44px!important}
+/* etki simgeleri: sol üst, çok küçük */
+body.mob #buffs{top:calc(var(--st,0px) + 30px)!important;left:calc(var(--sl,0px) + 98px)!important;max-width:170px!important;transform:scale(.55);transform-origin:0 0;gap:3px!important}
+body.land.mob #buffs{top:calc(var(--st,0px) + 28px)!important}
+/* bildirimler: minimap altında sağda, iki satır, küçük, %80 görünür */
+body.mob #lootlog{left:auto!important;right:calc(var(--sr,0px) + 8px)!important;top:calc(var(--st,0px) + 104px)!important;bottom:auto!important;transform:none!important;align-items:flex-end;gap:1px;max-width:min(240px,34vw);max-height:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;opacity:.8;display:flex!important}
+body.port.mob #lootlog{top:calc(var(--st,0px) + 54px)!important}
+body.mob #lootlog .ll,body.mob #lootlog .ll9{font-size:9.5px!important;line-height:1.2;padding:1px 6px!important;white-space:normal;text-align:right;max-width:100%;animation:none!important;transition:opacity .35s!important;transform:none!important;background:rgba(10,6,4,.4)!important}
+body.mob #lootlog .ll.out,body.mob #lootlog .ll9.out{opacity:0;transform:none!important}
+body.land.mob #orb9{display:none!important}
+body.mob #bReinf{display:none!important}
+body.mob #drwb10{opacity:.72!important}
+body.mob:not(.pnlo10):not(.oh10) #hb12{display:none!important}
+body.port.mob #lootlog{top:calc(var(--st,0px) + 100px)!important}
+body.mob #s1btn.inplate,body.mob #s1btn.inplate img{width:58px!important}
+body.pnlo10 #hb12,body.pnlo10 #pst10{display:none!important}
