@@ -189,3 +189,4 @@
 | `99zzzzz_nav14.js` | K3 · Kalede yön bulma + NPC başlıkları | 4 |
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |
 | `99zzzzzz_dov16.js` | Paket 1 · Dövüş, düşman ve zindan oynanışı (dov16) | 26 |
+| `99zzzzzz_fix16.js` | R1 · bekleyen hatalar (Alfa 1.2 sonrası). En dış katman: dov16'dan sonra sıralanır. | 16 |

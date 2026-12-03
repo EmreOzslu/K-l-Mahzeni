@@ -23,5 +23,13 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid;
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
+    // Hata raporları (isteğe bağlı, Ayarlar › Hesap): giriş yapan yalnız kendi uid'siyle, kısa kayıt OLUŞTURUR; okuma/değiştirme yok (konsoldan okunur)
+    match /errors/{day}/items/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.m is string
+        && request.resource.data.m.size() <= 400
+        && request.resource.data.keys().size() <= 8;
+    }
   }
 }
