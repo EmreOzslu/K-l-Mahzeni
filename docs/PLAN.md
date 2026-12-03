@@ -45,6 +45,7 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 4. K8 → K9 → K10.
 5. **Alfa 1.3 (K11)**: fikirlerin kararları ve önerilen dört maddelik paket `docs/ALFA13_FIKIRLER.md` içinde; paket onaylanınca bu sayfaya K11 satırı eklenir.
 6. **Dövüş parçalanması, saplı oklar, sınıf postürü (K12 adayı, BEKLİYOR)**: `docs/FIKIR_DOVUS_POSE.md`. Yalnız 🔴 FPS işi bitince başlar; kalıcı izler ve postür yüksek risk.
+7. **DI1…DI6 (Diablo Immortal esinli 50 özellik, BEKLİYOR)**: `docs/FIKIR_DI50.md`; paket sırası, düzeltmeler ve her pakette aynı kalan 20 cümlelik ana prompt orada. İlk paket önerisi DI1 (#7 #14 #17 #20 #44).
 
 ## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
 | # | Sorun | İpucu |
