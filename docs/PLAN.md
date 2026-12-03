@@ -90,7 +90,7 @@ Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can ç
 **Dal durumu (2026-12-03 toparlama):** main'e girmemiş iş kalmadı. `claude/busy-clarke-w0hyi0` yalnız seçerek alındı (R1 kopyası, `11_pad.js` ve `firestore.rules` farkı, `tools/enemy_audit.py` bilerek alınmadı; main'deki R1 = `fix16`). Diğer `claude/*` dalları main'de.
 
 **Global sonek kaydı** (yeni modülün global adları bu sonekle biter; oturum başına bir tane al, buraya yaz):
-14–19 kullanıldı (16 ve 18 birden çok oturumda; çakışma yok ama tekrar etme). **Sıradaki boş: 20.** Alan: —
+14–24 kullanıldı (16 ve 18 birden çok oturumda; çakışma yok ama tekrar etme; 20 ui20, 23 cmb23, 24 pose24). **25: `ccr-fd453c12-ioi8j4` (100 öneri, `99zzzzzzzzzzz_*25.js`).** Sıradaki boş: 26.
 
 ## 6 · Belge haritası
 | Yer | Ne | Nasıl okunur |

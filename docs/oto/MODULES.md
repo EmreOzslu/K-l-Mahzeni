@@ -34,7 +34,7 @@
 | `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 16 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 48 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
-| `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 15 |
+| `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 16 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
 | `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 32 |
 | `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 5 |
@@ -211,3 +211,4 @@
 | `99zzzzzzzz_ui20.js` | UI20 · Panel düğmeleri: basış kesin işlesin, etkisi görünsün; HUD geri gelsin | 3 |
 | `99zzzzzzzzz_cmb23.js` | CMB23 · Kombatta yön sabitliği | 0 |
 | `99zzzzzzzzzz_pose24.js` | POSE24 · Karakter yan yatma koruması | 2 |
+| `99zzzzzzzzzzz_prf25.js` | PRF25 · Part 1 (FPS ve ölçüm) | 8 |

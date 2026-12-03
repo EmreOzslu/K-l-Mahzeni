@@ -12,7 +12,7 @@ function structTex18(c){const mx=Math.max(c.r,c.g,c.b),mn=Math.min(c.r,c.g,c.b),
 function struct18(){if(!Z||!Z.group)return;Z.group.traverse(o=>{if(!o.isMesh||!o.geometry||o.geometry.type!=='BoxGeometry')return;const m=o.material;if(!m||Array.isArray(m)||m.map||m.transparent||m.userData.s18||!m.color||!/Basic/.test(m.type))return;
  const n=structTex18(m.color);if(!n)return;m.userData.s18=1;m.map=pbr(n,'diff');const lum=.3*m.color.r+.59*m.color.g+.11*m.color.b;m.color.multiplyScalar(clamp(.42/Math.max(.05,lum),1,4));m.needsUpdate=true;});}
 /* (3) vuruş efektleri */
-function fxBudget18(){const t=performance.now();FX18.budget=FX18.budget.filter(x=>t-x<900);if(FX18.budget.length>150)return false;FX18.budget.push(t);return true;}
+/* fps25: tavan FPS yöneticisi kademesine bağlı; filter yerine baştan kırpma (çağrı başına yeni dizi yok) */const FXB18=[150,120,70,40,25,15];function fxBudget18(){const t=performance.now(),B=FX18.budget;let i=0;while(i<B.length&&t-B[i]>=900)i++;if(i)B.splice(0,i);const cap=FXB18[typeof FGOV!=='undefined'?Math.min(5,FGOV.lv|0):0];if(B.length>cap)return false;B.push(t);return true;}
 function hitSpr18(k,col,x,y,z,size,life,op,flat,rot){const o2=Math.min(1,op*1.3);const m=new THREE.Mesh(VPL,vMat(k,col,o2));
  if(flat){m.rotation.x=-Math.PI/2;m.position.set(x,.07,z);}else{m.position.set(x,y,z);m.rotation.y=rot||0;}m.renderOrder=7;m.scale.setScalar(size*.3);
  addFx(m,life,(q,kk)=>{q.scale.setScalar(size*(.3+easeOut(Math.min(1,kk*2.2))*.7));q.material.opacity=o2*(1-kk*kk);});return m;}
