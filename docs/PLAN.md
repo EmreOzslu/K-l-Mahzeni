@@ -11,10 +11,22 @@ Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 
 
 `tools/perf.py` yalnız göreli (regresyon) kapısıdır. Gerçek ölçüm yoksa commit'e "gerçek cihazda ölçülmedi" yazılır.
 
+**Yapılan (fps17, `src/js/99zzzzzzz_fps17.js`) · yazılım çizicide ölçüldü, gerçek cihazda ölçülmedi:**
+
+| Sahne | Önce | Sonra |
+|---|---|---|
+| Kale (perf.py) | 377 çağrı · 279K üçgen · 66 kare | 235 çağrı · 197K üçgen · 66 kare |
+| Zindan (perf.py) | 163 çağrı · 358K üçgen · 156 kare | 103 çağrı · 164K üçgen · 181 kare |
+| Savaş, 68 düşman | 623 çağrı · 403K üçgen · 131 kare | 333 çağrı · 213K üçgen · 148 kare |
+| En kötü tek kare (takılma) | 151–210 ms (oyun içinde shader derleme) | ~15 ms, oyun sırasında yeni program yok |
+
+Neler: rig parçaları malzeme başına tek SkinnedMesh (kapatma `SET.sk17=false`) · statik dekor hücre başına birleşir (`SET.dec17=false`) · can çubuğu ve blob gölge InstancedMesh · tek parça dış hat kabuğu · bölge/rig girişinde shader+doku ısınması · leke tavanı · ORTA/DÜŞÜK'te `hg()` yarı segment (`SET.lod17=false`).
+Kalan: prop başına ayrı CanvasTexture olan tekil dekor (atlas gerekir) · saydam zemin lekeleri · DOM yazımları (~150/sn). **Sıradaki adım: Emre cihazında DevTools kaydı (madde 1).**
+
 ## 1 · Sıradaki
 | Sıra | Paket | İçerik | Model · çaba | Durum |
 |---|---|---|---|---|
-| 1 | 🔴 **FPS** | §0 | Opus · high | ⬜ |
+| 1 | 🔴 **FPS** | §0 | Opus · high | 🟡 cihaz ölçümü bekliyor |
 | 2 | **R2** Dövüş hissi (Paket 1) | sınıf duruşları, 2H kalkan, kusursuz kaçış (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), saldırı eğrileri | Opus · high | 🟡 `89db983` (yalnız savaş duruşu görsel doğrulandı) |
 | 3 | **Paket 2** Arayüz + zindan atmosferi + içerik | 46 görev; sıra ve ayrıntı `docs/fikir/PAKET_2.md` §1 | Sonnet · high | ⬜ |
 | 4 | K5 / K6 kalanı | `kx.py pk K5`, `pk K6` (yapılmayanlar) | Sonnet · medium | 🟡 |

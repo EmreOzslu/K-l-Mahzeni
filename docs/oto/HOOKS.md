@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-202 fonksiyon sarılıyor, toplam 747 sarmalayıcı.
+206 fonksiyon sarılıyor, toplam 756 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -37,10 +37,10 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `useSkill` | 07_combat.js | 18 | 15_big → 15_big → 18_km2 → 19_ascend → 54_craft → 56_flow → 62_impact → 63_innov → 63_innov → 64_anim → 90_flow10 → 94_grip10 → 99b_capstone10 → 99zzz_di15b → 99zzz_di15e → 99zzz_di15f → 99zzz_fx13 → 99zzzzzz_r2 |
 | `animRig` | 04_rig.js | 18 | 23_hero → 64_anim → 70_perf → 77_r2 → 88_look → 91_rig10 → 93_anim10 → 94_grip10 → 98_town10 → 98_town10 → 99p_sfx10 → 99q_netfx10 → 99x_bal11 → 99zzz_body12 → 99zzzzz_grip15 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 99zzzzzz_r2 |
 | `renderPanel` | 09_ui.js | 18 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_di15c → 99zzz_di15d → 99zzz_di15e → 99zzz_ic12 → 99zzzzz_inv14 → 99zzzzz_set15 → 99zzzzz_set15 → 99zzzzzz_fix16 → 99zzzzzz_r2 |
+| `switchZone` | 10_main.js | 16 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_di15d → 99zzz_perf12 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzz_fix16 → 99zzzzzzz_fps17 → 99zzzzzzz_fps17 |
 | `playerDie` | 10_main.js | 15 | 13_content → 14_more → 16_fun → 18_km2 → 18_km2 → 31_padnav → 52_sefer → 55_qol → 61_v15 → 63_innov → 76_r1 → 78_r3 → 78_r3 → 85_feel → 99zzz_snd12 |
-| `switchZone` | 10_main.js | 14 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_di15d → 99zzz_perf12 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzz_fix16 |
-| `buildRig` | 04_rig.js | 13 | 17_gfx → 23_hero → 30_tex → 74_alpha → 76_r1 → 88_look → 91_rig10 → 91_rig10 → 99m_taper10 → 99zzz_body12 → 99zzz_body12 → 99zzz_tex13 → 99zzzzz_nav14 |
-| `render` | 10_main.js | 12 | 03_engine → 62_impact → 70_perf → 85_feel → 86_net10 → 88_look → 89_perf10 → 89_perf10 → 99e_fix10 → 99f_light10 → 99j_terrain10 → 99zzz_perf12 |
+| `buildRig` | 04_rig.js | 14 | 17_gfx → 23_hero → 30_tex → 74_alpha → 76_r1 → 88_look → 91_rig10 → 91_rig10 → 99m_taper10 → 99zzz_body12 → 99zzz_body12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzzz_fps17 |
+| `render` | 10_main.js | 13 | 03_engine → 62_impact → 70_perf → 85_feel → 86_net10 → 88_look → 89_perf10 → 89_perf10 → 99e_fix10 → 99f_light10 → 99j_terrain10 → 99zzz_perf12 → 99zzzzzzz_fps17 |
 | `dmgNum` | 09_ui.js | 11 | 34_mobclean → 34_mobclean → 56_flow → 61_v15 → 65_combat2 → 70_perf → 77_r2 → 99zzz_di15b → 99zzz_di15e → 99zzz_perf12 → 99zzz_v12 |
 | `dropItem` | 08_events.js | 10 | 13_content → 15_big → 16_fun → 18_km2 → 18_km2 → 38_wave2 → 53_design → 60_final → 99h_ntf10 → 99x_bal11 |
 | `xhud` | 14_more.js | 9 | 16_fun → 18_km2 → 20_mid → 21_fun2 → 32_more → 39_wave3 → 40_wave4 → 45_town3 → 46_lords |
@@ -118,6 +118,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `loop` | 10_main.js | 2 | 69_fps → 99zzzzz_set15 |
 | `save` | 10_main.js | 2 | 70_perf → 99zzzzzz_fix16 |
 | `showTitle` | 10_main.js | 2 | 73_front → 89_perf10 |
+| `disposeRig` | 04_rig.js | 2 | 76_r1 → 99zzzzzzz_fps17 |
 | `drawMap` | 09b_hud.js | 2 | 77_r2 → 99y_nav11 |
 | `npcHTML` | 09_ui.js | 2 | 78_r3 → 99c_wpboss10 |
 | `rm9Reconnect` | 81_online.js | 2 | 81_online → 99s_mig10 |
@@ -163,7 +164,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `fadeMat` | 03_engine.js | 1 | 70_perf |
 | `setSlot` | 10_main.js | 1 | 70_perf |
 | `previewTick` | 10_main.js | 1 | 73_front |
-| `disposeRig` | 04_rig.js | 1 | 76_r1 |
 | `biomeOf` | 75_biomes.js | 1 | 77_r2 |
 | `aggro` | 07_combat.js | 1 | 78_r3 |
 | `bossCard` | 57_bossroom.js | 1 | 78_r3 |
@@ -230,3 +230,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `upd` | ? | 1 | 99zzzzzz_r2 |
 | `updateAllies` | 07b_skills.js | 1 | 99zzzzzz_r2 |
 | `bossPhase` | 07_combat.js | 1 | 99zzzzzz_r2 |
+| `outline` | 17_gfx.js | 1 | 99zzzzzzz_fps17 |
+| `ghostOf` | 07c_mastery.js | 1 | 99zzzzzzz_fps17 |
+| `decal` | 03_engine.js | 1 | 99zzzzzzz_fps17 |
+| `hg` | 23_hero.js | 1 | 99zzzzzzz_fps17 |
