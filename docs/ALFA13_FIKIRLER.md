@@ -157,3 +157,41 @@ Ertelenenler: 8 (patron fazları), 14 (ocak), 17 (online kombo). Diğerleri sonr
 1. Ekrandaki düz beyazlık hit-flash mı, yoksa kalıcı bir efekt mi? (Madde 3 buna göre değişir.)
 2. Mükemmel kaçınmanın ödülü: garantili kritik mi, kaynak dolumu mu? Ben kritik öneriyorum.
 3. Sezon S1, haftalık patron ve mühür sistemleri mevcut mu? (Madde 20.)
+
+## Ek · Açık kaynak referans adayları (Alfa 1.3 ve sonrası)
+
+Kaynak: web araması (3 Aralık 2026). Bakım, lisans ve yıldız sayısı tek tek doğrulanmadı; kullanmadan önce son commit tarihi ve lisans kontrol edilecek. Kod kopyalanmaz, yalnızca bağımlılık olarak eklenir ya da fikir alınır. Projede three.js **r147** sabit: WebGPU/TSL tabanlı ve `drei` gibi modern kütüphaneler doğrudan kullanılamaz.
+
+| Kategori | Aday | Oyuna uygunluk |
+|---|---|---|
+| Post-process | [pmndrs/postprocessing](https://github.com/pmndrs/postprocessing) | Vignette ve bloom; r147 sürüm uyumu kontrol edilmeli. Vinyet için CSS daha ucuz |
+| Post-process | Three.js `VignetteShader`, `UnrealBloomPass` | Eklentisiz; bloom MID'de pahalı, `TX12.q` kademesine bağlanmalı |
+| Partikül | [ShaderParticleEngine](https://github.com/beginnerJq/ShaderParticleEngine) | GPU partikül; bakım belirsiz, kalıp olarak incelenir |
+| Partikül | [three.quarks](https://www.npmjs.com/package/three.quarks) | Zengin editörlü motor; modern three gerektirebilir, r147 ile riskli |
+| Partikül | [WebGLParticles](https://github.com/Alfred-Mountfield/WebGLParticles) | Ping-pong GPU simülasyonu; öğrenme ve kalıp |
+| Ses | [jsfxr](https://github.com/chr15m/jsfxr) | Vuruş, altın, iksir ve efsanevi düşüş sesi; K11 dışında hızlı kazanım |
+| Ses | [jfxr](https://github.com/ttencate/jfxr) | jsfxr'ın daha zengin türevi |
+| Ses | [howler.js](https://github.com/goldfire/howler.js) | Sprite, eşzamanlı çalma, mobil ses kilidi; uzamsal ses için eklenti gerekir |
+| Animasyon/IK | [THREE.IK](https://github.com/jsantell/THREE.IK) | Kemik zinciri IK; kılıç ve el hedefi için |
+| Animasyon/IK | [procedural-ik-crawler](https://github.com/sneha-belkhale/procedural-ik-crawler) | Prosedürel IK referans demosu |
+| Animasyon/IK | [ossos](https://github.com/omariparris/ossos) | Biped rig ve retargeting; büyük, yalnız fikir için |
+| Animasyon/IK | [Three.js CCDIKSolver](https://github.com/mrdoob/three.js/blob/dev/examples/jsm/animation/CCDIKSolver.js) | Three.js örneği, r147 ile uyumlu; yeni bağımlılık istemez |
+| Oyun çatısı | [Dungeon Crawl Stone Soup](https://github.com/crawl/crawl) | Eşya markası ve ego tasarımı; GPLv2+, kod kopyalanmaz |
+| Oyun çatısı | [rot.js](https://github.com/ondras/rot.js) | Roguelike loot ve harita üretimi; kendi sistemimiz için kalıp |
+| Oyun çatısı | [Houseki](https://github.com/kayhhh/houseki) | Three.js ECS motoru; büyük mimari değişiklik, K9'a girer |
+| Oyun çatısı | [Notblox](https://github.com/iErcann/Notblox) | ECS ve ağ senkronu örneği; K8/K10 referansı |
+| Oyun çatısı | [The Lost Storm](https://github.com/marginsystems/the-lost-storm) | Three.js izometrik ARPG (MIT); kamera, zemin, HUD için doğrudan bakılır |
+| Oyun çatısı | [dsengine](https://github.com/Game3DEE/dsengine) | Tile tabanlı WebGL ARPG motoru; harita ve oda editörü fikri |
+| Game feel | [screen-shake](https://www.npmjs.com/package/screen-shake) | GDC tabanlı kamera sarsıntısı, ~700 bayt; hit-stop yazılmalı |
+| Kamera | [camera-controls](https://github.com/yomotsu/camera-controls) | Kamera kontrolü ve geçişler; OrbitControls yerine geçer |
+| Pasif ağaç | [PathOfBuildingCommunity](https://github.com/PathOfBuildingCommunity/PathOfBuilding) | Ağaç düzeni ve statü hesabı referansı; veri oyuna ait |
+| Pasif ağaç | [PoESkillTree](https://github.com/yazilliclick/PoESkillTree) | Planlayıcı; bakımı eski olabilir |
+| Pasif ağaç | [poe2-toolkit](https://github.com/rajtik76/poe2-toolkit) | Canvas çizimi ve pan/zoom fikri |
+| Loot | [Lootiful](https://github.com/iamsebastiandev/lootiful) | Basit stat ve loot döngüsü örneği |
+| Loot | [vertecs](https://www.npmjs.com/package/vertecs) | TypeScript ECS; JS projede tip kontrolü istenirse |
+| Yol bulma | [PathFinding.js](https://github.com/qiao/PathFinding.js) | A*, Dijkstra; düşman yolu, yeniden hesaplama seyrek olmalı |
+| Yol bulma | [easystarjs](https://github.com/prettymuchbryce/easystarjs) | Asenkron A*; son push 2024, bakım belirsiz |
+| Altyapı | [tween.js](https://github.com/tweenjs/tween.js) | Hasar sayısı, UI ve kamera geçişleri; küçük kazanım (hatırlanan, doğrulanmadı) |
+| Altyapı | [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | Işın ve çarpışma hızlandırıcı; r147 uyumu kontrol edilmeli (hatırlanan) |
+
+**Önerilen ilk küme (K11 ile örtüşen):** tween.js, jsfxr, THREE.IK, screen-shake, CCDIKSolver. Büyük çerçeveler (Houseki, Notblox) K9–K10'a bırakılır.
