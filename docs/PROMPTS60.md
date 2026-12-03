@@ -16,17 +16,20 @@ Art/doku işleri token yediği için bekletildi (D grubunun sonunda).
 
 ## ▶▶▶ REVİZE · 4 paket / 4 prompt (2026-12-03) — önce bunlar, eski K8–K14 sonra
 
-Kaynak: Emre'nin son bildirdiği 8 sorun (Y1–Y8) + K2/K4/K5/K6/K7'den kalanlar + EKSIKLER/YAPILACAKLAR'daki açık 🟡 maddeler. Altyapı devleri (three.js r160, TURN, iOS, üs baskını, büyük dünya = D56–D60) ve K11–K14 bilinçli olarak dışarıda: oyun önce "sorunsuz + güzel" olsun.
-Her paket tek oturumda, tek prompt'la biter. Oturumu tablodaki **model + çaba** ile aç, aşağıdaki prompt'u yapıştır. Sıra: R1 → R2 → R3 → R4 (R2 ile R3 yer değiştirebilir).
+Kaynaklar harmanlandı: Emre'nin bildirdiği 8 sorun (**Y1–Y8**) + belgelerdeki açıklar (**Y9–Y11**) + K2/K4/K5/K6/K7'den kalanlar + **Alfa 1.3 fikirleri** (`docs/ALFA13_FIKIRLER.md`, 20 madde → **F1–F20**; ✅/✏️ olanlar alındı, ⏸ olan F8 F14 F17 dışarıda).
+Altyapı devleri (three.js r160, TURN, iOS, üs baskını, büyük dünya = D56–D60) ve K11–K14 bilinçli olarak dışarıda: oyun önce "sorunsuz + güzel + dövüşü tok" olsun.
+Her paket tek oturumda, tek prompt'la biter. Oturumu tablodaki **model + çaba** ile aç, aşağıdaki prompt'u yapıştır. Sıra: R1 → R2 → R3 → R4 (R3 ile R4 yer değiştirebilir).
 
 | Sıra | Paket | Görevler | Model | Çaba | ~Token | Değer |
 |---|---|---|---|---|---|---|
-| 1 | **R1** Hata avı + Safari kararlılığı | Y1 Y2 Y3 Y4 Y6 Y9 | Opus | high | 300K | ★★★★★ |
-| 2 | **R2** Duruş ve savaş animasyonu | Y8 Y10 D55 I36 I39 | Opus | high | 300K | ★★★★★ |
-| 3 | **R3** Arayüz cilası: font, karakter yaratma, paneller | Y5 Y7 E8 P6 P8 P9 P10 P15 P1 P12 E5 E9 I13 I19 I29 I96 | Sonnet | high | 400K | ★★★★ |
-| 4 | **R4** Sağlamlık, denge, İngilizce | B25 B35 C39 C42 B28 B31 B33 B34 C41 C46 I33 I34 I94 Y11 | Sonnet | medium | 350K | ★★★ |
+| 1 | **R1** Hata avı + Safari + kayıt sağlamlığı | Y1 Y2 Y3 Y4 Y6 Y9 F19 B33 B34 B31 I94 | Opus | high | 350K | ★★★★★ |
+| 2 | **R2** Dövüş hissi: duruş, combo, kaçınma, okunabilirlik | Y8 Y10 F7 F9 F10 F18 D55 I36 I39 I33 I34 | Opus | high | 400K | ★★★★★ |
+| 3 | **R3** Arayüz cilası: font, karakter yaratma, paneller | Y5 Y7 E8 Y11 P6 P8 P9 P10 P15 P1 P12 E5 E9 I13 I19 I29 I96 F12 F15 F20 B28 | Sonnet | high | 450K | ★★★★ |
+| 4 | **R4** Zindan atmosferi + içerik + denge | F1 F2 F3 F4 F5 F6 F11 F13 F16 C41 C42 C39 B25 C46 | Sonnet | high | 450K | ★★★★ |
 
-**Toplam ≈ 1,35M** (Opus 600K · Sonnet 750K). Her paketin kuralı aynı: 60 FPS şiarı (`tools/ship.sh "…" --perf` geçmeden commit yok), sarmala/üzerine yazma, yalnız `src/ tools/ docs/`.
+**Toplam ≈ 1,65M** (Opus 750K · Sonnet 900K). Ortak kural: 60 FPS şiarı (`tools/ship.sh "…" --perf` geçmeden commit yok), yeni dinamik ışık yok, sarmala/üzerine yazma, yalnız `src/ tools/ docs/ vendor/`.
+**Kütüphane (ALFA13 çekme planı):** yalnız kullanılacağı pakette ve ayrı commit'te: R2'de **jsfxr** (F18 imza sesler) ve gerekirse **tween.js**; IK için önce `vendor/three-r147/examples` içinde CCDIKSolver var mı bak, yoksa mevcut `ik10` yeter. Çekilmeyecekler ALFA13'te listeli.
+**ALFA13 açık soruları (yanıtlandı/varsayıldı):** S2 mükemmel kaçınma ödülü = garantili kritik (Emre değiştirebilir, `SET`'te). S3 S1 sezonu, haftanın patronu (`end12`) ve günlük mühür (`61_v15` dly5) kodda **var**. S1 "düz beyazlık hit-flash mı" → R4'te F3'ten önce kodla ve ekran görüntüsüyle ayırt et, emin değilsen Emre'ye sor.
 
 ### Y · Emre'nin bildirdikleri ve kalan açıklar (görev kodları)
 
@@ -44,43 +47,68 @@ Her paket tek oturumda, tek prompt'la biter. Oturumu tablodaki **model + çaba**
 | Y10 | İki elli silahta şövalye kalkanı görünüyor | Kalkanın hangi parça olduğunu bul (`99w_cls10` weaponL10 değil olabilir) ve 2H'de gizle | 2H tutuşta kalkan yok |
 | Y11 | z-index ölçeği (YAPILACAKLAR P0-A ertelenen) | Tek global ölçek: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik; `body.panel-open` tek otorite | Panel açıkken hiçbir HUD düğmesi görünmüyor |
 
+### F · Alfa 1.3 fikirleri (ayrıntı, FPS riski ve kabul: `docs/ALFA13_FIKIRLER.md` aynı numara)
+
+| Kod | Fikir | Pakette nasıl | Kabul |
+|---|---|---|---|
+| F1 | Void masking: harita kenarında uçurum, parapet, kenar sisi | Tek seferlik statik mesh + kenar gradyan sprite; hacimsel sis yok | "Havada kutu" hissi yok, perf geçer |
+| F2 | Fener havuzu + vinyet | Dinamik ışık YOK: oyuncuyla taşınan additive zemin lekesi (`decal13`) + CSS radial vinyet; LOW'da sade | Fark görünür, kare süresi aynı |
+| F3 | Düşman materyali + elit rün halkası | Hit-flash kalır; kalıcı beyazlık tipe göre ton (`pbr` önbelleği); elitte ayak altı rün halkası | Tipler tek bakışta ayrılır |
+| F4 | Biyom hava/çevre canlılığı | Yalnız Kül biyomu pilotu: sabit havuzlu kor partikülü, sancak/zincir sinüs salınımı | Ölçülmeden diğer biyoma yayılmaz |
+| F5 | Kırılabilir sandık/varil | Havuzlu parça + ödül tavanı; InstancedMesh'ten tekil silme yok; tuzaklar sonra | Kırılma kare düşürmez |
+| F6 | Sürü YZ ve rol sinerjisi | Kalkanlı öne, menzilli mesafe korur (C41 ile birlikte), destekçi arkada; hedef 0,2 sn'de bir | 60+ düşmanda JS ≤ 6 ms |
+| F7 | Mükemmel kaçınma | Telgrafın son ~0,25 sn'sinde takla (I36) → ≤60 ms duraksama + sonraki vuruş garantili kritik; pencere `SET`'te | Çalışıyor, mobilde aynı pencere |
+| F9 | 3 vuruşlu temel saldırı | `91_rig10` kombo var: hızlı kesik → ters savurma → ağır bitirici (geniş alan, geri itme, tok ses), sıfırlanma süresi | Üç vuruş sırayla, his tok |
+| F10 | Savaş okunabilirliği | `renderOrder`: telgraf en üstte (`depthTest` kapalı), minyon efektleri saydam, kalabalıkta efekt tavanı | Yoğun savaşta telgraf görünür |
+| F11 | Oynanışı değiştiren unique etkiler | İlk 3 etki (ör. ateş topu üçe bölünür, klon patlar, mızrak iz bırakır); bölünme zinciri 1 kez, mermi tavanı | 3 unique çalışıyor |
+| F12 | Pasif ağaçta görsel kimlik | Önce dal tema renkleri + keystone çerçevesi; ikonlar atlas ile sonra | Keystone ayırt ediliyor |
+| F13 | Risk-ödül sunakları | Kat başına en çok bir sunak (hızlanan düşman + sınırlı süreli efsanevi şans / 30 sn pusu + mühür sandığı) | Seçim ve sonuç test edildi |
+| F15 | Tek bakışta kıyas, toplu hurda | K4'te ikon çubuğu + 5 sn geri al var; eksik: hücrede yeşil/kırmızı ok tutarlılığı, toplu hurdada sayı önizlemesi | Toplu işlem geri alınabilir |
+| F16 | Dinamik zindan olayları | İki tür: kafes tüccarı kurtarma, lanetli sandık dalgası (mevcut spawn) | İki olay katlarda çıkıyor |
+| F18 | İmza sesler | jsfxr ile efsanevi düşüş çınlaması + kritik vuruş; dosya yok, kodla üretim | Efsanevi düşüş tek duyuşta tanınır |
+| F19 | Kumanda/dokunmatik sürtünme | D-pad + L1/R1 ile çanta/ayar/pasif ağaç geçişi; Y2/Y4 ile birlikte | Kumandayla tüm paneller gezilir |
+| F20 | 5 dakikalık oturum hedefleri | Ana ekranda/kalede tek kart: günlük mühür, haftanın patronu, S1 adımı, hızlı mahzen | 3 hedef tek bakışta |
+
 ### R1 prompt'u (Opus · high)
 ```
 /paket R1
-Emre'nin bildirdiği hataları çöz: Y1 Y2 Y3 Y4 Y6 Y9. Önce her birini yeniden üret (Playwright + tools/pose.py), kök nedeni bul, sonra düzelt; tahmin üzerine yama yapma.
+Hata avı + Safari + kayıt sağlamlığı: Y1 Y2 Y3 Y4 Y6 Y9 F19 B33 B34 B31 I94.
+Önce her hatayı yeniden üret (Playwright + tools/pose.py), kök nedeni bul, sonra düzelt; tahmin üzerine yama yapma.
 Safari/iOS'a özgü olanları (Y2 Y6 Y9) burada test edemezsin: WebKit davranışını kodla güvenceye al ve Emre'ye cihazda nasıl doğrulayacağını 3 satırda yaz.
-Her düzeltme yeni modülde (99zzzzz_fix16.js) ve sarmalayıcıyla. Bitince tools/ship.sh "R1: …" --perf, PROMPTS60'ta R1'e ✅, hafızadaki bekleyen-hatalar notunu güncelle.
+F19'u Y4 ile birlikte yap (odak korunurken L1/R1 sekme, D-pad gezinme). B31 kuralını firestore.rules'a ekle, konsola yapıştırmayı Emre'ye bırak.
+Yeni kod 99zzzzz_fix16.js içinde, sarmalayıcıyla. Bitince tools/ship.sh "R1: …" --perf, PLAN.md'de R1 satırını ✅ + commit kimliği, hafızadaki bekleyen-hatalar notunu güncelle.
 ```
 
 ### R2 prompt'u (Opus · high)
 ```
 /paket R2
-Karakter duruşu ve savaş animasyonu: Y8 Y10 D55 I36 I39. K7'deki 99zzzzz_grip15.js katmanını genişlet (silah yönü göğse kilitli + ik10).
-Her sınıfı (sovalye cadi avci rahip arbalet) tools/pose.py <sınıf> --dun ile savaşta (KM_CB=1) ve dışında (KM_CB=0) çek, montajla karşılaştır; kukla gibi duran tek kare kalmasın.
-D55: her silah türüne hazırlık–darbe–takip eğrisi (ağır silahta ağırlık aktarımı). I36: takla tuşu (kısa dokunulmazlık + bekleme). I39: beceri sonunda kısa iptal penceresi.
-Bitince tools/ship.sh "R2: …" --perf, Emre'ye önce/sonra montajını gönder.
+Dövüş hissi: Y8 Y10 F7 F9 F10 F18 D55 I36 I39 I33 I34. docs/ALFA13_FIKIRLER.md'de 7, 9, 10, 18 numaralı maddelerin kararlarını oku (başka belge okuma).
+Duruş: K7'deki 99zzzzz_grip15.js katmanını genişlet; her sınıfı (sovalye cadi avci rahip arbalet) tools/pose.py <sınıf> --dun ile savaşta (KM_CB=1) ve dışında (KM_CB=0) çek, montajla karşılaştır; kukla gibi duran tek kare kalmasın.
+Sonra sırayla: I36 takla → F7 mükemmel kaçınma (önce düşman telgraf süresini kodda bul) → F9 üç vuruş + D55 silaha özel hazırlık–darbe–takip → I39 iptal penceresi → F10 okunabilirlik + I33/I34 patron telgrafları → F18 jsfxr imza sesler (vendor/jsfxr ayrı commit, lisans dosyasıyla).
+Bitince tools/ship.sh "R2: …" --perf, Emre'ye önce/sonra montajını gönder, PLAN.md'yi güncelle.
 ```
 
 ### R3 prompt'u (Sonnet · high)
 ```
 /paket R3
-Arayüz cilası: Y5 Y7 E8 P6 P8 P9 P10 P15 P1 P12 E5 E9 I13 I19 I29 I96.
-Önce Y7 (yazı sistemi + Diablo IV tarzı karakter yaratma ekranı) ve E8 (ortak panel kabuğu) — diğerleri bu kabuğun üstüne oturur. Mevcut DOM'u yeniden yazma; renderPanel/setHTML sarmalayıcılarıyla dönüştür (K4'teki 99zzzzz_inv14/set15 örneği).
-backdrop-filter blur yalnız HIGH'da (FPS şiarı). Her panelin ekran görüntüsünü yatay ve dikey mobilde al, üst üste binme 0. Bitince tools/ship.sh "R3: …" --perf --full.
+Arayüz cilası: Y5 Y7 E8 Y11 P6 P8 P9 P10 P15 P1 P12 E5 E9 I13 I19 I29 I96 F12 F15 F20 B28.
+Önce Y7 (yazı sistemi + Diablo IV tarzı karakter yaratma ekranı), E8 (ortak panel kabuğu) ve Y11 (tek z-index ölçeği) — diğerleri bu kabuğun üstüne oturur.
+Mevcut DOM'u yeniden yazma; renderPanel/setHTML sarmalayıcılarıyla dönüştür (K4'teki 99zzzzz_inv14/set15 örneği). backdrop-filter blur yalnız HIGH'da.
+B28 için tools/i18n_audit.py çıktısını sıfıra yaklaştır. Her paneli yatay ve dikey mobilde çek, üst üste binme 0. Bitince tools/ship.sh "R3: …" --perf --full, PLAN.md'yi güncelle.
 ```
 
-### R4 prompt'u (Sonnet · medium)
+### R4 prompt'u (Sonnet · high)
 ```
 /paket R4
-Sağlamlık, denge, İngilizce: B25 B35 C39 C42 B28 B31 B33 B34 C41 C46 I33 I34 I94 Y11.
-Önce ölç: C42 için Talim betiği (tools/) yaz, 20 yeni düşmanın öldürme süresi/hasarını raporla, yalnız aykırıları ayarla. B28 için tools/i18n_audit.py çıktısını sıfıra yaklaştır.
-B31 kuralını firestore.rules'a ekle ama konsola yapıştırma işini Emre'ye bırak. Bitince tools/ship.sh "R4: …" --perf.
+Zindan atmosferi + içerik + denge: F1 F2 F3 F4 F5 F6 F11 F13 F16 C41 C42 C39 B25 C46. docs/ALFA13_FIKIRLER.md'de 1–6, 11, 13, 16 numaralı maddelerin kararlarını oku.
+Kurallar: yeni dinamik ışık yok (F2 decal + CSS), partiküller sabit havuz, kare başına new yok, her pahalı şey fgApply'a bağlı ve LOW'da sade. Her alt işten sonra python3 tools/perf.py.
+Sıra: F1+F2 (atmosfer) → F3 (önce hit-flash ile kalıcı beyazlığı ayırt et) → F6+C41 (sürü YZ) → C42 ölçüm betiği + aykırı ayar → F16 + F13 (olay ve sunak) → F5 → F11 → F4 pilot → B25 C39 C46.
+Bitince tools/ship.sh "R4: …" --perf, PLAN.md ve ALFA13_FIKIRLER.md kararlarını işaretle.
 ```
-
 
 ## ▶▶ 10 parça · fiyat/performans sırası (önce: en gerekli + en ucuz → sonra: en az gerekli + en pahalı)
 
-> **Bekleyen hatalar (Emre bildirdi, sıra gelince çöz):** (1) karakterin kafası bazen yamuluyor; (2) Safari'de tuşlar/tetik tuşları sebepsiz donuyor, ekrana dokununca düzeliyor; (3) kat patronuyla dövüşürken ölüp canlanınca karakter görünmez oluyor ama vurmaya devam ediyor.
+> **Güncel durum, sıradaki iş ve bekleyen hatalar: [`docs/PLAN.md`](PLAN.md)** (tek plan kaynağı). Bu dosya yalnız görev metinleri içindir; `kx.py pk/t` ile oku.
 
 Başlatma: oturumu tablodaki model ve çaba ayarıyla aç, `/paket K1` yaz (ya da `python3 tools/kx.py pk K1`).
 Token: oturumun toplam tahmini tüketimi (girdi + çıktı, AGENT_QUICK + kx.py ile). Değer: ★ oyuncuya etkisi.
@@ -89,11 +117,11 @@ Token: oturumun toplam tahmini tüketimi (girdi + çıktı, AGENT_QUICK + kx.py 
 |---|---|---|---|---|---|---|
 | 1 | ✅ **K1** Temizlik + QA + küçük hatalar | A1 A2 A3 A4 A5 A6 A20 A9 A11 A17 A18 A19 B26 | Haiku | low | 100K | ★★★ |
 | 2 | ✅ (kısmen, bkz. not) **K2** Ayar tekrarları + pencereler + kumanda + etiketler | E5 A7 A8 P5 A12 A13 P1 P11 A14 A15 A16 P12 E9 P7 | Haiku | medium | 150K | ★★★★ |
-| 3 | **K3** Kalede yön bulma + NPC başlıkları | E1 E2 | Sonnet | medium | 120K | ★★★★★ |
-| 4 | **K4** Envanter + sekmeli ayarlar | E6 P2 P3 P4 P6 E7 P13 | Sonnet | high | 250K | ★★★★★ |
-| 5 | **K5** Performans + denge doğrulama | B21 B22 B23 B24 B25 B27 B35 C39 C40 C42 | Sonnet | medium | 220K | ★★★★ |
-| 6 | **K6** Bildirim/Kodeks/Beceri paneli + İngilizce | P10 P9 P8 P15 B28 B29 B30 | Sonnet | medium | 220K | ★★★ |
-| 7 | **K7** Silah tutuşu ve duruş | E3 D55 | Opus | high | 200K | ★★★★ |
+| 3 | ✅ **K3** Kalede yön bulma + NPC başlıkları | E1 E2 | Sonnet | medium | 120K | ★★★★★ |
+| 4 | ✅ **K4** Envanter + sekmeli ayarlar | E6 P2 P3 P4 P6 E7 P13 | Sonnet | high | 250K | ★★★★★ |
+| 5 | 🟡 **K5** Performans + denge doğrulama | B21 B22 B23 B24 B25 B27 B35 C39 C40 C42 | Sonnet | medium | 220K | ★★★★ |
+| 6 | 🟡 **K6** Bildirim/Kodeks/Beceri paneli + İngilizce | P10 P9 P8 P15 B28 B29 B30 | Sonnet | medium | 220K | ★★★ |
+| 7 | ✅ **K7** Silah tutuşu ve duruş | E3 D55 | Opus | high | 200K | ★★★★ |
 | 8 | **K8** Kayıt/online sağlamlık + oynanış | B31 B32 B33 B34 C36 C37 C43 C41 C44 C45 C46 C47 C48 | Sonnet | high | 400K | ★★★ |
 | 9 | **K9** Panel kabuğu + kod sağlığı + three.js r160 | E8 P14 C49 C50 D56 | Opus | high | 450K | ★★ |
 | 10 | **K10** Üs baskını, TURN, büyük dünya, iOS | D57 D58 D59 D60 | Opus | xhigh | 600K | ★★ |
@@ -414,8 +442,8 @@ Yürütme sırası (önce bunlar, sonra aşağıdaki A grubu): **E1 → E2 → E
 | 2 | `99zzz_fx13.js` içindeki `FX13.live` sayacı hem `addFx` güncellemesinde hem `setInterval` ile değişiyor. Yalnız `setInterval` sayımı kalsın, güncellemedeki azaltmayı sil. | `99zzz_fx13.js` | Uzun savaşta efekt sayısı 70'te takılı kalmıyor |
 | 3 | `assets/tex/sx_*` (150 dosya, kullanılmayanlar) içinden kodda (`grep "sx_"`) geçmeyenleri sil; geçenleri bırak. | `assets/tex` | Derleme ve oyun hatasız, depo küçüldü |
 | 4 | `assets/tex/em_*` ve `n*_*` arasında kodda hiç geçmeyenleri listele ve sil (`n13_avg.json` hariç). | `assets/tex` | Aynı |
-| 5 | `docs/YAPILACAKLAR.md` üst özetine "Doku ve efekt katmanı" ve "PROMPTS60" bağlantısını ekle; Kalanlar bölümünü bu listeye yönlendir. | docs | Belge güncel |
-| 6 | `docs/EKSIKLER.md` durum tablosunda madde 9 (three.js) "✅ r147" yap; madde 38 (ses) "✅ CC0 Kenney + açık dünya müziği", madde 40 (yerelleştirme) "🟡 İngilizce arayüz/veri; hikâye metinleri TR" yap. | docs | Tablo doğru |
+| 5 | `docs/arsiv/YAPILACAKLAR.md` üst özetine "Doku ve efekt katmanı" ve "PROMPTS60" bağlantısını ekle; Kalanlar bölümünü bu listeye yönlendir. | docs | Belge güncel |
+| 6 | `docs/arsiv/EKSIKLER.md` durum tablosunda madde 9 (three.js) "✅ r147" yap; madde 38 (ses) "✅ CC0 Kenney + açık dünya müziği", madde 40 (yerelleştirme) "🟡 İngilizce arayüz/veri; hikâye metinleri TR" yap. | docs | Tablo doğru |
 | 7 | Ayarlar paneline eklenen tüm "Açık/Kapalı" satırlarını (`99zzz_*` setHTML sarmalayıcıları) tek bir "Görsel" alt başlığı altında topla (yalnız HTML sıralaması; davranış değişmez). | `99zzz_*` setHTML | Ayarlar düzenli |
 | 8 | İngilizce modda Ayarlar'daki yeni satırların Türkçe kalan metinlerini `EN12D.ui` sözlüğüne ekle (Çizim dokular, Efekt dokuları, Karakter fiziği, Klasik can/mana çubuğu…). | `99zzz_i18n12.js` | `?lang=en` Ayarlar tamamen İngilizce |
 | 9 | `tools/qa.py` sonunda `ERR10` içeriğini ve konsol hata sayısını yazdır; 0 değilse çıkış kodu 1 olsun. | `tools/qa.py` | Hata varsa QA kırmızı |

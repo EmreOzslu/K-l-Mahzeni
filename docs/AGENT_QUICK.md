@@ -12,7 +12,8 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 5. **Gerçek cihaz ölçümü** olmadan "60 FPS" deme; yazılım çizici yalnız göreli (regresyon) kapısıdır, gerçek FPS'i garanti etmez. Doğrulanmadıysa açıkça "gerçek cihazda ölçülmedi" yaz.
 
 ## Görev nasıl başlar (en ucuz yol)
-1. Kullanıcı bir parça adı verdiyse (önce revize `R1`…`R4`; `K1`…`K14`, eski `H1`, `S2`…): `python3 tools/kx.py pk K1` → paketin tüm görevleri tam metinle. Başka bir şey okumana gerek yok.
+0. Ne yapılacağı belirsizse: `python3 tools/kx.py plan` → `docs/PLAN.md` (durum, sıradaki iş, bekleyen hatalar; tek plan kaynağı).
+1. Kullanıcı bir parça adı verdiyse (önce revize `R1`…`R4`; `K1`…`K14`, eski `H1`, `S2`…): `python3 tools/kx.py pk R1` → paketin tüm görevleri tam metinle. Başka bir şey okumana gerek yok.
 2. Tek görev: `python3 tools/kx.py t A12 E6`.
 3. Kodu bul: `python3 tools/kx.py d killEnemy` (tanım + tüm sarmalayıcılar), `python3 tools/kx.py g 'desen' [-f dosya] [-w 60]` (kesik bağlamlı arama).
 4. Satırı oku: `python3 tools/kx.py s src/js/07_combat.js:204@1500` (satırın o ofsetten 600 karakterlik dilimi, `;` ile bölünmüş).
@@ -22,7 +23,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 ## Token kuralları
 - **Kod satırları çok uzun** (1600+ satır >2 KB). `Read`'i tüm dosyaya, `cat`/düz `grep`'i src/js'e uygulama → `kx.py g` / `kx.py s` kullan.
 - `index.html` (3 MB derleme çıktısı) ve gömülü veri modülleri (`01b,01c,03b,09a,49z,58,59,59b`) `.ignore`'da; onları asla okuma.
-- `docs/EKSIKLER.md` (150 KB), `YAPILACAKLAR.md` (44 KB), `CHANGELOG.md` okunmaz; gerekirse `grep -n` ile tek madde.
+- `docs/arsiv/` (EKSIKLER 150 KB, YAPILACAKLAR 44 KB) ve `CHANGELOG.md` okunmaz; gerekirse `grep -n` ile tek madde.
 - Ekran görüntüsünü yalnız görsel iş gerektiriyorsa al, ölçek 1. Duruş/tutuş yakın çekimi: `python3 tools/pose.py sovalye sword great --dun` (KM_HL=1 silahı pembe boyar, KM_CB=1 savaş duruşu, `--act swing@.5`), şerit: `tools/montage.py`. QA çıktısını kendin okuma, `ship.sh` özetler.
 - Bir paketi bitirince durma noktası: kısa Türkçe özet (ne yapıldı / doğrulanmadı) + commit kimliği.
 
@@ -51,8 +52,8 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 - Modül → iş: `python3 tools/kx.py m 'anahtar'` (docs/MODULES.md'den satır).
 - Sarmalama zinciri: `docs/HOOKS.md` (`python3 tools/hooks.py` üretir) — yalnız ilgili fonksiyon satırını `grep`le.
 - Mimari/karar/öğrenilenler: `docs/HANDOFF.md` §4 (kurallar), §7 (kararlar), §8 (bilinen sorunlar), "Öğrenilenler" başlıkları.
-- İş listesi ve paketler: `docs/PROMPTS60.md` (kartı `kx.py pk` verir).
+- Plan: `docs/PLAN.md`. Görev metinleri: `docs/PROMPTS60.md` (kartı `kx.py pk` verir).
 - Tasarım dili: karanlık fantezi; Cinzel; altın `#ffe0a8`, kahve `#c8b090`, vurgu `#7fe0ff`; mobil HUD sade, öğeler üst üste binmez.
 
 ## Model seçimi (Emre'nin bütçesi)
-Haiku: H paketleri, tek dosyalık net düzeltmeler. Sonnet: S paketleri, birkaç modüllü özellikler. Opus: O paketleri (animasyon, shader, mimari). Görevin ötesine geçme; büyük yeniden yazım sorulmadan yapılmaz.
+Model ve çaba her parça için `docs/PLAN.md` tablosunda. Kaba kural: Haiku tek dosyalık net düzeltme, Sonnet birkaç modüllü özellik, Opus animasyon/shader/mimari. Görevin ötesine geçme; büyük yeniden yazım sorulmadan yapılmaz.

@@ -4,10 +4,11 @@
 Kaynak satırları çok uzun (1600+ satır >2000 karakter), düz grep tüm satırı basar.
 Bu araç yalnız eşleşmenin çevresini, dosya:satır ile verir; veri dosyalarını (ses/görsel base64) atlar.
 
+  kx.py plan                                        tek sayfa plan: durum, sıradaki iş, bekleyen hatalar (docs/PLAN.md)
   kx.py g  DESEN [-w 80] [-n 40] [-f dosya_parcasi]   regex ara, ±w karakter bağlam, en çok n sonuç
   kx.py d  AD                                       AD nerede tanımlı + kimler sarmalıyor/üzerine yazıyor
   kx.py s  DOSYA:SATIR [-c 600] [-o ofset]           o satırın bir dilimini ';' ile bölerek göster
-  kx.py pk PAKET                                    paket kartı: PROMPTS60'tan paketin görevleri tam metin (ör. H1, S2, O1)
+  kx.py pk PAKET                                    paket kartı: PROMPTS60'tan paketin görevleri tam metin (ör. K7; eski H1, S2)
   kx.py t  KOD...                                   tek görev(ler)in tam satırı (ör. A12 B21 E6 P3)
   kx.py m  DESEN                                    modül haritasından eşleşen dosyalar (docs/MODULES.md)
 """
@@ -93,11 +94,11 @@ SEC = {'A': (1, 20), 'B': (21, 35), 'C': (36, 50), 'D': (51, 60)}
 def task(code):
     code = code.strip()
     L, num = code[0], code[1:]
-    for l in (rows() if L in 'EPIY' else rows(True)):
+    for l in (rows() if L in 'EFPIY' else rows(True)):
         cells = [x.strip() for x in l.split('|')[1:]]
         if not cells:
             continue
-        if L in 'EPIY' and cells[0] == code:
+        if L in 'EFPIY' and cells[0] == code:
             return l.rstrip()
         if L in SEC and cells[0] == num:
             return f'{code}: ' + l.rstrip()
@@ -106,7 +107,7 @@ def task(code):
 
 def expand(spec):
     out = []
-    for m in re.finditer(r'([ABCDEPIY])(\d+)(?:[–-]\1?(\d+))?', spec):
+    for m in re.finditer(r'([ABCDEFPIY])(\d+)(?:[–-]\1?(\d+))?', spec):
         L, a, b = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
         out += [f'{L}{i}' for i in range(a, b + 1)]
     return list(dict.fromkeys(out))
@@ -127,7 +128,7 @@ def pkg(a):
             for c in codes:
                 print('-', task(c))
             return
-    print('paket bulunamadı; docs/PROMPTS60.md "Ekonomik paketler" tablosuna bak')
+    print('paket bulunamadı; durum için: kx.py plan (docs/PLAN.md)')
 
 
 def mods(a):
@@ -142,7 +143,8 @@ def main():
     if not a or a[0] in ('-h', '--help'):
         print(__doc__); return
     cmd, rest = a[0], a[1:]
-    {'g': grep, 'd': define, 's': show, 'pk': pkg, 'm': mods,
+    {'plan': lambda r: print(open(os.path.join(ROOT, 'docs', 'PLAN.md'), encoding='utf-8').read()),
+     'g': grep, 'd': define, 's': show, 'pk': pkg, 'm': mods,
      't': lambda r: [print(task(c)) for c in r]}[cmd](rest)
 
 

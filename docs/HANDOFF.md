@@ -6,8 +6,8 @@ Sürüm: **Alfa 1.2** (+ sürüm numarası artırılmadan yapılan düzeltmeler,
 | Belge | Ne için |
 |---|---|
 | `docs/HANDOFF.md` | (bu dosya) mimari, iş akışı, kurallar, kararlar |
-| `docs/YAPILACAKLAR.md` | öncelikli yol haritası (P0–P3), kabul ölçütleri, ✅/🟡/⬜ durumları |
-| `docs/EKSIKLER.md` | 50 maddelik eksik analizi (mimari, performans, görsel, denge, içerik, mobil, online) |
+| `docs/arsiv/YAPILACAKLAR.md` | öncelikli yol haritası (P0–P3), kabul ölçütleri, ✅/🟡/⬜ durumları |
+| `docs/arsiv/EKSIKLER.md` | 50 maddelik eksik analizi (mimari, performans, görsel, denge, içerik, mobil, online) |
 | `docs/MODULES.md` | 144 modülün tek satırlık haritası (otomatik üretilir) |
 | `docs/CHANGELOG.md` | sürüm notları (oyun içi "Yenilikler"den otomatik üretilir) |
 | `docs/FIRESTORE_RULES.md` | Firebase güvenlik kuralları, kopyala-yapıştır |
@@ -102,11 +102,11 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - Devasa (çok kısımlı) katlarda biyom süsü yok.
 - İlk birkaç saniye bazı sesler yedek sentezle çalar.
 - Artifact görüntüleyicisinde indirme linkleri çalışmaz (GitHub sürümü etkilenmez).
-- **Safari'de müzik sesi sorunu bildirildi** (belirti belirsiz; `76_r1.js` MediaElementSource zinciri şüpheli) → `docs/YAPILACAKLAR.md` B maddesi. Mobil HUD düğmelerinin panel üstünde pırpırı → A maddesi.
+- **Safari'de müzik sesi sorunu bildirildi** (belirti belirsiz; `76_r1.js` MediaElementSource zinciri şüpheli) → `docs/arsiv/YAPILACAKLAR.md` B maddesi. Mobil HUD düğmelerinin panel üstünde pırpırı → A maddesi.
 
 ## 9. Sürüm numarası artırılmadan yapılanlar (1.0.7 sonrası)
 - 1.0.7 notlarına sonradan eklenenler: kumanda donması, arena vekil zombisi, bildirim katmanları/Rally Ping (`99h_ntf10`), ışık harmanlaması (`99f_light10`), dikey şerit (`99g_port10`), TV (`99d_tv10`), hata düzeltmeleri (`99e_fix10`), genişletilmiş STUN.
-- Güncel durum ve sıralı kalanlar: `docs/YAPILACAKLAR.md` en üstteki **Durum özeti**.
+- Güncel durum, sıradaki iş ve bekleyen hatalar: `docs/PLAN.md` (tek plan kaynağı).
 
 ### 1.0.7'de öğrenilenler (sonraki yapay zekâ için)
 - **Kalite yöneticisi tuzağı:** `FGOV.base`'i renderer'dan okumak, düşük kademede her `resize`'da DPR'ı üst üste küçültüyordu. Taban hep `dprBase10()`.

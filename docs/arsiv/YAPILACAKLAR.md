@@ -6,8 +6,8 @@ Neden ve nasıl ayrıntısı için `docs/EKSIKLER.md` (50 madde, numaralı).
 **Devralınan yeni notlar (A–G) en üstteki "P0 — Acil" ve "Yeni maddeler" bölümlerinde; A, B ve C önce yapılır.**
 
 
-> **Sıradaki işler:** [`docs/PROMPTS60.md`](PROMPTS60.md) — 10 parça (K1–K10), ucuz ve gerekliden pahalı ve gereksize doğru sıralı. Art/doku işleri (⏸) bekletiliyor.
-> **Doku ve efekt katmanı:** ayrıntı için [`docs/HANDOFF.md`](HANDOFF.md) → "Doku ve efekt katmanı (son durum)".
+> **Sıradaki işler:** [`docs/PROMPTS60.md`](../PROMPTS60.md) — 10 parça (K1–K10), ucuz ve gerekliden pahalı ve gereksize doğru sıralı. Art/doku işleri (⏸) bekletiliyor.
+> **Doku ve efekt katmanı:** ayrıntı için [`docs/HANDOFF.md`](../HANDOFF.md) → "Doku ve efekt katmanı (son durum)".
 
 ## ⭐ Durum özeti · Alfa 1.2 (önce bunu oku)
 
