@@ -2,6 +2,27 @@
 
 Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı güncelle. Ayrıntılar yalnız gerektiğinde: görev metni `python3 tools/kx.py pk K7`, eski analizler `docs/arsiv/`.
 
+## 0 · 🔴 KIRMIZI · EN ÖNCELİKLİ YAPILACAKLAR
+
+**FPS sorunu (birincil):** Chrome'da kare hızı 15 FPS'e kadar düşüyor, sık FPS droplar oluyor. Kural: **oyun ne olursa olsun 60 FPS üstünde sabit kalacak.** Bu iş bitmeden K11 (Alfa 1.3) ve diğer yeni özellikler başlamaz; FPS düşüren hiçbir değişiklik commit edilmez.
+
+**Neden şimdi:** `tools/perf.py` yazılım çizici kullanır, yalnızca göreli kıyas verir; gerçek FPS'i ölçmez. Gerçek ölçüm olmadan "düzeldi" denmez (`docs/AGENT_QUICK.md` kuralı).
+
+**Adımlar (sırayla):**
+1. **Gerçek ölçüm:** Chrome DevTools Performance (veya `chrome://tracing`) ile sorunlu sahneyi kaydet: kale, zindan, hangi bölge, hangi cihaz/tarayıcı sürümü, kalite ayarları (`TX12.q`, `FX13.max`, DPR). Kare başına süre dökümü: JS mi, çizim çağrısı mı, GC mi, DOM yazımı mı.
+2. **Şüpheliler (kodla doğrula, varsayma):**
+   - `XTICK` içinde her karede çalışan pahalı döngüler ve gereksiz tarama.
+   - Kare başına `new`, büyük dizi veya materyal/doku oluşturma (önbelleksiz).
+   - DOM'a her karede yazma (HUD, sayaç, ipucu).
+   - Çok sayıda dinamik ışık, pahalı shader veya post-process; piksel başına doku okuma sayısı.
+   - Kare süresini bozan ağ veya zamanlayıcı kaynaklı takılmalar (online).
+   - Harita yükleme sırasında ana iş parçacığını uzun süre bloke eden kod.
+3. **Düzeltme sırası:** kare süresinde en büyük payı alan kalemden başla. Her düzeltmeden sonra aynı sahnede tekrar ölç.
+4. **Kalite kademeleri:** `fgApply` (`69_fps.js`) ile LOW kalitede 60 FPS hedefi sabit tutulur; MID ve yüksek kalitede görsel kayıp en aza indirilir.
+5. **Kabul:** Chrome'da (gerçek cihaz) kale ve zindanda 60 FPS üstü, belirgin drop yok. Ölçüm tablosu (önce/sonra) bu bölüme yazılır.
+
+**Sorumluluk:** Ölçümü Emre'nin cihazında yapılacak; ben kodu okuyup düzeltmeleri hazırlarım, ama gerçek FPS'i kendi ortamımda doğrulayamam. Doğrulanmadıysa commit mesajında açıkça "gerçek cihazda ölçülmedi" yazılır.
+
 ## 1 · Durum (2 Aralık 2026 · Alfa 1.2)
 | Parça | Konu | Durum | Model · çaba |
 |---|---|---|---|
@@ -25,6 +46,8 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 | 3 | **R3** Arayüz cilası | para ipucu (5), font + karakter yaratma (7), panel kabuğu, z-index, pasif ağaç rengi (F12), oturum hedefleri (F20), İngilizce | Sonnet · high | 450K | ⬜ |
 | 4 | **R4** Zindan atmosferi + içerik | void masking + fener havuzu (F1–F2), elit kimliği (F3), biyom (F4), kırılabilir (F5), sürü YZ (F6), unique (F11), sunak (F13), olaylar (F16), denge ölçümü | Sonnet · high | 450K | ⬜ |
 Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_FIKIRLER.md` (F1–F20; ⏸ F8 F14 F17 dışarıda). R'ler bitince K8 → K9 → K10 → K11–K14.
+- **Dövüş parçalanması, saplı oklar, sınıf postürü (K12 adayı, BEKLİYOR)**: `docs/FIKIR_DOVUS_POSE.md`. Yalnız 🔴 FPS işi bitince başlar; kalıcı izler ve postür yüksek risk.
+- **DI1…DI6 (Diablo Immortal esinli 50 özellik, BEKLİYOR)**: `docs/FIKIR_DI50.md`; paket sırası, düzeltmeler ve her pakette aynı kalan 20 cümlelik ana prompt orada. İlk paket önerisi DI1 (#7 #14 #17 #20 #44).
 
 ## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
 | # | Sorun | İpucu |
