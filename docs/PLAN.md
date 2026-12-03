@@ -21,7 +21,7 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 | Sıra | Paket | İçerik | Model · çaba | ~Token | Durum |
 |---|---|---|---|---|---|
 | 1 | **R1** Hata avı + Safari + kayıt | bekleyen hatalar 1–4, 6 + Safari müziği + kumanda geçişi (F19) + yedekler | Opus · high | 350K | ⬜ |
-| 2 | **R2** Dövüş hissi | sınıf duruşları (8), 2H kalkan, mükemmel kaçınma (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), takla, saldırı eğrileri | Opus · high | 400K | ⬜ |
+| 2 | **R2** Dövüş hissi | sınıf duruşları (8), 2H kalkan, mükemmel kaçınma (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), takla, saldırı eğrileri | Opus · high | 400K | 🟡 `89db983` (gerçek cihazda ölçülmedi; yalnız savaş duruşu görsel doğrulandı) |
 | 3 | **R3** Arayüz cilası | para ipucu (5), font + karakter yaratma (7), panel kabuğu, z-index, pasif ağaç rengi (F12), oturum hedefleri (F20), İngilizce | Sonnet · high | 450K | ⬜ |
 | 4 | **R4** Zindan atmosferi + içerik | void masking + fener havuzu (F1–F2), elit kimliği (F3), biyom (F4), kırılabilir (F5), sürü YZ (F6), unique (F11), sunak (F13), olaylar (F16), denge ölçümü | Sonnet · high | 450K | ⬜ |
 Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_FIKIRLER.md` (F1–F20; ⏸ F8 F14 F17 dışarıda). R'ler bitince K8 → K9 → K10 → K11–K14.
