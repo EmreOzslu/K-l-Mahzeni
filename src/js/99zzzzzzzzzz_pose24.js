@@ -10,3 +10,6 @@ XTICK.push(()=>{try{if(!P||!P.rig||P.dead)return;const now=performance.now();
  if(!(P.roll>0)&&!P.leap){const R=P.rig,B=R.body,C=R.chest;if(B){if(B.rotation.x)B.rotation.x=0;if(B.scale.x!==1||B.scale.y!==1)B.scale.set(1,1,1);if(Math.abs(B.rotation.z)>.2)B.rotation.z=Math.sign(B.rotation.z)*.2;}
   if(C&&Math.abs(C.rotation.z)>.3)C.rotation.z=Math.sign(C.rotation.z)*.3;
   if(R.root&&(R.root.rotation.x||R.root.rotation.z)){R.root.rotation.x=0;R.root.rotation.z=0;}}}catch(e){}});
+/* Ön eğilme sınırı (kahraman): animasyonlarda chX 0,85'e (zemin/balyoz/yere vuruş) ve duruş tabanı 0,45 üstüne eklendiğinde
+   üst gövde ~60° öne yatıyordu; tepeden bakan kamerada karakter yatmış görünüyordu. Her kare chest.x ±0,5 ile sınırlanır. */
+{const _ar=animRig;animRig=function(r,dt,s){const ret=_ar.apply(this,arguments);try{if(r&&r.hero10&&r.chest){const c=r.chest.rotation;if(c.x>.5)c.x=.5;else if(c.x<-.5)c.x=-.5;}}catch(e){}return ret;};}
