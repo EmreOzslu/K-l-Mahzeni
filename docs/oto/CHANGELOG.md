@@ -2,6 +2,16 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.3 · Yükseliş Yolları
+
+- **48 yükseliş yolu** · Her sınıfa 6 yol: 50. seviyede iki yoldan birini seçersin, 100. seviyede seçtiğin yolun iki ilahlığından biri seni bekler. Seçim, sinematik bir yol ayrımı anıyla gelir.
+- **Yol becerileri** · Her yolun 3 aşamalı kendi kombo becerisi, her ilahlığın 4 aşamalı ilahi nihai becerisi; temel saldırının son vuruşunda yol renginde bitirici, öldürmelerle tetiklenen yol imzası (fırtına, kan emme, boşluk, kırık cam…).
+- **Yol görevleri ve eşyaları** · Her yol ve ilahlık için 3 adımlı görev zinciri; yola özel eşsiz eşya görev ödülü olarak verilir, patronlardan da düşer. İlahlık için önce yol zincirini bitir.
+- **İlahlık görünümü** · Başının üstünde dönen taç ve hâle, çift aura halkası, ağır ama havuzlu efekt katmanı; arkadaşların online'da da görür.
+- **Sakin başlangıç** · 1–49. seviyede vuruş efektleri ve sarsıntı daha sade; görkem yol ve ilahlıkla gelir.
+- **Gelişim → Yükseliş** · 48 kartlı yol ağacı (temel → 2 yol → 4 ilah, seçilen dal altın), 8 sınıfın önizlemesi, görev ilerlemesi; yol/ilahlık altınla sıfırlanabilir. İngilizce desteği.
+- **Performans** · Çizim çağrısı azaltma ve ilk çizim takılması düzeltmesi (FPS17).
+
 ## Alfa 1.2 · Ocak, Uber ve Çizim İkonlar
 
 - **Çizim ikonografi** · Tüm eşya, beceri, sınıf amblemi, para, malzeme, görev işareti, patron portresi ve dünya haritası elde çizilmiş görsellerle; eşyalar kademe, türev (Kadim/Kararmış/Külden) ve nadirliğe göre renk alır. Ayarlardan vektör ikonlara dönülebilir.

@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-210 fonksiyon sarılıyor, toplam 766 sarmalayıcı.
+212 fonksiyon sarılıyor, toplam 769 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -94,6 +94,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `proStart10` | 99k_prolog10.js | 3 | 99p_sfx10 → 99zzz_content12 → 99zzz_v12 |
 | `uCast` | 07d_extra.js | 2 | 13_content → 15_big |
 | `skillsHTML` | 09_ui.js | 2 | 13_content → 39_wave3 |
+| `eqSig` | 10_main.js | 2 | 13_content → 99zzzzzz_yol18 |
 | `cellHTML` | 09_ui.js | 2 | 14_more → 15_big |
 | `enterKuyu` | 13_content.js | 2 | 14_more → 21_fun2 |
 | `uActive` | 07d_extra.js | 2 | 15_big → 18_km2 |
@@ -131,7 +132,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `mUpdate` | 07c_mastery.js | 1 | 13_content |
 | `uStats` | 07d_extra.js | 1 | 13_content |
 | `openGuardChest` | 08_events.js | 1 | 13_content |
-| `eqSig` | 10_main.js | 1 | 13_content |
 | `netTick` | 12_net.js | 1 | 13_content |
 | `skillBtnHTML` | 09b_hud.js | 1 | 14_more |
 | `mmX` | 14_more.js | 1 | 15_big |
@@ -234,6 +234,8 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `mOnCombo` | 07c_mastery.js | 1 | 99zzzzzz_yol18 |
 | `vfxLv10` | 99_vfx10.js | 1 | 99zzzzzz_yol18 |
 | `pasHTML` | 09_ui.js | 1 | 99zzzzzz_yol18 |
+| `netLook` | 12_net.js | 1 | 99zzzzzz_yol18 |
+| `netBuildRemote` | 12_net.js | 1 | 99zzzzzz_yol18 |
 | `outline` | 17_gfx.js | 1 | 99zzzzzzz_fps17 |
 | `ghostOf` | 07c_mastery.js | 1 | 99zzzzzzz_fps17 |
 | `decal` | 03_engine.js | 1 | 99zzzzzzz_fps17 |

@@ -1689,3 +1689,4 @@ body.ml17 #alfa{visibility:hidden}
 #mythfx img.y18rv{display:block;margin:0 auto 8px;width:clamp(90px,14vw,150px);border-radius:10px;border:2px solid #ffe0a8;box-shadow:0 0 40px #ffb040}
 #y18fl{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(circle,var(--c) 0,transparent 70%)}
 #y18fl.on{animation:y18f 1.2s ease-out}@keyframes y18f{0%{opacity:.85}100%{opacity:0}}
+.y18rs{margin-top:6px}
