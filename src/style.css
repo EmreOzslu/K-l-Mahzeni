@@ -1760,3 +1760,7 @@ body.pan14 :is(#hud,#touch,#joy,#labels,#mmw,#msgs,#bb,#streak,#ctx,#info,#drw10
 .dc14 i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff5a3a,#b0201a)}
 .dc14 b{text-align:right;color:#ffb090;font-weight:600}
 .dtip14{margin:6px 0 0;font-size:13px;color:#ffe0a8;line-height:1.35}
+/* UI20: basış geri bildirimi + ayar onayı */
+.prs20{filter:brightness(1.35);transform:scale(.96);transition:transform .08s,filter .08s}
+#st20{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);z-index:5;pointer-events:none;opacity:0;padding:5px 12px;border-radius:14px;background:rgba(20,14,8,.94);border:1px solid #c89a50;color:#ffe0a0;font:700 12.5px 'Alegreya Sans',sans-serif;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s,transform .15s}
+#st20.on{opacity:1;transform:translate(-50%,0)}

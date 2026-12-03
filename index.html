@@ -1775,6 +1775,10 @@ body.pan14 :is(#hud,#touch,#joy,#labels,#mmw,#msgs,#bb,#streak,#ctx,#info,#drw10
 .dc14 i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff5a3a,#b0201a)}
 .dc14 b{text-align:right;color:#ffb090;font-weight:600}
 .dtip14{margin:6px 0 0;font-size:13px;color:#ffe0a8;line-height:1.35}
+/* UI20: basış geri bildirimi + ayar onayı */
+.prs20{filter:brightness(1.35);transform:scale(.96);transition:transform .08s,filter .08s}
+#st20{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);z-index:5;pointer-events:none;opacity:0;padding:5px 12px;border-radius:14px;background:rgba(20,14,8,.94);border:1px solid #c89a50;color:#ffe0a0;font:700 12.5px 'Alegreya Sans',sans-serif;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s,transform .15s}
+#st20.on{opacity:1;transform:translate(-50%,0)}
 
 </style>
 </head>
@@ -9851,9 +9855,9 @@ for(let i=0;i<4;i++)$('#f'+i).addEventListener('pointerdown',e=>{e.preventDefaul
 $('#oH').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(0);});$('#oM').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(1);});
 $('#ctx').addEventListener('pointerdown',e=>{e.preventDefault();const it=nearestInter();if(it)it.act();});
 $('#bMnt').onclick=()=>{if(P.mount)toggleMount();else msg('Önce ahırdan bir binek al');};
-$('#bInv').onclick=()=>togglePanel('inv');$('#upq').onclick=()=>{smartEquip();$('#upq').classList.remove('on');};$('#pka').onclick=pickAll;$('#bNet').onclick=()=>togglePanel('net');$('#bSk2').onclick=()=>togglePanel('skills');$('#bPas2').onclick=()=>togglePanel('pas');$('#bSk').onclick=()=>togglePanel('skills');$('#bPas').onclick=()=>togglePanel('pas');$('#bSet').onclick=()=>togglePanel('set');$('#pClose').onclick=closePanel;
+$('#bInv').onclick=()=>togglePanel('inv');$('#upq').onclick=()=>{smartEquip();$('#upq').classList.remove('on');};$('#pka').onclick=pickAll;$('#bNet').onclick=()=>togglePanel('net');$('#bSk2').onclick=()=>togglePanel('skills');$('#bPas2').onclick=()=>togglePanel('pas');$('#bSk').onclick=()=>togglePanel('skills');$('#bPas').onclick=()=>togglePanel('pas');$('#bSet').onclick=()=>togglePanel('set');$('#pClose').onclick=()=>closePanel();
 $('#bFs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}};
-$('#bRes').onclick=respawn;$('#bCk').onclick=()=>{const f=+$('#bCk').dataset.f||1;respawn();enterFloor(f);};
+$('#bRes').onclick=()=>respawn();$('#bCk').onclick=()=>{const f=+$('#bCk').dataset.f||1;respawn();enterFloor(f);};
 function flask(i){if(P.dead||P.fl[i]<1)return;if(i===0&&P.hp>=ST.maxHp-1&&P.hot<=0)return;P.fl[i]--;sfx('pick');if(i===0){P.hot=1.2;P.hotA=ST.maxHp*flaskHeal()/1.2;P.ail.ign=0;}else{P.mot=1.2;P.motA=(ST.rage?50:ST.maxMp*.6)/1.2;P.ail.chill=0;}
  sparks(P.x,1,P.z,i?[[.4,.6,1]]:[[1,.3,.3]],14,2,.6,.1,-1);flaskFx(i);sfx('drink');uFlask(i);ringFx(P.x,P.z,i?0x4a8aff:0xff3a30,.3,1.6,.5);}
 
@@ -9893,7 +9897,7 @@ function updatePlayer(dt){const K=INP.keys;
  else if(P.roll>0){P.roll-=dt;const rk=Math.max(0,Math.min(1,1-P.roll/.34));const rv=rk<.8?1.12:lerp(1.12,.42,(rk-.8)/.2);const rs=13*ST.rollDist*(hasM('ghost')?1.15:1)*rv;moveEnt(P,P.rdx*rs*dt,P.rdz*rs*dt,.3);{const B=P.rig.body,Y=P.rig.yaw;if(P.rig.gm){B.rotation.x=0;Y.position.y=Math.sin(rk*Math.PI)*.12;Y.position.x=0;Y.position.z=0;}else{const a=rk*Math.PI*2,h=.72,tk=Math.sin(rk*Math.PI);B.rotation.x=a;B.scale.set(1,1-.22*tk,1-.12*tk);const f=-h*Math.sin(a),yr=Y.rotation.y;Y.position.set(Math.sin(yr)*f,0,Math.cos(yr)*f);try{P.rig.root.updateMatrixWorld(true);if(!RLB)RLB=new THREE.Box3();RLB.setFromObject(B);const gy=P.rig.root.position.y||0;Y.position.y=Math.max(0,gy-RLB.min.y+.01)+tk*.06;}catch(e){}}}
   if(ST.asp.alevizi&&chance(.4))hazard({x:P.x,z:P.z,r:.6,t:2.5,s:Object.assign(skillInst(P.load[0]||CLASSES[P.cls].load[0]),{}),mult:ST.asp.alevizi/100,own:'p',kind:'fire'});
   if(P.roll<=0){P.rig.body.rotation.x=0;P.rig.yaw.position.set(0,0,0);P.rig.body.scale.set(1,1,1);if(ST.rollDmg)buff('golge',2,'Gölge Takla','#b090ff');}}
- else if(spd>0&&(INP.mv.x||INP.mv.z)){moveEnt(P,INP.mv.x*spd*dt,INP.mv.z*spd*dt,.3);if(P.busy<=0&&!P.whirl&&!INP.padAim&&!(INP.mAim&&(INP.mDown||INP.rDown)))P.face=Math.atan2(INP.mv.x,INP.mv.z);P.moving=spd;
+ else if(spd>0&&(INP.mv.x||INP.mv.z)){moveEnt(P,INP.mv.x*spd*dt,INP.mv.z*spd*dt,.3);if(P.busy<=0&&!P.whirl&&!INP.padAim&&!(INP.mAim&&(INP.mDown||INP.rDown)))P.face=cmbFace23(INP.mv.x,INP.mv.z);P.moving=spd;
   P.stepT-=dt*spd;if(P.stepT<=0){P.stepT=P.riding?1.6:1.5;sfx(P.riding?'gallop':'step');if(P.riding&&P.mount==='aygir')for(let i=0;i<3;i++)PA.emit(P.x+R(-.3,.3),.2,P.z+R(-.3,.3),0,R(.5,1.5),0,R(.4,.8),R(.15,.3),pick(C_FIRE),-.3,1,-.4);}}
  else P.moving=0;
  if(P.whirl){const w=P.whirl;w.t-=dt;w.tick-=dt;P.rig.yaw.rotation.y+=dt*18;if(w.tick<=0){w.tick=.22;sfx('swing');hitArea(P.x,P.z,w.r,w.s,1,{kb:1.5});const g=new THREE.Mesh(FXG.ring,fadeMat(ELFX[w.s.sk.el],.5));g.rotation.x=-Math.PI/2;g.position.set(P.x,.7,P.z);addFx(g,.2,(o,k)=>{o.scale.setScalar(w.r*(.7+k*.4));o.material.opacity=.5*(1-k);});}if(w.t<=0)P.whirl=null;}
@@ -19434,6 +19438,62 @@ function hitFx18(e,s,o){if(LOW&&chance(.5))return;if(!fxBudget18())return;const 
 {const _dh=dealHit;dealHit=function(e,s,mult,o){const r=_dh.apply(this,arguments);try{if(r>0&&e&&s)hitFx18(e,s,o||{});}catch(err){}return r;};}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{fire18();struct18();setTimeout(()=>{fire18();struct18();},700);}catch(err){}return r;};}
 XTICK.push(dt=>{FX18.last+=dt;if(FX18.last<1.5)return;FX18.last=0;try{fire18();}catch(err){}});
+
+/* ================= UI20 · Panel düğmeleri: basış kesin işlesin, etkisi görünsün; HUD geri gelsin =================
+   1) İstemsiz tıklama koruması (68_guard) panel açıldıktan sonraki ilk 550 ms'deki HER dokunuşu yutuyordu → hızlı basışlar "etkisiz".
+      Yeni kural: yalnız panel açılmadan ÖNCE başlamış basış (paneli açan dokunuşun hayalet tıklaması) yutulur; panel açıkken başlayan basış hemen işler.
+   2) Her basışta düğme kısa bir "basıldı" parlaması alır (iOS'ta :active da çalışır).
+   3) Ayarlarda değişiklik → panelin altında "✓ Ayar: yeni değer" onayı (1,4 sn).
+   4) Panel kapandığı hâlde HUD gizli kalırsa (body.pan14 / pnlo10 takılı) yarım saniyede bir onarılır; ✕ ve Yeniden Doğ artık sarmalanmış fonksiyonları çağırır (10_main).
+   Kare maliyeti yok: olaylar + 500 ms'lik tek sınıf denetimi. */
+const UI20={pd:-1e9,ghost:350,fresh:90};
+gBlocked=function(t){const el=t&&t.closest&&t.closest(GSEL);if(!el)return false;const s=GSHOW.get(el);if(s==null){gScan();return false;}
+ const now=performance.now(),ty=(window.event&&window.event.type)||'';
+ if(ty==='pointerdown'||ty==='touchstart'||ty==='mousedown'){if(now-s<UI20.fresh)return true;UI20.pd=now;return false;}
+ if(UI20.pd>=s)return false;return now-s<UI20.ghost;};
+try{addEventListener('touchstart',()=>{},{passive:true});}catch(e){}
+document.addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('button,.btn,.tab,.card,[data-tier],[data-tab]');if(!b||b.disabled)return;
+ b.classList.remove('prs20');void b.offsetWidth;b.classList.add('prs20');clearTimeout(b._p20);b._p20=setTimeout(()=>b.classList.remove('prs20'),220);},true);
+/* ayar onayı */
+function setLbl20(b){try{let row=b.parentElement;for(let k=0;row&&row.id!=='pBody'&&k<4;k++,row=row.parentElement){const c=row.cloneNode(true);c.querySelectorAll('button,small,select,input,details').forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g,' ').trim();if(t)return t.split('(')[0].trim().slice(0,38);
+  const pv=row.previousElementSibling;if(pv&&!pv.querySelector('button')&&pv.textContent.trim())return pv.textContent.replace(/\s+/g,' ').trim().split('(')[0].trim().slice(0,38);}return'';}catch(e){return'';}}
+function setToast20(t){const p=document.getElementById('panel');if(!p)return;let d=document.getElementById('st20');if(!d){d=document.createElement('div');d.id='st20';p.appendChild(d);}
+ d.textContent=t;d.classList.remove('on');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove('on'),1400);}
+document.addEventListener('click',e=>{try{if(PANEL!=='set')return;const b=e.target.closest&&e.target.closest('#pBody button');if(!b||b.closest('.tabs15'))return;
+ const lb=setLbl20(b),ks=Object.keys(b.dataset).filter(k=>k!=='keep'&&k[0]!=='_'),sel=ks.length?`[data-${ks[0].replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${CSS.escape(b.dataset[ks[0]])}"]`:'',t0=b.textContent.trim();
+ setTimeout(()=>{let el=b.isConnected?b:(sel?document.querySelector('#pBody '+sel):null);const v=(el?(el.innerText||el.textContent):t0).replace(/\s+/g,' ').replace(/\s+on$/,'').trim().slice(0,24);if(!lb&&!v)return;setToast20('✓ '+(lb?lb+': ':'')+v);},60);}catch(x){}},true);
+/* HUD onarımı */
+{let t20=0;XTICK.push(()=>{const now=performance.now();if(now<t20)return;t20=now+500;try{const p=document.getElementById('panel'),open=!!(p&&!p.classList.contains('hide'));const B=document.body.classList;
+ if(!open&&!PANEL&&B.contains('pan14'))B.remove('pan14');if(typeof pnlSync10==='function')pnlSync10();}catch(e){}});}
+
+/* ================= CMB23 · Kombatta yön sabitliği =================
+   Sorun: hareket ederken karakter yüzünü hareket yönüne çeviriyordu; kombat sırasında (saldırı arası, busy=0) bu yön
+   yakındaki düşman yönüyle sürekli yer değiştirip karakteri döndürüyordu.
+   Çözüm: 9 m içinde canlı düşman varsa yüz, KİLİTLİ tek düşmana döner (hedef 11 m'ye kadar tutulur → titreme yok).
+   Düşman yoksa eski davranış (hareket yönü). Kare başına tek mesafe taraması; yeni nesne yok. */
+const CF23={t:null};
+function cmbFace23(mx,mz){try{if(!P)return Math.atan2(mx,mz);
+ let t=CF23.t;if(t&&(t.dead||!Z||Z.enemies.indexOf(t)<0||dist(t.x,t.z,P.x,P.z)>11))t=null;
+ if(!t){let bd=9;for(const e of (Z&&Z.enemies)||[]){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;t=e;}}}
+ CF23.t=t||null;
+ if(t)return Math.atan2(t.x-P.x,t.z-P.z);
+ return Math.atan2(mx,mz);}catch(e){return Math.atan2(mx,mz);}}
+
+/* ================= POSE24 · Karakter yan yatma koruması =================
+   Belirti: kombatta hareket ederken karakter yan yatmış kalıyor.
+   Neden: takla (yuvarlanma) gövdeyi X ekseninde döndürür; sıfırlama yalnız P.roll sayacı bittiğinde çalışır.
+   Sayaç takılırsa gövde döndüğü hâlde kalır.
+   Önlem (her kare, ucuz): yuvarlanma 1,2 sn'den uzun sürerse zorla bitir; yuvarlanmada değilken gövde eğimini sıfırla.
+   Ayrıca gövde/göğüs/kök yana eğimi her karede sınırlanır (gövde ±0,2, göğüs ±0,3). Kare maliyeti: birkaç karşılaştırma; yeni nesne yok. */
+const PO24={t0:0};
+XTICK.push(()=>{try{if(!P||!P.rig||P.dead)return;const now=performance.now();
+ if(P.roll>0){if(!PO24.t0)PO24.t0=now;else if(now-PO24.t0>1200){P.roll=0;PO24.t0=0;}}else PO24.t0=0;
+ if(!(P.roll>0)&&!P.leap){const R=P.rig,B=R.body,C=R.chest;if(B){if(B.rotation.x)B.rotation.x=0;if(B.scale.x!==1||B.scale.y!==1)B.scale.set(1,1,1);if(Math.abs(B.rotation.z)>.2)B.rotation.z=Math.sign(B.rotation.z)*.2;}
+  if(C&&Math.abs(C.rotation.z)>.3)C.rotation.z=Math.sign(C.rotation.z)*.3;
+  if(R.root&&(R.root.rotation.x||R.root.rotation.z)){R.root.rotation.x=0;R.root.rotation.z=0;}}}catch(e){}});
+/* Ön eğilme sınırı (kahraman): animasyonlarda chX 0,85'e (zemin/balyoz/yere vuruş) ve duruş tabanı 0,45 üstüne eklendiğinde
+   üst gövde ~60° öne yatıyordu; tepeden bakan kamerada karakter yatmış görünüyordu. Her kare göğüs sınırlanır: öne eğilme ±0,15, bükülme ±0,35, yan eğilme ±0,1 (ölçüm: öne+büküm birleşimi göğsü 28° yan yatırıyordu). */
+{const _ar=animRig;animRig=function(r,dt,s){const ret=_ar.apply(this,arguments);try{if(r&&r.hero10&&r.chest){const c=r.chest.rotation,cl=(v,m)=>v>m?m:v<-m?-m:v;c.x=cl(c.x,.15);c.y=cl(c.y,.35);c.z=cl(c.z,.1);}}catch(e){}return ret;};}
 
 })();
 </script>
