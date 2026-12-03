@@ -75,3 +75,27 @@
 4. **Kabul:** `tools/perf.py` geçer, kale ve zindanda 60 FPS altına düşmez, gerçek cihazda ölçülmediyse bunu açıkça yaz.
 
 **Sıra:** Önce FPS işi bitsin (PLAN §0). Varlık denemesi FPS'i düşürecekse yapılmaz.
+
+## 8 · Bedava paket listesi (öncelik sırasıyla, 2026-12-03 doğrulaması)
+
+Doğrulama: web aramasıyla; **son lisans metni kaynak sayfada tek tek kontrol edilecek**. Her eklemeden önce `assets/CREDITS.md`'ye satır yazılır. Hiçbiri FPS kapısını atlatmaz: eklenen her varlık `tools/perf.py` ile ölçülür.
+
+| # | Paket | Ne kazandırır | Lisans (kaynak) | Not |
+|---|---|---|---|---|
+| 1 | **Quaternius · Universal Animation Library** | 120+ hazır animasyon, tek ortak "universal humanoid rig" (yeniden hedefleme için tasarlanmış) | CC0 (OpenGameArt) · [kaynak](https://opengameart.org/content/all-cc0-uploader-quaternius) | **En büyük kazanç.** Prosedürel rig'e retarget gerekir. Ücretsiz sürüm yeterli |
+| 2 | **Mixamo** (Adobe) | Yüzlerce animasyon: kılıç, büyü, ölüm, takla | Ücretsiz, Adobe hesabı. Forum yorumlarına göre oyun içi ticari kullanım serbest; ham dosyayı yeniden dağıtmak (asset paketi satmak) yasak. **Resmî FAQ'ı oku** · [forum özeti](https://community.adobe.com/t5/mixamo-discussions/commercial-use-of-mixamo-characters/td-p/13313085) | Yapay zekâ kullanımı konusu belirsiz; oyun içi kullanım için sorun değil |
+| 3 | **KayKit · Dungeon Remastered** | 200+ zindan prop ve duvar parçası (sandık, sütun, fener, kapı) | CC0; "yeniden satma" isteği var · [kaynak](https://kaylousberg.itch.io/kaykit-dungeon-remastered) | Zindan atmosferine doğrudan uyar. Poligon sayısı bütçeye (500–1500) göre kontrol edilmeli |
+| 4 | **KayKit · Character Animations** | Idle, yürü, koş, zıpla, öl, kazan, el salla | CC0 · [kaynak](https://opengameart.org/content/kaykit-character-animations) | KayKit karakterleriyle uyumlu; kendi rig'ine retarget gerekir |
+| 5 | **Quaternius · Animated Monsters / Animals / Knight** | Yaratık ve düşman modelleri, saldırı ve ölüm animasyonları | CC0 (OpenGameArt ve itch.io) · [yaratıklar](https://opengameart.org/content/lowpoly-animated-monsters) | Düşman türü başına bir model: ilk aday |
+| 6 | **Kenney · UI Pack** (ve Adventure, Pixel) | Panel, düğme, ikon, çerçeve | CC0; atıf zorunlu değil · [kaynak](https://kenney.nl/assets/ui-pack) | R3 panel kabuğu ve Paket 2 arayüzü için. Altın ton için boyama gerekebilir |
+| 7 | **ambientCG** | PBR zemin ve duvar dokuları | CC0 (genel bilinen; sayfasında tek tek doğrulanmalı) | `DOKU_PAKET.md` ile birlikte kullanılabilir; hazır dokular 600 paketin yerine geçmez, tamamlar |
+| 8 | **Freesound** (CC0 filtresi) | Ses efektleri | Her dosyanın kendi lisansı; yalnız **CC0** filtrelenmeli | Kenney ses paketleri zaten kullanılıyor; ek ses için kaynak |
+
+### Hemen yapılabilecek sıra
+1. Quaternius Universal Animation Library'yi indir, bir karakterde retarget dene (kılıç savurma, ölüm). **FPS etkisi ölçülmeden entegre edilmez.**
+2. KayKit Dungeon Remastered'dan 10 prop seç, `tools/perf.py` ile çizim çağrısı etkisine bak.
+3. Kenney UI Pack'ten düğme ve panel çerçevesi denemesi (R3 panel kabuğu üzerinde).
+
+### Ücretli ama değerli (isteğe bağlı)
+- **Synty Studios** paketleri: lisans kendi şartları; satın almadan önce oku.
+- **Quaternius LowPoly Bundle**: itch.io'da ücretli (en az 5 USD); modeller ayrıca ücretsiz indirilebilir.
