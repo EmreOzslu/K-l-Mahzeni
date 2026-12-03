@@ -48,7 +48,7 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 Kaynak: eski R2 (Paket 1 çekirdeği), eski R3 ve R4'ün kalanı (Paket 2). Toplam 46 görev, eski R2–R4 ile birebir. Paket 1 ve Paket 2 ayrı oturumlarda, sırasıyla yapılır; Paket 2 için sıra `docs/PAKET_2.md` §1'de.
 Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_FIKIRLER.md` (F1–F20; ⏸ F8 F14 F17 dışarıda). Paketler bitince K8 → K9 → K10 → K11–K14.
 - **Dövüş parçalanması, saplı oklar, sınıf postürü (K12 adayı, BEKLİYOR)**: `docs/FIKIR_DOVUS_POSE.md`. Yalnız 🔴 FPS işi bitince başlar; kalıcı izler ve postür yüksek risk.
-- **DI1…DI6 (Diablo Immortal esinli 50 özellik, BEKLİYOR)**: `docs/FIKIR_DI50.md`; paket sırası, düzeltmeler ve her pakette aynı kalan 20 cümlelik ana prompt orada. İlk paket önerisi DI1 (#7 #14 #17 #20 #44).
+- **DI1…DI6 (Diablo Immortal esinli) ✅ 2026-12-03**: DI1 `5c8d92a` · DI2 `7f0148c` · DI3 `8c06269` · DI4 `6d248e8` · DI5 `b0128d7` · DI6 `2ce7582`; modüller `99zzz_di15*.js`, madde madde ne yapıldığı/ne uyarlandığı `docs/FIKIR_DI50.md` → Durum. Gerçek cihazda ölçülmedi. Bekleyen: #23 #27 #31–#40 #46 (K8), #47 (art).
 
 ## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
 | # | Sorun | İpucu |

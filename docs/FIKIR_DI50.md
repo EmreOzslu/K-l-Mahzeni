@@ -18,6 +18,20 @@ Kaynak: Emre'nin listesi (3 Aralık 2026). Kod soneki: **15**, paket adı: **DI1
 | Bekliyor (K8 sonrası) | #23 #27 #31–#40 #46 | Online sağlamlık (K8) bitmeden olmaz; #23 açık dünyaya (K10), #27 çok fazlı patrona bağlı | — |
 | Bekliyor (art) | #47 | Transmog model/doku ister; art işi bekletiliyor | — |
 
+## Durum (uygulandı · gerçek cihazda ölçülmedi)
+
+Her paket tek modül; denge değerleri modülün başındaki sabit nesnesinde (`DI15`, `DI15B`…`DI15F`). Perf kapısı (tools/perf.py) her gönderimde geçti; rakamlar headless ölçüm, gerçek cihazda ölçülmedi.
+
+| Paket | Modül | Commit | Not |
+|---|---|---|---|
+| DI1 | `99zzz_di15.js` | `5c8d92a` | #7 düşük canda tek titreşim + iksir dolum çizgisi (dolum kuralı 07_combat'taki gibi) · #14 toplu söküm tek özet/tek ses, kilitli ve ▲ yükseltmeler korunur · #17 3,5 birim otomatik toplama (SET.pick kuralı), çanta dolu uyarısı · #20 yerdeki etikette ▲ · #44 ölüm ekranında en çok 2 öneri |
+| DI2 | `99zzz_di15b.js` | `7f0148c` | #2 seri 15/30/60 kademesi (hız +%4/7/10, öldürme XP'si +%10/20/30, bozulunca bonus; seri süresi mevcut 3,2 sn korundu) · #3 elit/patron %50'de küre; DI küreleri 12 sn, yerde en çok 16 küre (şifa mevcut %22) · #8 ağır silah/mızrak vuruşu 5 sn kırılganlık +%20 (düşman başına 4 sn ara), mor hasar sayısı · #9 toparlanmanın son %40'ında hareket kolu = iptal; kalan süre dolmadan yeni beceri yok (saldırı hızı açığı yok) · #10 patron > elit > çağırıcı > menzilli öncelik + hedef halkası, elle nişanda kapalı |
+| DI3 | `99zzz_di15c.js` | `8c06269` | #11 oyunda +N yükseltme yok → karşılığı **Kalite %** aktarımı (onay penceresi) · #12 set sistemi zaten var (4 tema, 2/3 parça) → kartta "kuşanılı N/3" eklendi; 5 temalı 2/4/6 yeni set **yapılmadı** (mevcut setlerle çakışır) · #15 4 aile, bir eşyada aynı aileden 3 özellik = aile puanı (en çok 4) · #16 Cephanelik 4 yuva (kuşanım + beceri dizilimi; pasif ağaç ve mücevher **kaydedilmez**, puan iadesi gerektirir) · #19 "tılsım" oyunda tüketilir → beceri yuvaları **kolyelerde** (nadir+) |
+| DI4 | `99zzz_di15d.js` | `6d248e8` | #25 günlük görevler zaten var (3 görev) → hepsi bitince Kodex'te pano ödülü · #28 Lanetli Sandık zaten var → Bronz/Gümüş/Altın kademe + Altın bonusu (kalan düşmanlar temizlenmez, savaş sürer) · #29 yön çipine dokununca 15 sn ışık izi (otomatik yürüme **yok**) · #30 patron sonrası "Kasabaya Dön / Katı Tekrarla" (tek oyunculu; partide `rcAsk` oylaması K8 sonrası) · #41 Kodex paneli (Çanta → Kodex) · #43 ayak çevresinde ok + metre, 6 m'de söner |
+| DI5 | `99zzz_di15e.js` | `b0128d7` | #1 Kül Öfkesi: temel saldırıyla dolar, dolu iken temel saldırı 8 sn süper form (+%20 hasar, +%20 saldırı hızı, aura halkası; **karakter ölçeği değişmez**) · #4 **zaten var** (60_final AIMO sürükle-nişan + iptal) · #5 **zaten var** (Efsun Masası → Öz Aktarma) · #6 rütbe kullanım sayısıyla (150/600/1800), +%3 hasar/rütbe, dökümde halka (ölçek, parçacık değil) · #13 6 tetik mücevheri, 3 yuva, Mücevher Tozu ile 5 seviye (12 yerine 6) · #18 öz ustalığı 1→4 |
+| DI6 | `99zzz_di15f.js` | `2ce7582` | #21 3 mühür (Kodex'ten; ortak havuz K8 sonrası; "3 dk çubuk → patron" yerine patron ganimetine ek şans) · #22 Zorluk Tırmanışı 10 dk, haftalık seed, yerel ilk 5, rekorla +%1/5 kat (en çok %6); Firebase tablosu **yok** · #24 Gizli İn aynı katta oda etkinliği (ayrı 2 katlı zindan ve mini harita ikonu **yok**) · #26 Bestiyer (öz otomatik sayılır; kasaba sunağı **yok**) · #42 kasaba/NPC yakınlaşması (arena geri çekilmesi mevcut) · #45 **zaten var** (66_combat3 + 59b) · #48 Dinlenmiş Kül (8 sa+ ara: 20 dk +%50, 3 gün+: +%100); "geride kalana" sezon haftası kısmı **yok** · #50 Kodex Yolculuğu 40 kademe, Hepsini Al; Firebase senkronu **yok** |
+| Bekliyor | — | — | #23 #27 #31–#40 #46: online sağlamlık (K8) bekleniyor · #47: art bekleniyor |
+
 ## Düzeltmeler (maddelere eklenen kurallar)
 
 - **#1:** Süper formda karakter ölçeği en çok %15 büyür; daha fazlası kamera ve çarpışmayı bozar.
