@@ -17123,6 +17123,9 @@ XTICK.push(()=>{const now=performance.now();if(now<RS15.t||!P||MODE!=='play')ret
  if(P.rst15&&P.rst15.left>0)R.push(['Dinlenmiş Kül',`${Math.ceil(P.rst15.left/60)} dk`,`Öldürme XP'si +%${Math.round(P.rst15.mul*100)}`,null,'']);}catch(e){}return R;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-k15f],[data-kdx15="climb"]');if(!b||!P)return;e.stopPropagation();x15f();
  if(b.dataset.kdx15==='climb'){crStart15();return;}const[a,k]=b.dataset.k15f.split(':');if(a==='s'){const i=P.seal15.indexOf(k);if(i>=0)P.seal15.splice(i,1);else P.seal15.push(k);sfx('lockK');try{save();}catch(x){}kdxOpen15();}},true);
+/* --- Erken mahzen yavaşlatma: 1. bölümün Mahzen 1–3'ündeki düşmanlar %25 yavaş (yeni oyuncu rahat öğrensin) --- */
+const EZ15={maxFloor:3,mul:.75};
+{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&!(o&&o.boss)&&!e.boss&&z&&z.kind==='dungeon'&&z.floor>=1&&z.floor<=EZ15.maxFloor&&!z.rift)e.spd*=EZ15.mul;}catch(x2){}return e;};}
 
 /* ================= Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne
    özgün renk, element, direnç, boy ve bir özellik (zehir bulutu, ayaz yavaşlatma, kan çekme, kalkan, çağırma, yansıma…) ================= */
