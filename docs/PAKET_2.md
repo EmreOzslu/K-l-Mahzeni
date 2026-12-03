@@ -2,6 +2,7 @@
 
 > **Durum:** ⬜ başlanmadı · **Model:** Sonnet · **Çaba:** high · **Tahmini:** ≈650K token · **Görev sayısı:** 27
 > **Kaynak:** eski R3 (21 görev) + eski R4'ten atmosfer/içerik kısmı (6 görev). Eski R4'ün sürü YZ, düşman materyali, sunak, olay, unique ve kırılabilir kısımları **Paket 1**'e geçti (`docs/PLAN.md` §2).
+> **Örtüşme (3 Aralık):** C46 ölüm ekranı DI1 #44 ile, F15 kıyas oku ve toplu hurda DI1 #14 #20 ile, F20 kısa oturum hedefleri DI4/DI6 ile yapıldı (`docs/FIKIR_DI50.md` → Durum). Bunlar yeniden yazılmaz; yalnız eksik varsa tamamlanır.
 > **Kapsam dışı:** Y1–Y4, Y6, Y9, F19 ve R1 işleri; Paket 1'in dövüş/düşman görevleri; ⏸ F8, F14, F17.
 
 ## 0 · Kurallar (değişmez)

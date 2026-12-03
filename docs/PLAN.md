@@ -21,17 +21,19 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 4. **Kalite kademeleri:** `fgApply` (`69_fps.js`) ile LOW kalitede 60 FPS hedefi sabit tutulur; MID ve yüksek kalitede görsel kayıp en aza indirilir.
 5. **Kabul:** Chrome'da (gerçek cihaz) kale ve zindanda 60 FPS üstü, belirgin drop yok. Ölçüm tablosu (önce/sonra) bu bölüme yazılır.
 
+**Durum (3 Aralık):** ⬜ başlanmadı. Not: DI1–DI6 bu kurala rağmen gönderildi; oyunda toplam **192** `XTICK.push` var, 15'i `99zzz_di15*` modüllerinden. Ölçümde ilk bakılacak yer bu kancalar (öneri C1: kanca başına süre ölçen profil modu).
+
 **Sorumluluk:** Ölçümü Emre'nin cihazında yapılacak; ben kodu okuyup düzeltmeleri hazırlarım, ama gerçek FPS'i kendi ortamımda doğrulayamam. Doğrulanmadıysa commit mesajında açıkça "gerçek cihazda ölçülmedi" yazılır.
 
-## 1 · Durum (2 Aralık 2026 · Alfa 1.2)
+## 1 · Durum (3 Aralık 2026 · Alfa 1.2)
 | Parça | Konu | Durum | Model · çaba |
 |---|---|---|---|
 | K1 | Temizlik + QA + küçük hatalar | ✅ | Haiku · low |
-| K2 | Ayar tekrarları, pencereler, kumanda, etiketler | ✅ (kısmen) | Haiku · medium |
+| K2 | Ayar tekrarları, pencereler, kumanda, etiketler | ✅ (kalanı R1 `aa5ea70` + Paket 2'ye taşındı) | Haiku · medium |
 | K3 | Kalede yön bulma + NPC başlıkları | ✅ `1ded32c` | Sonnet · medium |
 | K4 | Envanter + sekmeli ayarlar | ✅ `f2dcea5` `512095a` | Sonnet · high |
-| K5 | Performans + denge doğrulama | 🟡 `55970e6` (yalnız depo sayfalama + pil ayarı) | Sonnet · medium |
-| K6 | Bildirim/Kodeks/Beceri paneli + İngilizce | 🟡 `18577e3` (yalnız İngilizce sözlük) | Sonnet · medium |
+| K5 | Performans + denge doğrulama | 🟡 `55970e6` (depo sayfalama + pil ayarı; performans kalanı 🔴 FPS işinde) | Sonnet · medium |
+| K6 | Bildirim/Kodeks/Beceri paneli + İngilizce | 🟡 `18577e3` (İngilizce sözlük; Kodex DI4/DI6'da `6d248e8` `2ce7582`; panel kalanı Paket 2'de) | Sonnet · medium |
 | K7 | Silah tutuşu ve duruş | ✅ `7b4ac11` (3. tur; gerçek cihazda bakılmalı) | Opus · high |
 | K8 | Kayıt/online sağlamlık + oynanış | ⬜ | Sonnet · high |
 | K9 | Panel kabuğu + kod sağlığı + three.js | ⬜ (K4 ve K6'dan sonra) | Opus · high |
@@ -43,12 +45,14 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 |---|---|---|---|---|---|
 | 1 | **R1** Hata avı + Safari + kayıt | bekleyen hatalar 1–4, 6 + Safari müziği + kumanda geçişi (F19) + yedekler | Opus · high | 350K | ✅ aa5ea70 |
 | 2 | **R2 = Paket 1 çekirdeği** Dövüş hissi | sınıf duruşları (8), 2H kalkan, mükemmel kaçınma (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), takla, saldırı eğrileri | Opus · high | 400K | 🟡 `89db983` (gerçek cihazda ölçülmedi; yalnız savaş duruşu görsel doğrulandı) |
-| 3 | **Paket 2** Arayüz, zindan atmosferi ve içerik → ayrıntı: `docs/PAKET_2.md` | Y5 Y7 E8 Y11 P1 P6 P8 P9 P10 P12 P15 E5 E9 I13 I19 I29 I96 F12 F15 F20 B28 + void masking (F1), fener havuzu (F2), Kül biyomu (F4), mermi çekirdekleri (C39), düşman UV (B25), ölüm ekranı (C46) | Sonnet · high | 650K | ⬜ |
+| 3 | **Paket 2** Arayüz, zindan atmosferi ve içerik → ayrıntı: `docs/PAKET_2.md` | Y5 Y7 E8 Y11 P1 P6 P8 P9 P10 P12 P15 E5 E9 I13 I19 I29 I96 F12 F15 F20 B28 + void masking (F1), fener havuzu (F2), Kül biyomu (F4), mermi çekirdekleri (C39), düşman UV (B25), ölüm ekranı (C46) | Sonnet · high | 650K | ⬜ (örtüşen: C46 ölüm ekranı ✅ DI1 #44; F15 kıyas/toplu hurda ✅ DI1 #14 #20; F20 kısa oturum ✅ DI4/DI6 — bunlar yeniden yapılmaz, yalnız eksik varsa tamamlanır) |
 
 Kaynak: eski R2 (Paket 1 çekirdeği), eski R3 ve R4'ün kalanı (Paket 2). Toplam 46 görev, eski R2–R4 ile birebir. Paket 1 ve Paket 2 ayrı oturumlarda, sırasıyla yapılır; Paket 2 için sıra `docs/PAKET_2.md` §1'de.
 Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_FIKIRLER.md` (F1–F20; ⏸ F8 F14 F17 dışarıda). Paketler bitince K8 → K9 → K10 → K11–K14.
-- **Dövüş parçalanması, saplı oklar, sınıf postürü (K12 adayı, BEKLİYOR)**: `docs/FIKIR_DOVUS_POSE.md`. Yalnız 🔴 FPS işi bitince başlar; kalıcı izler ve postür yüksek risk.
+- **Dövüş parçalanması, saplı oklar, sınıf postürü (K12 adayı, BEKLİYOR)**: `docs/FIKIR_DOVUS_POSE.md`. Yalnız 🔴 FPS işi bitince başlar; kalıcı izler ve postür yüksek risk. Sınıf postürünün bir kısmı (asa/değnek/yay/arbalet, rahip kitabı) R2 `89db983` ile 🟡 yapıldı.
 - **DI1…DI6 (Diablo Immortal esinli) ✅ 2026-12-03**: DI1 `5c8d92a` · DI2 `7f0148c` · DI3 `8c06269` · DI4 `6d248e8` · DI5 `b0128d7` · DI6 `2ce7582`; modüller `99zzz_di15*.js`, madde madde ne yapıldığı/ne uyarlandığı `docs/FIKIR_DI50.md` → Durum. Gerçek cihazda ölçülmedi. Bekleyen: #23 #27 #31–#40 #46 (K8), #47 (art).
+- **HUD sağlamlığı (H15)**: üst üste binme, mobil/tarayıcı kararlılığı; ayrıntı `docs/FIKIR_D4_POE2.md` → C6 ve bu dalın HUD commit'leri.
+- **Diablo 4 + PoE 2 esinli fikirler (G1–G40) ve Claude'un 10 önerisi (C1–C10), BEKLİYOR**: `docs/FIKIR_D4_POE2.md`. C1 ve C2 doğrudan 🔴 FPS işine yardım eder; önce onlar.
 
 ## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
 | # | Sorun | İpucu |
@@ -60,7 +64,8 @@ Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_
 | 5 | Orb/Kaos/İlahi/Vaal üstüne gelince kısa "ne işe yarar" ipucu | istek |
 | 6 | Safari: tam ekrandan çıkıyor, oyun "medya" sanılıyor | R1: Media Session boş, ses oturumu, ⛶ dönüş düğmesi (cihazda doğrulanacak) |
 | 7 | Fontlar özensiz, karakter yaratma ekranı sönük | büyük ARPG'lerdeki yaratma ekranı tarzında yeniden tasarım |
-| 8 | Silah tutuşu/postür kukla gibi (en büyük sorun) | K7'de kılıç tutuşu yapıldı; büyücü/sınıf postürü kaldı |
+| 8 | Silah tutuşu/postür kukla gibi (en büyük sorun) | 🟡 K7 kılıç tutuşu + R2 `89db983` sınıf duruşları (asa/değnek/yay/arbalet, rahip kitabı); gerçek cihazda bakılacak |
+| 9 | Menü panelinde tıklama çalışıyor ama odak görsel olarak görünmüyor | Fare/dokunma ile odaklanınca `:focus-visible` çalışmıyor ya da odak halkası CSS'te kapalı olabilir; R1'deki kumanda odak koruması (#4) ile birlikte bak |
 
 ## 4 · İş akışı (değişmez)
 `/paket K7` (ya da `kx.py pk K7`) → `kx.py d/g/s` ile bul-oku-düzenle → `tools/ship.sh "K7: …" --perf` → bu sayfada satırı ✅ yap + commit kimliği yaz.

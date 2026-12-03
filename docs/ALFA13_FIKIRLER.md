@@ -1,6 +1,8 @@
 # Alfa 1.3 · Fikir kayıtları ve kararlar
 
 > **2026-12-03 · Harmanlandı:** Bu fikirler F1–F20 koduyla revize paketlere dağıtıldı (R1: F19 · R2: F7 F9 F10 F18 · R3: F12 F15 F20 · R4: F1–F6 F11 F13 F16). Aşağıdaki "K11" önerisi bunun yerine geçti; plan `docs/PLAN.md` §2, görev kartı `kx.py pk R2`.
+>
+> **2026-12-03 · Durum:** ✅ F19 (R1 `aa5ea70`) · 🟡 F7 F9 F10 F18 (R2 `89db983`, gerçek cihazda ölçülmedi) · ✅ F15 kıyas oku ve toplu hurda (DI1 `5c8d92a`) · 🟡 F16 Lanetli Sandık (DI4 `6d248e8`), F20 günlük pano ve Kodex (DI4/DI6) · ⬜ F1 F2 F4 F12 (Paket 2) · ⬜ F3 F5 F6 F11 F13 (Paket 1) · ⏸ F8 F14 F17.
 
 Kaynak: Emre'nin 20 maddelik öneri listesi (2 Aralık 2026). Bu dosya her fikrin **kararını**, **FPS riskini** ve **kabul kriterini** tutar. Görev listesi tek kaynak `docs/PLAN.md` kalır; burada seçilen paket oraya `K11` olarak eklenecek.
 
