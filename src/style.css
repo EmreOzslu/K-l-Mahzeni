@@ -1588,3 +1588,29 @@ body.pan14 #plate,body.pan14 #mmw,body.pan14 #buffs,body.pan14 #info,body.pan14 
 /* DI6 */
 #cr15,#lr15{position:fixed;left:50%;top:calc(var(--st,0px) + 96px);transform:translateX(-50%);z-index:40;pointer-events:none;padding:3px 12px;border-radius:10px;background:rgba(10,8,6,.6);font:700 13px 'Alegreya Sans',sans-serif;color:#ffe2a0;text-shadow:0 1px 3px #000}
 #lr15{top:calc(var(--st,0px) + 120px);color:#a8ccff}#cr15{display:none}
+/* ===== Mobil HUD · ferah/zarif (dikey + yatay): yalnız görünüm; düzen, tuş boyutu ve mantık aynı ===== */
+body.mob #xhud2{gap:3px!important;opacity:.78;transition:opacity .5s}
+body.mob #xhud2 .xs{width:27px!important;height:27px!important;border-radius:50%!important;background:rgba(10,6,4,.4)!important;box-shadow:inset 0 0 0 1px rgba(200,150,90,.18)!important}
+body.mob #xhud2 .xs svg{width:14px!important;height:14px!important;margin-top:-5px!important}
+body.mob #xhud2 .xs small{font-size:7.5px!important;bottom:2px!important}
+body.mob #xhud2 .xs:nth-child(n+5){display:none!important}
+body.mob.calm #xhud2{opacity:.38}
+body.land.mob #xhud2{left:calc(50% - 20px)}
+body.port.mob #xhud2{left:calc(var(--sl,0px) + 96px)!important;transform:none!important}
+body.port.mob:not(.pnlo10):not(.oh10) #hb12{display:none!important}
+body.mob #plate{transform:scale(.74)!important;opacity:.9;transition:opacity .5s}
+body.mob #plate #lvC,body.mob #plate #lvS{display:none!important}
+body.mob.calm #plate{opacity:.62}
+body.mob #mmw{opacity:.72!important;transition:opacity .5s}
+body.land.mob #mmw{transform:scale(.62)!important;transform-origin:100% 0!important}
+body.mob.calm #mmw{opacity:.4!important}
+body.mob #hud .dia{opacity:.62!important;transition:opacity .5s}
+body.mob.calm #hud .dia{opacity:.28!important}
+body.mob .hs{opacity:.9}body.mob.calm .hs:not(.b){opacity:.62;transition:opacity .5s}
+body.mob #msgs{opacity:.85!important}
+body.port.mob #pst10{gap:2px;left:calc(var(--sl,0px) + 100px);right:calc(var(--sr,0px) + 104px);top:calc(var(--st,0px) + 40px)}
+body.port.mob #pst10>div{height:7px;border-radius:4px;background:rgba(10,6,4,.5);box-shadow:inset 0 0 0 1px rgba(200,176,144,.22)}
+body.port.mob #pst10 .mp{height:4px}
+body.port.mob #pst10 .mp b{display:none}
+body.port.mob #pst10 .hp b{font-size:8px;right:4px;opacity:.9}
+body.port.mob.calm #pst10{opacity:.7;transition:opacity .5s}
