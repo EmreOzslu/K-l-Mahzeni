@@ -13631,9 +13631,11 @@ XTICK.push(dt=>{if(!P||MODE!=='play')return;if(FLW.t>0)FLW.t-=dt;FLW.ck-=dt;if(F
 {const _me=moveEnt;moveEnt=function(o,dx,dz,r){if(o!==P)return _me.apply(this,arguments);const x0=o.x,z0=o.z;const hit=_me.apply(this,arguments);try{if(hit){const mvd=Math.hypot(o.x-x0,o.z-z0),want=Math.hypot(dx,dz);if(want>1e-4&&mvd<want*.35){
   const px=-dz/want,pz=dx/want;for(const sg of[1,-1])for(const off of[.18,.32]){const tx=o.x+px*off*sg,tz=o.z+pz*off*sg;if(!blocked(tx,tz,r)&&!blocked(tx+dx,tz+dz,r)){o.x+=px*sg*Math.min(.08,want);o.z+=pz*sg*Math.min(.08,want);return hit;}}}}}catch(e){}return hit;};}
 /* 6) Akıllı hedefleme (dokunmatik/kol): düşük can yüzdesi > yakınlık > seçkin */
+/* hedef yapışkanlığı: sürü içinde her vuruşta başka düşmana dönüp fırıl fırıl dönmesin (son hedef 1.5 sn tercih edilir) */
+const STK17={e:null,t:0};
 {const _at=aimTarget;aimTarget=function(range){if(INP.lockE&&!INP.lockE.dead)return _at.apply(this,arguments);if(INP.mouse&&INP.mAim)return _at.apply(this,arguments);let best=null,bs=1e9;
- for(const e of Z.enemies){if(e.dead||!e.rig.root.visible)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>range)continue;if(d>=2.5&&!losClear(P.x,P.z,e.x,e.z))continue;const sc=d*.55+(e.hp/Math.max(1,e.max))*2.2-(e.rar>=2||e.boss?.4:0);if(sc<bs){bs=sc;best=e;}}
- return best?{x:best.x,z:best.z,e:best}:null;};}
+ for(const e of Z.enemies){if(e.dead||!e.rig.root.visible)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>range)continue;if(d>=2.5&&!losClear(P.x,P.z,e.x,e.z))continue;const sc=d*.55+(e.hp/Math.max(1,e.max))*2.2-(e.rar>=2||e.boss?.4:0)-(e===STK17.e&&performance.now()-STK17.t<1500?2.6:0);if(sc<bs){bs=sc;best=e;}}
+ if(best){STK17.e=best;STK17.t=performance.now();}return best?{x:best.x,z:best.z,e:best}:null;};}
 /* 7) Vuruş duraksaması bütçesi: küçük duraksamalar 250 ms'de bir */
 {let last=0;const _hs=hitstop;hitstop=function(t){const now=performance.now();if(t<.07&&now-last<140)return;last=now;return _hs.call(this,Math.min(t,.11));};}
 {const _sh=shake;shake=function(a){return _sh.call(this,a*(SET.shkM==null?1:SET.shkM));};}
