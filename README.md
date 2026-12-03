@@ -5,12 +5,12 @@ Diablo ve Path of Exile ruhunda: 250 katlık mahzen, ganimet, build, online part
 
 **[▶ Tarayıcıda oyna](https://emreozslu.github.io/K-l-Mahzeni/)** · **[⬇ Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk)** · [Sürüm notları](docs/oto/CHANGELOG.md)
 
-Sürüm **Alfa 1.2** · Sezon **Kül Yağmurları S1**
+Sürüm **Alfa 1.3** · Sezon **Kül Yağmurları S1**
 
 ---
 
 ## Oyun
-**Alfa 1.2 öne çıkanlar**
+**Öne çıkanlar** (tam liste: [sürüm notları](docs/oto/CHANGELOG.md))
 - **Ocak ve üs.** Kül Ocağı'nı kur, duvarları 4 kademede yükselt, işçi ve muhafız çalıştır; çevrimdışı üretim.
 - **Uber kademe ve haftalık patron.** Oyun sonunda kademeler, her hafta değişen patron ve üretim olasılığı.
 - **İngilizce.** `?lang=en` ile arayüz ve dünya metinleri (kısmi).
