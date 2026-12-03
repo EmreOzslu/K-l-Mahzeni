@@ -15,6 +15,20 @@ service cloud.firestore {
         && request.resource.data.keys().size() <= 12;
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
+    // Hata raporları (Ayarlar → "Hata raporu gönder", varsayılan kapalı): yalnız yazılır, kimse okuyamaz; kendi uid'si ile, kısa metin
+    match /errors/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.m is string
+        && request.resource.data.m.size() <= 400
+        && request.resource.data.keys().size() <= 8;
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.m is string
+        && request.resource.data.m.size() <= 400
+        && request.resource.data.keys().size() <= 8;
+      allow read, delete: if false;
+    }
     // Açık odalar: giriş yapan okur; yalnız SAHİBİ günceller/siler (eski kuralda başkası uid'sini yazarak odayı ele geçirebiliyordu)
     match /rooms/{code} {
       allow read: if request.auth != null;

@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-198 fonksiyon sarılıyor, toplam 696 sarmalayıcı.
+199 fonksiyon sarılıyor, toplam 705 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -33,11 +33,11 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `enterFloor` | 10_main.js | 36 | 13_content → 13_content → 14_more → 15_big → 15_big → 16_fun → 18_km2 → 18_km2 → 20_mid → 21_fun2 → 24_layouts → 24b_regions → 37_wave1 → 38_wave2 → 39_wave3 → 39_wave3 → 40_wave4 → 41_props → 43_world2 → 46_lords → 61_v15 → 63_innov → 63_innov → 66_combat3 → 70_perf → 77_r2 → 77_r2 → 78_r3 → 78_r3 → 78_r3 → 84_regions2 → 86_net10 → 95_col10 → 98_town10 → 99r_coop10 → 99x_bal11 |
 | `enemyHitPlayer` | 07_combat.js | 24 | 13_content → 13_content → 14_more → 15_big → 16_fun → 17_gfx → 17_gfx → 18_km2 → 18_km2 → 29_godhood → 39_wave3 → 39_wave3 → 46_lords → 54_craft → 55_qol → 61_v15 → 64_anim → 65_combat2 → 66_combat3 → 76_r1 → 85_feel → 95_col10 → 97_net10 → 99zzz_en12 |
 | `setHTML` | 09_ui.js | 22 | 18_km2 → 51_cloud → 56_flow → 61_v15 → 62_impact → 76_r1 → 78_r3 → 80_mobile → 87_portrait → 89_perf10 → 99_vfx10 → 99i_safe10 → 99v_vol10 → 99zzz_a11y12 → 99zzz_body12 → 99zzz_fx13 → 99zzz_i18n12 → 99zzz_ic12 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_v12 → 99zzzz_set14 |
+| `animRig` | 04_rig.js | 18 | 23_hero → 64_anim → 70_perf → 77_r2 → 88_look → 91_rig10 → 93_anim10 → 94_grip10 → 98_town10 → 98_town10 → 99p_sfx10 → 99q_netfx10 → 99x_bal11 → 99zzz_body12 → 99zzzzz_grip15 → 99zzzzzz_r1 → 99zzzzzz_r2 → 99zzzzzz_r2 |
 | `spawnEnemy` | 07_combat.js | 17 | 16_fun → 18_km2 → 20_mid → 32_more → 39_wave3 → 67_balance → 77_r2 → 78_r3 → 78_r3 → 78_r3 → 88_look → 99x_bal11 → 99zzz_a11y12 → 99zzz_content12 → 99zzz_end12 → 99zzz_net12 → 99zzz_v12 |
-| `animRig` | 04_rig.js | 17 | 23_hero → 64_anim → 70_perf → 77_r2 → 88_look → 91_rig10 → 93_anim10 → 94_grip10 → 98_town10 → 98_town10 → 99p_sfx10 → 99q_netfx10 → 99x_bal11 → 99zzz_body12 → 99zzzzz_grip15 → 99zzzzzz_r2 → 99zzzzzz_r2 |
+| `renderPanel` | 09_ui.js | 17 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_ic12 → 99zzzzz_inv14 → 99zzzzz_set15 → 99zzzzz_set15 → 99zzzzzz_r1 → 99zzzzzz_r1 → 99zzzzzz_r1 → 99zzzzzz_r2 |
 | `playerDie` | 10_main.js | 15 | 13_content → 14_more → 16_fun → 18_km2 → 18_km2 → 31_padnav → 52_sefer → 55_qol → 61_v15 → 63_innov → 76_r1 → 78_r3 → 78_r3 → 85_feel → 99zzz_snd12 |
 | `useSkill` | 07_combat.js | 15 | 15_big → 15_big → 18_km2 → 19_ascend → 54_craft → 56_flow → 62_impact → 63_innov → 63_innov → 64_anim → 90_flow10 → 94_grip10 → 99b_capstone10 → 99zzz_fx13 → 99zzzzzz_r2 |
-| `renderPanel` | 09_ui.js | 14 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_ic12 → 99zzzzz_inv14 → 99zzzzz_set15 → 99zzzzz_set15 → 99zzzzzz_r2 |
 | `buildRig` | 04_rig.js | 13 | 17_gfx → 23_hero → 30_tex → 74_alpha → 76_r1 → 88_look → 91_rig10 → 91_rig10 → 99m_taper10 → 99zzz_body12 → 99zzz_body12 → 99zzz_tex13 → 99zzzzz_nav14 |
 | `render` | 10_main.js | 12 | 03_engine → 62_impact → 70_perf → 85_feel → 86_net10 → 88_look → 89_perf10 → 89_perf10 → 99e_fix10 → 99f_light10 → 99j_terrain10 → 99zzz_perf12 |
 | `switchZone` | 10_main.js | 12 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 |
@@ -55,6 +55,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
 | `tipHTML` | 05_items.js | 4 | 13_content → 15_big → 18_km2 → 77_r2 |
 | `tipFull` | 09_ui.js | 4 | 13_content → 14_more → 15_big → 54_craft |
+| `respawn` | 10_main.js | 4 | 14_more → 35_sfxhooks → 57_bossroom → 99zzzzzz_r1 |
 | `zoneMul` | 07_combat.js | 4 | 15_big → 20_mid → 28_balance → 99zzz_bal12 |
 | `makeGear` | 05_items.js | 4 | 18_km2 → 54_craft → 55_qol → 99zzz_end12 |
 | `setWeapon` | 04_rig.js | 4 | 22_assets → 94_grip10 → 99w_cls10 → 99zzz_tex13 |
@@ -69,7 +70,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `updateEnemies` | 07_combat.js | 3 | 13_content → 34_mobclean → 76_r1 |
 | `rcRecv` | 12c_party.js | 3 | 13_content → 18_km2 → 86_net10 |
 | `eqLook` | 10_main.js | 3 | 13_content → 18_km2 → 23_hero |
-| `respawn` | 10_main.js | 3 | 14_more → 35_sfxhooks → 57_bossroom |
 | `rollRarity` | 05_items.js | 3 | 15_big → 17_gfx → 28_balance |
 | `salvage` | 09_ui.js | 3 | 15_big → 35_sfxhooks → 45_town3 |
 | `doRoll` | 07_combat.js | 3 | 16_fun → 19_ascend → 90_flow10 |
@@ -104,6 +104,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `saCast` | 26_action.js | 2 | 40_wave4 → 99q_netfx10 |
 | `w4Intro` | 40_wave4.js | 2 | 42_vo → 99k_prolog10 |
 | `msg` | 09_ui.js | 2 | 47_fix → 48_ui2 |
+| `padMark` | 11_pad.js | 2 | 47_fix → 99zzzzzz_r1 |
 | `mSpeed` | 07c_mastery.js | 2 | 56_flow → 94_grip10 |
 | `moveEnt` | 06_world.js | 2 | 56_flow → 95_col10 |
 | `playS` | 01b_samples.js | 2 | 56_flow → 90_flow10 |
@@ -111,6 +112,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `labelText` | 08_events.js | 2 | 60_final → 99zzz_i18n12 |
 | `enemyAct` | 07_combat.js | 2 | 64_anim → 66_combat3 |
 | `loop` | 10_main.js | 2 | 69_fps → 99zzzzz_set15 |
+| `save` | 10_main.js | 2 | 70_perf → 99zzzzzz_r1 |
 | `showTitle` | 10_main.js | 2 | 73_front → 89_perf10 |
 | `llPush` | 47_fix.js | 2 | 76_r1 → 80_mobile |
 | `drawMap` | 09b_hud.js | 2 | 77_r2 → 99y_nav11 |
@@ -123,6 +125,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `updateLabels` | 08_events.js | 2 | 99zz_perf11 → 99zzzz_set14 |
 | `proGate10` | 99k_prolog10.js | 2 | 99zzz_content12 → 99zzz_v12 |
 | `boltFx` | 03_engine.js | 2 | 99zzz_fx13 → 99zzz_v12 |
+| `netRevived` | 13_content.js | 2 | 99zzz_snd12 → 99zzzzzz_r1 |
 | `mUpdate` | 07c_mastery.js | 1 | 13_content |
 | `uStats` | 07d_extra.js | 1 | 13_content |
 | `openGuardChest` | 08_events.js | 1 | 13_content |
@@ -149,7 +152,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `w4Story` | 40_wave4.js | 1 | 42_vo |
 | `applyCurrency` | 05_items.js | 1 | 45_town3 |
 | `pickup` | 08_events.js | 1 | 47_fix |
-| `padMark` | 11_pad.js | 1 | 47_fix |
 | `w6Npcs` | 45_town3.js | 1 | 49_kahya |
 | `addRandMod` | 05_items.js | 1 | 53_design |
 | `rollAff` | 05_items.js | 1 | 53_design |
@@ -158,7 +160,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `returnToDungeon` | 10_main.js | 1 | 59_music |
 | `ringFx` | 03_engine.js | 1 | 65_combat2 |
 | `fadeMat` | 03_engine.js | 1 | 70_perf |
-| `save` | 10_main.js | 1 | 70_perf |
 | `setSlot` | 10_main.js | 1 | 70_perf |
 | `previewTick` | 10_main.js | 1 | 73_front |
 | `disposeRig` | 04_rig.js | 1 | 76_r1 |
@@ -214,7 +215,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `accPanelRender` | 73_front.js | 1 | 99zzz_net12 |
 | `disposeZone` | 10_main.js | 1 | 99zzz_perf12 |
 | `clothTex` | 01_util.js | 1 | 99zzz_perf12 |
-| `netRevived` | 13_content.js | 1 | 99zzz_snd12 |
 | `dmusWant` | 59_music.js | 1 | 99zzz_snd12 |
 | `hMat` | 23_hero.js | 1 | 99zzz_tex12 |
 | `txZone12` | 99zzz_tex12.js | 1 | 99zzz_tex12 |
@@ -222,6 +222,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `openX` | 13_content.js | 1 | 99zzz_v12 |
 | `openNpc` | 09_ui.js | 1 | 99zzz_v12 |
 | `modal` | 16_fun.js | 1 | 99zzzz_set14 |
+| `bWork11` | 99zzz_base11.js | 1 | 99zzzzzz_r1 |
 | `addFx` | 03_engine.js | 1 | 99zzzzzz_r2 |
 | `upd` | ? | 1 | 99zzzzzz_r2 |
 | `updateAllies` | 07b_skills.js | 1 | 99zzzzzz_r2 |
