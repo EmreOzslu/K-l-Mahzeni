@@ -45,9 +45,9 @@ async def one(FLOOR):
             n=max(1,r['N'].get(k,1)); print(f'{v/fr:7.2f} ms/kare  ({v/n:6.2f} ms/çağrı ×{n})  {k}')
         info=json.loads(await ev("JSON.stringify({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures,prog:renderer.info.programs?renderer.info.programs.length:0,shadow:renderer.shadowMap.enabled,pr:renderer.getPixelRatio(),objs:(()=>{let n=0,v=0,m=0,im=0;scene.traverse(o=>{n++;if(o.visible)v++;if(o.isMesh){m++;if(o.isInstancedMesh)im++}});return [n,v,m,im]})(),lights:(()=>{let n=0;scene.traverse(o=>{if(o.isLight)n++});return n})(),post:!!composer})"))
         br=json.loads(await ev("JSON.stringify((()=>{const g=new Map();let cam=null;scene.traverse(o=>{if(!o.isMesh||!o.visible)return;let v=true,p=o.parent;while(p){if(!p.visible){v=false;break}p=p.parent}if(!v)return;const geo=o.geometry;const idx=geo.index?geo.index.count/3:geo.attributes.position.count/3;const inst=o.isInstancedMesh?o.count:1;const k=(geo.type||'')+':'+geo.uuid.slice(0,4)+':'+(o.material.type||'')+(Array.isArray(o.material)?'[]':'');const e=g.get(k)||{tri:0,meshes:0,inst:0,idx};e.tri+=idx*inst;e.meshes++;e.inst+=inst;g.set(k,e)});return [...g.entries()].sort((a,b)=>b[1].tri-a[1].tri).slice(0,14).map(([k,v])=>[k,Math.round(v.tri),v.meshes,v.inst,Math.round(v.idx)])})())"))
-        for r in (br if '-v' in sys.argv else []): print('  GEO',r)
+        for rr in (br if '-v' in sys.argv else []): print('  GEO',rr)
         who=json.loads(await ev("JSON.stringify((()=>{const out=[];scene.traverse(o=>{if(!o.isMesh||!o.isInstancedMesh||out.length>8)return;const g=o.geometry;const n=g.index?g.index.count/3:g.attributes.position.count/3;if(n<2500)return;g.computeBoundingBox();const b=g.boundingBox;out.push({n,cnt:o.count,name:o.name,ud:Object.keys(o.userData||{}).slice(0,6),par:o.parent&&o.parent.name,sz:[b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z].map(x=>+x.toFixed(1)),col:o.material.color&&o.material.color.getHexString(),map:!!o.material.map})});return out})())"))
-        for r in (who if '-v' in sys.argv else []): print('  WHO',r)
+        for rr in (who if '-v' in sys.argv else []): print('  WHO',rr)
         await b.close()
         return fr,r,info
 async def main():

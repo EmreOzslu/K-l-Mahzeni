@@ -21,10 +21,11 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 | Sıra | Paket | İçerik | Model · çaba | ~Token | Durum |
 |---|---|---|---|---|---|
 | 1 | **R1** Hata avı + Safari + kayıt | bekleyen hatalar 1–4, 6 + Safari müziği + kumanda geçişi (F19) + yedekler | Opus · high | 350K | ⬜ |
-| 2 | **Paket 1** Dövüş, düşman ve zindan oynanışı | sınıf duruşları (Y8), 2H kalkan (Y10), mükemmel kaçınma (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), silah animasyonları (D55), takla (I36), dövüş geçişi (I39), patron aşamaları (I33), tehlike alanı (I34); elit kimliği (F3), kırılabilir sandık (F5), sürü YZ (F6), unique etkiler (F11), sunaklar (F13), zindan olayları (F16), düşman dengesi (C41, C42) | Opus · high | 650K | ⬜ |
+| 2 | **Paket 1** Dövüş, düşman ve zindan oynanışı | sınıf duruşları (Y8), 2H kalkan (Y10), mükemmel kaçınma (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), silah animasyonları (D55), takla (I36), dövüş geçişi (I39), patron aşamaları (I33), tehlike alanı (I34); elit kimliği (F3), kırılabilir sandık (F5), sürü YZ (F6), unique etkiler (F11), sunaklar (F13), zindan olayları (F16), düşman dengesi (C41, C42) | Opus · high | 650K | ✅ `99zzzzzz_dov16.js` (gerçek cihazda hissedilmedi) |
 | 3 | **Paket 2** Arayüz, zindan atmosferi ve içerik → ayrıntı: `docs/PAKET_2.md` | Y5 Y7 E8 Y11 P1 P6 P8 P9 P10 P12 P15 E5 E9 I13 I19 I29 I96 F12 F15 F20 B28 + void masking (F1), fener havuzu (F2), Kül biyomu (F4), mermi çekirdekleri (C39), düşman UV (B25), ölüm ekranı (C46) | Sonnet · high | 650K | ⬜ |
 
 Kaynak: eski R2 (Paket 1 çekirdeği), eski R3 ve R4'ün kalanı (Paket 2). Toplam 46 görev, eski R2–R4 ile birebir. Paket 1 ve Paket 2 ayrı oturumlarda, sırasıyla yapılır; Paket 2 için sıra `docs/PAKET_2.md` §1'de.
+Paket 1 notu: F9 (3'lü kombo), I36 (takla), F16 (kafes/lanetli sandık) zaten vardı; üstüne eklendi. Denge ölçümü: `python3 tools/denge.py` (C42; 20 tür, 0 aykırı). Kusursuz kaçış penceresi Ayarlar › Oyun'da (Dar/Normal/Geniş).
 Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_FIKIRLER.md` (F1–F20; ⏸ F8 F14 F17 dışarıda). Paketler bitince K8 → K9 → K10 → K11–K14.
 
 ## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
