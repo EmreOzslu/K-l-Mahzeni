@@ -1640,3 +1640,4 @@ body.mob #drwb10{opacity:.72!important}
 body.mob:not(.pnlo10):not(.oh10) #hb12{display:none!important}
 body.port.mob #lootlog{top:calc(var(--st,0px) + 100px)!important}
 body.mob #s1btn.inplate,body.mob #s1btn.inplate img{width:58px!important}
+body.pnlo10 #hb12,body.pnlo10 #pst10{display:none!important}

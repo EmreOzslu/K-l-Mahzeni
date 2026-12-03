@@ -1655,6 +1655,7 @@ body.mob #drwb10{opacity:.72!important}
 body.mob:not(.pnlo10):not(.oh10) #hb12{display:none!important}
 body.port.mob #lootlog{top:calc(var(--st,0px) + 100px)!important}
 body.mob #s1btn.inplate,body.mob #s1btn.inplate img{width:58px!important}
+body.pnlo10 #hb12,body.pnlo10 #pst10{display:none!important}
 
 </style>
 </head>
@@ -16875,8 +16876,8 @@ const TG15={e:null,t:0,ring:null,x:0,z:0};
 function pri15(e){const p=DI15B.pri;return e.boss?p.boss:e.rar>=2?p.elite:e.ai==='summoner'?p.summoner:e.ai==='ranged'?p.ranged:0;}
 {const _at=aimTarget;aimTarget=function(range){const r=_at.apply(this,arguments);
  try{if(!r||(INP.lockE&&!INP.lockE.dead)||(INP.mouse&&INP.mAim)||INP.padAim||AIMO.fire||AU9.aim||!Z||!Z.enemies)return r;
-  const R0=range||8,p0=r.e?pri15(r.e):0;let best=null,bs=1e9;
-  for(const e of Z.enemies){if(e.dead||e===r.e)continue;const p=pri15(e);if(p<=p0)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>R0*.85)continue;
+  const R0=range||8,p0=r.e?pri15(r.e):0;if(r.e&&dist(r.e.x,r.e.z,P.x,P.z)<3)return r;/* yakındaki düşmandan karakteri çevirme */let best=null,bs=1e9;
+  for(const e of Z.enemies){if(e.dead||e===r.e)continue;const p=pri15(e);if(p<=p0)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>Math.min(R0*.6,7))continue;
    const sc=d*.5-p-(e.max?(1-e.hp/e.max):0);if(sc<bs&&(d<2.5||losClear(P.x,P.z,e.x,e.z))){bs=sc;best=e;}}
   const out=best?{x:best.x,z:best.z,e:best}:r;if(out.e){TG15.e=out.e;TG15.t=performance.now();}return out;}catch(x){return r;}};}
 XTICK.push(()=>{const e=TG15.e;const on=e&&!e.dead&&performance.now()-TG15.t<DI15B.ringMs&&P&&!P.dead&&MODE==='play';
