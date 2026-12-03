@@ -18,7 +18,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 3. Kodu bul: `python3 tools/kx.py d killEnemy` (tanım + tüm sarmalayıcılar), `python3 tools/kx.py g 'desen' [-f dosya] [-w 60]` (kesik bağlamlı arama).
 4. Satırı oku: `python3 tools/kx.py s src/js/07_combat.js:204@1500` (satırın o ofsetten 600 karakterlik dilimi, `;` ile bölünmüş).
 5. HUD/CSS işinde bitirmeden önce `python3 tools/hud.py` (7 ekran boyutunda çakışma testi; kalıcı çakışma 0 olmalı).
-6. Bitir: `tools/ship.sh "Türkçe mesaj"` (derle + kontrol + hızlı QA + commit + dala ve main'e push). Belge/araç işinde `--noqa`, büyük işte `--full`.
+6. Bitir: `tools/ship.sh "Türkçe mesaj"` (derle + kontrol + hızlı QA + commit + main'i al + dala ve main'e push). Belge/araç işinde `--noqa`, büyük işte `--full`.
    Ortak yazar satırı: `KM_COAUTHOR="Claude <Model> <noreply@anthropic.com>" KM_SESSION=<oturum url> tools/ship.sh "…"` (sistemin verdiği satırları kullan).
 
 ## Token kuralları
@@ -34,8 +34,17 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 - **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` önceki sarmalayıcıları siler (ship.sh uyarır).
 - **Determinizm:** harita üretimi `seeded()` içinde; online misafir aynı seed'den üretir.
 - Materyalleri her karede `new` yapma (dispose işlemsiz; önbellekle). Düşük kalite (`QL`) de kapsanmalı.
-- **Düzen:** `docs/` köküne yeni belge açma. Durum/sıra → `docs/PLAN.md` (kısa özet); tam yapılan/yapılacak/eksik → `docs/YAPILACAK_EKSIK.md`. Yeni fikir/paket ayrıntısı → `docs/fikir/AD.md`. Araç çıktısı → `docs/oto/`. Biten/eskiyen → `docs/arsiv/`. Kök dizine dosya ekleme.
+- **Düzen:** `docs/` köküne yeni belge açma. Durum/sıra/bitenler/eksikler → yalnız `docs/PLAN.md` (tek kaynak; ikinci yapılacak listesi açma). Yeni fikir/paket ayrıntısı → `docs/fikir/AD.md`. Araç çıktısı → `docs/oto/`. Biten/eskiyen → `docs/arsiv/`. Kök dizine dosya ekleme.
 - Emre adına şifre/token girme, hesap açma. PR yalnız istenirse. Sürüm (`KMVER`, `27_v103.js`) yalnız özellik paketinde artar.
+
+## Koordinasyon (birden çok yapay zekâ aynı repoda)
+Emre bu repoyu aynı anda birkaç oturum/ajanla geliştiriyor. Çakışma ve kopya iş olmaması için:
+1. **Başlarken:** `git fetch origin main && git merge origin/main` (dalın main'in gerisindeyse önce yetiş). Sonra `kx.py plan`.
+2. **İşi sahiplen:** `docs/PLAN.md` §1'de satırın "Kim" sütununa dal adını yaz, commit+push et. Başkasının sahiplendiği işe dokunma; §2'de bitmiş bir maddeyi yeniden yapma (önce `kx.py g` ile kodda ara).
+3. **Sonek al:** PLAN §5 "Global sonek kaydı"ndaki sıradaki boş numarayı al, oraya yaz. Yeni dosya `99…_adNN.js`, tüm globalleri `…NN` ile biter.
+4. **Küçük ve sık gönder:** her bitmiş parça `tools/ship.sh` ile main'e gider. Betik main'i otomatik alır; üretilen dosyalardaki (`index.html`, `docs/oto/`) çakışmayı yeniden derleyerek çözer, kaynakta çakışma varsa durur: çöz, derle, tekrar çalıştır. Saatlerce main'den ayrı kalan dal birleşemez hale gelir.
+5. **Üretilen dosyaları elle birleştirme:** `index.html` ve `docs/oto/*` çakışırsa `git checkout --ours` + `python3 tools/build.py` + `python3 tools/hooks.py`.
+6. **Bitirince:** PLAN §1 satırını güncelle (durum, "Kim" → —), §2'ye commit kimliğiyle ekle, kalanı açıkça yaz. Gerçek cihazda ölçülmediyse belirt.
 
 ## Sık kullanılan kancalar
 | İş | Nasıl |

@@ -1,5 +1,7 @@
 # YAPILACAK ve EKSİK · tam liste
 
+> **Arşiv (2026-12-03):** içeriği `docs/PLAN.md`'ye taşındı. Bu dosya güncellenmez.
+
 Tarih: 2026-12-03 · Son durum: `origin/main` `a5f8880` (KDX19) · Sürüm: **Alfa 1.3** (`KMVER='1.3'`)
 
 Bu dosya **tam envanter**dir: yapılanlar (commit kimlikleriyle), yapılacaklar (sıraya göre) ve eksikler (bilinçli bırakılan ya da henüz doğrulanmayan). Kısa durum ve sıra için tek sayfa: `docs/PLAN.md`. Görev metinleri: `python3 tools/kx.py pk <KOD>`.

@@ -55,13 +55,12 @@ docs/        PLAN, kılavuz, görevler · fikir/ · oto/ (üretilen) · arsiv/
 | Belge | İçerik |
 |---|---|
 | [AGENTS.md](AGENTS.md) · [docs/AGENT_QUICK.md](docs/AGENT_QUICK.md) | Yapay zekâ için kısa kılavuz ve kurallar |
-| [docs/PLAN.md](docs/PLAN.md) | **Tek sayfa plan:** durum, sıradaki iş, açık hatalar |
-| [docs/YAPILACAK_EKSIK.md](docs/YAPILACAK_EKSIK.md) | Tam liste: yapılanlar, yapılacaklar, eksikler |
+| [docs/PLAN.md](docs/PLAN.md) | Tek plan: durum, sıra, yapılanlar, açık hatalar, eksikler |
 | [docs/HANDOFF.md](docs/HANDOFF.md) | Mimari, kurallar ve kararlar |
 | [docs/PROMPTS60.md](docs/PROMPTS60.md) | Tüm görev metinleri (paketler ve görev kodları) |
-| [docs/fikir/](docs/fikir/) | Fikir ve paket ayrıntıları (Alfa 1.3, DI50, dövüş/postür, Paket 2) |
+| [docs/fikir/](docs/fikir/) | Fikir ve paket ayrıntıları (Alfa 1.3, DI50, dövüş/postür, Paket 2, Diablo 4/PoE 2, dış araçlar) |
 | [docs/oto/](docs/oto/) | Araçların ürettiği: modül haritası, sarmalama zinciri, CSS denetimi, sürüm notları |
-| [docs/arsiv/](docs/arsiv/) | Eski yol haritası ve 50 eksik analizi |
+| [docs/arsiv/](docs/arsiv/) | Eski yol haritası, 50 eksik analizi, eski yapılacak listesi |
 | [docs/FIRESTORE_RULES.md](docs/FIRESTORE_RULES.md) | Firebase güvenlik kuralları |
 
 ## Emeği geçenler

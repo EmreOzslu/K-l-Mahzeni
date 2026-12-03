@@ -1,17 +1,16 @@
-# PLAN · tek sayfa (yaşayan plan)
+# PLAN · tek sayfa (yaşayan plan, tek kaynak)
 
-**Tek plan kaynağı.** İş bitince satırı güncelle (durum + commit). Görev metni: `python3 tools/kx.py pk R2` / `kx.py t Y5`. Fikir ayrıntısı: `docs/fikir/`.
+**Durum, sıra, bitenler, açık hatalar ve eksikler yalnız burada.** Başka yapılacak listesi açma. Görev metni: `python3 tools/kx.py pk R3` / `kx.py t Y5`. Fikir ayrıntısı: `docs/fikir/`. Çoklu ajan kuralları: `docs/AGENT_QUICK.md` §Koordinasyon.
+Son düzenleme: 2026-12-03 · Sürüm **Alfa 1.3** (`KMVER='1.3'`) · Hiçbir FPS sayısı gerçek cihazda ölçülmedi; `tools/perf.py` yalnız göreli kapıdır.
 
 ## 0 · 🔴 Önce bu: FPS
-Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 FPS üstünde sabit.** Bu bitmeden yeni özellik (K11+) başlamaz; FPS düşüren commit yok.
+Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 FPS üstünde sabit.** Bu bitmeden yeni büyük özellik (K11+) başlamaz; FPS düşüren commit yok.
 1. **Gerçek ölçüm (Emre'nin cihazı):** Chrome DevTools Performance ile kale ve zindanı kaydet; cihaz/tarayıcı, `TX12.q`, `FX13.max`, DPR'ı not et. Kare dökümü: JS mi, çizim mi, GC mi, DOM mu?
 2. **Şüpheliler (kodla doğrula):** `XTICK` içindeki pahalı döngüler · kare başına `new`/dizi/materyal · her karede DOM yazımı · dinamik ışık, shader, piksel başına doku okuma · ağ/zamanlayıcı takılması · harita yüklerken ana iş parçacığını bloke etmek.
 3. En büyük paydan başla, her düzeltmeden sonra aynı sahnede yeniden ölç. LOW kalitede 60 FPS `fgApply` (`69_fps.js`) ile sabit tutulsun.
 4. **Kabul:** gerçek cihazda kale + zindan 60+, belirgin drop yok. Önce/sonra tablosunu buraya yaz.
 
-`tools/perf.py` yalnız göreli (regresyon) kapısıdır. Gerçek ölçüm yoksa commit'e "gerçek cihazda ölçülmedi" yazılır.
-
-**Yapılan (fps17, `src/js/99zzzzzzz_fps17.js`) · yazılım çizicide ölçüldü, gerçek cihazda ölçülmedi:**
+**Yapılan (fps17, `99zzzzzzz_fps17.js`) · yazılım çizici:**
 
 | Sahne | Önce | Sonra |
 |---|---|---|
@@ -20,62 +19,87 @@ Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 
 | Savaş, 68 düşman | 623 çağrı · 403K üçgen · 131 kare | 333 çağrı · 213K üçgen · 148 kare |
 | En kötü tek kare (takılma) | 151–210 ms (oyun içinde shader derleme) | ~15 ms, oyun sırasında yeni program yok |
 
-Neler: rig parçaları malzeme başına tek SkinnedMesh (kapatma `SET.sk17=false`) · statik dekor hücre başına birleşir (`SET.dec17=false`) · can çubuğu ve blob gölge InstancedMesh · tek parça dış hat kabuğu · bölge/rig girişinde shader+doku ısınması · leke tavanı · ORTA/DÜŞÜK'te `hg()` yarı segment (`SET.lod17=false`).
-Kalan: prop başına ayrı CanvasTexture olan tekil dekor (atlas gerekir) · saydam zemin lekeleri · DOM yazımları (~150/sn). **Sıradaki adım: Emre cihazında DevTools kaydı (madde 1).**
+Neler: rig parçaları malzeme başına tek SkinnedMesh (`SET.sk17=false` kapatır) · statik dekor hücre başına birleşir (`SET.dec17=false`) · can çubuğu ve blob gölge InstancedMesh · tek parça dış hat · bölge girişinde shader+doku ısınması · leke tavanı · ORTA/DÜŞÜK'te `hg()` yarı segment (`SET.lod17=false`).
+Kalan: prop başına ayrı CanvasTexture olan tekil dekor (atlas gerekir) · saydam zemin lekeleri · DOM yazımları (~150/sn).
+**Son ölçüm (2026-12-03 toparlama sonrası, yazılım çizici):** kale 51 kare · 223 çağrı; zindan 73 kare · 137 çağrı (R4 boşluk maskesi + Paket 1 ile 113'ten çıktı, bütçe 260).
 
 ## 1 · Sıradaki
-| Sıra | Paket | İçerik | Model · çaba | Durum |
-|---|---|---|---|---|
-| 1 | 🔴 **FPS** | §0 | Opus · high | 🟡 cihaz ölçümü bekliyor |
-| 2 | **R2** Dövüş hissi (Paket 1) | sınıf duruşları, 2H kalkan, kusursuz kaçış (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), saldırı eğrileri | Opus · high | 🟡 `89db983` (yalnız savaş duruşu görsel doğrulandı) |
-| 3 | **Paket 2** Arayüz + zindan atmosferi + içerik | 46 görev; sıra ve ayrıntı `docs/fikir/PAKET_2.md` §1 | Sonnet · high | ⬜ |
-| 4 | K5 / K6 kalanı | `kx.py pk K5`, `pk K6` (yapılmayanlar) | Sonnet · medium | 🟡 |
-| 4b | **D4_POE2 fikirleri** | `docs/fikir/D4_POE2.md`: önce C1 (gerçek cihazda XTICK profil modu, FPS'e yardım), sonra G36 G37 G39 G40 | Sonnet · medium | ⬜ |
-| 5 | K8 → K9 → K10 → K11–K14 | kayıt/online, panel kabuğu + three.js, büyük dünya/iOS, derinlik/olay/sosyal | Sonnet/Opus | ⬜ |
-| ⏸ | Bekleyen | Art/doku (D51–D54, C38) · dövüş parçalanması + saplı oklar (K12 adayı, `docs/fikir/DOVUS_POSE.md`) | Opus | ⏸ |
-| 🧰 | **Dış varlık (Emre yapar, Claude entegre eder)** | Meshy/Tripo ile karakter → Mixamo animasyon → retarget. Kaynaklar ve ilk deneme: `docs/fikir/ARAC_KAYNAKLARI.md` §7 | Emre + Opus · high | ⬜ (FPS'ten sonra) |
+Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı işi iki ajan yapmasın).
+
+| Sıra | Paket | İçerik | Model · çaba | Durum | Kim |
+|---|---|---|---|---|---|
+| 1 | 🔴 **FPS** | §0 | Opus · high | 🟡 Emre'nin cihaz kaydı bekleniyor | — |
+| 2 | **R3 kalanı** (Paket 2 arayüz yarısı) | `kx.py pk R3` ile §2'deki R3 satırını karşılaştır; açık görünenler P6 eşya ipucu kartı · P8 beceri paneli süzme · P9 Kodeks 4 başlık · E5 E9 · I-maddeleri | Sonnet · high | 🟡 | — |
+| 3 | **R4 kalanı** (Paket 2 atmosfer yarısı) | F2 fener havuzu + vinyet · F4 Kül biyomu canlılığı (pilot) | Sonnet · high | 🟡 | — |
+| 4 | **R2 kalanı** | `kx.py pk R2` ile karşılaştır; gerçek cihazda savaş duruşu + kaçınma | Opus · high | 🟡 | — |
+| 5 | K5 / K6 kalanı | K5 performans ve denge doğrulama · K6 bildirim şeritleri, Kodeks sekmeleri, panel arama/geri/kapat tutarlılığı | Sonnet · medium | 🟡 | — |
+| 6 | **D4_POE2 fikirleri** | `docs/fikir/D4_POE2.md`: önce C1 (oyun içi XTICK profil modu, FPS'e yardım), sonra G36 G37 G39 G40 | Sonnet · medium | ⬜ | — |
+| 7 | K8 → K9 → K10 → K11–K14 | K8 kayıt/online sağlamlık + DI kalanı (#23 #27 #31–40 #46, B31–B34, C36–C48) · K9 panel kabuğu, kod sağlığı, three.js r160 (D56 C49 C50 P14) · K10 üs baskını, TURN, büyük dünya, iOS (D57–D60) · K11 dokunmatik/HUD (`docs/fikir/ALFA13.md`) · K12 mücevher, rün, yapı kaydı · K13 dünya olayları · K14 birlik, takas, liderlik | Sonnet/Opus | ⬜ | — |
+| ⏸ | Bekleyen | Art/doku (D51–D54, C38) · dövüş parçalanması + saplı oklar (K12 adayı, `docs/fikir/DOVUS_POSE.md`) | Opus | ⏸ Emre bekletti | — |
+| 🧰 | **Dış varlık (Emre yapar, Claude entegre eder)** | Meshy/Tripo karakter → Mixamo animasyon → retarget. `docs/fikir/ARAC_KAYNAKLARI.md` §7 | Emre + Opus · high | ⬜ FPS'ten sonra | — |
+
+**Emre'nin cevabı bekleyen kararlar:** (1) karakter yaratmada sınıf önizlemesi tek kamera açısı mı (öneri: evet) · (2) F2 fener havuzu LOW'da tamamen kapalı mı (öneri: evet) · (3) F4 yalnız Kül biyomu pilotu mu · (4) B28 İngilizce: yalnız prolog/görev diyalogları mı, tüm `say()` mı · (5) dış varlık lisansları (Meshy, Tripo, Mixamo, Hunyuan3D ticari kullanım) kontrol edilmedi.
 
 ## 2 · Bitenler
 | Parça | Commit | Not |
 |---|---|---|
-| K1–K4, K7 | `1ded32c` `f2dcea5` `512095a` `7b4ac11` | K2 kısmen; K7 kılıç tutuşu 3. tur |
+| **FPS** 60 FPS şiarı, 3 kademeli zemin shader'ı, FPS yöneticisi · fps17 birleştirme/LOD/ısınma · perf.py -v | `d518f24` `65ebfda` `499fa92` | §0 |
+| K1 temizlik · K2 ayar düzeni (kısmen) · K3 Geçit/Işınlanma Taşı, NPC başlıkları · K4 envanter çubuğu, sekmeli ayarlar · K7 kılıç tutuşu 3. tur | `8595600` `3510520` `1ded32c` `f2dcea5` `512095a` `7b4ac11` | K7 gerçek cihazda bakılmalı |
 | K5 · K6 | `55970e6` · `18577e3` | 🟡 yalnız depo sayfalama + pil ayarı · İngilizce sözlük |
-| R1 Hata avı | `aa5ea70` | canlanınca görünmezlik, kumanda odağı, Safari medya/tam ekran, kafa sınırı, yedekler |
-| DI1–DI6 (Diablo Immortal esinli) | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md`; bekleyen #23 #27 #31–40 #46 (K8), #47 (art) |
-| Mobil HUD sadeleştirme | `5f8589b` | tek can çubuğu, küçük rozetler |
-| H15 HUD yerleşim çözücü | `0582dce` | `99zzzzzzz_hud16.js`: bağlam yazısı, yön hapı, görev sekmesi, simge şeridi, ganimet günlüğü çakışınca itilir (0,05 ms/kare); kapalı yükseltme bildirimi, iOS yazı büyütmesi, `dvh`; menü odağı (hata 9). Test `python3 tools/hud.py` (7 ekran) |
-| MMIC16 minimap NPC simgeleri | `fb9bfa2` | `99zzzzzzz_mmic16.js`: kasabada uzak etiketteki simge (⚒ ⚗ ✦ 🗺 …) minimapte de aynı koyu disk + altın çerçeveyle; glif başına önbellekli tuval, kare başına iş yok. H15 düzeltmesi: ganimet günlüğü minimapten aşağı kaçar |
-| YOL18 · 48 yükseliş yolu (Alfa 1.3) | `4a92980` + 1.3 paketi | `99zzzzzz_yol18.js`; kartlar `assets/ui/paths/` (`tools/slice_paths.py`); Sv 50 yol + Sv 100 ilahlık, görev zinciri, beceri/nihai kombo, eşya, aura/taç. İngilizce, online aura/taç, altınla sıfırlama, yol görünümü, imza hareketleri 1.3'te; stres FPS: zindan 221 çağrı. 🟡 4 kişilik partide uzak oyuncu iskeletleri ~41 çağrı/kişi |
-| R1 tamamlayıcısı (sweet-mccarthy) | `d91b8c5` | `99zzzzzz_y16.js`: Y1 kök neden (kafa z dönüşü her kare sıfırdan; 30 sn'de 0,64 rad birikiyordu → artık en çok 0,02), Y2 dokunmatik uzlaştırma (parmağı kalmayan beceri tuşu/joystick bırakılır) |
-| Paket 1'in R2 dışı kalanı (sweet-mccarthy) | `447f546` `d91b8c5` | `99zzzzzz_dov16.js`: F3 elit rün halkası + ton, F6/C41 sürü yuvaları + kite + ezici kilidi, F5 kırılabilir havuz + ödül tavanı, F13 Kanlı Sunak, F16 Kafes Tüccarı, F11 üç unique etki, C42 denge (`python3 tools/denge.py`, 0 aykırı). R2 ile örtüşen katmanlar çıkarıldı |
-
-Hiçbiri gerçek cihazda ölçülmedi.
+| R1 Hata avı (`99zzzzzz_fix16.js`) | `aa5ea70` | canlanınca görünmezlik, kumanda odağı, Safari medya/tam ekran, kafa sınırı, 3 dönen yedek, hata raporu |
+| R1 tamamlayıcısı (`99zzzzzz_y16.js`) | `d91b8c5` | Y1 kafa z dönüşü kök nedeni (her kare sıfırdan), Y2 Safari dokunmatik uzlaştırma |
+| R2 Dövüş hissi (`99zzzzzz_r2.js`) | `89db983` | 🟡 sınıf duruşları, 2H kalkan gizleme, kusursuz kaçış, imza sesler, telgraf, iptal penceresi, patron aşama çubuğu |
+| Paket 1'in R2 dışı kalanı (`99zzzzzz_dov16.js`) | `447f546` `d91b8c5` | F3 elit rün halkası + ton, F6/C41 sürü yuvaları + ezici kilidi, F5 kırılabilir havuz, F13 Kanlı Sunak, F16 Kafes Tüccarı, F11 üç unique, C42 denge (`tools/denge.py`) |
+| **R3** Arayüz cilası (`99zzzzzz_r3.js`) | `42d4a56` → `526098f` | 🟡 Y5 para ipuçları · Y7 yazı ölçeği + karakter yaratma · E8 panel kabuğu · Y11 z-index ölçeği (panel açıkken HUD gizli) · dışarı dokununca kapanma · pasif ağaç renkleri · F20 kalede hedef kartı · P10 bildirim 3 satır · mobil 44 px · çöp önerisi · İngilizce diyaloglar |
+| **R4** Zindan atmosferi (`99zzzzzz_r4a.js` `r4b.js`) | `e2f7a4d` → `526098f` | 🟡 F1 boşluk maskesi · CC0 oda süsü · C39 patlama saydamlığı · B25 kutu-UV · C46 ölüm nedeni payları (F3 C41 F13 C42 dov16'da) |
+| Alfa 1.8 efektler (`99zzzzzzzz_fx18.js`) | `0bfe035` | ateşlere doku, dokusuz kutulara doku, vuruş cinsine göre 7 efekt şekli, element rengi |
+| Oto-hedef yapışkanlığı (56_flow) | `3c7f7aa` | savaşta karakter vuruştan vuruşa başka düşmana dönmez (1,5 sn) |
+| DI1–DI6 Diablo Immortal esinli | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md` |
+| RK17 Dünya Kademesi, Rekabet, Derinlik Puanı · denge (Mahzen 1–3 %25 yavaş) · envanter/öncelikli hedef düzeltmesi | `86bba8b` `d65cdf6` `d61aa8a` | |
+| YOL18 · 48 yükseliş yolu + Alfa 1.3 paketi + KDX19 Kodex uyanışları | `4a92980` `318480b` `d83b681` `a5f8880` | kartlar `assets/ui/paths/`; 🟡 4 kişilik partide uzak iskelet ~41 çağrı/kişi |
+| Mobil HUD sadeleştirme · eski vektör ikonlar kapalı · İngilizce (kısmi) | `5f8589b` `457d18c` `bfe81cd` `9589d51` | |
+| H15 HUD yerleşim çözücü (`99zzzzzzz_hud16.js`) | `0582dce` `fb9bfa2` | çakışan HUD öğeleri itilir (0,05 ms/kare), menü odağı (hata 9). Test `python3 tools/hud.py` (7 ekran) |
+| MMIC16 minimap NPC simgeleri (`99zzzzzzz_mmic16.js`) | `fb9bfa2` | kasabada uzak etiket simgesi minimapte de |
+| Doku sistemi, stokastik zemin, karakter oranı, Verlet pelerin, CC0 ses ve müzik | `46bf763` `15b221a` `00cc4c0` `9e53779` `b039cf9` `3ca2bd5` `5b18317` `afddde3` `a535af6` `f415b6b` | |
+| Araçlar ve belgeler: kx.py, ship.sh, /paket · docs düzeni · CSS denetimi · hud.py · ship.sh main'i otomatik alır | `e09a37b` `2468a31` `6e443b7` `0582dce` + 2026-12-03 toparlama | |
 
 ## 3 · Açık hatalar ve istekler (Emre bildirdi)
 | # | Sorun | Durum |
 |---|---|---|
-| 1 | Kafa bazen yamuluyor | ✅ yeniden üretildi (koşu + takla + geçişlerde z birikiyordu); `99zzzzzz_y16.js` her kare sıfırlar. Cihazda bakılmalı |
-| 2 | Safari'de tetik/beceri tuşları donuyor | R1: kumanda odak koruması + `y16` dokunmatik uzlaştırma (cihazda doğrulanacak) |
-| 5 | Orb/Kaos/İlahi/Vaal üstünde kısa "ne işe yarar" ipucu | istek (Y5, Paket 2) |
-| 6 | Safari tam ekrandan çıkıyor, oyun "medya" sanılıyor | R1: Media Session + ⛶ dönüş (cihazda doğrulanacak) |
-| 7 | Fontlar ve karakter yaratma ekranı sönük | yeniden tasarım (Y7, Paket 2) |
-| 8 | Postür kukla gibi (en büyük sorun) | K7 + R2 yapıldı; gerçek cihazda bakılmalı |
-| 9 | Menüde tıklama çalışıyor ama odak görünmüyor | 🟡 H15 `0582dce`: fare/dokunma tıklamasında kumanda odak işareti (`.pfoc`) eski düğmede kalıyordu; artık tıklanan düğmeye taşınıyor. iPad + DualShock'ta doğrulanacak |
+| 1 | Kafa bazen yamuluyor | ✅ kök neden bulundu (z dönüşü birikiyordu), `y16` her kare sıfırlar. Cihazda bakılmalı |
+| 2 | Safari'de tetik/beceri tuşları donuyor | 🟡 R1 odak koruması + `y16` dokunmatik uzlaştırma; cihazda doğrulanacak |
+| 5 | Orb/Kaos/İlahi/Vaal ipucu | 🟡 R3 Y5 (`CU14`); cihazda bakılmalı |
+| 6 | Safari tam ekrandan çıkıyor, "medya" sanılıyor | 🟡 R1 Media Session + ⛶ dönüş; cihazda doğrulanacak |
+| 7 | Fontlar ve karakter yaratma ekranı sönük | 🟡 R3 Y7; Emre'nin gözüyle bakılmalı |
+| 8 | Postür kukla gibi (en büyük sorun) | 🟡 K7 + R2; büyücü/sınıf duruşları gerçek cihazda bakılmalı |
+| 9 | Menüde tıklama çalışıyor ama odak görünmüyor | 🟡 H15: odak işareti tıklanan düğmeye taşınıyor; iPad + DualShock'ta doğrulanacak |
 
-Kapananlar: 3 (canlanınca görünmezlik) ve 4 (kumanda odağı), R1'de.
+Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can çubuğu, `5f8589b`).
 
-## 4 · İş akışı
-`/paket R2` (ya da `kx.py pk R2`) → `kx.py d/g/s` ile bul, oku, düzenle → `tools/ship.sh "R2: …" --perf` → bu sayfada satırı güncelle.
-Kurallar: `docs/AGENT_QUICK.md` (60 FPS şiarı önce gelir).
+## 4 · Eksikler (doğrulanmayan ya da bilinçli bırakılan)
+- **Gerçek cihaz:** hiçbir paket gerçek cihazda FPS ölçümü almadı (Chrome + Safari). R1/R3 Safari düzeltmeleri cihazda denenmedi.
+- **Yayın:** Android APK (`android.yml`, her main push'unda) ve GitHub Pages güncelliği bu ortamdan doğrulanamıyor; Actions sekmesinden bakılmalı.
+- **Online:** 4 kişilik partide uzak oyuncu iskeleti ~41 çağrı/kişi; gerçek ağda ölçülmedi.
+- **Büyük işler:** three.js r147 → r160 (D56) · TURN + iOS (D58 D59) · büyük dünya + üs baskını (D57 D60) · gerçek karakter modelleri (GLB64 kapalı, prosedürel rig).
+- **Test:** `tools/qa.py` duman testi, `tools/hud.py` HUD çakışma testi, `tools/perf.py` göreli FPS kapısı. Oynanış regresyon testi yok.
+- **Arşiv:** `docs/arsiv/` eski; yeni iş yalnız bu sayfaya.
 
-## 5 · Belge haritası
+## 5 · İş akışı ve dallar
+`/paket R3` (ya da `kx.py pk R3`) → §1'de "Kim"e adını yaz → `kx.py d/g/s` ile bul, oku, düzenle → `tools/ship.sh "R3: …" --perf` (main'i otomatik alır, derler, dala ve main'e gönderir) → bu sayfada satırı güncelle.
+
+**Dal durumu (2026-12-03 toparlama):** main'e girmemiş iş kalmadı. `claude/busy-clarke-w0hyi0` yalnız seçerek alındı (R1 kopyası, `11_pad.js` ve `firestore.rules` farkı, `tools/enemy_audit.py` bilerek alınmadı; main'deki R1 = `fix16`). Diğer `claude/*` dalları main'de.
+
+**Global sonek kaydı** (yeni modülün global adları bu sonekle biter; oturum başına bir tane al, buraya yaz):
+14–19 kullanıldı (16 ve 18 birden çok oturumda; çakışma yok ama tekrar etme). **Sıradaki boş: 20.** Alan: —
+
+## 6 · Belge haritası
 | Yer | Ne | Nasıl okunur |
 |---|---|---|
-| `docs/AGENT_QUICK.md` | kurallar, komutlar, kancalar | her oturumda bir kez |
-| `docs/PLAN.md` | durum ve sıra (bu sayfa) | `kx.py plan` |
-| `docs/YAPILACAK_EKSIK.md` | **tam liste:** yapılanlar (commit kimlikleriyle), yapılacaklar, eksikler | ihtiyaç halinde |
+| `docs/AGENT_QUICK.md` | kurallar, komutlar, kancalar, koordinasyon | her oturumda bir kez |
+| `docs/PLAN.md` | durum, sıra, bitenler, hatalar, eksikler (bu sayfa) | `kx.py plan` |
 | `docs/PROMPTS60.md` | tüm görev metinleri (A–E, P, I, Y, F kodları) | yalnız `kx.py pk/t` |
 | `docs/HANDOFF.md` | mimari, kararlar, öğrenilenler | yalnız ilgili başlık |
-| `docs/fikir/` | ALFA13 (F1–F20), DI50, DOVUS_POSE, PAKET_2, ARAC_KAYNAKLARI (dış araçlar), D4_POE2 (G1–G40 Diablo 4/PoE 2 + C1–C10 Claude önerileri) | `grep -n` ile tek madde |
+| `docs/FIRESTORE_RULES.md` | Firestore kurallarının açıklaması | gerekirse |
+| `docs/fikir/` | ALFA13 (F1–F20), DI50, DOVUS_POSE, PAKET_2 (R3+R4 ayrıntısı), ARAC_KAYNAKLARI, D4_POE2 (G1–G40 + C1–C10) | `grep -n` ile tek madde |
 | `docs/oto/` | MODULES, HOOKS, CSS_AUDIT, CHANGELOG | araçlar üretir; elle düzenleme |
-| `docs/arsiv/` | eski yol haritası, 50 eksik analizi | okunmaz; gerekirse `grep -n` |
+| `docs/arsiv/` | eski yol haritası, 50 eksik analizi, eski YAPILACAK_EKSIK | okunmaz; gerekirse `grep -n` |
