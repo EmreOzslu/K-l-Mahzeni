@@ -1690,3 +1690,14 @@ body.ml17 #alfa{visibility:hidden}
 #y18fl{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(circle,var(--c) 0,transparent 70%)}
 #y18fl.on{animation:y18f 1.2s ease-out}@keyframes y18f{0%{opacity:.85}100%{opacity:0}}
 .y18rs{margin-top:6px}
+/* KDX19: Kodex'te Uyanış/İlahi Uyanış kartları (görseller %40 saydam) */
+#kdx15 .k19{margin-top:8px;border-top:1px solid rgba(200,154,80,.35);padding-top:6px}
+#kdx15 .k19h{font:800 13px Cinzel,serif;color:#ffd070;margin:8px 0 4px}#kdx15 .k19h span{font:600 11px 'Alegreya Sans',sans-serif;color:#a99a88;margin-left:6px}
+#kdx15 .k19g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#kdx15 .k19c{position:relative;min-height:150px;border-radius:9px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:#0c0906}
+#kdx15 .k19c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+#kdx15 .k19t{position:relative;padding:6px 7px;background:linear-gradient(180deg,rgba(10,7,4,.15),rgba(10,7,4,.82) 55%);min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+#kdx15 .k19t>b{color:var(--c);font:800 12.5px Cinzel,serif;text-shadow:0 1px 3px #000}#kdx15 .k19t em{font-style:normal;font-size:10px;color:#ffd070;position:absolute;top:5px;right:6px;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:8px}
+#kdx15 .k19t small{font-size:10.5px;line-height:1.3;color:#d8c8a8;text-shadow:0 1px 2px #000}#kdx15 .k19t small b{color:#fff}#kdx15 .k19t i{color:#a99a88}
+#kdx15 .k19c.on{box-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent);border-color:var(--c)}#kdx15 .k19c.off .k19t{filter:grayscale(.7) brightness(.75)}
+#kdx15 .k19q{font-size:11.5px;color:#ffd070;margin:2px 0 4px}#kdx15 .k19>.btn{margin-top:8px;width:100%}

@@ -1705,6 +1705,17 @@ body.ml17 #alfa{visibility:hidden}
 #y18fl{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(circle,var(--c) 0,transparent 70%)}
 #y18fl.on{animation:y18f 1.2s ease-out}@keyframes y18f{0%{opacity:.85}100%{opacity:0}}
 .y18rs{margin-top:6px}
+/* KDX19: Kodex'te Uyanış/İlahi Uyanış kartları (görseller %40 saydam) */
+#kdx15 .k19{margin-top:8px;border-top:1px solid rgba(200,154,80,.35);padding-top:6px}
+#kdx15 .k19h{font:800 13px Cinzel,serif;color:#ffd070;margin:8px 0 4px}#kdx15 .k19h span{font:600 11px 'Alegreya Sans',sans-serif;color:#a99a88;margin-left:6px}
+#kdx15 .k19g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#kdx15 .k19c{position:relative;min-height:150px;border-radius:9px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:#0c0906}
+#kdx15 .k19c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+#kdx15 .k19t{position:relative;padding:6px 7px;background:linear-gradient(180deg,rgba(10,7,4,.15),rgba(10,7,4,.82) 55%);min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+#kdx15 .k19t>b{color:var(--c);font:800 12.5px Cinzel,serif;text-shadow:0 1px 3px #000}#kdx15 .k19t em{font-style:normal;font-size:10px;color:#ffd070;position:absolute;top:5px;right:6px;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:8px}
+#kdx15 .k19t small{font-size:10.5px;line-height:1.3;color:#d8c8a8;text-shadow:0 1px 2px #000}#kdx15 .k19t small b{color:#fff}#kdx15 .k19t i{color:#a99a88}
+#kdx15 .k19c.on{box-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent);border-color:var(--c)}#kdx15 .k19c.off .k19t{filter:grayscale(.7) brightness(.75)}
+#kdx15 .k19q{font-size:11.5px;color:#ffd070;margin:2px 0 4px}#kdx15 .k19>.btn{margin-top:8px;width:100%}
 
 </style>
 </head>
@@ -18707,6 +18718,22 @@ function yolMove18(p,god,s){if(!P||!P.rig||!Z)return;const c=p.c,root=P.rig.root
 /* --- İngilizce Yenilikler (1.3 bölümü) --- */
 if(EN18){const _kn=kmNews;kmNews=function(){const r=_kn.apply(this,arguments);try{const d=document.getElementById('kmnew');if(d){const s=d.querySelector('.s'),u=d.querySelector('ul');
  if(s&&/1\.3/.test(s.textContent)){s.textContent='Alpha 1.3 · Ascension Paths';if(u)u.innerHTML='<li><b>48 ascension paths</b> · 6 paths per class: at level 50 choose one of two paths, at level 100 one of its two godhoods awaits. Each choice arrives as a cinematic moment.</li><li><b>Path skills</b> · A 3-stage combo skill per path and a 4-stage divine ultimate per godhood, each with its own body movement; a path-colored finisher on your last basic hit and a path signature triggered by kills (storm, blood drain, void, shattered glass…).</li><li><b>Path quests and items</b> · A 3-step quest chain for every path and godhood; a unique path item as reward, also dropped by bosses.</li><li><b>Divine look</b> · Path-colored cloak and trim, horned glowing helm, a spinning crown and halo, twin aura rings; friends see it online.</li><li><b>Calm start</b> · Levels 1–49 have calmer hit effects and shake; grandeur comes with your path.</li><li><b>Progress → Ascension</b> · 48-card path tree (base → 2 paths → 4 gods), previews of all 8 classes, quest progress; paths can be reset for gold.</li><li><b>Performance</b> · Fewer draw calls and less first-frame stutter (FPS17).</li>';}}}catch(e){}return r;};}
+
+/* ================= KDX19 · Kodex'te Uyanış (Sv 50 yol) ve İlahi Uyanış (Sv 100 ilahlık) =================
+   Emre'nin kart görselleri (assets/ui/paths, YOL18) Kodex'te %40 saydam; her kartta beceri, kombo, imza, yol eşyası, durum ve görev ilerlemesi.
+   Kodex açıldığında bir kez kurulur (kare maliyeti yok); görseller lazy. */
+function kdxUy19(){if(typeof yolP18!=='function'||!P||!YOLD18[P.cls])return'';const Y=yolS18(),lv=P.lvl||1,dk={physP:'fiziksel',spellP:'büyü',fireP:'ateş',coldP:'soğuk',lightP:'yıldırım'};
+ const st=p=>{if(p.god){if(Y.g===p.i)return['on','İlahlığın'];if(Y.g>=0||(Y.a>=0&&p.par!==Y.a))return['off','Kapalı yol'];if(lv<100)return['lk','Sv 100'];if(Y.a<0)return['lk','Önce yol'];return(Y.q||0)<3?['lk','Görev zinciri']:['rd','Seçilebilir'];}
+  if(Y.a===p.i)return['on','Yolun'];if(Y.a>=0)return['off','Seçilmedi'];return lv<50?['lk','Sv 50']:['rd','Seçilebilir'];};
+ const card=p=>{const s=st(p);return`<div class="k19c ${s[0]}" style="--c:${hexC18(p.c)}"><img src="${p.img}" alt="" loading="lazy" decoding="async"><div class="k19t"><b>${esc(p.n)}</b><em>${s[1]}</em>
+  <small>${esc(p.d)}</small><small>Beceri: <b>${esc(p.sk)}</b> · ${p.cb.length} vuruşluk kombo</small><small>Eşya: <b>${esc(p.it[2])}</b> <i>“${esc(p.it[4]||'')}”</i></small><small>Bonus: %${p.god?60:25} ${dk[p.dk]||''} hasar · aura${p.god?' + taç':''} · imza vuruşu</small></div></div>`;};
+ const q=god=>{const Q=yolQ18(god);if(!(god?Y.g>=0:Y.a>=0)||Q.i>=Q.L.length)return'';const s=Q.L[Q.i];return`<div class="k19q">▸ ${s.t}: ${Math.min(Q.c,s.n)}/${s.n} ${s.d}</div>`;};
+ const L=[0,1,2,3,4,5].map(i=>yolP18(P.cls,i));
+ return`<div class="k19"><div class="k19h">Uyanış · İlk Yol <span>Sv 50 · 2 yoldan biri</span></div>${q(0)}<div class="k19g">${L.slice(0,2).map(card).join('')}</div>
+  <div class="k19h">İlahi Uyanış · İlahlık <span>Sv 100 · seçtiğin yola bağlı 2 ilahlık</span></div>${q(1)}<div class="k19g">${L.slice(2).map(card).join('')}</div>
+  <button class="btn" data-k19="go">Yükseliş ağacını aç</button></div>`;}
+{const _ko=kdxOpen15;kdxOpen15=function(){const r=_ko.apply(this,arguments);try{const e=document.getElementById('kdx15');if(e&&!e.querySelector('.k19'))e.insertAdjacentHTML('beforeend',kdxUy19());}catch(x){}return r;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-k19]');if(!b)return;e.stopPropagation();const k=document.getElementById('kdx15');if(k)k.classList.remove('on');try{openPanel('pas');PTAB='asc';renderPanel();}catch(x){}},true);
 
 /* ================= FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması =================
  Ölçüm (yazılım çizici, 30 düşman stres): ana sahne 1200–1390 çizim çağrısı; düşman başına ~10 parça, kahraman 125 parça.

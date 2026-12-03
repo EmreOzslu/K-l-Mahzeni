@@ -198,4 +198,5 @@
 | `99zzzzzz_fix16.js` | R1 · Hata avı (Y1 Y2 Y3 Y4 Y6 Y9 F19) | 17 |
 | `99zzzzzz_r2.js` | R2 · Dövüş hissi | 13 |
 | `99zzzzzz_yol18.js` | Yükseliş Yolları (48 yol): her sınıfa 6 yol · Sv 50'de 2 yoldan biri, Sv 100'de seçilen yola bağlı 2 ilahlıktan biri | 49 |
+| `99zzzzzz_zkdx19.js` | KDX19 · Kodex'te Uyanış (Sv 50 yol) ve İlahi Uyanış (Sv 100 ilahlık) | 2 |
 | `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 25 |

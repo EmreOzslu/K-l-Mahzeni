@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-214 fonksiyon sarılıyor, toplam 772 sarmalayıcı.
+215 fonksiyon sarılıyor, toplam 773 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -238,6 +238,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `netBuildRemote` | 12_net.js | 1 | 99zzzzzz_yol18 |
 | `yolFinale18` | 99zzzzzz_yol18.js | 1 | 99zzzzzz_yol18 |
 | `kmNews` | 27_v103.js | 1 | 99zzzzzz_yol18 |
+| `kdxOpen15` | 99zzz_di15d.js | 1 | 99zzzzzz_zkdx19 |
 | `outline` | 17_gfx.js | 1 | 99zzzzzzz_fps17 |
 | `ghostOf` | 07c_mastery.js | 1 | 99zzzzzzz_fps17 |
 | `decal` | 03_engine.js | 1 | 99zzzzzzz_fps17 |
