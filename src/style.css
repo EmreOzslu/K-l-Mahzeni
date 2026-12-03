@@ -1557,3 +1557,6 @@ body.pan14 #plate,body.pan14 #mmw,body.pan14 #buffs,body.pan14 #info,body.pan14 
 #sv16.on{animation:sv16 1.4s ease-out}
 @keyframes sv16{0%{opacity:0}15%{opacity:.85}70%{opacity:.85}100%{opacity:0}}
 .bk16 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0}
+/* R2 · patron aşama işaretleri (#bb .hb içinde %50 ve %22) */
+#bb .hb{position:relative}.ph34{display:none;position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:#ffd890;box-shadow:0 0 4px #000,0 0 6px rgba(255,160,60,.7);pointer-events:none;z-index:3}
+#bb.boss .ph34{display:block}

@@ -23,7 +23,7 @@ Her paket tek oturumda, tek prompt'la biter. Oturumu tablodaki **model + çaba**
 | Sıra | Paket | Görevler | Model | Çaba | ~Token | Değer |
 |---|---|---|---|---|---|---|
 | 1 | **R1** Hata avı + Safari + kayıt sağlamlığı | Y1 Y2 Y3 Y4 Y6 Y9 F19 B33 B34 B31 I94 | Opus | high | 350K | ★★★★★ |
-| 2 | **R2** Dövüş hissi: duruş, combo, kaçınma, okunabilirlik | Y8 Y10 F7 F9 F10 F18 D55 I36 I39 I33 I34 | Opus | high | 400K | ★★★★★ |
+| 2 ✅ `89db983` | **R2** Dövüş hissi: duruş, combo, kaçınma, okunabilirlik | Y8 Y10 F7 F9 F10 F18 D55 I36 I39 I33 I34 | Opus | high | 400K | ★★★★★ |
 | 3 | **R3** Arayüz cilası: font, karakter yaratma, paneller | Y5 Y7 E8 Y11 P6 P8 P9 P10 P15 P1 P12 E5 E9 I13 I19 I29 I96 F12 F15 F20 B28 | Sonnet | high | 450K | ★★★★ |
 | 4 | **R4** Zindan atmosferi + içerik + denge | F1 F2 F3 F4 F5 F6 F11 F13 F16 C41 C42 C39 B25 C46 | Sonnet | high | 450K | ★★★★ |
 
