@@ -44,7 +44,7 @@ Kalan: prop başına ayrı CanvasTexture olan tekil dekor (atlas gerekir) · say
 | DI1–DI6 (Diablo Immortal esinli) | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md`; bekleyen #23 #27 #31–40 #46 (K8), #47 (art) |
 | Mobil HUD sadeleştirme | `5f8589b` | tek can çubuğu, küçük rozetler |
 | H15 HUD yerleşim çözücü | `0582dce` | `99zzzzzzz_hud16.js`: bağlam yazısı, yön hapı, görev sekmesi, simge şeridi, ganimet günlüğü çakışınca itilir (0,05 ms/kare); kapalı yükseltme bildirimi, iOS yazı büyütmesi, `dvh`; menü odağı (hata 9). Test `python3 tools/hud.py` (7 ekran) |
-| MMIC16 minimap NPC simgeleri | (bu commit) | `99zzzzzzz_mmic16.js`: kasabada uzak etiketteki simge (⚒ ⚗ ✦ 🗺 …) minimapte de aynı koyu disk + altın çerçeveyle; glif başına önbellekli tuval, kare başına iş yok. H15 düzeltmesi: ganimet günlüğü minimapten aşağı kaçar |
+| MMIC16 minimap NPC simgeleri | `fb9bfa2` | `99zzzzzzz_mmic16.js`: kasabada uzak etiketteki simge (⚒ ⚗ ✦ 🗺 …) minimapte de aynı koyu disk + altın çerçeveyle; glif başına önbellekli tuval, kare başına iş yok. H15 düzeltmesi: ganimet günlüğü minimapten aşağı kaçar |
 | YOL18 · 48 yükseliş yolu (Alfa 1.3) | `4a92980` + 1.3 paketi | `99zzzzzz_yol18.js`; kartlar `assets/ui/paths/` (`tools/slice_paths.py`); Sv 50 yol + Sv 100 ilahlık, görev zinciri, beceri/nihai kombo, eşya, aura/taç. İngilizce, online aura/taç, altınla sıfırlama, yol görünümü, imza hareketleri 1.3'te; stres FPS: zindan 221 çağrı. 🟡 4 kişilik partide uzak oyuncu iskeletleri ~41 çağrı/kişi |
 
 Hiçbiri gerçek cihazda ölçülmedi.
