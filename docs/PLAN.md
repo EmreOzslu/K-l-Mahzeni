@@ -20,6 +20,7 @@ Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 
 | 4 | K5 / K6 kalanı | `kx.py pk K5`, `pk K6` (yapılmayanlar) | Sonnet · medium | 🟡 |
 | 5 | K8 → K9 → K10 → K11–K14 | kayıt/online, panel kabuğu + three.js, büyük dünya/iOS, derinlik/olay/sosyal | Sonnet/Opus | ⬜ |
 | ⏸ | Bekleyen | Art/doku (D51–D54, C38) · dövüş parçalanması + saplı oklar (K12 adayı, `docs/fikir/DOVUS_POSE.md`) | Opus | ⏸ |
+| 🧰 | **Dış varlık (Emre yapar, Claude entegre eder)** | Meshy/Tripo ile karakter → Mixamo animasyon → retarget. Kaynaklar ve ilk deneme: `docs/fikir/ARAC_KAYNAKLARI.md` §7 | Emre + Opus · high | ⬜ (FPS'ten sonra) |
 
 ## 2 · Bitenler
 | Parça | Commit | Not |
@@ -55,6 +56,6 @@ Kurallar: `docs/AGENT_QUICK.md` (60 FPS şiarı önce gelir).
 | `docs/PLAN.md` | durum ve sıra (bu sayfa) | `kx.py plan` |
 | `docs/PROMPTS60.md` | tüm görev metinleri (A–E, P, I, Y, F kodları) | yalnız `kx.py pk/t` |
 | `docs/HANDOFF.md` | mimari, kararlar, öğrenilenler | yalnız ilgili başlık |
-| `docs/fikir/` | ALFA13 (F1–F20), DI50, DOVUS_POSE, PAKET_2 | `grep -n` ile tek madde |
+| `docs/fikir/` | ALFA13 (F1–F20), DI50, DOVUS_POSE, PAKET_2, ARAC_KAYNAKLARI (dış araçlar) | `grep -n` ile tek madde |
 | `docs/oto/` | MODULES, HOOKS, CSS_AUDIT, CHANGELOG | araçlar üretir; elle düzenleme |
 | `docs/arsiv/` | eski yol haritası, 50 eksik analizi | okunmaz; gerekirse `grep -n` |
