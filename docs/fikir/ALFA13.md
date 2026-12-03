@@ -146,13 +146,13 @@ Ertelenenler: 8 (patron fazları), 14 (ocak), 17 (online kombo). Diğerleri sonr
 
 ## Alfa 1.3 uygulama prompt'u (taslak)
 
-> `docs/AGENT_QUICK.md` ve `docs/ALFA13_FIKIRLER.md` oku. Yalnız K11'in A, B, C, D maddelerini yap; ertelenenlere dokunma.
+> `docs/AGENT_QUICK.md` ve `docs/fikir/ALFA13.md` oku. Yalnız K11'in A, B, C, D maddelerini yap; ertelenenlere dokunma.
 >
 > Kurallar: 60 FPS şiarı önce gelir. Yeni dinamik ışık ekleme. Kare başına `new` ve DOM yazımı yok. Her pahalı özellik `fgApply` (`69_fps.js`) ile kademeli olsun; LOW'da sadeleşsin.
 >
 > Sıra: (1) A — mevcut telgraf süresini kod üzerinden bul; yoksa tanımla; kaçınma pencere ve ödülü `SET` içinde. (2) B — üç vuruşlu combo; üçüncü vuruş geniş alan ve geri itme; telgraf en üst katman; efekt havuz tavanı. (3) C — statik uçurum ve parapet; fener havuzu decal ve vinyet CSS ile; dinamik ışık yok. (4) D — düşman materyalinde kalıcı beyazlık tint ile çözülsün, hit-flash kalsın; elit rün halkası `decal13`.
 >
-> Her adımda `kx.py d/g/s` ile bul, düzenle. Bitirince `tools/ship.sh "K11: …" --perf`. `PLAN.md` içinde K11 satırını güncelle; `ALFA13_FIKIRLER.md` kararlarını işaretle.
+> Her adımda `kx.py d/g/s` ile bul, düzenle. Bitirince `tools/ship.sh "K11: …" --perf`. `PLAN.md` içinde K11 satırını güncelle; `fikir/ALFA13.md` kararlarını işaretle.
 >
 > Dönüşte: ne yapıldı, perf kapısının sonucu, gerçek cihazda ölçülmediği açıkça yazılmış. Test edemediğini açıkça söyle.
 

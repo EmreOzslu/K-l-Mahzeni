@@ -1,4 +1,4 @@
-/* ================= DI6 · uzun ömür (docs/FIKIR_DI50.md) =================
+/* ================= DI6 · uzun ömür (docs/fikir/DI50.md) =================
    #21 zindan mühürleri (tek oyunculu; parti ortak havuzu K8 sonrası) · #22 Zorluk Tırmanışı (10 dk, haftalık sabit seed, yerel tablo)
    #24 Gizli İn: katta beliren mavi in → 3 hedef (20 düşman, in bekçisi) → mücevher + malzeme sandığı (aynı katta oda etkinliği; ayrı zindan açılmaz)
    #26 Bestiyer: türe göre öz (10'da sayfa, o türe +%1 hasar) · #42 kamera: kasabada/NPC panelinde yumuşak yakınlaşma (patron arenası 90_flow10'da mevcut)
@@ -74,3 +74,17 @@ XTICK.push(()=>{const now=performance.now();if(now<RS15.t||!P||MODE!=='play')ret
  if(P.rst15&&P.rst15.left>0)R.push(['Dinlenmiş Kül',`${Math.ceil(P.rst15.left/60)} dk`,`Öldürme XP'si +%${Math.round(P.rst15.mul*100)}`,null,'']);}catch(e){}return R;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-k15f],[data-kdx15="climb"]');if(!b||!P)return;e.stopPropagation();x15f();
  if(b.dataset.kdx15==='climb'){crStart15();return;}const[a,k]=b.dataset.k15f.split(':');if(a==='s'){const i=P.seal15.indexOf(k);if(i>=0)P.seal15.splice(i,1);else P.seal15.push(k);sfx('lockK');try{save();}catch(x){}kdxOpen15();}},true);
+/* --- Erken mahzen yavaşlatma: 1. bölümün Mahzen 1–3'ündeki düşmanlar %25 yavaş (yeni oyuncu rahat öğrensin) --- */
+const EZ15={maxFloor:3,mul:.75};
+{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&!(o&&o.boss)&&!e.boss&&z&&z.kind==='dungeon'&&z.floor>=1&&z.floor<=EZ15.maxFloor&&!z.rift)e.spd*=EZ15.mul;}catch(x2){}return e;};}
+/* --- Mobil: bildirimler 5 sn kalır, aynı metin tekrar gelirse sayaç yenilenir (titreme yok), en çok 2 satır; yatayda can/mana şeridi (#pst10) güncellenir --- */
+{const _ll=llPush;llPush=function(h){if(!document.body.classList.contains('mob'))return _ll.apply(this,arguments);
+ try{let d=null;for(const c of LLOG.children)if(c.dataset.h15===h&&!c.classList.contains('out')){d=c;break;}
+  if(d){clearTimeout(d._t15);}else{d=document.createElement('div');d.className='ll';d.dataset.h15=h;d.innerHTML=h;LLOG.appendChild(d);}
+  d._t15=setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),400);},5000);
+  while(LLOG.children.length>2)LLOG.removeChild(LLOG.firstChild);}catch(e){}};}
+const LS15={t:0,sig:''};
+XTICK.push(()=>{const now=performance.now();if(now<LS15.t||!P||MODE!=='play'||typeof ST==='undefined')return;LS15.t=now+120;const b=document.body.classList;if(!(b.contains('land')&&b.contains('mob')))return;const d=document.getElementById('pst10');if(!d)return;
+ const hp=clamp(P.hp/Math.max(1,ST.maxHp),0,1),es=ST.maxEs?clamp((P.es||0)/ST.maxEs,0,1):0,mp=clamp(P.mp/Math.max(1,ST.maxMp||1),0,1);const sig=[Math.round(hp*200),Math.round(es*100),Math.round(mp*200),Math.round(P.hp)].join();if(sig===LS15.sig)return;LS15.sig=sig;
+ const q=s=>d.querySelector(s);if(!q('.hp i'))return;q('.hp i').style.width=(hp*100).toFixed(1)+'%';q('.hp s').style.width=(es*100).toFixed(1)+'%';q('.hp b').textContent=Math.round(P.hp)+(es>0?' +'+Math.round(P.es):'');q('.mp i').style.width=(mp*100).toFixed(1)+'%';d.classList.toggle('low',hp<.3);
+ try{d.style.setProperty('--rc',(CLASSES[P.cls]&&CLASSES[P.cls].rc)||'#4a8aff');}catch(e){}});

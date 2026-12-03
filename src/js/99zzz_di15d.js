@@ -1,4 +1,4 @@
-/* ================= DI4 · zindan/etkinlik akışı (docs/FIKIR_DI50.md) =================
+/* ================= DI4 · zindan/etkinlik akışı (docs/fikir/DI50.md) =================
    #25 günlük pano: mevcut 3 günlük görev (P.qd) bitince tek tıkla pano ödülü · #28 Lanetli Sandık (61_v15) kademesi Bronz/Gümüş/Altın + Altın bonusu
    #29 ışık izi: yön çipine dokununca 15 sn hedefe (çıkış portalı / Geçit Taşı) zeminde iz · #30 patron ölünce "Kasabaya Dön / Katı Tekrarla"
    #41 Kodex: tek ilerleme paneli (Çanta → Kodex) · #43 hedef uzaktayken ayak çevresinde ok + metre; 6 m kala söner.

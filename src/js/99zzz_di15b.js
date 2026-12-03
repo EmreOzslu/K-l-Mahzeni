@@ -1,4 +1,4 @@
-/* ================= DI2 · savaş akışı (docs/FIKIR_DI50.md) =================
+/* ================= DI2 · savaş akışı (docs/fikir/DI50.md) =================
    #2 seri kademeleri (15/30/60: hız + öldürme XP'si, bozulunca bonus) · #3 elit %50 can küresi, kürelere ömür/üst sınır
    #8 ağır silah kırılganlığı (vuln15) · #9 hareketle toparlanma iptali · #10 öncelikli otomatik hedef + halka
    Mevcut: STREAKS kilometre taşları (07b), küre mıknatısı (08_events), I39 beceri iptali (r2), 56_flow ağırlıklı nişan korunur. */
@@ -43,8 +43,8 @@ const TG15={e:null,t:0,ring:null,x:0,z:0};
 function pri15(e){const p=DI15B.pri;return e.boss?p.boss:e.rar>=2?p.elite:e.ai==='summoner'?p.summoner:e.ai==='ranged'?p.ranged:0;}
 {const _at=aimTarget;aimTarget=function(range){const r=_at.apply(this,arguments);
  try{if(!r||(INP.lockE&&!INP.lockE.dead)||(INP.mouse&&INP.mAim)||INP.padAim||AIMO.fire||AU9.aim||!Z||!Z.enemies)return r;
-  const R0=range||8,p0=r.e?pri15(r.e):0;let best=null,bs=1e9;
-  for(const e of Z.enemies){if(e.dead||e===r.e)continue;const p=pri15(e);if(p<=p0)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>R0*.85)continue;
+  const R0=range||8,p0=r.e?pri15(r.e):0;if(r.e&&dist(r.e.x,r.e.z,P.x,P.z)<3)return r;/* yakındaki düşmandan karakteri çevirme */let best=null,bs=1e9;
+  for(const e of Z.enemies){if(e.dead||e===r.e)continue;const p=pri15(e);if(p<=p0)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>Math.min(R0*.6,7))continue;
    const sc=d*.5-p-(e.max?(1-e.hp/e.max):0);if(sc<bs&&(d<2.5||losClear(P.x,P.z,e.x,e.z))){bs=sc;best=e;}}
   const out=best?{x:best.x,z:best.z,e:best}:r;if(out.e){TG15.e=out.e;TG15.t=performance.now();}return out;}catch(x){return r;}};}
 XTICK.push(()=>{const e=TG15.e;const on=e&&!e.dead&&performance.now()-TG15.t<DI15B.ringMs&&P&&!P.dead&&MODE==='play';

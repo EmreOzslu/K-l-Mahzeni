@@ -79,7 +79,7 @@ def build(single=False):
 
 
 def changelog():
-    """docs/CHANGELOG.md'yi oyun içi sürüm notlarından (27_v103.js) üretir: tek kaynak."""
+    """docs/oto/CHANGELOG.md'yi oyun içi sürüm notlarından (27_v103.js) üretir: tek kaynak."""
     import html as H
     src = read(os.path.join(SRC, 'js', '27_v103.js'))
     out = ['# Sürüm Notları', '', 'Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.', '']
@@ -89,7 +89,7 @@ def changelog():
             li = re.sub(r'<b>(.*?)</b>', r'**\1**', li).replace("\\'", "'")
             out.append('- ' + H.unescape(re.sub('<[^>]+>', '', li)).strip())
         out.append('')
-    with open(os.path.join(ROOT, 'docs', 'CHANGELOG.md'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(ROOT, 'docs', 'oto', 'CHANGELOG.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(out))
 
 
@@ -125,7 +125,7 @@ GROUPS = [
 
 
 def modules_doc():
-    """docs/MODULES.md: her modülün ilk yorum satırından otomatik modül haritası."""
+    """docs/oto/MODULES.md: her modülün ilk yorum satırından otomatik modül haritası."""
     rows = {g: [] for g in GROUPS}
     for f in modules():
         name = os.path.basename(f)
@@ -141,7 +141,7 @@ def modules_doc():
            'Modüller ada göre sıralı tek kapsamda birleşir: sonra gelen dosya öncekinin fonksiyonlarını sarmalar (bkz. `docs/HANDOFF.md`).', '']
     for g in GROUPS:
         out += [f'## {g[0]:02d}–{g[1]:02d} · {g[2]}', '', '| Dosya | Ne yapar | KB |', '|---|---|---:|'] + rows[g] + ['']
-    with open(os.path.join(ROOT, 'docs', 'MODULES.md'), 'w', encoding='utf-8') as fh:
+    with open(os.path.join(ROOT, 'docs', 'oto', 'MODULES.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(out))
 
 

@@ -2,7 +2,7 @@
 
 Kaynak: Emre'nin isteği (3 Aralık 2026). Pay-to-win yok. **Durum: BEKLİYOR**; 🔴 FPS işi (`docs/PLAN.md` §0) bitmeden yalnız C1, C2 ve C6 (HUD) başlar, çünkü bunlar FPS'e ve kararlılığa doğrudan yardım ediyor.
 
-**Kodda var olanlar (yeni diye yazılmadı, derinleştirme olarak yazıldı):** Atlas + Harita Cihazı (`18_km2`), modifiyerli waystone (`05_items` `WMODS`), Yarık (`breach`), basit ganimet filtresi (`09_ui`), destek taşları ve kesimi, binek, yükseliş sınıfı (`P.asc`), zorluk kademeleri (Story → Apocalypse). DI1–DI6 ile yapılanlar (`docs/FIKIR_DI50.md`) de tekrar edilmedi.
+**Kodda var olanlar (yeni diye yazılmadı, derinleştirme olarak yazıldı):** Atlas + Harita Cihazı (`18_km2`), modifiyerli waystone (`05_items` `WMODS`), Yarık (`breach`), basit ganimet filtresi (`09_ui`), destek taşları ve kesimi, binek, yükseliş sınıfı (`P.asc`), zorluk kademeleri (Story → Apocalypse). DI1–DI6 ile yapılanlar (`docs/fikir/DI50.md`) de tekrar edilmedi.
 
 Kod soneki önerisi: **16**. FPS: düşük / orta / yüksek tahmini risk.
 
