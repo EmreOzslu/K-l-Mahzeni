@@ -93,11 +93,11 @@ SEC = {'A': (1, 20), 'B': (21, 35), 'C': (36, 50), 'D': (51, 60)}
 def task(code):
     code = code.strip()
     L, num = code[0], code[1:]
-    for l in (rows() if L in 'EPI' else rows(True)):
+    for l in (rows() if L in 'EPIY' else rows(True)):
         cells = [x.strip() for x in l.split('|')[1:]]
         if not cells:
             continue
-        if L in 'EPI' and cells[0] == code:
+        if L in 'EPIY' and cells[0] == code:
             return l.rstrip()
         if L in SEC and cells[0] == num:
             return f'{code}: ' + l.rstrip()
@@ -106,7 +106,7 @@ def task(code):
 
 def expand(spec):
     out = []
-    for m in re.finditer(r'([ABCDEPI])(\d+)(?:[–-]\1?(\d+))?', spec):
+    for m in re.finditer(r'([ABCDEPIY])(\d+)(?:[–-]\1?(\d+))?', spec):
         L, a, b = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
         out += [f'{L}{i}' for i in range(a, b + 1)]
     return list(dict.fromkeys(out))

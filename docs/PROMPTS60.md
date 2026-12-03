@@ -13,6 +13,71 @@ Art/doku işleri token yediği için bekletildi (D grubunun sonunda).
 
 
 
+
+## ▶▶▶ REVİZE · 4 paket / 4 prompt (2026-12-03) — önce bunlar, eski K8–K14 sonra
+
+Kaynak: Emre'nin son bildirdiği 8 sorun (Y1–Y8) + K2/K4/K5/K6/K7'den kalanlar + EKSIKLER/YAPILACAKLAR'daki açık 🟡 maddeler. Altyapı devleri (three.js r160, TURN, iOS, üs baskını, büyük dünya = D56–D60) ve K11–K14 bilinçli olarak dışarıda: oyun önce "sorunsuz + güzel" olsun.
+Her paket tek oturumda, tek prompt'la biter. Oturumu tablodaki **model + çaba** ile aç, aşağıdaki prompt'u yapıştır. Sıra: R1 → R2 → R3 → R4 (R2 ile R3 yer değiştirebilir).
+
+| Sıra | Paket | Görevler | Model | Çaba | ~Token | Değer |
+|---|---|---|---|---|---|---|
+| 1 | **R1** Hata avı + Safari kararlılığı | Y1 Y2 Y3 Y4 Y6 Y9 | Opus | high | 300K | ★★★★★ |
+| 2 | **R2** Duruş ve savaş animasyonu | Y8 Y10 D55 I36 I39 | Opus | high | 300K | ★★★★★ |
+| 3 | **R3** Arayüz cilası: font, karakter yaratma, paneller | Y5 Y7 E8 P6 P8 P9 P10 P15 P1 P12 E5 E9 I13 I19 I29 I96 | Sonnet | high | 400K | ★★★★ |
+| 4 | **R4** Sağlamlık, denge, İngilizce | B25 B35 C39 C42 B28 B31 B33 B34 C41 C46 I33 I34 I94 Y11 | Sonnet | medium | 350K | ★★★ |
+
+**Toplam ≈ 1,35M** (Opus 600K · Sonnet 750K). Her paketin kuralı aynı: 60 FPS şiarı (`tools/ship.sh "…" --perf` geçmeden commit yok), sarmala/üzerine yazma, yalnız `src/ tools/ docs/`.
+
+### Y · Emre'nin bildirdikleri ve kalan açıklar (görev kodları)
+
+| Kod | Sorun | Ne yapılacak | Kabul |
+|---|---|---|---|
+| Y1 | Karakterin kafası bazen yamuluyor | Kafa/boyun dönüşünü süren katmanları bul (`91_rig10` bakış, `99zzz_body12` anat12/stance12, `88_look`); hangi durumda (koşu, saldırı, kamera açısı, canlanma) sapıyor `tools/pose.py` ile yeniden üret; kafa dönüşünü göğse göre sınırla (yaw ±0,6, pitch ±0,35, roll ±0,15) ve her karede biriken (`+=`) dönüşleri mutlak atamaya çevir | 10 dk oyunda kafa hiç yamulmuyor |
+| Y2 | Safari'de tetik/beceri tuşları donuyor, ekrana dokununca düzeliyor | Dokunmatik düğme olaylarını incele (`80_mobile`, `11_pad`, `touchstart/pointerdown`): kaybolan `touchend`/`pointercancel`, `setPointerCapture` eksikliği, iOS'ta çoklu dokunuşta `identifier` karışması; tüm düğmelerde `pointercancel`/`lostpointercapture`/`visibilitychange`/`blur` ile basılı durumu sıfırla; 3 sn'den uzun "basılı" kalan ve dokunuşu olmayan düğmeyi bırak | Safari'de tuş takılması yok (gerçek cihazda Emre doğrular) |
+| Y3 | Kat patronunda ölüp canlanınca karakter görünmez ama vuruyor | Ölüm/canlanma akışını izle (`deadO`, `bRes`, `bCk`, `55_qol`, `a11y12` kontrol noktası): canlanınca `P.rig.root.visible`, `scene` ebeveyni, opaklık/ölüm çözülme efekti, `wBack11` silah yeri, kamera; hepsini sıfırlayan tek `revive14()` | Patron dövüşünde öl → canlan: karakter görünür |
+| Y4 | Kumandayla butona basınca odak panelin başına atlıyor | `renderPanel` sonrası odak sıfırlanıyor: render öncesi odaklı öğenin kimliğini (data-* + metin + sıra) sakla, render sonrası aynı öğeye `focus()`; yoksa aynı sıradaki öğeye | Envanter/ayarlar/beceri panelinde odak yerinde kalıyor |
+| Y5 | Orb/Kaos/İlahi/Vaal gibi para eşyalarında açıklama yok | Para/malzeme simgesine gelince (hover, uzun bas, kumanda odağı) tek satır net açıklama: ne yapar + nereye uygulanır (ör. "Kaos Küresi · nadir eşyanın tüm özelliklerini yeniden atar"); `CURR[k].d` kullan, eksikse yaz | Her para birimi tek bakışta anlaşılır |
+| Y6 | Safari'de tam ekrandan gereksiz çıkıyor, oyun müzik medyası sayılıyor | `navigator.mediaSession` (metadata boş, play/pause/seek işleyicileri no-op) ve müziği Web Audio'da tut (`<audio>` öğesi yerine `AudioBuffer` ya da `disableRemotePlayback`); iPad'de tam ekran için PWA (`display: fullscreen`, `apple-mobile-web-app-capable`) ve "Ana ekrana ekle" ipucu; `webkitfullscreenchange` ile çıkışta tek dokunuşla geri dön düğmesi; çift dokunma yakınlaştırma, kenar kaydırma ve lastik bant kaydırmayı kapat (`touch-action`, `overscroll-behavior`) | Safari'de Now Playing'de görünmüyor, tam ekran kendiliğinden düşmüyor |
+| Y7 | Fontlar özensiz, karakter yaratma ekranı zayıf | Yazı sistemi: başlık Cinzel, gövde tek okunur serif/sans çifti, 4 boy ölçeği, satır yüksekliği; tüm panellerde uygula. Karakter yaratma: Diablo IV tarzı — tam ekran karanlık sahne, ortada büyük karakter önizlemesi (yavaş dönen, sınıf duruşunda), solda dikey sınıf listesi (amblem + ad), sağda sınıf açıklaması + oyun tarzı yıldızları, altta ad alanı ve "Başla"; sınıf değişince ışık ve renk geçişi | Ekran sinematik, yazılar düzenli |
+| Y8 | Duruşlar kukla gibi (büyücü, okçu, rahip, arbaletçi) | K7'de kılıç/2H yapıldı; şimdi sınıf duruşları: büyücü asayı dik yanında, boş el yarı açık büyü jesti, hafif öne eğik; rahip asa/değnek göğüs önünde, kitap elinde; avcı yay sol elde aşağıda, hafif çömelik; arbaletçi silah göğüs önünde çapraz. Savaşta/dışında iki duruş, 0,4 sn harman; `tools/pose.py <sınıf> --dun` ile her sınıfı çek | 5 sınıf yakın çekimde doğal |
+| Y9 | Safari müziği (YAPILACAKLAR P0-B) | Y6 ile birlikte: müziği MediaElementSource'tan çıkar; iOS'ta `AudioBuffer`, sekme dönüşünde `resume` | iPad'de müzik + efekt birlikte duyulur |
+| Y10 | İki elli silahta şövalye kalkanı görünüyor | Kalkanın hangi parça olduğunu bul (`99w_cls10` weaponL10 değil olabilir) ve 2H'de gizle | 2H tutuşta kalkan yok |
+| Y11 | z-index ölçeği (YAPILACAKLAR P0-A ertelenen) | Tek global ölçek: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik; `body.panel-open` tek otorite | Panel açıkken hiçbir HUD düğmesi görünmüyor |
+
+### R1 prompt'u (Opus · high)
+```
+/paket R1
+Emre'nin bildirdiği hataları çöz: Y1 Y2 Y3 Y4 Y6 Y9. Önce her birini yeniden üret (Playwright + tools/pose.py), kök nedeni bul, sonra düzelt; tahmin üzerine yama yapma.
+Safari/iOS'a özgü olanları (Y2 Y6 Y9) burada test edemezsin: WebKit davranışını kodla güvenceye al ve Emre'ye cihazda nasıl doğrulayacağını 3 satırda yaz.
+Her düzeltme yeni modülde (99zzzzz_fix16.js) ve sarmalayıcıyla. Bitince tools/ship.sh "R1: …" --perf, PROMPTS60'ta R1'e ✅, hafızadaki bekleyen-hatalar notunu güncelle.
+```
+
+### R2 prompt'u (Opus · high)
+```
+/paket R2
+Karakter duruşu ve savaş animasyonu: Y8 Y10 D55 I36 I39. K7'deki 99zzzzz_grip15.js katmanını genişlet (silah yönü göğse kilitli + ik10).
+Her sınıfı (sovalye cadi avci rahip arbalet) tools/pose.py <sınıf> --dun ile savaşta (KM_CB=1) ve dışında (KM_CB=0) çek, montajla karşılaştır; kukla gibi duran tek kare kalmasın.
+D55: her silah türüne hazırlık–darbe–takip eğrisi (ağır silahta ağırlık aktarımı). I36: takla tuşu (kısa dokunulmazlık + bekleme). I39: beceri sonunda kısa iptal penceresi.
+Bitince tools/ship.sh "R2: …" --perf, Emre'ye önce/sonra montajını gönder.
+```
+
+### R3 prompt'u (Sonnet · high)
+```
+/paket R3
+Arayüz cilası: Y5 Y7 E8 P6 P8 P9 P10 P15 P1 P12 E5 E9 I13 I19 I29 I96.
+Önce Y7 (yazı sistemi + Diablo IV tarzı karakter yaratma ekranı) ve E8 (ortak panel kabuğu) — diğerleri bu kabuğun üstüne oturur. Mevcut DOM'u yeniden yazma; renderPanel/setHTML sarmalayıcılarıyla dönüştür (K4'teki 99zzzzz_inv14/set15 örneği).
+backdrop-filter blur yalnız HIGH'da (FPS şiarı). Her panelin ekran görüntüsünü yatay ve dikey mobilde al, üst üste binme 0. Bitince tools/ship.sh "R3: …" --perf --full.
+```
+
+### R4 prompt'u (Sonnet · medium)
+```
+/paket R4
+Sağlamlık, denge, İngilizce: B25 B35 C39 C42 B28 B31 B33 B34 C41 C46 I33 I34 I94 Y11.
+Önce ölç: C42 için Talim betiği (tools/) yaz, 20 yeni düşmanın öldürme süresi/hasarını raporla, yalnız aykırıları ayarla. B28 için tools/i18n_audit.py çıktısını sıfıra yaklaştır.
+B31 kuralını firestore.rules'a ekle ama konsola yapıştırma işini Emre'ye bırak. Bitince tools/ship.sh "R4: …" --perf.
+```
+
+
 ## ▶▶ 10 parça · fiyat/performans sırası (önce: en gerekli + en ucuz → sonra: en az gerekli + en pahalı)
 
 > **Bekleyen hatalar (Emre bildirdi, sıra gelince çöz):** (1) karakterin kafası bazen yamuluyor; (2) Safari'de tuşlar/tetik tuşları sebepsiz donuyor, ekrana dokununca düzeliyor; (3) kat patronuyla dövüşürken ölüp canlanınca karakter görünmez oluyor ama vurmaya devam ediyor.

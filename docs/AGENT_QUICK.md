@@ -12,7 +12,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 5. **Gerçek cihaz ölçümü** olmadan "60 FPS" deme; yazılım çizici yalnız göreli (regresyon) kapısıdır, gerçek FPS'i garanti etmez. Doğrulanmadıysa açıkça "gerçek cihazda ölçülmedi" yaz.
 
 ## Görev nasıl başlar (en ucuz yol)
-1. Kullanıcı bir parça adı verdiyse (`K1`…`K10`, eski `H1`, `S2`…): `python3 tools/kx.py pk K1` → paketin tüm görevleri tam metinle. Başka bir şey okumana gerek yok.
+1. Kullanıcı bir parça adı verdiyse (önce revize `R1`…`R4`; `K1`…`K14`, eski `H1`, `S2`…): `python3 tools/kx.py pk K1` → paketin tüm görevleri tam metinle. Başka bir şey okumana gerek yok.
 2. Tek görev: `python3 tools/kx.py t A12 E6`.
 3. Kodu bul: `python3 tools/kx.py d killEnemy` (tanım + tüm sarmalayıcılar), `python3 tools/kx.py g 'desen' [-f dosya] [-w 60]` (kesik bağlamlı arama).
 4. Satırı oku: `python3 tools/kx.py s src/js/07_combat.js:204@1500` (satırın o ofsetten 600 karakterlik dilimi, `;` ile bölünmüş).
