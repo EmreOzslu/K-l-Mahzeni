@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-223 fonksiyon sarılıyor, toplam 808 sarmalayıcı.
+222 fonksiyon sarılıyor, toplam 807 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -254,4 +254,3 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `ghostOf` | 07c_mastery.js | 1 | 99zzzzzzz_fps17 |
 | `decal` | 03_engine.js | 1 | 99zzzzzzz_fps17 |
 | `hg` | 23_hero.js | 1 | 99zzzzzzz_fps17 |
-| `gmPlayer` | 04d_models.js | 1 | 99zzzzzzzzzz_pose24 |
