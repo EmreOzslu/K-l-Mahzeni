@@ -174,6 +174,7 @@
 | `99zzz_di15.js` | DI · Diablo Immortal esinli özellikler (docs/FIKIR_DI50.md) | 5 |
 | `99zzz_di15b.js` | DI2 · savaş akışı (docs/FIKIR_DI50.md) | 5 |
 | `99zzz_di15c.js` | DI3 · eşya ve build derinliği (docs/FIKIR_DI50.md) | 7 |
+| `99zzz_di15d.js` | DI4 · zindan/etkinlik akışı (docs/FIKIR_DI50.md) | 8 |
 | `99zzz_en12.js` | Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne | 5 |
 | `99zzz_end12.js` | Alfa 1.2 · Oyun sonu döngüsü | 4 |
 | `99zzz_fx13.js` | Alfa 1.2+ · Efekt dokuları (assets/fx13, Emre'nin efekt sayfalarından saydam sprite'lar) | 8 |
