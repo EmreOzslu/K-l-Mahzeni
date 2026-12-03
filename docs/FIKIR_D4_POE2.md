@@ -60,13 +60,13 @@ Kod soneki önerisi: **16**. FPS: düşük / orta / yüksek tahmini risk.
 
 | # | Öneri | Neden önemli | Öncelik |
 |---|---|---|---|
-| C1 | **XTICK profil modu** | 192 her-kare kancası var. `?perf=1` ile her kancanın kare başına süresini ölçüp en pahalı 10'u ekranda göster. Chrome'daki 15 FPS'in kaynağını tahmin yerine ölçümle bulur | 🔴 FPS işiyle birlikte |
+| C1 | **XTICK profil modu (gerçek cihazda)** | 192 her-kare kancası var. Geliştirici ortamında `python3 tools/perf.py -v` bunu zaten ölçüyor (yazılım çizicide). Eksik olan: `?perf=1` ile aynı dökümü Emre'nin Chrome'unda, oyun içinde gösteren mod; 15 FPS'in kaynağını gerçek donanımda bulur | 🔴 FPS işiyle birlikte |
 | C2 | **Sarmalayıcı derinliği raporu** | Sıcak fonksiyonlar (`dealHit`, `killEnemy`, `spawnProj`) onlarca kez sarmalanmış olabilir. `tools/hooks.py` çıktısından derinlik > 8 olanları listeleyip birleştirme adayı yap | 🔴 FPS işiyle birlikte |
 | C3 | **İlk açılışta 5 sn cihaz testi** | Kısa bir sahne ölçümüyle LOW/MID/HIGH başlangıç kalitesini seç. Düşük cihaz ilk dakikada takılmaz | FPS sonrası |
 | C4 | **Etiket havuzu ve sınırı** | Yerdeki ganimet ve hasar sayısı etiketleri DOM düğümüyse havuzla, ekranda en çok N etiket; fazlası filtreyle gizlenir | FPS sonrası |
 | C5 | **Kayıt bütünlüğü kontrolü** | Kayıtta sürüm + sağlama toplamı; bozuk kayıt yüklenmeden önce yedekten (R1'deki 3 dönen yedek) önerilir | K8 ile |
-| C6 | **HUD yerleşim motoru** | HUD öğeleri sabit piksel yerine bölgelere (üst sol, üst sağ, alt orta…) kaydolur, çakışmayı motor çözer. Güvenli alan (çentik) ve klavye/kumanda farkını tek yerde yönetir | Şimdi (H15) |
-| C7 | **Otomatik HUD çakışma testi** | Playwright ile 5 ekran boyutunda HUD dikdörtgenlerinin kesişimini ölç; çakışma varsa `ship.sh` uyarsın | Şimdi (H15) |
+| C6 | ✅ `0582dce` (çözücü sürümü) **HUD yerleşim motoru** | HUD öğeleri sabit piksel yerine bölgelere (üst sol, üst sağ, alt orta…) kaydolur, çakışmayı motor çözer. Güvenli alan (çentik) ve klavye/kumanda farkını tek yerde yönetir | Şimdi (H15) |
+| C7 | ✅ `0582dce` `tools/hud.py` **Otomatik HUD çakışma testi** | Playwright ile 5 ekran boyutunda HUD dikdörtgenlerinin kesişimini ölç; çakışma varsa `ship.sh` uyarsın | Şimdi (H15) |
 | C8 | **Efekt yoğunluğu ve sarsıntı ayarı** | Ekran sarsıntısı, vuruş flaşı ve partikül yoğunluğu için 3 kademeli kaydırıcı. Erişilebilirlik ve FPS'e yardım | FPS sonrası |
 | C9 | **İlk 5 dakika akışı** | Yeni oyuncu için kısa yönlendirme: hareket, saldırı, takla, iksir, ilk eşya. Her adım bir kez, atlanabilir | Paket 2 ile |
 | C10 | **Oturum sonu özet kartı** | Çıkışta "bugün kazandıkların" kartı: altın, eşya, ilerleme, yarın için 1 hedef. Kısa oturumu tatmin edici bitirir | Paket 2 ile |

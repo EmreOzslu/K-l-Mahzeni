@@ -51,7 +51,7 @@ Kaynak: eski R2 (Paket 1 çekirdeği), eski R3 ve R4'ün kalanı (Paket 2). Topl
 Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_FIKIRLER.md` (F1–F20; ⏸ F8 F14 F17 dışarıda). Paketler bitince K8 → K9 → K10 → K11–K14.
 - **Dövüş parçalanması, saplı oklar, sınıf postürü (K12 adayı, BEKLİYOR)**: `docs/FIKIR_DOVUS_POSE.md`. Yalnız 🔴 FPS işi bitince başlar; kalıcı izler ve postür yüksek risk. Sınıf postürünün bir kısmı (asa/değnek/yay/arbalet, rahip kitabı) R2 `89db983` ile 🟡 yapıldı.
 - **DI1…DI6 (Diablo Immortal esinli) ✅ 2026-12-03**: DI1 `5c8d92a` · DI2 `7f0148c` · DI3 `8c06269` · DI4 `6d248e8` · DI5 `b0128d7` · DI6 `2ce7582`; modüller `99zzz_di15*.js`, madde madde ne yapıldığı/ne uyarlandığı `docs/FIKIR_DI50.md` → Durum. Gerçek cihazda ölçülmedi. Bekleyen: #23 #27 #31–#40 #46 (K8), #47 (art).
-- **HUD sağlamlığı (H15)**: üst üste binme, mobil/tarayıcı kararlılığı; ayrıntı `docs/FIKIR_D4_POE2.md` → C6 ve bu dalın HUD commit'leri.
+- **HUD sağlamlığı (H15) ✅ `0582dce`**: `99zzzzzzz_hud16.js` yerleşim çözücü (bağlam yazısı, yön hapı, görev sekmesi, can çubuğu, simge şeridi, ganimet günlüğü çakışınca itilir; 0,05 ms/kare), kapalı yükseltme bildirimi, iOS yazı büyütmesi, `dvh`. Test: `python3 tools/hud.py` (7 ekran; önce görünüm başına 3–12 çakışma, sonra 14 sahnede kalıcı 0). HUD'a dokunan her iş bitince bu testi çalıştır. Gerçek cihazda ölçülmedi.
 - **Diablo 4 + PoE 2 esinli fikirler (G1–G40) ve Claude'un 10 önerisi (C1–C10), BEKLİYOR**: `docs/FIKIR_D4_POE2.md`. C1 ve C2 doğrudan 🔴 FPS işine yardım eder; önce onlar.
 
 ## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
@@ -65,7 +65,8 @@ Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_
 | 6 | Safari: tam ekrandan çıkıyor, oyun "medya" sanılıyor | R1: Media Session boş, ses oturumu, ⛶ dönüş düğmesi (cihazda doğrulanacak) |
 | 7 | Fontlar özensiz, karakter yaratma ekranı sönük | büyük ARPG'lerdeki yaratma ekranı tarzında yeniden tasarım |
 | 8 | Silah tutuşu/postür kukla gibi (en büyük sorun) | 🟡 K7 kılıç tutuşu + R2 `89db983` sınıf duruşları (asa/değnek/yay/arbalet, rahip kitabı); gerçek cihazda bakılacak |
-| 9 | Menü panelinde tıklama çalışıyor ama odak görsel olarak görünmüyor | Fare/dokunma ile odaklanınca `:focus-visible` çalışmıyor ya da odak halkası CSS'te kapalı olabilir; R1'deki kumanda odak koruması (#4) ile birlikte bak |
+| 9 | Menü panelinde tıklama çalışıyor ama odak görsel olarak görünmüyor | 🟡 H15 `0582dce`: neden, fare/dokunma tıklamasında kumanda odak işaretinin (`.pfoc`) eski düğmede kalması ya da yeniden çizimde kaybolmasıydı; artık kumanda kullanılıyorsa tıklanan düğmeye taşınıyor. iPad + DualShock'ta doğrulanacak |
+| 10 | Dikey ekranda iki ayrı can çubuğu var (sol üst `hb12` ve üst orta) | H15 sırasında görüldü; tekrar mı kasıtlı mı bakılacak |
 
 ## 4 · İş akışı (değişmez)
 `/paket K7` (ya da `kx.py pk K7`) → `kx.py d/g/s` ile bul-oku-düzenle → `tools/ship.sh "K7: …" --perf` → bu sayfada satırı ✅ yap + commit kimliği yaz.
