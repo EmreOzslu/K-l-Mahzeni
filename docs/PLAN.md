@@ -38,14 +38,15 @@ Projenin **tek plan kaynağı** bu sayfa. Her iş bitince buradaki satırı gün
 | K10 | Üs baskını, TURN, büyük dünya, iOS | ⬜ | Opus · xhigh |
 | ⏸ | Art/doku (Emre bekletti) | ⏸ | Opus · high |
 
-## 2 · Sıradaki: revize 4 paket (2026-12-03; tam prompt'lar `docs/PROMPTS60.md` "REVİZE", kart `kx.py pk R1`)
+## 2 · Sıradaki: 3 paket (R1 + 2 yeni paket; 2026-12-03)
 | Sıra | Paket | İçerik | Model · çaba | ~Token | Durum |
 |---|---|---|---|---|---|
 | 1 | **R1** Hata avı + Safari + kayıt | bekleyen hatalar 1–4, 6 + Safari müziği + kumanda geçişi (F19) + yedekler | Opus · high | 350K | ✅ aa5ea70 |
-| 2 | **R2** Dövüş hissi | sınıf duruşları (8), 2H kalkan, mükemmel kaçınma (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), takla, saldırı eğrileri | Opus · high | 400K | 🟡 `89db983` (gerçek cihazda ölçülmedi; yalnız savaş duruşu görsel doğrulandı) |
-| 3 | **R3** Arayüz cilası | para ipucu (5), font + karakter yaratma (7), panel kabuğu, z-index, pasif ağaç rengi (F12), oturum hedefleri (F20), İngilizce | Sonnet · high | 450K | ⬜ |
-| 4 | **R4** Zindan atmosferi + içerik | void masking + fener havuzu (F1–F2), elit kimliği (F3), biyom (F4), kırılabilir (F5), sürü YZ (F6), unique (F11), sunak (F13), olaylar (F16), denge ölçümü | Sonnet · high | 450K | ⬜ |
-Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_FIKIRLER.md` (F1–F20; ⏸ F8 F14 F17 dışarıda). R'ler bitince K8 → K9 → K10 → K11–K14.
+| 2 | **R2 = Paket 1 çekirdeği** Dövüş hissi | sınıf duruşları (8), 2H kalkan, mükemmel kaçınma (F7), 3 vuruş (F9), okunabilirlik (F10), imza ses (F18), takla, saldırı eğrileri | Opus · high | 400K | 🟡 `89db983` (gerçek cihazda ölçülmedi; yalnız savaş duruşu görsel doğrulandı) |
+| 3 | **Paket 2** Arayüz, zindan atmosferi ve içerik → ayrıntı: `docs/PAKET_2.md` | Y5 Y7 E8 Y11 P1 P6 P8 P9 P10 P12 P15 E5 E9 I13 I19 I29 I96 F12 F15 F20 B28 + void masking (F1), fener havuzu (F2), Kül biyomu (F4), mermi çekirdekleri (C39), düşman UV (B25), ölüm ekranı (C46) | Sonnet · high | 650K | ⬜ |
+
+Kaynak: eski R2 (Paket 1 çekirdeği), eski R3 ve R4'ün kalanı (Paket 2). Toplam 46 görev, eski R2–R4 ile birebir. Paket 1 ve Paket 2 ayrı oturumlarda, sırasıyla yapılır; Paket 2 için sıra `docs/PAKET_2.md` §1'de.
+Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_FIKIRLER.md` (F1–F20; ⏸ F8 F14 F17 dışarıda). Paketler bitince K8 → K9 → K10 → K11–K14.
 - **Dövüş parçalanması, saplı oklar, sınıf postürü (K12 adayı, BEKLİYOR)**: `docs/FIKIR_DOVUS_POSE.md`. Yalnız 🔴 FPS işi bitince başlar; kalıcı izler ve postür yüksek risk.
 - **DI1…DI6 (Diablo Immortal esinli 50 özellik, BEKLİYOR)**: `docs/FIKIR_DI50.md`; paket sırası, düzeltmeler ve her pakette aynı kalan 20 cümlelik ana prompt orada. İlk paket önerisi DI1 (#7 #14 #17 #20 #44).
 
