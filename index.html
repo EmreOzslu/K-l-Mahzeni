@@ -1629,6 +1629,32 @@ body.port.mob #pst10 .mp{height:4px}
 body.port.mob #pst10 .mp b{display:none}
 body.port.mob #pst10 .hp b{font-size:8px;right:4px;opacity:.9}
 body.port.mob.calm #pst10{opacity:.7;transition:opacity .5s}
+/* ===== Mobil HUD 2 · can/mana şeridi, sezon logosu, bildirim köşesi ===== */
+/* sezon açılış görseli: %40 küçük, %20 yukarı, %30 saydam */
+.s1splash{top:10.4%!important}.s1splash img{width:min(252px,36vw)!important;opacity:.7}
+/* yatay mobil: toplar yerine plaka yanında ince şerit */
+body.land.mob .orbx,body.land.mob #esR{display:none!important}
+body.land.mob #pst10{display:flex!important;left:calc(var(--sl,0px) + 98px);right:auto;width:150px;top:calc(var(--st,0px) + 14px);gap:2px}
+body.land.mob #pst10>div{height:7px;border-radius:4px;background:rgba(10,6,4,.5);box-shadow:inset 0 0 0 1px rgba(200,176,144,.22)}
+body.land.mob #pst10 .mp{height:4px}body.land.mob #pst10 .mp b{display:none}body.land.mob #pst10 .hp b{font-size:8px;right:4px}
+body.land.mob #pst10 .hp i{background:linear-gradient(180deg,#e0483a,#8a120c)}body.land.mob #pst10 .mp i{background:var(--rc,#4a8aff);opacity:.85}
+/* sezon logosu plakanın altına */
+body.mob #s1btn.inplate{position:absolute!important;left:8px!important;top:100%!important;margin:0!important;width:44px!important}
+body.mob #s1btn.inplate img{width:44px!important}
+/* etki simgeleri: sol üst, çok küçük */
+body.mob #buffs{top:calc(var(--st,0px) + 30px)!important;left:calc(var(--sl,0px) + 98px)!important;max-width:170px!important;transform:scale(.55);transform-origin:0 0;gap:3px!important}
+body.land.mob #buffs{top:calc(var(--st,0px) + 28px)!important}
+/* bildirimler: minimap altında sağda, iki satır, küçük, %80 görünür */
+body.mob #lootlog{left:auto!important;right:calc(var(--sr,0px) + 8px)!important;top:calc(var(--st,0px) + 104px)!important;bottom:auto!important;transform:none!important;align-items:flex-end;gap:1px;max-width:min(240px,34vw);max-height:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;opacity:.8;display:flex!important}
+body.port.mob #lootlog{top:calc(var(--st,0px) + 54px)!important}
+body.mob #lootlog .ll,body.mob #lootlog .ll9{font-size:9.5px!important;line-height:1.2;padding:1px 6px!important;white-space:normal;text-align:right;max-width:100%;animation:none!important;transition:opacity .35s!important;transform:none!important;background:rgba(10,6,4,.4)!important}
+body.mob #lootlog .ll.out,body.mob #lootlog .ll9.out{opacity:0;transform:none!important}
+body.land.mob #orb9{display:none!important}
+body.mob #bReinf{display:none!important}
+body.mob #drwb10{opacity:.72!important}
+body.mob:not(.pnlo10):not(.oh10) #hb12{display:none!important}
+body.port.mob #lootlog{top:calc(var(--st,0px) + 100px)!important}
+body.mob #s1btn.inplate,body.mob #s1btn.inplate img{width:58px!important}
 
 </style>
 </head>
@@ -17126,6 +17152,17 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* --- Erken mahzen yavaşlatma: 1. bölümün Mahzen 1–3'ündeki düşmanlar %25 yavaş (yeni oyuncu rahat öğrensin) --- */
 const EZ15={maxFloor:3,mul:.75};
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&!(o&&o.boss)&&!e.boss&&z&&z.kind==='dungeon'&&z.floor>=1&&z.floor<=EZ15.maxFloor&&!z.rift)e.spd*=EZ15.mul;}catch(x2){}return e;};}
+/* --- Mobil: bildirimler 5 sn kalır, aynı metin tekrar gelirse sayaç yenilenir (titreme yok), en çok 2 satır; yatayda can/mana şeridi (#pst10) güncellenir --- */
+{const _ll=llPush;llPush=function(h){if(!document.body.classList.contains('mob'))return _ll.apply(this,arguments);
+ try{let d=null;for(const c of LLOG.children)if(c.dataset.h15===h&&!c.classList.contains('out')){d=c;break;}
+  if(d){clearTimeout(d._t15);}else{d=document.createElement('div');d.className='ll';d.dataset.h15=h;d.innerHTML=h;LLOG.appendChild(d);}
+  d._t15=setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),400);},5000);
+  while(LLOG.children.length>2)LLOG.removeChild(LLOG.firstChild);}catch(e){}};}
+const LS15={t:0,sig:''};
+XTICK.push(()=>{const now=performance.now();if(now<LS15.t||!P||MODE!=='play'||typeof ST==='undefined')return;LS15.t=now+120;const b=document.body.classList;if(!(b.contains('land')&&b.contains('mob')))return;const d=document.getElementById('pst10');if(!d)return;
+ const hp=clamp(P.hp/Math.max(1,ST.maxHp),0,1),es=ST.maxEs?clamp((P.es||0)/ST.maxEs,0,1):0,mp=clamp(P.mp/Math.max(1,ST.maxMp||1),0,1);const sig=[Math.round(hp*200),Math.round(es*100),Math.round(mp*200),Math.round(P.hp)].join();if(sig===LS15.sig)return;LS15.sig=sig;
+ const q=s=>d.querySelector(s);if(!q('.hp i'))return;q('.hp i').style.width=(hp*100).toFixed(1)+'%';q('.hp s').style.width=(es*100).toFixed(1)+'%';q('.hp b').textContent=Math.round(P.hp)+(es>0?' +'+Math.round(P.es):'');q('.mp i').style.width=(mp*100).toFixed(1)+'%';d.classList.toggle('low',hp<.3);
+ try{d.style.setProperty('--rc',(CLASSES[P.cls]&&CLASSES[P.cls].rc)||'#4a8aff');}catch(e){}});
 
 /* ================= Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne
    özgün renk, element, direnç, boy ve bir özellik (zehir bulutu, ayaz yavaşlatma, kan çekme, kalkan, çağırma, yansıma…) ================= */

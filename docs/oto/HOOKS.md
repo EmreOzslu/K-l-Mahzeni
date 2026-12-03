@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-202 fonksiyon sarılıyor, toplam 746 sarmalayıcı.
+202 fonksiyon sarılıyor, toplam 747 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -87,6 +87,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `hitstop` | 03_engine.js | 3 | 56_flow → 85_feel → 99zzz_v12 |
 | `goTown` | 10_main.js | 3 | 59_music → 78_r3 → 99zzz_end12 |
 | `sparks` | 03_engine.js | 3 | 60_final → 70_perf → 99_vfx10 |
+| `llPush` | 47_fix.js | 3 | 76_r1 → 80_mobile → 99zzz_di15f |
 | `updateCamera` | 03_engine.js | 3 | 87_portrait → 90_flow10 → 99zzz_di15f |
 | `closePanel` | 09_ui.js | 3 | 99c_wpboss10 → 99zzz_v12 → 99zzzzz_inv14 |
 | `loadSave` | 10_main.js | 3 | 99i_safe10 → 99w_cls10 → 99zzz_di15f |
@@ -117,7 +118,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `loop` | 10_main.js | 2 | 69_fps → 99zzzzz_set15 |
 | `save` | 10_main.js | 2 | 70_perf → 99zzzzzz_fix16 |
 | `showTitle` | 10_main.js | 2 | 73_front → 89_perf10 |
-| `llPush` | 47_fix.js | 2 | 76_r1 → 80_mobile |
 | `drawMap` | 09b_hud.js | 2 | 77_r2 → 99y_nav11 |
 | `npcHTML` | 09_ui.js | 2 | 78_r3 → 99c_wpboss10 |
 | `rm9Reconnect` | 81_online.js | 2 | 81_online → 99s_mig10 |
