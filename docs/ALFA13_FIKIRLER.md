@@ -195,3 +195,37 @@ Kaynak: web araması (3 Aralık 2026). Bakım, lisans ve yıldız sayısı tek t
 | Altyapı | [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | Işın ve çarpışma hızlandırıcı; r147 uyumu kontrol edilmeli (hatırlanan) |
 
 **Önerilen ilk küme (K11 ile örtüşen):** tween.js, jsfxr, THREE.IK, screen-shake, CCDIKSolver. Büyük çerçeveler (Houseki, Notblox) K9–K10'a bırakılır.
+
+## Çekme planı (onay: 3 Aralık 2026, genel onay verildi)
+
+**Yöntem:** Kütüphane npm registry'den indirilir → tek dosyalık (UMD/global) build `vendor/<ad>/` altına girer, lisans dosyası yanına konur → `src/template.html`'e `<script>` eklenir → `tools/build.py` onu `index.html` içine gömer. Derleme zincirine npm eklenmez.
+
+**Kural:** Kütüphane yalnız kullanılacağı iş paketinde çekilir. Kullanılmayan dosya `index.html`'i şişirir ve yükleme süresini (MID cihaz) uzatır. Her çekme ayrı commit ve ayrı raporla yapılır.
+
+**Sıra:**
+1. **tween.js** (K11 ile): hasar sayıları, UI ve kamera geçişleri. Lisans MIT (doğrulanacak). Hazır olduğunda ilk çekilecek kütüphane.
+2. **jsfxr** (K11 ile, ses): sesler kodla üretilir, `wav` dosyası yok. Lisans doğrulanacak. Ses dosyası boyutu sıfır, yalnız kod.
+3. **CCDIKSolver** (önce kontrol): `vendor/three-r147/examples` içinde zaten varsa yeni dosya gerekmez. Yoksa r147 örneğinden alınır.
+4. **THREE.IK** (yalnız el/kılıç hedefi gerekirse): K7 tutuşu sonrası karar verilir; yoksa atlanır.
+5. **screen-shake** (~700 bayt): çekmek yerine 30 satırlık kendi sarsıntı kodumuz daha az bağımlılık. Önerim: kendimiz yazarız, kütüphane eklenmez.
+
+**K11 dışı, sonra (r147 uyumu test edilerek):**
+- **pmndrs/postprocessing:** yalnız CSS vinyet yetmezse. r147 ile uyumu ilk denemede kontrol edilir.
+- **three-mesh-bvh:** tuzak ve kırılabilir çevre ikinci faza gelince.
+- **howler.js:** yalnız Safari'de ses sorunu sürerse.
+- **jfxr:** jsfxr yetersiz kalırsa.
+
+**Hiç çekilmeyecekler:**
+- **three.quarks, @newkrok/three-particles, @interverse/three-particles:** modern three (WebGPU/TSL) gerektirir; r147 ile çalışmaz.
+- **drei, React tabanlı paketler:** proje React kullanmaz.
+- **Dungeon Crawl Stone Soup, Houseki, Notblox, The Lost Storm:** yalnız okunur, projeye kopyalanmaz. Crawl GPLv2+ olduğu için kod asla alınmaz, yalnız tasarım fikri kullanılır. Diğerleri referans olarak `scratchpad` içinde klonlanır; projeye girmez.
+
+**Her çekmede kontrol listesi:**
+- Lisans dosyası `vendor/<ad>/` içinde ve MIT/BSD gibi izinli bir lisans.
+- `index.html` boyut artışı raporlanır.
+- `tools/perf.py` kapısı geçer; gerçek cihazda ölçülmediği açıkça yazılır.
+- r147 sürüm uyumu konsolda hata olmadan doğrulanır.
+
+**Ağ notu:** npm registry erişilebilir. Ses, doku veya model siteleri (jsDelivr, Poly Haven, Kenney, OpenGameArt, Freesound, Google Fonts) şu an erişilemez. Bu siteler gerekirse ayrıca izin listesi onayı istenecek; şimdilik gerekmiyor.
+
+**Sizden gerekenler:** Şimdilik bir şey yok. K11 uygulamasına başlandığında tween.js ve jsfxr çekilecek; `vendor/` değişikliklerini ayrı commit olarak raporlayacağım.
