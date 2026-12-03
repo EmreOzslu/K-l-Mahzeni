@@ -212,5 +212,6 @@
 | `99zzzzzzzzz_cmb23.js` | CMB23 · Kombatta yön sabitliği | 0 |
 | `99zzzzzzzzzz_pose24.js` | POSE24 · Karakter yan yatma koruması | 2 |
 | `99zzzzzzzzzzz_cmb25.js` | CMB25 · Part 3 (dövüş ve build derinliği) | 18 |
+| `99zzzzzzzzzzz_cnt25.js` | CNT25 · Part 4 (içerik, endgame, dünya) | 27 |
 | `99zzzzzzzzzzz_prf25.js` | PRF25 · Part 1 (FPS ve ölçüm) | 8 |
 | `99zzzzzzzzzzz_ui25.js` | UI25 · Part 2 (R3/R4 kalanı) | 6 |

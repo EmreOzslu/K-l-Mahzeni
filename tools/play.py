@@ -45,7 +45,7 @@ async def main():
         if '-v' in sys.argv: print('  savaş:', st, 'önce', x0, dead0)
         ok(st['dead'] > dead0 or st['n'] < 12, f"tuşlarla en az bir düşman öldü ({st['dead']} ölü)")
         ok(st['xp'] != x0['xp'] or st['lvl'] > x0['lvl'], 'XP arttı')
-        ok(await ev("(()=>{DDLEFT=0;playerDie();return P.dead===true||!!document.querySelector('#deathO:not(.hide),.dth,#dth')})()"), 'ölüm durumu (anında)')
+        ok(await ev("(()=>{DDLEFT=0;Z.sw=1;playerDie();return P.dead===true||!!document.querySelector('#deathO:not(.hide),.dth,#dth')})()"), 'ölüm durumu (anında)')
         await pg.wait_for_timeout(1500)
         await ev("(()=>{respawn();return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)
         r = json.loads(await ev("JSON.stringify({d:P.dead,v:P.rig&&P.rig.root.visible,hp:P.hp>=ST.maxHp*.99})"))
