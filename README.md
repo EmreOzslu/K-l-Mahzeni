@@ -56,6 +56,7 @@ docs/        PLAN, kılavuz, görevler · fikir/ · oto/ (üretilen) · arsiv/
 |---|---|
 | [AGENTS.md](AGENTS.md) · [docs/AGENT_QUICK.md](docs/AGENT_QUICK.md) | Yapay zekâ için kısa kılavuz ve kurallar |
 | [docs/PLAN.md](docs/PLAN.md) | **Tek sayfa plan:** durum, sıradaki iş, açık hatalar |
+| [docs/YAPILACAK_EKSIK.md](docs/YAPILACAK_EKSIK.md) | Tam liste: yapılanlar, yapılacaklar, eksikler |
 | [docs/HANDOFF.md](docs/HANDOFF.md) | Mimari, kurallar ve kararlar |
 | [docs/PROMPTS60.md](docs/PROMPTS60.md) | Tüm görev metinleri (paketler ve görev kodları) |
 | [docs/fikir/](docs/fikir/) | Fikir ve paket ayrıntıları (Alfa 1.3, DI50, dövüş/postür, Paket 2) |
