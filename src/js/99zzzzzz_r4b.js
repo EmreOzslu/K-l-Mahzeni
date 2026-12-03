@@ -1,10 +1,7 @@
-/* ================= R4 · Zindan atmosferi + içerik + denge
+/* ================= R4 · Zindan atmosferi + içerik + denge (busy-clarke e2f7a4d'den)
+   Not: F3 elit halka, C41 ağır vuruş kilidi, F13 sunak ve C42 denge 99zzzzzz_dov16.js'de (Paket 1) zaten var; buradan çıkarıldı.
    F1  Boşluk maskesi: harita dışı ve oda arası boşluk tek seferlik, statik, karanlık bir katmanla örtülür (1 çizim çağrısı, kare başına iş yok).
        Doku hücre başına 1 piksel; GPU'nun çift doğrusal süzmesi kenarları yumuşatır. Sis açık → uzakta arka plan rengine erir, kare kenarı görünmez.
-   F3  Elit (sarı) düşmanların ayak altına paylaşılan rün halkası (TEX.rune, tek malzeme).
-   C41 Ezici türlerin telgraflı ağır vuruşunda düşman 1,2 sn kilitlenir (yerinde savurma; kaçma penceresi).
-   F13 Kan Sunağı: kat başına en çok bir (3. kattan sonra %30): dokununca 75 sn düşmanlar hızlı ve sert vurur, efsanevi şansı yaklaşık ×2.
-   C42 tools/enemy_audit.py aykırıları: 5 düşmanın canı/hasarı akranlarına çekildi.
    C39 Patlama küreleri (flashFx) %40 daha saydam → mermi çekirdekleri (fx13) seçilir.
    B25 mergeGeos6'ya UV'siz giren parçalara kutu-UV (birleşik iskelette doku her parçada).
    C46 Ölüm kaydına kaynak payı çubukları + dirence/türe göre öneri satırı. ================= */
@@ -30,34 +27,6 @@ function vmask14(z){if(!z||z.kind==='town'||z.world||!z.grid||!z.W)return;
  const m=new THREE.Mesh(new THREE.PlaneGeometry(CW,CH),new THREE.MeshBasicMaterial({map:t,color:fc,transparent:true,depthWrite:false,fog:true}));
  m.rotation.x=-Math.PI/2;m.position.set(W/2,-.02,H/2);m.userData.vm14=1;m.matrixAutoUpdate=false;m.updateMatrix();z.group.add(m);}
 {const _bt=buildTiles;buildTiles=function(z){const r=_bt.apply(this,arguments);try{vmask14(z);}catch(e){console.warn('vm14',e);}return r;};}
-
-/* ---- F3 elit rün halkası ---- */
-let RUNE14=null;
-{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&rar===2&&!(o&&o.boss)&&e.rig&&e.rig.root&&TEX.rune){
-  if(!RUNE14)RUNE14=new THREE.MeshBasicMaterial({map:TEX.rune,color:0xffb040,transparent:true,opacity:.6,depthWrite:false,blending:THREE.AdditiveBlending});
-  const rn=new THREE.Mesh(FXG.plane,RUNE14);rn.rotation.x=-Math.PI/2;rn.position.y=.035;const s=e.rig.root.scale.x||1;rn.scale.setScalar(1.7*((e.d&&e.d.sc)||1)/s);e.rig.root.add(rn);e.rune14=rn;}}catch(err){}return e;};}
-
-/* ---- C41 ağır vuruş kilidi ---- */
-{const _t=tele;tele=function(o){try{const s=o&&o.own==='e'&&o.src;if(s&&!s.boss&&!s.dead&&!s.act&&(o.delay||0)>=.9&&(o.r||0)>=2&&typeof enemyAct==='function')enemyAct(s,'slam',1.2);}catch(e){}return _t.apply(this,arguments);};}
-
-/* ---- F13 Kan Sunağı ---- */
-const PACT14={z:null,end:0};
-function pactOn14(){return PACT14.z&&PACT14.z===Z&&performance.now()<PACT14.end;}
-function pactBuff14(e,on){if(!e||e.boss)return;if(on&&!e.pk14){e.pk14=1;e.spd*=1.3;e.dmg*=1.25;}else if(!on&&e.pk14){e.pk14=0;e.spd/=1.3;e.dmg/=1.25;}}
-{const _sz=spawnZone;spawnZone=function(z){const r=_sz.apply(this,arguments);try{
-  if(!z||z.kind!=='dungeon'||z.boss||z.train||z.prolog10||z.pvp||(z.floor||0)<3||(NET.on&&!NET.host)||!z.rooms||z.rooms.length<4||!chance(.3))return r;
-  const rm=z.rooms[RI(1,z.rooms.length-2)],p=randIn(z,rm,1.5);if(!p)return r;
-  inter(z,p.x,p.z,'pact14','Kan Sunağı · dokun: 75 sn düşmanlar hızlı ve sert, efsanevi şansı ×2',0xc01830,function(){if(this.used||PACT14.z===z)return;this.used=true;this.label='Kan Sunağı · pakt sürüyor';
-   PACT14.z=z;PACT14.end=performance.now()+75000;for(const e of z.enemies)if(!e.dead&&!e.ally)pactBuff14(e,1);
-   banner('Kan Paktı','75 sn · düşmanlar hızlı ve sert · efsanevi şansı ×2');sfx('shrine');try{shake(.2);ringFx(p.x,p.z,0xc01830,.3,6,.6);}catch(e){}
-   after(75,()=>{if(PACT14.z!==z)return;PACT14.z=null;for(const e of z.enemies)if(!e.dead)pactBuff14(e,0);this.label='Kan Sunağı · sönmüş';if(Z===z)banner('Pakt bitti','');});});
- }catch(e){console.warn('pact14',e);}return r;};}
-{const _se=spawnEnemy;spawnEnemy=function(z){const e=_se.apply(this,arguments);try{if(e&&!e.ally&&PACT14.z===z&&performance.now()<PACT14.end)pactBuff14(e,1);}catch(err){}return e;};}
-{const _rr=rollRarity;rollRarity=function(b){let r=_rr.apply(this,arguments);try{if(r<3&&pactOn14()&&Math.random()<.025*(1+(b||0)))r=3;}catch(e){}return r;};}
-
-/* ---- C42 denge (tools/enemy_audit.py: aynı YZ rolündeki eski düşmanlara göre) ---- */
-{const A={wingarg12:[.55,.85],rustknight12:[.8,1],whiteroot12:[.85,1],shadowolf12:[1,.85],serpent12:[1,.85]};
- for(const k in A){const d=ENEMY[k];if(!d)continue;d.hp=Math.round(d.hp*A[k][0]);d.dmg=Math.round(d.dmg*A[k][1]*10)/10;}}
 
 /* ---- C39 patlama küresi saydamlığı ---- */
 let FL14=0;

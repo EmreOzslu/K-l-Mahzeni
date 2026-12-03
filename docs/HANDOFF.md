@@ -8,8 +8,8 @@ Sürüm: **Alfa 1.2** (+ sürüm numarası artırılmadan yapılan düzeltmeler,
 | `docs/HANDOFF.md` | (bu dosya) mimari, iş akışı, kurallar, kararlar |
 | `docs/arsiv/YAPILACAKLAR.md` | öncelikli yol haritası (P0–P3), kabul ölçütleri, ✅/🟡/⬜ durumları |
 | `docs/arsiv/EKSIKLER.md` | 50 maddelik eksik analizi (mimari, performans, görsel, denge, içerik, mobil, online) |
-| `docs/MODULES.md` | 144 modülün tek satırlık haritası (otomatik üretilir) |
-| `docs/CHANGELOG.md` | sürüm notları (oyun içi "Yenilikler"den otomatik üretilir) |
+| `docs/oto/MODULES.md` | modüllerin tek satırlık haritası (otomatik üretilir) |
+| `docs/oto/CHANGELOG.md` | sürüm notları (oyun içi "Yenilikler"den otomatik üretilir) |
 | `docs/FIRESTORE_RULES.md` | Firebase güvenlik kuralları, kopyala-yapıştır |
 
 ---
@@ -47,7 +47,7 @@ python3 tools/build.py --verify           # index.html kaynakla aynı mı (CI de
 python3 tools/build.py --single out.html  # her şey gömülü tek dosya (~13,5 MB; Claude artifact için)
 KM_CHROME=/usr/bin/google-chrome python3 tools/qa.py   # 3 görünüm: hata + mobil HUD çakışması
 ```
-Derleyici ayrıca `docs/CHANGELOG.md` ve `docs/MODULES.md`'yi üretir. Web çıktısında ses/müzik gömülmez: `01b/01c/58/59/59b` modüllerindeki base64 mp3'ler `assets/snd/<sha1>.mp3`'ye yazılır ve JS'te `"@assets/snd/…"` olarak kalır (`89_perf10.js` öncelik sırasıyla yükler).
+Derleyici ayrıca `docs/oto/CHANGELOG.md` ve `docs/oto/MODULES.md`'yi üretir. Web çıktısında ses/müzik gömülmez: `01b/01c/58/59/59b` modüllerindeki base64 mp3'ler `assets/snd/<sha1>.mp3`'ye yazılır ve JS'te `"@assets/snd/…"` olarak kalır (`89_perf10.js` öncelik sırasıyla yükler).
 
 **Her değişiklik:** `src/`'de düzenle → `build.py --check` (gerekirse `qa.py`) → `index.html`, `assets/snd/`, `docs/` ile birlikte commit → `main`'e push.
 Push sonrası otomatik: GitHub Pages yayını, **Android APK** iş akışı (`apk-latest` sürümü), **Derleme kontrolü** iş akışı.
@@ -64,7 +64,7 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 6. **Bellek.** `Material.prototype.dispose` bilerek işlemsiz (shader yeniden derleme takılmasını önler) → materyalleri havuzla/önbellekle (`fadeMat`, `DMP10`, `MAT_CACHE10`); her karede `new` yapma.
 7. **Kalite profili.** `QL` = low/mid/high (`03_engine.js`); `HIGH` PBR + bloom (yalnız masaüstü), `MID` Lambert, `LOW` sade. Mobil ve APK otomatikte `mid`.
 
-## 5. Sistem haritası (tam liste: `docs/MODULES.md`)
+## 5. Sistem haritası (tam liste: `docs/oto/MODULES.md`)
 | Alan | Dosyalar |
 |---|---|
 | Motor, kamera, ışık, sis, parçacık | `03_engine`, `69_fps` (60 FPS kilidi, `FGOV`), `70_perf` (LOD, ısınma), `89_perf10` |
@@ -173,3 +173,11 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - `99zzz_tex13`: eşya, düşman/NPC gövdesi (iskelet türüne göre), silah, su dokuları.
 - `99zzz_fx13`: `assets/fx13` sprite'ları — kan (vuruş + yer lekesi), mermi çekirdeği (elemente göre), patlama (renk tonuna göre), rün çemberi (büyü), donma/şok/tutuşma katmanı, donmuş ölümde kırılma. Ayarlar → "Efekt dokuları".
 - Kaynak sayfaların kareleri ~200 px: bu yüzden zemin ana katmanı olarak değil, leke/ikincil olarak kullanılır.
+
+## Alfa 1.3 · Yükseliş Yolları (`99zzzzzz_yol18.js`)
+- Veri: `YOLD18[sınıf][0..5]` (ad, renk, element, beceri, SA_ARCH kombosu, açıklama, imza türü, eşya, ana hasar anahtarı); İngilizce `YEN18`. Yol 1 → ilah 3/4, yol 2 → ilah 5/6. Kartlar `assets/ui/paths/<sınıf>_<n>.webp` (`tools/slice_paths.py` 4 sayfadan keser).
+- Kayıt `P.yol18={a,g,q,qg,c}`; beceriler `SKILLS['y18_<sınıf>_<n>']` (a:'yol18'), `yolSync18()` sınıf listesine yalnız seçili olanları koyar. Eşyalar `BUNI` 'y18_…' (yalnız görev ödülü/patron düşüşü).
+- Aura: oyuncuda tek halka(+ilahta ikinci halka, taç, hâle) kalıcı ağ; online `netLook().yc/yg` → `netBuildRemote` sarmalayıcısı. `vfxLv10` sarmalayıcısı: Sv<50 ≤ .85, yol 1.1, ilah 1.45; Sv<50 `shake` ×.75.
+- Seçim penceresi 1,5 sn'lik denetimle güvenli anda (kasaba ya da 12 m'de düşman yok) bir kez açılır; Gelişim → Yükseliş'ten de seçilir. Sıfırlama altınla (`yolRsCost18`).
+- Görünüm: `eqLook` sarmalayıcısı pelerin/omuzluk/kemer/gövdeyi yol rengine çeker, ilahta miğfer boynuzlu + yol renginde parlar (rig kurulurken; kare maliyeti 0). İmza hareketleri `yolMove18` (yüksel-çakıl, gölge sıçrayışı, girdap, kan girdabı, dalga) yalnız `after()` zamanlayıcılarıyla.
+- FPS: taç + hâle tek ağ (oyuncu 3, uzak ilah 2 çizim çağrısı). `yolLite18()` (LOW ya da FGOV ≥ 2) ikinci halkayı ve final sütunlarını keser. Stres ölçümü (yazılım çizici): ilah + 3 ilah auralı uzak oyuncu + 3 sn'de bir nihai → zindan 221 / kale 369 çağrı. 3 uzak oyuncunun kendisi ~+120 çağrı getirir (oyunun mevcut maliyeti); 4 kişilik partide zindan bütçesi dar.

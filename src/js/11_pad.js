@@ -30,13 +30,13 @@ function updatePad(dt){const g=padGet();if(!g){if(PAD.active){PAD.active=false;I
  if(vcurStep(g,B,dt,lx,ly,rx,ry)){PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
  const menu=MODE!=='play'||PANEL||P.dead||BOON_OPEN||!!padOverlay();
  if(menu){INP.pad=null;for(let i=0;i<5;i++)INP.hold[i]=false;
-  if(!PFE||!document.body.contains(PFE)){const L=focusables();if(L.length){const b=PFE&&typeof padRe14==='function'?padRe14(L):null;if(b)padQuiet14(b);else padMark(L[0]);}}
+  if(!PFE||!document.body.contains(PFE)){const L=focusables();if(L.length)padMark(L[0]);}
   if(down(12))padDir(0,-1);if(down(13))padDir(0,1);if(down(14))padDir(-1,0);if(down(15))padDir(1,0);PAD.nav=(PAD.nav||0)-dt;
   if((Math.abs(lx)>.55||Math.abs(ly)>.55)&&PAD.nav<=0){PAD.nav=.17;if(Math.abs(lx)>Math.abs(ly))padDir(Math.sign(lx),0);else padDir(0,Math.sign(ly));}
   if(Math.abs(ry)>.2){const pb=$('#pBody');if(pb&&PANEL)pb.scrollTop+=ry*dt*900;}
   if(PANEL){const fi=PFE&&PFE.dataset&&PFE.dataset.i!=null?P.inv[+PFE.dataset.i]:null;if(down(2)&&PANEL==='inv'){if(fi)quickAct(fi);else smartEquip();}if(down(3)&&PANEL==='inv'){if(fi&&!fi.lock){P.gold+=itemValue(fi);P.inv.splice(P.inv.indexOf(fi),1);SEL=null;sfx('gold');renderPanel();}else sellJunk();}
-   if(down(4)||down(5)){const d=down(5)?1:-1;if(PANEL==='inv'){const ks=ITABS.map(x=>x[0]);ITAB=ks[(ks.indexOf(ITAB)+d+ks.length)%ks.length];}else if(PANEL==='set'&&typeof padSetTab14==='function'&&padSetTab14(d)){}else{const tb=$$('#pTabs [data-tab]');if(tb.length){const i=tb.findIndex(b=>b.classList.contains('on'));PTAB=tb[(i+d+tb.length)%tb.length].dataset.tab;}}SEL=null;sfx('ui_tab');renderPanel();PAD.focus=-1;}
-   if((down(6)||down(7))&&PANEL!=='npc'){const L=['inv','skills','pas','set'];const i=L.indexOf(PANEL);const n=L[(i+(down(7)?1:-1)+L.length)%L.length];SEL=null;PTAB=null;openPanel(n);PAD.focus=-1;}}
+   if(down(4)||down(5)){const d=down(5)?1:-1;if(PANEL==='inv'){const ks=ITABS.map(x=>x[0]);ITAB=ks[(ks.indexOf(ITAB)+d+ks.length)%ks.length];}else{const tb=$$('#pTabs [data-tab]');if(tb.length){const i=tb.findIndex(b=>b.classList.contains('on'));PTAB=tb[(i+d+tb.length)%tb.length].dataset.tab;}}SEL=null;sfx('ui_tab');renderPanel();PAD.focus=-1;}
+   if((down(6)||down(7))&&PANEL!=='npc'){const L=['inv','skills','pas'];const i=L.indexOf(PANEL);const n=L[(i+(down(7)?1:-1)+L.length)%L.length];SEL=null;PTAB=null;openPanel(n);PAD.focus=-1;}}
   if(down(0))padClick();if(down(1)){if(padOverlay())padBack();else if(PANEL)closePanel();}if(down(9))PANEL==='inv'?closePanel():(PANEL?closePanel():togglePanel('inv'));
   PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
  PAD.focus=-1;if(PFE){PFE.classList.remove('pfoc');PFE=null;}padBar(null);

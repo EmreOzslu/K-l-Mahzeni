@@ -1,6 +1,8 @@
 # Alfa 1.3 · Fikir kayıtları ve kararlar
 
 > **2026-12-03 · Harmanlandı:** Bu fikirler F1–F20 koduyla revize paketlere dağıtıldı (R1: F19 · R2: F7 F9 F10 F18 · R3: F12 F15 F20 · R4: F1–F6 F11 F13 F16). Aşağıdaki "K11" önerisi bunun yerine geçti; plan `docs/PLAN.md` §2, görev kartı `kx.py pk R2`.
+>
+> **2026-12-03 · Durum:** ✅ F19 (R1 `aa5ea70`) · 🟡 F7 F9 F10 F18 (R2 `89db983`, gerçek cihazda ölçülmedi) · ✅ F15 kıyas oku ve toplu hurda (DI1 `5c8d92a`) · 🟡 F16 Lanetli Sandık (DI4 `6d248e8`), F20 günlük pano ve Kodex (DI4/DI6) · ⬜ F1 F2 F4 F12 (Paket 2) · ⬜ F3 F5 F6 F11 F13 (Paket 1) · ⏸ F8 F14 F17.
 
 Kaynak: Emre'nin 20 maddelik öneri listesi (2 Aralık 2026). Bu dosya her fikrin **kararını**, **FPS riskini** ve **kabul kriterini** tutar. Görev listesi tek kaynak `docs/PLAN.md` kalır; burada seçilen paket oraya `K11` olarak eklenecek.
 
@@ -146,13 +148,13 @@ Ertelenenler: 8 (patron fazları), 14 (ocak), 17 (online kombo). Diğerleri sonr
 
 ## Alfa 1.3 uygulama prompt'u (taslak)
 
-> `docs/AGENT_QUICK.md` ve `docs/ALFA13_FIKIRLER.md` oku. Yalnız K11'in A, B, C, D maddelerini yap; ertelenenlere dokunma.
+> `docs/AGENT_QUICK.md` ve `docs/fikir/ALFA13.md` oku. Yalnız K11'in A, B, C, D maddelerini yap; ertelenenlere dokunma.
 >
 > Kurallar: 60 FPS şiarı önce gelir. Yeni dinamik ışık ekleme. Kare başına `new` ve DOM yazımı yok. Her pahalı özellik `fgApply` (`69_fps.js`) ile kademeli olsun; LOW'da sadeleşsin.
 >
 > Sıra: (1) A — mevcut telgraf süresini kod üzerinden bul; yoksa tanımla; kaçınma pencere ve ödülü `SET` içinde. (2) B — üç vuruşlu combo; üçüncü vuruş geniş alan ve geri itme; telgraf en üst katman; efekt havuz tavanı. (3) C — statik uçurum ve parapet; fener havuzu decal ve vinyet CSS ile; dinamik ışık yok. (4) D — düşman materyalinde kalıcı beyazlık tint ile çözülsün, hit-flash kalsın; elit rün halkası `decal13`.
 >
-> Her adımda `kx.py d/g/s` ile bul, düzenle. Bitirince `tools/ship.sh "K11: …" --perf`. `PLAN.md` içinde K11 satırını güncelle; `ALFA13_FIKIRLER.md` kararlarını işaretle.
+> Her adımda `kx.py d/g/s` ile bul, düzenle. Bitirince `tools/ship.sh "K11: …" --perf`. `PLAN.md` içinde K11 satırını güncelle; `fikir/ALFA13.md` kararlarını işaretle.
 >
 > Dönüşte: ne yapıldı, perf kapısının sonucu, gerçek cihazda ölçülmediği açıkça yazılmış. Test edemediğini açıkça söyle.
 

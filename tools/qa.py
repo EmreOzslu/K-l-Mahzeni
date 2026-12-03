@@ -35,7 +35,8 @@ async def run(p, port, name, w, h, mob):
     pg = await ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:240]))
-    pg.on('console', lambda m: errs.append('konsol: ' + m.text[:200]) if m.type == 'error' else None)
+    # Ağı kısıtlı ortamlarda (bulut ajanı) çevrimiçi aracı (MQTT/WebSocket) bağlanamaz; bu kod hatası değildir.
+    pg.on('console', lambda m: errs.append('konsol: ' + m.text[:200]) if m.type == 'error' and not ('WebSocket connection' in m.text and '/mqtt' in m.text) else None)
     pg.on('response', lambda r: errs.append(f'HTTP {r.status}: {r.url[-90:]}') if r.status >= 400 else None)
     await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
     await pg.goto(f'http://127.0.0.1:{port}/index.html')

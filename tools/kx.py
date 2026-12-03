@@ -10,7 +10,7 @@ Bu araç yalnız eşleşmenin çevresini, dosya:satır ile verir; veri dosyalar�
   kx.py s  DOSYA:SATIR [-c 600] [-o ofset]           o satırın bir dilimini ';' ile bölerek göster
   kx.py pk PAKET                                    paket kartı: PROMPTS60'tan paketin görevleri tam metin (ör. K7; eski H1, S2)
   kx.py t  KOD...                                   tek görev(ler)in tam satırı (ör. A12 B21 E6 P3)
-  kx.py m  DESEN                                    modül haritasından eşleşen dosyalar (docs/MODULES.md)
+  kx.py m  DESEN                                    modül haritasından eşleşen dosyalar (docs/oto/MODULES.md)
 """
 import os, re, sys, glob, signal
 signal.signal(signal.SIGPIPE, signal.SIG_DFL)
@@ -133,7 +133,7 @@ def pkg(a):
 
 def mods(a):
     rx = re.compile(a[0], re.I)
-    for l in open(os.path.join(ROOT, 'docs', 'MODULES.md'), encoding='utf-8'):
+    for l in open(os.path.join(ROOT, 'docs', 'oto', 'MODULES.md'), encoding='utf-8'):
         if l.startswith('| `') and rx.search(l):
             print(l.rstrip()[:220])
 
