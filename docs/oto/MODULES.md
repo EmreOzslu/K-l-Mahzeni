@@ -197,3 +197,4 @@
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |
 | `99zzzzzz_fix16.js` | R1 · Hata avı (Y1 Y2 Y3 Y4 Y6 Y9 F19) | 17 |
 | `99zzzzzz_r2.js` | R2 · Dövüş hissi | 13 |
+| `99zzzzzz_yol18.js` | Yükseliş Yolları (48 yol): her sınıfa 6 yol · Sv 50'de 2 yoldan biri, Sv 100'de seçilen yola bağlı 2 ilahlıktan biri | 32 |

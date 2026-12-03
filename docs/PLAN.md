@@ -30,6 +30,7 @@ Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 
 | R1 Hata avı | `aa5ea70` | canlanınca görünmezlik, kumanda odağı, Safari medya/tam ekran, kafa sınırı, yedekler |
 | DI1–DI6 (Diablo Immortal esinli) | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md`; bekleyen #23 #27 #31–40 #46 (K8), #47 (art) |
 | Mobil HUD sadeleştirme | `5f8589b` | tek can çubuğu, küçük rozetler |
+| YOL18 · 48 yükseliş yolu | (bu commit) | `99zzzzzz_yol18.js`; kartlar `assets/ui/paths/` (`tools/slice_paths.py`); Sv 50 yol + Sv 100 ilahlık, görev zinciri, beceri/nihai kombo, eşya, aura/taç. 🟡 İngilizce metin, online aura eşlemesi yok |
 
 Hiçbiri gerçek cihazda ölçülmedi.
 

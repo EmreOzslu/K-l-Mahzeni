@@ -1655,3 +1655,37 @@ body.pnlo10 #ml17{display:none!important}
 .rk17 .rkl>div small{grid-column:3;opacity:.6;font-size:11px}.rk17 .rkl>div em{grid-row:1/span 2;grid-column:4;font-style:normal;color:#ffd070;font-weight:700}
 .rk17 .rkl>div.me{background:#ffd07014}
 body.ml17 #alfa{visibility:hidden}
+/* ---- Yükseliş yolları (99zzzzzz_yol18) ---- */
+.y18cls{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}.y18cls .tab{font-size:11px;padding:4px 8px}
+.y18tree{position:relative;padding:6px 0 4px;max-width:600px;margin:0 auto}
+.y18root{margin:0 auto;width:max-content;max-width:90%;text-align:center;border:1px solid #5a4428;border-radius:8px;padding:6px 14px;background:linear-gradient(#1e150c,#120c07)}
+.y18root b{font:800 14px Cinzel,serif;color:#ffe0a8;display:block}.y18root small{color:var(--dim);font-size:10px}
+.y18ln{display:block;width:100%;height:22px}.y18ln line{stroke:#4a3a26;stroke-width:2;vector-effect:non-scaling-stroke}.y18ln line.on{stroke:#ffe0a8;stroke-width:3;filter:drop-shadow(0 0 3px #ffb060)}
+.y18r2,.y18r4{display:grid;gap:6px}.y18r2{grid-template-columns:repeat(2,1fr)}.y18r2 .y18c{width:min(100%,165px);justify-self:center}.y18r4 .y18c{width:min(100%,140px);justify-self:center}.y18r4{grid-template-columns:repeat(4,1fr)}
+.y18lv{text-align:center;font:700 10px Cinzel,serif;letter-spacing:.25em;color:#c8b090;margin:3px 0}.y18lv.god{color:#ffe0a8;text-shadow:0 0 8px #ffb040}
+.y18c{position:relative;border:1px solid #3a2c1c;border-radius:8px;overflow:hidden;background:#0c0906;aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .15s}
+.y18c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(.75) brightness(.8)}
+.y18c .y18t{position:relative;padding:14px 6px 5px;background:linear-gradient(transparent,rgba(0,0,0,.88) 45%)}
+.y18c .y18t b{display:block;font:800 12px/1.1 Cinzel,serif;color:#f0d9b0}.y18c .y18t small{font-size:9px;color:var(--c);letter-spacing:.08em}
+.y18c>.btn,.y18c>em{position:relative;margin:0 6px 6px;font-style:normal;font-size:11px;text-align:center;color:#ffe0a8}
+.y18c.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 18px -2px var(--c)}.y18c.on img{filter:none}
+.y18c.av{border-color:#ffe0a8;animation:y18p 1.6s ease-in-out infinite}.y18c.av img{filter:saturate(.95)}
+.y18c.lk img{filter:grayscale(.85) brightness(.45)}.y18c.lk .y18t b{color:#8a7a64}
+@keyframes y18p{50%{box-shadow:0 0 16px -2px #ffb040}}
+.y18r4 .y18c .y18t b{font-size:10.5px}
+.y18inf{margin-top:8px;border-color:var(--c)}.y18inf>b{color:var(--c)}.y18inf small.ok{color:#9fe07a}.y18inf small.cur{color:#ffe0a8}
+.y18old{margin-top:10px;border-top:1px solid #3a2c1c;padding-top:6px}.y18old summary{cursor:pointer;color:#c8b090;font-size:12px;font-weight:700}
+.y18m{width:min(760px,94vw);max-height:92vh;overflow:auto;background:radial-gradient(ellipse at top,#2a1c0e,#0c0806 70%);border:1px solid #7a5a30;border-radius:12px;padding:14px;box-shadow:0 0 60px rgba(0,0,0,.8)}
+.y18m.god{border-color:#ffe0a8;box-shadow:0 0 80px -10px #ffb040}
+.y18h{text-align:center;margin-bottom:10px}.y18h span{display:block;font:800 11px Cinzel,serif;letter-spacing:.5em;color:#ff9a4a}.y18m.god .y18h span{color:#ffe0a8}
+.y18h b{display:block;font:900 clamp(20px,4vw,30px) Cinzel,serif;color:#ffe0a8;text-shadow:0 0 18px #a05010}.y18h small{color:var(--dim);font-size:12px}
+.y18pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.y18pick .y18c{aspect-ratio:auto;min-height:min(62vh,440px)}.y18pick .y18c:hover{transform:translateY(-3px)}.y18pick .y18c img{height:62%;filter:none;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.y18pick .y18t b{font-size:16px;color:var(--c);text-shadow:0 0 10px rgba(0,0,0,.9)}
+.y18pick p{position:relative;margin:2px 8px;font-size:12px;color:#d8c8a8}.y18pick ul{position:relative;list-style:none;margin:4px 8px;padding:0;font-size:11.5px;color:#c8b090}.y18pick li i{color:var(--dim);font-style:normal}
+.y18pick .btn{position:relative;margin:6px 8px 8px}
+.y18f{text-align:center;margin-top:8px}
+@media(max-width:560px){.y18pick{grid-template-columns:1fr}.y18pick .y18c{min-height:300px}.y18r4{gap:4px}.y18r4 .y18c .y18t b{font-size:9px}}
+#mythfx img.y18rv{display:block;margin:0 auto 8px;width:clamp(90px,14vw,150px);border-radius:10px;border:2px solid #ffe0a8;box-shadow:0 0 40px #ffb040}
+#y18fl{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(circle,var(--c) 0,transparent 70%)}
+#y18fl.on{animation:y18f 1.2s ease-out}@keyframes y18f{0%{opacity:.85}100%{opacity:0}}
