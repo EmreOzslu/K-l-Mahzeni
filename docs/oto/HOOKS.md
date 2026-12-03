@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-212 fonksiyon sarılıyor, toplam 769 sarmalayıcı.
+214 fonksiyon sarılıyor, toplam 772 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -57,6 +57,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `bossDefeated` | 07_combat.js | 5 | 21_fun2 → 99zzz_di15d → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
 | `tipFull` | 09_ui.js | 4 | 13_content → 14_more → 15_big → 54_craft |
+| `eqLook` | 10_main.js | 4 | 13_content → 18_km2 → 23_hero → 99zzzzzz_yol18 |
 | `respawn` | 10_main.js | 4 | 14_more → 35_sfxhooks → 57_bossroom → 99zzzzzz_fix16 |
 | `zoneMul` | 07_combat.js | 4 | 15_big → 20_mid → 28_balance → 99zzz_bal12 |
 | `doRoll` | 07_combat.js | 4 | 16_fun → 19_ascend → 90_flow10 → 99zzz_di15e |
@@ -75,7 +76,6 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `uEffOf` | 07d_extra.js | 3 | 13_content → 15_big → 77_r2 |
 | `updateEnemies` | 07_combat.js | 3 | 13_content → 34_mobclean → 76_r1 |
 | `rcRecv` | 12c_party.js | 3 | 13_content → 18_km2 → 86_net10 |
-| `eqLook` | 10_main.js | 3 | 13_content → 18_km2 → 23_hero |
 | `rollRarity` | 05_items.js | 3 | 15_big → 17_gfx → 28_balance |
 | `salvage` | 09_ui.js | 3 | 15_big → 35_sfxhooks → 45_town3 |
 | `applyEnv` | 10_main.js | 3 | 18_km2 → 24_layouts → 99f_light10 |
@@ -236,6 +236,8 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `pasHTML` | 09_ui.js | 1 | 99zzzzzz_yol18 |
 | `netLook` | 12_net.js | 1 | 99zzzzzz_yol18 |
 | `netBuildRemote` | 12_net.js | 1 | 99zzzzzz_yol18 |
+| `yolFinale18` | 99zzzzzz_yol18.js | 1 | 99zzzzzz_yol18 |
+| `kmNews` | 27_v103.js | 1 | 99zzzzzz_yol18 |
 | `outline` | 17_gfx.js | 1 | 99zzzzzzz_fps17 |
 | `ghostOf` | 07c_mastery.js | 1 | 99zzzzzzz_fps17 |
 | `decal` | 03_engine.js | 1 | 99zzzzzzz_fps17 |

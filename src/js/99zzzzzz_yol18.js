@@ -83,6 +83,7 @@ function yolP18(cls,i){const d=(YOLD18[cls]||[])[i];if(!d)return null;return{cls
 function yolS18(){if(!P)return null;if(!P.yol18||typeof P.yol18!=='object')P.yol18={a:-1,g:-1,q:0,qg:0,c:{}};const Y=P.yol18;if(Y.a==null)Y.a=-1;if(Y.g==null)Y.g=-1;Y.c=Y.c||{};return Y;}
 function yolA18(){const Y=yolS18();return Y&&Y.a>=0?yolP18(P.cls,Y.a):null;}
 function yolG18(){const Y=yolS18();return Y&&Y.g>=0?yolP18(P.cls,Y.g):null;}
+const yolLite18=()=>LOW||(typeof FGOV!=='undefined'&&FGOV.lv>=2);
 const hexC18=c=>'#'+c.toString(16).padStart(6,'0');
 /* --- beceriler + eşyalar: 48 × (Sv 50 beceri / Sv 100 nihai) --- */
 for(const cls of YOL18.cls)for(let i=0;i<6;i++){const p=yolP18(cls,i);if(!p)continue;const key='y18_'+p.id;
@@ -101,12 +102,12 @@ function yolCombo18(p,god){const s=uS();if(!s)return;const n=p.cb.length,gap=god
  for(let i=0;i<n;i++)after(i*gap,()=>{if(!P||P.dead||!Z)return;const m={arch:p.cb[i],n:p.sk,ic:'✦',c:p.c,k:base*(i===n-1?1.5:1),cd:0,s};
   let b=null,bd=11;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
   CAP10.ok=1;try{SA_ARCH[m.arch](m);}catch(e){console.warn('yol18',e);}finally{CAP10.ok=0;}
-  ringFx(P.x,P.z,p.c,.4,2.4+i*.6,.4);if(i===n-1){after(.25,()=>yolFinale18(p,god,s));}});}
+  if(i===n-1){after(.25,()=>yolFinale18(p,god,s));}});}
 function yolFinale18(p,god,s){if(!P||!Z)return;const x=P.x,z=P.z,c=p.c,k=vfxLv10();
  flashFx(x,1,z,c,god?6:3.5,.35);vRune(x,z,'magic_05',c,god?10:6,god?1.6:1,2);if(god)vRune(x,z,'magic_02',0xffffff,7,1.4,-3);
  vSprite(x,god?5:3,z,'light_03',c,god?9:5,god?.9:.5);hitArea(x,z,god?6:3.8,s,god?5:2.6,{kb:god?9:5});shake(god?1:.5);hitstop(god?.18:.08);sfx(god?'boom':'slam');
- if(god){for(let i=0;i<qn(6);i++){const a=i/6*6.283,r=3.5;after(.05*i,()=>{vSprite(x+Math.sin(a)*r,4,z+Math.cos(a)*r,'light_03',c,4,.5);flashFx(x+Math.sin(a)*r,.6,z+Math.cos(a)*r,c,1.6,.3);});}
-  yolSig18(p,1);for(let i=0;i<Math.round(8*k);i++)spr13(pick(['ember','bolt','rune']),x+R(-3,3),R(.5,3),z+R(-3,3),R(1,2.2),R(.5,.9),{col:c,up:1.5});}}
+ if(god){const lite=yolLite18(),np=lite?2:Math.min(4,qn(4));for(let i=0;i<np;i++){const a=i/np*6.283,r=3.5;after(.05*i,()=>vSprite(x+Math.sin(a)*r,4,z+Math.cos(a)*r,'light_03',c,4,.5));}
+  for(let i=0;i<Math.round((lite?2:4)*Math.min(1,k));i++)spr13(pick(['ember','bolt','rune']),x+R(-3,3),R(.5,3),z+R(-3,3),R(1,2.2),R(.5,.9),{col:c,up:1.5});}}
 let YFL18=null;function yolFlash18(c,t){if(!YFL18){YFL18=document.createElement('div');YFL18.id='y18fl';document.body.appendChild(YFL18);}YFL18.style.setProperty('--c',hexC18(c));YFL18.classList.remove('on');void YFL18.offsetWidth;YFL18.classList.add('on');}
 {const _us=useSkill;useSkill=function(idx){const key=P&&P.load?P.load[idx]:null;const sk=key&&SKILLS[key];if(!sk||sk.a!=='yol18')return _us.apply(this,arguments);
  if(P.dead||P.roll>0||!Z||Z.kind==='town'||P.busy>0||P.whirl||P.leap||P.dashS||(P.ail&&P.ail.frozen>0))return false;if((P.cds[key]||0)>0)return false;
@@ -146,18 +147,17 @@ function yolQTick18(god,kind){const Y=yolS18();const Q=yolQ18(god);if(Q.i>=Q.L.l
    if(e.boss&&chance(Y.g>=0?.14:.1)||e.rar>=2&&chance(.008)){const it=makeUnique(Math.max(P.lvl,50),null,'y18_'+p.id);if(it)dropItem(it,e.x,e.z);}}}}catch(x){console.warn('yol18',x);}return r;};}
 /* --- aura / taç (kalıcı tek ağlar) --- */
 const YA18={ring:null,ring2:null,crown:null,halo:null,sig:'',t:0};
-function yolCrownGeo18(){const g=new THREE.CylinderGeometry(.2,.17,.12,12,1,true);const p=g.attributes.position;for(let i=0;i<p.count;i++){if(p.getY(i)>0){const a=Math.atan2(p.getZ(i),p.getX(i));const k=Math.round((a+Math.PI)/(Math.PI*2)*12)%2;p.setY(i,.06+(k?.14:0));}}p.needsUpdate=true;return g;}
+function yolCrownGeo18(){const g=new THREE.CylinderGeometry(.2,.17,.12,12,1,true);const p=g.attributes.position;for(let i=0;i<p.count;i++){if(p.getY(i)>0){const a=Math.atan2(p.getZ(i),p.getX(i));const k=Math.round((a+Math.PI)/(Math.PI*2)*12)%2;p.setY(i,.06+(k?.14:0));}}p.needsUpdate=true;const h=new THREE.TorusGeometry(.3,.022,4,24);h.rotateX(Math.PI/2);h.translate(0,.34,0);const A=g.toNonIndexed(),B=h.toNonIndexed();const pa=A.attributes.position.array,pb=B.attributes.position.array;const all=new Float32Array(pa.length+pb.length);all.set(pa,0);all.set(pb,pa.length);const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.BufferAttribute(all,3));m.computeBoundingSphere();return m;}
 function yolAura18(force){if(!P||typeof scene==='undefined')return;const pa=yolA18(),pg=yolG18();const p=pg||pa;const sig=p?p.id+(pg?'g':'a'):'';if(!force&&sig===YA18.sig)return;YA18.sig=sig;
- for(const k of ['ring','ring2']){const m=YA18[k];if(m){m.visible=false;}}if(YA18.crown)YA18.crown.visible=false;if(YA18.halo)YA18.halo.visible=false;if(!p)return;
+ for(const k of ['ring','ring2']){const m=YA18[k];if(m){m.visible=false;}}if(YA18.crown)YA18.crown.visible=false;if(!p)return;
  if(!YA18.ring){YA18.ring=new THREE.Mesh(VPL,vMat('magic_05',0xffffff,.4));YA18.ring.rotation.x=-Math.PI/2;YA18.ring.renderOrder=4;}
  YA18.ring.material.color.setHex(p.c);YA18.ring.material.opacity=pg?.55:.32;YA18.ring.scale.setScalar(pg?1.15:.75);YA18.ring.visible=true;
- if(pg){if(!YA18.ring2){YA18.ring2=new THREE.Mesh(VPL,vMat('magic_02',0xffffff,.35));YA18.ring2.rotation.x=-Math.PI/2;YA18.ring2.renderOrder=4;}YA18.ring2.material.color.setHex(p.c);YA18.ring2.scale.setScalar(.8);YA18.ring2.visible=true;
-  if(!YA18.crown){const mt=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});YA18.crown=new THREE.Mesh(yolCrownGeo18(),mt);
-   YA18.halo=new THREE.Mesh(new THREE.TorusGeometry(.42,.022,4,28),mt.clone());}
-  YA18.crown.material.color.setHex(p.c);YA18.halo.material.color.setHex(p.c);YA18.crown.visible=YA18.halo.visible=true;}}
+ if(pg){if(!yolLite18()){if(!YA18.ring2){YA18.ring2=new THREE.Mesh(VPL,vMat('magic_02',0xffffff,.35));YA18.ring2.rotation.x=-Math.PI/2;YA18.ring2.renderOrder=4;}YA18.ring2.material.color.setHex(p.c);YA18.ring2.scale.setScalar(.8);YA18.ring2.visible=true;}
+  if(!YA18.crown){const mt=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});YA18.crown=new THREE.Mesh(yolCrownGeo18(),mt);}
+  YA18.crown.material.color.setHex(p.c);YA18.crown.visible=true;}}
 XTICK.push(dt=>{if(!P||!P.yol18||(P.yol18.a<0&&P.yol18.g<0))return;const r=YA18.ring;if(!r||!r.visible){yolAura18();return;}
  if(r.parent!==scene)scene.add(r);r.position.set(P.x,.05,P.z);r.rotation.z+=dt*.4;const r2=YA18.ring2;if(r2&&r2.visible){if(r2.parent!==scene)scene.add(r2);r2.position.set(P.x,.07,P.z);r2.rotation.z-=dt*.7;}
- const cr=YA18.crown;if(cr&&cr.visible&&P.rig&&P.rig.root){const root=P.rig.root;if(cr.parent!==root){root.add(cr);root.add(YA18.halo);}cr.position.set(0,2.18,0);cr.rotation.y+=dt*.6;const h=YA18.halo;h.position.set(0,2.05,-.22);h.rotation.z+=dt*.3;
+ const cr=YA18.crown;if(cr&&cr.visible&&P.rig&&P.rig.root){const root=P.rig.root;if(cr.parent!==root)root.add(cr);cr.position.set(0,2.18,0);cr.rotation.y+=dt*.6;
   const k=.85+Math.sin(T*3)*.15;cr.material.opacity=k;}
  if(LOW)return;YA18.t-=dt;if(YA18.t<=0){const g=P.yol18.g>=0;YA18.t=g?.12:.3;const p=yolG18()||yolA18();if(!p)return;const a=T*2.3;
   PA.emit(P.x+Math.sin(a)*(g?1:.7),g?.3:.15,P.z+Math.cos(a)*(g?1:.7),0,g?1.6:.6,0,g?.9:.6,g?.2:.14,[hexArr(p.c)],-.2,1,0);}});
@@ -210,8 +210,8 @@ const YR18={m:{},cg:null,hg:null};
 function yolRM18(k,c,f){const key=k+c;return YR18.m[key]||(YR18.m[key]=f());}
 {const _nb=netBuildRemote;netBuildRemote=function(r,m){const out=_nb.apply(this,arguments);try{const lk=r.lk;if(r.rig&&lk&&lk.yc!=null){const c=+lk.yc,g=!!lk.yg,root=r.rig.root;
   const ring=new THREE.Mesh(VPL,yolRM18('r',c,()=>{const mt=vMat('magic_05',c,g?.5:.3);return mt;}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;ring.scale.setScalar(g?1.15:.75);ring.renderOrder=4;ring.userData.y18=1;root.add(ring);r.y18r=ring;
-  if(g){if(!YR18.cg){YR18.cg=yolCrownGeo18();YR18.hg=new THREE.TorusGeometry(.42,.022,4,28);}const mt=yolRM18('c',c,()=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
-   const cr=new THREE.Mesh(YR18.cg,mt);cr.position.set(0,2.18,0);const h=new THREE.Mesh(YR18.hg,mt);h.position.set(0,2.05,-.22);cr.userData.y18=h.userData.y18=1;root.add(cr);root.add(h);r.y18c=cr;}else r.y18c=null;}}catch(e){console.warn('yol18 net',e);}return out;};}
+  if(g){if(!YR18.cg)YR18.cg=yolCrownGeo18();const mt=yolRM18('c',c,()=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+   const cr=new THREE.Mesh(YR18.cg,mt);cr.position.set(0,2.18,0);cr.userData.y18=1;root.add(cr);r.y18c=cr;}else r.y18c=null;}}catch(e){console.warn('yol18 net',e);}return out;};}
 XTICK.push(dt=>{if(!NET.on)return;for(const k in NET.remote){const r=NET.remote[k];if(r.y18r&&r.rig&&r.rig.root.visible){r.y18r.rotation.z+=dt*.4;if(r.y18c)r.y18c.rotation.y+=dt*.6;}}});
 /* --- yol sıfırlama (altınla; yol sıfırlanırsa ilahlık da gider) --- */
 function yolRsCost18(god){return Math.round((god?60000:20000)*(1+(P.lvl||1)/25));}
@@ -221,3 +221,28 @@ function yolReset18(god){const Y=yolS18();const c=yolRsCost18(god);if(P.gold<c)r
  <div class="y18f"><button class="btn pri" data-y18rsok>${t18('Onayla','Confirm')}</button> <button class="btn" data-y18x>${t18('Vazgeç','Cancel')}</button></div></div>`,o=>{o.querySelector('[data-y18x]').onclick=modalClose;o.querySelector('[data-y18rsok]').onclick=()=>{if(P.gold<c)return;P.gold-=c;
   Y.g=-1;Y.qg=0;Y.c.g=0;if(!god){Y.a=-1;Y.q=0;Y.c.a=0;}YOL18.asked=null;modalClose();yolSync18();yolAura18(1);calcStats();save();sfx('ui_err');banner(t18('Yol sıfırlandı','Path reset'),god?t18('İlahlık yeniden seçilebilir','Godhood can be chosen again'):t18('Yol yeniden seçilebilir','Your path can be chosen again'));try{renderPanel();}catch(e){}};});}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-y18rs]');if(b&&!b.disabled)yolReset18(b.dataset.y18rs==='1');});
+/* --- yol görünümü: pelerin/omuzluk/kemer yol rengine çalar, ilahta miğfer boynuzlu ve yol renginde parlar (rig kurulurken bir kez; kare maliyeti yok, online'da da görünür) --- */
+{const _el=eqLook;eqLook=function(){const o=_el.apply(this,arguments);try{const pg=yolG18(),p=pg||yolA18();if(o&&p){const k=pg?.7:.45;
+  if(o.cloak!=null)o.cloak=mixCol(o.cloak,p.c,k*.8);if(o.pads!=null)o.pads=mixCol(o.pads,p.c,k*.35);o.beltC=mixCol(o.beltC!=null?o.beltC:0x3a2410,p.c,k*.5);o.col=mixCol(o.col,p.c,pg?.18:.08);
+  if(pg){if(o.helm!=null){o.helmS='horn';o.helmE=p.c;}o.amulet=p.c;}}}catch(e){}return o;};}
+/* --- imza hareketleri: kombonun son aşamasında yola özgü beden hareketi (zamanlayıcıyla; ilahta tam, yolda kısaltılmış) --- */
+function yolMove18(p,god,s){if(!P||!P.rig||!Z)return;const c=p.c,root=P.rig.root,sc=god?1:.6;P.ifr=Math.max(P.ifr||0,god?1.1:.6);
+ const near=()=>{const L=[];for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<11)L.push(e);L.sort((a,b)=>dist(a.x,a.z,P.x,P.z)-dist(b.x,b.z,P.x,P.z));return L;};
+ const T0=p.sig;
+ if(T0==='storm'||T0==='rain'||T0==='pillar'){/* yüksel, havada süzül, çakıl */const H=2.4*sc;for(let i=1;i<=10;i++)after(i*.03,()=>{if(P.rig)P.rig.root.position.y=H*Math.sin(i/10*Math.PI/2);});
+  for(let i=0;i<(god?4:2);i++)after(.32+i*.12,()=>{const e=near()[i];if(!e)return;if(T0==='storm')boltFx([[P.x,H+1,P.z],[e.x,.6,e.z]],c,.1);else vSprite(e.x,3,e.z,T0==='pillar'?'light_03':'flare_01',c,3,.35);hitArea(e.x,e.z,1.6,s,god?1.6:1,{kb:3});});
+  const tE=.32+(god?4:2)*.12;for(let i=1;i<=6;i++)after(tE+i*.025,()=>{if(P.rig)P.rig.root.position.y=H*(1-i/6);});
+  after(tE+.17,()=>{if(P.rig)P.rig.root.position.y=0;ringFx(P.x,P.z,c,.3,5*sc+1,.45);hitArea(P.x,P.z,3.5*sc+1,s,god?2.2:1.2,{kb:7});shake(god?.8:.4);sfx('slam');});}
+ else if(T0==='shade'){/* düşmandan düşmana gölge sıçrayışı */near().slice(0,god?5:3).forEach((e,i)=>after(i*.13,()=>{if(e.dead||!P)return;const a=Math.atan2(P.x-e.x,P.z-e.z);moveEnt(P,e.x+Math.sin(a+Math.PI)*1.1-P.x,e.z+Math.cos(a+Math.PI)*1.1-P.z,.3);P.face=Math.atan2(e.x-P.x,e.z-P.z);
+  slashFx(e.x,e.z,P.face,c,2.8,i%2===1);spr13('dsmoke',P.x,1,P.z,1.3,.35,{col:c});dealHit(e,s,god?2:1.2,{kb:2});}));}
+ else if(T0==='void'){/* havada döner, çevreyi çeker, çökertir */for(let i=1;i<=16;i++)after(i*.03,()=>{if(!P.rig)return;P.rig.root.position.y=Math.sin(i/16*Math.PI)*1.2*sc;P.face+=.5;if(i%4===0)for(const e of near())moveEnt(e,(P.x-e.x)*.12,(P.z-e.z)*.12,.3);});
+  after(.52,()=>{if(P.rig)P.rig.root.position.y=0;vRune(P.x,P.z,'magic_05',c,6*sc+2,.7,-5);flashFx(P.x,1,P.z,c,3*sc+1,.3);hitArea(P.x,P.z,3.2*sc+1,s,god?2.4:1.3,{kb:8});sfx('boom');});}
+ else if(T0==='drain'){/* kan girdabı: döner, bağlar çeker, iyileşir */for(let i=1;i<=12;i++)after(i*.035,()=>{P.face+=.55;});
+  near().slice(0,god?6:3).forEach((e,i)=>after(.1+i*.05,()=>{boltFx([[P.x,1.2,P.z],[e.x,1,e.z]],c,.07);dealHit(e,s,god?1.4:.8,{kb:-2});}));after(.45,()=>{P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*(god?.12:.05));ringFx(P.x,P.z,c,.3,3,.4);});}
+ else{/* shard/burst: üç dalga halinde yere vuruş */for(let w=0;w<(god?3:2);w++)after(w*.16,()=>{const r=1.8+w*1.6;ringFx(P.x,P.z,c,r*.5,r+.6,.35);hitArea(P.x,P.z,r+.4,s,god?1.3:.8,{kb:4+w*2});
+  if(T0==='shard')for(let i=0;i<4;i++){const a=i/4*6.283+w;spr13('shatter',P.x+Math.sin(a)*r,.8,P.z+Math.cos(a)*r,1,.35,{col:c});}shake(.25);});
+  sfx('slam');}}
+{const _fin=yolFinale18;yolFinale18=function(p,god,s){try{yolMove18(p,god,s);}catch(e){console.warn('yol18 move',e);}return _fin.apply(this,arguments);};}
+/* --- İngilizce Yenilikler (1.3 bölümü) --- */
+if(EN18){const _kn=kmNews;kmNews=function(){const r=_kn.apply(this,arguments);try{const d=document.getElementById('kmnew');if(d){const s=d.querySelector('.s'),u=d.querySelector('ul');
+ if(s&&/1\.3/.test(s.textContent)){s.textContent='Alpha 1.3 · Ascension Paths';if(u)u.innerHTML='<li><b>48 ascension paths</b> · 6 paths per class: at level 50 choose one of two paths, at level 100 one of its two godhoods awaits. Each choice arrives as a cinematic moment.</li><li><b>Path skills</b> · A 3-stage combo skill per path and a 4-stage divine ultimate per godhood, each with its own body movement; a path-colored finisher on your last basic hit and a path signature triggered by kills (storm, blood drain, void, shattered glass…).</li><li><b>Path quests and items</b> · A 3-step quest chain for every path and godhood; a unique path item as reward, also dropped by bosses.</li><li><b>Divine look</b> · Path-colored cloak and trim, horned glowing helm, a spinning crown and halo, twin aura rings; friends see it online.</li><li><b>Calm start</b> · Levels 1–49 have calmer hit effects and shake; grandeur comes with your path.</li><li><b>Progress → Ascension</b> · 48-card path tree (base → 2 paths → 4 gods), previews of all 8 classes, quest progress; paths can be reset for gold.</li><li><b>Performance</b> · Fewer draw calls and less first-frame stutter (FPS17).</li>';}}}catch(e){}return r;};}
