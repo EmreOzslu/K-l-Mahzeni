@@ -1550,3 +1550,10 @@ body.pan14 #plate,body.pan14 #mmw,body.pan14 #buffs,body.pan14 #info,body.pan14 
 #pBody[data-st15="kontrol"]>[data-t14]:not([data-t14="kontrol"]){display:none}
 #pBody[data-st15="erisim"]>[data-t14]:not([data-t14="erisim"]){display:none}
 #pBody[data-st15="hesap"]>[data-t14]:not([data-t14="hesap"]){display:none}
+/* fix16: tam ekrana dön düğmesi */
+#fs16{position:fixed;right:calc(10px + env(safe-area-inset-right));top:calc(54px + env(safe-area-inset-top));z-index:60;width:38px;height:38px;border-radius:10px;border:1px solid #6b5330;background:rgba(20,14,8,.82);color:#e8c98a;font-size:20px;line-height:1}
+#fs16.hide{display:none}
+#sv16{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(96px + env(safe-area-inset-top));z-index:55;font-size:15px;opacity:0;pointer-events:none}
+#sv16.on{animation:sv16 1.4s ease-out}
+@keyframes sv16{0%{opacity:0}15%{opacity:.85}70%{opacity:.85}100%{opacity:0}}
+.bk16 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0}

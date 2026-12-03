@@ -29,12 +29,12 @@ Kaynak harmanı: bekleyen hatalar (Y1–Y8) + K2–K7 kalanları + `docs/ALFA13_
 ## 3 · Bekleyen hatalar ve istekler (Emre bildirdi; yeniden üret, sonra çöz)
 | # | Sorun | İpucu |
 |---|---|---|
-| 1 | Karakterin kafası bazen yamuluyor | hero rig kafa/boyun dönüşü |
-| 2 | Safari'de tetik/beceri tuşları donuyor, ekrana dokununca düzeliyor | pointer/touch olayı takılıyor |
-| 3 | Kat patronunda ölüp canlanınca karakter görünmez ama vuruyor | canlanmada rig görünürlüğü sıfırlanmıyor |
-| 4 | Kumandayla panelde düğmeye basınca odak ilk düğmeye atlıyor | render sonrası odağı koru |
+| 1 | Karakterin kafası bazen yamuluyor | R1: tekrar üretilemedi (koşu/saldırı/ölüm-canlanma ölçüldü, en çok 18°); son katmanda sınır + NaN koruması eklendi. Yine görülürse ne yapılırken olduğunu not et |
+| 2 | Safari'de tetik/beceri tuşları donuyor, ekrana dokununca düzeliyor | R1: odak koruması + ipucu (cihazda doğrulanacak) |
+| 3 | ~~Kat patronunda ölüp canlanınca karakter görünmez ama vuruyor~~ | R1 ✅ (takla görünmezliği + İkinci Nefes saydamlığı kalıyordu) |
+| 4 | ~~Kumandayla panelde düğmeye basınca odak ilk düğmeye atlıyor~~ | R1 ✅ |
 | 5 | Orb/Kaos/İlahi/Vaal üstüne gelince kısa "ne işe yarar" ipucu | istek |
-| 6 | Safari: tam ekrandan çıkıyor, oyun "medya" sanılıyor | Media Session / tam ekran kilidi |
+| 6 | Safari: tam ekrandan çıkıyor, oyun "medya" sanılıyor | R1: Media Session boş, ses oturumu, ⛶ dönüş düğmesi (cihazda doğrulanacak) |
 | 7 | Fontlar özensiz, karakter yaratma ekranı sönük | büyük ARPG'lerdeki yaratma ekranı tarzında yeniden tasarım |
 | 8 | Silah tutuşu/postür kukla gibi (en büyük sorun) | K7'de kılıç tutuşu yapıldı; büyücü/sınıf postürü kaldı |
 
