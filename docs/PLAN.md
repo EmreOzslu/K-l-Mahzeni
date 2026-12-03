@@ -71,6 +71,7 @@ Kurallar: `docs/AGENT_QUICK.md` (60 FPS şiarı önce gelir).
 |---|---|---|
 | `docs/AGENT_QUICK.md` | kurallar, komutlar, kancalar | her oturumda bir kez |
 | `docs/PLAN.md` | durum ve sıra (bu sayfa) | `kx.py plan` |
+| `docs/YAPILACAK_EKSIK.md` | **tam liste:** yapılanlar (commit kimlikleriyle), yapılacaklar, eksikler | ihtiyaç halinde |
 | `docs/PROMPTS60.md` | tüm görev metinleri (A–E, P, I, Y, F kodları) | yalnız `kx.py pk/t` |
 | `docs/HANDOFF.md` | mimari, kararlar, öğrenilenler | yalnız ilgili başlık |
 | `docs/fikir/` | ALFA13 (F1–F20), DI50, DOVUS_POSE, PAKET_2, ARAC_KAYNAKLARI (dış araçlar), D4_POE2 (G1–G40 Diablo 4/PoE 2 + C1–C10 Claude önerileri) | `grep -n` ile tek madde |

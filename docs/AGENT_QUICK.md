@@ -34,7 +34,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 - **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` önceki sarmalayıcıları siler (ship.sh uyarır).
 - **Determinizm:** harita üretimi `seeded()` içinde; online misafir aynı seed'den üretir.
 - Materyalleri her karede `new` yapma (dispose işlemsiz; önbellekle). Düşük kalite (`QL`) de kapsanmalı.
-- **Düzen:** `docs/` köküne yeni belge açma. Durum/sıra → `docs/PLAN.md` (tek kaynak, kısa tut). Yeni fikir/paket ayrıntısı → `docs/fikir/AD.md`. Araç çıktısı → `docs/oto/`. Biten/eskiyen → `docs/arsiv/`. Kök dizine dosya ekleme.
+- **Düzen:** `docs/` köküne yeni belge açma. Durum/sıra → `docs/PLAN.md` (kısa özet); tam yapılan/yapılacak/eksik → `docs/YAPILACAK_EKSIK.md`. Yeni fikir/paket ayrıntısı → `docs/fikir/AD.md`. Araç çıktısı → `docs/oto/`. Biten/eskiyen → `docs/arsiv/`. Kök dizine dosya ekleme.
 - Emre adına şifre/token girme, hesap açma. PR yalnız istenirse. Sürüm (`KMVER`, `27_v103.js`) yalnız özellik paketinde artar.
 
 ## Sık kullanılan kancalar
