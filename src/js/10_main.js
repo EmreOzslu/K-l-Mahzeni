@@ -73,9 +73,9 @@ for(let i=0;i<4;i++)$('#f'+i).addEventListener('pointerdown',e=>{e.preventDefaul
 $('#oH').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(0);});$('#oM').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(1);});
 $('#ctx').addEventListener('pointerdown',e=>{e.preventDefault();const it=nearestInter();if(it)it.act();});
 $('#bMnt').onclick=()=>{if(P.mount)toggleMount();else msg('Önce ahırdan bir binek al');};
-$('#bInv').onclick=()=>togglePanel('inv');$('#upq').onclick=()=>{smartEquip();$('#upq').classList.remove('on');};$('#pka').onclick=pickAll;$('#bNet').onclick=()=>togglePanel('net');$('#bSk2').onclick=()=>togglePanel('skills');$('#bPas2').onclick=()=>togglePanel('pas');$('#bSk').onclick=()=>togglePanel('skills');$('#bPas').onclick=()=>togglePanel('pas');$('#bSet').onclick=()=>togglePanel('set');$('#pClose').onclick=closePanel;
+$('#bInv').onclick=()=>togglePanel('inv');$('#upq').onclick=()=>{smartEquip();$('#upq').classList.remove('on');};$('#pka').onclick=pickAll;$('#bNet').onclick=()=>togglePanel('net');$('#bSk2').onclick=()=>togglePanel('skills');$('#bPas2').onclick=()=>togglePanel('pas');$('#bSk').onclick=()=>togglePanel('skills');$('#bPas').onclick=()=>togglePanel('pas');$('#bSet').onclick=()=>togglePanel('set');$('#pClose').onclick=()=>closePanel();
 $('#bFs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}};
-$('#bRes').onclick=respawn;$('#bCk').onclick=()=>{const f=+$('#bCk').dataset.f||1;respawn();enterFloor(f);};
+$('#bRes').onclick=()=>respawn();$('#bCk').onclick=()=>{const f=+$('#bCk').dataset.f||1;respawn();enterFloor(f);};
 function flask(i){if(P.dead||P.fl[i]<1)return;if(i===0&&P.hp>=ST.maxHp-1&&P.hot<=0)return;P.fl[i]--;sfx('pick');if(i===0){P.hot=1.2;P.hotA=ST.maxHp*flaskHeal()/1.2;P.ail.ign=0;}else{P.mot=1.2;P.motA=(ST.rage?50:ST.maxMp*.6)/1.2;P.ail.chill=0;}
  sparks(P.x,1,P.z,i?[[.4,.6,1]]:[[1,.3,.3]],14,2,.6,.1,-1);flaskFx(i);sfx('drink');uFlask(i);ringFx(P.x,P.z,i?0x4a8aff:0xff3a30,.3,1.6,.5);}
 

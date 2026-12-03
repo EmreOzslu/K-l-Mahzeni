@@ -1,4 +1,4 @@
-/* ================= EN20 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) ================= */
+/* ================= EN21 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) ================= */
 Object.assign(EN12D.ui,{
  'MİTİK':'MYTHIC','efsanelerin ötesinden':'from beyond the legends','Ateş başında':'By the fire','Kül simyası':'Ash alchemy',
  "➤ Mahzene inmek için ışık sütunlu Geçit Taşı'na git (haritada ⬇)":'➤ To descend into the crypt, go to the Gate Stone with the pillar of light (⬇ on the map)',

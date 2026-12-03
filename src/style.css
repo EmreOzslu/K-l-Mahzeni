@@ -1772,3 +1772,7 @@ table.sk14{width:100%;font-size:12px;border-collapse:collapse}table.sk14 tr:firs
 #cold14.lo u{background:#6ab0ff}#cold14.lo span{animation:cold14 1s infinite alternate}@keyframes cold14{to{opacity:.35}}#cold14.warm span{filter:sepia(1) saturate(4) hue-rotate(-20deg)}#cold14.hide,#qm14.hide{display:none}
 #qm14{position:fixed;right:max(12px,env(safe-area-inset-right));top:45%;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid #c8b090;background:rgba(20,12,6,.85);font-size:20px}
 #qmw14{position:fixed;right:max(64px,calc(env(safe-area-inset-right) + 64px));top:calc(45% - 70px);z-index:41;display:grid;gap:6px}#qmw14 .btn{min-height:44px;text-align:left}
+/* UI20: basış geri bildirimi + ayar onayı */
+.prs20{filter:brightness(1.35);transform:scale(.96);transition:transform .08s,filter .08s}
+#st20{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);z-index:5;pointer-events:none;opacity:0;padding:5px 12px;border-radius:14px;background:rgba(20,14,8,.94);border:1px solid #c89a50;color:#ffe0a0;font:700 12.5px 'Alegreya Sans',sans-serif;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s,transform .15s}
+#st20.on{opacity:1;transform:translate(-50%,0)}
