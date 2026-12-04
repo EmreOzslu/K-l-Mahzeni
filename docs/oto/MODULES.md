@@ -245,4 +245,4 @@
 | `x/30_son.js` | SON30 · açık kalan küçük işler | 2 |
 | `x/31_net.js` | NET31 · Netlik: ekranın kendi çözünürlüğüne kadar çık, 60 FPS'i bırakmadan | 4 |
 | `x/32_kumanda.js` | KUMANDA32 · Start = menü çekmecesi (envanter değil), çekmece kumandayla da gezilir. | 1 |
-| `x/33_ayar.js` | AYAR33 · Ayarlar: sık kullanılanlar açık, seyrek olanlar her sekmede "Gelişmiş ayarlar" altında; üstte Ana menü düğmesi. | 2 |
+| `x/33_ayar.js` | AYAR33 · Ayarlar: sık kullanılanlar açık, seyrek olanlar her sekmede "Gelişmiş ayarlar" altında; üstte Ana menü düğmesi. | 3 |
