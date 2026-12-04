@@ -5,6 +5,9 @@ Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi no
 ## Alfa 1.4 · Derinlik ve Meydan Okumalar
 
 - **Yol kuralları ⚙** · 48 yükseliş yolunun her biri artık oynayışını değiştiren bir kural getirir: Kan Rahibi canla büyü yapar, Gölge Gezgini taklada görünmez olur ve ilk vuruşu kesin kritiktir, Bariyer İlahı emdiği hasarı bir sonraki vuruşuna ekler, Kudret İlahı kritik yapamaz ama her vuruşu ağırdır… İlahlık, ilk yolun kuralının üstüne ikincisini ekler. Kurallar seçim kartında ve Yükseliş sekmesinde yazar.
+- **Kolaylık** · Tek Menü (**B** / ☰): tüm paneller 4 başlıkta, aramalı; geri düğmesi ve sekme hafızası; ayarlarda arama ve tek tip satırlar; panelde Q/E sekme değiştirir; harcanmamış puan rozetleri; mobilde tam ekran panel ve kaydırarak sekme.
+- **His** · Beceri basışı kaybolmaz (kısa dokunuş yeter); karakter düşmana gövdesiyle değil başıyla bakar; mobilde görüntü daha net; küçük ekranda yeni karakter yaratma düzeni. "Derinleş ya da çık" kesesi kaldırıldı.
+- **Denge** · Ganimet ve altın 30. seviyeye kadar daha kıt, sonra yavaş yavaş açılır; mitik eşya iki kat nadir.
 - **Kalabalık ve sarsıntı** · Düşmanlar artık tek noktada üst üste binmiyor, çevrene dağılıp seni sarıyor. Kamera sarsıntısı rastgele titreme yerine pürüzsüz bir darbe gibi; gücü aynı.
 - **Derinlik paneli 🜂** · Paragon tahtaları ve glifler, Güç Kodeksi (eşsiz etkiyi parçalayıp sakla), tavlama ve 12 kademeli ustalık, beceri dalları, X ile ikinci silah takımı. 6 yeni eşsiz.
 - **Meydan Okumalar 🜄** · Kâbus katları, Çukur, 5 dalgalı sürü savunması, 3 katlık Sınav (Kaos modu), in patronu, Yarık Lordu, şöhret ve hesap geneli heykeller, Kül Seli saatleri, atlas pasifi.
