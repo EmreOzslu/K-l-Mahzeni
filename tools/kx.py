@@ -13,6 +13,8 @@ Bu araç yalnız eşleşmenin çevresini, dosya:satır ile verir; veri dosyalar�
   kx.py m  DESEN                                    modül haritasından eşleşen dosyalar (docs/oto/MODULES.md)
 """
 import os, re, sys, glob, signal
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import srcmap
 signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,7 +25,7 @@ P60 = os.path.join(ROOT, 'docs', 'PROMPTS60.md')
 
 def files(part=None):
     out = []
-    for p in sorted(glob.glob(os.path.join(JS, '*.js'))) + [os.path.join(ROOT, 'src', 'style.css'), os.path.join(ROOT, 'src', 'template.html')]:
+    for p in srcmap.js_modules(ROOT) + srcmap.css_files(ROOT) + [os.path.join(ROOT, 'src', 'template.html')]:
         if os.path.getsize(p) > SKIP_KB * 1024:
             continue
         if part and part not in os.path.basename(p):
@@ -133,7 +135,10 @@ def pkg(a):
 
 def mods(a):
     rx = re.compile(a[0], re.I)
-    for l in open(os.path.join(ROOT, 'docs', 'oto', 'MODULES.md'), encoding='utf-8'):
+    mp = os.path.join(ROOT, 'docs', 'oto', 'MODULES.md')
+    if not os.path.exists(mp):   # izlenmiyor: yerelde üret
+        import build; build.modules_doc()
+    for l in open(mp, encoding='utf-8'):
         if l.startswith('| `') and rx.search(l):
             print(l.rstrip()[:220])
 
@@ -143,7 +148,7 @@ def main():
     if not a or a[0] in ('-h', '--help'):
         print(__doc__); return
     cmd, rest = a[0], a[1:]
-    {'plan': lambda r: print(open(os.path.join(ROOT, 'docs', 'PLAN.md'), encoding='utf-8').read()),
+    {'plan': lambda r: (print(open(os.path.join(ROOT, 'docs', 'PLAN.md'), encoding='utf-8').read()), os.system('python3 ' + os.path.join(ROOT, 'tools', 'plan.py') + ' durum')),
      'g': grep, 'd': define, 's': show, 'pk': pkg, 'm': mods,
      't': lambda r: [print(task(c)) for c in r]}[cmd](rest)
 

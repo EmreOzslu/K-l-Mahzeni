@@ -11,8 +11,8 @@ const tk21=(a,b)=>KEN21?b:a;
 /* ---------- binalar ---------- */
 const KB21=[
  {id:'han',n:'Han',en:'Inn',ic:'🍺',col:0xa88a48,r:[16,3,30,11],door:['s',22,24],sub:'Görevler · Sandık · Panolar',suben:'Quests · Stash · Boards',chim:[18,4.2],floor:0x6a4a30,
-  keeper:{n:'Hancı Şükrü',col:0x5a3a28,skin:0xc09070,c:[23.5,5.0,23.5,9],st:[[21.4,4.8,'shelf',21.4,3.9],[20.9,5.2,'pour',20.4,4.6],[25.6,5.0,'wipe',25.6,6]]},
-  take:[['xs_tav',23.5,6.9],['xs_board',18.2,6.0],['xs_seas',18.2,7.7],['stash',28.3,5.2,'chest',29.3,5.2],['xs_filt',28.3,7.7],['selvi',20.1,9.6,0,21,8.6],['npc3:^Doğan',27.6,9.0,0,27.8,10],
+  keeper:{n:'Hancı Brann',col:0x5a3a28,skin:0xc09070,c:[23.5,5.0,23.5,9],st:[[21.4,4.8,'shelf',21.4,3.9],[20.9,5.2,'pour',20.4,4.6],[25.6,5.0,'wipe',25.6,6]]},
+  take:[['xs_tav',23.5,6.9],['xs_board',18.2,6.0],['xs_seas',18.2,7.7],['stash',28.3,5.2,'chest',29.3,5.2],['xs_filt',28.3,7.7],['selvi',20.1,9.6,0,21,8.6],['npc3:^Dorn',27.6,9.0,0,27.8,10],
    ['npc3:^Sur Komutanı',22.2,8.0,0,21,8.6],['npc3:^Kör Ozan',18.8,9.9,0,17.6,9.4],['npc3:^Yaralı İzci',25.3,8.2,0,26.6,8.4]],
   furn:[['counter',23.5,6.0,6.6],['shelf',23.5,3.95,6],['barrel',20.4,4.6],['barrel',26.6,4.6],['hearth',17.25,9.4,0,'e'],['table',21,8.6],['table',26.6,8.4],['board',17.15,6.0,0,'e'],['board2',17.15,7.7,0,'e'],
    ['desk',29.2,7.7,0,'w'],['maptable',27.8,10.1],['rug',23.5,8.8,3,3.6,0xa88a48],['lantern',23.5,7.8]],
@@ -24,7 +24,7 @@ const KB21=[
   lights:[[5.6,1.0,5.9,0xff5010,2.6,7,1],[9.5,2.6,8,0xffb060,1.1,6,0]]},
  {id:'simya',n:'Simyahane',en:'Alchemist',ic:'⚗',col:0x5e7a5a,r:[33,3,43,11],door:['s',35,36],sub:'İksir · Küre takası',suben:'Potions · Orb trade',chim:[41,4.2],floor:0x3e4a40,
   keeper:{npc:'alch',c:[40.2,8.6,37,10],st:[[39.5,7.2,'stir',38.5,7.2],[38.2,4.7,'shelf',38.2,3.9],[41.6,6.4,'work',42.3,6.4]]},
-  take:[['npc:alch',40.2,8.6],['npc3:^Simyacı Sevda',35.8,6.9,0,38.5,7.2]],
+  take:[['npc:alch',40.2,8.6],['npc3:^Simyacı Ysolt',35.8,6.9,0,38.5,7.2]],
   furn:[['cauldron',38.5,7.2],['potshelf',38.5,3.95,6],['alembic',42.25,6.4,0,'w'],['counter',40.6,9.6,2.6],['barrel',42.3,9.9],['herbs',34.6,4.4]],
   lights:[[38.5,1.0,7.2,0x70ff90,1.6,6,1],[36.2,2.6,9,0xffc070,1.1,6,0]]},
  {id:'muhur',n:'Mühürhane',en:'Sealhouse',ic:'ᚱ',col:0x6a5072,r:[2,15,10,25],door:['e',19,20],sub:'Kodeks · Rünler · Atlas · Ayna',suben:'Codex · Runes · Atlas · Mirror',floor:0x3a3036,
@@ -269,7 +269,7 @@ function build21(z){if(!z||z.k21)return;z.k21=1;z.start={x:23.5,z:24.6};const M=
   const m=new THREE.Mesh(G,sm);m.userData.k21=1;m.userData.dyn17=1;z.group.add(m);}
  /* hancı: yeni NPC */
  const hb=KB21[0].keeper;try{const r=buildRig({rig:'hum',col:hb.col,skin:hb.skin,eye:0x222222,pads:null,cloak:null,hood:null,wpn:null});r.root.position.set(hb.c[0],0,hb.c[1]);r.yaw.rotation.y=Math.atan2(hb.c[2]-hb.c[0],hb.c[3]-hb.c[1]);r.k21keep=1;z.group.add(r.root);z.anim.push({t:'npc',r});r.root.userData.k21=1;
-  K21.inn=r;z.labels.push({x:hb.c[0],y:2.3,z:hb.c[1],t:tk21(hb.n,'Innkeeper Şükrü'),sub:tk21('Han','Inn'),k21:1,inn:1});}catch(e){console.warn('kale21 hancı',e);}}
+  K21.inn=r;z.labels.push({x:hb.c[0],y:2.3,z:hb.c[1],t:tk21(hb.n,'Innkeeper Brann'),sub:tk21('Han','Inn'),k21:1,inn:1});}catch(e){console.warn('kale21 hancı',e);}}
 /* ---------- NPC iş istasyonları ---------- */
 const KS21={spd:0,act:null,hurt:0,T:0};
 function keepers21(z){K21.keep.length=0;for(const b of KB21){const k=b.keeper;if(!k)continue;let r=null;if(k.npc){const it=z.inter.find(i=>i.kind==='npc'&&i.npc===k.npc);if(it)r=rigAt21(z,it.x,it.z,.8);}else r=K21.inn;

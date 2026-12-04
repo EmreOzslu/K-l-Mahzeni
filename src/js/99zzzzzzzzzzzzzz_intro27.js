@@ -13,9 +13,9 @@ const DOCK27={sx:104,ex:56.5,z:64.6,qx:56.5,qz:62.0,plaza:[23.5,27.2]};
 const BCOL27={han:ti27('hardal','mustard'),demir:ti27('pas turuncusu','rust'),simya:ti27('adaçayı yeşili','sage'),muhur:ti27('mor','violet'),carsi:ti27('çivit mavisi','indigo'),talim:ti27('bordo','oxblood')};
 const BTXT27={
  han:ti27('Han. İş arıyorsan önce buraya: görev panosu, sezon panosu, sandığın ve yoldaş kiraladığın taverna.','The Inn. Looking for work? Start here: quest board, season board, your stash and the tavern for companions.'),
- demir:ti27('Demirhane. Ruşen silahını söker, yükseltir, eritir; efsun masası da onun köşesinde. Ganimetin burada değere döner.','The Smithy. Ruşen salvages, upgrades and fuses your gear; the enchanting table is in his corner. Loot turns into worth here.'),
- simya:ti27('Simyahane. İksir dolabın ve küre takası. Nergis\'le pazarlık etme, kaybedersin.','The Alchemist. Potions and orb trading. Don\'t haggle with Nergis, you\'ll lose.'),
- muhur:ti27('Mühürhane. Rünler, Kül haritası, gece aynası, kodeks. Lâl\'e güvenme ama sözünü dinle.','The Sealhouse. Runes, the Ash atlas, the night mirror, the codex. Don\'t trust Lâl, but listen to her.'),
+ demir:ti27('Demirhane. Garrod silahını söker, yükseltir, eritir; efsun masası da onun köşesinde. Ganimetin burada değere döner.','The Smithy. Garrod salvages, upgrades and fuses your gear; the enchanting table is in his corner. Loot turns into worth here.'),
+ simya:ti27('Simyahane. İksir dolabın ve küre takası. Wenna\'yla pazarlık etme, kaybedersin.','The Alchemist. Potions and orb trading. Don\'t haggle with Wenna, you\'ll lose.'),
+ muhur:ti27('Mühürhane. Rünler, Kül haritası, gece aynası, kodeks. Morwen\'e güvenme ama sözünü dinle.','The Sealhouse. Runes, the Ash atlas, the night mirror, the codex. Don\'t trust Morwen, but listen to her.'),
  carsi:ti27('Çarşı. Kumarbaz, şans çarkı, gardırop ve kale ustası. Paran burada akar.','The Bazaar. Gambler, wheel of fortune, wardrobe and the keep master. Your money flows here.'),
  talim:ti27('Talimhane ve ahır. Kuklaya vurup hasarını ölç, binek al, kardeşlik sancağını kaldır.','Barracks and stable. Test your damage on the dummy, get a mount, raise a clan banner.')};
 function hex27(c){return '#'+(c>>>0).toString(16).padStart(6,'0');}

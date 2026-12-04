@@ -4,7 +4,9 @@ hangi sırayla sardığını (const _x=fn; fn=function(){..._x..}) listeler. Ç�
 Ayrıca sarmalamadan üzerine yazılan (önceki sarmalayıcıları silen) atamaları uyarı olarak işaretler."""
 import re, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-files = sorted((ROOT / 'src' / 'js').glob('*.js'))
+import sys; sys.path.insert(0, str(ROOT / 'tools'))
+import srcmap
+files = [pathlib.Path(p) for p in srcmap.js_modules(str(ROOT))]
 defs, wraps, over = {}, collections.defaultdict(list), collections.defaultdict(list)
 ons = collections.defaultdict(list)
 ONRE = re.compile(r"\bON\.add\(\s*'(\w+)'(?:[\s\S]{0,4000}?),\s*(-?[\d.]+)\s*,\s*'([\w$-]+)'\s*\)")

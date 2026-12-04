@@ -17,6 +17,9 @@ arka planda kademeli yükler. --single çıktısı her şeyi base64 olarak için
 """
 import glob, hashlib, os, re, subprocess, sys, tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import srcmap
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC, VENDOR, OUT = (os.path.join(ROOT, p) for p in ('src', 'vendor/three-r147', 'index.html'))
 
@@ -27,7 +30,11 @@ def read(p):
 
 
 def modules():
-    return sorted(glob.glob(os.path.join(SRC, 'js', '[0-9]*.js')), key=os.path.basename)
+    return srcmap.js_modules(ROOT)
+
+
+def css_text():
+    return '\n'.join(read(f) for f in srcmap.css_files(ROOT))
 
 
 AUDIO_MODULES = ('01b_samples.js', '01c_eleven.js', '58_sfx2.js', '59_music.js', '59b_bossmusic.js')
@@ -71,7 +78,7 @@ def vendor_script(m):
 def build(single=False):
     written = set()
     js = '\n'.join(read(f) if single else externalize(os.path.basename(f), read(f), written) for f in modules())
-    html = read(os.path.join(SRC, 'template.html')).replace('/*CSS*/', read(os.path.join(SRC, 'style.css'))).replace('/*JS*/', js)
+    html = read(os.path.join(SRC, 'template.html')).replace('/*CSS*/', css_text()).replace('/*JS*/', js)
     html = re.sub(r'<script src="([^"]+)"[^>]*></script>', vendor_script, html)
     if 'src="https' in html:
         sys.exit('hata: gömülmemiş harici betik kaldı')
@@ -94,15 +101,15 @@ def changelog():
 
 
 def css_check():
-    css = read(os.path.join(SRC, 'style.css'))
+    css = css_text()
     body = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     depth = 0
     for ch in body:
         depth += (ch == '{') - (ch == '}')
         if depth < 0:
-            sys.exit('hata: style.css içinde fazladan }')
+            sys.exit('hata: CSS (style.css + src/css) içinde fazladan }')
     if depth:
-        sys.exit(f'hata: style.css içinde {depth} kapanmamış {{')
+        sys.exit(f'hata: CSS (style.css + src/css) içinde {depth} kapanmamış {{')
 
 
 def dup_check(js):
@@ -114,6 +121,17 @@ def dup_check(js):
             if n in seen and seen[n] != os.path.basename(f):
                 sys.exit(f'hata: {n} hem {seen[n]} hem {os.path.basename(f)} içinde tanımlı')
             seen[n] = os.path.basename(f)
+    # Aynı üst düzey function adı iki dosyada: sonraki sessizce öncekini ezer. Eski iki kayıt bilinen/kabul edilmiş.
+    LEGACY = {'pay', 'fmtN'}
+    fseen = {}
+    for f in modules():
+        if os.path.basename(f) in AUDIO_MODULES:
+            continue
+        for m in re.finditer(r'^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(', read(f), re.M):
+            n = m.group(1)
+            if n in fseen and fseen[n] != f and n not in LEGACY:
+                sys.exit(f'hata: function {n} hem {os.path.relpath(fseen[n], SRC)} hem {os.path.relpath(f, SRC)} içinde tanımlı (sonraki sessizce ezer; yeniden adlandır ya da sarmala)')
+            fseen.setdefault(n, f)
 
 
 GROUPS = [
@@ -121,6 +139,7 @@ GROUPS = [
     (6, 12, 'Dünya, savaş, olaylar, arayüz, ana döngü, girdi, online'),
     (13, 68, 'İçerik ve sistem paketleri (eklendikleri sırayla)'),
     (69, 99, 'Alfa dönemi: performans, hesap, ön yüz, biyomlar, mobil, online, 1.0 modülleri'),
+    (1000, 1000, 'Yeni modüller: src/js/x/ (sonek numarasına göre, eskilerden sonra yüklenir)'),
 ]
 
 
@@ -134,6 +153,9 @@ def modules_doc():
         title = re.sub(r'\s+', ' ', m.group(1)).strip(' =·') if m else ''
         num = int(re.match(r'\d+', name).group())
         kb = os.path.getsize(f) // 1024
+        if srcmap.is_new(f):
+            name = 'x/' + name
+            num = 1000
         g = next(g for g in GROUPS if g[0] <= num <= g[1])
         rows[g].append(f'| `{name}` | {title.replace("|", "/")} | {kb} |')
     out = ['# Modül haritası', '',
