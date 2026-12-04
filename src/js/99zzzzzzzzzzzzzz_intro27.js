@@ -8,7 +8,7 @@
 PERSIST.push('intro27');
 const IN27={on:false,st:0,t:0,step:0,ship:null,guide:null,fc:null,cam:null,zoom:1,done:null,cap:null,wait:0,auto:0,path:null,pi:0,gx:0,gz:0,gs:0,legend:false};
 const EN27i=typeof LANG12!=='undefined'&&LANG12==='en';const ti27=(a,b)=>EN27i?b:a;
-const DOCK27={sx:84,ex:56.5,z:64.6,qx:56.5,qz:62.0,plaza:[23.5,27.2]};
+const DOCK27={sx:73,ex:56.5,z:64.6,qx:56.5,qz:62.0,plaza:[23.5,27.2]};
 /* renk adları (KB21.col) */
 const BCOL27={han:ti27('hardal','mustard'),demir:ti27('pas turuncusu','rust'),simya:ti27('adaçayı yeşili','sage'),muhur:ti27('mor','violet'),carsi:ti27('çivit mavisi','indigo'),talim:ti27('bordo','oxblood')};
 const BTXT27={
@@ -35,7 +35,7 @@ function guide27(z,x,y){if(IN27.guide&&IN27.guide.root.parent)return IN27.guide;
  r.root.position.set(x,0,y);r.root.userData.k21=1;r.root.userData.dyn17=1;z.group.add(r.root);z.anim.push({t:'npc',r});IN27.guide=r;return r;}
 function gWalk27(x,y){const r=IN27.guide;if(!r)return;IN27.gx=x;IN27.gz=y;const p=r.root.position;try{IN27.path=astar(p.x,p.z,x,y);}catch(_){IN27.path=null;}IN27.pi=0;if(!IN27.path||!IN27.path.length)IN27.path=[{x,z:y}];}
 function gTick27(dt){const r=IN27.guide;if(!r)return;const p=r.root.position,L=IN27.path;r.root.position.y=IN27.gy||0;
- if(L&&IN27.pi<L.length){const w=L[IN27.pi];const dx=w.x-p.x,dz=w.z-p.z,d=Math.hypot(dx,dz);if(d<.25){IN27.pi++;}else{const st=Math.min(d,2.6*dt);p.x+=dx/d*st;p.z+=dz/d*st;r.w21=2.6;r.yaw.rotation.y=lerpAng21(r.yaw.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*8));}}
+ if(L&&IN27.pi<L.length&&!(IN27.on&&IN27.step===3&&Math.hypot(P.x-p.x,P.z-p.z)>4)){const w=L[IN27.pi];const dx=w.x-p.x,dz=w.z-p.z,d=Math.hypot(dx,dz);if(d<.25){IN27.pi++;}else{const st=Math.min(d,2.6*dt);p.x+=dx/d*st;p.z+=dz/d*st;r.w21=2.6;r.yaw.rotation.y=lerpAng21(r.yaw.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*8));}}
  else{r.w21=0;if(IN27.look){r.yaw.rotation.y=lerpAng21(r.yaw.rotation.y,Math.atan2(IN27.look[0]-p.x,IN27.look[1]-p.z),Math.min(1,dt*5));}}}
 function gIdle27(){const L=IN27.path;return!L||IN27.pi>=L.length;}
 /* ---------- arayüz ---------- */
@@ -49,26 +49,26 @@ const NAR27=ti27('Anlatıcı','Narrator'),GD27=ti27('Rehber Yaren','Guide Yaren'
 function intro27Start(done){const z=TOWN;if(!z||IN27.on)return false;IN27.on=true;IN27.done=done||null;IN27.step=0;IN27.t=0;IN27.wait=0;P.intro27=1;P.prolog10=1;
  try{closePanel();}catch(_){}try{DLG.q.length=0;}catch(_){}
  if(Z!==TOWN)try{switchZone(TOWN,{x:DOCK27.qx,z:DOCK27.qz});}catch(_){}
- ship27(z);IN27.ship.position.x=DOCK27.sx;guide27(z,DOCK27.sx-1.2,DOCK27.z+.2);IN27.gy=.66;IN27.path=null;
- P.x=DOCK27.sx+1;P.z=DOCK27.z;P.face=-Math.PI/2;CLK.kind=null;IN27.fc={x:DOCK27.sx-6,z:DOCK27.z-2};IN27.zoom=cam.zoomT||1;cam.zoomT=.85;
+ ship27(z);IN27.ship.position.x=DOCK27.sx;guide27(z,DOCK27.sx-1.3,DOCK27.z+.2);IN27.gy=.66;IN27.path=null;
+ P.x=DOCK27.sx+1;P.z=DOCK27.z;P.face=-Math.PI/2;CLK.kind=null;IN27.fc={x:DOCK27.sx-1,z:DOCK27.z-2.2};IN27.zoom=cam.zoomT||1;cam.zoomT=1.3;
  hideHud27(true);ui27();const f=fadeEl21();f.className='on';f.style.transition='';f.style.opacity='1';setTimeout(()=>{f.style.transition='opacity 1.6s';f.style.opacity='0';setTimeout(()=>{f.className='';f.style.transition='';},1700);},60);
  try{sfx('bell');}catch(_){}return true;}
 /* adımlar: her biri ilk karede kurulur (s.go), bitince sıradakine geçilir */
 const STEPS27=[
  {go(){cap27(NAR27,ti27('Kül Denizi\'nin öbür yakasında bir söylenti dolaşıyor: Kül Kalesi\'nin ortasında dibi olmayan bir kuyu açılmış.','Across the Ash Sea a rumour spreads: a bottomless well has opened in the heart of the Ash Keep.'),null,6);},
-  tick(dt,k){IN27.ship.position.x=lerp(DOCK27.sx,DOCK27.ex,1-(1-k)*(1-k));},dur:7},
+  tick(dt,k){IN27.ship.position.x=lerp(DOCK27.sx,DOCK27.ex,1-(1-k)*(1-k));IN27.fc={x:IN27.ship.position.x-1,z:DOCK27.z-2.2};const g=IN27.guide;if(g){g.root.position.x=IN27.ship.position.x-1.3;g.root.position.z=DOCK27.z+.2;g.yaw.rotation.y=-Math.PI/2;}},dur:7},
  {go(){cap27(NAR27,ti27('Sen de duydun. Ve geldin.','You heard it too. And you came.'),null,2.8);},tick(){},dur:2.8},
  {go(){cap27(GD27,ti27('Hoş geldin, yabancı. Ben Yaren; kuyuyu görmeye gelenleri karşılarım. Gelen çok, dönen az. Benimle yürü, şehri göstereyim.','Welcome, stranger. I\'m Yaren; I meet those who come to see the well. Many come, few return. Walk with me, I\'ll show you the town.'),0x3e5a5a);
   IN27.gy=0;const r=IN27.guide;r.root.position.set(DOCK27.qx-.6,0,DOCK27.qz+.2);IN27.look=[P.x,P.z];},tick(){},dur:0},
- {go(){/* iskeleden in, meydana yürü */P.x=DOCK27.qx;P.z=DOCK27.qz+.4;const[px,pz]=DOCK27.plaza;gWalk27(px-.9,pz-.3);IN27.look=null;
+ {go(){/* iskeleden in, meydana yürü */P.x=DOCK27.qx;P.z=DOCK27.qz+.4;const[px,pz]=DOCK27.plaza;gWalk27(px-.9,pz-.3);IN27.look=null;cam.zoomT=1.05;
    cap27(GD27,ti27('Burası eskiden maden kasabasıydı. Kuyu açılınca her şey onun çevresine dizildi: altı bina, altı iş.','This used to be a mining town. When the well opened, everything gathered around it: six buildings, six trades.'),0x3e5a5a,6);},
   tick(dt){const r=IN27.guide;if(!r)return;const p=r.root.position;IN27.fc={x:(P.x+p.x)/2,z:(P.z+p.z)/2};
    IN27.ft=(IN27.ft||0)-dt;if(IN27.ft<=0){IN27.ft=.35;const d=Math.hypot(P.x-p.x,P.z-p.z);if(d>1.6){CLK.kind='move';setGoal(p.x+(P.x-p.x)/d*1.2,p.z+(P.z-p.z)/d*1.2);}}},
-  done(){return gIdle27()&&IN27.wait<=0;},dur:70},
- ...['han','demir','simya','muhur','carsi','talim'].map(id=>({go(){const b=b27(id);if(!b){IN27.skipStep=1;return;}const[cx,cz]=bc27(id),[dx,dz]=door27(id);IN27.fc={x:cx*.6+dx*.4,z:cz*.6+dz*.4};IN27.look=[dx,dz];CLK.kind=null;
+  done(){return gIdle27()&&IN27.wait<=0;},dur:45},
+ ...['han','demir','simya','muhur','carsi','talim'].map(id=>({go(){const b=b27(id);if(!b){IN27.skipStep=1;return;}{const[px,pz]=DOCK27.plaza;if(Math.hypot(P.x-px,P.z-pz)>3){P.x=px;P.z=pz;}const g=IN27.guide;if(g&&Math.hypot(g.root.position.x-px,g.root.position.z-pz)>3){g.root.position.set(px-.9,0,pz-.3);IN27.path=null;}}const[cx,cz]=bc27(id),[dx,dz]=door27(id);IN27.fc={x:cx*.5+dx*.5,z:cz*.5+dz*.5+2.2};cam.zoomT=1.5;IN27.look=[dx,dz];CLK.kind=null;
    try{ringFx(dx,dz,b.col,.4,2.6,1.6);flashFx(dx,1.2,dz,b.col,2.5,.8);}catch(_){}
    cap27(`${b.ic} ${EN27i?b.en:b.n} · ${BCOL27[id]}`,BTXT27[id],b.col);},tick(dt){IN27.pt=(IN27.pt||0)+dt;if(IN27.pt>1.1){IN27.pt=0;const[dx,dz]=door27(id),b=b27(id);try{ringFx(dx,dz,b.col,.4,2.2,1.0);}catch(_){}}},dur:0})),
- {go(){IN27.fc={x:K21.cx,z:K21.cz};IN27.look=[K21.cx,K21.cz];cap27(GD27,ti27('Ve kuyu. Kafes seni aşağı indirir; ne kadar derine inersen o kadar az kişi geri gelir. Hazır olunca kafese bin.','And the well. The cage takes you down; the deeper you go, the fewer come back. Step into the cage when you\'re ready.'),0x3e5a5a);
+ {go(){IN27.fc={x:K21.cx,z:K21.cz+1.5};cam.zoomT=1.15;IN27.look=[K21.cx,K21.cz];cap27(GD27,ti27('Ve kuyu. Kafes seni aşağı indirir; ne kadar derine inersen o kadar az kişi geri gelir. Hazır olunca kafese bin.','And the well. The cage takes you down; the deeper you go, the fewer come back. Step into the cage when you\'re ready.'),0x3e5a5a);
    try{ringFx(K21.cx,K21.cz,0xff7a30,.6,3.4,1.4);}catch(_){}},tick(){},dur:0},
  {go(){IN27.fc=null;legend27();},tick(){},done(){return!IN27.legend;},dur:600}];
 function step27(dt){const S=STEPS27[IN27.step];if(!S){end27();return;}
@@ -108,9 +108,9 @@ proStart10=function(){if(!P)return;P.prolog10=1;if(!P.intro27&&MODE==='play'&&!(
 {const _sy=say;say=function(name,lines){if(IN27.eatSay&&name==='Demirci Ozan'){IN27.eatSay=0;return;}return _sy.apply(this,arguments);};}
 {const _sg=startGame;startGame=function(p,fresh){if(fresh)IN27.eatSay=1;return _sg.apply(this,arguments);};}
 {const st=document.createElement('style');st.textContent=`
-body.cin27>*:not(canvas):not(#cin27):not(#labels):not(#k21fade):not(script):not(style):not(#rcO){visibility:hidden!important}
+body.cin27>*:not(#wrap):not(canvas):not(#cin27):not(#labels):not(#k21fade):not(script):not(style):not(#rcO),body.cin27 #wrap>*:not(canvas):not(#labels):not(#k21fade){visibility:hidden!important}
 #cin27{position:fixed;inset:0;z-index:55;pointer-events:none}#cin27>i{position:absolute;left:0;right:0;height:9vh;background:#000;transition:height .8s}#cin27>.t{top:0}#cin27>.b{bottom:0}
-#cin27 .sk{position:absolute;right:14px;top:calc(9vh + 10px);pointer-events:auto;background:#0009;color:#d8c8a8;border:1px solid #6a5a44;border-radius:6px;padding:6px 12px;font:13px inherit;cursor:pointer}
+#cin27 .sk{position:absolute;width:auto;height:auto;min-width:0;right:14px;top:calc(9vh + 10px);pointer-events:auto;background:#0009;color:#d8c8a8;border:1px solid #6a5a44;border-radius:6px;padding:6px 12px;font:13px inherit;cursor:pointer}
 #cin27 .cap{position:absolute;left:50%;bottom:calc(9vh + 18px);transform:translateX(-50%);width:min(92vw,620px);pointer-events:auto;cursor:pointer;background:linear-gradient(#1e1812ee,#140f0bee);border:1px solid #6a5434;border-radius:10px;padding:12px 16px;color:#e8dcc4;opacity:0;transition:opacity .4s}
 #cin27 .cap.in{opacity:1}#cin27 .cap b{display:flex;align-items:center;gap:8px;color:#e0b878;font-size:14px;letter-spacing:.04em}#cin27 .cap em,.lg27 em{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #0008;box-shadow:0 0 0 1px #d8c09055;flex:none}
 #cin27 .cap p{margin:6px 0 2px;font-size:15px;line-height:1.45;font-style:italic}#cin27 .cap small{float:right;color:#8a7a62;font-size:10px}
