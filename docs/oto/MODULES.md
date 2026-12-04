@@ -207,7 +207,7 @@
 | `99zzzzzz_yol18.js` | Yükseliş Yolları (48 yol): her sınıfa 6 yol · Sv 50'de 2 yoldan biri, Sv 100'de seçilen yola bağlı 2 ilahlıktan biri | 49 |
 | `99zzzzzz_yolk20.js` | YOLK20 · Alfa 1.5 · Yol kuralları: 48 yükseliş yolunun her biri oynanışın bir kuralını değiştirir (yüzde bonus değil). | 24 |
 | `99zzzzzz_zkdx19.js` | KDX19 · Kodex'te Uyanış (Sv 50 yol) ve İlahi Uyanış (Sv 100 ilahlık) | 2 |
-| `99zzzzzzz_cls17.js` | Sınıf kimliği (CLS17): her sınıf uzaktan, siluetinden tanınsın | 14 |
+| `99zzzzzzz_cls17.js` | Sınıf kimliği (CLS17): her sınıf uzaktan, siluetinden tanınsın | 17 |
 | `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 25 |
 | `99zzzzzzz_hud16.js` | HUD16 · HUD yerleşim çözücü + kararlılık (2026-12-03) | 5 |
 | `99zzzzzzz_mmic16.js` | MMIC16 · Minimapte NPC simgeleri (2026-12-03, Emre isteği) | 2 |

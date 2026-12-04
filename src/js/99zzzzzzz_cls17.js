@@ -81,7 +81,7 @@ XTICK.push(dt=>{
  if(p.ring){const g=p.ring;g.visible=!!dead;if(dead){const gy=typeof gY10==='function'?gY10(P.x,P.z):0;g.position.set(P.x,gy+.03,P.z);g.rotation.y+=dt*(A.ring==='rune'?.6:.25);g.material.opacity=A.ro*(.35+.65*cb)*(A.ring==='rune'?(.75+.25*Math.sin(T*2.5)):1);}}
  /* Y4: ruh hasadı */
  for(const q of p.souls){if(q.t<0)continue;q.t+=dt/q.dur;const s=q.s;
-  if(q.t>=1||P.dead){q.t=-1;s.visible=false;if(!P.dead)try{spr13('ember',P.x,y0+1.1,P.z,.7,.3,{col:A.hand,gr:1.4});}catch(e){}continue;}
+  if(q.t>=1||P.dead){q.t=-1;s.visible=false;if(!P.dead)try{snd17('soul',.5);spr13('ember',P.x,y0+1.1,P.z,.7,.3,{col:A.hand,gr:1.4});}catch(e){}continue;}
   const k=q.t,e=k*k*(3-2*k),hx=P.x,hz=P.z,hy=y0+1.1;
   s.position.set(q.x+(hx-q.x)*e+q.sx*Math.sin(k*Math.PI),q.y+(hy-q.y)*e+Math.sin(k*Math.PI)*1.2,q.z+(hz-q.z)*e+q.sz*Math.sin(k*Math.PI));
   s.material.opacity=k<.12?k/.12*.95:.95;s.scale.setScalar(.34*(1-.4*k));}
@@ -90,8 +90,8 @@ function cls17Hide(){const p=CLS17.pool;if(!p||p.hid)return;p.sp.forEach(s=>s.vi
 
 /* ---- Y3: saldırı imzası (elde sınıfa özel kısa patlama) ---- */
 XTICK.push(()=>{
- if(!CLS17.on||LOW||typeof P==='undefined'||!P||!P.rig||!P.act||MODE!=='play'||P.actStamp===CLS17.stamp)return;
- CLS17.stamp=P.actStamp;const A=CLS17.A[P.cls];if(!A||!FX13.on)return;
+ if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||!P.act||MODE!=='play'||P.actStamp===CLS17.stamp)return;
+ CLS17.stamp=P.actStamp;snd17(P.cls+'_atk',.55);const A=CLS17.A[P.cls];if(LOW||!A||!FX13.on)return;
  try{const r=P.rig,h=(P.cls==='rahip'||P.cls==='rahibe'||P.cls==='cadi')?r.handL:r.handR;h.getWorldPosition(CLS17.v);const v=CLS17.v;
   if(P.cls==='rahip'){spr13('dsmoke',v.x,v.y,v.z,.9,.5,{col:0x10301c,op:.8,gr:1.2,up:.6});spr13('ember',v.x,v.y,v.z,.6,.3,{col:A.hand,gr:1.6});}
   else if(P.cls==='rahibe'){spr13('dsmoke',v.x,v.y,v.z,.7,.45,{col:0x2a1840,op:.6,gr:1.1,up:.5});spr13('ember',v.x,v.y,v.z,.5,.28,{col:A.hand,gr:1.5});}
@@ -147,11 +147,38 @@ XTICK.push(dt=>{if(CH17.t>0)CH17.t-=dt;});/* zincir penceresi oyun zamanıyla (y
 /* 91_rig10'un genel kombo bükmesi (ayna/ek eğim) bu animasyonlara karışmasın */
 {const _ar=animRig;animRig=function(r,dt,s){if(s&&typeof s.act==='string'&&s.act.charCodeAt(0)===99&&s.act.startsWith('c17_')&&typeof P!=='undefined'&&P&&r===P.rig){r.cbS10=P.actStamp;r.cb10=0;}return _ar.apply(this,arguments);};}
 /* bitirici (3.) vuruş efekti, darbe anında bir kez */
-XTICK.push(()=>{if(!CLS17.on||LOW||!FX13.on||typeof P==='undefined'||!P||!P.rig||!P.act||CH17.fx||!P.act.startsWith('c17_')||!P.act.endsWith('_2'))return;
- if(P.actT/Math.max(.01,P.actDur)<.4)return;CH17.fx=1;
+XTICK.push(()=>{if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||!P.act||CH17.fx||!P.act.startsWith('c17_')||!P.act.endsWith('_2'))return;
+ if(P.actT/Math.max(.01,P.actDur)<.4)return;CH17.fx=1;snd17(P.cls+'_fin',.8);if(LOW||!FX13.on)return;
  try{const fx=P.x+Math.sin(P.face)*1.1,fz=P.z+Math.cos(P.face)*1.1,A=CLS17.A[P.cls]||{};
   if(P.cls==='rahip'){spr13('dsmoke',fx,.4,fz,1.8,.7,{col:0x0c2014,op:.85,gr:1,up:.5});spr13('ember',fx,.5,fz,1.1,.4,{col:A.hand,gr:1.8});decal13('rune',fx,fz,2.2,4,{col:0x3aff90,op:.5,spin:1.2});}
   else if(P.cls==='cadi'){spr13('bolt',P.x+Math.sin(P.face)*.7,1.5,P.z+Math.cos(P.face)*.7,1.4,.3,{col:A.hand,gr:.9});spr13('rune',P.x,1.2,P.z,1.6,.45,{col:0x7fb8ff,gr:1});}
   else if(P.cls==='sovalye'){spr13('smoke',fx,.3,fz,1.6,.6,{gr:1.2,up:.3,op:.7});spr13('ember',fx,.4,fz,1,.35,{col:A.hand,gr:1.6});try{shake(.18);}catch(e){}}
   else spr13('ember',P.x,1.2,P.z,.7,.3,{col:A.hand,gr:1.3});
  }catch(e){}});
+
+/* ================= Y6 · Sınıf ses imzaları (SX2 sentezi; dosya yok, ilk çalışta üretilip önbelleğe alınır) =================
+   _atk: her saldırı/beceri başında, mevcut sesin üstüne ince katman · _fin: zincirin bitirici vuruşu · soul: ruh kahramana ulaşınca
+   Karakter yaratmada sınıf kartı seçilince o sınıfın imzası çalar. Ses kapalıysa (SET.sound) SX2 hiçbir şey yapmaz. */
+Object.assign(SX2.P,{
+ rahip_atk:[{w:2,f:190,r:-1.1,vd:.035,vs:7,a:.03,s:.05,d:.3,v:.13},{w:3,a:.05,s:.05,d:.26,v:.12,lp:.96},{w:2,f:523,a:.02,s:.04,d:.38,v:.04},{w:2,f:554,a:.02,s:.04,d:.38,v:.04}],
+ rahip_fin:[{w:2,f:72,r:-.5,a:.002,s:.1,d:.7,v:.42},{w:0,duty:.2,f:55,a:.002,s:.05,d:.5,v:.1,lp:.8},{w:3,a:.002,s:.03,d:.4,v:.16,lp:.95},{w:2,f:880,vd:.006,vs:5,a:.08,s:.1,d:.7,v:.04,del:.05},{w:2,f:932,vd:.006,vs:5.5,a:.08,s:.1,d:.7,v:.035,del:.05}],
+ soul:[{w:2,f:380,r:2,vd:.02,vs:9,a:.05,s:.05,d:.33,v:.1},{w:2,f:760,r:2,a:.05,s:.03,d:.28,v:.05,del:.05},{w:3,a:.06,s:.04,d:.26,v:.07,lp:.97}],
+ cadi_atk:[{w:0,duty:.25,f:1400,r:-2.5,a:.001,s:.01,d:.12,v:.07,lp:.5},{w:2,f:2200,r:-1,a:.001,s:.01,d:.15,v:.06},{w:3,a:.001,s:.004,d:.06,v:.06,lp:.6}],
+ cadi_fin:[{w:3,a:.001,s:.02,d:.25,v:.3,lp:.3},{w:3,a:.01,s:.1,d:.9,v:.24,lp:.97,del:.03},{w:2,f:1760,a:.004,s:.03,d:.6,v:.05},{w:2,f:2637,a:.004,s:.03,d:.6,v:.04,del:.06}],
+ sovalye_atk:[{w:3,a:.04,s:.03,d:.15,v:.2,lp:.9},{w:1,f:110,r:-1,a:.01,s:.02,d:.12,v:.07,lp:.85}],
+ sovalye_fin:[{w:2,f:95,r:-1.4,a:.002,s:.04,d:.3,v:.5},{w:3,a:.001,s:.01,d:.14,v:.22,lp:.92},{w:0,duty:.4,f:620,a:.001,s:.01,d:.5,v:.06,lp:.3},{w:0,duty:.4,f:932,a:.001,s:.01,d:.45,v:.045,lp:.3}],
+ avci_atk:[{w:1,f:220,r:-.3,a:.001,s:.01,d:.18,v:.1,lp:.4},{w:3,a:.001,s:.005,d:.05,v:.05,lp:.5}],
+ avci_fin:[{w:1,f:200,r:-.3,a:.001,s:.01,d:.2,v:.11,lp:.4},{w:2,f:1800,r:-1.2,a:.01,s:.02,d:.25,v:.05,del:.03}],
+ arbalet_atk:[{w:0,duty:.1,f:900,a:.001,s:.003,d:.03,v:.1},{w:3,a:.001,s:.005,d:.1,v:.2,lp:.85,del:.02},{w:2,f:120,r:-2,a:.001,s:.01,d:.15,v:.2,del:.02}],
+ arbalet_fin:[{w:3,a:.001,s:.02,d:.45,v:.4,lp:.92},{w:2,f:60,r:-1,a:.002,s:.04,d:.4,v:.35}],
+ rahibe_atk:[{w:2,f:1046,a:.004,s:.03,d:.4,v:.05},{w:2,f:1568,a:.004,s:.03,d:.35,v:.035,del:.03},{w:3,a:.02,s:.03,d:.15,v:.08,lp:.95}],
+ bekci_atk:[{w:3,a:.001,s:.01,d:.04,v:.12,lp:.3},{w:3,a:.001,s:.01,d:.04,v:.1,lp:.3,del:.05},{w:3,a:.001,s:.01,d:.05,v:.09,lp:.3,del:.1},{w:0,duty:.3,f:300,r:-2,a:.001,s:.01,d:.1,v:.05,lp:.6}],
+ dansci_atk:[{w:2,f:2093,vd:.01,vs:12,a:.002,s:.02,d:.35,v:.05},{w:3,a:.001,s:.005,d:.05,v:.06,lp:.7}]});
+function snd17(k,v){try{if(SX2.P[k])SX2.play(k,v);}catch(e){}}
+/* karakter yaratma: sınıf kartı seçilince imza */
+document.addEventListener('click',ev=>{try{const b=ev.target&&ev.target.closest&&ev.target.closest('#clsCards [data-cls]');if(!b)return;const c=b.dataset.cls;snd17(c+(SX2.P[c+'_fin']?'_fin':'_atk'),.7);}catch(e){}});
+/* ısıtma: ilk çalışta üretim (≤55 ms) savaşta takılma yapmasın; zindan dışındayken 0,7 sn'de bir tek ses önceden üretilir */
+XTICK.push(dt=>{if(!AU.ctx||!P||CLS17.warm===P.cls)return;CLS17.wt=(CLS17.wt||0)-dt;if(CLS17.wt>0)return;CLS17.wt=.7;
+ if(typeof inDungeon==='function'&&inDungeon())return;
+ const k=[P.cls+'_atk',P.cls+'_fin','soul'].find(k=>SX2.P[k]&&!SX2.buf[k]);if(!k){CLS17.warm=P.cls;return;}
+ try{SX2.buf[k]=SX2.gen(k);}catch(e){CLS17.warm=P.cls;}});
