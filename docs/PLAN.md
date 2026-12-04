@@ -59,6 +59,7 @@ Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı i�
 | DI1–DI6 Diablo Immortal esinli | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md` |
 | RK17 Dünya Kademesi, Rekabet, Derinlik Puanı · denge (Mahzen 1–3 %25 yavaş) · envanter/öncelikli hedef düzeltmesi | `86bba8b` `d65cdf6` `d61aa8a` | |
 | YOL18 · 48 yükseliş yolu + Alfa 1.3 paketi + KDX19 Kodex uyanışları | `4a92980` `318480b` `d83b681` `a5f8880` | kartlar `assets/ui/paths/`; 🟡 4 kişilik partide uzak iskelet ~41 çağrı/kişi |
+| YOLK20 · yol kuralları (48 yol oynanış kuralı) | yolk20 | `99zzzzzz_yolk20.js`; dealHit/enemyHitPlayer/doRoll/useSkill/killEnemy/payCost/playerDie kancaları; kurallar YK20 tablosunda (TR+EN). 🟡 denge gerçek oyunda izlenecek |
 | Mobil HUD sadeleştirme · eski vektör ikonlar kapalı · İngilizce (kısmi) | `5f8589b` `457d18c` `bfe81cd` `9589d51` | |
 | H15 HUD yerleşim çözücü (`99zzzzzzz_hud16.js`) | `0582dce` `fb9bfa2` | çakışan HUD öğeleri itilir (0,05 ms/kare), menü odağı (hata 9). Test `python3 tools/hud.py` (7 ekran) |
 | MMIC16 minimap NPC simgeleri (`99zzzzzzz_mmic16.js`) | `fb9bfa2` | kasabada uzak etiket simgesi minimapte de |
