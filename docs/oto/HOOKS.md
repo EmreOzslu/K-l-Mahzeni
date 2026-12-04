@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-246 fonksiyon sarılıyor, toplam 940 sarmalayıcı.
+246 fonksiyon sarılıyor, toplam 941 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -168,6 +168,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `buildTown` | 10_main.js | 2 | 99zzz_body12 → 99zzzzzzzzzzzzz_kale21 |
 | `proGate10` | 99k_prolog10.js | 2 | 99zzz_content12 → 99zzz_v12 |
 | `boltFx` | 03_engine.js | 2 | 99zzz_fx13 → 99zzz_v12 |
+| `disposeZone` | 10_main.js | 2 | 99zzz_perf12 → 33_ayar |
 | `dprBase10` | 69_fps.js | 2 | 99zzz_rk17 → 31_net |
 | `netRevived` | 13_content.js | 2 | 99zzz_snd12 → 99zzzzzz_fix16 |
 | `addFx` | 03_engine.js | 2 | 99zzzzzz_r2 → 99zzzzzz_r4b |
@@ -248,7 +249,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `zoneKey` | 12_net.js | 1 | 99zzz_net12 |
 | `enterDir10` | 99t_world10.js | 1 | 99zzz_net12 |
 | `accPanelRender` | 73_front.js | 1 | 99zzz_net12 |
-| `disposeZone` | 10_main.js | 1 | 99zzz_perf12 |
 | `clothTex` | 01_util.js | 1 | 99zzz_perf12 |
 | `dmusWant` | 59_music.js | 1 | 99zzz_snd12 |
 | `hMat` | 23_hero.js | 1 | 99zzz_tex12 |
