@@ -1,4 +1,4 @@
-/* UP19 · Alfa 1.3.1 · Dokuya dokunmayan iki his iyileştirmesi (GITHUB_ADAYLAR / ALFA13 çekme planından ayıklandı)
+/* UP19 · Alfa 1.4 · Dokuya dokunmayan iki his iyileştirmesi (GITHUB_ADAYLAR / ALFA13 çekme planından ayıklandı)
  1) Kalabalık ayrışması: düşmanlar artık tek noktaya yığılıp üst üste binmiyor; oyuncunun çevresine dağılıp sarıyorlar.
     Sabit dizili ızgara karması (Int32Array, kare başına sıfır ayırma), duvar çarpışması moveEnt ile korunur, boss itilmez itar.
     Yalnız ev sahibi/tek oyuncu çalıştırır (istemcide düşman konumu ağdan gelir). FGOV.lv>=2 veya LOW: 2 karede bir.

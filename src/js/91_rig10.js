@@ -58,7 +58,7 @@ function sm10(r,k,target,rate,dt){const a=r.ax10;const cur=a[k]==null?target:a[k
  if(idle>0){r.armR.rotation.x+=(st.aR||0)*idle;r.armL.rotation.x+=(st.aL||0)*idle;r.armL.rotation.z+=(st.aLz||0)*idle;r.armR.rotation.z+=(st.aRz||0)*idle;r.chest.rotation.x+=(st.ch||0)*idle+Math.sin(T*1.9)*.018*idle;
   r.armL.rotation.x+=Math.sin(T*1.9+.6)*.025*idle;r.armR.rotation.x+=Math.sin(T*1.9+1)*.02*idle;r.head.rotation.y=Math.sin(T*.31)*.16*idle+Math.sin(T*.13)*.06;r.head.rotation.x+=Math.sin(T*.47)*.04*idle;
   r.hips.rotation.z=Math.sin(T*.5)*.025*idle;}
- else r.head.rotation.y=0;
+ else{r.head.rotation.y=0;r.hips.rotation.z=0;}/* kalça yan açısı her kare sıfırdan: sonraki katmanlar (+=) birikmesin */
  /* kontrapost + öne eğilme: kalça ve göğüs zıt döner */
  r.hips.rotation.y=sw*.13*a;r.chest.rotation.y+=-sw*.2*a;r.chest.rotation.x+=a*.06;
  /* üst gövde ayrışması: koşarken atış/büyü → bacaklar koşu yönünde, gövde hedefte */

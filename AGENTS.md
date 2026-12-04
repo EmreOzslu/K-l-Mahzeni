@@ -3,7 +3,7 @@
 Kül Mahzeni: vanilla JS + three.js r147, Türkçe ARPG. Kullanıcıyla **Türkçe** konuş.
 
 **Yalnız `docs/AGENT_QUICK.md` dosyasını oku ve başla.** Kurallar, komutlar, kancalar ve token kuralları orada.
-Plan için `docs/PLAN.md` (tek sayfa). Diğer belgeleri (HANDOFF, PROMPTS60, docs/fikir, docs/oto, docs/arsiv) baştan sona okuma; gerektiğinde ilgili başlığı `grep -n` ile bul.
+Plan için `docs/PLAN.md` (tek kaynak). **Birden çok ajan çalışıyor:** başlamadan `docs/AGENT_QUICK.md` §Koordinasyon (main'i al, işi PLAN'da sahiplen, sonek kaydı, küçük ve sık `ship.sh`). Diğer belgeleri (HANDOFF, PROMPTS60, docs/fikir, docs/oto, docs/arsiv) baştan sona okuma; gerektiğinde ilgili başlığı `grep -n` ile bul.
 
 **60 FPS şiarı (kırmızı çizgi):** FPS düşüren hiçbir değişiklik yapılmaz; kurallar `docs/AGENT_QUICK.md` başında, kapı `python3 tools/perf.py`.
 

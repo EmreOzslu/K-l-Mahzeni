@@ -1,6 +1,6 @@
 # Fiziksel dövüş, parçalanma ve sınıf postürü · fikir kaydı
 
-**Durum: BEKLİYOR.** Bu iş, `docs/PLAN.md` içindeki 🔴 KIRMIZI FPS işi (Chrome'da 15 FPS'e kadar düşüş) bitmeden başlamaz. Bu bölüm çok sayıda yeni mesh, kalıcı kan izi, havuzlu parçalar ve her karede çalışan animasyon içeriyor; FPS kapısı geçmeden eklenmez.
+**Durum: BEKLİYOR.** (3 Aralık: §2 sınıf postürünün bir kısmı R2 `89db983` ile yapıldı: asa/değnek/yay/arbalet duruşları, rahip kitabı, 2H'de kalkan gizleme. §1 parçalanma ve saplı oklar başlanmadı.) Bu iş, `docs/PLAN.md` içindeki 🔴 KIRMIZI FPS işi (Chrome'da 15 FPS'e kadar düşüş) bitmeden başlamaz. Bu bölüm çok sayıda yeni mesh, kalıcı kan izi, havuzlu parçalar ve her karede çalışan animasyon içeriyor; FPS kapısı geçmeden eklenmez.
 
 **Doğrulanmamış varsayım:** Girişteki "mevcut altyapı 60 FPS'i bozmadan kaldırır" iddiası henüz ölçülmedi. Mevcut sistem, düşüş yaşanan sistemin parçası olabilir.
 

@@ -44,7 +44,7 @@ Asıl varlık kaynağımız `ARAC_KAYNAKLARI.md` §8 (Kenney, Quaternius, KayKit
 ## Sonraki adım (Emre onayı bekliyor)
 #1, #3, #5 incelenir: işe yarayan dosya, lisans metni, alma yolu; sonuç bu dosyaya eklenir.
 
-## Değerlendirme sonucu (Alfa 1.3.1, UP19)
+## Değerlendirme sonucu (Alfa 1.4, UP19)
 Ölçüt: oyunun dokusunu bozmayacak, 60 FPS kapısını geçecek, bizde olmayan bir şey katacak.
 
 | Aday | Karar | Neden |
