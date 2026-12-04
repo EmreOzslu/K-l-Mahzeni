@@ -7,7 +7,7 @@ const LORE=[
  'Ziyafet bitmeden ışıklar söndü. Tabaklar hâlâ dolu, misafirler hâlâ oturuyor.',
  'Turkuaz alev yakmaz; hatırlatır. Unuttuğun her şeyi, tek tek.',
  'Zincirler aşağıyı tutmak için değildi. Yukarıdakileri aşağı çekmek içindi.',
- 'Gözcü Ayla bozkırda kül fırtınasını gördüğünde ağlamadı. Saydı: yedi gün, yedi gece.',
+ 'Gözcü Aldis bozkırda kül fırtınasını gördüğünde ağlamadı. Saydı: yedi gün, yedi gece.',
  'Kül Kralı tahtını terk etmedi. Taht onu terk etti; o hâlâ oturduğunu sanıyor.',
  'Yağmur buraya hiç ulaşmaz. Ama taşlar ıslak. Kimin gözyaşı olduğunu sorma.',
  'Mahzenin dibinde bir çan var. Her çaldığında yukarıda biri uyanmaz.',

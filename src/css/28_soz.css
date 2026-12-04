@@ -1,0 +1,7 @@
+/* x28 · kasaba sohbet balonu */
+#soz28{position:fixed;display:none;transform:translate(-50%,-100%);z-index:28;max-width:min(300px,62vw);padding:6px 11px 7px;border-radius:10px;background:rgba(14,9,6,.84);border:1px solid rgba(200,176,144,.32);color:#f0e2c4;font:13px/1.35 'Alegreya Sans',sans-serif;pointer-events:auto;cursor:pointer;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#soz28::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:rgba(14,9,6,.84)}
+#soz28 b{display:block;font:700 11px Cinzel,serif;letter-spacing:.05em;color:#e0b878;margin-bottom:1px}
+#soz28.r28 b{color:#9fc8e8}
+body.mob #soz28{font-size:12px;max-width:58vw;padding:5px 9px 6px;background:rgba(14,9,6,.78)}
+body.pan14 #soz28,body.pnlo10 #soz28,body.cin27 #soz28{display:none!important}
