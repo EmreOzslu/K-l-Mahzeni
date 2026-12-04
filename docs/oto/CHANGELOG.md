@@ -4,6 +4,7 @@ Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi no
 
 ## Alfa 1.3 · Yükseliş Yolları
 
+- **Kalabalık ve sarsıntı (1.3.1)** · Düşmanlar artık tek noktada üst üste binmiyor, çevrene dağılıp seni sarıyor. Kamera sarsıntısı rastgele titreme yerine pürüzsüz bir darbe gibi; gücü aynı.
 - **48 yükseliş yolu** · Her sınıfa 6 yol: 50. seviyede iki yoldan birini seçersin, 100. seviyede seçtiğin yolun iki ilahlığından biri seni bekler. Seçim, sinematik bir yol ayrımı anıyla gelir.
 - **Yol becerileri** · Her yolun 3 aşamalı kendi kombo becerisi, her ilahlığın 4 aşamalı ilahi nihai becerisi; temel saldırının son vuruşunda yol renginde bitirici, öldürmelerle tetiklenen yol imzası (fırtına, kan emme, boşluk, kırık cam…).
 - **Yol görevleri ve eşyaları** · Her yol ve ilahlık için 3 adımlı görev zinciri; yola özel eşsiz eşya görev ödülü olarak verilir, patronlardan da düşer. İlahlık için önce yol zincirini bitir.

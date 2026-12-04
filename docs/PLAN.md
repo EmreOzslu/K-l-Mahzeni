@@ -43,6 +43,7 @@ Kalan: prop başına ayrı CanvasTexture olan tekil dekor (atlas gerekir) · say
 | DI1–DI6 (Diablo Immortal esinli) | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md`; bekleyen #23 #27 #31–40 #46 (K8), #47 (art) |
 | Mobil HUD sadeleştirme | `5f8589b` | tek can çubuğu, küçük rozetler |
 | YOL18 · 48 yükseliş yolu (Alfa 1.3) | `4a92980` + 1.3 paketi | `99zzzzzz_yol18.js`; kartlar `assets/ui/paths/` (`tools/slice_paths.py`); Sv 50 yol + Sv 100 ilahlık, görev zinciri, beceri/nihai kombo, eşya, aura/taç. İngilizce, online aura/taç, altınla sıfırlama, yol görünümü, imza hareketleri 1.3'te; stres FPS: zindan 221 çağrı. 🟡 4 kişilik partide uzak oyuncu iskeletleri ~41 çağrı/kişi |
+| UP19 · kalabalık ayrışması + travma sarsıntısı (Alfa 1.3.1) | bu commit | `99zzzzzz_up19.js`; aday değerlendirmesi `docs/fikir/GITHUB_ADAYLAR.md` sonunda (neler alındı/reddedildi). Ek çizim çağrısı 0. 🟡 gerçek cihazda ölçülmedi |
 
 Hiçbiri gerçek cihazda ölçülmedi.
 
