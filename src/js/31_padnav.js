@@ -29,7 +29,7 @@ function padBack(){const ov=padOverlay();if(!ov)return;sfx('ui_close');
 /* START: kısa bas = envanter, basılı tut = Komuta Menüsü */
 const PST={h:0,done:0};
 function padStart(held){const now=performance.now();if(held){if(!PST.h)PST.h=now;if(!PST.done&&now-PST.h>450){PST.done=1;cmdMenu();rumble(.4,.3,80);}}else if(PST.h){if(!PST.done)togglePanel('inv');PST.h=0;PST.done=0;}}
-const CMDS=[['🎒','Envanter','START kısa',()=>togglePanel('inv')],['✦','Beceriler','',()=>togglePanel('skills')],['⌘','Pasif Ağaç','SELECT',()=>togglePanel('pas')],['✺','Süper Halka','D-pad ◀',()=>saRing()],
+const CMDS=[['☰','Menü çekmecesi','SHARE',()=>drwPadOpen32()],['🎒','Envanter','',()=>togglePanel('inv')],['✦','Beceriler','',()=>togglePanel('skills')],['⌘','Pasif Ağaç','SELECT',()=>togglePanel('pas')],['✺','Süper Halka','D-pad ◀',()=>saRing()],
  ['🏰','Kasabaya Dön','D-pad ▼',()=>townPortal()],['🐎','Binek','D-pad ▶',()=>{if(P.mount)toggleMount();else msg('Önce ahırdan binek al');}],['⚗','İksir 1','L1',()=>flask(0)],['⚗','İksir 2','L2',()=>flask(1)],
  ['⇪','Akıllı Kuşan','',()=>smartEquip()],['💰','Gereksizi Sat','',()=>sellJunk()],['🧲','Hepsini Topla','',()=>pickAll()],['🏷','Ganimet Etiketi','L3',()=>{SET.filt=SET.filt?0:2;msg(SET.filt?'Etiketler: Nadir+':'Etiketler: hepsi');}],
  ['🖱','Sanal İmleç','L3 3sn',()=>vcToggle()],['💾','Kaydet','',()=>{save();msg('Kaydedildi');}],['📦','Yedekle / Aktar','',()=>openBackup()],['📊','İstatistik','',()=>openStats()]];
