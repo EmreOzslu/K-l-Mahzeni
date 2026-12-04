@@ -20392,7 +20392,7 @@ function obMesh25(kind,col){if(!OB25.geo){OB25.geo={pil:new THREE.CylinderGeomet
  const k=kind+col;if(!OB25.mat[k])OB25.mat[k]=new THREE.MeshLambertMaterial({color:col,emissive:col,emissiveIntensity:.25});
  const m=new THREE.Mesh(kind==='statue'?OB25.geo.pil:kind==='chest'||kind==='relic'?OB25.geo.box:OB25.geo.cone,OB25.mat[k]);m.position.y=kind==='statue'?.8:kind==='camp'?.55:.3;const g=new THREE.Group();g.add(m);return g;}
 function place25(z,kind,col,label,sub,act,room){const x=room.cx+.5,y=room.cy+.5;const g=obMesh25(kind,col);g.position.set(x,0,y);z.group.add(g);const it={kind:kind+'25',x,z:y,r:1.9,label,act:()=>act(it,g)};z.inter.push(it);z.labels.push({x,y:kind==='statue'?2:1.4,z:y,t:label,sub});return it;}
-function unInter25(it,g){const i=Z.inter.indexOf(it);if(i>=0)Z.inter.splice(i,1);const L=Z.labels.findIndex(l=>l.x===it.x&&l.z===it.z&&l.t===it.label);if(L>=0)Z.labels.splice(L,1);if(g&&g.parent)g.parent.remove(g);}
+function unInter25(it,g){const i=Z.inter.indexOf(it);if(i>=0)Z.inter.splice(i,1);const L=Z.labels.findIndex(l=>l.x===it.x&&l.z===it.z&&l.t===it.label);if(L>=0){const o=Z.labels[L];if(o&&o.el)o.el.remove();Z.labels.splice(L,1);}if(g&&g.parent)g.parent.remove(g);}
 function popObjs25(z){if(!z||z.kind==='town'||z.boss||!z.rooms||z.rooms.length<4||z.pop25)return;z.pop25=1;const r=rng25((z.seed||1)*31+(z.floor||1)*7919+(z.act||0)*131);const rooms=z.rooms.filter(o=>!(z.exitRoom&&o===z.exitRoom)&&Math.hypot(o.cx-z.start.x,o.cy-z.start.z)>8);if(!rooms.length)return;let used=0;const take=()=>rooms.splice(Math.floor(r()*rooms.length),1)[0];
  if(r()<.12&&rooms.length){const S=STT25[Math.floor(r()*STT25.length)];place25(z,'statue',0xb8a070,S[0],'Dokun: kalıcı +'+S[2]+' '+(SNN&&SNN[S[1]]||S[1]),(it,g)=>{statAdd25(S[1],S[2]);unInter25(it,g);calcStats();ren25(3);banner(S[0],'Hesap geneli kalıcı güç · '+(+localStorage.getItem('km_statn25')||1)+' heykel');sfx('myth');},take());used++;}
  if(r()<.15&&rooms.length&&used<3){place25(z,'altar',0x9a2030,'Ritüel Sunağı','Dokun: 3 dalga, haraç kazan',(it,g)=>{unInter25(it,g);ritual25(it.x,it.z);},take());used++;}
@@ -22615,9 +22615,20 @@ function ayar33(){const b=$('#pBody');if(!b||!b.querySelector('.tabs15')||b.quer
  if(!b.querySelector('[data-ana33]')){const r=document.createElement('div');r.className='clw ana33';r.dataset.ana33=1;
   r.innerHTML='<span class="lb26">Ana menü</span><span class="bg26"><button type="button" class="btn sm" data-ana33="go">Ana menüye dön</button></span>';
   const at=b.querySelector('.sq26')||b.querySelector('.tabs15');at.after(r);}}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ana33="go"]');if(!b)return;
- try{save();}catch(_){}closePanel();MODE='title';$('#hud').classList.add('hide');showTitle();});
+/* Ana menü ve "Karakter değiştir": kaydı HEMEN yaz (save() 2,5 sn gecikmeli ve MODE play değilse yazmıyordu → son ilerleme kayboluyordu),
+   sonra sayfayı temiz yükle (eski karakterin modeli, bineği, yoldaşı, efektleri sahnede kalıyordu). Karakter değiştir yüklemeden sonra listeyi açar. */
+function flush33(){try{if(!window.__noSave16&&MODE==='play'&&window.__saveNow)window.__saveNow();}catch(e){console.warn('save33',e);}}
+function home33(slots){flush33();try{if(slots)sessionStorage.setItem('km_slots33','1');}catch(_){}MODE='title';try{closePanel();}catch(_){}location.reload();}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ana33="go"],[data-set="slots"]');if(!t||MODE!=='play')return;
+ e.stopImmediatePropagation();e.preventDefault();home33(t.dataset.set==='slots');},true);
+try{if(sessionStorage.getItem('km_slots33')){sessionStorage.removeItem('km_slots33');let n=0;const iv=setInterval(()=>{n++;const so=$('#startO');
+ if(MODE==='title'&&so&&!so.classList.contains('hide')&&typeof showSlots==='function'){clearInterval(iv);try{showSlots();}catch(_){}}else if(n>80)clearInterval(iv);},250);}}catch(_){}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='set')ayar33();}catch(e){console.warn('ayar33',e);}return r;};}
+/* Etiketler: bölge silinince elemanları da silinsin (yalnız gizleniyordu, her katta birikiyordu);
+   listeden çıkmış ama ekranda kalmış etiket donup kalmasın (saniyede bir: o anki bölgenin listesinde olmayan görünür etiket gizlenir) */
+{const _dz=disposeZone;disposeZone=function(z){try{if(z&&z!==TOWN&&z.labels)for(const L of z.labels)if(L.el){L.el.remove();L.el=null;}}catch(_){}return _dz.apply(this,arguments);};}
+setInterval(()=>{try{if(MODE!=='play'||!Z||!Z.labels)return;const own=new Set();for(const L of Z.labels)if(L.el)own.add(L.el);
+ for(const el of LBL.querySelectorAll('.lbl.npc:not(.pl)'))if(!own.has(el)&&el.style.display!=='none')el.style.display='none';}catch(_){}},1000);
 
 /* ================= V1 · Canlı Dünya: yaratma vitrini, kamera dili, efsanevi/mitik düşüş imzası =================
  V1-20 · Karakter yaratma: sürekli dönüş yerine Diablo IV tarzı vitrin. Tek sabit kamera; karakter 3/4 açıda durur,
