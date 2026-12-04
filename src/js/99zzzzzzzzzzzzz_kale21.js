@@ -78,7 +78,7 @@ let MAT21=null;
 function mats21(){if(MAT21)return MAT21;const SM=HIGH?THREE.MeshStandardMaterial:THREE.MeshLambertMaterial;const wt=(actMats('town').wall||{}).map||TEX.grime;
  const rep=t=>{if(t&&t.wrapS!==THREE.RepeatWrapping){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;}return t;};rep(wt);rep(TEX.wood);
  const o=x=>HIGH?Object.assign({roughness:.9,metalness:0},x):x;
- MAT21={stone:new SM(o({map:wt,vertexColors:true})),wood:new SM(o({map:TEX.wood,vertexColors:true})),cloth:new SM(o({map:TEX.grime,vertexColors:true,side:THREE.DoubleSide})),
+ MAT21={stone:new SM(o({map:wt,vertexColors:true})),wood:new SM(o({map:TEX.wood,vertexColors:true})),cloth:new SM(o({map:TEX.grime,color:0x8a7e70,vertexColors:true,side:THREE.DoubleSide})),
   metal:new SM(HIGH?{map:TEX.grime,vertexColors:true,roughness:.45,metalness:.75}:{map:TEX.grime,vertexColors:true}),glow:new THREE.MeshBasicMaterial({vertexColors:true}),
   dark:new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide}),ember:new THREE.MeshBasicMaterial({color:0xff6a20,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}),SM};return MAT21;}
 /* tabela atlası: 6 simge tek doku */
@@ -334,3 +334,15 @@ addEventListener('keydown',()=>{if(K21.desc&&K21.desc.t>.4)K21.desc.t=Math.max(K
 XTICK.push(dt=>{if(!K21.on||MODE!=='play')return;if(Z===TOWN){if(!Z.k21)relocPass21(Z);K21.pt+=dt;if(K21.pt>(K21.pass>0?1:2.5)){K21.pt=0;if(K21.pass>0)K21.pass--;const full=K21.full>0;if(full)K21.full--;try{relocate21(Z,full);}catch(_){}}
  fadeTick21(dt);keeperTick21(dt);cageTick21(dt);if(K21.ember)K21.ember.material.opacity=.7+Math.sin(performance.now()/300)*.15;}
  else if(K21.desc)K21.desc=null;});
+/* ---------- açılışta kurulmuş kaleyi yerinde dönüştür (kale 10_main açılışında, bu modülden önce kurulur; town3'ün w6Rebuild kalıbı) ---------- */
+function k21Rebuild(){const z=TOWN;if(!z||z.k21rb||!K21.on)return;z.k21rb=1;const W=z.W,g=z.grid;
+ /* eski çekirdek evler: ızgarayı boşalt, görseli ve ışığını kaldır */
+ for(const hs of z.houses.filter(h=>!h.n3)){for(let i=hs.x;i<hs.x+hs.w;i++)for(let j=hs.y;j<hs.y+hs.h;j++){const c=j*W+i;g[c]=0;z.bld.delete(c);}
+  const cx=hs.x+hs.w/2,cz=hs.y+hs.h/2;for(const o of z.group.children.slice())if(o.isGroup&&Math.abs(o.position.x-cx)<.01&&Math.abs(o.position.z-cz)<.01&&o.position.y===0)z.group.remove(o);
+  z.lights=z.lights.filter(l=>!(Math.abs(l.x-cx)<.01&&Math.abs(l.z-(hs.y+hs.h+.6))<.01));}
+ z.houses=z.houses.filter(h=>h.n3);HOUSES.splice(0);
+ carve21(z);
+ const A=actMats('town');const mats=new Set([].concat(A.floor||[],A.wall,A.cap).filter(Boolean));
+ for(const o of z.group.children.slice())if(o.isInstancedMesh&&mats.has(o.material))z.group.remove(o);
+ buildTiles(z);build21(z);relocate21(z,true);K21.full=4;K21.pass=6;K21.pt=0;}
+try{k21Rebuild();}catch(e){console.warn('kale21 rebuild',e);}
