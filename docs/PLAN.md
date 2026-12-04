@@ -82,6 +82,7 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 | NET18 · online akıcılık | net18 | `99zzzzzzzzzz_net18.js` + `12_net.js` cm kalanı (a[8]/a[9]); gönderen saati, uyarlanır tampon, Hermite eğrisi, 200 ms sönümlü öngörü, düşmanlarda tampon; gönderim 30/15 Hz. Sentetik test: hız titremesi sd 4,8 → 0,13 (60 ms jitter). 🟡 gerçek ağda ölçülmedi |
 | FIX28 · online mahzen inişi + kale görevleri | fix28 | `99zzzzzzzzzzzzzzz_fix28.js`; kafes asansör sinematiği online'da atlanıyor (eskiden NET.lock/rcGo kayboluyor, misafir ve oda sahibi kalede kalıyordu); görev ünlemleri NPC'yi izliyor; "MAHZENE İN" yazısı kalktı, kuyuda altın kabuk. Sahte paketle iki yönlü test geçti. 🟡 iki cihazla denenmedi |
 | KEYG28 · yazı kutusu ve dokunma | keyg28 | `01a_keyg28.js` (10 global dinleyici yazı kutusundan süzülür; Esc ve F tuşları muaf); odakta basılı hareket tuşları bırakılır; İlk adımlar ve Bugünün hedefleri dokunuşu yutmuyor; iOS yazı alanları seçilebilir. Panel taraması 39 panel × sekme, hata yok (masaüstü) |
+| SON30 · açık küçük işler + optimizasyon | son30 | `x/30_son.js`: oyuncu plakasında itibar rengi parıltısı (Tunç+), kale minimapında sıradan evler de %60 renkli, dünya patronu partide paylaşılır (misafir kopya doğurmaz, ödülü alır). Kuyu kabuğu daha altın. 60 FPS: öfke düğmesi ve beceri çubuğu her kare DOM yazmıyor (`65_combat2`, `26_action`). Plan: 24 madde `docs/plan/bitti/` ile işlendi. qa (3 görünüm), play.py, perf (kale/zindan/savaş) geçti; savaş JS 7,3 ms/kare, payın ~6,9 ms'i çizim (düşman instancing gerekir) |
 
 ## 3 · Açık hatalar ve istekler (Emre bildirdi)
 | # | Sorun | Durum |
@@ -101,7 +102,7 @@ Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can ç
 - **Yayın:** Android APK (`android.yml`, her main push'unda) ve GitHub Pages güncelliği bu ortamdan doğrulanamıyor; Actions sekmesinden bakılmalı.
 - **Online:** 4 kişilik partide uzak oyuncu iskeleti ~41 çağrı/kişi; gerçek ağda ölçülmedi.
 - **Büyük işler:** three.js r147 → r160 (D56) · iOS (D59) · gerçek karakter modelleri (GLB64 kapalı, prosedürel rig) · düşman instancing (savaş sahnesi 450–630 → 420 çağrı) · tekil dekor atlası · modül birleştirme (`wrap_map.py` en uzun zincirler) · parti bulucu (sunucu gerekir) · sezon/lig (yalnız Kül Seli saatleri var).
-- **25'te kısmi:** TURN yalnız ayar (sunucu sağlanmalı) · üs baskını tek oyunculu PvE (D60'ın PvP yarısı yok) · dünya patronu yerel (oyuncular arası paylaşılmıyor) · birlik etiketi yerel · yapı kodu pasif ağacı yalnız plan olarak alır · kale ele geçirme yok.
+- **25'te kısmi:** TURN yalnız ayar (sunucu sağlanmalı) · üs baskını tek oyunculu PvE (D60'ın PvP yarısı yok) · dünya patronu parti içinde paylaşılıyor (SON30), partiler arası değil · birlik etiketi yerel · yapı kodu pasif ağacı yalnız plan olarak alır · kale ele geçirme yok.
 - **Test:** `tools/qa.py` duman testi, `tools/hud.py` HUD çakışma testi, `tools/perf.py` göreli FPS kapısı (`--war` savaş sahnesi), `tools/play.py` oynanış botu (tuşlarla savaş, ölüm/doğma, paneller, kayıt).
 - **Arşiv:** `docs/arsiv/` eski; yeni iş yalnız bu sayfaya.
 

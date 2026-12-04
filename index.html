@@ -12285,9 +12285,9 @@ function saCast(i){if(!P||P.dead||!Z||Z.kind==='town'){if(Z&&Z.kind==='town')msg
  /* yön: en yakın düşmana dön */let b=null,bd=10;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
  try{SA_ARCH[m.arch](m);}catch(e){console.warn(e);}bigMsg(m.n,'#'+m.c.toString(16).padStart(6,'0'));try{stat('super');}catch(x){}rumble&&rumble(.6,.5,160);saUI();}
 function saUI(){if(!SAEL){SAEL=document.createElement('div');SAEL.id='sabar';document.body.appendChild(SAEL);SAEL.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sa]');if(b){e.preventDefault();e.stopPropagation();saCast(+b.dataset.sa);}});}
- const L=saList(),show=P&&Z&&Z.kind!=='town'&&MODE==='play'&&!PANEL&&!BOON_OPEN&&!(P.dead)&&!(typeof padOverlay==='function'&&padOverlay());SAEL.style.display=show?'flex':'none';if(!show)return;const sig=P.cls+L.map((m,i)=>Math.ceil(SACD[i]||0)).join(',');if(SAEL.dataset.s===sig)return;SAEL.dataset.s=sig;
+ const L=saList(),show=P&&Z&&Z.kind!=='town'&&MODE==='play'&&!PANEL&&!BOON_OPEN&&!(P.dead)&&!(typeof padOverlay==='function'&&padOverlay());if(SAEL._sh!==show){SAEL._sh=show;SAEL.style.display=show?'flex':'none';}if(!show)return;let sig=P.cls+L.length;for(let i=0;i<L.length;i++)sig+=','+Math.ceil(SACD[i]||0);if(SAEL.dataset.s===sig)return;SAEL.dataset.s=sig;
  SAEL.innerHTML=L.map((m,i)=>{const cd=SACD[i]||0;const col='#'+m.c.toString(16).padStart(6,'0');return`<button data-sa="${i}" class="${cd>0?'cd':''}" style="--c:${col}" title="${m.n}"><i>${m.ic}</i><b>${cd>0?Math.ceil(cd):['5','6','7','8','9'][i]}</b></button>`;}).join('');}
-XTICK.push(dt=>{let ch=false;for(const k in SACD)if(SACD[k]>0){SACD[k]-=dt;ch=true;}saUI();});
+let SAT26=0;XTICK.push(dt=>{for(const k in SACD)if(SACD[k]>0)SACD[k]-=dt;/* 60 FPS: çubuk saniyede 10 kez yeterli (sayaç tam saniye gösterir) */SAT26-=dt;if(SAT26>0)return;SAT26=.1;saUI();});
 setInterval(()=>saUI(),400);
 addEventListener('keydown',e=>{if(e.repeat||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;const i={Digit5:0,Digit6:1,Digit7:2,Digit8:3,Digit9:4}[e.code];if(i!=null&&MODE==='play'&&!PANEL)saCast(i);});
 /* kol: D-pad SOL (kısa bas-bırak) → süper halka. Halka açıkken ✕/○/□/△/R1 hareket seçer.
@@ -14257,10 +14257,12 @@ function ofkAdd(n){if(P.buff.ofke>0||P.lvl<32)return;OFK.v=Math.min(100,OFK.v+n)
 function ofkGo(){if(OFK.v<100||P.dead||!Z||Z.kind==='town')return;OFK.v=0;buff('ofke',8,'ÖFKE','#ff4a2a');calcStats();sfx('roar');sfx('phase');shake(.9);hitstop(.12);ringFx(P.x,P.z,0xff4a2a,.5,7,.8);flashFx(P.x,1.4,P.z,0xff6a3a,3,.5);if(P.rig&&!P.rig.gm)vPlay(P.rig,'v_nara',.6,true);
  inv5Toast('ÖFKE','8 sn · saldırı hızı +%60, hasar +%25, her öldürme süreyi uzatır','#ff4a2a');try{cam.zoomT=.88;setTimeout(()=>{cam.zoomT=1;},500);}catch(e){}}
 addEventListener('keydown',e=>{if(MODE==='play'&&!e.repeat&&e.code==='KeyR')ofkGo();});
-XTICK.push(dt=>{if(!P||!P.rig)return;const on=P.buff.ofke>0;P.rig.root.scale.setScalar(lerp(P.rig.root.scale.x,on?1.22:1,.15));if(on&&PBUD>.5&&chance(dt*20))sparks(P.x+R(-.4,.4),R(.3,1.6),P.z+R(-.4,.4),C_FIRE,1,1.5,.4,.08,-2);document.body.classList.toggle('ofke5',on);
+let OFK5=-1;XTICK.push(dt=>{if(!P||!P.rig)return;const on=P.buff.ofke>0;const sx=P.rig.root.scale.x,tg=on?1.22:1;/* 60 FPS: ölçek hedefteyse ve sınıf değişmediyse dokunma (eskiden her kare body sınıfı + ölçek yazılıyordu) */if(Math.abs(sx-tg)>.001)P.rig.root.scale.setScalar(lerp(sx,tg,.15));else if(sx!==tg)P.rig.root.scale.setScalar(tg);if(on&&PBUD>.5&&chance(dt*20))sparks(P.x+R(-.4,.4),R(.3,1.6),P.z+R(-.4,.4),C_FIRE,1,1.5,.4,.08,-2);if(OFK5!==+on){OFK5=+on;document.body.classList.toggle('ofke5',on);}
  if(!OFK.btn){OFK.btn=document.createElement('button');OFK.btn.id='ofk5';OFK.btn.innerHTML='<i></i><b>R</b>';OFK.btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();ofkGo();});document.body.appendChild(OFK.btn);}
- const show=MODE==='play'&&Z&&Z.kind!=='town'&&!PANEL&&P.lvl>=32;OFK.btn.style.display=show?'grid':'none';OFK.btn.style.setProperty('--f',(on?P.buff.ofke/8:OFK.v/100).toFixed(3));OFK.btn.classList.toggle('full',OFK.v>=100&&!on);OFK.btn.classList.toggle('on',on);
- if(typeof HTH!=='undefined'&&HTH&&document.body.classList.contains('mob')){const T=HTH;OFK.btn.style.left=(innerWidth-52)+'px';OFK.btn.style.top=(T.by-T.R2-T.util-44+innerHeight*.2)+'px';OFK.btn.style.right='auto';OFK.btn.style.bottom='auto';}});
+ /* 60 FPS: DOM'a yalnız değer değişince yaz (eskiden her kare 6–8 yazım) */
+ const show=MODE==='play'&&Z&&Z.kind!=='town'&&!PANEL&&P.lvl>=32,B=OFK.btn,c=B._c||(B._c={});if(c.sh!==show){c.sh=show;B.style.display=show?'grid':'none';}if(!show)return;
+ const f=(on?P.buff.ofke/8:OFK.v/100).toFixed(2);if(c.f!==f){c.f=f;B.style.setProperty('--f',f);}const fu=OFK.v>=100&&!on;if(c.fu!==fu){c.fu=fu;B.classList.toggle('full',fu);}if(c.on!==on){c.on=on;B.classList.toggle('on',on);}
+ if(typeof HTH!=='undefined'&&HTH&&document.body.classList.contains('mob')){const T=HTH,l=(innerWidth-52)+'px',t=(T.by-T.R2-T.util-44+innerHeight*.2)+'px';if(c.l!==l||c.t!==t){c.l=l;c.t=t;B.style.left=l;B.style.top=t;B.style.right='auto';B.style.bottom='auto';}}});
 /* 7) Nefes anı: paket temizlenince müzik iner, ganimet parlar, can biraz dolar */
 {let lastFight=0,wasNear=false;XTICK.push(dt=>{if(!Z||Z.kind==='town'||!P||P.dead||typeof FLW==='undefined')return;if(FLW.near){wasNear=true;lastFight=performance.now();return;}
  if(wasNear&&performance.now()-lastFight>1200){wasNear=false;P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.06);document.body.classList.add('breath5');setTimeout(()=>document.body.classList.remove('breath5'),1800);try{for(const o of Z.ground||[])if(o.kind==='item'&&o.g)flashFx(o.x,.6,o.z,0xfff0c0,.6,.4);}catch(e){}
@@ -21506,7 +21508,7 @@ body.cin27>*:not(#wrap):not(canvas):not(#cin27):not(#labels):not(#k21fade):not(s
    Yarım saniyede bir ikon, NPC'nin gerçek konumuna (baş üstü) taşınır; NPC görünmüyorsa ikon da gizlenir. */
 const FIX28={t:0,sh:null,top:null,ph:0};
 function well28(){if(typeof K21==='undefined'||!K21.cage||!TOWN||!TOWN.group||(FIX28.sh&&FIX28.sh.parent===TOWN.group))return;
- const mb=o=>new THREE.MeshBasicMaterial({color:0xffcf5a,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
+ const mb=o=>new THREE.MeshBasicMaterial({color:0xffb838,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
  const sh=new THREE.Mesh(new THREE.CylinderGeometry(3.1,3.14,.82,48,1,true),mb(.1));sh.position.set(K21.cx,.41,K21.cz);
  const top=new THREE.Mesh(new THREE.TorusGeometry(3.12,.028,4,64),mb(.6));top.rotation.x=-Math.PI/2;top.position.set(K21.cx,.8,K21.cz);
  sh.renderOrder=top.renderOrder=3;TOWN.group.add(sh,top);FIX28.sh=sh;FIX28.top=top;}
@@ -22379,6 +22381,25 @@ const BRK29={
  tellal:["Duyduk duymadık demeyin!"]};
 /* oyuncunun derinliğine tepki (P.maxFloor) */
 const DER29=[[10,"Onuncu kata inmişsin diyorlar. Kafes seni tanır artık."],[20,"Yirminci kat… Kale seni konuşuyor."],[30,"Otuzuncu kata indin ha. Sigvald'ın yarısından fazlası."],[38,"Otuz yedinci katı geçtin. Sigvald'ı geçtin! Han'da adın duvara değil, tavana yazılacak."]];
+
+/* ================= SON30 · açık kalan küçük işler =================
+   (1) Oyuncu plakası: derinlik itibarı rengi (RK18 --rk18) portre çerçevesinde hafif parıltı (Tunç ve üstü). Statik CSS, kare başına iş yok.
+   (2) Kale minimapı: renk kodu olmayan sıradan evler de kendi çatı renginin açık tonuyla %60 opak (dükkân binaları kale21'de).
+   (3) Dünya patronu partide paylaşılır: misafir kendi kopyasını doğurmaz; oda sahibinin doğurduğu patronu (ağdan gelen) izler,
+       düşünce pencere başına ödülünü o da alır. Eskiden misafirde iki patron oluyordu (biri yalnız onda). ================= */
+const SON30={g:-1,t:0};
+/* (1) */
+(function(){const st=document.createElement('style');st.textContent=`body.rkg30 #pfr{filter:drop-shadow(0 0 5px var(--rk18)) drop-shadow(0 0 2px var(--rk18))}`;document.head.appendChild(st);})();
+XTICK.push(dt=>{SON30.t-=dt;if(SON30.t>0)return;SON30.t=1;try{const g=typeof all18==='function'&&all18()>=100?1:0;if(g!==SON30.g){SON30.g=g;document.body.classList.toggle('rkg30',!!g);}}catch(e){}});
+/* (2) */
+function houseFill30(i){const c=new THREE.Color(typeof HROOF21!=='undefined'?HROOF21[i%HROOF21.length]:0x5a4c36);c.lerp(new THREE.Color(0xffffff),.38);return `rgba(${c.r*255|0},${c.g*255|0},${c.b*255|0},.6)`;}
+{const _dm=drawMap;drawMap=function(){const r=_dm.apply(this,arguments);try{if(Z!==TOWN||!Z||!Z.houses||!Z.houses.length||typeof mmc==='undefined'||typeof cam==='undefined')return r;
+  const s=Math.min(200/30,4.2)*(cam.zoom>1.1?.8:1),ox=100-P.x*s,oy=100-P.z*s;let i=0;
+  for(const h of Z.houses){if(h.mm30==null)h.mm30=houseFill30(i);i++;const X=ox+h.x*s,Y=oy+h.y*s,Wd=h.w*s,Hd=h.h*s;if(X>200||Y>200||X+Wd<0||Y+Hd<0)continue;mmc.fillStyle=h.mm30;mmc.fillRect(X,Y,Wd,Hd);}}catch(e){}return r;};}
+/* (3) */
+{const _wb=wbTick25;wbTick25=function(){try{if(NET&&NET.on&&!NET.host&&Z&&Z.world){if(!WB25.e){if(!wbWin25())return;const id=wbId25();
+   const e=Z.enemies.find(x=>x.boss&&!x.dead&&x.nid!=null&&typeof BOSS!=='undefined'&&BOSS[x.t]);if(!e)return;e.wb25=id;e.z25=Z;WB25.e=e;WB25.id=id;if(P.wb25!==id)banner('Dünya patronu uyandı','Kül Devi · partiyle birlikte');}
+  /* buradan sonrası (ödül) aslı gibi */}}catch(e){}return _wb.apply(this,arguments);};}
 
 })();
 </script>

@@ -11,7 +11,7 @@
    Yarım saniyede bir ikon, NPC'nin gerçek konumuna (baş üstü) taşınır; NPC görünmüyorsa ikon da gizlenir. */
 const FIX28={t:0,sh:null,top:null,ph:0};
 function well28(){if(typeof K21==='undefined'||!K21.cage||!TOWN||!TOWN.group||(FIX28.sh&&FIX28.sh.parent===TOWN.group))return;
- const mb=o=>new THREE.MeshBasicMaterial({color:0xffcf5a,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
+ const mb=o=>new THREE.MeshBasicMaterial({color:0xffb838,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false,fog:false});
  const sh=new THREE.Mesh(new THREE.CylinderGeometry(3.1,3.14,.82,48,1,true),mb(.1));sh.position.set(K21.cx,.41,K21.cz);
  const top=new THREE.Mesh(new THREE.TorusGeometry(3.12,.028,4,64),mb(.6));top.rotation.x=-Math.PI/2;top.position.set(K21.cx,.8,K21.cz);
  sh.renderOrder=top.renderOrder=3;TOWN.group.add(sh,top);FIX28.sh=sh;FIX28.top=top;}
