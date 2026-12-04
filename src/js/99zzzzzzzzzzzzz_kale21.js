@@ -46,6 +46,14 @@ const KB21=[
 const RIM21=[['wp',23,24.3],['tier',18.6,20],['device',27.4,20],['xs_kuyu',23,15.7],['portal',26.4,16.6],['npc3:^Işınlanma Taşı · Meydan',19.7,23.4]];
 /* eski düzenden temizlenecek noktalar (tezgâhlar, örs, kazan, şenlik ateşi, ön izleme kaidesi) */
 const CLR21=[[16,15,1.7],[30,15,1.7],[16,25,1.7],[30,25,1.7],[17.5,13.4,.9],[15,13,.7],[31.5,13.6,.9],[23,20,3.4],[23,16.5,1]];
+function mix21(a,b,t){C21.setHex(a);const r=C21.r,g=C21.g,bb=C21.b;C21.setHex(b);C21.setRGB(r+(C21.r-r)*t,g+(C21.g-g)*t,bb+(C21.b-bb)*t);return C21.getHex();}
+/* düzgün beşik çatı: mahya uzun kenar boyunca, iki eğim + iki alınlık + mahya kirişi. döner: çatı yüksekliği */
+function roof21(B,X0,X1,Z0,Z1,y,col,gcol,ov,pitch){const w=X1-X0,d=Z1-Z0,cx=(X0+X1)/2,cz=(Z0+Z1)/2,alongX=w>=d,half=(alongX?d:w)/2+ov,rh=half*pitch,L=Math.hypot(half,rh)+.06,a=Math.atan2(rh,half);
+ if(alongX){B.add(G21.box,cx,y+rh/2,cz-half/2,w+ov*2,.16,L,col,-a,0,0,.35);B.add(G21.box,cx,y+rh/2,cz+half/2,w+ov*2,.16,L,col,a,0,0,.35);
+  B.box(cx,y+rh+.04,cz,w+ov*2+.1,.2,.24,dim21(col,.7));B.add(G21.tri,X0+.2,y-.02,cz,(half-ov)*2,rh*(half-ov)/half,.3,gcol,0,Math.PI/2,0);B.add(G21.tri,X1-.2,y-.02,cz,(half-ov)*2,rh*(half-ov)/half,.3,gcol,0,Math.PI/2,0);}
+ else{B.add(G21.box,cx-half/2,y+rh/2,cz,L,.16,d+ov*2,col,0,0,a,.35);B.add(G21.box,cx+half/2,y+rh/2,cz,L,.16,d+ov*2,col,0,0,-a,.35);
+  B.box(cx,y+rh+.04,cz,.24,.2,d+ov*2+.1,dim21(col,.7));B.add(G21.tri,cx,y-.02,Z0+.2,(half-ov)*2,rh*(half-ov)/half,.3,gcol);B.add(G21.tri,cx,y-.02,Z1-.2,(half-ov)*2,rh*(half-ov)/half,.3,gcol);}
+ return rh;}
 function dim21(c,k){C21.setHex(c);C21.multiplyScalar(k);return C21.getHex();}
 function relabel21(z,x,y,t,sub){for(const L of z.labels){if(Math.hypot(L.x-x,L.z-y)<.2){L.t=t;L.sub=sub;if(L.el)L.el.innerHTML=esc(t)+`<br><span style="font-size:10px;color:#a19380">${esc(sub)}</span>`;return;}}}
 function inRect21(x,z,b,m){m=m||0;const r=b.r;return x>=r[0]-m&&x<=r[2]+1+m&&z>=r[1]-m&&z<=r[3]+1+m;}
@@ -58,9 +66,10 @@ function carve21(z){const W=z.W,g=z.grid;const set=(x,y,v,b)=>{if(x<0||y<0||x>=W
   const[s,a,c]=b.door;for(let k=a;k<=c;k++){if(s==='s')set(k,y1,0,0);if(s==='n')set(k,y0,0,0);if(s==='e')set(x1,k,0,0);if(s==='w')set(x0,k,0,0);}}
  for(let x=19;x<=27;x++)for(let y=16;y<=24;y++){if(Math.hypot(x+.5-K21.cx,y+.5-K21.cz)<K21.hole)set(x,y,1,1);}
  /* eski ahır çiti hücreleri boş kalır; yeni giriş noktası kuyunun güney kenarı */
+ if(z.W>=80)for(let x=75;x<z.W;x++)for(let y=63;y<=65;y++)set(x,y,1,1);
  z.start={x:23.5,z:24.6};}
 /* ---------- geometri yardımcıları (birleştirme + dünya-uzayı kutu UV) ---------- */
-const G21={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(.5,.5,1,10),cyl6:new THREE.CylinderGeometry(.5,.5,1,6),cone4:new THREE.ConeGeometry(1,1,4),sph:new THREE.SphereGeometry(.5,8,6),tor:new THREE.TorusGeometry(1,.06,6,20),pl:new THREE.PlaneGeometry(1,1)};
+const G21={tri:(()=>{const sh=new THREE.Shape();sh.moveTo(-.5,0);sh.lineTo(.5,0);sh.lineTo(0,1);sh.lineTo(-.5,0);const g=new THREE.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);return g;})(),box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(.5,.5,1,10),cyl6:new THREE.CylinderGeometry(.5,.5,1,6),cone4:new THREE.ConeGeometry(1,1,4),sph:new THREE.SphereGeometry(.5,8,6),tor:new THREE.TorusGeometry(1,.06,6,20),pl:new THREE.PlaneGeometry(1,1)};
 const M21=new THREE.Matrix4(),Q21=new THREE.Quaternion(),E21=new THREE.Euler(),V21=new THREE.Vector3(),S21=new THREE.Vector3(),C21=new THREE.Color();
 function Bag21(){this.L=[];}
 Bag21.prototype.add=function(geo,x,y,z,sx,sy,sz,col,rx,ry,rz,uvs){E21.set(rx||0,ry||0,rz||0);Q21.setFromEuler(E21);M21.compose(V21.set(x,y,z),Q21,S21.set(sx,sy,sz));let g=geo.index?geo.toNonIndexed():geo.clone();g.applyMatrix4(M21);g.computeVertexNormals();this.L.push({g,col:col==null?0xffffff:col,uvs:uvs||.5});return this;};
@@ -99,7 +108,7 @@ function shell21(b,S,W,Cl,Gl,Mt,fadeS,fadeR){const[x0,y0,x1,y1]=b.r;const X0=x0,
  W.box(cx,H+.08,Z0+.5,w+.3,.24,1.2,BEAM21);W.box(X0+.5,H+.08,cz,1.2,.24,d+.3,BEAM21);W.box(X1-.5,H+.08,cz,1.2,.24,d+.3,BEAM21);fadeR.box(cx,H+.08,Z1-.5,w+.3,.24,1.2,BEAM21);
  for(const[px,pz] of [[X0,Z0],[X1,Z0],[X0,Z1],[X1,Z1]])W.box(px+(px===X0?.08:-.08),H/2,pz+(pz===Z0?.08:-.08),.36,H+.1,.36,BEAM21);
  /* çatı: dört eğimli (kiremit ahşap), saçak */
- const ov=.55,rh=Math.min(w,d)*.42+.6;fadeR.add(G21.cone4,cx,H+.2+rh/2,cz,(w/2+ov)/.7071,rh,(d/2+ov)/.7071,ROOF21,0,Math.PI/4,0,.35);
+ const rh=roof21(fadeR,X0,X1,Z0,Z1,H+.2,dim21(mix21(ROOF21,b.col,.42),.9),0x4e3a2a,.55,.62);
  if(b.chim)S.box(b.chim[0],H+rh*.62,b.chim[1],.9,rh*1.25,.9,0x8a8078);
  /* kapı: çerçeve, tente (renk kodu), tabela, fener */
  const dx0=da,dx1=dc+1,dm=(dx0+dx1)/2,dl=dx1-dx0;const out=ds==='s'?1:ds==='n'?-1:ds==='e'?1:-1;const horiz=ds==='s'||ds==='n';
@@ -346,3 +355,22 @@ function k21Rebuild(){const z=TOWN;if(!z||z.k21rb||!K21.on)return;z.k21rb=1;cons
  for(const o of z.group.children.slice())if(o.isInstancedMesh&&mats.has(o.material))z.group.remove(o);
  buildTiles(z);build21(z);relocate21(z,true);K21.full=4;K21.pass=6;K21.pt=0;}
 try{k21Rebuild();}catch(e){console.warn('kale21 rebuild',e);}
+/* ---------- deniz: kanal doğu surundan açık denize çıkar (giriş gemisi buradan gelir). 2 çizim çağrısı, ışık yok ---------- */
+function sea21(z){if(!z||z.sea21||z.W<80)return;z.sea21=1;const m=new THREE.MeshStandardMaterial({color:0x0b1a1e,roughness:.06,metalness:.65,transparent:true,opacity:.9});
+ const ch=new THREE.Mesh(new THREE.PlaneGeometry(6,3.2),m);ch.rotation.x=-Math.PI/2;ch.position.set(78,.02,64.5);ch.userData.k21=1;z.group.add(ch);
+ const sea=new THREE.Mesh(new THREE.PlaneGeometry(90,120),m);sea.rotation.x=-Math.PI/2;sea.position.set(126,-.04,52);sea.userData.k21=1;z.group.add(sea);
+ /* sur kesiğine iki taş ayak (rıhtım ağzı) */const B=new Bag21();for(const y of[62.6,66.4])B.box(78.5,.6,y,3,1.2,.5,0x7a7068);B.build(mats21().stone,z.group);}
+/* ---------- town3 evlerinin eğri dört yüzlü çatıları → düzgün beşik çatı, kale paletine uygun renk ---------- */
+const HROOF21=[0x5a3e34,0x4a4a50,0x5a4c36,0x4e3a40];
+function houseRoofs21(z){if(!z||z.hr21)return;z.hr21=1;const M=mats21();let i=0;
+ for(const hs of z.houses){const cx=hs.x+hs.w/2,cz=hs.y+hs.h/2;const g=z.group.children.find(o=>o.isGroup&&Math.abs(o.position.x-cx)<.01&&Math.abs(o.position.z-cz)<.01&&!o.userData.k21);if(!g)continue;
+  const cone=g.children.find(c=>c.geometry&&c.geometry.type==='ConeGeometry');if(!cone)continue;const hh=cone.position.y-.9;g.remove(cone);
+  const B=new Bag21();roof21(B,-hs.w/2,hs.w/2,-hs.h/2,hs.h/2,hh+.1,HROOF21[i++%HROOF21.length],0x6a5a48,.4,.6);B.build(M.wood,g);}}
+/* ---------- minimap: bina içleri renk koduyla hafif boyanır ---------- */
+{const _dm=drawMap;drawMap=function(){const r=_dm.apply(this,arguments);try{if(!K21.on||Z!==TOWN||!Z.k21||typeof mmc==='undefined')return r;
+  const s=Math.min(200/30,4.2)*(cam.zoom>1.1?.8:1),ox=100-P.x*s,oy=100-P.z*s;mmc.save();mmc.globalCompositeOperation='multiply';
+  for(const b of KB21){const[x0,y0,x1,y1]=b.r;C21.setHex(b.col);const k=.55;mmc.fillStyle=`rgba(${(C21.r*255*k+255*(1-k))|0},${(C21.g*255*k+255*(1-k))|0},${(C21.b*255*k+255*(1-k))|0},.95)`;
+   mmc.fillRect(ox+(x0+1)*s,oy+(y0+1)*s,(x1-x0-1)*s,(y1-y0-1)*s);}
+  mmc.globalCompositeOperation='source-over';for(const b of KB21){const[x0,y0,x1,y1]=b.r;C21.setHex(b.col);mmc.strokeStyle=`rgba(${C21.r*255|0},${C21.g*255|0},${C21.b*255|0},.85)`;mmc.lineWidth=1.2;mmc.strokeRect(ox+x0*s+.5,oy+y0*s+.5,(x1-x0+1)*s-1,(y1-y0+1)*s-1);}
+  mmc.restore();}catch(_){}return r;};}
+try{if(TOWN&&TOWN.k21rb){sea21(TOWN);houseRoofs21(TOWN);}}catch(e){console.warn('kale21 sea/roof',e);}
