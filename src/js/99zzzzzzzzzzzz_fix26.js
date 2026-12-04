@@ -95,3 +95,6 @@ function myKeep26(){const l=lv26();return l<30?.25:Math.min(.5,.25+.25*(l-30)/30
 /* ---------- S7 kendi bulduklarım ----------
    a) Mobilde kasabadaki "Bugünün hedefleri" kartı (gl14) ☰ çekmece düğmesinin altına biniyordu (hud.py kalıcı çakışma) → kart düğmenin altına iner. */
 {const st=document.createElement('style');st.textContent='body.mob #gl14{top:calc(var(--st,0px) + 122px)!important}';document.head.appendChild(st);}
+/* ================= S8 · Emek ×1,5: 100. seviyeye kadar kazanılan XP ⅔'e iner.
+   Beceri, aura ve 20–50 arası güç/sistem açılışları seviyeye bağlı olduğundan hepsi %50 daha geç gelir. ================= */
+{const _gx=gainXp;gainXp=function(n){if(P&&P.lvl<100&&typeof n==='number'&&n>0){n=n/1.5;}return _gx.call(this,n);};}
