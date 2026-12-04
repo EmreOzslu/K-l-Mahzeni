@@ -9,6 +9,7 @@ Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 
 2. **Şüpheliler (kodla doğrula):** `XTICK` içindeki pahalı döngüler · kare başına `new`/dizi/materyal · her karede DOM yazımı · dinamik ışık, shader, piksel başına doku okuma · ağ/zamanlayıcı takılması · harita yüklerken ana iş parçacığını bloke etmek.
 3. En büyük paydan başla, her düzeltmeden sonra aynı sahnede yeniden ölç. LOW kalitede 60 FPS `fgApply` (`69_fps.js`) ile sabit tutulsun.
 4. **Kabul:** gerçek cihazda kale + zindan 60+, belirgin drop yok. Önce/sonra tablosunu buraya yaz.
+5. **Araçlar (25):** oyun içi profil Ayarlar → *Performans profili* ya da `?prof` (10 sn; XTICK + sıcak fonksiyon maliyeti, uzun kare, DOM/sn, yığın; panoya kopya → buraya yapıştır). `tools/xtick_audit.py` (207 kanca, 24'ü puan >6 → `docs/oto/XTICK_AUDIT.md`), `tools/wrap_map.py` (824 sarmalayıcı; killEnemy×80, dealHit×61 → `docs/oto/WRAP_MAP.md`). Yazılım çizicide (swiftshader) son ölçüm: kale ~70 kare/12 sn · ~230 çağrı, zindan ~240 kare · ~110 çağrı, `perf.py --war` (+60 düşman) 450–630 çağrı (düşman karışımına göre) — düşman instancing'i olmadan 420 hedefine inmez.
 
 **Yapılan (fps17, `99zzzzzzz_fps17.js`) · yazılım çizici:**
 
@@ -45,6 +46,8 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 ## 2 · Bitenler
 | Parça | Commit | Not |
 |---|---|---|
+| **26** Kolaylık: Tek Menü (B/☰), geri + sekme hafızası, ayar arama + tek tip satır, panelde Q/E/1–9/⌫, rozetler, mobil tam ekran panel; Kodeks çubuğu sızma hatası · His: beceri basış kuyruğu (450 ms), gövde yerine kafa bakışı ±80°, DRS kapalı + hafif kademelerde tam çözünürlük, küçük ekranda karakter yaratma · Kaldırılan: Derinleş ya da çık (dv8), ar15 yol çipi · Denge: eco26/gold26 (Sv30'a kadar kıt, 70'te tam), mitik kapısı (%25→%50) | bu commit | `99zzzzzzzzzzzz_ux26.js` `_fix26.js`; gerçek cihazda ölçülmedi |
+| **100 öneri (25)** P1 FPS ölçüm/profil, kalite hafızası, uzak iskelet LOD · P2 Kodeks 4 başlık, beceri paneli, ipucu katlama, fener havuzu, kor biyomu, `play.py` · P3 Paragon, Güç Kodeksi, tavlama, ustalık, beceri dalları, silah takımı, T1–T8, ölüm dökümü, 6 eşsiz · P4 öğretici, oturum hedefleri, Meydan Okumalar (Kâbus, Çukur, Dalga, Sınav, İn, Yarık Lordu, şöhret, heykeller, Kül Seli, atlas), kat nesneleri, patron fazları, dinamik müzik · P5 kayıt kurtarma, TURN ayarı, hediye, birlik etiketi, üs baskını, dünya patronu, yapı kodu, L1/R1 tüm panellerde, `wrap_map.py`, v1.4 | `7c5bf0c` `1c5f763` `487d7c0` + P5 | gerçek cihazda ölçülmedi; ağ özellikleri iki gerçek istemciyle denenmedi |
 | **FPS** 60 FPS şiarı, 3 kademeli zemin shader'ı, FPS yöneticisi · fps17 birleştirme/LOD/ısınma · perf.py -v | `d518f24` `65ebfda` `499fa92` | §0 |
 | K1 temizlik · K2 ayar düzeni (kısmen) · K3 Geçit/Işınlanma Taşı, NPC başlıkları · K4 envanter çubuğu, sekmeli ayarlar · K7 kılıç tutuşu 3. tur | `8595600` `3510520` `1ded32c` `f2dcea5` `512095a` `7b4ac11` | K7 gerçek cihazda bakılmalı |
 | K5 · K6 | `55970e6` · `18577e3` | 🟡 yalnız depo sayfalama + pil ayarı · İngilizce sözlük |
@@ -61,11 +64,18 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 | DI1–DI6 Diablo Immortal esinli | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md` |
 | RK17 Dünya Kademesi, Rekabet, Derinlik Puanı · denge (Mahzen 1–3 %25 yavaş) · envanter/öncelikli hedef düzeltmesi | `86bba8b` `d65cdf6` `d61aa8a` | |
 | YOL18 · 48 yükseliş yolu + Alfa 1.3 paketi + KDX19 Kodex uyanışları | `4a92980` `318480b` `d83b681` `a5f8880` | kartlar `assets/ui/paths/`; 🟡 4 kişilik partide uzak iskelet ~41 çağrı/kişi |
+| YOLK20 · yol kuralları (48 yol oynanış kuralı) | yolk20 | `99zzzzzz_yolk20.js`; dealHit/enemyHitPlayer/doRoll/useSkill/killEnemy/payCost/playerDie kancaları; kurallar YK20 tablosunda (TR+EN). 🟡 denge gerçek oyunda izlenecek |
 | Mobil HUD sadeleştirme · eski vektör ikonlar kapalı · İngilizce (kısmi) | `5f8589b` `457d18c` `bfe81cd` `9589d51` | |
 | H15 HUD yerleşim çözücü (`99zzzzzzz_hud16.js`) | `0582dce` `fb9bfa2` | çakışan HUD öğeleri itilir (0,05 ms/kare), menü odağı (hata 9). Test `python3 tools/hud.py` (7 ekran) |
 | MMIC16 minimap NPC simgeleri (`99zzzzzzz_mmic16.js`) | `fb9bfa2` | kasabada uzak etiket simgesi minimapte de |
 | Doku sistemi, stokastik zemin, karakter oranı, Verlet pelerin, CC0 ses ve müzik | `46bf763` `15b221a` `00cc4c0` `9e53779` `b039cf9` `3ca2bd5` `5b18317` `afddde3` `a535af6` `f415b6b` | |
 | Araçlar ve belgeler: kx.py, ship.sh, /paket · docs düzeni · CSS denetimi · hud.py · ship.sh main'i otomatik alır | `e09a37b` `2468a31` `6e443b7` `0582dce` + 2026-12-03 toparlama | |
+| UP19 · kalabalık ayrışması + travma sarsıntısı (Alfa 1.4) | up19 | `99zzzzzz_up19.js`; aday değerlendirmesi `docs/fikir/GITHUB_ADAYLAR.md` sonunda (neler alındı/reddedildi). Ek çizim çağrısı 0. 🟡 gerçek cihazda ölçülmedi |
+| KALE21 · Kül Kuyusu + 6 bina (Alfa 1.4) | kale21 | `99zzzzzzzzzzzzz_kale21.js`; meydan ortasında sondaj kuyusu (kafes asansörle iniş/çıkış sinematiği), çevresinde girilebilir Han/Demirhane/Simyahane/Mühürhane/Çarşı/Talimhane; taş istasyonlar ve NPC'ler binaların içinde, ustalar istasyonlar arası çalışır, oyuncu tezgâha gelince karşılar; içerideyken çatı/ön duvar kesilir. 🟡 gerçek cihazda ölçülmedi |
+| ON · öncelikli olay sistemi | on | `99zzzzzz_on.js`; `ON.add(olay,fn,öncelik,kimlik)`; yolk20/yol18/up19 sarmalayıcıları taşındı; HOOKS.md'de dinleyici tablosu. Sonraki: eski modüllerin killEnemy/dealHit sarmalayıcıları fırsat buldukça ON'a |
+| GATE27 · ilk 30 dk: sistemler seviyeyle açılır | gate27 | `99zzzzzzzzzzzzzz_gate27.js`; 19 sistem Sv2–20 arası açılır, açılışta tek seferlik tanıtım kartı; eski oyuncular sessizce açık; Ayarlar'dan kapatılır |
+| INTRO27 · prolog yerine giriş sinematiği | intro27 | `99zzzzzzzzzzzzzz_intro27.js`; gemi kanaldaki limana yanaşır → Rehber Yaren şehre yürütür → 6 bina renk koduyla tanıtılır (hardal Han, pas Demirhane, adaçayı Simyahane, mor Mühürhane, çivit Çarşı, bordo Talimhane) → kuyu → renk kartı → oyun. Eski prolog (99k_prolog10) ve w4Intro yeni karakterde devre dışı. 🟡 gerçek cihazda ölçülmedi |
+| OLCUM27 · gerçek cihaz ölçüm rutini | olcum27 | profil raporuna *İndir*; `tools/olcum.py` → `docs/olcum/README.md` tablosu. 🔴 henüz gerçek cihaz satırı yok |
 
 ## 3 · Açık hatalar ve istekler (Emre bildirdi)
 | # | Sorun | Durum |
@@ -84,8 +94,9 @@ Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can ç
 - **Gerçek cihaz:** hiçbir paket gerçek cihazda FPS ölçümü almadı (Chrome + Safari). R1/R3 Safari düzeltmeleri cihazda denenmedi.
 - **Yayın:** Android APK (`android.yml`, her main push'unda) ve GitHub Pages güncelliği bu ortamdan doğrulanamıyor; Actions sekmesinden bakılmalı.
 - **Online:** 4 kişilik partide uzak oyuncu iskeleti ~41 çağrı/kişi; gerçek ağda ölçülmedi.
-- **Büyük işler:** three.js r147 → r160 (D56) · TURN + iOS (D58 D59) · büyük dünya + üs baskını (D57 D60) · gerçek karakter modelleri (GLB64 kapalı, prosedürel rig).
-- **Test:** `tools/qa.py` duman testi, `tools/hud.py` HUD çakışma testi, `tools/perf.py` göreli FPS kapısı. Oynanış regresyon testi yok.
+- **Büyük işler:** three.js r147 → r160 (D56) · iOS (D59) · gerçek karakter modelleri (GLB64 kapalı, prosedürel rig) · düşman instancing (savaş sahnesi 450–630 → 420 çağrı) · tekil dekor atlası · modül birleştirme (`wrap_map.py` en uzun zincirler) · parti bulucu (sunucu gerekir) · sezon/lig (yalnız Kül Seli saatleri var).
+- **25'te kısmi:** TURN yalnız ayar (sunucu sağlanmalı) · üs baskını tek oyunculu PvE (D60'ın PvP yarısı yok) · dünya patronu yerel (oyuncular arası paylaşılmıyor) · birlik etiketi yerel · yapı kodu pasif ağacı yalnız plan olarak alır · kale ele geçirme yok.
+- **Test:** `tools/qa.py` duman testi, `tools/hud.py` HUD çakışma testi, `tools/perf.py` göreli FPS kapısı (`--war` savaş sahnesi), `tools/play.py` oynanış botu (tuşlarla savaş, ölüm/doğma, paneller, kayıt).
 - **Arşiv:** `docs/arsiv/` eski; yeni iş yalnız bu sayfaya.
 
 ## 5 · İş akışı

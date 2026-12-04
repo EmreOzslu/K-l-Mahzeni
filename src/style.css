@@ -1713,3 +1713,8 @@ body.ml17 #alfa{visibility:hidden}
 .prs20{filter:brightness(1.35);transform:scale(.96);transition:transform .08s,filter .08s}
 #st20{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);z-index:5;pointer-events:none;opacity:0;padding:5px 12px;border-radius:14px;background:rgba(20,14,8,.94);border:1px solid #c89a50;color:#ffe0a0;font:700 12.5px 'Alegreya Sans',sans-serif;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s,transform .15s}
 #st20.on{opacity:1;transform:translate(-50%,0)}
+/* YOLK20 · yol kuralı satırı */
+.y20r{font-size:11px;line-height:1.35;color:#e2d4ae;margin:5px 0 2px;text-align:left}
+.y20r b{color:var(--c,#e8c070)}
+.y18c .y20r{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;padding:0 6px}
+.y18m .y20r,.y18inf .y20r{display:block;font-size:12px;padding:0}

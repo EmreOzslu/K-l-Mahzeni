@@ -67,9 +67,9 @@ function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0'
   setS('#s'+i+' .cd','background',f>0?`conic-gradient(from 0deg,rgba(255,200,120,.0) 0,rgba(0,0,0,.72) 0 ${(f*360).toFixed(0)}deg,transparent 0)`:'none');setT('#s'+i+' .ct',cd>0?(cd>=1?Math.ceil(cd):cd.toFixed(1)):'');
   const c=SKILLS[key].cost*ST.costMul;const ok=ST.bloodMagic?P.hp>c*1.2:P.mp>=c;if(el.classList.contains('no')===ok)el.classList.toggle('no',!ok);}
  setS('#sR .cd','background',P.rollCd>0?`conic-gradient(rgba(0,0,0,.66) ${(P.rollCd/.6*360).toFixed(0)}deg,transparent 0)`:'none');
- const tpOff=Z&&Z.kind==='town'&&!DZ;const st=$('#sT');if(st.disabled!==!!tpOff)st.disabled=!!tpOff;st.title=Z&&Z.kind==='town'?(DZ?'Zindana dön':'Portal'):'Kasabaya portal';
+ const tpOff=Z&&Z.kind==='town'&&!DZ;const st=$('#sT');if(st.disabled!==!!tpOff)st.disabled=!!tpOff;{const _t=Z&&Z.kind==='town'?(DZ?'Zindana dön':'Portal'):'Kasabaya portal';if(st.title!==_t)st.title=_t;}
  for(let i=0;i<2;i++){setS('#f'+i,'--f',(P.fl[i]/P.flMax).toFixed(3));setT('#f'+i+' b',P.fl[i]);const e=$('#f'+i);if(e.classList.contains('out')!==(P.fl[i]<1))e.classList.toggle('out',P.fl[i]<1);}
- for(let i=0;i<2;i++){const c=P.charms[i],ok=i<ST.charm&&c;setS('#f'+(i+2),'--f',ok?P.charmCh[i].toFixed(3):'0');setT('#f'+(i+2)+' b',ok?c.name.slice(0,2):'');const e=$('#f'+(i+2));e.title=ok?c.name:(i<ST.charm?'Boş tılsım yuvası':'Kilitli');e.classList.toggle('out',!ok);}
+ for(let i=0;i<2;i++){const c=P.charms[i],ok=i<ST.charm&&c;setS('#f'+(i+2),'--f',ok?P.charmCh[i].toFixed(3):'0');setT('#f'+(i+2)+' b',ok?c.name.slice(0,2):'');const e=$('#f'+(i+2));{const _t=ok?c.name:(i<ST.charm?'Boş tılsım yuvası':'Kilitli');if(e.title!==_t)e.title=_t;}e.classList.toggle('out',!ok);}
  {const n=partyN();$('#bNet').classList.toggle('on',n>1);setT('#netN',n>1?n:'');}
  $('#bPas').classList.toggle('glow',P.treePts>0||(P.ascPts>0&&P.acts>0));
  let bh='';const bf=(n,c,t,mx)=>{bh+=`<div class="bf" style="--c:${c}"><img src="${HUDIMG.FB}" alt=""><i>${esc(n.slice(0,1))}</i><u style="height:${mx?Math.round((1-t/mx)*100):0}%"></u><b>${t!=null?(t>=60?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:'+String(Math.ceil(t)).padStart(2,'0')):''}</b><span>${esc(n)}</span></div>`;};

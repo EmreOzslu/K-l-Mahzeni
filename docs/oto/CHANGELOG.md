@@ -2,6 +2,23 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.4 · Derinlik ve Meydan Okumalar
+
+- **Yeni giriş ⚓**: prolog kalktı. Yeni karakter, kuyunun söylentisini duyup Kül Denizi'nden gemiyle gelen bir yabancı; limanda Rehber Yaren karşılıyor, şehre yürütüp altı binayı renk koduyla tanıtıyor (neyi nereden alırsın). Her an Geç ⏭.
+- **Kül Kuyusu ⛓**: kalenin ortasında derin bir sondaj kuyusu; mahzene artık kafes asansörle inip çıkıyorsun. Çevresinde içine girilen altı bina: Han, Demirhane, Simyahane, Mühürhane, Çarşı, Talimhane. Ustalar içeride işinin başında; yanlarına gelince seni karşılıyorlar.
+- **İlk adımlar sade ⟡**: yeni karakterde sistemler seviye ilerledikçe tek tek açılır (Sv 2–20); her açılışta kısa bir tanıtım kartı nerede olduğunu ve ne işe yaradığını söyler. Ayarlar → kapatılabilir.
+- **Yol kuralları ⚙** · 48 yükseliş yolunun her biri artık oynayışını değiştiren bir kural getirir: Kan Rahibi canla büyü yapar, Gölge Gezgini taklada görünmez olur ve ilk vuruşu kesin kritiktir, Bariyer İlahı emdiği hasarı bir sonraki vuruşuna ekler, Kudret İlahı kritik yapamaz ama her vuruşu ağırdır… İlahlık, ilk yolun kuralının üstüne ikincisini ekler. Kurallar seçim kartında ve Yükseliş sekmesinde yazar.
+- **Kolaylık** · Tek Menü (**B** / ☰): tüm paneller 4 başlıkta, aramalı; geri düğmesi ve sekme hafızası; ayarlarda arama ve tek tip satırlar; panelde Q/E sekme değiştirir; harcanmamış puan rozetleri; mobilde tam ekran panel ve kaydırarak sekme.
+- **His** · Beceri basışı kaybolmaz (kısa dokunuş yeter); karakter düşmana gövdesiyle değil başıyla bakar; mobilde görüntü daha net; küçük ekranda yeni karakter yaratma düzeni. "Derinleş ya da çık" kesesi kaldırıldı.
+- **Denge** · Ganimet ve altın 30. seviyeye kadar daha kıt, sonra yavaş yavaş açılır; mitik eşya iki kat nadir.
+- **Kalabalık ve sarsıntı** · Düşmanlar artık tek noktada üst üste binmiyor, çevrene dağılıp seni sarıyor. Kamera sarsıntısı rastgele titreme yerine pürüzsüz bir darbe gibi; gücü aynı.
+- **Derinlik paneli 🜂** · Paragon tahtaları ve glifler, Güç Kodeksi (eşsiz etkiyi parçalayıp sakla), tavlama ve 12 kademeli ustalık, beceri dalları, X ile ikinci silah takımı. 6 yeni eşsiz.
+- **Meydan Okumalar 🜄** · Kâbus katları, Çukur, 5 dalgalı sürü savunması, 3 katlık Sınav (Kaos modu), in patronu, Yarık Lordu, şöhret ve hesap geneli heykeller, Kül Seli saatleri, atlas pasifi.
+- **Zindan yaşıyor** · Katlarda heykel, ritüel sunağı, lanetli sandık, sefer kalıntısı ve kamp; patronlarda %50 ve %22 fazları, savaşa göre değişen müzik.
+- **Topluluk 🜁** · Partideki oyuncuya hediye, birlik etiketi, paylaşılabilir yapı kodu, üs baskını, 2 saatte bir uyanan dünya patronu, TURN rölesi ayarı.
+- **Okunurluk** · Kodeks 4 başlıkta, kilitli beceriler ayrı satırda, uzun ipuçları katlanır, eşya özelliklerinde T1–T8 kademe rozeti, ölüm ekranında son 5 sn vuruş dökümü, öğretici şeridi ve oturum hedefleri.
+- **Performans** · Oyun içi FPS profili (Ayarlar), cihazın kalite seviyesi hatırlanır, efekt tavanı kaliteye bağlı, uzak oyuncu iskeletleri gizlenir; bozuk kayıt otomatik yedekten açılır.
+
 ## Alfa 1.3 · Yükseliş Yolları
 
 - **48 yükseliş yolu** · Her sınıfa 6 yol: 50. seviyede iki yoldan birini seçersin, 100. seviyede seçtiğin yolun iki ilahlığından biri seni bekler. Seçim, sinematik bir yol ayrımı anıyla gelir.

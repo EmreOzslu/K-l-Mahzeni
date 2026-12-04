@@ -10,6 +10,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 3. **Bütçe (MID):** kare başına JS < 6 ms (masaüstü ölçümü), çizim çağrısı kalede ≤ 500, zindanda ≤ 260, her yeni piksel-başı doku okuması en çok 2 örnek; yeni dinamik ışık ekleme. Kare başına `new`/büyük dizi yok; DOM'a her karede yazma yok.
 4. **Statik şeyleri birleştir/örnekle:** tekrar eden dekor `InstancedMesh`, küçük prop için çokgen sayısı < 1500.
 5. **Gerçek cihaz ölçümü** olmadan "60 FPS" deme; yazılım çizici yalnız göreli (regresyon) kapısıdır, gerçek FPS'i garanti etmez. Doğrulanmadıysa açıkça "gerçek cihazda ölçülmedi" yaz.
+   **Ölçüm rutini:** cihazda oyunu aç → `?prof` ya da Ayarlar → Performans profili → *Ölç* (10 sn gerçek oyun, zindanda dövüşürken) → *İndir* (`km-olcum-*.txt`). Repoya al: `python3 tools/olcum.py dosya.txt "Cihaz adı" [not]` → `docs/olcum/` + `docs/olcum/README.md` tablosu (✔ ≥58 FPS ve ≤3 uzun kare). Büyük görsel/kale değişikliğinden sonra Emre'den bir ölçüm iste.
 
 ## Görev nasıl başlar (en ucuz yol)
 0. Ne yapılacağı belirsizse: `python3 tools/plan.py durum` ve `siradaki` (100 maddelik plan), `python3 tools/kx.py plan` (FPS kapısı + hatalar + durum).
@@ -31,6 +32,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 ## Altın kurallar
 - Yalnız `src/` (ve `tools/`, `docs/`) düzenle; `index.html` derleyici üretir. Şu yolları taşıma: `index.html assets/ sw.js og.jpg s1/ manifest.webmanifest icon-*.png`.
 - **Tek kapsam:** tüm `src/js/NN_*.js`, ardından `src/js/x/NN_*.js` (NN sırasıyla) tek fonksiyonda birleşir. Yeni global = `plan.py sonek` ile ayrılan benzersiz sonek, önce `kx.py g '\bAD\b'`. Aynı üst düzey `function` adı iki dosyada olamaz (derleme hata verir).
+- **Oyun olayına tepki → ON, sarmalama değil:** `ON.add('kill',e=>{…},öncelik,'kimlik')` (olaylar: preHit hit hurt roll skill kill cost die enemies; ayrıntı `src/js/99zzzzzz_on.js` başı, dinleyici listesi `python3 tools/hooks.py` çıktısı (docs/oto/HOOKS.md, izlenmez)). Yeni olay gerekiyorsa ON dosyasına TEK tetikleyici sarmalayıcı ekle.
 - **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` önceki sarmalayıcıları siler (ship.sh uyarır).
 - **Determinizm:** harita üretimi `seeded()` içinde; online misafir aynı seed'den üretir.
 - Materyalleri her karede `new` yapma (dispose işlemsiz; önbellekle). Düşük kalite (`QL`) de kapsanmalı.

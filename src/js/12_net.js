@@ -82,7 +82,7 @@ function netBuildRemote(r,m){const C=CLASSES[m.c];const L=C.look;let o;
  if(old){scene.remove(old.root);try{disposeRig(old);}catch(e){}}}
 function remReset(r){const B=r.rig&&r.rig.body,Y=r.rig&&r.rig.yaw;if(!B)return;B.rotation.x=0;B.rotation.z=0;B.scale.set(1,1,1);Y.position.set(0,0,0);r.rl=0;}
 function dropRemote(i){const r=NET.remote[i];if(!r)return;if(r.rig){scene.remove(r.rig.root);disposeRig(r.rig);}if(r.el)r.el.remove();delete NET.remote[i];}
-function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];const here=r.zk===zk;if(r.rig)r.rig.root.visible=here;if(r.el)r.el.style.display=here?'block':'none';if(!r.rig)continue;
+function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];const here=r.zk===zk;/* fps25: 30 m'den uzak iskelet çizilmez; DOM yalnız değişince */const far=here&&P&&Math.hypot(r.x-P.x,r.z-P.z)>30;if(r.rig&&r.rig.root.visible!==(here&&!far))r.rig.root.visible=here&&!far;{const _d=here&&!far?'block':'none';if(r.el&&r.el.style.display!==_d)r.el.style.display=_d;}if(!r.rig)continue;
   if(!here){if(r.rl>0||r.lay)remReset(r);r.lay=0;continue;}
   try{
   const ox=r.x,oz=r.z;const sn=snapAt(r);const tx=sn?sn.x:r.tx,tz=sn?sn.z:r.tz;

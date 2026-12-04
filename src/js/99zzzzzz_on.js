@@ -1,0 +1,41 @@
+/* ON · Alfa 1.4 · Öncelikli olay sistemi (sarmalama zincirinin yerini alır)
+ Neden: 850+ sarmalayıcı zinciri sırası dosya adına bağlı, okunmuyor, her katman kare/vuruş başına ek çağrı.
+ Yeni kod için kural: oyun olayına tepki vereceksen sarmalama yerine ON.add kullan.
+   ON.add('kill',e=>{…},prio,'kimlik')   prio büyük olan önce çalışır (varsayılan 0). kimlik verirsen aynı kimlik ikinci kez eklenmez.
+   ON.off('kill','kimlik'|fn)
+ Olaylar (her biri TEK sarmalayıcıyla tetiklenir; dinleyici yoksa maliyet ~0):
+   preHit(e,s,C)          vuruş öncesi; C={m:çarpan,crit:zorla kritik,nocrit:kritiği kapat,add:düz ek hasar}
+   hit(e,s,dmg,crit,o)    hasar verildikten sonra (dmg>0)
+   hurt(dmg,src,el,kind)  oyuncuya hasar gelmeden; yeni dmg döndür (undefined = aynı). 0/negatif → hasar iptal
+   roll()                 başarılı takla sonrası
+   skill(idx)             başarılı beceri sonrası
+   kill(e)                düşman bu çağrıda öldüyse (e.owner/summon filtrelemesi dinleyicide)
+   cost(c)                beceri bedeli; undefined dışı (true/false) dönen ilk dinleyici sonucu payCost sonucudur
+   die()                  oyuncu ölmeden; true dönen ilk dinleyici ölümü iptal eder (iptal etmiyorsan undefined döndür)
+   enemies(dt)            updateEnemies sonrası (oyun modunda)
+ Hata yalıtımı: dinleyici hatası yutulur, konsola bir kez yazılır; diğerleri çalışmaya devam eder. */
+const ON={_:{},err:{},cf:0,
+ add(ev,fn,prio,id){const L=this._[ev]||(this._[ev]=[]);if(id&&L.some(h=>h.id===id))return fn;L.push({fn,p:prio||0,id:id||null});L.sort((a,b)=>b.p-a.p);return fn;},
+ off(ev,k){const L=this._[ev];if(!L)return;const i=L.findIndex(h=>h.id===k||h.fn===k);if(i>=0)L.splice(i,1);},
+ has(ev){const L=this._[ev];return!!(L&&L.length);},
+ _e(ev,h,x){if(!this.err[ev+(h.id||'')]){this.err[ev+(h.id||'')]=1;console.warn('ON',ev,h.id||'',x);}},
+ emit(ev,a,b,c,d,e){const L=this._[ev];if(!L)return;for(let i=0;i<L.length;i++){const h=L[i];try{h.fn(a,b,c,d,e);}catch(x){this._e(ev,h,x);}}},
+ reduce(ev,v,a,b,c){const L=this._[ev];if(!L)return v;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(v,a,b,c);if(r!==undefined)v=r;}catch(x){this._e(ev,h,x);}if(!(v>0))return v;}return v;},
+ first(ev,a,b){/* undefined dönmeyen ilk sonuç */const L=this._[ev];if(!L)return undefined;for(let i=0;i<L.length;i++){const h=L[i];try{const r=h.fn(a,b);if(r!==undefined)return r;}catch(x){this._e(ev,h,x);}}return undefined;},
+ list(){const o={};for(const k in this._)o[k]=this._[k].map(h=>(h.id||'?')+':'+h.p);return o;}};
+/* ---------- tek sarmalayıcılı tetikleyiciler ---------- */
+{const _dh=dealHit;dealHit=function(e,s,mult,o){const H=ON._;if(!((H.preHit&&H.preHit.length)||(H.hit&&H.hit.length))||!e||e.dead||!s)return _dh.apply(this,arguments);
+  const C={m:1,crit:0,nocrit:0,add:0};ON.emit('preHit',e,s,C);
+  let ob,sc,res;if(C.crit){ob=P.buff.olum;P.buff.olum=1;}if(C.nocrit&&!C.crit){sc=s.crit;s.crit=0;}
+  let m=(mult==null?1:mult)*C.m;if(C.add>0){const pk=s.pk;let base=0;if(pk)for(const el of ELS)base+=pk[el]||0;if(base>0)m+=C.add/base;}
+  ON.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
+  if(res>0)ON.emit('hit',e,s,res,!!(C.crit||ON.cf),o);return res;};}
+/* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
+{const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}
+{const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(ON.has('hurt')&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){dmg=ON.reduce('hurt',dmg,src,el,kind);if(!(dmg>0))return;}return _eh.call(this,src,dmg,el,kind);};}
+{const _dr=doRoll;doRoll=function(){if(!ON.has('roll'))return _dr.apply(this,arguments);const ok=!(P.dead||P.roll>0||P.rollCd>0||(P.ail&&P.ail.frozen>0));const r=_dr.apply(this,arguments);if(ok&&P.roll>0)ON.emit('roll');return r;};}
+{const _us=useSkill;useSkill=function(idx){const r=_us.apply(this,arguments);if(r)ON.emit('skill',idx);return r;};}
+{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);if(was&&e.dead)ON.emit('kill',e);return r;};}
+{const _pc=payCost;payCost=function(c){if(ON.has('cost')){const r=ON.first('cost',c);if(r!==undefined)return r;}return _pc.apply(this,arguments);};}
+{const _pd=playerDie;playerDie=function(){if(!P.dead&&ON.has('die')&&ON.first('die'))return;return _pd.apply(this,arguments);};}
+{const _ue=updateEnemies;updateEnemies=function(dt){const r=_ue.apply(this,arguments);if(MODE==='play')ON.emit('enemies',dt);return r;};}
