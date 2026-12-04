@@ -4,11 +4,11 @@ PERSIST.push('soz28','soz28t');
 /* okuma süresi: ~15 harf/sn (dakikada ~180 kelime) + başlangıç payı; çok kısa satır da en az 2,6 sn kalır */
 function rt28(s){const n=String(s||'').length;return Math.max(2.6,Math.min(11,1.5+n/15));}
 const SZ28={on:false,a:null,b:null,lines:null,i:0,t:0,gap:0,nm:['',''],sid:null,cd:6,scan:0,walk:0,recent:[],bind:{},el:null,v:new THREE.Vector3()};
-const NM28={guard:['Kemal','Fikret','Selim','Oya','Ercan'],work:['Recep','Durmuş','Şerife','Halil','Sevim'],ref:['Melek','Yusuf','Hacer','Ali','Döndü']};
+const NM28={guard:['Gerd','Falk','Sten','Oda','Erwin'],work:['Rasmus','Dirk','Sibba','Hal','Wynn'],ref:['Mael','Jory','Hesse','Alrik','Dora']};
 const HUM28=o=>o&&(o.kind==='guard'||o.kind==='work'||o.kind==='ref')&&o.rig;
 function nm28(o){if(!o.nm28){const L=NM28[o.kind]||['Biri'];o.nm28=L[o.i%L.length];}return o.nm28;}
 function sozSt28(){if(!P.soz28||typeof P.soz28!=='object')P.soz28={};if(!P.soz28t||typeof P.soz28t!=='object')P.soz28t={};}
-/* isim bağı: bir hikâye karakteri (Bekir…) bu oturumda tek bir aktörde yaşar */
+/* isim bağı: bir hikâye karakteri (Bram…) bu oturumda tek bir aktörde yaşar */
 function bound28(name){const o=SZ28.bind[name];if(o&&TL10.act.indexOf(o)>=0)return o;delete SZ28.bind[name];return null;}
 function okCond28(x){return (P.lvl||1)>=(x.l||1)&&(P.acts||0)>=(x.a||0);}
 /* (a,b) çifti için konuşma seç: önce sıradaki hikâye bölümü, yoksa tek seferlik */

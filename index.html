@@ -7366,7 +7366,7 @@ const BUNI=[
  {id:'b_vorh',slot:'amulet',base:'Diş Kolye',name:'Vorh\'un Taç Dişi',boss:0,mods:{physP:45,crit:4,critM:40,life:45,killNova:20},fl:'Mezar Kralı tacını yalnız ölüme bırakır.'},
  {id:'b_ilse',slot:'ring',base:'Safir Yüzük',name:'Ilse\'nin Boğulmuş Yemini',boss:1,mods:{coldP:55,chillAura:1,es:60,coldRes:35,cspd:12},fl:'Suyun altında da dua edilir.'},
  {id:'b_seyyale',slot:'armor',base:'Ayin Zırhı',name:'Kök Ananın Kabuğu',boss:2,mods:{life:120,lifeP:18,regen:8,armP:90,stunP:60},fl:'Toprağın kalbi ağır atar.'},
- {id:'b_kezban',slot:'gloves',base:'Demir Eldiven',name:'Kezban\'ın Örs Elleri',boss:3,mods:{fireP:60,ignite:25,igniteSpread:1,aspd:16,physFlat:10},fl:'Her darbe bir kılıç doğurur.'},
+ {id:'b_kezban',slot:'gloves',base:'Demir Eldiven',name:'Kethra\'nın Örs Elleri',boss:3,mods:{fireP:60,ignite:25,igniteSpread:1,aspd:16,physFlat:10},fl:'Her darbe bir kılıç doğurur.'},
  {id:'b_aurel',slot:'helm',base:'Rahip Kukuletası',name:'Aurel\'in Kül Hâlesi',boss:4,mods:{spellP:70,lightP:40,extraProj:2,spirit:20,es:90,move:10},fl:'Kül, son duadır.'}
 ];
 const UNI=[
@@ -7430,11 +7430,11 @@ const ASC={
   {n:'Parçalayıcı',d:'Ağır sersemlemiş düşmanlar ölünce patlar',st:{stunExplode:1}}]}
 };
 const NPCS={
- smith:{n:'Demirci Ruşen',col:0x5a3a24,skin:0xb08060,d:'Söküm, üretim, tavlama'},
- alch:{n:'Simyacı Nergis',col:0x2a4a3a,skin:0xc89a78,d:'Küre takası, iksirler'},
- occ:{n:'Okültist Lâl',col:0x3a1e4e,skin:0xa88aa0,d:'Güç Kodeksi'},
- gam:{n:'Kumarbaz Zekâ',col:0x4a3a12,skin:0xc8a080,d:'Kumar'},
- stab:{n:'Seyis Hamdi',col:0x4a3a2a,skin:0xb08060,d:'Binek ahırı'}
+ smith:{n:'Demirci Garrod',col:0x5a3a24,skin:0xb08060,d:'Söküm, üretim, tavlama'},
+ alch:{n:'Simyacı Wenna',col:0x2a4a3a,skin:0xc89a78,d:'Küre takası, iksirler'},
+ occ:{n:'Okültist Morwen',col:0x3a1e4e,skin:0xa88aa0,d:'Güç Kodeksi'},
+ gam:{n:'Kumarbaz Ziska',col:0x4a3a12,skin:0xc8a080,d:'Kumar'},
+ stab:{n:'Seyis Halvard',col:0x4a3a2a,skin:0xb08060,d:'Binek ahırı'}
 };
 
 /* ================= VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç ================= */
@@ -7500,8 +7500,8 @@ const ENEMY={
 const BOSS={
  king:{n:'Mezar Kralı Vorh',rig:'skel',sc:2.3,col:0xd8ccb0,eye:0x7cf2e6,hp:1300,dmg:20,el:'phys',spd:2.1,crown:1,wpn:'sword',pat:['cleave','slam','summon','rain','leap','cleave','wave'],summon:'archer',res:{cold:20}},
  nun:{n:'Boğulmuş Rahibe Ilse',rig:'wraith',sc:2.1,col:0x6fb8c8,eye:0xe0ffff,hp:1700,dmg:19,el:'cold',spd:2.6,pat:['spiral','ring','blink','nova','summon','pools'],summon:'drowned',res:{cold:40,phys:20}},
- kok:{n:'Kök Ana Seyyale',rig:'golem',sc:2,col:0x3a2a1a,eye:0x9fe07a,hp:2000,dmg:23,el:'phys',spd:2,antlers:1,pat:['slam','line','summon','leap','rain','charge'],summon:'wolf',res:{cold:30}},
- smith:{n:'Demirci Ana Kezban',rig:'golem',sc:1.9,col:0x4a3a30,eye:0xff7a20,hp:2400,dmg:28,el:'fire',spd:1.9,wpn:'hammer',pat:['slam','line','charge','rain','wave','leap','pools'],summon:'imp',res:{fire:40,phys:20}},
+ kok:{n:'Kök Ana Verdra',rig:'golem',sc:2,col:0x3a2a1a,eye:0x9fe07a,hp:2000,dmg:23,el:'phys',spd:2,antlers:1,pat:['slam','line','summon','leap','rain','charge'],summon:'wolf',res:{cold:30}},
+ smith:{n:'Demirci Ana Kethra',rig:'golem',sc:1.9,col:0x4a3a30,eye:0xff7a20,hp:2400,dmg:28,el:'fire',spd:1.9,wpn:'hammer',pat:['slam','line','charge','rain','wave','leap','pools'],summon:'imp',res:{fire:40,phys:20}},
  bishop:{n:'Kül Piskoposu Aurel',rig:'robe',sc:2.3,col:0x3a1e3e,eye:0xff60d0,hp:3100,dmg:26,el:'light',spd:2.2,wpn:'staff',crown:1,pat:['rain','ring','spiral','summon','blink','nova','wave','pools'],summon:'wraith',res:{light:40}}
 };
 
@@ -12486,21 +12486,21 @@ XTICK.push(dt=>{if(!Z||!Z.enemies)return;for(const e of Z.enemies){if(!e.baff||e
  if(e.baff.includes('ofke')&&f<.3&&!e.enr){e.enr=1;e.spd=(e.spd||1)*1.5;e.dmg*=1.35;bigMsg('ÖFKE','#ff3a1a');if(e.rig)e.rig.root.traverse(m=>{if(m.material&&m.material.emissive&&!m.material.isMeshBasicMaterial){m.material=m.material.clone();m.material.emissive.setHex(0x601000);}});}
  if(e.baff.includes('ayna')&&!e.twin){e.twin=1;const fp=freeSpot(Z,e.x+2,e.z);const t2=spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,2,{hpMul:3});if(t2){t2.summon=1;t2.name='Gölge İkiz';t2.twinOf=e;}}}});
 {const _dh7=dealHit;dealHit=function(e,s,m,o){if(e&&e.twinOf&&!e.twinOf.dead&&!e.dead){const r=_dh7(e,s,m,o);_dh7(e.twinOf,s,(m||1)*.5,Object.assign({},o||{},{kb:0}));return r;}return _dh7(e,s,m,o);};}
-/* Bozkır görev zinciri: kapıdaki Gözcü Ayla */
+/* Bozkır görev zinciri: kapıdaki Gözcü Aldis */
 PERSIST.push('wq');
 const WQ=[{n:'Haydut Belası',d:'Haydut Kampı\'nı temizle',k:'bandit',r:'gold'},{n:'Sessiz Dua',d:'Harabe Şapel\'i temizle',k:'chapel',r:'leg'},{n:'Ulu Kurt',d:'Kurt İni\'ni temizle',k:'wolf',r:'leg'},{n:'Ölü Köyün Laneti',d:'Terk Edilmiş Köy\'ü temizle',k:'village',r:'leg2'},{n:'Kraterin Tiranı',d:'Kül Krateri\'ni temizle',k:'crater',r:'final'}];
 function wqStep(){return P.wq||0;}
 function wqGive(r){const il=Math.max(Z.alvl,P.lvl);if(r==='gold')dropGold(Math.round(300*(1+P.lvl*.8)),P.x,P.z+1);if(r==='leg'){dropItem(makeGear(il+1,4),P.x,P.z+1);}if(r==='leg2'){for(let i=0;i<2;i++)dropItem(makeGear(il+2,4),P.x+R(-1,1),P.z+1);}
  if(r==='final'){for(let i=0;i<3;i++)dropItem(makeGear(il+3,4),P.x+R(-1,1),P.z+1);if(chance(.25))dropItem(makeMythic(il),P.x,P.z+1.5);P.titles=P.titles||{};P.titles.bozkir=1;bigMsg('BOZKIR HÜKÜMDARI','#ffd060');}}
 {const _ew=enterWorld;enterWorld=function(){_ew();const z=Z;if(!z||!z.world)return;const g=WPOI[0];const rig=buildRig({hero:1,cls:'avci',rig:'hum',col:0x3a3424,skin:0xc89a78,eye:0x222222,hood:0x2e2a1e,cloak:0x26301e});const x=g.x+3.5,y=g.y-2.5;rig.root.position.set(x,0,y);rig.root.rotation.y=-1.2;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
-  z.inter.push({kind:'npc',x,z:y,r:2.2,label:'Gözcü Ayla',act:()=>{const s=wqStep();if(s>=WQ.length){say('Gözcü Ayla',['Bozkır artık senin, hükümdar. Yine de gözünü açık tut.'],'#9fe07a');return;}const q=WQ[s];
-   if(P.wqDone===s){P.wq=s+1;P.wqDone=null;say('Gözcü Ayla',['İşte bu! Ödülünü al.'],'#9fe07a');wqGive(q.r);sfx('vo_win');save();return;}say('Gözcü Ayla',[s===0?'Bozkır kana bulandı. Yardım edersen hem altın hem şan var.':'Bir iş daha var.','Görev: '+q.n+' · '+q.d],'#9fe07a');}});
-  z.labels.push({x,y:2.3,z:y,t:'Gözcü Ayla',sub:'Bozkır görevleri'});};}
-XTICK.push(()=>{if(!Z||!Z.world)return;const s=wqStep();if(s>=WQ.length||P.wqDone===s)return;const q=WQ[s];const p=WPOI.find(o=>o.k===q.k);if(p&&p.cleared){P.wqDone=s;bigMsg('GÖREV TAMAM · '+q.n,'#9fe07a');msg('Gözcü Ayla\'ya dön');sfx('lvl');}});
-{const _xh9=xhud;xhud=function(dt){_xh9(dt);const el=$('#xhud');if(!el)return;let s=el.querySelector('.xwq');const show=Z&&Z.world&&wqStep()<WQ.length;if(!show){if(s)s.remove();return;}const q=WQ[wqStep()];const h=`📜 ${q.n}${P.wqDone===wqStep()?' ✓ Ayla\'ya dön':' · '+q.d}`;if(!s){el.insertAdjacentHTML('beforeend','<span class="xc x2 xwq" style="color:#9fe07a"></span>');s=el.querySelector('.xwq');}if(s.textContent!==h)s.textContent=h;};}
+  z.inter.push({kind:'npc',x,z:y,r:2.2,label:'Gözcü Aldis',act:()=>{const s=wqStep();if(s>=WQ.length){say('Gözcü Aldis',['Bozkır artık senin, hükümdar. Yine de gözünü açık tut.'],'#9fe07a');return;}const q=WQ[s];
+   if(P.wqDone===s){P.wq=s+1;P.wqDone=null;say('Gözcü Aldis',['İşte bu! Ödülünü al.'],'#9fe07a');wqGive(q.r);sfx('vo_win');save();return;}say('Gözcü Aldis',[s===0?'Bozkır kana bulandı. Yardım edersen hem altın hem şan var.':'Bir iş daha var.','Görev: '+q.n+' · '+q.d],'#9fe07a');}});
+  z.labels.push({x,y:2.3,z:y,t:'Gözcü Aldis',sub:'Bozkır görevleri'});};}
+XTICK.push(()=>{if(!Z||!Z.world)return;const s=wqStep();if(s>=WQ.length||P.wqDone===s)return;const q=WQ[s];const p=WPOI.find(o=>o.k===q.k);if(p&&p.cleared){P.wqDone=s;bigMsg('GÖREV TAMAM · '+q.n,'#9fe07a');msg('Gözcü Aldis\'e dön');sfx('lvl');}});
+{const _xh9=xhud;xhud=function(dt){_xh9(dt);const el=$('#xhud');if(!el)return;let s=el.querySelector('.xwq');const show=Z&&Z.world&&wqStep()<WQ.length;if(!show){if(s)s.remove();return;}const q=WQ[wqStep()];const h=`📜 ${q.n}${P.wqDone===wqStep()?' ✓ Aldis\'e dön':' · '+q.d}`;if(!s){el.insertAdjacentHTML('beforeend','<span class="xc x2 xwq" style="color:#9fe07a"></span>');s=el.querySelector('.xwq');}if(s.textContent!==h)s.textContent=h;};}
 /* çanta dolmak üzereyken gereksizleri otomatik altına çevir */
 let AJ=0;XTICK.push(dt=>{AJ-=dt;if(AJ>0||!Z||Z.kind==='town')return;AJ=3;try{if(invCnt()>=INV_MAX-2){const g0=P.gold;sellJunk();if(P.gold>g0)msg('Çanta doluyordu · gereksizler <b>'+fmtN(P.gold-g0)+'</b> altına çevrildi');}}catch(e){}});
-SYSL.push(['🎮','Kol','Her pencere D-pad/analogla gezilir, ✕ seç, ○ geri. START basılı tut: Komuta Menüsü (her işlev). Ekranın altında o an hangi tuşun ne yaptığı yazar.',null],['👑','Patron huyları','Kalkanlı, bölünen, ışınlanan, daralan arena, öfkeli, gölge ikiz.',null],['📜','Bozkır görevleri','Bozkır Kapısı\'ndaki Gözcü Ayla: 5 görevlik zincir, sonunda Bozkır Hükümdarı unvanı.',null]);
+SYSL.push(['🎮','Kol','Her pencere D-pad/analogla gezilir, ✕ seç, ○ geri. START basılı tut: Komuta Menüsü (her işlev). Ekranın altında o an hangi tuşun ne yaptığı yazar.',null],['👑','Patron huyları','Kalkanlı, bölünen, ışınlanan, daralan arena, öfkeli, gölge ikiz.',null],['📜','Bozkır görevleri','Bozkır Kapısı\'ndaki Gözcü Aldis: 5 görevlik zincir, sonunda Bozkır Hükümdarı unvanı.',null]);
 
 /* ================= ANDROID KABUĞU KÖPRÜSÜ ================= */
 const IS_APK=/KulMahzeniAndroid/.test(navigator.userAgent);
@@ -12587,7 +12587,7 @@ const LORE=[
  'Ziyafet bitmeden ışıklar söndü. Tabaklar hâlâ dolu, misafirler hâlâ oturuyor.',
  'Turkuaz alev yakmaz; hatırlatır. Unuttuğun her şeyi, tek tek.',
  'Zincirler aşağıyı tutmak için değildi. Yukarıdakileri aşağı çekmek içindi.',
- 'Gözcü Ayla bozkırda kül fırtınasını gördüğünde ağlamadı. Saydı: yedi gün, yedi gece.',
+ 'Gözcü Aldis bozkırda kül fırtınasını gördüğünde ağlamadı. Saydı: yedi gün, yedi gece.',
  'Kül Kralı tahtını terk etmedi. Taht onu terk etti; o hâlâ oturduğunu sanıyor.',
  'Yağmur buraya hiç ulaşmaz. Ama taşlar ıslak. Kimin gözyaşı olduğunu sorma.',
  'Mahzenin dibinde bir çan var. Her çaldığında yukarıda biri uyanmaz.',
@@ -12777,15 +12777,15 @@ const STORY=[
   pre:[['Mezar Kralı Vorh','Yukarıda hâlâ yağmur yağıyor mu? Ben unuttum. Kül her şeyi unutturur.']],
   epi:[['Mezar Kralı Vorh','Ben… kapıyı tutuyordum. Şimdi kim tutacak?'],['Anlatıcı','Taht boşaldı. Kül durmadı. Daha aşağıdan, boğuk bir çan sesi geliyor.']]},
  {pro:[['Anlatıcı','Boğuk Katakomblar: kazancıların ateşi söndürmek için suyu saldığı yer.'],['Rahibe Ilse\'nin Sesi','Ateşi boğmak için kardeşlerimi boğdum. Su yetmedi. Hiçbir zaman yetmez.']],
-  mid:[['Gölge','Ilse ateşi durdurmaya çalıştı. Kasaban ona ne yaptı, biliyor musun? Kapıları üstüne kilitledi.'],['Anlatıcı','Kilidin üstündeki isim tanıdık: Kül Kalesi Konseyi. Ve altında, küçük, Gözcü Ayla\'nın işareti.']],
+  mid:[['Gölge','Ilse ateşi durdurmaya çalıştı. Kasaban ona ne yaptı, biliyor musun? Kapıları üstüne kilitledi.'],['Anlatıcı','Kilidin üstündeki isim tanıdık: Kül Kalesi Konseyi. Ve altında, küçük, Gözcü Aldis\'in işareti.']],
   pre:[['Boğulmuş Rahibe Ilse','Islak taşa basma. Ağlayan biziz.']],
   epi:[['Boğulmuş Rahibe Ilse','Su beni affetti. Sen etme.'],['Anlatıcı','Katakombların dibi kızıl ışıkla yanıyor. Biri aşağıda, külü dövüyor.']]},
- {pro:[['Anlatıcı','Kızıl Dökümhane. Kül burada eritildi, zırha, kılıca, kasabanın zenginliğine döküldü.'],['Demirci Ozan','Evet. Ben de burada çıraktım. Kezban Ana\'nın elinden öğrendim her şeyi. Bilmiyordum demeyeceğim.']],
+ {pro:[['Anlatıcı','Kızıl Dökümhane. Kül burada eritildi, zırha, kılıca, kasabanın zenginliğine döküldü.'],['Demirci Ozan','Evet. Ben de burada çıraktım. Kethra Ana\'nın elinden öğrendim her şeyi. Bilmiyordum demeyeceğim.']],
   mid:[['Gölge','Kuşandığın zırhın her halkası bir yakarıştan. Kasaba seni bunun için gönderdi: ocağı yeniden yakman için.'],['Anlatıcı','Ozan\'ın çekici muhafızın elinde. İhanet ikiye bölündü: kapıyı açan da, kapatan da oydu.']],
-  pre:[['Demirci Ana Kezban','Gel evlat. Senin de içinde biraz kül var. Hepimizin var.']],
-  epi:[['Demirci Ana Kezban','Ocağı söndürebilirsin. Ama yaktığı şeyi geri getiremezsin.'],['Anlatıcı','Örsün altında bir merdiven. Kemiklerden örülmüş bir katedrale iniyor.']]},
+  pre:[['Demirci Ana Kethra','Gel evlat. Senin de içinde biraz kül var. Hepimizin var.']],
+  epi:[['Demirci Ana Kethra','Ocağı söndürebilirsin. Ama yaktığı şeyi geri getiremezsin.'],['Anlatıcı','Örsün altında bir merdiven. Kemiklerden örülmüş bir katedrale iniyor.']]},
  {pro:[['Anlatıcı','Kemik Katedrali. Kül\'ün ilk vaazının verildiği yer.'],['Kül Piskoposu Aurel','Sizi korkutmak istemedim. Hatırlatmak istedim. Kül, unuttuğunuz her şeydir.']],
-  mid:[['Gölge','Ayla bozkırda fırtınayı saydı: yedi gün, yedi gece. Aurel\'in emriyle. Kervanları o yönlendirdi.'],['Anlatıcı','Herkes bir parça kapıyı açtı. Kimse tamamını değil. Asıl soru şu: kim kapatacak?']],
+  mid:[['Gölge','Aldis bozkırda fırtınayı saydı: yedi gün, yedi gece. Aurel\'in emriyle. Kervanları o yönlendirdi.'],['Anlatıcı','Herkes bir parça kapıyı açtı. Kimse tamamını değil. Asıl soru şu: kim kapatacak?']],
   pre:[['Kül Piskoposu Aurel','Son kez soruyorum: hatırlamak mı istiyorsun, yoksa yeniden unutmak mı?']],
   epi:[['Kül Piskoposu Aurel','Ateş sönüyor… ve ben hatırlıyorum. Hepsini. Ne kadar ağırmış.'],['Anlatıcı','Kül yağmuru durdu. Kasabada ilk kez gerçek bir yağmur yağıyor. Taşlar ıslak. Bu kez kimsenin gözyaşı değil.']]}];
 function w4Story(a,k){X3();P.story=P.story||{};const id=a+':'+k;if(P.story[id])return;const S=STORY[a]&&STORY[a][k];if(!S)return;P.story[id]=1;after(k==='pro'?2.5:1.2,()=>{for(const[n,l]of S)say(n,[l],n==='Anlatıcı'?'#c9b48a':n==='Gölge'?'#ff6a4a':'#ffb060');});save();}
@@ -12943,11 +12943,11 @@ function w5Dress(z){if(!z||z.w5||z.kind!=='dungeon'||!z.rooms)return;z.w5=1;cons
 {const _ef5=enterFloor;enterFloor=function(f,s){const b=Z;_ef5(f,s);if(Z!==b&&!LOW)try{w5Dress(Z);}catch(e){console.warn('w5',e);}};}
 /* --- ŞEHİR --- */
 const NPC2={
- murat:{n:'Fener Bekçisi Murat',col:0x2a3a4a,skin:0xb08060,lines:['Fenerleri ben yakarım, kül söndürür. Yirmi yıldır aynı kavga.','Gece portalın yanında bir gölge gördüm. Sana benziyordu… ama daha yorgun.','Turkuaz ışık mı? O fener değil evlat. Ona bakma.']},
- leman:{n:'Çamaşırcı Leman',col:0x6a4a5a,skin:0xc89a78,lines:['Çamaşırlar asla kurumuyor. Yağmur yok, ama her şey ıslak.','Kocam mahzene indi. Gömleğini hâlâ yıkıyorum, dönerse temiz olsun.','Ozan\'a güvenme. Ellerinde hep kurum vardı, örse dokunmadığı günlerde bile.']},
+ murat:{n:'Fener Bekçisi Mord',col:0x2a3a4a,skin:0xb08060,lines:['Fenerleri ben yakarım, kül söndürür. Yirmi yıldır aynı kavga.','Gece portalın yanında bir gölge gördüm. Sana benziyordu… ama daha yorgun.','Turkuaz ışık mı? O fener değil evlat. Ona bakma.']},
+ leman:{n:'Çamaşırcı Lenna',col:0x6a4a5a,skin:0xc89a78,lines:['Çamaşırlar asla kurumuyor. Yağmur yok, ama her şey ıslak.','Kocam mahzene indi. Gömleğini hâlâ yıkıyorum, dönerse temiz olsun.','Ozan\'a güvenme. Ellerinde hep kurum vardı, örse dokunmadığı günlerde bile.']},
  tavsan:{n:'Sokak Çocuğu Tavşan',col:0x5a4a2a,skin:0xd0a080,lines:['Bir altın ver, sana sırrı söyleyeyim: çatlak duvarlar parlar!','Fareler aşağıdan geliyor. Onlar da kaçıyor bence.','Büyüyünce senin gibi olacağım. Ya da… hiç büyümeyeceğim.']},
- kemal:{n:'Emekli Muhafız Kemal',col:0x4a4a40,skin:0xa87858,lines:['Ağır düşman yere vurmadan önce omzunu kaldırır. Gördüğün an çekil.','Şamanı ilk sen indir. Yoksa sürü bitmez.','Kırmızı fıçıların yanında savaşma. Ya da… tam onların yanında savaş.']},
- aras:{n:'Gezgin Ozan Aras',col:0x3a2a5a,skin:0xc8a080,lines:['Bir türkü yazıyorum: "Kül yağdı, kimse korkmadı…" Sonunu bulamadım.','Kemik Katedrali\'nde çanlar kendi kendine çalarmış. Ben buna şarkı derim.','Bana bir hikâye getir, sana bir şarkı vereyim. Adil değiş tokuş.']}};
+ kemal:{n:'Emekli Muhafız Kell',col:0x4a4a40,skin:0xa87858,lines:['Ağır düşman yere vurmadan önce omzunu kaldırır. Gördüğün an çekil.','Şamanı ilk sen indir. Yoksa sürü bitmez.','Kırmızı fıçıların yanında savaşma. Ya da… tam onların yanında savaş.']},
+ aras:{n:'Gezgin Ozan Aric',col:0x3a2a5a,skin:0xc8a080,lines:['Bir türkü yazıyorum: "Kül yağdı, kimse korkmadı…" Sonunu bulamadım.','Kemik Katedrali\'nde çanlar kendi kendine çalarmış. Ben buna şarkı derim.','Bana bir hikâye getir, sana bir şarkı vereyim. Adil değiş tokuş.']}};
 function w5Town(z){if(!z||z.w5t||z.kind!=='town')return;z.w5t=1;const lite=typeof P2L==='function'&&P2L();
  /* çatlak + su birikintisi + moloz */
  for(let i=0;i<(lite?25:45);i++){const x=R(4,42),y=R(4,36);if(!free(z,x,y))continue;decal(crackTex(),x,y,R(1,2.2),0xffffff,.6,9999);}
@@ -13046,7 +13046,7 @@ function kgFix(root){if(!root)return;const w=document.createTreeWalker(root,Node
 {let pend=new Set(),raf=0;const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')pend.add(m.target.parentNode);else m.addedNodes.forEach(n=>pend.add(n.nodeType===3?n.parentNode:n));}if(!raf)raf=requestAnimationFrame(()=>{raf=0;const s=pend;pend=new Set();mo.disconnect();try{s.forEach(n=>n&&n.isConnected&&kgFix(n));}catch(e){}mo.observe(document.body,{childList:true,subtree:true,characterData:true});});});
  kgFix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true});}
 
-/* ================= KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Selvi'nin 10 parçalık görev serisi ================= */
+/* ================= KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Sigrun'un 10 parçalık görev serisi ================= */
 PERSIST.push('qs','qb');
 /* --- 1) şehri büyüt: 46×40 → 80×70 (eski kısım aynen kalır, doğuya ve güneye yeni mahalleler) --- */
 const HOUSES3=[[50,4,7,5],[59,3,6,6],[68,4,8,5],[50,14,6,6],[70,13,6,7],[52,28,7,5],[66,27,8,6],[5,45,7,5],[16,44,6,6],[5,58,8,6],[18,58,6,5],[46,46,7,5],[57,44,6,6],[70,45,7,6],[48,58,6,6],[66,58,9,6],[30,61,6,5]];
@@ -13081,23 +13081,23 @@ function w6Town(z){if(!z||z.w6||z.kind!=='town')return;z.w6=1;const lite=typeof 
 /* --- 3) ortam NPC'leri: her mahallede yaşam --- */
 const NPC3={
  nesrin:{n:'Kumaşçı Nesrin',col:0x6a2a3a,skin:0xc89a78,x:56,y:22,lines:['Bu ipek Katakomblardan geldi. Islak ama hâlâ parlak. Senin gibi.','Fiyat sorma, hikâye sor. Hikâyesi olan kumaş daha pahalı.','Rahibe Ilse\'nin cübbesini ben dokudum. Bir daha kimseye dokumayacağım.']},
- bekir:{n:'Baharatçı Bekir',col:0x5a4a1a,skin:0xb08060,x:66,y:22,lines:['Kül tuzu! Yemeğe değil, yaraya. Yanar ama kapatır.','Dökümhaneden gelen kervanlar artık boş dönüyor. Ocak sönüyor diyorlar.','Selvi Hanım\'a uğra. Kör ama benden iyi görür.']},
+ bekir:{n:'Baharatçı Bekir',col:0x5a4a1a,skin:0xb08060,x:66,y:22,lines:['Kül tuzu! Yemeğe değil, yaraya. Yanar ama kapatır.','Dökümhaneden gelen kervanlar artık boş dönüyor. Ocak sönüyor diyorlar.','Sigrun Hanım\'a uğra. Kör ama benden iyi görür.']},
  hayri:{n:'Mezarcı Hayri',col:0x2a2a2a,skin:0xa08070,x:14,y:48,lines:['Bu hafta yedi mezar kazdım. Altısı boş kaldı. Ölüler aşağıda kalmayı seçiyor.','Mezar taşına isim yazmıyoruz artık. Kül siliyor.','Gece burada bir çan sesi duyarsan sayma. Sayarsan seni de sayarlar.']},
  gulbeyaz:{n:'Bahçıvan Gülbeyaz',col:0x3a5a2a,skin:0xd0a080,x:24,y:46,lines:['Külde yalnız ısırgan büyüyor. Ben de ısırgan yetiştiriyorum, ne yapayım.','Kökler aşağı doğru büyüyor burada, yukarı değil. Bir şey onları çekiyor.','Bir gün gerçek bir gül açtıracağım. Yağmur yağdığı gün.']},
- reis:{n:'Kayıkçı Reis Ferhat',col:0x1a3a4a,skin:0xa87858,x:56,y:60,lines:['Kanal Katakomblara bağlanır. Suyun dibinde bir çan var, ben duydum.','Kayık mı? Aşağı giden kayığa bilet kesmem. Dönüş bileti yok çünkü.','Ayla\'nın kervanları buradan geçerdi. Hepsi boş, hepsi ağır.']},
+ reis:{n:'Kayıkçı Reis Ferhat',col:0x1a3a4a,skin:0xa87858,x:56,y:60,lines:['Kanal Katakomblara bağlanır. Suyun dibinde bir çan var, ben duydum.','Kayık mı? Aşağı giden kayığa bilet kesmem. Dönüş bileti yok çünkü.','Aldis\'in kervanları buradan geçerdi. Hepsi boş, hepsi ağır.']},
  meltem:{n:'Kaçakçı Meltem',col:0x3a1a2a,skin:0xc89a78,x:70,y:52,lines:['Bana bakma. Ben buradaymış gibi yapıyorum, sen de yapma.','Mühür Taşı mı arıyorsun? Riskli işler bana göre. Ödülü bölüşürüz.','Ozan\'ın çekicini bana satmaya çalıştılar. Damgasını görünce geri verdim.']},
- bilge:{n:'Hafız Bilge',col:0x4a3a5a,skin:0xb89070,x:34,y:52,lines:['Kitaplar yandı ama ben ezberledim. Sor, anlatayım.','Lâl\'in kodeksi yarım. Diğer yarısı Kemik Katedrali\'nde.','Aurel bir zamanlar iyi bir rahipti. Unutmak istemedi. Hatırlamak da istemedi.']}};
+ bilge:{n:'Hafız Bilge',col:0x4a3a5a,skin:0xb89070,x:34,y:52,lines:['Kitaplar yandı ama ben ezberledim. Sor, anlatayım.','Morwen\'in kodeksi yarım. Diğer yarısı Kemik Katedrali\'nde.','Aurel bir zamanlar iyi bir rahipti. Unutmak istemedi. Hatırlamak da istemedi.']}};
 function w6Npcs(z){for(const k in NPC3){const N=NPC3[k];const fp=freeSpot(z,N.x,N.y);const rig=buildRig({rig:'hum',col:N.col,skin:N.skin,eye:0x222222,hood:k==='meltem'||k==='hayri'?N.col:null,cloak:k==='reis'?0x1a2a3a:null});
  rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=R(0,6.28);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.labels.push({x:fp.x,y:2.2,z:fp.z,t:N.n,sub:''});let li=0;
  z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:N.n+' · konuş',g:rig.root,act(){say(N.n,[N.lines[li%N.lines.length]],'#e8c890');li++;rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);sfx('ui_tab');K3qEvent('talk',k);}});}}
 /* --- 4) KÂHİN SELVİ ve 10 parçalık görev serisi: "Külün On Mührü" --- */
 const K3QS=[
- {n:'I · Renklerin Dili',tut:1,giver:['Ben Selvi. Gözlerim kül tuttu ama renkleri hâlâ duyarım. Al şu ikisini.','Beyaz sıradandır. Mavi büyülüdür: bir iki küçük güç taşır. Sarı nadirdir: dört-altı güç. Turuncu eşsizdir: adı, hikâyesi ve kuralı bozan bir gücü vardır.','Ve iki renk daha var, anlatması zor: Mitik ve İlahi. Mitik eşya tanrıların kullandığı bir silahtır; İlahi ise tanrının kendisinden bir parça. Ben ömrümde bir kez gördüm.','Şimdi in. İkinci kata ulaş ve on beş canavar öldür. Düşen eşyaların rengine bak.'],
+ {n:'I · Renklerin Dili',tut:1,giver:['Ben Sigrun. Gözlerim kül tuttu ama renkleri hâlâ duyarım. Al şu ikisini.','Beyaz sıradandır. Mavi büyülüdür: bir iki küçük güç taşır. Sarı nadirdir: dört-altı güç. Turuncu eşsizdir: adı, hikâyesi ve kuralı bozan bir gücü vardır.','Ve iki renk daha var, anlatması zor: Mitik ve İlahi. Mitik eşya tanrıların kullandığı bir silahtır; İlahi ise tanrının kendisinden bir parça. Ben ömrümde bir kez gördüm.','Şimdi in. İkinci kata ulaş ve on beş canavar öldür. Düşen eşyaların rengine bak.'],
   gift(){dropItem(makeGear(Math.max(2,P.lvl),1),P.x+1,P.z);dropItem(makeGear(Math.max(2,P.lvl),2),P.x-1,P.z);},goal:'2. kata in ve 15 düşman öldür',t:{floor:2,kill:15},done:'Gördün mü? Bir mavi kılıç ile bir sarı kılıç aynı demirden ama başka şarkılar söyler.'},
  {n:'II · Altın Yazılar',tut:1,giver:['Sarı bir eşya al ve kuşan. Üzerine dikkatle bak: her satır bir güç.','Öndeki güçlere "önek" deriz: ateş hasarı, can gibi. Arkadakilere "sonek": hız, direnç. Örneğin "Yakıcı Kılıç, Kurtların" — önek ateş, sonek saldırı hızı.','Satırları karşılaştır: yeşil ok kazanç, kırmızı ok kayıp. Akıllı kuşanma tuşu bunu senin için yapar ama sen de bil.'],
   gift(){const it=makeGear(Math.max(3,P.lvl),2);dropItem(it,P.x+1,P.z);},goal:'Bir nadir (sarı) eşya kuşan',t:{eqRare:1},done:'Güzel. Artık yazıyı okuyorsun, sadece rengi değil.'},
- {n:'III · Örsün Dili',tut:1,giver:['İşine yaramayan eşyayı çöpe atma. Demirci Ruşen\'e götür, sök.','Söküm demir verir; nadir eşyalar ruh, eşsizler kor bırakır. Bunlarla eşyalarını güçlendirirsin, yeni eşya dökersin.','Örnek: üç beyaz eşya üç demir eder. Bir sarı eşya demir ve ruh. Üç eşya sök, gel.'],
-  gift(){for(let i=0;i<3;i++)dropItem(makeGear(Math.max(2,P.lvl-1),0),P.x+R(-1,1),P.z+1);},goal:'3 eşya sök (Demirci Ruşen / envanter)',t:{salvage:3},done:'Örs konuştu, sen dinledin. Bu dili unutma.'},
+ {n:'III · Örsün Dili',tut:1,giver:['İşine yaramayan eşyayı çöpe atma. Demirci Garrod\'a götür, sök.','Söküm demir verir; nadir eşyalar ruh, eşsizler kor bırakır. Bunlarla eşyalarını güçlendirirsin, yeni eşya dökersin.','Örnek: üç beyaz eşya üç demir eder. Bir sarı eşya demir ve ruh. Üç eşya sök, gel.'],
+  gift(){for(let i=0;i<3;i++)dropItem(makeGear(Math.max(2,P.lvl-1),0),P.x+R(-1,1),P.z+1);},goal:'3 eşya sök (Demirci Garrod / envanter)',t:{salvage:3},done:'Örs konuştu, sen dinledin. Bu dili unutma.'},
  {n:'IV · Kürelerin Fısıltısı',tut:1,giver:['Şu küreleri gör: her biri eşyaya başka bir şey fısıldar.','Kaos Küresi nadir bir eşyanın güçlerini yeniden atar. Yüceltme Küresi bir güç ekler. İptal Küresi bir güç siler. Riskli ama tanrılar da böyle doğdu.','Bir küreyi bir eşyaya uygula. Ne çıkacağını bilmeden. Cesaret de bir güçtür.'],
   gift(){for(let i=0;i<2;i++)dropCur(rollCurrency(),P.x+R(-1,1),P.z+1);},goal:'Bir küreyi bir eşyaya uygula',t:{cur:1},done:'Fısıltıyı duydun. Bazen iyi söyler, bazen kötü. Ama hep bir şey söyler.'},
  {n:'V · Bağlı Taşlar',tut:1,giver:['Beceriler tek başına yarım şarkıdır. Destek taşı onlara nakarat ekler.','Örneğin Çoklu Mermi taşı oklarını çoğaltır ama her birini zayıflatır. Alan taşı patlamaları genişletir.','Bu taşı becerilerinden birine bağla. Beceri ekranında, becerinin yanındaki boş yuvaya.'],
@@ -13117,18 +13117,18 @@ function K3qProg(q,c){const t=q.t,L=[];const fl=Z&&Z.kind==='dungeon'?Z.floor:0;
  if(t.floor)L.push([Math.min(c.floor,t.floor),t.floor]);if(t.kill)L.push([Math.min(c.kill||0,t.kill),t.kill]);if(t.elite)L.push([Math.min(c.elite||0,t.elite),t.elite]);if(t.salvage)L.push([Math.min(c.salvage||0,t.salvage),t.salvage]);
  if(t.secret)L.push([Math.min(c.secret||0,t.secret),t.secret]);if(t.eqRare)L.push([Object.values(P.eq||{}).some(it=>it&&it.rar>=2)?1:0,1]);if(t.sup)L.push([Object.values(P.sup||{}).some(a=>a&&a.some&&a.some(Boolean))?1:0,1]);
  for(const k of['cur','mid','boss','seal'])if(t[k])L.push([c[k]?1:0,1]);return L;}
-function K3qCheck(){const s=K3qS(),q=K3qCur();if(!q)return;const L=K3qProg(q,s.c);if(L.every(([a,b])=>a>=b)&&!s.ready){s.ready=1;bigMsg('GÖREV TAMAM · '+q.n,'#ffc050');banner(q.n,'Kâhin Selvi\'ye dön · ödülün seni bekliyor');sfx('vo_win');save();}}
+function K3qCheck(){const s=K3qS(),q=K3qCur();if(!q)return;const L=K3qProg(q,s.c);if(L.every(([a,b])=>a>=b)&&!s.ready){s.ready=1;bigMsg('GÖREV TAMAM · '+q.n,'#ffc050');banner(q.n,'Kâhin Sigrun\'a dön · ödülün seni bekliyor');sfx('vo_win');save();}}
 function K3qReward(q){const b=P.qb;b.my=+(b.my+1).toFixed(2);b.dv=+(b.dv+.1).toFixed(2);dropGold(Math.round(120*(1+P.lvl*.4)),P.x+1,P.z);
  const idx=K3QS.indexOf(q);if(idx>=5)dropItem(makeGear(Math.max(2,P.lvl+1),chance(.4)?4:3),P.x-1,P.z);if(idx===7&&chance(.5))dropItem(makeMythic(Math.max(3,P.lvl)),P.x,P.z+1);if(idx===9){dropItem(makeMythic(Math.max(3,P.lvl+2)),P.x,P.z+1);if(chance(.25))dropItem(makeDivine(Math.max(3,P.lvl+2)),P.x+1,P.z+1);}
  banner('Mühür kırıldı: '+q.n,`Kalıcı: Mitik şansı +%1 (toplam %${b.my}) · İlahi şansı +%0,1 (toplam %${b.dv.toFixed(1)})`);sfx('myth');ringFx(P.x,P.z,0xffc050,.3,5,.8);}
-function K3selviTalk(){const s=K3qS();const q=K3QS[s.i];if(!q){say('Kâhin Selvi',['Bütün mühürleri kırdın. Artık ben senden öğreneceğim.'],'#d0a0ff');return;}
- if(!s.on){s.on=1;s.c={};s.ready=0;for(const l of q.giver)say('Kâhin Selvi',[l],'#d0a0ff');if(q.gift)after(.5,()=>q.gift());msg('<b style="color:#ffc050">Yeni görev · '+q.n+'</b>: '+q.goal);save();return;}
- K3qCheck();if(s.ready){say('Kâhin Selvi',[q.done],'#d0a0ff');K3qReward(q);s.i++;s.on=0;s.ready=0;s.c={};save();if(K3QS[s.i])after(2,()=>msg('<b style="color:#d0a0ff">Selvi</b> seni yeniden çağırıyor: '+K3QS[s.i].n));return;}
- const L=K3qProg(q,s.c);say('Kâhin Selvi',['Henüz değil. '+q.goal+' — '+L.map(([a,b])=>a+'/'+b).join(' · ')],'#d0a0ff');}
-function w6Selvi(z){const x=34,y=30;const fp=freeSpot(z,x,y);const rig=buildRig({rig:'hum',col:0x3a1e4e,skin:0xc8a898,eye:0xe8e0ff,hood:0x2a1240,cloak:0x2a1240,wpn:'staff'});rig.holdStaff=1;
+function K3selviTalk(){const s=K3qS();const q=K3QS[s.i];if(!q){say('Kâhin Sigrun',['Bütün mühürleri kırdın. Artık ben senden öğreneceğim.'],'#d0a0ff');return;}
+ if(!s.on){s.on=1;s.c={};s.ready=0;for(const l of q.giver)say('Kâhin Sigrun',[l],'#d0a0ff');if(q.gift)after(.5,()=>q.gift());msg('<b style="color:#ffc050">Yeni görev · '+q.n+'</b>: '+q.goal);save();return;}
+ K3qCheck();if(s.ready){say('Kâhin Sigrun',[q.done],'#d0a0ff');K3qReward(q);s.i++;s.on=0;s.ready=0;s.c={};save();if(K3QS[s.i])after(2,()=>msg('<b style="color:#d0a0ff">Sigrun</b> seni yeniden çağırıyor: '+K3QS[s.i].n));return;}
+ const L=K3qProg(q,s.c);say('Kâhin Sigrun',['Henüz değil. '+q.goal+' — '+L.map(([a,b])=>a+'/'+b).join(' · ')],'#d0a0ff');}
+function w6Sigrun(z){const x=34,y=30;const fp=freeSpot(z,x,y);const rig=buildRig({rig:'hum',col:0x3a1e4e,skin:0xc8a898,eye:0xe8e0ff,hood:0x2a1240,cloak:0x2a1240,wpn:'staff'});rig.holdStaff=1;
  rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=Math.PI;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.lights.push({x:fp.x,y:2.2,z:fp.z,c:0xb070ff,i:1.6,r:6});
- const lab={x:fp.x,y:2.6,z:fp.z,t:'Kâhin Selvi',sub:'Külün On Mührü'};z.labels.push(lab);z.selvi={lab};
- z.inter.push({kind:'selvi',x:fp.x,z:fp.z,r:2,get label(){const s=K3qS();return s.ready?'Kâhin Selvi · ödülü al':s.on?'Kâhin Selvi · görev':'Kâhin Selvi · yeni görev';},g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);K3selviTalk();}});}
+ const lab={x:fp.x,y:2.6,z:fp.z,t:'Kâhin Sigrun',sub:'Külün On Mührü'};z.labels.push(lab);z.selvi={lab};
+ z.inter.push({kind:'selvi',x:fp.x,z:fp.z,r:2,get label(){const s=K3qS();return s.ready?'Kâhin Sigrun · ödülü al':s.on?'Kâhin Sigrun · görev':'Kâhin Sigrun · yeni görev';},g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);K3selviTalk();}});}
 
 /* olay kancaları */
 {const _k=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_k(e,s,i);if(!e||w||e.summon||!inDungeon())return;K3qEvent('kill',e);if(e.mid)K3qEvent('mid');else if(e.boss&&Z.boss)K3qEvent('boss');};}
@@ -13140,14 +13140,14 @@ let K3QT=0;XTICK.push(dt=>{K3QT+=dt;if(K3QT<1)return;K3QT=0;if(P&&P.qs&&P.qs.on)
 /* ödül: kalıcı mitik/ilahi şansı (seçkin, patron ve sandık düşüşlerinde) */
 {const _dl=dropLoot;dropLoot=function(x,z,rar,boss){_dl.apply(this,arguments);const b=P&&P.qb;if(!b||(!boss&&rar<2))return;const il=(Z&&Z.alvl)||P.lvl;if(b.my>0&&chance(b.my/100))dropItem(makeMythic(il),x+R(-1,1),z+R(-1,1));if(b.dv>0&&chance(b.dv/100))dropItem(makeDivine(il,pick(['weapon','armor','helm','ring'])),x+R(-1,1),z+R(-1,1));};}
 /* takipçi */
-{const _xh6=xhud;xhud=function(dt){_xh6(dt);const el=$('#xhud');if(!el)return;const s=P&&P.qs,q=s&&s.on&&K3QS[s.i];let ex=el.querySelector('.xq');if(!q){if(ex)ex.remove();return;}const L=K3qProg(q,s.c);const t=(s.ready?'✓ ':'◆ ')+q.n+(s.ready?' · Selvi\'ye dön':' · '+L.map(([a,b])=>a+'/'+b).join(' '));if(!ex){el.insertAdjacentHTML('beforeend',`<span class="xc x2 xq" style="color:#d0a0ff"></span>`);ex=el.querySelector('.xq');}if(ex.textContent!==t)ex.textContent=t;};}
+{const _xh6=xhud;xhud=function(dt){_xh6(dt);const el=$('#xhud');if(!el)return;const s=P&&P.qs,q=s&&s.on&&K3QS[s.i];let ex=el.querySelector('.xq');if(!q){if(ex)ex.remove();return;}const L=K3qProg(q,s.c);const t=(s.ready?'✓ ':'◆ ')+q.n+(s.ready?' · Sigrun\'a dön':' · '+L.map(([a,b])=>a+'/'+b).join(' '));if(!ex){el.insertAdjacentHTML('beforeend',`<span class="xc x2 xq" style="color:#d0a0ff"></span>`);ex=el.querySelector('.xq');}if(ex.textContent!==t)ex.textContent=t;};}
 /* görev defteri: L / komuta menüsü */
-function K3qBook(){const s=K3qS(),b=P.qb;modal(`<div class="rcbox" style="max-width:560px;max-height:80vh;overflow:auto"><h3 style="font-family:Cinzel,serif;color:#d0a0ff">Külün On Mührü</h3><p style="color:#a19380">Kâhin Selvi · Kül Kalesi, eski meydanın güneyi. Kalıcı ödüller: Mitik +%${b.my} · İlahi +%${(b.dv||0).toFixed(1)}</p>${K3QS.map((q,i)=>`<div style="padding:7px 0;border-top:1px solid #3a2a1a;opacity:${i>s.i?.4:1}"><b style="color:${i<s.i?'#9fe07a':i===s.i?'#ffc050':'#a19380'}">${i<s.i?'✓':i===s.i?'◆':'·'} ${q.n}${q.tut?' <small style="color:#3fe0cc">rehber</small>':''}</b><br><small>${i<=s.i?q.goal:'mühürlü'}</small></div>`).join('')}<button data-qb style="margin-top:10px;padding:8px 16px;background:#222;border:1px solid #555;border-radius:8px;color:#ccc">Kapat</button></div>`,o=>{o.querySelector('[data-qb]').onclick=modalClose;});}
+function K3qBook(){const s=K3qS(),b=P.qb;modal(`<div class="rcbox" style="max-width:560px;max-height:80vh;overflow:auto"><h3 style="font-family:Cinzel,serif;color:#d0a0ff">Külün On Mührü</h3><p style="color:#a19380">Kâhin Sigrun · Kül Kalesi, eski meydanın güneyi. Kalıcı ödüller: Mitik +%${b.my} · İlahi +%${(b.dv||0).toFixed(1)}</p>${K3QS.map((q,i)=>`<div style="padding:7px 0;border-top:1px solid #3a2a1a;opacity:${i>s.i?.4:1}"><b style="color:${i<s.i?'#9fe07a':i===s.i?'#ffc050':'#a19380'}">${i<s.i?'✓':i===s.i?'◆':'·'} ${q.n}${q.tut?' <small style="color:#3fe0cc">rehber</small>':''}</b><br><small>${i<=s.i?q.goal:'mühürlü'}</small></div>`).join('')}<button data-qb style="margin-top:10px;padding:8px 16px;background:#222;border:1px solid #555;border-radius:8px;color:#ccc">Kapat</button></div>`,o=>{o.querySelector('[data-qb]').onclick=modalClose;});}
 addEventListener('keydown',e=>{if(MODE==='play'&&!e.repeat&&e.code==='KeyL')K3qBook();});
 setTimeout(()=>{try{if(typeof CMDS!=='undefined'&&!CMDS.some(c=>c[1]==='Görev Defteri'))CMDS.push(['📜','Görev Defteri','L',()=>K3qBook()]);}catch(e){}},600);
-/* ilk kez kasabaya girene Selvi'yi işaret et */
-{let told=0;XTICK.push(()=>{if(told||!Z||Z.kind!=='town'||MODE!=='play'||!P)return;const s=K3qS();if(s.i===0&&!s.on){told=1;after(6,()=>msg('<b style="color:#d0a0ff">Kâhin Selvi</b> meydanın güneyinde seni bekliyor · mor ışık'));}else told=1;});}
-SYSL.push(['📜','Külün On Mührü','Kâhin Selvi\'nin 10 parçalık görev serisi (ilk 5\'i eşya rehberi). Her görev kalıcı olarak mitik şansını +%1, ilahi şansını +%0,1 artırır (seçkin, patron ve sandık düşüşlerinde). Defter: L. Şehir 3 katına çıktı: Çarşı Mahallesi, Kül Bahçeleri & Mezarlık, Kanal Rıhtımı.',null]);
+/* ilk kez kasabaya girene Sigrun'u işaret et */
+{let told=0;XTICK.push(()=>{if(told||!Z||Z.kind!=='town'||MODE!=='play'||!P)return;const s=K3qS();if(s.i===0&&!s.on){told=1;after(6,()=>msg('<b style="color:#d0a0ff">Kâhin Sigrun</b> meydanın güneyinde seni bekliyor · mor ışık'));}else told=1;});}
+SYSL.push(['📜','Külün On Mührü','Kâhin Sigrun\'un 10 parçalık görev serisi (ilk 5\'i eşya rehberi). Her görev kalıcı olarak mitik şansını +%1, ilahi şansını +%0,1 artırır (seçkin, patron ve sandık düşüşlerinde). Defter: L. Şehir 3 katına çıktı: Çarşı Mahallesi, Kül Bahçeleri & Mezarlık, Kanal Rıhtımı.',null]);
 /* yerinde genişlet: eski zemin/duvar örneklerini kaldır, ızgarayı büyüt, karoları yeniden diz, yeni evleri kur */
 function w6Houses(z){const roofM=[mkMat(0x5a2418),mkMat(0x3a2a22),mkMat(0x2a3440)],wallM=actMats('town').wall,winM=new THREE.MeshBasicMaterial({color:0xffc060}),doorM=mkMat(0x3a2414),M=propMats();
  z.houses.filter(h=>h.n3).forEach((hs,i)=>{const g=new THREE.Group(),hh=R(2.2,3.4);g.position.set(hs.x+hs.w/2,0,hs.y+hs.h/2);
@@ -13156,17 +13156,17 @@ function w6Houses(z){const roofM=[mkMat(0x5a2418),mkMat(0x3a2a22),mkMat(0x2a3440
   mesh(RG.box,M.woodD,g,0,hh+.05,0,hs.w+.2,.15,hs.h+.2);if(chance(.6))mesh(RG.box,M.stoneD,g,hs.w*.25,hh+1.4,-hs.h*.15,.4,1.2,.4);z.group.add(g);z.lights.push({x:hs.x+hs.w/2,y:1.5,z:hs.y+hs.h+.6,c:0xffb060,i:.9,r:4});});}
 function w6Rebuild(){const z=TOWN;if(!z||z.w6x)return;z.w6x=1;const A=actMats('town');const mats=new Set([].concat(A.floor||[],A.wall,A.cap).filter(Boolean));
  for(const o of z.group.children.slice())if(o.isInstancedMesh&&mats.has(o.material))z.group.remove(o);
- w6Expand(z);buildTiles(z);w6Houses(z);w6Town(z);w6Npcs(z);w6Selvi(z);}
+ w6Expand(z);buildTiles(z);w6Houses(z);w6Town(z);w6Npcs(z);w6Sigrun(z);}
 try{w6Rebuild();}catch(e){console.warn('town3',e);}
 
 /* ================= KAT LORDLARI: her 5 katta bir (25 ve 50 hariç) · 32 lord · 8 mekanik · her biri özel bir yetenek verir · dünya kademesine göre ödül ================= */
 PERSIST.push('lords');
 const LD_LFL=[5,10,15,20,30,35,40,45];
 const LD_LNAMES=[
- ['Tırnakçı Vesta','Zincirli Abbot Kerem','Mum Yiyen Saro','Yağmursuz Reis','Kör Kemancı Ilgaz','Islak Taşın Annesi','Son Mühürcü Danyal','Kemik Katip Orhun'],
- ['Boğulmuş Çan Tora','Su Gelini Melis','Sessiz Kayıkçı','Taşkın Rahibe Zehra','Midye Kral Okyar','Dipteki Koro','Yosun Taçlı Sema','Batık Piskopos Enver'],
- ['Kızıl Örsçü Bora','Cüruf Ana Hacer','Pas Şövalyesi Tolga','Erimiş Gelin Asya','Körük Devi Yaman','Çekiç Kardeşler','Dökme Melek Lâle','Ocak Bekçisi Ateş'],
- ['Kemik Korist Ruhi','Çan Kulesi Hayaleti','Mezmurcu Selim','Haç Taşıyan Sitare','Kül Ayini Ustası','Kemik Org Çalan','Son Vaiz Hilmi','Piskoposun Gölgesi']];
+ ['Tırnakçı Vesta','Zincirli Abbot Kerrick','Mum Yiyen Saro','Yağmursuz Reis','Kör Kemancı Ilvar','Islak Taşın Annesi','Son Mühürcü Dagan','Kemik Katip Orrin'],
+ ['Boğulmuş Çan Tora','Su Gelini Maelis','Sessiz Kayıkçı','Taşkın Rahibe Hild','Midye Kral Ottar','Dipteki Koro','Yosun Taçlı Senna','Batık Piskopos Edvar'],
+ ['Kızıl Örsçü Borr','Cüruf Ana Hekla','Pas Şövalyesi Tolvar','Erimiş Gelin Asta','Körük Devi Ymar','Çekiç Kardeşler','Dökme Melek Lilja','Ocak Bekçisi Eskil'],
+ ['Kemik Korist Ruven','Çan Kulesi Hayaleti','Mezmurcu Selwyn','Haç Taşıyan Sitra','Kül Ayini Ustası','Kemik Org Çalan','Son Vaiz Hilmar','Piskoposun Gölgesi']];
 const LD_ARCH={
  halka:{n:'Ateş Halkası',ic:'ring',d:'Etrafına aralıklı ateş halkaları çizer; açık bıraktığı tek boşluğu bul.'},
  cagri:{n:'Mühür Totemleri',ic:'totem',d:'Totemleri yaşadıkça dokunulmazdır; önce totemleri yık.'},
@@ -15050,12 +15050,12 @@ function echoMsg8(){let boss=null,elite=null;for(const e of Z.enemies){if(e.dead
    const h=new THREE.Mesh(new THREE.ConeGeometry(.28,.9,10,1,true),new THREE.MeshBasicMaterial({color:0x4aa8ff,transparent:true,opacity:.25,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));h.position.y=.6;g.add(h);g.position.set(q.x,0,q.z);Z.group.add(g);
    const o={kind:'echo8',x:q.x,z:q.z,r:1.5,label:'✧ Yankı ruhu',g,act:function(){if(this.used)return;this.used=true;g.visible=false;llPush(`✧ <b>${esc(e.u)}</b> (${esc((CLASSES[e.c]||{}).n||'')} · Sv ${e.l}): “${esc(e.m)}”`);gainXp(Math.round(xpNeed(P.lvl)*.02));sfx('click');}};Z.inter.push(o);XTICK7.push(dt=>{m.position.y=1.1+Math.sin(performance.now()/500+q.x)*.12;});}
   llPush(`✧ Bu katta ${L.length} yankı ruhu var`);}catch(e){}},1600);return r;};}
-/* ---- 5) GÖREV ZİNCİRLERİ: Demirci Ruşen ve Kâhya Nedim · her adım bir seçim, seçimin kalıcı sonucu var ---- */
+/* ---- 5) GÖREV ZİNCİRLERİ: Demirci Garrod ve Kâhya Nedim · her adım bir seçim, seçimin kalıcı sonucu var ---- */
 const QC8={
- smith:{n:'Demirci Ruşen',s:[
+ smith:{n:'Demirci Garrod',s:[
   {t:'Paslı Örs',d:'“Babamın örsü çatladı. 40 yaratık kes, kanlarıyla dövülmüş demir lazım.”',goal:{kills:40},a:['Örsü onar','Kalıcı +%4 artırılmış zırh',{armP:4}],b:['Hurdaya sat','+400 altın',{gold:400}]},
   {t:'Kor Kömürü',d:'“Ocak sönüyor. İki kat daha derine in, kor kömürü getir.”',goal:{floors:2},a:['Ocağa ver','Kalıcı +%5 ateş hasarı',{fireP:5}],b:['Kendine sakla','+%5 ateş direnci ve 250 altın',{fireRes:5,gold:250}]},
-  {t:'Ustanın Mührü',d:'“Bir elit ya da şampiyon devir. Mührünü bana getir.”',goal:{elite:1},a:['Ruşen\'e öğret','Kalıcı +%6 fiziksel hasar',{physP:6}],b:['Mührü kendin tak','Kalıcı +%2 kritik şansı',{crit:2}]}]},
+  {t:'Ustanın Mührü',d:'“Bir elit ya da şampiyon devir. Mührünü bana getir.”',goal:{elite:1},a:['Garrod\'a öğret','Kalıcı +%6 fiziksel hasar',{physP:6}],b:['Mührü kendin tak','Kalıcı +%2 kritik şansı',{crit:2}]}]},
  kahya:{n:'Kâhya Nedim',s:[
   {t:'Eski Defter',d:'“Önceki efendinin defteri iki kat aşağıda kaldı. Bul, ama okuma.”',goal:{floors:2},a:['Defteri yak','Kalıcı +%5 tecrübe',{xpP8:5}],b:['Defteri sat','+600 altın',{gold:600}]},
   {t:'Kayıp Kâtip',d:'“Kâtibim bir boss\'un inine sürüklendi. O boss\'u devir.”',goal:{boss:1},a:['Kâtibi kurtar','Kalıcı +%4 can',{lifeP:4}],b:['Ödülü al','1 efsanevi eşya',{leg:1}]},
@@ -16961,7 +16961,7 @@ if(typeof qgSpawn10==='function'){const _q=qgSpawn10;qgSpawn10=function(){NPCB12
    • Müzik çeşitliliği: mahzen müziği bölgeye göre farklı tempo/perde ve süzgeçle çalar (5 bölge, açık dünya, gece)
    • Sinematik prolog: anlatıcı ve kapı anlarında sinema bantları + yakın kamera
    • Beceri gücü tablosu (Kodeks → Beceri gücü): sınıfın tüm becerilerinin mevcut donanımla tahmini vuruş/sn karşılaştırması (meta dışı build ölçümü)
-   • 3 yeni görev veren: Oduncu Kerem (kaynak topla), Simyacı Sevda (tezgâhta işlem), Avcı Doğan (açık dünyada av) ================= */
+   • 3 yeni görev veren: Oduncu Kerrick (kaynak topla), Simyacı Ysolt (tezgâhta işlem), Avcı Dorn (açık dünyada av) ================= */
 /* ---- düşman çeşitliliği ---- */
 const VAR12={c:new THREE.Color(),h:{h:0,s:0,l:0}};
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(!e||e.boss||!e.rig||!z||z.kind!=='dungeon')return e;
@@ -16988,11 +16988,11 @@ setInterval(()=>{try{if(typeof MU6==='undefined'||!MU6.d||!AU.ctx)return;let r=1
  <table style="width:100%;font-size:12px;border-collapse:collapse"><tr style="opacity:.7"><td>Beceri</td><td>Sv</td><td>Vuruş</td><td>Vuruş/sn</td><td></td></tr>${L.map(x=>`<tr><td>${x.own?'● ':''}${esc(x.n)}${x.area?' <small>(alan)</small>':''}</td><td>${x.lv}</td><td>${fmtN7?fmtN7(Math.round(x.hit)):Math.round(x.hit)}</td><td>${Math.round(x.dps)}</td><td style="width:30%"><i style="display:block;height:6px;background:#ffb060;width:${Math.round(x.dps/mx*100)}%"></i></td></tr>`).join('')}</table></div>`;};}
 /* ---- yeni görev verenler ---- */
 Object.assign(QG10,{
- kerem:{n:'Oduncu Kerem',sub:'Odun deposu',col:0x5a3a20,skin:0xc09070,pads:0x6a4a2a,wpn:'axe',x:31,y:30,need:p=>40+Math.min(60,p.n*10),goal:'açık dünyada odun/taş topla',ev:'gather',
+ kerem:{n:'Oduncu Kerrick',sub:'Odun deposu',col:0x5a3a20,skin:0xc09070,pads:0x6a4a2a,wpn:'axe',x:31,y:30,need:p=>40+Math.min(60,p.n*10),goal:'açık dünyada odun/taş topla',ev:'gather',
   intro:['Kalenin ocakları sönmesin diye odun lazım. Dışarıdaki ağaçlar kül tutmuş ama yanar. Topla, getir.'],run:['Balta sallamadan odun olmaz.'],end:['Bu kış ocaklar yanacak. Üssüne de iyi bak.']},
- sevda:{n:'Simyacı Sevda',sub:'Kül simyası',col:0x3a2a4a,skin:0xd0a888,hood:0x2a1e3a,x:17,y:22,need:p=>3,goal:'Üretim Tezgâhı\'nda işlem yap',ev:'craft',
+ sevda:{n:'Simyacı Ysolt',sub:'Kül simyası',col:0x3a2a4a,skin:0xd0a888,hood:0x2a1e3a,x:17,y:22,need:p=>3,goal:'Üretim Tezgâhı\'nda işlem yap',ev:'craft',
   intro:['Kül her şeyi bozar ama doğru elde her şeyi de dönüştürür. Tezgâhta üç iş çıkar, eline bakayım.'],run:['Sabır. Kor acele edeni yakar.'],end:['Elin yatkın. Bu formülleri sakla.']},
- dogan:{n:'Avcı Doğan',sub:'Bozkır avcısı',col:0x4a4a2a,skin:0xb88a60,hood:0x3a3a1e,wpn:'bow',x:35,y:26,need:p=>25+Math.min(50,p.n*5),goal:'açık dünyada canavar avla',ev:'wkill',
+ dogan:{n:'Avcı Dorn',sub:'Bozkır avcısı',col:0x4a4a2a,skin:0xb88a60,hood:0x3a3a1e,wpn:'bow',x:35,y:26,need:p=>25+Math.min(50,p.n*5),goal:'açık dünyada canavar avla',ev:'wkill',
   intro:['Bozkır her gece daha kalabalık. Kalenin kapısına dayanmadan sürüyü incelt.'],run:['Rüzgârı arkana al, sessiz yürü.'],end:['Bu gece kapıda daha az uluma var. Al, hakkın.']}});
 try{tq10();}catch(e){}
 {const _g=gather11;gather11=function(nd){const cd=nd&&nd.cd>0;const m0=(P.mats.odun||0)+(P.mats.tas||0);const r=_g.apply(this,arguments);try{if(!cd)qgEvent10('gather',(P.mats.odun||0)+(P.mats.tas||0)-m0);}catch(e){}return r;};}
@@ -17567,7 +17567,7 @@ const EN12D={
   'Miğferli İskelet':'Helmed Skeleton','Lav Tazısı':'Lava Hound','Boynuzlu Tarikatçı':'Horned Cultist','Kemik Canavarı':'Bone Beast','Gölge Kurdu':'Shadow Wolf','Paslı Şövalye':'Rusted Knight','Veba Sırtlanı':'Plague Hyena','Ak Kök Dehşeti':'White Root Horror','Kor Girdabı':'Ember Vortex',
   'Zincirli Cellat':'Chained Executioner','Kanatlı Gargoyl':'Winged Gargoyle','Ayaz Lich':'Frost Lich','Orakçı Suikastçı':'Reaper Assassin','Zırhlı Arbaletçi':'Armored Arbalist','Çan Rahibi':'Bell Priest','Kan Dokuyucu':'Blood Weaver'},
  enPre:{'Zırhlı':'Armored','Kanlı':'Bloody','Dev':'Giant','Çılgın':'Frenzied','Zehirli':'Venomous','Küllü':'Ashen','Kadim':'Ancient','Şifacı':'Healer','Uber':'Uber'},
- boss:{'Mezar Kralı Vorh':'Vorh, the Grave King','Boğulmuş Rahibe Ilse':'Ilse, the Drowned Nun','Kök Ana Seyyale':'Seyyale, Root Mother','Demirci Ana Kezban':'Kezban, Forge Mother','Kül Piskoposu Aurel':'Aurel, Ash Bishop'},
+ boss:{'Mezar Kralı Vorh':'Vorh, the Grave King','Boğulmuş Rahibe Ilse':'Ilse, the Drowned Nun','Kök Ana Verdra':'Verdra, Root Mother','Demirci Ana Kethra':'Kethra, Forge Mother','Kül Piskoposu Aurel':'Aurel, Ash Bishop'},
  acts:{'Kül Mahzeni':'Ash Crypt','Boğuk Katakomblar':'Muffled Catacombs','Solgun Orman':'Pale Forest','Kızıl Dökümhane':'Crimson Foundry','Kemik Katedrali':'Bone Cathedral'},
  cur:{wis:['Scroll of Wisdom','Wisdom','Identifies an item'],trans:['Orb of Transmutation','Transmute','Turns a normal item magic'],aug:['Orb of Augmentation','Augment','Adds a mod to a magic item'],alch:['Orb of Alchemy','Alchemy','Turns a normal item rare'],
   regal:['Regal Orb','Regal','Upgrades a magic item to rare'],chaos:['Chaos Orb','Chaos','Removes a mod from a rare and adds a new one'],exalt:['Exalted Orb','Exalt','Adds a new mod to a rare'],divine:['Divine Orb','Divine','Rerolls mod values'],
@@ -18856,7 +18856,7 @@ if(typeof llPush==='function'){const _lp=llPush;llPush=function(){if(SET.mute14)
  d.onclick=ev=>{if(!ev.target.closest('button'))return;SET.mute14=!SET.mute14;saveSet();d.innerHTML=f();};const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}catch(e){}return r;};}
 
 /* ---------- B28 · İngilizce diyaloglar (say) ---------- */
-const EN14S={n:{'Anlatıcı':'Narrator','Batık Amiral Oskar':'Sunken Admiral Oskar','Demirci Ozan':'Ozan the Smith','Gözcü Ayla':'Ayla the Watcher','Ilsa':'Ilsa','Kapı Bekçisi Hask':'Hask the Gatekeeper','Kâhin Selvi':'Selvi the Seer','Kâhya Nedim':'Steward Nedim',
+const EN14S={n:{'Anlatıcı':'Narrator','Batık Amiral Oskar':'Sunken Admiral Oskar','Demirci Ozan':'Ozan the Smith','Gözcü Aldis':'Aldis the Watcher','Ilsa':'Ilsa','Kapı Bekçisi Hask':'Hask the Gatekeeper','Kâhin Sigrun':'Sigrun the Seer','Kâhya Nedim':'Steward Nedim',
   'Sur Komutanı Barlas':'Wall Commander Barlas','Kör Ozan İlyas':'Blind Bard İlyas','Yaralı İzci Mira':'Mira the Wounded Scout'},
  l:{'...teşekkürler. Kül diner. Ama başka bir kalp hep vardır.':'...thank you. The ash settles. But there is always another heart.',
   'Bozkır artık senin, hükümdar. Yine de gözünü açık tut.':'The steppe is yours now, ruler. Still, keep your eyes open.',
@@ -20495,8 +20495,8 @@ const tk21=(a,b)=>KEN21?b:a;
 /* ---------- binalar ---------- */
 const KB21=[
  {id:'han',n:'Han',en:'Inn',ic:'🍺',col:0xa88a48,r:[16,3,30,11],door:['s',22,24],sub:'Görevler · Sandık · Panolar',suben:'Quests · Stash · Boards',chim:[18,4.2],floor:0x6a4a30,
-  keeper:{n:'Hancı Şükrü',col:0x5a3a28,skin:0xc09070,c:[23.5,5.0,23.5,9],st:[[21.4,4.8,'shelf',21.4,3.9],[20.9,5.2,'pour',20.4,4.6],[25.6,5.0,'wipe',25.6,6]]},
-  take:[['xs_tav',23.5,6.9],['xs_board',18.2,6.0],['xs_seas',18.2,7.7],['stash',28.3,5.2,'chest',29.3,5.2],['xs_filt',28.3,7.7],['selvi',20.1,9.6,0,21,8.6],['npc3:^Doğan',27.6,9.0,0,27.8,10],
+  keeper:{n:'Hancı Brann',col:0x5a3a28,skin:0xc09070,c:[23.5,5.0,23.5,9],st:[[21.4,4.8,'shelf',21.4,3.9],[20.9,5.2,'pour',20.4,4.6],[25.6,5.0,'wipe',25.6,6]]},
+  take:[['xs_tav',23.5,6.9],['xs_board',18.2,6.0],['xs_seas',18.2,7.7],['stash',28.3,5.2,'chest',29.3,5.2],['xs_filt',28.3,7.7],['selvi',20.1,9.6,0,21,8.6],['npc3:^Dorn',27.6,9.0,0,27.8,10],
    ['npc3:^Sur Komutanı',22.2,8.0,0,21,8.6],['npc3:^Kör Ozan',18.8,9.9,0,17.6,9.4],['npc3:^Yaralı İzci',25.3,8.2,0,26.6,8.4]],
   furn:[['counter',23.5,6.0,6.6],['shelf',23.5,3.95,6],['barrel',20.4,4.6],['barrel',26.6,4.6],['hearth',17.25,9.4,0,'e'],['table',21,8.6],['table',26.6,8.4],['board',17.15,6.0,0,'e'],['board2',17.15,7.7,0,'e'],
    ['desk',29.2,7.7,0,'w'],['maptable',27.8,10.1],['rug',23.5,8.8,3,3.6,0xa88a48],['lantern',23.5,7.8]],
@@ -20508,7 +20508,7 @@ const KB21=[
   lights:[[5.6,1.0,5.9,0xff5010,2.6,7,1],[9.5,2.6,8,0xffb060,1.1,6,0]]},
  {id:'simya',n:'Simyahane',en:'Alchemist',ic:'⚗',col:0x5e7a5a,r:[33,3,43,11],door:['s',35,36],sub:'İksir · Küre takası',suben:'Potions · Orb trade',chim:[41,4.2],floor:0x3e4a40,
   keeper:{npc:'alch',c:[40.2,8.6,37,10],st:[[39.5,7.2,'stir',38.5,7.2],[38.2,4.7,'shelf',38.2,3.9],[41.6,6.4,'work',42.3,6.4]]},
-  take:[['npc:alch',40.2,8.6],['npc3:^Simyacı Sevda',35.8,6.9,0,38.5,7.2]],
+  take:[['npc:alch',40.2,8.6],['npc3:^Simyacı Ysolt',35.8,6.9,0,38.5,7.2]],
   furn:[['cauldron',38.5,7.2],['potshelf',38.5,3.95,6],['alembic',42.25,6.4,0,'w'],['counter',40.6,9.6,2.6],['barrel',42.3,9.9],['herbs',34.6,4.4]],
   lights:[[38.5,1.0,7.2,0x70ff90,1.6,6,1],[36.2,2.6,9,0xffc070,1.1,6,0]]},
  {id:'muhur',n:'Mühürhane',en:'Sealhouse',ic:'ᚱ',col:0x6a5072,r:[2,15,10,25],door:['e',19,20],sub:'Kodeks · Rünler · Atlas · Ayna',suben:'Codex · Runes · Atlas · Mirror',floor:0x3a3036,
@@ -20744,7 +20744,7 @@ function build21(z){if(!z||z.k21)return;z.k21=1;z.start={x:23.5,z:24.6};const M=
   const m=new THREE.Mesh(G,sm);m.userData.k21=1;m.userData.dyn17=1;z.group.add(m);}
  /* hancı: yeni NPC */
  const hb=KB21[0].keeper;try{const r=buildRig({rig:'hum',col:hb.col,skin:hb.skin,eye:0x222222,pads:null,cloak:null,hood:null,wpn:null});r.root.position.set(hb.c[0],0,hb.c[1]);r.yaw.rotation.y=Math.atan2(hb.c[2]-hb.c[0],hb.c[3]-hb.c[1]);r.k21keep=1;z.group.add(r.root);z.anim.push({t:'npc',r});r.root.userData.k21=1;
-  K21.inn=r;z.labels.push({x:hb.c[0],y:2.3,z:hb.c[1],t:tk21(hb.n,'Innkeeper Şükrü'),sub:tk21('Han','Inn'),k21:1,inn:1});}catch(e){console.warn('kale21 hancı',e);}}
+  K21.inn=r;z.labels.push({x:hb.c[0],y:2.3,z:hb.c[1],t:tk21(hb.n,'Innkeeper Brann'),sub:tk21('Han','Inn'),k21:1,inn:1});}catch(e){console.warn('kale21 hancı',e);}}
 /* ---------- NPC iş istasyonları ---------- */
 const KS21={spd:0,act:null,hurt:0,T:0};
 function keepers21(z){K21.keep.length=0;for(const b of KB21){const k=b.keeper;if(!k)continue;let r=null;if(k.npc){const it=z.inter.find(i=>i.kind==='npc'&&i.npc===k.npc);if(it)r=rigAt21(z,it.x,it.z,.8);}else r=K21.inn;
@@ -20907,9 +20907,9 @@ const DOCK27={sx:73,ex:56.5,z:64.6,qx:56.5,qz:62.0,plaza:[23.5,27.2]};
 const BCOL27={han:ti27('hardal','mustard'),demir:ti27('pas turuncusu','rust'),simya:ti27('adaçayı yeşili','sage'),muhur:ti27('mor','violet'),carsi:ti27('çivit mavisi','indigo'),talim:ti27('bordo','oxblood')};
 const BTXT27={
  han:ti27('Han. İş arıyorsan önce buraya: görev panosu, sezon panosu, sandığın ve yoldaş kiraladığın taverna.','The Inn. Looking for work? Start here: quest board, season board, your stash and the tavern for companions.'),
- demir:ti27('Demirhane. Ruşen silahını söker, yükseltir, eritir; efsun masası da onun köşesinde. Ganimetin burada değere döner.','The Smithy. Ruşen salvages, upgrades and fuses your gear; the enchanting table is in his corner. Loot turns into worth here.'),
- simya:ti27('Simyahane. İksir dolabın ve küre takası. Nergis\'le pazarlık etme, kaybedersin.','The Alchemist. Potions and orb trading. Don\'t haggle with Nergis, you\'ll lose.'),
- muhur:ti27('Mühürhane. Rünler, Kül haritası, gece aynası, kodeks. Lâl\'e güvenme ama sözünü dinle.','The Sealhouse. Runes, the Ash atlas, the night mirror, the codex. Don\'t trust Lâl, but listen to her.'),
+ demir:ti27('Demirhane. Garrod silahını söker, yükseltir, eritir; efsun masası da onun köşesinde. Ganimetin burada değere döner.','The Smithy. Garrod salvages, upgrades and fuses your gear; the enchanting table is in his corner. Loot turns into worth here.'),
+ simya:ti27('Simyahane. İksir dolabın ve küre takası. Wenna\'yla pazarlık etme, kaybedersin.','The Alchemist. Potions and orb trading. Don\'t haggle with Wenna, you\'ll lose.'),
+ muhur:ti27('Mühürhane. Rünler, Kül haritası, gece aynası, kodeks. Morwen\'e güvenme ama sözünü dinle.','The Sealhouse. Runes, the Ash atlas, the night mirror, the codex. Don\'t trust Morwen, but listen to her.'),
  carsi:ti27('Çarşı. Kumarbaz, şans çarkı, gardırop ve kale ustası. Paran burada akar.','The Bazaar. Gambler, wheel of fortune, wardrobe and the keep master. Your money flows here.'),
  talim:ti27('Talimhane ve ahır. Kuklaya vurup hasarını ölç, binek al, kardeşlik sancağını kaldır.','Barracks and stable. Test your damage on the dummy, get a mount, raise a clan banner.')};
 function hex27(c){return '#'+(c>>>0).toString(16).padStart(6,'0');}
@@ -21062,11 +21062,11 @@ PERSIST.push('soz28','soz28t');
 /* okuma süresi: ~15 harf/sn (dakikada ~180 kelime) + başlangıç payı; çok kısa satır da en az 2,6 sn kalır */
 function rt28(s){const n=String(s||'').length;return Math.max(2.6,Math.min(11,1.5+n/15));}
 const SZ28={on:false,a:null,b:null,lines:null,i:0,t:0,gap:0,nm:['',''],sid:null,cd:6,scan:0,walk:0,recent:[],bind:{},el:null,v:new THREE.Vector3()};
-const NM28={guard:['Kemal','Fikret','Selim','Oya','Ercan'],work:['Recep','Durmuş','Şerife','Halil','Sevim'],ref:['Melek','Yusuf','Hacer','Ali','Döndü']};
+const NM28={guard:['Gerd','Falk','Sten','Oda','Erwin'],work:['Rasmus','Dirk','Sibba','Hal','Wynn'],ref:['Mael','Jory','Hesse','Alrik','Dora']};
 const HUM28=o=>o&&(o.kind==='guard'||o.kind==='work'||o.kind==='ref')&&o.rig;
 function nm28(o){if(!o.nm28){const L=NM28[o.kind]||['Biri'];o.nm28=L[o.i%L.length];}return o.nm28;}
 function sozSt28(){if(!P.soz28||typeof P.soz28!=='object')P.soz28={};if(!P.soz28t||typeof P.soz28t!=='object')P.soz28t={};}
-/* isim bağı: bir hikâye karakteri (Bekir…) bu oturumda tek bir aktörde yaşar */
+/* isim bağı: bir hikâye karakteri (Bram…) bu oturumda tek bir aktörde yaşar */
 function bound28(name){const o=SZ28.bind[name];if(o&&TL10.act.indexOf(o)>=0)return o;delete SZ28.bind[name];return null;}
 function okCond28(x){return (P.lvl||1)>=(x.l||1)&&(P.acts||0)>=(x.a||0);}
 /* (a,b) çifti için konuşma seç: önce sıradaki hikâye bölümü, yoksa tek seferlik */
@@ -21128,65 +21128,65 @@ document.addEventListener('pointerdown',e=>{if(SZ28.on&&e.target&&e.target.close
 {const _dn=dlgNext;dlgNext=function(){const r=_dn.apply(this,arguments);try{if(DLG.on){const p=document.querySelector('#dlg p');if(p)DLG.t=rt28(p.textContent);}}catch(e){}return r;};}
 
 /* ===== x28 · Kasabanın sesi: yan hikâyeler, sohbetler, replikler (yalnız veri; motor 28_soz.js) =====
-   Kurallar: ana göreve bağlanmaz, ana hikâyeyle çelişmez (Vorh, Ilse, Kezban Ana, Ozan'ın mührü, Konsey, Gözcü Ayla).
+   Kurallar: ana göreve bağlanmaz, ana hikâyeyle çelişmez (Vorh, Ilse, Kethra Ana, Ozan'ın mührü, Konsey, Gözcü Aldis).
    Satır biçimi: "A:metin" ya da "B:metin" (A = ilk oyuncu, B = ikinci). l = asgari seviye, a = asgari biten perde.
    Roller: guard nöbetçi · work işçi/hamal · ref sığınmacı. Hikâyelerde isimler sabittir; bir aktör bir isme bir kez bağlanır. */
 const SOZ28_HIK=[
- {id:'bekir',t:"Bekir'in kızı",cast:[['Bekir','work'],['Ayten','ref']],ch:[
-  {l:1,a:0,d:["A:Elif yine gece kalkmış. Yatağı soğuktu, ayakkabıları kapının önünde külle kaplıydı.","B:Kuyunun başına gitmiştir. Çocuklar orayı sever, kafes iniyor çıkıyor diye.","A:Sever mi? O kuyu adam yutuyor Ayten. Dün iki kişi indi, biri çıktı.","B:Kız on dört yaşında Bekir. Yasakladıkça daha çok gider. Benimki de öyleydi.","A:Seninki… köyde kaldı, değil mi?","B:Karaağaç'ta. Kül önce damlara yağdı, sonra içimize. Git kızına sarıl, kızma ona."]},
-  {l:4,a:0,d:["A:Elif'e sordum sonunda. Kuyunun başında ne arıyorsun dedim.","B:Ne dedi?","A:Şarkı dinliyormuş. Aşağıdan bir kadın sesi geliyormuş, ıslak bir ses. Sözleri anlaşılmıyormuş ama ağlamaklıymış.","B:Rüzgârdır o. Kuyunun ağzı ıslık gibi öter.","A:Ben de öyle dedim. Sonra bana şarkıyı mırıldandı. Ayten, o ezgiyi ben çocukken annemden duydum. Katakombların rahibeleri söylerdi.","B:…Kızı bir süre benim yanımda yatır. Ben uykusuzum zaten, gözüm üstünde olur."]},
-  {l:8,a:1,d:["A:Duydun mu? Katakombların dibindeki o rahibeyi biri susturmuş.","B:Duydum. Meydanda sancağı astılar.","A:Elif dün gece ilk kez deliksiz uyudu. Sabah kalktı, şarkı bitti baba, dedi. Sanki birini uğurlamış gibi.","B:Belki uğurlamıştır. Çocuklar bizim duymadığımızı duyar.","A:Bir de şimdi Simyahane'ye gitmek istiyor. Nergis Hanım'ın yanında çıraklık.","B:Kötü mü? Kül süzgeci yapıyorlar orada. İşe yarar bir zanaat."]},
-  {l:12,a:1,d:["A:Elif ilk süzgecini getirdi. Bez, kömür, bir de bilmediğim bir toz. Ocağın bacasına taktık.","B:Ee?","A:Sabah tencerenin dibinde kül yoktu Ayten. On ay sonra ilk kez çorbanın tadı çorba gibiydi.","B:Bana da yapsın. Benim çadırın bacası yok ama yine de.","A:Yapar. Herkese yapmak istiyor zaten. Nergis Hanım kızın elinin hafif olduğunu söylüyor.","B:Gördün mü? Kuyunun başında boşuna durmamış o kız. Korkuyu bilen, çaresini de arar."]},
-  {l:18,a:2,d:["A:Elif, Nergis Hanım'la birlikte Konsey'e gitti dün. Süzgeç her eve dağıtılsın diye.","B:Konsey dinledi mi bari?","A:Dinledi. Masraf çok dediler. Sonra Elif bir süzgeci masaya koydu, altına da bir avuç kül döktü, bu sizin çocuklarınızın ciğeri dedi.","B:Hah! Dilini kimden almış acaba?","A:Annesinden. Allah rahmet eylesin. İlk yüz süzgeç için demir verdiler.","B:Kuyunun başında ağlayan kızdan Konsey'e laf yetiştiren kadına. Bekir, sen bu kasabada en zengin adamsın."]}]},
- {id:'cevdet',t:"Nöbetçi ile sığınmacı",cast:[['Cevdet','guard'],['Mira','ref']],ch:[
-  {l:1,a:0,d:["A:Al, ekmek. Kimseye gösterme.","B:Nöbetçilerin payı da yarıya inmedi mi? Bunu nereden buldun?","A:Benim payım. Ben surda yerim, orada kimse bakmaz.","B:Karnın aç nöbet tutarsın o zaman. Yarısını geri al.","A:Mira…","B:Yarısı, Cevdet. Ya da hiç almam."]},
-  {l:3,a:0,d:["B:Karaağaç'ı sordun ya geçen gün. Anlatmadım, kusura bakma.","A:Anlatmak zorunda değilsin.","B:Değilim. Ama anlatayım. Kül sabah başladı, öğlene kadar diz boyu oldu. Ahırlar önce yandı, sonra cami. Hayvanlar bağırıyordu.","A:Kaç kişi çıktı?","B:Yirmi üç. Yüz kırk kişiydik. Babam beni arabaya attı, kendisi geri döndü. Kimin için döndüğünü hiç bilmeyeceğim.","A:…Burada sur var Mira. Ben de surdayım."]},
+ {id:'bekir',t:"Bram'ın kızı",cast:[['Bram','work'],['Elke','ref']],ch:[
+  {l:1,a:0,d:["A:Liv yine gece kalkmış. Yatağı soğuktu, ayakkabıları kapının önünde külle kaplıydı.","B:Kuyunun başına gitmiştir. Çocuklar orayı sever, kafes iniyor çıkıyor diye.","A:Sever mi? O kuyu adam yutuyor Elke. Dün iki kişi indi, biri çıktı.","B:Kız on dört yaşında Bram. Yasakladıkça daha çok gider. Benimki de öyleydi.","A:Seninki… köyde kaldı, değil mi?","B:Varnholm'da. Kül önce damlara yağdı, sonra içimize. Git kızına sarıl, kızma ona."]},
+  {l:4,a:0,d:["A:Liv'e sordum sonunda. Kuyunun başında ne arıyorsun dedim.","B:Ne dedi?","A:Şarkı dinliyormuş. Aşağıdan bir kadın sesi geliyormuş, ıslak bir ses. Sözleri anlaşılmıyormuş ama ağlamaklıymış.","B:Rüzgârdır o. Kuyunun ağzı ıslık gibi öter.","A:Ben de öyle dedim. Sonra bana şarkıyı mırıldandı. Elke, o ezgiyi ben çocukken annemden duydum. Katakombların rahibeleri söylerdi.","B:…Kızı bir süre benim yanımda yatır. Ben uykusuzum zaten, gözüm üstünde olur."]},
+  {l:8,a:1,d:["A:Duydun mu? Katakombların dibindeki o rahibeyi biri susturmuş.","B:Duydum. Meydanda sancağı astılar.","A:Liv dün gece ilk kez deliksiz uyudu. Sabah kalktı, şarkı bitti baba, dedi. Sanki birini uğurlamış gibi.","B:Belki uğurlamıştır. Çocuklar bizim duymadığımızı duyar.","A:Bir de şimdi Simyahane'ye gitmek istiyor. Wenna Hanım'ın yanında çıraklık.","B:Kötü mü? Kül süzgeci yapıyorlar orada. İşe yarar bir zanaat."]},
+  {l:12,a:1,d:["A:Liv ilk süzgecini getirdi. Bez, kömür, bir de bilmediğim bir toz. Ocağın bacasına taktık.","B:Ee?","A:Sabah tencerenin dibinde kül yoktu Elke. On ay sonra ilk kez çorbanın tadı çorba gibiydi.","B:Bana da yapsın. Benim çadırın bacası yok ama yine de.","A:Yapar. Herkese yapmak istiyor zaten. Wenna Hanım kızın elinin hafif olduğunu söylüyor.","B:Gördün mü? Kuyunun başında boşuna durmamış o kız. Korkuyu bilen, çaresini de arar."]},
+  {l:18,a:2,d:["A:Liv, Wenna Hanım'la birlikte Konsey'e gitti dün. Süzgeç her eve dağıtılsın diye.","B:Konsey dinledi mi bari?","A:Dinledi. Masraf çok dediler. Sonra Liv bir süzgeci masaya koydu, altına da bir avuç kül döktü, bu sizin çocuklarınızın ciğeri dedi.","B:Hah! Dilini kimden almış acaba?","A:Annesinden. Allah rahmet eylesin. İlk yüz süzgeç için demir verdiler.","B:Kuyunun başında ağlayan kızdan Konsey'e laf yetiştiren kadına. Bram, sen bu kasabada en zengin adamsın."]}]},
+ {id:'cevdet',t:"Nöbetçi ile sığınmacı",cast:[['Corvin','guard'],['Mira','ref']],ch:[
+  {l:1,a:0,d:["A:Al, ekmek. Kimseye gösterme.","B:Nöbetçilerin payı da yarıya inmedi mi? Bunu nereden buldun?","A:Benim payım. Ben surda yerim, orada kimse bakmaz.","B:Karnın aç nöbet tutarsın o zaman. Yarısını geri al.","A:Mira…","B:Yarısı, Corvin. Ya da hiç almam."]},
+  {l:3,a:0,d:["B:Varnholm'u sordun ya geçen gün. Anlatmadım, kusura bakma.","A:Anlatmak zorunda değilsin.","B:Değilim. Ama anlatayım. Kül sabah başladı, öğlene kadar diz boyu oldu. Ahırlar önce yandı, sonra cami. Hayvanlar bağırıyordu.","A:Kaç kişi çıktı?","B:Yirmi üç. Yüz kırk kişiydik. Babam beni arabaya attı, kendisi geri döndü. Kimin için döndüğünü hiç bilmeyeceğim.","A:…Burada sur var Mira. Ben de surdayım."]},
   {l:6,a:0,d:["A:Sur Komutanı ekmek işini öğrenmiş.","B:Seni cezalandıracak mı?","A:Çağırdı. Kapıyı kapattı. Ne kadar zamandır diye sordu. Söyledim.","B:Ve?","A:Bir şey demedi. Masasındaki ekmeği ikiye böldü, yarısını bana verdi. Bunu da ver, dedi. Ama nöbette uyursan kafanı keserim.","B:İyi bir adammış. Yüzü taş gibi ama."]},
-  {l:10,a:1,d:["A:Şükrü Usta'yla konuştum. Han'ın arka odası boşmuş bahara kadar.","B:Neden söylüyorsun bunu bana?","A:Çünkü… çadırda kış geçmez Mira. Ve ben her gece surdan çadırına bakıyorum, ışık yanıyor mu diye.","B:Cevdet, bu bir teklif mi?","A:Galiba. Doğru dürüst yapamadım, değil mi?","B:Yapamadın. Ama evet."]},
-  {l:16,a:1,d:["B:Şükrü Usta düğün için bir fıçı ayırmış. Sulandırmadan, diyor, yemin ederim.","A:O adamın yeminine hiç güvenmem ama fıçısına güvenirim.","B:Kör Ozan da gelecekmiş. Karaağaç türküsü biliyormuş, ben ona söyleyeceğim, o çalacak.","A:Ağlamazsın değil mi?","B:Ağlarım. Herkes ağlar. Ama bu sefer başka türlü.","A:Kül yağsa da?","B:Kül yağsa da Cevdet. Artık hep yağıyor zaten. Biz de hep evleniyoruz."]}]},
- {id:'defter',t:"Konseyin payı",cast:[['Rıza','guard'],['Sabri','work']],ch:[
-  {l:2,a:0,d:["B:Sen ambar kapısında duruyorsun, değil mi Rıza? Dün gece kaç araba çıktı?","A:Üç. Neden?","B:Çünkü demirhaneye iki araba geldi. Üçüncü nereye gitti?","A:Ben sayarım, sormam Sabri. Sormak benim işim değil.","B:Benim işim ama. Ben o demiri taşıyorum. Sırtım biliyor ne kadar geldiğini.","A:Sesini alçalt. Burada surların bile kulağı var."]},
-  {l:7,a:0,d:["B:Üçüncü arabayı takip ettim.","A:Deli misin sen?","B:Konsey binasının arkasına gitti. Bir mahzene boşalttılar. Kapıda mühür vardı.","A:Kimin mührü?","B:Göremedim. Ama araba sürücüsü sarhoştu, Han'da konuştu. Kıtlık için yedek diyorlarmış.","A:Belki de öyledir Sabri. Belki de birileri bizim için düşünüyordur. İnanmak istiyorum."]},
-  {l:12,a:1,d:["A:Sabri. Bir şey buldum ve keşke bulmasaydım.","B:Ne?","A:Ambar defteri. Komutan beni sayım için gönderdi. Her arabanın yanında bir işaret var. Küçük, bir göz çizimi.","B:Göz mü?","A:Gözcü Ayla'nın işareti. Katakombların kilidinde de aynısı varmış, Yaralı İzci söyledi.","B:Yani Konsey hem kilidi vurdu hem ambarı. Aynı el, Rıza."]},
-  {l:17,a:2,d:["B:Ne yapacaksın defteri?","A:Komutana verdim.","B:Ve?","A:Okudu. Uzun süre bir şey demedi. Sonra defteri ocağa attı.","B:Ne?! Yaktı mı?","A:Yaktı. Sonra bana döndü: bu kasabada herkes bir kapıyı kilitledi Rıza, ben de dahil. Şimdi önemli olan hangisini açacağımız, dedi. Ertesi gün ambarın kapısı açıldı, herkese demir dağıtıldı.","B:…Yine de kimse hesap vermedi.","A:Vermedi. Ama ben artık sayıyorum Sabri. Ve yazıyorum. Kendi defterime."]}]},
- {id:'ozan',t:"Kör Ozan'ın şarkısı",cast:[['Hüsnü','ref'],['Hatice','work']],ch:[
-  {l:2,a:0,d:["B:Hüsnü Dede, dün Han'da o kör ozanı dinledin mi?","A:Dinledim. Sesi çatlak ama sözü sağlam.","B:Kapı şarkısını söyledi. Üç kez mühürlenen kapı, üç sabah açık bulunan.","A:Herkes biliyor o hikâyeyi kızım.","B:Ama o şarkıda bir dize vardı ki kimse bilmiyor: anahtar elimdeydi, mühür dilimde. Bunu ancak orada olan bilir.","A:…Ozanlar her şeyi bilir gibi söyler. İşleri bu."]},
-  {l:6,a:0,d:["A:Hatice. Geçen gün sorduğun şeyi düşündüm.","B:Hangisini?","A:Kör ozanı. Gençliğimde demirhanede bir çırak vardı. Elleri ateşten korkmazdı, ama gözleri… gözleri hep yere bakardı. Utanır gibi.","B:Ee?","A:Han'daki ozanın elleri. Yanık izleri, Hatice. Örsten kalma. Ozan çalgıyı tutmaz öyle, demirci çekici tutar öyle.","B:Yani sence o… Hayır. Demirci Ozan aşağıda kayboldu, herkes öyle diyor."]},
+  {l:10,a:1,d:["A:Brann Usta'yla konuştum. Han'ın arka odası boşmuş bahara kadar.","B:Neden söylüyorsun bunu bana?","A:Çünkü… çadırda kış geçmez Mira. Ve ben her gece surdan çadırına bakıyorum, ışık yanıyor mu diye.","B:Corvin, bu bir teklif mi?","A:Galiba. Doğru dürüst yapamadım, değil mi?","B:Yapamadın. Ama evet."]},
+  {l:16,a:1,d:["B:Brann Usta düğün için bir fıçı ayırmış. Sulandırmadan, diyor, yemin ederim.","A:O adamın yeminine hiç güvenmem ama fıçısına güvenirim.","B:Kör Ozan da gelecekmiş. Varnholm türküsü biliyormuş, ben ona söyleyeceğim, o çalacak.","A:Ağlamazsın değil mi?","B:Ağlarım. Herkes ağlar. Ama bu sefer başka türlü.","A:Kül yağsa da?","B:Kül yağsa da Corvin. Artık hep yağıyor zaten. Biz de hep evleniyoruz."]}]},
+ {id:'defter',t:"Konseyin payı",cast:[['Rolf','guard'],['Sander','work']],ch:[
+  {l:2,a:0,d:["B:Sen ambar kapısında duruyorsun, değil mi Rolf? Dün gece kaç araba çıktı?","A:Üç. Neden?","B:Çünkü demirhaneye iki araba geldi. Üçüncü nereye gitti?","A:Ben sayarım, sormam Sander. Sormak benim işim değil.","B:Benim işim ama. Ben o demiri taşıyorum. Sırtım biliyor ne kadar geldiğini.","A:Sesini alçalt. Burada surların bile kulağı var."]},
+  {l:7,a:0,d:["B:Üçüncü arabayı takip ettim.","A:Deli misin sen?","B:Konsey binasının arkasına gitti. Bir mahzene boşalttılar. Kapıda mühür vardı.","A:Kimin mührü?","B:Göremedim. Ama araba sürücüsü sarhoştu, Han'da konuştu. Kıtlık için yedek diyorlarmış.","A:Belki de öyledir Sander. Belki de birileri bizim için düşünüyordur. İnanmak istiyorum."]},
+  {l:12,a:1,d:["A:Sander. Bir şey buldum ve keşke bulmasaydım.","B:Ne?","A:Ambar defteri. Komutan beni sayım için gönderdi. Her arabanın yanında bir işaret var. Küçük, bir göz çizimi.","B:Göz mü?","A:Gözcü Aldis'in işareti. Katakombların kilidinde de aynısı varmış, Yaralı İzci söyledi.","B:Yani Konsey hem kilidi vurdu hem ambarı. Aynı el, Rolf."]},
+  {l:17,a:2,d:["B:Ne yapacaksın defteri?","A:Komutana verdim.","B:Ve?","A:Okudu. Uzun süre bir şey demedi. Sonra defteri ocağa attı.","B:Ne?! Yaktı mı?","A:Yaktı. Sonra bana döndü: bu kasabada herkes bir kapıyı kilitledi Rolf, ben de dahil. Şimdi önemli olan hangisini açacağımız, dedi. Ertesi gün ambarın kapısı açıldı, herkese demir dağıtıldı.","B:…Yine de kimse hesap vermedi.","A:Vermedi. Ama ben artık sayıyorum Sander. Ve yazıyorum. Kendi defterime."]}]},
+ {id:'ozan',t:"Kör Ozan'ın şarkısı",cast:[['Hollis','ref'],['Hedda','work']],ch:[
+  {l:2,a:0,d:["B:Hollis Dede, dün Han'da o kör ozanı dinledin mi?","A:Dinledim. Sesi çatlak ama sözü sağlam.","B:Kapı şarkısını söyledi. Üç kez mühürlenen kapı, üç sabah açık bulunan.","A:Herkes biliyor o hikâyeyi kızım.","B:Ama o şarkıda bir dize vardı ki kimse bilmiyor: anahtar elimdeydi, mühür dilimde. Bunu ancak orada olan bilir.","A:…Ozanlar her şeyi bilir gibi söyler. İşleri bu."]},
+  {l:6,a:0,d:["A:Hedda. Geçen gün sorduğun şeyi düşündüm.","B:Hangisini?","A:Kör ozanı. Gençliğimde demirhanede bir çırak vardı. Elleri ateşten korkmazdı, ama gözleri… gözleri hep yere bakardı. Utanır gibi.","B:Ee?","A:Han'daki ozanın elleri. Yanık izleri, Hedda. Örsten kalma. Ozan çalgıyı tutmaz öyle, demirci çekici tutar öyle.","B:Yani sence o… Hayır. Demirci Ozan aşağıda kayboldu, herkes öyle diyor."]},
   {l:11,a:1,d:["B:Ozana doğrudan sordum Dede.","A:Kızım! Edep diye bir şey var.","B:Sordum işte. Kapıyı sen mi mühürledin dedim.","A:Ne dedi?","B:Güldü. Sonra şöyle dedi: bir adam kapıyı mühürler, bir adam açar, bir adam da şarkısını söyler. Üçünün aynı adam olup olmaması kimin umurunda? Kapı hâlâ orada.","A:Bu evet demek de değil, hayır demek de. Ozan cevabı."]},
-  {l:16,a:2,d:["A:Dün gece ozan Han'da çalmadı. Ocağın başında oturup ağladı.","B:Neden?","A:Dökümhane'den haber gelmiş. Aşağıda biri külü dövüyormuş, dev bir kadın. Kezban Ana diyorlar.","B:Kezban Ana mı? Demirci Ozan'ın ustası değil miydi o?","A:Öyleydi. Ozan sadece bir şey söyledi: ustamın çekici benim elimdeydi, o zaman da şimdi de.","B:Dede… artık sormaya gerek yok, değil mi?","A:Yok kızım. Bazı soruları sormazsın. Sadece adamın bardağını doldurursun."]}]},
- {id:'haydar',t:"Haydar'ın borcu",cast:[['Haydar','guard'],['Nuri','work']],ch:[
-  {l:3,a:0,d:["B:Haydar, kılıcın nerede? Kın boş.","A:Sus. Çarşı'da.","B:Çarşı'da mı? Kumarbaz Zekâ'da mı yoksa?","A:Bir el daha atsaydım geri alacaktım. Zar dönmedi.","B:Nöbetçi kılıçsız nöbet tutmaz. Komutan görürse surdan aşağı atar seni.","A:Biliyorum Nuri. O yüzden sopayı kına soktum. Uzaktan kılıç gibi duruyor, değil mi?"]},
-  {l:7,a:0,d:["A:Zekâ'ya gittim. Kılıcı geri ver, haftaya öderim dedim.","B:Verdi mi?","A:Para istemiyormuş. Bir iyilik istiyormuş.","B:O kadının iyiliği paradan pahalıdır.","A:Üç gece Kül Kuyusu'nun başında nöbet tutacakmışım. Kafes kaçta iniyor, kim biniyor, kim çıkıyor, yazacakmışım.","B:Neden? Kuyunun kumarla ne işi var?","A:Bilmiyorum. Ama kılıcım geri geldi."]},
-  {l:12,a:1,d:["A:Üç gece bitti.","B:Ne gördün?","A:Kafes her gece bir kez boş iniyor, ağır çıkıyor. Kimse binmiyor ama zincir geriliyor.","B:Yük taşıyorlar o zaman.","A:Kimse yüklemiyor Nuri. Ben bütün gece baktım. Aşağıdan biri bir şey gönderiyor.","B:Zekâ'ya söyledin mi?","A:Söyledim. Hiç şaşırmadı. Teşekkür etti, bir de bir kese verdi. Borçtan fazla. Kumar bırak, dedi, bu kasabada en büyük zarı başkaları atıyor."]},
-  {l:17,a:2,d:["B:Haydar, kafes işinin aslını öğrendim.","A:Ne?","B:Yük kül değilmiş. Mahzene inen ölülerin eşyası. Ne kadar inen varsa, bir gün biri yükünü yukarı gönderiyor. Yüzük, mektup, tarak.","A:Kim gönderiyor?","B:Bilmiyor kimse. Zekâ onları topluyor, sahiplerinin ailesine veriyormuş. Parasız.","A:Kumarbaz Zekâ mı? Parasız mı?","B:Ben de inanmadım. Ama Mira'nın babasının yüzüğünü kendi gözümle gördüm."]}]},
- {id:'kara',t:"Seyis Hamdi'nin Kara'sı",cast:[['Gülizar','work'],['Zübeyde','ref']],ch:[
-  {l:1,a:0,d:["A:Hamdi'nin kara atı yine kuyunun yanından geçmedi. Şaha kalktı, ip koptu.","B:Hayvanlar bilir. Bizim köyde de inekler kül yağmadan üç gün önce süt vermez olmuştu.","A:Hamdi atı dövmez ama. Konuşur onunla. Dün akşam saatlerce konuştu.","B:Ne diyordu?","A:Korkma Kara, o kuyu bizi yutmaz, biz ona iniyoruz, diyordu. Kime teselli veriyordu bilmiyorum, kendine mi ata mı."]},
-  {l:6,a:0,d:["B:Kara gebeymiş, duydun mu?","A:Hamdi'nin ağzı kulaklarına varıyor. Kül yağarken doğacak ilk tay olacak bu kalede.","B:İyi bir alamet mi kötü mü?","A:Hamdi'ye sorarsan iyi. Lâl Hanım'a sorarsan, o da bilmez ama mum yakar.","B:Ben de dua ederim. Bizde doğan her şeye dua edilir."]},
-  {l:11,a:1,d:["A:Tay doğdu! Gece yarısı. Bütün ahır uyanıktı.","B:Sağlıklı mı?","A:Sağlıklı. Ama rengi… kül grisi Zübeyde. Yelesi ateş gibi kızıl.","B:Hiç öyle at görmedim.","A:Kimse görmedi. Hamdi adını Kor koydu. Kuyunun yanından korkmadan geçen ilk hayvan o. Daha yürümeyi bilmeden kuyuya doğru emekledi.","B:Belki de kül onu kendinden biri sanıyordur. Belki de o, külden korkmayı bize öğretecek."]}]},
- {id:'lal',t:"Lâl'in mumları",cast:[['Nesrin','guard'],['Zübeyde','ref']],ch:[
-  {l:2,a:0,d:["B:Nesrin Hanım, Mühürhane'nin penceresinde her gece mum yanıyor. Çocuklar korkuyor.","A:Okültist Lâl'in mumları. Ben de merak ediyorum açıkçası.","B:Büyü yapıyormuş diyorlar. Kül çağırıyormuş.","A:Kül zaten yağıyor Zübeyde, çağırmaya gerek yok. Ama bu gece bakacağım."]},
-  {l:6,a:0,d:["A:Baktım.","B:Ne gördün? Söyle!","A:Bir masa. Üstünde yüzlerce mum. Her mumun dibinde bir isim yazılı. Lâl bir defter tutuyor, bir mum söndükçe bir isim çiziyor.","B:İsimler kimin?","A:Kuyuya inenlerin. Döndükçe mumu söndürüyor, dönmezse yanmaya bırakıyor. Masada şu an kırk iki mum yanıyor.","B:…Kırk iki kişi aşağıda mı?","A:Ya da hiç dönmeyecek kırk iki kişi."]},
-  {l:10,a:1,d:["B:Nesrin Hanım, ben Lâl Hanım'a gittim.","A:Sen mi? Korkmuyor muydun?","B:Korkuyordum. Ama kocamın adı o masada mı, öğrenmem gerekiyordu.","A:Var mıydı?","B:Vardı. Mumu çoktan erimiş, kendi kendine sönmüş. Lâl Hanım bana defteri gösterdi: tarih, saat, son görüldüğü kat. Sonra mumun dibindeki balmumunu kazıyıp bir keseye koydu, bana verdi.","A:Ne işe yarar?","B:Bilmem. Ama artık bir mezarım var. Cebimde."]},
-  {l:15,a:2,d:["A:Lâl'in masasında bu hafta bir şey değişti.","B:Ne?","A:Mumlar söndü. On iki tane. Bir haftada. Hiç olmadığı kadar çok dönen var.","B:O yeni gelen yüzünden mi? Sancakları asan?","A:Lâl öyle düşünüyor. Onun mumunu da yakmış. En büyük mum. Hâlâ yanıyor.","B:Dua edelim de hiç sönmesin. Yani… yanarak değil, dönerek sönsün."]}]},
- {id:'cocuk',t:"Kül çocukları",cast:[['Ayten','ref'],['Mira','ref']],ch:[
+  {l:16,a:2,d:["A:Dün gece ozan Han'da çalmadı. Ocağın başında oturup ağladı.","B:Neden?","A:Dökümhane'den haber gelmiş. Aşağıda biri külü dövüyormuş, dev bir kadın. Kethra Ana diyorlar.","B:Kethra Ana mı? Demirci Ozan'ın ustası değil miydi o?","A:Öyleydi. Ozan sadece bir şey söyledi: ustamın çekici benim elimdeydi, o zaman da şimdi de.","B:Dede… artık sormaya gerek yok, değil mi?","A:Yok kızım. Bazı soruları sormazsın. Sadece adamın bardağını doldurursun."]}]},
+ {id:'haydar',t:"Haldor'un borcu",cast:[['Haldor','guard'],['Nils','work']],ch:[
+  {l:3,a:0,d:["B:Haldor, kılıcın nerede? Kın boş.","A:Sus. Çarşı'da.","B:Çarşı'da mı? Kumarbaz Ziska'da mı yoksa?","A:Bir el daha atsaydım geri alacaktım. Zar dönmedi.","B:Nöbetçi kılıçsız nöbet tutmaz. Komutan görürse surdan aşağı atar seni.","A:Biliyorum Nils. O yüzden sopayı kına soktum. Uzaktan kılıç gibi duruyor, değil mi?"]},
+  {l:7,a:0,d:["A:Ziska'ya gittim. Kılıcı geri ver, haftaya öderim dedim.","B:Verdi mi?","A:Para istemiyormuş. Bir iyilik istiyormuş.","B:O kadının iyiliği paradan pahalıdır.","A:Üç gece Kül Kuyusu'nun başında nöbet tutacakmışım. Kafes kaçta iniyor, kim biniyor, kim çıkıyor, yazacakmışım.","B:Neden? Kuyunun kumarla ne işi var?","A:Bilmiyorum. Ama kılıcım geri geldi."]},
+  {l:12,a:1,d:["A:Üç gece bitti.","B:Ne gördün?","A:Kafes her gece bir kez boş iniyor, ağır çıkıyor. Kimse binmiyor ama zincir geriliyor.","B:Yük taşıyorlar o zaman.","A:Kimse yüklemiyor Nils. Ben bütün gece baktım. Aşağıdan biri bir şey gönderiyor.","B:Ziska'ya söyledin mi?","A:Söyledim. Hiç şaşırmadı. Teşekkür etti, bir de bir kese verdi. Borçtan fazla. Kumar bırak, dedi, bu kasabada en büyük zarı başkaları atıyor."]},
+  {l:17,a:2,d:["B:Haldor, kafes işinin aslını öğrendim.","A:Ne?","B:Yük kül değilmiş. Mahzene inen ölülerin eşyası. Ne kadar inen varsa, bir gün biri yükünü yukarı gönderiyor. Yüzük, mektup, tarak.","A:Kim gönderiyor?","B:Bilmiyor kimse. Ziska onları topluyor, sahiplerinin ailesine veriyormuş. Parasız.","A:Kumarbaz Ziska mı? Parasız mı?","B:Ben de inanmadım. Ama Mira'nın babasının yüzüğünü kendi gözümle gördüm."]}]},
+ {id:'kara',t:"Seyis Halvard'ın Kara'sı",cast:[['Gunna','work'],['Sabeth','ref']],ch:[
+  {l:1,a:0,d:["A:Halvard'ın kara atı yine kuyunun yanından geçmedi. Şaha kalktı, ip koptu.","B:Hayvanlar bilir. Bizim köyde de inekler kül yağmadan üç gün önce süt vermez olmuştu.","A:Halvard atı dövmez ama. Konuşur onunla. Dün akşam saatlerce konuştu.","B:Ne diyordu?","A:Korkma Kara, o kuyu bizi yutmaz, biz ona iniyoruz, diyordu. Kime teselli veriyordu bilmiyorum, kendine mi ata mı."]},
+  {l:6,a:0,d:["B:Kara gebeymiş, duydun mu?","A:Halvard'ın ağzı kulaklarına varıyor. Kül yağarken doğacak ilk tay olacak bu kalede.","B:İyi bir alamet mi kötü mü?","A:Halvard'a sorarsan iyi. Morwen Hanım'a sorarsan, o da bilmez ama mum yakar.","B:Ben de dua ederim. Bizde doğan her şeye dua edilir."]},
+  {l:11,a:1,d:["A:Tay doğdu! Gece yarısı. Bütün ahır uyanıktı.","B:Sağlıklı mı?","A:Sağlıklı. Ama rengi… kül grisi Sabeth. Yelesi ateş gibi kızıl.","B:Hiç öyle at görmedim.","A:Kimse görmedi. Halvard adını Kor koydu. Kuyunun yanından korkmadan geçen ilk hayvan o. Daha yürümeyi bilmeden kuyuya doğru emekledi.","B:Belki de kül onu kendinden biri sanıyordur. Belki de o, külden korkmayı bize öğretecek."]}]},
+ {id:'lal',t:"Morwen'in mumları",cast:[['Nessa','guard'],['Sabeth','ref']],ch:[
+  {l:2,a:0,d:["B:Nessa Hanım, Mühürhane'nin penceresinde her gece mum yanıyor. Çocuklar korkuyor.","A:Okültist Morwen'in mumları. Ben de merak ediyorum açıkçası.","B:Büyü yapıyormuş diyorlar. Kül çağırıyormuş.","A:Kül zaten yağıyor Sabeth, çağırmaya gerek yok. Ama bu gece bakacağım."]},
+  {l:6,a:0,d:["A:Baktım.","B:Ne gördün? Söyle!","A:Bir masa. Üstünde yüzlerce mum. Her mumun dibinde bir isim yazılı. Morwen bir defter tutuyor, bir mum söndükçe bir isim çiziyor.","B:İsimler kimin?","A:Kuyuya inenlerin. Döndükçe mumu söndürüyor, dönmezse yanmaya bırakıyor. Masada şu an kırk iki mum yanıyor.","B:…Kırk iki kişi aşağıda mı?","A:Ya da hiç dönmeyecek kırk iki kişi."]},
+  {l:10,a:1,d:["B:Nessa Hanım, ben Morwen Hanım'a gittim.","A:Sen mi? Korkmuyor muydun?","B:Korkuyordum. Ama kocamın adı o masada mı, öğrenmem gerekiyordu.","A:Var mıydı?","B:Vardı. Mumu çoktan erimiş, kendi kendine sönmüş. Morwen Hanım bana defteri gösterdi: tarih, saat, son görüldüğü kat. Sonra mumun dibindeki balmumunu kazıyıp bir keseye koydu, bana verdi.","A:Ne işe yarar?","B:Bilmem. Ama artık bir mezarım var. Cebimde."]},
+  {l:15,a:2,d:["A:Morwen'in masasında bu hafta bir şey değişti.","B:Ne?","A:Mumlar söndü. On iki tane. Bir haftada. Hiç olmadığı kadar çok dönen var.","B:O yeni gelen yüzünden mi? Sancakları asan?","A:Morwen öyle düşünüyor. Onun mumunu da yakmış. En büyük mum. Hâlâ yanıyor.","B:Dua edelim de hiç sönmesin. Yani… yanarak değil, dönerek sönsün."]}]},
+ {id:'cocuk',t:"Kül çocukları",cast:[['Elke','ref'],['Mira','ref']],ch:[
   {l:1,a:0,d:["A:Çocukların oyunu değişti, fark ettin mi?","B:Ne oynuyorlar?","A:Biri Mezar Kralı oluyor, başına tava geçiriyor. Biri de onu yenen kahraman. Kral her seferinde kazanıyor.","B:Kral kazanıyor mu? Neden?","A:Çünkü kimse kahraman olmak istemiyor. Kahraman kuyuya iniyor, oyunda da dönmüyor."]},
-  {l:8,a:1,d:["B:Ayten! Oyun yine değişti!","A:Kral mı kaybetti?","B:Kaybetti! Ve tahmin et kahraman kim? O yeni gelen. Pelerinini bile taklit ediyorlar, bir çuvalı sırtlarına bağlayıp.","A:Gerçek mi bu? Vorh'u gerçekten devirmiş mi?","B:Meydanda sancak asılı. Çocuklar artık herkes kahraman olmak istiyor. Kavga ediyorlar kahraman kim olacak diye.","A:Kül yağdığından beri duyduğum en güzel kavga bu."]},
-  {l:14,a:2,d:["A:Bugün küçük Elif'in kardeşi bana bir resim getirdi. Kül üstüne çubukla çizmiş.","B:Ne çizmiş?","A:Kuyu. Kuyudan çıkan bir adam, elinde ışık. Arkasında bir sürü küçük adam.","B:Kim onlar?","A:Döndürdükleri, dedi. Kahraman aşağıdan herkesi geri getiriyormuş. Sonra rüzgâr esti, resim gitti.","B:Ama sen gördün. Bu da bir şey."]}]},
- {id:'bira',t:"Şükrü'nün birası",cast:[['Nuri','work'],['Tahsin','guard']],ch:[
-  {l:1,a:0,d:["A:Tahsin, Şükrü'nün birasının tadına baktın mı bu hafta?","B:Baktım. Su gibi.","A:Su gibi değil, su. Köpük bile utanıyor çıkmaya.","B:Söylesene ona.","A:Söyledim. Kül yağıyor, arpa kıt, dedi. Şükür et içecek bir şey var.","B:Haklı da. Ama bari parasını da sulandırsa."]},
-  {l:5,a:0,d:["B:Nuri, Şükrü'nün sırrını çözdüm.","A:Neymiş?","B:Arpayı satmıyor, saklıyor. Mahzeninde çuval çuval. Kış uzun olursa kasabanın ekmeği olacakmış.","A:Yani bize su içirip ekmeği mi kurtarıyor?","B:Öyle görünüyor. Bunu Konsey'den önce o düşünmüş.","A:…Bu akşam iki bardak su içeceğim o zaman. Adamın hatırına."]},
-  {l:12,a:1,d:["A:Duydun mu? Han'da bu akşam gerçek bira var!","B:Neden? Kış bitmedi ki.","A:Mahzenin kralı devrilmiş. Şükrü bir fıçıyı açtı, kutlama dedi. Sadece bir fıçı ama.","B:Sırada beni beklesinler. Nöbet biter bitmez oradayım.","A:Acele et. Kör Ozan da çalacakmış, Hask'ın türküsünü. Hani kapı içeriden açılır diyen."]}]},
- {id:'izci',t:"Yaralı İzci",cast:[['Tahsin','guard'],['Rıza','guard']],ch:[
-  {l:6,a:1,d:["A:Yaralı İzci'nin bacağı düzelmiyor. Simyacı her gün pansuman yapıyor.","B:Ne olmuş ona?","A:Solgun Orman'a gitmiş, kuzey yolundan. Dönerken bir ağaç kökü bacağına dolanmış. Kök, Rıza. Yürüyen kök.","B:Ateşten sayıklıyordur.","A:Bacağında hâlâ izi var. Halka halka. Ağaç kabuğu gibi."]},
+  {l:8,a:1,d:["B:Elke! Oyun yine değişti!","A:Kral mı kaybetti?","B:Kaybetti! Ve tahmin et kahraman kim? O yeni gelen. Pelerinini bile taklit ediyorlar, bir çuvalı sırtlarına bağlayıp.","A:Gerçek mi bu? Vorh'u gerçekten devirmiş mi?","B:Meydanda sancak asılı. Çocuklar artık herkes kahraman olmak istiyor. Kavga ediyorlar kahraman kim olacak diye.","A:Kül yağdığından beri duyduğum en güzel kavga bu."]},
+  {l:14,a:2,d:["A:Bugün küçük Liv'in kardeşi bana bir resim getirdi. Kül üstüne çubukla çizmiş.","B:Ne çizmiş?","A:Kuyu. Kuyudan çıkan bir adam, elinde ışık. Arkasında bir sürü küçük adam.","B:Kim onlar?","A:Döndürdükleri, dedi. Kahraman aşağıdan herkesi geri getiriyormuş. Sonra rüzgâr esti, resim gitti.","B:Ama sen gördün. Bu da bir şey."]}]},
+ {id:'bira',t:"Brann'ın birası",cast:[['Nils','work'],['Tobin','guard']],ch:[
+  {l:1,a:0,d:["A:Tobin, Brann'ın birasının tadına baktın mı bu hafta?","B:Baktım. Su gibi.","A:Su gibi değil, su. Köpük bile utanıyor çıkmaya.","B:Söylesene ona.","A:Söyledim. Kül yağıyor, arpa kıt, dedi. Şükür et içecek bir şey var.","B:Haklı da. Ama bari parasını da sulandırsa."]},
+  {l:5,a:0,d:["B:Nils, Brann'ın sırrını çözdüm.","A:Neymiş?","B:Arpayı satmıyor, saklıyor. Mahzeninde çuval çuval. Kış uzun olursa kasabanın ekmeği olacakmış.","A:Yani bize su içirip ekmeği mi kurtarıyor?","B:Öyle görünüyor. Bunu Konsey'den önce o düşünmüş.","A:…Bu akşam iki bardak su içeceğim o zaman. Adamın hatırına."]},
+  {l:12,a:1,d:["A:Duydun mu? Han'da bu akşam gerçek bira var!","B:Neden? Kış bitmedi ki.","A:Mahzenin kralı devrilmiş. Brann bir fıçıyı açtı, kutlama dedi. Sadece bir fıçı ama.","B:Sırada beni beklesinler. Nöbet biter bitmez oradayım.","A:Acele et. Kör Ozan da çalacakmış, Hask'ın türküsünü. Hani kapı içeriden açılır diyen."]}]},
+ {id:'izci',t:"Yaralı İzci",cast:[['Tobin','guard'],['Rolf','guard']],ch:[
+  {l:6,a:1,d:["A:Yaralı İzci'nin bacağı düzelmiyor. Simyacı her gün pansuman yapıyor.","B:Ne olmuş ona?","A:Solgun Orman'a gitmiş, kuzey yolundan. Dönerken bir ağaç kökü bacağına dolanmış. Kök, Rolf. Yürüyen kök.","B:Ateşten sayıklıyordur.","A:Bacağında hâlâ izi var. Halka halka. Ağaç kabuğu gibi."]},
   {l:10,a:2,d:["B:İzciyle konuştum dün gece. Uyuyamıyormuş.","A:Neden?","B:Ormanda ağaçlar fısıldıyormuş. Hepsi aynı şeyi: kökü kim kesti? Kökü kim kesti?","A:Ne demek bu?","B:Bilmiyor. Ama şehre dönünce surdaki ağaç kazıklarına bakamıyormuş. Onları da biri kesti, diyor.","A:Sur ağaç kazığıyla dikilir. Böyle düşünürsek hiç uyumayız."]},
   {l:16,a:2,d:["A:İzci bu sabah ilk kez koltuk değneksiz yürüdü.","B:Hayırdır? Bacağı mı iyileşti?","A:İzler soldu. Bir gece içinde. Ormanda bir şey olmuş, dedi, artık fısıltı yok.","B:Herkes o yeni geleni konuşuyor. Ormanın derinine inmiş diyorlar.","A:İzci de öyle diyor. Ve ilk iş surdaki kazıklara dokundu, özür diler gibi. Sonra bana döndü, artık ağaçları dinlemiyorum, dedi, onlar da beni."]}]},
- {id:'kul',t:"Dökümhanenin külü",cast:[['Sabri','work'],['Hatice','work']],ch:[
-  {l:8,a:1,d:["A:Ruşen Usta bugün bir arabayı geri çevirdi.","B:Neden? Demir kıt.","A:Cevherin şarkı söylediğini söyledi. Örse koyunca inliyormuş.","B:Demirciler bazen ateşe çok bakar Sabri.","A:Ben de duydum Hatice. Çekiç inince bir ses. İnsan sesi gibi."]},
-  {l:13,a:2,d:["B:O cevherin nereden geldiğini buldum.","A:Nereden?","B:Kızıl Dökümhane'nin moloz yığınından. Eskiden orada eritilen külden kalma. Konsey ucuza satın almış.","A:Kezban Ana'nın dökümhanesi mi?","B:Ta kendisi. Ruşen Usta dedi ki: o külde yakılan her şeyin sesi kalır. Ustalar bilir, söylemez.","A:Peki ne yapacak o cevherle?","B:Gömecek. Kasabanın dışına, sessizce. Bir dua da okuyacakmış."]}]},
- {id:'komutan',t:"Sur Komutanı'nın uykusuzluğu",cast:[['Cevdet','guard'],['Haydar','guard']],ch:[
+ {id:'kul',t:"Dökümhanenin külü",cast:[['Sander','work'],['Hedda','work']],ch:[
+  {l:8,a:1,d:["A:Garrod Usta bugün bir arabayı geri çevirdi.","B:Neden? Demir kıt.","A:Cevherin şarkı söylediğini söyledi. Örse koyunca inliyormuş.","B:Demirciler bazen ateşe çok bakar Sander.","A:Ben de duydum Hedda. Çekiç inince bir ses. İnsan sesi gibi."]},
+  {l:13,a:2,d:["B:O cevherin nereden geldiğini buldum.","A:Nereden?","B:Kızıl Dökümhane'nin moloz yığınından. Eskiden orada eritilen külden kalma. Konsey ucuza satın almış.","A:Kethra Ana'nın dökümhanesi mi?","B:Ta kendisi. Garrod Usta dedi ki: o külde yakılan her şeyin sesi kalır. Ustalar bilir, söylemez.","A:Peki ne yapacak o cevherle?","B:Gömecek. Kasabanın dışına, sessizce. Bir dua da okuyacakmış."]}]},
+ {id:'komutan',t:"Sur Komutanı'nın uykusuzluğu",cast:[['Corvin','guard'],['Haldor','guard']],ch:[
   {l:4,a:0,d:["A:Komutan yine sabaha kadar surda yürüdü.","B:Uyumuyor mu bu adam?","A:Uyumuyor. Hep aynı yere bakıyor, kuyuya. Saatlerce.","B:Kuyudan ne bekliyor?","A:Bir gece sordum. Oğlum aşağıda, dedi. Gönüllü indi. Bir yıl oldu.","B:…Hiç bilmiyordum."]},
-  {l:9,a:1,d:["B:Cevdet, sen de gördün mü dün geceki şeyi?","A:Külün durduğunu mu? Gördüm. Bir saat boyunca. Gökyüzü açıldı, yıldızlar çıktı.","B:Komutan ne yaptı biliyor musun? Kalktı, kılıcını bıraktı, surun üstünde sırtüstü uzandı. Gökyüzüne baktı.","A:Komutan mı? Bizim komutan mı?","B:Bizim komutan. Sonra kül yeniden başladı. Kalktı, kılıcını aldı, nöbet yerine döndü. Tek kelime etmedi.","A:Bir saat yeter belki insana. Bir saatlik yıldız."]},
-  {l:15,a:2,d:["A:Lâl'in masasında komutanın oğlunun mumu sönmüş.","B:Döndü mü?! Komutanın oğlu döndü mü?","A:Dönmedi Haydar. Ama birisi yukarı yüzüğünü göndermiş. Kafesle.","B:Zekâ'nın işi.","A:Komutan yüzüğü alınca ilk kez nöbeti bana bıraktı. Han'a gitti, Kör Ozan'a bir türkü söyletti. Bütün gece.","B:Belki bu gece uyur.","A:Uyudu. Sabah söyledi: rüyamda oğlum vardı, kül yoktu, dedi."]}]}
+  {l:9,a:1,d:["B:Corvin, sen de gördün mü dün geceki şeyi?","A:Külün durduğunu mu? Gördüm. Bir saat boyunca. Gökyüzü açıldı, yıldızlar çıktı.","B:Komutan ne yaptı biliyor musun? Kalktı, kılıcını bıraktı, surun üstünde sırtüstü uzandı. Gökyüzüne baktı.","A:Komutan mı? Bizim komutan mı?","B:Bizim komutan. Sonra kül yeniden başladı. Kalktı, kılıcını aldı, nöbet yerine döndü. Tek kelime etmedi.","A:Bir saat yeter belki insana. Bir saatlik yıldız."]},
+  {l:15,a:2,d:["A:Morwen'in masasında komutanın oğlunun mumu sönmüş.","B:Döndü mü?! Komutanın oğlu döndü mü?","A:Dönmedi Haldor. Ama birisi yukarı yüzüğünü göndermiş. Kafesle.","B:Ziska'nın işi.","A:Komutan yüzüğü alınca ilk kez nöbeti bana bıraktı. Han'a gitti, Kör Ozan'a bir türkü söyletti. Bütün gece.","B:Belki bu gece uyur.","A:Uyudu. Sabah söyledi: rüyamda oğlum vardı, kül yoktu, dedi."]}]}
 ];
 /* tek seferlik sohbetler (tekrar edebilir; son 14'te olanlar seçilmez). cast: rol çifti ya da null (herhangi iki insan) */
 const SOZ28_TEK=[
@@ -21195,33 +21195,33 @@ const SOZ28_TEK=[
  {c:null,d:["A:Gece rüyamda yağmur yağdı. Gerçek yağmur, su.","B:Ne güzel. Islandın mı?","A:Islandım. Uyandığımda yüzüm ıslaktı. Ağlıyormuşum meğer."]},
  {c:null,d:["A:Kafes bu sabah üç kez indi.","B:Kim bindi?","A:Bilmediğim yüzler. Paralı askerler galiba. Biri kafeste dua ediyordu, öteki gülüyordu.","B:Hangisi döner sence?","A:Gülen. Hep gülen döner. Dua eden bir şeyi biliyordur çünkü."]},
  {c:null,d:["A:Konsey yine ilan astı. Gece sokağa çıkma yasağı uzatıldı.","B:Kim okuyor ki o ilanları?","A:Okuyamayanlar için de Kör Ozan okuyor Han'da. Şarkı gibi. Herkes gülüyor."]},
- {c:null,d:["A:Simyahane'den yine patlama sesi geldi.","B:Nergis Hanım iyi mi?","A:İyi. Kaşları yanmış sadece. Dışarı çıktı, bağırdı: neredeyse buldum! Sonra yine girdi."]},
- {c:null,d:["A:Bugün kaçıncı gün kül yağıyor, sayan var mı?","B:Lâl Hanım sayıyormuş. Üç yüz on yedi.","A:Ben üç yüzden sonra saymayı bıraktım. Sayınca daha uzun geliyor."]},
+ {c:null,d:["A:Simyahane'den yine patlama sesi geldi.","B:Wenna Hanım iyi mi?","A:İyi. Kaşları yanmış sadece. Dışarı çıktı, bağırdı: neredeyse buldum! Sonra yine girdi."]},
+ {c:null,d:["A:Bugün kaçıncı gün kül yağıyor, sayan var mı?","B:Morwen Hanım sayıyormuş. Üç yüz on yedi.","A:Ben üç yüzden sonra saymayı bıraktım. Sayınca daha uzun geliyor."]},
  {c:null,l:5,d:["A:Yeni gelen kahramanı gördün mü? Mahzenden dönüyor.","B:Gördüm. Zırhı kan içinde, ama yürüyüşü sakin.","A:Hiç korkmuyor mu?","B:Korkuyordur. Korkmayan dönmez. Korkuyu çantasına koyup iniyordur."]},
  {c:null,l:15,d:["A:O kahraman Han'da oturdu dün. Kimse yanına yaklaşamadı.","B:Neden?","A:Utanıyorlar. Ne diyeceksin? Teşekkürler, bizim için ölmeye devam et mi?","B:Ben bir bardak su götürdüm. Sağ ol dedi. O kadar."]},
- {c:null,a:1,d:["A:Mezar Kralı devrildi diyorlar. Ama kül durmadı.","B:Durmaz. Kapı daha derinde, diyor Lâl Hanım. Vorh sadece bekçisiymiş.","A:Bekçi ölünce kapıyı kim tutuyor peki?","B:Onu kimse bilmiyor. Ben de bilmek istemiyorum."]},
+ {c:null,a:1,d:["A:Mezar Kralı devrildi diyorlar. Ama kül durmadı.","B:Durmaz. Kapı daha derinde, diyor Morwen Hanım. Vorh sadece bekçisiymiş.","A:Bekçi ölünce kapıyı kim tutuyor peki?","B:Onu kimse bilmiyor. Ben de bilmek istemiyorum."]},
  {c:null,a:2,d:["A:Katakombların rahibesi de susmuş.","B:Ilse mi? Hani kardeşlerini boğan?","A:Ateşi söndürmek için. Kasaba onu kilitlemiş içeri, biliyor muydun?","B:Biliyordum. Herkes biliyordu. Hiç kimse söylemiyordu, o kadar."]},
- {c:null,a:3,d:["A:Dökümhane'den gelen haberleri duydun mu?","B:Kezban Ana'yı mı? Ateşin ortasında örs dövüyormuş diyorlar.","A:Bütün bu zırhlar, kılıçlar… hep oradan geldi. Kalenin zenginliği onun ocağından.","B:Şimdi ne giyeceğiz peki? Hepsini çıkarıp atalım mı?","A:Hayır. Ama artık giyerken ne giydiğimizi bileceğiz."]},
+ {c:null,a:3,d:["A:Dökümhane'den gelen haberleri duydun mu?","B:Kethra Ana'yı mı? Ateşin ortasında örs dövüyormuş diyorlar.","A:Bütün bu zırhlar, kılıçlar… hep oradan geldi. Kalenin zenginliği onun ocağından.","B:Şimdi ne giyeceğiz peki? Hepsini çıkarıp atalım mı?","A:Hayır. Ama artık giyerken ne giydiğimizi bileceğiz."]},
  {c:['guard','guard'],d:["A:Nöbet değişiyor. Bir şey var mı?","B:Yok. Kül, rüzgâr, bir köpek. Bir de kuyudan bir çan sesi, gece yarısı.","A:Çan mı? Kuyuda çan yok ki.","B:Ben de öyle düşündüm. Yazdım deftere. Sen de dinle."]},
  {c:['guard','guard'],d:["A:Kılıcını yağla, pas tutmuş.","B:Kül pas yapıyor, ne yapsam.","A:Komutan görünce ne diyecek, biliyorsun.","B:Biliyorum: düşman kül değil, ama külü yenemeyen düşmanı hiç yenemez."]},
  {c:['guard','guard'],d:["A:Kapıya bugün kaç sığınmacı geldi?","B:On bir. İkisi çocuk.","A:Yer var mı?","B:Yok. Ama komutan aldı hepsini. Yer açarız, dedi. Hep öyle der."]},
  {c:['guard','ref'],d:["A:Kapı kapanıyor, içeri girin.","B:Biraz daha bekleyeyim. Kardeşim yolda.","A:Kaç gündür bekliyorsun?","B:Dokuz.","A:…Sen bekle. Ben kapıyı biraz geç kapatırım."]},
  {c:['guard','ref'],d:["B:Asker, buradan güneye yol var mı hâlâ?","A:Yok. Kül orada daha kalın. Oraya giden dönmüyor.","B:Ama oralarda deniz varmış. Deniz külü yutar diyorlar.","A:Belki yutar. Ama yola düşmeden önce kışı burada geçir."]},
- {c:['guard','work'],d:["A:Sandıkta ne var? Açayım.","B:Çivi, Tahsin. Her gün aynı çivi.","A:Kurallar kurallar. Aç.","B:Al bak: çivi. Bir de karımın sana pişirdiği çörek.","A:…Çörek kuralı yok. Geç."]},
+ {c:['guard','work'],d:["A:Sandıkta ne var? Açayım.","B:Çivi, Tobin. Her gün aynı çivi.","A:Kurallar kurallar. Aç.","B:Al bak: çivi. Bir de karımın sana pişirdiği çörek.","A:…Çörek kuralı yok. Geç."]},
  {c:['work','work'],d:["A:Sırtım koptu. Bugün kaç sandık taşıdık?","B:Kırk. Dün otuz sekizdi.","A:Kül arttıkça iş artıyor. Tuhaf, değil mi?","B:Tuhaf değil. Dünya yıkılırken çivi lazım."]},
- {c:['work','work'],d:["A:Demirhanede bugün Ruşen Usta kimseye bağırmadı.","B:Hasta mı?","A:Hayır. İyi bir kılıç dövdü. Kahramana yapıyormuş. Gülümsedi bile.","B:Kıyamet o zaman. Ruşen Usta gülümsediyse."]},
- {c:['work','work'],d:["A:Çarşı'da Zekâ'nın çarkını çeviren bir paralı asker her şeyini kaybetti.","B:Her şeyini mi?","A:Zırhını bile. Ama Zekâ ona bir kese verdi. Yol parası, dedi. Buradan git ve bir daha dönme.","B:Kumarbazdan böylesi."]},
+ {c:['work','work'],d:["A:Demirhanede bugün Garrod Usta kimseye bağırmadı.","B:Hasta mı?","A:Hayır. İyi bir kılıç dövdü. Kahramana yapıyormuş. Gülümsedi bile.","B:Kıyamet o zaman. Garrod Usta gülümsediyse."]},
+ {c:['work','work'],d:["A:Çarşı'da Ziska'nın çarkını çeviren bir paralı asker her şeyini kaybetti.","B:Her şeyini mi?","A:Zırhını bile. Ama Ziska ona bir kese verdi. Yol parası, dedi. Buradan git ve bir daha dönme.","B:Kumarbazdan böylesi."]},
  {c:['work','ref'],d:["A:Yardım ister misin? Ağır görünüyor.","B:Yatak. Tek eşyam. Köyden getirdim.","A:Ver bir ucundan. Nereye?","B:Çadırlar sırasının sonuna. Sağ ol. Köyde biri yardım etse ücret isterdi.","A:Burada herkesin ücreti aynı: kül. Bol bol."]},
- {c:['work','ref'],d:["B:Han'da iş var mı biliyor musun?","A:Şükrü Usta bulaşıkçı arıyordu.","B:Ben köyde öğretmendim.","A:Burada okul yok. Ama Han'da çocuklara masal anlatan da yok. Şükrü'ye söyle bunu."]},
- {c:['ref','ref'],d:["A:Çocuk yine öksürüyor.","B:Simyahane'ye götür. Nergis Hanım bedava bakıyor sığınmacılara.","A:Bedava mı?","B:Karşılığında bir hikâye istiyor. Kendi köyünün hikâyesini. Hepsini yazıyormuş."]},
+ {c:['work','ref'],d:["B:Han'da iş var mı biliyor musun?","A:Brann Usta bulaşıkçı arıyordu.","B:Ben köyde öğretmendim.","A:Burada okul yok. Ama Han'da çocuklara masal anlatan da yok. Brann'a söyle bunu."]},
+ {c:['ref','ref'],d:["A:Çocuk yine öksürüyor.","B:Simyahane'ye götür. Wenna Hanım bedava bakıyor sığınmacılara.","A:Bedava mı?","B:Karşılığında bir hikâye istiyor. Kendi köyünün hikâyesini. Hepsini yazıyormuş."]},
  {c:['ref','ref'],d:["A:Bizim köyün adı haritadan silinmiş, biliyor musun?","B:Hangi haritadan?","A:Konsey'in haritası. Han'daki panoda. Köyün yeri artık sadece gri.","B:Gri olan bizim köy değil. Gri olan harita."]},
  {c:['ref','ref'],d:["A:Ateşin başına gel, ısın.","B:Teşekkür ederim. Kimin ateşi bu?","A:Kimsenin. Her gece biri yakar, biri odun getirir, biri bakar. Sabah küle döner.","B:O zaman yarın gece ben yakarım."]},
- {c:null,d:["A:Hamdi'nin atları bugün çok huzursuzdu.","B:Kuyudan yine o koku geliyordu, demir kokusu.","A:Bana kan gibi geldi.","B:Burada ikisi aynı kokar."]},
- {c:null,d:["A:Mühürhane'ye girmeye hiç cesaret ettin mi?","B:Bir kez. Duvarlarda yüzlerce rün. Lâl Hanım bana bir tanesini öğretti.","A:Ne işe yarıyor?","B:Korkuyu bir kelimeye sığdırıyor. Söyleyince küçülüyor. Denedim. İşe yarıyor."]},
- {c:null,d:["A:Talimhane'de bugün çocuklara kılıç öğretiyorlardı.","B:Çocuklara mı? Kaç yaşında?","A:On iki, on üç.","B:Kötü bir dünya.","A:Kötü bir dünya. Ama kılıç tutmayı bilen çocuk, kılıçtan korkmayı da öğrenir. Bunu Hamdi söyledi."]},
- {c:null,d:["A:Kuyu bu gece yine ışıldıyordu.","B:Kızıl mı?","A:Hayır. Mavi. Hiç görmediğim bir mavi.","B:Yeni bir kat açılmıştır. Lâl Hanım'a söyle, o bilir."]},
+ {c:null,d:["A:Halvard'ın atları bugün çok huzursuzdu.","B:Kuyudan yine o koku geliyordu, demir kokusu.","A:Bana kan gibi geldi.","B:Burada ikisi aynı kokar."]},
+ {c:null,d:["A:Mühürhane'ye girmeye hiç cesaret ettin mi?","B:Bir kez. Duvarlarda yüzlerce rün. Morwen Hanım bana bir tanesini öğretti.","A:Ne işe yarıyor?","B:Korkuyu bir kelimeye sığdırıyor. Söyleyince küçülüyor. Denedim. İşe yarıyor."]},
+ {c:null,d:["A:Talimhane'de bugün çocuklara kılıç öğretiyorlardı.","B:Çocuklara mı? Kaç yaşında?","A:On iki, on üç.","B:Kötü bir dünya.","A:Kötü bir dünya. Ama kılıç tutmayı bilen çocuk, kılıçtan korkmayı da öğrenir. Bunu Halvard söyledi."]},
+ {c:null,d:["A:Kuyu bu gece yine ışıldıyordu.","B:Kızıl mı?","A:Hayır. Mavi. Hiç görmediğim bir mavi.","B:Yeni bir kat açılmıştır. Morwen Hanım'a söyle, o bilir."]},
  {c:null,d:["A:Sence bir gün biter mi bu kül?","B:Biter.","A:Nereden biliyorsun?","B:Bilmiyorum. Ama her şey biter. Kötü şeylerin tek iyi yanı bu."]},
- {c:null,d:["A:Gözcü Ayla'yı tanır mıydın?","B:Kim tanımaz? Surun en iyi gözcüsüydü. Sonra Konsey'e girdi, bir daha surda görülmedi.","A:Neden?","B:Aşağıdan bakmak istemeyenler yukarıya çıkar. O da çıktı."]},
+ {c:null,d:["A:Gözcü Aldis'i tanır mıydın?","B:Kim tanımaz? Surun en iyi gözcüsüydü. Sonra Konsey'e girdi, bir daha surda görülmedi.","A:Neden?","B:Aşağıdan bakmak istemeyenler yukarıya çıkar. O da çıktı."]},
  {c:null,d:["A:Kasabaya yeni bir ozan gelmiş, duydun mu?","B:Kör Ozan yetmiyor mu?","A:Bu genç, sesi iyi. Ama Kör Ozan'ın şarkılarını bilmiyor.","B:O şarkıları kimse bilmiyor zaten. Bilenler aşağıda."]},
  {c:null,l:20,d:["A:Bu kahraman ne zaman durur sence?","B:Kül durunca.","A:Ya hiç durmazsa?","B:O zaman o da durmaz. Belki de bu yüzden ona güveniyoruz."]},
  {c:null,l:30,d:["A:Duydun mu? Kahramanın adı artık türkülerde geçiyor.","B:Hangi türküde?","A:Kör Ozan'ın yenisinde: kül iner, o çıkar; kapı açılır, o kapar.","B:Ozan iyi kafiye bulmuş. Umarım sonunu da iyi bağlar."]}
@@ -21230,13 +21230,13 @@ const SOZ28_TEK=[
 const SOZ28_BARK=[
  ['*',"Kül kirpiklerime yapışıyor, ağlıyor gibi görünüyorum."],['*',"Bu kalede kimse dua etmeyi unutmadı. Kimse cevap almadı ama."],['*',"Kuyudan dönenlerin gözü başka bakar."],
  ['*',"Han'da bu akşam türkü var, duydun mu?"],['*',"Ayakkabılarım iki numara büyük. Sahibi dönmedi."],['*',"Bir gün kül yerine kar yağacak. Göreceksin."],
- ['*',"Nergis Hanım'ın süzgeci işe yarıyor, nefes alabiliyorum."],['*',"Kafes zinciri gıcırdıyor; birisi iniyor yine."],['*',"Konsey'e güven ama ekmeğini kendin say."],
- ['*',"Lâl Hanım'ın penceresinde dün gece kaç mum vardı acaba?"],['*',"Hamdi'nin tayını gördün mü? Kül grisi, kor yeleli."],['*',"Kör Ozan'ın türküsü kafamdan çıkmıyor."],
+ ['*',"Wenna Hanım'ın süzgeci işe yarıyor, nefes alabiliyorum."],['*',"Kafes zinciri gıcırdıyor; birisi iniyor yine."],['*',"Konsey'e güven ama ekmeğini kendin say."],
+ ['*',"Morwen Hanım'ın penceresinde dün gece kaç mum vardı acaba?"],['*',"Halvard'ın tayını gördün mü? Kül grisi, kor yeleli."],['*',"Kör Ozan'ın türküsü kafamdan çıkmıyor."],
  ['guard',"Kuyudan yukarı bakan bir şey var bazen. Ben aşağı bakmıyorum artık."],['guard',"Sur sağlam. Asıl soru: içerideki biz sağlam mıyız?"],['guard',"Kılıcını kında tut, gözünü açık."],
  ['guard',"Komutan yine sabaha kadar yürüdü."],['guard',"Nöbette uyuyanın kafası gider, demiş komutan. Kimse uyumuyor."],['guard',"Kapıdan girerken külünü silkele, içerisi zaten griye boğuldu."],
- ['work',"Bu sandık ne kadar ağır! Ruşen Usta yine örs mü sipariş etti?"],['work',"Kül süpürmekten başka iş kalmadı bu kalede."],['work',"Sabah çivi, öğlen kiremit, akşam tabut. Böyle gidiyor."],
+ ['work',"Bu sandık ne kadar ağır! Garrod Usta yine örs mü sipariş etti?"],['work',"Kül süpürmekten başka iş kalmadı bu kalede."],['work',"Sabah çivi, öğlen kiremit, akşam tabut. Böyle gidiyor."],
  ['work',"Yol ver, kahraman! Sırtımdaki senin zırhının demiri."],['work',"Ellerim nasırdan kalkan oldu, kül işlemiyor artık."],
- ['ref',"Köyümün türküsünü biliyor musun? Kimse bilmiyor artık."],['ref',"Bir battaniye bul bana, gerisi kolay."],['ref',"Çocuğum burada doğdu. Kül grisi bir dünyada. Adını Bahar koydum."],
+ ['ref',"Köyümün türküsünü biliyor musun? Kimse bilmiyor artık."],['ref',"Bir battaniye bul bana, gerisi kolay."],['ref',"Çocuğum burada doğdu. Kül grisi bir dünyada. Adını Aster koydum."],
  ['ref',"Aşağıda kocam var. Belki görürsün. Mavi bir atkı takar."],['ref',"Sığınağın ateşi sönmesin, kimse yalnız ısınmasın."],['ref',"Burada kimse 'nerelisin' diye sormuyor. Hepimiz külden geliyoruz artık."]
 ];
 
