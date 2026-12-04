@@ -237,3 +237,4 @@
 | `x/28_soz_veri.js` | x28 · Kasabanın sesi: yan hikâyeler, sohbetler, replikler (yalnız veri; motor 28_soz.js) | 28 |
 | `x/29_halk.js` | x29 · Kale halkı (motor): 71 sakin, evleri, kale saatine bağlı günlük program, anlamlı işler, Han müdavimleri, konuşma kartı | 36 |
 | `x/29_halk_veri.js` | x29 · Kale halkı: veri (motor 29_halk.js). Arka plan: docs/fikir/HIKAYE_KUYU.md | 46 |
+| `x/30_net.js` | NET30 · Netlik: ekranın kendi çözünürlüğüne kadar çık, 60 FPS'i bırakmadan | 4 |
