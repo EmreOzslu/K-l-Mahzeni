@@ -22,3 +22,10 @@ XTICK.push(dt=>{if(Z!==TOWN||!TOWN)return;
  try{for(const a of (typeof NAV14!=='undefined'?NAV14.items:[]))if(a.z===TOWN){if(a.sp)a.sp.visible=false;if(a.grp)a.grp.visible=false;}}catch(e){}
  try{if(typeof TL10!=='undefined'&&TL10.qg)for(const k in TL10.qg){const g=TL10.qg[k];if(!g||!g.icon||!g.rig)continue;const p=g.rig.root.position;
    if(g.icon.position.x!==p.x||g.icon.position.z!==p.z){g.icon.position.x=p.x;g.icon.position.z=p.z;}g.icon.visible=g.rig.root.visible!==false&&!!g.rig.root.parent;}}catch(e){}});
+/* ---- Panel/dokunma: yazı kutusuna odaklanınca basılı kalan hareket tuşlarını bırak; bilgi kartları dokunuşu yutmasın ----
+   "İlk adımlar" kartı ve "Bugünün hedefleri" kutusu ekranın oynanan bölgesinde duruyor ve tüm dokunuşu alıyordu:
+   üstlerine denk gelen dokunuş oyuna gitmiyordu. Artık yalnız düğmeleri dokunulur; yazı alanları seçilebilir/yazılabilir (iOS). */
+document.addEventListener('focusin',e=>{try{if(edit28(e.target)&&typeof INP!=='undefined'&&INP.keys)for(const k in INP.keys)INP.keys[k]=false;}catch(_){}});
+(function(){const st=document.createElement('style');st.textContent=`#tut25,#gl14,#ml17{pointer-events:none}
+#tut25 button,#tut25 [data-tx25],#gl14 button,#gl14 a{pointer-events:auto}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}`;document.head.appendChild(st);})();
