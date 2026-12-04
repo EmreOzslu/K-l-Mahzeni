@@ -247,7 +247,7 @@
 | `x/31_net.js` | NET31 · Netlik: ekranın kendi çözünürlüğüne kadar çık, 60 FPS'i bırakmadan | 4 |
 | `x/32_kumanda.js` | KUMANDA32 · Start = menü çekmecesi (envanter değil), çekmece kumandayla da gezilir. | 1 |
 | `x/33_ayar.js` | AYAR33 · Ayarlar: sık kullanılanlar açık, seyrek olanlar her sekmede "Gelişmiş ayarlar" altında; üstte Ana menü düğmesi. | 3 |
-| `x/34_v1.js` | V1 · Canlı Dünya: yaratma vitrini, kamera dili, efsanevi/mitik düşüş imzası | 7 |
+| `x/34_v1.js` | V1 · Canlı Dünya: yaratma vitrini, kamera dili, efsanevi/mitik düşüş imzası | 8 |
 | `x/35_anim.js` | V1-04/05/07 · Animasyon paketi (prosedürel, hazır klip yok) | 6 |
 | `x/35_gear.js` | V1-03/17 · Ekipman görünür: kuşanılan parça nadirliğine göre kahraman siluetini değiştirir | 3 |
 | `x/35_town.js` | V1-14 · Kasaba sakinleri: piyon yerine insan silueti + iş döngüleri (prosedürel) | 2 |

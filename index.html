@@ -22705,6 +22705,15 @@ XTICK.push(()=>{if(!Z||VD34.z===Z)return;VD34.z=Z;
   const p=new THREE.Mesh(VD34.g,m);p.scale.set(S,1,S);p.position.set(Z.W/2,-2.4,Z.H/2);p.renderOrder=-2;p.matrixAutoUpdate=false;p.updateMatrix();p.userData.vd34=1;Z.group.add(p);
  }catch(e){}});
 
+/* ---------- Kamera mesafesi: oyunda %18 daha uzak (Emre isteği) ----------
+ En dış updateCamera katmanı: kameranın baktığı zemin noktasını bulur, konumu o noktadan ×1,18 uzaklaştırır.
+ Böylece dikey/yatay, zoom, patron arenası, NPC yakınlaşması gibi tüm alt katmanlar oranıyla korunur. Yaratma ekranı ve
+ ara sahneler (MODE!=='play') etkilenmez. Kare başına new yok. Ayar: CAMD34.k (1 = eski). */
+const CAMD34={k:1.18,d:new THREE.Vector3(),t:new THREE.Vector3()};
+{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(MODE!=='play'||CAMD34.k===1)return r;
+  const d=camera.getWorldDirection(CAMD34.d);if(d.y>-.05)return r;const t=-camera.position.y/d.y;CAMD34.t.copy(camera.position).addScaledVector(d,t);
+  camera.position.sub(CAMD34.t).multiplyScalar(CAMD34.k).add(CAMD34.t);}catch(e){}return r;};}
+
 /* ================= V1-04/05/07 · Animasyon paketi (prosedürel, hazır klip yok) =================
  V1-04 · Silah türüne göre temel saldırı kombosu: ağır iki el (büyük kılıç, gürz, çekiç, tırpan) balyoz/savuruş/yarma;
    mızrak üç saplama + atılma; hançer/çift bıçak hızlı çapraz-saplama; asa/değnek/küre fırlatma-dokuma. Diğerleri eski 3'lü.
