@@ -1,7 +1,7 @@
 # PLAN · tek sayfa (yaşayan plan, tek kaynak)
 
 **Durum, sıra, bitenler, açık hatalar ve eksikler yalnız burada.** Başka yapılacak listesi açma. Görev metni: `python3 tools/kx.py pk R3` / `kx.py t Y5`. Fikir ayrıntısı: `docs/fikir/`. Çoklu ajan kuralları: `docs/AGENT_QUICK.md` §Koordinasyon.
-Son düzenleme: 2026-12-03 · Sürüm **Alfa 1.3** (`KMVER='1.3'`) · Hiçbir FPS sayısı gerçek cihazda ölçülmedi; `tools/perf.py` yalnız göreli kapıdır.
+Son düzenleme: 2026-12-04 · Sürüm **Alfa 1.4** (`KMVER='1.4'`) · Hiçbir FPS sayısı gerçek cihazda ölçülmedi; `tools/perf.py` yalnız göreli kapıdır.
 
 ## 0 · 🔴 Önce bu: FPS
 Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 FPS üstünde sabit.** Bu bitmeden yeni büyük özellik (K11+) başlamaz; FPS düşüren commit yok.
@@ -78,6 +78,10 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 | INTRO27 · prolog yerine giriş sinematiği | intro27 | `99zzzzzzzzzzzzzz_intro27.js`; gemi kanaldaki limana yanaşır → Rehber Thyra şehre yürütür → 6 bina renk koduyla tanıtılır (hardal Han, pas Demirhane, adaçayı Simyahane, mor Mühürhane, çivit Çarşı, bordo Talimhane) → kuyu → renk kartı → oyun. Eski prolog (99k_prolog10) ve w4Intro yeni karakterde devre dışı. 🟡 gerçek cihazda ölçülmedi |
 | HALK29 · kale halkı | halk29 | `x/29_halk.js` + `x/29_halk_veri.js` + `css/29_halk.css`; 71 sakin (ev, iş, köken/niyet/tutum), kale saati (24 dk gün, ışık bağlı), A* önbellekli yürüyüş, birleşik iskelet (≈7 çağrı), görünür üst sınır 16/10, Han [15,3,31,13], sığınmacı kampı, konuşma kartı (8 konu + sır), 36 günlük haber döngüsü, mekân sohbetleri 28_soz balonuyla. Hikâye: `docs/fikir/HIKAYE_KUYU.md` |
 | OLCUM27 · gerçek cihaz ölçüm rutini | olcum27 | profil raporuna *İndir*; `tools/olcum.py` → `docs/olcum/README.md` tablosu. 🔴 henüz gerçek cihaz satırı yok |
+| RK18 · derinlik itibarı (rekabet) | rk18 | `99zzzzzzzzzzz_rk18.js`; 20 unvan + ilerleme, 10 amblem ve 8 renk şeması (DP ile açılır), rakip (tablodaki bir üst arkadaş) ve ML satırı, rekora kaç kat kaldığı, 10 katta bir mühür + duvar, 8 haftalık geçmiş, sefer özeti, paylaşım kopyası, parti rozetleri (amblem/unvan/DP, "En Derin"), rekor duyurusu `k:'dp18'`, Gümüş+ halka, Elmas+ nabız. Kural: parti üyeleri de indikleri katın DP'sini alır. 🟡 gerçek iki cihazla denenmedi |
+| NET18 · online akıcılık | net18 | `99zzzzzzzzzz_net18.js` + `12_net.js` cm kalanı (a[8]/a[9]); gönderen saati, uyarlanır tampon, Hermite eğrisi, 200 ms sönümlü öngörü, düşmanlarda tampon; gönderim 30/15 Hz. Sentetik test: hız titremesi sd 4,8 → 0,13 (60 ms jitter). 🟡 gerçek ağda ölçülmedi |
+| FIX28 · online mahzen inişi + kale görevleri | fix28 | `99zzzzzzzzzzzzzzz_fix28.js`; kafes asansör sinematiği online'da atlanıyor (eskiden NET.lock/rcGo kayboluyor, misafir ve oda sahibi kalede kalıyordu); görev ünlemleri NPC'yi izliyor; "MAHZENE İN" yazısı kalktı, kuyuda altın kabuk. Sahte paketle iki yönlü test geçti. 🟡 iki cihazla denenmedi |
+| KEYG28 · yazı kutusu ve dokunma | keyg28 | `01a_keyg28.js` (10 global dinleyici yazı kutusundan süzülür; Esc ve F tuşları muaf); odakta basılı hareket tuşları bırakılır; İlk adımlar ve Bugünün hedefleri dokunuşu yutmuyor; iOS yazı alanları seçilebilir. Panel taraması 39 panel × sekme, hata yok (masaüstü) |
 
 ## 3 · Açık hatalar ve istekler (Emre bildirdi)
 | # | Sorun | Durum |
@@ -90,7 +94,7 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 | 8 | Postür kukla gibi (en büyük sorun) | 🟡 K7 + R2; büyücü/sınıf duruşları gerçek cihazda bakılmalı |
 | 9 | Menüde tıklama çalışıyor ama odak görünmüyor | 🟡 H15: odak işareti tıklanan düğmeye taşınıyor; iPad + DualShock'ta doğrulanacak |
 
-Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can çubuğu, `5f8589b`).
+Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can çubuğu, `5f8589b`). Ek (KEYG28, FIX28): harf tuşuyla yanlış panelin açılması, yazı kutusu dokunuşu yutma, online'da mahzene inememe, kale görev ünlemleri havada kalması.
 
 ## 4 · Eksikler (doğrulanmayan ya da bilinçli bırakılan)
 - **Gerçek cihaz:** hiçbir paket gerçek cihazda FPS ölçümü almadı (Chrome + Safari). R1/R3 Safari düzeltmeleri cihazda denenmedi.
