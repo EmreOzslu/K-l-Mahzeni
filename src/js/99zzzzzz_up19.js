@@ -23,7 +23,7 @@ const UP19={on:1,sep:1,trauma:1,t:0,fr:0,n:0};
        if(fa&&!a.act)moveEnt(a,-ux*ov*fa,-uz*ov*fa,ra);if(fb&&!b.act)moveEnt(b,ux*ov*fb,uz*ov*fb,b.r||.5);}}
      j=nxt[j];}}}
   for(let i=0;i<n;i++){const e=L19[i];e.rig.root.position.x=e.x;e.rig.root.position.z=e.z;}}
- const _ue=updateEnemies;updateEnemies=function(dt){const r=_ue.apply(this,arguments);if(UP19.sep&&MODE==='play')try{sep19(dt);}catch(e){UP19.sep=0;}return r;};}
+ ON.add('enemies',dt=>{if(UP19.sep)try{sep19(dt);}catch(e){UP19.sep=0;}},0,'up19');}
 {/* travma sarsıntısı: orijinal rastgele titremeyi sıfırlayıp kendi gürültümüzü ekliyoruz */
  const _uc=updateCamera;updateCamera=function(dt,snap){if(!UP19.trauma||SET.shake===false)return _uc.apply(this,arguments);
   const s0=cam.shake;cam.shake=0;const r=_uc.apply(this,arguments);cam.shake=Math.max(0,s0-dt*2.2);

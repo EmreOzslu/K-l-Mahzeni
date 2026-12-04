@@ -67,6 +67,10 @@ Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı i�
 | Doku sistemi, stokastik zemin, karakter oranı, Verlet pelerin, CC0 ses ve müzik | `46bf763` `15b221a` `00cc4c0` `9e53779` `b039cf9` `3ca2bd5` `5b18317` `afddde3` `a535af6` `f415b6b` | |
 | Araçlar ve belgeler: kx.py, ship.sh, /paket · docs düzeni · CSS denetimi · hud.py · ship.sh main'i otomatik alır | `e09a37b` `2468a31` `6e443b7` `0582dce` + 2026-12-03 toparlama | |
 | UP19 · kalabalık ayrışması + travma sarsıntısı (Alfa 1.4) | up19 | `99zzzzzz_up19.js`; aday değerlendirmesi `docs/fikir/GITHUB_ADAYLAR.md` sonunda (neler alındı/reddedildi). Ek çizim çağrısı 0. 🟡 gerçek cihazda ölçülmedi |
+| KALE21 · Kül Kuyusu + 6 bina (Alfa 1.4) | kale21 | `99zzzzzzzzzzzzz_kale21.js`; meydan ortasında sondaj kuyusu (kafes asansörle iniş/çıkış sinematiği), çevresinde girilebilir Han/Demirhane/Simyahane/Mühürhane/Çarşı/Talimhane; taş istasyonlar ve NPC'ler binaların içinde, ustalar istasyonlar arası çalışır, oyuncu tezgâha gelince karşılar; içerideyken çatı/ön duvar kesilir. 🟡 gerçek cihazda ölçülmedi |
+| ON · öncelikli olay sistemi | on | `99zzzzzz_on.js`; `ON.add(olay,fn,öncelik,kimlik)`; yolk20/yol18/up19 sarmalayıcıları taşındı; HOOKS.md'de dinleyici tablosu. Sonraki: eski modüllerin killEnemy/dealHit sarmalayıcıları fırsat buldukça ON'a |
+| GATE27 · ilk 30 dk: sistemler seviyeyle açılır | gate27 | `99zzzzzzzzzzzzzz_gate27.js`; 19 sistem Sv2–20 arası açılır, açılışta tek seferlik tanıtım kartı; eski oyuncular sessizce açık; Ayarlar'dan kapatılır |
+| OLCUM27 · gerçek cihaz ölçüm rutini | olcum27 | profil raporuna *İndir*; `tools/olcum.py` → `docs/olcum/README.md` tablosu. 🔴 henüz gerçek cihaz satırı yok |
 
 ## 3 · Açık hatalar ve istekler (Emre bildirdi)
 | # | Sorun | Durum |

@@ -130,21 +130,15 @@ if(EN20)for(const c in YK20)YK20[c].forEach(r=>{r.n=r.en;});
 function yolR20(cls,i){const L=YK20[cls];return L?L[i]:null;}
 function refresh20(){if(R20.force){R20.act=R20.force;return;}const a=[];try{const pa=yolA18(),pg=yolG18();if(pa){const r=yolR20(pa.cls,pa.i);if(r)a.push(r);}if(pg){const r=yolR20(pg.cls,pg.i);if(r)a.push(r);}}catch(_){}R20.act=a;}
 /* ---------- kancalar ---------- */
-{const _dh=dealHit;dealHit=function(e,s,mult,o){const A=R20.act;if(!A.length||!e||e.dead||!s||!R20.on)return _dh.apply(this,arguments);
-  const C={m:1,crit:0,nocrit:0,add:0};if(!R20.busy)for(const r of A)if(r.pre)try{r.pre(e,s,C);}catch(_){}
-  let ob,sc,res;if(C.crit){ob=P.buff.olum;P.buff.olum=1;}if(C.nocrit&&!C.crit){sc=s.crit;s.crit=0;}
-  let m=(mult||1)*C.m;if(C.add>0){const pk=s.pk;let base=0;if(pk)for(const el of ELS)base+=pk[el]||0;if(base>0)m+=C.add/base;}
-  R20.cf=0;try{res=_dh.call(this,e,s,m,o);}finally{if(C.crit)P.buff.olum=ob;if(sc!==undefined)s.crit=sc;}
-  if(res>0){R20.lastS=s;if(!R20.busy){const crit=!!(C.crit||R20.cf);for(const r of A)if(r.hit)try{r.hit(e,s,res,crit,o);}catch(_){}}}
-  return res;};}
-/* kritik bilgisi: dmgNum'un crit argümanı (dealHit içinden çağrılır) */
-{const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')R20.cf=1;return _dn.apply(this,arguments);};}
-{const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){const A=R20.act;if(A.length&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){for(const r of A)if(r.hurt){try{dmg=r.hurt(dmg,src,el,kind);}catch(_){}if(!(dmg>0))return;}}return _eh.call(this,src,dmg,el,kind);};}
-{const _dr=doRoll;doRoll=function(){const ok=!(P.dead||P.roll>0||P.rollCd>0||(P.ail&&P.ail.frozen>0));const r=_dr.apply(this,arguments);if(ok&&P.roll>0)for(const q of R20.act)if(q.roll)try{q.roll();}catch(_){}return r;};}
-{const _us=useSkill;useSkill=function(idx){const r=_us.apply(this,arguments);if(r)for(const q of R20.act)if(q.skill)try{q.skill(idx);}catch(_){}return r;};}
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);if(was&&e.dead&&!e.owner)for(const q of R20.act)if(q.kill)try{q.kill(e);}catch(_){}return r;};}
-{const _pc=payCost;payCost=function(c){for(const q of R20.act)if(q.cost)return q.cost(c);return _pc.apply(this,arguments);};}
-{const _pd=playerDie;playerDie=function(){if(!P.dead)for(const q of R20.act)if(q.die)try{if(q.die())return;}catch(_){}return _pd.apply(this,arguments);};}
+/* kancalar: ON olay sistemi (99zzzzzz_on.js) üzerinden; her olay için tek dinleyici etkin kurallara dağıtır */
+ON.add('preHit',(e,s,C)=>{if(!R20.on||R20.busy)return;for(const r of R20.act)if(r.pre)try{r.pre(e,s,C);}catch(_){}},0,'yolk20');
+ON.add('hit',(e,s,res,crit,o)=>{if(!R20.on)return;R20.lastS=s;if(R20.busy)return;for(const r of R20.act)if(r.hit)try{r.hit(e,s,res,crit,o);}catch(_){}},0,'yolk20');
+ON.add('hurt',(dmg,src,el,kind)=>{for(const r of R20.act)if(r.hurt){try{dmg=r.hurt(dmg,src,el,kind);}catch(_){}if(!(dmg>0))return dmg;}return dmg;},0,'yolk20');
+ON.add('roll',()=>{for(const q of R20.act)if(q.roll)try{q.roll();}catch(_){}},0,'yolk20');
+ON.add('skill',idx=>{for(const q of R20.act)if(q.skill)try{q.skill(idx);}catch(_){}},0,'yolk20');
+ON.add('kill',e=>{if(e.owner)return;for(const q of R20.act)if(q.kill)try{q.kill(e);}catch(_){}},0,'yolk20');
+ON.add('cost',c=>{for(const q of R20.act)if(q.cost)return q.cost(c);},0,'yolk20');
+ON.add('die',()=>{for(const q of R20.act)if(q.die)try{if(q.die())return true;}catch(_){}},0,'yolk20');
 XSTAT.push(add=>{for(const q of R20.act)if(q.stat)q.stat(add);});
 XTICK.push(dt=>{if(!P||MODE!=='play')return;R20.t-=dt;R20.fx=Math.max(0,R20.fx-dt*6);
  const st=R20.st;if(st.inv>0)st.inv-=dt;if(st.rush>0){st.rush-=dt;}

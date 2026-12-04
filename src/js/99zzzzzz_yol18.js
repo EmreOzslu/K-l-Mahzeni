@@ -141,10 +141,10 @@ function yolQTick18(god,kind){const Y=yolS18();const Q=yolQ18(god);if(Q.i>=Q.L.l
  if(Q.i===1||done){const it=makeUnique(Math.max(P.lvl,god?100:50),null,'y18_'+p.id);if(it){it.unid=false;dropItem(it,P.x+R(-1,1),P.z+R(-1,1));msg('<span style="color:'+hexC18(p.c)+'">'+t18('Yol eşyası düştü: ','Path item dropped: ')+esc(it.name)+'</span>');}}
  else{P.gold+=Math.round((god?4000:900)*(1+P.lvl/40));}
  if(done){calcStats();vRune(P.x,P.z,'magic_05',p.c,8,1.4,2);yolAura18(1);if(!god&&P.lvl>=100)after(2.5,()=>yolOpen18(1));}save();}
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&P&&!e.summon&&!e.ally&&P.yol18){const Y=P.yol18;const kind=e.boss?'boss':e.rar>=2?'elite':'kill';
+ON.add('kill',e=>{try{if(P&&!e.summon&&!e.ally&&P.yol18){const Y=P.yol18;const kind=e.boss?'boss':e.rar>=2?'elite':'kill';
   for(const g of [0,1]){if(g?Y.g<0:Y.a<0)continue;yolQTick18(g,'kill');if(kind!=='kill')yolQTick18(g,kind);}
   const p=yolG18()||yolA18();if(p){YOL18.kc=(YOL18.kc||0)+1;if(YOL18.kc>=(Y.g>=0?8:14)){YOL18.kc=0;yolSig18(p,Y.g>=0);}
-   if(e.boss&&chance(Y.g>=0?.14:.1)||e.rar>=2&&chance(.008)){const it=makeUnique(Math.max(P.lvl,50),null,'y18_'+p.id);if(it)dropItem(it,e.x,e.z);}}}}catch(x){console.warn('yol18',x);}return r;};}
+   if(e.boss&&chance(Y.g>=0?.14:.1)||e.rar>=2&&chance(.008)){const it=makeUnique(Math.max(P.lvl,50),null,'y18_'+p.id);if(it)dropItem(it,e.x,e.z);}}}}catch(x){console.warn('yol18',x);}},0,'yol18');
 /* --- aura / taç (kalıcı tek ağlar) --- */
 const YA18={ring:null,ring2:null,crown:null,halo:null,sig:'',t:0};
 function yolCrownGeo18(){const g=new THREE.CylinderGeometry(.2,.17,.12,12,1,true);const p=g.attributes.position;for(let i=0;i<p.count;i++){if(p.getY(i)>0){const a=Math.atan2(p.getZ(i),p.getX(i));const k=Math.round((a+Math.PI)/(Math.PI*2)*12)%2;p.setY(i,.06+(k?.14:0));}}p.needsUpdate=true;const h=new THREE.TorusGeometry(.3,.022,4,24);h.rotateX(Math.PI/2);h.translate(0,.34,0);const A=g.toNonIndexed(),B=h.toNonIndexed();const pa=A.attributes.position.array,pb=B.attributes.position.array;const all=new Float32Array(pa.length+pb.length);all.set(pa,0);all.set(pb,pa.length);const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.BufferAttribute(all,3));m.computeBoundingSphere();return m;}
