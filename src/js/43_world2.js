@@ -5,7 +5,7 @@ addEventListener('keydown',e=>{if(MODE!=='play'||e.repeat)return;if(e.code==='Ke
 {let r3=0,r3t=0,r3d=0;XTICK.push(()=>{try{const g=padGet&&padGet();if(!g)return;const p=g.buttons[11]&&g.buttons[11].pressed;const n=performance.now();
  if(p&&!r3){r3t=n;r3d=0;}if(p&&!r3d&&n-r3t>600){r3d=1;togglePanel('set');rumble&&rumble(.3,.2,60);}if(!p&&r3&&!r3d){togglePanel('skills');}r3=p;}catch(e){}});}
 /* sabit tuş sinyalleri */
-setTimeout(()=>{try{if(typeof CMDS!=='undefined'){const b=CMDS.find(c=>c[1]==='Beceriler');if(b)b[2]='R3';if(!CMDS.some(c=>c[1]==='Ayarlar'))CMDS.push(['⚙','Ayarlar','R3 basılı',()=>togglePanel('set')]);}}catch(e){}},500);
+setTimeout(()=>{try{if(typeof CMDS!=='undefined'){const b=CMDS.find(c=>c[1]==='Beceriler');if(b)b[2]='R3';if(!CMDS.some(c=>c[1]==='Ayarlar'))CMDS.push(['⚙','Ayarlar','START kısa',()=>togglePanel('set')]);}}catch(e){}},500);
 SYSL.push(['🎮','Tuşlar','Klavye: K beceriler · P pasif ağaç · O ayarlar. Kol: R3 beceriler · R3 basılı ayarlar · SELECT pasif ağaç · START basılı komuta menüsü.',null]);
 /* --- çatlak dokusu (dallanan kırıklar) --- */
 let CRK=null;function crackTex(){if(CRK)return CRK;const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.lineCap='round';
