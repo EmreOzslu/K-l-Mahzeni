@@ -1747,6 +1747,12 @@ body.ml17 #alfa{visibility:hidden}
  #createO.cr5 #clsCards .clsc{flex:0 0 46%;scroll-snap-align:center;min-height:62px;margin:0!important}
  #createO.cr5 .cl h1{display:none}
 }
+/* fix26 (smp26) panel genişliğini içeriğe bırakıyordu: şerit ekrandan taşıyordu */
+@media (orientation:portrait){
+ body.mob #createO.cr5 .cl{width:100%!important;max-width:100%!important;min-width:0!important;margin-top:0!important;box-sizing:border-box}
+ body.mob #createO.cr5 #clsCards{width:100%;max-width:100%}
+ body.mob #createO.cr5 #clsCards>*{flex:0 0 46%!important;scroll-snap-align:center!important}
+}
 
 /* x28 · sakin savaş ekranı (mobil): afişler küçük, yarı saydam ve ayrı şeritlerde; üst üste binmesin */
 body.mob #banner{top:19%}
@@ -20994,12 +21000,12 @@ body.cin27>*:not(#wrap):not(canvas):not(#cin27):not(#labels):not(#k21fade):not(s
  st.addEventListener('pointercancel',()=>{on=0;});
  st.querySelector('.ar28.l').onclick=()=>step28(-1);st.querySelector('.ar28.r').onclick=()=>step28(1);
  /* seçili kart şeridin ortasına gelsin (şerit her çizimde yeniden kurulur) */
- {const _rc=renderCreate;renderCreate=function(){const r=_rc.apply(this,arguments);try{const el=document.querySelector('#clsCards .clsc.on');const s=document.getElementById('clsCards');if(el&&s&&s.scrollWidth>s.clientWidth+4)s.scrollLeft=el.offsetLeft-(s.clientWidth-el.offsetWidth)/2;}catch(e){}return r;};}
+ {const _rc=renderCreate;renderCreate=function(){const r=_rc.apply(this,arguments);try{const el=document.querySelector('#clsCards .clsc.on');const s=document.getElementById('clsCards');if(el&&s&&s.scrollWidth>s.clientWidth+4){const a=el.getBoundingClientRect(),b=s.getBoundingClientRect();s.scrollLeft=Math.max(0,s.scrollLeft+(a.left-b.left)-(b.width-a.width)/2);}}catch(e){}return r;};}
  /* dikeyde kamera penceresi: karakter üstteki şeffaf sahnede dursun (alttaki paneller kapatmasın) */
  let vo=0;
  {const _pt=previewTick;previewTick=function(dt){const r=_pt.apply(this,arguments);try{
    const want=MODE==='create'&&innerHeight>innerWidth;
-   if(want){const w=innerWidth,h=innerHeight;camera.position.z+=1.3;camera.position.y+=.15;camera.setViewOffset(w,h,0,Math.round(h*.26),w,h);vo=1;}
+   if(want){const w=innerWidth,h=innerHeight;camera.position.z+=1.3;camera.position.y+=.15;camera.setViewOffset(w,h,0,Math.round(h*.12),w,h);vo=1;}
    else if(vo){camera.clearViewOffset();vo=0;}}catch(e){}return r;};}
 }
 

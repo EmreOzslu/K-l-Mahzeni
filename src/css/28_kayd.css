@@ -11,3 +11,9 @@
  #createO.cr5 #clsCards .clsc{flex:0 0 46%;scroll-snap-align:center;min-height:62px;margin:0!important}
  #createO.cr5 .cl h1{display:none}
 }
+/* fix26 (smp26) panel genişliğini içeriğe bırakıyordu: şerit ekrandan taşıyordu */
+@media (orientation:portrait){
+ body.mob #createO.cr5 .cl{width:100%!important;max-width:100%!important;min-width:0!important;margin-top:0!important;box-sizing:border-box}
+ body.mob #createO.cr5 #clsCards{width:100%;max-width:100%}
+ body.mob #createO.cr5 #clsCards>*{flex:0 0 46%!important;scroll-snap-align:center!important}
+}
