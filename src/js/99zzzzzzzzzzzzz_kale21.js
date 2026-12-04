@@ -369,9 +369,10 @@ function houseRoofs21(z){if(!z||z.hr21)return;z.hr21=1;const M=mats21();let i=0;
   const B=new Bag21();roof21(B,-hs.w/2,hs.w/2,-hs.h/2,hs.h/2,hh+.1,HROOF21[i++%HROOF21.length],0x6a5a48,.4,.6);B.build(M.wood,g);}}
 /* ---------- minimap: bina içleri renk koduyla hafif boyanır ---------- */
 {const _dm=drawMap;drawMap=function(){const r=_dm.apply(this,arguments);try{if(!K21.on||Z!==TOWN||!Z.k21||typeof mmc==='undefined')return r;
-  const s=Math.min(200/30,4.2)*(cam.zoom>1.1?.8:1),ox=100-P.x*s,oy=100-P.z*s;mmc.save();mmc.globalCompositeOperation='multiply';
-  for(const b of KB21){const[x0,y0,x1,y1]=b.r;C21.setHex(b.col);const k=.55;mmc.fillStyle=`rgba(${(C21.r*255*k+255*(1-k))|0},${(C21.g*255*k+255*(1-k))|0},${(C21.b*255*k+255*(1-k))|0},.95)`;
+  const s=Math.min(200/30,4.2)*(cam.zoom>1.1?.8:1),ox=100-P.x*s,oy=100-P.z*s;mmc.save();
+  /* renk kodu %60 opaklıkla (dolgu dizgesi bina başına bir kez kurulur) */
+  for(const b of KB21){const[x0,y0,x1,y1]=b.r;if(b.mm60==null){C21.setHex(b.col);b.mm60=`rgba(${C21.r*255|0},${C21.g*255|0},${C21.b*255|0},.6)`;}mmc.fillStyle=b.mm60;
    mmc.fillRect(ox+(x0+1)*s,oy+(y0+1)*s,(x1-x0-1)*s,(y1-y0-1)*s);}
-  mmc.globalCompositeOperation='source-over';for(const b of KB21){const[x0,y0,x1,y1]=b.r;C21.setHex(b.col);mmc.strokeStyle=`rgba(${C21.r*255|0},${C21.g*255|0},${C21.b*255|0},.85)`;mmc.lineWidth=1.2;mmc.strokeRect(ox+x0*s+.5,oy+y0*s+.5,(x1-x0+1)*s-1,(y1-y0+1)*s-1);}
+  for(const b of KB21){const[x0,y0,x1,y1]=b.r;C21.setHex(b.col);mmc.strokeStyle=`rgba(${C21.r*255|0},${C21.g*255|0},${C21.b*255|0},.85)`;mmc.lineWidth=1.2;mmc.strokeRect(ox+x0*s+.5,oy+y0*s+.5,(x1-x0+1)*s-1,(y1-y0+1)*s-1);}
   mmc.restore();}catch(_){}return r;};}
 try{if(TOWN&&TOWN.k21rb){sea21(TOWN);houseRoofs21(TOWN);}}catch(e){console.warn('kale21 sea/roof',e);}
