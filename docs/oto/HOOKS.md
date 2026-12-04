@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-243 fonksiyon sarılıyor, toplam 920 sarmalayıcı.
+243 fonksiyon sarılıyor, toplam 924 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -56,7 +56,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `enterFloor` | 10_main.js | 40 | 13_content → 13_content → 14_more → 15_big → 15_big → 16_fun → 18_km2 → 18_km2 → 20_mid → 21_fun2 → 24_layouts → 24b_regions → 37_wave1 → 38_wave2 → 39_wave3 → 39_wave3 → 40_wave4 → 41_props → 43_world2 → 46_lords → 61_v15 → 63_innov → 63_innov → 66_combat3 → 70_perf → 77_r2 → 77_r2 → 78_r3 → 78_r3 → 78_r3 → 84_regions2 → 86_net10 → 95_col10 → 98_town10 → 99r_coop10 → 99x_bal11 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzzz_kale21 → 99zzzzzzzzzzzzzzz_fix28 |
 | `renderPanel` | 09_ui.js | 28 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_di15c → 99zzz_di15d → 99zzz_di15e → 99zzz_ic12 → 99zzz_rk17 → 99zzzzz_inv14 → 99zzzzz_set15 → 99zzzzz_set15 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_yol18 → 99zzzzzzzzzzz_ui25 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 |
 | `enemyHitPlayer` | 07_combat.js | 27 | 13_content → 13_content → 14_more → 15_big → 16_fun → 17_gfx → 17_gfx → 18_km2 → 18_km2 → 29_godhood → 39_wave3 → 39_wave3 → 46_lords → 54_craft → 55_qol → 61_v15 → 64_anim → 65_combat2 → 66_combat3 → 76_r1 → 85_feel → 95_col10 → 97_net10 → 99zzz_en12 → 99zzzzzz_on → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzz_cnt25 |
-| `setHTML` | 09_ui.js | 26 | 18_km2 → 51_cloud → 56_flow → 61_v15 → 62_impact → 76_r1 → 78_r3 → 80_mobile → 87_portrait → 89_perf10 → 99_vfx10 → 99i_safe10 → 99v_vol10 → 99zzz_a11y12 → 99zzz_body12 → 99zzz_fx13 → 99zzz_i18n12 → 99zzz_ic12 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_v12 → 99zzzz_set14 → 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzz_prf25 → 99zzzzzzzzzzz_ui25 → 99zzzzzzzzzzzzzz_gate27 |
+| `setHTML` | 09_ui.js | 27 | 18_km2 → 51_cloud → 56_flow → 61_v15 → 62_impact → 76_r1 → 78_r3 → 80_mobile → 87_portrait → 89_perf10 → 99_vfx10 → 99i_safe10 → 99v_vol10 → 99zzz_a11y12 → 99zzz_body12 → 99zzz_fx13 → 99zzz_i18n12 → 99zzz_ic12 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_v12 → 99zzzz_set14 → 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzz_prf25 → 99zzzzzzzzzzz_ui25 → 99zzzzzzzzzzzzzz_gate27 → 31_net |
 | `useSkill` | 07_combat.js | 25 | 15_big → 15_big → 18_km2 → 19_ascend → 54_craft → 56_flow → 62_impact → 63_innov → 63_innov → 64_anim → 90_flow10 → 94_grip10 → 99b_capstone10 → 99zzz_di15b → 99zzz_di15e → 99zzz_di15f → 99zzz_fx13 → 99zzzzzz_on → 99zzzzzz_r2 → 99zzzzzz_yol18 → 99zzzzzzz_cls17 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzz_fix26 → 99zzzzzzzzzzzzzz_intro27 |
 | `animRig` | 04_rig.js | 23 | 23_hero → 64_anim → 70_perf → 77_r2 → 88_look → 91_rig10 → 93_anim10 → 94_grip10 → 98_town10 → 98_town10 → 99p_sfx10 → 99q_netfx10 → 99x_bal11 → 99zzz_body12 → 99zzzzz_grip15 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 99zzzzzz_r2 → 99zzzzzz_y16 → 99zzzzzzz_cls17 → 99zzzzzzz_cls17 → 99zzzzzzzzzz_pose24 → 99zzzzzzzzzzzzz_kale21 |
 | `switchZone` | 10_main.js | 21 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_di15d → 99zzz_perf12 → 99zzz_rk17 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzz_fix16 → 99zzzzzzz_fps17 → 99zzzzzzz_fps17 → 99zzzzzzzz_fx18 → 99zzzzzzzzz_ui18 → 99zzzzzzzzzzz_rk18 → 99zzzzzzzzzzzzz_kale21 |
@@ -157,6 +157,8 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `rm9Reconnect` | 81_online.js | 2 | 81_online → 99s_mig10 |
 | `arenaEnter` | 18_km2.js | 2 | 86_net10 → 99zzzzzz_fix16 |
 | `snapPush` | 12c_party.js | 2 | 97_net10 → 99zzzzzzzzzz_net18 |
+| `setupComposer` | 03_engine.js | 2 | 99o_gfx10 → 31_net |
+| `fgApply` | 69_fps.js | 2 | 99o_gfx10 → 31_net |
 | `evRoll` | 13_content.js | 2 | 99r_coop10 → 99zzzzzz_dov16 |
 | `updateLabels` | 08_events.js | 2 | 99zz_perf11 → 99zzzz_set14 |
 | `critFlash` | 07c_mastery.js | 2 | 99zzz_a11y12 → 99zzzzzzzzzzz_cmb25 |
@@ -164,6 +166,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `buildTown` | 10_main.js | 2 | 99zzz_body12 → 99zzzzzzzzzzzzz_kale21 |
 | `proGate10` | 99k_prolog10.js | 2 | 99zzz_content12 → 99zzz_v12 |
 | `boltFx` | 03_engine.js | 2 | 99zzz_fx13 → 99zzz_v12 |
+| `dprBase10` | 69_fps.js | 2 | 99zzz_rk17 → 31_net |
 | `netRevived` | 13_content.js | 2 | 99zzz_snd12 → 99zzzzzz_fix16 |
 | `addFx` | 03_engine.js | 2 | 99zzzzzz_r2 → 99zzzzzz_r4b |
 | `upd` | ? | 2 | 99zzzzzz_r2 → 99zzzzzz_r4b |
@@ -221,8 +224,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `updateLights` | 03_engine.js | 1 | 99j_terrain10 |
 | `ilahXp` | 07f_ilah.js | 1 | 99l_ilahgate10 |
 | `pbr` | 22_assets.js | 1 | 99o_gfx10 |
-| `setupComposer` | 03_engine.js | 1 | 99o_gfx10 |
-| `fgApply` | 69_fps.js | 1 | 99o_gfx10 |
 | `qgTalk10` | 98_town10.js | 1 | 99p_sfx10 |
 | `proEnd10` | 99k_prolog10.js | 1 | 99p_sfx10 |
 | `drwToggle10` | 99n_drawer10.js | 1 | 99p_sfx10 |
@@ -247,7 +248,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `accPanelRender` | 73_front.js | 1 | 99zzz_net12 |
 | `disposeZone` | 10_main.js | 1 | 99zzz_perf12 |
 | `clothTex` | 01_util.js | 1 | 99zzz_perf12 |
-| `dprBase10` | 69_fps.js | 1 | 99zzz_rk17 |
 | `dmusWant` | 59_music.js | 1 | 99zzz_snd12 |
 | `hMat` | 23_hero.js | 1 | 99zzz_tex12 |
 | `txZone12` | 99zzz_tex12.js | 1 | 99zzz_tex12 |
