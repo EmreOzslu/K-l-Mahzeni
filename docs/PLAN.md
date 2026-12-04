@@ -65,6 +65,7 @@ Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı i�
 | MMIC16 minimap NPC simgeleri (`99zzzzzzz_mmic16.js`) | `fb9bfa2` | kasabada uzak etiket simgesi minimapte de |
 | Doku sistemi, stokastik zemin, karakter oranı, Verlet pelerin, CC0 ses ve müzik | `46bf763` `15b221a` `00cc4c0` `9e53779` `b039cf9` `3ca2bd5` `5b18317` `afddde3` `a535af6` `f415b6b` | |
 | Araçlar ve belgeler: kx.py, ship.sh, /paket · docs düzeni · CSS denetimi · hud.py · ship.sh main'i otomatik alır | `e09a37b` `2468a31` `6e443b7` `0582dce` + 2026-12-03 toparlama | |
+| UP19 · kalabalık ayrışması + travma sarsıntısı (Alfa 1.4) | up19 | `99zzzzzz_up19.js`; aday değerlendirmesi `docs/fikir/GITHUB_ADAYLAR.md` sonunda (neler alındı/reddedildi). Ek çizim çağrısı 0. 🟡 gerçek cihazda ölçülmedi |
 
 ## 3 · Açık hatalar ve istekler (Emre bildirdi)
 | # | Sorun | Durum |
