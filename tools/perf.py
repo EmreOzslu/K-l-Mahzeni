@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """60 FPS şiarı: performans kapısı. Yazılım çizicide (fragman maliyetini iyi yansıtır) kale ve zindanı 12 sn çizer, kare sayısı ve çizim çağrısını denetler.
-Kullanım: python3 tools/perf.py [-v]   (-v: kare başına JS ve geometri dökümü). Çıkış kodu: eşik altındaysa 1."""
+Kullanım: python3 tools/perf.py [-v] [--war]   (--war: +60 düşmanlı savaş sahnesi)   (-v: kare başına JS ve geometri dökümü). Çıkış kodu: eşik altındaysa 1."""
 import asyncio, functools, http.server, socketserver, threading, os, sys, glob, json
 from playwright.async_api import async_playwright
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -10,7 +10,7 @@ s=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); t
 W,H=851,393
 PRE=''
 POSTEV='FGOV.grace=Infinity'  # yönetici dondurulur: ham maliyet ölçülür
-GATE={'town':35,'dun':60}      # yazılım çizicide 12 sn'de asgari kare (orta kalite, DPR 1, 851x393); çok altı = 60 FPS şiarına aykırı
+GATE={'town':35,'dun':60,'war':30}  # war: zindanda +60 düşman (yalnız --war ile); çağrı kapısı 700 = gerileme kapısı (2026-12-03: 627), hedef 420 için düşman instancing gerekir      # yazılım çizicide 12 sn'de asgari kare (orta kalite, DPR 1, 851x393); çok altı = 60 FPS şiarına aykırı
 HOOK="""(()=>{const T={},N={};window.__T=T;window.__N=N;
 const wrap=(name)=>{try{const f=eval(name);if(typeof f!=='function'||f.__w)return;const g=function(){const t=performance.now();try{return f.apply(this,arguments);}finally{T[name]=(T[name]||0)+performance.now()-t;N[name]=(N[name]||0)+1;}};g.__w=1;eval(name+'=g');}catch(e){}};
 ['render','updateLabels','hud','updateDN','updateCamera','updatePlayerVisual','updateLights','updateEnemies','updateProj','updateFx','animRigs','stepAnims'].forEach(wrap);
@@ -34,6 +34,8 @@ async def one(FLOOR):
         await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
         if FLOOR!='town':
             await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(6000); await ev(clean)
+        if FLOOR=='war':
+            await ev("(()=>{const ks=Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).slice(0,6);for(let i=0;i<60;i++){const a=i*2.4,r=4+(i%6);try{spawnEnemy(Z,ks[i%ks.length],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r,i%9===0?2:0);}catch(e){}}return Z.enemies.length})()"); await pg.wait_for_timeout(2500)
         if POSTEV: await ev('(()=>{'+POSTEV+';return 1})()')
         await ev(HOOK); await pg.wait_for_timeout(2500)
         await ev("(()=>{for(const k in window.__T){window.__T[k]=0;window.__N[k]=0}return 1})()")
@@ -45,16 +47,16 @@ async def one(FLOOR):
             n=max(1,r['N'].get(k,1)); print(f'{v/fr:7.2f} ms/kare  ({v/n:6.2f} ms/çağrı ×{n})  {k}')
         info=json.loads(await ev("JSON.stringify({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures,prog:renderer.info.programs?renderer.info.programs.length:0,shadow:renderer.shadowMap.enabled,pr:renderer.getPixelRatio(),objs:(()=>{let n=0,v=0,m=0,im=0;scene.traverse(o=>{n++;if(o.visible)v++;if(o.isMesh){m++;if(o.isInstancedMesh)im++}});return [n,v,m,im]})(),lights:(()=>{let n=0;scene.traverse(o=>{if(o.isLight)n++});return n})(),post:!!composer})"))
         br=json.loads(await ev("JSON.stringify((()=>{const g=new Map();let cam=null;scene.traverse(o=>{if(!o.isMesh||!o.visible)return;let v=true,p=o.parent;while(p){if(!p.visible){v=false;break}p=p.parent}if(!v)return;const geo=o.geometry;const idx=geo.index?geo.index.count/3:geo.attributes.position.count/3;const inst=o.isInstancedMesh?o.count:1;const k=(geo.type||'')+':'+geo.uuid.slice(0,4)+':'+(o.material.type||'')+(Array.isArray(o.material)?'[]':'');const e=g.get(k)||{tri:0,meshes:0,inst:0,idx};e.tri+=idx*inst;e.meshes++;e.inst+=inst;g.set(k,e)});return [...g.entries()].sort((a,b)=>b[1].tri-a[1].tri).slice(0,14).map(([k,v])=>[k,Math.round(v.tri),v.meshes,v.inst,Math.round(v.idx)])})())"))
-        for r in (br if '-v' in sys.argv else []): print('  GEO',r)
+        for g_ in (br if '-v' in sys.argv else []): print('  GEO',g_)
         who=json.loads(await ev("JSON.stringify((()=>{const out=[];scene.traverse(o=>{if(!o.isMesh||!o.isInstancedMesh||out.length>8)return;const g=o.geometry;const n=g.index?g.index.count/3:g.attributes.position.count/3;if(n<2500)return;g.computeBoundingBox();const b=g.boundingBox;out.push({n,cnt:o.count,name:o.name,ud:Object.keys(o.userData||{}).slice(0,6),par:o.parent&&o.parent.name,sz:[b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z].map(x=>+x.toFixed(1)),col:o.material.color&&o.material.color.getHexString(),map:!!o.material.map})});return out})())"))
-        for r in (who if '-v' in sys.argv else []): print('  WHO',r)
+        for w_ in (who if '-v' in sys.argv else []): print('  WHO',w_)
         await b.close()
         return fr,r,info
 async def main():
     bad=0
-    for f in ('town','dun'):
+    for f in (('town','dun','war') if '--war' in sys.argv else ('town','dun')):
         fr,r,info=await one(f)
-        ok=fr>=GATE[f] and info['calls']<=(500 if f=='town' else 260)
+        ok=fr>=GATE[f] and info['calls']<=(500 if f=='town' else 700 if f=='war' else 260)
         print(f"{'✔' if ok else '✘'} perf {f}: {fr} kare/12 sn (asgari {GATE[f]}) · çizim çağrısı {info['calls']} · üçgen {info['tris']//1000}K · JS render {r['T'].get('render',0)/max(1,fr):.1f} ms/kare")
         bad+=not ok
     sys.exit(1 if bad else 0)

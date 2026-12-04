@@ -1,0 +1,376 @@
+/* KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (sondaj kulesi + kafes asansör = mahzene iniş), çevresinde
+ içine girilen 6 bina (Han, Demirhane, Simyahane, Mühürhane, Çarşı, Talimhane&Ahır). Ortalıkta duran taş sütunlar (xs_*) kalkar;
+ her işlev kendi binasında ona uygun bir eşyaya (pano, tezgâh, ocak, ayna…) bağlanır. Renk kodu yalnız tente, kapı, sancak ve
+ pencere kepengindedir (soluk); duvarlar ortak taş/ahşap. Çatı kesme: içerideyken çatı ve ön (güney) duvar saydamlaşır.
+ NPC'ler binada iş noktaları arasında dolaşır (örs, körük, kazan, raf…); oyuncu tezgâha yaklaşınca işini bırakıp gelir.
+ Çizim: tüm statik dış/iç parçalar malzeme başına tek birleşik mesh (≈6 çağrı) + bina başına 2 saydamlaşan mesh (12) + kuyu (≈4).
+ Eski 11 çekirdek ev ve 4 tezgâh kalktığı için toplam çağrı düşer. Kare başına ayırma yok. */
+const K21={on:1,cx:23,cz:20,hole:2.2,done:0,B:[],keep:[],fade:[],sig:null,cage:null,wheel:null,desc:null,arr:null,pass:0,pt:0,lastZ:null,cinOn:1};
+const KEN21=typeof LANG12!=='undefined'&&LANG12==='en';
+const tk21=(a,b)=>KEN21?b:a;
+/* ---------- binalar ---------- */
+const KB21=[
+ {id:'han',n:'Han',en:'Inn',ic:'🍺',col:0xa88a48,r:[16,3,30,11],door:['s',22,24],sub:'Görevler · Sandık · Panolar',suben:'Quests · Stash · Boards',chim:[18,4.2],floor:0x6a4a30,
+  keeper:{n:'Hancı Brann',col:0x5a3a28,skin:0xc09070,c:[23.5,5.0,23.5,9],st:[[21.4,4.8,'shelf',21.4,3.9],[20.9,5.2,'pour',20.4,4.6],[25.6,5.0,'wipe',25.6,6]]},
+  take:[['xs_tav',23.5,6.9],['xs_board',18.2,6.0],['xs_seas',18.2,7.7],['stash',28.3,5.2,'chest',29.3,5.2],['xs_filt',28.3,7.7],['selvi',20.1,9.6,0,21,8.6],['npc3:^Dorn',27.6,9.0,0,27.8,10],
+   ['npc3:^Sur Komutanı',22.2,8.0,0,21,8.6],['npc3:^Kör Ozan',18.8,9.9,0,17.6,9.4],['npc3:^Yaralı İzci',25.3,8.2,0,26.6,8.4]],
+  furn:[['counter',23.5,6.0,6.6],['shelf',23.5,3.95,6],['barrel',20.4,4.6],['barrel',26.6,4.6],['hearth',17.25,9.4,0,'e'],['table',21,8.6],['table',26.6,8.4],['board',17.15,6.0,0,'e'],['board2',17.15,7.7,0,'e'],
+   ['desk',29.2,7.7,0,'w'],['maptable',27.8,10.1],['rug',23.5,8.8,3,3.6,0xa88a48],['lantern',23.5,7.8]],
+  lights:[[17.9,1.2,9.4,0xff8a30,2.2,7,1],[23.5,2.6,7.4,0xffc070,1.6,8,0],[23.5,2.2,4.8,0xffb050,1,5,0]]},
+ {id:'demir',n:'Demirhane',en:'Smithy',ic:'⚒',col:0x9a5a3a,r:[3,3,13,11],door:['s',10,11],sub:'Söküm · Üretim · Döküm · Efsun',suben:'Salvage · Crafting · Foundry · Enchant',chim:[5,4.2],floor:0x4a4440,
+  keeper:{npc:'smith',c:[9.4,7.9,9,10],st:[[8.2,7.2,'hammer',7.5,7.2],[6.4,5.9,'bellows',5.3,5.2],[5.9,8.7,'quench',5.0,8.7],[11.4,6.4,'work',12.3,6.4]]},
+  take:[['npc:smith',9.4,7.9],['xs_forge',6.4,6.5],['xs_ench',11.2,8.7]],
+  furn:[['forge',5.2,5.1],['anvil',7.5,7.2],['trough',5.0,8.7],['rack',9.8,3.95,3],['bench',12.3,6.4,0,'w'],['ench',12.25,8.7,0,'w'],['barrel',12.2,10.2]],
+  lights:[[5.6,1.0,5.9,0xff5010,2.6,7,1],[9.5,2.6,8,0xffb060,1.1,6,0]]},
+ {id:'simya',n:'Simyahane',en:'Alchemist',ic:'⚗',col:0x5e7a5a,r:[33,3,43,11],door:['s',35,36],sub:'İksir · Küre takası',suben:'Potions · Orb trade',chim:[41,4.2],floor:0x3e4a40,
+  keeper:{npc:'alch',c:[40.2,8.6,37,10],st:[[39.5,7.2,'stir',38.5,7.2],[38.2,4.7,'shelf',38.2,3.9],[41.6,6.4,'work',42.3,6.4]]},
+  take:[['npc:alch',40.2,8.6],['npc3:^Simyacı Ysolt',35.8,6.9,0,38.5,7.2]],
+  furn:[['cauldron',38.5,7.2],['potshelf',38.5,3.95,6],['alembic',42.25,6.4,0,'w'],['counter',40.6,9.6,2.6],['barrel',42.3,9.9],['herbs',34.6,4.4]],
+  lights:[[38.5,1.0,7.2,0x70ff90,1.6,6,1],[36.2,2.6,9,0xffc070,1.1,6,0]]},
+ {id:'muhur',n:'Mühürhane',en:'Sealhouse',ic:'ᚱ',col:0x6a5072,r:[2,15,10,25],door:['e',19,20],sub:'Kodeks · Rünler · Atlas · Ayna',suben:'Codex · Runes · Atlas · Mirror',floor:0x3a3036,
+  keeper:{npc:'occ',c:[7.4,18.6,9,20],st:[[4.2,17.4,'read',3.2,17.4],[6.3,21.2,'cast',6.6,20.2],[6.1,16.3,'read',6.1,15.2]]},
+  take:[['npc:occ',7.4,18.6],['xs_rune',5.6,20.2],['xs_uber12',8.2,17.0],['xs_atlas',8.0,22.8],['xs_tree',5.2,23.6],['xs_mirror',6.1,16.4]],
+  furn:[['books',3.15,17.4,3,'e'],['books',3.15,22.0,2.4,'e'],['altar',4.4,20.2],['runefloor',6.6,20.2],['altar2',8.9,16.4],['maptable',8.6,23.7],['ashtree',4.0,24.1],['mirror',6.1,15.15],['candles',3.6,19.0],['candles',8.9,21.6]],
+  lights:[[6.6,1.0,20.2,0xb070ff,1.6,6,1],[4,1.6,18.8,0xffb060,1.1,5,1],[8.6,1.4,16.4,0xff3030,.9,4,1]]},
+ {id:'carsi',n:'Çarşı',en:'Bazaar',ic:'⚖',col:0x4a5a7a,r:[5,28,15,36],door:['e',31,32],sub:'Kumar · Çark · Gardırop · Kale Ustası',suben:'Gamble · Wheel · Wardrobe · Keep',floor:0x5a4636,
+  keeper:{npc:'gam',c:[9,31.8,15,32],st:[[9,30.1,'count',9,30.9],[11.4,29.3,'spin',11.4,28.4],[13.2,34.6,'work',13.9,35.2]]},
+  take:[['npc:gam',9,31.8],['xs_wheel',11.4,29.4],['xs_ward',7.3,33.2],['xs_town',9.6,34.3]],
+  furn:[['gamble',9,30.9],['wheel',11.4,28.2],['wardrobe',6.15,33.2,0,'e'],['drafting',9.6,35.3],['sacks',13.8,35.2],['crate',14.1,29.6],['rug',10.5,32.6,3.4,2.6,0x4a5a7a],['cloth',7,28.3]],
+  lights:[[10,2.6,32.2,0xffc070,1.4,8,0],[9,1.2,30.9,0xffb050,.8,4,1]]},
+ {id:'talim',n:'Talimhane',en:'Barracks',ic:'⚔',col:0x8a3444,r:[31,28,41,36],door:['w',31,32],sub:'Antrenman · Talim · Binek · Kardeşlik',suben:'Training · Drill · Mounts · Brotherhood',floor:0x6a5a40,
+  keeper:{npc:'stab',c:[36.6,32,32,32],st:[[39.8,30.6,'groom',40.4,30.2],[39.6,33.4,'groom',40.4,33.6],[38.8,35,'work',38.8,35.6]]},
+  take:[['npc:stab',36.6,32],['xs_train',34.4,31.0],['xs_train10',35.4,33.8],['xs_clan',32.6,34.9]],
+  furn:[['dummy',33.6,29.7],['dummy',35.4,29.7],['rack',37,28.95,2.4],['bannerstand',32.3,35.4],['fence',38.2,32.5,7],['hay',40.4,29.6],['hay',40.4,35.4],['trough',38.8,35.5],['straw',39.8,32.5,2.6,6.6,0xb09a60]],
+  lights:[[35.5,2.6,32.5,0xffc070,1.3,8,0],[39.8,2.4,32.5,0xffb060,.9,6,0]],mounts:[[40.2,30.4],[40.2,32.6],[40.2,34.8],[39.2,31.5]]}];
+/* kuyu çevresi: geçit (kafes), kademe sunağı, harita cihazı, derin kuyu, dönüş portalı, meydan ışınlanma taşı */
+const RIM21=[['wp',23,24.3],['tier',18.6,20],['device',27.4,20],['xs_kuyu',23,15.7],['portal',26.4,16.6],['npc3:^Işınlanma Taşı · Meydan',19.7,23.4]];
+/* eski düzenden temizlenecek noktalar (tezgâhlar, örs, kazan, şenlik ateşi, ön izleme kaidesi) */
+const CLR21=[[16,15,1.7],[30,15,1.7],[16,25,1.7],[30,25,1.7],[17.5,13.4,.9],[15,13,.7],[31.5,13.6,.9],[23,20,3.4],[23,16.5,1]];
+function mix21(a,b,t){C21.setHex(a);const r=C21.r,g=C21.g,bb=C21.b;C21.setHex(b);C21.setRGB(r+(C21.r-r)*t,g+(C21.g-g)*t,bb+(C21.b-bb)*t);return C21.getHex();}
+/* düzgün beşik çatı: mahya uzun kenar boyunca, iki eğim + iki alınlık + mahya kirişi. döner: çatı yüksekliği */
+function roof21(B,X0,X1,Z0,Z1,y,col,gcol,ov,pitch){const w=X1-X0,d=Z1-Z0,cx=(X0+X1)/2,cz=(Z0+Z1)/2,alongX=w>=d,half=(alongX?d:w)/2+ov,rh=half*pitch,L=Math.hypot(half,rh)+.06,a=Math.atan2(rh,half);
+ if(alongX){B.add(G21.box,cx,y+rh/2,cz-half/2,w+ov*2,.16,L,col,-a,0,0,.35);B.add(G21.box,cx,y+rh/2,cz+half/2,w+ov*2,.16,L,col,a,0,0,.35);
+  B.box(cx,y+rh+.04,cz,w+ov*2+.1,.2,.24,dim21(col,.7));B.add(G21.tri,X0+.2,y-.02,cz,(half-ov)*2,rh*(half-ov)/half,.3,gcol,0,Math.PI/2,0);B.add(G21.tri,X1-.2,y-.02,cz,(half-ov)*2,rh*(half-ov)/half,.3,gcol,0,Math.PI/2,0);}
+ else{B.add(G21.box,cx-half/2,y+rh/2,cz,L,.16,d+ov*2,col,0,0,a,.35);B.add(G21.box,cx+half/2,y+rh/2,cz,L,.16,d+ov*2,col,0,0,-a,.35);
+  B.box(cx,y+rh+.04,cz,.24,.2,d+ov*2+.1,dim21(col,.7));B.add(G21.tri,cx,y-.02,Z0+.2,(half-ov)*2,rh*(half-ov)/half,.3,gcol);B.add(G21.tri,cx,y-.02,Z1-.2,(half-ov)*2,rh*(half-ov)/half,.3,gcol);}
+ return rh;}
+function dim21(c,k){C21.setHex(c);C21.multiplyScalar(k);return C21.getHex();}
+function relabel21(z,x,y,t,sub){for(const L of z.labels){if(Math.hypot(L.x-x,L.z-y)<.2){L.t=t;L.sub=sub;if(L.el)L.el.innerHTML=esc(t)+`<br><span style="font-size:10px;color:#a19380">${esc(sub)}</span>`;return;}}}
+function inRect21(x,z,b,m){m=m||0;const r=b.r;return x>=r[0]-m&&x<=r[2]+1+m&&z>=r[1]-m&&z<=r[3]+1+m;}
+function inAny21(x,z,m){for(const b of KB21)if(inRect21(x,z,b,m))return b;return null;}
+function inHole21(x,z,m){return Math.hypot(x-K21.cx,z-K21.cz)<K21.hole+(m||0);}
+/* ---------- ızgara: genTown'dan önce eski çekirdek evleri kaldır, sonra binaları ve kuyuyu oy ---------- */
+{const _gt=genTown;genTown=function(z){HOUSES.splice(0);const r=_gt.apply(this,arguments);try{carve21(z);}catch(e){console.warn('kale21 carve',e);}return r;};}
+function carve21(z){const W=z.W,g=z.grid;const set=(x,y,v,b)=>{if(x<0||y<0||x>=W||y>=z.H)return;const i=y*W+x;g[i]=v;if(b)z.bld.add(i);else z.bld.delete(i);if(z.pil)z.pil.delete(i);};
+ for(const b of KB21){const[x0,y0,x1,y1]=b.r;for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const edge=x===x0||x===x1||y===y0||y===y1;set(x,y,edge?1:0,edge);}
+  const[s,a,c]=b.door;for(let k=a;k<=c;k++){if(s==='s')set(k,y1,0,0);if(s==='n')set(k,y0,0,0);if(s==='e')set(x1,k,0,0);if(s==='w')set(x0,k,0,0);}}
+ for(let x=19;x<=27;x++)for(let y=16;y<=24;y++){if(Math.hypot(x+.5-K21.cx,y+.5-K21.cz)<K21.hole)set(x,y,1,1);}
+ /* eski ahır çiti hücreleri boş kalır; yeni giriş noktası kuyunun güney kenarı */
+ if(z.W>=80)for(let x=75;x<z.W;x++)for(let y=63;y<=65;y++)set(x,y,1,1);
+ z.start={x:23.5,z:24.6};}
+/* ---------- geometri yardımcıları (birleştirme + dünya-uzayı kutu UV) ---------- */
+const G21={tri:(()=>{const sh=new THREE.Shape();sh.moveTo(-.5,0);sh.lineTo(.5,0);sh.lineTo(0,1);sh.lineTo(-.5,0);const g=new THREE.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false});g.translate(0,0,-.5);return g;})(),box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(.5,.5,1,10),cyl6:new THREE.CylinderGeometry(.5,.5,1,6),cone4:new THREE.ConeGeometry(1,1,4),sph:new THREE.SphereGeometry(.5,8,6),tor:new THREE.TorusGeometry(1,.06,6,20),pl:new THREE.PlaneGeometry(1,1)};
+const M21=new THREE.Matrix4(),Q21=new THREE.Quaternion(),E21=new THREE.Euler(),V21=new THREE.Vector3(),S21=new THREE.Vector3(),C21=new THREE.Color();
+function Bag21(){this.L=[];}
+Bag21.prototype.add=function(geo,x,y,z,sx,sy,sz,col,rx,ry,rz,uvs){E21.set(rx||0,ry||0,rz||0);Q21.setFromEuler(E21);M21.compose(V21.set(x,y,z),Q21,S21.set(sx,sy,sz));let g=geo.index?geo.toNonIndexed():geo.clone();g.applyMatrix4(M21);g.computeVertexNormals();this.L.push({g,col:col==null?0xffffff:col,uvs:uvs||.5});return this;};
+Bag21.prototype.box=function(x,y,z,sx,sy,sz,col,ry){return this.add(G21.box,x,y,z,sx,sy,sz,col,0,ry||0,0);};
+Bag21.prototype.cyl=function(x,y,z,r,h,col,seg){return this.add(seg===6?G21.cyl6:G21.cyl,x,y,z,r*2,h,r*2,col);};
+Bag21.prototype.build=function(mat,parent,ud){if(!this.L.length)return null;let n=0;for(const p of this.L)n+=p.g.attributes.position.count;
+ const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),col=new Float32Array(n*3);let o=0;
+ for(const p of this.L){const P0=p.g.attributes.position,N0=p.g.attributes.normal,c=p.g.attributes.position.count;C21.setHex(p.col);
+  for(let i=0;i<c;i++){const x=P0.getX(i),y=P0.getY(i),zz=P0.getZ(i),nx=N0.getX(i),ny=N0.getY(i),nz=N0.getZ(i),k=(o+i);pos[k*3]=x;pos[k*3+1]=y;pos[k*3+2]=zz;nor[k*3]=nx;nor[k*3+1]=ny;nor[k*3+2]=nz;
+   const s=p.uvs;if(Math.abs(ny)>.6){uv[k*2]=x*s;uv[k*2+1]=zz*s;}else if(Math.abs(nx)>Math.abs(nz)){uv[k*2]=zz*s;uv[k*2+1]=y*s;}else{uv[k*2]=x*s;uv[k*2+1]=y*s;}
+   col[k*3]=C21.r;col[k*3+1]=C21.g;col[k*3+2]=C21.b;}o+=c;p.g.dispose();}
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));G.setAttribute('color',new THREE.BufferAttribute(col,3));G.computeBoundingSphere();
+ const m=new THREE.Mesh(G,mat);m.userData.k21=1;m.userData.dyn17=1;if(ud)Object.assign(m.userData,ud);m.receiveShadow=true;if(parent)parent.add(m);this.L.length=0;return m;};
+let MAT21=null;
+function mats21(){if(MAT21)return MAT21;const SM=HIGH?THREE.MeshStandardMaterial:THREE.MeshLambertMaterial;const wt=(actMats('town').wall||{}).map||TEX.grime;
+ const rep=t=>{if(t&&t.wrapS!==THREE.RepeatWrapping){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.needsUpdate=true;}return t;};rep(wt);rep(TEX.wood);
+ const o=x=>HIGH?Object.assign({roughness:.9,metalness:0},x):x;
+ MAT21={stone:new SM(o({map:wt,vertexColors:true})),wood:new SM(o({map:TEX.wood,vertexColors:true})),cloth:new SM(o({map:TEX.grime,color:0x8a7e70,vertexColors:true,side:THREE.DoubleSide})),
+  metal:new SM(HIGH?{map:TEX.grime,vertexColors:true,roughness:.45,metalness:.75}:{map:TEX.grime,vertexColors:true}),glow:new THREE.MeshBasicMaterial({vertexColors:true}),
+  dark:new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide}),ember:new THREE.MeshBasicMaterial({color:0xff6a20,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}),SM};return MAT21;}
+/* tabela atlası: 6 simge tek doku */
+let SIGN21=null;
+function signTex21(){if(SIGN21)return SIGN21;const c=document.createElement('canvas');c.width=768;c.height=128;const x=c.getContext('2d');
+ KB21.forEach((b,i)=>{const X=i*128;C21.setHex(b.col);x.fillStyle='#1c1410';x.fillRect(X,0,128,128);x.fillStyle=`rgb(${C21.r*255|0},${C21.g*255|0},${C21.b*255|0})`;x.fillRect(X+8,8,112,112);
+  x.strokeStyle='#d8c090';x.lineWidth=4;x.strokeRect(X+12,12,104,104);x.fillStyle='#f0e2c0';x.font='64px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(b.ic,X+64,68);});
+ const t=new THREE.CanvasTexture(c);t.anisotropy=2;SIGN21=new THREE.MeshLambertMaterial({map:t});return SIGN21;}
+/* ---------- dış kabuk ---------- */
+const WALLH21=3.1,STONE21=0xb8ada0,PLINTH21=0x7a7068,BEAM21=0x5a3e2a,ROOF21=0x4a3a34;
+function shell21(b,S,W,Cl,Gl,Mt,fadeS,fadeR){const[x0,y0,x1,y1]=b.r;const X0=x0,X1=x1+1,Z0=y0,Z1=y1+1,cx=(X0+X1)/2,cz=(Z0+Z1)/2,w=X1-X0,d=Z1-Z0,H=WALLH21;const[ds,da,dc]=b.door;
+ /* duvarlar: her kenar, kapı boşluğu bırakarak; güney duvarı ayrı (saydamlaşır) */
+ const side=(s,bag)=>{const horiz=s==='n'||s==='s';const len=horiz?w:d;const fixed=s==='n'?Z0+.5:s==='s'?Z1-.5:s==='w'?X0+.5:X1-.5;const st=horiz?X0:Z0;
+  let gaps=[];if(ds===s)gaps.push([da,dc+1]);let cur=st;const seg=(a,c)=>{if(c-a<.01)return;const m=(a+c)/2,l=c-a;if(horiz){bag.box(m,H/2,fixed,l,H,1,STONE21);bag.box(m,.22,fixed,l+.02,.44,1.08,PLINTH21);}else{bag.box(fixed,H/2,m,1,H,l,STONE21);bag.box(fixed,.22,m,1.08,.44,l+.02,PLINTH21);}};
+  for(const[a,c] of gaps){seg(cur,a);/* lento */const m=(a+c)/2,l=c-a;if(horiz)bag.box(m,H-.35,fixed,l,.7,1,STONE21);else bag.box(fixed,H-.35,m,1,.7,l,STONE21);cur=c;}seg(cur,st+len);};
+ side('n',S);side('w',S);side('e',S);side('s',fadeS);
+ /* ahşap kirişler: tepe kuşağı + köşe dikmeleri */
+ W.box(cx,H+.08,Z0+.5,w+.3,.24,1.2,BEAM21);W.box(X0+.5,H+.08,cz,1.2,.24,d+.3,BEAM21);W.box(X1-.5,H+.08,cz,1.2,.24,d+.3,BEAM21);fadeR.box(cx,H+.08,Z1-.5,w+.3,.24,1.2,BEAM21);
+ for(const[px,pz] of [[X0,Z0],[X1,Z0],[X0,Z1],[X1,Z1]])W.box(px+(px===X0?.08:-.08),H/2,pz+(pz===Z0?.08:-.08),.36,H+.1,.36,BEAM21);
+ /* çatı: dört eğimli (kiremit ahşap), saçak */
+ const rh=roof21(fadeR,X0,X1,Z0,Z1,H+.2,dim21(mix21(ROOF21,b.col,.42),.9),0x4e3a2a,.55,.62);
+ if(b.chim)S.box(b.chim[0],H+rh*.62,b.chim[1],.9,rh*1.25,.9,0x8a8078);
+ /* kapı: çerçeve, tente (renk kodu), tabela, fener */
+ const dx0=da,dx1=dc+1,dm=(dx0+dx1)/2,dl=dx1-dx0;const out=ds==='s'?1:ds==='n'?-1:ds==='e'?1:-1;const horiz=ds==='s'||ds==='n';
+ const fx=horiz?dm:(ds==='e'?X1:X0),fz=horiz?(ds==='s'?Z1:Z0):dm;
+ if(horiz){W.box(dx0-.12,1.35,fz,.24,2.7,1.15,BEAM21);W.box(dx1+.12,1.35,fz,.24,2.7,1.15,BEAM21);W.box(dm,2.72,fz,dl+.5,.22,1.15,BEAM21);
+  Cl.add(G21.box,dm,2.95,fz+out*.75,dl+1.1,.06,1.3,dim21(b.col,.55),out*.32,0,0);Cl.box(dm,2.62,fz+out*1.38,dl+1.1,.34,.04,dim21(b.col,.5));}
+ else{W.box(fx,1.35,dx0-.12,1.15,2.7,.24,BEAM21);W.box(fx,1.35,dx1+.12,1.15,2.7,.24,BEAM21);W.box(fx,2.72,dm,1.15,.22,dl+.5,BEAM21);
+  Cl.add(G21.box,fx+out*.75,2.95,dm,1.3,.06,dl+1.1,dim21(b.col,.55),0,0,-out*.32);Cl.box(fx+out*1.38,2.62,dm,.04,.34,dl+1.1,dim21(b.col,.5));}
+ /* tabela kolu + tabela (atlas) */
+ const sx=horiz?dx1+.9:fx+out*.7,sz=horiz?fz+out*.7:dx1+.9;W.box(sx,2.55,sz,horiz?.08:.9,.08,horiz?.9:.08,BEAM21);
+ b.sign={x:horiz?sx:fx+out*1.05,z:horiz?fz+out*1.05:sz,ry:horiz?0:Math.PI/2};
+ Mt.box(horiz?dx0-.55:fx+out*.62,2.05,horiz?fz+out*.62:dx0-.55,.22,.32,.22,0x2a2622);Gl.box(horiz?dx0-.55:fx+out*.62,2.05,horiz?fz+out*.62:dx0-.55,.14,.22,.14,0xffc070);
+ b.lamp=[horiz?dx0-.55:fx+out*.62,2.05,horiz?fz+out*.62:dx0-.55];
+ /* pencereler: kuzey/doğu/batı yüzlerde sıcak ışık + renkli kepenk */
+ const win=(px,pz,nx,nz)=>{Gl.box(px+nx*.52,1.75,pz+nz*.52,nx?.04:.8,1,nz?.04:.8,0xffb860);const k=nx?[[0,-.62],[0,.62]]:[[-.62,0],[.62,0]];for(const[a,c] of k)Cl.box(px+a+nx*.56,1.75,pz+c+nz*.56,nx?.05:.42,1.05,nz?.05:.42,b.col);
+  W.box(px+nx*.58,1.2,pz+nz*.58,nx?.25:1,.1,nz?.25:1,BEAM21);};
+ for(let x=X0+2.5;x<X1-2;x+=3.5){if(!(ds==='n'&&x>da-1&&x<dc+2))win(x,Z0+.5,0,-1);}
+ for(let z2=Z0+2.5;z2<Z1-2;z2+=3.5){if(!(ds==='w'&&z2>da-1&&z2<dc+2))win(X0+.5,z2,-1,0);if(!(ds==='e'&&z2>da-1&&z2<dc+2))win(X1-.5,z2,1,0);}}
+/* ---------- iç mekân eşyaları ---------- */
+function furn21(b,f,S,W,Cl,Gl,Mt){const[t,x,z,a,c,col]=f;const rot=c==='e'?Math.PI/2:c==='w'?-Math.PI/2:0;const sideX=c==='e'||c==='w';
+ switch(t){
+  case'counter':{const l=a||4;W.box(x,.55,z,l,1.1,.7,0x6a4630);W.box(x,1.13,z,l+.2,.08,.86,0x8a6040);break;}
+  case'shelf':case'potshelf':{const l=a||4;W.box(x,1.3,z,l,2.6,.4,0x4a3222);for(let i=0;i<3;i++)W.box(x,.5+i*.75,z-.02,l-.1,.06,.44,0x6a4a30);
+   for(let i=0;i<Math.floor(l*2.2);i++){const px=x-l/2+.25+i*(l-.5)/(l*2.2),py=.62+(i%3)*.75;const pc=t==='potshelf'?[0x60c080,0xc04060,0x6080e0,0xe0c060][i%4]:[0x6a3a20,0x3a5a2a,0x8a7a50][i%3];
+    if(t==='potshelf')Gl.cyl(px,py+.12,z+.05,.06,.22,pc,6);else Cl.cyl(px,py+.14,z+.05,.07,.28,pc,6);}break;}
+  case'barrel':W.cyl(x,.45,z,.38,.9,0x6a4a2e);Mt.cyl(x,.2,z,.395,.06,0x3a3632);Mt.cyl(x,.7,z,.395,.06,0x3a3632);break;
+  case'hearth':{S.box(x,.9,z,sideX?.8:2.2,1.8,sideX?2.2:.8,0x8a8078);S.box(x+(sideX?.1:0),2.6,z,sideX?.6:1.2,1.8,sideX?1.2:.6,0x8a8078);Gl.box(x+(sideX?.42:0),.45,z+(sideX?0:.42),sideX?.05:1.2,.6,sideX?1.2:.05,0xff7a20);
+   b.emit.push([x+(sideX?.5:0),.4,z+(sideX?0:.5),'flame']);break;}
+  case'table':W.box(x,.74,z,1.5,.08,1,0x7a5236);for(const[i,j] of [[-.6,-.38],[.6,-.38],[-.6,.38],[.6,.38]])W.box(x+i,.37,z+j,.08,.74,.08,0x5a3a26);
+   for(const[i,j] of [[-1.05,0],[1.05,0],[0,.8]])W.cyl(x+i,.25,z+j,.2,.5,0x5a3a26,6);Gl.cyl(x+.2,.86,z,.05,.16,0xffd080,6);Cl.cyl(x-.3,.84,z+.1,.08,.14,0x8a6a40,6);break;
+  case'board':case'board2':{W.box(x,1.65,z,sideX?.12:1.6,1.2,sideX?1.6:.12,0x5a3a26);for(let i=0;i<5;i++){const o=(i-2)*.28;Cl.box(x+(sideX?.08:o),1.6+(i%2)*.2,z+(sideX?o:.08),sideX?.02:.22,.3,sideX?.22:.02,t==='board'?0xe8dcc0:0xd0b070);}break;}
+  case'desk':W.box(x,.42,z,sideX?.8:1.4,.84,sideX?1.4:.8,0x6a4630);Cl.box(x,.86,z,.5,.03,.6,0xd8c8a0);Cl.box(x+.1,.9,z-.2,.3,.06,.2,0x8a5a30);break;
+  case'maptable':W.box(x,.45,z,1.6,.9,1.1,0x6a4630);Cl.box(x,.91,z,1.4,.02,.9,0xc8b080);Gl.box(x+.3,.93,z+.1,.12,.02,.12,0xff5030);break;
+  case'rug':Cl.box(x,.035,z,a,.02,c,col);Cl.box(x,.04,z,a-.4,.02,c-.4,0x2a2018);Cl.box(x,.045,z,a-.6,.02,c-.6,col);break;
+  case'lantern':Mt.box(x,2.95,z,.04,.6,.04,0x2a2622);Mt.box(x,2.55,z,.3,.36,.3,0x2a2622);Gl.box(x,2.55,z,.2,.26,.2,0xffc070);break;
+  case'forge':{S.box(x,.6,z,2,1.2,1.6,0x6a625a);S.box(x,1.9,z-.2,1.3,1.4,1,0x6a625a);S.box(x,3.2,z-.3,.8,1.4,.8,0x6a625a);Gl.box(x,1.22,z+.15,1.5,.06,1,0xff5010);Gl.box(x,.75,z+.81,1.2,.5,.04,0xff7020);
+   W.box(x+1.6,.5,z-.3,.9,.35,.6,0x5a3a26);b.emit.push([x,1.3,z+.2,'flame']);break;}
+  case'anvil':Mt.box(x,.35,z,.45,.7,.45,0x3a3632);Mt.box(x,.78,z,.9,.18,.38,0x4a4642);Mt.box(x+.52,.8,z,.25,.1,.2,0x4a4642);W.box(x,.18,z,.7,.36,.7,0x5a3a26);break;
+  case'trough':W.box(x,.32,z,1.4,.64,.7,0x5a3a26);Gl.box(x,.62,z,1.25,.02,.55,0x2a4a5a);break;
+  case'rack':{const l=a||2;W.box(x,1.4,z,l,.1,.25,0x5a3a26);W.box(x,.6,z,l,.1,.25,0x5a3a26);for(let i=0;i<5;i++){const px=x-l/2+.3+i*(l-.6)/4;Mt.box(px,1.15,z+.06,.06,1.5,.04,0x9a968e);Mt.box(px,1.75,z+.06,.25,.05,.05,0x6a5a40);}break;}
+  case'bench':W.box(x,.45,z,sideX?.9:1.8,.9,sideX?1.8:.9,0x6a4630);Mt.box(x,.95,z-.3,.3,.08,.08,0x4a4642);Mt.box(x+.1,.95,z+.3,.2,.1,.2,0x4a4642);break;
+  case'ench':S.box(x,.45,z,sideX?.9:1.4,.9,sideX?1.4:.9,0x5a5058);Gl.box(x,.92,z,.5,.03,.5,0xa070ff);Gl.cyl(x,1.15,z,.1,.3,0xc0a0ff,6);break;
+  case'cauldron':Mt.cyl(x,.45,z,.7,.9,0x2a2826);Gl.cyl(x,.91,z,.62,.03,0x60ff90);S.box(x,.12,z,1.7,.24,1.7,0x5a524a);b.emit.push([x,.95,z,'mist']);break;
+  case'alembic':W.box(x,.45,z,sideX?.8:1.6,.9,sideX?1.6:.8,0x6a4630);Gl.add(G21.sph,x,1.15,z-.3,.4,.4,.4,0x80e0a0);Gl.cyl(x,1.1,z+.3,.12,.4,0xe08060,6);Mt.box(x,1.45,z,.04,.04,.8,0x9a968e);break;
+  case'herbs':for(let i=0;i<5;i++)Cl.box(x+i*.4,2.5,z,.12,.5,.12,[0x5a7a3a,0x7a6a3a,0x4a6a4a][i%3]);W.box(x+.8,2.8,z,2.2,.05,.05,0x5a3a26);break;
+  case'books':{const l=a||3;W.box(x,1.25,z,sideX?.45:l,2.5,sideX?l:.45,0x3a2a22);for(let i=0;i<4;i++)W.box(x,.35+i*.6,z,sideX?.5:l-.1,.05,sideX?l-.1:.5,0x5a3a26);
+   for(let i=0;i<4;i++)for(let k=0;k<Math.floor(l*3);k++){const o=-l/2+.2+k*(l-.4)/(l*3);const bc=[0x6a2a2a,0x2a3a5a,0x3a5a3a,0x6a5a2a,0x4a2a4a][(i+k)%5];Cl.box(x+(sideX?.05:o),.55+i*.6,z+(sideX?o:.05),sideX?.32:.09,.32+(k%3)*.04,sideX?.09:.32,bc);}break;}
+  case'altar':S.box(x,.45,z,1.2,.9,.9,0x5a5058);Gl.box(x,.92,z,.9,.03,.6,0x9a70ff);Gl.cyl(x-.4,1.05,z-.25,.05,.22,0xffd080,6);Gl.cyl(x+.4,1.05,z-.25,.05,.22,0xffd080,6);break;
+  case'altar2':S.box(x,.45,z,1.1,.9,.9,0x3a2a2a);Gl.box(x,.92,z,.8,.03,.6,0xc02020);S.add(G21.cone4,x,1.25,z,.25,.6,.25,0x2a2020);break;
+  case'runefloor':Gl.add(G21.tor,x,.04,z,1.25,1.25,1.25,0x7a50b0,Math.PI/2,0,0);Gl.add(G21.tor,x,.045,z,.8,.8,.8,0x5a3a8a,Math.PI/2,0,0);break;
+  case'ashtree':S.cyl(x,.35,z,.55,.7,0x5a524a);W.cyl(x,1.2,z,.12,1.4,0x3a2e26,6);for(let i=0;i<4;i++){const an=i*1.57;Cl.add(G21.sph,x+Math.sin(an)*.35,2+(i%2)*.25,z+Math.cos(an)*.35,.7,.5,.7,0x8a7a6a);}Gl.add(G21.sph,x,2.35,z,.25,.25,.25,0xffa060);break;
+  case'mirror':W.box(x,1.5,z,1.3,2.4,.16,0x3a2a22);Gl.box(x,1.5,z+.09,1.05,2.1,.02,0x6a7a9a);break;
+  case'candles':for(let i=0;i<3;i++){Cl.cyl(x+i*.18-.18,.2+(i%2)*.08,z,.05,.4+(i%2)*.16,0xe8dcc0,6);Gl.box(x+i*.18-.18,.45+(i%2)*.16,z,.04,.08,.04,0xffd080);}break;
+  case'gamble':W.box(x,.42,z,1.8,.84,1,0x2a4a3a);Cl.box(x,.85,z,1.6,.02,.8,0x2a5a3a);for(let i=0;i<4;i++)Cl.box(x-.5+i*.3,.87,z,.14,.01,.2,0xe8dcc0);Mt.cyl(x+.5,.9,z+.2,.06,.06,0xe0b040);break;
+  case'wheel':W.add(G21.cyl,x,1.8,z+.12,1.6,.12,1.6,0x6a4630,Math.PI/2,0,0);for(let i=0;i<8;i++)Cl.add(G21.box,x,1.8,z+.2,.12,1.45,.03,i%2?b.col:0xd8c090,0,0,i*Math.PI/8);Mt.cyl(x,1.8,z+.25,.12,.1,0xc09040);Gl.box(x,2.7,z+.2,.12,.18,.06,0xffd080);break;
+  case'wardrobe':W.box(x,1.25,z,sideX?.7:1.6,2.5,sideX?1.6:.7,0x4a3222);Mt.box(x+(sideX?.36:0),1.3,z+(sideX?0:.36),sideX?.04:.08,.2,sideX?.08:.04,0xc09040);Cl.box(x+(sideX?.36:0),1.25,z,sideX?.02:.02,2.2,sideX?.02:.02,0x2a1a10);break;
+  case'drafting':W.box(x,.45,z,1.6,.9,.9,0x6a4630);Cl.add(G21.box,x,1.0,z,1.3,.02,.75,0xd8c8a0,-.3,0,0);Mt.box(x+.4,1.05,z,.4,.03,.03,0x9a968e);break;
+  case'sacks':for(let i=0;i<4;i++)Cl.add(G21.sph,x-(i%2)*.55,.3+(i>1?.42:0),z-(i>1?.2:0),.6,.6,.55,[0xb09a70,0x9a8460][i%2]);break;
+  case'crate':W.box(x,.4,z,.8,.8,.8,0x7a5a3a);W.box(x,1.1,z+.05,.6,.6,.6,0x6a4a30);break;
+  case'cloth':for(let i=0;i<4;i++)Cl.box(x+i*.9,2.2,z+.1,.7,1.2,.03,[b.col,0x8a4a3a,0xa88a48,0x5e7a5a][i]);W.box(x+1.35,2.85,z+.1,3.8,.06,.06,0x5a3a26);break;
+  case'dummy':W.cyl(x,.9,z,.08,1.8,0x5a3a26,6);Cl.add(G21.sph,x,1.35,z,.55,.8,.45,0xb09a70);Cl.add(G21.sph,x,1.95,z,.35,.35,.35,0xb09a70);W.box(x,1.45,z,1.1,.1,.1,0x5a3a26);break;
+  case'bannerstand':W.cyl(x,1.4,z,.06,2.8,0x5a3a26,6);W.box(x,2.75,z,1.1,.06,.06,0x5a3a26);Cl.box(x,2.05,z,.95,1.35,.03,0x8a4a3a);Cl.box(x,1.9,z+.02,.35,.35,.02,0xd8c090);break;
+  case'fence':{const l=a||6;for(let i=0;i<=l;i+=1.2)if(Math.abs(z-l/2+i-z+.0)>-1){const pz=z-l/2+i;if(Math.abs(pz-32.5)<.9)continue;W.box(x,.6,pz,.12,1.2,.12,0x5a3a26);}W.box(x,.95,z-l/4-.6,.06,.08,l/2-1.2,0x6a4a30);W.box(x,.95,z+l/4+.6,.06,.08,l/2-1.2,0x6a4a30);break;}
+  case'hay':Cl.box(x,.4,z,1.1,.8,.8,0xc8aa60);Cl.box(x,1.05,z,.9,.5,.7,0xb8984e);break;
+  case'straw':Cl.box(x,.03,z,a,.02,c,col);break;}}
+/* ---------- kuyu: ağız, taş bilezik, sondaj kulesi, makara, zincir, kafes ---------- */
+function well21(z,S,W,Mt,Gl){const cx=K21.cx,cz=K21.cz,M=mats21();
+ /* bilezik (alçak duvar) — 20 taş blok */
+ for(let i=0;i<20;i++){const a=i/20*Math.PI*2;S.add(G21.box,cx+Math.sin(a)*2.65,.32,cz+Math.cos(a)*2.65,.95,.64,.72,i%2?0x8a8078:0x9a9088,0,a,0);S.add(G21.box,cx+Math.sin(a)*2.65,.7,cz+Math.cos(a)*2.65,1.0,.12,.84,0x6a625a,0,a,0);}
+ /* sondaj kulesi: 4 demir ayak (eğik), çapraz kuşaklar */
+ const top=7.6;for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,bx=cx+Math.sin(a)*3.2,bz=cz+Math.cos(a)*3.2,mx=(bx+cx)/2,mz=(bz+cz)/2;const len=Math.hypot(top,3.2);const tilt=Math.atan2(3.2,top);
+  Mt.add(G21.box,mx,top/2,mz,.22,len,.22,0x5a4a40,Math.cos(a)*-tilt,0,Math.sin(a)*tilt);S.box(bx,.3,bz,.8,.6,.8,0x6a625a);}
+ for(const h of [2.4,4.6,6.4]){const r=3.2*(1-h/top)+.15;for(let i=0;i<4;i++){const a=i*Math.PI/2;Mt.add(G21.box,cx+Math.sin(a)*r*.7071*1.0,h,cz+Math.cos(a)*r*.7071,r*1.414,.1,.1,0x6a5a4c,0,a+Math.PI/2,0);}}
+ Mt.box(cx,top+.1,cz,1.2,.25,1.2,0x4a3e36);
+ /* kafes + makara + zincir: ayrı (hareket eder) */
+ const cg=new THREE.Group();cg.position.set(cx,0,cz);const C=new Bag21();C.cyl(0,.06,0,1.05,.12,0x4a3e36);C.cyl(0,2.4,0,1.05,.1,0x4a3e36);for(let i=0;i<10;i++){const a=i/10*Math.PI*2;if(i===5||i===4)continue;C.box(Math.sin(a)*1,1.22,Math.cos(a)*1,.07,2.3,.07,0x6a5a4c);}
+ for(let i=0;i<4;i++){const a=i*Math.PI/2+.4;C.add(G21.box,Math.sin(a)*.5,3.6,Math.cos(a)*.5,.05,2.6,.05,0x3a3632,Math.cos(a)*.35,0,-Math.sin(a)*.35);}
+ C.box(0,4.9,0,.08,.1,.08,0x3a3632);C.build(M.metal,cg);cg.userData.k21=1;z.group.add(cg);K21.cage=cg;
+ const ch=new Bag21();ch.box(0,0,0,.06,1,.06,0x3a3632);const chain=ch.build(M.metal,z.group);chain.position.set(cx,0,cz);K21.chain=chain;
+ const wh=new THREE.Group();wh.position.set(cx,top+.55,cz);const WB=new Bag21();WB.add(G21.tor,0,0,0,.75,.75,1.6,0x5a4a40);for(let i=0;i<4;i++)WB.add(G21.box,0,0,0,.06,1.45,.06,0x5a4a40,0,0,i*Math.PI/4);WB.build(M.metal,wh);wh.userData.k21=1;z.group.add(wh);K21.wheel=wh;
+ /* kuyu boğazı: aşağı inen karanlık silindir + dipte kor ışığı */
+ const thr=new THREE.Mesh(new THREE.CylinderGeometry(2.25,2.25,9,20,1,true),M.dark);const cc=new Float32Array(thr.geometry.attributes.position.count*3);const pa=thr.geometry.attributes.position;
+ for(let i=0;i<pa.count;i++){const y=pa.getY(i);const k=(y+4.5)/9;cc[i*3]=.2*k+.35*(1-k);cc[i*3+1]=.16*k+.08*(1-k);cc[i*3+2]=.14*k+.03*(1-k);}thr.geometry.setAttribute('color',new THREE.BufferAttribute(cc,3));
+ thr.position.set(cx,-4.45,cz);thr.userData.k21=1;thr.userData.dyn17=1;z.group.add(thr);
+ const em=new THREE.Mesh(new THREE.CircleGeometry(2.2,20),M.ember);em.rotation.x=-Math.PI/2;em.position.set(cx,-7.5,cz);em.userData.k21=1;z.group.add(em);K21.ember=em;
+ const lid=new THREE.Mesh(new THREE.CircleGeometry(2.3,20),new THREE.MeshBasicMaterial({color:0x080504}));lid.rotation.x=-Math.PI/2;lid.position.set(cx,-8.6,cz);lid.userData.k21=1;z.group.add(lid);
+ z.lights.push({x:cx,y:-.4,z:cz,c:0xff6a20,i:2.2,r:7,fl:1,k21:1});z.emit.push({x:cx,y:-.2,z:cz,k:'smoke',a:0,k21:1});
+ /* rıhtım taşları: kuyudan kapılara giden yollar */
+ for(const b of KB21){const[s,a,c]=b.door;const[x0,y0,x1,y1]=b.r;const dm=(a+c+1)/2;const tx=s==='s'?dm:s==='n'?dm:s==='e'?x1+1:x0,tz=s==='s'?y1+1:s==='n'?y0:s==='e'?dm:dm;
+  const dx=tx-cx,dz=tz-cz,L=Math.hypot(dx,dz);const n=Math.floor((L-3.2)/1.15);for(let i=0;i<n;i++){const k=(3.4+i*1.15)/L;S.add(G21.box,cx+dx*k,.012,cz+dz*k,1.9,.024,1.0,i%2?0x7a7068:0x847a70,0,Math.atan2(dx,dz),0,.5);}}}
+/* ---------- yerleştirme ---------- */
+function matchIt21(it,spec){const[k,re]=spec.split(':^');
+ if(spec.startsWith('npc:'))return it.kind==='npc'&&it.npc===spec.slice(4);
+ if(re!=null)return it.kind===k&&new RegExp('^'+re).test(it.label||'');
+ if(spec==='portal')return it.kind==='portal'&&it.pk==='back';return it.kind===spec;}
+function findIt21(z,spec){for(const it of z.inter)if(!it.k21t&&matchIt21(it,spec))return it;return null;}
+function rigAt21(z,x,zz,r){let best=null,bd=r||.35;for(const a of z.anim){if(a.t!=='npc'||!a.r||!a.r.root)continue;const p=a.r.root.position;const d=Math.hypot(p.x-x,p.z-zz);if(d<bd){bd=d;best=a.r;}}return best;}
+function labelAt21(z,it){let best=null,bd=1.3;for(const L of z.labels){if(L.k21)continue;const d=Math.hypot(L.x-it.x,L.z-it.z);if(d<bd&&(!it.label||String(it.label).indexOf(L.t)>=0||String(L.t).indexOf(String(it.label).split(' ·')[0])>=0||d<.3)){bd=d;best=L;}}return best;}
+function dropObj21(z,o){if(!o||o.userData.k21)return;if(o.parent)o.parent.remove(o);o.userData.k21x=1;}
+function dropNear21(z,x,zz,r,keep){const L=z.group.children;for(let i=L.length-1;i>=0;i--){const o=L[i];if(o.userData.k21||keep.has(o))continue;const p=o.position;if(Math.abs(p.x-x)>r||Math.abs(p.z-zz)>r)continue;if(Math.hypot(p.x-x,p.z-zz)<r)dropObj21(z,o);}
+ for(let i=z.lights.length-1;i>=0;i--){const l=z.lights[i];if(!l.k21&&Math.hypot(l.x-x,l.z-zz)<r)z.lights.splice(i,1);}
+ for(let i=z.emit.length-1;i>=0;i--){const e=z.emit[i];if(!e.k21&&Math.hypot(e.x-x,e.z-zz)<r)z.emit.splice(i,1);}}
+function keepSet21(z){const s=new Set();if(P&&P.rig)s.add(P.rig.root);try{for(const k in NET.remote){const r=NET.remote[k];if(r&&r.rig)s.add(r.rig.root);}}catch(_){}for(const k of ['allies','pets','minions'])if(Array.isArray(z[k]))for(const a of z[k])if(a&&a.rig)s.add(a.rig.root);for(const a of z.anim)if(a.t==='npc'&&a.r&&a.r.root)s.add(a.r.root);try{if(typeof TL10!=='undefined')for(const o of TL10.act)if(o.root)s.add(o.root);}catch(_){}return s;}
+function outSpot21(z,x,zz){for(let r=1;r<14;r+=.5)for(let a=0;a<6.28;a+=.5){const px=x+Math.cos(a)*r,pz=zz+Math.sin(a)*r;if(inAny21(px,pz,.6)||inHole21(px,pz,1.6))continue;if(cellAt(z,Math.floor(px),Math.floor(pz))===0&&cellAt(z,Math.floor(px+.4),Math.floor(pz))===0&&cellAt(z,Math.floor(px-.4),Math.floor(pz))===0)return{x:px,z:pz};}return{x:23.5,z:26};}
+function place21(z,it,nx,nz,o){const keep=keepSet21(z);const ox=it.x,oz=it.z;const rig=it.kind==='npc'||it.kind==='npc3'||it.kind==='npc2'||it.kind==='selvi'?rigAt21(z,ox,oz,.6):null;
+ const L=labelAt21(z,it);
+ if(o&&o.dropOld){/* taş sütun: eski görseli at */dropNear21(z,ox,oz,1.15,keep);}
+ else if(o&&o.carry){/* nesneyi (sandık, sunak, cihaz) taşı */const C=z.group.children;for(const c of C){if(c.userData.k21||keep.has(c))continue;if(Math.hypot(c.position.x-ox,c.position.z-oz)<(o.carry)){c.position.x+=nx-ox;c.position.z+=nz-oz;if(!c.matrixAutoUpdate)c.updateMatrix();}}
+  for(const l of z.lights)if(!l.k21&&Math.hypot(l.x-ox,l.z-oz)<o.carry){l.x+=nx-ox;l.z+=nz-oz;}for(const e of z.emit)if(!e.k21&&Math.hypot(e.x-ox,e.z-oz)<o.carry){e.x+=nx-ox;e.z+=nz-oz;}}
+ if(rig){rig.root.position.x=nx;rig.root.position.z=nz;if(o&&o.face)rig.yaw.rotation.y=Math.atan2(o.face[0]-nx,o.face[1]-nz);rig.y010=rig.yaw.rotation.y;}
+ it.x=nx;it.z=nz;it.k21t=1;if(it.g&&it.g.position&&!(o&&o.carry)){it.g.position.x=nx;it.g.position.z=nz;}
+ if(L){L.x=nx;L.z=nz;L.k21=1;if(rig)L.y=2.3;}return rig;}
+function relocate21(z,full){if(!z||z!==TOWN)return;const keep=keepSet21(z);
+ /* 1) eski meydan dekorunu temizle (yalnız kurulumdan hemen sonra) */
+ if(full){for(const[x,y,r] of CLR21)dropNear21(z,x,y,r,keep);
+ for(let i=z.group.children.length-1;i>=0;i--){const o=z.group.children[i];const p=o.position;if(!o.userData.k21&&!keep.has(o)&&p.x>35.5&&p.x<44.6&&p.z>21.8&&p.z<22.6)dropObj21(z,o);}}
+ /* 2) binalara taşı */
+ for(const b of KB21)for(const t of b.take){const it=findIt21(z,t[0]);if(!it)continue;const isNpc=/^npc|^selvi/.test(t[0]);const isStone=/^xs_/.test(t[0]);
+  const o={dropOld:isStone,face:t[4]!=null?[t[4],t[5]]:null};if(t[3]==='chest'){o.carry=1.2;o.dropOld=false;}
+  if(t[3]==='chest'){const C=z.group.children;for(const c of C){if(!c.userData.k21&&!keep.has(c)&&Math.hypot(c.position.x-it.x,c.position.z-it.z)<1.2){c.position.x=t[4];c.position.z=t[5];c.rotation.y=-Math.PI/2;if(!c.matrixAutoUpdate)c.updateMatrix();}}o.carry=0;}
+  const rig=place21(z,it,t[1],t[2],o);if(isNpc&&rig&&!o.face){const k=b.keeper;if(k&&k.c)rig.yaw.rotation.y=Math.atan2(k.c[2]-t[1],k.c[3]-t[2]);}
+  if(isStone)it.r=Math.max(it.r||1.6,1.6);}
+ /* 3) kuyu çevresi */
+ for(const[s,x,y] of RIM21){const it=findIt21(z,s);if(!it)continue;const carry=s==='tier'||s==='device'?1.6:0;place21(z,it,x,y,{carry:carry||0,dropOld:/^xs_|^wp$|Işınlanma/.test(s)||s.startsWith('npc3'),face:null});if(s==='wp'){it.label=tk21('Kafes · Mahzene in','Cage · Descend');it.r=2.2;relabel21(z,x,y,tk21('⛓ Kafes Asansör','⛓ Cage Lift'),tk21('Mahzene in · kontrol noktaları','Descend · checkpoints'));}if(s==='xs_kuyu'){it.label=tk21('Derin Kuyu','Deep Well');relabel21(z,x,y,tk21('⛬ Derin Kuyu','⛬ Deep Well'),tk21('Sonsuz iniş','Endless descent'));}
+  if(s==='portal'&&it.g){it.g.position.set(x,0,y);}}
+ /* 4) binaların içinde/kuyunun üstünde kalan diğer etkileşimler dışarı */
+ for(const it of z.inter){if(it.k21t)continue;if(inAny21(it.x,it.z,.3)||inHole21(it.x,it.z,.9)){const p=outSpot21(z,it.x,it.z);place21(z,it,p.x,p.z,{dropOld:/^xs_/.test(it.kind)});it.k21t=0;it.k21o=1;}}
+ /* 5) bina içindeki (bizim olmayan) statik nesneleri at; iskeletleri dışarı al (binekler ahıra) */
+ const tb=KB21.find(b=>b.id==='talim');let mi=0;
+ for(const a of z.anim){if(a.t!=='npc'||!a.r||!a.r.root||a.r.k21)continue;const p=a.r.root.position;if(p.x>35.8&&p.x<46&&p.z>25.6&&p.z<27.4&&a.r.kind==='beast'&&!a.r.k21m){const m=tb.mounts[mi++%tb.mounts.length];p.x=m[0];p.z=m[1];a.r.yaw.rotation.y=-Math.PI/2;a.r.k21m=1;continue;}
+  if(a.r.k21m||a.r.k21keep)continue;const own=z.inter.some(it=>it.k21t&&Math.hypot(it.x-p.x,it.z-p.z)<.7);if(own)continue;if(inAny21(p.x,p.z,.2)||inHole21(p.x,p.z,.6)){const q=outSpot21(z,p.x,p.z);p.x=q.x;p.z=q.z;}}
+ if(full)for(let i=z.group.children.length-1;i>=0;i--){const o=z.group.children[i];if(o.userData.k21||keep.has(o))continue;const p=o.position;if(p.y<-1)continue;if(inAny21(p.x,p.z,-.05)||inHole21(p.x,p.z,.9))dropObj21(z,o);}
+ for(let i=z.lights.length-1;i>=0;i--){const l=z.lights[i];if(!l.k21&&(inAny21(l.x,l.z,0)||inHole21(l.x,l.z,.5))&&!z.inter.some(it=>it.k21t&&Math.hypot(it.x-l.x,it.z-l.z)<1.7))z.lights.splice(i,1);}
+ for(let i=z.emit.length-1;i>=0;i--){const e=z.emit[i];if(!e.k21&&(inAny21(e.x,e.z,0)||inHole21(e.x,e.z,.5)))z.emit.splice(i,1);}
+ for(let i=z.labels.length-1;i>=0;i--){const L=z.labels[i];if(L.k21)continue;if(inAny21(L.x,L.z,-.05)||inHole21(L.x,L.z,.5)){if(L.el)L.el.remove();z.labels.splice(i,1);}}
+ if(typeof NPCROLE10!=='undefined'){NPCROLE10.smith.face=[7.5,7.2];NPCROLE10.alch.face=[38.5,7.2];NPCROLE10.stab.face=[40.4,32];}}
+/* ---------- kur ---------- */
+function build21(z){if(!z||z.k21)return;z.k21=1;z.start={x:23.5,z:24.6};const M=mats21();const S=new Bag21(),W=new Bag21(),Cl=new Bag21(),Gl=new Bag21(),Mt=new Bag21();K21.fade.length=0;
+ for(const b of KB21){b.emit=[];const fS=new Bag21(),fR=new Bag21();shell21(b,S,W,Cl,Gl,Mt,fS,fR);
+  /* zemin */const[x0,y0,x1,y1]=b.r;W.box((x0+x1+1)/2,.025,(y0+y1+1)/2,x1-x0-1,.05,y1-y0-1,b.floor);
+  for(const f of b.furn)furn21(b,f,S,W,Cl,Gl,Mt);
+  const mS=M.stone.clone();mS.transparent=true;mS.opacity=1;const mR=M.wood.clone();mR.transparent=true;mR.opacity=1;
+  const ws=fS.build(mS,z.group),rf=fR.build(mR,z.group);K21.fade.push({b,ws,rf,mS,mR,o:1,ow:1});
+  for(const l of b.lights)z.lights.push({x:l[0],y:l[1],z:l[2],c:l[3],i:l[4],r:l[5],fl:l[6],k21:1});z.lights.push({x:b.lamp[0],y:b.lamp[1],z:b.lamp[2],c:0xffb060,i:1,r:5,fl:1,k21:1});
+  for(const e of b.emit)z.emit.push({x:e[0],y:e[1],z:e[2],k:e[3],a:0,c:e[3]==='flame'?[1,.45,.12]:undefined,k21:1});
+  if(b.chim)z.emit.push({x:b.chim[0],y:WALLH21+Math.min(x1-x0,y1-y0)*.42+1.6,z:b.chim[1],k:'smoke',a:0,k21:1});
+  const[ds,da,dc]=b.door;const dm=(da+dc+1)/2;const lx=ds==='s'||ds==='n'?dm:(ds==='e'?x1+1.6:x0-.6),lz=ds==='s'?y1+1.8:ds==='n'?y0-.8:dm;
+  z.labels.push({x:lx,y:3.9,z:lz,t:b.ic+' '+tk21(b.n,b.en),sub:tk21(b.sub,b.suben),k21:1});}
+ well21(z,S,W,Mt,Gl);
+ /* meydan fenerleri: yollar arasında */
+ for(const[x,y] of [[17,15.5],[29,15.5],[16.5,25.5],[29.5,25.5],[23,28.5],[11.5,19],[34.5,20]]){Mt.box(x,1.25,y,.1,2.5,.1,0x2a2622);Mt.box(x,2.55,y,.32,.4,.32,0x2a2622);Gl.box(x,2.55,y,.22,.3,.22,0xffc070);z.lights.push({x,y:2.5,z:y,c:0xffb060,i:1.4,r:7,fl:1,k21:1});}
+ K21.st=S.build(M.stone,z.group);K21.wd=W.build(M.wood,z.group);K21.cl=Cl.build(M.cloth,z.group);K21.gl=Gl.build(M.glow,z.group);K21.mt=Mt.build(M.metal,z.group);
+ /* tabelalar: tek mesh, atlas UV */
+ {const sm=signTex21();const n=KB21.length,pos=[],uv=[],nor=[];KB21.forEach((b,i)=>{const s=b.sign;const hw=.42,hh=.42,y=2.05;const c=Math.cos(s.ry),sn=Math.sin(s.ry);
+   const pts=[[-hw,-hh],[hw,-hh],[hw,hh],[-hw,hh]].map(([a,bb])=>[s.x+a*c,y+bb,s.z-a*sn]);const u0=i/n,u1=(i+1)/n;const U=[[u0,0],[u1,0],[u1,1],[u0,1]];
+   for(const face of [1,-1]){const idx=face>0?[0,1,2,0,2,3]:[0,2,1,0,3,2];for(const k of idx){pos.push(...pts[k]);uv.push(...U[k]);nor.push(sn*face,0,c*face);}}});
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  const m=new THREE.Mesh(G,sm);m.userData.k21=1;m.userData.dyn17=1;z.group.add(m);}
+ /* hancı: yeni NPC */
+ const hb=KB21[0].keeper;try{const r=buildRig({rig:'hum',col:hb.col,skin:hb.skin,eye:0x222222,pads:null,cloak:null,hood:null,wpn:null});r.root.position.set(hb.c[0],0,hb.c[1]);r.yaw.rotation.y=Math.atan2(hb.c[2]-hb.c[0],hb.c[3]-hb.c[1]);r.k21keep=1;z.group.add(r.root);z.anim.push({t:'npc',r});r.root.userData.k21=1;
+  K21.inn=r;z.labels.push({x:hb.c[0],y:2.3,z:hb.c[1],t:tk21(hb.n,'Innkeeper Brann'),sub:tk21('Han','Inn'),k21:1,inn:1});}catch(e){console.warn('kale21 hancı',e);}}
+/* ---------- NPC iş istasyonları ---------- */
+const KS21={spd:0,act:null,hurt:0,T:0};
+function keepers21(z){K21.keep.length=0;for(const b of KB21){const k=b.keeper;if(!k)continue;let r=null;if(k.npc){const it=z.inter.find(i=>i.kind==='npc'&&i.npc===k.npc);if(it)r=rigAt21(z,it.x,it.z,.8);}else r=K21.inn;
+  if(!r)continue;r.k21keep=1;K21.keep.push({r,b,k,st:k.st,ci:0,mode:'work',t:R(1,3),tx:r.root.position.x,tz:r.root.position.z,ph:Math.random()*6,greet:0,act:null,ax:null,az:null});}}
+function inside21(b,x,z){return inRect21(x,z,b,-.6);}
+function keeperTick21(dt){if(Z!==TOWN||!K21.keep.length)return;for(const K of K21.keep){const r=K.r,p=r.root.position;if(r.role10)r.role10=null;K.ph+=dt;
+ const pin=inside21(K.b,P.x,P.z),near=pin&&Math.hypot(P.x-K.k.c[0],P.z-K.k.c[1])<4.6;
+ if(near&&K.mode!=='serve'&&K.mode!=='go'){K.mode='go';K.tx=K.k.c[0];K.tz=K.k.c[1];K.act=null;}
+ else if(!near&&(K.mode==='serve'||K.mode==='go')){K.mode='walk';K.t=0;K.ax=null;const s=K.st[K.ci];K.tx=s[0];K.tz=s[1];K.act=null;}
+ if(K.mode==='work'){K.t-=dt;if(K.t<=0){K.ci=(K.ci+1+(Math.random()<.35?1:0))%K.st.length;const s=K.st[K.ci];K.tx=s[0];K.tz=s[1];K.mode='walk';K.act=null;}}
+ if(K.mode==='walk'||K.mode==='go'){const dx=K.tx-p.x,dz=K.tz-p.z,d=Math.hypot(dx,dz);if(d<.08){if(K.mode==='go'){K.mode='serve';if(K.greet<=0&&Math.hypot(P.x-p.x,P.z-p.z)<5){greet21(K);K.greet=25;}}else{K.mode='work';const s=K.st[K.ci];K.act=s[2];K.t=R(4,7);K.ax=s[3];K.az=s[4];}r.w21=0;}
+  else{const st=Math.min(d,1.25*dt);p.x+=dx/d*st;p.z+=dz/d*st;r.w21=1.25;const ty=Math.atan2(dx,dz);r.yaw.rotation.y=lerpAng21(r.yaw.rotation.y,ty,Math.min(1,dt*8));}}
+ else r.w21=0;
+ if(K.mode==='serve'){const ty=Math.atan2(P.x-p.x,P.z-p.z);r.yaw.rotation.y=lerpAng21(r.yaw.rotation.y,ty,Math.min(1,dt*5));}
+ else if(K.mode==='work'&&K.ax!=null){const ty=Math.atan2(K.ax-p.x,K.az-p.z);r.yaw.rotation.y=lerpAng21(r.yaw.rotation.y,ty,Math.min(1,dt*5));}
+ if(K.greet>0)K.greet-=dt;
+ /* etkileşim noktası NPC'nin tezgâhında kalır; etiketi NPC'yi izler */
+ }}
+function lerpAng21(a,b,k){let d=b-a;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;return a+d*k;}
+const GREET21={han:['Hoş geldin! Sıcak bir şey koyayım mı?','Panoda yeni işler var, bak istersen.','Yorgun görünüyorsun, otur biraz.'],demir:['Örs soğumadan getir ne getireceksen.','Kılıcın ağlıyor, bir bakayım.','Kömür az, laf çok. Ne lazım?'],
+ simya:['Kazana dokunma, henüz kaynamadı.','Küre mi, iksir mi?','Bugün yosun kokusu ağır, kusura bakma.'],muhur:['Mühürler fısıldıyor… sen de duyuyor musun?','Kodeks seni bekliyordu.','Aynaya fazla bakma.'],
+ carsi:['Talih cesurlara güler, hadi bir el!','Çark döner, kul döner.','Kale Ustası seni soruyordu.'],talim:['Atlar huysuz bugün, yavaş yaklaş.','Kukla dayanıklı, sen de öyle ol.','Sancak altında kardeş olunur.']};
+const GREEN21={han:['Welcome! Something warm?','New jobs on the board.','You look tired, sit a while.'],demir:['Bring it before the anvil cools.','Your blade is weeping, let me see.','Little coal, much talk. What is it?'],simya:['Don\'t touch the cauldron.','Orb or potion?','Heavy moss smell today, sorry.'],
+ muhur:['The seals whisper… do you hear?','The Codex was waiting for you.','Don\'t stare at the mirror too long.'],carsi:['Fortune smiles on the bold!','The wheel turns.','The Keepmaster was asking for you.'],talim:['Horses are moody today.','The dummy holds; so should you.','Under the banner we are kin.']};
+function greet21(K){try{const L=(KEN21?GREEN21:GREET21)[K.b.id];if(!L)return;if(typeof TL10==='undefined')return;if(!TL10.bark){const d=document.createElement('div');d.id='bark10';document.body.appendChild(d);TL10.bark=d;}
+ TL10.bark.textContent=L[Math.floor(Math.random()*L.length)];TL10.bark.style.display='block';TL10.barkO={x:K.r.root.position.x,z:K.r.root.position.z,root:K.r.root};TL10.barkT=3.4;TL10.barkCd=8;
+ if(typeof tlSfx10==='function')tlSfx10(320,.08,'triangle',.05,K.r.root.position.x,K.r.root.position.z);}catch(_){}}
+/* kol hareketleri: animRig'in en dışında, yalnız bekçi NPC'ler */
+{const _ar=animRig;animRig=function(r,dt,s){if(r&&r.w21&&s){KS21.spd=r.w21;KS21.T=s.T;KS21.act=null;KS21.hurt=0;s=KS21;return _ar.call(this,r,dt,s);}const out=_ar.apply(this,arguments);
+ if(!r||!r.k21keep||Z!==TOWN||!dt)return out;const K=K21.keep.find(k=>k.r===r);if(!K||!r.armR)return out;const t=K.ph,a=K.mode==='work'?K.act:null;
+ try{switch(a){
+  case'hammer':{const c=(t*1.6)%1;const sw=c<.55?-2.5+c/.55*.4:(c<.68?-2.1+(c-.55)/.13*1.9:-.2-(c-.68)/.32*2.3);r.armR.rotation.x=sw;r.armL.rotation.x=-.6;if(c>=.66&&K.lc<.66)strike21(K);K.lc=c;break;}
+  case'bellows':r.armL.rotation.x=r.armR.rotation.x=-1.0+Math.sin(t*3)*.35;break;
+  case'quench':r.armR.rotation.x=-.9+Math.sin(t*1.2)*.1;r.armL.rotation.x=-.5;break;
+  case'stir':r.armR.rotation.x=-1.1;r.armR.rotation.z=Math.sin(t*2.4)*.35;r.armL.rotation.x=-.5;break;
+  case'shelf':case'read':r.armL.rotation.x=r.armR.rotation.x=-.95+Math.sin(t*.8)*.06;if(r.head)r.head.rotation.x=.22;break;
+  case'cast':r.armL.rotation.x=r.armR.rotation.x=-2.5+Math.sin(t*2)*.12;r.armL.rotation.z=.3;r.armR.rotation.z=-.3;break;
+  case'count':r.armR.rotation.x=-1.15+Math.abs(Math.sin(t*4))*.35;r.armL.rotation.x=-.8;break;
+  case'spin':r.armR.rotation.x=-2.0;r.armR.rotation.z=Math.sin(t*3)*.55;break;
+  case'groom':r.armR.rotation.x=-1.25;r.armR.rotation.z=Math.sin(t*2.2)*.45;r.armL.rotation.x=-.4;break;
+  case'wipe':r.armR.rotation.x=-1.0;r.armR.rotation.z=Math.sin(t*3.4)*.35;break;
+  case'pour':r.armR.rotation.x=-1.4+Math.sin(t*.6)*.1;r.armL.rotation.x=-1.0;break;
+  case'work':r.armR.rotation.x=-1.0+Math.sin(t*5)*.25;r.armL.rotation.x=-.8+Math.sin(t*5+1)*.15;break;
+  default:if(K.mode==='serve'&&r.head){r.head.rotation.x=Math.sin(t*2)*.04;}}}catch(_){}return out;};}
+function strike21(K){const s=K.st[K.ci];if(!s)return;const x=s[3],z=s[4];if(Math.hypot(P.x-x,P.z-z)>14)return;try{sparks(x,.95,z,[[1,.75,.35],[1,.5,.2]],LOW?4:8,3,.35,.06);if(typeof tlSfx10==='function')tlSfx10(1250,.06,'square',.05,x,z);}catch(_){}}
+/* ---------- çatı kesme ---------- */
+function fadeTick21(dt){if(Z!==TOWN)return;for(const F of K21.fade){const b=F.b,[x0,y0,x1,y1]=b.r;const ins=inRect21(P.x,P.z,b,-.3);const behind=!ins&&P.x>x0-1&&P.x<x1+2&&P.z<y0+.5&&P.z>y0-3.5;
+ const tR=ins?0:behind?.3:1,tW=ins?.14:1;const k=Math.min(1,dt*6);F.o+=(tR-F.o)*k;F.ow+=(tW-F.ow)*k;
+ if(F.rf){F.mR.opacity=F.o;F.rf.visible=F.o>.03;F.mR.depthWrite=F.o>.95;}if(F.ws){F.mS.opacity=F.ow;F.mS.depthWrite=F.ow>.95;}}}
+/* ---------- kafes asansör: iniş ve çıkış ---------- */
+function fadeEl21(){let d=document.getElementById('k21fade');if(!d){d=document.createElement('div');d.id='k21fade';document.body.appendChild(d);}return d;}
+{const _ef=enterFloor;enterFloor=function(f,seed){if(K21.go||!K21.cinOn||SET.k21cin===false||Z!==TOWN||!K21.cage||MODE!=='play'||Math.hypot(P.x-K21.cx,P.z-K21.cz)>9||P.dead)return _ef.apply(this,arguments);
+ const args=arguments,self=this;K21.desc={t:0,dur:LOW?1.6:2.4,run:()=>{K21.go=1;try{_ef.apply(self,args);}finally{K21.go=0;}}};try{closePanel&&closePanel();}catch(_){}
+ P.x=K21.cx;P.z=K21.cz+.1;try{sfx('door');}catch(_){}try{shake(.15);}catch(_){}banner&&banner(tk21('KÜL KUYUSU','ASH WELL'),tk21('Kafes iniyor…','The cage descends…'));const d=fadeEl21();d.className='on';d.style.opacity='0';};}
+{const _bt=buildTown;buildTown=function(){const r=_bt.apply(this,arguments);try{if(TOWN&&K21.on){build21(TOWN);relocate21(TOWN,true);K21.full=4;K21.pass=6;K21.pt=0;}}catch(e){console.warn('kale21 bt',e);}return r;};}
+{const _sz=switchZone;switchZone=function(z,pos){const prev=Z;const r=_sz.apply(this,arguments);try{if(z===TOWN){relocPass21(z);if(prev&&prev!==TOWN&&K21.cage&&!NET.on){K21.arr={t:0,dur:1.1};P.x=K21.cx;P.z=K21.cz+.1;}else{K21.arr=null;}}}catch(e){console.warn('kale21 sz',e);}return r;};}
+function relocPass21(z){if(!K21.on)return;try{const fresh=!z.k21;build21(z);relocate21(z,fresh);if(fresh)K21.full=4;if(!K21.keep.length||K21.kz!==z.id){keepers21(z);K21.kz=z.id;}}catch(e){console.warn('kale21',e);}K21.pass=3;K21.pt=0;}
+function cageTick21(dt){if(Z!==TOWN){if(K21.desc){K21.desc=null;}return;}const cg=K21.cage;if(!cg)return;
+ if(K21.desc){const D=K21.desc;D.t+=dt;const k=Math.min(1,D.t/D.dur),e=k*k*(3-2*k);cg.position.y=-e*7.5;K21.wheel.rotation.x-=dt*(2+e*6);P.x=K21.cx;P.z=K21.cz+.1;
+  if(Math.floor(D.t*5)!==Math.floor((D.t-dt)*5)){try{if(typeof tlSfx10==='function')tlSfx10(140+Math.random()*40,.09,'sawtooth',.06,K21.cx,K21.cz);}catch(_){}}
+  const d=fadeEl21();d.style.opacity=String(Math.max(0,(k-.45)/.55));if(D.t>=D.dur){K21.desc=null;cg.position.y=0;if(P.rig)P.rig.root.position.y=0;const fn=D.run;try{fn();}catch(e){console.warn(e);}d.style.transition='opacity .7s';d.style.opacity='0';setTimeout(()=>{d.style.transition='';d.className='';},800);}}
+ else if(K21.arr){const A=K21.arr;A.t+=dt;const k=Math.min(1,A.t/A.dur),e=1-(1-k)*(1-k);cg.position.y=-(1-e)*5;K21.wheel.rotation.x+=dt*4*(1-k);if(A.t<dt*2){P.x=K21.cx;P.z=K21.cz+.1;}
+  if(k>=1){K21.arr=null;cg.position.y=0;P.x=23.5;P.z=24.6;if(P.rig)P.rig.root.position.y=0;}}
+ else{cg.position.y=Math.sin(performance.now()/1400)*.03;}
+ if(K21.chain){const h=7.6-(cg.position.y+4.9);K21.chain.scale.y=Math.max(.1,h);K21.chain.position.y=cg.position.y+4.9+h/2;}}
+/* oyuncunun iskeletini kafesle birlikte indir/çıkar: çizimden hemen önce */
+{const _rn=render;render=function(){if(Z===TOWN&&K21.cage&&(K21.desc||K21.arr)&&P.rig)P.rig.root.position.y=K21.cage.position.y+.12;return _rn.apply(this,arguments);};}
+/* atlatma: iniş sırasında dokun/tuş → hızlandır */
+addEventListener('pointerdown',()=>{if(K21.desc&&K21.desc.t>.4)K21.desc.t=Math.max(K21.desc.t,K21.desc.dur-.25);},{passive:true});
+addEventListener('keydown',()=>{if(K21.desc&&K21.desc.t>.4)K21.desc.t=Math.max(K21.desc.t,K21.desc.dur-.25);});
+XTICK.push(dt=>{if(!K21.on||MODE!=='play')return;if(Z===TOWN){if(!Z.k21)relocPass21(Z);K21.pt+=dt;if(K21.pt>(K21.pass>0?1:2.5)){K21.pt=0;if(K21.pass>0)K21.pass--;const full=K21.full>0;if(full)K21.full--;try{relocate21(Z,full);}catch(_){}}
+ fadeTick21(dt);keeperTick21(dt);cageTick21(dt);if(K21.ember)K21.ember.material.opacity=.7+Math.sin(performance.now()/300)*.15;}
+ else if(K21.desc)K21.desc=null;});
+/* ---------- açılışta kurulmuş kaleyi yerinde dönüştür (kale 10_main açılışında, bu modülden önce kurulur; town3'ün w6Rebuild kalıbı) ---------- */
+function k21Rebuild(){const z=TOWN;if(!z||z.k21rb||!K21.on)return;z.k21rb=1;const W=z.W,g=z.grid;
+ /* eski çekirdek evler: ızgarayı boşalt, görseli ve ışığını kaldır */
+ for(const hs of z.houses.filter(h=>!h.n3)){for(let i=hs.x;i<hs.x+hs.w;i++)for(let j=hs.y;j<hs.y+hs.h;j++){const c=j*W+i;g[c]=0;z.bld.delete(c);}
+  const cx=hs.x+hs.w/2,cz=hs.y+hs.h/2;for(const o of z.group.children.slice())if(o.isGroup&&Math.abs(o.position.x-cx)<.01&&Math.abs(o.position.z-cz)<.01&&o.position.y===0)z.group.remove(o);
+  z.lights=z.lights.filter(l=>!(Math.abs(l.x-cx)<.01&&Math.abs(l.z-(hs.y+hs.h+.6))<.01));}
+ z.houses=z.houses.filter(h=>h.n3);HOUSES.splice(0);
+ carve21(z);
+ const A=actMats('town');const mats=new Set([].concat(A.floor||[],A.wall,A.cap).filter(Boolean));
+ for(const o of z.group.children.slice())if(o.isInstancedMesh&&mats.has(o.material))z.group.remove(o);
+ buildTiles(z);build21(z);relocate21(z,true);K21.full=4;K21.pass=6;K21.pt=0;}
+try{k21Rebuild();}catch(e){console.warn('kale21 rebuild',e);}
+/* ---------- deniz: kanal doğu surundan açık denize çıkar (giriş gemisi buradan gelir). 2 çizim çağrısı, ışık yok ---------- */
+function sea21(z){if(!z||z.sea21||z.W<80)return;z.sea21=1;const m=new THREE.MeshStandardMaterial({color:0x0b1a1e,roughness:.06,metalness:.65,transparent:true,opacity:.9});
+ const ch=new THREE.Mesh(new THREE.PlaneGeometry(6,3.2),m);ch.rotation.x=-Math.PI/2;ch.position.set(78,.02,64.5);ch.userData.k21=1;z.group.add(ch);
+ const sea=new THREE.Mesh(new THREE.PlaneGeometry(90,120),m);sea.rotation.x=-Math.PI/2;sea.position.set(126,-.04,52);sea.userData.k21=1;z.group.add(sea);
+ /* sur kesiğine iki taş ayak (rıhtım ağzı) */const B=new Bag21();for(const y of[62.6,66.4])B.box(78.5,.6,y,3,1.2,.5,0x7a7068);B.build(mats21().stone,z.group);}
+/* ---------- town3 evlerinin eğri dört yüzlü çatıları → düzgün beşik çatı, kale paletine uygun renk ---------- */
+const HROOF21=[0x5a3e34,0x4a4a50,0x5a4c36,0x4e3a40];
+function houseRoofs21(z){if(!z||z.hr21)return;z.hr21=1;const M=mats21();let i=0;
+ for(const hs of z.houses){const cx=hs.x+hs.w/2,cz=hs.y+hs.h/2;const g=z.group.children.find(o=>o.isGroup&&Math.abs(o.position.x-cx)<.01&&Math.abs(o.position.z-cz)<.01&&!o.userData.k21);if(!g)continue;
+  const cone=g.children.find(c=>c.geometry&&c.geometry.type==='ConeGeometry');if(!cone)continue;const hh=cone.position.y-.9;g.remove(cone);
+  const B=new Bag21();roof21(B,-hs.w/2,hs.w/2,-hs.h/2,hs.h/2,hh+.1,HROOF21[i++%HROOF21.length],0x6a5a48,.4,.6);B.build(M.wood,g);}}
+/* ---------- minimap: bina içleri renk koduyla hafif boyanır ---------- */
+{const _dm=drawMap;drawMap=function(){const r=_dm.apply(this,arguments);try{if(!K21.on||Z!==TOWN||!Z.k21||typeof mmc==='undefined')return r;
+  const s=Math.min(200/30,4.2)*(cam.zoom>1.1?.8:1),ox=100-P.x*s,oy=100-P.z*s;mmc.save();mmc.globalCompositeOperation='multiply';
+  for(const b of KB21){const[x0,y0,x1,y1]=b.r;C21.setHex(b.col);const k=.55;mmc.fillStyle=`rgba(${(C21.r*255*k+255*(1-k))|0},${(C21.g*255*k+255*(1-k))|0},${(C21.b*255*k+255*(1-k))|0},.95)`;
+   mmc.fillRect(ox+(x0+1)*s,oy+(y0+1)*s,(x1-x0-1)*s,(y1-y0-1)*s);}
+  mmc.globalCompositeOperation='source-over';for(const b of KB21){const[x0,y0,x1,y1]=b.r;C21.setHex(b.col);mmc.strokeStyle=`rgba(${C21.r*255|0},${C21.g*255|0},${C21.b*255|0},.85)`;mmc.lineWidth=1.2;mmc.strokeRect(ox+x0*s+.5,oy+y0*s+.5,(x1-x0+1)*s-1,(y1-y0+1)*s-1);}
+  mmc.restore();}catch(_){}return r;};}
+try{if(TOWN&&TOWN.k21rb){sea21(TOWN);houseRoofs21(TOWN);}}catch(e){console.warn('kale21 sea/roof',e);}

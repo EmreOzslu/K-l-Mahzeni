@@ -4,8 +4,12 @@ hangi sırayla sardığını (const _x=fn; fn=function(){..._x..}) listeler. Ç�
 Ayrıca sarmalamadan üzerine yazılan (önceki sarmalayıcıları silen) atamaları uyarı olarak işaretler."""
 import re, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-files = sorted((ROOT / 'src' / 'js').glob('*.js'))
+import sys; sys.path.insert(0, str(ROOT / 'tools'))
+import srcmap
+files = [pathlib.Path(p) for p in srcmap.js_modules(str(ROOT))]
 defs, wraps, over = {}, collections.defaultdict(list), collections.defaultdict(list)
+ons = collections.defaultdict(list)
+ONRE = re.compile(r"\bON\.add\(\s*'(\w+)'(?:[\s\S]{0,4000}?),\s*(-?[\d.]+)\s*,\s*'([\w$-]+)'\s*\)")
 DEF = re.compile(r'(?:^|[;}\s])(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(')
 WRAP = re.compile(r'(?:const|let|var)\s+([\w$]+)\s*=\s*([A-Za-z_$][\w$]*)\s*[;,](?:(?!\bfunction\b)[\s\S]){0,500}?\b\2\s*=\s*(?:async\s+)?function')
 ASSIGN = re.compile(r'(?:^|[;{}\s])([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?function\b')
@@ -16,6 +20,8 @@ for f in files:
     wrapped_here = set()
     for m in WRAP.finditer(s):
         wraps[m.group(2)].append(f.name); wrapped_here.add(m.group(2))
+    for m in ONRE.finditer(s):
+        ons[m.group(1)].append((float(m.group(2)), m.group(3), f.name))
     for m in ASSIGN.finditer(s):
         n = m.group(1)
         if n in defs and n not in wrapped_here and defs[n] != f.name:
@@ -28,8 +34,14 @@ if over:
         last = max(over[n]); lost = [w for w in wraps.get(n, []) if w < last]
         out.append(f'| `{n}` | {defs.get(n, "?")} | {", ".join(over[n])} | {", ".join(lost) or "—"} |')
     out.append('')
+if ons:
+    out += ['## ON olay dinleyicileri', 'Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzzzzz_on.js). Öncelik büyük olan önce çalışır.', '', '| Olay | Dinleyiciler (öncelik sırasıyla) |', '|---|---|']
+    for ev in sorted(ons):
+        L = sorted(ons[ev], key=lambda x: -x[0])
+        out.append(f'| `{ev}` | {" → ".join(f"{i} ({p:g}, {n.replace(chr(46)+chr(106)+chr(115), chr(32)).strip()})" for p, i, n in L)} |')
+    out.append('')
 out += ['## En çok sarılanlar', '', '| Fonksiyon | Tanım | Sarmalayıcı sayısı | Zincir (içten dışa) |', '|---|---|---|---|']
 for n, L in sorted(wraps.items(), key=lambda x: -len(x[1])):
     out.append(f'| `{n}` | {defs.get(n, "?")} | {len(L)} | {" → ".join(x.replace(".js", "") for x in L)} |')
 (ROOT / 'docs' / 'oto' / 'HOOKS.md').write_text('\n'.join(out) + '\n', encoding='utf-8')
-print(f'docs/oto/HOOKS.md · {len(wraps)} fonksiyon · {sum(len(v) for v in wraps.values())} sarmalayıcı · {len(over)} üzerine yazma')
+print(f'docs/oto/HOOKS.md · {len(wraps)} fonksiyon · {sum(len(v) for v in wraps.values())} sarmalayıcı · {sum(len(v) for v in ons.values())} ON dinleyici · {len(over)} üzerine yazma')

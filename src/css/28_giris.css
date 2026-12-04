@@ -1,0 +1,9 @@
+/* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
+#cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
+#cin27 .lg27 button{position:sticky;bottom:0;min-height:44px}
+@media (max-height:520px){
+ #cin27 .lg27{width:min(94vw,780px);padding:8px 12px;top:calc(50% + 4px)}
+ #cin27 .lg27 ul{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;margin:6px 0}
+ #cin27 .lg27 li b{font-size:12px}#cin27 .lg27 li span{font-size:10.5px}
+ #cin27 .lg27>small{font-size:10px}#cin27 .lg27 p{font-size:10.5px;margin:2px 0 6px}
+}
