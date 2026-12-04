@@ -7,12 +7,12 @@ Bu sayfa kale halkının (`src/js/x/29_halk*.js`) konuştuğu dünyanın kaynağ
 - Derinden eserler (artifact) çıkınca maceracılar, altına hücum edenler, para peşindekiler ve yerliler kuyunun çevresine yerleşti.
 - Kuyu **kül yağmurlarını** getirdi. Üstünü kapatmak yetmedi.
 - Kuyuyu kapatmak, inişi durdurmak isteyenler var (**Kapakçılar**), ama para ve güç hırsı yüzünden hiç başaramıyorlar.
-- Efsanevi bir savaşçı en fazla **37. mahzene** inebildi; bölgede adı bilinir ve anılır. Öneri ad: **Sigvald** ("Otuz Yedi Sigvald"). Kesin değil, Emre onaylamalı.
+- Efsanevi bir savaşçı en fazla **37. mahzene** inebildi; bölgede adı bilinir ve anılır. Adı **Sigvald** ("Otuz Yedi Sigvald"); Emre onayladı (2026-12-04).
 - Kuyunun ne kadar derin olduğu bilinmiyor; içerideki yaratıkların nereden geldiği bilinmiyor.
 - Kuyunun etrafında bir ekonomi oluştu: kafes (asansör) ücreti, Konsey'in eser payı, değerleyiciler, hamallar, han, kaçakçılar.
 - Oyuncu: kuyunun sırrını merak eden, kül yağmurlarından bıkmış, biraz da para ve güç hırsı olan bir yabancı.
 
-## Kale halkının bildikleri (önerilen ayrıntılar; Emre değiştirebilir)
+## Kale halkının bildikleri (kronoloji Emre onaylı, 2026-12-04)
 - **Yıl 0:** bir sondaj ekibi su ararken boşluğa deldi. Matkap ucu geri gelmedi; yerine sıcak, kül kokulu bir hava çıktı.
 - **Yıl 1–3:** ilk eserler (soğuk yanan taşlar, kendi kendine kurulan saatler). Haber yayıldı, ilk kafes kuruldu.
 - **Yıl 4:** ilk kül yağmuru. Yerliler bunu kuyuya bağladı, gelenler "rastlantı" dedi.
