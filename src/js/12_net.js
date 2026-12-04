@@ -114,7 +114,7 @@ function hostHere(){const h=NET.remote[0];return!!(h&&h.zk===zoneKey()&&performa
 function isPuppet(e){return NET.on&&!NET.host&&e.nid!=null&&(hostHere()||(e.netT&&performance.now()-e.netT<1200));}
 function netSnap(){const zk=zoneKey();const out=[];const pts=[[P.x,P.z]];for(const k in NET.remote){const r=NET.remote[k];if(r.zk===zk)pts.push([r.x,r.z]);}
  for(const e of Z.enemies){if(e.nid==null)continue;if(e.dead&&e.dead>.6)continue;if(!pts.some(([x,z])=>Math.abs(x-e.x)<30&&Math.abs(z-e.z)<30))continue;
-  out.push([e.nid,Math.round(e.x*10),Math.round(e.z*10),Math.round(e.face*100),Math.round(Math.max(0,e.hp/e.max)*1000),Math.max(0,ACTC.indexOf(e.act)),Math.round((e.actDur||.6)*100),e.dead?1:0]);}
+  out.push([e.nid,Math.round(e.x*10),Math.round(e.z*10),Math.round(e.face*100),Math.round(Math.max(0,e.hp/e.max)*1000),Math.max(0,ACTC.indexOf(e.act)),Math.round((e.actDur||.6)*100),e.dead?1:0,Math.round(e.x*100)-Math.round(e.x*10)*10,Math.round(e.z*100)-Math.round(e.z*10)*10]);}
  bcast({k:'es',z:zk,e:out},true);}
 function netOnSpawn(z,e){if(z.nidC==null)z.nidC=0;if(!z.netReady){e.nid=z.nidC++;return;}if(NET.on&&NET.host){e.nid=10000+(z.nidC++);bcast({k:'sp',z:zoneKey(z),n:e.nid,t:e.t,x:e.x,y:e.z,r:e.rar,o:{boss:e.boss,summon:e.summon,aggro:1,breach:e.breach}});}}
 function netFX(m){const o=m.o;o.own='e';o.src=null;o.net=1;if(m.t==='tele')tele(o);else if(m.t==='proj')spawnProj(o);}

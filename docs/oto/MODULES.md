@@ -200,3 +200,5 @@
 | `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 25 |
 | `99zzzzzzzz_fx18.js` | Alfa 1.8 · (1) yerdeki ateşler: düz turuncu koniler → repo dokusu (fx_ember_0), toplamsal karışım | 4 |
 | `99zzzzzzzzz_ui18.js` | Alfa 1.8 · "İki Kapı" ödül seçimi: kata girerken değil, katı temizleyince sorulur; | 1 |
+| `99zzzzzzzzzz_net18.js` | Alfa 1.8 · AĞ AKICILIĞI: uzak oyuncular ve düşmanlar oyunun kendi parçası gibi aksın | 5 |
+| `99zzzzzzzzzzz_rk18.js` | Alfa 1.8 · DERİNLİK İTİBARI: "o adam o kadar derine inmiş" hissi | 18 |

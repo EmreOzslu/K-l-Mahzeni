@@ -25,7 +25,7 @@ function dpCheck17(z){try{if(!z||z.kind!=='dungeon'||(NET&&NET.on&&!NET.host)||z
 /* haftalık tablo (MQTT, sunucusuz; kul kuyusu tablosuyla aynı yol, ayrı konu) */
 const DPLB17={rows:[],busy:false,t:0};
 function dpTopic17(){return'kulmahzeni/v1/dp/'+weekNo()+'/';}
-async function dpPush17(s){if(NET.room||typeof mqConnect!=='function'||!P.lbid)return;try{await mqConnect();MQ.onmsg=()=>{};const D=dpX17();const t=dpTopic17()+P.lbid,pl=JSON.stringify({n:P.name,c:P.cls,s,f:D.f,t:D.t,l:P.lvl});
+async function dpPush17(s){if(NET.room||typeof mqConnect!=='function'||!P.lbid)return;try{await mqConnect();MQ.onmsg=()=>{};const D=dpX17();const t=dpTopic17()+P.lbid,pl=JSON.stringify({n:P.name,c:P.cls,s,f:D.f,t:D.t,l:P.lvl,a:D.all,ic:(P.dp18||{}).ic||0,th:(P.dp18||{}).th||0});
  const tb=mqStr(t),pb=_te.encode(pl);const body=new Uint8Array(tb.length+pb.length);body.set(tb,0);body.set(pb,tb.length);mqSend(mqPkt(0x31|1,body));setTimeout(mqClose,800);}catch(e){}}
 async function dpFetch17(){if(DPLB17.busy)return;if(NET.room){msg('Odadayken tablo yenilenmez');return;}DPLB17.busy=true;renderPanel();const rows={};
  try{await mqConnect();MQ.onmsg=(t,pl)=>{try{rows[t]=JSON.parse(pl);}catch(e){}};mqSub(dpTopic17()+'+');await new Promise(r=>setTimeout(r,2200));mqClose();DPLB17.rows=Object.values(rows).sort((a,b)=>b.s-a.s).slice(0,20);DPLB17.t=Date.now();}catch(e){}
@@ -34,7 +34,7 @@ async function dpFetch17(){if(DPLB17.busy)return;if(NET.room){msg('Odadayken tab
 const ML17={t:0,s:'',el:null,pos:''};
 XTICK.push(()=>{const now=performance.now();if(now<ML17.t||!P||MODE!=='play')return;ML17.t=now+1000;
  if(!ML17.el){ML17.el=document.createElement('div');ML17.el.id='ml17';document.body.appendChild(ML17.el);}
- const D=dpX17(),rk=rank17(D?D.all:0),s=dpOf17(Z);const t=`<i style="color:${rk[2]}">◆</i> Kademe ${tierN17()} · ${mahzen17(Z,innerWidth<1000)}${s?` · <b>${s} DP</b>`:''}`;
+ const D=dpX17(),rk=rank17(D?D.all:0),s=dpOf17(Z);const t=`${typeof mlIc18==='function'?mlIc18():`<i style="color:${rk[2]}">◆</i>`} Kademe ${tierN17()} · ${mahzen17(Z,innerWidth<1000)}${s?` · <b>${s} DP</b>`:''}${typeof ml18==='function'?ml18():''}`;
  if(t!==ML17.s){ML17.s=t;ML17.el.innerHTML=t;}
  const m=document.getElementById('mmw');if(m){const r=m.getBoundingClientRect();const p=r.width?`${Math.round(innerWidth-r.right)},${Math.round(r.width)},${Math.round(r.top)},${Math.round(r.bottom)}`:'';
   if(p!==ML17.pos){ML17.pos=p;if(!r.width){ML17.el.style.display='none';}else{ML17.el.style.display='block';ML17.el.style.right=Math.max(4,innerWidth-r.right)+'px';ML17.el.style.maxWidth=Math.min(innerWidth-110,Math.max(215,r.width+40))+'px';
