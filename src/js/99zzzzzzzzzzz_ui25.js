@@ -10,7 +10,8 @@
 const CG25=[['rehber','Rehber',['c','p','h','s','kdx19','up19']],['form','Formüller',['d','fm10','sk12','il']],['best','Bestiyer',['b','be12']],['kol','Koleksiyon',['run7']]];
 function cgOf25(t){for(const g of CG25)if(g[2].includes(t))return g[0];return 'kol';}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{
- if(PANEL==='x'&&typeof XK!=='undefined'&&XK==='codex'){const T=$('#pTabs');if(T&&!T.querySelector('.cg25')){const cur=PTAB||'c',g=cgOf25(cur);
+ {const T0=$('#pTabs');document.querySelectorAll('#panel .cg25').forEach(x=>x.remove());if(T0)T0.classList.remove('sub25');}
+ if(PANEL==='x'&&typeof XK!=='undefined'&&XK==='codex'){const T=$('#pTabs');if(T){const cur=PTAB||'c',g=cgOf25(cur);
   const tabs=[...T.querySelectorAll('[data-tab]')];const has={};for(const b of tabs){const gg=cgOf25(b.dataset.tab);has[gg]=has[gg]||b.dataset.tab;b.classList.toggle('hide',gg!==g);}
   const bar=document.createElement('div');bar.className='cg25';bar.innerHTML=CG25.filter(x=>has[x[0]]).map(x=>`<button type="button" class="tab${x[0]===g?' on':''}" data-cg25="${has[x[0]]}">${x[1]}</button>`).join('');
   T.insertAdjacentElement('beforebegin',bar);T.classList.add('sub25');}}

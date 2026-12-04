@@ -56,5 +56,5 @@ try{if(/[?&]prof\b/.test(location.search)){const w=setInterval(()=>{if(typeof MO
 /* ---- C3 öğrenilen kademe ---- */
 const FGL25={applied:false,playT:0,saved:false};
 XTICK.push(dt=>{if(SET.fgl25===false)return;
- if(!FGL25.applied){FGL25.applied=true;try{const v=+localStorage.getItem('km_fg25');if(v>0&&v<=3&&FGOV.lv<v){FGOV.lv=v;FGOV.lockUp=performance.now()+15000;fgApply();}}catch(e){}}
- if(FGL25.saved||document.hidden)return;FGL25.playT+=dt;if(FGL25.playT>45){FGL25.saved=true;try{localStorage.setItem('km_fg25',String(Math.min(3,FGOV.lv)));}catch(e){}}});
+ if(!FGL25.applied){FGL25.applied=true;try{const v=+localStorage.getItem('km_fg25');if(v>0&&v<=2&&FGOV.lv<v){FGOV.lv=v;FGOV.lockUp=performance.now()+15000;fgApply();}}catch(e){}}
+ if(FGL25.saved||document.hidden)return;FGL25.playT+=dt;if(FGL25.playT>45){FGL25.saved=true;try{localStorage.setItem('km_fg25',String(Math.min(2,FGOV.lv)));}catch(e){}}});
