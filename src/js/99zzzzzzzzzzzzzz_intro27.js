@@ -1,5 +1,5 @@
 /* INTRO27 · Alfa 1.4 · Prolog yerine oyun içi giriş sinematiği
- Hikâye: karakter, Kül Kalesi'nin ortasındaki dipsiz kuyunun söylentisini duyup gemiyle gelen bir yabancı. Rehber Nessa onu limanda karşılar,
+ Hikâye: karakter, Kül Kalesi'nin ortasındaki dipsiz kuyunun söylentisini duyup gemiyle gelen bir yabancı. Rehber Thyra onu limanda karşılar,
  şehre yürütür, meydandan altı binayı renk koduyla tanıtır ("bunu buradan alırsın"), sonunda kuyuyu gösterir. Sonra oyun başlar.
  - Yalnız yeni karakterde (Sv 1, tecrübe 0, çevrimdışı), bir kez (P.intro27). Eski prolog (99k_prolog10) ve açılış yazısı (w4Intro) devre dışı.
  - Her an "Geç ⏭" (ya da Esc) → doğrudan meydana, renk kodlu bina kartıyla.
@@ -37,7 +37,7 @@ function gWalk27(x,y){const r=IN27.guide;if(!r)return;IN27.trail=[[r.root.positi
 function gTick27(dt){const r=IN27.guide;if(!r)return;const p=r.root.position,L=IN27.path;r.root.position.y=IN27.gy||0;
  if(L&&IN27.pi<L.length&&!(IN27.on&&IN27.step===3&&Math.hypot(P.x-p.x,P.z-p.z)>4)){const w=L[IN27.pi];const dx=w.x-p.x,dz=w.z-p.z,d=Math.hypot(dx,dz);if(d<.25){IN27.pi++;}else{const sp=spd27();const st=Math.min(d,sp*dt);p.x+=dx/d*st;p.z+=dz/d*st;r.w21=sp;const T=IN27.trail;if(T){const l=T[T.length-1];if(!l||Math.hypot(l[0]-p.x,l[1]-p.z)>.25)T.push([p.x,p.z]);}r.yaw.rotation.y=lerpAng21(r.yaw.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*8));}}
  else{r.w21=0;if(IN27.look){r.yaw.rotation.y=lerpAng21(r.yaw.rotation.y,Math.atan2(IN27.look[0]-p.x,IN27.look[1]-p.z),Math.min(1,dt*5));}}}
-/* Nessa oyuncunun kendi yürüme hızında yürür; oyuncu onun izini 1,3 birim geriden, aynı hızda izler */
+/* Thyra oyuncunun kendi yürüme hızında yürür; oyuncu onun izini 1,3 birim geriden, aynı hızda izler */
 function spd27(){let v=3.2;try{v=mSpeed()*ST.move;}catch(_){}return Math.max(1.8,Math.min(6,v||3.2));}
 function trailTgt27(){const T=IN27.trail,g=IN27.guide;if(!T||!T.length||!g)return null;let need=1.3,px=g.root.position.x,pz=g.root.position.z;
  for(let i=T.length-1;i>=0;i--){const d=Math.hypot(T[i][0]-px,T[i][1]-pz);if(d>=need){const k=need/d;return[px+(T[i][0]-px)*k,pz+(T[i][1]-pz)*k];}need-=d;px=T[i][0];pz=T[i][1];}return[T[0][0],T[0][1]];}
@@ -50,7 +50,7 @@ function cap27(who,txt,col,sec){const d=ui27(),c=d.querySelector('.cap');const c
  c.innerHTML=`<b>${chip}${esc(who)}</b><p>${esc(txt)}</p><small>${ti27('dokun ›','tap ›')}</small>`;c.classList.remove('in');void c.offsetWidth;c.classList.add('in');IN27.wait=sec!=null?sec:Math.min(7,2.2+txt.length*.045);}
 function hideHud27(on){document.body.classList.toggle('cin27',!!on);}
 /* ---------- akış ---------- */
-const NAR27=ti27('Anlatıcı','Narrator'),GD27=ti27('Rehber Nessa','Guide Nessa');
+const NAR27=ti27('Anlatıcı','Narrator'),GD27=ti27('Rehber Thyra','Guide Thyra');
 function intro27Start(done){const z=TOWN;if(!z||IN27.on)return false;IN27.on=true;IN27.done=done||null;IN27.step=0;IN27.t=0;IN27.wait=0;P.intro27=1;P.prolog10=1;
  try{closePanel();}catch(_){}try{DLG.q.length=0;}catch(_){}
  if(Z!==TOWN)try{switchZone(TOWN,{x:DOCK27.qx,z:DOCK27.qz});}catch(_){}
@@ -63,7 +63,7 @@ const STEPS27=[
  {go(){cap27(NAR27,ti27('Kül Denizi\'nin öbür yakasında bir söylenti dolaşıyor: Kül Kalesi\'nin ortasında dibi olmayan bir kuyu açılmış.','Across the Ash Sea a rumour spreads: a bottomless well has opened in the heart of the Ash Keep.'),null,6);},
   tick(dt,k){IN27.ship.position.x=lerp(DOCK27.sx,DOCK27.ex,1-(1-k)*(1-k));IN27.fc={x:IN27.ship.position.x-1,z:DOCK27.z-2.2};const g=IN27.guide;if(g){g.root.position.x=IN27.ship.position.x-1.3;g.root.position.z=DOCK27.z+.2;g.yaw.rotation.y=-Math.PI/2;}IN27.ship.rotation.z=Math.sin(IN27.t*1.3)*.025;IN27.ship.position.y=Math.sin(IN27.t*1.7)*.05;},dur:10},
  {go(){cap27(NAR27,ti27('Sen de duydun. Ve geldin.','You heard it too. And you came.'),null,2.8);},tick(){},dur:2.8},
- {go(){cap27(GD27,ti27('Hoş geldin, yabancı. Ben Nessa; kuyuyu görmeye gelenleri karşılarım. Gelen çok, dönen az. Benimle yürü, şehri göstereyim.','Welcome, stranger. I\'m Nessa; I meet those who come to see the well. Many come, few return. Walk with me, I\'ll show you the town.'),0x3e5a5a);
+ {go(){cap27(GD27,ti27('Hoş geldin, yabancı. Ben Thyra; kuyuyu görmeye gelenleri karşılarım. Gelen çok, dönen az. Benimle yürü, şehri göstereyim.','Welcome, stranger. I\'m Thyra; I meet those who come to see the well. Many come, few return. Walk with me, I\'ll show you the town.'),0x3e5a5a);
   IN27.gy=0;const r=IN27.guide;r.root.position.set(DOCK27.qx-.6,0,DOCK27.qz+.2);IN27.look=[P.x,P.z];},tick(){},dur:0},
  {go(){/* iskeleden in, meydana yürü */P.x=DOCK27.qx;P.z=DOCK27.qz+.4;const[px,pz]=DOCK27.plaza;gWalk27(px-.9,pz-.3);IN27.look=null;cam.zoomT=1.05;
    cap27(GD27,ti27('Burası eskiden maden kasabasıydı. Kuyu açılınca her şey onun çevresine dizildi: altı bina, altı iş.','This used to be a mining town. When the well opened, everything gathered around it: six buildings, six trades.'),0x3e5a5a,6);},

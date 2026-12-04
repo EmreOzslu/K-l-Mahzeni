@@ -28,3 +28,8 @@ Oyun metni Türkçedir; **kişi adları** ise dünyaya ait, Türkçe olmayan bir
 | Seyis Hamdi | Seyis Halvard | | Emekli Muhafız Kemal, Gezgin Ozan Aras | Kell, Aric |
 | Demirci Ana Kezban | Demirci Ana Kethra | | Kök Ana Seyyale | Kök Ana Verdra |
 | Gözcü Ayla | Gözcü Aldis | | Kâhin Selvi, Avcı Doğan | Kâhin Sigrun, Avcı Dorn |
+| Kumaşçı Nesrin, Baharatçı Bekir | Ilka, Rurik | | Mezarcı Hayri, Bahçıvan Gülbeyaz | Holt, Svala |
+| Kayıkçı Reis Ferhat, Kaçakçı Meltem | Bjorn, Vesla | | Hafız Bilge | Signe |
+
+## Kale halkı ve giriş (2026-12-04)
+Kale sakinleri `src/js/x/29_halk_veri.js` içinde (71 ad; 28_soz kadrosu dahil). Efsane savaşçı: **Sigvald** (öneri). Giriş rehberi: **Rehber Thyra**. Yeni sakin eklerken bu listedeki ve yukarıdaki adlarla çakışma.

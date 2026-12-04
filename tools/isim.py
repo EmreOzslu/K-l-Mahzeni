@@ -28,6 +28,9 @@ MAP = [
     (r'(?<=Gelini )Melis', 'Maelis'), (r'Zehra', 'Hild'), (r'Okyar', 'Ottar'), (r'(?<=Taçlı )Sema', 'Senna'), (r'Enver', 'Edvar'),
     (r'(?<=Örsçü )Bora', 'Borr'), (r'(?<=Ana )Hacer', 'Hekla'), (r'(?<=Şövalyesi )Tolga', 'Tolvar'), (r'(?<=Gelin )Asya', 'Asta'),
     (r'(?<=Devi )Yaman', 'Ymar'), (r'(?<=Melek )Lâle', 'Lilja'), (r'(?<=Bekçisi )Ateş', 'Eskil'),
+    # mahalle esnafı (45_town3)
+    (r'(?<=Kumaşçı )Nesrin', 'Ilka'), (r'(?<=Baharatçı )Bekir', 'Rurik'), (r'(?<=Mezarcı )Hayri', 'Holt'), (r'(?<=Bahçıvan )Gülbeyaz', 'Svala'),
+    (r'(?<=Reis )Ferhat', 'Bjorn'), (r'(?<=Kaçakçı )Meltem', 'Vesla'), (r'(?<=Hafız )Bilge', 'Signe'),
     (r'Ruhi', 'Ruven'), (r'Selim', 'Selwyn'), (r'Sitare', 'Sitra'), (r'Hilmi', 'Hilmar'),
 ]
 # yalnız kasaba sohbetleri (x/28_soz*): yan karakterler

@@ -10,12 +10,12 @@ const KEN21=typeof LANG12!=='undefined'&&LANG12==='en';
 const tk21=(a,b)=>KEN21?b:a;
 /* ---------- binalar ---------- */
 const KB21=[
- {id:'han',n:'Han',en:'Inn',ic:'🍺',col:0xa88a48,r:[16,3,30,11],door:['s',22,24],sub:'Görevler · Sandık · Panolar',suben:'Quests · Stash · Boards',chim:[18,4.2],floor:0x6a4a30,
+ {id:'han',n:'Han',en:'Inn',ic:'🍺',col:0xa88a48,r:[15,3,31,13],door:['s',22,24],sub:'Görevler · Sandık · Panolar',suben:'Quests · Stash · Boards',chim:[18,4.2],floor:0x6a4a30,
   keeper:{n:'Hancı Brann',col:0x5a3a28,skin:0xc09070,c:[23.5,5.0,23.5,9],st:[[21.4,4.8,'shelf',21.4,3.9],[20.9,5.2,'pour',20.4,4.6],[25.6,5.0,'wipe',25.6,6]]},
   take:[['xs_tav',23.5,6.9],['xs_board',18.2,6.0],['xs_seas',18.2,7.7],['stash',28.3,5.2,'chest',29.3,5.2],['xs_filt',28.3,7.7],['selvi',20.1,9.6,0,21,8.6],['npc3:^Dorn',27.6,9.0,0,27.8,10],
    ['npc3:^Sur Komutanı',22.2,8.0,0,21,8.6],['npc3:^Kör Ozan',18.8,9.9,0,17.6,9.4],['npc3:^Yaralı İzci',25.3,8.2,0,26.6,8.4]],
   furn:[['counter',23.5,6.0,6.6],['shelf',23.5,3.95,6],['barrel',20.4,4.6],['barrel',26.6,4.6],['hearth',17.25,9.4,0,'e'],['table',21,8.6],['table',26.6,8.4],['board',17.15,6.0,0,'e'],['board2',17.15,7.7,0,'e'],
-   ['desk',29.2,7.7,0,'w'],['maptable',27.8,10.1],['rug',23.5,8.8,3,3.6,0xa88a48],['lantern',23.5,7.8]],
+   ['desk',29.2,7.7,0,'w'],['maptable',27.8,10.1],['rug',23.5,8.8,3,3.6,0xa88a48],['lantern',23.5,7.8],['table',19,11.9],['table',28.4,11.9],['stool',30.4,12.35],['barrel',30.4,10.9],['lantern',19,11.2],['lantern',28.4,11.2]],
   lights:[[17.9,1.2,9.4,0xff8a30,2.2,7,1],[23.5,2.6,7.4,0xffc070,1.6,8,0],[23.5,2.2,4.8,0xffb050,1,5,0]]},
  {id:'demir',n:'Demirhane',en:'Smithy',ic:'⚒',col:0x9a5a3a,r:[3,3,13,11],door:['s',10,11],sub:'Söküm · Üretim · Döküm · Efsun',suben:'Salvage · Crafting · Foundry · Enchant',chim:[5,4.2],floor:0x4a4440,
   keeper:{npc:'smith',c:[9.4,7.9,9,10],st:[[8.2,7.2,'hammer',7.5,7.2],[6.4,5.9,'bellows',5.3,5.2],[5.9,8.7,'quench',5.0,8.7],[11.4,6.4,'work',12.3,6.4]]},
@@ -134,6 +134,7 @@ function furn21(b,f,S,W,Cl,Gl,Mt){const[t,x,z,a,c,col]=f;const rot=c==='e'?Math.
   case'shelf':case'potshelf':{const l=a||4;W.box(x,1.3,z,l,2.6,.4,0x4a3222);for(let i=0;i<3;i++)W.box(x,.5+i*.75,z-.02,l-.1,.06,.44,0x6a4a30);
    for(let i=0;i<Math.floor(l*2.2);i++){const px=x-l/2+.25+i*(l-.5)/(l*2.2),py=.62+(i%3)*.75;const pc=t==='potshelf'?[0x60c080,0xc04060,0x6080e0,0xe0c060][i%4]:[0x6a3a20,0x3a5a2a,0x8a7a50][i%3];
     if(t==='potshelf')Gl.cyl(px,py+.12,z+.05,.06,.22,pc,6);else Cl.cyl(px,py+.14,z+.05,.07,.28,pc,6);}break;}
+  case'stool':W.cyl(x,.25,z,.22,.5,0x5a3a26,6);break;
   case'barrel':W.cyl(x,.45,z,.38,.9,0x6a4a2e);Mt.cyl(x,.2,z,.395,.06,0x3a3632);Mt.cyl(x,.7,z,.395,.06,0x3a3632);break;
   case'hearth':{S.box(x,.9,z,sideX?.8:2.2,1.8,sideX?2.2:.8,0x8a8078);S.box(x+(sideX?.1:0),2.6,z,sideX?.6:1.2,1.8,sideX?1.2:.6,0x8a8078);Gl.box(x+(sideX?.42:0),.45,z+(sideX?0:.42),sideX?.05:1.2,.6,sideX?1.2:.05,0xff7a20);
    b.emit.push([x+(sideX?.5:0),.4,z+(sideX?0:.5),'flame']);break;}
