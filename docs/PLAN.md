@@ -70,6 +70,7 @@ Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı i�
 | KALE21 · Kül Kuyusu + 6 bina (Alfa 1.4) | kale21 | `99zzzzzzzzzzzzz_kale21.js`; meydan ortasında sondaj kuyusu (kafes asansörle iniş/çıkış sinematiği), çevresinde girilebilir Han/Demirhane/Simyahane/Mühürhane/Çarşı/Talimhane; taş istasyonlar ve NPC'ler binaların içinde, ustalar istasyonlar arası çalışır, oyuncu tezgâha gelince karşılar; içerideyken çatı/ön duvar kesilir. 🟡 gerçek cihazda ölçülmedi |
 | ON · öncelikli olay sistemi | on | `99zzzzzz_on.js`; `ON.add(olay,fn,öncelik,kimlik)`; yolk20/yol18/up19 sarmalayıcıları taşındı; HOOKS.md'de dinleyici tablosu. Sonraki: eski modüllerin killEnemy/dealHit sarmalayıcıları fırsat buldukça ON'a |
 | GATE27 · ilk 30 dk: sistemler seviyeyle açılır | gate27 | `99zzzzzzzzzzzzzz_gate27.js`; 19 sistem Sv2–20 arası açılır, açılışta tek seferlik tanıtım kartı; eski oyuncular sessizce açık; Ayarlar'dan kapatılır |
+| INTRO27 · prolog yerine giriş sinematiği | intro27 | `99zzzzzzzzzzzzzz_intro27.js`; gemi kanaldaki limana yanaşır → Rehber Yaren şehre yürütür → 6 bina renk koduyla tanıtılır (hardal Han, pas Demirhane, adaçayı Simyahane, mor Mühürhane, çivit Çarşı, bordo Talimhane) → kuyu → renk kartı → oyun. Eski prolog (99k_prolog10) ve w4Intro yeni karakterde devre dışı. 🟡 gerçek cihazda ölçülmedi |
 | OLCUM27 · gerçek cihaz ölçüm rutini | olcum27 | profil raporuna *İndir*; `tools/olcum.py` → `docs/olcum/README.md` tablosu. 🔴 henüz gerçek cihaz satırı yok |
 
 ## 3 · Açık hatalar ve istekler (Emre bildirdi)

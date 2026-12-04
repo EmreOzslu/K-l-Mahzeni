@@ -37,7 +37,7 @@ const KB21=[
   take:[['npc:gam',9,31.8],['xs_wheel',11.4,29.4],['xs_ward',7.3,33.2],['xs_town',9.6,34.3]],
   furn:[['gamble',9,30.9],['wheel',11.4,28.2],['wardrobe',6.15,33.2,0,'e'],['drafting',9.6,35.3],['sacks',13.8,35.2],['crate',14.1,29.6],['rug',10.5,32.6,3.4,2.6,0x4a5a7a],['cloth',7,28.3]],
   lights:[[10,2.6,32.2,0xffc070,1.4,8,0],[9,1.2,30.9,0xffb050,.8,4,1]]},
- {id:'talim',n:'Talimhane',en:'Barracks',ic:'⚔',col:0x8a4a3a,r:[31,28,41,36],door:['w',31,32],sub:'Antrenman · Talim · Binek · Kardeşlik',suben:'Training · Drill · Mounts · Brotherhood',floor:0x6a5a40,
+ {id:'talim',n:'Talimhane',en:'Barracks',ic:'⚔',col:0x8a3444,r:[31,28,41,36],door:['w',31,32],sub:'Antrenman · Talim · Binek · Kardeşlik',suben:'Training · Drill · Mounts · Brotherhood',floor:0x6a5a40,
   keeper:{npc:'stab',c:[36.6,32,32,32],st:[[39.8,30.6,'groom',40.4,30.2],[39.6,33.4,'groom',40.4,33.6],[38.8,35,'work',38.8,35.6]]},
   take:[['npc:stab',36.6,32],['xs_train',34.4,31.0],['xs_train10',35.4,33.8],['xs_clan',32.6,34.9]],
   furn:[['dummy',33.6,29.7],['dummy',35.4,29.7],['rack',37,28.95,2.4],['bannerstand',32.3,35.4],['fence',38.2,32.5,7],['hay',40.4,29.6],['hay',40.4,35.4],['trough',38.8,35.5],['straw',39.8,32.5,2.6,6.6,0xb09a60]],
