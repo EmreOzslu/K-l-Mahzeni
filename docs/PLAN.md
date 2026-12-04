@@ -9,6 +9,7 @@ Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 
 2. **Şüpheliler (kodla doğrula):** `XTICK` içindeki pahalı döngüler · kare başına `new`/dizi/materyal · her karede DOM yazımı · dinamik ışık, shader, piksel başına doku okuma · ağ/zamanlayıcı takılması · harita yüklerken ana iş parçacığını bloke etmek.
 3. En büyük paydan başla, her düzeltmeden sonra aynı sahnede yeniden ölç. LOW kalitede 60 FPS `fgApply` (`69_fps.js`) ile sabit tutulsun.
 4. **Kabul:** gerçek cihazda kale + zindan 60+, belirgin drop yok. Önce/sonra tablosunu buraya yaz.
+5. **Araçlar (25):** oyun içi profil Ayarlar → *Performans profili* ya da `?prof` (10 sn; XTICK + sıcak fonksiyon maliyeti, uzun kare, DOM/sn, yığın; panoya kopya → buraya yapıştır). `tools/xtick_audit.py` (207 kanca, 24'ü puan >6 → `docs/oto/XTICK_AUDIT.md`), `tools/wrap_map.py` (824 sarmalayıcı; killEnemy×80, dealHit×61 → `docs/oto/WRAP_MAP.md`). Yazılım çizicide (swiftshader) son ölçüm: kale ~70 kare/12 sn · ~230 çağrı, zindan ~240 kare · ~110 çağrı, `perf.py --war` (+60 düşman) 450–630 çağrı (düşman karışımına göre) — düşman instancing'i olmadan 420 hedefine inmez.
 
 **Yapılan (fps17, `99zzzzzzz_fps17.js`) · yazılım çizici:**
 
@@ -29,12 +30,12 @@ Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı i�
 | Sıra | Paket | İçerik | Model · çaba | Durum | Kim |
 |---|---|---|---|---|---|
 | 1 | 🔴 **FPS** | §0 | Opus · high | 🟡 Emre'nin cihaz kaydı bekleniyor | — |
-| 2 | **R3 kalanı** (Paket 2 arayüz yarısı) | `kx.py pk R3` ile §2'deki R3 satırını karşılaştır; açık görünenler P6 eşya ipucu kartı · P8 beceri paneli süzme · P9 Kodeks 4 başlık · E5 E9 · I-maddeleri | Sonnet · high | 🟡 | — |
-| 3 | **R4 kalanı** (Paket 2 atmosfer yarısı) | F2 fener havuzu + vinyet · F4 Kül biyomu canlılığı (pilot) | Sonnet · high | 🟡 | — |
+| 2 | **R3 kalanı** (Paket 2 arayüz yarısı) | `kx.py pk R3` ile §2'deki R3 satırını karşılaştır; açık görünenler P6 eşya ipucu kartı · P8 beceri paneli süzme · P9 Kodeks 4 başlık · E5 E9 · I-maddeleri | Sonnet · high | 🟢 P6 P8 P9 E5 bitti (25) | — |
+| 3 | **R4 kalanı** (Paket 2 atmosfer yarısı) | F2 fener havuzu + vinyet · F4 Kül biyomu canlılığı (pilot) | Sonnet · high | 🟢 F2 F4 bitti (25; F2 LOW'da kapalı, karar bekliyor) | — |
 | 4 | **R2 kalanı** | `kx.py pk R2` ile karşılaştır; gerçek cihazda savaş duruşu + kaçınma | Opus · high | 🟡 | — |
 | 5 | K5 / K6 kalanı | K5 performans ve denge doğrulama · K6 bildirim şeritleri, Kodeks sekmeleri, panel arama/geri/kapat tutarlılığı | Sonnet · medium | 🟡 | — |
-| 6 | **D4_POE2 fikirleri** | `docs/fikir/D4_POE2.md`: önce C1 (oyun içi XTICK profil modu, FPS'e yardım), sonra G36 G37 G39 G40 | Sonnet · medium | ⬜ | — |
-| 7 | K8 → K9 → K10 → K11–K14 | K8 kayıt/online sağlamlık + DI kalanı (#23 #27 #31–40 #46, B31–B34, C36–C48) · K9 panel kabuğu, kod sağlığı, three.js r160 (D56 C49 C50 P14) · K10 üs baskını, TURN, büyük dünya, iOS (D57–D60) · K11 dokunmatik/HUD (`docs/fikir/ALFA13.md`) · K12 mücevher, rün, yapı kaydı · K13 dünya olayları · K14 birlik, takas, liderlik | Sonnet/Opus | ⬜ | — |
+| 6 | **D4_POE2 fikirleri** | `docs/fikir/D4_POE2.md`: önce C1 (oyun içi XTICK profil modu, FPS'e yardım), sonra G36 G37 G39 G40 | Sonnet · medium | 🟡 kısmen (25: Paragon, Güç Kodeksi, tavlama, ustalık, dallar, silah takımı) | — |
+| 7 | K8 → K9 → K10 → K11–K14 | K8 kayıt/online sağlamlık + DI kalanı (#23 #27 #31–40 #46, B31–B34, C36–C48) · K9 panel kabuğu, kod sağlığı, three.js r160 (D56 C49 C50 P14) · K10 üs baskını, TURN, büyük dünya, iOS (D57–D60) · K11 dokunmatik/HUD (`docs/fikir/ALFA13.md`) · K12 mücevher, rün, yapı kaydı · K13 dünya olayları · K14 birlik, takas, liderlik | Sonnet/Opus | 🟡 kısmen (25: kayıt kurtarma, TURN ayarı, hediye, yapı kodu, baskın, dünya patronu) | — |
 | ⏸ | Bekleyen | Art/doku (D51–D54, C38) · dövüş parçalanması + saplı oklar (K12 adayı, `docs/fikir/DOVUS_POSE.md`) | Opus | ⏸ Emre bekletti | — |
 | 🧰 | **Dış varlık (Emre yapar, Claude entegre eder)** | Meshy/Tripo karakter → Mixamo animasyon → retarget. `docs/fikir/ARAC_KAYNAKLARI.md` §7 | Emre + Opus · high | ⬜ FPS'ten sonra | — |
 
@@ -43,6 +44,7 @@ Bir işe başlamadan "Kim" sütununa oturum/dal adını yaz ve gönder (aynı i�
 ## 2 · Bitenler
 | Parça | Commit | Not |
 |---|---|---|
+| **100 öneri (25)** P1 FPS ölçüm/profil, kalite hafızası, uzak iskelet LOD · P2 Kodeks 4 başlık, beceri paneli, ipucu katlama, fener havuzu, kor biyomu, `play.py` · P3 Paragon, Güç Kodeksi, tavlama, ustalık, beceri dalları, silah takımı, T1–T8, ölüm dökümü, 6 eşsiz · P4 öğretici, oturum hedefleri, Meydan Okumalar (Kâbus, Çukur, Dalga, Sınav, İn, Yarık Lordu, şöhret, heykeller, Kül Seli, atlas), kat nesneleri, patron fazları, dinamik müzik · P5 kayıt kurtarma, TURN ayarı, hediye, birlik etiketi, üs baskını, dünya patronu, yapı kodu, L1/R1 tüm panellerde, `wrap_map.py`, v1.4 | `7c5bf0c` `1c5f763` `487d7c0` + P5 | gerçek cihazda ölçülmedi; ağ özellikleri iki gerçek istemciyle denenmedi |
 | **FPS** 60 FPS şiarı, 3 kademeli zemin shader'ı, FPS yöneticisi · fps17 birleştirme/LOD/ısınma · perf.py -v | `d518f24` `65ebfda` `499fa92` | §0 |
 | K1 temizlik · K2 ayar düzeni (kısmen) · K3 Geçit/Işınlanma Taşı, NPC başlıkları · K4 envanter çubuğu, sekmeli ayarlar · K7 kılıç tutuşu 3. tur | `8595600` `3510520` `1ded32c` `f2dcea5` `512095a` `7b4ac11` | K7 gerçek cihazda bakılmalı |
 | K5 · K6 | `55970e6` · `18577e3` | 🟡 yalnız depo sayfalama + pil ayarı · İngilizce sözlük |
@@ -80,8 +82,9 @@ Kapananlar: 3 (canlanınca görünmezlik), 4 (kumanda odağı), 10 (çift can ç
 - **Gerçek cihaz:** hiçbir paket gerçek cihazda FPS ölçümü almadı (Chrome + Safari). R1/R3 Safari düzeltmeleri cihazda denenmedi.
 - **Yayın:** Android APK (`android.yml`, her main push'unda) ve GitHub Pages güncelliği bu ortamdan doğrulanamıyor; Actions sekmesinden bakılmalı.
 - **Online:** 4 kişilik partide uzak oyuncu iskeleti ~41 çağrı/kişi; gerçek ağda ölçülmedi.
-- **Büyük işler:** three.js r147 → r160 (D56) · TURN + iOS (D58 D59) · büyük dünya + üs baskını (D57 D60) · gerçek karakter modelleri (GLB64 kapalı, prosedürel rig).
-- **Test:** `tools/qa.py` duman testi, `tools/hud.py` HUD çakışma testi, `tools/perf.py` göreli FPS kapısı. Oynanış regresyon testi yok.
+- **Büyük işler:** three.js r147 → r160 (D56) · iOS (D59) · gerçek karakter modelleri (GLB64 kapalı, prosedürel rig) · düşman instancing (savaş sahnesi 450–630 → 420 çağrı) · tekil dekor atlası · modül birleştirme (`wrap_map.py` en uzun zincirler) · parti bulucu (sunucu gerekir) · sezon/lig (yalnız Kül Seli saatleri var).
+- **25'te kısmi:** TURN yalnız ayar (sunucu sağlanmalı) · üs baskını tek oyunculu PvE (D60'ın PvP yarısı yok) · dünya patronu yerel (oyuncular arası paylaşılmıyor) · birlik etiketi yerel · yapı kodu pasif ağacı yalnız plan olarak alır · kale ele geçirme yok.
+- **Test:** `tools/qa.py` duman testi, `tools/hud.py` HUD çakışma testi, `tools/perf.py` göreli FPS kapısı (`--war` savaş sahnesi), `tools/play.py` oynanış botu (tuşlarla savaş, ölüm/doğma, paneller, kayıt).
 - **Arşiv:** `docs/arsiv/` eski; yeni iş yalnız bu sayfaya.
 
 ## 5 · İş akışı ve dallar

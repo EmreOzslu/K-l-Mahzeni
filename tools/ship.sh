@@ -18,7 +18,7 @@ python3 tools/hooks.py >/dev/null 2>&1 || true
 if grep -q '| — |' docs/oto/HOOKS.md && awk '/Sarmalamadan üzerine yazma/,/En çok sarılanlar/' docs/oto/HOOKS.md | grep -E '^\| `' | grep -vq '| — |$'; then
   echo '⚠ HOOKS: bir üzerine yazma önceki sarmalayıcıları siliyor (docs/oto/HOOKS.md)'; fi
 if [ $QA != no ]; then
-  F=$([ $QA = quick ] && echo --quick); T=$([ $QA = quick ] && echo 400 || echo 900)
+  F=$([ $QA = quick ] && echo --quick || true); T=$([ $QA = quick ] && echo 400 || echo 900)
   if ! timeout $T python3 tools/qa.py $F > qa_out/ship.log 2>&1; then grep -E '✔|✘|Error' qa_out/ship.log | head -8; echo '✘ QA geçmedi: commit yapılmadı (qa_out/ship.log)'; exit 1; fi
   grep -E '✔' qa_out/ship.log
 fi
