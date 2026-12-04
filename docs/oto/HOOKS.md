@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-229 fonksiyon sarılıyor, toplam 884 sarmalayıcı.
+230 fonksiyon sarılıyor, toplam 886 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -105,6 +105,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `tele` | 07_combat.js | 4 | 61_v15 → 99zzz_fx13 → 99zzzzzz_r2 → 99zzzzzz_r2 |
 | `spawnZone` | 07_combat.js | 4 | 67_balance → 84_regions2 → 89_perf10 → 99x_bal11 |
 | `llPush` | 47_fix.js | 4 | 76_r1 → 80_mobile → 99zzz_di15f → 99zzzzzz_r3 |
+| `drawMap` | 09b_hud.js | 4 | 77_r2 → 99y_nav11 → 99zzzzzzz_mmic16 → 99zzzzzzzzzzzzz_kale21 |
 | `sfx` | 01_util.js | 4 | 90_flow10 → 99p_sfx10 → 99zzz_snd12 → 99zzzzzz_r2 |
 | `loadSave` | 10_main.js | 4 | 99i_safe10 → 99w_cls10 → 99zzz_di15f → 99zzzzzzzzzzz_net25 |
 | `rcRecv` | 12c_party.js | 3 | 13_content → 18_km2 → 86_net10 |
@@ -118,7 +119,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `hitstop` | 03_engine.js | 3 | 56_flow → 85_feel → 99zzz_v12 |
 | `goTown` | 10_main.js | 3 | 59_music → 78_r3 → 99zzz_end12 |
 | `sparks` | 03_engine.js | 3 | 60_final → 70_perf → 99_vfx10 |
-| `drawMap` | 09b_hud.js | 3 | 77_r2 → 99y_nav11 → 99zzzzzzz_mmic16 |
 | `proStart10` | 99k_prolog10.js | 3 | 99p_sfx10 → 99zzz_content12 → 99zzz_v12 |
 | `openX` | 13_content.js | 3 | 99zzz_v12 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 |
 | `uCast` | 07d_extra.js | 2 | 13_content → 15_big |
@@ -279,4 +279,5 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `hg` | 23_hero.js | 1 | 99zzzzzzz_fps17 |
 | `openPanel` | 09_ui.js | 1 | 99zzzzzzzzzzzz_ux26 |
 | `hubOpen26` | 99zzzzzzzzzzzz_ux26.js | 1 | 99zzzzzzzzzzzzzz_gate27 |
+| `clickSteer` | 10b_click.js | 1 | 99zzzzzzzzzzzzzz_intro27 |
 | `prfShow25` | 99zzzzzzzzzzz_prf25.js | 1 | 99zzzzzzzzzzzzzz_olcum27 |
