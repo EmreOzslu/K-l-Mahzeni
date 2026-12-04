@@ -43,18 +43,3 @@ Asıl varlık kaynağımız `ARAC_KAYNAKLARI.md` §8 (Kenney, Quaternius, KayKit
 
 ## Sonraki adım (Emre onayı bekliyor)
 #1, #3, #5 incelenir: işe yarayan dosya, lisans metni, alma yolu; sonuç bu dosyaya eklenir.
-
-## Değerlendirme sonucu (Alfa 1.4, UP19)
-Ölçüt: oyunun dokusunu bozmayacak, 60 FPS kapısını geçecek, bizde olmayan bir şey katacak.
-
-| Aday | Karar | Neden |
-|---|---|---|
-| Kalabalık ayrışması (ARPG'lerde standart; #1/#5 türü oyunlardan fikir) | **ALINDI, kendi kodumuz** `99zzzzzz_up19.js` | Düşmanlar tek noktada üst üste biniyordu. Izgara karması, sıfır ayırma; 30 zombi testinde çakışma 82→15 |
-| Travma sarsıntısı (`screen-shake` paketi fikri, ALFA13 planı "kendimiz ~30 satır") | **ALINDI, kendi kodumuz** | Rastgele titreme → pürüzsüz gürültü + roll; güç eğrisi aynı |
-| tween.js | Reddedildi | `after`/`lerp`/`easeOut` zaten var; yeni bağımlılık bir şey katmıyor |
-| jsfxr | Reddedildi | Oyunda örnek sesler + ElevenLabs + sentez katmanı zaten var; 8-bit tını dokuya uymaz |
-| PathFinding.js | Reddedildi | `astar` (10b_click) ve düşman akış alanı `FLOW/flowDir` zaten var |
-| CCDIKSolver / THREE.IK | Ertelendi | Ayak IK'si bir ihtiyaç doğmadan çizim/JS maliyeti eklemez ama değer de üretmez |
-| pmndrs/postprocessing, three-mesh-bvh | Reddedildi | r147 uyumu riski; darboğaz değil |
-| Ölüm özeti (G40) | Gerek yok | `deathRecap` zaten var (14_more) |
-| #1, #3, #5 kod alma | Alınmadı | Mimari olarak bizimkine taşınamaz; fikir alındı, kod değil. CREDITS'e girecek bir şey yok |

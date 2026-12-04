@@ -134,7 +134,7 @@ const BUNI=[
  {id:'b_vorh',slot:'amulet',base:'Diş Kolye',name:'Vorh\'un Taç Dişi',boss:0,mods:{physP:45,crit:4,critM:40,life:45,killNova:20},fl:'Mezar Kralı tacını yalnız ölüme bırakır.'},
  {id:'b_ilse',slot:'ring',base:'Safir Yüzük',name:'Ilse\'nin Boğulmuş Yemini',boss:1,mods:{coldP:55,chillAura:1,es:60,coldRes:35,cspd:12},fl:'Suyun altında da dua edilir.'},
  {id:'b_seyyale',slot:'armor',base:'Ayin Zırhı',name:'Kök Ananın Kabuğu',boss:2,mods:{life:120,lifeP:18,regen:8,armP:90,stunP:60},fl:'Toprağın kalbi ağır atar.'},
- {id:'b_kezban',slot:'gloves',base:'Demir Eldiven',name:'Kezban\'ın Örs Elleri',boss:3,mods:{fireP:60,ignite:25,igniteSpread:1,aspd:16,physFlat:10},fl:'Her darbe bir kılıç doğurur.'},
+ {id:'b_kezban',slot:'gloves',base:'Demir Eldiven',name:'Kethra\'nın Örs Elleri',boss:3,mods:{fireP:60,ignite:25,igniteSpread:1,aspd:16,physFlat:10},fl:'Her darbe bir kılıç doğurur.'},
  {id:'b_aurel',slot:'helm',base:'Rahip Kukuletası',name:'Aurel\'in Kül Hâlesi',boss:4,mods:{spellP:70,lightP:40,extraProj:2,spirit:20,es:90,move:10},fl:'Kül, son duadır.'}
 ];
 const UNI=[
@@ -198,9 +198,9 @@ const ASC={
   {n:'Parçalayıcı',d:'Ağır sersemlemiş düşmanlar ölünce patlar',st:{stunExplode:1}}]}
 };
 const NPCS={
- smith:{n:'Demirci Ruşen',col:0x5a3a24,skin:0xb08060,d:'Söküm, üretim, tavlama'},
- alch:{n:'Simyacı Nergis',col:0x2a4a3a,skin:0xc89a78,d:'Küre takası, iksirler'},
- occ:{n:'Okültist Lâl',col:0x3a1e4e,skin:0xa88aa0,d:'Güç Kodeksi'},
- gam:{n:'Kumarbaz Zekâ',col:0x4a3a12,skin:0xc8a080,d:'Kumar'},
- stab:{n:'Seyis Hamdi',col:0x4a3a2a,skin:0xb08060,d:'Binek ahırı'}
+ smith:{n:'Demirci Garrod',col:0x5a3a24,skin:0xb08060,d:'Söküm, üretim, tavlama'},
+ alch:{n:'Simyacı Wenna',col:0x2a4a3a,skin:0xc89a78,d:'Küre takası, iksirler'},
+ occ:{n:'Okültist Morwen',col:0x3a1e4e,skin:0xa88aa0,d:'Güç Kodeksi'},
+ gam:{n:'Kumarbaz Ziska',col:0x4a3a12,skin:0xc8a080,d:'Kumar'},
+ stab:{n:'Seyis Halvard',col:0x4a3a2a,skin:0xb08060,d:'Binek ahırı'}
 };

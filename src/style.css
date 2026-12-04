@@ -1709,58 +1709,29 @@ body.ml17 #alfa{visibility:hidden}
 #kdx15 .k19c.on{box-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent);border-color:var(--c)}#kdx15 .k19c.off .k19t{filter:grayscale(.7) brightness(.75)}
 #kdx15 .k19q{font-size:11.5px;color:#ffd070;margin:2px 0 4px}#kdx15 .k19>.btn{margin-top:8px;width:100%}
 
-/* busy-clarke 42d4a56 (R3) + e2f7a4d (R4 C46) */
-/* ================= R3 · Arayüz cilası =================
-   z-index ölçeği: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik. body.pan14 (panel açık) tek otorite. */
-:root{--fs-xs:11px;--fs-s:13px;--fs-m:15px;--fs-l:20px;--fs-xl:26px;--lh:1.45;--gold14:#ffe0a8;--brown14:#c8b090}
-#panel{z-index:45}
-#rcO{z-index:61}
-#xtip,#ct14{z-index:52}
-#padbar{z-index:50}
-body.pan14 :is(#hud,#touch,#joy,#labels,#mmw,#msgs,#bb,#streak,#ctx,#info,#drw10,#drwb10,#lootlog,#ntm10,#xhud,#xhud2,#xqt,#xact,#styl,#sty5,#s1btn,#orb9,#qk6,#qkb6,#dps10,#kmver,#alfa,#gl14,#tsk,#harc10,#pfrm,#chn5,#sfhud,#pst10,#cch5,#rpb10,#arh10,#bet5,#sT,#rpa10,#bark10,#dv8h,#banner,#sv14,#pro10){visibility:hidden!important}
-/* yazı sistemi: başlık Cinzel, gövde Alegreya Sans; 4 boy ölçeği */
-#panel{font:400 var(--fs-s)/var(--lh) 'Alegreya Sans',system-ui,sans-serif}
-#pTitle{font:700 var(--fs-l)/1.2 Cinzel,serif!important;letter-spacing:.05em;color:var(--gold14)}
-#panel .sub{font:700 var(--fs-xs)/1.3 Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brown14);margin:10px 0 6px}
-#panel .tab,#panel .btn{font-family:'Alegreya Sans',system-ui,sans-serif;font-weight:700;letter-spacing:.01em}
-#panel small{font-size:var(--fs-xs);line-height:1.35}
-#panel h3{font:700 16px/1.25 Cinzel,serif;letter-spacing:.04em}
-/* E8 · panel kabuğu: koyu cam, ince altın kenar, başlık solda / kapat sağda */
-#panel{background:linear-gradient(180deg,rgba(26,17,10,.88),rgba(10,7,5,.9))!important;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(255,224,168,.28)!important;box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,224,168,.12),0 24px 70px #000!important}
-#panel .ph{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,224,168,.14);padding-bottom:8px;margin-bottom:8px}
-#panel .ph #pClose{margin-left:auto;order:99}
-/* P12 + mobil alttan açılan sayfa */
-@media (pointer:coarse){#panel .btn,#panel .tab{min-height:44px}#panel .btn.sm{min-height:40px}}
-@media (max-width:760px) and (orientation:portrait){#panel{inset:auto 0 0 0!important;height:85vh;max-width:none;border-radius:16px 16px 0 0!important;padding-bottom:calc(var(--sb,0px) + 10px)}}
-/* P10 · bildirim akışı: aynı anda en çok 3 satır */
-#msgs>*:nth-last-child(n+4){display:none}
-/* Y5 · para ipucu */
-#ct14{position:fixed;display:none;max-width:260px;padding:8px 11px;border-radius:9px;background:rgba(16,10,6,.96);border:1px solid rgba(255,224,168,.45);box-shadow:0 8px 24px #000c;pointer-events:none;font:400 13px/1.35 'Alegreya Sans',sans-serif;color:#e8dcc0}
-#ct14 b{display:block;font:700 13px Cinzel,serif;color:var(--gold14);margin-bottom:2px}
-[data-cur14]{cursor:help}
-/* F20 · kalede hedef kartı */
-#gl14{position:fixed;left:calc(var(--sl,0px) + 12px);top:calc(var(--st,0px) + 150px);z-index:12;width:236px;padding:9px 11px 10px;border-radius:11px;background:linear-gradient(180deg,rgba(24,16,10,.86),rgba(10,7,5,.86));border:1px solid rgba(255,224,168,.22);box-shadow:0 8px 26px #0009;color:#e8dcc0;font:400 12px/1.35 'Alegreya Sans',sans-serif;display:none}
-#gl14 h4{margin:0 0 6px;font:700 11px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brown14);display:flex;align-items:center}
-#gl14 h4 button{margin-left:auto;background:none;border:0;color:#8a7a5a;font-size:13px;cursor:pointer;padding:0 2px}
-#gl14>div{display:flex;gap:8px;margin:5px 0}#gl14>div>b{width:16px;text-align:center;color:var(--gold14)}
-#gl14 span{display:flex;flex-direction:column;font-weight:700}#gl14 small{font-weight:400;color:#a8987a}#gl14 i.ok{font-style:normal;color:#8fe08f}
-#gl14 .btn{width:100%;margin-top:6px}
-@media (max-height:500px){#gl14{top:calc(var(--st,0px) + 96px);width:200px;font-size:11px}}
-/* Y7 · karakter yaratma: yazı düzeni */
-#createO .clsc b{font:700 15px/1.2 Cinzel,serif!important;letter-spacing:.03em}
-#createO .clsc small{font:400 12px/1.3 'Alegreya Sans',sans-serif!important;color:#b8a888}
-#createO #clsInfo p{font:400 14px/1.5 'Alegreya Sans',sans-serif}
-#createO .step{font-weight:700!important}
-.trash14{position:absolute;left:2px;bottom:1px;font-size:11px;font-style:normal;opacity:.85;filter:drop-shadow(0 0 2px #000);pointer-events:none}
-.trash14n{display:block;color:#e0a080}
-/* R4 · C46 ölüm nedeni kaynak payı + öneri */
-.dcw14{margin:6px 0 2px;display:grid;gap:3px}
-.dc14{display:grid;grid-template-columns:minmax(80px,38%) 1fr 38px;align-items:center;gap:6px;font-size:12px}
-.dc14 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e8d8c0}
-.dc14 i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff5a3a,#b0201a)}
-.dc14 b{text-align:right;color:#ffb090;font-weight:600}
-.dtip14{margin:6px 0 0;font-size:13px;color:#ffe0a8;line-height:1.35}
 /* UI20: basış geri bildirimi + ayar onayı */
 .prs20{filter:brightness(1.35);transform:scale(.96);transition:transform .08s,filter .08s}
 #st20{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);z-index:5;pointer-events:none;opacity:0;padding:5px 12px;border-radius:14px;background:rgba(20,14,8,.94);border:1px solid #c89a50;color:#ffe0a0;font:700 12.5px 'Alegreya Sans',sans-serif;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s,transform .15s}
 #st20.on{opacity:1;transform:translate(-50%,0)}
+/* YOLK20 · yol kuralı satırı */
+.y20r{font-size:11px;line-height:1.35;color:#e2d4ae;margin:5px 0 2px;text-align:left}
+.y20r b{color:var(--c,#e8c070)}
+.y18c .y20r{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;padding:0 6px}
+.y18m .y20r,.y18inf .y20r{display:block;font-size:12px;padding:0}
+/* Y20 okunabilirlik: Yükseliş kartlarındaki kural/açıklama yazıları görselin üstünde net okunsun */
+.y18c .y18t{background:linear-gradient(transparent,rgba(0,0,0,.94) 35%,rgba(0,0,0,.97))}
+.y18c .y18t small{font-size:11px;color:#ffe0a8;text-shadow:0 1px 3px #000,0 0 6px #000}
+.y18c .y18t b{text-shadow:0 1px 4px #000}
+.y18c .y20r,.y18c p,.y18c li{color:#f4e6cc;text-shadow:0 1px 3px #000,0 0 5px #000;font-size:11px;background:rgba(0,0,0,.55);border-radius:4px;padding:1px 3px}
+.y18c img{filter:saturate(.7) brightness(.7)}.y18c.on img,.y18c.av img{filter:saturate(.9) brightness(.85)}
+/* Y21: Yükseliş seçim kartlarında açıklama kartın dışına taşmasın; görsel üstte, yazı altta kendi alanında */
+.y18pick .y18c{aspect-ratio:auto;min-height:0;height:auto;overflow:visible;justify-content:flex-start}
+.y18pick .y18c img{position:relative;inset:auto;height:auto;aspect-ratio:2/3;max-height:58vh;width:100%;object-fit:cover;display:block}
+.y18pick .y18c .y18t{position:relative;background:rgba(10,7,4,.97);padding:8px 10px 10px}
+.y18pick .y18c .y18t b{font-size:14px}.y18pick .y18c .y18t small{font-size:11.5px}
+.y18pick .y18c>.btn,.y18pick .y18c>em{margin:6px 10px 10px}
+.y18c .y18t{z-index:2}.y18c img{z-index:0}
+/* Y21b: tüm Yükseliş kartlarında açıklama kesilmesin (ağaç görünümü dahil) */
+.y18c{aspect-ratio:auto;height:auto;overflow:visible;justify-content:flex-start}
+.y18c img{position:relative;inset:auto;height:auto;aspect-ratio:2/3;max-height:52vh;width:100%;object-fit:cover;display:block}
+.y18c .y18t{position:relative;background:rgba(10,7,4,.97);padding:8px 8px 10px}
