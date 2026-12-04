@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-243 fonksiyon sarılıyor, toplam 920 sarmalayıcı.
+243 fonksiyon sarılıyor, toplam 923 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -15,7 +15,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `dmusLoad` | 59_music.js | 76_r1.js | — |
 | `dmusSync` | 59_music.js | 76_r1.js | — |
 | `dropCur` | 08_events.js | 99zzzzzz_dov16.js | — |
-| `dropItem` | 08_events.js | 99zzzzzz_dov16.js | 13_content.js, 15_big.js, 16_fun.js, 18_km2.js, 18_km2.js, 38_wave2.js, 53_design.js, 60_final.js, 99h_ntf10.js, 99x_bal11.js |
+| `dropItem` | 08_events.js | 99zzzzzz_dov16.js | 13_content.js, 15_big.js, 16_fun.js, 18_km2.js, 18_km2.js, 38_wave2.js, 53_design.js, 60_final.js, 99h_ntf10.js, 99x_bal11.js, 34_v1.js |
 | `dropOrb` | 08_events.js | 99zzzzzz_dov16.js | — |
 | `drsTick` | 12c_party.js | 69_fps.js, 99zzzzzzzzzzzz_fix26.js | — |
 | `dvCard8` | 78_r3.js | 99zzzzzzzzzzzz_fix26.js | — |
@@ -42,7 +42,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `enemies` | up19 (0, 99zzzzzz_up19) |
 | `hit` | yolk20 (0, 99zzzzzz_yolk20) |
 | `hurt` | yolk20 (0, 99zzzzzz_yolk20) |
-| `kill` | yol18 (0, 99zzzzzz_yol18) → yolk20 (0, 99zzzzzz_yolk20) |
+| `kill` | yol18 (0, 99zzzzzz_yol18) → yolk20 (0, 99zzzzzz_yolk20) → kamera34 (0, 34_v1) |
 | `preHit` | yolk20 (0, 99zzzzzz_yolk20) |
 | `roll` | yolk20 (0, 99zzzzzz_yolk20) |
 | `skill` | yolk20 (0, 99zzzzzz_yolk20) |
@@ -64,7 +64,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `playerDie` | 10_main.js | 17 | 13_content → 14_more → 16_fun → 18_km2 → 18_km2 → 31_padnav → 52_sefer → 55_qol → 61_v15 → 63_innov → 76_r1 → 78_r3 → 78_r3 → 85_feel → 99zzz_snd12 → 99zzzzzz_on → 99zzzzzzzzzzz_cnt25 |
 | `render` | 10_main.js | 15 | 03_engine → 62_impact → 70_perf → 85_feel → 86_net10 → 88_look → 89_perf10 → 89_perf10 → 99e_fix10 → 99f_light10 → 99j_terrain10 → 99zzz_perf12 → 99zzzzzzz_fps17 → 99zzzzzzzzzzzzz_kale21 → 99zzzzzzzzzzzzzz_intro27 |
 | `buildRig` | 04_rig.js | 14 | 17_gfx → 23_hero → 30_tex → 74_alpha → 76_r1 → 88_look → 91_rig10 → 91_rig10 → 99m_taper10 → 99zzz_body12 → 99zzz_body12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzzz_fps17 |
-| `dropItem` | 08_events.js | 12 | 13_content → 15_big → 16_fun → 18_km2 → 18_km2 → 38_wave2 → 53_design → 60_final → 99h_ntf10 → 99x_bal11 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzz_fix26 |
+| `dropItem` | 08_events.js | 13 | 13_content → 15_big → 16_fun → 18_km2 → 18_km2 → 38_wave2 → 53_design → 60_final → 99h_ntf10 → 99x_bal11 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzz_fix26 → 34_v1 |
 | `dmgNum` | 09_ui.js | 12 | 34_mobclean → 34_mobclean → 56_flow → 61_v15 → 65_combat2 → 70_perf → 77_r2 → 99zzz_di15b → 99zzz_di15e → 99zzz_perf12 → 99zzz_v12 → 99zzzzzz_on |
 | `dropGold` | 08_events.js | 10 | 13_content → 15_big → 16_fun → 16_fun → 18_km2 → 21_fun2 → 39_wave3 → 99zzz_v12 → 99zzzzzz_dov16 → 99zzzzzzzzzzzz_fix26 |
 | `calcStats` | 05_items.js | 10 | 53_design → 54_craft → 65_combat2 → 65_combat2 → 66_combat3 → 99zzz_di15c → 99zzz_en12 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzz_cnt25 |
@@ -76,6 +76,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `buildTiles` | 06_world.js | 8 | 25_world → 30_tex → 75_biomes → 84_regions2 → 90_flow10 → 99j_terrain10 → 99zzz_perf12 → 99zzzzzz_r4b |
 | `netRecv` | 12_net.js | 8 | 86_net10 → 97_net10 → 99h_ntf10 → 99q_netfx10 → 99r_coop10 → 99zzz_net12 → 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzz_rk18 |
 | `tipHTML` | 05_items.js | 7 | 13_content → 15_big → 18_km2 → 77_r2 → 99zzz_di15c → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_ui25 |
+| `updateCamera` | 03_engine.js | 6 | 87_portrait → 90_flow10 → 99zzz_di15f → 99zzzzzz_up19 → 99zzzzzzzzzzzzzz_intro27 → 34_v1 |
 | `hud` | 09b_hud.js | 5 | 13_content → 18_km2 → 18_km2 → 76_r1 → 99zz_econ11 |
 | `makeGear` | 05_items.js | 5 | 18_km2 → 54_craft → 55_qol → 99zzz_di15c → 99zzz_end12 |
 | `bossDefeated` | 07_combat.js | 5 | 21_fun2 → 99zzz_di15d → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 |
@@ -85,7 +86,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `flashFx` | 03_engine.js | 5 | 65_combat2 → 99_vfx10 → 99zzz_a11y12 → 99zzz_fx13 → 99zzzzzz_r4b |
 | `drawMap` | 09b_hud.js | 5 | 77_r2 → 99y_nav11 → 99zzzzzzz_mmic16 → 99zzzzzzzzzzzzz_kale21 → 30_son |
 | `updatePad` | 11_pad.js | 5 | 79_input → 99zzz_v12 → 99zzzzzz_fix16 → 99zzzzzz_fix16 → 99zzzzzzzzzzz_net25 |
-| `updateCamera` | 03_engine.js | 5 | 87_portrait → 90_flow10 → 99zzz_di15f → 99zzzzzz_up19 → 99zzzzzzzzzzzzzz_intro27 |
 | `closePanel` | 09_ui.js | 5 | 99c_wpboss10 → 99zzz_v12 → 99zzzzz_inv14 → 99zzzzzz_r3 → 99zzzzzzzzzzzz_ux26 |
 | `uEffOf` | 07d_extra.js | 4 | 13_content → 15_big → 77_r2 → 99zzzzzzzzzzz_cmb25 |
 | `updateEnemies` | 07_combat.js | 4 | 13_content → 34_mobclean → 76_r1 → 99zzzzzz_on |
@@ -105,6 +105,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `aimTarget` | 07_combat.js | 4 | 56_flow → 60_final → 80_mobile → 99zzz_di15b |
 | `tele` | 07_combat.js | 4 | 61_v15 → 99zzz_fx13 → 99zzzzzz_r2 → 99zzzzzz_r2 |
 | `spawnZone` | 07_combat.js | 4 | 67_balance → 84_regions2 → 89_perf10 → 99x_bal11 |
+| `previewTick` | 10_main.js | 4 | 73_front → 99zzzzzz_r3 → 28_kayd → 34_v1 |
 | `llPush` | 47_fix.js | 4 | 76_r1 → 80_mobile → 99zzz_di15f → 99zzzzzz_r3 |
 | `sfx` | 01_util.js | 4 | 90_flow10 → 99p_sfx10 → 99zzz_snd12 → 99zzzzzz_r2 |
 | `loadSave` | 10_main.js | 4 | 99i_safe10 → 99w_cls10 → 99zzz_di15f → 99zzzzzzzzzzz_net25 |
@@ -121,7 +122,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `hitstop` | 03_engine.js | 3 | 56_flow → 85_feel → 99zzz_v12 |
 | `goTown` | 10_main.js | 3 | 59_music → 78_r3 → 99zzz_end12 |
 | `sparks` | 03_engine.js | 3 | 60_final → 70_perf → 99_vfx10 |
-| `previewTick` | 10_main.js | 3 | 73_front → 99zzzzzz_r3 → 28_kayd |
 | `netPS` | 12_net.js | 3 | 86_net10 → 99q_netfx10 → 99zzzzzzzzzzz_rk18 |
 | `proStart10` | 99k_prolog10.js | 3 | 99p_sfx10 → 99zzz_content12 → 99zzz_v12 |
 | `bcast` | 12_net.js | 3 | 99q_netfx10 → 99zzzzzzzzzz_net18 → 99zzzzzzzzzzz_rk18 |

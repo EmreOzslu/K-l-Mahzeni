@@ -243,3 +243,4 @@
 | `x/29_halk.js` | x29 · Kale halkı (motor): 71 sakin, evleri, kale saatine bağlı günlük program, anlamlı işler, Han müdavimleri, konuşma kartı | 36 |
 | `x/29_halk_veri.js` | x29 · Kale halkı: veri (motor 29_halk.js). Arka plan: docs/fikir/HIKAYE_KUYU.md | 46 |
 | `x/30_son.js` | SON30 · açık kalan küçük işler | 2 |
+| `x/34_v1.js` | V1 · Canlı Dünya: yaratma vitrini, kamera dili, efsanevi/mitik düşüş imzası | 7 |
