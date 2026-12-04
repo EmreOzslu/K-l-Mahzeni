@@ -1739,6 +1739,17 @@ body.ml17 #alfa{visibility:hidden}
 .y18c .y18t b{text-shadow:0 1px 4px #000}
 .y18c .y20r,.y18c p,.y18c li{color:#f4e6cc;text-shadow:0 1px 3px #000,0 0 5px #000;font-size:11px;background:rgba(0,0,0,.55);border-radius:4px;padding:1px 3px}
 .y18c img{filter:saturate(.7) brightness(.7)}.y18c.on img,.y18c.av img{filter:saturate(.9) brightness(.85)}
+/* Y21: Yükseliş seçim kartlarında açıklama kartın dışına taşmasın; görsel üstte, yazı altta kendi alanında */
+.y18pick .y18c{aspect-ratio:auto;min-height:0;height:auto;overflow:visible;justify-content:flex-start}
+.y18pick .y18c img{position:relative;inset:auto;height:auto;aspect-ratio:2/3;max-height:58vh;width:100%;object-fit:cover;display:block}
+.y18pick .y18c .y18t{position:relative;background:rgba(10,7,4,.97);padding:8px 10px 10px}
+.y18pick .y18c .y18t b{font-size:14px}.y18pick .y18c .y18t small{font-size:11.5px}
+.y18pick .y18c>.btn,.y18pick .y18c>em{margin:6px 10px 10px}
+.y18c .y18t{z-index:2}.y18c img{z-index:0}
+/* Y21b: tüm Yükseliş kartlarında açıklama kesilmesin (ağaç görünümü dahil) */
+.y18c{aspect-ratio:auto;height:auto;overflow:visible;justify-content:flex-start}
+.y18c img{position:relative;inset:auto;height:auto;aspect-ratio:2/3;max-height:52vh;width:100%;object-fit:cover;display:block}
+.y18c .y18t{position:relative;background:rgba(10,7,4,.97);padding:8px 8px 10px}
 
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
