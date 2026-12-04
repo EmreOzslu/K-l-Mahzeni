@@ -235,3 +235,5 @@
 | `x/28_sakin.js` | x28 · Sakin savaş (mobil): yer halkaları ince ve yarı saydam, ekranı kapatmasın | 0 |
 | `x/28_soz.js` | x28 · Kasabanın sesi (motor): halk birbiriyle konuşur, yan hikâyeler ziyaret ziyaret ilerler; okuma süresi metin uzunluğuna göre | 7 |
 | `x/28_soz_veri.js` | x28 · Kasabanın sesi: yan hikâyeler, sohbetler, replikler (yalnız veri; motor 28_soz.js) | 28 |
+| `x/29_halk.js` | x29 · Kale halkı (motor): 71 sakin, evleri, kale saatine bağlı günlük program, anlamlı işler, Han müdavimleri, konuşma kartı | 36 |
+| `x/29_halk_veri.js` | x29 · Kale halkı: veri (motor 29_halk.js). Arka plan: docs/fikir/HIKAYE_KUYU.md | 46 |
