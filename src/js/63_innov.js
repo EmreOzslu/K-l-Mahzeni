@@ -7,7 +7,7 @@ function ghostVis(on){try{P.rig.root.traverse(m=>{if(m.material&&!m.userData.own
 {const _pd=playerDie;playerDie=function(){if(!P.dead&&!GHZ5&&Z&&Z.kind==='dungeon'&&!Z.sw&&!(typeof SFR!=='undefined'&&SFR)&&!(NET&&NET.on)&&MODE==='play'){Z.sw=1;GHZ5={t:6,pd:_pd};P.hp=1;P.es=0;P.ifr=6.3;ghostVis(true);sfx('phase');shake(.5);SLOW=Math.max(SLOW||0,.5);
   inv5Toast('İKİNCİ NEFES','6 saniye içinde bir düşman öldür · geri dön','#7fe0ff');return;}if(GHZ5)return;return _pd.apply(this,arguments);};}
 XTICK.push(dt=>{if(!GHZ5)return;GHZ5.t-=dt;P.hp=Math.max(1,Math.min(P.hp,1));P.ifr=Math.max(P.ifr,.2);let h=document.getElementById('gh5');if(!h){h=document.createElement('div');h.id='gh5';document.body.appendChild(h);}h.textContent='HAYALET · '+GHZ5.t.toFixed(1)+' sn';
- if(GHZ5.t<=0){const pd=GHZ5.pd;GHZ5=null;h.remove();ghostVis(false);P.ifr=0;P.hp=0;pd();}});
+ if(GHZ5.t<=0){const pd=GHZ5.pd;GHZ5=null;h.remove();ghostVis(false);P.ifr=0;P.hp=0;playerDie();}});
 {const _dh=dealHit;dealHit=function(e,s,m,o){if(GHZ5)m=(m||1)*.35;return _dh.call(this,e,s,m,o);};}
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);if(was&&GHZ5&&!e.summon){GHZ5=null;const h=document.getElementById('gh5');if(h)h.remove();ghostVis(false);P.hp=ST.maxHp*.3;P.ifr=1.5;
  ringFx(P.x,P.z,0x7fe0ff,.4,6,.8);flashFx(P.x,1.2,P.z,0xbfffff,3,.5);sfx('lvl');hitstop(.1);inv5Toast('GERİ DÖNDÜN','%30 can','#5fef6a');}return r;};}

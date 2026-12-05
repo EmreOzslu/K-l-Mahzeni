@@ -3,3 +3,5 @@ body.mob:has(#dlg.on) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-even
 body.dun60 #kmver{display:none!important}
 /* orta-üst kart sırası (60_ilk.js Q60) */
 .q60{visibility:hidden!important;pointer-events:none!important}
+/* Günlük Mühür, seçim kartı (boon/kapı) ya da ölüm ekranı açıkken bekler; onlar kapanınca görünür */
+body:has(#boonO:not(.hide)) #dly5,body:has(#rcO:not(.hide)) #dly5,body:has(#deadO:not(.hide)) #dly5{visibility:hidden!important;pointer-events:none!important}
