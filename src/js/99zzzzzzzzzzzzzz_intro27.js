@@ -166,7 +166,7 @@ function chap27(n,t,sub){const e=moEl27('ch');if(!n){e.className='ch';return;}co
 /* rota haritası: liman → kale; kesik çizgi geminin yol aldığı kadar çizilir */
 function route27(on){const e=moEl27('rt',`<svg viewBox="0 0 200 92"><path class="sea" d="M6 70 C 40 20, 90 84, 130 44 S 180 26, 194 30"/><path class="go" pathLength="1" d="M6 70 C 40 20, 90 84, 130 44 S 180 26, 194 30"/><circle class="sh" r="3.2"/><g class="cp" transform="translate(178 74)"><circle r="9"/><path d="M0-12 L2.4 0 L0 12 L-2.4 0Z"/></g></svg><small><b>${ti27('Liman','Port')}</b><span>${ti27('Kül Kalesi','Ash Keep')}</span></small>`);
  if(!on){e.classList.remove('in');IN27.rt=0;return;}IN27.rt=1;e.classList.add('in');if(on===2)e.classList.add('near');}
-function moTick27(){if(!IN27.rt)return;const e=document.querySelector('#cin27 .rt');if(!e)return;const k=Math.min(1,(IN27.sail||0)/SAIL27),q=1-Math.pow(1-k,2.4);
+function moTick27(){if(!IN27.rt)return;const tn=performance.now();if(tn-(IN27.rtT||0)<110)return;IN27.rtT=tn;/* 9 Hz yeter: DOM/SVG her karede yazılmaz */const e=document.querySelector('#cin27 .rt');if(!e)return;const k=Math.min(1,(IN27.sail||0)/SAIL27),q=1-Math.pow(1-k,2.4);
  if(!IN27.rp){IN27.rp=e.querySelector('path.go');IN27.rs=e.querySelector('circle.sh');IN27.rc=e.querySelector('g.cp');}
  if(Math.abs(q-(IN27.rq||-1))<.002)return;IN27.rq=q;IN27.rp.style.strokeDashoffset=String(1-q);
  try{const P2=IN27.rp.getPointAtLength(q*IN27.rp.getTotalLength());IN27.rs.setAttribute('cx',P2.x.toFixed(1));IN27.rs.setAttribute('cy',P2.y.toFixed(1));}catch(_){}

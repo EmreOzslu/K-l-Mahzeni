@@ -1,0 +1,45 @@
+/* ===== 64 · Yüksek yenileme (90/120 Hz) + derleme takılması önlemi =====
+   1) Ekranın yenileme hızı ölçülür (ham rAF aralıklarının ortancası). "Oto": ekran ≥ 85 Hz ve cihaz düşük profilde değilse hedef 90, yoksa 60.
+      Elle: 60 · 90 · 120. Kare sınırlayıcı (69_fps) FGOV.hz'i okur.
+   2) Kayıpsız geri düşüş: hedef 60'ın üstündeyken kareler 2,4 sn boyunca hedefin %93'ünün altında kalırsa kalite DÜŞMEZ, hedef 60'a iner
+      (kalite yöneticisi yalnız 60'ın altında devreye girer). Oto'da en çok 2 kez, 75 sn arayla yeniden denenir; titreşim olmaz.
+   3) three.js her shader derlemesinde hata günlüğünü senkron okur (getProgramInfoLog) → yeni malzeme ilk görüldüğünde GPU beklenir, kare takılır.
+      Yayında kapalı; QA (webdriver) ve ?dbg ile açık kalır ki shader hataları yakalansın. */
+const HZ64={disp:60,d:[],tgt:60,low:0,fall:0,tryT:0,last:0,meas:0};
+try{if(!navigator.webdriver&&!/[?&]dbg\b/.test(location.search))renderer.debug.checkShaderErrors=false;}catch(e){}
+function hzPick64(){const s=SET.hz64||'oto';let t;
+ if(s==='oto')t=(HZ64.disp>=85&&!LOW&&!SET.bat&&!SET.bat14&&HZ64.fall<2)?90:60;else t=HZ64.fall>=2?60:(+s||60);
+ if(t!==HZ64.tgt){HZ64.tgt=t;HZ64.low=0;}FGOV.hz=HZ64.tgt;FGOV.next=0;}
+/* ham rAF aralıkları: kare sınırlayıcının dışında, en dış sarmalayıcıda */
+{const _l=loop;loop=function(now){const d=now-HZ64.last;HZ64.last=now;
+  if(HZ64.meas<90&&d>4&&d<40){HZ64.d.push(d);if(++HZ64.meas===90){const a=HZ64.d.sort((x,y)=>x-y),m=a[45],hz=1000/m;
+    HZ64.disp=hz>=135?144:hz>=110?120:hz>=85?90:60;HZ64.d=[];hzPick64();}}
+  return _l.apply(this,arguments);};}
+/* hedef tutmuyorsa 60'a in (kalite korunur); Oto'da sonra bir kez daha dene */
+setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden)return;const now=performance.now();if(now<FGOV.grace||!FGOV.hz)return;
+ const fps=1000/FGOV.ema;
+ if(FGOV.hz>60){if(fps<FGOV.hz*.93){if(++HZ64.low>=6){HZ64.fall++;HZ64.tryT=now+75000;FGOV.hz=HZ64.tgt=60;FGOV.next=0;HZ64.low=0;}}else HZ64.low=0;}
+ else if((SET.hz64||'oto')!=='60'&&HZ64.fall&&HZ64.fall<2&&now>HZ64.tryT&&FGOV.lv===0&&fps>=59.5){HZ64.tgt=0;hzPick64();}},400);
+/* sekme dönüşü / ekran değişimi (harici monitör): yeniden ölç */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){HZ64.meas=0;HZ64.d=[];}});
+/* Ayarlar → Oyun: kare hızı hedefi */
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.hz64'))return r;
+ const d=document.createElement('div');d.className='clw hz64';d.dataset.t14='oyun';const O=[['oto','Oto'],['60','60'],['90','90'],['120','120']];
+ const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef. Oto: 90 Hz+ ekranda 90'a çıkar; tutturamazsa görüntüyü bozmadan 60'a iner.</small>`;};
+ d.innerHTML=f();d.onclick=ev=>{const t=ev.target.closest('[data-hz]');if(!t)return;SET.hz64=t.dataset.hz;saveSet();HZ64.fall=0;HZ64.tgt=0;hzPick64();d.innerHTML=f();};
+ const p=b.querySelector('.bat14');if(p)p.after(d);else{const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}}catch(e){}return r;};}
+/* ===== tek geçişli çift yüz ·
+   three r147 yarı saydam + DoubleSide malzemeyi her karede İKİ geçişte çizer ve her geçişte side'ı değiştirip needsUpdate=true yapar
+   (ölçüm, 60 düşmanlı savaş: karede ~25 nesne → 50 çizim, 50 program doğrulaması, saydam piksel iki kez).
+   Işıksız (MeshBasic) malzemede, sıranın görüntüyü değiştirmediği durumlarda (eklemeli harmanlama ya da düz geometri, derinlik yazmadan)
+   malzeme FrontSide'a alınır ve ayıklama kapatılır: iki yüz tek geçişte, tek çizimde çizilir. Görüntü aynıdır (ışık yok, sıra fark etmez). */
+const DS64={on:1,n:0,t:0,seen:new WeakSet()};
+/* state.disable önbelleği de günceller: sonraki FrontSide malzemede three ayıklamayı kendisi geri açar */
+try{const st=renderer.state,_sm=st.setMaterial;st.setMaterial=function(m){_sm.apply(this,arguments);if(m&&m.userData&&m.userData.ds64)st.disable(2884);};}catch(e){DS64.on=0;}
+function flat64(g){try{if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,x=b.max.x-b.min.x,y=b.max.y-b.min.y,z=b.max.z-b.min.z,M=Math.max(x,y,z);return M>0&&Math.min(x,y,z)<M*.002;}catch(e){return false;}}
+function ds64(m,g){if(DS64.seen.has(m))return;DS64.seen.add(m);
+ if(!m.transparent||!m.isMeshBasicMaterial||m.userData.keep2)return;
+ if(m.blending===THREE.AdditiveBlending||(m.depthWrite===false&&flat64(g))){m.userData.ds64=1;m.side=THREE.FrontSide;m.needsUpdate=true;DS64.n++;}}
+/* three, iki geçiş kararından hemen önce onBeforeRender'ı çağırır: malzeme ilk çiziminde tek geçişe alınır (kısa ömürlü efektler dahil).
+   Kendi onBeforeRender'ı olan nesneler etkilenmez. Kare başına maliyet: çizilen nesne başına bir karşılaştırma. */
+if(DS64.on){THREE.Object3D.prototype.onBeforeRender=function(r,sc,c,g,m){if(m&&m.side===2)ds64(m,g);};}
