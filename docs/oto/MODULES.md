@@ -259,3 +259,4 @@
 | `x/40_dyz.js` | DYZ40 · Düşman yapay zekâsı, vuruş stilleri ve nekromant minyonları | 14 |
 | `x/41_thyra.js` | GÖMÜLÜ SES: Rehber Thyra (ElevenLabs eleven_v4, ses "Kardelen"; giriş sinematiği 99zzz…_intro27). Web derlemesinde assets/snd/ dosyalarına taşınır | 564 |
 | `x/42_yuks.js` | YUKS42 · Yükseliş: tüm güç ilerlemesi tek çatı altında | 10 |
+| `x/43_bolum.js` | BOLUM43 · Bölüm kilidi: sonraki bölüm, bu bölümün 25. kat muhafızı yenilince açılır | 3 |
