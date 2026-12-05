@@ -166,7 +166,7 @@
 | `99z_boss11.js` | Alfa 1.1 · Destansı patron savaşları: sinematik giriş (sinema bantları, ağır çekim, isim kartı), 3–4 faz, faz geçişinde şok halkaları, | 2 |
 | `99zz_econ11.js` | Alfa 1.1 · Para deflasyonu %99: iç ekonomi (gelir/gider oranları, denge) aynen korunur, oyuncunun gördüğü her altın miktarı 100'e bölünür. | 2 |
 | `99zz_items11.js` | Alfa 1.1 · Eşya çeşitliliği ×4: her taban eşyanın 3 üst kademe türevi (Kadim / Kararmış / Külden Dövülme) ve her benzersizin 3 "yankı" türevi | 1 |
-| `99zz_perf11.js` | Alfa 1.1 · 60 FPS korumaları: mobilde etiket güncellemesi 30 Hz; patron kül yağmurunda en fazla 14 uyarı halkası; co-op dalgaları eşzamanlı düşman tavanını aşmaz | 0 |
+| `99zz_perf11.js` | Alfa 1.1 · 60 FPS korumaları: mobilde etiket güncellemesi 30 Hz; patron kül yağmurunda en fazla 14 uyarı halkası; co-op dalgaları eşzamanlı düşman tavanını aşmaz | 1 |
 | `99zzz_a11y12.js` | Alfa 1.2 · Erişilebilirlik, tuş atama, dokunmatik ergonomi, bölüm kontrol noktası, kayıt şeması göçü, destekçi düşman rolü | 9 |
 | `99zzz_bal12.js` | Alfa 1.2 · Denge düzeltmeleri (denetim betiğiyle ölçüldü) | 1 |
 | `99zzz_base11.js` | Alfa 1.2 · ÜS (Ocak) · 1. aşama — yalnız açık dünyada, zindanda yok | 24 |
@@ -229,7 +229,7 @@
 | `99zzzzzzzzzzzz_ux26.js` | UX26 · Kullanım kolaylığı (8 büyük iyileştirme) | 16 |
 | `99zzzzzzzzzzzzz_kale21.js` | KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (sondaj kulesi + kafes asansör = mahzene iniş), çevresinde | 50 |
 | `99zzzzzzzzzzzzzz_gate27.js` | GATE27 · Alfa 1.4 · İlk 30 dakika: sistemler seviyeyle açılır | 8 |
-| `99zzzzzzzzzzzzzz_intro27.js` | INTRO27 · Alfa 1.4 · Prolog yerine oyun içi giriş sinematiği | 18 |
+| `99zzzzzzzzzzzzzz_intro27.js` | INTRO27 · Alfa 1.4 → yönetmen kurgusu · oyun içi giriş sinematiği | 33 |
 | `99zzzzzzzzzzzzzz_olcum27.js` | OLCUM27 · Alfa 1.4 · Gerçek cihaz ölçüm rutini | 1 |
 | `99zzzzzzzzzzzzzzz_fix28.js` | FIX28 · Online parti mahzene inemiyordu | 3 |
 
@@ -257,3 +257,4 @@
 | `x/38_suslem.js` | SÜSLEM38 · Eşya süslemeleri ×6: eşya × sınıf × 48 yükseliş yolu, nadirlikle destanlaşır (prosedürel) | 12 |
 | `x/39_arena.js` | ARENA39 · Alfa 1.5 · çok oyunculu kararlılık | 3 |
 | `x/40_dyz.js` | DYZ40 · Düşman yapay zekâsı, vuruş stilleri ve nekromant minyonları | 14 |
+| `x/41_thyra.js` | GÖMÜLÜ SES: Rehber Thyra (ElevenLabs eleven_v4, ses "Kardelen"; giriş sinematiği 99zzz…_intro27). Web derlemesinde assets/snd/ dosyalarına taşınır | 564 |
