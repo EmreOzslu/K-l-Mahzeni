@@ -251,3 +251,4 @@
 | `x/35_anim.js` | V1-04/05/07 · Animasyon paketi (prosedürel, hazır klip yok) | 6 |
 | `x/35_gear.js` | V1-03/17 · Ekipman görünür: kuşanılan parça nadirliğine göre kahraman siluetini değiştirir | 3 |
 | `x/35_town.js` | V1-14 · Kasaba sakinleri: piyon yerine insan silueti + iş döngüleri (prosedürel) | 5 |
+| `x/36_dyz.js` | DYZ36 · Düşman yapay zekâsı, vuruş stilleri ve nekromant minyonları | 14 |
