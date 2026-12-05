@@ -1850,6 +1850,26 @@ body.pan14 #halk29,body.pnlo10 #halk29,body.cin27 #halk29{display:none!important
 .yr42 p.yz42{color:#9fc8d8}
 .yr42 p b{color:#c8b090;font-weight:700}
 
+/* DUZ45 · mobil HUD çakışmaları (tools/hud.py: 7 kalıcı → 0)
+   1) Konuşma kutusu (#dlg) yatayda mini harita sütununa taşıyordu (küçük Android: 8 px): genişlik iki yandaki sütunlar düşülerek sınırlanır.
+   2) Konuşma sürerken "İlk adımlar" kartı (#tut25) aynı bantta kalıyordu: konuşma açıkken kart solar, bitince geri gelir.
+   3) Dikeyde konuşma kutusu mini harita + ganimet satırının altına iner, tam genişlik.
+   4) Dikeyde bölge satırı (#ml17) sol üst sayaçların (#xhud2) üstüne biniyordu: sağa yaslı, kısa, taşanı üç nokta. */
+body.mob #dlg{width:min(430px,calc(100vw - 380px))!important;max-width:none!important;min-width:240px}
+#tut25{transition:opacity .2s}
+body:has(#dlg.on) #tut25{opacity:0!important;pointer-events:none!important}
+@media (orientation:portrait){
+ body.mob #dlg{top:calc(146px + env(safe-area-inset-top))!important;width:calc(100vw - 24px)!important;min-width:0}
+ body.mob #ml17{left:auto!important;right:4px!important;max-width:calc(100vw - 222px)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* 5) Kayıt simgesi (#sv16) her kayıtta mini haritanın içinde yanıp sönüyordu: sol üst sütuna, menü düğmesinin yanına */
+#sv16{right:auto!important;left:calc(94px + env(safe-area-inset-left))!important;top:calc(104px + env(safe-area-inset-top))!important}
+body.mob #sv16{left:calc(54px + env(safe-area-inset-left))!important;top:calc(84px + env(safe-area-inset-top))!important}
+/* 6) Panel kapat (✕) order:99 yüzünden sekmeli her panelde (Efsun, Derinlik, Yükseliş, Sezon…) sekme satırının ALTINA, kendi satırına düşüyordu
+      (mobil yatayda ~50 px boşa). Başlık satırının sağ ucunda, altının yanında kalır. */
+#panel .ph #pClose{order:3!important;margin-left:0}
+#panel .ph #pGold{margin-left:auto}
+
 /* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
 body.mob:has(#dlg.on) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 body.dun60 #kmver{display:none!important}
