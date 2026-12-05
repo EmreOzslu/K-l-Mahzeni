@@ -1853,6 +1853,18 @@ body.pan14 #halk29,body.pnlo10 #halk29,body.cin27 #halk29{display:none!important
 /* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
 body.mob:has(#dlg.on) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 body.dun60 #kmver{display:none!important}
+/* orta-üst kart sırası (60_ilk.js Q60) */
+.q60{visibility:hidden!important;pointer-events:none!important}
+
+/* DEFTER61 · telefonda menü kartları tek satır; aramada açıklama geri gelir */
+:is(body.mob,body.sm26) .hg26{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:6px!important}
+:is(body.mob,body.sm26) .hk26{grid-template-columns:26px 1fr!important;padding:7px 8px!important;min-height:40px;align-items:center}
+:is(body.mob,body.sm26) .hk26 i{font-size:18px!important;grid-row:1!important}
+:is(body.mob,body.sm26) .hk26 b{font-size:13px!important;line-height:1.15}
+:is(body.mob,body.sm26) .hk26 small{display:none}
+:is(body.mob,body.sm26) #pBody:has(#hq26:not(:placeholder-shown)) .hk26 small{display:block;grid-column:1/-1}
+:is(body.mob,body.sm26) .hk26 small u{display:inline}
+.rec61 .ht26{color:#7fe0ff}
 
 /* busy-clarke 42d4a56 (R3) + e2f7a4d (R4 C46) */
 /* ================= R3 · Arayüz cilası =================
@@ -23956,6 +23968,34 @@ function gateLvl60(){/* çağıran bekleyen tanıtım: sezon tanıtımı kmnew/s
 {const _i=intro27Start;intro27Start=function(){try{IN27.sk60=0;}catch(e){}return _i.apply(this,arguments);};}
 /* kale/zindan gövde sınıfı (CSS bağlamı); yalnız değişince yazılır */
 let ZK60='';XTICK.push(()=>{const k=!Z?'':Z.kind==='town'?'town':'dun';if(k===ZK60)return;ZK60=k;document.body.classList.toggle('town60',k==='town');document.body.classList.toggle('dun60',k==='dun');});
+/* Orta-üst kart sırası: konuşma, "yeni açıldı", başarım, ipucu ve eğitim kartı aynı bölgede üst üste biniyordu (ölçüm: üç kart
+   sahneyi örtüyordu). Aynı anda yalnız biri görünür; sıradaki, öndeki kaybolunca çıkar. Geçici kartlar kalıcı eğitim kartının önündedir.
+   İpucu gizli beklediyse göründüğü an 6 sn yeniden sayar. 5 Hz denetim, DOM'a yalnız değişince yazılır. */
+const Q60=['#dlg.on','#gate27','.achT','.ach5','#xtip.on','#tut25'];let QT60=0,QV60=null;
+function qVis60(el){if(!el||!el.isConnected)return false;const cs=getComputedStyle(el);return cs.display!=='none'&&(el.classList.contains('q60')||cs.visibility!=='hidden')&&+cs.opacity>.02;}
+XTICK.push(dt=>{QT60-=dt;if(QT60>0)return;QT60=.2;try{let shown=null;
+ for(const s of Q60){const el=document.querySelector(s);if(!el)continue;const q=el.classList.contains('q60');const v=qVis60(el);
+  if(!shown&&v){shown=el;if(q){el.classList.remove('q60');if(el.id==='xtip'){clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),6000);}}continue;}
+  if(v&&!q)el.classList.add('q60');else if(!v&&q)el.classList.remove('q60');}
+ QV60=shown;}catch(e){}});
+
+/* ===== DEFTER61 · Kapalı Beta 1 · Kale Defteri: menü kompakt ve hızlı =====
+   Menü 30 giriş; telefonda bir ekrana 7 kart sığıyordu ve "Sezon 1" ile "Sezon" iki ayrı, ayırt edilemeyen girişti.
+   • Son açtıkların: en çok 4 giriş, aramada gizlenir (yerel tercih km_rec61; oyun kaydına girmez).
+   • Telefonda kartlar tek satır (simge + ad, açıklama yalnız aramada) → 30 giriş yaklaşık iki ekranda.
+   • Sezon girişleri adlandırıldı: "Sezon rehberi" (kural ve hikâye) · "Sezon yolu" (adımlar ve kırıntı tüccarı).
+   Mekanik, kayıt alanı, panel içi akış değişmez; yalnız menü sunumu. Karede iş yok. CSS: src/css/61_defter.css */
+const REC61={k:'km_rec61',n:4};
+function recGet61(){try{const a=JSON.parse(localStorage.getItem(REC61.k)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,REC61.n):[];}catch(e){return[];}}
+function recPush61(id){try{const a=recGet61().filter(x=>x!==id);a.unshift(id);localStorage.setItem(REC61.k,JSON.stringify(a.slice(0,REC61.n)));}catch(e){}}
+function hubItem61(id){for(const c of HUB26)for(const it of c[2])if(it[0]===id)return it;return null;}
+try{for(const c of HUB26)for(const it of c[2]){if(it[0]==='x:s1'){it[2]='Sezon rehberi';it[3]='Kül Yağmurları: kural, fırtına, hikâye';}if(it[0]==='s:seas'){it[2]='Sezon yolu';it[3]='Sezon adımları ve kırıntı tüccarı';}}}catch(e){}
+{const _o=hubOpen26;hubOpen26=function(id){try{if(id&&hubItem61(id))recPush61(id);}catch(e){}return _o.apply(this,arguments);};}
+if(XP.hub26){const _h=XP.hub26.html;XP.hub26.html=function(){let h=_h.apply(this,arguments);try{if(HB26.q)return h;
+  const B=badges26();const L=recGet61().map(hubItem61).filter(it=>it&&hubOk26(it[0]));if(!L.length)return h;
+  const row=`<div class="hc26 rec61"><div class="ht26">Son açtıkların</div><div class="hg26">`+L.map(([id,ic,n,d])=>{const lock=id.startsWith('s:')&&Z!==TOWN,b=B[id]||0;
+   return `<button type="button" class="hk26${lock?' lk':''}" data-hub26="${id}"><i>${ic}</i><b>${n}${b?`<em>${b}</em>`:''}</b><small>${d}${lock?' · <u>Kalede</u>':''}</small></button>`;}).join('')+'</div></div>';
+  const i=h.indexOf('>');if(h.startsWith('<input')&&i>0)h=h.slice(0,i+1)+row+h.slice(i+1);}catch(e){}return h;};}
 
 })();
 </script>

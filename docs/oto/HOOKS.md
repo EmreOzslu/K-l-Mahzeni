@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-259 fonksiyon sarılıyor, toplam 991 sarmalayıcı.
+262 fonksiyon sarılıyor, toplam 995 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -131,6 +131,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `proStart10` | 99k_prolog10.js | 3 | 99p_sfx10 → 99zzz_content12 → 99zzz_v12 |
 | `bcast` | 12_net.js | 3 | 99q_netfx10 → 99zzzzzzzzzz_net18 → 99zzzzzzzzzzz_rk18 |
 | `openX` | 13_content.js | 3 | 99zzz_v12 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 |
+| `hubOpen26` | 99zzzzzzzzzzzz_ux26.js | 3 | 99zzzzzzzzzzzzzz_gate27 → 42_yuks → 61_defter |
 | `heroBuild` | 23_hero.js | 3 | 35_gear → 36_zirh → 38_suslem |
 | `uCast` | 07d_extra.js | 2 | 13_content → 15_big |
 | `skillsHTML` | 09_ui.js | 2 | 13_content → 39_wave3 |
@@ -180,7 +181,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `dthRecap` | 55_qol.js | 2 | 99zzzzzz_r4b → 99zzzzzzzzzzz_cmb25 |
 | `pasHTML` | 09_ui.js | 2 | 99zzzzzz_yol18 → 43_bolum |
 | `drwItems10` | 99n_drawer10.js | 2 | 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzzz_ux26 |
-| `hubOpen26` | 99zzzzzzzzzzzz_ux26.js | 2 | 99zzzzzzzzzzzzzz_gate27 → 42_yuks |
 | `barkLine10` | 98_town10.js | 2 | 28_soz → 29_halk |
 | `tlStep10` | 98_town10.js | 2 | 29_halk → 35_town |
 | `buildPlayerRig` | 10_main.js | 2 | 37_imza → 37_imza |
@@ -311,3 +311,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `midArena` | 20_mid.js | 1 | 45_duzelt |
 | `itemValue` | 05_items.js | 1 | 47_cimri |
 | `dropCur` | 08_events.js | 1 | 47_cimri |
+| `busy14` | 99zzzz_set14.js | 1 | 60_ilk |
+| `skip27` | 99zzzzzzzzzzzzzz_intro27.js | 1 | 60_ilk |
+| `intro27Start` | 99zzzzzzzzzzzzzz_intro27.js | 1 | 60_ilk |
