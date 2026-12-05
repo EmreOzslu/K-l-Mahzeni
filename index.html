@@ -21557,7 +21557,46 @@ function ship27(z){if(IN27.ship&&IN27.ship.parent)return IN27.ship;const M=mats2
  /* rıhtım: iskele tahtası */
  const Q=new Bag21();Q.box(DOCK27.qx,.18,DOCK27.qz+.9,1.0,.08,2.0,0x4a3826);Q.build(M.wood,z.group);return g;}
 /* ---------- rehber ---------- */
-function guide27(z,x,y){if(IN27.guide&&IN27.guide.root.parent)return IN27.guide;const r=buildRig({rig:'hum',col:0x3e5a5a,skin:0xc8a07a,eye:0x222222,pads:null,cloak:0x2a3a3a,hood:null,wpn:null});
+/* Thyra'nın görünümü: liman rehberi bir kadın. Genel 'hum' iskeletinin üstüne giydirme (yalnız sinematikte var; ~40 küçük parça, ışık yok):
+ kızıl-kahve saç + sırtta örgü, kakül, kulakta pirinç küpe; ince yüz çizgisi (burun, dudak); yüksek yakalı açık önlü yağmurluk (arka etek + iki ön kanat),
+ deri korse ve bağcık, krem gömlek yakası; hardal-pas atkı; uzun etek; yüksek çizme; sol elinde pirinç fener (sıcak cam, ışık değil), sağ kalçada çanta ve göğüs kayışı. */
+const TG27={};
+function look27(r){const C=(c,o)=>{const m=mkMat(c,o);r.mats.push(m);return m;},B=c=>new THREE.MeshBasicMaterial({color:c});
+ if(!TG27.skirt){TG27.skirt=new THREE.CylinderGeometry(.21,.34,1,14,1,true);TG27.coat=new THREE.CylinderGeometry(.23,.38,1,14,1,true,Math.PI*.14,Math.PI*1.72);}
+ const coat=C(0x1b2a30),coatD=C(0x121c20),leather=C(0x3a2418),shirt=C(0xd8ccb0),shawl=C(0x7a3a20),hair=C(0x3a1810),skin=r.mats[1]||C(0xc8a07a),lip=C(0x8e4c44),
+  brass=C(0xb08a40,{m:.8,r:.35}),bag=C(0x5a3a22),boot=C(0x1e1510),skirtM=C(0x2e2224,{ds:1}),coatS=C(0x1b2a30,{ds:1});
+ const ch=r.chest,hd=r.head,hp=r.hips;
+ ch.scale.x=.9;ch.scale.z=.92;
+ /* baş: saç, kakül, yan tutamlar, örgü, küpe, burun, dudak */
+ mesh(RG.sph,hair,hd,0,.045,-.03,.19,.19,.2);mesh(RG.box,hair,hd,0,.14,.11,.24,.07,.1).rotation.x=.35;
+ [-1,1].forEach(sd=>{mesh(RG.box,hair,hd,sd*.155,-.06,.0,.05,.2,.12);mesh(RG.sph,brass,hd,sd*.175,-.08,.04,.022);});
+ mesh(RG.box,skin,hd,0,-.025,.175,.04,.06,.05);mesh(RG.box,lip,hd,0,-.1,.165,.07,.022,.03);
+ [[.62,-.2,.075],[.5,-.22,.07],[.38,-.22,.065],[.27,-.21,.06],[.17,-.2,.05]].forEach(([y,z,q])=>mesh(RG.sph,hair,ch,0,y,z,q,q*1.15,q));
+ mesh(RG.box,shawl,ch,0,.11,-.2,.07,.05,.03);/* örgü ucu kurdele */
+ /* boyun, gömlek yakası, atkı */
+ mesh(RG.cyl,skin,ch,0,.66,0,.065,.12,.065);mesh(RG.box,shirt,ch,0,.6,.1,.2,.08,.08);
+ mesh(RG.cyl,shawl,ch,0,.63,0,.16,.08,.14);const tl=mesh(RG.box,shawl,ch,-.1,.42,.16,.08,.3,.03);tl.rotation.z=.12;
+ /* korse, bağcık, büst */
+ mesh(RG.box,leather,ch,0,.24,.135,.34,.36,.05);mesh(RG.box,shirt,ch,0,.26,.163,.018,.3,.012);
+ [-1,1].forEach(sd=>mesh(RG.sph,leather,ch,sd*.075,.4,.11,.085,.075,.07));
+ /* yağmurluk: yüksek yaka, omuzlar, arka etek ve ön kanatlar */
+ [-1,1].forEach(sd=>{const c=mesh(RG.box,coat,ch,sd*.12,.66,-.02,.06,.16,.2);c.rotation.z=sd*.25;mesh(RG.sph,coat,ch,sd*.3,.54,0,.12,.08,.12);
+  const f=mesh(RG.box,coat,ch,sd*.16,.3,.15,.1,.56,.03);f.rotation.z=-sd*.05;});
+ const ct=mesh(TG27.coat,coatS,hp,0,-.3,-.01,1,.78,1);ct.rotation.y=0;
+ /* kollar: yağmurluk kolu ve manşet */
+ [r.armL,r.armR].forEach(a=>{if(!a)return;mesh(RG.box,coat,a,0,-.42,0,.12,.32,.12);mesh(RG.box,coatD,a,0,-.56,0,.135,.06,.135);});
+ /* etek ve çizme */
+ mesh(TG27.skirt,skirtM,hp,0,-.3,0,1,.62,1);
+ [r.legL,r.legR].forEach(l=>{if(!l)return;mesh(RG.box,boot,l,0,-.44,0,.15,.34,.15);mesh(RG.box,boot,l,0,-.6,.04,.15,.07,.24);});
+ /* bel kemeri, çanta ve göğüs kayışı */
+ mesh(RG.box,leather,hp,0,.04,0,.44,.07,.3);const sb=mesh(RG.box,bag,hp,.24,-.12,.06,.09,.16,.18);sb.rotation.y=.2;mesh(RG.box,brass,hp,.29,-.08,.12,.02,.03,.03);
+ const st=mesh(RG.box,leather,ch,0,.3,.165,.04,.78,.012);st.rotation.z=.72;
+ /* fener: sol elde, sıcak cam (ışık eklenmez) */
+ const ln=new THREE.Group();ln.position.set(-.08,-.03,.04);r.handL.add(ln);mesh(RG.cyl,brass,ln,0,-.02,0,.012,.08,.012);
+ mesh(RG.box,brass,ln,0,-.12,0,.1,.025,.1);mesh(RG.box,B(0xffc068),ln,0,-.2,0,.075,.13,.075);mesh(RG.box,brass,ln,0,-.28,0,.11,.03,.11);
+ mesh(RG.cone,brass,ln,0,-.085,0,.07,.06,.07);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>mesh(RG.box,brass,ln,a*.042,-.2,b*.042,.012,.14,.012));
+ r.body.scale.multiplyScalar(.97);return r;}
+function guide27(z,x,y){if(IN27.guide&&IN27.guide.root.parent)return IN27.guide;const r=look27(buildRig({rig:'hum',col:0x1b2a30,skin:0xc8a07a,eye:0x1a1210,pads:null,cloak:null,hood:null,wpn:null,boots:0x1e1510}));
  r.root.position.set(x,0,y);r.root.userData.k21=1;r.root.userData.dyn17=1;z.group.add(r.root);z.anim.push({t:'npc',r});IN27.guide=r;return r;}
 function gWalk27(x,y){const r=IN27.guide;if(!r)return;IN27.trail=[[r.root.position.x,r.root.position.z]];IN27.gx=x;IN27.gz=y;const p=r.root.position;try{IN27.path=astar(p.x,p.z,x,y);}catch(_){IN27.path=null;}IN27.pi=0;if(!IN27.path||!IN27.path.length)IN27.path=[{x,z:y}];}
 function gTick27(dt){const r=IN27.guide;if(!r)return;const p=r.root.position,L=IN27.path;r.root.position.y=IN27.gy||0;
