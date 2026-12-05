@@ -19,6 +19,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 3. Kodu bul: `python3 tools/kx.py d killEnemy` (tanım + tüm sarmalayıcılar), `python3 tools/kx.py g 'desen' [-f dosya] [-w 60]` (kesik bağlamlı arama).
 4. Satırı oku: `python3 tools/kx.py s src/js/07_combat.js:204@1500` (satırın o ofsetten 600 karakterlik dilimi, `;` ile bölünmüş).
 5. HUD/CSS işinde bitirmeden önce `python3 tools/hud.py` (7 ekran boyutunda çakışma testi; kalıcı çakışma 0 olmalı).
+   Tuş/dokunma işinde ayrıca `python3 tools/tik.py` (4 ekran × kasaba/zindan/paneller: üstü başka elemanla kapanan tuş 0 olmalı; `TIK_SMALL=1` küçük dokunma hedeflerini listeler). Oyunda `msg()` ekrana değil `llPush` → `#lootlog`a yazar (48_ui2).
 6. Bitir: `tools/ship.sh "Türkçe mesaj"` (derle + kontrol + hızlı QA + commit + `sync.sh` ile main'i al + dala ve main'e push). Belge/araç işinde `--noqa`, büyük işte `--full`.
    Ortak yazar satırı: `KM_COAUTHOR="Claude <Model> <noreply@anthropic.com>" KM_SESSION=<oturum url> tools/ship.sh "…"` (sistemin verdiği satırları kullan).
 
