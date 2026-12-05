@@ -262,3 +262,4 @@
 | `x/43_bolum.js` | BOLUM43 · Bölüm kilidi: sonraki bölüm, bu bölümün 25. kat muhafızı yenilince açılır | 3 |
 | `x/44_akis.js` | AKIŞ44 · Gelişim akışı: dünya kademesi süresi, ganimet ekonomisi, mitik/ilahi, rütbe + itibar | 8 |
 | `x/45_duzelt.js` | DUZ45 · Hata düzeltmeleri (Aralık 2026 turu) | 2 |
+| `x/46_genis.js` | GENIS46 · Geniş mahzenler: dar koridor ve labirent hissi azaltılır | 3 |
