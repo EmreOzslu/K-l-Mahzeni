@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-247 fonksiyon sarılıyor, toplam 954 sarmalayıcı.
+248 fonksiyon sarılıyor, toplam 958 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -40,7 +40,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 |---|---|
 | `cost` | yolk20 (0, 99zzzzzz_yolk20) |
 | `die` | yolk20 (0, 99zzzzzz_yolk20) |
-| `enemies` | up19 (0, 99zzzzzz_up19) |
+| `enemies` | up19 (0, 99zzzzzz_up19) → dyz39 (0, 39_dyz) |
 | `hit` | yolk20 (0, 99zzzzzz_yolk20) → an35 (0, 35_anim) → denge36 (0, 36_denge) |
 | `hurt` | yolk20 (0, 99zzzzzz_yolk20) |
 | `kill` | yol18 (0, 99zzzzzz_yol18) → yolk20 (0, 99zzzzzz_yolk20) → kamera34 (0, 34_v1) → denge36 (0, 36_denge) |
@@ -63,8 +63,8 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `animRig` | 04_rig.js | 24 | 23_hero → 64_anim → 70_perf → 77_r2 → 88_look → 91_rig10 → 93_anim10 → 94_grip10 → 98_town10 → 98_town10 → 99p_sfx10 → 99q_netfx10 → 99x_bal11 → 99zzz_body12 → 99zzzzz_grip15 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 99zzzzzz_r2 → 99zzzzzz_y16 → 99zzzzzzz_cls17 → 99zzzzzzz_cls17 → 99zzzzzzz_dus35 → 99zzzzzzzzzz_pose24 → 99zzzzzzzzzzzzz_kale21 |
 | `switchZone` | 10_main.js | 21 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_di15d → 99zzz_perf12 → 99zzz_rk17 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzz_fix16 → 99zzzzzzz_fps17 → 99zzzzzzz_fps17 → 99zzzzzzzz_fx18 → 99zzzzzzzzz_ui18 → 99zzzzzzzzzzz_rk18 → 99zzzzzzzzzzzzz_kale21 |
 | `playerDie` | 10_main.js | 17 | 13_content → 14_more → 16_fun → 18_km2 → 18_km2 → 31_padnav → 52_sefer → 55_qol → 61_v15 → 63_innov → 76_r1 → 78_r3 → 78_r3 → 85_feel → 99zzz_snd12 → 99zzzzzz_on → 99zzzzzzzzzzz_cnt25 |
+| `buildRig` | 04_rig.js | 16 | 17_gfx → 23_hero → 30_tex → 74_alpha → 76_r1 → 88_look → 91_rig10 → 91_rig10 → 99m_taper10 → 99zzz_body12 → 99zzz_body12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzzz_dus35 → 99zzzzzzz_fps17 → 39_dyz |
 | `render` | 10_main.js | 15 | 03_engine → 62_impact → 70_perf → 85_feel → 86_net10 → 88_look → 89_perf10 → 89_perf10 → 99e_fix10 → 99f_light10 → 99j_terrain10 → 99zzz_perf12 → 99zzzzzzz_fps17 → 99zzzzzzzzzzzzz_kale21 → 99zzzzzzzzzzzzzz_intro27 |
-| `buildRig` | 04_rig.js | 15 | 17_gfx → 23_hero → 30_tex → 74_alpha → 76_r1 → 88_look → 91_rig10 → 91_rig10 → 99m_taper10 → 99zzz_body12 → 99zzz_body12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzzz_dus35 → 99zzzzzzz_fps17 |
 | `dropItem` | 08_events.js | 13 | 13_content → 15_big → 16_fun → 18_km2 → 18_km2 → 38_wave2 → 53_design → 60_final → 99h_ntf10 → 99x_bal11 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzz_fix26 → 34_v1 |
 | `dmgNum` | 09_ui.js | 12 | 34_mobclean → 34_mobclean → 56_flow → 61_v15 → 65_combat2 → 70_perf → 77_r2 → 99zzz_di15b → 99zzz_di15e → 99zzz_perf12 → 99zzz_v12 → 99zzzzzz_on |
 | `dropGold` | 08_events.js | 10 | 13_content → 15_big → 16_fun → 16_fun → 18_km2 → 21_fun2 → 39_wave3 → 99zzz_v12 → 99zzzzzz_dov16 → 99zzzzzzzzzzzz_fix26 |
@@ -172,8 +172,10 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `disposeZone` | 10_main.js | 2 | 99zzz_perf12 → 33_ayar |
 | `dprBase10` | 69_fps.js | 2 | 99zzz_rk17 → 31_net |
 | `netRevived` | 13_content.js | 2 | 99zzz_snd12 → 99zzzzzz_fix16 |
+| `basicAI` | 07_combat.js | 2 | 99zzzzzz_dov16 → 39_dyz |
 | `addFx` | 03_engine.js | 2 | 99zzzzzz_r2 → 99zzzzzz_r4b |
 | `upd` | ? | 2 | 99zzzzzz_r2 → 99zzzzzz_r4b |
+| `updateAllies` | 07b_skills.js | 2 | 99zzzzzz_r2 → 39_dyz |
 | `dthRecap` | 55_qol.js | 2 | 99zzzzzz_r4b → 99zzzzzzzzzzz_cmb25 |
 | `drwItems10` | 99n_drawer10.js | 2 | 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzzz_ux26 |
 | `barkLine10` | 98_town10.js | 2 | 28_soz → 29_halk |
@@ -260,12 +262,10 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `modal` | 16_fun.js | 1 | 99zzzz_set14 |
 | `enemyModel` | 04d_models.js | 1 | 99zzzzzz_dov16 |
 | `gmFlash` | 04d_models.js | 1 | 99zzzzzz_dov16 |
-| `basicAI` | 07_combat.js | 1 | 99zzzzzz_dov16 |
 | `killAlly` | 07b_skills.js | 1 | 99zzzzzz_dov16 |
 | `bWork11` | 99zzz_base11.js | 1 | 99zzzzzz_fix16 |
 | `errPush10` | 99i_safe10.js | 1 | 99zzzzzz_fix16 |
 | `payCost` | 07_combat.js | 1 | 99zzzzzz_on |
-| `updateAllies` | 07b_skills.js | 1 | 99zzzzzz_r2 |
 | `bossPhase` | 07_combat.js | 1 | 99zzzzzz_r2 |
 | `ntfMid10` | 99h_ntf10.js | 1 | 99zzzzzz_r3 |
 | `mergeGeos6` | 76_r1.js | 1 | 99zzzzzz_r4b |
@@ -299,3 +299,4 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `wbTick25` | 99zzzzzzzzzzz_net25.js | 1 | 30_son |
 | `rig29` | 29_halk.js | 1 | 35_town |
 | `tlMk10` | 98_town10.js | 1 | 35_town |
+| `addAlly` | 07b_skills.js | 1 | 39_dyz |

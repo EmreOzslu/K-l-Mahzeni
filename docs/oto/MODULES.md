@@ -254,3 +254,4 @@
 | `x/36_denge.js` | DENGE36 · Güç ölçekleme (oyuncu "OP" olmasın) + tecrübe donması onarımı | 6 |
 | `x/36_zirh.js` | ZIRH36 · Miğfer ve zırh çeşitliliği ×10 (prosedürel) + üstten görünen miğfer dokusu | 16 |
 | `x/37_imza.js` | IMZA37 · Sınıf imzaları: her sınıfa en az 8 fiziksel imza (renkten ve silahtan bağımsız siluet ayrımı) | 17 |
+| `x/39_dyz.js` | DYZ39 · Düşman yapay zekâsı, vuruş stilleri ve nekromant minyonları | 14 |
