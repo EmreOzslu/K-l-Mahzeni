@@ -41,9 +41,8 @@ function anat35(r,o,M,S,D){const ch=r.chest,hd=r.head,tw=o.rig==='skel'?.6:1,hum
   add35('rb',S,hd,0,-.11,.1,.13,.07,.1);/* çene */
   add35('rb',D,hd,0,-.075,.165,.075,.018,.02);/* ağız yarığı */
   add35('rb',S,hd,0,.065,.155,.16,.03,.035);}/* kaş kemeri */
- for(const [a,sd] of [[r.armL,-1],[r.armR,1]]){if(!a)continue;add35('sph',M,a,sd*.01,-.02,0,.1,.09,.1);/* deltoid */
-  if(o.rig!=='skel')add35('sph',S,a,0,-.31,0,.065,.06,.065);/* dirsek */}
- for(const l of [r.legL,r.legR]){if(!l)continue;add35('sph',M,l,0,-.33,.02,.08,.07,.08);/* diz */add35('rb',D,l,0,-.63,.12,.11,.06,.09);/* ayak burnu */}}
+ for(const [a,sd] of [[r.armL,-1],[r.armR,1]]){if(!a)continue;add35('sph',M,a,sd*.008,-.045,0,.082,.1,.085);/* deltoid: kola gömülü, uzunlamasına (top eklem kukla gibi duruyordu) */}
+ for(const l of [r.legL,r.legR]){if(!l)continue;add35('sph',M,l,0,-.33,.025,.066,.06,.06);/* diz */add35('rb',D,l,0,-.63,.12,.11,.06,.09);/* ayak burnu */}}
 /* ---------- türe özel kitler ---------- */
 K35.T={
  zombie(r,o,M,S,D){const ch=r.chest;const sg=grp35(ch,0,.06,.16);[-.14,-.02,.11].forEach((x,i)=>{add35('tat',M,sg,x,0,0,.26,.4,1,0,0,(i-1)*.12);});r.str35=(r.str35||[]).concat(sg);
@@ -107,7 +106,9 @@ function mesh35(g,m,par,x,y,z,sx,sy,sz){if(g===RG.box){const yy=sy==null?sx:sy;i
   /* malzemeleri parçaların GERÇEK malzemelerinden seç (r.mats dokulu sürümlerle değiştirilmiş eski kopyaları tutabilir: ayrı çizim çağrısı olurdu) */
   const top=g=>{const c=new Map();let best=null,bn=0;if(g)for(const ch of g.children){if(!ch.isMesh||!ch.material||Array.isArray(ch.material)||ch.material.transparent||!ch.material.color)continue;const n=(c.get(ch.material)||0)+1;c.set(ch.material,n);if(n>bn){bn=n;best=ch.material;}}return best;};
   let dk=null;r.root.traverse(m=>{if(!dk&&m.isMesh&&m.material&&m.material.color&&!m.material.transparent&&m.material.color.getHex()===0x241a14)dk=m.material;});
-  const M=top(r.chest)||top(r.armL)||r.mats[0],S=o.skin!=null?(top(r.head)||M):M,D=dk||r.mats.find(m=>m.color&&m.color.getHex()===0x241a14)||M;
+  const big=g=>{let best=null,bv=0;if(g)for(const ch of g.children){if(!ch.isMesh||!ch.material||Array.isArray(ch.material)||ch.material.transparent||ch.material.isMeshBasicMaterial||!ch.material.color)continue;const gg=ch.geometry;if(!gg.boundingBox)gg.computeBoundingBox();const bb=gg.boundingBox,v=Math.abs((bb.max.x-bb.min.x)*(bb.max.y-bb.min.y)*(bb.max.z-bb.min.z)*ch.scale.x*ch.scale.y*ch.scale.z);/* birleşmiş (m6) parçalar ölçek 1: hacim geometriden */if(v>bv){bv=v;best=ch.material;}}return best;};
+  /* ten: kafanın EN BÜYÜK parçası (sıklıkla seçince iki göz kutusu kazanıyordu: çene/kaş göz renginde parlıyordu) */
+  const M=big(r.chest)||top(r.chest)||top(r.armL)||r.mats[0],S=o.skin!=null?(big(r.head)||M):M,D=dk||r.mats.find(m=>m.color&&m.color.getHex()===0x241a14)||M;
   if(o.rig==='hum'||o.rig==='skel')anat35(r,o,M,S,D);
   if(o.rig==='skel')K35.skel(r,o,M,S,D);else if(o.rig==='beast')K35.beast(r,o,M,S,D);else if(o.rig==='wraith')K35.wraith(r,o,M,S,D);
   const f=K35.T[t]||(o.rig==='robe'?K35.robe:null);if(f)f(r,o,M,S,D);
