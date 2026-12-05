@@ -1850,9 +1850,9 @@ body.pan14 #halk29,body.pnlo10 #halk29,body.cin27 #halk29{display:none!important
 .yr42 p.yz42{color:#9fc8d8}
 .yr42 p b{color:#c8b090;font-weight:700}
 
-/* ILK47 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
+/* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
 body.mob:has(#dlg.on) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
-body.dun47 #kmver{display:none!important}
+body.dun60 #kmver{display:none!important}
 
 /* busy-clarke 42d4a56 (R3) + e2f7a4d (R4 C46) */
 /* ================= R3 · Arayüz cilası =================
@@ -23913,7 +23913,28 @@ if(GEN46.on&&typeof LGEN!=='undefined'&&LGEN.maze){LGEN.maze=mazeW46;}
    if(n)GEN46.st={f:z.floor,w0:Math.round(w0*100),w:Math.round(w*100),n};}}catch(e){console.warn('genis46',e);}
  return r;};}
 
-/* ===== ILK47 · Kapalı Beta 1 · İlk 15 dakika: tek seferde tek pencere, sinematik ve dövüşte sessizlik =====
+/* ================= CIMRI47 · Daha cimri ekonomi (altın ve para birimi akışı) =================
+ Eşya düşüş oranını 44_akis (kademe ganimet çarpanı) zaten kısıyor; burada üst üste yığılmasın diye eşyaya dokunulmaz.
+ Kısılan musluklar:
+  • Yere düşen altın (düşman, sandık, patron, vazo…) ×0,65. Var olan çarpanlar (kasaba hazinesi, pet, harita, sezon) aynen üstüne biner.
+  • Eşya satışı ×0,6 (tek tek, toplu sat, çöp sat, otomatik satış, kâhya, kale sandığı). "Sat (x)" etiketi gerçek değeri gösterir.
+    Dükkân alış fiyatları kısılmaz: tüccar/dükkân stoğu işaretlenir ve tam değerden hesaplanır (alışlar ucuzlamaz).
+  • Düşmandan düşen para birimi (orb/parşömen/kıymık) %30 daha seyrek; görev, sefer, başarım ödülleri dokunulmadan kalır.
+ Kapatma: SET.cimri47=false. Oranlar oyun testiyle ayarlanmadı (ilk tahmin). ================= */
+const CIM47={on:()=>!(typeof SET!=='undefined'&&SET.cimri47===false),gold:.65,sell:.6,cur:.7,buy:0,loot:0};
+/* yerdeki altın */
+{const _dg=dropGold;dropGold=function(n,x,z){if(CIM47.on()&&n>0)n=Math.max(1,n*CIM47.gold);return _dg.call(this,n,x,z);};}
+/* satış değeri (dükkân stoğu hariç) */
+{const _iv=itemValue;itemValue=function(it){const v=_iv.apply(this,arguments);if(!CIM47.on()||!it||it.shop47||CIM47.buy||!(v>0))return v;return Math.max(1,Math.round(v*CIM47.sell));};}
+{const _mg=makeGear;makeGear=function(){const it=_mg.apply(this,arguments);if(CIM47.buy&&it)it.shop47=1;return it;};}
+function buy47(f){return function(){CIM47.buy++;try{return f.apply(this,arguments);}finally{CIM47.buy--;}};}
+if(typeof merchant16==='function')merchant16=buy47(merchant16);
+if(typeof evSpawn7==='function')evSpawn7=buy47(evSpawn7);
+/* düşmandan para birimi */
+{const _dl=dropLoot;dropLoot=function(){CIM47.loot++;try{return _dl.apply(this,arguments);}finally{CIM47.loot--;}};}
+{const _dc=dropCur;dropCur=function(){if(CIM47.on()&&CIM47.loot>0&&Math.random()>CIM47.cur)return;return _dc.apply(this,arguments);};}
+
+/* ===== ILK60 · Kapalı Beta 1 · İlk 15 dakika: tek seferde tek pencere, sinematik ve dövüşte sessizlik =====
    Ölçüm (yeni karakter, telefon yatay): sezon tanıtımı ve Günlük Mühür 1. seviyedeki oyuncuya sinematiğin/turun ya da
    ilk dövüşün ortasında açılabiliyordu; "Geç" sinematiği bitirmiyor, yalnız gemi bölümünü atlayıp şehir turuna sıçratıyordu.
    1) busy14 (s1intro, dly5 ve sonraki tanıtımların ortak "bekle" denetimi) artık şunlarda da bekletir: giriş sinematiği,
@@ -23921,20 +23942,20 @@ if(GEN46.on&&typeof LGEN!=='undefined'&&LGEN.maze){LGEN.maze=mazeW46;}
       (sezon tanıtımı Sv 3, günlük mühür Sv 2: önce oyunu oynasın).
    2) "Geç" ilk basışta gemi bölümünü atlar (eski davranış), ikinci basışta turu bitirir; düğme "Turu bitir" olur.
    3) Telefonda konuşma kutusu açıkken üstteki eğitim kartı, ganimet kaydı ve mini harita çekilir (çakışma yok);
-      sürüm düğmesi yalnız kalede görünür. CSS: src/css/47_ilk.css. */
-const ILK47={closedT:0,ids:new Set(['s1intro','dly5','kmnew','atl7','gate27','w4intro','boonO','sfres'])};
-new MutationObserver(ms=>{for(const m of ms)for(const n of m.removedNodes)if(n.id&&ILK47.ids.has(n.id))ILK47.closedT=performance.now();}).observe(document.body,{childList:true});
-function fight47(){try{if(!Z||Z.kind==='town'||!Z.enemies||!P)return false;for(const e of Z.enemies){if(e.dead||!e.aggro)continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz<196)return true;}}catch(e){}return false;}
-function gateLvl47(){/* çağıran bekleyen tanıtım: sezon tanıtımı kmnew/s1intro kontrolünden sonra gelir; Sv eşiği yalnız ilk oturumda anlamlı */
+      sürüm düğmesi yalnız kalede görünür. CSS: src/css/60_ilk.css. */
+const ILK60={closedT:0,ids:new Set(['s1intro','dly5','kmnew','atl7','gate27','w4intro','boonO','sfres'])};
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.removedNodes)if(n.id&&ILK60.ids.has(n.id))ILK60.closedT=performance.now();}).observe(document.body,{childList:true});
+function fight60(){try{if(!Z||Z.kind==='town'||!Z.enemies||!P)return false;for(const e of Z.enemies){if(e.dead||!e.aggro)continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz<196)return true;}}catch(e){}return false;}
+function gateLvl60(){/* çağıran bekleyen tanıtım: sezon tanıtımı kmnew/s1intro kontrolünden sonra gelir; Sv eşiği yalnız ilk oturumda anlamlı */
  try{if(!P)return true;const s1=!document.getElementById('s1intro')&&!localStorage.getItem('km_s1_seen');if(s1&&P.lvl<3)return true;if(P.lvl<2)return true;}catch(e){}return false;}
 {const _b=busy14;busy14=function(){if(_b.apply(this,arguments))return true;try{
   if(typeof IN27!=='undefined'&&IN27.on)return true;if(document.getElementById('cin27'))return true;
-  if(performance.now()-ILK47.closedT<6000)return true;if(fight47())return true;if(gateLvl47())return true;}catch(e){}return false;};}
+  if(performance.now()-ILK60.closedT<6000)return true;if(fight60())return true;if(gateLvl60())return true;}catch(e){}return false;};}
 /* Geç: 1. basış gemiyi atlar, 2. basış turu bitirir */
-{const _s=skip27;skip27=function(){try{if(IN27.on&&!IN27.legend&&IN27.sk47){end27();return;}if(IN27.on&&!IN27.legend){IN27.sk47=1;setTimeout(()=>{const b=document.querySelector('#cin27 .sk');if(b)b.textContent=(typeof ti27==='function'?ti27('Turu bitir','End tour'):'Turu bitir')+' ⏭';},0);}}catch(e){}return _s.apply(this,arguments);};}
-{const _i=intro27Start;intro27Start=function(){try{IN27.sk47=0;}catch(e){}return _i.apply(this,arguments);};}
+{const _s=skip27;skip27=function(){try{if(IN27.on&&!IN27.legend&&IN27.sk60){end27();return;}if(IN27.on&&!IN27.legend){IN27.sk60=1;setTimeout(()=>{const b=document.querySelector('#cin27 .sk');if(b)b.textContent=(typeof ti27==='function'?ti27('Turu bitir','End tour'):'Turu bitir')+' ⏭';},0);}}catch(e){}return _s.apply(this,arguments);};}
+{const _i=intro27Start;intro27Start=function(){try{IN27.sk60=0;}catch(e){}return _i.apply(this,arguments);};}
 /* kale/zindan gövde sınıfı (CSS bağlamı); yalnız değişince yazılır */
-let ZK47='';XTICK.push(()=>{const k=!Z?'':Z.kind==='town'?'town':'dun';if(k===ZK47)return;ZK47=k;document.body.classList.toggle('town47',k==='town');document.body.classList.toggle('dun47',k==='dun');});
+let ZK60='';XTICK.push(()=>{const k=!Z?'':Z.kind==='town'?'town':'dun';if(k===ZK60)return;ZK60=k;document.body.classList.toggle('town60',k==='town');document.body.classList.toggle('dun60',k==='dun');});
 
 })();
 </script>

@@ -263,4 +263,5 @@
 | `x/44_akis.js` | AKIŞ44 · Gelişim akışı: dünya kademesi süresi, ganimet ekonomisi, mitik/ilahi, rütbe + itibar | 8 |
 | `x/45_duzelt.js` | DUZ45 · Hata düzeltmeleri (Aralık 2026 turu) | 2 |
 | `x/46_genis.js` | GENIS46 · Geniş mahzenler: dar koridor ve labirent hissi azaltılır | 3 |
-| `x/47_ilk.js` | ILK47 · Kapalı Beta 1 · İlk 15 dakika: tek seferde tek pencere, sinematik ve dövüşte sessizlik | 2 |
+| `x/47_cimri.js` | CIMRI47 · Daha cimri ekonomi (altın ve para birimi akışı) | 1 |
+| `x/60_ilk.js` | ILK60 · Kapalı Beta 1 · İlk 15 dakika: tek seferde tek pencere, sinematik ve dövüşte sessizlik | 2 |
