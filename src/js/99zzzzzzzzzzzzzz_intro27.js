@@ -28,7 +28,7 @@ const BTXT27={
 function hex27(c){return '#'+(c>>>0).toString(16).padStart(6,'0');}
 function b27(id){return KB21.find(b=>b.id===id);}
 function bc27(id){const b=b27(id);if(!b)return[23,20];return[(b.r[0]+b.r[2])/2+.5,(b.r[1]+b.r[3])/2+.5];}
-function door27(id){const b=b27(id);if(!b)return[23,20];const[s,a,c]=b.door,[x0,y0,x1,y1]=b.r,m=(a+c)/2+.5;return s==='s'?[m,y1+1.2]:s==='n'?[m,y0-.2]:s==='e'?[x1+1.2,m]:[x0-.2,m];}
+function door27(id){const b=b27(id);if(!b)return[23,20];const K=typeof cor21==='function'?cor21(b):null;if(K)return[K.mx+K.nx*1.2,K.mz+K.nz*1.2];const[s,a,c]=b.door,[x0,y0,x1,y1]=b.r,m=(a+c)/2+.5;return s==='s'?[m,y1+1.2]:s==='n'?[m,y0-.2]:s==='e'?[x1+1.2,m]:[x0-.2,m];}
 /* ---------- gemi (kalıcı) ---------- */
 function ship27(z){if(IN27.ship&&IN27.ship.parent)return IN27.ship;const M=mats21(),g=new THREE.Group();const W=new Bag21(),S=new Bag21();
  W.box(0,.25,0,6.2,.7,2.1,0x3a2a1c);W.box(3.3,.35,0,.9,.5,1.3,0x3a2a1c,0);W.box(-3.2,.55,0,.6,1.0,1.9,0x34261a);W.box(0,.62,0,6.0,.06,1.9,0x6a5038);

@@ -298,3 +298,10 @@ XTICK.push(dt=>{try{
  if(HK29.talk){const o=HK29.talk;if(Math.hypot(o.x-P.x,o.z-P.z)>3.6||o.hid||panelOpen())close29();}
  if((HK29.mt-=dt)<=0){HK29.mt=R(9,15);mekan29();}
 }catch(err){if(!HK29.err){HK29.err=1;console.warn('halk29',err);}}});
+/* KALE21 düzen 2 (geniş/simetrik binalar, köşe kapılar): bina içi iş/oturma/ev noktaları yeni dikdörtgene orantılı taşınır
+   (pah önüne düşen içeri itilir), kapı önü noktaları yeni kapılara alınır. Yüz dönme hedefi aynı orantıyla taşınır. */
+(function relay29(){try{if(typeof KB21==='undefined'||typeof inOld21!=='function')return;const fb=(x,z)=>KB21.find(b=>b.r0&&b.map21&&inOld21(b,x,z));
+ const mv=(a,i,j,k,l)=>{const b=fb(a[i],a[j]);if(!b)return;if(k!=null&&typeof a[k]==='number'&&inOld21(b,a[k],a[l])){const q=b.lm21(a[k],a[l]);a[k]=+q[0].toFixed(2);a[l]=+q[1].toFixed(2);}const p=b.map21(a[i],a[j]);a[i]=+p[0].toFixed(2);a[j]=+p[1].toFixed(2);};
+ for(const k in BHOME29)mv(BHOME29[k],0,1);for(const k in SPOT29)for(const s of SPOT29[k])mv(s,0,1,3,4);for(const h of HANS29)mv(h,0,1,2,3);mv(SIG29,0,1,2,3);
+ const dr=(a,id)=>{const b=KB21.find(x=>x.id===id),K=b&&cor21(b);if(K){a[0]=+(K.mx+K.nx*1.4).toFixed(2);a[1]=+(K.mz+K.nz*1.4).toFixed(2);}};dr(CARSID29,'carsi');dr(DEMIRD29,'demir');dr(SIMYAD29,'simya');}catch(e){console.warn('relay29',e);}})();
+

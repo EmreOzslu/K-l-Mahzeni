@@ -227,7 +227,7 @@
 | `99zzzzzzzzzzz_ui25.js` | UI25 · Part 2 (R3/R4 kalanı) | 6 |
 | `99zzzzzzzzzzzz_fix26.js` | FIX26 · Emre'nin bildirdikleri (oynanış hissi) | 11 |
 | `99zzzzzzzzzzzz_ux26.js` | UX26 · Kullanım kolaylığı (8 büyük iyileştirme) | 16 |
-| `99zzzzzzzzzzzzz_kale21.js` | KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (sondaj kulesi + kafes asansör = mahzene iniş), çevresinde | 50 |
+| `99zzzzzzzzzzzzz_kale21.js` | KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (sondaj kulesi + kafes asansör = mahzene iniş), çevresinde | 62 |
 | `99zzzzzzzzzzzzzz_gate27.js` | GATE27 · Alfa 1.4 · İlk 30 dakika: sistemler seviyeyle açılır | 8 |
 | `99zzzzzzzzzzzzzz_intro27.js` | INTRO27 · Alfa 1.4 → yönetmen kurgusu · oyun içi giriş sinematiği | 37 |
 | `99zzzzzzzzzzzzzz_olcum27.js` | OLCUM27 · Alfa 1.4 · Gerçek cihaz ölçüm rutini | 1 |
@@ -241,7 +241,7 @@
 | `x/28_sakin.js` | x28 · Sakin savaş (mobil): yer halkaları ince ve yarı saydam, ekranı kapatmasın | 0 |
 | `x/28_soz.js` | x28 · Kasabanın sesi (motor): halk birbiriyle konuşur, yan hikâyeler ziyaret ziyaret ilerler; okuma süresi metin uzunluğuna göre | 7 |
 | `x/28_soz_veri.js` | x28 · Kasabanın sesi: yan hikâyeler, sohbetler, replikler (yalnız veri; motor 28_soz.js) | 28 |
-| `x/29_halk.js` | x29 · Kale halkı (motor): 71 sakin, evleri, kale saatine bağlı günlük program, anlamlı işler, Han müdavimleri, konuşma kartı | 36 |
+| `x/29_halk.js` | x29 · Kale halkı (motor): 71 sakin, evleri, kale saatine bağlı günlük program, anlamlı işler, Han müdavimleri, konuşma kartı | 37 |
 | `x/29_halk_veri.js` | x29 · Kale halkı: veri (motor 29_halk.js). Arka plan: docs/fikir/HIKAYE_KUYU.md | 46 |
 | `x/30_son.js` | SON30 · açık kalan küçük işler | 2 |
 | `x/31_net.js` | NET31 · Netlik: ekranın kendi çözünürlüğüne kadar çık, 60 FPS'i bırakmadan | 4 |
