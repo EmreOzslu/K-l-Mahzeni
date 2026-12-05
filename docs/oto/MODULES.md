@@ -63,7 +63,7 @@
 | `24b_regions.js` | ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri | 14 |
 | `25_world.js` | AÇIK DÜNYA: KÜL BOZKIRI | 17 |
 | `26_action.js` | SÜPER AKSİYON HAREKETLERİ: her sınıfa 5 | 10 |
-| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 38 |
+| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 40 |
 | `28_balance.js` | DENGE: oyun %30 daha zor · kademe arttıkça ganimet üstel artar | 0 |
 | `29_godhood.js` | TANRISALLIK: mitik = yarı tanrı, ilahi = tanrı | 7 |
 | `30_tex.js` | DOKU DETAY PAKETİ | 3 |

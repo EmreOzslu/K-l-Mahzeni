@@ -2,6 +2,20 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Kapalı Beta 1 · Derinliğin Bedeli
+
+- **İniş sözleşmesi ⛨**: kalede menünün yanındaki çipten inişe bir sözleşme bağla. Konsey senedi keseyi ×1,5 büyütür, aşağıyı da sertleştirir; Kapakçı mührü keseyi ×2,2 yapar, ama o inişte ölürsen bulduğun eşyaların yarısı küle döner. Kaleye dönünce sözleşme kapanır.
+- **Sigvald'ın izi 🪨**: Otuz Yedi Sigvald inerken duvarlara işaret bırakmış. 5. kattan 35. kata yedi taş, 37. katta son kampı. 38. kata inen ilk kişi olursan kale seni konuşur. Menü → Macera → Sigvald'ın izi.
+- **Kusursuz kaçış ⚡**: taklanın ilk anında sıyrılırsan zaman bir an yavaşlar, takla beklemesi sıfırlanır ve sonraki vuruşun 1,6× garanti kritik karşı vuruş olur.
+- **Kırılma 💥**: elit, patron ve lordlarda vuruşların denge çubuğunu doldurur; dolunca sersemler ve kısa süre fazladan hasar alır. Her kırılmada bir sonraki zorlaşır.
+- **Kale Defteri 📖**: menü tek defter. Üstte "Son açtıkların", telefonda kompakt kartlar, aramada açıklamalar.
+- **İlk 15 dakika 🕯**: açılış pencereleri sıraya girdi (aynı anda tek kart), dövüş sırasında pencere açılmaz; Geç ikinci basışta turu bitirir. Günlük Mühür seçim ve ölüm ekranının üstüne binmez.
+- **Yükseliş merkezi ✦**: güç ilerlemesi tek yerde (pasif ağaç, yollar, yeminler, paragon, kodeks, beceri dalları).
+- **Daha geniş mahzenler 🏛**: dar katlar genişledi, Kemik Labirenti salonlara dönüştü; lord kapısı ve muhafız arenası portalla çakışmıyor.
+- **Daha akıllı düşman 🐺**: saldırı sırası, çember, kaçınma, vur-çekil, yaralıyken geri çekilme; üç vuruş stili.
+- **Ekonomi 🪙**: daha cimri ganimet ve satış; kese ve sözleşme daha anlamlı.
+- **Düzeltmeler 🔧**: İkinci Nefes süresi dolup ölünce kese yanmıyor, sınav başarısız sayılmıyordu (düzeldi). Bölüm açılma hatası, mobil HUD çakışmaları ve panel ✕ düğmeleri düzeltildi.
+
 ## Alfa 1.5 · Sağlam Bağ
 
 - **Arena düzeltildi ⚔**: Kül Arenası'nda bir oyuncunun ekranında üstüne yapışık, durmadan yeniden doğan hayalet "Rakip" düşmanı artık çıkmıyor (oda sahibinin görünmez vuruş vekili ağa gerçek düşman olarak gidiyordu).

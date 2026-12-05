@@ -5,7 +5,7 @@ Diablo ve Path of Exile ruhunda: 250 katlık mahzen, ganimet, build, online part
 
 **[▶ Tarayıcıda oyna](https://emreozslu.github.io/K-l-Mahzeni/)** · **[⬇ Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk)** · [Sürüm notları](docs/oto/CHANGELOG.md)
 
-Sürüm **Alfa 1.5** · Sezon **Kül Yağmurları S1**
+Sürüm **Kapalı Beta 1** · Sezon **Kül Yağmurları S1**
 
 ---
 

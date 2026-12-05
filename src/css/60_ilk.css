@@ -5,3 +5,5 @@ body.dun60 #kmver{display:none!important}
 .q60{visibility:hidden!important;pointer-events:none!important}
 /* Günlük Mühür, seçim kartı (boon/kapı) ya da ölüm ekranı açıkken bekler; onlar kapanınca görünür */
 body:has(#boonO:not(.hide)) #dly5,body:has(#rcO:not(.hide)) #dly5,body:has(#deadO:not(.hide)) #dly5{visibility:hidden!important;pointer-events:none!important}
+/* telefonda İpucu kartı (6 sn) solda Bugünün hedefleri panelinin üstüne düşüyordu: ipucu görünürken hedefler bir an çekilir */
+:is(body.mob,body.sm26):has(#xtip.on:not(.q60)) #gl14{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
