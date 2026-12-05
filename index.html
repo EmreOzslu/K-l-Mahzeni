@@ -23921,7 +23921,7 @@ if(GEN46.on&&typeof LGEN!=='undefined'&&LGEN.maze){LGEN.maze=mazeW46;}
       (sezon tanıtımı Sv 3, günlük mühür Sv 2: önce oyunu oynasın).
    2) "Geç" ilk basışta gemi bölümünü atlar (eski davranış), ikinci basışta turu bitirir; düğme "Turu bitir" olur.
    3) Telefonda konuşma kutusu açıkken üstteki eğitim kartı, ganimet kaydı ve mini harita çekilir (çakışma yok);
-      sürüm düğmesi yalnız kalede görünür. CSS: src/css/46_ilk.css. */
+      sürüm düğmesi yalnız kalede görünür. CSS: src/css/47_ilk.css. */
 const ILK47={closedT:0,ids:new Set(['s1intro','dly5','kmnew','atl7','gate27','w4intro','boonO','sfres'])};
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.removedNodes)if(n.id&&ILK47.ids.has(n.id))ILK47.closedT=performance.now();}).observe(document.body,{childList:true});
 function fight47(){try{if(!Z||Z.kind==='town'||!Z.enemies||!P)return false;for(const e of Z.enemies){if(e.dead||!e.aggro)continue;const dx=e.x-P.x,dz=e.z-P.z;if(dx*dx+dz*dz<196)return true;}}catch(e){}return false;}
