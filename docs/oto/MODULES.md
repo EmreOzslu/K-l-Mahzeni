@@ -256,3 +256,4 @@
 | `x/37_imza.js` | IMZA37 · Sınıf imzaları: her sınıfa en az 8 fiziksel imza (renkten ve silahtan bağımsız siluet ayrımı) | 17 |
 | `x/38_suslem.js` | SÜSLEM38 · Eşya süslemeleri ×6: eşya × sınıf × 48 yükseliş yolu, nadirlikle destanlaşır (prosedürel) | 12 |
 | `x/39_arena.js` | ARENA39 · Alfa 1.5 · çok oyunculu kararlılık | 3 |
+| `x/40_dyz.js` | DYZ40 · Düşman yapay zekâsı, vuruş stilleri ve nekromant minyonları | 14 |
