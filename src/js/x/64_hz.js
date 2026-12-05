@@ -1,5 +1,6 @@
 /* ===== 64 · Yüksek yenileme (90/120 Hz) + derleme takılması önlemi =====
-   1) Ekranın yenileme hızı ölçülür (ham rAF aralıklarının ortancası). "Oto": ekran ≥ 85 Hz ve cihaz düşük profilde değilse hedef 90, yoksa 60.
+   1) Ekranın yenileme hızı ölçülür (ham rAF aralıklarının ortancası). Varsayılan ("Oto") HER ZAMAN 60 kilidi: 60 FPS tabanı her şeyden önce gelir;
+      sürekli 90'da koşan telefon ısınır, işlemciyi kısar ve dakikalar sonra 60'ın altına düşebilir. 90/120 yalnız oyuncu elle seçerse.
       Elle: 60 · 90 · 120. Kare sınırlayıcı (69_fps) FGOV.hz'i okur.
    2) Kayıpsız geri düşüş: hedef 60'ın üstündeyken kareler 2,4 sn boyunca hedefin %93'ünün altında kalırsa kalite DÜŞMEZ, hedef 60'a iner
       (kalite yöneticisi yalnız 60'ın altında devreye girer). Oto'da en çok 2 kez, 75 sn arayla yeniden denenir; titreşim olmaz.
@@ -8,7 +9,7 @@
 const HZ64={disp:60,d:[],tgt:60,low:0,fall:0,tryT:0,last:0,meas:0};
 try{if(!navigator.webdriver&&!/[?&]dbg\b/.test(location.search))renderer.debug.checkShaderErrors=false;}catch(e){}
 function hzPick64(){const s=SET.hz64||'oto';let t;
- if(s==='oto')t=(HZ64.disp>=85&&!LOW&&!SET.bat&&!SET.bat14&&HZ64.fall<2)?90:60;else t=HZ64.fall>=2?60:(+s||60);
+ if(s==='oto'||SET.bat||SET.bat14)t=60;else t=HZ64.fall>=2?60:(+s||60);
  if(t!==HZ64.tgt){HZ64.tgt=t;HZ64.low=0;}FGOV.hz=HZ64.tgt;FGOV.next=0;}
 /* ham rAF aralıkları: kare sınırlayıcının dışında, en dış sarmalayıcıda */
 {const _l=loop;loop=function(now){const d=now-HZ64.last;HZ64.last=now;
@@ -25,7 +26,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){HZ64.meas
 /* Ayarlar → Oyun: kare hızı hedefi */
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.hz64'))return r;
  const d=document.createElement('div');d.className='clw hz64';d.dataset.t14='oyun';const O=[['oto','Oto'],['60','60'],['90','90'],['120','120']];
- const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef. Oto: 90 Hz+ ekranda 90'a çıkar; tutturamazsa görüntüyü bozmadan 60'a iner.</small>`;};
+ const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef. Oto = 60'a kilitli (ısınma yok, 60 tabanı güvende). 90/120 deneysel: ısınma olabilir; tutturamazsa görüntüyü bozmadan 60'a iner.</small>`;};
  d.innerHTML=f();d.onclick=ev=>{const t=ev.target.closest('[data-hz]');if(!t)return;SET.hz64=t.dataset.hz;saveSet();HZ64.fall=0;HZ64.tgt=0;hzPick64();d.innerHTML=f();};
  const p=b.querySelector('.bat14');if(p)p.after(d);else{const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}}catch(e){}return r;};}
 /* ===== tek geçişli çift yüz ·
