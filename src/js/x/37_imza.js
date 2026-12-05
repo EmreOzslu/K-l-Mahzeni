@@ -120,3 +120,27 @@ function imza37(r,cls){if(!r||!cls||SET.imza37===false||r.imza37||!IMZN37[cls])r
 {const _nb=netBuildRemote;netBuildRemote=function(r,m){const out=_nb.apply(this,arguments);try{if(r&&r.rig&&m&&m.c)imza37(r.rig,m.c);}catch(e){console.warn('imza37 net',e);}return out;};}
 /* sınıf kartında imzalar (karakter oluşturma) */
 function imzaList37(cls){const L=IMZN37[cls];return L?L.map(x=>'· '+x).join('<br>'):'';}
+/* BEDEN37 · Sınıf beden profili: boy, kalça/omuz genişliği, kol-bacak kalınlığı ve uzunluğu, baş oranı + kişisel ±%4 sapma.
+ Kurulumda bir kez yazılır, her kare maliyeti yok. Kök (öfke, iniş) ve göğüs y (nefes) ölçeğine dokunulmaz, onlar her kare başka kodca yazılıyor.
+ Ağaç: root→yaw→body→hips(bacaklar)→chest(kollar, baş). Ayak yerde kalsın diye base.hipY = eski × boy × bacak boyu.
+ h boy · w kalça eni · sh omuz eni (kalçaya göre) · ly bacak boyu · lt bacak kalınlığı · ay kol boyu · at kol kalınlığı · hd baş */
+const BDN37={
+ sovalye:{h:1.05,w:1.07,sh:1.10,ly:1.00,lt:1.12,ay:1.00,at:1.16,hd:.95},
+ cadi:   {h:1.02,w:.92, sh:.92, ly:1.06,lt:.88, ay:1.02,at:.86, hd:1.02},
+ avci:   {h:.99, w:.96, sh:.98, ly:1.04,lt:.94, ay:1.04,at:.94, hd:.98},
+ rahip:  {h:1.07,w:.90, sh:.90, ly:1.04,lt:.84, ay:1.10,at:.82, hd:.97},
+ arbalet:{h:.91, w:1.12,sh:1.06,ly:.90, lt:1.20,ay:.94, at:1.18,hd:1.05},
+ rahibe: {h:1.03,w:1.00,sh:1.06,ly:1.04,lt:1.05,ay:1.02,at:1.08,hd:.96},
+ bekci:  {h:1.06,w:1.15,sh:1.12,ly:.95, lt:1.22,ay:1.04,at:1.26,hd:.90},
+ dansci: {h:1.03,w:.88, sh:.90, ly:1.10,lt:.84, ay:1.04,at:.84, hd:.95}};
+function hsh37(s){let h=2166136261;s=String(s||'');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return((h>>>0)%10000)/10000;}
+function beden37(r,cls,seed){const B=BDN37[cls];if(!r||!B||r.bdn37||SET.beden37===false||!r.hips||!r.chest||!r.base)return;r.bdn37=1;
+ const u=hsh37(seed),v=hsh37(seed+'#');const h=B.h*(1+(u-.5)*.08),w=B.w*(1+(v-.5)*.08);
+ r.hips.scale.set(r.hips.scale.x*h*w,r.hips.scale.y*h,r.hips.scale.z*h*(.5+w*.5));
+ r.chest.scale.x*=B.sh/w*(1+(v-.5)*.04);
+ for(const k of['legL','legR'])if(r[k]){r[k].scale.y*=B.ly;r[k].scale.x*=B.lt;r[k].scale.z*=B.lt;}
+ for(const k of['armL','armR'])if(r[k]){r[k].scale.y*=B.ay;r[k].scale.x*=B.at;r[k].scale.z*=B.at;}
+ if(r.head)r.head.scale.multiplyScalar(B.hd/Math.sqrt(h));
+ r.base.hipY*=h*B.ly;r.hips.position.y=r.base.hipY;r.bdn37h=h*B.ly;}
+{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{if(P&&P.rig)beden37(P.rig,P.cls,P.name);}catch(e){console.warn('beden37',e);}return out;};}
+{const _nb=netBuildRemote;netBuildRemote=function(r,m){const out=_nb.apply(this,arguments);try{if(r&&r.rig&&m&&m.c)beden37(r.rig,m.c,m.n);}catch(e){console.warn('beden37 net',e);}return out;};}
