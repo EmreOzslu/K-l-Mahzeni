@@ -37,7 +37,7 @@ def css_text():
     return '\n'.join(read(f) for f in srcmap.css_files(ROOT))
 
 
-AUDIO_MODULES = ('01b_samples.js', '01c_eleven.js', '58_sfx2.js', '59_music.js', '59b_bossmusic.js', '37_thyra.js')
+AUDIO_MODULES = ('01b_samples.js', '01c_eleven.js', '58_sfx2.js', '59_music.js', '59b_bossmusic.js', '41_thyra.js')
 SND = os.path.join(ROOT, 'assets', 'snd')
 B64_MP3 = re.compile(r'(["\'])((?:SUQz|//[s-u])[A-Za-z0-9+/=]{1500,})\1')
 

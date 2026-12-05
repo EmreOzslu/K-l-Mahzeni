@@ -1,3 +1,0 @@
-dal: ccr-2ffc15bf-uf9mc1
-tarih: 2026-12-04
-modül: src/js/x/37_thyra.js

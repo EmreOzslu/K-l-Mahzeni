@@ -8,7 +8,7 @@
    ≥ ~22° yüksekte kalır; her kesmede (kare başına değil) 3 ışınla görüş engeli denetlenir, takip çekimlerinde 0,35 sn'de bir tek ışın. Oyun kamerası
    updateCamera'nın en son sarmalayıcısında ezilir; bitişte siyah geçişle anında geri gelir (etiketler ilk karede doğru yerde).
  - Seslendirilen 6 replik: liman (2), yürüyüş, Han, Demirhane, Çarşı; kuyudaki cevap ve kapanış aynı kayıtların kesitleri. Diğer üç bina tabela kesmesiyle geçer.
- - Ses: Thyra'nın repliklerini ElevenLabs ile seslendirdik (x/37_thyra.js: TVO37 mp3, TVW37 kelime zamanları). Altyazı kelime kelime sesin saatine bağlı açılır.
+ - Ses: Thyra'nın repliklerini ElevenLabs ile seslendirdik (x/41_thyra.js: TVO41 mp3, TVW41 kelime zamanları). Altyazı kelime kelime sesin saatine bağlı açılır.
    Ses yoksa (ses kapalı, İngilizce, yüklenemedi) aynı zamanlama oyun saatiyle akar. Anlatıcı ve yabancı seslendirilmez (yazı).
  - Kare maliyeti: yalnız kamera matematiği + değişen kelimede bir sınıf yazımı; ışık/nesne eklenmez. Gemi kanalda kalıcı süs (2 birleşik ağ). */
 PERSIST.push('intro27');
@@ -59,9 +59,9 @@ function clip27(on){try{if(on){if(IN27.clip)return;const f=scene.fog;IN27.clip={
  else if(IN27.clip){const c=IN27.clip;IN27.clip=null;camera.far=c.far;camera.updateProjectionMatrix();if(scene.fog&&c.fn!=null){scene.fog.near=c.fn;scene.fog.far=c.ff;}}}catch(_){}}
 function furl27(){if(IN27.sailM)for(const m of IN27.sailM)m.visible=false;}
 /* ---------- seslendirme (Thyra) ---------- */
-function voLoad27(){if(!AU.ctx||typeof TVO37==='undefined'||typeof sndBytes10!=='function')return;
- for(const k in TVO37){if(IN27.vo[k]!=null)continue;IN27.vo[k]=0;
-  sndBytes10(TVO37[k]).then(ab=>new Promise((res,rej)=>{try{const p=AU.ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);}catch(e){rej(e);}})).then(b=>{IN27.vo[k]=b;}).catch(()=>{IN27.vo[k]=0;});}}
+function voLoad27(){if(!AU.ctx||typeof TVO41==='undefined'||typeof sndBytes10!=='function')return;
+ for(const k in TVO41){if(IN27.vo[k]!=null)continue;IN27.vo[k]=0;
+  sndBytes10(TVO41[k]).then(ab=>new Promise((res,rej)=>{try{const p=AU.ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);}catch(e){rej(e);}})).then(b=>{IN27.vo[k]=b;}).catch(()=>{IN27.vo[k]=0;});}}
 function voOk27(){return !EN27i&&!!SET.sound&&!!AU.ctx&&AU.ctx.state==='running';}
 function duck27(on){try{if(typeof BGMG!=='undefined'&&BGMG&&AU.ctx){if(on)BGMG.gain.setTargetAtTime(SET.sound?.1:0,AU.ctx.currentTime,.6);else setBgmVol();}}catch(_){}}
 /* ---------- arayüz ---------- */
@@ -70,7 +70,7 @@ function ui27(){let d=document.getElementById('cin27');if(!d){d=document.createE
   d.querySelector('.sk').onclick=e=>{e.stopPropagation();skip27();};d.addEventListener('click',e=>{if(e.target.closest('.cap'))lineSkip27();});requestAnimationFrame(()=>d.classList.add('on'));}return d;}
 function hideHud27(on){document.body.classList.toggle('cin27',!!on);}
 /* replik: {who,col,tr,en} yazı ya da {vo,a,b} ses kesiti. Kelimeler zamanında açılır; ses varsa saat sesin saati */
-function say27(L){stopLine27();const d=ui27(),c=d.querySelector('.cap');const vo=L.vo&&typeof TVW37!=='undefined'&&TVW37[L.vo];let words=null,dur=0,ctx=0;
+function say27(L){stopLine27();const d=ui27(),c=d.querySelector('.cap');const vo=L.vo&&typeof TVW41!=='undefined'&&TVW41[L.vo];let words=null,dur=0,ctx=0;
  if(vo&&!EN27i){const a=L.a||0,b=L.b||99;words=vo.filter(w=>w[1]>=a-.05&&w[1]<b).map(w=>[w[0],w[1]-a]);const buf=voOk27()&&IN27.vo[L.vo];
   if(buf&&buf.duration){dur=Math.min(b,buf.duration)-a;try{const s=AU.ctx.createBufferSource(),g=AU.ctx.createGain();s.buffer=buf;g.gain.value=1;s.connect(g);g.connect(AU.m);s.start(0,a,dur);IN27.src=s;IN27.lt0=AU.ctx.currentTime;ctx=1;}catch(_){ctx=0;}}
   if(!ctx){const w=words[words.length-1];dur=w?w[1]+.25+w[0].length*.06:1;}}
