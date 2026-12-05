@@ -63,7 +63,7 @@
 | `24b_regions.js` | ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri | 14 |
 | `25_world.js` | AÇIK DÜNYA: KÜL BOZKIRI | 17 |
 | `26_action.js` | SÜPER AKSİYON HAREKETLERİ: her sınıfa 5 | 10 |
-| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 36 |
+| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 38 |
 | `28_balance.js` | DENGE: oyun %30 daha zor · kademe arttıkça ganimet üstel artar | 0 |
 | `29_godhood.js` | TANRISALLIK: mitik = yarı tanrı, ilahi = tanrı | 7 |
 | `30_tex.js` | DOKU DETAY PAKETİ | 3 |
@@ -166,7 +166,7 @@
 | `99z_boss11.js` | Alfa 1.1 · Destansı patron savaşları: sinematik giriş (sinema bantları, ağır çekim, isim kartı), 3–4 faz, faz geçişinde şok halkaları, | 2 |
 | `99zz_econ11.js` | Alfa 1.1 · Para deflasyonu %99: iç ekonomi (gelir/gider oranları, denge) aynen korunur, oyuncunun gördüğü her altın miktarı 100'e bölünür. | 2 |
 | `99zz_items11.js` | Alfa 1.1 · Eşya çeşitliliği ×4: her taban eşyanın 3 üst kademe türevi (Kadim / Kararmış / Külden Dövülme) ve her benzersizin 3 "yankı" türevi | 1 |
-| `99zz_perf11.js` | Alfa 1.1 · 60 FPS korumaları: mobilde etiket güncellemesi 30 Hz; patron kül yağmurunda en fazla 14 uyarı halkası; co-op dalgaları eşzamanlı düşman tavanını aşmaz | 1 |
+| `99zz_perf11.js` | Alfa 1.1 · 60 FPS korumaları: mobilde etiket güncellemesi 30 Hz; patron kül yağmurunda en fazla 14 uyarı halkası; co-op dalgaları eşzamanlı düşman tavanını aşmaz | 0 |
 | `99zzz_a11y12.js` | Alfa 1.2 · Erişilebilirlik, tuş atama, dokunmatik ergonomi, bölüm kontrol noktası, kayıt şeması göçü, destekçi düşman rolü | 9 |
 | `99zzz_bal12.js` | Alfa 1.2 · Denge düzeltmeleri (denetim betiğiyle ölçüldü) | 1 |
 | `99zzz_base11.js` | Alfa 1.2 · ÜS (Ocak) · 1. aşama — yalnız açık dünyada, zindanda yok | 24 |
@@ -209,7 +209,7 @@
 | `99zzzzzz_yolk20.js` | YOLK20 · Alfa 1.5 · Yol kuralları: 48 yükseliş yolunun her biri oynanışın bir kuralını değiştirir (yüzde bonus değil). | 24 |
 | `99zzzzzz_zkdx19.js` | KDX19 · Kodex'te Uyanış (Sv 50 yol) ve İlahi Uyanış (Sv 100 ilahlık) | 2 |
 | `99zzzzzzz_cls17.js` | Sınıf kimliği (CLS17): her sınıf uzaktan, siluetinden tanınsın | 17 |
-| `99zzzzzzz_dus35.js` | V1-06 · Düşman gövdeleri: kutu piyon yerine prosedürel anatomi | 14 |
+| `99zzzzzzz_dus35.js` | V1-06 · Düşman gövdeleri: kutu piyon yerine prosedürel anatomi | 15 |
 | `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 25 |
 | `99zzzzzzz_hud16.js` | HUD16 · HUD yerleşim çözücü + kararlılık (2026-12-03) | 5 |
 | `99zzzzzzz_mmic16.js` | MMIC16 · Minimapte NPC simgeleri (2026-12-03, Emre isteği) | 2 |
@@ -229,7 +229,7 @@
 | `99zzzzzzzzzzzz_ux26.js` | UX26 · Kullanım kolaylığı (8 büyük iyileştirme) | 16 |
 | `99zzzzzzzzzzzzz_kale21.js` | KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (sondaj kulesi + kafes asansör = mahzene iniş), çevresinde | 50 |
 | `99zzzzzzzzzzzzzz_gate27.js` | GATE27 · Alfa 1.4 · İlk 30 dakika: sistemler seviyeyle açılır | 8 |
-| `99zzzzzzzzzzzzzz_intro27.js` | INTRO27 · Alfa 1.4 → yönetmen kurgusu · oyun içi giriş sinematiği | 33 |
+| `99zzzzzzzzzzzzzz_intro27.js` | INTRO27 · Alfa 1.4 · Prolog yerine oyun içi giriş sinematiği | 18 |
 | `99zzzzzzzzzzzzzz_olcum27.js` | OLCUM27 · Alfa 1.4 · Gerçek cihaz ölçüm rutini | 1 |
 | `99zzzzzzzzzzzzzzz_fix28.js` | FIX28 · Online parti mahzene inemiyordu | 3 |
 
@@ -247,8 +247,13 @@
 | `x/31_net.js` | NET31 · Netlik: ekranın kendi çözünürlüğüne kadar çık, 60 FPS'i bırakmadan | 4 |
 | `x/32_kumanda.js` | KUMANDA32 · Start = menü çekmecesi (envanter değil), çekmece kumandayla da gezilir. | 1 |
 | `x/33_ayar.js` | AYAR33 · Ayarlar: sık kullanılanlar açık, seyrek olanlar her sekmede "Gelişmiş ayarlar" altında; üstte Ana menü düğmesi. | 3 |
-| `x/34_v1.js` | V1 · Canlı Dünya: yaratma vitrini, kamera dili, efsanevi/mitik düşüş imzası | 7 |
+| `x/34_v1.js` | V1 · Canlı Dünya: yaratma vitrini, kamera dili, efsanevi/mitik düşüş imzası | 8 |
 | `x/35_anim.js` | V1-04/05/07 · Animasyon paketi (prosedürel, hazır klip yok) | 6 |
 | `x/35_gear.js` | V1-03/17 · Ekipman görünür: kuşanılan parça nadirliğine göre kahraman siluetini değiştirir | 3 |
-| `x/35_town.js` | V1-14 · Kasaba sakinleri: piyon yerine insan silueti + iş döngüleri (prosedürel) | 5 |
-| `x/41_thyra.js` | GÖMÜLÜ SES: Rehber Thyra (ElevenLabs eleven_v4, ses "Kardelen"; giriş sinematiği 99zzz…_intro27). Web derlemesinde assets/snd/ dosyalarına taşınır | 564 |
+| `x/35_town.js` | V1-14 · Kasaba sakinleri: piyon yerine insan silueti + iş döngüleri (prosedürel) | 2 |
+| `x/36_denge.js` | DENGE36 · Güç ölçekleme (oyuncu "OP" olmasın) + tecrübe donması onarımı | 6 |
+| `x/36_zirh.js` | ZIRH36 · Miğfer ve zırh çeşitliliği ×10 (prosedürel) + üstten görünen miğfer dokusu | 16 |
+| `x/37_imza.js` | IMZA37 · Sınıf imzaları: her sınıfa en az 8 fiziksel imza (renkten ve silahtan bağımsız siluet ayrımı) | 17 |
+| `x/38_suslem.js` | SÜSLEM38 · Eşya süslemeleri ×6: eşya × sınıf × 48 yükseliş yolu, nadirlikle destanlaşır (prosedürel) | 12 |
+| `x/39_arena.js` | ARENA39 · Alfa 1.5 · çok oyunculu kararlılık | 3 |
+| `x/40_dyz.js` | DYZ40 · Düşman yapay zekâsı, vuruş stilleri ve nekromant minyonları | 14 |
