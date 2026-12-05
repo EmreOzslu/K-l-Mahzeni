@@ -26,7 +26,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){HZ64.meas
 /* Ayarlar → Oyun: kare hızı hedefi */
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.hz64'))return r;
  const d=document.createElement('div');d.className='clw hz64';d.dataset.t14='oyun';const O=[['oto','Oto'],['60','60'],['90','90'],['120','120']];
- const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef. Oto = 60'a kilitli (ısınma yok, 60 tabanı güvende). 90/120 deneysel: ısınma olabilir; tutturamazsa görüntüyü bozmadan 60'a iner.</small>`;};
+ const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef · GPU: ${esc((HZ64.gpu||'?').replace(/ANGLE \(|\)$/g,'').slice(0,60))}. Oto = 60'a kilitli (ısınma yok, 60 tabanı güvende). 90/120 deneysel: ısınma olabilir; tutturamazsa görüntüyü bozmadan 60'a iner.</small>`;};
  d.innerHTML=f();d.onclick=ev=>{const t=ev.target.closest('[data-hz]');if(!t)return;SET.hz64=t.dataset.hz;saveSet();HZ64.fall=0;HZ64.tgt=0;hzPick64();d.innerHTML=f();};
  const p=b.querySelector('.bat14');if(p)p.after(d);else{const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}}catch(e){}return r;};}
 /* ===== tek geçişli çift yüz ·
@@ -44,3 +44,15 @@ function ds64(m,g){if(DS64.seen.has(m))return;DS64.seen.add(m);
 /* three, iki geçiş kararından hemen önce onBeforeRender'ı çağırır: malzeme ilk çiziminde tek geçişe alınır (kısa ömürlü efektler dahil).
    Kendi onBeforeRender'ı olan nesneler etkilenmez. Kare başına maliyet: çizilen nesne başına bir karşılaştırma. */
 if(DS64.on){THREE.Object3D.prototype.onBeforeRender=function(r,sc,c,g,m){if(m&&m.side===2)ds64(m,g);};}
+/* ===== GPU teşhisi · yazılım WebGL uyarısı · Yüksek kalite tutmuyorsa öneri =====
+   Chrome'da donanım hızlandırma kapalıysa (ya da GPU kara listedeyse) WebGL işlemcide çizilir (SwiftShader): oyun 5–15 FPS'e düşer, hiçbir ayar kurtarmaz. */
+HZ64.gpu='';try{const gl=renderer.getContext(),x=gl.getExtension('WEBGL_debug_renderer_info');HZ64.gpu=String(x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)||'');}catch(e){}
+HZ64.soft=/SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(HZ64.gpu);
+function hzNote64(id,html,btn,fn){if(document.getElementById(id))return;const d=document.createElement('div');d.id=id;
+ d.style.cssText='position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:60;max-width:min(92vw,560px);background:#241a10f2;border:1px solid #c9a86a;border-radius:10px;padding:10px 14px;color:#efe4cc;font-size:13px;line-height:1.45;box-shadow:0 8px 30px #000a';
+ d.innerHTML=html+`<div style="margin-top:8px;display:flex;gap:8px;justify-content:flex-end">${btn?`<button class="btn sm pri">${btn}</button>`:''}<button class="btn sm">Kapat</button></div>`;
+ const b=d.querySelectorAll('button');if(btn)b[0].onclick=fn;b[b.length-1].onclick=()=>d.remove();document.body.appendChild(d);}
+if(HZ64.soft&&!navigator.webdriver)setTimeout(()=>hzNote64('soft64','<b>Ekran kartı kullanılmıyor.</b> Tarayıcı grafikleri işlemciyle çiziyor; bu yüzden FPS çok düşük.<br>Chrome: <i>Ayarlar → Sistem → "Kullanılabilir olduğunda grafik hızlandırmayı kullan"</i>ı açıp tarayıcıyı yeniden başlatın. Ayrıca <i>chrome://gpu</i> sayfasında WebGL "Hardware accelerated" görünmeli.'),3000);
+/* Yüksek kalite elle seçilmiş ve cihaz 60'ı tutamıyor (yönetici 2+ kademe indi): bir kez Orta önerisi (malzemeler yüklemede seçildiği için yeniden yükler) */
+{let hb=0;setInterval(()=>{if(!HIGH||MODE!=='play'||document.hidden||HZ64.hiAsk)return;if(FGOV.lv>=2&&performance.now()>FGOV.grace){if(++hb>=5){HZ64.hiAsk=1;
+ hzNote64('hi64','<b>Yüksek kalite bu cihazda 60 FPS tutmuyor.</b> Orta kalite aynı oyunu çok daha akıcı oynatır.','Orta\'ya geç (yeniden yükler)',()=>{SET.q='mid';saveSet();location.reload();});}}else hb=0;},2000);}

@@ -161,7 +161,7 @@ function bindPas(B){const svg=B.querySelector('#treeSvg');
 /* ---------- settings ---------- */
 let RESET2=false;
 function setHTML(){return`<div class="list">
- <div class="li"><span>Grafik kalitesi <small style="color:var(--dim)">(yeniden yüklemede uygulanır)</small></span><div class="row">${[['auto','Otomatik'],['high','Yüksek'],['mid','Orta'],['low','Düşük']].map(([k,n])=>`<button class="btn sm${SET.q===k?' pri':''}" data-set="q:${k}">${n}</button>`).join('')}</div></div>
+ <div class="li"><span>Grafik kalitesi <small style="color:var(--dim)">(yeniden yüklemede uygulanır)</small></span><div class="row">${[['auto','Otomatik'],['high','Yüksek (güçlü ekran kartı)'],['mid','Orta'],['low','Düşük']].map(([k,n])=>`<button class="btn sm${SET.q===k?' pri':''}" data-set="q:${k}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Ses</span><button class="btn sm" data-set="sound">${SET.sound?'Açık':'Kapalı'}</button></div>
  <div class="li"><span>Ganimet filtresi</span><div class="row">${[['0','Hepsi'],['1','Büyülü+'],['2','Nadir+']].map(([k,n])=>`<button class="btn sm${(SET.filt||0)==+k?' pri':''}" data-set="filt:${k}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Kumanda titreşimi</span><button class="btn sm" data-set="rumble">${SET.rumble===false?'Kapalı':'Açık'}</button></div>
