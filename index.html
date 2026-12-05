@@ -14223,7 +14223,7 @@ PERSIST.push('adEss');
 function inv5Toast(t,sub,col){const d=document.createElement('div');d.className='tst5';d.style.setProperty('--c',col||'#7fe0ff');d.innerHTML=`<b>${t}</b>${sub?`<small>${sub}</small>`:''}`;document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),1800);setTimeout(()=>d.remove(),2300);}
 /* ---------- A) İKİNCİ NEFES: ölünce 6 sn hayalet olursun; bir düşman öldürürsen %30 canla geri dönersin (kat başına 1) ---------- */
 let GHZ5=null;
-function ghostVis(on){try{P.rig.root.traverse(m=>{if(m.material&&!m.userData.own){if(on){m.userData.go=m.material;m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.38;if(m.material.emissive){m.material.emissive.setHex(0x7fe0ff);m.material.emissiveIntensity=.8;}}else if(m.userData.go){m.material.dispose&&m.material.dispose();m.material=m.userData.go;m.userData.go=null;}}});}catch(e){}document.body.classList.toggle('ghost5',on);}
+function ghostVis(on){try{P.rig.root.traverse(m=>{if(m.material&&!m.userData.own){if(on){m.userData.go=m.material;m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.38;m.material.side=THREE.FrontSide;/* 64_hz: saydam çift yüz her karede iki geçiş + needsUpdate demek; hologramda arka yüz görünmez zaten */if(m.material.emissive){m.material.emissive.setHex(0x7fe0ff);m.material.emissiveIntensity=.8;}}else if(m.userData.go){m.material.dispose&&m.material.dispose();m.material=m.userData.go;m.userData.go=null;}}});}catch(e){}document.body.classList.toggle('ghost5',on);}
 {const _pd=playerDie;playerDie=function(){if(!P.dead&&!GHZ5&&Z&&Z.kind==='dungeon'&&!Z.sw&&!(typeof SFR!=='undefined'&&SFR)&&!(NET&&NET.on)&&MODE==='play'){Z.sw=1;GHZ5={t:6,pd:_pd};P.hp=1;P.es=0;P.ifr=6.3;ghostVis(true);sfx('phase');shake(.5);SLOW=Math.max(SLOW||0,.5);
   inv5Toast('İKİNCİ NEFES','6 saniye içinde bir düşman öldür · geri dön','#7fe0ff');return;}if(GHZ5)return;return _pd.apply(this,arguments);};}
 XTICK.push(dt=>{if(!GHZ5)return;GHZ5.t-=dt;P.hp=Math.max(1,Math.min(P.hp,1));P.ifr=Math.max(P.ifr,.2);let h=document.getElementById('gh5');if(!h){h=document.createElement('div');h.id='gh5';document.body.appendChild(h);}h.textContent='HAYALET · '+GHZ5.t.toFixed(1)+' sn';
@@ -14478,7 +14478,7 @@ setInterval(()=>{try{if(P&&typeof TIERS!=='undefined'&&(P.tiersOpen||0)<Math.min
 /* ===== 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) ===== */
 const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,grace:0,need:20,upT:0,pb0:null};
 /* 1) 90/120 Hz ekranlarda oyunu 60'a sabitle: gereksiz işi kes, ısınma/kısma olmasın */
-{const _lp=loop;loop=function(now){const I=1000/(SET.bat?30:60);if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
+{const _lp=loop;loop=function(now){const I=1000/(SET.bat?30:(FGOV.hz||60));/* FGOV.hz: 64_hz yüksek yenilemede 90/120 */if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
  if(now<FGOV.next-3){requestAnimationFrame(loop);return;}FGOV.next=Math.max(FGOV.next+I,now+I*.75);
  if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;if(d<400)FGOV.ema+=(Math.min(d,120)-FGOV.ema)*.08;/* çok yavaş kareler de sayılır (eskiden 120+ ms hiç sayılmıyordu → ağır yükte yönetici kör kalıyordu); 400+ ms sekme/yükleme takılmasıdır */}FGOV.last=now;return _lp(now);};}
 /* 2) eski çakışan çözünürlük ayarlayıcıyı devre dışı bırak — tek yönetici */
@@ -21910,7 +21910,7 @@ function chap27(n,t,sub){const e=moEl27('ch');if(!n){e.className='ch';return;}co
 /* rota haritası: liman → kale; kesik çizgi geminin yol aldığı kadar çizilir */
 function route27(on){const e=moEl27('rt',`<svg viewBox="0 0 200 92"><path class="sea" d="M6 70 C 40 20, 90 84, 130 44 S 180 26, 194 30"/><path class="go" pathLength="1" d="M6 70 C 40 20, 90 84, 130 44 S 180 26, 194 30"/><circle class="sh" r="3.2"/><g class="cp" transform="translate(178 74)"><circle r="9"/><path d="M0-12 L2.4 0 L0 12 L-2.4 0Z"/></g></svg><small><b>${ti27('Liman','Port')}</b><span>${ti27('Kül Kalesi','Ash Keep')}</span></small>`);
  if(!on){e.classList.remove('in');IN27.rt=0;return;}IN27.rt=1;e.classList.add('in');if(on===2)e.classList.add('near');}
-function moTick27(){if(!IN27.rt)return;const e=document.querySelector('#cin27 .rt');if(!e)return;const k=Math.min(1,(IN27.sail||0)/SAIL27),q=1-Math.pow(1-k,2.4);
+function moTick27(){if(!IN27.rt)return;const tn=performance.now();if(tn-(IN27.rtT||0)<110)return;IN27.rtT=tn;/* 9 Hz yeter: DOM/SVG her karede yazılmaz */const e=document.querySelector('#cin27 .rt');if(!e)return;const k=Math.min(1,(IN27.sail||0)/SAIL27),q=1-Math.pow(1-k,2.4);
  if(!IN27.rp){IN27.rp=e.querySelector('path.go');IN27.rs=e.querySelector('circle.sh');IN27.rc=e.querySelector('g.cp');}
  if(Math.abs(q-(IN27.rq||-1))<.002)return;IN27.rq=q;IN27.rp.style.strokeDashoffset=String(1-q);
  try{const P2=IN27.rp.getPointAtLength(q*IN27.rp.getTotalLength());IN27.rs.setAttribute('cx',P2.x.toFixed(1));IN27.rs.setAttribute('cy',P2.y.toFixed(1));}catch(_){}
@@ -24422,7 +24422,53 @@ XP.sig63={t:"Sigvald'ın izi",html(){const st=sig63();const fl=Object.keys(SIG63
  ${st.gec?'<div class="sgi63 gec"><b>38 · Sigvald\'ı geçtin</b></div>':''}</div>`;}};
 try{for(const c of HUB26)if(c[0]==='mac'){if(!c[2].some(it=>it[0]==='x:sig63'))c[2].push(['x:sig63','◯',"Sigvald'ın izi",'Duvarlardaki işaretler ve son kamp']);}}catch(e){}
 
-/* ================= ARAZI64 · Yumuşak engebe: zindan zemini basamaklı teraslar yerine sürekli, yumuşak bir yükseklik alanı =================
+/* ===== 64 · Yüksek yenileme (90/120 Hz) + derleme takılması önlemi =====
+   1) Ekranın yenileme hızı ölçülür (ham rAF aralıklarının ortancası). "Oto": ekran ≥ 85 Hz ve cihaz düşük profilde değilse hedef 90, yoksa 60.
+      Elle: 60 · 90 · 120. Kare sınırlayıcı (69_fps) FGOV.hz'i okur.
+   2) Kayıpsız geri düşüş: hedef 60'ın üstündeyken kareler 2,4 sn boyunca hedefin %93'ünün altında kalırsa kalite DÜŞMEZ, hedef 60'a iner
+      (kalite yöneticisi yalnız 60'ın altında devreye girer). Oto'da en çok 2 kez, 75 sn arayla yeniden denenir; titreşim olmaz.
+   3) three.js her shader derlemesinde hata günlüğünü senkron okur (getProgramInfoLog) → yeni malzeme ilk görüldüğünde GPU beklenir, kare takılır.
+      Yayında kapalı; QA (webdriver) ve ?dbg ile açık kalır ki shader hataları yakalansın. */
+const HZ64={disp:60,d:[],tgt:60,low:0,fall:0,tryT:0,last:0,meas:0};
+try{if(!navigator.webdriver&&!/[?&]dbg\b/.test(location.search))renderer.debug.checkShaderErrors=false;}catch(e){}
+function hzPick64(){const s=SET.hz64||'oto';let t;
+ if(s==='oto')t=(HZ64.disp>=85&&!LOW&&!SET.bat&&!SET.bat14&&HZ64.fall<2)?90:60;else t=HZ64.fall>=2?60:(+s||60);
+ if(t!==HZ64.tgt){HZ64.tgt=t;HZ64.low=0;}FGOV.hz=HZ64.tgt;FGOV.next=0;}
+/* ham rAF aralıkları: kare sınırlayıcının dışında, en dış sarmalayıcıda */
+{const _l=loop;loop=function(now){const d=now-HZ64.last;HZ64.last=now;
+  if(HZ64.meas<90&&d>4&&d<40){HZ64.d.push(d);if(++HZ64.meas===90){const a=HZ64.d.sort((x,y)=>x-y),m=a[45],hz=1000/m;
+    HZ64.disp=hz>=135?144:hz>=110?120:hz>=85?90:60;HZ64.d=[];hzPick64();}}
+  return _l.apply(this,arguments);};}
+/* hedef tutmuyorsa 60'a in (kalite korunur); Oto'da sonra bir kez daha dene */
+setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden)return;const now=performance.now();if(now<FGOV.grace||!FGOV.hz)return;
+ const fps=1000/FGOV.ema;
+ if(FGOV.hz>60){if(fps<FGOV.hz*.93){if(++HZ64.low>=6){HZ64.fall++;HZ64.tryT=now+75000;FGOV.hz=HZ64.tgt=60;FGOV.next=0;HZ64.low=0;}}else HZ64.low=0;}
+ else if((SET.hz64||'oto')!=='60'&&HZ64.fall&&HZ64.fall<2&&now>HZ64.tryT&&FGOV.lv===0&&fps>=59.5){HZ64.tgt=0;hzPick64();}},400);
+/* sekme dönüşü / ekran değişimi (harici monitör): yeniden ölç */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){HZ64.meas=0;HZ64.d=[];}});
+/* Ayarlar → Oyun: kare hızı hedefi */
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.hz64'))return r;
+ const d=document.createElement('div');d.className='clw hz64';d.dataset.t14='oyun';const O=[['oto','Oto'],['60','60'],['90','90'],['120','120']];
+ const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef. Oto: 90 Hz+ ekranda 90'a çıkar; tutturamazsa görüntüyü bozmadan 60'a iner.</small>`;};
+ d.innerHTML=f();d.onclick=ev=>{const t=ev.target.closest('[data-hz]');if(!t)return;SET.hz64=t.dataset.hz;saveSet();HZ64.fall=0;HZ64.tgt=0;hzPick64();d.innerHTML=f();};
+ const p=b.querySelector('.bat14');if(p)p.after(d);else{const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}}catch(e){}return r;};}
+/* ===== tek geçişli çift yüz ·
+   three r147 yarı saydam + DoubleSide malzemeyi her karede İKİ geçişte çizer ve her geçişte side'ı değiştirip needsUpdate=true yapar
+   (ölçüm, 60 düşmanlı savaş: karede ~25 nesne → 50 çizim, 50 program doğrulaması, saydam piksel iki kez).
+   Işıksız (MeshBasic) malzemede, sıranın görüntüyü değiştirmediği durumlarda (eklemeli harmanlama ya da düz geometri, derinlik yazmadan)
+   malzeme FrontSide'a alınır ve ayıklama kapatılır: iki yüz tek geçişte, tek çizimde çizilir. Görüntü aynıdır (ışık yok, sıra fark etmez). */
+const DS64={on:1,n:0,t:0,seen:new WeakSet()};
+/* state.disable önbelleği de günceller: sonraki FrontSide malzemede three ayıklamayı kendisi geri açar */
+try{const st=renderer.state,_sm=st.setMaterial;st.setMaterial=function(m){_sm.apply(this,arguments);if(m&&m.userData&&m.userData.ds64)st.disable(2884);};}catch(e){DS64.on=0;}
+function flat64(g){try{if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,x=b.max.x-b.min.x,y=b.max.y-b.min.y,z=b.max.z-b.min.z,M=Math.max(x,y,z);return M>0&&Math.min(x,y,z)<M*.002;}catch(e){return false;}}
+function ds64(m,g){if(DS64.seen.has(m))return;DS64.seen.add(m);
+ if(!m.transparent||!m.isMeshBasicMaterial||m.userData.keep2)return;
+ if(m.blending===THREE.AdditiveBlending||(m.depthWrite===false&&flat64(g))){m.userData.ds64=1;m.side=THREE.FrontSide;m.needsUpdate=true;DS64.n++;}}
+/* three, iki geçiş kararından hemen önce onBeforeRender'ı çağırır: malzeme ilk çiziminde tek geçişe alınır (kısa ömürlü efektler dahil).
+   Kendi onBeforeRender'ı olan nesneler etkilenmez. Kare başına maliyet: çizilen nesne başına bir karşılaştırma. */
+if(DS64.on){THREE.Object3D.prototype.onBeforeRender=function(r,sc,c,g,m){if(m&&m.side===2)ds64(m,g);};}
+
+/* ================= ARAZI65 · Yumuşak engebe: zindan zemini basamaklı teraslar yerine sürekli, yumuşak bir yükseklik alanı =================
  Eski hâl (99j_terrain10): katların %60–90'ı tamamen düz; kalanı 0,21'lik keskin basamaklarla çıkılan düz platformlar.
  Yeni hâl (yalnız yükseklik alanı ve karo biçimi değişir; tüm "zemine oturma" boru hattı (gY10) aynen kullanılır):
   1) Oda seviyeleri: odaların bir kısmı hafif yüksekte (0 / 0,26 / 0,48). Aradaki fark basamakla değil, koridor boyunca yayılan
@@ -24436,15 +24482,15 @@ try{for(const c of HUB26)if(c[0]==='mac'){if(!c[2].some(it=>it[0]==='x:sig63'))c
      yapım anında bir kez). Basamak kenarlıkları ve
      kaya yığıntıları üretilmez. Duvarlar her zaman zeminden başlar (alttan boşluk kalmaz).
  Örnek sayısı artmaz (aynı karo/duvar örnekleri), kare başına iş eskisinden ucuz (gY10 tek çift-doğrusal okuma).
- Deterministik (hash2, Math.random yok): çevrimiçi herkes aynı araziyi görür. Kapatma: SET.arazi64=false. ================= */
-const AR64={on:()=>!(typeof SET!=='undefined'&&SET.arazi64===false),slope:.1,amp:.3,st:null};
-function th64(z){const a=ACTS[z.act];if(a&&a.outdoor)return 1.5;const L=z.layout||'';
+ Deterministik (hash2, Math.random yok): çevrimiçi herkes aynı araziyi görür. Kapatma: SET.arazi65=false. ================= */
+const AR65={on:()=>!(typeof SET!=='undefined'&&SET.arazi65===false),slope:.1,amp:.3,st:null};
+function th65(z){const a=ACTS[z.act];if(a&&a.outdoor)return 1.5;const L=z.layout||'';
  return L==='cave'?1.3:L==='chasm'?1.1:(L==='crypt'||L==='cloister'||L==='hub'||L==='maze')?.7:L==='rooms'?.9:1;}
-const ss64=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+const ss65=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
 /* değer gürültüsü (kafes L hücre, yumuşak ara değer) */
-function vn64(x,y,L,sd){const fx=x/L,fy=y/L,x0=Math.floor(fx),y0=Math.floor(fy);let tx=fx-x0,ty=fy-y0;tx=tx*tx*(3-2*tx);ty=ty*ty*(3-2*ty);
+function vn65(x,y,L,sd){const fx=x/L,fy=y/L,x0=Math.floor(fx),y0=Math.floor(fy);let tx=fx-x0,ty=fy-y0;tx=tx*tx*(3-2*tx);ty=ty*ty*(3-2*ty);
  const h=(i,j)=>hash2(i,j,sd)*2-1;return lerp(lerp(h(x0,y0),h(x0+1,y0),tx),lerp(h(x0,y0+1),h(x0+1,y0+1),tx),ty);}
-function smGen64(z){const W=z.W,H=z.H,g=z.grid,N=W*H,sd=((z.seed|0)^((z.floor|0)*7919)^0x5a64)|0;const F=k=>g[k]===0;
+function smGen65(z){const W=z.W,H=z.H,g=z.grid,N=W*H,sd=((z.seed|0)^((z.floor|0)*7919)^0x5a65)|0;const F=k=>g[k]===0;
  /* duvar uzaklığı (4 komşu BFS, en çok 8) */
  const D=new Uint8Array(N).fill(8),q=[];for(let k=0;k<N;k++)if(!F(k)){D[k]=0;q.push(k);}
  for(let i=0;i<q.length;i++){const k=q[i],v=D[k];if(v>=7)continue;const x=k%W,y=(k/W)|0;
@@ -24454,19 +24500,19 @@ function smGen64(z){const W=z.W,H=z.H,g=z.grid,N=W*H,sd=((z.seed|0)^((z.floor|0)
  (z.rooms||[]).forEach((r,i)=>{if(!r||!r.w||!r.h)return;const hv=hash2(i,77,sd);const lv=i===0?0:hv<.45?0:hv<.8?.26:.48;
   const mound=r.w>=9&&r.h>=9&&!r.pool&&!r.circ&&hash2(i,91,sd)<.5,cx=r.x+r.w/2,cy=r.y+r.h/2,rr=Math.min(r.w,r.h)/2;
   for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++){if(x<0||y<0||x>=W||y>=H)continue;const k=y*W+x;if(!F(k))continue;
-   let v=lv;if(mound){const d=Math.hypot(x+.5-cx,y+.5-cy)/rr;v+=.3*ss64(1,.25,d);}A[k]=v;Aw[k]=1;if(r.pool||r.circ)flat[k]=1;}});
+   let v=lv;if(mound){const d=Math.hypot(x+.5-cx,y+.5-cy)/rr;v+=.3*ss65(1,.25,d);}A[k]=v;Aw[k]=1;if(r.pool||r.circ)flat[k]=1;}});
  /* difüzyon: odalar yumuşak çapa, koridorlar rampa */
  let h=new Float32Array(N),t=new Float32Array(N);for(let k=0;k<N;k++)h[k]=A[k];
  const avg=(src,k)=>{let s=0,n=0;const x=k%W;if(x>0&&F(k-1)){s+=src[k-1];n++;}if(x<W-1&&F(k+1)){s+=src[k+1];n++;}if(k>=W&&F(k-W)){s+=src[k-W];n++;}if(k<N-W&&F(k+W)){s+=src[k+W];n++;}return n?s/n:src[k];};
  for(let it=0;it<48;it++){for(let k=0;k<N;k++){if(!F(k)){t[k]=0;continue;}const a=avg(h,k);t[k]=Aw[k]?lerp(a,A[k],.3):a;}const s=h;h=t;t=s;}
  /* doğal dalga (açık alan içinde) */
- const amp=AR64.amp*th64(z);
- for(let k=0;k<N;k++){if(!F(k)||flat[k])continue;const x=k%W,y=(k/W)|0;const w=ss64(1,4,D[k]);if(w<=0)continue;
-  const n=vn64(x,y,10,sd)+.4*vn64(x+37,y+11,4.5,sd^0x2f);h[k]+=amp*w*(n*.5+.35);}
+ const amp=AR65.amp*th65(z);
+ for(let k=0;k<N;k++){if(!F(k)||flat[k])continue;const x=k%W,y=(k/W)|0;const w=ss65(1,4,D[k]);if(w<=0)continue;
+  const n=vn65(x,y,10,sd)+.4*vn65(x+37,y+11,4.5,sd^0x2f);h[k]+=amp*w*(n*.5+.35);}
  /* düz kalan yerler */
  const flatAt=(px,pz,R,to)=>{if(!(px>=0))return;const x0=Math.max(0,Math.floor(px-R-1)),x1=Math.min(W-1,Math.ceil(px+R+1)),y0=Math.max(0,Math.floor(pz-R-1)),y1=Math.min(H-1,Math.ceil(pz+R+1));
   const ck=Math.floor(pz)*W+Math.floor(px);const h0=to!==undefined?to:(h[ck]||0);
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=y*W+x;if(!F(k))continue;const tt=ss64(R,R*.45,Math.hypot(x+.5-px,y+.5-pz));if(tt>0)h[k]=lerp(h[k],h0,tt);}};
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=y*W+x;if(!F(k))continue;const tt=ss65(R,R*.45,Math.hypot(x+.5-px,y+.5-pz));if(tt>0)h[k]=lerp(h[k],h0,tt);}};
  for(let k=0;k<N;k++)if(flat[k])h[k]=lerp(h[k],avg(h,k),.5);
  if(z.start)flatAt(z.start.x,z.start.z,4,0);
  if(z.exitIt)flatAt(z.exitIt.x,z.exitIt.z,3.2);
@@ -24475,21 +24521,21 @@ function smGen64(z){const W=z.W,H=z.H,g=z.grid,N=W*H,sd=((z.seed|0)^((z.floor|0)
  for(let p=0;p<3;p++){for(let k=0;k<N;k++){if(!F(k)){t[k]=0;continue;}let s=h[k]*2,n=2;const x=k%W;
    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){if(!i&&!j)continue;const xx=x+i,kk=k+j*W+i;if(xx<0||xx>=W||kk<0||kk>=N||!F(kk))continue;s+=h[kk];n++;}t[k]=s/n;}const s=h;h=t;t=s;}
  for(let it=0;it<8;it++)for(let k=0;k<N;k++){if(!F(k))continue;const x=k%W;let m=h[k];
-  for(const d of [1,-1,W,-W]){const kk=k+d;if(kk<0||kk>=N||(d===1&&x===W-1)||(d===-1&&x===0)||!F(kk))continue;if(h[kk]-AR64.slope>m)m=h[kk]-AR64.slope;}h[k]=m;}
+  for(const d of [1,-1,W,-W]){const kk=k+d;if(kk<0||kk>=N||(d===1&&x===W-1)||(d===-1&&x===0)||!F(kk))continue;if(h[kk]-AR65.slope>m)m=h[kk]-AR65.slope;}h[k]=m;}
  for(let k=0;k<N;k++)h[k]=F(k)?Math.max(0,h[k]):0;
  /* köşe yükseklikleri (karo yüzeyi ve gY10 bunlardan) */
  const VW=W+1,V=new Float32Array(VW*(H+1));for(let y=0;y<=H;y++)for(let x=0;x<=W;x++){let s=0,n=0;
   for(let j=-1;j<=0;j++)for(let i=-1;i<=0;i++){const xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=W||yy>=H)continue;const k=yy*W+xx;if(!F(k))continue;s+=h[k];n++;}V[y*VW+x]=n?s/n:0;}
- z.h10=h;z.v64=V;let mx=0,sum=0,c=0;for(let k=0;k<N;k++)if(F(k)){mx=Math.max(mx,h[k]);sum+=h[k];c++;}AR64.st={f:z.floor,max:+mx.toFixed(2),ort:+(sum/Math.max(1,c)).toFixed(2),tema:th64(z)};}
+ z.h10=h;z.v65=V;let mx=0,sum=0,c=0;for(let k=0;k<N;k++)if(F(k)){mx=Math.max(mx,h[k]);sum+=h[k];c++;}AR65.st={f:z.floor,max:+mx.toFixed(2),ort:+(sum/Math.max(1,c)).toFixed(2),tema:th65(z)};}
 /* 99j_terrain10'un alanını yumuşak alanla değiştir (aynı uygunluk: zindan, patron/arena/pvp/dünya değil) */
-{const _tg=terGen10;terGen10=function(z){_tg.apply(this,arguments);if(z)z.v64=null;try{if(z&&z.h10&&AR64.on())smGen64(z);}catch(e){console.warn('arazi64',e);if(z)z.v64=null;}};}
+{const _tg=terGen10;terGen10=function(z){_tg.apply(this,arguments);if(z)z.v65=null;try{if(z&&z.h10&&AR65.on())smGen65(z);}catch(e){console.warn('arazi65',e);if(z)z.v65=null;}};}
 /* zemin yüksekliği: köşe ızgarasında çift doğrusal (karonun eğik yüzeyiyle aynı) */
-{const _gy=gY10;gY10=function(x,z,zone){const Zn=zone||Z;if(!Zn||!Zn.v64)return _gy.apply(this,arguments);const W=Zn.W,H=Zn.H,V=Zn.v64,VW=W+1;
+{const _gy=gY10;gY10=function(x,z,zone){const Zn=zone||Z;if(!Zn||!Zn.v65)return _gy.apply(this,arguments);const W=Zn.W,H=Zn.H,V=Zn.v65,VW=W+1;
  const cx=Math.max(0,Math.min(W-1,Math.floor(x))),cy=Math.max(0,Math.min(H-1,Math.floor(z)));const tx=Math.max(0,Math.min(1,x-cx)),ty=Math.max(0,Math.min(1,z-cy));const i=cy*VW+cx;
  return lerp(lerp(V[i],V[i+1],tx),lerp(V[i+VW],V[i+VW+1],tx),ty);};}
 /* karo eğimi + duvarlar zeminden başlar; basamak kenarlığı/kaya yığıntısı yok */
-{const _te=terEdges10;terEdges10=function(z,M){if(!z||!z.v64)return _te.apply(this,arguments);
- const W=z.W,H=z.H,V=z.v64,VW=W+1,m=new THREE.Matrix4(),sh=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),c=new THREE.Color();
+{const _te=terEdges10;terEdges10=function(z,M){if(!z||!z.v65)return _te.apply(this,arguments);
+ const W=z.W,H=z.H,V=z.v65,VW=W+1,m=new THREE.Matrix4(),sh=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),c=new THREE.Color();
  for(const o of z.group.children){if(!o.isInstancedMesh||!o.count)continue;const pr=o.geometry&&o.geometry.parameters;const isFloor=pr&&pr.height===.6&&pr.width===1;const isWall=o.material===M.wall;
   if(!isFloor&&!isWall)continue;
   for(let k=0;k<o.count;k++){o.getMatrixAt(k,m);m.decompose(p,q,s);const x=Math.floor(p.x),y=Math.floor(p.z);if(x<0||y<0||x>=W||y>=H)continue;
