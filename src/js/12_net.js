@@ -92,7 +92,7 @@ function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r
   if(r.wh)R.yaw.rotation.y+=dt*18;else R.yaw.rotation.y+=angDiff(r.vf||0,R.yaw.rotation.y)*Math.min(1,dt*16);
   if(r.la){r.lt=(r.lt||0)+dt/(r.ld||.45);if(r.lt>=1){r.la=null;r.lt=0;r.sk9=0;}}
   const ld=r.ld||.45;
-  if(r.dead){if(!r.lay){r.lay=1;r.la=null;}animRig(R,0,{spd:0,act:null,actT:0,actDur:1,hurt:0,T});R.body.rotation.x=lerp(R.body.rotation.x,-1.45,1-Math.exp(-dt*8));R.root.position.y=.05;r.el.style.opacity='.5';}
+  if(r.dead){if(!r.lay){r.lay=1;r.la=null;r.el.style.opacity='.5';}animRig(R,0,{spd:0,act:null,actT:0,actDur:1,hurt:0,T});R.body.rotation.x=lerp(R.body.rotation.x,-1.45,1-Math.exp(-dt*8));R.root.position.y=.05;}
   else{if(r.lay){r.lay=0;remReset(r);r.el.style.opacity='';}
    animRig(R,dt,{spd:r.rl>0?0:Math.min(4,r.spS),act:r.la||null,actT:r.la?Math.min(.999,r.lt)*ld:0,actDur:ld,hurt:r.hurt9>0?1:0,T});
    if(r.hurt9>0)r.hurt9-=dt;
@@ -100,7 +100,7 @@ function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r
    else if(B.rotation.x&&!(r.ty>.05)){B.rotation.x=0;}
   }
   }catch(e){if(!r.err9){r.err9=1;console.warn('remote',e);}}
-  const[sx,sy,v]=toScreen(r.x,2.3+(r.y||0),r.z);if(v)r.el.style.transform=`translate(${sx|0}px,${sy|0}px) translate(-50%,-100%)`;}}
+  const[sx,sy,v]=toScreen(r.x,2.3+(r.y||0),r.z);/* 37: etiket yalnız piksel değişince yazılır (her kare DOM yazımı yok) */if(v){const ix=sx|0,iy=sy|0;if(ix!==r.lx37||iy!==r.ly37){r.lx37=ix;r.ly37=iy;r.el.style.transform=`translate(${ix}px,${iy}px) translate(-50%,-100%)`;}}}}
 function netLook(){try{const o=eqLook();const w=P.eq.weapon;o.wm=w?(w.m||(baseOf(w.base)||{}).m||'sword'):(CLASSES[P.cls]?CLASSES[P.cls].wpn[0]:'sword');o.wc=w?[0xa8a8b0,0x9a9aff,0xffe060,0xff8a24,0xd4a35a,0x3dffd0][w.rar]:0xa8a8b0;return o;}catch(e){return null;}}
 function nearestPlayerFor(e){let best=null,bd=Math.hypot(P.x-e.x,P.z-e.z)+(P.dead?999:0);const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];if(r.zk!==zk||!r.alive)continue;const d=Math.hypot(r.x-e.x,r.z-e.z);if(d<bd-.5){bd=d;best=r;}}return best;}
 /* ---- enemies: host snapshots, guest puppets ---- */

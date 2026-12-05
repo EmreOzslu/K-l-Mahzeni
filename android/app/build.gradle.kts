@@ -13,7 +13,7 @@ android {
         minSdk = 26
         targetSdk = 34
         versionCode = vCode
-        versionName = "1.04.$vCode"
+        versionName = "1.5.$vCode"
     }
     signingConfigs {
         create("km") {
