@@ -36,5 +36,5 @@ function rim10(m,col){if(!m||!m.isMeshStandardMaterial||LOOK10.rimMats.has(m))re
   if(!s.act){r.chest.rotation.x+=a*.2;r.body.rotation.z=r.bank10;}else r.body.rotation.z=lerp(r.body.rotation.z,0,Math.min(1,dt*10));
   if(r.robe10&&r.legL){r.robe10.rotation.x=(r.legR.rotation.x-r.legL.rotation.x)*.08-a*.12;}}catch(e){}};}
 /* düşman doğuşu: zeminden 300 ms'de yükselir */
-{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&e.rig&&!(o&&o.boss)&&MODE==='play'&&Z===z&&z.kind!=='town'&&!e.pvp){e.rise10=0;e.rig.root.position.y=-.9;if(typeof smoke==='function')smoke(e.x,.1,e.z,3);}}catch(x){}return e;};}
+{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&e.rig&&!(o&&o.boss)&&MODE==='play'&&Z===z&&z.kind!=='town'&&!e.pvp&&t!=='pvpd'){e.rise10=0;e.rig.root.position.y=-.9;if(typeof smoke==='function')smoke(e.x,.1,e.z,3);}}catch(x){}return e;};}
 {const _rn=render;render=function(){try{if(Z&&Z.enemies){const dt=1/60;for(const e of Z.enemies){if(e.rise10==null||!e.rig)continue;e.rise10+=dt;const k=Math.min(1,e.rise10/.3);e.rig.root.position.y=-(1-k)*(1-k)*.9;if(k>=1){e.rise10=null;e.rig.root.position.y=0;}}}}catch(x){}return _rn.apply(this,arguments);};}

@@ -2,6 +2,18 @@
 
 Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
+## Alfa 1.5 · Sağlam Bağ
+
+- **Arena düzeltildi ⚔**: Kül Arenası'nda bir oyuncunun ekranında üstüne yapışık, durmadan yeniden doğan hayalet "Rakip" düşmanı artık çıkmıyor (oda sahibinin görünmez vuruş vekili ağa gerçek düşman olarak gidiyordu).
+- **Kimin vuruşu kimin ⚔**: arkadaşın saldırınca onun kılıç savrulması, sesi ve sarsıntısı artık senin karakterinde oynamıyor; efekt onun yerinde çıkar, uzak vuruş sende oyunu dondurmaz (zindan ve arena).
+- **Ağ akıcılığı 🌐**: gönderen saatiyle zamanlama, ağa göre uyarlanan gecikme, yumuşak eğrili ara konum ve sönümlü öngörü; düşman konumları santimetre hassasiyetinde. Online parti kafes asansörüyle mahzene birlikte iner.
+- **İtibar 🏅**: 20 unvan, amblem, renk şeması, rakip, mühür, geçmiş ve parti rozetleri; plakada itibar parıltısı. Dünya patronu partide paylaşılır.
+- **Canlı dünya ✦**: karakter yaratma vitrini (sürükle-çevir, sınıf duruşu), yeni kamera dili, efsanevi/mitik düşüş imzası, zindan uçurum tabanı; düşmanlara prosedürel gövde, doğuş/darbe/ölüm animasyonları; kale halkı insan silueti ve iş döngüleri.
+- **Netlik 🔍**: çözünürlük ekranın kendi yoğunluğuna kadar çıkar, FPS düşerse önce çözünürlük kısılır; masaüstünde 4× MSAA. Ayarlar → Tam çözünürlük.
+- **Kumanda ve klavye 🎮**: Share menü çekmecesi, Start → Ayarlar; yazı kutusuna yazarken harf kısayolları panel açmıyor.
+- **Performans ⚡**: mobil HUD yerleşimi artık yarım saniyede bir zorunlu yerleşim hesaplatmıyor (periyodik takılma); uzak oyuncu etiketleri, öfke düğmesi ve beceri çubuğu her kare DOM'a yazmıyor.
+- **Düzeltmeler**: kullanılan kalıntı/heykel etiketi ekranda donmuyor; ana menü ve karakter değiştirmede kayıt hemen yazılır; kale görev ünlemleri NPC'yi izler.
+
 ## Alfa 1.4 · Derinlik ve Meydan Okumalar
 
 - **Kale yaşıyor 🏘**: 71 sakin; her birinin evi, işi ve kale saatine bağlı bir günü var (1 gün = 24 dk). Hamallar rıhtımdan çarşıya sandık taşır, derin işçileri sabah kafesle iner akşam çıkar, akşam Han dolar, gece sokaklar boşalır. Han büyüdü. Sakinlerle konuş: kuyu, kül yağmuru, Sigvald, Kapakçılar, kuyunun tarihi, tellalın günlük haberi.
