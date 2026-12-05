@@ -1,0 +1,3 @@
+dal: ccr-e930381a-qd0l93
+tarih: 2026-12-05
+modül: src/js/x/48_defter.js
