@@ -132,7 +132,7 @@ function plate27(b,id){const p=ui27().querySelector('.pl');if(!b){p.className='p
 function fade27(to,sec){const f=fadeEl21();f.className='on';f.style.transition='opacity '+(sec||.5)+'s';f.style.opacity=String(to);if(!to)setTimeout(()=>{if(!IN27.on||f.style.opacity==='0'){f.className='';f.style.transition='';}},(sec||.5)*1000+80);}
 /* ---------- kamera: çekimler ---------- */
 const CP27=new THREE.Vector3(),CL27=new THREE.Vector3();
-function cut27(fn,dur,dyn){IN27.dyn=dyn?1:0;IN27.liftT=0;IN27.shot=fn;IN27.st=0;IN27.sd=dur||6;IN27.tp=null;IN27.lift=0;occl27();}
+function cut27(fn,dur,dyn){if(typeof K21!=='undefined')K21.cinIn=null;IN27.dyn=dyn?1:0;IN27.liftT=0;IN27.shot=fn;IN27.st=0;IN27.sd=dur||6;IN27.tp=null;IN27.lift=0;occl27();}
 /* yörünge: hedef etrafında az (0 = güney/+z, derece), el yükselme (derece), d uzaklık. Kasaba sıkışık: el ≥ ~22° tutulur, dar açı (teleobjektif) */
 function orbP27(tx,ty,tz,az,el,d){const a=az*Math.PI/180,e=el*Math.PI/180;CP27.set(tx+Math.sin(a)*Math.cos(e)*d,ty+Math.sin(e)*d,tz+Math.cos(a)*Math.cos(e)*d);CL27.set(tx,ty,tz);}
 function orb27(T,a,b){return k=>{const q=ez27(k),t=typeof T==='function'?T():T;orbP27(t[0],t[1],t[2],lerp(a[0],b[0],q),lerp(a[1],b[1],q),lerp(a[2],b[2],q));return lerp(a[3],b[3],q);};}
@@ -198,11 +198,14 @@ const BEATS27=[
  ...[['han',1],['simya',0],['demir',1],['muhur',0],['carsi',1],['talim',0]].map(([id,v],i)=>({go(){const b=b27(id);if(!b){IN27.skipB=1;return;}
    {const[px,pz]=DOCK27.plaza;if(Math.hypot(P.x-px,P.z-pz)>3||Math.hypot(gp27().x-px,gp27().z-pz)>3)place27(px-.9,pz-.3,px+.4,pz+.3);IN27.follow=false;}
    const[cx,cz]=bc27(id),[dx,dz]=door27(id);let nx=dx-cx,nz=dz-cz;const nd=Math.hypot(nx,nz)||1;nx/=nd;nz/=nd;const s=i%2?1:-1,lx=-nz*s,lz=nx*s;IN27.look=[dx,dz];CLK.kind=null;
-   const a0=azTo27(cx,cz,dx,dz)+s*26;cut27(orb27([dx+(cx-dx)*.12,1.5,dz+(cz-dz)*.12],v?[a0,42,12.5,30]:[a0,36,10.5,32],v?[a0-s*10,33,10,25]:[a0-s*7,30,9,27]),v?9:3.6);
+   const az=azTo27(cx,cz,dx,dz);
+   /* önce çatısıyla bütün bina, meydan tarafından geniş açı (2 sn); sonra çatı solar, kapı yönünden dik açıyla içeri süzülür (4 sn) */
+   const ext=orb27([cx,2.6,cz],[az+s*24,30,v?21:19,36],[az+s*12,27,v?18:16.5,33]),TE=2,TI=4,inn=orb27([cx,.4,cz],[az+s*8,66,14,42],[az+s*2,58,11,40]);
+   cut27(k=>{const t=k*(TE+TI);if(t<TE){K21.cinIn=null;return ext(t/TE);}K21.cinIn=b.id;return inn((t-TE)/TI);},TE+TI);
    try{ringFx(dx,dz,b.col,.4,2.6,1.6);flashFx(dx,1.2,dz,b.col,2.5,.8);}catch(_){}plate27(b,id);
    if(v){if(EN27i)say27({who:GD27,col:0x3e5a5a,tr:BTXT27[id],en:BTXT27[id]});else say27({who:GD27,col:0x3e5a5a,vo:id,hold:.5});}else stopLine27(1);},
   tick(){IN27.pt=(IN27.pt||0)+IN27.dt;if(IN27.pt>1.1){IN27.pt=0;const[dx,dz]=door27(id),b=b27(id);try{b&&ringFx(dx,dz,b.col,.4,2.2,1.0);}catch(_){}}},
-  until(){return v?lineDone27():IN27.bt>=3.4;},max:v?16:4})),
+  until(){return v?lineDone27()&&IN27.bt>=6:IN27.bt>=6;},max:v?16:6.4})),
  /* 15 · kuyu: tepeden içine bakış */
  {go(){plate27(null);stopLine27(1);const cx=K21.cx,cz=K21.cz;place27(cx-1.6,cz+3.9,cx+1.4,cz+4.6);IN27.look=[cx,cz];
    cut27(dolly27([cx+.25,12,cz+1.6,cx,-4,cz],[cx+.15,6.5,cz+1.0,cx,-4,cz],[44,36]),5);title27(ti27('KÜL KUYUSU','THE ASH WELL'),ti27('dibini gören olmadı','no one has seen the bottom'));
@@ -227,7 +230,7 @@ function legend27(){if(IN27.legend)return;IN27.legend=true;const d=ui27();
  const rows=KB21.map(b=>`<li><em style="background:${hex27(b.col)}"></em><b>${b.ic} ${esc(EN27i?b.en:b.n)}</b><span>${esc(EN27i?b.suben:b.sub)}</span></li>`).join('');
  const o=document.createElement('div');o.className='lg27';o.innerHTML=`<small>${ti27('KÜL KALESİ · NEYİ NEREDEN ALIRSIN','ASH KEEP · WHERE TO GET WHAT')}</small><ul>${rows}<li><em style="background:#ff7a30"></em><b>⛓ ${ti27('Kül Kuyusu','Ash Well')}</b><span>${ti27('Meydanın ortası · kafesle mahzene in','Center of the square · take the cage down')}</span></li></ul><p>${ti27('Binaların tente, kapı ve sancak rengi bu renklerdir. İçeri gir, ustalar seni karşılar.','Each building\'s awning, door and banner carry these colours. Step in; the keepers will greet you.')}</p><button class="btn pri">${ti27('Başla','Begin')}</button>`;
  d.appendChild(o);const fin=()=>{o.remove();IN27.legend=false;};o.querySelector('button').onclick=e=>{e.stopPropagation();fin();};}
-function end27(){if(!IN27.on)return;IN27.on=false;IN27.follow=false;IN27.onShip=false;IN27.shot=null;IN27.trail=null;stopLine27();duck27(false);sea27(false);clip27(false);
+function end27(){if(!IN27.on)return;IN27.on=false;if(typeof K21!=='undefined')K21.cinIn=null;unlit27();IN27.follow=false;IN27.onShip=false;IN27.shot=null;IN27.trail=null;stopLine27();duck27(false);sea27(false);clip27(false);
  cam.zoomT=IN27.zoom||1;CLK.kind=null;
  /* oyun kamerasına temiz kesme: odak, kayıp ofset, matris — etiketler ilk karede doğru yerde */
  if(camera.fov!==40){camera.fov=40;camera.updateProjectionMatrix();}cam.x=P.x;cam.z=P.z;cam.px=0;cam.pz=0;try{updateCamera(0,true);camera.updateMatrixWorld();}catch(_){}
@@ -254,7 +257,11 @@ XTICK.push(dt=>{if(IN27.leave>0&&IN27.guide){IN27.leave-=dt;gTick27(dt);if(IN27.
 /* yönetmen kamerası: en son sarmalayıcı olarak oyun kamerasını ezer; matris hemen güncellenir (etiket/izdüşüm aynı karede doğru) */
 {const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);if(IN27.on&&IN27.shot){let fov=40;try{fov=IN27.shot(Math.min(1,IN27.st/IN27.sd))||40;}catch(_){}
   if(innerWidth<innerHeight)fov=Math.min(70,fov*1.45);CP27.y+=IN27.lift||0;camera.position.copy(CP27);camera.lookAt(CL27);if(scene.fog&&scene.fog.far>34){scene.fog.far=34;scene.fog.near=Math.min(scene.fog.near,16);}if(Math.abs(camera.fov-fov)>.01){camera.fov=fov;camera.updateProjectionMatrix();}
-  cam.x=CL27.x;cam.z=CL27.z;dirL.position.set(CL27.x-6,12,CL27.z+3);dirL.target.position.set(CL27.x,0,CL27.z);camera.updateMatrixWorld();}return r;};}
+  cam.x=CL27.x;cam.z=CL27.z;dirL.position.set(CL27.x-6,12,CL27.z+3);dirL.target.position.set(CL27.x,0,CL27.z);camera.updateMatrixWorld();lit27(dt);}return r;};}
+/* iç çekimde gece ışığını yumuşakça aç (yeni ışık yok: shader derlemesi olmaz), bitince geri */
+function lit27(dt){const ci=typeof K21!=='undefined'&&K21.cinIn;if(ci&&!IN27.lit)IN27.lit=[hemi.intensity,dirL.intensity];if(!IN27.lit)return;IN27.lk=(IN27.lk||0)+((ci?1:0)-(IN27.lk||0))*Math.min(1,(dt||.016)*4);
+ if(!ci&&IN27.lk<.01){unlit27();return;}hemi.intensity=IN27.lit[0]*(1+IN27.lk*1.3);dirL.intensity=IN27.lit[1]*(1+IN27.lk*1.8);}
+function unlit27(){if(!IN27.lit)return;hemi.intensity=IN27.lit[0];dirL.intensity=IN27.lit[1];IN27.lit=null;IN27.lk=0;}
 /* sinematikte dövüş/takla yok, Esc geçer */
 {const _us=useSkill;useSkill=function(){if(IN27.on)return false;return _us.apply(this,arguments);};}
 {const _dr=doRoll;doRoll=function(){if(IN27.on)return;return _dr.apply(this,arguments);};}
