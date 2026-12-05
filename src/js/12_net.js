@@ -100,7 +100,7 @@ function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r
    else if(B.rotation.x&&!(r.ty>.05)){B.rotation.x=0;}
   }
   }catch(e){if(!r.err9){r.err9=1;console.warn('remote',e);}}
-  const[sx,sy,v]=toScreen(r.x,2.3+(r.y||0),r.z);/* 37: etiket yalnız piksel değişince yazılır (her kare DOM yazımı yok) */if(v){const ix=sx|0,iy=sy|0;if(ix!==r.lx37||iy!==r.ly37){r.lx37=ix;r.ly37=iy;r.el.style.transform=`translate(${ix}px,${iy}px) translate(-50%,-100%)`;}}}}
+  const[sx,sy,v]=toScreen(r.x,2.3+(r.y||0),r.z);/* 39: etiket yalnız piksel değişince yazılır (her kare DOM yazımı yok) */if(v){const ix=sx|0,iy=sy|0;if(ix!==r.lx39||iy!==r.ly39){r.lx39=ix;r.ly39=iy;r.el.style.transform=`translate(${ix}px,${iy}px) translate(-50%,-100%)`;}}}}
 function netLook(){try{const o=eqLook();const w=P.eq.weapon;o.wm=w?(w.m||(baseOf(w.base)||{}).m||'sword'):(CLASSES[P.cls]?CLASSES[P.cls].wpn[0]:'sword');o.wc=w?[0xa8a8b0,0x9a9aff,0xffe060,0xff8a24,0xd4a35a,0x3dffd0][w.rar]:0xa8a8b0;return o;}catch(e){return null;}}
 function nearestPlayerFor(e){let best=null,bd=Math.hypot(P.x-e.x,P.z-e.z)+(P.dead?999:0);const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];if(r.zk!==zk||!r.alive)continue;const d=Math.hypot(r.x-e.x,r.z-e.z);if(d<bd-.5){bd=d;best=r;}}return best;}
 /* ---- enemies: host snapshots, guest puppets ---- */
