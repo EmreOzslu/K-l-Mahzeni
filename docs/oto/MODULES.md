@@ -271,3 +271,4 @@
 | `x/64_hz.js` | 64 · Yüksek yenileme (90/120 Hz) + derleme takılması önlemi | 7 |
 | `x/65_arazi.js` | ARAZI65 · Yumuşak engebe: zindan zemini basamaklı teraslar yerine sürekli, yumuşak bir yükseklik alanı | 8 |
 | `x/66_ganimet.js` | 66 · Daha az, daha iyi ganimet | 5 |
+| `x/67_okunur.js` | 67 · Savaş okunabilirliği | 5 |
