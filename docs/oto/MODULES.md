@@ -274,3 +274,4 @@
 | `x/67_okunur.js` | 67 · Savaş okunabilirliği | 5 |
 | `x/68_katman.js` | 68 · Katmanlar, dokunma alanları, savaşta bildirim kuyruğu | 4 |
 | `x/69_erisim.js` | 69 · Panel sekme belleği + renk körlüğünde ikon işareti | 1 |
+| `x/70_kutu.js` | 70 · FPS kara kutusu | 5 |
