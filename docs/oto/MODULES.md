@@ -286,6 +286,8 @@
 | `x/74_rv_e.js` | 74 · Rivayet verisi E (ikinci tur): Sigvald'dan sonra · Varnholm · fazla çıkanlar · son halka · Vali · kül çukuru | 21 |
 | `x/74_soz_h1.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 1 (28_soz motoru oynatır; kadro 29_halk sakinleri, rol ve ad birebir) | 20 |
 | `x/74_soz_h2.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 2 | 19 |
+| `x/74_soz_h3.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 3 (kadro 29_halk sakinleri, rol ve ad birebir) | 14 |
 | `x/74_soz_m1.js` | 74 · Mekân sohbetleri (29_halk: iki sakin yan yana; oyuncu yakınsa balon) | 17 |
 | `x/74_soz_n1.js` | 74 · Haberler, konular, tarih, replikler (29_halk havuzlarına ek) | 21 |
 | `x/74_soz_t1.js` | 74 · Kasabanın sesi: tek seferlik sohbetler 1 (c: rol çifti ya da null) | 20 |
+| `x/74_soz_t2.js` | 74 · Kasabanın sesi: ikili sohbetler 2 (SOZ28_TEK; c=[rolA,rolB] ya da null) | 17 |
