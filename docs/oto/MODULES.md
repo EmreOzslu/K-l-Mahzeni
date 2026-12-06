@@ -273,3 +273,4 @@
 | `x/66_ganimet.js` | 66 · Daha az, daha iyi ganimet | 5 |
 | `x/67_okunur.js` | 67 · Savaş okunabilirliği | 5 |
 | `x/68_katman.js` | 68 · Katmanlar, dokunma alanları, savaşta bildirim kuyruğu | 4 |
+| `x/69_erisim.js` | 69 · Panel sekme belleği + renk körlüğünde ikon işareti | 1 |
