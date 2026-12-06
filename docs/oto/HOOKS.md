@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-275 fonksiyon sarılıyor, toplam 1041 sarmalayıcı.
+275 fonksiyon sarılıyor, toplam 1042 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -189,6 +189,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `barkLine10` | 98_town10.js | 2 | 28_soz → 29_halk |
 | `tlStep10` | 98_town10.js | 2 | 29_halk → 35_town |
 | `buildPlayerRig` | 10_main.js | 2 | 37_imza → 37_imza |
+| `pick28` | 28_soz.js | 2 | 74_rivayet → 75_soz_j |
 | `mUpdate` | 07c_mastery.js | 1 | 13_content |
 | `uStats` | 07d_extra.js | 1 | 13_content |
 | `openGuardChest` | 08_events.js | 1 | 13_content |
@@ -325,6 +326,5 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `modalClose` | 16_fun.js | 1 | 68_katman |
 | `placeGLB` | 22_assets.js | 1 | 72_varlik |
 | `loadGLB` | 22_assets.js | 1 | 72_varlik |
-| `pick28` | 28_soz.js | 1 | 74_rivayet |
 | `start28` | 28_soz.js | 1 | 74_rivayet |
 | `end28` | 28_soz.js | 1 | 74_rivayet |
