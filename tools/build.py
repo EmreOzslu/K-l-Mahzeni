@@ -178,6 +178,49 @@ def check(js):
         os.unlink(t.name)
 
 
+ED = os.path.join(SRC, 'editor')
+ED_OUT = os.path.join(ROOT, 'editor')
+
+
+def editor_data():
+    """Atölye sayfası için sınıf ve bölüm adları (oyun kaynağından; elle liste tutulmaz)."""
+    import json
+    d = read(os.path.join(SRC, 'js', '02b_data.js'))
+    i = d.index('const CLASSES=')
+    cls = dict(re.findall(r"[{,\s](\w+):\{n:'([^']+)',res:", d[i:i + 20000]))
+    alls = '\n'.join(read(f) for f in modules() if os.path.basename(f) not in AUDIO_MODULES)
+    cls.update(re.findall(r"CLASSES\.(\w+)\s*=\s*\{n:'([^']+)'", alls))
+    cls.update(re.findall(r"Object\.assign\(CLASSES\.(\w+),\{n:'([^']+)'", alls))
+    j = d.index('const ACTS=')
+    acts = [a or b for a, b in re.findall(r"\{n:'([^']+)',outdoor|\{n:'([^']+)',floor", d[j:j + 6000])][:5]
+    return (json.dumps([{'n': a} for a in acts], ensure_ascii=False),
+            json.dumps({k: {'n': v} for k, v in cls.items()}, ensure_ascii=False))
+
+
+def build_editor():
+    """editor/index.html: bağımsız Varlık Atölyesi sayfası (three.js + 72_varlik + 73_atolye + stil)."""
+    if not os.path.isdir(ED):
+        return None
+    import json
+    pick = lambda pat: sorted(glob.glob(os.path.join(SRC, pat)))
+    jsf = pick('js/x/*_varlik.js') + pick('js/x/*_atolye.js')
+    acts, cls = editor_data()
+    shim = read(os.path.join(ED, 'shim.js')).replace('/*ACTS*/', acts).replace('/*CLASSES*/', cls)
+    js = '(function(){' + '\n'.join([shim] + [read(f) for f in jsf]) + '\n})();'
+    css = '\n'.join(read(f) for f in pick('css/*_atolye.css'))
+    three = read(os.path.join(VENDOR, 'build/three.min.js'))
+    html = read(os.path.join(ED, 'template.html')).replace('/*CSS*/', css).replace('/*JS*/', js.replace('</script', '<\\/script')).replace('/*THREE*/', three.replace('</script', '<\\/script'))
+    os.makedirs(ED_OUT, exist_ok=True)
+    with open(os.path.join(ED_OUT, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(html)
+    man = {'name': 'Kül Mahzeni · Varlık Atölyesi', 'short_name': 'KM Atölye', 'start_url': './', 'scope': './', 'display': 'fullscreen',
+           'orientation': 'any', 'background_color': '#15110e', 'theme_color': '#15110e',
+           'icons': [{'src': '../icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '../icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}
+    with open(os.path.join(ED_OUT, 'manifest.webmanifest'), 'w', encoding='utf-8') as f:
+        json.dump(man, f, ensure_ascii=False, indent=1)
+    return js
+
+
 def main():
     if '--single' in sys.argv:
         out = sys.argv[sys.argv.index('--single') + 1]
@@ -199,6 +242,14 @@ def main():
         f.write(html)
     changelog()
     modules_doc()
+    ejs = build_editor()
+    if ejs and '--check' in sys.argv:
+        with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as t:
+            t.write(ejs)
+        try:
+            subprocess.run(['node', '--check', t.name], check=True)
+        finally:
+            os.unlink(t.name)
     snd = len(glob.glob(os.path.join(SND, '*.mp3')))
     print(f'index.html · {len(html)/1e6:.1f} MB · {len(modules())} modül · {snd} harici ses')
 

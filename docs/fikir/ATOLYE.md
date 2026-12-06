@@ -25,3 +25,8 @@ Kalkan/miğfer/zırh/ganimet: kimlik kartı gelir; oyun bağlantısını o dosya
 
 ## Sınırlar
 Dinamik topoloji/çok çözünürlük yok (parça çözünürlüğü sabit). UV/doku boyama yok (köşe rengi + malzeme ön ayarı). Tarayıcı depoya yazamaz: dosya Claude/`tools/varlik.py` üzerinden girer.
+
+## Ayrı sayfa ve iPad kilidi
+- Ayrı sayfa: `editor/` (build.py üretir; `src/editor/template.html` + `shim.js`). Oyunla aynı IndexedDB kütüphanesini kullanır; "Oyunda dene" → `../?vkdene=<kimlik>`.
+- Kilit: editör açıkken sayfa kayması, lastik esneme, kıstırarak yakınlaşma ve çift dokunma yakınlaşması engellenir; paneller kendi içinde kayar. ⛶ tam ekran düğmesi.
+- Web sayfasının engelleyemediği: sistem kenar hareketleri (üstten çekip tam ekrandan çıkma, ana ekran çubuğu). Çözüm: Ana Ekrana Ekle (manifest `display:fullscreen`).

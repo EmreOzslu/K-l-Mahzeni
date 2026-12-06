@@ -42,3 +42,8 @@ function vkSpot72(z,r,s){const W=z.W;for(let t=0;t<24;t++){const x=r.x+Math.floo
  z.rooms.forEach((rm,i)=>{if(i===0||!rm.w)return;L.forEach((a,j)=>{const m=a.meta||{},hs=hash2(i,j*7+3,sd^hstr(a.id));if(hs>(m.siklik!=null?m.siklik:35)/100)return;const s=vkSpot72(z,rm,(sd+i*977+j*131)|0);if(!s)return;
   const g=vkMesh72(a),sc=(m.olcek||1)*(.9+hash2(i,j,sd)*.2);g.scale.setScalar(sc);const o=m.r!=null?m.r:.35;g.position.set(s.x-s.nx*(.5-o*.6),0,s.z-s.nz*(.5-o*.6));
   g.rotation.y=m.rastDon?hash2(j,i,sd)*6.283:Math.atan2(-s.nx,-s.nz);z.group.add(g);if(m.kir&&z.brk)z.brk.push({x:g.position.x,z:g.position.z,r:o,g,kind:'crate'});});});}catch(e){console.warn('varlik72 dekor',e);}return ret;};}
+/* ayrı sayfadaki atölyeden "Oyunda dene": ?vkdene=<kimlik> → karaktere girilince eline verilir (silah) ya da bildirilir */
+(function(){const m=/[?&]vkdene=([a-z0-9_]+)/.exec(location.search);if(!m||typeof KM_EDITOR!=='undefined')return;const id=m[1];
+ const iv=setInterval(()=>{try{if(MODE!=='play'||!P||!P.rig||!VK72.by[id])return;clearInterval(iv);const a=VK72.by[id];
+  if(a.tur==='silah'){vkTry72(a);msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' elinde (deneme)');}else msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' denemede'+(a.tur==='dekor'?': zindan odalarında çıkar':''));}catch(e){}},1000);
+ setTimeout(()=>clearInterval(iv),900000);})();

@@ -10,6 +10,7 @@
  FPS: oyunda kare başına iş yok (yalnız açıkken kendi döngüsü, yalnız değişince çizer). ================= */
 const AT73={open:false,doc:null,sel:null,mode:'parca',tool:'tasi',ax:'',snap:true,brush:'ciz',bs:.06,bp:.5,inv:false,sym:true,col:'#c8a878',tab:'parcalar',
  undo:[],redo:[],dirty:true,ui:null,ren:null,scn:null,cam:null,root:null,tgt:new THREE.Vector3(0,.45,0),yaw:.5,pit:.3,dist:2.2,grid:true,ref:false,oyun:null,raf:0,prev:null,uid:0,budget:1500,st:null,g:null,pts:new Map()};
+const SOLO73=typeof KM_EDITOR!=='undefined';
 const TUR73=[['silah','Silah'],['kalkan','Kalkan'],['migfer','Miğfer'],['zirh','Zırh parçası'],['dekor','Dekor / prop'],['esya','Ganimet / eşya']];
 const PRIM73=[['kutu','Kutu','▢'],['silindir','Silindir','▮'],['kure','Küre','●'],['koni','Koni','▲'],['halka','Halka','◎'],['kapsul','Kapsül','⬮'],['kama','Kama','◢']];
 const MATS73=[['metal','Metal'],['ahsap','Ahşap'],['tas','Taş'],['kemik','Kemik'],['kumas','Kumaş'],['deri','Deri'],['altin','Altın'],['isik','Işıyan']];
@@ -103,8 +104,8 @@ function libAll73(cb){lib73(st=>{const r=st.getAll();r.onsuccess=()=>cb((r.resul
 function libDel73(id,cb){lib73(st=>{st.delete(id).onsuccess=()=>cb&&cb();});}
 /* ---------- görüntü ---------- */
 function init73(){if(AT73.ui)return;const d=document.createElement('div');d.id='at73';d.innerHTML=`<canvas id="atc73"></canvas>
- <div class="at-top"><button data-a="kapat">✕ Oyuna dön</button><input id="atAd73" maxlength="40" placeholder="Varlık adı"><select id="atTur73">${TUR73.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>
-  <span class="at-sp"></span><button data-a="yeni">＋ Yeni</button><button data-a="ac">Aç</button><button data-a="dene" title="Bu cihazda oyuna ekle (silahsa eline verir)">Oyunda dene</button><button data-a="kaydet" class="at-pri">⤓ Kaydet</button></div>
+ <div class="at-top"><button data-a="kapat">${SOLO73?'↗ Oyunu aç':'✕ Oyuna dön'}</button><input id="atAd73" maxlength="40" placeholder="Varlık adı"><select id="atTur73">${TUR73.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>
+  <span class="at-sp"></span><button data-a="tamekran" title="Tam ekran (dokunma ve kalem editöre kilitlenir)">⛶</button><button data-a="yeni">＋ Yeni</button><button data-a="ac">Aç</button><button data-a="dene" title="Bu cihazda oyuna ekle (silahsa eline verir)">Oyunda dene</button><button data-a="kaydet" class="at-pri">⤓ Kaydet</button></div>
  <div class="at-left" id="atL73"></div><div class="at-right" id="atR73"></div>
  <div class="at-bot"><button data-a="geri" title="Geri al (Ctrl+Z · iki parmakla dokun)">↶</button><button data-a="ileri" title="Yinele">↷</button><button data-a="odak">Odakla</button><button data-a="izgara" class="on">Izgara</button><button data-a="boy">Boy ölçeği</button><button data-a="oyun" title="Oyunda görünecek 1500 üçgenlik hal">Oyun hali</button>
   <div class="at-bud"><i id="atBudI73"></i><span id="atBud73"></span></div></div>
@@ -232,6 +233,7 @@ function dl73(name,text){const b=new Blob([text],{type:'application/json'}),u=UR
 function save73(){if(!AT73.doc)return;if(!AT73.doc.ad.trim()){toast73('Önce bir ad ver (üst çubuk)');AT73.ui.querySelector('#atAd73').focus();return;}if(!AT73.doc.parts.length){toast73('Boş varlık kaydedilmez');return;}
  const f=fileOf73(),th=thumb73();f.kapak=th;libPut73(f,th);dl73(f.id+'.kmvarlik.json',JSON.stringify(f));uiRight73();toast73('Kaydedildi · <b>'+f.id+'.kmvarlik.json</b> indirildi ('+f.ucgen+' üçgen). Dosyayı Claude\'a gönder.');}
 function dene73(){if(!AT73.doc||!AT73.doc.parts.length)return;if(!AT73.doc.ad.trim()){toast73('Önce bir ad ver');return;}const f=fileOf73();libPut73(f,thumb73(),true);vkAdd72(f,true);
+ if(SOLO73){toast73('Denemeye alındı · oyun yeni sekmede açılıyor: '+(f.tur==='silah'?'karakterine girince eline verilir':f.tur==='dekor'?'zindan odalarında çıkar':'kimlik kartı yüklenir'));setTimeout(()=>window.open('../?vkdene='+encodeURIComponent(f.id),'_blank'),350);uiRight73();return;}
  if(f.tur==='silah'){if(typeof P!=='undefined'&&P&&P.rig&&AT73.prev==='play'){close73();vkTry72(f);msg('<span style="color:#e0b060">Atölye</span> · '+f.ad+' elinde (deneme). Atölyede "Denemeyi bitir" ile kaldır.');return;}toast73('Silah deneme listesine eklendi · oyuna girince ganimet havuzunda; elde denemek için oyundayken aç');}
  else if(f.tur==='dekor')toast73('Dekor bu cihazda etkin · bir sonraki katta odalarda çıkar');else toast73('Kimlik kartı kaydedildi · bu tür oyuna dosya gelince bağlanır');uiRight73();}
 function deneBitir73(){try{vkTry72(null);}catch(e){}if(AT73.doc&&AT73.doc.id){vkDel72(AT73.doc.id);lib73(st=>{const g=st.get(AT73.doc.id);g.onsuccess=()=>{if(g.result){g.result.test=false;st.put(g.result);}};});}toast73('Deneme kaldırıldı');uiRight73();}
@@ -300,7 +302,7 @@ function acModal73(){libAll73(L=>{const repo=typeof VK72!=='undefined'?VK72.list
  <button data-a="mkapat" class="at-wide">Kapat</button>`);});}
 function openFile73(f){if(!f||f.fmt!=='kmvarlik'||!Array.isArray(f.parts)){toast73('Bu bir atölye dosyası değil');return;}loadDoc73(f);modal73(null);toast73((f.ad||f.id)+' açıldı');}
 function click73(e){const b=e.target.closest('button,[data-sel],[data-open],[data-openrepo]');if(!b||!AT73.ui.contains(b))return;const D=b.dataset;
- if(D.a){switch(D.a){case'kapat':close73();break;case'kaydet':save73();break;case'yeni':yeniModal73();break;case'ac':acModal73();break;case'dene':dene73();break;case'denebitir':deneBitir73();break;
+ if(D.a){switch(D.a){case'kapat':if(SOLO73)window.open('../','_blank');else close73();break;case'tamekran':fs73();break;case'kaydet':save73();break;case'yeni':yeniModal73();break;case'ac':acModal73();break;case'dene':dene73();break;case'denebitir':deneBitir73();break;
   case'geri':undo73();break;case'ileri':redo73();break;case'odak':frame73();break;case'izgara':AT73.grid=!AT73.grid;b.classList.toggle('on',AT73.grid);dirty73();break;case'boy':AT73.ref=!AT73.ref;b.classList.toggle('on',AT73.ref);dirty73();break;
   case'oyun':oyun73();break;case'cogalt':dup73(false);break;case'aynala':dup73(true);break;case'sil':del73();break;case'mkapat':modal73(null);break;
   case'doldur':{const p=AT73.sel;if(!p)break;pushU73(snapGeo73(p));const g=p.mesh.geometry;fill73(g.attributes.color.array,AT73.col);g.attributes.color.needsUpdate=true;p.col=AT73.col;p.painted=0;uiRight73();dirty73();break;}}return;}
@@ -345,13 +347,24 @@ addEventListener('keydown',e=>{if(e.code==='F9'&&!AT73.open){e.preventDefault();
  else if(k==='['||k===']'){AT73.bs=Math.max(.01,Math.min(.4,AT73.bs*(k==='['?.85:1.18)));uiLeft73();}
  else if(k==='escape'){if(AT73.ui.querySelector('#atM73.on'))modal73(null);else{AT73.sel=null;ui73();dirty73();}}else hit=false;
  if(hit){e.preventDefault();e.stopPropagation();}},true);
+/* ---------- Safari / iPad: dokunma ve kalem editöre kilitlenir (sayfa kaymaz, yakınlaşmaz, Safari çubukları oynamaz) ---------- */
+function pd73(e){e.preventDefault();}
+function tm73(e){const t=e.target,s=t&&t.closest&&t.closest('.at-left,.at-rb,.at-mw,textarea');if(s&&e.touches&&e.touches.length===1&&s.scrollHeight>s.clientHeight+1)return;if(e.cancelable)e.preventDefault();}
+function lock73(on){if(!!AT73.lk===on)return;AT73.lk=on;const D=document,o={passive:false};D.documentElement.classList.toggle('at73lock',on);
+ const f=on?'addEventListener':'removeEventListener';D[f]('touchmove',tm73,o);D[f]('gesturestart',pd73,o);D[f]('gesturechange',pd73,o);D[f]('gestureend',pd73,o);D[f]('dblclick',pd73,o);
+ if(on)scrollTo(0,0);}
+function fs73(){const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}
+ const r=el.requestFullscreen||el.webkitRequestFullscreen;const no=()=>toast73('Bu tarayıcı sayfayı tam ekran yapamıyor · Safari: Paylaş › <b>Ana Ekrana Ekle</b> ile tam ekran uygulama olarak aç');
+ if(!r){no();return;}try{const p=r.call(el,{navigationUI:'hide'});if(p&&p.catch)p.catch(no);}catch(e){no();}}
+['fullscreenchange','webkitfullscreenchange'].forEach(t=>document.addEventListener(t,()=>{if(AT73.open){setTimeout(size73,120);const b=AT73.ui&&AT73.ui.querySelector('[data-a="tamekran"]');if(b)b.classList.toggle('on',!!(document.fullscreenElement||document.webkitFullscreenElement));}}));
 /* ---------- aç / kapat ---------- */
-function open73(){if(AT73.open)return;init73();AT73.prev=MODE;MODE='atolye';AT73.open=true;AT73.ui.classList.add('on');document.body.classList.add('at73on');size73();if(!AT73.doc)newDoc73('kilic');else ui73();dirty73();if(!AT73.raf)loop73();}
-function close73(){if(!AT73.open)return;try{if(AT73.doc&&AT73.doc.parts.length&&AT73.doc.ad.trim())libPut73(fileOf73(),thumb73());}catch(e){}AT73.open=false;AT73.ui.classList.remove('on');document.body.classList.remove('at73on');modal73(null);
+function open73(){if(AT73.open)return;init73();AT73.prev=MODE;MODE='atolye';AT73.open=true;AT73.ui.classList.add('on');document.body.classList.add('at73on');lock73(true);size73();if(!AT73.doc)newDoc73('kilic');else ui73();dirty73();if(!AT73.raf)loop73();}
+function close73(){if(!AT73.open)return;try{if(AT73.doc&&AT73.doc.parts.length&&AT73.doc.ad.trim())libPut73(fileOf73(),thumb73());}catch(e){}AT73.open=false;AT73.ui.classList.remove('on');document.body.classList.remove('at73on');lock73(false);modal73(null);
  MODE=AT73.prev&&AT73.prev!=='atolye'?AT73.prev:'title';AT73.pts.clear();AT73.g=null;AT73.st=null;}
 /* oyun açıkken çizilmez (atölye kendi kanvasında, yalnız değişince çizer) */
 {const _rn=render;render=function(){if(AT73.open)return;return _rn.apply(this,arguments);};}
 /* giriş: Ayarlar › Geliştirici, ?atolye */
-{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="sub">Geliştirici</div><div class="clw"><button class="btn" data-at73="1">Varlık Atölyesi (F9)</button></div>`;};}
+{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="sub">Geliştirici</div><div class="clw"><button class="btn" data-at73="1">Varlık Atölyesi (F9)</button> <a class="btn" href="editor/" target="_blank" rel="noopener">Ayrı sayfada aç ↗</a></div>`;};}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-at73]')){try{if(typeof closePanel==='function')closePanel();}catch(x){}open73();}});
-if(/[?&]atolye\b/.test(location.search))setTimeout(open73,1800);
+if(SOLO73){const go=()=>open73();if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();}
+else if(/[?&]atolye\b/.test(location.search))setTimeout(open73,1800);
