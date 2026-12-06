@@ -11,7 +11,7 @@
 const AT73={open:false,doc:null,sel:null,mode:'parca',tool:'tasi',ax:'',snap:true,brush:'ciz',bs:.06,bp:.5,inv:false,sym:true,col:'#c8a878',tab:'parcalar',
  undo:[],redo:[],dirty:true,ui:null,ren:null,scn:null,cam:null,root:null,tgt:new THREE.Vector3(0,.45,0),yaw:.5,pit:.3,dist:2.2,grid:true,ref:false,oyun:null,raf:0,prev:null,uid:0,budget:1500,st:null,g:null,pts:new Map()};
 const SOLO73=typeof KM_EDITOR!=='undefined';
-const TUR73=[['silah','Silah'],['kalkan','Kalkan'],['migfer','Miğfer'],['zirh','Zırh parçası'],['dekor','Dekor / prop'],['esya','Ganimet / eşya']];
+const TUR73=[['silah','Silah'],['kalkan','Kalkan'],['migfer','Miğfer'],['zirh','Zırh parçası'],['dekor','Dekor / prop'],['karakter','Karakter (NPC / düşman)'],['esya','Ganimet / eşya']];
 const PRIM73=[['kutu','Kutu','▢'],['silindir','Silindir','▮'],['kure','Küre','●'],['koni','Koni','▲'],['halka','Halka','◎'],['kapsul','Kapsül','⬮'],['kama','Kama','◢']];
 const MATS73=[['metal','Metal'],['ahsap','Ahşap'],['tas','Taş'],['kemik','Kemik'],['kumas','Kumaş'],['deri','Deri'],['altin','Altın'],['isik','Işıyan']];
 const BR73=[['ciz','Çiz','Yüzeyi dışarı çeker (Ters: içeri oyar)'],['sisir','Şişir','Her noktayı kendi yönünde şişirir'],['yumusat','Yumuşat','Pürüzleri düzeltir'],['duz','Düzleştir','Fırça altını tek düzleme yatırır'],['sik','Sıkıştır','Kenarları keskinleştirir'],['cek','Sürükle','Bölgeyi tutup taşı']];
@@ -41,7 +41,7 @@ function fill73(arr,hex){const c=new THREE.Color(hex);for(let i=0;i<arr.length;i
 function mat73(pt){const d=VK72.MAT[pt.mat]||VK72.MAT.tas;if(d.glow)return new THREE.MeshBasicMaterial({vertexColors:true});return new THREE.MeshStandardMaterial({vertexColors:true,metalness:d.m,roughness:d.r,flatShading:!!pt.flat});}
 function b64e73(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s);}
 /* ---------- parça ---------- */
-function partNew73(t,o){return Object.assign({uid:++AT73.uid,t,res:2,p:[0,.4,0],q:[0,0,0,1],s:[.3,.3,.3],col:AT73.col,mat:'metal',flat:(t==='kutu'||t==='kama')?1:0,ad:'',gizli:0},o||{});}
+function partNew73(t,o){return Object.assign({uid:++AT73.uid,t,res:2,eklem:'',p:[0,.4,0],q:[0,0,0,1],s:[.3,.3,.3],col:AT73.col,mat:'metal',flat:(t==='kutu'||t==='kama')?1:0,ad:'',gizli:0},o||{});}
 function partBuild73(pt){const g=pt.t==='ozel'?geoOzel73(pt):geoBase73(pt.t,pt.res),A=g.attributes.position.array,n=A.length;pt.base=A.slice();
  if(pt.d){const D=typeof pt.d==='string'?new Int16Array(b64buf72(pt.d)):null;if(D&&D.length===n)for(let i=0;i<n;i++)A[i]+=D[i]/4000;}pt.d=null;
  const C=new Float32Array(n);if(pt.vc){const U=typeof pt.vc==='string'?new Uint8Array(b64buf72(pt.vc)):null;if(U&&U.length===n){for(let i=0;i<n;i++)C[i]=U[i]/255;pt.painted=1;}else fill73(C,pt.col);}else fill73(C,pt.col);pt.vc=null;
@@ -50,7 +50,7 @@ function partBuild73(pt){const g=pt.t==='ozel'?geoOzel73(pt):geoBase73(pt.t,pt.r
 function xf73(pt){const m=pt.mesh;m.position.fromArray(pt.p);m.quaternion.fromArray(pt.q);m.scale.fromArray(pt.s);m.visible=!pt.gizli;m.updateMatrixWorld(true);}
 function pname73(pt){if(pt.ad)return pt.ad;const P=PRIM73.find(x=>x[0]===pt.t);return (P?P[1]:pt.t)+' '+(AT73.doc.parts.indexOf(pt)+1);}
 function r4(a){return a.map(v=>Math.round(v*1e4)/1e4);}
-function partSer73(pt){const o={t:pt.t,res:pt.res,p:r4(pt.p),q:r4(pt.q),s:r4(pt.s),col:pt.col,mat:pt.mat,flat:pt.flat?1:0};if(pt.ad)o.ad=pt.ad;if(pt.gizli)o.gizli=1;
+function partSer73(pt){const o={t:pt.t,res:pt.res,p:r4(pt.p),q:r4(pt.q),s:r4(pt.s),col:pt.col,mat:pt.mat,flat:pt.flat?1:0};if(pt.ad)o.ad=pt.ad;if(pt.gizli)o.gizli=1;if(pt.eklem)o.eklem=pt.eklem;
  if(pt.t==='ozel'){const I=pt.mesh.geometry.index.array,big=pt.base.length/3>65535;o.gp=b64e73(new Float32Array(pt.base).buffer);o.gi=b64e73((big?new Uint32Array(I):new Uint16Array(I)).buffer);if(big)o.gi32=1;}
  const a=pt.mesh.geometry.attributes.position.array,b=pt.base;let any=0;const D=new Int16Array(a.length);for(let i=0;i<a.length;i++){const v=Math.max(-32767,Math.min(32767,Math.round((a[i]-b[i])*4000)));if(v)any=1;D[i]=v;}if(any)o.d=b64e73(D.buffer);
  if(pt.painted){const c=pt.mesh.geometry.attributes.color.array,U=new Uint8Array(c.length);for(let i=0;i<c.length;i++)U[i]=Math.round(c[i]*255);o.vc=b64e73(U.buffer);}return o;}
@@ -63,20 +63,20 @@ function clus73(s,c){const W=s.W,C=s.C,I=s.I,n=W.length/3;if(!c){const J=new Uin
  const W2=new Float32Array(acc.length*3),C2=new Float32Array(acc.length*3);acc.forEach((A,j)=>{for(let q=0;q<3;q++){W2[j*3+q]=A[q]/A[6];C2[j*3+q]=A[q+3]/A[6];}});
  const seen=new Set(),J=[];for(let t=0;t<I.length;t+=3){let a=rem[I[t]],b=rem[I[t+1]],d=rem[I[t+2]];if(a===b||b===d||a===d)continue;if(s.flip){const x=b;b=d;d=x;}
   const m=Math.min(a,b,d),key=m===a?a+','+b+','+d:m===b?b+','+d+','+a:d+','+a+','+b;if(seen.has(key))continue;seen.add(key);J.push(a,b,d);}return{W:W2,C:C2,I:J};}
-function bake73(){const parts=AT73.doc.parts.filter(p=>!p.gizli&&p.mesh),v=new THREE.Vector3();
+function bake73(){const parts=AT73.doc.parts.filter(p=>!p.gizli&&p.mesh),v=new THREE.Vector3(),kar=AT73.doc.tur==='karakter';
  const src=parts.map(p=>{p.mesh.updateMatrixWorld(true);const g=p.mesh.geometry,P=g.attributes.position.array,n=P.length/3,W=new Float32Array(n*3),M=p.mesh.matrixWorld;
-  for(let i=0;i<n;i++){v.fromArray(P,i*3).applyMatrix4(M);W[i*3]=v.x;W[i*3+1]=v.y;W[i*3+2]=v.z;}return{W,C:g.attributes.color.array,I:g.index.array,flip:M.determinant()<0,key:p.mat+'|'+(p.flat?1:0)};});
+  for(let i=0;i<n;i++){v.fromArray(P,i*3).applyMatrix4(M);W[i*3]=v.x;W[i*3+1]=v.y;W[i*3+2]=v.z;}return{W,C:g.attributes.color.array,I:g.index.array,flip:M.determinant()<0,key:(kar?ekOf73(p)+'|':'')+p.mat+'|'+(p.flat?1:0)};});
  const cnt=r=>r.reduce((a,x)=>a+x.I.length/3,0),run=c=>src.map(s=>clus73(s,c));const tot=src.reduce((a,s)=>a+s.I.length/3,0);let out;
- if(tot<=AT73.budget)out=run(0);else{let lo=.0004,hi=.6,best=null;for(let it=0;it<16;it++){const mid=Math.sqrt(lo*hi),r=run(mid);if(cnt(r)<=AT73.budget){best=r;hi=mid;}else lo=mid;}out=best||run(hi);}
+ const BUD=bud73();if(tot<=BUD)out=run(0);else{let lo=.0004,hi=.6,best=null;for(let it=0;it<16;it++){const mid=Math.sqrt(lo*hi),r=run(mid);if(cnt(r)<=BUD){best=r;hi=mid;}else lo=mid;}out=best||run(hi);}
  const keys=[...new Set(src.map(s=>s.key))],P=[],C=[],I=[],G=[];
  for(const k of keys){const s0=I.length;src.forEach((s,i)=>{if(s.key!==k)return;const o=out[i],base=P.length/3;for(let q=0;q<o.W.length;q++){P.push(o.W[q]);C.push(Math.round(o.C[q]*255));}for(const x of o.I)I.push(x+base);});
-  const[mat,fl]=k.split('|');if(I.length>s0)G.push({s:s0,n:I.length-s0,mat,flat:+fl});}
+  const ks=k.split('|'),e=kar?ks.shift():null,[mat,fl]=ks;if(I.length>s0){const gg={s:s0,n:I.length-s0,mat,flat:+fl};if(kar)gg.e=e;G.push(gg);}}
  const i32=P.length/3>65535,IB=i32?new Uint32Array(I):new Uint16Array(I);
  return{tris:I.length/3,mesh:{p:b64e73(new Float32Array(P).buffer),c:b64e73(new Uint8Array(C).buffer),i:b64e73(IB.buffer),i32:i32?1:0,g:G}};}
 function triRaw73(){return AT73.doc?AT73.doc.parts.reduce((a,p)=>a+(!p.gizli&&p.mesh?p.mesh.geometry.index.count/3:0),0):0;}
 /* ---------- belge ---------- */
 function slug73(s){const M={ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',Ç:'c',Ğ:'g',İ:'i',Ö:'o',Ş:'s',Ü:'u'};return String(s||'').replace(/[çğıöşüÇĞİÖŞÜ]/g,c=>M[c]).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40);}
-function metaDef73(tur){return tur==='silah'?{m:'sword',cls:'',t:0,imp:{physFlat:[4,8]}}:tur==='dekor'?{bolum:[],siklik:35,olcek:1,kir:0,rastDon:0,r:.35}:tur==='esya'?{}:{yuva:tur==='kalkan'?'offhand':tur==='migfer'?'helm':'shoulder',d:'arm',t:0};}
+function metaDef73(tur){return tur==='karakter'?{}:tur==='silah'?{m:'sword',cls:'',t:0,imp:{physFlat:[4,8]}}:tur==='dekor'?{bolum:[],siklik:35,olcek:1,kir:0,rastDon:0,r:.35}:tur==='esya'?{}:{yuva:tur==='kalkan'?'offhand':tur==='migfer'?'helm':'shoulder',d:'arm',t:0};}
 function tpl73(k){const P=(t,p,s,col,mat,o)=>Object.assign({t,p,s,col,mat},o||{});const qz=a=>[0,0,Math.sin(a/2),Math.cos(a/2)],qx=a=>[Math.sin(a/2),0,0,Math.cos(a/2)];
  switch(k){
   case'kilic':return{tur:'silah',ad:'Yeni Kılıç',meta:{m:'sword',cls:'',t:0,imp:{physFlat:[4,8]}},parts:[P('silindir',[0,0,0],[.045,.2,.045],'#5a4030','deri',{res:1}),P('kure',[0,-.12,0],[.06,.06,.06],'#b8b8c0','metal',{res:1}),
@@ -96,7 +96,7 @@ function tpl73(k){const P=(t,p,s,col,mat,o)=>Object.assign({t,p,s,col,mat},o||{}
   default:return{tur:'silah',ad:'Yeni Varlık',meta:metaDef73('silah'),parts:[]};}}
 function clearDoc73(){if(AT73.doc)for(const p of AT73.doc.parts)if(p.mesh){AT73.root.remove(p.mesh);}AT73.sel=null;AT73.undo.length=0;AT73.redo.length=0;oyunOff73();}
 function loadDoc73(f){clearDoc73();AT73.doc={id:f.id||'',ad:f.ad||'',tur:f.tur||'silah',meta:Object.assign(metaDef73(f.tur||'silah'),f.meta||{}),not:f.not||'',parts:[]};
- for(const s of f.parts||[]){const pt=partNew73(s.t,{res:s.res||2,p:(s.p||[0,0,0]).slice(),q:(s.q||[0,0,0,1]).slice(),s:(s.s||[.3,.3,.3]).slice(),col:s.col||'#c8a878',mat:s.mat||'metal',flat:s.flat?1:0,ad:s.ad||'',gizli:s.gizli?1:0,d:s.d||null,vc:s.vc||null,gp:s.gp||null,gi:s.gi||null,gi32:s.gi32?1:0});AT73.doc.parts.push(partBuild73(pt));}
+ for(const s of f.parts||[]){const pt=partNew73(s.t,{res:s.res||2,p:(s.p||[0,0,0]).slice(),q:(s.q||[0,0,0,1]).slice(),s:(s.s||[.3,.3,.3]).slice(),col:s.col||'#c8a878',mat:s.mat||'metal',flat:s.flat?1:0,ad:s.ad||'',gizli:s.gizli?1:0,d:s.d||null,vc:s.vc||null,gp:s.gp||null,gi:s.gi||null,gi32:s.gi32?1:0,eklem:s.eklem||''});AT73.doc.parts.push(partBuild73(pt));}
  AT73.sel=AT73.doc.parts[AT73.doc.parts.length-1]||null;frame73();ui73();dirty73();}
 function newDoc73(k){const T=tpl73(k);loadDoc73({id:'',ad:T.ad,tur:T.tur,meta:T.meta,parts:T.parts});AT73.doc.id='';}
 function fileOf73(){const d=AT73.doc;if(!d.id)d.id=slug73(d.ad)||('varlik_'+Date.now().toString(36));const b=bake73();
@@ -137,12 +137,12 @@ function frame73(){const b=new THREE.Box3();let any=0;if(AT73.doc)for(const p of
  if(!any){AT73.tgt.set(0,.4,0);AT73.dist=2;}else{const c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3());AT73.tgt.copy(c);AT73.dist=Math.max(.5,Math.max(s.x,s.y,s.z)*1.9);}dirty73();}
 function toast73(t){const e=AT73.ui.querySelector('#atToast73');e.innerHTML=t;e.classList.add('on');clearTimeout(AT73.tt);AT73.tt=setTimeout(()=>e.classList.remove('on'),3200);}
 /* ---------- geri al ---------- */
-function snapDoc73(){return{k:'doc',parts:AT73.doc.parts.slice(),xf:AT73.doc.parts.map(p=>({p:p.p.slice(),q:p.q.slice(),s:p.s.slice(),col:p.col,mat:p.mat,flat:p.flat,gizli:p.gizli,ad:p.ad,res:p.res,geo:p.mesh.geometry,base:p.base})),sel:AT73.sel};}
+function snapDoc73(){return{k:'doc',parts:AT73.doc.parts.slice(),xf:AT73.doc.parts.map(p=>({p:p.p.slice(),q:p.q.slice(),s:p.s.slice(),col:p.col,mat:p.mat,flat:p.flat,gizli:p.gizli,ad:p.ad,res:p.res,eklem:p.eklem,geo:p.mesh.geometry,base:p.base})),sel:AT73.sel};}
 function snapGeo73(pt){const g=pt.mesh.geometry;return{k:'geo',pt,geo:g,pos:g.attributes.position.array.slice(),col:g.attributes.color.array.slice(),painted:pt.painted};}
 function pushU73(e){oyunOff73();AT73.undo.push(e);if(AT73.undo.length>40)AT73.undo.shift();AT73.redo.length=0;}
 function apply73(s){if(s.k==='geo'){const inv=snapGeo73(s.pt),g=s.pt.mesh.geometry;if(g!==s.geo)return inv;g.attributes.position.array.set(s.pos);g.attributes.color.array.set(s.col);g.attributes.position.needsUpdate=g.attributes.color.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();s.pt.painted=s.painted;return inv;}
  const inv=snapDoc73();for(const p of AT73.doc.parts)if(!s.parts.includes(p))AT73.root.remove(p.mesh);AT73.doc.parts=s.parts.slice();
- s.parts.forEach((p,i)=>{const x=s.xf[i],matCh=p.mat!==x.mat||p.flat!==x.flat;Object.assign(p,{p:x.p.slice(),q:x.q.slice(),s:x.s.slice(),col:x.col,mat:x.mat,flat:x.flat,gizli:x.gizli,ad:x.ad,res:x.res,base:x.base});
+ s.parts.forEach((p,i)=>{const x=s.xf[i],matCh=p.mat!==x.mat||p.flat!==x.flat;Object.assign(p,{p:x.p.slice(),q:x.q.slice(),s:x.s.slice(),col:x.col,mat:x.mat,flat:x.flat,gizli:x.gizli,ad:x.ad,res:x.res,base:x.base,eklem:x.eklem||''});
   if(p.mesh.geometry!==x.geo){p.mesh.geometry=x.geo;p.adj=null;}if(matCh){p.mesh.material.dispose();p.mesh.material=mat73(p);}if(!p.mesh.parent)AT73.root.add(p.mesh);xf73(p);});AT73.sel=s.sel&&s.parts.includes(s.sel)?s.sel:null;return inv;}
 function undo73(){const s=AT73.undo.pop();if(!s){toast73('Geri alınacak bir şey yok');return;}oyunOff73();AT73.redo.push(apply73(s));ui73();dirty73();}
 function redo73(){const s=AT73.redo.pop();if(!s)return;oyunOff73();AT73.undo.push(apply73(s));ui73();dirty73();}
@@ -221,7 +221,7 @@ function pan73(dx,dy){const c=AT73.cam,k=AT73.dist*2*Math.tan(c.fov*Math.PI/360)
 /* ---------- işlemler ---------- */
 function add73(t){if(!AT73.doc)return;pushU73(snapDoc73());const c=AT73.tgt,pt=partNew73(t,{p:[Math.round(c.x*100)/100,Math.round(c.y*100)/100,Math.round(c.z*100)/100],s:t==='halka'?[.4,.4,.4]:[.25,.25,.25]});
  AT73.doc.parts.push(partBuild73(pt));AT73.sel=pt;AT73.mode='parca';ui73();dirty73();toast73(pname73(pt)+' eklendi · sürükleyerek taşı');}
-function dup73(mir){const s=AT73.sel;if(!s)return;pushU73(snapDoc73());const o=partSer73(s);const pt=partNew73(s.t,{res:s.res,p:s.p.slice(),q:s.q.slice(),s:s.s.slice(),col:s.col,mat:s.mat,flat:s.flat,ad:s.ad?(s.ad+(mir?' (ayna)':' (kopya)')):'',d:o.d||null,vc:o.vc||null,gp:o.gp||null,gi:o.gi||null,gi32:o.gi32||0});
+function dup73(mir){const s=AT73.sel;if(!s)return;pushU73(snapDoc73());const o=partSer73(s);const pt=partNew73(s.t,{res:s.res,p:s.p.slice(),q:s.q.slice(),s:s.s.slice(),col:s.col,mat:s.mat,flat:s.flat,ad:s.ad?(s.ad+(mir?' (ayna)':' (kopya)')):'',d:o.d||null,vc:o.vc||null,gp:o.gp||null,gi:o.gi||null,gi32:o.gi32||0,eklem:mir?ekAyna73(s.eklem):s.eklem});
  if(mir){pt.p[0]=-pt.p[0];pt.q=[pt.q[0],-pt.q[1],-pt.q[2],pt.q[3]];}else{pt.p[0]+=.08;}
  partBuild73(pt);if(mir)mirGeo73(pt);
  AT73.doc.parts.splice(AT73.doc.parts.indexOf(s)+1,0,pt);AT73.sel=pt;ui73();dirty73();}
@@ -260,7 +260,7 @@ function uiLeft73(){const m=AT73.mode,on=(a,b)=>a===b?' on':'';let h=`<div class
 function sliders73(){return`<h4>Boyut <span id="atBsV73">${Math.round(AT73.bs*100)} cm</span></h4><input type="range" data-opt="bs" min="1" max="40" value="${Math.round(AT73.bs*100)}">
  <h4>Güç <span id="atBpV73">%${Math.round(AT73.bp*100)}</span></h4><input type="range" data-opt="bp" min="5" max="100" value="${Math.round(AT73.bp*100)}">`;}
 function uiRight73(){const t=AT73.tab;let h=`<div class="at-tabs">${[['parcalar','Parçalar'],['ozellik','Özellik'],['kimlik','Kimlik']].map(x=>`<button data-tab="${x[0]}" class="${t===x[0]?'on':''}">${x[1]}</button>`).join('')}</div><div class="at-rb">`;
- if(t==='parcalar'){const L=AT73.doc.parts;h+=L.length?L.map(p=>`<div class="at-row${p===AT73.sel?' on':''}" data-sel="${p.uid}"><span style="background:${p.col}"></span><b>${esc73(pname73(p))}</b><button data-eye="${p.uid}" title="Gizle/göster">${p.gizli?'◌':'◉'}</button></div>`).join(''):'<p class="at-note">Henüz parça yok. Soldan bir parça ekle.</p>';
+ if(t==='parcalar'){const L=AT73.doc.parts;h+=L.length?L.map(p=>`<div class="at-row${p===AT73.sel?' on':''}" data-sel="${p.uid}"><span style="background:${p.col}"></span><b>${esc73(pname73(p))}${AT73.doc.tur==='karakter'?` <small style="color:#a8977c">· ${esc73(ekAd73(ekOf73(p)))}</small>`:''}</b><button data-eye="${p.uid}" title="Gizle/göster">${p.gizli?'◌':'◉'}</button></div>`).join(''):'<p class="at-note">Henüz parça yok. Soldan bir parça ekle.</p>';
   h+='<p class="at-note">Parçaya dokun: seç · Sürükle: sol menüdeki araçla dönüştür.</p>';}
  else if(t==='ozellik')h+=propsHTML73();else h+=kimlikHTML73();
  AT73.ui.querySelector('#atR73').innerHTML=h+'</div>';}
@@ -270,7 +270,7 @@ function propsHTML73(){const p=AT73.sel;if(!p)return'<p class="at-note">Bir par�
  <div class="at-f"><label>Renk</label><input type="color" data-pf="col" value="${p.col}"></div>
  <div class="at-f"><label>Malzeme</label><select data-pf="mat">${MATS73.map(m=>`<option value="${m[0]}" ${m[0]===p.mat?'selected':''}>${m[1]}</option>`).join('')}</select></div>
  ${p.t==='ozel'?'<p class="at-note">Oyundan alınan model parçası (çözünürlüğü sabit; heykel ve boya çalışır).</p>':`<div class="at-f"><label>Çözünürlük</label><select data-pf="res">${[[1,'Düşük (blok)'],[2,'Orta'],[3,'Yüksek (heykel)']].map(r=>`<option value="${r[0]}" ${r[0]===p.res?'selected':''}>${r[1]}</option>`).join('')}</select></div>`}
- <label class="at-chk"><input type="checkbox" data-pf="flat" ${p.flat?'checked':''}> Köşeli gölgelendirme</label>
+ ${ekSec73(p)}<label class="at-chk"><input type="checkbox" data-pf="flat" ${p.flat?'checked':''}> Köşeli gölgelendirme</label>${p.t==='ozel'?`<button data-a="yogun" class="at-wide" title="Her üçgeni 4'e böler: heykel fırçası daha ince çalışır">Yoğunlaştır (heykel için)</button>`:''}
  <div id="atXf73">${tri('Konum (m)','p',p.p.map(f2))}${tri('Dönüş (°)','r',[dg(e.x),dg(e.y),dg(e.z)])}${tri('Ölçek (m)','s',p.s.map(f2))}</div>
  <p class="at-note">${p.mesh.geometry.attributes.position.count} köşe · ${p.mesh.geometry.index.count/3} üçgen</p>`;}
 function uiProps73(live){if(AT73.tab!=='ozellik'||!AT73.sel)return;const box=AT73.ui.querySelector('#atXf73');if(!box)return uiRight73();const p=AT73.sel,e=new THREE.Euler().setFromQuaternion(new THREE.Quaternion().fromArray(p.q)),dg=v=>Math.round(v*1800/Math.PI)/10,f2=v=>Math.round(v*1000)/1000;
@@ -278,6 +278,7 @@ function uiProps73(live){if(AT73.tab!=='ozellik'||!AT73.sel)return;const box=AT7
 function kimlikHTML73(){const d=AT73.doc,m=d.meta||{};let h=`<div class="at-f"><label>Kimlik (dosya adı)</label><input data-md="id" value="${esc73(d.id)}" placeholder="${esc73(slug73(d.ad)||'otomatik')}"></div>`;
  if(m.kaynak&&m.kaynak.anahtar)h+=`<h4>Oyundaki karşılığı</h4><label class="at-chk"><input type="checkbox" data-myer="1" ${m.yerine?'checked':''}> Orijinalin yerine geçsin</label>
   <p class="at-note"><b>${esc73(katAd73(m.kaynak.anahtar))}</b> · ${m.yerine?'Kaydedip Claude\'a verince oyunda bunun her kullanımı senin sürümünle değişir. "Oyunda dene" bu cihazda hemen değiştirir.':'Kapalı: ayrı, yeni bir varlık olarak eklenir (aşağıdaki kimlikle).'}</p>`;
+ if(d.tur==='karakter')h+=`<p class="at-note">Karakter: her parça bir ekleme bağlıdır (Özellik › Eklem). Oyunda eklemler oynar, parçalar onlarla döner: yürüme, vuruş, ölüm animasyonları aynen çalışır. Silah ayrı kalır (silahı ayrıca düzenleyebilirsin).</p>`;
  if(m.yerine){}else if(d.tur==='silah'){const cl=typeof CLASSES!=='undefined'?Object.keys(CLASSES):[];h+=`<div class="at-f"><label>Silah tipi (oyundaki tutuş ve vuruş)</label><select data-mm="m">${WM73.map(w=>`<option value="${w[0]}" ${w[0]===m.m?'selected':''}>${w[1]}</option>`).join('')}</select></div>
   <div class="at-f"><label>Sınıf</label><select data-mm="cls"><option value="">Herkes</option>${cl.map(c=>`<option value="${c}" ${c===m.cls?'selected':''}>${esc73(CLASSES[c].n||c)}</option>`).join('')}</select></div>
   <div class="at-f"><label>Kademe (0 başlangıç – 4 son)</label><input type="number" min="0" max="4" data-mm="t" value="${m.t|0}"></div><h4>Temel statlar</h4>
@@ -295,7 +296,7 @@ function kimlikHTML73(){const d=AT73.doc,m=d.meta||{};let h=`<div class="at-f"><
   <p class="at-note">Sert parça olarak kemiğe sabitlenir (bükülen zırh yok). Oyun bağlantısı dosya gelince eklenir.</p>`;}
  h+=`<div class="at-f"><label>Claude'a not</label><textarea data-md="not" rows="3" placeholder="Örn. 3. bölüm benzersiz silahı olsun, ateş izi bıraksın">${esc73(d.not)}</textarea></div>`;
  const vk=d.id&&typeof VK72!=='undefined'&&VK72.by[d.id];if(vk&&vk.yerel)h+=`<button data-a="denebitir" class="at-wide at-red">Denemeyi bitir (bu cihazdan kaldır)</button>`;return h;}
-function uiBud73(){if(!AT73.ui)return;const n=triRaw73(),B=AT73.budget,el=AT73.ui.querySelector('#atBud73'),bar=AT73.ui.querySelector('#atBudI73');
+function uiBud73(){if(!AT73.ui)return;const n=triRaw73(),B=bud73(),el=AT73.ui.querySelector('#atBud73'),bar=AT73.ui.querySelector('#atBudI73');
  el.textContent=n<=B?`${n} / ${B} üçgen`:`${n} üçgen · oyunda ${B}'e indirgenir`;bar.style.width=Math.min(100,n/B*100)+'%';bar.className=n<=B?'':'over';}
 function hint73(){const m=AT73.mode,t={tasi:'taşır',dondur:'döndürür',olcek:'ölçekler'}[AT73.tool];AT73.ui.querySelector('#atHint73').textContent=m==='parca'?`Parçaya dokun: seç · Parçayı sürükle: ${t}${AT73.ax?' ('+AT73.ax.toUpperCase()+' ekseni)':''} · Boşluk: döndür · İki parmak: kaydır/yakınlaştır`:
   m==='heykel'?`Parçanın üstünde sürükle: ${BR73.find(b=>b[0]===AT73.brush)[1].toLowerCase()} · Boşlukta sürükle: döndür · İki parmakla dokun: geri al`:'Parçanın üstünde sürükle: boya · Boşlukta sürükle: döndür';}
@@ -311,7 +312,7 @@ function openFile73(f){if(!f||f.fmt!=='kmvarlik'||!Array.isArray(f.parts)){toast
 function click73(e){const b=e.target.closest('button,[data-sel],[data-open],[data-openrepo],[data-kat]');if(!b||!AT73.ui.contains(b))return;const D=b.dataset;
  if(D.a){switch(D.a){case'kapat':if(SOLO73)window.open('../','_blank');else close73();break;case'tamekran':fs73();break;case'kaydet':save73();break;case'yeni':yeniModal73();break;case'ac':acModal73();break;case'dene':dene73();break;case'denebitir':deneBitir73();break;
   case'geri':undo73();break;case'ileri':redo73();break;case'odak':frame73();break;case'izgara':AT73.grid=!AT73.grid;b.classList.toggle('on',AT73.grid);dirty73();break;case'boy':AT73.ref=!AT73.ref;b.classList.toggle('on',AT73.ref);dirty73();break;
-  case'oyun':oyun73();break;case'cogalt':dup73(false);break;case'aynala':dup73(true);break;case'sil':del73();break;case'mkapat':modal73(null);break;case'katalog':katModal73();break;
+  case'oyun':oyun73();break;case'cogalt':dup73(false);break;case'aynala':dup73(true);break;case'sil':del73();break;case'mkapat':modal73(null);break;case'katalog':katModal73();break;case'yogun':yogun73();break;
   case'doldur':{const p=AT73.sel;if(!p)break;pushU73(snapGeo73(p));const g=p.mesh.geometry;fill73(g.attributes.color.array,AT73.col);g.attributes.color.needsUpdate=true;p.col=AT73.col;p.painted=0;uiRight73();dirty73();break;}}return;}
  if(D.mode){AT73.mode=D.mode;oyunOff73();uiLeft73();hint73();brushRing73(null);dirty73();return;}
  if(D.add){add73(D.add);return;}if(D.tool){AT73.tool=D.tool;uiLeft73();hint73();return;}if(D.ax!=null&&b.closest('.at-ax')){AT73.ax=D.ax;uiLeft73();hint73();return;}
@@ -332,6 +333,7 @@ function input73(e){const t=e.target,D=t.dataset,d=AT73.doc;if(!d)return;
  if(D.pf&&p){if(e.type!=='change'&&D.pf!=='ad')return;pushU73(snapDoc73());const k=D.pf;
   if(k==='ad'){p.ad=t.value;if(e.type==='change')uiRight73();return;}
   if(k==='col'){if(p.painted){AT73.undo.pop();pushU73(snapGeo73(p));}p.col=t.value;const g=p.mesh.geometry;fill73(g.attributes.color.array,p.col);g.attributes.color.needsUpdate=true;p.painted=0;}
+  else if(k==='eklem'){p.eklem=t.value;}
   else if(k==='mat'||k==='flat'){p[k]=k==='flat'?(t.checked?1:0):t.value;p.mesh.material.dispose();p.mesh.material=mat73(p);}
   else if(k==='res'){const nr=+t.value;if(nr!==p.res){if(p.mesh.geometry.attributes.position.array.some((v,i)=>Math.abs(v-p.base[i])>1e-5)&&!confirm('Çözünürlük değişince bu parçadaki heykel ve boya sıfırlanır. Devam?')){AT73.undo.pop();t.value=p.res;return;}p.res=nr;p.d=null;p.vc=null;p.painted=0;p.mesh.geometry=null;partBuild73(p);}}
   uiRight73();uiBud73();dirty73();return;}
@@ -377,7 +379,7 @@ function close73(){if(!AT73.open)return;try{if(AT73.doc&&AT73.doc.parts.length&&
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="sub">Geliştirici</div><div class="clw"><button class="btn" data-at73="1">Varlık Atölyesi (F9)</button> <a class="btn" href="editor/" target="_blank" rel="noopener">Ayrı sayfada aç ↗</a></div>`;};}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-at73]')){try{if(typeof closePanel==='function')closePanel();}catch(x){}open73();}});
 if(SOLO73){const go=()=>open73();if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();}
-else if(/[?&]atolye\b/.test(location.search))setTimeout(()=>{open73();const m=/[?&]atolye=al:([a-z]+:[A-Za-z0-9_-]+)/.exec(location.search);if(m)al73(m[1]);},1800);
+else if(/[?&]atolye\b/.test(location.search))setTimeout(()=>{open73();const m=/[?&]atolye=al:([a-z]+:[A-Za-z0-9_-]+)/.exec(location.search);if(m)al73(m[1]);else if(/[?&]atolye=katalog/.test(location.search))katModal73();},1800);
 /* ================= Oyundan al: oyunun mevcut görsellerini düzenlenebilir parçalara çevirir =================
  • GLB (179 model): her ağ bir "özel" parça; doku köşe renklerine örneklenir (ince doku ayrıntısı kaybolur), çok yoğunsa ~9000 üçgene kümelenir.
    Ölçek oyundaki boyuna çekilir (silah: kabza orijinde, namlu +Y); meta.kaynak {k,c} oyunda GLB'nin kendi çerçevesine geri çevirir.
@@ -386,7 +388,7 @@ else if(/[?&]atolye\b/.test(location.search))setTimeout(()=>{open73();const m=/[
 const KAT73={list:null};
 const PROPK73=[['urn','Küp'],['barrel','Fıçı'],['crate','Sandık'],['coffin','Tabut'],['bones','Kemik yığını'],['candles','Mumlar'],['banner','Sancak'],['statue','Heykel'],['web','Örümcek ağı'],['anvil','Örs'],['crystal','Kristal']];
 function katLoad73(cb){if(KAT73.list)return cb(KAT73.list);fetch(ASSET_BASE+'varlik/katalog.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{KAT73.list=(j&&j.glb)||[];cb(KAT73.list);}).catch(()=>{KAT73.list=[];cb([]);});}
-function katAd73(k){const[a,b]=String(k).split(':');if(a==='glb')return'Model: '+b;if(a==='silah'){const w=WM73.find(x=>x[0]===b);return'Silah tipi: '+(w?w[1]:b)+' (bu tipteki tüm silahlar)';}if(a==='prop'){const p=PROPK73.find(x=>x[0]===b);return'Eşya: '+(p?p[1]:b)+' (prosedürel)';}return k;}
+function katAd73(k){const[a,b]=String(k).split(':');if(a==='dusman'||a==='boss'||a==='rig'){const S=VK72.rigSeen[k];return'Karakter: '+(S?S.ad:k)+' (bu görünüşteki herkes)';}if(a==='glb')return'Model: '+b;if(a==='silah'){const w=WM73.find(x=>x[0]===b);return'Silah tipi: '+(w?w[1]:b)+' (bu tipteki tüm silahlar)';}if(a==='prop'){const p=PROPK73.find(x=>x[0]===b);return'Eşya: '+(p?p[1]:b)+' (prosedürel)';}return k;}
 function katModal73(){katLoad73(L=>{const card=(k,ik,ad,alt,srch)=>`<div class="at-card at-kc" data-kat="${esc73(k)}" data-k="${esc73((srch||ad).toLowerCase())}"><i class="at-ki">${ik}</i><b>${esc73(ad)}</b><small>${esc73(alt)}</small></div>`;
  const g=t=>L.filter(e=>e.tip===t),sec=(bas,html)=>html?`<div class="at-libh at-ksec"><b>${bas}</b></div><div class="at-lib">${html}</div>`:'';
  const pro=SOLO73?' · oyunda açılır ↗':'';
@@ -396,6 +398,7 @@ function katModal73(){katLoad73(L=>{const card=(k,ik,ad,alt,srch)=>`<div class="
  ${sec('Silah tipleri (prosedürel)',WM73.map(w=>card('silah:'+w[0],'⚔',w[1],'tüm '+w[1].toLowerCase()+' silahları'+pro,w[1]+' '+w[0])).join(''))}
  ${sec('Eşya ve dekor modelleri',g('dekor').map(e=>card('glb:'+e.n,'🛢',e.n,e.yer+' · '+e.kb+' KB')).join(''))}
  ${sec('Eşyalar (prosedürel)',PROPK73.map(p=>card('prop:'+p[0],'▤',p[1],p[0]+pro,p[1]+' '+p[0])).join(''))}
+ ${karSec73(card,sec)}
  ${sec('Diğer modeller',g('diger').map(e=>card('glb:'+e.n,'◈',e.n,e.yer+' · '+e.kb+' KB')).join(''))}
  ${L.length?'':'<p class="at-note">Model listesi yüklenemedi (assets/varlik/katalog.json).</p>'}
  <button data-a="mkapat" class="at-wide">Kapat</button>`);});}
@@ -460,16 +463,16 @@ function toDoc73(parts,o){const oz=parts.filter(p=>p&&p.t==='ozel'),cnt=r=>r.red
  const out=[];for(const p of parts){if(!p)continue;if(p.t!=='ozel'){out.push(p);continue;}const{W,C,I}=p.raw;if(I.length<3)continue;const n=W.length/3,b=new THREE.Box3(),v=new THREE.Vector3();
   for(let i=0;i<n;i++)b.expandByPoint(v.fromArray(W,i*3));const c=new THREE.Vector3();b.getCenter(c);const P=new Float32Array(n*3),U=new Uint8Array(n*3);let sr=0,sg=0,sb=0;
   for(let i=0;i<n;i++){P[i*3]=W[i*3]-c.x;P[i*3+1]=W[i*3+1]-c.y;P[i*3+2]=W[i*3+2]-c.z;for(let q=0;q<3;q++)U[i*3+q]=Math.round(Math.min(1,C[i*3+q])*255);sr+=C[i*3];sg+=C[i*3+1];sb+=C[i*3+2];}
-  const big=n>65535;out.push({t:'ozel',res:2,p:c.toArray(),q:[0,0,0,1],s:[1,1,1],col:hex73(sr/n,sg/n,sb/n),mat:p.mat,flat:p.flat?1:0,ad:p.ad,gp:b64e73(P.buffer),gi:b64e73((big?new Uint32Array(I):new Uint16Array(I)).buffer),gi32:big?1:0,vc:b64e73(U.buffer)});}
+  const big=n>65535;out.push({t:'ozel',eklem:p.eklem||'',res:2,p:c.toArray(),q:[0,0,0,1],s:[1,1,1],col:hex73(sr/n,sg/n,sb/n),mat:p.mat,flat:p.flat?1:0,ad:p.ad,gp:b64e73(P.buffer),gi:b64e73((big?new Uint32Array(I):new Uint16Array(I)).buffer),gi32:big?1:0,vc:b64e73(U.buffer)});}
  return{fmt:'kmvarlik',id:'',ad:o.ad,tur:o.tur,meta:Object.assign(metaDef73(o.tur),o.meta||{}),not:'',parts:out};}
 function walk73(o,cb,noGlb){if(noGlb&&o.userData&&o.userData.glb)return;if(o.isMesh)cb(o);for(const c of o.children)walk73(c,cb,noGlb);}
 function alBitir73(f,uyar){loadDoc73(f);AT73.doc.id='';modal73(null);AT73.tab='kimlik';uiRight73();const n=triRaw73();
  toast73('<b>'+esc73(f.ad)+'</b> alındı · '+f.parts.length+' parça, '+n+' üçgen'+(n>AT73.budget?' (oyunda '+AT73.budget+"'e indirgenir)":'')+(uyar?' · '+uyar:'')+' · Kimlik: orijinalin yerine geçer');}
 /* giriş: anahtar 'glb:ad' | 'silah:tip' | 'prop:tür' */
 async function al73(key){const[k,ad]=String(key).split(':');if(!ad)return;
- if(k!=='glb'&&SOLO73){toast73('Prosedürel modeller oyun kodundan üretilir · oyunun içindeki atölyede açılıyor…');setTimeout(()=>window.open('../?atolye=al:'+encodeURIComponent(k)+':'+encodeURIComponent(ad),'_blank'),400);return;}
+ if(k!=='glb'&&SOLO73){if(k==='kat'){toast73('Karakterler oyun kodundan üretilir · oyunun içindeki atölye açılıyor…');setTimeout(()=>window.open('../?atolye=katalog','_blank'),400);return;}toast73('Prosedürel modeller oyun kodundan üretilir · oyunun içindeki atölyede açılıyor…');setTimeout(()=>window.open('../?atolye=al:'+encodeURIComponent(k)+':'+encodeURIComponent(ad),'_blank'),400);return;}
  if(AT73.doc&&AT73.doc.parts.length&&AT73.doc.ad.trim())try{libPut73(fileOf73(),thumb73());}catch(e){}
- try{if(k==='glb')await alGlb73(ad);else if(k==='silah')alSilah73(ad);else if(k==='prop')alProp73(ad);}catch(e){console.warn('atolye73 al',e);toast73('Alınamadı: '+esc73(e&&e.message||e));}}
+ try{if(k==='glb')await alGlb73(ad);else if(k==='silah')alSilah73(ad);else if(k==='prop')alProp73(ad);else if(k==='dusman'||k==='boss'||k==='rig')alRig73(key);}catch(e){console.warn('atolye73 al',e);toast73('Alınamadı: '+esc73(e&&e.message||e));}}
 async function alGlb73(n){toast73(esc73(n)+' yükleniyor…');const L=await gltf73(),e=(KAT73.list||[]).find(x=>x.n===n)||{tip:'diger'};
  const gl=await new Promise((ok,no)=>L.load(ASSET_BASE+n+'.glb',ok,undefined,no));const sc=gl.scene;let skin=0;sc.traverse(o=>{if(o.isSkinnedMesh)skin++;});if(skin){toast73('Bu iskeletli (animasyonlu) bir model · atölyede düzenlenemez');return;}
  sc.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(sc),z=new THREE.Vector3();b.getSize(z);const cx=(b.min.x+b.max.x)/2,cz=(b.min.z+b.max.z)/2,mx=Math.max(z.x,z.y,z.z,1e-4);let k,c;
@@ -484,3 +487,48 @@ function alProp73(kind){const fz={group:new THREE.Group(),lights:[],anim:[],emit
  VK72.noOver=true;VK72.noPlace=true;let g;try{g=propMesh(kind,fz,0,0,0,-1);}finally{VK72.noOver=false;VK72.noPlace=false;}if(!g)return;g.position.set(0,0,0);g.rotation.set(0,0,0);g.scale.set(1,1,1);fz.group.updateMatrixWorld(true);
  const parts=[];walk73(g,o=>parts.push(meshPart73(o,new THREE.Matrix4(),true)),true);const p=PROPK73.find(x=>x[0]===kind);
  const f=toDoc73(parts,{ad:(p?p[1]:kind)+' (oyun)',tur:'dekor',meta:{yerine:'prop:'+kind,kaynak:{anahtar:'prop:'+kind}}});if(!f.parts.length){toast73('Bu eşyanın görünen modeli yok');return;}alBitir73(f,'rastgele parçalı eşyalarda bir örnek alındı');}
+/* ================= Karakterler (prosedürel rig: düşman, boss, NPC, kasabalı) =================
+ Rig dinlenme duruşunda kurulur; her eklemin altındaki ağlar eklem+malzeme başına tek "özel" parçada birleşir (parça.eklem).
+ Yeni eklenen parça eklemsizse en yakın ekleme bağlanır (Özellik › Eklem ile değiştir). Oyun hali eklem başına gruplanır → 72_varlik deri ağı kurar.
+ Silahlar ayrı kalır. Kahraman (oyuncu) rigleri alınmaz: kuşanılan zırhla her an yeniden kurulurlar. ================= */
+const EKAD73={body:'Gövde kökü',hips:'Kalça',chest:'Gövde',head:'Baş',armL:'Sol kol',armR:'Sağ kol',handL:'Sol el',handR:'Sağ el',legL:'Sol bacak',legR:'Sağ bacak',tail:'Kuyruk',kneeL:'Sol diz',kneeR:'Sağ diz',elbL:'Sol dirsek',elbR:'Sağ dirsek',neck:'Boyun'};
+function ekAd73(n){if(!n)return'';if(EKAD73[n])return EKAD73[n];const m=/^legs4\.(\d)$/.exec(n);if(m)return['Sol ön bacak','Sağ ön bacak','Sol arka bacak','Sağ arka bacak'][+m[1]]||n;return n;}
+function ekAyna73(n){if(!n)return n;if(/L$/.test(n))return n.slice(0,-1)+'R';if(/R$/.test(n))return n.slice(0,-1)+'L';const m=/^legs4\.(\d)$/.exec(n);if(m)return'legs4.'+(+m[1]^1);return n;}
+function ekList73(){const K=AT73.doc&&AT73.doc.meta&&AT73.doc.meta.kaynak;return K&&K.ek?K.ek:{hips:[0,.62,0],chest:[0,.62,0],head:[0,1.38,0],armL:[-.36,1.17,0],armR:[.36,1.17,0],handL:[-.36,.57,0],handR:[.36,.57,0],legL:[-.13,.62,0],legR:[.13,.62,0]};}
+function ekOf73(p){if(p.eklem)return p.eklem;const E=ekList73(),c=new THREE.Vector3();if(p.mesh){if(!p.mesh.geometry.boundingSphere)p.mesh.geometry.computeBoundingSphere();c.copy(p.mesh.geometry.boundingSphere.center).applyMatrix4(p.mesh.matrixWorld);}else c.fromArray(p.p);
+ let best='chest',bd=1e9;for(const n in E){if(n==='body')continue;const d=c.distanceToSquared(new THREE.Vector3().fromArray(E[n]));if(d<bd){bd=d;best=n;}}return best;}
+function ekSec73(p){if(!AT73.doc||AT73.doc.tur!=='karakter')return'';const cur=ekOf73(p);return`<div class="at-f"><label>Eklem (animasyonda bununla döner)</label><select data-pf="eklem">${Object.keys(ekList73()).map(n=>`<option value="${esc73(n)}" ${n===cur?'selected':''}>${esc73(ekAd73(n))}</option>`).join('')}</select>${p.eklem?'':'<p class="at-note">Otomatik: en yakın eklem.</p>'}</div>`;}
+function bud73(){return AT73.doc&&AT73.doc.tur==='karakter'?2000:AT73.budget;}
+/* katalog bölümü */
+function karSec73(card,sec){if(SOLO73)return sec('Karakterler',card('kat:hepsi','☻',"Düşmanlar, bosslar, NPC'ler",'oyunun içindeki atölyede açılır ↗','karakter düşman npc boss iskelet'));
+ if(typeof ENEMY==='undefined')return'';const E=Object.keys(ENEMY).filter(t=>ENEMY[t]&&ENEMY[t].rig),B=typeof BOSS!=='undefined'?Object.keys(BOSS).filter(t=>BOSS[t]&&BOSS[t].rig):[];
+ const N=Object.keys(VK72.rigSeen).filter(k=>k.startsWith('rig:'));
+ return sec('Düşmanlar',E.map(t=>card('dusman:'+t,'☠',ENEMY[t].n||t,t+' · '+ENEMY[t].rig,(ENEMY[t].n||'')+' '+t+' düşman')).join(''))+
+  sec('Bosslar',B.map(t=>card('boss:'+t,'♛',BOSS[t].n||t,t+' · '+BOSS[t].rig,(BOSS[t].n||'')+' '+t+' boss')).join(''))+
+  sec("NPC'ler ve kasabalılar (bu oturumda görülenler)",N.length?N.map(k=>card(k,'☻',VK72.rigSeen[k].ad,VK72.rigSeen[k].o.rig+' · bu görünüşteki herkes',VK72.rigSeen[k].ad+' npc')).join(''):'')+
+  (N.length?'':`<p class="at-note">NPC'ler kasabaya girince burada listelenir (her görünüş bir kez).</p>`);}
+function rigOpt73(key){const[k,t]=key.split(':');if(k==='dusman'||k==='boss'){const d=(k==='boss'?BOSS:ENEMY)[t];if(!d)return null;
+  return{rig:d.rig,col:d.col,skin:d.skin,eye:d.eye,sc:1,pose:d.pose,horns:d.horns,bow:d.bow,crown:d.crown,bloat:d.bloat,tusks:d.tusks,antlers:d.antlers,wpn:d.wpn==='sword'?'great':d.wpn||(t==='caster'||t==='shade'?'staff':(t==='brute'?'mace':null)),wcol:d.eye};}
+ const S=VK72.rigSeen[key];return S?Object.assign({},S.o,{sc:1}):null;}
+function alRig73(key){const o=rigOpt73(key);if(!o){toast73('Bu karakterin görünüşü bulunamadı');return;}let r=null;VK72.noOver=true;VK72.rigCtx=key;try{r=buildRig(o);}finally{VK72.noOver=false;VK72.rigCtx=null;}if(!r||!r.body)return;
+ r.root.position.set(0,0,0);r.root.rotation.set(0,0,0);r.root.scale.set(1,1,1);r.root.updateMatrixWorld(true);const J=rigJoints72(r),inv=new Map();for(const n in J)inv.set(J[n],n);J.body=r.body;inv.set(r.body,'body');
+ const T=new THREE.Matrix4(),G=new Map();
+ r.body.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||o.userData.ol||o.userData.sk17||rigSilahMi72(o,r.body))return;for(let v=o;v&&v!==r.root;v=v.parent)if(!v.visible)return;
+  let e='body';for(let p=o.parent;p&&p!==r.root;p=p.parent)if(inv.has(p)){e=inv.get(p);break;}const pt=meshPart73(o,T,false);if(!pt||!pt.raw.I.length)return;const k=e+'|'+pt.mat;
+  let g=G.get(k);if(!g)G.set(k,g={eklem:e,mat:pt.mat,raws:[]});g.raws.push(pt.raw);});
+ const parts=[];for(const g of G.values()){let nv=0;const W=[],C=[],I=[];let sh=0;for(const r0 of g.raws){for(let i=0;i<r0.W.length;i++){W.push(r0.W[i]);C.push(r0.C[i]);}for(const x of r0.I)I.push(x+nv);nv+=r0.W.length/3;if(r0.sharp)sh++;}
+  const mt=['metal','isik','altin'].includes(g.mat)?g.mat:o.rig==='skel'?'kemik':'kumas';
+  parts.push({t:'ozel',raw:{W:new Float32Array(W),C:new Float32Array(C),I},flat:sh*2>=g.raws.length?1:0,mat:mt,eklem:g.eklem,ad:ekAd73(g.eklem)+' · '+((MATS73.find(m=>m[0]===mt)||['',mt])[1])});}
+ const ek={},v=new THREE.Vector3();for(const n in J){J[n].getWorldPosition(v);ek[n]=[+v.x.toFixed(4),+v.y.toFixed(4),+v.z.toFixed(4)];}
+ try{if(r.sk17&&typeof unsk17==='function')unsk17(r);if(typeof disposeRig==='function')disposeRig(r);}catch(e){}
+ const S=VK72.rigSeen[key],f=toDoc73(parts,{ad:(S?S.ad:key)+' (düzenleme)',tur:'karakter',meta:{yerine:key,kaynak:{anahtar:key,ek}}});if(!f.parts.length){toast73('Bu karakterde görünen parça yok');return;}
+ alBitir73(f,'parçalar eklemlerine bağlı · ince işler için parçayı seçip Yoğunlaştır');}
+/* parçayı yoğunlaştır: her üçgen 4'e (orta nokta), renk ve heykel korunur */
+function yogun73(){const p=AT73.sel;if(!p||p.t!=='ozel')return;const g=p.mesh.geometry,I=g.index.array,A=g.attributes.position.array,Cc=g.attributes.color.array,B=p.base;
+ if(I.length/3*4>24000){toast73('Bu parça zaten yeterince yoğun ('+I.length/3+' üçgen)');return;}pushU73(snapDoc73());
+ const em=new Map(),pa=Array.from(A),pb=Array.from(B),pc=Array.from(Cc),J=[];
+ const mid=(a,b)=>{const k=a<b?a*1048576+b:b*1048576+a;let j=em.get(k);if(j===undefined){j=pa.length/3;for(let q=0;q<3;q++){pa.push((A[a*3+q]+A[b*3+q])/2);pb.push((B[a*3+q]+B[b*3+q])/2);pc.push((Cc[a*3+q]+Cc[b*3+q])/2);}em.set(k,j);}return j;};
+ for(let t=0;t<I.length;t+=3){const a=I[t],b=I[t+1],c=I[t+2],ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);J.push(a,ab,ca,ab,b,bc,ca,bc,c,ab,bc,ca);}
+ const G=new THREE.BufferGeometry(),big=pa.length/3>65535;G.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pa),3));G.setAttribute('color',new THREE.BufferAttribute(new Float32Array(pc),3));
+ G.setIndex(new THREE.BufferAttribute(big?new Uint32Array(J):new Uint16Array(J),1));G.computeVertexNormals();G.computeBoundingSphere();p.mesh.geometry=G;p.base=new Float32Array(pb);p.adj=null;p.painted=1;
+ uiRight73();uiBud73();dirty73();toast73('Yoğunlaştırıldı · '+J.length/3+' üçgen');}

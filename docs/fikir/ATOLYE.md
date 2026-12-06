@@ -42,3 +42,12 @@ Dinamik topoloji/çok çözünürlük yok (parça çözünürlüğü sabit). UV/
 - Oyunda (72_varlik): `glb:` → GLBW/GLBC + placeGLB/loadGLB sarmalayıcısı (silah, eşya, oda süsü, kalkan… her kullanım); `silah:` → weaponMesh (o tipteki tüm silahlar, GLB'liler dahil);
   `prop:` → propMesh (konum, çarpışma, ışık, kırılma aynı; görünen gövde atölye modeli). Yerine geçen varlık ganimet havuzuna/oda dekoruna ayrıca eklenmez.
 - Entegrasyon: `python3 tools/varlik.py ekle dosya.kmvarlik.json` (yerine anahtarını ve GLB'nin varlığını doğrular).
+
+## Karakterler (düşman, boss, NPC, kasabalı)
+- Oyundaki karakterler iskeletli GLB değil, prosedürel rig: eklem grupları (kalça, gövde, baş, kollar, eller, bacaklar, kuyruk…) + onlara takılı sert parçalar. Animasyon eklemleri döndürür.
+- Oyundan al › Düşmanlar / Bosslar (ENEMY, BOSS tablosu, hepsi) / NPC'ler ve kasabalılar (oturumda görülen görünüşler; isimliler adıyla). Ayrı sayfada "oyunda açılır".
+- Alınca eklem+malzeme başına bir parça (parça.eklem). Özellik › Eklem ile parçanın hangi eklemle döneceği değişir; yeni parça en yakın ekleme bağlanır. Aynalı kopya sol↔sağ eklemi çevirir.
+  Düşük poligonlu kutular için Özellik › **Yoğunlaştır** (her üçgen 4'e). Karakter bütçesi 2000 üçgen.
+- Anahtar: `dusman:<ENEMY anahtarı>`, `boss:<BOSS anahtarı>`, `rig:<görünüş imzası>` (rig + renk + başlık/pelerin/miğfer… seçenekleri; aynı görünüşteki herkes değişir).
+- Oyunda (72_varlik): buildRig sarmalayıcısı (en dışta): asıl parçalar gizlenir (sk17 birleştirmesi çözülür), atölye modeli malzeme grubu başına tek SkinnedMesh; her köşe kendi eklemine ağırlık 1.
+  Silah ayrı kalır. Vuruş parlaması / yanma rig.mats ile çalışır. Elit dış çizgisi atölye modelinde çizilmez. Kahraman (oyuncu, paralı asker, uzak oyuncu) rigleri değişmez.

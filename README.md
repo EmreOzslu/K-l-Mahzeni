@@ -33,7 +33,7 @@ Sürüm **Kapalı Beta 1** · Sezon **Kül Yağmurları S1**
 
 ## Varlık Atölyesi (editör)
 
-**[🛠 Editörü aç](https://emreozslu.github.io/K-l-Mahzeni/editor/)** (depoda `editor/index.html`, kaynağı `src/editor/` + `x/*_atolye.js`): parça birleştirme + heykel, ≤1500 üçgen, oyunla ortak kütüphane. "Oyunda dene" oyunu yeni sekmede açar ve silahı ele verir. **⇩ Oyundan al** ile oyundaki 179 modelden ya da prosedürel silah/eşyalardan birini açıp düzenleyebilirsin; kaydedince oyunda orijinalin yerine geçer. iPad'de en iyisi: Safari › Paylaş › **Ana Ekrana Ekle** (Safari arayüzü olmadan tam ekran). Ayrıntı: [docs/fikir/ATOLYE.md](docs/fikir/ATOLYE.md).
+**[🛠 Editörü aç](https://emreozslu.github.io/K-l-Mahzeni/editor/)** (depoda `editor/index.html`, kaynağı `src/editor/` + `x/*_atolye.js`): parça birleştirme + heykel, ≤1500 üçgen, oyunla ortak kütüphane. "Oyunda dene" oyunu yeni sekmede açar ve silahı ele verir. **⇩ Oyundan al** ile oyundaki 179 modelden, prosedürel silah/eşyalardan ya da **düşman, boss ve NPC karakterlerinden** birini açıp düzenleyebilirsin (karakterler eklemlerine bağlı kalır, animasyonla oynar); kaydedince oyunda orijinalin yerine geçer. iPad'de en iyisi: Safari › Paylaş › **Ana Ekrana Ekle** (Safari arayüzü olmadan tam ekran). Ayrıntı: [docs/fikir/ATOLYE.md](docs/fikir/ATOLYE.md).
 
 ## Geliştirme
 Vanilla JavaScript + three.js r147; framework ve sunucu yok. Kaynak `src/` altında, derleyici tek dosyalık `index.html` üretir.

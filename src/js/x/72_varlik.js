@@ -7,9 +7,11 @@
     Yerleşim hash2 ile (oyunun rastgele akışını tüketmez → yerel denemeler çevrimiçi haritayı bozmaz).
   • yerine geçme (meta.yerine): 'glb:<ad>' o GLB'nin oyundaki her kullanımı · 'silah:<tip>' o tipteki tüm silahlar · 'prop:<tür>' o prosedürel eşya.
     Atölyenin "Oyundan al"ı bunları kurar; meta.kaynak {k ölçek, c kayma} düzenleme ölçeğinden oyunun kendi çerçevesine geri çevirir.
+  • karakter (meta.yerine 'dusman:<t>' | 'boss:<t>' | 'rig:<görünüş imzası>'): prosedürel rig kurulunca asıl parçalar gizlenir, atölye modeli
+    eklem başına sert bağlı TEK SkinnedMesh olur (malzeme grubu başına bir çizim) → animasyon, ölçek, vuruş parlaması aynen çalışır. Kahraman (oyuncu) rigleri hariç.
   • kalkan / miğfer / zırh parçası / ganimet: kimlik kartı saklanır; oyun bağlantısı dosya geldiğinde eklenir.
  Kare başına iş yok (yalnız kuşanma ve kat üretiminde). Kapatma: SET.varlik72=false. ================= */
-const VK72={list:[],by:{},byBase:{},over:{},noOver:false,noPlace:false,cur:null,preview:null,on:()=>!(typeof SET!=='undefined'&&SET.varlik72===false),
+const VK72={list:[],by:{},byBase:{},over:{},noOver:false,noPlace:false,rigCtx:null,rigSeen:{},cur:null,preview:null,on:()=>!(typeof SET!=='undefined'&&SET.varlik72===false),
  MAT:{metal:{m:.8,r:.35},ahsap:{m:0,r:.85},tas:{m:0,r:.95},kemik:{m:0,r:.7},kumas:{m:0,r:1},deri:{m:.05,r:.75},altin:{m:.9,r:.3},isik:{glow:1}}};
 function b64buf72(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;}
 /* oyun hali: malzeme grubu başına ayrı geometri (tek malzemeli ağlar: setWeapon dispose zinciri dizi malzeme kaldırmaz) */
@@ -39,7 +41,8 @@ function vkIdb72(fn){try{const q=indexedDB.open('km_atolye73',1);q.onupgradeneed
 vkIdb72(db=>{try{const r=db.transaction('docs').objectStore('docs').getAll();r.onsuccess=()=>{for(const d of r.result||[])if(d&&d.test&&d.file)vkAdd72(d.file,true);};}catch(e){}});
 /* silah: kuşanılan temel (ya da önizleme) atölye varlığıysa modeli ele oturt */
 {const _sw=setWeapon;setWeapon=function(r,m,col){const pr=VK72.cur;try{VK72.cur=null;if(VK72.on()&&r&&typeof P!=='undefined'&&P&&r===P.rig)VK72.cur=VK72.preview||(P.eq&&P.eq.weapon&&VK72.byBase[P.eq.weapon.base])||null;return _sw.apply(this,arguments);}finally{VK72.cur=pr;}};}
-{const _wm=weaponMesh;weaponMesh=function(m,col){const a=VK72.cur||(!VK72.noOver&&VK72.over['silah:'+(m||'sword')])||null;if(!a||!a.mesh)return _wm.apply(this,arguments);try{const g=new THREE.Group(),w=vkMesh72(a);w.rotation.x=Math.PI/2;w.userData.keep=1;g.add(w);g.userData.vk72=a.id;return g;}catch(e){console.warn('varlik72 silah',e);return _wm.apply(this,arguments);}};}
+{const _wm=weaponMesh;const wm=function(m,col){const a=VK72.cur||(!VK72.noOver&&VK72.over['silah:'+(m||'sword')])||null;if(!a||!a.mesh)return _wm.apply(this,arguments);try{const g=new THREE.Group(),w=vkMesh72(a);w.rotation.x=Math.PI/2;w.userData.keep=1;g.add(w);g.userData.vk72=a.id;return g;}catch(e){console.warn('varlik72 silah',e);return _wm.apply(this,arguments);}};
+ weaponMesh=function(){const g=wm.apply(this,arguments);if(g&&g.userData)g.userData.silah72=1;return g;};}
 function vkTry72(a){if(!P||!P.rig)return false;VK72.preview=a||null;const m=a&&a.meta&&a.meta.m||(P.eq&&P.eq.weapon&&P.eq.weapon.m)||'sword';try{setWeapon(P.rig,m,0xa8a8b0);P.rig.wkey=a?'vk72':'';}catch(e){}return true;}
 /* dekor: zindan odalarına (hash2 ile; oyunun rastgele akışına dokunmaz) */
 function vkSpot72(z,r,s){const W=z.W;for(let t=0;t<24;t++){const x=r.x+Math.floor(hash2(s,t,11)*r.w),y=r.y+Math.floor(hash2(s,t,23)*r.h);if(cellAt(z,x,y)!==0)continue;
@@ -61,3 +64,35 @@ if(typeof placeGLB==='function'){const _pg=placeGLB;placeGLB=function(g,name){if
   if(a.meta&&a.meta.yerine)msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' oyunda <b>'+a.meta.yerine+'</b> yerine geçti (yeni oluşan nesnelerde; kat değiştir)');
   else if(a.tur==='silah'){vkTry72(a);msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' elinde (deneme)');}else msg('<span style="color:#e0b060">Atölye</span> · '+a.ad+' denemede'+(a.tur==='dekor'?': zindan odalarında çıkar':''));}catch(e){}},1000);
  setTimeout(()=>clearInterval(iv),900000);})();
+/* ================= karakterler: düşman, boss, NPC, kasabalı (prosedürel rig) ================= */
+const RIGF72=['rig','col','skin','eye','hood','cloak','helm','helmS','helmE','pads','padsBig','gloves','boots','beltC','amulet','horns','crown','bloat','tusks','antlers','mane','long','pose','bow','wpn'];
+function rigKey72(o){if(VK72.rigCtx)return VK72.rigCtx;if(!o||o.hero||o.cls||!o.rig)return null;let k='';for(const f of RIGF72)if(o[f]!=null&&o[f]!==false)k+=f+'='+o[f]+';';let h=7;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return 'rig:'+(h>>>0).toString(36);}
+function rigAd72(key,o){const[k,t]=key.split(':');if(k==='dusman'||k==='boss'){const d=(k==='boss'?BOSS:ENEMY)[t];return (d&&d.n||t)+(k==='boss'?' (boss)':'');}
+ for(const nm of ['NPCS','NPC2','NPC3','QG10']){let T=null;try{T=eval(nm);}catch(e){}if(!T)continue;for(const q in T){const N=T[q];if(N&&N.col===o.col&&N.skin===o.skin)return N.n||N.name||N.ad||q;}}
+ const ad={hum:'Kasabalı',skel:'İskelet',beast:'Hayvan',golem:'Golem',robe:'Cüppeli',wraith:'Hayalet'}[o.rig]||o.rig;return ad+' #'+('00000'+(o.col>>>0).toString(16)).slice(-6);}
+function vkSeen72(key,o){if(VK72.rigSeen[key]||Object.keys(VK72.rigSeen).length>300)return;const c={};for(const f of RIGF72)if(o[f]!=null)c[f]=o[f];VK72.rigSeen[key]={o:c,ad:rigAd72(key,o)};}
+/* rig eklemleri: r'deki adlı Object3D'ler (dizi ise ad.i) → {ad: nesne} */
+function rigJoints72(r){const J={};for(const k in r){const v=r[k];if(!v||k==='root'||k==='yaw')continue;if(v.isObject3D&&!v.isMesh&&!v.isBone)J[k]=v;else if(Array.isArray(v))v.forEach((x,i)=>{if(x&&x.isObject3D&&!x.isMesh)J[k+'.'+i]=x;});}return J;}
+function rigSilahMi72(o,stop){while(o&&o!==stop){if(o.userData&&o.userData.silah72)return true;o=o.parent;}return false;}
+/* oyun hali → malzeme grubu başına deri geometrisi (köşe gövde uzayında; her köşe kendi eklemine ağırlık 1) */
+function vkRigGeo72(a){if(a._rg)return a._rg;const M=a.mesh,P=new Float32Array(b64buf72(M.p)),C=new Uint8Array(b64buf72(M.c)),I=M.i32?new Uint32Array(b64buf72(M.i)):new Uint16Array(b64buf72(M.i));
+ const names=[],nix=e=>{let i=names.indexOf(e);if(i<0){i=names.length;names.push(e);}return i;},by=new Map();
+ for(const gr of M.g||[]){const k=gr.mat+'|'+(gr.flat?1:0);(by.get(k)||by.set(k,[]).get(k)).push(gr);}
+ const parts=[];for(const[k,L]of by){const map=new Map(),pos=[],col=[],si=[],idx=[];
+  for(const gr of L){const b=nix(gr.e||'chest');for(let t=gr.s;t<gr.s+gr.n;t++){const v=I[t],key=v*64+b;let j=map.get(key);if(j===undefined){j=pos.length/3;map.set(key,j);pos.push(P[v*3],P[v*3+1],P[v*3+2]);col.push(C[v*3],C[v*3+1],C[v*3+2]);si.push(b,0,0,0);}idx.push(j);}}
+  const g=new THREE.BufferGeometry(),n=pos.length/3;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(col),3,true));
+  g.setAttribute('skinIndex',new THREE.BufferAttribute(new Uint16Array(si),4));const sw=new Float32Array(n*4);for(let i=0;i<n;i++)sw[i*4]=1;g.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));
+  g.setIndex(n>65535?new THREE.Uint32BufferAttribute(idx,1):new THREE.Uint16BufferAttribute(idx,1));g.computeVertexNormals();g.computeBoundingSphere();g.boundingSphere.radius=g.boundingSphere.radius*1.4+.4;g.dispose=function(){};
+  const[mat,fl]=k.split('|');parts.push({g,mat,flat:+fl});}
+ return a._rg={names,parts};}
+function vkRigMat72(k,flat){const d=VK72.MAT[k]||VK72.MAT.tas;if(d.glow)return new THREE.MeshBasicMaterial({vertexColors:true});
+ if(typeof HIGH!=='undefined'&&!HIGH)return new THREE.MeshLambertMaterial({vertexColors:true});return new THREE.MeshStandardMaterial({vertexColors:true,metalness:d.m,roughness:d.r,flatShading:!!flat});}
+function vkRigOn72(r,a){if(!r||!r.body)return;const J=rigJoints72(r),G=vkRigGeo72(a);if(r.sk17&&typeof unsk17==='function')unsk17(r);
+ r.body.traverse(o=>{if(o.isMesh&&!rigSilahMi72(o,r.body)){o.visible=false;o.layers.set(31);}});r.root.updateMatrixWorld(true);
+ const bones=G.names.map(n=>J[n]||J.chest||r.body),skel=new THREE.Skeleton(bones),out=[];
+ for(const p of G.parts){const m=vkRigMat72(p.mat,p.flat),sm=new THREE.SkinnedMesh(p.g,m);sm.userData.sk17=1;sm.userData.ol=1;sm.userData.vkr72=a.id;sm.frustumCulled=false;sm.castShadow=true;
+  r.body.add(sm);sm.updateMatrixWorld(true);sm.bind(skel,sm.matrixWorld);if(!m.isMeshBasicMaterial&&r.mats)r.mats.push(m);out.push(sm);}
+ r.vkr72=out;r.sk17v=1;}
+{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const pr=VK72.rigCtx;VK72.rigCtx=(o&&o.boss?'boss:':'dusman:')+t;try{return _se.apply(this,arguments);}finally{VK72.rigCtx=pr;}};}
+{const _br=buildRig;buildRig=function(o){let key=null;try{key=rigKey72(o);if(key)vkSeen72(key,o);}catch(e){}VK72.rigCtx=null;const r=_br.apply(this,arguments);
+ try{if(key&&r){r.vkKey=key;const a=!VK72.noOver&&VK72.over[key];if(a&&a.mesh&&VK72.on())vkRigOn72(r,a);}}catch(e){console.warn('varlik72 rig',e);}return r;};}

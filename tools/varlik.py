@@ -11,7 +11,7 @@ import base64, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, 'assets', 'varlik')
-TUR = {'silah', 'kalkan', 'migfer', 'zirh', 'dekor', 'esya'}
+TUR = {'silah', 'kalkan', 'migfer', 'zirh', 'dekor', 'esya', 'karakter'}
 BUTCE = 1500
 
 
@@ -36,13 +36,16 @@ def dogrula(a, ad):
     idx = base64.b64decode(m['i'])
     tri = len(idx) // (4 if m.get('i32') else 2) // 3
     pos = len(base64.b64decode(m['p'])) // 12
-    if tri > BUTCE:
-        hata(f'{ad}: {tri} üçgen > {BUTCE}')
+    lim = 2000 if a.get('tur') == 'karakter' else BUTCE
+    if tri > lim:
+        hata(f'{ad}: {tri} üçgen > {lim}')
+    if a.get('tur') == 'karakter' and any(not g.get('e') for g in (m.get('g') or [])):
+        hata(f'{ad}: karakter oyun halinde eklemsiz grup var')
     if len(base64.b64decode(m['c'])) != pos * 3:
         hata(f'{ad}: renk sayısı köşe sayısıyla uyuşmuyor')
     y = (a.get('meta') or {}).get('yerine')
     if y:
-        if not re.fullmatch(r'(glb|silah|prop):[A-Za-z0-9_\-]+', y):
+        if not re.fullmatch(r'(glb|silah|prop|dusman|boss|rig):[A-Za-z0-9_\-]+', y):
             hata(f'{ad}: yerine anahtarı geçersiz: {y!r}')
         if y.startswith('glb:') and not os.path.exists(os.path.join(os.path.dirname(DIR), y[4:] + '.glb')):
             hata(f'{ad}: yerine geçeceği model yok: assets/{y[4:]}.glb')
