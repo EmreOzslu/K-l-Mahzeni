@@ -282,3 +282,5 @@
 | `x/74_rv_a.js` | 74 · Rivayet verisi A: sondaj · mavi fener · ilk kül · Büyük Kapak | 17 |
 | `x/74_rv_b.js` | 74 · Rivayet verisi B: Konsey · Sigvald'ın inişi · Sigvald'dan sonra · Varnholm | 19 |
 | `x/74_rv_c.js` | 74 · Rivayet verisi C: fazla çıkanlar · son halka · Vali Efendi · kül çukuru | 16 |
+| `x/74_soz_h1.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 1 (28_soz motoru oynatır; kadro 29_halk sakinleri, rol ve ad birebir) | 20 |
+| `x/74_soz_h2.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 2 | 19 |
