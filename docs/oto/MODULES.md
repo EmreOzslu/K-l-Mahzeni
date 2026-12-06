@@ -284,3 +284,6 @@
 | `x/74_rv_c.js` | 74 · Rivayet verisi C: fazla çıkanlar · son halka · Vali Efendi · kül çukuru | 16 |
 | `x/74_soz_h1.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 1 (28_soz motoru oynatır; kadro 29_halk sakinleri, rol ve ad birebir) | 20 |
 | `x/74_soz_h2.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 2 | 19 |
+| `x/74_soz_m1.js` | 74 · Mekân sohbetleri (29_halk: iki sakin yan yana; oyuncu yakınsa balon) | 17 |
+| `x/74_soz_n1.js` | 74 · Haberler, konular, tarih, replikler (29_halk havuzlarına ek) | 21 |
+| `x/74_soz_t1.js` | 74 · Kasabanın sesi: tek seferlik sohbetler 1 (c: rol çifti ya da null) | 20 |
