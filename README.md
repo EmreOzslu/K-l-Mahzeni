@@ -3,7 +3,7 @@
 **Tarayıcıda ve Android'de oynanan, Türkçe karanlık fantezi aksiyon RPG.**
 Diablo ve Path of Exile ruhunda: 250 katlık mahzen, ganimet, build, online parti ve PvP arena. Kurulum yok, internetsiz de çalışır.
 
-**[▶ Tarayıcıda oyna](https://emreozslu.github.io/K-l-Mahzeni/)** · **[⬇ Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk)** · [Sürüm notları](docs/oto/CHANGELOG.md)
+**[▶ Tarayıcıda oyna](https://emreozslu.github.io/K-l-Mahzeni/)** · **[⬇ Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk)** · **[🛠 Varlık Atölyesi (editör)](https://emreozslu.github.io/K-l-Mahzeni/editor/)** · [Sürüm notları](docs/oto/CHANGELOG.md)
 
 Sürüm **Kapalı Beta 1** · Sezon **Kül Yağmurları S1**
 
@@ -30,6 +30,10 @@ Sürüm **Kapalı Beta 1** · Sezon **Kül Yağmurları S1**
 | iPad / iPhone | Safari'de aç → Paylaş → Ana Ekrana Ekle |
 | Android | [APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk)'yı kur ya da Chrome'da oyna |
 | Masaüstü | Güncel bir tarayıcıda aç |
+
+## Varlık Atölyesi (editör)
+
+**[🛠 Editörü aç](https://emreozslu.github.io/K-l-Mahzeni/editor/)** (depoda `editor/index.html`, kaynağı `src/editor/` + `x/*_atolye.js`): parça birleştirme + heykel, ≤1500 üçgen, oyunla ortak kütüphane. "Oyunda dene" oyunu yeni sekmede açar ve silahı ele verir. **⇩ Oyundan al** ile oyundaki 179 modelden, prosedürel silah/eşyalardan ya da **düşman, boss ve NPC karakterlerinden** birini açıp düzenleyebilirsin (karakterler eklemlerine bağlı kalır, animasyonla oynar); kaydedince oyunda orijinalin yerine geçer. iPad'de en iyisi: Safari › Paylaş › **Ana Ekrana Ekle** (Safari arayüzü olmadan tam ekran). Ayrıntı: [docs/fikir/ATOLYE.md](docs/fikir/ATOLYE.md).
 
 ## Geliştirme
 Vanilla JavaScript + three.js r147; framework ve sunucu yok. Kaynak `src/` altında, derleyici tek dosyalık `index.html` üretir.
