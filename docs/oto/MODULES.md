@@ -291,4 +291,5 @@
 | `x/74_soz_n1.js` | 74 · Haberler, konular, tarih, replikler (29_halk havuzlarına ek) | 21 |
 | `x/74_soz_t1.js` | 74 · Kasabanın sesi: tek seferlik sohbetler 1 (c: rol çifti ya da null) | 20 |
 | `x/74_soz_t2.js` | 74 · Kasabanın sesi: ikili sohbetler 2 (SOZ28_TEK; c=[rolA,rolB] ya da null) | 18 |
+| `x/74_soz_t3.js` | 74 · Kasabanın sesi: meslek sohbetleri (SOZ28_TEK; j:[işA,işB] 75_soz_j süzgeciyle) | 17 |
 | `x/75_soz_j.js` | 75 · TEK meslek süzgeci | 0 |
