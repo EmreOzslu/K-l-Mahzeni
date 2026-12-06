@@ -1,0 +1,3 @@
+dal: ccr-e930381a-qd0l93
+tarih: 2026-12-06
+modül: src/js/x/74_rivayet.js

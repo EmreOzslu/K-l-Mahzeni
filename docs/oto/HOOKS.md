@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-270 fonksiyon sarılıyor, toplam 1029 sarmalayıcı.
+273 fonksiyon sarılıyor, toplam 1032 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -322,3 +322,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `dropMat` | 08_events.js | 1 | 66_ganimet |
 | `comboPop` | 07d_extra.js | 1 | 67_okunur |
 | `modalClose` | 16_fun.js | 1 | 68_katman |
+| `pick28` | 28_soz.js | 1 | 74_rivayet |
+| `start28` | 28_soz.js | 1 | 74_rivayet |
+| `end28` | 28_soz.js | 1 | 74_rivayet |
