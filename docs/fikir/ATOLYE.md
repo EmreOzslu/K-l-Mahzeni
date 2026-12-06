@@ -30,3 +30,15 @@ Dinamik topoloji/çok çözünürlük yok (parça çözünürlüğü sabit). UV/
 - Ayrı sayfa: `editor/` (build.py üretir; `src/editor/template.html` + `shim.js`). Oyunla aynı IndexedDB kütüphanesini kullanır; "Oyunda dene" → `../?vkdene=<kimlik>`.
 - Kilit: editör açıkken sayfa kayması, lastik esneme, kıstırarak yakınlaşma ve çift dokunma yakınlaşması engellenir; paneller kendi içinde kayar. ⛶ tam ekran düğmesi.
 - Web sayfasının engelleyemediği: sistem kenar hareketleri (üstten çekip tam ekrandan çıkma, ana ekran çubuğu). Çözüm: Ana Ekrana Ekle (manifest `display:fullscreen`).
+
+## Oyundan al (mevcut görselleri düzenleme) ve yerine geçme
+- Yeni / Aç › **⇩ Oyundan al**: `assets/varlik/katalog.json` (build.py üretir: 179 GLB, oyunda nerede/ne boyda kullanıldığı) + prosedürel silah tipleri + prosedürel eşyalar.
+- GLB: her ağ bir "özel" parça olur (heykel/boya/taşı çalışır). Doku köşe renklerine örneklenir → ince doku ayrıntısı ve normal haritası gider. 9000 üçgenden yoğunsa kümelenir; oyunda yine 1500.
+  Sert kenarlı modeller otomatik köşeli gölgelendirmeye geçer. Ölçek oyundaki boya çekilir (silah: kabza orijinde, namlu +Y).
+- Prosedürel (yalnız oyun içi atölyede; ayrı sayfa `../?atolye=al:<anahtar>` ile oyunu açar): kutu/silindir/küre/koni gerçek ilkel parça olur, gerisi özel parça.
+- İskeletli (animasyonlu) karakterler alınmaz.
+- Dosyada `meta.yerine` = `glb:<ad>` | `silah:<tip>` | `prop:<tür>`, `meta.kaynak` = `{anahtar, k, c}` (düzenleme ölçeği/kayması → GLB'nin kendi çerçevesi).
+  Kimlik sekmesinde "Orijinalin yerine geçsin" kapatılırsa normal yeni varlık olur.
+- Oyunda (72_varlik): `glb:` → GLBW/GLBC + placeGLB/loadGLB sarmalayıcısı (silah, eşya, oda süsü, kalkan… her kullanım); `silah:` → weaponMesh (o tipteki tüm silahlar, GLB'liler dahil);
+  `prop:` → propMesh (konum, çarpışma, ışık, kırılma aynı; görünen gövde atölye modeli). Yerine geçen varlık ganimet havuzuna/oda dekoruna ayrıca eklenmez.
+- Entegrasyon: `python3 tools/varlik.py ekle dosya.kmvarlik.json` (yerine anahtarını ve GLB'nin varlığını doğrular).

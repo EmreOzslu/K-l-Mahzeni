@@ -95,3 +95,8 @@ html.at73lock body{position:fixed!important;inset:0;width:100%;height:100%}
 #at73 .at-left,#at73 .at-rb,#at73 .at-mw{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #at73 input,#at73 select,#at73 textarea{touch-action:manipulation}
 #at73{height:100vh;height:100dvh}
+/* Oyundan al kataloğu */
+#at73 #atKs73{margin:4px 0 8px}
+#at73 .at-kc{min-height:0}
+#at73 .at-kc .at-ki{aspect-ratio:auto;height:46px;display:flex;align-items:center;justify-content:center;font-size:24px;font-style:normal;color:#f0c878}
+#at73 .at-kc b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

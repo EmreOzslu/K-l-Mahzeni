@@ -197,6 +197,42 @@ def editor_data():
             json.dumps({k: {'n': v} for k, v in cls.items()}, ensure_ascii=False))
 
 
+def build_katalog():
+    """assets/varlik/katalog.json: atölyenin "Oyundan al" listesi (tüm GLB'ler + oyunda nerede/ne boyda kullanıldıkları)."""
+    import json, re
+    A = os.path.join(ROOT, 'assets')
+    names = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(A, '*.glb')))
+    if not names:
+        return
+    js = '\n'.join(read(f) for f in sorted(glob.glob(os.path.join(SRC, 'js', '**', '*.js'), recursive=True)))
+    info = {}
+    def block(name):
+        m = re.search(r'const ' + name + r'=\{(.*?)\};', js, re.S)
+        return m.group(1) if m else ''
+    for key, body in re.findall(r"(\w+):\[((?:\['[^']+',[^\]]*\],?)+)\]", block('WGLB')):
+        for n, ln, gt in re.findall(r"\['([^']+)',([\d.]+),([\d.]+)\]", body):
+            info.setdefault(n, {'tip': 'silah', 'len': float(ln), 'gt': float(gt), 'wm': key, 'yer': 'silah: ' + key})
+    for key, body in re.findall(r"(\w+):\[((?:\['[^']+',[^\]]*\],?)+)\]", block('PGLB')):
+        for n, h in re.findall(r"\['([^']+)',([\d.]+)", body):
+            info.setdefault(n, {'tip': 'dekor', 'h': float(h), 'yer': 'eşya: ' + key})
+    for key, body in re.findall(r"(\w+):\[((?:\['[^']+',[^\]]*\],?)+)\]", block('DRESS')):
+        for n, h, mode in re.findall(r"\['([^']+)',([\d.]+),'(\w+)'\]", body):
+            info.setdefault(n, {'tip': 'dekor', 'h': float(h), 'yer': 'oda süsü: ' + key})
+    for n, h in re.findall(r"placeGLB\([^,()]+,'([^']+)',\{[^}]*?\bh:([\d.]+)", js):
+        info.setdefault(n, {'tip': 'diger', 'h': float(h), 'yer': 'oyunda'})
+    out = []
+    for n in names:
+        e = {'n': n, 'kb': round(os.path.getsize(os.path.join(A, n + '.glb')) / 1024)}
+        e.update(info.get(n, {'tip': 'diger', 'yer': 'oyunda' if ("'" + n + "'") in js else 'depoda (kullanılmıyor)'}))
+        out.append(e)
+    os.makedirs(os.path.join(A, 'varlik'), exist_ok=True)
+    txt = json.dumps({'v': 1, 'glb': out}, ensure_ascii=False, separators=(',', ':'))
+    f = os.path.join(A, 'varlik', 'katalog.json')
+    if not os.path.exists(f) or read(f) != txt:
+        with open(f, 'w', encoding='utf-8') as fh:
+            fh.write(txt)
+
+
 def build_editor():
     """editor/index.html: bağımsız Varlık Atölyesi sayfası (three.js + 72_varlik + 73_atolye + stil)."""
     if not os.path.isdir(ED):
@@ -242,6 +278,7 @@ def main():
         f.write(html)
     changelog()
     modules_doc()
+    build_katalog()
     ejs = build_editor()
     if ejs and '--check' in sys.argv:
         with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as t:

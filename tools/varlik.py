@@ -40,6 +40,14 @@ def dogrula(a, ad):
         hata(f'{ad}: {tri} üçgen > {BUTCE}')
     if len(base64.b64decode(m['c'])) != pos * 3:
         hata(f'{ad}: renk sayısı köşe sayısıyla uyuşmuyor')
+    y = (a.get('meta') or {}).get('yerine')
+    if y:
+        if not re.fullmatch(r'(glb|silah|prop):[A-Za-z0-9_\-]+', y):
+            hata(f'{ad}: yerine anahtarı geçersiz: {y!r}')
+        if y.startswith('glb:') and not os.path.exists(os.path.join(os.path.dirname(DIR), y[4:] + '.glb')):
+            hata(f'{ad}: yerine geçeceği model yok: assets/{y[4:]}.glb')
+        if y.startswith('glb:') and not ((a['meta'].get('kaynak') or {}).get('k')):
+            hata(f'{ad}: GLB yerine geçmede meta.kaynak.k (ölçek) eksik')
     return tri, pos
 
 
@@ -68,8 +76,10 @@ def main():
             with open(out, 'w', encoding='utf-8') as f:
                 json.dump(a, f, ensure_ascii=False, separators=(',', ':'))
             m = a.get('meta') or {}
-            ek = f" · tip {m.get('m')}, sınıf {m.get('cls') or 'herkes'}, kademe {m.get('t', 0)}" if a['tur'] == 'silah' else \
+            ek = f" · oyunda yerine geçer: {m['yerine']}" if m.get('yerine') else f" · tip {m.get('m')}, sınıf {m.get('cls') or 'herkes'}, kademe {m.get('t', 0)}" if a['tur'] == 'silah' else \
                  f" · bölüm {m.get('bolum') or 'hepsi'}, sıklık %{m.get('siklik', 35)}" if a['tur'] == 'dekor' else ''
+            for x in ('_ge',):
+                a.pop(x, None)
             print(f"✔ {'eklendi' if yeni else 'güncellendi'}: {a['id']} ({a['ad']}, {a['tur']}{ek}) · {tri} üçgen, {pos} köşe, {os.path.getsize(out)//1024} KB")
             if a.get('not'):
                 print('  not: ' + a['not'])

@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-270 fonksiyon sarılıyor, toplam 1034 sarmalayıcı.
+272 fonksiyon sarılıyor, toplam 1037 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -120,6 +120,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `renderCreate` | 10_main.js | 3 | 18_km2 → 73_front → 28_kayd |
 | `actMats` | 06_world.js | 3 | 22_assets → 30_tex → 99o_gfx10 |
 | `weaponMesh` | 04_rig.js | 3 | 22_assets → 99w_cls10 → 72_varlik |
+| `propMesh` | 06_world.js | 3 | 22_assets → 95_col10 → 72_varlik |
 | `padClick` | 11_pad.js | 3 | 31_padnav → 99zzzzzz_fix16 → 99zzzzzz_fix16 |
 | `flask` | 10_main.js | 3 | 40_wave4 → 56_flow → 99zzzzzzzzzzz_cnt25 |
 | `dlgNext` | 13_content.js | 3 | 42_vo → 99zzzzzz_r3 → 28_soz |
@@ -146,7 +147,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `netHTML` | 12_net.js | 2 | 18_km2 → 81_online |
 | `godCall` | 16_fun.js | 2 | 18_km2 → 99x_bal11 |
 | `propMats` | 06_world.js | 2 | 22_assets → 99zzz_tex13 |
-| `propMesh` | 06_world.js | 2 | 22_assets → 95_col10 |
 | `decorate` | 06_world.js | 2 | 22_assets → 72_varlik |
 | `focusables` | 11_pad.js | 2 | 31_padnav → 99zzz_i18n12 |
 | `rumble` | 11_pad.js | 2 | 33_android → 74_alpha |
@@ -322,3 +322,5 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `dropMat` | 08_events.js | 1 | 66_ganimet |
 | `comboPop` | 07d_extra.js | 1 | 67_okunur |
 | `modalClose` | 16_fun.js | 1 | 68_katman |
+| `placeGLB` | 22_assets.js | 1 | 72_varlik |
+| `loadGLB` | 22_assets.js | 1 | 72_varlik |
