@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="tr" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kül Mahzeni — Envanter ve Etkiler</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A8916A',
+        'on-primary': '#1A150E',
+        'primary-container': '#8C7652',
+        'on-primary-container': '#0C0B0B',
+        'secondary': '#6B9494',
+        'on-secondary': '#0D1A1A',
+        'secondary-container': '#1A3B3B',
+        'on-secondary-container': '#D2CECA',
+        'tertiary': '#B87A6E',
+        'on-tertiary': '#1F120F',
+        'tertiary-container': '#592B22',
+        'on-tertiary-container': '#E8D5D1',
+        'error': '#C47D75',
+        'on-error': '#240C0A',
+        'error-container': '#61201B',
+        'on-error-container': '#E8D5D1',
+        'vital-hp': '#6E2420',
+        'on-vital-hp': '#E8DFD8',
+        'vital-soul': '#164242',
+        'on-vital-soul': '#D9D2CA',
+        'background': '#12100E',
+        'on-background': '#D9D2CA',
+        'surface': '#12100E',
+        'surface-dim': '#0D0B09',
+        'surface-bright': '#2E2925',
+        'surface-container-lowest': '#0D0B09',
+        'surface-container-low': '#171412',
+        'surface-container': '#1C1815',
+        'surface-container-high': '#24201C',
+        'surface-container-highest': '#2E2925',
+        'on-surface': '#D9D2CA',
+        'surface-variant': '#3D3731',
+        'on-surface-variant': '#A7A096',
+        'outline': '#7D756C',
+        'outline-variant': '#3D3731',
+        'inverse-surface': '#D9D2CA',
+        'inverse-on-surface': '#24201C',
+        'inverse-primary': '#5C4B30',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cinzel"', 'sans-serif'],
+        'headline': ['"Cinzel"', 'sans-serif'],
+        'title': ['"Cinzel"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '1px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '1px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/20">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden flex flex-col justify-between bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Living Crypt World -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxo5BNy8mH1Ap3NXe3Rhvvzl8E1vkVsjd3kkAw_3cljzIE6W6tCr5Wp7No3Ff3NW9T-zXiGp8ovvcirsGdlILKSZv3S8cgr6G4Isew8EdHBO65Z-UJikwEEyV2e-14BnW-2Mv1GcIFULv_LOlm4_pj-DCdMqZS-liUYA0oWKlYXx0rK8V3iv9rH0rtN-x4UK-um78CCW4ij3QNWyCgsKmh0g9fL0Ne4fspHaxjypk3QuEkB0nK906IESiZcbsmfTGO" alt="Kül Mahzeni envanter sahnesi" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none">
+    <div class="absolute inset-0 bg-surface/65 pointer-events-none"></div>
+
+    <!-- POE 2 / DIABLO 4 STYLE DOUBLE-BEVEL INVENTORY OVERLAY -->
+    <main class="relative z-20 flex-1 w-full max-w-6xl mx-auto px-gutter-lg py-gutter-lg flex items-center justify-center">
+
+      <div class="relative w-full bg-surface-container-lowest/95 border border-outline-variant ring-1 ring-inset ring-outline-variant/30 p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Corner Iron/Brass Rivets -->
+        <span class="pointer-events-none absolute top-0 left-0 w-3 h-3 border-t border-l border-primary/70"></span>
+        <span class="pointer-events-none absolute top-0 right-0 w-3 h-3 border-t border-r border-primary/70"></span>
+        <span class="pointer-events-none absolute bottom-0 left-0 w-3 h-3 border-b border-l border-primary/70"></span>
+        <span class="pointer-events-none absolute bottom-0 right-0 w-3 h-3 border-b border-r border-primary/70"></span>
+
+        <!-- Engraved Header Plate -->
+        <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant/60">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 bg-surface-container border border-primary/60 rotate-45 flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md text-primary -rotate-45" aria-hidden="true">inventory_2</span>
+            </div>
+            <div class="flex flex-col pl-gutter-xs">
+              <span class="font-label text-label-sm text-secondary tracking-widest uppercase" data-design-text-token="label-sm">Kaelen • Kül Muhafızı</span>
+              <h1 class="font-headline text-headline-md text-primary tracking-wider" data-design-text-token="headline-md">MAHZEN VE KUŞANILANLAR</h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-md px-gutter-md py-1 bg-surface-container border border-outline-variant/70">
+              <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">1.420 Kül</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">14 / 24 Yük</span>
+            </div>
+            <button type="button" aria-label="Envanteri kapat" class="w-8 h-8 bg-surface-container border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- ARPG Split: Left Paperdoll & Active Effects | Right Socketed Stash Grid & Inspection Slate -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- LEFT: Character Paperdoll Sockets + Active Effects -->
+          <section class="lg:col-span-5 flex flex-col justify-between gap-gutter-md bg-surface-container-low/70 border border-outline-variant/60 p-gutter-md">
+
+            <!-- Paperdoll Grid -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-primary" data-design-text-token="title-sm">Kuşanılan Parçalar</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Zırh 42 • Hasar 48</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-sm items-center py-gutter-sm">
+                <!-- Left Column Slots -->
+                <div class="flex flex-col gap-gutter-sm items-center">
+                  <button type="button" class="relative w-16 h-16 bg-surface-container-lowest border border-primary/70 shadow-inner flex flex-col items-center justify-center gap-0.5" title="Sağ El: Kül Keseri +2">
+                    <span class="font-label text-label-sm text-primary absolute top-0.5 right-1 tabular-nums" data-design-text-token="label-sm">+2</span>
+                    <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">swords</span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Silah</span>
+                  </button>
+                  <button type="button" class="w-16 h-16 bg-surface-container-lowest border border-outline-variant/60 shadow-inner flex flex-col items-center justify-center gap-0.5" title="Eldiven Yuvası (Boş)">
+                    <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">front_hand</span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Eldiven</span>
+                  </button>
+                </div>
+
+                <!-- Center Silhouette & Chest/Helm -->
+                <div class="flex flex-col gap-gutter-sm items-center">
+                  <button type="button" class="w-14 h-14 bg-surface-container-lowest border border-outline-variant/60 shadow-inner flex flex-col items-center justify-center" title="Miğfer Yuvası (Boş)">
+                    <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">safety_divider</span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Miğfer</span>
+                  </button>
+                  <button type="button" class="relative w-20 h-24 bg-surface-container border border-outline-variant/80 shadow-inner flex flex-col items-center justify-center gap-1" title="Gövde: Pirinç Göğüslük +1">
+                    <span class="font-label text-label-sm text-on-surface-variant absolute top-1 right-1.5 tabular-nums" data-design-text-token="label-sm">+1</span>
+                    <span class="material-symbols-outlined text-display-lg-mobile text-on-surface" aria-hidden="true">shield</span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pirinç Zırh</span>
+                  </button>
+                </div>
+
+                <!-- Right Column Slots -->
+                <div class="flex flex-col gap-gutter-sm items-center">
+                  <button type="button" class="w-16 h-16 bg-surface-container-lowest border border-outline-variant/80 shadow-inner flex flex-col items-center justify-center gap-0.5" title="Sol El: İsli Kalkan">
+                    <span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">security</span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kalkan</span>
+                  </button>
+                  <button type="button" class="relative w-16 h-16 bg-surface-container-lowest border border-secondary/60 shadow-inner flex flex-col items-center justify-center gap-0.5" title="Kalıntı: Turkuaz Tılsım +1">
+                    <span class="font-label text-label-sm text-secondary absolute top-0.5 right-1 tabular-nums" data-design-text-token="label-sm">+1</span>
+                    <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">auto_awesome</span>
+                    <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Tılsım</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Engraved Divider -->
+            <div class="relative flex items-center justify-center">
+              <div class="w-full h-px bg-outline-variant/60"></div>
+              <span class="w-2 h-2 rotate-45 border border-primary/60 bg-surface-container-low absolute"></span>
+            </div>
+
+            <!-- Active Effects Summary -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Etkin Etkiler</span>
+              <div class="flex flex-col divide-y divide-outline-variant/30 bg-surface-container-lowest/70 border border-outline-variant/50 px-gutter-sm">
+                <div class="flex items-center justify-between py-1.5">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Közün Yankısı (Lütuf II)</span>
+                  <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">+%18 Ağır Darbe</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Pirinç Bileme</span>
+                  <span class="font-label text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">%12 Zırh Delme</span>
+                </div>
+                <div class="flex items-center justify-between py-1.5">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Turkuaz Nefes</span>
+                  <span class="font-label text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">+4 Ruh / sn</span>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- RIGHT: PoE 2 Socketed Stash Grid + Selected Item Slate -->
+          <section class="lg:col-span-7 flex flex-col justify-between gap-gutter-md">
+
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- Filter Bar -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1 bg-surface-container-low p-1 border border-outline-variant/60">
+                  <button type="button" class="px-gutter-sm py-1 bg-surface-container-high border border-primary/50 text-primary">
+                    <span class="font-title text-label-sm" data-design-text-token="label-sm">Tümü</span>
+                  </button>
+                  <button type="button" class="px-gutter-sm py-1 text-on-surface-variant hover:text-on-surface">
+                    <span class="font-title text-label-sm" data-design-text-token="label-sm">Teçhizat</span>
+                  </button>
+                  <button type="button" class="px-gutter-sm py-1 text-on-surface-variant hover:text-on-surface">
+                    <span class="font-title text-label-sm" data-design-text-token="label-sm">Kalıntı</span>
+                  </button>
+                  <button type="button" class="px-gutter-sm py-1 text-on-surface-variant hover:text-on-surface">
+                    <span class="font-title text-label-sm" data-design-text-token="label-sm">Malzeme</span>
+                  </button>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">İncelemek için basılı tut</span>
+              </div>
+
+              <!-- 5x3 Recessed Stone Stash Grid -->
+              <div class="grid grid-cols-5 gap-1.5 bg-surface-container-low/70 border border-outline-variant/70 p-gutter-sm">
+                <!-- Selected Item -->
+                <button type="button" class="relative h-16 bg-surface-container-high border border-primary flex flex-col items-center justify-center shadow-inner">
+                  <span class="material-symbols-outlined text-headline-md text-tertiary" aria-hidden="true">hexagon</span>
+                  <span class="font-label text-label-sm text-on-surface tabular-nums absolute bottom-0.5 right-1" data-design-text-token="label-sm">18</span>
+                </button>
+                <button type="button" class="relative h-16 bg-surface-container-lowest border border-secondary/50 hover:border-secondary flex flex-col items-center justify-center shadow-inner">
+                  <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">token</span>
+                  <span class="font-label text-label-sm text-secondary tabular-nums absolute bottom-0.5 right-1" data-design-text-token="label-sm">6</span>
+                </button>
+                <button type="button" class="relative h-16 bg-surface-container-lowest border border-outline-variant/70 hover:border-primary/60 flex flex-col items-center justify-center shadow-inner">
+                  <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">swords</span>
+                </button>
+                <button type="button" class="relative h-16 bg-surface-container-lowest border border-outline-variant/70 hover:border-primary/60 flex flex-col items-center justify-center shadow-inner">
+                  <span class="material-symbols-outlined text-headline-md text-tertiary" aria-hidden="true">science</span>
+                  <span class="font-label text-label-sm text-on-surface tabular-nums absolute bottom-0.5 right-1" data-design-text-token="label-sm">3</span>
+                </button>
+                <button type="button" class="relative h-16 bg-surface-container-lowest border border-outline-variant/70 hover:border-secondary/60 flex flex-col items-center justify-center shadow-inner">
+                  <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">water_drop</span>
+                  <span class="font-label text-label-sm text-on-surface tabular-nums absolute bottom-0.5 right-1" data-design-text-token="label-sm">1</span>
+                </button>
+
+                <!-- Row 2 -->
+                <button type="button" class="relative h-16 bg-surface-container-lowest border border-outline-variant/70 hover:border-primary/60 flex flex-col items-center justify-center shadow-inner">
+                  <span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">history_edu</span>
+                </button>
+                <button type="button" class="relative h-16 bg-surface-container-lowest border border-outline-variant/70 hover:border-primary/60 flex flex-col items-center justify-center shadow-inner">
+                  <span class="material-symbols-outlined text-headline-md text-primary/80" aria-hidden="true">key</span>
+                  <span class="font-label text-label-sm text-on-surface tabular-nums absolute bottom-0.5 right-1" data-design-text-token="label-sm">2</span>
+                </button>
+                <div class="h-16 bg-surface-container-lowest/60 border border-outline-variant/30 shadow-inner"></div>
+                <div class="h-16 bg-surface-container-lowest/60 border border-outline-variant/30 shadow-inner"></div>
+                <div class="h-16 bg-surface-container-lowest/60 border border-outline-variant/30 shadow-inner"></div>
+
+                <!-- Row 3 -->
+                <div class="h-16 bg-surface-container-lowest/60 border border-outline-variant/30 shadow-inner"></div>
+                <div class="h-16 bg-surface-container-lowest/60 border border-outline-variant/30 shadow-inner"></div>
+                <div class="h-16 bg-surface-container-lowest/60 border border-outline-variant/30 shadow-inner"></div>
+                <div class="h-16 bg-surface-container-lowest/60 border border-outline-variant/30 shadow-inner"></div>
+                <div class="h-16 bg-surface-container-lowest/60 border border-outline-variant/30 shadow-inner"></div>
+              </div>
+            </div>
+
+            <!-- Engraved Item Inspection Slate (Diablo 4 Style) -->
+            <article class="bg-surface-container-low/90 border border-outline-variant/80 p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between border-b border-outline-variant/40 pb-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md text-tertiary" aria-hidden="true">hexagon</span>
+                  <div class="flex flex-col">
+                    <h2 class="font-title text-title-md text-primary" data-design-text-token="title-md">Ham Kül Cevheri</h2>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">İşlenebilir Ocak Malzemesi • Adet: 18</span>
+                  </div>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Ağırlık 1.8</span>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                Demirci Vorn&#39;un ocağında silah ve zırh bilemek için kullanılır.
+              </p>
+
+              <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+                <button type="button" class="px-gutter-md py-gutter-xs bg-surface-container border border-outline-variant text-on-surface-variant hover:text-error">
+                  <span class="font-title text-label-md" data-design-text-token="label-md">Mahzene Bırak</span>
+                </button>
+                <button type="button" class="px-gutter-md py-gutter-xs bg-primary text-on-primary border border-primary-container">
+                  <span class="font-title text-label-md" data-design-text-token="label-md">Hızlı Yuva Ata</span>
+                </button>
+              </div>
+            </article>
+
+          </section>
+
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+
+</body></html>
