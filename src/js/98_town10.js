@@ -109,7 +109,7 @@ function tlStep10(o,dt){const k=o.kind;
  if(k==='horse'){animRig(o.rig,dt,{spd:0,act:null,hurt:0,T});if(o.rig.head)o.rig.head.rotation.x=.35+Math.sin(T*.8+o.ph)*.25;if(o.rig.tail)o.rig.tail.rotation.y=Math.sin(T*3+o.ph)*.5;return;}
  let spd=0;const dP=Math.hypot(P.x-o.x,P.z-o.z);
  if(k==='rat'){if(dP<3.5){const ax=(o.x-P.x)/(dP||1),az=(o.z-P.z)/(dP||1);if(!blocked(o.x+ax*.6,o.z+az*.6,.1)){o.tx=o.x+ax*3;o.tz=o.z+az*3;}}else if(o.st!=='go'&&(o.t-=dt)<=0){o.st='go';tlPick10(o);}}
- else if(k==='dog'){if(o.mode==='sleep'){o.rig.body.rotation.z=.9;o.rig.root.position.y=-.08;animRig(o.rig,0,{spd:0,act:null,hurt:0,T});return;}
+ else if(k==='dog'){if(o.mode==='sleep'){if(o.rig.q12){o.rig.q12.lie=1;animRig(o.rig,dt,{spd:0,act:null,hurt:0,T});return;}/* V6-12 dört ayaklı: gerçek yatış pozu */o.rig.body.rotation.z=.9;o.rig.root.position.y=-.08;animRig(o.rig,0,{spd:0,act:null,hurt:0,T});return;}
   if(o.mode==='roam'&&dP<3.2&&dP>1.3){o.tx=P.x;o.tz=P.z;o.st='go';o.wag=Math.max(o.wag,.5);}else if(o.mode==='gate'&&dist(o.x,o.z,o.hx,o.hz)>4){o.tx=o.hx;o.tz=o.hz;o.st='go';}}
  else if(k==='guard'&&o.mode==='post'){o.tx=o.hx;o.tz=o.hz;}
  else if(k==='guard'&&o.mode==='patrol'&&o.st==='idle'&&o.t<=0){o.pi=(o.pi+1)%PATROL10.length;const p=PATROL10[o.pi];const fp=tlFree10(p[0],p[1]);if(losClear(o.x,o.z,fp.x,fp.z)){o.tx=fp.x;o.tz=fp.z;o.st='go';}else{o.t=.2;}}

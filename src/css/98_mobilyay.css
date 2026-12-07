@@ -1,0 +1,27 @@
+/* MY98 · Her yerde Cinzel (çevrimdışı gömülü) · mobilde arayüz metni %75 · Konsey senedi yazısı yok (src/js/x/98_mobilyay.js) */
+@font-face{font-family:'KMCinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/cinzel-latin.woff2) format('woff2');
+ unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'KMCinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/cinzel-latinext.woff2) format('woff2');
+ unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Cinzel her noktada: başlık, gövde, HUD, sayılar. Simgeler için Noto Sans Symbols 2 yedekte. "Saf Okunurluk" erişilebilirlik ön ayarı bilinçli istisnadır. */
+:root{--ft76:'KMCinzel',Cinzel,Georgia,'Noto Sans Symbols 2',serif}
+body:not(.f76-saf){--ft76:'KMCinzel',Cinzel,Georgia,'Noto Sans Symbols 2',serif;--fb76:var(--ft76)}
+body:not(.f76-saf),body:not(.f76-saf) :where(*:not(code,pre,kbd,samp,textarea,svg,svg *)){font-family:var(--ft76)!important}
+body.f76-parsomen:not(.f76-saf){letter-spacing:.02em}
+body.f76-kronik:not(.f76-saf) :where(b,strong,h1,h2,h3,h4,.btn){font-weight:800}
+/* mobil: arayüz metni %75. Büyük metin kutuları ölçeklenir; zaten 7–9 px olan küçük HUD sayıları (saat, hasar, sayaç) dokunulmaz. */
+body.mob :is(#gl14,#dlg,#msgs,#ntm10,#ntc10,#reh96,#xtip,#lootlog,.modal){zoom:.75}
+body.mob #labels .lbl{font-size:7.5px!important}
+body.mob #ctx{font-size:9px!important}
+body.mob #panel{zoom:.75}
+/* Konsey senedi: çipte yalnız simge */
+#ct63>span{display:none!important}
+#ct63{padding:0 9px!important;gap:0!important}
+/* zoom konumu da ölçekler: diyaloğun yeri ve genişliği eski hâline telafi edilir (yalnız metin küçülür) */
+body.mob.port #dlg{top:calc((146px + env(safe-area-inset-top)) / .75)!important;left:16px!important;width:calc((100vw - 24px) / .75)!important}
+body.mob.land #dlg{left:calc((env(safe-area-inset-left) + 104px) / .75)!important;bottom:calc((8px + env(safe-area-inset-bottom)) / .75)!important}
+/* Cinzel daha geniş: panel sekmeleri sığsın */
+body:not(.f76-saf) #pTabs .tab{letter-spacing:0!important;padding-left:8px!important;padding-right:8px!important}
+/* banner: yeri sabit kalsın diye zoom değil, yazı boyu %75 (28_sakin değerlerinin %75'i) */
+body.mob #banner h2{font-size:clamp(13.5px,3.45vw,22.5px)!important}
+body.mob #banner p{font-size:9px!important}

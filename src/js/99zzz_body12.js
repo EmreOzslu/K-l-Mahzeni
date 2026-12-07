@@ -50,7 +50,12 @@ function clothStep12(r,dt){const cp=r.cape;if(!cp||!cp.parent)return;const S=r.c
   const X=CLV12.o[0],Y=CLV12.o[1],Z=CLV12.o[2];arr[vi]=mi[0]*X+mi[4]*Y+mi[8]*Z+mi[12];arr[vi+1]=mi[1]*X+mi[5]*Y+mi[9]*Z+mi[13];arr[vi+2]=mi[2]*X+mi[6]*Y+mi[10]*Z+mi[14];}}
  PA.needsUpdate=true;G.computeVertexNormals();if(G.boundingSphere)G.boundingSphere.radius=1.4;}
 /* ---------- 2) doğal duruş ---------- */
-const OF12=new WeakMap();function off12(o,k,v,tag){let u=OF12.get(o);if(!u)OF12.set(o,u={});const w='w'+k,b='b'+k;if(u[w]===undefined||o[k]!==u[w])u[b]=o[k];const y=u[b]+v;o[k]=y;u[w]=y;}
+/* ofset: animasyonun yazdığı taban + bizim ekimiz; animasyon yeniden yazmadıysa taban korunur. Durum nesnenin üzerinde (WeakMap araması ve
+   'w'+k dize birleştirmesi yok: 30–60 düşmanda kare başına ~1000 çağrı, V6-10 ölçümü 5 µs → 1,5 µs/iskelet) */
+function off12(o,k,v){let u=o.__o12;if(!u)u=o.__o12={wx:NaN,wy:NaN,wz:NaN,bx:0,by:0,bz:0};
+ if(k==='x'){const c=o.x;if(c!==u.wx)u.bx=c;const y=u.bx+v;o.x=y;u.wx=y;}
+ else if(k==='y'){const c=o.y;if(c!==u.wy)u.by=c;const y=u.by+v;o.y=y;u.wy=y;}
+ else{const c=o.z;if(c!==u.wz)u.bz=c;const y=u.bz+v;o.z=y;u.wz=y;}}
 function stance12(r,dt,s){const st=r.st12||(r.st12={side:1,t:6,w:0,brk:0,lsp:0,hy:0,br:Math.random()*6});const sp=s.spd||0,idle=sp<.15&&!s.act;st.t-=dt;
  if(idle&&st.t<=0){st.side=-st.side;st.t=5+Math.random()*3;}const tw=idle?st.side:0;st.w+=(tw-st.w)*(1-Math.exp(-dt*(idle?1.6:6)));
  /* ani duruş frenlemesi */if(st.lsp>1.4&&sp<.3)st.brk=Math.min(1,st.brk+.9);st.brk*=Math.exp(-dt*4.5);st.lsp=sp;

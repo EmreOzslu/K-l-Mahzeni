@@ -20,7 +20,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 4. Satırı oku: `python3 tools/kx.py s src/js/07_combat.js:204@1500` (satırın o ofsetten 600 karakterlik dilimi, `;` ile bölünmüş).
 5. HUD/CSS işinde bitirmeden önce `python3 tools/hud.py` (7 ekran boyutunda çakışma testi; kalıcı çakışma 0 olmalı).
    Tuş/dokunma işinde ayrıca `python3 tools/tik.py` (4 ekran × kasaba/zindan/paneller: üstü başka elemanla kapanan tuş 0 olmalı; `TIK_SMALL=1` küçük dokunma hedeflerini listeler). Oyunda `msg()` ekrana değil `llPush` → `#lootlog`a yazar (48_ui2).
-   Görünüş işinde: değişiklikten önce `python3 tools/gorsel.py --ref`, sonra `python3 tools/gorsel.py` (arayüz piksel farkı, 3B sahne gizli; fark görüntüsü ~/.cache/km-gorsel). FPS sorunu bildirilirse kullanıcıdan Ayarlar → Oyun → FPS kara kutusu → Kopyala iste (70_kutu).
+   Görünüş işinde: değişiklikten önce `python3 tools/gorsel.py --ref`, sonra `python3 tools/gorsel.py` (arayüz piksel farkı, 3B sahne gizli + V6 arketip siluetleri: boy/en/alan/bant profili, tolerans --ref'in 3 çekiminden; `--ui` / `--beden` tek kısım; fark görüntüsü ~/.cache/km-gorsel). FPS sorunu bildirilirse kullanıcıdan Ayarlar → Oyun → FPS kara kutusu → Kopyala iste (70_kutu).
 6. Bitir: `tools/ship.sh "Türkçe mesaj"` (derle + kontrol + hızlı QA + commit + `sync.sh` ile main'i al + dala ve main'e push). Belge/araç işinde `--noqa`, büyük işte `--full`.
    Ortak yazar satırı: `KM_COAUTHOR="Claude <Model> <noreply@anthropic.com>" KM_SESSION=<oturum url> tools/ship.sh "…"` (sistemin verdiği satırları kullan).
 
@@ -36,6 +36,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 - **Tek kapsam:** tüm `src/js/NN_*.js`, ardından `src/js/x/NN_*.js` (NN sırasıyla) tek fonksiyonda birleşir. Yeni global = `plan.py sonek` ile ayrılan benzersiz sonek, önce `kx.py g '\bAD\b'`. Aynı üst düzey `function` adı iki dosyada olamaz (derleme hata verir).
 - **Oyun olayına tepki → ON, sarmalama değil:** `ON.add('kill',e=>{…},öncelik,'kimlik')` (olaylar: preHit hit hurt roll skill kill cost die enemies; ayrıntı `src/js/99zzzzzz_on.js` başı, dinleyici listesi `python3 tools/hooks.py` çıktısı (docs/oto/HOOKS.md, izlenmez)). Yeni olay gerekiyorsa ON dosyasına TEK tetikleyici sarmalayıcı ekle.
 - **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` önceki sarmalayıcıları siler (ship.sh uyarır).
+- **Beden (zorunlu):** yeni ya da düzenlenen her insan, NPC, düşman, patron, hayvan `docs/fikir/BEDEN_ANAYASA.md` kontrol listesinden geçer (kutu/küp/düz silindir yok, kontrapost, katman, bağlantı noktası, malzeme, zemin teması, bütçe). Ölçüm/kapı: `python3 tools/beden.py --kapi`, yakın çekim `--foto [ad]`. İşler: `docs/plan/V6_canli_beden.md`.
 - **İsimler:** kişi adları dünyanın isim dilinde (kısa, eski Kuzey tınılı: Brann, Wenna, Kethra), unvanlar Türkçe; modern Türkçe ad yok. Kurallar `docs/fikir/ISIMLER.md`, denetim `python3 tools/isim.py --denetle`.
 - **Determinizm:** harita üretimi `seeded()` içinde; online misafir aynı seed'den üretir.
 - Materyalleri her karede `new` yapma (dispose işlemsiz; önbellekle). Düşük kalite (`QL`) de kapsanmalı.
@@ -71,6 +72,7 @@ Emre bu repoyu aynı anda birkaç oturum/yapay zekâyla (Claude, Gemini, …) ge
 - Modül → iş: `python3 tools/kx.py m 'anahtar'` (modül haritası; yerelde üretilir, izlenmez).
 - Sarmalama zinciri: `python3 tools/hooks.py` → `docs/oto/HOOKS.md` (izlenmez, yerelde üretilir) — yalnız ilgili fonksiyon satırını `grep`le.
 - Mimari/karar/öğrenilenler: `docs/HANDOFF.md` §4 (kurallar), §7 (kararlar), §8 (bilinen sorunlar), "Öğrenilenler" başlıkları.
+- Tasarım referansı: `docs/tasarim/` (14 ekran `*/code.html`, görüntüler `png/`). HUD ve paneller buna göre dizilir; zip istenmez, doğrudan oku.
 - Plan: `docs/PLAN.md`. Görev metinleri: `docs/PROMPTS60.md` (kartı `kx.py pk` verir). Fikir/paket ayrıntısı: `docs/fikir/`.
 - Tasarım dili: karanlık fantezi; Cinzel; altın `#ffe0a8`, kahve `#c8b090`, vurgu `#7fe0ff`; mobil HUD sade, öğeler üst üste binmez.
 

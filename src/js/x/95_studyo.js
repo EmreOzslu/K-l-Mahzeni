@@ -198,7 +198,7 @@ function chBuild95(c,i){const old=CH95.list[i];if(old&&old.parent)old.parent.rem
  const r=buildRig(spec),O=c.oran,D=c.durus;r.root.scale.set(O.boy,O.boy,O.boy);
  if(r.head){r.head.scale.setScalar(O.bas);r.head.rotation.x=D.bas;}if(r.chest){r.chest.scale.set(O.govde*O.omuz,O.govde,O.govde);r.chest.rotation.x=D.gogus;}
  for(const a of [r.armL,r.armR])if(a){a.scale.y=O.kol;}if(r.armL)r.armL.rotation.z=D.kol;if(r.armR)r.armR.rotation.z=-D.kol;for(const l of [r.legL,r.legR])if(l)l.scale.y=O.bacak;
- if(c.x==null){c.x=+(P.x+1.6).toFixed(2);c.z=+(P.z).toFixed(2);c.bolge=zoneTag95();}r.root.position.set(c.x,0,c.z);r.root.userData.ch95=1;
+ if(c.x==null){c.x=+(P.x+1.6).toFixed(2);c.z=+(P.z).toFixed(2);c.bolge=zoneTag95();}r.root.position.set(c.x,0,c.z);r.root.userData.ch95=1;r.root.userData.r95=r;/* V6-13 beden denetimi (104_anatomi) canlı bedeni ölçer */
  (Z.group||scene).add(r.root);CH95.list[i]=r.root;return r.root;}
 function chNew95(src){const c=chDef95(src);DVS95.chars.push(c);const i=DVS95.chars.length-1;chBuild95(c,i);DV95.chSel=i;DV95.tab='kar';save95();render95();msg95('Müstakil karakter ayrıldı: '+c.ad);}
 function chDl95(c){const b=new Blob([JSON.stringify(Object.assign({tur:'km-karakter95',surum:1},c),null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);

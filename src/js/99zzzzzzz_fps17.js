@@ -13,18 +13,32 @@ const FPS17={L:31,EXC:/^(weap|wpn|shield|shld|cape|cloak|hair|bow|quiv|sheath|bl
  rigs:[],ri:0,G:new Map(),OG:new Map(),Gn:0,lights:null,ts:null,olm:{},st:{rigs:0,parts:0,meshes:0,heal:0},M:null,N:null};
 function okPart17(m){const t=m.material;if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||!t||Array.isArray(t))return false;
  const u=m.userData;if(u.sk17||u.dyn17||u.base||u.own||m.morphTargetInfluences)return false;
- if(t.transparent||t.side===THREE.BackSide||t.vertexColors||t.aoMap||t.lightMap||t===blobMat)return false;
- const a=m.geometry&&m.geometry.attributes;return !!(a&&a.position&&a.normal&&!a.color&&!a.skinIndex&&a.position.itemSize===3);}
+ if(t.transparent||t.side===THREE.BackSide||t.aoMap||t.lightMap||t===blobMat)return false;
+ /* köşe renkli malzeme (V6-14: sınıf imzaları) renk özniteliğiyle birleşir; renksiz malzemede renk özniteliği yine reddedilir */
+ const a=m.geometry&&m.geometry.attributes;if(!(a&&a.position&&a.normal&&!a.skinIndex&&a.position.itemSize===3))return false;
+ return t.vertexColors?!!(a.color&&a.color.itemSize===3):!a.color;}
 /* indekssiz Float32 kopya (position/normal/uv). GLB proplarının sıkıştırılmış (normalized Int16, interleaved) öznitelikleri
    ham .array kopyalanınca köşeler binlerce birim uzağa fırlıyordu: erişimcilerle (getX…) çözülür. */
 function flat17(g0){const g=new THREE.BufferGeometry(),ix=g0.index;for(const a of ['position','normal','uv']){const A=g0.attributes[a];if(!A)continue;const w=A.itemSize,n=ix?ix.count:A.count,r=new Float32Array(n*w);
  for(let i=0;i<n;i++){const j=ix?ix.getX(i):i,o=i*w;r[o]=A.getX(j);if(w>1)r[o+1]=A.getY(j);if(w>2)r[o+2]=A.getZ(j);}g.setAttribute(a,new THREE.BufferAttribute(r,w));}return g;}
-function geo17(L,bi,inv){/* L: parçalar; bi: parça→kemik sırası; inv: kök tersi. Kök-yerel, kemik indeksli tek geometri */
- const M=FPS17.M||(FPS17.M=new THREE.Matrix4());let n=0;const parts=L.map(m=>{const g=flat17(m.geometry);M.multiplyMatrices(inv,m.matrixWorld);g.applyMatrix4(M);n+=g.attributes.position.count;return g;});
- const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),si=new Uint16Array(n*4),sw=new Float32Array(n*4);let o=0;
- parts.forEach((g,k)=>{const c=g.attributes.position.count,A=g.attributes;pos.set(A.position.array,o*3);nor.set(A.normal.array,o*3);if(A.uv&&A.uv.itemSize===2)uv.set(A.uv.array,o*2);const b=bi[k];for(let i=0;i<c;i++){si[(o+i)*4]=b;sw[(o+i)*4]=1;}o+=c;g.dispose();});
- const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));
- G.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));G.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));G.computeBoundingSphere();
+/* indeksli kopya: köşeler paylaşılır (indekssiz kopya köşe gölgelendiricisini üçgen×3 kez çalıştırıyordu; deri+iskelet dönüşümü köşe başına).
+   Erişimcilerle okunur (GLB normalized/interleaved öznitelikler). Dönen: {p,n,u,ix,c} */
+function flat17i(g0,M){const A=g0.attributes,P=A.position,N=A.normal,U=A.uv&&A.uv.itemSize===2?A.uv:null,c=P.count,p=new Float32Array(c*3),n=new Float32Array(c*3),u=new Float32Array(c*2);
+ const e=M.elements,nm=FPS17.NM||(FPS17.NM=new THREE.Matrix3());nm.getNormalMatrix(M);const q=nm.elements;
+ for(let i=0;i<c;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);p[i*3]=e[0]*x+e[4]*y+e[8]*z+e[12];p[i*3+1]=e[1]*x+e[5]*y+e[9]*z+e[13];p[i*3+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
+  const a=N.getX(i),b=N.getY(i),d=N.getZ(i);let X=q[0]*a+q[3]*b+q[6]*d,Y=q[1]*a+q[4]*b+q[7]*d,Z=q[2]*a+q[5]*b+q[8]*d;const l=Math.hypot(X,Y,Z)||1;n[i*3]=X/l;n[i*3+1]=Y/l;n[i*3+2]=Z/l;
+  if(U){u[i*2]=U.getX(i);u[i*2+1]=U.getY(i);}}
+ const C=A.color&&A.color.itemSize===3?A.color:null;let col=null;if(C){col=new Float32Array(c*3);for(let i=0;i<c;i++){col[i*3]=C.getX(i);col[i*3+1]=C.getY(i);col[i*3+2]=C.getZ(i);}}
+ const I=g0.index;let ix;if(I){ix=new Uint32Array(I.count);for(let i=0;i<I.count;i++)ix[i]=I.getX(i);}else{ix=new Uint32Array(c);for(let i=0;i<c;i++)ix[i]=i;}
+ /* negatif ölçek (ayna) üçgen yönünü çevirir: dönüştürülmüş indekssiz kopyada applyMatrix4 bunu düzeltmiyordu, burada da aynı (davranış korunur) */
+ return {p,n,u,ix,c,col};}
+function geo17(L,bi,inv){/* L: parçalar; bi: parça→kemik sırası; inv: kök tersi. Kök-yerel, kemik indeksli tek İNDEKSLİ geometri */
+ const M=FPS17.M||(FPS17.M=new THREE.Matrix4());let n=0,ni=0;const parts=L.map(m=>{M.multiplyMatrices(inv,m.matrixWorld);const g=flat17i(m.geometry,M);n+=g.c;ni+=g.ix.length;return g;});
+ const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),si=new Uint16Array(n*4),sw=new Float32Array(n*4),IX=n>65535?new Uint32Array(ni):new Uint16Array(ni);let o=0,oi=0;
+ const CL=parts[0]&&parts[0].col?new Float32Array(n*3):null;
+ parts.forEach((g,k)=>{const c=g.c;pos.set(g.p,o*3);nor.set(g.n,o*3);uv.set(g.u,o*2);if(CL&&g.col)CL.set(g.col,o*3);const b=bi[k];for(let i=0;i<c;i++){si[(o+i)*4]=b;sw[(o+i)*4]=1;}for(let i=0;i<g.ix.length;i++)IX[oi+i]=g.ix[i]+o;o+=c;oi+=g.ix.length;});
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));if(CL)G.setAttribute('color',new THREE.BufferAttribute(CL,3));
+ G.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));G.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));G.setIndex(new THREE.BufferAttribute(IX,1));G.computeBoundingSphere();
  const s=G.boundingSphere;s.radius=s.radius*1.3+.3;return G;}
 /* vekil malzeme: aynı malzemeyi birleşmeyen bir parça (silah vb.) da kullanıyorsa SkinnedMesh vekili kullanır (program iki kez seçilmez).
    Renk ve parlama Color nesneleri ORTAK: rig.mats üzerinden vuruş parlaması, yanma/çarpılma rengi vekile de yansır. */
@@ -42,7 +56,11 @@ function sk17(r){
   const jobs=[];for(const L of by.values()){if(L.length<2)continue;const bi=L.map(m=>bone(m.parent));
    const sig=L.map((m,k)=>{R.multiplyMatrices(inv,m.matrixWorld);return m.geometry.uuid+'@'+bi[k]+':'+R.elements.map(v=>Math.round(v*400)).join(',');}).join('|');jobs.push({L,bi,sig});}
   const skel=new THREE.Skeleton(B.slice());const sms=[],src=[];
-  for(const j of jobs){let G=FPS17.G.get(j.sig);if(!G){G=geo17(j.L,j.bi,inv);if(FPS17.Gn<400){FPS17.G.set(j.sig,G);FPS17.Gn++;G.dispose=function(){};}else G.userData.own17=1;}
+  for(const j of jobs){let G=FPS17.G.get(j.sig);if(G){FPS17.G.delete(j.sig);FPS17.G.set(j.sig,G);}/* LRU: isabet sona taşınır */
+   else{G=geo17(j.L,j.bi,inv);/* önbellek doluysa en eski çıkar (kasaba 400'ü dolduruyordu, zindanda hiç isabet yoktu); çıkan geometri sahibine döner:
+     onu kullanan son iskelet söküldüğünde bırakılır (paylaşan başka iskelet varsa three yeniden yükler) */
+    if(FPS17.G.size>=400){const k0=FPS17.G.keys().next().value,G0=FPS17.G.get(k0);FPS17.G.delete(k0);delete G0.dispose;G0.userData.own17=1;}
+    FPS17.G.set(j.sig,G);FPS17.Gn++;G.dispose=function(){};}
    const m0=j.L[0];const sm=new THREE.SkinnedMesh(G,bad.has(m0.material)?px17(m0.material):m0.material);sm.userData.sk17=1;sm.userData.ol=1;sm.castShadow=m0.castShadow;sm.receiveShadow=m0.receiveShadow;sm.renderOrder=m0.renderOrder;sm.name='sk17';
    root.add(sm);sm.updateMatrixWorld(true);sm.bind(skel,sm.matrixWorld);sms.push(sm);
    j.L.forEach((m,q)=>{m.layers.set(FPS17.L);R.multiplyMatrices(inv,m.matrixWorld);src.push({m,p:m.parent,g:m.geometry,v:m.geometry.attributes.position.version,e:Float32Array.from(m.matrix.elements),ol0:!!m.userData.ol,bi:j.bi[q],rel:R.clone()});});}
@@ -70,7 +88,7 @@ function olSk17(c,th){const k=c+'|'+th;let m=FPS17.olm[k];if(m)return m;m=new TH
  try{_ol.apply(this,arguments);}finally{for(const m of hid)m.userData.ol=0;for(const sm of sms)rig.root.add(sm);}
  if(rig.ol17)for(const h of rig.ol17)if(h.parent)h.parent.remove(h);rig.ol17=[];rig.ol17c=[col,th];
  const t=Math.min(.03,Math.max(.012,(th||.07)*.25));
- const P0=rig.s17.filter(s=>!s.ol0&&!s.m.material.transparent&&!s.m.material.isMeshBasicMaterial);if(!P0.length)return;
+ const P0=rig.s17.filter(s=>!s.ol0&&!s.m.userData.noOl&&!s.m.material.transparent&&!s.m.material.isMeshBasicMaterial);/* noOl: ince aksesuar (zincir, şerit) kabuğa girmez (V6-11) */if(!P0.length)return;
  const k=P0.map(s=>s.g.uuid+'@'+s.bi+':'+s.rel.elements.map(v=>Math.round(v*400)).join(',')).join('|');let G=FPS17.OG.get(k);if(!G){G=rel17(P0);if(FPS17.OG.size<200){FPS17.OG.set(k,G);G.dispose=function(){};}}
  const h=new THREE.SkinnedMesh(G,olSk17(col,t));h.userData.ol=1;h.userData.ol17=1;h.renderOrder=-1;rig.root.add(h);h.updateMatrixWorld(true);h.bind(sms[0].skeleton,sms[0].bindMatrix);rig.ol17.push(h);};}
 /* bağ anındaki kök-göreli matrislerden kemik indeksli geometri (kabuk için; konum+normal+kemik) */

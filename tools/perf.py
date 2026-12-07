@@ -36,6 +36,7 @@ async def one(FLOOR):
         if FLOOR!='intro': await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)  # kale = gerçek oynanış (giriş sinematiği ayrı senaryo: intro)
         if FLOOR not in('town','intro'):
             await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(6000); await ev(clean)
+        if os.environ.get('KM_EV0'): await ev('(()=>{'+os.environ['KM_EV0']+';return 1})()')  # deney: savaş doğumundan önce (ör. SET.x=false)
         if FLOOR=='war':
             await ev("(()=>{const ks=Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).slice(0,6);for(let i=0;i<60;i++){const a=i*2.4,r=4+(i%6);try{spawnEnemy(Z,ks[i%ks.length],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r,i%9===0?2:0);}catch(e){}}return Z.enemies.length})()"); await pg.wait_for_timeout(2500)
         if POSTEV: await ev('(()=>{'+POSTEV+';return 1})()')
@@ -58,6 +59,7 @@ async def one(FLOOR):
 async def main():
     bad=0
     for f in ('town','dun')+(('war',) if '--war' in sys.argv else ())+(('intro',) if '--intro' in sys.argv else ()):
+        if os.environ.get('KM_ONLY') and f not in os.environ['KM_ONLY'].split(','): continue  # deney: yalnız seçili senaryolar
         fr,r,info=await one(f)
         ok=fr>=GATE[f] and info['calls']<=(500 if f in('town','intro') else 700 if f=='war' else 260) and r['J'][4]<=2
         print(f"{'✔' if ok else '✘'} perf {f}: {fr} kare/12 sn (asgari {GATE[f]}) · çizim çağrısı {info['calls']} · üçgen {info['tris']//1000}K · JS render {r['T'].get('render',0)/max(1,fr):.1f} ms/kare · oyun JS p50 {r['J'][0]:.1f} / p95 {r['J'][1]:.1f} / en çok {r['J'][2]:.0f} ms · >8 ms {r['J'][3]} · >16 ms takılma {r['J'][4]}")

@@ -6,3 +6,7 @@ Ses ve efektler (gömülü modüllerden; web derlemesinde assets/snd/ altına ç
 - Kenney (https://kenney.nl), CC0: Impact Sounds, RPG Audio, Sci-Fi Sounds, Voiceover Fighter, Particle Pack.
 - Meta Open Sound, CC0.
 - ElevenLabs ile üretilmiş özel efektler ve seslendirme (assets/vo/).
+
+Yazı tipi:
+- Cinzel (Natanael Gama), SIL Open Font License 1.1: assets/fonts/cinzel-latin.woff2, cinzel-latinext.woff2 (Google Fonts alt kümeleri; çevrimdışı APK için gömülü).
+- Deri ayrıntı dokuları assets/tex/nc_skin_e0..e3 (renk/normal/pürüzlülük): Emre'nin sağladığı yüz atlaslarının alın bölgesinden tools/deri.py ile türetildi.
