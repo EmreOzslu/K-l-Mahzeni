@@ -1,0 +1,3 @@
+dal: claude/inspiring-hypatia-p0wtyi
+tarih: 2026-12-07
+madde: **Katmanlı giysi:** iç katman köşe rengiyle kırışık; orta katman ayrı kemer/kuşak/omuzluk; dış katman (pelerin, etek) 2–3 kemikli yay zinciri ve rüzgâr; LOW'da sabit
