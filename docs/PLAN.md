@@ -51,7 +51,7 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 | Kod | Yapılmayan | Kabul ölçütü | Eşleşen V | Durum · denemeler |
 |---|---|---|---|---|
 | N01 | HUD'u tasarım ekranlarına (`docs/tasarim/`) birebir dizmek | 7 ekran (`tools/hud.py`) tasarımla karşılaştırıldı, çakışma 0 | V3-19 | ✅ dikey patron/etki çubukları ayrıldı, Kademe pirinç rozeti, dinlenen çubuk halkası, dokunmatiğe özel öğretici ipuçları (TR/EN); hud.py 7 görünüm kalıcı 0; cihazda ölçülmedi |
-| N02 | Demirci, envanter, ayarlar, ana menü panellerini tasarıma göre dizmek | 4 panel `docs/tasarim/png/` ile örtüşür | V3-06 | ⬜ |
+| N02 | Demirci, envanter, ayarlar, ana menü panellerini tasarıma göre dizmek | 4 panel `docs/tasarim/png/` ile örtüşür | V3-06 | ✅ elmas amblemli başlık + turkuaz alt başlık, pirinç köşe gönyeleri, bölmeli sekme grubu, ayarlar "etiket solda · seçici sağda" (geç eklenen ve .list satırları dahil), paletten taşan mavi kutular kül-kahveye, keskin kart köşeleri, ana menüde birincil Devam kartı, çanta altın çipi başlıkla aynı ölçek; masaüstü + mobil dikey/yatay görüntüyle doğrulandı; cihazda ölçülmedi |
 | N03 | Envanterin yanında karakterin 3B vitrini | Envanterde dönen karakter, mobilde ≤ 1 çizim çağrısı ek | yeni | ⬜ |
 | N04 | Yol / Uyanış ekranında iç içe ipuçları | Her kartta bir sonraki adım görünür | yeni | ⬜ |
 | N05 | Malzeme gerçekçiliği (metal, deri, kumaş yansımaları) | Seçilen 5 eşyada tasarım görseliyle yakın; FPS kapısı geçer | **V6-08** (V1-10 doku hattı) | ✅ V6-08 ile kapandı; cihazda ölçülmedi |
