@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Kontrapost, bakış ve nefes (herkes):** tek bacakta ağırlık, eğik kalça/omuz, baş ilgi noktasına döner, nefes + mikro kayma; her rig'e faz

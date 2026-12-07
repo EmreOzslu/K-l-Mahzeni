@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Yüz canlılığı: göz kırpma ve bakış** (N07)

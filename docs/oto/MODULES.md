@@ -312,3 +312,4 @@
 | `x/97_studyo.js` | STUDYO97 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
 | `x/98_mobilyay.js` | MY98 · Mobil başparmak yayı (Emre, 2026-12-07) | 4 |
 | `x/99_beden.js` | x99 · Canlı Beden: anatomik parça kütüphanesi (V6-02) + kasaba halkının bedeni (V6-03) | 22 |
+| `x/99_canli.js` | V6-04/05 · Canlı duruş ve yüz: kontrapost, nefes, bakış, göz kırpma | 2 |

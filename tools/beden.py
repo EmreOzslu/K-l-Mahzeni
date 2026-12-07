@@ -27,7 +27,7 @@ BUTCE = {'kahraman': (64, 55000), 'npc': (14, 6000), 'dusman': (8, 3000), 'patro
 AYAK = 4  # cm
 
 MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3();
- window.BD6=function(root){const camL=camera.layers,rv=root.visible;root.visible=true;root.updateMatrixWorld(true);
+ window.BD6=function(root){try{LOD99.off=1;for(const r of FPS17.rigs)if(r&&r.lod99){r.root.visible=true;r.lod99=0;}}catch(e){}const camL=camera.layers,rv=root.visible;root.visible=true;root.updateMatrixWorld(true);
  let dc=0,tri=0,parts=0,prim=0,acc=0,glb=0;const bb=new THREE.Box3(),tb=new THREE.Box3();let any=false;
  root.traverseVisible(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry,drawn=o.layers.test(camL);
   const nm=Array.isArray(o.material)?o.material.length:1,pa=g.attributes&&g.attributes.position,pc=pa?pa.count:0;
@@ -106,7 +106,7 @@ async def olc():
     return rows, errs
 
 
-FOTO_T = ['kahraman', 'demirci', 'npc0', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king']
+FOTO_T = ['kahraman', 'demirci', 'npc0', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king']
 CAMJS = r"""(()=>{window.BF6={o:null,a:.6,d:3,h:1.7};updateCamera=function(){const F=BF6,r=F.o;if(!r)return;const p=r.getWorldPosition(new THREE.Vector3());
  const yaw=(F.yaw||0)+F.a,ly=F.ly!=null?F.ly:F.h*.5,cy=F.ly!=null?F.ly+.04:F.h*.62;camera.position.set(p.x+Math.sin(yaw)*F.d,p.y+cy,p.z+Math.cos(yaw)*F.d);camera.lookAt(p.x,p.y+ly,p.z);};
  const st=document.createElement('style');st.textContent='body>*:not(#wrap){visibility:hidden!important}#labels,#hud{display:none!important}';document.head.appendChild(st);return 1})()"""
@@ -152,7 +152,9 @@ async def foto(ad):
             print('  ✔', nm)
         town = {'kahraman': ('P.rig', 1.8), 'demirci': ("TOWN.anim.filter(a=>a.t==='npc')[0].r", 1.8), 'npc0': ("TOWN.anim.filter(a=>a.t==='npc')[1].r", 1.8)}
         for k in ('guard', 'work', 'ref', 'kid', 'dog', 'horse'):
-            town[k] = ("(()=>{const L=TL10.act.filter(o=>o.kind==='%s'&&o.rig);let o=L.find(o=>o.root&&o.root.visible);if(!o&&L.length){o=L[0];o.x=P.x+2.5;o.z=P.z+2.5;o.root.position.x=o.x;o.root.position.z=o.z;}if(o){o.st='idle';o.t=99;}return o&&o.rig})()" % k, {'dog': .7, 'horse': 2.1, 'kid': 1.2}.get(k, 1.8))
+            town[k] = ("(()=>{const L=TL10.act.filter(o=>o.kind==='%s'&&o.rig);let o=L.find(o=>o.root&&o.root.visible);if(!o&&L.length){o=L[0];o.x=P.x+2.5;o.z=P.z+2.5;o.root.position.x=o.x;o.root.position.z=o.z;}if(o){o.st='idle';o.t=99;o.root.visible=true;o.rig.root.visible=true;o.rig.lod99=0;}return o&&o.rig})()" % k, {'dog': .7, 'horse': 2.1, 'kid': 1.2}.get(k, 1.8))
+        for i in range(3):  # 99_beden halkı (V6-03): oyuncuya en yakın yeni bedenler
+            town[f'halk{i}'] = ("(()=>{const L=FPS17.rigs.filter(r=>r.b99&&!r.gm).map(r=>{const e=r.root.matrixWorld.elements;return [Math.hypot(e[12]-P.x,e[14]-P.z),r]}).sort((a,b)=>a[0]-b[0]);return L[%d]&&L[%d][1]})()" % (i, i), 1.8)
         for nm, (sel, h) in town.items():
             if ad and nm not in ad: continue
             await shoot(nm, sel, h)

@@ -176,6 +176,8 @@ try{if(typeof TOWN!=='undefined'&&TOWN)BD99.retro=retroZ99(TOWN);}catch(e){conso
    kendi görünürlüğünü yönetiyorsa ona dokunulmaz: yalnız göz ve bizim gizlediğimiz kök). Yarım saniyede bir, en çok 64 iskelet; kare başına tahsis yok --- */
 const LOD99={t:0,v:new THREE.Vector3()};
 function eyeSk99(r){if(r.eyeSk99!==undefined)return r.eyeSk99;let e=null;const m=r.eyeM99;if(m&&r.sk17)for(const s of r.sk17)if(s.material===m)e=s;if(r.sk17)r.eyeSk99=e;return e;}
+/* LOD99.off: ölçüm/fotoğraf araçları (tools/beden.py) LOD'u kapatır; gizlenmiş bedenler geri açılır */
 XTICK.push(dt=>{if((LOD99.t-=dt)>0)return;LOD99.t=.5;if(typeof FPS17==='undefined'||!P)return;const L=FPS17.rigs;let n=0;
+ if(LOD99.off){for(const r of L)if(r&&r.lod99){r.root.visible=true;r.lod99=0;}return;}
  for(let i=0;i<L.length&&n<64;i++){const r=L[i];if(!r||!r.b99)continue;n++;r.root.getWorldPosition(LOD99.v);const d=Math.hypot(LOD99.v.x-P.x,LOD99.v.z-P.z);
   const e=eyeSk99(r);if(e)e.visible=d<14;const far=d>30;if(far&&r.root.visible){r.root.visible=false;r.lod99=1;}else if(!far&&r.lod99){r.root.visible=true;r.lod99=0;}}});
