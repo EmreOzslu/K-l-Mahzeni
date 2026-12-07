@@ -9,3 +9,8 @@
 .bcard b{font:600 16px/1.25 var(--ft76)!important;color:var(--brs2)!important;text-shadow:none!important}
 .bcard span{color:var(--ink)!important;font:400 12.5px/1.45 var(--fb76)!important}
 .bcard .bsig svg{filter:none!important;color:var(--fc);opacity:.9}
+/* demirci önce→sonra */
+.ba83{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.ba83r{display:grid;grid-template-columns:minmax(80px,auto) auto 14px 1fr;gap:6px;align-items:baseline;padding:4px 0;border-bottom:1px solid rgba(61,55,49,.4);font:400 12px/1.4 var(--fb76)}
+.ba83r b{font:600 12px var(--ft76);color:var(--brs2)}.ba83b{color:var(--dim)}.ba83r i{color:var(--brs0);font-style:normal}.ba83a{color:var(--ink)}
+.ba83m{font:500 12px var(--fb76);font-variant-numeric:tabular-nums}.ba83m .ok{color:#9fb08a}.ba83m .no{color:#c47d75}
