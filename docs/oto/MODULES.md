@@ -297,7 +297,8 @@
 | `x/74_soz_t3.js` | 74 · Kasabanın sesi: meslek sohbetleri (SOZ28_TEK; j:[işA,işB] 75_soz_j süzgeciyle) | 17 |
 | `x/75_soz_j.js` | 75 · TEK meslek süzgeci | 0 |
 | `x/76_faz1.js` | x76 · FAZ 1 · Sanat dili ve temizlik | 9 |
-| `x/77_faz2.js` | x77 · FAZ 2 · HUD, panel, mobil kontroller | 11 |
+| `x/77_faz2.js` | x77 · FAZ 2 · HUD, panel, mobil kontroller | 10 |
 | `x/78_faz3.js` | x78 · FAZ 3 · Kasaba ve dünya | 8 |
 | `x/79_faz4.js` | x79 · FAZ 4 · Karakter ilerlemesi, yay, patron aksesuarları | 7 |
 | `x/80_faz5.js` | x80 · FAZ 5 · Kefaret Kuyusu, 37. Singvar, Kül İvmesi, Kül Kasası, paylaşım kartı | 9 |
+| `x/81_hud.js` | x81 · HUD · Emre'nin "mobil yatay/dikey HUD" tasarımına göre düzen | 1 |

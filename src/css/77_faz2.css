@@ -3,7 +3,7 @@
  font:500 10px/14px var(--fb76);color:#D9D2CA;font-variant-numeric:tabular-nums;pointer-events:none}
 body.pnlo10 #tl77,body.pan14 #tl77{display:none!important}
 /* çekmece/menü düğmesi: yalnız simge, %15 daha saydam */
-#bMenu26 span,#drwb10 span{display:none!important}
+#bMenu26 span{display:none!important}
 #bMenu26,#drwb10{opacity:.72}
 /* kademe etiketi taşmasın */
 #ml17{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -14,7 +14,6 @@ body.drag77 #s0,body.drag77 #s1,body.drag77 #s2,body.drag77 #s3,body.drag77 #s4,
 #bt77{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:80;display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
 #bt77 small{color:var(--dim);font:500 11px var(--fb76)}
 /* mobil diyalog altta */
-body.mob #dlg{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:min(92vw,560px);width:92vw}
 /* giriş seçimi */
 #ex77{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(8,7,6,.82)}
 #ex77 .in{width:min(92vw,420px);padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;gap:8px}
@@ -34,4 +33,3 @@ body.mob #dlg{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))
 .sv80 h3{margin:0 0 4px;font:600 18px/1.35 var(--ft76);color:var(--brs2)}.sv80 p{margin:0 0 6px;color:var(--dim);font:400 13px var(--fb76)}
 .sv80 button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;background:#171412;border:1px solid var(--line);border-radius:3px;color:var(--ink);text-align:left;cursor:pointer}
 .sv80 button:hover,.sv80 button:focus{border-color:var(--brs0)}.sv80 b{font:600 14px var(--ft76);color:var(--ink)}.sv80 small{font:400 12px var(--fb76);color:var(--dim)}
-#bMenu26{font-size:18px!important;line-height:1;color:var(--brs2)!important;min-width:36px;padding:4px 8px!important}

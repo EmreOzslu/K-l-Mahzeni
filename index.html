@@ -2059,7 +2059,7 @@ body.mob #cmbfx b{font-size:clamp(14px,4vw,18px)!important}
  font:500 10px/14px var(--fb76);color:#D9D2CA;font-variant-numeric:tabular-nums;pointer-events:none}
 body.pnlo10 #tl77,body.pan14 #tl77{display:none!important}
 /* çekmece/menü düğmesi: yalnız simge, %15 daha saydam */
-#bMenu26 span,#drwb10 span{display:none!important}
+#bMenu26 span{display:none!important}
 #bMenu26,#drwb10{opacity:.72}
 /* kademe etiketi taşmasın */
 #ml17{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2070,7 +2070,6 @@ body.drag77 #s0,body.drag77 #s1,body.drag77 #s2,body.drag77 #s3,body.drag77 #s4,
 #bt77{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:80;display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
 #bt77 small{color:var(--dim);font:500 11px var(--fb76)}
 /* mobil diyalog altta */
-body.mob #dlg{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:min(92vw,560px);width:92vw}
 /* giriş seçimi */
 #ex77{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;background:rgba(8,7,6,.82)}
 #ex77 .in{width:min(92vw,420px);padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;gap:8px}
@@ -2090,7 +2089,22 @@ body.mob #dlg{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))
 .sv80 h3{margin:0 0 4px;font:600 18px/1.35 var(--ft76);color:var(--brs2)}.sv80 p{margin:0 0 6px;color:var(--dim);font:400 13px var(--fb76)}
 .sv80 button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;background:#171412;border:1px solid var(--line);border-radius:3px;color:var(--ink);text-align:left;cursor:pointer}
 .sv80 button:hover,.sv80 button:focus{border-color:var(--brs0)}.sv80 b{font:600 14px var(--ft76);color:var(--ink)}.sv80 small{font:400 12px var(--fb76);color:var(--dim)}
-#bMenu26{font-size:18px!important;line-height:1;color:var(--brs2)!important;min-width:36px;padding:4px 8px!important}
+
+/* ===== x81 · HUD (tasarım: mobil yatay/dikey HUD) ===== */
+/* saat hapı: küçük, saydam, kıl çizgi */
+#tl77{gap:4px!important;padding:1px 4px!important;font:500 9px/12px var(--fb76)!important;background:rgba(13,11,9,.38)!important;border-color:rgba(61,55,49,.35)!important;opacity:.72}
+#tl77 svg{width:13px;height:8px}#tl77 svg[viewBox="0 0 12 12"]{width:9px;height:9px}
+/* menü simgesi */
+.dia svg.m81{width:15px;height:15px;filter:none;color:var(--brs2)}
+#bMenu26 svg.m81{width:16px;height:16px}
+#bMenu26{opacity:.85}
+/* diyalog: kompakt, yarı saydam; mobil yatayda joystik ile iksirler arasında */
+#dlg{border-radius:3px!important;border:1px solid rgba(61,55,49,.6)!important;background:rgba(23,20,18,.68)!important;box-shadow:none!important}
+body.mob.land #dlg{left:calc(env(safe-area-inset-left) + 104px)!important;right:auto!important;transform:none!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:min(44vw,380px)!important;max-width:min(44vw,380px)!important;padding:6px 10px!important}
+body.mob.land #dlg *{font-size:12px!important;line-height:1.4!important}
+body.mob.land #dlg b,body.mob.land #dlg h3,body.mob.land #dlg .n{font:600 11px/1.3 var(--ft76)!important;color:var(--brs1)!important}
+body.mob.port #dlg{width:calc(100vw - 24px)!important;max-width:none!important;left:12px!important;right:auto!important;transform:none!important}
+body.mob.port #dlg *{font-size:13px!important}
 
 /* busy-clarke 42d4a56 (R3) + e2f7a4d (R4 C46) */
 /* ================= R3 · Arayüz cilası =================
@@ -26869,8 +26883,7 @@ XTICK.push(()=>{const now=performance.now();if(now<TL77.t||MODE!=='play')return;
  if(!TL77.el){TL77.el=document.createElement('div');TL77.el.id='tl77';document.body.appendChild(TL77.el);}
  const d=new Date(),h=d.getHours(),hm=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const B=TL77.bat;
  const s=(B?batSvg77(B.level,B.charging):'')+`<span>${hm}</span>`+daySvg77(h);if(s!==TL77.s){TL77.s=s;TL77.el.innerHTML=s;}
- const m=document.getElementById('mmw');if(!m)return;const r=m.getBoundingClientRect();const p=r.width?`${Math.round(r.left)},${Math.round(r.top)}`:'0';
- if(p!==TL77.pos){TL77.pos=p;if(!r.width){TL77.el.style.display='none';}else{TL77.el.style.display='';TL77.el.style.right=Math.round(innerWidth-r.left+6)+'px';TL77.el.style.top=Math.max(2,Math.round(r.top))+'px';}}});
+});
 /* ---------- 2) parti: tek kişilik oda ve yeniden bağlanma ---------- */
 const PT77={solo:0,t:0};
 XTICK.push(()=>{const now=performance.now();if(now<PT77.t)return;PT77.t=now+2000;
@@ -27133,6 +27146,25 @@ function shareCard80(){try{const D=dpX17(),rk=rank17(D.all);const c=document.cre
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Kül Mahzeni'}).catch(()=>{});
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kul-mahzeni.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}});}catch(e){console.warn(e);}}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='npc'&&NPCK==='wp'&&PTAB==='rk'){const row=$('#pBody .rk17 .row');if(row&&!row.querySelector('[data-sh80]')){const b=document.createElement('button');b.className='btn';b.dataset.sh80='1';b.textContent=T76('share');b.onclick=shareCard80;row.appendChild(b);}}}catch(e){}return r;};}
+
+/* ===== x81 · HUD · Emre'nin "mobil yatay/dikey HUD" tasarımına göre düzen =====
+   1) Menü düğmeleri (#drwb10, #bMenu26): ☰ yazısı karo zeminin altında kalıyordu → SVG simge (yalnız simge, %85 opak)
+   2) Saat/pil/gün hapı: daha küçük ve saydam; kademe satırının (#ml17) altına, haritanın soluna (üst üste binmez)
+   3) Diyalog: mobil yatayda joystik ile iksirlerin arasında, kompakt ve yarı saydam (tasarımdaki "dialogue-box")
+   60 FPS: konumlar saniyede bir ve yalnız değişince yazılır. */
+const MENU81='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function menuIco81(){for(const id of['drwb10','bMenu26']){const b=document.getElementById(id);if(!b||b.querySelector('svg'))continue;
+ for(const n of[...b.childNodes])if(n.nodeType===3&&/☰/.test(n.textContent))n.remove();b.insertAdjacentHTML('afterbegin',MENU81.replace('<svg','<svg class="m81"'));}}
+setInterval(menuIco81,1000);
+/* saat hapı: ml17'nin altına */
+const HD81={t:0,pos:''};
+XTICK.push(()=>{const n=performance.now();if(n<HD81.t||MODE!=='play')return;HD81.t=n+1000;const t=document.getElementById('tl77'),m=document.getElementById('mmw');if(!t||!m)return;
+ const r=m.getBoundingClientRect(),l=document.getElementById('ml17');const lr=l?l.getBoundingClientRect():null;
+ const top=Math.round(lr&&lr.height?Math.max(r.top,lr.bottom+3):r.top+2),right=Math.round(innerWidth-r.left+4);const p=top+','+right;
+ if(p!==HD81.pos){HD81.pos=p;t.style.top=top+'px';t.style.right=right+'px';}});
+
+
+
 
 })();
 </script>
