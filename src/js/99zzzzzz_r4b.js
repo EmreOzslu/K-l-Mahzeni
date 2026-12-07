@@ -8,7 +8,7 @@
 
 /* ---- F1 boşluk maskesi ---- */
 const VM14={tex:null};
-function vmask14(z){if(!z||z.kind==='town'||!z.grid||!z.W)return;
+function vmask14(z){if(!z||z.kind==='town'||z.world||!z.grid||!z.W)return;
  const W=z.W,H=z.H,M=24,CW=W+M*2,CH=H+M*2,g=z.grid;
  const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');const im=x.createImageData(CW,CH),d=im.data;
  /* uzaklık alanı: zemin hücresine 0 / 1 / 2 / 3+ hücre */
