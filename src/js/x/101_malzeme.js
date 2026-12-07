@@ -44,6 +44,8 @@ const WEAR08_FRAG=`
 #endif
 `;
 function wear08(m,c){if(!m||MAT08.done.has(m)||!(m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshStandardMaterial))return;
+ /* fps17 vekili kaynaktan kopyalanırken bizim onBeforeCompile'ımızı zaten taşır: yeniden kurma (needsUpdate = yeniden derleme = takılma) */
+ if(Object.prototype.hasOwnProperty.call(m,'onBeforeCompile')&&m.onBeforeCompile&&m.onBeforeCompile.w08){MAT08.done.add(m);return;}
  const C=MAT08.cls[c];if(!C)return;MAT08.done.add(m);
  const col=new THREE.Color(C.w);col.convertSRGBToLinear&&col.convertSRGBToLinear();
  const U={uW08:{value:new THREE.Vector4(col.r,col.g,col.b,C.a)},uK08:{value:new THREE.Vector2(C.k0,C.k1)}};
@@ -52,6 +54,7 @@ function wear08(m,c){if(!m||MAT08.done.has(m)||!(m.isMeshLambertMaterial||m.isMe
   if(sh.fragmentShader.indexOf('uW08')>=0)return;
   Object.assign(sh.uniforms,U);
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\n'+WEAR08_PARS).replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\n'+WEAR08_FRAG);};
+ m.onBeforeCompile.w08=1;
  m.customProgramCacheKey=function(){return (pk?pk.call(this):'')+'|w08';};
  m.extensions=Object.assign({},m.extensions||{},{derivatives:true});
  m.userData.cls08=c;m.needsUpdate=true;MAT08.n++;
@@ -60,7 +63,9 @@ function wear08(m,c){if(!m||MAT08.done.has(m)||!(m.isMeshLambertMaterial||m.isMe
 /* V6-07 dokusuz aksesuar metali: metal dokusu + ortalama parlaklık telafisi (tex12 tablosu: metal_plate 0,611) */
 function metal08(){try{const m=typeof DN99!=='undefined'&&DN99.met;if(!m||m.map||typeof pbr!=='function')return;m.map=pbr('metal_plate','diff');
  if(typeof txFull12==='function'&&txFull12())m.normalMap=pbr('metal_plate','nor');m.color.multiplyScalar(1/.611);m.userData.cls08='metal';m.needsUpdate=true;}catch(e){}}
-function rig08(r){if(!r||!r.root||!on08())return;metal08();
+/* sıradan düşman (V6-10 foe10; patron değil) aşınmasız: 60 düşmanlık savaşta GL süresi 14,7 → 19,4 ms/kare (perf --war); 6–10 m kalabalıkta kenar aşınması
+   seçilmiyor. Kahraman, kasaba halkı, NPC ve patronlar (bossAcc99) aşınır. foe10 kurulurken (AR10.hold) eski beden de atlanır. */
+function rig08(r){if(!r||!r.root||!on08())return;if(r.foe10||typeof AR10!=='undefined'&&AR10.hold){r.w08=1;return;}metal08();
  const f=m=>{if(!m||Array.isArray(m))return;const c=cls08(m);if(c)wear08(m,c);};
  if(r.mats)for(const m of r.mats)f(m);if(r.pm99)for(const m of r.pm99)f(m);
  r.root.traverse(o=>{if(!o.isMesh||o.userData.noOl&&o.material&&o.material.isMeshBasicMaterial)return;const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)f(m);});

@@ -10,14 +10,17 @@ const SU71={on:0,t:0,keys:new Map(),hid:new Set(),calls:0,live:0};
 function suRoot71(e){return e&&e.rig&&e.rig.root;}
 function suVis71(o){for(let p=o;p;p=p.parent){if(!p.visible)return false;if(p===scene)return true;}return false;}
 const _sm71=new THREE.Matrix3();
+/* kamerada çizilmeyen parça (fps17'nin birleştirdiği asıllar layer 31'de) sürüye ALINMAZ: alınırsa birleşik ağla birlikte İKİ kez çizilir
+   (V6-10 ölçümü: 60 düşmanda +40–60K üçgen). Dünya matrisi kök başına bir kez güncellenir (parça başına ata zinciri değil). */
 function suOk71(o){if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||Array.isArray(o.material))return false;const m=o.material;
  if(!m||m.transparent||m.userData.noInst71||Object.prototype.hasOwnProperty.call(o,'onBeforeRender'))return false;
- o.updateWorldMatrix(true,false);return _sm71.setFromMatrix4(o.matrixWorld).determinant()>0;}
+ const lm=o.userData.lm71!=null?o.userData.lm71:o.layers.mask;if(!(lm&camera.layers.mask))return false;
+ return _sm71.setFromMatrix4(o.matrixWorld).determinant()>0;}
 function suRestore71(o){if(o.userData.lm71!=null){o.layers.mask=o.userData.lm71;delete o.userData.lm71;}}
 function suOff71(){for(const o of SU71.hid)suRestore71(o);SU71.hid.clear();for(const k of SU71.keys.values()){if(k.im.parent)k.im.parent.remove(k.im);k.im.dispose();}SU71.keys.clear();SU71.on=0;}
 /* aday listesini yeniden kur (0,5 sn'de bir; kare başına değil) */
 function suBuild71(){const map=new Map();for(const e of Z.enemies){if(e.dead)continue;const r=suRoot71(e);if(!r)continue;
-  r.traverse(o=>{if(!suOk71(o))return;const k=o.geometry.uuid+'|'+o.material.uuid;let a=map.get(k);if(!a)map.set(k,a=[]);a.push(o);});}
+  r.updateMatrixWorld(true);r.traverse(o=>{if(!suOk71(o))return;const k=o.geometry.uuid+'|'+o.material.uuid;let a=map.get(k);if(!a)map.set(k,a=[]);a.push(o);});}
  const keep=new Set();
  for(const [k,list] of map){if(list.length<4)continue;let s=SU71.keys.get(k);
   if(!s||s.cap<list.length){if(s){if(s.im.parent)s.im.parent.remove(s.im);s.im.dispose();}let cap=8;while(cap<list.length)cap*=2;

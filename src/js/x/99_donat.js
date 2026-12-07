@@ -41,7 +41,7 @@ const ACC99={
 /* soket: kemer elipsinin (göğüs-yerel y .115; rx .17w, rz .12, merkez z .008) yüzeyinde, dışa bakan grup */
 function sock99(r,name,th,y,rx,rz,cz,par){const g=new THREE.Group();g.name='sock:'+name;g.position.set(Math.sin(th)*rx,y,(cz||0)+Math.cos(th)*rz);g.rotation.y=th;(par||r.chest).add(g);g.userData.sock99=name;return g;}
 function acc99p(g,m,par,x,y,z){const o=part99(g,m,par,x,y,z);o.userData.acc=1;o.userData.sock=1;return o;}
-function donat99(r,o){const B=r.bd99;if(!B||r.sock99)return;const{k,fem,w,kind,job,M,D}=B;const W=w*(fem?.92:1);
+function donat99(r,o){const B=r.bd99;if(!B||r.sock99||B.kind==='foe')return;/* düşman donatısını V6-10 kendisi kurar */const{k,fem,w,kind,job,M,D}=B;const W=w*(fem?.92:1);
  const S=r.sock99={};const by=.115,rx=.172*w+.004,rz=.124,cz=.008;
  S.kemerSol=sock99(r,'kemerSol',-1.2,by,rx,rz,cz);S.kemerSag=sock99(r,'kemerSag',1.2,by,rx,rz,cz);S.kemerArka=sock99(r,'kemerArka',Math.PI,by,rx,rz,cz);
  S.kalcaSol=sock99(r,'kalcaSol',-1.75,by-.01,rx,rz,cz);S.kalcaSag=sock99(r,'kalcaSag',1.75,by-.01,rx,rz,cz);

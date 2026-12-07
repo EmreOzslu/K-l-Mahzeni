@@ -12,7 +12,9 @@ const LOD5={f:0,fr:new THREE.Frustum(),mx:new THREE.Matrix4(),sp:new THREE.Spher
 function lodCore(r){if(r.core5)return r.core5;const rs=new THREE.Vector3(),ws=new THREE.Vector3();r.root.updateMatrixWorld(true);r.root.getWorldScale(rs);const L=[];
  r.root.traverse(o=>{if(!o.isMesh||!o.visible||!o.geometry)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();o.getWorldScale(ws);L.push([o,o.geometry.boundingSphere.radius*Math.max(ws.x,ws.y,ws.z)/Math.max(.001,rs.x)]);});
  L.sort((a,b)=>b[1]-a[1]);r.core5=new Set(L.slice(0,8).map(a=>a[0]));r.all5=L.map(a=>a[0]);return r.core5;}
-function lodSet(r,core){if(!!r.lodC5===core)return;r.lodC5=core;const cs=lodCore(r);
+/* fps17 birleşik iskelet (r.sk17) zaten 2–5 çizim: parça gizlemek kazanç değil, zarar — gizlenen kaynak parça heal17'yi tetikler
+   (birleşim sökülüp yeniden kurulur = takılma) ve parça kalıcı olarak birleşimden düşer (+çizim). Böyle iskelette yalnız bayrak (mobil 20 Hz anim). */
+function lodSet(r,core){if(!!r.lodC5===core)return;r.lodC5=core;if(r.sk17&&!r.hid5)return;const cs=lodCore(r);
  if(core){r.hid5=[];for(const o of r.all5)if(!cs.has(o)&&o.visible&&o.parent){o.visible=false;r.hid5.push(o);}}
  else{if(r.hid5)for(const o of r.hid5)o.visible=true;r.hid5=null;}}
 function lodFreeze(r,off){if(!!r.off5===off)return;r.off5=off;if(off){if(!r.umw5){r.umw5=r.root.updateMatrixWorld;r.root.updateMatrixWorld=function(f){if(this.__r5&&this.__r5.off5)return;return r.umw5.call(this,f);};r.root.__r5=r;}}}

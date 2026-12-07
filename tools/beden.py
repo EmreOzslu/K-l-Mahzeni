@@ -13,6 +13,7 @@ Bütçe (docs/fikir/BEDEN_ANAYASA.md) aşılırsa satır kırmızıdır.
 
   python3 tools/beden.py            ölç, docs/oto/BEDEN.md ve tools/beden_taban.json'a yazma; yalnız rapor
   python3 tools/beden.py --taban    ölç ve tabanı (tools/beden_taban.json) güncelle + docs/oto/BEDEN.md yaz
+  python3 tools/beden.py --satir         her ölçüm satırı (taban yazmadan)
   python3 tools/beden.py --foto [ad…]  arketip yakın çekimleri (3/4 ve yan) → qa_out/beden/*.png; --siluet ile kara siluet
   python3 tools/beden.py --kapi     ölç; tabana göre GERİLEME varsa (çç ya da üçgen %10'dan fazla artmış ve bütçe dışı,
                                     kutu sayısı artmış, yeni ayak kusuru) çıkış kodu 1
@@ -27,7 +28,7 @@ BUTCE = {'kahraman': (64, 55000), 'npc': (14, 6000), 'dusman': (8, 3000), 'patro
 AYAK = 4  # cm
 
 MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3();
- window.BD6=function(root){try{LOD99.off=1;for(const r of FPS17.rigs)if(r&&r.lod99){r.root.visible=true;r.lod99=0;}}catch(e){}const camL=camera.layers,rv=root.visible;root.visible=true;/* ayak teması (x/99_canli plant99) yakında her kare çalışır; ölçüm yakın görünümü ölçer */try{const R=FPS17.rigs.find(x=>x.root===root);if(R&&typeof plant99==='function'&&R.fp99!==0)plant99(R,5,false);}catch(e){}root.updateMatrixWorld(true);
+ window.BD6=function(root){BD6.n=(BD6.n||0)+1;try{LOD99.off=1;for(const r of FPS17.rigs)if(r&&r.lod99){r.root.visible=true;r.lod99=0;}}catch(e){}const camL=camera.layers,rv=root.visible;root.visible=true;/* ayak teması (x/99_canli plant99) yakında her kare çalışır; ölçüm yakın görünümü ölçer */try{const R=FPS17.rigs.find(x=>x.root===root);if(R&&typeof plant99==='function'&&R.fp99!==0)plant99(R,5,false);}catch(e){}/* ekran dışı dondurma (70_perf lodFreeze) kökün matris güncellemesini boşa çıkarır: ölçüm dondurulmuş doğuş pozunu okurdu */if(root.__r5)root.__r5.off5=false;root.updateMatrixWorld(true);
  let dc=0,tri=0,parts=0,prim=0,acc=0,glb=0;const bb=new THREE.Box3(),tb=new THREE.Box3();let any=false;
  root.traverseVisible(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry,drawn=o.layers.test(camL);
   const nm=Array.isArray(o.material)?o.material.length:1,pa=g.attributes&&g.attributes.position,pc=pa?pa.count:0;
@@ -38,7 +39,7 @@ MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3
   if(blob||ol)return;
   if(!(o.isSkinnedMesh&&o.userData&&o.userData.sk17)){parts++;if(o.isSkinnedMesh)glb++;if(/^(Box|Cylinder|Capsule)(Buffer)?Geometry$/.test(g.type))prim++;if(o.userData&&o.userData.acc){/* askıda/saplı aksesuar: üst zincirinde soket grubu (userData.sock99) yoksa */let q=o.parent,ok=false;while(q&&q!==root){if(q.userData&&q.userData.sock99){ok=true;break;}q=q.parent;}if(!ok)acc++;}}
   if(!drawn||!pa)return;const m=o.material&&(Array.isArray(o.material)?o.material[0]:o.material);if(m&&m.transparent&&m.opacity<.35)return;
-  if(o.isSkinnedMesh){const st=Math.max(1,Math.floor(pc/600));for(let i=0;i<pc;i+=st){V.fromBufferAttribute(pa,i);o.boneTransform(i,V);V.applyMatrix4(o.matrixWorld);bb.expandByPoint(V);}any=true;return;}
+  if(o.isSkinnedMesh){/* kemik matrisleri son ÇİZİMDEN kalır: kamerada çizilmemiş iskelette doğuş (yerden yükselme) pozu okunurdu → güncel poz */if(o.skeleton&&o.skeleton.__bd6!==BD6.n){o.skeleton.__bd6=BD6.n;o.skeleton.update();}const st=Math.max(1,Math.floor(pc/600));for(let i=0;i<pc;i+=st){V.fromBufferAttribute(pa,i);o.boneTransform(i,V);V.applyMatrix4(o.matrixWorld);bb.expandByPoint(V);}any=true;return;}
   /* döndürülmüş parçanın sınır kutusu köşeleri ayağı olduğundan aşağıda gösterir: köşe noktaları örneklenir */if(o.isInstancedMesh){if(!g.boundingBox)g.computeBoundingBox();tb.copy(g.boundingBox).applyMatrix4(o.matrixWorld);bb.union(tb);any=true;return;}const st=Math.max(1,Math.floor(pc/800));for(let i=0;i<pc;i+=st){V.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);bb.expandByPoint(V);}any=true;});
  root.visible=rv;const p=root.getWorldPosition(W),gy=(typeof gY10==='function'?gY10(p.x,p.z):0);
  /* ayak: en alt nokta − kök (model/kalça hatası); kok: kök − arazi (gömülen kök; iskele/basamak üstü pozitif olur, kusur sayılmaz) */return {dc,tri,parts,prim,glb,acc,ayak:any?Math.round((bb.min.y-p.y)*100):null,kok:Math.round((p.y-gy)*100),boy:any?Math.round((bb.max.y-bb.min.y)*100)/100:null};};}return 1})()"""
@@ -108,7 +109,7 @@ async def olc():
     return rows, errs
 
 
-FOTO_T = ['kahraman', 'demirci', 'npc0', 'dizi', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king', 'nun', 'kok', 'smith', 'bishop']
+FOTO_T = ['ark_agir','ark_cevik','ark_denge','fiend','drowned','imp','ghoul','bomber','leech','spore','smelter','flagell','angel','caster','knight','shade','necro','inquis','huntress','kahraman', 'demirci', 'npc0', 'dizi', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king', 'nun', 'kok', 'smith', 'bishop']
 CAMJS = r"""(()=>{window.BF6={o:null,a:.6,d:3,h:1.7};updateCamera=function(){const F=BF6,r=F.o;if(!r)return;const p=r.getWorldPosition(new THREE.Vector3());
  const yaw=(F.yaw||0)+F.a,ly=F.ly!=null?F.ly:F.h*.5,cy=F.ly!=null?F.ly+.04:F.h*.62;camera.position.set(p.x+Math.sin(yaw)*F.d,p.y+cy,p.z+Math.cos(yaw)*F.d);camera.lookAt(p.x,p.y+ly,p.z);};
  const st=document.createElement('style');st.textContent='body>*:not(#wrap){visibility:hidden!important}#labels,#hud{display:none!important}';document.head.appendChild(st);return 1})()"""
@@ -170,9 +171,23 @@ async def foto(ad):
             await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(5000); await ev(clean)
             await ev(CAMJS)
             if sil: await ev("(()=>{BF6.k=new THREE.MeshBasicMaterial({color:0x0b0a09});return 1})()")
-            for t in foes:
+            ARK = {'ark_agir': 'zombie brute smelter bomber leech drowned spore', 'ark_cevik': 'fiend imp ghoul flagell',
+                   'ark_denge': 'caster shade necro cultist inquis angel'}  # V6-10 arketip dizileri (görsel regresyon V6-16)
+            for t in [x for x in foes if x in ARK]:
+                L = ARK[t].split()
+                await ev("(()=>{LOD99.off=true;for(const e of Z.enemies)if(e.rig)e.rig.root.visible=false;const L=%s,n=L.length;window.AKE=L.map((t,i)=>{const e=spawnEnemy(Z,t,P.x+30+(i-(n-1)/2)*.95,P.z,0,{});e.stun=99;return e;});return 1})()" % json.dumps(L))
+                for _ in range(30):
+                    await pg.wait_for_timeout(600)
+                    if await ev("(()=>AKE.every(e=>{const r=e.rig.root;return r.position.y>=gY10(r.position.x,r.position.z)-.01}))()"): break
+                await pg.wait_for_timeout(800)
+                # yerinde (oyun canlandırmaya devam eder): yalnız dizidekiler stüdyo katmanında, kamera dizi ortasındaki işarette
+                await ev("(()=>{const cx=AKE.reduce((a,e)=>a+e.rig.root.position.x,0)/AKE.length,cz=P.z;const G=new THREE.Object3D();G.position.set(cx,gY10(cx,cz),cz);scene.add(G);"
+                         "for(const e of AKE){e.rig.root.traverse(o=>o.layers.enable(30));if(e.rig.yaw)e.face=.35;}window.AKG=G;return 1})()")
+                await shoot(t, 'window.AKG', 2.9)
+                await ev("(()=>{scene.remove(AKG);for(const e of AKE){e.dead=true;Z.group.remove(e.rig.root);const k=Z.enemies.indexOf(e);if(k>=0)Z.enemies.splice(k,1);}return 1})()")
+            for t in [x for x in foes if x not in ARK]:
                 boss = t in ('king', 'nun', 'kok', 'smith', 'bishop')
-                await ev("(()=>{for(const e of Z.enemies)if(e.rig)e.rig.root.visible=false;const e=spawnEnemy(Z,'%s',P.x+30,P.z,0,%s);window.BF6E=e;e.stun=99;return 1})()" % (t, '{boss:1}' if boss else '{}'))
+                await ev("(()=>{if(typeof LOD99!=='undefined')LOD99.off=true;for(const e of Z.enemies)if(e.rig)e.rig.root.visible=false;const e=spawnEnemy(Z,'%s',P.x+30,P.z,0,%s);window.BF6E=e;e.stun=99;return 1})()" % (t, '{boss:1}' if boss else '{}'))
                 for _ in range(25):
                     await pg.wait_for_timeout(600)
                     if await ev("(()=>{const r=BF6E.rig.root;return r.position.y>=gY10(r.position.x,r.position.z)-.01})()"): break
@@ -229,6 +244,8 @@ def main():
         t[0] += 1; t[1] += asim(c, m); t[2] += ayak_kusur(m); t[3] += m['prim']; t[4] += m['dc']
     for c, (n, a, f, pr, dc) in tot.items():
         print(renk(f'{c:9s} {n:3d} örnek · bütçe dışı {a:3d} · ayak kusuru {f:3d} · ort. kutu {pr / n:5.1f} · ort. çç {dc / n:4.1f}', a > 0))
+    if '--satir' in sys.argv:  # her satır (taban yazmadan): kategori, ad, çç, üçgen, ayak, boy
+        for c, nm, m in rows: print(f'  {c:8s} {nm:34s} çç {m["dc"]:3d} · üçg {m["tri"]:6d} · ayak {m["ayak"]} · boy {m["boy"]}' + ('  ✘ bütçe' if asim(c, m) else '') + ('  ✘ ayak' if ayak_kusur(m) else ''))
     if '--ayak' in sys.argv:  # yalnız ayak kusurlu satırlar (cm: en alt nokta − zemin)
         for c, nm, m in rows:
             if ayak_kusur(m): print(f'  {c:8s} {nm:34s} ayak {m["ayak"]} cm · kök {m.get("kok")} cm · boy {m["boy"]}')

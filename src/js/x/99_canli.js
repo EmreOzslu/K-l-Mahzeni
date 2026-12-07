@@ -24,7 +24,7 @@ function gaze99(r,dt,s){const st=r.gz99||(r.gz99={a:0});let tg=0;
  try{const me=typeof P!=='undefined'&&P&&r===P.rig;
   if(r.b99&&r.kneeL)stance12(r,dt,s||{});
   if(!LOW&&!me&&r.head&&r.yaw&&(r.b99||r.hero)&&Z===TOWN)gaze99(r,dt,s);
-  if(r.eyes99&&!LOW){if(me)blink99(r,dt);else{const e=r.root.matrixWorld.elements;if(P&&Math.abs(P.x-e[12])+Math.abs(P.z-e[14])<16)blink99(r,dt);}}}
+  if(r.eyes99&&!LOW&&!r.foe10){if(me)blink99(r,dt);else{const e=r.root.matrixWorld.elements;if(P&&Math.abs(P.x-e[12])+Math.abs(P.z-e[14])<16)blink99(r,dt);}}}
  catch(e){if(!r.err99){r.err99=1;console.warn('canli99',e);}}return res;};}
 /* ---------- V6-09 · Ayak teması: kalça yüksekliği düzeltmesi ----------
    Diz bükülünce, bacak salınınca ya da sınıf imzası (ör. şövalye çizme kapağı) tabanı aşınca ayak zemine gömülüyordu (ölçüm: kahraman −14 cm).
@@ -48,7 +48,7 @@ function plant99(r,dt,me){let st=r.fp99;if(st===0)return;if(!st){const a=r.kneeL
  const tg=mn<-.005?Math.min(.22,-mn):0;st.o+=(tg-st.o)*(1-Math.exp(-dt*(tg>st.o?18:6)));if(st.o<.001&&tg===0)st.o=0;
  B.position.y=st.o;}
 {const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);if(!r||!dt||!r.root||r.lod99||!r.root.visible||r.fp99===0||SET.fp99===false)return res;
- try{const me=typeof P!=='undefined'&&P&&r===P.rig;if(!me){if(!(r.hero||r.b99||r.knee10))return res;const e=r.root.matrixWorld.elements;if(!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16){/* uzakta saniyede bir (duran NPC'nin pozu yavaş değişir) */r.fpT=(r.fpT||0)+dt;if(r.fpT<1)return res;dt=r.fpT;r.fpT=0;}}
+ try{const me=typeof P!=='undefined'&&P&&r===P.rig;if(!me){if(!(r.hero||r.b99&&!r.foe10||r.knee10))return res;/* düşmanda ayak oturtma yok (zindan kapısı: 30 düşman) */const e=r.root.matrixWorld.elements;if(!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16){/* uzakta saniyede bir (duran NPC'nin pozu yavaş değişir) */r.fpT=(r.fpT||0)+dt;if(r.fpT<1)return res;dt=r.fpT;r.fpT=0;}}
   plant99(r,dt,me);}catch(e){r.fp99=0;console.warn('plant99',e);}return res;};}
 /* temas gölgesi tek çizim: kasaba halkı, hayvanlar, kahraman ve yoldaşların kök gölgesi (blobMat) düşmanlarınkiyle aynı örneklenmiş havuza (fps17 bar17) yazılır.
    Gölgeler 3 sn'de bir sahneden toplanır (düşmanınkiler bar17'de, atlanır); asıl gölge layer 31'e alınır; görünürlük ebeveyn→sahne zincirinden okunur. */
@@ -79,6 +79,6 @@ function cloth99(r,dt,s){dt=Math.min(dt,.05);const e=r.root.matrixWorld.elements
  const S=r.sock99;if(S){const tx=clamp(f*.1,-.1,.35)+bob*.1,tzz=tz*.8+Math.cos(ph*2)*.1*Math.min(1,Math.abs(f)/2.4);spr99(st,'sx',tx,26,4,dt);spr99(st,'sz',tzz,26,4,dt);
   for(const k of ['kemerSol','kemerSag','kalcaSol','kalcaSag']){const g=S[k];if(!g)continue;g.rotation.x=st.sx*(k[0]==='k'&&k[1]==='a'?1:.7);g.rotation.z=st.sz;}}}
 XTICK.push(dt=>{CL99.T+=dt;});
-{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);if(!r||!dt||!r.b99||LOW||r.lod99||!r.root.visible||!(r.cape99||r.skirt99||r.sock99))return res;
+{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);if(!r||!dt||!r.b99||r.foe10||LOW||r.lod99||!r.root.visible||!(r.cape99||r.skirt99||r.sock99))return res;/* düşman (V6-10): kısa etek, kumaş benzetimi yok (30+ düşman kapısı) */
  try{const me=typeof P!=='undefined'&&P&&r===P.rig,e=r.root.matrixWorld.elements;if(!me&&(!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16)){if(r.cl99s){r.cl99s=null;if(r.cape99){r.cape99[0].rotation.set(.04,0,0);r.cape99[1].rotation.set(0,0,0);}if(r.skirt99)r.skirt99.rotation.set(0,0,0);}return res;}
   cloth99(r,dt,s);}catch(e){if(!CL99.err){CL99.err=1;console.warn('cloth99',e);}}return res;};}
