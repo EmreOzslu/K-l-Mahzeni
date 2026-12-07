@@ -30,6 +30,7 @@ Chrome'da 15 FPS'e kadar düşüş ve sık drop var. **Kural: oyun her yerde 60 
 | DI1–DI6 (Diablo Immortal esinli) | `5c8d92a` `7f0148c` `8c06269` `6d248e8` `b0128d7` `2ce7582` | `99zzz_di15*.js`; madde durumu `docs/fikir/DI50.md`; bekleyen #23 #27 #31–40 #46 (K8), #47 (art) |
 | Mobil HUD sadeleştirme | `5f8589b` | tek can çubuğu, küçük rozetler |
 | R1 tamamlayıcısı (sweet-mccarthy) | bu birleştirme | `99zzzzzz_y16.js`: Y1 kök neden (kafa z dönüşü her kare sıfırdan; 30 sn'de 0,64 rad birikiyordu → artık en çok 0,02), Y2 dokunmatik uzlaştırma (parmağı kalmayan beceri tuşu/joystick bırakılır) |
+| Hızlı Rehber (sweet-mccarthy) | bu commit | `99zzzzzz_tut17.js`: yeni karakter, prolog sonrası ~6 sn kamera turu (Demirci, Simyacı, Sandık, Geçit Taşı) → Geçit Taşı → 1. kat → bekçi/sandık → portal → 2. kat; yön oku + ışık izi, "Geç" düğmesi, eski karakterde çıkmaz |
 | Paket 1'in R2 dışı kalanı (sweet-mccarthy) | `447f546` + bu birleştirme | `99zzzzzz_dov16.js`: F3 elit rün halkası + ton, F6/C41 sürü yuvaları + kite + ezici kilidi, F5 kırılabilir havuz + ödül tavanı, F13 Kanlı Sunak, F16 Kafes Tüccarı, F11 üç unique etki, C42 denge (`python3 tools/denge.py`, 0 aykırı). R2 ile örtüşen katmanlar çıkarıldı |
 
 Hiçbiri gerçek cihazda ölçülmedi.
