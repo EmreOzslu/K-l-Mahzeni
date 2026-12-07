@@ -28,7 +28,7 @@ function pgBlock12(){const d=performance.now()-PG12.t;return!PANEL&&d>30&&d<450&
 let HB12=null;
 function hb12Make(){const d=document.createElement('div');d.id='hb12';d.innerHTML=`<div class="b hp"><i></i><span></span></div><div class="b mp"><i></i><span></span></div>`;document.body.appendChild(d);HB12=d;}
 setInterval(()=>{try{if(MODE!=='play'||!P||!ST){if(HB12)HB12.style.display='none';return;}const o=$('#oH');const orbOk=o&&o.offsetParent&&o.getBoundingClientRect().width>18&&getComputedStyle(o).opacity>.3;
- const pad=!!(navigator.getGamepads&&[...navigator.getGamepads()].find(x=>x));const ps=$('#pst10');const strip=ps&&ps.offsetParent&&getComputedStyle(ps).display!=='none';const show=SET.hb12==='on'||(SET.hb12!=='off'&&!strip&&(!orbOk||pad));if(!HB12){if(!show)return;hb12Make();}HB12.style.display=show?'':'none';if(!show)return;
+ const pad=!!(navigator.getGamepads&&[...navigator.getGamepads()].find(x=>x));const ps=$('#pst10');const strip=ps&&ps.offsetParent&&getComputedStyle(ps).display!=='none';const show=!orbOk&&(SET.hb12==='on'||(SET.hb12!=='off'&&!strip&&pad));/* alt HUD (küreler) açıksa klasik çubuk hiç açılmaz; kapalıyken menü butonunu örtmesin diye ekranın %15'i kadar aşağıda */if(!HB12){if(!show)return;hb12Make();}HB12.style.display=show?'':'none';if(!show)return;
  const hp=Math.max(0,P.hp)/(ST.maxHp||1),mp=ST.rage?(P.mp/(ST.maxMp||100)):(Math.max(0,P.mp)/(ST.maxMp||1));const[h,m]=HB12.children;h.firstChild.style.width=(hp*100).toFixed(1)+'%';m.firstChild.style.width=(clamp(mp,0,1)*100).toFixed(1)+'%';
  h.lastChild.textContent=Math.ceil(P.hp)+' / '+Math.round(ST.maxHp);m.lastChild.textContent=Math.floor(P.mp)+' / '+Math.round(ST.maxMp||0);h.classList.toggle('low',hp<.3);}catch(e){}},90);
 /* --- 5) yenilikler rozeti haritanın altında --- */
@@ -67,7 +67,7 @@ XTICK.push(dt=>{if(!Z||!Z.world){if(ST12.on)ST12.on=0;return;}if(NET.on&&!NET.ho
 (function(){const u=IC12.u,st=document.createElement('style');st.textContent=`
 #kmver{pointer-events:auto!important;top:6px;bottom:auto!important;right:6px;z-index:31;cursor:pointer;background:rgba(20,14,10,.72);border:1px solid #6a4a2a;border-radius:6px;padding:4px 7px;font:600 11px/1 Cinzel,Georgia,serif!important;color:#e8c890!important;display:block!important}
 #kmver.new{animation:kmv12 1.6s ease-in-out infinite;border-color:#ffb060}@keyframes kmv12{50%{box-shadow:0 0 10px #ffb060aa}}
-#hb12{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(64px + env(safe-area-inset-top));z-index:21;width:min(42vw,250px);pointer-events:none;display:flex;flex-direction:column;gap:3px}
+#hb12{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(64px + env(safe-area-inset-top) + 15vh);z-index:21;width:min(42vw,250px);pointer-events:none;display:flex;flex-direction:column;gap:3px}
 #hb12 .b{position:relative;height:15px;background:url(${u}bar1.webp) center/100% 100% no-repeat;padding:3px 8%}#hb12 .b i{display:block;height:100%;border-radius:2px;transition:width .15s}
 #hb12 .hp i{background:linear-gradient(#e03a2a,#7a120c)}#hb12 .mp i{background:linear-gradient(#3a7ae0,#10306a)}#hb12 .hp.low i{animation:hb12 .8s infinite}@keyframes hb12{50%{filter:brightness(1.6)}}
 #hb12 span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 9px/1 sans-serif;color:#f0e0c8;text-shadow:0 1px 2px #000}`;document.head.appendChild(st);})();

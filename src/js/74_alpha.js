@@ -73,4 +73,4 @@ if(AND_WEB){document.documentElement.classList.add('andweb');
  <li><b>Sezon/İlah içeriği</b>: yüksek kademede bölge seviyesi artar → aynı kat daha yüksek sv. eşya düşürür.</li></ul>
  <div class="ilk5">Kısaca: <b>önce eşya seviyesine, sonra nadirliğe bak.</b> Şu an seviyen ${pl}; kendi seviyenin 5+ altındaki eşyalar genellikle eritmelik.</div></div>`;};}
 /* ---- 4) Sürüm etiketi ---- */
-setTimeout(()=>{try{const a=$('#alfa');if(a)a.textContent='ALFA '+KMVER;const v=$('.fr5ver');if(v)v.textContent='ALFA '+KMVER;const k=$('#kmver');if(k)k.textContent='Alfa '+KMVER;}catch(e){}},50);
+setTimeout(()=>{try{const a=$('#alfa');if(a)a.textContent=KMLBL.toLocaleUpperCase('tr-TR');const v=$('.fr5ver');if(v)v.textContent=KMLBL.toLocaleUpperCase('tr-TR');const k=$('#kmver');if(k)k.textContent='Beta 1';}catch(e){}},50);

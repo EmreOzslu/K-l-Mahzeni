@@ -16,3 +16,8 @@ Thumbs.db
 .idea/
 .vscode/
 qa_out/
+
+# Üretilen haritalar: her derlemede yerelde yeniden üretilir, izlenmez (her işte değişip çakışma çıkarıyordu)
+docs/oto/MODULES.md
+docs/oto/HOOKS.md
+docs/oto/CSS_AUDIT.md

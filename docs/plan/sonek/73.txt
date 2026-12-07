@@ -1,0 +1,3 @@
+dal: claude/fervent-ride-0lz18e
+tarih: 2026-12-06
+modül: src/js/x/73_atolye.js

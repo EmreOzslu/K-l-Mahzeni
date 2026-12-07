@@ -1,7 +1,9 @@
 * text=auto eol=lf
 
 # Derlenmiş tek dosya: kaynak src/ altında
-index.html linguist-generated=true -diff
+index.html linguist-generated=true -diff merge=regen
+editor/index.html linguist-generated=true -diff merge=regen
+docs/oto/CHANGELOG.md linguist-generated=true merge=regen
 
 # Gömülü veri modülleri (base64 ses, görsel, müzik)
 src/js/01b_samples.js   linguist-generated=true -diff

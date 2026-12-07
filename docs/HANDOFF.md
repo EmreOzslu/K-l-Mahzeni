@@ -173,3 +173,11 @@ Claude artifact'e erişim varsa (slug `e823433c-f1fd-4188-b391-482b9deb0034`, `s
 - `99zzz_tex13`: eşya, düşman/NPC gövdesi (iskelet türüne göre), silah, su dokuları.
 - `99zzz_fx13`: `assets/fx13` sprite'ları — kan (vuruş + yer lekesi), mermi çekirdeği (elemente göre), patlama (renk tonuna göre), rün çemberi (büyü), donma/şok/tutuşma katmanı, donmuş ölümde kırılma. Ayarlar → "Efekt dokuları".
 - Kaynak sayfaların kareleri ~200 px: bu yüzden zemin ana katmanı olarak değil, leke/ikincil olarak kullanılır.
+
+## Alfa 1.3 · Yükseliş Yolları (`99zzzzzz_yol18.js`)
+- Veri: `YOLD18[sınıf][0..5]` (ad, renk, element, beceri, SA_ARCH kombosu, açıklama, imza türü, eşya, ana hasar anahtarı); İngilizce `YEN18`. Yol 1 → ilah 3/4, yol 2 → ilah 5/6. Kartlar `assets/ui/paths/<sınıf>_<n>.webp` (`tools/slice_paths.py` 4 sayfadan keser).
+- Kayıt `P.yol18={a,g,q,qg,c}`; beceriler `SKILLS['y18_<sınıf>_<n>']` (a:'yol18'), `yolSync18()` sınıf listesine yalnız seçili olanları koyar. Eşyalar `BUNI` 'y18_…' (yalnız görev ödülü/patron düşüşü).
+- Aura: oyuncuda tek halka(+ilahta ikinci halka, taç, hâle) kalıcı ağ; online `netLook().yc/yg` → `netBuildRemote` sarmalayıcısı. `vfxLv10` sarmalayıcısı: Sv<50 ≤ .85, yol 1.1, ilah 1.45; Sv<50 `shake` ×.75.
+- Seçim penceresi 1,5 sn'lik denetimle güvenli anda (kasaba ya da 12 m'de düşman yok) bir kez açılır; Gelişim → Yükseliş'ten de seçilir. Sıfırlama altınla (`yolRsCost18`).
+- Görünüm: `eqLook` sarmalayıcısı pelerin/omuzluk/kemer/gövdeyi yol rengine çeker, ilahta miğfer boynuzlu + yol renginde parlar (rig kurulurken; kare maliyeti 0). İmza hareketleri `yolMove18` (yüksel-çakıl, gölge sıçrayışı, girdap, kan girdabı, dalga) yalnız `after()` zamanlayıcılarıyla.
+- FPS: taç + hâle tek ağ (oyuncu 3, uzak ilah 2 çizim çağrısı). `yolLite18()` (LOW ya da FGOV ≥ 2) ikinci halkayı ve final sütunlarını keser. Stres ölçümü (yazılım çizici): ilah + 3 ilah auralı uzak oyuncu + 3 sn'de bir nihai → zindan 221 / kale 369 çağrı. 3 uzak oyuncunun kendisi ~+120 çağrı getirir (oyunun mevcut maliyeti); 4 kişilik partide zindan bütçesi dar.

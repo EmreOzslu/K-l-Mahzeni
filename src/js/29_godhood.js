@@ -24,7 +24,7 @@ function godVisuals(){const r=P.rig;if(!r)return;const d=GOD.dv;
 function godAscend(){hitstop(.8);shake(1.3);sfx('myth');sfx('vo_boss');const f=document.createElement('div');f.className='godflash';document.body.appendChild(f);setTimeout(()=>f.remove(),1600);
  bigMsg(GOD.dv>=3?'TANRI FORMU':GOD.dv>=2?'YARI TANRI':'TANRISAL KIVILCIM','#fff4d0');for(let i=0;i<10;i++)after(i*.08,()=>{ringFx(P.x,P.z,i%2?0xffffff:0xff3a1a,.3,2+i*1.2,.6);sparks(P.x,1.2,P.z,[[1,.95,.8],[1,.4,.1]],18,8,.7,.2,0);});
  after(.3,()=>{const s=uS();if(s&&Z&&Z.kind!=='town')hitArea(P.x,P.z,9,s,8,{kb:12});});}
-XTICK.push(dt=>{if(!P||!P.rig)return;const m=gCount(5),d=gCount(6);const sig=m+'|'+d+'|'+(P.rig&&P.rig.root.uuid);if(sig!==GOD.sig){const up=d>GOD.dv;GOD.my=m;GOD.dv=d;GOD.sig=sig;godVisuals();if(up&&GOD.inited)godAscend();GOD.inited=1;}
+XTICK.push(dt=>{if(!P||!P.rig)return;/* fps25: imza denetimi 4/sn (her karede dize üretmez) */GOD._t=(GOD._t||0)-dt;if(GOD._t<=0||GOD._rig!==P.rig){GOD._t=.25;GOD._rig=P.rig;const m=gCount(5),d=gCount(6);const sig=m+'|'+d+'|'+(P.rig&&P.rig.root.uuid);if(sig!==GOD.sig){const up=d>GOD.dv;GOD.my=m;GOD.dv=d;GOD.sig=sig;godVisuals();if(up&&GOD.inited)godAscend();GOD.inited=1;}}
  const T=performance.now()/1000,d2=GOD.dv;
  /* yükselme + kanat çırpışı + hale dönüşü */
  if(d2>=3&&!P.riding&&P.rig){P.rig.root.position.y=.28+Math.sin(T*2)*.08;}
