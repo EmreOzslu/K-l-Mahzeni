@@ -30,3 +30,8 @@ Modüller: `src/js/x/76_faz1.js` … `80_faz5.js`, stiller `src/css/76_faz1.css`
 7. Parti: tek başına oda 5 dk sonra kapanıyor; kopunca en çok 3 deneme.
 8. Geçit Taşı → Rekabet → Paylaşım kartı iniyor/paylaşılıyor.
 9. `?prof` ile 10 sn ölçüm (kale + zindan); ≥58 FPS ve ≤3 uzun kare.
+
+## Ek tur (HUD referansı)
+- Yapıldı: menü simgesi (SVG), saat hapı küçük/saydam, kompakt diyalog, sınıf seçimi tüm boy + 3/4 açı, yatay mobilde ince Can/Ruh kümesi (etiket + sayı + 4 px çubuk).
+- Bilerek değişmedi: iksirler sağ altta kaldı (başparmak erişimi; BT77 ile taşınabilir).
+- Hâlâ yapılmadı: 3D karakter vitrini (envanter), Yol/Uyanış iç içe ipuçları, malzeme gerçekçiliği, dört ayaklı yürüyüş, liman sinematiği, el yapımı odalar, kaos kapısı, kırılabilir sütunlar, meydan/bina büyütme.
