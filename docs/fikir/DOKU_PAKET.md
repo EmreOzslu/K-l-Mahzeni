@@ -211,11 +211,11 @@ Her partiye aynı başlangıç resmini ver (bir kez üretilmiş "stil referansı
 - **Sıra:** önce 40 temel × 1 varyant (40 paket) üret, oyunda dene, stili onayla. Sonra kalan varyantları üret. Böylece stil bozuksa 600'lük ürün boşa gitmez.
 
 ## 4 · Teknik kurallar (kabul ölçütleri)
-1. **Dikişsizlik:** dört kenar ve köşeler eşleşmeli. Üretim sonrası kontrol: dokuyu 2×2 döşeyip göz kontrolü (`tools/` altında bu kontrol henüz yok; eklenecek).
+1. **Dikişsizlik:** dört kenar ve köşeler eşleşmeli. Üretim sonrası kontrol: `python3 tools/texpack.py denetle` (dikiş puanı, ✘ belirgin / ? sınırda) ve `onizle AD` (2×2 döşeme); dikişli doku `onar AD --yaz` ile en az hata kesimiyle dikişsizleşir (sw.js önbellek listesi kendiliğinden güncellenir).
 2. **Gölge ve ışık yok** (albedo). Gölge gerçek ışıkla oyunda oluşur; boyanmış gölge çift karartma yapar.
 3. **Çözünürlük:** 1024². Mobilde 512 kullanılabilir; kalite governor `TX12.q` ile küçültme zaten var.
 4. **Dosya boyutu:** webp, albedo başına hedef ≤ 150 KB. 600 paket × 3 harita ≈ 1800 dosya; toplam hedef ≤ 150 MB (asset klasörü ve paket boyutu için). Bu sınır aşılırsa `TX12` ile düşük kademe.
-5. **Normal haritası:** yükseklikten türetilir. Bu adım için repoda araç yok; `tools/` altında eklenecek (ayrı görev). Modelin doğrudan normal üretmesi tutarsız olabilir, kullanma.
+5. **Normal haritası:** yükseklikten türetilir: `python3 tools/texpack.py yap KLASÖR` (yükseklik yoksa renkten; sarmalı Sobel, dikişsiz; pürüzlülük de türetilir; webp kalitesi KB hedefine göre). Modelin doğrudan normal üretmesi tutarsız olabilir, kullanma.
 6. **Telif ve lisans:** üretilen dokular AI çıktısıdır. Kullanılan modelin ticari kullanım şartları kontrol edilmeli ve `assets/CREDITS.md`'ye model adı ile şart yazılmalı. Bu kontrol henüz yapılmadı.
 7. **Gerçek cihaz:** doku kalitesi ve performansı gerçek cihazda ölçülmedi.
 
