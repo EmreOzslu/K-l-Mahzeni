@@ -316,3 +316,4 @@
 | `x/99_donat.js` | V6-07 · Aksesuar bağlantı noktaları (soket) ve donatı | 7 |
 | `x/99_patron.js` | V6-11 · Patron aksesuar sistemi | 16 |
 | `x/100_deri.js` | DR100 · Emre'nin deri atlaslarından türetilen döşenebilir deri (tools/deri.py, assets/tex/nc_skin_e0..e3) | 2 |
+| `x/101_malzeme.js` | V6-08 · Malzeme seti ve yıpranma (N05 · Anayasa adım 4) | 6 |
