@@ -50,13 +50,13 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 
 | Kod | Yapılmayan | Kabul ölçütü | Eşleşen V | Durum · denemeler |
 |---|---|---|---|---|
-| N01 | HUD'u tasarım ekranlarına (`docs/tasarim/`) birebir dizmek | 7 ekran (`tools/hud.py`) tasarımla karşılaştırıldı, çakışma 0 | V3-19 | ⬜ |
-| N02 | Demirci, envanter, ayarlar, ana menü panellerini tasarıma göre dizmek | 4 panel `docs/tasarim/png/` ile örtüşür | V3-06 | ⬜ |
+| N01 | HUD'u tasarım ekranlarına (`docs/tasarim/`) birebir dizmek | 7 ekran (`tools/hud.py`) tasarımla karşılaştırıldı, çakışma 0 | V3-19 | ✅ dikey patron/etki çubukları ayrıldı, Kademe pirinç rozeti, dinlenen çubuk halkası, dokunmatiğe özel öğretici ipuçları (TR/EN); hud.py 7 görünüm kalıcı 0; cihazda ölçülmedi |
+| N02 | Demirci, envanter, ayarlar, ana menü panellerini tasarıma göre dizmek | 4 panel `docs/tasarim/png/` ile örtüşür | V3-06 | ✅ elmas amblemli başlık + turkuaz alt başlık, pirinç köşe gönyeleri, bölmeli sekme grubu, ayarlar "etiket solda · seçici sağda" (geç eklenen ve .list satırları dahil), paletten taşan mavi kutular kül-kahveye, keskin kart köşeleri, ana menüde birincil Devam kartı, çanta altın çipi başlıkla aynı ölçek; masaüstü + mobil dikey/yatay görüntüyle doğrulandı; cihazda ölçülmedi |
 | N03 | Envanterin yanında karakterin 3B vitrini | Envanterde dönen karakter, mobilde ≤ 1 çizim çağrısı ek | yeni | ⬜ |
 | N04 | Yol / Uyanış ekranında iç içe ipuçları | Her kartta bir sonraki adım görünür | yeni | ⬜ |
-| N05 | Malzeme gerçekçiliği (metal, deri, kumaş yansımaları) | Seçilen 5 eşyada tasarım görseliyle yakın; FPS kapısı geçer | **V6-08** (V1-10 doku hattı) | ⬜ |
-| N06 | Dört ayaklı yaratıkların yürüyüşü | 3 dört ayaklı düşman klip yürüyüşü, prosedürel değil | **V6-12** (ya da V1-03 dış klip) | ⬜ |
-| N07 | Yüz canlılığı: göz kırpma, bakış | Karakter ve NPC'lerde göz kırpma döngüsü, kare maliyeti ölçülü | **V6-05** | ⬜ |
+| N05 | Malzeme gerçekçiliği (metal, deri, kumaş yansımaları) | Seçilen 5 eşyada tasarım görseliyle yakın; FPS kapısı geçer | **V6-08** (V1-10 doku hattı) | ✅ V6-08 ile kapandı; cihazda ölçülmedi |
+| N06 | Dört ayaklı yaratıkların yürüyüşü | 3 dört ayaklı düşman klip yürüyüşü, prosedürel değil | **V6-12** (ya da V1-03 dış klip) | 🟡 V6-12 ile yürüyüş iyileşti ama prosedürel; dış klip V1-03'e bağlı |
+| N07 | Yüz canlılığı: göz kırpma, bakış | Karakter ve NPC'lerde göz kırpma döngüsü, kare maliyeti ölçülü | **V6-05** | ✅ V6-05 ile kapandı; cihazda ölçülmedi |
 | N08 | Liman sinematiği ve rehberli yürüyüş | Giriş sinematiğinde liman sahnesi; yürüyüş sırasında kamera rehberi | V1-20 (kısmi) | ⬜ |
 | N09 | Zindanda el yapımı odalar | En az 5 elle kurulmuş oda şablonu, prosedürel dizilime girer | V1-08 (kısmi) | ⬜ |
 | N10 | Kaos kapısının yeniden tasarımı | Kapı görsel ve işlevsel olarak yeni; eski kapı kaldırılmış | yeni | ⬜ |

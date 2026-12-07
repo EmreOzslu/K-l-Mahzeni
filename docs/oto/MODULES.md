@@ -223,7 +223,7 @@
 | `99zzzzzzzzzz_net18.js` | Alfa 1.8 · AĞ AKICILIĞI: uzak oyuncular ve düşmanlar oyunun kendi parçası gibi aksın | 5 |
 | `99zzzzzzzzzz_pose24.js` | POSE24 · Karakter yan yatma koruması | 2 |
 | `99zzzzzzzzzzz_cmb25.js` | CMB25 · Part 3 (dövüş ve build derinliği) | 18 |
-| `99zzzzzzzzzzz_cnt25.js` | CNT25 · Part 4 (içerik, endgame, dünya) | 27 |
+| `99zzzzzzzzzzz_cnt25.js` | CNT25 · Part 4 (içerik, endgame, dünya) | 28 |
 | `99zzzzzzzzzzz_net25.js` | NET25 · Part 5 (online / altyapı) | 12 |
 | `99zzzzzzzzzzz_prf25.js` | PRF25 · Part 1 (FPS ve ölçüm) | 8 |
 | `99zzzzzzzzzzz_rk18.js` | Alfa 1.8 · DERİNLİK İTİBARI: "o adam o kadar derine inmiş" hissi | 18 |
@@ -321,3 +321,5 @@
 | `x/103_dort.js` | V6-12 · Dört ayaklı beden ve yürüyüş (N06 · Anayasa adım 5) | 19 |
 | `x/104_anatomi.js` | V6-13 · Anatomi sekmesi ve beden kontrol listesi (Beden Anayasası adım 6) | 29 |
 | `x/105_kahraman.js` | V6-14 · Kahramana Beden Anayasası: biçim, bağlantı noktası, bakış, birleştirme (8 sınıf) | 11 |
+| `x/106_hudmob.js` | N01 · Mobil HUD durum sınıfları. CSS'te :has([style*=…]) kullanmak, oyunun her karede değiştirdiği | 0 |
+| `x/107_panel.js` | N02 · Paneller tasarım diline (docs/tasarim: envanter, demirci, ayarlar, ana menü) uyarlandı. | 2 |
