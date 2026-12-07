@@ -32,7 +32,7 @@ function imzaDef37(cls,a){const PI=Math.PI,{box,cyl,cone,sph,tor}=G37;const LR=[
   a('C',cyl(.17,.21,.09,10),dk,[0,.76,0]);
   a('P',box(.32,.22,.03),st,[0,-.2,.23],[-.1,0,0]);a('P',box(.32,.22,.03),st,[0,-.2,-.22],[.1,0,0]);for(const s of[-1,1])a('P',box(.03,.2,.2),st,[s*.25,-.18,0],[0,0,s*.1]);
   for(const[k,s]of LR){a('F'+k,cyl(.1,.11,.18,8),dk,[0,-.2,0]);for(const y of[-.15,-.25])a('F'+k,cone(.03,.11,5),st,[s*.12,y,0],[0,0,-s*PI/2]);}
-  for(const[k]of LR){a('S'+k,box(.2,.08,.3),st,[0,-.33,.05]);a('S'+k,sph(.08,8,6),st,[0,.02,.12]);}
+  for(const[k]of LR){/* çizme kapağı ayak boyunu aşmaz (V6-09: 30 cm kutu diz bükülünce zemine giriyordu) */a('S'+k,box(.17,.07,.2),st,[0,-.3,.045]);a('S'+k,sph(.08,8,6),st,[0,.02,.12]);}
   a('P',cyl(.01,.01,.15,4),dk,[.25,-.12,.1]);a('P',box(.09,.11,.09),dk,[.25,-.25,.1]);a('P',box(.06,.07,.095),em,[.25,-.25,.1],0,1);break;}
  case'cadi':{const bl=0x24305a,sv=0xc8d0e0,ic=0x8ad8ff,cu=0xc07040,vi=0x9a7aff,hr=0xe0dcd4;
   a('H',cyl(.36,.36,.03,16),bl,[0,.2,0]);a('H',cone(.2,.55,10),bl,[0,.47,-.04],[-.25,0,0]);a('H',cone(.07,.2,6),bl,[0,.76,-.16],[-1,0,0]);a('H',tor(.2,.02,4,16),sv,[0,.23,0],[PI/2,0,0]);

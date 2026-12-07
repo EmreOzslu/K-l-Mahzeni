@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Zemin teması:** ayak hizası (kalça yüksekliği düzeltmesi) + örneklenmiş tek temas gölgesi

@@ -27,7 +27,7 @@ BUTCE = {'kahraman': (64, 55000), 'npc': (14, 6000), 'dusman': (8, 3000), 'patro
 AYAK = 4  # cm
 
 MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3();
- window.BD6=function(root){try{LOD99.off=1;for(const r of FPS17.rigs)if(r&&r.lod99){r.root.visible=true;r.lod99=0;}}catch(e){}const camL=camera.layers,rv=root.visible;root.visible=true;root.updateMatrixWorld(true);
+ window.BD6=function(root){try{LOD99.off=1;for(const r of FPS17.rigs)if(r&&r.lod99){r.root.visible=true;r.lod99=0;}}catch(e){}const camL=camera.layers,rv=root.visible;root.visible=true;/* ayak teması (x/99_canli plant99) yakında her kare çalışır; ölçüm yakın görünümü ölçer */try{const R=FPS17.rigs.find(x=>x.root===root);if(R&&typeof plant99==='function'&&R.fp99!==0)plant99(R,5,false);}catch(e){}root.updateMatrixWorld(true);
  let dc=0,tri=0,parts=0,prim=0,acc=0,glb=0;const bb=new THREE.Box3(),tb=new THREE.Box3();let any=false;
  root.traverseVisible(o=>{if(!o.isMesh||!o.geometry)return;const g=o.geometry,drawn=o.layers.test(camL);
   const nm=Array.isArray(o.material)?o.material.length:1,pa=g.attributes&&g.attributes.position,pc=pa?pa.count:0;
@@ -39,9 +39,9 @@ MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3
   if(!(o.isSkinnedMesh&&o.userData&&o.userData.sk17)){parts++;if(o.isSkinnedMesh)glb++;if(/^(Box|Cylinder|Capsule)(Buffer)?Geometry$/.test(g.type))prim++;if(o.userData&&o.userData.acc&&!o.userData.sock)acc++;}
   if(!drawn||!pa)return;const m=o.material&&(Array.isArray(o.material)?o.material[0]:o.material);if(m&&m.transparent&&m.opacity<.35)return;
   if(o.isSkinnedMesh){const st=Math.max(1,Math.floor(pc/600));for(let i=0;i<pc;i+=st){V.fromBufferAttribute(pa,i);o.boneTransform(i,V);V.applyMatrix4(o.matrixWorld);bb.expandByPoint(V);}any=true;return;}
-  if(!g.boundingBox)g.computeBoundingBox();tb.copy(g.boundingBox).applyMatrix4(o.matrixWorld);bb.union(tb);any=true;});
+  /* döndürülmüş parçanın sınır kutusu köşeleri ayağı olduğundan aşağıda gösterir: köşe noktaları örneklenir */if(o.isInstancedMesh){if(!g.boundingBox)g.computeBoundingBox();tb.copy(g.boundingBox).applyMatrix4(o.matrixWorld);bb.union(tb);any=true;return;}const st=Math.max(1,Math.floor(pc/800));for(let i=0;i<pc;i+=st){V.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);bb.expandByPoint(V);}any=true;});
  root.visible=rv;const p=root.getWorldPosition(W),gy=(typeof gY10==='function'?gY10(p.x,p.z):0);
- return {dc,tri,parts,prim,glb,acc,ayak:any?Math.round((bb.min.y-gy)*100):null,boy:any?Math.round((bb.max.y-bb.min.y)*100)/100:null};};}return 1})()"""
+ /* ayak: en alt nokta − kök (model/kalça hatası); kok: kök − arazi (gömülen kök; iskele/basamak üstü pozitif olur, kusur sayılmaz) */return {dc,tri,parts,prim,glb,acc,ayak:any?Math.round((bb.min.y-p.y)*100):null,kok:Math.round((p.y-gy)*100),boy:any?Math.round((bb.max.y-bb.min.y)*100)/100:null};};}return 1})()"""
 
 
 def serve():
@@ -74,6 +74,8 @@ async def olc():
         await pg.evaluate("()=>document.querySelector('#cGo').click()")
         await pg.wait_for_timeout(6000)
         await ev(clean)
+        await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()")  # açılış sineması kahramanı ata/tekneye bindirir
+        await pg.wait_for_timeout(1500)
         await ev(MEAS)
         rows = []
         town = await ev("""(()=>{const R=[];R.push(['kahraman','kahraman ('+P.cls+')',BD6(P.rig.root)]);
@@ -92,13 +94,13 @@ async def olc():
         for tur in (0, 1):
           for i in range(0, len(batches), 12):
               chunk = batches[i:i + 12]
-              js = "(()=>{const C=%s;window.BD6S=[];C.forEach((c,j)=>{const a=j*0.52,r=30;const e=spawnEnemy(Z,c[1],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r,0,c[2]?{boss:1}:{});if(e){e.bd6=1;e.stun=99;BD6S.push([c[0],c[1],e]);}});return BD6S.length})()" % json.dumps(chunk)
+              js = "(()=>{const C=%s;window.BD6S=[];if(!window.BD6P){/* düz ve açık zemin noktaları: duvar/eğim/basamak üstünde ayak ölçümü yanıltır */const L=[],f=(x,z)=>{const g=gY10(x,z);for(const[dx,dz]of[[.7,0],[-.7,0],[0,.7],[0,-.7]])if(Math.abs(gY10(x+dx,z+dz)-g)>.02)return false;return !blocked(x,z,.9);};for(let z=1;z<Z.H-1;z++)for(let x=1;x<Z.W-1;x++){const X=x+.5,Zz=z+.5;if(Math.hypot(X-P.x,Zz-P.z)<14||!f(X,Zz))continue;if(L.every(p=>Math.hypot(p[0]-X,p[1]-Zz)>3.5))L.push([X,Zz]);}window.BD6P=L;}C.forEach((c,j)=>{const q=BD6P[j%%BD6P.length]||[P.x+30,P.z];const e=spawnEnemy(Z,c[1],q[0],q[1],0,c[2]?{boss:1}:{});if(e){e.bd6=1;e.stun=99;BD6S.push([c[0],c[1],e]);}});return BD6S.length})()" % json.dumps(chunk)
               await ev(js)
               for _ in range(30):  # doğuş (yerden yükselme) bitene kadar
                   await pg.wait_for_timeout(700)
                   if await ev("(()=>BD6S.every(([,,e])=>e.rig.root.position.y>=gY10(e.rig.root.position.x,e.rig.root.position.z)-.01))()"):
                       break
-              await pg.wait_for_timeout(600)
+              await pg.wait_for_timeout(3000)  # kök zemine çıksa da gövde (kalça) doğuş yükselişini birkaç saniye daha sürdürür
               part = await ev("(()=>{const R=BD6S.map(([c,t,e])=>[c,t,BD6(e.rig.root)]);for(const[,,e]of BD6S){e.dead=true;try{Z.group.remove(e.rig.root)}catch(x){}const k=Z.enemies.indexOf(e);if(k>=0)Z.enemies.splice(k,1);}BD6S=[];return R})()")
               if tur: rows += part
         await b.close()
@@ -187,7 +189,7 @@ def asim(cat, m):
 
 
 def ayak_kusur(m):
-    return m['ayak'] is not None and abs(m['ayak']) > AYAK
+    return (m['ayak'] is not None and abs(m['ayak']) > AYAK) or (m.get('kok') is not None and m['kok'] < -AYAK)
 
 
 def rapor(rows):
@@ -222,6 +224,9 @@ def main():
         t[0] += 1; t[1] += asim(c, m); t[2] += ayak_kusur(m); t[3] += m['prim']; t[4] += m['dc']
     for c, (n, a, f, pr, dc) in tot.items():
         print(renk(f'{c:9s} {n:3d} örnek · bütçe dışı {a:3d} · ayak kusuru {f:3d} · ort. kutu {pr / n:5.1f} · ort. çç {dc / n:4.1f}', a > 0))
+    if '--ayak' in sys.argv:  # yalnız ayak kusurlu satırlar (cm: en alt nokta − zemin)
+        for c, nm, m in rows:
+            if ayak_kusur(m): print(f'  {c:8s} {nm:34s} ayak {m["ayak"]} cm · kök {m.get("kok")} cm · boy {m["boy"]}')
     if '--taban' in sys.argv:
         json.dump({nm: m for c, nm, m in rows}, open(TABAN, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         open(RAPOR, 'w', encoding='utf-8').write(rapor(rows))
