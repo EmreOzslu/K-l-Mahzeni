@@ -15023,7 +15023,7 @@ setTimeout(()=>{if(accOn()&&accReady())accSync();},1200);
  <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">${typeof KMLBL!=='undefined'?KMLBL.toLocaleUpperCase('tr-TR'):''}</div>`;
  if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Kül Mahzeni</h1>';
  const m=wrap.querySelector('.fr5m');const item=(b,ic,sub)=>{b.classList.add('fr5i');b.dataset.ic=ic;if(sub)b.dataset.sub=sub;m.appendChild(b);};
- item(cont,'▶');item(nw,'✦','Yedi sınıftan birini seç');item(sl,'❖','Tüm karakterlerin');
+ item(cont,'▶');item(nw,'✦','Sekiz sınıftan birini seç');item(sl,'❖','Tüm karakterlerin');
  const ab=document.createElement('button');ab.className='btn';ab.id='bAcc';ab.textContent='Hesap';item(ab,'☁','Kayıtların her cihazda');ab.onclick=()=>accOpen();
  box.style.display='none';st.appendChild(wrap);
  const acc=document.createElement('div');acc.id='accO';acc.className='hide';document.body.appendChild(acc);
@@ -18137,7 +18137,7 @@ const EN12D={
   'Karakter değiştir':'Change character','Kayıt kodu':'Save code','Dışa aktar':'Export','İçe aktar':'Import','Otomatik toplama':'Auto pickup','Kaydı sil ve baştan başla':'Delete save and restart','Normalleri sök':'Salvage normals','Büyülüleri sök':'Salvage magics','Nadirleri sök':'Salvage rares','Sök':'Salvage','Nadir':'Rare',
   'Üret':'Craft','En üst seviye.':'Max level.','Kes':'Cut','İşle':'Apply','Haritayı aç':'Open map','Emin misin?':'Are you sure?','Akıllı kuşan':'Smart equip','Geri':'Back','‹ Geri':'‹ Back','Oda kur':'Host room','Odaya katıl':'Join room','ODA KODU':'ROOM CODE','Paylaş':'Share','Bağla':'Connect','Bekleniyor…':'Waiting…',
   'Partiden ayrıl':'Leave party','Oda bağlantısı koptu':'Room connection lost','Sonsuz iniş':'Endless descent','Rünler':'Runes','Hazine Goblini':'Treasure Goblin','Unvan':'Title','Pelerin':'Cloak','Kül Kuyusu':'Ash Well','Yol göster':'Guide','TAMAM':'OK','Kabul':'Accept','Anlaşıldı':'Got it','Uygula':'Apply',
-  'Öldün':'You died','Kontrol noktası':'Checkpoint',"Kül Kalesi'nde diril":'Respawn at Ash Keep','Bölüm başında diril':'Respawn at section start','Yükleniyor…':'Loading…','Kayıt slotları':'Save slots','Kayıt Slotları':'Save Slots','Karakterini Yarat':'Create your character','Sınıfını seç':'Choose your class',
+  'Öldün':'You died','Kontrol noktası':'Checkpoint',"Kül Kalesi'nde diril":'Respawn at Ash Keep','Bölüm başında diril':'Respawn at section start','Yükleniyor…':'Loading…','Kayıt slotları':'Save slots','Kayıt Slotları':'Save Slots','Karakterini Yarat':'Create your character','Sekiz sınıftan birini seç':'Choose one of eight classes','Sınıfını seç':'Choose your class',
   'Karakterinin adı':"Your character's name",'Pelerin rengi':'Cloak color','⚔ Maceraya başla':'⚔ Begin adventure','Çanta':'Bag','Ekipman':'Equipment','Takı':'Jewelry','Taş':'Gems','Profiller':'Profiles','Tümü':'All','Normal':'Normal','Büyülü':'Magic','Efsanevi+':'Legendary+','Sırala ':'Sort ',
   'Nadirlik':'Rarity','Uygunluk':'Fit','Yuva':'Slot','Seviye':'Level','Miğfer':'Helm','Kolye':'Amulet','Silah':'Weapon','Zırh':'Armor','Yüzük':'Ring','Eldiven':'Gloves','Kemer':'Belt','Çizme':'Boots','Kasaba turu':'Town tour','Ayarlar':'Settings','Açık':'On','Kapalı':'Off','Otomatik':'Auto',
   'Hep':'Always','Düşük':'Low','Orta':'Medium','Yüksek':'High','Küçük':'Small','Büyük':'Large','Az':'Low','Çizim ikonlar':'Painted icons','Hasar sayıları':'Damage numbers','Klasik can/mana çubuğu':'Classic health/mana bar','Yazı boyutu':'Text size','Dokunmatik düğme boyutu':'Touch button size',
