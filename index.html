@@ -1814,6 +1814,116 @@ table.sk14{width:100%;font-size:12px;border-collapse:collapse}table.sk14 tr:firs
 .y18c img{position:relative;inset:auto;height:auto;aspect-ratio:2/3;max-height:52vh;width:100%;object-fit:cover;display:block}
 .y18c .y18t{position:relative;background:rgba(10,7,4,.97);padding:8px 8px 10px}
 
+/* x109 · N15 okunaklı küçük yazı + V3-14 renk körü paletleri (src/js/x/109_okunur.js) */
+:root{--fs109:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,'Noto Sans Symbols 2',sans-serif}
+/* 1) N15: etkin boyu ≤9 px kalan kümeler (tools/okunur.py ile bulundu). Başlıklar Cinzel kalır. */
+body.ok109 :is(small,#lootlog,#lootlog *,#tl77,#tl77 *,#ml17,#ml17 *,#xhud2 small,#pst10 b,.dia>b,.cd>small,#labels .lbl,#labels .lbl *,#ctx,#pGold,#dlg>b,#gl14,#gl14 *,body.mob #bbA,body.mob #bbA *,.ihint,.tip0,.tip0 *),
+body.ok109.mob :is(#panel,.modal,#dlg,#msgs,#ntm10,#ntc10,#reh96,#xtip,#tip) :where(*:not(h1,h2,h3,h4,h1 *,h2 *,h3 *,h4 *,#pTitle,#pTitle *,code,pre,kbd,svg,svg *)){
+ --ft76:var(--fs109);--fb76:var(--fs109);font-family:var(--fs109)!important;letter-spacing:.01em}
+body.ok109 :is(#tl77,#pst10 b,#ml17,#xhud2 small,.cd>small){font-variant-numeric:tabular-nums;font-weight:600}
+body.ok109.mob :is(#panel,.modal,#dlg) :where(.btn,button){font-weight:600}
+
+/* 2) V3-14 paletler. Döteranopi: Okabe–Ito (a11y12 ile aynı taban), iyileşme mavi */
+body.cb12.cb109deu{--r0:#e8e8e8;--r1:#56b4e9;--r2:#f0e442;--r3:#e69f00;--r4:#cc79a7;--r5:#00d0b0}
+/* Protanopi: kırmızı koyu görünür → turuncu/sarı ağırlık, can çubuğu parlak turuncu */
+body.cb12.cb109pro{--r0:#ececec;--r1:#4fa8ff;--r2:#f5e050;--r3:#ffb000;--r4:#d78ad0;--r5:#2ad8e0}
+body.cb109pro #pst10 .hp i{background:linear-gradient(180deg,#ffa040,#a85a10)!important}
+/* Tritanopi: mavi/sarı karışır → kırmızı/camgöbeği/pembe ekseni; mana camgöbeği */
+body.cb12.cb109tri{--r0:#f0f0f0;--r1:#20c8d8;--r2:#ff9fb4;--r3:#ff5a3a;--r4:#e8e8a0;--r5:#00e0a0}
+body.cb109tri #pst10 .mp i{background:#20b8c8!important;opacity:.9}
+body.cb109deu #pst10 .hp i{background:linear-gradient(180deg,#ff7a2a,#9a3a08)!important}
+
+/* x110 · V3-07 efekt yoğunluğu + sarsıntı kaydırıcıları (src/js/x/110_efekt.js) */
+.fx110{display:flex;align-items:center;gap:10px}
+.fx110 input[type=range]{flex:1;max-width:220px;min-height:28px;accent-color:var(--gold1,#D4BA8A)}
+.fx110 b{min-width:62px;color:var(--gold1,#D4BA8A)}
+/* 56_flow'un eski sarsıntı düğmeleri: tek kontrol kalsın */
+#pBody .row:has(>[data-flw^="shk:"]){display:none!important}
+
+/* x111 · N18: İngilizce sekme adları daha uzun → masaüstünde sekme satırı taşmak yerine ikinci satıra iner (mobilde kaydırma kalır) */
+body:not(.mob) #panel #pTabs{flex-wrap:wrap!important;row-gap:4px;overflow-x:visible!important;max-width:100%}
+
+/* x112 · N04 Yol & Uyanış iç içe ipuçları (src/js/x/112_yolipucu.js) */
+.y18c .nx112{position:relative;z-index:2;display:block;margin:0 4px 4px;padding:2px 5px;border-radius:3px;background:rgba(10,7,4,.82);
+ font-size:10px;line-height:1.25;color:#e8d8b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;box-shadow:inset 0 0 0 1px rgba(212,186,138,.25)}
+.y18c .nx112.nx{color:#7fe0ff;box-shadow:inset 0 0 0 1px rgba(127,224,255,.4)}
+.y18c .nx112.ok{color:#9fe0a0}
+.y18c .nx112.off{color:#8a7a6a}
+.y18c.sel112{outline:2px solid var(--c,#D4BA8A);outline-offset:1px}
+.k19c .nx112{display:block;font-size:11px;color:#7fe0ff;margin-top:2px}
+.nx112d{margin-top:8px}
+.nx112d ol{list-style:none;margin:6px 0 2px;padding:0}
+.nx112d li{padding:3px 0;color:#a89880;font-size:12.5px}
+.nx112d li.ok{color:#9fe0a0}.nx112d li.cur{color:#ffe0a8}
+.nx112s{margin:3px 0 2px 16px;padding:4px 8px;border-left:2px solid #7fe0ff;color:#d8e8f0;font-size:12px;line-height:1.35}
+.nx112h{display:block;color:#8a7a5a;margin-top:4px}
+
+/* x113 · V3-10 ekran kenarı yön okları (src/js/x/113_okyon.js) */
+#eo113{position:fixed;left:0;top:0;width:0;height:0;z-index:6;pointer-events:none}
+.eo113{position:absolute;left:-17px;top:-17px;width:34px;height:34px;pointer-events:none;will-change:transform}
+.eo113 i{position:absolute;inset:0}
+.eo113 i::after{content:'';position:absolute;right:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid var(--eo,#ffe0a8);filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.eo113 b{position:absolute;inset:3px;display:grid;place-items:center;border-radius:50%;background:rgba(12,9,6,.78);box-shadow:inset 0 0 0 1.5px var(--eo,#ffe0a8),0 0 8px rgba(0,0,0,.7);
+ color:var(--eo,#ffe0a8);font:700 15px/1 system-ui,sans-serif}
+.eo113.boss{--eo:#ff6a4a}.eo113.elite{--eo:#ffd36a}.eo113.goal{--eo:#7fe0ff}
+.eo113.boss b{animation:eo113p 1.2s ease-in-out infinite}
+@keyframes eo113p{50%{box-shadow:inset 0 0 0 1.5px var(--eo),0 0 14px rgba(255,90,60,.7)}}
+body.mob .eo113{transform-origin:0 0}
+
+/* x114 · V3-11 büyük harita katmanı (src/js/x/114_harita.js) */
+#map114{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(4,3,2,.55);touch-action:none}
+#map114.on{display:grid}
+.m114{background:var(--panel,rgba(18,16,14,.96));border:1px solid var(--line,#3D3731);border-radius:4px;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+.m114h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.m114h b{color:var(--gold1,#D4BA8A);letter-spacing:.06em}.m114h small{flex:1;color:#a89880}
+.m114 canvas{display:block;border-radius:3px;cursor:crosshair;box-shadow:inset 0 0 0 1px #2a211a}
+.m114f{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+#mmc{cursor:zoom-in}
+body.map114 #mmw{opacity:.35}
+#map114:not(.pad) [data-m114="go"]{display:none}
+
+/* x115 · V3-12 görev takibi (src/js/x/115_takip.js); #xqt tabanı style.css 786–790 */
+#xqt [data-tk115]{cursor:pointer;border-radius:4px;transition:background .15s}
+#xqt [data-tk115]:hover,#xqt [data-tk115].hit{background:rgba(127,224,255,.12)}
+#xqt .tk115.g{color:#7fe0ff}
+#xqt .tk115.g small{color:#7fe0ff}
+/* mobil: eski "gizli" kuralı yerine küçük, haritanın altında 3 satır */
+body.mob #xqt{display:block!important;width:150px;padding:4px 6px;font-size:10px;transform:none;opacity:.88}
+body.mob #xqt>div{margin-top:3px;padding-bottom:3px}
+body.mob #xqt b{font-size:9.5px}
+body.mob.port #xqt{top:calc(var(--st) + 168px)}
+/* küçük yatay telefon: yer yok (beceri sütunu) → eskisi gibi gizli; aynı satırlar büyük haritada (x114 .m114t) */
+@media (max-height:500px){body.mob #xqt{display:none!important}}
+.m114t{display:none}
+@media (max-height:500px){.m114t{display:block;max-width:100%}}
+.m114t>div{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;margin-bottom:3px;border:1px solid #2c241e;border-radius:2px;color:#e0ccaa;font-size:12px;cursor:pointer}
+.m114t>div.g{color:#7fe0ff}.m114t i{display:none}
+@media (max-height:500px){.m114{display:grid;grid-template-columns:200px auto;grid-template-areas:"h h" "t c" "f f";column-gap:8px}.m114h{grid-area:h}.m114t{grid-area:t}.m114 canvas{grid-area:c}.m114f{grid-area:f}}
+
+/* x116 · V3-06 istasyon ortak şablonu (src/js/x/116_istasyon.js) · docs/tasarim/png/demirci_oca_* */
+.st116{display:grid;grid-template-columns:minmax(150px,40%) minmax(0,1fr);gap:10px;align-items:stretch;min-height:240px}
+.st116l{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;align-content:start;max-height:min(56vh,420px);overflow:auto;padding:2px}
+.st116i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:6px;border:1px solid var(--line,#3D3731);border-radius:2px;
+ background:rgba(18,15,12,.9);color:var(--ink,#D9D2CA);text-align:center;cursor:pointer}
+.st116i b{font-weight:600;letter-spacing:.04em;font-size:13px}.st116i small{color:#8a7a6a;font-size:11px}
+.st116i.on{border-color:var(--gold1,#D4BA8A);background:rgba(44,34,30,.95);box-shadow:inset 0 0 0 1px rgba(212,186,138,.35)}
+.st116i.off:not(.on){opacity:.55}
+.st116p{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line,#3D3731);border-radius:2px;background:rgba(12,10,8,.92);position:relative}
+.st116h b{display:block;color:var(--gold1,#D4BA8A);font-size:16px;letter-spacing:.06em}.st116h small{color:#b8ac9c}
+.st116r{display:flex;gap:6px}
+.st116e{padding:6px 8px;border-left:2px solid #4a3a2a;background:rgba(30,24,20,.6)}.st116e small{color:#8a7a6a}
+.st116x{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.st116x>div{display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid #2c241e;border-radius:2px}
+.st116x i{font-style:normal;color:#7fe0ff;font-size:18px}.st116x small{color:#9a8c7c;font-size:11.5px;line-height:1.3}
+.st116o{color:#b8ac9c}
+.st116k{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.st116c{padding:4px 8px;border:1px solid #3a3029;border-radius:2px;color:var(--c,#D9D2CA);font-size:12px}.st116c b{color:#e8dcc8;font-weight:600}
+.st116c.no{border-color:#7F2923}.st116c.no b{color:#ff8a7a}
+.st116a{display:flex;justify-content:flex-end}
+.st116a .btn{min-width:180px;min-height:40px;letter-spacing:.06em}
+body.port .st116,body.mob.port .st116{grid-template-columns:1fr}
+body.port .st116l{max-height:34vh}
+
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
 #cin27 .lg27 button{position:sticky;bottom:0;min-height:44px}
@@ -29343,6 +29453,722 @@ function vtShot03(){const r=P.rig,root=r.root,n=VT03.n,i=VT03.i;if(root!==VT03.r
 function vtChk03(){if(P.rig.root!==VT03.kr){VT03.kr=P.rig.root;VT03.el.classList.remove('f0');vtStart03();}}
 {const _rn=render;render=function(){try{if(VT03.el&&VT03.el.isConnected&&vtOn03()){vtChk03();if(VT03.pend)vtShot03();}}catch(e){VT03.pend=false;}return _rn.apply(this,arguments);};}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(vtOn03()){vtPlace03();vtChk03();}}catch(e){}return r;};}
+
+/* ===== x109 · N15 + V3-14 · Okunurluk 2. tur: küçük yazı netliği, 3 renk körü paleti, sade hasar sayısı =====
+   1) N15 "Okunaklı küçük yazı" (SET.ok109, varsayılan açık): etkin boyu ~9 px ve altında kalan metin kümeleri
+      (mobilde %75 ölçekli paneller/diyalog/günlük, HUD sayaçları, <small>, düğme kısayol harfleri) Cinzel yerine sistemin
+      sans yazı tipine geçer; başlıklar (h1–h4, panel başlığı) Cinzel kalır. Tamamen CSS (src/css/109_okunur.css), kare maliyeti 0.
+      Ölçüm/kapı: python3 tools/okunur.py (≤9 px Cinzel metin sayısı 0 olmalı).
+   2) V3-14 renk körü paletleri (SET.cb109: '' | deu | pro | tri): nadirlik değişkenleri (--r0…--r5), can/mana çubuğu,
+      hasar sayısı renkleri (DNC) palete göre; nadirlik şekil önekleri (◆▲★✦❖, a11y12) her palette açık.
+      Eski tek ayar (SET.cb12 / P.opt.cb) "deu" sayılır. Kontrast: python3 tools/okunur.py --kontrast --palet deu|pro|tri.
+   3) Hasar sayısı "Sade" kipi (SET.dn67='sade'): 67'nin birleştirme penceresi 0,45 → 0,9 sn, ekranda en çok 6 sayı. */
+const OK109={dnc:null,
+ pal:{
+  deu:{fire:'#e69f00',cold:'#56b4e9',light:'#f0e442',hurt:'#ff8c1a',gold:'#f0c040'},
+  pro:{fire:'#ffb000',cold:'#4fa8ff',light:'#f5e050',hurt:'#ffd21a',gold:'#f0c040'},
+  tri:{fire:'#ff6a4a',cold:'#20c8d8',light:'#ff9fb4',hurt:'#ff3a3a',gold:'#ffb0a0'}},
+ nm:{'':['Kapalı','Off'],deu:['Döteranopi','Deuteranopia'],pro:['Protanopi','Protanopia'],tri:['Tritanopi','Tritanopia']}}
+
+function lang109(a){return (typeof LANG12!=='undefined'&&LANG12==='en')?a[1]:a[0]}
+function cbMode109(){const v=SET.cb109
+if(v===''||v==='deu'||v==='pro'||v==='tri')return v
+return (SET.cb12||(typeof P!=='undefined'&&P&&P.opt&&P.opt.cb))?'deu':''
+}
+function okApply109(){const b=document.body
+if(!b)return
+b.classList.toggle('ok109',SET.ok109!==false)
+ const m=cbMode109()
+for(const k of ['deu','pro','tri'])b.classList.toggle('cb109'+k,m===k)
+/* şekil önekleri her palette */
+b.classList.toggle('cb12',!!m)
+try{if(typeof DNC!=='undefined'){if(!OK109.dnc)OK109.dnc=Object.assign({},DNC)
+Object.assign(DNC,OK109.dnc,m?OK109.pal[m]:{})
+}}catch(e){}
+}
+if(typeof a11yApply12==='function'){const _aa=a11yApply12
+a11yApply12=function(){const r=_aa.apply(this,arguments)
+try{okApply109()
+}catch(e){}return r
+}}
+if(document.body)setTimeout(okApply109,0)
+else addEventListener('DOMContentLoaded',okApply109)
+
+/* ---- sade hasar sayısı: 67'nin birleştirmesini uzatır, ekrandaki sayıyı 6'ya indirir (kare başına iş yok, yalnız vuruşta) ---- */
+{const _dn=dmgNum
+dmgNum=function(x,z,v,type,crit){if(SET.dn67!=='sade')return _dn.apply(this,arguments)
+try{if(typeof DNM67!=='undefined'&&typeof v==='number'){const o=DNM67.get(dnKey67(x,z)+'|'+type)
+if(o&&o.t<.9&&o.t>=.45)o.t=.44
+}}catch(e){}
+ const r=_dn.apply(this,arguments)
+while(DNS.length>6){const o=DNS.shift()
+try{o.el.remove()
+}catch(e){}}
+return r
+}}
+
+/* ---- ayar satırı (Ayarlar → Erişilebilirlik sekmesi; set15 metinle eşlediği için sekme burada sabitlenir) ---- */
+{const _rp=renderPanel
+renderPanel=function(){const r=_rp.apply(this,arguments)
+try{if(PANEL==='set'){const w=$('#pBody .ok109row')
+if(w)w.dataset.t14='erisim'
+}}catch(e){}return r
+}}
+{const _sh=setHTML
+setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw ok109row">${okRow109()}</div>`}}
+function okRow109(){const en=typeof LANG12!=='undefined'&&LANG12==='en',m=cbMode109(),on=SET.ok109!==false
+ const bt=(a,k,v,l,act)=>`<button type="button" class="btn sm${act?' pri':''}" data-${a}="${k}">${l}</button>`
+return `<div class="row">${en?'Legible small text':'Okunaklı küçük yazı'} ${bt('ok109',on?'0':'1','',on?(en?'On':'Açık'):(en?'Off':'Kapalı'),on)}</div>
+ <div class="row">${en?'Colour-blind palette':'Renk körü paleti'} ${['','deu','pro','tri'].map(k=>bt('cb109',k||'x','',lang109(OK109.nm[k]),m===k)).join('')}</div>
+ <div class="row">${en?'Simple damage numbers':'Sade hasar sayıları'} ${bt('dn109',SET.dn67==='sade'?'0':'1','',SET.dn67==='sade'?(en?'On':'Açık'):(en?'Off':'Kapalı'),SET.dn67==='sade')}</div>
+ <small>${en?'Small text switches to a clear sans face; palettes recolour rarities, bars and damage numbers.':'9 px ve altı yazı net yazı tipine geçer; paletler nadirlik, çubuk ve hasar renklerini değiştirir.'}</small>`
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ok109],[data-cb109],[data-dn109]')
+if(!b)return
+if(b.dataset.ok109!=null)SET.ok109=b.dataset.ok109==='1'
+else if(b.dataset.cb109!=null){SET.cb109=b.dataset.cb109==='x'?'':b.dataset.cb109
+SET.cb12=false
+try{if(P&&P.opt)P.opt.cb=false
+}catch(x){}}
+else if(b.dataset.dn109!=null)SET.dn67=b.dataset.dn109==='1'?'sade':'bir'
+try{saveSet()
+}catch(x){}okApply109()
+ const w=b.closest('.ok109row')
+if(w)w.innerHTML=okRow109()
+try{sfx('ui_tab')
+}catch(x){}})
+
+/* ===== x110 · V3-07 · Efekt yoğunluğu ve ekran sarsıntısı: iki üç kademeli kaydırıcı (Ayarlar → Görsel) =====
+   Efekt (SET.fxl110): 0 Sade · 1 Dengeli · 2 Tam. Varsayılan: mobil/MID/LOW → Dengeli, masaüstü HIGH → Tam.
+     Sade/Dengeli: süs sprite tavanı (spr13, FX13.max × .12/.45), parçacık yayımı (PN/PA × .35/.7, sayaçla seyreltme, rastgele değil),
+     süs parlamaları (flashFx) eşzamanlı efekt sayısı 8/26 üstünde atlanır. Uyarı halkaları, mermiler, düşman telgrafı DOKUNULMAZ
+     (yalnız flashFx/spr13/parçacık süzülür). Kare başına iş yok: süzme yalnız efekt doğarken.
+   Sarsıntı (SET.shkM, 56_flow ile ortak): 0 · %50 · %100. Eski düğme satırı gizlenir (tek kontrol). */
+const FXL110={m:[.12,.45,1],pm:[.35,.7,1],cap:[8,26,1e9],n:0,nm:[['Sade','Low'],['Dengeli','Balanced'],['Tam','Full']]}
+function fxLv110(){const v=SET.fxl110
+if(v===0||v===1||v===2)return v
+return (typeof MOBILE!=='undefined'&&MOBILE)||(typeof LOW!=='undefined'&&LOW)||(typeof MID!=='undefined'&&MID)?1:2
+}
+/* süs sprite'ları */
+if(typeof spr13==='function'){const _sp=spr13
+spr13=function(){const L=fxLv110()
+if(L<2&&typeof FX13!=='undefined'&&FX13.live>=Math.max(6,Math.round(FX13.max*FXL110.m[L])))return null
+return _sp.apply(this,arguments)
+}}
+/* parçacıklar: yayım sayacıyla seyreltme (aynı örüntü her cihazda) */
+function psWrap110(ps){if(!ps||!ps.emit||ps._w110)return
+ const _e=ps.emit
+ps._w110=1
+ps.emit=function(){const L=fxLv110()
+if(L<2){FXL110.n+=FXL110.pm[L]
+if(FXL110.n<1)return
+FXL110.n-=1
+}return _e.apply(this,arguments)
+}}
+try{psWrap110(typeof PN!=='undefined'?PN:null)
+psWrap110(typeof PA!=='undefined'?PA:null)
+}catch(e){}
+/* süs parlamaları */
+{const _ff=flashFx
+flashFx=function(){const L=fxLv110()
+if(L<2&&typeof fxl!=='undefined'&&fxl.length>FXL110.cap[L])return null
+return _ff.apply(this,arguments)
+}}
+/* ---- ayar satırları ---- */
+function fxRow110(){const en=typeof LANG12!=='undefined'&&LANG12==='en',L=fxLv110(),s=SET.shkM==null?1:SET.shkM,si=s<=0?0:s<1?1:2
+ const nm=a=>en?a[1]:a[0]
+return `<div class="row fx110">${en?'Effect density':'Efekt yoğunluğu'} <input type="range" min="0" max="2" step="1" value="${L}" data-fxl110="1" aria-label="${en?'Effect density':'Efekt yoğunluğu'}"><b>${nm(FXL110.nm[L])}</b></div>
+ <div class="row fx110">${en?'Screen shake':'Ekran sarsıntısı'} <input type="range" min="0" max="2" step="1" value="${si}" data-shk110="1" aria-label="${en?'Screen shake':'Ekran sarsıntısı'}"><b>${['%0','%50','%100'][si]}</b></div>
+ <small>${en?'Lower density keeps telegraphs and projectiles, trims sparks and flashes; helps FPS in big fights.':'Düşük yoğunluk uyarıları ve mermileri korur, kıvılcım ve parlamayı azaltır; kalabalık savaşta FPS\'e yardım eder.'}</small>`
+}
+{const _sh=setHTML
+setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw fx110w">${fxRow110()}</div>`}}
+{const _rp=renderPanel
+renderPanel=function(){const r=_rp.apply(this,arguments)
+try{if(PANEL==='set'){const w=$('#pBody .fx110w')
+if(w)w.dataset.t14='gorsel'
+}}catch(e){}return r
+}}
+document.addEventListener('input',e=>{const t=e.target
+if(!t||!t.dataset)return
+if(t.dataset.fxl110)SET.fxl110=+t.value
+else if(t.dataset.shk110)SET.shkM=[0,.5,1][+t.value]
+else return
+try{saveSet()
+}catch(x){}const w=t.closest('.fx110w')
+if(w){const b=t.parentNode.querySelector('b')
+if(b)b.textContent=t.dataset.fxl110?(typeof LANG12!=='undefined'&&LANG12==='en'?FXL110.nm[+t.value][1]:FXL110.nm[+t.value][0]):['%0','%50','%100'][+t.value]
+}if(t.dataset.shk110&&SET.shkM>0)try{shake(.35)
+}catch(x){}})
+
+/* ===== x111 · N18 · İngilizce modda kalan Türkçe arayüz metinleri (tools/i18n_audit.py, 2026-12-07: 41 metin → 0) =====
+   1) Çevirmen düzeltmesi: bir kez çevrilen metin düğümü kod tarafından yeniden Türkçeye yazılınca (nodeValue/characterData)
+      TRD12 onu "çevrildi" sanıp atlıyordu (ör. MİTİK, görev satırı). Artık düğümün son çevrilmiş değeri tutulur; değer değişmişse yeniden çevrilir.
+   2) 140 karakterden uzun metinler yalnız TAM sözlük eşleşmesiyle çevrilir (DualShock / klavye yardımı gibi).
+   3) İlk tarama, sonraki sözlük dosyaları (en15, en21, bu dosya) yüklenmeden yapılıp "çevirisi yok" önbelleğe yazılıyordu:
+      yükleme bitince önbellek boşaltılır ve sayfa bir kez yeniden taranır (MİTİK, efsanelerin ötesinden).
+   4) Eksik sözlük + kalıp (rx) kayıtları. Yalnız LANG12==='en' iken etkilidir. */
+if(typeof EN12D!=='undefined'){
+Object.assign(EN12D.ui,{
+ 'Yüzey Kazıcısı':'Surface Digger','Mum Taşıyıcı':'Candle Bearer','Merdiven Sayıcı':'Stair Counter','Kül Yürüyücüsü':'Ash Walker','Mahzen Faresi':'Crypt Rat','Dehliz Avcısı':'Tunnel Hunter',
+ 'İlk Kül':'First Ash','Fırtına Çocuğu':'Child of the Storm','menü':'menu','Yükseliş · Pasif Ağaç':'Ascension · Passive Tree','Yükseliş':'Ascension','Özet':'Summary','Pasif Ağaç':'Passive Tree',
+ 'Yol & Uyanış':'Path & Awakening','Güç Kodeksi':'Power Codex','Beceri Dalları':'Skill Branches','Kül Ağacı':'Ash Tree','sekme seç':'select tab','sekme':'tab','geri':'back','kapat':'close',
+ 'Kare hızı hedefi':'Frame rate target','Raporu göster':'Show report','FPS kara kutusu':'FPS black box',
+ 'Son 5 dakikanın kare hızı ve her takılmanın anı. Takılma olunca buraya gelip Kopyala → bize gönder.':'Frame rate of the last 5 minutes and the moment of every stutter. When it stutters, come here and Copy → send it to us.',
+ 'Yerde göster':'Show on ground','Hepsi':'All','Büyülü+':'Magic+','Nadir+':'Rare+',
+ 'Altındaki ekipman yere düşmez, malzemeye erir. Yükseltme olan eşya her zaman düşer.':'Gear below this does not drop; it melts into materials. Upgrades always drop.',
+ 'Birleşik':'Merged','Önemli':'Important','Kapalı':'Off','Açık':'On','Hasar sayıları':'Damage numbers','Savaşta ikincil arayüzü soldur':'Fade secondary HUD in combat',
+ 'Ana menü':'Main menu','Ana menüye dön':'Back to main menu','Akıllı iksir: açık':'Smart potion: on','Akıllı iksir: kapalı':'Smart potion: off','Akıllı iksir':'Smart potion',
+ 'Yüksek (güçlü ekran kartı)':'High (strong graphics card)','Orta':'Medium','Düşük':'Low','Oto':'Auto',
+ 'Klavye: WASD hareket · Space/fare temel beceri · 1–4 beceriler · Shift takla · Q/E iksir · F etkileşim · T portal · I çanta · K beceriler · P gelişim. Fare imleci nişan alır; dokunmatikte en yakın düşmana kendiliğinden nişan alınır.':'Keyboard: WASD move · Space/mouse basic skill · 1–4 skills · Shift dodge · Q/E potions · F interact · T portal · I bag · K skills · P progression. The mouse cursor aims; on touch the nearest enemy is targeted automatically.',
+ 'DualShock 4 (Diablo IV düzeni): sol çubuk hareket · sağ çubuk nişan · ✕ temel vuruş/etkileşim · □ ana beceri · △ beceri 2 · R1 beceri 3 · R2 beceri 4 · ○ takla/inme · L1 can iksiri · L2 mana iksiri · ↓ portal · → binek · ← beceriler · ↑ etkileşim · Options çanta · Share gelişim · L3 etiket filtresi · R3 yakınlaştır · menüde yön tuşları + ✕, ○ kapat.':'DualShock 4 (Diablo IV layout): left stick move · right stick aim · ✕ basic attack/interact · □ main skill · △ skill 2 · R1 skill 3 · R2 skill 4 · ○ dodge/dismount · L1 health potion · L2 mana potion · ↓ portal · → mount · ← skills · ↑ interact · Options bag · Share progression · L3 label filter · R3 zoom · in menus D-pad + ✕, ○ closes.',
+ 'DualShock 4 (Diablo IV düzeni): sol çubuk hareket · sağ çubuk nişan · ✕ temel vuruş/etkileşim · □ ana beceri · △ beceri 2 · R1 beceri 3 · R2 beceri 4 · ○ takla/inme · L1 can iksiri · L2 mana iksiri · ↓ portal · → binek · ← beceriler · ↑ etkileşim · Options çanta · Share menü çekmecesi · Start ayarlar · L3 etiket filtresi · R3 yakınlaştır · menüde yön tuşları + ✕, ○ kapat.':'DualShock 4 (Diablo IV layout): left stick move · right stick aim · ✕ basic attack/interact · □ main skill · △ skill 2 · R1 skill 3 · R2 skill 4 · ○ dodge/dismount · L1 health potion · L2 mana potion · ↓ portal · → mount · ← skills · ↑ interact · Options bag · Share menu drawer · Start settings · L3 label filter · R3 zoom · in menus D-pad + ✕, ○ closes.',
+ 'TURN rölesi':'TURN relay','(turn:host:port|kullanıcı|şifre)':'(turn:host:port|user|password)','Geliştirici':'Developer','Varlık Atölyesi (F9)':'Asset Workshop (F9)',
+ 'Ayrı sayfada aç ↗':'Open in new page ↗','Geliştirici Stüdyosu (F8)':'Developer Studio (F8)','Köşe tetiği (sol üst, basılı tut)':'Corner trigger (top left, hold)',
+ 'Etrafı keşfet (hareket et)':'Explore around (move)','Bir iksir iç':'Drink a potion',
+ 'Okunaklı küçük yazı':'Legible small text','Yeminler':'Oaths','Renk körü paleti':'Colour-blind palette','Sade hasar sayıları':'Simple damage numbers','Efekt yoğunluğu':'Effect density','Ekran sarsıntısı':'Screen shake'});
+EN12D.rx.unshift(
+ [/^([➤✓·•]\s*)?(\d+) düşman öldür$/,'$1Kill $2 enemies'],
+ [/^([➤✓·•]\s*)?Etrafı keşfet \(hareket et\)$/,'$1Explore around (move)'],
+ [/^([➤✓·•]\s*)?Bir iksir iç$/,'$1Drink a potion'],
+ [/^(\d+)\/(\d+) · Kül Fırtınasında (\d+) düşman öldür$/,'$1/$2 · Kill $3 enemies in the Ash Storm'],
+ [/^Kül Fırtınasında (\d+) düşman öldür$/,'Kill $1 enemies in the Ash Storm'],
+ [/^Sezon: (.+)$/,(m,a)=>'Season: '+(EN12D.ui[a]||a)],
+ [/^· (\d+) düğüm ayrıldı$/,'· $1 nodes allocated'],
+ [/^(\d+) puan$/,'$1 points'],
+ [/^· Kül Kalesi$/,'· Ash Keep'],
+ [/^Ekran (\d+) Hz · şu an (\d+) FPS hedef · GPU: (.*)$/,'Display $1 Hz · now $2 FPS target · GPU: $3'],
+ [/^Gelişmiş ayarlar \((\d+)\)$/,'Advanced settings ($1)'])
+}
+/* 1) değişen düğümü yeniden çevir */
+const TRV111=new WeakMap()
+if(typeof trNode12==='function'){const _tn=trNode12
+trNode12=function(n){if(n&&n.nodeType===3&&TRD12.has(n)){if(TRV111.get(n)===n.nodeValue)return
+TRD12.delete(n)
+}const r=_tn.apply(this,arguments)
+if(n&&n.nodeType===3&&TRD12.has(n))TRV111.set(n,n.nodeValue)
+return r
+}}
+/* 2) uzun metin: tam sözlük eşleşmesi ya da aşağıdaki uzun kalıplar */
+const LRX111=[[/^Ekran (\d+) Hz · şu an (\d+) FPS hedef · GPU: ([\s\S]*?)\. Oto = 60'a kilitli[\s\S]*$/,'Display $1 Hz · now $2 FPS target · GPU: $3. Auto = locked to 60 (no heating, the 60 floor is safe). 90/120 experimental: may heat up; if it cannot hold, it drops to 60 without degrading the image.']]
+if(typeof trStr12==='function'){const _ts=trStr12
+trStr12=function(t){const k=t&&t.trim()
+if(k&&k.length>140){if(EN12D.ui[k])return t.replace(k,EN12D.ui[k])
+for(const[re,to]of LRX111)if(re.test(k))return t.replace(k,k.replace(re,to))
+}
+return _ts.apply(this,arguments)
+}}
+/* 3) sözlükler tamamlandı: önbelleği boşalt, bir kez yeniden tara */
+if(typeof LANG12!=='undefined'&&LANG12==='en'){const re111=()=>{try{TC12.clear()
+trNode12(document.body)
+}catch(e){}}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',re111)
+else setTimeout(re111,0)
+}
+
+/* ===== x112 · N04 · Yol & Uyanış ekranında iç içe ipuçları =====
+   Her kartın altında kısa "sonraki adım" şeridi (Sv 50 · 12 kaldı / Görev 1/3 / Seç / ✓ Yolun / Kapalı).
+   Karta dokununca (ya da kumandayla ✕) ağacın altındaki ayrıntı kutusu o kartın adım listesini açar:
+   ✓ biten · ▸ sıradaki · · bekleyen; sıradaki adımın altında ne yapılacağı (iç içe ikinci katman).
+   Kodeks'teki Uyanış kartlarına da aynı kısa şerit eklenir. Panel kurulurken bir kez çalışır (kare maliyeti yok). */
+const YP112={sel:-1}
+function yolSteps112(i){const p=yolP18(P.cls,i),Y=yolS18(),lv=P.lvl||1,T=t18
+if(!p)return{s:'',L:[]}
+ const L=[],add=(ok,cur,t,sub)=>L.push({ok,cur,t,sub})
+ const qs=god=>{const Q=yolQ18(god)
+if(Q.i>=Q.L.length)return null
+ const s=Q.L[Q.i]
+return {t:s.t,c:Math.min(Q.c,s.n),n:s.n,d:s.d,i:Q.i,L:Q.L.length}}
+if(!p.god){const mine=Y.a===i,other=Y.a>=0&&!mine
+add(lv>=50,lv<50,T('50. seviyeye ulaş','Reach level 50'),lv<50?T(`Şu an Sv ${lv} · ${50-lv} seviye kaldı. Kat in, görev bitir, patron yen.`,`Now Lv ${lv} · ${50-lv} levels to go. Descend floors, finish quests, defeat bosses.`):'')
+add(Y.a>=0,lv>=50&&Y.a<0,T('İki yoldan birini seç','Choose one of the two paths'),lv>=50&&Y.a<0?T('Kartın altındaki "Seç" düğmesine dokun. Seçim kalıcıdır, yol sıfırlaması ücretlidir.','Tap "Choose" under the card. The choice is lasting; resetting the path costs.'):'')
+if(other)return{s:T('Kapalı','Closed'),st:'off',L:[{ok:0,cur:1,t:T('Diğer yolu seçtin','You chose the other path'),sub:T('Bu yola geçmek için Yol görev kartındaki sıfırlama düğmesini kullan.','To switch, use the reset button on the path quest card.')}]}
+ const q=mine?qs(0):null
+add(mine&&(Y.q||0)>=3,mine&&!!q,T('Yol görev zincirini bitir','Finish the path quest chain'),q?`${q.i+1}/${q.L} · ${q.t}: ${q.c}/${q.n} ${q.d}`:'')
+ const cur=L.find(x=>x.cur)
+ const s=!cur?(mine?'✓ '+T('Yolun','Your path'):''):lv<50?T(`Sv 50 · ${50-lv} kaldı`,`Lv 50 · ${50-lv} to go`):Y.a<0?T('Seç','Choose'):q?T(`Görev ${q.i+1}/${q.L}`,`Quest ${q.i+1}/${q.L}`):''
+return{s,st:cur?'nx':'ok',L}}
+/* ilahlık kartı */
+ const mine=Y.g===i
+if(Y.g>=0&&!mine)return{s:T('Kapalı','Closed'),st:'off',L:[{ok:0,cur:1,t:T('Başka bir ilahlık seçtin','You chose another godhood'),sub:''}]}
+if(Y.a>=0&&p.par!==Y.a)return{s:T('Öbür yolun','Other path'),st:'off',L:[{ok:0,cur:1,t:T('Bu ilahlık öbür yola bağlı','This godhood belongs to the other path'),sub:T('Seçtiğin yolun altındaki iki ilahlıktan birini alabilirsin.','You can take one of the two godhoods under your path.')}]}
+add(Y.a>=0,Y.a<0,T('Önce Sv 50\'de İlk Yol\'u seç','First choose your Path at Lv 50'),Y.a<0?T('Bu ilahlık, üstündeki yolu seçersen açılır.','This godhood opens if you choose the path above it.'):'')
+add(lv>=100,Y.a>=0&&lv<100,T('100. seviyeye ulaş','Reach level 100'),lv<100?T(`Şu an Sv ${lv} · ${100-lv} seviye kaldı.`,`Now Lv ${lv} · ${100-lv} levels to go.`):'')
+ const q0=Y.a>=0&&(Y.q||0)<3?qs(0):null
+add((Y.q||0)>=3,Y.a>=0&&lv>=100&&(Y.q||0)<3,T('Yol görev zincirini bitir','Finish the path quest chain'),q0?`${q0.i+1}/${q0.L} · ${q0.t}: ${q0.c}/${q0.n} ${q0.d}`:'')
+add(Y.g>=0,Y.a>=0&&lv>=100&&(Y.q||0)>=3&&Y.g<0,T('İlahlığı seç','Choose the godhood'),T('Kartın altındaki "Seç" düğmesine dokun.','Tap "Choose" under the card.'))
+ const q1=mine?qs(1):null
+if(mine)add(!q1,!!q1,T('İlahi görev zincirini bitir','Finish the divine quest chain'),q1?`${q1.i+1}/${q1.L} · ${q1.t}: ${q1.c}/${q1.n} ${q1.d}`:'')
+ const cur=L.find(x=>x.cur)
+ const s=!cur?(mine?'✓ '+T('İlahlığın','Your godhood'):''):Y.a<0?T('Önce yol','Path first'):lv<100?T(`Sv 100 · ${100-lv} kaldı`,`Lv 100 · ${100-lv} to go`):(Y.q||0)<3?T(`Yol görevi ${(Y.q||0)+1}/3`,`Path quest ${(Y.q||0)+1}/3`):Y.g<0?T('Seç','Choose'):q1?T(`Görev ${q1.i+1}/${q1.L}`,`Quest ${q1.i+1}/${q1.L}`):''
+return{s,st:cur?'nx':'ok',L}}
+function yolDet112(i){const p=yolP18(P.cls,i),R=yolSteps112(i)
+if(!p)return''
+return `<b style="color:${hexC18(p.c)}">${esc(p.n)}</b> · <small>${p.god?t18('İlahlık · Sv 100','Godhood · Lv 100'):t18('İlk Yol · Sv 50','First Path · Lv 50')}</small>
+ <ol>${R.L.map(x=>`<li class="${x.ok?'ok':x.cur?'cur':''}">${x.ok?'✓':x.cur?'▸':'·'} ${x.t}${x.cur&&x.sub?`<div class="nx112s">${x.sub}</div>`:''}</li>`).join('')}</ol>`
+}
+function own112(){return (!YOL18.view||YOL18.view===P.cls)}
+{const _yc=yolCard18
+yolCard18=function(p,o){try{if(p&&p.cls===P.cls&&own112()&&o&&/data-y18i=/.test(o.attr||'')){const R=yolSteps112(p.i)
+if(R.s)o=Object.assign({},o,{body:(o.body||'')+`<small class="nx112 ${R.st||''}">${R.s}</small>`})
+}}catch(e){}return _yc.call(this,p,o)
+}}
+{const _yi=yolInfo18
+yolInfo18=function(){let h=''
+try{if(own112()){const Y=yolS18()
+ let i=YP112.sel
+if(i<0)i=Y.a<0?0:Y.g>=0?Y.g:(Y.a===0?2:4)
+YP112.sel=i
+h=`<div class="card nx112d" data-nx112="${i}">${yolDet112(i)}<small class="nx112h">${t18('İpucu: başka bir karta dokun, onun adımlarını gör.','Tip: tap another card to see its steps.')}</small></div>`
+}}catch(e){}return h+_yi.apply(this,arguments)
+}}
+document.addEventListener('click',e=>{if(typeof PANEL==='undefined'||PANEL!=='pas'||PTAB!=='asc'||!own112())return
+ const c=e.target.closest&&e.target.closest('[data-y18i]')
+if(!c||e.target.closest('[data-y18ok]'))return
+ const i=+c.dataset.y18i,d=document.querySelector('#pBody .nx112d')
+if(!d)return
+YP112.sel=i
+d.dataset.nx112=i
+d.innerHTML=yolDet112(i)
+document.querySelectorAll('#pBody .y18c.sel112').forEach(x=>x.classList.remove('sel112'))
+c.classList.add('sel112')
+try{sfx('ui_tab')
+}catch(x){}})
+/* Kodeks Uyanış kartları: aynı kısa şerit (kartlar L[0..5] sırasıyla basılır) */
+if(typeof kdxUy19==='function'){const _ku=kdxUy19
+kdxUy19=function(){let h=_ku.apply(this,arguments)
+try{let n=0
+h=h.replace(/<em>([^<]*)<\/em>/g,(m)=>{const R=yolSteps112(n++)
+return R.s?m+`<small class="nx112 ${R.st||''}">▸ ${R.s}</small>`:m})
+}catch(e){}return h
+}}
+
+/* ===== x113 · V3-10 · Ekran kenarı yön okları: patron, elit, görev hedefi =====
+   Ekran dışındaki hedefi, ekranın İÇ çerçevesinde (HUD şeritlerinin içinde kalan oyun alanı) bir okla gösterir:
+   ☠ patron (60 m) · ◆ en yakın nadir/elit (35 m) · ➤ kat çıkışı/patron kapısı (navGoal11; yalnız zindanda).
+   60 FPS: 3 düğümlük sabit havuz; konum hesabı ve DOM yazımı saniyede ~12 kez, yalnız transform/display (düzen okuması yok).
+   Panel/pencere açıkken, ölüyken ve kalede gizli. Ayar: Ayarlar → Görsel → "Kenar okları" (SET.eo113). */
+const EO113={el:null,a:[],acc:0,v:new THREE.Vector3(),
+ K:[['boss','☠',60],['elite','◆',35],['goal','➤',400]]}
+function eoBuild113(){if(EO113.el||!document.body)return
+ const w=document.createElement('div')
+w.id='eo113'
+w.setAttribute('aria-hidden','true')
+for(const[k,ic]of EO113.K){const d=document.createElement('div')
+d.className='eo113 '+k
+d.innerHTML=`<i></i><b>${ic}</b>`
+d.style.display='none'
+w.appendChild(d)
+EO113.a.push({d,i:d.firstChild,on:0,tx:'',rt:''})}
+document.body.appendChild(w)
+EO113.el=w
+}
+function eoHide113(){for(const o of EO113.a)if(o.on){o.on=0
+o.d.style.display='none'}}
+function eoTargets113(){const out=[null,null,null]
+if(!Z||Z.kind!=='dungeon'||!Z.enemies)return out
+ let bd=1e9,ed=1e9
+for(const e of Z.enemies){if(e.dead||e.hidden)continue
+ const d=Math.hypot(e.x-P.x,e.z-P.z)
+if(e.boss){if(d<60&&d<bd){bd=d
+out[0]=e}}
+else if((e.rar||0)>=2&&d<35&&d<ed){ed=d
+out[1]=e}}
+try{const g=typeof navGoal11==='function'?navGoal11(Z):null
+if(g&&!out[0]){const gx=g.x,gz=g.z!=null?g.z:g.y
+if(gx!=null&&gz!=null)out[2]={x:gx,z:gz}}}catch(e){}
+return out
+}
+XTICK.push(dt=>{if((EO113.acc+=dt)<.083)return
+EO113.acc=0
+if(SET.eo113===false||typeof camera==='undefined'||!P||P.dead||PANEL||document.querySelector('.modal')){if(EO113.el)eoHide113()
+return}
+if(!Z||Z.kind!=='dungeon'){if(EO113.el)eoHide113()
+return}
+eoBuild113()
+ const W=innerWidth,H=innerHeight,cx=W/2,cy=H/2
+/* iç çerçeve: üst çubuklar/harita ve alt tuş şeridinin içinde */
+ const hx=W*(W<H?.40:.42),hyT=H*(W<H?.30:.30),hyB=H*(W<H?.20:.24),m=6
+ const T=eoTargets113()
+for(let i=0;i<3;i++){const o=EO113.a[i],t=T[i]
+if(!t){if(o.on){o.on=0
+o.d.style.display='none'}continue}
+ const v=EO113.v.set(t.x,1,t.z).project(camera)
+ const sx=(v.x+1)/2*W,sy=(1-v.y)/2*H
+ const behind=v.z>1
+if(!behind&&sx>24&&sx<W-24&&sy>24&&sy<H-24){if(o.on){o.on=0
+o.d.style.display='none'}continue}
+ let dx=sx-cx,dy=sy-cy
+if(behind){dx=-dx
+dy=-dy}
+ const hy=dy<0?hyT:hyB
+ const k=Math.min((hx-m)/Math.max(1,Math.abs(dx)),(hy-m)/Math.max(1,Math.abs(dy)))
+ const px=Math.round(cx+dx*k),py=Math.round(cy+dy*k)
+ const tx=`translate(${px}px,${py}px)`,rt=`rotate(${Math.round(Math.atan2(dy,dx)*57.3/5)*5}deg)`
+if(!o.on){o.on=1
+o.d.style.display='block'}
+if(tx!==o.tx){o.tx=tx
+o.d.style.transform=tx}
+if(rt!==o.rt){o.rt=rt
+o.i.style.transform=rt}}
+})
+/* ayar satırı */
+{const _sh=setHTML
+setHTML=function(){const on=SET.eo113!==false,en=typeof LANG12!=='undefined'&&LANG12==='en'
+return _sh.apply(this,arguments)+`<div class="clw eo113w"><div class="row">${en?'Edge arrows (boss, elite, exit)':'Kenar okları (patron, elit, çıkış)'} <button type="button" class="btn sm${on?' pri':''}" data-eo113="1">${on?(en?'On':'Açık'):(en?'Off':'Kapalı')}</button></div></div>`}}
+{const _rp=renderPanel
+renderPanel=function(){const r=_rp.apply(this,arguments)
+try{if(PANEL==='set'){const w=$('#pBody .eo113w')
+if(w)w.dataset.t14='gorsel'}}catch(e){}return r}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-eo113]')
+if(!b)return
+SET.eo113=SET.eo113===false
+try{saveSet()}catch(x){}
+ const on=SET.eo113!==false,en=typeof LANG12!=='undefined'&&LANG12==='en'
+b.classList.toggle('pri',on)
+b.textContent=on?(en?'On':'Açık'):(en?'Off':'Kapalı')
+if(!on)eoHide113()})
+
+/* ===== x114 · V3-11 · Mini harita etkileşimi: dokun → büyük harita, haritaya dokun → otomatik yürü =====
+   Mini haritaya (#mm) dokun/tıkla: ortada büyük harita açılır (bölgenin keşfedilen tamamı, sığdırılmış).
+   Büyük haritada bir noktaya dokun/tıkla: 10b_click'in yol bulucusu (setGoal/A*) ile karakter oraya kendiliğinden yürür,
+   harita kapanır, hedefte küçük işaret kalır. Joystick/klavye girdisi yürümeyi keser (10_main mevcut davranış).
+   Kapatma: ✕, haritanın dışına dokun, Esc (M dünya haritasıdır, 99zzz_ic12). Kumanda: hedef imleci sol çubuk/yön tuşları, ✕ git, ○ kapat (31_padnav ile uyumlu: düğmeler odaklanabilir).
+   60 FPS: büyük harita yalnız açıkken ve saniyede 4 kez çizilir; kapalıyken hiç iş yok. */
+const MAP114={el:null,cv:null,cx:null,on:false,acc:0,s:1,ox:0,oy:0,cur:null,pad:null}
+function mapBuild114(){if(MAP114.el)return
+ const w=document.createElement('div')
+w.id='map114'
+w.innerHTML=`<div class="m114"><div class="m114h"><b>${t18('Harita','Map')}</b><small>${t18('Gitmek istediğin yere dokun','Tap where you want to go')}</small><button type="button" class="btn sm" data-m114="x" aria-label="${t18('Kapat','Close')}">✕</button></div><div class="m114t"></div><canvas></canvas><div class="m114f"><button type="button" class="btn sm" data-m114="go">${t18('Seçili yere git','Go to marker')}</button><button type="button" class="btn sm" data-m114="stop">${t18('Yürümeyi durdur','Stop walking')}</button></div></div>`
+document.body.appendChild(w)
+MAP114.el=w
+MAP114.cv=w.querySelector('canvas')
+MAP114.cx=MAP114.cv.getContext('2d')
+w.addEventListener('pointerdown',e=>{if(e.target===w){mapClose114()
+e.preventDefault()}})
+MAP114.cv.addEventListener('pointerdown',e=>{e.preventDefault()
+e.stopPropagation()
+ const r=MAP114.cv.getBoundingClientRect(),k=MAP114.cv.width/r.width
+ const wx=((e.clientX-r.left)*k-MAP114.ox)/MAP114.s,wz=((e.clientY-r.top)*k-MAP114.oy)/MAP114.s
+mapGo114(wx,wz)})
+w.addEventListener('click',e=>{const tk=e.target.closest('[data-tk115]')
+if(tk&&typeof tkGo115==='function'){mapClose114()
+tkGo115(tk.dataset.tk115)
+return}
+ const b=e.target.closest('[data-m114]')
+if(!b)return
+ const k=b.dataset.m114
+if(k==='x')mapClose114()
+else if(k==='stop'){try{CLK.kind=null}catch(x){}mapClose114()}
+else if(k==='go'&&MAP114.cur)mapGo114(MAP114.cur.x,MAP114.cur.z)})
+}
+function mapOpen114(){if(!Z||!Z.grid||P.dead)return
+mapBuild114()
+MAP114.on=true
+MAP114.cur={x:P.x,z:P.z}
+MAP114.el.classList.add('on')
+MAP114.el.classList.toggle('pad',!!MAP114.pad)
+document.body.classList.add('map114')
+ const sz=Math.round(Math.min(innerWidth*.9,innerHeight*.78,560)),dpr=Math.min(2,devicePixelRatio||1)
+MAP114.cv.style.width=MAP114.cv.style.height=sz+'px'
+MAP114.cv.width=MAP114.cv.height=Math.round(sz*dpr)
+mapDraw114()
+try{const t=MAP114.el.querySelector('.m114t')
+t.innerHTML=typeof tkRows115==='function'?tkRows115().h:''}catch(e){}
+try{sfx('ui_open')}catch(e){}
+}
+function mapClose114(){if(!MAP114.on)return
+MAP114.on=false
+MAP114.el.classList.remove('on')
+document.body.classList.remove('map114')
+try{sfx('ui_close')}catch(e){}
+}
+function mapGo114(x,z){if(!Z||!Z.grid)return
+x=Math.max(.5,Math.min(Z.W-.5,x))
+z=Math.max(.5,Math.min(Z.H-.5,z))
+/* görülmemiş ya da duvar: en yakın görülmüş zemin karesine çek */
+ const ok=(tx,tz)=>{const k=tz*Z.W+tx
+return tx>=0&&tz>=0&&tx<Z.W&&tz<Z.H&&Z.grid[k]===0&&Z.seen[k]}
+ let gx=Math.floor(x),gz=Math.floor(z)
+if(!ok(gx,gz)){let best=null,bd=1e9
+for(let r=1;r<=6&&!best;r++)for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++){if(!ok(gx+dx,gz+dz))continue
+ const d=dx*dx+dz*dz
+if(d<bd){bd=d
+best=[gx+dx,gz+dz]}}
+if(!best){try{msg(t18('Oraya yol bilinmiyor','No known way there'))}catch(e){}return}
+gx=best[0]
+gz=best[1]}
+ const tx=gx+.5,tz=gz+.5
+try{CLK.kind='move'
+setGoal(tx,tz)
+ringFx(tx,tz,0x7fe0ff,.12,.7,.6)
+}catch(e){}
+MAP114.dest={x:tx,z:tz}
+mapClose114()
+}
+function mapDraw114(){const c=MAP114.cx,cv=MAP114.cv
+if(!c||!Z||!Z.grid)return
+ const W=Z.W,H=Z.H,cw=cv.width,s=Math.min(cw/W,cw/H)*.96
+MAP114.s=s
+MAP114.ox=(cw-W*s)/2
+MAP114.oy=(cw-H*s)/2
+ const ox=MAP114.ox,oy=MAP114.oy
+c.fillStyle='#070504'
+c.fillRect(0,0,cw,cw)
+c.fillStyle='rgba(150,132,108,.7)'
+for(let y=0;y<H;y++){let run=-1
+for(let x=0;x<=W;x++){const k=y*W+x,f=x<W&&Z.seen[k]&&Z.grid[k]===0
+if(f&&run<0)run=x
+else if(!f&&run>=0){c.fillRect(ox+run*s,oy+y*s,(x-run)*s+.6,s+.6)
+run=-1}}}
+for(const it of Z.inter){if(it.used||it.hidden)continue
+ const k=Math.floor(it.z)*W+Math.floor(it.x)
+if(!Z.seen[k])continue
+c.fillStyle=it.kind==='portal'||it.kind==='bossexit'?'#3fe0cc':it.kind==='shrine'?'#ffe080':it.kind==='wp'?'#7fe0ff':'#f1c15a'
+ const X=ox+it.x*s,Y=oy+it.z*s,r=Math.max(3,s*.7)
+c.beginPath()
+c.moveTo(X,Y-r)
+c.lineTo(X+r,Y)
+c.lineTo(X,Y+r)
+c.lineTo(X-r,Y)
+c.fill()}
+try{const g=typeof navGoal11==='function'?navGoal11(Z):null
+if(g&&!g.hidden){const r=Math.max(6,s*1.6)*(1+.25*Math.sin(performance.now()/180))
+c.strokeStyle='#7fe0ff'
+c.lineWidth=2
+c.beginPath()
+c.arc(ox+g.x*s,oy+(g.z!=null?g.z:g.y)*s,r,0,6.283)
+c.stroke()}}catch(e){}
+if(MAP114.dest&&CLK&&CLK.kind==='move'){c.fillStyle='#7fe0ff'
+c.fillRect(ox+MAP114.dest.x*s-3,oy+MAP114.dest.z*s-3,6,6)}
+if(MAP114.cur&&MAP114.pad){c.strokeStyle='#ffe0a8'
+c.lineWidth=2
+ const X=ox+MAP114.cur.x*s,Y=oy+MAP114.cur.z*s
+c.beginPath()
+c.moveTo(X-9,Y)
+c.lineTo(X+9,Y)
+c.moveTo(X,Y-9)
+c.lineTo(X,Y+9)
+c.stroke()}
+ const X=ox+P.x*s,Y=oy+P.z*s,r=Math.max(5,s*1.2)
+c.save()
+c.translate(X,Y)
+c.rotate(-P.face+Math.PI)
+c.fillStyle='#fff4d8'
+c.strokeStyle='#000'
+c.beginPath()
+c.moveTo(0,-r)
+c.lineTo(r*.7,r*.8)
+c.lineTo(0,r*.4)
+c.lineTo(-r*.7,r*.8)
+c.closePath()
+c.fill()
+c.stroke()
+c.restore()
+}
+XTICK.push(dt=>{if(!MAP114.on)return
+if(P.dead||PANEL){mapClose114()
+return}
+/* kumanda: sol çubuk/yön tuşları hedef imlecini gezdirir */
+try{const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(g=>g&&g.connected)
+if(gp){const ax=Math.abs(gp.axes[0])>.2?gp.axes[0]:0,az=Math.abs(gp.axes[1])>.2?gp.axes[1]:0
+ const bx=(gp.buttons[15]&&gp.buttons[15].pressed?1:0)-(gp.buttons[14]&&gp.buttons[14].pressed?1:0),bz=(gp.buttons[13]&&gp.buttons[13].pressed?1:0)-(gp.buttons[12]&&gp.buttons[12].pressed?1:0)
+ const vx=ax+bx,vz=az+bz
+if(vx||vz){if(!MAP114.pad)MAP114.el.classList.add('pad')
+MAP114.pad=1
+ const sp=Math.max(Z.W,Z.H)*.45*dt
+MAP114.cur.x=Math.max(0,Math.min(Z.W,MAP114.cur.x+vx*sp))
+MAP114.cur.z=Math.max(0,Math.min(Z.H,MAP114.cur.z+vz*sp))
+MAP114.acc=1}}}catch(e){}
+if((MAP114.acc+=dt)<.25)return
+MAP114.acc=0
+mapDraw114()
+})
+/* mini haritaya dokun/tıkla → aç (mini harita kabındaki başka düğmeler etkilenmez) */
+document.addEventListener('pointerup',e=>{const t=e.target
+if(!t||!t.closest||MAP114.on)return
+if(!t.closest('#mmc')||t.closest('button'))return
+if(typeof PANEL!=='undefined'&&PANEL)return
+e.preventDefault()
+mapOpen114()},true)
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test((e.target&&e.target.tagName)||''))return
+if(MAP114.on&&e.code==='Escape'){mapClose114()
+e.preventDefault()
+e.stopImmediatePropagation()}},true)
+/* kumanda: büyük harita açıkken ✕ = imlece git, ○ = kapat */
+{let pb0=0,pb1=0
+XTICK.push(()=>{if(!MAP114.on){pb0=pb1=1
+return}
+try{const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(g=>g&&g.connected)
+if(!gp)return
+ const a=gp.buttons[0]&&gp.buttons[0].pressed,b=gp.buttons[1]&&gp.buttons[1].pressed
+if(a&&!pb0&&MAP114.pad)mapGo114(MAP114.cur.x,MAP114.cur.z)
+if(b&&!pb1)mapClose114()
+pb0=a
+pb1=b}catch(e){}})}
+
+/* ===== x115 · V3-12 · Görev takibi: sağ üstte en çok 3 satır, satıra dokun → hedefe otomatik yol =====
+   #xqt (14_more günlük izleyici) genişler: 1. satır yön hedefi (99y_nav11 navGoal11 ile aynı hedef:
+   kalede Geçit Taşı, zindanda görülmüş kat çıkışı/patron kapısı; görülmemişse "Keşfet" → en yakın keşfedilmemiş kenar),
+   2–3. satır bitmemiş günlük görevler. Satıra dokununca 10b_click yol bulucusuyla oraya yürünür (x114 mapGo114).
+   Başlık dokunuşu eski gibi katlar/açar. Mobilde de görünür (küçük, haritanın altında; hud16 çözücüsü iter).
+   60 FPS: DOM yalnız metin değişince yazılır; hedef/mesafe saniyede 2 kez hesaplanır, keşif kenarı yalnız dokununca (BFS). */
+const TK115={acc:0}
+PERSIST.push('tk115')
+function tkGoal115(){if(!Z)return null
+try{const g=typeof navGoal11==='function'?navGoal11(Z):null
+if(g&&!g.hidden){const gz=g.z!=null?g.z:g.y,k=Math.floor(gz)*Z.W+Math.floor(g.x)
+if(Z.kind==='town'||!Z.seen||Z.seen[k])return {k:'goal',x:g.x,z:gz,n:Z.kind==='town'?t18('Geçit Taşı','Gate Stone'):(g.pk==='bossexit'?t18('Patron kapısı','Boss gate'):t18('Kat çıkışı','Floor exit'))}}}catch(e){}
+if(Z.kind==='dungeon')return {k:'explore',n:t18('Çıkışı bul · keşfet','Find the exit · explore')}
+return null
+}
+/* en yakın keşif kenarı: görülmüş zeminden, görülmemiş zemine komşu kare (BFS, yalnız dokununca) */
+function tkFrontier115(){if(!Z||!Z.grid||!Z.seen)return null
+ const W=Z.W,H=Z.H,g=Z.grid,s=Z.seen,st=Math.floor(P.z)*W+Math.floor(P.x)
+ const seen=new Uint8Array(W*H),q=new Int32Array(W*H)
+ let h=0,t=0
+q[t++]=st
+seen[st]=1
+while(h<t){const k=q[h++],x=k%W,y=(k-x)/W
+if(h>1){for(const d of [1,-1,W,-W]){const n=k+d
+if(n>=0&&n<W*H&&g[n]===0&&!s[n]&&Math.abs((n%W)-x)<=1)return {x:x+.5,z:y+.5}}}
+for(const d of [1,-1,W,-W]){const n=k+d
+if(n<0||n>=W*H||seen[n]||g[n]!==0||!s[n]||Math.abs((n%W)-x)>1)continue
+seen[n]=1
+q[t++]=n}}
+return null
+}
+function tkGo115(kind){const go=(x,z)=>{if(typeof mapGo114==='function')mapGo114(x,z)
+else{CLK.kind='move'
+setGoal(x,z)}}
+ const G=tkGoal115()
+if(kind==='q'){/* günlük görev: zindanda en yakın görülen düşmana ya da hedefe, kalede Geçit Taşı'na */
+if(Z.kind==='dungeon'&&Z.enemies){let b=null,bd=1e9
+for(const e of Z.enemies){if(e.dead||e.ally)continue
+ const k=Math.floor(e.z)*Z.W+Math.floor(e.x)
+if(!Z.seen[k])continue
+ const d=Math.hypot(e.x-P.x,e.z-P.z)
+if(d<bd){bd=d
+b=e}}
+if(b)return go(b.x,b.z)}}
+if(G&&G.k==='goal')return go(G.x,G.z)
+ const f=tkFrontier115()
+if(f)return go(f.x,f.z)
+try{msg(t18('Bu katın tamamı keşfedildi','This floor is fully explored'))}catch(e){}
+}
+function tkRows115(){const G=tkGoal115()
+ const L=P.qd&&P.qd.L?P.qd.L.filter(q=>!q.done).slice(0,G?2:3):[]
+ const done=P.qd&&P.qd.L?P.qd.L.filter(q=>q.done).length:0
+ const dd=G&&G.k==='goal'?Math.round(Math.hypot(G.x-P.x,G.z-P.z)/5)*5:0
+ const h=(G?`<div class="tk115 g" data-tk115="g"><span>${G.k==='goal'?'➤':'◌'} ${G.n}</span><small>${G.k==='goal'?dd+' m':'…'}</small></div>`:'')
+ +L.map(q=>`<div data-tk115="q"><span>${esc(q.n.replace('{x}',q.x))}</span><i style="width:${Math.round(q.p/q.x*100)}%"></i><small>${q.p}/${q.x}</small></div>`).join('')
+return {h,done}}
+{const _qt=qTracker
+qTracker=function(){const el=$('#xqt')
+ const r=_qt.apply(this,arguments)
+try{const e=el||$('#xqt')
+if(!e||!P)return r
+ const show=P.qtrack!==false,R=tkRows115(),rows=R.h,done=R.done
+ const h=`<b>${t18('Takip','Tracking')} · ${t18('Günlük','Daily')} ${done}/3 ${show?'▾':'▸'}</b>`+(show?rows:'')
+if(e.dataset.h!==h){e.dataset.h=h
+e.innerHTML=h}
+if(!e.dataset.tk115){e.dataset.tk115=1
+e.onclick=ev=>{const row=ev.target.closest('[data-tk115]')
+if(row){ev.stopPropagation()
+tkGo115(row.dataset.tk115)
+row.classList.add('hit')
+setTimeout(()=>row.classList.remove('hit'),300)
+try{sfx('ui_tab')}catch(x){}
+return}
+P.qtrack=!(P.qtrack!==false)
+qTracker()}}
+}catch(x){}return r
+}}
+/* hedef satırı: mesafe/hedef değişimi saniyede 2 kez (yalnız metin değişirse DOM yazılır) */
+XTICK.push(dt=>{if((TK115.acc+=dt)<.5)return
+TK115.acc=0
+if(P&&P.qtrack!==false)try{qTracker()}catch(e){}})
+/* ilk açılışta takip açık (eski varsayılan kapalıydı; V3-12 sağ üstte görünür takip ister) */
+{let once=0
+XTICK.push(()=>{if(once||!P)return
+once=1
+if(P.tk115==null){P.tk115=1
+P.qtrack=true
+try{qTracker()}catch(e){}}})}
+
+/* ===== x116 · V3-06 kalanı · İstasyon panelleri ortak şablon: sol liste · sağ önizleme · tek eylem =====
+   N02 demirciyi tasarım diline dizdi; burada üç istasyon aynı yerleşime geçer (docs/tasarim/png/demirci_oca_*):
+     Demirci → Üretim (yuva listesi; önizlemede nadirlik seçici, maliyet/eldeki, kuşanılı eşya) · tek düğme "Ocağı yak ve döv"
+     Simyacı → Takas (kur listesi + satın al; önizlemede ne verip ne alacağın, eldeki, kürenin işi CU14) · tek düğme
+     Kumarbaz → Kumar (yuva listesi; önizlemede şans ve kuşanılı eşya) · tek düğme
+   Eylem düğmesi özgün data-* özniteliğini taşır (data-craft / data-ex / data-buy / data-gam): 09_ui renderPanel bağlayıcıları
+   aynı işi yapar, ekonomi kodu değişmez. Seçim yalnız tıklamada panel yeniden çizer (kare maliyeti yok). */
+const ST116={sel:{},rar:3}
+function stTpl116(key,list,cur,prev,act){return `<div class="st116" data-st116k="${key}"><div class="st116l" role="listbox">${list.map(o=>`<button type="button" class="st116i${o.k===cur?' on':''}${o.off?' off':''}" data-st116="${o.k}" role="option" aria-selected="${o.k===cur}"><b>${o.n}</b>${o.s?`<small>${o.s}</small>`:''}</button>`).join('')}</div>
+ <div class="st116p">${prev}<div class="st116a">${act}</div></div></div>`}
+function stHave116(need,have,lab,col){const ok=have>=need,g=col==='#f1c15a'&&typeof gFmt11==='function'
+return `<span class="st116c${ok?'':' no'}"${col?` style="--c:${col}"`:''}>${lab} <b>${g?gFmt11(have):Math.floor(have)}/${g?gFmt11(need):need}</b></span>`}
+function stEq116(sl){const it=P.eq&&(P.eq[sl]||(sl==='ring'?(P.eq.ring1||P.eq.ring2):null))
+return it?`<div class="st116e"><small>${t18('Kuşanılı','Equipped')}</small> <span class="r${it.rar||0}">${esc(it.name||'')}</span> <small>· iL ${it.il||'?'}</small></div>`:`<div class="st116e"><small>${t18('Bu yuva boş','This slot is empty')}</small></div>`}
+function stCraft116(){const rc=craftCost(),L=GSLOTS.map(s=>({k:s,n:SLN[s],s:P.eq&&(P.eq[s]||(s==='ring'?P.eq.ring1:null))?'':t18('boş','empty')})).concat([{k:'charm',n:t18('Tılsım','Charm')}])
+ const cur=L.some(o=>o.k===ST116.sel.craft)?ST116.sel.craft:L[0].k,m=P.mats||{}
+let prev,act
+if(cur==='charm'){const c={gold:400,demir:12,ruh:3}
+prev=`<div class="st116h"><b>${t18('Tılsım','Charm')}</b><small>${t18('Çanta tılsımı · rastgele küçük güç','Bag charm · random minor power')}</small></div>
+ <div class="st116k">${stHave116(c.gold,P.gold,t18('Altın','Gold'),'#f1c15a')}${stHave116(c.demir,m.demir||0,MATS.demir.n,MATS.demir.c)}${stHave116(c.ruh,m.ruh||0,MATS.ruh.n,MATS.ruh.c)}</div>`
+ const ok=P.gold>=c.gold&&(m.demir||0)>=c.demir&&(m.ruh||0)>=c.ruh
+act=`<button type="button" class="btn pri" data-craft="charm"${ok?'':' disabled'}>⚒ ${t18('Ocağı yak ve döv','Fire the forge')}</button>`}
+else{const r=ST116.rar===2?2:3,c=r===3?{gold:rc.gold*2,ruh:rc.ruh*2,kor:rc.kor}:{gold:rc.gold,demir:rc.demir,ruh:rc.ruh}
+prev=`<div class="st116h"><b>${SLN[cur]}</b><small>${t18(`${P.lvl}. seviye · tanımlanmış gelir`,`Level ${P.lvl} · comes identified`)}</small></div>
+ <div class="st116r"><button type="button" class="btn sm${r===2?' pri':''}" data-st116r="2"><span class="r2">${t18('Nadir','Rare')}</span></button><button type="button" class="btn sm${r===3?' pri':''}" data-st116r="3"><span class="r3">${t18('Efsanevi','Legendary')}</span></button></div>
+ ${stEq116(cur)}
+ <div class="st116k">${stHave116(c.gold,P.gold,t18('Altın','Gold'),'#f1c15a')}${c.demir?stHave116(c.demir,m.demir||0,MATS.demir.n,MATS.demir.c):''}${stHave116(c.ruh,m.ruh||0,MATS.ruh.n,MATS.ruh.c)}${c.kor?stHave116(c.kor,m.kor||0,MATS.kor.n,MATS.kor.c):''}</div>`
+ const ok=P.gold>=c.gold&&(!c.demir||(m.demir||0)>=c.demir)&&(m.ruh||0)>=c.ruh&&(!c.kor||(m.kor||0)>=c.kor)
+act=`<button type="button" class="btn pri" data-craft="${r}:${cur}"${ok?'':' disabled'}>⚒ ${t18('Ocağı yak ve döv','Fire the forge')}</button>`}
+return stTpl116('craft',L,cur,prev,act)}
+function stExch116(){const L=EXCH.map((e,i)=>({k:'e'+i,n:`${e.g[1]} ${CURR[e.g[0]].s} → ${e.t[1]} ${CURR[e.t[0]].s}`,off:(P.cur[e.g[0]]||0)<e.g[1]})).concat(BUY.map(([c,p],i)=>({k:'b'+i,n:`${t18('Satın al','Buy')}: ${CURR[c].s}`,s:p+' '+t18('altın','gold'),off:P.gold<p})))
+ const cur=L.some(o=>o.k===ST116.sel.ex)?ST116.sel.ex:L[0].k,i=+cur.slice(1)
+ const d=k=>esc((typeof CU14!=='undefined'&&CU14[k])||CURR[k].d||'')
+let prev,act
+if(cur[0]==='e'){const e=EXCH[i],ok=(P.cur[e.g[0]]||0)>=e.g[1]
+prev=`<div class="st116h"><b>${t18('Takas','Exchange')}</b><small>${t18('Küreleri daha değerlisine çevir','Turn orbs into rarer ones')}</small></div>
+ <div class="st116x"><div><small>${t18('Verirsin','You give')}</small><b class="rc">${e.g[1]} × ${esc(CURR[e.g[0]].n)}</b><small>${d(e.g[0])}</small></div><i>→</i><div><small>${t18('Alırsın','You get')}</small><b class="r2">${e.t[1]} × ${esc(CURR[e.t[0]].n)}</b><small>${d(e.t[0])}</small></div></div>
+ <div class="st116k">${stHave116(e.g[1],P.cur[e.g[0]]||0,CURR[e.g[0]].s)}<span class="st116c">${CURR[e.t[0]].s} <b>${P.cur[e.t[0]]||0}</b></span></div>`
+act=`<button type="button" class="btn pri" data-ex="${i}"${ok?'':' disabled'}>⚗ ${t18('Takas et','Exchange')}</button>`}
+else{const[c,p]=BUY[i],ok=P.gold>=p
+prev=`<div class="st116h"><b>${esc(CURR[c].n)}</b><small>${d(c)}</small></div>
+ <div class="st116k">${stHave116(p,P.gold,t18('Altın','Gold'),'#f1c15a')}<span class="st116c">${CURR[c].s} <b>${P.cur[c]||0}</b></span></div>`
+act=`<button type="button" class="btn pri" data-buy="${i}"${ok?'':' disabled'}>⚗ ${t18('Satın al','Buy')} · ${p} ${t18('altın','gold')}</button>`}
+return stTpl116('ex',L,cur,prev,act)}
+function stGam116(){const c=gambleCost(),L=GSLOTS.map(s=>({k:s,n:SLN[s],s:c+' '+t18('altın','gold'),off:P.gold<c}))
+ const cur=L.some(o=>o.k===ST116.sel.gam)?ST116.sel.gam:L[0].k,ok=P.gold>=c
+ const prev=`<div class="st116h"><b>${SLN[cur]}</b><small>${t18('Kumar · eşya tanımlanmamış gelir','Gamble · item comes unidentified')}</small></div>
+ <div class="st116o">${t18('Nadir ve üstü şansı yüksek · seviye','High chance of rare or better · level')} ${P.lvl}</div>
+ ${stEq116(cur)}
+ <div class="st116k">${stHave116(c,P.gold,t18('Altın','Gold'),'#f1c15a')}<span class="st116c">${t18('Çanta','Bag')} <b>${invCnt()}/${INV_MAX}</b></span></div>`
+ const act=`<button type="button" class="btn pri" data-gam="${cur}"${ok?'':' disabled'}>🎲 ${t18('Zar at','Roll')} · ${c} ${t18('altın','gold')}</button>`
+return stTpl116('gam',L,cur,prev,act)}
+{const _nh=npcHTML
+npcHTML=function(){try{if(SET.st116!==false&&P){const k=NPCK
+if(k==='smith'&&PTAB==='craft')return (typeof qHTML8==='function'?qHTML8('smith'):'')+stCraft116()
+if(k==='alch'&&(!PTAB||PTAB==='ex'))return stExch116()
+if(k==='gam')return stGam116()}}catch(e){console.warn('st116',e)}
+return _nh.apply(this,arguments)}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-st116],[data-st116r]')
+if(!t||!t.closest('#pBody'))return
+ const w=t.closest('.st116')
+if(!w)return
+if(t.dataset.st116r)ST116.rar=+t.dataset.st116r
+else ST116.sel[w.dataset.st116k]=t.dataset.st116
+try{sfx('ui_tab')}catch(x){}
+ const sc=w.querySelector('.st116l')
+ const top=sc?sc.scrollTop:0
+renderPanel()
+/* liste kaydırması ve kumanda odağı korunur */
+try{const w2=document.querySelector('#pBody .st116'),l2=w2&&w2.querySelector('.st116l')
+if(l2)l2.scrollTop=top
+ const f=t.dataset.st116?w2.querySelector(`[data-st116="${t.dataset.st116}"]`):w2.querySelector(`[data-st116r="${t.dataset.st116r}"]`)
+if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}catch(x){}})
 
 })();
 </script>
