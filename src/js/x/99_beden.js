@@ -125,7 +125,7 @@ function body99(r,o){
  /* baş: kafatası, burun, kulak; gözler kaş kemerinin altında; saç/sakal koyu malzemeyle */
  part99(LIB99.head(fem),S,r.head);part99(LIB99.neck(),S,r.chest);
  const eyeG=geo99('ey',()=>loft99([[.007,.002,.002],[.004,.011,.006],[-.004,.011,.006],[-.007,.002,.002]],6));
- r.eyeL=part99(eyeG,E,r.head,-.031,.017,.082);r.eyeR=part99(eyeG,E,r.head,.031,.017,.082);
+ /* gözler kendi grubunda: fps17 ikisini o gruba bağlı tek ağa birleştirir (1 çağrı); grup ölçeklenince göz kırpar (V6-05) */const eg=new THREE.Group();eg.position.set(0,.017,.082);r.head.add(eg);r.eyes99=eg;r.eyeM99=E;part99(eyeG,E,eg,-.031,0,0);part99(eyeG,E,eg,.031,0,0);
  const capped=o.helm!=null||o.hood!=null||o.crown;
  if(!capped&&k%5!==0)part99(LIB99.head(fem,fem?2:1),D,r.head);
  if(!fem&&k%3===0&&o.helm==null)part99(LIB99.head(fem,3),D,r.head);
@@ -172,3 +172,10 @@ function retro99(r){if(!r||r.b99||!r.head||!r.chest||r.hero||r.gm)return 0;if(!r
 function retroZ99(z){let n=0;if(!z)return 0;for(const a of (z.anim||[])){const r=a&&(a.r||a.rig);n+=retro99(r);}
  if(z===TOWN&&typeof TL10!=='undefined'){for(const o of TL10.act)if(o.rig)n+=retro99(o.rig);for(const k in (TL10.qg||{}))n+=retro99(TL10.qg[k].rig);}return n;}
 try{if(typeof TOWN!=='undefined'&&TOWN)BD99.retro=retroZ99(TOWN);}catch(e){console.warn('beden99 açılış',e);}
+/* --- V6-15 · uzak LOD: göz (tek başına bir çizim çağrısı) 14 m ötede kapanır; 30 m ötede beden hiç çizilmez (kalabalık sistemleri
+   kendi görünürlüğünü yönetiyorsa ona dokunulmaz: yalnız göz ve bizim gizlediğimiz kök). Yarım saniyede bir, en çok 64 iskelet; kare başına tahsis yok --- */
+const LOD99={t:0,v:new THREE.Vector3()};
+function eyeSk99(r){if(r.eyeSk99!==undefined)return r.eyeSk99;let e=null;const m=r.eyeM99;if(m&&r.sk17)for(const s of r.sk17)if(s.material===m)e=s;if(r.sk17)r.eyeSk99=e;return e;}
+XTICK.push(dt=>{if((LOD99.t-=dt)>0)return;LOD99.t=.5;if(typeof FPS17==='undefined'||!P)return;const L=FPS17.rigs;let n=0;
+ for(let i=0;i<L.length&&n<64;i++){const r=L[i];if(!r||!r.b99)continue;n++;r.root.getWorldPosition(LOD99.v);const d=Math.hypot(LOD99.v.x-P.x,LOD99.v.z-P.z);
+  const e=eyeSk99(r);if(e)e.visible=d<14;const far=d>30;if(far&&r.root.visible){r.root.visible=false;r.lod99=1;}else if(!far&&r.lod99){r.root.visible=true;r.lod99=0;}}});

@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Uzak LOD:** 25 m üstü sade beden, 40 m üstü tek parça; yeni detayın uzaktaki maliyeti sıfır
