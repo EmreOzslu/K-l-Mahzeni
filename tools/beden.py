@@ -23,7 +23,7 @@ import asyncio, functools, glob, http.server, json, os, socketserver, sys, threa
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABAN = os.path.join(ROOT, 'tools', 'beden_taban.json')
 RAPOR = os.path.join(ROOT, 'docs', 'oto', 'BEDEN.md')
-BUTCE = {'kahraman': (14, 6000), 'npc': (6, 1500), 'dusman': (8, 2500), 'patron': (24, 8000), 'hayvan': (5, 1500)}
+BUTCE = {'kahraman': (64, 55000), 'npc': (14, 6000), 'dusman': (8, 3000), 'patron': (24, 12000), 'hayvan': (6, 1500)}  # tavan (BEDEN_ANAYASA, ölçümle)
 AYAK = 4  # cm
 
 MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3();
@@ -77,7 +77,7 @@ async def olc():
         await ev(MEAS)
         rows = []
         town = await ev("""(()=>{const R=[];R.push(['kahraman','kahraman ('+P.cls+')',BD6(P.rig.root)]);
-         TOWN.anim.filter(a=>a.t==='npc').forEach((a,i)=>R.push(['npc','isimli NPC #'+i,BD6(a.r.root)]));
+         TOWN.anim.filter(a=>a.t==='npc').forEach((a,i)=>{const p=a.r.root.position;let lb='',bd=2.5;for(const l of TOWN.labels||[]){const d=Math.hypot(l.x-p.x,l.z-p.z);if(d<bd){bd=d;lb=String(l.t||'').replace(/<[^>]*>/g,'').slice(0,18);}}R.push(['npc','NPC #'+i+(lb?' '+lb:''),BD6(a.r.root)]);});
          const seen={};for(const o of TL10.act){if(!o.rig)continue;const k=o.kind;seen[k]=(seen[k]||0)+1;if(seen[k]>3)continue;
           const cat=(k==='dog'||k==='horse'||k==='rat'||k==='raven')?'hayvan':'npc';R.push([cat,'kasaba '+k+' #'+seen[k],BD6(o.rig.root)]);}
          return R})()""")
@@ -108,7 +108,7 @@ async def olc():
 
 FOTO_T = ['kahraman', 'demirci', 'npc0', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king']
 CAMJS = r"""(()=>{window.BF6={o:null,a:.6,d:3,h:1.7};updateCamera=function(){const F=BF6,r=F.o;if(!r)return;const p=r.getWorldPosition(new THREE.Vector3());
- const yaw=(F.yaw||0)+F.a;camera.position.set(p.x+Math.sin(yaw)*F.d,p.y+F.h*.62,p.z+Math.cos(yaw)*F.d);camera.lookAt(p.x,p.y+F.h*.5,p.z);};
+ const yaw=(F.yaw||0)+F.a,ly=F.ly!=null?F.ly:F.h*.5,cy=F.ly!=null?F.ly+.04:F.h*.62;camera.position.set(p.x+Math.sin(yaw)*F.d,p.y+cy,p.z+Math.cos(yaw)*F.d);camera.lookAt(p.x,p.y+ly,p.z);};
  const st=document.createElement('style');st.textContent='body>*:not(#wrap){visibility:hidden!important}#labels,#hud{display:none!important}';document.head.appendChild(st);return 1})()"""
 
 
@@ -143,14 +143,16 @@ async def foto(ad):
                      "if(!BF6.st){const G=new THREE.Group();G.add(new THREE.HemisphereLight(0xd9d2ca,0x24201c,.95));const d=new THREE.DirectionalLight(0xfff0dc,1.15);d.position.set(3,6,4);G.add(d);const fl=new THREE.Mesh(new THREE.CircleGeometry(2.2,40),new THREE.MeshLambertMaterial({color:0x3d3731}));fl.rotation.x=-Math.PI/2;G.add(fl);G.traverse(o=>o.layers.set(30));BF6.st=G;BF6.fl=fl;}"
                      "const p=BF6.hero?new THREE.Vector3(P.x,0,P.z):r.getWorldPosition(new THREE.Vector3());BF6.st.position.set(p.x,typeof gY10==='function'?gY10(p.x,p.z)+.002:0,p.z);BF6.fl.scale.setScalar(Math.max(1,BF6.h*.6));BF6.st.children[1].target=r;scene.add(BF6.st);camera.layers.set(30);BF6.bg=scene.background;BF6.fog=scene.fog;scene.fog=null;scene.background=new THREE.Color(%s);"
                      "if(BF6.k)r.traverse(m=>{if(m.isMesh){m.userData.bf6=m.material;m.material=BF6.k}});return 1})()" % ('0xd9d2ca' if sil else '0x1c1815'))
-            for tag, a in (('34', .6), ('yan', 1.5708)):
-                await ev("(()=>{BF6.a=%s;return 1})()" % a); await pg.wait_for_timeout(1300)
+            d0 = max(2.0, h * 1.45)
+            for tag, a, d, ly in (('34', .6, d0, 'null'), ('yan', 1.5708, d0, 'null'), ('yuz', .3, .62, h * .9), ('bel', .25, 1.1, h * .52)):
+                if tag in ('yuz', 'bel') and (h < 1.3 or h > 2.4): continue
+                await ev("(()=>{BF6.a=%s;BF6.d=%s;BF6.ly=%s;return 1})()" % (a, d, ly)); await pg.wait_for_timeout(1300)
                 await pg.screenshot(path=os.path.join(out, f'{nm}_{tag}{"_sil" if sil else ""}.png'))
             await ev("(()=>{const r=BF6.o;r.traverse(m=>{if(m.isMesh&&m.userData.bf6){m.material=m.userData.bf6;delete m.userData.bf6}});for(const o of BF6.L)o.layers.disable(30);camera.layers.mask=BF6.cl;scene.remove(BF6.st);scene.background=BF6.bg;scene.fog=BF6.fog;return 1})()")
             print('  ✔', nm)
         town = {'kahraman': ('P.rig', 1.8), 'demirci': ("TOWN.anim.filter(a=>a.t==='npc')[0].r", 1.8), 'npc0': ("TOWN.anim.filter(a=>a.t==='npc')[1].r", 1.8)}
         for k in ('guard', 'work', 'ref', 'kid', 'dog', 'horse'):
-            town[k] = ("(()=>{const o=TL10.act.find(o=>o.kind==='%s'&&o.rig);if(o){o.st='idle';o.t=99;o.x=P.x+2.5;o.z=P.z+2.5;o.root.position.x=o.x;o.root.position.z=o.z;}return o&&o.rig})()" % k, {'dog': .7, 'horse': 2.1, 'kid': 1.2}.get(k, 1.8))
+            town[k] = ("(()=>{const L=TL10.act.filter(o=>o.kind==='%s'&&o.rig);let o=L.find(o=>o.root&&o.root.visible);if(!o&&L.length){o=L[0];o.x=P.x+2.5;o.z=P.z+2.5;o.root.position.x=o.x;o.root.position.z=o.z;}if(o){o.st='idle';o.t=99;}return o&&o.rig})()" % k, {'dog': .7, 'horse': 2.1, 'kid': 1.2}.get(k, 1.8))
         for nm, (sel, h) in town.items():
             if ad and nm not in ad: continue
             await shoot(nm, sel, h)
