@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Beden ölçüm aracı:** her varlık türü için çizim çağrısı, üçgen, kutu/silindir parça sayısı, ayak-zemin teması, askıda aksesuar raporu

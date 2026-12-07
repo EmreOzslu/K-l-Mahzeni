@@ -1,0 +1,1442 @@
+{
+"kahraman (sovalye)": {
+"dc": 62,
+"tri": 50923,
+"parts": 28,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": 57,
+"boy": 2.02
+},
+"isimli NPC #0": {
+"dc": 8,
+"tri": 2416,
+"parts": 40,
+"prim": 27,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.63
+},
+"isimli NPC #1": {
+"dc": 5,
+"tri": 1840,
+"parts": 35,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.61
+},
+"isimli NPC #2": {
+"dc": 10,
+"tri": 2568,
+"parts": 41,
+"prim": 26,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.92
+},
+"isimli NPC #3": {
+"dc": 6,
+"tri": 1880,
+"parts": 36,
+"prim": 25,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.63
+},
+"isimli NPC #4": {
+"dc": 6,
+"tri": 1864,
+"parts": 36,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.62
+},
+"isimli NPC #5": {
+"dc": 19,
+"tri": 272,
+"parts": 18,
+"prim": 16,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 2.31
+},
+"isimli NPC #6": {
+"dc": 19,
+"tri": 272,
+"parts": 18,
+"prim": 16,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 2.31
+},
+"isimli NPC #7": {
+"dc": 19,
+"tri": 272,
+"parts": 18,
+"prim": 16,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 2.31
+},
+"isimli NPC #8": {
+"dc": 5,
+"tri": 1832,
+"parts": 36,
+"prim": 26,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.68
+},
+"isimli NPC #9": {
+"dc": 5,
+"tri": 1840,
+"parts": 35,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.61
+},
+"isimli NPC #10": {
+"dc": 6,
+"tri": 2092,
+"parts": 36,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.65
+},
+"isimli NPC #11": {
+"dc": 5,
+"tri": 1840,
+"parts": 35,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.61
+},
+"isimli NPC #12": {
+"dc": 6,
+"tri": 1864,
+"parts": 36,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.63
+},
+"isimli NPC #13": {
+"dc": 6,
+"tri": 2092,
+"parts": 36,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.68
+},
+"isimli NPC #14": {
+"dc": 5,
+"tri": 1840,
+"parts": 35,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.61
+},
+"isimli NPC #15": {
+"dc": 23,
+"tri": 1524,
+"parts": 22,
+"prim": 16,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 1.63
+},
+"isimli NPC #16": {
+"dc": 6,
+"tri": 1864,
+"parts": 36,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.61
+},
+"isimli NPC #17": {
+"dc": 6,
+"tri": 1864,
+"parts": 36,
+"prim": 24,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.62
+},
+"isimli NPC #18": {
+"dc": 6,
+"tri": 1094,
+"parts": 13,
+"prim": 5,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 1.62
+},
+"isimli NPC #19": {
+"dc": 9,
+"tri": 2960,
+"parts": 22,
+"prim": 6,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.78
+},
+"isimli NPC #20": {
+"dc": 6,
+"tri": 2558,
+"parts": 15,
+"prim": 2,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.58
+},
+"isimli NPC #21": {
+"dc": 6,
+"tri": 2558,
+"parts": 15,
+"prim": 2,
+"glb": 0,
+"acc": 0,
+"ayak": -3,
+"boy": 1.18
+},
+"isimli NPC #22": {
+"dc": 8,
+"tri": 5262,
+"parts": 17,
+"prim": 2,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.54
+},
+"isimli NPC #23": {
+"dc": 7,
+"tri": 2668,
+"parts": 20,
+"prim": 6,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.59
+},
+"isimli NPC #24": {
+"dc": 30,
+"tri": 31182,
+"parts": 19,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 1.69
+},
+"isimli NPC #25": {
+"dc": 25,
+"tri": 23725,
+"parts": 18,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.65
+},
+"isimli NPC #26": {
+"dc": 24,
+"tri": 20842,
+"parts": 18,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 1.71
+},
+"isimli NPC #27": {
+"dc": 32,
+"tri": 27455,
+"parts": 20,
+"prim": 5,
+"glb": 0,
+"acc": 0,
+"ayak": -7,
+"boy": 1.76
+},
+"isimli NPC #28": {
+"dc": 24,
+"tri": 20842,
+"parts": 18,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -7,
+"boy": 1.78
+},
+"isimli NPC #29": {
+"dc": 25,
+"tri": 20954,
+"parts": 19,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 1.62
+},
+"isimli NPC #30": {
+"dc": 59,
+"tri": 4720,
+"parts": 64,
+"prim": 43,
+"glb": 0,
+"acc": 0,
+"ayak": -7,
+"boy": 1.63
+},
+"kasaba guard #1": {
+"dc": 10,
+"tri": 5470,
+"parts": 22,
+"prim": 6,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.81
+},
+"kasaba guard #2": {
+"dc": 10,
+"tri": 5446,
+"parts": 23,
+"prim": 6,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.81
+},
+"kasaba guard #3": {
+"dc": 10,
+"tri": 5470,
+"parts": 22,
+"prim": 5,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.66
+},
+"kasaba dog #1": {
+"dc": 6,
+"tri": 262,
+"parts": 12,
+"prim": 9,
+"glb": 0,
+"acc": 0,
+"ayak": -0.0,
+"boy": 0.57
+},
+"kasaba dog #2": {
+"dc": 6,
+"tri": 262,
+"parts": 12,
+"prim": 9,
+"glb": 0,
+"acc": 0,
+"ayak": -17,
+"boy": 0.49
+},
+"kasaba horse #1": {
+"dc": 7,
+"tri": 274,
+"parts": 13,
+"prim": 10,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 2.3
+},
+"kasaba horse #2": {
+"dc": 7,
+"tri": 274,
+"parts": 13,
+"prim": 10,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 2.3
+},
+"kasaba dog #3": {
+"dc": 6,
+"tri": 262,
+"parts": 12,
+"prim": 9,
+"glb": 0,
+"acc": 0,
+"ayak": -0.0,
+"boy": 0.57
+},
+"kasaba horse #3": {
+"dc": 7,
+"tri": 274,
+"parts": 13,
+"prim": 10,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 2.31
+},
+"kasaba work #1": {
+"dc": 10,
+"tri": 5026,
+"parts": 7,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.57
+},
+"zombie": {
+"dc": 4,
+"tri": 2364,
+"parts": 15,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.64
+},
+"fiend": {
+"dc": 5,
+"tri": 2422,
+"parts": 19,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -3,
+"boy": 1.37
+},
+"caster": {
+"dc": 6,
+"tri": 1936,
+"parts": 12,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -10,
+"boy": 1.75
+},
+"brute": {
+"dc": 5,
+"tri": 4500,
+"parts": 15,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 2.52
+},
+"archer": {
+"dc": 4,
+"tri": 2964,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 1.53
+},
+"drowned": {
+"dc": 5,
+"tri": 2412,
+"parts": 18,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.75
+},
+"wraith": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -17,
+"boy": 2.14
+},
+"golem": {
+"dc": 1,
+"tri": 424,
+"parts": 3,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": 26,
+"boy": 1.63
+},
+"hound": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 1.1
+},
+"imp": {
+"dc": 5,
+"tri": 2474,
+"parts": 21,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -3,
+"boy": 1.05
+},
+"shade": {
+"dc": 6,
+"tri": 1936,
+"parts": 12,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -10,
+"boy": 1.7
+},
+"ghoul": {
+"dc": 1,
+"tri": 248,
+"parts": 1,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": 39,
+"boy": 0.79
+},
+"bomber": {
+"dc": 5,
+"tri": 2760,
+"parts": 15,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 2.08
+},
+"charger": {
+"dc": 5,
+"tri": 1928,
+"parts": 15,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 1.5
+},
+"wolf": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 1.05
+},
+"treant": {
+"dc": 5,
+"tri": 1352,
+"parts": 12,
+"prim": 4,
+"glb": 0,
+"acc": 0,
+"ayak": -2,
+"boy": 2.47
+},
+"necro": {
+"dc": 4,
+"tri": 1916,
+"parts": 11,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -10,
+"boy": 1.73
+},
+"cultist": {
+"dc": 4,
+"tri": 1636,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -11,
+"boy": 1.8
+},
+"gravedog": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -0.0,
+"boy": 0.91
+},
+"knight": {
+"dc": 3,
+"tri": 4956,
+"parts": 2,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 2.01
+},
+"crawler": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": 1,
+"boy": 0.8
+},
+"siren": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -25,
+"boy": 2.28
+},
+"leech": {
+"dc": 5,
+"tri": 2760,
+"parts": 15,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.62
+},
+"eel": {
+"dc": 2,
+"tri": 1724,
+"parts": 2,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -0.0,
+"boy": 1.11
+},
+"dryad": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -47,
+"boy": 2.47
+},
+"stag": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -52,
+"boy": 1.61
+},
+"spore": {
+"dc": 5,
+"tri": 2760,
+"parts": 15,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.58
+},
+"huntress": {
+"dc": 4,
+"tri": 2964,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 1.68
+},
+"smelter": {
+"dc": 5,
+"tri": 4434,
+"parts": 15,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 2.18
+},
+"slag": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -2,
+"boy": 0.76
+},
+"forgeghost": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -48,
+"boy": 2.44
+},
+"magmaw": {
+"dc": 2,
+"tri": 760,
+"parts": 3,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 1.55
+},
+"inquis": {
+"dc": 5,
+"tri": 1844,
+"parts": 11,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -14,
+"boy": 2.13
+},
+"gargoyle": {
+"dc": 5,
+"tri": 1268,
+"parts": 14,
+"prim": 4,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.58
+},
+"flagell": {
+"dc": 4,
+"tri": 2356,
+"parts": 14,
+"prim": 2,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.44
+},
+"choir": {
+"dc": 3,
+"tri": 484,
+"parts": 3,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -32,
+"boy": 1.65
+},
+"angel": {
+"dc": 7,
+"tri": 4522,
+"parts": 18,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -12,
+"boy": 2.54
+},
+"v_zombie": {
+"dc": 4,
+"tri": 2116,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -57,
+"boy": 1.56
+},
+"v_fiend": {
+"dc": 5,
+"tri": 2176,
+"parts": 15,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 1.38
+},
+"v_caster": {
+"dc": 4,
+"tri": 1636,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -20,
+"boy": 2.51
+},
+"v_brute": {
+"dc": 4,
+"tri": 2116,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -8,
+"boy": 2.38
+},
+"v_archer": {
+"dc": 4,
+"tri": 2964,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -8,
+"boy": 1.64
+},
+"v_drowned": {
+"dc": 4,
+"tri": 2116,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -7,
+"boy": 1.68
+},
+"v_wraith": {
+"dc": 3,
+"tri": 484,
+"parts": 3,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -26,
+"boy": 1.69
+},
+"v_golem": {
+"dc": 4,
+"tri": 904,
+"parts": 10,
+"prim": 4,
+"glb": 0,
+"acc": 0,
+"ayak": -7,
+"boy": 2.01
+},
+"v_hound": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -3,
+"boy": 1.54
+},
+"v_imp": {
+"dc": 5,
+"tri": 2176,
+"parts": 15,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.04
+},
+"v_shade": {
+"dc": 2,
+"tri": 150,
+"parts": 2,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -11,
+"boy": 1.15
+},
+"v_ghoul": {
+"dc": 4,
+"tri": 2116,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -15,
+"boy": 1.45
+},
+"v_bomber": {
+"dc": 4,
+"tri": 2368,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -62,
+"boy": 1.81
+},
+"v_charger": {
+"dc": 5,
+"tri": 1928,
+"parts": 15,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -7,
+"boy": 1.43
+},
+"v_wolf": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 1.51
+},
+"v_treant": {
+"dc": 5,
+"tri": 1064,
+"parts": 11,
+"prim": 4,
+"glb": 0,
+"acc": 0,
+"ayak": -9,
+"boy": 2.27
+},
+"v_necro": {
+"dc": 4,
+"tri": 1636,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -19,
+"boy": 1.84
+},
+"v_cultist": {
+"dc": 4,
+"tri": 1636,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -19,
+"boy": 1.84
+},
+"v_gravedog": {
+"dc": 2,
+"tri": 544,
+"parts": 2,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": 41,
+"boy": 0.53
+},
+"v_knight": {
+"dc": 4,
+"tri": 5052,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -12,
+"boy": 2.05
+},
+"v_crawler": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -7,
+"boy": 1.17
+},
+"v_siren": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -31,
+"boy": 2.05
+},
+"v_leech": {
+"dc": 3,
+"tri": 2272,
+"parts": 1,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.74
+},
+"v_eel": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -11,
+"boy": 1.06
+},
+"v_dryad": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -100,
+"boy": 2.2
+},
+"v_stag": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -8,
+"boy": 1.55
+},
+"v_spore": {
+"dc": 4,
+"tri": 2368,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -12,
+"boy": 2.29
+},
+"v_huntress": {
+"dc": 4,
+"tri": 2964,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -17,
+"boy": 1.56
+},
+"v_smelter": {
+"dc": 5,
+"tri": 4314,
+"parts": 15,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -12,
+"boy": 2.38
+},
+"v_slag": {
+"dc": 4,
+"tri": 1868,
+"parts": 14,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -7,
+"boy": 0.76
+},
+"v_forgeghost": {
+"dc": 3,
+"tri": 696,
+"parts": 3,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -33,
+"boy": 2.31
+},
+"v_magmaw": {
+"dc": 4,
+"tri": 904,
+"parts": 10,
+"prim": 4,
+"glb": 0,
+"acc": 0,
+"ayak": -11,
+"boy": 1.56
+},
+"v_inquis": {
+"dc": 5,
+"tri": 1826,
+"parts": 11,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -22,
+"boy": 2.67
+},
+"v_gargoyle": {
+"dc": 5,
+"tri": 964,
+"parts": 11,
+"prim": 4,
+"glb": 0,
+"acc": 0,
+"ayak": -8,
+"boy": 1.53
+},
+"v_flagell": {
+"dc": 1,
+"tri": 248,
+"parts": 1,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": 41,
+"boy": 0.86
+},
+"v_choir": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -27,
+"boy": 2.26
+},
+"v_angel": {
+"dc": 6,
+"tri": 4506,
+"parts": 16,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 2.61
+},
+"kulsutun": {
+"dc": 4,
+"tri": 904,
+"parts": 10,
+"prim": 4,
+"glb": 0,
+"acc": 0,
+"ayak": -2,
+"boy": 2.03
+},
+"goblin": {
+"dc": 5,
+"tri": 2176,
+"parts": 15,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.5
+},
+"mimic": {
+"dc": 4,
+"tri": 2116,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.68
+},
+"ghoul12": {
+"dc": 4,
+"tri": 2116,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.53
+},
+"bloat12": {
+"dc": 4,
+"tri": 2368,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.95
+},
+"serpent12": {
+"dc": 2,
+"tri": 496,
+"parts": 2,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": 47,
+"boy": 0.6
+},
+"glass12": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -29,
+"boy": 2.15
+},
+"helmskel12": {
+"dc": 5,
+"tri": 2964,
+"parts": 13,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -7,
+"boy": 1.62
+},
+"lavahound12": {
+"dc": 5,
+"tri": 1868,
+"parts": 15,
+"prim": 2,
+"glb": 0,
+"acc": 0,
+"ayak": -0.0,
+"boy": 1.01
+},
+"horned12": {
+"dc": 2,
+"tri": 150,
+"parts": 2,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -12,
+"boy": 1.15
+},
+"bonebeast12": {
+"dc": 5,
+"tri": 1868,
+"parts": 15,
+"prim": 2,
+"glb": 0,
+"acc": 0,
+"ayak": -0.0,
+"boy": 0.83
+},
+"shadowolf12": {
+"dc": 5,
+"tri": 1868,
+"parts": 15,
+"prim": 2,
+"glb": 0,
+"acc": 0,
+"ayak": -0.0,
+"boy": 1.01
+},
+"rustknight12": {
+"dc": 5,
+"tri": 5052,
+"parts": 13,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -5,
+"boy": 1.88
+},
+"plague12": {
+"dc": 5,
+"tri": 1868,
+"parts": 15,
+"prim": 2,
+"glb": 0,
+"acc": 0,
+"ayak": -0.0,
+"boy": 0.97
+},
+"whiteroot12": {
+"dc": 5,
+"tri": 1064,
+"parts": 11,
+"prim": 4,
+"glb": 0,
+"acc": 0,
+"ayak": -2,
+"boy": 2.16
+},
+"vortex12": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -63,
+"boy": 2.68
+},
+"chained12": {
+"dc": 4,
+"tri": 2116,
+"parts": 14,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -6,
+"boy": 2.32
+},
+"wingarg12": {
+"dc": 2,
+"tri": 760,
+"parts": 3,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -3,
+"boy": 1.49
+},
+"frostlich12": {
+"dc": 4,
+"tri": 1636,
+"parts": 10,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -11,
+"boy": 1.91
+},
+"reaper12": {
+"dc": 5,
+"tri": 2176,
+"parts": 15,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -3,
+"boy": 1.38
+},
+"arbalist12": {
+"dc": 5,
+"tri": 2964,
+"parts": 13,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -4,
+"boy": 1.49
+},
+"bellpriest12": {
+"dc": 2,
+"tri": 1288,
+"parts": 2,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -12,
+"boy": 1.81
+},
+"bloodweave12": {
+"dc": 7,
+"tri": 1536,
+"parts": 11,
+"prim": 1,
+"glb": 0,
+"acc": 0,
+"ayak": -43,
+"boy": 2.43
+},
+"king": {
+"dc": 16,
+"tri": 10772,
+"parts": 19,
+"prim": 0,
+"glb": 0,
+"acc": 0,
+"ayak": -10,
+"boy": 4.33
+},
+"nun": {
+"dc": 12,
+"tri": 2064,
+"parts": 15,
+"prim": 2,
+"glb": 0,
+"acc": 0,
+"ayak": -70,
+"boy": 4.29
+},
+"kok": {
+"dc": 14,
+"tri": 2296,
+"parts": 18,
+"prim": 4,
+"glb": 0,
+"acc": 0,
+"ayak": -1,
+"boy": 3.99
+},
+"smith": {
+"dc": 11,
+"tri": 6116,
+"parts": 15,
+"prim": 5,
+"glb": 0,
+"acc": 0,
+"ayak": -3,
+"boy": 3.53
+},
+"bishop": {
+"dc": 14,
+"tri": 4000,
+"parts": 18,
+"prim": 3,
+"glb": 0,
+"acc": 0,
+"ayak": -2,
+"boy": 4.2
+}
+}

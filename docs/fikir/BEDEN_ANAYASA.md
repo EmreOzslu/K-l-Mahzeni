@@ -49,14 +49,17 @@
 | Hayvan | Prosedürel yürüyüş döngüsü (adım fazı, omurga dalgası, kürek/kalça) ya da V1-02 köprüsüyle dış klip | — |
 | 60 FPS | Uzakta sade beden (LOD); bütçe: aşağıdaki tablo; her iş `tools/perf.py` ve yeni `tools/beden.py` kapısından geçer | — |
 
-**Bütçe (ilk tahmin; V6-01 aracı bugünkü değerleri ölçünce kesinleşir):**
-| Varlık | Çizim çağrısı | Üçgen | Not |
-|---|---|---|---|
-| Kahraman | ≤ 14 | ≤ 6K | ekipman dahil |
-| Kasaba NPC | ≤ 6 | ≤ 1,5K | 25 m üstünde ≤ 2 |
-| Sıradan düşman | ≤ 8 | ≤ 2,5K | ekranda 30+ olabilir |
-| Patron | ≤ 24 | ≤ 8K | aksesuarlar birleştirilmiş |
-| Hayvan | ≤ 5 | ≤ 1,5K | |
+**Bütçe (V6-01 ile ölçüldü, 2026-12-07; `python3 tools/beden.py`, ayrıntı `docs/oto/BEDEN.md`):**
+Çizim çağrısı fps17 birleştirmesinden sonraki gerçek değerdir. İlk tahmin (kahraman ≤ 14 çç / 6K) ölçümle tutmadı: kahramanın zırh/ekipman GLB'leri tek başına ~51K üçgen. Tavan = bundan sonra aşılamaz; hedef = V6 sonunda.
+| Varlık | Ölçülen ort. (çç / üçgen / kutu parça) | Tavan (çç / üçgen) | Hedef | Not |
+|---|---|---|---|---|
+| Kahraman | 62 / 51K / 3 | 64 / 55K | ≤ 40 çç | ekipman dahil; zırh GLB'leri birleştirilecek (V6-14) |
+| Kasaba NPC | 13 / 5,8K / 14,6 | 14 / 6K | kutu parça 0; 25 m üstünde ≤ 2 çç | isimli GLB NPC'ler 20–31K üçgen: uzak LOD şart (V6-15) |
+| Sıradan düşman | 4 / 1,9K / 0,9 | 8 / 3K | ayak kusuru 0 | ekranda 30+ olabilir |
+| Patron | 13 / 5K / 2,8 | 24 / 12K | aksesuarlar birleştirilmiş | |
+| Hayvan | 6,5 / 0,3K / 9,5 | 6 / 1,5K | kutu parça 0 | köpek/at bugün tamamen kutu (V6-12) |
+
+**Kapı:** `python3 tools/beden.py --kapi` tabana (`tools/beden_taban.json`) göre kategori ortalamasında gerileme arar (çç +%8, üçgen +%12, kutu parça +0,6, ayak kusuru). Taban, bilinçli bir iyileştirmeden sonra `--taban` ile yenilenir. Yakın çekim: `--foto [ad…]`, kara siluet: `--foto --siluet`.
 
 ## Varlık kontrol listesi (her yeni/düzenlenen varlık için)
 - [ ] 1 · Gövde: S omurga, göğüs > bel < kalça; boyun eğik; kafatası/çene/kaş; konik uzuvlar; dirsek ve diz boğumu; el ve topuklu ayak. Kutu/küp/düz silindir yok.
@@ -64,4 +67,4 @@
 - [ ] 3 · Katmanlar: iç/orta/dış ayrı; dış katman salınır; her aksesuar bağlantı noktasında.
 - [ ] 4 · Malzeme: tek renk yüzey yok; malzemeye göre pürüzlülük ve aşınma; ayak zeminde, temas gölgesi var.
 - [ ] 5 · Tür: düşmanda arketip beden ve okunur hazırlık/vuruş/toparlanma; patronda aksesuarlar kemikte; hayvanda adım fazı.
-- [ ] 6 · Bütçe: `tools/beden.py` (çizim çağrısı, üçgen, kutu sayısı, ayak teması) ve `tools/perf.py` geçer; LOW kalitede sade.
+- [ ] 6 · Bütçe: `tools/beden.py --kapi` (çizim çağrısı, üçgen, kutu sayısı, ayak teması) ve `tools/perf.py` geçer; `--foto` yakın çekimi bakıldı; LOW kalitede sade.
