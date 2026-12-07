@@ -5,6 +5,7 @@
 #   tools/ship.sh "mesaj" --noqa             yalnız belge/araç değişikliği
 #   tools/ship.sh "mesaj" --nomain           main'e itme
 #   tools/ship.sh "mesaj" --perf             60 FPS kapısı (shader, efekt, kare başı iş, sahne nesnesi eklendiyse ZORUNLU)
+#   (otomatik) ~/.cache/km-gorsel/beden referansı varsa ve src/js değiştiyse V6 siluet karşılaştırması: uyarı verir, engellemez
 set -eo pipefail
 cd "$(dirname "$0")/.."
 MSG="$1"; shift || true
@@ -22,6 +23,11 @@ if [ $QA != no ]; then
   F=$([ $QA = quick ] && echo --quick || true); T=$([ $QA = quick ] && echo 400 || echo 900)
   if ! timeout $T python3 tools/qa.py $F > qa_out/ship.log 2>&1; then grep -E '✔|✘|Error' qa_out/ship.log | head -8; echo '✘ QA geçmedi: commit yapılmadı (qa_out/ship.log)'; exit 1; fi
   grep -E '✔' qa_out/ship.log
+fi
+# V6-16 görsel regresyon (uyarı, engellemez): referans varsa ve oyun kodu değiştiyse arketip siluetleri karşılaştırılır
+GREF="${KM_GORSEL:-$HOME/.cache/km-gorsel}/beden/tolerans.json"
+if [ $QA != no ] && [ -f "$GREF" ] && git status --porcelain src/js | grep -q .; then
+  timeout 900 python3 tools/gorsel.py --beden > qa_out/gorsel.log 2>&1 && echo '✔ görsel: V6 siluetleri referansta' || { grep -E '^✘' qa_out/gorsel.log | head -6; echo '⚠ görsel: siluet değişti (qa_out/gorsel.log; bilerek ise: python3 tools/gorsel.py --ref --beden)'; }
 fi
 if [ $PERF = 1 ]; then timeout 600 python3 tools/perf.py 2>&1 | grep -E "✔|✘" ; [ ${PIPESTATUS[0]} = 0 ] || { echo "✘ 60 FPS şiarı: perf kapısı geçmedi, commit yapılmadı"; exit 1; }; fi
 git add -A

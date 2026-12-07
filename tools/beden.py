@@ -118,7 +118,8 @@ async def olc():
 
 FOTO_T = ['ark_agir','ark_cevik','ark_denge','fiend','drowned','imp','ghoul','bomber','leech','spore','smelter','flagell','angel','caster','knight','shade','necro','inquis','huntress','kahraman', 'demirci', 'npc0', 'dizi', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'stag', 'charger', 'hound', 'crawler', 'gravedog', 'king', 'nun', 'kok', 'smith', 'bishop']
 CAMJS = r"""(()=>{window.BF6={o:null,a:.6,d:3,h:1.7};updateCamera=function(){const F=BF6,r=F.o;if(!r)return;const p=r.getWorldPosition(new THREE.Vector3());
- const yaw=(F.yaw||0)+F.a,ly=F.ly!=null?F.ly:F.h*.5,cy=F.ly!=null?F.ly+.04:F.h*.62;camera.position.set(p.x+Math.sin(yaw)*F.d,p.y+cy,p.z+Math.cos(yaw)*F.d);camera.lookAt(p.x,p.y+ly,p.z);};
+ let yw=F.yaw||0;if(F.yo){const v=new THREE.Vector3(0,0,1).applyQuaternion(F.yo.getWorldQuaternion(new THREE.Quaternion()));yw=Math.atan2(v.x,v.z);}/* V6-16: canlı yön (dönen aktör) */
+ const yaw=yw+F.a,ly=F.ly!=null?F.ly:F.h*.5,cy=F.ly!=null?F.ly+.04:F.h*.62;camera.position.set(p.x+Math.sin(yaw)*F.d,p.y+cy,p.z+Math.cos(yaw)*F.d);camera.lookAt(p.x,p.y+ly,p.z);};
  const st=document.createElement('style');st.textContent='body>*:not(#wrap){visibility:hidden!important}#labels,#hud{display:none!important}';document.head.appendChild(st);return 1})()"""
 
 
@@ -126,20 +127,27 @@ async def foto(ad):
     """Arketip yakın çekimleri: her varlık 3/4 önden ve yandan; --siluet: kara siluet açık zeminde (okunurluk testi)."""
     from playwright.async_api import async_playwright
     s, port = serve()
-    out = os.path.join(ROOT, 'qa_out', 'beden'); os.makedirs(out, exist_ok=True)
+    out = os.environ.get('KM_FOTO_OUT') or os.path.join(ROOT, 'qa_out', 'beden'); os.makedirs(out, exist_ok=True)
+    acilar = (os.environ.get('KM_FOTO_ACI') or '34,yan,yuz,bel').split(',')  # gorsel.py (V6-16): yalnız 34 + yan
     sil = '--siluet' in sys.argv
     exe = next(iter(sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))), None)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or exe, args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
         pg = await (await b.new_context(viewport={'width': 520, 'height': 640})).new_page()
-        await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
+        tohum = "Math.random=(()=>{let x=%d;return()=>((x=(x*16807)%%2147483647)/2147483647)})();" % int(os.environ['KM_TOHUM']) if os.environ.get('KM_TOHUM') else ''
+        dondur = bool(os.environ.get('KM_DONDUR'))  # gorsel.py (V6-16): çekimde hedefin canlandırması durur, dinlenme duruşuna döner
+        await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');" + tohum)
         await pg.goto(f'http://127.0.0.1:{port}/index.html'); await pg.wait_for_timeout(4000)
         ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
         clean = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
         await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
         await pg.wait_for_selector('#cName', state='visible', timeout=120000); await pg.fill('#cName', 'Beden')
+        if dondur:  # dinlenme duruşu: iskeletin İLK canlandırmasından hemen önceki yerel dönüşümler (kurulum sonrası tüm ölçek/ek dahil)
+            await ev("(()=>{const _a=animRig;animRig=function(r){if(r&&r.frz6)return;if(r&&r.root&&!r.rest6){const R=[];r.root.traverse(o=>{if(o!==r.root&&o!==r.yaw&&!o.isMesh)R.push([o,o.position.clone(),o.quaternion.clone(),o.scale.clone()]);});r.rest6=R;}return _a.apply(this,arguments);};return 1})()")
         await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(6000); await ev(clean)
         await ev(CAMJS)
+        if dondur:  # uzak LOD (99_beden) kasaba ustalarını gizler; çekimde hepsi tam beden
+            await ev("(()=>{if(typeof LOD99!=='undefined')LOD99.off=true;return 1})()"); await pg.wait_for_timeout(400)
         if sil:
             await ev("(()=>{BF6.k=new THREE.MeshBasicMaterial({color:0x0b0a09});return 1})()")
         async def shoot(nm, sel, h):
@@ -153,16 +161,21 @@ async def foto(ad):
                      "if(!BF6.st){const G=new THREE.Group();G.add(new THREE.HemisphereLight(0xd9d2ca,0x24201c,.95));const d=new THREE.DirectionalLight(0xfff0dc,1.15);d.position.set(3,6,4);G.add(d);const fl=new THREE.Mesh(new THREE.CircleGeometry(2.2,40),new THREE.MeshLambertMaterial({color:0x3d3731}));fl.rotation.x=-Math.PI/2;G.add(fl);G.traverse(o=>o.layers.set(30));BF6.st=G;BF6.fl=fl;}"
                      "const p=BF6.hero?new THREE.Vector3(P.x,0,P.z):r.getWorldPosition(new THREE.Vector3());BF6.st.position.set(p.x,typeof gY10==='function'?gY10(p.x,p.z)+.002:0,p.z);BF6.fl.scale.setScalar(Math.max(1,BF6.h*.6));BF6.st.children[1].target=r;scene.add(BF6.st);camera.layers.set(30);BF6.bg=scene.background;BF6.fog=scene.fog;scene.fog=null;scene.background=new THREE.Color(%s);"
                      "if(BF6.k)r.traverse(m=>{if(m.isMesh){m.userData.bf6=m.material;m.material=BF6.k}});return 1})()" % ('0xd9d2ca' if sil else '0x1c1815'))
+            if os.environ.get('KM_SIL_SADE'):  # gorsel.py (V6-16): zemin diski siluetle aynı koyulukta, ölçüyü bozar
+                await ev("(()=>{BF6.fl.visible=false;return 1})()")
+            if dondur:
+                await ev("(()=>{const o=%s;BF6.yo=o&&o.yaw||null;if(o&&o.rest6){o.frz6=1;window.FRZ6=o;for(const[x,p,q,s]of o.rest6){x.position.copy(p);x.quaternion.copy(q);if(Math.min(s.x,s.y,s.z)>.05)x.scale.copy(s);}o.root.updateMatrixWorld(true);}return 1})()" % sel)
             d0 = max(2.0, h * 1.45)
             for tag, a, d, ly in (('34', .6, d0, 'null'), ('yan', 1.5708, d0, 'null'), ('yuz', .3, .62, h * .9), ('bel', .25, 1.1, h * .52)):
                 if tag in ('yuz', 'bel') and (h < 1.3 or h > 2.4): continue
+                if tag not in acilar: continue
                 await ev("(()=>{BF6.a=%s;BF6.d=%s;BF6.ly=%s;return 1})()" % (a, d, ly)); await pg.wait_for_timeout(1300)
                 await pg.screenshot(path=os.path.join(out, f'{nm}_{tag}{"_sil" if sil else ""}.png'))
-            await ev("(()=>{const r=BF6.o;r.traverse(m=>{if(m.isMesh&&m.userData.bf6){m.material=m.userData.bf6;delete m.userData.bf6}});for(const o of BF6.L)o.layers.disable(30);camera.layers.mask=BF6.cl;scene.remove(BF6.st);scene.background=BF6.bg;scene.fog=BF6.fog;return 1})()")
+            await ev("(()=>{BF6.yo=null;if(window.FRZ6){FRZ6.frz6=0;FRZ6=null;}const r=BF6.o;r.traverse(m=>{if(m.isMesh&&m.userData.bf6){m.material=m.userData.bf6;delete m.userData.bf6}});for(const o of BF6.L)o.layers.disable(30);camera.layers.mask=BF6.cl;scene.remove(BF6.st);scene.background=BF6.bg;scene.fog=BF6.fog;return 1})()")
             print('  ✔', nm)
         town = {'kahraman': ('P.rig', 1.8), 'demirci': ("TOWN.anim.filter(a=>a.t==='npc')[0].r", 1.8), 'npc0': ("TOWN.anim.filter(a=>a.t==='npc')[1].r", 1.8)}
-        for k in ('guard', 'work', 'ref', 'kid', 'dog', 'horse'):
-            town[k] = ("(()=>{const L=TL10.act.filter(o=>o.kind==='%s'&&o.rig);let o=L.find(o=>o.root&&o.root.visible);if(!o&&L.length){o=L[0];o.x=P.x+2.5;o.z=P.z+2.5;o.root.position.x=o.x;o.root.position.z=o.z;}if(o){o.st='idle';o.t=99;o.root.visible=true;o.rig.root.visible=true;o.rig.lod99=0;}return o&&o.rig})()" % k, {'dog': .7, 'horse': 2.1, 'kid': 1.2}.get(k, 1.8))
+        for k in ('guard', 'work', 'ref', 'kid', 'dog', 'horse'):  # gorsel (dondur): hep ilk birey (görünen birey çekimden çekime değişiyordu)
+            town[k] = ("(()=>{const L=TL10.act.filter(o=>o.kind==='%s'&&o.rig);let o=%s;if(!o&&L.length){o=L[0];o.x=P.x+2.5;o.z=P.z+2.5;o.root.position.x=o.x;o.root.position.z=o.z;}if(o){o.st='idle';o.t=99;o.root.visible=true;o.rig.root.visible=true;o.rig.lod99=0;%s}return o&&o.rig})()" % (k, 'null' if dondur else 'L.find(o=>o.root&&o.root.visible)', 'o.acc=-1e9;' if dondur else ''), {'dog': .7, 'horse': 2.1, 'kid': 1.2}.get(k, 1.8))
         # dizi: sabit tohumlu 6 yeni beden yan yana (muhafız, işçi, kadın, kapüşonlu, avcı, sade) — aksesuar/soket ve görsel regresyon (V6-07, V6-16)
         town['dizi'] = ("(()=>{if(window.DZ6)return DZ6;const G=new THREE.Group();const D=[[{kind:'guard',k:4,g:'m'},{col:0x3a3e48,skin:0xb08868,helm:0x5a5a62,pads:0x6a6a72}],[{kind:'work',k:3,g:'m',job:'odun'},{col:0x5a4a32,skin:0xc89a78}],"
                         "[{kind:'ref',k:10,g:'f'},{col:0x6a3a3a,skin:0xd0a080}],[{kind:'ref',k:6,g:'m'},{col:0x4a4038,skin:0xb08868,hood:0x3a3228,cloak:0x2e2a36}],[{kind:'ref',k:9,g:'m',job:'avci'},{col:0x3a4a2a,skin:0xa07858}],[{kind:'ref',k:7,g:'m'},{col:0x4a3a5a,skin:0xc89a78}]];"
@@ -198,6 +211,8 @@ async def foto(ad):
                 for _ in range(25):
                     await pg.wait_for_timeout(600)
                     if await ev("(()=>{const r=BF6E.rig.root;return r.position.y>=gY10(r.position.x,r.position.z)-.01})()"): break
+                if dondur:  # çerçeve boyu canlı duruştan değil dinlenme duruşundan ölçülsün
+                    await ev("(()=>{const o=BF6E.rig;if(o&&o.rest6){o.frz6=1;for(const[x,p,q,s]of o.rest6){x.position.copy(p);x.quaternion.copy(q);if(Math.min(s.x,s.y,s.z)>.05)x.scale.copy(s);}o.root.updateMatrixWorld(true);}return 1})()")
                 h = await ev("(()=>{const b=new THREE.Box3().setFromObject(BF6E.rig.root);return Math.max(.8,b.max.y-b.min.y)})()")
                 await shoot(t, 'BF6E.rig', round(min(h, 5.5), 2))
                 await ev("(()=>{const e=BF6E;e.dead=true;Z.group.remove(e.rig.root);const k=Z.enemies.indexOf(e);if(k>=0)Z.enemies.splice(k,1);return 1})()")

@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Görsel regresyon:** her arketip için sabit kamera ekran görüntüsü ve siluet; her gönderimde karşılaştırma
