@@ -2333,6 +2333,30 @@ body:not(.f76-saf) #pTabs .tab{letter-spacing:0!important;padding-left:8px!impor
 body.mob #banner h2{font-size:clamp(13.5px,3.45vw,22.5px)!important}
 body.mob #banner p{font-size:9px!important}
 
+/* N01 · HUD'u tasarım ekranlarına dizme (docs/tasarim, Stitch referansı; oyunun gotik diline uyarlanmış)
+   1) Dikey mobil: seçili düşman/patron çubuğu (#bb) oyuncu çubuğunun (#pst10, y 40–53) ÜSTÜNE biniyordu → altına; etkiler (#buffs)
+      sayaçlar + can çubuğu ile kesişiyordu → çubukların altına, patron çubuğu açıksa onun da altına. Yatayda #buffs can çubuğunu kesiyordu.
+   2) Sağ üst bölge satırı (#ml17): tasarımdaki gibi "Kademe" ayrı pirinç rozet; bölge/DP ince yazı; dikeyde rekor kuyruğu gizli (üç nokta kalmasın).
+   Renkler tasarım sistemi: primary #A8916A (eskimiş pirinç), outline-variant #3D3731, surface-container-low #171412. */
+body.mob.port #bb{top:calc(var(--st,0px) + 58px)!important}
+body.mob.port #buffs{top:calc(var(--st,0px) + 58px)!important}
+body.mob.port.bb01 #buffs{top:calc(var(--st,0px) + 104px)!important}
+body.mob.land #buffs{top:calc(var(--st,0px) + 40px)!important}
+body.mob.land.bb01 #buffs{top:calc(var(--st,0px) + 86px)!important}
+#ml17 .k17{display:inline-block;font:600 10px/1 Cinzel,serif;letter-spacing:.06em;color:#c9ae7c;padding:3px 6px 2px;margin-left:3px;border:1px solid rgba(61,55,49,.9);border-radius:2px;background:rgba(23,20,18,.8);text-shadow:none;vertical-align:1px}
+#ml17 .z17{color:#d2cabd}
+body.mob #ml17{opacity:.9}
+body.mob #ml17 .k17{font-size:9px;padding:2px 5px 1px}
+body.mob #ml17 .r18{display:none}
+/* dikey: harita halkası (sağ üst ~98 px) ile sayaçlar arasında yalnız kademe rozeti; bölge/kat zaten karakter levhasında */
+body.mob.port #ml17{right:calc(var(--sr,0px) + 104px)!important;left:auto!important;max-width:84px!important;overflow:visible!important}
+body.mob.port #ml17 .z17,body.mob.port #ml17>i{display:none}
+/* 3) dinlenen kumanda izi (tasarım: sol altta soluk halka + düğme): dokunmatikte, kumanda görünmüyorken; dokununca gerçek kumanda çıkar */
+body.mob.tch68:not(.joy01):not(.pan14) #touch::before{content:"";position:fixed;width:72px;height:72px;border-radius:50%;pointer-events:none;
+ left:calc(var(--sl,0px) + 18px);bottom:calc(var(--sb,0px) + 18px);border:1px solid rgba(61,55,49,.75);opacity:.55;
+ background:radial-gradient(circle,rgba(36,32,28,.85) 0 14px,rgba(168,145,106,.55) 14.5px 15.5px,rgba(13,11,9,.4) 16.5px)}
+body.mob.port.tch68 #touch::before{bottom:calc(var(--sb,0px) + 70px)}
+
 </style>
 </head>
 <body>
@@ -18421,7 +18445,7 @@ async function dpFetch17(){if(DPLB17.busy)return;if(NET.room){msg('Odadayken tab
 const ML17={t:0,s:'',el:null,pos:''};
 XTICK.push(()=>{const now=performance.now();if(now<ML17.t||!P||MODE!=='play')return;ML17.t=now+1000;
  if(!ML17.el){ML17.el=document.createElement('div');ML17.el.id='ml17';document.body.appendChild(ML17.el);}
- const D=dpX17(),rk=rank17(D?D.all:0),s=dpOf17(Z);const t=`${typeof mlIc18==='function'?mlIc18():`<i style="color:${rk[2]}">◆</i>`} Kademe ${tierN17()} · ${mahzen17(Z,innerWidth<1000)}${s?` · <b>${s} DP</b>`:''}${typeof ml18==='function'?ml18():''}`;
+ const D=dpX17(),rk=rank17(D?D.all:0),s=dpOf17(Z);const t=`${typeof mlIc18==='function'?mlIc18():`<i style="color:${rk[2]}">◆</i>`}<span class="k17"> Kademe ${tierN17()}</span><span class="z17"> · ${mahzen17(Z,innerWidth<1000)}${s?` · <b>${s} DP</b>`:''}</span>${typeof ml18==='function'?ml18():''}`;/* N01: kademe ayrı rozet (tasarım), bölge/DP ince yazı */
  if(t!==ML17.s){ML17.s=t;ML17.el.innerHTML=t;}
  const m=document.getElementById('mmw');if(m){const r=m.getBoundingClientRect();const p=r.width?`${Math.round(innerWidth-r.right)},${Math.round(r.width)},${Math.round(r.top)},${Math.round(r.bottom)}`:'';
   if(p!==ML17.pos){ML17.pos=p;if(!r.width){ML17.el.style.display='none';}else{ML17.el.style.display='block';ML17.el.style.right=Math.max(4,innerWidth-r.right)+'px';ML17.el.style.maxWidth=Math.min(innerWidth-110,Math.max(215,r.width+40))+'px';
@@ -20970,10 +20994,10 @@ function ringNear25(x,z,n,r0,r1,keys,rar){const ks=keys||Object.keys(ENEMY).filt
  for(let i=0;i<n;i++){const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0);let x2=x+Math.cos(a)*r,z2=z+Math.sin(a)*r;try{if(blocked(x2,z2,.4)){x2=x;z2=z;}}catch(e){}const e=spawnEnemy(Z,ks[i%ks.length],x2,z2,rar!=null?rar:(Math.random()<.12?1:0));if(e){out.push(e);try{aggro(e);}catch(x){}}}return out;}
 function reward25(x,z,n,rar){for(let i=0;i<n;i++)try{dropLoot(x+R(-1,1),z+R(-1,1),rar==null?2:rar,false);}catch(e){}}
 /* ---------- C9 öğretici ---------- */
-const TUT25={el:null,i:-1,mv:0,x:0,z:0,sk:0,rl:0,fl:0,inv:-1,steps:[['Hareket et','Sol çubuk ya da WASD',()=>TUT25.mv>4],['Saldır','Sağdaki beceri düğmeleri ya da Boşluk/1–4',()=>TUT25.sk>0],['Takla at','⟫ düğmesi ya da Shift',()=>TUT25.rl>0],['İksir iç','Kırmızı şişe ya da Q',()=>TUT25.fl>0],['Ganimet topla','Yerdeki eşyanın üstünden geç ya da dokun',()=>P.inv&&TUT25.inv>=0&&P.inv.length>TUT25.inv]]};
+const TUT25={el:null,i:-1,mv:0,x:0,z:0,sk:0,rl:0,fl:0,inv:-1,steps:[['Hareket et','Sol çubuk ya da WASD',()=>TUT25.mv>4,'Sol alttaki halkayı sürükle','Move','Left stick or WASD','Drag the ring at bottom-left'],['Saldır','Sağdaki beceri düğmeleri ya da Boşluk/1–4',()=>TUT25.sk>0,'Sağ alttaki beceri düğmelerine dokun','Attack','Skill buttons or Space/1–4','Tap the skill buttons at bottom-right'],['Takla at','⟫ düğmesi ya da Shift',()=>TUT25.rl>0,'⟫ düğmesine dokun — saldırılardan sıyrıl','Dodge roll','⟫ button or Shift','Tap ⟫ to slip past attacks'],['İksir iç','Kırmızı şişe ya da Q',()=>TUT25.fl>0,'Kırmızı şişeye dokun','Drink a potion','Red flask or Q','Tap the red flask'],['Ganimet topla','Yerdeki eşyanın üstünden geç ya da dokun',()=>P.inv&&TUT25.inv>=0&&P.inv.length>TUT25.inv,'Yerdeki eşyanın üstünden geç ya da ona dokun','Pick up loot','Walk over the item or click it','Walk over the item or tap it']]};
 function tutOn25(){try{return localStorage.getItem('km_tut25')!=='1'&&P&&P.lvl<=5&&SET.tut25!==false;}catch(e){return false;}}
 function tutDraw25(){if(!TUT25.el){TUT25.el=document.createElement('div');TUT25.el.id='tut25';TUT25.el.addEventListener('click',e=>{if(e.target.closest('[data-tx25]')){try{localStorage.setItem('km_tut25','1');}catch(x){}TUT25.el.remove();TUT25.el=null;TUT25.i=99;}});document.body.appendChild(TUT25.el);}
- const S=TUT25.steps[TUT25.i];TUT25.el.innerHTML=`<small>İLK ADIMLAR ${TUT25.i+1}/${TUT25.steps.length}</small><b>${S[0]}</b><span>${S[1]}</span><button type="button" data-tx25="1">Geç</button>`;}
+ const S=TUT25.steps[TUT25.i],mb=document.body.classList.contains('mob'),en=typeof LANG12!=='undefined'&&LANG12==='en';TUT25.el.innerHTML=`<small>${en?'FIRST STEPS':'İLK ADIMLAR'} ${TUT25.i+1}/${TUT25.steps.length}</small><b>${en?S[4]:S[0]}</b><span>${en?(mb?S[6]:S[5]):(mb?S[3]:S[1])}</span><button type="button" data-tx25="1">${en?'Skip':'Geç'}</button>`;}
 {const _us=useSkill;useSkill=function(){const r=_us.apply(this,arguments);if(r!==false)TUT25.sk++;return r;};}
 {const _dr=doRoll;doRoll=function(){const r=_dr.apply(this,arguments);if(P&&P.roll>0)TUT25.rl++;return r;};}
 {const _f=flask;flask=function(){const n=P&&P.fl?P.fl[0]+P.fl[1]:0;const r=_f.apply(this,arguments);if(P&&P.fl&&P.fl[0]+P.fl[1]<n)TUT25.fl++;return r;};}
@@ -29154,6 +29178,15 @@ function look105(r,dt,s){const sp=s.spd||0,idle=sp<.15&&!s.act&&!(typeof P!=='un
  let want=0;if(LK105.tx!=null&&r.yaw){const a=Math.atan2(LK105.tx-P.x,LK105.tz-P.z);want=Math.max(-.75,Math.min(.75,angDiff(a,r.yaw.rotation.y)));}
  LK105.y+=(want-LK105.y)*(1-Math.exp(-dt*(want?3.2:5)));if(r.head&&Math.abs(LK105.y)>1e-4||r.lk105){r.lk105=1;off12(r.head.rotation,'y',LK105.y);}}
 {const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);if(!dt||!s||typeof P==='undefined'||!P||r!==P.rig||!KH105.on())return res;try{look105(r,dt,s);}catch(e){if(!KH105.err++)console.warn('bakis105',e);}return res;};}
+
+/* N01 · Mobil HUD durum sınıfları. CSS'te :has([style*=…]) kullanmak, oyunun her karede değiştirdiği
+   style öznitelikleri yüzünden stil geçersizleştirmesini pahalılaştırır; bunun yerine yalnız görünürlük
+   değiştiğinde body'ye sınıf yazan MutationObserver (kare başına maliyet yok).
+   body.bb01: boss/elit çubuğu (#bb) açık · body.joy01: dokunmatik çubuk (#joy) ekranda */
+{const bodyCls106=(id,c)=>{const el=document.getElementById(id);if(!el||typeof MutationObserver==='undefined')return;let v=null;
+ const f=()=>{const n=el.style.display==='block';if(n!==v){v=n;document.body.classList.toggle(c,n);}};
+ new MutationObserver(f).observe(el,{attributes:true,attributeFilter:['style']});f();};
+ bodyCls106('bb','bb01');bodyCls106('joy','joy01');}
 
 })();
 </script>
