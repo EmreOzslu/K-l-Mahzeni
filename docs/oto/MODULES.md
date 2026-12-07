@@ -310,3 +310,4 @@
 | `x/95_studyo.js` | DV95 · Geliştirici Stüdyosu (iPad için sade, oyunun içinde, edilgen katman) | 55 |
 | `x/96_rehber.js` | REH96 · Hızlı Rehber: yeni karakter, TUT25 'İlk adımlar' kartı bittikten sonra; yeni karakter, prologdan sonra kalede ~6 sn'lik kamera turu → mahzen girişi (wp) → 1. kat → bekçi → portal → 2. kat. | 5 |
 | `x/97_studyo.js` | STUDYO97 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
+| `x/98_mobilyay.js` | MY98 · Mobil başparmak yayı (Emre, 2026-12-07) | 4 |

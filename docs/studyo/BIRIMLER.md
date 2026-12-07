@@ -63,7 +63,7 @@ Ortak akış her birimde aynıdır: `tools/sync.sh` → `plan.py al` → kodla �
 - **Tamamlandı:** ses listesi ve tetikleyici satırı; sessiz modda çalışır.
 
 ## 7 · Mobil, HUD ve stüdyo araçları
-- **Alan:** `09_ui` (panel), `10_main` (girdi), `79_input`, `80_mobile`, `11_pad`, `31_padnav`, `x/32_kumanda`, `x/33_ayar`, `x/60_ilk` (ilk 15 dk, tek kart kuralı), `x/61_defter`, `x/67_okunur`, `x/68_katman`, `x/69_erisim`, `99zzzzzzzzzzz_cnt25` (İlk adımlar kartı), `x/96_rehber` (Hızlı Rehber), `99zzz_i18n12` (TR/EN), `x/73_atolye` + `x/95_studyo` + `editor/` (geliştirici stüdyosu), `tools/hud.py`, `tik.py`, `gorsel.py`.
+- **Alan:** `09_ui` (panel), `10_main` (girdi), `79_input`, `80_mobile`, `11_pad`, `31_padnav`, `x/32_kumanda`, `x/33_ayar`, `x/60_ilk` (ilk 15 dk, tek kart kuralı), `x/61_defter`, `x/67_okunur`, `x/68_katman`, `x/69_erisim`, `99zzzzzzzzzzz_cnt25` (İlk adımlar kartı), `x/96_rehber` (Hızlı Rehber), `x/98_mobilyay` (mobil tuş yelpazesi, %75 metin, her yerde Cinzel), `99zzz_i18n12` (TR/EN), `x/73_atolye` + `x/95_studyo` + `editor/` (geliştirici stüdyosu), `tools/hud.py`, `tik.py`, `gorsel.py`.
 - **İş:** iPad/Android dokunma, sürüklenebilir savaş tuşları, alt konuşma paneli, giriş ekranları, ayarlar ve ✕, sinematik atlama, kodeks/bestiyer/koleksiyon panelleri.
 - **Kapı:** `hud.py` kalıcı çakışma 0, `tik.py` kapanan tuş 0, dokunma hedefi ≥ 44 px.
 - **Devir:** metin içeriği → 4; perf → 1.
