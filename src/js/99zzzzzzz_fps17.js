@@ -13,8 +13,10 @@ const FPS17={L:31,EXC:/^(weap|wpn|shield|shld|cape|cloak|hair|bow|quiv|sheath|bl
  rigs:[],ri:0,G:new Map(),OG:new Map(),Gn:0,lights:null,ts:null,olm:{},st:{rigs:0,parts:0,meshes:0,heal:0},M:null,N:null};
 function okPart17(m){const t=m.material;if(!m.isMesh||m.isSkinnedMesh||m.isInstancedMesh||!t||Array.isArray(t))return false;
  const u=m.userData;if(u.sk17||u.dyn17||u.base||u.own||m.morphTargetInfluences)return false;
- if(t.transparent||t.side===THREE.BackSide||t.vertexColors||t.aoMap||t.lightMap||t===blobMat)return false;
- const a=m.geometry&&m.geometry.attributes;return !!(a&&a.position&&a.normal&&!a.color&&!a.skinIndex&&a.position.itemSize===3);}
+ if(t.transparent||t.side===THREE.BackSide||t.aoMap||t.lightMap||t===blobMat)return false;
+ /* köşe renkli malzeme (V6-14: sınıf imzaları) renk özniteliğiyle birleşir; renksiz malzemede renk özniteliği yine reddedilir */
+ const a=m.geometry&&m.geometry.attributes;if(!(a&&a.position&&a.normal&&!a.skinIndex&&a.position.itemSize===3))return false;
+ return t.vertexColors?!!(a.color&&a.color.itemSize===3):!a.color;}
 /* indekssiz Float32 kopya (position/normal/uv). GLB proplarının sıkıştırılmış (normalized Int16, interleaved) öznitelikleri
    ham .array kopyalanınca köşeler binlerce birim uzağa fırlıyordu: erişimcilerle (getX…) çözülür. */
 function flat17(g0){const g=new THREE.BufferGeometry(),ix=g0.index;for(const a of ['position','normal','uv']){const A=g0.attributes[a];if(!A)continue;const w=A.itemSize,n=ix?ix.count:A.count,r=new Float32Array(n*w);
@@ -26,14 +28,16 @@ function flat17i(g0,M){const A=g0.attributes,P=A.position,N=A.normal,U=A.uv&&A.u
  for(let i=0;i<c;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);p[i*3]=e[0]*x+e[4]*y+e[8]*z+e[12];p[i*3+1]=e[1]*x+e[5]*y+e[9]*z+e[13];p[i*3+2]=e[2]*x+e[6]*y+e[10]*z+e[14];
   const a=N.getX(i),b=N.getY(i),d=N.getZ(i);let X=q[0]*a+q[3]*b+q[6]*d,Y=q[1]*a+q[4]*b+q[7]*d,Z=q[2]*a+q[5]*b+q[8]*d;const l=Math.hypot(X,Y,Z)||1;n[i*3]=X/l;n[i*3+1]=Y/l;n[i*3+2]=Z/l;
   if(U){u[i*2]=U.getX(i);u[i*2+1]=U.getY(i);}}
+ const C=A.color&&A.color.itemSize===3?A.color:null;let col=null;if(C){col=new Float32Array(c*3);for(let i=0;i<c;i++){col[i*3]=C.getX(i);col[i*3+1]=C.getY(i);col[i*3+2]=C.getZ(i);}}
  const I=g0.index;let ix;if(I){ix=new Uint32Array(I.count);for(let i=0;i<I.count;i++)ix[i]=I.getX(i);}else{ix=new Uint32Array(c);for(let i=0;i<c;i++)ix[i]=i;}
  /* negatif ölçek (ayna) üçgen yönünü çevirir: dönüştürülmüş indekssiz kopyada applyMatrix4 bunu düzeltmiyordu, burada da aynı (davranış korunur) */
- return {p,n,u,ix,c};}
+ return {p,n,u,ix,c,col};}
 function geo17(L,bi,inv){/* L: parçalar; bi: parça→kemik sırası; inv: kök tersi. Kök-yerel, kemik indeksli tek İNDEKSLİ geometri */
  const M=FPS17.M||(FPS17.M=new THREE.Matrix4());let n=0,ni=0;const parts=L.map(m=>{M.multiplyMatrices(inv,m.matrixWorld);const g=flat17i(m.geometry,M);n+=g.c;ni+=g.ix.length;return g;});
  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),si=new Uint16Array(n*4),sw=new Float32Array(n*4),IX=n>65535?new Uint32Array(ni):new Uint16Array(ni);let o=0,oi=0;
- parts.forEach((g,k)=>{const c=g.c;pos.set(g.p,o*3);nor.set(g.n,o*3);uv.set(g.u,o*2);const b=bi[k];for(let i=0;i<c;i++){si[(o+i)*4]=b;sw[(o+i)*4]=1;}for(let i=0;i<g.ix.length;i++)IX[oi+i]=g.ix[i]+o;o+=c;oi+=g.ix.length;});
- const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+ const CL=parts[0]&&parts[0].col?new Float32Array(n*3):null;
+ parts.forEach((g,k)=>{const c=g.c;pos.set(g.p,o*3);nor.set(g.n,o*3);uv.set(g.u,o*2);if(CL&&g.col)CL.set(g.col,o*3);const b=bi[k];for(let i=0;i<c;i++){si[(o+i)*4]=b;sw[(o+i)*4]=1;}for(let i=0;i<g.ix.length;i++)IX[oi+i]=g.ix[i]+o;o+=c;oi+=g.ix.length;});
+ const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));if(CL)G.setAttribute('color',new THREE.BufferAttribute(CL,3));
  G.setAttribute('skinIndex',new THREE.BufferAttribute(si,4));G.setAttribute('skinWeight',new THREE.BufferAttribute(sw,4));G.setIndex(new THREE.BufferAttribute(IX,1));G.computeBoundingSphere();
  const s=G.boundingSphere;s.radius=s.radius*1.3+.3;return G;}
 /* vekil malzeme: aynı malzemeyi birleşmeyen bir parça (silah vb.) da kullanıyorsa SkinnedMesh vekili kullanır (program iki kez seçilmez).

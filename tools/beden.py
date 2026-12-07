@@ -84,7 +84,14 @@ async def olc():
          const seen={};for(const o of TL10.act){if(!o.rig)continue;const k=o.kind;seen[k]=(seen[k]||0)+1;if(seen[k]>3)continue;
           const cat=(k==='dog'||k==='horse'||k==='rat'||k==='raven')?'hayvan':'npc';R.push([cat,'kasaba '+k+' #'+seen[k],BD6(o.rig.root)]);}
          return R})()""")
-        rows += town
+        rows += [r for r in town if r[0] != 'kahraman']
+        # V6-14: sekiz sınıfın hepsi (imza + kahraman105 yeniden birleştirmesi dahil)
+        c0 = await ev("(()=>P.cls)()")
+        for c in ('sovalye', 'cadi', 'avci', 'rahip', 'arbalet', 'rahibe', 'bekci', 'dansci'):
+            await ev(f"(()=>{{P.cls='{c}';buildPlayerRig();return 1}})()")
+            await pg.wait_for_timeout(300)
+            rows.append(await ev(f"(()=>['kahraman','kahraman ({c})',BD6(P.rig.root)])()"))
+        await ev(f"(()=>{{P.cls='{c0}';buildPlayerRig();return 1}})()")
         await ev("(()=>{enterFloor(2,55);return 1})()")
         await pg.wait_for_timeout(5000)
         await ev(clean)

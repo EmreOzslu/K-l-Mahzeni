@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Kahramana uygulama:** mevcut torna bedenine kontrapost, katman ve bağlantı noktaları; 8 sınıf
