@@ -2,6 +2,7 @@
    1) Menü düğmeleri (#drwb10, #bMenu26): ☰ yazısı karo zeminin altında kalıyordu → SVG simge (yalnız simge, %85 opak)
    2) Saat/pil/gün hapı: daha küçük ve saydam; kademe satırının (#ml17) altına, haritanın soluna (üst üste binmez)
    3) Diyalog: mobil yatayda joystik ile iksirlerin arasında, kompakt ve yarı saydam (tasarımdaki "dialogue-box")
+   4) Sınıf seçimi vitrini: tüm boy + 3/4 açı (kamera render öncesi son kez ayarlanır)
    60 FPS: konumlar saniyede bir ve yalnız değişince yazılır. */
 const MENU81='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 function menuIco81(){for(const id of['drwb10','bMenu26']){const b=document.getElementById(id);if(!b||b.querySelector('svg'))continue;
@@ -16,3 +17,7 @@ XTICK.push(()=>{const n=performance.now();if(n<HD81.t||MODE!=='play')return;HD81
 
 
 
+/* sınıf seçimi vitrini: kamera geri + 3/4 açı (baş kesilmesin, tüm boy + üst boşluk). Son söz render öncesi, yalnız create'te. */
+{const _r=renderer.render;renderer.render=function(sc,cam){try{if(MODE==='create'&&cam===camera&&P&&P.rig&&!document.body.classList.contains('smp26')){
+ const ph=innerHeight<500,d=ph?6.4:6.6;camera.position.set(23.2+d*.18,ph?1.7:1.8,16.5+d*.98);camera.lookAt(23.2+(ph?.05:.12),ph?1.0:.97,16.5);
+ P.rig.yaw.rotation.y=-.52+CRV34.off+Math.sin(T*.55)*.08;}}catch(e){}return _r.apply(this,arguments);};}
