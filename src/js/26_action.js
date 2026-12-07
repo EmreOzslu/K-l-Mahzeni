@@ -18,7 +18,7 @@ const SA_ARCH={
  rain(m){for(let i=0;i<14;i++)after(i*.09,()=>{const a=R(0,6.28),d=R(.5,5.5),x=P.x+Math.cos(a)*d,z=P.z+Math.sin(a)*d;boltFx([new THREE.Vector3(x+R(-.5,.5),7,z),new THREE.Vector3(x,0,z)],m.c,2);hitArea(x,z,1.5,m.s,m.k/5,{kb:2});ringFx(x,z,m.c,.1,1.3,.25);if(i%4===0)shake(.2);});sfx('zap');}};
 const SAM={
  sovalye:[['dash','Kül Hücumu','➶',0xff7a30,3.2,7],['leap','Gökyüzü Darbesi','⤒',0xffa040,4.5,10],['spin','Kasırga Kılıcı','✺',0xff5a20,5,12],['nova','Öfke Patlaması','✹',0xff3a10,4,11],['vortex','Kül Girdabı','◎',0xd04a10,4.5,14]],
- cadi:[['chain','Zincir Şimşek','ϟ',0x8ab8ff,4.6,7],['rain','Fırtına Yağmuru','☈',0x6a9aff,5,12],['nova','Buz Halkası','❄',0x9fe8ff,4,10],['blink','Yıldırım Adım','⚡',0xc0d8ff,3.5,8],['vortex','Kara Bulut','◎',0x4a6aff,4.4,14]],
+ cadi:[['chain','Zincir Şimşek','ϟ',0x8ab8ff,4.6,7],['rain','Fırtına Yağmuru','☈',0x6a9aff,5,12],['nova','Buz Halkası','❄',0x9fe8ff,4,10],['blink','Yıldırım Adım','ϟ',0xc0d8ff,3.5,8],['vortex','Kara Bulut','◎',0x4a6aff,4.4,14]],
  avci:[['lances','Ok Yelpazesi','➹',0x9fe07a,4.6,7],['blink','Gölge Adımı','☾',0x6a8a4a,3.8,8],['meteor','Ok Sağanağı','✶',0xc0ff80,4.6,11],['dash','Avcı Kayması','➶',0x7ac05a,3,6],['rain','Gölge Okları','☈',0x5a7a3a,4.4,12]],
  rahip:[['vortex','Kan Girdabı','◎',0xd0103a,4.6,13],['nova','Kan Dalgası','✹',0xff2a4a,4.2,10],['blink','Ruh Çekişi','☾',0x8a0a2a,3.6,8],['chain','Damar Zinciri','ϟ',0xff4a6a,4.4,8],['leap','Kurban Sıçrayışı','⤒',0xb0102a,4.5,11]],
  arbalet:[['lances','Saçma Atışı','➹',0xffc060,4.8,7],['meteor','Barut Bombardımanı','✶',0xff8a2a,5,11],['dash','Geri Sıçrama','➶',0xffd080,2.6,6],['nova','Kara Barut','✹',0xffa040,4.4,10],['chain','Seken Kurşun','ϟ',0xffe080,4,8]],

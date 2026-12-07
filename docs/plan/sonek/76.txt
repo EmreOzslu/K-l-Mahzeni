@@ -1,0 +1,3 @@
+dal: claude/lucid-hypatia-dr5kno
+tarih: 2026-12-06
+modül: src/js/x/76_faz1.js (+ src/css/76_faz1.css) · Faz 1 sanat dili

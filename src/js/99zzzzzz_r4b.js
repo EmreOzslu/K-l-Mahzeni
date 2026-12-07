@@ -53,4 +53,4 @@ function boxUV14(g){let c=BUV14.get(g);if(c)return c;c=g.clone();if(!c.attribute
   else if(top==='phys')tip=`Hasarın çoğu fiziksel: zırh ${Math.round(ST.armor||0)}; zırh/kaçınma ya da mesafe koru.`;
   else if(S[0][1]/tot>=.7)tip=`Tek kaynak öldürdü (${esc(S[0][0])}): önce onu hedefle ya da uzaktan savaş.`;
   else tip='Kalabalığa yakalandın: koridora çekil, alan becerisi kullan.';
-  return h.replace(/<\/div>\s*$/,`<div class="dcw14">${bars}</div><p class="dtip14">💡 ${tip}</p></div>`);}catch(e){return h;}};}
+  return h.replace(/<\/div>\s*$/,`<div class="dcw14">${bars}</div><p class="dtip14">☼ ${tip}</p></div>`);}catch(e){return h;}};}

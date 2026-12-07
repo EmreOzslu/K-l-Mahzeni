@@ -2,7 +2,7 @@
  Hikâye: karakter, Kül Kalesi'nin ortasındaki dipsiz kuyunun söylentisini duyup gemiyle gelen bir yabancı. Rehber Yaren onu limanda karşılar,
  şehre yürütür, meydandan altı binayı renk koduyla tanıtır ("bunu buradan alırsın"), sonunda kuyuyu gösterir. Sonra oyun başlar.
  - Yalnız yeni karakterde (Sv 1, tecrübe 0, çevrimdışı), bir kez (P.intro27). Eski prolog (99k_prolog10) ve açılış yazısı (w4Intro) devre dışı.
- - Her an "Geç ⏭" (ya da Esc) → doğrudan meydana, renk kodlu bina kartıyla.
+ - Her an "Geç »" (ya da Esc) → doğrudan meydana, renk kodlu bina kartıyla.
  - Kamera: updateCamera sonrası odak kaydırma (yönelim aynı). Yürüyüş: oyuncunun kendi tık-yürüme yolu (astar + yürüme animasyonu).
  - Gemi kanalda kalıcı liman süsü olarak kalır: 2 birleşik ağ (ahşap + yelken), ışık eklenmez. */
 PERSIST.push('intro27');
@@ -39,7 +39,7 @@ function gTick27(dt){const r=IN27.guide;if(!r)return;const p=r.root.position,L=I
  else{r.w21=0;if(IN27.look){r.yaw.rotation.y=lerpAng21(r.yaw.rotation.y,Math.atan2(IN27.look[0]-p.x,IN27.look[1]-p.z),Math.min(1,dt*5));}}}
 function gIdle27(){const L=IN27.path;return!L||IN27.pi>=L.length;}
 /* ---------- arayüz ---------- */
-function ui27(){let d=document.getElementById('cin27');if(!d){d=document.createElement('div');d.id='cin27';d.innerHTML='<i class="t"></i><i class="b"></i><div class="cap"></div><button class="sk">'+ti27('Geç','Skip')+' ⏭</button>';document.body.appendChild(d);
+function ui27(){let d=document.getElementById('cin27');if(!d){d=document.createElement('div');d.id='cin27';d.innerHTML='<i class="t"></i><i class="b"></i><div class="cap"></div><button class="sk">'+ti27('Geç','Skip')+' »</button>';document.body.appendChild(d);
  d.querySelector('.sk').onclick=e=>{e.stopPropagation();skip27();};d.addEventListener('click',e=>{if(e.target.closest('.cap'))IN27.wait=0;});}return d;}
 function cap27(who,txt,col,sec){const d=ui27(),c=d.querySelector('.cap');const chip=col!=null?`<em style="background:${hex27(col)}"></em>`:'';
  c.innerHTML=`<b>${chip}${esc(who)}</b><p>${esc(txt)}</p><small>${ti27('dokun ›','tap ›')}</small>`;c.classList.remove('in');void c.offsetWidth;c.classList.add('in');IN27.wait=sec!=null?sec:Math.min(7,2.2+txt.length*.045);}

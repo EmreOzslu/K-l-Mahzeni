@@ -4,7 +4,7 @@ Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi no
 
 ## Alfa 1.4 · Derinlik ve Meydan Okumalar
 
-- **Yeni giriş ⚓**: prolog kalktı. Yeni karakter, kuyunun söylentisini duyup Kül Denizi'nden gemiyle gelen bir yabancı; limanda Rehber Yaren karşılıyor, şehre yürütüp altı binayı renk koduyla tanıtıyor (neyi nereden alırsın). Her an Geç ⏭.
+- **Yeni giriş ⸸**: prolog kalktı. Yeni karakter, kuyunun söylentisini duyup Kül Denizi'nden gemiyle gelen bir yabancı; limanda Rehber Yaren karşılıyor, şehre yürütüp altı binayı renk koduyla tanıtıyor (neyi nereden alırsın). Her an Geç ».
 - **Kül Kuyusu ⛓**: kalenin ortasında derin bir sondaj kuyusu; mahzene artık kafes asansörle inip çıkıyorsun. Çevresinde içine girilen altı bina: Han, Demirhane, Simyahane, Mühürhane, Çarşı, Talimhane. Ustalar içeride işinin başında; yanlarına gelince seni karşılıyorlar.
 - **İlk adımlar sade ⟡**: yeni karakterde sistemler seviye ilerledikçe tek tek açılır (Sv 2–20); her açılışta kısa bir tanıtım kartı nerede olduğunu ve ne işe yaradığını söyler. Ayarlar → kapatılabilir.
 - **Yol kuralları ⚙** · 48 yükseliş yolunun her biri artık oynayışını değiştiren bir kural getirir: Kan Rahibi canla büyü yapar, Gölge Gezgini taklada görünmez olur ve ilk vuruşu kesin kritiktir, Bariyer İlahı emdiği hasarı bir sonraki vuruşuna ekler, Kudret İlahı kritik yapamaz ama her vuruşu ağırdır… İlahlık, ilk yolun kuralının üstüne ikincisini ekler. Kurallar seçim kartında ve Yükseliş sekmesinde yazar.
@@ -125,7 +125,7 @@ Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi no
 ## Alfa 1.0.2 · Dikey ekran
 
 - **Dikey oynanış** · Yön kilidi kalktı: telefon dik de yatay da tutulabilir (APK ve web). Ayarlar → Ekran yönü: Otomatik / Yatay kilitle / Dikey kilitle. Dikeyde kamera karakteri ekranın üst-ortasına alır, alttaki başparmak alanı boş kalır. Döndürmede basılı kalan dokunuşlar bırakılır, tuval ve arayüz yeniden kurulur.
-- **Tek el modu** · Dikeyde harita sütunundaki 1✋ düğmesi ya da Ayarlar ile açılır: beceri yayı gizlenir, hareket ettikçe en yakın düşmana otomatik saldırır, hazır beceriyi (mana %35 üstündeyse) akıllıca kullanır; takla ve iksirler kalır. Yalnız sen açarsan çalışır.
+- **Tek el modu** · Dikeyde harita sütunundaki 1✕ düğmesi ya da Ayarlar ile açılır: beceri yayı gizlenir, hareket ettikçe en yakın düşmana otomatik saldırır, hazır beceriyi (mana %35 üstündeyse) akıllıca kullanır; takla ve iksirler kalır. Yalnız sen açarsan çalışır.
 - **Başparmak yayı** · Ana saldırı sağ altta, 4 beceri 95° yay üzerinde, takla solunda. Can ve mana iksiri birlikte, yayın sol-iç kenarında; haritadan tamamen ayrı. Harita ile yay arasında her zaman 16 px koridor. Düğmelerin görünmez dokunma payı büyüdü. Bekleme süresi son 3 saniyede ondalıklı; mana yetmiyorsa simge koyulaşır, basınca kısa titreşim.
 - **Dikey ekranlar** · Başlangıç menüsü tek sütun, karakter yaratma kaydırılabilir tek sütun ve sabit "Maceraya başla". Paneller tam ekran; başlık+Kapat üstte, sekmeler yatay kaydırmalı ikinci satırda. Lütuf/dal kartları alt alta, kayıt slotları 2 sütun, ölüm kaydı ve pasif ağaç bilgi kartı taşmaz. Klavye açılınca yazılan kutu görünür kalır.
 

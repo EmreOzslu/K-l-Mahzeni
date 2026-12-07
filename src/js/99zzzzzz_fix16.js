@@ -77,9 +77,9 @@ function bkRestore16(i){const e=bkList16().find(x=>x.i===i);if(!e)return;if(!con
  BK16.rest=e.raw;window.__noSave16=1;try{if(typeof SV5!=='undefined'){SV5.d=0;clearTimeout(SV5.t);SV5.t=0;}}catch(x){}localStorage.setItem(SAVEK,e.raw);setTimeout(()=>location.reload(),150);}
 {const _sv=save;save=function(){if(window.__noSave16)return;return _sv.apply(this,arguments);};}
 if(window.__saveNow){const _sn=window.__saveNow;window.__saveNow=function(){if(window.__noSave16)return;return _sn.apply(this,arguments);};}
-/* I94 · kayıt durumu: gerçek yazımda sağ üstte kısa 💾; Ayarlar'da son kayıt / son yedek saati */
+/* I94 · kayıt durumu: gerçek yazımda sağ üstte kısa ⎙; Ayarlar'da son kayıt / son yedek saati */
 {const S=localStorage,_s=S.setItem;S.setItem=function(k,v){if(window.__noSave16&&k===SAVEK&&v!==BK16.rest)return;/* geri yüklemeden sonra hiçbir yazım yedeği ezemez */const r=_s.apply(this,arguments);try{if(k===SAVEK){BK16.lastSave=Date.now();sv16Flash();}}catch(e){}return r;};}
-let SVF16=0;function sv16Flash(){const now=performance.now();if(now-SVF16<4000)return;SVF16=now;let e=document.getElementById('sv16');if(!e){e=document.createElement('div');e.id='sv16';e.textContent='💾';document.body.appendChild(e);}
+let SVF16=0;function sv16Flash(){const now=performance.now();if(now-SVF16<4000)return;SVF16=now;let e=document.getElementById('sv16');if(!e){e=document.createElement('div');e.id='sv16';e.textContent='⎙';document.body.appendChild(e);}
  e.classList.remove('on');void e.offsetWidth;e.classList.add('on');}
 function hm16(t){if(!t)return '—';const d=new Date(t);return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit'})+' '+d.toTimeString().slice(0,5);}
 /* B34 · üs çevrimdışı üretimi iki kez sayılmasın: bu cihazda görülen en yeni çalışma zamanı (wt) saklanır; eski bir kayıt/bulut kopyası

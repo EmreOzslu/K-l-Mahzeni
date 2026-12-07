@@ -29,10 +29,10 @@ function padBack(){const ov=padOverlay();if(!ov)return;sfx('ui_close');
 /* START: kısa bas = envanter, basılı tut = Komuta Menüsü */
 const PST={h:0,done:0};
 function padStart(held){const now=performance.now();if(held){if(!PST.h)PST.h=now;if(!PST.done&&now-PST.h>450){PST.done=1;cmdMenu();rumble(.4,.3,80);}}else if(PST.h){if(!PST.done)togglePanel('inv');PST.h=0;PST.done=0;}}
-const CMDS=[['🎒','Envanter','START kısa',()=>togglePanel('inv')],['✦','Beceriler','',()=>togglePanel('skills')],['⌘','Pasif Ağaç','SELECT',()=>togglePanel('pas')],['✺','Süper Halka','D-pad ◀',()=>saRing()],
- ['🏰','Kasabaya Dön','D-pad ▼',()=>townPortal()],['🐎','Binek','D-pad ▶',()=>{if(P.mount)toggleMount();else msg('Önce ahırdan binek al');}],['⚗','İksir 1','L1',()=>flask(0)],['⚗','İksir 2','L2',()=>flask(1)],
- ['⇪','Akıllı Kuşan','',()=>smartEquip()],['💰','Gereksizi Sat','',()=>sellJunk()],['🧲','Hepsini Topla','',()=>pickAll()],['🏷','Ganimet Etiketi','L3',()=>{SET.filt=SET.filt?0:2;msg(SET.filt?'Etiketler: Nadir+':'Etiketler: hepsi');}],
- ['🖱','Sanal İmleç','L3 3sn',()=>vcToggle()],['💾','Kaydet','',()=>{save();msg('Kaydedildi');}],['📦','Yedekle / Aktar','',()=>openBackup()],['📊','İstatistik','',()=>openStats()]];
+const CMDS=[['◫','Envanter','START kısa',()=>togglePanel('inv')],['✦','Beceriler','',()=>togglePanel('skills')],['⌘','Pasif Ağaç','SELECT',()=>togglePanel('pas')],['✺','Süper Halka','D-pad ◀',()=>saRing()],
+ ['♜','Kasabaya Dön','D-pad ▼',()=>townPortal()],['♞','Binek','D-pad ▶',()=>{if(P.mount)toggleMount();else msg('Önce ahırdan binek al');}],['⚗','İksir 1','L1',()=>flask(0)],['⚗','İksir 2','L2',()=>flask(1)],
+ ['⇪','Akıllı Kuşan','',()=>smartEquip()],['¤','Gereksizi Sat','',()=>sellJunk()],['⊃','Hepsini Topla','',()=>pickAll()],['⌗','Ganimet Etiketi','L3',()=>{SET.filt=SET.filt?0:2;msg(SET.filt?'Etiketler: Nadir+':'Etiketler: hepsi');}],
+ ['⌘','Sanal İmleç','L3 3sn',()=>vcToggle()],['⎙','Kaydet','',()=>{save();msg('Kaydedildi');}],['▣','Yedekle / Aktar','',()=>openBackup()],['▥','İstatistik','',()=>openStats()]];
 function cmdMenu(){if(MODE!=='play'){return;}let o=$('#cmdO');if(o){o.remove();return;}o=document.createElement('div');o.id='cmdO';
  /* HUD'daki bütün düğmeleri de topla */const extra=[];const seen=new Set(CMDS.map(c=>c[1]));for(const b of $$('#hud button,body > button,.dia,#side button')){const r=b.getBoundingClientRect();if(r.width<4)continue;const lab=(b.getAttribute('aria-label')||b.title||b.textContent||'').trim().slice(0,22);if(!lab||seen.has(lab))continue;seen.add(lab);extra.push(['•',lab,'',()=>b.click()]);}
  const all=CMDS.concat(extra);o.innerHTML=`<div class="cw"><div class="ch">KOMUTA MENÜSÜ <small>✕ seç · ○ kapat</small></div><div class="cg">${all.map((c,i)=>`<button data-cmd="${i}"><i>${c[0]}</i><b>${esc(c[1])}</b>${c[2]?`<small>${c[2]}</small>`:''}</button>`).join('')}</div></div>`;

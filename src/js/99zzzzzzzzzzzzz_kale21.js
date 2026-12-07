@@ -10,7 +10,7 @@ const KEN21=typeof LANG12!=='undefined'&&LANG12==='en';
 const tk21=(a,b)=>KEN21?b:a;
 /* ---------- binalar ---------- */
 const KB21=[
- {id:'han',n:'Han',en:'Inn',ic:'🍺',col:0xa88a48,r:[16,3,30,11],door:['s',22,24],sub:'Görevler · Sandık · Panolar',suben:'Quests · Stash · Boards',chim:[18,4.2],floor:0x6a4a30,
+ {id:'han',n:'Han',en:'Inn',ic:'♁',col:0xa88a48,r:[16,3,30,11],door:['s',22,24],sub:'Görevler · Sandık · Panolar',suben:'Quests · Stash · Boards',chim:[18,4.2],floor:0x6a4a30,
   keeper:{n:'Hancı Şükrü',col:0x5a3a28,skin:0xc09070,c:[23.5,5.0,23.5,9],st:[[21.4,4.8,'shelf',21.4,3.9],[20.9,5.2,'pour',20.4,4.6],[25.6,5.0,'wipe',25.6,6]]},
   take:[['xs_tav',23.5,6.9],['xs_board',18.2,6.0],['xs_seas',18.2,7.7],['stash',28.3,5.2,'chest',29.3,5.2],['xs_filt',28.3,7.7],['selvi',20.1,9.6,0,21,8.6],['npc3:^Doğan',27.6,9.0,0,27.8,10],
    ['npc3:^Sur Komutanı',22.2,8.0,0,21,8.6],['npc3:^Kör Ozan',18.8,9.9,0,17.6,9.4],['npc3:^Yaralı İzci',25.3,8.2,0,26.6,8.4]],

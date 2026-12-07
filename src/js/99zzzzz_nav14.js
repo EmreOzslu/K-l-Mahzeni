@@ -5,9 +5,9 @@
 const NAV14={on:true,items:[],trail:null,t:0};
 function glow14(){if(NAV14.gt)return NAV14.gt;const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d'),r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,255,255,.5)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,32,32);return NAV14.gt=new THREE.CanvasTexture(c);}
 function txtSpr14(t,sub){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.textAlign='center';g.lineJoin='round';
- g.font='bold 62px Cinzel,Georgia,serif';g.lineWidth=10;g.strokeStyle='rgba(20,0,40,.9)';g.strokeText(t,256,66);g.fillStyle='#e8c8ff';g.fillText(t,256,66);
- g.font='bold 26px Georgia,serif';g.lineWidth=6;g.strokeText(sub,256,108);g.fillStyle='#7fe0ff';g.fillText(sub,256,108);
- const tx=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false,depthTest:false,fog:false}));s.scale.set(5.2,1.3,1);s.renderOrder=20;return s;}
+ g.font='bold 62px Cinzel,Georgia,serif';g.lineWidth=6;g.strokeStyle='rgba(14,12,10,.85)';g.strokeText(t,256,66);g.fillStyle='#D4BA8A';g.fillText(t,256,66);
+ g.font='bold 26px Georgia,serif';g.lineWidth=6;g.strokeText(sub,256,108);g.fillStyle='#A7A096';g.fillText(sub,256,108);
+ const tx=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthWrite:false,depthTest:false,fog:false}));s.scale.set(3.4,.85,1);s.renderOrder=20;return s;}
 function portal14(z){try{const g=typeof navGoal11==='function'?navGoal11(z):null;if(!g)return;const grp=new THREE.Group();grp.position.set(g.x,2.65,g.z);
  const ad=THREE.AdditiveBlending,mb=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:ad,depthWrite:false,side:THREE.DoubleSide,fog:false});
  const r1=new THREE.Mesh(new THREE.TorusGeometry(1.25,.07,6,36),mb(0xb070ff,.9)),r2=new THREE.Mesh(new THREE.TorusGeometry(.95,.04,6,28),mb(0x7fe0ff,.8)),dk=new THREE.Mesh(new THREE.CircleGeometry(1.2,24),mb(0x8040e0,.16));

@@ -12,5 +12,5 @@
   /* Süper hareketler: 10'luk kombo zinciri ya da yakındaki patron/elit → sıradaki hazır hareket */
   if(typeof saCast==='function'&&typeof SACD!=='undefined'){AU2.next-=dt;const big=near(8).some(e=>e.boss||e.rar>=3);
    if(AU2.next<=0&&(AU2.hits>=10||(big&&AU2.hits>=4))){const L=saList();for(let k=0;k<L.length;k++){const i=(AU2.sa+k)%L.length;if(!(SACD[i]>0)&&near(9).length){AU2.sa=i+1;AU2.hits=0;AU2.next=2.5;try{saCast(i);}catch(_){}if(typeof bigMsg==='function'&&L[i])bigMsg('KOMBO · '+L[i].n,'#'+L[i].c.toString(16).padStart(6,'0'));break;}}}}});
- if(typeof SYSL!=='undefined')SYSL.push(['⚡','Otomatik güçler','Tanrı Çağrısı dolunca kalabalıkta kendiliğinden patlar; Kül Mızrağı 4,5 sn\'de bir fırlar; 10 vuruşluk kombo (patron/elite karşı 4) sıradaki süper hareketi tetikler.',null]);
+ if(typeof SYSL!=='undefined')SYSL.push(['ϟ','Otomatik güçler','Tanrı Çağrısı dolunca kalabalıkta kendiliğinden patlar; Kül Mızrağı 4,5 sn\'de bir fırlar; 10 vuruşluk kombo (patron/elite karşı 4) sıradaki süper hareketi tetikler.',null]);
 })();

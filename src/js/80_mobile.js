@@ -7,7 +7,7 @@ function mobHud9(){try{const on=MOB9()&&HMODE==='touch';document.body.classList.
  const vh=innerHeight,sz=Math.max(52,Math.min(76,vh*.15))*.8,k=sz/176;c.style.transform=`scale(${k})`;c.style.height=(176*2+30)+'px';const pl=$('#plate');const pb=pl?pl.getBoundingClientRect().bottom:60;c.style.top=Math.round(Math.max(56,pb+8)+vh*.08)+'px';c.style.bottom='auto';document.documentElement.style.setProperty('--xt9',Math.round(Math.max(56,pb+8))+'px');
  const oH=$('#oH'),oM=$('#oM');if(oH)oH.style.cssText='left:0;top:0;width:176px;height:176px';if(oM)oM.style.cssText='left:0;top:206px;width:176px;height:176px';
  let b=$('#bInv9');if(!b){b=document.createElement('button');b.className='dia';b.id='bInv9';b.setAttribute('aria-label','Çanta');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 13H4L5 8zm2 0h4V6a2 2 0 0 0-4 0z" fill="currentColor"/></svg>';b.style.cssText='left:-30px;top:55px';b.onclick=()=>togglePanel('inv');$('#mmw').appendChild(b);}
- let a=$('#bAuto9');if(!a){a=document.createElement('button');a.className='dia';a.id='bAuto9';a.setAttribute('aria-label','Otomasyon');a.innerHTML='<b>OTO</b>';a.style.cssText='left:-30px;top:100px';a.onclick=()=>{SET.auto9=!SET.auto9;saveSet();au9Chip();llPush(!SET.auto9?'⏸ Savaş otomasyonu kapalı':'▶ Savaş otomasyonu açık');};$('#mmw').appendChild(a);}
+ let a=$('#bAuto9');if(!a){a=document.createElement('button');a.className='dia';a.id='bAuto9';a.setAttribute('aria-label','Otomasyon');a.innerHTML='<b>OTO</b>';a.style.cssText='left:-30px;top:100px';a.onclick=()=>{SET.auto9=!SET.auto9;saveSet();au9Chip();llPush(!SET.auto9?'∥ Savaş otomasyonu kapalı':'▶ Savaş otomasyonu açık');};$('#mmw').appendChild(a);}
  au9Chip();const xp=$('#xpb');if(xp)xp.style.cssText=`position:fixed;left:30vw;width:34vw;bottom:calc(var(--sb) + 3px);top:auto;right:auto`;
  document.documentElement.style.setProperty('--hudH','0px');setTimeout(llFit,30);}catch(e){}}
 function au9Chip(){const a=$('#bAuto9');if(a)a.classList.toggle('on9',!!SET.auto9);}
@@ -17,7 +17,7 @@ setTimeout(mobHud9,300);setInterval(()=>{if(MOB9()&&!document.body.classList.con
 let AEQ9=0;
 function autoEq9(){if(!MOB9()||SET.aeq9===false||!P||P.dead||MODE!=='play')return;const now=performance.now();if(now-AEQ9<1200)return;
  const up=P.inv.some(it=>it&&it.kind==='gear'&&!it.unid&&!(it.cls&&it.cls!==P.cls)&&isUpgrade(it)>0);if(!up)return;AEQ9=now;const sig=()=>Object.keys(P.eq).map(k=>P.eq[k]&&P.eq[k].id).join(',');const s0=sig();
- try{smartEquip();}catch(e){return;}if(sig()!==s0){calcStats();llPush('🛡 Daha iyi eşya otomatik kuşanıldı');try{sfx('eq_a');}catch(e){}}}
+ try{smartEquip();}catch(e){return;}if(sig()!==s0){calcStats();llPush('⛨ Daha iyi eşya otomatik kuşanıldı');try{sfx('eq_a');}catch(e){}}}
 setInterval(autoEq9,700);
 /* ---- C) 20 PARÇALI SAVAŞ OTOMASYONU ---- */
 const AU9={aim:null,last:{},roll:0,bossPrep:null,step:0};
@@ -89,5 +89,5 @@ XTICK.push(dt=>{try{if(!P)return;if(P.tpBack>0){P.tpBack-=dt;if(INP.mv.x||INP.mv
  const t=P.tpCast>0?P.tpCast:P.tpBack>0?P.tpBack:0;let el=$('#tpc9');if(t>0){if(!el){el=document.createElement('div');el.id='tpc9';el.innerHTML='<i></i><b></b><small>hareket edersen iptal</small>';document.body.appendChild(el);}el.querySelector('b').textContent='Portal · '+t.toFixed(1)+' sn';el.querySelector('i').style.width=((1-t/2.5)*100)+'%';}else if(el)el.remove();}catch(e){}});
 /* mobil: Hızlı Mahzen alt-orta yerine haritanın solundaki küçük sütunda (etkileşim düğmesiyle çakışmasın) */
 setInterval(()=>{try{const on=document.body.classList.contains('mh9');let d=$('#qk9');const show=on&&MODE==='play'&&Z&&Z.kind==='town'&&!PANEL&&(P.maxFloor||0)>=2;
- if(show&&!d){d=document.createElement('button');d.className='dia';d.id='qk9';d.setAttribute('aria-label','Hızlı Mahzen');d.innerHTML='<b>⚡</b>';d.style.cssText='left:-30px;top:145px';d.onclick=()=>{try{quick6();}catch(e){}};$('#mmw').appendChild(d);}
+ if(show&&!d){d=document.createElement('button');d.className='dia';d.id='qk9';d.setAttribute('aria-label','Hızlı Mahzen');d.innerHTML='<b>ϟ</b>';d.style.cssText='left:-30px;top:145px';d.onclick=()=>{try{quick6();}catch(e){}};$('#mmw').appendChild(d);}
  else if(!show&&d)d.remove();}catch(e){}},600);

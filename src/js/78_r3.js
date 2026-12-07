@@ -9,11 +9,11 @@ function dvMul8(){const d=DV8();return Math.min(2.2,1+.12*d.n);}
 function dvCard8(add){const d=DV8();let c=$('#dv8c');if(c)c.remove();c=document.createElement('div');c.id='dv8c';
  c.innerHTML=`<small>DERİNLEŞTİN · ${d.n}. kat üst üste</small><b>Kese ${d.kese.toLocaleString('tr-TR')} altın <i>+${add}</i></b><em>Ganimet ×${dvMul8().toFixed(2)} · ${d.n>=5?'kasabaya dönünce <u>efsanevi</u> de var':'5 kat üst üste: efsanevi garantisi'} · ölürsen kese yanar</em><div><button class="btn sm" data-dv="in">⬇ Devam</button><button class="btn sm pri" data-dv="out">⌂ Kasabaya dön, al</button></div>`;
  document.body.appendChild(c);c.onclick=e=>{const b=e.target.closest('[data-dv]');if(!b)return;c.remove();if(b.dataset.dv==='out')try{goTown();}catch(x){}};setTimeout(()=>{if(c.parentNode)c.classList.add('out');setTimeout(()=>c.remove(),500);},6500);}
-function dvHud8(){let h=$('#dv8h');const d=DV8();const show=MODE==='play'&&Z&&Z.kind==='dungeon'&&d.kese>0;if(!show){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='dv8h';document.body.appendChild(h);}h.innerHTML=`⬇${d.n} · 💰${d.kese>=1e4?fmtN7(d.kese):d.kese}`;}
+function dvHud8(){let h=$('#dv8h');const d=DV8();const show=MODE==='play'&&Z&&Z.kind==='dungeon'&&d.kese>0;if(!show){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='dv8h';document.body.appendChild(h);}h.innerHTML=`⬇${d.n} · ¤${d.kese>=1e4?fmtN7(d.kese):d.kese}`;}
 setInterval(()=>{try{dvHud8();}catch(e){}},1000);
 {const _gt=goTown;goTown=function(){const d=P&&DV8();const was=Z&&Z.kind==='dungeon';const r=_gt.apply(this,arguments);try{if(was&&d&&d.kese>0){const k=d.kese,n=d.n;P.gold+=k;let leg='';if(n>=5){const it=makeGear(Math.max(2,(Z&&Z.alvl)||P.lvl),3);P.inv.push(it);leg=' + efsanevi eşya çantanda';}
   setTimeout(()=>{banner('Kese güvende','+'+k.toLocaleString('tr-TR')+' altın'+leg);sfx('coins');},900);d.n=0;d.kese=0;save();}}catch(e){}return r;};}
-{const _pd=playerDie;playerDie=function(){const d=P&&!P.dead&&DV8();const r=_pd.apply(this,arguments);try{if(d&&d.kese>0){const k=d.kese;d.kese=0;d.n=0;setTimeout(()=>llPush(`🔥 Kese yandı · ${k.toLocaleString('tr-TR')} altın kayboldu`),1200);}else if(d)d.n=0;}catch(e){}return r;};}
+{const _pd=playerDie;playerDie=function(){const d=P&&!P.dead&&DV8();const r=_pd.apply(this,arguments);try{if(d&&d.kese>0){const k=d.kese;d.kese=0;d.n=0;setTimeout(()=>llPush(`♨ Kese yandı · ${k.toLocaleString('tr-TR')} altın kayboldu`),1200);}else if(d)d.n=0;}catch(e){}return r;};}
 {const _se=spawnEnemy;spawnEnemy=function(z){const e=_se.apply(this,arguments);try{if(e&&!e.ally&&P&&P.dv8&&P.dv8.n&&z&&z.kind==='dungeon')e.xpm=(e.xpm||1)*(1+.06*P.dv8.n);}catch(x){}return e;};}
 /* ---- 2) ELİT HİKÂYELERİ: elitlere isim + unvan + şampiyonların kısa sözü (intikam sistemiyle uyumlu) ---- */
 const EN8a=['Vor','Kar','Zul','Mor','Gra','Sev','Tok','Dra','Ul','Haz','Bel','Kır','Yag','Os','Ruk'],EN8b=['gar','zak','dun','mir','tek','vol','ran','gul','den','bar','soy','tar','kun','mel'];
@@ -58,7 +58,7 @@ function qHTML8(k){const C=QC8[k],q=qs8(k);if(q.done)return`<div class="qc8"><sm
  return`<div class="qc8"><small>GÖREV ZİNCİRİ · ${C.n} · ${q.s+1}/3</small><b>${S.t}</b><em>${S.d}</em>${q.acc?`<div class="qp8"><i style="width:${Math.round(pr[0]/pr[1]*100)}%"></i><span>${pr[0]} / ${pr[1]}</span></div>`:''}
  <div class="row">${!q.acc?`<button class="btn sm pri" data-q8="${k}:acc">Kabul et</button>`:ok?`<button class="btn sm pri" data-q8="${k}:a" title="${S.a[1]}">${S.a[0]}<small>${S.a[1]}</small></button><button class="btn sm" data-q8="${k}:b" title="${S.b[1]}">${S.b[0]}<small>${S.b[1]}</small></button>`:'<span class="dim">Görev sürüyor…</span>'}</div></div>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-q8]');if(!b)return;const[k,a]=b.dataset.q8.split(':');const q=qs8(k),S=QC8[k].s[q.s];if(!S)return;
- if(a==='acc'){q.acc=1;q.k0=P.kills||0;q.f0=P.maxFloor||0;q.e0=P.qe8||0;q.b0=P.qb8||0;llPush(`📜 Görev alındı: ${S.t}`);}
+ if(a==='acc'){q.acc=1;q.k0=P.kills||0;q.f0=P.maxFloor||0;q.e0=P.qe8||0;q.b0=P.qb8||0;llPush(`❡ Görev alındı: ${S.t}`);}
  else{const pr=qProg8(k);if(!pr||pr[0]<pr[1])return;const ch=a==='a'?S.a:S.b,fx=ch[2];for(const kk in fx){if(kk==='gold')P.gold+=fx[kk];else if(kk==='leg')P.inv.push(makeGear(Math.max(2,P.lvl),3));else q.perk[kk]=(q.perk[kk]||0)+fx[kk];}
   banner(S.t+' · '+ch[0],ch[1]);sfx('lvl');q.s++;q.acc=0;if(q.s>=3)q.done=1;calcStats();}
  save();try{renderPanel();}catch(x){}},true);
@@ -68,7 +68,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 {const _ef=enterFloor;enterFloor=function(){const r=_ef.apply(this,arguments);try{let w=0;for(const k in(P.qc8||{}))w+=(P.qc8[k].perk||{}).wq8||0;if(w&&Z)Z.wq=(Z.wq||0)+w;}catch(e){}return r;};}
 {const _nh=npcHTML;npcHTML=function(){const h=_nh.apply(this,arguments);try{if(NPCK==='smith'&&(!PTAB||!/sell|salv/.test(PTAB)))return qHTML8('smith')+h;}catch(e){}return h;};}
 {const X=XP.kahya;const _h=X.html;X.html=function(){return qHTML8('kahya')+_h.apply(this,arguments);};}
-setInterval(()=>{try{if(!P||MODE!=='play')return;for(const k in QC8){const q=qs8(k);if(!q.acc||q.n8===q.s)continue;const pr=qProg8(k);if(pr&&pr[0]>=pr[1]){q.n8=q.s;llPush(`📜 ${QC8[k].s[q.s].t} tamam · ${QC8[k].n}'a dön, seçimini yap`);}}}catch(e){}},1500);
+setInterval(()=>{try{if(!P||MODE!=='play')return;for(const k in QC8){const q=qs8(k);if(!q.acc||q.n8===q.s)continue;const pr=qProg8(k);if(pr&&pr[0]>=pr[1]){q.n8=q.s;llPush(`❡ ${QC8[k].s[q.s].t} tamam · ${QC8[k].n}'a dön, seçimini yap`);}}}catch(e){}},1500);
 /* ---- 6) SEFER BUILD VİTRİNİ: skorla birlikte build özeti gönderilir, ilk 10'da incelenebilir ---- */
 function sfBuild8(){try{const sk=(P.load||[]).filter(Boolean).slice(0,6).map(k=>SKILLS[k]&&SKILLS[k].n).filter(Boolean);const eq=['weapon','armor','helm','amulet','ring','gloves'].map(s=>P.eq[s]).filter(Boolean).map(i=>({n:(i.name||labelText(i)||'').slice(0,40),r:i.rar}));return{sk,eq,ds:Math.round(P.dpsRec||0)};}catch(e){return null;}}
 PERSIST.push('dv8','qc8','qe8','qb8');

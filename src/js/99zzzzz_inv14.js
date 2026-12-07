@@ -1,5 +1,5 @@
 /* ================= K4a · Envanter sadeleşmesi (E6 P2 P3 P4 I20 I29) =================
-   Görünür düğme ≤ 6: köşede ikonlu eylemler (⚡ akıllı kuşan · 🪙 gereksizi sat · 🔨 sök · 🔍 tanımla) + ⚙ menüsü (filtre, sıralama, toplu satış).
+   Görünür düğme ≤ 6: köşede ikonlu eylemler (ϟ akıllı kuşan · ¤ gereksizi sat · ⚒ sök · ⌕ tanımla) + ⚙ menüsü (filtre, sıralama, toplu satış).
    Düğmeler yeniden yaratılmaz, mevcut öğeler taşınır (onclick korunur). Eylem sonrası 5 sn "Geri al". Panel açıkken HUD (beceri çubuğu hariç) %50 soluk. */
 const INV14={snap:null,tm:0};
 function snap14(){return{inv:P.inv.slice(),eq:Object.assign({},P.eq),gold:P.gold,cur:Object.assign({},P.cur),mats:Object.assign({},P.mats),ch:(P.charms||[]).slice()};}
@@ -7,7 +7,7 @@ function undo14(s){P.inv.length=0;for(const it of s.inv)P.inv.push(it);for(const
  try{calcStats();}catch(e){}try{renderPanel();}catch(e){}}
 function undoBar14(){let d=document.getElementById('undo14');if(!d){d=document.createElement('div');d.id='undo14';d.innerHTML='<span>Eylem yapıldı</span><button type="button">↶ Geri al</button>';document.body.appendChild(d);d.querySelector('button').onclick=()=>{const s=INV14.snap;INV14.snap=null;d.classList.remove('on');if(s)undo14(s);};}
  d.classList.add('on');clearTimeout(INV14.tm);INV14.tm=setTimeout(()=>{d.classList.remove('on');INV14.snap=null;},5000);}
-const IC14={smart:['⚡','Akıllı kuşan'],junk:['🪙','Gereksizi sat'],salv:['🔨','Sök (normal+büyülü)'],id:['🔍','Tümünü tanımla']};
+const IC14={smart:['ϟ','Akıllı kuşan'],junk:['¤','Gereksizi sat'],salv:['⚒','Sök (normal+büyülü)'],id:['⌕','Tümünü tanımla']};
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{document.body.classList.toggle('pan14',!!PANEL);
  if(PANEL!=='inv')return r;const b=$('#pBody');if(!b||b.querySelector('.bar14'))return r;
  const bar=document.createElement('div');bar.className='bar14';const menu=document.createElement('div');menu.className='menu14';

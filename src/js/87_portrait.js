@@ -37,7 +37,7 @@ XTICK.push(dt=>{if(!oneHandOn10()||!P||P.dead||!Z||Z.kind==='town')return;PT10.a
   if(best>0){if(useSkill(best)!==false){PT10.skT=1.1;return;}}}
  useSkill(0);});
 /* tek el modunda yalnız 3 acil buton: takla + 2 iksir */
-function ohStrip10(){let s=$('#oh10');if(!s){s=document.createElement('button');s.id='oh10';s.className='dia';s.setAttribute('aria-label','Tek el modu');s.innerHTML='<b>1✋</b>';s.onclick=()=>{SET.oneHand10=!SET.oneHand10;saveSet();oriClass10();llPush(SET.oneHand10?'✋ Tek el modu: hareket sende, saldırı akıllı':'Tek el modu kapalı');};const mm=$('#mmw');if(mm)mm.appendChild(s);}s.classList.toggle('on9',!!SET.oneHand10);}
+function ohStrip10(){let s=$('#oh10');if(!s){s=document.createElement('button');s.id='oh10';s.className='dia';s.setAttribute('aria-label','Tek el modu');s.innerHTML='<b>1✕</b>';s.onclick=()=>{SET.oneHand10=!SET.oneHand10;saveSet();oriClass10();llPush(SET.oneHand10?'✕ Tek el modu: hareket sende, saldırı akıllı':'Tek el modu kapalı');};const mm=$('#mmw');if(mm)mm.appendChild(s);}s.classList.toggle('on9',!!SET.oneHand10);}
 XTICK.push(()=>{if(document.body.classList.contains('mob'))ohStrip10();});
 /* --- ayarlar: ekran yönü + tek el --- */
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Ekran yönü ${[['auto','Otomatik'],['land','Yatay kilitle'],['port','Dikey kilitle']].map(([v,n])=>`<button class="btn sm${(SET.ori10||'auto')===v?' pri':''}" data-ori10="${v}">${n}</button>`).join('')}</div>

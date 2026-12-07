@@ -1,7 +1,7 @@
 /* ================= GÖRSEL CİLA + 10 YENİ ÖZELLİK ================= */
 PERSIST.push('grave','ftime','wheelDay','pet','dpsBest','qtrack');
 /* ---------- üst bilgi çipleri ---------- */
-const RULEIC=['☄','☾','☁','♨','🔔'];
+const RULEIC=['☄','☾','☁','♨','♪'];
 let XH_T=0;
 function xhud(dt){XH_T-=dt;if(XH_T>0)return;XH_T=.2;let el=$('#xhud');if(!el){el=document.createElement('div');el.id='xhud';$('#hud').appendChild(el);}
  const c=[];if(inDungeon()){const a=Z.act;
@@ -11,7 +11,7 @@ function xhud(dt){XH_T-=dt;if(XH_T>0)return;XH_T=.2;let el=$('#xhud');if(!el){el
   c.push(`<span class="xc r${a}" title="${esc(ACTRULE[a].d)}">${RULEIC[a]} ${ACTRULE[a].n}${extra}</span>`);
   if(PACT&&PACT.z===Z)c.push(`<span class="xc pc" title="${esc(PACT.d)}">⛧ ${esc(PACT.n)}</span>`);
   const b=Z.enemies.find(e=>e.boss&&!e.dead&&e.bm&&e.bm.pil&&e.shieldT>0);if(b){const al=b.bm.pil.filter(p=>!p.dead).length;c.push(`<span class="xc bs">◈ Sütunlar ${3-al}/3</span>`);}
-  const g=Z.enemies.find(e=>e.gob&&!e.dead);if(g)c.push(`<span class="xc gb">💰 Goblin ${Math.ceil(g.gob)} sn</span>`);
+  const g=Z.enemies.find(e=>e.gob&&!e.dead);if(g)c.push(`<span class="xc gb">¤ Goblin ${Math.ceil(g.gob)} sn</span>`);
   if(Z.clrN&&!Z.clrDone&&!Z.boss)c.push(`<span class="xc cl" title="Katın %90'ını temizle → ödül">⚑ Temizlik %${Math.floor(Z.clr*100)}<i class="xm" style="width:${Math.min(100,Z.clr/.9*100)}%"></i></span>`);
   if(Z.ft!=null){const best=(P.ftime||{})[Z.kuyu?'k'+Z.kuyu:Z.floor];c.push(`<span class="xc ti">⏱ ${fmtT(Z.ft)}${best?`<small>en iyi ${fmtT(best)}</small>`:''}</span>`);}
   if(DPS.v>1)c.push(`<span class="xc dp">⚔ ${fmtN(DPS.v)} DPS<small>rekor ${fmtN(P.dpsBest||0)}</small></span>`);}
@@ -33,7 +33,7 @@ function mmX(ox,oy,s){if(!Z)return;const ic=(x,y,ch,col)=>{mmc.font='bold 11px s
 {const _sb=skillBtnHTML;skillBtnHTML=function(i){let h=_sb(i);const k=P&&P.load&&P.load[i];if(k&&P.runes&&P.runes[k]>=0&&RUNES_OF(k))h+=`<b class="rbdg">${['I','II','III'][P.runes[k]]}</b>`;return h;};}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rune]'))setTimeout(()=>{try{refreshSkillBtns();}catch(x){}},30);});
 /* ---------- istasyonların üstünde süzülen simgeler ---------- */
-(function(){for(const it of TOWN.inter){if(!it.kind||!it.kind.startsWith('xs_'))continue;const L=TOWN.labels.find(l=>Math.abs(l.x-it.x)<.1&&Math.abs(l.z-it.z)<.1);if(L){if(L.el){L.el.remove();L.el=null;}const ic={xs_town:'⚒ ',xs_kuyu:'⛬ ',xs_board:'📜 ',xs_ward:'👑 ',xs_wheel:'☸ '}[it.kind]||'';L.t=ic+L.t;}}})();
+(function(){for(const it of TOWN.inter){if(!it.kind||!it.kind.startsWith('xs_'))continue;const L=TOWN.labels.find(l=>Math.abs(l.x-it.x)<.1&&Math.abs(l.z-it.z)<.1);if(L){if(L.el){L.el.remove();L.el=null;}const ic={xs_town:'⚒ ',xs_kuyu:'⛬ ',xs_board:'❡ ',xs_ward:'♛ ',xs_wheel:'☸ '}[it.kind]||'';L.t=ic+L.t;}}})();
 /* ---------- başarım ilerleme sayıları ---------- */
 const ACHP={k100:['kills',100],k1k:['kills',1e3],k10k:['kills',1e4],e50:['elites',50],e500:['elites',500],b5:['bosses',5],g1:['goblins',1],r3:['rescues',3],p3:['pacts',3],t5:['townUp',5],q10:['quests',10],c500:['casts',500]};
 {const _bh=XP.board.html;XP.board.html=function(){let h=_bh();if((PTAB||'q')!=='a')return h;for(const k in ACHP){const[st,n]=ACHP[k];const v=Math.min(n,P.stt[st]||0);const a=ACHS.find(x=>x[0]===k);if(!a||P.ach[k])continue;h=h.replace(`<small>${esc(a[2])}</small>`,`<small>${esc(a[2])}</small><em class="xap"><i style="width:${v/n*100}%"></i><u>${fmtN(v)}/${fmtN(n)}</u></em>`);}return h;};}
@@ -76,9 +76,9 @@ XTICK.push(dt=>{X0();const on=P.petUnl&&P.pet!==false;if(!on||!P.rig){if(PET.m){
 /* ===== YENİ 6) KAT ZAMANLAYICISI ===== */
 XTICK.push(dt=>{if(!inDungeon()){return;}if(Z.ft==null)Z.ft=0;if(!Z.ftStop&&!P.dead)Z.ft+=dt;clrTick();});
 /* ===== YENİ 7) EŞYA KİLİDİ ===== */
-{const _tf2=tipFull;tipFull=function(sel){let h=_tf2(sel);if(sel&&sel.it&&sel.it.kind==='gear'&&(sel.src==='inv'||sel.src==='eq'))h+=`<div class="xlk"><button class="btn sm" data-lock="1">${sel.it.lock?'🔓 Kilidi aç':'🔒 Kilitle (satılamaz/sökülemez)'}</button></div>`;return h;};}
+{const _tf2=tipFull;tipFull=function(sel){let h=_tf2(sel);if(sel&&sel.it&&sel.it.kind==='gear'&&(sel.src==='inv'||sel.src==='eq'))h+=`<div class="xlk"><button class="btn sm" data-lock="1">${sel.it.lock?'◌ Kilidi aç':'⚿ Kilitle (satılamaz/sökülemez)'}</button></div>`;return h;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lock]');if(!b||!SEL||!SEL.it)return;SEL.it.lock=!SEL.it.lock;sfx(SEL.it.lock?'lockK':'unlock');renderPanel();save();});
-{const _ch=cellHTML;cellHTML=function(it,attr,sel){let h=_ch(it,attr,sel);if(it&&it.lock)h=h.replace(/<\/button>$/,'<b class="lkb">🔒</b></button>');return h;};}
+{const _ch=cellHTML;cellHTML=function(it,attr,sel){let h=_ch(it,attr,sel);if(it&&it.lock)h=h.replace(/<\/button>$/,'<b class="lkb">⚿</b></button>');return h;};}
 /* ===== YENİ 8) HAVA / ATMOSFER ===== */
 let WX_T=0;XTICK.push(dt=>{if(!inDungeon()||SET.q==='low')return;const a=Z.act;const n=a===2?14:a===0?5:a===4?3:a===3?6:2;WX_T+=dt*n;while(WX_T>1){WX_T--;const x=P.x+R(-12,12),z=P.z+R(-9,9);
   if(a===2)PA.emit(x,R(6,9),z,R(-.5,.5),-R(9,12),R(-.2,.2),.8,.05,[[.6,.7,.8]],0,1,0);
@@ -103,5 +103,5 @@ XTICK.push(dt=>{const now=performance.now();while(DPS.w.length&&now-DPS.w[0][0]>
 {const _kE2=killEnemy;killEnemy=function(e,s,info){const was=e&&e.dead;_kE2(e,s,info);if(!e||was)return;if(inDungeon()&&!e.summon&&Z.clrK!=null)Z.clrK++;champKill(e);};}
 {const _re=respawn;respawn=function(){_re();const r=$('#deadO .xrc');if(r)r.innerHTML='';};}
 /* gardırop: yoldaş anahtarı */
-{const _wh=XP.ward.html;XP.ward.html=function(){return _wh().replace('<p class="xnote">',`<div class="xw"><h4>Ruh Yoldaşı</h4><div class="xwr"><button class="xwo${P.pet!==false?' on':''}" data-pet="1"><span>${P.petUnl?(P.pet!==false?'Açık':'Kapalı'):'🔒 1. bölüm 25. kat ödülü'}</span></button></div></div><p class="xnote">`);};
+{const _wh=XP.ward.html;XP.ward.html=function(){return _wh().replace('<p class="xnote">',`<div class="xw"><h4>Ruh Yoldaşı</h4><div class="xwr"><button class="xwo${P.pet!==false?' on':''}" data-pet="1"><span>${P.petUnl?(P.pet!==false?'Açık':'Kapalı'):'⚿ 1. bölüm 25. kat ödülü'}</span></button></div></div><p class="xnote">`);};
  const _wb=XP.ward.bind;XP.ward.bind=function(B){_wb(B);const p=B.querySelector('[data-pet]');if(p)p.onclick=()=>{if(!P.petUnl){msg('Ruh Yoldaşı 1. bölümün 25. katında kazanılır');return;}P.pet=P.pet===false?true:false;calcStats();renderPanel();save();};};}
