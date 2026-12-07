@@ -16,7 +16,7 @@ function gateLvl60(){/* çağıran bekleyen tanıtım: sezon tanıtımı kmnew/s
   if(typeof IN27!=='undefined'&&IN27.on)return true;if(document.getElementById('cin27'))return true;
   if(performance.now()-ILK60.closedT<6000)return true;if(fight60())return true;if(gateLvl60())return true;}catch(e){}return false;};}
 /* Geç: 1. basış gemiyi atlar, 2. basış turu bitirir */
-{const _s=skip27;skip27=function(){try{if(IN27.on&&!IN27.legend&&IN27.sk60){end27();return;}if(IN27.on&&!IN27.legend){IN27.sk60=1;setTimeout(()=>{const b=document.querySelector('#cin27 .sk');if(b)b.textContent=(typeof ti27==='function'?ti27('Turu bitir','End tour'):'Turu bitir')+' ⏭';},0);}}catch(e){}return _s.apply(this,arguments);};}
+{const _s=skip27;skip27=function(){try{if(IN27.on&&!IN27.legend&&IN27.sk60){end27();return;}if(IN27.on&&!IN27.legend){IN27.sk60=1;setTimeout(()=>{const b=document.querySelector('#cin27 .sk');if(b)b.textContent=(typeof ti27==='function'?ti27('Turu bitir','End tour'):'Turu bitir')+' »';},0);}}catch(e){}return _s.apply(this,arguments);};}
 {const _i=intro27Start;intro27Start=function(){try{IN27.sk60=0;}catch(e){}return _i.apply(this,arguments);};}
 /* kale/zindan gövde sınıfı (CSS bağlamı); yalnız değişince yazılır */
 let ZK60='';XTICK.push(()=>{const k=!Z?'':Z.kind==='town'?'town':'dun';if(k===ZK60)return;ZK60=k;document.body.classList.toggle('town60',k==='town');document.body.classList.toggle('dun60',k==='dun');});

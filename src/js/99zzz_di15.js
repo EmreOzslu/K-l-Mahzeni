@@ -37,6 +37,6 @@ function dthHints15(){const H=[];if(P.treePts>0)H.push(`<b>${P.treePts}</b> harc
  const w=P.eq&&P.eq.weapon;if(w&&w.il!=null&&w.il<P.lvl-DI15.oldWpn)H.push(`Silahın eski (eşya sv. ${w.il}, sen ${P.lvl}) · demircide yeni silah dövdür`);
  if(P.flaskLv<5&&P.lvl>=8&&P.flaskLv<1+Math.floor(P.lvl/10))H.push('İksirin zayıf · kalede simyacıdan güçlendir');
  let e=document.getElementById('dth15');if(!e){const t=document.getElementById('deadT');if(!t)return;e=document.createElement('div');e.id='dth15';t.after(e);}
- e.innerHTML=H.slice(0,2).map(h=>`<div>💡 ${h}</div>`).join('');}
+ e.innerHTML=H.slice(0,2).map(h=>`<div>☼ ${h}</div>`).join('');}
 /* ölüm ekranı görünür olduğunda (İkinci Nefes hayaleti önce gelebilir) */
 {const d=document.getElementById('deadO');if(d)new MutationObserver(()=>{try{if(!d.classList.contains('hide')&&P&&P.dead)dthHints15();}catch(e){}}).observe(d,{attributes:true,attributeFilter:['class']});}

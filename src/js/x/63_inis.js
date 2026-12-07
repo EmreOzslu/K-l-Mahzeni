@@ -46,7 +46,7 @@ function ctBurn63(){const L=P.inv.filter(it=>it&&it.ct63);if(!L.length)return 0;
 function ctEnd63(why){const c=ctOn63();for(const it of P.inv||[])if(it&&it.ct63)delete it.ct63;P.ctr63=null;
  if(c&&why==='safe')msg(`<b style="color:#ffd890">${c.ic} ${c.n}</b> kapandı · kaleye sağ döndün`);}
 {const _pd=playerDie;playerDie=function(){const was=P&&P.dead;const r=_pd.apply(this,arguments);try{if(!was&&P.dead&&P.ctr63&&P.ctr63.inD){
-  const k=P.ctr63.k==='kapak'?ctBurn63():0;const c=ctOn63();ctEnd63('dead');if(k>0)setTimeout(()=>{try{llPush(`🔥 Kapakçı mührü · ${k} eşya küle döndü`);}catch(e){msg(`🔥 ${k} eşya küle döndü`);}},1600);
+  const k=P.ctr63.k==='kapak'?ctBurn63():0;const c=ctOn63();ctEnd63('dead');if(k>0)setTimeout(()=>{try{llPush(`♨ Kapakçı mührü · ${k} eşya küle döndü`);}catch(e){msg(`♨ ${k} eşya küle döndü`);}},1600);
   else if(c)setTimeout(()=>msg(`${c.ic} ${c.n} bozuldu`),1600);}}catch(e){}return r;};}
 
 /* ---------- B) Sigvald'ın izi ---------- */

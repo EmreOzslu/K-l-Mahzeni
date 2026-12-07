@@ -100,4 +100,4 @@ function townBanners12(){if(!IC12.on||!TOWN||TOWN.ban12)return;TOWN.ban12=1;let 
  const m=o.material.clone();m.map=banTex12(h12(o.uuid+n)%10);m.transparent=true;m.alphaTest=.25;m.side=THREE.DoubleSide;o.material=m;n++;});BAN12N=n;}
 let BAN12N=0;setTimeout(townBanners12,1500);
 /* A15 · kumanda çark menüsüne Harita */
-try{if(typeof CMDS!=='undefined'&&!CMDS.some(c=>c[1]==='Harita'))CMDS.splice(4,0,['🗺','Harita','M',()=>{if(MODE==='play')openMap12();}]);}catch(e){}
+try{if(typeof CMDS!=='undefined'&&!CMDS.some(c=>c[1]==='Harita'))CMDS.splice(4,0,['⌖','Harita','M',()=>{if(MODE==='play')openMap12();}]);}catch(e){}

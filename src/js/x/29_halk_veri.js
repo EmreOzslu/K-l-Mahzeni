@@ -150,7 +150,7 @@ const JOB29={
  sig:{d:["Otur. Sus. Dinle: kuyu da dinliyor.","Bu hanın ilk masasında oturdum. Masa değişti, ben değişmedim."],s:"Otuz yedinci katta bir merdiven var. Aşağı değil, yukarı çıkıyor. Neden geri döndüğümü sanıyorsun?"}};
 /* ---------- konular: her soruşta sıradaki satır (k: yalnız o tutumda; *: herkes) ---------- */
 const TOP29={
- kuyu:{n:'Kuyu',ic:'🕳',L:[
+ kuyu:{n:'Kuyu',ic:'○',L:[
   ['*',"Kuyu bir sondajdı. Su arıyorlardı. Matkap boşluğa düştü, yerine sıcak bir hava çıktı. Otuz yıl oldu, hava hâlâ çıkıyor."],
   ['*',"Ne kadar derin, kimse bilmiyor. Taş atarsın, sesini duymazsın. İp sarkıtırsın, ip biter."],
   ['*',"Her kata 'mahzen' deriz. Mahzen mahzen iner. Kafes dördüncüye kadar, ötesi senin bacakların."],
@@ -163,7 +163,7 @@ const TOP29={
   ['*',"Kafes zincirinin her halkasında bir ad kazılı. İnip dönmeyenlerin adı. Zincir her yıl uzuyor."],
   ['kaz',"Aşağıdan gelen her eser bir öncekinden ince işçilik. Derinde yapan el daha usta."],
   ['kapat',"Yedinci yılda üstüne kapak döktük. İçeriden çatladı. Bir şey kapağa dayandı, anlıyor musun? Dayandı."]]},
- kul:{n:'Kül yağmuru',ic:'🌫',L:[
+ kul:{n:'Kül yağmuru',ic:'≋',L:[
   ['*',"Kuyu açıldıktan dört yıl sonra ilk kül yağdı. Önce bir akşam, sonra her hafta, sonra her gün."],
   ['*',"Kül ılıktır, fark ettin mi? Gökten düşen bir şey nasıl ılık olur?"],
   ['*',"Kül yağdığı gün kuyunun ağzından duman çıkmaz. Sanki kül oradan çıkıp gökten geri düşüyor."],
@@ -195,7 +195,7 @@ const TOP29={
   ['*',"Kapakçıların bir planı var: kuyunun dibine değil, ağzına mühür. Ozan'ın mührü gibi bir şey arıyorlar."],
   ['*',"Konsey Kapakçılara izin veriyor. Vaaz serbest, kapak yasak."],
   ['kapat',"Para ve güç hırsı her şeyi yener. Kuyunun en büyük silahı biziz."]]},
- para:{n:'Para · iş',ic:'🪙',L:[
+ para:{n:'Para · iş',ic:'¤',L:[
   ['*',"Kafes ücreti on gümüş. Konsey payı beşte bir. Değerleyici payı beşte bir. Gerisi senin, eğer dönersen."],
   ['*',"Kalede para üç yerden döner: kuyu, han, rıhtım. Gerisi bunların gölgesi."],
   ['*',"Derin işçisi gündelik on iki gümüş alır. Eser avcısı ya hiçbir şey alır ya da her şeyi."],

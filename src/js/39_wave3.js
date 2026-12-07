@@ -65,4 +65,4 @@ XSTAT.push(add=>{if(SEAS===SEASON[3])add('allMore',25);});
 {const _efr=enterFloor;enterFloor=function(f,s){_efr(f,s);try{if(Z&&Z.kind==='dungeon'&&Z.floor){X3();P.rec=P.rec||{};const k='t'+(P.tier||0);P.rec[k]=Math.max(P.rec[k]||0,Z.floor);}}catch(e){}};}
 /* sezonu bir kez duyur */
 {let told=0;XTICK.push(()=>{if(told||MODE!=='play'||!P)return;told=1;after(4,()=>msg(`<b style="color:#ffc050">Bu haftanın sezon kuralı · ${SEAS.n}</b>: ${SEAS.d}`));});}
-SYSL.push(['🏆','Oyun Sonu',`Mühür Taşları (8. kattan sonra): katı bir mühürle zorlaştır, ganimeti büyüt. Haftalık sezon kuralı: <b>${SEAS.n}</b> — ${SEAS.d}. Sırlar: çatlak duvarlar parlar, kır. Balkon nişancıları yukarıdan atar. Çatlak zeminden bir kat aşağı atlanabilir. Beceri panelinde Build Kimliği sinerjileri.`,null]);
+SYSL.push(['♛','Oyun Sonu',`Mühür Taşları (8. kattan sonra): katı bir mühürle zorlaştır, ganimeti büyüt. Haftalık sezon kuralı: <b>${SEAS.n}</b> — ${SEAS.d}. Sırlar: çatlak duvarlar parlar, kır. Balkon nişancıları yukarıdan atar. Çatlak zeminden bir kat aşağı atlanabilir. Beceri panelinde Build Kimliği sinerjileri.`,null]);

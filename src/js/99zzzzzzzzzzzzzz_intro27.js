@@ -2,7 +2,7 @@
  Hikâye: karakter, Kül Kalesi'nin ortasındaki dipsiz kuyunun söylentisini duyup gemiyle gelen bir yabancı. Rehber Thyra onu limanda karşılar,
  şehre yürütür, meydandaki altı binayı renk koduyla tanıtır, sonunda kuyuyu gösterir. Sonra oyun başlar.
  - Yalnız yeni karakterde (Sv 1, tecrübe 0, çevrimdışı), bir kez (P.intro27). Eski prolog (99k_prolog10) ve açılış yazısı (w4Intro) devre dışı.
- - Her an "Geç ⏭" (ya da Esc) → kuyunun başı, renk kodlu bina kartı.
+ - Her an "Geç »" (ya da Esc) → kuyunun başı, renk kodlu bina kartı.
  - Kurgu: çekimler (BEATS27). Her çekim kamerayı serbest kurar (yörünge: azimut/yükseklik/uzaklık + odak uzaklığı): açık deniz, kanal ekseninden takip,
    vinç, teleobjektif kahraman çekimi, karşı çekimler, yandan yürüyüş takibi, bina kapısına dolly, kuyuya tepeden bakış. Kasaba sıkışık olduğundan kamera
    ≥ ~22° yüksekte kalır; her kesmede (kare başına değil) 3 ışınla görüş engeli denetlenir, takip çekimlerinde 0,35 sn'de bir tek ışın. Oyun kamerası
@@ -105,7 +105,7 @@ function voOk27(){return !EN27i&&!!SET.sound&&!!AU.ctx&&AU.ctx.state==='running'
 function duck27(on){try{if(typeof BGMG!=='undefined'&&BGMG&&AU.ctx){if(on)BGMG.gain.setTargetAtTime(SET.sound?.1:0,AU.ctx.currentTime,.6);else setBgmVol();}}catch(_){}}
 /* ---------- arayüz ---------- */
 function ui27(){let d=document.getElementById('cin27');if(!d){d=document.createElement('div');d.id='cin27';
-  d.innerHTML='<div class="vg"></div><i class="t"></i><i class="b"></i><div class="ttl"></div><div class="pl"></div><div class="cap"></div><button class="sk">'+ti27('Geç','Skip')+' ⏭</button>';document.body.appendChild(d);
+  d.innerHTML='<div class="vg"></div><i class="t"></i><i class="b"></i><div class="ttl"></div><div class="pl"></div><div class="cap"></div><button class="sk">'+ti27('Geç','Skip')+' »</button>';document.body.appendChild(d);
   d.querySelector('.sk').onclick=e=>{e.stopPropagation();skip27();};d.addEventListener('click',e=>{if(e.target.closest('.cap'))lineSkip27();});requestAnimationFrame(()=>d.classList.add('on'));}return d;}
 function hideHud27(on){document.body.classList.toggle('cin27',!!on);}
 /* replik: {who,col,tr,en} yazı ya da {vo,a,b} ses kesiti. Kelimeler zamanında açılır; ses varsa saat sesin saati */

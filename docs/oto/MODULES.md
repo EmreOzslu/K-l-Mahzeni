@@ -80,7 +80,7 @@
 | `41_props.js` | ALFA ETİKETİ + 100 YENİ PROP (Poly Haven CC0, GitHub aynası) — temaya göre kümelenmiş yerleşim | 6 |
 | `42_vo.js` | SESLİ ANLATIM (ElevenLabs): bariton anlatıcı + karakterler, hafif yankı, yazı sesle senkron akar | 6 |
 | `43_world2.js` | KONTROL: K/P/Ayar tuşları + Z kaldırıldı · DÜNYA: çatlaklar, moloz, çukurlar, merdivenli platformlar, yüzlerce küçük ayrıntı · ŞEHİR: canlı sokaklar + 5 yeni NPC | 12 |
-| `44_icons.js` | İKONLAR: her beceriye benzersiz amblem · emoji yerine özel çizim glifler | 13 |
+| `44_icons.js` | İKONLAR: her beceriye benzersiz amblem · emoji yerine özel çizim glifler | 12 |
 | `45_town3.js` | KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Sigrun'un 10 parçalık görev serisi | 20 |
 | `46_lords.js` | KAT LORDLARI: her 5 katta bir (25 ve 50 hariç) · 32 lord · 8 mekanik · her biri özel bir yetenek verir · dünya kademesine göre ödül | 18 |
 | `47_fix.js` | Ganimet günlüğü mananın üstünde · kol odağı tıklamadan sonra yerinde kalır | 3 |
@@ -296,5 +296,10 @@
 | `x/74_soz_t2.js` | 74 · Kasabanın sesi: ikili sohbetler 2 (SOZ28_TEK; c=[rolA,rolB] ya da null) | 18 |
 | `x/74_soz_t3.js` | 74 · Kasabanın sesi: meslek sohbetleri (SOZ28_TEK; j:[işA,işB] 75_soz_j süzgeciyle) | 17 |
 | `x/75_soz_j.js` | 75 · TEK meslek süzgeci | 0 |
-| `x/76_rehber.js` | REH76 · Hızlı Rehber: yeni karakter, TUT25 'İlk adımlar' kartı bittikten sonra; yeni karakter, prologdan sonra kalede ~6 sn'lik kamera turu → mahzen girişi (wp) → 1. kat → bekçi → portal → 2. kat. | 5 |
-| `x/77_studyo.js` | STUDYO77 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
+| `x/76_faz1.js` | x76 · FAZ 1 · Sanat dili ve temizlik | 9 |
+| `x/77_faz2.js` | x77 · FAZ 2 · HUD, panel, mobil kontroller | 11 |
+| `x/78_faz3.js` | x78 · FAZ 3 · Kasaba ve dünya | 8 |
+| `x/79_faz4.js` | x79 · FAZ 4 · Karakter ilerlemesi, yay, patron aksesuarları | 7 |
+| `x/80_faz5.js` | x80 · FAZ 5 · Kefaret Kuyusu, 37. Singvar, Kül İvmesi, Kül Kasası, paylaşım kartı | 9 |
+| `x/81_rehber.js` | REH81 · Hızlı Rehber: yeni karakter, TUT25 'İlk adımlar' kartı bittikten sonra; yeni karakter, prologdan sonra kalede ~6 sn'lik kamera turu → mahzen girişi (wp) → 1. kat → bekçi → portal → 2. kat. | 5 |
+| `x/82_studyo.js` | STUDYO82 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
