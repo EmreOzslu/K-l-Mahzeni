@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Dört ayaklı yürüyüş** (N06): omurga dalgası, kürek/kalça eklemi, çapraz adım fazları, kuyruk/kulak/baş tepkisi; at, köpek, kurt, geyik

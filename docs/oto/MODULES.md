@@ -137,7 +137,7 @@
 | `94_grip10.js` | 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı | 6 |
 | `95_col10.js` | 1.0.6+ · Çarpışma: katı dekor daireleri (kapı/koridor ağzında asla), oyuncu–düşman yumuşak ayırma, duvar arkasına vuruş yok | 6 |
 | `97_net10.js` | 1.0.6+ · Ağ: hızlı kanaldan ping (EMA + sarsıntı), uyarlanır enterpolasyon gecikmesi, P2P geçici kopmada sabır + yeniden deneme, yol göstergesi, PvP takla gecikme telafisi | 4 |
-| `98_town10.js` | 1.0.6+ · Yaşayan Kül Kalesi: NPC iş döngüleri + oyuncuya dönme, 3 görev veren (Barlas/İlyas/Mira), 18→30 canlı aktör (muhafız, işçi, sığınmacı, köpek, at, fare, kuzgun), bark balonları, konumsal ses, patron sancakları | 20 |
+| `98_town10.js` | 1.0.6+ · Yaşayan Kül Kalesi: NPC iş döngüleri + oyuncuya dönme, 3 görev veren (Barlas/İlyas/Mira), 18→30 canlı aktör (muhafız, işçi, sığınmacı, köpek, at, fare, kuzgun), bark balonları, konumsal ses, patron sancakları | 21 |
 | `99_vfx10.js` | 1.0.6+ · VFX disiplini (anti-"Çin pavyonu"): erken seviyede az, sade, koyu efekt; güç arttıkça görkem. Telgraf halkaları/uyarılar ölçeklenmez | 2 |
 | `99b_capstone10.js` | 1.0.6+ · Süper hareketler → yüksek bedelli nihai sınıf becerileri (Lv 24/28/32/36/40). #sabar çubuğu, kumanda süper çarkı (#sarad), | 3 |
 | `99c_wpboss10.js` | 1.0.6+ · Kontrol noktası ekranı: 25. kat kehribar, 50. kat kızıl parıltı; tıklayınca doğrudan inmek yerine patron önizleme kartı ve "Mahzene Gir". | 2 |
@@ -318,3 +318,4 @@
 | `x/100_deri.js` | DR100 · Emre'nin deri atlaslarından türetilen döşenebilir deri (tools/deri.py, assets/tex/nc_skin_e0..e3) | 2 |
 | `x/101_malzeme.js` | V6-08 · Malzeme seti ve yıpranma (N05 · Anayasa adım 4) | 6 |
 | `x/102_dusman.js` | V6-10 · Düşman morfolojisi: üç arketip beden (Anayasa adım 5) | 12 |
+| `x/103_dort.js` | V6-12 · Dört ayaklı beden ve yürüyüş (N06 · Anayasa adım 5) | 19 |

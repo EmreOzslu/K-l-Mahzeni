@@ -109,7 +109,7 @@ async def olc():
     return rows, errs
 
 
-FOTO_T = ['ark_agir','ark_cevik','ark_denge','fiend','drowned','imp','ghoul','bomber','leech','spore','smelter','flagell','angel','caster','knight','shade','necro','inquis','huntress','kahraman', 'demirci', 'npc0', 'dizi', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king', 'nun', 'kok', 'smith', 'bishop']
+FOTO_T = ['ark_agir','ark_cevik','ark_denge','fiend','drowned','imp','ghoul','bomber','leech','spore','smelter','flagell','angel','caster','knight','shade','necro','inquis','huntress','kahraman', 'demirci', 'npc0', 'dizi', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'stag', 'charger', 'hound', 'crawler', 'gravedog', 'king', 'nun', 'kok', 'smith', 'bishop']
 CAMJS = r"""(()=>{window.BF6={o:null,a:.6,d:3,h:1.7};updateCamera=function(){const F=BF6,r=F.o;if(!r)return;const p=r.getWorldPosition(new THREE.Vector3());
  const yaw=(F.yaw||0)+F.a,ly=F.ly!=null?F.ly:F.h*.5,cy=F.ly!=null?F.ly+.04:F.h*.62;camera.position.set(p.x+Math.sin(yaw)*F.d,p.y+cy,p.z+Math.cos(yaw)*F.d);camera.lookAt(p.x,p.y+ly,p.z);};
  const st=document.createElement('style');st.textContent='body>*:not(#wrap){visibility:hidden!important}#labels,#hud{display:none!important}';document.head.appendChild(st);return 1})()"""
