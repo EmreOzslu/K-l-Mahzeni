@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-290 fonksiyon sarılıyor, toplam 1099 sarmalayıcı.
+291 fonksiyon sarılıyor, toplam 1101 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -190,6 +190,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `barkLine10` | 98_town10.js | 2 | 28_soz → 29_halk |
 | `tlStep10` | 98_town10.js | 2 | 29_halk → 35_town |
 | `rig29` | 29_halk.js | 2 | 35_town → 95_studyo |
+| `layoutMobileHud10` | 87_portrait.js | 2 | 39_arena → 98_mobilyay |
 | `pick28` | 28_soz.js | 2 | 74_rivayet → 75_soz_j |
 | `mUpdate` | 07c_mastery.js | 1 | 13_content |
 | `uStats` | 07d_extra.js | 1 | 13_content |
@@ -311,7 +312,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `netSkill` | 12_net.js | 1 | 39_arena |
 | `after` | 07_combat.js | 1 | 39_arena |
 | `netOnSpawn` | 12_net.js | 1 | 39_arena |
-| `layoutMobileHud10` | 87_portrait.js | 1 | 39_arena |
 | `addAlly` | 07b_skills.js | 1 | 40_dyz |
 | `badges26` | 99zzzzzzzzzzzz_ux26.js | 1 | 42_yuks |
 | `makeMythic` | 07g_mythic.js | 1 | 44_akis |
@@ -343,3 +343,4 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `updateHaz` | 07_combat.js | 1 | 95_studyo |
 | `step29` | 29_halk.js | 1 | 95_studyo |
 | `navGoal11` | 99y_nav11.js | 1 | 96_rehber |
+| `ctBtn63` | 63_inis.js | 1 | 98_mobilyay |
