@@ -1,4 +1,4 @@
 /* REH81 · Hızlı Rehber kutusu (src/js/x/81_rehber.js) */
 #reh81{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;max-width:min(92vw,520px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
- background:rgba(14,9,6,.86);border:1px solid #7a5a32;border-radius:8px;padding:6px 10px;color:#e8d8b8;font-size:13px;box-shadow:0 2px 10px #000a;pointer-events:auto}
-#reh81 b{color:#ffe0a8}#reh81>b:first-child{font-family:Cinzel,serif;letter-spacing:.04em}#reh81 i{color:#7fe0ff;font-style:normal;margin-right:4px}#reh81 .btn{padding:2px 8px;font-size:12px}@media (max-height:520px){#reh81{top:calc(46px + env(safe-area-inset-top));font-size:12px;padding:4px 8px;gap:6px}}
+ background:rgba(24,24,27,.92);border:1px solid #4A3B32;border-radius:8px;padding:6px 10px;color:#A1A1AA;font-family:var(--fb76,Inter,system-ui,sans-serif);font-size:13px;box-shadow:0 2px 10px rgba(14,14,16,.6);pointer-events:auto}
+#reh81 b{color:#D4BA8A}#reh81>b:first-child{font-family:var(--ft76,Cinzel,serif);color:#B89B6A;letter-spacing:.04em}#reh81 i{color:#4A9BA1;font-style:normal;margin-right:4px}#reh81 .btn{padding:2px 8px;font-size:12px}@media (max-height:520px){#reh81{top:calc(46px + env(safe-area-inset-top));font-size:12px;padding:4px 8px;gap:6px}}
