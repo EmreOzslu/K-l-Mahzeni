@@ -1,0 +1,2 @@
+/* x111 · N18: İngilizce sekme adları daha uzun → masaüstünde sekme satırı taşmak yerine ikinci satıra iner (mobilde kaydırma kalır) */
+body:not(.mob) #panel #pTabs{flex-wrap:wrap!important;row-gap:4px;overflow-x:visible!important;max-width:100%}

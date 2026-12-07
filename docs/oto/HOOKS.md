@@ -9,9 +9,11 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 
 | Fonksiyon | Tanım | Üzerine yazan | Silinen sarmalayıcılar |
 |---|---|---|---|
+| `a11yApply12` | 99zzz_a11y12.js | 109_okunur.js | — |
 | `addLight` | 03_engine.js | 89_perf10.js | — |
 | `bmusLoad` | 59b_bossmusic.js | 76_r1.js | — |
 | `cmbFace23` | 99zzzzzzzzz_cmb23.js | 99zzzzzzzzzzzz_fix26.js | — |
+| `dmgNum` | 09_ui.js | 109_okunur.js | — |
 | `dmusLoad` | 59_music.js | 76_r1.js | — |
 | `dmusSync` | 59_music.js | 76_r1.js | — |
 | `dropCur` | 08_events.js | 99zzzzzz_dov16.js | 47_cimri.js |
@@ -20,19 +22,30 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `drsTick` | 12c_party.js | 69_fps.js, 99zzzzzzzzzzzz_fix26.js | — |
 | `dvCard8` | 78_r3.js | 99zzzzzzzzzzzz_fix26.js | 63_inis.js |
 | `dvHud8` | 78_r3.js | 99zzzzzzzzzzzz_fix26.js | — |
+| `flashFx` | 03_engine.js | 110_efekt.js | — |
 | `gBlocked` | 68_guard.js | 99zzzzzzzz_ui20.js | — |
+| `kdxUy19` | 99zzzzzz_zkdx19.js | 112_yolipucu.js | — |
 | `loadBgm` | 01b_samples.js | 99e_fix10.js | — |
 | `loadSamples` | 01b_samples.js | 89_perf10.js | — |
 | `mkPeer` | 12_net.js | 97_net10.js | — |
+| `npcHTML` | 09_ui.js | 116_istasyon.js | — |
 | `p2pWire` | 12b_room.js | 97_net10.js | — |
 | `padStart` | 31_padnav.js | 32_kumanda.js | — |
 | `pingTick` | 12c_party.js | 97_net10.js | — |
 | `proStart10` | 99k_prolog10.js | 99zzzzzzzzzzzzzz_intro27.js | 99p_sfx10.js, 99zzz_content12.js, 99zzz_v12.js |
+| `qTracker` | 14_more.js | 115_takip.js | — |
+| `renderPanel` | 09_ui.js | 109_okunur.js, 110_efekt.js, 113_okyon.js | 107_panel.js, 108_vitrin.js |
 | `roomHost` | 12b_room.js | 81_online.js | — |
 | `saRing` | 26_action.js | 99b_capstone10.js, 99h_ntf10.js | — |
+| `setHTML` | 09_ui.js | 109_okunur.js, 110_efekt.js, 113_okyon.js | — |
 | `snapAt` | 12c_party.js | 97_net10.js | — |
+| `spr13` | 99zzz_fx13.js | 110_efekt.js | — |
+| `trNode12` | 99zzz_i18n12.js | 111_ceviri.js | — |
+| `trStr12` | 99zzz_i18n12.js | 111_ceviri.js | — |
 | `updateLights` | 03_engine.js | 89_perf10.js | — |
 | `weaponMesh` | 04_rig.js | 72_varlik.js | 22_assets.js |
+| `yolCard18` | 99zzzzzz_yol18.js | 112_yolipucu.js | — |
+| `yolInfo18` | 99zzzzzz_yol18.js | 112_yolipucu.js | — |
 
 ## ON olay dinleyicileri
 Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzzzzz_on.js). Öncelik büyük olan önce çalışır.

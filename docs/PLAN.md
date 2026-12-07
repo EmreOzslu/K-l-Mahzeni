@@ -10,6 +10,7 @@ Kalan büyük paylar: tekil dekor atlası (V5-09), saydam zemin lekeleri (V5-10)
 
 ## 1 · Yapılacaklar
 `docs/plan/README.md` başındaki **5 faz** tablosu (sıra) ve `python3 tools/plan.py siradaki`.
+**Eski N01–N20 kodları artık V7'de** (eşleme: `docs/plan/V7_istekler.md` başı). N durumu buraya yazılmaz: `plan.py bitir V7-xx`. V7-04 (N15) 🟡: `x/109_okunur.js` + `tools/okunur.py` (≤9 px Cinzel 70→0, aea8052); cihazda gözle bakılmadı.
 
 ## 2 · Açık hatalar (Emre bildirdi)
 | # | Sorun | Durum |

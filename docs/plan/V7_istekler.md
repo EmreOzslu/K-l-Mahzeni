@@ -11,7 +11,7 @@
 | V7-01 | **Çantada dönen 3B kahraman vitrini** | Envanterde dönen karakter; kalıcı ek çizim çağrısı 0 (mobil ≤ 1) | `x/108_vitrin.js` `css/99_n03.css` | M | — | N03 |
 | V7-02 | **Yol / Uyanış ekranında iç içe ipuçları:** her kartta "sıradaki adım" | Her kartta bir sonraki adım görünür, TR/EN | Yol/Uyanış paneli (`99zzzzzz_yol18.js` çevresi) | S | — | N04 |
 | V7-03 | **Eksik İngilizce arayüz metinleri** (örn. "Bugünün hedefleri", Ayarlar > Geliştirici) | `python3 tools/i18n_audit.py` eksik sayısı 0 | i18n sözlükleri, `T16`/`T76` | S | — | N18 |
-| V7-04 | **Cinzel küçük boy okunurluğu** | 9 px ve altı metin cihazda okunur; gerekirse "Saf Okunurluk" varsayılan | `src/css/`, yazı tipi ayarı | S | — | N15, V3-14 |
+| V7-04 | **Cinzel küçük boy okunurluğu** | 9 px ve altı metin cihazda okunur; gerekirse "Saf Okunurluk" varsayılan | `src/css/`, `x/109_okunur.js` (🟡 aea8052: ≤9 px Cinzel 70→0; cihazda gözle onay kaldı) | S | — | N15, V3-14 |
 | V7-05 | **Para-eşya ipuçları:** Orb/Kaos/İlahi/Vaal üstünde tek satır "ne yapar" | Odak/üzerine gelince kısa, net açıklama; mobilde basılı tut | `CU14`, ipucu modülü | S | — | hata 5 |
 | V7-06 | **Liman sinematiği ve rehberli yürüyüş** | Girişte liman sahnesi; yürüyüşte kamera rehberi; FPS kapısı geçer | giriş sinematiği (`intro27`) | M | — | N08 |
 | V7-07 | **Zindanda elle kurulmuş oda şablonları** | En az 5 şablon prosedürel dizilime girer, determinizm korunur | zindan üretimi (`seeded`) | M | — | N09, V1-08 ile birlikte |
