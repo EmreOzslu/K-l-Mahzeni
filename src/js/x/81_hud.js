@@ -21,3 +21,10 @@ XTICK.push(()=>{const n=performance.now();if(n<HD81.t||MODE!=='play')return;HD81
 {const _r=renderer.render;renderer.render=function(sc,cam){try{if(MODE==='create'&&cam===camera&&P&&P.rig&&!document.body.classList.contains('smp26')){
  const ph=innerHeight<500,d=ph?6.4:6.6;camera.position.set(23.2+d*.18,ph?1.7:1.8,16.5+d*.98);camera.lookAt(23.2+(ph?.05:.12),ph?1.0:.97,16.5);
  P.rig.yaw.rotation.y=-.52+CRV34.off+Math.sin(T*.55)*.08;}}catch(e){}return _r.apply(this,arguments);};}
+/* yatay mobil can/ruh kümesi (tasarım "vitals-cluster"): etiket + sayı üstte, 4 px ince çubuk; yalnız değişince yazılır */
+const VT81={t:0,s:'',l:''};
+XTICK.push(()=>{const n=performance.now();if(n<VT81.t||MODE!=='play'||!P||typeof ST==='undefined')return;VT81.t=n+200;const d=document.getElementById('pst10');if(!d)return;
+ const h=d.querySelector('.hp'),m=d.querySelector('.mp');if(!h||!m)return;const res=(CLASSES[P.cls]||{}).res||'';const l=T76('can81')+'|'+(res||T76('ruh81'));
+ if(l!==VT81.l){VT81.l=l;h.dataset.l=T76('can81');m.dataset.l=res?res.charAt(0).toUpperCase()+res.slice(1):T76('ruh81');}
+ const s=Math.round(P.mp)+'/'+Math.round(ST.maxMp||0);if(s!==VT81.s){VT81.s=s;const b=m.querySelector('b');if(b)b.textContent=s;}});
+Object.assign(T76D,{can81:['Can','Life'],ruh81:['Ruh','Soul']});
