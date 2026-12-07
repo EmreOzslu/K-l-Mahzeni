@@ -1,0 +1,15 @@
+/* ===== x81 · HUD (tasarım: mobil yatay/dikey HUD) ===== */
+/* saat hapı: küçük, saydam, kıl çizgi */
+#tl77{gap:4px!important;padding:1px 4px!important;font:500 9px/12px var(--fb76)!important;background:rgba(13,11,9,.38)!important;border-color:rgba(61,55,49,.35)!important;opacity:.72}
+#tl77 svg{width:13px;height:8px}#tl77 svg[viewBox="0 0 12 12"]{width:9px;height:9px}
+/* menü simgesi */
+.dia svg.m81{width:15px;height:15px;filter:none;color:var(--brs2)}
+#bMenu26 svg.m81{width:16px;height:16px}
+#bMenu26{opacity:.85}
+/* diyalog: kompakt, yarı saydam; mobil yatayda joystik ile iksirler arasında */
+#dlg{border-radius:3px!important;border:1px solid rgba(61,55,49,.6)!important;background:rgba(23,20,18,.68)!important;box-shadow:none!important}
+body.mob.land #dlg{left:calc(env(safe-area-inset-left) + 104px)!important;right:auto!important;transform:none!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:min(44vw,380px)!important;max-width:min(44vw,380px)!important;padding:6px 10px!important}
+body.mob.land #dlg *{font-size:12px!important;line-height:1.4!important}
+body.mob.land #dlg b,body.mob.land #dlg h3,body.mob.land #dlg .n{font:600 11px/1.3 var(--ft76)!important;color:var(--brs1)!important}
+body.mob.port #dlg{width:calc(100vw - 24px)!important;max-width:none!important;left:12px!important;right:auto!important;transform:none!important}
+body.mob.port #dlg *{font-size:13px!important}

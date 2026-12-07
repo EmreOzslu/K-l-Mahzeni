@@ -1,0 +1,11 @@
+/* ===== x82 · Ruh seçimi kartları (tasarım: "Yükseliş ve Lütuf Kartları") ===== */
+#boonO{background:rgba(10,9,8,.86)!important}
+#boonO .bo-t h2{font:600 24px/1.2 var(--ft76)!important;letter-spacing:1px;color:var(--brs2)!important;text-shadow:none!important}
+#boonO .bo-t small,#boonO .bo-t p{color:var(--dim)!important;font-family:var(--fb76)!important}
+.bcard{border-radius:4px!important;background:linear-gradient(180deg,#24201C,#12100E)!important;border:1px solid var(--line)!important;box-shadow:inset 0 3px 0 var(--fc),0 8px 24px rgba(0,0,0,.5)!important}
+.bcard::before,.bcard::after{opacity:.25}
+.bcard:hover,.bcard:focus{transform:translateY(-4px)!important;border-color:var(--brs0)!important;box-shadow:inset 0 3px 0 var(--fc),0 0 0 1px var(--brs0),0 12px 28px rgba(0,0,0,.6)!important}
+.bcard i{color:var(--dim)!important;font:600 10px var(--fb76)!important;letter-spacing:.18em}
+.bcard b{font:600 16px/1.25 var(--ft76)!important;color:var(--brs2)!important;text-shadow:none!important}
+.bcard span{color:var(--ink)!important;font:400 12.5px/1.45 var(--fb76)!important}
+.bcard .bsig svg{filter:none!important;color:var(--fc);opacity:.9}

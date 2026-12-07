@@ -1,3 +1,3 @@
-dal: claude/sweet-mccarthy-z1n0zo
+dal: claude/lucid-hypatia-dr5kno
 tarih: 2026-12-07
-modül: src/js/x/81_rehber.js
+modül: src/js/x/81_hud.js (+ src/css/81_hud.css) · tasarım HUD
