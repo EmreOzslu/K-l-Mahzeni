@@ -314,3 +314,4 @@
 | `x/99_beden.js` | x99 · Canlı Beden: anatomik parça kütüphanesi (V6-02) + kasaba halkının bedeni (V6-03) | 23 |
 | `x/99_canli.js` | V6-04/05 · Canlı duruş ve yüz: kontrapost, nefes, bakış, göz kırpma | 10 |
 | `x/99_donat.js` | V6-07 · Aksesuar bağlantı noktaları (soket) ve donatı | 7 |
+| `x/100_deri.js` | DR100 · Emre'nin deri atlaslarından türetilen döşenebilir deri (tools/deri.py, assets/tex/nc_skin_e0..e3) | 2 |
