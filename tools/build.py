@@ -239,7 +239,7 @@ def build_editor():
         return None
     import json
     pick = lambda pat: sorted(glob.glob(os.path.join(SRC, pat)))
-    jsf = pick('js/x/*_varlik.js') + pick('js/x/*_atolye.js')
+    jsf = pick('js/x/*_varlik.js') + pick('js/x/*_atolye.js') + pick('js/x/*_anatomi.js')  # V6-13 anatomi sekmesi atölyeyi sarar (sonra yüklenmeli)
     acts, cls = editor_data()
     shim = read(os.path.join(ED, 'shim.js')).replace('/*ACTS*/', acts).replace('/*CLASSES*/', cls)
     js = '(function(){' + '\n'.join([shim] + [read(f) for f in jsf]) + '\n})();'

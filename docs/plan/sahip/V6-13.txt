@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Varlık Atölyesi ve Stüdyo:** anatomi sekmesi (oran, duruş, katman, bağlantı noktası); kontrol listesi yeşil değilse kaydetmez

@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-296 fonksiyon sarılıyor, toplam 1124 sarmalayıcı.
+313 fonksiyon sarılıyor, toplam 1141 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -349,3 +349,20 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzz
 | `body99` | 99_beden.js | 1 | 99_donat |
 | `sk17` | 99zzzzzzz_fps17.js | 1 | 102_dusman |
 | `warmRig17` | 99zzzzzzz_fps17.js | 1 | 102_dusman |
+| `uiRight73` | 73_atolye.js | 1 | 104_anatomi |
+| `partSer73` | 73_atolye.js | 1 | 104_anatomi |
+| `loadDoc73` | 73_atolye.js | 1 | 104_anatomi |
+| `snapDoc73` | 73_atolye.js | 1 | 104_anatomi |
+| `apply73` | 73_atolye.js | 1 | 104_anatomi |
+| `pushU73` | 73_atolye.js | 1 | 104_anatomi |
+| `oyun73` | 73_atolye.js | 1 | 104_anatomi |
+| `close73` | 73_atolye.js | 1 | 104_anatomi |
+| `bake73` | 73_atolye.js | 1 | 104_anatomi |
+| `thumb73` | 73_atolye.js | 1 | 104_anatomi |
+| `pick73` | 73_atolye.js | 1 | 104_anatomi |
+| `save73` | 73_atolye.js | 1 | 104_anatomi |
+| `dene73` | 73_atolye.js | 1 | 104_anatomi |
+| `yeniModal73` | 73_atolye.js | 1 | 104_anatomi |
+| `init73` | 73_atolye.js | 1 | 104_anatomi |
+| `render95` | 95_studyo.js | 1 | 104_anatomi |
+| `chDl95` | 95_studyo.js | 1 | 104_anatomi |
