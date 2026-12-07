@@ -3,7 +3,7 @@
 **Tarayıcıda ve Android'de oynanan, Türkçe karanlık fantezi aksiyon RPG.**
 Diablo ve Path of Exile ruhunda: 250 katlık mahzen, ganimet, build, online parti ve PvP arena. Kurulum yok, internetsiz de çalışır.
 
-**[▶ Tarayıcıda oyna](https://emreozslu.github.io/K-l-Mahzeni/)** · **[⬇ Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk)** · **[🛠 Varlık Atölyesi (editör)](https://emreozslu.github.io/K-l-Mahzeni/editor/)** · [Sürüm notları](docs/oto/CHANGELOG.md)
+**[▶ Tarayıcıda oyna](https://emreozslu.github.io/K-l-Mahzeni/)** · **[⬇ Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk)** · **[🛠 Varlık Atölyesi (editör)](https://emreozslu.github.io/K-l-Mahzeni/editor/)** · **[◎ Geliştirici Stüdyosu](https://emreozslu.github.io/K-l-Mahzeni/?dev=1)** · [Sürüm notları](docs/oto/CHANGELOG.md)
 
 Sürüm **Kapalı Beta 1** · Sezon **Kül Yağmurları S1**
 
@@ -34,6 +34,20 @@ Sürüm **Kapalı Beta 1** · Sezon **Kül Yağmurları S1**
 ## Varlık Atölyesi (editör)
 
 **[🛠 Editörü aç](https://emreozslu.github.io/K-l-Mahzeni/editor/)** (depoda `editor/index.html`, kaynağı `src/editor/` + `x/*_atolye.js`): parça birleştirme + heykel, ≤1500 üçgen, oyunla ortak kütüphane. "Oyunda dene" oyunu yeni sekmede açar ve silahı ele verir. **⇩ Oyundan al** ile oyundaki 179 modelden, prosedürel silah/eşyalardan ya da **düşman, boss ve NPC karakterlerinden** birini açıp düzenleyebilirsin (karakterler eklemlerine bağlı kalır, animasyonla oynar); kaydedince oyunda orijinalin yerine geçer. iPad'de en iyisi: Safari › Paylaş › **Ana Ekrana Ekle** (Safari arayüzü olmadan tam ekran). Ayrıntı: [docs/fikir/ATOLYE.md](docs/fikir/ATOLYE.md).
+
+## Geliştirici Stüdyosu (oyun içi, iPad için)
+
+**[◎ Stüdyoyu aç](https://emreozslu.github.io/K-l-Mahzeni/?dev=1)** (adres sonuna `?dev=1`; `?dev=0` kapatır). Oyunun içinde, sahnenin üstünde sade bir panel: oyunu değiştirmez, kapalıyken hiçbir şey çalıştırmaz.
+
+- **Açma:** `?dev=1` · geliştirici kipinde sol üst köşeye yarım saniye basılı tut (tek hareket, kazara açılmaz) · F8 · Ayarlar › Geliştirici › Geliştirici Stüdyosu.
+- **Varlıklar:** kahraman (yol/uyanış), adlı karakterler (Konsey, Kapakçılar, dükkâncılar), patronlar, prosedürel halk, düşmanlar, kale yapıları, mahzen odaları/kapıları/geçitleri, dekor, HUD ögeleri. Seçilen vurgulanır; sahneye dokunarak da seçilir.
+- **Kalibre:** konum X/Y/Z, dönüş, ölçek, çarpışma yarıçapı (halkayla görünür), geri al / yinele. **HUD kipi:** konum, ölçek, dönüş, saydamlık, güvenli alan çerçevesi.
+- **Seed:** halkın seed'ini gör, yenile, kilitle; boy, omuz, duruş, kıyafet, ten, aksesuar. **Müstakil Karakter Olarak Ayır:** baş/gövde/kol/bacak oranı, duruş açıları, aksesuar ve renkler; kayıt (JSON) olarak indir.
+- **Komut kutusu:** `bunu 1 sola al` · `büyüklüğünü 1,2 yap` · `45 derece çevir` · `seed kilitle` · `hud ögesini yukarı al` · `kırmızı pin: kol gövdeye giriyor` …
+- **Pinler:** kırmızı (düzelt), pirinç (yerleşim), turkuaz (yeni ekleme), mor (görsel), her biri notlu.
+- **Claude'a Kopyala:** tüm kalibrasyonlar, HUD ayarları, seed'ler, müstakil karakterler ve pinler (koordinat + not) tek temiz istem olarak panoya; Claude'a yapıştır, kalıcı hale getirsin.
+
+Ayrıntı: [docs/fikir/STUDYO.md](docs/fikir/STUDYO.md).
 
 ## Geliştirme
 Vanilla JavaScript + three.js r147; framework ve sunucu yok. Kaynak `src/` altında, derleyici tek dosyalık `index.html` üretir.
