@@ -36,6 +36,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 - **Tek kapsam:** tüm `src/js/NN_*.js`, ardından `src/js/x/NN_*.js` (NN sırasıyla) tek fonksiyonda birleşir. Yeni global = `plan.py sonek` ile ayrılan benzersiz sonek, önce `kx.py g '\bAD\b'`. Aynı üst düzey `function` adı iki dosyada olamaz (derleme hata verir).
 - **Oyun olayına tepki → ON, sarmalama değil:** `ON.add('kill',e=>{…},öncelik,'kimlik')` (olaylar: preHit hit hurt roll skill kill cost die enemies; ayrıntı `src/js/99zzzzzz_on.js` başı, dinleyici listesi `python3 tools/hooks.py` çıktısı (docs/oto/HOOKS.md, izlenmez)). Yeni olay gerekiyorsa ON dosyasına TEK tetikleyici sarmalayıcı ekle.
 - **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` önceki sarmalayıcıları siler (ship.sh uyarır).
+- **Beden (zorunlu):** yeni ya da düzenlenen her insan, NPC, düşman, patron, hayvan `docs/fikir/BEDEN_ANAYASA.md` kontrol listesinden geçer (kutu/küp/düz silindir yok, kontrapost, katman, bağlantı noktası, malzeme, zemin teması, bütçe). İşler: `docs/plan/V6_canli_beden.md`.
 - **İsimler:** kişi adları dünyanın isim dilinde (kısa, eski Kuzey tınılı: Brann, Wenna, Kethra), unvanlar Türkçe; modern Türkçe ad yok. Kurallar `docs/fikir/ISIMLER.md`, denetim `python3 tools/isim.py --denetle`.
 - **Determinizm:** harita üretimi `seeded()` içinde; online misafir aynı seed'den üretir.
 - Materyalleri her karede `new` yapma (dispose işlemsiz; önbellekle). Düşük kalite (`QL`) de kapsanmalı.

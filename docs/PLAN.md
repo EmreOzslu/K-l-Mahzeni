@@ -35,6 +35,7 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 | **V3** `docs/plan/V3_akici_arayuz.md` | Akıcı Arayüz: ilk 5 dk, kontrol, erişilebilirlik | Mobil dahil her cihazda güvenilir his; çoğu madde küçük |
 | **V4** `docs/plan/V4_buyuk_dunya.md` | Büyük Dünya: kesintisiz dünya, olaylar, sosyal, online | En riskli; gerçek ağda denenmedi |
 | **V5** `docs/plan/V5_saglam_temel.md` | Sağlam Temel: kayıt, test, performans, yayın, CI | Diğer dördünü ayakta tutar; "kapı" maddeleri paralel yürür |
+| **V6** `docs/plan/V6_canli_beden.md` | Canlı Beden: anatomik parçalar, kontrapost/nefes, katmanlı giysi, malzeme, patron aksesuarı, dört ayaklı yürüyüş | Emre'nin Beden Anayasası (`docs/fikir/BEDEN_ANAYASA.md`) zorunlu standart; kasabadaki "piyon" görüntüsünün kökü |
 
 **Şu anki durum:** `python3 tools/plan.py durum` · alınabilecek işler: `python3 tools/plan.py siradaki` · kurallar ve ilk hamleler: `docs/plan/README.md`.
 **Sıra kuralı:** 🔴 §0 (FPS) ve V1-01 (gerçek cihaz ölçümü) her şeyin kapısıdır; ağır görsel/dünya işleri ondan önce başlamaz. Küçük kazanımlar (`siradaki --hizli`) hemen yapılabilir.
@@ -53,9 +54,9 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 | N02 | Demirci, envanter, ayarlar, ana menü panellerini tasarıma göre dizmek | 4 panel `docs/tasarim/png/` ile örtüşür | V3-06 | ⬜ |
 | N03 | Envanterin yanında karakterin 3B vitrini | Envanterde dönen karakter, mobilde ≤ 1 çizim çağrısı ek | yeni | ⬜ |
 | N04 | Yol / Uyanış ekranında iç içe ipuçları | Her kartta bir sonraki adım görünür | yeni | ⬜ |
-| N05 | Malzeme gerçekçiliği (metal, deri, kumaş yansımaları) | Seçilen 5 eşyada tasarım görseliyle yakın; FPS kapısı geçer | V1-02…V1-05 ilgili | ⬜ |
-| N06 | Dört ayaklı yaratıkların yürüyüşü | 3 dört ayaklı düşman klip yürüyüşü, prosedürel değil | V1-03 | ⬜ |
-| N07 | Yüz canlılığı: göz kırpma, bakış | Karakter ve NPC'lerde göz kırpma döngüsü, kare maliyeti ölçülü | yeni | ⬜ |
+| N05 | Malzeme gerçekçiliği (metal, deri, kumaş yansımaları) | Seçilen 5 eşyada tasarım görseliyle yakın; FPS kapısı geçer | **V6-08** (V1-10 doku hattı) | ⬜ |
+| N06 | Dört ayaklı yaratıkların yürüyüşü | 3 dört ayaklı düşman klip yürüyüşü, prosedürel değil | **V6-12** (ya da V1-03 dış klip) | ⬜ |
+| N07 | Yüz canlılığı: göz kırpma, bakış | Karakter ve NPC'lerde göz kırpma döngüsü, kare maliyeti ölçülü | **V6-05** | ⬜ |
 | N08 | Liman sinematiği ve rehberli yürüyüş | Giriş sinematiğinde liman sahnesi; yürüyüş sırasında kamera rehberi | V1-20 (kısmi) | ⬜ |
 | N09 | Zindanda el yapımı odalar | En az 5 elle kurulmuş oda şablonu, prosedürel dizilime girer | V1-08 (kısmi) | ⬜ |
 | N10 | Kaos kapısının yeniden tasarımı | Kapı görsel ve işlevsel olarak yeni; eski kapı kaldırılmış | yeni | ⬜ |
