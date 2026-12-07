@@ -29,8 +29,7 @@ XTICK.push(()=>{const now=performance.now();if(now<TL77.t||MODE!=='play')return;
  if(!TL77.el){TL77.el=document.createElement('div');TL77.el.id='tl77';document.body.appendChild(TL77.el);}
  const d=new Date(),h=d.getHours(),hm=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const B=TL77.bat;
  const s=(B?batSvg77(B.level,B.charging):'')+`<span>${hm}</span>`+daySvg77(h);if(s!==TL77.s){TL77.s=s;TL77.el.innerHTML=s;}
- const m=document.getElementById('mmw');if(!m)return;const r=m.getBoundingClientRect();const p=r.width?`${Math.round(r.left)},${Math.round(r.top)}`:'0';
- if(p!==TL77.pos){TL77.pos=p;if(!r.width){TL77.el.style.display='none';}else{TL77.el.style.display='';TL77.el.style.right=Math.round(innerWidth-r.left+6)+'px';TL77.el.style.top=Math.max(2,Math.round(r.top))+'px';}}});
+});
 /* ---------- 2) parti: tek kişilik oda ve yeniden bağlanma ---------- */
 const PT77={solo:0,t:0};
 XTICK.push(()=>{const now=performance.now();if(now<PT77.t)return;PT77.t=now+2000;
