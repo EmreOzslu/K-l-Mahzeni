@@ -1,15 +1,14 @@
 ---
 name: paket
-description: Kül Mahzeni iş parçasını (önce R1…R4 revize paketleri; K1…K14 ve eski H/S/O de olur) en az tokenla baştan sona yap. Kullanım: /paket K1
+description: Kül Mahzeni plan maddesini ya da fazını (V1-03, V7-04, "faz 1") en az tokenla baştan sona yap. Kullanım: /paket V7-04  ya da  /paket faz 1
 ---
 
-# /paket <AD>  (ör. R1)
+# /paket <KOD | faz N>
 
-1. `docs/AGENT_QUICK.md` bu oturumda okunmadıysa oku (tek dosya, başka belge okuma).
-2. `python3 tools/kx.py pk <AD>` → görev listesi. Bu senin tüm iş tanımın; kapsamı genişletme.
-3. Her görev için: `kx.py d AD` / `kx.py g 'desen' -f dosya` ile yeri bul, `kx.py s dosya:satır@ofset` ile yalnız o dilimi oku, düzenle (eski metni `kx.py s` çıktısından birebir al).
-   Bağımsız aramaları tek mesajda paralel çalıştır. Aynı dosyayı iki kez okuma.
-4. Tüm görevler bitince bir kez: `KM_COAUTHOR="…" KM_SESSION="…" tools/ship.sh "<AD>: kısa Türkçe özet"` (ortak yazar ve oturum satırlarını sistemin verdiği gibi doldur).
-   QA geçmezse `qa_out/ship.log` içinden yalnız hata satırlarını oku, düzelt, tekrar çalıştır.
-5. `docs/PLAN.md` tablosunda parçanın durumunu ✅ (ya da kısmen 🟡 + yapılmayanlar) yap, commit kimliğini yaz; `docs/PROMPTS60.md` satırına da ✅ koy (aynı commit'e girmediyse `tools/ship.sh "…" --noqa`).
-6. Emre'ye Türkçe 3–6 satır: yapılan, doğrulanamayan, commit kimliği. Ekran görüntüsü yalnız görsel işte.
+1. Bu oturumda okunmadıysa yalnız `docs/AGENT_QUICK.md` oku.
+2. İş tanımı: tek madde → `python3 tools/plan.py bak <KOD>`; faz → `docs/plan/README.md` "5 faz" tablosundaki satırın maddeleri (her biri için `plan.py bak`). Kapsamı genişletme.
+3. `tools/sync.sh` → her madde için `python3 tools/plan.py al <KOD>`.
+4. Kodu `kx.py d / g / s` ile bul, yalnız ilgili dilimi oku, düzenle. Bağımsız aramaları paralel çalıştır.
+5. Kapılar (`AGENT_QUICK` §2.4), sonra `KM_COAUTHOR="…" KM_SESSION="…" tools/ship.sh "<KOD>: kısa Türkçe özet"`; faz başına en çok 2–3 ship.
+6. `python3 tools/plan.py bitir <KOD> "not; cihazda ölçülmedi"`.
+7. Emre'ye 3–6 satır: yapılan, doğrulanamayan, commit kimliği.

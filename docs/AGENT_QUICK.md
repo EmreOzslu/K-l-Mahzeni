@@ -1,80 +1,65 @@
-# AGENT_QUICK · tek okumada başla (≈2K token)
+# AGENT_QUICK · tek okumada başla
 
-Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe ARPG. Kullanıcı **Emre**, ona **Türkçe**, kısa ve doğal yaz. Test edemediğini açıkça söyle.
-Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde ilgili başlığı oku (aşağıdaki "Nerede ne var").
+Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (mobil + masaüstü + iPad/kumanda). Kullanıcı **Emre**: Türkçe, kısa, doğal yaz; test edemediğini açıkça söyle. **Bu kart yeterli**; başka belgeyi yalnız aşağıdaki haritadan, gerektiği kadar (`grep -n`) oku.
 
-## ⚡ 60 FPS ŞİARI (kırmızı çizgi; her şeyden önce gelir)
-60 FPS altına düşen hiçbir değişiklik kabul edilmez; güzellik, özellik ve detay bütçesi FPS'ten sonra gelir. Hedef cihaz: orta sınıf Android + iPad (MID kalite).
-1. **Ölç, tahmin etme.** Shader, efekt, kare başına çalışan kod (XTICK, render sarmalayıcısı), sahneye nesne/ışık/doku ekleyen her iş için `python3 tools/perf.py` (kale + zindan; `-v` ayrıntı). Bitirirken `tools/ship.sh "…" --perf`. Kapı geçmeden commit yok. Kapı kaleyi giriş sinematiği bittikten sonra ölçer (`--intro` sinematik, `--war` 60 düşman); "oyun JS" p50/p95 ve >16 ms takılma (en çok 2) da kapıdadır. Kare hedefi `FGOV.hz` (`x/64_hz.js`): varsayılan 60 kilidi (ısınma → kısma → 60 altı riski); 90/120 yalnız elle, tutmazsa kalite düşmeden 60. `perf.py` "kare/12 sn" yazılım çizici sayısıdır, FPS değildir. Yarı saydam + `DoubleSide` malzeme r147'de karede 2 geçiş + needsUpdate demektir: Basic'te `64_hz` otomatik tek geçişe alır, Phong/Lambert'te kaçın.
-2. **Kademeli kalite.** Her pahalı özellik kademeli olsun ve FPS yöneticisine (`69_fps.js` `fgApply`) bağlansın: `TX12.q` 1 tam · .5 hafif · 0 tek örnek; `FX13.max`; DPR. Pahalı yol varsayılan olmasın: MID/LOW varsayılanı hafif kademe.
-3. **Bütçe (MID):** kare başına JS < 6 ms (masaüstü ölçümü), çizim çağrısı kalede ≤ 500, zindanda ≤ 260, her yeni piksel-başı doku okuması en çok 2 örnek; yeni dinamik ışık ekleme. Kare başına `new`/büyük dizi yok; DOM'a her karede yazma yok.
-4. **Statik şeyleri birleştir/örnekle:** tekrar eden dekor `InstancedMesh`, küçük prop için çokgen sayısı < 1500.
-5. **Gerçek cihaz ölçümü** olmadan "60 FPS" deme; yazılım çizici yalnız göreli (regresyon) kapısıdır, gerçek FPS'i garanti etmez. Doğrulanmadıysa açıkça "gerçek cihazda ölçülmedi" yaz.
-   **Ölçüm rutini:** cihazda oyunu aç → `?prof` ya da Ayarlar → Performans profili → *Ölç* (10 sn gerçek oyun, zindanda dövüşürken) → *İndir* (`km-olcum-*.txt`). Repoya al: `python3 tools/olcum.py dosya.txt "Cihaz adı" [not]` → `docs/olcum/` + `docs/olcum/README.md` tablosu (✔ ≥58 FPS ve ≤3 uzun kare). Büyük görsel/kale değişikliğinden sonra Emre'den bir ölçüm iste.
+## 1 · 60 FPS şiarı (her şeyden önce)
+- FPS düşüren değişiklik kabul edilmez. Hedef: orta sınıf Android + iPad (MID kalite).
+- **Ölç:** kare başına kod, efekt, shader, nesne/ışık/doku ekleyen her iş → `python3 tools/perf.py` (`--war` 60 düşmanlı savaş). Yazılım çizicidir, yalnız göreli kapı; `--war` gürültülü (±3 takılma) → şüphede `git stash` ile A/B yap.
+- **Bütçe (MID):** kare JS < 6 ms · çizim çağrısı kale ≤ 500, zindan ≤ 260 · yeni dinamik ışık yok · kare başına `new`/DOM yazımı yok · tekrar eden dekor `InstancedMesh`.
+- Pahalı özellik kademeli olur ve `fgApply` (`69_fps.js`) / `LOW` ile kapanır. r147'de yarı saydam + `DoubleSide` = 2 geçiş: kaçın.
+- Cihazda ölçülmediyse "cihazda ölçülmedi" yaz. Cihaz ölçümü: oyunda `?prof` → Ölç → İndir → `python3 tools/olcum.py dosya.txt "Cihaz"`.
 
-## Görev nasıl başlar (en ucuz yol)
-0. Ne yapılacağı belirsizse: `python3 tools/plan.py durum` ve `siradaki` (100 maddelik plan), `python3 tools/kx.py plan` (FPS kapısı + hatalar + durum).
-1. Kullanıcı bir parça adı verdiyse (önce revize `R1`…`R4`; `K1`…`K14`, eski `H1`, `S2`…): `python3 tools/kx.py pk R1` → paketin tüm görevleri tam metinle. Başka bir şey okumana gerek yok.
-2. Tek görev: `python3 tools/kx.py t A12 E6`.
-3. Kodu bul: `python3 tools/kx.py d killEnemy` (tanım + tüm sarmalayıcılar), `python3 tools/kx.py g 'desen' [-f dosya] [-w 60]` (kesik bağlamlı arama).
-4. Satırı oku: `python3 tools/kx.py s src/js/07_combat.js:204@1500` (satırın o ofsetten 600 karakterlik dilimi, `;` ile bölünmüş).
-5. HUD/CSS işinde bitirmeden önce `python3 tools/hud.py` (7 ekran boyutunda çakışma testi; kalıcı çakışma 0 olmalı).
-   Tuş/dokunma işinde ayrıca `python3 tools/tik.py` (4 ekran × kasaba/zindan/paneller: üstü başka elemanla kapanan tuş 0 olmalı; `TIK_SMALL=1` küçük dokunma hedeflerini listeler). Oyunda `msg()` ekrana değil `llPush` → `#lootlog`a yazar (48_ui2).
-   Görünüş işinde: değişiklikten önce `python3 tools/gorsel.py --ref`, sonra `python3 tools/gorsel.py` (arayüz piksel farkı, 3B sahne gizli + V6 arketip siluetleri: boy/en/alan/bant profili, tolerans --ref'in 3 çekiminden; `--ui` / `--beden` tek kısım; fark görüntüsü ~/.cache/km-gorsel). FPS sorunu bildirilirse kullanıcıdan Ayarlar → Oyun → FPS kara kutusu → Kopyala iste (70_kutu).
-6. Bitir: `tools/ship.sh "Türkçe mesaj"` (derle + kontrol + hızlı QA + commit + `sync.sh` ile main'i al + dala ve main'e push). Belge/araç işinde `--noqa`, büyük işte `--full`.
-   Ortak yazar satırı: `KM_COAUTHOR="Claude <Model> <noreply@anthropic.com>" KM_SESSION=<oturum url> tools/ship.sh "…"` (sistemin verdiği satırları kullan).
+## 2 · Bir iş nasıl yapılır
+1. `tools/sync.sh` (main'i al) → `python3 tools/plan.py siradaki` ya da Emre'nin verdiği kod → `plan.py al V7-04`.
+2. Kodu bul: `kx.py d AD` (tanım + sarmalayıcılar) · `kx.py g 'desen' [-f dosya]` · `kx.py s dosya:satır@ofset` · `kx.py m 'anahtar'` (modül haritası).
+3. Yeni modül: `plan.py sonek <ad>` → `src/js/x/<NN>_<ad>.js` (globaller `…NN` ile biter). Yeni stil: `src/css/<NN>_<ad>.css`. `99zzz…` dosya açma, `style.css`'e ekleme.
+4. Kapılar (işe göre): `tools/build.py` · `qa.py --quick` · `perf.py` · HUD/CSS → `hud.py` (7 ekran, kalıcı çakışma 0) · tuş → `tik.py` · görünüş → `gorsel.py --ref` önce, `gorsel.py` sonra · beden/model → `beden.py --kapi`.
+5. Gönder: `KM_COAUTHOR="…" KM_SESSION="…" tools/ship.sh "Türkçe mesaj"` (derler, QA, main'i alır, dala + main'e iter; belge işinde `--noqa`). Ardından `plan.py bitir V7-04 "not; cihazda ölçülmedi"`.
+6. Emre'ye 3–6 satır: yapılan, doğrulanmayan, commit.
 
-## Token kuralları
-- **Kod satırları çok uzun** (1600+ satır >2 KB). `Read`'i tüm dosyaya, `cat`/düz `grep`'i src/js'e uygulama → `kx.py g` / `kx.py s` kullan.
-- `index.html` (3 MB derleme çıktısı) ve gömülü veri modülleri (`01b,01c,03b,09a,49z,58,59,59b`) `.ignore`'da; onları asla okuma.
-- `docs/arsiv/` (EKSIKLER 150 KB, YAPILACAKLAR 44 KB) ve `docs/oto/CHANGELOG.md` okunmaz; gerekirse `grep -n` ile tek madde.
-- Ekran görüntüsünü yalnız görsel iş gerektiriyorsa al, ölçek 1. Duruş/tutuş yakın çekimi: `python3 tools/pose.py sovalye sword great --dun` (KM_HL=1 silahı pembe boyar, KM_CB=1 savaş duruşu, `--act swing@.5`), şerit: `tools/montage.py`. QA çıktısını kendin okuma, `ship.sh` özetler.
-- Bir paketi bitirince durma noktası: kısa Türkçe özet (ne yapıldı / doğrulanmadı) + commit kimliği.
+## 3 · Altın kurallar
+- **Tek kapsam:** `src/js/NN_*.js` sonra `src/js/x/NN_*.js` tek fonksiyonda birleşir. Aynı üst düzey ad iki dosyada olamaz → önce `kx.py g '\bAD\b'`.
+- **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` öncekileri siler (ship.sh uyarır).
+- **Oyun olayına tepki → `ON.add('kill',e=>…)`** (preHit hit hurt roll skill kill cost die enemies; `99zzzzzz_on.js`).
+- Düzenlenen yer yalnız `src/`, `tools/`, `docs/`. `index.html` ve `docs/oto/*` üretilir, elle düzenlenmez. Taşınmaz: `index.html assets/ sw.js og.jpg s1/ manifest.webmanifest icon-*.png`.
+- Materyal/geometri önbellekle (`dispose` bilerek işlemsiz). Harita üretimi `seeded()` içinde (online misafir aynı seed). Kayıt: `PERSIST.push`, ayar `SET.x`+`saveSet()`; kayıt göçü bozulmaz.
+- **Beden:** her insan/NPC/düşman/hayvan `docs/fikir/BEDEN_ANAYASA.md` listesinden geçer (`beden.py --kapi`).
+- **İsimler:** kısa, eski Kuzey tınılı (Brann, Kethra), unvan Türkçe (`docs/fikir/ISIMLER.md`, `isim.py --denetle`).
+- Emoji yok, slop yok, framework/CDN yok; mevcut sıkıştırılmış tek satır JS stili.
+- Emre adına şifre/token/hesap yok. PR yalnız istenirse. Sürüm (`KMVER`) yalnız özellik paketinde artar.
 
-## Altın kurallar
-- Yalnız `src/` (ve `tools/`, `docs/`) düzenle; `index.html` derleyici üretir. Şu yolları taşıma: `index.html assets/ sw.js og.jpg s1/ manifest.webmanifest icon-*.png`.
-- **Tek kapsam:** tüm `src/js/NN_*.js`, ardından `src/js/x/NN_*.js` (NN sırasıyla) tek fonksiyonda birleşir. Yeni global = `plan.py sonek` ile ayrılan benzersiz sonek, önce `kx.py g '\bAD\b'`. Aynı üst düzey `function` adı iki dosyada olamaz (derleme hata verir).
-- **Oyun olayına tepki → ON, sarmalama değil:** `ON.add('kill',e=>{…},öncelik,'kimlik')` (olaylar: preHit hit hurt roll skill kill cost die enemies; ayrıntı `src/js/99zzzzzz_on.js` başı, dinleyici listesi `python3 tools/hooks.py` çıktısı (docs/oto/HOOKS.md, izlenmez)). Yeni olay gerekiyorsa ON dosyasına TEK tetikleyici sarmalayıcı ekle.
-- **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` önceki sarmalayıcıları siler (ship.sh uyarır).
-- **Beden (zorunlu):** yeni ya da düzenlenen her insan, NPC, düşman, patron, hayvan `docs/fikir/BEDEN_ANAYASA.md` kontrol listesinden geçer (kutu/küp/düz silindir yok, kontrapost, katman, bağlantı noktası, malzeme, zemin teması, bütçe). Ölçüm/kapı: `python3 tools/beden.py --kapi`, yakın çekim `--foto [ad]`. İşler: `docs/plan/V6_canli_beden.md`.
-- **İsimler:** kişi adları dünyanın isim dilinde (kısa, eski Kuzey tınılı: Brann, Wenna, Kethra), unvanlar Türkçe; modern Türkçe ad yok. Kurallar `docs/fikir/ISIMLER.md`, denetim `python3 tools/isim.py --denetle`.
-- **Determinizm:** harita üretimi `seeded()` içinde; online misafir aynı seed'den üretir.
-- Materyalleri her karede `new` yapma (dispose işlemsiz; önbellekle). Düşük kalite (`QL`) de kapsanmalı.
-- **Düzen:** `docs/` köküne yeni belge açma. Yapılacaklar ve durum → yalnız `docs/plan/` (`tools/plan.py`); FPS kapısı, açık hatalar, tarihçe → `docs/PLAN.md`. İkinci yapılacak listesi açma. Yeni fikir ayrıntısı → `docs/fikir/AD.md`. Araç çıktısı → `docs/oto/`. Eskiyen → `docs/arsiv/`. Kök dizine dosya ekleme.
-- Emre adına şifre/token girme, hesap açma. PR yalnız istenirse. Sürüm (`KMVER`, `27_v103.js`) yalnız özellik paketinde artar.
+## 4 · Tasarım dili
+Referans: `docs/tasarim/` (Stitch ekranları `png/`, belirteçler `k_l_mahzeni_tasar_m_sistemi.md`). Kod belirteçleri `src/css/76_faz1.css`:
+pirinç `--brs0 #8C734B` `--brs1 #B89B6A` `--brs2 #D4BA8A` · kül-kahve yüzey `#171412`, kenar `--line #3D3731` · kısık turkuaz yalnız mühür/ruh/alt başlık `#6B9494`/`--tq2` · kor kırmızı `--emb1`.
+Başlık Cinzel, gövde Inter/Alegreya Sans; köşe 2–3 px; neon, kalın gölge, sert kırmızı kenar yok. Mobil HUD sade, öğeler üst üste binmez. Yalnız transform/opacity animasyonu.
 
-## Koordinasyon (birden çok yapay zekâ aynı repoda · çakışmasız düzen)
-Emre bu repoyu aynı anda birkaç oturum/yapay zekâyla (Claude, Gemini, …) geliştiriyor. Çakışma, "iki kişi aynı dosyanın aynı yerine yazıyor"dan çıkar; düzen bunu yapısal olarak önler. Ayrıntı: `docs/plan/README.md`.
-1. **Başlarken:** `tools/sync.sh` (main'i alır, üretilen dosyaları yeniden derler; push etmez). Sonra `python3 tools/plan.py siradaki`.
-2. **İşi sahiplen:** `python3 tools/plan.py al V3-07`. Başkasındaysa durur; başka madde seç. Maddeler `docs/plan/V1…V5` (100 madde); "Alan" sütunu dokunacağın dosyalardır.
-3. **Yeni modül:** `python3 tools/plan.py sonek <ad>` → `src/js/x/<NN>_<ad>.js`; global adlar `…NN` ile biter. **`99zzzz…` adlı yeni dosya açma** (x/ eskilerden sonra yüklenir, sıra NN'dir).
-4. **Yeni stil:** `src/css/<NN>_<ad>.css`. `src/style.css`'e ekleme yapma (sona iki kişi eklenince çakışır).
-5. **Küçük ve sık gönder:** `tools/ship.sh "mesaj" --perf`. Betik main'i alır (`tools/sync.sh`), derler, dala ve main'e iter. `index.html` ve `docs/oto/CHANGELOG.md` çakışmaz (`merge=regen`); kaynakta çakışma varsa durur: çöz, `tools/sync.sh`, tekrar.
-6. **Bitirince:** `python3 tools/plan.py bitir V3-07 "not"`. **`docs/PLAN.md`'ye durum yazma** (yalnız Emre'nin hata/karar bildirimleri ve tarihçe orada).
-7. **Elle düzenleme yok:** `index.html`, `docs/oto/*` üretilir (MODULES/HOOKS/CSS_AUDIT hiç izlenmez). Gerekirse `python3 tools/build.py`.
-8. **Gemini ve diğer ikinci yapay zekâlar:** kod yazma/commit için bu sayfadaki akışı izler; görsel/metin/inceleme çıktısı `docs/fikir/GEMINI_ORTAK.md` kurallarıyla gelir.
-9. **Sığ klon:** büyük geçmiş yüzünden `git clone --depth 50` yeter (`.git` ~100 MB; `index.html` her sürümde 3,5 MB).
-
-## Sık kullanılan kancalar
+## 5 · Sık kancalar
 | İş | Nasıl |
 |---|---|
-| Her kare | `XTICK.push(dt=>…)` (13_content sonrası dosyalarda) |
-| Kayıt alanı | `PERSIST.push('alan')`; ayar `SET.x` + `saveSet()`; ayar satırı `setHTML` sarmalayıcısı |
-| Pencere, mesaj | `modal(html)` / `modalClose()`; `msg(h)`, `banner(t,s)`, `say(ad,satırlar)`; bildirim `ntfCrit10` / `ntfMid10` |
-| Efekt | `addFx(mesh,life,upd)`, `flashFx`, `boltFx`, `spr13(...)`, `decal13` |
+| Her kare | `XTICK.push(dt=>…)` (13_content sonrası) · çizim öncesi `render` sarmalayıcısı |
+| Pencere, mesaj | `modal(html)`/`modalClose()` · `msg(h)` (→ `#lootlog`) · `banner(t,s)` · `say(ad,satırlar)` |
+| Panel | `openPanel(k)` / `renderPanel` sarmalayıcısı · NPC paneli `openNpc('smith')` |
+| Efekt | `addFx`, `flashFx`, `spr13`, `decal13` |
 | Savaş | `dealHit`, `killEnemy`, `spawnProj` |
-| Model | `buildRig(o)` (`r.mats`), kahraman malzemesi `hMat(kind,col)`, doku `pbr(ad,tür)`, `txSet12(m,ad)` |
-| Zemin/duvar | `actMats(act|'town')`, shader `wuv12` (99zzz_tex12) |
-| Bölge | `switchZone(z,p)`, `inDungeon()`, `Z.act` |
-| Test | Playwright'ta `window.__ev("kod")`; açılış pencereleri: localStorage `km_ver_seen=<KMVER>`, `km_s1_seen=1`; yeni karakter `#bNew → #cName → #cGo` |
+| Model | `buildRig(o)`, `buildPlayerRig`, `hMat`, `pbr`, `txSet12` |
+| Bölge | `switchZone`, `enterFloor(n,seed)`, `inDungeon()`, `Z.act` |
+| Çeviri | `LANG12==='en'` · yardımcı `T16(tr,en)` |
+| Test | Playwright: `window.__ev("kod")`; localStorage `km_ver_seen`, `km_s1_seen=1`; yeni karakter `#bNew → #cName → #cGo` |
 
-## Nerede ne var (yalnız gerektiğinde)
-- Modül → iş: `python3 tools/kx.py m 'anahtar'` (modül haritası; yerelde üretilir, izlenmez).
-- Sarmalama zinciri: `python3 tools/hooks.py` → `docs/oto/HOOKS.md` (izlenmez, yerelde üretilir) — yalnız ilgili fonksiyon satırını `grep`le.
-- Mimari/karar/öğrenilenler: `docs/HANDOFF.md` §4 (kurallar), §7 (kararlar), §8 (bilinen sorunlar), "Öğrenilenler" başlıkları.
-- Tasarım referansı: `docs/tasarim/` (14 ekran `*/code.html`, görüntüler `png/`). HUD ve paneller buna göre dizilir; zip istenmez, doğrudan oku.
-- Plan: `docs/PLAN.md`. Görev metinleri: `docs/PROMPTS60.md` (kartı `kx.py pk` verir). Fikir/paket ayrıntısı: `docs/fikir/`.
-- Tasarım dili: karanlık fantezi; Cinzel; altın `#ffe0a8`, kahve `#c8b090`, vurgu `#7fe0ff`; mobil HUD sade, öğeler üst üste binmez.
+## 6 · Belge haritası (yalnız gerekince)
+| Yer | Ne | Nasıl |
+|---|---|---|
+| `docs/plan/` | **Tek iş listesi** V1–V7 + 5 faz sırası (`README.md` başı) | `plan.py durum / siradaki / bak KOD` |
+| `docs/PLAN.md` | FPS durumu, Emre'nin açık hata tablosu, bekleyen kararlar | `kx.py plan` |
+| `docs/tasarim/` | HUD/panel tasarım referansı | ilgili PNG'ye bak |
+| `docs/fikir/` | yaşayan standartlar: BEDEN_ANAYASA, ISIMLER, HIKAYE_KUYU, DOVUS_POSE, DOKU_PAKET, ARAC_KAYNAKLARI (bedava varlıklar), ATOLYE, STUDYO, GITHUB_ADAYLAR | `grep -n` |
+| `docs/studyo/BIRIMLER.md` | 8 birim, sorumlu dosyalar, kapılar | gerekirse |
+| `docs/oto/` | araç çıktısı (CHANGELOG, BEDEN, MODULES, HOOKS…); `EKONOMI.md` kota kalibrasyonu | araçlar üretir |
+| `docs/arsiv/` | eski: HANDOFF (mimari geçmişi), PROMPTS60 (eski R/K/H görev kodları, `kx.py pk/t`), PLAN_TARIHCE, eski fikirler | okunmaz; gerekirse `grep -n` |
+Yeni belge yalnız bu klasörlere; kök dizine ve `docs/` köküne dosya açma, ikinci yapılacak listesi açma.
 
-## Model seçimi (Emre'nin bütçesi)
-Model ve çaba her parça için `docs/PLAN.md` tablosunda. Kaba kural: Haiku tek dosyalık net düzeltme, Sonnet birkaç modüllü özellik, Opus animasyon/shader/mimari. Görevin ötesine geçme; büyük yeniden yazım sorulmadan yapılmaz.
+## 7 · Token ve model ekonomisi
+- Satırlar çok uzun: `Read`/`cat`/düz `grep`'i `src/js`'e uygulama → `kx.py`. `index.html`, gömülü veri modülleri, `docs/arsiv`, `CHANGELOG` okunmaz.
+- Ekran görüntüsü yalnız görsel işte, ölçek 1, aynı görüntüyü tekrar okuma. QA çıktısını ship.sh özetler.
+- Model: planı Opus, uygulamayı Sonnet, çeviri/belge/ship Haiku. Her faz yeni oturumda. Tahmin için `ekonomi` ajanı; gerçek harcamayı `docs/oto/EKONOMI.md`'ye satır yaz.
+- Birden çok oturum aynı anda çalışabilir: küçük ve sık gönder, çakışmada `tools/sync.sh`; `docs/PLAN.md`'ye durum yazma (durum `plan.py`'de).

@@ -1,4 +1,4 @@
-/* ================= DI · Diablo Immortal esinli özellikler (docs/fikir/DI50.md) =================
+/* ================= DI · Diablo Immortal esinli özellikler (docs/arsiv/fikir/DI50.md) =================
    DI1 · hızlı yaşam kalitesi: #7 iksir uyarısı/dolum halkası · #14 tek tıkla toplu söküm · #17 akıllı otomatik toplama · #20 yerde ▲ yükseltme oku · #44 akıllı ölüm ekranı
    Mevcut sistemler korunur: iksir dolumu (07_combat flp), otomatik toplama modları (SET.pick), envanter ▲ (09_ui cellHTML), rariteye göre söküm (09_ui). */
 const DI15={lowHp:.3,pickR:3.5,pickMs:200,upMs:1000,salvSfx:'craft',resLow:25,oldWpn:5};

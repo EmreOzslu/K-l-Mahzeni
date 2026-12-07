@@ -59,9 +59,9 @@ python3 tools/qa.py              # duman testi
 
 | | |
 |---|---|
-| Plan ve durum | [docs/PLAN.md](docs/PLAN.md) · 100 maddelik vizyon [docs/plan/](docs/plan/README.md) |
-| Yapay zekâ kuralları | [AGENTS.md](AGENTS.md) · [docs/AGENT_QUICK.md](docs/AGENT_QUICK.md) |
-| Mimari | [docs/HANDOFF.md](docs/HANDOFF.md) |
+| Yapılacaklar (tek liste, 5 faz) | [docs/plan/](docs/plan/README.md) · durum [docs/PLAN.md](docs/PLAN.md) |
+| Yapay zekâ kuralları | [docs/AGENT_QUICK.md](docs/AGENT_QUICK.md) (tek kart) |
+| Mimari geçmişi | [docs/arsiv/HANDOFF.md](docs/arsiv/HANDOFF.md) |
 | Tasarım referansı | [docs/tasarim/](docs/tasarim/README.md) (14 ekran) |
 | Araçlar | [🛠 Varlık Atölyesi](https://emreozslu.github.io/K-l-Mahzeni/editor/) · oyun içi stüdyo `?dev=1` ([ayrıntı](docs/fikir/STUDYO.md)) |
 
