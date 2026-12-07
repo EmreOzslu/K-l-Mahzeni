@@ -2,6 +2,8 @@
    Amaç tek cümle: "En dibe in." Her adım tek satır; yön oku (DI4 #43) + ışık izi hedefi gösterir. Her an "Geç" ile kapanır. Kare başına DOM yazımı yok (yalnız adım değişince). ================= */
 PERSIST.push('reh76');
 try{OV_SKIP.add('reh76');}catch(e){}
+/* orta-üst kart sırası (x/60_ilk Q60): konuşma, ipucu, başarım ve İlk adımlar kartı öndeyken rehber kutusu bekler */
+try{Q60.push('#reh76');}catch(e){}
 const REH76={on:false,st:0,t:0,el:null,fly:null,fi:0,f0:0,
  /* duraklar ada değil işleve göre bulunur (kale düzeni ve NPC adları değişebilir) */
  stops:[[i=>i.npc==='smith','Demirci · eşyanı güçlendir, sök'],[i=>i.npc==='alch','Simyacı · iksir'],[i=>i.kind==='stash','Sandık · fazlasını sakla'],[i=>i.kind==='wp',null]]};

@@ -7,6 +7,7 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `01_util.js` | ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx | 18 |
+| `01a_keyg28.js` | KEYG28 · Yazı kutusuna yazarken oyun kısayolları çalışmasın | 1 |
 | `01b_samples.js` | Samples: ElevenLabs (hit,crit,swing,slam) + Kenney CC0 (Impact Sounds, RPG Audio, Sci-Fi Sounds) + Meta Open Sound CC0 + Kenney Voiceover Fighter CC0 | 4679 |
 | `01c_eleven.js` | GÖMÜLÜ SES: ElevenLabs özel efektleri (ELSFX, base64 mp3; web derlemesinde assets/snd/ dosyalarına taşınır) | 1194 |
 | `02_data.js` | VERİ 1: elementler, nadirlik, elit/aura/sunak, para birimleri, eşya tabanları (BASES), özellikler (AFF), benzersizler (UNI/BUNI) | 18 |
@@ -34,7 +35,7 @@
 | `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 16 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 48 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
-| `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 15 |
+| `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 16 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
 | `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 32 |
 | `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 5 |
@@ -62,7 +63,7 @@
 | `24b_regions.js` | ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri | 14 |
 | `25_world.js` | AÇIK DÜNYA: KÜL BOZKIRI | 17 |
 | `26_action.js` | SÜPER AKSİYON HAREKETLERİ: her sınıfa 5 | 10 |
-| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 31 |
+| `27_v103.js` | v1.03 · sürüm etiketi + yenilikler | 40 |
 | `28_balance.js` | DENGE: oyun %30 daha zor · kademe arttıkça ganimet üstel artar | 0 |
 | `29_godhood.js` | TANRISALLIK: mitik = yarı tanrı, ilahi = tanrı | 7 |
 | `30_tex.js` | DOKU DETAY PAKETİ | 3 |
@@ -79,8 +80,8 @@
 | `41_props.js` | ALFA ETİKETİ + 100 YENİ PROP (Poly Haven CC0, GitHub aynası) — temaya göre kümelenmiş yerleşim | 6 |
 | `42_vo.js` | SESLİ ANLATIM (ElevenLabs): bariton anlatıcı + karakterler, hafif yankı, yazı sesle senkron akar | 6 |
 | `43_world2.js` | KONTROL: K/P/Ayar tuşları + Z kaldırıldı · DÜNYA: çatlaklar, moloz, çukurlar, merdivenli platformlar, yüzlerce küçük ayrıntı · ŞEHİR: canlı sokaklar + 5 yeni NPC | 12 |
-| `44_icons.js` | İKONLAR: her beceriye benzersiz amblem · emoji yerine özel çizim glifler | 12 |
-| `45_town3.js` | KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Selvi'nin 10 parçalık görev serisi | 20 |
+| `44_icons.js` | İKONLAR: her beceriye benzersiz amblem · emoji yerine özel çizim glifler | 13 |
+| `45_town3.js` | KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Sigrun'un 10 parçalık görev serisi | 20 |
 | `46_lords.js` | KAT LORDLARI: her 5 katta bir (25 ve 50 hariç) · 32 lord · 8 mekanik · her biri özel bir yetenek verir · dünya kademesine göre ödül | 18 |
 | `47_fix.js` | Ganimet günlüğü mananın üstünde · kol odağı tıklamadan sonra yerinde kalır | 3 |
 | `48_ui2.js` | FERAH EKRAN: tüm bildirimler sağdaki günlük şeridine · küçük kare etkinlik simgeleri · daha küçük büyük yazılar · katlanır günlük görevler · kare hızı koruması | 4 |
@@ -165,7 +166,7 @@
 | `99z_boss11.js` | Alfa 1.1 · Destansı patron savaşları: sinematik giriş (sinema bantları, ağır çekim, isim kartı), 3–4 faz, faz geçişinde şok halkaları, | 2 |
 | `99zz_econ11.js` | Alfa 1.1 · Para deflasyonu %99: iç ekonomi (gelir/gider oranları, denge) aynen korunur, oyuncunun gördüğü her altın miktarı 100'e bölünür. | 2 |
 | `99zz_items11.js` | Alfa 1.1 · Eşya çeşitliliği ×4: her taban eşyanın 3 üst kademe türevi (Kadim / Kararmış / Külden Dövülme) ve her benzersizin 3 "yankı" türevi | 1 |
-| `99zz_perf11.js` | Alfa 1.1 · 60 FPS korumaları: mobilde etiket güncellemesi 30 Hz; patron kül yağmurunda en fazla 14 uyarı halkası; co-op dalgaları eşzamanlı düşman tavanını aşmaz | 0 |
+| `99zz_perf11.js` | Alfa 1.1 · 60 FPS korumaları: mobilde etiket güncellemesi 30 Hz; patron kül yağmurunda en fazla 14 uyarı halkası; co-op dalgaları eşzamanlı düşman tavanını aşmaz | 1 |
 | `99zzz_a11y12.js` | Alfa 1.2 · Erişilebilirlik, tuş atama, dokunmatik ergonomi, bölüm kontrol noktası, kayıt şeması göçü, destekçi düşman rolü | 9 |
 | `99zzz_bal12.js` | Alfa 1.2 · Denge düzeltmeleri (denetim betiğiyle ölçüldü) | 1 |
 | `99zzz_base11.js` | Alfa 1.2 · ÜS (Ocak) · 1. aşama — yalnız açık dünyada, zindanda yok | 24 |
@@ -176,7 +177,7 @@
 | `99zzz_di15c.js` | DI3 · eşya ve build derinliği (docs/fikir/DI50.md) | 7 |
 | `99zzz_di15d.js` | DI4 · zindan/etkinlik akışı (docs/fikir/DI50.md) | 8 |
 | `99zzz_di15e.js` | DI5 · beceri ve build gücü (docs/fikir/DI50.md) | 10 |
-| `99zzz_di15f.js` | DI6 · uzun ömür (docs/fikir/DI50.md) | 12 |
+| `99zzz_di15f.js` | DI6 · uzun ömür (docs/fikir/DI50.md) | 14 |
 | `99zzz_en12.js` | Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne | 5 |
 | `99zzz_end12.js` | Alfa 1.2 · Oyun sonu döngüsü | 4 |
 | `99zzz_fx13.js` | Alfa 1.2+ · Efekt dokuları (assets/fx13, Emre'nin efekt sayfalarından saydam sprite'lar) | 8 |
@@ -184,6 +185,7 @@
 | `99zzz_ic12.js` | Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları) | 16 |
 | `99zzz_net12.js` | Alfa 1.2 · Çevrimiçi | 5 |
 | `99zzz_perf12.js` | Alfa 1.2 · Performans | 10 |
+| `99zzz_rk17.js` | RK17 · Derinlik rekabeti + Geçit Taşı sekmeleri + çözünürlük bütçesi | 8 |
 | `99zzz_snd12.js` | Alfa 1.2+ · Açık kaynak ses (CC0, assets/sfx12/CREDITS.md): Kenney kayıtları mevcut ses havuzlarına ek varyant olarak girer | 3 |
 | `99zzz_tex12.js` | Alfa 1.2+ · Emre'nin doku paketleri (assets/tex/em_*: renk + türetilmiş normal + pürüzlülük, döşenebilir) | 21 |
 | `99zzz_tex13.js` | Alfa 1.2+ · Doku yayılımı (Emre'nin son 10 sayfası: assets/tex/n*_*, fx_*) | 3 |
@@ -196,5 +198,103 @@
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |
 | `99zzzzzz_dov16.js` | Paket 1 · Dövüş, düşman ve zindan oynanışı (dov16) | 14 |
 | `99zzzzzz_fix16.js` | R1 · Hata avı (Y1 Y2 Y3 Y4 Y6 Y9 F19) | 17 |
+| `99zzzzzz_on.js` | ON · Alfa 1.4 · Öncelikli olay sistemi (sarmalama zincirinin yerini alır) | 4 |
 | `99zzzzzz_r2.js` | R2 · Dövüş hissi | 13 |
+| `99zzzzzz_r3.js` | R3 · Arayüz cilası | 18 |
+| `99zzzzzz_r4a.js` | R4 ön iş · Kullanılmayan CC0 modelleri oda süslemesine bağla | 0 |
+| `99zzzzzz_r4b.js` | R4 · Zindan atmosferi + içerik + denge (busy-clarke e2f7a4d'den) | 5 |
+| `99zzzzzz_up19.js` | UP19 · Alfa 1.4 · Dokuya dokunmayan iki his iyileştirmesi (GITHUB_ADAYLAR / ALFA13 çekme planından ayıklandı) | 3 |
 | `99zzzzzz_y16.js` | Y16 · R1 tamamlayıcısı (main'deki 99zzzzzz_fix16.js'in üstüne, ondan sonra sıralanır). | 2 |
+| `99zzzzzz_yol18.js` | Yükseliş Yolları (48 yol): her sınıfa 6 yol · Sv 50'de 2 yoldan biri, Sv 100'de seçilen yola bağlı 2 ilahlıktan biri | 49 |
+| `99zzzzzz_yolk20.js` | YOLK20 · Alfa 1.5 · Yol kuralları: 48 yükseliş yolunun her biri oynanışın bir kuralını değiştirir (yüzde bonus değil). | 24 |
+| `99zzzzzz_zkdx19.js` | KDX19 · Kodex'te Uyanış (Sv 50 yol) ve İlahi Uyanış (Sv 100 ilahlık) | 2 |
+| `99zzzzzzz_cls17.js` | Sınıf kimliği (CLS17): her sınıf uzaktan, siluetinden tanınsın | 17 |
+| `99zzzzzzz_dus35.js` | V1-06 · Düşman gövdeleri: kutu piyon yerine prosedürel anatomi | 15 |
+| `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 25 |
+| `99zzzzzzz_hud16.js` | HUD16 · HUD yerleşim çözücü + kararlılık (2026-12-03) | 5 |
+| `99zzzzzzz_mmic16.js` | MMIC16 · Minimapte NPC simgeleri (2026-12-03, Emre isteği) | 2 |
+| `99zzzzzzzz_fx18.js` | Alfa 1.8 · (1) yerdeki ateşler: düz turuncu koniler → repo dokusu (fx_ember_0), toplamsal karışım | 4 |
+| `99zzzzzzzz_ui20.js` | UI20 · Panel düğmeleri: basış kesin işlesin, etkisi görünsün; HUD geri gelsin | 3 |
+| `99zzzzzzzzz_cmb23.js` | CMB23 · Kombatta yön sabitliği | 0 |
+| `99zzzzzzzzz_ui18.js` | Alfa 1.8 · "İki Kapı" ödül seçimi: kata girerken değil, katı temizleyince sorulur; | 1 |
+| `99zzzzzzzzzz_net18.js` | Alfa 1.8 · AĞ AKICILIĞI: uzak oyuncular ve düşmanlar oyunun kendi parçası gibi aksın | 5 |
+| `99zzzzzzzzzz_pose24.js` | POSE24 · Karakter yan yatma koruması | 2 |
+| `99zzzzzzzzzzz_cmb25.js` | CMB25 · Part 3 (dövüş ve build derinliği) | 18 |
+| `99zzzzzzzzzzz_cnt25.js` | CNT25 · Part 4 (içerik, endgame, dünya) | 27 |
+| `99zzzzzzzzzzz_net25.js` | NET25 · Part 5 (online / altyapı) | 12 |
+| `99zzzzzzzzzzz_prf25.js` | PRF25 · Part 1 (FPS ve ölçüm) | 8 |
+| `99zzzzzzzzzzz_rk18.js` | Alfa 1.8 · DERİNLİK İTİBARI: "o adam o kadar derine inmiş" hissi | 18 |
+| `99zzzzzzzzzzz_ui25.js` | UI25 · Part 2 (R3/R4 kalanı) | 6 |
+| `99zzzzzzzzzzzz_fix26.js` | FIX26 · Emre'nin bildirdikleri (oynanış hissi) | 11 |
+| `99zzzzzzzzzzzz_ux26.js` | UX26 · Kullanım kolaylığı (8 büyük iyileştirme) | 16 |
+| `99zzzzzzzzzzzzz_kale21.js` | KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (sondaj kulesi + kafes asansör = mahzene iniş), çevresinde | 73 |
+| `99zzzzzzzzzzzzzz_gate27.js` | GATE27 · Alfa 1.4 · İlk 30 dakika: sistemler seviyeyle açılır | 8 |
+| `99zzzzzzzzzzzzzz_intro27.js` | INTRO27 · Alfa 1.4 → yönetmen kurgusu · oyun içi giriş sinematiği | 47 |
+| `99zzzzzzzzzzzzzz_olcum27.js` | OLCUM27 · Alfa 1.4 · Gerçek cihaz ölçüm rutini | 1 |
+| `99zzzzzzzzzzzzzzz_fix28.js` | FIX28 · Online parti mahzene inemiyordu | 3 |
+
+## 1000–1000 · Yeni modüller: src/js/x/ (sonek numarasına göre, eskilerden sonra yüklenir)
+
+| Dosya | Ne yapar | KB |
+|---|---|---:|
+| `x/28_kayd.js` | x28 · Dikey mobil karakter yaratma: sahnede sağa/sola kaydırarak sınıf seçimi, yatay sınıf şeridi, ok düğmeleri | 2 |
+| `x/28_sakin.js` | x28 · Sakin savaş (mobil): yer halkaları ince ve yarı saydam, ekranı kapatmasın | 0 |
+| `x/28_soz.js` | x28 · Kasabanın sesi (motor): halk birbiriyle konuşur, yan hikâyeler ziyaret ziyaret ilerler; okuma süresi metin uzunluğuna göre | 7 |
+| `x/28_soz_veri.js` | x28 · Kasabanın sesi: yan hikâyeler, sohbetler, replikler (yalnız veri; motor 28_soz.js) | 28 |
+| `x/29_halk.js` | x29 · Kale halkı (motor): 71 sakin, evleri, kale saatine bağlı günlük program, anlamlı işler, Han müdavimleri, konuşma kartı | 37 |
+| `x/29_halk_veri.js` | x29 · Kale halkı: veri (motor 29_halk.js). Arka plan: docs/fikir/HIKAYE_KUYU.md | 46 |
+| `x/30_son.js` | SON30 · açık kalan küçük işler | 2 |
+| `x/31_net.js` | NET31 · Netlik: ekranın kendi çözünürlüğüne kadar çık, 60 FPS'i bırakmadan | 4 |
+| `x/32_kumanda.js` | KUMANDA32 · Start = menü çekmecesi (envanter değil), çekmece kumandayla da gezilir. | 1 |
+| `x/33_ayar.js` | AYAR33 · Ayarlar: sık kullanılanlar açık, seyrek olanlar her sekmede "Gelişmiş ayarlar" altında; üstte Ana menü düğmesi. | 3 |
+| `x/34_v1.js` | V1 · Canlı Dünya: yaratma vitrini, kamera dili, efsanevi/mitik düşüş imzası | 8 |
+| `x/35_anim.js` | V1-04/05/07 · Animasyon paketi (prosedürel, hazır klip yok) | 6 |
+| `x/35_gear.js` | V1-03/17 · Ekipman görünür: kuşanılan parça nadirliğine göre kahraman siluetini değiştirir | 3 |
+| `x/35_town.js` | V1-14 · Kasaba sakinleri: piyon yerine insan silueti + iş döngüleri (prosedürel) | 2 |
+| `x/36_denge.js` | DENGE36 · Güç ölçekleme (oyuncu "OP" olmasın) + tecrübe donması onarımı | 6 |
+| `x/36_zirh.js` | ZIRH36 · Miğfer ve zırh çeşitliliği ×10 (prosedürel) + üstten görünen miğfer dokusu | 16 |
+| `x/37_imza.js` | IMZA37 · Sınıf imzaları: her sınıfa en az 8 fiziksel imza (renkten ve silahtan bağımsız siluet ayrımı) | 17 |
+| `x/38_suslem.js` | SÜSLEM38 · Eşya süslemeleri ×6: eşya × sınıf × 48 yükseliş yolu, nadirlikle destanlaşır (prosedürel) | 12 |
+| `x/39_arena.js` | ARENA39 · Alfa 1.5 · çok oyunculu kararlılık | 3 |
+| `x/40_dyz.js` | DYZ40 · Düşman yapay zekâsı, vuruş stilleri ve nekromant minyonları | 14 |
+| `x/41_thyra.js` | GÖMÜLÜ SES: Rehber Thyra (ElevenLabs eleven_v4, ses "Kardelen"; giriş sinematiği 99zzz…_intro27). Web derlemesinde assets/snd/ dosyalarına taşınır | 1121 |
+| `x/42_yuks.js` | YUKS42 · Yükseliş: tüm güç ilerlemesi tek çatı altında | 10 |
+| `x/43_bolum.js` | BOLUM43 · Bölüm kilidi: sonraki bölüm, bu bölümün 25. kat muhafızı yenilince açılır | 3 |
+| `x/44_akis.js` | AKIŞ44 · Gelişim akışı: dünya kademesi süresi, ganimet ekonomisi, mitik/ilahi, rütbe + itibar | 8 |
+| `x/45_duzelt.js` | DUZ45 · Hata düzeltmeleri (Aralık 2026 turu) | 2 |
+| `x/46_genis.js` | GENIS46 · Geniş mahzenler: dar koridor ve labirent hissi azaltılır | 3 |
+| `x/47_cimri.js` | CIMRI47 · Daha cimri ekonomi (altın ve para birimi akışı) | 1 |
+| `x/60_ilk.js` | ILK60 · Kapalı Beta 1 · İlk 15 dakika: tek seferde tek pencere, sinematik ve dövüşte sessizlik | 4 |
+| `x/61_defter.js` | DEFTER61 · Kapalı Beta 1 · Kale Defteri: menü kompakt ve hızlı | 2 |
+| `x/62_dovus.js` | DOVUS62 · Kapalı Beta 1 · Dövüşte beceri ifadesi | 3 |
+| `x/63_inis.js` | INIS63 · Kapalı Beta 1 · İniş sözleşmesi + Sigvald'ın izi | 13 |
+| `x/64_hz.js` | 64 · Yüksek yenileme (90/120 Hz) + derleme takılması önlemi | 7 |
+| `x/65_arazi.js` | ARAZI65 · Yumuşak engebe: zindan zemini basamaklı teraslar yerine sürekli, yumuşak bir yükseklik alanı | 8 |
+| `x/66_ganimet.js` | 66 · Daha az, daha iyi ganimet | 5 |
+| `x/67_okunur.js` | 67 · Savaş okunabilirliği | 5 |
+| `x/68_katman.js` | 68 · Katmanlar, dokunma alanları, savaşta bildirim kuyruğu | 4 |
+| `x/69_erisim.js` | 69 · Panel sekme belleği + renk körlüğünde ikon işareti | 1 |
+| `x/70_kutu.js` | 70 · FPS kara kutusu | 5 |
+| `x/71_suru.js` | 71 · Sürü çizici (kalabalıkta düşman parçalarını tek çizimde topla) | 4 |
+| `x/72_varlik.js` | VARLIK72 · Atölye varlıkları: oyun içi kayıt defteri (Varlık Atölyesi · 73_atolye ile tasarlanan .kmvarlik.json) | 15 |
+| `x/73_atolye.js` | ATOLYE73 · Varlık Atölyesi: oyunun içinde parça birleştirme + heykel + boya editörü (geliştirici aracı) | 82 |
+| `x/74_rivayet.js` | 74 · Rivayetler: aynı olayı herkes başka anlatır (motor; veri 74_rv_*.js) | 5 |
+| `x/74_rv_a.js` | 74 · Rivayet verisi A: sondaj · mavi fener · ilk kül · Büyük Kapak | 17 |
+| `x/74_rv_b.js` | 74 · Rivayet verisi B: Konsey · Sigvald'ın inişi · Sigvald'dan sonra · Varnholm | 19 |
+| `x/74_rv_c.js` | 74 · Rivayet verisi C: fazla çıkanlar · son halka · Vali Efendi · kül çukuru | 16 |
+| `x/74_rv_d.js` | 74 · Rivayet verisi D (ikinci tur): sondaj · mavi fener · ilk kül · Büyük Kapak · Konsey · Sigvald | 22 |
+| `x/74_rv_e.js` | 74 · Rivayet verisi E (ikinci tur): Sigvald'dan sonra · Varnholm · fazla çıkanlar · son halka · Vali · kül çukuru | 21 |
+| `x/74_rv_f.js` | 74 · Rivayet verisi F: yeni olaylar — kırmızı çiçek · yirmi ikinin mektupları · onuncu katın kazmaları · doğudaki kapı | 14 |
+| `x/74_soz_h1.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 1 (28_soz motoru oynatır; kadro 29_halk sakinleri, rol ve ad birebir) | 20 |
+| `x/74_soz_h2.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 2 | 19 |
+| `x/74_soz_h3.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 3 (kadro 29_halk sakinleri, rol ve ad birebir) | 14 |
+| `x/74_soz_h4.js` | 74 · Kasabanın sesi: yeni yan hikâyeler 4 (kadro 29_halk sakinleri, rol ve ad birebir) | 14 |
+| `x/74_soz_m1.js` | 74 · Mekân sohbetleri (29_halk: iki sakin yan yana; oyuncu yakınsa balon) | 17 |
+| `x/74_soz_m2.js` | 74 · Mekân sohbetleri 2 (29_halk: iki sakin yan yana; oyuncu yakınsa balon) | 10 |
+| `x/74_soz_n1.js` | 74 · Haberler, konular, tarih, replikler (29_halk havuzlarına ek) | 21 |
+| `x/74_soz_t1.js` | 74 · Kasabanın sesi: tek seferlik sohbetler 1 (c: rol çifti ya da null) | 20 |
+| `x/74_soz_t2.js` | 74 · Kasabanın sesi: ikili sohbetler 2 (SOZ28_TEK; c=[rolA,rolB] ya da null) | 18 |
+| `x/74_soz_t3.js` | 74 · Kasabanın sesi: meslek sohbetleri (SOZ28_TEK; j:[işA,işB] 75_soz_j süzgeciyle) | 17 |
+| `x/75_soz_j.js` | 75 · TEK meslek süzgeci | 0 |
+| `x/76_rehber.js` | REH76 · Hızlı Rehber: yeni karakter, TUT25 'İlk adımlar' kartı bittikten sonra; yeni karakter, prologdan sonra kalede ~6 sn'lik kamera turu → mahzen girişi (wp) → 1. kat → bekçi → portal → 2. kat. | 5 |
+| `x/77_studyo.js` | STUDYO77 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
