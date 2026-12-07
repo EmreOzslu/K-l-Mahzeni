@@ -1,6 +1,6 @@
 # XTICK denetimi (otomatik · tools/xtick_audit.py)
 
-Toplam kanca: **225** · kısıtlı (erken dönüş/kısma): 57 · puanı > 6: 26
+Toplam kanca: **225** · kısıtlı (erken dönüş/kısma): 57 · puanı > 6: 27
 
 Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablon; kısıtlı kancada ÷4. Yüksek puan = kare başına çöp/DOM riski; gerçek maliyeti oyun içi profil (Ayarlar → Performans profili) ya da `tools/perf.py -v` ile doğrula.
 
@@ -16,6 +16,7 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 | 17.0 | 99h_ntf10.js:24 |  | 0 | 0 | 0 | 0 | 8 | 1 | 1071 | `dt=>{if(!NTF10.pings.length){if(NTF10.arrow)NTF10.arrow.style.display=` |
 | 15.0 | 61_v15.js:67 |  | 5 | 0 | 0 | 0 | 0 | 0 | 1163 | `dt=>{if(!P¦¦!Z¦¦MODE!=='play'¦¦!SET.wisp){if(WISP&&WISP.parent)WISP.pa` |
 | 15.0 | 80_mobile.js:88 |  | 0 | 0 | 0 | 3 | 3 | 0 | 551 | `dt=>{try{if(!P)return;if(P.tpBack>0){P.tpBack-=dt;if(INP.mv.x¦¦INP.mv.` |
+| 15.0 | 99zzzzzzzzzzzzzz_intro27.js:277 |  | 0 | 0 | 10 | 1 | 1 | 0 | 12673 | `dt=>{if(IN27.leave>0&&IN27.guide){IN27.leave-=dt;gTick27(dt);if(IN27.l` |
 | 14.0 | 63_innov.js:17 |  | 3 | 1 | 3 | 0 | 0 | 0 | 955 | `dt=>{if(!Z¦¦Z.kind==='town'¦¦!P¦¦P.dead¦¦ECZ5.busy¦¦P.lvl<30)return;EC` |
 | 14.0 | 99zzz_v12.js:39 |  | 4 | 0 | 2 | 0 | 0 | 0 | 1868 | `dt=>{RF12F.t-=dt;if(RF12F.t>0¦¦!Z¦¦!P)return;RF12F.t=.12;try{
  /* deva` |
@@ -37,7 +38,7 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 | 8.0 | 99zzzzzzzzzzz_net25.js:58 |  | 0 | 0 | 0 | 2 | 1 | 0 | 377 | `dt=>{if(!P)return;NT25.t-=dt;if(NT25.t>0)return;const st=.5-NT25.t;NT2` |
 | 6.0 | 68_guard.js:17 |  | 0 | 0 | 1 | 1 | 1 | 0 | 447 | `()=>{if(!Z¦¦!Z.inter)return;for(const it of Z.inter){if(it._cw¦¦!it.ac` |
 | 5.0 | 48_ui2.js:23 |  | 0 | 0 | 0 | 1 | 1 | 0 | 193 | `()=>{const el=document.getElementById('xqt');if(!el)return;if(first&&P` |
-| 5.0 | 63_innov.js:9 |  | 0 | 0 | 0 | 1 | 1 | 0 | 351 | `dt=>{if(!GHZ5)return;GHZ5.t-=dt;P.hp=Math.max(1,Math.min(P.hp,1));P.if` |
+| 5.0 | 63_innov.js:9 |  | 0 | 0 | 0 | 1 | 1 | 0 | 358 | `dt=>{if(!GHZ5)return;GHZ5.t-=dt;P.hp=Math.max(1,Math.min(P.hp,1));P.if` |
 | 5.0 | 85_feel.js:57 |  | 0 | 0 | 0 | 1 | 1 | 0 | 144 | `dt=>{if(!P¦¦!P.ail)return;const o=$('#oH');if(!o)return;const dot=P.ai` |
 | 4.8 | 25_world.js:113 | ✓ | 6 | 0 | 1 | 0 | 0 | 0 | 1156 | `dt=>{if(!Z¦¦!Z.world)return;const ph=(WT.t%480)/480;const n=clamp((Mat` |
 | 4.8 | 46_lords.js:88 | ✓ | 4 | 3 | 1 | 0 | 0 | 0 | 1250 | `dt=>{if(!inDungeon()¦¦!P¦¦P.dead¦¦MODE!=='play')return;LD_LPT+=dt;cons` |
@@ -48,4 +49,3 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 | 3.2 | 76_r1.js:87 | ✓ | 0 | 0 | 0 | 3 | 1 | 2 | 469 | `dt=>{if(!QK6.on)return;if(!Z¦¦Z.kind==='town'){QK6.on=false;$('#qk6')&` |
 | 3.0 | 13_content.js:226 |  | 0 | 0 | 0 | 1 | 0 | 0 | 528 | `dt=>{const c=P.cos;if(!P.rig)return;if(c.glow&&P.rig.wkey&&!String(P.r` |
 | 3.0 | 14_more.js:70 |  | 1 | 0 | 0 | 0 | 0 | 0 | 1049 | `dt=>{X0();const on=P.petUnl&&P.pet!==false;if(!on¦¦!P.rig){if(PET.m){P` |
-| 3.0 | 15_big.js:76 |  | 1 | 0 | 0 | 0 | 0 | 0 | 702 | `dt=>{const p=P.path&&PATHS[P.cls]&&PATHS[P.cls][P.path];if(!p¦¦!P.rig)` |
