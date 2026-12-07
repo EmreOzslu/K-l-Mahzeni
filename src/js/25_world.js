@@ -99,7 +99,7 @@ setTimeout(()=>{if(P&&P.mountLend&&!(Z&&Z.world)){P.mount=null;P.mountLend=0;}},
 const WT={t:60,sp:0,night:0};
 XTICK.push(dt=>{if(!Z||!Z.world)return;const z=Z;WT.t+=dt;WT.sp-=dt;
  /* seviye takibi */if(z.alvl!==Math.max(1,P.lvl))z.alvl=Math.max(1,P.lvl);
- /* keşif */for(const p of WPOI){if(!p.found&&Math.hypot(P.x-p.x,P.z-p.y)<p.r+3){p.found=true;P.wpoi=P.wpoi||{};if(!P.wpoi[p.k]){P.wpoi[p.k]=1;gainXp(Math.round(40*Math.pow(1.12,P.lvl)));bigMsg('KEŞFEDİLDİ · '+p.n,'#e0c890');sfx('lvl');save();}else msg('📍 '+p.n);}
+ /* keşif */for(const p of WPOI){if(!p.found&&Math.hypot(P.x-p.x,P.z-p.y)<p.r+3){p.found=true;P.wpoi=P.wpoi||{};if(!P.wpoi[p.k]){P.wpoi[p.k]=1;gainXp(Math.round(40*Math.pow(1.12,P.lvl)));bigMsg('KEŞFEDİLDİ · '+p.n,'#e0c890');sfx('lvl');save();}else msg('⌖ '+p.n);}
   if(p.alive&&!p.cleared&&p.alive.every(e=>e.dead)){p.cleared=true;p.resp=300;bigMsg(p.n+' TEMİZLENDİ','#9fe07a');sfx('vo_win');for(let i=0;i<3;i++)after(.2*i,()=>dropLoot(p.x+.5,p.y+.5,2,false));dropGold(Math.round(80*(1+P.lvl*.6)),p.x+.5,p.y+1);}
   if(p.cleared&&p.resp>0){p.resp-=dt;if(p.resp<=0&&Math.hypot(P.x-p.x,P.z-p.y)>30)wGuards(z,p);}}
  if(WT.sp>0)return;WT.sp=1.2;
@@ -118,7 +118,7 @@ XTICK.push(dt=>{if(!Z||!Z.world)return;const ph=(WT.t%480)/480;const n=clamp((Ma
  for(let i=BIRDS.length-1;i>=0;i--){const b=BIRDS[i];b.t+=dt;b.g.position.x+=b.vx*dt;b.g.position.z+=b.vz*dt;b.g.rotation.y=Math.atan2(b.vx,b.vz);b.g.children.forEach((c,k)=>{c.rotation.z=Math.sin(b.t*14+k)*.6;});if(b.t>12||b.z!==Z){b.z.group.remove(b.g);BIRDS.splice(i,1);}}});
 /* kasabada giriş taşı */
 townStation('world',17,36,0x9fe07a,'Bozkır Kapısı','Açık dünya · atla gez',()=>enterWorld());
-SYSL.push(['🐎','Kül Bozkırı','Kasabanın güneyindeki Bozkır Kapısı: açık dünya, 10 önemli yer, nehir, göl, gece-gündüz, seviyene göre canavarlar.',null]);
+SYSL.push(['♞','Kül Bozkırı','Kasabanın güneyindeki Bozkır Kapısı: açık dünya, 10 önemli yer, nehir, göl, gece-gündüz, seviyene göre canavarlar.',null]);
 window.__w={enterWorld,WPOI,WT};
 window.__dbg=()=>{try{renderer.render(scene,camera);return 'ok'}catch(e){return String(e.stack).slice(0,900)}};
 window.__dbg2=()=>{const bad=[];scene.traverse(o=>{if(!o.geometry)return;const a=o.geometry.attributes;for(const k in a)if(!a[k])bad.push([o.type,o.geometry.type,k]);if(o.geometry.attributes.position&&!o.geometry.attributes.position.count)bad.push(['empty',o.type,o.geometry.type]);if(o.isInstancedMesh&&!o.count)bad.push(['inst0',o.geometry.type]);});return bad.slice(0,10);};

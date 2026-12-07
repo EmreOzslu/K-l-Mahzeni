@@ -1,6 +1,6 @@
 /* ================= 1.0.7+ · Mobil menü çekmecesi: tek ☰ düğmesi → Çanta, Beceriler, Pasif, Parti, Ayarlar, Kale Portalı ================= */
 const DRW10={el:null,btn:null,on:false};
-function drwItems10(){return[['🎒','Çanta',()=>togglePanel('inv')],['✦','Beceriler',()=>togglePanel('skills')],['⌘','Pasif ağaç',()=>togglePanel('pas')],['⚑','Parti',()=>togglePanel('net')],['⚙','Ayarlar',()=>togglePanel('set')],['⌂','Kale portalı',()=>townPortal()]];}
+function drwItems10(){return[['◫','Çanta',()=>togglePanel('inv')],['✦','Beceriler',()=>togglePanel('skills')],['⌘','Pasif ağaç',()=>togglePanel('pas')],['⚑','Parti',()=>togglePanel('net')],['⚙','Ayarlar',()=>togglePanel('set')],['⌂','Kale portalı',()=>townPortal()]];}
 function drwToggle10(v){DRW10.on=v==null?!DRW10.on:v;if(!DRW10.el){const d=document.createElement('div');d.id='drw10';d.innerHTML=drwItems10().map((it,i)=>`<button data-drw="${i}"><i>${it[0]}</i><span>${it[1]}</span></button>`).join('');
   d.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-drw]');if(!b)return;e.preventDefault();e.stopPropagation();const it=drwItems10()[+b.dataset.drw];drwToggle10(false);try{sfx('ui_tab');}catch(x){}try{it[2]();}catch(x){}});document.body.appendChild(d);DRW10.el=d;}
  DRW10.el.classList.toggle('on',DRW10.on);if(DRW10.btn)DRW10.btn.classList.toggle('on',DRW10.on);}

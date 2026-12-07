@@ -5,7 +5,7 @@
 try{if(typeof W2DR!=='undefined'){W2DR.f=1;W2DR.low=-1e9;}}catch(e){}
 XTICK.push(()=>{try{if(typeof W2DR!=='undefined'&&W2DR.base&&W2DR.f!==1){W2DR.f=1;renderer.setPixelRatio(W2DR.base);renderer.setSize(innerWidth,innerHeight,false);}if(typeof W2DR!=='undefined')W2DR.low=-1e9;}catch(e){}});
 /* 3) etkinlik çipleri → Diablo tarzı küçük kare simgeler; üstüne gelince açıklama */
-const XKW=[[/Muhafız/,'skull'],[/Lordu?/,'crown'],[/Sır/,'star'],[/Temizlik/,'target'],[/Kül Yağmuru|Yağmur|Sis|Kar|Fırtına|hava/i,'weather'],[/Zorluk/,'warn'],[/[0-9]+:[0-9]{2}/,'clock'],[/Anahtar|🗝|\/3$/,'key'],[/Mühür/,'rune'],[/Görev|◆|✓/,'scroll'],[/➤/,'pin'],[/Ganimet|Altın/,'coin'],[/Katliam|Seri/,'fire']];
+const XKW=[[/Muhafız/,'skull'],[/Lordu?/,'crown'],[/Sır/,'star'],[/Temizlik/,'target'],[/Kül Yağmuru|Yağmur|Sis|Kar|Fırtına|hava/i,'weather'],[/Zorluk/,'warn'],[/[0-9]+:[0-9]{2}/,'clock'],[/Anahtar|⚷|\/3$/,'key'],[/Mühür/,'rune'],[/Görev|◆|✓/,'scroll'],[/➤/,'pin'],[/Ganimet|Altın/,'coin'],[/Katliam|Seri/,'fire']];
 let XH2=null,XHS='';
 function xh2(){const src=document.getElementById('xhud');if(!src)return;if(!XH2){XH2=document.createElement('div');XH2.id='xhud2';document.body.appendChild(XH2);}
  src.classList.add('xsrc');const chips=[...src.querySelectorAll('.xc')].filter(c=>c.offsetParent!==null||c.textContent.trim());

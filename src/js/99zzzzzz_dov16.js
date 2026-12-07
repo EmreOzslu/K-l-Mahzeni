@@ -62,7 +62,7 @@ XTICK.push(dt=>{const im=BRK16.im;if(!im)return;let any=0;const B=BRKM16;for(let
 const ALT16={fast:0,luck:0,amb:0,ax:0,az:0,sp:0};
 function altarOpen16(it){if(it.used)return;modal(`<div class="panel" style="max-width:420px;margin:auto;padding:16px;text-align:center"><h3 style="font-family:Cinzel,serif;color:#ffe0a8;margin:0 0 6px">Kanlı Sunak</h3>
  <p style="opacity:.85;margin:0 0 12px">Bir bedel öde, bir ödül al. Seçim bir kez yapılır.</p>
- <button class="btn" data-alt16="hiz" style="display:block;width:100%;margin:6px 0">⚡ <b>Hız Sunağı</b><br><small>60 sn: düşmanlar %30 hızlı · efsanevi şansın iki katı</small></button>
+ <button class="btn" data-alt16="hiz" style="display:block;width:100%;margin:6px 0">ϟ <b>Hız Sunağı</b><br><small>60 sn: düşmanlar %30 hızlı · efsanevi şansın iki katı</small></button>
  <button class="btn" data-alt16="pusu" style="display:block;width:100%;margin:6px 0">⚔ <b>Pusu Sunağı</b><br><small>30 sn dalga dalga pusu · sonunda mühür sandığı</small></button>
  <button class="btn sm" data-alt16="no" style="margin-top:8px">Vazgeç</button></div>`,o=>{o.querySelectorAll('[data-alt16]').forEach(b=>b.onclick=()=>{const k=b.dataset.alt16;modalClose();if(k==='no')return;altarPick16(it,k);});});}
 function altarPick16(it,k){if(it.used||Z!==it.zn16)return;it.used=true;it.label='Sunak sönmüş';try{if(it.g)it.g.traverse(m=>{if(m.material&&m.material.emissive)m.material.emissiveIntensity=.1;});}catch(e){}

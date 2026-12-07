@@ -41,7 +41,7 @@ function rvPick74(a,b){const S=rvSt74(),fresh=[],old=[];
 function rvCount74(e){const S=rvSt74();let h=0,n=0;for(const x of RV74)if(x.e===e){n++;if(S[x.id])h++;}return [h,n];}
 function rvHeard74(id,nm){const S=rvSt74();const x=RV74.find(v=>v.id===id);if(!x)return;const first=!S[id];
  S[id]={t:Date.now(),a:nm[0],b:nm[1]};if(!first)return;const[h,n]=rvCount74(x.e);
- try{llPush(`<span style="color:#e8c98a">📖 Rivayet · ${RV74E[x.e][0]}</span> <small style="opacity:.75">${h}/${n} anlatım · Kale Defteri</small>`);}catch(e){}
+ try{llPush(`<span style="color:#e8c98a">❧ Rivayet · ${RV74E[x.e][0]}</span> <small style="opacity:.75">${h}/${n} anlatım · Kale Defteri</small>`);}catch(e){}
  try{save();}catch(e){}}
 /* Rivayet Defteri */
 XP.rv74={t:'Rivayet Defteri',html(){const S=rvSt74();let tot=0,hh=0;
@@ -50,7 +50,7 @@ XP.rv74={t:'Rivayet Defteri',html(){const S=rvSt74();let tot=0,hh=0;
    return `<div class="rvi74"><small>${esc(s.a||'?')} ile ${esc(s.b||'?')}</small>${x.d.map(l=>`<p><b>${esc(l[0]==='B'?s.b:s.a)}:</b> ${esc(l.slice(2))}</p>`).join('')}</div>`;}).join('');
   return `<details class="rvd74"${H.length?'':' disabled'}><summary><b>${t}</b> <small>${y}</small> <em>${H.length}/${L.length}</em><br><i>${q}</i></summary>${items||'<p class="rv0">Henüz kimseden duymadın. Kalede sakinlerin yanında dolaş; konuşurlarken kulak ver.</p>'}</details>`;}).join('');
  return `<div class="rv74"><p class="rvh74">Kale halkı aynı olayları başka başka anlatır. Burada yalnız <b>kendi kulağınla duyduğun</b> anlatımlar yazar; hangisinin doğru olduğuna sen karar verirsin. <b>${hh}/${tot}</b></p>${body}</div>`;}};
-try{const c=HUB26.find(x=>x[0]==='top');if(c&&!c[2].some(i=>i[0]==='x:rv74'))c[2].push(['x:rv74','📖','Rivayet Defteri','Kalede duyduğun anlatımlar: aynı olay, farklı ağızlar']);}catch(e){}
+try{const c=HUB26.find(x=>x[0]==='top');if(c&&!c[2].some(i=>i[0]==='x:rv74'))c[2].push(['x:rv74','❧','Rivayet Defteri','Kalede duyduğun anlatımlar: aynı olay, farklı ağızlar']);}catch(e){}
 {const st=document.createElement('style');st.textContent=`
 .rv74 .rvh74{opacity:.85;margin:0 0 8px}.rvd74{border:1px solid #5a4630;border-radius:8px;margin:6px 0;padding:6px 10px;background:#1a120ba8}
 .rvd74 summary{cursor:pointer;line-height:1.35}.rvd74 summary em{float:right;font-style:normal;color:#e8c98a}.rvd74 summary i{opacity:.7;font-size:.9em}

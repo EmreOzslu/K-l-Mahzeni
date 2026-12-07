@@ -27,7 +27,7 @@ function sealOn15(k){return !!(P&&Array.isArray(P.seal15)&&P.seal15.includes(k)&
 /* --- #26 Bestiyer --- */
 const BST15={done(){x15f();return Object.values(P.bst15).filter(b=>b.ok).length;}};
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if(e&&e.t&&e.d&&!e.boss&&!e.summon&&!guestNet()){x15f();const b=P.bst15[e.t]=P.bst15[e.t]||{n:0,ok:0};if(!b.ok){const g=e.rar>=2?DI15F.bst.eliteN:chance(DI15F.bst.p)?1:0;
-   if(g){b.n=Math.min(DI15F.bst.need,b.n+g);if(b.n>=DI15F.bst.need){b.ok=1;seaPts15('page');msg(`<b style="color:#c8a0ff">📖 Bestiyer: ${esc(e.d.n||e.t)}</b> sayfası açıldı · bu türe +%1 hasar`);try{sfx('ui_tab');}catch(x){}}}}}}catch(x){}return r;};}
+   if(g){b.n=Math.min(DI15F.bst.need,b.n+g);if(b.n>=DI15F.bst.need){b.ok=1;seaPts15('page');msg(`<b style="color:#c8a0ff">❧ Bestiyer: ${esc(e.d.n||e.t)}</b> sayfası açıldı · bu türe +%1 hasar`);try{sfx('ui_tab');}catch(x){}}}}}}catch(x){}return r;};}
 {const _dh=dealHit;dealHit=function(e,s,m){try{if(e&&e.t&&typeof m==='number'&&P&&P.bst15){const b=P.bst15[e.t];if(b&&b.ok)arguments[2]=m*(1+DI15F.bst.dmg);}}catch(x){}return _dh.apply(this,arguments);};}
 /* --- #22 Zorluk Tırmanışı --- */
 const CR15={on:false,end:0,lv:0,f0:0,f:0,el:null,s:-1,z:null};
@@ -40,7 +40,7 @@ function crEnd15(why){if(!CR15.on)return;CR15.on=false;x15f();const lv=CR15.lv;c
 XTICK.push(()=>{if(!CR15.on||!P)return;const now=performance.now();
  if(Z&&Z.kind==='dungeon'&&Z.floor>CR15.f){CR15.lv+=Z.floor-CR15.f;CR15.f=Z.floor;}
  if(Z&&Z.kind==='town'){crEnd15('kasabaya dönüldü');return;}if(now>=CR15.end){crEnd15('süre doldu');try{goTown();}catch(e){}return;}
- const s=Math.ceil((CR15.end-now)/1000);if(s!==CR15.s){CR15.s=s;if(!CR15.el){CR15.el=document.createElement('div');CR15.el.id='cr15';document.body.appendChild(CR15.el);}CR15.el.style.display='block';CR15.el.textContent=`⏳ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · ${CR15.lv} kat`;}});
+ const s=Math.ceil((CR15.end-now)/1000);if(s!==CR15.s){CR15.s=s;if(!CR15.el){CR15.el=document.createElement('div');CR15.el.id='cr15';document.body.appendChild(CR15.el);}CR15.el.style.display='block';CR15.el.textContent=`⧗ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · ${CR15.lv} kat`;}});
 {const _dh=dealHit;dealHit=function(e,s,m){try{const b=crBonus15();if(b&&typeof m==='number')arguments[2]=m*(1+b);}catch(x){}return _dh.apply(this,arguments);};}
 /* --- #24 Gizli İn --- */
 function lairPlace15(z){try{if(!realDun()||Z!==z||z.lair15||!chance(DI15F.lair.p))return;const r=pick(z.rooms.slice(2))||z.rooms[1];const p=r&&randIn(z,r);if(!p)return;z.lair15=1;

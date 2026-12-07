@@ -14,12 +14,12 @@ const YK42={on:!(typeof SET!=='undefined'&&SET.yuks42===false),last:null,
   ['oz','Özet','⟁',{x:'yk42'}],
   ['agac','Pasif Ağaç','⌘',{p:'tree'}],
   ['yol','Yol & Uyanış','✦',{p:'asc'}],
-  ['yemin','Yeminler','🗝',{x:'oath'}],
+  ['yemin','Yeminler','⚷',{x:'oath'}],
   ['par','Paragon','◈',{x:'dp25',t:'par'}],
   ['asp','Güç Kodeksi','◇',{x:'dp25',t:'asp'}],
   ['br','Beceri Dalları','⑂',{x:'dp25',t:'br'}],
-  ['kul','Kül Ağacı','🌳',{x:'tree',st:1}],
-  ['kar','Karakter','👤',{p:'char'}]]};
+  ['kul','Kül Ağacı','♣',{x:'tree',st:1}],
+  ['kar','Karakter','♙',{p:'char'}]]};
 YK42.M={};for(const it of YK42.IT)YK42.M[it[0]]=it;
 function try42(f,d){try{const v=f();return v==null?d:v;}catch(e){return d;}}
 /* hangi Yükseliş sekmesindeyiz (yoksa null) */
@@ -68,7 +68,7 @@ function ozHTML42(){if(!P)return '';const b=badge42(),lv=P.lvl||1,tot=Object.val
  h+=row('br',`${br} beceri dalı seçildi`,true,
   'Her beceri için bir dal seçimi (ör. hasar / alan / hız): aynı beceriyi farklı oynatır. Değiştirmek ücretsiz.',
   'Yol becerin ve ağaçtaki tarzınla uyumlu dalları seç; Paragon ve Kodeks bu dalların verdiği çarpanı büyütür.');
- h+=row('kul',`Seviye ${kt.lv||0} · 🌱 ${P.seeds||0} tohum`,true,
+ h+=row('kul',`Seviye ${kt.lv||0} · ❦ ${P.seeds||0} tohum`,true,
   'Sezon ağacı: elitler Kül Tohumu düşürür; tohum dikince ağaç büyür, her seviyede kalıcı ve üst üste binen bir meyve seçersin. Kaledeki istasyonda.',
   'Sezon boyunca tüm basamakların üstüne eklenen genel güç; özellikle Paragon öncesi düşük seviyelerde fark yaratır.');
  h+=row('kar','Değerler, savunma, hasar dökümü',true,

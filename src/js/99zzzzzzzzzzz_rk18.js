@@ -136,7 +136,7 @@ function rkHTML18(){const H=h18(),D=dpX17(),s=D.all||0,rk=rank17(s),ti=tiI18(s),
   <small>Bu hafta <b>${D.best} DP</b>${nx?` · sonraki unvan <b>${nx[1]}</b>: ${nx[0]-s} DP`:' · merdivenin dibi'}</small><div class="bar"><i style="width:${pr}%"></i></div></div></div>`;
  const R=RK18.rival;h+=R?`<div class="riv18">⚔ Rakibin <b>${esc(R.n)}</b> · bu hafta ${R.s} DP (sen ${D.best})${need18(R.s)!=null?` · <b>${need18(R.s)||1} kat daha</b> inersen geçersin`:''}</div>`:(DPLB17.rows.length?'<div class="riv18">Bu hafta tablonun tepesindesin. Koru.</div>':'');
  h+=`<h4>Amblem</h4><div class="pick">${RK18.em.map((e,i)=>`<button data-rk18="ic${i}" class="${i===ei?'on':''}${s<e[1]?' lk':''}" title="${e[1]} DP">${e[0]}</button>`).join('')}</div>`;
- h+=`<h4>Renk şeması</h4><div class="pick">${RK18.th.map((e,i)=>`<button data-rk18="th${i}" class="sw${i===hi?' on':''}${s<e[2]?' lk':''}" title="${e[0]} · ${e[2]} DP" style="background:${e[1]}">${s<e[2]?'🔒':''}</button>`).join('')}</div>`;
+ h+=`<h4>Renk şeması</h4><div class="pick">${RK18.th.map((e,i)=>`<button data-rk18="th${i}" class="sw${i===hi?' on':''}${s<e[2]?' lk':''}" title="${e[0]} · ${e[2]} DP" style="background:${e[1]}">${s<e[2]?'⚿':''}</button>`).join('')}</div>`;
  h+=`<div class="row"><button class="btn" data-rk18="sh">Derinlik kartını kopyala</button></div>`;
  /* geçmiş */
  const hs=H.hist.slice(-7).concat([[D.w,Math.max(H.cb,D.best)]]),mx=Math.max(1,...hs.map(x=>x[1]));

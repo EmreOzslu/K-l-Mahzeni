@@ -27,7 +27,7 @@ XTICK.push(dt=>{const r=P&&P.rig;if(!r||!r.head)return;HLT26-=dt;if(HLT26<=0){HL
  HL26.o+=(want-HL26.o)*(1-Math.exp(-dt*7));});
 {const _rr=renderer.render;renderer.render=function(){try{const r=MODE==='play'&&P&&P.rig;if(r&&r.head){const h=r.head.rotation;const base=(h.y===r.hw26)?h.y-(r.ho26||0):h.y;const o=HL26.o;h.y=base+o;r.hw26=h.y;r.ho26=o;}}catch(e){}return _rr.apply(this,arguments);};}
 /* ---------- S3 kaldırılanlar ----------
-   "Derinleş ya da çık" (78_r3 dv8): her kat başı çıkan DERİNLEŞTİN kartı ve üstteki ⬇n · 💰kese çipi kaldırıldı; mekanik kapalı
+   "Derinleş ya da çık" (78_r3 dv8): her kat başı çıkan DERİNLEŞTİN kartı ve üstteki ⬇n · ¤kese çipi kaldırıldı; mekanik kapalı
    (kese birikmez, ganimet ×, XP × yok). Eski kayıtta kesede altın varsa bir kez oyuncuya verilir.
    Kasabada karakterin üstündeki "Yol göster" düğmesi (ar15 çipi) kaldırıldı; yerdeki 3B ok efekti kalır. */
 const DV26=Object.freeze({n:0,kese:0});

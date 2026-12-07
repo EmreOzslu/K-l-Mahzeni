@@ -480,7 +480,7 @@ function deneBitir73(){try{vkTry72(null);}catch(e){}if(AT73.doc&&AT73.doc.id){vk
 /* ---------- arayüz ---------- */
 const esc73=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ui73(){if(!AT73.ui||!AT73.doc)return;const d=AT73.doc;AT73.ui.querySelector('#atAd73').value=d.ad;AT73.ui.querySelector('#atTur73').value=d.tur;uiLeft73();uiRight73();uiBud73();hint73();}
-function uiLeft73(){const m=AT73.mode,on=(a,b)=>a===b?' on':'';let h=`<div class="at-modes">${[['parca','Parça','◧'],['heykel','Heykel','✋'],['boya','Boya','🖌']].map(x=>`<button data-mode="${x[0]}" class="${on(m,x[0])}"><b>${x[2]}</b>${x[1]}</button>`).join('')}</div>`;
+function uiLeft73(){const m=AT73.mode,on=(a,b)=>a===b?' on':'';let h=`<div class="at-modes">${[['parca','Parça','◧'],['heykel','Heykel','✕'],['boya','Boya','✎']].map(x=>`<button data-mode="${x[0]}" class="${on(m,x[0])}"><b>${x[2]}</b>${x[1]}</button>`).join('')}</div>`;
  if(m==='parca'){h+=`<h4>Parça ekle</h4><div class="at-grid">${PRIM73.map(p=>`<button data-add="${p[0]}"><b>${p[2]}</b>${p[1]}</button>`).join('')}</div>
   <h4>Sürükleyince</h4><div class="at-seg">${[['tasi','Taşı','G'],['dondur','Döndür','R'],['olcek','Ölçekle','S']].map(t=>`<button data-tool="${t[0]}" class="${on(AT73.tool,t[0])}" title="${t[2]}">${t[1]}</button>`).join('')}</div>
   <h4>Eksen</h4><div class="at-seg at-ax">${[['','Serbest'],['x','X'],['y','Y'],['z','Z']].map(a=>`<button data-ax="${a[0]}" class="${on(AT73.ax,a[0])} ax-${a[0]||'f'}">${a[1]}</button>`).join('')}</div>
@@ -537,7 +537,7 @@ function hint73(){const m=AT73.mode,t={tasi:'taşır',dondur:'döndürür',olcek
   m==='heykel'?`Parçanın üstünde sürükle: ${BR73.find(b=>b[0]===AT73.brush)[1].toLowerCase()} · Boşlukta sürükle: döndür · İki parmakla dokun: geri al`:'Parçanın üstünde sürükle: boya · Boşlukta sürükle: döndür';}
 function modal73(h){const m=AT73.ui.querySelector('#atM73');if(!h){m.classList.remove('on');m.innerHTML='';return;}m.innerHTML=`<div class="at-mw">${h}</div>`;m.classList.add('on');}
 function yeniModal73(){modal73(`<h3>Yeni varlık</h3><p class="at-note">Bir şablonla başla ya da boş aç. Kaydedilmemiş değişiklikler taslak olarak kütüphanede kalır.</p><div class="at-tpl">
- ${[['kilic','Kılıç','🗡'],['balta','Balta','🪓'],['asa','Asa','✦'],['kalkan','Kalkan','⛉'],['migfer','Miğfer','⛑'],['fici','Fıçı','🛢'],['sandik','Sandık','▤'],['bos','Boş','＋']].map(t=>`<button data-tpl="${t[0]}"><b>${t[2]}</b>${t[1]}</button>`).join('')}</div><button data-a="katalog" class="at-wide">⇩ Oyundan al (oyundaki bir modeli düzenle)</button><button data-a="mkapat" class="at-wide">Vazgeç</button>`);}
+ ${[['kilic','Kılıç','†'],['balta','Balta','⚒'],['asa','Asa','✦'],['kalkan','Kalkan','⛉'],['migfer','Miğfer','⛑'],['fici','Fıçı','◘'],['sandik','Sandık','▤'],['bos','Boş','＋']].map(t=>`<button data-tpl="${t[0]}"><b>${t[2]}</b>${t[1]}</button>`).join('')}</div><button data-a="katalog" class="at-wide">⇩ Oyundan al (oyundaki bir modeli düzenle)</button><button data-a="mkapat" class="at-wide">Vazgeç</button>`);}
 function acModal73(){libAll73(L=>{const repo=typeof VK72!=='undefined'?VK72.list.filter(a=>!a.yerel):[];
  modal73(`<h3>Aç</h3><button data-a="katalog" class="at-wide" style="margin:0 0 6px">⇩ Oyundan al: oyunun silah, eşya ve dekor modellerinden birini düzenle</button><div class="at-libh"><b>Kütüphane (bu cihaz)</b><label class="at-file">Dosyadan aç…<input type="file" accept=".json,.kmvarlik,application/json" data-a="dosya"></label></div>
  <div class="at-lib">${L.length?L.map(e=>`<div class="at-card" data-open="${esc73(e.id)}">${e.thumb?`<img src="${e.thumb}">`:'<i></i>'}<b>${esc73(e.ad||e.id)}</b><small>${esc73((TUR73.find(t=>t[0]===e.tur)||['',''])[1])}${e.test?' · denemede':''} · ${new Date(e.t).toLocaleDateString('tr-TR')}</small><button data-libdel="${esc73(e.id)}" title="Kütüphaneden sil">✕</button></div>`).join(''):'<p class="at-note">Kütüphane boş. Kaydettiğin her şey buraya gelir.</p>'}</div>
@@ -629,9 +629,9 @@ function katModal73(){katLoad73(L=>{const card=(k,ik,ad,alt,srch)=>`<div class="
  const pro=SOLO73?' · oyunda açılır ↗':'';
  modal73(`<h3>Oyundan al</h3><p class="at-note">Oyundaki bir modeli düzenlenebilir parçalara çevirir. Düzenle, kaydet, Claude'a ver: oyunda orijinalin yerine geçer (Kimlik sekmesinde açıp kapatabilirsin). Dokulu modellerde renk köşelere işlenir, ince doku ayrıntısı gider. İskeletli karakterler alınamaz.</p>
  <input id="atKs73" placeholder="Ara… (ör. barrel, sword, lamp)" autocomplete="off">
- ${sec('Silah modelleri',g('silah').map(e=>card('glb:'+e.n,'🗡',e.n,(WM73.find(w=>w[0]===e.wm)||['',e.wm])[1]+' · '+e.kb+' KB')).join(''))}
+ ${sec('Silah modelleri',g('silah').map(e=>card('glb:'+e.n,'†',e.n,(WM73.find(w=>w[0]===e.wm)||['',e.wm])[1]+' · '+e.kb+' KB')).join(''))}
  ${sec('Silah tipleri (prosedürel)',WM73.map(w=>card('silah:'+w[0],'⚔',w[1],'tüm '+w[1].toLowerCase()+' silahları'+pro,w[1]+' '+w[0])).join(''))}
- ${sec('Eşya ve dekor modelleri',g('dekor').map(e=>card('glb:'+e.n,'🛢',e.n,e.yer+' · '+e.kb+' KB')).join(''))}
+ ${sec('Eşya ve dekor modelleri',g('dekor').map(e=>card('glb:'+e.n,'◘',e.n,e.yer+' · '+e.kb+' KB')).join(''))}
  ${sec('Eşyalar (prosedürel)',PROPK73.map(p=>card('prop:'+p[0],'▤',p[1],p[0]+pro,p[1]+' '+p[0])).join(''))}
  ${karSec73(card,sec)}
  ${sec('Diğer modeller',g('diger').map(e=>card('glb:'+e.n,'◈',e.n,e.yer+' · '+e.kb+' KB')).join(''))}

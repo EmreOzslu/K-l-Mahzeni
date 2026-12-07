@@ -1,7 +1,7 @@
 /* GATE27 · Alfa 1.4 · İlk 30 dakika: sistemler seviyeyle açılır
  Neden: yeni oyuncu ilk dakikada 35 paneli birden görüyordu. Artık sistemler seviye ilerledikçe tek tek açılır,
  her açılışta bir kez kısa bir tanıtım kartı çıkar (nerede olduğu + ne işe yaradığı + "Aç" düğmesi).
- - Kilitli panel/istasyon: Tek Menü kartında "🔒 Sv X", açmaya çalışınca kısa mesaj. Kalede istasyon da aynı kuralla kilitli.
+ - Kilitli panel/istasyon: Tek Menü kartında "⚿ Sv X", açmaya çalışınca kısa mesaj. Kalede istasyon da aynı kuralla kilitli.
  - Var olan oyuncular: ilk yüklemede seviyelerinin altındaki her açılış sessizce "görüldü" sayılır (tanıtım yağmuru yok).
  - Kalıcı: P.gate27 = {id:1} (PERSIST). SET.gate27===false tüm kilitleri kaldırır (Ayarlar'da).
  Kare başına iş yok: yalnız gainXp sonrası ve panel açılırken çalışır. */
@@ -34,18 +34,18 @@ function gateOn27(){return SET.gate27!==false&&MODE==='play'&&!!P;}
 function gateLv27(id){const g=G27[id];return g?g[1]:0;}
 function gateLocked27(id){if(!gateOn27())return false;const lv=gateLv27(id);return lv>0&&(P.lvl||1)<lv&&!(P.gate27&&P.gate27[id]);}
 function gateName27(id){for(const c of HUB26)for(const it of c[2])if(it[0]===id)return[it[1],it[2],it[3]];return['✦',id,''];}
-function gateMsg27(id){const lv=gateLv27(id),[ic,n]=gateName27(id);msg(`🔒 <b>${esc(n)}</b> · ${t27('Seviye '+lv+'\'te açılır','Unlocks at level '+lv)}`);try{sfx('ui_close');}catch(_){}}
+function gateMsg27(id){const lv=gateLv27(id),[ic,n]=gateName27(id);msg(`⚿ <b>${esc(n)}</b> · ${t27('Seviye '+lv+'\'te açılır','Unlocks at level '+lv)}`);try{sfx('ui_close');}catch(_){}}
 /* yeni oyuncu mu? İlk yüklemede seviyenin altındakileri sessizce gördü say */
 function gateSeed27(){if(!P)return;if(!P.gate27||typeof P.gate27!=='object'){P.gate27={};for(const g of GATE27)if((P.lvl||1)>=g[1])P.gate27[g[0]]=1;}}
 /* kilit kontrolü: Tek Menü, openX (istasyonlar dahil) */
 {const _ho=hubOpen26;hubOpen26=function(id){gateSeed27();if(gateLocked27(id)){gateMsg27(id);return;}return _ho.apply(this,arguments);};}
 {const _ox=openX;openX=function(k,tab){gateSeed27();for(const p of ['x:','s:']){const id=p+k;if(G27[id]&&gateLocked27(id)){gateMsg27(id);return;}}return _ox.apply(this,arguments);};}
 /* Tek Menü kartlarına kilit rozeti (çizimden sonra DOM'a) */
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(gateOn27()){gateSeed27();const B=document.getElementById('pBody');if(B)B.querySelectorAll('[data-hub26]').forEach(b=>{const id=b.dataset.hub26;if(gateLocked27(id)&&!b.dataset.g27){b.dataset.g27=1;b.classList.add('lk','g27');const s=b.querySelector('small');if(s)s.innerHTML=`🔒 ${t27('Sv','Lv')} ${gateLv27(id)} · `+s.innerHTML;}});}}catch(_){}return r;};}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(gateOn27()){gateSeed27();const B=document.getElementById('pBody');if(B)B.querySelectorAll('[data-hub26]').forEach(b=>{const id=b.dataset.hub26;if(gateLocked27(id)&&!b.dataset.g27){b.dataset.g27=1;b.classList.add('lk','g27');const s=b.querySelector('small');if(s)s.innerHTML=`⚿ ${t27('Sv','Lv')} ${gateLv27(id)} · `+s.innerHTML;}});}}catch(_){}return r;};}
 /* ---------- tanıtım anı: seviye atlayınca açılan sistem ---------- */
 const GQ27=[];let GB27=null;
 function gateShow27(){if(GB27||!GQ27.length)return;const id=GQ27.shift(),g=G27[id];if(!g)return gateShow27();const[ic,n]=gateName27(id);
- const d=document.createElement('div');d.id='gate27';d.innerHTML=`<i>${ic}</i><div><small>🔓 ${t27('YENİ AÇILDI','UNLOCKED')} · ${esc(g[2])}</small><b>${esc(n)}</b><span>${esc(g[3])}</span></div><button class="btn sm pri" data-g27="go">${t27('Aç','Open')}</button><button class="btn sm" data-g27="x">✕</button>`;
+ const d=document.createElement('div');d.id='gate27';d.innerHTML=`<i>${ic}</i><div><small>◌ ${t27('YENİ AÇILDI','UNLOCKED')} · ${esc(g[2])}</small><b>${esc(n)}</b><span>${esc(g[3])}</span></div><button class="btn sm pri" data-g27="go">${t27('Aç','Open')}</button><button class="btn sm" data-g27="x">✕</button>`;
  document.body.appendChild(d);GB27=d;try{sfx('ui_open');}catch(_){}
  const done=()=>{if(GB27!==d)return;d.classList.add('out');setTimeout(()=>{d.remove();if(GB27===d)GB27=null;gateShow27();},350);};
  d.querySelector('[data-g27="go"]').onclick=()=>{done();try{hubOpen26(id);}catch(_){}};d.querySelector('[data-g27="x"]').onclick=done;

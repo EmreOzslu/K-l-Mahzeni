@@ -263,8 +263,8 @@ function talk29(o){if(HK29.talk&&HK29.talk!==o)HK29.talk.talk=false;HK29.talk=o;
  const f=(()=>{try{return floorFF(P.maxFloor||1);}catch(e){return 1;}})(),dl=S.dp[o.n]||0;let dx=null;for(const x of DER29)if(f>=x[0]&&x[0]>dl)dx=x;if(dx){S.dp[o.n]=dx[0];g=dx[1]+' '+g;}
  show29(o,g);try{sfx('ui_open');}catch(e){}}
 function show29(o,txt){const e=el29(),S=st29(),c=HK29.c||clk29();const kid=o.kind==='kid';
- const tops=kid?[['ben','Sen kimsin?'],['kuyu','Kuyu'],['haber','Bugün ne oldu?']]:[['ben','Kendini anlat'],['kuyu','🕳 Kuyu'],['kul','🌫 Kül yağmuru'],['efs','⚔ '+HALK29_EFS],['kapak','⛓ Kapakçılar'],['para','🪙 Para · iş'],['tarih','📜 Kuyunun tarihi'],['haber','📢 Bugünün haberi']];
- if(!kid&&(S.n[o.n]||0)>=3&&!S.s[o.n])tops.push(['sir','🤫 Sana bir şey söyleyeyim mi?']);
+ const tops=kid?[['ben','Sen kimsin?'],['kuyu','Kuyu'],['haber','Bugün ne oldu?']]:[['ben','Kendini anlat'],['kuyu','○ Kuyu'],['kul','≋ Kül yağmuru'],['efs','⚔ '+HALK29_EFS],['kapak','⛓ Kapakçılar'],['para','¤ Para · iş'],['tarih','❡ Kuyunun tarihi'],['haber','❢ Bugünün haberi']];
+ if(!kid&&(S.n[o.n]||0)>=3&&!S.s[o.n])tops.push(['sir','… Sana bir şey söyleyeyim mi?']);
  e.innerHTML=`<header><b>${esc(o.n)}</b><small>${esc(o.title)} · ${hFmt29(c.h)} ${hName29(c.h)}</small><button data-h29="x" aria-label="Kapat">✕</button></header><p>${esc(txt)}</p><nav>${tops.map(t=>`<button data-h29="${t[0]}">${esc(t[1])}</button>`).join('')}</nav>`;
  e.style.display='block';}
 function pick29(k,o){const S=st29();const T=TOP29[k];const H=S.h[k]||(S.h[k]=[]);const ok=[];for(let i=0;i<T.L.length;i++){const s=T.L[i][0];if((s==='*'||s===o.sta)&&H.indexOf(i)<0)ok.push(i);}
@@ -293,7 +293,7 @@ XTICK.push(dt=>{try{
  if((HK29.vt-=dt)<=0){HK29.vt=.35;visTick29();}
  for(const o of HK29.list){const v=!!(o.wantVis&&o.rig&&!o.hid);o.vis=v;if(o.root)o.root.visible=v;if(o.inter)o.inter.hidden=!v;}
  /* tellal: duyuru saatinde haber balonu */
- const cr=HK29.by.Odd;if(cr&&cr.vis&&cr.spec&&cr.spec.cry&&cr.m==='act'&&(HK29.crier-=dt)<=0&&Math.hypot(cr.x-P.x,cr.z-P.z)<16){HK29.crier=14;const N=news29(c.d);bark29(cr,'📢 '+(c.h<12?N[0]:N[1]).h,6);}
+ const cr=HK29.by.Odd;if(cr&&cr.vis&&cr.spec&&cr.spec.cry&&cr.m==='act'&&(HK29.crier-=dt)<=0&&Math.hypot(cr.x-P.x,cr.z-P.z)<16){HK29.crier=14;const N=news29(c.d);bark29(cr,'❢ '+(c.h<12?N[0]:N[1]).h,6);}
  /* konuşma kartı: uzaklaşınca kapanır */
  if(HK29.talk){const o=HK29.talk;if(Math.hypot(o.x-P.x,o.z-P.z)>3.6||o.hid||panelOpen())close29();}
  if((HK29.mt-=dt)<=0){HK29.mt=R(9,15);mekan29();}

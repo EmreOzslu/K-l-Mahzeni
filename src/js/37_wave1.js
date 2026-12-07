@@ -39,7 +39,7 @@ function w1Gen(z){if(!realFloor(z)||z.w1)return;z.w1=1;const s=z.rooms[0];
  /* doruk ~%65, nefes hemen sonra */
  if(by.length>=4&&!z.boss&&!z.mid){const ci=Math.floor(by.length*.62);const cr=by[ci],rr=by[Math.min(by.length-1,ci+1)];cr.w1k='doruk';
   if(rr!==cr){rr.w1k='nefes';for(const e of z.enemies.slice())if(!e.dead&&w1In(rr,e.x,e.z)){e.x=cr.cx+.5+R(-2,2);e.z=cr.cy+.5+R(-2,2);const fp=freeSpot(z,e.x,e.z);e.x=fp.x;e.z=fp.z;if(e.rig)e.rig.root.position.set(e.x,0,e.z);}
-   brazier(z,rr.cx+.5,rr.cy+.5,0xffa040);w1Light(z,rr.cx+.5,rr.cy+.5,0xffa040,2,7);z.labels.push({x:rr.cx+.5,y:2.4,z:rr.cy+.5,t:'🔥 Güvenli Köşe',sub:'dinlen: can ve mana dolar'});rr.w1fire={x:rr.cx+.5,z:rr.cy+.5};}}
+   brazier(z,rr.cx+.5,rr.cy+.5,0xffa040);w1Light(z,rr.cx+.5,rr.cy+.5,0xffa040,2,7);z.labels.push({x:rr.cx+.5,y:2.4,z:rr.cy+.5,t:'♨ Güvenli Köşe',sub:'dinlen: can ve mana dolar'});rr.w1fire={x:rr.cx+.5,z:rr.cy+.5};}}
  /* 1-2 kilit oda */
  const ks=shuffle(Object.keys(W1ROOM));const free=shuffle(cand.filter(r=>!r.w1k));const nk=Math.min(free.length,(z.ff||1)%5===0?3:2);
  for(let i=0;i<nk;i++){const r=free[i],k=ks[i];r.w1k=k;try{W1ROOM[k].dress(z,r);}catch(e){console.warn('w1',k,e);}z.labels.push({x:r.cx+.5,y:3,z:r.cy+.5,t:W1ROOM[k].n,sub:''});}
@@ -76,4 +76,4 @@ XTICK.push(dt=>{if(!Z||!Z.w1||!P||P.dead||guestNet())return;W1T+=dt;
 /* sahne: patron adı ekrana kazınır */
 function w1Title(n,sub){let el=document.getElementById('w1title');if(!el){el=document.createElement('div');el.id='w1title';document.body.appendChild(el);}el.innerHTML=`<div class="n">${esc(n)}</div><div class="s">${esc(sub||'')}</div>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}
 XTICK.push(()=>{if(document.body.classList.contains('w1dark')&&!(Z&&Z.w1dark&&Z.enemies&&Z.enemies.some(e=>e.boss&&!e.dead)))document.body.classList.remove('w1dark');});
-SYSL.push(['🗝','Kilit Odalar','Her katta elle tasarlanmış 2-3 özel oda: Hazine Odası, Meydan Sunağı, Tuzak Koridoru, Yanık Kütüphane, Terk Edilmiş Ziyafet. Katlar gerilim → doruk (seçkin sürü) → nefes (güvenli ateş) ritmiyle akar. Kırmızı fıçılar patlar ve zincirleme gider; ağır düşmanlar yere vurmadan önce işaret verir; şamanlar sürüyü iyileştirir. Patronlar sahneyle girer, %50\'de arena çöker, %25\'te çıldırır.',null]);
+SYSL.push(['⚷','Kilit Odalar','Her katta elle tasarlanmış 2-3 özel oda: Hazine Odası, Meydan Sunağı, Tuzak Koridoru, Yanık Kütüphane, Terk Edilmiş Ziyafet. Katlar gerilim → doruk (seçkin sürü) → nefes (güvenli ateş) ritmiyle akar. Kırmızı fıçılar patlar ve zincirleme gider; ağır düşmanlar yere vurmadan önce işaret verir; şamanlar sürüyü iyileştirir. Patronlar sahneyle girer, %50\'de arena çöker, %25\'te çıldırır.',null]);

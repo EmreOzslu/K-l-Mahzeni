@@ -126,7 +126,7 @@ function en14(l){if(typeof l!=='string')return l;const D=EN14S.l;if(D[l])return 
 /* seslendirme yolu satırı VO[vk].t'den alır: dlgNext'te çevir */
 if(typeof dlgNext==='function'){const _dn=dlgNext;dlgNext=function(){try{if(SET.lang==='en'&&DLG.q.length){const q=DLG.q[0];q.l=en14(q.l);q.n=EN14S.n[q.n]||q.n;}}catch(e){}return _dn.apply(this,arguments);};}
 
-/* ---------- I19 · Çöp önerisi: açıkça daha kötü (uygunluk ≤ 30, nadir altı, kilitsiz) eşyada 🗑 ; F15 · sayı önizlemesi ---------- */
-{const _ch=cellHTML;cellHTML=function(it,attr,sel){let h=_ch(it,attr,sel);try{if(it&&it.kind==='gear'&&!it.unid&&!it.lock&&PANEL==='inv'&&(it.rar||0)<=2){const c=CMP.c[it.id];if(c&&c.sc>0&&c.sc<=30)h=h.replace(/<\/button>$/,`<i class="trash14" title="Açıkça daha kötü · satılabilir">🗑</i></button>`);}}catch(e){}return h;};}
+/* ---------- I19 · Çöp önerisi: açıkça daha kötü (uygunluk ≤ 30, nadir altı, kilitsiz) eşyada ⌫ ; F15 · sayı önizlemesi ---------- */
+{const _ch=cellHTML;cellHTML=function(it,attr,sel){let h=_ch(it,attr,sel);try{if(it&&it.kind==='gear'&&!it.unid&&!it.lock&&PANEL==='inv'&&(it.rar||0)<=2){const c=CMP.c[it.id];if(c&&c.sc>0&&c.sc<=30)h=h.replace(/<\/button>$/,`<i class="trash14" title="Açıkça daha kötü · satılabilir">⌫</i></button>`);}}catch(e){}return h;};}
 {const _ih=invHTML;invHTML=function(){let h=_ih();try{let n=0;for(const it of P.inv){if(it.kind!=='gear'||it.unid||it.lock||(it.rar||0)>2)continue;const c=CMP.c[it.id];if(c&&c.sc>0&&c.sc<=30)n++;}
-  if(n)h=h.replace('<small>Köşedeki sayı',`<small class="trash14n">🗑 ${n} eşya açıkça daha kötü (satılabilir)</small><small>Köşedeki sayı`);}catch(e){}return h;};}
+  if(n)h=h.replace('<small>Köşedeki sayı',`<small class="trash14n">⌫ ${n} eşya açıkça daha kötü (satılabilir)</small><small>Köşedeki sayı`);}catch(e){}return h;};}
