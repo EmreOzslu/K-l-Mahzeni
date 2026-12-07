@@ -43,6 +43,35 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 
 **100'e sığmayan adaylar** (bilerek dışarıda, nedenleri `docs/plan/README.md` sonunda): G9 G14 G17 G18 G23 G32 G33 G34 G35 · D58 · K8 B32 B34 C36 C37 C43 · DI50 #23 #27 #31–40 #46 #47 · Art D51–D54 C38 ⏸.
 
+## 1b · YAPILMAYANLAR · ilk sıra (2026-12-07)
+
+**Kural:** Bu maddeler V1–V5'in önüne geçer. Durmadan, her yol denenerek yapılır: bir yol kapanırsa alternatifi denenir, vazgeçilmez; her deneme sonucu (işe yaradı / yaramadı, neden) bu tabloya yazılır. Gerçek cihaz gerektiren kabul, cihazda yapılana kadar "ölçülmedi" olarak kalır. Madde kapanınca `docs/oto/CHANGELOG.md` ve §2'ye commit kimliğiyle eklenir.
+
+| Kod | Yapılmayan | Kabul ölçütü | Eşleşen V | Durum · denemeler |
+|---|---|---|---|---|
+| N01 | HUD'u tasarım ekranlarına (`docs/tasarim/`) birebir dizmek | 7 ekran (`tools/hud.py`) tasarımla karşılaştırıldı, çakışma 0 | V3-19 | ⬜ |
+| N02 | Demirci, envanter, ayarlar, ana menü panellerini tasarıma göre dizmek | 4 panel `docs/tasarim/png/` ile örtüşür | V3-06 | ⬜ |
+| N03 | Envanterin yanında karakterin 3B vitrini | Envanterde dönen karakter, mobilde ≤ 1 çizim çağrısı ek | yeni | ⬜ |
+| N04 | Yol / Uyanış ekranında iç içe ipuçları | Her kartta bir sonraki adım görünür | yeni | ⬜ |
+| N05 | Malzeme gerçekçiliği (metal, deri, kumaş yansımaları) | Seçilen 5 eşyada tasarım görseliyle yakın; FPS kapısı geçer | V1-02…V1-05 ilgili | ⬜ |
+| N06 | Dört ayaklı yaratıkların yürüyüşü | 3 dört ayaklı düşman klip yürüyüşü, prosedürel değil | V1-03 | ⬜ |
+| N07 | Yüz canlılığı: göz kırpma, bakış | Karakter ve NPC'lerde göz kırpma döngüsü, kare maliyeti ölçülü | yeni | ⬜ |
+| N08 | Liman sinematiği ve rehberli yürüyüş | Giriş sinematiğinde liman sahnesi; yürüyüş sırasında kamera rehberi | V1-20 (kısmi) | ⬜ |
+| N09 | Zindanda el yapımı odalar | En az 5 elle kurulmuş oda şablonu, prosedürel dizilime girer | V1-08 (kısmi) | ⬜ |
+| N10 | Kaos kapısının yeniden tasarımı | Kapı görsel ve işlevsel olarak yeni; eski kapı kaldırılmış | yeni | ⬜ |
+| N11 | Kırılabilir sütunlar (zindan) | Sütun vurulunca kırılır, geçit açılır, kayıt göçü yok | V2-05 (kısmi) | ⬜ |
+| N12 | Kasaba meydanını ve binaları büyütmek | Yerleşim kaydı bozulmadan, eski kayıt açılır | yeni (riskli, en sona) | ⬜ |
+| N13 | Mobil dövüş tuşları: 3×2 yelpaze, aralık 10 px | Yatay ve dikey ölçüldü, üst üste binmiyor | V3-18 (kısmi) | ⬜ **repoda commit bulunamadı** (kullanıcı "kod hazır" dedi; dal ve main'de yok, teyit gerek) |
+| N14 | Mobil metinleri %75'e indirmek | Metin boyutları ölçüldü; saat ve sayaçlar değişmedi | V3-14 | ⬜ **repoda commit bulunamadı** (teyit gerek) |
+| N15 | Cinzel'in küçük boyda okunurluğu | 9 px ve altında harfler cihazda okunur; gerekirse "Saf Okunurluk" varsayılan olur | V3-14 | ⬜ cihazda ölçülmedi |
+| N16 | Mobil değişikliğin yayını (N13, N14) | Dala ve main'e gönderildi, `plan.py bitir` ile kapandı | — | ⬜ N13/N14 kodu bulunursa |
+| N17 | Play Store: `targetSdk` 34 → en az 35 | `android/app/build.gradle.kts` 35+, cihazda açılır | yeni | ⬜ (`build.gradle.kts`'de hâlâ 34) |
+| N18 | 67 Türkçe arayüz metni çevirisi (örn. "Bugünün hedefleri") | `tools/i18n_audit.py` eksik sayısı 0 | yeni | ⬜ |
+| N19 | Gerçek cihaz: hiçbir şey telefonda denenmedi | Bkz. V1-01: kare dökümü ve tüm §2 maddeleri | V1-01 | ⬜ Emre'de |
+| N20 | Sinematik, kasaba, panel işlerinden sonra görsel regresyon | `tools/hud.py` ve `tools/gorsel.py` her gönderimde geçer | V5-04 | ⬜ |
+
+**Teslim edilenler, kontrol (2026-12-07):** kullanıcının "yapılanlar" listesinin ana commit'leri `main`de doğrulandı: HUD (`c82a779`, `67b1e4c`), Faz 1–5 tasarım dili (`850d4e4`), Kül İzi ve ortam (`48d1c04`), giriş sinematiği (`0c0c496`), Konsey senedi ve İniş (`7221d83`), mobil dikey seçim (`f8d2447`), Kapalı Beta 1 (`b4f42aa`), Atölye (`673cc4b`), Stüdyo (`78c70d3`), dokunmatik büyük alan (`e4bd8d9`). **Eksik olarak doğrulanan tek iş:** N13 ve N14.
+
 ## 2 · Bitenler
 | Parça | Commit | Not |
 |---|---|---|

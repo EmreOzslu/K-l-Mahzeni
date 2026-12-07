@@ -71,6 +71,7 @@ Emre bu repoyu aynı anda birkaç oturum/yapay zekâyla (Claude, Gemini, …) ge
 - Modül → iş: `python3 tools/kx.py m 'anahtar'` (modül haritası; yerelde üretilir, izlenmez).
 - Sarmalama zinciri: `python3 tools/hooks.py` → `docs/oto/HOOKS.md` (izlenmez, yerelde üretilir) — yalnız ilgili fonksiyon satırını `grep`le.
 - Mimari/karar/öğrenilenler: `docs/HANDOFF.md` §4 (kurallar), §7 (kararlar), §8 (bilinen sorunlar), "Öğrenilenler" başlıkları.
+- Tasarım referansı: `docs/tasarim/` (14 ekran `*/code.html`, görüntüler `png/`). HUD ve paneller buna göre dizilir; zip istenmez, doğrudan oku.
 - Plan: `docs/PLAN.md`. Görev metinleri: `docs/PROMPTS60.md` (kartı `kx.py pk` verir). Fikir/paket ayrıntısı: `docs/fikir/`.
 - Tasarım dili: karanlık fantezi; Cinzel; altın `#ffe0a8`, kahve `#c8b090`, vurgu `#7fe0ff`; mobil HUD sade, öğeler üst üste binmez.
 
