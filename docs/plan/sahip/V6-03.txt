@@ -1,0 +1,3 @@
+dal: claude/inspiring-hypatia-p0wtyi
+tarih: 2026-12-07
+madde: **İnsan NPC bedeni yeniden kurulumu:** kasaba halkı, ustalar, isimli NPC'ler yeni parçalarla; boy/omuz/göbek çeşitliliği tohumla
