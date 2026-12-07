@@ -1,40 +1,72 @@
-# Kül Mahzeni
+<div align="center">
 
-Türkçe karanlık fantezi aksiyon RPG'si. 250 kat, 50 diyar, 8 sınıf. Tarayıcıda, Android'de ve iPad'de oynanır. Kurulum gerektirmez.
+<img src="docs/readme/afis.jpg" alt="Kül Mahzeni · Kül Yağmurları Sezon 1" width="100%">
 
-## Oyna
+<h3>Kül Kuyusu'na in. Derinleş ya da çık.</h3>
 
-| | |
-|---|---|
-| **Tarayıcı** | [▶ Oyunu aç](https://emreozslu.github.io/K-l-Mahzeni/) |
-| **Android** | [⬇ APK'yı indir](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk) (bilinmeyen kaynaklara izin vermen gerekir) |
-| **iPad / iPhone** | Safari'de aç → Paylaş → **Ana Ekrana Ekle** |
+<p>Karanlık fantezi aksiyon RPG'si · Tarayıcıda, Android'de ve iPad'de · Ücretsiz, kurulumsuz</p>
 
-Sürüm: **Kapalı Beta 1** · Sezon: **Kül Yağmurları S1** · [Sürüm notları](docs/oto/CHANGELOG.md)
+<p>
+<a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="docs/readme/oyna.png" alt="Tarayıcıda oyna" height="54"></a>
+&nbsp;
+<a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk"><img src="docs/readme/apk.png" alt="Android APK indir" height="54"></a>
+</p>
+
+<p><sub><b>Kapalı Beta 1 · Derinliğin Bedeli</b> &nbsp;·&nbsp; Sezon: Kül Yağmurları &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a></sub></p>
+
+</div>
+
+---
 
 ## Oyun
 
-- **Mahzen:** 250 kat. Her 5 katta bir ödül kasası ve dinlenme ocağı; her diyarın sonunda bir patron.
-- **8 sınıf, 48 yükseliş yolu:** beceriler, pasif ağaç, eşyalar ve kural değiştiren benzersiz eşyalar.
-- **Kasaba ve üs:** Kül Ocağı'nı kur, işçi ve muhafız çalıştır, Demirci ve Simyacı'da eşyanı geliştir.
-- **Parti:** 5 haneli oda koduyla 4 kişiye kadar birlikte oyna. Kül Arenası'nda PvP.
-- **Her cihazda:** dokunmatik, kumanda, klavye ve fare. Dil: Türkçe ve İngilizce.
+Kül Denizi'nden gemiyle gelen bir yabancısın. Kül Kalesi'nin ortasındaki kuyudan kafes asansörle mahzene iniyorsun; her kat daha zengin, daha ölümcül.
 
-## Geliştiriciler
+- **8 sınıf, 48 yükseliş yolu.** Kül Şövalyesi'nden Ayna Dansçısı'na. Seviye 50'de yolunu, 100'de ilahlığını seçersin; her yol oynayışı değiştiren bir kural getirir.
+- **Tok dövüş.** Kusursuz kaçış zamanı yavaşlatır, elitler ve patronlar denge çubuğu dolunca kırılır, düşmanlar çember kurar ve geri çekilir.
+- **Riskini sen seç.** İnişe Konsey senedi ya da Kapakçı mührü bağla: kese büyür, aşağısı sertleşir. 37. kattaki Sigvald'ın izini sür.
+- **Yaşayan kale.** 71 sakinin evi, işi ve günü var. Demirhane, Simyahane, Mühürhane ve Çarşı'da eşyanı geliştir.
+- **Birlikte.** 5 haneli kodla 4 kişilik parti, Kül Arenası'nda PvP. İsteğe bağlı hesapla kayıtların her cihazda.
 
-Vanilla JavaScript + three.js. Derleme adımı ve sunucu yok; `src/` düzenlenir, `index.html` derleyiciyle üretilir.
+<table>
+<tr>
+<td width="33%"><img src="docs/readme/menu.jpg" alt="Ana menü"><br><sub>Ana menü</sub></td>
+<td width="33%"><img src="docs/readme/sinif.jpg" alt="Sınıf seçimi"><br><sub>8 sınıf</sub></td>
+<td width="33%"><img src="docs/readme/kasaba.jpg" alt="Kül Kalesi"><br><sub>Kül Kalesi ve kuyu</sub></td>
+</tr>
+</table>
+
+## Nasıl oynanır
+
+| Cihaz | Adım |
+|---|---|
+| **Bilgisayar** | [Oyunu aç](https://emreozslu.github.io/K-l-Mahzeni/). WASD yürü · Boşluk ve 1–4 beceri · Shift takla · Q/E iksir |
+| **Android** | [APK'yı indir](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk) ve kur (ilk kurulumda "bilinmeyen kaynaklar" izni ister). Güncellemeler kayıtları silmez |
+| **iPad / iPhone** | Safari'de aç → Paylaş → **Ana Ekrana Ekle**. Tam ekran açılır |
+| **Kumanda** | Her cihazda çalışır. Dil: Türkçe / English (sol üstteki düğme) |
+
+<details>
+<summary><b>Geliştiriciler için</b></summary>
+
+<br>
+
+Vanilla JavaScript + three.js r147. Sunucu ve paket yöneticisi yok: `src/` düzenlenir, derleyici tek dosyalık `index.html` üretir. `main`'e her gönderimde site yayınlanır ve APK derlenir.
 
 ```bash
 python3 tools/build.py --check   # derle ve denetle
-python3 tools/qa.py              # duman testi (Playwright)
+python3 tools/qa.py              # duman testi
 ```
 
-- **Yapılacaklar ve durum:** [docs/PLAN.md](docs/PLAN.md) · 100 maddelik vizyon: [docs/plan/](docs/plan/README.md)
-- **Yapay zekâ ile çalışma kuralları:** [AGENTS.md](AGENTS.md) · [docs/AGENT_QUICK.md](docs/AGENT_QUICK.md)
-- **Mimari ve kararlar:** [docs/HANDOFF.md](docs/HANDOFF.md)
-- **Varlık editörü:** [🛠 Atölye](https://emreozslu.github.io/K-l-Mahzeni/editor/) · ayrıntı [docs/fikir/ATOLYE.md](docs/fikir/ATOLYE.md)
-- **Oyun içi geliştirici stüdyosu:** `?dev=1` ile açılır · ayrıntı [docs/fikir/STUDYO.md](docs/fikir/STUDYO.md)
-- **Tasarım referansı:** [docs/tasarim/](docs/tasarim/README.md) (14 ekran, HTML ve PNG)
-- **Eski belgeler:** [docs/arsiv/](docs/arsiv/)
+| | |
+|---|---|
+| Plan ve durum | [docs/PLAN.md](docs/PLAN.md) · 100 maddelik vizyon [docs/plan/](docs/plan/README.md) |
+| Yapay zekâ kuralları | [AGENTS.md](AGENTS.md) · [docs/AGENT_QUICK.md](docs/AGENT_QUICK.md) |
+| Mimari | [docs/HANDOFF.md](docs/HANDOFF.md) |
+| Tasarım referansı | [docs/tasarim/](docs/tasarim/README.md) (14 ekran) |
+| Araçlar | [🛠 Varlık Atölyesi](https://emreozslu.github.io/K-l-Mahzeni/editor/) · oyun içi stüdyo `?dev=1` ([ayrıntı](docs/fikir/STUDYO.md)) |
 
-Emeği geçenler: three.js (MIT), Poly Haven (CC0), Kenney (CC0) ve diğerleri · [assets/CREDITS.md](assets/CREDITS.md)
+</details>
+
+<div align="center">
+<sub>three.js (MIT) · Poly Haven (CC0) · Kenney (CC0) · <a href="assets/CREDITS.md">tüm emeği geçenler</a></sub>
+</div>
