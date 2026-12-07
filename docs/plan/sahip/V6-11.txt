@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Patron aksesuar sistemi:** 20'ye kadar aksesuar kemiğe bağlı, kemik başına birleştirilmiş geometri, 3–5 sallanan parça; siluet testi

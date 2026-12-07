@@ -34,7 +34,7 @@ MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3
   const n=Math.round((g.index?g.index.count:pc)/3)*(o.isInstancedMesh?o.count:1);
   const blob=(typeof blobMat!=='undefined'&&o.material===blobMat)||/^(Circle|Plane|Ring)(Buffer)?Geometry$/.test(g.type);
   const ol=o.userData&&o.userData.ol&&!o.userData.sk17;
-  if(drawn){dc+=nm;tri+=n;}
+  if(drawn){dc+=nm;tri+=n;if(window.BD6DBG)(BD6DBG.L||(BD6DBG.L=[])).push((o.userData.sk17?'sk':o.userData.ol?'ol':o.isSkinnedMesh?'glb':'m')+':'+(o.material&&o.material.color?o.material.color.getHexString():'')+':'+n);}
   if(blob||ol)return;
   if(!(o.isSkinnedMesh&&o.userData&&o.userData.sk17)){parts++;if(o.isSkinnedMesh)glb++;if(/^(Box|Cylinder|Capsule)(Buffer)?Geometry$/.test(g.type))prim++;if(o.userData&&o.userData.acc){/* askıda/saplı aksesuar: üst zincirinde soket grubu (userData.sock99) yoksa */let q=o.parent,ok=false;while(q&&q!==root){if(q.userData&&q.userData.sock99){ok=true;break;}q=q.parent;}if(!ok)acc++;}}
   if(!drawn||!pa)return;const m=o.material&&(Array.isArray(o.material)?o.material[0]:o.material);if(m&&m.transparent&&m.opacity<.35)return;
@@ -101,14 +101,14 @@ async def olc():
                   if await ev("(()=>BD6S.every(([,,e])=>e.rig.root.position.y>=gY10(e.rig.root.position.x,e.rig.root.position.z)-.01))()"):
                       break
               await pg.wait_for_timeout(3000)  # kök zemine çıksa da gövde (kalça) doğuş yükselişini birkaç saniye daha sürdürür
-              part = await ev("(()=>{const R=BD6S.map(([c,t,e])=>[c,t,BD6(e.rig.root)]);for(const[,,e]of BD6S){e.dead=true;try{Z.group.remove(e.rig.root)}catch(x){}const k=Z.enemies.indexOf(e);if(k>=0)Z.enemies.splice(k,1);}BD6S=[];return R})()")
+              part = await ev("(()=>{/* patronda dış hat (dövüşte hep açık) ölçüme girsin: zamanlamaya bırakılırsa ölçüm oynar */for(const[,,e]of BD6S)if(e.boss&&!e.olDone&&typeof outline==='function'&&!LOW){outline(e.rig,0x5a0808,.08);e.olDone=1;}const R=BD6S.map(([c,t,e])=>[c,t,BD6(e.rig.root)]);for(const[,,e]of BD6S){e.dead=true;try{Z.group.remove(e.rig.root)}catch(x){}const k=Z.enemies.indexOf(e);if(k>=0)Z.enemies.splice(k,1);}BD6S=[];return R})()")
               if tur: rows += part
         await b.close()
     s.shutdown()
     return rows, errs
 
 
-FOTO_T = ['kahraman', 'demirci', 'npc0', 'dizi', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king']
+FOTO_T = ['kahraman', 'demirci', 'npc0', 'dizi', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king', 'nun', 'kok', 'smith', 'bishop']
 CAMJS = r"""(()=>{window.BF6={o:null,a:.6,d:3,h:1.7};updateCamera=function(){const F=BF6,r=F.o;if(!r)return;const p=r.getWorldPosition(new THREE.Vector3());
  const yaw=(F.yaw||0)+F.a,ly=F.ly!=null?F.ly:F.h*.5,cy=F.ly!=null?F.ly+.04:F.h*.62;camera.position.set(p.x+Math.sin(yaw)*F.d,p.y+cy,p.z+Math.cos(yaw)*F.d);camera.lookAt(p.x,p.y+ly,p.z);};
  const st=document.createElement('style');st.textContent='body>*:not(#wrap){visibility:hidden!important}#labels,#hud{display:none!important}';document.head.appendChild(st);return 1})()"""

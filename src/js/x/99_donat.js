@@ -51,7 +51,7 @@ function donat99(r,o){const B=r.bd99;if(!B||r.sock99)return;const{k,fem,w,kind,j
  /* kemer: muhafızda kın (sol), herkeste tohumla kese; bazılarında fener ya da su tulumu */
  if(guard&&!r.weapon){const kn=new THREE.Group();kn.rotation.x=.38;kn.rotation.z=.08;S.kemerSol.add(kn);S.kin=kn;acc99p(ACC99.kin(),D,kn,0,-.02,.03);acc99p(ACC99.kinM(),met,kn,0,-.02,.03);n++;}
  else if(guard){kese(S.kemerSol);}
- if(guard||k%3!==1)kese(S.kemerSag);else kese(S.kemerSol);
+ if(!guard){if(k%3!==1)kese(S.kemerSag);else kese(S.kemerSol);}/* muhafız: kın ya da tek kese (üçgen tavanı 6000) */
  if(!guard&&k%7===3){acc99p(ACC99.fener(),met,S.kalcaSol,0,-.05,.03);acc99p(ACC99.cam(),glow99(),S.kalcaSol,0,-.05,.03);n++;}
  else if(!guard&&k%5===2){acc99p(ACC99.tulum(),D,S.kalcaSol,0,-.01,.035);n++;}
  /* omuz askısı + heybe: işçi, kapüşonlu ve yolcularda */

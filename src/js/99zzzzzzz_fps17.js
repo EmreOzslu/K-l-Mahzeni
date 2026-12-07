@@ -70,7 +70,7 @@ function olSk17(c,th){const k=c+'|'+th;let m=FPS17.olm[k];if(m)return m;m=new TH
  try{_ol.apply(this,arguments);}finally{for(const m of hid)m.userData.ol=0;for(const sm of sms)rig.root.add(sm);}
  if(rig.ol17)for(const h of rig.ol17)if(h.parent)h.parent.remove(h);rig.ol17=[];rig.ol17c=[col,th];
  const t=Math.min(.03,Math.max(.012,(th||.07)*.25));
- const P0=rig.s17.filter(s=>!s.ol0&&!s.m.material.transparent&&!s.m.material.isMeshBasicMaterial);if(!P0.length)return;
+ const P0=rig.s17.filter(s=>!s.ol0&&!s.m.userData.noOl&&!s.m.material.transparent&&!s.m.material.isMeshBasicMaterial);/* noOl: ince aksesuar (zincir, şerit) kabuğa girmez (V6-11) */if(!P0.length)return;
  const k=P0.map(s=>s.g.uuid+'@'+s.bi+':'+s.rel.elements.map(v=>Math.round(v*400)).join(',')).join('|');let G=FPS17.OG.get(k);if(!G){G=rel17(P0);if(FPS17.OG.size<200){FPS17.OG.set(k,G);G.dispose=function(){};}}
  const h=new THREE.SkinnedMesh(G,olSk17(col,t));h.userData.ol=1;h.userData.ol17=1;h.renderOrder=-1;rig.root.add(h);h.updateMatrixWorld(true);h.bind(sms[0].skeleton,sms[0].bindMatrix);rig.ol17.push(h);};}
 /* bağ anındaki kök-göreli matrislerden kemik indeksli geometri (kabuk için; konum+normal+kemik) */
