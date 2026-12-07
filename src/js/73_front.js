@@ -5,7 +5,7 @@
  const ash=Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${-(i*1.37)%9}s;animation-duration:${7+(i*13)%7}s;--dx:${((i*29)%40)-20}px"></i>`).join('');
  const wrap=document.createElement('div');wrap.className='fr5w';
  wrap.innerHTML=`<div class="fr5ash">${ash}</div><div class="fr5l"><div class="fr5logo"></div><div class="fr5tag"><span></span>BİR İNİŞ HİKÂYESİ · SEZON 1<span></span></div><div class="fr5m"></div><div class="fr5hint">Dokunmatik: solda joystick, sağda beceriler · Klavye: WASD, Space, 1–4, Shift, Q/E</div></div>
- <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">ALFA ${typeof KMVER!=='undefined'?KMVER:''}</div>`;
+ <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">${typeof KMLBL!=='undefined'?KMLBL.toLocaleUpperCase('tr-TR'):''}</div>`;
  if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Kül Mahzeni</h1>';
  const m=wrap.querySelector('.fr5m');const item=(b,ic,sub)=>{b.classList.add('fr5i');b.dataset.ic=ic;if(sub)b.dataset.sub=sub;m.appendChild(b);};
  item(cont,'▶');item(nw,'✦','Yedi sınıftan birini seç');item(sl,'❖','Tüm karakterlerin');

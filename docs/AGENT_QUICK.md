@@ -5,7 +5,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 
 ## ⚡ 60 FPS ŞİARI (kırmızı çizgi; her şeyden önce gelir)
 60 FPS altına düşen hiçbir değişiklik kabul edilmez; güzellik, özellik ve detay bütçesi FPS'ten sonra gelir. Hedef cihaz: orta sınıf Android + iPad (MID kalite).
-1. **Ölç, tahmin etme.** Shader, efekt, kare başına çalışan kod (XTICK, render sarmalayıcısı), sahneye nesne/ışık/doku ekleyen her iş için `python3 tools/perf.py` (kale + zindan; `-v` ayrıntı). Bitirirken `tools/ship.sh "…" --perf`. Kapı geçmeden commit yok.
+1. **Ölç, tahmin etme.** Shader, efekt, kare başına çalışan kod (XTICK, render sarmalayıcısı), sahneye nesne/ışık/doku ekleyen her iş için `python3 tools/perf.py` (kale + zindan; `-v` ayrıntı). Bitirirken `tools/ship.sh "…" --perf`. Kapı geçmeden commit yok. Kapı kaleyi giriş sinematiği bittikten sonra ölçer (`--intro` sinematik, `--war` 60 düşman); "oyun JS" p50/p95 ve >16 ms takılma (en çok 2) da kapıdadır. Kare hedefi `FGOV.hz` (`x/64_hz.js`): varsayılan 60 kilidi (ısınma → kısma → 60 altı riski); 90/120 yalnız elle, tutmazsa kalite düşmeden 60. `perf.py` "kare/12 sn" yazılım çizici sayısıdır, FPS değildir. Yarı saydam + `DoubleSide` malzeme r147'de karede 2 geçiş + needsUpdate demektir: Basic'te `64_hz` otomatik tek geçişe alır, Phong/Lambert'te kaçın.
 2. **Kademeli kalite.** Her pahalı özellik kademeli olsun ve FPS yöneticisine (`69_fps.js` `fgApply`) bağlansın: `TX12.q` 1 tam · .5 hafif · 0 tek örnek; `FX13.max`; DPR. Pahalı yol varsayılan olmasın: MID/LOW varsayılanı hafif kademe.
 3. **Bütçe (MID):** kare başına JS < 6 ms (masaüstü ölçümü), çizim çağrısı kalede ≤ 500, zindanda ≤ 260, her yeni piksel-başı doku okuması en çok 2 örnek; yeni dinamik ışık ekleme. Kare başına `new`/büyük dizi yok; DOM'a her karede yazma yok.
 4. **Statik şeyleri birleştir/örnekle:** tekrar eden dekor `InstancedMesh`, küçük prop için çokgen sayısı < 1500.
@@ -19,6 +19,8 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 3. Kodu bul: `python3 tools/kx.py d killEnemy` (tanım + tüm sarmalayıcılar), `python3 tools/kx.py g 'desen' [-f dosya] [-w 60]` (kesik bağlamlı arama).
 4. Satırı oku: `python3 tools/kx.py s src/js/07_combat.js:204@1500` (satırın o ofsetten 600 karakterlik dilimi, `;` ile bölünmüş).
 5. HUD/CSS işinde bitirmeden önce `python3 tools/hud.py` (7 ekran boyutunda çakışma testi; kalıcı çakışma 0 olmalı).
+   Tuş/dokunma işinde ayrıca `python3 tools/tik.py` (4 ekran × kasaba/zindan/paneller: üstü başka elemanla kapanan tuş 0 olmalı; `TIK_SMALL=1` küçük dokunma hedeflerini listeler). Oyunda `msg()` ekrana değil `llPush` → `#lootlog`a yazar (48_ui2).
+   Görünüş işinde: değişiklikten önce `python3 tools/gorsel.py --ref`, sonra `python3 tools/gorsel.py` (arayüz piksel farkı, 3B sahne gizli; fark görüntüsü ~/.cache/km-gorsel). FPS sorunu bildirilirse kullanıcıdan Ayarlar → Oyun → FPS kara kutusu → Kopyala iste (70_kutu).
 6. Bitir: `tools/ship.sh "Türkçe mesaj"` (derle + kontrol + hızlı QA + commit + `sync.sh` ile main'i al + dala ve main'e push). Belge/araç işinde `--noqa`, büyük işte `--full`.
    Ortak yazar satırı: `KM_COAUTHOR="Claude <Model> <noreply@anthropic.com>" KM_SESSION=<oturum url> tools/ship.sh "…"` (sistemin verdiği satırları kullan).
 
@@ -34,6 +36,7 @@ Bu kart yeterli; uzun belgeleri **baştan sona okuma**, yalnız gerektiğinde il
 - **Tek kapsam:** tüm `src/js/NN_*.js`, ardından `src/js/x/NN_*.js` (NN sırasıyla) tek fonksiyonda birleşir. Yeni global = `plan.py sonek` ile ayrılan benzersiz sonek, önce `kx.py g '\bAD\b'`. Aynı üst düzey `function` adı iki dosyada olamaz (derleme hata verir).
 - **Oyun olayına tepki → ON, sarmalama değil:** `ON.add('kill',e=>{…},öncelik,'kimlik')` (olaylar: preHit hit hurt roll skill kill cost die enemies; ayrıntı `src/js/99zzzzzz_on.js` başı, dinleyici listesi `python3 tools/hooks.py` çıktısı (docs/oto/HOOKS.md, izlenmez)). Yeni olay gerekiyorsa ON dosyasına TEK tetikleyici sarmalayıcı ekle.
 - **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` önceki sarmalayıcıları siler (ship.sh uyarır).
+- **İsimler:** kişi adları dünyanın isim dilinde (kısa, eski Kuzey tınılı: Brann, Wenna, Kethra), unvanlar Türkçe; modern Türkçe ad yok. Kurallar `docs/fikir/ISIMLER.md`, denetim `python3 tools/isim.py --denetle`.
 - **Determinizm:** harita üretimi `seeded()` içinde; online misafir aynı seed'den üretir.
 - Materyalleri her karede `new` yapma (dispose işlemsiz; önbellekle). Düşük kalite (`QL`) de kapsanmalı.
 - **Düzen:** `docs/` köküne yeni belge açma. Yapılacaklar ve durum → yalnız `docs/plan/` (`tools/plan.py`); FPS kapısı, açık hatalar, tarihçe → `docs/PLAN.md`. İkinci yapılacak listesi açma. Yeni fikir ayrıntısı → `docs/fikir/AD.md`. Araç çıktısı → `docs/oto/`. Eskiyen → `docs/arsiv/`. Kök dizine dosya ekleme.

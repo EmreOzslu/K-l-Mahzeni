@@ -2,10 +2,10 @@
 PERSIST.push('lords');
 const LD_LFL=[5,10,15,20,30,35,40,45];
 const LD_LNAMES=[
- ['Tırnakçı Vesta','Zincirli Abbot Kerem','Mum Yiyen Saro','Yağmursuz Reis','Kör Kemancı Ilgaz','Islak Taşın Annesi','Son Mühürcü Danyal','Kemik Katip Orhun'],
- ['Boğulmuş Çan Tora','Su Gelini Melis','Sessiz Kayıkçı','Taşkın Rahibe Zehra','Midye Kral Okyar','Dipteki Koro','Yosun Taçlı Sema','Batık Piskopos Enver'],
- ['Kızıl Örsçü Bora','Cüruf Ana Hacer','Pas Şövalyesi Tolga','Erimiş Gelin Asya','Körük Devi Yaman','Çekiç Kardeşler','Dökme Melek Lâle','Ocak Bekçisi Ateş'],
- ['Kemik Korist Ruhi','Çan Kulesi Hayaleti','Mezmurcu Selim','Haç Taşıyan Sitare','Kül Ayini Ustası','Kemik Org Çalan','Son Vaiz Hilmi','Piskoposun Gölgesi']];
+ ['Tırnakçı Vesta','Zincirli Abbot Kerrick','Mum Yiyen Saro','Yağmursuz Reis','Kör Kemancı Ilvar','Islak Taşın Annesi','Son Mühürcü Dagan','Kemik Katip Orrin'],
+ ['Boğulmuş Çan Tora','Su Gelini Maelis','Sessiz Kayıkçı','Taşkın Rahibe Hild','Midye Kral Ottar','Dipteki Koro','Yosun Taçlı Senna','Batık Piskopos Edvar'],
+ ['Kızıl Örsçü Borr','Cüruf Ana Hekla','Pas Şövalyesi Tolvar','Erimiş Gelin Asta','Körük Devi Ymar','Çekiç Kardeşler','Dökme Melek Lilja','Ocak Bekçisi Eskil'],
+ ['Kemik Korist Ruven','Çan Kulesi Hayaleti','Mezmurcu Selwyn','Haç Taşıyan Sitra','Kül Ayini Ustası','Kemik Org Çalan','Son Vaiz Hilmar','Piskoposun Gölgesi']];
 const LD_ARCH={
  halka:{n:'Ateş Halkası',ic:'ring',d:'Etrafına aralıklı ateş halkaları çizer; açık bıraktığı tek boşluğu bul.'},
  cagri:{n:'Mühür Totemleri',ic:'totem',d:'Totemleri yaşadıkça dokunulmazdır; önce totemleri yık.'},

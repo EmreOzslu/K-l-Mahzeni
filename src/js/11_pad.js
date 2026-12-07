@@ -28,6 +28,7 @@ function updatePad(dt){const g=padGet();if(!g){if(PAD.active){PAD.active=false;I
  const dz=v=>Math.abs(v)<.16?0:v;const lx=dz(g.axes[0]||0),ly=dz(g.axes[1]||0),rx=dz(g.axes[2]||0),ry=dz(g.axes[3]||0);
  if(!PAD.active&&(lx||ly||g.buttons.some(b=>b&&b.pressed))){PAD.active=true;if(!PAD.glyph)setPadGlyphs(true);}
  if(vcurStep(g,B,dt,lx,ly,rx,ry)){PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
+ if(drwPad32(B,down,lx,ly,dt)){PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
  const menu=MODE!=='play'||PANEL||P.dead||BOON_OPEN||!!padOverlay();
  if(menu){INP.pad=null;for(let i=0;i<5;i++)INP.hold[i]=false;
   if(!PFE||!document.body.contains(PFE)){const L=focusables();if(L.length)padMark(L[0]);}
@@ -37,7 +38,7 @@ function updatePad(dt){const g=padGet();if(!g){if(PAD.active){PAD.active=false;I
   if(PANEL){const fi=PFE&&PFE.dataset&&PFE.dataset.i!=null?P.inv[+PFE.dataset.i]:null;if(down(2)&&PANEL==='inv'){if(fi)quickAct(fi);else smartEquip();}if(down(3)&&PANEL==='inv'){if(fi&&!fi.lock){P.gold+=itemValue(fi);P.inv.splice(P.inv.indexOf(fi),1);SEL=null;sfx('gold');renderPanel();}else sellJunk();}
    if(down(4)||down(5)){const d=down(5)?1:-1;if(PANEL==='inv'){const ks=ITABS.map(x=>x[0]);ITAB=ks[(ks.indexOf(ITAB)+d+ks.length)%ks.length];}else{const tb=$$('#pTabs [data-tab]');if(tb.length){const i=tb.findIndex(b=>b.classList.contains('on'));PTAB=tb[(i+d+tb.length)%tb.length].dataset.tab;}}SEL=null;sfx('ui_tab');renderPanel();PAD.focus=-1;}
    if((down(6)||down(7))&&PANEL!=='npc'){const L=['inv','skills','pas'];const i=L.indexOf(PANEL);const n=L[(i+(down(7)?1:-1)+L.length)%L.length];SEL=null;PTAB=null;openPanel(n);PAD.focus=-1;}}
-  if(down(0))padClick();if(down(1)){if(padOverlay())padBack();else if(PANEL)closePanel();}if(down(9))PANEL==='inv'?closePanel():(PANEL?closePanel():togglePanel('inv'));
+  if(down(0))padClick();if(down(1)){if(padOverlay())padBack();else if(PANEL)closePanel();}if(down(9)&&PANEL)closePanel();
   PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
  PAD.focus=-1;if(PFE){PFE.classList.remove('pfoc');PFE=null;}padBar(null);
  if(down(2)&&$('#upq').classList.contains('on')&&!INP.hold[1]){}
@@ -49,7 +50,7 @@ function updatePad(dt){const g=padGet();if(!g){if(PAD.active){PAD.active=false;I
  INP.hold[0]=PAD.cross;INP.hold[1]=B(2);INP.hold[2]=B(3);INP.hold[3]=B(5);INP.hold[4]=B(7);
  if(down(1)){if(P.riding)dismount();else doRoll();}if(down(4))flask(0);if(down(6))flask(1);
  if(down(12)&&near)near.act();if(down(13))townPortal();if(down(15))toggleMount();if(PAD.rel14&&typeof saRing==='function')saRing();
- padStart(B(9));if(down(8))togglePanel('pas');if(down(17))togglePanel('skills');if(PAD.rel10){SET.filt=SET.filt?0:2;msg(SET.filt?'Etiketler: Nadir+':'Etiketler: hepsi');}if(down(11)&&typeof castSpear==='function')castSpear();
+ padStart(B(9));if(down(8))drwPadOpen32();if(down(17))togglePanel('skills');if(PAD.rel10){SET.filt=SET.filt?0:2;msg(SET.filt?'Etiketler: Nadir+':'Etiketler: hepsi');}if(down(11)&&typeof castSpear==='function')castSpear();
  PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));}
 
 // ---- sanal imleç: L3 ya da d-pad sol 3 sn basılı tut → aç/kapa ----

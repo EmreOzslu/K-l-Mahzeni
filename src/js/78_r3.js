@@ -40,12 +40,12 @@ function echoMsg8(){let boss=null,elite=null;for(const e of Z.enemies){if(e.dead
    const h=new THREE.Mesh(new THREE.ConeGeometry(.28,.9,10,1,true),new THREE.MeshBasicMaterial({color:0x4aa8ff,transparent:true,opacity:.25,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));h.position.y=.6;g.add(h);g.position.set(q.x,0,q.z);Z.group.add(g);
    const o={kind:'echo8',x:q.x,z:q.z,r:1.5,label:'✧ Yankı ruhu',g,act:function(){if(this.used)return;this.used=true;g.visible=false;llPush(`✧ <b>${esc(e.u)}</b> (${esc((CLASSES[e.c]||{}).n||'')} · Sv ${e.l}): “${esc(e.m)}”`);gainXp(Math.round(xpNeed(P.lvl)*.02));sfx('click');}};Z.inter.push(o);XTICK7.push(dt=>{m.position.y=1.1+Math.sin(performance.now()/500+q.x)*.12;});}
   llPush(`✧ Bu katta ${L.length} yankı ruhu var`);}catch(e){}},1600);return r;};}
-/* ---- 5) GÖREV ZİNCİRLERİ: Demirci Ruşen ve Kâhya Nedim · her adım bir seçim, seçimin kalıcı sonucu var ---- */
+/* ---- 5) GÖREV ZİNCİRLERİ: Demirci Garrod ve Kâhya Nedim · her adım bir seçim, seçimin kalıcı sonucu var ---- */
 const QC8={
- smith:{n:'Demirci Ruşen',s:[
+ smith:{n:'Demirci Garrod',s:[
   {t:'Paslı Örs',d:'“Babamın örsü çatladı. 40 yaratık kes, kanlarıyla dövülmüş demir lazım.”',goal:{kills:40},a:['Örsü onar','Kalıcı +%4 artırılmış zırh',{armP:4}],b:['Hurdaya sat','+400 altın',{gold:400}]},
   {t:'Kor Kömürü',d:'“Ocak sönüyor. İki kat daha derine in, kor kömürü getir.”',goal:{floors:2},a:['Ocağa ver','Kalıcı +%5 ateş hasarı',{fireP:5}],b:['Kendine sakla','+%5 ateş direnci ve 250 altın',{fireRes:5,gold:250}]},
-  {t:'Ustanın Mührü',d:'“Bir elit ya da şampiyon devir. Mührünü bana getir.”',goal:{elite:1},a:['Ruşen\'e öğret','Kalıcı +%6 fiziksel hasar',{physP:6}],b:['Mührü kendin tak','Kalıcı +%2 kritik şansı',{crit:2}]}]},
+  {t:'Ustanın Mührü',d:'“Bir elit ya da şampiyon devir. Mührünü bana getir.”',goal:{elite:1},a:['Garrod\'a öğret','Kalıcı +%6 fiziksel hasar',{physP:6}],b:['Mührü kendin tak','Kalıcı +%2 kritik şansı',{crit:2}]}]},
  kahya:{n:'Kâhya Nedim',s:[
   {t:'Eski Defter',d:'“Önceki efendinin defteri iki kat aşağıda kaldı. Bul, ama okuma.”',goal:{floors:2},a:['Defteri yak','Kalıcı +%5 tecrübe',{xpP8:5}],b:['Defteri sat','+600 altın',{gold:600}]},
   {t:'Kayıp Kâtip',d:'“Kâtibim bir boss\'un inine sürüklendi. O boss\'u devir.”',goal:{boss:1},a:['Kâtibi kurtar','Kalıcı +%4 can',{lifeP:4}],b:['Ödülü al','1 efsanevi eşya',{leg:1}]},

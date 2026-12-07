@@ -1,9 +1,9 @@
 /* ===== 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) ===== */
 const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,grace:0,need:20,upT:0,pb0:null};
 /* 1) 90/120 Hz ekranlarda oyunu 60'a sabitle: gereksiz işi kes, ısınma/kısma olmasın */
-{const _lp=loop;loop=function(now){const I=1000/(SET.bat?30:60);if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
+{const _lp=loop;loop=function(now){const I=1000/(SET.bat?30:(FGOV.hz||60));/* FGOV.hz: 64_hz yüksek yenilemede 90/120 */if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
  if(now<FGOV.next-3){requestAnimationFrame(loop);return;}FGOV.next=Math.max(FGOV.next+I,now+I*.75);
- if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;if(d<120)FGOV.ema+=(d-FGOV.ema)*.08;}FGOV.last=now;return _lp(now);};}
+ if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;if(d<400)FGOV.ema+=(Math.min(d,120)-FGOV.ema)*.08;/* çok yavaş kareler de sayılır (eskiden 120+ ms hiç sayılmıyordu → ağır yükte yönetici kör kalıyordu); 400+ ms sekme/yükleme takılmasıdır */}FGOV.last=now;return _lp(now);};}
 /* 2) eski çakışan çözünürlük ayarlayıcıyı devre dışı bırak — tek yönetici */
 try{drsTick=function(){};}catch(e){}
 const FG_PR=[1,.9,.85,.75,.65,.55];/* lv2+: bloom kapalı (en pahalı GPU işi) */

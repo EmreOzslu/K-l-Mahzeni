@@ -1,6 +1,6 @@
 /* ================= ALFA ETİKETİ + 100 YENİ PROP (Poly Haven CC0, GitHub aynası) — temaya göre kümelenmiş yerleşim ================= */
 const P2L=()=>MID||document.body.classList.contains("mob")||!!window.IS_APK;
-(function(){const t=document.createElement('div');t.id='alfa';t.textContent='ALFA SÜRÜMÜ · v'+(typeof KMVER!=='undefined'?KMVER:'');document.body.appendChild(t);
+(function(){const t=document.createElement('div');t.id='alfa';t.textContent=(typeof KMLBL!=='undefined'?KMLBL:'').toLocaleUpperCase('tr-TR');document.body.appendChild(t);
  const fit=()=>{const m=document.getElementById('mmw')||document.getElementById('mm');if(!m)return;const r=m.getBoundingClientRect();if(!r.width){t.style.display='none';return;}t.style.display='block';t.style.left=(r.left+r.width/2)+'px';t.style.top=Math.max(2,r.top-14)+'px';};setInterval(fit,1000);addEventListener('resize',fit);setTimeout(fit,300);})();
 /* [ad, yükseklik(m), yerleşim]  floor=zemin · wall=duvara yaslı · trophy=duvarda asılı · flat=zemine yatık */
 const DR2={

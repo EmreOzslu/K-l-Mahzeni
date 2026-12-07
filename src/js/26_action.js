@@ -31,9 +31,9 @@ function saCast(i){if(!P||P.dead||!Z||Z.kind==='town'){if(Z&&Z.kind==='town')msg
  /* yön: en yakın düşmana dön */let b=null,bd=10;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
  try{SA_ARCH[m.arch](m);}catch(e){console.warn(e);}bigMsg(m.n,'#'+m.c.toString(16).padStart(6,'0'));try{stat('super');}catch(x){}rumble&&rumble(.6,.5,160);saUI();}
 function saUI(){if(!SAEL){SAEL=document.createElement('div');SAEL.id='sabar';document.body.appendChild(SAEL);SAEL.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sa]');if(b){e.preventDefault();e.stopPropagation();saCast(+b.dataset.sa);}});}
- const L=saList(),show=P&&Z&&Z.kind!=='town'&&MODE==='play'&&!PANEL&&!BOON_OPEN&&!(P.dead)&&!(typeof padOverlay==='function'&&padOverlay());SAEL.style.display=show?'flex':'none';if(!show)return;const sig=P.cls+L.map((m,i)=>Math.ceil(SACD[i]||0)).join(',');if(SAEL.dataset.s===sig)return;SAEL.dataset.s=sig;
+ const L=saList(),show=P&&Z&&Z.kind!=='town'&&MODE==='play'&&!PANEL&&!BOON_OPEN&&!(P.dead)&&!(typeof padOverlay==='function'&&padOverlay());if(SAEL._sh!==show){SAEL._sh=show;SAEL.style.display=show?'flex':'none';}if(!show)return;let sig=P.cls+L.length;for(let i=0;i<L.length;i++)sig+=','+Math.ceil(SACD[i]||0);if(SAEL.dataset.s===sig)return;SAEL.dataset.s=sig;
  SAEL.innerHTML=L.map((m,i)=>{const cd=SACD[i]||0;const col='#'+m.c.toString(16).padStart(6,'0');return`<button data-sa="${i}" class="${cd>0?'cd':''}" style="--c:${col}" title="${m.n}"><i>${m.ic}</i><b>${cd>0?Math.ceil(cd):['5','6','7','8','9'][i]}</b></button>`;}).join('');}
-XTICK.push(dt=>{let ch=false;for(const k in SACD)if(SACD[k]>0){SACD[k]-=dt;ch=true;}saUI();});
+let SAT26=0;XTICK.push(dt=>{for(const k in SACD)if(SACD[k]>0)SACD[k]-=dt;/* 60 FPS: çubuk saniyede 10 kez yeterli (sayaç tam saniye gösterir) */SAT26-=dt;if(SAT26>0)return;SAT26=.1;saUI();});
 setInterval(()=>saUI(),400);
 addEventListener('keydown',e=>{if(e.repeat||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;const i={Digit5:0,Digit6:1,Digit7:2,Digit8:3,Digit9:4}[e.code];if(i!=null&&MODE==='play'&&!PANEL)saCast(i);});
 /* kol: D-pad SOL (kısa bas-bırak) → süper halka. Halka açıkken ✕/○/□/△/R1 hareket seçer.

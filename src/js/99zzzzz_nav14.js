@@ -24,10 +24,10 @@ XTICK.push(dt=>{if(!P||typeof camera==='undefined')return;const it=NAV14.items;f
  if(a.pts.visible){const L=Math.min(d-1.5,22),ux=dx/d,uz=dz/d,p=a.pos,N=a.N,t0=a.ph*.35;for(let i=0;i<N;i++){const f=((i/N)+t0)%1,m=f*L;p[i*3]=P.x+ux*m;p[i*3+1]=.18+.12*Math.sin(a.ph*5+i);p[i*3+2]=P.z+uz*m;}a.pts.geometry.attributes.position.needsUpdate=true;}}});
 /* E2 · NPC başlıkları: yalnız kahraman gövdesi almayan (kalabalık/işçi/sığınmacı) insanlar; tek mesh = 1 çizim çağrısı */
 const HAT14={cap:new THREE.SphereGeometry(1,10,6,0,6.2832,0,1.45),wide:new THREE.ConeGeometry(1,.55,10),hood:new THREE.SphereGeometry(1,10,8)};
-function hat14(r,o){if(!r||!r.head||r.hero||(o&&(o.hero||o.helm||o.hood)))return;const c=(o&&o.col)||0x5a4a3a,h=((c>>3)^(c>>9)^(c>>15))&255,hm=mkMat(h%2?0x4a3a28:[0x6a4a30,0x3a4a5a,0x5a3a3a,0x4a5a3a][h%4],{ds:1});if(r.mats)r.mats.push(hm);
+function hat14(r,o){if(!r||!r.head||r.hero||(o&&(o.hero||o.helm||o.hood)))return;/* düşmanlara değil (dus35 doğumu): kasket zombiyi mantar kafalı yapıyordu */if(typeof K35!=='undefined'&&K35.t!=null&&K35.t!=='halk35')return;const c=(o&&o.col)||0x5a4a3a,h=((c>>3)^(c>>9)^(c>>15))&255,hm=mkMat(h%2?0x4a3a28:[0x6a4a30,0x3a4a5a,0x5a3a3a,0x4a5a3a][h%4],{ds:1});if(r.mats)r.mats.push(hm);
  const cl=o&&o.cloak;let m;
  if(cl){m=new THREE.Mesh(HAT14.hood,hm);m.scale.set(.235,.22,.24);m.position.set(0,.05,-.03);}      /* kukuleta (sığınmacı/seyis) */
- else if(h%5===0){m=new THREE.Mesh(HAT14.wide,hm);m.scale.set(.34,.3,.34);m.position.set(0,.2,0);}   /* geniş şapka (tüccar) */
- else{m=new THREE.Mesh(HAT14.cap,hm);m.scale.set(.215,.2,.22);m.position.set(0,.1,0);}                 /* işçi kasketi / bere */
+ else if(h%5===0){m=new THREE.Mesh(HAT14.wide,hm);m.scale.set(.32,.28,.32);m.position.set(0,.16,0);}   /* geniş şapka (tüccar) */
+ else{m=new THREE.Mesh(HAT14.cap,hm);m.scale.set(.188,.17,.195);m.position.set(0,.045,-.012);/* kafaya oturur (eskisi .1 yukarıda, kafadan geniş: mantar) */}                 /* işçi kasketi / bere */
  r.head.add(m);}
 {const _br=buildRig;buildRig=function(o){const r=_br.apply(this,arguments);try{if(!LOW&&o&&o.rig==='hum'&&!o.hero&&!o.cls&&r&&!r.hero)hat14(r,o);}catch(e){}return r;};}
