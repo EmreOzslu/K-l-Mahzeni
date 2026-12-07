@@ -60,3 +60,25 @@ function blobs99(dt){if(typeof FPS17==='undefined')return;if(BL99.z!==Z||(BL99.t
   bl.updateWorldMatrix(true,false);if(!pool){const k=bl.geometry.uuid+'|'+bl.material.uuid;pool=BAR17.P.get(k)||barPool17(bl.geometry,bl.material,bl.renderOrder,64);}
   if(pool.count>=pool.instanceMatrix.count)pool=barPool17(bl.geometry,bl.material,bl.renderOrder,pool.count+1);pool.setMatrixAt(pool.count++,bl.matrixWorld);pool.visible=true;pool.instanceMatrix.needsUpdate=true;}}
 if(typeof bars17==='function'){const _b=bars17;bars17=function(){const r=_b.apply(this,arguments);try{blobs99();}catch(e){if(!BAR17.e99){BAR17.e99=1;console.warn('blobs99',e);}}return r;};}
+/* ---------- V6-06 · Katmanlı giysi: dış katman yay zinciri ----------
+   Pelerin iki kemikli (r.cape99: omuz + orta menteşe), etek tek kemikli (r.skirt99), asılı aksesuarlar (kemer/kalça soketleri) sönümlü yay.
+   Girdi: kökün dünya hızı (ileri/yan bileşen), dönüş hızı, adım fazı ve hafif rüzgâr. Pelerin bacağın içine girmesin diye öne en çok .06 rad.
+   LOW'da ve 16 m ötesinde sabit (yaylar dinlenme pozuna döner). Tahsis yok. */
+const CL99={T:0};
+function spr99(st,k,t,K,C,dt){const v=k+'v',w=st[v]||0;st[v]=w+((t-st[k])*K-w*C)*dt;st[k]+=st[v]*dt;}
+function cloth99(r,dt,s){dt=Math.min(dt,.05);const e=r.root.matrixWorld.elements,y=r.yaw.matrixWorld.elements;
+ let st=r.cl99s;if(!st)st=r.cl99s={px:e[12],pz:e[14],yw:Math.atan2(y[8],y[10]),a1:0,a2:0,az:0,sk:0,skz:0,sx:0,sz:0,f:0,sd:0};
+ const vx=(e[12]-st.px)/dt,vz=(e[14]-st.pz)/dt;st.px=e[12];st.pz=e[14];const yw=Math.atan2(y[8],y[10]),yr=angDiff(yw,st.yw)/dt;st.yw=yw;
+ const fx=y[8],fz=y[10],fl=Math.hypot(fx,fz)||1;let f=(vx*fx+vz*fz)/fl,sd=(vx*fz-vz*fx)/fl;if(Math.abs(f)>12||Math.abs(sd)>12){f=0;sd=0;}/* ışınlanma */
+ st.f+=(f-st.f)*Math.min(1,dt*8);st.sd+=(sd-st.sd)*Math.min(1,dt*8);f=st.f;sd=st.sd;
+ const T=CL99.T,ph=r.ph||0,wd=(.035+.025*Math.sin(T*.7+ph))*(1+Math.sin(T*2.3+ph*1.7)*.4),bob=Math.sin(ph*2)*Math.min(1,Math.abs(f)/2.4);
+ const tz=clamp(-yr*.1-sd*.12,-.45,.45);
+ if(r.cape99){const t1=clamp(f*.12,-.06,.6)+wd+bob*.04,t2=clamp(f*.06,0,.35)+(t1-st.a1)*.6+wd*1.2;spr99(st,'a1',t1,42,7.5,dt);spr99(st,'a2',t2,34,6,dt);spr99(st,'az',tz,30,6,dt);
+  st.a1=clamp(st.a1,-.06,1);st.a2=clamp(st.a2,-.2,.8);const[c1,c2]=r.cape99;c1.rotation.x=.04+st.a1;c1.rotation.z=st.az;c2.rotation.x=st.a2;c2.rotation.z=st.az*.6;}
+ if(r.skirt99){const L=r.skirt99.userData.long99?1:.6,ts=clamp(f*.05,-.04,.16)*L+bob*.025*L;spr99(st,'sk',ts,48,8,dt);spr99(st,'skz',tz*.3*L,40,7,dt);r.skirt99.rotation.x=clamp(st.sk,-.08,.2);r.skirt99.rotation.z=st.skz;}
+ const S=r.sock99;if(S){const tx=clamp(f*.1,-.1,.35)+bob*.1,tzz=tz*.8+Math.cos(ph*2)*.1*Math.min(1,Math.abs(f)/2.4);spr99(st,'sx',tx,26,4,dt);spr99(st,'sz',tzz,26,4,dt);
+  for(const k of ['kemerSol','kemerSag','kalcaSol','kalcaSag']){const g=S[k];if(!g)continue;g.rotation.x=st.sx*(k[0]==='k'&&k[1]==='a'?1:.7);g.rotation.z=st.sz;}}}
+XTICK.push(dt=>{CL99.T+=dt;});
+{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);if(!r||!dt||!r.b99||LOW||r.lod99||!r.root.visible||!(r.cape99||r.skirt99||r.sock99))return res;
+ try{const me=typeof P!=='undefined'&&P&&r===P.rig,e=r.root.matrixWorld.elements;if(!me&&(!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16)){if(r.cl99s){r.cl99s=null;if(r.cape99){r.cape99[0].rotation.set(.04,0,0);r.cape99[1].rotation.set(0,0,0);}if(r.skirt99)r.skirt99.rotation.set(0,0,0);}return res;}
+  cloth99(r,dt,s);}catch(e){if(!CL99.err){CL99.err=1;console.warn('cloth99',e);}}return res;};}

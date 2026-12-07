@@ -28071,6 +28071,9 @@ const LIB99={
  /* pelerin: omuzdan aşağı, sırtta açık yay, etekte geniş; çift yüzlü malzemeyle çizilir */
  cape(len){const s=seg99()+2;return geo99('cp'+q99(len)+'|'+s,()=>loft99([[0,.2,.1,-.02],[-.06,.23,.12,-.03],[-len*.4,.25,.15,-.06],[-len*.8,.28,.18,-.08],[-len,.3,.2,-.09]],s,{arc:Math.PI*1.3,a0:Math.PI-Math.PI*.65,open:1}));},
  /* kemer: bele oturan bant (tokası ayrı küçük parça) */
+ /* iki kemikli pelerin: üst yarı (omuz → %45) ve alt yarı ayrı gruplarda salınır (V6-06); alt yarı kendi menteşesinde (z −.0625) başlar */
+ cape2(len){const s=seg99()+2,sp=-len*.45,cz=-.0625;return [geo99('cpa'+q99(len)+'|'+s,()=>loft99([[0,.2,.1,-.02],[-.06,.23,.12,-.03],[-len*.4,.25,.15,-.06],[sp,.254,.154,cz]],s,{arc:Math.PI*1.3,a0:Math.PI-Math.PI*.65,open:1})),
+  geo99('cpb'+q99(len)+'|'+s,()=>loft99([[0,.254,.154,0],[-len*.8-sp,.28,.18,-.08-cz],[-len-sp,.3,.2,-.09-cz]],s,{arc:Math.PI*1.3,a0:Math.PI-Math.PI*.65,open:1}))];},
  belt(w){const s=seg99()+2;return geo99('bt'+q99(w)+'|'+s,()=>loft99([[.03,.166*w,.116,.008],[0,.17*w,.12,.008],[-.03,.168*w,.118,.008]],s,{open:1}));},
  kukuleta(){const s=seg99()+2;return geo99('kk|'+s,()=>loft99([[-.15,.11,.1,-.02],[-.1,.104,.12,-.01,.6,1.15],[-.04,.096,.124,-.008,.55,1.18],[.03,.094,.122,-.01,.6,1.16],[.09,.086,.112,-.018,.8,1.12],[.13,.06,.082,-.024],[.15,.02,.03,-.03],[.155,.002,.002,-.03]],s,{open:1}));}
 };
@@ -28110,18 +28113,20 @@ function body99(r,o){
  const bm=mat99(r,m=>o.beltC!=null&&m.color&&m.color.getHex()===o.beltC)||D;part99(LIB99.belt(w),bm,r.chest,0,.115,0);
  /* tunik/elbise: kadınlarda ve cübbelilerde uzun, işçide kısa; bekçide zırh eteği */
  const long=fem||o.hood!=null&&k%2===0,len=long?.66:(hint.kind==='guard'||o.helm!=null?.34:.3);
- part99(LIB99.skirt(w*(fem?1.06:1),len,long?.07:.035),long?M:(o.helm!=null?(pads||M):M),r.hips,0,.1,0).userData.cl99=1;
+ /* etek kendi menteşesinde (V6-06: yürüyüşte geriden gelir, dönüşte savrulur) */const skG=new THREE.Group();skG.position.set(0,.1,0);r.hips.add(skG);r.skirt99=skG;skG.userData.long99=long?1:0;
+ part99(LIB99.skirt(w*(fem?1.06:1),len,long?.07:.035),long?M:(o.helm!=null?(pads||M):M),skG).userData.cl99=1;
  /* baş: kafatası, burun, kulak; gözler kaş kemerinin altında; saç/sakal koyu malzemeyle */
  part99(LIB99.head(fem),S,r.head);part99(LIB99.neck(),S,r.chest);
  const eyeG=geo99('ey',()=>loft99([[.007,.002,.002],[.004,.011,.006],[-.004,.011,.006],[-.007,.002,.002]],6));
  /* gözler kendi grubunda: fps17 ikisini o gruba bağlı tek ağa birleştirir (1 çağrı); grup ölçeklenince göz kırpar (V6-05) */const eg=new THREE.Group();eg.position.set(0,.017,.082);r.head.add(eg);r.eyes99=eg;r.eyeM99=E;part99(eyeG,E,eg,-.031,0,0);part99(eyeG,E,eg,.031,0,0);
  const capped=o.helm!=null||o.hood!=null||o.crown;
- if(!capped&&k%5!==0)part99(LIB99.head(fem,fem?2:1),D,r.head);
+ if(!capped&&(fem||k%5!==0))part99(LIB99.head(fem,fem?2:1),D,r.head);/* kadınlar her zaman saçlı; erkeklerde %20 kel */
  if(!fem&&k%3===0&&o.helm==null)part99(LIB99.head(fem,3),D,r.head);
  if(o.hood!=null)part99(LIB99.kukuleta(),hood||M,r.head,0,-.005,0);
  if(o.helm!=null){const hm=helm||M;part99(LIB99.head(fem,4),hm,r.head);const n=geo99('hn',()=>loft99([[.03,.006,.004],[-.035,.007,.005],[-.05,.003,.003]],5));part99(n,hm,r.head,0,.035,.112);}
  if(o.crown){const cm=mat99(r,m=>m.color&&m.color.getHex()===0xd4a030);if(cm)part99(geo99('cr|'+seg99(),()=>loft99([[.0,.084,.104,-.008],[.03,.088,.108,-.008]],seg99()+2,{open:1})),cm,r.head,0,.1,0);}
- if(o.cloak!=null)part99(LIB99.cape(.98),cloak||M,r.chest,0,.56,-.01).userData.cl99=1;
+ if(o.cloak!=null){/* pelerin: iki kemikli yay zinciri (omuz menteşesi + orta menteşe) */const cm=cloak||M,CL=.98,[ga,gb]=LIB99.cape2(CL);const c1=new THREE.Group();c1.position.set(0,.56,-.01);r.chest.add(c1);part99(ga,cm,c1).userData.cl99=1;
+  const c2=new THREE.Group();c2.position.set(0,-CL*.45,-.0625);c1.add(c2);part99(gb,cm,c2).userData.cl99=1;r.cape99=[c1,c2];}
  if(o.pads!=null){/* omuzluk: omuz başını saran kavisli plaka (dışa açık yay), iki kat */const pm=pads||M,g=geo99('pd|'+seg99(),()=>loft99([[.045,.02,.02],[.03,.06,.058],[0,.074,.07],[-.05,.078,.074],[-.085,.074,.07]],Math.max(8,seg99()),{arc:Math.PI*1.35,a0:Math.PI/2-Math.PI*.675,open:1}));
   const L=part99(g,pm,r.armL,0,.0,0);L.rotation.y=Math.PI;part99(g,pm,r.armR,0,.0,0);}
  /* kollar: omuz → dirsek (.29) → bilek (.25) → el */
@@ -28233,6 +28238,28 @@ function blobs99(dt){if(typeof FPS17==='undefined')return;if(BL99.z!==Z||(BL99.t
   bl.updateWorldMatrix(true,false);if(!pool){const k=bl.geometry.uuid+'|'+bl.material.uuid;pool=BAR17.P.get(k)||barPool17(bl.geometry,bl.material,bl.renderOrder,64);}
   if(pool.count>=pool.instanceMatrix.count)pool=barPool17(bl.geometry,bl.material,bl.renderOrder,pool.count+1);pool.setMatrixAt(pool.count++,bl.matrixWorld);pool.visible=true;pool.instanceMatrix.needsUpdate=true;}}
 if(typeof bars17==='function'){const _b=bars17;bars17=function(){const r=_b.apply(this,arguments);try{blobs99();}catch(e){if(!BAR17.e99){BAR17.e99=1;console.warn('blobs99',e);}}return r;};}
+/* ---------- V6-06 · Katmanlı giysi: dış katman yay zinciri ----------
+   Pelerin iki kemikli (r.cape99: omuz + orta menteşe), etek tek kemikli (r.skirt99), asılı aksesuarlar (kemer/kalça soketleri) sönümlü yay.
+   Girdi: kökün dünya hızı (ileri/yan bileşen), dönüş hızı, adım fazı ve hafif rüzgâr. Pelerin bacağın içine girmesin diye öne en çok .06 rad.
+   LOW'da ve 16 m ötesinde sabit (yaylar dinlenme pozuna döner). Tahsis yok. */
+const CL99={T:0};
+function spr99(st,k,t,K,C,dt){const v=k+'v',w=st[v]||0;st[v]=w+((t-st[k])*K-w*C)*dt;st[k]+=st[v]*dt;}
+function cloth99(r,dt,s){dt=Math.min(dt,.05);const e=r.root.matrixWorld.elements,y=r.yaw.matrixWorld.elements;
+ let st=r.cl99s;if(!st)st=r.cl99s={px:e[12],pz:e[14],yw:Math.atan2(y[8],y[10]),a1:0,a2:0,az:0,sk:0,skz:0,sx:0,sz:0,f:0,sd:0};
+ const vx=(e[12]-st.px)/dt,vz=(e[14]-st.pz)/dt;st.px=e[12];st.pz=e[14];const yw=Math.atan2(y[8],y[10]),yr=angDiff(yw,st.yw)/dt;st.yw=yw;
+ const fx=y[8],fz=y[10],fl=Math.hypot(fx,fz)||1;let f=(vx*fx+vz*fz)/fl,sd=(vx*fz-vz*fx)/fl;if(Math.abs(f)>12||Math.abs(sd)>12){f=0;sd=0;}/* ışınlanma */
+ st.f+=(f-st.f)*Math.min(1,dt*8);st.sd+=(sd-st.sd)*Math.min(1,dt*8);f=st.f;sd=st.sd;
+ const T=CL99.T,ph=r.ph||0,wd=(.035+.025*Math.sin(T*.7+ph))*(1+Math.sin(T*2.3+ph*1.7)*.4),bob=Math.sin(ph*2)*Math.min(1,Math.abs(f)/2.4);
+ const tz=clamp(-yr*.1-sd*.12,-.45,.45);
+ if(r.cape99){const t1=clamp(f*.12,-.06,.6)+wd+bob*.04,t2=clamp(f*.06,0,.35)+(t1-st.a1)*.6+wd*1.2;spr99(st,'a1',t1,42,7.5,dt);spr99(st,'a2',t2,34,6,dt);spr99(st,'az',tz,30,6,dt);
+  st.a1=clamp(st.a1,-.06,1);st.a2=clamp(st.a2,-.2,.8);const[c1,c2]=r.cape99;c1.rotation.x=.04+st.a1;c1.rotation.z=st.az;c2.rotation.x=st.a2;c2.rotation.z=st.az*.6;}
+ if(r.skirt99){const L=r.skirt99.userData.long99?1:.6,ts=clamp(f*.05,-.04,.16)*L+bob*.025*L;spr99(st,'sk',ts,48,8,dt);spr99(st,'skz',tz*.3*L,40,7,dt);r.skirt99.rotation.x=clamp(st.sk,-.08,.2);r.skirt99.rotation.z=st.skz;}
+ const S=r.sock99;if(S){const tx=clamp(f*.1,-.1,.35)+bob*.1,tzz=tz*.8+Math.cos(ph*2)*.1*Math.min(1,Math.abs(f)/2.4);spr99(st,'sx',tx,26,4,dt);spr99(st,'sz',tzz,26,4,dt);
+  for(const k of ['kemerSol','kemerSag','kalcaSol','kalcaSag']){const g=S[k];if(!g)continue;g.rotation.x=st.sx*(k[0]==='k'&&k[1]==='a'?1:.7);g.rotation.z=st.sz;}}}
+XTICK.push(dt=>{CL99.T+=dt;});
+{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);if(!r||!dt||!r.b99||LOW||r.lod99||!r.root.visible||!(r.cape99||r.skirt99||r.sock99))return res;
+ try{const me=typeof P!=='undefined'&&P&&r===P.rig,e=r.root.matrixWorld.elements;if(!me&&(!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16)){if(r.cl99s){r.cl99s=null;if(r.cape99){r.cape99[0].rotation.set(.04,0,0);r.cape99[1].rotation.set(0,0,0);}if(r.skirt99)r.skirt99.rotation.set(0,0,0);}return res;}
+  cloth99(r,dt,s);}catch(e){if(!CL99.err){CL99.err=1;console.warn('cloth99',e);}}return res;};}
 
 /* ================= V6-07 · Aksesuar bağlantı noktaları (soket) ve donatı =================
    Anayasa adım 3: kın, fener, kese, heybe, rulo, sadak bir BAĞLANTI NOKTASINDAN asılır; havada ya da gövdeye saplı durmaz.

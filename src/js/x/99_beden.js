@@ -82,6 +82,9 @@ const LIB99={
  /* pelerin: omuzdan aşağı, sırtta açık yay, etekte geniş; çift yüzlü malzemeyle çizilir */
  cape(len){const s=seg99()+2;return geo99('cp'+q99(len)+'|'+s,()=>loft99([[0,.2,.1,-.02],[-.06,.23,.12,-.03],[-len*.4,.25,.15,-.06],[-len*.8,.28,.18,-.08],[-len,.3,.2,-.09]],s,{arc:Math.PI*1.3,a0:Math.PI-Math.PI*.65,open:1}));},
  /* kemer: bele oturan bant (tokası ayrı küçük parça) */
+ /* iki kemikli pelerin: üst yarı (omuz → %45) ve alt yarı ayrı gruplarda salınır (V6-06); alt yarı kendi menteşesinde (z −.0625) başlar */
+ cape2(len){const s=seg99()+2,sp=-len*.45,cz=-.0625;return [geo99('cpa'+q99(len)+'|'+s,()=>loft99([[0,.2,.1,-.02],[-.06,.23,.12,-.03],[-len*.4,.25,.15,-.06],[sp,.254,.154,cz]],s,{arc:Math.PI*1.3,a0:Math.PI-Math.PI*.65,open:1})),
+  geo99('cpb'+q99(len)+'|'+s,()=>loft99([[0,.254,.154,0],[-len*.8-sp,.28,.18,-.08-cz],[-len-sp,.3,.2,-.09-cz]],s,{arc:Math.PI*1.3,a0:Math.PI-Math.PI*.65,open:1}))];},
  belt(w){const s=seg99()+2;return geo99('bt'+q99(w)+'|'+s,()=>loft99([[.03,.166*w,.116,.008],[0,.17*w,.12,.008],[-.03,.168*w,.118,.008]],s,{open:1}));},
  kukuleta(){const s=seg99()+2;return geo99('kk|'+s,()=>loft99([[-.15,.11,.1,-.02],[-.1,.104,.12,-.01,.6,1.15],[-.04,.096,.124,-.008,.55,1.18],[.03,.094,.122,-.01,.6,1.16],[.09,.086,.112,-.018,.8,1.12],[.13,.06,.082,-.024],[.15,.02,.03,-.03],[.155,.002,.002,-.03]],s,{open:1}));}
 };
@@ -121,18 +124,20 @@ function body99(r,o){
  const bm=mat99(r,m=>o.beltC!=null&&m.color&&m.color.getHex()===o.beltC)||D;part99(LIB99.belt(w),bm,r.chest,0,.115,0);
  /* tunik/elbise: kadınlarda ve cübbelilerde uzun, işçide kısa; bekçide zırh eteği */
  const long=fem||o.hood!=null&&k%2===0,len=long?.66:(hint.kind==='guard'||o.helm!=null?.34:.3);
- part99(LIB99.skirt(w*(fem?1.06:1),len,long?.07:.035),long?M:(o.helm!=null?(pads||M):M),r.hips,0,.1,0).userData.cl99=1;
+ /* etek kendi menteşesinde (V6-06: yürüyüşte geriden gelir, dönüşte savrulur) */const skG=new THREE.Group();skG.position.set(0,.1,0);r.hips.add(skG);r.skirt99=skG;skG.userData.long99=long?1:0;
+ part99(LIB99.skirt(w*(fem?1.06:1),len,long?.07:.035),long?M:(o.helm!=null?(pads||M):M),skG).userData.cl99=1;
  /* baş: kafatası, burun, kulak; gözler kaş kemerinin altında; saç/sakal koyu malzemeyle */
  part99(LIB99.head(fem),S,r.head);part99(LIB99.neck(),S,r.chest);
  const eyeG=geo99('ey',()=>loft99([[.007,.002,.002],[.004,.011,.006],[-.004,.011,.006],[-.007,.002,.002]],6));
  /* gözler kendi grubunda: fps17 ikisini o gruba bağlı tek ağa birleştirir (1 çağrı); grup ölçeklenince göz kırpar (V6-05) */const eg=new THREE.Group();eg.position.set(0,.017,.082);r.head.add(eg);r.eyes99=eg;r.eyeM99=E;part99(eyeG,E,eg,-.031,0,0);part99(eyeG,E,eg,.031,0,0);
  const capped=o.helm!=null||o.hood!=null||o.crown;
- if(!capped&&k%5!==0)part99(LIB99.head(fem,fem?2:1),D,r.head);
+ if(!capped&&(fem||k%5!==0))part99(LIB99.head(fem,fem?2:1),D,r.head);/* kadınlar her zaman saçlı; erkeklerde %20 kel */
  if(!fem&&k%3===0&&o.helm==null)part99(LIB99.head(fem,3),D,r.head);
  if(o.hood!=null)part99(LIB99.kukuleta(),hood||M,r.head,0,-.005,0);
  if(o.helm!=null){const hm=helm||M;part99(LIB99.head(fem,4),hm,r.head);const n=geo99('hn',()=>loft99([[.03,.006,.004],[-.035,.007,.005],[-.05,.003,.003]],5));part99(n,hm,r.head,0,.035,.112);}
  if(o.crown){const cm=mat99(r,m=>m.color&&m.color.getHex()===0xd4a030);if(cm)part99(geo99('cr|'+seg99(),()=>loft99([[.0,.084,.104,-.008],[.03,.088,.108,-.008]],seg99()+2,{open:1})),cm,r.head,0,.1,0);}
- if(o.cloak!=null)part99(LIB99.cape(.98),cloak||M,r.chest,0,.56,-.01).userData.cl99=1;
+ if(o.cloak!=null){/* pelerin: iki kemikli yay zinciri (omuz menteşesi + orta menteşe) */const cm=cloak||M,CL=.98,[ga,gb]=LIB99.cape2(CL);const c1=new THREE.Group();c1.position.set(0,.56,-.01);r.chest.add(c1);part99(ga,cm,c1).userData.cl99=1;
+  const c2=new THREE.Group();c2.position.set(0,-CL*.45,-.0625);c1.add(c2);part99(gb,cm,c2).userData.cl99=1;r.cape99=[c1,c2];}
  if(o.pads!=null){/* omuzluk: omuz başını saran kavisli plaka (dışa açık yay), iki kat */const pm=pads||M,g=geo99('pd|'+seg99(),()=>loft99([[.045,.02,.02],[.03,.06,.058],[0,.074,.07],[-.05,.078,.074],[-.085,.074,.07]],Math.max(8,seg99()),{arc:Math.PI*1.35,a0:Math.PI/2-Math.PI*.675,open:1}));
   const L=part99(g,pm,r.armL,0,.0,0);L.rotation.y=Math.PI;part99(g,pm,r.armR,0,.0,0);}
  /* kollar: omuz → dirsek (.29) → bilek (.25) → el */
