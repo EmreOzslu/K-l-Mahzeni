@@ -1,0 +1,3 @@
+dal: claude/inspiring-hypatia-p0wtyi
+tarih: 2026-12-04
+modül: src/js/x/28_kayd.js

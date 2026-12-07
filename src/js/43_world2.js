@@ -5,7 +5,7 @@ addEventListener('keydown',e=>{if(MODE!=='play'||e.repeat)return;if(e.code==='Ke
 {let r3=0,r3t=0,r3d=0;XTICK.push(()=>{try{const g=padGet&&padGet();if(!g)return;const p=g.buttons[11]&&g.buttons[11].pressed;const n=performance.now();
  if(p&&!r3){r3t=n;r3d=0;}if(p&&!r3d&&n-r3t>600){r3d=1;togglePanel('set');rumble&&rumble(.3,.2,60);}if(!p&&r3&&!r3d){togglePanel('skills');}r3=p;}catch(e){}});}
 /* sabit tuş sinyalleri */
-setTimeout(()=>{try{if(typeof CMDS!=='undefined'){const b=CMDS.find(c=>c[1]==='Beceriler');if(b)b[2]='R3';if(!CMDS.some(c=>c[1]==='Ayarlar'))CMDS.push(['⚙','Ayarlar','R3 basılı',()=>togglePanel('set')]);}}catch(e){}},500);
+setTimeout(()=>{try{if(typeof CMDS!=='undefined'){const b=CMDS.find(c=>c[1]==='Beceriler');if(b)b[2]='R3';if(!CMDS.some(c=>c[1]==='Ayarlar'))CMDS.push(['⚙','Ayarlar','START kısa',()=>togglePanel('set')]);}}catch(e){}},500);
 SYSL.push(['🎮','Tuşlar','Klavye: K beceriler · P pasif ağaç · O ayarlar. Kol: R3 beceriler · R3 basılı ayarlar · SELECT pasif ağaç · START basılı komuta menüsü.',null]);
 /* --- çatlak dokusu (dallanan kırıklar) --- */
 let CRK=null;function crackTex(){if(CRK)return CRK;const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.lineCap='round';
@@ -55,11 +55,11 @@ function w5Dress(z){if(!z||z.w5||z.kind!=='dungeon'||!z.rooms)return;z.w5=1;cons
 {const _ef5=enterFloor;enterFloor=function(f,s){const b=Z;_ef5(f,s);if(Z!==b&&!LOW)try{w5Dress(Z);}catch(e){console.warn('w5',e);}};}
 /* --- ŞEHİR --- */
 const NPC2={
- murat:{n:'Fener Bekçisi Murat',col:0x2a3a4a,skin:0xb08060,lines:['Fenerleri ben yakarım, kül söndürür. Yirmi yıldır aynı kavga.','Gece portalın yanında bir gölge gördüm. Sana benziyordu… ama daha yorgun.','Turkuaz ışık mı? O fener değil evlat. Ona bakma.']},
- leman:{n:'Çamaşırcı Leman',col:0x6a4a5a,skin:0xc89a78,lines:['Çamaşırlar asla kurumuyor. Yağmur yok, ama her şey ıslak.','Kocam mahzene indi. Gömleğini hâlâ yıkıyorum, dönerse temiz olsun.','Ozan\'a güvenme. Ellerinde hep kurum vardı, örse dokunmadığı günlerde bile.']},
+ murat:{n:'Fener Bekçisi Mord',col:0x2a3a4a,skin:0xb08060,lines:['Fenerleri ben yakarım, kül söndürür. Yirmi yıldır aynı kavga.','Gece portalın yanında bir gölge gördüm. Sana benziyordu… ama daha yorgun.','Turkuaz ışık mı? O fener değil evlat. Ona bakma.']},
+ leman:{n:'Çamaşırcı Lenna',col:0x6a4a5a,skin:0xc89a78,lines:['Çamaşırlar asla kurumuyor. Yağmur yok, ama her şey ıslak.','Kocam mahzene indi. Gömleğini hâlâ yıkıyorum, dönerse temiz olsun.','Ozan\'a güvenme. Ellerinde hep kurum vardı, örse dokunmadığı günlerde bile.']},
  tavsan:{n:'Sokak Çocuğu Tavşan',col:0x5a4a2a,skin:0xd0a080,lines:['Bir altın ver, sana sırrı söyleyeyim: çatlak duvarlar parlar!','Fareler aşağıdan geliyor. Onlar da kaçıyor bence.','Büyüyünce senin gibi olacağım. Ya da… hiç büyümeyeceğim.']},
- kemal:{n:'Emekli Muhafız Kemal',col:0x4a4a40,skin:0xa87858,lines:['Ağır düşman yere vurmadan önce omzunu kaldırır. Gördüğün an çekil.','Şamanı ilk sen indir. Yoksa sürü bitmez.','Kırmızı fıçıların yanında savaşma. Ya da… tam onların yanında savaş.']},
- aras:{n:'Gezgin Ozan Aras',col:0x3a2a5a,skin:0xc8a080,lines:['Bir türkü yazıyorum: "Kül yağdı, kimse korkmadı…" Sonunu bulamadım.','Kemik Katedrali\'nde çanlar kendi kendine çalarmış. Ben buna şarkı derim.','Bana bir hikâye getir, sana bir şarkı vereyim. Adil değiş tokuş.']}};
+ kemal:{n:'Emekli Muhafız Kell',col:0x4a4a40,skin:0xa87858,lines:['Ağır düşman yere vurmadan önce omzunu kaldırır. Gördüğün an çekil.','Şamanı ilk sen indir. Yoksa sürü bitmez.','Kırmızı fıçıların yanında savaşma. Ya da… tam onların yanında savaş.']},
+ aras:{n:'Gezgin Ozan Aric',col:0x3a2a5a,skin:0xc8a080,lines:['Bir türkü yazıyorum: "Kül yağdı, kimse korkmadı…" Sonunu bulamadım.','Kemik Katedrali\'nde çanlar kendi kendine çalarmış. Ben buna şarkı derim.','Bana bir hikâye getir, sana bir şarkı vereyim. Adil değiş tokuş.']}};
 function w5Town(z){if(!z||z.w5t||z.kind!=='town')return;z.w5t=1;const lite=typeof P2L==='function'&&P2L();
  /* çatlak + su birikintisi + moloz */
  for(let i=0;i<(lite?25:45);i++){const x=R(4,42),y=R(4,36);if(!free(z,x,y))continue;decal(crackTex(),x,y,R(1,2.2),0xffffff,.6,9999);}

@@ -82,7 +82,7 @@ function netBuildRemote(r,m){const C=CLASSES[m.c];const L=C.look;let o;
  if(old){scene.remove(old.root);try{disposeRig(old);}catch(e){}}}
 function remReset(r){const B=r.rig&&r.rig.body,Y=r.rig&&r.rig.yaw;if(!B)return;B.rotation.x=0;B.rotation.z=0;B.scale.set(1,1,1);Y.position.set(0,0,0);r.rl=0;}
 function dropRemote(i){const r=NET.remote[i];if(!r)return;if(r.rig){scene.remove(r.rig.root);disposeRig(r.rig);}if(r.el)r.el.remove();delete NET.remote[i];}
-function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];const here=r.zk===zk;if(r.rig)r.rig.root.visible=here;if(r.el)r.el.style.display=here?'block':'none';if(!r.rig)continue;
+function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];const here=r.zk===zk;/* fps25: 30 m'den uzak iskelet çizilmez; DOM yalnız değişince */const far=here&&P&&Math.hypot(r.x-P.x,r.z-P.z)>30;if(r.rig&&r.rig.root.visible!==(here&&!far))r.rig.root.visible=here&&!far;{const _d=here&&!far?'block':'none';if(r.el&&r.el.style.display!==_d)r.el.style.display=_d;}if(!r.rig)continue;
   if(!here){if(r.rl>0||r.lay)remReset(r);r.lay=0;continue;}
   try{
   const ox=r.x,oz=r.z;const sn=snapAt(r);const tx=sn?sn.x:r.tx,tz=sn?sn.z:r.tz;
@@ -92,7 +92,7 @@ function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r
   if(r.wh)R.yaw.rotation.y+=dt*18;else R.yaw.rotation.y+=angDiff(r.vf||0,R.yaw.rotation.y)*Math.min(1,dt*16);
   if(r.la){r.lt=(r.lt||0)+dt/(r.ld||.45);if(r.lt>=1){r.la=null;r.lt=0;r.sk9=0;}}
   const ld=r.ld||.45;
-  if(r.dead){if(!r.lay){r.lay=1;r.la=null;}animRig(R,0,{spd:0,act:null,actT:0,actDur:1,hurt:0,T});R.body.rotation.x=lerp(R.body.rotation.x,-1.45,1-Math.exp(-dt*8));R.root.position.y=.05;r.el.style.opacity='.5';}
+  if(r.dead){if(!r.lay){r.lay=1;r.la=null;r.el.style.opacity='.5';}animRig(R,0,{spd:0,act:null,actT:0,actDur:1,hurt:0,T});R.body.rotation.x=lerp(R.body.rotation.x,-1.45,1-Math.exp(-dt*8));R.root.position.y=.05;}
   else{if(r.lay){r.lay=0;remReset(r);r.el.style.opacity='';}
    animRig(R,dt,{spd:r.rl>0?0:Math.min(4,r.spS),act:r.la||null,actT:r.la?Math.min(.999,r.lt)*ld:0,actDur:ld,hurt:r.hurt9>0?1:0,T});
    if(r.hurt9>0)r.hurt9-=dt;
@@ -100,7 +100,7 @@ function updateRemotes(dt){const zk=zoneKey();for(const k in NET.remote){const r
    else if(B.rotation.x&&!(r.ty>.05)){B.rotation.x=0;}
   }
   }catch(e){if(!r.err9){r.err9=1;console.warn('remote',e);}}
-  const[sx,sy,v]=toScreen(r.x,2.3+(r.y||0),r.z);if(v)r.el.style.transform=`translate(${sx|0}px,${sy|0}px) translate(-50%,-100%)`;}}
+  const[sx,sy,v]=toScreen(r.x,2.3+(r.y||0),r.z);/* 39: etiket yalnız piksel değişince yazılır (her kare DOM yazımı yok) */if(v){const ix=sx|0,iy=sy|0;if(ix!==r.lx39||iy!==r.ly39){r.lx39=ix;r.ly39=iy;r.el.style.transform=`translate(${ix}px,${iy}px) translate(-50%,-100%)`;}}}}
 function netLook(){try{const o=eqLook();const w=P.eq.weapon;o.wm=w?(w.m||(baseOf(w.base)||{}).m||'sword'):(CLASSES[P.cls]?CLASSES[P.cls].wpn[0]:'sword');o.wc=w?[0xa8a8b0,0x9a9aff,0xffe060,0xff8a24,0xd4a35a,0x3dffd0][w.rar]:0xa8a8b0;return o;}catch(e){return null;}}
 function nearestPlayerFor(e){let best=null,bd=Math.hypot(P.x-e.x,P.z-e.z)+(P.dead?999:0);const zk=zoneKey();for(const k in NET.remote){const r=NET.remote[k];if(r.zk!==zk||!r.alive)continue;const d=Math.hypot(r.x-e.x,r.z-e.z);if(d<bd-.5){bd=d;best=r;}}return best;}
 /* ---- enemies: host snapshots, guest puppets ---- */
@@ -114,7 +114,7 @@ function hostHere(){const h=NET.remote[0];return!!(h&&h.zk===zoneKey()&&performa
 function isPuppet(e){return NET.on&&!NET.host&&e.nid!=null&&(hostHere()||(e.netT&&performance.now()-e.netT<1200));}
 function netSnap(){const zk=zoneKey();const out=[];const pts=[[P.x,P.z]];for(const k in NET.remote){const r=NET.remote[k];if(r.zk===zk)pts.push([r.x,r.z]);}
  for(const e of Z.enemies){if(e.nid==null)continue;if(e.dead&&e.dead>.6)continue;if(!pts.some(([x,z])=>Math.abs(x-e.x)<30&&Math.abs(z-e.z)<30))continue;
-  out.push([e.nid,Math.round(e.x*10),Math.round(e.z*10),Math.round(e.face*100),Math.round(Math.max(0,e.hp/e.max)*1000),Math.max(0,ACTC.indexOf(e.act)),Math.round((e.actDur||.6)*100),e.dead?1:0]);}
+  out.push([e.nid,Math.round(e.x*10),Math.round(e.z*10),Math.round(e.face*100),Math.round(Math.max(0,e.hp/e.max)*1000),Math.max(0,ACTC.indexOf(e.act)),Math.round((e.actDur||.6)*100),e.dead?1:0,Math.round(e.x*100)-Math.round(e.x*10)*10,Math.round(e.z*100)-Math.round(e.z*10)*10]);}
  bcast({k:'es',z:zk,e:out},true);}
 function netOnSpawn(z,e){if(z.nidC==null)z.nidC=0;if(!z.netReady){e.nid=z.nidC++;return;}if(NET.on&&NET.host){e.nid=10000+(z.nidC++);bcast({k:'sp',z:zoneKey(z),n:e.nid,t:e.t,x:e.x,y:e.z,r:e.rar,o:{boss:e.boss,summon:e.summon,aggro:1,breach:e.breach}});}}
 function netFX(m){const o=m.o;o.own='e';o.src=null;o.net=1;if(m.t==='tele')tele(o);else if(m.t==='proj')spawnProj(o);}

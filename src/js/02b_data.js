@@ -61,8 +61,8 @@ const ENEMY={
 const BOSS={
  king:{n:'Mezar Kralı Vorh',rig:'skel',sc:2.3,col:0xd8ccb0,eye:0x7cf2e6,hp:1300,dmg:20,el:'phys',spd:2.1,crown:1,wpn:'sword',pat:['cleave','slam','summon','rain','leap','cleave','wave'],summon:'archer',res:{cold:20}},
  nun:{n:'Boğulmuş Rahibe Ilse',rig:'wraith',sc:2.1,col:0x6fb8c8,eye:0xe0ffff,hp:1700,dmg:19,el:'cold',spd:2.6,pat:['spiral','ring','blink','nova','summon','pools'],summon:'drowned',res:{cold:40,phys:20}},
- kok:{n:'Kök Ana Seyyale',rig:'golem',sc:2,col:0x3a2a1a,eye:0x9fe07a,hp:2000,dmg:23,el:'phys',spd:2,antlers:1,pat:['slam','line','summon','leap','rain','charge'],summon:'wolf',res:{cold:30}},
- smith:{n:'Demirci Ana Kezban',rig:'golem',sc:1.9,col:0x4a3a30,eye:0xff7a20,hp:2400,dmg:28,el:'fire',spd:1.9,wpn:'hammer',pat:['slam','line','charge','rain','wave','leap','pools'],summon:'imp',res:{fire:40,phys:20}},
+ kok:{n:'Kök Ana Verdra',rig:'golem',sc:2,col:0x3a2a1a,eye:0x9fe07a,hp:2000,dmg:23,el:'phys',spd:2,antlers:1,pat:['slam','line','summon','leap','rain','charge'],summon:'wolf',res:{cold:30}},
+ smith:{n:'Demirci Ana Kethra',rig:'golem',sc:1.9,col:0x4a3a30,eye:0xff7a20,hp:2400,dmg:28,el:'fire',spd:1.9,wpn:'hammer',pat:['slam','line','charge','rain','wave','leap','pools'],summon:'imp',res:{fire:40,phys:20}},
  bishop:{n:'Kül Piskoposu Aurel',rig:'robe',sc:2.3,col:0x3a1e3e,eye:0xff60d0,hp:3100,dmg:26,el:'light',spd:2.2,wpn:'staff',crown:1,pat:['rain','ring','spiral','summon','blink','nova','wave','pools'],summon:'wraith',res:{light:40}}
 };
 

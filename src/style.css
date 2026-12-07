@@ -1710,8 +1710,7 @@ body.ml17 #alfa{visibility:hidden}
 #kdx15 .k19q{font-size:11.5px;color:#ffd070;margin:2px 0 4px}#kdx15 .k19>.btn{margin-top:8px;width:100%}
 
 /* busy-clarke 42d4a56 (R3) + e2f7a4d (R4 C46) */
-/* ================= R3 · Arayüz cilası =================
-   z-index ölçeği: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik. body.pan14 (panel açık) tek otorite. */
+/* ================= R3 · Arayüz cilası ==========   z-index ölçeği: 1–9 sahne · 10–29 HUD · 30–39 ipucu · 40–59 panel · 60–89 sistem · 90+ sinematik. body.pan14 (panel açık) tek otorite. */
 :root{--fs-xs:11px;--fs-s:13px;--fs-m:15px;--fs-l:20px;--fs-xl:26px;--lh:1.45;--gold14:#ffe0a8;--brown14:#c8b090}
 #panel{z-index:45}
 #rcO{z-index:61}
@@ -1772,7 +1771,30 @@ table.sk14{width:100%;font-size:12px;border-collapse:collapse}table.sk14 tr:firs
 #cold14.lo u{background:#6ab0ff}#cold14.lo span{animation:cold14 1s infinite alternate}@keyframes cold14{to{opacity:.35}}#cold14.warm span{filter:sepia(1) saturate(4) hue-rotate(-20deg)}#cold14.hide,#qm14.hide{display:none}
 #qm14{position:fixed;right:max(12px,env(safe-area-inset-right));top:45%;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid #c8b090;background:rgba(20,12,6,.85);font-size:20px}
 #qmw14{position:fixed;right:max(64px,calc(env(safe-area-inset-right) + 64px));top:calc(45% - 70px);z-index:41;display:grid;gap:6px}#qmw14 .btn{min-height:44px;text-align:left}
+=======
 /* UI20: basış geri bildirimi + ayar onayı */
 .prs20{filter:brightness(1.35);transform:scale(.96);transition:transform .08s,filter .08s}
 #st20{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);z-index:5;pointer-events:none;opacity:0;padding:5px 12px;border-radius:14px;background:rgba(20,14,8,.94);border:1px solid #c89a50;color:#ffe0a0;font:700 12.5px 'Alegreya Sans',sans-serif;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s,transform .15s}
 #st20.on{opacity:1;transform:translate(-50%,0)}
+/* YOLK20 · yol kuralı satırı */
+.y20r{font-size:11px;line-height:1.35;color:#e2d4ae;margin:5px 0 2px;text-align:left}
+.y20r b{color:var(--c,#e8c070)}
+.y18c .y20r{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;padding:0 6px}
+.y18m .y20r,.y18inf .y20r{display:block;font-size:12px;padding:0}
+/* Y20 okunabilirlik: Yükseliş kartlarındaki kural/açıklama yazıları görselin üstünde net okunsun */
+.y18c .y18t{background:linear-gradient(transparent,rgba(0,0,0,.94) 35%,rgba(0,0,0,.97))}
+.y18c .y18t small{font-size:11px;color:#ffe0a8;text-shadow:0 1px 3px #000,0 0 6px #000}
+.y18c .y18t b{text-shadow:0 1px 4px #000}
+.y18c .y20r,.y18c p,.y18c li{color:#f4e6cc;text-shadow:0 1px 3px #000,0 0 5px #000;font-size:11px;background:rgba(0,0,0,.55);border-radius:4px;padding:1px 3px}
+.y18c img{filter:saturate(.7) brightness(.7)}.y18c.on img,.y18c.av img{filter:saturate(.9) brightness(.85)}
+/* Y21: Yükseliş seçim kartlarında açıklama kartın dışına taşmasın; görsel üstte, yazı altta kendi alanında */
+.y18pick .y18c{aspect-ratio:auto;min-height:0;height:auto;overflow:visible;justify-content:flex-start}
+.y18pick .y18c img{position:relative;inset:auto;height:auto;aspect-ratio:2/3;max-height:58vh;width:100%;object-fit:cover;display:block}
+.y18pick .y18c .y18t{position:relative;background:rgba(10,7,4,.97);padding:8px 10px 10px}
+.y18pick .y18c .y18t b{font-size:14px}.y18pick .y18c .y18t small{font-size:11.5px}
+.y18pick .y18c>.btn,.y18pick .y18c>em{margin:6px 10px 10px}
+.y18c .y18t{z-index:2}.y18c img{z-index:0}
+/* Y21b: tüm Yükseliş kartlarında açıklama kesilmesin (ağaç görünümü dahil) */
+.y18c{aspect-ratio:auto;height:auto;overflow:visible;justify-content:flex-start}
+.y18c img{position:relative;inset:auto;height:auto;aspect-ratio:2/3;max-height:52vh;width:100%;object-fit:cover;display:block}
+.y18c .y18t{position:relative;background:rgba(10,7,4,.97);padding:8px 8px 10px}

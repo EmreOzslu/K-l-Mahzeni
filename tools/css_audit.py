@@ -2,7 +2,9 @@
 """CSS denetimi: aynı seçicinin kaç kez tanımlandığı, !important sayısı, en çok çakışan seçiciler. Çıktı: docs/oto/CSS_AUDIT.md"""
 import re, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-s = (ROOT / 'src' / 'style.css').read_text(encoding='utf-8')
+import sys; sys.path.insert(0, str(ROOT / 'tools'))
+import srcmap
+s = '\n'.join(pathlib.Path(p).read_text(encoding='utf-8') for p in srcmap.css_files(str(ROOT)))
 s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)
 cnt, imp, lines = collections.Counter(), collections.Counter(), collections.defaultdict(list)
 for m in re.finditer(r'([^{}@]+)\{([^{}]*)\}', s):

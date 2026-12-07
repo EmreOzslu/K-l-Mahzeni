@@ -1,0 +1,19 @@
+/* x28 · dikey mobil karakter yaratma: sahne + yatay sınıf şeridi */
+#st28{display:none}
+@media (orientation:portrait){
+ #st28{display:block;order:1;flex:0 0 auto;position:relative;height:clamp(150px,31svh,300px);margin-top:30px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+ #st28 .ar28{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:12px;background:rgba(10,6,3,.42);color:#ffd890;font:700 34px/1 Cinzel,serif;display:grid;place-items:center;padding:0 0 4px;backdrop-filter:none}
+ #st28 .ar28.l{left:0}#st28 .ar28.r{right:0}#st28 .ar28:active{background:rgba(255,160,60,.35)}
+ #st28 .hn28{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font:600 11px 'Alegreya Sans',sans-serif;letter-spacing:.2em;color:#e8c890;opacity:.55;pointer-events:none;text-transform:uppercase}
+ #createO.cr5 .cr5p{position:absolute!important;left:50%!important;right:auto!important;top:calc(30px + clamp(150px,31svh,300px) - 66px)!important;bottom:auto!important;transform:translateX(-50%);text-align:center;width:min(70vw,300px);pointer-events:none;z-index:1}
+ #createO.cr5 .cl .clsl,#createO.cr5 .cl>#clsCards{display:flex!important;grid-template-columns:none!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;gap:8px;padding:2px 2px 8px;scrollbar-width:none;touch-action:pan-x pan-y}
+ #createO.cr5 #clsCards::-webkit-scrollbar{display:none}
+ #createO.cr5 #clsCards .clsc{flex:0 0 46%;scroll-snap-align:center;min-height:62px;margin:0!important}
+ #createO.cr5 .cl h1{display:none}
+}
+/* fix26 (smp26) panel genişliğini içeriğe bırakıyordu: şerit ekrandan taşıyordu */
+@media (orientation:portrait){
+ body.mob #createO.cr5 .cl{width:100%!important;max-width:100%!important;min-width:0!important;margin-top:0!important;box-sizing:border-box}
+ body.mob #createO.cr5 #clsCards{width:100%;max-width:100%}
+ body.mob #createO.cr5 #clsCards>*{flex:0 0 46%!important;scroll-snap-align:center!important}
+}

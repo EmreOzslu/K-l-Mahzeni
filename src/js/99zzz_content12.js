@@ -3,7 +3,7 @@
    • Müzik çeşitliliği: mahzen müziği bölgeye göre farklı tempo/perde ve süzgeçle çalar (5 bölge, açık dünya, gece)
    • Sinematik prolog: anlatıcı ve kapı anlarında sinema bantları + yakın kamera
    • Beceri gücü tablosu (Kodeks → Beceri gücü): sınıfın tüm becerilerinin mevcut donanımla tahmini vuruş/sn karşılaştırması (meta dışı build ölçümü)
-   • 3 yeni görev veren: Oduncu Kerem (kaynak topla), Simyacı Sevda (tezgâhta işlem), Avcı Doğan (açık dünyada av) ================= */
+   • 3 yeni görev veren: Oduncu Kerrick (kaynak topla), Simyacı Ysolt (tezgâhta işlem), Avcı Dorn (açık dünyada av) ================= */
 /* ---- düşman çeşitliliği ---- */
 const VAR12={c:new THREE.Color(),h:{h:0,s:0,l:0}};
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(!e||e.boss||!e.rig||!z||z.kind!=='dungeon')return e;
@@ -30,11 +30,11 @@ setInterval(()=>{try{if(typeof MU6==='undefined'||!MU6.d||!AU.ctx)return;let r=1
  <table style="width:100%;font-size:12px;border-collapse:collapse"><tr style="opacity:.7"><td>Beceri</td><td>Sv</td><td>Vuruş</td><td>Vuruş/sn</td><td></td></tr>${L.map(x=>`<tr><td>${x.own?'● ':''}${esc(x.n)}${x.area?' <small>(alan)</small>':''}</td><td>${x.lv}</td><td>${fmtN7?fmtN7(Math.round(x.hit)):Math.round(x.hit)}</td><td>${Math.round(x.dps)}</td><td style="width:30%"><i style="display:block;height:6px;background:#ffb060;width:${Math.round(x.dps/mx*100)}%"></i></td></tr>`).join('')}</table></div>`;};}
 /* ---- yeni görev verenler ---- */
 Object.assign(QG10,{
- kerem:{n:'Oduncu Kerem',sub:'Odun deposu',col:0x5a3a20,skin:0xc09070,pads:0x6a4a2a,wpn:'axe',x:31,y:30,need:p=>40+Math.min(60,p.n*10),goal:'açık dünyada odun/taş topla',ev:'gather',
+ kerem:{n:'Oduncu Kerrick',sub:'Odun deposu',col:0x5a3a20,skin:0xc09070,pads:0x6a4a2a,wpn:'axe',x:31,y:30,need:p=>40+Math.min(60,p.n*10),goal:'açık dünyada odun/taş topla',ev:'gather',
   intro:['Kalenin ocakları sönmesin diye odun lazım. Dışarıdaki ağaçlar kül tutmuş ama yanar. Topla, getir.'],run:['Balta sallamadan odun olmaz.'],end:['Bu kış ocaklar yanacak. Üssüne de iyi bak.']},
- sevda:{n:'Simyacı Sevda',sub:'Kül simyası',col:0x3a2a4a,skin:0xd0a888,hood:0x2a1e3a,x:17,y:22,need:p=>3,goal:'Üretim Tezgâhı\'nda işlem yap',ev:'craft',
+ sevda:{n:'Simyacı Ysolt',sub:'Kül simyası',col:0x3a2a4a,skin:0xd0a888,hood:0x2a1e3a,x:17,y:22,need:p=>3,goal:'Üretim Tezgâhı\'nda işlem yap',ev:'craft',
   intro:['Kül her şeyi bozar ama doğru elde her şeyi de dönüştürür. Tezgâhta üç iş çıkar, eline bakayım.'],run:['Sabır. Kor acele edeni yakar.'],end:['Elin yatkın. Bu formülleri sakla.']},
- dogan:{n:'Avcı Doğan',sub:'Bozkır avcısı',col:0x4a4a2a,skin:0xb88a60,hood:0x3a3a1e,wpn:'bow',x:35,y:26,need:p=>25+Math.min(50,p.n*5),goal:'açık dünyada canavar avla',ev:'wkill',
+ dogan:{n:'Avcı Dorn',sub:'Bozkır avcısı',col:0x4a4a2a,skin:0xb88a60,hood:0x3a3a1e,wpn:'bow',x:35,y:26,need:p=>25+Math.min(50,p.n*5),goal:'açık dünyada canavar avla',ev:'wkill',
   intro:['Bozkır her gece daha kalabalık. Kalenin kapısına dayanmadan sürüyü incelt.'],run:['Rüzgârı arkana al, sessiz yürü.'],end:['Bu gece kapıda daha az uluma var. Al, hakkın.']}});
 try{tq10();}catch(e){}
 {const _g=gather11;gather11=function(nd){const cd=nd&&nd.cd>0;const m0=(P.mats.odun||0)+(P.mats.tas||0);const r=_g.apply(this,arguments);try{if(!cd)qgEvent10('gather',(P.mats.odun||0)+(P.mats.tas||0)-m0);}catch(e){}return r;};}

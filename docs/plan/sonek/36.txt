@@ -1,0 +1,3 @@
+dal: ccr-b4a14e11-910z6t
+tarih: 2026-12-04
+modül: src/js/x/36_denge.js, src/js/x/36_zirh.js (+ 99zzzzz_nav14.js, 99zzzzzzz_dus35.js, x/35_town.js düzeltmeleri)

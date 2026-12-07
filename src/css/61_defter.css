@@ -1,0 +1,9 @@
+/* DEFTER61 · telefonda menü kartları tek satır; aramada açıklama geri gelir */
+:is(body.mob,body.sm26) .hg26{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important;gap:6px!important}
+:is(body.mob,body.sm26) .hk26{grid-template-columns:26px 1fr!important;padding:7px 8px!important;min-height:40px;align-items:center}
+:is(body.mob,body.sm26) .hk26 i{font-size:18px!important;grid-row:1!important}
+:is(body.mob,body.sm26) .hk26 b{font-size:13px!important;line-height:1.15}
+:is(body.mob,body.sm26) .hk26 small{display:none}
+:is(body.mob,body.sm26) #pBody:has(#hq26:not(:placeholder-shown)) .hk26 small{display:block;grid-column:1/-1}
+:is(body.mob,body.sm26) .hk26 small u{display:inline}
+.rec61 .ht26{color:#7fe0ff}

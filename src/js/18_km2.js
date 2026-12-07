@@ -5,7 +5,7 @@ function X3(){X2();P.atlasD=P.atlasD||{};P.atp=P.atp||{};P.lf=P.lf||{min:0,show:
 /* ===== 0a) 24 DÜNYA KADEMESİ ===== */
 (function(){const RN=['V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'];const NM=['Lanet','Kıyamet','Yıkım','Uçurum','Kül Gölgesi','Kanlı Ay','Ölü Yıldız','Sessiz Çan','Kemik Taht','Kızıl Sis','Kör Tanrı','Boşluk','Son Ateş','Sonsuz Kış','Çürük Taç','Yanık Dünya','Kara Güneş','Ruh Yangını','Tanrı Mezarı','İlahi Ceza'];
  let hp=3.2,dmg=2.1;for(let i=0;i<20;i++){hp*=1.33;dmg*=1.2;TIERS.push({n:RN[i]+' · '+NM[i],hp:+hp.toFixed(2),dmg:+dmg.toFixed(2),xp:+(2+.3*(i+1)).toFixed(2),drop:+(1.8+.22*(i+1)).toFixed(2),res:Math.max(-90,-40-2.5*(i+1)),rq:'Önceki kademede bir patron yen'});}})();
-{const _kt=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kt(e,s,i);if(!e||w||!e.boss)return;if(P.tier>=3&&P.tier===P.tiersOpen-1&&P.tiersOpen<TIERS.length){P.tiersOpen++;banner('Yeni dünya kademesi',TIERS[P.tiersOpen-1].n);sfx('myth');save();}};}
+{const _kt=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kt(e,s,i);if(!e||w||!e.boss)return;/* AKIŞ44: V+ yalnız son mahzenin son patronuyla açılır */if(!(typeof AK44!=='undefined'&&!AK44.on())&&!(Z&&Z.floor===MAXFLOOR&&!e.mid))return;if(P.tier>=3&&P.tier===P.tiersOpen-1&&P.tiersOpen<TIERS.length){P.tiersOpen++;banner('Yeni dünya kademesi',TIERS[P.tiersOpen-1].n);sfx('myth');save();}};}
 
 /* ===== 0b) İLAHİ EŞYALAR (100.000'de 1) ===== */
 RARN[6]='İlahi';RARC[6]='#ffffff';RCOL[6]=0xff2a1a;RMET[6]=0xffffff;

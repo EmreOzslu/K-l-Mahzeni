@@ -5,7 +5,7 @@ const SET={q:'auto',sound:true,hideNormal:false,pick:1,pdWin:.25};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
-const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QL=SET.q==='auto'?(MOBILE?('mid'):'high'):SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
+const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QL=SET.q==='auto'?'mid'/* 60 FPS şiarı: Otomatik her cihazda Orta. Masaüstü Yüksek (PBR + 7 nokta ışık piksel başı) Orta'dan ~6,5 kat ağır: entegre GPU'da 10 FPS. Yüksek yalnız elle */:SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
 /* kenar yumuşatma (MSAA): mobilde bloom'un bulanıklığı kalkınca kenarlar testere/çatlak gibi görünüyordu → Orta ve Yüksek'te her cihazda açık; Ayarlar'dan kapatılabilir (yeniden açılışta) */
 const TV10=/KulMahzeniTV/.test(navigator.userAgent);/* Android TV: düşük dolgu hızlı GPU → MSAA varsayılan kapalı */
 const AA10=SET.aa10!=null?!!SET.aa10:(!LOW&&!TV10);
