@@ -2180,6 +2180,11 @@ body.mob.port #dlg *{font-size:13px!important}
 .bcard b{font:600 16px/1.25 var(--ft76)!important;color:var(--brs2)!important;text-shadow:none!important}
 .bcard span{color:var(--ink)!important;font:400 12.5px/1.45 var(--fb76)!important}
 .bcard .bsig svg{filter:none!important;color:var(--fc);opacity:.9}
+/* demirci önce→sonra */
+.ba83{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.ba83r{display:grid;grid-template-columns:minmax(80px,auto) auto 14px 1fr;gap:6px;align-items:baseline;padding:4px 0;border-bottom:1px solid rgba(61,55,49,.4);font:400 12px/1.4 var(--fb76)}
+.ba83r b{font:600 12px var(--ft76);color:var(--brs2)}.ba83b{color:var(--dim)}.ba83r i{color:var(--brs0);font-style:normal}.ba83a{color:var(--ink)}
+.ba83m{font:500 12px var(--fb76);font-variant-numeric:tabular-nums}.ba83m .ok{color:#9fb08a}.ba83m .no{color:#c47d75}
 
 /* busy-clarke 42d4a56 (R3) + e2f7a4d (R4 C46) */
 /* ================= R3 · Arayüz cilası =================
@@ -27459,6 +27464,18 @@ const IZ82={max:3,per:.15};
 ON.add('preHit',(e,s,C)=>{try{if(!e||!s||e.dead)return;const k=s.n||s.id||'';if(e.iz82&&e.iz82By&&e.iz82By!==k){C.m*=1+IZ82.per*e.iz82;e.iz82p=1;
   try{flashFx(e.x,1,e.z,0xD4BA8A,.5+.15*e.iz82,.18);}catch(x){}e.iz82=0;e.iz82By='';}else e.iz82p=0;}catch(x){}},0,'izi82p');
 ON.add('hit',(e,s)=>{try{if(!e||!s||e.dead||e.iz82p)return;const k=s.n||s.id||'';e.iz82=Math.min(IZ82.max,(e.iz82||0)+1);e.iz82By=k;}catch(x){}},0,'izi82h');
+
+/* ===== x83 · Demirci önce→sonra (tasarım: "Demirci Ocağı") =====
+   Tavlamada seçili eşya için: şu anki tav → her tarifin verebileceği değer aralığı; gerekli malzeme "elde/gereken".
+   Yalnız panel çizilirken çalışır. */
+Object.assign(T76D,{now:['Şu an','Current'],none:['tav yok','no temper'],after:['Sonra','After'],need:['Gerekli malzeme','Required materials'],gold:['altın','gold']});
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='npc'&&NPCK==='smith'&&!['sell','salv','craft'].includes(PTAB)&&typeof TMPSEL!=='undefined'&&TMPSEL){
+ const it=TMPSEL,B=$('#pBody');if(!B||B.querySelector('.ba83'))return r;const cost=60+it.il*9,k=1+it.il*.02;const cur=it.tmp?modText(it.tmp.k,it.tmp.v):T76('none');
+ const rows=Object.keys(TEMPER).map(t=>{const T=TEMPER[t];const opts=T.o.map(o=>{const a=o[2]<6?Math.round(o[1]*k*10)/10:Math.round(o[1]*k),b=o[2]<6?Math.round(o[2]*k*10)/10:Math.round(o[2]*k);return esc(modText(o[0],a)).replace(/[\d.,]+/,a+'–'+b);}).join(' · ');
+  return `<div class="ba83r"><b>${esc(T.n)}</b><span class="ba83b">${esc(cur)}</span><i>→</i><span class="ba83a">${opts}</span></div>`;}).join('');
+ const have=(n,h)=>`<span class="${h>=n?'ok':'no'}">${h}/${n}</span>`;
+ const html=`<div class="ba83"><div class="sub">${T76('now')} → ${T76('after')}</div>${rows}<div class="sub">${T76('need')}</div><div class="ba83m">${have(cost,P.gold)} ${T76('gold')} · ${have(3,P.mats.demir||0)} ${MATS.demir.n} · ${have(1,P.mats.ruh||0)} ${MATS.ruh.n}</div></div>`;
+ const tip=B.querySelector('.tip');(tip||B).insertAdjacentHTML('beforeend',html);}}catch(e){}return r;};}
 
 /* ================= DV95 · Geliştirici Stüdyosu (iPad için sade, oyunun içinde, edilgen katman) =================
  Açma: ?dev=1 (geliştirici kipini açar ve stüdyoyu başlatır; ?dev=0 kapatır) · geliştirici kipinde sol üst köşeye ~0,5 sn basılı tut
