@@ -7,11 +7,11 @@ val vCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
 
 android {
     namespace = "com.emre.kulmahzeni"
-    compileSdk = 34
+    compileSdk = 35
     defaultConfig {
         applicationId = "com.emre.kulmahzeni"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 35
         versionCode = vCode
         versionName = "1.6.$vCode-beta1"
     }

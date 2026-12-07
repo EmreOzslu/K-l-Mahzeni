@@ -62,16 +62,16 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 | N10 | Kaos kapısının yeniden tasarımı | Kapı görsel ve işlevsel olarak yeni; eski kapı kaldırılmış | yeni | ⬜ |
 | N11 | Kırılabilir sütunlar (zindan) | Sütun vurulunca kırılır, geçit açılır, kayıt göçü yok | V2-05 (kısmi) | ⬜ |
 | N12 | Kasaba meydanını ve binaları büyütmek | Yerleşim kaydı bozulmadan, eski kayıt açılır | yeni (riskli, en sona) | ⬜ |
-| N13 | Mobil dövüş tuşları: 3×2 yelpaze, aralık 10 px | Yatay ve dikey ölçüldü, üst üste binmiyor | V3-18 (kısmi) | ⬜ **repoda commit bulunamadı** (kullanıcı "kod hazır" dedi; dal ve main'de yok, teyit gerek) |
-| N14 | Mobil metinleri %75'e indirmek | Metin boyutları ölçüldü; saat ve sayaçlar değişmedi | V3-14 | ⬜ **repoda commit bulunamadı** (teyit gerek) |
+| N13 | Mobil dövüş tuşları: 3×2 yelpaze, aralık 10 px | Yatay ve dikey ölçüldü, üst üste binmiyor | V3-18 (kısmi) | ✅ main `5d717c2` (`x/98_mobilyay.js`: sağ alt 3×2 kare yelpaze, ≥10 px; HUD denetimi temiz) · cihazda ölçülmedi |
+| N14 | Mobil metinleri %75'e indirmek | Metin boyutları ölçüldü; saat ve sayaçlar değişmedi | V3-14 | ✅ main `5d717c2`, `e3d487c` (metin %75, diyalog/banner telafisi) · cihazda ölçülmedi |
 | N15 | Cinzel'in küçük boyda okunurluğu | 9 px ve altında harfler cihazda okunur; gerekirse "Saf Okunurluk" varsayılan olur | V3-14 | ⬜ cihazda ölçülmedi |
-| N16 | Mobil değişikliğin yayını (N13, N14) | Dala ve main'e gönderildi, `plan.py bitir` ile kapandı | — | ⬜ N13/N14 kodu bulunursa |
-| N17 | Play Store: `targetSdk` 34 → en az 35 | `android/app/build.gradle.kts` 35+, cihazda açılır | yeni | ⬜ (`build.gradle.kts`'de hâlâ 34) |
+| N16 | Mobil değişikliğin yayını (N13, N14) | Dala ve main'e gönderildi, `plan.py bitir` ile kapandı | — | ✅ ikisi de main'de (yukarıdaki commit'ler) |
+| N17 | Play Store: `targetSdk` 34 → en az 35 | `android/app/build.gradle.kts` 35+, cihazda açılır | yeni | ✅ compileSdk/targetSdk 35, AGP 8.6.1 (Gradle 8.7 ile uyumlu); kenardan kenara zaten açık · APK CI'da derlenir, cihazda açılış denenmedi |
 | N18 | 67 Türkçe arayüz metni çevirisi (örn. "Bugünün hedefleri") | `tools/i18n_audit.py` eksik sayısı 0 | yeni | ⬜ |
 | N19 | Gerçek cihaz: hiçbir şey telefonda denenmedi | Bkz. V1-01: kare dökümü ve tüm §2 maddeleri | V1-01 | ⬜ Emre'de |
 | N20 | Sinematik, kasaba, panel işlerinden sonra görsel regresyon | `tools/hud.py` ve `tools/gorsel.py` her gönderimde geçer | V5-04 | ⬜ |
 
-**Teslim edilenler, kontrol (2026-12-07):** kullanıcının "yapılanlar" listesinin ana commit'leri `main`de doğrulandı: HUD (`c82a779`, `67b1e4c`), Faz 1–5 tasarım dili (`850d4e4`), Kül İzi ve ortam (`48d1c04`), giriş sinematiği (`0c0c496`), Konsey senedi ve İniş (`7221d83`), mobil dikey seçim (`f8d2447`), Kapalı Beta 1 (`b4f42aa`), Atölye (`673cc4b`), Stüdyo (`78c70d3`), dokunmatik büyük alan (`e4bd8d9`). **Eksik olarak doğrulanan tek iş:** N13 ve N14.
+**Teslim edilenler, kontrol (2026-12-07):** kullanıcının "yapılanlar" listesinin ana commit'leri `main`de doğrulandı: HUD (`c82a779`, `67b1e4c`), Faz 1–5 tasarım dili (`850d4e4`), Kül İzi ve ortam (`48d1c04`), giriş sinematiği (`0c0c496`), Konsey senedi ve İniş (`7221d83`), mobil dikey seçim (`f8d2447`), Kapalı Beta 1 (`b4f42aa`), Atölye (`673cc4b`), Stüdyo (`78c70d3`), dokunmatik büyük alan (`e4bd8d9`). **Eksik sanılan N13 ve N14** sonradan main'de bulundu (`5d717c2`).
 
 ## 2 · Bitenler
 | Parça | Commit | Not |
