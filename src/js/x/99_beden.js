@@ -113,7 +113,7 @@ function body99(r,o){
   boots=o.boots!=null?mat99(r,m=>m.color&&m.color.getHex()===o.boots):null;
  for(const m of old)if(m.parent)m.parent.remove(m);
  /* iskelet: kalça .88, omuz eklemi göğüs-yerel .54, baş .73 */
- const hy=.88;r.base.hipY=hy;r.hips.position.y=hy;r.b99=1;
+ const hy=.88;r.base.hipY=hy;r.hips.position.y=hy;r.b99=1;r.bd99={k,fem,w,kind:hint.kind||null,job:hint.job||null,M,S,D};
  const sx=.19*w*(fem?.92:1);r.armL.position.set(-sx,.535,0);r.armR.position.set(sx,.535,0);r.armL.rotation.z=.06;r.armR.rotation.z=-.06;
  r.head.position.set(0,.735,.01);for(const a of amu){a.position.set(0,.43,.14*(1.1)*1);a.scale.setScalar(.03);}
  part99(LIB99.torso(w,belly,fem),M,r.chest);

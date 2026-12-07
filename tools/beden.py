@@ -36,7 +36,7 @@ MEAS = r"""(()=>{if(!window.BD6){const V=new THREE.Vector3(),W=new THREE.Vector3
   const ol=o.userData&&o.userData.ol&&!o.userData.sk17;
   if(drawn){dc+=nm;tri+=n;}
   if(blob||ol)return;
-  if(!(o.isSkinnedMesh&&o.userData&&o.userData.sk17)){parts++;if(o.isSkinnedMesh)glb++;if(/^(Box|Cylinder|Capsule)(Buffer)?Geometry$/.test(g.type))prim++;if(o.userData&&o.userData.acc&&!o.userData.sock)acc++;}
+  if(!(o.isSkinnedMesh&&o.userData&&o.userData.sk17)){parts++;if(o.isSkinnedMesh)glb++;if(/^(Box|Cylinder|Capsule)(Buffer)?Geometry$/.test(g.type))prim++;if(o.userData&&o.userData.acc){/* askıda/saplı aksesuar: üst zincirinde soket grubu (userData.sock99) yoksa */let q=o.parent,ok=false;while(q&&q!==root){if(q.userData&&q.userData.sock99){ok=true;break;}q=q.parent;}if(!ok)acc++;}}
   if(!drawn||!pa)return;const m=o.material&&(Array.isArray(o.material)?o.material[0]:o.material);if(m&&m.transparent&&m.opacity<.35)return;
   if(o.isSkinnedMesh){const st=Math.max(1,Math.floor(pc/600));for(let i=0;i<pc;i+=st){V.fromBufferAttribute(pa,i);o.boneTransform(i,V);V.applyMatrix4(o.matrixWorld);bb.expandByPoint(V);}any=true;return;}
   /* döndürülmüş parçanın sınır kutusu köşeleri ayağı olduğundan aşağıda gösterir: köşe noktaları örneklenir */if(o.isInstancedMesh){if(!g.boundingBox)g.computeBoundingBox();tb.copy(g.boundingBox).applyMatrix4(o.matrixWorld);bb.union(tb);any=true;return;}const st=Math.max(1,Math.floor(pc/800));for(let i=0;i<pc;i+=st){V.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);bb.expandByPoint(V);}any=true;});
@@ -108,7 +108,7 @@ async def olc():
     return rows, errs
 
 
-FOTO_T = ['kahraman', 'demirci', 'npc0', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king']
+FOTO_T = ['kahraman', 'demirci', 'npc0', 'dizi', 'halk0', 'halk1', 'halk2', 'guard', 'work', 'ref', 'kid', 'dog', 'horse', 'zombie', 'brute', 'cultist', 'archer', 'wolf', 'king']
 CAMJS = r"""(()=>{window.BF6={o:null,a:.6,d:3,h:1.7};updateCamera=function(){const F=BF6,r=F.o;if(!r)return;const p=r.getWorldPosition(new THREE.Vector3());
  const yaw=(F.yaw||0)+F.a,ly=F.ly!=null?F.ly:F.h*.5,cy=F.ly!=null?F.ly+.04:F.h*.62;camera.position.set(p.x+Math.sin(yaw)*F.d,p.y+cy,p.z+Math.cos(yaw)*F.d);camera.lookAt(p.x,p.y+ly,p.z);};
  const st=document.createElement('style');st.textContent='body>*:not(#wrap){visibility:hidden!important}#labels,#hud{display:none!important}';document.head.appendChild(st);return 1})()"""
@@ -155,6 +155,11 @@ async def foto(ad):
         town = {'kahraman': ('P.rig', 1.8), 'demirci': ("TOWN.anim.filter(a=>a.t==='npc')[0].r", 1.8), 'npc0': ("TOWN.anim.filter(a=>a.t==='npc')[1].r", 1.8)}
         for k in ('guard', 'work', 'ref', 'kid', 'dog', 'horse'):
             town[k] = ("(()=>{const L=TL10.act.filter(o=>o.kind==='%s'&&o.rig);let o=L.find(o=>o.root&&o.root.visible);if(!o&&L.length){o=L[0];o.x=P.x+2.5;o.z=P.z+2.5;o.root.position.x=o.x;o.root.position.z=o.z;}if(o){o.st='idle';o.t=99;o.root.visible=true;o.rig.root.visible=true;o.rig.lod99=0;}return o&&o.rig})()" % k, {'dog': .7, 'horse': 2.1, 'kid': 1.2}.get(k, 1.8))
+        # dizi: sabit tohumlu 6 yeni beden yan yana (muhafız, işçi, kadın, kapüşonlu, avcı, sade) — aksesuar/soket ve görsel regresyon (V6-07, V6-16)
+        town['dizi'] = ("(()=>{if(window.DZ6)return DZ6;const G=new THREE.Group();const D=[[{kind:'guard',k:4,g:'m'},{col:0x3a3e48,skin:0xb08868,helm:0x5a5a62,pads:0x6a6a72}],[{kind:'work',k:3,g:'m',job:'odun'},{col:0x5a4a32,skin:0xc89a78}],"
+                        "[{kind:'ref',k:10,g:'f'},{col:0x6a3a3a,skin:0xd0a080}],[{kind:'ref',k:6,g:'m'},{col:0x4a4038,skin:0xb08868,hood:0x3a3228}],[{kind:'ref',k:9,g:'m',job:'avci'},{col:0x3a4a2a,skin:0xa07858}],[{kind:'ref',k:7,g:'m'},{col:0x4a3a5a,skin:0xc89a78}]];"
+                        "D.forEach(([h,o],i)=>{BD99.hint=h;const r=buildRig(Object.assign({rig:'hum',eye:0x222222},o));BD99.hint=null;r.root.position.set((i-2.5)*.85,0,0);r.yaw.rotation.y=i%2?.5:-.5;G.add(r.root);animRig(r,.016,{spd:0,act:null,hurt:0,T:1});});"
+                        "G.position.set(P.x+3,gY10(P.x+3,P.z+3),P.z+3);scene.add(G);window.DZ6=G;return G})()", 3.4)
         for i in range(3):  # 99_beden halkı (V6-03): oyuncuya en yakın yeni bedenler
             town[f'halk{i}'] = ("(()=>{const L=FPS17.rigs.filter(r=>r.b99&&!r.gm).map(r=>{const e=r.root.matrixWorld.elements;return [Math.hypot(e[12]-P.x,e[14]-P.z),r]}).sort((a,b)=>a[0]-b[0]);return L[%d]&&L[%d][1]})()" % (i, i), 1.8)
         for nm, (sel, h) in town.items():
@@ -249,6 +254,8 @@ def main():
             if cur['tri'] > old['tri'] * 1.12 + 50: bad.append(f'{cat}: ort. üçgen {old["tri"]:.0f}→{cur["tri"]:.0f}')
             if cur['prim'] > old['prim'] + .6: bad.append(f'{cat}: ort. kutu parça {old["prim"]:.1f}→{cur["prim"]:.1f}')
             if fc > fo + max(2, n // 10): bad.append(f'{cat}: ayak kusuru {fo}→{fc}')
+        for c, nm, m in rows:  # Anayasa adım 3: aksesuar bağlantı noktasında (V6-07)
+            if m.get('acc'): bad.append(f'{nm}: soketsiz (askıda/saplı) aksesuar {m["acc"]}')
         if bad:
             print('✘ beden kapısı: gerileme', *bad[:20], sep='\n  '); sys.exit(1)
         print('✔ beden kapısı: gerileme yok')

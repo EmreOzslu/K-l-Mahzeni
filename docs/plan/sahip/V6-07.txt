@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-madde: **Aksesuar bağlantı noktaları:** kemer sol/sağ, sırt, omuz askısı, kalça, el; kın, fener, kese, mühür, zincir bu noktalara
