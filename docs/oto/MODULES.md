@@ -203,6 +203,7 @@
 | `99zzzzzz_r3.js` | R3 · Arayüz cilası | 18 |
 | `99zzzzzz_r4a.js` | R4 ön iş · Kullanılmayan CC0 modelleri oda süslemesine bağla | 0 |
 | `99zzzzzz_r4b.js` | R4 · Zindan atmosferi + içerik + denge (busy-clarke e2f7a4d'den) | 5 |
+| `99zzzzzz_r5k8.js` | K8 · Kayıt/online sağlamlık + oynanış (kalanlar; B31 B33 B34 → R1, C41 C46 → R4, C44 zaten vardı) | 13 |
 | `99zzzzzz_up19.js` | UP19 · Alfa 1.4 · Dokuya dokunmayan iki his iyileştirmesi (GITHUB_ADAYLAR / ALFA13 çekme planından ayıklandı) | 3 |
 | `99zzzzzz_y16.js` | Y16 · R1 tamamlayıcısı (main'deki 99zzzzzz_fix16.js'in üstüne, ondan sonra sıralanır). | 2 |
 | `99zzzzzz_yol18.js` | Yükseliş Yolları (48 yol): her sınıfa 6 yol · Sv 50'de 2 yoldan biri, Sv 100'de seçilen yola bağlı 2 ilahlıktan biri | 49 |
@@ -213,7 +214,9 @@
 | `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 25 |
 | `99zzzzzzz_hud16.js` | HUD16 · HUD yerleşim çözücü + kararlılık (2026-12-03) | 5 |
 | `99zzzzzzz_mmic16.js` | MMIC16 · Minimapte NPC simgeleri (2026-12-03, Emre isteği) | 2 |
+| `99zzzzzzzz_en21.js` | EN21 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) | 4 |
 | `99zzzzzzzz_fx18.js` | Alfa 1.8 · (1) yerdeki ateşler: düz turuncu koniler → repo dokusu (fx_ember_0), toplamsal karışım | 4 |
+| `99zzzzzzzz_rot21.js` | ROT21 · Dokunmatikte (Android) karakterin hedefler arasında fırıl fırıl dönmesi | 1 |
 | `99zzzzzzzz_ui20.js` | UI20 · Panel düğmeleri: basış kesin işlesin, etkisi görünsün; HUD geri gelsin | 3 |
 | `99zzzzzzzzz_cmb23.js` | CMB23 · Kombatta yön sabitliği | 0 |
 | `99zzzzzzzzz_ui18.js` | Alfa 1.8 · "İki Kapı" ödül seçimi: kata girerken değil, katı temizleyince sorulur; | 1 |
@@ -301,3 +304,4 @@
 | `x/78_faz3.js` | x78 · FAZ 3 · Kasaba ve dünya | 8 |
 | `x/79_faz4.js` | x79 · FAZ 4 · Karakter ilerlemesi, yay, patron aksesuarları | 7 |
 | `x/80_faz5.js` | x80 · FAZ 5 · Kefaret Kuyusu, 37. Singvar, Kül İvmesi, Kül Kasası, paylaşım kartı | 9 |
+| `x/81_studyo.js` | DV81 · Geliştirici Stüdyosu (iPad için sade, oyunun içinde, edilgen katman) | 55 |

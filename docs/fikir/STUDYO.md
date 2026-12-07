@@ -1,6 +1,6 @@
-# Geliştirici Stüdyosu (DV76)
+# Geliştirici Stüdyosu (DV81)
 
-Kod: `src/js/x/76_studyo.js`, stil: `src/css/76_studyo.css`, sonek 76. Oyunun içinde edilgen bir katman; Varlık Atölyesi (`73_atolye`, model düzenleme) ile ayrı işler, ona dokunmaz.
+Kod: `src/js/x/81_studyo.js`, stil: `src/css/81_studyo.css`, sonek 81. Oyunun içinde edilgen bir katman; Varlık Atölyesi (`73_atolye`, model düzenleme) ile ayrı işler, ona dokunmaz.
 
 ## Korunan kurallar
 - Motor, fizik/çarpışma kodu, beceri sistemi, ekonomi, ganimet tabloları, anlatı ve oyun içi yardım değişmez. Stüdyo oyunun kendi alanlarını (konum, `face`, `r`, ölçek, CSS `translate/scale/rotate/opacity`) canlı önizleme için değiştirir; kod değişmez.
@@ -36,7 +36,7 @@ Tarih · sürüm · bölge · ekran · cihaz
 ## Sahne kalibrasyonları (n)     - Ad [tür · anahtar · bölge]: konum (x,y,z) → (x,y,z) (Δ …); dönüş; ölçek; çarpışma yarıçapı
 ## HUD kalibrasyonları (n)       - Öge (#id): kaydır (dx, dy px); ölçek; dönüş; saydamlık · ekran; güvenli alan payları
 ## Halk seed'leri ve görünüş (n) - Ad (meslek): seed eski → yeni · KİLİTLİ; görünüş: boy, omuz, duruş, kıyafet, ten, aksesuar
-## Müstakil karakterler (n)      - Ad · kaynak · konum + ```json km-karakter76 kaydı```
+## Müstakil karakterler (n)      - Ad · kaynak · konum + ```json km-karakter81 kaydı```
 ## Pinler (n)                    ### Renk · anlam  - #no dünya (x,y,z) | HUD (px) · bölge · hedef — not
 ## İstek                          kalıcı hale getir, pinleri rengine göre ele al, perf.py ile ölç, kısa rapor
 ```
