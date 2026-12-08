@@ -2632,6 +2632,64 @@ body.mob.port.tch68 #touch::before{bottom:calc(var(--sb,0px) + 70px)}
 #upd124 .x124{background:none;border:0;color:#a89a84;font-size:14px;cursor:pointer;padding:0 4px;min-width:28px;min-height:28px}
 @media(pointer:coarse){#upd124 .x124{min-width:44px;min-height:44px}}
 
+/* x126 · Testçi cilası (2026-12-08). Yazı tipi korunur; yalnız boy, renk, yerleşim. Animasyon yalnız opacity/transform. */
+/* 2 · yetenek yuvası: tuş rozeti ikonun alt kenarına oturur, adın üstüne binmez; ad iki satıra kadar sığar */
+.lds u{position:static;transform:none;margin-top:-10px;align-self:center}
+.lds b{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip!important}
+/* 4 · can küresi hasar izi: krem değil koyu kor, dolgudan sönük ("dolu" gibi okunmasın) */
+#oH .trail{background:linear-gradient(#7a2a1a,#3e100a)!important;opacity:.55!important}
+/* 5 · günlük hedef kartı: mobilde katlı (yalnız başlık), kapatma tuşu 32 px */
+body.mob #gl14.kat126>:not(h4){display:none!important}
+body.mob #gl14.kat126{width:auto!important;padding:4px 8px!important}
+body.mob #gl14.kat126 h4{margin:0!important;cursor:pointer}
+#gl14 h4 button{min-width:32px;min-height:32px;display:inline-flex;align-items:center;justify-content:center}
+/* 8 · 9 · neon turkuaz / parlak yeşil ipuçları tasarım diline (pirinç) */
+#lootlog [style*="7fe0ff"],#msgs [style*="7fe0ff"]{color:var(--brs2,#D4BA8A)!important}
+#lootlog [style*="9fe07a"],#msgs [style*="9fe07a"],.xtut[style*="9fe07a"]{color:var(--brs2,#D4BA8A)!important}
+/* 10 · savaşta diyalog kutusu: masaüstünde üst-ortaya, mobilde sönük; masaüstünde "tıkla" */
+body.cbt126:not(.mob) #dlg{bottom:auto!important;top:calc(var(--st,0px) + 70px)!important;opacity:.88}
+body.cbt126.mob #dlg.on{opacity:.72!important}
+body:not(.mob) #dlg i{font-size:0!important}
+body:not(.mob) #dlg i::after{content:'tıkla ›';font-size:11px}
+html[lang=en] body:not(.mob) #dlg i::after{content:'click ›'}
+/* 11 · bark balonu hedef kartı/görev paneliyle çakışınca gizli (bekçi sınıfı) */
+#bark10.hid126{opacity:0!important;pointer-events:none}
+/* 13 · az can: mobil üst barı kalınlaşır, sayı kor rengi, yumuşak nabız */
+#pst10.low .hp{height:7px!important}
+#pst10.low .hp b{color:#ff7a5a!important}
+#pst10.low .hp i{animation:pst126 1.2s ease-in-out infinite}
+@keyframes pst126{50%{opacity:.55}}
+/* 14 · masaüstü iksir tuş etiketleri alt kenarda kesilmesin */
+body:not(.mob) #hL span.k{translate:0 -8px}
+/* 15 · mobil panel gövdesi ekrana sığar, kaydırılır (alt düğmeler erişilebilir) */
+body.mob #pBody{max-height:calc(100dvh - 52px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+/* 17 · 18 · dünya etiketleri: çakışan çiftte uzaktaki soluk; etkileşim tuşunun nesnesi vurgulu, alt satırı gizli (tuş zaten adı söylüyor) */
+#labels .dim126{opacity:.32!important}
+#labels .hl126{box-shadow:0 0 0 1px var(--brs1,#B89B6A)!important;opacity:1!important}
+#labels .hl126 span,#labels .hl126 br{display:none!important}
+/* 19 · mobil etkileşim tuşu: 9 px yerine 11 px, kesilmesin (iki satıra kadar) */
+body.mob #ctx{font-size:11px!important;max-width:70vw!important;white-space:normal!important;line-height:1.15!important;text-overflow:clip!important}
+/* 24 · panel açıklamaları biraz daha okunur (boy mobilde 11 px, renk açık kahve) */
+#pBody small{color:#bfae8c}
+body.mob #pBody small{font-size:11px!important}
+/* 25 · mini harita yanındaki küçük simgeler: görünüş aynı, dokunma alanı genişler (dikey aralık 26 px'i aşmaz) */
+:is(#bSet,#bMnt,#bFs,#bSk2,#bPas2,#bNet,#bAuto9,#oh10)::after{content:'';position:absolute;inset:-4px -12px}
+:is(#bSet,#bMnt,#bFs,#bSk2,#bPas2,#bNet,#bAuto9,#oh10){overflow:visible}
+/* katlı hedef kartı, telefonda sol üstteki çekmece düğmesine (#drwb10, 76–114 px) değmesin */
+body.mob #gl14.kat126{top:calc(var(--st,0px) + 165px)!important}/* kart zoom .75 ile ölçekli: ~124 px */
+#lootlog.mv126{top:var(--llt126)!important}
+/* yatay telefonda diyalog kutusu alt-soldayken etkileşim tuşu onun üstüne binmesin: kutu açıkken tuş yukarı kayar */
+body.mob.land:has(#dlg.on) #ctx{translate:0 -48px}
+/* dikey telefonda mesaj akışı sabit olarak görev panelinin (#xqt, ~200–306 px) altında */
+body.port.mob #lootlog{top:calc(var(--st,0px) + 330px)!important;bottom:auto!important}
+
+/* V7-18 · ilk adım hapı + yeni oyuncu kasabasında kalabalığı gizle */
+#ilk128{position:fixed;left:50%;top:calc(var(--st,0px) + 6px);transform:translateX(-50%);z-index:30;display:none;align-items:center;padding:3px 12px;background:#171412;border:1px solid var(--brs1,#B89B6A);border-radius:3px;pointer-events:none;white-space:nowrap;max-width:50vw;overflow:hidden;text-overflow:ellipsis}
+#ilk128.on{display:flex}
+#ilk128 b{font:700 13px var(--ft76,'KMCinzel'),serif;color:var(--brs2,#D4BA8A);letter-spacing:.04em}
+body.ilk128 #gl14,body.ilk128 #xqt,body.ilk128 #xhud .xtut,body.ilk128 #tut25{display:none!important}
+#labels .lbl.h128{opacity:0!important}
+
 </style>
 </head>
 <body>
@@ -16196,7 +16254,7 @@ addEventListener('resize',()=>{oriClass10();setTimeout(()=>{try{hudLayout();}cat
 addEventListener('orientationchange',()=>{try{if(typeof relAll9==='function')relAll9();}catch(e){}setTimeout(()=>{oriClass10();try{resize();hudLayout();}catch(e){}},260);});
 oriClass10();setTimeout(oriApply10,1500);
 /* --- kamera: dikeyde karakter ortanın biraz üstünde (alttaki başparmak alanı boş kalır), kamera yatay moda göre ~%49 daha uzak --- */
-{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(PT10.port&&MODE==='play'){const K=1.24*1.2;/* dikey: 1.0.6'da %24, 1.0.7'de +%20 daha uzak */const off=2.6*.45*K*cam.zoom/* karakter ortaya %55 daha yakın */*(document.body.classList.contains('mob')?.81:1);const tx=cam.x+cam.px*.6,tz=cam.z+off+cam.pz*.6;camera.position.x=tx+(camera.position.x-tx)*K;camera.position.y*=K;camera.position.z=tz+(camera.position.z+off-tz)*K;camera.lookAt(tx,0,tz);}}catch(e){}return r;};}
+{const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(PT10.port&&MODE==='play'){const K=1.24*1.2;/* dikey: 1.0.6'da %24, 1.0.7'de +%20 daha uzak */const off=2.6*.45*K*cam.zoom/* karakter ortaya %55 daha yakın */*(document.body.classList.contains('mob')?-.2:1)/* testçi 2026-12-08: .81 karakteri ekranın %31'ine itiyordu, HUD altında kalıyordu; -.2 ≈ %54 */;const tx=cam.x+cam.px*.6,tz=cam.z+off+cam.pz*.6;camera.position.x=tx+(camera.position.x-tx)*K;camera.position.y*=K;camera.position.z=tz+(camera.position.z+off-tz)*K;camera.lookAt(tx,0,tz);}}catch(e){}return r;};}
 /* --- dokunmatik HUD: tek otorite. Başparmak yayı + iksirler + harita koridoru --- */
 function layoutMobileHud10(){try{if(HMODE!=='touch'||!document.body.classList.contains('mob'))return;const vw=innerWidth,vh=innerHeight,cs=getComputedStyle(document.documentElement);
  const sr=parseFloat(cs.getPropertyValue('--sr'))||0,sb=Math.max(parseFloat(cs.getPropertyValue('--sbp'))||0,0);const port=isPort10();const u=Math.max(.82,Math.min(1.15,Math.min(vw,vh)/400));
@@ -17347,7 +17405,7 @@ XTICK.push(dt=>{for(const b of NAV11.beams){if(b.z!==Z)continue;b.ph+=dt;b.m.mat
   const col=Z.kind==='town'?'#7fe0ff':'#3fe0cc';mmc.save();if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(t*4),0,7);mmc.stroke();mmc.fillStyle=col;mmc.font='bold 11px sans-serif';mmc.textAlign='center';mmc.fillText('⬇',X,Y+4);}
   else{const a=Math.atan2(Y-100,X-100);mmc.translate(100+Math.cos(a)*84,100+Math.sin(a)*84);mmc.rotate(a);mmc.fillStyle=col;mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-5,-6);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();}mmc.restore();}catch(e){}};}
 /* yeni oyuncuya kalede yön: ilk inişe kadar üst ipucu */
-setInterval(()=>{try{if(MODE!=='play'||!P||Z!==TOWN||(P.maxFloor||1)>1||panelOpen())return;if(!NAV11.hint||performance.now()-NAV11.hint>40000){NAV11.hint=performance.now();msg('<b style="color:#7fe0ff">➤ Mahzene inmek için ışık sütunlu Geçit Taşı\'na git (haritada ⬇)</b>');}}catch(e){}},5000);
+setInterval(()=>{try{if(MODE!=='play'||!P||Z!==TOWN||(P.maxFloor||1)>1||panelOpen())return;if((NAV11.hn||0)<2&&(!NAV11.hint||performance.now()-NAV11.hint>40000)){NAV11.hint=performance.now();NAV11.hn=(NAV11.hn||0)+1;msg('<b style="color:#7fe0ff">➤ Mahzene inmek için ışık sütunlu Geçit Taşı\'na git (haritada ⬇)</b>');}}catch(e){}},5000);
 /* dikili taşlar: kale bölgeleri arası ışınlanma */
 const STN11=[['Meydan',23,24.5],['Çarşı Mahallesi',61,21],['Kül Bahçeleri',18,52],['Kanal Rıhtımı',60,54],['Kervan Kapısı',40,31]];
 function stoneMesh11(){const g=new THREE.Group();const M=propMats();const ob=new THREE.Mesh(new THREE.CylinderGeometry(.22,.42,2.4,4),M.stoneD);ob.position.y=1.2;ob.rotation.y=Math.PI/4;g.add(ob);
@@ -18316,7 +18374,7 @@ setTimeout(()=>{try{if(FX13.on)for(const k in FX13.n)for(let i=0;i<FX13.n[k];i++
    2) Arayüz: metin düğümleri ve düğme/başlık nitelikleri; tam eşleşme sözlüğü + sayılı kalıplar (oyun ekonomisinin gözlemcisiyle aynı yöntem)
    3) Eşya adları kayıtta Türkçe durur; gösterimde çevrilir (eşsiz eşyaların özel adları Türkçe kalır)
    Dil değişince sayfa yeniden yüklenir (veri tabloları açılışta çevrilir). Kapsam dışı: uzun anlatı diyalogları, kodeks metinleri, sürüm notları. ================= */
-const LANG12=(()=>{try{const u=new URL(location.href).searchParams.get('lang');if(u==='en'||u==='tr')return u;}catch(e){}return SET.lang==='tr'?'tr':'en';})();
+const LANG12=(()=>{try{const u=new URL(location.href).searchParams.get('lang');if(u==='en'||u==='tr')return u;}catch(e){}if(SET.lang==='tr'||SET.lang==='en')return SET.lang;try{const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);for(const l of ls){const b=String(l||'').toLowerCase().split(/[-_]/)[0];if(b==='tr'||b==='en')return b;}}catch(e){}return 'en';})();
 const EN12D={
  cls:{sovalye:['Ash Knight','Heavy-armored brawler. Fuelled by rage; crushes, burns, staggers.','Rage'],cadi:['Storm Witch','Fragile but devastating. Wipes areas with ice, fire and lightning.','Mana'],
   avci:['Shadow Hunter','Fast, deadly marksman. Rains arrows, sets traps, vanishes into shadow.','Focus'],rahip:['Blood Priest','Raises the dead and casts with blood. Fights behind an army.','Spirit'],
@@ -30971,12 +31029,110 @@ const klip125={on:false,hepsi:false,ad:null,hook:false,K:{},ok:0,wI:1,wW:0,wR:0,
  /* hep yükle; tüm betikler yüklendikten sonra (en dış sarmalayıcı) kur */
  setTimeout(()=>{const K=klip125;K.yukle();K.kur();if(K.ad)K.on=true;},0);}
 
+/* ===== x126 · Testçi cilası (2026-12-08, testci ajanı · qa_out/deneyim/degerlendirme.md hızlı kazanımlar) =====
+   Hepsi sarmalayıcı ya da seyrek (300 ms) bekçi; kare başına DOM yazımı yok, yazım yalnız durum değişince.
+   1) Etkileşim önceliği: menzildeki NPC, kendisinden en çok 1,1 birim daha yakın bir istasyona/eşyaya yenilmez (Demirci ↔ Efsun Masası).
+   2) Kasaba kurulunca etkileşim alanı başka bir şeyle üst üste binen NPC'ler en yakın boş, yürünebilir noktaya kaydırılır (sayı aynı).
+   3) Çakışma bekçisi: bark balonu hedef kartı/görev paneliyle kesişirse gizlenir; dikeyde mesaj akışı görev panelinin altına iner;
+      üst üste binen dünya etiketlerinden uzaktaki soldurulur; etkileşim tuşunun gösterdiği nesnenin etiketi vurgulanır (alt satır gizli).
+   4) Savaşta (8 birimde canlı düşman) gövdeye body.cbt126: diyalog kutusu masaüstünde üste çıkar, mobilde sönükleşir.
+   5) Mobilde günlük hedef kartı katlı başlar (başlığa dokununca açılır). Masaüstünde "dokun" yerine "tıkla". Menü düğmesine çizgi simgesi. */
+const C126={sep:null,dim:new Set(),hl:null,cbt:false,lg:null};
+{const _ni=nearestInter;nearestInter=function(){const b=_ni.apply(this,arguments);try{if(b&&/^(npc|selvi)/.test(b.kind)&&Z&&P){/* ana geçitler (Kafes, portal, sandık, cihaz, kademe) kapıdaki nöbetçiye yenilmez */const bd=Math.hypot(b.x-P.x,b.z-P.z);for(const it of Z.inter){if(it.used||it.hidden||!/^(wp|portal|stash|device|tier)$/.test(it.kind))continue;const d=Math.hypot(it.x-P.x,it.z-P.z);if(d<it.r&&d<bd+.8)return it;}return b;}}catch(e){return b;}try{if(!b||!/^xs_/.test(b.kind||'')||!Z||!P)return b;/* yalnız yan istasyonlar (xs_*) NPC'ye yenilir; Kafes/geçit/portal/sandık hep kazanır */
+ const bd=Math.hypot(b.x-P.x,b.z-P.z);let n=null,nd=bd+1.1;for(const it of Z.inter){if(it.used||it.hidden||!/^(npc|selvi)/.test(it.kind))continue;const d=Math.hypot(it.x-P.x,it.z-P.z);if(d<it.r&&d<nd){nd=d;n=it;}}return n||b;}catch(e){return b;}};}
+function wall126(x,z){try{if(typeof isWall10==='function')return isWall10(Z,Math.floor(x),Math.floor(z));const W=Z.W;return Z.grid[Math.floor(z)*W+Math.floor(x)]===1;}catch(e){return true;}}
+function sep126(){const z=TOWN;if(!z||!z.inter)return;const npc=it=>/^(npc|selvi)/.test(it.kind);let moved=0;
+ const rigOf=it=>{if(it.g&&it.g.position)return it.g;let best=null,bd=.9;for(const a of z.anim||[]){if(a.t!=='npc'||!a.r||!a.r.root||a.r.role10)continue;const p=a.r.root.position,d=Math.hypot(p.x-it.x,p.z-it.z);if(d<bd){bd=d;best=a.r.root;}}return best;};
+ for(let pass=0;pass<3;pass++)for(const a of z.inter){if(!npc(a)||a.hidden)continue;
+  const hit=z.inter.find(b=>b!==a&&!b.hidden&&Math.hypot(a.x-b.x,a.z-b.z)<Math.min(a.r||1.5,b.r||1.5)*.9);if(!hit)continue;
+  const g=rigOf(a);if(!g)continue;let best=null;
+  for(let r=1;r<=4.6&&!best;r+=.4)for(let k=0;k<16;k++){const t=k/16*Math.PI*2,x=a.x+Math.cos(t)*r,y=a.z+Math.sin(t)*r;
+   if(wall126(x,y)||wall126(x+.5,y)||wall126(x-.5,y)||wall126(x,y+.5)||wall126(x,y-.5))continue;
+   if(z.inter.some(b=>b!==a&&!b.hidden&&Math.hypot(x-b.x,y-b.z)<Math.max(1.5,Math.min(a.r||1.5,b.r||1.5)*.95)))continue;best=[x,y];break;}
+  if(!best)continue;const dx=best[0]-a.x,dz=best[1]-a.z;
+  for(const l of z.labels||[])if(Math.hypot(l.x-a.x,l.z-a.z)<.6){l.x+=dx;l.z+=dz;}
+  g.position.x+=dx;g.position.z+=dz;a.x=best[0];a.z=best[1];moved++;}
+ C126.sep=moved;}
+function rc126(e){if(!e)return null;const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.1)return null;const r=e.getBoundingClientRect();return r.width>2?r:null;}
+function ov126(a,b,m){return !!(a&&b)&&a.left<b.right-(m||0)&&b.left<a.right-(m||0)&&a.top<b.bottom-(m||0)&&b.top<a.bottom-(m||0);}
+function guard126(){if(typeof MODE==='undefined'||MODE!=='play'||!P||!Z)return;const D=document,B=D.body,mob=B.classList.contains('mob');
+ C126.t=(C126.t||0)+1;if(Z===TOWN&&Z.inter&&(Z.inter.length!==C126.n||C126.t%10===0)){C126.n=Z.inter.length;try{sep126();}catch(e){C126.sep=0;}}
+ /* savaş durumu */let c=false;if(Z.enemies)for(const e of Z.enemies){if(!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<8){c=true;break;}}if(c!==C126.cbt){C126.cbt=c;B.classList.toggle('cbt126',c);}
+ /* bark ↔ hedef kartı / görev paneli */const bk=D.getElementById('bark10');if(bk){const r=bk.style.display==='none'?null:bk.getBoundingClientRect();const hit=!!r&&r.width>2&&[D.getElementById('gl14'),D.getElementById('xqt')].some(e=>ov126(r,rc126(e),2));if(hit!==bk.classList.contains('hid126'))bk.classList.toggle('hid126',hit);}
+ /* dikey: mesaj akışı görev panelinin altına (top başka kodca satır içi yazılıyor: değişken + sınıf ile) */const ll=D.getElementById('lootlog'),xq=rc126(D.getElementById('xqt'));if(ll){let on=false,top='';if(mob&&B.classList.contains('port')&&xq){if(ll.classList.contains('mv126'))on=true;else{const lr=ll.getBoundingClientRect();let t=lr.top,b=lr.bottom,l=lr.left,r=lr.right;for(const c of ll.children){const q=c.getBoundingClientRect();if(q.height<2)continue;t=Math.min(t,q.top);b=Math.max(b,q.bottom);l=Math.min(l,q.left);r=Math.max(r,q.right);}on=b-t>2&&ov126({left:l,right:r,top:t,bottom:b},xq,1);}if(on)top=Math.round(xq.bottom+8)+'px';}
+  if(on!==ll.classList.contains('mv126'))ll.classList.toggle('mv126',on);if(top&&top!==C126.lg){C126.lg=top;ll.style.setProperty('--llt126',top);}}
+ /* dünya etiketleri: çakışan çiftte uzaktakini soldur; etkileşim nesnesinin etiketini vurgula */
+ const L=[];if(Z.labels)for(const l of Z.labels){const e=l.el;if(!e||!e.isConnected)continue;const r=rc126(e);if(r)L.push([l,e,r,Math.hypot(l.x-P.x,l.z-P.z)]);}
+ const dim=new Set();for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ov126(L[i][2],L[j][2],3))dim.add(L[i][3]>L[j][3]?L[i][1]:L[j][1]);
+ for(const e of C126.dim)if(!dim.has(e))e.classList.remove('dim126');for(const e of dim)if(!C126.dim.has(e))e.classList.add('dim126');C126.dim=dim;
+ let hl=null;try{const it=nearestInter();if(it&&rc126(D.getElementById('ctx'))){for(const x of L)if(Math.hypot(x[0].x-it.x,x[0].z-it.z)<.7){hl=x[1];break;}}}catch(e){}
+ if(hl!==C126.hl){if(C126.hl)C126.hl.classList.remove('hl126');if(hl)hl.classList.add('hl126');C126.hl=hl;}
+ /* günlük hedef kartı: mobilde katlı başlar */const g=D.getElementById('gl14');if(g&&mob&&!g.dataset.k126){g.dataset.k126='1';g.classList.add('kat126');const h=g.querySelector('h4');if(h)h.addEventListener('click',ev=>{if(ev.target.closest('button'))return;g.classList.toggle('kat126');});}
+ /* menü düğmesi: yazı tipinde ☰ yoksa boş görünüyordu → çizgi simgesi */const m=D.getElementById('bMenu26');if(m&&!m.querySelector('svg')){for(const n of [...m.childNodes])if(n.nodeType===3)n.remove();m.insertAdjacentHTML('afterbegin','<svg class="m81" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>');}
+}
+setInterval(()=>{try{guard126();}catch(e){}},300);
+/* masaüstünde "dokun" → "tıkla" (dokunmatik olmayan cihaz) */
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(!document.body.classList.contains('mob')&&!matchMedia('(pointer:coarse)').matches){const b=document.getElementById('pBody');if(b)for(const e of b.querySelectorAll('.tip0,.tip small')){const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(n.nodeValue.includes('eşyaya dokun'))n.nodeValue=n.nodeValue.replace('eşyaya dokun','eşyaya tıkla');}}}catch(e){}return r;};}
+/* İngilizce modda kalan arayüz metinleri (testçi 2026-12-08); uzun hikâye/diyalog metinleri bilerek Türkçe kalır */
+if(typeof EN12D!=='undefined')Object.assign(EN12D.ui,{
+ 'Söküm, üretim, tavlama':'Salvage, crafting, tempering','Küre takası, iksirler':'Orb trade, potions','Kumar':'Gambling','Binek ahırı':'Mount stable',
+ 'Efsun · öz · mücevher · mitik':'Enchant · essence · jewels · mythic','Eşya dök · çekiç oyunu':'Cast items · hammer game',
+ 'Cephanelik':'Armory','Kodex':'Codex','Kalkan':'Shield','Kaçınma':'Evasion','Saldırı':'Attack','Büyü':'Spell','Saldırı gücü':'Attack power','Büyü gücü':'Spell power',
+ '⇣ Sadece daha iyileri topla':'⇣ Only pick up upgrades','Sadece daha iyileri topla':'Only pick up upgrades','Boş':'Empty','Boş.':'Empty.',
+ "İlah yolu · seviye 100'de açılır":'Path of the Gods · unlocks at level 100','Ateş Bilgesi':'Fire Sage','Buz Kalesi':'Ice Bastion','Savaş Ritmi':'War Rhythm','Kan Vahşeti':'Blood Frenzy','Fırtına Örtüsü':'Storm Veil',
+ 'Kalede beklenir':'Awaits in the keep','Meydan':'Square','Bir eşyaya tıkla':'Click an item','Bir eşyaya tıkla.':'Click an item.'});
+
 /* V1-03 · Ayarlar → Oyun: "Hazır animasyon" aç/kapa (SET.klip). 125_klip.js her karede SET.klip===false'a bakar; ek kanca gerekmez. */
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.klip127'))return r;
  const d=document.createElement('div');d.className='clw n26 klip127';d.dataset.n26=1;d.dataset.t14='oyun';
  const f=()=>`<span class="lb26">${T16('Hazır animasyon','Motion clips')}</span><span class="bg26"><button type="button" class="btn sm" data-klip127="1">${SET.klip===false?T16('Kapalı','Off'):T16('Açık','On')}</button></span><small style="display:block;color:#8a7a5a">${T16('Şövalye yürü/koş/bekle için hazır klip; kapalıysa prosedürel.','Prebuilt clips for Knight walk/run/idle; when off, procedural motion.')}</small>`;
  d.innerHTML=f();d.onclick=ev=>{if(!ev.target.closest('[data-klip127]'))return;SET.klip=SET.klip===false;saveSet();d.innerHTML=f();};
  const p=b.querySelector('.hz64')||b.querySelector('.bat14')||b.querySelector('.tabs15');if(p)p.after(d);else b.firstChild.before(d);}catch(e){}return r;};}
+
+/* ===== 127 · Girdi katmanı: diyalog / seçim / modal / panel açıkken dövüş tuşları girdiyi bırakır (body.km-odak) ===== */
+const OD127={on:0,t:0};
+function odak127(){const on=!!((typeof DLG!=='undefined'&&DLG.on)||PANEL||document.querySelector('#rcO:not(.hide),#boonO:not(.hide),.modal'));
+ if(on!==!!OD127.on){OD127.on=on?1:0;document.body.classList.toggle('km-odak',on);}}
+{const st=document.createElement('style');st.textContent=`
+#s0,#s1,#s2,#s3,#s4,#sR,#sT,#f0,#f1,#f2,#f3,#oH,#oM,#ofk5,#sabar,#bSk,#bPas,#bInv,#ctx{transition:opacity .18s ease}
+body.km-odak #s0,body.km-odak #s1,body.km-odak #s2,body.km-odak #s3,body.km-odak #s4,body.km-odak #sR,body.km-odak #sT,body.km-odak #f0,body.km-odak #f1,body.km-odak #f2,body.km-odak #f3,body.km-odak #oH,body.km-odak #oM,body.km-odak #ofk5,body.km-odak #sabar{opacity:.22!important;pointer-events:none!important}
+body.km-odak #ctx{opacity:0!important;pointer-events:none!important}
+body.tch68.km-odak #joy{opacity:.35}`;document.head.appendChild(st);}
+{const _dn=dlgNext;dlgNext=function(){const r=_dn.apply(this,arguments);odak127();return r;};}
+{const _m=modal;modal=function(){const r=_m.apply(this,arguments);odak127();return r;};}
+{const _mc=modalClose;modalClose=function(){const r=_mc.apply(this,arguments);odak127();return r;};}
+{const _op=openPanel;openPanel=function(){const r=_op.apply(this,arguments);odak127();return r;};}
+{const _cp=closePanel;closePanel=function(){const r=_cp.apply(this,arguments);odak127();return r;};}
+/* dokunma: katman açıkken sağ yarıdaki dokunuş saldırıya gitmez */
+addEventListener('pointerdown',e=>{if(!OD127.on||e.pointerType==='mouse')return;const t=e.target;if(t&&t.id==='touch'&&e.clientX>=innerWidth*.4){e.stopImmediatePropagation();}},true);
+/* güvenlik ağı: başka yoldan açılan/kapanan katmanlar (0,25 sn'de bir okuma; yazma yalnız durum değişince) */
+XTICK.push(dt=>{OD127.t-=dt;if(OD127.t>0)return;OD127.t=.25;odak127();});
+
+/* V7-18 · yeni oyuncu kasabada: tek yönlendirme ("Sıradaki adım" hapı); kalabalık duyurular ilk inişe kadar susar */
+{
+const RX128=/sezon kural|Mahzene inmek için|9fe07a/;
+const _m128=msg;msg=function(h){try{if(document.body.classList.contains('ilk128')&&typeof h==='string'&&RX128.test(h))return;}catch(e){}return _m128.apply(this,arguments);};
+let on128=false,txt128='',el128=null,wp128=null;
+function yeni128(){return MODE==='play'&&P&&Z===TOWN&&(P.maxFloor||1)<=1;}
+let hid128=[];
+function lbl128(){const r=el128.getBoundingClientRect();if(r.width<2)return;const nh=[];const ls=document.querySelectorAll('#labels .lbl');
+for(let i=0;i<ls.length;i++){const q=ls[i].getBoundingClientRect();const hit=q.width>0&&q.right>r.left-4&&q.left<r.right+4&&q.bottom>r.top-4&&q.top<r.bottom+4;if(hit){nh.push(ls[i]);if(!ls[i].classList.contains('h128'))ls[i].classList.add('h128');}}
+for(let i=0;i<hid128.length;i++)if(nh.indexOf(hid128[i])<0)hid128[i].classList.remove('h128');hid128=nh;}
+function tick128(){try{
+const y=yeni128();
+if(y!==on128){on128=y;document.body.classList.toggle('ilk128',y);}
+if(!y){if(el128&&el128.classList.contains('on')){el128.classList.remove('on');for(let i=0;i<hid128.length;i++)hid128[i].classList.remove('h128');hid128=[];}return;}
+if(!el128){el128=document.createElement('div');el128.id='ilk128';el128.setAttribute('aria-hidden','true');document.body.appendChild(el128);}
+if(!wp128||wp128.z!==Z)wp128={z:Z,w:Z.inter&&Z.inter.find(i=>i.kind==='wp')};
+const wg128=wp128.w;if(!wg128){el128.classList.remove('on');return;}
+const d=Math.round(Math.hypot(P.x-wg128.x,P.z-wg128.z));
+const s=d<=4?T16('Geçit Taşı\'na dokun','Touch the Waystone'):T16('Geçit Taşı\'na git · '+d+' m','Go to Waystone · '+d+' m');
+if(s!==txt128){txt128=s;el128.innerHTML='<b>'+s+'</b>';}
+if(!el128.classList.contains('on'))el128.classList.add('on');
+lbl128();
+}catch(e){}}
+setInterval(tick128,400);
+}
 
 })();
 </script>
