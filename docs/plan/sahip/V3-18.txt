@@ -1,0 +1,3 @@
+dal: claude/jolly-einstein-97wvmn
+tarih: 2026-12-08
+madde: **Kumanda ile her panel:** radyal menü, tam menü gezinme testi

@@ -62,3 +62,8 @@ trNode12(document.body)
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',re111)
 else setTimeout(re111,0)
 }
+
+/* günlük görev adları (13_content QD şablonları; takip kutusu ve panel) */
+try{Object.assign(EN12D.ui,{'beceri kullan':'use skills'})
+EN12D.rx.unshift([/^(\d+) beceri kullan$/i,'Use $1 skills'],[/^(\d+) kat bekçisi sandığı aç$/i,'Open $1 floor guardian chests'],[/^(\d+) nadir\/elit düşman öldür$/i,'Kill $1 rare/elite enemies'],
+ [/^(\d+) kat in$/i,'Descend $1 floors'],[/^(\d+) düşman öldür$/i,'Kill $1 enemies'],[/^(\d+) kayıp maceracı kurtar$/i,'Rescue $1 lost adventurers'])}catch(e){}

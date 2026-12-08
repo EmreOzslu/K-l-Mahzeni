@@ -1,0 +1,14 @@
+/* x121 · V3-02 · oturum özeti kartı */
+#oz121{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(4,3,2,.6);padding:12px}
+#oz121 .oz121c{width:min(360px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 16px 12px;border-radius:12px;border:1px solid rgba(255,214,150,.3);background:linear-gradient(#1d160e,#110d08);color:#efe2c8;font:14px/1.35 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#oz121 h3{margin:0 0 10px;font-size:18px;color:#ffd38a;display:flex;flex-direction:column}
+#oz121 h3 small{font-size:12px;font-weight:400;color:#c9b894}
+#oz121 .oz121r{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(255,214,150,.08)}
+#oz121 .oz121r b{color:#e8b860;text-align:center}
+#oz121 .oz121r em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+#oz121 .oz121b{margin:8px 0 2px;padding:6px 8px;border-radius:8px;border:1px solid var(--c);color:var(--c);font-weight:600}
+#oz121 .oz121g{margin:10px 0;padding:8px 10px;border-radius:8px;background:rgba(232,184,96,.1);display:flex;flex-direction:column;gap:2px}
+#oz121 .oz121g small{color:#c9b894;font-size:12px}
+#oz121 .oz121a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#oz121 .oz121a label{font-size:12px;color:#c9b894;display:flex;align-items:center;gap:6px}
+#oz121 .oz121a .btn{min-width:96px;min-height:40px}

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """HUD çakışma testi (Playwright, öneri C7).
 
-7 ekran boyutunda (Android yatay/küçük, iPhone yatay, dikey mobil, iPad yatay, masaüstü, Full HD)
-yeni karakter → kasaba → zindan açar; ekrandaki her üst düzey HUD öğesinin dikdörtgenini 1,5 sn arayla
+9 ekran boyutunda (Android yatay/küçük, iPhone yatay, dikey mobil, iPad yatay, masaüstü, Full HD,
+küçük dikey Android, iPhone dikey) yeni karakter → kasaba → zindan açar; 'donus' görünümü zindanda telefonu
+döndürür (yatay → dikey → yatay) ve her duruşu ayrı sahne olarak ölçer (V3-19: geçişte HUD bozulmaz); ekrandaki her üst düzey HUD öğesinin dikdörtgenini 1,5 sn arayla
 3 kez ölçer. Üç ölçümde de kesişen çiftler "kalıcı" çakışmadır (hata), yalnız bazılarında görülenler
 "geçici"dir (ganimet günlüğü, bölge afişi gibi anlık geçişler).
 Süs çerçeveleri (hL hR hC) ve soluk filigran (alfa) bilerek taşar; sayılmaz.
@@ -16,7 +17,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.pat
 UA = 'Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36'
 UAI = 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
 VIEWS = [('android-yatay', 851, 393, True, UA), ('kucuk-android', 740, 360, True, UA), ('iphone-yatay', 844, 390, True, UAI),
-         ('dikey-mobil', 393, 851, True, UA), ('ipad-yatay', 1180, 820, True, UAI), ('masaustu', 1366, 768, False, None), ('fullhd', 1920, 1080, False, None)]
+         ('dikey-mobil', 393, 851, True, UA), ('ipad-yatay', 1180, 820, True, UAI), ('masaustu', 1366, 768, False, None), ('fullhd', 1920, 1080, False, None),
+         ('dikey-kucuk', 360, 740, True, UA), ('iphone-dikey', 390, 844, True, UAI), ('donus', 851, 393, True, UA)]
 PROBE = r"""()=>{
 const W=innerWidth,H=innerHeight,out=[];
 const vis=e=>{const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<0.05)return false;
@@ -49,8 +51,12 @@ async def run(p,port,name,w,h,mob,ua):
     await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
     await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
     res={}
-    for sc,code in (('kasaba',None),('zindan',"(()=>{enterFloor(2,55);return 1})()")):
+    SC=[('kasaba',None,None),('zindan',"(()=>{enterFloor(2,55);return 1})()",None)]
+    if name=='donus': SC=[('zindan',"(()=>{enterFloor(2,55);return 1})()",None),('dikey',None,(h,w)),('geri-yatay',None,(w,h))]
+    for sc,code,vp in SC:
         if code: await ev(code); await pg.wait_for_timeout(4000); await ev(clean)
+        if vp: await pg.set_viewport_size({'width':vp[0],'height':vp[1]}); await pg.wait_for_timeout(2500); await ev(clean)
+        cw,ch=vp or (w,h)
         sets=[]
         for rep in range(3):
             if rep: await pg.wait_for_timeout(1500)
@@ -62,7 +68,7 @@ async def run(p,port,name,w,h,mob,ua):
             sets.append(cur)
         keep=set(sets[0])&set(sets[1])&set(sets[2]); ov=[f"{k} {sets[2][k]}" for k in sorted(keep)]
         gec=sorted((set(sets[0])|set(sets[1])|set(sets[2]))-keep)
-        off=[f"{x['n']} dışarıda" for x in boxes if not x.get('cl') and (x['l']<-2 or x['t']<-2 or x['r']>w+2 or x['b']>h+2)]
+        off=[f"{x['n']} dışarıda" for x in boxes if not x.get('cl') and (x['l']<-2 or x['t']<-2 or x['r']>cw+2 or x['b']>ch+2)]
         res[sc]={'ov':ov,'off':off,'boxes':boxes,'gec':gec}
         try: await pg.screenshot(path=os.path.join(OUT,f'{name}-{sc}.png'),timeout=90000)
         except Exception as ex: errs.append('ss '+str(ex)[:60])

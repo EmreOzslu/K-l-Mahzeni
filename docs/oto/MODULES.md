@@ -332,3 +332,9 @@
 | `x/114_harita.js` | x114 · V3-11 · Mini harita etkileşimi: dokun → büyük harita, haritaya dokun → otomatik yürü | 7 |
 | `x/115_takip.js` | x115 · V3-12 · Görev takibi: sağ üstte en çok 3 satır, satıra dokun → hedefe otomatik yol | 4 |
 | `x/116_istasyon.js` | x116 · V3-06 kalanı · İstasyon panelleri ortak şablon: sol liste · sağ önizleme · tek eylem | 7 |
+| `x/117_ganimet.js` | x117 · Hata 5 + V2-02 + V3-17 · Para-eşya ipucu · kural listeli ganimet filtresi · etiket havuzu ve tavanı | 8 |
+| `x/118_kacis.js` | x118 · V3-09 · Kaçış şarjları: takla düğmesinde ince dolum halkası + şarj noktaları | 1 |
+| `x/119_padmenu.js` | x119 · V3-18 · Kumanda: radyal panel menüsü + harita açıkken hareket kilidi | 5 |
+| `x/120_arama.js` | x120 · V3-15 · Panellerde tek arama kutusu: yazılana uyan eşya vurgulanır | 4 |
+| `x/121_ozet.js` | x121 · V3-02 · Oturum sonu özet kartı | 5 |
+| `x/122_mesaj.js` | x122 · V3-13 · Hızlı mesaj çarkı: Buraya · Yardım · İksirim yok · Patron | 6 |

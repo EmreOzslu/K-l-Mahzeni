@@ -12,8 +12,11 @@ setInterval(menuIco81,1000);
 const HD81={t:0,pos:''};
 XTICK.push(()=>{const n=performance.now();if(n<HD81.t||MODE!=='play')return;HD81.t=n+1000;const t=document.getElementById('tl77'),m=document.getElementById('mmw');if(!t||!m)return;
  const r=m.getBoundingClientRect(),l=document.getElementById('ml17');const lr=l?l.getBoundingClientRect():null;
- const top=Math.round(lr&&lr.height?Math.max(r.top,lr.bottom+3):r.top+2),right=Math.round(innerWidth-r.left+4);const p=top+','+right;
- if(p!==HD81.pos){HD81.pos=p;t.style.top=top+'px';t.style.right=right+'px';}});
+ const top=Math.round(lr&&lr.height?Math.max(r.top,lr.bottom+3):r.top+2),right=Math.round(innerWidth-r.left+4);
+ /* V3-19: dar dikeyde süre etiketi sol üst sayaçlara (#xhud2) ve can satırına (#pst10) biniyordu → onların altına iner */
+ let tp=top;const tw=t.offsetWidth||70,tl=innerWidth-right-tw;for(const id of ['xhud2','pst10']){const xh=document.getElementById(id);if(!xh)continue;const xr=xh.getBoundingClientRect();if(xr.width&&xr.height&&tl<xr.right+4&&innerWidth-right>xr.left&&tp<xr.bottom+2&&tp+16>xr.top)tp=Math.round(xr.bottom+4);}
+ const p=tp+','+right;
+ if(p!==HD81.pos){HD81.pos=p;t.style.top=tp+'px';t.style.right=right+'px';}});
 
 
 

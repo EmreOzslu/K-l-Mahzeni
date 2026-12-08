@@ -1,0 +1,3 @@
+dal: claude/jolly-einstein-97wvmn
+tarih: 2026-12-08
+madde: **Oturum sonu özet kartı:** kazanılan altın, eşya, ilerleme, yarın için bir hedef

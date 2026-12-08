@@ -1,3 +1,0 @@
-dal: claude/jolly-einstein-97wvmn
-tarih: 2026-12-07
-madde: **İstasyon panelleri ortak şablon:** demirci, simyacı, kumar; sol liste, sağ önizleme, tek eylem

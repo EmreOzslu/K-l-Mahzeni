@@ -127,7 +127,7 @@ Yapılacakların tamamı **`docs/plan/`** altında 5 pakete bölünmüş 100 mad
 |---|---|---|
 | 1 | Kafa bazen yamuluyor | ✅ kök neden bulundu (z dönüşü birikiyordu), `y16` her kare sıfırlar. Cihazda bakılmalı |
 | 2 | Safari'de tetik/beceri tuşları donuyor | 🟡 R1 odak koruması + `y16` dokunmatik uzlaştırma; cihazda doğrulanacak |
-| 5 | Orb/Kaos/İlahi/Vaal ipucu | 🟡 R3 Y5 (`CU14`); cihazda bakılmalı |
+| 5 | Orb/Kaos/İlahi/Vaal ipucu | 🟡 R3 Y5 + x117: tüm küre/parşömen metinleri gerçek davranıştan yazıldı (Vaal olasılıkları dahil), yerdeki para etiketi de ipucu verir; cihazda ölçülmedi |
 | 6 | Safari tam ekrandan çıkıyor, "medya" sanılıyor | 🟡 R1 Media Session + ⛶ dönüş; cihazda doğrulanacak |
 | 7 | Fontlar ve karakter yaratma ekranı sönük | 🟡 R3 Y7; Emre'nin gözüyle bakılmalı |
 | 8 | Postür kukla gibi (en büyük sorun) | 🟡 K7 + R2; büyücü/sınıf duruşları gerçek cihazda bakılmalı |

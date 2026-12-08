@@ -1,0 +1,3 @@
+dal: claude/jolly-einstein-97wvmn
+tarih: 2026-12-08
+madde: **Dikey ve tek el modu cilası:** yatay/dikey geçiş testi, `hud.py` kapsamı genişler

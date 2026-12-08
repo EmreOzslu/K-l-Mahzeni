@@ -12,6 +12,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `a11yApply12` | 99zzz_a11y12.js | 109_okunur.js | — |
 | `addLight` | 03_engine.js | 89_perf10.js | — |
 | `bmusLoad` | 59b_bossmusic.js | 76_r1.js | — |
+| `cellHTML` | 09_ui.js | 120_arama.js | — |
 | `cmbFace23` | 99zzzzzzzzz_cmb23.js | 99zzzzzzzzzzzz_fix26.js | — |
 | `dmgNum` | 09_ui.js | 109_okunur.js | — |
 | `dmusLoad` | 59_music.js | 76_r1.js | — |
@@ -20,26 +21,35 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `dropItem` | 08_events.js | 99zzzzzz_dov16.js | 13_content.js, 15_big.js, 16_fun.js, 18_km2.js, 18_km2.js, 38_wave2.js, 53_design.js, 60_final.js, 99h_ntf10.js, 99x_bal11.js, 34_v1.js, 44_akis.js, 66_ganimet.js, 76_faz1.js |
 | `dropOrb` | 08_events.js | 99zzzzzz_dov16.js | — |
 | `drsTick` | 12c_party.js | 69_fps.js, 99zzzzzzzzzzzz_fix26.js | — |
+| `drwPadOpen32` | 32_kumanda.js | 119_padmenu.js | — |
 | `dvCard8` | 78_r3.js | 99zzzzzzzzzzzz_fix26.js | 63_inis.js |
 | `dvHud8` | 78_r3.js | 99zzzzzzzzzzzz_fix26.js | — |
 | `flashFx` | 03_engine.js | 110_efekt.js | — |
+| `focusables` | 11_pad.js | 119_padmenu.js | — |
 | `gBlocked` | 68_guard.js | 99zzzzzzzz_ui20.js | — |
 | `kdxUy19` | 99zzzzzz_zkdx19.js | 112_yolipucu.js | — |
+| `lfHide` | 18_km2.js | 117_ganimet.js | — |
 | `loadBgm` | 01b_samples.js | 99e_fix10.js | — |
 | `loadSamples` | 01b_samples.js | 89_perf10.js | — |
 | `mkPeer` | 12_net.js | 97_net10.js | — |
+| `netRecv` | 12_net.js | 122_mesaj.js | — |
 | `npcHTML` | 09_ui.js | 116_istasyon.js | — |
+| `openX` | 13_content.js | 119_padmenu.js | — |
 | `p2pWire` | 12b_room.js | 97_net10.js | — |
 | `padStart` | 31_padnav.js | 32_kumanda.js | — |
+| `pickup` | 08_events.js | 121_ozet.js | — |
 | `pingTick` | 12c_party.js | 97_net10.js | — |
 | `proStart10` | 99k_prolog10.js | 99zzzzzzzzzzzzzz_intro27.js | 99p_sfx10.js, 99zzz_content12.js, 99zzz_v12.js |
 | `qTracker` | 14_more.js | 115_takip.js | — |
-| `renderPanel` | 09_ui.js | 109_okunur.js, 110_efekt.js, 113_okyon.js | 107_panel.js, 108_vitrin.js |
+| `renderPanel` | 09_ui.js | 109_okunur.js, 110_efekt.js, 113_okyon.js, 120_arama.js | 107_panel.js, 108_vitrin.js |
 | `roomHost` | 12b_room.js | 81_online.js | — |
-| `saRing` | 26_action.js | 99b_capstone10.js, 99h_ntf10.js | — |
+| `saRing` | 26_action.js | 99b_capstone10.js, 99h_ntf10.js, 122_mesaj.js | — |
 | `setHTML` | 09_ui.js | 109_okunur.js, 110_efekt.js, 113_okyon.js | — |
+| `showTitle` | 10_main.js | 121_ozet.js | — |
 | `snapAt` | 12c_party.js | 97_net10.js | — |
 | `spr13` | 99zzz_fx13.js | 110_efekt.js | — |
+| `startGame` | 10_main.js | 121_ozet.js | — |
+| `switchZone` | 10_main.js | 117_ganimet.js | — |
 | `trNode12` | 99zzz_i18n12.js | 111_ceviri.js | — |
 | `trStr12` | 99zzz_i18n12.js | 111_ceviri.js | — |
 | `updateLights` | 03_engine.js | 89_perf10.js | — |

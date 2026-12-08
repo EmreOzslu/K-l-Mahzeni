@@ -1924,6 +1924,74 @@ body.mob.port #xqt{top:calc(var(--st) + 168px)}
 body.port .st116,body.mob.port .st116{grid-template-columns:1fr}
 body.port .st116l{max-height:34vh}
 
+/* x117 · V2-02 kural listesi (Filtre Masası) · V3-17 etiket tavanı (src/js/x/117_ganimet.js) */
+.lf117{display:flex;flex-direction:column;gap:4px;margin:4px 0 8px}
+.lf117r{display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #2c241e;border-radius:2px;background:rgba(14,11,8,.7)}
+.lf117r span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lf117f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.lf117f label{display:flex;align-items:center;gap:4px;color:#b8ac9c}
+.lf117f select,.lf117f input{background:#0c0a08;color:#e8dcc8;border:1px solid #3D3731;border-radius:2px;padding:4px 6px;min-height:30px}
+.lf117f input{width:130px}
+.lf117c{display:flex;gap:4px}
+.lf117c .sw{width:26px;height:26px;border-radius:50%;border:1px solid #3D3731;background:#1a1512;color:#8a7a6a;font-size:12px;padding:0;cursor:pointer}
+.lf117c .sw.on{outline:2px solid #ffe0a8;outline-offset:1px}
+
+/* x118 · V3-09 takla şarj halkası (src/js/x/118_kacis.js) */
+#sR .kc118{position:absolute;inset:-3px;pointer-events:none;z-index:2}
+#sR .kc118 svg{position:absolute;inset:0;width:100%;height:100%}
+#sR .kc118 rect{fill:none;stroke-width:2}
+#sR .kc118 .t{stroke:rgba(127,224,255,.14)}
+#sR .kc118 .p{stroke:#7fe0ff;stroke-linecap:round;transition:stroke-dashoffset .06s linear}
+#sR .kc118.full .p{stroke:rgba(127,224,255,.55)}
+#sR .kc118 i{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);display:flex;gap:3px}
+#sR .kc118 i b,#sR .kc118 i u{width:5px;height:5px;border-radius:50%;background:#7fe0ff;box-shadow:0 0 3px rgba(0,0,0,.9)}
+#sR .kc118 i u{background:rgba(20,30,34,.9);box-shadow:inset 0 0 0 1px rgba(127,224,255,.5)}
+#sR.kc118e{filter:saturate(.4) brightness(.75)}
+
+/* x119 · V3-18 · kumanda panel çarkı */
+#rm119{position:fixed;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:70;display:none;pointer-events:auto;border-radius:50%;background:radial-gradient(circle,rgba(12,9,6,.92) 0 34%,rgba(12,9,6,.72) 35% 70%,rgba(12,9,6,0) 71%)}
+#rm119.on{display:block}
+#rm119 [data-rm119]{position:absolute;left:50%;top:50%;width:72px;height:56px;margin:-28px 0 0 -36px;transform:translate(var(--x),var(--y));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;border:1px solid rgba(255,214,150,.25);background:rgba(30,22,14,.9);color:#efe2c8;font:600 12px/1.1 system-ui,sans-serif;cursor:pointer;transition:transform .08s,background .08s}
+#rm119 [data-rm119] i{font-style:normal;font-size:20px;line-height:1}
+#rm119 [data-rm119].sel,#rm119 [data-rm119].pfoc,#rm119 [data-rm119]:hover{background:#6b4a22;border-color:#ffd38a;color:#fff;transform:translate(var(--x),var(--y)) scale(1.1)}
+#rm119 .rm119c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#e8d6b3;pointer-events:none;font:600 13px/1.25 system-ui,sans-serif}
+#rm119 .rm119c small{display:block;font-weight:400;font-size:11px;color:#c9b894;max-width:96px}
+#rm119 .rm119x{position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,214,150,.3);background:rgba(30,22,14,.9);color:#efe2c8;font-size:15px;cursor:pointer}
+@media (max-height:420px){#rm119{transform:scale(.82)}}
+
+/* x120 · V3-15 · panel arama kutusu */
+#pBody .sr120{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:6px 0;background:linear-gradient(var(--bg2,#14100b) 80%,transparent)}
+#pBody .sr120 input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,214,150,.28);background:rgba(8,6,4,.85);color:#f1e6cf;font:14px/1.2 system-ui,sans-serif}
+#pBody .sr120 input:focus{outline:2px solid #e8b860;outline-offset:1px}
+#pBody .sr120 .sr120n{min-width:3em;text-align:right;color:#e8d6b3;font:600 12px system-ui,sans-serif}
+#pBody .sr120 .sr120x{display:none;width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,214,150,.28);background:rgba(30,22,14,.9);color:#efe2c8;cursor:pointer}
+#pBody .sr120.on .sr120x{display:block}
+#pBody .sr120h{box-shadow:0 0 0 2px #ffcf6a,0 0 10px rgba(255,200,90,.55)!important}
+#pBody .sr120d{opacity:.28;filter:saturate(.3)}
+
+/* x121 · V3-02 · oturum özeti kartı */
+#oz121{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(4,3,2,.6);padding:12px}
+#oz121 .oz121c{width:min(360px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 16px 12px;border-radius:12px;border:1px solid rgba(255,214,150,.3);background:linear-gradient(#1d160e,#110d08);color:#efe2c8;font:14px/1.35 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#oz121 h3{margin:0 0 10px;font-size:18px;color:#ffd38a;display:flex;flex-direction:column}
+#oz121 h3 small{font-size:12px;font-weight:400;color:#c9b894}
+#oz121 .oz121r{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(255,214,150,.08)}
+#oz121 .oz121r b{color:#e8b860;text-align:center}
+#oz121 .oz121r em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+#oz121 .oz121b{margin:8px 0 2px;padding:6px 8px;border-radius:8px;border:1px solid var(--c);color:var(--c);font-weight:600}
+#oz121 .oz121g{margin:10px 0;padding:8px 10px;border-radius:8px;background:rgba(232,184,96,.1);display:flex;flex-direction:column;gap:2px}
+#oz121 .oz121g small{color:#c9b894;font-size:12px}
+#oz121 .oz121a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#oz121 .oz121a label{font-size:12px;color:#c9b894;display:flex;align-items:center;gap:6px}
+#oz121 .oz121a .btn{min-width:96px;min-height:40px}
+
+/* x122 · V3-13 · hızlı mesaj çarkı */
+#qm122{position:fixed;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;z-index:70;display:none;border-radius:50%;background:radial-gradient(circle,rgba(12,9,6,.85) 0 30%,rgba(12,9,6,.6) 31% 68%,rgba(12,9,6,0) 70%)}
+#qm122.on{display:block}
+#qm122 [data-qm122]{position:absolute;left:50%;top:50%;width:84px;height:52px;margin:-26px 0 0 -42px;transform:translate(var(--x),var(--y));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(30,22,14,.92);color:#efe2c8;font:600 12px/1.1 system-ui,sans-serif;cursor:pointer}
+#qm122 [data-qm122] i{font-style:normal;font-size:18px;line-height:1;color:var(--c)}
+#qm122 [data-qm122].sel,#qm122 [data-qm122].pfoc,#qm122 [data-qm122]:hover{background:color-mix(in srgb,var(--c) 30%,#1e160e);border-color:var(--c);color:#fff;transform:translate(var(--x),var(--y)) scale(1.1)}
+#qm122 .qm122x{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgba(255,214,150,.3);background:rgba(30,22,14,.9);color:#efe2c8;cursor:pointer}
+
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
 #cin27 .lg27 button{position:sticky;bottom:0;min-height:44px}
@@ -27711,8 +27779,11 @@ setInterval(menuIco81,1000);
 const HD81={t:0,pos:''};
 XTICK.push(()=>{const n=performance.now();if(n<HD81.t||MODE!=='play')return;HD81.t=n+1000;const t=document.getElementById('tl77'),m=document.getElementById('mmw');if(!t||!m)return;
  const r=m.getBoundingClientRect(),l=document.getElementById('ml17');const lr=l?l.getBoundingClientRect():null;
- const top=Math.round(lr&&lr.height?Math.max(r.top,lr.bottom+3):r.top+2),right=Math.round(innerWidth-r.left+4);const p=top+','+right;
- if(p!==HD81.pos){HD81.pos=p;t.style.top=top+'px';t.style.right=right+'px';}});
+ const top=Math.round(lr&&lr.height?Math.max(r.top,lr.bottom+3):r.top+2),right=Math.round(innerWidth-r.left+4);
+ /* V3-19: dar dikeyde süre etiketi sol üst sayaçlara (#xhud2) ve can satırına (#pst10) biniyordu → onların altına iner */
+ let tp=top;const tw=t.offsetWidth||70,tl=innerWidth-right-tw;for(const id of ['xhud2','pst10']){const xh=document.getElementById(id);if(!xh)continue;const xr=xh.getBoundingClientRect();if(xr.width&&xr.height&&tl<xr.right+4&&innerWidth-right>xr.left&&tp<xr.bottom+2&&tp+16>xr.top)tp=Math.round(xr.bottom+4);}
+ const p=tp+','+right;
+ if(p!==HD81.pos){HD81.pos=p;t.style.top=tp+'px';t.style.right=right+'px';}});
 
 
 
@@ -29666,6 +29737,11 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',re111)
 else setTimeout(re111,0)
 }
 
+/* günlük görev adları (13_content QD şablonları; takip kutusu ve panel) */
+try{Object.assign(EN12D.ui,{'beceri kullan':'use skills'})
+EN12D.rx.unshift([/^(\d+) beceri kullan$/i,'Use $1 skills'],[/^(\d+) kat bekçisi sandığı aç$/i,'Open $1 floor guardian chests'],[/^(\d+) nadir\/elit düşman öldür$/i,'Kill $1 rare/elite enemies'],
+ [/^(\d+) kat in$/i,'Descend $1 floors'],[/^(\d+) düşman öldür$/i,'Kill $1 enemies'],[/^(\d+) kayıp maceracı kurtar$/i,'Rescue $1 lost adventurers'])}catch(e){}
+
 /* ===== x112 · N04 · Yol & Uyanış ekranında iç içe ipuçları =====
    Her kartın altında kısa "sonraki adım" şeridi (Sv 50 · 12 kaldı / Görev 1/3 / Seç / ✓ Yolun / Kapalı).
    Karta dokununca (ya da kumandayla ✕) ağacın altındaki ayrıntı kutusu o kartın adım listesini açar:
@@ -30169,6 +30245,570 @@ try{const w2=document.querySelector('#pBody .st116'),l2=w2&&w2.querySelector('.s
 if(l2)l2.scrollTop=top
  const f=t.dataset.st116?w2.querySelector(`[data-st116="${t.dataset.st116}"]`):w2.querySelector(`[data-st116r="${t.dataset.st116r}"]`)
 if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}catch(x){}})
+
+/* ===== x117 · Hata 5 + V2-02 + V3-17 · Para-eşya ipucu · kural listeli ganimet filtresi · etiket havuzu ve tavanı =====
+   Hata 5: tüm küre/parşömenler için kısa, net "ne işe yarar" metni (CU14'e eklenir; kodun gerçek davranışından yazıldı)
+     ve yerdeki para etiketleri de ipucu verir (fare üstüne gelince, dokunmatikte basılı tut: 99zzzzzz_r3 cuShow14 yolu; anahtar etiket ilk görüldüğünde yazılır).
+   V2-02: Filtre Masası (18_km2 XP.filt) altına KURAL LİSTESİ: nadirlik (en az) + tür (yuva) + özellik (metin) → göster/gizle,
+     etiket rengi, düşünce ses. Kurallar yukarıdan aşağı; ilk eşleşen kazanır; eşleşme yoksa eski en-düşük-nadirlik kuralı.
+     Efsanevi+ eşyayı gizleyen kural yok sayılır (eski güvence korunur).
+   V3-17: ekranda en çok N yer etiketi (mobil 12, masaüstü 20). Öncelik: kural rengi/göster > nadirlik > para > yükseltme > yakınlık.
+     Fazlası DOM'dan ayrılır (#labels'ta düğüm sayısı tavanı); sıralama saniyede 4 kez, karede yalnız ucuz gizle denetimi. */
+const LF117={acc:0,cap:0,on:new Set(),park:new Set(),
+ cu:{
+  regal:['Büyülü (mavi) eşyayı nadire (sarı) yükseltir, bir özellik ekler','Upgrades a magic (blue) item to rare (yellow), adds one mod'],
+  chaos:['Nadir eşyadan rastgele bir özelliği siler, yerine yenisini koyar','Removes a random mod from a rare item and adds a new one'],
+  exalt:['Nadir eşyaya yeni bir özellik ekler (boş yer varsa)','Adds a new mod to a rare item (if there is room)'],
+  divine:['Özelliklerin sayısal değerlerini yeniden atar; özellikler aynı kalır','Rerolls the numbers of the mods; the mods stay the same'],
+  vaal:['Eşyayı BOZAR: %30 değişmez · %30 gizli özellik · %20 baştan doğar · %20 bir özellik güçlenir. Bozuk eşya bir daha işlenemez','CORRUPTS the item: 30% nothing · 30% implicit · 20% reborn · 20% one mod stronger. Corrupted items cannot be changed again'],
+  whet:['Silahın kalitesini artırır (daha çok hasar)','Raises weapon quality (more damage)'],
+  buz:['Tılsım: soğuk direnci verir','Charm: grants cold resistance'],kor:['Tılsım: ateş direnci verir','Charm: grants fire resistance'],top:['Tılsım: yıldırım direnci verir','Charm: grants lightning resistance']},
+ col:['','#ff5a4a','#ffd36a','#7fe0ff','#b07aff','#7fe07f']}
+/* ---- Hata 5: metinler ---- */
+try{const en=typeof LANG12!=='undefined'&&LANG12==='en'
+for(const k in LF117.cu)if(typeof CU14!=='undefined'&&CURR[k]&&(!CU14[k]||k==='vaal'||en))CU14[k]=LF117.cu[k][en?1:0]}catch(e){}
+/* ---- V2-02: kurallar ---- */
+function lfRules117(){X3()
+if(!Array.isArray(P.lf.rules))P.lf.rules=[]
+return P.lf.rules}
+function lfMatch117(it){if(!it||it.kind!=='gear')return null
+for(const r of lfRules117()){if((it.rar||0)<(r.r||0))continue
+if(r.s&&it.slot!==r.s&&!(r.s==='ring'&&/^ring/.test(it.slot)))continue
+if(r.m){if(it.unid)continue
+ const q=String(r.m).toLocaleLowerCase('tr')
+ let ok=false
+try{for(const m of it.mods||[]){const t=(typeof modText==='function'?modText(m.k,m.v):m.k)||''
+if(String(t).toLocaleLowerCase('tr').includes(q)){ok=true
+break}}}catch(e){}
+if(!ok)continue}
+return r}
+return null}
+{const _lh=lfHide
+lfHide=function(it){try{const r=lfMatch117(it)
+if(r){if(r.a==='hide')return (it.rar||0)<3
+return false}}catch(e){}return _lh.apply(this,arguments)}}
+/* Filtre Masası: kural bölümü */
+if(typeof XP!=='undefined'&&XP.filt){const F=XP.filt,_h=F.html,_b=F.bind
+ const R0=['Normal','Büyülü','Nadir','Efsanevi','Eşsiz','Mitik']
+F.html=function(){const h=_h.apply(this,arguments)
+ const L=lfRules117(),S=LF117.form||(LF117.form={r:2,s:'',m:'',a:'show',c:3,snd:0})
+ const sl=Object.assign({'':t18('Her tür','Any type')},SLN)
+return h+`<h4 class="xh4">${t18('Kurallar (yukarıdan aşağı, ilk eşleşen kazanır)','Rules (top to bottom, first match wins)')}</h4>
+ <div class="lf117">${L.map((r,i)=>`<div class="lf117r"><span style="${r.c?'color:'+r.c:''}">${r.a==='hide'?'✕':'●'} <b>${R0[r.r||0]}+</b> · ${r.s?SLN[r.s]:t18('her tür','any')}${r.m?` · “${esc(r.m)}”`:''}${r.snd?' · ♪':''}</span>
+  <button class="btn sm" data-lf117u="${i}" ${i?'':'disabled'} aria-label="${t18('Yukarı','Up')}">▲</button><button class="btn sm" data-lf117d="${i}" aria-label="${t18('Sil','Delete')}">✕</button></div>`).join('')||`<small class="xnote">${t18('Henüz kural yok.','No rules yet.')}</small>`}</div>
+ <div class="lf117f"><label>${t18('En az','At least')} <select data-lf117="r">${R0.map((n,i)=>`<option value="${i}"${S.r===i?' selected':''}>${n}</option>`).join('')}</select></label>
+  <label>${t18('Tür','Type')} <select data-lf117="s">${Object.keys(sl).filter(k=>!/ring[12]/.test(k)).map(k=>`<option value="${k}"${S.s===k?' selected':''}>${sl[k]}</option>`).join('')}</select></label>
+  <label>${t18('Özellik','Mod')} <input data-lf117="m" maxlength="24" placeholder="${t18('örn. ateş, kritik','e.g. fire, crit')}" value="${esc(S.m)}"></label>
+  <span class="lf117c">${LF117.col.map((c,i)=>`<button type="button" class="sw${S.c===i?' on':''}" data-lf117c="${i}" style="${c?'background:'+c:''}" aria-label="${c||t18('renksiz','no colour')}">${c?'':'∅'}</button>`).join('')}</span>
+  <button type="button" class="btn sm${S.a==='show'?' pri':''}" data-lf117a="show">${t18('Göster','Show')}</button><button type="button" class="btn sm${S.a==='hide'?' pri':''}" data-lf117a="hide">${t18('Gizle','Hide')}</button>
+  <button type="button" class="btn sm${S.snd?' pri':''}" data-lf117s="1">♪ ${t18('Ses','Sound')}</button>
+  <button type="button" class="btn pri" data-lf117add="1">${t18('Kural ekle','Add rule')}</button></div>
+ <p class="xnote">${t18('Ekrandaki etiket tavanı','On-screen label cap')}: ${MOBILE?12:20} · ${t18('şu an görünen','visible now')}: ${LF117.on.size}</p>`}
+F.bind=function(B){const r=_b.apply(this,arguments)
+try{const S=LF117.form,re=()=>{renderPanel()
+try{save()}catch(e){}}
+B.querySelectorAll('[data-lf117]').forEach(e=>e.onchange=e.oninput=()=>{const k=e.dataset.lf117
+S[k]=k==='r'?+e.value:e.value})
+B.querySelectorAll('[data-lf117c]').forEach(b=>b.onclick=()=>{S.c=+b.dataset.lf117c
+renderPanel()})
+B.querySelectorAll('[data-lf117a]').forEach(b=>b.onclick=()=>{S.a=b.dataset.lf117a
+renderPanel()})
+B.querySelectorAll('[data-lf117s]').forEach(b=>b.onclick=()=>{S.snd=S.snd?0:1
+renderPanel()})
+ const add=B.querySelector('[data-lf117add]')
+if(add)add.onclick=()=>{const L=lfRules117()
+if(L.length>=12){msg(t18('En çok 12 kural','At most 12 rules'))
+return}
+L.push({r:S.r,s:S.s,m:String(S.m||'').trim().slice(0,24),a:S.a,c:LF117.col[S.c]||'',snd:S.snd})
+S.m=''
+re()}
+B.querySelectorAll('[data-lf117d]').forEach(b=>b.onclick=()=>{lfRules117().splice(+b.dataset.lf117d,1)
+re()})
+B.querySelectorAll('[data-lf117u]').forEach(b=>b.onclick=()=>{const L=lfRules117(),i=+b.dataset.lf117u
+if(i>0){const t=L[i]
+L[i]=L[i-1]
+L[i-1]=t}
+re()})}catch(e){}return r}}
+/* ---- V3-17: etiket havuzu ve tavanı ---- */
+function lbPri117(o,d){let p=0
+if(o.r117)p+=1000
+if(o.kind==='item'&&o.it){p+=(o.it.rar||0)*120
+try{if(!o.it.unid&&isUpgrade(o.it)>0)p+=200}catch(e){}}
+else if(o.kind==='cur')p+=260
+else if(o.kind==='mat')p+=60
+return p-d*4}
+/* nesne ilk görüldüğünde: kural rengi + ses, para ipucu anahtarı (düşüşler gecikmeli eklendiği için dropItem anında değil) */
+function lbFirst117(o){o.f117=1
+if(o.kind==='cur'&&o.el&&o.ck){o.el.dataset.cur14=o.ck
+return}
+if(o.kind!=='item'||!o.it)return
+ const m=lfMatch117(o.it)
+if(!m)return
+if(m.a==='hide'){if((o.it.rar||0)<3)o.lfh=1
+return}
+o.r117=m
+if(m.c&&o.el){o.el.style.color=m.c
+o.el.style.boxShadow=`inset 0 0 0 1px ${m.c}`}
+if(m.snd)try{sfx('drop3')}catch(x){}}
+function lbPick117(){LF117.cap=MOBILE?12:20
+ const L=[]
+for(const o of Z.ground){if(!o.f117)lbFirst117(o)
+if(!o.el||o.lfh)continue
+ const d=Math.hypot(o.x-P.x,o.z-P.z)
+if(d>23)continue
+L.push([lbPri117(o,d),o])}
+L.sort((a,b)=>b[0]-a[0])
+ const on=new Set()
+for(let i=0;i<L.length&&i<LF117.cap;i++)on.add(L[i][1])
+LF117.on=on
+/* havuz: seçilmeyen etiket DOM'dan ayrılır, seçilen geri takılır (yalnız durum değişince) */
+for(const o of Z.ground){if(!o.el)continue
+ const want=on.has(o)
+if(!want&&o.el.parentNode){o.el.remove()
+LF117.park.add(o)}
+else if(want&&!o.el.parentNode){try{LBL.appendChild(o.el)}catch(e){}
+LF117.park.delete(o)}}}
+XTICK.push(dt=>{if(!Z||!Z.ground||!P)return
+if((LF117.acc+=dt)<.25)return
+LF117.acc=0
+lbPick117()})
+/* bölge değişince ayrılmış etiketleri unut (nesneler bölgeyle gider) */
+{const _sz=switchZone
+switchZone=function(){LF117.park.clear()
+LF117.on=new Set()
+return _sz.apply(this,arguments)}}
+
+/* ===== x118 · V3-09 · Kaçış şarjları: takla düğmesinde ince dolum halkası + şarj noktaları =====
+   Şarj sistemi 16_fun'da (RCH2: 2 + "dash" aynası, her biri 1,2 sn'de dolar; rollCd varken şarj harcanır).
+   R2 kusursuz kaçış ve 90_flow10 girdi tamponu aynı doRoll zincirinden geçer: bu modül yalnız gösterir, kuralı değiştirmez.
+   Halka: dolmakta olan şarjın ilerlemesi (stroke-dashoffset); noktalar: hazır şarj sayısı. Sıfır şarjda düğme soluk.
+   60 FPS: değer %5 adımlarla nicelenir; DOM yalnız değer değişince yazılır (dolum sırasında saniyede ≤ 17 yazım, dolunca 0). */
+const KC118={el:null,c:null,pips:null,k:'',C:100}
+function kcBuild118(){const b=document.getElementById('sR')
+if(!b||KC118.el)return !!KC118.el
+const w=document.createElement('div')
+w.className='kc118'
+w.setAttribute('aria-hidden','true')
+w.innerHTML=`<svg viewBox="0 0 44 44"><rect class="t" x="1.5" y="1.5" width="41" height="41" rx="7" pathLength="100"/><rect class="p" x="1.5" y="1.5" width="41" height="41" rx="7" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><i></i>`
+b.appendChild(w)
+KC118.el=w
+KC118.c=w.querySelector('.p')
+KC118.pips=w.querySelector('i')
+return true}
+XTICK.push(()=>{if(typeof RCH2==='undefined'||!P)return
+if(!KC118.el&&!kcBuild118())return
+const max=2+(typeof mir==='function'?(mir('dash')||0):0),n=Math.max(0,Math.min(max,RCH2))
+const p=n>=max?1:Math.max(0,Math.min(1,1-(RCHT2||0)/1.2))
+const q=Math.round(p*20)
+const k=n+'/'+max+':'+q
+if(k===KC118.k)return
+const n0=KC118.k?+KC118.k.split('/')[0]:-1,m0=KC118.k?+KC118.k.split(/[/:]/)[1]:-1
+KC118.k=k
+KC118.c.setAttribute('stroke-dashoffset',(KC118.C*(1-q/20)).toFixed(1))
+KC118.el.classList.toggle('full',n>=max)
+if(n!==n0||max!==m0){KC118.pips.innerHTML='<b></b>'.repeat(n)+'<u></u>'.repeat(max-n)
+KC118.el.classList.toggle('empty',n<=0)
+const b=document.getElementById('sR')
+if(b)b.classList.toggle('kc118e',n<=0)}})
+
+/* ===== x119 · V3-18 · Kumanda: radyal panel menüsü + harita açıkken hareket kilidi =====
+   SELECT (SHARE, düğme 8) kısa bas = eskisi gibi menü çekmecesi; 0.35 sn basılı tut = 8 dilimli panel çarkı.
+   Çubuklardan biriyle dilim seç, SELECT'i bırak → panel açılır (ortada bırakırsan vazgeçilir; ○ da kapatır).
+   Dilimler: Çanta · Beceri · Pasif · Harita · Kodeks · Filtre · Parti · Ayarlar.
+   Çark açıkken karakter yürümez (11_pad hareket satırı INP.pad'i yazdıktan sonra XTICK'te sıfırlanır; saldırı tutmaları da bırakılır).
+   Büyük harita (x114) açıkken: 31_padnav menü kipine düşer (yürüme yok), odak listesi boş döner ki ✕ yalnız "imlece git" olsun.
+   Kare maliyeti: yalnız düğme 8 basılıyken ya da çark açıkken iş; çark DOM'u bir kez kurulur, seçim değişince tek sınıf değişir. */
+const RM119={el:null,on:false,t0:0,sel:-1,arm:0,free:0,
+ L:[['◫','Çanta','Bag',()=>togglePanel('inv')],['✦','Beceri','Skills',()=>togglePanel('skills')],['⌘','Pasif','Passive',()=>togglePanel('pas')],
+  ['⌖','Harita','Map',()=>{if(typeof mapOpen114==='function'&&Z&&Z.kind!=='town'&&!Z.world)mapOpen114();else if(typeof openMap12==='function')openMap12()}],
+  ['❖','Kodeks','Codex',()=>openX('codex')],['⚲','Filtre','Filter',()=>openX('filt')],['⚑','Parti','Party',()=>togglePanel('net')],['⚙','Ayarlar','Settings',()=>togglePanel('set')]]}
+function rmEl119(){if(RM119.el)return RM119.el
+ const d=document.createElement('div'),en=typeof LANG12!=='undefined'&&LANG12==='en',n=RM119.L.length
+d.id='rm119'
+d.setAttribute('role','menu')
+d.innerHTML=`<div class="rm119c"><b>${en?'Panels':'Paneller'}</b><small>${en?'stick: pick · release: open':'çubuk: seç · bırak: aç'}</small></div>`+RM119.L.map((it,i)=>{const a=i/n*Math.PI*2-Math.PI/2
+return `<button type="button" role="menuitem" data-rm119="${i}" style="--x:${(Math.cos(a)*100).toFixed(1)}px;--y:${(Math.sin(a)*100).toFixed(1)}px"><i>${it[0]}</i><span>${en?it[2]:it[1]}</span></button>`}).join('')+`<button type="button" class="rm119x" data-close="1" aria-label="${en?'Close':'Kapat'}">✕</button>`
+d.addEventListener('click',e=>{const b=e.target.closest('[data-rm119]')
+if(b){RM119.sel=+b.dataset.rm119
+rmClose119(true)}else rmClose119(false)
+e.stopPropagation()})
+document.body.appendChild(d)
+return RM119.el=d}
+function rmOpen119(free){if(RM119.on||MODE!=='play'||PANEL||(P&&P.dead))return
+ const e=rmEl119()
+RM119.on=true
+RM119.free=free?1:0
+RM119.sel=-1
+e.classList.add('on')
+rmHl119()
+try{sfx('ui_open')}catch(x){}}
+function rmHl119(){const e=RM119.el
+if(!e)return
+e.querySelectorAll('[data-rm119]').forEach(b=>b.classList.toggle('sel',+b.dataset.rm119===RM119.sel))}
+function rmClose119(go){if(!RM119.on)return
+RM119.on=false
+RM119.el.classList.remove('on')
+try{OVC.t=0
+if(PFE){PFE.classList.remove('pfoc')
+PFE=null}}catch(e){}
+ const i=RM119.sel
+RM119.sel=-1
+if(go&&i>=0&&RM119.L[i]){try{sfx('ui_tab')}catch(x){}try{RM119.L[i][3]()}catch(x){console.warn(x)}}}
+/* SELECT: basınca hemen çekmece yerine bekle; kısa bırakışta çekmece, uzun tutuşta çark.
+   Yalnız kumandada düğme 8 o an basılıysa ertelenir (Komuta Menüsü'ndeki "Menü çekmecesi" hemen açar). */
+{const _dp=drwPadOpen32
+drwPadOpen32=function(){try{const g=padGet()
+if(g&&g.buttons[8]&&g.buttons[8].pressed&&!RM119.arm){RM119.arm=1
+RM119.t0=performance.now()
+return}}catch(e){}return _dp.apply(this,arguments)}}
+function rmStick119(g){let x=g.axes[2]||0,y=g.axes[3]||0
+if(Math.hypot(x,y)<.45){x=g.axes[0]||0
+y=g.axes[1]||0}
+ const b=i=>g.buttons[i]&&g.buttons[i].pressed
+if(Math.hypot(x,y)<.45){x=(b(15)?1:0)-(b(14)?1:0)
+y=(b(13)?1:0)-(b(12)?1:0)}
+if(Math.hypot(x,y)<.45)return RM119.sel
+ const n=RM119.L.length
+return ((Math.round((Math.atan2(y,x)+Math.PI/2)/(Math.PI*2)*n)%n)+n)%n}
+XTICK.push(()=>{if(!RM119.arm&&!RM119.on)return
+ const g=typeof padGet==='function'?padGet():null
+if(!g){RM119.arm=0
+if(!RM119.free)rmClose119(false)
+return}
+ const held=g.buttons[8]&&g.buttons[8].pressed
+if(RM119.arm&&!RM119.on){if(!held){RM119.arm=0
+try{DRW10.pad=1
+KUM32.i=0
+drwToggle10(true)
+drwHl32()}catch(e){}return}
+if(performance.now()-RM119.t0>350)rmOpen119()
+if(!RM119.on){if(MODE!=='play'||PANEL)RM119.arm=0
+return}}
+if(RM119.on){INP.pad=null
+for(let i=0;i<5;i++)INP.hold[i]=false
+ const s=rmStick119(g)
+if(s!==RM119.sel){RM119.sel=s
+rmHl119()}
+if(g.buttons[1]&&g.buttons[1].pressed){RM119.sel=-1
+RM119.arm=0
+rmClose119(false)
+return}
+if(!held&&!RM119.free){RM119.arm=0
+rmClose119(true)}}})
+/* büyük harita açıkken odak listesi boş: ✕ ve ○ x114'ün kendi işleyicisinde (git / kapat) */
+{const _fo=focusables
+focusables=function(){if(typeof MAP114!=='undefined'&&MAP114.on)return []
+return _fo.apply(this,arguments)}}
+/* Komuta Menüsü'ne çarkın ipucu */
+try{CMDS.splice(1,0,['◎','Panel çarkı','SELECT basılı',()=>{RM119.arm=0
+rmOpen119(1)}])}catch(e){}
+/* 31_padnav menü kipi: çark açıkken yürüme/yuvarlanma yok, ✕ odaklı dilimi açar, ○ kapatır */
+try{OV_IDS.unshift('#rm119')}catch(e){}
+/* START basılı: 0.45 sn'de Komuta Menüsü (31_padnav) ile 0.6 sn'de Kodeks (15_big) üst üste açılıyordu.
+   Kodeks artık çarkta; START basılıyken gelen Kodeks açma isteği yok sayılır */
+{const _ox=openX
+openX=function(k){try{if(k==='codex'){const g=padGet()
+if(g&&g.buttons[9]&&g.buttons[9].pressed)return}}catch(e){}return _ox.apply(this,arguments)}}
+
+/* ===== x120 · V3-15 · Panellerde tek arama kutusu: yazılana uyan eşya vurgulanır =====
+   Tek bileşen: srch120() kutusu; çanta, sandık, satıcı/zanaat istasyonları ve her eşya hücreli panelde aynı.
+   Eşya hücreleri cellHTML sarılarak data-sr120 anahtarıyla işaretlenir (render sırasında, ek DOM taraması yok);
+   liste satırları (.li, .card, .st116 seçenekleri) metinleriyle eşleşir. Uyan: altın çerçeve; uymayan: soluk.
+   Ad, taban, tür (yuva), nadirlik ve özellik metinleri aranır; Türkçe harfler gevşek (ı=i, ş=s …).
+   Arama paneli yeniden çizmez: yazarken yalnız sınıflar değişir. Sorgu panel+istasyon başına saklanır. Kare maliyeti yok. */
+const SR120={it:[],q:{},min:5}
+function srNorm120(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/î/g,'i')}
+function srKey120(){return (PANEL||'')+':'+(PANEL==='npc'?NPCK||'':PANEL==='x'?XK||'':'')+':'+(PTAB||'')}
+function srText120(it){if(!it)return''
+ const a=[it.name,it.base,it.kind,it.desc]
+try{if(it.slot&&typeof SLN!=='undefined')a.push(SLN[it.slot],it.slot)
+if(it.rar!=null&&typeof RARN!=='undefined')a.push(RARN[it.rar])
+if(it.kind==='gear'&&!it.unid)for(const m of it.mods||[])a.push(modText(m.k,m.v))
+if(it.unid)a.push('tanımsız','unidentified')
+if(it.asp&&typeof ASP!=='undefined'&&ASP[it.asp.k])a.push(ASP[it.asp.k].n)
+if(it.k&&typeof CURR!=='undefined'&&CURR[it.k])a.push(CURR[it.k].n)
+if(it.k&&typeof MATS!=='undefined'&&MATS[it.k])a.push(MATS[it.k].n)}catch(e){}return srNorm120(a.filter(Boolean).join(' '))}
+/* hücreleri işaretle */
+{const _c=cellHTML
+cellHTML=function(it,attr,sel){if(it&&SR120.it.length<4000){SR120.it.push(it)
+attr=(attr||'')+` data-sr120="${SR120.it.length-1}"`}return _c.call(this,it,attr,sel)}}
+function srHTML120(q){const en=typeof LANG12!=='undefined'&&LANG12==='en'
+return `<div class="sr120"><input type="search" data-sr120q="1" value="${esc(q||'')}" placeholder="${en?'Search: name, type, mod… (e.g. ring, fire)':'Ara: ad, tür, özellik… (örn. yüzük, ateş)'}" aria-label="${en?'Search items':'Eşya ara'}" maxlength="30" enterkeyhint="search"><b class="sr120n"></b><button type="button" class="sr120x" aria-label="${en?'Clear':'Temizle'}">✕</button></div>`}
+function srApply120(){const B=$('#pBody')
+if(!B)return
+ const q=srNorm120(SR120.q[srKey120()]||'').trim(),box=B.querySelector('.sr120')
+ const W=q?q.split(/\s+/):null
+ let hit=0,n=0
+ const m=t=>W.every(w=>t.includes(w))
+B.querySelectorAll('[data-sr120]').forEach(e=>{const it=SR120.it[+e.dataset.sr120]
+n++
+if(!W){e.classList.remove('sr120h','sr120d')
+return}
+ const ok=m(srText120(it))
+if(ok)hit++
+e.classList.toggle('sr120h',ok)
+e.classList.toggle('sr120d',!ok)})
+B.querySelectorAll('.li,.card,.st116i').forEach(e=>{if(e.querySelector('[data-sr120]')||e.closest('.sr120'))return
+n++
+if(!W){e.classList.remove('sr120h','sr120d')
+return}
+ const ok=m(srNorm120(e.textContent))
+if(ok)hit++
+e.classList.toggle('sr120h',ok)
+e.classList.toggle('sr120d',!ok)})
+if(box){const c=box.querySelector('.sr120n')
+if(c)c.textContent=W?hit+'/'+n:''
+box.classList.toggle('on',!!W)}
+return {hit,n}}
+{const _rp=renderPanel
+renderPanel=function(){SR120.it.length=0
+/* 55_qol'ün eski çanta süzgeci (#invq, eşyayı gizler) bu tek kutuya devredildi: vurgular, gizlemez */
+try{QVINQ=''}catch(e){}
+ const ae=document.activeElement,had=ae&&ae.dataset&&ae.dataset.sr120q,pos=had?ae.selectionStart:0
+ const r=_rp.apply(this,arguments)
+try{const B=$('#pBody'),oq=B&&B.querySelector('#invq')
+if(oq)oq.remove()
+if(B&&PANEL&&PANEL!=='set'&&PANEL!=='skills'&&PANEL!=='pas'){const cnt=B.querySelectorAll('[data-sr120],.li,.card').length
+if(cnt>=SR120.min||PANEL==='inv'||SR120.q[srKey120()]){B.insertAdjacentHTML('afterbegin',srHTML120(SR120.q[srKey120()]))
+srApply120()
+if(had){const i=B.querySelector('[data-sr120q]')
+if(i){i.focus()
+try{i.setSelectionRange(pos,pos)}catch(e){}}}}}}catch(e){}return r}}
+document.addEventListener('input',e=>{const t=e.target
+if(!t||!t.dataset||!t.dataset.sr120q)return
+SR120.q[srKey120()]=t.value.slice(0,30)
+srApply120()},true)
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.sr120x')
+if(!b)return
+SR120.q[srKey120()]=''
+ const i=b.parentNode.querySelector('input')
+if(i)i.value=''
+srApply120()},true)
+/* yazarken oyun kısayolları tetiklenmesin (I, K, 1-4 …) */
+addEventListener('keydown',e=>{const t=e.target
+if(t&&t.dataset&&t.dataset.sr120q){if(e.code==='Escape'){t.blur()
+return}e.stopPropagation()}},true)
+
+/* ===== x121 · V3-02 · Oturum sonu özet kartı =====
+   Oyuna girişte (startGame) anlık görüntü alınır. Çıkışta (ana menüye/slot ekranına dönüş → showTitle) kart açılır:
+   süre, kazanılan altın, seviye, öldürme/patron, en derin kat, toplanan eşya + en iyi parça, yarın için bir hedef.
+   Mobilde çoğu kişi uygulamayı kapatır: sayfa gizlenince özet yerel kayda yazılır, bir sonraki girişte (≥10 dk sonra)
+   "Geçen oturumun" kartı olarak bir kez gösterilir. Kart atlanabilir (Tamam / ○ / dışına dokun), "bir daha gösterme" SET.oz121=0.
+   Kare maliyeti yok: yalnız giriş, eşya alma ve çıkışta iş. */
+const OZ121={s:null,it:0,cu:0,best:null,k:'km_oz121'}
+function ozSnap121(){if(!P)return
+ const S=P.stt||{}
+OZ121.s={t:Date.now(),gold:P.gold||0,lvl:P.lvl||1,kills:S.kills||0,boss:S.bosses||0,el:S.elites||0,fl:P.maxFloor||0,q:S.quests||0,n:P.name||''}
+OZ121.it=0
+OZ121.cu=0
+OZ121.best=null}
+function ozNow121(){const s=OZ121.s
+if(!s||!P)return null
+ const S=P.stt||{}
+return {min:Math.max(0,Math.round((Date.now()-s.t)/60000)),gold:Math.max(0,(P.gold||0)-s.gold),lvl:(P.lvl||1)-s.lvl,lv:P.lvl||1,kills:Math.max(0,(S.kills||0)-s.kills),boss:Math.max(0,(S.bosses||0)-s.boss),el:Math.max(0,(S.elites||0)-s.el),
+ fl:P.maxFloor||0,dfl:Math.max(0,(P.maxFloor||0)-s.fl),q:Math.max(0,(S.quests||0)-s.q),it:OZ121.it,cu:OZ121.cu,best:OZ121.best,goal:ozGoal121(),n:P.name||s.n,t:Date.now()}}
+function ozGoal121(){try{if(typeof goals14==='function'){const L=goals14()
+ const g=L.find(x=>!/ok|✓|hazır|ready/.test(String(x[2])))||L[0]
+if(g)return (g[0]+' '+g[1]+(g[2]?' · '+String(g[2]).replace(/<[^>]+>/g,''):'')).trim()}}catch(e){}
+ const f=(P&&P.maxFloor||1)+1
+return t18(`⚔ ${f}. kata in`,`⚔ Reach floor ${f}`)}
+function ozWorth121(o){return o&&(o.min>=2||o.it>0)&&(o.kills>0||o.it>0||o.gold>0||o.dfl>0)}
+function ozHTML121(o,old){const T=t18,r=(i,a,b)=>b?`<div class="oz121r"><b>${i}</b><span>${a}</span><em>${b}</em></div>`:''
+ const fm=v=>typeof gFmt11==='function'?gFmt11(v):String(v)
+ const bc=o.best?(['#c8c8c8','#7fa8ff','#ffd36a','#ff8a24','#b07aff','#ff5a4a'][o.best.r]||'#e8d6b3'):''
+return `<div class="oz121c" role="dialog" aria-label="${T('Oturum özeti','Session summary')}">
+ <h3>${old?T('Geçen oturumun','Your last session'):T('Oturum özeti','Session summary')}<small>${esc(o.n||'')} · ${o.min} ${T('dk','min')}</small></h3>
+ ${r('¤',T('Altın','Gold'),o.gold?'+'+fm(o.gold):'')}
+ ${r('▲',T('Seviye','Level'),o.lvl>0?`+${o.lvl} → ${o.lv}`:'')}
+ ${r('⚔',T('Öldürme','Kills'),o.kills?o.kills+(o.el?` · ${o.el} ${T('elit','elite')}`:'')+(o.boss?` · ${o.boss} ${T('patron','boss')}`:''):'')}
+ ${r('▼',T('En derin kat','Deepest floor'),o.dfl?`${o.fl} (+${o.dfl})`:'')}
+ ${r('◫',T('Eşya','Items'),o.it?o.it+(o.cu?` · ${o.cu} ${T('küre','orbs')}`:''):o.cu?o.cu+' '+T('küre','orbs'):'')}
+ ${o.best?`<div class="oz121b" style="--c:${bc}">★ ${esc(o.best.n)}</div>`:''}
+ ${r('✓',T('Görev','Quests'),o.q||'')}
+ <div class="oz121g"><small>${T('Yarın için hedef','Goal for tomorrow')}</small><b>${esc(o.goal||'')}</b></div>
+ <div class="oz121a"><label><input type="checkbox" data-oz121n="1"> ${T('Bir daha gösterme','Don\'t show again')}</label><button type="button" class="btn pri" data-oz121ok="1">${T('Tamam','OK')}</button></div></div>`}
+function ozShow121(o,old){if(!o||SET.oz121===0)return
+ let e=document.getElementById('oz121')
+if(e)e.remove()
+e=document.createElement('div')
+e.id='oz121'
+e.innerHTML=ozHTML121(o,old)
+e.addEventListener('click',ev=>{const t=ev.target
+if(t===e||t.closest('[data-oz121ok]')){const n=e.querySelector('[data-oz121n]')
+if(n&&n.checked){SET.oz121=0
+try{saveSet()}catch(x){}}e.remove()
+try{OVC.t=0}catch(x){}}})
+document.body.appendChild(e)
+try{OVC.t=0
+sfx('ui_open')}catch(x){}}
+/* giriş: anlık görüntü; yerel kayıtta geçen oturum varsa bir kez göster */
+{const _sg=startGame
+startGame=function(){const r=_sg.apply(this,arguments)
+try{ozSnap121()
+ const raw=localStorage.getItem(OZ121.k)
+if(raw){localStorage.removeItem(OZ121.k)
+ const o=JSON.parse(raw)
+if(o&&Date.now()-o.t>6e5&&o.n===(P.name||'')&&ozWorth121(o)){let n=0
+ const w=setInterval(()=>{n++
+if(n>40||MODE!=='play'){clearInterval(w)
+return}if(document.querySelector('.modal,#kmnew,#dly5,#s1intro,#w4intro,#boonO:not(.hide)')||PANEL)return
+clearInterval(w)
+ozShow121(o,true)},800)}}}catch(e){}return r}}
+/* eşya ve küre sayımı */
+{const _pu=pickup
+pickup=function(o){const ni=P&&P.inv?P.inv.length:0,isc=o&&o.kind==='cur',ck=isc?(P.cur[o.ck]||0):0
+ const r=_pu.apply(this,arguments)
+try{if(o&&o.kind==='item'&&P.inv.length>ni){OZ121.it++
+ const it=o.it,rr=it.rar||0
+if(it.kind==='gear'&&(!OZ121.best||rr>OZ121.best.r))OZ121.best={r:rr,n:labelText(it)}}
+else if(isc&&(P.cur[o.ck]||0)>ck&&o.ck!=='splinter')OZ121.cu++}catch(e){}return r}}
+/* çıkış: ana menü / slot ekranı */
+{const _stt=showTitle
+showTitle=function(){const was=!!OZ121.s,o=was?ozNow121():null
+ const r=_stt.apply(this,arguments)
+if(was){OZ121.s=null
+try{localStorage.removeItem(OZ121.k)}catch(e){}if(ozWorth121(o))ozShow121(o,false)}return r}}
+/* sayfa gizlenince (uygulama kapanır/arka plana alınır) özeti sakla; geri gelince yeniden yazılır */
+function ozStore121(){try{if(typeof MODE==='undefined'||MODE!=='play'||!OZ121.s)return
+ const o=ozNow121()
+if(ozWorth121(o))localStorage.setItem(OZ121.k,JSON.stringify(o))}catch(e){}}
+addEventListener('pagehide',ozStore121)
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ozStore121()
+else try{localStorage.removeItem(OZ121.k)}catch(e){}})
+try{OV_IDS.unshift('#oz121')}catch(e){}
+
+/* ===== x122 · V3-13 · Hızlı mesaj çarkı: Buraya · Yardım · İksirim yok · Patron =====
+   Toplanma işaretinin (99h_ntf10) yanına: kısa bas = eskisi gibi işaret; basılı tut = 4'lü çark, yön seç, bırak = gönder.
+   Klavye: V basılı tut (fare yönü) · Kumanda: D-pad ◀ basılı tut (çubuk/yön tuşu) · Mobil: ⬥ düğmesine basılı tut (parmağı kaydır).
+   Mesaj ağda dizin olarak gider (alıcı kendi dilinde görür); "Buraya" bir de yer işareti bırakır. Gönderim 4 sn'de bir.
+   Çevrimiçi değilken de kendi ekranında görünür (deneme için). Kare maliyeti: yalnız çark açıkken; DOM bir kez kurulur. */
+const QM122={el:null,on:false,sel:-1,cd:0,src:'',t0:0,ox:0,oy:0,k:0,pd:0,
+ L:[['📍','Buraya','Here'],['✚','Yardım!','Help!'],['⚗','İksirim yok','Out of potions'],['☠','Patron!','Boss!']],
+ col:['#7fe0ff','#7fe07f','#ff8a8a','#ffb24a']}
+function qmTxt122(i){const m=QM122.L[i]
+return m?(typeof LANG12!=='undefined'&&LANG12==='en'?m[2]:m[1]):''}
+function qmEl122(){if(QM122.el)return QM122.el
+ const d=document.createElement('div')
+d.id='qm122'
+d.setAttribute('role','menu')
+d.innerHTML=QM122.L.map((m,i)=>{const a=i/4*Math.PI*2-Math.PI/2
+return `<button type="button" role="menuitem" data-qm122="${i}" style="--x:${(Math.cos(a)*74).toFixed(1)}px;--y:${(Math.sin(a)*74).toFixed(1)}px;--c:${QM122.col[i]}"><i>${m[0]}</i><span>${qmTxt122(i)}</span></button>`}).join('')+`<button type="button" class="qm122x" data-close="1" aria-label="${t18('Kapat','Close')}">✕</button>`
+d.addEventListener('click',e=>{const b=e.target.closest('[data-qm122]')
+if(b){QM122.sel=+b.dataset.qm122
+qmClose122(true)}else qmClose122(false)
+e.stopPropagation()})
+document.body.appendChild(d)
+return QM122.el=d}
+function qmOpen122(src){if(QM122.on||MODE!=='play'||PANEL||(P&&P.dead))return false
+ const e=qmEl122()
+e.querySelectorAll('[data-qm122] span').forEach((s,i)=>s.textContent=qmTxt122(i))
+QM122.on=true
+QM122.sel=-1
+QM122.src=src||''
+e.classList.add('on')
+qmHl122()
+try{OVC.t=0
+sfx('ui_open')}catch(x){}return true}
+function qmHl122(){if(QM122.el)QM122.el.querySelectorAll('[data-qm122]').forEach(b=>b.classList.toggle('sel',+b.dataset.qm122===QM122.sel))}
+function qmClose122(go){if(!QM122.on)return
+QM122.on=false
+QM122.el.classList.remove('on')
+ const i=QM122.sel
+QM122.sel=-1
+QM122.src=''
+try{OVC.t=0
+if(PFE){PFE.classList.remove('pfoc')
+PFE=null}}catch(e){}if(go&&i>=0)qmSend122(i)}
+function qmDir122(x,y,dead){if(Math.hypot(x,y)<dead)return QM122.sel
+return ((Math.round((Math.atan2(y,x)+Math.PI/2)/(Math.PI*2)*4)%4)+4)%4}
+/* gönder / göster */
+function qmSend122(i){const now=performance.now()
+if(now<QM122.cd){msg(t18('Mesaj için biraz bekle','Wait a moment before the next message'))
+return}
+QM122.cd=now+4000
+ let x=P.x,z=P.z
+if(i===0){if(INP&&INP.mAim&&INP.mw){x=INP.mw.x
+z=INP.mw.z}else{x=P.x+Math.sin(P.face||0)*4
+z=P.z+Math.cos(P.face||0)*4}}
+ const m={k:'qm122',q:i,x:Math.round(x*10)/10,z:Math.round(z*10)/10,i:(typeof NET!=='undefined'&&NET.pid)||0,n:P.name,zk:zoneKey()}
+qmShow122(m,true)
+if(typeof NET!=='undefined'&&NET.on)try{bcast(m)}catch(e){}}
+function qmShow122(m,mine){const i=m.q|0
+if(!QM122.L[i])return
+ const who=mine?t18('Sen','You'):(m.n||t18('Arkadaşın','Your friend'))
+try{ntfMid10(`${QM122.L[i][0]} <b>${esc(who)}</b>: ${esc(qmTxt122(i))}`,QM122.col[i])}catch(e){msg(qmTxt122(i))}
+try{if(AU.ctx&&SET.sound)tone([880,660,520,440][i],.1,'sine',.06)}catch(e){}
+if(Z&&m.zk===zoneKey()){try{if(i===0){ringFx(m.x,m.z,0x7fe0ff,.3,1.6,1.2,.08,.9)
+NTF10.pings.push({x:m.x,z:m.z,t:6,n:m.n})
+if(NTF10.pings.length>4)NTF10.pings.shift()}}catch(e){}}}
+{const _nr=netRecv
+netRecv=function(p,m){if(m&&m.k==='qm122'){qmShow122(m,false)
+if(NET.host)try{bcast(m,false,p)}catch(e){}return true}return _nr.apply(this,arguments)}}
+/* klavye: V kısa = işaret (eski), V basılı 0.3 sn = çark; fare yönü seçer, bırakınca gönderir */
+addEventListener('keydown',e=>{if(e.code!=='KeyV'||MODE!=='play'||PANEL||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return
+e.stopImmediatePropagation()
+if(e.repeat||QM122.k)return
+QM122.k=1
+QM122.t0=performance.now()
+QM122.ox=INP&&INP.mx!=null?INP.mx:innerWidth/2
+QM122.oy=INP&&INP.my!=null?INP.my:innerHeight/2
+setTimeout(()=>{if(QM122.k===1&&qmOpen122('key'))QM122.k=2},300)},true)
+addEventListener('keyup',e=>{if(e.code!=='KeyV'||!QM122.k)return
+ const st=QM122.k
+QM122.k=0
+if(st===2)qmClose122(true)
+else if(MODE==='play'&&!PANEL)try{rallyPing10()}catch(x){}},true)
+addEventListener('mousemove',e=>{if(!QM122.on||QM122.src!=='key')return
+ const s=qmDir122(e.clientX-innerWidth/2,e.clientY-innerHeight/2,30)
+if(s!==QM122.sel){QM122.sel=s
+qmHl122()}},{passive:true})
+/* mobil: ⬥ düğmesi kısa = işaret, basılı 0.35 sn = çark; parmağın yönü seçer */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#rpb10')
+if(!b)return
+e.preventDefault()
+e.stopPropagation()
+QM122.pd=1
+QM122.ox=e.clientX
+QM122.oy=e.clientY
+setTimeout(()=>{if(QM122.pd===1&&qmOpen122('touch'))QM122.pd=2},350)},true)
+document.addEventListener('pointermove',e=>{if(QM122.pd!==2||!QM122.on)return
+ const s=qmDir122(e.clientX-QM122.ox,e.clientY-QM122.oy,24)
+if(s!==QM122.sel){QM122.sel=s
+qmHl122()}},true)
+document.addEventListener('pointerup',e=>{if(!QM122.pd)return
+ const st=QM122.pd
+QM122.pd=0
+if(st===2){e.preventDefault()
+qmClose122(true)}else if(e.target.closest&&e.target.closest('#rpb10'))try{rallyPing10()}catch(x){}},true)
+/* kumanda: D-pad ◀ basılı 0.45 sn = çark (kısa bırakış eskisi gibi işaret, 11_pad rel14); çubuk/yön seçer, bırakınca gönderir */
+{let h=0
+XTICK.push(()=>{const g=typeof padGet==='function'?padGet():null
+if(!g){h=0
+return}
+ const held=g.buttons[14]&&g.buttons[14].pressed,now=performance.now()
+if(held&&!QM122.on){if(!h)h=now
+ const t=(now-h)/1000
+if(t>.45&&t<2.5&&!QM122.src&&MODE==='play'&&!PANEL&&!(typeof VC!=='undefined'&&VC.on))qmOpen122('pad')
+return}
+if(!held)h=0
+if(!QM122.on||QM122.src!=='pad')return
+ let x=g.axes[2]||0,y=g.axes[3]||0
+if(Math.hypot(x,y)<.45){x=g.axes[0]||0
+y=g.axes[1]||0}
+ const b=i=>g.buttons[i]&&g.buttons[i].pressed
+if(Math.hypot(x,y)<.45){x=(b(15)?1:0)
+y=(b(13)?1:0)-(b(12)?1:0)}
+ const s=qmDir122(x,y,.45)
+if(s!==QM122.sel){QM122.sel=s
+qmHl122()}
+if(!held)qmClose122(true)})}
+/* çark açıkken kumanda 31_padnav menü kipinde: yürüme/yuvarlanma yok, ○ kapatır */
+try{OV_IDS.unshift('#qm122')}catch(e){}
+/* çark açıkken D-pad ◀ bırakışı ayrıca işaret atmasın */
+{const _sr=saRing
+saRing=function(){if(QM122.on||performance.now()<QM122.cd-3500)return
+return _sr.apply(this,arguments)}}
+try{CMDS.splice(2,0,['💬','Hızlı mesaj','◀ basılı',()=>qmOpen122('cmd')])}catch(e){}
 
 })();
 </script>
