@@ -1,6 +1,6 @@
 # Sürüm Notları
 
-Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
+Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.
 
 ## Kapalı Beta 1 · Derinliğin Bedeli
 

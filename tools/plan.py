@@ -203,7 +203,7 @@ def cmd_bitir(a):
 
 def used_suffixes():
     nums = set()
-    files = [os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'src', 'js', '*.js'))]
+    files = [os.path.basename(p) for p in glob.glob(os.path.join(ROOT, 'src', 'js', '**', '*.js'), recursive=True)]
     for br in ('HEAD', 'origin/main'):
         files += [os.path.basename(p) for p in git('ls-tree', '-r', '--name-only', br, 'src/js/').split('\n') if p]
     for f in files:   # eski adlandırma: ...ad<NN>.js (fx18, pose24) → sonek NN
@@ -216,7 +216,7 @@ def used_suffixes():
         for p in git('ls-tree', '--name-only', br, 'docs/plan/sonek/').split('\n'):
             if p.endswith('.txt'):
                 nums.add(int(os.path.basename(p)[:-4]))
-    for f in glob.glob(os.path.join(ROOT, 'src', 'js', 'x', '*.js')):
+    for f in glob.glob(os.path.join(ROOT, 'src', 'js', 'x', '**', '*.js'), recursive=True):
         m = re.match(r'(\d+)_', os.path.basename(f))
         if m:
             nums.add(int(m.group(1)))

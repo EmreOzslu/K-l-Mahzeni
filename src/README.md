@@ -1,2 +1,2 @@
 # src/
-Oyunun kaynağı. `js/NN_*.js` ve ardından `js/x/NN_*.js` sırayla tek kapsamda birleşir; `css/NN_*.css` aynı şekilde. `tools/build.py` hepsini köke `index.html` olarak derler.
+Oyunun kaynağı: `js/` (alan klasörleri, bkz. `js/README.md`), `css/NN_*.css` ve `style.css`, `template.html`. `tools/build.py` hepsini köke tek dosya olarak derler.

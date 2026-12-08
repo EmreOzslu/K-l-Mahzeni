@@ -40,7 +40,7 @@ MAP_SOZ = [
     (r'Zübeyde', 'Sabeth'), (r'Nesrin', 'Nessa'), (r'Tahsin', 'Tobin'), (r'Karaağaç', 'Varnholm'), (r'(?<=Adını )Bahar', 'Aster'),
     (r'Zekâ', 'Ziska'),
 ]
-FILES = lambda: [os.path.join(d, f) for d in ('src/js', 'src/js/x') for f in sorted(os.listdir(os.path.join(ROOT, d))) if f.endswith('.js')] + ['src/template.html']
+FILES = lambda: [os.path.relpath(p, ROOT) for p in __import__('srcmap').js_modules(ROOT)] + ['src/template.html']
 
 V = 'aeıioöuüâîû'
 BACK = set('aıouâû')

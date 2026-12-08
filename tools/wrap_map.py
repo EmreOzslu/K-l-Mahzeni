@@ -4,7 +4,7 @@ her fonksiyonun tanım dosyasını ve sarmalayan modülleri (yükleme sırasıyl
 modül başına sarmalayıcı sayısı → docs/oto/WRAP_MAP.md.  Kullanım: python3 tools/wrap_map.py"""
 import glob, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-files = sorted(glob.glob(os.path.join(ROOT, 'src/js/*.js')), key=os.path.basename)
+files = sorted((p for p in glob.glob(os.path.join(ROOT, 'src/js/**/*.js'), recursive=True) if '/x/' not in p), key=os.path.basename)
 W = re.compile(r'const\s+(_\w+)\s*=\s*([A-Za-z_$][\w$]*)\s*;\s*\2\s*=\s*(?:async\s+)?function')
 D = re.compile(r'(?:^|[;}\s])(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(')
 defs, wraps, per = {}, {}, {}

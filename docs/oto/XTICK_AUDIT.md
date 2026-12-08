@@ -34,7 +34,7 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 | 8.8 | 17_gfx.js:43 | ✓ | 0 | 0 | 0 | 6 | 8 | 1 | 685 | `dt=>{if(!inDungeon()){STY.p=0;STY.r=0;}STY.t-=dt;if(STY.t<=0)STY.p=Mat` |
 | 8.0 | 63_innov.js:40 |  | 0 | 1 | 0 | 1 | 1 | 1 | 521 | `dt=>{if(!BEZ5)return;if(Z!==BEZ5.z)return;BEZ5.t-=dt;const alive=Z.ene` |
 | 8.0 | 85_feel.js:55 |  | 0 | 0 | 0 | 2 | 1 | 0 | 600 | `dt=>{if(!P¦¦P.dead¦¦!ST.maxHp)return;const low=P.hp<ST.maxHp*.3;const ` |
-| 8.0 | 99zzz_rk17.js:35 | ✓ | 0 | 0 | 0 | 2 | 10 | 6 | 1141 | `()=>{const now=performance.now();if(now<ML17.t¦¦!P¦¦MODE!=='play')retu` |
+| 8.0 | 99zzz_rk17.js:35 | ✓ | 0 | 0 | 0 | 2 | 10 | 6 | 1249 | `()=>{const now=performance.now();if(now<ML17.t¦¦!P¦¦MODE!=='play')retu` |
 | 8.0 | 99zzzzzzzzzzz_net25.js:58 |  | 0 | 0 | 0 | 2 | 1 | 0 | 377 | `dt=>{if(!P)return;NT25.t-=dt;if(NT25.t>0)return;const st=.5-NT25.t;NT2` |
 | 6.0 | 68_guard.js:17 |  | 0 | 0 | 1 | 1 | 1 | 0 | 447 | `()=>{if(!Z¦¦!Z.inter)return;for(const it of Z.inter){if(it._cw¦¦!it.ac` |
 | 5.0 | 48_ui2.js:23 |  | 0 | 0 | 0 | 1 | 1 | 0 | 193 | `()=>{const el=document.getElementById('xqt');if(!el)return;if(first&&P` |

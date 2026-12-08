@@ -2,14 +2,7 @@
 index.html
 docs/oto/CHANGELOG.md
 docs/arsiv/
-src/js/01b_samples.js
-src/js/01c_eleven.js
-src/js/59_music.js
-src/js/59b_bossmusic.js
-src/js/49z_s1img.js
-src/js/09a_hudimg.js
-src/js/58_sfx2.js
-src/js/03b_vfxtex.js
+src/js/veri/
 src/js/x/41_thyra.js
 vendor/
 assets/

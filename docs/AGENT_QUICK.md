@@ -18,7 +18,7 @@ Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (m
 6. Emre'ye 3–6 satır: yapılan, doğrulanmayan, commit.
 
 ## 3 · Altın kurallar
-- **Tek kapsam:** `src/js/NN_*.js` sonra `src/js/x/NN_*.js` tek fonksiyonda birleşir. Aynı üst düzey ad iki dosyada olamaz → önce `kx.py g '\bAD\b'`.
+- **Tek kapsam:** `src/js/<alan>/NN_*.js` (alan klasörü yalnız düzen; sıra dosya adına göre) sonra `src/js/x/NN_*.js` tek fonksiyonda birleşir. Aynı üst düzey ad iki dosyada olamaz → önce `kx.py g '\bAD\b'`.
 - **Sarmala, üzerine yazma:** `{const _x=fn;fn=function(){…;return _x.apply(this,arguments)}}`. Baştan `fn=function` öncekileri siler (ship.sh uyarır).
 - **Oyun olayına tepki → `ON.add('kill',e=>…)`** (preHit hit hurt roll skill kill cost die enemies; `99zzzzzz_on.js`).
 - Düzenlenen yer yalnız `src/`, `tools/`, `docs/`. `index.html` ve `docs/oto/*` üretilir, elle düzenlenmez. Taşınmaz: `index.html assets/ sw.js og.jpg s1/ manifest.webmanifest icon-*.png`.
