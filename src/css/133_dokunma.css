@@ -17,7 +17,7 @@ body.mob #panel{--pz:.75}
 :is(body.tch68,body.mob) :is(#bSet,#bMnt,#bFs,#bSk2,#bPas2,#bNet,#bAuto9,#oh10)::after{inset:-3px -12px}
 :is(body.tch68,body.mob) :is(#bInv,#bSk,#bPas)::after{content:"";position:absolute;inset:-18px -22px -18px -6px}
 :is(body.tch68,body.mob) #bMenu26::after{content:'';position:absolute;inset:-10px -8px}
-:is(body.tch68,body.mob) :is(#f0,#f1,#f2,#f3)::before{content:"";position:absolute;inset:-8px -22px}
+:is(body.tch68,body.mob) :is(#f0,#f1,#f2,#f3)::before{content:"";position:absolute;inset:-8px -18px}
 :is(body.tch68,body.mob) button[data-g]::after{content:'';position:absolute;inset:-6px}
 :is(body.tch68,body.mob) #sT::after{content:'';position:absolute;inset:-4px}
 :is(body.tch68,body.mob) button[data-tx25]{min-height:var(--hit)!important;min-width:var(--hit)!important;box-sizing:border-box}
@@ -44,9 +44,9 @@ body.mob #panel :is(#pTabs .tab,#pClose)::after,body.tch68 #panel :is(#pTabs .ta
 
 @media (max-height:520px){:is(body.tch68,body.mob) #mns135.on{display:grid;grid-template-columns:repeat(2,minmax(164px,1fr))}}
 /* iPad (zoom yok, HUD ölçekli): çanta/şişe sırası en az 44 px aralıkla; komşu hedefler üst üste binmez */
-body.tch68:not(.mob) #bPas{left:218px!important}
-body.tch68:not(.mob) #f0{left:272px!important}body.tch68:not(.mob) #f1{left:342px!important}
-body.tch68:not(.mob) #f2{left:412px!important}body.tch68:not(.mob) #f3{left:482px!important}
+body.tch68:not(.mob) #bSk{left:142px!important}body.tch68:not(.mob) #bPas{left:214px!important}body.tch68:not(.mob) #bInv{left:542px!important}
+body.tch68:not(.mob) #f0{left:258px!important}body.tch68:not(.mob) #f1{left:334px!important}
+body.tch68:not(.mob) #f2{left:410px!important}body.tch68:not(.mob) #f3{left:486px!important}
 :is(body.tch68,body.mob) #bMenu26::after{inset:-10px -16px}
 /* envanter kuşanma yuvaları: ızgara genişler (yuva aralığı >= 44 px), görünmez alan yuvayı 44 px yapar */
 :is(body.tch68,body.mob) #panel button.ic5[data-eq]::after{inset:-14px}
