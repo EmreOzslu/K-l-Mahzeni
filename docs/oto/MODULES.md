@@ -341,3 +341,4 @@
 | `x/123_kure.js` | 123 · Küre ipucu tablosu (V7-05, V2-03) | 0 |
 | `x/124_surum.js` | 124 · Yeni sürüm bildirimi (V5-19) | 1 |
 | `x/125_klip.js` | V1-03 · Hazır animasyon: tools/retarget.py klipleri (assets/anim/q_idle,q_walk,q_run.json) oyuncunun rig'ine duruma bağlı bağlanır | 6 |
+| `x/127_klipayar.js` | V1-03 · Ayarlar → Oyun: "Hazır animasyon" aç/kapa (SET.klip). 125_klip.js her karede SET.klip===false'a bakar; ek kanca gerekmez. | 1 |
