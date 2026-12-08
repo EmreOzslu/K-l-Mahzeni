@@ -24,3 +24,38 @@ Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir
 - `fonts/cinzel-*.woff2` · Cinzel, SIL OFL 1.1
 - `tex/nc_skin_e[0-3]_*.webp` · Emre'nin yüz atlaslarından tools/deri.py ile türetildi
 - `anim/*.json` · Quaternius adventurer kliplerinden tools/retarget.py ile türetildi, CC0
+- `tex/em_*.webp` · Emre'nin doku paketleri (renk + türetilmiş normal/pürüzlülük; bkz. 99zzz_tex12)
+- `tex/n[cfhirw]_*.webp` · Emre'nin doku sayfaları (bkz. 99zzz_tex13)
+- `tex/fx_*.webp` · Emre'nin efekt doku sayfaları (bkz. 99zzz_tex13)
+- `tex/bark_brown_02_*.webp` · Poly Haven, CC0
+- `tex/brown_leather_*.webp` · Poly Haven, CC0
+- `tex/brown_mud_leaves_01_*.webp` · Poly Haven, CC0
+- `tex/burned_ground_01_*.webp` · Poly Haven, CC0
+- `tex/castle_wall_varriation_*.webp` · Poly Haven, CC0
+- `tex/cobblestone_floor_04_*.webp` · Poly Haven, CC0
+- `tex/dark_rock_*.webp` · Poly Haven, CC0
+- `tex/dirt_floor_*.webp` · Poly Haven, CC0
+- `tex/dirty_carpet_*.webp` · Poly Haven, CC0
+- `tex/fabric_leather_01_*.webp` · Poly Haven, CC0
+- `tex/fabric_leather_02_*.webp` · Poly Haven, CC0
+- `tex/forest_ground_04_*.webp` · Poly Haven, CC0
+- `tex/forest_leaves_02_*.webp` · Poly Haven, CC0
+- `tex/grass_path_3_*.webp` · Poly Haven, CC0
+- `tex/hessian_230_*.webp` · Poly Haven, CC0
+- `tex/leafy_grass_*.webp` · Poly Haven, CC0
+- `tex/leather_red_02_*.webp` · Poly Haven, CC0
+- `tex/medieval_blocks_05_*.webp` · Poly Haven, CC0
+- `tex/medieval_wall_02_*.webp` · Poly Haven, CC0
+- `tex/medieval_wood_*.webp` · Poly Haven, CC0
+- `tex/metal_plate_*.webp` · Poly Haven, CC0
+- `tex/metal_plate_02_*.webp` · Poly Haven, CC0
+- `tex/monastery_stone_floor_*.webp` · Poly Haven, CC0
+- `tex/mossy_cobblestone_*.webp` · Poly Haven, CC0
+- `tex/old_planks_02_*.webp` · Poly Haven, CC0
+- `tex/old_stone_wall_*.webp` · Poly Haven, CC0
+- `tex/rough_linen_*.webp` · Poly Haven, CC0
+- `tex/rusty_metal_*.webp` · Poly Haven, CC0
+- `tex/rusty_metal_02_*.webp` · Poly Haven, CC0
+- `tex/rusty_metal_04_*.webp` · Poly Haven, CC0
+- `tex/velour_velvet_*.webp` · Poly Haven, CC0
+- `tex/wool_boucle_*.webp` · Poly Haven, CC0
