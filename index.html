@@ -2616,6 +2616,19 @@ body.mob.port.tch68 #touch::before{bottom:calc(var(--sb,0px) + 70px)}
 @media (max-height:520px){.vt03{margin-top:6px;padding:4px}.vt03w{width:112px;height:158px}.vt03::before{bottom:22px}}
 @media (prefers-reduced-motion:reduce){.vt03.on:not(.drag) .vt03w canvas{animation:none}}
 
+/* 123 · Küre ipucu tablosu */
+#ct14 .cr123{display:block}
+#ct14 .cr123 p{margin:0 0 4px}
+#ct14 .cr123 em{display:block;font-style:normal;color:var(--tq2,#6B9494);margin:4px 0 2px}
+#ct14 .cr123 ul{list-style:none;margin:0;padding:0}
+#ct14 .cr123 li{display:flex;gap:8px;line-height:1.35}
+#ct14 .cr123 li b{min-width:34px;text-align:right;color:var(--brs2,#D4BA8A)}
+
+/* 124 · Yeni sürüm çipi: üst orta, güvenli alanın altında, oyunu bölmez */
+#upd124{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:#171412;border:1px solid var(--brs0,#8C734B);border-radius:3px;color:var(--brs2,#D4BA8A);font-size:13px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#upd124 .x124{background:none;border:0;color:#a89a84;font-size:14px;cursor:pointer;padding:0 4px;min-width:28px;min-height:28px}
+@media(pointer:coarse){#upd124 .x124{min-width:44px;min-height:44px}}
+
 </style>
 </head>
 <body>
@@ -30863,6 +30876,29 @@ try{OV_IDS.unshift('#qm122')}catch(e){}
 saRing=function(){if(QM122.on||performance.now()<QM122.cd-3500)return
 return _sr.apply(this,arguments)}}
 try{CMDS.splice(2,0,['💬','Hızlı mesaj','◀ basılı',()=>qmOpen122('cmd')])}catch(e){}
+
+/* ================= 123 · Küre ipucu tablosu (V7-05, V2-03) =================
+   CU14 ipucu metni "Başlık: %30 a · %30 b" biçimindeyse (Vaal sonuç tablosu) satırlara bölünür: her sonuç ayrı satır,
+   yüzde öne ve kalın. Düz metinli küreler aynı kalır. Kare başına iş: yok (yalnız ipucu açılırken). */
+function cuRows123(t){return t.split(/(?<=\.)\s+/).map(s=>{const i=s.indexOf(':');if(i<0||s.indexOf(' · ')<0)return`<p>${s}</p>`;
+ const li=s.slice(i+1).replace(/\.\s*$/,'').split(' · ').map(x=>{x=x.trim();const m=x.match(/^(%\d+|\d+%)\s*(.*)$/);return m?`<li><b>${m[1]}</b>${m[2]}</li>`:`<li>${x}</li>`;}).join('');
+ return`<em>${s.slice(0,i)}</em><ul>${li}</ul>`;}).join('');}
+{const _c=cuText14;cuText14=function(k){const h=_c.apply(this,arguments);try{return h.replace(/<span>([\s\S]*)<\/span>$/,(m,t)=>t.indexOf(' · ')<0||t.indexOf(':')<0?m:`<span class="cr123">${cuRows123(t)}</span>`);}catch(e){return h;}};}
+
+/* ================= 124 · Yeni sürüm bildirimi (V5-19) =================
+   Oyun açıkken yeni sürüm yayınlanırsa oyuncuya küçük, oyunu bölmeyen bir çip: "Yeni sürüm hazır · Yenile".
+   Denetim: index.html'e HEAD isteği (5 MB indirmez), ETag/Last-Modified ilk değerle karşılaştırılır.
+   Ne zaman: açılıştan 1 dk sonra taban, sonra 10 dakikada bir ve sekmeye dönülünce (en sık 2 dk). Yalnız http(s) yayında; yerel sunucu/dosya/APK'da kapalı.
+   Kare başına iş: yok. Deneme: konsolda upd124.show(). */
+const upd124={base:null,last:0,shown:false,on:/^https?:$/.test(location.protocol)&&!/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname),
+ sig(r){return r&&r.ok?(r.headers.get('etag')||r.headers.get('last-modified')||''):'';},
+ check(){if(!this.on||this.shown||document.hidden)return;const now=Date.now();if(now-this.last<120000)return;this.last=now;
+  fetch(location.pathname.replace(/[^/]*$/,'')+'index.html',{method:'HEAD',cache:'no-store'}).then(r=>{const s=this.sig(r);if(!s)return;if(this.base==null){this.base=s;return;}if(s!==this.base)this.show();}).catch(()=>{});},
+ show(){if(this.shown)return;this.shown=true;try{const d=document.createElement('div');d.id='upd124';
+  d.innerHTML=`<span>${esc(T16('Yeni sürüm hazır','New version ready'))}</span><button class="btn sm pri" data-u="r">${esc(T16('Yenile','Reload'))}</button><button class="x124" data-u="x" aria-label="${esc(T16('Kapat','Close'))}">✕</button>`;
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;if(b.dataset.u==='r'){try{if(typeof save==='function')save();}catch(x){}location.reload();}else d.remove();});
+  document.body.appendChild(d);}catch(e){}}};
+if(upd124.on){setTimeout(()=>upd124.check(),60000);setInterval(()=>{upd124.last=0;upd124.check();},600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd124.check();});}
 
 })();
 </script>
