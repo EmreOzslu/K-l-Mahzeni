@@ -45,7 +45,7 @@ def main():
     for dd in sorted(bad, key=lambda x: -len(bad[x])):
         fs = bad[dd]; print(f'  ⚠ assets/{dd}: {len(fs)} dosya' + ('' if v else ' · örn. ' + ', '.join(fs[:3])))
         if v: print('     ' + ' '.join(fs))
-    boş = [q for _, pats, _ in cr for q in pats if q not in used]
+    boş = [q for _, pats, _ in cr for q in pats if q not in used and not q.endswith(SKIP)]
     for q in boş: print(f'  · eşleme deseni hiçbir dosyaya uymuyor: {q}')
     if k: print('  → kaynağı bilinenleri assets/CREDITS.md "## Eşleme" bölümüne ekle; bilinmeyeni kaynağını bulmadan yayınlama')
     sys.exit(1 if (kati and k) else 0)

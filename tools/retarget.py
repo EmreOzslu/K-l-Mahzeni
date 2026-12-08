@@ -152,7 +152,7 @@ def cmd_cevir(p,klip,ad,fps,cikti):
     for f in range(n):
         W=rig.world_rots(ch,f/fps,nodes);D={}
         for k in parts:
-            i,sb=pl[k];d=qmul(W[i],qinv(restW[i]));D[k]=qnorm(qmul(qmul(sb,d),qinv(sb)))  # dünya delta, rest hizalamasıyla eşlenmiş
+            i,sb=pl[k];d=qmul(W[i],qinv(restW[i]));D[k]=qnorm(qmul(d,qinv(sb)))  # hedef dünya dönüşü = W_anim * (Sb*W_rest)^-1: kaynak kemik 'bizim dinlenme yönüne sarkmış' hâlinden animdeki hâline
         for k in parts:
             base=k[:-1] if k[-1] in 'LR' and k not in('hips','chest','head') else k;sd=k[-1] if base!=k else ''
             pa=PARENT[base];loc=D[k] if pa is None else qmul(qinv(D[pa+sd if pa not in('hips','chest','head') else pa]),D[k])
