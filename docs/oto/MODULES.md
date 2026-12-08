@@ -340,8 +340,10 @@
 | `x/122_mesaj.js` | x122 · V3-13 · Hızlı mesaj çarkı: Buraya · Yardım · İksirim yok · Patron | 6 |
 | `x/123_kure.js` | 123 · Küre ipucu tablosu (V7-05, V2-03) | 0 |
 | `x/124_surum.js` | 124 · Yeni sürüm bildirimi (V5-19) | 1 |
-| `x/125_klip.js` | V1-02 · Rig eşleme köprüsü: tools/retarget.py ile türetilmiş klip (assets/anim/*.json) oyuncunun rig'inde | 1 |
+| `x/125_klip.js` | V1-03 · Hazır animasyon: tools/retarget.py klipleri (assets/anim/q_idle,q_walk,q_run.json) oyuncunun rig'ine duruma bağlı bağlanır | 6 |
 | `x/126_cila.js` | x126 · Testçi cilası (2026-12-08, testci ajanı · qa_out/deneyim/degerlendirme.md hızlı kazanımlar) | 8 |
 | `x/127_odak.js` | 127 · Girdi katmanı: diyalog / seçim / modal / panel açıkken dövüş tuşları girdiyi bırakır (body.km-odak) | 1 |
 | `x/128_ilkadim.js` | V7-18 · yeni oyuncu kasabada: tek yönlendirme ("Sıradaki adım" hapı); kalabalık duyurular ilk inişe kadar susar | 1 |
-| `x/129_odak.js` | 129 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 7 |
+| `x/129_kisa.js` | V7-19 · panel düğmeleri: kısa etiket (≤2 kelime) + tek renk simge + ipucu (title, mobilde uzun basış). Yalnız panel çizilince çalışır, kare başına iş yok. | 5 |
+| `x/130_klipayar.js` | V1-03 · Ayarlar → Oyun: "Hazır animasyon" aç/kapa (SET.klip). 125_klip.js her karede SET.klip===false'a bakar; ek kanca gerekmez. | 1 |
+| `x/131_odak.js` | 131 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 7 |

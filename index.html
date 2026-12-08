@@ -1998,22 +1998,25 @@ body.port .st116l{max-height:34vh}
 #qm122 [data-qm122].sel,#qm122 [data-qm122].pfoc,#qm122 [data-qm122]:hover{background:color-mix(in srgb,var(--c) 30%,#1e160e);border-color:var(--c);color:#fff;transform:translate(var(--x),var(--y)) scale(1.1)}
 #qm122 .qm122x{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgba(255,214,150,.3);background:rgba(30,22,14,.9);color:#efe2c8;cursor:pointer}
 
-/* x129 · Odak halkası: yalnız klavye/kumanda kullanılırken (body.km-gez); ince pirinç çerçeve + hafif iç parıltı */
+/* V1-03 · Hazır animasyon düğmesi: dokunma hedefi ≥ 44 px */
+#panel .clw.klip130 .btn{min-height:44px;min-width:56px}
+
+/* x131 · Odak halkası: yalnız klavye/kumanda kullanılırken (body.km-gez); ince pirinç çerçeve + hafif iç parıltı */
 body:not(.km-gez) .pfoc{outline:none!important;box-shadow:none!important}
 body.km-gez :is(.pfoc,button,a,select,input,[data-node],[tabindex],.ic5):focus-visible,body.km-gez .pfoc{outline:1px solid var(--brs1,#B89B6A)!important;outline-offset:1px;border-radius:3px;box-shadow:0 0 0 1px rgba(212,186,138,.32),inset 0 0 9px rgba(184,155,106,.26)!important;z-index:2}
 body.km-gez .pfoc:not(:focus-visible){outline-color:var(--brs2,#D4BA8A)}
 /* diyalog ipucu */
-#dlg .og129{display:flex;justify-content:flex-end;align-items:center;gap:6px;font:600 10px/1 var(--ft76,inherit);letter-spacing:.06em;color:var(--brs0,#8C734B);opacity:.9;pointer-events:auto}
-#dlg .og129 kbd{font:inherit;color:var(--brs2,#D4BA8A);border:1px solid var(--line,#3D3731);border-radius:2px;padding:2px 5px;background:rgba(23,20,18,.7);margin-left:6px}
-#dlg .og129:has(.og129s){position:absolute;right:8px;bottom:8px;margin:0}
-#dlg .og129 .og129s{min-width:44px!important;min-height:44px!important;box-sizing:border-box;padding:0 14px;background:rgba(23,20,18,.6);border:1px solid var(--brs0,#8C734B);border-radius:3px;color:var(--brs1,#B89B6A);font:600 11px/1 var(--ft76,inherit);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-#dlg:has(.og129s){padding-right:68px!important;min-height:62px}
+#dlg .og131{display:flex;justify-content:flex-end;align-items:center;gap:6px;font:600 10px/1 var(--ft76,inherit);letter-spacing:.06em;color:var(--brs0,#8C734B);opacity:.9;pointer-events:auto}
+#dlg .og131 kbd{font:inherit;color:var(--brs2,#D4BA8A);border:1px solid var(--line,#3D3731);border-radius:2px;padding:2px 5px;background:rgba(23,20,18,.7);margin-left:6px}
+#dlg .og131:has(.og131s){position:absolute;right:8px;bottom:8px;margin:0}
+#dlg .og131 .og131s{min-width:44px!important;min-height:44px!important;box-sizing:border-box;padding:0 14px;background:rgba(23,20,18,.6);border:1px solid var(--brs0,#8C734B);border-radius:3px;color:var(--brs1,#B89B6A);font:600 11px/1 var(--ft76,inherit);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#dlg:has(.og131s){padding-right:68px!important;min-height:62px}
 /* #dlg mobilde zoom .75: 44 px dokunma hedefi için 59 css px */
-body.mob #dlg .og129 .og129s{min-width:59px!important;min-height:59px!important}
-body.mob #dlg:has(.og129s){min-height:78px}
-#dlg:has(.og129s) i{display:none!important}
-body.mob:not(.land) #dlg:has(.og129s){padding-right:12px!important;min-height:0}
-body.mob:not(.land) #dlg .og129:has(.og129s){right:0;bottom:calc(100% + 2px)}
+body.mob #dlg .og131 .og131s{min-width:59px!important;min-height:59px!important}
+body.mob #dlg:has(.og131s){min-height:78px}
+#dlg:has(.og131s) i{display:none!important}
+body.mob:not(.land) #dlg:has(.og131s){padding-right:12px!important;min-height:0}
+body.mob:not(.land) #dlg .og131:has(.og131s){right:0;bottom:calc(100% + 2px)}
 
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
@@ -2703,6 +2706,11 @@ body.port.mob #lootlog{top:calc(var(--st,0px) + 330px)!important;bottom:auto!imp
 #ilk128 b{font:700 13px var(--ft76,'KMCinzel'),serif;color:var(--brs2,#D4BA8A);letter-spacing:.04em}
 body.ilk128 #gl14,body.ilk128 #xqt,body.ilk128 #xhud .xtut,body.ilk128 #tut25{display:none!important}
 #labels .lbl.h128{opacity:0!important}
+
+/* V7-19 · panel düğmesi simgesi + dokunmatik ipucu */
+.ic129{width:15px;height:15px;margin-right:6px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--brs1,#B89B6A);flex:none}
+#tp129{position:fixed;left:0;top:0;z-index:99;padding:5px 10px;background:#171412;border:1px solid var(--brs1,#B89B6A);border-radius:3px;color:var(--brs2,#D4BA8A);font:600 12px var(--ft76,'KMCinzel'),serif;opacity:0;pointer-events:none;transition:opacity .15s;white-space:normal}
+#tp129.on{opacity:1}
 
 </style>
 </head>
@@ -8614,7 +8622,7 @@ const TREE=genTree();
 /* ================= MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi ================= */
 let SLOW=0;function slowmo(t){SLOW=Math.max(SLOW,t);}
 let Z=null,TOWN=null,DZ=null,P=null,ST={},T=0;
-const SET={q:'auto',sound:true,hideNormal:false,pick:1,pdWin:.25};
+const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
@@ -13303,7 +13311,7 @@ function cmdMenu(){if(MODE!=='play'){return;}let o=$('#cmdO');if(o){o.remove();r
 /* ekran altı ipucu çubuğu: o an hangi tuş ne yapar */
 let PH=null,PHs='';setInterval(()=>{if(!PAD.active){if(PH)PH.style.display='none';return;}if(!PH){PH=document.createElement('div');PH.id='padhint';document.body.appendChild(PH);}
  const ov=padOverlay();let t;if(ov||PANEL||BOON_OPEN||MODE!=='play'||(P&&P.dead))t=`<span><b>✛</b>Gez</span><span><b>✕</b>Seç</span><span><b>○</b>${ov||PANEL?'Geri':'—'}</span>${PANEL?'<span><b>L1 R1</b>Sekme</span><span><b>L2 R2</b>Panel</span>':''}${PANEL==='inv'?'<span><b>□</b>Kuşan</span><span><b>△</b>Sat</span>':''}`;
- else if(typeof SAR!=='undefined'&&SAR)t='<span><b>✕ ○ □ △ R1</b>Hareket seç</span><span><b>◀</b>Kapat</span>';else if(typeof DLG!=='undefined'&&DLG.on)t='';/* ipucu: x/129_odak */else t='';if(t!==PHs){PHs=t;PH.innerHTML=t;}PH.style.display=t?'flex':'none';},150);
+ else if(typeof SAR!=='undefined'&&SAR)t='<span><b>✕ ○ □ △ R1</b>Hareket seç</span><span><b>◀</b>Kapat</span>';else if(typeof DLG!=='undefined'&&DLG.on)t='';/* ipucu: x/131_odak */else t='';if(t!==PHs){PHs=t;PH.innerHTML=t;}PH.style.display=t?'flex':'none';},150);
 /* yedekleme ve istatistik pencereleri (kolla da kullanılır) */
 function openBackup(){let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(slotDump()))));}catch(e){code='';}
  modal(`<div class="rcw xbk"><small>KAYIT GÜVENLİĞİ</small><h3>Yedekle / Aktar</h3><span>Kodu kopyala, notlarına yapıştır. Başka cihazda ya da tarayıcı temizlenince geri yükle.</span><textarea id="bkT" rows="5">${code}</textarea><div class="xbkb"><button class="btn" data-bk="c">Kopyala</button><button class="btn" data-bk="f">Dosya indir</button><button class="btn pri" data-bk="i">Koddan yükle</button><button class="btn" data-bk="x">Kapat</button></div><em>Otomatik yedek: ${autoBkInfo()}</em></div>`,o=>{
@@ -30977,18 +30985,71 @@ const upd124={base:null,last:0,shown:false,on:/^https?:$/.test(location.protocol
   document.body.appendChild(d);}catch(e){}}};
 if(upd124.on){setTimeout(()=>upd124.check(),60000);setInterval(()=>{upd124.last=0;upd124.check();},600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd124.check();});}
 
-/* ================= V1-02 · Rig eşleme köprüsü: tools/retarget.py ile türetilmiş klip (assets/anim/*.json) oyuncunun rig'inde =================
-   Varsayılan KAPALI: yalnız URL'de ?klip=q_walk ya da konsoldan klip125.oynat('q_walk'). Kapalıyken sarmalayıcı bile kurulmaz (kare başına sıfır iş).
-   Açıkken animRig'in SON katmanı: prosedürel animasyon çalışır, ardından eklem yerel dönüşleri klibin kuaterniyonlarıyla ezilir (kare başına new yok). */
-const klip125={on:false,ad:null,d:null,t:0,hook:false,A:null,B:null,cache:{},
- oynat(ad){const K=klip125;K.ad=ad;const go=d=>{K.d=d;K.t=0;K.on=true;K.kur();};if(K.cache[ad])return go(K.cache[ad]);
-  fetch('assets/anim/'+ad+'.json').then(r=>r.json()).then(j=>{const n=j.parca.length,V={};for(const k of j.parca)V[k]=Float32Array.from(j.veri[k],c=>c/j.olcek);j.V=V;K.cache[ad]=j;go(j);}).catch(e=>console.warn('klip125',e));},
- durdur(){klip125.on=false;},
- kur(){const K=klip125;if(K.hook)return;K.hook=true;K.A=new THREE.Quaternion();K.B=new THREE.Quaternion();
-  const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);if(!K.on||!K.d||!dt||typeof P==='undefined'||!P||r!==P.rig)return res;K.uygula(r,dt);return res;};},
- uygula(r,dt){const K=klip125,d=K.d,n=d.kare,V=d.V;K.t=(K.t+dt)%d.sure;const f=K.t*d.fps,i=Math.floor(f)%n,u=f-Math.floor(f),j=(i+1)%n,A=K.A,B=K.B,ps=d.parca;
-  for(let p=0;p<ps.length;p++){const g=r[ps[p]];if(!g)continue;const a=V[ps[p]],o=i*4,e=j*4;A.set(a[o],a[o+1],a[o+2],a[o+3]);B.set(a[e],a[e+1],a[e+2],a[e+3]);g.quaternion.copy(A).slerp(B,u);}}};
-{try{const q=new URLSearchParams(location.search).get('klip');if(q)setTimeout(()=>klip125.oynat(q),0);}catch(e){}}
+/* ================= V1-03 · Hazır animasyon: tools/retarget.py klipleri (assets/anim/q_idle,q_walk,q_run.json) oyuncunun rig'ine duruma bağlı bağlanır =================
+   Şövalye (P.cls==='sovalye') için varsayılan AÇIK (SET.klip===false ile kapanır); diğer sınıflar yalnız ?klip=hepsi. Hata ayıklama: ?klip=q_walk / klip125.oynat('q_run') tek klibi zorlar.
+   Katman animRig'in EN DIŞ sarmalayıcısıdır (kur() tüm betikler yüklenince kurulur): önce önceki karenin prosedürel eklem dönüşü geri konur, prosedürel çalışır, sonra klip ağırlıkla harmanlanır.
+   Saldırı/yetenek/takla/ölüm/binek/görsel anim/GLB'de ağırlık yumuşakça 0'a iner, prosedürel devralır. Silah tutuşu: yay/arbalet/asa/iki elli silahta kollar klipte hiç ezilmez, tek elli silahta savaş duruşu (g15.cb) kadar geri çekilir.
+   Kare başına tahsis yok: kuaterniyon/Euler önceden ayrılmış. */
+const klip125={on:false,hepsi:false,ad:null,hook:false,K:{},ok:0,wI:1,wW:0,wR:0,G:0,u:0,tI:0,r:null,
+ P:['hips','chest','head','armL','elbowL','armR','elbowR','legL','kneeL','legR','kneeR'],
+ /* ayar: kol açıklığı üst sınırı (rad, dışa), dirsek/diz tek eksen aralığı, hız eşikleri */
+ C:{armZ:-.23,elMax:2.3,knMax:2.0,vW:2.0,vR:4.2,s0:.25,s1:1.4,r0:2.9,r1:3.9},
+ yukle(){const K=klip125;for(const ad of['q_idle','q_walk','q_run']){if(K.K[ad]||K.K['_'+ad])continue;K.K['_'+ad]=1;
+  fetch('assets/anim/'+ad+'.json').then(r=>r.json()).then(j=>{const V={};for(const k of j.parca)V[k]=Float32Array.from(j.veri[k],c=>c/j.olcek);j.V=V;
+   /* ileri bacak sallanışının en uç anı = faz 0 (yürüme/koşu ayakları hizalansın) */
+   const a=V.legL;let m=0,b=1e9;for(let i=0;i<j.kare;i++){let g=2*Math.atan2(a[i*4],a[i*4+3]);if(g>Math.PI)g-=2*Math.PI;if(g<b){b=g;m=i;}}j.p0=m/j.kare;
+   K.K[ad]=j;K.ok=(K.K.q_idle&&K.K.q_walk&&K.K.q_run)?1:0;}).catch(e=>console.warn('klip125',e));}},
+ oynat(ad){const K=klip125;K.ad=ad;K.on=true;K.yukle();K.kur();},
+ durdur(){const K=klip125;K.on=false;K.ad=null;},
+ kur(){const K=klip125;if(K.hook)return;K.hook=true;K.q=[new THREE.Quaternion()];K.sv=K.P.map(()=>new THREE.Quaternion());K.A=new THREE.Quaternion();K.B=new THREE.Quaternion();K.Z=new THREE.Quaternion();K.has=false;
+  const _ar=animRig;animRig=function(r,dt,s){const isP=typeof P!=='undefined'&&P&&r===P.rig&&!r.gm;if(!isP||!K.hook)return _ar.apply(this,arguments);
+   if(K.r===r&&K.has)K.geri(r);K.has=false;
+   const res=_ar.apply(this,arguments);if(!dt||!K.ok||!r.knee10)return res;K.uygula(r,dt,s);return res;};},
+ geri(r){const K=klip125,ps=K.P;for(let p=0;p<ps.length;p++){const g=r[ps[p]];if(g)g.quaternion.copy(K.sv[p]);}},
+ /* örnek: klip ad, normalleştirilmiş zaman fr∈[0,1) → hedef kuaterniyon (K.A) */
+ ornek(j,p,fr,out){const n=j.kare,f=fr*n,i0=Math.floor(f),u=f-i0,i=i0%n,k=(i+1)%n,a=j.V[p],K=klip125;out.set(a[i*4],a[i*4+1],a[i*4+2],a[i*4+3]);K.B.set(a[k*4],a[k*4+1],a[k*4+2],a[k*4+3]);out.slerp(K.B,u);},
+ uygula(r,dt,s){const K=klip125,C=K.C,sp=Math.max(0,s.spd||0);dt=Math.min(dt,.05);
+  if(K.r!==r){K.r=r;K.G=0;K.wI=1;K.wW=K.wR=0;}
+  /* kapı: klip ne zaman devrede */
+  let ok=K.ad?1:(typeof SET!=='undefined'&&SET.klip===false?0:(K.hepsi||P.cls==='sovalye')?1:0);
+  if(ok&&(s.act||P.roll>0||P.dead||P.riding||r.roll10||r.vA||P.act))ok=0;
+  K.G+=((ok?1:0)-K.G)*(1-Math.exp(-dt/(ok?.14:.06)));
+  /* durum ağırlıkları (hedef) → ~0,15 sn'de oturan yumuşatma */
+  let tI,tW,tR;if(K.ad){tI=K.ad==='q_idle'?1:0;tW=K.ad==='q_walk'?1:0;tR=K.ad==='q_run'?1:0;}
+  else{let m=Math.min(1,Math.max(0,(sp-C.s0)/(C.s1-C.s0))),q=Math.min(1,Math.max(0,(sp-C.r0)/(C.r1-C.r0)));m=m*m*(3-2*m);q=q*q*(3-2*q);tI=1-m;tW=m*(1-q);tR=m*q;}
+  const k=1-Math.exp(-dt/.05);K.wI+=(tI-K.wI)*k;K.wW+=(tW-K.wW)*k;K.wR+=(tR-K.wR)*k;
+  if(K.G<.003)return;
+  const Q=K.K,jI=Q.q_idle,jW=Q.q_walk,jR=Q.q_run,sw=K.wW+K.wR;
+  /* faz: yürüme/koşu tek ortak döngü fazı; hız = harekete orantılı */
+  K.tI=(K.tI+dt)%jI.sure;
+  if(sw>.01){const rw=Math.min(1.6,Math.max(.55,sp/C.vW))/jW.sure,rr=Math.min(1.5,Math.max(.6,sp/C.vR))/jR.sure;K.u=(K.u+dt*(K.wW*rw+K.wR*rr)/sw)%1;}
+  const grip=r.wm10,two=grip==='bow'||grip==='xbow'||grip==='staff'||grip==='wand'||(typeof TWOH10!=='undefined'&&TWOH10[grip])||(typeof GRIP15!=='undefined'&&GRIP15.two&&GRIP15.two[grip]);
+  const cb=r.g15?r.g15.cb:0,armW=r.weapon&&two?0:(r.weapon&&r.g15?1-Math.min(1,cb*1.2):1);
+  const ps=K.P,A=K.A,wI=K.wI,wW=K.wW,wR=K.wR,tot=wI+wW+wR||1;
+  for(let p=0;p<ps.length;p++){const nm=ps[p],g=r[nm];if(!g)continue;K.sv[p].copy(g.quaternion);
+   const arm=nm.charCodeAt(0)===97||nm.charCodeAt(0)===101;/* armX / elbowX */
+   const w=K.G*(arm?armW:1);if(w<.003)continue;
+   /* harman: boşta → yürü → koş (ağırlık sıralı slerp) */
+   let have=false,acc=0;
+   if(wI>.002){K.ornek(jI,nm,K.tI/jI.sure,A);have=true;acc=wI;}
+   if(wW>.002){const o=have?K.q[0]:A;K.ornek(jW,nm,(K.u+jW.p0)%1,o);if(have){acc+=wW;A.slerp(o,wW/acc);}else{have=true;acc=wW;}}
+   if(wR>.002){const o=have?K.q[0]:A;K.ornek(jR,nm,(K.u+jR.p0)%1,o);if(have){acc+=wR;A.slerp(o,wR/acc);}else{have=true;acc=wR;}}
+   if(!have)continue;
+   /* biçim sınırları */
+   if(nm.charCodeAt(0)===101||nm==='kneeL'||nm==='kneeR'){/* dirsek/diz: yalnız x ekseni, tek yönde */
+    let a=2*Math.atan2(A.x,A.w);if(a>Math.PI)a-=6.2832;else if(a<-Math.PI)a+=6.2832;
+    if(nm.charCodeAt(0)===101){if(a>0)a=0;else if(a<-C.elMax)a=-C.elMax;}else{if(a<0)a=0;else if(a>C.knMax)a=C.knMax;}
+    A.set(Math.sin(a/2),0,0,Math.cos(a/2));}
+   else if(nm==='armL'||nm==='armR'){/* kol: dışa açıklığı sıkıştır (R: z<0 dışa, L: z>0 dışa) */
+    /* kol yönü d=A·(0,-1,0): dışa x bileşeni sınırı aşarsa z ekseninde geri çevir (R omuzu x>0) */
+    const vx=2*(A.w*A.z-A.x*A.y),sg=nm==='armR'?1:-1,ex=vx*sg-C.armZ;
+    if(ex>0){const h=-sg*ex*.5;K.Z.set(0,0,Math.sin(h),Math.cos(h));A.premultiply(K.Z);}}
+   g.quaternion.slerp(A,w);}
+  K.has=true;}};
+{try{const q=new URLSearchParams(location.search).get('klip');
+ if(q==='hepsi')klip125.hepsi=true;else if(q)klip125.ad=q;}catch(e){}
+ /* hep yükle; tüm betikler yüklendikten sonra (en dış sarmalayıcı) kur */
+ setTimeout(()=>{const K=klip125;K.yukle();K.kur();if(K.ad)K.on=true;},0);}
 
 /* ===== x126 · Testçi cilası (2026-12-08, testci ajanı · qa_out/deneyim/degerlendirme.md hızlı kazanımlar) =====
    Hepsi sarmalayıcı ya da seyrek (300 ms) bekçi; kare başına DOM yazımı yok, yazım yalnız durum değişince.
@@ -31088,76 +31149,124 @@ lbl128();
 setInterval(tick128,400);
 }
 
-/* ===== 129 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) ===== */
-const OG129={dev:'',mask:0,mg:{axes:[0,0,0,0],buttons:[],connected:true}};
-for(let i=0;i<18;i++)OG129.mg.buttons.push({pressed:false,touched:false,value:0});
-function tch129(){const b=document.body.classList;return b.contains('mob')||b.contains('tch68')||!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);}
-function dev129(){if(OG129.dev)return OG129.dev;return PAD.active?'pad':(tch129()?'ptr':'kb');}
-function gez129(on){const c=document.body.classList;if(on!==c.contains('km-gez'))c.toggle('km-gez',on);}
-function ctx129(){const ov=typeof padOverlay==='function'?padOverlay():null;if(ov)return ov;
+/* V7-19 · panel düğmeleri: kısa etiket (≤2 kelime) + tek renk simge + ipucu (title, mobilde uzun basış). Yalnız panel çizilince çalışır, kare başına iş yok.
+   İSTİSNA (bilerek uzun): simya takas satırları ("3 Dönüşüm → 1 Simya"), "Satın al/Buy: Eşya + fiyat" satırları (eşya adı + fiyat verisi), zorluk kademesi kartları. */
+const IC129={up:'<path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/>',pick:'<path d="M8 2.5v8M4 7l4 4 4-4M3 13.5h10"/>',home:'<path d="M2.5 8 8 3l5.5 5M4 7v6h8V7"/>',gauge:'<path d="M2.5 12a5.5 5.5 0 1 1 11 0M8 12l2.6-3.6"/>',eye:'<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>',tools:'<path d="M3 12.5 9 6.5M9.5 3.5a3 3 0 0 0 3 3l-1 1-3-3zM2.5 13.5l1-1"/>',out:'<path d="M9 3h4v4M13 3 7 9M11 10v3H3V5h3"/>',reset:'<path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3"/>',tag:'<path d="M2.5 8.5 8.5 2.5h5v5l-6 6-5-5zM11 5h.01"/>',flame:'<path d="M8 2.5c.5 2.5 3.5 3.5 3.5 7a3.5 3.5 0 0 1-7 0c0-1.5.8-2.3 1.5-3 .2 1 .6 1.4 1 1.5C7 6.5 7.5 4.5 8 2.5z"/>',cam:'<path d="M2 5h2.5l1-1.5h5L11.5 5H14v7.5H2zM8 10.8a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/>',box:'<path d="M2.5 5 8 2.5 13.5 5v6L8 13.5 2.5 11zM2.5 5 8 7.5 13.5 5M8 7.5v6"/>'};
+const KS129=[ /* [TR tam, EN tam, TR kısa, EN kısa, simge] */
+['Sadece yükseltmeleri göster','Show upgrades only','Yükseltmeler','Upgrades','up'],
+['Sadece daha iyileri topla','Only pick up upgrades','İyileri topla','Pick better','pick'],
+['Sadece daha iyiler','Only better','Daha iyi','Better','pick'],
+['Ana menüye dön','Back to main menu','Ana menü','Main menu','home'],
+['Yüksek (güçlü ekran kartı)','High (strong graphics card)','Yüksek','High','gauge'],
+['İleri görüş kamerası','Look-ahead camera','Kamera','Camera','eye'],
+['Performans katmanı (F3)','Performance overlay (F3)','Performans (F3)','Perf (F3)','gauge'],
+['Varlık Atölyesi (F9)','Asset Workshop (F9)','Atölye (F9)','Workshop (F9)','tools'],
+['Ayrı sayfada aç ↗','Open in new page ↗','Ayrı sayfa','New page','out'],
+['Geliştirici Stüdyosu (F8)','Developer Studio (F8)','Stüdyo (F8)','Studio (F8)','tools'],
+['Tanımlı nadirleri sat','Sell identified rares','Nadirleri sat','Sell rares','tag'],
+['Kopya eşsizleri erit (+3 Kehanet)','Melt duplicate uniques (+3 Omen)','Kopyaları erit','Melt copies','flame']];
+const KM129=new Map();for(const r of KS129){KM129.set(r[0],r);KM129.set(r[1],r);}
+try{Object.assign(EN12D.ui,{'Yükseltmeler':'Upgrades','İyileri topla':'Pick better','Daha iyi':'Better','Ana menü':'Main menu','Yüksek':'High','Kamera':'Camera','Performans (F3)':'Perf (F3)','Atölye (F9)':'Workshop (F9)','Ayrı sayfa':'New page','Stüdyo (F8)':'Studio (F8)','Nadirleri sat':'Sell rares','Kopyaları erit':'Melt copies','Sıfırla':'Reset'});}catch(e){}
+function kisa129(){const p=document.getElementById('panel');if(!p)return;
+for(const e of p.querySelectorAll('button.btn,a.btn')){if(e.dataset.k129)continue;
+if(e.children.length&&!(e.children.length===1&&e.firstElementChild.tagName==='svg'))continue;
+let t=(e.textContent||'').trim();if(t.length<8||t.length>48)continue;
+t=t.replace(/^[▲⇣◫✦ϟ⚗⇩◎⇄]+\s*/,'');
+let suf='',m=t.match(/^(.*?)(: (?:açık|kapalı|on|off))$/);if(m){t=m[1];suf=m[2];}
+const en=typeof LANG12!=='undefined'&&LANG12==='en';suf=suf.replace(/açık|on/,en?'on':'açık').replace(/kapalı|off/,en?'off':'kapalı');
+let r=KM129.get(t),ic,s,tip=t+suf;
+if(r){tip=(en?r[1]:r[0])+suf;s=T16(r[2],r[3]);ic=r[4];}
+else if(m=t.match(/^(?:Tümünü sıfırla|Reset all) \((.*)\)$/)){s=T16('Sıfırla','Reset');ic='reset';tip=en?'Reset all ('+m[1].replace('ücretsiz','free').replace('altın','gold')+')':'Tümünü sıfırla ('+m[1]+')';}
+else continue;
+e.dataset.k129='1';e.title=tip;e.dataset.tp129=tip;e.setAttribute('aria-label',tip);
+e.innerHTML='<svg class="ic129" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">'+IC129[ic]+'</svg>'+s+suf;}}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{kisa129()}catch(e){}return r;};}
+/* dokunmatikte ipucu: 450 ms basılı tut → küçük etiket (opaklık geçişi; kare başına iş yok) */
+{let tm=0,el=null,hid=0;const tp=()=>{let x=document.getElementById('tp129');if(!x){x=document.createElement('div');x.id='tp129';document.body.appendChild(x);}return x;};
+const hide=()=>{clearTimeout(tm);if(el){el=null;const x=document.getElementById('tp129');if(x)x.classList.remove('on');}};
+document.addEventListener('touchstart',ev=>{const b=ev.target.closest&&ev.target.closest('[data-tp129]');if(!b)return;clearTimeout(tm);
+tm=setTimeout(()=>{const r=b.getBoundingClientRect(),x=tp();x.textContent=b.dataset.tp129;el=b;hid=Date.now();
+const tw129=Math.min(innerWidth-16,260);x.style.maxWidth=tw129+'px';x.style.transform='translate('+Math.round(Math.max(8,Math.min(innerWidth-tw129-8,r.left+r.width/2-tw129/2)))+'px,'+Math.round(Math.max(8,r.top-40))+'px)';x.classList.add('on');},450);},{passive:true});
+for(const n of ['touchend','touchcancel','touchmove'])document.addEventListener(n,()=>{if(n==='touchend'&&el&&Date.now()-hid>0){const t=setTimeout(hide,1400);}else if(n!=='touchend')hide();else clearTimeout(tm);},{passive:true});
+document.addEventListener('click',ev=>{if(Date.now()-hid<1500&&el&&ev.target.closest&&ev.target.closest('[data-tp129]')===el){ev.stopPropagation();ev.preventDefault();hid=0;}},true);}
+
+/* V1-03 · Ayarlar → Oyun: "Hazır animasyon" aç/kapa (SET.klip). 125_klip.js her karede SET.klip===false'a bakar; ek kanca gerekmez. */
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.klip130'))return r;
+ const d=document.createElement('div');d.className='clw n26 klip130';d.dataset.n26=1;d.dataset.t14='oyun';
+ const f=()=>`<span class="lb26">${T16('Hazır animasyon','Motion clips')}</span><span class="bg26"><button type="button" class="btn sm" data-klip130="1">${SET.klip===false?T16('Kapalı','Off'):T16('Açık','On')}</button></span><small style="display:block;color:#8a7a5a">${T16('Şövalye yürü/koş/bekle için hazır klip; kapalıysa prosedürel.','Prebuilt clips for Knight walk/run/idle; when off, procedural motion.')}</small>`;
+ d.innerHTML=f();d.onclick=ev=>{if(!ev.target.closest('[data-klip130]'))return;SET.klip=SET.klip===false;saveSet();d.innerHTML=f();};
+ const p=b.querySelector('.hz64')||b.querySelector('.bat14')||b.querySelector('.tabs15');if(p)p.after(d);else b.firstChild.before(d);}catch(e){}return r;};}
+
+/* ===== 131 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) ===== */
+const OG131={dev:'',mask:0,mg:{axes:[0,0,0,0],buttons:[],connected:true}};
+for(let i=0;i<18;i++)OG131.mg.buttons.push({pressed:false,touched:false,value:0});
+function tch131(){const b=document.body.classList;return b.contains('mob')||b.contains('tch68')||!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);}
+function dev131(){if(OG131.dev)return OG131.dev;return PAD.active?'pad':(tch131()?'ptr':'kb');}
+function gez131(on){const c=document.body.classList;if(on!==c.contains('km-gez'))c.toggle('km-gez',on);}
+function ctx131(){const ov=typeof padOverlay==='function'?padOverlay():null;if(ov)return ov;
  if(PANEL){const p=$('#panel');if(p&&ovVisible(p))return p;}
  if(typeof BOON_OPEN!=='undefined'&&BOON_OPEN){const b=$('#boonO');if(b&&!b.classList.contains('hide'))return b;}
  const m=[...document.querySelectorAll('.modal')].filter(ovVisible).pop();return m||null;}
-function dlgCtx129(){return typeof DLG!=='undefined'&&DLG.on&&MODE==='play'&&!PANEL&&!P.dead&&!(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)&&!ctx129();}
+function dlgCtx131(){return typeof DLG!=='undefined'&&DLG.on&&MODE==='play'&&!PANEL&&!P.dead&&!(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)&&!ctx131();}
 /* uzamsal gezinme: yöndeki en yakın öğe */
-function gezDir129(root,dx,dy){const L=navCands(root);if(!L.length)return;const ae=document.activeElement;const cur=L.includes(ae)?ae:(PFE&&L.includes(PFE)?PFE:null);
+function gezDir131(root,dx,dy){const L=navCands(root);if(!L.length)return;const ae=document.activeElement;const cur=L.includes(ae)?ae:(PFE&&L.includes(PFE)?PFE:null);
  if(!cur){padMark(L[0]);return;}
  const r0=cur.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.top+r0.height/2;let best=null,bs=1e9;
  for(const b of L){if(b===cur)continue;const r=b.getBoundingClientRect(),x=r.left+r.width/2-cx,y=r.top+r.height/2-cy;const al=x*dx+y*dy;if(al<4)continue;const s=al+Math.abs(x*dy-y*dx)*2.2;if(s<bs){bs=s;best=b;}}
  if(best)padMark(best);}
-function gezSeq129(root,d){const L=navCands(root);if(!L.length)return;const ae=document.activeElement;let i=L.indexOf(L.includes(ae)?ae:PFE);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;padMark(L[i]);}
-function gezSonra129(root,rect){setTimeout(()=>{const c=ctx129();if(!c)return;const ae=document.activeElement;if(ae&&ae!==document.body&&c.contains(ae)&&document.body.contains(ae))return;
+function gezSeq131(root,d){const L=navCands(root);if(!L.length)return;const ae=document.activeElement;let i=L.indexOf(L.includes(ae)?ae:PFE);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;padMark(L[i]);}
+function gezSonra131(root,rect){setTimeout(()=>{const c=ctx131();if(!c)return;const ae=document.activeElement;if(ae&&ae!==document.body&&c.contains(ae)&&document.body.contains(ae))return;
  const L=navCands(c);if(!L.length)return;let best=L[0],bd=1e9;for(const x of L){const q=x.getBoundingClientRect(),d=Math.hypot(q.left-rect.left,q.top-rect.top);if(d<bd){bd=d;best=x;}}padMark(best);},70);}
 /* padMark: gerçek DOM odağı da taşınır (klavye Enter/Space doğal çalışır); kumanda kullanıldığında halka görünür */
-{const _pm=padMark;padMark=function(b){const r=_pm.apply(this,arguments);gez129(true);if(b&&b!==document.activeElement&&!(b.tagName==='INPUT'&&b.type!=='checkbox'&&b.type!=='range'||b.tagName==='TEXTAREA'))try{b.focus({preventScroll:true});}catch(e){}return r;};}
+{const _pm=padMark;padMark=function(b){const r=_pm.apply(this,arguments);gez131(true);if(b&&b!==document.activeElement&&!(b.tagName==='INPUT'&&b.type!=='checkbox'&&b.type!=='range'||b.tagName==='TEXTAREA'))try{b.focus({preventScroll:true});}catch(e){}return r;};}
 /* ---- diyalog: atla + ipucu ---- */
-function skip129(){if(!DLG.on)return;DLG.q.length=0;DLG.t=0;dlgNext();sfx('ui_close');}
-function ipucu129(){const el=$('#dlg');if(!el||!DLG.on)return;let h=el.querySelector('.og129');const d=dev129();
- const html=d==='pad'?`<kbd>A</kbd>${T16('İleri','Next')}<kbd>B</kbd>${T16('Atla','Skip')}`:d==='kb'?`<kbd>Enter</kbd>${T16('İleri','Next')}<kbd>Esc</kbd>${T16('Atla','Skip')}`:`<button type="button" class="og129s">${T16('Atla','Skip')}</button>`;
- if(!h){h=document.createElement('div');h.className='og129';el.appendChild(h);}
- if(h.dataset.d!==d){h.dataset.d=d;h.innerHTML=html;const b=h.querySelector('button');if(b)b.onclick=e=>{e.stopPropagation();skip129();};}}
-{const _dn=dlgNext;dlgNext=function(){const was=DLG.on;const r=_dn.apply(this,arguments);if(DLG.on){if(!was){for(let i=0;i<5;i++)INP.hold[i]=false;INP.mDown=false;}ipucu129();}return r;};}
-function dev129set(d){if(OG129.dev===d)return;OG129.dev=d;if(typeof DLG!=='undefined'&&DLG.on)ipucu129();}
+function skip131(){if(!DLG.on)return;DLG.q.length=0;DLG.t=0;dlgNext();sfx('ui_close');}
+function ipucu131(){const el=$('#dlg');if(!el||!DLG.on)return;let h=el.querySelector('.og131');const d=dev131();
+ const html=d==='pad'?`<kbd>A</kbd>${T16('İleri','Next')}<kbd>B</kbd>${T16('Atla','Skip')}`:d==='kb'?`<kbd>Enter</kbd>${T16('İleri','Next')}<kbd>Esc</kbd>${T16('Atla','Skip')}`:`<button type="button" class="og131s">${T16('Atla','Skip')}</button>`;
+ if(!h){h=document.createElement('div');h.className='og131';el.appendChild(h);}
+ if(h.dataset.d!==d){h.dataset.d=d;h.innerHTML=html;const b=h.querySelector('button');if(b)b.onclick=e=>{e.stopPropagation();skip131();};}}
+{const _dn=dlgNext;dlgNext=function(){const was=DLG.on;const r=_dn.apply(this,arguments);if(DLG.on){if(!was){for(let i=0;i<5;i++)INP.hold[i]=false;INP.mDown=false;}ipucu131();}return r;};}
+function dev131set(d){if(OG131.dev===d)return;OG131.dev=d;if(typeof DLG!=='undefined'&&DLG.on)ipucu131();}
 /* klavye */
-addEventListener('keydown',e=>{if(!e.__kb12&&(!tch129()||e.isTrusted&&e.key!=='Unidentified'&&!/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'')))dev129set('kb');
+addEventListener('keydown',e=>{if(!e.__kb12&&(!tch131()||e.isTrusted&&e.key!=='Unidentified'&&!/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'')))dev131set('kb');
  const t=e.target,tg=t&&t.tagName||'',c=e.code;const txt=tg==='TEXTAREA'||(tg==='INPUT'&&!/^(checkbox|radio|range|button|submit)$/.test(t.type));
- const root=ctx129();
+ const root=ctx131();
  if(!root){if(!(typeof DLG!=='undefined'&&DLG.on)||MODE!=='play'||txt)return;
   if(typeof IN27!=='undefined'&&IN27.on)return;
   if(c==='Enter'||c==='NumpadEnter'||c==='Space'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)dlgNext();return;}
-  if(c==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)skip129();return;}
+  if(c==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)skip131();return;}
   if(/^Digit[1-9]$/.test(c))e.stopImmediatePropagation();return;}
  if(c==='Escape'){if(txt)t.blur();return;}
  const k=e.key;const ar={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[k];
- if(txt){if(k==='Tab'){e.preventDefault();e.stopImmediatePropagation();gezSeq129(root,e.shiftKey?-1:1);}else if(ar&&tg==='INPUT'&&ar[1]){e.preventDefault();e.stopImmediatePropagation();gezDir129(root,0,ar[1]);}return;}
- if(ar){if(tg==='SELECT'&&ar[1]||tg==='INPUT'&&t.type==='range'&&ar[0]){e.stopImmediatePropagation();return;}e.preventDefault();e.stopImmediatePropagation();gez129(true);gezDir129(root,ar[0],ar[1]);return;}
- if(k==='Tab'){e.preventDefault();e.stopImmediatePropagation();gez129(true);gezSeq129(root,e.shiftKey?-1:1);return;}
- if(c==='Enter'||c==='NumpadEnter'||c==='Space'){e.stopImmediatePropagation();gez129(true);
+ if(txt){if(k==='Tab'){e.preventDefault();e.stopImmediatePropagation();gezSeq131(root,e.shiftKey?-1:1);}else if(ar&&tg==='INPUT'&&ar[1]){e.preventDefault();e.stopImmediatePropagation();gezDir131(root,0,ar[1]);}return;}
+ if(ar){if(tg==='SELECT'&&ar[1]||tg==='INPUT'&&t.type==='range'&&ar[0]){e.stopImmediatePropagation();return;}e.preventDefault();e.stopImmediatePropagation();gez131(true);gezDir131(root,ar[0],ar[1]);return;}
+ if(k==='Tab'){e.preventDefault();e.stopImmediatePropagation();gez131(true);gezSeq131(root,e.shiftKey?-1:1);return;}
+ if(c==='Enter'||c==='NumpadEnter'||c==='Space'){e.stopImmediatePropagation();gez131(true);
   const L=navCands(root),ae=document.activeElement;const cur=L.includes(ae)?ae:(PFE&&L.includes(PFE)?PFE:null);
   if(!cur){e.preventDefault();if(L.length)padMark(L[0]);return;}
-  if(/^(BUTTON|A|SELECT|INPUT)$/.test(cur.tagName)&&cur===ae){if(!e.repeat)gezSonra129(root,cur.getBoundingClientRect());return;}
-  e.preventDefault();if(e.repeat)return;PFE=cur;const rc=cur.getBoundingClientRect();padClick();gezSonra129(root,rc);return;}
+  if(/^(BUTTON|A|SELECT|INPUT)$/.test(cur.tagName)&&cur===ae){if(!e.repeat)gezSonra131(root,cur.getBoundingClientRect());return;}
+  e.preventDefault();if(e.repeat)return;PFE=cur;const rc=cur.getBoundingClientRect();padClick();gezSonra131(root,rc);return;}
 },true);
 /* Esc: başka işleyici kapatmadıysa bağlamı kapat (B ile aynı) */
-addEventListener('keydown',e=>{if(e.code!=='Escape'||e.defaultPrevented)return;const root=ctx129();if(!root)return;
+addEventListener('keydown',e=>{if(e.code!=='Escape'||e.defaultPrevented)return;const root=ctx131();if(!root)return;
  if(root.id==='panel'&&PANEL)closePanel();else if(root.classList.contains('modal')||root.querySelector('.modal'))modalClose();else if(typeof padBack==='function')padBack();});
 /* fare/dokunma: halka gizlenir; diyalogda dünyaya fare tıkı saldırı olmaz */
-addEventListener('pointerdown',e=>{gez129(false);dev129set(e.pointerType==='mouse'?'kb':'ptr');
- if(typeof DLG!=='undefined'&&DLG.on&&e.pointerType==='mouse'&&e.target&&e.target.id==='touch'&&!ctx129())e.stopImmediatePropagation();},true);
+addEventListener('pointerdown',e=>{gez131(false);dev131set(e.pointerType==='mouse'?'kb':'ptr');
+ if(typeof DLG!=='undefined'&&DLG.on&&e.pointerType==='mouse'&&e.target&&e.target.id==='touch'&&!ctx131())e.stopImmediatePropagation();},true);
 /* kumanda: diyalogda A ileri, B atla; saldırı/takla/iksir düğmeleri maskelenir (padGet kare başına yeniden doldurulan tek nesne) */
-const PG129=padGet;
-{const _pg=PG129;padGet=function(){const g=_pg.apply(this,arguments);if(!g||!OG129.mask)return g;const m=OG129.mg;for(let i=0;i<4;i++)m.axes[i]=g.axes[i]||0;
+const PG131=padGet;
+{const _pg=PG131;padGet=function(){const g=_pg.apply(this,arguments);if(!g||!OG131.mask)return g;const m=OG131.mg;for(let i=0;i<4;i++)m.axes[i]=g.axes[i]||0;
   for(let i=0;i<18;i++){const o=m.buttons[i],s=g.buttons[i],keep=i===8||i===9||i===10;const p=keep&&s&&(s.pressed||s.value>.5);o.pressed=!!p;o.value=p?1:0;}return m;};}
 {const _up=updatePad;updatePad=function(dt){
-  if(!dlgCtx129()){OG129.mask=0;_up.apply(this,arguments);if(INP.pad)OG129.dev==='pad'||dev129set('pad');return;}
-  const g=PG129();if(!g){_up.apply(this,arguments);return;}
+  if(!dlgCtx131()){OG131.mask=0;_up.apply(this,arguments);if(INP.pad)OG131.dev==='pad'||dev131set('pad');return;}
+  const g=PG131();if(!g){_up.apply(this,arguments);return;}
   const B=i=>{const b=g.buttons[i];return!!b&&(b.pressed||b.value>.5);},down=i=>B(i)&&!PAD.prev[i];
-  if(down(0)||down(1)||down(2)||down(3))dev129set('pad');
+  if(down(0)||down(1)||down(2)||down(3))dev131set('pad');
   const a=down(0),b=down(1);
-  OG129.mask=1;try{_up.apply(this,arguments);}finally{OG129.mask=0;}
+  OG131.mask=1;try{_up.apply(this,arguments);}finally{OG131.mask=0;}
   for(let i=0;i<5;i++)INP.hold[i]=false;PAD.cross=false;
   PAD.prev=g.buttons.map(x=>x&&(x.pressed||x.value>.5));
-  if(a)dlgNext();else if(b)skip129();};}
+  if(a)dlgNext();else if(b)skip131();};}
 
 })();
 </script>

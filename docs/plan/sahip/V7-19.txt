@@ -1,3 +1,0 @@
-dal: claude/admiring-albattani-c9ado6
-tarih: 2026-12-08
-madde: **Panel düğmeleri: kısa etiket + simge:** panellerdeki uzun düğme yazıları (ör. "⇣ Sadece daha iyileri topla", "Çift tık / sağ tık: kuşan…") anlam kaybetmeden 1–2 kelimeye iner, yanına tasarım dilinde tek renk SVG simge gelir; uzun açıklama ipucuna (title / uzun basış) taşınır; emoji yok
