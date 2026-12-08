@@ -1,3 +1,0 @@
-dal: ccr-c0d161d3-cnfx3e
-tarih: 2026-12-08
-madde: **Dikey telefonda Ayarlar paneli kaymıyor:** 390×844'te panel üstten kırpılıyor, #pBody kaydırmıyor; sekme çubuğu ve ✕ ekran dışında
