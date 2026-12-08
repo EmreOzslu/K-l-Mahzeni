@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-317 fonksiyon sarılıyor, toplam 1158 sarmalayıcı.
+317 fonksiyon sarılıyor, toplam 1159 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -151,6 +151,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `padClick` | 11_pad.js | 3 | 31_padnav → 99zzzzzz_fix16 → 99zzzzzz_fix16 |
 | `flask` | 10_main.js | 3 | 40_wave4 → 56_flow → 99zzzzzzzzzzz_cnt25 |
 | `w4Intro` | 40_wave4.js | 3 | 42_vo → 99k_prolog10 → 99zzzzzzzzzzzzzz_intro27 |
+| `msg` | 09_ui.js | 3 | 47_fix → 48_ui2 → 128_ilkadim |
 | `moveEnt` | 06_world.js | 3 | 56_flow → 95_col10 → 78_faz3 |
 | `goTown` | 10_main.js | 3 | 59_music → 78_r3 → 99zzz_end12 |
 | `sparks` | 03_engine.js | 3 | 60_final → 70_perf → 99_vfx10 |
@@ -182,7 +183,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `rumble` | 11_pad.js | 2 | 33_android → 74_alpha |
 | `saCast` | 26_action.js | 2 | 40_wave4 → 99q_netfx10 |
 | `pickup` | 08_events.js | 2 | 47_fix → 63_inis |
-| `msg` | 09_ui.js | 2 | 47_fix → 48_ui2 |
 | `padMark` | 11_pad.js | 2 | 47_fix → 99zzzzzz_r3 |
 | `playS` | 01b_samples.js | 2 | 56_flow → 90_flow10 |
 | `smoke` | 03_engine.js | 2 | 60_final → 99_vfx10 |
