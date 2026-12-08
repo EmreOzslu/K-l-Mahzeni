@@ -3,6 +3,14 @@ body:not(.km-gez) .pfoc{outline:none!important;box-shadow:none!important}
 body.km-gez :is(.pfoc,button,a,select,input,[data-node],[tabindex],.ic5):focus-visible,body.km-gez .pfoc{outline:1px solid var(--brs1,#B89B6A)!important;outline-offset:1px;border-radius:3px;box-shadow:0 0 0 1px rgba(212,186,138,.32),inset 0 0 9px rgba(184,155,106,.26)!important;z-index:2}
 body.km-gez .pfoc:not(:focus-visible){outline-color:var(--brs2,#D4BA8A)}
 /* diyalog ipucu */
-#dlg .og129{position:absolute;right:4px;top:100%;margin-top:2px!important;display:flex;justify-content:flex-end;align-items:center;gap:6px;font:600 10px/1 var(--ft76,inherit);letter-spacing:.06em;color:var(--brs0,#8C734B);opacity:.9;pointer-events:auto}
+#dlg .og129{display:flex;justify-content:flex-end;align-items:center;gap:6px;font:600 10px/1 var(--ft76,inherit);letter-spacing:.06em;color:var(--brs0,#8C734B);opacity:.9;pointer-events:auto}
 #dlg .og129 kbd{font:inherit;color:var(--brs2,#D4BA8A);border:1px solid var(--line,#3D3731);border-radius:2px;padding:2px 5px;background:rgba(23,20,18,.7);margin-left:6px}
-#dlg .og129 .og129s{min-width:44px;min-height:44px;margin:-18px 0 -18px 0;padding:0 12px;background:transparent;border:0;color:var(--brs1,#B89B6A);font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#dlg .og129:has(.og129s){position:absolute;right:8px;bottom:8px;margin:0}
+#dlg .og129 .og129s{min-width:44px!important;min-height:44px!important;box-sizing:border-box;padding:0 14px;background:rgba(23,20,18,.6);border:1px solid var(--brs0,#8C734B);border-radius:3px;color:var(--brs1,#B89B6A);font:600 11px/1 var(--ft76,inherit);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#dlg:has(.og129s){padding-right:68px!important;min-height:62px}
+/* #dlg mobilde zoom .75: 44 px dokunma hedefi için 59 css px */
+body.mob #dlg .og129 .og129s{min-width:59px!important;min-height:59px!important}
+body.mob #dlg:has(.og129s){min-height:78px}
+#dlg:has(.og129s) i{display:none!important}
+body.mob:not(.land) #dlg:has(.og129s){padding-right:12px!important;min-height:0}
+body.mob:not(.land) #dlg .og129:has(.og129s){right:0;bottom:calc(100% + 2px)}

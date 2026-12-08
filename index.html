@@ -2003,9 +2003,17 @@ body:not(.km-gez) .pfoc{outline:none!important;box-shadow:none!important}
 body.km-gez :is(.pfoc,button,a,select,input,[data-node],[tabindex],.ic5):focus-visible,body.km-gez .pfoc{outline:1px solid var(--brs1,#B89B6A)!important;outline-offset:1px;border-radius:3px;box-shadow:0 0 0 1px rgba(212,186,138,.32),inset 0 0 9px rgba(184,155,106,.26)!important;z-index:2}
 body.km-gez .pfoc:not(:focus-visible){outline-color:var(--brs2,#D4BA8A)}
 /* diyalog ipucu */
-#dlg .og129{position:absolute;right:4px;top:100%;margin-top:2px!important;display:flex;justify-content:flex-end;align-items:center;gap:6px;font:600 10px/1 var(--ft76,inherit);letter-spacing:.06em;color:var(--brs0,#8C734B);opacity:.9;pointer-events:auto}
+#dlg .og129{display:flex;justify-content:flex-end;align-items:center;gap:6px;font:600 10px/1 var(--ft76,inherit);letter-spacing:.06em;color:var(--brs0,#8C734B);opacity:.9;pointer-events:auto}
 #dlg .og129 kbd{font:inherit;color:var(--brs2,#D4BA8A);border:1px solid var(--line,#3D3731);border-radius:2px;padding:2px 5px;background:rgba(23,20,18,.7);margin-left:6px}
-#dlg .og129 .og129s{min-width:44px;min-height:44px;margin:-18px 0 -18px 0;padding:0 12px;background:transparent;border:0;color:var(--brs1,#B89B6A);font:inherit;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#dlg .og129:has(.og129s){position:absolute;right:8px;bottom:8px;margin:0}
+#dlg .og129 .og129s{min-width:44px!important;min-height:44px!important;box-sizing:border-box;padding:0 14px;background:rgba(23,20,18,.6);border:1px solid var(--brs0,#8C734B);border-radius:3px;color:var(--brs1,#B89B6A);font:600 11px/1 var(--ft76,inherit);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+#dlg:has(.og129s){padding-right:68px!important;min-height:62px}
+/* #dlg mobilde zoom .75: 44 px dokunma hedefi için 59 css px */
+body.mob #dlg .og129 .og129s{min-width:59px!important;min-height:59px!important}
+body.mob #dlg:has(.og129s){min-height:78px}
+#dlg:has(.og129s) i{display:none!important}
+body.mob:not(.land) #dlg:has(.og129s){padding-right:12px!important;min-height:0}
+body.mob:not(.land) #dlg .og129:has(.og129s){right:0;bottom:calc(100% + 2px)}
 
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
@@ -10339,7 +10347,7 @@ function invHTML(){const sel=SEL&&SEL.it;
  const cnt=ITAB==='charm'?charmCnt():invCnt();let cells='';const shown=P.inv.map((it,i)=>[it,i]).filter(([it])=>itabOk(it));for(const[it,i]of shown)cells+=cellHTML(it,`data-i="${i}"`,sel===it);for(let k=shown.length;k<(ITAB==='all'||ITAB==='charm'?INV_MAX:Math.max(16,Math.ceil(shown.length/8)*8));k++)cells+='<div class="ic5 e"></div>';
  h+=`<div class="bagw"><div class="row bt5">${ITABS.map(([k,n])=>`<button class="tab${ITAB===k?' on':''}" data-itab="${k}">${n}</button>`).join('')}<span class="cap5"><i style="width:${cnt/INV_MAX*100}%"></i><b>${cnt}/${INV_MAX}</b></span></div><div class="bag5">${cells}</div>
   <div class="cur5">${Object.keys(CURR).map((k,ix)=>`<span title="${esc(CURR[k].n)}" class="${P.cur[k]?'':'z'}"><i style="--cc:hsl(${(ix*47+20)%360},65%,62%)">${CURR[k].s.slice(0,2)}</i><b>${P.cur[k]||0}</b></span>`).join('')}${Object.keys(MATS).map(k=>`<span title="${esc(MATS[k].n)}" style="--mc:${MATS[k].c}"><i class="mt"></i><b>${P.mats[k]||0}</b></span>`).join('')}<span class="gd5" title="altın"><i></i><b>${typeof gFmt11==='function'?gFmt11(P.gold):fmtN(P.gold)}</b></span></div>
-  <div class="row" style="margin-top:6px;justify-content:center"><button class="btn sm pri" data-bulk="smart">ϟ Akıllı kuşan</button><button class="btn sm" data-bulk="junk">Gereksizleri sat</button><button class="btn sm" data-bulk="0">Normalleri sat</button><button class="btn sm" data-bulk="1">Büyülüleri sat</button><button class="btn sm" data-bulk="id">Tümünü tanımla</button><button class="btn sm" data-bulk="sort">Sırala</button></div>${MOBILE&&!PAD.glyph?'<div class="ihint">Çift dokun: kuşan · Basılı tut: hızlı işlem</div>':PAD.glyph?'':'<div class="ihint"><b>Çift tık</b>/<b>sağ tık</b> kuşan · <b>Shift+tık</b> sat · <b>G</b> akıllı kuşan · <b>J</b> gereksizi sat · <b>Z</b> hepsini topla · <b>Tab</b> panel</div>'}</div>`;
+  <div class="row" style="margin-top:6px;justify-content:center"><button class="btn sm pri" data-bulk="smart">ϟ Akıllı kuşan</button><button class="btn sm" data-bulk="junk">Gereksizleri sat</button><button class="btn sm" data-bulk="0">Normalleri sat</button><button class="btn sm" data-bulk="1">Büyülüleri sat</button><button class="btn sm" data-bulk="id">Tümünü tanımla</button><button class="btn sm" data-bulk="sort">Sırala</button></div>${MOBILE&&!PAD.glyph?'<div class="ihint">Çift dokun: kuşan · Basılı tut: hızlı işlem</div>':PAD.glyph?'':'<div class="ihint"><b>Çift tık</b>/<b>sağ tık</b> kuşan · <b>Shift+tık</b> sat · <b>G</b> akıllı kuşan · <b>J</b> gereksizi sat · <b>Z</b> hepsini topla · <b>Tab</b> gez</div>'}</div>`;
  h+=`<div class="tipw"><div class="tip${sel?' r'+(sel.kind==='gear'?sel.rar:'x'):''}" id="tip" style="--rc:${sel?itemCol(sel):'#5a4528'}">${sel?tipFull(SEL):'<div class="tip0">Bir eşyaya dokun<br><small>▲ yeşil ok: senin için daha iyi</small></div>'}</div></div></div>`;return h;}
 function statSnap(){return{maxHp:ST.maxHp,maxEs:ST.maxEs,maxMp:ST.maxMp,armor:Math.round(ST.armor),eva:Math.round(ST.eva),atk:ST.atkBase*(1+ST.inc.phys/100)*ST.aspd*1.45*ST.more.phys,spell:ST.spBase*(1+ST.inc.spell/100)*ST.cspd,fire:ST.res.fire,cold:ST.res.cold,light:ST.res.light,move:ST.move};}
 const SNN={maxHp:'Can',maxEs:'Enerji Kalkanı',maxMp:'Mana',armor:'Zırh',eva:'Kaçınma',atk:'Saldırı gücü',spell:'Büyü gücü',fire:'Ateş dir.',cold:'Soğuk dir.',light:'Yıldırım dir.',move:'Hız'};
@@ -31110,7 +31118,7 @@ function ipucu129(){const el=$('#dlg');if(!el||!DLG.on)return;let h=el.querySele
 {const _dn=dlgNext;dlgNext=function(){const was=DLG.on;const r=_dn.apply(this,arguments);if(DLG.on){if(!was){for(let i=0;i<5;i++)INP.hold[i]=false;INP.mDown=false;}ipucu129();}return r;};}
 function dev129set(d){if(OG129.dev===d)return;OG129.dev=d;if(typeof DLG!=='undefined'&&DLG.on)ipucu129();}
 /* klavye */
-addEventListener('keydown',e=>{if(!e.__kb12)dev129set('kb');
+addEventListener('keydown',e=>{if(!e.__kb12&&(!document.body.classList.contains('mob')||e.isTrusted&&e.key!=='Unidentified'&&!/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'')))dev129set('kb');
  const t=e.target,tg=t&&t.tagName||'',c=e.code;const txt=tg==='TEXTAREA'||(tg==='INPUT'&&!/^(checkbox|radio|range|button|submit)$/.test(t.type));
  const root=ctx129();
  if(!root){if(!(typeof DLG!=='undefined'&&DLG.on)||MODE!=='play'||txt)return;

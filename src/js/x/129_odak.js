@@ -28,7 +28,7 @@ function ipucu129(){const el=$('#dlg');if(!el||!DLG.on)return;let h=el.querySele
 {const _dn=dlgNext;dlgNext=function(){const was=DLG.on;const r=_dn.apply(this,arguments);if(DLG.on){if(!was){for(let i=0;i<5;i++)INP.hold[i]=false;INP.mDown=false;}ipucu129();}return r;};}
 function dev129set(d){if(OG129.dev===d)return;OG129.dev=d;if(typeof DLG!=='undefined'&&DLG.on)ipucu129();}
 /* klavye */
-addEventListener('keydown',e=>{if(!e.__kb12)dev129set('kb');
+addEventListener('keydown',e=>{if(!e.__kb12&&(!document.body.classList.contains('mob')||e.isTrusted&&e.key!=='Unidentified'&&!/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'')))dev129set('kb');
  const t=e.target,tg=t&&t.tagName||'',c=e.code;const txt=tg==='TEXTAREA'||(tg==='INPUT'&&!/^(checkbox|radio|range|button|submit)$/.test(t.type));
  const root=ctx129();
  if(!root){if(!(typeof DLG!=='undefined'&&DLG.on)||MODE!=='play'||txt)return;
