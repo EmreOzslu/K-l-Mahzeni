@@ -348,4 +348,4 @@
 | `x/130_klipayar.js` | V1-03 · Ayarlar → Oyun: "Hazır animasyon" aç/kapa (SET.klip). 125_klip.js her karede SET.klip===false'a bakar; ek kanca gerekmez. | 1 |
 | `x/131_odak.js` | 131 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 7 |
 | `x/132_netlik.js` | NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır: | 2 |
-| `x/135_menu.js` | 135 · V7-16 · dokunmatik: mini harita yanı simge sütunu tek 44 px "Menü" düğmesine katlanır (levha, her satır 44 px) | 3 |
+| `x/135_menu.js` | 135 · V7-16 · dokunmatik: mini harita yanı simge sütunu tek 44 px "Menü" düğmesine katlanır (levha, her satır 44 px) | 4 |
