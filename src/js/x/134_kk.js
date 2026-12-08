@@ -2,7 +2,7 @@
    duvar hücre koşularından (4'lü düz, 2'li yarım, tekli uç, sütun) tür başına TEK InstancedMesh kurulur. Varyantlar hash2 ile (seeded, misafir aynı). Üretim: tools/kaykit.py */
 const KK134={names:['wall','wall_cracked','wall_broken','wall_half','wall_endcap','wall_corner','pillar','column'],A:null,tries:0,pend:[],on:false};
 const kkM134=new THREE.Matrix4(),kkQ134=new THREE.Quaternion(),kkP134=new THREE.Vector3(),kkS134=new THREE.Vector3(),kkY134=new THREE.Vector3(0,1,0),kkC134=new THREE.Color(),kkN134=new THREE.Matrix4();
-function kkOk134(){return !LOW&&SET.q!=='low'&&!!THREE.GLTFLoader;}
+function kkOk134(){return (SET.kk===true||/[?&]kk=1/.test(location.search))&&!LOW&&SET.q!=='low'&&!!THREE.GLTFLoader;} /* V1-08: FPS kapısı geçene dek varsayılan KAPALI (kalite RED 1/2: kare -%12, üçgen +%60); ?kk=1 ya da SET.kk=true */
 function kkLoad134(){if(KK134.A||KK134.loading||!kkOk134())return;KK134.loading=1;
  Promise.all(KK134.names.map(n=>loadGLB('kk/'+n).then(a=>{let me=null;a.scene.traverse(o=>{if(!me&&o.isMesh)me=o;});if(!me)throw 'kk';const b=a.box,sz=new THREE.Vector3();b.getSize(sz);
    const nm=new THREE.Matrix4().makeTranslation(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2).multiply(me.matrixWorld);return[n,{g:me.geometry,m:me.material,nm,sx:sz.x,sy:sz.y,sz:sz.z}];}))).then(L=>{KK134.A=Object.fromEntries(L);const P=KK134.pend;KK134.pend=[];P.forEach(z=>kkApply134(z));}).catch(e=>{KK134.loading=0;KK134.tries++;console.warn('kk',e);});}
