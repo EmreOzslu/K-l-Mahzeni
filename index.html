@@ -17778,7 +17778,7 @@ try{tq10();}catch(e){}
 {const _td=tzDone;tzDone=function(t){const r=_td.apply(this,arguments);try{qgEvent10('craft');}catch(e){}return r;};}
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&e.dead&&Z&&Z.world&&!e.pvp)qgEvent10('wkill');}catch(x){}return r;};}
 
-/* ================= DI · Diablo Immortal esinli özellikler (docs/fikir/DI50.md) =================
+/* ================= DI · Diablo Immortal esinli özellikler (docs/arsiv/fikir/DI50.md) =================
    DI1 · hızlı yaşam kalitesi: #7 iksir uyarısı/dolum halkası · #14 tek tıkla toplu söküm · #17 akıllı otomatik toplama · #20 yerde ▲ yükseltme oku · #44 akıllı ölüm ekranı
    Mevcut sistemler korunur: iksir dolumu (07_combat flp), otomatik toplama modları (SET.pick), envanter ▲ (09_ui cellHTML), rariteye göre söküm (09_ui). */
 const DI15={lowHp:.3,pickR:3.5,pickMs:200,upMs:1000,salvSfx:'craft',resLow:25,oldWpn:5};
@@ -17821,7 +17821,7 @@ function dthHints15(){const H=[];if(P.treePts>0)H.push(`<b>${P.treePts}</b> harc
 /* ölüm ekranı görünür olduğunda (İkinci Nefes hayaleti önce gelebilir) */
 {const d=document.getElementById('deadO');if(d)new MutationObserver(()=>{try{if(!d.classList.contains('hide')&&P&&P.dead)dthHints15();}catch(e){}}).observe(d,{attributes:true,attributeFilter:['class']});}
 
-/* ================= DI2 · savaş akışı (docs/fikir/DI50.md) =================
+/* ================= DI2 · savaş akışı (docs/arsiv/fikir/DI50.md) =================
    #2 seri kademeleri (15/30/60: hız + öldürme XP'si, bozulunca bonus) · #3 elit %50 can küresi, kürelere ömür/üst sınır
    #8 ağır silah kırılganlığı (vuln15) · #9 hareketle toparlanma iptali · #10 öncelikli otomatik hedef + halka
    Mevcut: STREAKS kilometre taşları (07b), küre mıknatısı (08_events), I39 beceri iptali (r2), 56_flow ağırlıklı nişan korunur. */
@@ -17876,7 +17876,7 @@ XTICK.push(()=>{const e=TG15.e;const on=e&&!e.dead&&performance.now()-TG15.t<DI1
  const g=TG15.ring;if(!g.visible){g.visible=true;TG15.x=e.x;TG15.z=e.z;}TG15.x+=(e.x-TG15.x)*.35;TG15.z+=(e.z-TG15.z)*.35;
  const s=e.boss?1.9:e.rar>=2?1.3:1;g.position.set(TG15.x,.05,TG15.z);g.scale.set(s,s,s);g.rotation.z+=.03;});
 
-/* ================= DI3 · eşya ve build derinliği (docs/fikir/DI50.md) =================
+/* ================= DI3 · eşya ve build derinliği (docs/arsiv/fikir/DI50.md) =================
    #11 kuşanınca Kalite aktarımı (oyunda +N yükseltme yok; karşılığı "Kalite %") · #12 set kartında kuşanılı parça sayısı (SETS mevcut: 4 tema, 2/3 parça)
    #15 özellik aileleri (Vahşet/Bariyer/İntikam/Çeviklik): bir eşyada aynı aileden 3 özellik = aile puanı · #16 Cephanelik: 4 yuvalı build kaydı (kuşanım + beceri dizilimi)
    #19 kolyelerde 1–3 beceri yuvası (+%2…+%10 o beceriye). Kalıcı veri: P.arm15, it.sks15 (eşya içinde, kayıtla birlikte). */
@@ -17932,7 +17932,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   let h=`<span>Cephanelik</span>`;for(let i=0;i<4;i++){const a=P.arm15&&P.arm15[i];h+=`<button class="btn${a?' on':''}" data-arm15="${i}">${i+1}${a?'':' ·'}</button>`;}
   h+=`<button class="btn${ARM15.save?' sv':''}" data-arm15="s">${ARM15.save?'Yuva seç…':'Kaydet'}</button>`;d.innerHTML=h;pb.prepend(d);}}}catch(e){}return r;};}
 
-/* ================= DI4 · zindan/etkinlik akışı (docs/fikir/DI50.md) =================
+/* ================= DI4 · zindan/etkinlik akışı (docs/arsiv/fikir/DI50.md) =================
    #25 günlük pano: mevcut 3 günlük görev (P.qd) bitince tek tıkla pano ödülü · #28 Lanetli Sandık (61_v15) kademesi Bronz/Gümüş/Altın + Altın bonusu
    #29 ışık izi: yön çipine dokununca 15 sn hedefe (çıkış portalı / Geçit Taşı) zeminde iz · #30 patron ölünce "Kasabaya Dön / Katı Tekrarla"
    #41 Kodex: tek ilerleme paneli (Çanta → Kodex) · #43 hedef uzaktayken ayak çevresinde ok + metre; 6 m kala söner.
@@ -17996,7 +17996,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='inv'){const a=document.querySelector('#pBody .arm15');if(a&&!a.querySelector('[data-kdxo15]')){const b=document.createElement('button');b.className='btn'+(kdxDot15()?' dot15':'');b.dataset.kdxo15='1';b.textContent='Kodex';a.appendChild(b);}}}catch(e){}return r;};}
 const BRD15={t:0,n:0};XTICK.push(()=>{const now=performance.now();if(now<BRD15.t||!P)return;BRD15.t=now+2000;if(brdReady15()&&!BRD15.n){BRD15.n=1;msg('<b style="color:#ffd070">Günlük görevler tamam</b> · Çanta → Kodex → Ödülü Al');}else if(!brdReady15())BRD15.n=0;});
 
-/* ================= DI5 · beceri ve build gücü (docs/fikir/DI50.md) =================
+/* ================= DI5 · beceri ve build gücü (docs/arsiv/fikir/DI50.md) =================
    #1 Nihai şarj (ULT15): temel saldırı vuruşlarıyla dolar, %100'de temel saldırı düğmesi parlar; sonraki temel saldırı 8 sn süper formu açar (+%20 hasar, +%20 saldırı hızı, havuzlu aura halkası)
    #4 sürükle-bırak nişan + iptal: MEVCUT (60_final AIMO) · #5 öz çıkar/aktar: MEVCUT (Efsun Masası → Öz Aktarma)
    #6 beceri rütbesi: kullanım sayısıyla Rütbe 1→3 (+%3 hasar/rütbe, dökümde rütbe renginde halka; ölçek büyür, parçacık sayısı değil)
@@ -18064,7 +18064,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  setTimeout(()=>{try{const L=P.ess||[];if(L.length>n0){const u=L[L.length-1];P.essM15=P.essM15||{};P.essM15[u]=(P.essM15[u]||0)+1;const l=essLv15(u);if(l>1)msg(`Öz ustalığı <b>${l}/4</b> · bu özü taşıyan eşya +%${(l-1)*2} hasar`);save();}}catch(x){}},0);},true);
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='x'&&XK==='ench'&&PTAB==='o'&&P.essM15){document.querySelectorAll('#pBody [data-ess]').forEach(b=>{const u=(P.ess||[])[+b.dataset.ess];const l=u?essLv15(u):0;if(l&&!b.parentNode.querySelector('.em15')){const s=document.createElement('small');s.className='em15';s.textContent=` Ustalık ${l}/4`;b.before(s);}});}}catch(e){}return r;};}
 
-/* ================= DI6 · uzun ömür (docs/fikir/DI50.md) =================
+/* ================= DI6 · uzun ömür (docs/arsiv/fikir/DI50.md) =================
    #21 zindan mühürleri (tek oyunculu; parti ortak havuzu K8 sonrası) · #22 Zorluk Tırmanışı (10 dk, haftalık sabit seed, yerel tablo)
    #24 Gizli İn: katta beliren mavi in → 3 hedef (20 düşman, in bekçisi) → mücevher + malzeme sandığı (aynı katta oda etkinliği; ayrı zindan açılmaz)
    #26 Bestiyer: türe göre öz (10'da sayfa, o türe +%1 hasar) · #42 kamera: kasabada/NPC panelinde yumuşak yakınlaşma (patron arenası 90_flow10'da mevcut)
