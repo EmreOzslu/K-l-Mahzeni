@@ -16,7 +16,7 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 | 17.0 | 99h_ntf10.js:24 |  | 0 | 0 | 0 | 0 | 8 | 1 | 1071 | `dt=>{if(!NTF10.pings.length){if(NTF10.arrow)NTF10.arrow.style.display=` |
 | 15.0 | 61_v15.js:67 |  | 5 | 0 | 0 | 0 | 0 | 0 | 1163 | `dt=>{if(!P¦¦!Z¦¦MODE!=='play'¦¦!SET.wisp){if(WISP&&WISP.parent)WISP.pa` |
 | 15.0 | 80_mobile.js:88 |  | 0 | 0 | 0 | 3 | 3 | 0 | 551 | `dt=>{try{if(!P)return;if(P.tpBack>0){P.tpBack-=dt;if(INP.mv.x¦¦INP.mv.` |
-| 15.0 | 99zzzzzzzzzzzzzz_intro27.js:277 |  | 0 | 0 | 10 | 1 | 1 | 0 | 12673 | `dt=>{if(IN27.leave>0&&IN27.guide){IN27.leave-=dt;gTick27(dt);if(IN27.l` |
+| 15.0 | 99zzzzzzzzzzzzzz_intro27.js:277 |  | 0 | 0 | 10 | 1 | 1 | 0 | 12689 | `dt=>{if(IN27.leave>0&&IN27.guide){IN27.leave-=dt;gTick27(dt);if(IN27.l` |
 | 14.0 | 63_innov.js:17 |  | 3 | 1 | 3 | 0 | 0 | 0 | 955 | `dt=>{if(!Z¦¦Z.kind==='town'¦¦!P¦¦P.dead¦¦ECZ5.busy¦¦P.lvl<30)return;EC` |
 | 14.0 | 99zzz_v12.js:39 |  | 4 | 0 | 2 | 0 | 0 | 0 | 1868 | `dt=>{RF12F.t-=dt;if(RF12F.t>0¦¦!Z¦¦!P)return;RF12F.t=.12;try{
  /* deva` |
