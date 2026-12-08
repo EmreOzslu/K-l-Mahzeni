@@ -1,3 +1,0 @@
-dal: ccr-901c33c3-qo932o
-tarih: 2026-12-08
-madde: **Varsayılan dil cihaz diline uyar:** ilk açılışta `navigator.languages` ile desteklenen dil seçilir; kayıtlı kullanıcı seçimi korunur; desteklenmeyen dilde güvenli varsayılan
