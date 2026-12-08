@@ -2680,6 +2680,13 @@ body.mob.land:has(#dlg.on) #ctx{translate:0 -48px}
 /* dikey telefonda mesaj akışı sabit olarak görev panelinin (#xqt, ~200–306 px) altında */
 body.port.mob #lootlog{top:calc(var(--st,0px) + 330px)!important;bottom:auto!important}
 
+/* V7-18 · ilk adım hapı + yeni oyuncu kasabasında kalabalığı gizle */
+#ilk128{position:fixed;left:50%;top:calc(var(--st,0px) + 6px);transform:translateX(-50%);z-index:30;display:none;align-items:center;padding:3px 12px;background:#171412;border:1px solid var(--brs1,#B89B6A);border-radius:3px;pointer-events:none;white-space:nowrap;max-width:50vw;overflow:hidden;text-overflow:ellipsis}
+#ilk128.on{display:flex}
+#ilk128 b{font:700 13px var(--ft76,'KMCinzel'),serif;color:var(--brs2,#D4BA8A);letter-spacing:.04em}
+body.ilk128 #gl14,body.ilk128 #xqt,body.ilk128 #xhud .xtut,body.ilk128 #tut25{display:none!important}
+#labels .lbl.h128{opacity:0!important}
+
 </style>
 </head>
 <body>
@@ -31037,6 +31044,32 @@ body.tch68.km-odak #joy{opacity:.35}`;document.head.appendChild(st);}
 addEventListener('pointerdown',e=>{if(!OD127.on||e.pointerType==='mouse')return;const t=e.target;if(t&&t.id==='touch'&&e.clientX>=innerWidth*.4){e.stopImmediatePropagation();}},true);
 /* güvenlik ağı: başka yoldan açılan/kapanan katmanlar (0,25 sn'de bir okuma; yazma yalnız durum değişince) */
 XTICK.push(dt=>{OD127.t-=dt;if(OD127.t>0)return;OD127.t=.25;odak127();});
+
+/* V7-18 · yeni oyuncu kasabada: tek yönlendirme ("Sıradaki adım" hapı); kalabalık duyurular ilk inişe kadar susar */
+{
+const RX128=/sezon kural|Mahzene inmek için|9fe07a/;
+const _m128=msg;msg=function(h){try{if(document.body.classList.contains('ilk128')&&typeof h==='string'&&RX128.test(h))return;}catch(e){}return _m128.apply(this,arguments);};
+let on128=false,txt128='',el128=null,wp128=null;
+function yeni128(){return MODE==='play'&&P&&Z===TOWN&&(P.maxFloor||1)<=1;}
+let hid128=[];
+function lbl128(){const r=el128.getBoundingClientRect();if(r.width<2)return;const nh=[];const ls=document.querySelectorAll('#labels .lbl');
+for(let i=0;i<ls.length;i++){const q=ls[i].getBoundingClientRect();const hit=q.width>0&&q.right>r.left-4&&q.left<r.right+4&&q.bottom>r.top-4&&q.top<r.bottom+4;if(hit){nh.push(ls[i]);if(!ls[i].classList.contains('h128'))ls[i].classList.add('h128');}}
+for(let i=0;i<hid128.length;i++)if(nh.indexOf(hid128[i])<0)hid128[i].classList.remove('h128');hid128=nh;}
+function tick128(){try{
+const y=yeni128();
+if(y!==on128){on128=y;document.body.classList.toggle('ilk128',y);}
+if(!y){if(el128&&el128.classList.contains('on')){el128.classList.remove('on');for(let i=0;i<hid128.length;i++)hid128[i].classList.remove('h128');hid128=[];}return;}
+if(!el128){el128=document.createElement('div');el128.id='ilk128';el128.setAttribute('aria-hidden','true');document.body.appendChild(el128);}
+if(!wp128||wp128.z!==Z)wp128={z:Z,w:Z.inter&&Z.inter.find(i=>i.kind==='wp')};
+const wg128=wp128.w;if(!wg128){el128.classList.remove('on');return;}
+const d=Math.round(Math.hypot(P.x-wg128.x,P.z-wg128.z));
+const s=d<=4?T16('Geçit Taşı\'na dokun','Touch the Waystone'):T16('Geçit Taşı\'na git · '+d+' m','Go to Waystone · '+d+' m');
+if(s!==txt128){txt128=s;el128.innerHTML='<b>'+s+'</b>';}
+if(!el128.classList.contains('on'))el128.classList.add('on');
+lbl128();
+}catch(e){}}
+setInterval(tick128,400);
+}
 
 })();
 </script>
