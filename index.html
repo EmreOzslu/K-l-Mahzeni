@@ -1816,12 +1816,13 @@ table.sk14{width:100%;font-size:12px;border-collapse:collapse}table.sk14 tr:firs
 
 /* x109 · N15 okunaklı küçük yazı + V3-14 renk körü paletleri (src/js/x/109_okunur.js) */
 :root{--fs109:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,'Noto Sans Symbols 2',sans-serif}
-/* 1) N15: etkin boyu ≤9 px kalan kümeler (tools/okunur.py ile bulundu). Başlıklar Cinzel kalır. */
-body.ok109 :is(small,#lootlog,#lootlog *,#tl77,#tl77 *,#ml17,#ml17 *,#xhud2 small,#pst10 b,.dia>b,.cd>small,#labels .lbl,#labels .lbl *,#ctx,#pGold,#dlg>b,#gl14,#gl14 *,body.mob #bbA,body.mob #bbA *,.ihint,.tip0,.tip0 *),
-body.ok109.mob :is(#panel,.modal,#dlg,#msgs,#ntm10,#ntc10,#reh96,#xtip,#tip) :where(*:not(h1,h2,h3,h4,h1 *,h2 *,h3 *,h4 *,#pTitle,#pTitle *,code,pre,kbd,svg,svg *)){
+/* 1) N15: oyunun yazı tipi (KMCinzel) KORUNUR. ok109 (varsayılan açık): etkin boyu 10 px altında kalan yazılar
+   src/js/x/109_okunur.js bump109 ile kendi boyları oranında 10 px'e büyütülür (satır içi stil; CSS 1em üst öğeye bakar, o yüzden JS).
+   okf109 (isteğe bağlı, varsayılan kapalı): küçük yazı kümeleri sistemin sade yazı tipine geçer. Başlıklar her durumda Cinzel. */
+body.okf109 :is(small,#lootlog,#lootlog *,#tl77,#tl77 *,#ml17,#ml17 *,#xhud2 small,#pst10 b,.dia>b,.cd>small,#labels .lbl,#labels .lbl *,#ctx,#pGold,#dlg>b,#gl14,#gl14 *,body.mob #bbA,body.mob #bbA *,.ihint,.tip0,.tip0 *),
+body.okf109.mob :is(#panel,.modal,#dlg,#msgs,#ntm10,#ntc10,#reh96,#xtip,#tip) :where(*:not(h1,h2,h3,h4,h1 *,h2 *,h3 *,h4 *,#pTitle,#pTitle *,code,pre,kbd,svg,svg *)){
  --ft76:var(--fs109);--fb76:var(--fs109);font-family:var(--fs109)!important;letter-spacing:.01em}
-body.ok109 :is(#tl77,#pst10 b,#ml17,#xhud2 small,.cd>small){font-variant-numeric:tabular-nums;font-weight:600}
-body.ok109.mob :is(#panel,.modal,#dlg) :where(.btn,button){font-weight:600}
+body:is(.ok109,.okf109) :is(#tl77,#pst10 b,#ml17,#xhud2 small,.cd>small){font-variant-numeric:tabular-nums}
 
 /* 2) V3-14 paletler. Döteranopi: Okabe–Ito (a11y12 ile aynı taban), iyileşme mavi */
 body.cb12.cb109deu{--r0:#e8e8e8;--r1:#56b4e9;--r2:#f0e442;--r3:#e69f00;--r4:#cc79a7;--r5:#00d0b0}
@@ -1832,6 +1833,11 @@ body.cb109pro #pst10 .hp i{background:linear-gradient(180deg,#ffa040,#a85a10)!im
 body.cb12.cb109tri{--r0:#f0f0f0;--r1:#20c8d8;--r2:#ff9fb4;--r3:#ff5a3a;--r4:#e8e8a0;--r5:#00e0a0}
 body.cb109tri #pst10 .mp i{background:#20b8c8!important;opacity:.9}
 body.cb109deu #pst10 .hp i{background:linear-gradient(180deg,#ff7a2a,#9a3a08)!important}
+/* sık yeniden yazılan HUD düğümleri (JS ölçümü yetişmeden yenilenir): sabit taban, ölçek yok (zoom 1) */
+body.ok109 #xqt small,body.ok109 #xhud2 .xs small{font-size:10px}
+/* dar dikeyde büyüyen bölge satırı sol üst sayaçlara binmesin: yalnız kademe rozeti kalır (hud.py dikey-kucuk) */
+@media (max-width:400px) and (orientation:portrait){body.ok109.mob #ml17 .z17,body.ok109.mob #ml17 .r18{display:none}
+ body.ok109.mob.port #ml17{right:calc(var(--sr,0px) + 6px)!important}}
 
 /* x110 · V3-07 efekt yoğunluğu + sarsıntı kaydırıcıları (src/js/x/110_efekt.js) */
 .fx110{display:flex;align-items:center;gap:10px}
@@ -1864,7 +1870,7 @@ body:not(.mob) #panel #pTabs{flex-wrap:wrap!important;row-gap:4px;overflow-x:vis
 .eo113 i{position:absolute;inset:0}
 .eo113 i::after{content:'';position:absolute;right:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid var(--eo,#ffe0a8);filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
 .eo113 b{position:absolute;inset:3px;display:grid;place-items:center;border-radius:50%;background:rgba(12,9,6,.78);box-shadow:inset 0 0 0 1.5px var(--eo,#ffe0a8),0 0 8px rgba(0,0,0,.7);
- color:var(--eo,#ffe0a8);font:700 15px/1 system-ui,sans-serif}
+ color:var(--eo,#ffe0a8);font:700 15px/1 var(--fb76)}
 .eo113.boss{--eo:#ff6a4a}.eo113.elite{--eo:#ffd36a}.eo113.goal{--eo:#7fe0ff}
 .eo113.boss b{animation:eo113p 1.2s ease-in-out infinite}
 @keyframes eo113p{50%{box-shadow:inset 0 0 0 1.5px var(--eo),0 0 14px rgba(255,90,60,.7)}}
@@ -1951,19 +1957,19 @@ body.port .st116l{max-height:34vh}
 /* x119 · V3-18 · kumanda panel çarkı */
 #rm119{position:fixed;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:70;display:none;pointer-events:auto;border-radius:50%;background:radial-gradient(circle,rgba(12,9,6,.92) 0 34%,rgba(12,9,6,.72) 35% 70%,rgba(12,9,6,0) 71%)}
 #rm119.on{display:block}
-#rm119 [data-rm119]{position:absolute;left:50%;top:50%;width:72px;height:56px;margin:-28px 0 0 -36px;transform:translate(var(--x),var(--y));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;border:1px solid rgba(255,214,150,.25);background:rgba(30,22,14,.9);color:#efe2c8;font:600 12px/1.1 system-ui,sans-serif;cursor:pointer;transition:transform .08s,background .08s}
+#rm119 [data-rm119]{position:absolute;left:50%;top:50%;width:72px;height:56px;margin:-28px 0 0 -36px;transform:translate(var(--x),var(--y));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;border:1px solid rgba(255,214,150,.25);background:rgba(30,22,14,.9);color:#efe2c8;font:600 12px/1.1 var(--fb76);cursor:pointer;transition:transform .08s,background .08s}
 #rm119 [data-rm119] i{font-style:normal;font-size:20px;line-height:1}
 #rm119 [data-rm119].sel,#rm119 [data-rm119].pfoc,#rm119 [data-rm119]:hover{background:#6b4a22;border-color:#ffd38a;color:#fff;transform:translate(var(--x),var(--y)) scale(1.1)}
-#rm119 .rm119c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#e8d6b3;pointer-events:none;font:600 13px/1.25 system-ui,sans-serif}
+#rm119 .rm119c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#e8d6b3;pointer-events:none;font:600 13px/1.25 var(--fb76)}
 #rm119 .rm119c small{display:block;font-weight:400;font-size:11px;color:#c9b894;max-width:96px}
 #rm119 .rm119x{position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,214,150,.3);background:rgba(30,22,14,.9);color:#efe2c8;font-size:15px;cursor:pointer}
 @media (max-height:420px){#rm119{transform:scale(.82)}}
 
 /* x120 · V3-15 · panel arama kutusu */
 #pBody .sr120{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:6px 0;background:linear-gradient(var(--bg2,#14100b) 80%,transparent)}
-#pBody .sr120 input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,214,150,.28);background:rgba(8,6,4,.85);color:#f1e6cf;font:14px/1.2 system-ui,sans-serif}
+#pBody .sr120 input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,214,150,.28);background:rgba(8,6,4,.85);color:#f1e6cf;font:14px/1.2 var(--fb76)}
 #pBody .sr120 input:focus{outline:2px solid #e8b860;outline-offset:1px}
-#pBody .sr120 .sr120n{min-width:3em;text-align:right;color:#e8d6b3;font:600 12px system-ui,sans-serif}
+#pBody .sr120 .sr120n{min-width:3em;text-align:right;color:#e8d6b3;font:600 12px var(--fb76)}
 #pBody .sr120 .sr120x{display:none;width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,214,150,.28);background:rgba(30,22,14,.9);color:#efe2c8;cursor:pointer}
 #pBody .sr120.on .sr120x{display:block}
 #pBody .sr120h{box-shadow:0 0 0 2px #ffcf6a,0 0 10px rgba(255,200,90,.55)!important}
@@ -1971,7 +1977,7 @@ body.port .st116l{max-height:34vh}
 
 /* x121 · V3-02 · oturum özeti kartı */
 #oz121{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(4,3,2,.6);padding:12px}
-#oz121 .oz121c{width:min(360px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 16px 12px;border-radius:12px;border:1px solid rgba(255,214,150,.3);background:linear-gradient(#1d160e,#110d08);color:#efe2c8;font:14px/1.35 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#oz121 .oz121c{width:min(360px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 16px 12px;border-radius:12px;border:1px solid rgba(255,214,150,.3);background:linear-gradient(#1d160e,#110d08);color:#efe2c8;font:14px/1.35 var(--fb76);box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #oz121 h3{margin:0 0 10px;font-size:18px;color:#ffd38a;display:flex;flex-direction:column}
 #oz121 h3 small{font-size:12px;font-weight:400;color:#c9b894}
 #oz121 .oz121r{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(255,214,150,.08)}
@@ -1987,7 +1993,7 @@ body.port .st116l{max-height:34vh}
 /* x122 · V3-13 · hızlı mesaj çarkı */
 #qm122{position:fixed;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;z-index:70;display:none;border-radius:50%;background:radial-gradient(circle,rgba(12,9,6,.85) 0 30%,rgba(12,9,6,.6) 31% 68%,rgba(12,9,6,0) 70%)}
 #qm122.on{display:block}
-#qm122 [data-qm122]{position:absolute;left:50%;top:50%;width:84px;height:52px;margin:-26px 0 0 -42px;transform:translate(var(--x),var(--y));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(30,22,14,.92);color:#efe2c8;font:600 12px/1.1 system-ui,sans-serif;cursor:pointer}
+#qm122 [data-qm122]{position:absolute;left:50%;top:50%;width:84px;height:52px;margin:-26px 0 0 -42px;transform:translate(var(--x),var(--y));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(30,22,14,.92);color:#efe2c8;font:600 12px/1.1 var(--fb76);cursor:pointer}
 #qm122 [data-qm122] i{font-style:normal;font-size:18px;line-height:1;color:var(--c)}
 #qm122 [data-qm122].sel,#qm122 [data-qm122].pfoc,#qm122 [data-qm122]:hover{background:color-mix(in srgb,var(--c) 30%,#1e160e);border-color:var(--c);color:#fff;transform:translate(var(--x),var(--y)) scale(1.1)}
 #qm122 .qm122x{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgba(255,214,150,.3);background:rgba(30,22,14,.9);color:#efe2c8;cursor:pointer}
@@ -29527,8 +29533,8 @@ function vtChk03(){if(P.rig.root!==VT03.kr){VT03.kr=P.rig.root;VT03.el.classList
 
 /* ===== x109 · N15 + V3-14 · Okunurluk 2. tur: küçük yazı netliği, 3 renk körü paleti, sade hasar sayısı =====
    1) N15 "Okunaklı küçük yazı" (SET.ok109, varsayılan açık): etkin boyu ~9 px ve altında kalan metin kümeleri
-      (mobilde %75 ölçekli paneller/diyalog/günlük, HUD sayaçları, <small>, düğme kısayol harfleri) Cinzel yerine sistemin
-      sans yazı tipine geçer; başlıklar (h1–h4, panel başlığı) Cinzel kalır. Tamamen CSS (src/css/109_okunur.css), kare maliyeti 0.
+      (mobilde %75 ölçekli paneller/diyalog/günlük, HUD sayaçları, <small>, düğme kısayol harfleri) oyunun yazı tipini (KMCinzel)
+      KORUYARAK büyür (boy tabanı). Sistemin sade yazı tipi ayrı ve isteğe bağlı: SET.okf109 "Sade yazı tipi" (varsayılan kapalı). Tamamen CSS (src/css/109_okunur.css), kare maliyeti 0.
       Ölçüm/kapı: python3 tools/okunur.py (≤9 px Cinzel metin sayısı 0 olmalı).
    2) V3-14 renk körü paletleri (SET.cb109: '' | deu | pro | tri): nadirlik değişkenleri (--r0…--r5), can/mana çubuğu,
       hasar sayısı renkleri (DNC) palete göre; nadirlik şekil önekleri (◆▲★✦❖, a11y12) her palette açık.
@@ -29549,6 +29555,7 @@ return (SET.cb12||(typeof P!=='undefined'&&P&&P.opt&&P.opt.cb))?'deu':''
 function okApply109(){const b=document.body
 if(!b)return
 b.classList.toggle('ok109',SET.ok109!==false)
+b.classList.toggle('okf109',SET.okf109===true)
  const m=cbMode109()
 for(const k of ['deu','pro','tri'])b.classList.toggle('cb109'+k,m===k)
 /* şekil önekleri her palette */
@@ -29590,13 +29597,15 @@ setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw ok109row">$
 function okRow109(){const en=typeof LANG12!=='undefined'&&LANG12==='en',m=cbMode109(),on=SET.ok109!==false
  const bt=(a,k,v,l,act)=>`<button type="button" class="btn sm${act?' pri':''}" data-${a}="${k}">${l}</button>`
 return `<div class="row">${en?'Legible small text':'Okunaklı küçük yazı'} ${bt('ok109',on?'0':'1','',on?(en?'On':'Açık'):(en?'Off':'Kapalı'),on)}</div>
+ <div class="row">${en?'Plain font for small text':'Küçük yazıda sade yazı tipi'} ${bt('okf109',SET.okf109?'0':'1','',SET.okf109?(en?'On':'Açık'):(en?'Off':'Kapalı'),!!SET.okf109)}</div>
  <div class="row">${en?'Colour-blind palette':'Renk körü paleti'} ${['','deu','pro','tri'].map(k=>bt('cb109',k||'x','',lang109(OK109.nm[k]),m===k)).join('')}</div>
  <div class="row">${en?'Simple damage numbers':'Sade hasar sayıları'} ${bt('dn109',SET.dn67==='sade'?'0':'1','',SET.dn67==='sade'?(en?'On':'Açık'):(en?'Off':'Kapalı'),SET.dn67==='sade')}</div>
- <small>${en?'Small text switches to a clear sans face; palettes recolour rarities, bars and damage numbers.':'9 px ve altı yazı net yazı tipine geçer; paletler nadirlik, çubuk ve hasar renklerini değiştirir.'}</small>`
+ <small>${en?'Small text grows but keeps the game font; the plain font option switches it to a simple sans face. Palettes recolour rarities, bars and damage numbers.':'Küçük yazı oyunun yazı tipini koruyarak büyür; sade yazı tipi seçeneği onu düz bir yazı tipine çevirir. Paletler nadirlik, çubuk ve hasar renklerini değiştirir.'}</small>`
 }
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ok109],[data-cb109],[data-dn109]')
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ok109],[data-okf109],[data-cb109],[data-dn109]')
 if(!b)return
 if(b.dataset.ok109!=null)SET.ok109=b.dataset.ok109==='1'
+else if(b.dataset.okf109!=null)SET.okf109=b.dataset.okf109==='1'
 else if(b.dataset.cb109!=null){SET.cb109=b.dataset.cb109==='x'?'':b.dataset.cb109
 SET.cb12=false
 try{if(P&&P.opt)P.opt.cb=false
@@ -29608,6 +29617,51 @@ try{saveSet()
 if(w)w.innerHTML=okRow109()
 try{sfx('ui_tab')
 }catch(x){}})
+/* ---- N15 küçük yazı büyütme: oyunun yazı tipi korunur ----
+   Etkin boy = kendi font-size × üst zincirdeki zoom (mobil paneller %75). 10 px altındaysa satır içi boy, oranı korunarak 10 px'e çıkar.
+   Ölçülen öğe data-b109 ile işaretlenir, bir daha ölçülmez (yeniden çizilen DOM yeni öğedir, yeniden ölçülür).
+   Çalışma: panel/diyalog çizildikten hemen sonra bir kez + HUD kökleri 0,5 sn'de bir (yalnız işaretsiz yeni öğeler; kare başı iş yok). */
+const B109={min:10,acc:0,roots:['#panel','#lootlog','#pst10','#tl77','#ml17','#xhud2','#gl14','#xqt','#dlg','#tip','#xtip','#ntm10','#ntc10','#msgs','#hud .dia','#hud .cd','body > .dia','.modal','#oz121','#startO','#gate11','#labels','#ctx'],skip:'script,style,svg,canvas,textarea,input,select,h1,h2,h3,#pTitle'}
+function zoom109(e){let z=1
+for(let p=e;p&&p.nodeType===1;p=p.parentElement){const v=parseFloat(getComputedStyle(p).zoom)
+if(v>0&&v!==1)z*=v}return z}
+function bump109(root){if(!root||SET.ok109===false)return
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ let n=0
+while(tw.nextNode()){const t=tw.currentNode,e=t.parentElement
+if(!e||e.dataset.b109||!t.nodeValue.trim())continue
+e.dataset.b109='0'
+if(e.closest(B109.skip))continue
+ const px=parseFloat(getComputedStyle(e).fontSize)
+if(!(px>0))continue
+ const eff=px*zoom109(e)
+if(eff<B109.min-.05){e.style.setProperty('font-size',(px*B109.min/eff).toFixed(2)+'px','important')
+e.dataset.b109='1'}
+if(++n>600)break}}
+function bumpAll109(){if(SET.ok109===false)return
+for(const s of B109.roots)document.querySelectorAll(s).forEach(r=>{if(r.offsetParent!==null||getComputedStyle(r).position==='fixed')bump109(r)})}
+function unbump109(){document.querySelectorAll('[data-b109]').forEach(e=>{if(e.dataset.b109==='1')e.style.removeProperty('font-size')
+delete e.dataset.b109})}
+{const _rp=renderPanel
+renderPanel=function(){const r=_rp.apply(this,arguments)
+queueMicrotask(()=>{try{bump109(document.getElementById('panel'))}catch(e){}})
+return r}}
+XTICK.push(dt=>{if((B109.acc+=dt)<.5)return
+B109.acc=0
+try{bumpAll109()}catch(e){}})
+{const _oa=okApply109
+okApply109=function(){const r=_oa.apply(this,arguments)
+try{if(SET.ok109===false)unbump109()
+else bumpAll109()}catch(e){}return r}}
+/* sık yeniden yazılan HUD kökleri: yalnız EKLENEN düğümler ölçülür (gözlemci mikro görev; kare döngüsüne iş eklemez) */
+{const OB=new MutationObserver(L=>{if(SET.ok109===false)return
+for(const m of L)for(const n of m.addedNodes){if(n.nodeType===1)bump109(n)
+else if(n.nodeType===3&&n.parentElement)bump109(n.parentElement)}})
+ const hook=()=>{for(const id of ['xhud2','lootlog','xqt','ctx']){const e=document.getElementById(id)
+if(e&&!e._ob109){e._ob109=1
+OB.observe(e,{childList:true,subtree:true})
+bump109(e)}}}
+setInterval(hook,2000)}
 
 /* ===== x110 · V3-07 · Efekt yoğunluğu ve ekran sarsıntısı: iki üç kademeli kaydırıcı (Ayarlar → Görsel) =====
    Efekt (SET.fxl110): 0 Sade · 1 Dengeli · 2 Tam. Varsayılan: mobil/MID/LOW → Dengeli, masaüstü HIGH → Tam.

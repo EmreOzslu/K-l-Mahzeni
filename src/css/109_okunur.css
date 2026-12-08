@@ -1,11 +1,12 @@
 /* x109 · N15 okunaklı küçük yazı + V3-14 renk körü paletleri (src/js/x/109_okunur.js) */
 :root{--fs109:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,'Noto Sans Symbols 2',sans-serif}
-/* 1) N15: etkin boyu ≤9 px kalan kümeler (tools/okunur.py ile bulundu). Başlıklar Cinzel kalır. */
-body.ok109 :is(small,#lootlog,#lootlog *,#tl77,#tl77 *,#ml17,#ml17 *,#xhud2 small,#pst10 b,.dia>b,.cd>small,#labels .lbl,#labels .lbl *,#ctx,#pGold,#dlg>b,#gl14,#gl14 *,body.mob #bbA,body.mob #bbA *,.ihint,.tip0,.tip0 *),
-body.ok109.mob :is(#panel,.modal,#dlg,#msgs,#ntm10,#ntc10,#reh96,#xtip,#tip) :where(*:not(h1,h2,h3,h4,h1 *,h2 *,h3 *,h4 *,#pTitle,#pTitle *,code,pre,kbd,svg,svg *)){
+/* 1) N15: oyunun yazı tipi (KMCinzel) KORUNUR. ok109 (varsayılan açık): etkin boyu 10 px altında kalan yazılar
+   src/js/x/109_okunur.js bump109 ile kendi boyları oranında 10 px'e büyütülür (satır içi stil; CSS 1em üst öğeye bakar, o yüzden JS).
+   okf109 (isteğe bağlı, varsayılan kapalı): küçük yazı kümeleri sistemin sade yazı tipine geçer. Başlıklar her durumda Cinzel. */
+body.okf109 :is(small,#lootlog,#lootlog *,#tl77,#tl77 *,#ml17,#ml17 *,#xhud2 small,#pst10 b,.dia>b,.cd>small,#labels .lbl,#labels .lbl *,#ctx,#pGold,#dlg>b,#gl14,#gl14 *,body.mob #bbA,body.mob #bbA *,.ihint,.tip0,.tip0 *),
+body.okf109.mob :is(#panel,.modal,#dlg,#msgs,#ntm10,#ntc10,#reh96,#xtip,#tip) :where(*:not(h1,h2,h3,h4,h1 *,h2 *,h3 *,h4 *,#pTitle,#pTitle *,code,pre,kbd,svg,svg *)){
  --ft76:var(--fs109);--fb76:var(--fs109);font-family:var(--fs109)!important;letter-spacing:.01em}
-body.ok109 :is(#tl77,#pst10 b,#ml17,#xhud2 small,.cd>small){font-variant-numeric:tabular-nums;font-weight:600}
-body.ok109.mob :is(#panel,.modal,#dlg) :where(.btn,button){font-weight:600}
+body:is(.ok109,.okf109) :is(#tl77,#pst10 b,#ml17,#xhud2 small,.cd>small){font-variant-numeric:tabular-nums}
 
 /* 2) V3-14 paletler. Döteranopi: Okabe–Ito (a11y12 ile aynı taban), iyileşme mavi */
 body.cb12.cb109deu{--r0:#e8e8e8;--r1:#56b4e9;--r2:#f0e442;--r3:#e69f00;--r4:#cc79a7;--r5:#00d0b0}
@@ -16,3 +17,8 @@ body.cb109pro #pst10 .hp i{background:linear-gradient(180deg,#ffa040,#a85a10)!im
 body.cb12.cb109tri{--r0:#f0f0f0;--r1:#20c8d8;--r2:#ff9fb4;--r3:#ff5a3a;--r4:#e8e8a0;--r5:#00e0a0}
 body.cb109tri #pst10 .mp i{background:#20b8c8!important;opacity:.9}
 body.cb109deu #pst10 .hp i{background:linear-gradient(180deg,#ff7a2a,#9a3a08)!important}
+/* sık yeniden yazılan HUD düğümleri (JS ölçümü yetişmeden yenilenir): sabit taban, ölçek yok (zoom 1) */
+body.ok109 #xqt small,body.ok109 #xhud2 .xs small{font-size:10px}
+/* dar dikeyde büyüyen bölge satırı sol üst sayaçlara binmesin: yalnız kademe rozeti kalır (hud.py dikey-kucuk) */
+@media (max-width:400px) and (orientation:portrait){body.ok109.mob #ml17 .z17,body.ok109.mob #ml17 .r18{display:none}
+ body.ok109.mob.port #ml17{right:calc(var(--sr,0px) + 6px)!important}}

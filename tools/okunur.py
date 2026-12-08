@@ -48,6 +48,7 @@ async def main():
             await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
             await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(4500); await ev(clean)
             await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1800); await ev(clean)
+            if os.environ.get('KM_OK0'): await ev("(()=>{try{SET.ok109=false;okApply109()}catch(e){}return 1})()")
             if PAL: await ev(f"(()=>{{try{{SET.cb109='{PAL}';okApply109()}}catch(e){{}}return 1}})()")
             rows=[]
             async def probe(tag):

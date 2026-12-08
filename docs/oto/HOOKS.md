@@ -41,7 +41,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `pingTick` | 12c_party.js | 97_net10.js | — |
 | `proStart10` | 99k_prolog10.js | 99zzzzzzzzzzzzzz_intro27.js | 99p_sfx10.js, 99zzz_content12.js, 99zzz_v12.js |
 | `qTracker` | 14_more.js | 115_takip.js | — |
-| `renderPanel` | 09_ui.js | 109_okunur.js, 110_efekt.js, 113_okyon.js, 120_arama.js | 107_panel.js, 108_vitrin.js |
+| `renderPanel` | 09_ui.js | 109_okunur.js, 109_okunur.js, 110_efekt.js, 113_okyon.js, 120_arama.js | 107_panel.js, 108_vitrin.js |
 | `roomHost` | 12b_room.js | 81_online.js | — |
 | `saRing` | 26_action.js | 99b_capstone10.js, 99h_ntf10.js, 122_mesaj.js | — |
 | `setHTML` | 09_ui.js | 109_okunur.js, 110_efekt.js, 113_okyon.js | — |

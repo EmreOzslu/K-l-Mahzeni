@@ -1,6 +1,6 @@
 /* x121 · V3-02 · oturum özeti kartı */
 #oz121{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(4,3,2,.6);padding:12px}
-#oz121 .oz121c{width:min(360px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 16px 12px;border-radius:12px;border:1px solid rgba(255,214,150,.3);background:linear-gradient(#1d160e,#110d08);color:#efe2c8;font:14px/1.35 system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+#oz121 .oz121c{width:min(360px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 16px 12px;border-radius:12px;border:1px solid rgba(255,214,150,.3);background:linear-gradient(#1d160e,#110d08);color:#efe2c8;font:14px/1.35 var(--fb76);box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #oz121 h3{margin:0 0 10px;font-size:18px;color:#ffd38a;display:flex;flex-direction:column}
 #oz121 h3 small{font-size:12px;font-weight:400;color:#c9b894}
 #oz121 .oz121r{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid rgba(255,214,150,.08)}
