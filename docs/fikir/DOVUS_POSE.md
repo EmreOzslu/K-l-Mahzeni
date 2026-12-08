@@ -56,7 +56,7 @@
 
 ## 3. Uygulama promptu (taslak, FPS işi bittikten sonra)
 
-> Önce `docs/AGENT_QUICK.md` ve `docs/HANDOFF.md` (ilgili başlıklar) oku; `python3 tools/hooks.py` ile mevcut sarmalayıcı zincirini kontrol et.
+> Önce `docs/AGENT_QUICK.md` ve `docs/arsiv/HANDOFF.md` (ilgili başlıklar) oku; `python3 tools/hooks.py` ile mevcut sarmalayıcı zincirini kontrol et.
 >
 > Kural: 60 FPS şiarı önce gelir. Kare içinde `new THREE.Mesh` veya `new THREE.Material` yok; her şey havuzlanır. Yeni globallerde `14` soneki kullan, mevcut fonksiyonları ezme, sarmala.
 >

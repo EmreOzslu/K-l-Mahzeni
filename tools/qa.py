@@ -5,7 +5,7 @@
 yeni karakter → kasaba → zindan → çanta → pasif ağaç → arena hazırlığı akışını açar;
 sayfa hatası olmadığını ve mobil HUD düğmelerinin birbirine binmediğini doğrular.
 
-Kurulum:  pip install playwright && playwright install chromium
+Kurulum:  oturum başı kancası (.claude/hooks/basla.sh) kendiliğinden kurar; elle: pip install playwright==<node playwright sürümü>
 Kullanım: python3 tools/qa.py [--quick: yalnız yatay mobil]           (kökte derlenmiş index.html'i kendi sunucusuyla test eder)
 Çıkış kodu: hata varsa 1. Ekran görüntüleri: qa_out/
 """

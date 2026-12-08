@@ -1,4 +1,4 @@
-/* ================= DI3 · eşya ve build derinliği (docs/fikir/DI50.md) =================
+/* ================= DI3 · eşya ve build derinliği (docs/arsiv/fikir/DI50.md) =================
    #11 kuşanınca Kalite aktarımı (oyunda +N yükseltme yok; karşılığı "Kalite %") · #12 set kartında kuşanılı parça sayısı (SETS mevcut: 4 tema, 2/3 parça)
    #15 özellik aileleri (Vahşet/Bariyer/İntikam/Çeviklik): bir eşyada aynı aileden 3 özellik = aile puanı · #16 Cephanelik: 4 yuvalı build kaydı (kuşanım + beceri dizilimi)
    #19 kolyelerde 1–3 beceri yuvası (+%2…+%10 o beceriye). Kalıcı veri: P.arm15, it.sks15 (eşya içinde, kayıtla birlikte). */

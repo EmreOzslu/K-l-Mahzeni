@@ -1,4 +1,4 @@
-/* ================= DI6 · uzun ömür (docs/fikir/DI50.md) =================
+/* ================= DI6 · uzun ömür (docs/arsiv/fikir/DI50.md) =================
    #21 zindan mühürleri (tek oyunculu; parti ortak havuzu K8 sonrası) · #22 Zorluk Tırmanışı (10 dk, haftalık sabit seed, yerel tablo)
    #24 Gizli İn: katta beliren mavi in → 3 hedef (20 düşman, in bekçisi) → mücevher + malzeme sandığı (aynı katta oda etkinliği; ayrı zindan açılmaz)
    #26 Bestiyer: türe göre öz (10'da sayfa, o türe +%1 hasar) · #42 kamera: kasabada/NPC panelinde yumuşak yakınlaşma (patron arenası 90_flow10'da mevcut)

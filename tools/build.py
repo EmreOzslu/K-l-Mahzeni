@@ -160,7 +160,7 @@ def modules_doc():
         rows[g].append(f'| `{name}` | {title.replace("|", "/")} | {kb} |')
     out = ['# Modül haritası', '',
            '`tools/build.py` tarafından her modülün ilk yorum satırından üretilir; elle düzenleme. '
-           'Modüller ada göre sıralı tek kapsamda birleşir: sonra gelen dosya öncekinin fonksiyonlarını sarmalar (bkz. `docs/HANDOFF.md`).', '']
+           'Modüller ada göre sıralı tek kapsamda birleşir: sonra gelen dosya öncekinin fonksiyonlarını sarmalar (bkz. `docs/AGENT_QUICK.md`).', '']
     for g in GROUPS:
         out += [f'## {g[0]:02d}–{g[1]:02d} · {g[2]}', '', '| Dosya | Ne yapar | KB |', '|---|---|---:|'] + rows[g] + ['']
     with open(os.path.join(ROOT, 'docs', 'oto', 'MODULES.md'), 'w', encoding='utf-8') as fh:

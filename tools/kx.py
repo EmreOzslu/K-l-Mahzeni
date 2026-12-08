@@ -20,7 +20,7 @@ signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = os.path.join(ROOT, 'src', 'js')
 SKIP_KB = 150  # bundan büyük dosyalar gömülü veri: atla
-P60 = os.path.join(ROOT, 'docs', 'PROMPTS60.md')
+P60 = os.path.join(ROOT, 'docs', 'arsiv', 'PROMPTS60.md')
 
 
 def files(part=None):

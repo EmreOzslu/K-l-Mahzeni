@@ -14,6 +14,7 @@ src/js/49z_s1img.js     linguist-generated=true -diff
 src/js/58_sfx2.js       linguist-generated=true -diff
 src/js/59_music.js      linguist-generated=true -diff
 src/js/59b_bossmusic.js linguist-generated=true -diff
+src/js/x/41_thyra.js    linguist-generated=true -diff
 
 vendor/** linguist-vendored
 
