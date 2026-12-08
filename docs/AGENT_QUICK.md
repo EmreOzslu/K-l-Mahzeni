@@ -44,7 +44,7 @@ Ana oturum işi böler, uzmanı çağırır, raporu doğrular ve **tek başına*
 | Oyuncu gözüyle deneme: HUD yerleşimi, dokunma kolaylığı, NPC duruşu, şehir kalabalığı (kod değiştirmez, rapor verir) | `testci` (`/testci`, araç `deneyim.py`) |
 | Kod nerede? (ucuz) · Ne tutar, hangi model? | `bulucu` · `ekonomi` |
 Oyun tasarımı, anlatı, ses, çeviri: ana oturum (BIRIMLER §2, §4, §6). Küçük iş (tek dosya, < 20 satır) uzmana verilmez.
-**İnisiyatif:** iş tablodaki alana giriyor ve küçük değilse ana oturum Emre'ye sormadan uzmanı çağırır. Ayrıca kendiliğinden: ship.sh `⚠ HOOKS` ya da perf/qa kırmızı → `teknik` inceler; görünüş değişti → `gorsel` kapılarını; HUD/CSS değişti → `arayuz` kapılarını doğrular. Doğrudan çağrı: `/teknik <görev>`, `/gorsel <görev>`, `/arayuz <görev>` ya da "teknik ajanına …" cümlesi.
+**İnisiyatif:** iş tablodaki alana giriyor ve küçük değilse ana oturum Emre'ye sormadan uzmanı çağırır. Ayrıca kendiliğinden: ship.sh `⚠ HOOKS` ya da perf/qa kırmızı → `teknik` inceler; görünüş değişti → `gorsel` kapılarını; HUD/CSS değişti → `arayuz` kapılarını doğrular; HUD, şehir, NPC ya da etkileşim değişti → gönderimden önce `testci` oyuncu gözüyle dener (`/testci hızlı`). Doğrudan çağrı: `/teknik <görev>`, `/gorsel <görev>`, `/arayuz <görev>`, `/testci [odak]` ya da "teknik ajanına …" cümlesi.
 
 ## 6 · Sık kancalar
 | İş | Nasıl |
