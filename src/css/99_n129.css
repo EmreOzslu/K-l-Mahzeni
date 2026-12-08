@@ -1,0 +1,4 @@
+/* V7-19 · panel düğmesi simgesi + dokunmatik ipucu */
+.ic129{width:15px;height:15px;margin-right:6px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--brs1,#B89B6A);flex:none}
+#tp129{position:fixed;left:0;top:0;z-index:99;padding:5px 10px;background:#171412;border:1px solid var(--brs1,#B89B6A);border-radius:3px;color:var(--brs2,#D4BA8A);font:600 12px var(--ft76,'KMCinzel'),serif;opacity:0;pointer-events:none;transition:opacity .15s;white-space:normal}
+#tp129.on{opacity:1}
