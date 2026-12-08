@@ -1,0 +1,3 @@
+dal: ccr-c0d161d3-cnfx3e
+tarih: 2026-12-08
+madde: **"Hazır animasyon" satırı yerinde değil:** Oyun sekmesinin en üstünde, nadir ayar için fazla öne çıkıyor
