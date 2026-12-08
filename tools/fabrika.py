@@ -3,7 +3,8 @@
 
 Bant sırası (atlanan istasyon rotada yoksa geçilir, sıra asla değişmez):
   1 planlama  ana oturum   sync, madde seçimi, iş emri (kapsam + kabul ölçütü + rota)
-  2 bulucu    haiku        kod haritası (dosya:satır@ofset)
+  0 mudur     ana oturum   tools/mudur.py: kuyruk, bütçe, rota, model, parti; iş emirlerini açar ve düğmeye basar
+  2 bulucu    haiku        kod haritası (isteğe bağlı: alan dosyaları belliyse müdür atlar)
   3 teknik    sonnet       mantık, veri, kare döngüsü, FPS, kanca
   4 gorsel    sonnet       model, beden, animasyon, doku, efekt
   5 arayuz    sonnet       HUD, panel, girdi, mobil/Safari
@@ -14,7 +15,8 @@ Bant sırası (atlanan istasyon rotada yoksa geçilir, sıra asla değişmez):
 Durum oturuma özeldir: qa_out/fabrika/<KOD>.json (git'e girmez).
 
 Kullanım:
-  python3 tools/fabrika.py ac KOD [--rota teknik,arayuz,testci] [--not "iş emri"]   iş emri aç (rota verilmezse plan satırından önerilir)
+  python3 tools/fabrika.py ac KOD [--rota teknik,arayuz,testci] [--model teknik=sonnet,…] [--parti P1] [--not "iş emri"]
+                                                iş emri aç (normalde müdür açar: tools/mudur.py; rota verilmezse plan satırından önerilir)
   python3 tools/fabrika.py damga KOD ISTASYON gecti|red "not"   istasyonu damgala (red → üretim istasyonuna geri döner)
   python3 tools/fabrika.py durum [KOD]          bant durumu; KOD yoksa açık iş emirleri
   python3 tools/fabrika.py siradaki KOD         sıradaki istasyon (bant bittiyse "sevk")
@@ -30,7 +32,7 @@ URETIM = ['teknik', 'gorsel', 'arayuz', 'ana']
 MAX_RED = 2
 IPUCU = {
     'teknik': r'\b(fps|perf|kare|döngü|kanca|derle|ci|android|ağ|online|kayıt|sızıntı|yapay zekâ|spawn|denge|hasar|seed|harita üret|çizim çağrısı)',
-    'gorsel': r'\b(model|beden|rig|animasyon|klip|tutuş|postür|doku|efekt|ışık|siluet|duvar|kale|kit|mesh|gölge|parçacık)',
+    'gorsel': r'\b(model|beden|rig|animasyon|klip|tutuş|postür|doku|efekt|ışık|siluet|duvar|kale|kit|mesh|gölge|parçacık|partikül|decal|çıkartma|toz|huzme|sis)',
     'arayuz': r'\b(hud|panel|menü|buton|tuş|dokun|mobil|ipad|safari|kumanda|yazı tipi|font|arayüz|ui)',
     'testci': r'\b(hud|şehir|npc|etkileşim|dokun|mobil|menü|panel|kalabalık)',
 }
@@ -50,16 +52,18 @@ def yaz(k, d):
     json.dump(d, open(yol(k), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
-def oneri(k):
-    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'plan.py'), 'bak', k], capture_output=True, text=True)
-    t = ' '.join(l for l in r.stdout.lower().splitlines() if l.startswith(('madde', 'kabul', 'alan')))
+def oneri(k, t=None):
+    if t is None:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'plan.py'), 'bak', k], capture_output=True, text=True)
+        t = ' '.join(l for l in r.stdout.lower().splitlines() if l.startswith(('madde', 'kabul', 'alan')))
+    t = t.lower()
     rota = [s for s in ('teknik', 'gorsel', 'arayuz') if re.search(IPUCU[s], t)] or ['ana']
     if re.search(IPUCU['testci'], t): rota.append('testci')
     return rota
 
 
 def tam_rota(r):
-    r = set(r) | {'planlama', 'bulucu', 'kalite'}
+    r = set(r) | {'planlama', 'kalite'}  # bulucu isteğe bağlı: müdür alan dosyaları belliyse atlar
     if not r & set(URETIM): r.add('ana')
     return [s for s in BANT if s in r]
 
@@ -71,13 +75,16 @@ def siradaki(d):
 
 
 def cmd_ac(a):
-    k = a[0]; rota = None; notu = ''
+    k = a[0]; rota = None; notu = ''; model = {}; parti = ''
     if '--rota' in a: rota = [x.strip() for x in a[a.index('--rota') + 1].split(',') if x.strip()]
     if '--not' in a: notu = a[a.index('--not') + 1]
+    if '--model' in a: model = dict(x.split('=') for x in a[a.index('--model') + 1].split(',') if '=' in x)
+    if '--parti' in a: parti = a[a.index('--parti') + 1]
     bad = [s for s in (rota or []) if s not in BANT]
     if bad: sys.exit(f'✘ bilinmeyen istasyon: {bad} (bant: {", ".join(BANT)})')
-    d = {'kod': k, 'acildi': simdi(), 'rota': tam_rota(rota or oneri(k)), 'not': notu, 'damga': {}, 'red': 0, 'gecmis': []}
-    yaz(k, d); print(f'iş emri {k} · rota: {" → ".join(d["rota"])} → sevk')
+    d = {'kod': k, 'acildi': simdi(), 'rota': tam_rota(rota or ['bulucu'] + oneri(k)), 'not': notu, 'model': model, 'parti': parti,
+         'damga': {}, 'red': 0, 'gecmis': []}
+    yaz(k, d); print(f'iş emri {k} · rota: {" → ".join(s + (":" + model[s] if s in model else "") for s in d["rota"])} → sevk' + (f' · parti {parti}' if parti else ''))
 
 
 def cmd_damga(a):
@@ -113,7 +120,8 @@ def cmd_durum(a):
         return
     d = oku(a[0])
     for s in d['rota']:
-        x = d['damga'].get(s); print(f'  {"✔" if x else "·"} {s:9} {x["not"] if x else ""}')
+        x = d['damga'].get(s); m = d.get('model', {}).get(s, '')
+        print(f'  {"✔" if x else "·"} {s:9} {m:7} {x["not"] if x else ""}')
     print(f'  sıradaki: {siradaki(d)} · red {d["red"]}/{MAX_RED}' + (f' · kapandı {d["kapandi"]}' if d.get('kapandi') else ''))
 
 

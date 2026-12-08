@@ -36,7 +36,7 @@ Başlık Cinzel, gövde Inter/Alegreya Sans; köşe 2–3 px; neon, kalın gölg
 
 ## 5 · Ekip (ana oturum yöneticidir)
 Ana oturum işi böler, uzmanı çağırır, raporu doğrular ve `ship.sh` ile gönderir. Uzman commit atmaz; 8 satırlık rapor döner (Yapılan · Dosyalar · Kapılar · Önce/sonra · Doğrulanmayan · Devir).
-**Fabrika (fordist bant):** Emre "fabrikayı çalıştır" derse `/fabrika` (`.claude/skills/fabrika`). Sabit sıra: planlama → `bulucu` → `teknik` → `gorsel` → `arayuz` (ya da küçük işte `ana`) → `testci` → `kalite`. Damgalar `tools/fabrika.py`'de; bantta sevkiyatı (ship.sh → main + dal push, `plan.py bitir`) yalnız `kalite` yapar, red işi sorumlu istasyona geri yollar (en çok 2).
+**Fabrika (fordist bant):** Emre "fabrikayı çalıştır" derse `/fabrika` (`.claude/skills/fabrika`). Önce **müdür** (`tools/mudur.py`, baş modül): kuyruk, bütçe, rota, istasyon modeli, parti, sahiplenme; sonra düğme. Her oturum/hesap aynı komutla, çakışmadan çalışır (paralelde ayrı `--hat`). Sabit sıra: planlama → `bulucu` → `teknik` → `gorsel` → `arayuz` (ya da küçük işte `ana`) → `testci` → `kalite`. Damgalar `tools/fabrika.py`'de; bantta sevkiyatı (ship.sh → main + dal push, `plan.py bitir`) yalnız `kalite` yapar, red işi sorumlu istasyona geri yollar (en çok 2).
 | İş | Ajan |
 |---|---|
 | FPS, kare döngüsü, kanca çakışması, derleme, CI, Android | `teknik` |
