@@ -2680,6 +2680,13 @@ body.mob.land:has(#dlg.on) #ctx{translate:0 -48px}
 /* dikey telefonda mesaj akışı sabit olarak görev panelinin (#xqt, ~200–306 px) altında */
 body.port.mob #lootlog{top:calc(var(--st,0px) + 330px)!important;bottom:auto!important}
 
+/* V7-18 · ilk adım hapı + yeni oyuncu kasabasında kalabalığı gizle */
+#ilk127{position:fixed;left:50%;top:calc(var(--st,0px) + 6px);transform:translateX(-50%);z-index:30;display:none;align-items:center;padding:3px 12px;background:#171412;border:1px solid var(--brs1,#B89B6A);border-radius:3px;pointer-events:none;white-space:nowrap;max-width:50vw;overflow:hidden;text-overflow:ellipsis}
+#ilk127.on{display:flex}
+#ilk127 b{font:700 13px var(--ft76,'KMCinzel'),serif;color:var(--brs2,#D4BA8A);letter-spacing:.04em}
+body.ilk127 #gl14,body.ilk127 #xqt,body.ilk127 #xhud .xtut,body.ilk127 #tut25{display:none!important}
+#labels .lbl.h127{opacity:0!important}
+
 </style>
 </head>
 <body>
@@ -31018,6 +31025,32 @@ if(typeof EN12D!=='undefined')Object.assign(EN12D.ui,{
  '⇣ Sadece daha iyileri topla':'⇣ Only pick up upgrades','Sadece daha iyileri topla':'Only pick up upgrades','Boş':'Empty','Boş.':'Empty.',
  "İlah yolu · seviye 100'de açılır":'Path of the Gods · unlocks at level 100','Ateş Bilgesi':'Fire Sage','Buz Kalesi':'Ice Bastion','Savaş Ritmi':'War Rhythm','Kan Vahşeti':'Blood Frenzy','Fırtına Örtüsü':'Storm Veil',
  'Kalede beklenir':'Awaits in the keep','Meydan':'Square','Bir eşyaya tıkla':'Click an item','Bir eşyaya tıkla.':'Click an item.'});
+
+/* V7-18 · yeni oyuncu kasabada: tek yönlendirme ("Sıradaki adım" hapı); kalabalık duyurular ilk inişe kadar susar */
+{
+const RX127=/sezon kural|Mahzene inmek için|9fe07a/;
+const _m127=msg;msg=function(h){try{if(document.body.classList.contains('ilk127')&&typeof h==='string'&&RX127.test(h))return;}catch(e){}return _m127.apply(this,arguments);};
+let on127=false,txt127='',el127=null,wp127=null;
+function yeni127(){return MODE==='play'&&P&&Z===TOWN&&(P.maxFloor||1)<=1;}
+let hid127=[];
+function lbl127(){const r=el127.getBoundingClientRect();if(r.width<2)return;const nh=[];const ls=document.querySelectorAll('#labels .lbl');
+for(let i=0;i<ls.length;i++){const q=ls[i].getBoundingClientRect();const hit=q.width>0&&q.right>r.left-4&&q.left<r.right+4&&q.bottom>r.top-4&&q.top<r.bottom+4;if(hit){nh.push(ls[i]);if(!ls[i].classList.contains('h127'))ls[i].classList.add('h127');}}
+for(let i=0;i<hid127.length;i++)if(nh.indexOf(hid127[i])<0)hid127[i].classList.remove('h127');hid127=nh;}
+function tick127(){try{
+const y=yeni127();
+if(y!==on127){on127=y;document.body.classList.toggle('ilk127',y);}
+if(!y){if(el127&&el127.classList.contains('on')){el127.classList.remove('on');for(let i=0;i<hid127.length;i++)hid127[i].classList.remove('h127');hid127=[];}return;}
+if(!el127){el127=document.createElement('div');el127.id='ilk127';el127.setAttribute('aria-hidden','true');document.body.appendChild(el127);}
+if(!wp127||wp127.z!==Z)wp127={z:Z,w:Z.inter&&Z.inter.find(i=>i.kind==='wp')};
+const wg127=wp127.w;if(!wg127){el127.classList.remove('on');return;}
+const d=Math.round(Math.hypot(P.x-wg127.x,P.z-wg127.z));
+const s=d<=4?T16('Geçit Taşı\'na dokun','Touch the Waystone'):T16('Geçit Taşı\'na git · '+d+' m','Go to Waystone · '+d+' m');
+if(s!==txt127){txt127=s;el127.innerHTML='<b>'+s+'</b>';}
+if(!el127.classList.contains('on'))el127.classList.add('on');
+lbl127();
+}catch(e){}}
+setInterval(tick127,400);
+}
 
 })();
 </script>

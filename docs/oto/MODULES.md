@@ -342,3 +342,4 @@
 | `x/124_surum.js` | 124 · Yeni sürüm bildirimi (V5-19) | 1 |
 | `x/125_klip.js` | V1-02 · Rig eşleme köprüsü: tools/retarget.py ile türetilmiş klip (assets/anim/*.json) oyuncunun rig'inde | 1 |
 | `x/126_cila.js` | x126 · Testçi cilası (2026-12-08, testci ajanı · qa_out/deneyim/degerlendirme.md hızlı kazanımlar) | 8 |
+| `x/127_ilkadim.js` | V7-18 · yeni oyuncu kasabada: tek yönlendirme ("Sıradaki adım" hapı); kalabalık duyurular ilk inişe kadar susar | 1 |
