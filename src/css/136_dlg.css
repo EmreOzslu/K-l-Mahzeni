@@ -4,14 +4,14 @@
 #dlg p{margin:0 0 8px;font-size:16px!important;line-height:1.45!important;max-width:60ch;overflow-wrap:anywhere}
 #dlg i{font-size:12px}
 @media(min-width:1100px){#dlg p{font-size:17px!important}#dlg>b{font-size:16px!important}}
-body.mob.land #dlg{width:min(50vw,440px)!important;max-height:130px;padding:8px 12px!important}
-body.mob.land #dlg p,body.mob.land #dlg *:not(b):not(.og131):not(.og131 *):not(i){font-size:15px!important;line-height:1.45!important}
-body.mob.land #dlg>b,body.mob.land #dlg b{font:600 13px/1.3 var(--ft76)!important;letter-spacing:.12em;padding-bottom:4px;margin-bottom:4px}
-body.mob.land #dlg p{margin:0 0 4px}
-body.mob.port #dlg{padding:12px 16px!important}
-body.mob.port #dlg p,body.mob.port #dlg *:not(b):not(.og131):not(.og131 *):not(i){font-size:15px!important;line-height:1.45!important}
-body.mob.port #dlg>b,body.mob.port #dlg b{font:600 14px/1.3 var(--ft76)!important;letter-spacing:.12em}
-body.mob #dlg i{font-size:12px!important}
+body:is(.mob,.tch68).land #dlg{width:min(50vw,440px)!important;max-height:130px;padding:8px 12px!important}
+body:is(.mob,.tch68).land #dlg p,body:is(.mob,.tch68).land #dlg *:not(b):not(.og131):not(.og131 *):not(i){font-size:15px!important;line-height:1.45!important}
+body:is(.mob,.tch68).land #dlg>b,body:is(.mob,.tch68).land #dlg b{font:600 13px/1.3 var(--ft76)!important;letter-spacing:.12em;padding-bottom:4px;margin-bottom:4px}
+body:is(.mob,.tch68).land #dlg p{margin:0 0 4px}
+body:is(.mob,.tch68).port #dlg{padding:12px 16px!important}
+body:is(.mob,.tch68).port #dlg p,body:is(.mob,.tch68).port #dlg *:not(b):not(.og131):not(.og131 *):not(i){font-size:15px!important;line-height:1.45!important}
+body:is(.mob,.tch68).port #dlg>b,body:is(.mob,.tch68).port #dlg b{font:600 14px/1.3 var(--ft76)!important;letter-spacing:.12em}
+body:is(.mob,.tch68) #dlg i{font-size:12px!important}
 /* Seçim modalları: dikey liste, ≥44 px, sola yaslı, 8 px ara, pirinç odak */
 #rcO [data-ch]{display:block;width:100%;min-height:44px;box-sizing:border-box;text-align:left;padding:8px 16px;margin:0 0 8px;line-height:1.35;overflow-wrap:anywhere;white-space:normal}
 #rcO [data-ch]:hover,#rcO [data-ch]:focus-visible{border-color:var(--brs1,#B89B6A);color:var(--brs2,#D4BA8A);outline:1px solid var(--brs1,#B89B6A);outline-offset:-1px}
@@ -19,8 +19,8 @@ body.mob #dlg i{font-size:12px!important}
 /* V7-17 düzeltme: kaydırma, tam genişlik ayırıcı, seçim modalı tasarım diline */
 #dlg{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--brs0,#8C734B) transparent}
 #dlg>b{width:100%;align-self:stretch;box-sizing:border-box}
-body.mob.port #dlg{max-height:220px}
-body.mob #dlg .og131 .og131s{position:sticky}
+body:is(.mob,.tch68).port #dlg{max-height:220px}
+body:is(.mob,.tch68) #dlg .og131 .og131s{position:sticky}
 #rcO .rcw:has([data-ch]){display:flex;flex-direction:column;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);box-sizing:border-box;border:1px solid var(--brs0,#8C734B)!important;border-radius:3px;background:rgba(23,20,18,.96);box-shadow:0 12px 40px #000;text-align:left}
 #rcO .rcw:has([data-ch])>small{color:var(--brs1,#B89B6A)!important;letter-spacing:.2em}
 #rcO .rcw:has([data-ch])>h3{color:var(--brs2,#D4BA8A)!important;font-weight:600}
@@ -31,3 +31,6 @@ body.mob #dlg .og131 .og131s{position:sticky}
 #rcO .rcw [data-ch] b{color:#e8dcc4!important;font-weight:600}
 #rcO .rcw [data-ch] small{color:#9a8f7f!important;letter-spacing:.04em;font-weight:400}
 #rcO .rcw [data-ch] b::first-letter{color:var(--brs1,#B89B6A);font-size:.85em}
+/* Atla düğmesi metnin üstüne binmesin: yatay dokunmatikte sağda düğme sütunu kadar boşluk; kayan metnin altı yumuşak solar */
+body:is(.mob,.tch68).land #dlg:has(.og131s) p{padding-right:76px}
+body:is(.mob,.tch68) #dlg p{-webkit-mask-image:linear-gradient(#000 calc(100% - 10px),transparent);mask-image:linear-gradient(#000 calc(100% - 10px),transparent)}
