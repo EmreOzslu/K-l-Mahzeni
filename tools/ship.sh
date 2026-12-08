@@ -46,7 +46,7 @@ if [ $QA != no ] && [ -f "$GREF" ] && git status --porcelain src/js | grep -q .;
 fi
 if [ $PERF = 1 ]; then timeout 600 python3 tools/perf.py 2>&1 | grep -E "✔|✘" ; [ ${PIPESTATUS[0]} = 0 ] || { echo "✘ 60 FPS şiarı: perf kapısı geçmedi, commit yapılmadı"; exit 1; }; fi
 git add -A
-git commit -q -m "$MSG
+git diff --cached --quiet && echo "· yeni değişiklik yok: daldaki commitler gönderiliyor" || git commit -q -m "$MSG
 
 Co-Authored-By: ${KM_COAUTHOR:-Claude <noreply@anthropic.com>}${KM_SESSION:+
 Claude-Session: $KM_SESSION}"

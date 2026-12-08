@@ -1,18 +1,18 @@
 /* V1-08 · KayKit Dungeon Remastered (CC0) modüler duvar kiti. Zindan/harita duvarı: kutu duvar önce kurulur (çarpışma/görüş/LOW yedeği), parçalar yüklüyse kutular gizlenip
    duvar hücre koşularından (4'lü düz, 2'li yarım, tekli uç, sütun) tür başına TEK InstancedMesh kurulur. Varyantlar hash2 ile (seeded, misafir aynı). Üretim: tools/kaykit.py */
-const KK131={names:['wall','wall_cracked','wall_broken','wall_half','wall_endcap','wall_corner','pillar','column'],A:null,tries:0,pend:[],on:false};
-const kkM131=new THREE.Matrix4(),kkQ131=new THREE.Quaternion(),kkP131=new THREE.Vector3(),kkS131=new THREE.Vector3(),kkY131=new THREE.Vector3(0,1,0),kkC131=new THREE.Color(),kkN131=new THREE.Matrix4();
-function kkOk131(){return !LOW&&SET.q!=='low'&&!!THREE.GLTFLoader;}
-function kkLoad131(){if(KK131.A||KK131.loading||!kkOk131())return;KK131.loading=1;
- Promise.all(KK131.names.map(n=>loadGLB('kk/'+n).then(a=>{let me=null;a.scene.traverse(o=>{if(!me&&o.isMesh)me=o;});if(!me)throw 'kk';const b=a.box,sz=new THREE.Vector3();b.getSize(sz);
-   const nm=new THREE.Matrix4().makeTranslation(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2).multiply(me.matrixWorld);return[n,{g:me.geometry,m:me.material,nm,sx:sz.x,sy:sz.y,sz:sz.z}];}))).then(L=>{KK131.A=Object.fromEntries(L);const P=KK131.pend;KK131.pend=[];P.forEach(z=>kkApply131(z));}).catch(e=>{KK131.loading=0;KK131.tries++;console.warn('kk',e);});}
-function kkApply131(z){try{if(!KK131.A||!z||!z.group||z.kk131||z.kind==='town'||(ACTS[z.act]&&ACTS[z.act].outdoor)||!kkOk131())return;const A=KK131.A,M=actMats(z.act),W=z.W;if(!M||!M.wall)return;
+const KK134={names:['wall','wall_cracked','wall_broken','wall_half','wall_endcap','wall_corner','pillar','column'],A:null,tries:0,pend:[],on:false};
+const kkM134=new THREE.Matrix4(),kkQ134=new THREE.Quaternion(),kkP134=new THREE.Vector3(),kkS134=new THREE.Vector3(),kkY134=new THREE.Vector3(0,1,0),kkC134=new THREE.Color(),kkN134=new THREE.Matrix4();
+function kkOk134(){return !LOW&&SET.q!=='low'&&!!THREE.GLTFLoader;}
+function kkLoad134(){if(KK134.A||KK134.loading||!kkOk134())return;KK134.loading=1;
+ Promise.all(KK134.names.map(n=>loadGLB('kk/'+n).then(a=>{let me=null;a.scene.traverse(o=>{if(!me&&o.isMesh)me=o;});if(!me)throw 'kk';const b=a.box,sz=new THREE.Vector3();b.getSize(sz);
+   const nm=new THREE.Matrix4().makeTranslation(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2).multiply(me.matrixWorld);return[n,{g:me.geometry,m:me.material,nm,sx:sz.x,sy:sz.y,sz:sz.z}];}))).then(L=>{KK134.A=Object.fromEntries(L);const P=KK134.pend;KK134.pend=[];P.forEach(z=>kkApply134(z));}).catch(e=>{KK134.loading=0;KK134.tries++;console.warn('kk',e);});}
+function kkApply134(z){try{if(!KK134.A||!z||!z.group||z.kk134||z.kind==='town'||(ACTS[z.act]&&ACTS[z.act].outdoor)||!kkOk134())return;const A=KK134.A,M=actMats(z.act),W=z.W;if(!M||!M.wall)return;
   const bod=[],cap=[];for(const o of z.group.children){if(!o.isInstancedMesh||o.userData.ter10||o.geometry.type!=='BoxGeometry')continue;if(o.material===M.wall)bod.push(o);else if(o.material===M.cap)cap.push(o);}
   if(!bod.length||z.group.children.some(o=>o.isInstancedMesh&&o.material===M.wall&&!o.userData.ter10&&o.geometry.type!=="BoxGeometry"&&o.geometry.type!=="DodecahedronGeometry"))return;
   const cell=new Map();let bad=0;
-  for(const o of bod)for(let k=0;k<o.count;k++){o.getMatrixAt(k,kkM131);kkM131.decompose(kkP131,kkQ131,kkS131);const cx=Math.floor(kkP131.x),cy=Math.floor(kkP131.z);
-   if(kkS131.x>1.01||kkS131.y<.5||kkS131.y>4||Math.abs(kkS131.x-kkS131.z)>.01){bad++;break;}
-   const col=new THREE.Color(1,1,1);if(o.instanceColor)o.getColorAt(k,col);cell.set(cy*W+cx,{x:cx,y:cy,h:kkS131.y,b:kkP131.y-kkS131.y/2,pl:kkS131.x<.9,c:col,u:0});}
+  for(const o of bod)for(let k=0;k<o.count;k++){o.getMatrixAt(k,kkM134);kkM134.decompose(kkP134,kkQ134,kkS134);const cx=Math.floor(kkP134.x),cy=Math.floor(kkP134.z);
+   if(kkS134.x>1.01||kkS134.y<.5||kkS134.y>4||Math.abs(kkS134.x-kkS134.z)>.01){bad++;break;}
+   const col=new THREE.Color(1,1,1);if(o.instanceColor)o.getColorAt(k,col);cell.set(cy*W+cx,{x:cx,y:cy,h:kkS134.y,b:kkP134.y-kkS134.y/2,pl:kkS134.x<.9,c:col,u:0});}
   if(bad||!cell.size){return;}
   const L={};const put=(t,cx,cz,n,ry,h,b,cs)=>{const a=A[t];(L[t]||(L[t]=[])).push([a,cx,cz,n,ry,h,b,cs]);};
   const avg=(cs)=>{const c=new THREE.Color(0,0,0);cs.forEach(o=>c.add(o.c));c.multiplyScalar(.95/cs.length);if(!z.biome5){c.r*=1.06;c.b*=.86;}return c;};
@@ -31,10 +31,10 @@ function kkApply131(z){try{if(!KK131.A||!z||!z.group||z.kk131||z.kind==='town'||
   const C=(typeof PF12!=='undefined'&&PF12.chunk)||24,B={};
   for(const t in L)for(const it of L[t]){const key=t+'|'+Math.floor(it[1]/C)+','+Math.floor(it[2]/C);(B[key]||(B[key]=[])).push(it);}
   for(const key in B){const arr=B[key],t=key.split('|')[0],a=arr[0][0],im=new THREE.InstancedMesh(a.g,a.m,arr.length);
-   arr.forEach(([a,cx,cz,n,ry,h,b,cs],k)=>{kkQ131.setFromAxisAngle(kkY131,ry);kkP131.set(cx,b+.05,cz);
-    const sq=t==='pillar'||t==='column',w=sq?n:(t==='wall_endcap'||t==='wall_corner'?1:n);kkS131.set(w/a.sx,h/a.sy,(sq?n:1)/a.sz);if(!sq&&t!=='wall_endcap'&&t!=='wall_corner')kkS131.x=n/a.sx;
-    kkM131.compose(kkP131,kkQ131,kkS131).multiply(a.nm);im.setMatrixAt(k,kkM131);im.setColorAt(k,cs);});
-   im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;im.userData.kk131=1;im.userData.keep12=1;if(typeof sph12==='function')sph12(im);z.group.add(im);}
-  bod.concat(cap).forEach(o=>z.group.remove(o));z.kk131=1;}catch(e){console.warn('kk131',e);}}
-{const _bt=buildTiles;buildTiles=function(z){const r=_bt.apply(this,arguments);try{if(z&&z.kind!=='town'&&kkOk131()){if(KK131.A)kkApply131(z);else{KK131.pend.push(z);kkLoad131();}}}catch(e){console.warn('kk131',e);}return r;};}
-setTimeout(kkLoad131,700);
+   arr.forEach(([a,cx,cz,n,ry,h,b,cs],k)=>{kkQ134.setFromAxisAngle(kkY134,ry);kkP134.set(cx,b+.05,cz);
+    const sq=t==='pillar'||t==='column',w=sq?n:(t==='wall_endcap'||t==='wall_corner'?1:n);kkS134.set(w/a.sx,h/a.sy,(sq?n:1)/a.sz);if(!sq&&t!=='wall_endcap'&&t!=='wall_corner')kkS134.x=n/a.sx;
+    kkM134.compose(kkP134,kkQ134,kkS134).multiply(a.nm);im.setMatrixAt(k,kkM134);im.setColorAt(k,cs);});
+   im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;im.userData.kk134=1;im.userData.keep12=1;if(typeof sph12==='function')sph12(im);z.group.add(im);}
+  bod.concat(cap).forEach(o=>z.group.remove(o));z.kk134=1;}catch(e){console.warn('kk134',e);}}
+{const _bt=buildTiles;buildTiles=function(z){const r=_bt.apply(this,arguments);try{if(z&&z.kind!=='town'&&kkOk134()){if(KK134.A)kkApply134(z);else{KK134.pend.push(z);kkLoad134();}}}catch(e){console.warn('kk134',e);}return r;};}
+setTimeout(kkLoad134,700);

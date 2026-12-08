@@ -230,9 +230,9 @@ def cmd_sonek(a):
     os.makedirs(SONEK, exist_ok=True)
     p = os.path.join(SONEK, f'{n}.txt')
     open(p, 'w', encoding='utf-8').write(f'dal: {branch()}\ntarih: {datetime.date.today()}\nmodül: src/js/x/{n}_{ad}.js\n')
-    git('add', '--', p)
+    commit_path(p, f'plan: sonek {n} ayrıldı ({ad})')  # hemen dala it: paralel oturumlar aynı soneki almasın
     print(f'sonek {n} ayrıldı → yeni modül: src/js/x/{n}_{ad}.js · global adların sonu "{n}" (örn. fn{n}, CFG{n})')
-    print('docs/plan/sonek/%d.txt eklendi (ship.sh ile birlikte gider)' % n)
+    print('docs/plan/sonek/%d.txt commit edilip dala itildi (paralel oturumlar görür)' % n)
 
 
 CMDS = {'durum': cmd_durum, 'siradaki': cmd_siradaki, 'liste': cmd_liste, 'bak': cmd_bak, 'al': cmd_al, 'birak': cmd_birak,

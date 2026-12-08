@@ -27,7 +27,7 @@ function layMob98(){try{if(HMODE!=='touch'||!document.body.classList.contains('m
  try{if(typeof OFK!=='undefined'&&OFK.btn){const Bt=OFK.btn,c=Bt._c||(Bt._c={}),z=Math.max(40,Math.round(42*u));
   c.l=(innerWidth-52)+'px';c.t=(by-R2-util-44+innerHeight*.2)+'px';Bt._my98=1;const oy=y1-2*S-g-S-g-z/2;set(Bt,bx+c1-z/2,by+oy-z/2,z);if(Bt.style.display!=='none')MY98.oy=oy-z/2;else MY98.oy=0;}}catch(e){}
  /* harita ile yayın tepesi arasında en az 12 px koridor */
- if(mm){const r=mm.getBoundingClientRect(),st=$('#sT'),sth=mh9&&st&&st.offsetWidth?st.offsetHeight+4:0,top=by+Math.min(-(B+g+util),y1-lift-3*S-g,MY98.oy||0);if(r.height&&r.bottom+sth>top-12){const k=Math.max(.45,(top-12-sth-r.top)/r.height);const cur=parseFloat((mm.style.transform.match(/scale\(([\d.]+)/)||[])[1]||1);mm.style.transform=`scale(${(cur*k).toFixed(3)})`;}}
+ if(mm){const r=mm.getBoundingClientRect(),st=$('#sT'),sth=mh9&&st&&st.offsetWidth?st.offsetHeight+4:0,top=by+Math.min(-(B+g+util),y1-lift-3*S-g,MY98.oy||0);if(r.height&&r.bottom+sth>top-12){const k=Math.max(.45,(top-12-sth-r.top)/r.height);const cur=parseFloat((mm.style.transform.match(/scale\(([\d.]+)/)||[])[1]||1),t=`scale(${Math.max(cur*k,(mm._bs||cur)*.45).toFixed(3)})`;if(mm.style.transform!==t)mm.style.transform=t;}}
  }catch(e){console.warn('my98',e);}}
 {const _lm=layoutMobileHud10;layoutMobileHud10=function(){const r=_lm.apply(this,arguments);if(HTH!==MY98.h||(typeof OFK!=='undefined'&&OFK.btn&&!OFK.btn._my98))layMob98();return r;};}
 /* Konsey senedi: kaledeki sözleşme çipinde yalnız simge kalır (yazı kalktı); adı dokunmatik dışı ipucu ve ekran okuyucu için */

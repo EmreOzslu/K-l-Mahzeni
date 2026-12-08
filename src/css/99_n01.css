@@ -14,7 +14,7 @@ body.mob #ml17{opacity:.9}
 body.mob #ml17 .k17{font-size:9px;padding:2px 5px 1px}
 body.mob #ml17 .r18{display:none}
 /* dikey: harita halkası (sağ üst ~98 px) ile sayaçlar arasında yalnız kademe rozeti; bölge/kat zaten karakter levhasında */
-body.mob.port #ml17{right:calc(var(--sr,0px) + 104px)!important;left:auto!important;max-width:84px!important;overflow:visible!important}
+body.mob.port #ml17{right:calc(var(--sr,0px) + 104px)!important;left:auto!important;max-width:min(84px,calc(100vw - 318px))!important;overflow:hidden!important;text-overflow:ellipsis}
 body.mob.port #ml17 .z17,body.mob.port #ml17>i{display:none}
 /* 3) dinlenen kumanda izi (tasarım: sol altta soluk halka + düğme): dokunmatikte, kumanda görünmüyorken; dokununca gerçek kumanda çıkar */
 body.mob.tch68:not(.joy01):not(.pan14) #touch::before{content:"";position:fixed;width:72px;height:72px;border-radius:50%;pointer-events:none;

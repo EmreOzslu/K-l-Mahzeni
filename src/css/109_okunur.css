@@ -19,6 +19,3 @@ body.cb109tri #pst10 .mp i{background:#20b8c8!important;opacity:.9}
 body.cb109deu #pst10 .hp i{background:linear-gradient(180deg,#ff7a2a,#9a3a08)!important}
 /* sık yeniden yazılan HUD düğümleri (JS ölçümü yetişmeden yenilenir): sabit taban, ölçek yok (zoom 1) */
 body.ok109 #xqt small,body.ok109 #xhud2 .xs small{font-size:10px}
-/* dar dikeyde büyüyen bölge satırı sol üst sayaçlara binmesin: yalnız kademe rozeti kalır (hud.py dikey-kucuk) */
-@media (max-width:400px) and (orientation:portrait){body.ok109.mob #ml17 .z17,body.ok109.mob #ml17 .r18{display:none}
- body.ok109.mob.port #ml17{right:calc(var(--sr,0px) + 6px)!important}}
