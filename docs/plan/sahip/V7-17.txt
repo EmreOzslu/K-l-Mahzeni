@@ -1,3 +1,0 @@
-dal: claude/kind-hopper-u681qq
-tarih: 2026-12-08
-madde: **NPC konuşma kutusu ve seçenekleri zarif:** konuşan adı, okunur boy (Cinzel korunur, boy büyür), satır uzunluğu sınırı, seçenekler dikey liste ve geniş hedef, alt güvenli alanda; tasarım diline uygun
