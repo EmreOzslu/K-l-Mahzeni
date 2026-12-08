@@ -1,0 +1,3 @@
+dal: ccr-c0d161d3-cnfx3e
+tarih: 2026-12-08
+madde: **Pop-up ve diyalog sadeleştirme:** NPC konuşmaları büyük fontta değil; vurgu renkleri sanat tarzına uygun etiket paletiyle; göz yoran pop-uplar azalır; mobilde yazılar küçülür, oyun alanı rahatlar
