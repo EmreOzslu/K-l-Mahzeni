@@ -1,3 +1,0 @@
-dal: ccr-c0d161d3-cnfx3e
-tarih: 2026-12-08
-madde: **NPC yan yatma ve kaybolma:** NPC'ler yana yatmış duruyor ya da ortadan kayboluyor
