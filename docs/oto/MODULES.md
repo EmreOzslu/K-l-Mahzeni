@@ -340,3 +340,4 @@
 | `x/122_mesaj.js` | x122 · V3-13 · Hızlı mesaj çarkı: Buraya · Yardım · İksirim yok · Patron | 6 |
 | `x/123_kure.js` | 123 · Küre ipucu tablosu (V7-05, V2-03) | 0 |
 | `x/124_surum.js` | 124 · Yeni sürüm bildirimi (V5-19) | 1 |
+| `x/125_klip.js` | V1-02 · Rig eşleme köprüsü: tools/retarget.py ile türetilmiş klip (assets/anim/*.json) oyuncunun rig'inde | 1 |
