@@ -54,3 +54,5 @@ body.tch68:not(.mob) #f2{left:410px!important}body.tch68:not(.mob) #f3{left:486p
 /* mobil panel: ekrana sığar, içerik kayar, başlık sabit */
 body.mob #panel{overflow-y:auto;overscroll-behavior:contain}
 body.mob #panel .ph{position:sticky;top:0;z-index:3;background:var(--panel)}
+/* dikey dokunmatik: panel ekrana sığar (içerik uzunsa yukarı taşmak yerine kayar; başlık sticky) */
+body.tch68.port #panel,body.mob.port #panel{top:env(safe-area-inset-top,0px)!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain}

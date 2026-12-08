@@ -2071,6 +2071,8 @@ body.tch68:not(.mob) #f2{left:410px!important}body.tch68:not(.mob) #f3{left:486p
 /* mobil panel: ekrana sığar, içerik kayar, başlık sabit */
 body.mob #panel{overflow-y:auto;overscroll-behavior:contain}
 body.mob #panel .ph{position:sticky;top:0;z-index:3;background:var(--panel)}
+/* dikey dokunmatik: panel ekrana sığar (içerik uzunsa yukarı taşmak yerine kayar; başlık sticky) */
+body.tch68.port #panel,body.mob.port #panel{top:env(safe-area-inset-top,0px)!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain}
 
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
