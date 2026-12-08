@@ -1,0 +1,3 @@
+dal: claude/fabrika-v7-19
+tarih: 2026-12-08
+modül: src/js/x/129_kisa.js
