@@ -1,6 +1,13 @@
-# Stüdyo birimleri · 8 sorumlu (kalıcı ajan düzeni)
+# Stüdyo birimleri · 8 alan, 3 uzman ajan
 
-Bu sayfa `AGENTS.md`'deki birim tablosunun ayrıntısıdır. Bir iş gelince önce **hangi birimin** olduğunu bul, o birimin alanında ve kurallarıyla çalış; alan dışına çıkan değişikliği "devir" satırındaki birime bırak (aynı oturum ikisini de yapabilir, ama kabul ölçütleri ayrı ayrı sağlanır).
+| Alan | Kim yürütür |
+|---|---|
+| 1 Çekirdek ve performans · 8 QA ve yayın | `teknik` ajanı (`.claude/agents/teknik.md`) |
+| 3 Dünya · 5 Görsel ve karakter · 6 Ses | `gorsel` ajanı |
+| 7 Mobil, HUD ve araçlar | `arayuz` ajanı |
+| 2 Dövüş ve ilerleme · 4 Anlatı | ana oturum |
+
+Ekip düzeni: `docs/AGENT_QUICK.md` §5. Bir iş gelince önce **hangi birimin** olduğunu bul, o birimin alanında ve kurallarıyla çalış; alan dışına çıkan değişikliği "devir" satırındaki birime bırak (aynı oturum ikisini de yapabilir, ama kabul ölçütleri ayrı ayrı sağlanır).
 Ortak akış her birimde aynıdır: `tools/sync.sh` → `plan.py al` → kodla → birim kapıları → `tools/ship.sh "…" --perf` → `plan.py bitir`. Toplu denetim: `python3 tools/studyo.py` (her birimin kapısını sırayla çalıştırır, özet `docs/oto/STUDYO.md`).
 
 ## Kırmızı çizgiler (bütün birimler; esnetilmez)

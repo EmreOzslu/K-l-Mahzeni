@@ -33,7 +33,17 @@ Referans: `docs/tasarim/` (Stitch ekranları `png/`, belirteçler `k_l_mahzeni_t
 pirinç `--brs0 #8C734B` `--brs1 #B89B6A` `--brs2 #D4BA8A` · kül-kahve yüzey `#171412`, kenar `--line #3D3731` · kısık turkuaz yalnız mühür/ruh/alt başlık `#6B9494`/`--tq2` · kor kırmızı `--emb1`.
 Başlık Cinzel, gövde Inter/Alegreya Sans; köşe 2–3 px; neon, kalın gölge, sert kırmızı kenar yok. Mobil HUD sade, öğeler üst üste binmez. Yalnız transform/opacity animasyonu.
 
-## 5 · Sık kancalar
+## 5 · Ekip (ana oturum yöneticidir)
+Ana oturum işi böler, uzmanı çağırır, raporu doğrular ve **tek başına** `ship.sh` ile gönderir. Uzman commit atmaz; 8 satırlık rapor döner (Yapılan · Dosyalar · Kapılar · Önce/sonra · Doğrulanmayan · Devir). Kalite kontrol ajan değil, `ship.sh` kapılarıdır.
+| İş | Ajan |
+|---|---|
+| FPS, kare döngüsü, kanca çakışması, derleme, CI, Android | `teknik` |
+| Model, beden, animasyon, tutuş/postür, doku, efekt, kale/zindan görünüşü | `gorsel` |
+| HUD, panel, menü, mobil/kumanda/Safari, yazı tipi | `arayuz` |
+| Kod nerede? (ucuz) · Ne tutar, hangi model? | `bulucu` · `ekonomi` |
+Oyun tasarımı, anlatı, ses, çeviri: ana oturum (BIRIMLER §2, §4, §6). Küçük iş (tek dosya, < 20 satır) uzmana verilmez.
+
+## 6 · Sık kancalar
 | İş | Nasıl |
 |---|---|
 | Her kare | `XTICK.push(dt=>…)` (13_content sonrası) · çizim öncesi `render` sarmalayıcısı |
@@ -46,19 +56,19 @@ Başlık Cinzel, gövde Inter/Alegreya Sans; köşe 2–3 px; neon, kalın gölg
 | Çeviri | `LANG12==='en'` · yardımcı `T16(tr,en)` |
 | Test | Playwright: `window.__ev("kod")`; localStorage `km_ver_seen`, `km_s1_seen=1`; yeni karakter `#bNew → #cName → #cGo` |
 
-## 6 · Belge haritası (yalnız gerekince)
+## 7 · Belge haritası (yalnız gerekince)
 | Yer | Ne | Nasıl |
 |---|---|---|
 | `docs/plan/` | **Tek iş listesi** V1–V7 + 5 faz sırası (`README.md` başı) | `plan.py durum / siradaki / bak KOD` |
 | `docs/PLAN.md` | FPS durumu, Emre'nin açık hata tablosu, bekleyen kararlar | `kx.py plan` |
 | `docs/tasarim/` | HUD/panel tasarım referansı | ilgili PNG'ye bak |
 | `docs/fikir/` | yaşayan standartlar: BEDEN_ANAYASA, ISIMLER, HIKAYE_KUYU, DOVUS_POSE, DOKU_PAKET, ARAC_KAYNAKLARI (bedava varlıklar), ATOLYE, STUDYO, GITHUB_ADAYLAR | `grep -n` |
-| `docs/studyo/BIRIMLER.md` | 8 birim, sorumlu dosyalar, kapılar | gerekirse |
+| `docs/studyo/BIRIMLER.md` | 8 alanın dosya sahipliği ve kapıları (uzman ajanlar buradan okur) | gerekirse |
 | `docs/oto/` | araç çıktısı (CHANGELOG, BEDEN, MODULES, HOOKS…); `EKONOMI.md` kota kalibrasyonu | araçlar üretir |
 | `docs/arsiv/` | eski: HANDOFF (mimari geçmişi), PROMPTS60 (eski R/K/H görev kodları, `kx.py pk/t`), PLAN_TARIHCE, eski fikirler | okunmaz; gerekirse `grep -n` |
 Yeni belge yalnız bu klasörlere; kök dizine ve `docs/` köküne dosya açma, ikinci yapılacak listesi açma.
 
-## 7 · Token ve model ekonomisi
+## 8 · Token ve model ekonomisi
 - Satırlar çok uzun: `Read`/`cat`/düz `grep`'i `src/js`'e uygulama → `kx.py`. `index.html`, gömülü veri modülleri, `docs/arsiv`, `CHANGELOG` okunmaz.
 - Ekran görüntüsü yalnız görsel işte, ölçek 1, aynı görüntüyü tekrar okuma. QA çıktısını ship.sh özetler.
 - Model: planı Opus, uygulamayı Sonnet, çeviri/belge/ship Haiku. Her faz yeni oturumda. Tahmin için `ekonomi` ajanı; gerçek harcamayı `docs/oto/EKONOMI.md`'ye satır yaz.
