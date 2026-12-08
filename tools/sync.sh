@@ -13,13 +13,13 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
 if ! git merge -q --no-edit origin/main >/dev/null 2>&1; then
   C=$(git diff --name-only --diff-filter=U)
   [ -z "$C" ] && { echo "✘ birleştirme başarısız (çakışma dışı bir sebep): git merge origin/main çıktısına bak"; git merge --abort 2>/dev/null || true; exit 1; }
-  BAD=$(echo "$C" | grep -vE '^(index\.html|editor/index\.html|docs/oto/CHANGELOG\.md)$' || true)
+  BAD=$(echo "$C" | grep -vE '^(index\.html|editor/index\.html|docs/oto/(CHANGELOG|HOOKS|MODULES)\.md)$' || true)
   if [ -n "$BAD" ]; then echo "✘ kaynakta çakışma, elle çöz (sonra tools/sync.sh tekrar):"; echo "$BAD"; exit 1; fi
   git checkout --ours -- $C
   git add -- $C
 fi
-python3 tools/build.py >/dev/null
-git add -A -- index.html editor docs/oto/CHANGELOG.md
+python3 tools/build.py >/dev/null; python3 tools/hooks.py >/dev/null 2>&1 || true
+git add -A -- index.html editor docs/oto/CHANGELOG.md docs/oto/HOOKS.md docs/oto/MODULES.md
 if [ -f "$(git rev-parse --git-dir)/MERGE_HEAD" ]; then git commit -q --no-edit
 elif ! git diff --cached --quiet; then git commit -q -m "main ile birleştirme sonrası yeniden derleme"; fi
 echo "↻ origin/main alındı, yeniden derlendi"

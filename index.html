@@ -2681,11 +2681,11 @@ body.mob.land:has(#dlg.on) #ctx{translate:0 -48px}
 body.port.mob #lootlog{top:calc(var(--st,0px) + 330px)!important;bottom:auto!important}
 
 /* V7-18 · ilk adım hapı + yeni oyuncu kasabasında kalabalığı gizle */
-#ilk127{position:fixed;left:50%;top:calc(var(--st,0px) + 6px);transform:translateX(-50%);z-index:30;display:none;align-items:center;padding:3px 12px;background:#171412;border:1px solid var(--brs1,#B89B6A);border-radius:3px;pointer-events:none;white-space:nowrap;max-width:50vw;overflow:hidden;text-overflow:ellipsis}
-#ilk127.on{display:flex}
-#ilk127 b{font:700 13px var(--ft76,'KMCinzel'),serif;color:var(--brs2,#D4BA8A);letter-spacing:.04em}
-body.ilk127 #gl14,body.ilk127 #xqt,body.ilk127 #xhud .xtut,body.ilk127 #tut25{display:none!important}
-#labels .lbl.h127{opacity:0!important}
+#ilk128{position:fixed;left:50%;top:calc(var(--st,0px) + 6px);transform:translateX(-50%);z-index:30;display:none;align-items:center;padding:3px 12px;background:#171412;border:1px solid var(--brs1,#B89B6A);border-radius:3px;pointer-events:none;white-space:nowrap;max-width:50vw;overflow:hidden;text-overflow:ellipsis}
+#ilk128.on{display:flex}
+#ilk128 b{font:700 13px var(--ft76,'KMCinzel'),serif;color:var(--brs2,#D4BA8A);letter-spacing:.04em}
+body.ilk128 #gl14,body.ilk128 #xqt,body.ilk128 #xhud .xtut,body.ilk128 #tut25{display:none!important}
+#labels .lbl.h128{opacity:0!important}
 
 </style>
 </head>
@@ -31026,30 +31026,49 @@ if(typeof EN12D!=='undefined')Object.assign(EN12D.ui,{
  "İlah yolu · seviye 100'de açılır":'Path of the Gods · unlocks at level 100','Ateş Bilgesi':'Fire Sage','Buz Kalesi':'Ice Bastion','Savaş Ritmi':'War Rhythm','Kan Vahşeti':'Blood Frenzy','Fırtına Örtüsü':'Storm Veil',
  'Kalede beklenir':'Awaits in the keep','Meydan':'Square','Bir eşyaya tıkla':'Click an item','Bir eşyaya tıkla.':'Click an item.'});
 
+/* ===== 127 · Girdi katmanı: diyalog / seçim / modal / panel açıkken dövüş tuşları girdiyi bırakır (body.km-odak) ===== */
+const OD127={on:0,t:0};
+function odak127(){const on=!!((typeof DLG!=='undefined'&&DLG.on)||PANEL||document.querySelector('#rcO:not(.hide),#boonO:not(.hide),.modal'));
+ if(on!==!!OD127.on){OD127.on=on?1:0;document.body.classList.toggle('km-odak',on);}}
+{const st=document.createElement('style');st.textContent=`
+#s0,#s1,#s2,#s3,#s4,#sR,#sT,#f0,#f1,#f2,#f3,#oH,#oM,#ofk5,#sabar,#bSk,#bPas,#bInv,#ctx{transition:opacity .18s ease}
+body.km-odak #s0,body.km-odak #s1,body.km-odak #s2,body.km-odak #s3,body.km-odak #s4,body.km-odak #sR,body.km-odak #sT,body.km-odak #f0,body.km-odak #f1,body.km-odak #f2,body.km-odak #f3,body.km-odak #oH,body.km-odak #oM,body.km-odak #ofk5,body.km-odak #sabar{opacity:.22!important;pointer-events:none!important}
+body.km-odak #ctx{opacity:0!important;pointer-events:none!important}
+body.tch68.km-odak #joy{opacity:.35}`;document.head.appendChild(st);}
+{const _dn=dlgNext;dlgNext=function(){const r=_dn.apply(this,arguments);odak127();return r;};}
+{const _m=modal;modal=function(){const r=_m.apply(this,arguments);odak127();return r;};}
+{const _mc=modalClose;modalClose=function(){const r=_mc.apply(this,arguments);odak127();return r;};}
+{const _op=openPanel;openPanel=function(){const r=_op.apply(this,arguments);odak127();return r;};}
+{const _cp=closePanel;closePanel=function(){const r=_cp.apply(this,arguments);odak127();return r;};}
+/* dokunma: katman açıkken sağ yarıdaki dokunuş saldırıya gitmez */
+addEventListener('pointerdown',e=>{if(!OD127.on||e.pointerType==='mouse')return;const t=e.target;if(t&&t.id==='touch'&&e.clientX>=innerWidth*.4){e.stopImmediatePropagation();}},true);
+/* güvenlik ağı: başka yoldan açılan/kapanan katmanlar (0,25 sn'de bir okuma; yazma yalnız durum değişince) */
+XTICK.push(dt=>{OD127.t-=dt;if(OD127.t>0)return;OD127.t=.25;odak127();});
+
 /* V7-18 · yeni oyuncu kasabada: tek yönlendirme ("Sıradaki adım" hapı); kalabalık duyurular ilk inişe kadar susar */
 {
-const RX127=/sezon kural|Mahzene inmek için|9fe07a/;
-const _m127=msg;msg=function(h){try{if(document.body.classList.contains('ilk127')&&typeof h==='string'&&RX127.test(h))return;}catch(e){}return _m127.apply(this,arguments);};
-let on127=false,txt127='',el127=null,wp127=null;
-function yeni127(){return MODE==='play'&&P&&Z===TOWN&&(P.maxFloor||1)<=1;}
-let hid127=[];
-function lbl127(){const r=el127.getBoundingClientRect();if(r.width<2)return;const nh=[];const ls=document.querySelectorAll('#labels .lbl');
-for(let i=0;i<ls.length;i++){const q=ls[i].getBoundingClientRect();const hit=q.width>0&&q.right>r.left-4&&q.left<r.right+4&&q.bottom>r.top-4&&q.top<r.bottom+4;if(hit){nh.push(ls[i]);if(!ls[i].classList.contains('h127'))ls[i].classList.add('h127');}}
-for(let i=0;i<hid127.length;i++)if(nh.indexOf(hid127[i])<0)hid127[i].classList.remove('h127');hid127=nh;}
-function tick127(){try{
-const y=yeni127();
-if(y!==on127){on127=y;document.body.classList.toggle('ilk127',y);}
-if(!y){if(el127&&el127.classList.contains('on')){el127.classList.remove('on');for(let i=0;i<hid127.length;i++)hid127[i].classList.remove('h127');hid127=[];}return;}
-if(!el127){el127=document.createElement('div');el127.id='ilk127';el127.setAttribute('aria-hidden','true');document.body.appendChild(el127);}
-if(!wp127||wp127.z!==Z)wp127={z:Z,w:Z.inter&&Z.inter.find(i=>i.kind==='wp')};
-const wg127=wp127.w;if(!wg127){el127.classList.remove('on');return;}
-const d=Math.round(Math.hypot(P.x-wg127.x,P.z-wg127.z));
+const RX128=/sezon kural|Mahzene inmek için|9fe07a/;
+const _m128=msg;msg=function(h){try{if(document.body.classList.contains('ilk128')&&typeof h==='string'&&RX128.test(h))return;}catch(e){}return _m128.apply(this,arguments);};
+let on128=false,txt128='',el128=null,wp128=null;
+function yeni128(){return MODE==='play'&&P&&Z===TOWN&&(P.maxFloor||1)<=1;}
+let hid128=[];
+function lbl128(){const r=el128.getBoundingClientRect();if(r.width<2)return;const nh=[];const ls=document.querySelectorAll('#labels .lbl');
+for(let i=0;i<ls.length;i++){const q=ls[i].getBoundingClientRect();const hit=q.width>0&&q.right>r.left-4&&q.left<r.right+4&&q.bottom>r.top-4&&q.top<r.bottom+4;if(hit){nh.push(ls[i]);if(!ls[i].classList.contains('h128'))ls[i].classList.add('h128');}}
+for(let i=0;i<hid128.length;i++)if(nh.indexOf(hid128[i])<0)hid128[i].classList.remove('h128');hid128=nh;}
+function tick128(){try{
+const y=yeni128();
+if(y!==on128){on128=y;document.body.classList.toggle('ilk128',y);}
+if(!y){if(el128&&el128.classList.contains('on')){el128.classList.remove('on');for(let i=0;i<hid128.length;i++)hid128[i].classList.remove('h128');hid128=[];}return;}
+if(!el128){el128=document.createElement('div');el128.id='ilk128';el128.setAttribute('aria-hidden','true');document.body.appendChild(el128);}
+if(!wp128||wp128.z!==Z)wp128={z:Z,w:Z.inter&&Z.inter.find(i=>i.kind==='wp')};
+const wg128=wp128.w;if(!wg128){el128.classList.remove('on');return;}
+const d=Math.round(Math.hypot(P.x-wg128.x,P.z-wg128.z));
 const s=d<=4?T16('Geçit Taşı\'na dokun','Touch the Waystone'):T16('Geçit Taşı\'na git · '+d+' m','Go to Waystone · '+d+' m');
-if(s!==txt127){txt127=s;el127.innerHTML='<b>'+s+'</b>';}
-if(!el127.classList.contains('on'))el127.classList.add('on');
-lbl127();
+if(s!==txt128){txt128=s;el128.innerHTML='<b>'+s+'</b>';}
+if(!el128.classList.contains('on'))el128.classList.add('on');
+lbl128();
 }catch(e){}}
-setInterval(tick127,400);
+setInterval(tick128,400);
 }
 
 })();

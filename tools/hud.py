@@ -51,10 +51,10 @@ async def run(p,port,name,w,h,mob,ua):
     await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
     await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
     res={}
-    SC=[('kasaba',None,None),('zindan',"(()=>{enterFloor(2,55);return 1})()",None)]
+    SC=[('kasaba',None,None),('zindan',"(()=>{enterFloor(2,55);return 1})()",None),('konusma',"(()=>{say('Test',['a','b','c','d','e','f','g','h','i','j']);return 1})()",None)]
     if name=='donus': SC=[('zindan',"(()=>{enterFloor(2,55);return 1})()",None),('dikey',None,(h,w)),('geri-yatay',None,(w,h))]
     for sc,code,vp in SC:
-        if code: await ev(code); await pg.wait_for_timeout(4000); await ev(clean)
+        if code: await ev(code); await pg.wait_for_timeout(1500 if sc=='konusma' else 4000); await ev(clean if sc!='konusma' else '1')
         if vp: await pg.set_viewport_size({'width':vp[0],'height':vp[1]}); await pg.wait_for_timeout(2500); await ev(clean)
         cw,ch=vp or (w,h)
         sets=[]
@@ -64,7 +64,7 @@ async def run(p,port,name,w,h,mob,ua):
             for i in range(len(boxes)):
                 for j in range(i+1,len(boxes)):
                     k,ix,iy=inter(boxes[i],boxes[j])
-                    if k and frozenset((boxes[i]['n'],boxes[j]['n'])) not in OK: cur[f"{boxes[i]['n']}×{boxes[j]['n']}"]=f"({ix}x{iy})"
+                    if k and frozenset((boxes[i]['n'],boxes[j]['n'])) not in OK and not (sc=='konusma' and 'none' in (boxes[i]['pe'],boxes[j]['pe'])): cur[f"{boxes[i]['n']}×{boxes[j]['n']}"]=f"({ix}x{iy})"
             sets.append(cur)
         keep=set(sets[0])&set(sets[1])&set(sets[2]); ov=[f"{k} {sets[2][k]}" for k in sorted(keep)]
         gec=sorted((set(sets[0])|set(sets[1])|set(sets[2]))-keep)
