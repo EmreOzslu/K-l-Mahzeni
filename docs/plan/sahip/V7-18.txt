@@ -1,3 +1,0 @@
-dal: claude/admiring-albattani-c9ado6
-tarih: 2026-12-08
-madde: **İlk açılış sadeleştirme ("ne yapacağım?"):** yeni oyuncu ilk 3 dakikada tek net hedef görür; aynı anda en çok bir ipucu/hedef metni; tanıtım, günlük hedef, görev takibi, sezon ve haftalık duyuruları ilk inişe kadar susar ya da tek satıra iner
