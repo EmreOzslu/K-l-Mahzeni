@@ -8539,7 +8539,7 @@ const TREE=genTree();
 /* ================= MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi ================= */
 let SLOW=0;function slowmo(t){SLOW=Math.max(SLOW,t);}
 let Z=null,TOWN=null,DZ=null,P=null,ST={},T=0;
-const SET={q:'auto',sound:true,hideNormal:false,pick:1,pdWin:.25};
+const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
@@ -10391,13 +10391,14 @@ function setHTML(){return`<div class="list">
  <div class="li"><span>Kumanda titreşimi</span><button class="btn sm" data-set="rumble">${SET.rumble===false?'Kapalı':'Açık'}</button></div>
  <div class="li"><span>Arayüz düzeni</span><div class="row">${[['auto','Otomatik'],['bar','Klasik bar'],['touch','Dokunmatik']].map(([k,n])=>`<button class="btn sm${(SET.hud||'auto')===k?' pri':''}" data-set="hud:${k}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Arayüz boyutu</span><div class="row">${[['.82','Küçük'],['1','Orta'],['1.15','Büyük']].map(([k,n])=>`<button class="btn sm${String(SET.hudS||1)===k?' pri':''}" data-set="hudS:${k}">${n}</button>`).join('')}</div></div>
+ <div class="li"><span>${T16('Hazır animasyon','Motion clips')} <small style="color:var(--dim)">${T16('Şövalye yürü/koş/bekle için hazır klip; kapalıysa prosedürel','Prebuilt clips for Knight walk/run/idle; off = procedural')}</small></span><button class="btn sm" data-set="klip">${SET.klip===false?T16('Kapalı','Off'):T16('Açık','On')}</button></div>
  <div class="li"><span>Ekran sarsıntısı</span><button class="btn sm" data-set="shake">${SET.shake===false?'Kapalı':'Açık'}</button></div>
  <div class="li"><span>Karakter · slot ${SLOT+1}/16</span><button class="btn sm" data-set="slots">Karakter değiştir</button></div><div class="li" style="flex-wrap:wrap"><span>Kayıt kodu</span><div class="row"><button class="btn sm" data-set="exp">Dışa aktar</button><button class="btn sm" data-set="imp">İçe aktar</button></div><textarea id="saveTx" style="width:100%;min-height:60px;background:#100a06;color:#eadfc8;border:1px solid #4a3a26;border-radius:6px;font:11px monospace" placeholder="Kayıt kodu"></textarea></div>
  <div class="li"><span>Otomatik toplama</span><div class="row">${['Kapalı','Büyülü+','Hepsi','Sadece daha iyiler'].map((n,i)=>`<button class="btn sm${SET.pick===i?' pri':''}" data-set="pick:${i}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Kaydı sil ve baştan başla</span><button class="btn sm" data-set="reset" style="${RESET2?'border-color:#f44;color:#f88':''}">${RESET2?'Emin misin? Tekrar dokun':'Sil'}</button></div>
  <div class="li" style="display:block;color:var(--dim);font-size:12.5px">DualShock 4 (Diablo IV düzeni): sol çubuk hareket · sağ çubuk nişan · ✕ temel vuruş/etkileşim · □ ana beceri · △ beceri 2 · R1 beceri 3 · R2 beceri 4 · ○ takla/inme · L1 can iksiri · L2 mana iksiri · ↓ portal · → binek · ← beceriler · ↑ etkileşim · Options çanta · Share menü çekmecesi · Start ayarlar · L3 etiket filtresi · R3 yakınlaştır · menüde yön tuşları + ✕, ○ kapat.<br>Sesler: ElevenLabs ile üretilmiş efektler + Kenney (CC0) Impact, RPG ve Sci-Fi ses paketleri.<br>Klavye: WASD hareket · Space/fare temel beceri · 1–4 beceriler · Shift takla · Q/E iksir · F etkileşim · T portal · I çanta · K beceriler · P gelişim. Fare imleci nişan alır; dokunmatikte en yakın düşmana kendiliğinden nişan alınır.</div></div>`;}
 function bindSet(B){B.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.set.split(':');
- if(k==='rumble'){SET.rumble=SET.rumble===false;if(SET.rumble)rumble(.8,.8,200);}else if(k==='filt')SET.filt=+v;else if(k==='hud'){SET.hud=v;setTimeout(hudLayout,0);}else if(k==='hudS'){SET.hudS=+v;setTimeout(hudLayout,0);}else if(k==='shake')SET.shake=SET.shake===false;
+ if(k==='rumble'){SET.rumble=SET.rumble===false;if(SET.rumble)rumble(.8,.8,200);}else if(k==='filt')SET.filt=+v;else if(k==='hud'){SET.hud=v;setTimeout(hudLayout,0);}else if(k==='hudS'){SET.hudS=+v;setTimeout(hudLayout,0);}else if(k==='shake')SET.shake=SET.shake===false;else if(k==='klip')SET.klip=SET.klip===false;
  else if(k==='slots'){save();closePanel();MODE='title';$('#hud').classList.add('hide');showTitle();showSlots();return;}
  else if(k==='exp'){save();try{$('#saveTx').value=btoa(unescape(encodeURIComponent(localStorage.getItem(SAVEK)||'')));msg('Kod hazır, kopyala');}catch(e){msg('Dışa aktarılamadı');}return;}
  else if(k==='imp'){try{const s=decodeURIComponent(escape(atob($('#saveTx').value.trim())));JSON.parse(s);localStorage.setItem(SAVEK,s);location.reload();}catch(e){msg('Kod geçersiz');}return;}
