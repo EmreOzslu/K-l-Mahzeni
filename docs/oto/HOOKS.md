@@ -58,7 +58,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `yolInfo18` | 99zzzzzz_yol18.js | 112_yolipucu.js | — |
 
 ## ON olay dinleyicileri
-Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzzzzz_on.js). Öncelik büyük olan önce çalışır.
+Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekirdek/99zzzzzz_on.js). Öncelik büyük olan önce çalışır.
 
 | Olay | Dinleyiciler (öncelik sırasıyla) |
 |---|---|

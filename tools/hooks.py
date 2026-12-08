@@ -35,7 +35,7 @@ if over:
         out.append(f'| `{n}` | {defs.get(n, "?")} | {", ".join(over[n])} | {", ".join(lost) or "—"} |')
     out.append('')
 if ons:
-    out += ['## ON olay dinleyicileri', 'Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/99zzzzzz_on.js). Öncelik büyük olan önce çalışır.', '', '| Olay | Dinleyiciler (öncelik sırasıyla) |', '|---|---|']
+    out += ['## ON olay dinleyicileri', 'Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekirdek/99zzzzzz_on.js). Öncelik büyük olan önce çalışır.', '', '| Olay | Dinleyiciler (öncelik sırasıyla) |', '|---|---|']
     for ev in sorted(ons):
         L = sorted(ons[ev], key=lambda x: -x[0])
         out.append(f'| `{ev}` | {" → ".join(f"{i} ({p:g}, {n.replace(chr(46)+chr(106)+chr(115), chr(32)).strip()})" for p, i, n in L)} |')

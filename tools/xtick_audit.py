@@ -36,7 +36,7 @@ def bodies(src):
         i = k
 
 rows = []
-for f in sorted(glob.glob(os.path.join(ROOT, 'src/js/*.js'))):
+for f in sorted((p for p in glob.glob(os.path.join(ROOT, 'src/js/**/*.js'), recursive=True) if '/x/' not in p), key=os.path.basename):
     if SKIP.search(f): continue
     src = open(f, encoding='utf-8').read()
     for pos, b in bodies(src):

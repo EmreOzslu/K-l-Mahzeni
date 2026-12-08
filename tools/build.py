@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kül Mahzeni derleyicisi.
 
-src/js/NN_*.js modüllerini ada göre sıralı birleştirir, src/style.css ile
+src/js/<alan>/NN_*.js modüllerini ada göre sıralı birleştirir, src/style.css ile
 src/template.html içine yerleştirir, three.js r147 betiklerini vendor/ klasöründen
 satır içine gömer ve depo kökündeki index.html'i (çevrimdışı tek dosya) üretir.
 
@@ -88,8 +88,8 @@ def build(single=False):
 def changelog():
     """docs/oto/CHANGELOG.md'yi oyun içi sürüm notlarından (27_v103.js) üretir: tek kaynak."""
     import html as H
-    src = read(os.path.join(SRC, 'js', '27_v103.js'))
-    out = ['# Sürüm Notları', '', 'Bu dosya `tools/build.py` tarafından `src/js/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.', '']
+    src = read(srcmap.find(ROOT, '27_v103.js'))
+    out = ['# Sürüm Notları', '', 'Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyun içi notlardan üretilir; elle düzenleme. Daha eskisi git geçmişinde.', '']
     for t, ul in re.findall(r'<div class="s">(.*?)</div>\s*<ul>(.*?)</ul>', src, re.S):
         out += ['## ' + H.unescape(re.sub('<[^>]+>', '', t)).strip(), '']
         for li in re.findall(r'<li>(.*?)</li>', ul, re.S):
@@ -185,7 +185,7 @@ ED_OUT = os.path.join(ROOT, 'editor')
 def editor_data():
     """Atölye sayfası için sınıf ve bölüm adları (oyun kaynağından; elle liste tutulmaz)."""
     import json
-    d = read(os.path.join(SRC, 'js', '02b_data.js'))
+    d = read(srcmap.find(ROOT, '02b_data.js'))
     i = d.index('const CLASSES=')
     cls = dict(re.findall(r"[{,\s](\w+):\{n:'([^']+)',res:", d[i:i + 20000]))
     alls = '\n'.join(read(f) for f in modules() if os.path.basename(f) not in AUDIO_MODULES)

@@ -8,6 +8,7 @@ Kullanım: python3 tools/studyo.py [--tam] [--ayrinti]"""
 import os, re, sys, glob, subprocess, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda *p: os.path.join(ROOT, *p)
+import srcmap
 GOMULU = re.compile(r'/(01b|01c|03b|09a|49z|58|59|59b)_')
 # varsayılan olarak emoji gösterilen BMP karakterleri (Unicode Emoji_Presentation) + 1F000–1FAFF
 EMO_BMP = set('⌚⌛⏩⏪⏫⏬⏰⏳◽◾☔☕♈♉♊♋♌♍♎♏♐♑♒♓♿⚓⚡⚪⚫⚽⚾⛄⛅⛎⛔⛪⛲⛳⛵⛺⛽✅✊✋✨❌❎❓❔❕❗➕➖➗➰➿⬛⬜⭐⭕')
@@ -17,11 +18,11 @@ def oku(p):
     with open(p, encoding='utf-8') as f: return f.read()
 
 def js_dosyalari():
-    L = sorted(glob.glob(J('src/js/*.js'))) + sorted(glob.glob(J('src/js/x/*.js')))
+    L = srcmap.js_modules(ROOT)
     return [p for p in L if not GOMULU.search(p.replace(os.sep, '/'))]
 
 def kgmap():
-    s = oku(J('src/js/44_icons.js'))
+    s = oku(srcmap.find(ROOT, '44_icons.js'))
     m = re.search(r'const KGMAP=\{(.*?)\};', s, re.S)
     return set(re.findall(r"'([^']+)':", m.group(1))) if m else set()
 
@@ -42,7 +43,7 @@ def emoji_sizinti():
 def zamanlayici():
     """x/ modüllerinde açılıp hiç kapatılmayan setInterval / requestAnimationFrame döngüsü (bilgi; kalıcı döngü bilinçliyse yorumla belirt)."""
     out = []
-    for p in sorted(glob.glob(J('src/js/x/*.js'))):
+    for p in sorted(glob.glob(J('src/js/x/**/*.js'), recursive=True)):
         s = oku(p); n = len(re.findall(r'\bsetInterval\(', s)); c = len(re.findall(r'\bclearInterval\(', s))
         if n > c + 1: out.append((os.path.basename(p), n, c))
     return out
@@ -54,7 +55,7 @@ def duzen():
     bad = []
     for ln in yeni.splitlines():
         st, _, f = ln.partition('\t')
-        if st == 'A' and re.match(r'src/js/99zzzz', f): bad.append('yeni 99zzzz… dosyası: ' + f)
+        if st == 'A' and re.match(r'src/js/(\w+/)?99zzzz', f): bad.append('yeni 99zzzz… dosyası: ' + f)
         if f == 'src/style.css' and st == 'M': bad.append('style.css değişti (yeni stil src/css/NN_ad.css)')
     return bad
 
