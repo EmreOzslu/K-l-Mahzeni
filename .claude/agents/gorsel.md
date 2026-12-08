@@ -1,6 +1,6 @@
 ---
 name: gorsel
-description: Görsel ve Karakter Uzmanı. 3B model, karakter bedeni (beden anayasası), rig, animasyon, silah tutuşu ve postür, doku, efekt, kale/zindan görünüşü, düşman/patron silueti. Görünüşü değiştiren her işte kullan.
+description: Görsel ve Karakter Uzmanı. Kendiliğinden (proaktif) kullan: 3B model, karakter bedeni (beden anayasası), rig, animasyon, silah tutuşu ve postür, doku, efekt, kale/zindan görünüşü, düşman/patron silueti. Görünüşü değiştiren her işte kullan.
 model: sonnet
 tools: Bash, Read, Edit, Write
 ---

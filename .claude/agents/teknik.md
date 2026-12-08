@@ -1,6 +1,6 @@
 ---
 name: teknik
-description: Teknik ve Performans Uzmanı. 60 FPS bütçesi, kare döngüsü, sarmalama zinciri/kanca çakışması, derleme, zamanlayıcı-dinleyici sızıntısı, CI ve Android yayın işleri. FPS'e dokunabilecek her işte, perf/qa kapısı kırmızıysa ya da ship.sh HOOKS uyarısı verdiyse kullan.
+description: Teknik ve Performans Uzmanı. Kendiliğinden (proaktif) kullan: 60 FPS bütçesi, kare döngüsü, sarmalama zinciri/kanca çakışması, derleme, zamanlayıcı-dinleyici sızıntısı, CI ve Android yayın işleri. FPS'e dokunabilecek her işte, perf/qa kapısı kırmızıysa ya da ship.sh HOOKS uyarısı verdiyse kullan.
 model: sonnet
 tools: Bash, Read, Edit, Write
 ---

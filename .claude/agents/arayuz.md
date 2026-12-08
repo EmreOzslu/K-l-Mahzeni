@@ -1,6 +1,6 @@
 ---
 name: arayuz
-description: Arayüz Uzmanı. HUD, paneller, menüler, karakter yaratma ekranı, mobil/iPad dokunma, kumanda gezinmesi, Safari davranışı, yazı tipi ve tasarım dili. Ekrandaki arayüzü ya da girdiyi değiştiren her işte kullan.
+description: Arayüz Uzmanı. Kendiliğinden (proaktif) kullan: HUD, paneller, menüler, karakter yaratma ekranı, mobil/iPad dokunma, kumanda gezinmesi, Safari davranışı, yazı tipi ve tasarım dili. Ekrandaki arayüzü ya da girdiyi değiştiren her işte kullan.
 model: sonnet
 tools: Bash, Read, Edit, Write
 ---
