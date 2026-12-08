@@ -1,3 +1,0 @@
-dal: ccr-c0d161d3-cnfx3e
-tarih: 2026-12-08
-madde: **HOOKS uyarısı: üzerine yazma sarmalayıcıları siliyor mu:** her ship'te ⚠ HOOKS; dropItem/dropCur/dvCard8/proStart10/weaponMesh baştan tanımlanıyor
