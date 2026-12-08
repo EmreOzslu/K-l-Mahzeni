@@ -1,0 +1,3 @@
+dal: ccr-901c33c3-qo932o
+tarih: 2026-12-08
+madde: **HUD/arayüz stabilitesi:** web, Android, Safari ve geniş ekran için üst üste eklenmiş çakışan CSS/yerleşim kuralları tek tutarlı yerleşime indirilir; titreme, zıplama, taşma, üst üste binme ve yeniden boyutlanmada sıçrama giderilir ("patlayıp çatlayacak gibi" şikâyeti)
