@@ -1,3 +1,3 @@
-dal: claude/kind-hopper-u681qq
+dal: claude/admiring-albattani-c9ado6
 tarih: 2026-12-08
-modül: src/js/x/128_odak.js
+modül: src/js/x/128_ilkadim.js

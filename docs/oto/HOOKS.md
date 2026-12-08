@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-317 fonksiyon sarılıyor, toplam 1158 sarmalayıcı.
+318 fonksiyon sarılıyor, toplam 1163 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -112,16 +112,17 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `setWeapon` | 04_rig.js | 6 | 22_assets → 94_grip10 → 99w_cls10 → 99zzz_tex13 → 38_suslem → 72_varlik |
 | `bigMsg` | 16_fun.js | 6 | 34_mobclean → 34_mobclean → 61_v15 → 66_combat3 → 67_okunur → 76_faz1 |
 | `flashFx` | 03_engine.js | 6 | 65_combat2 → 99_vfx10 → 99zzz_a11y12 → 99zzz_fx13 → 99zzzzzz_r4b → 76_faz1 |
+| `updatePad` | 11_pad.js | 6 | 79_input → 99zzz_v12 → 99zzzzzz_fix16 → 99zzzzzz_fix16 → 99zzzzzzzzzzz_net25 → 129_odak |
 | `rcRecv` | 12c_party.js | 5 | 13_content → 18_km2 → 86_net10 → 99zzzzzz_r5k8 → 99zzzzzz_r5k8 |
 | `hud` | 09b_hud.js | 5 | 13_content → 18_km2 → 18_km2 → 76_r1 → 99zz_econ11 |
 | `genDungeon` | 06_world.js | 5 | 24_layouts → 24b_regions → 67_balance → 75_biomes → 46_genis |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
 | `say` | 13_content.js | 5 | 42_vo → 42_vo → 42_vo → 99zzzzzz_r3 → 99zzzzzzzzzzzzzz_intro27 |
+| `dlgNext` | 13_content.js | 5 | 42_vo → 99zzzzzz_r3 → 28_soz → 127_odak → 129_odak |
 | `hudLayout` | 09b_hud.js | 5 | 48_ui2 → 80_mobile → 80_mobile → 87_portrait → 39_arena |
 | `aimTarget` | 07_combat.js | 5 | 56_flow → 60_final → 80_mobile → 99zzz_di15b → 99zzzzzzzz_rot21 |
 | `llPush` | 47_fix.js | 5 | 76_r1 → 80_mobile → 99zzz_di15f → 99zzzzzz_r3 → 68_katman |
 | `drawMap` | 09b_hud.js | 5 | 77_r2 → 99y_nav11 → 99zzzzzzz_mmic16 → 99zzzzzzzzzzzzz_kale21 → 30_son |
-| `updatePad` | 11_pad.js | 5 | 79_input → 99zzz_v12 → 99zzzzzz_fix16 → 99zzzzzz_fix16 → 99zzzzzzzzzzz_net25 |
 | `sfx` | 01_util.js | 5 | 90_flow10 → 99p_sfx10 → 99zzz_snd12 → 99zzzzzz_r2 → 97_studyo |
 | `netBuildRemote` | 12_net.js | 5 | 99zzzzzz_yol18 → 99zzzzzzzzzzz_rk18 → 37_imza → 37_imza → 105_kahraman |
 | `uEffOf` | 07d_extra.js | 4 | 13_content → 15_big → 77_r2 → 99zzzzzzzzzzz_cmb25 |
@@ -133,7 +134,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `salvage` | 09_ui.js | 4 | 15_big → 35_sfxhooks → 45_town3 → 99zzzzzzzzzzz_cmb25 |
 | `propMesh` | 06_world.js | 4 | 22_assets → 95_col10 → 72_varlik → 76_faz1 |
 | `startGame` | 10_main.js | 4 | 40_wave4 → 42_vo → 99zzz_a11y12 → 99zzzzzzzzzzzzzz_intro27 |
-| `dlgNext` | 13_content.js | 4 | 42_vo → 99zzzzzz_r3 → 28_soz → 127_odak |
 | `mSpeed` | 07c_mastery.js | 4 | 56_flow → 94_grip10 → 99zzz_di15b → 99zzz_di15e |
 | `hitstop` | 03_engine.js | 4 | 56_flow → 85_feel → 99zzz_v12 → 39_arena |
 | `tele` | 07_combat.js | 4 | 61_v15 → 99zzz_fx13 → 99zzzzzz_r2 → 99zzzzzz_r2 |
@@ -151,6 +151,8 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `padClick` | 11_pad.js | 3 | 31_padnav → 99zzzzzz_fix16 → 99zzzzzz_fix16 |
 | `flask` | 10_main.js | 3 | 40_wave4 → 56_flow → 99zzzzzzzzzzz_cnt25 |
 | `w4Intro` | 40_wave4.js | 3 | 42_vo → 99k_prolog10 → 99zzzzzzzzzzzzzz_intro27 |
+| `msg` | 09_ui.js | 3 | 47_fix → 48_ui2 → 128_ilkadim |
+| `padMark` | 11_pad.js | 3 | 47_fix → 99zzzzzz_r3 → 129_odak |
 | `moveEnt` | 06_world.js | 3 | 56_flow → 95_col10 → 78_faz3 |
 | `goTown` | 10_main.js | 3 | 59_music → 78_r3 → 99zzz_end12 |
 | `sparks` | 03_engine.js | 3 | 60_final → 70_perf → 99_vfx10 |
@@ -182,8 +184,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `rumble` | 11_pad.js | 2 | 33_android → 74_alpha |
 | `saCast` | 26_action.js | 2 | 40_wave4 → 99q_netfx10 |
 | `pickup` | 08_events.js | 2 | 47_fix → 63_inis |
-| `msg` | 09_ui.js | 2 | 47_fix → 48_ui2 |
-| `padMark` | 11_pad.js | 2 | 47_fix → 99zzzzzz_r3 |
 | `playS` | 01b_samples.js | 2 | 56_flow → 90_flow10 |
 | `smoke` | 03_engine.js | 2 | 60_final → 99_vfx10 |
 | `labelText` | 08_events.js | 2 | 60_final → 99zzz_i18n12 |
@@ -393,3 +393,4 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `imza37` | 37_imza.js | 1 | 105_kahraman |
 | `cuText14` | 99zzzzzz_r3.js | 1 | 123_kure |
 | `nearestInter` | 08_events.js | 1 | 126_cila |
+| `padGet` | 11_pad.js | 1 | 129_odak |

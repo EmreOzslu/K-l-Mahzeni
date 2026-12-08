@@ -343,4 +343,5 @@
 | `x/125_klip.js` | V1-02 · Rig eşleme köprüsü: tools/retarget.py ile türetilmiş klip (assets/anim/*.json) oyuncunun rig'inde | 1 |
 | `x/126_cila.js` | x126 · Testçi cilası (2026-12-08, testci ajanı · qa_out/deneyim/degerlendirme.md hızlı kazanımlar) | 8 |
 | `x/127_odak.js` | 127 · Girdi katmanı: diyalog / seçim / modal / panel açıkken dövüş tuşları girdiyi bırakır (body.km-odak) | 1 |
-| `x/128_odak.js` | 128 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 7 |
+| `x/128_ilkadim.js` | V7-18 · yeni oyuncu kasabada: tek yönlendirme ("Sıradaki adım" hapı); kalabalık duyurular ilk inişe kadar susar | 1 |
+| `x/129_odak.js` | 129 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 7 |
