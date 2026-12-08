@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/kx.py:*)",
+      "Bash(python3 tools/plan.py:*)",
+      "Bash(python3 tools/build.py:*)",
+      "Bash(python3 tools/qa.py:*)",
+      "Bash(python3 tools/perf.py:*)",
+      "Bash(python3 tools/hud.py:*)",
+      "Bash(python3 tools/tik.py:*)",
+      "Bash(python3 tools/gorsel.py:*)",
+      "Bash(python3 tools/beden.py:*)",
+      "Bash(python3 tools/pose.py:*)",
+      "Bash(python3 tools/isim.py:*)",
+      "Bash(python3 tools/studyo.py:*)",
+      "Bash(python3 tools/xtick_audit.py:*)",
+      "Bash(tools/sync.sh:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git fetch:*)"
+    ],
+    "deny": [
+      "Read(./index.html)",
+      "Read(./editor/index.html)",
+      "Read(./src/js/01b_samples.js)",
+      "Read(./src/js/01c_eleven.js)",
+      "Read(./src/js/59_music.js)",
+      "Read(./src/js/59b_bossmusic.js)",
+      "Read(./src/js/x/41_thyra.js)",
+      "Edit(./index.html)",
+      "Edit(./editor/index.html)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/koru.py\"", "timeout": 10 }]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [{ "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/basla.sh\"", "timeout": 10 }]
+      }
+    ]
+  }
+}

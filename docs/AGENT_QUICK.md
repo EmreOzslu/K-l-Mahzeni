@@ -26,6 +26,7 @@ Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (m
 - **Beden:** her insan/NPC/düşman/hayvan `docs/fikir/BEDEN_ANAYASA.md` listesinden geçer (`beden.py --kapi`).
 - **İsimler:** kısa, eski Kuzey tınılı (Brann, Kethra), unvan Türkçe (`docs/fikir/ISIMLER.md`, `isim.py --denetle`).
 - Emoji yok, slop yok, framework/CDN yok; mevcut sıkıştırılmış tek satır JS stili.
+- **Koruma kancası** (`.claude/hooks/koru.py`, `.claude/settings.json`): üretilmiş/gömülü dosya okuma-düzenleme, 40 KB üstü `src/js` dosyasını limitsiz okuma, yeni `99z…`, `docs/oto` elle yazma ve zorla push'u durdurur. Durdurursa mesajdaki yolu izle; kancayı aşma.
 - Emre adına şifre/token/hesap yok. PR yalnız istenirse. Sürüm (`KMVER`) yalnız özellik paketinde artar.
 
 ## 4 · Tasarım dili
