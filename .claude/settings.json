@@ -19,7 +19,10 @@
       "Bash(git log:*)",
       "Bash(git diff:*)",
       "Bash(git show:*)",
-      "Bash(git fetch:*)"
+      "Bash(git fetch:*)",
+      "Bash(python3 tools/mudur.py:*)",
+      "Bash(python3 tools/fabrika.py:*)",
+      "Bash(tools/ship.sh:*)"
     ],
     "deny": [
       "Read(./index.html)",
