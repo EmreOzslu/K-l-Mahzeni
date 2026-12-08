@@ -114,7 +114,7 @@ def cmd_damga(a):
 def cmd_durum(a):
     if not a:
         if not os.path.isdir(DIR): return print('açık iş emri yok')
-        for f in sorted(os.listdir(DIR)):
+        for f in sorted(x for x in os.listdir(DIR) if x.endswith('.json')):
             d = json.load(open(os.path.join(DIR, f), encoding='utf-8'))
             if not d.get('kapandi'): print(f'{d["kod"]:8} sıradaki: {siradaki(d):9} red {d["red"]}')
         return
