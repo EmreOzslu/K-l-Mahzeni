@@ -61,7 +61,7 @@ def main(a):
             if kodlar: atlanan.append((k, 'bitti'))
             continue
         if s == 'sahip': atlanan.append((k, f'sahipli: {kim}')); continue
-        um = P.unmet(it, st, k)
+        um = [d for d in P.unmet(it, st, k) if d not in {x for x, _ in secilen}]  # bu operasyonda önce yapılacaklar bağımlılığı karşılar
         if um and um != ['V1-01']: atlanan.append((k, 'bağımlılık: ' + ','.join(um))); continue
         if BEKLER.search(it[k]['madde'] + ' ' + it[k]['kabul']): atlanan.append((k, 'Emre/cihaz onayı ister')); continue
         boy = (it[k]['boy'] or 'M')[:1].upper(); boy = boy if boy in KOTA else 'M'

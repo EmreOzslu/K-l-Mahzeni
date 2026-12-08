@@ -31,8 +31,8 @@ BANT = ['planlama', 'bulucu', 'teknik', 'gorsel', 'arayuz', 'ana', 'testci', 'ka
 URETIM = ['teknik', 'gorsel', 'arayuz', 'ana']
 MAX_RED = 2
 IPUCU = {
-    'teknik': r'\b(fps|perf|kare|döngü|kanca|derle|ci|android|ağ|online|kayıt|sızıntı|yapay zekâ|spawn|denge|hasar|seed|harita üret|çizim çağrısı)',
-    'gorsel': r'\b(model|beden|rig|animasyon|klip|tutuş|postür|doku|efekt|ışık|siluet|duvar|kale|kit|mesh|gölge|parçacık|partikül|decal|çıkartma|toz|huzme|sis)',
+    'teknik': r'\b(fps|perf|kare|döngü|kanca|derle|ci\b|android|ağ|online|kayıt|sızıntı|yapay zekâ|spawn|denge|hasar|seed|harita üret|çizim çağrısı)',
+    'gorsel': r'\b(model|beden|rig|animasyon|klip|tutuş|postür|doku(?!n)|efekt|ışık|siluet|duvar|kale|kit|mesh|gölge|parçacık|partikül|decal|çıkartma|toz|huzme|sis)',
     'arayuz': r'\b(hud|panel|menü|buton|tuş|dokun|mobil|ipad|safari|kumanda|yazı tipi|font|arayüz|ui)',
     'testci': r'\b(hud|şehir|npc|etkileşim|dokun|mobil|menü|panel|kalabalık)',
 }
