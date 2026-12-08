@@ -1,3 +1,0 @@
-dal: claude/kind-hopper-u681qq
-tarih: 2026-12-08
-madde: **Kumanda ve klavyeyle her şey seçilebilir:** diyalog, seçim panelleri, pencereler, NPC menüleri odak halkasıyla gezilir; A/Enter seç, B/Esc geri, yön tuşları gezinir; "konuşmayı atla" kumandada saldırıdan ayrı tuşta
