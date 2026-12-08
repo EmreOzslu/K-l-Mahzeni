@@ -18364,7 +18364,7 @@ setTimeout(()=>{try{if(FX13.on)for(const k in FX13.n)for(let i=0;i<FX13.n[k];i++
    2) Arayüz: metin düğümleri ve düğme/başlık nitelikleri; tam eşleşme sözlüğü + sayılı kalıplar (oyun ekonomisinin gözlemcisiyle aynı yöntem)
    3) Eşya adları kayıtta Türkçe durur; gösterimde çevrilir (eşsiz eşyaların özel adları Türkçe kalır)
    Dil değişince sayfa yeniden yüklenir (veri tabloları açılışta çevrilir). Kapsam dışı: uzun anlatı diyalogları, kodeks metinleri, sürüm notları. ================= */
-const LANG12=(()=>{try{const u=new URL(location.href).searchParams.get('lang');if(u==='en'||u==='tr')return u;}catch(e){}if(SET.lang==='tr'||SET.lang==='en')return SET.lang;try{return /^tr\b/i.test(navigator.language||'')?'tr':'en';}catch(e){return 'en';}})();
+const LANG12=(()=>{try{const u=new URL(location.href).searchParams.get('lang');if(u==='en'||u==='tr')return u;}catch(e){}if(SET.lang==='tr'||SET.lang==='en')return SET.lang;try{const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);for(const l of ls){const b=String(l||'').toLowerCase().split(/[-_]/)[0];if(b==='tr'||b==='en')return b;}}catch(e){}return 'en';})();
 const EN12D={
  cls:{sovalye:['Ash Knight','Heavy-armored brawler. Fuelled by rage; crushes, burns, staggers.','Rage'],cadi:['Storm Witch','Fragile but devastating. Wipes areas with ice, fire and lightning.','Mana'],
   avci:['Shadow Hunter','Fast, deadly marksman. Rains arrows, sets traps, vanishes into shadow.','Focus'],rahip:['Blood Priest','Raises the dead and casts with blood. Fights behind an army.','Spirit'],
