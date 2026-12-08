@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-332 fonksiyon sarılıyor, toplam 1213 sarmalayıcı.
+334 fonksiyon sarılıyor, toplam 1216 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -105,6 +105,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `llPush` | 47_fix.js | 5 | 76_r1 → 80_mobile → 99zzz_di15f → 99zzzzzz_r3 → 68_katman |
 | `drawMap` | 09b_hud.js | 5 | 77_r2 → 99y_nav11 → 99zzzzzzz_mmic16 → 99zzzzzzzzzzzzz_kale21 → 30_son |
 | `netBuildRemote` | 12_net.js | 5 | 99zzzzzz_yol18 → 99zzzzzzzzzzz_rk18 → 37_imza → 37_imza → 105_kahraman |
+| `openPanel` | 09_ui.js | 5 | 99zzzzzzzzzzzz_ux26 → 68_katman → 69_erisim → 127_odak → 135_menu |
 | `uEffOf` | 07d_extra.js | 4 | 13_content → 15_big → 77_r2 → 99zzzzzzzzzzz_cmb25 |
 | `tipFull` | 09_ui.js | 4 | 13_content → 14_more → 15_big → 54_craft |
 | `eqSig` | 10_main.js | 4 | 13_content → 99zzzzzz_yol18 → 36_zirh → 38_suslem |
@@ -123,7 +124,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `npcHTML` | 09_ui.js | 4 | 78_r3 → 99c_wpboss10 → 43_bolum → 116_istasyon |
 | `loadSave` | 10_main.js | 4 | 99i_safe10 → 99w_cls10 → 99zzz_di15f → 99zzzzzzzzzzz_net25 |
 | `openX` | 13_content.js | 4 | 99zzz_v12 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 → 119_padmenu |
-| `openPanel` | 09_ui.js | 4 | 99zzzzzzzzzzzz_ux26 → 68_katman → 69_erisim → 127_odak |
 | `buildPlayerRig` | 10_main.js | 4 | 37_imza → 37_imza → 79_faz4 → 105_kahraman |
 | `enterKuyu` | 13_content.js | 3 | 14_more → 21_fun2 → 99zzzzzz_r5k8 |
 | `breakProp` | 08_events.js | 3 | 16_fun → 37_wave1 → 99zzzzzz_dov16 |
@@ -387,3 +387,5 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `nearestInter` | 08_events.js | 1 | 126_cila |
 | `padGet` | 11_pad.js | 1 | 131_odak |
 | `natDpr31` | 31_net.js | 1 | 132_netlik |
+| `odak127` | 127_odak.js | 1 | 135_menu |
+| `ctx131` | 131_odak.js | 1 | 135_menu |

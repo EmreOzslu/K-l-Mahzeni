@@ -1,3 +1,0 @@
-dal: claude/kind-hopper-u681qq
-tarih: 2026-12-08
-madde: **Dokunma hedefleri ve yerleşim ızgarası:** tüm etkileşimli öğeler en az 44 px dokunma alanı, 8 px ızgaraya yaslı, çentik/güvenli alan payı; paneller ortak kenar boşluğu ve hizalama, metin taşması yok
