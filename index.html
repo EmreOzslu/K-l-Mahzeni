@@ -30902,18 +30902,71 @@ const upd124={base:null,last:0,shown:false,on:/^https?:$/.test(location.protocol
   document.body.appendChild(d);}catch(e){}}};
 if(upd124.on){setTimeout(()=>upd124.check(),60000);setInterval(()=>{upd124.last=0;upd124.check();},600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd124.check();});}
 
-/* ================= V1-02 · Rig eşleme köprüsü: tools/retarget.py ile türetilmiş klip (assets/anim/*.json) oyuncunun rig'inde =================
-   Varsayılan KAPALI: yalnız URL'de ?klip=q_walk ya da konsoldan klip125.oynat('q_walk'). Kapalıyken sarmalayıcı bile kurulmaz (kare başına sıfır iş).
-   Açıkken animRig'in SON katmanı: prosedürel animasyon çalışır, ardından eklem yerel dönüşleri klibin kuaterniyonlarıyla ezilir (kare başına new yok). */
-const klip125={on:false,ad:null,d:null,t:0,hook:false,A:null,B:null,cache:{},
- oynat(ad){const K=klip125;K.ad=ad;const go=d=>{K.d=d;K.t=0;K.on=true;K.kur();};if(K.cache[ad])return go(K.cache[ad]);
-  fetch('assets/anim/'+ad+'.json').then(r=>r.json()).then(j=>{const n=j.parca.length,V={};for(const k of j.parca)V[k]=Float32Array.from(j.veri[k],c=>c/j.olcek);j.V=V;K.cache[ad]=j;go(j);}).catch(e=>console.warn('klip125',e));},
- durdur(){klip125.on=false;},
- kur(){const K=klip125;if(K.hook)return;K.hook=true;K.A=new THREE.Quaternion();K.B=new THREE.Quaternion();
-  const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);if(!K.on||!K.d||!dt||typeof P==='undefined'||!P||r!==P.rig)return res;K.uygula(r,dt);return res;};},
- uygula(r,dt){const K=klip125,d=K.d,n=d.kare,V=d.V;K.t=(K.t+dt)%d.sure;const f=K.t*d.fps,i=Math.floor(f)%n,u=f-Math.floor(f),j=(i+1)%n,A=K.A,B=K.B,ps=d.parca;
-  for(let p=0;p<ps.length;p++){const g=r[ps[p]];if(!g)continue;const a=V[ps[p]],o=i*4,e=j*4;A.set(a[o],a[o+1],a[o+2],a[o+3]);B.set(a[e],a[e+1],a[e+2],a[e+3]);g.quaternion.copy(A).slerp(B,u);}}};
-{try{const q=new URLSearchParams(location.search).get('klip');if(q)setTimeout(()=>klip125.oynat(q),0);}catch(e){}}
+/* ================= V1-03 · Hazır animasyon: tools/retarget.py klipleri (assets/anim/q_idle,q_walk,q_run.json) oyuncunun rig'ine duruma bağlı bağlanır =================
+   Şövalye (P.cls==='sovalye') için varsayılan AÇIK (SET.klip===false ile kapanır); diğer sınıflar yalnız ?klip=hepsi. Hata ayıklama: ?klip=q_walk / klip125.oynat('q_run') tek klibi zorlar.
+   Katman animRig'in EN DIŞ sarmalayıcısıdır (kur() tüm betikler yüklenince kurulur): önce önceki karenin prosedürel eklem dönüşü geri konur, prosedürel çalışır, sonra klip ağırlıkla harmanlanır.
+   Saldırı/yetenek/takla/ölüm/binek/görsel anim/GLB'de ağırlık yumuşakça 0'a iner, prosedürel devralır. Silah tutuşu: yay/arbalet/asa/iki elli silahta kollar klipte hiç ezilmez, tek elli silahta savaş duruşu (g15.cb) kadar geri çekilir.
+   Kare başına tahsis yok: kuaterniyon/Euler önceden ayrılmış. */
+const klip125={on:false,hepsi:false,ad:null,hook:false,K:{},ok:0,wI:1,wW:0,wR:0,G:0,u:0,tI:0,r:null,
+ P:['hips','chest','head','armL','elbowL','armR','elbowR','legL','kneeL','legR','kneeR'],
+ /* ayar: kol açıklığı üst sınırı (rad, dışa), dirsek/diz tek eksen aralığı, hız eşikleri */
+ C:{armZ:-.23,elMax:2.3,knMax:2.0,vW:2.0,vR:4.2,s0:.25,s1:1.4,r0:2.9,r1:3.9},
+ yukle(){const K=klip125;for(const ad of['q_idle','q_walk','q_run']){if(K.K[ad]||K.K['_'+ad])continue;K.K['_'+ad]=1;
+  fetch('assets/anim/'+ad+'.json').then(r=>r.json()).then(j=>{const V={};for(const k of j.parca)V[k]=Float32Array.from(j.veri[k],c=>c/j.olcek);j.V=V;
+   /* ileri bacak sallanışının en uç anı = faz 0 (yürüme/koşu ayakları hizalansın) */
+   const a=V.legL;let m=0,b=1e9;for(let i=0;i<j.kare;i++){let g=2*Math.atan2(a[i*4],a[i*4+3]);if(g>Math.PI)g-=2*Math.PI;if(g<b){b=g;m=i;}}j.p0=m/j.kare;
+   K.K[ad]=j;K.ok=(K.K.q_idle&&K.K.q_walk&&K.K.q_run)?1:0;}).catch(e=>console.warn('klip125',e));}},
+ oynat(ad){const K=klip125;K.ad=ad;K.on=true;K.yukle();K.kur();},
+ durdur(){const K=klip125;K.on=false;K.ad=null;},
+ kur(){const K=klip125;if(K.hook)return;K.hook=true;K.q=[new THREE.Quaternion()];K.sv=K.P.map(()=>new THREE.Quaternion());K.A=new THREE.Quaternion();K.B=new THREE.Quaternion();K.Z=new THREE.Quaternion();K.has=false;
+  const _ar=animRig;animRig=function(r,dt,s){const isP=typeof P!=='undefined'&&P&&r===P.rig&&!r.gm;if(!isP||!K.hook)return _ar.apply(this,arguments);
+   if(K.r===r&&K.has)K.geri(r);K.has=false;
+   const res=_ar.apply(this,arguments);if(!dt||!K.ok||!r.knee10)return res;K.uygula(r,dt,s);return res;};},
+ geri(r){const K=klip125,ps=K.P;for(let p=0;p<ps.length;p++){const g=r[ps[p]];if(g)g.quaternion.copy(K.sv[p]);}},
+ /* örnek: klip ad, normalleştirilmiş zaman fr∈[0,1) → hedef kuaterniyon (K.A) */
+ ornek(j,p,fr,out){const n=j.kare,f=fr*n,i0=Math.floor(f),u=f-i0,i=i0%n,k=(i+1)%n,a=j.V[p],K=klip125;out.set(a[i*4],a[i*4+1],a[i*4+2],a[i*4+3]);K.B.set(a[k*4],a[k*4+1],a[k*4+2],a[k*4+3]);out.slerp(K.B,u);},
+ uygula(r,dt,s){const K=klip125,C=K.C,sp=Math.max(0,s.spd||0);dt=Math.min(dt,.05);
+  if(K.r!==r){K.r=r;K.G=0;K.wI=1;K.wW=K.wR=0;}
+  /* kapı: klip ne zaman devrede */
+  let ok=K.ad?1:(typeof SET!=='undefined'&&SET.klip===false?0:(K.hepsi||P.cls==='sovalye')?1:0);
+  if(ok&&(s.act||P.roll>0||P.dead||P.riding||r.roll10||r.vA||P.act))ok=0;
+  K.G+=((ok?1:0)-K.G)*(1-Math.exp(-dt/(ok?.14:.06)));
+  /* durum ağırlıkları (hedef) → ~0,15 sn'de oturan yumuşatma */
+  let tI,tW,tR;if(K.ad){tI=K.ad==='q_idle'?1:0;tW=K.ad==='q_walk'?1:0;tR=K.ad==='q_run'?1:0;}
+  else{let m=Math.min(1,Math.max(0,(sp-C.s0)/(C.s1-C.s0))),q=Math.min(1,Math.max(0,(sp-C.r0)/(C.r1-C.r0)));m=m*m*(3-2*m);q=q*q*(3-2*q);tI=1-m;tW=m*(1-q);tR=m*q;}
+  const k=1-Math.exp(-dt/.05);K.wI+=(tI-K.wI)*k;K.wW+=(tW-K.wW)*k;K.wR+=(tR-K.wR)*k;
+  if(K.G<.003)return;
+  const Q=K.K,jI=Q.q_idle,jW=Q.q_walk,jR=Q.q_run,sw=K.wW+K.wR;
+  /* faz: yürüme/koşu tek ortak döngü fazı; hız = harekete orantılı */
+  K.tI=(K.tI+dt)%jI.sure;
+  if(sw>.01){const rw=Math.min(1.6,Math.max(.55,sp/C.vW))/jW.sure,rr=Math.min(1.5,Math.max(.6,sp/C.vR))/jR.sure;K.u=(K.u+dt*(K.wW*rw+K.wR*rr)/sw)%1;}
+  const grip=r.wm10,two=grip==='bow'||grip==='xbow'||grip==='staff'||grip==='wand'||(typeof TWOH10!=='undefined'&&TWOH10[grip])||(typeof GRIP15!=='undefined'&&GRIP15.two&&GRIP15.two[grip]);
+  const cb=r.g15?r.g15.cb:0,armW=r.weapon&&two?0:(r.weapon&&r.g15?1-Math.min(1,cb*1.2):1);
+  const ps=K.P,A=K.A,wI=K.wI,wW=K.wW,wR=K.wR,tot=wI+wW+wR||1;
+  for(let p=0;p<ps.length;p++){const nm=ps[p],g=r[nm];if(!g)continue;K.sv[p].copy(g.quaternion);
+   const arm=nm.charCodeAt(0)===97||nm.charCodeAt(0)===101;/* armX / elbowX */
+   const w=K.G*(arm?armW:1);if(w<.003)continue;
+   /* harman: boşta → yürü → koş (ağırlık sıralı slerp) */
+   let have=false,acc=0;
+   if(wI>.002){K.ornek(jI,nm,K.tI/jI.sure,A);have=true;acc=wI;}
+   if(wW>.002){const o=have?K.q[0]:A;K.ornek(jW,nm,(K.u+jW.p0)%1,o);if(have){acc+=wW;A.slerp(o,wW/acc);}else{have=true;acc=wW;}}
+   if(wR>.002){const o=have?K.q[0]:A;K.ornek(jR,nm,(K.u+jR.p0)%1,o);if(have){acc+=wR;A.slerp(o,wR/acc);}else{have=true;acc=wR;}}
+   if(!have)continue;
+   /* biçim sınırları */
+   if(nm.charCodeAt(0)===101||nm==='kneeL'||nm==='kneeR'){/* dirsek/diz: yalnız x ekseni, tek yönde */
+    let a=2*Math.atan2(A.x,A.w);if(a>Math.PI)a-=6.2832;else if(a<-Math.PI)a+=6.2832;
+    if(nm.charCodeAt(0)===101){if(a>0)a=0;else if(a<-C.elMax)a=-C.elMax;}else{if(a<0)a=0;else if(a>C.knMax)a=C.knMax;}
+    A.set(Math.sin(a/2),0,0,Math.cos(a/2));}
+   else if(nm==='armL'||nm==='armR'){/* kol: dışa açıklığı sıkıştır (R: z<0 dışa, L: z>0 dışa) */
+    /* kol yönü d=A·(0,-1,0): dışa x bileşeni sınırı aşarsa z ekseninde geri çevir (R omuzu x>0) */
+    const vx=2*(A.w*A.z-A.x*A.y),sg=nm==='armR'?1:-1,ex=vx*sg-C.armZ;
+    if(ex>0){const h=-sg*ex*.5;K.Z.set(0,0,Math.sin(h),Math.cos(h));A.premultiply(K.Z);}}
+   g.quaternion.slerp(A,w);}
+  K.has=true;}};
+{try{const q=new URLSearchParams(location.search).get('klip');
+ if(q==='hepsi')klip125.hepsi=true;else if(q)klip125.ad=q;}catch(e){}
+ /* hep yükle; tüm betikler yüklendikten sonra (en dış sarmalayıcı) kur */
+ setTimeout(()=>{const K=klip125;K.yukle();K.kur();if(K.ad)K.on=true;},0);}
 
 })();
 </script>
