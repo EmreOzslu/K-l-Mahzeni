@@ -13,7 +13,7 @@ Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (m
 1. `tools/sync.sh` (main'i al) → `python3 tools/plan.py siradaki` ya da Emre'nin verdiği kod → `plan.py al V7-04`.
 2. Kodu bul: `kx.py d AD` (tanım + sarmalayıcılar) · `kx.py g 'desen' [-f dosya]` · `kx.py s dosya:satır@ofset` · `kx.py m 'anahtar'` (modül haritası).
 3. Yeni modül: `plan.py sonek <ad>` → `src/js/x/<NN>_<ad>.js` (globaller `…NN` ile biter). Yeni stil: `src/css/<NN>_<ad>.css`. `99zzz…` dosya açma, `style.css`'e ekleme.
-4. Kapılar (işe göre): `tools/build.py` · `qa.py --quick` · `perf.py` · HUD/CSS → `hud.py` (7 ekran, kalıcı çakışma 0) · tuş → `tik.py` · görünüş → `gorsel.py --ref` önce, `gorsel.py` sonra · beden/model → `beden.py --kapi`.
+4. Kapılar (işe göre): `tools/build.py` · `qa.py --quick` · `perf.py` · HUD/CSS → `hud.py` (7 ekran, kalıcı çakışma 0) · tuş → `tik.py` · oyuncu deneyimi (HUD/dokunma/NPC/şehir) → `deneyim.py` · görünüş → `gorsel.py --ref` önce, `gorsel.py` sonra · beden/model → `beden.py --kapi`.
 5. Gönder: `KM_COAUTHOR="…" KM_SESSION="…" tools/ship.sh "Türkçe mesaj"` (derler, QA, main'i alır, dala + main'e iter; belge işinde `--noqa`). Ardından `plan.py bitir V7-04 "not; cihazda ölçülmedi"`.
 6. Emre'ye 3–6 satır: yapılan, doğrulanmayan, commit.
 
@@ -41,6 +41,7 @@ Ana oturum işi böler, uzmanı çağırır, raporu doğrular ve **tek başına*
 | FPS, kare döngüsü, kanca çakışması, derleme, CI, Android | `teknik` |
 | Model, beden, animasyon, tutuş/postür, doku, efekt, kale/zindan görünüşü | `gorsel` |
 | HUD, panel, menü, mobil/kumanda/Safari, yazı tipi | `arayuz` |
+| Oyuncu gözüyle deneme: HUD yerleşimi, dokunma kolaylığı, NPC duruşu, şehir kalabalığı (kod değiştirmez, rapor verir) | `testci` (`/testci`, araç `deneyim.py`) |
 | Kod nerede? (ucuz) · Ne tutar, hangi model? | `bulucu` · `ekonomi` |
 Oyun tasarımı, anlatı, ses, çeviri: ana oturum (BIRIMLER §2, §4, §6). Küçük iş (tek dosya, < 20 satır) uzmana verilmez.
 **İnisiyatif:** iş tablodaki alana giriyor ve küçük değilse ana oturum Emre'ye sormadan uzmanı çağırır. Ayrıca kendiliğinden: ship.sh `⚠ HOOKS` ya da perf/qa kırmızı → `teknik` inceler; görünüş değişti → `gorsel` kapılarını; HUD/CSS değişti → `arayuz` kapılarını doğrular. Doğrudan çağrı: `/teknik <görev>`, `/gorsel <görev>`, `/arayuz <görev>` ya da "teknik ajanına …" cümlesi.
