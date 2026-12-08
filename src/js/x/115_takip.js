@@ -9,7 +9,7 @@ PERSIST.push('tk115')
 function tkGoal115(){if(!Z)return null
 try{const g=typeof navGoal11==='function'?navGoal11(Z):null
 if(g&&!g.hidden){const gz=g.z!=null?g.z:g.y,k=Math.floor(gz)*Z.W+Math.floor(g.x)
-if(Z.kind==='town'||!Z.seen||Z.seen[k])return {k:'goal',x:g.x,z:gz,n:Z.kind==='town'?t18('Geçit Taşı','Gate Stone'):(g.pk==='bossexit'?t18('Patron kapısı','Boss gate'):t18('Kat çıkışı','Floor exit'))}}}catch(e){}
+if(Z.kind==='town'||!Z.seen||Z.seen[k])return {k:'goal',x:g.x,z:gz,n:Z.kind==='town'?t18('Kafes','Cage'):(g.pk==='bossexit'?t18('Patron kapısı','Boss gate'):t18('Kat çıkışı','Floor exit'))}}}catch(e){}
 if(Z.kind==='dungeon')return {k:'explore',n:t18('Çıkışı bul · keşfet','Find the exit · explore')}
 return null
 }
