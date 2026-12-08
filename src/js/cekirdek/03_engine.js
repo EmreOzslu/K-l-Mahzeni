@@ -1,7 +1,7 @@
 /* ================= MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi ================= */
 let SLOW=0;function slowmo(t){SLOW=Math.max(SLOW,t);}
 let Z=null,TOWN=null,DZ=null,P=null,ST={},T=0;
-const SET={q:'auto',sound:true,hideNormal:false,pick:1,pdWin:.25};
+const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
