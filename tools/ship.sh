@@ -20,7 +20,7 @@ bash tools/setup.sh >/dev/null
 python3 tools/build.py --check 2>&1 | tail -3
 mkdir -p qa_out
 python3 tools/hooks.py >/dev/null 2>&1 || true
-if grep -q '| — |' docs/oto/HOOKS.md && awk '/Sarmalamadan üzerine yazma/,/En çok sarılanlar/' docs/oto/HOOKS.md | grep -E '^\| `' | grep -vq '| — |$'; then
+if awk '/Sarmalamadan üzerine yazma/{f=1;next} /^## /{f=0} f' docs/oto/HOOKS.md | grep -E '^\| `' | grep -vq '| — |$'; then  # V7-26: yalnız üzerine yazma tablosu (ON tablosu her ship'te yanlış uyarı veriyordu)
   echo '⚠ HOOKS: bir üzerine yazma önceki sarmalayıcıları siliyor (docs/oto/HOOKS.md)'; fi
 if [ $QA != no ]; then
   F=$([ $QA = quick ] && echo --quick || true); T=$([ $QA = quick ] && echo 400 || echo 900)

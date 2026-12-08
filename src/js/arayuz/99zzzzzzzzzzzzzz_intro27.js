@@ -297,7 +297,7 @@ function unlit27(){if(!IN27.lit)return;hemi.intensity=IN27.lit[0];dirL.intensity
 {const _us=useSkill;useSkill=function(){if(IN27.on)return false;return _us.apply(this,arguments);};}
 {const _dr=doRoll;doRoll=function(){if(IN27.on)return;return _dr.apply(this,arguments);};}
 addEventListener('keydown',e=>{if(IN27.on&&e.code==='Escape'){e.stopPropagation();if(IN27.legend){const b=document.querySelector('.lg27 button');b&&b.click();}else skip27();}},true);
-/* prolog kapalı: başlatıcı artık girişi açar */
+/* prolog kapalı: başlatıcı artık girişi açar (hooks:kasıtlı) */
 proStart10=function(){if(!P)return;P.prolog10=1;if(!P.intro27&&MODE==='play'&&!(typeof NET!=='undefined'&&NET.on))intro27Start();};
 /* açılış yazısı yerine giriş: yeni karakter */
 {const _wi=w4Intro;w4Intro=function(done){if(P&&!P.intro27&&P.lvl<=1&&!(P.xp>0)&&!(typeof NET!=='undefined'&&NET.on)){P.prolog10=1;setTimeout(()=>{if(!intro27Start(done)&&done)done();},120);return;}return _wi.apply(this,arguments);};}
