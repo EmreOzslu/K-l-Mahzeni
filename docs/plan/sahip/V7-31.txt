@@ -1,0 +1,3 @@
+dal: ccr-c0d161d3-cnfx3e
+tarih: 2026-12-08
+madde: **Kafes kuyusu olay olsun:** kuyunun önündeki ışınlanma portalı kalkar; kafesin kendisiyle etkileşerek zindana inilir
