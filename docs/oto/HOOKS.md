@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-317 fonksiyon sarılıyor, toplam 1159 sarmalayıcı.
+317 fonksiyon sarılıyor, toplam 1160 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -111,13 +111,13 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `bossDefeated` | 07_combat.js | 6 | 21_fun2 → 99zzz_di15d → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 → 43_bolum |
 | `setWeapon` | 04_rig.js | 6 | 22_assets → 94_grip10 → 99w_cls10 → 99zzz_tex13 → 38_suslem → 72_varlik |
 | `bigMsg` | 16_fun.js | 6 | 34_mobclean → 34_mobclean → 61_v15 → 66_combat3 → 67_okunur → 76_faz1 |
+| `hudLayout` | 09b_hud.js | 6 | 47_fix → 48_ui2 → 80_mobile → 80_mobile → 87_portrait → 39_arena |
 | `flashFx` | 03_engine.js | 6 | 65_combat2 → 99_vfx10 → 99zzz_a11y12 → 99zzz_fx13 → 99zzzzzz_r4b → 76_faz1 |
 | `rcRecv` | 12c_party.js | 5 | 13_content → 18_km2 → 86_net10 → 99zzzzzz_r5k8 → 99zzzzzz_r5k8 |
 | `hud` | 09b_hud.js | 5 | 13_content → 18_km2 → 18_km2 → 76_r1 → 99zz_econ11 |
 | `genDungeon` | 06_world.js | 5 | 24_layouts → 24b_regions → 67_balance → 75_biomes → 46_genis |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
 | `say` | 13_content.js | 5 | 42_vo → 42_vo → 42_vo → 99zzzzzz_r3 → 99zzzzzzzzzzzzzz_intro27 |
-| `hudLayout` | 09b_hud.js | 5 | 48_ui2 → 80_mobile → 80_mobile → 87_portrait → 39_arena |
 | `aimTarget` | 07_combat.js | 5 | 56_flow → 60_final → 80_mobile → 99zzz_di15b → 99zzzzzzzz_rot21 |
 | `llPush` | 47_fix.js | 5 | 76_r1 → 80_mobile → 99zzz_di15f → 99zzzzzz_r3 → 68_katman |
 | `drawMap` | 09b_hud.js | 5 | 77_r2 → 99y_nav11 → 99zzzzzzz_mmic16 → 99zzzzzzzzzzzzz_kale21 → 30_son |

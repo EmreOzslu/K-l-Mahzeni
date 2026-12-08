@@ -17,5 +17,4 @@ body.mob .tst5 b{text-shadow:0 0 10px var(--c),0 2px 4px #000!important}
 body.mob #ctx{font-size:12px!important;padding:6px 24px!important;max-width:60vw!important;opacity:.9}
 body.mob #xtip{left:8px!important;right:auto!important;top:46%!important;bottom:auto!important;transform:none!important;max-width:27vw!important;padding:5px 9px!important;opacity:.85;font-size:11px!important}
 body.mob #xtip b{font-size:10px!important}body.mob #xtip span{font-size:11px!important}
-body.mob #dlg{width:min(480px,64vw)!important;padding:8px 12px 7px!important;background:rgba(14,9,6,.88)!important}
-body.mob #dlg p{font-size:13px!important}
+body.mob #dlg{background:rgba(14,9,6,.88)!important}

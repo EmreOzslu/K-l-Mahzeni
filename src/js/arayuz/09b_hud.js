@@ -32,10 +32,12 @@ function hudLayout(){const vw=innerWidth,vh=innerHeight,cs=getComputedStyle(docu
   hh=311*s*.7;}
  HUDS=s;document.documentElement.style.setProperty('--hudH',hh.toFixed(0)+'px');
  const xp=$('#xpb');if(mode==='bar'){if(xp.parentNode!==C)C.appendChild(xp);xp.style.cssText='';}else{if(xp.parentNode!==hud)hud.appendChild(xp);{const lx=parseFloat(L.style.left)||0;xp.style.cssText=`position:fixed;left:${lx+601*s*.5}px;width:${(601*.5+567*.45)*s}px;bottom:calc(var(--sb) + 2px);top:auto;right:auto`;}}
- const ms=(port?Math.max(.46,vw/820):Math.min(1,Math.max(.55,Math.min(vw,vh)/(mode==='bar'?700:620))))*mul;$('#mmw').style.transform=`scale(${ms})`;
+ const ms=(port?Math.max(.46,vw/820):Math.min(1,Math.max(.55,Math.min(vw,vh)/(mode==='bar'?700:620))))*mul;{const mm=$('#mmw'),t=`scale(${ms})`;mm._bs=ms;if(mm._ts!==t){mm._ts=t;mm.style.transform=t;}}
  const ps=Math.min(1,Math.max(.7,Math.min(vw,vh)/560))*mul;$('#plate').style.setProperty('--ps',ps);$('#buffs').style.setProperty('--ps',ps);
  refreshSkillBtns();}
-addEventListener('resize',()=>setTimeout(hudLayout,60));addEventListener('orientationchange',()=>setTimeout(hudLayout,250));
+/* tek yeniden düzen yolu: tüm resize/orientation/viewport tetikleyicileri buraya birleşir; en geç istenen gecikme kazanır, rAF'te bir kez çalışır (mobLayout önce) */
+let RFT=0,RFD=0;function reflowHud(d){d=d==null?60:d;const due=performance.now()+d;if(RFT&&due<=RFD)return;clearTimeout(RFT);RFD=due;RFT=setTimeout(()=>{RFT=0;requestAnimationFrame(()=>{try{if(typeof mobLayout==='function')mobLayout();}catch(e){}hudLayout();});},d);}
+addEventListener('resize',()=>reflowHud(60));addEventListener('orientationchange',()=>reflowHud(260));
 
 function padKey(i){return PAD.glyph?['✕','□','△','R1','R2','○','↓'][i]:(HMODE==='touch'?'':['Spc','1','2','3','4','⇧','T'][i]);}
 function nextLocked(i){if(!P||!CLASSES[P.cls])return null;const L=CLASSES[P.cls].sk.filter(k=>SKILLS[k]&&(SKILLS[k].lvl||1)>P.lvl&&!P.load.includes(k)).sort((x,y)=>SKILLS[x].lvl-SKILLS[y].lvl);let n=0;for(let j=0;j<i;j++)if(!P.load[j])n++;return L[n]||null;}

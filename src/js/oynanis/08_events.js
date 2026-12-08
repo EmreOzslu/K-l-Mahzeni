@@ -57,7 +57,7 @@ function updateLabels(){if(!Z)return;const used=[];
   let sy=sy0;for(const u of used)if(Math.abs(u[0]-sx)<90&&Math.abs(u[1]-sy)<17)sy=u[1]-18;used.push([sx,sy]);
   o.el.style.display='block';o.el.style.transform=`translate(${sx|0}px,${sy|0}px) translate(-50%,-100%)`;}
  for(const L of Z.labels){if(!L.el){L.el=document.createElement('div');L.el.className='lbl npc';L.el.innerHTML=esc(L.t)+(L.sub?`<br><span style="font-size:10px;color:#a19380">${esc(L.sub)}</span>`:'');LBL.appendChild(L.el);}
-  const[sx,sy,v]=toScreen(L.x,L.y,L.z);L.el.style.display=v&&dist(L.x,L.z,P.x,P.z)<22?'block':'none';if(v)L.el.style.transform=`translate(${sx|0}px,${sy|0}px) translate(-50%,-100%)`;}}
+  const[sx,sy,v]=toScreen(L.x,L.y,L.z);const sh=v&&dist(L.x,L.z,P.x,P.z)<22;if(L._sh!==sh){L._sh=sh;L.el.style.display=sh?'block':'none';}if(v){const t=`translate(${sx|0}px,${sy|0}px) translate(-50%,-100%)`;if(L._tf!==t){L._tf=t;L.el.style.transform=t;}}}}
 function hideZoneLabels(z){if(!z)return;for(const o of z.ground)if(o.el)o.el.style.display='none';for(const L of z.labels)if(L.el)L.el.style.display='none';}
 
 /* ---------- interactables ---------- */
