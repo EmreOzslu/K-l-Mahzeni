@@ -2669,7 +2669,8 @@ html[lang=en] body:not(.mob) #dlg i::after{content:'click ›'}
 /* 14 · masaüstü iksir tuş etiketleri alt kenarda kesilmesin */
 body:not(.mob) #hL span.k{translate:0 -8px}
 /* 15 · mobil panel gövdesi ekrana sığar, kaydırılır (alt düğmeler erişilebilir) */
-body.mob #pBody{max-height:calc(100dvh / .75 - 70px)!important;/* V7-23: #panel zoom .75 içinde; eski 100dvh-52px ekranın %75ine iniyordu */overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+body.mob #pBody{max-height:calc(100dvh - 52px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+@media (orientation:portrait){body.mob #pBody{max-height:calc(100dvh / .75 - 70px)!important}} /* V7-23: #panel zoom .75 içinde; dikeyde eski 100dvh-52px ekranın %75ine iniyordu (yatay ayrıca: V7-28) */
 /* 17 · 18 · dünya etiketleri: çakışan çiftte uzaktaki soluk; etkileşim tuşunun nesnesi vurgulu, alt satırı gizli (tuş zaten adı söylüyor) */
 #labels .dim126{opacity:.32!important}
 #labels .hl126{box-shadow:0 0 0 1px var(--brs1,#B89B6A)!important;opacity:1!important}
