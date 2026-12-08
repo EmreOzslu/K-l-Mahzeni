@@ -55,11 +55,12 @@ const panelOpen=(()=>{const p=document.getElementById('panel');return !!(p&&!hid
 const els=[...document.querySelectorAll('body *')].filter(e=>!['CANVAS','SCRIPT','STYLE','BR','svg','path','g','circle','rect','line','polygon','use','defs','text'].includes(e.tagName)&&!inSkip(e));
 const out=[];
 for(const e of els){const r=e.getBoundingClientRect();if(r.width<4||r.height<4||r.right<0||r.bottom<0||r.left>W||r.top>H)continue;
- if(!panelOpen&&e.closest('#panel'))continue;if(hid(e))continue;
+ if(!panelOpen&&e.closest('#panel'))continue;if(panelOpen&&!e.closest('#panel'))continue;if(hid(e))continue;
  const q=getComputedStyle(e);let own='';for(const n of e.childNodes)if(n.nodeType===3)own+=n.nodeValue;own=own.trim();
  const click=isClk(e);
- const bg=q.backgroundColor.match(/[\d.]+/g)||[0,0,0,0];const opaque=(bg.length<4||+bg[3]>.25)&&q.backgroundColor!=='rgba(0, 0, 0, 0)'||q.backgroundImage!=='none'||['IMG','svg'].includes(e.tagName)||!!own;
- out.push({e,n:nm(e),l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height,txt:own.slice(0,30),click,opaque,
+ const bg=q.backgroundColor.match(/[\d.]+/g)||[0,0,0,0];const big=r.width*r.height>W*H*.12;const opaque=!(+q.opacity<.5)&&((bg.length<4||+bg[3]>.35)&&q.backgroundColor!=='rgba(0, 0, 0, 0)'||(q.backgroundImage!=='none'&&!big)||(['IMG','svg'].includes(e.tagName)&&!big)||(!!own&&!big));
+ let tr=null;if(own){tr=[];for(const n of e.childNodes)if(n.nodeType===3&&n.nodeValue.trim()){const g=document.createRange();g.selectNodeContents(n);for(const q2 of g.getClientRects())if(q2.width>1)tr.push(q2)}}
+ out.push({e,tr,n:nm(e),l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height,txt:own.slice(0,30),click,opaque,
   fs:own?parseFloat(q.fontSize):0,cut:!!own&&(q.overflow==='hidden'||q.textOverflow==='ellipsis'||q.overflowX==='hidden')&&(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+3),
   fixed:q.position==='fixed'});}
 /* çakışma: yalnız anlamlı türler (yazı-yazı, tuş-tuş, yazı-tuş), ata-torun değil, aynı tuşun içi değil */
@@ -68,8 +69,9 @@ for(let i=0;i<out.length;i++){const a=out[i];if(!a.txt&&!a.click)continue;
  for(let j=i+1;j<out.length;j++){const c=out[j];if(!c.txt&&!c.click)continue;if(a.e.contains(c.e)||c.e.contains(a.e))continue;
   const ca=croot(a.e),cc=croot(c.e);if(ca&&ca===cc)continue;if(ca&&(ca.contains(c.e)||c.e.contains(ca)))continue;if(cc&&(cc.contains(a.e)||a.e.contains(cc)))continue;
   const ak=a.txt||a.e===ca,ck=c.txt||c.e===cc;if(!ak||!ck)continue;
-  const ix=Math.min(a.r,c.r)-Math.max(a.l,c.l),iy=Math.min(a.b,c.b)-Math.max(a.t,c.t);if(ix<3||iy<3)continue;
-  const fr=ix*iy/Math.min(a.w*a.h,c.w*c.h);if(fr<.12)continue;
+  const RA=a.tr&&a.tr.length?a.tr:[a],RC=c.tr&&c.tr.length?c.tr:[c];let ix=0,iy=0,ar=0;
+  for(const p1 of RA)for(const p2 of RC){const x=Math.min(p1.right??p1.r,p2.right??p2.r)-Math.max(p1.left??p1.l,p2.left??p2.l),y=Math.min(p1.bottom??p1.b,p2.bottom??p2.b)-Math.max(p1.top??p1.t,p2.top??p2.t);if(x>=3&&y>=3&&x*y>ar){ar=x*y;ix=x;iy=y}}
+  if(!ar)continue;const sz=o=>(o.tr&&o.tr.length?o.tr.reduce((t,q3)=>t+q3.width*q3.height,0):o.w*o.h);const fr=ar/Math.max(1,Math.min(sz(a),sz(c)));if(fr<.12)continue;
   const kind=(a.txt&&c.txt)?'yazı-yazı':(a.click&&c.click)?'tuş-tuş':'yazı-tuş';ov.push({a:a.n,c:c.n,kind,ix:Math.round(ix),iy:Math.round(iy),fr:Math.round(fr*100)});}}
 /* kaplama: opak HUD kutularının 64x36 ızgarada kapladığı oran; orta görüş = ortadaki %50x%50 */
 const GX=64,GY=36;let hit=0,ch=0,cn=0;const boxes=out.filter(o=>o.opaque&&o.w*o.h<W*H*.5&&!(panelOpen&&o.e.closest('#panel')));
@@ -146,7 +148,7 @@ def hud_yorum(B, v, sahne, h3, img):
         B.ekle(f"hud:etiket-alti:{v}:{sahne}", 'hud', 'O', v, f"{len(lh)} dünya etiketi HUD'un altına giriyor", f"{sahne}: {', '.join(lh[:4])}",
                'HUD kutularının bulunduğu bölgelere düşen isim etiketlerini gizle ya da soldur (etiket çiziminde HUD dikdörtgenleriyle kesişim denetimi).', img)
     cov, covC = last['cov'], last['covC']
-    if not last['panelOpen']:
+    if not last['panelOpen'] and not sahne.startswith('panel') and sahne != 'npc-paneli':
         lim, limC = (22, 6) if last['coarse'] else (16, 4)
         if cov > lim or covC > limC:
             B.ekle(f"hud:kaplama:{v}:{sahne}", 'ferahlik', 'Y' if covC > limC * 2 or cov > lim + 12 else 'O', v, f"HUD ekranın %{cov}'ini kaplıyor (orta görüş %{covC})",
@@ -420,10 +422,13 @@ async def gorunum(p, port, nm, w, h, mob, ua, B, ilk):
             ust = await pg.evaluate("([x,y])=>{const e=document.elementFromPoint(x,y);return e&&(e.id==='ctx'||e.closest('#ctx'))?'':(e?(e.id||e.tagName):'yok')}", [c['l'] + c['w'] / 2, c['t'] + c['h'] / 2])
             if ust: B.ekle(f'dok:ctx-kapali:{nm}', 'dokunma', 'K', nm, 'Etkileşim tuşunun üstünü başka öğe kapatıyor', f'orta noktada {ust}', 'Kapatan öğeye pointer-events:none ver ya da z-index düzelt.', f'{nm}-2-etkilesim.png')
             else:
+                fb0 = await ev("(()=>{const l=document.getElementById('lootlog'),b=document.getElementById('banner'),m=document.getElementById('msgs');return [l?l.childElementCount:0,b?b.textContent.length+':'+getComputedStyle(b).opacity:'',m?m.childElementCount:0].join('|')})()")
                 await pg.mouse.click(c['l'] + c['w'] / 2, c['t'] + c['h'] / 2) if not mob else await pg.touchscreen.tap(c['l'] + c['w'] / 2, c['t'] + c['h'] / 2)
                 await pg.wait_for_timeout(1500)
                 po = await ev("(()=>{const p=document.getElementById('panel');return (typeof PANEL!=='undefined'&&!!PANEL)||!!(p&&getComputedStyle(p).display!=='none'&&p.getBoundingClientRect().width>50)||!!document.querySelector('.modal')})()")
-                if po:
+                fb1 = await ev("(()=>{const l=document.getElementById('lootlog'),b=document.getElementById('banner'),m=document.getElementById('msgs');return [l?l.childElementCount:0,b?b.textContent.length+':'+getComputedStyle(b).opacity:'',m?m.childElementCount:0].join('|')})()")
+                if not po and fb0 != fb1: pass  # kilitli özellik: mesaj/afiş ile geri bildirim verdi, sorun değil
+                elif po:
                     h3 = [await pg.evaluate(HUD)]; h3 += [h3[0], h3[0]]; await shot('3-npc-panel'); hud_yorum(B, nm, 'npc-paneli', h3, f'{nm}-3-npc-panel.png')
                 elif await ev("(()=>{const it=nearestInter();if(!it)return false;it.act();return true})()") and (await pg.wait_for_timeout(1200) or True) and await ev("(typeof PANEL!=='undefined'&&!!PANEL)||!!document.querySelector('.modal')"):
                     B.ekle(f'akis:ctx-tik:{nm}', 'akis', 'Y', nm, 'Etkileşim tuşu tepki vermiyor (F/act çalışıyor)', hd['ad'], 'Tuşun click/touch dinleyicisini ve üstündeki saydam katmanları denetle.', f'{nm}-2-etkilesim.png')
@@ -491,8 +496,11 @@ def rapor(B, sure):
     json.dump(L, open(os.path.join(OUT, 'bulgular.json'), 'w'), ensure_ascii=False, indent=1)
     if '--taban' in A: json.dump({'k': sorted(B.seen)}, open(TABAN, 'w'), ensure_ascii=False, indent=0)
     print('\n'.join(o[:3]))
-    for f in L[:25]: print(f"  [{f['cid']}]{'*' if f.get('yeni') else ' '} {f['kat']:8} {f['baslik'][:90]}")
-    if len(L) > 25: print(f'  … +{len(L) - 25} (rapor.md)')
+    tek = {}
+    for f in L: tek.setdefault((f['cid'], f['kat'], f['baslik']), []).append(f['ekran'])
+    for i, ((c, k, b), e) in enumerate(tek.items()):
+        if i >= 25: print(f'  … +{len(tek) - 25} (rapor.md)'); break
+        print(f"  [{c}] {k:8} {b[:80]} · {','.join(sorted(set(e)))}")
     print('rapor:', os.path.relpath(os.path.join(OUT, 'rapor.md'), ROOT))
     return say['K']
 
