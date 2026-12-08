@@ -40,12 +40,26 @@ async def main():
         for i in range(20):
             mv = 'wasd'[(i // 6) % 4]
             await pg.keyboard.down(mv); await pg.keyboard.press(keys[i % len(keys)]); await pg.wait_for_timeout(260); await pg.keyboard.up(mv)
-            await ev("(()=>{try{if(P.mp!=null)P.mp=ST.maxMp;if(P.hp<ST.maxHp*.5)P.hp=ST.maxHp}catch(e){};return 1})()")
-        st = json.loads(await ev("JSON.stringify({dead:Z.enemies.filter(e=>e.dead).length,n:Z.enemies.length,xp:P.xp,lvl:P.lvl,pd:P.dead})"))
+            await ev("(()=>{try{if(P.mp!=null)P.mp=ST.maxMp;P.hp=ST.maxHp;P.ifr=Math.max(P.ifr||0,1)}catch(e){};return 1})()")
+        # V7-27: savaşta oyuncu dokunulmaz + can dolu (test öldürmeyi ölçer, hayatta kalmayı değil; yavaş çizicide ölüm/kasabaya dönüş testi bozuyordu). Yazılım çizicide (6–9 FPS) 20 tur bazen yetmez; öldürme yoksa yerinde durup saldırmaya devam et (en çok ~10 sn)
+        Q = "JSON.stringify({dead:Z.enemies.filter(e=>e.dead).length,n:Z.enemies.length,xp:P.xp,lvl:P.lvl,pd:P.dead})"
+        for i in range(36):
+            st = json.loads(await ev(Q))
+            if st['dead'] > dead0 or st['n'] < 12: break
+            await pg.keyboard.press(keys[i % len(keys)]); await pg.wait_for_timeout(280)
+            await ev("(()=>{try{if(P.mp!=null)P.mp=ST.maxMp;P.hp=ST.maxHp;P.ifr=Math.max(P.ifr||0,1)}catch(e){};return 1})()")
+            if i == 18 and st['dead'] <= dead0:  # ikinci şans: düşmanları dibinde yeniden doğur
+                await ev("(()=>{try{closePanel();modalClose()}catch(e){};const ks=Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).slice(0,2);for(let j=0;j<4;j++){const a=j*1.57;spawnEnemy(Z,ks[j%ks.length],P.x+Math.cos(a)*1.3,P.z+Math.sin(a)*1.3,0);}return 1})()")
+        await pg.wait_for_timeout(600)
+        st = json.loads(await ev(Q))
+        if st['dead'] <= dead0:  # teşhis: neden öldürülemedi
+            print('  teşhis:', await ev("JSON.stringify({MODE,kind:Z&&Z.kind,panel:PANEL,modal:!!document.querySelector('.modal'),hp:P.hp,dead:P.dead,busy:P.busy,ifr:P.ifr,maxHp:ST.maxHp,dmg:ST.dmg,cls:P.cls,eh:(Z.enemies.find(e=>!e.dead)||{}).hp,near:Z.enemies.filter(e=>!e.dead&&Math.hypot(e.x-P.x,e.z-P.z)<3).length})"))
         if '-v' in sys.argv: print('  savaş:', st, 'önce', x0, dead0)
         ok(st['dead'] > dead0 or st['n'] < 12, f"tuşlarla en az bir düşman öldü ({st['dead']} ölü)")
         ok(st['xp'] != x0['xp'] or st['lvl'] > x0['lvl'], 'XP arttı')
-        ok(await ev("(()=>{DDLEFT=0;Z.sw=1;playerDie();return P.dead===true||!!document.querySelector('#deathO:not(.hide),.dth,#dth')})()"), 'ölüm durumu (anında)')
+        dd = await ev("(()=>{DDLEFT=0;Z.sw=1;P.ifr=0;playerDie();return P.dead===true||!!document.querySelector('#deathO:not(.hide),.dth,#dth')})()")
+        if not dd: print('  teşhis ölüm:', await ev("JSON.stringify({MODE,kind:Z&&Z.kind,pvp:!!(Z&&Z.pvp),hp:P.hp,dead:P.dead,hc:P.hc,modal:!!document.querySelector('.modal')})"))
+        ok(dd, 'ölüm durumu (anında)')
         await pg.wait_for_timeout(1500)
         await ev("(()=>{respawn();return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)
         r = json.loads(await ev("JSON.stringify({d:P.dead,v:P.rig&&P.rig.root.visible,hp:P.hp>=ST.maxHp*.99})"))

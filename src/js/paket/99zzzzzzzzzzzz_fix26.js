@@ -31,7 +31,7 @@ XTICK.push(dt=>{const r=P&&P.rig;if(!r||!r.head)return;HLT26-=dt;if(HLT26<=0){HL
    (kese birikmez, ganimet ×, XP × yok). Eski kayıtta kesede altın varsa bir kez oyuncuya verilir.
    Kasabada karakterin üstündeki "Yol göster" düğmesi (ar15 çipi) kaldırıldı; yerdeki 3B ok efekti kalır. */
 const DV26=Object.freeze({n:0,kese:0});
-dvCard8=function(){};dvHud8=function(){const h=document.getElementById('dv8h');if(h)h.remove();};
+/* hooks:kasıtlı: dövüş kartı kapatıldı */ dvCard8=function(){};dvHud8=function(){const h=document.getElementById('dv8h');if(h)h.remove();};
 XTICK.push(()=>{if(P&&P.dv8!==DV26){const d=P.dv8;if(d&&d.kese>0){P.gold+=d.kese;try{msg('Kese kaldırıldı · içindeki '+d.kese.toLocaleString('tr-TR')+' altın çantana eklendi');}catch(e){}}P.dv8=DV26;
  for(const id of ['dv8c','dv8h']){const x=document.getElementById(id);if(x)x.remove();}}});
 {const st=document.createElement('style');st.textContent='#dv8c,#dv8h,#ar15{display:none!important}';document.head.appendChild(st);}
