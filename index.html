@@ -16941,7 +16941,7 @@ function tlStep10(o,dt){const k=o.kind;
  let spd=0;const dP=Math.hypot(P.x-o.x,P.z-o.z);
  if(k==='rat'){if(dP<3.5){const ax=(o.x-P.x)/(dP||1),az=(o.z-P.z)/(dP||1);if(!blocked(o.x+ax*.6,o.z+az*.6,.1)){o.tx=o.x+ax*3;o.tz=o.z+az*3;}}else if(o.st!=='go'&&(o.t-=dt)<=0){o.st='go';tlPick10(o);}}
  else if(k==='dog'){if(o.mode==='sleep'){if(o.rig.q12){o.rig.q12.lie=1;animRig(o.rig,dt,{spd:0,act:null,hurt:0,T});return;}/* V6-12 dört ayaklı: gerçek yatış pozu */o.rig.body.rotation.z=.9;o.rig.root.position.y=-.08;animRig(o.rig,0,{spd:0,act:null,hurt:0,T});return;}
-  if(o.mode==='roam'&&dP<3.2&&dP>1.3){o.tx=P.x;o.tz=P.z;o.st='go';o.wag=Math.max(o.wag,.5);}else if(o.mode==='gate'&&dist(o.x,o.z,o.hx,o.hz)>4){o.tx=o.hx;o.tz=o.hz;o.st='go';}}
+  if(o.mode==='roam'&&o.cd>0)o.cd-=dt;if(o.mode==='roam'&&dP<3.2&&!(o.cd>0)){o.cur=(o.cur||0)+dt;if(o.cur>4){o.cur=0;o.cd=25;o.tx=o.x;o.tz=o.z;o.st='idle';o.t=.3;}else if(dP>1.3){o.tx=P.x;o.tz=P.z;o.st='go';o.wag=Math.max(o.wag,.5);}}else if(o.mode==='roam'&&dP>=3.2&&o.cur>0){o.cur=Math.max(0,o.cur-dt);}else if(o.mode==='gate'&&dist(o.x,o.z,o.hx,o.hz)>4){o.tx=o.hx;o.tz=o.hz;o.st='go';}}
  else if(k==='guard'&&o.mode==='post'){o.tx=o.hx;o.tz=o.hz;}
  else if(k==='guard'&&o.mode==='patrol'&&o.st==='idle'&&o.t<=0){o.pi=(o.pi+1)%PATROL10.length;const p=PATROL10[o.pi];const fp=tlFree10(p[0],p[1]);if(losClear(o.x,o.z,fp.x,fp.z)){o.tx=fp.x;o.tz=fp.z;o.st='go';}else{o.t=.2;}}
  if(o.st==='go'){const dx=o.tx-o.x,dz=o.tz-o.z,d=Math.hypot(dx,dz);
@@ -22203,7 +22203,7 @@ function relay21(){for(const b of KB21){const L=LAY21[b.id];if(!L||b.r0)continue
   for(const l of b.lights)mp(l,0,2);if(b.mounts)for(const m of b.mounts)mp(m,0,1,1);if(b.chim)mp(b.chim,0,1);if(b.add21)for(const a of b.add21)b.furn.push(a.slice());}}
 /* kuyu çevresi: geçit (kafes), kademe sunağı, harita cihazı, derin kuyu, dönüş portalı, meydan ışınlanma taşı */
 relay21();
-const RIM21=[['wp',23,24.3],['tier',18.6,20],['device',27.4,20],['xs_kuyu',23,15.7],['portal',26.4,16.6],['npc3:^Işınlanma Taşı · Meydan',19.7,23.4]];
+const RIM21=[['wp',23,23.4],['tier',18.6,20],['device',27.4,20],['xs_kuyu',23,15.7],['portal',26.4,16.6],['npc3:^Işınlanma Taşı · Meydan',19.7,23.4]];
 /* eski düzenden temizlenecek noktalar (tezgâhlar, örs, kazan, şenlik ateşi, ön izleme kaidesi) */
 const CLR21=[[16,15,1.7],[30,15,1.7],[16,25,1.7],[30,25,1.7],[17.5,13.4,.9],[15,13,.7],[31.5,13.6,.9],[23,20,3.4],[23,16.5,1]];
 function mix21(a,b,t){C21.setHex(a);const r=C21.r,g=C21.g,bb=C21.b;C21.setHex(b);C21.setRGB(r+(C21.r-r)*t,g+(C21.g-g)*t,bb+(C21.b-bb)*t);return C21.getHex();}
@@ -22536,7 +22536,7 @@ function relocate21(z,full){if(!z||z!==TOWN)return;const keep=keepSet21(z);
   const rig=place21(z,it,t[1],t[2],o);if(isNpc&&rig&&!o.face){const k=b.keeper;if(k&&k.c)rig.yaw.rotation.y=Math.atan2(k.c[2]-t[1],k.c[3]-t[2]);}
   if(isStone)it.r=Math.max(it.r||1.6,1.6);}
  /* 3) kuyu çevresi */
- for(const[s,x,y] of RIM21){const it=findIt21(z,s);if(!it)continue;const carry=s==='tier'||s==='device'?1.6:0;place21(z,it,x,y,{carry:carry||0,dropOld:/^xs_|^wp$|Işınlanma/.test(s)||s.startsWith('npc3'),face:null});if(s==='wp'){it.label=tk21('Kafes · Mahzene in','Cage · Descend');it.r=2.2;relabel21(z,x,y,tk21('⛓ Kafes Asansör','⛓ Cage Lift'),tk21('Mahzene in · kontrol noktaları','Descend · checkpoints'));}if(s==='xs_kuyu'){it.label=tk21('Derin Kuyu','Deep Well');relabel21(z,x,y,tk21('⛬ Derin Kuyu','⛬ Deep Well'),tk21('Sonsuz iniş','Endless descent'));}
+ for(const[s,x,y] of RIM21){const it=findIt21(z,s);if(!it)continue;const carry=s==='tier'||s==='device'?1.6:0;place21(z,it,x,y,{carry:carry||0,dropOld:/^xs_|^wp$|Işınlanma/.test(s)||s.startsWith('npc3'),face:null});if(s==='wp'){it.label=tk21('Kafes · Mahzene in','Cage · Descend');it.r=2.6;/* V7-31: kapı/taş yok; kafesin kendisi */relabel21(z,x,y,tk21('⛓ Kafes Asansör','⛓ Cage Lift'),tk21('Mahzene in · kontrol noktaları','Descend · checkpoints'));}if(s==='xs_kuyu'){it.label=tk21('Derin Kuyu','Deep Well');relabel21(z,x,y,tk21('⛬ Derin Kuyu','⛬ Deep Well'),tk21('Sonsuz iniş','Endless descent'));}
   if(s==='portal'&&it.g){it.g.position.set(x,0,y);}}
  /* 4) binaların içinde/kuyunun üstünde kalan diğer etkileşimler dışarı */
  for(const it of z.inter){if(it.k21t)continue;if(inAny21(it.x,it.z,.3)||inHole21(it.x,it.z,.9)){const p=outSpot21(z,it.x,it.z);place21(z,it,p.x,p.z,{dropOld:/^xs_/.test(it.kind)});it.k21t=0;it.k21o=1;}}
