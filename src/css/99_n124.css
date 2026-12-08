@@ -1,0 +1,4 @@
+/* 124 · Yeni sürüm çipi: üst orta, güvenli alanın altında, oyunu bölmez */
+#upd124{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;background:#171412;border:1px solid var(--brs0,#8C734B);border-radius:3px;color:var(--brs2,#D4BA8A);font-size:13px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#upd124 .x124{background:none;border:0;color:#a89a84;font-size:14px;cursor:pointer;padding:0 4px;min-width:28px;min-height:28px}
+@media(pointer:coarse){#upd124 .x124{min-width:44px;min-height:44px}}
