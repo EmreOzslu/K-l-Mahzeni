@@ -35,7 +35,8 @@ pirinç `--brs0 #8C734B` `--brs1 #B89B6A` `--brs2 #D4BA8A` · kül-kahve yüzey 
 Başlık Cinzel, gövde Inter/Alegreya Sans; köşe 2–3 px; neon, kalın gölge, sert kırmızı kenar yok. Mobil HUD sade, öğeler üst üste binmez. Yalnız transform/opacity animasyonu.
 
 ## 5 · Ekip (ana oturum yöneticidir)
-Ana oturum işi böler, uzmanı çağırır, raporu doğrular ve **tek başına** `ship.sh` ile gönderir. Uzman commit atmaz; 8 satırlık rapor döner (Yapılan · Dosyalar · Kapılar · Önce/sonra · Doğrulanmayan · Devir). Kalite kontrol ajan değil, `ship.sh` kapılarıdır.
+Ana oturum işi böler, uzmanı çağırır, raporu doğrular ve `ship.sh` ile gönderir. Uzman commit atmaz; 8 satırlık rapor döner (Yapılan · Dosyalar · Kapılar · Önce/sonra · Doğrulanmayan · Devir).
+**Fabrika (fordist bant):** Emre "fabrikayı çalıştır" derse `/fabrika` (`.claude/skills/fabrika`). Önce **müdür** (`tools/mudur.py`, baş modül): kuyruk, bütçe, rota, istasyon modeli, parti, sahiplenme; sonra düğme. Her oturum/hesap aynı komutla, çakışmadan çalışır (paralelde ayrı `--hat`). Sabit sıra: planlama → `bulucu` → `teknik` → `gorsel` → `arayuz` (ya da küçük işte `ana`) → `testci` → `kalite`. Damgalar `tools/fabrika.py`'de; bantta sevkiyatı (ship.sh → main + dal push, `plan.py bitir`) yalnız `kalite` yapar, red işi sorumlu istasyona geri yollar (en çok 2).
 | İş | Ajan |
 |---|---|
 | FPS, kare döngüsü, kanca çakışması, derleme, CI, Android | `teknik` |
@@ -43,6 +44,7 @@ Ana oturum işi böler, uzmanı çağırır, raporu doğrular ve **tek başına*
 | HUD, panel, menü, mobil/kumanda/Safari, yazı tipi | `arayuz` |
 | Oyuncu gözüyle deneme: HUD yerleşimi, dokunma kolaylığı, NPC duruşu, şehir kalabalığı (kod değiştirmez, rapor verir) | `testci` (`/testci`, araç `deneyim.py`) |
 | Kod nerede? (ucuz) · Ne tutar, hangi model? | `bulucu` · `ekonomi` |
+| Bandın son istasyonu: kapılar + kural denetimi, ONAY → ship.sh (yalnız `/fabrika`) | `kalite` |
 Oyun tasarımı, anlatı, ses, çeviri: ana oturum (BIRIMLER §2, §4, §6). Küçük iş (tek dosya, < 20 satır) uzmana verilmez.
 **İnisiyatif:** iş tablodaki alana giriyor ve küçük değilse ana oturum Emre'ye sormadan uzmanı çağırır. Ayrıca kendiliğinden: ship.sh `⚠ HOOKS` ya da perf/qa kırmızı → `teknik` inceler; görünüş değişti → `gorsel` kapılarını; HUD/CSS değişti → `arayuz` kapılarını doğrular; HUD, şehir, NPC ya da etkileşim değişti → gönderimden önce `testci` oyuncu gözüyle dener (`/testci hızlı`). Doğrudan çağrı: `/teknik <görev>`, `/gorsel <görev>`, `/arayuz <görev>`, `/testci [odak]` ya da "teknik ajanına …" cümlesi.
 
