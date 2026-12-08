@@ -1,5 +1,6 @@
 /* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
 body.mob:has(#dlg.on) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
+body.mob.port:has(#dlg.on) #xqt{opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 body.dun60 #kmver{display:none!important}
 /* orta-üst kart sırası (60_ilk.js Q60) */
 .q60{visibility:hidden!important;pointer-events:none!important}

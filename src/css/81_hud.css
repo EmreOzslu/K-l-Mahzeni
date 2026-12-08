@@ -8,11 +8,13 @@
 #bMenu26{opacity:.85}
 /* diyalog: kompakt, yarı saydam; mobil yatayda joystik ile iksirler arasında */
 #dlg{border-radius:3px!important;border:1px solid rgba(61,55,49,.6)!important;background:rgba(23,20,18,.68)!important;box-shadow:none!important}
-body.mob.land #dlg{left:calc(env(safe-area-inset-left) + 104px)!important;right:auto!important;transform:none!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:min(44vw,380px)!important;max-width:min(44vw,380px)!important;padding:6px 10px!important}
-body.mob.land #dlg *{font-size:12px!important;line-height:1.4!important}
-body.mob.land #dlg b,body.mob.land #dlg h3,body.mob.land #dlg .n{font:600 11px/1.3 var(--ft76)!important;color:var(--brs1)!important}
-body.mob.port #dlg{width:calc(100vw - 24px)!important;max-width:none!important;left:12px!important;right:auto!important;transform:none!important}
-body.mob.port #dlg *{font-size:13px!important}
+/* #dlg TEK KAYNAK (mobil yerleşim): zoom yok; konum/genişlik yalnız burada, safe-area dahil */
+body.mob #dlg{right:auto!important;transform:none!important;max-width:none!important;padding:6px 10px!important}
+body.mob.land #dlg{left:calc(env(safe-area-inset-left) + 104px)!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:min(44vw,380px)!important;min-width:240px}
+body.mob.land #dlg *,body.mob #dlg p{font-size:10.5px!important;line-height:1.4!important}
+body.mob.land #dlg b,body.mob.land #dlg h3,body.mob.land #dlg .n{font:600 10.5px/1.3 var(--ft76)!important;color:var(--brs1)!important}
+body.mob.port #dlg{left:calc(env(safe-area-inset-left) + 12px)!important;top:calc(146px + env(safe-area-inset-top))!important;bottom:auto!important;width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))!important}
+body.mob.port #dlg *{font-size:11.5px!important}
 /* yatay mobil: tasarımdaki ince can/ruh kümesi */
 body.mob.land #pst10{top:calc(var(--st,0px) + 4px);width:176px;gap:2px;opacity:.92}
 body.mob.land #pst10>div{height:4px;border-radius:1px;overflow:visible;margin-top:11px;background:rgba(20,16,13,.8);box-shadow:inset 0 0 0 1px rgba(200,176,144,.14)}

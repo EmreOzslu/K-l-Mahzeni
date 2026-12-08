@@ -48,7 +48,7 @@ if(AND_WEB){document.documentElement.classList.add('andweb');
  document.addEventListener('pointerup',e=>{if(MODE==='play'&&!/INPUT|TEXTAREA/.test(e.target.tagName))fs();},{passive:true});
  ['#bCont','#cGo'].forEach(s=>{const b=$(s);if(b)b.addEventListener('click',fs);});
  const _rb=rumble;rumble=function(s,w,ms){_rb(s,w,ms);try{if(!padGet()&&SET.rumble!==false&&navigator.vibrate&&Math.max(s||0,w||0)>.35)navigator.vibrate(Math.round(ms||50));}catch(e){}};
- const fix=()=>{try{resize();hudLayout();mobLayout();}catch(e){}};
+ const fix=()=>{try{resize();reflowHud(0);}catch(e){}};
  if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(window.__vvT);window.__vvT=setTimeout(fix,120);});
  document.addEventListener('fullscreenchange',()=>setTimeout(fix,250));[300,1200,3000].forEach(t=>setTimeout(fix,t));
  /* yüksek DPI Android ekranlarda net ama hafif: 1.5 tavan */

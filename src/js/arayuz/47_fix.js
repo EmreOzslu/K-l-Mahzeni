@@ -1,9 +1,9 @@
 /* ================= Ganimet günlüğü mananın üstünde · kol odağı tıklamadan sonra yerinde kalır ================= */
 /* --- 1) eşya/küre/malzeme alındı yazıları: mana küresinin hemen üstünde, küçük ve saydam --- */
 const LLOG=(function(){const el=document.createElement('div');el.id='lootlog';document.body.appendChild(el);return el;})();
-function llFit(){const o=document.getElementById('oM');if(!o)return;const r=o.getBoundingClientRect();if(!r.width){LLOG.style.display='none';return;}LLOG.style.display='flex';LLOG.style.left=(r.left+r.width/2)+'px';LLOG.style.bottom=(innerHeight-r.top+6)+'px';}
-setInterval(llFit,800);addEventListener('resize',llFit);setTimeout(llFit,400);
-function llPush(h){const d=document.createElement('div');d.className='ll';d.innerHTML=h;LLOG.appendChild(d);while(LLOG.children.length>5)LLOG.removeChild(LLOG.firstChild);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),600);},3200);}
+let LLK='';function llFit(){const o=document.getElementById('oM');if(!o)return;const r=o.getBoundingClientRect(),k=r.width?((r.left+r.width/2)|0)+'|'+((innerHeight-r.top+6)|0):'-';if(k===LLK)return;LLK=k;if(!r.width){LLOG.style.display='none';return;}LLOG.style.display='flex';LLOG.style.left=(r.left+r.width/2)+'px';LLOG.style.bottom=(innerHeight-r.top+6)+'px';}
+{const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);llFit();return r;};}setTimeout(llFit,400);
+function llPush(h){llFit();const d=document.createElement('div');d.className='ll';d.innerHTML=h;LLOG.appendChild(d);while(LLOG.children.length>5)LLOG.removeChild(LLOG.firstChild);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),600);},3200);}
 {const _pu=pickup;pickup=function(o,manual){const _m=msg;let full=false;msg=function(h){if(/Çanta dolu/.test(h)){full=true;return _m.apply(this,arguments);}llPush(h);};try{return _pu.apply(this,arguments);}finally{msg=_m;}};}
 /* --- 2) kol: panel yeniden çizilince odak aynı ya da en yakın öğede kalsın --- */
 let PFSIG=null;

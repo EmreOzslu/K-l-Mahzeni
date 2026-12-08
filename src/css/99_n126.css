@@ -43,7 +43,6 @@ body.mob #pBody small{font-size:11px!important}
 :is(#bSet,#bMnt,#bFs,#bSk2,#bPas2,#bNet,#bAuto9,#oh10){overflow:visible}
 /* katlı hedef kartı, telefonda sol üstteki çekmece düğmesine (#drwb10, 76–114 px) değmesin */
 body.mob #gl14.kat126{top:calc(var(--st,0px) + 165px)!important}/* kart zoom .75 ile ölçekli: ~124 px */
-#lootlog.mv126{top:var(--llt126)!important}
 /* yatay telefonda diyalog kutusu alt-soldayken etkileşim tuşu onun üstüne binmesin: kutu açıkken tuş yukarı kayar */
 body.mob.land:has(#dlg.on) #ctx{translate:0 -48px}
 /* dikey telefonda mesaj akışı sabit olarak görev panelinin (#xqt, ~200–306 px) altında */
