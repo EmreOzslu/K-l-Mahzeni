@@ -67,6 +67,8 @@ function s2l138(c){return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);}
 /* ---- ayarlar: iki işlevsel satır ---- */
 const KS138=[0,5,10,15,20,30],CS138=[0,20,40,60,80];
 {const _sh=setHTML;setHTML=function(){const T=typeof t27==='function'?t27:(a,b)=>a;
- return _sh.apply(this,arguments)+`<div class="li"><span>${T('Keskinlik','Sharpness')}</span><button class="btn sm" data-kesk138="1">%${kv138()}</button></div><div class="li"><span>${T('Netlik (orta ton kontrastı)','Clarity (midtone contrast)')}</span><button class="btn sm" data-clar138="1">%${cv138()}</button></div>`;};}
+ let h=_sh.apply(this,arguments),net='';
+ h=h.replace(/<div class="li"><span>[^<]*<\/span><button class="btn sm" data-net132="1">[\s\S]*?<\/button><\/div><div class="aciklama132"[^>]*>[^<]*<\/div>/,m=>{net=m;return '';});
+ return h+`<div class="grup138"><h3>${T('Görüntü','Display')}</h3>${net}<div class="li"><span>${T('Keskinlik','Sharpness')}</span><button class="btn sm" data-kesk138="1">%${kv138()}</button></div><div class="li"><span>${T('Netlik (orta ton kontrastı)','Clarity (midtone contrast)')}</span><button class="btn sm" data-clar138="1">%${cv138()}</button></div></div>`;};}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-kesk138],[data-clar138]');if(!t)return;const k=t.hasAttribute('data-kesk138'),L=k?KS138:CS138,v=k?kv138():cv138();
  let i=L.indexOf(v);i=i<0?0:(i+1)%L.length;if(k)SET.kesk=L[i];else SET.clar=L[i];try{saveSet();}catch(_){}t.textContent='%'+L[i];},true);
