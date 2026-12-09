@@ -24031,12 +24031,14 @@ function houseFill30(i){const c=new THREE.Color(typeof HROOF21!=='undefined'?HRO
  2) Öğrenilen tavan: 45 sn sorunsuz oyundan sonraki tavan saklanır, sonraki açılış oradan başlar (açılışta takılma olmasın).
  3) Masaüstü bloom zincirinin hedeflerine 4× MSAA; MSAA varsa FXAA kapalı (dokuları yumuşatmasın).
  SET.net31===false eski tavanlara döner (Ayarlar). Kare başına iş yok: 400 ms'lik bir kontrol. */
+/* Ultra kilidi (138_kilit): tavan inmez, km_net31 okunmaz/yazılmaz */
+function lk138(){try{return typeof lock138==='function'&&lock138();}catch(e){return false;}}
 const NET31={nat:1,min:1,cap:1,need:40,good:0,downT:0,upT:0,saveT:0,saved:false};
 function natDpr31(){let d=devicePixelRatio||1;if(TV10)return null;return Math.min(d,3);}
 function oldCap31(){let m=HIGH?1.75:MID?1.5:1.15;try{if(typeof AND_WEB!=='undefined'&&AND_WEB)m=Math.min(m,1.5);}catch(e){}return m;}
 function netOn31(){return SET.net31!==false&&!TV10&&!LOW;}
 function netInit31(){const n=natDpr31();NET31.min=Math.min(n||1,oldCap31());NET31.nat=netOn31()&&n?Math.max(NET31.min,n):NET31.min;
- let c=NET31.nat;try{const v=+localStorage.getItem('km_net31');if(v>0)c=Math.max(NET31.min,Math.min(NET31.nat,v));}catch(e){}NET31.cap=c;}
+ let c=NET31.nat;try{const v=lk138()?0:+localStorage.getItem('km_net31');if(v>0)c=Math.max(NET31.min,Math.min(NET31.nat,v));}catch(e){}NET31.cap=c;}
 netInit31();
 /* taban DPR artık tavana bağlı (69_fps dprBase10'u sarmalama; düz tavan değeri döner) */
 {const _db=dprBase10;dprBase10=function(){if(!netOn31())return _db.apply(this,arguments);return Math.min(devicePixelRatio||1,NET31.cap);};}
@@ -24050,10 +24052,10 @@ setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden||!
  const fps=1000/FGOV.ema*(SET.bat?2:1);
  if(FGOV.lv===0&&fps>=59&&now>FGOV.lockUp&&NET31.cap<NET31.nat-.01){if(++NET31.good>=NET31.need){NET31.good=0;NET31.cap=Math.min(NET31.nat,NET31.cap+.25);NET31.upT=now;FGOV.lockUp=now+3000;fgApply();}}
  else NET31.good=0;
- if(!NET31.saved){NET31.saveT+=.4;if(NET31.saveT>45){NET31.saved=true;try{localStorage.setItem('km_net31',String(NET31.cap));}catch(e){}}}
+ if(!NET31.saved){NET31.saveT+=.4;if(NET31.saveT>45){NET31.saved=true;try{if(!lk138())localStorage.setItem('km_net31',String(NET31.cap));}catch(e){}}}
  if(now-NET31.downT>180000&&now-NET31.upT>180000)NET31.need=40;},400);
 /* öğrenilen değer düşüşten sonra güncellensin: 45 sn'lik kayıt bir kez, sonra her tavan değişiminde */
-{const _fa=fgApply;fgApply=function(){const r=_fa.apply(this,arguments);try{if(NET31.saved)localStorage.setItem('km_net31',String(NET31.cap));}catch(e){}return r;};}
+{const _fa=fgApply;fgApply=function(){const r=_fa.apply(this,arguments);try{if(NET31.saved&&!lk138())localStorage.setItem('km_net31',String(NET31.cap));}catch(e){}return r;};}
 /* masaüstü bloom zinciri: 4× MSAA hedef, FXAA kapalı */
 function msaa31(){try{const c=composer||FGOV.comp;if(!c||c.msaa31||!renderer.capabilities.isWebGL2||SET.aa10===false)return;
  for(const t of [c.renderTarget1,c.renderTarget2])if(t){t.samples=4;t.dispose();}c.msaa31=1;if(c.fx10)c.fx10.enabled=false;c.setSize(innerWidth,innerHeight);}catch(e){console.warn('msaa31',e);}}
@@ -31450,6 +31452,79 @@ function open135(){const s=document.getElementById('mns135');if(!s)return;s.inne
  {const _c=ctx131;ctx131=function(){const m=document.getElementById('mns135');if(m&&MN135.open)return m;return _c.apply(this,arguments);};}
  {const _op=openPanel;openPanel=function(){if(MN135.open)close135();return _op.apply(this,arguments);};}
  XTICK.push(dt=>{MN135.t=(MN135.t||0)-dt;if(MN135.t>0)return;MN135.t=1.5;if(!MN135.open&&tch135()){const a=document.getElementById('bSet');if(a&&a.getBoundingClientRect().width>2)pos135();}});}
+
+/* KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast)
+ Emre'nin bilinçli isteği: Ultra'da renderer DPR'si oyun boyunca yerel DPR (≤3) kalır; FPS düşse de çözünürlük inmez (bedel: yavaş cihazda FPS).
+ 1) lock138() = Netlik Ultra && !TV10. Kilitli iken: dprBase10 yerel DPR'yi verir (NET31 tavanı/öğrenilmiş km_net31 kullanılmaz), FG_PR çarpanları fgApply süresince 1,
+    renderer.setPixelRatio yerel DPR dışındaki çağrıları (W2DR/DRS/alpha/android) yok sayar, NET31 tavan inişi atlanır (FGOV kademesi doğrudan artar: bloom/TX12/FX13/PBUD çalışır).
+    Dengeli/Pil/TV: eski davranış.
+ 2) SET.kesk (0-30, vars. 10) + SET.clar (0-80, vars. 40): ikisi 0 ise geçiş kapalı (sıfır maliyet). Ton haritası + sRGB'den sonra: yerel min/maks'a kenetli
+    kontrast uyarlamalı keskinleştirme (halo yok) + orta tonlarda köşegen bulanıktan yerel kontrast. Masaüstü: composer'ın son ShaderPass'ı (FXAA'dan sonra).
+    Composer yoksa (mobil/LOW/FGOV lv2+): WebGL2 + EXT_color_buffer_float ise sahne 4x MSAA half-float hedefe çizilir, tek tam ekran üçgenle ekrana basılır (ACES zaten hedefte uygulanır, geçiş sRGB'ye çevirir).
+    WebGL1/uzantı yoksa geçiş atlanır. Kare başına `new` yok; hedef çizim tamponu boyutu değişince yeniden boyutlanır. */
+const KL138={rt:null,qs:null,qc:null,qm:null,ok:null,w:0,h:0,v:null,busy:false,sk:-1,sc:-1,u:[]};
+function kv138(){const k=SET.kesk;return k==null?10:Math.max(0,Math.min(30,+k||0));}
+function cv138(){const k=SET.clar;return k==null?40:Math.max(0,Math.min(80,+k||0));}
+function lock138(){try{return mode132()==='ultra'&&!TV10;}catch(e){return false;}}
+function on138(){return kv138()>0||cv138()>0;}
+/* ---- 1) DPR kilidi ---- */
+{const _db=dprBase10;dprBase10=function(){if(lock138())return Math.min(devicePixelRatio||1,3);return _db.apply(this,arguments);};}
+{const _fa=fgApply;fgApply=function(){if(!lock138())return _fa.apply(this,arguments);const o=FG_PR.slice();for(let i=0;i<FG_PR.length;i++)FG_PR[i]=1;try{return _fa.apply(this,arguments);}finally{for(let i=0;i<o.length;i++)FG_PR[i]=o[i];}};}
+{const _sp=renderer.setPixelRatio;renderer.setPixelRatio=function(v){if(lock138()&&Math.abs(v-Math.min(devicePixelRatio||1,3))>.001)return;return _sp.apply(this,arguments);};}
+{const d=Object.getOwnPropertyDescriptor(FGOV,'lv');if(d&&d.set){Object.defineProperty(FGOV,'lv',{configurable:true,get:d.get,set(v){if(lock138()&&v>d.get.call(this)){const c=NET31.cap;NET31.cap=NET31.min;try{d.set.call(this,v);}finally{NET31.cap=c;}}else d.set.call(this,v);}});}}
+{const _ni=netInit31;netInit31=function(){const r=_ni.apply(this,arguments);if(lock138()){NET31.cap=NET31.nat;NET31.saved=true;}return r;};}
+try{if(lock138())localStorage.removeItem('km_net31');}catch(e){}
+/* ---- 2) geçiş ---- */
+const VS138='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const FS138=`uniform sampler2D tDiffuse;uniform vec2 px;uniform float sh;uniform float cl;uniform float rad;varying vec2 vUv;
+vec3 T(vec2 o){vec3 c=texture2D(tDiffuse,vUv+o*px).rgb;
+#ifdef LIN
+c=clamp(c,0.,1.);c=mix(c*12.92,pow(c,vec3(.416667))*1.055-.055,step(.0031308,c));
+#endif
+return c;}
+void main(){vec3 c=T(vec2(0.)),a=T(vec2(0.,1.)),b=T(vec2(0.,-1.)),d=T(vec2(-1.,0.)),e=T(vec2(1.,0.));
+vec3 mn=min(c,min(min(a,b),min(d,e))),mx=max(c,max(max(a,b),max(d,e)));vec3 av=(a+b+d+e)*.25,o=c;
+if(sh>0.){vec3 amp=sqrt(clamp(min(mn,1.-mx)/max(mx,.001),0.,1.));o=clamp(c+(c-av)*amp*sh*4.,mn,mx);}
+if(cl>0.){float r=rad;vec3 q=(T(vec2(r,r))+T(vec2(-r,r))+T(vec2(r,-r))+T(vec2(-r,-r)))*.25;vec3 bl=q*.5+av*.3+c*.2;
+float L=dot(o,vec3(.2126,.7152,.0722)),Lb=dot(bl,vec3(.2126,.7152,.0722));float m=4.*L*(1.-L);
+o+=clamp((L-Lb)*cl*1.5*m,-.06,.06);}
+gl_FragColor=vec4(clamp(o,0.,1.),1.);}`;
+function uni138(u){u.sh.value=kv138()/100;u.cl.value=cv138()/100;}
+function px138(){const v=KL138.v||(KL138.v=new THREE.Vector2());renderer.getDrawingBufferSize(v);const w=v.x,h=v.y;
+ if(w!==KL138.w||h!==KL138.h){KL138.w=w;KL138.h=h;const pr=renderer.getPixelRatio();for(const u of KL138.u){u.px.value.set(1/w,1/h);u.rad.value=Math.max(2,1.6*pr);}if(KL138.rt)KL138.rt.setSize(w,h);}}
+function mk138(lin){const u={tDiffuse:{value:null},px:{value:new THREE.Vector2(1/1024,1/768)},sh:{value:0},cl:{value:0},rad:{value:2}};KL138.u.push(u);return u;}
+/* masaüstü: composer'ın son geçişi */
+function pass138(c){try{if(!c||c.cas138!==undefined||!THREE.ShaderPass)return;const u=mk138();const p=new THREE.ShaderPass({uniforms:u,vertexShader:VS138,fragmentShader:FS138});KL138.u[KL138.u.length-1]=p.uniforms;p.enabled=on138();c.addPass(p);c.cas138=p;KL138.w=0;}catch(e){c.cas138=null;console.warn('kilit138 pass',e);}}
+{const _sc=setupComposer;setupComposer=function(){const r=_sc.apply(this,arguments);pass138(composer);return r;};}
+pass138(composer);
+/* mobil/composer'sız yol: MSAA half-float hedef + tek üçgen */
+function mob138(){if(KL138.ok!==null)return KL138.ok;KL138.ok=false;try{const gl2=renderer.capabilities.isWebGL2;if(!gl2)return false;const ex=renderer.extensions;
+ if(!(ex.get('EXT_color_buffer_float')||ex.get('EXT_color_buffer_half_float')))return false;
+ const u=mk138();const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:VS138,fragmentShader:FS138,defines:{LIN:1},depthTest:false,depthWrite:false,toneMapped:false});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-1,-1,0,3,-1,0,-1,3,0]),3));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array([0,0,2,0,0,2]),2));
+ const q=new THREE.Mesh(g,m);q.frustumCulled=false;KL138.qs=new THREE.Scene();KL138.qs.add(q);KL138.qc=new THREE.OrthographicCamera(-1,1,1,-1,0,1);KL138.qm=m;KL138.mu=u;
+ px138();KL138.rt=new THREE.WebGLRenderTarget(KL138.w||2,KL138.h||2,{type:THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,samples:4,depthBuffer:true,stencilBuffer:false});
+ m.uniforms.tDiffuse.value=KL138.rt.texture;KL138.ok=true;}catch(e){console.warn('kilit138 mob',e);KL138.ok=false;}return KL138.ok;}
+function s2l138(c){return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);}
+{const _rr=renderer.render;
+ renderer.render=function(sc,cam){
+  if(sc!==scene||cam!==camera||KL138.busy||composer||!on138()||this.getRenderTarget()!==null||!mob138())return _rr.apply(this,arguments);
+  KL138.busy=true;let bg=null,r0=0,g0=0,b0=0;
+  try{px138();uni138(KL138.mu);
+   bg=scene.background;if(bg&&bg.isColor){r0=bg.r;g0=bg.g;b0=bg.b;bg.r=s2l138(r0);bg.g=s2l138(g0);bg.b=s2l138(b0);}else bg=null;
+   this.setRenderTarget(KL138.rt);
+   try{_rr.apply(this,arguments);}finally{this.setRenderTarget(null);if(bg){bg.r=r0;bg.g=g0;bg.b=b0;}}
+   const ar=this.info.autoReset,ac=this.autoClear;this.info.autoReset=false;this.autoClear=false;
+   try{_rr.call(this,KL138.qs,KL138.qc);}finally{this.info.autoReset=ar;this.autoClear=ac;}
+  }finally{KL138.busy=false;}};}
+/* kare başı: composer geçişini sona al, aç/kapat, değerleri eşitle */
+{const _rn=render;render=function(){const c=composer;if(c&&c.cas138){const p=c.cas138,ps=c.passes,on=on138();p.enabled=on;if(on){if(ps[ps.length-1]!==p){const i=ps.indexOf(p);if(i>=0)ps.splice(i,1);ps.push(p);}px138();uni138(p.uniforms);}}return _rn.apply(this,arguments);};}
+/* ---- ayarlar: iki işlevsel satır ---- */
+const KS138=[0,5,10,15,20,30],CS138=[0,20,40,60,80];
+{const _sh=setHTML;setHTML=function(){const T=typeof t27==='function'?t27:(a,b)=>a;
+ return _sh.apply(this,arguments)+`<div class="li"><span>${T('Keskinlik','Sharpness')}</span><button class="btn sm" data-kesk138="1">%${kv138()}</button></div><div class="li"><span>${T('Netlik (orta ton kontrastı)','Clarity (midtone contrast)')}</span><button class="btn sm" data-clar138="1">%${cv138()}</button></div>`;};}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-kesk138],[data-clar138]');if(!t)return;const k=t.hasAttribute('data-kesk138'),L=k?KS138:CS138,v=k?kv138():cv138();
+ let i=L.indexOf(v);i=i<0?0:(i+1)%L.length;if(k)SET.kesk=L[i];else SET.clar=L[i];try{saveSet();}catch(_){}t.textContent='%'+L[i];},true);
 
 })();
 </script>
