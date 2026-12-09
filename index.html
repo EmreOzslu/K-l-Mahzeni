@@ -2111,6 +2111,74 @@ body:is(.mob,.tch68) #dlg .og131 .og131s{position:sticky}
 body:is(.mob,.tch68).land #dlg:has(.og131s) p{padding-right:76px}
 body:is(.mob,.tch68) #dlg p{-webkit-mask-image:linear-gradient(#000 calc(100% - 10px),transparent);mask-image:linear-gradient(#000 calc(100% - 10px),transparent)}
 
+/* x137 · V7-29/30 · tek görünüm, sade bildirim, diyalog gövdesi normal boy, etiket paleti. Yazı tipi korunur; yalnız boy/renk/yerleşim. */
+:root{--et-kul:#A7A096;--et-altin:#D4BA8A;--et-kan:#C8503F;--et-zehir:#7FA874;--et-buz:#7FB0C0;--et-mor:#A58BC0}
+/* V7-29 · çift Menü düğmesi: dokunmatikte ☰ çekmecesi (#drwb10) kalkar; #mnb135 levhası tüm işleri (kale portalı dahil) görür. Kumanda çekmecesi (#drw10) korunur. */
+#drwb10{display:none!important}
+/* V7-30 · etiket paleti: rastgele neon renkler oyunun tonlarına bağlanır */
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd070" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd070" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd070" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd890" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd890" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd890" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#e0b060" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#e0b060" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#e0b060" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd040" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd040" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd040" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffc050" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffc050" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffc050" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffe0a8" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffe0a8" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffe0a8" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd080" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd080" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd080" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#d4ba8a" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#d4ba8a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#d4ba8a" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffb060" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffb060" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffb060" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd060" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd060" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd060" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#c8b090" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#c8b090" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#c8b090" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff5a3a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff5a3a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff5a3a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff6a6a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff6a6a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff6a6a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff6a5a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff6a5a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff6a5a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff8a6a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff8a6a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff8a6a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff7a3a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff7a3a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff7a3a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff6a3a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff6a3a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff6a3a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff8a3c" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff8a3c" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff8a3c" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff9a50" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff9a50" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff9a50" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff8a5a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff8a5a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff8a5a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff8a3a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff8a3a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff8a3a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#9fe07a" i]{color:var(--et-zehir)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#9fe07a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#9fe07a" i]{--c:var(--et-zehir)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#3fe0cc" i]{color:var(--et-zehir)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#3fe0cc" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#3fe0cc" i]{--c:var(--et-zehir)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#7fe0ff" i]{color:var(--et-buz)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#7fe0ff" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#7fe0ff" i]{--c:var(--et-buz)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#3dffd0" i]{color:var(--et-buz)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#3dffd0" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#3dffd0" i]{--c:var(--et-buz)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#d0a0ff" i]{color:var(--et-mor)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#d0a0ff" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#d0a0ff" i]{--c:var(--et-mor)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff9af0" i]{color:var(--et-mor)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff9af0" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff9af0" i]{--c:var(--et-mor)!important}
+.ll .x137{font-style:normal;margin-left:6px;padding:0 5px;border-radius:7px;background:rgba(184,155,106,.22);color:var(--et-altin);font-size:.9em}
+/* V7-30 · diyalog: gövde normal boy; yalnız ad/başlık vurgulu */
+#dlg#dlg p,#dlg#dlg *:not(b):not(i):not(.og131):not(.og131 *){font-size:15px!important;line-height:1.5!important}
+#dlg#dlg>b,#dlg#dlg b{font-size:14px!important;color:var(--brs1,#B89B6A)}
+body:is(.mob,.tch68) #dlg#dlg p,body:is(.mob,.tch68) #dlg#dlg *:not(b):not(i):not(.og131):not(.og131 *){font-size:13.5px!important;line-height:1.45!important}
+body:is(.mob,.tch68) #dlg#dlg>b,body:is(.mob,.tch68) #dlg#dlg b{font-size:12.5px!important}
+/* V7-30 · mobil: bildirim ve ipucu yazıları ~%10 küçülür (zoom .75 -> .68), oyun alanı rahatlar */
+body:is(.mob,.tch68) :is(#gl14,#msgs,#ntm10,#ntc10,#reh96,#xtip,#lootlog){zoom:.68}
+
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
 #cin27 .lg27 button{position:sticky;bottom:0;min-height:44px}
@@ -31450,6 +31518,23 @@ function open135(){const s=document.getElementById('mns135');if(!s)return;s.inne
  {const _c=ctx131;ctx131=function(){const m=document.getElementById('mns135');if(m&&MN135.open)return m;return _c.apply(this,arguments);};}
  {const _op=openPanel;openPanel=function(){if(MN135.open)close135();return _op.apply(this,arguments);};}
  XTICK.push(dt=>{MN135.t=(MN135.t||0)-dt;if(MN135.t>0)return;MN135.t=1.5;if(!MN135.open&&tch135()){const a=document.getElementById('bSet');if(a&&a.getBoundingClientRect().width>2)pos135();}});}
+
+/* ===== 137 · V7-29/30 · tek görünüm: tek harita yolu, tek menü, en çok 1 bildirim kartı, tekrar eden mesaj birleşir ===== */
+/* Harita: M tuşu / komut / kumanda aynı kapıdan. Zindanda bölge haritası (114), kalede dünya haritası; açıkken ikinci basış kapatır. */
+{const _om=openMap12;openMap12=function(){try{if(typeof MAP114!=='undefined'&&MAP114.on&&typeof mapClose114==='function'){mapClose114();return;}
+ if(typeof mapOpen114==='function'&&Z&&Z.kind!=='town'&&!Z.world){mapOpen114();return;}}catch(e){}return _om.apply(this,arguments);};}
+/* Menü: ☰ levhasına kale portalı eklenir (eski çekmecenin tek ek işi) */
+{try{MN135.fb.tp137=()=>townPortal();MN135.ids.splice(4,0,['tp137','Kale portalı','Town portal']);}catch(e){}}
+/* Bildirim kartı: ölümcül şerit konuşmadan hemen sonra; yükseltme kartı en sonda. Aynı anda yalnız biri görünür (60_ilk sırası). */
+{try{Q60.splice(1,0,'#ntc10.on');Q60.push('#upq.on');}catch(e){}}
+/* Ara kart (#ntm10) en çok 1 ve aynı metin art arda tekrarlanmaz */
+{const _nm=ntfMid10;let lt='',lm=0;ntfMid10=function(txt,col){const n=performance.now();if(txt===lt&&n-lm<4000)return;lt=txt;lm=n;const r=_nm.apply(this,arguments);try{const m=NTF10.mid;while(m&&m.children.length>1)m.firstChild.remove();}catch(e){}return r;};}
+/* Afiş: başka kart görünürken günlüğe düşer, aynı afiş 5 sn içinde tekrar etmez */
+{const _b=banner;let lk='',lm=0;banner=function(t,s){try{const n=performance.now(),k=String(t)+'|'+(s||'');if(k===lk&&n-lm<5000)return;lk=k;lm=n;
+ if(MODE==='play'&&typeof QV60!=='undefined'&&QV60&&QV60.id!=='banner'&&typeof llPush==='function'){llPush('<b>'+esc(t)+'</b>');return;}}catch(e){}return _b.apply(this,arguments);};}
+/* Günlük: art arda aynı satır ×N olarak birleşir, en çok 3 satır */
+{const _lp=llPush;llPush=function(h){let n=1;try{const L=LLOG.lastElementChild;if(L&&L._h===h&&!L.classList.contains('out')){n=(L._n||1)+1;L.remove();}}catch(e){}
+ const r=_lp.apply(this,arguments);try{const d=LLOG.lastElementChild;if(d){d._h=h;d._n=n;if(n>1){const x=document.createElement('em');x.className='x137';x.textContent='×'+n;d.appendChild(x);}}while(LLOG.children.length>3)LLOG.removeChild(LLOG.firstChild);}catch(e){}return r;};}
 
 })();
 </script>

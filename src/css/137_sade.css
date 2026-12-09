@@ -1,0 +1,67 @@
+/* x137 · V7-29/30 · tek görünüm, sade bildirim, diyalog gövdesi normal boy, etiket paleti. Yazı tipi korunur; yalnız boy/renk/yerleşim. */
+:root{--et-kul:#A7A096;--et-altin:#D4BA8A;--et-kan:#C8503F;--et-zehir:#7FA874;--et-buz:#7FB0C0;--et-mor:#A58BC0}
+/* V7-29 · çift Menü düğmesi: dokunmatikte ☰ çekmecesi (#drwb10) kalkar; #mnb135 levhası tüm işleri (kale portalı dahil) görür. Kumanda çekmecesi (#drw10) korunur. */
+#drwb10{display:none!important}
+/* V7-30 · etiket paleti: rastgele neon renkler oyunun tonlarına bağlanır */
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd070" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd070" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd070" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd890" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd890" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd890" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#e0b060" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#e0b060" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#e0b060" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd040" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd040" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd040" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffc050" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffc050" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffc050" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffe0a8" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffe0a8" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffe0a8" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd080" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd080" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd080" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#d4ba8a" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#d4ba8a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#d4ba8a" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffb060" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffb060" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffb060" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ffd060" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ffd060" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ffd060" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#c8b090" i]{color:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#c8b090" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#c8b090" i]{--c:var(--et-altin)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff5a3a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff5a3a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff5a3a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff6a6a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff6a6a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff6a6a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff6a5a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff6a5a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff6a5a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff8a6a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff8a6a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff8a6a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff7a3a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff7a3a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff7a3a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff6a3a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff6a3a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff6a3a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff8a3c" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff8a3c" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff8a3c" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff9a50" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff9a50" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff9a50" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff8a5a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff8a5a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff8a5a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff8a3a" i]{color:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff8a3a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff8a3a" i]{--c:var(--et-kan)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#9fe07a" i]{color:var(--et-zehir)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#9fe07a" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#9fe07a" i]{--c:var(--et-zehir)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#3fe0cc" i]{color:var(--et-zehir)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#3fe0cc" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#3fe0cc" i]{--c:var(--et-zehir)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#7fe0ff" i]{color:var(--et-buz)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#7fe0ff" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#7fe0ff" i]{--c:var(--et-buz)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#3dffd0" i]{color:var(--et-buz)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#3dffd0" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#3dffd0" i]{--c:var(--et-buz)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#d0a0ff" i]{color:var(--et-mor)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#d0a0ff" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#d0a0ff" i]{--c:var(--et-mor)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="color:#ff9af0" i]{color:var(--et-mor)!important}
+:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner)[style*="--c:#ff9af0" i],:is(#lootlog,#msgs,#ntm10,#ntc10,#xtip,#upq,#dlg,#banner) [style*="--c:#ff9af0" i]{--c:var(--et-mor)!important}
+.ll .x137{font-style:normal;margin-left:6px;padding:0 5px;border-radius:7px;background:rgba(184,155,106,.22);color:var(--et-altin);font-size:.9em}
+/* V7-30 · diyalog: gövde normal boy; yalnız ad/başlık vurgulu */
+#dlg#dlg p,#dlg#dlg *:not(b):not(i):not(.og131):not(.og131 *){font-size:15px!important;line-height:1.5!important}
+#dlg#dlg>b,#dlg#dlg b{font-size:14px!important;color:var(--brs1,#B89B6A)}
+body:is(.mob,.tch68) #dlg#dlg p,body:is(.mob,.tch68) #dlg#dlg *:not(b):not(i):not(.og131):not(.og131 *){font-size:13.5px!important;line-height:1.45!important}
+body:is(.mob,.tch68) #dlg#dlg>b,body:is(.mob,.tch68) #dlg#dlg b{font-size:12.5px!important}
+/* V7-30 · mobil: bildirim ve ipucu yazıları ~%10 küçülür (zoom .75 -> .68), oyun alanı rahatlar */
+body:is(.mob,.tch68) :is(#gl14,#msgs,#ntm10,#ntc10,#reh96,#xtip,#lootlog){zoom:.68}
