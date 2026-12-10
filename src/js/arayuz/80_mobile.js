@@ -60,7 +60,7 @@ setInterval(()=>{try{
  if(!moving&&tgt&&!(CLK.mm6&&CLK.kind==='move')){const d=dist(tgt.x,tgt.z,P.x,P.z);if(d<7.5){CLK.kind='enemy';CLK.tgt=tgt;CLK.atkT=0;if(!CLK.path)CLK.repath=0;}}
 }catch(e){}},110);
 /* 17) yürürken sandık/sunak/mezar aç (kat değiştiren ve kumar/lanet etkileşimleri hariç) */
-setInterval(()=>{try{if(!MOB9()||!SET.auto9||MODE!=='play'||!Z||P.dead||PANEL)return;for(const it of Z.inter||[]){if(it.used||it.hidden||!it.act)continue;if(!/chest|shrine|well|urn|grave|echo8|w3secret|kuyu|sandik/i.test(it.kind||''))continue;if(/cchest5|curse|bet/.test(it.kind))continue;if(dist(it.x,it.z,P.x,P.z)<Math.min(1.3,it.r||1.3)){it.act();break;}}}catch(e){}},300);
+setInterval(()=>{try{if(!MOB9()||!SET.auto9||MODE!=='play'||!Z||P.dead||PANEL)return;for(const it of Z.inter||[]){if(it.used||it.hidden||!it.act)continue;if(!/chest|shrine|well|urn|grave|echo8|w3secret|kuyu|sandik/i.test(it.kind||''))continue;if(/cchest5|curse|bet|kuyu|kafes|cage|inis|desc|wp|portal|stair|gate/i.test(it.kind)||/İn|Desc|Kafes|Geçit|Kuyu|iniş/i.test(String(it.label||'')))continue;/* Emre 2026-12-10: iniş taşı/kuyu yanından geçince kendiliğinden tetiklenmesin */if(dist(it.x,it.z,P.x,P.z)<Math.min(1.3,it.r||1.3)){it.act();break;}}}catch(e){}},300);
 /* 19) çanta dolunca sıradan (beyaz) eşyaları sök */
 setInterval(()=>{try{if(!MOB9()||!SET.auto9||MODE!=='play'||!P)return;if(invCnt()<INV_MAX-1)return;let n=0;for(const it of P.inv.slice()){if(it.kind==='gear'&&it.rar===0&&!it.lock&&!(isUpgrade(it)>0)){salvage(it);n++;}}if(n){llPush(`♻ Çanta doluydu · ${n} sıradan eşya söküldü`);calcStats();}}catch(e){}},2500);
 /* ayarlar */
