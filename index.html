@@ -3426,6 +3426,9 @@ body.hud-mob #s3{--dx:.05;--dy:1.35}
 body.hud-mob #sR{--dx:-2.25;--dy:-.12}
 body.hud-mob #sT{--dx:-1.5;--dy:1.8}
 @media (max-aspect-ratio:1/1){html body.hud-mob #bb{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 66px)!important}}
+/* V7-35e · mobil: minimap +%25; beceri kümesi ekrana oranlı, köşeden içeride (küçük CSS çözünürlüklü telefonlarda taşmasın) */
+body.hud-mob{--t-mm:clamp(86px,25vmin,114px);--t-D:clamp(48px,16vmin,66px);--t-cx:calc(var(--t-sr) + 4vw + 14px + var(--t-D)*.62);--t-cy:calc(var(--t-sb) + 5vh + 10px + var(--t-lift) + var(--t-D)*.62)}
+@media (max-aspect-ratio:1/1){body.hud-mob{--t-mm:clamp(96px,27vw,125px);--t-D:clamp(54px,17vw,67px)}}
 
 /* Mobil yazı ölçeği: body.mob altında px yazı boyutları %70 (alt sınır 9 px). Üretildi: stil kurallarından tools-dışı betikle; yeni mobil font kuralı eklerken burayı da güncelle. Dokunma hedefi boyutları değişmez. */
 html body.mob .orb b{font-size:9.1px}
@@ -32951,6 +32954,8 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 }
 /* V7-35c · mobil cekmece: tum panellere erisim (Ayarlar dugmesinin yerine) */
 {const _di=drwItems10;drwItems10=function(){const a=_di.apply(this,arguments),c=id=>()=>{const b=document.getElementById(id);if(b)b.click();};a.unshift(['▦',T16('Tüm paneller','All panels'),()=>{try{hubToggle26();}catch(e){}}]);a.push(['♞',T16('Binek','Mount'),c('bMnt')],['⤢',T16('Tam ekran','Fullscreen'),c('bFs')]);return a;};}
+/* Emre 2026-12-10: sağ üst başlıkta isim/rakip yazmasın (ad solda portrede zaten var) */
+{const _ml=ml18;ml18=function(){const s=_ml.apply(this,arguments);return /class="r18"/.test(s||'')?'':s;};}
 
 /* V7-39 · Merkez-üst bildirim kuyruğu: .tst5 .ph5 .ach5 #w1title aynı anda en çok 1; bekleyen ≤3, aynı anahtar birleşir, taşarsa en az önemli düşer. Kare başına iş yok (yalnız setTimeout). */
 const Q142={A:null,q:[],tm:0};

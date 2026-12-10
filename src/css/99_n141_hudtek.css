@@ -234,3 +234,6 @@ body.hud-mob #s3{--dx:.05;--dy:1.35}
 body.hud-mob #sR{--dx:-2.25;--dy:-.12}
 body.hud-mob #sT{--dx:-1.5;--dy:1.8}
 @media (max-aspect-ratio:1/1){html body.hud-mob #bb{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 66px)!important}}
+/* V7-35e · mobil: minimap +%25; beceri kümesi ekrana oranlı, köşeden içeride (küçük CSS çözünürlüklü telefonlarda taşmasın) */
+body.hud-mob{--t-mm:clamp(86px,25vmin,114px);--t-D:clamp(48px,16vmin,66px);--t-cx:calc(var(--t-sr) + 4vw + 14px + var(--t-D)*.62);--t-cy:calc(var(--t-sb) + 5vh + 10px + var(--t-lift) + var(--t-D)*.62)}
+@media (max-aspect-ratio:1/1){body.hud-mob{--t-mm:clamp(96px,27vw,125px);--t-D:clamp(54px,17vw,67px)}}
