@@ -1,4 +1,4 @@
-/* N03 · Envanterin yanında karakterin 3B vitrini (dönen kahraman).
+/* N03 · Envanterin yanında karakterin 3B vitrini. V7-37: dönmez; tek kare, yüz kameraya, sabit poz.
    Kalıcı maliyet 0 çizim çağrısı: oyuncunun gerçek rig'i N açıdan, ana render'dan HEMEN ÖNCE ana tuvalin sol alt
    köşesine makasla (scissor) çizilir ve 2B şeride kopyalanır; aynı karede ana render tüm tuvali yeniden çizdiği için
    ekranda iz kalmaz. Şerit CSS steps() ile döner (yalnız transform → kompozitör, JS yok).
@@ -11,7 +11,7 @@ function vtEl03(){if(VT03.el)return VT03.el;const d=document.createElement('div'
  d.innerHTML='<div class="vt03w"><canvas></canvas></div><span class="vt03n"></span>';VT03.cv=d.querySelector('canvas');VT03.ctx=VT03.cv.getContext('2d');
  /* sürükleyerek çevir: animasyonu durdur, kareyi işaretçiye bağla */
  let sx=0,s0=0,drag=false;const w=d.querySelector('.vt03w');
- w.addEventListener('pointerdown',e=>{if(!VT03.ok)return;drag=true;sx=e.clientX;s0=VT03.fr||0;d.classList.add('drag');try{w.setPointerCapture(e.pointerId);}catch(x){}});
+ w.addEventListener('pointerdown',e=>{if(!VT03.ok||VT03.n<2)return;drag=true;sx=e.clientX;s0=VT03.fr||0;d.classList.add('drag');try{w.setPointerCapture(e.pointerId);}catch(x){}});
  w.addEventListener('pointermove',e=>{if(!drag)return;const n=VT03.n,f=((Math.round(s0-(e.clientX-sx)/9)%n)+n)%n;VT03.fr=f;VT03.cv.style.transform=`translateX(${-f/n*100}%)`;});
  const up=()=>{if(!drag)return;drag=false;};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
  w.addEventListener('dblclick',()=>{d.classList.remove('drag');VT03.cv.style.transform='';});
@@ -19,7 +19,7 @@ function vtEl03(){if(VT03.el)return VT03.el;const d=document.createElement('div'
 function vtPlace03(){const tw=document.querySelector('#pBody .tipw');if(!tw)return;const d=vtEl03();if(d.parentElement!==tw)tw.appendChild(d);
  const n=d.querySelector('.vt03n');const C=CLASSES[P.cls];const t=(P.name||'')+(C?' · '+C.n:'');if(n.textContent!==t)n.textContent=t;}
 function vtStart03(){const r=P.rig,root=r.root,low=typeof LOW!=='undefined'&&LOW;
- VT03.n=low?16:24;const pr=renderer.getPixelRatio(),q=Math.min(low?1:2,devicePixelRatio||1),sz0=renderer.getSize(new THREE.Vector2());
+ VT03.n=1;/* V7-37: dönmez, tek kare önden (yüz kameraya); üretim 1 çizim + 1 kopya, çanta açılışında takılma yok */const pr=renderer.getPixelRatio(),q=Math.min(low?1:2,devicePixelRatio||1),sz0=renderer.getSize(new THREE.Vector2());
  const k=Math.min(q/pr,sz0.x*.9/VT03.cw,sz0.y*.9/VT03.ch);VT03.rw=Math.round(VT03.cw*k);VT03.rh=Math.round(VT03.ch*k);VT03.fw=Math.round(VT03.rw*pr);VT03.fh=Math.round(VT03.rh*pr);
  VT03.cv.width=VT03.fw*VT03.n;VT03.cv.height=VT03.fh;VT03.cv.style.width=(VT03.n*100)+'%';VT03.ctx.clearRect(0,0,VT03.cv.width,VT03.cv.height);
  const objs=[],snap=[],B=new THREE.Box3(),S=new THREE.Vector3();root.updateMatrixWorld(true);root.traverse(o=>{snap.push([o,o.position.clone(),o.quaternion.clone(),o.scale.clone(),o.visible]);if(!(o.isMesh||o.isSkinnedMesh)||!o.layers.test(camera.layers)||!o.geometry)return;
