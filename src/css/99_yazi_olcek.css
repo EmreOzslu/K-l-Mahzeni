@@ -1,0 +1,773 @@
+/* Mobil yazı ölçeği: body.mob altında px yazı boyutları %70 (alt sınır 9 px). Üretildi: stil kurallarından tools-dışı betikle; yeni mobil font kuralı eklerken burayı da güncelle. Dokunma hedefi boyutları değişmez. */
+html body.mob .orb b{font-size:9.1px}
+html body.mob #lv{font-size:10.5px}
+html body.mob #lv small{font-size:9px}
+html body.mob .bf{font-size:9px}
+html body.mob .tb{font-size:9.1px}
+html body.mob #info{font-size:9px}
+html body.mob #bb .nm{font-size:10.5px}
+html body.mob #bb .af{font-size:9px}
+html body.mob .sk .ct{font-size:9.8px}
+html body.mob .fl b{font-size:10.5px}
+html body.mob .chm{font-size:9px}
+html body.mob #tp{font-size:9px}
+html body.mob #ctx{font-size:10.5px}
+html body.mob .msg{font-size:9.8px}
+html body.mob #banner p{font-size:11.2px}
+html body.mob .lbl{font-size:9px}
+html body.mob .dn{font-size:11.2px}
+html body.mob .ph h2{font-size:13.3px}
+html body.mob .ph .gold{font-size:9.8px}
+html body.mob .tab{font-size:9.1px}
+html body.mob .btn{font-size:9.8px}
+html body.mob .btn.sm{font-size:9px}
+html body.mob .sub{font-size:9px}
+html body.mob .cell{font-size:9px}
+html body.mob .cc{font-size:9px}
+html body.mob .tip{font-size:9.4px}
+html body.mob .tip h3{font-size:10.5px}
+html body.mob .tip .bs{font-size:9px}
+html body.mob .stt{font-size:9.1px}
+html body.mob #treeInfo{font-size:9.1px}
+html body.mob #rot{font-size:9px}
+html body.mob .li{font-size:9.1px}
+html body.mob .sock{font-size:9px}
+html body.mob #lv #lvT{font-size:11.9px}
+html body.mob #lv small{font-size:9px}
+html body.mob #mmw::after{font-size:9px}
+html body.mob .tb{font-size:9px}
+html body.mob #bb .nm{font-size:11.9px}
+html body.mob #streak b{font-size:23.8px}
+html body.mob #streak span{font-size:9px}
+html body.mob .ov .tag{font-size:9px}
+html body.mob #createO h1{font-size:16.8px}
+html body.mob .clsc b{font-size:11.2px}
+html body.mob .clsc small{font-size:9px}
+html body.mob #clsInfo h3{font-size:15.4px}
+html body.mob #clsInfo p{font-size:9.8px}
+html body.mob #clsInfo .st{font-size:9px}
+html body.mob .skr span{font-size:9px}
+html body.mob #cName{font-size:11.2px}
+html body.mob #lv #lvT{font-size:13.3px}
+html body.mob #skills .fl b{font-size:9.1px}
+html body.mob #tp{font-size:9px}
+html body.mob .orbw .orb b{font-size:11.9px}
+html body.mob #ctx{font-size:9.8px}
+html body.mob .ko{font-size:32.2px}
+html body.mob .orbx b{font-size:21px}
+html body.mob .orbx em{font-size:9.1px}
+html body.mob .fk b{font-size:11.9px}
+html body.mob .fk .k{font-size:9px}
+html body.mob .sq .k{font-size:9px}
+html body.mob .hs .ct{font-size:13.3px}
+html body.mob .hs .k{font-size:9px}
+html body.mob #lvT{font-size:9.1px}
+html body.mob #lvN{font-size:11.2px}
+html body.mob #lvC{font-size:9px}
+html body.mob #lvS{font-size:9px}
+html body.mob .bf i{font-size:11.9px}
+html body.mob .bf b{font-size:9px}
+html body.mob #info{font-size:10.5px}
+html body.mob #info #fps{font-size:9px}
+html body.mob .ic5.lock{font-size:11.2px}
+html body.mob .ic5.unid::after{font-size:9.1px}
+html body.mob .ic5 .up,html body.mob .ic5 .dn{font-size:9px}
+html body.mob .chr span{font-size:9px}
+html body.mob .sb5{font-size:9px}
+html body.mob .res5{font-size:9px}
+html body.mob .cap5 b{font-size:9px}
+html body.mob .cur5 span{font-size:9px}
+html body.mob .lds b{font-size:9px}
+html body.mob .lds u{font-size:9px}
+html body.mob .skt b{font-size:9px}
+html body.mob .skt small{font-size:9px}
+html body.mob .skt .sf i{font-size:9px}
+html body.mob .skd b{font-size:11.2px}
+html body.mob .skd p{font-size:9.1px}
+html body.mob .chips span{font-size:9px}
+html body.mob .spn b{font-size:9.4px}
+html body.mob .spn small{font-size:9px}
+html body.mob .spn em{font-size:9.1px}
+html body.mob .gem small{font-size:9px}
+html body.mob .aut b{font-size:9.1px}
+html body.mob .aut small{font-size:9px}
+html body.mob .aut i{font-size:9px}
+html body.mob .wph b{font-size:10.5px}
+html body.mob .wph small{font-size:9px}
+html body.mob .wpn{font-size:10.5px}
+html body.mob .myt{font-size:9px}
+html body.mob .mst i{font-size:9px}
+html body.mob .mst b{font-size:9.1px}
+html body.mob .mst small{font-size:9px}
+html body.mob .nsl b{font-size:9.1px}
+html body.mob .nsl small{font-size:9px}
+html body.mob .nmul b{font-size:12.6px}
+html body.mob .nmul small{font-size:9px}
+html body.mob .nst b{font-size:10.5px}
+html body.mob .nst small{font-size:9px}
+html body.mob .nst textarea{font-size:9px}
+html body.mob .nnote{font-size:9px}
+html body.mob .lbl.pl small{font-size:9px}
+html body.mob .hs .k{font-size:9.2px}
+html body.mob .fk .k{font-size:10.1px}
+html body.mob .sq .k{font-size:9px}
+html body.mob #lvlfx span{font-size:9.8px}
+html body.mob .padh{font-size:9px}
+html body.mob .padh b{font-size:9px}
+html body.mob .msg{font-size:9.1px}
+html body.mob .tih h3{font-size:9.8px!important}
+html body.mob .orbx b{font-size:25.2px}
+html body.mob .orbx em{font-size:10.5px}
+html body.mob .bf b{font-size:9px}
+html body.mob #cmbfx small{font-size:9px}
+html body.mob .bo-t small{font-size:9px}
+html body.mob .bcard i{font-size:9px}
+html body.mob .bcard b{font-size:11.9px}
+html body.mob .bcard span{font-size:9.1px}
+html body.mob .bcard em{font-size:9px}
+html body.mob .bli b{font-size:9px}
+html body.mob .bli small{font-size:9px}
+html body.mob .ilah{font-size:9px}
+html body.mob .ili i{font-size:9px}
+html body.mob .ili b{font-size:9.1px}
+html body.mob .ili small{font-size:9px}
+html body.mob #upq b{font-size:9.1px}
+html body.mob #upq small{font-size:9px}
+html body.mob #upq u{font-size:9px}
+html body.mob #pka .k{font-size:9px}
+html body.mob .ihint{font-size:9px}
+html body.mob #padbar{font-size:9.1px}
+html body.mob #padbar b{font-size:9px}
+html body.mob .lbl.r5{font-size:9.8px}
+html body.mob .tip h3.r5{font-size:11.9px}
+html body.mob .tip .myfx b{font-size:9.8px}
+html body.mob .tip .mytag{font-size:9px}
+html body.mob #mythfx span{font-size:10.5px}
+html body.mob .lkv{font-size:9px}
+html body.mob #createO h1{font-size:15.4px}
+html body.mob #createO .step{font-size:9.1px}
+html body.mob #createO .step em{font-size:9px}
+html body.mob #clsInfo h3{font-size:15.4px}
+html body.mob #clsInfo p{font-size:10.1px}
+html body.mob .cbars{font-size:9px}
+html body.mob #cName{font-size:11.9px}
+html body.mob #cErr{font-size:9.4px}
+html body.mob #cGo{font-size:11.2px}
+html body.mob .nst.room .big{font-size:11.9px}
+html body.mob #nCode{font-size:18.2px}
+html body.mob .nroom small{font-size:9px}
+html body.mob .hs .lkv{font-size:9px}
+html body.mob .slh h2{font-size:15.4px}
+html body.mob .slh span{font-size:9.1px}
+html body.mob .slp b{font-size:9.8px}
+html body.mob .slp small{font-size:9px}
+html body.mob .slp i{font-size:9px}
+html body.mob .slplus{font-size:19.6px}
+html body.mob .slc em{font-size:9px}
+html body.mob .sld{font-size:9px}
+html body.mob .rcw small{font-size:9px}
+html body.mob .rcw h3{font-size:14px}
+html body.mob .rcw>span{font-size:9.1px}
+html body.mob .rcw .big{font-size:11.2px}
+html body.mob .pk{font-size:9px}
+html body.mob .pfi b{font-size:9px}
+html body.mob .pfi small{font-size:9px}
+html body.mob #dlg b{font-size:9.8px}
+html body.mob #dlg p{font-size:10.5px}
+html body.mob #dlg i{font-size:9px}
+html body.mob .xnote{font-size:9px}
+html body.mob .xk h4,html body.mob .xrun h4,html body.mob .xw h4{font-size:9.8px}
+html body.mob .xrun h4 small{font-size:9px}
+html body.mob .xkh b{font-size:12.6px}
+html body.mob .xkst{font-size:9.1px}
+html body.mob .xlb u{font-size:11.2px}
+html body.mob .xrs{font-size:9.1px}
+html body.mob .xrn b{font-size:9px}
+html body.mob .xrn small{font-size:9px}
+html body.mob .xti{font-size:18.2px}
+html body.mob .xtc b{font-size:10.5px}
+html body.mob .xtc small{font-size:9px}
+html body.mob .xtn{font-size:9px}
+html body.mob .xtc2{font-size:9px}
+html body.mob .xtm{font-size:9px}
+html body.mob .xqi span{font-size:9px}
+html body.mob .xai i{font-size:11.2px}
+html body.mob .xai b{font-size:9.1px}
+html body.mob .xai small{font-size:9px}
+html body.mob .xwo{font-size:9px}
+html body.mob .achT small{font-size:9px}
+html body.mob .achT b{font-size:14px}
+html body.mob .achT span{font-size:9px}
+html body.mob .achT i{font-size:9px}
+html body.mob #revB b{font-size:9.1px}
+html body.mob #revB small{font-size:9px}
+html body.mob .xpc b{font-size:9.8px}
+html body.mob .xc{font-size:9px}
+html body.mob .xc small{font-size:9px}
+html body.mob #xqt{font-size:9px}
+html body.mob #xqt b{font-size:9px}
+html body.mob #hud.touch #xqt{font-size:9px}
+html body.mob .xap u{font-size:9px}
+html body.mob .xwhp{font-size:19.6px}
+html body.mob .xwhr{font-size:9px}
+html body.mob .lkb{font-size:9px}
+html body.mob .xrc b{font-size:9px}
+html body.mob .xrc div{font-size:9px}
+html body.mob .xrc small{font-size:9px}
+html body.mob .xh4{font-size:9.8px}
+html body.mob .xcard small{font-size:9px}
+html body.mob .xcard b{font-size:14px}
+html body.mob .xsys i{font-size:16.8px}
+html body.mob .xsys small{font-size:9px}
+html body.mob .xbst small{font-size:9px}
+html body.mob .xst b{font-size:9.1px}
+html body.mob .xst p{font-size:9.1px}
+html body.mob .xheart b{font-size:14px}
+html body.mob .xpc2 b{font-size:12.6px}
+html body.mob .xpc2 small{font-size:9px}
+html body.mob .xmcc b{font-size:10.5px}
+html body.mob .xmcc small{font-size:9px}
+html body.mob .xrso b{font-size:9.8px}
+html body.mob .xrso small{font-size:9px}
+html body.mob .xrst small{font-size:9px}
+html body.mob .xsh b{font-size:12.6px}
+html body.mob .xsh small{font-size:9px}
+html body.mob .xsn{font-size:9px}
+html body.mob .xsn i{font-size:9.8px}
+html body.mob .xsk span{font-size:9px}
+html body.mob .xgem small{font-size:9px}
+html body.mob .xess b{font-size:9px}
+html body.mob .xmyth b{font-size:12.6px}
+html body.mob .xcmp{font-size:9px}
+html body.mob .xcmp b{font-size:9px}
+html body.mob .xcmp em{font-size:11.2px}
+html body.mob .scb{font-size:9px}
+html body.mob .xflt small{font-size:9px}
+html body.mob .xdc b{font-size:9.1px}
+html body.mob .xdc u{font-size:9px}
+html body.mob #xtip b{font-size:9px}
+html body.mob #xtip span{font-size:9.4px}
+html body.mob .xdia{font-size:12.6px}
+html body.mob .xdd i{font-size:32.2px}
+html body.mob .xdd b{font-size:10.5px}
+html body.mob .xdd small{font-size:9px}
+html body.mob #xact button{font-size:14px}
+html body.mob #xact button b{font-size:14px}
+html body.mob .xrg b{font-size:14px}
+html body.mob .xrg small{font-size:9px}
+html body.mob .xml{font-size:9px}
+html body.mob .xmsk{font-size:9px}
+html body.mob #styl b{font-size:30.8px}
+html body.mob #styl small{font-size:9px}
+html body.mob .lbl.r6{font-size:10.5px}
+html body.mob .xarena b{font-size:11.2px}
+html body.mob .xan i{font-size:14px}
+html body.mob .xan small{font-size:9px}
+html body.mob .xhc{font-size:9.1px}
+html body.mob .xhc small{font-size:9px}
+html body.mob .xfh{font-size:18.2px}
+html body.mob .xdl div{font-size:9px}
+html body.mob #sabar button{font-size:14px}
+html body.mob #sabar button b{font-size:9px}
+html body.mob #sarad .t{font-size:9px}
+html body.mob #sarad .o i{font-size:18.2px}
+html body.mob #sarad .o b{font-size:9px}
+html body.mob #sarad .o span{font-size:9px}
+html body.mob #kmver{font-size:9px}
+html body.mob #kmnew .h{font-size:18.2px}
+html body.mob #kmnew .h span{font-size:10.5px}
+html body.mob #kmnew .s{font-size:9.1px}
+html body.mob #kmnew li{font-size:9.1px}
+html body.mob #kmnew button{font-size:10.5px}
+html body.mob #cmdO .ch{font-size:11.2px}
+html body.mob #cmdO .ch small{font-size:9px}
+html body.mob #cmdO button i{font-size:15.4px}
+html body.mob #cmdO button b{font-size:9px}
+html body.mob #padhint span{font-size:9px}
+html body.mob #padhint b{font-size:9px}
+html body.mob .xbk textarea{font-size:9px}
+html body.mob .xbk em,html body.mob .xst h4,html body.mob .xst p{font-size:9px}
+html body.mob .xst .sc b{font-size:12.6px}
+html body.mob .xst .sc small{font-size:9px}
+html body.mob #sabar button{font-size:11.9px!important}
+html body.mob #sabar button{font-size:11.2px!important}
+html body.mob #labels>*{font-size:9px!important}
+html body.mob #xhud .xc{font-size:9px!important}
+html body.mob #msgs{font-size:9px!important}
+html body.mob #msgs .msg{font-size:9px!important}
+html body.mob .dn{font-size:9px!important}
+html body.mob .lbl{font-size:9px!important}
+html body.mob #dlg{font-size:9px!important}
+html body.mob #dlg *{font-size:9px!important}
+html body.mob #dlg b,html body.mob #dlg h4,html body.mob #dlg .n{font-size:9px!important}
+html body.mob #bbN{font-size:9px!important}
+html body.mob #xhud .xc{font-size:9px!important}
+html body.mob #sabar button{font-size:9.8px!important}
+html body.mob #labels>*{font-size:9px!important}
+html body.mob .dn{font-size:9px!important}
+html body.mob #mpot b{font-size:9px}
+html body.mob #treeInfo{font-size:9px!important}
+html body.mob #treeInfo b{font-size:9px}
+html body.mob #treeInfo [data-alloc]{font-size:9.1px!important}
+html body.mob #treeZoom .btn{font-size:9px!important}
+html body.mob #panel{font-size:9px}
+html body.mob #pTitle{font-size:12.6px!important}
+html body.mob #pTabs .tab,html body.mob #pTabs button,html body.mob #pClose,html body.mob #pGold{font-size:9px!important}
+html body.mob #pBody .card{font-size:9px!important}
+html body.mob #pBody .card b{font-size:9px!important}
+html body.mob #pBody .card small{font-size:9px!important}
+html body.mob #pBody .btn{font-size:9px!important}
+html body.mob #pBody .sub{font-size:9px!important}
+html body.mob #pBody #treeZoom .btn{font-size:9px!important}
+html body.mob .lbh h3{font-size:15.4px}
+html body.mob .lbh span{font-size:9.1px}
+html body.mob .lbn{font-size:9px}
+html body.mob .lba h4{font-size:9.8px}
+html body.mob .lbc b{font-size:9.1px}
+html body.mob .lbc small{font-size:9px}
+html body.mob .lbc em{font-size:9px}
+html body.mob .lbc .pd{font-size:9px}
+html body.mob .lbc .st{font-size:9px}
+html body.mob #lootlog .ll{font-size:9px}
+html body.mob #lootlog .ll{font-size:9px}
+html body.mob #cmbfx small{font-size:9px!important}
+html body.mob #banner p{font-size:9px!important}
+html body.mob #xstt{font-size:9px}
+html body.mob #xqt.closed>b{font-size:9px!important}
+html body.mob #bb .nm{font-size:9.8px!important}
+html body.mob .khq{font-size:9.1px}
+html body.mob .khf b{font-size:10.5px}
+html body.mob .khf small{font-size:9px}
+html body.mob .khr small{font-size:9px}
+html body.mob .khrep{font-size:9px}
+html body.mob .s1st{font-size:9.1px}
+html body.mob .s1q em{font-size:10.5px}
+html body.mob .s1q b{font-size:9.1px}
+html body.mob .s1q small{font-size:9px}
+html body.mob .s1sh small{font-size:9px}
+html body.mob .s1sh i{font-size:9px}
+html body.mob #s1btn u{font-size:9px}
+html body.mob #s1intro ul{font-size:9.1px}
+html body.mob .clw small{font-size:9px}
+html body.mob .clw input{font-size:9.1px}
+html body.mob #sfhud{font-size:9px}
+html body.mob #sfhud b{font-size:9px}
+html body.mob #sfhud button{font-size:9px}
+html body.mob #sfres h2{font-size:14px}
+html body.mob .sfbig{font-size:32.2px}
+html body.mob .nb{font-size:9px}
+html body.mob #sfres table{font-size:9.1px}
+html body.mob #sfres .rw{font-size:9px}
+html body.mob #sfres #sfsend{font-size:9px}
+html body.mob .sfh b{font-size:12.6px}
+html body.mob .sfi{font-size:9.1px}
+html body.mob .sfr{font-size:9px}
+html body.mob .sfrow{font-size:9px}
+html body.mob .sfrow em{font-size:9.8px}
+html body.mob .sfrow small{font-size:9px}
+html body.mob .sfrow span{font-size:9px}
+html body.mob .ehg small{font-size:9px}
+html body.mob .ehg b{font-size:11.9px}
+html body.mob .ehg i{font-size:9px}
+html body.mob .bpl{font-size:9px}
+html body.mob .tzi{font-size:9px}
+html body.mob .tzh span{font-size:9px}
+html body.mob .tzmod{font-size:9px}
+html body.mob .tg{font-size:9px}
+html body.mob .tzp{font-size:9px}
+html body.mob .tza small{font-size:9px}
+html body.mob .tzd{font-size:9px}
+html body.mob .chc b{font-size:9.1px}
+html body.mob .chc small{font-size:9px}
+html body.mob .adv{font-size:9px}
+html body.mob .adv>b{font-size:9px}
+html body.mob .dlog{font-size:9px}
+html body.mob .dlh b{font-size:9.8px}
+html body.mob .dlog th{font-size:9px}
+html body.mob #invq{font-size:9.1px}
+html body.mob .cd3{font-size:9.1px}
+html body.mob #pfo{font-size:9px}
+html body.mob #mpot2 b{font-size:9px}
+html body.mob #bossin small{font-size:9px}
+html body.mob #aimx{font-size:9.1px}
+html body.mob #sty5 b{font-size:30.8px}
+html body.mob #sty5 small{font-size:9px}
+html body.mob #cch5{font-size:9.1px}
+html body.mob .ach5 i{font-size:19.6px}
+html body.mob .ach5 small{font-size:9px}
+html body.mob .ach5 b{font-size:11.9px}
+html body.mob .ach5 span{font-size:9px}
+html body.mob .ach b{font-size:9px}
+html body.mob .ach small{font-size:9px}
+html body.mob .ach i{font-size:9px}
+html body.mob .ttl5{font-size:9px}
+html body.mob #dly5 small{font-size:9px}
+html body.mob #dly5 h2{font-size:18.2px}
+html body.mob .dd i{font-size:9px}
+html body.mob #fcard5{font-size:9px}
+html body.mob #fcard5 small{font-size:9px}
+html body.mob #fcard5>b{font-size:10.5px}
+html body.mob .tst5 small{font-size:9px}
+html body.mob #gh5,html body.mob #bet5{font-size:9.1px}
+html body.mob #ofk5 b{font-size:10.5px}
+html body.mob .bagx small{font-size:9px}
+html body.mob .tst5 small{font-size:9px!important}
+html body.mob #sfhud,html body.mob #cch5,html body.mob #gh5,html body.mob #bet5{font-size:9px}
+html body.mob #ofk5 b{font-size:9px}
+html body.mob #conf5 b{font-size:9.1px}
+html body.mob #conf5 small{font-size:9px}
+html body.mob .fr5m .fr5i:before{font-size:11.2px}
+html body.mob .fr5m .fr5i[data-sub]:after{font-size:9px}
+html body.mob .fr5m .fr5c small{font-size:9px}
+html body.mob .fr5m .fr5c em{font-size:9px}
+html body.mob .fr5m .fr5c u{font-size:21px}
+html body.mob .fr5hint{font-size:9px}
+html body.mob .fr5acc b{font-size:9.1px}
+html body.mob .fr5acc small{font-size:9px}
+html body.mob .fr5ver{font-size:9px}
+html body.mob .acc5 .acx{font-size:12.6px}
+html body.mob .accem{font-size:15.4px}
+html body.mob .acch h2{font-size:15.4px}
+html body.mob .acch small{font-size:9px}
+html body.mob .acct button{font-size:9.1px}
+html body.mob .acc5 label{font-size:9px}
+html body.mob .acc5 input{font-size:11.2px}
+html body.mob .acce{font-size:9.1px}
+html body.mob .accn{font-size:9px}
+html body.mob .accw{font-size:9.4px}
+html body.mob .acca{font-size:14px}
+html body.mob .accp b{font-size:11.9px}
+html body.mob .accp small{font-size:9px}
+html body.mob .cr5h i{font-size:9px}
+html body.mob .cr5p small{font-size:9px}
+html body.mob .cr5p em{font-size:9px}
+html body.mob .ilg5{font-size:9.8px}
+html body.mob .ilg5 h3{font-size:10.5px}
+html body.mob .ilt5{font-size:9.1px}
+html body.mob .ilt5 th{font-size:9px}
+html body.mob #res6 b{font-size:11.2px}
+html body.mob #qk6{font-size:9.1px}
+html body.mob #qkb6{font-size:9.1px}
+html body.mob #qkb6 small{font-size:9px}
+html body.mob .atl7 small{font-size:9px}
+html body.mob .atl7r b{font-size:11.9px}
+html body.mob .atl7r em{font-size:9px}
+html body.mob .atl7r .r{font-size:9.1px}
+html body.mob .atl7r .g{font-size:9.1px}
+html body.mob .atl7 p{font-size:9px}
+html body.mob .rn7>b{font-size:9.8px}
+html body.mob .rn7 small{font-size:9px}
+html body.mob .liv7{font-size:9px}
+html body.mob #dv8c small{font-size:9px}
+html body.mob #dv8c b{font-size:13.3px}
+html body.mob #dv8c b i{font-size:9.8px}
+html body.mob #dv8c em{font-size:9px}
+html body.mob #dv8h{font-size:9px}
+html body.mob .bl8 small{font-size:9px}
+html body.mob .bl8 b{font-size:12.6px}
+html body.mob .bl8 em{font-size:9px}
+html body.mob .qc8 small{font-size:9px}
+html body.mob .qc8>b{font-size:11.9px}
+html body.mob .qc8>em{font-size:9.4px}
+html body.mob .qc8 .btn small{font-size:9px}
+html body.mob .qp8 span{font-size:9px}
+html body.mob .sfb8{font-size:9px}
+html body.mob #orb9 .orbx b{font-size:40.6px!important}
+html body.mob #orb9 .orbx em{font-size:16.8px!important}
+html body.mob.mh9 #xtip{font-size:9px!important}
+html body.mob.mh9 #xtip b{font-size:9px!important}
+html body.mob.mh9 #xtip span{font-size:9px!important}
+html body.mob.mh9 .lbl{font-size:9px!important}
+html body.mob .achT b{font-size:10.5px!important}
+html body.mob .ach5 i{font-size:12.6px!important}
+html body.mob .ach5 b{font-size:9.8px!important}
+html body.mob #tpc9 b{font-size:9.1px}
+html body.mob #tpc9 small{font-size:9px}
+html body.mob .rm9h b{font-size:10.5px}
+html body.mob .rm9r em{font-size:9px}
+html body.mob .rm9 small{font-size:9px}
+html body.mob #qk9 b{font-size:9.8px}
+html body.mob #rcV .rcw h3{font-size:11.9px}
+html body.mob #rcV .rcl div{font-size:9px}
+html body.mob #rcV .rcw h3{font-size:9.8px}
+html body.mob #rcV .big{font-size:9.1px}
+html body.mob #arh10{font-size:9px}
+html body.mob #nb10{font-size:9px}
+html body.mob #oh10 b{font-size:9px}
+html body.mob #pf10{font-size:9px}
+html body.mob .cdx10 h3{font-size:10.5px}
+html body.mob .cdx10 p{font-size:9.1px}
+html body.mob .cdx10 table{font-size:9px}
+html body.mob #bark10{font-size:9px}
+html body.mob .wpi10 span{font-size:39.2px}
+html body.mob .wpt10 b{font-size:12.6px}
+html body.mob .wpt10 p{font-size:9px}
+html body.mob #ntc10 b{font-size:9.8px}
+html body.mob #ntm10 .nm{font-size:9px}
+html body.mob #rpa10{font-size:15.4px}
+html body.mob #rpb10{font-size:11.2px}
+html body.mob #drwb10{font-size:12.6px}
+html body.mob #drw10 button{font-size:9.1px}
+html body.mob #dps10{font-size:9px}
+html body.mob #dps10 b{font-size:11.2px}
+html body.mob .x14{font-size:11.2px}
+html body.mob .ib14{font-size:11.2px}
+html body.mob .menu14 small{font-size:9px}
+html body.mob #undo14{font-size:9.1px}
+html body.mob .tabs15 .tab{font-size:9px}
+html body.mob .adv15>summary{font-size:9px}
+html body.mob #fs16{font-size:14px}
+html body.mob #sv16{font-size:10.5px}
+html body.mob #dth15{font-size:9.1px}
+html body.mob #stk15{font-size:9px}
+html body.mob #xf15{font-size:9.1px}
+html body.mob .arm15{font-size:9px}
+html body.mob #cct15{font-size:9.1px}
+html body.mob #ar15{font-size:9px}
+html body.mob #rp15{font-size:9.8px}
+html body.mob #kdx15{font-size:9.1px}
+html body.mob #kdx15 .kh{font-size:9.8px}
+html body.mob #cr15,html body.mob #lr15{font-size:9.1px}
+html body.mob #lootlog .ll,html body.mob #lootlog .ll9{font-size:9px!important}
+html body.mob #ml17{font-size:9px}
+html body.mob #ml17{font-size:9px}
+html body.mob .rk17 .rkb{font-size:23.8px}
+html body.mob .rk17 .rkh small{font-size:9px}
+html body.mob .rk17 p{font-size:9px}
+html body.mob .rk17 .rkl>div{font-size:9.1px}
+html body.mob .rk17 .rkl>div small{font-size:9px}
+html body.mob .y18cls .tab{font-size:9px}
+html body.mob .y18root b{font-size:9.8px}
+html body.mob .y18root small{font-size:9px}
+html body.mob .y18lv{font-size:9px}
+html body.mob .y18c .y18t b{font-size:9px}
+html body.mob .y18c>.btn,html body.mob .y18c>em{font-size:9px}
+html body.mob .y18r4 .y18c .y18t b{font-size:9px}
+html body.mob .y18old summary{font-size:9px}
+html body.mob .y18h span{font-size:9px}
+html body.mob .y18h small{font-size:9px}
+html body.mob .y18pick .y18t b{font-size:11.2px}
+html body.mob .y18pick p{font-size:9px}
+html body.mob .y18pick ul{font-size:9px}
+html body.mob #kdx15 .k19h{font-size:9.1px}
+html body.mob #kdx15 .k19h span{font-size:9px}
+html body.mob #kdx15 .k19t>b{font-size:9px}
+html body.mob #kdx15 .k19t em{font-size:9px}
+html body.mob #kdx15 .k19t small{font-size:9px}
+html body.mob #kdx15 .k19q{font-size:9px}
+html body.mob #panel h3{font-size:11.2px}
+html body.mob #ct14{font-size:9.1px}
+html body.mob #ct14 b{font-size:9.1px}
+html body.mob #gl14{font-size:9px}
+html body.mob #gl14 h4{font-size:9px}
+html body.mob #gl14 h4 button{font-size:9.1px}
+html body.mob #createO .clsc b{font-size:10.5px!important}
+html body.mob #createO .clsc small{font-size:9px!important}
+html body.mob #createO #clsInfo p{font-size:9.8px}
+html body.mob .trash14{font-size:9px}
+html body.mob .dc14{font-size:9px}
+html body.mob .dtip14{font-size:9.1px}
+html body.mob .ub14{font-size:9.1px}
+html body.mob table.sk14{font-size:9px}
+html body.mob .wq14{font-size:9.1px}
+html body.mob .tz14 span{font-size:9px}
+html body.mob .tz14 small{font-size:9px}
+html body.mob #cold14{font-size:9.1px}
+html body.mob #qm14{font-size:14px}
+html body.mob #st20{font-size:9px}
+html body.mob .y20r{font-size:9px}
+html body.mob .y18c .y20r{font-size:9px}
+html body.mob .y18m .y20r,html body.mob .y18inf .y20r{font-size:9px}
+html body.mob .y18c .y18t small{font-size:9px}
+html body.mob .y18c .y20r,html body.mob .y18c p,html body.mob .y18c li{font-size:9px}
+html body.mob .y18pick .y18c .y18t b{font-size:9.8px}
+html body.mob .y18pick .y18c .y18t small{font-size:9px}
+html body.mob.ok109 #xqt small,html body.mob.ok109 #xhud2 .xs small{font-size:9px}
+html body.mob .y18c .nx112{font-size:9px}
+html body.mob .k19c .nx112{font-size:9px}
+html body.mob .nx112d li{font-size:9px}
+html body.mob .nx112s{font-size:9px}
+html body.mob .eo113 b{font-size:10.5px}
+html body.mob #xqt{font-size:9px}
+html body.mob #xqt b{font-size:9px}
+html body.mob .m114t>div{font-size:9px}
+html body.mob .st116i b{font-size:9.1px}
+html body.mob .st116i small{font-size:9px}
+html body.mob .st116h b{font-size:11.2px}
+html body.mob .st116x i{font-size:12.6px}
+html body.mob .st116x small{font-size:9px}
+html body.mob .st116c{font-size:9px}
+html body.mob .lf117c .sw{font-size:9px}
+html body.mob #rm119 [data-rm119]{font-size:9px}
+html body.mob #rm119 [data-rm119] i{font-size:14px}
+html body.mob #rm119 .rm119c{font-size:9.1px}
+html body.mob #rm119 .rm119c small{font-size:9px}
+html body.mob #rm119 .rm119x{font-size:10.5px}
+html body.mob #pBody .sr120 input{font-size:9.8px}
+html body.mob #pBody .sr120 .sr120n{font-size:9px}
+html body.mob #oz121 .oz121c{font-size:9.8px}
+html body.mob #oz121 h3{font-size:12.6px}
+html body.mob #oz121 h3 small{font-size:9px}
+html body.mob #oz121 .oz121g small{font-size:9px}
+html body.mob #oz121 .oz121a label{font-size:9px}
+html body.mob #qm122 [data-qm122]{font-size:9px}
+html body.mob #qm122 [data-qm122] i{font-size:12.6px}
+html body.mob #dlg .og131{font-size:9px}
+html body.mob #dlg .og131 .og131s{font-size:9px}
+html body.mob .mr135{font-size:9.8px}
+html body.mob .mr135.cl135{font-size:9px}
+html body.mob #dlg>b{font-size:10.5px!important}
+html body.mob #dlg p{font-size:11.2px!important}
+html body.mob #dlg i{font-size:9px}
+html body:is(.mob,.tch68).land #dlg p,html body:is(.mob,.tch68).land #dlg *:not(b):not(.og131):not(.og131 *):not(i){font-size:10.5px!important}
+html body:is(.mob,.tch68).land #dlg>b,html body:is(.mob,.tch68).land #dlg b{font-size:9.1px!important}
+html body:is(.mob,.tch68).port #dlg p,html body:is(.mob,.tch68).port #dlg *:not(b):not(.og131):not(.og131 *):not(i){font-size:10.5px!important}
+html body:is(.mob,.tch68).port #dlg>b,html body:is(.mob,.tch68).port #dlg b{font-size:9.8px!important}
+html body:is(.mob,.tch68) #dlg i{font-size:9px!important}
+html body.mob #panel .grup138 h3{font-size:9.8px}
+html body.mob #panel .aciklama132{font-size:9px}
+html body.mob #banner p{font-size:9px!important}
+html body.mob #lvlfx span{font-size:9px!important}
+html body.mob #ctx{font-size:9px!important}
+html body.mob #xtip{font-size:9px!important}
+html body.mob #xtip b{font-size:9px!important}
+html body.mob #xtip span{font-size:9px!important}
+html body.mob #soz28{font-size:9.1px}
+html body.mob #soz28 b{font-size:9px}
+html body.mob #soz28{font-size:9px}
+html body.mob #halk29{font-size:9.8px}
+html body.mob #halk29 header b{font-size:9.8px}
+html body.mob #halk29 header small{font-size:9px}
+html body.mob #halk29 header button{font-size:11.2px}
+html body.mob #halk29 nav button{font-size:9px}
+html body.mob #halk29{font-size:9.1px}
+html body.mob #pTabs .tab.yk42 em{font-size:9px}
+html body.mob .yh42>b{font-size:12.6px}
+html body.mob .yh42 small{font-size:9px}
+html body.mob .yb42 i{font-size:14px}
+html body.mob .yb42 b{font-size:10.1px}
+html body.mob .yb42 b em{font-size:9px}
+html body.mob .yb42 span{font-size:9px}
+html body.mob .yr42 p{font-size:9px}
+html body.mob :is(body.mob,body.sm26) .hk26 i{font-size:12.6px!important}
+html body.mob :is(body.mob,body.sm26) .hk26 b{font-size:9.1px!important}
+html body.mob #pd62{font-size:10.5px}
+html body.mob #ct63{font-size:9.1px}
+html body.mob #ct63 i{font-size:11.2px}
+html body.mob .ct63 h3{font-size:12.6px}
+html body.mob .ctl63{font-size:9.1px}
+html body.mob .ctc63 i{font-size:15.4px}
+html body.mob .ctc63 b{font-size:10.5px}
+html body.mob .ctc63 small{font-size:9px}
+html body.mob .ctc63 em{font-size:9px}
+html body.mob .sgi63 b{font-size:9.1px}
+html body.mob .sgi63 span{font-size:9.1px}
+html body.mob #at73{font-size:9.8px}
+html body.mob #at73 h3{font-size:12.6px}
+html body.mob #at73 h4{font-size:9px}
+html body.mob #at73 .at-note{font-size:9px}
+html body.mob #at73 .at-modes button{font-size:9px}
+html body.mob #at73 .at-modes b{font-size:12.6px}
+html body.mob #at73 .at-grid button{font-size:9.1px}
+html body.mob #at73 .at-grid button b{font-size:11.2px}
+html body.mob #at73 .at-seg button{font-size:9.1px}
+html body.mob #at73 .at-chk{font-size:9.1px}
+html body.mob #at73 .at-tabs button{font-size:9.1px}
+html body.mob #at73 .at-f>label{font-size:9px}
+html body.mob #at73 .at-bud{font-size:9px}
+html body.mob #at73 .at-hint{font-size:9px}
+html body.mob #at73 .at-tpl b{font-size:18.2px}
+html body.mob #at73 .at-card small{font-size:9px}
+html body.mob #at73 .at-kc .at-ki{font-size:16.8px}
+html body.mob #at73 .at-kc b{font-size:9px}
+html body.mob.f76-saf{font-size:11.9px}
+html body.mob #tl77{font-size:9px}
+html body.mob .pfi b{font-size:9px!important}
+html body.mob #bt77 small{font-size:9px}
+html body.mob #ex77 h3{font-size:12.6px}
+html body.mob #ex77 b{font-size:9.8px}
+html body.mob #ex77 small{font-size:9px}
+html body.mob .sv80 h3{font-size:12.6px}
+html body.mob .sv80 p{font-size:9.1px}
+html body.mob .sv80 b{font-size:9.8px}
+html body.mob .sv80 small{font-size:9px}
+html body.mob.land #dlg *,html body.mob #dlg p{font-size:9px!important}
+html body.mob.land #dlg b,html body.mob.land #dlg h3,html body.mob.land #dlg .n{font-size:9px!important}
+html body.mob.port #dlg *{font-size:9px!important}
+html body.mob #boonO .bo-t h2{font-size:16.8px!important}
+html body.mob .bcard i{font-size:9px!important}
+html body.mob .bcard b{font-size:11.2px!important}
+html body.mob .bcard span{font-size:9px!important}
+html body.mob .ba83r{font-size:9px}
+html body.mob .ba83r b{font-size:9px}
+html body.mob .ba83m{font-size:9px}
+html body.mob #panel h3{font-size:11.2px}
+html body.mob #ct14{font-size:9.1px}
+html body.mob #ct14 b{font-size:9.1px}
+html body.mob #gl14{font-size:9px}
+html body.mob #gl14 h4{font-size:9px}
+html body.mob #gl14 h4 button{font-size:9.1px}
+html body.mob #createO .clsc b{font-size:10.5px!important}
+html body.mob #createO .clsc small{font-size:9px!important}
+html body.mob #createO #clsInfo p{font-size:9.8px}
+html body.mob .trash14{font-size:9px}
+html body.mob .dc14{font-size:9px}
+html body.mob .dtip14{font-size:9.1px}
+html body.mob #dv95{font-size:9.1px}
+html body.mob #dv95 .mut{font-size:9px}
+html body.mob #dv95 h4{font-size:9px}
+html body.mob .dv-hd>b{font-size:10.5px}
+html body.mob .dv-sel small{font-size:9px}
+html body.mob .dv-sel .num{font-size:9px}
+html body.mob #dv95 .dv-tabs button{font-size:9px}
+html body.mob #dv95 .cath{font-size:9px}
+html body.mob #dv95 .cath .num{font-size:9px}
+html body.mob #dv95 .it small{font-size:9px}
+html body.mob #dv95 .stp span{font-size:9px}
+html body.mob #dv95 .seedb span{font-size:9px}
+html body.mob #dv95 .seedb b{font-size:15.4px}
+html body.mob #dv95 .seedb em{font-size:9px}
+html body.mob #dv95 .pc{font-size:9px}
+html body.mob #dv95 .pinr small{font-size:9px}
+html body.mob #dv95 .dot{font-size:9px}
+html body.mob #dv95 .out{font-size:9px}
+html body.mob .dv-st{font-size:9px}
+html body.mob .dvp b{font-size:9px}
+html body.mob #reh96{font-size:9.1px}
+html body.mob #reh96 .btn{font-size:9px}
+html body.mob #ml17 .k17{font-size:9px}
+html body.mob #pTitle[data-sub]::before{font-size:9px}
+html body.mob #panel .ph #pGold{font-size:9px!important}
+html body.mob #panel .clw.n26 .lb26{font-size:9.1px}
+html body.mob #panel[data-k02="set"] .li>span:first-child{font-size:9.1px}
+html body.mob #panel[data-k02="set"] .li>span:first-child small{font-size:9px}
+html body.mob .vt03n{font-size:9px}
+html body.mob #upd124{font-size:9.1px}
+html body.mob #upd124 .x124{font-size:9.8px}
+html body.mob:not(.mob) #dlg i::after{font-size:9px}
+html body.mob #ctx{font-size:9px!important}
+html body.mob #pBody small{font-size:9px!important}
+html body.mob #ilk128 b{font-size:9.1px}
+html body.mob #tp129{font-size:9px}
+@media(max-height:430px){html body.mob #streak b{font-size:18.2px}}
+@media(max-width:600px){html body.mob .lds b{font-size:9px}}
+@media(max-height:500px) and (orientation:landscape){html body.mob .tip{font-size:9px}
+html body.mob .cur5 span{font-size:9px}
+html body.mob .bt5 .tab{font-size:9px}}
+@media(max-width:700px){html body.mob #padbar{font-size:9px}}
+@media(max-width:760px){html body.mob #createO h1{font-size:12.6px}}
+@media(max-height:500px){html body.mob .fr5m .fr5i{font-size:9.8px}
+html body.mob .fr5m .fr5i[data-sub]:after{font-size:9px}
+html body.mob .cr5p b{font-size:16.8px}
+html body.mob .atl7 h2{font-size:12.6px}}
+@media (orientation:portrait){html body.mob #panel .ph h2{font-size:11.2px}
+html body.mob #deadO .dlog{font-size:9px}
+html body.mob #st28 .ar28{font-size:23.8px}
+html body.mob #st28 .hn28{font-size:9px}}
+@media (max-height:500px){html body.mob #gl14{font-size:9px}
+html body.mob #gl14{font-size:9px}}
+@media (max-height:520px){html body.mob #cin27 .lg27 li b{font-size:9px}
+html body.mob #cin27 .lg27 li span{font-size:9px}
+html body.mob #cin27 .lg27>small{font-size:9px}
+html body.mob #cin27 .lg27 p{font-size:9px}
+html body.mob #reh96{font-size:9px}}
