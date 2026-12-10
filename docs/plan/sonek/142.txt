@@ -1,0 +1,3 @@
+dal: claude/adoring-hamilton-r5eteo
+tarih: 2026-12-10
+modül: src/js/x/142_yazi_olcek.js
