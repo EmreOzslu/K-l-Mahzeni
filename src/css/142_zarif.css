@@ -28,7 +28,7 @@ body #w1title .n{font:600 18px/1.25 var(--ft76,Cinzel),serif!important;letter-sp
 body #w1title .s{font:500 11px/1.3 var(--fb76,Inter),sans-serif!important;letter-spacing:.2em;color:var(--brs1,#B89B6A);margin-top:2px;text-shadow:0 1px 2px #000}
 body #w1title.on{animation:t142 2.7s ease-out forwards!important}
 @keyframes t142{0%{opacity:0;transform:translate(-50%,6px)}14%{opacity:1;transform:translate(-50%,0)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
-body.mob .tst5,body.mob .ph5,body.mob .ach5,body.mob #w1title{top:calc(var(--st,0px) + 21%);padding:4px 12px!important;display:flex;gap:8px;align-items:baseline;justify-content:center;white-space:nowrap;max-width:94vw}
+body.mob .tst5,body.mob .ph5,body.mob .ach5,body.mob #w1title{top:calc(var(--st,0px) + 21%)!important;padding:4px 12px!important;display:flex;gap:8px;align-items:baseline;justify-content:center;white-space:nowrap;max-width:94vw}
 body.mob #w1title{display:flex}
 body.mob .tst5 b,body.mob .ach5 b{font-size:13px!important;letter-spacing:.12em}
 body.mob .ph5{font-size:14px!important;letter-spacing:.18em}
@@ -36,5 +36,5 @@ body.mob #w1title .n{font-size:13px!important;letter-spacing:.14em}
 body.mob .tst5 small,body.mob .ach5 span,body.mob #w1title .s{font-size:10px!important;overflow:hidden;text-overflow:ellipsis;min-width:0;margin:0}
 body.mob .tst5 small{display:inline}
 body.mob .ach5{align-items:center}
-body.mob.port .tst5,body.mob.port .ph5,body.mob.port .ach5,body.mob.port #w1title{top:calc(var(--st,0px) + max(21%,128px))}
+body.mob.port .tst5,body.mob.port .ph5,body.mob.port .ach5,body.mob.port #w1title{top:calc(var(--st,0px) + max(21%,128px))!important}
 body.mob #banner{top:calc(var(--st,0px) + max(28%,170px))}
