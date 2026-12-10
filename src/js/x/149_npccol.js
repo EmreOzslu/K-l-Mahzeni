@@ -48,3 +48,6 @@ XTICK.push(()=>{try{if(!P||!P.rig||!P.rig.root)return;if(!AU149.s){const m=new T
  const st=document.createElement('style');st.textContent='#pHome149{order:3;display:none;padding:0 8px;line-height:0;margin-right:4px}#pHome149.on+#pClose{margin-left:6px!important}#pHome149.on{display:inline-flex!important;align-items:center;justify-content:center}html body.mob #panel #pHome149{min-height:calc(30px/var(--pz,1))!important;min-width:calc(34px/var(--pz,1))!important}';document.head.appendChild(st);
  const up=()=>b.classList.toggle('on',PANEL==='set');{const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);up();return r;};}
  {const _c=closePanel;closePanel=function(){const r=_c.apply(this,arguments);up();return r;};}XTICK.push(up);})();
+/* Emre 2026-12-10: hasar flaşı #lowhp'yi doğrudan .9 yapıyor, setS önbelleği '0' sandığı için can dolunca kızıllık kalıyordu: önbellekle uyuşmazsa söndür */
+XTICK.push(()=>{const el=document.getElementById('lowhp');if(!el||typeof HC==='undefined')return;const k='#lowhpopacity',s=el.style.opacity;if(s===''||String(HC[k])===s)return;
+ const n=(+s||0)-.035;if(n<=.02){el.style.opacity='0';HC[k]='0';}else el.style.opacity=n.toFixed(3);});

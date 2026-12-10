@@ -140,18 +140,18 @@ function cor21(b){const[ds,m]=b.door;if(ds.length!==2)return null;const[x0,y0,x1
 /* yön + eğim (YXZ): tente gibi dışa eğik parçalar için */
 function addYX21(B,geo,x,y,z,sx,sy,sz,col,tilt,ry){E21.order='YXZ';B.add(geo,x,y,z,sx,sy,sz,col,tilt,ry,0);E21.order='XYZ';return B;}
 function shell21(b,S,W,Cl,Gl,Mt,fadeS,fadeR,WB){WB=WB||S;const[x0,y0,x1,y1]=b.r;const X0=x0,X1=x1+1,Z0=y0,Z1=y1+1,cx=(X0+X1)/2,cz=(Z0+Z1)/2,w=X1-X0,d=Z1-Z0,H=WALLH21;const[ds,da,dc]=b.door;
- const K=cor21(b),SC=wallC21(b),PC=mix21(PLINTH21,b.col,.1),BC=BC21[b.id]||BEAM21;const AW=(K?K.sz>0:ds==='s')&&b._fD?b._fD:Cl;
+ const K=cor21(b),SC=wallC21(b),PC=mix21(PLINTH21,b.col,.1),PT=mix21(mix21(PLINTH21,b.col,.1),0xb4a894,.62),BC=BC21[b.id]||BEAM21;const AW=(K?K.sz>0:ds==='s')&&b._fD?b._fD:Cl;
  /* köşe pahı: o köşeye değen iki duvar pahın başladığı yerde biter */
  const trim=s=>{if(!K)return null;if((s==='s'&&K.sz>0)||(s==='n'&&K.sz<0))return K.sx>0?[X0,K.ax]:[K.ax,X1];if((s==='e'&&K.sx>0)||(s==='w'&&K.sx<0))return K.sz>0?[Z0,K.cz-K.sz*K.m]:[K.cz-K.sz*K.m,Z1];return null;};
  /* duvarlar + geniş kademeli taş temel: her kenar, kapı boşluğu bırakarak; güney duvarı ayrı (saydamlaşır) */
  const side=(s,bag)=>{const horiz=s==='n'||s==='s';const fixed=s==='n'?Z0+.5:s==='s'?Z1-.5:s==='w'?X0+.5:X1-.5;const tr=trim(s);const st=tr?tr[0]:horiz?X0:Z0,en=tr?tr[1]:horiz?X1:Z1;
   let gaps=[];if(ds===s)gaps.push([da,dc+1]);let cur=st;const seg=(a,c)=>{if(c-a<.01)return;const m=(a+c)/2,l=c-a;if(horiz){bag.box(m,H/2,fixed,l,H,1,SC);bag.box(m,.32,fixed,l+.06,.64,1.22,PC);S.box(m,.11,fixed,l+.22,.22,1.48,dim21(PC,.85));}else{bag.box(fixed,H/2,m,1,H,l,SC);bag.box(fixed,.32,m,1.22,.64,l+.06,PC);S.box(fixed,.11,m,1.48,.22,l+.22,dim21(PC,.85));}};
-  for(const[a,c] of gaps){seg(cur,a);/* lento + kapı önü taş temel eşiği */const m=(a+c)/2,l=c-a;if(horiz){bag.box(m,H-.45,fixed,l,.9,1,SC);S.box(m,.05,fixed+(s==='s'?.75:-.75),l+.6,.1,1.3,PC);}else{bag.box(fixed,H-.45,m,1,.9,l,SC);S.box(fixed+(s==='e'?.75:-.75),.05,m,1.3,.1,l+.6,PC);}cur=c;}seg(cur,en);};
+  for(const[a,c] of gaps){seg(cur,a);/* lento + kapı önü taş temel eşiği */const m=(a+c)/2,l=c-a;if(horiz){bag.box(m,H-.45,fixed,l,.9,1,SC);S.box(m,.05,fixed+(s==='s'?.75:-.75),l+.6,.1,1.3,PT);}else{bag.box(fixed,H-.45,m,1,.9,l,SC);S.box(fixed+(s==='e'?.75:-.75),.05,m,1.3,.1,l+.6,PT);}cur=c;}seg(cur,en);};
  side('n',WB);side('w',WB);side('e',WB);side('s',fadeS);
  /* pah duvarı: iki ayak + lento + kuyuya dönük taş temel basamağı */
  let dEnd=null;if(K){const bag=K.sz>0?fadeS:WB,t0=.85,t1=K.L-.85,at=t=>[K.ax+K.ux*t,K.az+K.uz*t];
   const pier=(a,c)=>{const[px,pz]=at((a+c)/2);bag.add(G21.box,px,H/2,pz,c-a,H,1,SC,0,K.phi,0);bag.add(G21.box,px,.32,pz,c-a+.06,.64,1.22,PC,0,K.phi,0);S.add(G21.box,px,.11,pz,c-a+.22,.22,1.48,dim21(PC,.85),0,K.phi,0);};
-  pier(-.55,t0);pier(t1,K.L+.55);{const[px,pz]=at(K.L/2);bag.add(G21.box,px,H-.45,pz,t1-t0,.9,1,SC,0,K.phi,0);S.add(G21.box,px+K.nx*.85,.05,pz+K.nz*.85,t1-t0+.9,.1,1.5,PC,0,K.phi,0);}
+  pier(-.55,t0);pier(t1,K.L+.55);{const[px,pz]=at(K.L/2);bag.add(G21.box,px,H-.45,pz,t1-t0,.9,1,SC,0,K.phi,0);S.add(G21.box,px+K.nx*.85,.05,pz+K.nz*.85,t1-t0+.9,.1,1.5,PT,0,K.phi,0);}
   /* kapı çerçevesi, tente (renk kodu), saçak şeridi */
   for(const t of [t0,t1]){const[px,pz]=at(t);W.box(px+K.nx*.05,1.65,pz+K.nz*.05,.3,3.3,.3,BC);}
   {const[px,pz]=at(K.L/2);W.add(G21.box,px+K.nx*.05,3.35,pz+K.nz*.05,t1-t0+.5,.26,1.18,BC,0,K.phi,0);
