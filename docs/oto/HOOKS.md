@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-333 fonksiyon sarılıyor, toplam 1219 sarmalayıcı.
+337 fonksiyon sarılıyor, toplam 1224 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -91,13 +91,13 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `makeGear` | 05_items.js | 7 | 18_km2 → 54_craft → 55_qol → 99zzz_di15c → 99zzz_end12 → 47_cimri → 66_ganimet |
 | `gatherStats` | 05_items.js | 7 | 54_craft → 77_r2 → 78_r3 → 99zzzzzz_r5k8 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cnt25 → 36_denge |
 | `flashFx` | 03_engine.js | 7 | 65_combat2 → 99_vfx10 → 99zzz_a11y12 → 99zzz_fx13 → 99zzzzzz_r4b → 76_faz1 → 110_efekt |
+| `updatePad` | 11_pad.js | 7 | 79_input → 99zzz_v12 → 99zzzzzz_fix16 → 99zzzzzz_fix16 → 99zzzzzzzzzzz_net25 → 131_odak → 131_odak |
 | `closePanel` | 09_ui.js | 7 | 99c_wpboss10 → 99zzz_v12 → 99zzzzz_inv14 → 99zzzzzz_r3 → 99zzzzzzzzzzzz_ux26 → 68_katman → 127_odak |
 | `updateEnemies` | 07_combat.js | 6 | 13_content → 34_mobclean → 76_r1 → 99zzzzzz_on → 35_anim → 95_studyo |
 | `shake` | 03_engine.js | 6 | 18_km2 → 56_flow → 99zzz_v12 → 99zzzzzz_yol18 → 39_arena → 67_okunur |
 | `bossDefeated` | 07_combat.js | 6 | 21_fun2 → 99zzz_di15d → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 → 43_bolum |
 | `setWeapon` | 04_rig.js | 6 | 22_assets → 94_grip10 → 99w_cls10 → 99zzz_tex13 → 38_suslem → 72_varlik |
 | `bigMsg` | 16_fun.js | 6 | 34_mobclean → 34_mobclean → 61_v15 → 66_combat3 → 67_okunur → 76_faz1 |
-| `updatePad` | 11_pad.js | 6 | 79_input → 99zzz_v12 → 99zzzzzz_fix16 → 99zzzzzz_fix16 → 99zzzzzzzzzzz_net25 → 131_odak |
 | `rcRecv` | 12c_party.js | 5 | 13_content → 18_km2 → 86_net10 → 99zzzzzz_r5k8 → 99zzzzzz_r5k8 |
 | `hud` | 09b_hud.js | 5 | 13_content → 18_km2 → 18_km2 → 76_r1 → 99zz_econ11 |
 | `genDungeon` | 06_world.js | 5 | 24_layouts → 24b_regions → 67_balance → 75_biomes → 46_genis |
@@ -391,5 +391,9 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `cuText14` | 99zzzzzz_r3.js | 1 | 123_kure |
 | `nearestInter` | 08_events.js | 1 | 126_cila |
 | `padGet` | 11_pad.js | 1 | 131_odak |
+| `dev131set` | 131_odak.js | 1 | 131_odak |
 | `natDpr31` | 31_net.js | 1 | 132_netlik |
 | `netInit31` | 31_net.js | 1 | 138_kilit |
+| `inv5Toast` | 63_innov.js | 1 | 142_zarif |
+| `achToast` | 61_v15.js | 1 | 142_zarif |
+| `w1Title` | 37_wave1.js | 1 | 142_zarif |
