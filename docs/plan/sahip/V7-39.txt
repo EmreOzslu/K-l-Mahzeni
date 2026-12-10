@@ -1,0 +1,3 @@
+dal: claude/tender-clarke-h5q1gn
+tarih: 2026-12-10
+madde: **Savaş bildirimleri üst üste binmesin:** "X açıldı", "Y hazır" gibi pop-up/toast'lar savaşta yığılıp ekranı kaplıyor; dikey mobilde çok küçük, zarif tek şerit
