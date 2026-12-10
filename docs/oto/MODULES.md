@@ -193,7 +193,7 @@
 | `99zzz_v12.js` | Alfa 1.2 · His ve arayüz düzeltmeleri | 11 |
 | `99zzzz_set14.js` | K2 · Ayarlar düzeni: "Görsel" alt başlığı (A7), tek ekran sarsıntısı kontrolü (E5), Kasaba turu + Profiller Ayarlar'da (P5), yeni satırların İngilizcesi (A8). | 5 |
 | `99zzzzz_en15.js` | K6 · B29: banner/bigMsg başlıkları İngilizce (EN12D.ui, anahtar = kırpılmış metin) | 2 |
-| `99zzzzz_grip15.js` | K7 · E3: Silah tutuşu ve duruş 3. tur | 4 |
+| `99zzzzz_grip15.js` | K7 · E3: Silah tutuşu ve duruş 3. tur | 8 |
 | `99zzzzz_inv14.js` | K4a · Envanter sadeleşmesi (E6 P2 P3 P4 I20 I29) | 3 |
 | `99zzzzz_nav14.js` | K3 · Kalede yön bulma + NPC başlıkları | 4 |
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |

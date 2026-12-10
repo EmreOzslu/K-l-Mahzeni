@@ -1,7 +1,7 @@
 /* ================= 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı ================= */
 const GRIP10={k:{staffTilt:.22,twoX:.92,twoZ:.62,twoE:.55}};
 {const _sw=setWeapon;setWeapon=function(r,m,col){_sw.apply(this,arguments);try{r.wm10=m||'sword';if(r.weapon)r.weapon.userData.rx10=r.weapon.rotation.x;if(r.knee10&&r.bowHand)r.bowHand=false;/* 10_main beklemede sol kolu ezmesin; tutuşu 94 yönetir */}catch(e){}};}
-const TWOH10={great:1,axe:1,scythe:1,hammer:1};
+const TWOH10={great:1,axe:1,scythe:1,hammer:1,spear:1};
 /* iki kemikli düzlemsel IK: göğüs-yerel hedef [x,y,z] → omuz eğimi (x), yana açılım (z), dirsek bükümü; kol 0,3 + ön kol 0,3 */
 function ik10(r,arm,elb,T){if(!T||!arm||!elb)return;const sx=arm.position.x,sy=arm.position.y,sz=arm.position.z;const lx=T[0]-sx,f=T[2]-sz,d=sy-T[1];
  const D=Math.min(.595,Math.max(.12,Math.hypot(f,d,lx))),a=.3,b=.3;const eps=Math.acos(clamp((a*a+b*b-D*D)/(2*a*b),-1,1)),al=Math.acos(clamp((a*a+D*D-b*b)/(2*a*D),-1,1));
