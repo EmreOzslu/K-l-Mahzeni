@@ -16,7 +16,7 @@ if '--out' in a: i=a.index('--out'); out=a[i+1]; del a[i:i+2]
 if '--act' in a: i=a.index('--act'); act=a[i+1]; del a[i:i+2]
 cls=a[0] if a else 'sovalye'; wpns=a[1:] or [None]
 os.makedirs(out,exist_ok=True)
-CAM="""(()=>{window.__camA=0;updateCamera=function(){const r=P.rig&&P.rig.root;const a=window.__camA;const cx=P.x+Math.sin(a)*2.6,cz=P.z+Math.cos(a)*2.6;camera.position.set(cx,1.3,cz);camera.lookAt(P.x,.95,P.z);};try{Z.group.visible=false;scene.background=new THREE.Color(0x3a4a5a);}catch(e){}
+CAM="""(()=>{window.__camA=0;updateCamera=function(){const r=P.rig&&P.rig.root;const a=window.__camA;const cx=P.x+Math.sin(a)*3.6,cz=P.z+Math.cos(a)*3.6;const gy=r?r.getWorldPosition(new THREE.Vector3()).y:0;camera.position.set(cx,gy+1.4,cz);camera.lookAt(P.x,gy+1.0,P.z);};try{Z.group.visible=false;scene.background=new THREE.Color(0x3a4a5a);}catch(e){}
 document.querySelectorAll('body > *').forEach(e=>{if(!e.contains(renderer.domElement))e.style.visibility='hidden'});const st=document.createElement('style');st.textContent='body>*:not(#wrap){visibility:hidden!important}';document.head.appendChild(st);const h=document.getElementById('hud');if(h)h.style.visibility='hidden';
 const L=document.getElementById('labels');if(L)L.style.display='none';return 1})()"""
 async def main():

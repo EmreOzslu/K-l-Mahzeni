@@ -6,10 +6,11 @@
    • Savaş dışında (kale ya da 5 sn çatışmasız): rahat duruş, namlu aşağı-öne; kol yürüyüş salınımında serbest.
    • Saldırı (act) sırasında katman çekilir, saldırı animasyonu olduğu gibi oynar. Geçişler ~0,4 sn harmanlı.
    Maliyet: kahraman başına birkaç kuaterniyon çarpımı; dünya matrisi güncellemesi yok. */
-const GRIP15={on:true,one:{sword:1,mace:1,dagger:1,wand:0},two:{great:1,axe:1,hammer:1,scythe:1},
+const GRIP15={on:true,one:{sword:1,mace:1,dagger:1,wand:0},two:{great:1,axe:1,hammer:1,scythe:1,spear:1},
  q:new THREE.Quaternion(),q2:new THREE.Quaternion(),m:new THREE.Matrix4(),vx:new THREE.Vector3(),vy:new THREE.Vector3(),vz:new THREE.Vector3(),up:new THREE.Vector3(0,1,0),
  /* göğüs-yerel hedefler [x,y,z] (omuz y≈.55, kol+önkol .6) ve namlu yönü */
  g1:{R:[.17,.2,.3],d:[-.18,.6,.78],ch:0},g2:{R:[.05,.3,.36],d:[-.12,.62,.75],grip:.16,ch:.18},
+ gs:{R:[.08,.3,.26],d:[-.15,.38,.85],grip:-.34,ch:.2},gp:new THREE.Vector3(),/* mızrak: arka el kabzada, ön el sapın .34 ilerisinde */
  rel:{one:[.12,-.82,.5],two:[.16,-.75,.62]},force:null};
 function dirQ15(d,out){const G=GRIP15;G.vz.set(d[0],d[1],d[2]).normalize();G.vy.crossVectors(G.up,G.vz);if(G.vy.lengthSq()<1e-4)G.vy.set(1,0,0);G.vy.normalize();G.vx.crossVectors(G.vy,G.vz).normalize();
  G.m.makeBasis(G.vx,G.vy,G.vz);return out.setFromRotationMatrix(G.m);}
@@ -29,7 +30,7 @@ function combat15(r,dt){const st=r.g15||(r.g15={w:0,cb:0,last:-1e9,scan:0,act:0,
   const cbT=combat15(r,dt),act=s&&s.act&&!r.roll10?1:0;
   const k=1-Math.exp(-dt/.13);/* ~0,4 sn'de %95 */st.cb+=(cbT-st.cb)*k;st.act+=(act-st.act)*(1-Math.exp(-dt/.05));
   const wG=st.cb*(1-st.act),wR=(1-st.cb)*(1-st.act);
-  if(wG>.01){const g=two?G.g2:G.g1;
+  if(wG>.01){const g=two?(m==='spear'?G.gs:G.g2):G.g1;
    const sv=[r.armR.rotation.x,r.armR.rotation.y,r.armR.rotation.z,r.elbowR.rotation.x,r.armL.rotation.x,r.armL.rotation.y,r.armL.rotation.z,r.elbowL.rotation.x];
    const sp=clamp((s.spd||0)/2.4,0,1),bob=Math.sin(r.ph||0)*.025*sp;
    const R=[g.R[0],g.R[1]+bob,g.R[2]];ik10(r,r.armR,r.elbowR,R);
@@ -42,4 +43,9 @@ function combat15(r,dt){const st=r.g15||(r.g15={w:0,cb:0,last:-1e9,scan:0,act:0,
    dirQ15(g.d,G.q2);if(chainQ15(r,W.parent,G.q)){G.q.invert().multiply(G.q2);W.quaternion.slerp(G.q,wG);}}
   else if(wR>.01){/* rahat: namlu aşağı-öne (göğüs uzayında) */
    dirQ15(two?G.rel.two:G.rel.one,G.q2);if(chainQ15(r,W.parent,G.q)){G.q.invert().multiply(G.q2);W.quaternion.slerp(G.q,wR);}}
+  if(two&&st.act>.02){/* saldırıda sol el sapı bırakmaz: sapın üstündeki noktayı göğüs uzayında bul, IK ile götür */
+   r.root.updateMatrixWorld(true);const gp=G.gp.set(0,0,m==='spear'?.34:-.16);W.localToWorld(gp);r.chest.worldToLocal(gp);
+   const a0=r.armL.rotation.x,a1=r.armL.rotation.y,a2=r.armL.rotation.z,e0=r.elbowL.rotation.x,w=st.act;
+   ik10(r,r.armL,r.elbowL,[gp.x,gp.y,gp.z]);const q=(a,b)=>a+(b-a)*w;
+   r.armL.rotation.set(q(a0,r.armL.rotation.x),q(a1,r.armL.rotation.y),q(a2,r.armL.rotation.z));r.elbowL.rotation.x=q(e0,r.elbowL.rotation.x);}
  }catch(e){if(!r.err15){r.err15=1;console.warn('grip15',e);}}};}
