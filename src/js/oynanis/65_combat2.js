@@ -39,7 +39,7 @@ let OFK5=-1;XTICK.push(dt=>{if(!P||!P.rig)return;const on=P.buff.ofke>0;const sx
 {let lt=0;const _dh=dealHit;dealHit=function(e,s,m,o){const r=_dh.apply(this,arguments);try{const now=performance.now();if(now-lt>90&&s&&s.sk){const el=s.sk.el;if(el==='fire'){sfx('fire');lt=now;}else if(el==='cold'){sfx('ice');lt=now;}else if(el==='light'){sfx('zap');lt=now;}}}catch(x){}return r;};}
 /* ===== ÇAKIŞMA ÖNLEME ===== */
 /* büyük yazılar tek sırada: aynı anda en fazla 1 büyük ortalı yazı, diğerleri yukarı kayar */
-setInterval(()=>{const L=[...document.querySelectorAll('.tst5,.ph5,.ach5,#w1title')].filter(x=>x.isConnected);L.forEach((el,i)=>{el.style.marginTop=(i*64)+'px';});},120);
+/* V7-39: üst üste dizme kaldırıldı; merkez-üst bildirimler x/142_zarif.js kuyruğunda tek tek çıkar */
 
 /* panel açıkken oyun duraklıyor: R ve ganimet şeridi panelin üstünde kalmasın */
 setInterval(()=>{const pan=!!PANEL;const b=document.getElementById('ofk5');if(b&&pan)b.style.display='none';const l=document.getElementById('lootlog');if(l)l.style.visibility=pan?'hidden':'';},150);

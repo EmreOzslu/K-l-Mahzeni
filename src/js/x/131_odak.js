@@ -32,6 +32,7 @@ function dev131set(d){if(OG131.dev===d)return;OG131.dev=d;if(typeof DLG!=='undef
 addEventListener('keydown',e=>{if(!e.__kb12&&(!tch131()||e.isTrusted&&e.key!=='Unidentified'&&!/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'')))dev131set('kb');
  const t=e.target,tg=t&&t.tagName||'',c=e.code;const txt=tg==='TEXTAREA'||(tg==='INPUT'&&!/^(checkbox|radio|range|button|submit)$/.test(t.type));
  const root=ctx131();
+ if(!root&&c==='Escape'&&!txt&&MODE==='play'&&!(typeof DLG!=='undefined'&&DLG.on)&&kartGec131()){e.preventDefault();e.stopImmediatePropagation();return;}
  if(!root){if(!(typeof DLG!=='undefined'&&DLG.on)||MODE!=='play'||txt)return;
   if(typeof IN27!=='undefined'&&IN27.on)return;
   if(c==='Enter'||c==='NumpadEnter'||c==='Space'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)dlgNext();return;}
@@ -68,3 +69,11 @@ const PG131=padGet;
   for(let i=0;i<5;i++)INP.hold[i]=false;PAD.cross=false;
   PAD.prev=g.buttons.map(x=>x&&(x.pressed||x.value>.5));
   if(a)dlgNext();else if(b)skip131();};}
+/* ---- rehber kartları (İlk adımlar #tut25, Hızlı rehber #reh96): zindanda da klavye Esc, kumanda ▲ (yakında etkileşim yoksa), dokunma Geç ---- */
+function kart131(){const t=document.getElementById('tut25');if(t&&t.getClientRects().length)return t;const r=document.getElementById('reh96');if(r&&r.style.display!=='none'&&r.getClientRects().length&&typeof REH96!=='undefined'&&REH96.on)return r;return null;}
+function kartGec131(){const k=kart131();if(!k)return false;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return false;b.click();try{sfx('ui_close');}catch(e){}return true;}
+function kartIp131(){const k=kart131();if(!k)return;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return;const d=dev131();const t=d==='pad'?'▲':d==='kb'?'Esc':'';let q=k.querySelector('.og131k');if(!t){if(q)q.remove();return;}if(!q){q=document.createElement('kbd');q.className='og131k';b.appendChild(q);}if(q.textContent!==t)q.textContent=t;}
+/* kart kendi bloğunda çizilir (sarmalanamaz): 0,4 sn'de bir denetle, yalnız eksikse yaz */
+{let t=0;XTICK.push(()=>{const n=performance.now();if(n-t<400)return;t=n;kartIp131();});}
+{const _ds=dev131set;dev131set=function(d){const was=OG131.dev;const r=_ds.apply(this,arguments);if(was!==OG131.dev)kartIp131();return r;};}
+{const _up=updatePad;updatePad=function(dt){if(!dlgCtx131()&&MODE==='play'&&!PANEL){const g=PG131();const k=g&&g.buttons[12];const dn=!!k&&(k.pressed||k.value>.5)&&!PAD.prev[12];if(dn&&kart131()&&!(typeof nearestInter==='function'&&nearestInter())){kartGec131();PAD.prev[12]=true;}}return _up.apply(this,arguments);};}
