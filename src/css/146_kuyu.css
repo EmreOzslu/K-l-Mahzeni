@@ -1,0 +1,301 @@
+/* ===== x146 · Sağ Kenar İkon Etkileşim Düğmesi (#ctx) & Mahzen İnce, Savaş Kesmeyen Paneller ===== */
+
+/* ---------- 1) Sağ kenar ikon etkileşim düğmesi (#ctx) ---------- */
+#ctx{
+  position:fixed!important;
+  left:auto!important;
+  bottom:auto!important;
+  right:calc(var(--sr, 0px) + 14px)!important;
+  top:50%;
+  width:50px!important;
+  height:50px!important;
+  min-width:50px!important;
+  max-width:50px!important;
+  padding:0!important;
+  margin:0!important;
+  transform:translateY(-50%)!important;
+  clip-path:none!important;
+  border-radius:4px!important;
+  border:1px solid var(--brs1, #B89B6A)!important;
+  background:radial-gradient(circle at 38% 30%, rgba(44,34,24,.94), rgba(16,13,11,.94))!important;
+  color:var(--brs2, #D4BA8A)!important;
+  box-shadow:0 4px 16px rgba(0,0,0,.62), inset 0 0 0 1px rgba(212,186,138,.18)!important;
+  cursor:pointer;
+  z-index:38;
+  overflow:visible!important;
+  white-space:nowrap!important;
+  transition:opacity .16s ease, transform .14s ease, border-color .16s ease!important;
+}
+#ctx:hover{
+  border-color:var(--brs2, #D4BA8A)!important;
+  box-shadow:0 4px 18px rgba(0,0,0,.7), 0 0 12px rgba(184,155,106,.32), inset 0 0 0 1px rgba(212,186,138,.32)!important;
+}
+#ctx:active{
+  transform:translateY(-50%) scale(.94)!important;
+}
+#ctx svg.ic146{
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:24px;
+  height:24px;
+  display:block;
+  pointer-events:none;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.85));
+}
+#ctx .sr146{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  clip-path:inset(50%)!important;
+  white-space:nowrap!important;
+  border:0!important;
+  pointer-events:none!important;
+}
+#ctx .key146{
+  position:absolute;
+  right:-4px;
+  bottom:-4px;
+  min-width:16px;
+  height:16px;
+  padding:0 3px;
+  border-radius:2px;
+  border:1px solid var(--brs0, #8C734B);
+  background:#171412;
+  color:var(--brs2, #D4BA8A);
+  font:700 9.5px/14px var(--ft76, Cinzel, serif);
+  text-align:center;
+  letter-spacing:.02em;
+  pointer-events:none;
+  box-shadow:0 1px 3px rgba(0,0,0,.8);
+}
+body.mob #ctx{
+  width:48px!important;
+  height:48px!important;
+  min-width:48px!important;
+  max-width:48px!important;
+  right:calc(var(--sr, 0px) + 10px)!important;
+  opacity:.95!important;
+}
+body.mob #ctx .key146{display:none!important}
+body.mob #ctx svg.ic146{width:23px;height:23px}
+body.mob.land:has(#dlg.on) #ctx{translate:none!important}
+
+/* ---------- 2) Mahzen İki Kapı ince, savaş kesmeyen üst şerit (#door146) ---------- */
+#door146{
+  position:fixed;
+  top:calc(var(--st, 0px) + 6px);
+  left:50%;
+  transform:translateX(-50%);
+  z-index:42;
+  display:none;
+  align-items:center;
+  gap:6px;
+  padding:3px 7px;
+  border-radius:3px;
+  border:1px solid rgba(184,155,106,.42);
+  background:rgba(16,13,11,.74);
+  backdrop-filter:blur(4px);
+  pointer-events:none;
+  max-width:min(92vw, 520px);
+  box-shadow:0 3px 12px rgba(0,0,0,.45);
+}
+#door146.on{display:flex}
+#door146 .d146-t{
+  font:700 10px/1 var(--ft76, Cinzel, serif);
+  letter-spacing:.09em;
+  color:var(--brs1, #B89B6A);
+  text-transform:uppercase;
+  white-space:nowrap;
+  padding:0 3px;
+}
+#door146 button.d146-b{
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:24px;
+  padding:0 9px;
+  border-radius:2px;
+  border:1px solid color-mix(in srgb, var(--c, #B89B6A) 60%, #3D3731);
+  background:rgba(28,22,18,.88);
+  color:#e8dfd1;
+  font:600 11px/1 system-ui, -apple-system, sans-serif;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:border-color .14s ease, transform .12s ease;
+}
+#door146 button.d146-b:hover{
+  border-color:var(--c, #D4BA8A);
+  transform:translateY(-1px);
+}
+#door146 button.d146-b i{
+  font-style:normal;
+  color:var(--c, #D4BA8A);
+  font-size:11px;
+}
+#door146 button.d146-x{
+  pointer-events:auto;
+  width:22px;
+  height:22px;
+  padding:0;
+  border-radius:2px;
+  border:1px solid rgba(61,55,49,.8);
+  background:rgba(20,16,14,.75);
+  color:#a89b88;
+  font:700 11px/1 sans-serif;
+  cursor:pointer;
+}
+#door146 button.d146-x:hover{color:#e8dfd1;border-color:var(--brs1, #B89B6A)}
+
+/* ---------- 3) Mahzen içinde (body.dun60) çok ince, tıklama/savaş engellemeyen bildirimler & paneller ---------- */
+body.dun60 #banner,
+body.dun60 #w1title{
+  pointer-events:none!important;
+  top:calc(var(--st, 0px) + 8px)!important;
+  bottom:auto!important;
+  padding:4px 14px!important;
+  background:rgba(16,13,11,.66)!important;
+  border-top:1px solid rgba(184,155,106,.34)!important;
+  border-bottom:1px solid rgba(184,155,106,.34)!important;
+  border-radius:2px!important;
+  max-height:42px!important;
+}
+body.dun60 #banner h2,
+body.dun60 #w1title h2{
+  font-size:13px!important;
+  line-height:1.15!important;
+  margin:0!important;
+  letter-spacing:.08em!important;
+}
+body.dun60 #banner p,
+body.dun60 #w1title p{
+  font-size:10.5px!important;
+  line-height:1.1!important;
+  margin:1px 0 0!important;
+  opacity:.85!important;
+}
+
+/* Diyalog kutusu mahzende ince, üst kenarda, tıklama geçirgen tek satır alt yazı şeridine dönüşür */
+body.dun60 #dlg,
+#dlg.thin146{
+  pointer-events:none!important;
+  top:calc(var(--st, 0px) + 42px)!important;
+  bottom:auto!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:min(86vw, 560px)!important;
+  min-height:0!important;
+  max-height:36px!important;
+  padding:5px 12px!important;
+  border-radius:3px!important;
+  border:1px solid rgba(184,155,106,.35)!important;
+  background:rgba(16,13,11,.74)!important;
+  box-shadow:0 2px 10px rgba(0,0,0,.45)!important;
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  gap:8px!important;
+  overflow:hidden!important;
+  opacity:0;
+  transition:opacity .18s ease!important;
+}
+body.dun60 #dlg.on,
+#dlg.thin146.on{opacity:1!important}
+body.dun60 #dlg:not(.on),
+#dlg.thin146:not(.on){display:none!important}
+body.dun60 #dlg > b,
+#dlg.thin146 > b{
+  display:inline!important;
+  width:auto!important;
+  align-self:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+  flex:0 0 auto!important;
+}
+body.dun60 #dlg > p,
+#dlg.thin146 > p{
+  font-size:11.5px!important;
+  line-height:1.25!important;
+  margin:0!important;
+  padding:0!important;
+  max-width:none!important;
+  min-height:0!important;
+  flex:1 1 auto!important;
+  color:#e2d8c8!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+body.dun60 #dlg > i,
+#dlg.thin146 > i,
+body.dun60 #dlg .og131,
+#dlg.thin146 .og131{display:none!important}
+
+/* Bildirim / başarı / faz / mesaj şeritleri mahzende savaşı asla kesmez */
+body.dun60 .tst5,
+body.dun60 .ph5,
+body.dun60 .ach5,
+body.dun60 #ntc10,
+body.dun60 #ntm10,
+body.dun60 #fcard5{
+  pointer-events:none!important;
+  padding:4px 10px!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+  background:rgba(16,13,11,.7)!important;
+  border-color:rgba(140,115,75,.36)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.4)!important;
+}
+body.dun60 #msgs{
+  pointer-events:none!important;
+  font-size:11px!important;
+  max-height:72px!important;
+  overflow:hidden!important;
+}
+body.dun60 #msgs > *{
+  padding:2px 8px!important;
+  margin:1px 0!important;
+  background:rgba(14,11,9,.58)!important;
+  border-radius:2px!important;
+}
+
+/* Mahzende sinematik siyah şeritler ve savaş dışı öğretici pop-up'lar ekranı kaplamaz */
+body.dun60 #cine.on{display:none!important}
+body.dun60 #dly5,
+body.dun60 #s1intro,
+body.dun60 #tut25,
+body.dun60 #reh96,
+body.dun60 #kmnew,
+body.dun60 #w4intro{
+  display:none!important;
+  pointer-events:none!important;
+}
+
+/* Mahzende manuel açılan #panel daha ince çerçeveli ve saydam */
+body.dun60 #panel{
+  background:rgba(18,15,13,.86)!important;
+  border:1px solid rgba(184,155,106,.42)!important;
+  border-radius:3px!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.65)!important;
+}
+body.dun60 #panel #pHead{
+  padding:6px 10px!important;
+  min-height:32px!important;
+}
+body.dun60 #panel #pBody{
+  padding:8px 10px!important;
+}

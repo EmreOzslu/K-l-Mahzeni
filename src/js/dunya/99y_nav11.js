@@ -16,7 +16,7 @@ XTICK.push(dt=>{for(const b of NAV11.beams){if(b.z!==Z)continue;b.ph+=dt;b.m.mat
 /* yeni oyuncuya kalede yön: ilk inişe kadar üst ipucu */
 setInterval(()=>{try{if(MODE!=='play'||!P||Z!==TOWN||(P.maxFloor||1)>1||panelOpen())return;if((NAV11.hn||0)<2&&(!NAV11.hint||performance.now()-NAV11.hint>40000)){NAV11.hint=performance.now();NAV11.hn=(NAV11.hn||0)+1;/* V7-35: üst ortada Geçit Taşı mesajı gösterilmez */}}catch(e){}},5000);
 /* dikili taşlar: kale bölgeleri arası ışınlanma */
-const STN11=[['Meydan',23,24.5],['Çarşı Mahallesi',61,21],['Kül Bahçeleri',18,52],['Kanal Rıhtımı',60,54],['Kervan Kapısı',40,31]];
+const STN11=[['Meydan',22,33.4],['Çarşı Mahallesi',80,27],['Kül Bahçeleri',24,69],['Kanal Rıhtımı',78,71],['Kervan Kapısı',52,40]];
 function stoneMesh11(){const g=new THREE.Group();const M=propMats();const ob=new THREE.Mesh(new THREE.CylinderGeometry(.22,.42,2.4,4),M.stoneD);ob.position.y=1.2;ob.rotation.y=Math.PI/4;g.add(ob);
  const cap=new THREE.Mesh(new THREE.ConeGeometry(.24,.45,4),M.stoneD);cap.position.y=2.62;cap.rotation.y=Math.PI/4;g.add(cap);
  const glow=new THREE.MeshBasicMaterial({color:0x7fe0ff,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false});

@@ -22,7 +22,7 @@ XTICK.push(()=>{const n=performance.now();if(n<HD81.t||MODE!=='play')return;HD81
 
 /* sınıf seçimi vitrini: kamera geri + 3/4 açı (baş kesilmesin, tüm boy + üst boşluk). Son söz render öncesi, yalnız create'te. */
 {const _r=renderer.render;renderer.render=function(sc,cam){try{if(MODE==='create'&&cam===camera&&P&&P.rig&&!document.body.classList.contains('smp26')){
- const ph=innerHeight<500,d=ph?6.4:6.6;camera.position.set(23.2+d*.18,ph?1.7:1.8,16.5+d*.98);camera.lookAt(23.2+(ph?.05:.12),ph?1.0:.97,16.5);
+ const ph=innerHeight<500,d=ph?6.4:6.6;camera.position.set(30.2+d*.18,ph?1.7:1.8,33.4+d*.98);camera.lookAt(30.2+(ph?.05:.12),ph?1.0:.97,33.4);
  P.rig.yaw.rotation.y=-.52+CRV34.off+Math.sin(T*.55)*.08;}}catch(e){}return _r.apply(this,arguments);};}
 /* yatay mobil can/ruh kümesi (tasarım "vitals-cluster"): etiket + sayı üstte, 4 px ince çubuk; yalnız değişince yazılır */
 const VT81={t:0,s:'',l:''};

@@ -17,7 +17,7 @@ const CRV34={yaw:0,off:0,drag:null,rel:0,cls:null,sig:0,g:null};
    if(typeof GRIP15!=='undefined')GRIP15.force=1;/* vitrinde savaş duruşu */
    if(!C.drag){C.rel-=dt;if(C.rel<=0)C.off*=Math.exp(-dt*1.6);}
    P.rig.yaw.rotation.y=-.42+C.off+Math.sin(T*.55)*.1;
-   camera.position.z+=.55;camera.position.y+=.12;camera.lookAt(23.2,1.08,16.5);}
+   camera.position.z+=.55;camera.position.y+=.12;camera.lookAt(30.2,1.08,33.4);}
   else if(CRV34.cls!==null){CRV34.cls=null;if(typeof GRIP15!=='undefined')GRIP15.force=CRV34.g==null?undefined:CRV34.g;CRV34.g=null;}
  }catch(e){}return r;};}
 {const cv=()=>renderer&&renderer.domElement;

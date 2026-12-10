@@ -1,46 +1,50 @@
 /* ================= KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Sigrun'un 10 parçalık görev serisi ================= */
 PERSIST.push('qs','qb');
-/* --- 1) şehri büyüt: 46×40 → 80×70 (eski kısım aynen kalır, doğuya ve güneye yeni mahalleler) --- */
-const HOUSES3=[[50,4,7,5],[59,3,6,6],[68,4,8,5],[50,14,6,6],[70,13,6,7],[52,28,7,5],[66,27,8,6],[5,45,7,5],[16,44,6,6],[5,58,8,6],[18,58,6,5],[46,46,7,5],[57,44,6,6],[70,45,7,6],[48,58,6,6],[66,58,9,6],[30,61,6,5]];
-function w6Expand(z){const oW=z.W,oH=z.H,og=z.grid;const W=80,H=70;const g=new Uint8Array(W*H).fill(1);
+/* --- 1) şehri büyüt: 60×52 → 104×92 (+%70 alan, eş oranlı; doğuya ve güneye yeni mahalleler; tüm dış evler +%50 büyük ve temeliyle kuyuya dönük) --- */
+const HOUSES3=[[64,4,10,7],[77,3,9,8],[89,4,11,7],[64,15,9,8],[90,15,9,9],[65,36,10,7],[86,35,11,8],[5,59,10,7],[35,56,9,8],[5,76,11,8],[21,76,9,7],[56,56,10,7],[71,55,9,8],[88,56,10,8],[58,70,9,8],[84,70,12,8],[36,78,9,7]];
+function w6Expand(z){const oW=z.W,oH=z.H,og=z.grid;const W=104,H=92;const g=new Uint8Array(W*H).fill(1);
  for(let y=0;y<oH;y++)for(let x=0;x<oW;x++)g[y*W+x]=og[y*oW+x];
  for(let x=2;x<W-2;x++)for(let y=2;y<H-2;y++){if(x<oW-2&&y<oH-2)continue;g[y*W+x]=0;}
  /* eski surlar: doğu ve güney duvarlarında geniş kapılar, geri kalan sur yerinde */
- for(let x=oW-2;x<oW;x++)for(let y=2;y<oH-2;y++)g[y*W+x]=(y>=14&&y<=26)?0:1;
- for(let y=oH-2;y<oH;y++)for(let x=2;x<oW;x++)g[y*W+x]=(x>=16&&x<=30)?0:1;
+ for(let x=oW-2;x<oW;x++)for(let y=2;y<oH-2;y++)g[y*W+x]=(y>=18&&y<=34)?0:1;
+ for(let y=oH-2;y<oH;y++)for(let x=2;x<oW;x++)g[y*W+x]=(x>=21&&x<=39)?0:1;
  const bld=new Set();z.bld.forEach(c=>{const x=c%oW,y=(c/oW)|0;bld.add(y*W+x);});z.bld=bld;const pil=new Set();z.pil.forEach(c=>{const x=c%oW,y=(c/oW)|0;pil.add(y*W+x);});z.pil=pil;
- HOUSES3.forEach(([x,y,w,h])=>{for(let i=x;i<x+w;i++)for(let j=y;j<y+h;j++){g[j*W+i]=1;z.bld.add(j*W+i);}z.houses.push({x,y,w,h,n3:1});});
+ /* döndürülmüş temel + bina çarpışma ayak izi: her ev meydandaki kuyuya (30,26) döner */
+ HOUSES3.forEach(([x,y,w,h])=>{const cx=x+w/2,cz=y+h/2,ry=Math.atan2(30-cx,26-cz),ca=Math.cos(ry),sa=Math.sin(ry),hw=w/2+.45,hh=h/2+.45,rad=Math.ceil(Math.hypot(hw,hh));
+  for(let i=Math.max(2,Math.floor(cx-rad));i<=Math.min(W-3,Math.ceil(cx+rad));i++)for(let j=Math.max(2,Math.floor(cz-rad));j<=Math.min(H-3,Math.ceil(cz+rad));j++){
+   const dx=i+.5-cx,dz=j+.5-cz,lx=dx*ca-dz*sa,lz=dx*sa+dz*ca;if(Math.abs(lx)<=hw&&Math.abs(lz)<=hh){g[j*W+i]=1;z.bld.add(j*W+i);}}
+  z.houses.push({x,y,w,h,cx,cz,ry,n3:1});});
  /* çarşı direkleri, mezarlık duvarcıkları, kanal kenarı */
- [[58,20],[64,20],[58,24],[64,24]].forEach(([x,y])=>{g[y*W+x]=1;z.pil.add(y*W+x);});
- for(let x=8;x<26;x+=3)for(let y=50;y<56;y+=2){g[y*W+x]=1;z.pil.add(y*W+x);}
- z.W=W;z.H=H;z.grid=g;z.seen=new Uint8Array(W*H).fill(1);z.rooms.push({x:46,y:2,w:32,h:36,cx:61,cy:21},{x:2,y:40,w:36,h:28,cx:18,cy:52},{x:40,y:40,w:38,h:28,cx:60,cy:54});}
+ [[75,26],[83,26],[75,31],[83,31]].forEach(([x,y])=>{g[y*W+x]=1;z.pil.add(y*W+x);});
+ for(let x=12;x<32;x+=4)for(let y=66;y<74;y+=3){g[y*W+x]=1;z.pil.add(y*W+x);}
+ z.W=W;z.H=H;z.grid=g;z.seen=new Uint8Array(W*H).fill(1);z.rooms.push({x:60,y:2,w:42,h:48,cx:80,cy:27},{x:2,y:52,w:48,h:38,cx:24,cy:69},{x:52,y:52,w:50,h:38,cx:78,cy:71});}
 /* --- 2) mahalleleri giydir --- */
 const DIST3=[
- {n:'Çarşı Mahallesi',x:61,y:21,props:[['wooden_crate_02',.6],['barrel_03',.9],['wicker_basket_02',.3],['CheeseBox_01',.18],['wooden_display_shelves_01',1.7],['dining_table',.75],['brass_vase_02',.35],['ceramic_vase_03',.5],['spinning_wheel_01',.9],['wooden_picnic_table',.75],['brass_diya_lantern',.4],['wine_barrel_01',.9]]},
- {n:'Kül Bahçeleri & Mezarlık',x:18,y:52,props:[['dead_tree_trunk_02',.9],['tree_stump_02',.6],['root_cluster_02',.8],['shrub_03',.9],['gothic_statue',1.6],['marble_bust_01',.6],['planter_pot_clay',.45],['namaqualand_boulder_03',.9],['fern_02',.6],['nettle_plant',.6],['moon_rock_03',.4]]},
- {n:'Kanal Rıhtımı',x:60,y:54,props:[['wooden_barrels_01',.8],['old_military_crate',.5],['propane_tank',1.1],['metal_jerrycan',.45],['fire_hydrant',.8],['modular_industrial_pipes_01',1.6],['wooden_ladder',2.2],['cannon_01',1.1],['oil_tin',.3],['vintage_suitcase',.45],['seadogs_compass',.08],['fishermans_hat',.12]]}];
+ {n:'Çarşı Mahallesi',x:80,y:27,props:[['wooden_crate_02',.6],['barrel_03',.9],['wicker_basket_02',.3],['CheeseBox_01',.18],['wooden_display_shelves_01',1.7],['dining_table',.75],['brass_vase_02',.35],['ceramic_vase_03',.5],['spinning_wheel_01',.9],['wooden_picnic_table',.75],['brass_diya_lantern',.4],['wine_barrel_01',.9]]},
+ {n:'Kül Bahçeleri & Mezarlık',x:24,y:69,props:[['dead_tree_trunk_02',.9],['tree_stump_02',.6],['root_cluster_02',.8],['shrub_03',.9],['gothic_statue',1.6],['marble_bust_01',.6],['planter_pot_clay',.45],['namaqualand_boulder_03',.9],['fern_02',.6],['nettle_plant',.6],['moon_rock_03',.4]]},
+ {n:'Kanal Rıhtımı',x:78,y:71,props:[['wooden_barrels_01',.8],['old_military_crate',.5],['propane_tank',1.1],['metal_jerrycan',.45],['fire_hydrant',.8],['modular_industrial_pipes_01',1.6],['wooden_ladder',2.2],['cannon_01',1.1],['oil_tin',.3],['vintage_suitcase',.45],['seadogs_compass',.08],['fishermans_hat',.12]]}];
 function w6Town(z){if(!z||z.w6||z.kind!=='town')return;z.w6=1;const lite=typeof P2L==='function'&&P2L();const fr=(x,y)=>cellAt(z,Math.floor(x),Math.floor(y))===0;
  for(const D of DIST3){z.labels.push({x:D.x,y:3.6,z:D.y,t:D.n,sub:''});
-  let n=0;for(let t=0;t<500&&n<(lite?22:45);t++){const x=D.x+R(-15,15),y=D.y+R(-12,12);if(!fr(x,y)||!fr(x+.5,y)||!fr(x,y+.5))continue;const it=pick(D.props);const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,it[0],{h:it[1],ry:R(0,6.28)});z.group.add(g);n++;}
-  for(let k=0;k<(lite?4:7);k++){const x=D.x+R(-14,14),y=D.y+R(-11,11);if(!fr(x,y))continue;const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,pick(['street_lamp_01','street_lamp_02']),{h:2.8});z.group.add(g);z.lights.push({x,y:2.6,z:y,c:0xffc070,i:1.2,r:6});}}
+  let n=0;for(let t=0;t<360&&n<(lite?12:22);t++){const x=D.x+R(-18,18),y=D.y+R(-14,14);if(!fr(x,y)||!fr(x+.5,y)||!fr(x,y+.5))continue;const it=pick(D.props);const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,it[0],{h:it[1],ry:R(0,6.28)});z.group.add(g);n++;}
+  for(let k=0;k<(lite?3:5);k++){const x=D.x+R(-16,16),y=D.y+R(-13,13);if(!fr(x,y))continue;const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,pick(['street_lamp_01','street_lamp_02']),{h:2.8});z.group.add(g);z.lights.push({x,y:2.6,z:y,c:0xffc070,i:1.2,r:6});}}
  /* mezar taşları */
- const M=propMats();for(let x=9;x<26;x+=3)for(let y=51;y<56;y+=2){if(chance(.25))continue;const m=mesh(RG.box,M.stoneD,z.group,x+.5+R(-.2,.2),.45,y+.5+R(-.1,.1),.55,.9,.18);m.rotation.z=R(-.12,.12);}
+ const M=propMats();for(let x=13;x<32;x+=4)for(let y=67;y<74;y+=3){if(chance(.25))continue;const m=mesh(RG.box,M.stoneD,z.group,x+.5+R(-.2,.2),.45,y+.5+R(-.1,.1),.55,.9,.18);m.rotation.z=R(-.12,.12);}
  /* kanal: koyu ıslak şerit + rıhtım ışıkları */
- const cw=new THREE.Mesh(new THREE.PlaneGeometry(30,3.2),new THREE.MeshStandardMaterial({color:0x0b1a1e,roughness:.04,metalness:.7,transparent:true,opacity:.88}));cw.rotation.x=-Math.PI/2;cw.position.set(60,.02,64.5);z.group.add(cw);
- for(let x=46;x<76;x+=5)z.lights.push({x,y:1.4,z:63,c:0x3fe0cc,i:.8,r:4});
+ const cw=new THREE.Mesh(new THREE.PlaneGeometry(40,3.8),new THREE.MeshStandardMaterial({color:0x0b1a1e,roughness:.04,metalness:.7,transparent:true,opacity:.88}));cw.rotation.x=-Math.PI/2;cw.position.set(78,.02,84.5);z.group.add(cw);
+ for(let x=60;x<98;x+=8)z.lights.push({x,y:1.4,z:82.8,c:0x3fe0cc,i:.8,r:4});
  /* çarşı tezgâhları: kumaş tenteli */
- const cols=[0x6a1a14,0x2a4a3a,0x4a3a12,0x3a1e4e];for(let i=0;i<6;i++){const x=52+i*4,y=i%2?18:26;if(!fr(x,y))continue;const g=new THREE.Group();g.position.set(x,0,y);mesh(RG.box,M.wood,g,0,.45,0,1.6,.9,.8);mesh(RG.box,mkMat(cols[i%4]),g,0,1.75,0,1.9,.06,1.1);for(const sx of[-.85,.85])mesh(RG.cyl,M.woodD,g,sx,.9,.45,.05,1.8,.05);z.group.add(g);}}
+ const cols=[0x6a1a14,0x2a4a3a,0x4a3a12,0x3a1e4e];for(let i=0;i<6;i++){const x=67+i*4.6,y=i%2?23:33;if(!fr(x,y))continue;const g=new THREE.Group();g.position.set(x,0,y);mesh(RG.box,M.wood,g,0,.45,0,1.6,.9,.8);mesh(RG.box,mkMat(cols[i%4]),g,0,1.75,0,1.9,.06,1.1);for(const sx of[-.85,.85])mesh(RG.cyl,M.woodD,g,sx,.9,.45,.05,1.8,.05);z.group.add(g);}}
 /* --- 3) ortam NPC'leri: her mahallede yaşam --- */
 const NPC3={
- nesrin:{n:'Kumaşçı Ilka',col:0x6a2a3a,skin:0xc89a78,x:56,y:22,lines:['Bu ipek Katakomblardan geldi. Islak ama hâlâ parlak. Senin gibi.','Fiyat sorma, hikâye sor. Hikâyesi olan kumaş daha pahalı.','Rahibe Ilse\'nin cübbesini ben dokudum. Bir daha kimseye dokumayacağım.']},
- bekir:{n:'Baharatçı Rurik',col:0x5a4a1a,skin:0xb08060,x:66,y:22,lines:['Kül tuzu! Yemeğe değil, yaraya. Yanar ama kapatır.','Dökümhaneden gelen kervanlar artık boş dönüyor. Ocak sönüyor diyorlar.','Sigrun Hanım\'a uğra. Kör ama benden iyi görür.']},
- hayri:{n:'Mezarcı Holt',col:0x2a2a2a,skin:0xa08070,x:14,y:48,lines:['Bu hafta yedi mezar kazdım. Altısı boş kaldı. Ölüler aşağıda kalmayı seçiyor.','Mezar taşına isim yazmıyoruz artık. Kül siliyor.','Gece burada bir çan sesi duyarsan sayma. Sayarsan seni de sayarlar.']},
- gulbeyaz:{n:'Bahçıvan Svala',col:0x3a5a2a,skin:0xd0a080,x:24,y:46,lines:['Külde yalnız ısırgan büyüyor. Ben de ısırgan yetiştiriyorum, ne yapayım.','Kökler aşağı doğru büyüyor burada, yukarı değil. Bir şey onları çekiyor.','Bir gün gerçek bir gül açtıracağım. Yağmur yağdığı gün.']},
- reis:{n:'Kayıkçı Reis Bjorn',col:0x1a3a4a,skin:0xa87858,x:56,y:60,lines:['Kanal Katakomblara bağlanır. Suyun dibinde bir çan var, ben duydum.','Kayık mı? Aşağı giden kayığa bilet kesmem. Dönüş bileti yok çünkü.','Aldis\'in kervanları buradan geçerdi. Hepsi boş, hepsi ağır.']},
- meltem:{n:'Kaçakçı Vesla',col:0x3a1a2a,skin:0xc89a78,x:70,y:52,lines:['Bana bakma. Ben buradaymış gibi yapıyorum, sen de yapma.','Mühür Taşı mı arıyorsun? Riskli işler bana göre. Ödülü bölüşürüz.','Ozan\'ın çekicini bana satmaya çalıştılar. Damgasını görünce geri verdim.']},
- bilge:{n:'Hafız Signe',col:0x4a3a5a,skin:0xb89070,x:34,y:52,lines:['Kitaplar yandı ama ben ezberledim. Sor, anlatayım.','Morwen\'in kodeksi yarım. Diğer yarısı Kemik Katedrali\'nde.','Aurel bir zamanlar iyi bir rahipti. Unutmak istemedi. Hatırlamak da istemedi.']}};
+ nesrin:{n:'Kumaşçı Ilka',col:0x6a2a3a,skin:0xc89a78,x:73,y:28,lines:['Bu ipek Katakomblardan geldi. Islak ama hâlâ parlak. Senin gibi.','Fiyat sorma, hikâye sor. Hikâyesi olan kumaş daha pahalı.','Rahibe Ilse\'nin cübbesini ben dokudum. Bir daha kimseye dokumayacağım.']},
+ bekir:{n:'Baharatçı Rurik',col:0x5a4a1a,skin:0xb08060,x:86,y:28,lines:['Kül tuzu! Yemeğe değil, yaraya. Yanar ama kapatır.','Dökümhaneden gelen kervanlar artık boş dönüyor. Ocak sönüyor diyorlar.','Sigrun Hanım\'a uğra. Kör ama benden iyi görür.']},
+ hayri:{n:'Mezarcı Holt',col:0x2a2a2a,skin:0xa08070,x:19,y:63,lines:['Bu hafta yedi mezar kazdım. Altısı boş kaldı. Ölüler aşağıda kalmayı seçiyor.','Mezar taşına isim yazmıyoruz artık. Kül siliyor.','Gece burada bir çan sesi duyarsan sayma. Sayarsan seni de sayarlar.']},
+ gulbeyaz:{n:'Bahçıvan Svala',col:0x3a5a2a,skin:0xd0a080,x:31,y:61,lines:['Külde yalnız ısırgan büyüyor. Ben de ısırgan yetiştiriyorum, ne yapayım.','Kökler aşağı doğru büyüyor burada, yukarı değil. Bir şey onları çekiyor.','Bir gün gerçek bir gül açtıracağım. Yağmur yağdığı gün.']},
+ reis:{n:'Kayıkçı Reis Bjorn',col:0x1a3a4a,skin:0xa87858,x:73,y:79,lines:['Kanal Katakomblara bağlanır. Suyun dibinde bir çan var, ben duydum.','Kayık mı? Aşağı giden kayığa bilet kesmem. Dönüş bileti yok çünkü.','Aldis\'in kervanları buradan geçerdi. Hepsi boş, hepsi ağır.']},
+ meltem:{n:'Kaçakçı Vesla',col:0x3a1a2a,skin:0xc89a78,x:91,y:67,lines:['Bana bakma. Ben buradaymış gibi yapıyorum, sen de yapma.','Mühür Taşı mı arıyorsun? Riskli işler bana göre. Ödülü bölüşürüz.','Ozan\'ın çekicini bana satmaya çalıştılar. Damgasını görünce geri verdim.']},
+ bilge:{n:'Hafız Signe',col:0x4a3a5a,skin:0xb89070,x:45,y:68,lines:['Kitaplar yandı ama ben ezberledim. Sor, anlatayım.','Morwen\'in kodeksi yarım. Diğer yarısı Kemik Katedrali\'nde.','Aurel bir zamanlar iyi bir rahipti. Unutmak istemedi. Hatırlamak da istemedi.']}};
 function w6Npcs(z){for(const k in NPC3){const N=NPC3[k];const fp=freeSpot(z,N.x,N.y);const rig=buildRig({rig:'hum',col:N.col,skin:N.skin,eye:0x222222,hood:k==='meltem'||k==='hayri'?N.col:null,cloak:k==='reis'?0x1a2a3a:null});
- rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=R(0,6.28);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.labels.push({x:fp.x,y:2.2,z:fp.z,t:N.n,sub:''});let li=0;
+ rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=Math.atan2(30-fp.x,26-fp.z);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.labels.push({x:fp.x,y:2.2,z:fp.z,t:N.n,sub:''});let li=0;
  z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:N.n+' · konuş',g:rig.root,act(){say(N.n,[N.lines[li%N.lines.length]],'#e8c890');li++;npcFace144(rig,P.x-fp.x,P.z-fp.z);sfx('ui_tab');K3qEvent('talk',k);}});}}
 /* --- 4) KÂHİN SELVİ ve 10 parçalık görev serisi: "Külün On Mührü" --- */
 const K3QS=[
@@ -77,8 +81,8 @@ function K3selviTalk(){const s=K3qS();const q=K3QS[s.i];if(!q){say('Kâhin Sigru
  if(!s.on){s.on=1;s.c={};s.ready=0;for(const l of q.giver)say('Kâhin Sigrun',[l],'#d0a0ff');if(q.gift)after(.5,()=>q.gift());msg('<b style="color:#ffc050">Yeni görev · '+q.n+'</b>: '+q.goal);save();return;}
  K3qCheck();if(s.ready){say('Kâhin Sigrun',[q.done],'#d0a0ff');K3qReward(q);s.i++;s.on=0;s.ready=0;s.c={};save();if(K3QS[s.i])after(2,()=>msg('<b style="color:#d0a0ff">Sigrun</b> seni yeniden çağırıyor: '+K3QS[s.i].n));return;}
  const L=K3qProg(q,s.c);say('Kâhin Sigrun',['Henüz değil. '+q.goal+' — '+L.map(([a,b])=>a+'/'+b).join(' · ')],'#d0a0ff');}
-function w6Sigrun(z){const x=34,y=30;const fp=freeSpot(z,x,y);const rig=buildRig({rig:'hum',col:0x3a1e4e,skin:0xc8a898,eye:0xe8e0ff,hood:0x2a1240,cloak:0x2a1240,wpn:'staff'});rig.holdStaff=1;
- rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=Math.PI;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.lights.push({x:fp.x,y:2.2,z:fp.z,c:0xb070ff,i:1.6,r:6});
+function w6Sigrun(z){const x=43,y=38;const fp=freeSpot(z,x,y);const rig=buildRig({rig:'hum',col:0x3a1e4e,skin:0xc8a898,eye:0xe8e0ff,hood:0x2a1240,cloak:0x2a1240,wpn:'staff'});rig.holdStaff=1;
+ rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=Math.atan2(30-fp.x,26-fp.z);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.lights.push({x:fp.x,y:2.2,z:fp.z,c:0xb070ff,i:1.6,r:6});
  const lab={x:fp.x,y:2.6,z:fp.z,t:'Kâhin Sigrun',sub:'Külün On Mührü'};z.labels.push(lab);z.selvi={lab};
  z.inter.push({kind:'selvi',x:fp.x,z:fp.z,r:2,get label(){const s=K3qS();return s.ready?'Kâhin Sigrun · ödülü al':s.on?'Kâhin Sigrun · görev':'Kâhin Sigrun · yeni görev';},g:rig.root,act(){npcFace144(rig,P.x-fp.x,P.z-fp.z);K3selviTalk();}});}
 
@@ -100,12 +104,17 @@ setTimeout(()=>{try{if(typeof CMDS!=='undefined'&&!CMDS.some(c=>c[1]==='Görev D
 /* ilk kez kasabaya girene Sigrun'u işaret et */
 {let told=0;XTICK.push(()=>{if(told||!Z||Z.kind!=='town'||MODE!=='play'||!P)return;const s=K3qS();if(s.i===0&&!s.on){told=1;after(6,()=>msg('<b style="color:#d0a0ff">Kâhin Sigrun</b> meydanın güneyinde seni bekliyor · mor ışık'));}else told=1;});}
 SYSL.push(['❡','Külün On Mührü','Kâhin Sigrun\'un 10 parçalık görev serisi (ilk 5\'i eşya rehberi). Her görev kalıcı olarak mitik şansını +%1, ilahi şansını +%0,1 artırır (seçkin, patron ve sandık düşüşlerinde). Defter: L. Şehir 3 katına çıktı: Çarşı Mahallesi, Kül Bahçeleri & Mezarlık, Kanal Rıhtımı.',null]);
-/* yerinde genişlet: eski zemin/duvar örneklerini kaldır, ızgarayı büyüt, karoları yeniden diz, yeni evleri kur */
+/* yerinde genişlet: eski zemin/duvar örneklerini kaldır, ızgarayı büyüt, karoları yeniden diz, yeni evleri kur (temeliyle birlikte kuyuya dönük, +%50 büyük) */
 function w6Houses(z){const roofM=[mkMat(0x5a2418),mkMat(0x3a2a22),mkMat(0x2a3440)],wallM=actMats('town').wall,winM=new THREE.MeshBasicMaterial({color:0xffc060}),doorM=mkMat(0x3a2414),M=propMats();
- z.houses.filter(h=>h.n3).forEach((hs,i)=>{const g=new THREE.Group(),hh=R(2.2,3.4);g.position.set(hs.x+hs.w/2,0,hs.y+hs.h/2);
-  mesh(RG.box,wallM,g,0,hh/2,0,hs.w-.1,hh,hs.h-.1);const rf=mesh(new THREE.ConeGeometry(1,1,4),roofM[i%3],g,0,hh+.9,0,Math.max(hs.w,hs.h)*.78,1.8,Math.max(hs.w,hs.h)*.78);rf.rotation.y=Math.PI/4;rf.scale.z=rf.scale.x*hs.h/hs.w;
-  const fz=hs.h/2+.02;mesh(RG.box,doorM,g,0,.7,fz,.8,1.4,.06);for(let k=-1;k<=1;k+=2)mesh(FXG.plane,winM,g,k*Math.min(hs.w/2-.7,1.6),1.5,fz+.01,.45,.55);
-  mesh(RG.box,M.woodD,g,0,hh+.05,0,hs.w+.2,.15,hs.h+.2);if(chance(.6))mesh(RG.box,M.stoneD,g,hs.w*.25,hh+1.4,-hs.h*.15,.4,1.2,.4);z.group.add(g);z.lights.push({x:hs.x+hs.w/2,y:1.5,z:hs.y+hs.h+.6,c:0xffb060,i:.9,r:4});});}
+ z.houses.filter(h=>h.n3).forEach((hs,i)=>{const g=new THREE.Group(),hh=R(3.3,4.6),cx=hs.cx!=null?hs.cx:hs.x+hs.w/2,cz=hs.cz!=null?hs.cz:hs.y+hs.h/2,ry=hs.ry!=null?hs.ry:Math.atan2(30-cx,26-cz);
+  g.position.set(cx,0,cz);g.rotation.y=ry;g.userData.n3h=1;
+  /* taş temel + kapı eşiği (binayla birlikte kuyuya döner) */
+  mesh(RG.box,M.stoneD,g,0,.28,0,hs.w+.8,.56,hs.h+.8);
+  mesh(RG.box,wallM,g,0,.5+hh/2,0,hs.w-.15,hh,hs.h-.15);
+  const rf=mesh(new THREE.ConeGeometry(1,1,4),roofM[i%3],g,0,.5+hh+1.25,0,Math.max(hs.w,hs.h)*.8,2.5,Math.max(hs.w,hs.h)*.8);rf.rotation.y=Math.PI/4;rf.scale.z=rf.scale.x*hs.h/hs.w;
+  const fz=hs.h/2+.02;mesh(RG.box,M.stone,g,0,.18,fz+.45,2.2,.36,.75);mesh(RG.box,doorM,g,0,.5+1.05,fz,1.15,2.1,.08);
+  for(let k=-1;k<=1;k+=2)mesh(FXG.plane,winM,g,k*Math.min(hs.w/2-1.1,2.4),.5+2.15,fz+.02,.65,.8);
+  mesh(RG.box,M.woodD,g,0,.5+hh+.06,0,hs.w+.3,.2,hs.h+.3);if(chance(.6))mesh(RG.box,M.stoneD,g,hs.w*.25,.5+hh+1.8,-hs.h*.15,.55,1.6,.55);z.group.add(g);});}
 function w6Rebuild(){const z=TOWN;if(!z||z.w6x)return;z.w6x=1;const A=actMats('town');const mats=new Set([].concat(A.floor||[],A.wall,A.cap).filter(Boolean));
  for(const o of z.group.children.slice())if(o.isInstancedMesh&&mats.has(o.material))z.group.remove(o);
  w6Expand(z);buildTiles(z);w6Houses(z);w6Town(z);w6Npcs(z);w6Sigrun(z);}

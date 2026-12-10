@@ -14,36 +14,36 @@ function hName29(h){return h<5?'gece':h<8?'sabah':h<12?'öğleden önce':h<14?'�
 function hFmt29(h){const H=Math.floor(h),M=Math.floor((h-H)*60);return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0');}
 function st29(){if(!P.halk29||typeof P.halk29!=='object')P.halk29={};const S=P.halk29;for(const k of ['n','h','s','dp','b'])if(!S[k]||typeof S[k]!=='object')S[k]={};if(!(S.tar>=0))S.tar=0;return S;}
 /* ---------- mekânlar ---------- */
-const WC29=[23,20];
-const RIM29=[22.5,67.5,112.5,157.5,202.5,247.5,292.5,337.5].map(a=>{const r=a*Math.PI/180;return[23+Math.sin(r)*3.15,20+Math.cos(r)*3.15,r];});
+const WC29=[30,26];
+const RIM29=[22.5,67.5,112.5,157.5,202.5,247.5,292.5,337.5].map(a=>{const r=a*Math.PI/180;return[30+Math.sin(r)*5.8,26+Math.cos(r)*5.8,r];});
 const HANS29=[/* [x,z,yüzX,yüzZ,poz] masa A, masa B, tezgâh, ocak, ayakta */
  [17.95,11.9,19,11.9,'sit'],[20.05,11.9,19,11.9,'sit'],[19,12.7,19,11.9,'sit'],
  [27.35,11.9,28.4,11.9,'sit'],[29.45,11.9,28.4,11.9,'sit'],[28.4,12.7,28.4,11.9,'sit'],
  [20.9,6.95,20.9,6,'bar'],[21.9,6.95,21.9,6,'bar'],[25.1,6.95,25.1,6,'bar'],[26.1,6.95,26.1,6,'bar'],
  [18.3,8.3,17.3,9.4,'sitg'],[23.0,10.9,24.0,11.5,'talk'],[24.0,11.5,23.0,10.9,'talk'],[16.8,4.9,17.6,5.6,'talk'],[17.6,5.6,16.8,4.9,'talk']];
 const SIG29=[30.4,12.35,28.4,12.0,'sit'];
-const CHAT29=[[[15.6,16.0],[16.5,16.6]],[[30.4,24.2],[31.2,23.5]],[[17.9,28.4],[18.9,28.8]],[[29.0,14.6],[29.9,15.2]],[[35.5,20.5],[36.4,21.1]],[[12.8,21.0],[13.6,21.6]]];
-const TENT29=[[4.5,41.2],[7.5,41.1],[10.5,41.3],[13.4,41.1]],FIRE29=[8.9,43.3];
-const CAMP29=[[8.0,42.6,'sitg'],[9.9,42.7,'sitg'],[8.9,44.3,'sitg'],[10.4,44.0,'stir']];
-const STALL29=[[52,26],[56,18],[60,26],[64,18],[68,26],[72,18]];
-const GATEE29=[47.2,20.2],DOCK29=[[57.4,61.6],[58.6,61.4]],CARSID29=[16.9,31.9],HAND29=[23.5,14.7],DEMIRD29=[10.5,12.7],SIMYAD29=[35.5,12.7];
-const PATROL29=[[[14.5,13.4],[31.5,13.4],[43,26.5],[30,37.2],[16,37.2],[3,26.5]],[[47,40.5],[76,40.5],[76,56],[47,56]],[[46.5,9.5],[76,9.5],[76,24],[46.5,24]]];
-const SWEEP29=[[[15,14.2],[31,14.2],[33.5,26],[27,27.6],[19,27.6],[13,24],[13,16]],[[18,41],[30,41],[40,42.5],[40,51.2],[28,51.2],[16,51.2],[6,53]],[[47,12],[60,11.5],[76,12],[76,30],[60,30.5],[47,36]]];
-const FISH29=[[60.8,62.6],[62.6,62.6],[64.4,62.6]],WASH29=[[54.5,62.7],[55.6,62.7]];
+const CHAT29=[[[20.2,20.5],[21.6,21.4]],[[39.5,31.5],[40.8,30.6]],[[22.5,36.8],[23.9,37.4]],[[38.0,19.0],[39.3,19.8]],[[45.8,26.5],[47.1,27.2]],[[18.2,26.8],[19.5,27.5]]];
+const TENT29=[[5.5,54.2],[9.2,54.1],[12.8,54.3],[16.4,54.1]],FIRE29=[11.0,56.8];
+const CAMP29=[[9.6,56.0,'sitg'],[12.4,56.1,'sitg'],[11.0,58.2,'sitg'],[13.0,57.6,'stir']];
+const STALL29=[[67,33],[71.6,23],[76.2,33],[80.8,23],[85.4,33],[90,23]];
+const GATEE29=[61.5,26.2],DOCK29=[[74.5,81.4],[76.8,81.2]],CARSID29=[18.2,40.8],HAND29=[30.0,17.2],DEMIRD29=[15.8,14.2],SIMYAD29=[44.2,14.2];
+const PATROL29=[[[19,17.5],[41,17.5],[55,34],[39,48.5],[21,48.5],[17.5,34]],[[62,53],[98,53],[98,74],[62,74]],[[61,13],[98,13],[98,32],[61,32]]];
+const SWEEP29=[[[20,18.5],[40,18.5],[43,34],[36,36.5],[24,36.5],[18,32],[18,21]],[[23,53.5],[39,53.5],[51,55],[51,67],[36,67],[21,67],[8,69]],[[62,15],[79,15],[98,16],[98,39],[79,40],[62,46]]];
+const FISH29=[[78.8,82.2],[81.4,82.2],[84.0,82.2]],WASH29=[[70.6,82.3],[72.8,82.3]];
 /* iş başına sabit noktalar: [x,z,hareket,yüzX,yüzZ] */
 const SPOT29={
- asci:[[18.1,9.0,'stir',17.3,9.4]],kafes:[[21.3,15.5,'crank',23,20],[24.9,15.6,'crank',23,20]],defter:[[27.6,15.1,'read',27.6,14]],
+ asci:[[18.1,9.0,'stir',17.3,9.4]],kafes:[[27.2,19.8,'crank',30,26],[32.8,19.8,'crank',30,26]],defter:[[35.8,19.5,'read',35.8,18]],
  cirakd:[[6.6,7.9,'hammer',7.5,7.2],[9.8,4.7,'work',9.8,3.9]],ciraks:[[35.2,5.2,'work',35.2,4.2],[42.0,9.2,'stir',42.3,9.9]],
  yazman:[[3.9,22.0,'read',3.1,22.0],[8.0,23.0,'read',8.6,23.7]],deger:[[12.6,31.0,'count',12.6,30.0]],katip:[[12.6,33.8,'read',13.6,33.8]],
  talim:[[33.6,30.7,'spar',33.6,29.7],[35.4,30.7,'spar',35.4,29.7]],seyis:[[39.6,34.2,'groom',40.4,34.8]],
- vaiz:[[17.0,26.2,'preach',23,20]],mumin:[[16.0,25.4,'pray',23,20],[15.6,26.6,'pray',23,20]],dilenci:[[19.0,24.6,'beg',23,20]],
- crier:[[28.6,25.8,'preach',23,20]],well:[[23.0,16.4,'idle',23,20],[22.2,16.5,'idle',23,20],[23.8,16.5,'idle',23,20]],nwatch:[[23.0,24.9,'idle',23,20]]};
+ vaiz:[[22.0,34.2,'preach',30,26]],mumin:[[20.2,33.2,'pray',30,26],[19.6,35.2,'pray',30,26]],dilenci:[[24.5,33.0,'beg',30,26]],
+ crier:[[37.2,33.8,'preach',30,26]],well:[[30.0,19.2,'idle',30,26],[28.4,19.4,'idle',30,26],[31.6,19.4,'idle',30,26]],nwatch:[[30.0,34.2,'idle',30,26]]};
 /* ---------- yardımcılar ---------- */
 function free29(x,z){const c=(a,b)=>cellAt(TOWN,Math.floor(a),Math.floor(b))===0;return c(x,z)&&c(x+.3,z)&&c(x-.3,z)&&c(x,z+.3)&&c(x,z-.3);}
-function hdoor29(i){const H=typeof HOUSES3!=='undefined'?HOUSES3[i]:null;if(!H)return[23,30];const[x,y,w,h]=H;
- for(const p of [[x+w/2,y+h+.7],[x+w/2,y-.7],[x+w+.7,y+h/2],[x-.7,y+h/2]])if(free29(p[0],p[1]))return p;return[x+w/2,y+h+1.2];}
+function hdoor29(i){const H=typeof HOUSES3!=='undefined'?HOUSES3[i]:null;if(!H)return[30,38];const[x,y,w,h]=H,cx=x+w/2,cz=y+h/2,ry=Math.atan2(30-cx,26-cz),rad=Math.hypot(w/2,h/2)+1.6;
+ for(const da of [0,.5,-.5,1,-1,1.6,-1.6,3.14]){const a=ry+da,px=cx+Math.sin(a)*rad,pz=cz+Math.cos(a)*rad;if(free29(px,pz))return[px,pz];}return[30,38];}
 const BHOME29={han:[29.6,4.6],demir:[4.3,10.2],simya:[42.2,4.5],muhur:[3.3,24.3],talim:[32.4,29.2]};
-function home29(o){const h=o.home;if(h==='cadir'){const t=TENT29[o.k%TENT29.length];return[t[0],t[1]+.9];}if(BHOME29[h])return BHOME29[h];if(h[0]==='h')return hdoor29(+h.slice(1));return[23,30];}
+function home29(o){const h=o.home;if(h==='cadir'){const t=TENT29[o.k%TENT29.length];return[t[0],t[1]+1.1];}if(BHOME29[h])return BHOME29[h];if(h[0]==='h')return hdoor29(+h.slice(1));return[30,38];}
 function rnd29(o,d,k){return hash2(o.i*31+k,d%9973,29);}
 /* ---------- günlük program ---------- */
 const HANP29={sarhos:.95,konuskan:.6,alayci:.5,umutlu:.45,yorgun:.25,agzisiki:.3,dindar:.15};
@@ -60,13 +60,13 @@ function plan29(o,d){const S=[],r=k=>rnd29(o,d,k),j=o.job,W=5.4+r(1)*1.3,L=12+r(
   case'kumar':seg(0,1.2,{t:'han'});seg(1.2,11,home);seg(11,24,{t:'han',a:'count'});break;
   case'avci':seg(0,7+r(8),home);seg(7+r(8),16+r(9),{t:'down'});seg(16+r(9),17.3,{t:'carry',a:SPOT29.well[0],b:CARSID29,once:1});evening(17.3);break;
   case'derin':seg(0,W,home);seg(W,15,{t:'down'});seg(15,16,home);evening(E);break;
-  case'kafes':seg(0,W,home);seg(W,L,sp(SPOT29.kafes,'kuyu'));seg(L,L+.7,at(RIM29[o.ji*4][0],RIM29[o.ji*4][1],'rim',23,20,'kuyu'));seg(L+.7,20,sp(SPOT29.kafes,'kuyu'));evening(20);break;
+  case'kafes':seg(0,W,home);seg(W,L,sp(SPOT29.kafes,'kuyu'));seg(L,L+.7,at(RIM29[o.ji*4][0],RIM29[o.ji*4][1],'rim',30,26,'kuyu'));seg(L+.7,20,sp(SPOT29.kafes,'kuyu'));evening(20);break;
   case'defter':seg(0,6.5,home);seg(6.5,19,sp(SPOT29.defter,'kuyu'));evening(19);break;
   case'tellal':{seg(0,7.5,home);const c=sp(SPOT29.crier,'meydan');c.cry=1;seg(7.5,9,c);seg(9,11.5,{t:'han'});seg(11.5,13,c);seg(13,16.5,{t:'shop'});seg(16.5,18,c);evening(18);break;}
   case'vaiz':case'mumin':seg(0,8.5+r(8)*.5,home);seg(8.5+r(8)*.5,12,sp(SPOT29[j],'meydan'));seg(12,13.5,home);seg(13.5,18,sp(SPOT29[j],'meydan'));evening(18.5);break;
   case'dilenci':seg(0,7,home);seg(7,21,sp(SPOT29.dilenci,'meydan'));seg(21,24,{t:'camp'});break;
-  case'yasli':{const R0=RIM29[(o.ji*3+1)%8];const rim=at(R0[0],R0[1],'rim',23,20,'meydan');seg(0,8+r(8),home);seg(8+r(8),11,rim);seg(11,14,home);seg(14,16,{t:'shop'});seg(16,19.5,rim);seg(19.5,24,home);break;}
-  case'cocuk':seg(0,8,home);seg(8,12,{t:'play'});seg(12,13,home);seg(13,19.5,{t:'play'});if(o.n==='Liv'){seg(19.5,23,home);seg(23,24,at(23,24.9,'listen',23,20,'kuyu'));}else seg(19.5,24,home);break;
+  case'yasli':{const R0=RIM29[(o.ji*3+1)%8];const rim=at(R0[0],R0[1],'rim',30,26,'meydan');seg(0,8+r(8),home);seg(8+r(8),11,rim);seg(11,14,home);seg(14,16,{t:'shop'});seg(16,19.5,rim);seg(19.5,24,home);break;}
+  case'cocuk':seg(0,8,home);seg(8,12,{t:'play'});seg(12,13,home);seg(13,19.5,{t:'play'});if(o.n==='Liv'){seg(19.5,23,home);seg(23,24,at(30,32.5,'listen',30,26,'kuyu'));}else seg(19.5,24,home);break;
   case'supur':seg(0,6,home);seg(6,14,{t:'route',pts:SWEEP29[o.ji%SWEEP29.length],a:'sweep',dw:[5,9]});lunch(14,15);evening(E);break;
   case'hamal':{const dk=DOCK29[o.ji%2],to=o.ji%2?HAND29:CARSID29;seg(0,7,home);seg(7,12,{t:'carry',a:dk,b:to});lunch(12,13,{t:'at',x:dk[0]+.8,z:dk[1]-.6,a:'sitg',fx:dk[0],fz:dk[1]+2,pl:'rihtim'});seg(13,17,{t:'carry',a:dk,b:o.ji%2?CARSID29:HAND29});evening(17.2);break;}
   case'balik':{const f=FISH29[o.ji%3];const s=at(f[0],f[1],'fish',f[0],f[1]+3,'rihtim');seg(0,5,home);seg(5,12,s);seg(12,13,at(f[0]-.4,f[1]-1,'sitg',f[0],f[1]+2,'rihtim'));seg(13,16,s);evening(16.5);break;}
@@ -80,13 +80,13 @@ function plan29(o,d){const S=[],r=k=>rnd29(o,d,k),j=o.job,W=5.4+r(1)*1.3,L=12+r(
   case'seyis':seg(0,6,home);seg(6,19,sp(SPOT29.seyis,'talim'));evening(19.2);break;
   case'ebe':seg(0,8,home);seg(8,17,{t:'visit',pts:[0,3,5,7,8,11,12].map(i=>hdoor29((i+o.i)%17)),dw:[25,50]});evening(E);break;
   case'otaci':seg(0,6.5,home);seg(6.5,12,{t:'out',x:GATEE29[0],z:GATEE29[1]});seg(12,13.5,{t:'carry',a:GATEE29,b:SIMYAD29,once:1});seg(13.5,16,{t:'shop'});evening(E);break;
-  case'konsey':seg(0,8.5,home);seg(8.5,17.5,{t:'visit',pts:[[10.6,33.2],[25.6,16.3],HAND29,[7.4,20.6],[60,21.5],[21,30]],dw:[40,80]});evening(18);break;
-  case'kacak':seg(0,3,at(59.8,62.2,'idle',59.8,64,'rihtim'));seg(3,11,home);seg(11,14,{t:'shop'});seg(14,20,{t:'han'});seg(20,24,at(59.8,62.2,'idle',59.8,64,'rihtim'));break;
+  case'konsey':seg(0,8.5,home);seg(8.5,17.5,{t:'visit',pts:[[16.5,41.5],[33,19.5],HAND29,[16.8,25.5],[78,28],[28,39]],dw:[40,80]});evening(18);break;
+  case'kacak':seg(0,3,at(78,82,'idle',78,84.5,'rihtim'));seg(3,11,home);seg(11,14,{t:'shop'});seg(14,20,{t:'han'});seg(20,24,at(78,82,'idle',78,84.5,'rihtim'));break;
   case'nobet':{const night=o.ji%3===1;const pat={t:'route',pts:PATROL29[o.ji%3],a:'idle',dw:[2,5],guard:1};
-   const post=o.n==='Haldor'?at(44.6,24.6,'idle',47,24.6,'kapi'):o.n==='Tobin'||o.n==='Corvin'?sp(SPOT29.nwatch,'kuyu'):pat;
+   const post=o.n==='Haldor'?at(58.5,26,'idle',61,26,'kapi'):o.n==='Tobin'||o.n==='Corvin'?sp(SPOT29.nwatch,'kuyu'):pat;
    if(night){seg(0,6,post);seg(6,14,home);seg(14,17.5,{t:'han'});seg(17.5,24,post);}else{seg(0,W,home);seg(W,L,o.n==='Vigdis'?pat:post);lunch(L,L+.8,null);seg(L+.8,18,o.n==='Vigdis'?pat:post);evening(18.3);}break;}
-  case'multeci':{seg(0,6.5+r(8),home);seg(6.5+r(8),9,{t:'carry',a:[46.6,63.6],b:[FIRE29[0]+1.2,FIRE29[1]-.4]});
-   const day=o.n==='Vem'?{t:'carry',a:DOCK29[0],b:CARSID29}:o.n==='Mira'?sp(SPOT29.mumin,'meydan'):o.n==='Sabeth'?at(15.2,25.6,'pray',23,20,'meydan'):o.n==='Elke'?{t:'at',x:RIM29[6][0],z:RIM29[6][1],a:'rim',fx:23,fz:20,pl:'kuyu'}:{t:'camp'};
+  case'multeci':{seg(0,6.5+r(8),home);seg(6.5+r(8),9,{t:'carry',a:[61,83],b:[FIRE29[0]+1.2,FIRE29[1]-.4]});
+   const day=o.n==='Vem'?{t:'carry',a:DOCK29[0],b:CARSID29}:o.n==='Mira'?sp(SPOT29.mumin,'meydan'):o.n==='Sabeth'?at(20.5,33.5,'pray',30,26,'meydan'):o.n==='Elke'?{t:'at',x:RIM29[6][0],z:RIM29[6][1],a:'rim',fx:30,fz:26,pl:'kuyu'}:{t:'camp'};
    seg(9,12,{t:'camp'});seg(12,13,{t:'camp'});seg(13,17.5,day);seg(17.5,22,{t:'camp'});seg(22,24,home);break;}
   default:seg(0,W,home);seg(W,18,{t:'shop'});evening(E);}
  return S;}
@@ -95,7 +95,7 @@ function curSeg29(o,c){if(o.pd!==c.d){o.plan=plan29(o,c.d);o.pd=c.d;}const h=c.h
 const PAL29={guard:[[0x3a3e48,0x5a5a62],[0x30343c,0x6a6a72],[0x403830,0x5a5048]],work:[[0x5a4630],[0x4a3a2a],[0x3a4a3a],[0x5a3a2a],[0x46402e],[0x6a5a40],[0x4a4a3a],[0x5a5040]],
  ref:[[0x4a4038,0x3a3430],[0x3a3a40,0x2e2e34],[0x50463a,0x40382e]],kid:[[0x6a5a3a],[0x5a6a4a],[0x7a5a4a],[0x4a5a6a]]};
 const JOBCOL29={vaiz:[0x24222a,0x18161c],mumin:[0x3a3a42,0x2a2a30],konsey:[0x2a3a5a,0x1e2a40],tellal:[0x7a2a1a,0],avci:[0x4a3a2a,0x3a2e22],deger:[0x4a2a4a,0],katip:[0x2a3a5a,0],sig:[0x2e2a26,0x1e1a16],kacak:[0x223038,0x1a2228],ebe:[0x6a5a5a,0x4a3a3a],asci:[0x8a7a62,0],garson:[0x7a4a3a,0]};
-function mk29(row,i){const[n,t,kind,home,job,org,mot,sta,trait,g]=row;const o={h29:1,i:1000+i,n,title:t,kind,home,job,org,mot,sta,trait,g,x:23,z:30,tx:0,tz:0,st:'idle',t:0,spd:1,ph:hash2(i,7,29)*6,stuck:0,acc:0,lod:0,
+function mk29(row,i){const[n,t,kind,home,job,org,mot,sta,trait,g]=row;const o={h29:1,i:1000+i,n,title:t,kind,home,job,org,mot,sta,trait,g,x:30,z:38,tx:0,tz:0,st:'idle',t:0,spd:1,ph:hash2(i,7,29)*6,stuck:0,acc:0,lod:0,
   rig:null,root:null,seg:-1,m:'new',path:null,pi:0,gx:0,gz:0,hid:false,vis:false,a:'idle',fx:0,fz:0,pl:'',seat:-1,chat:null,k:0,ji:0,cd:0,dw:0,carry:0,sit:0,nm28b:n,nm28:n};
  o.spd=(kind==='kid'?1.35:job==='yasli'?.7:kind==='guard'?1.2:1.1)*(.92+hash2(i,5,3)*.16);return o;}
 function init29(){if(HK29.list.length)return;const cnt={};HALK29.forEach((row,i)=>{const o=mk29(row,i);o.ji=cnt[o.job]=(cnt[o.job]||0);cnt[o.job]++;o.k=i;HK29.list.push(o);HK29.by[o.n]=o;});}
@@ -147,28 +147,28 @@ function begin29(o,spec,snap){release29(o);o.spec=spec;o.sub=0;o.dw=0;o.a='idle'
   case'han':{const s=seat29(o);if(!s){T=home29(o);o.after='hide';break;}T=[s[0],s[1]];o.after='act';o.a=spec.a||(s[4]==='sit'&&o.trait==='sarhos'?'drink':s[4]==='sit'?(Math.random()<.5?'drink':'eat'):s[4]==='bar'?'drink':s[4]);o.fx=s[2];o.fz=s[3];o.pl='han';break;}
   case'chat':{const c=chat29(o);if(!c){T=home29(o);o.after='hide';break;}T=[c[0],c[1]];o.after='act';o.a='talk';o.fx=c[2];o.fz=c[3];o.pl='meydan';break;}
   case'camp':{const c=CAMP29[o.k%CAMP29.length];T=[c[0]+R(-.3,.3),c[1]+R(-.2,.2)];o.after='act';o.a=c[2];o.fx=FIRE29[0];o.fz=FIRE29[1];o.pl='kamp';break;}
-  case'serve':T=[26.8,7.0];o.after='serve';o.pl='han';break;
+  case'serve':T=[33.2,7.4];o.after='serve';o.pl='han';break;
   case'carry':T=spec.a;o.after='load';break;
   case'route':case'visit':{const pts=spec.pts;let bi=0,bd=1e9;for(let i=0;i<pts.length;i++){const d=Math.hypot(pts[i][0]-o.x,pts[i][1]-o.z);if(d<bd){bd=d;bi=i;}}o.sub=bi;T=pts[bi];o.after='dwell';break;}
   case'play':T=play29(o);o.after='dwell';break;
   case'shop':{const s=STALL29[(o.k+Math.floor(Date.now()/600000))%STALL29.length];T=[s[0]+R(-.5,.5),s[1]+1.15];o.after='act';o.a='idle';o.fx=s[0];o.fz=s[1];o.pl='carsi';break;}
   default:T=home29(o);o.after='hide';}
  if(snap){o.x=T[0];o.z=T[1];o.m='arr';if(o.after==='down'){o.hid=true;o.m='hid';o.hidAt='well';}}else{if(o.hid){const w=SPOT29.well[o.k%3];const hd=o.hidAt==='well'?[w[0],w[1]]:o.hidAt==='out'?[GATEE29[0],GATEE29[1]]:home29(o);o.x=hd[0];o.z=hd[1];o.hid=false;}goal29(o,T[0],T[1]);}}
-function play29(o){for(let t=0;t<10;t++){const a=R(0,6.28),d=R(4.2,9),x=23+Math.sin(a)*d,z=20.5+Math.cos(a)*d;if(free29(x,z)&&!(typeof inAny21==='function'&&inAny21(x,z,.5)))return[x,z];}return[23,27];}
+function play29(o){for(let t=0;t<10;t++){const a=R(0,6.28),d=R(6.8,12.5),x=30+Math.sin(a)*d,z=26+Math.cos(a)*d;if(free29(x,z)&&!(typeof inAny21==='function'&&inAny21(x,z,.5)))return[x,z];}return[30,34.5];}
 /* varınca */
 function arrive29(o){const s=o.spec||{};switch(o.after){
   case'hide':o.hid=true;o.m='hid';o.hidAt=s.t==='out'?'out':'home';break;
   case'down':o.m='act';o.a='idle';o.dw=R(2,5);o.after='godown';break;
   case'act':o.m='act';break;
   case'dwell':o.m='act';o.a=s.a||(s.t==='play'?'idle':'idle');o.dw=s.dw?R(s.dw[0],s.dw[1]):R(1,3.5);break;
-  case'serve':o.m='act';o.a='wipe';o.fx=26.8;o.fz=6;o.dw=R(3,6);break;
+  case'serve':o.m='act';o.a='wipe';o.fx=33.2;o.fz=6;o.dw=R(3,6);break;
   case'load':o.m='act';o.a='work';o.dw=R(2.5,4.5);o.fx=o.x;o.fz=o.z+1;break;
   case'drop':o.m='act';o.a='work';o.dw=R(1.5,3);o.fx=o.x+1;o.fz=o.z;break;}}
 function dwellDone29(o){const s=o.spec||{};
  if(o.after==='godown'){o.hid=true;o.m='hid';o.hidAt='well';return;}
  if(s.t==='route'||s.t==='visit'){o.sub=(o.sub+1)%s.pts.length;const p=s.pts[o.sub];goal29(o,p[0],p[1]);o.after='dwell';return;}
  if(s.t==='play'){const p=play29(o);goal29(o,p[0],p[1]);o.after='dwell';return;}
- if(s.t==='serve'){if(o.after==='serve'){let tg=null;for(const q of HK29.seats)if(q&&q.m==='act'&&Math.random()<.5){tg=q;break;}const p=tg?[tg.x+.55,tg.z-.45]:[R(18,29),R(9.5,12)];goal29(o,p[0],p[1]);o.after='dwell';o.carry=1;if(o.box){o.box.visible=true;o.box.scale.set(.36,.05,.28);}}else{goal29(o,26.8,7.0);o.after='serve';o.carry=0;if(o.box)o.box.visible=false;}return;}
+ if(s.t==='serve'){if(o.after==='serve'){let tg=null;for(const q of HK29.seats)if(q&&q.m==='act'&&Math.random()<.5){tg=q;break;}const p=tg?[tg.x+.55,tg.z-.45]:[R(25,35),R(9.5,13.5)];goal29(o,p[0],p[1]);o.after='dwell';o.carry=1;if(o.box){o.box.visible=true;o.box.scale.set(.36,.05,.28);}}else{goal29(o,33.2,7.4);o.after='serve';o.carry=0;if(o.box)o.box.visible=false;}return;}
  if(s.t==='carry'){if(o.after==='load'){o.carry=1;if(o.box){o.box.visible=true;o.box.scale.set(.42,.3,.3);}goal29(o,s.b[0],s.b[1]);o.after='drop';}else{o.carry=0;if(o.box)o.box.visible=false;if(s.once){o.a='idle';o.m='act';o.dw=0;o.after='act';return;}goal29(o,s.a[0],s.a[1]);o.after='load';}return;}}
 /* ---------- adım ---------- */
 const V29={spd:0,act:null,hurt:0,T:0};
