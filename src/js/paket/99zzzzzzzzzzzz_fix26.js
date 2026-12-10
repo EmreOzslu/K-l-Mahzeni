@@ -77,7 +77,7 @@ body.smp26 #createO #clsCards>*{flex:0 0 150px;scroll-snap-align:start}
 body.smp26 #createO .cr{width:auto!important;flex:0 1 auto;max-height:48vh!important;margin:auto 0 0!important}
 body.smp26 #createO .cl{overflow:hidden}body.smp26 #createO .cl{padding-top:8px!important;margin-top:30px!important}`;document.head.appendChild(st);}
 /* dikey ekranda karakter sahnesi: kamera biraz geri ve yukarı, model kartların arasında bütün görünsün */
-{const _rr=renderer.render;renderer.render=function(sc,cam){try{if(MODE==='create'&&document.body.classList.contains('smp26')&&cam===camera){camera.position.set(30.2,2.0,33.4+7.5);camera.lookAt(30.2,.12,33.4);}}catch(e){}return _rr.apply(this,arguments);};}
+{const _rr=renderer.render;renderer.render=function(sc,cam){try{if(MODE==='create'&&!window.CR150&&document.body.classList.contains('smp26')&&cam===camera){camera.position.set(30.2,2.0,33.4+7.5);camera.lookAt(30.2,.12,33.4);}}catch(e){}return _rr.apply(this,arguments);};}
 /* ---------- S6 ekonomi: daha az bonkör, 30. seviyeden sonra yavaş yavaş açılır; mitik iki kat nadir ----------
    eco26: sıradan/büyülü düşman ganimeti (eşya, para birimi, altın yığını) düşme olasılığı: Sv ≤ 30 → %60, 70'te %100 (doğrusal).
           Nadir/elit düşmanlar %80'den başlar; patronlar kısılmaz.
