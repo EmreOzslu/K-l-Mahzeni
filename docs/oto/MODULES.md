@@ -352,3 +352,4 @@
 | `x/135_menu.js` | 135 · V7-16 · dokunmatik: mini harita yanı simge sütunu tek 44 px "Menü" düğmesine katlanır (levha, her satır 44 px) | 4 |
 | `x/138_kilit.js` | KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast) | 9 |
 | `x/142_zarif.js` | V7-39 · Merkez-üst bildirim kuyruğu: .tst5 .ph5 .ach5 #w1title aynı anda en çok 1; bekleyen ≤3, aynı anahtar birleşir, taşarsa en az önemli düşer. Kare başına iş yok (yalnız setTimeout). | 1 |
+| `x/144_npcyaw.js` | V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. | 0 |

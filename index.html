@@ -14891,7 +14891,7 @@ const NPC3={
  bilge:{n:'Hafız Signe',col:0x4a3a5a,skin:0xb89070,x:34,y:52,lines:['Kitaplar yandı ama ben ezberledim. Sor, anlatayım.','Morwen\'in kodeksi yarım. Diğer yarısı Kemik Katedrali\'nde.','Aurel bir zamanlar iyi bir rahipti. Unutmak istemedi. Hatırlamak da istemedi.']}};
 function w6Npcs(z){for(const k in NPC3){const N=NPC3[k];const fp=freeSpot(z,N.x,N.y);const rig=buildRig({rig:'hum',col:N.col,skin:N.skin,eye:0x222222,hood:k==='meltem'||k==='hayri'?N.col:null,cloak:k==='reis'?0x1a2a3a:null});
  rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=R(0,6.28);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.labels.push({x:fp.x,y:2.2,z:fp.z,t:N.n,sub:''});let li=0;
- z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:N.n+' · konuş',g:rig.root,act(){say(N.n,[N.lines[li%N.lines.length]],'#e8c890');li++;rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);sfx('ui_tab');K3qEvent('talk',k);}});}}
+ z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:N.n+' · konuş',g:rig.root,act(){say(N.n,[N.lines[li%N.lines.length]],'#e8c890');li++;npcFace144(rig,P.x-fp.x,P.z-fp.z);sfx('ui_tab');K3qEvent('talk',k);}});}}
 /* --- 4) KÂHİN SELVİ ve 10 parçalık görev serisi: "Külün On Mührü" --- */
 const K3QS=[
  {n:'I · Renklerin Dili',tut:1,giver:['Ben Sigrun. Gözlerim kül tuttu ama renkleri hâlâ duyarım. Al şu ikisini.','Beyaz sıradandır. Mavi büyülüdür: bir iki küçük güç taşır. Sarı nadirdir: dört-altı güç. Turuncu eşsizdir: adı, hikâyesi ve kuralı bozan bir gücü vardır.','Ve iki renk daha var, anlatması zor: Mitik ve İlahi. Mitik eşya tanrıların kullandığı bir silahtır; İlahi ise tanrının kendisinden bir parça. Ben ömrümde bir kez gördüm.','Şimdi in. İkinci kata ulaş ve on beş canavar öldür. Düşen eşyaların rengine bak.'],
@@ -14930,7 +14930,7 @@ function K3selviTalk(){const s=K3qS();const q=K3QS[s.i];if(!q){say('Kâhin Sigru
 function w6Sigrun(z){const x=34,y=30;const fp=freeSpot(z,x,y);const rig=buildRig({rig:'hum',col:0x3a1e4e,skin:0xc8a898,eye:0xe8e0ff,hood:0x2a1240,cloak:0x2a1240,wpn:'staff'});rig.holdStaff=1;
  rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=Math.PI;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.lights.push({x:fp.x,y:2.2,z:fp.z,c:0xb070ff,i:1.6,r:6});
  const lab={x:fp.x,y:2.6,z:fp.z,t:'Kâhin Sigrun',sub:'Külün On Mührü'};z.labels.push(lab);z.selvi={lab};
- z.inter.push({kind:'selvi',x:fp.x,z:fp.z,r:2,get label(){const s=K3qS();return s.ready?'Kâhin Sigrun · ödülü al':s.on?'Kâhin Sigrun · görev':'Kâhin Sigrun · yeni görev';},g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);K3selviTalk();}});}
+ z.inter.push({kind:'selvi',x:fp.x,z:fp.z,r:2,get label(){const s=K3qS();return s.ready?'Kâhin Sigrun · ödülü al':s.on?'Kâhin Sigrun · görev':'Kâhin Sigrun · yeni görev';},g:rig.root,act(){npcFace144(rig,P.x-fp.x,P.z-fp.z);K3selviTalk();}});}
 
 /* olay kancaları */
 {const _k=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_k(e,s,i);if(!e||w||e.summon||!inDungeon())return;K3qEvent('kill',e);if(e.mid)K3qEvent('mid');else if(e.boss&&Z.boss)K3qEvent('boss');};}
@@ -17730,7 +17730,7 @@ function qgSpawn10(z){for(const k in QG10){if(TL10.qg[k])continue;const Q=QG10[k
   const rig=buildRig({rig:'hum',col:Q.col,skin:Q.skin,eye:0x222222,hood:Q.hood||null,cloak:Q.cloak||null,helm:Q.helm||null,pads:Q.pads||null,wpn:Q.wpn||null});
   rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=Math.atan2(23-fp.x,20-fp.z);rig.role10=k==='ilyas'?'lute':'qg';rig.ph10=Math.random();rig.lk10=0;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
   const icon=new THREE.Sprite(qIcon10(0));icon.scale.set(.55,.55,1);icon.position.set(fp.x,2.75,fp.z);z.group.add(icon);
-  z.labels.push({x:fp.x,y:2.3,z:fp.z,t:Q.n,sub:Q.sub});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:Q.n+' · konuş',g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);try{sfx('ui_tab');}catch(e){}qgTalk10(k);}});
+  z.labels.push({x:fp.x,y:2.3,z:fp.z,t:Q.n,sub:Q.sub});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:Q.n+' · konuş',g:rig.root,act(){npcFace144(rig,P.x-fp.x,P.z-fp.z);try{sfx('ui_tab');}catch(e){}qgTalk10(k);}});
   TL10.qg[k]={rig,icon,x:fp.x,z:fp.z};}qgIcons10();}
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);if(!r||Z!==TOWN||!dt)return;try{if(r.role10==='lute'){const T2=(r.ph10+=dt);r.armL.rotation.x=-.9;r.armL.rotation.z=.3;r.armR.rotation.x=-.75+Math.sin(T2*9)*.12;r.head.rotation.x=-.12+Math.sin(T2*.7)*.05;
    if(T2%2.6<dt&&tlDist10(r.root.position.x,r.root.position.z)<9){const b=[196,233,262,294,349][RI(0,4)];for(let i=0;i<3;i++)setTimeout(()=>tlSfx10(b*[1,1.25,1.5][i],.5,'triangle',.035,r.root.position.x,r.root.position.z),i*90);}}
@@ -17797,7 +17797,7 @@ function tlStep10(o,dt){const k=o.kind;
    spd=o.spd;const x0=o.x,z0=o.z;moveEnt(o,vx*spd*dt,vz*spd*dt,k==='rat'?.12:.28);const mv=Math.hypot(o.x-x0,o.z-z0);if(mv<spd*dt*.3){if((o.stuck+=dt)>1.2){o.stuck=0;tlPick10(o);}}else o.stuck=0;
    const yw=Math.atan2(vx,vz);if(o.rig)o.rig.yaw.rotation.y+=angDiff(yw,o.rig.yaw.rotation.y)*Math.min(1,dt*8);else o.root.rotation.y=yw;}}
  else if(o.st==='idle'||o.st==='pet'){if((o.t-=dt)<=0){if(k==='guard'&&o.mode==='patrol'){o.t=0;}else{o.st='go';if(!tlPick10(o))o.st='idle',o.t=2;}}}
- else if(o.st==='post'){if(dist(o.x,o.z,o.hx,o.hz)>.4)o.st='go';else if(o.rig)o.rig.yaw.rotation.y=Math.atan2(0,1)*0+Math.sin(T*.25+o.ph)*.9+(o.hz>30?0:Math.PI/2);}
+ else if(o.st==='post'){if(dist(o.x,o.z,o.hx,o.hz)>.4)o.st='go';else if(o.rig){const wy=Math.sin(T*.25+o.ph)*.9+(o.hz>30?0:Math.PI/2),yy=o.rig.yaw;yy.rotation.y+=angDiff(wy,yy.rotation.y)*Math.min(1,dt*3);}}
  if(o.inter){o.inter.x=o.x;o.inter.z=o.z;}
  o.root.position.x=o.x;o.root.position.z=o.z;
  if(o.rig){animRig(o.rig,dt,{spd:spd*1.6,act:null,hurt:0,T});const r=o.rig;
@@ -17810,7 +17810,7 @@ XTICK.push(dt=>{if(!P||!TOWN||Z!==TOWN){if(TL10.bark&&TL10.barkT>0){TL10.bark.st
  if(TL10.zid!==TOWN.id||TL10.n!==tlActorCount10()){if(TL10.zid===TOWN.id)for(const o of TL10.act){TOWN.group.remove(o.root);if(o.inter){const i=TOWN.inter.indexOf(o.inter);if(i>=0)TOWN.inter.splice(i,1);}}tlBuild10(TOWN);tlMapNpcs10(TOWN);qgSpawn10(TOWN);}
  tlPedestals10(TOWN);
  /* LOD: 20+ birim gizli ve 5 Hz; 12–20 arası 20 Hz; 12 içi her kare */
- for(const o of TL10.act){const d=Math.abs(o.x-P.x)+Math.abs(o.z-P.z)*.8;const far=o.kind!=='raven'&&d>24;o.root.visible=!far;const hz=far?.2:d>14?.05:0;o.acc+=dt;if(o.acc<hz)continue;const sdt=Math.min(.25,o.acc);o.acc=0;tlStep10(o,sdt);}
+ for(const o of TL10.act){const d=Math.abs(o.x-P.x)+Math.abs(o.z-P.z)*.8;const de=Math.hypot(o.x-P.x,o.z-P.z),far=o.kind!=='raven'&&(o.far10?de>25:de>28);/* sis 15–31: 28 m ötesi zaten sisle örtülü; histerezis kıpırtıyı önler */o.far10=far;if(!o.h29)o.root.visible=!far;const hz=far?.2:d>14?.05:0;o.acc+=dt;if(o.acc<hz)continue;const sdt=Math.min(.25,o.acc);o.acc=0;tlStep10(o,sdt);}
  barkTick10(dt);
  /* ortam sesi: ateş çıtırtısı (yakındaysa) */TL10.snd.fire-=dt;if(TL10.snd.fire<=0){TL10.snd.fire=R(.5,1.3);if(AU.ctx&&SET.sound&&!panelOpen()&&tlDist10(23,20)<10)try{nz(.04,R(1800,3200),.025*(1-tlDist10(23,20)/10),2);}catch(e){}}});
 
@@ -32409,6 +32409,11 @@ function ph142(t){q142('ph:'+t,4,1500,()=>{const el=document.createElement('div'
 {const _t=inv5Toast;inv5Toast=function(t,sub,col,cls){const a=arguments;q142('t:'+t,cls?2:1,cls?1250:1500,()=>_t.apply(null,a));};}
 {const _a=achToast;achToast=function(A){q142('a:'+(A&&A[0]),3,2900,()=>_a.call(null,A));};}
 {const _w=w1Title;w1Title=function(n,sub){q142('w:'+n,3,2700,()=>_w.call(null,n,sub));};}
+
+/* V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. */
+const FY144=[];
+function npcFace144(rig,dx,dz){if(!rig||!rig.yaw)return;rig.fy144=Math.atan2(dx,dz);if(FY144.indexOf(rig)<0)FY144.push(rig);}
+XTICK.push(dt=>{for(let i=FY144.length-1;i>=0;i--){const r=FY144[i],y=r.yaw;if(!y||!r.root||!r.root.parent){FY144.splice(i,1);continue;}const d=angDiff(r.fy144,y.rotation.y);y.rotation.y+=d*Math.min(1,dt*8);if(Math.abs(d)<.01){y.rotation.y=r.fy144;FY144.splice(i,1);}}});
 
 })();
 </script>

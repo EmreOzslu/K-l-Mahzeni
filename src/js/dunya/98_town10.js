@@ -52,7 +52,7 @@ function qgSpawn10(z){for(const k in QG10){if(TL10.qg[k])continue;const Q=QG10[k
   const rig=buildRig({rig:'hum',col:Q.col,skin:Q.skin,eye:0x222222,hood:Q.hood||null,cloak:Q.cloak||null,helm:Q.helm||null,pads:Q.pads||null,wpn:Q.wpn||null});
   rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=Math.atan2(23-fp.x,20-fp.z);rig.role10=k==='ilyas'?'lute':'qg';rig.ph10=Math.random();rig.lk10=0;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
   const icon=new THREE.Sprite(qIcon10(0));icon.scale.set(.55,.55,1);icon.position.set(fp.x,2.75,fp.z);z.group.add(icon);
-  z.labels.push({x:fp.x,y:2.3,z:fp.z,t:Q.n,sub:Q.sub});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:Q.n+' · konuş',g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);try{sfx('ui_tab');}catch(e){}qgTalk10(k);}});
+  z.labels.push({x:fp.x,y:2.3,z:fp.z,t:Q.n,sub:Q.sub});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:Q.n+' · konuş',g:rig.root,act(){npcFace144(rig,P.x-fp.x,P.z-fp.z);try{sfx('ui_tab');}catch(e){}qgTalk10(k);}});
   TL10.qg[k]={rig,icon,x:fp.x,z:fp.z};}qgIcons10();}
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);if(!r||Z!==TOWN||!dt)return;try{if(r.role10==='lute'){const T2=(r.ph10+=dt);r.armL.rotation.x=-.9;r.armL.rotation.z=.3;r.armR.rotation.x=-.75+Math.sin(T2*9)*.12;r.head.rotation.x=-.12+Math.sin(T2*.7)*.05;
    if(T2%2.6<dt&&tlDist10(r.root.position.x,r.root.position.z)<9){const b=[196,233,262,294,349][RI(0,4)];for(let i=0;i<3;i++)setTimeout(()=>tlSfx10(b*[1,1.25,1.5][i],.5,'triangle',.035,r.root.position.x,r.root.position.z),i*90);}}
@@ -119,7 +119,7 @@ function tlStep10(o,dt){const k=o.kind;
    spd=o.spd;const x0=o.x,z0=o.z;moveEnt(o,vx*spd*dt,vz*spd*dt,k==='rat'?.12:.28);const mv=Math.hypot(o.x-x0,o.z-z0);if(mv<spd*dt*.3){if((o.stuck+=dt)>1.2){o.stuck=0;tlPick10(o);}}else o.stuck=0;
    const yw=Math.atan2(vx,vz);if(o.rig)o.rig.yaw.rotation.y+=angDiff(yw,o.rig.yaw.rotation.y)*Math.min(1,dt*8);else o.root.rotation.y=yw;}}
  else if(o.st==='idle'||o.st==='pet'){if((o.t-=dt)<=0){if(k==='guard'&&o.mode==='patrol'){o.t=0;}else{o.st='go';if(!tlPick10(o))o.st='idle',o.t=2;}}}
- else if(o.st==='post'){if(dist(o.x,o.z,o.hx,o.hz)>.4)o.st='go';else if(o.rig)o.rig.yaw.rotation.y=Math.atan2(0,1)*0+Math.sin(T*.25+o.ph)*.9+(o.hz>30?0:Math.PI/2);}
+ else if(o.st==='post'){if(dist(o.x,o.z,o.hx,o.hz)>.4)o.st='go';else if(o.rig){const wy=Math.sin(T*.25+o.ph)*.9+(o.hz>30?0:Math.PI/2),yy=o.rig.yaw;yy.rotation.y+=angDiff(wy,yy.rotation.y)*Math.min(1,dt*3);}}
  if(o.inter){o.inter.x=o.x;o.inter.z=o.z;}
  o.root.position.x=o.x;o.root.position.z=o.z;
  if(o.rig){animRig(o.rig,dt,{spd:spd*1.6,act:null,hurt:0,T});const r=o.rig;
@@ -132,6 +132,6 @@ XTICK.push(dt=>{if(!P||!TOWN||Z!==TOWN){if(TL10.bark&&TL10.barkT>0){TL10.bark.st
  if(TL10.zid!==TOWN.id||TL10.n!==tlActorCount10()){if(TL10.zid===TOWN.id)for(const o of TL10.act){TOWN.group.remove(o.root);if(o.inter){const i=TOWN.inter.indexOf(o.inter);if(i>=0)TOWN.inter.splice(i,1);}}tlBuild10(TOWN);tlMapNpcs10(TOWN);qgSpawn10(TOWN);}
  tlPedestals10(TOWN);
  /* LOD: 20+ birim gizli ve 5 Hz; 12–20 arası 20 Hz; 12 içi her kare */
- for(const o of TL10.act){const d=Math.abs(o.x-P.x)+Math.abs(o.z-P.z)*.8;const far=o.kind!=='raven'&&d>24;o.root.visible=!far;const hz=far?.2:d>14?.05:0;o.acc+=dt;if(o.acc<hz)continue;const sdt=Math.min(.25,o.acc);o.acc=0;tlStep10(o,sdt);}
+ for(const o of TL10.act){const d=Math.abs(o.x-P.x)+Math.abs(o.z-P.z)*.8;const de=Math.hypot(o.x-P.x,o.z-P.z),far=o.kind!=='raven'&&(o.far10?de>25:de>28);/* sis 15–31: 28 m ötesi zaten sisle örtülü; histerezis kıpırtıyı önler */o.far10=far;if(!o.h29)o.root.visible=!far;const hz=far?.2:d>14?.05:0;o.acc+=dt;if(o.acc<hz)continue;const sdt=Math.min(.25,o.acc);o.acc=0;tlStep10(o,sdt);}
  barkTick10(dt);
  /* ortam sesi: ateş çıtırtısı (yakındaysa) */TL10.snd.fire-=dt;if(TL10.snd.fire<=0){TL10.snd.fire=R(.5,1.3);if(AU.ctx&&SET.sound&&!panelOpen()&&tlDist10(23,20)<10)try{nz(.04,R(1800,3200),.025*(1-tlDist10(23,20)/10),2);}catch(e){}}});
