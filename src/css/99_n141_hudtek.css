@@ -1,7 +1,7 @@
 /* V7-35 · TEK SABIT HUD YERLESIMI (en son yuklenen). body.hud-pc (masaustu, iPad, kumanda) | body.hud-mob (dokunmatik, kisa kenar < 820).
    Referans: docs/tasarim/png/hud_ref_pc.jpg, hud_ref_mobil.jpg. Gorunus: 140_hudgorsel.css. Konum/boyut yalniz burada; JS konum yazmaz. */
 body.hud-pc,body.hud-mob{--t-m:10px;--t-sl:var(--sl,0px);--t-sr:var(--sr,0px);--t-st:var(--st,0px);--t-sb:var(--sb,0px)}
-body.hud-pc{--t-d:clamp(88px,7.3vw,140px);--t-f:clamp(44px,2.8vw,56px);--t-sk:clamp(44px,3.5vw,64px);--t-mm:clamp(150px,13vw,240px);--hudH:calc(var(--t-d) + 24px);--t-mt:28px}
+body.hud-pc{--t-d:clamp(88px,7.3vw,140px);--t-f:clamp(44px,2.8vw,56px);--t-sk:clamp(44px,3.5vw,64px);--t-mm:clamp(150px,13vw,240px);--hudH:calc(var(--t-d) + 24px);--t-mt:28px;--t-bm:7px}
 body.hud-mob{--t-mm:clamp(76px,22vmin,100px);--t-D:clamp(72px,calc((100vh - var(--t-st) - var(--t-mt) - var(--t-mm) - 30px)/2.93),94px);--t-f:44px;--t-lift:0px;--t-mbw:clamp(130px,19vw,260px);--hudH:62px;--t-mt:28px;
  --t-cx:calc(var(--t-sr) + 20px + var(--t-D)/2);--t-cy:calc(var(--t-sb) + 22px + var(--t-lift) + var(--t-D)/2)}
 @media (max-aspect-ratio:1/1){body.hud-mob{--t-mt:48px;--t-lift:66px;--t-mm:clamp(84px,24vw,110px);--t-D:clamp(72px,calc((100vw - 150px)/3),96px);--t-mbw:calc(100vw - 2*(var(--t-m) + var(--t-f) + 8px) - var(--t-sl) - var(--t-sr))}}
@@ -43,15 +43,15 @@ body:is(.hud-pc,.hud-mob) #pka{left:calc(var(--t-sl) + var(--t-m))!important;rig
 /* ================= PC ================= */
 body.hud-pc :is(#hL,#hR){display:contents}
 body.hud-pc #hgm,body.hud-pc #joyb,body.hud-pc .hg-ico,body.hud-pc .hg-lab{display:none!important}
-body.hud-pc .hg-orb{position:fixed!important;bottom:calc(var(--t-sb) + var(--t-m))!important;--hg-d:var(--t-d);z-index:4;pointer-events:auto}
+body.hud-pc .hg-orb{position:fixed!important;bottom:calc(var(--t-sb) + var(--t-bm))!important;--hg-d:var(--t-d);z-index:4;pointer-events:auto}
 body.hud-pc #oH{left:calc(var(--t-sl) + var(--t-m))!important;right:auto!important;top:auto!important}
 body.hud-pc #oM{right:calc(var(--t-sr) + var(--t-m))!important;left:auto!important;top:auto!important}
-body.hud-pc #esR{position:fixed!important;left:calc(var(--t-sl) + var(--t-m) - 6px)!important;bottom:calc(var(--t-sb) + var(--t-m) - 6px)!important;top:auto!important;width:calc(var(--t-d) + 12px)!important;height:calc(var(--t-d) + 12px)!important}
-body.hud-pc .hg-bar{position:fixed;width:min(22vw,420px);height:10px;bottom:calc(var(--t-sb) + var(--t-m) + var(--t-d)*.68);z-index:3;pointer-events:none}
+body.hud-pc #esR{position:fixed!important;left:calc(var(--t-sl) + var(--t-m) - 6px)!important;bottom:calc(var(--t-sb) + var(--t-bm) - 6px)!important;top:auto!important;width:calc(var(--t-d) + 12px)!important;height:calc(var(--t-d) + 12px)!important}
+body.hud-pc .hg-bar{position:fixed;width:min(22vw,420px);height:10px;bottom:calc(var(--t-sb) + var(--t-bm) + var(--t-d)*.68);z-index:3;pointer-events:none}
 body.hud-pc #hgbH{left:calc(var(--t-sl) + var(--t-m) + var(--t-d)*.9)}
 body.hud-pc #hgbM{right:calc(var(--t-sr) + var(--t-m) + var(--t-d)*.9);left:auto}
 /* iksir yuvalari (Q, E, oto, oto) + kilit */
-body.hud-pc :is(.hg-fk,#hgLock){position:fixed!important;width:var(--t-f)!important;height:var(--t-f)!important;top:auto!important;right:auto!important;bottom:calc(var(--t-sb) + var(--t-m) + 12px)!important;z-index:4;--tf:calc(var(--t-sl) + var(--t-m) + var(--t-d) + 12px)}
+body.hud-pc :is(.hg-fk,#hgLock){position:fixed!important;width:var(--t-f)!important;height:var(--t-f)!important;top:auto!important;right:auto!important;bottom:calc(var(--t-sb) + var(--t-bm) + 8px)!important;z-index:4;--tf:calc(var(--t-sl) + var(--t-m) + var(--t-d) + 12px)}
 body.hud-pc #f0{left:var(--tf)!important}
 body.hud-pc #f1{left:calc(var(--tf) + var(--t-f) + 10px)!important}
 body.hud-pc #f2{left:calc(var(--tf) + 2*(var(--t-f) + 10px))!important}
@@ -59,12 +59,12 @@ body.hud-pc #f3{left:calc(var(--tf) + 3*(var(--t-f) + 10px))!important}
 body.hud-pc #hgLock{left:calc(var(--tf) + 4*(var(--t-f) + 10px) + 8px)!important;display:grid;place-items:center;color:var(--brs0);pointer-events:none}
 body.hud-pc #hgLock svg{width:46%;height:46%}
 /* sag alt: canta / kitap / karakter */
-body.hud-pc :is(#bInv,#bSk,#bPas){position:fixed!important;width:var(--t-f)!important;height:var(--t-f)!important;left:auto!important;top:auto!important;bottom:calc(var(--t-sb) + var(--t-m) + 12px)!important;z-index:4;color:var(--brs2)}
+body.hud-pc :is(#bInv,#bSk,#bPas){position:fixed!important;width:var(--t-f)!important;height:var(--t-f)!important;left:auto!important;top:auto!important;bottom:calc(var(--t-sb) + var(--t-bm) + 8px)!important;z-index:4;color:var(--brs2)}
 body.hud-pc #bPas{right:calc(var(--t-sr) + var(--t-m) + var(--t-d) + 12px)!important}
 body.hud-pc #bSk{right:calc(var(--t-sr) + var(--t-m) + var(--t-d) + 22px + var(--t-f))!important}
 body.hud-pc #bInv{right:calc(var(--t-sr) + var(--t-m) + var(--t-d) + 32px + 2*var(--t-f))!important}
 /* orta alt: beceri cubugu */
-body.hud-pc #slots{position:fixed;left:50%;bottom:calc(var(--t-sb) + var(--t-m));transform:translateX(-50%);display:flex;gap:7px;padding:9px 26px 17px;z-index:4;pointer-events:none;background:linear-gradient(#24201C,#171412);border:1px solid var(--brs0);border-bottom:0;box-shadow:inset 0 0 0 1px #0b0908;clip-path:polygon(0 100%,3% 0,97% 0,100% 100%)}
+body.hud-pc #slots{position:fixed;left:50%;bottom:calc(var(--t-sb) + var(--t-bm));transform:translateX(-50%);display:flex;gap:7px;padding:9px 26px 17px;z-index:4;pointer-events:none;background:linear-gradient(#24201C,#171412);border:1px solid var(--brs0);border-bottom:0;box-shadow:inset 0 0 0 1px #0b0908;clip-path:polygon(0 100%,3% 0,97% 0,100% 100%)}
 body.hud-pc #slots .hs{position:relative!important;left:auto!important;top:auto!important;width:var(--t-sk)!important;height:var(--t-sk)!important;flex:none;border-radius:3px;box-shadow:0 0 0 1px var(--brs0),0 0 0 2px #0b0908}
 body.hud-pc #slots .hs::before{display:none!important}
 body.hud-pc #slots .hs .ic{inset:0;border-radius:2px}
@@ -254,3 +254,17 @@ body:is(.hud-pc,.hud-mob) #dlg p{display:block!important;-webkit-line-clamp:unse
 /* mahzen ince diyalog şeridi: tek satırda kesiliyordu; en çok 2 satır, tam metin */
 html body #dlg.thin146{max-height:none!important;flex-wrap:wrap!important;overflow:visible!important}
 html body #dlg.thin146 p{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;margin:0!important;font-size:13px!important;line-height:1.3!important}
+/* Emre 2026-12-10 (geniş ekran): ayarlar düğmesi yerine çekmece düğmesi, ince XP şeridi yok, küçük koordinat, alçak ve saydam alt HUD */
+body.hud-pc #bSet{display:none!important}
+html body.hud-pc #drwb10#drwb10{display:grid!important;place-items:center;position:fixed!important;top:calc(var(--t-st) + var(--t-mt) + var(--t-mm)/2 - 22px)!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;left:auto!important;bottom:auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;border-radius:3px!important;font-size:18px!important;line-height:1!important;color:var(--brs2)!important;background:linear-gradient(#24201C,#171412)!important;box-shadow:inset 0 0 0 1px #0b0908,0 0 0 1px var(--brs0)!important;border:0!important;z-index:7;transform:none!important;cursor:pointer;touch-action:manipulation}
+html body.hud-pc #drwb10#drwb10.on{box-shadow:inset 0 0 0 1px #0b0908,0 0 0 1px var(--brs2)!important;color:#EDE3D4!important}
+body.hud-pc #drwb10 svg{width:22px!important;height:22px!important}
+body.hud-pc #drw10{left:auto!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;top:calc(var(--t-st) + var(--t-mt) + var(--t-mm)/2 + 30px)!important;max-height:calc(100vh - var(--t-st) - var(--t-mt) - var(--t-mm)/2 - 60px);overflow-y:auto;z-index:30}
+body.hud-pc #drw10 button{min-height:44px;cursor:pointer;touch-action:manipulation}
+body.hud-pc #plate #pXp{display:none!important}
+body.hud-pc #pxy{font-size:5.2px!important;letter-spacing:.02em}
+body.hud-pc :is(#f2,#f3,#hgLock){display:none!important}
+body.hud-pc :is(.hg-orb,#esR,.hg-bar,.hg-fk,#slots,#bInv,#bSk,#bPas){opacity:.8}
+body.hud-pc #slots::after{content:"";position:absolute;left:0;right:0;bottom:0;height:15px;background:#100d0b;border-top:1px solid var(--line);pointer-events:none;z-index:-1}
+body.hud-pc #slots .hs .k{bottom:-14px!important;height:13px!important;padding:0!important;min-width:12px!important;font:600 9.5px/13px Inter,sans-serif!important;letter-spacing:.04em;color:var(--brs1)!important;background:none!important;border:0!important;z-index:2}
+body.hud-pc #slots .hs{contain:none!important;overflow:visible!important}

@@ -113,7 +113,7 @@ function catGrid148(z){const W=z.W,H=z.H,g=new Int8Array(W*H).fill(-1);const cx=
  const voidC=(x,y)=>{/* ev/bina gövdesi içindeki hücre: zemin gerekmez; pah kesiği ve açık alandaki boş hücre: gerekir */
   for(const b of KB21){const[x0,y0,x1,y1]=b.r;if(x>=x0&&x<=x1&&y>=y0&&y<=y1){const K=cor21(b);if(K){const px=x+.5,py=y+.5;if(K.sx*(px-K.cx)+K.sz*(py-K.cz)>-K.m+.3)return true;}return false;}}
   for(const h of z.houses){if(h.n3&&x+.5>h.x-.3&&x+.5<h.x+h.w+.3&&y+.5>h.y-.3&&y+.5<h.y+h.h+.3)return false;}return true;};
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(z.grid[y*W+x]!==0){if(x<1||y<1||x>=W-1||y>=H-1||!voidC(x,y))continue;}const wx=(nz(x+.5,y+.5,.45)-.5)*3.4,wy=(nz(x+9.5,y+3.5,.45)-.5)*3.4,X=x+.5+wx,Y=y+.5+wy,dc=Math.hypot(X-cx,Y-cz);let c=-1;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(Math.hypot(x+.5-cx,y+.5-cz)<K21.hole+.4)continue;/* kuyu ağzı: zemin kapatmasın */if(z.grid[y*W+x]!==0){if(x<1||y<1||x>=W-1||y>=H-1||!voidC(x,y))continue;}const wx=(nz(x+.5,y+.5,.45)-.5)*3.4,wy=(nz(x+9.5,y+3.5,.45)-.5)*3.4,X=x+.5+wx,Y=y+.5+wy,dc=Math.hypot(X-cx,Y-cz);let c=-1;
   /* bina önleri / avlular: en yakın ana bina çevresi (2,8 hücre) */
   let bb=null,bd=99;for(const b of KB21){const[x0,y0,x1,y1]=b.r;const dx=Math.max(x0-X,0,X-(x1+1)),dy=Math.max(y0-Y,0,Y-(y1+1)),d=Math.hypot(dx,dy);if(d<bd){bd=d;bb=b;}}
   if(bd<2.8&&bb&&RING148[bb.id]!=null)c=RING148[bb.id];
@@ -128,20 +128,22 @@ function catGrid148(z){const W=z.W,H=z.H,g=new Int8Array(W*H).fill(-1);const cx=
   if(d.length&&hash2(x,y,z.id*7+3+pass*11)<pr){g[i]=d[(hash2(x,y,5+pass)*d.length)|0];}}}
  return g;}
 /* ---------- (3b) zemin v2: hücre başına doku YOK. Tek InstancedMesh + tek malzeme; 3 ilgili doku (kaldırım / yıpranmış taş / toprak) dünya koordinatlı yumuşak ağırlık haritası + düşük frekanslı gürültüyle shader'da harmanlanır ---------- */
-const ZT148=[['cobblestone_floor_04',.5,0],['nf_stonecut_0',.3,3],['nf_dirt_0',.3,9]];let ZM148=null;
+const ZT148=[['nf_stonecut_0',.3,3],['nf_stonecut_0',.17,3],['nf_dirt_0',.3,9]];let ZM148=null;const NF148=!LOW&&SET.q!=='low';
 function zsm148(a,b,x){const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);}
 /* bölge kimliği: meydan/kuyu -> kaldırım; bina ve ev önleri -> yıpranmış taş; dış mahalle -> toprak; sonra geniş bulanıklaştırma (yumuşak, kenarsız) */
-function zw148(z,mask){const W=z.W,H=z.H,cx=K21.cx,cz=K21.cz,n=W*H,A=new Float32Array(n),Bw=new Float32Array(n),C=new Float32Array(n);
+let DR148=[];
+function zw148(z,mask){DR148=KB21.map(b=>{const[sd,a,c]=b.door,[x0,y0,x1,y1]=b.r,dm=(a+c+1)/2,KQ=cor21(b);return KQ?[KQ.mx,KQ.mz]:[sd==='e'?x1+1:sd==='w'?x0:dm,sd==='s'?y1+1:sd==='n'?y0:dm];});const W=z.W,H=z.H,cx=K21.cx,cz=K21.cz,n=W*H,A=new Float32Array(n),Bw=new Float32Array(n),C=new Float32Array(n);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=x+.5,Y=y+.5,dc=Math.hypot(X-cx,Y-cz);let bd=99;for(const b of KB21){const[x0,y0,x1,y1]=b.r;const dx=Math.max(x0-X,0,X-(x1+1)),dy=Math.max(y0-Y,0,Y-(y1+1));bd=Math.min(bd,Math.hypot(dx,dy));}
   let hd=99;for(const h of z.houses){if(!h.n3)continue;const dx=Math.max(h.x-X,0,X-(h.x+h.w)),dy=Math.max(h.y-Y,0,Y-(h.y+h.h));hd=Math.min(hd,Math.hypot(dx,dy));}
-  const a=1-zsm148(6.5,15,dc),nb=Math.max(1-zsm148(.8,4,bd),.9*(1-zsm148(.5,3.2,hd))),c=zsm148(16,32,dc)*(1-.7*nb);
-  let b=Math.max(0,1-a-c)*.55+nb*(1-a*.75);const i=y*W+x;A[i]=a+.05;Bw[i]=b+.04;C[i]=c+.03;}
+  let rd=99;for(const q of DR148){const vx=q[0]-cx,vz=q[1]-cz,t=Math.min(1,Math.max(0,((X-cx)*vx+(Y-cz)*vz)/(vx*vx+vz*vz)));rd=Math.min(rd,Math.hypot(X-cx-vx*t,Y-cz-vz*t));}
+  const ro=1-zsm148(.6,3.4,rd),a=(1-zsm148(6.5,15,dc))*(1-.55*ro),nb=Math.max(.55*(1-zsm148(.8,3.2,bd)),.5*(1-zsm148(.5,2.8,hd)),.95*ro*(1-zsm148(24,34,dc))),c=zsm148(16,32,dc)*(1-.8*nb);
+  let b=Math.max(0,1-a-c)*.45+nb*(1-a*.5);const i=y*W+x;A[i]=a+.05;Bw[i]=b+.04;C[i]=c+.03;}
  const bl=(s)=>{for(let p=0;p<4;p++){const o=s.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){let t=0,k=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=W||yy>=H)continue;t+=o[yy*W+xx];k++;}s[y*W+x]=t/k;}}};bl(A);bl(Bw);bl(C);
  const d=new Uint8Array(n*4);for(let i=0;i<n;i++){const t=A[i]+Bw[i]+C[i]||1;d[i*4]=Math.round(255*A[i]/t);d[i*4+1]=Math.round(255*Bw[i]/t);d[i*4+2]=Math.round(255*C[i]/t);d[i*4+3]=255;}
  const tx=new THREE.DataTexture(d,W,H,THREE.RGBAFormat);tx.magFilter=tx.minFilter=THREE.LinearFilter;tx.wrapS=tx.wrapT=THREE.ClampToEdgeWrapping;tx.generateMipmaps=false;tx.needsUpdate=true;return tx;}
-function zmat148(z,wt){const T=ZT148.map(t=>pbr(t[0],'diff')),col=ZT148.map(t=>eq148(t[2])),o={map:T[0],roughness:.92,metalness:0};let m;
+function zmat148(z,wt){const T=ZT148.map(t=>{const x=pbr(t[0],'diff');try{x.anisotropy=Math.max(x.anisotropy||1,HIGH?8:4);}catch(e){}return x;}),col=ZT148.map(t=>eq148(t[2])),o={map:T[0],roughness:.92,metalness:0};let m;
  if(HIGH)m=new THREE.MeshStandardMaterial(o);else{m=new THREE.MeshPhongMaterial({map:T[0],shininess:6,specular:0x111111});}
- const U={uW:{value:wt},uWs:{value:new THREE.Vector2(z.W,z.H)},m2:{value:T[1]},m3:{value:T[2]},uS:{value:new THREE.Vector3(ZT148[0][1],ZT148[1][1],ZT148[2][1])},uCa:{value:new THREE.Vector3(col[0].r,col[0].g,col[0].b)},uCb:{value:new THREE.Vector3(col[1].r,col[1].g,col[1].b)},uCc:{value:new THREE.Vector3(col[2].r,col[2].g,col[2].b)}};
+ const U={uW:{value:wt},uWs:{value:new THREE.Vector2(z.W,z.H)},m2:{value:T[1]},m3:{value:T[2]},nA:{value:NF148?pbr(ZT148[0][0],'nor'):null},uS:{value:new THREE.Vector3(ZT148[0][1],ZT148[1][1],ZT148[2][1])},uCa:{value:new THREE.Vector3(col[0].r,col[0].g,col[0].b)},uCb:{value:new THREE.Vector3(col[1].r,col[1].g,col[1].b)},uCc:{value:new THREE.Vector3(col[2].r,col[2].g,col[2].b)}};
  m.onBeforeCompile=function(sh){Object.assign(sh.uniforms,U);
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vZ148;').replace('#include <begin_vertex>',`#include <begin_vertex>
   {vec4 w=vec4(position,1.0);
@@ -150,7 +152,7 @@ function zmat148(z,wt){const T=ZT148.map(t=>pbr(t[0],'diff')),col=ZT148.map(t=>e
    #endif
    vZ148=(modelMatrix*w).xz;}`);
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-varying vec2 vZ148;uniform sampler2D uW,m2,m3;uniform vec2 uWs;uniform vec3 uS,uCa,uCb,uCc;
+varying vec2 vZ148;uniform sampler2D uW,m2,m3,nA;float zX148=0.;vec2 zP148=vec2(0.);uniform vec2 uWs;uniform vec3 uS,uCa,uCb,uCc;
 vec3 zl148(vec4 c){return pow(c.rgb,vec3(2.2));}
 float zh148(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float zn148(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(zh148(i),zh148(i+vec2(1.,0.)),f.x),mix(zh148(i+vec2(0.,1.)),zh148(i+vec2(1.,1.)),f.x),f.y);}`)
@@ -158,7 +160,7 @@ float zn148(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(zh
    w+=(vec3(zn148(p*.17),zn148(p*.17+vec2(7.3,2.1)),zn148(p*.17+vec2(3.7,9.4)))-.5)*.5;w=max(w,vec3(.001));
    vec3 ca=zl148(texture2D(map,p*uS.x))*uCa,cb=zl148(texture2D(m2,p*uS.y+vec2(.31,.17)))*uCb,cc=zl148(texture2D(m3,p*uS.z+vec2(.57,.11)))*uCc;
    w*=vec3(.7)+vec3(dot(ca,vec3(.3,.59,.11)),dot(cb,vec3(.3,.59,.11)),dot(cc,vec3(.3,.59,.11)))*1.2;w/=(w.x+w.y+w.z);
-   vec3 zc=ca*w.x+cb*w.y+cc*w.z;zc*=2.6*mix(.9,1.08,zn148(p*.09+vec2(5.,1.)))*mix(.96,1.04,zn148(p*.45));diffuseColor.rgb*=zc;}`);};
+   vec3 zc=ca*w.x+cb*w.y+cc*w.z;zX148=w.x;zP148=p;zc*=8.0*mix(.9,1.08,zn148(p*.09+vec2(5.,1.)))*mix(.96,1.04,zn148(p*.45));diffuseColor.rgb*=zc;}`).replace('#include <normal_fragment_maps>',NF148?`{vec3 zn=texture2D(nA,zP148*uS.x).xyz*2.-1.;vec3 zv=mat3(viewMatrix)*vec3(zn.x,0.,-zn.y);normal=normalize(normal+zv*.2*zX148);}`:'');};
  return m;}
 {const _bt=buildTiles;buildTiles=function(z){_bt.apply(this,arguments);try{if(!z||z.kind!=='town'||!z.k21rb)return;
   for(const o of z.group.children.slice())if(o.userData&&o.userData.fl148){z.group.remove(o);}
