@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-337 fonksiyon sarılıyor, toplam 1224 sarmalayıcı.
+343 fonksiyon sarılıyor, toplam 1236 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -65,8 +65,8 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `renderPanel` | 09_ui.js | 50 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_di15c → 99zzz_di15d → 99zzz_di15e → 99zzz_ic12 → 99zzz_rk17 → 99zzzzz_inv14 → 99zzzzz_set15 → 99zzzzz_set15 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_yol18 → 99zzzzzzzzzzz_ui25 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 → 33_ayar → 36_denge → 42_yuks → 44_akis → 64_hz → 66_ganimet → 67_okunur → 69_erisim → 70_kutu → 76_faz1 → 77_faz2 → 80_faz5 → 83_vitrin → 107_panel → 108_vitrin → 109_okunur → 110_efekt → 113_okyon → 120_arama → 126_cila → 129_kisa → 130_klipayar |
 | `enterFloor` | 10_main.js | 42 | 13_content → 13_content → 14_more → 15_big → 15_big → 16_fun → 18_km2 → 18_km2 → 20_mid → 21_fun2 → 24_layouts → 24b_regions → 37_wave1 → 38_wave2 → 39_wave3 → 39_wave3 → 40_wave4 → 41_props → 43_world2 → 46_lords → 61_v15 → 63_innov → 63_innov → 66_combat3 → 70_perf → 77_r2 → 77_r2 → 78_r3 → 78_r3 → 78_r3 → 84_regions2 → 86_net10 → 95_col10 → 98_town10 → 99r_coop10 → 99x_bal11 → 99zzzzzz_r5k8 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzzz_kale21 → 99zzzzzzzzzzzzzzz_fix28 → 63_inis |
 | `setHTML` | 09_ui.js | 37 | 18_km2 → 51_cloud → 56_flow → 61_v15 → 62_impact → 76_r1 → 78_r3 → 80_mobile → 87_portrait → 89_perf10 → 99_vfx10 → 99i_safe10 → 99v_vol10 → 99zzz_a11y12 → 99zzz_body12 → 99zzz_fx13 → 99zzz_i18n12 → 99zzz_ic12 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_v12 → 99zzzz_set14 → 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzz_prf25 → 99zzzzzzzzzzz_ui25 → 99zzzzzzzzzzzzzz_gate27 → 31_net → 73_atolye → 76_faz1 → 77_faz2 → 95_studyo → 109_okunur → 110_efekt → 113_okyon → 132_netlik → 138_kilit → 141_hudtek |
+| `switchZone` | 10_main.js | 35 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_di15d → 99zzz_perf12 → 99zzz_rk17 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzz_fix16 → 99zzzzzzz_fps17 → 99zzzzzzz_fps17 → 99zzzzzzzz_fx18 → 99zzzzzzzzz_ui18 → 99zzzzzzzzzzz_rk18 → 99zzzzzzzzzzzzz_kale21 → 76_faz1 → 76_faz1 → 77_faz2 → 78_faz3 → 80_faz5 → 80_faz5 → 80_faz5 → 80_faz5 → 80_faz5 → 82_ortam → 95_studyo → 117_ganimet → 145_sehir → 146_kuyu |
 | `animRig` | 04_rig.js | 34 | 23_hero → 64_anim → 70_perf → 77_r2 → 88_look → 91_rig10 → 93_anim10 → 94_grip10 → 98_town10 → 98_town10 → 99p_sfx10 → 99q_netfx10 → 99x_bal11 → 99zzz_body12 → 99zzzzz_grip15 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 99zzzzzz_r2 → 99zzzzzz_y16 → 99zzzzzzz_cls17 → 99zzzzzzz_cls17 → 99zzzzzzz_dus35 → 99zzzzzzzzzz_pose24 → 99zzzzzzzzzzzzz_kale21 → 38_suslem → 99_beden → 99_canli → 99_canli → 99_canli → 99_patron → 102_dusman → 103_dort → 105_kahraman → 125_klip |
-| `switchZone` | 10_main.js | 33 | 13_content → 15_big → 16_fun → 21_fun2 → 25_world → 43_world2 → 56_flow → 99y_nav11 → 99zzz_di15d → 99zzz_perf12 → 99zzz_rk17 → 99zzz_tex12 → 99zzz_tex13 → 99zzzzz_nav14 → 99zzzzzz_fix16 → 99zzzzzzz_fps17 → 99zzzzzzz_fps17 → 99zzzzzzzz_fx18 → 99zzzzzzzzz_ui18 → 99zzzzzzzzzzz_rk18 → 99zzzzzzzzzzzzz_kale21 → 76_faz1 → 76_faz1 → 77_faz2 → 78_faz3 → 80_faz5 → 80_faz5 → 80_faz5 → 80_faz5 → 80_faz5 → 82_ortam → 95_studyo → 117_ganimet |
 | `spawnEnemy` | 07_combat.js | 30 | 16_fun → 18_km2 → 20_mid → 32_more → 39_wave3 → 67_balance → 77_r2 → 78_r3 → 78_r3 → 78_r3 → 88_look → 99x_bal11 → 99zzz_a11y12 → 99zzz_content12 → 99zzz_di15f → 99zzz_di15f → 99zzz_end12 → 99zzz_net12 → 99zzz_v12 → 99zzzzzz_dov16 → 99zzzzzzz_dus35 → 99zzzzzzzzzzz_cnt25 → 35_anim → 36_denge → 44_akis → 63_inis → 72_varlik → 99_patron → 102_dusman → 103_dort |
 | `enemyHitPlayer` | 07_combat.js | 28 | 13_content → 13_content → 14_more → 15_big → 16_fun → 17_gfx → 17_gfx → 18_km2 → 18_km2 → 29_godhood → 39_wave3 → 39_wave3 → 46_lords → 54_craft → 55_qol → 61_v15 → 64_anim → 65_combat2 → 66_combat3 → 76_r1 → 85_feel → 95_col10 → 97_net10 → 99zzz_en12 → 99zzzzzz_on → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzz_cnt25 → 62_dovus |
 | `useSkill` | 07_combat.js | 26 | 15_big → 15_big → 18_km2 → 19_ascend → 54_craft → 56_flow → 62_impact → 63_innov → 63_innov → 64_anim → 90_flow10 → 94_grip10 → 99b_capstone10 → 99zzz_di15b → 99zzz_di15e → 99zzz_di15f → 99zzz_fx13 → 99zzzzzz_on → 99zzzzzz_r2 → 99zzzzzz_yol18 → 99zzzzzzz_cls17 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzz_fix26 → 99zzzzzzzzzzzzzz_intro27 → 35_anim |
@@ -94,21 +94,22 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `updatePad` | 11_pad.js | 7 | 79_input → 99zzz_v12 → 99zzzzzz_fix16 → 99zzzzzz_fix16 → 99zzzzzzzzzzz_net25 → 131_odak → 131_odak |
 | `closePanel` | 09_ui.js | 7 | 99c_wpboss10 → 99zzz_v12 → 99zzzzz_inv14 → 99zzzzzz_r3 → 99zzzzzzzzzzzz_ux26 → 68_katman → 127_odak |
 | `updateEnemies` | 07_combat.js | 6 | 13_content → 34_mobclean → 76_r1 → 99zzzzzz_on → 35_anim → 95_studyo |
+| `hud` | 09b_hud.js | 6 | 13_content → 18_km2 → 18_km2 → 76_r1 → 99zz_econ11 → 146_kuyu |
 | `shake` | 03_engine.js | 6 | 18_km2 → 56_flow → 99zzz_v12 → 99zzzzzz_yol18 → 39_arena → 67_okunur |
 | `bossDefeated` | 07_combat.js | 6 | 21_fun2 → 99zzz_di15d → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 → 43_bolum |
 | `setWeapon` | 04_rig.js | 6 | 22_assets → 94_grip10 → 99w_cls10 → 99zzz_tex13 → 38_suslem → 72_varlik |
 | `bigMsg` | 16_fun.js | 6 | 34_mobclean → 34_mobclean → 61_v15 → 66_combat3 → 67_okunur → 76_faz1 |
+| `dlgNext` | 13_content.js | 6 | 42_vo → 99zzzzzz_r3 → 28_soz → 127_odak → 131_odak → 146_kuyu |
 | `rcRecv` | 12c_party.js | 5 | 13_content → 18_km2 → 86_net10 → 99zzzzzz_r5k8 → 99zzzzzz_r5k8 |
-| `hud` | 09b_hud.js | 5 | 13_content → 18_km2 → 18_km2 → 76_r1 → 99zz_econ11 |
 | `genDungeon` | 06_world.js | 5 | 24_layouts → 24b_regions → 67_balance → 75_biomes → 46_genis |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
 | `startGame` | 10_main.js | 5 | 40_wave4 → 42_vo → 99zzz_a11y12 → 99zzzzzzzzzzzzzz_intro27 → 121_ozet |
 | `say` | 13_content.js | 5 | 42_vo → 42_vo → 42_vo → 99zzzzzz_r3 → 99zzzzzzzzzzzzzz_intro27 |
-| `dlgNext` | 13_content.js | 5 | 42_vo → 99zzzzzz_r3 → 28_soz → 127_odak → 131_odak |
 | `hudLayout` | 09b_hud.js | 5 | 47_fix → 80_mobile → 80_mobile → 87_portrait → 39_arena |
 | `aimTarget` | 07_combat.js | 5 | 56_flow → 60_final → 80_mobile → 99zzz_di15b → 99zzzzzzzz_rot21 |
 | `llPush` | 47_fix.js | 5 | 76_r1 → 80_mobile → 99zzz_di15f → 99zzzzzz_r3 → 68_katman |
 | `drawMap` | 09b_hud.js | 5 | 77_r2 → 99y_nav11 → 99zzzzzzz_mmic16 → 99zzzzzzzzzzzzz_kale21 → 30_son |
+| `fgApply` | 69_fps.js | 5 | 99o_gfx10 → 31_net → 132_netlik → 138_kilit → 145_sehir |
 | `netBuildRemote` | 12_net.js | 5 | 99zzzzzz_yol18 → 99zzzzzzzzzzz_rk18 → 37_imza → 37_imza → 105_kahraman |
 | `uEffOf` | 07d_extra.js | 4 | 13_content → 15_big → 77_r2 → 99zzzzzzzzzzz_cmb25 |
 | `tipFull` | 09_ui.js | 4 | 13_content → 14_more → 15_big → 54_craft |
@@ -127,7 +128,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `previewTick` | 10_main.js | 4 | 73_front → 99zzzzzz_r3 → 28_kayd → 34_v1 |
 | `npcHTML` | 09_ui.js | 4 | 78_r3 → 99c_wpboss10 → 43_bolum → 116_istasyon |
 | `loadSave` | 10_main.js | 4 | 99i_safe10 → 99w_cls10 → 99zzz_di15f → 99zzzzzzzzzzz_net25 |
-| `fgApply` | 69_fps.js | 4 | 99o_gfx10 → 31_net → 132_netlik → 138_kilit |
 | `openX` | 13_content.js | 4 | 99zzz_v12 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 → 119_padmenu |
 | `openPanel` | 09_ui.js | 4 | 99zzzzzzzzzzzz_ux26 → 68_katman → 69_erisim → 127_odak |
 | `buildPlayerRig` | 10_main.js | 4 | 37_imza → 37_imza → 79_faz4 → 105_kahraman |
@@ -201,6 +201,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `yolInfo18` | 99zzzzzz_yol18.js | 2 | 99zzzzzz_yolk20 → 112_yolipucu |
 | `drwItems10` | 99n_drawer10.js | 2 | 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzzz_ux26 |
 | `barkLine10` | 98_town10.js | 2 | 28_soz → 29_halk |
+| `tlBuild10` | 98_town10.js | 2 | 29_halk → 145_sehir |
 | `tlStep10` | 98_town10.js | 2 | 29_halk → 35_town |
 | `layoutMobileHud10` | 87_portrait.js | 2 | 39_arena → 98_mobilyay |
 | `modalClose` | 16_fun.js | 2 | 68_katman → 127_odak |
@@ -317,7 +318,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `clickSteer` | 10b_click.js | 1 | 99zzzzzzzzzzzzzz_intro27 |
 | `prfShow25` | 99zzzzzzzzzzz_prf25.js | 1 | 99zzzzzzzzzzzzzz_olcum27 |
 | `barkShow10` | 98_town10.js | 1 | 28_soz |
-| `tlBuild10` | 98_town10.js | 1 | 29_halk |
 | `wbTick25` | 99zzzzzzzzzzz_net25.js | 1 | 30_son |
 | `tlMk10` | 98_town10.js | 1 | 35_town |
 | `netSkill` | 12_net.js | 1 | 39_arena |
@@ -397,3 +397,9 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `inv5Toast` | 63_innov.js | 1 | 142_zarif |
 | `achToast` | 61_v15.js | 1 | 142_zarif |
 | `w1Title` | 37_wave1.js | 1 | 142_zarif |
+| `init29` | 29_halk.js | 1 | 145_sehir |
+| `tlActorCount10` | 98_town10.js | 1 | 145_sehir |
+| `begin29` | 29_halk.js | 1 | 145_sehir |
+| `updateZoneAnim` | 06_world.js | 1 | 145_sehir |
+| `doorAsk18` | 99zzzzzzzzz_ui18.js | 1 | 146_kuyu |
+| `cine` | 10_main.js | 1 | 146_kuyu |

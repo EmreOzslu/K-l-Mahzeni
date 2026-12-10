@@ -33,7 +33,7 @@ function clearTransient(){for(const p of PROJ){scene.remove(p.m);}PROJ.length=0;
 function switchZone(z,pos){if(Z)sfx('door');if(Z){scene.remove(Z.group);hideZoneLabels(Z);}clearTransient();Z=z;scene.add(z.group);P.x=pos.x;P.z=pos.z;applyEnv(z);FLOW=null;flowT=0;lightSort=0;calcStats();updateCamera(0,true);
  if(TOWN&&TOWN.back){TOWN.back.hidden=!DZ;TOWN.back.g.visible=!!DZ;}if(P.riding&&P.mRig)P.mRig.root.position.set(P.x,0,P.z);}
 function disposeZone(z){if(!z||z===TOWN)return;hideZoneLabels(z);for(const o of z.ground)if(o.el)o.el.remove();z.group.traverse(o=>{if(o.isInstancedMesh){o.geometry.dispose();}if(o.material&&o.material.map&&o.material.map!==TEX.water&&o.material.map!==TEX.lava&&o.material.map.image&&o.material.map.image.width===64&&o.material.map!==TEX.grime){}});}
-function buildTown(){TOWN=newZone('town',{});genTown(TOWN);decorate(TOWN);buildTiles(TOWN);TOWN.name='Kül Kalesi';TOWN.back=addExit(TOWN,23.5,25.5,'back');TOWN.back.hidden=true;TOWN.back.g.visible=false;}
+function buildTown(){TOWN=newZone('town',{});genTown(TOWN);decorate(TOWN);buildTiles(TOWN);TOWN.name='Kül Kalesi';TOWN.back=addExit(TOWN,30,33.2,'back');TOWN.back.hidden=true;TOWN.back.g.visible=false;}
 function enterFloor(f,seed){f=clamp(f,1,MAXFLOOR);if(NET.on&&!NET.host&&!NET.lock&&NET.peers.length){sendP(NET.peers[0],{k:'rq2',f,i:NET.pid});msg('Lidere iniş isteği gönderildi · onay bekleniyor');return;}if(NET.on&&NET.host&&!NET.rcGo&&!NET.lock&&NET.peers.some(p=>p.open)){rcStart(f,seed);return;}const act=floorAct(f),ff=floorFF(f),boss=ff===FLOORS_PER_ACT;seed=seed||((Math.random()*1e9)|0);
  const z=newZone('dungeon',{act,alvl:floorAlvl(f),floor:f,boss});z.seed=seed;z.ff=ff;z.depth=Math.pow(1.022,ff-1);seeded(seed,()=>genDungeon(z));seeded(seed+1,()=>decorate(z));buildTiles(z);seeded(seed+2,()=>spawnZone(z));z.netReady=1;z.name=`${ACTS[act].n} · ${boss?'Patron':ff+'. kat'}`;
  if(ff%5===0&&!boss){const r=z.rooms[0];const p=seeded(seed+3,()=>randIn(z,r,1.2));if(p)addVault(z,p.x,p.z);}
@@ -44,14 +44,14 @@ function openMap(ws){const tier=ws.tier,act=RI(0,ACTS.length-1),mods={};for(cons
  const z=newZone('map',{act,alvl:20+tier*2,mods,tier});z.wq=wayQuant(ws);genDungeon(z);decorate(z);buildTiles(z);spawnZone(z);z.name=`Harita · ${ACTS[act].n} · K${tier}`;
  if(DZ)disposeZone(DZ);DZ=z;P.ret=null;switchZone(z,z.start);banner('Kademe '+tier+' Haritası',ACTS[act].n);sfx('portal');}
 function descend(){if(Z.kind==='map'){goTown();return;}if(Z.floor>=MAXFLOOR){goTown();return;}enterFloor(Z.floor+1);}
-function goTown(){if(Z===TOWN)return;P.ret=Z.kind!=='town'?{x:P.x,z:P.z}:null;switchZone(TOWN,{x:23.5,z:23.5});banner('Kül Kalesi','Güvendesin');sfx('portal');save();}
+function goTown(){if(Z===TOWN)return;P.ret=Z.kind!=='town'?{x:P.x,z:P.z}:null;switchZone(TOWN,{x:30,z:32.8});banner('Kül Kalesi','Güvendesin');sfx('portal');save();}
 function returnToDungeon(){if(!DZ)return;switchZone(DZ,P.ret||DZ.start);sfx('portal');}
 function townPortal(){if(P.dead)return;if(Z.kind==='town'){if(P.tpBack>0){P.tpBack=0;msg('Portal iptal edildi');return;}P.tpBack=2.5;ringFx(P.x,P.z,0xffa040,.3,1.5,2.5);sfx('portal');msg('Mahzene portal açılıyor… (hareket edersen iptal)');return;}if(P.tpCast>0){P.tpCast=0;msg('Portal iptal edildi');return;}P.tpCast=2.5;ringFx(P.x,P.z,0x3fe0cc,.3,1.5,2.5);sfx('portal');msg('Portal açılıyor…');}
 function cine(t){const c=$('#cine');c.classList.add('on');cam.zoomT=.78;setTimeout(()=>{c.classList.remove('on');cam.zoomT=1;},t*1000);}
 let RLB=null;
 function playerDie(){if(P.dead)return;rumble(1,1,600);P.dead=true;P.hp=0;sfx('die');sfx('p_die');after(.8,()=>sfx('vo_lose'));shake(.6);if(P.riding)dismount();const xl=Math.floor(P.xp*.08),gl=Math.floor(P.gold*.1);P.xp-=xl;P.gold-=gl;
  $('#deadT').textContent=`${P.lastKiller?P.lastKiller+' seni öldürdü. ':''}${xl} tecrübe ve ${gl} altın kaybettin.`;P.deathF=Z.kind==='dungeon'?Z.floor:0;{const b=$('#bCk');if(P.deathF){const c=Math.min(ckptOf(P.deathF),P.ckpt[floorAct(P.deathF)]||1);b.dataset.f=c;b.textContent=`Kontrol noktasından devam · ${floorFF(c)}. kat`;b.classList.remove('hide');}else b.classList.add('hide');}$('#deadO').classList.remove('hide');for(let i=0;i<6;i++)spawnDebris(P.x,1,P.z,R(-3,3),R(3,6),R(-3,3),'gore',0x6a0a0a);P.rig.root.visible=false;save();}
-function respawn(){P.dead=false;P.rig.root.visible=true;calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;P.ail={chill:0,frozen:0,ign:0,ignD:0,shock:0};P.ret=null;$('#deadO').classList.add('hide');switchZone(TOWN,{x:23.5,z:23.5});}
+function respawn(){P.dead=false;P.rig.root.visible=true;calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;P.ail={chill:0,frozen:0,ign:0,ignD:0,shock:0};P.ret=null;$('#deadO').classList.add('hide');switchZone(TOWN,{x:30,z:32.8});}
 
 /* ---------- input ---------- */
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat)return;INP.keys[e.code]=true;auInit();if(MODE!=='play')return;const c=e.code;
@@ -140,8 +140,8 @@ function updatePlayerVisual(dt){let r=P.rig;if(!r)return;if(r.eqSig!==eqSig()&&!
 
 /* ---------- loop ---------- */
 function render(){if(composer){try{composer.render();return;}catch(e){composer=null;console.warn('bloom kapatıldı',e);}}renderer.render(scene,camera);}
-function previewTick(dt){T+=dt;if(MODE==='title'){const a=T*.08;camera.position.set(23+Math.sin(a)*15,10,20+Math.cos(a)*15);camera.lookAt(23,0,20);}
- else if(MODE==='create'&&P&&P.rig){P.rig.yaw.rotation.y+=dt*.6;camera.position.set(23.2,2.4,16.5+5.6);camera.lookAt(23.2,1.1,16.5);torch.position.set(23.5,2.8,18.6);torch.intensity=2.2;
+function previewTick(dt){T+=dt;if(MODE==='title'){const a=T*.08;camera.position.set(30+Math.sin(a)*18,12,26+Math.cos(a)*18);camera.lookAt(30,1,26);}
+ else if(MODE==='create'&&P&&P.rig){P.rig.yaw.rotation.y+=dt*.6;camera.position.set(30.2,2.4,20.5+5.6);camera.lookAt(30.2,1.1,20.5);torch.position.set(30.5,2.8,22.6);torch.intensity=2.2;
   animRig(P.rig,dt,{spd:0,act:P.act,actT:P.actT,actDur:P.actDur,hurt:0,T});if(P.act){P.actT+=dt;if(P.actT>P.actDur)P.act=null;}if(!P.rig.gm)gmPlayer(0);if(P.rig.gm){if(!P.rig.gmCheer){P.rig.gmCheer=1;gmPlay(P.rig,'Spellcast_Raise',{once:true});setTimeout(()=>{if(P.rig&&P.rig.gm)gmPlay(P.rig,'Idle');},1600);}P.rig.gm.mixer.update(dt);}}}
 let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.min(.05,(now-last)/1000);try{updatePad(raw);}catch(e){if(!window.__pe){window.__pe=1;console.error('PAD',e.stack)}}FPS=lerp(FPS,1000/Math.max(1,now-last),.05);last=now;fpsT-=raw;if(fpsT<=0){fpsT=.5;const f=$('#fps');if(f)f.textContent=Math.round(FPS)+' fps';}
  try{
@@ -172,14 +172,14 @@ function renderCreate(){const C=CLASSES[SELCLS];
  $('#cCloak').innerHTML=CLOAKS.map((c,i)=>`<button class="sw${i===SELCLOAK?' on':''}" data-ck="${i}" style="background:#${(c||C.look.cloak).toString(16).padStart(6,'0')}" aria-label="Pelerin ${i+1}"></button>`).join('');
  $$('#clsCards [data-cls]').forEach(b=>b.onclick=()=>{SELCLS=b.dataset.cls;previewChar();renderCreate();sfx('buff');});
  $$('#cCloak [data-ck]').forEach(b=>b.onclick=()=>{SELCLOAK=+b.dataset.ck;previewChar();renderCreate();});}
-function previewChar(){const name=$('#cName').value;if(P&&P.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}P=newPlayer(SELCLS,name,SELCLOAK);buildPlayerRig();P.rig.root.position.set(23,.33,16.5);P.rig.yaw.rotation.y=0;P.act='cast';P.actT=0;P.actDur=.9;
- sparks(23,1,16.5,[hexArr(parseInt(CLASSES[SELCLS].rc.slice(1),16))],30,3,.8,.12,-1);}
-function showCreate(){MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');if(Z!==TOWN)switchZone(TOWN,{x:23,z:20});previewChar();renderCreate();}
+function previewChar(){const name=$('#cName').value;if(P&&P.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}P=newPlayer(SELCLS,name,SELCLOAK);buildPlayerRig();P.rig.root.position.set(30,.33,33.4);P.rig.yaw.rotation.y=0;P.act='cast';P.actT=0;P.actDur=.9;
+ sparks(30,1,33.4,[hexArr(parseInt(CLASSES[SELCLS].rc.slice(1),16))],30,3,.8,.12,-1);}
+function showCreate(){MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');if(Z!==TOWN)switchZone(TOWN,{x:30,z:26});previewChar();renderCreate();}
 function startGame(p,fresh){P=p;buildPlayerRig();calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;
  if(fresh){const C=CLASSES[P.cls];const w=makeGear(1,0,'weapon');const b=BASES.weapon.find(x=>x.n===C.start);w.base=b.n;w.m=b.m;w.cls=b.cls;w.imp={};for(const k in b.imp)w.imp[k]=b.imp[k][0];w.name=b.n;P.eq.weapon=w;
   P.eq.armor=makeGear(1,0,'armor');P.inv.push(makeGear(1,1,'boots'));P.inv[0].unid=false;}
  calcStats();P.hp=ST.maxHp;MODE='play';$('#startO').classList.add('hide');$('#createO').classList.add('hide');$('#hud').classList.remove('hide');hudLayout();refreshSkillBtns();
- switchZone(TOWN,{x:23.5,z:23.5});updateCamera(0,true);
+ switchZone(TOWN,{x:30,z:32.8});updateCamera(0,true);
  if(fresh){banner('Kül Kalesi',`${esc(P.name)}, ${CLASSES[P.cls].n}`);after(3.8,()=>msg('Kuyudaki kafesle ilk bölgeye, <b>Kül Mahzeni</b>\'ne in.'));}else banner('Hoş geldin',esc(P.name));save();}
 $('#bNew').onclick=()=>{try{auInit();let e=-1;for(let i=0;i<NSLOT;i++)if(!slotMeta(i)){e=i;break;}if(e<0){showSlots('Tüm slotlar dolu — birini silip yer aç.');return;}setSlot(e);showCreate();}catch(e){__showErr('Yeni karakter: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};$('#bSlots').onclick=()=>{auInit();showSlots();};$('#bCont').onclick=()=>{auInit();const p=loadSave();if(p)startGame(p,false);};
 $('#cBack').onclick=()=>showTitle();$('#cName').addEventListener('input',()=>{$('#cName').classList.remove('bad');$('#cErr').textContent='';});$('#cName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#cGo').click();}});
@@ -196,7 +196,7 @@ addEventListener('pageshow',auWake);addEventListener('focus',auWake);addEventLis
 /* ---------- boot ---------- */
 try{
 makeTextures();try{setupComposer();}catch(e){composer=null;}resize();
-P=newPlayer('sovalye','',0);calcStats();buildTown();switchZone(TOWN,{x:23,z:20});P.rig=null;
+P=newPlayer('sovalye','',0);calcStats();buildTown();switchZone(TOWN,{x:30,z:26});P.rig=null;
 $('#hud').classList.add('hide');showTitle();const bn=$('#bNew');bn.disabled=false;bn.textContent='Yeni karakter';requestAnimationFrame(loop);}
 catch(e){__showErr('Açılış: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,4).join('\n'));}
 

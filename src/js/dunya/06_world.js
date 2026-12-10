@@ -54,13 +54,13 @@ function genDungeon(z){
  z.rooms=rooms;z.start={x:rooms[0].cx+.5,z:rooms[0].cy+.5};z.seen=new Uint8Array(W*H);
 }
 const HOUSES=[[4,4,7,5],[13,3,5,5],[30,3,6,5],[38,4,5,6],[4,31,7,5],[36,31,6,5],[3,15,5,6],[39,13,4,7],[12,33,7,4],[27,33,6,4],[20,3,5,4]];
-function genTown(z){const W=46,H=40;z.W=W;z.H=H;const g=new Uint8Array(W*H).fill(1);z.grid=g;z.bld=new Set();z.houses=[];
+function genTown(z){const W=60,H=52;z.W=W;z.H=H;const g=new Uint8Array(W*H).fill(1);z.grid=g;z.bld=new Set();z.houses=[];
  for(let x=2;x<W-2;x++)for(let y=2;y<H-2;y++)g[y*W+x]=0;
  HOUSES.forEach(([x,y,w,h])=>{for(let i=x;i<x+w;i++)for(let j=y;j<y+h;j++){g[j*W+i]=1;z.bld.add(j*W+i);}z.houses.push({x,y,w,h});});
- [[14,12],[32,12],[14,28],[32,28]].forEach(([x,y])=>{g[y*W+x]=1;z.pil.add(y*W+x);});
+ [[18,16],[42,16],[18,36],[42,36]].forEach(([x,y])=>{g[y*W+x]=1;z.pil.add(y*W+x);});
  // stable fence block
- for(let x=36;x<44;x++){g[22*W+x]=0;}
- z.rooms=[{x:6,y:8,w:34,h:24,cx:23,cy:20}];z.start={x:23.5,z:22.5};z.seen=new Uint8Array(W*H).fill(1);}
+ for(let x=46;x<56;x++){g[28*W+x]=0;}
+ z.rooms=[{x:6,y:8,w:48,h:36,cx:30,cy:26}];z.start={x:30,z:32.8};z.seen=new Uint8Array(W*H).fill(1);}
 /* ---------- shared prop materials ---------- */
 let PM=null;
 function propMats(){if(PM)return PM;const SM=HIGH?THREE.MeshStandardMaterial:THREE.MeshLambertMaterial;PM={wood:new SM({map:TEX.wood}),woodD:new SM({map:TEX.wood,color:0x705848}),
@@ -145,40 +145,40 @@ function decorateTown(z){const fc=TOWNPAL.flame,M=propMats();
   mesh(RG.box,M.woodD,g,0,hh+.05,0,hs.w+.2,.15,hs.h+.2);if(chance(.6))mesh(RG.box,M.stoneD,g,hs.w*.25,hh+1.4,-hs.h*.15,.4,1.2,.4);
   z.group.add(g);z.lights.push({x:hs.x+hs.w/2,y:1.6,z:hs.y+hs.h+.6,c:0xffb050,i:.9,r:5,fl:1});});
  // lanterns
- [[10,10],[36,10],[10,30],[36,30],[18,8],[28,8],[18,32],[28,32],[6,20],[40,20]].forEach(([x,y])=>{const g=new THREE.Group();g.position.set(x,0,y);mesh(RG.cyl,M.metal,g,0,1.2,0,.05,2.4,.05);mesh(RG.box,M.metal,g,0,2.45,0,.3,.08,.3);
+ [[14,14],[46,14],[14,38],[46,38],[22,12],[38,12],[22,40],[38,40],[10,26],[50,26]].forEach(([x,y])=>{const g=new THREE.Group();g.position.set(x,0,y);mesh(RG.cyl,M.metal,g,0,1.2,0,.05,2.4,.05);mesh(RG.box,M.metal,g,0,2.45,0,.3,.08,.3);
   mesh(RG.box,new THREE.MeshBasicMaterial({color:0xffc070}),g,0,2.25,0,.18,.28,.18);z.group.add(g);z.lights.push({x,y:2.3,z:y,c:0xffb060,i:1.5,r:7,fl:1});});
  // central bonfire
- const cf=new THREE.Group();cf.position.set(23,0,20);for(let i=0;i<6;i++){const l=mesh(RG.cyl,M.woodD,cf,0,.12,0,.08,1,.08);l.rotation.set(Math.PI/2,i*1.05,0);}
+ const cf=new THREE.Group();cf.position.set(30,0,26);for(let i=0;i<6;i++){const l=mesh(RG.cyl,M.woodD,cf,0,.12,0,.08,1,.08);l.rotation.set(Math.PI/2,i*1.05,0);}
  for(let i=0;i<10;i++){const a=i/10*6.28;mesh(RG.sph,M.stoneD,cf,Math.cos(a)*.8,.06,Math.sin(a)*.8,.18,.12,.18);}z.group.add(cf);
- z.lights.push({x:23,y:1.2,z:20,c:0xff8a30,i:3.4,r:12,fl:1});z.emit.push({x:23,y:.3,z:20,k:'fire',a:0});
- decal(TEX.rune,23,20,7,0x806040,.35,1e9,false,z);
+ z.lights.push({x:30,y:1.2,z:26,c:0xff8a30,i:3.4,r:12,fl:1});z.emit.push({x:30,y:.3,z:26,k:'fire',a:0});
+ decal(TEX.rune,30,26,10.5,0x806040,.32,1e9,false,z);
  // stalls & props
- [[16,15,0x6a2a1a],[30,15,0x1a4a3a],[16,25,0x3a1a4a],[30,25,0x5a4a1a]].forEach(([x,y,c])=>{const g=new THREE.Group();g.position.set(x,0,y);const cl=mkMat(c,{ds:1});
+ [[20,19,0x6a2a1a],[40,19,0x1a4a3a],[20,33,0x3a1a4a],[40,33,0x5a4a1a]].forEach(([x,y,c])=>{const g=new THREE.Group();g.position.set(x,0,y);const cl=mkMat(c,{ds:1});
   for(const[a,b] of [[-1,-.6],[1,-.6],[-1,.6],[1,.6]])mesh(RG.cyl,M.woodD,g,a,1,b,.05,2,.05);const aw=mesh(RG.box,cl,g,0,2.05,0,2.3,.06,1.5);aw.rotation.x=.12;mesh(RG.box,M.wood,g,0,.5,.5,2,.9,.4);z.group.add(g);});
- const anv=propMesh('anvil',z,17.5,13.4);z.lights.push({x:15,y:.8,z:13,c:0xff5010,i:1.8,r:5,fl:1});z.emit.push({x:15,y:.6,z:13,k:'flame',c:[1,.4,.1],a:0});
- const cau=new THREE.Group();cau.position.set(31.5,0,13.6);mesh(RG.sph,M.metal,cau,0,.4,0,.45,.4,.45);mesh(RG.cyl,new THREE.MeshBasicMaterial({color:0x60ff90}),cau,0,.72,0,.38,.02,.38);z.group.add(cau);z.lights.push({x:31.5,y:1,z:13.6,c:0x60ff90,i:1.2,r:4});
- for(let i=0;i<14;i++){const x=R(6,40),y=R(6,34);if(dist(x,y,23,20)>6&&cellAt(z,Math.floor(x),Math.floor(y))===0)propMesh(pick(['crate','barrel','bones']),z,x,y);}
+ const anv=propMesh('anvil',z,21.5,17.4);z.lights.push({x:19,y:.8,z:17,c:0xff5010,i:1.8,r:5,fl:1});z.emit.push({x:19,y:.6,z:17,k:'flame',c:[1,.4,.1],a:0});
+ const cau=new THREE.Group();cau.position.set(41.5,0,17.6);mesh(RG.sph,M.metal,cau,0,.4,0,.45,.4,.45);mesh(RG.cyl,new THREE.MeshBasicMaterial({color:0x60ff90}),cau,0,.72,0,.38,.02,.38);z.group.add(cau);z.lights.push({x:41.5,y:1,z:17.6,c:0x60ff90,i:1.2,r:4});
+ for(let i=0;i<10;i++){const x=R(6,54),y=R(6,46);if(dist(x,y,30,26)>9&&cellAt(z,Math.floor(x),Math.floor(y))===0)propMesh(pick(['crate','barrel','bones']),z,x,y);}
  // banners on city walls
- for(let i=0;i<8;i++){const x=RI(6,40);propMesh('banner',z,x+.5,2.5,0,-1);}
+ for(let i=0;i<8;i++){const x=RI(6,54);propMesh('banner',z,x+.5,2.5,0,-1);}
  // npcs
- const npcP={smith:[16,13.5],alch:[30,13.5],occ:[16,26.5],gam:[30,26.5],stab:[40,24]};
+ const npcP={smith:[20,17.5],alch:[40,17.5],occ:[20,34.5],gam:[40,34.5],stab:[50,31]};
  for(const k in NPCS){const N=NPCS[k],[x,y]=npcP[k];const rig=buildRig({rig:'hum',col:N.col,skin:N.skin,eye:0x222222,hood:k==='occ'?0x2a1240:null,cloak:k==='occ'?0x2a1240:k==='stab'?0x4a3a22:null,pads:k==='smith'?0x5a5a60:null,wpn:k==='smith'?'hammer':k==='occ'?'staff':null});
-  rig.root.position.set(x,0,y);rig.yaw.rotation.y=Math.atan2(23-x,20-y);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
+  rig.root.position.set(x,0,y);rig.yaw.rotation.y=Math.atan2(30-x,26-y);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
   z.inter.push({kind:'npc',npc:k,x,z:y,r:2.2,label:N.n,act:()=>openNpc(k)});z.labels.push({x,y:2.3,z:y,t:N.n,sub:N.d});}
  // stable: fence + displayed mounts
- for(let x=36;x<44;x+=.9){mesh(RG.box,M.wood,z.group,x,.55,22.2,.08,1.1,.08);}mesh(RG.box,M.wood,z.group,40,.8,22.2,8,.07,.07);
- Object.keys(MOUNTS).forEach((k,i)=>{const r=buildMount(k);r.root.position.set(37.5+i*2.4,0,26.5);r.yaw.rotation.y=Math.PI;z.group.add(r.root);z.anim.push({t:'npc',r});});
+ for(let x=46;x<56;x+=1.1){mesh(RG.box,M.wood,z.group,x,.55,28.2,.08,1.1,.08);}mesh(RG.box,M.wood,z.group,51,.8,28.2,10,.07,.07);
+ Object.keys(MOUNTS).forEach((k,i)=>{const r=buildMount(k);r.root.position.set(47.5+i*2.6,0,34.5);r.yaw.rotation.y=Math.PI;z.group.add(r.root);z.anim.push({t:'npc',r});});
  // stash, waypoint, tier, device
- const st=chestMesh(false);st.position.set(20,0,13);st.scale.setScalar(1.3);z.group.add(st);z.inter.push({kind:'stash',x:20,z:13,r:1.8,label:'Sandık',act:()=>openNpc('stash')});z.labels.push({x:20,y:1.2,z:13,t:'Sandık'});
- const wp=new THREE.Group();wp.position.set(26,0,13);mesh(new THREE.CylinderGeometry(.25,.4,2.4,5),M.stone,wp,0,1.2,0);const cr=mesh(RG.oct,mkMat(0x40e0d0,{e:0x30c0b0,ei:1.5}),wp,0,2.65,0,.22,.35,.22);z.anim.push({t:'spin',o:cr});z.group.add(wp);
- z.lights.push({x:26,y:2.6,z:13,c:0x40e0d0,i:1.4,r:6});z.inter.push({kind:'wp',x:26,z:13,r:1.8,label:'Geçit Taşı',act:()=>openNpc('wp')});z.labels.push({x:26,y:3.2,z:13,t:'Geçit Taşı',sub:'Bölgelere yolculuk'});
- const al=new THREE.Group();al.position.set(19,0,27.5);mesh(RG.box,M.stoneD,al,0,.45,0,1.1,.9,.7);mesh(RG.sph,M.bone,al,0,1.05,0,.16,.18,.17);const af=mesh(RG.cone,new THREE.MeshBasicMaterial({color:0xff3020}),al,.35,1.1,0,.08,.25,.08);z.anim.push({t:'flame',o:af,p:1});z.group.add(al);
- z.lights.push({x:19,y:1.3,z:27.5,c:0xff3020,i:1.3,r:5});z.inter.push({kind:'tier',x:19,z:27.5,r:1.8,label:'Kademe Sunağı',act:()=>openNpc('tier')});z.labels.push({x:19,y:1.9,z:27.5,t:'Dünya Kademesi'});
- const md=new THREE.Group();md.position.set(27,0,27.5);mesh(RG.cyl,M.stoneD,md,0,.08,0,1.6,.16,1.6);for(let i=0;i<4;i++){const a=i/4*6.28+.78;mesh(new THREE.CylinderGeometry(.1,.16,1,4),M.stone,md,Math.cos(a)*1.4,.5,Math.sin(a)*1.4);}
+ const st=chestMesh(false);st.position.set(26,0,17);st.scale.setScalar(1.3);z.group.add(st);z.inter.push({kind:'stash',x:26,z:17,r:1.8,label:'Sandık',act:()=>openNpc('stash')});z.labels.push({x:26,y:1.2,z:17,t:'Sandık'});
+ const wp=new THREE.Group();wp.position.set(34,0,17);mesh(new THREE.CylinderGeometry(.25,.4,2.4,5),M.stone,wp,0,1.2,0);const cr=mesh(RG.oct,mkMat(0x40e0d0,{e:0x30c0b0,ei:1.5}),wp,0,2.65,0,.22,.35,.22);z.anim.push({t:'spin',o:cr});z.group.add(wp);
+ z.lights.push({x:34,y:2.6,z:17,c:0x40e0d0,i:1.4,r:6});z.inter.push({kind:'wp',x:34,z:17,r:1.8,label:'Geçit Taşı',act:()=>openNpc('wp')});z.labels.push({x:34,y:3.2,z:17,t:'Geçit Taşı',sub:'Bölgelere yolculuk'});
+ const al=new THREE.Group();al.position.set(24,0,35.5);mesh(RG.box,M.stoneD,al,0,.45,0,1.1,.9,.7);mesh(RG.sph,M.bone,al,0,1.05,0,.16,.18,.17);const af=mesh(RG.cone,new THREE.MeshBasicMaterial({color:0xff3020}),al,.35,1.1,0,.08,.25,.08);z.anim.push({t:'flame',o:af,p:1});z.group.add(al);
+ z.lights.push({x:24,y:1.3,z:35.5,c:0xff3020,i:1.3,r:5});z.inter.push({kind:'tier',x:24,z:35.5,r:1.8,label:'Kademe Sunağı',act:()=>openNpc('tier')});z.labels.push({x:24,y:1.9,z:35.5,t:'Dünya Kademesi'});
+ const md=new THREE.Group();md.position.set(36,0,35.5);mesh(RG.cyl,M.stoneD,md,0,.08,0,1.6,.16,1.6);for(let i=0;i<4;i++){const a=i/4*6.28+.78;mesh(new THREE.CylinderGeometry(.1,.16,1,4),M.stone,md,Math.cos(a)*1.4,.5,Math.sin(a)*1.4);}
  const mr=new THREE.Mesh(FXG.plane,M.rune.clone());mr.material.color.setHex(0xd8c090);mr.rotation.x=-Math.PI/2;mr.position.y=.18;mr.scale.setScalar(2.6);md.add(mr);z.anim.push({t:'rot',o:mr});z.group.add(md);
- z.inter.push({kind:'device',x:27,z:27.5,r:2.2,label:'Harita Cihazı',act:()=>openNpc('device')});z.labels.push({x:27,y:1.4,z:27.5,t:'Harita Cihazı'});
+ z.inter.push({kind:'device',x:36,z:35.5,r:2.2,label:'Harita Cihazı',act:()=>openNpc('device')});z.labels.push({x:36,y:1.4,z:35.5,t:'Harita Cihazı'});
  // preview pedestal
- const pd=new THREE.Group();pd.position.set(23,0,16.5);mesh(RG.cyl,M.stoneD,pd,0,.12,0,1.1,.24,1.1);mesh(RG.cyl,M.stone,pd,0,.28,0,.9,.1,.9);z.group.add(pd);
+ const pd=new THREE.Group();pd.position.set(30,0,20.5);mesh(RG.cyl,M.stoneD,pd,0,.12,0,1.1,.24,1.1);mesh(RG.cyl,M.stone,pd,0,.28,0,.9,.1,.9);z.group.add(pd);
 }
 function addExit(z,x,y,kind){const col=kind==='town'||kind==='back'?0xffa040:0x3fe0cc;const g=makePortal(col,kind==='exit'||kind==='bossexit');g.position.set(x,0,y);z.group.add(g);z.anim.push({t:'portal',g});
  z.lights.push({x,y:1.2,z:y,c:col,i:1.8,r:7});z.emit.push({x,y:1.05,z:y,k:'portal',c:hexArr(col),a:0});

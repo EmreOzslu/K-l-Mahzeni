@@ -62,16 +62,16 @@ const NPC2={
  aras:{n:'Gezgin Ozan Aric',col:0x3a2a5a,skin:0xc8a080,lines:['Bir türkü yazıyorum: "Kül yağdı, kimse korkmadı…" Sonunu bulamadım.','Kemik Katedrali\'nde çanlar kendi kendine çalarmış. Ben buna şarkı derim.','Bana bir hikâye getir, sana bir şarkı vereyim. Adil değiş tokuş.']}};
 function w5Town(z){if(!z||z.w5t||z.kind!=='town')return;z.w5t=1;const lite=typeof P2L==='function'&&P2L();
  /* çatlak + su birikintisi + moloz */
- for(let i=0;i<(lite?25:45);i++){const x=R(4,42),y=R(4,36);if(!free(z,x,y))continue;decal(crackTex(),x,y,R(1,2.2),0xffffff,.6,9999);}
- for(let i=0;i<(lite?10:18);i++){const x=R(5,41),y=R(5,35);if(!free(z,x,y))continue;const m=new THREE.Mesh(new THREE.CircleGeometry(R(.4,.9),14),new THREE.MeshStandardMaterial({color:0x0a1418,roughness:.05,metalness:.6,transparent:true,opacity:.75}));m.rotation.x=-Math.PI/2;m.scale.y=R(.6,1);m.position.set(x,.015,y);z.group.add(m);}
- const rub=[];for(let t=0;t<800&&rub.length<(lite?150:300);t++){const x=R(3,43),y=R(3,37);if(!free(z,x,y)||!nearWall(z,x,y))continue;for(let i=0;i<RI(2,4);i++)rub.push([x+R(-.3,.3),y+R(-.3,.3),R(.04,.12)]);}w5Rubble(z,rub);
- /* sokak eşyaları */
+ for(let i=0;i<(lite?14:24);i++){const x=R(4,56),y=R(4,48);if(!free(z,x,y))continue;decal(crackTex(),x,y,R(1,2.2),0xffffff,.6,9999);}
+ for(let i=0;i<(lite?6:10);i++){const x=R(6,54),y=R(6,46);if(!free(z,x,y)||dist(x,y,30,26)<8)continue;const m=new THREE.Mesh(new THREE.CircleGeometry(R(.4,.9),12),new THREE.MeshStandardMaterial({color:0x0a1418,roughness:.05,metalness:.6,transparent:true,opacity:.75}));m.rotation.x=-Math.PI/2;m.scale.y=R(.6,1);m.position.set(x,.015,y);z.group.add(m);}
+ const rub=[];for(let t=0;t<600&&rub.length<(lite?120:220);t++){const x=R(3,57),y=R(3,49);if(!free(z,x,y)||!nearWall(z,x,y))continue;for(let i=0;i<RI(2,4);i++)rub.push([x+R(-.3,.3),y+R(-.3,.3),R(.04,.12)]);}w5Rubble(z,rub);
+ /* sokak eşyaları (azaltılmış: daha ferah sokaklar + yüksek FPS) */
  const SP=[['street_lamp_01',2.8],['street_lamp_02',2.8],['wooden_crate_02',.6],['barrel_03',.9],['painted_wooden_bench',.45],['planter_pot_clay',.45],['fire_hydrant',.8],['wooden_picnic_table',.75],['metal_jerrycan',.45],['wicker_basket_02',.3],['wooden_bucket_02',.35],['wooden_ladder',2.2],['cement_bag',.25],['brass_diya_lantern',.4],['propane_tank',1.1],['painted_wooden_stool',.45]];
- let n=0;for(let t=0;t<600&&n<(lite?35:70);t++){const x=R(4,42),y=R(4,36);if(!free(z,x,y)||dist(x,y,23,20)<5)continue;const lamp=chance(.18);if(!lamp&&!nearWall(z,x,y)&&chance(.7))continue;const it=lamp?pick(SP.slice(0,2)):pick(SP.slice(2));const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,it[0],{h:it[1],ry:R(0,6.28)});z.group.add(g);if(lamp)z.lights.push({x,y:2.6,z:y,c:0xffc070,i:1.2,r:6});n++;}
+ let n=0;for(let t=0;t<450&&n<(lite?16:28);t++){const x=R(4,56),y=R(4,48);if(!free(z,x,y)||dist(x,y,30,26)<9)continue;const lamp=chance(.16);if(!lamp&&!nearWall(z,x,y)&&chance(.75))continue;const it=lamp?pick(SP.slice(0,2)):pick(SP.slice(2));const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,it[0],{h:it[1],ry:R(0,6.28)});z.group.add(g);if(lamp)z.lights.push({x,y:2.6,z:y,c:0xffc070,i:1.2,r:6});n++;}
  /* yeni NPC'ler */
- for(const k in NPC2){const N=NPC2[k];let p=null;for(let t=0;t<200;t++){const x=R(8,38),y=R(8,32);if(free(z,x,y)&&free(z,x+.6,y)&&free(z,x,y+.6)&&dist(x,y,23,20)>4){p={x,y};break;}}if(!p)continue;
+ for(const k in NPC2){const N=NPC2[k];let p=null;for(let t=0;t<200;t++){const x=R(16,44),y=R(16,38);if(free(z,x,y)&&free(z,x+.6,y)&&free(z,x,y+.6)&&dist(x,y,30,26)>8.5){p={x,y};break;}}if(!p)continue;
   const rig=buildRig({rig:'hum',col:N.col,skin:N.skin,eye:0x222222,hood:k==='aras'?0x3a2a5a:null,cloak:k==='murat'?0x1a2a3a:k==='aras'?0x2a1a3a:null,pads:k==='kemal'?0x5a5a60:null,wpn:k==='kemal'?'sword':k==='murat'?'staff':null});
-  if(k==='tavsan')rig.root.scale.setScalar(.72);rig.root.position.set(p.x,0,p.y);rig.yaw.rotation.y=R(0,6.28);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
+  if(k==='tavsan')rig.root.scale.setScalar(.72);rig.root.position.set(p.x,0,p.y);rig.yaw.rotation.y=Math.atan2(30-p.x,26-p.y);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
   if(k==='murat'){const L={x:p.x+.4,y:1.8,z:p.y,c:0xffc060,i:1.3,r:5};z.lights.push(L);}
   z.labels.push({x:p.x,y:2.2,z:p.y,t:N.n,sub:''});let li=0;
   z.inter.push({kind:'npc2',x:p.x,z:p.y,r:1.8,label:N.n+' · konuş',g:rig.root,act(){say(N.n,[N.lines[li%N.lines.length]],'#e8c890');li++;rig.yaw.rotation.y=Math.atan2(P.x-p.x,P.z-p.y);sfx('ui_tab');}});}}
