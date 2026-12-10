@@ -6,7 +6,8 @@
    Işık seti ana sahneyle aynı (katman 30 geçici açılır) → shader yeniden derlenmez; gölge haritası yeniden çizilmez.
    Poz üretim başında dondurulur (açılar arasında nefes/yürüyüş titremesi olmaz). SET.vitrin03===false → kapalı. */
 const VT03={el:null,cv:null,ctx:null,kr:null,i:0,n:0,fw:0,fh:0,cw:170,ch:240,rw:170,rh:240,objs:null,lights:null,snap:null,cam:null,box:null,ok:false,pend:false};
-function vtOn03(){return SET.vitrin03!==false&&MODE==='play'&&PANEL==='inv'&&P&&P.rig&&P.rig.root&&typeof renderer!=='undefined';}
+/* Emre 2026-12-10: mobil tarayıcıda çanta açılınca oyuncu kayboluyordu (vitrin gerçek rig'i ayrı ışık setiyle çiziyor): mobilde kapalı */
+function vtOn03(){return SET.vitrin03!==false&&!document.body.classList.contains('mob')&&MODE==='play'&&PANEL==='inv'&&P&&P.rig&&P.rig.root&&typeof renderer!=='undefined';}
 function vtEl03(){if(VT03.el)return VT03.el;const d=document.createElement('div');d.className='vt03';
  d.innerHTML='<div class="vt03w"><canvas></canvas></div><span class="vt03n"></span>';VT03.cv=d.querySelector('canvas');VT03.ctx=VT03.cv.getContext('2d');
  /* sürükleyerek çevir: animasyonu durdur, kareyi işaretçiye bağla */
