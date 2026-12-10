@@ -1,0 +1,29 @@
+/* V7 mobil panel sığdırma: kısa yatay ekranda üst şerit, sekmeler, Cephanelik/arama sıkı; içerik hücreleri >=40 px.
+   Panel zoom:.75 içinde ölçüler /var(--pz). PC düzenine dokunmaz (yalnız body.mob). */
+html body.mob #panel{--pz:.75}
+html body.mob #panel .ph{padding-top:2px!important;padding-bottom:2px!important;min-height:0!important}
+html body.mob #panel .ph #pGold{padding:2px 8px!important}
+html body.mob #panel #pBody .arm15{display:flex!important;flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;margin:0 0 4px!important;scrollbar-width:none;touch-action:pan-x}
+html body.mob #panel #pBody .arm15::-webkit-scrollbar{display:none}
+html body.mob #panel #pBody .arm15 .btn{flex:0 0 auto;min-height:calc(30px/var(--pz))!important;min-width:calc(34px/var(--pz))!important;padding:0 8px!important;font-size:9px!important;position:relative}
+html body.mob #panel #pBody .arm15 .btn::after{content:'';position:absolute;inset:-5px -2px}
+html body.mob #panel #pBody .sr120{position:static!important;margin:0 0 4px!important;padding:0!important;background:none!important}
+html body.mob #panel #pBody .sr120 input{min-height:calc(30px/var(--pz))!important;padding-top:0!important;padding-bottom:0!important}
+html body.mob #panel #pBody :is(.tabs,.stabs,.sub)>:is(.tab,.btn){min-height:calc(32px/var(--pz))!important;padding:0 10px!important}
+html body.mob #panel #pBody :is(.card,.li){margin-bottom:4px}
+@media (max-height:500px) and (orientation:landscape){
+ html body.mob #panel #pTabs .tab,html body.mob #panel #pClose{min-height:calc(30px/var(--pz))!important}
+ html body.mob #panel #pClose{min-width:calc(34px/var(--pz))!important}
+ html body.mob #panel #pBody .card{padding-top:4px!important;padding-bottom:4px!important}
+}
+/* Çekmece: kaydırılabilir, ekran içinde; kısa yatay ekranda 2 sütun */
+html body.mob #drw10{max-height:calc(100dvh - var(--t-st,0px) - var(--t-mt,0px) - var(--t-mm,90px) - 36px)!important;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;gap:3px!important;padding:4px!important}
+html body.mob #drw10 button{min-height:40px;padding:4px 10px!important;min-width:132px!important;touch-action:pan-y}
+@media (max-height:500px) and (orientation:landscape){
+ html body.mob #drw10.on{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body.mob #drw10 button{min-width:0!important}
+}
+html body.mob #panel #pBody .bt5{flex-wrap:nowrap!important;gap:4px!important;overflow-x:auto;scrollbar-width:none;align-items:center}
+html body.mob #panel #pBody .bt5::-webkit-scrollbar{display:none}
+html body.mob #panel #pBody .bt5 .tab{flex:0 0 auto;min-height:calc(30px/var(--pz))!important;min-width:0!important;padding:0 8px!important;font-size:9px!important;position:relative}
+html body.mob #panel #pBody .bt5 .tab::after{content:'';position:absolute;inset:-5px -1px}
