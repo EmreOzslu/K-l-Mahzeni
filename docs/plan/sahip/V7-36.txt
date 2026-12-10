@@ -1,3 +1,0 @@
-dal: claude/tender-clarke-h5q1gn
-tarih: 2026-12-10
-madde: **Zindanda diyalog atlama:** "atla" tipi konuşmalar zindanda klavye, kumanda ve dokunmayla atlanamıyor

@@ -1,3 +1,0 @@
-dal: claude/tender-clarke-h5q1gn
-tarih: 2026-12-10
-madde: **"Geri döndün / ikinci şans" efektleri zarif:** dövüşte ekranı kaplayan diriliş/ikinci şans yazı ve parlamaları
