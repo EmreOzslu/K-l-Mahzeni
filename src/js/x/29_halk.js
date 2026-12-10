@@ -199,9 +199,10 @@ function pose29(o,dt){const r=o.rig;o.root.position.x=o.x;o.root.position.z=o.z;
  const t=(o.tp=(o.tp||0)+dt)+o.ph;let face=null;
  if(o.talk)face=[P.x,P.z];else if(o.fx||o.fz)face=[o.fx,o.fz];
  if(face&&!o.sz28){const yw=Math.atan2(face[0]-o.x,face[1]-o.z);r.yaw.rotation.y+=angDiff(yw,r.yaw.rotation.y)*Math.min(1,dt*5);}
- const sitL=v=>{if(r.legL){r.legL.rotation.x=r.legR.rotation.x=v;}};const a=o.talk?(o.a==='sit'||o.a==='drink'||o.a==='eat'||o.a==='sitg'||o.a==='rim'||o.a==='beg'?o.a:'talk'):o.sz28&&(o.a==='idle'||o.a==='work')?'talk':o.a;
+ const sitL=v=>{if(r.legL){r.legL.rotation.x=r.legR.rotation.x=v;}};let a=o.talk?(o.a==='sit'||o.a==='drink'||o.a==='eat'||o.a==='sitg'||o.a==='rim'||o.a==='beg'?o.a:'talk'):o.sz28&&(o.a==='idle'||o.a==='work')?'talk':o.a;
+ /* Emre 2026-12-10: yukaridan kamerada oturan/yere cokmus sakin yatiyor ve yere gomulmus gorunuyor: hepsi ayakta */if(a==='sit'||a==='sitg'||a==='rim'||a==='beg'||a==='scrub')a='idle';
  switch(a){
-  case'sit':case'drink':case'eat':sitL(-1.4);r.body.position.y=-.16;r.armL.rotation.x=-.75;r.armR.rotation.x=-.75;
+  case'sit':case'drink':case'eat':if(a==='sit'){sitL(-1.4);r.body.position.y=-.16;}r.armL.rotation.x=-.75;r.armR.rotation.x=-.75;
    if(a==='drink'){const q=(t*.16)%1;if(q<.18){r.armR.rotation.x=-2.15;r.head.rotation.x=-.28;}}else if(a==='eat'){r.armR.rotation.x=-1.05+Math.abs(Math.sin(t*2.2))*.45;}
    if(o.sz28){r.armR.rotation.x=-.9+Math.sin(t*2.6)*.3;}break;
   case'rim':sitL(-1.35);r.body.position.y=.1;r.armL.rotation.x=r.armR.rotation.x=-.35;r.head.rotation.y=Math.sin(t*.3)*.5;break;
