@@ -1,0 +1,40 @@
+/* V7-38 · İkinci nefes / geri döndün: ekranı kaplamaz. Üst üçte birde küçük başlık (≤1,2 sn), hafif turkuaz kenar; tuval filtresi yok (tam ekran gri filtre hem GPU'ya pahalı hem ekranı örtüyordu). */
+body .tst5.tst5k,body.mob .tst5.tst5k{top:calc(var(--st,0px) + 22%);opacity:1;animation:tk142 1.2s ease-out both;padding:5px 14px;background:linear-gradient(90deg,rgba(23,20,18,0),rgba(23,20,18,.72) 20%,rgba(23,20,18,.72) 80%,rgba(23,20,18,0));border-top:1px solid rgba(140,115,75,.35);border-bottom:1px solid rgba(140,115,75,.35)}
+body .tst5.tst5k b,body.mob .tst5.tst5k b{font:600 15px/1.25 var(--ft76,Cinzel),serif;letter-spacing:.16em;color:var(--brs2,#D4BA8A);text-shadow:0 1px 3px #000!important}
+body .tst5.tst5k small{font:500 11px/1.3 var(--fb76,Inter),sans-serif;letter-spacing:.06em;color:var(--c)}
+body.mob .tst5.tst5k b{font-size:13px}
+body.mob .tst5.tst5k small{font-size:10px}
+@keyframes tk142{0%{opacity:0;transform:translate(-50%,6px)}18%{opacity:1;transform:translate(-50%,0)}78%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+body.ghost5 canvas{filter:none!important}
+body.ghost5 #vig{box-shadow:inset 0 0 70px rgba(107,148,148,.30)!important}
+#gh5{top:calc(var(--st,0px) + 64px);background:rgba(23,20,18,.78);border:1px solid var(--line,#3D3731);border-radius:2px;padding:3px 10px;color:#9fc4c4;font:600 11px/1.2 var(--fb76,Inter),sans-serif;letter-spacing:.08em}
+body.mob #gh5{font-size:10px;padding:2px 8px}
+/* V7-39 · Merkez-üst bildirim ailesi: tek konum, tek dil (pirinç, kül-kahve şerit, Cinzel/Inter); yalnız transform/opacity */
+body .tst5,body .ph5,body .ach5,body #w1title{--bz:linear-gradient(90deg,rgba(23,20,18,0),rgba(23,20,18,.74) 18%,rgba(23,20,18,.74) 82%,rgba(23,20,18,0))}
+body .tst5,body .ph5,body .ach5{position:fixed;left:50%;top:calc(var(--st,0px) + 22%);margin:0!important;transform:translateX(-50%);z-index:92;pointer-events:none;width:max-content;max-width:92vw;box-sizing:border-box;padding:5px 16px!important;background:var(--bz)!important;border:0!important;border-top:1px solid rgba(140,115,75,.4)!important;border-bottom:1px solid rgba(140,115,75,.4)!important;border-radius:2px!important;box-shadow:none!important;text-align:center;opacity:1;animation:t142 1.5s ease-out both!important;filter:none!important}
+body .tst5.tst5k{animation:t142 1.25s ease-out both!important}
+body .ach5{animation-duration:2.9s!important;display:flex;gap:8px;align-items:center;white-space:nowrap;z-index:93}
+body .tst5.out,body .ach5.out{opacity:0;transform:translate(-50%,-4px);transition:opacity .3s}
+body .tst5 b,body .ph5,body .ach5 b{font:600 16px/1.25 var(--ft76,Cinzel),serif!important;letter-spacing:.14em;color:var(--brs2,#D4BA8A)!important;text-shadow:0 1px 3px #000!important;display:block}
+body .ph5{font-size:18px!important;letter-spacing:.22em;animation-duration:1.5s!important}
+body .tst5 small,body .ach5 span,body .ach5 small{font:500 11px/1.3 var(--fb76,Inter),sans-serif!important;letter-spacing:.05em;color:var(--c,#B89B6A);text-shadow:0 1px 2px #000;display:block}
+body .ach5 small{color:var(--brs1,#B89B6A);letter-spacing:.2em}
+body .ach5 i{font-size:14px!important;color:var(--brs1,#B89B6A);line-height:1}
+body .ach5>div{display:flex;align-items:baseline;gap:8px;min-width:0;overflow:hidden}
+body .ach5 b,body .ach5 small{display:inline!important}
+body .ach5 span{overflow:hidden;text-overflow:ellipsis;display:inline}
+body #w1title{position:fixed;left:50%;right:auto;top:calc(var(--st,0px) + 22%);width:max-content;max-width:92vw;box-sizing:border-box;padding:5px 18px;transform:translateX(-50%)!important;background:var(--bz);border-top:1px solid rgba(140,115,75,.4);border-bottom:1px solid rgba(140,115,75,.4);z-index:92;text-align:center}
+body #w1title .n{font:600 18px/1.25 var(--ft76,Cinzel),serif!important;letter-spacing:.2em;color:var(--brs2,#D4BA8A);text-shadow:0 1px 3px #000!important}
+body #w1title .s{font:500 11px/1.3 var(--fb76,Inter),sans-serif!important;letter-spacing:.2em;color:var(--brs1,#B89B6A);margin-top:2px;text-shadow:0 1px 2px #000}
+body #w1title.on{animation:t142 2.7s ease-out forwards!important}
+@keyframes t142{0%{opacity:0;transform:translate(-50%,6px)}14%{opacity:1;transform:translate(-50%,0)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+body.mob .tst5,body.mob .ph5,body.mob .ach5,body.mob #w1title{top:calc(var(--st,0px) + 21%);padding:4px 12px!important;display:flex;gap:8px;align-items:baseline;justify-content:center;white-space:nowrap;max-width:94vw}
+body.mob #w1title{display:flex}
+body.mob .tst5 b,body.mob .ach5 b{font-size:13px!important;letter-spacing:.12em}
+body.mob .ph5{font-size:14px!important;letter-spacing:.18em}
+body.mob #w1title .n{font-size:13px!important;letter-spacing:.14em}
+body.mob .tst5 small,body.mob .ach5 span,body.mob #w1title .s{font-size:10px!important;overflow:hidden;text-overflow:ellipsis;min-width:0;margin:0}
+body.mob .tst5 small{display:inline}
+body.mob .ach5{align-items:center}
+body.mob.port .tst5,body.mob.port .ph5,body.mob.port .ach5,body.mob.port #w1title{top:calc(var(--st,0px) + max(21%,128px))}
+body.mob #banner{top:calc(var(--st,0px) + max(28%,170px))}
