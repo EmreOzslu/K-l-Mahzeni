@@ -12,7 +12,7 @@ oriClass10();setTimeout(oriApply10,1500);
 /* --- kamera: dikeyde karakter ortanın biraz üstünde (alttaki başparmak alanı boş kalır), kamera yatay moda göre ~%49 daha uzak --- */
 {const _uc=updateCamera;updateCamera=function(dt,snap){const r=_uc.apply(this,arguments);try{if(PT10.port&&MODE==='play'){const K=1.24*1.2;/* dikey: 1.0.6'da %24, 1.0.7'de +%20 daha uzak */const off=2.6*.45*K*cam.zoom/* karakter ortaya %55 daha yakın */*(document.body.classList.contains('mob')?-.2:1)/* testçi 2026-12-08: .81 karakteri ekranın %31'ine itiyordu, HUD altında kalıyordu; -.2 ≈ %54 */;const tx=cam.x+cam.px*.6,tz=cam.z+off+cam.pz*.6;camera.position.x=tx+(camera.position.x-tx)*K;camera.position.y*=K;camera.position.z=tz+(camera.position.z+off-tz)*K;camera.lookAt(tx,0,tz);}}catch(e){}return r;};}
 /* --- dokunmatik HUD: tek otorite. Başparmak yayı + iksirler + harita koridoru --- */
-function layoutMobileHud10(){try{if(HMODE!=='touch'||!document.body.classList.contains('mob'))return;const vw=innerWidth,vh=innerHeight,cs=getComputedStyle(document.documentElement);
+function layoutMobileHud10(){try{if(HMODE!=='mob'||!document.body.classList.contains('mob'))return;const vw=innerWidth,vh=innerHeight,cs=getComputedStyle(document.documentElement);
  const sr=parseFloat(cs.getPropertyValue('--sr'))||0,sb=Math.max(parseFloat(cs.getPropertyValue('--sbp'))||0,0);const port=isPort10();const u=Math.max(.82,Math.min(1.15,Math.min(vw,vh)/400));
  const big=Math.round(72*u),sm=Math.round(52*u),util=Math.round(44*u);const bx=vw-big/2-14-sr,by=vh-big/2-(port?22:14)-sb;const R1=big/2+sm/2+12*u,R2=R1+sm/2+util/2+8*u;
  const P2=(r,a)=>[Math.cos(a*Math.PI/180)*r,-Math.sin(a*Math.PI/180)*r];const A=[183,151,119,88];/* 95° yay */
@@ -25,7 +25,7 @@ function layoutMobileHud10(){try{if(HMODE!=='touch'||!document.body.classList.co
 {const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);oriClass10();layoutMobileHud10();return r;};}
 XTICK.push(()=>{if(performance.now()-PT10.last>500)layoutMobileHud10();});
 /* --- bekleme süresi: son 3 sn ondalıklı; kaynak yetmiyorsa koyulaş --- */
-XTICK.push(()=>{if(!P||!P.load||HMODE!=='touch')return;for(let i=0;i<5;i++){const k=P.load[i],b=$('#s'+i);if(!b||!k)continue;const cd=P.cds[k]||0;const t=b.querySelector('.ct');if(t&&cd>0&&cd<3){const v=cd.toFixed(1);if(t.textContent!==v)t.textContent=v;}
+XTICK.push(()=>{if(!P||!P.load||HMODE!=='mob')return;for(let i=0;i<5;i++){const k=P.load[i],b=$('#s'+i);if(!b||!k)continue;const cd=P.cds[k]||0;const t=b.querySelector('.ct');if(t&&cd>0&&cd<3){const v=cd.toFixed(1);if(t.textContent!==v)t.textContent=v;}
  let c=0;try{c=skillInst(k).cost||0;}catch(e){}const lack=c>0&&!ST.bloodMagic&&P.mp<c;if(b._lk10!==lack){b._lk10=lack;b.classList.toggle('lack10',lack);}}});
 /* yetersiz kaynağa basınca mikro titreşim */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#slots .lack10');if(b){try{rumble(.2,.1,18);}catch(x){}}},true);

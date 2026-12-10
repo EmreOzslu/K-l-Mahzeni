@@ -13,4 +13,3 @@ addEventListener('orientationchange',()=>reflowHud(300));setTimeout(mobLayout,10
 if(IS_APK){const pr=Math.min(devicePixelRatio||1,1.6);renderer.setPixelRatio(pr);try{DRS.base=pr;DRS.pr=pr;}catch(e){}resize();
  [200,700,1500,3000,6000].forEach(t=>setTimeout(()=>{try{resize();reflowHud(0);}catch(e){}},t));}
 /* telefon: HUD ölçeği küçük (oyun alanı büyük) — kullanıcı ayarı yoksa */
-setTimeout(()=>{if(document.body.classList.contains('mob')&&SET.hudS==null){SET.hudS=.72;try{hudLayout();}catch(e){}}},400);

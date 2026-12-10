@@ -6,7 +6,7 @@
    Sarmalayıcı: önce eski düzen çalışır (harita koridoru vb.), sonra konumlar bunla değişir. Faz 2'nin sürükleme ofsetleri
    (style.translate) üstüne eklenmeye devam eder. Kare başına iş yok: yalnız eski düzen yeniden kurulunca (HTH nesnesi değişince) çalışır. */
 const MY98={h:null};
-function layMob98(){try{if(HMODE!=='touch'||!document.body.classList.contains('mob'))return;
+function layMob98(){try{if(HMODE!=='mob'||!document.body.classList.contains('mob'))return;
  const vw=innerWidth,vh=innerHeight,cs=getComputedStyle(document.documentElement);
  const sr=parseFloat(cs.getPropertyValue('--sr'))||0,sb=Math.max(parseFloat(cs.getPropertyValue('--sbp'))||0,0),port=typeof isPort10==='function'&&isPort10();
  const u=Math.max(.9,Math.min(1.15,Math.min(vw,vh)/400))*((typeof SET!=='undefined'&&SET.tb12)||1);

@@ -32,7 +32,7 @@ setInterval(()=>{try{if(MODE!=='play'||!P||!ST){if(HB12)HB12.style.display='none
  const hp=Math.max(0,P.hp)/(ST.maxHp||1),mp=ST.rage?(P.mp/(ST.maxMp||100)):(Math.max(0,P.mp)/(ST.maxMp||1));const[h,m]=HB12.children;h.firstChild.style.width=(hp*100).toFixed(1)+'%';m.firstChild.style.width=(clamp(mp,0,1)*100).toFixed(1)+'%';
  h.lastChild.textContent=Math.ceil(P.hp)+' / '+Math.round(ST.maxHp);m.lastChild.textContent=Math.floor(P.mp)+' / '+Math.round(ST.maxMp||0);h.classList.toggle('low',hp<.3);}catch(e){}},90);
 /* --- 5) yenilikler rozeti haritanın altında --- */
-setInterval(()=>{try{const t=$('#kmver'),m=$('#mmw');if(!t)return;t.style.visibility=(PANEL||(typeof BOON_OPEN!=='undefined'&&BOON_OPEN))?'hidden':'';if(m&&m.offsetParent){const r=m.getBoundingClientRect();t.style.top=Math.round(r.bottom+4)+'px';t.style.right=Math.max(6,Math.round(innerWidth-r.right))+'px';}else{t.style.top='6px';t.style.right='6px';}}catch(e){}},1500);
+setInterval(()=>{try{const t=$('#kmver'),m=$('#mmw');if(!t)return;t.style.visibility=(PANEL||(typeof BOON_OPEN!=='undefined'&&BOON_OPEN))?'hidden':'';}catch(e){}},1500);
 /* --- 6) çatı saydamlığı --- */
 const RF12F={L:[],ghost:null,hid:new Map(),fm:new Map(),t:0};
 function roofNear12(x,y,w,h){return P.x>x-1.2&&P.x<x+w+1.2&&P.z>y-1.2&&P.z<y+h+3.6;}

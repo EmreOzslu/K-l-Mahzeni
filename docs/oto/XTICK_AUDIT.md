@@ -1,6 +1,6 @@
 # XTICK denetimi (otomatik · tools/xtick_audit.py)
 
-Toplam kanca: **225** · kısıtlı (erken dönüş/kısma): 57 · puanı > 6: 27
+Toplam kanca: **224** · kısıtlı (erken dönüş/kısma): 57 · puanı > 6: 27
 
 Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablon; kısıtlı kancada ÷4. Yüksek puan = kare başına çöp/DOM riski; gerçek maliyeti oyun içi profil (Ayarlar → Performans profili) ya da `tools/perf.py -v` ile doğrula.
 
@@ -11,7 +11,7 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 | 30.0 | 61_v15.js:26 |  | 0 | 0 | 0 | 4 | 9 | 0 | 930 | `dt=>{if(!P¦¦MODE!=='play')return;STY5.idle+=dt;if(STY5.idle>2)STY5.p=M` |
 | 24.0 | 37_wave1.js:54 |  | 0 | 1 | 5 | 2 | 5 | 1 | 4405 | `dt=>{if(!Z¦¦!Z.w1¦¦!P¦¦P.dead¦¦guestNet())return;W1T+=dt;
  const r=Z.r` |
-| 19.0 | 99g_port10.js:4 |  | 0 | 0 | 0 | 1 | 8 | 0 | 1036 | `dt=>{if(!P¦¦MODE!=='play'¦¦typeof ST==='undefined')return;PST10.t-=dt;` |
+| 19.0 | 99g_port10.js:4 |  | 0 | 0 | 0 | 1 | 8 | 0 | 1000 | `dt=>{if(!P¦¦MODE!=='play'¦¦typeof ST==='undefined')return;PST10.t-=dt;` |
 | 17.0 | 56_flow.js:12 |  | 0 | 0 | 0 | 3 | 4 | 0 | 585 | `()=>{if(!P¦¦!P.load)return;for(let i=0;i<5;i++){const k=P.load[i];if(!` |
 | 17.0 | 99h_ntf10.js:24 |  | 0 | 0 | 0 | 0 | 8 | 1 | 1071 | `dt=>{if(!NTF10.pings.length){if(NTF10.arrow)NTF10.arrow.style.display=` |
 | 15.0 | 61_v15.js:67 |  | 5 | 0 | 0 | 0 | 0 | 0 | 1163 | `dt=>{if(!P¦¦!Z¦¦MODE!=='play'¦¦!SET.wisp){if(WISP&&WISP.parent)WISP.pa` |
@@ -23,7 +23,7 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 | 11.0 | 85_feel.js:64 |  | 0 | 0 | 1 | 2 | 2 | 0 | 374 | `()=>{const h=$('#bbH');if(!h)return;let t=$('#bbT10');if(!t){t=documen` |
 | 11.0 | 86_net10.js:24 |  | 0 | 2 | 0 | 1 | 1 | 2 | 491 | `()=>{let h=$('#arh10');if(!Z¦¦!Z.pvp){if(h)h.remove();return;}if(!h){h` |
 | 11.0 | 99zzzzzzzzzzz_ui25.js:33 |  | 3 | 0 | 0 | 0 | 1 | 0 | 567 | `()=>{if(!P)return;if(Z!==LN25.z){LN25.z=Z;LN25.on=lnOn25();document.bo` |
-| 10.0 | 87_portrait.js:28 |  | 0 | 0 | 0 | 2 | 2 | 0 | 400 | `()=>{if(!P¦¦!P.load¦¦HMODE!=='touch')return;for(let i=0;i<5;i++){const` |
+| 10.0 | 87_portrait.js:28 |  | 0 | 0 | 0 | 2 | 2 | 0 | 398 | `()=>{if(!P¦¦!P.load¦¦HMODE!=='mob')return;for(let i=0;i<5;i++){const k` |
 | 10.0 | 99zzz_di15e.js:19 |  | 0 | 0 | 0 | 2 | 2 | 0 | 907 | `dt=>{if(!P)return;if(ULT15.on>0){ULT15.on-=dt;if(ULT15.on<=0){ULT15.on` |
 | 9.0 | 19_ascend.js:54 |  | 0 | 2 | 1 | 0 | 2 | 0 | 1848 | `dt=>{if(WING&&WING.parent!==(P.rig&&P.rig.yaw))WING=null;
  const wingO` |

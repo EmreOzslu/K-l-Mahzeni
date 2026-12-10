@@ -21,12 +21,12 @@ html[lang=en] body:not(.mob) #dlg i::after{content:'click ›'}
 /* 11 · bark balonu hedef kartı/görev paneliyle çakışınca gizli (bekçi sınıfı) */
 #bark10.hid126{opacity:0!important;pointer-events:none}
 /* 13 · az can: mobil üst barı kalınlaşır, sayı kor rengi, yumuşak nabız */
-#pst10.low .hp{height:7px!important}
-#pst10.low .hp b{color:#ff7a5a!important}
-#pst10.low .hp i{animation:pst126 1.2s ease-in-out infinite}
+
+
+
 @keyframes pst126{50%{opacity:.55}}
 /* 14 · masaüstü iksir tuş etiketleri alt kenarda kesilmesin */
-body:not(.mob) #hL span.k{translate:0 -8px}
+
 /* 15 · mobil panel gövdesi ekrana sığar, kaydırılır (alt düğmeler erişilebilir) */
 body.mob #pBody{max-height:calc(100dvh - 52px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
 @media (orientation:portrait){body.mob #pBody{max-height:calc(100dvh / .75 - 70px)!important}} /* V7-23: #panel zoom .75 içinde; dikeyde eski 100dvh-52px ekranın %75ine iniyordu (yatay ayrıca: V7-28) */
@@ -35,7 +35,7 @@ body.mob #pBody{max-height:calc(100dvh - 52px)!important;overflow-y:auto!importa
 #labels .hl126{box-shadow:0 0 0 1px var(--brs1,#B89B6A)!important;opacity:1!important}
 #labels .hl126 span,#labels .hl126 br{display:none!important}
 /* 19 · mobil etkileşim tuşu: 9 px yerine 11 px, kesilmesin (iki satıra kadar) */
-body.mob #ctx{font-size:11px!important;max-width:70vw!important;white-space:normal!important;line-height:1.15!important;text-overflow:clip!important}
+
 /* 24 · panel açıklamaları biraz daha okunur (boy mobilde 11 px, renk açık kahve) */
 #pBody small{color:#bfae8c}
 body.mob #pBody small{font-size:11px!important}
@@ -45,6 +45,6 @@ body.mob #pBody small{font-size:11px!important}
 /* katlı hedef kartı, telefonda sol üstteki çekmece düğmesine (#drwb10, 76–114 px) değmesin */
 body.mob #gl14.kat126{top:calc(var(--st,0px) + 165px)!important}/* kart zoom .75 ile ölçekli: ~124 px */
 /* yatay telefonda diyalog kutusu alt-soldayken etkileşim tuşu onun üstüne binmesin: kutu açıkken tuş yukarı kayar */
-body.mob.land:has(#dlg.on) #ctx{translate:0 -48px}
+
 /* dikey telefonda mesaj akışı sabit olarak görev panelinin (#xqt, ~200–306 px) altında */
-body.port.mob #lootlog{top:calc(var(--st,0px) + 330px)!important;bottom:auto!important}
+

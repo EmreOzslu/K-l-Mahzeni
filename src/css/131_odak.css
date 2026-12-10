@@ -10,7 +10,7 @@ body.km-gez .pfoc:not(:focus-visible){outline-color:var(--brs2,#D4BA8A)}
 #dlg:has(.og131s){padding-right:68px!important;min-height:62px}
 /* #dlg mobilde zoom .75: 44 px dokunma hedefi için 59 css px */
 body.mob #dlg .og131 .og131s{min-width:59px!important;min-height:59px!important}
-body.mob #dlg:has(.og131s){min-height:78px}
+
 #dlg:has(.og131s) i{display:none!important}
-body.mob:not(.land) #dlg:has(.og131s){padding-right:12px!important;min-height:0}
+
 body.mob:not(.land) #dlg .og131:has(.og131s){right:0;bottom:calc(100% + 2px)}

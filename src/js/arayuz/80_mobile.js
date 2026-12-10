@@ -1,7 +1,7 @@
 /* ================= MOBİL RAHATLIK: sade HUD + otomatik kuşanma + 20 parçalı savaş otomasyonu (sadece mobil) ================= */
 const MOB9=()=>document.body.classList.contains('mob');
 /* ---- A) HUD: can/mana küreleri sol kenara, alt bar/flask/çanta kalkar; çanta harita sütununa ---- */
-function mobHud9(){try{const on=MOB9()&&HMODE==='touch';document.body.classList.toggle('mh9',on);if(!on)return;
+function mobHud9(){try{const on=MOB9()&&HMODE==='mob';document.body.classList.toggle('mh9',on);if(!on)return;
  let c=$('#orb9');if(!c){c=document.createElement('div');c.id='orb9';$('#hud').appendChild(c);}
  for(const id of['oH','oM']){const o=$('#'+id);if(o&&o.parentNode!==c)c.appendChild(o);}
  const vh=innerHeight,sz=Math.max(52,Math.min(76,vh*.15))*.8,k=sz/176;c.style.transform=`scale(${k})`;c.style.height=(176*2+30)+'px';const pl=$('#plate');const pb=pl?pl.getBoundingClientRect().bottom:60;c.style.top=Math.round(Math.max(56,pb+8)+vh*.08)+'px';c.style.bottom='auto';document.documentElement.style.setProperty('--xt9',Math.round(Math.max(56,pb+8))+'px');

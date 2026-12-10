@@ -1,0 +1,11 @@
+/* V7-35 · tek sabit HUD (baglayici). Konum/boyut: src/css/99_n141_hudtek.css (body.hud-pc | body.hud-mob). Burada: eski yerlesim yazicilari etkisiz,
+   bildirim rozeti 99zzzzzzzzzzzz_ux26.js'de (1 sn aralikla, yalnizca deger degisince), Ayarlar penceresine kaldirilan duğmelerin kisayolu. */
+{
+ /* eski duzenlerin satir ici konum yazicilari: artik hicbir sey yazmaz (CSS tek kaynak) */
+ layoutMobileHud10=function(){};mobHud9=function(){};layMob98=function(){};sT9=function(){};llFit=function(){};pos135=function(){};
+ try{if(typeof LLOG!=='undefined'&&LLOG)LLOG.style.display='flex';}catch(e){}
+ /* kaldirilan simge duğmeleri (binek, tam ekran, parti, tum paneller) Ayarlar penceresinin basindan erisilir */
+ {const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);const b=(id,tr,en)=>`<button class="btn sm" data-hgq="${id}">${T16(tr,en)}</button>`;
+  return h.replace('<div class="list">','<div class="list">'+`<div class="clw"><div class="row">${T16('Kısayollar','Shortcuts')} ${b('hub','Tüm paneller (B)','All panels (B)')} ${b('bMnt','Binek','Mount')} ${b('bNet','Parti','Party')} ${b('bFs','Tam ekran','Fullscreen')}</div></div>`);};}
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-hgq]');if(!t)return;const id=t.dataset.hgq;try{if(id==='hub'){hubToggle26();}else{const b=$('#'+id);if(b)b.click();}}catch(x){}});
+}
