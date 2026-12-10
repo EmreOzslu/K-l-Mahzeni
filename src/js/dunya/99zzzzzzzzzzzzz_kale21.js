@@ -393,9 +393,9 @@ function well21(z,S,W,Mt,Gl){const cx=K21.cx,cz=K21.cz,M=mats21();
  const em2=new THREE.Mesh(new THREE.RingGeometry(2.2,3.4,24),M.ember);em2.rotation.x=-Math.PI/2;em2.position.set(cx,-5.4,cz);em2.userData.k21=1;z.group.add(em2);
  const lid=new THREE.Mesh(new THREE.CircleGeometry(3.6,24),new THREE.MeshBasicMaterial({color:0x060403}));lid.rotation.x=-Math.PI/2;lid.position.set(cx,-11.8,cz);lid.userData.k21=1;z.group.add(lid);
  z.lights.push({x:cx,y:-.2,z:cz,c:0xff6a20,i:2.8,r:10,fl:1,k21:1});z.emit.push({x:cx,y:-.1,z:cz,k:'smoke',a:0,k21:1});
- /* 6) rıhtım taşları: kuyudan tüm bina kapılarına uzanan geniş ışın yolları */
- for(const b of KB21){const[s,a,c]=b.door;const[x0,y0,x1,y1]=b.r;const dm=(a+c+1)/2,KQ=cor21(b);const tx=KQ?KQ.mx:s==='s'?dm:s==='n'?dm:s==='e'?x1+1:x0,tz=KQ?KQ.mz:s==='s'?y1+1:s==='n'?y0:s==='e'?dm:dm;
-  const dx=tx-cx,dz=tz-cz,L=Math.hypot(dx,dz);const n=Math.floor((L-5.8)/1.25);for(let i=0;i<n;i++){const k=(6.0+i*1.25)/L;S.add(G21.box,cx+dx*k,.014,cz+dz*k,2.3,.028,1.08,i%2?0x7a7068:0x867c72,0,Math.atan2(dx,dz),0,.5);}}}
+ /* 6) kuyudan kapılara giden yollar ayrı geometri değil: kasaba148 zemin ağırlık haritasında yıpranmış taş bandı olarak çizilir */
+
+ }
 /* ---------- yerleştirme ---------- */
 function matchIt21(it,spec){const[k,re]=spec.split(':^');
  if(spec.startsWith('npc:'))return it.kind==='npc'&&it.npc===spec.slice(4);

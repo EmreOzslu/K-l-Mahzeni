@@ -1,3 +1,3 @@
-dal: ccr-57b9febd-rnu63q
+dal: ccr-9c676b5d-kkvw3s
 tarih: 2026-12-10
-modül: src/js/x/151_decal.js
+modül: src/js/x/151_kuyu2.js

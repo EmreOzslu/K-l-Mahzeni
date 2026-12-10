@@ -60,3 +60,30 @@ function split149(s,M){s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<=M
 {const _say=say;say=function(name,lines,col){const M=document.body.classList.contains('mob')?80:120,L=[];for(const l of(lines||[]))for(const p of split149(l,M))L.push(p);return _say.call(this,name,L,col);};}
 /* mahzende diyalog süresi 2,6 sn'ye kesiliyordu: parça kısa olsa da okunacak kadar kalsın */
 {const _dn=dlgNext;dlgNext=function(){const r=_dn.apply(this,arguments);try{if(DLG.on){const p=document.querySelector('#dlg p');const n=p?p.textContent.length:0;DLG.t=Math.max(DLG.t,1.6+n*.05);}}catch(e){}return r;};}
+/* Emre 2026-12-10: portal ışınlanması belli olmuyordu. Döküm sırasında yükselen ışık sütunu + sarmal kıvılcım + nabız halkası ve
+   yükselen uğultu; çıkışta beyaz parlama + vınlama + çan; varışta ters vınlama, halka patlaması ve sönen sütun. Tek mesh, kısa ömür. */
+const TP149={beam:null,geo:null,tex:null,t:0,col:0x3fe0cc,pulse:0,snd:0};
+function tpTex149(){if(TP149.tex)return TP149.tex;const c=document.createElement('canvas');c.width=4;c.height=128;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,128);
+ gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.35,'rgba(255,255,255,.55)');gr.addColorStop(.85,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,.4)');g.fillStyle=gr;g.fillRect(0,0,4,128);
+ TP149.tex=new THREE.CanvasTexture(c);return TP149.tex;}
+function tpBeam149(x,z,col,life,grow){if(!TP149.geo)TP149.geo=new THREE.CylinderGeometry(.62,.85,7,24,1,true);
+ const m=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,alphaMap:tpTex149(),blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});
+ const b=new THREE.Mesh(TP149.geo,m);b.position.set(x,3.5,z);b.renderOrder=998;
+ return addFx(b,life,(o,k)=>{const a=grow?Math.min(1,k*1.6)*.7:(1-k)*.85;o.material.opacity=a;o.scale.set(grow?1-k*.35:1+k*.6,1,grow?1-k*.35:1+k*.6);o.rotation.y+=.04;});}
+function tpSnd149(kind){try{if(typeof auInit==='function')auInit();if(!AU.ctx||SET.sfx===false)return;
+ if(kind==='cast'){nz(2.4,260,.09,4,2600,'bandpass');tone(98,2.4,'sine',.07,196);tone(147,2.4,'triangle',.035,294,0,true);for(let i=0;i<5;i++)tone(880*Math.pow(1.122,i),.5,'sine',.035,0,.35+i*.42,true);}
+ else if(kind==='go'){nz(.55,3200,.22,1.2,180,'bandpass');tone(64,.6,'sine',.28,36);tone(1320,1.1,'triangle',.09,1760,.05,true);tone(1980,.9,'sine',.05,0,.12,true);}
+ else{nz(.5,220,.18,1.2,2600,'bandpass');tone(523,1.2,'sine',.06,0,.05,true);tone(784,1.2,'sine',.045,0,.15,true);}}catch(e){}}
+{const _tp=townPortal;townPortal=function(){const a=P.tpCast||0,b=P.tpBack||0;const r=_tp.apply(this,arguments);
+  if((P.tpCast>0&&!a)||(P.tpBack>0&&!b)){TP149.col=P.tpBack>0?0xffa040:0x3fe0cc;TP149.t=2.5;TP149.pulse=0;TP149.beam=tpBeam149(P.x,P.z,TP149.col,2.5,1);tpSnd149('cast');}
+  else if(!(P.tpCast>0)&&!(P.tpBack>0)&&TP149.beam){TP149.beam.visible=false;TP149.beam=null;TP149.t=0;}return r;};}
+XTICK.push(dt=>{if(!TP149.t)return;const on=P.tpCast>0||P.tpBack>0;if(!on){if(TP149.beam){TP149.beam.visible=false;TP149.beam=null;}TP149.t=0;return;}
+ dt=dt||.016;TP149.t=Math.max(0,TP149.t-dt);const k=1-TP149.t/2.5,C=new THREE.Color(TP149.col),c=[C.r,C.g,C.b],w=[1,1,1];
+ if(TP149.beam)TP149.beam.position.set(P.x,3.5,P.z);
+ for(let i=0;i<2+(k*3|0);i++){const a=performance.now()*.006+i*2.1,r=.75-k*.35;PA.emit(P.x+Math.cos(a)*r,.15,P.z+Math.sin(a)*r,-Math.sin(a)*.9,2.2+k*2.5,Math.cos(a)*.9,.9,.09+k*.05,Math.random()<.3?w:c,-.5,1.5,0);}
+ TP149.pulse-=dt;if(TP149.pulse<=0){TP149.pulse=.5-k*.3;ringFx(P.x,P.z,TP149.col,1.4,.4,.45,.07,.8);}});
+function tpArrive149(col){try{const x=P.x,z=P.z,C=new THREE.Color(col),c=[C.r,C.g,C.b];tpBeam149(x,z,col,1.1,0);ringFx(x,z,col,.3,3.2,.7,.07,.9);ringFx(x,z,0xffffff,.2,1.8,.45,.09,.7);
+ flashFx(x,1.1,z,0xffffff,1.6,.3);sparks(x,1,z,[c,[1,1,1]],36,6,.7,.12,2);tpSnd149('in');}catch(e){}}
+for(const fn of['goTown','returnToDungeon']){const _f=window[fn];if(typeof _f!=='function')continue;window[fn]=function(){const from=Z,col=fn==='goTown'?0x3fe0cc:0xffa040;
+  try{if(TP149.beam){TP149.beam.visible=false;TP149.beam=null;}TP149.t=0;flashFx(P.x,1.1,P.z,0xffffff,2,.25);tpSnd149('go');}catch(e){}
+  const r=_f.apply(this,arguments);if(Z!==from)setTimeout(()=>tpArrive149(col),60);return r;};}

@@ -13,3 +13,5 @@
 {const _di=drwItems10;drwItems10=function(){const a=_di.apply(this,arguments),c=id=>()=>{const b=document.getElementById(id);if(b)b.click();};a.unshift(['▦',T16('Tüm paneller','All panels'),()=>{try{hubToggle26();}catch(e){}}]);a.push(['♞',T16('Binek','Mount'),c('bMnt')],['⤢',T16('Tam ekran','Fullscreen'),c('bFs')]);return a;};}
 /* Emre 2026-12-10: sağ üst başlıkta isim/rakip yazmasın (ad solda portrede zaten var) */
 {const _ml=ml18;ml18=function(){const s=_ml.apply(this,arguments);return /class="r18"/.test(s||'')?'':s;};}
+/* Emre 2026-12-10: karakterden hedefe giden nokta izi (ışık izi) kalktı, yalnız yön oku kalır */
+try{Object.defineProperty(AR15,'trail',{get(){return 0;},set(v){},configurable:true});}catch(e){}
