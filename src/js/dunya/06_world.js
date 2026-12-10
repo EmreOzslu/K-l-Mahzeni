@@ -119,8 +119,8 @@ function decorate(z){
   if(r.pool){const lq=ACTS[z.act].liquid;const pw=r.pool.round?5:r.w-3.6,ph=r.pool.round?5:r.h-3.6;
    const mat=lq==='lava'?new THREE.MeshBasicMaterial({map:TEX.lava.clone(),color:0xffffff}):new THREE.MeshStandardMaterial({map:TEX.water.clone(),color:0x2f7470,transparent:true,opacity:.88,roughness:.12,metalness:.45,emissive:0x041a1a});
    mat.map.needsUpdate=true;mat.map.wrapS=mat.map.wrapT=THREE.RepeatWrapping;mat.map.repeat.set(pw/3,ph/3);
-   const pl=new THREE.Mesh(FXG.plane,mat);pl.rotation.x=-Math.PI/2;pl.position.set(r.pool.x,lq==='lava'?-.28:-.2,r.pool.z);pl.scale.set(pw,ph,1);z.group.add(pl);z.anim.push({t:'liquid',o:mat.map,s:lq==='lava'?.03:.05});
-   const dk=new THREE.Mesh(FXG.plane,new THREE.MeshBasicMaterial({color:lq==='lava'?0x300800:0x020606}));dk.rotation.x=-Math.PI/2;dk.position.set(r.pool.x,-.6,r.pool.z);dk.scale.set(pw,ph,1);z.group.add(dk);
+   const pl=new THREE.Mesh(r.pool.round?disc148():FXG.plane,mat);pl.rotation.x=-Math.PI/2;pl.position.set(r.pool.x,lq==='lava'?-.28:-.2,r.pool.z);pl.scale.set(pw,ph,1);z.group.add(pl);z.anim.push({t:'liquid',o:mat.map,s:lq==='lava'?.03:.05});
+   const dk=new THREE.Mesh(r.pool.round?disc148():FXG.plane,new THREE.MeshBasicMaterial({color:lq==='lava'?0x300800:0x020606}));dk.rotation.x=-Math.PI/2;dk.position.set(r.pool.x,-.6,r.pool.z);dk.scale.set(pw,ph,1);z.group.add(dk);
    if(lq==='lava'){z.lights.push({x:r.pool.x,y:.6,z:r.pool.z,c:0xff5a10,i:2.6,r:9,fl:1});z.emit.push({x:r.pool.x,y:-.2,z:r.pool.z,k:'lava',w:pw/2,h:ph/2,a:0});}
    else z.emit.push({x:r.pool.x,y:-.1,z:r.pool.z,k:'mist',w:pw/2,h:ph/2,a:0});}
  });
