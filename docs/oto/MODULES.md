@@ -163,7 +163,7 @@
 | `99w_cls10.js` | Alfa 1.1 · Sınıflar: Kül Rahibesi → Kül Mızrakçısı (mızrak), Zincir Bekçisi'ne özgü zincirli gürz seti, yeni sınıf Ayna Dansçısı (çift hilal bıçak). | 12 |
 | `99x_bal11.js` | Alfa 1.1 · Denge: ilk 30 seviyede yetersizlik hissi; 15. kata kadar mahzen temposu yarı; 25. kata kadar eşya düşüşü yarı; | 3 |
 | `99y_nav11.js` | Alfa 1.1 · Yön bulma: mahzen girişi (kalede Geçit Taşı, zindanda çıkış portalı) uzaktan görünen ışık sütunu + mini haritada nabız atan işaret ve kenar oku; | 5 |
-| `99yk_kasaba148.js` | KASABA148 · Kül Kalesi malzeme çeşitliliği: (1) 17 dış ev: tohumlu 6 duvar + 4 çatı + üst kat (cumba) + taş taban/köşe taşı, (2) 6 ana bina: koyu taş taban, köşe taşları, üst kat kaplaması, iç zemin dokusu, (3) zemin: meydan arnavut kaldırımı, kuyu döşemesi, bina önleri/avlular, dış mahalle toprak-kül, kenarlarda ağır kenar geçişi. | 17 |
+| `99yk_kasaba148.js` | KASABA148 · Kül Kalesi malzeme çeşitliliği: (1) 17 dış ev: tohumlu 6 duvar + 4 çatı + üst kat (cumba) + taş taban/köşe taşı, (2) 6 ana bina: koyu taş taban, köşe taşları, üst kat kaplaması, iç zemin dokusu, (3) zemin: meydan arnavut kaldırımı, kuyu döşemesi, bina önleri/avlular, dış mahalle toprak-kül, kenarlarda ağır kenar geçişi. | 20 |
 | `99z_boss11.js` | Alfa 1.1 · Destansı patron savaşları: sinematik giriş (sinema bantları, ağır çekim, isim kartı), 3–4 faz, faz geçişinde şok halkaları, | 2 |
 | `99zz_econ11.js` | Alfa 1.1 · Para deflasyonu %99: iç ekonomi (gelir/gider oranları, denge) aynen korunur, oyuncunun gördüğü her altın miktarı 100'e bölünür. | 2 |
 | `99zz_items11.js` | Alfa 1.1 · Eşya çeşitliliği ×4: her taban eşyanın 3 üst kademe türevi (Kadim / Kararmış / Külden Dövülme) ve her benzersizin 3 "yankı" türevi | 1 |
@@ -356,5 +356,5 @@
 | `x/144_npcyaw.js` | V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. | 0 |
 | `x/145_sehir.js` | x145 · Şehir Dengesi, Asker Kafesçi Devriyesi, NPC Çakışma Engeli & FPS Optimizasyonu | 13 |
 | `x/146_kuyu.js` | x146 · Sağ Kenar İkon Etkileşim Düğmesi (#ctx) & Mahzen Savaş-Kesmez İnce Paneller | 10 |
-| `x/149_npccol.js` | x149 · Kasabada içinden geçme yok (Emre 2026-12-10): (1) oyuncu kasaba NPC'lerinin içinden geçmez (yumuşak itme); | 6 |
+| `x/149_npccol.js` | x149 · Kasabada içinden geçme yok (Emre 2026-12-10): (1) oyuncu kasaba NPC'lerinin içinden geçmez (yumuşak itme); | 8 |
 | `x/150_karakter.js` | x150 · V7-12 karakter yaratma: tek sabit kamera (tam boy, hafif 3/4), serbest alana göre ortalanır; ekran kapanınca önizleme rig'i serbest | 1 |

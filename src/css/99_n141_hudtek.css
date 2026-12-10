@@ -247,3 +247,10 @@ html body.hud-mob #lootlog{top:calc((var(--t-st) + var(--t-mt) + var(--t-mm) + 4
 body.hud-mob #s1{--dx:-1.25;--dy:.57}
 body.hud-mob #s2{--dx:-.63;--dy:1.23}
 body.hud-mob #s3{--dx:.1;--dy:1.38}
+/* Emre 2026-12-10: "YENİ AÇILDI" kartı %60 küçük (bağımsız scale: giriş animasyonunun transform'u bozulmaz) */
+#gate27{zoom:.5;width:max-content}
+/* diyalog: bölünmüş satırlar tam görünsün, kesilmesin */
+body:is(.hud-pc,.hud-mob) #dlg p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+/* mahzen ince diyalog şeridi: tek satırda kesiliyordu; en çok 2 satır, tam metin */
+html body #dlg.thin146{max-height:none!important;flex-wrap:wrap!important;overflow:visible!important}
+html body #dlg.thin146 p{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;margin:0!important;font-size:13px!important;line-height:1.3!important}
