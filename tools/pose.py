@@ -13,6 +13,10 @@ a=[x for x in sys.argv[1:] if x!='--dun']; out='qa_out/pose'; act=None
 dun='--dun' in sys.argv[1:]
 if dun: sys.argv.remove('--dun')
 if '--out' in a: i=a.index('--out'); out=a[i+1]; del a[i:i+2]
+angs=[('a0',0),('a90',1.5708),('a180',3.1416),('a270',-1.5708)]; walk=False
+if '--walk' in a: a.remove('--walk'); walk=True
+if '--ang' in a:  # ör. --ang on:0,q:40,yan:90 (derece; 0 = karakterin yüzü kameraya, 40 = 3/4)
+    i=a.index('--ang'); angs=[(x.split(':')[0],float(x.split(':')[1])*3.14159265/180) for x in a[i+1].split(',')]; del a[i:i+2]
 if '--act' in a: i=a.index('--act'); act=a[i+1]; del a[i:i+2]
 cls=a[0] if a else 'sovalye'; wpns=a[1:] or [None]
 os.makedirs(out,exist_ok=True)
@@ -36,19 +40,21 @@ async def main():
             await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(6000); await ev(clean)
             await ev("(()=>{for(const e of Z.enemies){if(e.mesh)e.mesh.visible=false;if(e.rig&&e.rig.root)e.rig.root.visible=false;}Z.enemies.length=0;P.hp=P.maxHp=1e9;return 1})()")
         if os.environ.get('KM_CB'): await ev("(()=>{GRIP15.force=%s;return 1})()"%os.environ['KM_CB'])
-        await ev(CAM); await pg.wait_for_timeout(600)
+        await ev(CAM); await ev("(()=>{P.face=0;const _a=animRig;animRig=function(r,dt,s){if(window.__walk&&P.rig===r){s.spd=2.4;}return _a.apply(this,arguments)};return 1})()"); await pg.wait_for_timeout(600)
+        if os.environ.get('KM_EV'): print('ev',await ev(os.environ['KM_EV']))
         for w in wpns:
             if w: await ev("(()=>{setWeapon(P.rig,'%s');return 1})()"%w)
             if os.environ.get('KM_HL'): await ev("(()=>{const mm=new THREE.MeshBasicMaterial({color:0xff00ff});P.rig.weapon.traverse(o=>{if(o.isMesh)o.material=mm});return 1})()")
-            for mode in (['idle']+(['act'] if act else [])):
-                for nm,ang in (('a0',0),('a90',1.5708),('a180',3.1416),('a270',-1.5708)):
+            for mode in (['idle']+(['walk'] if walk else [])+(['act'] if act else [])):
+                for nm,ang in angs:
                     js="(()=>{window.__camA=%f;"%ang
+                    if mode=='walk': js+="window.__walk=1;"
                     if mode=='act':
                         an,tt=(act.split('@')+['.45'])[:2]
                         js+="P.act='%s';P.actDur=.6;P.actT=.6*%s;P.actStamp=(P.actStamp||0)+1;window.__frz=setInterval(()=>{P.act='%s';P.actT=.6*%s},5);"%(an,tt,an,tt)
                     js+="return 1})()"
                     await ev(js); await pg.wait_for_timeout(900)
                     await pg.screenshot(path=f'{out}/{cls}_{w or "std"}_{mode}_{nm}.png');print(nm,await ev('(()=>{const a=new THREE.Vector3(),b=new THREE.Vector3();P.rig.handL.getWorldPosition(a);P.rig.handR.getWorldPosition(b);P.rig.chest.worldToLocal(a);P.rig.chest.worldToLocal(b);return a.distanceTo(b).toFixed(3)+" L"+a.toArray().map(v=>v.toFixed(2))+" R"+b.toArray().map(v=>v.toFixed(2))})()'))
-                    await ev("(()=>{clearInterval(window.__frz);P.act=null;return 1})()")
+                    await ev("(()=>{clearInterval(window.__frz);P.act=null;window.__walk=0;return 1})()")
         print('ok', out, errs[:3]); await b.close()
 asyncio.run(main())
