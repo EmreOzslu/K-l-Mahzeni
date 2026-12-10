@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-343 fonksiyon sarılıyor, toplam 1236 sarmalayıcı.
+343 fonksiyon sarılıyor, toplam 1237 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -159,6 +159,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `dprBase10` | 69_fps.js | 3 | 99zzz_rk17 → 31_net → 138_kilit |
 | `modal` | 16_fun.js | 3 | 99zzzz_set14 → 68_katman → 127_odak |
 | `mesh35` | 99zzzzzzz_dus35.js | 3 | 99zzzzzzz_dus35 → 35_town → 40_dyz |
+| `drwItems10` | 99n_drawer10.js | 3 | 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzzz_ux26 → 141_hudtek |
 | `hubOpen26` | 99zzzzzzzzzzzz_ux26.js | 3 | 99zzzzzzzzzzzzzz_gate27 → 42_yuks → 61_defter |
 | `heroBuild` | 23_hero.js | 3 | 35_gear → 36_zirh → 38_suslem |
 | `rig29` | 29_halk.js | 3 | 35_town → 95_studyo → 99_beden |
@@ -199,7 +200,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `pasHTML` | 09_ui.js | 2 | 99zzzzzz_yol18 → 43_bolum |
 | `yolCard18` | 99zzzzzz_yol18.js | 2 | 99zzzzzz_yolk20 → 112_yolipucu |
 | `yolInfo18` | 99zzzzzz_yol18.js | 2 | 99zzzzzz_yolk20 → 112_yolipucu |
-| `drwItems10` | 99n_drawer10.js | 2 | 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzzz_ux26 |
 | `barkLine10` | 98_town10.js | 2 | 28_soz → 29_halk |
 | `tlBuild10` | 98_town10.js | 2 | 29_halk → 145_sehir |
 | `tlStep10` | 98_town10.js | 2 | 29_halk → 35_town |

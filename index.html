@@ -3367,6 +3367,36 @@ body.hud-mob #joy i{background:radial-gradient(circle at 40% 32%,#5a4f44,#241d17
 /* etkilesim hapi: barin ustunde ortali; dikeyde kumenin ustunde */
 body.hud-mob #ctx{bottom:calc(var(--t-sb) + 8px + 46px + 12px)!important}
 @media (max-aspect-ratio:1/1){body.hud-mob #ctx{bottom:calc(var(--t-sb) + 22px + var(--t-lift) + 3.1*var(--t-D))!important}}
+/* V7-35c · mobil: %30 kucuk, %70 opak, joystick yalniz dokununca, kume referans dizilimi, ayar yerine kucuk cekmece (Emre 2026-12-10) */
+body.hud-mob{--t-mm:clamp(54px,15.4vmin,70px);--t-D:clamp(54px,calc((100vh - var(--t-st) - var(--t-mt) - var(--t-mm) - 30px)/2.93*.7),66px);--t-f:31px;--t-cx:calc(var(--t-sr) + 16px + var(--t-D)*.62);--t-cy:calc(var(--t-sb) + 14px + var(--t-lift) + var(--t-D)*.62)}
+@media (max-aspect-ratio:1/1){body.hud-mob{--t-mm:clamp(59px,17vw,77px);--t-D:clamp(54px,calc((100vw - 150px)/3*.7),67px)}}
+body.hud-mob .hs{--k:.6}
+body.hud-mob #s0{--k:1}
+body.hud-mob #s4{--dx:-.99;--dy:-.3}
+body.hud-mob #s1{--dx:-.96;--dy:.5}
+body.hud-mob #s2{--dx:-.42;--dy:1.05}
+body.hud-mob #s3{--dx:.33;--dy:1.1}
+body.hud-mob #sR{--dx:-1.8;--dy:-.32;--k:.6}
+body.hud-mob #sT{--dx:.33;--dy:1.9;--k:.55}
+body.hud-mob #slots .hs.empty{opacity:.45!important}
+body.hud-mob #sR .hg-lab{font-size:9px}
+body.hud-mob #joyb{display:none!important}
+body.hud-mob #joy{opacity:.7}
+body.hud-mob #hgm{transform:translateX(-50%) scale(.7);transform-origin:50% 100%}
+body.hud-mob #f0{left:calc(50% - var(--t-mbw)*.35 - var(--t-f) - 6px)!important}
+body.hud-mob #f1{left:calc(50% + var(--t-mbw)*.35 + 6px)!important;right:auto!important}
+body.hud-mob :is(#plate,#ml17){zoom:.7}
+body.hud-mob :is(#kmver,#pxy){font-size:9px!important}body.hud-mob #lootlog{font-size:9px}
+body.hud-mob :is(#slots .hs,#f0,#f1,#hgm,#plate,#mmw,#ml17,#pxy,#kmver,#drwb10){opacity:.7}
+body.hud-mob #slots .hs.empty{opacity:.32!important}
+body.hud-mob #bSet{display:none!important}
+html body.hud-mob #drwb10#drwb10{display:grid!important;place-items:center;position:fixed!important;top:calc(var(--t-st) + var(--t-mt) + var(--t-mm)/2 - 15px)!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 8px)!important;left:auto!important;bottom:auto!important;width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;font-size:15px!important;line-height:1!important;color:var(--brs2)!important;background:radial-gradient(circle at 50% 38%,#3a302a,#171412 75%)!important;box-shadow:0 0 0 1.5px var(--brs0),0 0 0 2.5px #0b0908!important;border:0!important;z-index:7;transform:none!important}
+body.hud-mob #drwb10 svg{width:16px!important;height:16px!important}
+body.hud-mob #drw10{left:auto!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 8px)!important;top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 24px)!important;max-height:calc(100vh - var(--t-mm) - 80px);overflow-y:auto;z-index:30}
+body.hud-mob:not(.joy01) #joy{opacity:0!important}
+html body.hud-mob #touch::before{display:none!important}
+html body.hud-mob #kmver{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 22px)!important;right:calc(var(--t-sr) + var(--t-m))!important}
+@media (max-aspect-ratio:1/1){html body.hud-mob #kmver{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 36px)!important}}
 
 /* Mobil yazı ölçeği: body.mob altında px yazı boyutları %70 (alt sınır 9 px). Üretildi: stil kurallarından tools-dışı betikle; yeni mobil font kuralı eklerken burayı da güncelle. Dokunma hedefi boyutları değişmez. */
 html body.mob .orb b{font-size:9.1px}
@@ -32888,6 +32918,8 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   return h.replace('<div class="list">','<div class="list">'+`<div class="clw"><div class="row">${T16('Kısayollar','Shortcuts')} ${b('hub','Tüm paneller (B)','All panels (B)')} ${b('bMnt','Binek','Mount')} ${b('bNet','Parti','Party')} ${b('bFs','Tam ekran','Fullscreen')}</div></div>`);};}
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-hgq]');if(!t)return;const id=t.dataset.hgq;try{if(id==='hub'){hubToggle26();}else{const b=$('#'+id);if(b)b.click();}}catch(x){}});
 }
+/* V7-35c · mobil cekmece: tum panellere erisim (Ayarlar dugmesinin yerine) */
+{const _di=drwItems10;drwItems10=function(){const a=_di.apply(this,arguments),c=id=>()=>{const b=document.getElementById(id);if(b)b.click();};a.unshift(['▦',T16('Tüm paneller','All panels'),()=>{try{hubToggle26();}catch(e){}}]);a.push(['♞',T16('Binek','Mount'),c('bMnt')],['⤢',T16('Tam ekran','Fullscreen'),c('bFs')]);return a;};}
 
 /* V7-39 · Merkez-üst bildirim kuyruğu: .tst5 .ph5 .ach5 #w1title aynı anda en çok 1; bekleyen ≤3, aynı anahtar birleşir, taşarsa en az önemli düşer. Kare başına iş yok (yalnız setTimeout). */
 const Q142={A:null,q:[],tm:0};

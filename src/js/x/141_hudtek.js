@@ -9,3 +9,5 @@
   return h.replace('<div class="list">','<div class="list">'+`<div class="clw"><div class="row">${T16('Kısayollar','Shortcuts')} ${b('hub','Tüm paneller (B)','All panels (B)')} ${b('bMnt','Binek','Mount')} ${b('bNet','Parti','Party')} ${b('bFs','Tam ekran','Fullscreen')}</div></div>`);};}
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-hgq]');if(!t)return;const id=t.dataset.hgq;try{if(id==='hub'){hubToggle26();}else{const b=$('#'+id);if(b)b.click();}}catch(x){}});
 }
+/* V7-35c · mobil cekmece: tum panellere erisim (Ayarlar dugmesinin yerine) */
+{const _di=drwItems10;drwItems10=function(){const a=_di.apply(this,arguments),c=id=>()=>{const b=document.getElementById(id);if(b)b.click();};a.unshift(['▦',T16('Tüm paneller','All panels'),()=>{try{hubToggle26();}catch(e){}}]);a.push(['♞',T16('Binek','Mount'),c('bMnt')],['⤢',T16('Tam ekran','Fullscreen'),c('bFs')]);return a;};}
