@@ -586,11 +586,17 @@ function houseRoofs21(z){if(!z||z.hr21)return;z.hr21=1;const M=mats21(),S=new Ba
   i++;}
  S.build(M.stone,z.group);W.build(M.wood,z.group);G.build(M.glow,z.group);}
 /* ---------- minimap: bina içleri renk koduyla hafif boyanır ---------- */
+/* Emre 2026-12-10: minimapte bina tabanı, binanın kendisi gibi kuyuya bakan köşesi pahlı çizilir */
+function poly21(b,ins,ox,oy,s){const[x0,y0,x1,y1]=b.r,X0=x0+ins,Z0=y0+ins,X1=x1+1-ins,Z1=y1+1-ins,K=cor21(b);const pt=[[X0,Z0],[X1,Z0],[X1,Z1],[X0,Z1]];
+ mmc.beginPath();if(!K){pt.forEach((p,i)=>i?mmc.lineTo(ox+p[0]*s,oy+p[1]*s):mmc.moveTo(ox+p[0]*s,oy+p[1]*s));mmc.closePath();return;}
+ const CX=K.sx>0?X1:X0,CZ=K.sz>0?Z1:Z0,c=K.m+.5-ins*.4;let f=1;for(const p of pt){if(p[0]===CX&&p[1]===CZ){const a=[CX,CZ-K.sz*c],q=[CX-K.sx*c,CZ];
+   for(const r of(p[0]===X1&&p[1]===Z0)||(p[0]===X0&&p[1]===Z1)?[q,a]:[a,q]){f?mmc.moveTo(ox+r[0]*s,oy+r[1]*s):mmc.lineTo(ox+r[0]*s,oy+r[1]*s);f=0;}}
+  else{f?mmc.moveTo(ox+p[0]*s,oy+p[1]*s):mmc.lineTo(ox+p[0]*s,oy+p[1]*s);f=0;}}mmc.closePath();}
 {const _dm=drawMap;drawMap=function(){const r=_dm.apply(this,arguments);try{if(!K21.on||Z!==TOWN||!Z.k21||typeof mmc==='undefined')return r;
   const s=Math.min(200/30,4.2)*(cam.zoom>1.1?.8:1),ox=100-P.x*s,oy=100-P.z*s;mmc.save();
   /* renk kodu %60 opaklıkla (dolgu dizgesi bina başına bir kez kurulur) */
   for(const b of KB21){const[x0,y0,x1,y1]=b.r;if(b.mm60==null){C21.setHex(b.col);b.mm60=`rgba(${C21.r*255|0},${C21.g*255|0},${C21.b*255|0},.6)`;}mmc.fillStyle=b.mm60;
-   mmc.fillRect(ox+(x0+1)*s,oy+(y0+1)*s,(x1-x0-1)*s,(y1-y0-1)*s);}
-  for(const b of KB21){const[x0,y0,x1,y1]=b.r;C21.setHex(b.col);mmc.strokeStyle=`rgba(${C21.r*255|0},${C21.g*255|0},${C21.b*255|0},.85)`;mmc.lineWidth=1.2;mmc.strokeRect(ox+x0*s+.5,oy+y0*s+.5,(x1-x0+1)*s-1,(y1-y0+1)*s-1);}
+   poly21(b,1,ox,oy,s);mmc.fill();}
+  for(const b of KB21){const[x0,y0,x1,y1]=b.r;C21.setHex(b.col);mmc.strokeStyle=`rgba(${C21.r*255|0},${C21.g*255|0},${C21.b*255|0},.85)`;mmc.lineWidth=1.2;poly21(b,0,ox,oy,s);mmc.stroke();}
   mmc.restore();}catch(_){}return r;};}
 try{if(TOWN&&TOWN.k21rb){sea21(TOWN);houseRoofs21(TOWN);}}catch(e){console.warn('kale21 sea/roof',e);}
