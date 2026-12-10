@@ -3,7 +3,7 @@
    2) Mahzene girildiğinde (body.dun60) kapı seçimi, diyalog ve bildirimler savaşı kesmez; çok ince üst şerit olur. */
 const KUY146={
  lastKey:'',shown:false,doorT:0,doorEl:null,doorPick:null,
- obs:['mmw','xqt','lootlog','ntm10','fcard5','rpb10','xact','drwb10','s0','s1','s2','s3','s4','sR','sT','mpot','mpot2','ofk5','hR','bMenu26','slots']
+ obs:['mmw','bSet','kmver','info','lootlog','ntm10','fcard5','rpb10','xact','s0','s1','s2','s3','s4','sR','sT','f0','f1','hgm','bInv','bSk','bPas','slots']
 };
 
 /* ---------- 1) Sağ kenar ikon #ctx (saf satır içi SVG, emoji yok) ---------- */

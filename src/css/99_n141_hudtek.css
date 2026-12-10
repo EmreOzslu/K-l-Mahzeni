@@ -2,9 +2,9 @@
    Referans: docs/tasarim/png/hud_ref_pc.jpg, hud_ref_mobil.jpg. Gorunus: 140_hudgorsel.css. Konum/boyut yalniz burada; JS konum yazmaz. */
 body.hud-pc,body.hud-mob{--t-m:10px;--t-sl:var(--sl,0px);--t-sr:var(--sr,0px);--t-st:var(--st,0px);--t-sb:var(--sb,0px)}
 body.hud-pc{--t-d:clamp(88px,7.3vw,140px);--t-f:clamp(44px,2.8vw,56px);--t-sk:clamp(44px,3.5vw,64px);--t-mm:clamp(150px,13vw,240px);--hudH:calc(var(--t-d) + 24px);--t-mt:28px}
-body.hud-mob{--t-D:clamp(78px,21vmin,96px);--t-mm:clamp(84px,24vmin,110px);--t-f:44px;--t-lift:0px;--t-mbw:clamp(150px,28vw,260px);--hudH:62px;--t-mt:28px;
- --t-cx:calc(var(--t-sr) + 8px + var(--t-D)/2);--t-cy:calc(var(--t-sb) + 8px + var(--t-lift) + var(--t-D)/2)}
-@media (max-aspect-ratio:1/1){body.hud-mob{--t-mt:48px;--t-lift:66px;--t-mbw:calc(100vw - 2*(var(--t-m) + var(--t-f) + 8px) - var(--t-sl) - var(--t-sr))}}
+body.hud-mob{--t-mm:clamp(76px,22vmin,100px);--t-D:clamp(72px,calc((100vh - var(--t-st) - var(--t-mt) - var(--t-mm) - 30px)/2.93),94px);--t-f:44px;--t-lift:0px;--t-mbw:clamp(130px,19vw,260px);--hudH:62px;--t-mt:28px;
+ --t-cx:calc(var(--t-sr) + 20px + var(--t-D)/2);--t-cy:calc(var(--t-sb) + 22px + var(--t-lift) + var(--t-D)/2)}
+@media (max-aspect-ratio:1/1){body.hud-mob{--t-mt:48px;--t-lift:66px;--t-mm:clamp(84px,24vw,110px);--t-D:clamp(72px,calc((100vw - 150px)/3),96px);--t-mbw:calc(100vw - 2*(var(--t-m) + var(--t-f) + 8px) - var(--t-sl) - var(--t-sr))}}
 
 /* ---- eski/rakip ogeler: tek gorunum kuralı (islevleri Ayarlar penceresi ve tuslarla erisilir) ---- */
 body:is(.hud-pc,.hud-mob) :is(#drwb10,#bAuto9,#oh10,#bInv9,#pst10,#mpot,#mpot2,#ofk5,#tl77,#xqt,#ilk128,#xhud2,#xpb,#hgx,#orb9,#tpc9,#msgs,#styl,#sty5,#s1btn,#qk6,#qkb6,#dps10,#harc10,#hL>.fk.x){display:none!important}
@@ -27,7 +27,7 @@ body:is(.hud-pc,.hud-mob) #mmc{position:absolute!important;inset:0!important;lef
 body:is(.hud-pc,.hud-mob) #mmw>img{display:none!important}
 body:is(.hud-pc,.hud-mob) #info{position:absolute!important;right:2px!important;left:auto!important;top:calc(100% + 8px)!important;white-space:nowrap;font:700 13px/18px Cinzel,serif!important;color:var(--brs2)!important;text-align:right}
 body:is(.hud-pc,.hud-mob) #info #fps:empty{display:none}
-body:is(.hud-pc,.hud-mob) #bSet{position:fixed!important;left:auto!important;bottom:auto!important;top:calc(var(--t-st) + var(--t-mt) + 8px)!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px)!important;width:46px!important;height:46px!important;z-index:6;color:var(--brs2)}
+body:is(.hud-pc,.hud-mob) #bSet{position:absolute!important;left:auto!important;bottom:auto!important;top:calc(10% + 12px)!important;right:calc(100% + 10px)!important;width:46px!important;height:46px!important;z-index:6;color:var(--brs2)}
 body:is(.hud-pc,.hud-mob) #bSet::before{inset:0!important;transform:none!important;border-radius:3px;background:linear-gradient(#24201C,#171412)!important;box-shadow:inset 0 0 0 1px #0b0908,0 0 0 1px var(--brs0)!important}
 body:is(.hud-pc,.hud-mob) #bSet svg{width:24px!important;height:24px!important;filter:none!important}
 body:is(.hud-pc,.hud-mob) #bSet .bdg{position:absolute;top:-7px;right:-7px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;font:700 11px/16px Inter,sans-serif;text-align:center;color:#EDE3D4;background:var(--hg-red);border:1px solid #0b0908;pointer-events:none}
@@ -103,7 +103,7 @@ body.hud-mob :is(#f0,#f1)>i{position:absolute;inset:1px;background:rgba(8,6,5,.7
 body.hud-mob :is(#f0,#f1)>b{position:absolute!important;left:auto!important;right:3px!important;bottom:1px!important;top:auto!important;font:700 12px/1 Inter,sans-serif!important;color:#EDE3D4;text-shadow:0 1px 2px #000}
 body.hud-mob :is(#f0,#f1).out{filter:grayscale(.8) brightness(.7)}
 /* sag alt: dairesel kume. Merkez = ana saldiri; konumlar D birimi (referans: hud_ref_mobil.jpg) */
-body.hud-mob .hs{--k:.62;--dx:0;--dy:0;--hg-lv:0}
+body.hud-mob .hs{--k:.66;--dx:0;--dy:0;--hg-lv:0}
 body.hud-mob #slots .hs{position:fixed!important;left:auto!important;top:auto!important;z-index:4;--hg-d:calc(var(--t-D)*var(--k));width:var(--hg-d)!important;height:var(--hg-d)!important;right:calc(var(--t-cx) - var(--dx)*var(--t-D) - var(--hg-d)/2)!important;bottom:calc(var(--t-cy) + var(--dy)*var(--t-D) - var(--hg-d)/2)!important;border-radius:50%!important;background:none!important;box-shadow:0 0 0 3px var(--rc),0 0 0 4px #0b0908,inset 0 0 12px rgba(0,0,0,.8)!important}
 body.hud-mob #slots .hs::before{display:none!important}
 body.hud-mob #slots .hs .ic{inset:0!important;border-radius:50%!important;overflow:hidden}
@@ -112,19 +112,22 @@ body.hud-mob #slots .hs .ic svg{width:100%!important;height:100%!important;trans
 body.hud-mob #slots .hs .ct{z-index:3}
 body.hud-mob #slots .hs:not(#s0):not(#sR):not(#sT) .ic{background:radial-gradient(circle at 50% 38%,#4a3d36,var(--rd))!important}
 body.hud-mob #s0{--k:1;--dx:0;--dy:0;--rc:#7F2923}
-body.hud-mob #s1{--dx:-1;--dy:-.05}
-body.hud-mob #s2{--dx:-.98;--dy:.62}
-body.hud-mob #s3{--dx:-.43;--dy:.98}
-body.hud-mob #s4{--dx:.18;--dy:1.04}
-body.hud-mob #sR{contain:none!important;--k:.58;--dx:-1.82;--dy:.06;--rc:#6E7F8C;overflow:visible!important}
-body.hud-mob #sT{--k:.58;--dx:.2;--dy:1.86;--rc:#9FB4C4}
+body.hud-mob #s1{--dx:-1.4;--dy:0}
+body.hud-mob #s2{--dx:-1.187;--dy:.742}
+body.hud-mob #s3{--dx:-.433;--dy:1.332}
+body.hud-mob #s4{--dx:.339;--dy:1.358}
+body.hud-mob #sR{contain:none!important;--dx:-2.15;--dy:0;--rc:#6E7F8C;overflow:visible!important}
+body.hud-mob #sT{contain:none!important;--dx:-.1;--dy:2.1;--rc:var(--brs1)}
 body.hud-mob #s0{overflow:visible!important;contain:none!important}
 body.hud-mob #s0 .ic,body.hud-mob #sR .ic,body.hud-mob #sT .ic{display:none!important}
 body.hud-mob #s0 .hg-skull{inset:16%;color:#E6DCCB}
 body.hud-mob #sR .hg-lab{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);pointer-events:none;white-space:nowrap;font-size:11px;color:#EDE3D4;z-index:3}
 body.hud-mob #sR .hg-ico,body.hud-mob #sT .hg-ico{inset:22%}
 body.hud-mob #slots .hs.hg-ring{background:radial-gradient(circle at 50% 38%,#3a302a,#241d17 70%)!important}
-body.hud-mob .hs.empty{display:none!important}
+body.hud-mob #slots .hs.empty{opacity:.38;pointer-events:none;--rc:#5c4f3d}
+body.hud-mob #slots .hs.empty .ic{display:grid!important}
+body.hud-mob #sT:disabled{filter:none!important;opacity:.6}
+body.hud-mob #sT .hg-ico{color:#E6D4AE}
 
 /* mobil: panel aciksa diyalog gizli; seri, ganimet yazisi boyutu */
 body.hud-mob:has(#panel:not(.hide)) #dlg{display:none!important}
@@ -140,7 +143,6 @@ body.hud-mob #buffs{top:calc(var(--t-st) + 90px)!important}
 /* ---- V7-35 test duzeltmeleri ---- */
 /* BETA etiketi: koordinat+altin satirinin altinda; yatay mobilde ayar dugmesinin soluna (portal kumesine binmez) */
 body:is(.hud-pc,.hud-mob) #kmver{position:fixed!important;left:auto!important;bottom:auto!important;right:calc(var(--t-sr) + var(--t-m))!important;top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 32px)!important;z-index:5;height:22px!important;min-height:0!important;padding:0 8px!important;font:700 10px/20px Cinzel,serif!important;letter-spacing:.08em;color:var(--brs2);background:rgba(23,20,18,.82)!important;border:1px solid var(--brs0)!important;border-radius:2px}
-@media (min-aspect-ratio:1/1){body.hud-mob #kmver{top:calc(var(--t-st) + var(--t-mt) + 19px)!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 64px)!important}}
 /* sol ust sutun: ad, NPC lafi (bark), boss/elit cubugu */
 body:is(.hud-pc,.hud-mob) #bark10{position:fixed!important;left:calc(var(--t-sl) + 10px)!important;right:auto!important;bottom:auto!important;top:calc(var(--t-st) + 92px)!important;transform:none!important;max-width:min(44vw,420px)!important;width:auto!important}
 body.hud-mob #bark10{top:calc(var(--t-st) + 92px)!important;max-width:calc(100vw - var(--t-mm) - 40px)!important}
@@ -155,3 +157,21 @@ body:is(.hud-pc,.hud-mob) #pxy{color:var(--brs2);white-space:pre}
 @media (max-aspect-ratio:1/1){body.hud-mob #dlg{width:calc(100vw - var(--t-mm) - 110px)!important}body.hud-mob #lootlog{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 64px)!important}}
 @media (min-aspect-ratio:1/1){body.hud-mob #lootlog{top:calc(var(--t-st) + var(--t-mt) + 62px)!important}}
 @media (min-aspect-ratio:1/1){body.hud-mob #lootlog{top:auto!important;bottom:calc(var(--hudH) + var(--t-lift) + 64px)!important;left:28vw!important;right:28vw!important;max-width:none!important;align-items:center}body.hud-mob #lootlog .ll,body.hud-mob #lootlog .ll9{text-align:center}}
+
+/* ================= V7-36 mobil uyarlama ================= */
+/* ayar dugmesi: yuvarlak pirinc halka, minimapin soluna dikey ortali; BETA altinda */
+body.hud-mob #bSet{top:calc(50% - 24px)!important;width:48px!important;height:48px!important}
+body.hud-mob #bSet::before{border-radius:50%!important;background:radial-gradient(circle at 50% 38%,#3a302a,#171412 75%)!important;box-shadow:inset 0 0 0 2px #0b0908,0 0 0 2px var(--brs0),0 0 0 3px #0b0908!important}
+@media (min-aspect-ratio:1/1){
+ body.hud-mob #kmver{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm)/2 + 30px)!important;right:calc(var(--t-sr) + var(--t-m) + var(--t-mm) + 10px + 2px)!important;height:18px!important;font-size:9px!important;line-height:16px!important;padding:0 6px!important}
+ body.hud-mob #info{right:calc(100% + 12px)!important;top:0!important}
+}
+@media (max-aspect-ratio:1/1){body.hud-mob #kmver{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 32px)!important}}
+/* joystick: pirinc halka + ic topuz */
+body.hud-mob #joyb{background:radial-gradient(circle at 50% 50%,rgba(23,20,18,.5) 0 58%,rgba(23,20,18,.18) 59% 100%);box-shadow:inset 0 0 0 3px #8C734B,inset 0 0 0 5px #0b0908,inset 0 0 0 7px rgba(184,155,106,.55),0 0 0 1px #0b0908}
+body.hud-mob #joyb::after{content:"";position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19% 0 0 -19%;border-radius:50%;background:radial-gradient(circle at 40% 32%,#5a4f44,#241d17 70%);box-shadow:0 0 0 2px #8C734B,0 0 0 3px #0b0908,inset 0 0 6px rgba(0,0,0,.7)}
+body.hud-mob #joy{border:3px solid #8C734B;box-shadow:0 0 0 1px #0b0908,inset 0 0 0 2px #0b0908}
+body.hud-mob #joy i{background:radial-gradient(circle at 40% 32%,#5a4f44,#241d17 70%);border:2px solid #8C734B}
+/* etkilesim hapi: barin ustunde ortali; dikeyde kumenin ustunde */
+body.hud-mob #ctx{bottom:calc(var(--t-sb) + 8px + 46px + 12px)!important}
+@media (max-aspect-ratio:1/1){body.hud-mob #ctx{bottom:calc(var(--t-sb) + 22px + var(--t-lift) + 3.1*var(--t-D))!important}}
