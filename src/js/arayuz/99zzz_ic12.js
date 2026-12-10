@@ -1,7 +1,7 @@
 /* ================= Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları)
    Eşya (taban/kademe/nadirlik/türev renk varyantı), beceri (sınıf başına), sınıf amblemi, para/malzeme, görev işaretleri, patron portreleri,
    düşman bestiyeri, dünya haritası, envanter nadirlik çerçeveleri, panel dokusu. Görsel yüklenemezse eski vektör ikonlara düşer. ================= */
-const IC12={b:'assets/ic12/',u:'assets/ui12/',on:SET.ic12!==false,
+const IC12={b:'assets/ic12/',u:'assets/ui12/',on:true,/* Emre 2026-12-10: görsel ikonlar her yerde (APK dahil) açık; eski kayıttaki SET.ic12=false yok sayılır */
  m:{w:[4,4],a:[4,4],cur:[4,4],u1:[4,4],sk1:[4,4],sp:[4,4],misc:[4,4],wp2:[5,5],skm:[5,5],skd:[5,5],gem:[5,6],acc:[5,6],ban:[4,5],en:[5,5],st:[3,4],cls:[2,4],poi:[3,4],set:[3,4],pas:[5,5],u2:[5,5],craft:[5,5]}};
 function h12(s){s=String(s||'');let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function ic12Svg(sh,i,f,sz){const d=IC12.m[sh];if(!d)return'';const[R,C]=d,r=Math.floor(i/C),c=i%C,S=sz||24;
@@ -92,8 +92,8 @@ addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||(document.activeEleme
 body.ic12 .ic5.r1{background-image:url(${u}slot1.webp)}body.ic12 .ic5.r2,body.ic12 .ic5.r4{background-image:url(${u}slot2.webp)}body.ic12 .ic5.r3{background-image:url(${u}slot3.webp)}body.ic12 .ic5.r5{background-image:url(${u}slot4.webp)}
 body.ic12 .ic5.r0,body.ic12 .ic5.e{background-image:url(${u}slot0.webp)}body.ic12 .ic5{background-size:100% 100%;background-repeat:no-repeat}
 body.ic12 #panel{background-image:linear-gradient(rgba(14,10,8,.9),rgba(10,7,6,.94)),url(${u}tex_leather.webp);background-size:auto,256px}`;document.head.appendChild(st);if(IC12.on)document.body.classList.add('ic12');})();
-{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Çizim ikonlar <button class="btn sm" data-ic12="1">${IC12.on?'Açık':'Kapalı (vektör)'}</button></div><small style="opacity:.7">Kapatınca eski vektör ikonlara döner (yeniden açılışta tam uygulanır).</small></div>`;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ic12]');if(!b)return;IC12.on=!IC12.on;SET.ic12=IC12.on;saveSet();document.body.classList.toggle('ic12',IC12.on);b.textContent=IC12.on?'Açık':'Kapalı (vektör)';});
+/* ikon seçeneği kaldırıldı: görsel ikonlar sabit */
+
 /* --- Kül Kalesi sancakları: kumaş dokulu sancaklara arma paketi (ban atlası ilk 10: kurt, oraklar, mızraklar, taç, boğa, anka, tutulma, eldiven, yılan, ayna) --- */
 function banTex12(i){const t=new THREE.TextureLoader().load(IC12.b+'ban.webp');t.repeat.set(1/5,1/4);t.offset.set((i%5)/5,1-(Math.floor(i/5)+1)/4);t.encoding=THREE.sRGBEncoding;return t;}
 function townBanners12(){if(!IC12.on||!TOWN||TOWN.ban12)return;TOWN.ban12=1;let n=0;TOWN.group.traverse(o=>{const mp=o.material&&o.material.map;if(!o.isMesh||!mp||!((mp.userData&&mp.userData.cache12)||(mp.image&&mp.image.width===64&&mp.image.height===128)))return;

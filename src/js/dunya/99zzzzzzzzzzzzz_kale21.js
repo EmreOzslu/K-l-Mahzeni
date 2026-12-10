@@ -125,10 +125,10 @@ function signTex21(){if(SIGN21)return SIGN21;const c=document.createElement('can
 const WALLH21=4.2,STONE21=0xb8ada0,PLINTH21=0x7a7068,BEAM21=0x5a3e2a,ROOF21=0x4a3a34;
 /* bina kimliği (Kapalı Beta 1+): duvar taşı renk koduna belli belirsiz tonlanır, çatı paleti ve eğimi işleve göre, kiriş tonu ayrı */
 /* çatılar doğal: kiremit/arduvaz/ahşap pul; renk kodu çatıda değil flama-sancak-tülde */
-const RC21={han:[0x8e6a54,.62],demir:[0x4e4a48,.5],simya:[0x5c6460,.62],muhur:[0x4e4c50,1.05],carsi:[0x76624e,.58],talim:[0x6e5a46,0]};
+const RC21={han:[0xdc8a68,.62],demir:[0x4e4a48,.5],simya:[0xd2bc84,.8],muhur:[0x4e4c50,1.05],carsi:[0x76624e,.58],talim:[0x6e5a46,0]};
 const BC21={han:BEAM21,demir:0x3e2c20,simya:0x4a3a2a,muhur:0x4a4246,carsi:0x5a3e2a,talim:0x4a3020};
 /* doku paketi: duvar ve çatı dokusu işleve göre; köşe renkleri dokuyu ince tonlar (koyu dokuya açık taban) */
-const BT21={han:['nw_brick_0','nr_wood_0',0xd8c8b0],demir:['tw_brick','nr_slate_0',0xf0e6dc],simya:['nw_stone_1','nr_slate_0',0xccd0c4],muhur:['castle_wall_varriation','nr_slate_0',0xc4bcc6],carsi:['medieval_blocks_05','nr_wood_0',0xc4b8a8],talim:['nw_dbrick_0','old_planks_02',0xd0c8c0]};
+const BT21={han:['nw_brick_0','nr_slate_0',0xd8c8b0],demir:['tw_brick','nr_slate_0',0xf0e6dc],simya:['nw_stone_1','nf_straw_0',0xccd0c4],muhur:['castle_wall_varriation','nr_slate_0',0xc4bcc6],carsi:['medieval_blocks_05','nr_wood_0',0xc4b8a8],talim:['nw_dbrick_0','old_planks_02',0xd0c8c0]};
 const BM21={};
 function bmat21(b){if(BM21[b.id])return BM21[b.id];const M=mats21(),t=BT21[b.id];const mk=(base,n)=>{const m=base.clone();try{if(typeof txSet12==='function')txSet12(m,n);else m.map=pbr(n,'diff');}catch(e){}return m;};
  return BM21[b.id]=t?{wall:mk(M.stone,t[0]),roof:mk(M.wood,t[1])}:{wall:M.stone,roof:M.wood};}
@@ -445,7 +445,7 @@ function relocate21(z,full){if(!z||z!==TOWN)return;const keep=keepSet21(z);
 /* ---------- kur ---------- */
 function build21(z){if(!z||z.k21)return;z.k21=1;z.start={x:30,z:32.8};const M=mats21();const S=new Bag21(),W=new Bag21(),Cl=new Bag21(),Gl=new Bag21(),Mt=new Bag21();K21.fade.length=0;
  for(const b of KB21){b.emit=[];const fS=new Bag21(),fR=new Bag21(),WB=new Bag21();b._fD=new Bag21();shell21(b,S,W,Cl,Gl,Mt,fS,fR,WB);const bm=bmat21(b);WB.build(bm.wall,z.group);
-  /* zemin */const[x0,y0,x1,y1]=b.r;W.box((x0+x1+1)/2,.025,(y0+y1+1)/2,x1-x0-1,.05,y1-y0-1,b.floor);
+  /* zemin */const[x0,y0,x1,y1]=b.r;floor148(b,W);
   for(const f of b.furn)furn21(b,f,S,W,Cl,Gl,Mt);
   const mS=bm.wall.clone();mS.transparent=true;mS.opacity=1;const mR=bm.roof.clone();mR.transparent=true;mR.opacity=1;
   const ws=fS.build(mS,z.group),rf=fR.build(mR,z.group);const mD=M.cloth.clone();mD.transparent=true;mD.opacity=1;const dd=b._fD.build(mD,z.group);b._fD=null;K21.fade.push({b,ws,rf,mS,mR,dd,mD,o:1,ow:1});

@@ -8,8 +8,8 @@
     Composer yoksa (mobil/LOW/FGOV lv2+): WebGL2 + EXT_color_buffer_float ise sahne 4x MSAA half-float hedefe çizilir, tek tam ekran üçgenle ekrana basılır (ACES zaten hedefte uygulanır, geçiş sRGB'ye çevirir).
     WebGL1/uzantı yoksa geçiş atlanır. Kare başına `new` yok; hedef çizim tamponu boyutu değişince yeniden boyutlanır. */
 const KL138={rt:null,qs:null,qc:null,qm:null,ok:null,w:0,h:0,v:null,busy:false,sk:-1,sc:-1,u:[]};
-function kv138(){const k=SET.kesk;return k==null?10:Math.max(0,Math.min(30,+k||0));}
-function cv138(){const k=SET.clar;return k==null?40:Math.max(0,Math.min(80,+k||0));}
+function kv138(){const k=null;return k==null?10:Math.max(0,Math.min(30,+k||0));}
+function cv138(){const k=null;return k==null?40:Math.max(0,Math.min(80,+k||0));}
 function lock138(){try{return mode132()==='ultra'&&!TV10;}catch(e){return false;}}
 function on138(){return kv138()>0||cv138()>0;}
 /* ---- 1) DPR kilidi ---- */
@@ -77,6 +77,6 @@ const KS138=[0,5,10,15,20,30],CS138=[0,20,40,60,80];
 {const _sh=setHTML;setHTML=function(){const T=typeof t27==='function'?t27:(a,b)=>a;
  let h=_sh.apply(this,arguments),net='';
  h=h.replace(/<div class="li"><span>[^<]*<\/span><button class="btn sm" data-net132="1">[\s\S]*?<\/button><\/div><div class="aciklama132"[^>]*>[^<]*<\/div>/,m=>{net=m;return '';});
- return h+`<div class="grup138"><h3>${T('Görüntü','Display')}</h3>${net}<div class="li"><span>${T('Keskinlik','Sharpness')}</span><button class="btn sm" data-kesk138="1">%${kv138()}</button></div><div class="li"><span>${T('Netlik (orta ton kontrastı)','Clarity (midtone contrast)')}</span><button class="btn sm" data-clar138="1">%${cv138()}</button></div></div>`;};}
+ return h+`<div class="grup138"><h3>${T('Görüntü','Display')}</h3>${net}<!-- Emre 2026-12-10: Keskinlik ve Netlik ayarları kaldırıldı (varsayılan değerlerde sabit) --></div>`;};}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-kesk138],[data-clar138]');if(!t)return;const k=t.hasAttribute('data-kesk138'),L=k?KS138:CS138,v=k?kv138():cv138();
  let i=L.indexOf(v);i=i<0?0:(i+1)%L.length;if(k)SET.kesk=L[i];else SET.clar=L[i];try{saveSet();}catch(_){}t.textContent='%'+L[i];},true);

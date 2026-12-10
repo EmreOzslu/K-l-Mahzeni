@@ -243,3 +243,7 @@ html body.hud-mob #lootlog{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 4p
 html body.hud-mob #lootlog :is(.ll,.ll9){text-align:right!important}
 html body.hud-mob :is(#banner,.tst5,.ach5,.ph5,#w1title){zoom:.3;opacity:.7!important}
 html body.hud-mob #lootlog{top:calc((var(--t-st) + var(--t-mt) + var(--t-mm) + 4px)/.6)!important;right:calc((var(--t-sr) + var(--t-m) + 52px)/.6)!important;max-width:calc(min(150px,24vw)/.6)!important}
+/* s1×s2 zindanda (seviye rozeti ile) çakışıyordu: yay biraz açıldı */
+body.hud-mob #s1{--dx:-1.25;--dy:.57}
+body.hud-mob #s2{--dx:-.63;--dy:1.23}
+body.hud-mob #s3{--dx:.1;--dy:1.38}

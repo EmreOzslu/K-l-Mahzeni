@@ -27,3 +27,5 @@ html body.mob #panel #pBody .bt5{flex-wrap:nowrap!important;gap:4px!important;ov
 html body.mob #panel #pBody .bt5::-webkit-scrollbar{display:none}
 html body.mob #panel #pBody .bt5 .tab{flex:0 0 auto;min-height:calc(30px/var(--pz))!important;min-width:0!important;padding:0 8px!important;font-size:9px!important;position:relative}
 html body.mob #panel #pBody .bt5 .tab::after{content:'';position:absolute;inset:-5px -1px}
+/* Emre 2026-12-10: panel gövdesi yatayda ekranın ~%75'inde kesiliyordu (#panel zoom .75 içinde 100dvh küçülüyor) → zoom'a göre düzelt */
+html body.mob #pBody{max-height:calc(100dvh / .75 - 70px)!important}
