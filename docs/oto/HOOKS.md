@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-347 fonksiyon sarılıyor, toplam 1243 sarmalayıcı.
+347 fonksiyon sarılıyor, toplam 1244 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -125,6 +125,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `hitstop` | 03_engine.js | 4 | 56_flow → 85_feel → 99zzz_v12 → 39_arena |
 | `tele` | 07_combat.js | 4 | 61_v15 → 99zzz_fx13 → 99zzzzzz_r2 → 99zzzzzz_r2 |
 | `spawnZone` | 07_combat.js | 4 | 67_balance → 84_regions2 → 89_perf10 → 99x_bal11 |
+| `showTitle` | 10_main.js | 4 | 73_front → 89_perf10 → 121_ozet → 150_karakter |
 | `previewTick` | 10_main.js | 4 | 73_front → 99zzzzzz_r3 → 28_kayd → 34_v1 |
 | `npcHTML` | 09_ui.js | 4 | 78_r3 → 99c_wpboss10 → 43_bolum → 116_istasyon |
 | `loadSave` | 10_main.js | 4 | 99i_safe10 → 99w_cls10 → 99zzz_di15f → 99zzzzzzzzzzz_net25 |
@@ -148,7 +149,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `sparks` | 03_engine.js | 3 | 60_final → 70_perf → 99_vfx10 |
 | `ringFx` | 03_engine.js | 3 | 65_combat2 → 28_sakin → 76_faz1 |
 | `loop` | 10_main.js | 3 | 69_fps → 99zzzzz_set15 → 64_hz |
-| `showTitle` | 10_main.js | 3 | 73_front → 89_perf10 → 121_ozet |
 | `disposeRig` | 04_rig.js | 3 | 76_r1 → 99zzzzzzz_fps17 → 37_imza |
 | `rm9Reconnect` | 81_online.js | 3 | 81_online → 99s_mig10 → 77_faz2 |
 | `netPS` | 12_net.js | 3 | 86_net10 → 99q_netfx10 → 99zzzzzzzzzzz_rk18 |
