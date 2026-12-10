@@ -1,0 +1,8 @@
+/* Ambiyans NPC replikleri: %35 saydam, büyük harf yok, yazı 12→9px (%75). Gizleme kuralları (hid126, cbt67, pnlo10) !important ile üstte kalır. */
+#bark10{opacity:.65;text-transform:none;letter-spacing:normal;font-size:9px;padding:3px 7px;border-radius:6px}
+#soz28{opacity:.65;text-transform:none;letter-spacing:normal;font-size:10px;padding:4px 8px 5px;border-radius:8px}
+#soz28 b{text-transform:none;letter-spacing:normal;font-size:9px}
+html body.mob #bark10{font-size:9px}
+html body.mob #soz28{font-size:9px;padding:4px 7px 5px}
+html body.mob #soz28 b{font-size:9px}
+body.cbt67 #soz28{opacity:.28}
