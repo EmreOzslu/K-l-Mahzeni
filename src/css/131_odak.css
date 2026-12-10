@@ -14,3 +14,4 @@ body.mob #dlg .og131 .og131s{min-width:59px!important;min-height:59px!important}
 #dlg:has(.og131s) i{display:none!important}
 
 body.mob:not(.land) #dlg .og131:has(.og131s){right:0;bottom:calc(100% + 2px)}
+#tut25 .og131k,#reh96 .og131k{display:block;width:fit-content;margin:3px auto 0;font:600 9px/1.2 var(--fb76,Inter),sans-serif;letter-spacing:.06em;text-transform:none;color:var(--brs2,#D4BA8A);border:1px solid var(--line,#3D3731);border-radius:2px;padding:1px 5px;background:rgba(23,20,18,.7)}

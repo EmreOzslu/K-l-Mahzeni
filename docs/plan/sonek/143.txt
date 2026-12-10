@@ -1,0 +1,3 @@
+dal: claude/hopeful-bohr-iptu40
+tarih: 2026-12-10
+modül: src/js/x/143_dondur.js

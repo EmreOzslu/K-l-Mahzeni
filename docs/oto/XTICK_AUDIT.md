@@ -6,7 +6,7 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 
 | Puan | Dosya:satır | Kısıtlı | new | dizi | kapanış | DOM oku | DOM yaz | şablon | Boy | Baş |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 85.0 | 65_combat2.js:28 |  | 0 | 5 | 16 | 9 | 14 | 4 | 5774 | `dt=>{if(!P¦¦!P.rig)return;const on=P.buff.ofke>0;const sx=P.rig.root.s` |
+| 74.0 | 65_combat2.js:28 |  | 0 | 3 | 14 | 8 | 13 | 4 | 5706 | `dt=>{if(!P¦¦!P.rig)return;const on=P.buff.ofke>0;const sx=P.rig.root.s` |
 | 33.0 | 29_godhood.js:27 |  | 7 | 2 | 8 | 0 | 0 | 0 | 4297 | `dt=>{if(!P¦¦!P.rig)return;/* fps25: imza denetimi 4/sn (her karede diz` |
 | 30.0 | 61_v15.js:26 |  | 0 | 0 | 0 | 4 | 9 | 0 | 930 | `dt=>{if(!P¦¦MODE!=='play')return;STY5.idle+=dt;if(STY5.idle>2)STY5.p=M` |
 | 24.0 | 37_wave1.js:54 |  | 0 | 1 | 5 | 2 | 5 | 1 | 4405 | `dt=>{if(!Z¦¦!Z.w1¦¦!P¦¦P.dead¦¦guestNet())return;W1T+=dt;

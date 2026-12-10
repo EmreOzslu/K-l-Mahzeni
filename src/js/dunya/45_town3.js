@@ -41,7 +41,7 @@ const NPC3={
  bilge:{n:'Hafız Signe',col:0x4a3a5a,skin:0xb89070,x:34,y:52,lines:['Kitaplar yandı ama ben ezberledim. Sor, anlatayım.','Morwen\'in kodeksi yarım. Diğer yarısı Kemik Katedrali\'nde.','Aurel bir zamanlar iyi bir rahipti. Unutmak istemedi. Hatırlamak da istemedi.']}};
 function w6Npcs(z){for(const k in NPC3){const N=NPC3[k];const fp=freeSpot(z,N.x,N.y);const rig=buildRig({rig:'hum',col:N.col,skin:N.skin,eye:0x222222,hood:k==='meltem'||k==='hayri'?N.col:null,cloak:k==='reis'?0x1a2a3a:null});
  rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=R(0,6.28);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.labels.push({x:fp.x,y:2.2,z:fp.z,t:N.n,sub:''});let li=0;
- z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:N.n+' · konuş',g:rig.root,act(){say(N.n,[N.lines[li%N.lines.length]],'#e8c890');li++;rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);sfx('ui_tab');K3qEvent('talk',k);}});}}
+ z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:N.n+' · konuş',g:rig.root,act(){say(N.n,[N.lines[li%N.lines.length]],'#e8c890');li++;npcFace144(rig,P.x-fp.x,P.z-fp.z);sfx('ui_tab');K3qEvent('talk',k);}});}}
 /* --- 4) KÂHİN SELVİ ve 10 parçalık görev serisi: "Külün On Mührü" --- */
 const K3QS=[
  {n:'I · Renklerin Dili',tut:1,giver:['Ben Sigrun. Gözlerim kül tuttu ama renkleri hâlâ duyarım. Al şu ikisini.','Beyaz sıradandır. Mavi büyülüdür: bir iki küçük güç taşır. Sarı nadirdir: dört-altı güç. Turuncu eşsizdir: adı, hikâyesi ve kuralı bozan bir gücü vardır.','Ve iki renk daha var, anlatması zor: Mitik ve İlahi. Mitik eşya tanrıların kullandığı bir silahtır; İlahi ise tanrının kendisinden bir parça. Ben ömrümde bir kez gördüm.','Şimdi in. İkinci kata ulaş ve on beş canavar öldür. Düşen eşyaların rengine bak.'],
@@ -80,7 +80,7 @@ function K3selviTalk(){const s=K3qS();const q=K3QS[s.i];if(!q){say('Kâhin Sigru
 function w6Sigrun(z){const x=34,y=30;const fp=freeSpot(z,x,y);const rig=buildRig({rig:'hum',col:0x3a1e4e,skin:0xc8a898,eye:0xe8e0ff,hood:0x2a1240,cloak:0x2a1240,wpn:'staff'});rig.holdStaff=1;
  rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=Math.PI;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.lights.push({x:fp.x,y:2.2,z:fp.z,c:0xb070ff,i:1.6,r:6});
  const lab={x:fp.x,y:2.6,z:fp.z,t:'Kâhin Sigrun',sub:'Külün On Mührü'};z.labels.push(lab);z.selvi={lab};
- z.inter.push({kind:'selvi',x:fp.x,z:fp.z,r:2,get label(){const s=K3qS();return s.ready?'Kâhin Sigrun · ödülü al':s.on?'Kâhin Sigrun · görev':'Kâhin Sigrun · yeni görev';},g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);K3selviTalk();}});}
+ z.inter.push({kind:'selvi',x:fp.x,z:fp.z,r:2,get label(){const s=K3qS();return s.ready?'Kâhin Sigrun · ödülü al':s.on?'Kâhin Sigrun · görev':'Kâhin Sigrun · yeni görev';},g:rig.root,act(){npcFace144(rig,P.x-fp.x,P.z-fp.z);K3selviTalk();}});}
 
 /* olay kancaları */
 {const _k=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_k(e,s,i);if(!e||w||e.summon||!inDungeon())return;K3qEvent('kill',e);if(e.mid)K3qEvent('mid');else if(e.boss&&Z.boss)K3qEvent('boss');};}
