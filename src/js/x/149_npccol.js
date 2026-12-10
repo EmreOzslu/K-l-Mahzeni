@@ -51,3 +51,12 @@ XTICK.push(()=>{try{if(!P||!P.rig||!P.rig.root)return;if(!AU149.s){const m=new T
 /* Emre 2026-12-10: hasar flaşı #lowhp'yi doğrudan .9 yapıyor, setS önbelleği '0' sandığı için can dolunca kızıllık kalıyordu: önbellekle uyuşmazsa söndür */
 XTICK.push(()=>{const el=document.getElementById('lowhp');if(!el||typeof HC==='undefined')return;const k='#lowhpopacity',s=el.style.opacity;if(s===''||String(HC[k])===s)return;
  const n=(+s||0)-.035;if(n<=.02){el.style.opacity='0';HC[k]='0';}else el.style.opacity=n.toFixed(3);});
+/* Emre 2026-12-10: uzun konuşma satırları kutuya sığmayıp yarım kalıyordu: cümle sonundan (yoksa virgül/noktalı virgülden, en son boşluktan) ~90 karakterlik parçalara bölünür */
+function split149(s,M){s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<=M)return s?[s]:[];
+ const sen=s.match(/[^.!?…]+(?:[.!?…]+["”’)]?|$)\s*/g)||[s],out=[];let cur='';
+ const cut=t=>{const r=[];while(t.length>M){let c=-1,re=/[;:,—–]\s/g,m;while((m=re.exec(t))&&m.index<M)c=m.index+m[0].length;if(c<M*.4){c=t.lastIndexOf(' ',M);if(c<1)c=M;}r.push(t.slice(0,c).trim());t=t.slice(c).trim();}if(t)r.push(t);return r;};
+ for(const x0 of sen){const x=x0.trim();if(!x)continue;if((cur?cur.length+1:0)+x.length<=M){cur=cur?cur+' '+x:x;continue;}if(cur)out.push(cur);cur='';
+  if(x.length<=M)cur=x;else{const r=cut(x);cur=r.pop();out.push(...r);}}if(cur)out.push(cur);return out;}
+{const _say=say;say=function(name,lines,col){const M=document.body.classList.contains('mob')?80:120,L=[];for(const l of(lines||[]))for(const p of split149(l,M))L.push(p);return _say.call(this,name,L,col);};}
+/* mahzende diyalog süresi 2,6 sn'ye kesiliyordu: parça kısa olsa da okunacak kadar kalsın */
+{const _dn=dlgNext;dlgNext=function(){const r=_dn.apply(this,arguments);try{if(DLG.on){const p=document.querySelector('#dlg p');const n=p?p.textContent.length:0;DLG.t=Math.max(DLG.t,1.6+n*.05);}}catch(e){}return r;};}
