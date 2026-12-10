@@ -237,3 +237,9 @@ body.hud-mob #sT{--dx:-1.5;--dy:1.8}
 /* V7-35e · mobil: minimap +%25; beceri kümesi ekrana oranlı, köşeden içeride (küçük CSS çözünürlüklü telefonlarda taşmasın) */
 body.hud-mob{--t-mm:clamp(86px,25vmin,114px);--t-D:clamp(48px,16vmin,66px);--t-cx:calc(var(--t-sr) + 4vw + 14px + var(--t-D)*.62);--t-cy:calc(var(--t-sb) + 5vh + 10px + var(--t-lift) + var(--t-D)*.62)}
 @media (max-aspect-ratio:1/1){body.hud-mob{--t-mm:clamp(96px,27vw,125px);--t-D:clamp(54px,17vw,67px)}}
+/* V7-35f · mobil (Emre): bu tuş düzeni varsayılan; BETA yukarı ve %20 küçük; günlük BETA'nın solunda dar ve %40 küçük; "açıldı" bildirimleri küçük ve %30 saydam */
+html body.hud-mob #kmver{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 6px)!important;height:18px!important;padding:0 6px!important;font-size:7px!important;line-height:18px!important}
+html body.hud-mob #lootlog{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 4px)!important;bottom:auto!important;left:auto!important;right:calc(var(--t-sr) + var(--t-m) + 52px)!important;max-width:min(150px,24vw)!important;align-items:flex-end!important;zoom:.6}
+html body.hud-mob #lootlog :is(.ll,.ll9){text-align:right!important}
+html body.hud-mob :is(#banner,.tst5,.ach5,.ph5,#w1title){zoom:.3;opacity:.7!important}
+html body.hud-mob #lootlog{top:calc((var(--t-st) + var(--t-mt) + var(--t-mm) + 4px)/.6)!important;right:calc((var(--t-sr) + var(--t-m) + 52px)/.6)!important;max-width:calc(min(150px,24vw)/.6)!important}
