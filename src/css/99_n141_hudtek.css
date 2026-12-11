@@ -276,3 +276,7 @@ html body.hud-mob #upq{top:calc(var(--t-st) + 6px)!important;bottom:auto!importa
 /* gece: yatay mobilde günlük minimap altından yetenek yayına taşıyordu: çekmece tuşunun soluna, üstte */
 @media (min-aspect-ratio:1/1){html body.hud-mob #lootlog{top:calc((var(--t-st) + var(--t-mt) + 24px)/.6)!important;right:calc((var(--t-sr) + var(--t-m) + var(--t-mm) + 48px)/.6)!important;max-height:calc(var(--t-mm)/.6 + 20px);overflow:hidden;justify-content:flex-end}}
 html body.cbt67 #upq.on{opacity:1!important}
+/* testçi 2: dünya etiketleri diyalog kutusunun üstünden geçmesin; upq neon yeşil yerine tasarım dilinde altın kenar, mobilde biraz küçük */
+#dlg.on{z-index:6}
+html body #upq{border-color:rgba(201,168,106,.55)!important;box-shadow:0 3px 12px rgba(0,0,0,.55)!important}
+html body.hud-mob #upq{zoom:.85}
