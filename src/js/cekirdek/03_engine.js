@@ -42,7 +42,7 @@ class PSys{
  emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow){const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
   this.p[k3]=x;this.p[k3+1]=y;this.p[k3+2]=z;this.v[k3]=vx;this.v[k3+1]=vy;this.v[k3+2]=vz;this.c[k3]=col[0];this.c[k3+1]=col[1];this.c[k3+2]=col[2];
   this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.a[k]=1;}
- update(dt){if(dt<=0)return;const p=this.p,v=this.v;for(let k=0;k<this.n;k++){if(this.l[k]<=0)continue;this.l[k]-=dt;const k3=k*3;
+ update(dt){this.sparkCount=0;if(dt<=0)return;const p=this.p,v=this.v;for(let k=0;k<this.n;k++){if(this.l[k]<=0)continue;this.l[k]-=dt;const k3=k*3;
    if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;continue;}
    v[k3+1]-=this.g[k]*dt;const dr=1-this.d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
    const t=this.l[k]/this.ml[k];this.a[k]=Math.min(1,t*2.2);this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));}
@@ -53,7 +53,11 @@ class PSys{
 const PA=new PSys(LOW?1200:MID?2200:3200,true),PN=new PSys(LOW?450:MID?900:1300,false);window.PA=PA;window.PN=PN;
 const QF=LOW?.45:MID?.7:1,qn=n=>Math.max(1,Math.round(n*QF));
 const C_FIRE=[[1,.55,.15],[1,.75,.3],[1,.35,.08]],C_ICE=[[.6,.9,1],[.85,.97,1],[.4,.75,1]],C_LIT=[[1,.95,.5],[.8,.8,1],[1,1,.8]],C_BLOOD=[.45,.02,.02];
-function sparks(x,y,z,cols,n,spd,life,size,grav){for(let i=0;i<qn(n);i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
+function sparks(x,y,z,cols,n,spd,life,size,grav){
+ // Yoğun karelerde yalnız dekoratif kıvılcımları azalt.
+ const count=qn(n),limit=Math.max(0,Math.min(count,Math.ceil(PA.n*.075-(PA.sparkCount||0))));
+ PA.sparkCount=(PA.sparkCount||0)+limit;
+ for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
 function smoke(x,y,z,n,col,size,life){for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}
 function fireBurst(x,y,z,r){sparks(x,y,z,C_FIRE,20*r,5*r,.6,.3,2);for(let i=0;i<qn(14*r);i++){const a=R(0,6.28),s=R(.5,2.5)*r;PA.emit(x,y,z,Math.cos(a)*s,R(.5,2.5),Math.sin(a)*s,R(.3,.6),R(.5,.9)*r,pick(C_FIRE),-1,3,1.5);}smoke(x,y,z,8*r,null,.9*r,1.2);}
@@ -100,8 +104,10 @@ function hitstop(t){HS=Math.max(HS,t);}
 var CLA={x:0,z:0,m:1.5};
 function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.body.classList.contains('mob')?.81:1.35,h=(port?19:13.8)*cam.zoom*cm,back=(port?9:7.6)*cam.zoom*cm;
  const k=snap?1:1-Math.exp(-dt*7);{const kk=1-Math.exp(-dt*2.6);CLA.x=lerp(CLA.x,(INP.mv.x||0)*CLA.m,kk);CLA.z=lerp(CLA.z,(INP.mv.z||0)*CLA.m*.8,kk);}const lx=CLA.x,lz=CLA.z;cam.x=lerp(cam.x,P.x+lx,k);cam.z=lerp(cam.z,P.z+lz,k);
- const s=cam.shake*cam.shake*.6*(SET.shkM==null?1:SET.shkM),sx=R(-s,s)*.5,sz=R(-s,s)*.5;cam.shake=Math.max(0,cam.shake-dt*2.2);
- cam.px*=Math.exp(-dt*14);cam.pz*=Math.exp(-dt*14);camera.position.set(cam.x+sx+cam.px,h+R(-s,s)*.5,cam.z+back+sz+cam.pz);camera.lookAt(cam.x+sx*.5+cam.px*.6,0,cam.z+sz*.5+cam.pz*.6);
+ const s=cam.shake*cam.shake*.48*(SET.shkM==null?1:SET.shkM);
+ const phase=cam.shakePhase=((cam.shakePhase||0)+dt*53)%(20*Math.PI);
+ const sx=s*Math.sin(phase)*.5,sz=s*Math.sin(phase*1.3)*.4;cam.shake=Math.max(0,cam.shake-dt*2.2);
+ cam.px*=Math.exp(-dt*14);cam.pz*=Math.exp(-dt*14);camera.position.set(cam.x+sx+cam.px,h+s*Math.sin(phase*.9)*.32,cam.z+back+sz+cam.pz);camera.lookAt(cam.x+sx*.5+cam.px*.6,0,cam.z+sz*.5+cam.pz*.6);
  dirL.position.set(cam.x-6,12,cam.z+3);dirL.target.position.set(cam.x,0,cam.z);}
 const _v3=new THREE.Vector3();
 function toScreen(x,y,z){_v3.set(x,y,z).project(camera);return[(_v3.x+1)/2*innerWidth,(1-_v3.y)/2*innerHeight,_v3.z<1&&Math.abs(_v3.x)<1.15&&Math.abs(_v3.y)<1.15];}

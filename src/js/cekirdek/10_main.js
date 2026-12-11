@@ -115,7 +115,7 @@ function updatePlayer(dt){const K=INP.keys;
  else if(P.roll>0){P.roll-=dt;const rk=Math.max(0,Math.min(1,1-P.roll/.34));const rv=rk<.8?1.12:lerp(1.12,.42,(rk-.8)/.2);const rs=13*ST.rollDist*(hasM('ghost')?1.15:1)*rv;moveEnt(P,P.rdx*rs*dt,P.rdz*rs*dt,.3);{const B=P.rig.body,Y=P.rig.yaw;if(P.rig.gm){B.rotation.x=0;Y.position.y=Math.sin(rk*Math.PI)*.12;Y.position.x=0;Y.position.z=0;}else{const a=rk*Math.PI*2,h=.72,tk=Math.sin(rk*Math.PI);B.rotation.x=a;B.scale.set(1,1-.22*tk,1-.12*tk);const f=-h*Math.sin(a),yr=Y.rotation.y;Y.position.set(Math.sin(yr)*f,0,Math.cos(yr)*f);try{P.rig.root.updateMatrixWorld(true);if(!RLB)RLB=new THREE.Box3();RLB.setFromObject(B);const gy=P.rig.root.position.y||0;Y.position.y=Math.max(0,gy-RLB.min.y+.01)+tk*.06;}catch(e){}}}
   if(ST.asp.alevizi&&chance(.4))hazard({x:P.x,z:P.z,r:.6,t:2.5,s:Object.assign(skillInst(P.load[0]||CLASSES[P.cls].load[0]),{}),mult:ST.asp.alevizi/100,own:'p',kind:'fire'});
   if(P.roll<=0){P.rig.body.rotation.x=0;P.rig.yaw.position.set(0,0,0);P.rig.body.scale.set(1,1,1);if(ST.rollDmg)buff('golge',2,'Gölge Takla','#b090ff');}}
- else if(spd>0&&(INP.mv.x||INP.mv.z)){moveEnt(P,INP.mv.x*spd*dt,INP.mv.z*spd*dt,.3);if(P.busy<=0&&!P.whirl&&!INP.padAim&&!(INP.mAim&&(INP.mDown||INP.rDown)))P.face=cmbFace23(INP.mv.x,INP.mv.z);P.moving=spd;
+ else if(spd>0&&(INP.mv.x||INP.mv.z)){const x0=P.x,z0=P.z;moveEnt(P,INP.mv.x*spd*dt,INP.mv.z*spd*dt,.3);if(P.busy<=0&&!P.whirl&&!INP.padAim&&!(INP.mAim&&(INP.mDown||INP.rDown)))P.face=cmbFace23(INP.mv.x,INP.mv.z);P.moving=dt>0?Math.hypot(P.x-x0,P.z-z0)/dt:0;
   P.stepT-=dt*spd;if(P.stepT<=0){P.stepT=P.riding?1.6:1.5;sfx(P.riding?'gallop':'step');if(P.riding&&P.mount==='aygir')for(let i=0;i<3;i++)PA.emit(P.x+R(-.3,.3),.2,P.z+R(-.3,.3),0,R(.5,1.5),0,R(.4,.8),R(.15,.3),pick(C_FIRE),-.3,1,-.4);}}
  else P.moving=0;
  if(P.whirl){const w=P.whirl;w.t-=dt;w.tick-=dt;P.rig.yaw.rotation.y+=dt*18;if(w.tick<=0){w.tick=.22;sfx('swing');hitArea(P.x,P.z,w.r,w.s,1,{kb:1.5});const g=new THREE.Mesh(FXG.ring,fadeMat(ELFX[w.s.sk.el],.5));g.rotation.x=-Math.PI/2;g.position.set(P.x,.7,P.z);addFx(g,.2,(o,k)=>{o.scale.setScalar(w.r*(.7+k*.4));o.material.opacity=.5*(1-k);});}if(w.t<=0)P.whirl=null;}
@@ -129,7 +129,7 @@ function updatePlayer(dt){const K=INP.keys;
  const cx=Math.floor(P.x),cz=Math.floor(P.z);if(Z.seen)for(let a=-8;a<=8;a++)for(let b=-8;b<=8;b++){const i=cx+a,j=cz+b;if(i>=0&&j>=0&&i<Z.W&&j<Z.H&&a*a+b*b<64)Z.seen[j*Z.W+i]=1;}
 }
 function updatePlayerVisual(dt){let r=P.rig;if(!r)return;if(r.eqSig!==eqSig()&&!NORIG){buildPlayerRig();r=P.rig;}r.root.position.x=P.x;r.root.position.z=P.z;if(!P.whirl)r.yaw.rotation.y+=angDiff(P.face,r.yaw.rotation.y)*Math.min(1,dt*16);
- animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0)*(P.busy>0?.6:1),act:P.act,actT:P.actT,actDur:P.actDur,hurt:P.hurt,T});gmPlayer(dt);
+ animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0),act:P.act,actT:P.actT,actDur:P.actDur,hurt:P.hurt,T});gmPlayer(dt);
  if(r.bowHand&&!P.act){r.armL.rotation.x=-.4;}
  if(P.riding&&P.mRig){const m=P.mRig;m.root.position.set(P.x,0,P.z);m.yaw.rotation.y+=angDiff(P.face,m.yaw.rotation.y)*Math.min(1,dt*10);animRig(m,dt,{spd:(P.moving||0)*.8,act:null,hurt:0,T});
   r.root.position.y=.62*1.55+(m.hips.position.y||0);r.yaw.rotation.y=m.yaw.rotation.y;if(r.legL){r.legL.rotation.set(-1.3,0,.45);r.legR.rotation.set(-1.3,0,-.45);}}

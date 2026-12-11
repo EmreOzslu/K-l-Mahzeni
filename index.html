@@ -10457,7 +10457,7 @@ class PSys{
  emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow){const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
   this.p[k3]=x;this.p[k3+1]=y;this.p[k3+2]=z;this.v[k3]=vx;this.v[k3+1]=vy;this.v[k3+2]=vz;this.c[k3]=col[0];this.c[k3+1]=col[1];this.c[k3+2]=col[2];
   this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.a[k]=1;}
- update(dt){if(dt<=0)return;const p=this.p,v=this.v;for(let k=0;k<this.n;k++){if(this.l[k]<=0)continue;this.l[k]-=dt;const k3=k*3;
+ update(dt){this.sparkCount=0;if(dt<=0)return;const p=this.p,v=this.v;for(let k=0;k<this.n;k++){if(this.l[k]<=0)continue;this.l[k]-=dt;const k3=k*3;
    if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;continue;}
    v[k3+1]-=this.g[k]*dt;const dr=1-this.d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
    const t=this.l[k]/this.ml[k];this.a[k]=Math.min(1,t*2.2);this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));}
@@ -10468,7 +10468,11 @@ class PSys{
 const PA=new PSys(LOW?1200:MID?2200:3200,true),PN=new PSys(LOW?450:MID?900:1300,false);window.PA=PA;window.PN=PN;
 const QF=LOW?.45:MID?.7:1,qn=n=>Math.max(1,Math.round(n*QF));
 const C_FIRE=[[1,.55,.15],[1,.75,.3],[1,.35,.08]],C_ICE=[[.6,.9,1],[.85,.97,1],[.4,.75,1]],C_LIT=[[1,.95,.5],[.8,.8,1],[1,1,.8]],C_BLOOD=[.45,.02,.02];
-function sparks(x,y,z,cols,n,spd,life,size,grav){for(let i=0;i<qn(n);i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
+function sparks(x,y,z,cols,n,spd,life,size,grav){
+ // Yoğun karelerde yalnız dekoratif kıvılcımları azalt.
+ const count=qn(n),limit=Math.max(0,Math.min(count,Math.ceil(PA.n*.075-(PA.sparkCount||0))));
+ PA.sparkCount=(PA.sparkCount||0)+limit;
+ for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
 function smoke(x,y,z,n,col,size,life){for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}
 function fireBurst(x,y,z,r){sparks(x,y,z,C_FIRE,20*r,5*r,.6,.3,2);for(let i=0;i<qn(14*r);i++){const a=R(0,6.28),s=R(.5,2.5)*r;PA.emit(x,y,z,Math.cos(a)*s,R(.5,2.5),Math.sin(a)*s,R(.3,.6),R(.5,.9)*r,pick(C_FIRE),-1,3,1.5);}smoke(x,y,z,8*r,null,.9*r,1.2);}
@@ -10515,8 +10519,10 @@ function hitstop(t){HS=Math.max(HS,t);}
 var CLA={x:0,z:0,m:1.5};
 function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.body.classList.contains('mob')?.81:1.35,h=(port?19:13.8)*cam.zoom*cm,back=(port?9:7.6)*cam.zoom*cm;
  const k=snap?1:1-Math.exp(-dt*7);{const kk=1-Math.exp(-dt*2.6);CLA.x=lerp(CLA.x,(INP.mv.x||0)*CLA.m,kk);CLA.z=lerp(CLA.z,(INP.mv.z||0)*CLA.m*.8,kk);}const lx=CLA.x,lz=CLA.z;cam.x=lerp(cam.x,P.x+lx,k);cam.z=lerp(cam.z,P.z+lz,k);
- const s=cam.shake*cam.shake*.6*(SET.shkM==null?1:SET.shkM),sx=R(-s,s)*.5,sz=R(-s,s)*.5;cam.shake=Math.max(0,cam.shake-dt*2.2);
- cam.px*=Math.exp(-dt*14);cam.pz*=Math.exp(-dt*14);camera.position.set(cam.x+sx+cam.px,h+R(-s,s)*.5,cam.z+back+sz+cam.pz);camera.lookAt(cam.x+sx*.5+cam.px*.6,0,cam.z+sz*.5+cam.pz*.6);
+ const s=cam.shake*cam.shake*.48*(SET.shkM==null?1:SET.shkM);
+ const phase=cam.shakePhase=((cam.shakePhase||0)+dt*53)%(20*Math.PI);
+ const sx=s*Math.sin(phase)*.5,sz=s*Math.sin(phase*1.3)*.4;cam.shake=Math.max(0,cam.shake-dt*2.2);
+ cam.px*=Math.exp(-dt*14);cam.pz*=Math.exp(-dt*14);camera.position.set(cam.x+sx+cam.px,h+s*Math.sin(phase*.9)*.32,cam.z+back+sz+cam.pz);camera.lookAt(cam.x+sx*.5+cam.px*.6,0,cam.z+sz*.5+cam.pz*.6);
  dirL.position.set(cam.x-6,12,cam.z+3);dirL.target.position.set(cam.x,0,cam.z);}
 const _v3=new THREE.Vector3();
 function toScreen(x,y,z){_v3.set(x,y,z).project(camera);return[(_v3.x+1)/2*innerWidth,(1-_v3.y)/2*innerHeight,_v3.z<1&&Math.abs(_v3.x)<1.15&&Math.abs(_v3.y)<1.15];}
@@ -11360,7 +11366,7 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  let tot=0,top='phys',tv=0;for(const el of ELS){const v0=s.pk[el]*mult;if(!v0){p[el]=0;continue;}let v=v0*(1-clamp(e.res[el],-100,90)/100)*more;if(crit)v*=ST.critM;p[el]=v;tot+=v;if(v>tv){tv=v;top=el;}}
  tot=Math.max(1,Math.round(tot*R(.93,1.07)));e.hp-=tot;if(NET.on&&!NET.host&&e.nid!=null)sendP(NET.peers[0],{k:'dm',z:zoneKey(),n:e.nid,v:tot});e.flash=.11;e.hurt=Math.min(1,e.hurt+.5);aggro(e);if(e.bar)e.bar.visible=true;
  {const fx0=o.fx!=null?o.fx:P.x,fz0=o.fz!=null?o.fz:P.z,l0=Math.hypot(e.x-fx0,e.z-fz0)||1;dmgNum(e.x,e.z,tot,top,crit,0,(e.x-fx0)/l0,(e.z-fz0)/l0);}
- e.sq=1;const melee=s.sk&&s.sk.tags&&s.sk.tags.includes('melee');if(s.key&&(melee||crit))camPunch(e.x-P.x,e.z-P.z,(crit?.16:.06)*feel());if(crit&&s.key){critFlash();vSprite(e.x,1.2,e.z,'star_06',0xfff0b0,2.2,.25,1.5);}if(melee){hitstop((crit?.07:.035)*feel());rumble(crit?.7:.15,crit?.5:.35,crit?120:45);if(navigator.vibrate&&MOBILE)try{navigator.vibrate(crit?25:10);}catch(_){}}
+ e.sq=1;const melee=s.sk&&s.sk.tags&&s.sk.tags.includes('melee');if(s.key&&(melee||crit))camPunch(e.x-P.x,e.z-P.z,(crit?.16:.06)*feel());if(crit&&s.key){critFlash();vSprite(e.x,1.2,e.z,'star_06',0xfff0b0,2.2,.25,1.5);}if(melee){hitstop(Math.min(.075,(crit?.065:.04)*feel()));rumble(crit?.7:.15,crit?.5:.35,crit?120:45);if(navigator.vibrate&&MOBILE)try{navigator.vibrate(crit?25:10);}catch(_){}}
  if(p.fire>0&&chance(s.ign+(crit?.25:0))){const dps=p.fire*.28,dur=4*(1+ST.igniteDur/100);if(dps*dur>A.ignD*A.ign){A.ignD=dps;A.ign=dur;}}
  if(p.cold>0)A.frz+=p.cold/(e.max*(e.boss?1.3:.4))*s.frz;
  if(p.light>0&&chance(s.shk+(crit?.2:0)))A.shock=4;
@@ -12623,7 +12629,7 @@ function updatePlayer(dt){const K=INP.keys;
  else if(P.roll>0){P.roll-=dt;const rk=Math.max(0,Math.min(1,1-P.roll/.34));const rv=rk<.8?1.12:lerp(1.12,.42,(rk-.8)/.2);const rs=13*ST.rollDist*(hasM('ghost')?1.15:1)*rv;moveEnt(P,P.rdx*rs*dt,P.rdz*rs*dt,.3);{const B=P.rig.body,Y=P.rig.yaw;if(P.rig.gm){B.rotation.x=0;Y.position.y=Math.sin(rk*Math.PI)*.12;Y.position.x=0;Y.position.z=0;}else{const a=rk*Math.PI*2,h=.72,tk=Math.sin(rk*Math.PI);B.rotation.x=a;B.scale.set(1,1-.22*tk,1-.12*tk);const f=-h*Math.sin(a),yr=Y.rotation.y;Y.position.set(Math.sin(yr)*f,0,Math.cos(yr)*f);try{P.rig.root.updateMatrixWorld(true);if(!RLB)RLB=new THREE.Box3();RLB.setFromObject(B);const gy=P.rig.root.position.y||0;Y.position.y=Math.max(0,gy-RLB.min.y+.01)+tk*.06;}catch(e){}}}
   if(ST.asp.alevizi&&chance(.4))hazard({x:P.x,z:P.z,r:.6,t:2.5,s:Object.assign(skillInst(P.load[0]||CLASSES[P.cls].load[0]),{}),mult:ST.asp.alevizi/100,own:'p',kind:'fire'});
   if(P.roll<=0){P.rig.body.rotation.x=0;P.rig.yaw.position.set(0,0,0);P.rig.body.scale.set(1,1,1);if(ST.rollDmg)buff('golge',2,'Gölge Takla','#b090ff');}}
- else if(spd>0&&(INP.mv.x||INP.mv.z)){moveEnt(P,INP.mv.x*spd*dt,INP.mv.z*spd*dt,.3);if(P.busy<=0&&!P.whirl&&!INP.padAim&&!(INP.mAim&&(INP.mDown||INP.rDown)))P.face=cmbFace23(INP.mv.x,INP.mv.z);P.moving=spd;
+ else if(spd>0&&(INP.mv.x||INP.mv.z)){const x0=P.x,z0=P.z;moveEnt(P,INP.mv.x*spd*dt,INP.mv.z*spd*dt,.3);if(P.busy<=0&&!P.whirl&&!INP.padAim&&!(INP.mAim&&(INP.mDown||INP.rDown)))P.face=cmbFace23(INP.mv.x,INP.mv.z);P.moving=dt>0?Math.hypot(P.x-x0,P.z-z0)/dt:0;
   P.stepT-=dt*spd;if(P.stepT<=0){P.stepT=P.riding?1.6:1.5;sfx(P.riding?'gallop':'step');if(P.riding&&P.mount==='aygir')for(let i=0;i<3;i++)PA.emit(P.x+R(-.3,.3),.2,P.z+R(-.3,.3),0,R(.5,1.5),0,R(.4,.8),R(.15,.3),pick(C_FIRE),-.3,1,-.4);}}
  else P.moving=0;
  if(P.whirl){const w=P.whirl;w.t-=dt;w.tick-=dt;P.rig.yaw.rotation.y+=dt*18;if(w.tick<=0){w.tick=.22;sfx('swing');hitArea(P.x,P.z,w.r,w.s,1,{kb:1.5});const g=new THREE.Mesh(FXG.ring,fadeMat(ELFX[w.s.sk.el],.5));g.rotation.x=-Math.PI/2;g.position.set(P.x,.7,P.z);addFx(g,.2,(o,k)=>{o.scale.setScalar(w.r*(.7+k*.4));o.material.opacity=.5*(1-k);});}if(w.t<=0)P.whirl=null;}
@@ -12637,7 +12643,7 @@ function updatePlayer(dt){const K=INP.keys;
  const cx=Math.floor(P.x),cz=Math.floor(P.z);if(Z.seen)for(let a=-8;a<=8;a++)for(let b=-8;b<=8;b++){const i=cx+a,j=cz+b;if(i>=0&&j>=0&&i<Z.W&&j<Z.H&&a*a+b*b<64)Z.seen[j*Z.W+i]=1;}
 }
 function updatePlayerVisual(dt){let r=P.rig;if(!r)return;if(r.eqSig!==eqSig()&&!NORIG){buildPlayerRig();r=P.rig;}r.root.position.x=P.x;r.root.position.z=P.z;if(!P.whirl)r.yaw.rotation.y+=angDiff(P.face,r.yaw.rotation.y)*Math.min(1,dt*16);
- animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0)*(P.busy>0?.6:1),act:P.act,actT:P.actT,actDur:P.actDur,hurt:P.hurt,T});gmPlayer(dt);
+ animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0),act:P.act,actT:P.actT,actDur:P.actDur,hurt:P.hurt,T});gmPlayer(dt);
  if(r.bowHand&&!P.act){r.armL.rotation.x=-.4;}
  if(P.riding&&P.mRig){const m=P.mRig;m.root.position.set(P.x,0,P.z);m.yaw.rotation.y+=angDiff(P.face,m.yaw.rotation.y)*Math.min(1,dt*10);animRig(m,dt,{spd:(P.moving||0)*.8,act:null,hurt:0,T});
   r.root.position.y=.62*1.55+(m.hips.position.y||0);r.yaw.rotation.y=m.yaw.rotation.y;if(r.legL){r.legL.rotation.set(-1.3,0,.45);r.legR.rotation.set(-1.3,0,-.45);}}
@@ -34966,7 +34972,7 @@ function who168(r){if(!r||!r.root||r.foe10||!r.kneeL)return 0;if(typeof P!=='und
 /* 3) ağırlık ve zemin: (a) klip zayıfken (LOW ya da klip kapalı) stance12'nin ağırlık tarafına (st12.w) bağlı güçlü kontrapost: kalça eğimi toplam ~7°, kalça kayması ~5 cm,
  bacaklar dünyada dik kalsın diye ters dönüş, serbest bacağın dizi kırık; göğüs ve baş karşı eğim. (b) zemin: 99_canli plant99 yalnız gömülmeyi düzeltip
  katmanlardan ve klipten ÖNCE çalışıyordu → en dış sarmalayıcıda (klipten sonra) en alçak taban köşesi her iki yönde zemine oturtulur (yukarı en çok 22 cm,
- aşağı en çok 6 cm; havada kalan kukla ayağı biter). Takla/zıplama/binek/ölümde dokunulmaz. */
+ aşağı en çok 8,5 cm; havada kalan kukla ayağı biter). Takla/zıplama/binek/ölümde dokunulmaz. */
 function contra168(r,w){const st=r.st12;if(!st||!r.hips||w<.01)return;const wv=st.w*w,fL=Math.max(0,wv),fR=Math.max(0,-wv);
  /* kalça z/x, göğüs z, baş z burada YOK: aynı eksenleri stance12 (off12, izleyici tabanlı) yazıyor; iki yazar üst üste binince off12 bizim ekimizi taban sanıp
     her kare yutuyordu → NPC başı 57°, kalçası 27° yana birikiyor, kahraman kalçası yana kayıyordu (Emre: "NPC'ler yan yatıyor", 2026-12-11) */
@@ -34975,10 +34981,10 @@ function contra168(r,w){const st=r.st12;if(!st||!r.hips||w<.01)return;const wv=s
 }
 const PL168={v:new THREE.Vector3()};
 function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=r.yaw;
- if(me&&(P.roll>0||P.dead||P.riding||P.jump))return;if(r.roll10)return;
+ if(me&&(P.roll>0||P.dead||P.riding||P.jump||P.leap))return;if(r.roll10)return;
  const b0=B.position.y;B.position.y=0;r.root.updateWorldMatrix(true,false);const ry=r.root.matrixWorld.elements[13];let mn=1e9;
  for(let k=0;k<8;k++){const s=st.S[k];if(k===0||k===4)s[0].updateWorldMatrix(true,true);const y=PL168.v.copy(s[1]).applyMatrix4(s[0].matrixWorld).y-ry;if(y<mn)mn=y;}
- const tg=mn<-.005?Math.min(.22,-mn):mn>.008?-Math.min(.06,mn):0;const o=r.pl168==null?b0:r.pl168;r.pl168=o+(tg-o)*(1-Math.exp(-dt*(Math.abs(tg)>Math.abs(o)?18:6)));B.position.y=r.pl168;}
+ const tg=mn<-.003?Math.min(.22,-mn):mn>.005?-Math.min(.085,mn):0;const o=r.pl168==null?b0:r.pl168;r.pl168=o+(tg-o)*(1-Math.exp(-dt*(tg>o?26:12)));B.position.y=r.pl168;}
 setTimeout(()=>{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);const k=who168(r);if(!k||!dt||SET.fp99===false)return res;
  try{if(k===1){const e=r.root.matrixWorld.elements;if(!r.root.visible||r.lod99||!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16)return res;}plant168(r,dt,k===2);}catch(e){if(!r.err168p){r.err168p=1;console.warn('plant168',e);}}return res;};},0);
 /* 5a) eklem kapağı: 91_rig10 dirsek/diz küresi `pads` renginde (çoğu sınıfta gri metal) ve uzuvdan ince → kukla bilyesi. Kapak, eklemin iki yanındaki
@@ -35114,7 +35120,9 @@ function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]}
 const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:0xb0ff80,arbalet:0xffc060,rahibe:0xc8a0ff,dansci:0xbfe8ff},RIMK170=.5,RIM170L=[];/* .55 → %40 kısık (.33) → netlik %50 artırıldı (.5, Emre 2026-12-11); oyunda (sınıf seçildi) ×1.1, ilah ×1.2 daha: rimm170 */
 function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.fragmentShader=sh.fragmentShader.replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{float nd=dot(normalize(vNormal),normalize(vViewPosition)),rk=(gl_FrontFacing&&nd>0.0)?1.0-nd:0.0;totalEmissiveRadiance+=rimC170*(smoothstep(.74,.96,rk)*1.3);/* arka yüz ve n·v≤0 (normali ters etek/pelerin yüzü: cadı, rahip) hiç ışımaz, bant dar (.8–.97): eskiden max(..,0)=0 → etek tam güç beyaz parlıyordu. Ekran türevli yüz normali yazılım çizicide zindanı 73→60 kare düşürdü, kullanılmıyor */}');}
 function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiplyScalar(RIMK170*(KG170.rm||1));RIM170L.push({c:rc,h:RIM170[cls]||0xffffff});
- s.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!m)return;m.envMapIntensity=1.45;if(!o.name.startsWith('kg_start_')){m.metalness=.7;m.roughness=.95;}if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=3.2;}
+ s.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!m)return;m.envMapIntensity=1.45;if(o.name.startsWith('kg_start_')){m.metalness=0;m.roughness=.94;}
+  else if(m.metalnessMap){m.metalness=.86;m.roughness=.88;}
+  else{m.metalness=.7;m.roughness=.95;}if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=3.2;}
   if(!m.userData.rim170){m.userData.rim170={value:rc};m.onBeforeCompile=rim170;m.customProgramCacheKey=()=>'rim170';}m.needsUpdate=true;});}
 function clone170(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)by[o.name]=o;});
  c.traverse(o=>{if(o.isMesh){o.userData.ol=1;o.userData.h76=1;}if(o.isSkinnedMesh){const sk=o.skeleton;o.bind(new THREE.Skeleton(sk.bones.map(b=>by[b.name]),sk.boneInverses),o.bindMatrix);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;}});return c;}
