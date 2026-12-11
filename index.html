@@ -3509,6 +3509,12 @@ html body.cbt67 #upq.on{opacity:1!important}
 #dlg.on{z-index:6}
 html body #upq{border-color:rgba(201,168,106,.55)!important;box-shadow:0 3px 12px rgba(0,0,0,.55)!important}
 html body.hud-mob #upq{zoom:.85}
+html body #msgs .msg{background:rgba(16,13,11,.72);border-radius:2px;padding:1px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html body.hud-mob #lootlog :is(.ll,.ll9){background:rgba(16,13,11,.66);border-radius:2px;padding:1px 6px!important;margin-bottom:1px}
+/* testçi 2: 640x290'da çanta sığmıyordu: arama ve cephanelik satırları kısa ekranda sıkı */
+@media (max-height:330px){html body #pBody .sr120{min-height:0!important;padding:2px 0!important;margin:0 0 3px!important}html body #pBody .sr120 input{height:24px!important;min-height:0!important;padding:2px 8px!important;font-size:10px!important}html body #pBody .arm15{min-height:0!important;padding:0!important;margin:0 0 3px!important}html body #pBody .arm15 :is(.btn,button){min-height:0!important;height:24px!important;padding:0 7px!important;font-size:10px!important}}
+@media (max-height:330px){html body #pBody .row.bt5{gap:3px!important}html body #pBody .row.bt5 .tab{min-height:0!important;height:24px!important;padding:0 7px!important;font-size:10px!important;margin:0!important}}
+@media (max-height:330px){html body #pBody button.ib14{min-height:0!important;height:28px!important;width:auto!important;min-width:30px!important;padding:0 6px!important}html body #pBody button.ib14 svg{width:14px;height:14px}}
 
 /* V7 mobil panel sığdırma: kısa yatay ekranda üst şerit, sekmeler, Cephanelik/arama sıkı; içerik hücreleri >=40 px.
    Panel zoom:.75 içinde ölçüler /var(--pz). PC düzenine dokunmaz (yalnız body.mob). */
