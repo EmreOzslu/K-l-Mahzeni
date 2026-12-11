@@ -16558,7 +16558,7 @@ PERSIST.push('nem','ach5','title5','daily','rec5');
 const V5={sprites:[],txc:{}};
 function v5Spr(txt,col,sz){const k=txt+col;let tx=V5.txc[k];if(!tx){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.font='900 50px serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='#000';g.strokeText(txt,32,34);g.fillStyle=col;g.fillText(txt,32,34);tx=V5.txc[k]=new THREE.CanvasTexture(c);}
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));s.scale.setScalar(sz||.9);s.renderOrder=999;return s;}
-function v5Float(x,z,txt,col){try{const n0=DNS.length,l0=DNS[n0-1];dmgNum(x,z,txt,'phys',false,1.2);const L=DNS[DNS.length-1];/* mobilde yazı süzülürse son hasar sayısının üstüne yazmasın */if(L&&L!==l0&&L.el){L.el.textContent=txt;L.el.style.color=col;L.el.style.fontWeight='900';L.el.style.letterSpacing='.06em';}}catch(e){}}
+function v5Float(x,z,txt,col){try{const n0=DNS.length,l0=DNS[n0-1];DNC.v5f=col;/* renk WebGL sprite çizilmeden önce bilinsin (sonradan verilen renk sprite'a geçmiyordu) */dmgNum(x,z,txt,'v5f',false,1.2);const L=DNS[DNS.length-1];/* mobilde yazı süzülürse son hasar sayısının üstüne yazmasın */if(L&&L!==l0&&L.el){L.el.textContent=txt;L.el.style.color=col;L.el.style.fontWeight='900';L.el.style.letterSpacing='.06em';}}catch(e){}}
 const ST5={exec:0,react:0,gob:0,nem:0,amb:0,chest:0,bounty:0,curse:0};
 function v5c(k,n){ST5[k]=(ST5[k]||0)+(n||1);P.ach5=P.ach5||{d:{},c:{}};P.ach5.c[k]=(P.ach5.c[k]||0)+(n||1);}
 function mobs(){return(ACTS[Z.act]&&ACTS[Z.act].mobs)||['ghoul'];}
@@ -20683,8 +20683,8 @@ function instDecor12(z){if(!z||!z.group||z===TOWN)return;z.group.updateMatrixWor
 const CLOTH12=new Map();{const _ct=clothTex;clothTex=function(col,emb){const k=col+'|'+((emb|0)%8);let t=CLOTH12.get(k);if(!t){t=_ct.call(this,col,(emb|0)%8);t.userData=Object.assign(t.userData||{},{cache12:1});CLOTH12.set(k,t);}return t;};}
 /* WebGL hasar sayıları: mevcut tüm süzgeç/biçim sarmalayıcıları aynen çalışır; en dışta DOM öğesi gizlenir, aynı yörüngeyi sprite izler (Ayarlar → "Hasar sayıları: WebGL") */
 const DN12={pool:[],wpool:[],act:[]};
-function dnSprite12(wd){let s=(wd?DN12.wpool:DN12.pool).pop();if(s)return s;const c=document.createElement('canvas');c.width=wd?256:128;c.height=48;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.userData={cache12:1};
- const m=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false});s=new THREE.Sprite(m);s.renderOrder=999;s.userData.c=c;s.userData.wd=!!wd;return s;}
+function dnSprite12(wd){let s=(wd?DN12.wpool:DN12.pool).pop();if(s)return s;const c=document.createElement('canvas');c.width=wd?256:128;c.height=48;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.encoding=THREE.sRGBEncoding;/* doğrusal sayılınca renkler soluyordu (turuncu → beyaz) */t.userData={cache12:1};
+ const m=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false,toneMapped:false});/* ton eşleme renkli sayıları (ateş, KİBİR CEZASI) beyaza çekiyordu */s=new THREE.Sprite(m);s.renderOrder=999;s.userData.c=c;s.userData.wd=!!wd;return s;}
 {const _dn=dmgNum;dmgNum=function(){const n0=DNS.length,last=DNS[n0-1];const r=_dn.apply(this,arguments);try{{const o0=DNS[DNS.length-1];if(o0&&o0!==last&&o0.el&&typeof LANG12!=='undefined'&&LANG12==='en'&&/^\d{4,}$/.test(o0.el.textContent))o0.el.textContent=o0.el.textContent.replace(/\B(?=(\d{3})+(?!\d))/g,',');}if(SET.dnGL12===false)return r;const o=DNS[DNS.length-1];if(!o||o===last||!o.el)return r;
   const el=o.el,txt=el.textContent,col=el.style.color||'#fff',fs=parseFloat(el.style.fontSize)||15;el.style.visibility='hidden';
   /* uzun yazı (KİBİR CEZASI vb.) 128 px tuvale sığmayıp iki yandan kesiliyordu: ölç, gerekirse 256 px tuval, o da yetmezse yazıyı küçült */

@@ -4,7 +4,7 @@ PERSIST.push('nem','ach5','title5','daily','rec5');
 const V5={sprites:[],txc:{}};
 function v5Spr(txt,col,sz){const k=txt+col;let tx=V5.txc[k];if(!tx){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.font='900 50px serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='#000';g.strokeText(txt,32,34);g.fillStyle=col;g.fillText(txt,32,34);tx=V5.txc[k]=new THREE.CanvasTexture(c);}
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));s.scale.setScalar(sz||.9);s.renderOrder=999;return s;}
-function v5Float(x,z,txt,col){try{const n0=DNS.length,l0=DNS[n0-1];dmgNum(x,z,txt,'phys',false,1.2);const L=DNS[DNS.length-1];/* mobilde yazı süzülürse son hasar sayısının üstüne yazmasın */if(L&&L!==l0&&L.el){L.el.textContent=txt;L.el.style.color=col;L.el.style.fontWeight='900';L.el.style.letterSpacing='.06em';}}catch(e){}}
+function v5Float(x,z,txt,col){try{const n0=DNS.length,l0=DNS[n0-1];DNC.v5f=col;/* renk WebGL sprite çizilmeden önce bilinsin (sonradan verilen renk sprite'a geçmiyordu) */dmgNum(x,z,txt,'v5f',false,1.2);const L=DNS[DNS.length-1];/* mobilde yazı süzülürse son hasar sayısının üstüne yazmasın */if(L&&L!==l0&&L.el){L.el.textContent=txt;L.el.style.color=col;L.el.style.fontWeight='900';L.el.style.letterSpacing='.06em';}}catch(e){}}
 const ST5={exec:0,react:0,gob:0,nem:0,amb:0,chest:0,bounty:0,curse:0};
 function v5c(k,n){ST5[k]=(ST5[k]||0)+(n||1);P.ach5=P.ach5||{d:{},c:{}};P.ach5.c[k]=(P.ach5.c[k]||0)+(n||1);}
 function mobs(){return(ACTS[Z.act]&&ACTS[Z.act].mobs)||['ghoul'];}
