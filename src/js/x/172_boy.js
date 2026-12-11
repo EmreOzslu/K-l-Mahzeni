@@ -1,7 +1,7 @@
 /* 172 · Okunur boy: oyuncu %17, kasaba/şehir NPC'leri %10 büyük (Emre, 2026-12-11: "karakter net belli olmuyor").
    Ölçek yaw grubunda: kök ölçeğini (yükseliş ×1.35, öfke ×1.22, şampiyon) başka sistemler yazıyor, onlarla çakışmaz.
    Oyun mantığı (çarpışma, menzil) değişmez; yalnız görüntü. GLB kahraman (170) ebeveyn ölçeğini hesaba katar. Kapatma: SET.boy172=false */
-const BOY172={P:1.17,N:1.10,z:null,n:-1};
+const BOY172={P:1.17,N:1.10,z:null,n:-1,tn:-1};
 function on172(){return !(typeof SET!=='undefined'&&SET.boy172===false);}
 {const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{if(on172()&&P&&P.rig&&P.rig.yaw)P.rig.yaw.scale.setScalar(BOY172.P);}catch(e){console.warn('boy172',e);}return out;};}
 /* NPC'ler: bölge kurulunca ya da listeye yenisi eklenince bir kez (kare başına tarama yok: yalnız sayı/bölge değişince) */
@@ -28,3 +28,5 @@ function wax172(w){const W=WP172;w.updateWorldMatrix(true,true);W.m.copy(w.matri
  /* NPC dik duruş: yana yatma (kalça/göğüs/baş z) sınırlı; kontrapost katmanları tabanı kaydırsa da NPC hiçbir zaman 6-8°'den fazla yatmaz */
  if(r&&r.npc172&&!(s&&s.act)){const c=(o,m)=>{if(o){const z=o.rotation.z;if(z>m)o.rotation.z=m;else if(z<-m)o.rotation.z=-m;}};c(r.hips,.07);c(r.chest,.08);c(r.head,.1);}
  return out;};}
+/* düşmanlar da okunur boyda (Emre: "karakteri büyüttük, düşmanlar çok küçük kalmasın"): sıradan +%10, patron +%5. Yalnız görüntü (yaw); çarpışma yarıçapı aynı */
+{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(on172()&&e&&e.rig&&e.rig.yaw&&!e.rig.boy172){e.rig.boy172=1;e.rig.yaw.scale.multiplyScalar(o&&o.boss?1.05:1.1);}}catch(er){console.warn('boy172e',er);}return e;};}

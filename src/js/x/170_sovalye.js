@@ -15,9 +15,10 @@ function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]}
 /* dış hat (17_gfx outline) ve hayalet izi (ghostOf) iskeletsiz kopya üretir → A-pozda gölge hayalet kalırdı: GLB'yi ikisinden de muaf tut */
 {const _g=ghostOf;ghostOf=function(r){const K=r&&r.kg170;if(K)K.s.visible=false;try{return _g.apply(this,arguments);}finally{if(K)K.s.visible=true;}};}
 /* oyun ışığı loş: metal bir tık az, kor çatlakları ve göz ışıltısı belirgin */
-/* okunurluk: sınıf renginde kenar ışığı (fresnel) — siluet loş zeminde de seçilsin; aynı gölgelendiricide, ek çizim yok */
+/* okunurluk: sınıf renginde kenar ışığı (fresnel) — siluet loş zeminde de seçilsin; aynı gölgelendiricide, ek çizim yok.
+   rk³ yumuşak geçişi tüm gövdeye yayılıp "aura" gibi duruyordu (Emre): smoothstep ile yalnız siluette ince, keskin bant */
 const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:0xb0ff80,arbalet:0xffc060,rahibe:0xc8a0ff,dansci:0xbfe8ff},RIMK170=.33,RIM170L=[];/* .55 → %40 kısık; oyunda (sınıf seçildi) ×1.1, ilah ×1.2 daha: rimm170 */
-function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.fragmentShader=sh.fragmentShader.replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{float rk=1.0-max(dot(normalize(vNormal)*(gl_FrontFacing?1.0:-1.0),normalize(vViewPosition)),0.0);totalEmissiveRadiance+=rimC170*(rk*rk*rk);}');}
+function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.fragmentShader=sh.fragmentShader.replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{float nd=dot(normalize(vNormal),normalize(vViewPosition)),rk=(gl_FrontFacing&&nd>0.0)?1.0-nd:0.0;totalEmissiveRadiance+=rimC170*(smoothstep(.8,.97,rk)*1.3);/* arka yüz ve n·v≤0 (normali ters etek/pelerin yüzü: cadı, rahip) hiç ışımaz, bant dar (.8–.97): eskiden max(..,0)=0 → etek tam güç beyaz parlıyordu. Ekran türevli yüz normali yazılım çizicide zindanı 73→60 kare düşürdü, kullanılmıyor */}');}
 function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiplyScalar(RIMK170*(KG170.rm||1));RIM170L.push({c:rc,h:RIM170[cls]||0xffffff});
  s.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!m)return;m.envMapIntensity=1.45;m.metalness=.7;m.roughness=.95;if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=3.2;}
   if(!m.userData.rim170){m.userData.rim170={value:rc};m.onBeforeCompile=rim170;m.customProgramCacheKey=()=>'rim170';}m.needsUpdate=true;});}
@@ -60,7 +61,7 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
  u170(r);}
 /* prosedürel gövdeyi gizle (sonradan eklenen pelerin/tabard/imza parçaları dahil); silah, kalkan, GLB ve efektler kalır; sk17 kaynakları (katman 31) zaten çizilmez */
 function rimm170(){const m=(typeof MODE!=='undefined'&&MODE!=='create'?1.1:1)*(typeof P!=='undefined'&&P&&P.ilah>0?1.2:1);if(m===KG170.rm)return;KG170.rm=m;for(const o of RIM170L)o.c.setHex(o.h).multiplyScalar(RIMK170*m);}
-function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1)&&!K.src.has(x))x.visible=false;if(x.children.length)hide170(x,K,r);}}
+function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1))x.visible=false;/* sk17 kaynağı da: DEC17 değişen parçayı (168 diz/dirsek kapağı) katman 0'a geri alıyordu → GLB dizinde beyaz top */if(x.children.length)hide170(x,K,r);}}
 function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{},pt=K.parts;
  for(const n in EQ170)if(pt[n])pt[n].visible=!!E[EQ170[n]];
  if(pt.kg_shoes)pt.kg_shoes.visible=!E.boots;
