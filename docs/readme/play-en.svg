@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="48" viewBox="0 0 230 48" role="img">
+  <title>PLAY IN BROWSER</title>
+  <rect x="1" y="1" width="228" height="46" rx="3" fill="#171412" stroke="#A8916A" stroke-width="2"/>
+  <path d="M9 9h9M9 9v8m212-8h-9m9 0v8M9 39h9m-9 0v-8m212 8h-9m9 0v-8" fill="none" stroke="#8C7652"/>
+  <path d="M29 16l10 8-10 8z" fill="#D4BA8A"/>
+  <text x="130" y="29" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" letter-spacing="1.1" fill="#F0E1C6">PLAY IN BROWSER</text>
+</svg>
