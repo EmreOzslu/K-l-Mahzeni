@@ -60,6 +60,7 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
   parts:(()=>{const o={};s.traverse(x=>{if(x.isMesh){let n=x.name,p=x;while(p&&!/^kg_/.test(n)){p=p.parent;n=p?p.name:'';}if(n)o[n]=x;}});return o;})(),wh:0,
   ft:[B('foot_l'),B('foot_r')],pin:0,pv:new THREE.Vector3(),
   grip:{R:[r.armR,r.elbowR,r.handR,B('lowerarm_l'),B('hand_l'),B('middle_01_l'),B('index_02_l'),B('ring_02_l')],L:[r.armL,r.elbowL,r.handL,B('lowerarm_r'),B('hand_r'),B('middle_01_r'),B('index_02_r'),B('ring_02_r')]}};
+ r.kg170.gp0=[r.elbowR,r.handR,r.elbowL,r.handL].filter(Boolean).map(o=>[o,o.position.clone()]);
  u170(r);}
 /* prosedürel gövdeyi gizle (sonradan eklenen pelerin/tabard/imza parçaları dahil); silah, kalkan, GLB ve efektler kalır; sk17 kaynakları (katman 31) zaten çizilmez */
 function rimm170(){const m=(typeof MODE!=='undefined'&&MODE!=='create'?1.1:1)*(typeof P!=='undefined'&&P&&P.ilah>0?1.2:1);if(m===KG170.rm)return;KG170.rm=m;for(const o of RIM170L)o.c.setHex(o.h).multiplyScalar(RIMK170*m);}
@@ -114,6 +115,9 @@ function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)
  if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();r.kgc=c;wait170(r);}
  load170(c,()=>{unwait170(r);if(P&&P.rig===r&&P.cls===c)att170(r,c);});}}catch(e){console.warn('sovalye170',e);}return out;};}
 {const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
-{const _r=renderer.render;renderer.render=function(sc,cam){try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}return _r.apply(this,arguments);};}
+{const _r=renderer.render;renderer.render=function(sc,cam){try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
+ /* tutuş (dirsek/el grubunu GLB kemiğine taşıma) yalnız çizim süresince: kalıcı kalınca bir sonraki karede IK (grip15 ağır silah, ik10) GLB'nin kol boyuyla
+    çözüyordu; vuruşta kol donup kalabiliyordu (ölçüm: kol −0.16'da sabit, dirsek −2.21 bükük; prosedürelde −1.85 → +0.83 savrulur). Çizimden sonra asıl konum */
+ try{return _r.apply(this,arguments);}finally{const K=P&&P.rig&&P.rig.kg170;if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}};}
 /* açılışta kayıtlı (yoksa varsayılan) sınıfın GLB'si erkenden insin: yaratma ekranı ve ilk giriş beklemesin */
 addEventListener('load',()=>{try{if(on170()){const c=(typeof P!=='undefined'&&P&&KG170.URL[P.cls])?P.cls:'sovalye';load170(c);}}catch(e){}});
