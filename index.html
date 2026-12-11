@@ -35267,6 +35267,10 @@ function wax172(w){const W=WP172;w.updateWorldMatrix(true,true);W.m.copy(w.matri
  return out;};}
 /* düşmanlar da okunur boyda (Emre: "karakteri büyüttük, düşmanlar çok küçük kalmasın"): sıradan +%10, patron +%5. Yalnız görüntü (yaw); çarpışma yarıçapı aynı */
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(on172()&&e&&e.rig&&e.rig.yaw&&!e.rig.boy172){e.rig.boy172=1;e.rig.yaw.scale.multiplyScalar(o&&o.boss?1.05:1.1);}}catch(er){console.warn('boy172e',er);}return e;};}
+/* "arkada kalınca aura" (149) Blender sonrası yürürken karakterin üstüne düşüyordu (Emre): sprite gövdenin .55 m önündeydi, %17 büyük GLB'nin kalkanı/kolu/silahı/pelerini
+   bundan daha öne taşıp "örten nesne" sayılıyordu. Sprite boya göre 1.15 m öne ve %17 büyük; araya giren gerçek nesneler (duvar, ağaç, çatı) bundan uzakta kalır. */
+XTICK.push(()=>{try{const s=typeof AU149!=='undefined'&&AU149.s;if(!s||!s.visible||!on172())return;const k=(P.rig&&P.rig.yaw?P.rig.yaw.scale.x:1);
+ const v=AU149.v;v.set(camera.position.x-P.x,camera.position.y-1.05*k,camera.position.z-P.z).normalize().multiplyScalar(1.15*k);s.position.set(P.x+v.x,1.05*k+v.y,P.z+v.z);s.scale.set(1.25*k,2.5*k,1);}catch(e){}});
 
 })();
 </script>
