@@ -25,7 +25,7 @@ function skBon15(key){let b=0;const a=P&&P.eq&&P.eq.amulet;if(a&&!a.unid&&a.sks1
 /* --- kart satırları: aile, set sayacı, beceri yuvaları --- */
 {const _tip=tipHTML;tipHTML=function(it){let h=_tip.apply(this,arguments);try{if(it&&it.kind==='gear'&&!it.unid){let x='';
   const c=famOf15(it);for(const f in c)if(c[f]>=2){const F=DI15C.fam[f];x+=`<div class="bs" style="color:${c[f]>=3?F.c:'#9a8f80'}">${c[f]>=3?'✦':'◇'} ${F.n} ailesi ${Math.min(3,c[f])}/3${c[f]>=3?' · '+F.d:''}</div>`;}
-  if(it.set&&typeof SETS!=='undefined'&&SETS[it.set]){let n=0;for(const s in P.eq){const q=P.eq[s];if(q&&q.set===it.set&&!q.unid)n++;}x+=`<div class="bs" style="color:${n>=2?'#7fef7f':'#9a8f80'}">Set: ${SETS[it.set].n} · kuşanılı ${n}/3</div>`;}
+  if(it.set&&typeof SETS!=='undefined'&&SETS[it.set]){let n=0;for(const s in P.eq){const q=P.eq[s];if(q&&q.set===it.set&&!q.unid)n++;}x+=`<div class="bs" style="color:${n>=2?'#7fef7f':'#9a8f80'}">Set: ${SETS[it.set].n} · kuşanılı ${n}/${SETS[it.set].sl.length}</div>`;}
   if(it.sks15)for(const s of it.sks15)x+=`<div class="bs" style="color:#ffd070">◆ ${SKILLS[s.k]?SKILLS[s.k].n:s.k}: +%${s.v} hasar</div>`;
   if(x)h+=x;}}catch(e){}return h;};}
 /* --- #11 · Kalite aktarımı: yuvadaki eşya kalitesi daha düşük yenisiyle değişince onay --- */
