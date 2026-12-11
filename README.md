@@ -26,6 +26,19 @@
 
 <p align="center"><img src="docs/readme/ayirici.svg" alt="" width="100%"></p>
 
+**Oyuncular:** [Cihazlar ve kontroller](#cihazlar-ve-kontroller) · [Oyun içi görünüm](#oyun-içi-görünüm-ve-biyom-dokuları)
+
+**Geliştirme:** [Repo ve belge haritası](docs/README.md) · [Başlangıç rehberi](docs/AGENT_QUICK.md) · [Yol haritası](docs/plan/README.md)
+
+## Cihazlar ve Kontroller
+
+| Platform | Kurulum ve Kontroller |
+|---|---|
+| **Masaüstü Tarayıcı** | [emreozslu.github.io/K-l-Mahzeni](https://emreozslu.github.io/K-l-Mahzeni/) adresini aç, kurulum gerekmez. `WASD` yürü · `Boşluk` ve `1–4` beceri · `Shift` takla · `Q / E` iksir |
+| **Android (APK)** | [Son sürüm APK'yı indir](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk) ve kur (ilk kurulumda *bilinmeyen kaynaklara izin ver* ister). Aynı imzayla güncellenir; eski kayıtlar silinmez |
+| **iPad ve iPhone** | Safari'de oyunu aç → **Paylaş** → **Ana Ekrana Ekle**. Tam ekran PWA olarak çalışır, uyarlanabilir dokunmatik HUD devreye girer |
+| **Oyun Kumandası** | DualShock, DualSense ve Xbox kumandaları tüm cihazlarda tak-çalıştır desteklenir. Sol üstteki düğmeden **Türkçe / English** dil geçişi yapılabilir |
+
 ## Kül Kuyusu'na İn. Derinleş ya da Çık.
 
 Kül Denizi'nden gemiyle gelen bir yabancısın. Otuz yıl önce su arayan bir sondaj ekibinin boşluğa deldiği **Kül Kuyusu**, gökyüzüne dinmeyen kül yağmurlarını, yeryüzüne ise soğuk yanan kadim eserleri taşıdı. Kül Kalesi'nin ortasındaki demir kafes asansörle mahzene iniyorsun: her beş katta yeni bir diyar açılır, her inişte kese büyür ama aşağısı sertleşir.
@@ -98,19 +111,11 @@ Her sınıf kendine özgü kaynak mekaniği (**Öfke, Mana, Odak, Ruh, Barut, Ge
 
 <p align="center"><img src="docs/readme/ayirici.svg" alt="" width="100%"></p>
 
-## Cihazlar ve Kontroller
-
-| Platform | Kurulum ve Kontroller |
-|---|---|
-| **Masaüstü Tarayıcı** | [emreozslu.github.io/K-l-Mahzeni](https://emreozslu.github.io/K-l-Mahzeni/) adresini aç, kurulum gerekmez. `WASD` yürü · `Boşluk` ve `1–4` beceri · `Shift` takla · `Q / E` iksir |
-| **Android (APK)** | [Son sürüm APK'yı indir](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk) ve kur (ilk kurulumda *bilinmeyen kaynaklara izin ver* ister). Aynı imzayla güncellenir; eski kayıtlar silinmez |
-| **iPad ve iPhone** | Safari'de oyunu aç → **Paylaş** → **Ana Ekrana Ekle**. Tam ekran PWA olarak çalışır, uyarlanabilir dokunmatik HUD devreye girer |
-| **Oyun Kumandası** | DualShock, DualSense ve Xbox kumandaları tüm cihazlarda tak-çalıştır desteklenir. Sol üstteki düğmeden **Türkçe / English** dil geçişi yapılabilir |
 
 <br>
 
 <details>
-<summary><b>Mimari, 60 FPS Mühendisliği ve Geliştirici Rehberi</b></summary>
+<summary><b>Mimari ve 60 FPS Mühendisliği</b></summary>
 
 <br>
 
@@ -126,14 +131,7 @@ python3 tools/perf.py --war             # 60 düşmanlı savaş FPS / çizim ça
 python3 tools/texpack.py denetle        # assets/tex/ dikişsizlik ve boyut denetimi
 ```
 
-| Kaynak | Açıklama |
-|---|---|
-| **Yol Haritası (5 Faz)** | [docs/plan/README.md](docs/plan/README.md) · Canlı durum: [docs/PLAN.md](docs/PLAN.md) |
-| **Geliştirici & Ajan Kartı** | [docs/AGENT_QUICK.md](docs/AGENT_QUICK.md) (tüm kurallar, kancalar ve kapılar) |
-| **Doku Paketi & Rehber** | [docs/doku_paketi/KULLANIM_REHBERI.md](docs/doku_paketi/KULLANIM_REHBERI.md) · Üretim standardı: [docs/fikir/DOKU_PAKET.md](docs/fikir/DOKU_PAKET.md) |
-| **Tasarım Sistemi** | [docs/tasarim/](docs/tasarim/README.md) (14 Stitch referans ekranı ve renk/tipografi belirteçleri) |
-| **Mimari Tarihçe** | [docs/arsiv/HANDOFF.md](docs/arsiv/HANDOFF.md) |
-| **Üretim Araçları** | [Varlık Atölyesi](https://emreozslu.github.io/K-l-Mahzeni/editor/) · Oyun içi stüdyo `?dev=1` ([docs/fikir/STUDYO.md](docs/fikir/STUDYO.md)) |
+Kod, araçlar ve tasarım belgeleri için [repo ve belge haritasına](docs/README.md) bak.
 
 </details>
 
