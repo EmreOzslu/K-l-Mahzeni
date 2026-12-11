@@ -4490,6 +4490,11 @@ html body.mob #panel .ph #pClose{order:2!important}
 /* ayarlardaki ana menü düğmesi dokunmatikte 34×30 px'ti: görünüş aynı, dokunma alanı ::after ile ≥44 px */
 :is(body.mob,body.tch68) #panel #pHome149{position:relative}
 :is(body.mob,body.tch68) #panel #pHome149::after{content:'';position:absolute;inset:calc(-8px/var(--pz,1)) calc(-6px/var(--pz,1))}
+/* envanter sekme satırı: tek satır kararı korunur (n147); boşluk sıkılaşır ki toplu işlem simgeleri yatayda kırpılmasın */
+html body.mob #panel #pBody .row.bt5{gap:2px!important}
+html body.mob #panel #pBody .row.bt5 .tab{padding:0 4px!important}
+html body.mob #panel #pBody .row.bt5>.bar14{margin-left:2px!important;gap:2px!important}
+html body.mob #panel #pBody .row.bt5>:not(.tab):not(.bar14){padding-left:4px!important;padding-right:4px!important;min-width:0!important;width:auto!important;flex:0 0 auto!important;margin:0!important}
 
 </style>
 </head>
@@ -34999,6 +35004,8 @@ if(typeof LIB99!=='undefined'&&LIB99.limb){const _lb=LIB99.limb;LIB99.limb=funct
 
 /* 169 · İngilizce modda kalan metinler: NPC panelleri ve sekmeleri (demirci, simyacı, okültist, geçit, harita cihazı), Yükseliş özeti, savunma dökümü. Kaynak: tools/i18n_audit.py (NPC + sekme taraması) */
 if(typeof EN12D!=='undefined'){const U169={
+ /* pasif ağaç önemli düğümleri (ağaçta kelime kelime yarım çevriliyordu: Winter Kalbi, Crushing Darbe) */
+ 'Ezici Darbe':'Crushing Blow','Taş Deri':'Stone Skin','Demir Bilek':'Iron Wrist','Fırtına Gözü':'Eye of the Storm','Kış Kalbi':'Heart of Winter','Derin Kuyu':'Deep Well','Barut Kokusu':'Smell of Powder','Kuşatma Zırhı':'Siege Armour','Hızlı Kurgu':'Quick Wind-up','Mezar Lordu':'Grave Lord','Kemik Kalesi':'Bone Fortress','Ölüm Dokunuşu':'Touch of Death',
  /* demirci */
  'Söküm':'Salvage','Satış':'Sell','Tavlama':'Tempering',
  'Eşyaları malzemeye sök. Normal/büyülü → Demir, nadir → Ruh Tozu, efsanevi → Kor Özü, eşsiz → Kadim Sır.':'Break items down into materials. Normal/magic → Iron, rare → Soul Dust, legendary → Ember Essence, unique → Ancient Secret.',
