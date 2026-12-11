@@ -38,3 +38,30 @@ body.mob .tst5 small{display:inline}
 body.mob .ach5{align-items:center}
 body.mob.port .tst5,body.mob.port .ph5,body.mob.port .ach5,body.mob.port #w1title{top:calc(var(--st,0px) + max(21%,128px))!important}
 body.mob #banner{top:calc(var(--st,0px) + max(28%,170px))}
+/* Emre 2026-12-11 · Bildirim yuvası haritanın altında (sağ sütun), tek konum, sıralı (q142), üst üste binmez, her bildirim kendi süresi bitince solar.
+   opacity'de !important YOK: animasyon solmayı yönetir (önceki opacity:.7!important bildirimleri ekranda bırakıyordu). */
+html body:is(.hud-pc,.hud-mob) :is(.tst5,.ph5,.ach5,#w1title,#banner){position:fixed!important;left:auto!important;right:calc(var(--t-sr,0px) + var(--t-m,10px))!important;top:calc(var(--t-st,0px) + var(--t-mt,0px) + var(--t-mm,106px) + 6px)!important;bottom:auto!important;transform:none!important;zoom:1!important;margin:0!important;width:max-content!important;max-width:min(62vw,320px)!important;box-sizing:border-box;text-align:right!important;padding:4px 10px!important;background:linear-gradient(90deg,rgba(23,20,18,0),rgba(23,20,18,.82) 24%)!important;border:0!important;border-right:2px solid var(--brs0,#8C734B)!important;border-radius:0!important;box-shadow:none!important;z-index:92!important;pointer-events:none!important;filter:none!important}
+html body:is(.hud-pc,.hud-mob) .tst5{animation:n142 1.5s ease-out both!important}
+html body:is(.hud-pc,.hud-mob) .tst5.tst5k{animation:n142 1.25s ease-out both!important;border-right-color:#6B9494!important}
+html body:is(.hud-pc,.hud-mob) .ach5{animation:n142 2.9s ease-out both!important;display:flex!important;gap:6px;align-items:center;justify-content:flex-end}
+html body:is(.hud-pc,.hud-mob) .ph5{animation:n142 1.5s ease-out both!important;border-right-color:var(--emb1,#9a3324)!important}
+html body:is(.hud-pc,.hud-mob) #w1title{opacity:0;animation:none!important}
+html body:is(.hud-pc,.hud-mob) #w1title.on{animation:n142 2.7s ease-out both!important}
+html body:is(.hud-pc,.hud-mob) #banner{opacity:0;animation:none!important}
+html body:is(.hud-pc,.hud-mob) #banner.show{animation:n142 2.6s ease-out both!important}
+@keyframes n142{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
+html body:is(.hud-pc,.hud-mob) :is(.tst5 b,.ach5 b,#w1title .n,#banner h2){font:600 15px/1.25 var(--ft76,Cinzel),serif!important;letter-spacing:.12em!important;color:var(--brs2,#D4BA8A)!important;text-shadow:0 1px 3px #000!important;margin:0!important}
+html body:is(.hud-pc,.hud-mob) .ph5{font:600 16px/1.25 var(--ft76,Cinzel),serif!important;letter-spacing:.2em!important;color:var(--brs2,#D4BA8A)!important;text-shadow:0 1px 3px #000!important}
+html body:is(.hud-pc,.hud-mob) :is(.tst5 small,.ach5 span,.ach5 small,#w1title .s,#banner p){font:500 11px/1.3 var(--fb76,Inter),sans-serif!important;letter-spacing:.05em!important;color:var(--brs1,#B89B6A)!important;text-shadow:0 1px 2px #000!important;margin:1px 0 0!important;max-width:none!important}
+html body:is(.hud-pc,.hud-mob) .ach5 i{font-size:13px!important}
+/* dikey/yatay mobil: tek satır, ≤ 24 px */
+html body.hud-mob :is(.tst5,.ach5,#w1title,#banner){display:flex!important;gap:6px;align-items:baseline;justify-content:flex-end;white-space:nowrap;padding:3px 8px!important;max-width:min(70vw,300px)!important}
+html body.hud-mob :is(.tst5 b,.ach5 b,#w1title .n,#banner h2){font-size:12px!important;letter-spacing:.1em!important}
+html body.hud-mob .ph5{font-size:13px!important}
+html body.hud-mob :is(.tst5 small,.ach5 span,.ach5 small,#w1title .s,#banner p){font-size:10px!important;margin:0!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* dikey mobil: yuva sağ sütunda kalır, soldaki konuşma kutusuna taşmaz; başarımda yalnız ad + açıklama */
+@media (max-aspect-ratio:1/1){html body.hud-mob :is(.tst5,.ach5,.ph5,#w1title,#banner){max-width:calc(var(--t-mm,106px) + 92px)!important}}
+html body.hud-mob .ach5 :is(i,small){display:none!important}
+html body.hud-mob .ach5>div{display:flex;gap:6px;align-items:baseline;min-width:0;overflow:hidden}
+/* kayıt günlüğü yuvanın altından başlar (yuva ≈ 24 px) */
+html body.hud-mob #lootlog{margin-top:46px!important}/* günlük zoom .6: 46 → 28 px */
