@@ -43,7 +43,7 @@ async def main():
             ctx=await b.new_context(viewport={'width':W,'height':H},is_mobile=mob,has_touch=mob,user_agent=ua)
             pg=await ctx.new_page()
             await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');Math.random=(()=>{let x=12345;return()=>((x=(x*16807)%2147483647)/2147483647)})();")
-            await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'); await pg.wait_for_timeout(3500)
+            await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html',timeout=180000); await pg.wait_for_timeout(3500)
             ev=lambda c: pg.evaluate('c=>window.__ev(c)',c)
             clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor,#soft64,#hi64').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
             await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1200)

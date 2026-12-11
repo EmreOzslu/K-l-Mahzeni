@@ -4452,6 +4452,13 @@ html body #createO.cr5 .cgo #cGo:active{background:#8C734B!important}
 html body #createO.cr5 .cl *:not(svg *),html body #createO.cr5 .cr *:not(svg *){font-family:var(--kf)!important}
 html body #createO.cr5 #clsInfo h3{font-family:var(--kh)!important}
 
+/* x167 · küçük cila düzeltmeleri (deneyim.py bulguları) */
+/* NPC/panel başlığı dikey mobilde "Demirci Garro…" diye kesiliyordu: uzun ad iki satıra iner */
+html body.mob #pTitle{white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.1!important}
+/* beceri yuvası altındaki ad (Crushing Blow) 52 px kutuya sığmıyordu (okunurluk yazıyı ≥10 px tutar): mobilde yuva 84 px, ad tam genişlik; 5 yuva 436/501 px */
+html body.mob #panel #pBody .ld5 .lds{width:84px!important;min-width:84px!important}
+html body.mob #panel #pBody .ld5 .lds>b{width:100%!important;max-width:none!important}
+
 </style>
 </head>
 <body>
