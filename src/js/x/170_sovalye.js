@@ -83,6 +83,13 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
  for(const k in K.grip){const[a,el,hd,lb,hb,mb]=K.grip[k];if(!a||!el||!hd||!lb||!hb)continue;
   lb.getWorldPosition(v);el.position.copy(a.worldToLocal(v));el.updateMatrixWorld(true);
   hb.getWorldPosition(v);if(mb){mb.getWorldPosition(v2);v.lerp(v2,.55);}hd.position.copy(el.worldToLocal(v));hd.updateMatrixWorld(true);}}
-{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{const c=P&&P.cls;if(P&&P.rig&&KG170.URL[c]&&on170()){const r=P.rig;load170(c,()=>{if(P&&P.rig===r&&P.cls===c)att170(r,c);});}}catch(e){console.warn('sovalye170',e);}return out;};}
+/* GLB yüklenirken prosedürel gövde bir an görünüp sonra GLB'ye atlamasın: yükleme bitene dek rig gizli (en çok 6 sn, hata olursa hemen geri) */
+function wait170(r){const W=r.kgw;if(!W)return;r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&o.visible){o.visible=false;W.push(o);}});}
+function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)o.visible=true;}
+{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{const c=P&&P.cls;if(P&&P.rig&&KG170.URL[c]&&on170()){const r=P.rig,E=KG170.C[c];
+ if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();r.kgc=c;wait170(r);}
+ load170(c,()=>{unwait170(r);if(P&&P.rig===r&&P.cls===c)att170(r,c);});}}catch(e){console.warn('sovalye170',e);}return out;};}
 {const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
-{const _r=renderer.render;renderer.render=function(sc,cam){try{if(P&&P.rig&&P.rig.kg170)u170(P.rig);}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}return _r.apply(this,arguments);};}
+{const _r=renderer.render;renderer.render=function(sc,cam){try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170)u170(r);}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}return _r.apply(this,arguments);};}
+/* açılışta kayıtlı (yoksa varsayılan) sınıfın GLB'si erkenden insin: yaratma ekranı ve ilk giriş beklemesin */
+addEventListener('load',()=>{try{if(on170()){const c=(typeof P!=='undefined'&&P&&KG170.URL[P.cls])?P.cls:'sovalye';load170(c);}}catch(e){}});
