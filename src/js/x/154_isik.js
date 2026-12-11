@@ -3,7 +3,7 @@
    + huzme içinde süzülen ≤192 toz (tek Points; hareket köşe gölgelendiricisinde). Kale: pencere önü sıcak hale (tek InstancedMesh).
    Gerçek ışık yok, kare başına new yok; LOW'da kapalı. Yerleşim kat seed'inden (seeded), bölge grubuyla kalkar. */
 const LT154={cap:8,dust:24,mat:{},geo:{},tex:{},t:0,pulse:[],dm:null,uT:{value:0}};
-const WN154=[];/* kale pencereleri: [x,y,z,nx,nz] (kale21 win() doldurur) */
+var WN154=WN154||[];/* kale pencereleri (var: kale bu modülden önce kurulur, TDZ olmasın): [x,y,z,nx,nz] (kale21 win() doldurur) */
 function lxTex154(k){if(LT154.tex[k])return LT154.tex[k];const c=document.createElement('canvas'),g=c.getContext('2d');
  if(k==='b'){c.width=32;c.height=128;const im=g.createImageData(32,128);
   for(let y=0;y<128;y++){const v=y/127;/* v=0 tepe */const fv=Math.min(1,v*5)*(.35+.65*Math.sin(Math.min(1,v*1.15)*1.4+.2)*(1-v*.35))*Math.min(1,(1-v)*6);

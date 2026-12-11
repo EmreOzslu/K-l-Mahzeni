@@ -362,3 +362,4 @@
 | `x/152_decal.js` | x152 · Yer çıkartması ve çevresel hikâye (V1-15) | 5 |
 | `x/153_ipad.js` | IPAD153 · iPad/büyük dokunmatik ekran: piksel bütçesi + arka plandan dönüş onarımı | 4 |
 | `x/154_isik.js` | x154 · Hacimsel ışık ve toz (V1-16) | 7 |
+| `x/157_kuyu3.js` | x157 · Kuyu 3 · zindan girişi kalite denemesi: kuyunun taşı ve demiri kendi PBR malzemesine geçer (normal haritalı kesme taş + paslı demir), çevresine CC0 Poly Haven donatısı (sandık, fıçı, kova, alet) | 6 |

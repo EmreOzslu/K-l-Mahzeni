@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-351 fonksiyon sarılıyor, toplam 1256 sarmalayıcı.
+353 fonksiyon sarılıyor, toplam 1259 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -184,6 +184,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `snapPush` | 12c_party.js | 2 | 97_net10 → 99zzzzzzzzzz_net18 |
 | `drwToggle10` | 99n_drawer10.js | 2 | 99p_sfx10 → 32_kumanda |
 | `evRoll` | 13_content.js | 2 | 99r_coop10 → 99zzzzzz_dov16 |
+| `build21` | 99zzzzzzzzzzzzz_kale21.js | 2 | 99yk_kasaba148 → 157_kuyu3 |
 | `updateLabels` | 08_events.js | 2 | 99zz_perf11 → 99zzzz_set14 |
 | `genTown` | 06_world.js | 2 | 99zzz_body12 → 99zzzzzzzzzzzzz_kale21 |
 | `buildTown` | 10_main.js | 2 | 99zzz_body12 → 99zzzzzzzzzzzzz_kale21 |
@@ -263,7 +264,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `castSpear` | 16_fun.js | 1 | 99x_bal11 |
 | `houseRoofs21` | 99zzzzzzzzzzzzz_kale21.js | 1 | 99yk_kasaba148 |
 | `shell21` | 99zzzzzzzzzzzzz_kale21.js | 1 | 99yk_kasaba148 |
-| `build21` | 99zzzzzzzzzzzzz_kale21.js | 1 | 99yk_kasaba148 |
 | `ashRain11` | 99z_boss11.js | 1 | 99zz_perf11 |
 | `coopMob10` | 99r_coop10.js | 1 | 99zz_perf11 |
 | `optApply` | 18_km2.js | 1 | 99zzz_a11y12 |
@@ -412,3 +412,5 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `cageTick21` | 99zzzzzzzzzzzzz_kale21.js | 1 | 151_kuyu2 |
 | `on138` | 138_kilit.js | 1 | 153_ipad |
 | `drsTick` | 12c_party.js | 1 | 153_ipad |
+| `wellGlow78` | 78_faz3.js | 1 | 157_kuyu3 |
+| `beamAt11` | 99y_nav11.js | 1 | 157_kuyu3 |
