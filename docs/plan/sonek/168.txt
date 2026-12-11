@@ -1,0 +1,3 @@
+dal: ccr-d240258c-rvdft7
+tarih: 2026-12-11
+modül: src/js/x/168_duru.js
