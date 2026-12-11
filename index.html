@@ -2534,6 +2534,20 @@ html body #panel .tz .tzmod{min-height:44px;box-sizing:border-box;display:flex;a
 .tz .tzmod:focus-visible{outline:2px solid var(--brs2,#D4BA8A);outline-offset:1px}
 .tz .tzw163{display:block;margin-top:4px;color:#8f836f;font-size:11px;opacity:.85}
 
+.set164{margin-top:6px;padding-top:5px;border-top:1px solid var(--line,#3D3731);font-size:12px;line-height:1.35}
+.set164 .sn{color:var(--brs2,#D4BA8A);font-family:Cinzel,serif;letter-spacing:.04em}
+.set164 .sn em{font-style:normal;color:var(--brs0,#8C734B);margin-left:4px}
+.set164 .sic{display:flex;gap:4px;margin:4px 0}
+.set164 .sic i{width:22px;height:22px;display:block;box-sizing:border-box;padding:3px;border-radius:2px;border:1px solid transparent}
+.set164 .sic svg{width:100%;height:100%;display:block;fill:currentColor;stroke:currentColor}
+.set164 .sic i.on{color:var(--brs2,#D4BA8A);border-color:var(--brs0,#8C734B);background:#1f1b16}
+.set164 .sic i.off{color:var(--brs1,#B89B6A);opacity:.25;border:1px dashed var(--brs0,#8C734B)}
+.set164 .act{color:var(--brs2,#D4BA8A)}
+.set164 .act b{color:var(--brs1,#B89B6A)}
+.set164 .idle{color:#8a8176;opacity:.55}
+.ic5.e.sl.sm{border:1px dashed var(--brs0,#8C734B)}
+.ic5.e.sl.sm svg{color:var(--brs1,#B89B6A);fill:currentColor;opacity:.4}
+
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
 #cin27 .lg27 button{position:sticky;bottom:0;min-height:44px}
@@ -10838,7 +10852,7 @@ function skillInst(key){const sk=SKILLS[key];const atk=sk.tags.includes('attack'
  const castT=sk.anim==='slam'?.6:sk.anim==='shoot'?.4:.42;
  s.rate=atk?ST.aspd*(sk.rate||1)*s.speed:ST.cspd*s.speed/castT;
  return s;}
-function minionInst(kind){const s=skillInst(kind==='skelM'?'r_buyucu':kind==='golem'?'r_golem':'r_iskelet');const b=ST.spBase*(1+(ST.minionP+ST.inc.spell*.3)/100)*ST.more.all;
+function minionInst(kind){const s=skillInst(kind==='skelM'?'r_buyucu':kind==='golem'?'r_golem':'r_iskelet');const b=ST.spBase*(1+(ST.minionP+ST.inc.spell*.3)/100)*ST.more.all*(ST.minMore164||1);
  const m={skelW:.55,skelM:.5,golem:1.3}[kind]||.5;s.pk={phys:0,fire:0,cold:0,light:0};s.pk[kind==='skelM'?'cold':'phys']=b*m;s.atk=true;s.coef=.2;s.crit=5;s.ign=0;s.stun=ST.stun;return s;}
 
 /* ================= DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak ================= */
@@ -12059,7 +12073,7 @@ let itabOk=it=>(ITAB==='all'&&it.kind!=='charm')||(ITAB==='charm'&&it.kind==='ch
 const DPOS={helm:[50,3],amulet:[78,8],weapon:[18,30],armor:[50,30],gloves:[18,56],ring1:[78,36],ring2:[82,60],belt:[50,56],boots:[50,79]};
 function invHTML(){const sel=SEL&&SEL.it;
  let h=`<div class="inv5"><div class="dollw"><div class="doll5"><svg class="sil" viewBox="0 0 100 120"><path d="M50 6c-8 0-12 6-12 13s5 12 12 12 12-5 12-12-4-13-12-13zM34 34c-8 2-14 8-16 18l-4 30 8 2 6-26 2 40-4 34h12l6-30 6 30h12l-4-34 2-40 6 26 8-2-4-30c-2-10-8-16-16-18z" fill="currentColor"/></svg>`;
- for(const sl of DOLL){const[x,y]=DPOS[sl];const it=P.eq[sl];h+=`<div class="ds" style="left:${x}%;top:${y}%">${it?cellHTML(it,`data-eq="${sl}"`,sel===it):`<div class="ic5 e sl"><svg viewBox="0 0 24 24">${IICON[SLOTICON[sl]]}</svg></div>`}<small>${SLN[sl]}</small></div>`;}
+ for(const sl of DOLL){const[x,y]=DPOS[sl];const it=P.eq[sl];h+=`<div class="ds" style="left:${x}%;top:${y}%">${it?cellHTML(it,`data-eq="${sl}"`,sel===it):`<div class="ic5 e sl${typeof setMiss164==='function'&&setMiss164(sl)?' sm':''}"><svg viewBox="0 0 24 24">${IICON[SLOTICON[sl]]}</svg></div>`}<small>${SLN[sl]}</small></div>`;}
  h+=`</div><div class="chr">${[0,1,2].map(i=>i<ST.charm?(P.charms[i]?cellHTML(P.charms[i],`data-ch="${i}"`,sel===P.charms[i]):`<div class="ic5 e sl"><svg viewBox="0 0 24 24">${IICON.charm}</svg></div>`):`<div class="ic5 e lock">⚿</div>`).join('')}<span>Tılsımlar</span></div>`;
  const sn=statSnap(),bar=(n,v,mx,c)=>`<div class="sb5"><span>${n}</span><i><u style="width:${Math.min(100,v/mx*100).toFixed(0)}%;background:${c}"></u></i><b>${Math.round(v)}</b></div>`;
  h+=`<div class="st5">${bar('Can',sn.maxHp,Math.max(200,P.lvl*30),'#d03a2a')}${sn.maxEs?bar('Kalkan',sn.maxEs,Math.max(100,P.lvl*20),'#7fd0ff'):''}${bar('Zırh',sn.armor,Math.max(200,P.lvl*25),'#b0a080')}${bar('Kaçınma',sn.eva,Math.max(200,P.lvl*25),'#9fe07a')}${bar('Saldırı',sn.atk,Math.max(40,P.lvl*6),'#ff8a3c')}${bar('Büyü',sn.spell,Math.max(40,P.lvl*6),'#7a8aff')}
@@ -16268,13 +16282,13 @@ function chaseOn(k){for(const s of EQS){const it=P.eq[s];if(it&&it.chase===k)ret
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const T=$('#pTabs');if(PANEL==='pas'&&T&&!T.querySelector('[data-oth]')){T.insertAdjacentHTML('beforeend','<button class="tab" data-oth="1">Yeminler</button>');T.querySelector('[data-oth]').onclick=()=>openX('oath');}}catch(e){}return r;};}
 XP.oath={t:'Yeminler · Kilit Taşları',html(){const O=P.oath||[];return`<div class="oth"><small>En fazla 2 yemin. Her biri sert bir ödün ister; ücretsiz bozulur.</small>${Object.keys(OATHS).map(k=>`<button class="khf${O.includes(k)?' on':''}" data-oa="${k}"><b>${OATHS[k].n}</b><small>${esc(OATHS[k].d)}</small></button>`).join('')}
  <div class="sub">Eşik ustalıkları (otomatik)</div><div class="bpl"><span>${ST.thrEl?'✓':'◇'} Üç direnç de %75: %8 daha fazla hasar</span><span>${ST.thrAr?'✓':'◇'} 2500 zırh: %8 daha az fiziksel hasar</span><span>${ST.thrEv?'✓':'◇'} 2500 kaçınma: %6 hareket hızı</span></div>
- <div class="sub">Aktif setler</div><div class="bpl">${Object.entries(setCounts()).map(([k,n])=>`<span><b>${SETS[k].n}</b> ${n}/3 · ${SETS[k].b2}${n>=3?' · '+SETS[k].b3:''}</span>`).join('')||'<span>Set yok. Nadir ve efsanevi düşüşlerin %5’i set parçası.</span>'}</div></div>`;},
+ <div class="sub">Aktif setler</div><div class="bpl">${Object.entries(setCounts()).map(([k,n])=>`<span><b>${SETS[k].n}</b> ${setLine164(k,n)}</span>`).join('')||'<span>Set yok. Nadir ve efsanevi düşüşlerin %5’i set parçası.</span>'}</div></div>`;},
  bind(B){B.querySelectorAll('[data-oa]').forEach(b=>b.onclick=()=>{const k=b.dataset.oa;P.oath=P.oath||[];if(P.oath.includes(k))P.oath=P.oath.filter(x=>x!==k);else{if(P.oath.length>=2){msg('En fazla 2 yemin');return;}P.oath.push(k);}calcStats();sfx('craft');save();renderPanel();});}};
 /* ---- GELİŞMİŞ İPUCU: kademe, aralık, yerel/küresel, etiket ---- */
 {const _tf=tipFull;tipFull=function(S){let h=_tf.apply(this,arguments);try{const it=S&&S.it;if(it&&it.kind==='gear'&&!it.unid){let x='<div class="adv"><b>Gelişmiş</b>';
  for(const m of it.mods){const a=AFFK[m.k];if(!a)continue;const lo=a.a*tierM(it.il,a.p),hi=a.b*tierM(it.il,a.p);const f=hi>lo?Math.max(0,Math.min(1,(m.v-lo)/(hi-lo))):1;const T=5-Math.min(4,Math.floor(f*5));
   const loc=it.slot==='weapon'&&m.k==='physFlat'?'Yerel':'Küresel';const pool=/P$|More/.test(m.k)?'toplamsal %':'düz';x+=`<span>${m.lock?'⚿':m.bench?'⚒':''}T${T} · ${esc(modText(m.k,m.v))} <i>[${a.f?lo.toFixed(1):Math.round(lo)}–${a.f?hi.toFixed(1):Math.round(hi)}] ${loc} · ${pool}${tagOf(m.k).length?' · '+tagOf(m.k).map(t=>TAGS[t][0]).join('/'):''}</i></span>`;}
- if(it.rar>=1&&it.rar<=3)x+=`<span>Üretim potansiyeli: ${fpOf(it)}</span>`;if(it.set){const S2=SETS[it.set];x+=`<span class="st">${S2.n} (${S2.sl.join(', ')}) · 2: ${S2.b2} · 3: ${S2.b3}</span>`;}if(it.chase)x+=`<span class="ch">${esc(CHASE[it.chase].d)}</span>`;
+ if(it.rar>=1&&it.rar<=3)x+=`<span>Üretim potansiyeli: ${fpOf(it)}</span>`;if(it.set&&SETS[it.set]&&!SETS[it.set].six){const S2=SETS[it.set];x+=`<span class="st">${S2.n} (${S2.sl.join(', ')}) · 2: ${S2.b2} · 3: ${S2.b3}</span>`;}if(it.chase)x+=`<span class="ch">${esc(CHASE[it.chase].d)}</span>`;
  h=h.replace('<div class="xlk">',x+'</div><div class="xlk">');if(!h.includes('class="adv"'))h+=x+'</div>';}}catch(e){}return h;};}
 
 /* ================= ÖLÜM KAYDI · DONANIM PROFİLLERİ · PATLATMA KOMBOSU · AV ODAĞI · ARAMA ================= */
@@ -19901,7 +19915,7 @@ function skBon15(key){let b=0;const a=P&&P.eq&&P.eq.amulet;if(a&&!a.unid&&a.sks1
 /* --- kart satırları: aile, set sayacı, beceri yuvaları --- */
 {const _tip=tipHTML;tipHTML=function(it){let h=_tip.apply(this,arguments);try{if(it&&it.kind==='gear'&&!it.unid){let x='';
   const c=famOf15(it);for(const f in c)if(c[f]>=2){const F=DI15C.fam[f];x+=`<div class="bs" style="color:${c[f]>=3?F.c:'#9a8f80'}">${c[f]>=3?'✦':'◇'} ${F.n} ailesi ${Math.min(3,c[f])}/3${c[f]>=3?' · '+F.d:''}</div>`;}
-  if(it.set&&typeof SETS!=='undefined'&&SETS[it.set]){let n=0;for(const s in P.eq){const q=P.eq[s];if(q&&q.set===it.set&&!q.unid)n++;}x+=`<div class="bs" style="color:${n>=2?'#7fef7f':'#9a8f80'}">Set: ${SETS[it.set].n} · kuşanılı ${n}/3</div>`;}
+  if(it.set&&typeof SETS!=='undefined'&&SETS[it.set]){let n=0;for(const s in P.eq){const q=P.eq[s];if(q&&q.set===it.set&&!q.unid)n++;}x+=`<div class="bs" style="color:${n>=2?'#7fef7f':'#9a8f80'}">Set: ${SETS[it.set].n} · kuşanılı ${n}/${SETS[it.set].sl.length}</div>`;}
   if(it.sks15)for(const s of it.sks15)x+=`<div class="bs" style="color:#ffd070">◆ ${SKILLS[s.k]?SKILLS[s.k].n:s.k}: +%${s.v} hasar</div>`;
   if(x)h+=x;}}catch(e){}return h;};}
 /* --- #11 · Kalite aktarımı: yuvadaki eşya kalitesi daha düşük yenisiyle değişince onay --- */
@@ -34752,6 +34766,41 @@ TZA.pick={n:T16('Seçerek Yeniden At','Targeted Reroll'),d:T16('Seçili özelli�
   return ot+' → '+modText(m.k,m.v)+' · '+(hit?T16('Etiket tuttu','Tag hit'):T16('Tutmadı','Missed')+' · '+T16('Parıltı ','Glint ')+P.par+'/5');}};
 {const _d=tzDone;tzDone=function(){if(TZ.keep!=null){TZ.m=TZ.keep;TZ.keep=null;}return _d.apply(this,arguments);};}
 {const _h=XP.tezgah.html;XP.tezgah.html=function(){let h=_h.apply(this,arguments);try{const it=tzCur(),w=it&&why163(it);if(w)h=h.replace('<small class="tzd">','<small class="tzw163">'+esc(w)+' ('+TZA.pick.n+')</small><small class="tzd">');}catch(e){}return h;};}
+})();
+
+/* V2-13 Set bonusları 2/4/6: yeni 6 parçalı setler, sayım önbelleği (SC164), ipucu ve ekipman silueti */
+var SC164=null;
+(function(){
+const SL6=['helm','armor','gloves','boots','belt','amulet'];
+Object.assign(SETS,{
+ kul:{n:'Kül Muhafızı',six:1,sl:SL6,b2:'%25 artırılmış zırh',b4:'%10 daha az hasar alırsın, %1 can emme',b6:'Yakın dövüş %30 daha fazla hasar, %50 sersemletme'},
+ kuzgun:{n:'Kuzgun Avcısı',six:1,sl:SL6,b2:'%15 saldırı hızı',b4:'Mermili becerilere +1 mermi',b6:'Mermiler +2 deler, mermili beceriler %20 daha fazla hasar'},
+ sisk:{n:'Sis Kuyusu Rahibi',six:1,sl:SL6,b2:'%20 büyü hasarı',b4:'%15 bekleme azalması, %20 enerji kalkanı',b6:'Büyüler %25 daha fazla hasar'},
+ kemikk:{n:'Kemik Kâhini',six:1,sl:SL6,b2:'+1 maksimum minyon',b4:'Minyon hasarı +%30',b6:'+2 maksimum minyon, %15 daha fazla minyon hasarı'}});
+const TH=S=>S.six?[[2,S.b2],[4,S.b4],[6,S.b6]]:[[2,S.b2],[3,S.b3]];
+function calc(){const c={};for(const s of EQS){const it=P.eq[s];if(it&&it.set&&!it.unid&&SETS[it.set])c[it.set]=(c[it.set]||0)+1;}
+ const act={};Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,2).forEach(([k,n])=>{if(n>=2)act[k]=n;});return act;}
+setCounts=function(){return SC164||(SC164=calc());};
+{const _gs=gatherStats;gatherStats=function(){SC164=null;try{for(const it of P.inv)if(it&&it.set&&!SETS[it.set])delete it.set;for(const s of EQS){const q=P.eq[s];if(q&&q.set&&!SETS[q.set])delete q.set;}}catch(e){}
+ const s=_gs.apply(this,arguments);try{const A=setCounts(),add=(k,v)=>{s[k]=(s[k]||0)+v;};
+ if(A.kul>=2)add('armP',25);if(A.kul>=4)add('leech',1);
+ if(A.kuzgun>=2)add('aspd',15);if(A.kuzgun>=4)add('extraProj',1);if(A.kuzgun>=6)add('pierceAll',2);
+ if(A.sisk>=2)add('spellP',20);if(A.sisk>=4){add('cdr',15);add('esP',20);}
+ if(A.kemikk>=2)add('minionMax',1);if(A.kemikk>=4)add('minionP',30);if(A.kemikk>=6)add('minionMax',2);}catch(e){}return s;};}
+{const _cs=calcStats;calcStats=function(){const r=_cs.apply(this,arguments);try{const A=setCounts();ST.minMore164=A.kemikk>=6?1.15:1;ST.less164=A.kul>=4?.9:1;}catch(e){}return r;};}
+{const _sp=skPre;skPre=function(s,sk){_sp.apply(this,arguments);const A=SC164;if(!A)return;const t=sk.tags;
+ if(A.kul>=6&&t.includes('melee')){s.more*=1.3;s.stun*=1.5;}
+ if(A.kuzgun>=6&&t.includes('projectile'))s.more*=1.2;
+ if(A.sisk>=6&&t.includes('spell'))s.more*=1.25;};}
+{const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg){if(SC164&&SC164.kul>=4)arguments[1]=dmg*.9;return _eh.apply(this,arguments);};}
+window.setLine164=function(k,n){const S=SETS[k];if(!S.six)return`${n}/3 · ${S.b2}${n>=3?' · '+S.b3:''}`;return`${n}/6 · ${TH(S).filter(t=>n>=t[0]).map(t=>t[1]).join(' · ')}`;};
+window.setMiss164=function(sl){const A=SC164||setCounts();for(const k in A){const S=SETS[k];if(S&&S.sl.includes(sl))return k;}return '';};
+function ico(sl){return`<svg viewBox="0 0 24 24">${IICON[SLOTICON[sl==='ring'?'ring1':sl]]}</svg>`;}
+{const _t=tipHTML;tipHTML=function(it){let h=_t.apply(this,arguments);try{if(it&&it.kind==='gear'&&it.set&&SETS[it.set]){const S=SETS[it.set],k=it.set;
+ const have={};for(const s of EQS){const q=P.eq[s];if(q&&q.set===k&&!q.unid)have[q.slot]=(have[q.slot]||0)+1;}
+ let n=0;const ic=S.sl.map(sl=>{const on=have[sl]>0;if(on){have[sl]--;n++;}return`<i class="${on?'on':'off'}">${ico(sl)}</i>`;}).join('');
+ const A=setCounts();const rows=TH(S).map(t=>`<div class="${n>=t[0]&&A[k]>=t[0]?'act':'idle'}"><b>${t[0]}</b> ${t[1]}</div>`).join('');
+ h+=`<div class="set164"><div class="sn">${S.n} <em>${n}/${S.sl.length}</em></div><div class="sic">${ic}</div>${rows}</div>`;}}catch(e){}return h;};}
 })();
 
 })();

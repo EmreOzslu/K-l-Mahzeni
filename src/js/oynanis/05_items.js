@@ -143,5 +143,5 @@ function skillInst(key){const sk=SKILLS[key];const atk=sk.tags.includes('attack'
  const castT=sk.anim==='slam'?.6:sk.anim==='shoot'?.4:.42;
  s.rate=atk?ST.aspd*(sk.rate||1)*s.speed:ST.cspd*s.speed/castT;
  return s;}
-function minionInst(kind){const s=skillInst(kind==='skelM'?'r_buyucu':kind==='golem'?'r_golem':'r_iskelet');const b=ST.spBase*(1+(ST.minionP+ST.inc.spell*.3)/100)*ST.more.all;
+function minionInst(kind){const s=skillInst(kind==='skelM'?'r_buyucu':kind==='golem'?'r_golem':'r_iskelet');const b=ST.spBase*(1+(ST.minionP+ST.inc.spell*.3)/100)*ST.more.all*(ST.minMore164||1);
  const m={skelW:.55,skelM:.5,golem:1.3}[kind]||.5;s.pk={phys:0,fire:0,cold:0,light:0};s.pk[kind==='skelM'?'cold':'phys']=b*m;s.atk=true;s.coef=.2;s.crit=5;s.ign=0;s.stun=ST.stun;return s;}
