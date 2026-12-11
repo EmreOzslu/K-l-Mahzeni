@@ -4458,6 +4458,8 @@ html body.mob #pTitle{white-space:normal!important;text-overflow:clip!important;
 /* beceri yuvası altındaki ad (Crushing Blow) 52 px kutuya sığmıyordu (okunurluk yazıyı ≥10 px tutar): mobilde yuva 84 px, ad tam genişlik; 5 yuva 436/501 px */
 html body.mob #panel #pBody .ld5 .lds{width:84px!important;min-width:84px!important}
 html body.mob #panel #pBody .ld5 .lds>b{width:100%!important;max-width:none!important}
+/* mobilde ✕ sekme satırının (order 3) ardından kendi satırına düşüyordu (~40 px boş şerit): başlık + altın satırının sağ ucuna */
+html body.mob #panel .ph #pClose{order:2!important}
 
 </style>
 </head>
