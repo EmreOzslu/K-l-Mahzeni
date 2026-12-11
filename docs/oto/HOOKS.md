@@ -189,6 +189,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `genTown` | 06_world.js | 2 | 99zzz_body12 → 99zzzzzzzzzzzzz_kale21 |
 | `buildTown` | 10_main.js | 2 | 99zzz_body12 → 99zzzzzzzzzzzzz_kale21 |
 | `proGate10` | 99k_prolog10.js | 2 | 99zzz_content12 → 99zzz_v12 |
+| `tzDone` | 54_craft.js | 2 | 99zzz_content12 → 163_secerek |
 | `boltFx` | 03_engine.js | 2 | 99zzz_fx13 → 99zzz_v12 |
 | `disposeZone` | 10_main.js | 2 | 99zzz_perf12 → 33_ayar |
 | `netRevived` | 13_content.js | 2 | 99zzz_snd12 → 99zzzzzz_fix16 |
@@ -271,7 +272,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `optApply` | 18_km2.js | 1 | 99zzz_a11y12 |
 | `qgSpawn10` | 98_town10.js | 1 | 99zzz_body12 |
 | `gather11` | 99zzz_base11.js | 1 | 99zzz_content12 |
-| `tzDone` | 54_craft.js | 1 | 99zzz_content12 |
 | `v5Floor` | 61_v15.js | 1 | 99zzz_di15f |
 | `kdxRows15` | 99zzz_di15d.js | 1 | 99zzz_di15f |
 | `spawnProj` | 07_combat.js | 1 | 99zzz_fx13 |
