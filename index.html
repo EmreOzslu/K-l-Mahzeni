@@ -24087,19 +24087,22 @@ function shell21(b,S,W,Cl,Gl,Mt,fadeS,fadeR,WB){WB=WB||S;const[x0,y0,x1,y1]=b.r;
   const pier=(a,c)=>{const[px,pz]=at((a+c)/2);bag.add(G21.box,px,H/2,pz,c-a,H,1,SC,0,K.phi,0);bag.add(G21.box,px,.32,pz,c-a+.06,.64,1.22,PC,0,K.phi,0);S.add(G21.box,px,.11,pz,c-a+.22,.22,1.48,dim21(PC,.85),0,K.phi,0);};
   pier(-.55,t0);pier(t1,K.L+.55);{const[px,pz]=at(K.L/2);bag.add(G21.box,px,H-.45,pz,t1-t0,.9,1,SC,0,K.phi,0);S.add(G21.box,px+K.nx*.85,.05,pz+K.nz*.85,t1-t0+.9,.1,1.5,PT,0,K.phi,0);}
   /* kapı çerçevesi, tente (renk kodu), saçak şeridi */
-  for(const t of [t0,t1]){const[px,pz]=at(t);W.box(px+K.nx*.05,1.65,pz+K.nz*.05,.3,3.3,.3,BC);}
-  {const[px,pz]=at(K.L/2);W.add(G21.box,px+K.nx*.05,3.35,pz+K.nz*.05,t1-t0+.5,.26,1.18,BC,0,K.phi,0);
+  /* güney (solan) kapı: lento + dikmeler duvarla birlikte solar; yoksa içeriden bakınca duvarsız havada koyu levha kalır */const FW=K.sz>0&&b._fD?b._fD:W;
+  for(const t of [t0,t1]){const[px,pz]=at(t);FW.box(px+K.nx*.05,1.65,pz+K.nz*.05,.3,3.3,.3,BC);}
+  {const[px,pz]=at(K.L/2);FW.add(G21.box,px+K.nx*.05,3.35,pz+K.nz*.05,t1-t0+.5,.26,1.18,BC,0,K.phi,0);
    addYX21(AW,G21.box,px+K.nx*.82,3.55,pz+K.nz*.82,t1-t0+1.2,.07,1.45,dim21(b.col,.55),.32,K.phi);
    AW.add(G21.box,px+K.nx*1.5,3.18,pz+K.nz*1.5,t1-t0+1.2,.38,.05,dim21(b.col,.5),0,K.phi,0);}
   /* sundurma direği: köşe yerinde kalır, çatı girişin üstünü örter */
-  const ox=K.sx>0?X1-.18:X0+.18,oz=K.sz>0?Z1-.18:Z0+.18;W.box(ox,H/2,oz,.4,H+.1,.4,BC);S.box(ox,.2,oz,.78,.4,.78,PC);
+  const ox=K.sx>0?X1-.18:X0+.18,oz=K.sz>0?Z1-.18:Z0+.18;FW.box(ox,H/2,oz,.4,H+.1,.4,BC);S.box(ox,.2,oz,.78,.4,.78,PC);
   /* tabela kolu + tabela (atlas), fener */
   const[sx2,sz2]=at(K.L+.15);W.add(G21.box,sx2+K.nx*.45,3.05,sz2+K.nz*.45,.95,.09,.09,BC,0,K.phi+Math.PI/2,0);
   b.sign={x:sx2+K.nx*.95,z:sz2+K.nz*.95,ry:K.phi};
   const[lx,lz]=at(.2);Mt.box(lx+K.nx*.65,2.45,lz+K.nz*.65,.24,.36,.24,0x2a2622);Gl.box(lx+K.nx*.65,2.45,lz+K.nz*.65,.15,.24,.15,0xffc070);b.lamp=[lx+K.nx*.65,2.45,lz+K.nz*.65];
   dEnd=K;}
  /* ahşap kirişler: tepe kuşağı + köşe dikmeleri (Mühürhane'de koyu taş) */
- W.box(cx,H+.08,Z0+.5,w+.3,.24,1.2,BC);W.box(X0+.5,H+.08,cz,1.2,.24,d+.3,BC);W.box(X1-.5,H+.08,cz,1.2,.24,d+.3,BC);fadeR.box(cx,H+.08,Z1-.5,w+.3,.24,1.2,BC);
+ /* tepe kuşağı pah köşesinde duvarla biter (yoksa pahlı köşede havada koyu levha kalır) */
+ const tb=(s,L0,L1)=>{const t=trim(s);return t?[t[0]-.15,t[1]+.15]:[L0-.15,L1+.15];};{const hx=tb('n',X0,X1),hw=tb('w',Z0,Z1),he=tb('e',Z0,Z1),hs=tb('s',X0,X1);
+ W.box((hx[0]+hx[1])/2,H+.08,Z0+.5,hx[1]-hx[0],.24,1.2,BC);W.box(X0+.5,H+.08,(hw[0]+hw[1])/2,1.2,.24,hw[1]-hw[0],BC);W.box(X1-.5,H+.08,(he[0]+he[1])/2,1.2,.24,he[1]-he[0],BC);fadeR.box((hs[0]+hs[1])/2,H+.08,Z1-.5,hs[1]-hs[0],.24,1.2,BC);}
  for(const[px,pz] of [[X0,Z0],[X1,Z0],[X0,Z1],[X1,Z1]]){if(K&&((px===X1)===(K.sx>0))&&((pz===Z1)===(K.sz>0)))continue;W.box(px+(px===X0?.08:-.08),H/2,pz+(pz===Z0?.08:-.08),.36,H+.1,.36,BC);}
  /* çatı: işleve göre renk/eğim; Talimhane düz dam + mazgal */
  const rc=RC21[b.id]||[mix21(ROOF21,b.col,.42),.62];const rcol=mix21(rc[0],b.col,.07);let rh=0;
