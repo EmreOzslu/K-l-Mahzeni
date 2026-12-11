@@ -68,3 +68,10 @@
 - [ ] 4 · Malzeme: tek renk yüzey yok; malzemeye göre pürüzlülük ve aşınma; ayak zeminde, temas gölgesi var.
 - [ ] 5 · Tür: düşmanda arketip beden ve okunur hazırlık/vuruş/toparlanma; patronda aksesuarlar kemikte; hayvanda adım fazı.
 - [ ] 6 · Bütçe: `tools/beden.py --kapi` (çizim çağrısı, üçgen, kutu sayısı, ayak teması) ve `tools/perf.py` geçer; `--foto` yakın çekimi bakıldı; LOW kalitede sade.
+
+## Sınıf kimliği: beden değil, eşya (Emre kararı, 2026-12-11)
+Sınıflar arası farkı **ağırlıklı olarak eşyadan** al: zırh parçalarının biçimi, malzemesi, süsü, katmanları, silah ve aksesuar. Beden tipi (kas/kilo) yalnız hafif bir taban farkı; asıl iş üstüne giyilende.
+- **Taban gövde:** cinsiyet başına ortak, kas/kilo farkı ölçülü (nekromant zayıf, şövalye yapılı yeter; uç değerlere gitme). `tools/blender/mh.py` kas/kilo ızgarası buna yeter.
+- **Kimlik eşyada:** her sınıfın yuva parçaları (kg_helm/armor/gloves/boots/belt) kendi dilinde: şövalye plaka + pirinç + tabard; bekçi demir + zincir + turkuaz; nekromant deri korse + kemik + kukuleta. Yeni sınıf = yeni parça seti, aynı gövde boru hattı.
+- **Gelecek adım:** parçalar nadirlik/eşya türüne göre çeşitlensin (aynı yuvaya birden çok model ya da renk/süs varyantı); karakter eşya topladıkça görünüşü değişsin (Diablo/PoE yolu).
+- **Destek katmanları:** duruş ve yürüyüş (CLS17, 171) silueti tamamlar; beden farkı bunlardan sonra gelir.
