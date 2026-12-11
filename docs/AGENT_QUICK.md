@@ -1,6 +1,19 @@
-# AGENT_QUICK · tek okumada başla
+# Kül Mahzeni · İhtiyaca göre ajan rehberi
 
-Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (mobil + masaüstü + iPad/kumanda). Kullanıcı **Emre**: Türkçe, kısa, doğal yaz; test edemediğini açıkça söyle. **Bu kart yeterli**; başka belgeyi yalnız aşağıdaki haritadan, gerektiği kadar (`grep -n`) oku.
+Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (mobil + masaüstü + iPad/kumanda). Kullanıcı **Emre**: Türkçe, kısa, doğal yaz; test edemediğini açıkça söyle. Kök giriş dosyaları başlangıç için yeterli. Aşağıdan sadece işinle ilgili bölümü aç.
+
+## Hangi bölümü okumalı?
+
+| İş | Oku |
+| --- | --- |
+| Görev seçme, düzenleme ve test | §2–3 |
+| Kare başı kod, model, ışık, efekt veya doku | §1–3 |
+| HUD, panel, mobil görünüm | §2–4 |
+| Açıkça istenen fabrika veya uzman akışı | §5 |
+| Bir kanca veya belgenin adresi | §6–7 |
+| Codex, Opus ve Gemini paralel | §8 |
+
+Terminalde önce `rg -n '^## ' docs/AGENT_QUICK.md` ile sınırları bul; yalnız seçtiğin bölümü aç.
 
 ## 1 · 60 FPS şiarı (her şeyden önce)
 - FPS düşüren değişiklik kabul edilmez. Hedef: orta sınıf Android + iPad (MID kalite).
@@ -10,11 +23,11 @@ Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (m
 - Cihazda ölçülmediyse "cihazda ölçülmedi" yaz. Cihaz ölçümü: oyunda `?prof` → Ölç → İndir → `python3 tools/olcum.py dosya.txt "Cihaz"`.
 
 ## 2 · Bir iş nasıl yapılır
-1. `tools/sync.sh` (main'i al) → `python3 tools/plan.py siradaki` ya da Emre'nin verdiği kod → `plan.py al V7-04`.
-2. Kodu bul: `kx.py d AD` (tanım + sarmalayıcılar) · `kx.py g 'desen' [-f dosya]` · `kx.py s dosya:satır@ofset` · `kx.py m 'anahtar'` (modül haritası).
+1. Verilmiş iş kodunu `python3 tools/plan.py bak KOD` ile aç. İş seçmen istendiyse `python3 tools/plan.py siradaki -n 3`. Paralel çalışma için önce §8; başkasıyla aynı kodu alma.
+2. Kodu `python3 tools/kx.py --kisa d AD` veya `python3 tools/kx.py --kisa g 'desen' -n 8 [-f dosya]` ile bul. Kesit için `--kisa s dosya:satır@ofset`; modül için `--kisa m 'anahtar'`.
 3. Yeni modül: `plan.py sonek <ad>` → `src/js/x/<NN>_<ad>.js` (globaller `…NN` ile biter). Yeni stil: `src/css/<NN>_<ad>.css`. `99zzz…` dosya açma, `style.css`'e ekleme.
 4. Kapılar (işe göre): `tools/build.py` · `qa.py --quick` · `perf.py` · HUD/CSS → `hud.py` (7 ekran, kalıcı çakışma 0) · tuş → `tik.py` · oyuncu deneyimi (HUD/dokunma/NPC/şehir) → `deneyim.py` · yeni varlık → `lisans.py` · görünüş → `gorsel.py --ref` önce, `gorsel.py` sonra · beden/model → `beden.py --kapi`.
-5. Gönder: `KM_COAUTHOR="…" KM_SESSION="…" tools/ship.sh "Türkçe mesaj"` (derler, QA, main'i alır, dala + main'e iter; belge işinde `--noqa`). Ardından `plan.py bitir V7-04 "not; cihazda ölçülmedi"`.
+5. Yetkilendirilmiş görev dalına göndermek için `tools/ship.sh "Türkçe mesaj" --nomain` kullan. `main` sevkiyatı yalnız Emre'nin görevlendirdiği tek yayıncıya ait. Bitti kaydını kullanıcıya teslim ve birleştirme doğrulanmadan yazma.
 6. Emre'ye 3–6 satır: yapılan, doğrulanmayan, commit.
 
 ## 3 · Altın kurallar
@@ -35,8 +48,8 @@ pirinç `--brs0 #8C734B` `--brs1 #B89B6A` `--brs2 #D4BA8A` · kül-kahve yüzey 
 Başlık Cinzel, gövde Inter/Alegreya Sans; köşe 2–3 px; neon, kalın gölge, sert kırmızı kenar yok. Mobil HUD sade, öğeler üst üste binmez. Yalnız transform/opacity animasyonu.
 
 ## 5 · Ekip (ana oturum yöneticidir)
-Ana oturum işi böler, uzmanı çağırır, raporu doğrular ve `ship.sh` ile gönderir. Uzman commit atmaz; 8 satırlık rapor döner (Yapılan · Dosyalar · Kapılar · Önce/sonra · Doğrulanmayan · Devir).
-**Fabrika (fordist bant):** Emre "fabrikayı çalıştır" derse `/fabrika` (`.claude/skills/fabrika`). Önce **müdür** (`tools/mudur.py`, baş modül): kuyruk, bütçe, rota, istasyon modeli, parti, sahiplenme; sonra düğme. Her oturum/hesap aynı komutla, çakışmadan çalışır (paralelde ayrı `--hat`). Sabit sıra: planlama → `bulucu` → `teknik` → `gorsel` → `arayuz` (ya da küçük işte `ana`) → `testci` → `kalite`. Damgalar `tools/fabrika.py`'de; bantta sevkiyatı (ship.sh → main + dal push, `plan.py bitir`) yalnız `kalite` yapar, red işi sorumlu istasyona geri yollar (en çok 2).
+Ana oturum işi böler ve kısa raporu doğrular. Paralelde sevkiyat için §8 geçerli. Uzman commit atmaz; 8 satırlık rapor döner (Yapılan · Dosyalar · Kapılar · Önce/sonra · Doğrulanmayan · Devir).
+**Fabrika (fordist bant):** Emre "fabrikayı çalıştır" derse `/fabrika` (`.claude/skills/fabrika`). Önce **müdür** (`tools/mudur.py`, baş modül): kuyruk, bütçe, rota, istasyon modeli, parti, sahiplenme; sonra düğme. Her oturum/hesap aynı komutla, çakışmadan çalışır (paralelde ayrı `--hat`). Sabit sıra: planlama → `bulucu` → `teknik` → `gorsel` → `arayuz` (ya da küçük işte `ana`) → `testci` → `kalite`. Damgalar `tools/fabrika.py`'de; bantta sevkiyatı (ship.sh → main + dal push, `plan.py bitir`) yalnız tek yayıncı olarak yetkilendirilmiş `kalite` yapar, red işi sorumlu istasyona geri yollar (en çok 2).
 | İş | Ajan |
 |---|---|
 | FPS, kare döngüsü, kanca çakışması, derleme, CI, Android | `teknik` |
@@ -46,7 +59,7 @@ Ana oturum işi böler, uzmanı çağırır, raporu doğrular ve `ship.sh` ile g
 | Kod nerede? (ucuz) · Ne tutar, hangi model? | `bulucu` · `ekonomi` |
 | Bandın son istasyonu: kapılar + kural denetimi, ONAY → ship.sh (yalnız `/fabrika`) | `kalite` |
 Oyun tasarımı, anlatı, ses, çeviri: ana oturum (BIRIMLER §2, §4, §6). Küçük iş (tek dosya, < 20 satır) uzmana verilmez.
-**İnisiyatif:** iş tablodaki alana giriyor ve küçük değilse ana oturum Emre'ye sormadan uzmanı çağırır. Ayrıca kendiliğinden: ship.sh `⚠ HOOKS` ya da perf/qa kırmızı → `teknik` inceler; görünüş değişti → `gorsel` kapılarını; HUD/CSS değişti → `arayuz` kapılarını doğrular; HUD, şehir, NPC ya da etkileşim değişti → gönderimden önce `testci` oyuncu gözüyle dener (`/testci hızlı`). Doğrudan çağrı: `/teknik <görev>`, `/gorsel <görev>`, `/arayuz <görev>`, `/testci [odak]` ya da "teknik ajanına …" cümlesi.
+**İnisiyatif:** Tekrarlı keşif yapma. Uzman yalnız farklı bir doğrulama gerektiğinde veya özellikle istendiğinde devreye girer. Ayrıca kendiliğinden: ship.sh `⚠ HOOKS` ya da perf/qa kırmızı → `teknik` inceler; görünüş değişti → `gorsel` kapılarını; HUD/CSS değişti → `arayuz` kapılarını doğrular; HUD, şehir, NPC ya da etkileşim değişti → gönderimden önce `testci` oyuncu gözüyle dener (`/testci hızlı`). Doğrudan çağrı: `/teknik <görev>`, `/gorsel <görev>`, `/arayuz <görev>`, `/testci [odak]` ya da "teknik ajanına …" cümlesi.
 
 ## 6 · Sık kancalar
 | İş | Nasıl |
@@ -73,8 +86,11 @@ Oyun tasarımı, anlatı, ses, çeviri: ana oturum (BIRIMLER §2, §4, §6). Kü
 | `docs/arsiv/` | eski: HANDOFF (mimari geçmişi), PROMPTS60 (eski R/K/H görev kodları, `kx.py pk/t`), PLAN_TARIHCE, eski fikirler | okunmaz; gerekirse `grep -n` |
 Yeni belge yalnız bu klasörlere; kök dizine ve `docs/` köküne dosya açma, ikinci yapılacak listesi açma.
 
-## 8 · Token ve model ekonomisi
-- Satırlar çok uzun: `Read`/`cat`/düz `grep`'i `src/js`'e uygulama → `kx.py`. `index.html`, gömülü veri modülleri, `docs/arsiv`, `CHANGELOG` okunmaz.
-- Ekran görüntüsü yalnız görsel işte, ölçek 1, aynı görüntüyü tekrar okuma. QA çıktısını ship.sh özetler.
-- Model: planı Opus, uygulamayı Sonnet, çeviri/belge/ship Haiku. Her faz yeni oturumda. Tahmin için `ekonomi` ajanı; gerçek harcamayı `docs/oto/EKONOMI.md`'ye satır yaz.
-- Birden çok oturum aynı anda çalışabilir: küçük ve sık gönder, çakışmada `tools/sync.sh`; `docs/PLAN.md`'ye durum yazma (durum `plan.py`'de).
+## 8 · Token bütçesi ve üç ajanla paralel çalışma
+
+1. **Önce sahiplik.** Emre veya belirlediği koordinatör her iş için tek sahip atar: `KOD | ajan | dal | yazılacak yollar | kabul testi`. Üç ajana aynı isteği değil, birbirinden ayrılmış görevleri ver. Aynı dosyaya iki iş dokunuyorsa sıraya al. Ayrı checkout/worktree ve dal kullan; aynı klasörde paralel yazma.
+2. **Mevcut planı kullan.** Yeni iş listesi açma. Uzak durum erişilebiliyorsa başlamadan `git fetch --prune origin` ile dalları güncelle; izin varsa görev dalından `python3 tools/plan.py al KOD` ile sahipliği duyur. Bu araç uzak dalları görür ama eşzamanlı sahiplenmeyi atomik kilitlemez. Çevrimdışı/işaret belirsizse görevi sahiplenilmiş varsayma; koordinatörün atamasını doğrula. İş kodu yoksa yol kapsamını koordinatör belirlesin.
+3. **Küçük bağlam, tam doğrulama.** Ajan başına bir amaç, birkaç ilgili kesit. `kx --kisa` en çok 2.400 karakter çıktı verir; kesilirse aynı aramayı büyütmek yerine dosya veya işareti daralt. `git diff --stat` ve `git diff --name-only` ile başla; sadece işin diff'ini aç. Tam QA logu yerine başarısız satırları ve ilk ilgili hatayı oku. Görsel yalnız görüntünün değerlendirildiği işte. Token tasarrufu için test kapılarını kaldırma.
+4. **Tek yayıncı.** Ajanlar kendi dalında teslim eder; paralel çalışırken `main`e push yok. Koordinatör bir yayıncı belirler. Yayıncı dalları birleştirir, üretilen dosyaları birleşmiş kaynaktan yeniden oluşturur ve birleşik değişikliğin kapılarını çalıştırır. Ajanlar birbirlerinin çalışmalarını baştan incelemez; bağımsız inceleme gerekiyorsa aynı kısa görev kartı ve ilgili diff yeterli.
+5. **Rolleri işe göre dağıt.** Varsayılan: Codex sınırları belirli uygulama/test; Opus mimari karar veya zor hata; Gemini bağımsız inceleme ya da farklı dosyalardaki iş. Aynı araştırma üç kez yapılmaz. Son rapor dört alan: `KOD | dosyalar/commit | test ve sonuç | doğrulanmayan`.
+6. **Ölç.** Aynı tür görevlerde başlangıç belgesi ve ilk arama çıktısı boyutunu, tur sayısını, tekrar çalıştırılan testleri ve platformun gösterdiği kullanım farkını karşılaştır. Karakter sayısı gerçek token/kota ölçümü değildir; sağlayıcıların kotasını birbirine çevirmeye çalışma.
