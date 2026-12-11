@@ -385,7 +385,7 @@ function well21(z,S,W,Mt,Gl){const cx=K21.cx,cz=K21.cz,M=mats21();
  const wh=new THREE.Group();wh.position.set(cx,top+.95,cz);const WB=new Bag21();
  WB.add(G21.tor,0,0,0,1.15,1.15,2.2,0x6a5844);WB.add(G21.tor,0,0,0,.62,.62,1.6,0x4a3e36);
  for(let i=0;i<6;i++)WB.add(G21.box,0,0,0,.08,2.2,.08,0x5a4a3c,0,0,i*Math.PI/6);
- {const wm=M.metal.clone();wm.transparent=true;wm.opacity=1;WB.build(wm,wh);K21.tw.wm=wm;}wh.userData.k21=1;z.group.add(wh);K21.wheel=wh;
+ {const wm=M.metal.clone();wm.transparent=true;wm.opacity=1;WB.build(wm,wh);K21.tw.wm=wm;K21.tw.wh=wh;}wh.userData.k21=1;z.group.add(wh);K21.wheel=wh;
  /* 5) derin kuyu boğazı: geniş karanlık silindir + çift katmanlı kor halkası */
  const thr=new THREE.Mesh(new THREE.CylinderGeometry(3.55,3.55,12.5,24,1,true),M.dark);const cc=new Float32Array(thr.geometry.attributes.position.count*3);const pa=thr.geometry.attributes.position;
  for(let i=0;i<pa.count;i++){const y=pa.getY(i);const k=(y+6.25)/12.5;cc[i*3]=.18*k+.45*(1-k);cc[i*3+1]=.14*k+.1*(1-k);cc[i*3+2]=.12*k+.03*(1-k);}thr.geometry.setAttribute('color',new THREE.BufferAttribute(cc,3));
@@ -518,10 +518,14 @@ function fadeTick21(dt){if(Z!==TOWN)return;twFade21(dt);for(const F of K21.fade)
  const tR=ins?0:behind?.3:1,tW=ins?.14:1;const k=Math.min(1,dt*6);F.o+=(tR-F.o)*k;F.ow+=(tW-F.ow)*k;
  if(F.rf){F.mR.opacity=F.o;F.rf.visible=F.o>.03;F.mR.depthWrite=F.o>.95;}if(F.ws){F.mS.opacity=F.ow;F.mS.depthWrite=F.ow>.95;}if(F.dd){F.mD.opacity=F.ow;F.mD.depthWrite=F.ow>.95;F.dd.visible=F.ow>.2;}}}
 /* kuyu kulesi: kamera ile oyuncu arasına girince .3 opaklığa solar */
-function twFade21(dt){const T=K21.tw;if(!T||!T.mat)return;let t=1;if(!K21.desc&&!K21.arr)try{const cx=camera.position.x,cz=camera.position.z,dx=P.x-cx,dz=P.z-cz,L=dx*dx+dz*dz;
- const u=L>0?Math.max(0,Math.min(1.5,((K21.cx-cx)*dx+(K21.cz-cz)*dz)/L)):0,qx=cx+dx*u-K21.cx,qz=cz+dz*u-K21.cz;
- if(u>.02&&u<1.3&&qx*qx+qz*qz<8*8&&Math.hypot(P.x-K21.cx,P.z-K21.cz)<16)t=.3;}catch(e){}
- T.o+=(t-T.o)*Math.min(1,dt*5);const o=T.o,dw=o>.95;T.mat.opacity=o;T.mat.depthWrite=dw;for(const q of [T.wm,T.cm])if(q){q.opacity=Math.max(o,.45);q.depthWrite=dw;}}
+function twFade21(dt){const T=K21.tw;if(!T||!T.mat)return;let t=1;if(!K21.desc&&!K21.arr)try{
+ /* ekran uzayı: oyuncunun ekrandaki noktası kulenin ekran izdüşümünün içindeyse ve kule kameraya oyuncudan yakınsa sol */
+ const c=camera.position,dw=Math.hypot(K21.cx-c.x,K21.cz-c.z),dp=Math.hypot(P.x-c.x,P.z-c.z);
+ if(dw<dp-1.5){const p=toScreen(P.x,1,P.z),b=toScreen(K21.cx,0,K21.cz),h=toScreen(K21.cx,12,K21.cz),e=toScreen(K21.cx+4.6,5,K21.cz);
+  const rx=Math.abs(e[0]-b[0])+18,top=Math.min(h[1],b[1])-10,bot=Math.max(h[1],b[1])+rx*.35;
+  if(p[0]>Math.min(b[0],h[0])-rx&&p[0]<Math.max(b[0],h[0])+rx&&p[1]>top&&p[1]<bot)t=0;}}catch(e){}
+ T.o+=(t-T.o)*Math.min(1,dt*5);const o=T.o,dw2=o>.95;T.mat.opacity=o;T.mat.depthWrite=dw2;T.mat.visible=o>.04;if(T.wh)T.wh.visible=o>.04;
+ if(T.wm){T.wm.opacity=o;T.wm.depthWrite=dw2;}if(T.cm){const oc=Math.max(o,.55);T.cm.opacity=oc;T.cm.depthWrite=oc>.95;}}
 /* ---------- kafes asansör: iniş ve çıkış ---------- */
 function fadeEl21(){let d=document.getElementById('k21fade');if(!d){d=document.createElement('div');d.id='k21fade';document.body.appendChild(d);}return d;}
 {const _ef=enterFloor;enterFloor=function(f,seed){if(K21.go||!K21.cinOn||SET.k21cin===false||Z!==TOWN||!K21.cage||MODE!=='play'||Math.hypot(P.x-K21.cx,P.z-K21.cz)>11||P.dead)return _ef.apply(this,arguments);

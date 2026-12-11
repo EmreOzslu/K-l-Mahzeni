@@ -1,6 +1,6 @@
 /* ===== 127 · Girdi katmanı: diyalog / seçim / modal / panel açıkken dövüş tuşları girdiyi bırakır (body.km-odak) ===== */
 const OD127={on:0,t:0};
-function odak127(){const on=!!((typeof DLG!=='undefined'&&DLG.on)||PANEL||document.querySelector('#rcO:not(.hide),#boonO:not(.hide),.modal'));
+function odak127(){const on=!!((typeof DLG!=='undefined'&&DLG.on&&!(document.getElementById('dlg')||{classList:{contains:()=>0}}).classList.contains('thin146'))||PANEL||document.querySelector('#rcO:not(.hide),#boonO:not(.hide),.modal'));
  if(on!==!!OD127.on){OD127.on=on?1:0;document.body.classList.toggle('km-odak',on);}}
 {const st=document.createElement('style');st.textContent=`
 #s0,#s1,#s2,#s3,#s4,#sR,#sT,#f0,#f1,#f2,#f3,#oH,#oM,#ofk5,#sabar,#bSk,#bPas,#bInv,#ctx{transition:opacity .18s ease}
