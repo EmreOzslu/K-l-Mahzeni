@@ -102,16 +102,16 @@ def mat(name, base, metal, rough, kind, emit=None):
         col2 = mix(col, (.0, .0, .0, 1), mm, 'MIX'); L.new(col2, b.inputs['Base Color'])
     m['kind'] = kind; m['metal'] = metal; MAT[name] = m; return m
 
-STEEL = mat('Steel', 0x34343a, .85, .45, 'plate'); DSTEEL = mat('DarkSteel', 0x222226, .8, .55, 'plate')
-CUIR = mat('Cuirass', 0x2a2a2e, .85, .5, 'plate', emit='ember')
+STEEL = mat('Steel', 0x5c5c64, .8, .36, 'plate'); DSTEEL = mat('DarkSteel', 0x3c3c42, .75, .45, 'plate')
+CUIR = mat('Cuirass', 0x44444a, .8, .42, 'plate', emit='ember')
 CHAIN = mat('Chain', 0x58585e, .9, .55, 'chain'); BRASS = mat('Brass', 0x9a7a40, .9, .38, 'brass')
-LEATHER = mat('Leather', 0x2a1c14, 0, .62, 'leather'); TABARD = mat('Tabard', 0x4a100c, 0, .9, 'cloth')
-CAPEM = mat('Cape', 0x2c0d0a, 0, .92, 'cloth'); TABF = mat('TabardF', 0x4a100c, 0, .9, 'cloth')
+LEATHER = mat('Leather', 0x2a1c14, 0, .62, 'leather'); TABARD = mat('Tabard', 0x6a160f, 0, .9, 'cloth')
+CAPEM = mat('Cape', 0x5a120e, 0, .92, 'cloth'); TABF = mat('TabardF', 0x6a160f, 0, .9, 'cloth')
 EYE = mat('EyeGlow', 0x000000, 0, .5, 'flat'); _eb = EYE.node_tree.nodes['Principled BSDF']; _eb.inputs['Emission Color'].default_value = (1, .35, .06, 1); _eb.inputs['Emission Strength'].default_value = 8
 SKIN = mat('Skin', 0xb08060, 0, .5, 'skin'); PLUME = mat('Plume', 0x6a1008, 0, .75, 'hair'); CLOTH = mat('Gambeson', 0x3a2e24, 0, .9, 'cloth')
 
 # ---------------- gövde ----------------
-body, ARM, J, EYES, B, remap = mh_build(muscle=.95, height=.8, extra=(('torso/measure-shoulder-dist-incr.target.gz', .8), ('torso/measure-bust-circ-incr.target.gz', .45),
+body, ARM, J, EYES, B, remap = mh_build(muscle=1.0, height=.8, extra=(('torso/measure-shoulder-dist-incr.target.gz', 1.0), ('torso/measure-bust-circ-incr.target.gz', .7),
                                                                      ('neck/neck-scale-horiz-incr.target.gz', .5), ('head/head-square.target.gz', .5), ('chin/chin-width-incr.target.gz', .4)))
 body.data.materials.append(SKIN)
 import re
@@ -278,6 +278,11 @@ P(plate(['upperarm', 'lowerarm'], .01, CHAIN, cuts=ax('lowerarm_l', -3, .45)[1:]
 cu = P(plate(TORSO, .042, CUIR, th=.009, sm=10, name='Cuirass',
              cuts=[(V(0, 0, 1.452), V(0, -.28, -1)), (V(0, 0, 1.135), V(0, .15, 1)), (V(.165, 0, 1.3), V(-1, 0, -.12)), (V(-.165, 0, 1.3), V(1, 0, -.12))]))
 P(rim(cu, .0065, BRASS)); P(rivets(cu, BRASS, step=.06))
+for sg in (1, -1):
+    h_ = J['upperarm_l' if sg > 0 else 'upperarm_r'][0]
+    hp = P(prim('cube', (h_.x - sg * .03, h_.y + .01, h_.z + .115), (.008, .085, .05), rot=(0, sg * .45, 0), m=STEEL))
+    bv_ = hp.modifiers.new('bv', 'BEVEL'); bv_.width = .004; bv_.segments = 2; apply_mods(hp)
+    P(prim('cube', (h_.x - sg * .03 - sg * .021, h_.y + .01, h_.z + .165), (.011, .088, .006), rot=(0, sg * .45, 0), m=BRASS))
 # --- karın lamelleri (fauld) 3 kat, aşağı doğru biraz genişler
 for i in range(3):
     z1 = 1.142 - i * .042; z0 = z1 - .05
@@ -293,12 +298,12 @@ for k in range(3):
 for s, sg in (('l', 1), ('r', -1)):
     h, t = J['upperarm_' + s]; d = (t - h).normalized(); u = up_of('upperarm_' + s)
     # omuzluk: 1 kubbe + 3 lame; üstteki en dışta, her biri alttakini örter
-    for k, (a, b) in enumerate(((-.11, .045), (.03, .085), (.07, .125), (.11, .165))):
-        pl = P(plate(['clavicle', 'upperarm', 'spine_03'], .068 - k * .007, STEEL if k == 0 else DSTEEL, th=.008, sm=12, name='Pauldron',
+    for k, (a, b) in enumerate(((-.13, .06), (.04, .1), (.08, .14), (.12, .18))):
+        pl = P(plate(['clavicle', 'upperarm', 'spine_03'], .095 - k * .009, STEEL if k == 0 else DSTEEL, th=.008, sm=12, name='Pauldron',
                      cuts=[(h + d * a, d), (h + d * b, -d), (h - u * .055, u), (V(sg * .1, 0, 0), V(sg, 0, 0))]))
         P(rim(pl, .0065 if k == 0 else .005, BRASS if k == 0 else DSTEEL)); P(rivets(pl, BRASS, step=.07))
     # dirseklik (kanatlı): dirsek ekleminde yarım kubbe
-    P(plate(['upperarm', 'lowerarm'], .04, STEEL, th=.007, sm=10, name='Couter', cuts=ax('upperarm_' + s, .8, 1.5)[:1] + ax('lowerarm_' + s, -1, .2)[1:]))
+    P(plate(['upperarm', 'lowerarm'], .05, STEEL, th=.007, sm=10, name='Couter', cuts=ax('upperarm_' + s, .8, 1.5)[:1] + ax('lowerarm_' + s, -1, .2)[1:]))
     vb = P(plate(['lowerarm'], .028, STEEL, th=.007, sm=6, name='Vambrace', cuts=ax('lowerarm_' + s, .25, .9))); P(rim(vb, .004, BRASS)); P(rivets(vb, BRASS, r=.005, step=.06))
     P(plate(['lowerarm', 'hand'], .036, DSTEEL, th=.007, sm=8, name='Cuff', cuts=ax('lowerarm_' + s, .86, 3)[:1] + ax('hand_' + s, -3, -1.5)[1:]))
     fing = ['hand'] + ['%s_0%d' % (f, i) for f in ('thumb', 'index', 'middle', 'ring', 'pinky') for i in (1, 2, 3)]
@@ -380,7 +385,7 @@ def emblem(m, c):
     x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; L.new(wm, x.inputs['Factor']); L.new(old, x.inputs[6]); x.inputs[7].default_value = (.55, .38, .12, 1); L.new(x.outputs[2], b.inputs['Base Color'])
 emblem(TABF, (0, -.19, fz - .24))
 # --- pelerin: omuzdan dize, yırtık uçlu, arkaya doğru açılan
-CAPE = [cloth((0, .16, 1.47), .34, .98, CAPEM, folds=5, depth=.018, flare=1.45, ragged=.11, bend=.16, seg=24, th=.006)]
+CAPE = [cloth((0, .17, 1.48), .42, 1.0, CAPEM, folds=5, depth=.018, flare=1.45, ragged=.11, bend=.16, seg=24, th=.006)]
 # --- miğfer içinde kor gözler
 for k in ('l', 'r'):
     e = EYES[k]; P(prim('uv_sphere', (e.x * 1.25, e.y - .015, e.z + .004), (.017, .006, .007), m=EYE, segments=12, ring_count=6))
@@ -405,7 +410,7 @@ for g in body.vertex_groups: ARMOR.vertex_groups.new(name=g.name)
 dt = ARMOR.modifiers.new('dt', 'DATA_TRANSFER'); dt.object = body
 # ağırlık kaynağı: gövdenin silinmemiş tam kopyası
 full = bpy.data.objects.new('BodyFull', None)
-body2, ARM2, *_ = mh_build(muscle=.95, height=.8, name='Tmp', extra=(('torso/measure-shoulder-dist-incr.target.gz', .8), ('torso/measure-bust-circ-incr.target.gz', .45),
+body2, ARM2, *_ = mh_build(muscle=1.0, height=.8, name='Tmp', extra=(('torso/measure-shoulder-dist-incr.target.gz', 1.0), ('torso/measure-bust-circ-incr.target.gz', .7),
                                                                       ('neck/neck-scale-horiz-incr.target.gz', .5), ('head/head-square.target.gz', .5), ('chin/chin-width-incr.target.gz', .4)))
 curl(ARM2, body2)
 dt.object = body2; dt.use_vert_data = True; dt.data_types_verts = {'VGROUP_WEIGHTS'}; dt.vert_mapping = 'POLYINTERP_NEAREST'

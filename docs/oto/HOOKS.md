@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-357 fonksiyon sarılıyor, toplam 1290 sarmalayıcı.
+357 fonksiyon sarılıyor, toplam 1291 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -204,6 +204,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `pasHTML` | 09_ui.js | 2 | 99zzzzzz_yol18 → 43_bolum |
 | `yolCard18` | 99zzzzzz_yol18.js | 2 | 99zzzzzz_yolk20 → 112_yolipucu |
 | `yolInfo18` | 99zzzzzz_yol18.js | 2 | 99zzzzzz_yolk20 → 112_yolipucu |
+| `ghostOf` | 07c_mastery.js | 2 | 99zzzzzzz_fps17 → 170_sovalye |
 | `barkLine10` | 98_town10.js | 2 | 28_soz → 29_halk |
 | `tlBuild10` | 98_town10.js | 2 | 29_halk → 145_sehir |
 | `tlStep10` | 98_town10.js | 2 | 29_halk → 35_town |
@@ -311,7 +312,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `kmNews` | 27_v103.js | 1 | 99zzzzzz_yol18 |
 | `kdxOpen15` | 99zzz_di15d.js | 1 | 99zzzzzz_zkdx19 |
 | `outline` | 17_gfx.js | 1 | 99zzzzzzz_fps17 |
-| `ghostOf` | 07c_mastery.js | 1 | 99zzzzzzz_fps17 |
 | `decal` | 03_engine.js | 1 | 99zzzzzzz_fps17 |
 | `hg` | 23_hero.js | 1 | 99zzzzzzz_fps17 |
 | `au9Pick` | 80_mobile.js | 1 | 99zzzzzzzz_rot21 |

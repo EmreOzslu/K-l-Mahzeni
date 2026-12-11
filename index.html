@@ -35082,17 +35082,19 @@ const KG170={URL:{sovalye:'assets/hero/sovalye.glb',bekci:'assets/hero/bekci.glb
 function on170(){return !(typeof SET!=='undefined'&&SET.kg170===false)&&!!THREE.GLTFLoader;}
 function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]});if(E.g){if(cb)cb();return;}if(cb)E.cb.push(cb);if(E.st)return;const L=glbLoader();if(!L)return;E.st=1;
  L.load(KG170.URL[cls],g=>{E.g=g;E.st=2;tune170(g.scene);const c=E.cb;E.cb=[];c.forEach(f=>{try{f();}catch(e){console.warn('sovalye170',e);}});},null,e=>{E.st=3;console.warn('sovalye170 glb',e);});}
+/* dış hat (17_gfx outline) ve hayalet izi (ghostOf) iskeletsiz kopya üretir → A-pozda gölge hayalet kalırdı: GLB'yi ikisinden de muaf tut */
+{const _g=ghostOf;ghostOf=function(r){const K=r&&r.kg170;if(K)K.s.visible=false;try{return _g.apply(this,arguments);}finally{if(K)K.s.visible=true;}};}
 /* oyun ışığı loş: metal bir tık az, kor çatlakları ve göz ışıltısı belirgin */
-function tune170(s){s.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!m)return;m.envMapIntensity=1.15;if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=2.4;}m.needsUpdate=true;});}
+function tune170(s){s.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!m)return;m.envMapIntensity=1.45;m.metalness=.7;m.roughness=.95;if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=3.2;}m.needsUpdate=true;});}
 function clone170(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)by[o.name]=o;});
- c.traverse(o=>{if(o.isSkinnedMesh){const sk=o.skeleton;o.bind(new THREE.Skeleton(sk.bones.map(b=>by[b.name]),sk.boneInverses),o.bindMatrix);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;}});return c;}
+ c.traverse(o=>{if(o.isMesh){o.userData.ol=1;o.userData.h76=1;}if(o.isSkinnedMesh){const sk=o.skeleton;o.bind(new THREE.Skeleton(sk.bones.map(b=>by[b.name]),sk.boneInverses),o.bindMatrix);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;}});return c;}
 function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.kg170||!E||!E.g)return;
  const s=clone170(E.g.scene);s.updateMatrixWorld(true);r.root.updateMatrixWorld(true);
  const keep=new Set();['weapon','shield'].forEach(k=>{if(r[k])r[k].traverse(o=>keep.add(o));});
  /* prosedürel gövdenin boyu ve taban yüksekliği (silah/kalkan hariç) */
  let y0=1e9,y1=-1e9;const bb=new THREE.Box3();r.root.traverse(o=>{if(!o.isMesh||keep.has(o)||o.userData.sk17||!o.geometry)return;bb.setFromObject(o);if(bb.isEmpty())return;y0=Math.min(y0,bb.min.y);y1=Math.max(y1,bb.max.y);});
  const gb=new THREE.Box3().setFromObject(s),h=gb.max.y-gb.min.y,bw=r.body.getWorldPosition(new THREE.Vector3());
- const H=y1>y0?y1-y0:1.75,sc=H/h*1.04;s.scale.setScalar(sc);
+ const H=y1>y0?y1-y0:1.75,sc=H/h*1.08;s.scale.setScalar(sc);
  /* kemikler: ebeveyn önce; eşlenen kemik için sabit düzeltme C = (A-pozdan rig'in "aşağı sarkan" dinlenmesine dönüş) * dinlenme */
  const bones=[],idx=new Map(),W=new THREE.Vector3(),W2=new THREE.Vector3();s.updateMatrixWorld(true);const sInv=new THREE.Quaternion();s.getWorldQuaternion(sInv).invert();
  s.traverse(o=>{if(!o.isBone)return;const e={b:o,p:idx.has(o.parent)?idx.get(o.parent):-1,g:null,C:null,rest:o.quaternion.clone(),m:new THREE.Quaternion(),pm0:null};
