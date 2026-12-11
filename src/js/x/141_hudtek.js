@@ -15,3 +15,5 @@
 {const _ml=ml18;ml18=function(){const s=_ml.apply(this,arguments);return /class="r18"/.test(s||'')?'':s;};}
 /* Emre 2026-12-10: karakterden hedefe giden nokta izi (ışık izi) kalktı, yalnız yön oku kalır */
 try{Object.defineProperty(AR15,'trail',{get(){return 0;},set(v){},configurable:true});}catch(e){}
+/* Emre 2026-12-11: karakterden kuyuya giden noktalı iz (NAV14 Points) da kalksın; yön oku yeter */
+XTICK.push(()=>{try{for(const a of NAV14.items)if(a.pts){a.pts.visible=false;a.pts.material.opacity=0;}}catch(e){}});
