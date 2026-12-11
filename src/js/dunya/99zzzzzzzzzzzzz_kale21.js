@@ -527,7 +527,7 @@ function twFade21(dt){const T=K21.tw;if(!T||!T.mat)return;let t=1;if(!K21.desc&&
  if(dw<dp-1.5){const p=toScreen(P.x,1,P.z),b=toScreen(K21.cx,0,K21.cz),h=toScreen(K21.cx,12,K21.cz),e=toScreen(K21.cx+4.6,5,K21.cz);
   const rx=Math.abs(e[0]-b[0])+18,top=Math.min(h[1],b[1])-10,bot=Math.max(h[1],b[1])+rx*.35;
   if(p[0]>Math.min(b[0],h[0])-rx&&p[0]<Math.max(b[0],h[0])+rx&&p[1]>top&&p[1]<bot)t=0;}}catch(e){}
- T.o+=(t-T.o)*Math.min(1,dt*5);const o=T.o,dw2=o>.95;T.mat.opacity=o;T.mat.depthWrite=dw2;T.mat.visible=o>.04;if(T.wh)T.wh.visible=o>.04;
+ T.o+=(t-T.o)*Math.min(1,dt*7);const o=T.o,dw2=o>.95;T.mat.opacity=o;T.mat.depthWrite=dw2;T.mat.visible=o>.2;if(T.wh)T.wh.visible=o>.2;
  if(T.wm){T.wm.opacity=o;T.wm.depthWrite=dw2;}if(T.cm){const oc=Math.max(o,.55);T.cm.opacity=oc;T.cm.depthWrite=oc>.95;}}
 /* ---------- kafes asansör: iniş ve çıkış ---------- */
 function fadeEl21(){let d=document.getElementById('k21fade');if(!d){d=document.createElement('div');d.id='k21fade';document.body.appendChild(d);}return d;}
