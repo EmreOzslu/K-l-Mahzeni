@@ -89,7 +89,18 @@ Yeni belge yalnız bu klasörlere; kök dizine ve `docs/` köküne dosya açma, 
 ## 8 · Token bütçesi ve üç ajanla paralel çalışma
 
 1. **Önce sahiplik.** Emre veya belirlediği koordinatör her iş için tek sahip atar: `KOD | ajan | dal | yazılacak yollar | kabul testi`. Üç ajana aynı isteği değil, birbirinden ayrılmış görevleri ver. Aynı dosyaya iki iş dokunuyorsa sıraya al. Ayrı checkout/worktree ve dal kullan; aynı klasörde paralel yazma.
-2. **Mevcut planı kullan.** Yeni iş listesi açma. Uzak durum erişilebiliyorsa başlamadan `git fetch --prune origin` ile dalları güncelle; izin varsa görev dalından `python3 tools/plan.py al KOD` ile sahipliği duyur. Bu araç uzak dalları görür ama eşzamanlı sahiplenmeyi atomik kilitlemez. Çevrimdışı/işaret belirsizse görevi sahiplenilmiş varsayma; koordinatörün atamasını doğrula. İş kodu yoksa yol kapsamını koordinatör belirlesin.
+2. **Yazmadan önce kilit al.** Güncel `main`den ayrı bir görev dalı aç. Görev kodu ve yazılacak dosya/klasörleri kullan; klasörü ancak tamamı gerekliyse kilitle. Sadece okuyan ajan kilit almaz.
+
+   ```bash
+   python3 tools/agent.py durum
+   python3 tools/agent.py al V7-04 --ajan codex --yol src/css/76_faz1.css
+   python3 tools/agent.py kontrol V7-04
+   python3 tools/agent.py birak V7-04
+   ```
+
+   `al` aynı görev kodu, dal veya iç içe dosya kapsamı için ikinci bir sahip kabul etmez. Bağlantı/yazma izni yoksa paralel düzenleme yapma. `kontrol` izlenmeyenler dahil değişen yolları denetler; bilinen derleme çıktıları kapsam dışında. Aynı işte yazma kapsamı büyürse koordinatörle sıraya al; sessizce genişletme. `birak`ı birleştirme veya gerçekten vazgeçme sonrasında, kilidin sahibi olan daldan çalıştır. Otomatik süre dolumu yok.
+
+   Kilitler `ops/ajan-kilitleri` dalında tutulur. Bu dalı silme veya birleştirme. Kayıt herkese açıktır: görev kodu, model adı, dal, kapsam ve commit bilgisi yazılır; görev metni, günlük veya gizli bilgi yazılmaz. `plan.py` iş listesi ve bitiş kaydı olarak kalır. Eski oturumlar veya `plan.py al` ile alınmış işler bu kilide tabi değildir; devam eden eski işleri koordinatörle sıraya al. Yeni paralel işlerde tek sahiplik kaydı olarak `agent.py al` kullan.
 3. **Küçük bağlam, tam doğrulama.** Ajan başına bir amaç, birkaç ilgili kesit. `kx --kisa` en çok 2.400 karakter çıktı verir; kesilirse aynı aramayı büyütmek yerine dosya veya işareti daralt. `git diff --stat` ve `git diff --name-only` ile başla; sadece işin diff'ini aç. Tam QA logu yerine başarısız satırları ve ilk ilgili hatayı oku. Görsel yalnız görüntünün değerlendirildiği işte. Token tasarrufu için test kapılarını kaldırma.
 4. **Tek yayıncı.** Ajanlar kendi dalında teslim eder; paralel çalışırken `main`e push yok. Koordinatör bir yayıncı belirler. Yayıncı dalları birleştirir, üretilen dosyaları birleşmiş kaynaktan yeniden oluşturur ve birleşik değişikliğin kapılarını çalıştırır. Ajanlar birbirlerinin çalışmalarını baştan incelemez; bağımsız inceleme gerekiyorsa aynı kısa görev kartı ve ilgili diff yeterli.
 5. **Rolleri işe göre dağıt.** Varsayılan: Codex sınırları belirli uygulama/test; Opus mimari karar veya zor hata; Gemini bağımsız inceleme ya da farklı dosyalardaki iş. Aynı araştırma üç kez yapılmaz. Son rapor dört alan: `KOD | dosyalar/commit | test ve sonuç | doğrulanmayan`.
