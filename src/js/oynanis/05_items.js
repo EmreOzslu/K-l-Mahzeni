@@ -130,7 +130,7 @@ function skillInst(key){const sk=SKILLS[key];const atk=sk.tags.includes('attack'
   speed:1,cost:(sk.cost||0)*ST.costMul,extra:{phys:0,fire:0,cold:0,light:0},ign:(sk.ign||0)+ST.ign,frz:(sk.frz||1)*ST.frz,stun:(sk.stun||1)*ST.stun*(sk.tags.includes('melee')?1.5:1),shk:(sk.shk||0)+ST.shk,
   leech:ST.leech+(sk.leech||0),vuln:sk.vuln||0,echo:0,critHalf:0,coef:sk.coef||ARCH_COEF[sk.a]||.5,dur:1,minMax:0,range:ARCH_RANGE[sk.a]||10};
  if(sk.a==='circle'&&ST.asp.cig)s.area*=1+ST.asp.cig/100;
- for(const it of (P.sup[key]||[])){if(!it)continue;const sp=SUPP[it.sk];if(sp&&(!sp.req.length||sp.req.some(t=>sk.tags.includes(t))))sp.f(s);}
+ for(const it of (P.sup[key]||[]).slice(0,supN155(key))){if(!it)continue;const sp=SUPP[it.sk];if(sp&&(!sp.req.length||sp.req.some(t=>sk.tags.includes(t))))sp.f(s);}
  if(P.buff.kanal)s.cost=0;
  if(typeof skPre==='function')skPre(s,sk);
  const base=(atk?ST.atkBase:ST.spBase)*(sk.mult||0);const pk={phys:0,fire:0,cold:0,light:0};pk[sk.el]+=base;

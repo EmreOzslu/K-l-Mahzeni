@@ -2497,6 +2497,9 @@ body.dun60 #panel #pBody{
   padding:8px 10px!important;
 }
 
+.gems{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.sup5 .spr{flex-wrap:wrap}
+
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
 #cin27 .lg27 button{position:sticky;bottom:0;min-height:44px}
@@ -10780,7 +10783,7 @@ function skillInst(key){const sk=SKILLS[key];const atk=sk.tags.includes('attack'
   speed:1,cost:(sk.cost||0)*ST.costMul,extra:{phys:0,fire:0,cold:0,light:0},ign:(sk.ign||0)+ST.ign,frz:(sk.frz||1)*ST.frz,stun:(sk.stun||1)*ST.stun*(sk.tags.includes('melee')?1.5:1),shk:(sk.shk||0)+ST.shk,
   leech:ST.leech+(sk.leech||0),vuln:sk.vuln||0,echo:0,critHalf:0,coef:sk.coef||ARCH_COEF[sk.a]||.5,dur:1,minMax:0,range:ARCH_RANGE[sk.a]||10};
  if(sk.a==='circle'&&ST.asp.cig)s.area*=1+ST.asp.cig/100;
- for(const it of (P.sup[key]||[])){if(!it)continue;const sp=SUPP[it.sk];if(sp&&(!sp.req.length||sp.req.some(t=>sk.tags.includes(t))))sp.f(s);}
+ for(const it of (P.sup[key]||[]).slice(0,supN155(key))){if(!it)continue;const sp=SUPP[it.sk];if(sp&&(!sp.req.length||sp.req.some(t=>sk.tags.includes(t))))sp.f(s);}
  if(P.buff.kanal)s.cost=0;
  if(typeof skPre==='function')skPre(s,sk);
  const base=(atk?ST.atkBase:ST.spBase)*(sk.mult||0);const pk={phys:0,fire:0,cold:0,light:0};pk[sk.el]+=base;
@@ -12082,8 +12085,8 @@ function skillsHTML(){const BL=boonListHTML();const KEYS=PAD.glyph?['✕','□',
  const cur=SKSEL!=null?P.load[SKSEL]:null;
  if(SKSEL!=null){h+=`<div class="sub">${SKSEL===0?'Temel saldırı':'Yuva '+SKSEL} · bir beceri seç</div><div class="skg">`;for(const k of CLASSES[P.cls].sk)h+=skTile(k,`data-pick="${k}"`,cur===k?' on':'');h+=`<button class="skt" data-pick=""><div class="sf"><svg viewBox="0 0 24 24">${ICON.empty}</svg></div><b>Boşalt</b><small>&nbsp;</small></button></div>`;
   if(cur){const s=SKILLS[cur],si=skillInst(cur);h+=`<div class="skd" style="--ec:${ELC[s.el]}"><div class="sf"><svg viewBox="0 0 24 24">${ICON[s.ic]}</svg></div><div><b>${esc(s.n)}</b><p>${esc(s.d)}</p><div class="chips">${s.tags.map(t=>`<span>${TAGN[t]||t}</span>`).join('')}${si.total?`<span class="dmg">${Math.round(si.total)} hasar</span>`:''}${s.cd?`<span>${s.cd} sn</span>`:''}</div></div></div>`;}}
- h+=`<div class="sub">Destek taşları</div><div class="sup5">`;const nS=P.lvl>=20?3:2;
- for(const k of new Set(P.load.filter(Boolean))){const sk=SKILLS[k],si=skillInst(k);const arr=P.sup[k]||(P.sup[k]=[]);
+ h+=`<div class="sub">Destek taşları</div><div class="sup5">`;
+ for(const k of new Set(P.load.filter(Boolean))){const sk=SKILLS[k],si=skillInst(k),nS=supN155(k);const arr=P.sup[k]||(P.sup[k]=[]);
   h+=`<div class="spr" style="--ec:${ELC[sk.el]}"><div class="sf sm"><svg viewBox="0 0 24 24">${ICON[sk.ic]}</svg></div><div class="spn"><b>${esc(sk.n)}</b><small>${si.total?`<em>${Math.round(si.total)}</em> hasar · `:''}${si.cost?Math.round(si.cost)+' '+(ST.bloodMagic?'can':CLASSES[P.cls].res):sk.gen?CLASSES[P.cls].res+' üretir':'bedelsiz'}</small></div><div class="gems">`;
   for(let j=0;j<nS;j++){const it=arr[j];h+=`<button class="gem${it?' full':''}${SOCK&&SOCK.k===k&&SOCK.j===j?' sel':''}" data-sock="${k}:${j}" title="${it?esc(SUPP[it.sk].n+' — '+SUPP[it.sk].d):'Boş yuva'}"><svg viewBox="0 0 24 24">${IICON.support}</svg>${it?`<small>${esc(SUPP[it.sk].n)}</small>`:'<small>+</small>'}</button>`;}h+='</div></div>';
   if(SOCK&&SOCK.k===k){const sups=P.inv.filter(it=>it.kind==='support');const ok=sups.filter(it=>{const s=SUPP[it.sk];return!s.req.length||s.req.some(t=>sk.tags.includes(t));});
@@ -15886,8 +15889,8 @@ function khRun(focus){const F=KH_FOC[focus],w=F.w;if(P.gold<KH_COST){msg('Kâhya
   for(let i=1;i<5;i++)P.load[i]=pick[i-1]||null;for(let i=0;i<5;i++)if(P.load[i]!==old[i]&&P.load[i])rep.sk.push(SKILLS[P.load[i]].n);
   /* B) destek taşları: hepsini topla, en çok kazandıran yuvaya ata */
   const pool=P.inv.filter(it=>it.kind==='support');for(const k in P.sup)for(const it of P.sup[k]||[])if(it)pool.push(it);P.inv=P.inv.filter(it=>it.kind!=='support');for(const k in P.sup)P.sup[k]=[];
-  const nS=P.lvl>=20?3:2;const live=P.load.filter(Boolean);const pri=[...new Set(live)].sort((a,b)=>khSk(b)-khSk(a));
-  for(const k of pri){P.sup[k]=P.sup[k]||[];for(let j=0;j<nS;j++){let best=null,bv=khSk(k);for(const it of pool){const sp=SUPP[it.sk];if(!sp||(sp.req.length&&!sp.req.some(t=>SKILLS[k].tags.includes(t))))continue;if((P.sup[k]||[]).some(x=>x&&x.sk===it.sk))continue;P.sup[k][j]=it;const v=khSk(k);P.sup[k][j]=null;if(v>bv*1.01){bv=v;best=it;}}
+  const live=P.load.filter(Boolean);const pri=[...new Set(live)].sort((a,b)=>khSk(b)-khSk(a));
+  for(const k of pri){const nS=supN155(k);P.sup[k]=P.sup[k]||[];for(let j=0;j<nS;j++){let best=null,bv=khSk(k);for(const it of pool){const sp=SUPP[it.sk];if(!sp||(sp.req.length&&!sp.req.some(t=>SKILLS[k].tags.includes(t))))continue;if((P.sup[k]||[]).some(x=>x&&x.sk===it.sk))continue;P.sup[k][j]=it;const v=khSk(k);P.sup[k][j]=null;if(v>bv*1.01){bv=v;best=it;}}
    if(best){P.sup[k][j]=best;pool.splice(pool.indexOf(best),1);rep.sup++;}}}
   for(const it of pool)P.inv.push(it);
   /* C) yükseliş: seçilmemişse en iyi sınıfı dene, puanları dağıt */
@@ -34393,6 +34396,18 @@ const m=new THREE.InstancedMesh(lxFlat154(0),lxMat154('h'),L.length);m.name='hl1
 {const _ef=enterFloor;enterFloor=function(){const b=Z;const r=_ef.apply(this,arguments);try{if(Z!==b&&Z&&Z.kind==='dungeon')lxDress154(Z);}catch(e){console.warn('lt154',e);}return r;};}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{if(z&&z.kind==='town')lxHalo154(z);else if(z&&z.kind==='dungeon')lxDress154(z);}catch(e){console.warn('lt154',e);}return r;};}
 XTICK.push(dt=>{if(LOW||!Z||!Z.lt154n)return;LT154.t+=dt;LT154.uT.value=LT154.t;const s=Math.sin(LT154.t*.5);lxMat154('b').opacity=.15+.03*s;lxMat154('p').opacity=.2+.03*s;});
+
+/* ===== x155 · Beceri destek yuvası (V2-04): Sv1-19:2 · 20-39:3 · 40-59:4 · 60+:5; tek kaynak supN155 ===== */
+const SUPLV155=[0,20,40,60];
+function supNLv155(l){let n=2;for(let i=0;i<SUPLV155.length;i++)if(l>=SUPLV155[i])n=2+i;return n;}
+function supN155(k){return supNLv155(typeof P!=='undefined'&&P?P.lvl|0:1);}
+/* göç: dizi değilse [], yuva aşan dolu taş çantaya (dolu ise dizide kalır, stat'a girmez) */
+function supMig155(p){if(!p)return;p.sup=p.sup&&typeof p.sup==='object'?p.sup:{};const n=supNLv155(p.lvl|0);
+ for(const k in p.sup){let a=p.sup[k];if(!Array.isArray(a)){p.sup[k]=[];continue;}
+  for(let j=n;j<a.length;j++){const it=a[j];if(!it)continue;if(Array.isArray(p.inv)&&p.inv.length<INV_MAX){p.inv.push(it);a[j]=null;}}
+  while(a.length>n&&!a[a.length-1])a.pop();}}
+{const _sg=startGame;startGame=function(p){try{supMig155(p);}catch(e){}return _sg.apply(this,arguments);};}
+{const _gx=gainXp;gainXp=function(){const l0=P&&P.lvl|0,r=_gx.apply(this,arguments);try{if(P){const a=supNLv155(l0),b=supNLv155(P.lvl|0);if(b>a)msg('<b>Yeni destek yuvası</b> · her beceri artık '+b+' yuva');}}catch(e){}return r;};}
 
 })();
 </script>
