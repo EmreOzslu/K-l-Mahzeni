@@ -51,6 +51,22 @@ function who168(r){if(!r||!r.root||r.foe10||!r.kneeL)return 0;if(typeof P!=='und
 {const _ar=animRig;animRig=function(r,dt,s){const k=who168(r);if(!k)return _ar.apply(this,arguments);
  if(k===1)kGeri168(r);undo168(r);const res=_ar.apply(this,arguments);if(!dt)return res;if(!r.L168)r.L168=[];s=s||{};
  try{const near=k===2||(r.root.visible&&!r.lod99&&typeof P!=='undefined'&&P&&(()=>{const e=r.root.matrixWorld.elements;return Math.abs(P.x-e[12])+Math.abs(P.z-e[14])<24;})());
-  if(near){rest168(r,dt,s,k===2);if(k===1){gazeChain168(r);if(!LOW)kUygula168(r,dt,s);}else if(!LOW&&MODE!=='create')heroGaze168(r,dt,s);}}
+  if(near){rest168(r,dt,s,k===2);{const rp=r.rp168,G=k===2?(typeof klip125!=='undefined'?klip125.G:0):(r.k168?r.k168.G:0);if(rp)contra168(r,rp.w*(1-(LOW?0:G)));}if(k===1){gazeChain168(r);if(!LOW)kUygula168(r,dt,s);}else if(!LOW&&MODE!=='create')heroGaze168(r,dt,s);}}
  catch(e){if(!r.err168){r.err168=1;console.warn('duru168',e);}}
  return res;};}
+/* 3) ağırlık ve zemin: (a) klip zayıfken (LOW ya da klip kapalı) stance12'nin ağırlık tarafına (st12.w) bağlı güçlü kontrapost: kalça eğimi toplam ~7°, kalça kayması ~5 cm,
+ bacaklar dünyada dik kalsın diye ters dönüş, serbest bacağın dizi kırık; göğüs ve baş karşı eğim. (b) zemin: 99_canli plant99 yalnız gömülmeyi düzeltip
+ katmanlardan ve klipten ÖNCE çalışıyordu → en dış sarmalayıcıda (klipten sonra) en alçak taban köşesi her iki yönde zemine oturtulur (yukarı en çok 22 cm,
+ aşağı en çok 6 cm; havada kalan kukla ayağı biter). Takla/zıplama/binek/ölümde dokunulmaz. */
+function contra168(r,w){const st=r.st12;if(!st||!r.hips||w<.01)return;const wv=st.w*w,fL=Math.max(0,wv),fR=Math.max(0,-wv);
+ off168(r,r.hips.rotation,'z',wv*.06);off168(r,r.hips.position,'x',wv*.025);off168(r,r.legL&&r.legL.rotation,'z',-wv*.06);off168(r,r.legR&&r.legR.rotation,'z',-wv*.06);
+ off168(r,r.kneeR&&r.kneeR.rotation,'x',fL*.22);off168(r,r.legR&&r.legR.rotation,'x',-fL*.08);off168(r,r.kneeL&&r.kneeL.rotation,'x',fR*.22);off168(r,r.legL&&r.legL.rotation,'x',-fR*.08);
+ off168(r,r.chest&&r.chest.rotation,'z',-wv*.07);off168(r,r.head&&r.head.rotation,'z',wv*.03);}
+const PL168={v:new THREE.Vector3()};
+function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=r.yaw;
+ if(me&&(P.roll>0||P.dead||P.riding||P.jump))return;if(r.roll10)return;
+ const b0=B.position.y;B.position.y=0;r.root.updateWorldMatrix(true,false);const ry=r.root.matrixWorld.elements[13];let mn=1e9;
+ for(let k=0;k<8;k++){const s=st.S[k];if(k===0||k===4)s[0].updateWorldMatrix(true,true);const y=PL168.v.copy(s[1]).applyMatrix4(s[0].matrixWorld).y-ry;if(y<mn)mn=y;}
+ const tg=mn<-.005?Math.min(.22,-mn):mn>.008?-Math.min(.06,mn):0;const o=r.pl168==null?b0:r.pl168;r.pl168=o+(tg-o)*(1-Math.exp(-dt*(Math.abs(tg)>Math.abs(o)?18:6)));B.position.y=r.pl168;}
+setTimeout(()=>{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);const k=who168(r);if(!k||!dt||SET.fp99===false)return res;
+ try{if(k===1){const e=r.root.matrixWorld.elements;if(!r.root.visible||r.lod99||!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16)return res;}plant168(r,dt,k===2);}catch(e){if(!r.err168p){r.err168p=1;console.warn('plant168',e);}}return res;};},0);
