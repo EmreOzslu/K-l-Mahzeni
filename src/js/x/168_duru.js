@@ -26,7 +26,31 @@ function kUygula168(r,dt,s){const K=klip125;if(!K||!K.ok)return;const C=K.C,Q=K.
   else if(nm==='armL'||nm==='armR'){const vx=2*(A.w*A.z-A.x*A.y),sg=nm==='armR'?1:-1,ex=vx*sg-C.armZ;if(ex>0){const h=-sg*ex*.5;D168.Z.set(0,0,Math.sin(h),Math.cos(h));A.premultiply(D168.Z);}}
   g.quaternion.slerp(A,w);}
  st.has=true;}
-{const _ar=animRig;animRig=function(r,dt,s){if(LOW||!npcOk168(r))return _ar.apply(this,arguments);
- kGeri168(r);const res=_ar.apply(this,arguments);
- try{if(dt&&r.root&&r.root.visible&&!r.lod99&&typeof P!=='undefined'&&P){const e=r.root.matrixWorld.elements;if(Math.abs(P.x-e[12])+Math.abs(P.z-e[14])<24)kUygula168(r,dt,s||{});}}catch(e){if(!r.err168){r.err168=1;console.warn('duru168',e);}}
+/* 2) dinlenme pozu: kollar dimdik ve ayna simetrik duruyordu (04_rig animRig hız 0'da kol 0, dirsek düz) → dirsek 15–20° bükük, kol hafif önde,
+ rig başına küçük asimetri, göğüs ve baş hafif önde. Elinde/kolunda bir şey (silah, kalkan, yay, iki elli) olan kol dokunulmaz. Klibin ALTINDA kalır: klip baskınsa klip görünür.
+ 4) bakış zinciri: NPC bakışına (99_canli: baş .75, göğüs .22) kalça eklenir; kahraman boşta dururken 5 m içindeki önündeki NPC'ye baş/göğüs/kalça kademeli döner.
+ Ofsetler her kare geri alınıp yeniden eklenir (temel animRig mutlak ya da göreli yazsa da birikmez). */
+const TWO168={bow:1,xbow:1,staff:1,wand:1};
+function off168(r,o,ax,v){if(!o||!v)return;o[ax]+=v;r.L168.push(o,ax,v);}
+function undo168(r){const L=r.L168;if(!L)return;for(let i=L.length-3;i>=0;i-=3)L[i][L[i+1]]-=L[i+2];L.length=0;}
+function rest168(r,dt,s,me){const st=r.rp168||(r.rp168={w:0,m:0,v:Math.random()});const sp=s.spd||0,act=!!(s.act||r.vA||r.roll10);
+ const k=1-Math.exp(-dt*4);st.w+=((!act&&sp<.3?1:0)-st.w)*k;st.m+=((act?0:1)-st.m)*k;if(st.m<.01)return;const w=st.w,m=st.m,v=st.v;
+ const wp=r.weapon,two=!!(wp&&(TWO168[r.wm10]||(typeof TWOH10!=='undefined'&&TWOH10[r.wm10])));
+ const freeR=!(wp&&(two||wp.parent===r.handR))&&!r.holdStaff&&!r.tool,freeL=!(wp&&(two||wp.parent===r.handL))&&!r.shield&&!r.tool;
+ if(freeL){off168(r,r.elbowL&&r.elbowL.rotation,'x',-(.26+.1*v)*m);off168(r,r.armL&&r.armL.rotation,'x',-.08*w);off168(r,r.armL&&r.armL.rotation,'z',.05*w);}
+ if(freeR){off168(r,r.elbowR&&r.elbowR.rotation,'x',-(.36-.1*v)*m);off168(r,r.armR&&r.armR.rotation,'x',-.05*w);off168(r,r.armR&&r.armR.rotation,'z',-.03*w);}
+ off168(r,r.chest&&r.chest.rotation,'x',.04*w);off168(r,r.head&&r.head.rotation,'x',.06*w);}
+function gazeChain168(r){const g=r.gz99;if(g&&Math.abs(g.a)>.002&&r.hips)off168(r,r.hips.rotation,'y',g.a*.08);}
+function heroGaze168(r,dt,s){const st=r.hg168||(r.hg168={a:0,t:0,x:0,z:0,on:0});st.t-=dt;
+ if(st.t<=0){st.t=.35;st.on=0;if((s.spd||0)<.15&&!s.act&&Z&&Z.anim){let bd=25;const px=r.root.position.x,pz=r.root.position.z;
+   for(const a of Z.anim){const o=a.r;if(!o||o===r||!o.root||!(o.b99||o.hero)||o.foe10)continue;const dx=o.root.position.x-px,dz=o.root.position.z-pz,d=dx*dx+dz*dz;if(d<bd){bd=d;st.x=o.root.position.x;st.z=o.root.position.z;st.on=1;}}}}
+ let tg=0;if(st.on&&(s.spd||0)<.15&&!s.act){const y=r.yaw.matrixWorld.elements;tg=angDiff(Math.atan2(st.x-r.root.position.x,st.z-r.root.position.z),Math.atan2(y[8],y[10]));if(Math.abs(tg)>1.25)tg=0;else tg=clamp(tg,-.9,.9);}
+ st.a+=(tg-st.a)*(1-Math.exp(-dt*(tg?2.6:1.4)));if(Math.abs(st.a)<.002)return;
+ off168(r,r.head&&r.head.rotation,'y',st.a*.6);off168(r,r.chest&&r.chest.rotation,'y',st.a*.2);off168(r,r.hips&&r.hips.rotation,'y',st.a*.07);}
+function who168(r){if(!r||!r.root||r.foe10||!r.kneeL)return 0;if(typeof P!=='undefined'&&P&&r===P.rig)return 2;return r.b99?1:0;}
+{const _ar=animRig;animRig=function(r,dt,s){const k=who168(r);if(!k)return _ar.apply(this,arguments);
+ if(k===1)kGeri168(r);undo168(r);const res=_ar.apply(this,arguments);if(!dt)return res;if(!r.L168)r.L168=[];s=s||{};
+ try{const near=k===2||(r.root.visible&&!r.lod99&&typeof P!=='undefined'&&P&&(()=>{const e=r.root.matrixWorld.elements;return Math.abs(P.x-e[12])+Math.abs(P.z-e[14])<24;})());
+  if(near){rest168(r,dt,s,k===2);if(k===1){gazeChain168(r);if(!LOW)kUygula168(r,dt,s);}else if(!LOW&&MODE!=='create')heroGaze168(r,dt,s);}}
+ catch(e){if(!r.err168){r.err168=1;console.warn('duru168',e);}}
  return res;};}
