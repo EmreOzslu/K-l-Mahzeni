@@ -59,9 +59,11 @@ function who168(r){if(!r||!r.root||r.foe10||!r.kneeL)return 0;if(typeof P!=='und
  katmanlardan ve klipten ÖNCE çalışıyordu → en dış sarmalayıcıda (klipten sonra) en alçak taban köşesi her iki yönde zemine oturtulur (yukarı en çok 22 cm,
  aşağı en çok 6 cm; havada kalan kukla ayağı biter). Takla/zıplama/binek/ölümde dokunulmaz. */
 function contra168(r,w){const st=r.st12;if(!st||!r.hips||w<.01)return;const wv=st.w*w,fL=Math.max(0,wv),fR=Math.max(0,-wv);
- off168(r,r.hips.rotation,'z',wv*.06);off168(r,r.hips.position,'x',wv*.025);off168(r,r.legL&&r.legL.rotation,'z',-wv*.06);off168(r,r.legR&&r.legR.rotation,'z',-wv*.06);
+ /* kalça z/x, göğüs z, baş z burada YOK: aynı eksenleri stance12 (off12, izleyici tabanlı) yazıyor; iki yazar üst üste binince off12 bizim ekimizi taban sanıp
+    her kare yutuyordu → NPC başı 57°, kalçası 27° yana birikiyor, kahraman kalçası yana kayıyordu (Emre: "NPC'ler yan yatıyor", 2026-12-11) */
+ off168(r,r.legL&&r.legL.rotation,'z',-wv*.06);off168(r,r.legR&&r.legR.rotation,'z',-wv*.06);
  off168(r,r.kneeR&&r.kneeR.rotation,'x',fL*.22);off168(r,r.legR&&r.legR.rotation,'x',-fL*.08);off168(r,r.kneeL&&r.kneeL.rotation,'x',fR*.22);off168(r,r.legL&&r.legL.rotation,'x',-fR*.08);
- off168(r,r.chest&&r.chest.rotation,'z',-wv*.07);off168(r,r.head&&r.head.rotation,'z',wv*.03);}
+}
 const PL168={v:new THREE.Vector3()};
 function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=r.yaw;
  if(me&&(P.roll>0||P.dead||P.riding||P.jump))return;if(r.roll10)return;
