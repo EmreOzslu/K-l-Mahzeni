@@ -241,7 +241,7 @@ body.hud-mob{--t-mm:clamp(86px,25vmin,114px);--t-D:clamp(48px,16vmin,66px);--t-c
 html body.hud-mob #kmver{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 6px)!important;height:18px!important;padding:0 6px!important;font-size:7px!important;line-height:18px!important}
 html body.hud-mob #lootlog{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 4px)!important;bottom:auto!important;left:auto!important;right:calc(var(--t-sr) + var(--t-m) + 52px)!important;max-width:min(150px,24vw)!important;align-items:flex-end!important;zoom:.6}
 html body.hud-mob #lootlog :is(.ll,.ll9){text-align:right!important}
-html body.hud-mob :is(#banner,.tst5,.ach5,.ph5,#w1title){zoom:.3;opacity:.7!important}
+/* (kaldırıldı: zoom:.3 + opacity:.7!important bildirimlerin solmasını eziyordu, kaybolmuyorlardı; yuva 142_zarif.css) */
 html body.hud-mob #lootlog{top:calc((var(--t-st) + var(--t-mt) + var(--t-mm) + 4px)/.6)!important;right:calc((var(--t-sr) + var(--t-m) + 52px)/.6)!important;max-width:calc(min(150px,24vw)/.6)!important}
 /* s1×s2 zindanda (seviye rozeti ile) çakışıyordu: yay biraz açıldı */
 body.hud-mob #s1{--dx:-1.25;--dy:.57}

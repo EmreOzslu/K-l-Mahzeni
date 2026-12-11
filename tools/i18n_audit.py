@@ -37,6 +37,14 @@ async def main():
                     await ev("(()=>{const b=document.querySelectorAll('#pTabs [data-tab]')[%d];if(b)b.click();return 1})()"%i); await pg.wait_for_timeout(400)
                     for t in await ev(SCAN): seen.setdefault(t,k+'/'+str(i))
             except Exception as e: print('! panel',k,str(e)[:80])
+        # oyun ekranı: kasaba ve zindan HUD'u, etiketler, bildirimler
+        for k,c in (('hud:kasaba',None),('hud:zindan',"(()=>{enterFloor(1,7);return 1})()"),('hud:zindan5',"(()=>{enterFloor(5,9);return 1})()")):
+            try:
+                await ev(clean)
+                if c: await ev(c)
+                await pg.wait_for_timeout(3000)
+                for t in await ev(SCAN): seen.setdefault(t,k)
+            except Exception as e: print('! ekran',k,str(e)[:80])
         print(f'{len(seen)} Türkçe metin kaldı')
         for t,k in seen.items(): print(f'  [{k}] {t}')
         await b.close()

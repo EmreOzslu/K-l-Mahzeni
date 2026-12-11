@@ -210,6 +210,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `layoutMobileHud10` | 87_portrait.js | 2 | 39_arena → 98_mobilyay |
 | `modalClose` | 16_fun.js | 2 | 68_katman → 127_odak |
 | `pick28` | 28_soz.js | 2 | 74_rivayet → 75_soz_j |
+| `banner` | 09_ui.js | 2 | 80_faz5 → 142_zarif |
 | `nearestInter` | 08_events.js | 2 | 126_cila → 149_npccol |
 | `skPre` | 13_content.js | 2 | 159_efsmuc → 164_set6 |
 | `gemGive` | 15_big.js | 2 | 159_efsmuc → 159_efsmuc |
@@ -355,7 +356,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `inter` | 21_fun2.js | 1 | 76_faz1 |
 | `shrineMesh` | 06_world.js | 1 | 76_faz1 |
 | `lairPlace15` | 99zzz_di15f.js | 1 | 76_faz1 |
-| `banner` | 09_ui.js | 1 | 80_faz5 |
 | `pose29` | 29_halk.js | 1 | 95_studyo |
 | `updateProj` | 07_combat.js | 1 | 95_studyo |
 | `updateHaz` | 07_combat.js | 1 | 95_studyo |

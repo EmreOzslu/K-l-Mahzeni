@@ -14,3 +14,5 @@ function ph142(t){q142('ph:'+t,4,1500,()=>{const el=document.createElement('div'
 {const _t=inv5Toast;inv5Toast=function(t,sub,col,cls){const a=arguments;q142('t:'+t,cls?2:1,cls?1250:1500,()=>_t.apply(null,a));};}
 {const _a=achToast;achToast=function(A){q142('a:'+(A&&A[0]),3,2900,()=>_a.call(null,A));};}
 {const _w=w1Title;w1Title=function(n,sub){q142('w:'+n,3,2700,()=>_w.call(null,n,sub));};}
+/* bölge/kat başlığı (banner) da aynı yuvada, önem sırasıyla: faz 4 · başlık/başarım 3 · ikinci nefes 2 · güç/kombo 1 */
+{const _b=banner;banner=function(t,s){const a=arguments;q142('b:'+t,3,2600,()=>_b.apply(null,a));};}
