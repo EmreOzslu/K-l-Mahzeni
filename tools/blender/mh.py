@@ -24,9 +24,9 @@ def _target(rel, w, V):
         s = ln.split()
         if len(s) == 4 and not ln.startswith('#'):
             i = int(s[0]); V[i, 0] += w * float(s[1]); V[i, 1] += w * float(s[2]); V[i, 2] += w * float(s[3])
-def mh_build(muscle=.8, weight=.5, height=.75, extra=(), name='Hero', boy=1.82):
+def mh_build(muscle=.8, weight=.5, height=.75, extra=(), name='Hero', boy=1.82, g='male'):
     V0, VT, G, F = _obj(); V = V0.copy()
-    _target('macrodetails/caucasian-male-young.target.gz', 1.0, V)
+    _target('macrodetails/caucasian-%s-young.target.gz' % g, 1.0, V)
     # kas ve kilo: 0=min, .5=ortalama, 1=maks; 3x3 ızgarada çift doğrusal karışım (knight: kas 1, kilo .5 → eskisiyle aynı)
     def tri(x):
         x = max(0, min(1, x)) * 2; i = min(1, int(x)); f = x - i; return {i: 1 - f, i + 1: f}
@@ -36,9 +36,9 @@ def mh_build(muscle=.8, weight=.5, height=.75, extra=(), name='Hero', boy=1.82):
         for j, b in tri(weight).items():
             w = a * b
             if w < 1e-6: continue
-            _target('macrodetails/universal-male-young-%s-%s.target.gz' % (MU[i], WE[j]), w, V)
-            _target('macrodetails/height/male-young-%s-%s-maxheight.target.gz' % (MU[i], WE[j]), h * w, V)
-            _target('macrodetails/proportions/male-young-%s-%s-idealproportions.target.gz' % (MU[i], WE[j]), w, V)
+            _target('macrodetails/universal-%s-young-%s-%s.target.gz' % (g, MU[i], WE[j]), w, V)
+            _target('macrodetails/height/%s-young-%s-%s-maxheight.target.gz' % (g, MU[i], WE[j]), h * w, V)
+            _target('macrodetails/proportions/%s-young-%s-%s-idealproportions.target.gz' % (g, MU[i], WE[j]), w, V)
     for rel, w in extra: _target(rel, w, V)
     # MH (dm, Y yukarı, +Z ön) -> Blender (m, Z yukarı, -Y ön)
     B = np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1) * .1

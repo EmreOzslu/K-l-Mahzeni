@@ -84,3 +84,7 @@ Kodla kurulan rig üzerinde yapılan duruş işleri (silah tutuşları, yere bas
 - **Yere basış:** GLB tabanı ilk karedeki ayak yüksekliğine sabit + kalça ofseti; diz bükülmesi/çömelme/süzülmede ayak yerden kopabilir ya da gömülebilir (ayak kemiği ↔ zemin denetimi gerek).
 - **Ölçek/oran:** GLB boyu prosedürel boydan ölçekleniyor (×1.08); sınıf oranları (BEDEN_ANAYASA kütle akışı) GLB'de ayrıca doğrulanmalı.
 Kontrol: `beden.py --kapi` + yaratma ekranı ve oyunda yan yana (prosedürel ↔ GLB, SET.kg170=false ile) görüntü karşılaştırması.
+
+### Blender kahramanları: sekiz sınıf tamam (2026-12-11)
+sovalye, bekci, rahip, cadi, avci, arbalet, rahibe, dansci → `assets/hero/<sınıf>.glb` (32K üçgen, 2048 doku), betikler `tools/blender/<sınıf>.py` (kadın gövde: `mh_build(g='female')`).
+Ölçek artık baş kemiğinden: `sc = prosedürel baş yüksekliği / GLB baş yüksekliği × KG170.HK (1.17)`. Eski kutu-boyu ölçeği cadının şapkası yüzünden modeli %30 büyütüyordu.

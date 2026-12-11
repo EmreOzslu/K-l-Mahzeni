@@ -35083,7 +35083,7 @@ if(typeof EN12D!=='undefined'){const U169={
 /* 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py).
    Oyuncunun prosedürel rig'i aynen çalışır (koşu, saldırı, pozlar); GLB iskeleti her karede rig gruplarını kemik kemik izler, prosedürel gövde gizlenir,
    silah ve kalkan GLB'nin eline/ön koluna taşınır. Tek çizim çağrısı (eski gövde ~17). Kapatma: SET.kg170=false */
-const KG170={URL:{sovalye:'assets/hero/sovalye.glb',bekci:'assets/hero/bekci.glb',rahip:'assets/hero/rahip.glb'},C:{},
+const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb',bekci:'assets/hero/bekci.glb',rahip:'assets/hero/rahip.glb',cadi:'assets/hero/cadi.glb',avci:'assets/hero/avci.glb',arbalet:'assets/hero/arbalet.glb',rahibe:'assets/hero/rahibe.glb',dansci:'assets/hero/dansci.glb'},C:{},
  MAP:{pelvis:'hips',spine_03:'chest',head:'head',upperarm_l:'armR',lowerarm_l:'elbowR',hand_l:'handR',upperarm_r:'armL',lowerarm_r:'elbowL',hand_r:'handL',thigh_l:'legR',calf_l:'kneeR',thigh_r:'legL',calf_r:'kneeL'},
  /* eşlenmeyen ara kemikler: iki eşli kemiğin dönüş farkı arasında pay (göğüs bükülmesi üç omura, baş dönüşü boyunla paylaşılır) */
  BLEND:{spine_01:['pelvis','spine_03',.34],spine_02:['pelvis','spine_03',.67],neck_01:['spine_03','head',.5]},
@@ -35111,7 +35111,10 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
  /* prosedürel gövdenin boyu ve taban yüksekliği (silah/kalkan hariç) */
  let y0=1e9,y1=-1e9;const bb=new THREE.Box3();r.root.traverse(o=>{if(!o.isMesh||keep.has(o)||o.userData.sk17||!o.geometry)return;bb.setFromObject(o);if(bb.isEmpty())return;y0=Math.min(y0,bb.min.y);y1=Math.max(y1,bb.max.y);});
  const gb=new THREE.Box3().setFromObject(s),h=gb.max.y-gb.min.y,bw=r.body.getWorldPosition(new THREE.Vector3());
- const H=y1>y0?y1-y0:1.75,sc=H/h*1.08;s.scale.setScalar(sc);
+ const H=y1>y0?y1-y0:1.75;let sc=H/h*1.08;
+ /* ölçek baş kemiğinden: şapka/sivri başlık gibi prosedürel ekler boyu şişirmesin (cadı 1.44 → 1.13) */
+ {let hb=null;s.traverse(o=>{if(o.isBone&&o.name==='head')hb=o;});if(hb&&r.head&&y1>y0){const gh=hb.getWorldPosition(new THREE.Vector3()).y-gb.min.y,ph=r.head.getWorldPosition(new THREE.Vector3()).y-y0;if(gh>.5&&ph>.5)sc=ph/gh*KG170.HK;}}
+ s.scale.setScalar(sc);
  /* kemikler: ebeveyn önce; eşlenen kemik için sabit düzeltme C = (A-pozdan rig'in "aşağı sarkan" dinlenmesine dönüş) * dinlenme */
  const bones=[],idx=new Map(),W=new THREE.Vector3(),W2=new THREE.Vector3();s.updateMatrixWorld(true);const sInv=new THREE.Quaternion();s.getWorldQuaternion(sInv).invert();
  s.traverse(o=>{if(!o.isBone)return;const e={b:o,n:o.name,p:idx.has(o.parent)?idx.get(o.parent):-1,g:null,C:null,Ci:null,D:new THREE.Quaternion(),qa:null,bl:null,rest:o.quaternion.clone(),m:new THREE.Quaternion(),pm0:null};

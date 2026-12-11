@@ -61,4 +61,4 @@ Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir
 - `tex/rusty_metal_04_*.webp` · Poly Haven, CC0
 - `tex/velour_velvet_*.webp` · Poly Haven, CC0
 - `tex/wool_boucle_*.webp` · Poly Haven, CC0
-- `hero/*.glb` · MakeHuman/MPFB2 CC0 gövde + Blender'da üretilen zırh (tools/blender/sovalye.py, bekci.py, rahip.py)
+- `hero/*.glb` · MakeHuman/MPFB2 CC0 gövde + Blender'da üretilen zırh (tools/blender/sovalye.py, bekci.py, rahip.py, cadi.py, avci.py, arbalet.py, rahibe.py, dansci.py)
