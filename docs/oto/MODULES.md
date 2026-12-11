@@ -370,3 +370,4 @@
 | `x/160_guclendir.js` | V2-08 Esya guclendirme +1..+10 | 4 |
 | `x/161_ceviri2.js` | 161 · İngilizce modda kalan kısa arayüz metinleri (gece testi: ustalık, ilah yolu, set/etiket, zindan bildirimleri) | 9 |
 | `x/162_etiket.js` | 162 · dünya etiketleri: ekran kenarında kesilmesin, birbirinin üstüne binmesin (testçi gece #10). | 1 |
+| `x/163_secerek.js` | V2-09 Seçerek yeniden at: tek özelliği yeniler, sıra ve kilitliler korunur | 1 |
