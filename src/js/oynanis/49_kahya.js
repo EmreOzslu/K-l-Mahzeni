@@ -29,8 +29,8 @@ function khRun(focus){const F=KH_FOC[focus],w=F.w;if(P.gold<KH_COST){msg('Kâhya
   for(let i=1;i<5;i++)P.load[i]=pick[i-1]||null;for(let i=0;i<5;i++)if(P.load[i]!==old[i]&&P.load[i])rep.sk.push(SKILLS[P.load[i]].n);
   /* B) destek taşları: hepsini topla, en çok kazandıran yuvaya ata */
   const pool=P.inv.filter(it=>it.kind==='support');for(const k in P.sup)for(const it of P.sup[k]||[])if(it)pool.push(it);P.inv=P.inv.filter(it=>it.kind!=='support');for(const k in P.sup)P.sup[k]=[];
-  const nS=P.lvl>=20?3:2;const live=P.load.filter(Boolean);const pri=[...new Set(live)].sort((a,b)=>khSk(b)-khSk(a));
-  for(const k of pri){P.sup[k]=P.sup[k]||[];for(let j=0;j<nS;j++){let best=null,bv=khSk(k);for(const it of pool){const sp=SUPP[it.sk];if(!sp||(sp.req.length&&!sp.req.some(t=>SKILLS[k].tags.includes(t))))continue;if((P.sup[k]||[]).some(x=>x&&x.sk===it.sk))continue;P.sup[k][j]=it;const v=khSk(k);P.sup[k][j]=null;if(v>bv*1.01){bv=v;best=it;}}
+  const live=P.load.filter(Boolean);const pri=[...new Set(live)].sort((a,b)=>khSk(b)-khSk(a));
+  for(const k of pri){const nS=supN155(k);P.sup[k]=P.sup[k]||[];for(let j=0;j<nS;j++){let best=null,bv=khSk(k);for(const it of pool){const sp=SUPP[it.sk];if(!sp||(sp.req.length&&!sp.req.some(t=>SKILLS[k].tags.includes(t))))continue;if((P.sup[k]||[]).some(x=>x&&x.sk===it.sk))continue;P.sup[k][j]=it;const v=khSk(k);P.sup[k][j]=null;if(v>bv*1.01){bv=v;best=it;}}
    if(best){P.sup[k][j]=best;pool.splice(pool.indexOf(best),1);rep.sup++;}}}
   for(const it of pool)P.inv.push(it);
   /* C) yükseliş: seçilmemişse en iyi sınıfı dene, puanları dağıt */
