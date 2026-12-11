@@ -1,3 +1,3 @@
-dal: ccr-d240258c-rvdft7
+dal: ccr-57b9febd-rnu63q
 tarih: 2026-12-10
-modül: src/js/x/154_kuyu3.js
+modül: src/js/x/154_isik.js
