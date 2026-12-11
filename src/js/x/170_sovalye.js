@@ -5,6 +5,8 @@ const KG170={URL:{sovalye:'assets/hero/sovalye.glb',bekci:'assets/hero/bekci.glb
  MAP:{pelvis:'hips',spine_03:'chest',head:'head',upperarm_l:'armR',lowerarm_l:'elbowR',hand_l:'handR',upperarm_r:'armL',lowerarm_r:'elbowL',hand_r:'handL',thigh_l:'legR',calf_l:'kneeR',thigh_r:'legL',calf_r:'kneeL'},
  LIMB:{upperarm_l:'lowerarm_l',lowerarm_l:'hand_l',upperarm_r:'lowerarm_r',lowerarm_r:'hand_r',thigh_l:'calf_l',calf_l:'foot_l',thigh_r:'calf_r',calf_r:'foot_r'},
  qb:new THREE.Quaternion(),q:new THREE.Quaternion(),v:new THREE.Vector3(),v2:new THREE.Vector3(),down:new THREE.Vector3(0,-1,0)};
+/* yuva parçaları (GLB düğüm adları): taban gövde+tunik her zaman; zırh parçaları P.eq yuvası doluysa; basit çizme metal çizme yokken; silah-kalkan silah kuşanılınca */
+const EQ170={kg_helm:'helm',kg_armor:'armor',kg_gloves:'gloves',kg_boots:'boots',kg_belt:'belt'};
 function on170(){return !(typeof SET!=='undefined'&&SET.kg170===false)&&!!THREE.GLTFLoader;}
 function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]});if(E.g){if(cb)cb();return;}if(cb)E.cb.push(cb);if(E.st)return;const L=glbLoader();if(!L)return;E.st=1;
  L.load(KG170.URL[cls],g=>{E.g=g;E.st=2;tune170(g.scene);const c=E.cb;E.cb=[];c.forEach(f=>{try{f();}catch(e){console.warn('sovalye170',e);}});},null,e=>{E.st=3;console.warn('sovalye170 glb',e);});}
@@ -33,12 +35,19 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
  const src=new Set((r.s17||[]).map(x=>x.m)),hide=[];r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&!keep.has(o)&&!src.has(o)&&!o.userData.sk17&&o.visible&&(o.layers.mask&1))hide.push(o);});
  r.body.add(s);s.position.set(0,y0-bw.y,0);
  r.kg170={s,bones,hide,keep,src,y0:s.position.y,h0:r.hips.position.clone(),
+  parts:(()=>{const o={};s.traverse(x=>{if(x.isMesh){let n=x.name,p=x;while(p&&!/^kg_/.test(n)){p=p.parent;n=p?p.name:'';}if(n)o[n]=x;}});return o;})(),wh:0,
   grip:{R:[r.armR,r.elbowR,r.handR,B('lowerarm_l'),B('hand_l'),B('middle_01_l')],L:[r.armL,r.elbowL,r.handL,B('lowerarm_r'),B('hand_r'),B('middle_01_r')]}};
  u170(r);}
 /* prosedürel gövdeyi gizle (sonradan eklenen pelerin/tabard/imza parçaları dahil); silah, kalkan, GLB ve efektler kalır; sk17 kaynakları (katman 31) zaten çizilmez */
 function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1)&&!K.src.has(x))x.visible=false;if(x.children.length)hide170(x,K,r);}}
+function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{},pt=K.parts;
+ for(const n in EQ170)if(pt[n])pt[n].visible=!!E[EQ170[n]];
+ if(pt.kg_shoes)pt.kg_shoes.visible=!E.boots;
+ /* silahsız (karakter yaratma, ilk an): kılıç ve kalkan sonradan kuşanılır */
+ const w=!!E.weapon;if(!w){if(r.weapon&&r.weapon.visible){r.weapon.visible=false;K.wh|=1;}if(r.shield&&r.shield.visible){r.shield.visible=false;K.wh|=2;}}
+ else if(K.wh){if(K.wh&1&&r.weapon)r.weapon.visible=true;if(K.wh&2&&r.shield)r.shield.visible=true;K.wh=0;}}
 function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb,q=T.q,v=T.v,v2=T.v2;
- hide170(r.root,K,r);
+ hide170(r.root,K,r);eq170(r,K);
  r.root.updateMatrixWorld(true);r.body.getWorldQuaternion(qb).invert();
  K.s.position.set(r.hips.position.x-K.h0.x,K.y0+r.hips.position.y-K.h0.y,r.hips.position.z-K.h0.z);
  const L=K.bones;for(let i=0;i<L.length;i++){const e=L[i],pm=e.p<0?e.pm0:L[e.p].m;

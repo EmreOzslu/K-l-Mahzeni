@@ -1,5 +1,6 @@
 """Zincir Bekçisi · sovalye.py türevi: aynı gövde ve zırh kalıbı, demir-yeşil kumaş, turkuaz arma ve göz ışıltısı, kor çatlağı ve tepelik yok → assets/hero/bekci.glb.
-Kullanım sovalye.py ile aynı (çıktı KM_OUT/bekci.glb)."""
+Kullanım sovalye.py ile aynı (çıktı KM_OUT/bekci.glb).
+GLB düğümleri: kg_base (gövde+tunik+pantolon+kemer+saç), kg_shoes, kg_helm, kg_armor, kg_gloves, kg_boots, kg_belt; oyun P.eq yuvasına göre açar."""
 import bpy, bmesh, math, os, sys, random
 import numpy as np
 from mathutils import Vector, Matrix
@@ -8,7 +9,7 @@ from mh import mh_build
 ARG = sys.argv
 TRI = int(ARG[ARG.index('--tri') + 1]) if '--tri' in ARG else 20000
 RES = int(ARG[ARG.index('--res') + 1]) if '--res' in ARG else 2048
-OUT = os.environ.get('KM_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'qa_out', 'sovalye')); os.makedirs(OUT, exist_ok=True)
+OUT = os.environ.get('KM_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'qa_out', 'bekci')); os.makedirs(OUT, exist_ok=True)
 random.seed(3)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 C = bpy.context; S = C.scene
@@ -106,7 +107,7 @@ CHAIN = mat('Chain', 0x58585e, .9, .55, 'chain'); BRASS = mat('Brass', 0x7a7a72,
 LEATHER = mat('Leather', 0x2a1c14, 0, .62, 'leather'); TABARD = mat('Tabard', 0x24443e, 0, .9, 'cloth')
 CAPEM = mat('Cape', 0x1c2e2c, 0, .92, 'cloth'); TABF = mat('TabardF', 0x24443e, 0, .9, 'cloth')
 EYE = mat('EyeGlow', 0x000000, 0, .5, 'flat'); _eb = EYE.node_tree.nodes['Principled BSDF']; _eb.inputs['Emission Color'].default_value = (.15, .75, .7, 1); _eb.inputs['Emission Strength'].default_value = 8
-SKIN = mat('Skin', 0xb08060, 0, .5, 'skin'); PLUME = mat('Plume', 0x6a1008, 0, .75, 'hair'); CLOTH = mat('Gambeson', 0x3a2e24, 0, .9, 'cloth')
+SKIN = mat('Skin', 0x8e6046, 0, .5, 'skin'); PLUME = mat('Plume', 0x6a1008, 0, .75, 'hair'); CLOTH = mat('Gambeson', 0x3a2e24, 0, .9, 'cloth')
 
 # ---------------- gövde ----------------
 body, ARM, J, EYES, B, remap = mh_build(muscle=1.0, height=.8, extra=(('torso/measure-shoulder-dist-incr.target.gz', 1.0), ('torso/measure-bust-circ-incr.target.gz', .7),
@@ -137,11 +138,12 @@ def bone_t(p, bn):
 def side(n): return n[:-2] if n.endswith(('_l', '_r')) else n
 
 # ---------------- kabuk (gövdeden giysi/zırh) ----------------
-PARTS = []
+PARTS = []; SLOT = 'armor'
+SLOTS = ['base', 'shoes', 'helm', 'armor', 'gloves', 'boots', 'belt']
 def P(o):
     if o is None: return
-    if isinstance(o, list): PARTS.extend(o)
-    else: PARTS.append(o)
+    for x in (o if isinstance(o, list) else [o]):
+        if x is not None: x['slot'] = SLOT; PARTS.append(x)
     return o
 def V(*a): return Vector(a)
 def ax(bn, t0, t1):
@@ -149,20 +151,31 @@ def ax(bn, t0, t1):
     return [(h + d * L * t0, d), (h + d * L * t1, -d)]
 def up_of(bn):
     h, t = J[bn]; d = (t - h).normalized(); u = V(0, 0, 1) - d * d.z; return u.normalized()
-def plate(bones, off, m, cuts=(), th=.007, sm=6, name='Pl', sole=False):
+def plate(bones, off, m, cuts=(), th=.007, sm=6, name='Pl', sole=False, keep=None):
     """bölgeyi baskın kemikle kaba seç → normal boyunca şişir → düzle → düzlemlerle TEMİZ kes → kalınlık + pah"""
     bs = set()
     for b in bones: bs |= {b, b + '_l', b + '_r'}
     me = body.data.copy(); o = link(bpy.data.objects.new(name, me))
     for g in list(o.vertex_groups): o.vertex_groups.remove(g)
     bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bm.normal_update()
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if DOM[v.index] not in bs], context='VERTS')
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if DOM[v.index] not in bs or (keep and not keep(v.co))], context='VERTS')
     bm.normal_update()
     for v in bm.verts: v.co += v.normal * off
     for _ in range(sm): bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if not v.is_boundary], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
-    for co, no in cuts:
-        g = bm.verts[:] + bm.edges[:] + bm.faces[:]
-        bmesh.ops.bisect_plane(bm, geom=g, plane_co=co, plane_no=no, clear_inner=True)
+    for cut in cuts:
+        co, no = cut[0], cut[1]; g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        if len(cut) == 2: bmesh.ops.bisect_plane(bm, geom=g, plane_co=co, plane_no=no, clear_inner=True); continue
+        # bölgeli kesik: yalnız |x| >= xmin ve aynı yandaki köşeleri at (kol kesiği gövdeyi biçmesin)
+        bmesh.ops.bisect_plane(bm, geom=g, plane_co=co, plane_no=no, clear_inner=False); nn = no.normalized()
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if (v.co - co).dot(nn) < -1e-5 and abs(v.co.x) >= cut[2] and v.co.x * co.x > 0], context='VERTS')
+    if keep:  # dişli sınırı yumuşat (köşe çözünürlüğünde kesilen kenar)
+        for _ in range(6):
+            nw = {}
+            for v in bm.verts:
+                if not v.is_boundary: continue
+                nb = [e.other_vert(v).co for e in v.link_edges if e.is_boundary]
+                if len(nb) == 2: nw[v] = v.co * .4 + (nb[0] + nb[1]) * .3
+            for v, c in nw.items(): v.co = c
     if sole:
         for v in bm.verts:
             if v.co.z < .012: v.co.z = .0
@@ -245,7 +258,7 @@ def prim(kind, loc, scale, rot=(0, 0, 0), m=None, **kw):
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if m: o.data.materials.append(m)
     bpy.ops.object.shade_smooth(); return o
-def boot(s, n=14, ring=24, m=.016):
+def boot(s, n=14, ring=24, m=.016, mt=None, name='Sabaton'):
     bs = {'foot_' + s, 'ball_' + s, 'calf_' + s}
     pts = [body.data.vertices[i].co for i in range(len(DOM)) if DOM[i] in bs and body.data.vertices[i].co.z < .17]
     ys = [p.y for p in pts]; y0, y1 = max(ys) + .005, min(ys) - .012
@@ -262,13 +275,36 @@ def boot(s, n=14, ring=24, m=.016):
     for i in range(n):
         for j in range(ring): a = i * ring + j; b = i * ring + (j + 1) % ring; F.append((a, b, b + ring, a + ring))
     F.append(tuple(range(ring))[::-1]); F.append(tuple(n * ring + j for j in range(ring)))
-    me = bpy.data.meshes.new('boot'); me.from_pydata(V_, [], F); o = link(bpy.data.objects.new('Sabaton', me)); me.materials.append(DSTEEL)
+    me = bpy.data.meshes.new('boot'); me.from_pydata(V_, [], F); o = link(bpy.data.objects.new(name, me)); me.materials.append(mt or DSTEEL)
     ss = o.modifiers.new('ss', 'SUBSURF'); ss.levels = 2; apply_mods(o)
     for p in o.data.polygons: p.use_smooth = True
     # üst lameler: halka çizgileri
     return o
 TORSO = ['spine_01', 'spine_02', 'spine_03', 'clavicle', 'neck_01', 'upperarm', 'pelvis']
 pz = J['pelvis'][0].z
+HAIRM = mat('Hair', 0x5e5a54, 0, .72, 'hair'); PANTS = mat('Pants', 0x2c2620, 0, .88, 'cloth'); EYEW = mat('EyeWhite', 0xcfc6bc, 0, .25, 'flat'); IRIS = mat('Iris', 0x2a1a10, 0, .2, 'flat')
+_hh, _ht = J['head']; hcy = (_hh.y + _ht.y) / 2 + .005; hez = EYES['l'].z + .005; hneck = J['neck_01'][0].z
+SLOT = 'base'
+# --- temel giysi: keten tunik (kısa kol), yün pantolon, göz, saç-sakal
+def slv(bn, t, xmin):
+    c_, n_ = ax(bn, -3, t)[1]; return (c_, n_, xmin)
+LINEN = mat('Linen', 0x4c544e, 0, .92, 'cloth')
+_n0 = J['neck_01'][0]
+def neckhole(c):
+    d2 = c.x ** 2 + (c.y - _n0.y) ** 2
+    return not ((d2 < .066 ** 2 and c.z > _n0.z - .03) or (abs(c.x) < .028 and c.y < _n0.y - .02 and c.z > _n0.z - .085 + abs(c.x) * 1.5))
+P(plate(TORSO, .01, LINEN, th=.004, sm=3, name='Tunic', keep=neckhole, cuts=[(V(0, 0, pz - .08), V(0, 0, 1)), slv('upperarm_l', .45, .16), slv('upperarm_r', .45, .16)]))
+P(plate(['pelvis', 'thigh', 'calf'], .009, PANTS, th=.003, sm=2, name='Pants', cuts=[(V(0, 0, pz + .06), V(0, 0, -1))] + ax('calf_l', -3, .62)[1:] + ax('calf_r', -3, .62)[1:]))
+P(plate(['pelvis', 'spine_01'], .02, LEATHER, th=.006, sm=6, name='Girdle', cuts=[(V(0, 0, pz + .035), V(0, 0, 1)), (V(0, 0, pz + .075), V(0, 0, -1))]))
+P(prim('cube', (0, -.165, pz + .055), (.022, .008, .018), m=BRASS))
+for k in ('l', 'r'):
+    e = EYES[k]; P(prim('uv_sphere', (e.x, e.y, e.z), (.0118, .0118, .0118), m=EYEW, segments=16, ring_count=10))
+    P(prim('uv_sphere', (e.x, e.y - .0105, e.z), (.0058, .0025, .0058), m=IRIS, segments=12, ring_count=6))
+P(plate(['head'], .003, HAIRM, th=.0025, sm=3, name='HairC', keep=lambda c: c.z > hez + .022 - .42 * (c.y - hcy) - .04 * min(1, (abs(c.x) / .072) ** 2)))
+SLOT = 'shoes'
+for s_ in 'lr': P(boot(s_, m=.009, mt=LEATHER, name='Shoe'))
+P(plate(['calf'], .012, LEATHER, th=.005, sm=3, name='ShoeTop', cuts=ax('calf_l', .5, 9)[:1]))
+SLOT = 'armor'
 # --- alt katman: tam zincir zırh (gövde, kol üstü, uyluk) — boşluklarda deri görünmesin
 P(plate(TORSO + ['thigh'], .012, CHAIN, cuts=[(V(0, 0, 1.6), V(0, 0, -1))] + ax('thigh_l', -2, .5)[1:] + ax('thigh_r', -2, .5)[1:], th=.004, sm=2, name='Mail'))
 P(plate(['upperarm', 'lowerarm'], .01, CHAIN, cuts=ax('lowerarm_l', -3, .45)[1:] + ax('lowerarm_r', -3, .45)[1:], th=.004, sm=2, name='MailArm'))
@@ -286,8 +322,10 @@ for i in range(3):
     z1 = 1.142 - i * .042; z0 = z1 - .05
     lm = P(plate(['spine_01', 'pelvis', 'thigh'], .05 + i * .006, DSTEEL, th=.007, sm=8, name='Lame', cuts=[(V(0, 0, z0), V(0, 0, 1)), (V(0, 0, z1), V(0, 0, -1))]))
     P(rivets(lm, BRASS, step=.07, r=.005))
+SLOT = 'belt'
 P(plate(['pelvis', 'spine_01'], .07, LEATHER, th=.008, sm=8, name='Belt', cuts=[(V(0, 0, pz + .1), V(0, 0, 1)), (V(0, 0, pz + .14), V(0, 0, -1))]))
 P(prim('cube', (0, -.19, pz + .12), (.034, .01, .028), m=BRASS)); P(prim('cube', (.13, -.13, pz + .06), (.035, .025, .045), m=LEATHER))
+SLOT = 'armor'
 # --- boyunluk: halka şeritler
 for k in range(3):
     g = P(plate(['neck_01', 'spine_03', 'clavicle'], .045 - k * .006, DSTEEL, th=.007, sm=10, name='Gorget',
@@ -300,6 +338,7 @@ for s, sg in (('l', 1), ('r', -1)):
         pl = P(plate(['clavicle', 'upperarm', 'spine_03'], .095 - k * .009, STEEL if k == 0 else DSTEEL, th=.008, sm=12, name='Pauldron',
                      cuts=[(h + d * a, d), (h + d * b, -d), (h - u * .055, u), (V(sg * .1, 0, 0), V(sg, 0, 0))]))
         P(rim(pl, .0065 if k == 0 else .005, BRASS if k == 0 else DSTEEL)); P(rivets(pl, BRASS, step=.07))
+    SLOT = 'gloves'
     # dirseklik (kanatlı): dirsek ekleminde yarım kubbe
     P(plate(['upperarm', 'lowerarm'], .05, STEEL, th=.007, sm=10, name='Couter', cuts=ax('upperarm_' + s, .8, 1.5)[:1] + ax('lowerarm_' + s, -1, .2)[1:]))
     vb = P(plate(['lowerarm'], .028, STEEL, th=.007, sm=6, name='Vambrace', cuts=ax('lowerarm_' + s, .25, .9))); P(rim(vb, .004, BRASS)); P(rivets(vb, BRASS, r=.005, step=.06))
@@ -307,17 +346,19 @@ for s, sg in (('l', 1), ('r', -1)):
     fing = ['hand'] + ['%s_0%d' % (f, i) for f in ('thumb', 'index', 'middle', 'ring', 'pinky') for i in (1, 2, 3)]
     P(plate(fing, .006, LEATHER, th=.004, sm=1, name='Glove'))
     P(plate(['hand'], .016, DSTEEL, th=.005, sm=4, name='Gauntlet', cuts=ax('hand_' + s, -.2, 9)[:1]))
+    SLOT = 'boots'
     # bacak
     th_h, th_t = J['thigh_' + s]
     cs_ = P(plate(['thigh'], .032, DSTEEL, th=.008, sm=8, name='Cuisse', cuts=ax('thigh_' + s, .18, .86) + [(V(0, th_h.y + .02, 0), V(0, -1, 0))])); P(rim(cs_, .004, DSTEEL)); P(rivets(cs_, BRASS, step=.08))
     kn = P(plate(['thigh', 'calf'], .042, STEEL, th=.008, sm=12, name='Poleyn', cuts=ax('thigh_' + s, .84, 3)[:1] + ax('calf_' + s, -3, .14)[1:] + [(V(0, th_t.y + .0, 0), V(0, -1, 0))]))
     P(rim(kn, .005, BRASS))
     gv = P(plate(['calf'], .03, STEEL, th=.008, sm=8, name='Greave', cuts=ax('calf_' + s, .13, .84))); P(rim(gv, .0045, BRASS)); P(rivets(gv, BRASS, step=.07))
-    P(boot(s))
+    P(boot(s)); SLOT = 'armor'
 # tabard
 fz = pz + .1
 TABS = [cloth((0, -.19, fz), .24, .66, TABF, folds=3, depth=.012, flare=1.15, ragged=.07, bend=-.04),
         cloth((0, .15, fz), .26, .68, TABARD, folds=3, depth=.012, flare=1.2, ragged=.07, bend=.05)]
+SLOT = 'helm'
 # --- büyük miğfer (silindirik, düz-kubbe tepe, göz yarığı, nefes delikleri) + at kılı tepelik
 hh, ht = J['head']; top = max(v.co.z for v in body.data.vertices) + .018; neckz = J['neck_01'][0].z + .0
 cx, cy = 0, (hh.y + ht.y) / 2 + .005
@@ -384,12 +425,14 @@ def emblem(m, c):
 emblem(TABF, (0, -.19, fz - .24))
 # --- pelerin: omuzdan dize, yırtık uçlu, arkaya doğru açılan
 CAPE = [cloth((0, .17, 1.48), .42, 1.0, CAPEM, folds=5, depth=.018, flare=1.45, ragged=.11, bend=.16, seg=24, th=.006)]
+SLOT = 'helm'
 # --- miğfer içinde kor gözler
 for k in ('l', 'r'):
     e = EYES[k]; P(prim('uv_sphere', (e.x * 1.25, e.y - .015, e.z + .004), (.017, .006, .007), m=EYE, segments=12, ring_count=6))
 # --- miğfer alt bandında perçinler
 for i in range(18):
     a_ = i / 18 * 2 * math.pi; P(prim('uv_sphere', (cx + math.cos(a_) * .143, cy + math.sin(a_) * .159, neckz + .036), (.006, .006, .006), m=BRASS, segments=8, ring_count=5))
+SLOT = 'belt'
 # --- kemerden sarkan zincir ve kor taşlı muska
 bx, by_, bz = -.12, -.15, pz + .1
 for i in range(5):
@@ -399,6 +442,12 @@ P(prim('cylinder', (bx, by_ - .022, bz - .1), (.026, .026, .006), rot=(math.pi /
 P(prim('uv_sphere', (bx, by_ - .03, bz - .1), (.011, .008, .011), m=EYE, segments=12, ring_count=8))
 print('parça', len(PARTS))
 # ---------------- birleştir, ağırlık aktar ----------------
+def tag(o, sl):
+    a = o.data.attributes.get('slot') or o.data.attributes.new('slot', 'INT', 'FACE'); a.data.foreach_set('value', [SLOTS.index(sl)] * len(o.data.polygons))
+for o in PARTS:
+    if o.type == 'MESH': tag(o, o['slot'])
+for o in TABS + CAPE: tag(o, 'armor')
+tag(body, 'base')
 armor = [o for o in PARTS if o and o.type == 'MESH']
 sel(*armor, act=armor[0]); bpy.ops.object.join(); ARMOR = C.object
 for p_ in ARMOR.data.polygons: pass; ARMOR.name = 'Armor'
@@ -428,7 +477,7 @@ for o in CAPE:
         k = (top_z - v.co.z) / max(1e-6, top_z - bot_z)
         o.vertex_groups['spine_03'].add([v.index], max(0, 1 - k * 1.6), 'REPLACE'); o.vertex_groups['spine_02'].add([v.index], min(1, k * 1.6) * (1 - k), 'REPLACE'); o.vertex_groups['pelvis'].add([v.index], k * k, 'REPLACE')
     sel(o, ARMOR, act=ARMOR); bpy.ops.object.join()
-bpy.data.objects.remove(body)
+sel(body, ARMOR, act=ARMOR); bpy.ops.object.join()
 HERO = ARMOR; HERO.name = 'AshKnight'
 HERO.parent = ARM
 if not any(m.type == 'ARMATURE' for m in HERO.modifiers): HERO.modifiers.new('arm', 'ARMATURE').object = ARM
@@ -444,10 +493,17 @@ def beauty(tag):
     bpy.ops.mesh.primitive_plane_add(size=10); fl = C.object; fm = bpy.data.materials.new('f'); fm.use_nodes = True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.05, .045, .04, 1); fl.data.materials.append(fm)
     S.render.filepath = os.path.join(OUT, 'bekci_%s.png' % tag); bpy.ops.render.render(write_still=True)
     cam.location = (.55, -1.1, 1.62); cam.data.lens = 70; cam.rotation_euler = (Vector((0, 0, 1.52)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-    S.render.resolution_x = 800; S.render.resolution_y = 800; S.render.filepath = os.path.join(OUT, 'knight_%s_yakin.png' % tag); bpy.ops.render.render(write_still=True)
+    S.render.resolution_x = 800; S.render.resolution_y = 800; S.render.filepath = os.path.join(OUT, 'bekci_%s_yakin.png' % tag); bpy.ops.render.render(write_still=True)
     cam.location = (-1.6, 3.2, 1.35); cam.data.lens = 55; cam.rotation_euler = (Vector((0, 0, 1.0)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-    S.render.resolution_x = 900; S.render.resolution_y = 1200; S.render.filepath = os.path.join(OUT, 'knight_%s_arka.png' % tag); bpy.ops.render.render(write_still=True)
+    S.render.resolution_x = 900; S.render.resolution_y = 1200; S.render.filepath = os.path.join(OUT, 'bekci_%s_arka.png' % tag); bpy.ops.render.render(write_still=True)
+def split(o, ids, name):
+    c = o.copy(); c.data = o.data.copy(); link(c); c.name = name
+    bm = bmesh.new(); bm.from_mesh(c.data); lay = bm.faces.layers.int.get('slot')
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[lay] not in ids], context='FACES')
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    bm.to_mesh(c.data); bm.free(); return c
 if '--hi' in ARG:
+    if '--naked' in ARG: n_ = split(HERO, {0, 1}, 'nk'); bpy.data.objects.remove(HERO); HERO = n_
     beauty('hi'); print('hi render ok'); sys.exit(0)
 
 # ---------------- yüksekten düşüğe pişirme ----------------
@@ -457,9 +513,9 @@ bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.002); bpy.
 LO = HERO.copy(); LO.data = HERO.data.copy(); link(LO); LO.name = 'AshKnight_lo'
 sel(LO); d = LO.modifiers.new('dc', 'DECIMATE'); d.ratio = TRI / hi_tris; d.use_collapse_triangulate = True
 bpy.ops.object.modifier_move_to_index(modifier='dc', index=0); bpy.ops.object.modifier_apply(modifier='dc')
-lo_tris = sum(len(p.vertices) - 2 for p in LO.data.polygons); print('düşük üçgen', lo_tris)
+lo_tris = sum(len(p.vertices) - 2 for p in LO.data.polygons); print('düşük üçgen', lo_tris, 'yuva', sorted(set(LO.data.attributes['slot'].data[i].value for i in range(len(LO.data.polygons)))))
 sel(LO); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin=.002); bpy.ops.object.mode_set(mode='OBJECT')
+bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin=.004); bpy.ops.object.mode_set(mode='OBJECT')
 # pişirme sırasında poz: dinlenme (iskelet etkisiz)
 for o in (HERO, LO):
     for m in o.modifiers:
@@ -471,13 +527,18 @@ LM = bpy.data.materials.new('KnightLo'); LM.use_nodes = True; tn = LM.node_tree.
 LO.data.materials.clear(); LO.data.materials.append(LM)
 for p in LO.data.polygons: p.material_index = 0
 S.render.bake.use_selected_to_active = True; S.render.bake.cage_extrusion = .015; S.render.bake.max_ray_distance = .035; S.render.bake.margin = 6
+S.render.bake.margin = 3
+PAIRS = [(split(HERO, {0, 1}, 'HIb'), split(LO, {0, 1}, 'LOb')), (split(HERO, {2, 3, 4, 5, 6}, 'HIa'), split(LO, {2, 3, 4, 5, 6}, 'LOa'))]
 def bake(kind, img, **kw):
-    tn.image = img; sel(HERO, LO, act=LO); bpy.ops.object.bake(type=kind, use_clear=True, **kw); print('pişti', kind, flush=True)
+    tn.image = img
+    for i, (h_, l_) in enumerate(PAIRS):  # ayrı geçiş: zırh tabanın dokusuna (eldiven → el vb.) karışmasın
+        sel(h_, l_, act=l_); bpy.ops.object.bake(type=kind, use_clear=(i == 0), **kw)
+    print('pişti', kind, flush=True)
 S.cycles.samples = 24; bake('DIFFUSE', imgs['col'], pass_filter={'COLOR'})
 S.cycles.samples = 1; bake('NORMAL', imgs['nrm'], normal_space='TANGENT'); bake('ROUGHNESS', imgs['rgh'])
 for m_ in (EYE,): m_.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1
 bake('EMIT', imgs['emi'])
-metal_img = bpy.data.images.new('knight_met', RES, RES, alpha=False); metal_img.colorspace_settings.name = 'Non-Color'
+metal_img = bpy.data.images.new('bekci_met', RES, RES, alpha=False); metal_img.colorspace_settings.name = 'Non-Color'
 for m in [x for x in HERO.data.materials if x]:  # geçici: metal değerini yayım olarak ver
     nt = m.node_tree; b = nt.nodes['Principled BSDF']
     for l in list(b.inputs['Emission Color'].links): nt.links.remove(l)
@@ -488,7 +549,7 @@ def arr(im): return np.array(im.pixels[:], dtype=np.float32).reshape(-1, 4)
 def put(im, a): im.pixels.foreach_set(a.ravel())
 # oyun ışığı loş: renk açılır; metal azaltılır (karanlık ortam haritasında tam metal kapkara kalır)
 c = arr(imgs['col']); mx_ = c[:, :3].max(1, keepdims=True); k_ = 1 + .55 * np.clip((.45 - mx_) / .3, 0, 1); c[:, :3] = np.clip(c[:, :3] * k_, 0, 1); put(imgs['col'], c)
-orm = bpy.data.images.new('knight_orm', RES, RES, alpha=False); orm.colorspace_settings.name = 'Non-Color'
+orm = bpy.data.images.new('bekci_orm', RES, RES, alpha=False); orm.colorspace_settings.name = 'Non-Color'
 o_ = arr(metal_img); o_[:, 0] = 1; o_[:, 1] = arr(imgs['rgh'])[:, 0]; o_[:, 2] = arr(metal_img)[:, 0] * .6; put(orm, o_)
 for k, im in (('col', imgs['col']), ('nrm', imgs['nrm']), ('emi', imgs['emi']), ('orm', orm)):
     im.filepath_raw = os.path.join(OUT, 'bekci_%s.png' % k); im.file_format = 'PNG'; im.save()
@@ -502,7 +563,13 @@ sp_ = N.new('ShaderNodeSeparateColor'); L.new(tex(orm).outputs['Color'], sp_.inp
 L.new(tex(imgs['emi']).outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1
 for m in LO.modifiers:
     if m.type == 'ARMATURE': m.show_render = m.show_viewport = True
+for h_, l_ in PAIRS: bpy.data.objects.remove(h_); bpy.data.objects.remove(l_)
 bpy.data.objects.remove(HERO)
+for i, n_ in enumerate(SLOTS):
+    pc = split(LO, {i}, 'kg_' + n_)
+    if not len(pc.data.polygons): bpy.data.objects.remove(pc); continue
+    pc.data.attributes.remove(pc.data.attributes['slot'])
+bpy.data.objects.remove(LO)
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'bekci.glb'), export_format='GLB', export_apply=True, export_animations=False, export_yup=True,
                           export_image_format='WEBP', export_image_quality=88, use_selection=False)
 print('glb', os.path.getsize(os.path.join(OUT, 'bekci.glb')) // 1024, 'KB, üçgen', lo_tris)
