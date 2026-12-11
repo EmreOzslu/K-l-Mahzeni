@@ -6,6 +6,8 @@ Animasyon klipleri (assets/anim/*.json): Quaternius "adventurer" modelinin Walk/
 
 105 ek prop (2026-11-30): Poly Haven CC0 modellerinin GitHub aynası (github.com/zuujis-cc0/polyhaven-models-*), gltf-transform ile sadeleştirildi (meshopt + webp).
 
+Kül Şövalyesi kahraman modeli (assets/hero/sovalye.glb, 2026-12-11): gövde MakeHuman/MPFB2 veri dosyalarından (makehuman-assets, CC0: base.obj, hedefler, game_engine iskeleti ve ağırlıkları); zırh, pelerin ve dokular Blender'da tools/blender/sovalye.py ile prosedürel olarak üretilip pişirildi (proje içi, CC0 gibi serbest).
+
 Ses ve efektler (gömülü modüllerden; web derlemesinde assets/snd/ altına çıkarılır):
 - Kenney (https://kenney.nl), CC0: Impact Sounds, RPG Audio, Sci-Fi Sounds, Voiceover Fighter, Particle Pack.
 - Meta Open Sound, CC0.
@@ -59,3 +61,4 @@ Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir
 - `tex/rusty_metal_04_*.webp` · Poly Haven, CC0
 - `tex/velour_velvet_*.webp` · Poly Haven, CC0
 - `tex/wool_boucle_*.webp` · Poly Haven, CC0
+- `hero/sovalye.glb` · MakeHuman/MPFB2 CC0 gövde + Blender'da üretilen zırh (tools/blender/sovalye.py)

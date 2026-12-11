@@ -77,3 +77,11 @@ API alanları docs.meshy.ai ile doğrulandı (2026-12-11). **API ücretsiz pland
 - **Gölge Avcısı:** yağlı deri zırh, koyu yeşil yırtık kukuleta, yüz maskesi, sırtta ok kılıfı, kemer çantaları.
 - **Kan Rahibi:** koyu bordo cübbe, omuzda kemik kafes ve kafatası, kanlı sargılar, solgun ten.
 - **Demir Arbaletçi:** kapitone gambeson, demir omuzluk, kepçe miğfer, çapraz barut fişekliği.
+
+## Ücretsiz yol (uygulandı, 2026-12-11): Blender + MakeHuman CC0
+Ücretli Meshy yerine Kül Şövalyesi tamamen bedava araçlarla üretildi:
+- **Gövde:** `tools/blender/mh.py` MakeHuman/MPFB2 CC0 veri dosyalarını (base.obj, hedefler, game_engine iskeleti + ağırlıklar) kod çalıştırmadan okur → gerçekçi, rigli erkek (1.82 m).
+- **Zırh:** `tools/blender/sovalye.py` gövdeden kabuk alıp düzlemlerle temiz keser (göğüs, 4 katlı omuzluk, lameller, dirsek/diz, baldır, çizme), pirinç kenar + perçin, zincir zırh, kor çatlaklı göğüs, büyük miğfer + at kılı, tabard arması, pelerin, kemer muskası, miğferde kor gözler; parmaklar kabza tutar biçimde kıvrık.
+- **Pişirme:** ~210K üçgen → 26K üçgen; renk/normal/ORM/ışıma dokuları 2048. Çıktı `assets/hero/sovalye.glb` (sıkıştırma sonraya: meshopt + doku küçültme).
+- **Oyunda:** `src/js/x/170_sovalye.js` GLB iskeletini prosedürel rig'e bağlar (animasyonlar aynen), silah/kalkan GLB eline taşınır. Kapatma `SET.kg170=false`.
+- Diğer sınıflar aynı betikle: malzeme/parça listesi değiştirilerek.

@@ -1,0 +1,52 @@
+/* 170 · Kül Şövalyesi GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py).
+   Oyuncunun prosedürel rig'i aynen çalışır (koşu, saldırı, pozlar); GLB iskeleti her karede rig gruplarını kemik kemik izler, prosedürel gövde gizlenir,
+   silah ve kalkan GLB'nin eline/ön koluna taşınır. Tek çizim çağrısı (eski gövde ~17). Kapatma: SET.kg170=false */
+const KG170={url:'assets/hero/sovalye.glb',cls:'sovalye',g:null,st:0,cb:null,
+ MAP:{pelvis:'hips',spine_03:'chest',head:'head',upperarm_l:'armR',lowerarm_l:'elbowR',hand_l:'handR',upperarm_r:'armL',lowerarm_r:'elbowL',hand_r:'handL',thigh_l:'legR',calf_l:'kneeR',thigh_r:'legL',calf_r:'kneeL'},
+ LIMB:{upperarm_l:'lowerarm_l',lowerarm_l:'hand_l',upperarm_r:'lowerarm_r',lowerarm_r:'hand_r',thigh_l:'calf_l',calf_l:'foot_l',thigh_r:'calf_r',calf_r:'foot_r'},
+ qb:new THREE.Quaternion(),q:new THREE.Quaternion(),v:new THREE.Vector3(),v2:new THREE.Vector3(),down:new THREE.Vector3(0,-1,0)};
+function on170(){return !(typeof SET!=='undefined'&&SET.kg170===false)&&!!THREE.GLTFLoader;}
+function load170(cb){if(KG170.g){if(cb)cb();return;}if(cb)(KG170.cb||(KG170.cb=[])).push(cb);if(KG170.st)return;const L=glbLoader();if(!L)return;KG170.st=1;
+ L.load(KG170.url,g=>{KG170.g=g;KG170.st=2;tune170(g.scene);const c=KG170.cb||[];KG170.cb=null;c.forEach(f=>{try{f();}catch(e){console.warn('sovalye170',e);}});},null,e=>{KG170.st=3;console.warn('sovalye170 glb',e);});}
+/* oyun ışığı loş: metal bir tık az, kor çatlakları ve göz ışıltısı belirgin */
+function tune170(s){s.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!m)return;m.envMapIntensity=1.15;if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=2.4;}m.needsUpdate=true;});}
+function clone170(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)by[o.name]=o;});
+ c.traverse(o=>{if(o.isSkinnedMesh){const sk=o.skeleton;o.bind(new THREE.Skeleton(sk.bones.map(b=>by[b.name]),sk.boneInverses),o.bindMatrix);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;}});return c;}
+function att170(r){if(!r||!r.root||!r.body||!r.hips||r.kg170||!KG170.g)return;
+ const s=clone170(KG170.g.scene);s.updateMatrixWorld(true);r.root.updateMatrixWorld(true);
+ const keep=new Set();['weapon','shield'].forEach(k=>{if(r[k])r[k].traverse(o=>keep.add(o));});
+ /* prosedürel gövdenin boyu ve taban yüksekliği (silah/kalkan hariç) */
+ let y0=1e9,y1=-1e9;const bb=new THREE.Box3();r.root.traverse(o=>{if(!o.isMesh||keep.has(o)||o.userData.sk17||!o.geometry)return;bb.setFromObject(o);if(bb.isEmpty())return;y0=Math.min(y0,bb.min.y);y1=Math.max(y1,bb.max.y);});
+ const gb=new THREE.Box3().setFromObject(s),h=gb.max.y-gb.min.y,bw=r.body.getWorldPosition(new THREE.Vector3());
+ const H=y1>y0?y1-y0:1.75,sc=H/h*1.04;s.scale.setScalar(sc);
+ /* kemikler: ebeveyn önce; eşlenen kemik için sabit düzeltme C = (A-pozdan rig'in "aşağı sarkan" dinlenmesine dönüş) * dinlenme */
+ const bones=[],idx=new Map(),W=new THREE.Vector3(),W2=new THREE.Vector3();s.updateMatrixWorld(true);const sInv=new THREE.Quaternion();s.getWorldQuaternion(sInv).invert();
+ s.traverse(o=>{if(!o.isBone)return;const e={b:o,p:idx.has(o.parent)?idx.get(o.parent):-1,g:null,C:null,rest:o.quaternion.clone(),m:new THREE.Quaternion(),pm0:null};
+  const qa=o.getWorldQuaternion(new THREE.Quaternion()).premultiply(sInv);
+  if(e.p<0)e.pm0=o.parent.getWorldQuaternion(new THREE.Quaternion()).premultiply(sInv);
+  const gk=KG170.MAP[o.name];if(gk&&r[gk]){e.g=r[gk];e.C=qa.clone();const ch=KG170.LIMB[o.name];if(ch){let cb=null;s.traverse(x=>{if(x.isBone&&x.name===ch)cb=x;});
+   if(cb){o.getWorldPosition(W);cb.getWorldPosition(W2);W2.sub(W).normalize();e.C.premultiply(new THREE.Quaternion().setFromUnitVectors(W2,KG170.down));}}}
+  idx.set(o,bones.length);bones.push(e);});
+ const B=n=>{let f=null;s.traverse(x=>{if(x.isBone&&x.name===n)f=x;});return f;};
+ const src=new Set((r.s17||[]).map(x=>x.m)),hide=[];r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&!keep.has(o)&&!src.has(o)&&!o.userData.sk17&&o.visible&&(o.layers.mask&1))hide.push(o);});
+ r.body.add(s);s.position.set(0,y0-bw.y,0);
+ r.kg170={s,bones,hide,keep,src,y0:s.position.y,h0:r.hips.position.clone(),
+  grip:{R:[r.armR,r.elbowR,r.handR,B('lowerarm_l'),B('hand_l'),B('middle_01_l')],L:[r.armL,r.elbowL,r.handL,B('lowerarm_r'),B('hand_r'),B('middle_01_r')]}};
+ u170(r);}
+/* prosedürel gövdeyi gizle (sonradan eklenen pelerin/tabard/imza parçaları dahil); silah, kalkan, GLB ve efektler kalır; sk17 kaynakları (katman 31) zaten çizilmez */
+function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1)&&!K.src.has(x))x.visible=false;if(x.children.length)hide170(x,K,r);}}
+function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb,q=T.q,v=T.v,v2=T.v2;
+ hide170(r.root,K,r);
+ r.root.updateMatrixWorld(true);r.body.getWorldQuaternion(qb).invert();
+ K.s.position.set(r.hips.position.x-K.h0.x,K.y0+r.hips.position.y-K.h0.y,r.hips.position.z-K.h0.z);
+ const L=K.bones;for(let i=0;i<L.length;i++){const e=L[i],pm=e.p<0?e.pm0:L[e.p].m;
+  if(e.g){e.g.getWorldQuaternion(q);e.m.copy(qb).multiply(q).multiply(e.C);e.b.quaternion.copy(pm).invert().multiply(e.m);}
+  else{e.b.quaternion.copy(e.rest);e.m.copy(pm).multiply(e.rest);}}
+ K.s.updateMatrixWorld(true);
+ /* silah eli ve kalkan kolu GLB'ye otursun: dirsek grubu GLB dirseğine, el grubu avuç ortasına */
+ for(const k in K.grip){const[a,el,hd,lb,hb,mb]=K.grip[k];if(!a||!el||!hd||!lb||!hb)continue;
+  lb.getWorldPosition(v);el.position.copy(a.worldToLocal(v));el.updateMatrixWorld(true);
+  hb.getWorldPosition(v);if(mb){mb.getWorldPosition(v2);v.lerp(v2,.55);}hd.position.copy(el.worldToLocal(v));hd.updateMatrixWorld(true);}}
+{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{if(P&&P.rig&&P.cls===KG170.cls&&on170()){if(KG170.g)att170(P.rig);else load170(()=>{if(P&&P.rig&&P.cls===KG170.cls)att170(P.rig);});}}catch(e){console.warn('sovalye170',e);}return out;};}
+{const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
+{const _r=renderer.render;renderer.render=function(sc,cam){try{if(P&&P.rig&&P.rig.kg170)u170(P.rig);}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}return _r.apply(this,arguments);};}
