@@ -231,7 +231,7 @@
 | `99zzzzzzzzzzz_ui25.js` | UI25 · Part 2 (R3/R4 kalanı) | 6 |
 | `99zzzzzzzzzzzz_fix26.js` | FIX26 · Emre'nin bildirdikleri (oynanış hissi) | 11 |
 | `99zzzzzzzzzzzz_ux26.js` | UX26 · Kullanım kolaylığı (8 büyük iyileştirme) | 16 |
-| `99zzzzzzzzzzzzz_kale21.js` | KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (sondaj kulesi + kafes asansör = mahzene iniş), çevresinde | 77 |
+| `99zzzzzzzzzzzzz_kale21.js` | KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (sondaj kulesi + kafes asansör = mahzene iniş), çevresinde | 78 |
 | `99zzzzzzzzzzzzzz_gate27.js` | GATE27 · Alfa 1.4 · İlk 30 dakika: sistemler seviyeyle açılır | 8 |
 | `99zzzzzzzzzzzzzz_intro27.js` | INTRO27 · Alfa 1.4 → yönetmen kurgusu · oyun içi giriş sinematiği | 47 |
 | `99zzzzzzzzzzzzzz_olcum27.js` | OLCUM27 · Alfa 1.4 · Gerçek cihaz ölçüm rutini | 1 |
@@ -367,3 +367,5 @@
 | `x/157_kuyu3.js` | x157 · Kuyu 3 · zindan girişi kalite denemesi: kuyunun taşı ve demiri kendi PBR malzemesine geçer (normal haritalı kesme taş + paslı demir), çevresine CC0 Poly Haven donatısı (sandık, fıçı, kova, alet) | 6 |
 | `x/158_tierikon.js` | x158 · Dünya Kademesi ikonografisi (Emre 2026-12-11) | 3 |
 | `x/159_efsmuc.js` |  | 4 |
+| `x/161_ceviri2.js` | 161 · İngilizce modda kalan kısa arayüz metinleri (gece testi: ustalık, ilah yolu, set/etiket, zindan bildirimleri) | 9 |
+| `x/162_etiket.js` | 162 · dünya etiketleri: ekran kenarında kesilmesin, birbirinin üstüne binmesin (testçi gece #10). | 1 |

@@ -57,7 +57,8 @@ function build78(z){if(!z||z.f78||typeof K21==='undefined'||typeof Bag21==='unde
   Mt.cyl(x,.45,y,.08,.9,0x3a3632);Mt.add(new THREE.CylinderGeometry(.32,.18,.22,8),x,.98,y,1,1,1,0x4a4540,0,0,0);Gl.add(new THREE.SphereGeometry(.2,8,6),x,1.1,y,1,.6,1,0xc8803a,0,0,0);}
  const ud={f78:1};S.build(M.stone,z.group,ud);
  /* heykel: dokusuz açık mermer + hafif kenar parlaması, tepeden insan silueti okunsun */
- if(HS.L.length){if(!F78.hm)F78.hm=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.62,metalness:.05,emissive:0x2a2620,emissiveIntensity:.35});HS.build(F78.hm,z.group,ud);}Wd.build(M.wood,z.group,ud);Cl.build(M.cloth,z.group,ud);Mt.build(M.metal,z.group,ud);Gl.build(M.glow,z.group,ud);
+ if(HS.L.length){if(!F78.hm){let mp=null,nm=null;try{mp=pbr('sx_rock_face_0','diff');nm=pbr('sx_rock_face_0','nor');}catch(e){}
+  F78.hm=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,map:mp,normalMap:LOW?null:nm,roughness:.85,metalness:0,emissive:0x1c1a17,emissiveIntensity:.3});if(F78.hm.normalScale)F78.hm.normalScale.set(.6,.6);};HS.build(F78.hm,z.group,ud);}Wd.build(M.wood,z.group,ud);Cl.build(M.cloth,z.group,ud);Mt.build(M.metal,z.group,ud);Gl.build(M.glow,z.group,ud);
  wellGlow78(z);F78.tier=tr;}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{if(z&&z.kind==='town'){if(z.f78&&F78.tier!==f78Tier()){/* ilerleme değişti: yalnız yeniden kurulumda yeni mangallar */}build78(z);npcLines78(z);}}catch(e){console.warn('faz3',e);}return r;};}
 setTimeout(()=>{try{if(Z&&Z.kind==='town'){build78(Z);npcLines78(Z);}}catch(e){}},2500);

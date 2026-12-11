@@ -179,8 +179,8 @@ float zn148(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(zh
 /* ---------- (4) zindan: yumuşak kaya + yuvarlak havuz ---------- */
 /* biyom duvarı 'rock': 12 yüzlü (düz gölgeli, altıgen prizma gibi) yerine, köşeleri hafif oynatılmış 20 yüzlü, küresel (yumuşak) normalli kaya; üçgen sayısı 36 -> 20 (önbellekli) */
 let ROCK148=null,DISC148=null;
-function rock148(){if(ROCK148)return ROCK148;const g=new THREE.IcosahedronGeometry(.8,0),p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3();
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+(hash2(Math.round(v.x*40),Math.round(v.y*40),Math.round(v.z*40)+148)-.5)*.16;v.multiplyScalar(k);p.setXYZ(i,v.x,v.y,v.z);n.setXYZ(i,v.x,v.y,v.z);}
+function rock148(){if(ROCK148)return ROCK148;const g=new THREE.IcosahedronGeometry(.8,1),p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+(hash2(Math.round(v.x*40),Math.round(v.y*40),Math.round(v.z*40)+148)-.5)*.26;v.multiplyScalar(k);p.setXYZ(i,v.x,v.y,v.z);n.setXYZ(i,v.x,v.y,v.z);}
 for(let i=0;i<n.count;i++){v.fromBufferAttribute(n,i).normalize();n.setXYZ(i,v.x,v.y,v.z);}
  return ROCK148=g;}
 function disc148(){return DISC148||(DISC148=new THREE.CircleGeometry(.5,28));}

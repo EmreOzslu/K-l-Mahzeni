@@ -235,7 +235,7 @@ function camp29(z){if(HK29.cg||typeof Bag21==='undefined')return;const M=mats21(
  TENT29.forEach(([x,y],i)=>{const col=[0x8a7a62,0x6a5a4a,0x7a6a52,0x5a5040][i];C.add(G21.tri,x,0,y,2.0,1.5,2.2,col,0,0,0);W.box(x,1.5,y,.08,.08,2.3,0x4a3222);});
  for(let i=0;i<6;i++){const a=i/6*6.28;W.add(G21.box,FIRE29[0]+Math.sin(a)*.32,.08,FIRE29[1]+Math.cos(a)*.32,.5,.1,.1,0x3a2a1a,0,a,0);}G.cyl(FIRE29[0],.2,FIRE29[1],.22,.3,0xff7a30,6);
  const g=new THREE.Group();g.userData.k21=1;C.build(M.cloth,g);W.build(M.wood,g);G.build(M.glow,g);z.group.add(g);HK29.cg=g;
- try{z.emit.push({x:FIRE29[0],y:.3,z:FIRE29[1],k:'flame',a:0,k21:1});}catch(e){}}
+ try{z.emit.push({x:FIRE29[0],y:.3,z:FIRE29[1],k:'flame',c:[1,.48,.14],a:0,k21:1});}catch(e){}}
 /* ---------- TL10 bağlantısı ---------- */
 {for(let i=ACTDEF10.length-1;i>=0;i--)if(ACTDEF10[i][0]==='work'||ACTDEF10[i][0]==='ref')ACTDEF10.splice(i,1);}
 {const _tb=tlBuild10;tlBuild10=function(z){const r=_tb.apply(this,arguments);try{init29();camp29(z);HK29.cap=(LOW||SET.bat||SET.q==='low')?10:(typeof HIGH!=='undefined'&&HIGH?22:16);
