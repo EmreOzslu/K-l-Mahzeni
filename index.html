@@ -20788,7 +20788,11 @@ function wuv12(m,sc,m2,tone,ao){if(!m)return;const ud=m.userData;ud.m2u12=ud.m2u
    #ifdef USE_INSTANCING
    w=instanceMatrix*w;
    #endif
-   w=modelMatrix*w;vec3 an=abs(normal);vec2 q=an.y>.5?w.xz:(an.x>.5?vec2(w.z,-w.y):vec2(w.x,-w.y));
+   w=modelMatrix*w;vec3 nw12=normal;
+   #ifdef USE_INSTANCING
+   nw12=mat3(instanceMatrix)*nw12;
+   #endif
+   vec3 an=abs(normalize(mat3(modelMatrix)*nw12));/* dünya normali: döndürülmüş kayalarda eksen seçimi kopmaz */vec2 q=an.y>.5?w.xz:(an.x>.5?vec2(w.z,-w.y):vec2(w.x,-w.y));
    #ifdef USE_UV
    vUv=q*uS12;
    #endif
