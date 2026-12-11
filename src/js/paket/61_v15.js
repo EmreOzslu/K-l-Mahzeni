@@ -25,7 +25,7 @@ const RKS=[['D',0,'#8a8a8a'],['C',60,'#7fe0ff'],['B',150,'#5fef6a'],['A',300,'#f
 function styRank(){let r=0;for(let i=0;i<RKS.length;i++)if(STY5.p>=RKS[i][1])r=i;return r;}
 XTICK.push(dt=>{if(!P||MODE!=='play')return;STY5.idle+=dt;if(STY5.idle>2)STY5.p=Math.max(0,STY5.p-dt*(18+STY5.p*.05));const r=styRank();
  if(!STY5.el){STY5.el=document.createElement('div');STY5.el.id='sty5';STY5.el.innerHTML='<b></b><i><u></u></i><small></small>';document.body.appendChild(STY5.el);}
- const show=false;STY5.el.style.display=show?'flex':'none';if(!show){STY5.rk=-1;return;}
+ const show=false,dv=show?'flex':'none';if(STY5.el.style.display!==dv)STY5.el.style.display=dv;/* her kare aynı değeri yazmasın */if(!show){STY5.rk=-1;return;}
  const R0=RKS[r],nx=RKS[r+1];STY5.el.style.setProperty('--c',R0[2]);STY5.el.querySelector('b').textContent=R0[0];STY5.el.querySelector('u').style.width=(nx?(STY5.p-R0[1])/(nx[1]-R0[1])*100:100)+'%';STY5.el.querySelector('small').textContent='ganimet +%'+Math.round(r*6.25);
  if(r>STY5.rk&&STY5.rk>=0){STY5.el.classList.remove('up');void STY5.el.offsetWidth;STY5.el.classList.add('up');if(r===4){sfx('streak');document.body.classList.add('srank');setTimeout(()=>document.body.classList.remove('srank'),600);}}STY5.rk=r;STY5.best=Math.max(STY5.best,r);});
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,d,el,k){const h0=P.hp;const r=_eh.apply(this,arguments);try{if(P.hp<h0)STY5.p*=.6;if(src&&src.t)P.lastKT={t:src.t,n:src.name||''};}catch(e){}return r;};}
