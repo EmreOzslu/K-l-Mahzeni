@@ -270,8 +270,9 @@ body.hud-pc #slots .hs .k{bottom:-14px!important;height:13px!important;padding:0
 body.hud-pc #slots .hs{contain:none!important;overflow:visible!important}
 /* testçi: kısa mobil ekranda (640x290) etkileşim tuşu ☰ çekmece düğmesine bitişikti; araya boşluk */
 @media (max-height:330px) and (min-aspect-ratio:1/1){html body.hud-mob #ctx{translate:-14px 0}}
-body.hud-mob:has(#dlg.on) #buffs{opacity:0!important;transition:opacity .2s}
+body.hud-mob:has(#dlg.on:not(.thin146)) #buffs{opacity:0!important;transition:opacity .2s}
 /* gece: mobilde "daha iyi eşya" yetenek kümesinin üstüne biniyordu: üst-ortaya */
 html body.hud-mob #upq{top:calc(var(--t-st) + 6px)!important;bottom:auto!important;left:50%!important;right:auto!important;translate:-50% 0}
 /* gece: yatay mobilde günlük minimap altından yetenek yayına taşıyordu: çekmece tuşunun soluna, üstte */
 @media (min-aspect-ratio:1/1){html body.hud-mob #lootlog{top:calc((var(--t-st) + var(--t-mt) + 24px)/.6)!important;right:calc((var(--t-sr) + var(--t-m) + var(--t-mm) + 48px)/.6)!important;max-height:calc(var(--t-mm)/.6 + 20px);overflow:hidden;justify-content:flex-end}}
+html body.cbt67 #upq.on{opacity:1!important}
