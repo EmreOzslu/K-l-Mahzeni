@@ -268,3 +268,5 @@ body.hud-pc :is(.hg-orb,#esR,.hg-bar,.hg-fk,#slots,#bInv,#bSk,#bPas){opacity:.8}
 body.hud-pc #slots::after{content:"";position:absolute;left:0;right:0;bottom:0;height:15px;background:#100d0b;border-top:1px solid var(--line);pointer-events:none;z-index:-1}
 body.hud-pc #slots .hs .k{bottom:-14px!important;height:13px!important;padding:0!important;min-width:12px!important;font:600 9.5px/13px Inter,sans-serif!important;letter-spacing:.04em;color:var(--brs1)!important;background:none!important;border:0!important;z-index:2}
 body.hud-pc #slots .hs{contain:none!important;overflow:visible!important}
+/* testçi: kısa mobil ekranda (640x290) etkileşim tuşu ☰ çekmece düğmesine bitişikti; araya boşluk */
+@media (max-height:330px) and (min-aspect-ratio:1/1){html body.hud-mob #ctx{translate:-14px 0}}
