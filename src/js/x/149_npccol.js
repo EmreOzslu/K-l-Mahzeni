@@ -89,3 +89,7 @@ for(const fn of['goTown','returnToDungeon']){const _f=window[fn];if(typeof _f!==
   const r=_f.apply(this,arguments);if(Z!==from)setTimeout(()=>tpArrive149(col),60);return r;};}
 /* gece testi: kasabada dönüş portalının yanında ctx kafesi seçiyordu → açık dönüş portalı öncelikli */
 {const _ni149=nearestInter;nearestInter=function(){const b=_ni149.apply(this,arguments);try{if(Z&&typeof TOWN!=='undefined'&&Z===TOWN&&TOWN.back&&!TOWN.back.hidden&&b!==TOWN.back&&P&&!P.dead&&dist(TOWN.back.x,TOWN.back.z,P.x,P.z)<TOWN.back.r+.4)return TOWN.back;}catch(e){}return b;};}
+/* gece testi 3: zindan ince diyaloğu buff simgelerinin üstüne biniyordu → diyalog açıkken buff'lar diyalogun 6 px altına iner (4 Hz, yalnız değişince yazar) */
+{let t149=0,y149=0;XTICK.push(dt=>{t149+=dt;if(t149<.25)return;t149=0;try{const d=document.getElementById('dlg'),b=document.getElementById('buffs');if(!b)return;let y=0;
+ if(d&&d.classList.contains('on')){const r=d.getBoundingClientRect(),q=b.getBoundingClientRect();const top=q.top-y149;if(r.width>0&&r.bottom>top-2&&r.left<q.right+40)y=Math.round(r.bottom+6-top);}
+ if(y!==y149){y149=y;b.style.translate=y?'0 '+y+'px':'';}}catch(e){}});}

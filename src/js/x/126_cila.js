@@ -32,7 +32,7 @@ function guard126(){if(typeof MODE==='undefined'||MODE!=='play'||!P||!Z)return;c
   if(on!==ll.classList.contains('mv126'))ll.classList.toggle('mv126',on);if(top&&top!==C126.lg){C126.lg=top;ll.style.setProperty('--llt126',top);}}
  /* dünya etiketleri: çakışan çiftte uzaktakini soldur; etkileşim nesnesinin etiketini vurgula */
  const L=[];if(Z.labels)for(const l of Z.labels){const e=l.el;if(!e||!e.isConnected)continue;const r=rc126(e);if(r)L.push([l,e,r,Math.hypot(l.x-P.x,l.z-P.z)]);}
- const dim=new Set();for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ov126(L[i][2],L[j][2],3))dim.add(L[i][3]>L[j][3]?L[i][1]:L[j][1]);
+ const dim=new Set();for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ov126(L[i][2],L[j][2],3)){const pi=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[i][0].t||''),pj=/^[A-Za-zÇĞİÖŞÜçğıöşü]/.test(L[j][0].t||'');/* gece testi: kişi adı (ikonsuz) istasyon etiketine yenilmesin */dim.add(pi!==pj?(pi?L[j][1]:L[i][1]):(L[i][3]>L[j][3]?L[i][1]:L[j][1]));}
  for(const e of C126.dim)if(!dim.has(e))e.classList.remove('dim126');for(const e of dim)if(!C126.dim.has(e))e.classList.add('dim126');C126.dim=dim;
  let hl=null;try{const it=nearestInter();if(it&&rc126(D.getElementById('ctx'))){for(const x of L)if(Math.hypot(x[0].x-it.x,x[0].z-it.z)<.7){hl=x[1];break;}}}catch(e){}
  if(hl!==C126.hl){if(C126.hl)C126.hl.classList.remove('hl126');if(hl)hl.classList.add('hl126');C126.hl=hl;}
