@@ -363,3 +363,4 @@
 | `x/153_ipad.js` | IPAD153 · iPad/büyük dokunmatik ekran: piksel bütçesi + arka plandan dönüş onarımı | 4 |
 | `x/154_isik.js` | x154 · Hacimsel ışık ve toz (V1-16) | 7 |
 | `x/155_yuva.js` | x155 · Beceri destek yuvası (V2-04): Sv1-19:2 · 20-39:3 · 40-59:4 · 60+:5; tek kaynak supN155 | 1 |
+| `x/156_mucevher.js` | x156 · Mücevher yuvaları (V2-06): tavan 3, doğal yuva, sök, kayıt göçü | 2 |

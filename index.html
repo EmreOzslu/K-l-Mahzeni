@@ -2500,6 +2500,22 @@ body.dun60 #panel #pBody{
 .gems{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
 .sup5 .spr{flex-wrap:wrap}
 
+/* x156 · mücevher yuva kartları */
+.xen .xsk{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.xen .xs1{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border:1px solid var(--line,#3D3731);border-radius:3px;background:#171412;color:#cfc3ae;font-size:13px}
+.xen .xs1 b{font-weight:600;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xen .xs1 em{font-style:normal;color:var(--brs2,#D4BA8A);font-size:12px;flex:none}
+.xen .xs1 .btn{min-height:36px;min-width:36px;flex:none;white-space:nowrap}
+.xen .xs1.f{border-color:var(--c,#8C734B)}
+.xen .xs1.e{border-style:dashed;opacity:.6}
+.xen .xs1.l{border-style:dotted;opacity:.35}
+.xdot{display:inline-block;width:10px;height:10px;flex:none;border-radius:2px;transform:rotate(45deg);background:var(--c,transparent);border:1px solid var(--c,var(--line,#3D3731))}
+.xen .xs1.e .xdot,.xen .xs1.l .xdot{background:transparent}
+.xsk span{display:inline-flex;align-items:center;gap:6px}
+.xsk .xdot{width:8px;height:8px;margin-right:2px}
+.xsk .e.xb{opacity:.5;border:1px dashed var(--line,#3D3731);border-radius:3px;padding:0 6px}
+@media (max-width:480px){.xen .xs1{flex-wrap:wrap;font-size:12px}.xen .xs1 .btn{width:100%}}
+
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
 #cin27 .lg27 button{position:sticky;bottom:0;min-height:44px}
@@ -13495,14 +13511,14 @@ XP.ench={t:'Efsun Masası',tabs:[['e','Efsun'],['o','Öz Aktarma'],['g','Mücevh
  const pick1=(f,lbl)=>`<div class="xepk">${gear.filter(f).map(it=>`<button class="ic5 r${it.rar}${ENS===it?' sel':''}" style="--rc:${itemCol(it)}" data-ens="${it.id}" title="${esc(it.name||it.base)}">${iconSVG(it)}</button>`).join('')||'<small>Uygun eşya yok</small>'}</div><p class="xnote">${lbl}</p>`;
  if(t==='e'){const it=ENS&&ENS.mods&&ENS.mods.length?ENS:null;const c=it?Math.round(150*(1+(it.ench||0))*(1+it.il*.2)):0;return pick1(i=>i.mods&&i.mods.length&&i.rar<5,'Bir eşya seç, sonra yeniden atanacak özelliğe dokun. Her efsun pahalılaşır.')+(it?`<div class="xen"><b class="${rarCls(it)}">${esc(it.name||it.base)}</b>${it.mods.map((m,i)=>`<button class="btn sm" data-enm="${i}" ${P.gold>=c?'':'disabled'}>↻ ${esc(modText(m.k,m.v))}</button>`).join('')}<small>Maliyet: ${c} altın</small></div>`:'');}
  if(t==='o'){const ess=P.ess||[];return pick1(i=>i.rar===4&&i.uid&&!i.lock,'Eşsiz bir eşyanın özel efektini öze dönüştür (eşya yok olur).')+(ENS&&ENS.rar===4?`<button class="btn pri" data-ext="1">Özü çıkar</button>`:'')+`<h4 class="xh4">Özlerin</h4><div class="xess">${ess.map((u,i)=>{const k=uEffOf({rar:4,uid:u});return `<div><b>${esc((UEFF[k]||{}).d||u)}</b><button class="btn sm" data-ess="${i}" ${ENS&&ENS.rar>=2&&ENS.rar<4?'':'disabled'}>Seçili nadir/efsanevi eşyaya aktar</button></div>`;}).join('')||'<small>Henüz öz yok.</small>'}</div>`;}
- if(t==='g'){const gs=Object.keys(P.gems).filter(k=>P.gems[k]>0);return pick1(i=>i.rar>=1,'Eşya seç: yuva aç (en fazla 2), mücevher tak. 3 aynı mücevher → 1 üst seviye.')+(ENS?`<div class="xen"><b>${esc(ENS.name||ENS.base)}</b><div class="xsk">${(ENS.sock||[]).map((g,i)=>g?`<span style="--c:${GEMT[g.t].c}">◆ ${GEMT[g.t].n} ${g.l}</span>`:`<span class="e">boş yuva</span>`).join('')}</div>${(ENS.sock||[]).length<2?`<button class="btn sm" data-sock="1">Yuva aç · ${500*((ENS.sock||[]).length+1)} altın</button>`:''}</div>`:'')+`<h4 class="xh4">Mücevherlerin</h4><div class="xgem">${gs.map(k=>{const t2=k.replace(/\d+$/,''),l=+k.match(/\d+$/)[0];return `<div style="--c:${GEMT[t2].c}"><b>◆ ${GEMT[t2].n} ${l}</b><small>+${GEMT[t2].v*l}${t2==='zumrut'?'':'%'} ${GEMT[t2].d} · ×${P.gems[k]}</small><button class="btn sm" data-gin="${k}" ${ENS&&(ENS.sock||[]).some(s=>!s)?'':'disabled'}>Tak</button><button class="btn sm" data-gup="${k}" ${P.gems[k]>=3&&l<5?'':'disabled'}>3→1 yükselt</button></div>`;}).join('')||'<small>Elitlerden ve patronlardan düşer.</small>'}</div>`;}
+ if(t==='g'){const gs=Object.keys(P.gems).filter(k=>P.gems[k]>0);return pick1(i=>i.rar>=1,'Eşya seç: yuva aç (en fazla 3), mücevher tak. 3 aynı mücevher → 1 üst seviye.')+(ENS?`<div class="xen"><b>${esc(ENS.name||ENS.base)}</b><div class="xsk">${(ENS.sock||[]).map((g,i)=>g?`<span style="--c:${GEMT[g.t].c}">◆ ${GEMT[g.t].n} ${g.l}</span>`:`<span class="e">boş yuva</span>`).join('')}</div>${(ENS.sock||[]).length<SOCKMAX156?`<button class="btn sm" data-sock="1">Yuva aç · ${500*((ENS.sock||[]).length+1)} altın</button>`:''}</div>`:'')+`<h4 class="xh4">Mücevherlerin</h4><div class="xgem">${gs.map(k=>{const t2=k.replace(/\d+$/,''),l=+k.match(/\d+$/)[0];return `<div style="--c:${GEMT[t2].c}"><b>◆ ${GEMT[t2].n} ${l}</b><small>+${GEMT[t2].v*l}${t2==='zumrut'?'':'%'} ${GEMT[t2].d} · ×${P.gems[k]}</small><button class="btn sm" data-gin="${k}" ${ENS&&(ENS.sock||[]).some(s=>!s)?'':'disabled'}>Tak</button><button class="btn sm" data-gup="${k}" ${P.gems[k]>=3&&l<5?'':'disabled'}>3→1 yükselt</button></div>`;}).join('')||'<small>Elitlerden ve patronlardan düşer.</small>'}</div>`;}
  return `<div class="xmyth"><b>Mitik parça: ${P.mparts} / 50</b><div class="xqb"><i style="width:${Math.min(100,P.mparts*2)}%"></i></div><p class="xnote">Efsanevi ve eşsiz eşyaları sökerken bazen mitik parça düşer; sezon tüccarı da satar. 50 parça = senin sınıfına bir mitik eşya.</p><div class="row" style="flex-wrap:wrap;gap:6px">${GSLOTS.map(s=>`<button class="btn${P.mparts>=50?' pri':''}" data-mf="${s}" ${P.mparts>=50?'':'disabled'}>${({weapon:'Silah',helm:'Miğfer',armor:'Zırh',gloves:'Eldiven',boots:'Çizme',belt:'Kemer',amulet:'Kolye',ring:'Yüzük'})[s]}</button>`).join('')}</div></div>`;},
  bind(B){const find=id=>Object.values(P.eq).concat(P.inv).find(i=>i&&i.id==id);
   B.querySelectorAll('[data-ens]').forEach(b=>b.onclick=()=>{ENS=find(b.dataset.ens);renderPanel();});
   B.querySelectorAll('[data-enm]').forEach(b=>b.onclick=()=>{const it=ENS,i=+b.dataset.enm;const c=Math.round(150*(1+(it.ench||0))*(1+it.il*.2));if(P.gold<c)return;P.gold-=c;const old=it.mods.splice(i,1)[0];addRandMod(it);const nm=it.mods.pop();it.mods.splice(i,0,nm);it.ench=(it.ench||0)+1;sfx('craft');msg(`${esc(modText(old.k,old.v))} → <b>${esc(modText(nm.k,nm.v))}</b>`);calcStats();renderPanel();save();});
   const ex=B.querySelector('[data-ext]');if(ex)ex.onclick=()=>{const it=ENS;if(!it||it.rar!==4)return;P.ess=P.ess||[];P.ess.push(it.uid);for(const s in P.eq)if(P.eq[s]===it)P.eq[s]=null;const j=P.inv.indexOf(it);if(j>=0)P.inv.splice(j,1);ENS=null;sfx('curr_x');calcStats();renderPanel();save();};
   B.querySelectorAll('[data-ess]').forEach(b=>b.onclick=()=>{const it=ENS;if(!it||it.rar<2||it.rar>=4)return;const u=P.ess.splice(+b.dataset.ess,1)[0];it.essU=u;sfx('myth');msg('Öz aktarıldı: '+esc(it.name||it.base));UCACHE.sig='';calcStats();renderPanel();save();});
-  const sk=B.querySelector('[data-sock]');if(sk)sk.onclick=()=>{const it=ENS;it.sock=it.sock||[];const c=500*(it.sock.length+1);if(P.gold<c)return;P.gold-=c;it.sock.push(null);sfx('anvil');renderPanel();save();};
+  const sk=B.querySelector('[data-sock]');if(sk)sk.onclick=()=>{const it=ENS;it.sock=it.sock||[];const c=500*(it.sock.length+1);if(it.sock.length>=SOCKMAX156||P.gold<c)return;P.gold-=c;it.sock.push(null);sfx('anvil');renderPanel();save();};
   B.querySelectorAll('[data-gin]').forEach(b=>b.onclick=()=>{const k=b.dataset.gin,it=ENS;const i=(it.sock||[]).findIndex(s=>!s);if(i<0||!(P.gems[k]>0))return;P.gems[k]--;it.sock[i]={t:k.replace(/\d+$/,''),l:+k.match(/\d+$/)[0]};sfx('lockK');calcStats();renderPanel();save();});
   B.querySelectorAll('[data-gup]').forEach(b=>b.onclick=()=>{const k=b.dataset.gup;if(P.gems[k]<3)return;P.gems[k]-=3;const t2=k.replace(/\d+$/,''),l=+k.match(/\d+$/)[0];gemGive(t2,l+1);sfx('curr_x');renderPanel();save();});
   B.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{if(P.mparts<50)return;P.mparts-=50;const it=makeMythic(P.lvl,b.dataset.mf);P.inv.push(it);myDropFx(P.x,P.z);renderPanel();save();});}};
@@ -34408,6 +34424,35 @@ function supMig155(p){if(!p)return;p.sup=p.sup&&typeof p.sup==='object'?p.sup:{}
   while(a.length>n&&!a[a.length-1])a.pop();}}
 {const _sg=startGame;startGame=function(p){try{supMig155(p);}catch(e){}return _sg.apply(this,arguments);};}
 {const _gx=gainXp;gainXp=function(){const l0=P&&P.lvl|0,r=_gx.apply(this,arguments);try{if(P){const a=supNLv155(l0),b=supNLv155(P.lvl|0);if(b>a)msg('<b>Yeni destek yuvası</b> · her beceri artık '+b+' yuva');}}catch(e){}return r;};}
+
+/* ===== x156 · Mücevher yuvaları (V2-06): tavan 3, doğal yuva, sök, kayıt göçü ===== */
+const SOCKMAX156=3;
+function natSock156(it){if(!it||it.sock!==undefined||typeof it.rar!=='number')return it;let n=0;const r=it.rar;
+ if(r===1)n=chance(.08)?1:0;else if(r===2)n=chance(.15)?1:0;else if(r===3){if(chance(.3))n=chance(.3)?2:1;}else if(r>=4)n=chance(.1)?1:0;
+ if(n>0)it.sock=n===2?[null,null]:[null];return it;}
+{const _mg=makeGear;makeGear=function(){const it=_mg.apply(this,arguments);try{natSock156(it);}catch(e){}return it;};}
+/* sök: taş P.gems'e (t+l), bedel 100×l */
+function gemOut156(it,i){if(!it||!Array.isArray(it.sock))return false;const g=it.sock[i];if(!g)return false;const c=100*(g.l|0);
+ if(P.gold<c){msg('Sökmek için '+c+' altın gerek');return false;}
+ P.gold-=c;P.gems=P.gems||{};const k=g.t+g.l;P.gems[k]=(P.gems[k]||0)+1;it.sock[i]=null;calcStats();save();return true;}
+function sockMig156(p){if(!p)return;p.gems=p.gems&&typeof p.gems==='object'?p.gems:{};
+ const fix=it=>{if(!it||typeof it!=='object'||it.sock===undefined)return;if(!Array.isArray(it.sock)){delete it.sock;return;}
+  const a=it.sock;for(let j=0;j<a.length;j++){const g=a[j];if(g&&(typeof g!=='object'||!GEMT[g.t])){a[j]=null;}}
+  while(a.length>SOCKMAX156){const g=a.pop();if(g){const k=g.t+(g.l|0);p.gems[k]=(p.gems[k]||0)+1;}}};
+ if(p.eq)for(const s in p.eq)fix(p.eq[s]);
+ for(const k of ['inv','stash','bank'])if(Array.isArray(p[k]))p[k].forEach(fix);}
+{const _sg=startGame;startGame=function(p){try{sockMig156(p);}catch(e){}return _sg.apply(this,arguments);};}
+/* arayüz: Mücevher sekmesinde yuva kartları (Sök düğmesi), çanta ipucu yuva satırı */
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{const x=document.querySelector('#pBody .xen .xsk');
+ if(x&&typeof ENS!=='undefined'&&ENS){const s=ENS.sock||[];let h='';
+  for(let i=0;i<SOCKMAX156;i++){const g=s[i];
+   if(g&&GEMT[g.t])h+=`<div class="xs1 f" style="--c:${GEMT[g.t].c}"><i class="xdot"></i><b>${GEMT[g.t].n}</b><em>sv ${g.l}</em><button class="btn sm" data-gout="${i}">${T16("Sök","Remove")} · ${100*(g.l|0)} altın</button></div>`;
+   else if(i<s.length)h+=`<div class="xs1 e"><i class="xdot"></i><b>boş yuva</b></div>`;
+   else h+=`<div class="xs1 l"><i class="xdot"></i><b>kilitli</b></div>`;}
+  x.innerHTML=h;
+  x.querySelectorAll('[data-gout]').forEach(b=>b.onclick=()=>{if(gemOut156(ENS,+b.dataset.gout)){try{sfx('anvil');}catch(e){}renderPanel();}});}
+ }catch(e){}return r;};}
+{const _tp=tipHTML;tipHTML=function(it){let h=_tp(it);try{if(it&&it.kind==='gear'&&it.sock&&it.sock.length)h=h.replace(/<span class="e">boş yuva<\/span>/g,'<span class="e xb">boş yuva</span>').replace(/◆ /g,'<i class="xdot"></i>');}catch(e){}return h;};}
 
 })();
 </script>
