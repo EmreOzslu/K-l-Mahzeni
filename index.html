@@ -4452,6 +4452,15 @@ html body #createO.cr5 .cgo #cGo:active{background:#8C734B!important}
 html body #createO.cr5 .cl *:not(svg *),html body #createO.cr5 .cr *:not(svg *){font-family:var(--kf)!important}
 html body #createO.cr5 #clsInfo h3{font-family:var(--kh)!important}
 
+/* x167 · küçük cila düzeltmeleri (deneyim.py bulguları) */
+/* NPC/panel başlığı dikey mobilde "Demirci Garro…" diye kesiliyordu: uzun ad iki satıra iner */
+html body.mob #pTitle{white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.1!important}
+/* beceri yuvası altındaki ad (Crushing Blow) 52 px kutuya sığmıyordu (okunurluk yazıyı ≥10 px tutar): mobilde yuva 84 px, ad tam genişlik; 5 yuva 436/501 px */
+html body.mob #panel #pBody .ld5 .lds{width:84px!important;min-width:84px!important}
+html body.mob #panel #pBody .ld5 .lds>b{width:100%!important;max-width:none!important}
+/* mobilde ✕ sekme satırının (order 3) ardından kendi satırına düşüyordu (~40 px boş şerit): başlık + altın satırının sağ ucuna */
+html body.mob #panel .ph #pClose{order:2!important}
+
 </style>
 </head>
 <body>
@@ -16551,7 +16560,7 @@ PERSIST.push('nem','ach5','title5','daily','rec5');
 const V5={sprites:[],txc:{}};
 function v5Spr(txt,col,sz){const k=txt+col;let tx=V5.txc[k];if(!tx){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.font='900 50px serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='#000';g.strokeText(txt,32,34);g.fillStyle=col;g.fillText(txt,32,34);tx=V5.txc[k]=new THREE.CanvasTexture(c);}
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,depthTest:false}));s.scale.setScalar(sz||.9);s.renderOrder=999;return s;}
-function v5Float(x,z,txt,col){try{dmgNum(x,z,txt,'phys',false,1.2);const L=DNS[DNS.length-1];if(L&&L.el){L.el.textContent=txt;L.el.style.color=col;L.el.style.fontWeight='900';L.el.style.letterSpacing='.06em';}}catch(e){}}
+function v5Float(x,z,txt,col){try{const n0=DNS.length,l0=DNS[n0-1];DNC.v5f=col;/* renk WebGL sprite çizilmeden önce bilinsin (sonradan verilen renk sprite'a geçmiyordu) */dmgNum(x,z,txt,'v5f',false,1.2);const L=DNS[DNS.length-1];/* mobilde yazı süzülürse son hasar sayısının üstüne yazmasın */if(L&&L!==l0&&L.el){L.el.textContent=txt;L.el.style.color=col;L.el.style.fontWeight='900';L.el.style.letterSpacing='.06em';}}catch(e){}}
 const ST5={exec:0,react:0,gob:0,nem:0,amb:0,chest:0,bounty:0,curse:0};
 function v5c(k,n){ST5[k]=(ST5[k]||0)+(n||1);P.ach5=P.ach5||{d:{},c:{}};P.ach5.c[k]=(P.ach5.c[k]||0)+(n||1);}
 function mobs(){return(ACTS[Z.act]&&ACTS[Z.act].mobs)||['ghoul'];}
@@ -17330,7 +17339,7 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
  const lite=document.body.classList.contains('mob')||(typeof FGOV!=='undefined'&&FGOV.lv>=2);
  /* 1) duvar biçimi */
  let wim=null,cim=null;z.group.children.forEach(o=>{if(!o.isInstancedMesh||o.geometry!==RG.box||!o.count)return;o.getMatrixAt(0,m);m.decompose(p,q,s);if(s.y<.2)cim=o;else if(!wim||o.count>wim.count)wim=o;});
- if(wim){const st=B.wall;const GEO={rock:rock148(),crystal:new THREE.ConeGeometry(.62,1,6),organic:new THREE.CylinderGeometry(.48,.64,1,9),bone:new THREE.CylinderGeometry(.34,.5,1,7),obsidian:new THREE.OctahedronGeometry(.8,0)};
+ if(wim){/* kemik/organik duvarlar silindir (kütük) gibi duruyordu: 1. kattaki kaya biçimi, biyom tonu korunur; geometriler önbellekte (her katta yenisi üretilmez) */const st=B.wall==='bone'||B.wall==='organic'?'rock':B.wall;const GEO=dress5.G||(dress5.G={rock:rock148(),crystal:new THREE.ConeGeometry(.62,1,6),obsidian:new THREE.OctahedronGeometry(.8,0)});
   if(GEO[st]){wim.geometry=GEO[st];}const tint=new THREE.Color(B.wt[0],B.wt[1],B.wt[2]);
   for(let k=0;k<wim.count;k++){wim.getMatrixAt(k,m);m.decompose(p,q,s);const x=p.x,y=p.z,pl=s.x<.9,n=vnoise(x*.22,y*.22,id+11);let h=s.y,sx=s.x,sz=s.z,py,rot=0,tx=0,tz=0;
    switch(st){case'ruin':h=pl?h:(n<.28?.3+n:.6+n*1.9);break;case'terrace':h=pl?h:[.55,1.05,1.55,2.05][Math.min(3,Math.floor(n*4.4))];break;case'cathedral':h=pl?3.4:2.2+n*1.1;break;
@@ -20675,16 +20684,18 @@ function instDecor12(z){if(!z||!z.group||z===TOWN)return;z.group.updateMatrixWor
 /* kumaş/sancak dokusu her prop için yeniden üretiliyordu (her katta ~15 yeni doku + 64×128 fbm döngüsü): renk başına 8 desenle önbellek */
 const CLOTH12=new Map();{const _ct=clothTex;clothTex=function(col,emb){const k=col+'|'+((emb|0)%8);let t=CLOTH12.get(k);if(!t){t=_ct.call(this,col,(emb|0)%8);t.userData=Object.assign(t.userData||{},{cache12:1});CLOTH12.set(k,t);}return t;};}
 /* WebGL hasar sayıları: mevcut tüm süzgeç/biçim sarmalayıcıları aynen çalışır; en dışta DOM öğesi gizlenir, aynı yörüngeyi sprite izler (Ayarlar → "Hasar sayıları: WebGL") */
-const DN12={pool:[],act:[]};
-function dnSprite12(){let s=DN12.pool.pop();if(s)return s;const c=document.createElement('canvas');c.width=128;c.height=48;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.userData={cache12:1};
- const m=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false});s=new THREE.Sprite(m);s.renderOrder=999;s.userData.c=c;return s;}
+const DN12={pool:[],wpool:[],act:[]};
+function dnSprite12(wd){let s=(wd?DN12.wpool:DN12.pool).pop();if(s)return s;const c=document.createElement('canvas');c.width=wd?256:128;c.height=48;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.encoding=THREE.sRGBEncoding;/* doğrusal sayılınca renkler soluyordu (turuncu → beyaz) */t.userData={cache12:1};
+ const m=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false,toneMapped:false});/* ton eşleme renkli sayıları (ateş, KİBİR CEZASI) beyaza çekiyordu */s=new THREE.Sprite(m);s.renderOrder=999;s.userData.c=c;s.userData.wd=!!wd;return s;}
 {const _dn=dmgNum;dmgNum=function(){const n0=DNS.length,last=DNS[n0-1];const r=_dn.apply(this,arguments);try{{const o0=DNS[DNS.length-1];if(o0&&o0!==last&&o0.el&&typeof LANG12!=='undefined'&&LANG12==='en'&&/^\d{4,}$/.test(o0.el.textContent))o0.el.textContent=o0.el.textContent.replace(/\B(?=(\d{3})+(?!\d))/g,',');}if(SET.dnGL12===false)return r;const o=DNS[DNS.length-1];if(!o||o===last||!o.el)return r;
   const el=o.el,txt=el.textContent,col=el.style.color||'#fff',fs=parseFloat(el.style.fontSize)||15;el.style.visibility='hidden';
-  const s=dnSprite12(),c=s.userData.c,x=c.getContext('2d');x.clearRect(0,0,128,48);x.font=`900 ${Math.round(fs*1.9)}px Cinzel,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.85)';x.strokeText(txt,64,25);x.fillStyle=col;x.fillText(txt,64,25);
-  s.material.map.needsUpdate=true;s.material.opacity=1;const k=fs/15;s.scale.set(1.5*k,.56*k,1);scene.add(s);DN12.act.push({s,o});}catch(e){}return r;};}
-XTICK.push(dt=>{const A=DN12.act;for(let i=A.length-1;i>=0;i--){const a=A[i],n=a.o;const gone=!n.el.isConnected||n.t>1.2;if(gone){scene.remove(a.s);DN12.pool.push(a.s);A.splice(i,1);continue;}
+  /* uzun yazı (KİBİR CEZASI vb.) 128 px tuvale sığmayıp iki yandan kesiliyordu: ölç, gerekirse 256 px tuval, o da yetmezse yazıyı küçült */
+  let fp=Math.round(fs*1.9);const mx=DN12.mx||(DN12.mx=document.createElement('canvas').getContext('2d'));mx.font=`900 ${fp}px Cinzel,Georgia,serif`;let tw=mx.measureText(txt).width+8;const wd=tw>128,W=wd?256:128;if(tw>W)fp=Math.max(10,Math.floor(fp*W/tw));
+  const s=dnSprite12(wd),c=s.userData.c,x=c.getContext('2d');x.clearRect(0,0,W,48);x.font=`900 ${fp}px Cinzel,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.85)';x.strokeText(txt,W/2,25);x.fillStyle=col;x.fillText(txt,W/2,25);
+  s.material.map.needsUpdate=true;s.material.opacity=1;const k=fs/15;s.scale.set(1.5*k*(wd?2:1),.56*k,1);s.userData.b=s.scale.x;s.userData.by=s.scale.y;scene.add(s);DN12.act.push({s,o});}catch(e){}return r;};}
+XTICK.push(dt=>{const A=DN12.act;for(let i=A.length-1;i>=0;i--){const a=A[i],n=a.o;const gone=!n.el.isConnected||n.t>1.2;if(gone){scene.remove(a.s);(a.s.userData.wd?DN12.wpool:DN12.pool).push(a.s);A.splice(i,1);continue;}
  a.s.position.set(n.x+n.vx*n.t,n.y+n.t*3.2-n.t*n.t*3.4+(typeof gY10==='function'?gY10(n.x,n.z):0),n.z+(n.vz||0)*n.t);const sc=n.crit?(n.t<.12?1.8-n.t*6.6:1):(n.t<.08?1.3:1);a.s.material.opacity=Math.max(0,1-Math.max(0,n.t-.55)/.5);
- if(!a.s.userData.b)a.s.userData.b=a.s.scale.x;a.s.scale.set(a.s.userData.b*sc,a.s.userData.b*sc*.375,1);}});
+ a.s.scale.set(a.s.userData.b*sc,a.s.userData.by*sc,1);}});
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Hasar sayıları <button class="btn sm" data-dn12="1">${SET.dnGL12===false?'DOM':'WebGL'}</button></div></div>`;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dn12]');if(!b)return;SET.dnGL12=SET.dnGL12===false;saveSet();b.textContent=SET.dnGL12===false?'DOM':'WebGL';});
 
