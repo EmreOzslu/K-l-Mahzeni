@@ -2652,7 +2652,7 @@ body.mob #sv16{left:calc(54px + env(safe-area-inset-left))!important;top:calc(84
 #panel .ph #pGold{margin-left:auto}
 
 /* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
-body.mob:has(#dlg.on) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
+body.mob:has(#dlg.on:not(.thin146)) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 
 body.dun60 #kmver{display:none!important}
 /* orta-üst kart sırası (60_ilk.js Q60) */
@@ -3499,11 +3499,12 @@ body.hud-pc #slots .hs .k{bottom:-14px!important;height:13px!important;padding:0
 body.hud-pc #slots .hs{contain:none!important;overflow:visible!important}
 /* testçi: kısa mobil ekranda (640x290) etkileşim tuşu ☰ çekmece düğmesine bitişikti; araya boşluk */
 @media (max-height:330px) and (min-aspect-ratio:1/1){html body.hud-mob #ctx{translate:-14px 0}}
-body.hud-mob:has(#dlg.on) #buffs{opacity:0!important;transition:opacity .2s}
+body.hud-mob:has(#dlg.on:not(.thin146)) #buffs{opacity:0!important;transition:opacity .2s}
 /* gece: mobilde "daha iyi eşya" yetenek kümesinin üstüne biniyordu: üst-ortaya */
 html body.hud-mob #upq{top:calc(var(--t-st) + 6px)!important;bottom:auto!important;left:50%!important;right:auto!important;translate:-50% 0}
 /* gece: yatay mobilde günlük minimap altından yetenek yayına taşıyordu: çekmece tuşunun soluna, üstte */
 @media (min-aspect-ratio:1/1){html body.hud-mob #lootlog{top:calc((var(--t-st) + var(--t-mt) + 24px)/.6)!important;right:calc((var(--t-sr) + var(--t-m) + var(--t-mm) + 48px)/.6)!important;max-height:calc(var(--t-mm)/.6 + 20px);overflow:hidden;justify-content:flex-end}}
+html body.cbt67 #upq.on{opacity:1!important}
 
 /* V7 mobil panel sığdırma: kısa yatay ekranda üst şerit, sekmeler, Cephanelik/arama sıkı; içerik hücreleri >=40 px.
    Panel zoom:.75 içinde ölçüler /var(--pz). PC düzenine dokunmaz (yalnız body.mob). */
@@ -24308,7 +24309,7 @@ function well21(z,S,W,Mt,Gl){const cx=K21.cx,cz=K21.cz,M=mats21();
  const wh=new THREE.Group();wh.position.set(cx,top+.95,cz);const WB=new Bag21();
  WB.add(G21.tor,0,0,0,1.15,1.15,2.2,0x6a5844);WB.add(G21.tor,0,0,0,.62,.62,1.6,0x4a3e36);
  for(let i=0;i<6;i++)WB.add(G21.box,0,0,0,.08,2.2,.08,0x5a4a3c,0,0,i*Math.PI/6);
- {const wm=M.metal.clone();wm.transparent=true;wm.opacity=1;WB.build(wm,wh);K21.tw.wm=wm;}wh.userData.k21=1;z.group.add(wh);K21.wheel=wh;
+ {const wm=M.metal.clone();wm.transparent=true;wm.opacity=1;WB.build(wm,wh);K21.tw.wm=wm;K21.tw.wh=wh;}wh.userData.k21=1;z.group.add(wh);K21.wheel=wh;
  /* 5) derin kuyu boğazı: geniş karanlık silindir + çift katmanlı kor halkası */
  const thr=new THREE.Mesh(new THREE.CylinderGeometry(3.55,3.55,12.5,24,1,true),M.dark);const cc=new Float32Array(thr.geometry.attributes.position.count*3);const pa=thr.geometry.attributes.position;
  for(let i=0;i<pa.count;i++){const y=pa.getY(i);const k=(y+6.25)/12.5;cc[i*3]=.18*k+.45*(1-k);cc[i*3+1]=.14*k+.1*(1-k);cc[i*3+2]=.12*k+.03*(1-k);}thr.geometry.setAttribute('color',new THREE.BufferAttribute(cc,3));
@@ -24441,10 +24442,14 @@ function fadeTick21(dt){if(Z!==TOWN)return;twFade21(dt);for(const F of K21.fade)
  const tR=ins?0:behind?.3:1,tW=ins?.14:1;const k=Math.min(1,dt*6);F.o+=(tR-F.o)*k;F.ow+=(tW-F.ow)*k;
  if(F.rf){F.mR.opacity=F.o;F.rf.visible=F.o>.03;F.mR.depthWrite=F.o>.95;}if(F.ws){F.mS.opacity=F.ow;F.mS.depthWrite=F.ow>.95;}if(F.dd){F.mD.opacity=F.ow;F.mD.depthWrite=F.ow>.95;F.dd.visible=F.ow>.2;}}}
 /* kuyu kulesi: kamera ile oyuncu arasına girince .3 opaklığa solar */
-function twFade21(dt){const T=K21.tw;if(!T||!T.mat)return;let t=1;if(!K21.desc&&!K21.arr)try{const cx=camera.position.x,cz=camera.position.z,dx=P.x-cx,dz=P.z-cz,L=dx*dx+dz*dz;
- const u=L>0?Math.max(0,Math.min(1.5,((K21.cx-cx)*dx+(K21.cz-cz)*dz)/L)):0,qx=cx+dx*u-K21.cx,qz=cz+dz*u-K21.cz;
- if(u>.02&&u<1.3&&qx*qx+qz*qz<8*8&&Math.hypot(P.x-K21.cx,P.z-K21.cz)<16)t=.3;}catch(e){}
- T.o+=(t-T.o)*Math.min(1,dt*5);const o=T.o,dw=o>.95;T.mat.opacity=o;T.mat.depthWrite=dw;for(const q of [T.wm,T.cm])if(q){q.opacity=Math.max(o,.45);q.depthWrite=dw;}}
+function twFade21(dt){const T=K21.tw;if(!T||!T.mat)return;let t=1;if(!K21.desc&&!K21.arr)try{
+ /* ekran uzayı: oyuncunun ekrandaki noktası kulenin ekran izdüşümünün içindeyse ve kule kameraya oyuncudan yakınsa sol */
+ const c=camera.position,dw=Math.hypot(K21.cx-c.x,K21.cz-c.z),dp=Math.hypot(P.x-c.x,P.z-c.z);
+ if(dw<dp-1.5){const p=toScreen(P.x,1,P.z),b=toScreen(K21.cx,0,K21.cz),h=toScreen(K21.cx,12,K21.cz),e=toScreen(K21.cx+4.6,5,K21.cz);
+  const rx=Math.abs(e[0]-b[0])+18,top=Math.min(h[1],b[1])-10,bot=Math.max(h[1],b[1])+rx*.35;
+  if(p[0]>Math.min(b[0],h[0])-rx&&p[0]<Math.max(b[0],h[0])+rx&&p[1]>top&&p[1]<bot)t=0;}}catch(e){}
+ T.o+=(t-T.o)*Math.min(1,dt*5);const o=T.o,dw2=o>.95;T.mat.opacity=o;T.mat.depthWrite=dw2;T.mat.visible=o>.04;if(T.wh)T.wh.visible=o>.04;
+ if(T.wm){T.wm.opacity=o;T.wm.depthWrite=dw2;}if(T.cm){const oc=Math.max(o,.55);T.cm.opacity=oc;T.cm.depthWrite=oc>.95;}}
 /* ---------- kafes asansör: iniş ve çıkış ---------- */
 function fadeEl21(){let d=document.getElementById('k21fade');if(!d){d=document.createElement('div');d.id='k21fade';document.body.appendChild(d);}return d;}
 {const _ef=enterFloor;enterFloor=function(f,seed){if(K21.go||!K21.cinOn||SET.k21cin===false||Z!==TOWN||!K21.cage||MODE!=='play'||Math.hypot(P.x-K21.cx,P.z-K21.cz)>11||P.dead)return _ef.apply(this,arguments);
@@ -33062,7 +33067,7 @@ if(typeof EN12D!=='undefined')Object.assign(EN12D.ui,{
 
 /* ===== 127 · Girdi katmanı: diyalog / seçim / modal / panel açıkken dövüş tuşları girdiyi bırakır (body.km-odak) ===== */
 const OD127={on:0,t:0};
-function odak127(){const on=!!((typeof DLG!=='undefined'&&DLG.on)||PANEL||document.querySelector('#rcO:not(.hide),#boonO:not(.hide),.modal'));
+function odak127(){const on=!!((typeof DLG!=='undefined'&&DLG.on&&!(document.getElementById('dlg')||{classList:{contains:()=>0}}).classList.contains('thin146'))||PANEL||document.querySelector('#rcO:not(.hide),#boonO:not(.hide),.modal'));
  if(on!==!!OD127.on){OD127.on=on?1:0;document.body.classList.toggle('km-odak',on);}}
 {const st=document.createElement('style');st.textContent=`
 #s0,#s1,#s2,#s3,#s4,#sR,#sT,#f0,#f1,#f2,#f3,#oH,#oM,#ofk5,#sabar,#bSk,#bPas,#bInv,#ctx{transition:opacity .18s ease}
@@ -34727,13 +34732,13 @@ if(typeof EN12D!=='undefined'){const U161={
   if(!Z||!Z.labels||MODE!=='play'||(++fr162%3))return r;if(LB162&&LB162.style.transform)return r;
   const W=innerWidth,H=innerHeight,A=[];
   for(const L of Z.labels){const el=L.el;if(!el||!L._sh)continue;const k=(el._far?1:0)+'|'+L.t;
-   if(el._k162!==k||!el._w162){el.style.marginLeft='';el.style.marginTop='';el._w162=el.offsetWidth;el._h162=el.offsetHeight;el._k162=k;el._mx162=0;el._my162=0;}
-   if(!el._w162)continue;const s=toScreen(L.x,L.y,L.z);if(!s[2])continue;A.push({el,x:s[0],y:s[1],w:el._w162,h:el._h162});}
-  A.sort((a,b)=>b.y-a.y);const P162=[];
+   if(el._k162!==k||!el._w162){el.style.marginLeft='';el.style.marginTop='';el._w162=el.offsetWidth;el._h162=el.offsetHeight;el._k162=k;el._mx162=0;el._my162=0;el._fx162=0;el._fy162=0;}
+   if(!el._w162)continue;const s=toScreen(L.x,L.y,L.z);if(!s[2])continue;A.push({el,x:s[0],y:s[1],w:el._w162,h:el._h162,d:(L.x-P.x)**2+(L.z-P.z)**2});}
+  A.sort((a,b)=>a.d-b.d);const P162=[];
   for(const a of A){const hw=a.w/2;let x=a.x<-hw||a.x>W+hw?a.x:Math.max(hw+6,Math.min(W-hw-6,a.x)),y=a.y;
-   for(let it=0;it<4;it++){let hit=null;for(const b of P162)if(Math.abs(x-b.x)<(a.w+b.w)/2-4&&y>b.y-b.h+2&&y-a.h<b.y-2){hit=b;break;}if(!hit)break;y=hit.y-hit.h-2;}
-   y=Math.max(a.h+4,Math.min(H-4,y));P162.push({x,y,w:a.w,h:a.h});
-   const mx=Math.round(x-a.x),my=Math.round(y-a.y);if(mx!==a.el._mx162){a.el._mx162=mx;a.el.style.marginLeft=mx?mx+'px':'';}if(my!==a.el._my162){a.el._my162=my;a.el.style.marginTop=my?my+'px':'';}}
+   for(let it=0;it<4;it++){let hit=null;for(const b of P162)if(Math.abs(x-b.x)<(a.w+b.w)/2-4&&y>b.y-b.h+2&&y-a.h<b.y-2){hit=b;break;}if(!hit)break;y=a.y<=hit.y?hit.y-hit.h-2:hit.y+a.h+2;}
+   if(y-a.h<70||y>H-70)y=a.y;P162.push({x,y,w:a.w,h:a.h});
+   const tx=x-a.x,ty=y-a.y,ox=a.el._fx162||0,oy=a.el._fy162||0,nx=Math.abs(tx-ox)>40?tx:ox+(tx-ox)*.35,ny=Math.abs(ty-oy)>40?ty:oy+(ty-oy)*.35;a.el._fx162=nx;a.el._fy162=ny;const mx=Math.round(nx),my=Math.round(ny);if(mx!==a.el._mx162){a.el._mx162=mx;a.el.style.marginLeft=mx?mx+'px':'';}if(my!==a.el._my162){a.el._my162=my;a.el.style.marginTop=my?my+'px':'';}}
  }catch(e){}return r;};}
 
 /* V2-09 Seçerek yeniden at: tek özelliği yeniler, sıra ve kilitliler korunur */
