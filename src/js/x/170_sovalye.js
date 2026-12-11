@@ -16,9 +16,9 @@ function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]}
 {const _g=ghostOf;ghostOf=function(r){const K=r&&r.kg170;if(K)K.s.visible=false;try{return _g.apply(this,arguments);}finally{if(K)K.s.visible=true;}};}
 /* oyun ışığı loş: metal bir tık az, kor çatlakları ve göz ışıltısı belirgin */
 /* okunurluk: sınıf renginde kenar ışığı (fresnel) — siluet loş zeminde de seçilsin; aynı gölgelendiricide, ek çizim yok */
-const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:0xb0ff80,arbalet:0xffc060,rahibe:0xc8a0ff,dansci:0xbfe8ff},RIMK170=.55;
+const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:0xb0ff80,arbalet:0xffc060,rahibe:0xc8a0ff,dansci:0xbfe8ff},RIMK170=.33,RIM170L=[];/* .55 → %40 kısık; oyunda (sınıf seçildi) ×1.1, ilah ×1.2 daha: rimm170 */
 function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.fragmentShader=sh.fragmentShader.replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{float rk=1.0-max(dot(normalize(vNormal)*(gl_FrontFacing?1.0:-1.0),normalize(vViewPosition)),0.0);totalEmissiveRadiance+=rimC170*(rk*rk*rk);}');}
-function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiplyScalar(RIMK170);
+function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiplyScalar(RIMK170*(KG170.rm||1));RIM170L.push({c:rc,h:RIM170[cls]||0xffffff});
  s.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!m)return;m.envMapIntensity=1.45;m.metalness=.7;m.roughness=.95;if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=3.2;}
   if(!m.userData.rim170){m.userData.rim170={value:rc};m.onBeforeCompile=rim170;m.customProgramCacheKey=()=>'rim170';}m.needsUpdate=true;});}
 function clone170(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)by[o.name]=o;});
@@ -32,7 +32,7 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
  const H=y1>y0?y1-y0:1.75;let sc=H/h*1.08;
  /* ölçek baş kemiğinden: şapka/sivri başlık gibi prosedürel ekler boyu şişirmesin (cadı 1.44 → 1.13) */
  {let hb=null;s.traverse(o=>{if(o.isBone&&o.name==='head')hb=o;});if(hb&&r.head&&y1>y0){const gh=hb.getWorldPosition(new THREE.Vector3()).y-gb.min.y,ph=r.head.getWorldPosition(new THREE.Vector3()).y-y0;if(gh>.5&&ph>.5)sc=ph/gh*KG170.HK;}}
- s.scale.setScalar(sc);
+ const ws=Math.max(1e-6,r.body.getWorldScale(new THREE.Vector3()).y);sc/=ws;s.scale.setScalar(sc);
  /* kemikler: ebeveyn önce; eşlenen kemik için sabit düzeltme C = (A-pozdan rig'in "aşağı sarkan" dinlenmesine dönüş) * dinlenme */
  const bones=[],idx=new Map(),W=new THREE.Vector3(),W2=new THREE.Vector3();s.updateMatrixWorld(true);const sInv=new THREE.Quaternion();s.getWorldQuaternion(sInv).invert();
  s.traverse(o=>{if(!o.isBone)return;const e={b:o,n:o.name,p:idx.has(o.parent)?idx.get(o.parent):-1,g:null,C:null,Ci:null,D:new THREE.Quaternion(),qa:null,bl:null,rest:o.quaternion.clone(),m:new THREE.Quaternion(),pm0:null};
@@ -46,7 +46,7 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
  bones.forEach(e=>{const b=KG170.BLEND[e.n];if(b&&byN[b[0]]&&byN[b[1]]&&byN[b[0]].g&&byN[b[1]].g)e.bl=[byN[b[0]],byN[b[1]],b[2]];});
  const B=n=>{let f=null;s.traverse(x=>{if(x.isBone&&x.name===n)f=x;});return f;};
  const src=new Set((r.s17||[]).map(x=>x.m)),hide=[];r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&!keep.has(o)&&!src.has(o)&&!o.userData.sk17&&o.visible&&(o.layers.mask&1))hide.push(o);});
- r.body.add(s);s.position.set(0,y0-bw.y,0);s.updateMatrixWorld(true);
+ r.body.add(s);s.position.set(0,(y0-bw.y)/ws,0);s.updateMatrixWorld(true);
  /* yere basış: prosedürel diz grubunun taban noktası ↔ GLB ayak kemiğinin taban noktası (yerel ofset, dinlenmede ölçülür) */
  const sole=[];const g0=new THREE.Box3().setFromObject(s);
  [['kneeL','foot_r'],['kneeR','foot_l']].forEach(([kn,fb])=>{const K_=r[kn],F=B(fb);if(!K_||!F)return;const bx=new THREE.Box3();
@@ -55,9 +55,11 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
   sole.push({k:K_,kl:K_.worldToLocal(pw.clone()),f:F,fl:F.worldToLocal(fw.clone())});});
  r.kg170={s,bones,hide,keep,src,sole,y0:s.position.y,h0:r.hips.position.clone(),
   parts:(()=>{const o={};s.traverse(x=>{if(x.isMesh){let n=x.name,p=x;while(p&&!/^kg_/.test(n)){p=p.parent;n=p?p.name:'';}if(n)o[n]=x;}});return o;})(),wh:0,
+  ft:[B('foot_l'),B('foot_r')],pin:0,pv:new THREE.Vector3(),
   grip:{R:[r.armR,r.elbowR,r.handR,B('lowerarm_l'),B('hand_l'),B('middle_01_l')],L:[r.armL,r.elbowL,r.handL,B('lowerarm_r'),B('hand_r'),B('middle_01_r')]}};
  u170(r);}
 /* prosedürel gövdeyi gizle (sonradan eklenen pelerin/tabard/imza parçaları dahil); silah, kalkan, GLB ve efektler kalır; sk17 kaynakları (katman 31) zaten çizilmez */
+function rimm170(){const m=(typeof MODE!=='undefined'&&MODE!=='create'?1.1:1)*(typeof P!=='undefined'&&P&&P.ilah>0?1.2:1);if(m===KG170.rm)return;KG170.rm=m;for(const o of RIM170L)o.c.setHex(o.h).multiplyScalar(RIMK170*m);}
 function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1)&&!K.src.has(x))x.visible=false;if(x.children.length)hide170(x,K,r);}}
 function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{},pt=K.parts;
  for(const n in EQ170)if(pt[n])pt[n].visible=!!E[EQ170[n]];
@@ -76,6 +78,13 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
   else if(e.bl){T.q2.slerpQuaternions(e.bl[0].D,e.bl[1].D,e.bl[2]);e.m.copy(T.q2).multiply(e.qa);e.b.quaternion.copy(pm).invert().multiply(e.m);}
   else{e.b.quaternion.copy(e.rest);e.m.copy(pm).multiply(e.rest);}}
  K.s.updateMatrixWorld(true);
+ /* duruşta ayaklar yerde sabit: ağırlık aktarımı (kalça ~5 cm kayma + eğim) prosedürel bacak boyuna göre; daha uzun GLB bacağında ayak kayıyordu.
+    boşta iken iki ayağın ortası yaw düzleminde kökün altına çekilir (gövde salınır, ayak kımıldamaz; dönüşte eksen de ayak ortası) */
+ {const me=typeof P!=='undefined'&&P&&P.rig===r,st=r.st12,idle=me&&st&&st.lsp<.15&&!P.act&&!(P.roll>0)&&!P.jump&&!P.dead&&!P.riding&&!r.roll10;
+  K.pin+=((idle?1:0)-K.pin)*.12;/* ağırlık aktarımı GLB'de yarı genlik: serbest ayağın ileri-geri sürtünmesi 13 → ~7 cm */if(st&&st.w>.55)st.w=.55;else if(st&&st.w<-.55)st.w=-.55;const f0=K.ft[0],f1=K.ft[1];
+  if(K.pin>.01&&f0&&f1){f0.getWorldPosition(v);f1.getWorldPosition(v2);v.add(v2).multiplyScalar(.5);r.yaw.worldToLocal(v);v.y=0;v.multiplyScalar(-K.pin);
+   r.yaw.localToWorld(v);v2.setFromMatrixPosition(r.yaw.matrixWorld);v.sub(v2);/* dünya farkı → GLB ebeveyni (gövde) uzayı */
+   const pq=K.s.parent.getWorldQuaternion(T.q2).invert();v.applyQuaternion(pq).divideScalar(Math.max(1e-6,K.s.parent.getWorldScale(v2).y));K.s.position.x+=v.x;K.s.position.z+=v.z;K.s.updateMatrixWorld(true);}}
  /* ayak tabanı: en alçak prosedürel taban ile en alçak GLB tabanı aynı yükseklikte (çömelme, diz, süzülme, zıplama) */
  if(K.sole.length){let pa=1e9,ga=1e9;for(const o of K.sole){v.copy(o.kl);o.k.localToWorld(v);if(v.y<pa)pa=v.y;v2.copy(o.fl);o.f.localToWorld(v2);if(v2.y<ga)ga=v2.y;}
   const dy=(pa-ga)/Math.max(1e-6,K.s.parent.getWorldScale(v).y);if(Math.abs(dy)>1e-4&&Math.abs(dy)<.6){K.s.position.y+=dy;K.s.updateMatrixWorld(true);}}
@@ -90,6 +99,6 @@ function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)
  if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();r.kgc=c;wait170(r);}
  load170(c,()=>{unwait170(r);if(P&&P.rig===r&&P.cls===c)att170(r,c);});}}catch(e){console.warn('sovalye170',e);}return out;};}
 {const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
-{const _r=renderer.render;renderer.render=function(sc,cam){try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170)u170(r);}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}return _r.apply(this,arguments);};}
+{const _r=renderer.render;renderer.render=function(sc,cam){try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}return _r.apply(this,arguments);};}
 /* açılışta kayıtlı (yoksa varsayılan) sınıfın GLB'si erkenden insin: yaratma ekranı ve ilk giriş beklemesin */
 addEventListener('load',()=>{try{if(on170()){const c=(typeof P!=='undefined'&&P&&KG170.URL[P.cls])?P.cls:'sovalye';load170(c);}}catch(e){}});
