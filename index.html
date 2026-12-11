@@ -2194,6 +2194,33 @@ body.mob .tst5 small{display:inline}
 body.mob .ach5{align-items:center}
 body.mob.port .tst5,body.mob.port .ph5,body.mob.port .ach5,body.mob.port #w1title{top:calc(var(--st,0px) + max(21%,128px))!important}
 body.mob #banner{top:calc(var(--st,0px) + max(28%,170px))}
+/* Emre 2026-12-11 · Bildirim yuvası haritanın altında (sağ sütun), tek konum, sıralı (q142), üst üste binmez, her bildirim kendi süresi bitince solar.
+   opacity'de !important YOK: animasyon solmayı yönetir (önceki opacity:.7!important bildirimleri ekranda bırakıyordu). */
+html body:is(.hud-pc,.hud-mob) :is(.tst5,.ph5,.ach5,#w1title,#banner){position:fixed!important;left:auto!important;right:calc(var(--t-sr,0px) + var(--t-m,10px))!important;top:calc(var(--t-st,0px) + var(--t-mt,0px) + var(--t-mm,106px) + 6px)!important;bottom:auto!important;transform:none!important;zoom:1!important;margin:0!important;width:max-content!important;max-width:min(62vw,320px)!important;box-sizing:border-box;text-align:right!important;padding:4px 10px!important;background:linear-gradient(90deg,rgba(23,20,18,0),rgba(23,20,18,.82) 24%)!important;border:0!important;border-right:2px solid var(--brs0,#8C734B)!important;border-radius:0!important;box-shadow:none!important;z-index:92!important;pointer-events:none!important;filter:none!important}
+html body:is(.hud-pc,.hud-mob) .tst5{animation:n142 1.5s ease-out both!important}
+html body:is(.hud-pc,.hud-mob) .tst5.tst5k{animation:n142 1.25s ease-out both!important;border-right-color:#6B9494!important}
+html body:is(.hud-pc,.hud-mob) .ach5{animation:n142 2.9s ease-out both!important;display:flex!important;gap:6px;align-items:center;justify-content:flex-end}
+html body:is(.hud-pc,.hud-mob) .ph5{animation:n142 1.5s ease-out both!important;border-right-color:var(--emb1,#9a3324)!important}
+html body:is(.hud-pc,.hud-mob) #w1title{opacity:0;animation:none!important}
+html body:is(.hud-pc,.hud-mob) #w1title.on{animation:n142 2.7s ease-out both!important}
+html body:is(.hud-pc,.hud-mob) #banner{opacity:0;animation:none!important}
+html body:is(.hud-pc,.hud-mob) #banner.show{animation:n142 2.6s ease-out both!important}
+@keyframes n142{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
+html body:is(.hud-pc,.hud-mob) :is(.tst5 b,.ach5 b,#w1title .n,#banner h2){font:600 15px/1.25 var(--ft76,Cinzel),serif!important;letter-spacing:.12em!important;color:var(--brs2,#D4BA8A)!important;text-shadow:0 1px 3px #000!important;margin:0!important}
+html body:is(.hud-pc,.hud-mob) .ph5{font:600 16px/1.25 var(--ft76,Cinzel),serif!important;letter-spacing:.2em!important;color:var(--brs2,#D4BA8A)!important;text-shadow:0 1px 3px #000!important}
+html body:is(.hud-pc,.hud-mob) :is(.tst5 small,.ach5 span,.ach5 small,#w1title .s,#banner p){font:500 11px/1.3 var(--fb76,Inter),sans-serif!important;letter-spacing:.05em!important;color:var(--brs1,#B89B6A)!important;text-shadow:0 1px 2px #000!important;margin:1px 0 0!important;max-width:none!important}
+html body:is(.hud-pc,.hud-mob) .ach5 i{font-size:13px!important}
+/* dikey/yatay mobil: tek satır, ≤ 24 px */
+html body.hud-mob :is(.tst5,.ach5,#w1title,#banner){display:flex!important;gap:6px;align-items:baseline;justify-content:flex-end;white-space:nowrap;padding:3px 8px!important;max-width:min(70vw,300px)!important}
+html body.hud-mob :is(.tst5 b,.ach5 b,#w1title .n,#banner h2){font-size:12px!important;letter-spacing:.1em!important}
+html body.hud-mob .ph5{font-size:13px!important}
+html body.hud-mob :is(.tst5 small,.ach5 span,.ach5 small,#w1title .s,#banner p){font-size:10px!important;margin:0!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* dikey mobil: yuva sağ sütunda kalır, soldaki konuşma kutusuna taşmaz; başarımda yalnız ad + açıklama */
+@media (max-aspect-ratio:1/1){html body.hud-mob :is(.tst5,.ach5,.ph5,#w1title,#banner){max-width:calc(var(--t-mm,106px) + 92px)!important}}
+html body.hud-mob .ach5 :is(i,small){display:none!important}
+html body.hud-mob .ach5>div{display:flex;gap:6px;align-items:baseline;min-width:0;overflow:hidden}
+/* kayıt günlüğü yuvanın altından başlar (yuva ≈ 24 px) */
+html body.hud-mob #lootlog{margin-top:46px!important}/* günlük zoom .6: 46 → 28 px */
 
 /* ===== x146 · Sağ Kenar İkon Etkileşim Düğmesi (#ctx) & Mahzen İnce, Savaş Kesmeyen Paneller ===== */
 
@@ -3486,7 +3513,7 @@ body.hud-mob{--t-mm:clamp(86px,25vmin,114px);--t-D:clamp(48px,16vmin,66px);--t-c
 html body.hud-mob #kmver{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 6px)!important;height:18px!important;padding:0 6px!important;font-size:7px!important;line-height:18px!important}
 html body.hud-mob #lootlog{top:calc(var(--t-st) + var(--t-mt) + var(--t-mm) + 4px)!important;bottom:auto!important;left:auto!important;right:calc(var(--t-sr) + var(--t-m) + 52px)!important;max-width:min(150px,24vw)!important;align-items:flex-end!important;zoom:.6}
 html body.hud-mob #lootlog :is(.ll,.ll9){text-align:right!important}
-html body.hud-mob :is(#banner,.tst5,.ach5,.ph5,#w1title){zoom:.3;opacity:.7!important}
+/* (kaldırıldı: zoom:.3 + opacity:.7!important bildirimlerin solmasını eziyordu, kaybolmuyorlardı; yuva 142_zarif.css) */
 html body.hud-mob #lootlog{top:calc((var(--t-st) + var(--t-mt) + var(--t-mm) + 4px)/.6)!important;right:calc((var(--t-sr) + var(--t-m) + 52px)/.6)!important;max-width:calc(min(150px,24vw)/.6)!important}
 /* s1×s2 zindanda (seviye rozeti ile) çakışıyordu: yay biraz açıldı */
 body.hud-mob #s1{--dx:-1.25;--dy:.57}
@@ -4460,6 +4487,9 @@ html body.mob #panel #pBody .ld5 .lds{width:84px!important;min-width:84px!import
 html body.mob #panel #pBody .ld5 .lds>b{width:100%!important;max-width:none!important}
 /* mobilde ✕ sekme satırının (order 3) ardından kendi satırına düşüyordu (~40 px boş şerit): başlık + altın satırının sağ ucuna */
 html body.mob #panel .ph #pClose{order:2!important}
+/* ayarlardaki ana menü düğmesi dokunmatikte 34×30 px'ti: görünüş aynı, dokunma alanı ::after ile ≥44 px */
+:is(body.mob,body.tch68) #panel #pHome149{position:relative}
+:is(body.mob,body.tch68) #panel #pHome149::after{content:'';position:absolute;inset:calc(-8px/var(--pz,1)) calc(-6px/var(--pz,1))}
 
 </style>
 </head>
@@ -33466,6 +33496,8 @@ function ph142(t){q142('ph:'+t,4,1500,()=>{const el=document.createElement('div'
 {const _t=inv5Toast;inv5Toast=function(t,sub,col,cls){const a=arguments;q142('t:'+t,cls?2:1,cls?1250:1500,()=>_t.apply(null,a));};}
 {const _a=achToast;achToast=function(A){q142('a:'+(A&&A[0]),3,2900,()=>_a.call(null,A));};}
 {const _w=w1Title;w1Title=function(n,sub){q142('w:'+n,3,2700,()=>_w.call(null,n,sub));};}
+/* bölge/kat başlığı (banner) da aynı yuvada, önem sırasıyla: faz 4 · başlık/başarım 3 · ikinci nefes 2 · güç/kombo 1 */
+{const _b=banner;banner=function(t,s){const a=arguments;q142('b:'+t,3,2600,()=>_b.apply(null,a));};}
 
 /* V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. */
 const FY144=[];
