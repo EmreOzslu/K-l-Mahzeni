@@ -24,8 +24,8 @@ function layoutMobileHud10(){try{if(HMODE!=='mob'||!document.body.classList.cont
  HTH={bx,by,R1,R2,big,sm,util,u};PT10.last=performance.now();}catch(e){console.warn('hud10',e);}}
 {const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);oriClass10();layoutMobileHud10();return r;};}
 XTICK.push(()=>{if(performance.now()-PT10.last>500)layoutMobileHud10();});
-/* --- bekleme süresi: son 3 sn ondalıklı; kaynak yetmiyorsa koyulaş --- */
-XTICK.push(()=>{if(!P||!P.load||HMODE!=='mob')return;for(let i=0;i<5;i++){const k=P.load[i],b=$('#s'+i);if(!b||!k)continue;const cd=P.cds[k]||0;const t=b.querySelector('.ct');if(t&&cd>0&&cd<3){const v=cd.toFixed(1);if(t.textContent!==v)t.textContent=v;}
+/* Kaynak yetmiyorsa koyulaş. Bekleme sayacı hud() içinde güncellenir. */
+XTICK.push(()=>{if(!P||!P.load||HMODE!=='mob')return;for(let i=0;i<5;i++){const k=P.load[i],b=$('#s'+i);if(!b||!k)continue;
  let c=0;try{c=skillInst(k).cost||0;}catch(e){}const lack=c>0&&!ST.bloodMagic&&P.mp<c;if(b._lk10!==lack){b._lk10=lack;b.classList.toggle('lack10',lack);}}});
 /* yetersiz kaynağa basınca mikro titreşim */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#slots .lack10');if(b){try{rumble(.2,.1,18);}catch(x){}}},true);

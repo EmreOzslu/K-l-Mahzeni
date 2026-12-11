@@ -59,7 +59,7 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
  r.kg170={s,bones,hide,keep,src,sole,y0:s.position.y,h0:r.hips.position.clone(),
   parts:(()=>{const o={};s.traverse(x=>{if(x.isMesh){let n=x.name,p=x;while(p&&!/^kg_/.test(n)){p=p.parent;n=p?p.name:'';}if(n)o[n]=x;}});return o;})(),wh:0,
   ft:[B('foot_l'),B('foot_r')],pin:0,pv:new THREE.Vector3(),
-  grip:{R:[r.armR,r.elbowR,r.handR,B('lowerarm_l'),B('hand_l'),B('middle_01_l')],L:[r.armL,r.elbowL,r.handL,B('lowerarm_r'),B('hand_r'),B('middle_01_r')]}};
+  grip:{R:[r.armR,r.elbowR,r.handR,B('lowerarm_l'),B('hand_l'),B('middle_01_l'),B('index_02_l'),B('ring_02_l')],L:[r.armL,r.elbowL,r.handL,B('lowerarm_r'),B('hand_r'),B('middle_01_r'),B('index_02_r'),B('ring_02_r')]}};
  u170(r);}
 /* prosedürel gövdeyi gizle (sonradan eklenen pelerin/tabard/imza parçaları dahil); silah, kalkan, GLB ve efektler kalır; sk17 kaynakları (katman 31) zaten çizilmez */
 function rimm170(){const m=(typeof MODE!=='undefined'&&MODE!=='create'?1.1:1)*(typeof P!=='undefined'&&P&&P.ilah>0?1.2:1);if(m===KG170.rm)return;KG170.rm=m;for(const o of RIM170L)o.c.setHex(o.h).multiplyScalar(RIMK170*m);}
@@ -100,9 +100,13 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
  if(K.sole.length){let pa=1e9,ga=1e9;for(const o of K.sole){v.copy(o.kl);o.k.localToWorld(v);if(v.y<pa)pa=v.y;v2.copy(o.fl);o.f.localToWorld(v2);if(v2.y<ga)ga=v2.y;}
   const dy=(pa-ga)/Math.max(1e-6,K.s.parent.getWorldScale(v).y);if(Math.abs(dy)>1e-4&&Math.abs(dy)<.6){K.s.position.y+=dy;K.s.updateMatrixWorld(true);}}
  /* silah eli ve kalkan kolu GLB'ye otursun: dirsek grubu GLB dirseğine, el grubu avuç ortasına */
- for(const k in K.grip){const[a,el,hd,lb,hb,mb]=K.grip[k];if(!a||!el||!hd||!lb||!hb)continue;
+ for(const k in K.grip){const[a,el,hd,lb,hb,mb,index,ring]=K.grip[k];if(!a||!el||!hd||!lb||!hb)continue;
   lb.getWorldPosition(v);el.position.copy(a.worldToLocal(v));el.updateMatrixWorld(true);
-  hb.getWorldPosition(v);if(mb){mb.getWorldPosition(v2);v.lerp(v2,.55);}hd.position.copy(el.worldToLocal(v));hd.updateMatrixWorld(true);}}
+  hb.getWorldPosition(v);if(mb){mb.getWorldPosition(v2);v.lerp(v2,.55);}
+  /* Kapalı elde avuç eksenini parmak kıvrımına yaklaştır. Eksik parmak
+     kemiklerinde eski bağlantı kalır. Her iki elde aynı yerel oran. */
+  if(index&&ring){index.getWorldPosition(v2);v.lerp(v2,1/7);ring.getWorldPosition(v2);v.lerp(v2,1/8);}
+  hd.position.copy(el.worldToLocal(v));hd.updateMatrixWorld(true);}}
 /* GLB yüklenirken prosedürel gövde bir an görünüp sonra GLB'ye atlamasın: yükleme bitene dek rig gizli (en çok 6 sn, hata olursa hemen geri) */
 function wait170(r){const W=r.kgw;if(!W)return;r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&o.visible){o.visible=false;W.push(o);}});}
 function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)o.visible=true;}

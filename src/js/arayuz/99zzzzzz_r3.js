@@ -37,7 +37,7 @@ const CR14={col:new THREE.Color(),base:null};
    const ph=innerHeight<500,nar=innerWidth<760;const d=nar?5:ph?4:3.8;
    P.rig.yaw.rotation.y-=dt*.38;/* temel .6 rad/sn → ~.22: ağır, vitrin dönüşü */
    camera.position.set(30.2,ph?1.55:1.5,33.4+d);camera.lookAt(30.2,ph?1:.95,33.4);
-   if(!CR14.base)CR14.base=torch.color.clone();const C=CLASSES[SELCLS];if(C){CR14.col.set(C.rc);torch.color.lerp(CR14.col,1-Math.exp(-dt*3));}torch.intensity=1.7;torch.position.set(29.4,2.4,35.3);
+   if(!CR14.base)CR14.base=torch.color.clone();const C=CLASSES[SELCLS];if(C){CR14.col.set(C.rc).lerp(CR14.base,.68);torch.color.lerp(CR14.col,1-Math.exp(-dt*3));}torch.intensity=1.7;torch.position.set(28.95,2.95,35.1);
    document.getElementById('createO')&&document.getElementById('createO').style.setProperty('--cc5',C?C.rc:'#ff8a3a');}
   else if(CR14.base){torch.color.copy(CR14.base);CR14.base=null;}}catch(e){}return r;};}
 

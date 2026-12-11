@@ -22,17 +22,17 @@ function togglePanel(k){if(PANEL===k)closePanel();else{SEL=null;PTAB=null;openPa
 function renderPanel(){const T2={inv:'Çanta',skills:'Beceriler',pas:'Gelişim',npc:'',set:'Ayarlar',net:'Parti · Çevrimiçi'};let title=T2[PANEL]||'';
  if(PANEL==='x'&&XP[XK])title=XP[XK].t;if(PANEL==='npc')title={smith:NPCS.smith.n,alch:NPCS.alch.n,occ:NPCS.occ.n,gam:NPCS.gam.n,stash:'Sandık',wp:'Geçit Taşı',tier:'Dünya Kademesi',device:'Harita Cihazı',stab:NPCS.stab.n}[NPCK];
  $('#pTitle').textContent=title;$('#pGold').textContent=P.gold+' altın';let tabs='';
- if(PANEL==='pas'){PTAB=PTAB||'tree';tabs=[['tree','Ağaç'],['asc','Yükseliş'],['char','Karakter']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}">${n}</button>`).join('');}
- if(PANEL==='npc'&&NPCK==='smith'){PTAB=PTAB||'salv';tabs=[['salv','Söküm'],['craft','Üretim'],['temper','Tavlama'],['sell','Satış']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}">${n}</button>`).join('');}
- if(PANEL==='npc'&&NPCK==='alch'){PTAB=PTAB||'ex';tabs=[['ex','Takas'],['flask','İksirler'],['gem','Taş Kesme']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}">${n}</button>`).join('');}
- if(PANEL==='npc'&&NPCK==='occ'){PTAB=PTAB||'codex';tabs=[['codex','Kodeks'],['extract','Öz Çıkar'],['imprint','İşle']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}">${n}</button>`).join('');}
- if(PANEL==='x'&&XP[XK]&&XP[XK].tabs){PTAB=PTAB||XP[XK].tabs[0][0];tabs=XP[XK].tabs.map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}">${n}</button>`).join('');}
+ if(PANEL==='pas'){PTAB=PTAB||'tree';tabs=[['tree','Ağaç'],['asc','Yükseliş'],['char','Karakter']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}" aria-pressed="${PTAB===k}">${n}</button>`).join('');}
+ if(PANEL==='npc'&&NPCK==='smith'){PTAB=PTAB||'salv';tabs=[['salv','Söküm'],['craft','Üretim'],['temper','Tavlama'],['sell','Satış']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}" aria-pressed="${PTAB===k}">${n}</button>`).join('');}
+ if(PANEL==='npc'&&NPCK==='alch'){PTAB=PTAB||'ex';tabs=[['ex','Takas'],['flask','İksirler'],['gem','Taş Kesme']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}" aria-pressed="${PTAB===k}">${n}</button>`).join('');}
+ if(PANEL==='npc'&&NPCK==='occ'){PTAB=PTAB||'codex';tabs=[['codex','Kodeks'],['extract','Öz Çıkar'],['imprint','İşle']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}" aria-pressed="${PTAB===k}">${n}</button>`).join('');}
+ if(PANEL==='x'&&XP[XK]&&XP[XK].tabs){PTAB=PTAB||XP[XK].tabs[0][0];tabs=XP[XK].tabs.map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}" aria-pressed="${PTAB===k}">${n}</button>`).join('');}
  $('#pTabs').innerHTML=tabs;$$('#pTabs [data-tab]').forEach(b=>b.onclick=()=>{PTAB=b.dataset.tab;SEL=null;sfx('ui_tab');renderPanel();});
  const body=$('#pBody');
  try{if(PANEL==='inv')body.innerHTML=invHTML();else if(PANEL==='skills')body.innerHTML=skillsHTML();else if(PANEL==='pas')body.innerHTML=pasHTML();else if(PANEL==='set')body.innerHTML=setHTML();else if(PANEL==='npc')body.innerHTML=npcHTML();else if(PANEL==='net')body.innerHTML=netHTML();else if(PANEL==='x'&&XP[XK])body.innerHTML=XP[XK].html();}catch(e){console.error(e);body.textContent='Hata: '+e.message;}
  bindPanel();if(PANEL==='net')bindNet();if(PANEL==='x'&&XP[XK]&&XP[XK].bind)try{XP[XK].bind(body);}catch(e){console.error(e);}if(PAD.glyph)body.insertAdjacentHTML('beforeend',`<div class="padh"><span><b>✕</b> Seç</span>${PANEL==='inv'?'<span><b>□</b> Akıllı kuşan</span><span><b>△</b> Gereksizi sat</span>':''}<span><b>L1/R1</b> Sekme</span><span><b>L2/R2</b> Panel</span><span><b>○</b> Kapat</span></div>`);}
 function cellHTML(it,attr,sel){if(!it)return`<div class="ic5 e" ${attr}></div>`;const up=it.kind==='gear'?isUpgrade(it):0;
- return `<button class="ic5 r${it.kind==='gear'?it.rar:'x'}${it.unid?' unid':''}${it.cor?' cor':''}${sel?' sel':''}${it.nw?' nw':''}" style="--rc:${itemCol(it)}" ${attr} title="${esc(labelText(it))}">${iconSVG(it)}${up>0?'<b class="up">▲</b>':up<0?'<b class="dn">▼</b>':''}${it.kind==='waystone'?`<i>T${it.tier}</i>`:it.kind==='gear'&&it.q?`<i>%${it.q}</i>`:''}</button>`;}
+ return `<button class="ic5 r${it.kind==='gear'?it.rar:'x'}${it.unid?' unid':''}${it.cor?' cor':''}${sel?' sel':''}${it.nw?' nw':''}" style="--rc:${itemCol(it)}" ${attr} aria-pressed="${!!sel}" aria-label="${esc(labelText(it))}" title="${esc(labelText(it))}">${iconSVG(it)}${up>0?'<b class="up">▲</b>':up<0?'<b class="dn">▼</b>':''}${it.kind==='waystone'?`<i>T${it.tier}</i>`:it.kind==='gear'&&it.q?`<i>%${it.q}</i>`:''}</button>`;}
 const DOLL=['weapon','helm','amulet','gloves','armor','ring1','boots','belt','ring2'];
 let ITAB='all';const ITABS=[['all','Çanta'],['gear','Ekipman'],['jew','Takı'],['gem','Taş'],['charm','Tılsımlar']];
 function invCnt(){return P.inv.reduce((a,i)=>a+(i&&i.kind!=='charm'?1:0),0);}function charmCnt(){return P.inv.reduce((a,i)=>a+(i&&i.kind==='charm'?1:0),0);}
@@ -46,15 +46,31 @@ function invHTML(){const sel=SEL&&SEL.it;
  h+=`<div class="st5">${bar('Can',sn.maxHp,Math.max(200,P.lvl*30),'#d03a2a')}${sn.maxEs?bar('Kalkan',sn.maxEs,Math.max(100,P.lvl*20),'#7fd0ff'):''}${bar('Zırh',sn.armor,Math.max(200,P.lvl*25),'#b0a080')}${bar('Kaçınma',sn.eva,Math.max(200,P.lvl*25),'#9fe07a')}${bar('Saldırı',sn.atk,Math.max(40,P.lvl*6),'#ff8a3c')}${bar('Büyü',sn.spell,Math.max(40,P.lvl*6),'#7a8aff')}
   <div class="res5"><span style="color:#ff8a4a">♨ ${sn.fire}%</span><span style="color:#8fe0ff">❄ ${sn.cold}%</span><span style="color:#f0e070">ϟ ${sn.light}%</span></div></div></div>`;
  const cnt=ITAB==='charm'?charmCnt():invCnt();let cells='';const shown=P.inv.map((it,i)=>[it,i]).filter(([it])=>itabOk(it));for(const[it,i]of shown)cells+=cellHTML(it,`data-i="${i}"`,sel===it);for(let k=shown.length;k<(ITAB==='all'||ITAB==='charm'?INV_MAX:Math.max(16,Math.ceil(shown.length/8)*8));k++)cells+='<div class="ic5 e"></div>';
- h+=`<div class="bagw"><div class="row bt5">${ITABS.map(([k,n])=>`<button class="tab${ITAB===k?' on':''}" data-itab="${k}">${n}</button>`).join('')}<span class="cap5"><i style="width:${cnt/INV_MAX*100}%"></i><b>${cnt}/${INV_MAX}</b></span></div><div class="bag5">${cells}</div>
+ h+=`<div class="bagw"><div class="row bt5">${ITABS.map(([k,n])=>`<button class="tab${ITAB===k?' on':''}" data-itab="${k}" aria-pressed="${ITAB===k}">${n}</button>`).join('')}<span class="cap5"><i style="width:${cnt/INV_MAX*100}%"></i><b>${cnt}/${INV_MAX}</b></span></div><div class="bag5">${cells}</div>
   <div class="cur5">${Object.keys(CURR).map((k,ix)=>`<span title="${esc(CURR[k].n)}" class="${P.cur[k]?'':'z'}"><i style="--cc:hsl(${(ix*47+20)%360},65%,62%)">${CURR[k].s.slice(0,2)}</i><b>${P.cur[k]||0}</b></span>`).join('')}${Object.keys(MATS).map(k=>`<span title="${esc(MATS[k].n)}" style="--mc:${MATS[k].c}"><i class="mt"></i><b>${P.mats[k]||0}</b></span>`).join('')}<span class="gd5" title="altın"><i></i><b>${typeof gFmt11==='function'?gFmt11(P.gold):fmtN(P.gold)}</b></span></div>
   <div class="row" style="margin-top:6px;justify-content:center"><button class="btn sm pri" data-bulk="smart">ϟ Akıllı kuşan</button><button class="btn sm" data-bulk="junk">Gereksizleri sat</button><button class="btn sm" data-bulk="0">Normalleri sat</button><button class="btn sm" data-bulk="1">Büyülüleri sat</button><button class="btn sm" data-bulk="id">Tümünü tanımla</button><button class="btn sm" data-bulk="sort">Sırala</button></div>${MOBILE&&!PAD.glyph?'<div class="ihint">Çift dokun: kuşan · Basılı tut: hızlı işlem</div>':PAD.glyph?'':'<div class="ihint"><b>Çift tık</b>/<b>sağ tık</b> kuşan · <b>Shift+tık</b> sat · <b>G</b> akıllı kuşan · <b>J</b> gereksizi sat · <b>Z</b> hepsini topla · <b>Tab</b> gez</div>'}</div>`;
  h+=`<div class="tipw"><div class="tip${sel?' r'+(sel.kind==='gear'?sel.rar:'x'):''}" id="tip" style="--rc:${sel?itemCol(sel):'#5a4528'}">${sel?tipFull(SEL):'<div class="tip0">Bir eşyaya dokun<br><small>▲ yeşil ok: senin için daha iyi</small></div>'}</div></div></div>`;return h;}
 function statSnap(){return{maxHp:ST.maxHp,maxEs:ST.maxEs,maxMp:ST.maxMp,armor:Math.round(ST.armor),eva:Math.round(ST.eva),atk:ST.atkBase*(1+ST.inc.phys/100)*ST.aspd*1.45*ST.more.phys,spell:ST.spBase*(1+ST.inc.spell/100)*ST.cspd,fire:ST.res.fire,cold:ST.res.cold,light:ST.res.light,move:ST.move};}
 const SNN={maxHp:'Can',maxEs:'Enerji Kalkanı',maxMp:'Mana',armor:'Zırh',eva:'Kaçınma',atk:'Saldırı gücü',spell:'Büyü gücü',fire:'Ateş dir.',cold:'Soğuk dir.',light:'Yıldırım dir.',move:'Hız'};
-function compareHTML(it,slot){NORIG=true;const a=statSnap();const old=P.eq[slot];P.eq[slot]=it;calcStats();const b=statSnap();P.eq[slot]=old;calcStats();NORIG=false;
- const rows=[];for(const k in a){const d=b[k]-a[k];if(Math.abs(d)<.05)continue;const pct=['atk','spell'].includes(k)&&a[k]?` (${d>0?'+':''}${Math.round(d/a[k]*100)}%)`:'';rows.push(`<span class="${d>0?'up':'dn2'}">${d>0?'▲ +':'▼ '}${k==='move'?d.toFixed(2):Math.round(d)} ${SNN[k]}${pct}</span>`);}
- return rows.length?`<div class="sub" style="text-align:center">Kuşanırsan</div><div style="text-align:center;font-size:12.5px">${rows.join(' · ')}</div>`:'';}
+function previewStats09(it,slot,snapshot){
+ const old=P.eq[slot],had=Object.prototype.hasOwnProperty.call(P.eq,slot),prev=NORIG;
+ /* Geçici ekipman daha düşük tavan verirse calcStats kaynakları kırpar. */
+ const hp=P.hp,mp=P.mp,es=P.es;
+ NORIG=true;
+ try{P.eq[slot]=it;calcStats();return snapshot();}
+ finally{if(had)P.eq[slot]=old;else delete P.eq[slot];try{calcStats();}finally{NORIG=prev;P.hp=hp;P.mp=mp;P.es=es;}}
+}
+function compareHTML(it,slot){
+ const a=statSnap(),b=previewStats09(it,slot,statSnap),rows=[];
+ for(const k in a){
+  const d=b[k]-a[k];if(!Number.isFinite(d)||Math.abs(d)<.05)continue;
+  const digits=k==='move'?2:Math.abs(d)<.1?2:Math.abs(d)<1?1:0;
+  const pct=['atk','spell'].includes(k)&&a[k]?` (${d>0?'+':''}${+(d/a[k]*100).toFixed(1)}%)`:'';
+  rows.push(`<div><span>${SNN[k]}</span><span>${+Number(a[k]).toFixed(digits)} → ${+Number(b[k]).toFixed(digits)}</span><b class="${d>0?'up':'dn2'}">${d>0?'+':''}${+d.toFixed(digits)}${pct}</b></div>`);
+ }
+ const ring=it.slot==='ring'?`<span>${slot==='ring1'?'Yüzük 1':'Yüzük 2'}</span>`:'';
+ return rows.length?`<div class="cmpStats"><header><span>Kuşanırsan</span>${ring}</header>${rows.join('')}</div>`:'';
+}
 function craftRow(it){const ks=Object.keys(CRAFT).filter(k=>(P.cur[k]||0)>0&&CRAFT[k].ok(it));if(!ks.length)return'';return `<div class="craft">${ks.map(k=>`<button class="btn sm" data-cr="${k}" title="${esc(CURR[k].d)}">${CURR[k].s} (${P.cur[k]})</button>`).join('')}</div>`;}
 function tipFull(S){const it=S.it;let h=tipHTML(it),acts='';
  if(S.src==='inv'){
@@ -66,7 +82,7 @@ function tipFull(S){const it=S.it;let h=tipHTML(it),acts='';
  else if(S.src==='ch')acts+=`<button class="btn sm" data-act="unch">Çıkar</button>`;
  else if(S.src==='stash')acts+=`<button class="btn pri sm" data-act="unstash">Çantaya</button>`;
  h+=`<div class="acts">${acts}</div>`+craftRow(it);
- if(S.src==='inv'&&it.kind==='gear'&&!it.unid&&(!it.cls||it.cls===P.cls)){const sl=it.slot==='ring'?'ring1':it.slot;h+=compareHTML(it,sl);if(P.eq[sl])h+=`<div class="cmp">${tipHTML(P.eq[sl])}</div>`;}
+ if(S.src==='inv'&&it.kind==='gear'&&!it.unid&&(!it.cls||it.cls===P.cls)){const sl=slotFor(it);h+=compareHTML(it,sl);if(P.eq[sl])h+=`<div class="cmp">${tipHTML(P.eq[sl])}</div>`;}
  return h;}
 function itemAction(a){const S=SEL;if(!S)return;const it=S.it;
  if(a.startsWith('eq:')){const sl=a.slice(3);if(it.cls&&it.cls!==P.cls){msg('Bu silahı yalnızca '+CLASSES[it.cls].n+' kullanabilir');return;}const old=P.eq[sl];P.eq[sl]=it;P.inv.splice(P.inv.indexOf(it),1);if(old)P.inv.push(old);SEL={src:'eq',it,slot:sl};sfx(/weapon|off/.test(sl)?'eq_w':'eq_a');}
@@ -79,7 +95,12 @@ function itemAction(a){const S=SEL;if(!S)return;const it=S.it;
  calcStats();renderPanel();}
 function bindPanel(){const B=$('#pBody');
  B.querySelectorAll('[data-i]').forEach(b=>{const it=()=>P.inv[+b.dataset.i];
-  b.onclick=()=>{const x=it();if(!x)return;const now=performance.now();if(SEL&&SEL.it===x&&now-(b._t||0)<380){quickAct(x);return;}b._t=now;x.nw=0;SEL={src:'inv',it:x};renderPanel();setTimeout(()=>{const nb=$(`[data-i="${b.dataset.i}"]`);if(nb)nb._t=now;},0);};
+  b.onclick=()=>{const x=it();if(!x)return;const now=performance.now();if(SEL&&SEL.it===x&&now-(b._t||0)<380){quickAct(x);return;}b._t=now;x.nw=0;SEL={src:'inv',it:x};renderPanel();
+  /* Dikeyde çift dokunuş süresince hücre yerinde kalsın. */
+  if(innerWidth<innerHeight){const pick=SEL,body=$('#pBody'),pos=body.scrollTop;
+   setTimeout(()=>{if(SEL!==pick||PANEL!=='inv'||body.scrollTop!==pos)return;
+    const tip=$('#tip');if(tip&&tip.getBoundingClientRect().top>body.getBoundingClientRect().bottom-100)tip.scrollIntoView({block:'start'});},400);}
+  setTimeout(()=>{const nb=$(`[data-i="${b.dataset.i}"]`);if(nb)nb._t=now;},0);};
   b.oncontextmenu=e=>{e.preventDefault();const x=it();if(x)quickAct(x);};
   b.onpointerenter=e=>{if(e.pointerType!=='mouse')return;const x=it();if(!x)return;x.nw=0;b.classList.remove('nw');const t=$('#tip');if(t){t.innerHTML=tipFull({src:'inv',it:x});t.style.setProperty('--rc',itemCol(x));}};
   b.onpointerleave=e=>{if(e.pointerType!=='mouse')return;const t=$('#tip');if(t&&SEL){t.innerHTML=tipFull(SEL);t.style.setProperty('--rc',itemCol(SEL.it));}else if(t)t.innerHTML='<div class="tip0">Bir eşyaya dokun<br><small>Çift tık / sağ tık: kuşan · Shift+tık: sat</small></div>';};

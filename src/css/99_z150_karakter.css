@@ -84,3 +84,28 @@ html body #createO.cr5 .cgo #cGo:active{background:#8C734B!important}
 }
 html body #createO.cr5 .cl *:not(svg *),html body #createO.cr5 .cr *:not(svg *){font-family:var(--kf)!important}
 html body #createO.cr5 #clsInfo h3{font-family:var(--kh)!important}
+
+/* Sınıf mührü, seçili kart ve beş kademeli nitelikler */
+html body #createO.cr5 #clsCards .clsc .cem{color:var(--cc);opacity:.78}
+html body #createO.cr5 #clsCards .clsc.on{
+ border-left-color:var(--cc)!important;
+ background:linear-gradient(105deg,#3c3021,#211d19 84%)!important;
+ box-shadow:inset 3px 0 var(--cc),inset 0 1px #ffffff0d!important}
+html body #createO.cr5 #clsCards .on .cem{opacity:1}
+html body #createO.cr5 #clsCards .on small{color:#dacdb7!important}
+html body #createO.cr5 #clsInfo h3{padding-left:10px!important;border-left:3px solid var(--class-ink)!important}
+html body #createO.cr5 .cbars .cb{height:6px!important;mask:repeating-linear-gradient(90deg,#000 0 calc(20% - 2px),transparent calc(20% - 2px) 20%)}
+html body #createO.cr5 .cbars .cb i{background:linear-gradient(90deg,#a57d4e,#e4c58e)!important}
+html body #createO.cr5 #cCloak .sw.on{outline:2px solid #edcf96!important;outline-offset:2px!important;box-shadow:inset 0 0 0 2px #171412!important}
+@media(hover:hover){
+ html body #createO.cr5 #clsCards .clsc:not(.on):hover{background:#29231e!important;border-color:#90734f!important}
+ html body #createO.cr5 .cgo #cGo:hover{background:linear-gradient(#e5c794,#c49e62)!important}
+}
+@media(max-width:760px) and (orientation:portrait),(max-height:500px){
+ html body #createO.cr5 .cr{gap:5px!important;scroll-padding-bottom:62px}
+ html body #createO.cr5 #cCloak{flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x proximity;padding:4px!important;scrollbar-width:thin;scrollbar-color:#957545 #1b1815}
+ html body #createO.cr5 #cCloak .sw{scroll-snap-align:center}
+ html body #createO.cr5 #clsInfo p{font-size:13px!important;line-height:1.34!important;margin-bottom:0!important}
+ html body #createO.cr5 .cgo{bottom:0;background:#171412;position:static;padding:2px 0 0!important}
+ html body #createO.cr5 .cr>*{flex-shrink:0}
+}

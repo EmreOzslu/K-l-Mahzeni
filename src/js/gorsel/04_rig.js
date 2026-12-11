@@ -2,7 +2,14 @@
 const RG={box:new THREE.BoxGeometry(1,1,1),sph:new THREE.SphereGeometry(1,14,10),cyl:new THREE.CylinderGeometry(1,1,1,10),cone:new THREE.ConeGeometry(1,1,10),
  coneO:new THREE.ConeGeometry(1,1,12,1,true),torso:new THREE.CylinderGeometry(.27,.21,.62,10),oct:new THREE.OctahedronGeometry(1,0),blob:new THREE.CircleGeometry(.5,20),
  bow:new THREE.TorusGeometry(.42,.025,4,14,Math.PI),tor:new THREE.TorusGeometry(1,.12,6,18)};
-const blobMat=new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.5,depthWrite:false});
+/* Tek, ortak temas gölgesi. Merkez koyu, kenar zemine karışır. */
+const blobMat=(()=>{
+ const cv=document.createElement('canvas');cv.width=cv.height=64;
+ const c=cv.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);
+ g.addColorStop(0,'#000');g.addColorStop(.42,'rgba(0,0,0,.84)');g.addColorStop(.76,'rgba(0,0,0,.36)');g.addColorStop(1,'transparent');
+ c.fillStyle=g;c.fillRect(0,0,64,64);
+ return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,opacity:.71,depthWrite:false});
+})();
 function mkMat(col,o){o=o||{};if(!HIGH)return new THREE.MeshLambertMaterial({color:col,map:o.nomap?null:TEX.grime,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});return new THREE.MeshStandardMaterial({color:col,map:o.nomap?null:TEX.grime,roughness:o.r!=null?o.r:.82,metalness:o.m||0,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});}
 function mesh(g,m,par,x,y,z,sx,sy,sz){const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);if(sx!=null)o.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);par.add(o);return o;}
 function weaponMesh(m,col){

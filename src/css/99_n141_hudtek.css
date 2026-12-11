@@ -288,3 +288,23 @@ html body.hud-mob #lootlog :is(.ll,.ll9){background:rgba(16,13,11,.66);border-ra
 @media (max-height:330px){html body #pBody button.ib14{min-height:0!important;height:28px!important;width:auto!important;min-width:30px!important;padding:0 6px!important}html body #pBody button.ib14 svg{width:14px;height:14px}}
 html body #upq{background:linear-gradient(90deg,rgba(24,18,12,.95),rgba(14,11,8,.86))!important}html body #upq b{color:#e8c77a!important}
 @media (min-aspect-ratio:1/1) and (min-height:500px){html body.hud-mob:has(#tut25:not(.q60)) #lootlog{top:calc((var(--t-st) + var(--t-mt) + 140px)/.6)!important}}
+
+/* Can, kaynak ve beceri değerleri sahne ışığından bağımsız okunur. */
+body.hud-pc #hud :is(#oH,#oM,#hgbH,#hgbM,#slots){opacity:1}
+body.hud-mob #hud :is(#hgm,#slots .hs:not(.empty)){opacity:1!important}
+body.hud-pc #hud .hg-orb :is(b,em),body.hud-mob #hud #hgm .hg-row>span{
+ z-index:4;color:#fff7e7;font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;
+ text-shadow:0 1px 2px #080504,0 0 3px #080504,0 0 6px #080504}
+body.hud-pc #hud .hg-orb b{font-size:calc(var(--hg-d)*.26)}
+body.hud-pc #hud .hg-orb em{font-weight:700;letter-spacing:.055em}
+body.hud-mob #hud #hgm .hg-row{height:16px;line-height:16px}
+body.hud-mob #hud #hgm .hg-row>span{font-size:14px;font-weight:700;letter-spacing:.02em}
+body:is(.hud-mob,.hud-pc) #hud #slots .hs:not(.empty) .ic svg{
+ color:#fff2d5;filter:drop-shadow(0 1px 1px #090604)!important}
+body.hud-mob #hud #slots .hs:not(.empty) .ic svg{transform:scale(.92)}
+body.hud-pc #hud #slots .hs:not(.empty) .ic svg{width:80%!important;height:80%!important}
+body:is(.hud-mob,.hud-pc) #hud #slots .hs .ct:not(:empty){
+ z-index:3;border-radius:inherit;background:rgba(12,8,6,.52);color:#fff8e8;
+ font:800 clamp(14px,calc(var(--t-sk,48px)*.38),21px)/1 Inter,sans-serif;
+ font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000,0 0 4px #000}
+body.hud-mob #hud #slots .hs .ct:not(:empty){font-size:clamp(12px,calc(var(--hg-d)*.38),20px)}

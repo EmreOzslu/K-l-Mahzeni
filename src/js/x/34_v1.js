@@ -7,13 +7,13 @@
    oyuncu yakınlığına geri döner (ped ile seçilen ZP34.u korunur).
  V1-18 · Efsanevi (rar 4) ve mitik (rar 5) düşüş: nabız atan huzme, yerde dönen halka; mitikte beyaz çekirdek huzme ve
    altın-beyaz renk akışı. Paylaşılan geometri, tek XTICK (yalnız işaretli yer eşyaları), kare başına new yok. */
-const SIG34={sovalye:'v_balyoz',cadi:'v_dokuma',avci:'v_capraz',rahip:'v_nara',arbalet:'v_firlat'};
+const SIG34={sovalye:'v_balyoz',cadi:'v_dokuma',avci:'v_capraz',rahip:'v_nara',arbalet:'v_firlat',bekci:'v_kalkan',rahibe:'v_zafer',dansci:'v_kasirga'};
 const CRV34={yaw:0,off:0,drag:null,rel:0,cls:null,sig:0,g:null};
 {const _pt=previewTick;previewTick=function(dt){const r=_pt.apply(this,arguments);try{
   if(MODE==='create'&&P&&P.rig){const C=CRV34;
-   if(C.cls!==SELCLS){C.cls=SELCLS;C.sig=.55;C.off=0;if(C.g==null&&typeof GRIP15!=='undefined')C.g=GRIP15.force===undefined?null:GRIP15.force;}
+   if(C.cls!==SELCLS){C.cls=SELCLS;C.sig=1.1;C.off=0;if(C.g==null&&typeof GRIP15!=='undefined')C.g=GRIP15.force===undefined?null:GRIP15.force;}
    /* imza hareketi: seçimden kısa süre sonra, bir kez */
-   if(C.sig>0){C.sig-=dt;if(C.sig<=0){const a=SIG34[SELCLS];if(a&&!P.act){P.act=a;P.actT=0;P.actDur=1.15;P.actStamp=(P.actStamp||0)+1;}}}
+   if(C.sig>0&&!P.act&&!C.drag){C.sig-=dt;if(C.sig<=0){const a=SIG34[SELCLS];if(a&&!P.act){P.act=a;P.actT=0;P.actDur=1.15;P.actStamp=(P.actStamp||0)+1;}}}
    if(typeof GRIP15!=='undefined')GRIP15.force=1;/* vitrinde savaş duruşu */
    if(!C.drag){C.rel-=dt;if(C.rel<=0)C.off*=Math.exp(-dt*1.6);}
    P.rig.yaw.rotation.y=-.42+C.off+Math.sin(T*.55)*.1;

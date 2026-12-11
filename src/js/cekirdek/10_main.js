@@ -136,7 +136,7 @@ function updatePlayerVisual(dt){let r=P.rig;if(!r)return;if(r.eqSig!==eqSig()&&!
  else if(!P.leap)r.root.position.y=0;
  if(P.shield>0&&!P.shieldM){P.shieldM=new THREE.Mesh(FXG.sph,fadeMat(P.shieldC||0xffffff,.18));P.shieldM.scale.set(.75,1.1,.75);P.shieldM.position.y=.9;r.root.add(P.shieldM);}
  if(P.shieldM){P.shieldM.visible=P.shield>0;P.shieldM.material.opacity=.12+Math.sin(T*4)*.05;}
- torch.position.set(P.x,2.6,P.z+.4);torch.intensity=1.25+Math.sin(T*9)*.06;}
+ torch.position.set(P.x-.38,2.7,P.z+.68);torch.intensity=(Z===TOWN?1.08:1.28)+Math.sin(T*7)*.035+Math.sin(T*11)*.018;}
 
 /* ---------- loop ---------- */
 function render(){if(composer){try{composer.render();return;}catch(e){composer=null;console.warn('bloom kapatıldı',e);}}renderer.render(scene,camera);}
@@ -166,13 +166,14 @@ function showTitle(keep){MODE='title';$('#startO').classList.remove('hide');$('#
  if(has){const d=loadSave();$('#bCont').textContent=`Devam et · ${d.name} (${CLASSES[d.cls].n}, Sv ${d.lvl})`;}}
 function stars(n){return'<span><i>'+'◆'.repeat(n)+'</i><u>'+'◆'.repeat(5-n)+'</u></span>';}
 function renderCreate(){const C=CLASSES[SELCLS];
- $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k];return`<button class="clsc${k===SELCLS?' on':''}" data-cls="${k}" style="--cc:${c.rc}"><svg class="cem" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg><span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(', ')}</small></span></button>`;}).join('');
- $('#clsInfo').innerHTML=`<h3 style="color:${C.rc}">${C.n}</h3><p>${C.d}</p><div class="cbars">${[['Hasar',C.stars.dmg,'#ff7a3a'],['Dayanıklılık',C.stars.def,'#c8a878'],['Hız',C.stars.spd,'#7ae07a'],['Zorluk',C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
+ $('#createO').style.setProperty('--class-ink',C.rc);
+ $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k];return`<button class="clsc${k===SELCLS?' on':''}" aria-pressed="${k===SELCLS}" data-cls="${k}" style="--cc:${c.rc}"><svg class="cem" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg><span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(', ')}</small></span></button>`;}).join('');
+ $('#clsInfo').innerHTML=`<h3 style="color:${C.rc}">${C.n}</h3><p>${C.d}</p><div class="cbars">${[['Hasar',C.stars.dmg,'#ff7a3a'],['Dayanıklılık',C.stars.def,'#c8a878'],['Hız',C.stars.spd,'#7ae07a'],['Zorluk',C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
   <div class="sub">${C.sk.length} beceri · ilk dördü:</div><div class="skr">${C.sk.slice(0,4).map(k=>`<span title="${esc(SKILLS[k].d)}"><svg viewBox="0 0 24 24" style="color:${ELC[SKILLS[k].el]}">${ICON[SKILLS[k].ic]}</svg>${SKILLS[k].n}</span>`).join('')}</div>`;
- $('#cCloak').innerHTML=CLOAKS.map((c,i)=>`<button class="sw${i===SELCLOAK?' on':''}" data-ck="${i}" style="background:#${(c||C.look.cloak).toString(16).padStart(6,'0')}" aria-label="Pelerin ${i+1}"></button>`).join('');
- $$('#clsCards [data-cls]').forEach(b=>b.onclick=()=>{SELCLS=b.dataset.cls;previewChar();renderCreate();sfx('buff');});
- $$('#cCloak [data-ck]').forEach(b=>b.onclick=()=>{SELCLOAK=+b.dataset.ck;previewChar();renderCreate();});}
-function previewChar(){const name=$('#cName').value;if(P&&P.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}P=newPlayer(SELCLS,name,SELCLOAK);buildPlayerRig();P.rig.root.position.set(30,.33,33.4);P.rig.yaw.rotation.y=0;P.act='cast';P.actT=0;P.actDur=.9;
+ $('#cCloak').innerHTML=CLOAKS.map((c,i)=>`<button class="sw${i===SELCLOAK?' on':''}" aria-pressed="${i===SELCLOAK}" data-ck="${i}" style="background:#${(c||C.look.cloak).toString(16).padStart(6,'0')}" aria-label="Pelerin ${i+1}"></button>`).join('');
+ $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{SELCLS=b.dataset.cls;previewChar();renderCreate();sfx('buff');if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
+ $$('#cCloak [data-ck]').forEach(b=>b.onclick=e=>{SELCLOAK=+b.dataset.ck;previewChar();renderCreate();if(!e.detail)$('#cCloak .on').focus({preventScroll:true});});}
+function previewChar(){const name=$('#cName').value;if(P&&P.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}P=newPlayer(SELCLS,name,SELCLOAK);buildPlayerRig();P.rig.root.position.set(30,.33,33.4);P.rig.yaw.rotation.y=0;P.act=null;P.actT=0;P.actDur=0;
  sparks(30,1,33.4,[hexArr(parseInt(CLASSES[SELCLS].rc.slice(1),16))],30,3,.8,.12,-1);}
 function showCreate(){MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');if(Z!==TOWN)switchZone(TOWN,{x:30,z:26});previewChar();renderCreate();}
 function startGame(p,fresh){P=p;buildPlayerRig();calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;

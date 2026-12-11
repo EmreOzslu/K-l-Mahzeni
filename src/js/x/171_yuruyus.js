@@ -22,15 +22,34 @@ const YUR171={on:typeof SET==='undefined'||SET.yur171!==false,
  const out=_ar.apply(this,arguments);
  if(!YUR171.on||!r||!dt||!s||!r.chest||!r.armL||!r.armR||!r.head||r.kind==='beast'||r.roll10)return out;
  try{const G=YUR171.G[r.cls10];if(!G)return out;if(LOW&&!(typeof P!=='undefined'&&P&&r===P.rig))return out;
-  const st=r.y171||(r.y171={ry:0,lx:0,hy:0,by:0,nd:0,az:0,sl:0,sr:0,kl:0,kr:0,lz:0,gl:0,gr:0,ga:0});
-  const a=clamp((s.spd||0)/2.4,0,1),w=a*(s.act?.4:1),ph=r.ph||0,sw=Math.sin(ph),cw=Math.cos(ph);
-  const idl=s.act?0:Math.max(0,1-a/.35);
-  st.ry=G.roll*sw*w;st.hy=-G.hip*sw*w;st.lx=G.lean*w+(G.cx||0)*idl;st.nd=G.nod*Math.sin(ph*2)*w+(G.hx||0)*idl;st.lz=(G.lz||0)*(s.act?0:.65+.35*idl);/* yürürken de %65: ayaklar orta çizgiyi çaprazlamasın (podyum yürüyüşü) */st.by=G.bob*Math.abs(cw)*w;
-  st.az=G.az*(.6+.4*a)*(s.act?.5:1);st.ga=r.kg170&&G.ga?G.ga*(s.act?.3:1):0;/* az+ga dışa = sol kol −z, sağ kol +z (ölçüldü 2026-12-11: eski işaret kolu gövdenin önünden karşıya, gövdeye sokuyordu); ga: Blender gövdesi prosedürelden kalın (zırh, cüppe) → el/önkol gövdeye giriyordu (el ekseni 5–17 cm); kol omuzdan dışa */st.sl=G.swing*(-sw*.55*a)*(s.act?0:1);st.sr=G.swing*(sw*.55*a)*(s.act?0:1);
+  const st=r.y171||(r.y171={ry:0,lx:0,hy:0,by:0,nd:0,az:0,sl:0,sr:0,kl:0,kr:0,lz:0,gl:0,gr:0,ga:0,pace:0,turn:0,yaw:null,attack:0,reach:0});
+  /* Ayak fazı gerçek mesafeyi izler. Göğüs kalkışta öne yüklenir,
+     duruşta geriye yerleşir, dönüşte baş kalçadan önce yönelir. */
+  const speed=clamp((s.spd||0)/2.4,0,1),yaw=r.yaw?r.yaw.rotation.y:0;
+  const grounded=P&&r===P.rig&&!P.riding&&!P.jump&&!P.leap&&!P.dead&&!P.whirl;
+  const turn=grounded&&st.yaw!=null?clamp(angDiff(yaw,st.yaw)/(dt*7),-1,1):0;
+  st.yaw=grounded?yaw:null;
+  const ease=1-Math.exp(-dt*14);
+  st.pace+=(speed-st.pace)*(1-Math.exp(-dt*(speed>st.pace?16:11)));
+  st.turn+=(turn*speed-st.turn)*ease;
+  st.attack+=((s.act?1:0)-st.attack)*(1-Math.exp(-dt*(s.act?36:15)));
+  st.reach+=((r.kg170?1:0)-st.reach)*(1-Math.exp(-dt*30));
+  const a=st.pace,free=1-st.attack,w=a*(1-.6*st.attack),ph=r.ph||0,sw=Math.sin(ph),cw=Math.cos(ph);
+  const idl=free*(1-a),twist=st.turn*.095*free;
+  st.ry=G.roll*sw*w+twist;st.hy=-G.hip*sw*w-twist*.45;
+  st.lx=G.lean*w+(G.cx||0)*idl+(speed-a)*.085*free;
+  st.nd=G.nod*Math.sin(ph*2)*w+(G.hx||0)*idl-(speed-a)*.035*free;
+  st.lz=(G.lz||0)*(.65+.35*(1-a))*free;
+  st.by=G.bob*cw*cw*w;
+  /* Saldırı sonrası kolları birden açma. Kalın Blender kıyafetlerinde
+     hareketli dirseğe biraz daha açıklık bırak. */
+  st.az=G.az*(.6+.4*a)*(1-.5*st.attack);
+  st.ga=(G.ga||0)*st.reach*(1-.7*st.attack)*(1+.09*a*free);
+  st.sl=-G.swing*sw*.55*a*free;st.sr=-st.sl;
   r.chest.rotation.y+=st.ry;r.chest.rotation.x+=st.lx;if(r.hips){r.hips.rotation.y+=st.hy;r.hips.position.y-=st.by;}r.head.rotation.x+=st.nd;
   r.armL.rotation.z-=st.az+st.ga;r.armR.rotation.z+=st.az+st.ga;r.armL.rotation.x+=st.sl;r.armR.rotation.x+=st.sr;
   if(r.legL&&r.legR){r.legL.rotation.z+=st.lz;r.legR.rotation.z-=st.lz;}
-  if(G.st&&r.legL&&r.legR&&a>.05&&!s.act){const k=(G.st-1)*a;st.gl=r.legL.rotation.x*k;st.gr=r.legR.rotation.x*k;r.legL.rotation.x+=st.gl;r.legR.rotation.x+=st.gr;}
-  if(r.kneeL&&r.kneeR&&G.kc&&a>.05&&!s.act){const kc=G.kc,f=x=>x>kc?(kc-x)*.65*a:0;st.kl=f(r.kneeL.rotation.x);st.kr=f(r.kneeR.rotation.x);r.kneeL.rotation.x+=st.kl;r.kneeR.rotation.x+=st.kr;}
+  if(G.st&&r.legL&&r.legR&&speed>.05&&!s.act){const k=(G.st-1)*speed;st.gl=r.legL.rotation.x*k;st.gr=r.legR.rotation.x*k;r.legL.rotation.x+=st.gl;r.legR.rotation.x+=st.gr;}
+  if(r.kneeL&&r.kneeR&&G.kc&&speed>.05&&!s.act){const kc=G.kc,f=x=>x>kc?(kc-x)*.65*speed:0;st.kl=f(r.kneeL.rotation.x);st.kr=f(r.kneeR.rotation.x);r.kneeL.rotation.x+=st.kl;r.kneeR.rotation.x+=st.kr;}
  }catch(e){if(!YUR171.err){YUR171.err=1;console.warn('yur171',e);}}
  return out;};}
