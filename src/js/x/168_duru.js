@@ -70,3 +70,36 @@ function plant168(r,dt,me){const st=r.fp99;if(!st||!st.S||!r.yaw)return;const B=
  const tg=mn<-.005?Math.min(.22,-mn):mn>.008?-Math.min(.06,mn):0;const o=r.pl168==null?b0:r.pl168;r.pl168=o+(tg-o)*(1-Math.exp(-dt*(Math.abs(tg)>Math.abs(o)?18:6)));B.position.y=r.pl168;}
 setTimeout(()=>{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);const k=who168(r);if(!k||!dt||SET.fp99===false)return res;
  try{if(k===1){const e=r.root.matrixWorld.elements;if(!r.root.visible||r.lod99||!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>16)return res;}plant168(r,dt,k===2);}catch(e){if(!r.err168p){r.err168p=1;console.warn('plant168',e);}}return res;};},0);
+/* 5a) eklem kapağı: 91_rig10 dirsek/diz küresi `pads` renginde (çoğu sınıfta gri metal) ve uzuvdan ince → kukla bilyesi. Kapak, eklemin iki yanındaki
+ giysi katmanlarından (userData.ol) en geniş olanın malzemesini alır ve o katmanın kalınlığına (%92) büyütülür: büküldüğünde kumaş/zırh devamı gibi kapanır.
+ Giysi imzası (çocuk sayısı) değişince yeniden hesaplanır; 1.2 sn'de bir, yalnız yakındaki rigler. SET.kap168===false eski hâline döndürür. */
+function capFit168(cap,par,ch,jy){let best=null,bw=0,bx=0,bz=0;const cz=cap.position.z;
+ const t=(m,oy)=>{if(!m.isMesh||!m.visible||m===cap||!m.userData.ol||!m.geometry||!m.material)return;const A=m.geometry.attributes&&m.geometry.attributes.position;if(!A)return;
+  const px=m.position.x,py=m.position.y+oy,pz=m.position.z-cz;let rx=0,rz=0,n=0;for(let i=0,c=A.count;i<c;i++){const y=A.getY(i)+py;if(y>.06||y<-.06)continue;n++;
+   const x=Math.abs(A.getX(i)+px),z=Math.abs(A.getZ(i)+pz);if(x>rx)rx=x;if(z>rz)rz=z;}if(n<6)return;if(rx*rz>bw){bw=rx*rz;best=m;bx=rx;bz=rz;}};
+ for(const m of par.children)t(m,-jy);for(const m of ch.children)t(m,0);
+ const u=cap.userData;if(!u.o168)u.o168=[cap.material,cap.scale.clone()];if(!best){cap.material=u.o168[0];cap.scale.copy(u.o168[1]);return;}
+ const rx=Math.max(.045,Math.min(.085,bx*.78)),rz=Math.max(.045,Math.min(.09,bz*.78));cap.material=best.material;cap.scale.set(rx,(rx+rz)*.5,rz);}
+function caps168(r,dt){if(!r.knee10)return;if((r.c168t=(r.c168t||0)-dt)>0)return;r.c168t=1.2;
+ if(!r.c168){r.c168=[];const sph=typeof GEO_CACHE10!=='undefined'&&GEO_CACHE10.get('sph');for(const[par,ch]of[[r.legL,r.kneeL],[r.legR,r.kneeR],[r.armL,r.elbowL],[r.armR,r.elbowR]]){if(!par||!ch)continue;
+  const cap=ch.children.find(c=>c.isMesh&&c.geometry===sph&&Math.abs(c.position.y)<.01);if(cap)r.c168.push([cap,par,ch]);}}
+ const off=SET.kap168===false;for(const c of r.c168){const[cap,par,ch]=c;if(off){if(cap.userData.o168){cap.material=cap.userData.o168[0];cap.scale.copy(cap.userData.o168[1]);}c[3]='';continue;}
+  const sig=par.children.length+'/'+ch.children.length+'/'+(r.root.userData.gs||'');if(c[3]===sig)continue;c[3]=sig;capFit168(cap,par,ch,ch.position.y);}}
+setTimeout(()=>{const _ar=animRig;animRig=function(r,dt,s){const res=_ar.apply(this,arguments);if(!r.knee10||!dt)return res;const k=who168(r);if(!k)return res;
+ try{if(k===1){const e=r.root.matrixWorld.elements;if(!r.root.visible||r.lod99||!P||Math.abs(P.x-e[12])+Math.abs(P.z-e[14])>24)return res;}caps168(r,dt);}catch(e){if(!r.err168c){r.err168c=1;console.warn('caps168',e);}}return res;};},0);
+/* 5b) diz siperi: 37_imza şövalyede dizin 12 cm önüne tam küre (r 8 cm) koyuyordu → bacakta asılı top, kukla eklemi. imzaDef37 sarılır; S kemiğindeki
+ r≥.07 küre, dize oturan yassı kubbe plakaya (poleyn: yarım küre, derinlik %50) çevrilir. Geometri önbelleği kurulmadan önce yüklenir. */
+if(typeof imzaDef37==='function'){const _id=imzaDef37;imzaDef37=function(cls,a){return _id.call(this,cls,function(bk,g,col,p,r,gl){
+ try{if(SET.kap168!==false&&bk&&bk[0]==='S'&&g&&g.type==='SphereGeometry'&&g.parameters&&g.parameters.radius>=.07){const R=g.parameters.radius;g.dispose();
+  const d=new THREE.SphereGeometry(R*1.05,12,6,0,Math.PI*2,0,Math.PI/2);d.rotateX(Math.PI/2);d.scale(1.08,1.2,.5);return a(bk,d,col,[p[0],p[1]-.01,(p[2]||0)-.045],r,gl);}}catch(e){}
+ return a.apply(this,arguments);});};}
+/* 5c) boru uzuv: 99_beden kale halkının uzuvları gövdeye (kabarık omuz, tunik) göre ince ve neredeyse düz silindirdi; önden bakınca bacak çubuk gibi.
+ LIB99.limb sarılır: baldır arka ve iç şişkinliği, uyluk önü (quadriceps), pazı ve ön kol üst şişkinliği belirginleşir; diz ve bilekte boğum; kalınlık
+ kola %8, uyluğa %16, baldıra %22 eklenir. Köşe sayısı aynı (yalnız profil değişir) → FPS etkisi yok; önbellek anahtarı ayrı. SET.kas168===false eskisi. */
+const KAS168={k:{ua:1.08,fa:1.08,th:1.16,sh:1.22},P:{
+ ua:[[.07,.62,.6],[.03,.92,.9],[0,1.02,1],[-.12,1.12,1.06,.004,1.06],[-.36,.94,.98,.012,1.18],[-.62,.8,.84,.006,1.04],[-.84,.68,.7],[-.94,.66,.66],[-1,.7,.7]],
+ fa:[[0,.72,.7],[-.06,.82,.76],[-.2,.9,.78,.004,1.08],[-.42,.72,.64,.002,1.02],[-.72,.52,.44],[-.92,.44,.36],[-1,.46,.36]],
+ th:[[.05,.6,.58],[0,.98,.96],[-.08,1.02,1.02,0,1,1.08],[-.3,.96,.98,.012,1.1],[-.62,.8,.8,.008,1.04],[-.84,.66,.68,.01,1.08],[-.94,.64,.66,.008,1.1],[-1,.66,.64,.006,1.08]],
+ sh:[[.03,.82,.82],[0,.95,.96,.006,1.1],[-.12,1.04,1.04,-.004,1,1.2],[-.28,1.1,1.08,-.012,1,1.34],[-.5,.86,.86,-.008,1,1.14],[-.74,.62,.62],[-.9,.52,.54],[-1,.56,.58]]}};
+if(typeof LIB99!=='undefined'&&LIB99.limb){const _lb=LIB99.limb;LIB99.limb=function(kind,L,r){const P=KAS168.P[kind];if(!P||(typeof SET!=='undefined'&&SET.kas168===false))return _lb.apply(this,arguments);
+ const s=sgL99(),R=r*KAS168.k[kind];return geo99('m168'+kind+'|'+q99(L)+'|'+q99(R)+'|'+s,()=>loft99(P.map(([t,a,b,c,f,bk])=>[t*L,a*R,b*R,(c||0)*L*2,f,bk]),s));};}
