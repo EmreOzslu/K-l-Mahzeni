@@ -44,8 +44,8 @@ function tipHTML(it){
  if(it.kind==='waystone'){const q=wayQuant(it);return h+`<div class="bs">${RARN[it.rar]} · Alan seviyesi ${it.il}</div>${it.mods.length?`<div class="md">${it.mods.map(m=>esc(modText(m.k,m.v))).join('<br>')}</div>`:''}<div class="im">Eşya miktarı +%${q}</div>${it.cor?'<div class="cor">Bozulmuş</div>':''}<div class="fl">Kasabadaki Harita Cihazına yerleştir.</div>`;}
  h+=`<div class="bs">${it.rar>=2&&!it.unid?esc(it.base)+' · ':''}${SLN[it.slot]}${it.bt?' · Kademe '+['I','II','III','IV','V'][it.bt]:''} · Eşya sv ${it.il}${it.q?` · Kalite %${it.q}`:''}</div>`;
  if(it.cls)h+=`<div class="bs" style="color:${it.cls===P.cls?'#9fe07a':'#ff6a5a'}">${CLASSES[it.cls].n} silahı</div>`;if(it.bound)h+=`<div class="bs" style="color:#7fe0ff">◆ Sana bağlı ganimet</div>`;
- const im=[];if(it.def){if(it.def.armor)im.push(`Zırh: ${Math.round(it.def.armor*(1+(it.q||0)/100))}`);if(it.def.eva)im.push(`Kaçınma: ${Math.round(it.def.eva*(1+(it.q||0)/100))}`);if(it.def.es)im.push(`Enerji Kalkanı: ${Math.round(it.def.es*(1+(it.q||0)/100))}`);}
- for(const k in it.imp)if(k==='charm')im.push(`+${it.imp[k]} tılsım yuvası`);else im.push(modText(k,k==='physFlat'&&it.slot==='weapon'?Math.round(it.imp[k]*(1+(it.q||0)/100)):it.imp[k]));
+ const im=[];if(it.def){if(it.def.armor)im.push(`Zırh: ${Math.round(it.def.armor*(1+(it.q||0)/100)*upMul160(it))}`);if(it.def.eva)im.push(`Kaçınma: ${Math.round(it.def.eva*(1+(it.q||0)/100)*upMul160(it))}`);if(it.def.es)im.push(`Enerji Kalkanı: ${Math.round(it.def.es*(1+(it.q||0)/100)*upMul160(it))}`);}
+ for(const k in it.imp)if(k==='charm')im.push(`+${it.imp[k]} tılsım yuvası`);else im.push(modText(k,k==='physFlat'&&it.slot==='weapon'?Math.round(it.imp[k]*(1+(it.q||0)/100)*upMul160(it)):it.imp[k]));
  if(im.length)h+=`<div class="im">${im.map(esc).join('<br>')}</div>`;
  if(it.vi)h+=`<div class="vi">${esc(modText(it.vi.k,it.vi.v))}</div>`;
  if(it.unid)return h+`<div class="cor" style="color:#f88">Tanımlanmamış</div>`;{const ue=uEffOf(it);if(ue&&UEFF[ue])h+=`<div class="ueff">✦ ${esc(UEFF[ue].d)}</div>`;const mf=myFxOf(it);if(mf)h+=`<div class="myfx"><b>✦ ${esc(mf.n)} ✦</b>${esc(mf.d)}</div><div class="mytag">MİTİK · ${esc((CLASSES[it.mcls]||{}).n||'')}</div>`;}
@@ -85,7 +85,7 @@ function rollCurrency(){const ks=Object.keys(CURR).filter(k=>CURR[k].w>0);return
 
 /* ================= STATS ================= */
 function gatherStats(){const s={},add=(k,v)=>{s[k]=(s[k]||0)+v;};s.wPhys=0;
- for(const sl of EQS){const it=P.eq[sl];if(!it||it.unid)continue;const q=1+(it.q||0)/100;
+ for(const sl of EQS){const it=P.eq[sl];if(!it||it.unid)continue;const q=(1+(it.q||0)/100)*upMul160(it);
   if(it.def){if(it.def.armor)add('armor',it.def.armor*q);if(it.def.eva)add('eva',it.def.eva*q);if(it.def.es)add('es',it.def.es*q);}
   for(const k in it.imp){if(sl==='weapon'&&k==='physFlat')add('wPhys',it.imp[k]*q);else add(k,it.imp[k]);}
   for(const m of it.mods){if(sl==='weapon'&&m.k==='physFlat')add('wPhys',m.v*q);else add(m.k,m.v);}
