@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-355 fonksiyon sarılıyor, toplam 1271 sarmalayıcı.
+355 fonksiyon sarılıyor, toplam 1272 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -157,6 +157,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `setupComposer` | 03_engine.js | 3 | 99o_gfx10 → 31_net → 138_kilit |
 | `proStart10` | 99k_prolog10.js | 3 | 99p_sfx10 → 99zzz_content12 → 99zzz_v12 |
 | `bcast` | 12_net.js | 3 | 99q_netfx10 → 99zzzzzzzzzz_net18 → 99zzzzzzzzzzz_rk18 |
+| `updateLabels` | 08_events.js | 3 | 99zz_perf11 → 99zzzz_set14 → 162_etiket |
 | `critFlash` | 07c_mastery.js | 3 | 99zzz_a11y12 → 99zzzzzzzzzzz_cmb25 → 67_okunur |
 | `modal` | 16_fun.js | 3 | 99zzzz_set14 → 68_katman → 127_odak |
 | `mesh35` | 99zzzzzzz_dus35.js | 3 | 99zzzzzzz_dus35 → 35_town → 40_dyz |
@@ -185,7 +186,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `drwToggle10` | 99n_drawer10.js | 2 | 99p_sfx10 → 32_kumanda |
 | `evRoll` | 13_content.js | 2 | 99r_coop10 → 99zzzzzz_dov16 |
 | `build21` | 99zzzzzzzzzzzzz_kale21.js | 2 | 99yk_kasaba148 → 157_kuyu3 |
-| `updateLabels` | 08_events.js | 2 | 99zz_perf11 → 99zzzz_set14 |
 | `genTown` | 06_world.js | 2 | 99zzz_body12 → 99zzzzzzzzzzzzz_kale21 |
 | `buildTown` | 10_main.js | 2 | 99zzz_body12 → 99zzzzzzzzzzzzz_kale21 |
 | `proGate10` | 99k_prolog10.js | 2 | 99zzz_content12 → 99zzz_v12 |
