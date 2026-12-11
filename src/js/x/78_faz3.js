@@ -22,7 +22,7 @@ function wellGlow78(z){if(typeof K21==='undefined'||!K21.cx)return;const cx=K21.
 function free78(z,x,y){try{return cellAt(z,Math.floor(x),Math.floor(y))===0;}catch(e){return false;}}
 function solid78(z,x0,y0,x1,y1){for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(let x=Math.floor(x0);x<=Math.floor(x1);x++)if(x>=0&&y>=0&&x<z.W&&y<z.H)z.grid[y*z.W+x]=1;}
 /* Emre 2026-12-11: heykel %30 büyük ve savaşçı pozunda: geniş duruş, sağ kolda havaya kaldırılmış kılıç, sol kolda kalkan, arkada pelerin. Tek Bag21. */
-function statue78(S,x,z,face){const c=Math.cos(face),s=Math.sin(face),K=1.3;const L=(dx,dz)=>[x+(dx*c+dz*s)*K,z+(-dx*s+dz*c)*K];const st=0xd2cbbd,dk=0x8a8478,lt=0xeae4d8;
+function statue78(S,x,z,face){const c=Math.cos(face),s=Math.sin(face),K=1.3;const L=(dx,dz)=>[x+(dx*c+dz*s)*K,z+(-dx*s+dz*c)*K];const st=0x968e82,dk=0x5e5850,lt=0xb4ac9e;
  const B=(dx,y,dz,w,h,d,col)=>{const p=L(dx,dz);S.box(p[0],y*K,p[1],w*K,h*K,d*K,col,face);};
  B(0,.35,0,1.7,.7,1.7,dk);B(0,.85,0,1.35,.3,1.35,st);B(0,1.02,0,1.1,.06,1.1,dk);
  /* geniş duruş: sol bacak öne, sağ bacak geriye açık */
@@ -58,7 +58,7 @@ function build78(z){if(!z||z.f78||typeof K21==='undefined'||typeof Bag21==='unde
  const ud={f78:1};S.build(M.stone,z.group,ud);
  /* heykel: dokusuz açık mermer + hafif kenar parlaması, tepeden insan silueti okunsun */
  if(HS.L.length){if(!F78.hm){let mp=null,nm=null;try{mp=pbr('sx_rock_face_0','diff');nm=pbr('sx_rock_face_0','nor');}catch(e){}
-  F78.hm=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,map:mp,normalMap:LOW?null:nm,roughness:.85,metalness:0,emissive:0x1c1a17,emissiveIntensity:.3});if(F78.hm.normalScale)F78.hm.normalScale.set(.6,.6);};HS.build(F78.hm,z.group,ud);}Wd.build(M.wood,z.group,ud);Cl.build(M.cloth,z.group,ud);Mt.build(M.metal,z.group,ud);Gl.build(M.glow,z.group,ud);
+  F78.hm=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,map:mp,normalMap:LOW?null:nm,roughness:.95,metalness:0,emissive:0x1c1a17,emissiveIntensity:.12});if(F78.hm.normalScale)F78.hm.normalScale.set(1,1);};HS.build(F78.hm,z.group,ud);}Wd.build(M.wood,z.group,ud);Cl.build(M.cloth,z.group,ud);Mt.build(M.metal,z.group,ud);Gl.build(M.glow,z.group,ud);
  wellGlow78(z);F78.tier=tr;}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{if(z&&z.kind==='town'){if(z.f78&&F78.tier!==f78Tier()){/* ilerleme değişti: yalnız yeniden kurulumda yeni mangallar */}build78(z);npcLines78(z);}}catch(e){console.warn('faz3',e);}return r;};}
 setTimeout(()=>{try{if(Z&&Z.kind==='town'){build78(Z);npcLines78(Z);}}catch(e){}},2500);

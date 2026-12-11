@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-355 fonksiyon sarılıyor, toplam 1280 sarmalayıcı.
+355 fonksiyon sarılıyor, toplam 1281 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -210,6 +210,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `layoutMobileHud10` | 87_portrait.js | 2 | 39_arena → 98_mobilyay |
 | `modalClose` | 16_fun.js | 2 | 68_katman → 127_odak |
 | `pick28` | 28_soz.js | 2 | 74_rivayet → 75_soz_j |
+| `nearestInter` | 08_events.js | 2 | 126_cila → 149_npccol |
 | `skPre` | 13_content.js | 2 | 159_efsmuc → 164_set6 |
 | `gemGive` | 15_big.js | 2 | 159_efsmuc → 159_efsmuc |
 | `mUpdate` | 07c_mastery.js | 1 | 13_content |
@@ -396,7 +397,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `drwPadOpen32` | 32_kumanda.js | 1 | 119_padmenu |
 | `saRing` | 26_action.js | 1 | 122_mesaj |
 | `cuText14` | 99zzzzzz_r3.js | 1 | 123_kure |
-| `nearestInter` | 08_events.js | 1 | 126_cila |
 | `padGet` | 11_pad.js | 1 | 131_odak |
 | `dev131set` | 131_odak.js | 1 | 131_odak |
 | `natDpr31` | 31_net.js | 1 | 132_netlik |

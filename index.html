@@ -3519,6 +3519,16 @@ html body.hud-mob #upq{top:calc(var(--t-st) + 6px)!important;bottom:auto!importa
 /* gece: yatay mobilde günlük minimap altından yetenek yayına taşıyordu: çekmece tuşunun soluna, üstte */
 @media (min-aspect-ratio:1/1){html body.hud-mob #lootlog{top:calc((var(--t-st) + var(--t-mt) + 24px)/.6)!important;right:calc((var(--t-sr) + var(--t-m) + var(--t-mm) + 48px)/.6)!important;max-height:calc(var(--t-mm)/.6 + 20px);overflow:hidden;justify-content:flex-end}}
 html body.cbt67 #upq.on{opacity:1!important}
+/* testçi 2: dünya etiketleri diyalog kutusunun üstünden geçmesin; upq neon yeşil yerine tasarım dilinde altın kenar, mobilde biraz küçük */
+#dlg.on{z-index:6}
+html body #upq{border-color:rgba(201,168,106,.55)!important;box-shadow:0 3px 12px rgba(0,0,0,.55)!important}
+html body.hud-mob #upq{zoom:.85}
+html body #msgs .msg{background:rgba(16,13,11,.72);border-radius:2px;padding:1px 8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html body.hud-mob #lootlog :is(.ll,.ll9){background:rgba(16,13,11,.66);border-radius:2px;padding:1px 6px!important;margin-bottom:1px}
+/* testçi 2: 640x290'da çanta sığmıyordu: arama ve cephanelik satırları kısa ekranda sıkı */
+@media (max-height:330px){html body #pBody .sr120{min-height:0!important;padding:2px 0!important;margin:0 0 3px!important}html body #pBody .sr120 input{height:24px!important;min-height:0!important;padding:2px 8px!important;font-size:10px!important}html body #pBody .arm15{min-height:0!important;padding:0!important;margin:0 0 3px!important}html body #pBody .arm15 :is(.btn,button){min-height:0!important;height:24px!important;padding:0 7px!important;font-size:10px!important}}
+@media (max-height:330px){html body #pBody .row.bt5{gap:3px!important}html body #pBody .row.bt5 .tab{min-height:0!important;height:24px!important;padding:0 7px!important;font-size:10px!important;margin:0!important}}
+@media (max-height:330px){html body #pBody button.ib14{min-height:0!important;height:28px!important;width:auto!important;min-width:30px!important;padding:0 6px!important}html body #pBody button.ib14 svg{width:14px;height:14px}}
 
 /* V7 mobil panel sığdırma: kısa yatay ekranda üst şerit, sekmeler, Cephanelik/arama sıkı; içerik hücreleri >=40 px.
    Panel zoom:.75 içinde ölçüler /var(--pz). PC düzenine dokunmaz (yalnız body.mob). */
@@ -19346,7 +19356,7 @@ float zn148(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(zh
 /* biyom duvarı 'rock': 12 yüzlü (düz gölgeli, altıgen prizma gibi) yerine, köşeleri hafif oynatılmış 20 yüzlü, küresel (yumuşak) normalli kaya; üçgen sayısı 36 -> 20 (önbellekli) */
 let ROCK148=null,DISC148=null;
 function rock148(){if(ROCK148)return ROCK148;const g=new THREE.IcosahedronGeometry(.8,1),p=g.attributes.position,n=g.attributes.normal,v=new THREE.Vector3();
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+(hash2(Math.round(v.x*40),Math.round(v.y*40),Math.round(v.z*40)+148)-.5)*.26;v.multiplyScalar(k);p.setXYZ(i,v.x,v.y,v.z);n.setXYZ(i,v.x,v.y,v.z);}
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+(hash2(Math.round(v.x*40),Math.round(v.y*40),Math.round(v.z*40)+148)-.5)*.26;v.multiplyScalar(k);const nx=v.x,ny=v.y,nz=v.z;if(v.y>.42)v.y=.42+(v.y-.42)*.25;if(v.y<-.5)v.y=-.5;p.setXYZ(i,v.x,v.y,v.z);n.setXYZ(i,nx*.6,ny>.42?ny*1.6:ny,nz*.6);}
 for(let i=0;i<n.count;i++){v.fromBufferAttribute(n,i).normalize();n.setXYZ(i,v.x,v.y,v.z);}
  return ROCK148=g;}
 function disc148(){return DISC148||(DISC148=new THREE.CircleGeometry(.5,28));}
@@ -24091,19 +24101,22 @@ function shell21(b,S,W,Cl,Gl,Mt,fadeS,fadeR,WB){WB=WB||S;const[x0,y0,x1,y1]=b.r;
   const pier=(a,c)=>{const[px,pz]=at((a+c)/2);bag.add(G21.box,px,H/2,pz,c-a,H,1,SC,0,K.phi,0);bag.add(G21.box,px,.32,pz,c-a+.06,.64,1.22,PC,0,K.phi,0);S.add(G21.box,px,.11,pz,c-a+.22,.22,1.48,dim21(PC,.85),0,K.phi,0);};
   pier(-.55,t0);pier(t1,K.L+.55);{const[px,pz]=at(K.L/2);bag.add(G21.box,px,H-.45,pz,t1-t0,.9,1,SC,0,K.phi,0);S.add(G21.box,px+K.nx*.85,.05,pz+K.nz*.85,t1-t0+.9,.1,1.5,PT,0,K.phi,0);}
   /* kapı çerçevesi, tente (renk kodu), saçak şeridi */
-  for(const t of [t0,t1]){const[px,pz]=at(t);W.box(px+K.nx*.05,1.65,pz+K.nz*.05,.3,3.3,.3,BC);}
-  {const[px,pz]=at(K.L/2);W.add(G21.box,px+K.nx*.05,3.35,pz+K.nz*.05,t1-t0+.5,.26,1.18,BC,0,K.phi,0);
+  /* güney (solan) kapı: lento + dikmeler duvarla birlikte solar; yoksa içeriden bakınca duvarsız havada koyu levha kalır */const FW=K.sz>0&&b._fD?b._fD:W;
+  for(const t of [t0,t1]){const[px,pz]=at(t);FW.box(px+K.nx*.05,1.65,pz+K.nz*.05,.3,3.3,.3,BC);}
+  {const[px,pz]=at(K.L/2);FW.add(G21.box,px+K.nx*.05,3.35,pz+K.nz*.05,t1-t0+.5,.26,1.18,BC,0,K.phi,0);
    addYX21(AW,G21.box,px+K.nx*.82,3.55,pz+K.nz*.82,t1-t0+1.2,.07,1.45,dim21(b.col,.55),.32,K.phi);
    AW.add(G21.box,px+K.nx*1.5,3.18,pz+K.nz*1.5,t1-t0+1.2,.38,.05,dim21(b.col,.5),0,K.phi,0);}
   /* sundurma direği: köşe yerinde kalır, çatı girişin üstünü örter */
-  const ox=K.sx>0?X1-.18:X0+.18,oz=K.sz>0?Z1-.18:Z0+.18;W.box(ox,H/2,oz,.4,H+.1,.4,BC);S.box(ox,.2,oz,.78,.4,.78,PC);
+  const ox=K.sx>0?X1-.18:X0+.18,oz=K.sz>0?Z1-.18:Z0+.18;FW.box(ox,H/2,oz,.4,H+.1,.4,BC);S.box(ox,.2,oz,.78,.4,.78,PC);
   /* tabela kolu + tabela (atlas), fener */
   const[sx2,sz2]=at(K.L+.15);W.add(G21.box,sx2+K.nx*.45,3.05,sz2+K.nz*.45,.95,.09,.09,BC,0,K.phi+Math.PI/2,0);
   b.sign={x:sx2+K.nx*.95,z:sz2+K.nz*.95,ry:K.phi};
   const[lx,lz]=at(.2);Mt.box(lx+K.nx*.65,2.45,lz+K.nz*.65,.24,.36,.24,0x2a2622);Gl.box(lx+K.nx*.65,2.45,lz+K.nz*.65,.15,.24,.15,0xffc070);b.lamp=[lx+K.nx*.65,2.45,lz+K.nz*.65];
   dEnd=K;}
  /* ahşap kirişler: tepe kuşağı + köşe dikmeleri (Mühürhane'de koyu taş) */
- W.box(cx,H+.08,Z0+.5,w+.3,.24,1.2,BC);W.box(X0+.5,H+.08,cz,1.2,.24,d+.3,BC);W.box(X1-.5,H+.08,cz,1.2,.24,d+.3,BC);fadeR.box(cx,H+.08,Z1-.5,w+.3,.24,1.2,BC);
+ /* tepe kuşağı pah köşesinde duvarla biter (yoksa pahlı köşede havada koyu levha kalır) */
+ const tb=(s,L0,L1)=>{const t=trim(s);return t?[t[0]-.15,t[1]+.15]:[L0-.15,L1+.15];};{const hx=tb('n',X0,X1),hw=tb('w',Z0,Z1),he=tb('e',Z0,Z1),hs=tb('s',X0,X1);
+ W.box((hx[0]+hx[1])/2,H+.08,Z0+.5,hx[1]-hx[0],.24,1.2,BC);W.box(X0+.5,H+.08,(hw[0]+hw[1])/2,1.2,.24,hw[1]-hw[0],BC);W.box(X1-.5,H+.08,(he[0]+he[1])/2,1.2,.24,he[1]-he[0],BC);fadeR.box((hs[0]+hs[1])/2,H+.08,Z1-.5,hs[1]-hs[0],.24,1.2,BC);}
  for(const[px,pz] of [[X0,Z0],[X1,Z0],[X0,Z1],[X1,Z1]]){if(K&&((px===X1)===(K.sx>0))&&((pz===Z1)===(K.sz>0)))continue;W.box(px+(px===X0?.08:-.08),H/2,pz+(pz===Z0?.08:-.08),.36,H+.1,.36,BC);}
  /* çatı: işleve göre renk/eğim; Talimhane düz dam + mazgal */
  const rc=RC21[b.id]||[mix21(ROOF21,b.col,.42),.62];const rcol=mix21(rc[0],b.col,.07);let rh=0;
@@ -29647,7 +29660,7 @@ function wellGlow78(z){if(typeof K21==='undefined'||!K21.cx)return;const cx=K21.
 function free78(z,x,y){try{return cellAt(z,Math.floor(x),Math.floor(y))===0;}catch(e){return false;}}
 function solid78(z,x0,y0,x1,y1){for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(let x=Math.floor(x0);x<=Math.floor(x1);x++)if(x>=0&&y>=0&&x<z.W&&y<z.H)z.grid[y*z.W+x]=1;}
 /* Emre 2026-12-11: heykel %30 büyük ve savaşçı pozunda: geniş duruş, sağ kolda havaya kaldırılmış kılıç, sol kolda kalkan, arkada pelerin. Tek Bag21. */
-function statue78(S,x,z,face){const c=Math.cos(face),s=Math.sin(face),K=1.3;const L=(dx,dz)=>[x+(dx*c+dz*s)*K,z+(-dx*s+dz*c)*K];const st=0xd2cbbd,dk=0x8a8478,lt=0xeae4d8;
+function statue78(S,x,z,face){const c=Math.cos(face),s=Math.sin(face),K=1.3;const L=(dx,dz)=>[x+(dx*c+dz*s)*K,z+(-dx*s+dz*c)*K];const st=0x968e82,dk=0x5e5850,lt=0xb4ac9e;
  const B=(dx,y,dz,w,h,d,col)=>{const p=L(dx,dz);S.box(p[0],y*K,p[1],w*K,h*K,d*K,col,face);};
  B(0,.35,0,1.7,.7,1.7,dk);B(0,.85,0,1.35,.3,1.35,st);B(0,1.02,0,1.1,.06,1.1,dk);
  /* geniş duruş: sol bacak öne, sağ bacak geriye açık */
@@ -29683,7 +29696,7 @@ function build78(z){if(!z||z.f78||typeof K21==='undefined'||typeof Bag21==='unde
  const ud={f78:1};S.build(M.stone,z.group,ud);
  /* heykel: dokusuz açık mermer + hafif kenar parlaması, tepeden insan silueti okunsun */
  if(HS.L.length){if(!F78.hm){let mp=null,nm=null;try{mp=pbr('sx_rock_face_0','diff');nm=pbr('sx_rock_face_0','nor');}catch(e){}
-  F78.hm=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,map:mp,normalMap:LOW?null:nm,roughness:.85,metalness:0,emissive:0x1c1a17,emissiveIntensity:.3});if(F78.hm.normalScale)F78.hm.normalScale.set(.6,.6);};HS.build(F78.hm,z.group,ud);}Wd.build(M.wood,z.group,ud);Cl.build(M.cloth,z.group,ud);Mt.build(M.metal,z.group,ud);Gl.build(M.glow,z.group,ud);
+  F78.hm=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,map:mp,normalMap:LOW?null:nm,roughness:.95,metalness:0,emissive:0x1c1a17,emissiveIntensity:.12});if(F78.hm.normalScale)F78.hm.normalScale.set(1,1);};HS.build(F78.hm,z.group,ud);}Wd.build(M.wood,z.group,ud);Cl.build(M.cloth,z.group,ud);Mt.build(M.metal,z.group,ud);Gl.build(M.glow,z.group,ud);
  wellGlow78(z);F78.tier=tr;}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{if(z&&z.kind==='town'){if(z.f78&&F78.tier!==f78Tier()){/* ilerleme değişti: yalnız yeniden kurulumda yeni mangallar */}build78(z);npcLines78(z);}}catch(e){console.warn('faz3',e);}return r;};}
 setTimeout(()=>{try{if(Z&&Z.kind==='town'){build78(Z);npcLines78(Z);}}catch(e){}},2500);
@@ -34112,7 +34125,7 @@ XTICK.push(()=>{try{if(!P||!P.rig||!P.rig.root)return;if(!AU149.s){const m=new T
  b.setAttribute('aria-label','Ana menü');b.title='Ana menü';
  b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h5v-5.5h3V20h5V9.5"/></svg>';
  b.onclick=()=>{try{save();closePanel();MODE='title';$('#hud').classList.add('hide');showTitle();showSlots();}catch(e){}};c.parentNode.insertBefore(b,c);
- const st=document.createElement('style');st.textContent='#pHome149{order:3;display:none;padding:0 8px;line-height:0;margin-right:4px}#pHome149.on+#pClose{margin-left:6px!important}#pHome149.on{display:inline-flex!important;align-items:center;justify-content:center}html body.mob #panel #pHome149{min-height:calc(30px/var(--pz,1))!important;min-width:calc(34px/var(--pz,1))!important}';document.head.appendChild(st);
+ const st=document.createElement('style');st.textContent='#pHome149{order:3;display:none;padding:0 8px;line-height:0;margin-right:4px}#pHome149.on+#pClose{margin-left:10px!important}#pHome149.on{display:inline-flex!important;align-items:center;justify-content:center}html body.mob #panel #pHome149{min-height:calc(30px/var(--pz,1))!important;min-width:calc(34px/var(--pz,1))!important}';document.head.appendChild(st);
  const up=()=>b.classList.toggle('on',PANEL==='set');{const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);up();return r;};}
  {const _c=closePanel;closePanel=function(){const r=_c.apply(this,arguments);up();return r;};}XTICK.push(up);})();
 /* Emre 2026-12-10: hasar flaşı #lowhp'yi doğrudan .9 yapıyor, setS önbelleği '0' sandığı için can dolunca kızıllık kalıyordu: önbellekle uyuşmazsa söndür */
@@ -34154,6 +34167,8 @@ function tpArrive149(col){try{const x=P.x,z=P.z,C=new THREE.Color(col),c=[C.r,C.
 for(const fn of['goTown','returnToDungeon']){const _f=window[fn];if(typeof _f!=='function')continue;window[fn]=function(){const from=Z,col=fn==='goTown'?0x3fe0cc:0xffa040;
   try{if(TP149.beam){TP149.beam.visible=false;TP149.beam=null;}TP149.t=0;flashFx(P.x,1.1,P.z,0xffffff,2,.25);tpSnd149('go');}catch(e){}
   const r=_f.apply(this,arguments);if(Z!==from)setTimeout(()=>tpArrive149(col),60);return r;};}
+/* gece testi: kasabada dönüş portalının yanında ctx kafesi seçiyordu → açık dönüş portalı öncelikli */
+{const _ni149=nearestInter;nearestInter=function(){const b=_ni149.apply(this,arguments);try{if(Z&&typeof TOWN!=='undefined'&&Z===TOWN&&TOWN.back&&!TOWN.back.hidden&&b!==TOWN.back&&P&&!P.dead&&dist(TOWN.back.x,TOWN.back.z,P.x,P.z)<TOWN.back.r+.4)return TOWN.back;}catch(e){}return b;};}
 
 /* ===== x150 · V7-12 karakter yaratma: tek sabit kamera (tam boy, hafif 3/4), serbest alana göre ortalanır; ekran kapanınca önizleme rig'i serbest ===== */
 window.CR150=1;/* 81_hud ve fix26 eski kamera ayarlarını bu bayrakla bırakır */
@@ -34698,6 +34713,11 @@ if(typeof EN12D!=='undefined'){const U161={
  'Kan Hücumu':'Blood Charge','Katliam Hırsı':'Slaughter Greed','Kül Avatarı':'Ash Avatar','Kül Bilgeliği':'Ash Wisdom','Kül Tanrısı':'Ash God','Kül Yağmuru':'Ash Rain','Kıvılcım Çakmağı':'Spark Flint',
  'Kızıl Bıçak Fırtınası':'Crimson Blade Storm','Patlayıcı Cephane':'Explosive Ammo','Ruh Kalkanı':'Spirit Shield','Rüzgâr Dansı':'Wind Dance','Savaş Narası':'War Cry','Sharp Nişan':'Sharp Aim',
  'Venomous Bıçak':'Venomous Blade','Wide Rün':'Wide Rune','Yoğun Rün':'Dense Rune','Yüce Form':'Exalted Form','Zaman Bükücü':'Time Bender','Zaman Kırığı':'Time Shard','Çürüme':'Rot',
+ 'Yeni Derinlik Rekoru':'New Depth Record','▲ Daha iyi eşya':'▲ Better item','Daha iyi eşya':'Better item','Daha iyi eşya yok':'No better items','Dokun':'Tap',
+ '⛨ Daha iyi eşya otomatik kuşanıldı':'⛨ Better item auto-equipped','Tüm menü':'All menus','Pasif ağaç':'Passive tree','Kuyudaki kafesle ilk bölgeye,':'Take the well cage down to the first region,',"'ne in.":'.',
+ 'meydanın güneyinde seni bekliyor · mor ışık':'awaits you south of the square · purple light','Kâhin Sigrun':'Seer Sigrun','Hoş geldin':'Welcome',
+ 'Kör Ozan İlyas':'Blind Bard Ilyas','Sur Komutanı Barlas':'Wall Commander Barlas','Yaralı İzci Mira':'Wounded Scout Mira','Sur Nöbeti':'Wall Watch','Kervan Kapısı':'Caravan Gate','Külün On Mührü':'Ten Seals of Ash',
+ 'Oduncu Kerrick':'Woodcutter Kerrick','Odun deposu':'Woodpile','Fener Bekçisi Mord':'Lantern Keeper Mord','Sokak Çocuğu Tavşan':'Street Kid Rabbit','Gece Aynası':'Night Mirror','Kalıcı güç · emanetler':'Permanent power · relics','Oyun sonu · haftanın patronu':'Endgame · boss of the week',
  'Kor Yürek':'Ember Heart','Keskin Nişan':'Sharp Aim','Zehirli Bıçak':'Venomous Blade','Geniş Rün':'Wide Rune','Yağmur':'Rain','Lanet Sunağı':'Cursed Altar','Öfke Avatarı':'Rage Avatar','Ölüler Ordusu':'Army of the Dead','İkinci Yaşam':'Second Life','İnfaz':'Execute',
  'İlah 1 · Işık Mızrakları':'Divine 1 · Spears of Light','İlah 2 · Kutsal Zemin':'Divine 2 · Holy Ground','İlah 3 · Gök Gürültüsü':'Divine 3 · Thunder','İlah 4 · Melek Kanatları':'Divine 4 · Angel Wings',
  'İlah 5 · Yıldız Yağmuru':'Divine 5 · Starfall','İlah 6 · Zaman Efendisi':'Divine 6 · Lord of Time','İlah 7 · Kara Delik':'Divine 7 · Black Hole','İlah 8 · Tanrının Eli':'Divine 8 · Hand of God','İlah 9 · KIYAMET':'Divine 9 · APOCALYPSE',
@@ -34737,7 +34757,7 @@ if(typeof EN12D!=='undefined'){const U161={
  'Öldürdüğün her düşmandan 2 düşmana kor zinciri sıçrar.':'Every enemy you kill chains embers to 2 more enemies.',
  '· Gragul, Yarım Ruh ödüllü · 90 sn içinde tam ödül':'· Gragul, Half-Soul bounty · full reward within 90 s'};
  for(const k in U161)if(!EN12D.ui[k])EN12D.ui[k]=U161[k];
- try{EN12D.rx.push([/^Sv (\d+)'[dt][ae] açılır$/,'Unlocks at Lv $1'],[/^(.+) · (\d+)\. kat$/,'$1 · Floor $2'],[/^Sır (\d+)\/(\d+)$/,'Secret $1/$2'],[/^Düşman hasarı \+%(\d+)$/,'Enemy damage +$1%'],[/^· (.+) ödüllü · (\d+) sn içinde tam ödül$/,'· $1 bounty · full reward within $2 s'],[/^Dokun: kalıcı \+(\d+) (\w+)$/,'Touch: permanent +$1 $2']);}catch(e){}}
+ try{EN12D.rx.push([/^Sv (\d+)'[dt][ae] açılır$/,'Unlocks at Lv $1'],[/^(.+) · (\d+)\. kat$/,'$1 · Floor $2'],[/^Sır (\d+)\/(\d+)$/,'Secret $1/$2'],[/^Düşman (hasarı|canı|hızı) \+%(\d+)$/,(m,a,b)=>'Enemy '+({hasarı:'damage',canı:'life',hızı:'speed'})[a]+' +'+b+'%'],[/^▲ (\d+) eşya kuşanıldı$/,'▲ $1 items equipped'],[/^(\d+) DP · (.+) · Mahzen (\d+) · Kademe (\w+)$/,'$1 DP · $2 · Crypt $3 · Tier $4'],[/^· (.+) ödüllü · (\d+) sn içinde tam ödül$/,'· $1 bounty · full reward within $2 s'],[/^Dokun: kalıcı \+(\d+) (\w+)$/,'Touch: permanent +$1 $2']);}catch(e){}}
 
 /* 162 · dünya etiketleri: ekran kenarında kesilmesin, birbirinin üstüne binmesin (testçi gece #10).
    Sarmalayıcı transform'a dokunmaz; yalnız margin ile kaydırır. Genişlik metin değişince ölçülür, iş 3 karede bir yapılır. */
