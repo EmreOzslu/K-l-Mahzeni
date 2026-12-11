@@ -7,7 +7,7 @@
    6) Düşman–taş: düşmanlar duvara biraz daha geniş yarıçapla çarpar (görsel taşın içine gömülmez); içine düşmüşse en yakın boş noktaya kayarak çıkar.
    60 FPS: tüm yapı açılışta bir kez kurulur; kare başına 2 malzeme opaklığı yazılır. */
 Object.assign(T76D,{
- statue:['37. Singvar','The 37th Singvar'],statued:['Kuyuya ilk inen. Dönen olmadı.','First to descend. None returned.'],
+ statue:['37 Singvar','The 37th Singvar'],statued:['Kuyuya ilk inen. Dönen olmadı.','First to descend. None returned.'],
  council:['Konsey Sarayı','Council Palace'],kap:['Kapakçılar Üssü','Lidkeepers Camp'],kapd:['Kuyunun kapağını onlar bekler','They guard the lid of the well']});
 const F78={glow:[],t:0,built:null,tier:-1};
 function f78Tier(){const f=(P&&P.maxFloor)||0;return f>=35?3:f>=25?2:f>=10?1:0;}
@@ -21,18 +21,26 @@ function wellGlow78(z){if(typeof K21==='undefined'||!K21.cx)return;const cx=K21.
 /* ---------- 2–4) yapılar ---------- */
 function free78(z,x,y){try{return cellAt(z,Math.floor(x),Math.floor(y))===0;}catch(e){return false;}}
 function solid78(z,x0,y0,x1,y1){for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(let x=Math.floor(x0);x<=Math.floor(x1);x++)if(x>=0&&y>=0&&x<z.W&&y<z.H)z.grid[y*z.W+x]=1;}
-function statue78(S,x,z,face){const c=Math.cos(face),s=Math.sin(face);const L=(dx,dz)=>[x+dx*c+dz*s,z-dx*s+dz*c];const st=0x8e8a84,dk=0x6a665f;
- S.box(x,.35,z,1.7,.7,1.7,dk,face);S.box(x,.85,z,1.3,.3,1.3,st,face);
- let p=L(-.18,0);S.box(p[0],1.55,p[1],.2,1.1,.24,st,face);p=L(.18,0);S.box(p[0],1.55,p[1],.2,1.1,.24,st,face);
- S.box(x,2.45,z,.66,.85,.36,st,face);p=L(0,-.2);S.box(p[0],2.2,p[1],.8,1.5,.08,dk,face);
- S.cyl(x,3.05,z,.14,.18,st);S.box(x,3.3,z,.3,.34,.3,st,face);
- p=L(-.42,.18);S.box(p[0],2.5,p[1],.16,.7,.16,st,face);p=L(.42,.18);S.box(p[0],2.5,p[1],.16,.7,.16,st,face);
- p=L(0,.42);S.box(p[0],1.75,p[1],.1,1.5,.05,0xa8a49c,face);S.box(p[0],2.2,p[1],.5,.08,.1,st,face);S.box(p[0],2.36,p[1],.12,.22,.12,st,face);}
+/* Emre 2026-12-11: heykel %30 büyük ve savaşçı pozunda: geniş duruş, sağ kolda havaya kaldırılmış kılıç, sol kolda kalkan, arkada pelerin. Tek Bag21. */
+function statue78(S,x,z,face){const c=Math.cos(face),s=Math.sin(face),K=1.3;const L=(dx,dz)=>[x+(dx*c+dz*s)*K,z+(-dx*s+dz*c)*K];const st=0xd2cbbd,dk=0x8a8478,lt=0xeae4d8;
+ const B=(dx,y,dz,w,h,d,col)=>{const p=L(dx,dz);S.box(p[0],y*K,p[1],w*K,h*K,d*K,col,face);};
+ B(0,.35,0,1.7,.7,1.7,dk);B(0,.85,0,1.35,.3,1.35,st);B(0,1.02,0,1.1,.06,1.1,dk);
+ /* geniş duruş: sol bacak öne, sağ bacak geriye açık */
+ B(-.26,1.5,.16,.22,1.0,.26,st);B(.27,1.5,-.14,.22,1.0,.26,st);B(-.26,1.08,.24,.26,.16,.4,dk);B(.27,1.08,-.06,.26,.16,.4,dk);
+ B(0,2.08,0,.62,.26,.4,dk);/* kemer */B(0,2.55,0,.72,.8,.42,st);/* gövde */B(0,2.92,0,.9,.18,.48,st);/* omuz */
+ B(0,2.3,-.24,.86,1.5,.07,dk);/* pelerin */B(0,3.12,0,.2,.14,.2,st);B(0,3.36,0,.32,.36,.32,st);B(0,3.62,0,.36,.1,.36,dk);/* boyun, baş, miğfer */
+ /* sağ kol yukarı, kılıç havada */B(.5,3.15,0,.17,.62,.17,st);B(.5,3.55,0,.15,.3,.15,st);B(.5,3.72,0,.5,.07,.12,st);B(.5,4.55,0,.09,1.55,.05,lt);B(.5,5.36,0,.05,.1,.04,lt);
+ /* sol kol önde, kalkan */B(-.48,2.65,.14,.16,.58,.16,st);B(-.56,2.55,.34,.62,.78,.08,dk);B(-.56,2.55,.39,.18,.18,.06,lt);}
 function build78(z){if(!z||z.f78||typeof K21==='undefined'||typeof Bag21==='undefined'||typeof mats21!=='function')return;z.f78=1;const M=mats21();
  const S=new Bag21(),Wd=new Bag21(),Cl=new Bag21(),Mt=new Bag21(),Gl=new Bag21();
  /* heykel: kuyunun batısı, kuyuya bakar */
- let sx=K21.cx-6.2,sz=K21.cz;for(let k=0;k<6&&!(free78(z,sx,sz)&&free78(z,sx-.8,sz)&&free78(z,sx+.8,sz));k++)sx+=.6;
- if(free78(z,sx,sz)){statue78(S,sx,sz,Math.PI/2);solid78(z,sx-.8,sz-.8,sx+.8,sz+.8);z.labels.push({x:sx,y:3.9,z:sz,t:T76('statue'),sub:T76('statued')});}
+ let sx=K21.cx-(K21.hole||2.2)-6.2,sz=K21.cz;const HS=new Bag21();for(let k=0;k<6&&!(free78(z,sx,sz)&&free78(z,sx-.8,sz)&&free78(z,sx+.8,sz));k++)sx+=.6;
+ if(free78(z,sx,sz)){statue78(HS,sx,sz,Math.PI/2);solid78(z,sx-1,sz-1,sx+1,sz+1);
+  /* heykel = Dünya Kademesi: ayrı sunak etiketi kalkar, etkileşim heykelde */
+  z.labels=z.labels.filter(l=>!/^(Dünya Kademesi|World Tier)$/.test(l.t||''));
+  const ti=z.inter.find(i=>i.kind==='tier');if(ti){ti.x=sx+1.25;ti.z=sz;ti.r=2.2;ti.label=T76('statue')+' · '+(typeof t27==='function'?t27('Dünya Kademesi','World Tier'):'Dünya Kademesi');}
+  else z.inter.push({kind:'tier',x:sx+1.25,z:sz,r:2.2,label:T76('statue'),act:()=>openNpc('tier')});
+  z.labels.push({x:sx,y:7.3,z:sz,t:T76('statue'),sub:(typeof t27==='function'?t27('Dünya Kademesi','World Tier'):'Dünya Kademesi')+' · '+T76('statued')});}
  /* konsey sarayı cephesi (kuzey, arka plan) */
  const px=23,pz=-4.5;S.box(px,.6,pz+2.2,20,1.2,2.6,0x5a554e);S.box(px,1.3,pz+1.4,18,.3,1.2,0x6a655e);S.box(px,4.6,pz,18,8.4,3,0x4e4a44);
  for(let i=0;i<8;i++){const x=px-7.7+i*2.2;S.cyl(x,4.2,pz+1.75,.32,6.8,0x7a756d);S.box(x,7.75,pz+1.75,.8,.3,.8,0x6a655e);}
@@ -47,7 +55,9 @@ function build78(z){if(!z||z.f78||typeof K21==='undefined'||typeof Bag21==='unde
  /* mangallar (ilerleme) */
  const tr=f78Tier(),nb=tr>=2?8:tr>=1?4:0;for(let i=0;i<nb;i++){const a=i/nb*Math.PI*2+Math.PI/8,x=K21.cx+Math.cos(a)*4.4,y=K21.cz+Math.sin(a)*4.4;if(!free78(z,x,y))continue;
   Mt.cyl(x,.45,y,.08,.9,0x3a3632);Mt.add(new THREE.CylinderGeometry(.32,.18,.22,8),x,.98,y,1,1,1,0x4a4540,0,0,0);Gl.add(new THREE.SphereGeometry(.2,8,6),x,1.1,y,1,.6,1,0xc8803a,0,0,0);}
- const ud={f78:1};S.build(M.stone,z.group,ud);Wd.build(M.wood,z.group,ud);Cl.build(M.cloth,z.group,ud);Mt.build(M.metal,z.group,ud);Gl.build(M.glow,z.group,ud);
+ const ud={f78:1};S.build(M.stone,z.group,ud);
+ /* heykel: dokusuz açık mermer + hafif kenar parlaması, tepeden insan silueti okunsun */
+ if(HS.L.length){if(!F78.hm)F78.hm=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.62,metalness:.05,emissive:0x2a2620,emissiveIntensity:.35});HS.build(F78.hm,z.group,ud);}Wd.build(M.wood,z.group,ud);Cl.build(M.cloth,z.group,ud);Mt.build(M.metal,z.group,ud);Gl.build(M.glow,z.group,ud);
  wellGlow78(z);F78.tier=tr;}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{if(z&&z.kind==='town'){if(z.f78&&F78.tier!==f78Tier()){/* ilerleme değişti: yalnız yeniden kurulumda yeni mangallar */}build78(z);npcLines78(z);}}catch(e){console.warn('faz3',e);}return r;};}
 setTimeout(()=>{try{if(Z&&Z.kind==='town'){build78(Z);npcLines78(Z);}}catch(e){}},2500);

@@ -302,7 +302,7 @@
 | `x/75_soz_j.js` | 75 · TEK meslek süzgeci | 0 |
 | `x/76_faz1.js` | x76 · FAZ 1 · Sanat dili ve temizlik | 9 |
 | `x/77_faz2.js` | x77 · FAZ 2 · HUD, panel, mobil kontroller | 10 |
-| `x/78_faz3.js` | x78 · FAZ 3 · Kasaba ve dünya | 8 |
+| `x/78_faz3.js` | x78 · FAZ 3 · Kasaba ve dünya | 9 |
 | `x/79_faz4.js` | x79 · FAZ 4 · Karakter ilerlemesi, yay, patron aksesuarları | 7 |
 | `x/80_faz5.js` | x80 · FAZ 5 · Kefaret Kuyusu, 37. Singvar, Kül İvmesi, Kül Kasası, paylaşım kartı | 9 |
 | `x/81_hud.js` | x81 · HUD · Emre'nin "mobil yatay/dikey HUD" tasarımına göre düzen | 3 |
@@ -364,3 +364,5 @@
 | `x/154_isik.js` | x154 · Hacimsel ışık ve toz (V1-16) | 7 |
 | `x/155_yuva.js` | x155 · Beceri destek yuvası (V2-04): Sv1-19:2 · 20-39:3 · 40-59:4 · 60+:5; tek kaynak supN155 | 1 |
 | `x/156_mucevher.js` | x156 · Mücevher yuvaları (V2-06): tavan 3, doğal yuva, sök, kayıt göçü | 2 |
+| `x/157_kuyu3.js` | x157 · Kuyu 3 · zindan girişi kalite denemesi: kuyunun taşı ve demiri kendi PBR malzemesine geçer (normal haritalı kesme taş + paslı demir), çevresine CC0 Poly Haven donatısı (sandık, fıçı, kova, alet) | 6 |
+| `x/158_tierikon.js` | x158 · Dünya Kademesi ikonografisi (Emre 2026-12-11) | 3 |

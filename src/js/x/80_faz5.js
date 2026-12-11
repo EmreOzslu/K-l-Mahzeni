@@ -9,7 +9,7 @@
    60 FPS: hepsi olay tabanlı; kare başına iş yok (patron pencereleri 4 Hz). */
 Object.assign(T76D,{
  kef:['Kefaret Kuyusu','Well of Atonement'],old:['Eski Kuyu','Old Well'],
- sv:['37. Singvar','The 37th Singvar'],svd:['Kuyuya ilk inen. Seni bekliyordu.','The first to descend. He was waiting for you.'],
+ sv:['37 Singvar','The 37th Singvar'],svd:['Kuyuya ilk inen. Seni bekliyordu.','The first to descend. He was waiting for you.'],
  brk:['Kırılma penceresi','Break window'],brkd:['Zırhı çatladı · şimdi vur','His armour cracked · strike now'],
  col:['Çöküş','Collapse'],cold:['Diz çöktü · son pencere','He kneels · last window'],
  choice:['Singvar düştü. Zincir hâlâ kuyuya bağlı.','Singvar has fallen. The chain is still bound to the well.'],
