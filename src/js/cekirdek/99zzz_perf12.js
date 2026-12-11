@@ -48,15 +48,17 @@ function instDecor12(z){if(!z||!z.group||z===TOWN)return;z.group.updateMatrixWor
 /* kumaş/sancak dokusu her prop için yeniden üretiliyordu (her katta ~15 yeni doku + 64×128 fbm döngüsü): renk başına 8 desenle önbellek */
 const CLOTH12=new Map();{const _ct=clothTex;clothTex=function(col,emb){const k=col+'|'+((emb|0)%8);let t=CLOTH12.get(k);if(!t){t=_ct.call(this,col,(emb|0)%8);t.userData=Object.assign(t.userData||{},{cache12:1});CLOTH12.set(k,t);}return t;};}
 /* WebGL hasar sayıları: mevcut tüm süzgeç/biçim sarmalayıcıları aynen çalışır; en dışta DOM öğesi gizlenir, aynı yörüngeyi sprite izler (Ayarlar → "Hasar sayıları: WebGL") */
-const DN12={pool:[],act:[]};
-function dnSprite12(){let s=DN12.pool.pop();if(s)return s;const c=document.createElement('canvas');c.width=128;c.height=48;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.userData={cache12:1};
- const m=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false});s=new THREE.Sprite(m);s.renderOrder=999;s.userData.c=c;return s;}
+const DN12={pool:[],wpool:[],act:[]};
+function dnSprite12(wd){let s=(wd?DN12.wpool:DN12.pool).pop();if(s)return s;const c=document.createElement('canvas');c.width=wd?256:128;c.height=48;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.userData={cache12:1};
+ const m=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false});s=new THREE.Sprite(m);s.renderOrder=999;s.userData.c=c;s.userData.wd=!!wd;return s;}
 {const _dn=dmgNum;dmgNum=function(){const n0=DNS.length,last=DNS[n0-1];const r=_dn.apply(this,arguments);try{{const o0=DNS[DNS.length-1];if(o0&&o0!==last&&o0.el&&typeof LANG12!=='undefined'&&LANG12==='en'&&/^\d{4,}$/.test(o0.el.textContent))o0.el.textContent=o0.el.textContent.replace(/\B(?=(\d{3})+(?!\d))/g,',');}if(SET.dnGL12===false)return r;const o=DNS[DNS.length-1];if(!o||o===last||!o.el)return r;
   const el=o.el,txt=el.textContent,col=el.style.color||'#fff',fs=parseFloat(el.style.fontSize)||15;el.style.visibility='hidden';
-  const s=dnSprite12(),c=s.userData.c,x=c.getContext('2d');x.clearRect(0,0,128,48);x.font=`900 ${Math.round(fs*1.9)}px Cinzel,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.85)';x.strokeText(txt,64,25);x.fillStyle=col;x.fillText(txt,64,25);
-  s.material.map.needsUpdate=true;s.material.opacity=1;const k=fs/15;s.scale.set(1.5*k,.56*k,1);scene.add(s);DN12.act.push({s,o});}catch(e){}return r;};}
-XTICK.push(dt=>{const A=DN12.act;for(let i=A.length-1;i>=0;i--){const a=A[i],n=a.o;const gone=!n.el.isConnected||n.t>1.2;if(gone){scene.remove(a.s);DN12.pool.push(a.s);A.splice(i,1);continue;}
+  /* uzun yazı (KİBİR CEZASI vb.) 128 px tuvale sığmayıp iki yandan kesiliyordu: ölç, gerekirse 256 px tuval, o da yetmezse yazıyı küçült */
+  let fp=Math.round(fs*1.9);const mx=DN12.mx||(DN12.mx=document.createElement('canvas').getContext('2d'));mx.font=`900 ${fp}px Cinzel,Georgia,serif`;let tw=mx.measureText(txt).width+8;const wd=tw>128,W=wd?256:128;if(tw>W)fp=Math.max(10,Math.floor(fp*W/tw));
+  const s=dnSprite12(wd),c=s.userData.c,x=c.getContext('2d');x.clearRect(0,0,W,48);x.font=`900 ${fp}px Cinzel,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.85)';x.strokeText(txt,W/2,25);x.fillStyle=col;x.fillText(txt,W/2,25);
+  s.material.map.needsUpdate=true;s.material.opacity=1;const k=fs/15;s.scale.set(1.5*k*(wd?2:1),.56*k,1);s.userData.b=s.scale.x;s.userData.by=s.scale.y;scene.add(s);DN12.act.push({s,o});}catch(e){}return r;};}
+XTICK.push(dt=>{const A=DN12.act;for(let i=A.length-1;i>=0;i--){const a=A[i],n=a.o;const gone=!n.el.isConnected||n.t>1.2;if(gone){scene.remove(a.s);(a.s.userData.wd?DN12.wpool:DN12.pool).push(a.s);A.splice(i,1);continue;}
  a.s.position.set(n.x+n.vx*n.t,n.y+n.t*3.2-n.t*n.t*3.4+(typeof gY10==='function'?gY10(n.x,n.z):0),n.z+(n.vz||0)*n.t);const sc=n.crit?(n.t<.12?1.8-n.t*6.6:1):(n.t<.08?1.3:1);a.s.material.opacity=Math.max(0,1-Math.max(0,n.t-.55)/.5);
- if(!a.s.userData.b)a.s.userData.b=a.s.scale.x;a.s.scale.set(a.s.userData.b*sc,a.s.userData.b*sc*.375,1);}});
+ a.s.scale.set(a.s.userData.b*sc,a.s.userData.by*sc,1);}});
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Hasar sayıları <button class="btn sm" data-dn12="1">${SET.dnGL12===false?'DOM':'WebGL'}</button></div></div>`;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dn12]');if(!b)return;SET.dnGL12=SET.dnGL12===false;saveSet();b.textContent=SET.dnGL12===false?'DOM':'WebGL';});
