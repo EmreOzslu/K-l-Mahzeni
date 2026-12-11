@@ -60,9 +60,11 @@ API ile (ücretli Meshy planı; `api.meshy.ai` ve `assets.meshy.ai` ağ izni + a
 ```
 python3 tools/meshy.py uret sovalye --resim konsept.png     # resimden 3D + PBR → qa_out/meshy/sovalye_ham.glb
 python3 tools/meshy.py rig <görev_id>                         # otomatik rig + yürü/koş klipleri
-python3 tools/meshy.py anim <rig_görev_id> <eylem_id>        # kütüphaneden ek klip
+python3 tools/meshy.py kutuphane --ara attack                  # klip kimlikleri
+python3 tools/meshy.py anim <rig_görev_id> 12,34,56           # kütüphaneden klipler (tek dosyada)
 ```
-API alan adları bu ortamdan doğrulanamadı (belge sitesi engelli). İlk çağrıda ham yanıt yazdırılır; `EP` tablosu tek yerden düzeltilir.
+API alanları docs.meshy.ai ile doğrulandı (2026-12-11). **API ücretsiz planda çalışmaz (402)**; ücretsiz planda web arayüzünden üretip GLB'yi indirmek yeterli.
+`python3 tools/meshy.py kutuphane --ara slash` animasyon kütüphanesindeki `action_id`'leri listeler.
 
 ## 5 · Bütçe ve oyuna bağlama (onaydan sonra)
 - **Kahraman bütçesi:** ≤ 15 000 üçgen, 1 malzeme ya da 1 atlas, doku 1024 webp (renk, normal, metal/pürüzlülük). GLB ≤ 1,5 MB (kliplerle ≤ 3 MB).
