@@ -1,146 +1,68 @@
-<div align="center">
+<p align="right"><strong>English</strong> · <a href="README.tr.md">Türkçe</a></p>
 
-<img src="docs/readme/hero_afis.jpg" alt="Kül Mahzeni · Kül Yağmurları Sezon 1" width="100%">
+<h1 align="center">Kül Mahzeni</h1>
 
-<br><br>
+<p align="center"><img src="docs/readme/hero_afis.jpg" width="100%" alt="Kül Mahzeni · Ashfall, Season 1 key art"></p>
 
-<p>
-  <a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="docs/readme/cta_oyna.png" alt="Tarayıcıda Oyna" height="58"></a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk"><img src="docs/readme/cta_apk.png" alt="Android APK İndir" height="58"></a>
-  &nbsp;&nbsp;
-  <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/"><img src="docs/readme/cta_atolye.png" alt="Varlık Atölyesi" height="58"></a>
-</p>
-
-<p>
-  <sub>
-    <b>Kapalı Beta 1 · Derinliğin Bedeli</b>
-    &nbsp;·&nbsp; Sezon 1: Kül Yağmurları
-    &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm Notları</a>
-    &nbsp;·&nbsp; <a href="docs/doku_paketi/KULLANIM_REHBERI.md">Doku Paketi</a>
-    &nbsp;·&nbsp; <a href="docs/tasarim/k_l_mahzeni_tasar_m_sistemi.md">Tasarım Sistemi</a>
-  </sub>
-</p>
-
-</div>
-
-<p align="center"><img src="docs/readme/ayirici.svg" alt="" width="100%"></p>
-
-## Kül Kuyusu'na İn. Derinleş ya da Çık.
-
-Kül Denizi'nden gemiyle gelen bir yabancısın. Otuz yıl önce su arayan bir sondaj ekibinin boşluğa deldiği **Kül Kuyusu**, gökyüzüne dinmeyen kül yağmurlarını, yeryüzüne ise soğuk yanan kadim eserleri taşıdı. Kül Kalesi'nin ortasındaki demir kafes asansörle mahzene iniyorsun: her beş katta yeni bir diyar açılır, her inişte kese büyür ama aşağısı sertleşir.
+<p align="center"><strong>Closed Beta 1 · The Price of Depth</strong><br>
+<sub>Ashfall · Season 1</sub></p>
 
 <p align="center">
-  <img src="docs/readme/dunya_ve_patronlar.jpg" alt="Kül Kuyusu Tarihçesi ve Beş Bölüm Patronu" width="100%">
+  <a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a>
 </p>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <b>Tok ve Okunaklı Dövüş</b><br>
-      <sub><b>Kusursuz Kaçış</b> zamanı yavaşlatıp bir sonraki darbeyi ikiye katlar. Elit ve patronların <b>Sersemletme Çubuğu</b> dolduğunda dengeleri kırılır; anlık parlayan <b>Zayıf Nokta</b> vuruşları üç kat hasar verir, ağır itişler düşmanları duvarlara çarpar. Hasar almadan kurulan zincirler <b>D → SSS Stil Rütbesi</b> ile ganimeti artırır.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <b>Riskini Sen Seç</b><br>
-      <sub>İnişe <b>Konsey Senedi</b> ya da <b>Kapakçı Mührü</b> bağla; ödül çarpanını büyütürken mahzenin kurallarını sertleştir. Otuz yıl boyunca yalnızca efsanevi savaşçı <b>Otuz Yedi Sigvald</b> 37. mahzenden sağ dönebildi — onun bıraktığı izleri 250 kat boyunca sür.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <b>Yaşayan Kül Kalesi</b><br>
-      <sub>Kuyunun çevresine kurulmuş kalede <b>71 sakinin</b> evi, mesleği, günlük vardiyası ve sırrı vardır. 24 gerçek dakikalık gün döngüsünde sabah kafes iner, öğlen eser tartılır, akşam handa söylentiler döner. <b>Demirhane</b>, <b>Simyahane</b>, <b>Mühürhane</b> ve <b>Çarşı</b>'da teçhizatını işle.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <b>Birlikte ya da Karşı Karşıya</b><br>
-      <sub><b>5 haneli oda koduyla</b> kurulumsuz 4 kişilik çevrimiçi parti kur, devasa çok kısımlı patron mahzenlerine birlikte in veya <b>Kül Arenası</b>'nda PvP düellolarına çık. İsteğe bağlı bulut hesabıyla kayıtların tarayıcı, Android ve iPad arasında taşınır.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> · <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Asset Workshop</a> · <a href="docs/oto/CHANGELOG.md">Patch notes</a></p>
 
-<p align="center"><img src="docs/readme/ayirici.svg" alt="" width="100%"></p>
+<p align="center"><img src="docs/readme/ayirici.svg" width="100%" alt=""></p>
 
-## Sekiz Sınıf · Kırk Sekiz Yükseliş Yolu
+## How far down will you go?
 
-Her sınıf kendine özgü kaynak mekaniği (**Öfke, Mana, Odak, Ruh, Barut, Gerilim, Ritim**), silah ailesi ve özel animasyon setiyle oynanır. **Seviye 50**'de sınıfının 6 uzmanlık yolundan birini seçerek oyun kurallarını değiştirir, **Seviye 100**'de ilahlık mührünü açarsın. Cesaretin varsa **Tek Can** modunda başla: ölürsen karakterin hayalete dönüşür ama yaşarken `+%30` ganimet ve `+%20` tecrübe kazanırsın.
+**Kül Mahzeni is a dark-fantasy action RPG set around the Ash Well.** An iron lift links the fortress to the depths. Every five floors opens a new realm. The deeper you go, the better the spoils and the harder it is to come back.
+
+- **Build a character.** Start with one of eight classes and shape it through 48 ascension paths.
+- **Fight for openings.** Time a perfect dodge, break an elite enemy’s guard, or strike a weak point before it closes.
+- **Choose the stakes.** Explore 250 floors, take a higher-risk contract, or try the one-life mode.
+- **Bring a party.** Join up to four players by room code, or face another player in the arena.
+
+## Inside the game
+
+<p align="center"><img src="docs/readme/kasaba.jpg" width="100%" alt="Ash Fortress gameplay, with the lift at the centre of the square and the HUD around the play area"></p>
+<p align="center"><sub>Ash Fortress · The lift, the square, and the way down</sub></p>
 
 <p align="center">
-  <img src="docs/readme/siniflar_vitrin.jpg" alt="Sekiz Sınıf ve Kırk Sekiz Yükseliş Yolu" width="100%">
+  <img src="docs/readme/menu.jpg" width="47%" alt="Ashfall season main menu">
+  <img src="docs/readme/sinif.jpg" width="47%" alt="Character creation screen with the Ash Knight selected">
 </p>
-
-<p align="center"><img src="docs/readme/ayirici.svg" alt="" width="100%"></p>
-
-## Oyun İçi Görünüm ve Biyom Dokuları
-
-**250 kat = 50 diyar.** Çökmüş Katedral'den Demir Dökümhane'ye, Buz Mahzeni'nden Kemik Ossuaryumu ve Batık Türbe'ye uzanan **10 biyom**, dünya-uzayı UV (`WUVN12`) üzerinde 8 yönlü stokastik PBR döşeme ve eğrilik tabanlı kenar aşınmasıyla (`MAT08`) 60 FPS bütçesinde çizilir.
-
-<table>
-  <tr>
-    <td width="33%" align="center">
-      <img src="docs/readme/menu.jpg" alt="Ana Menü" width="100%"><br>
-      <sub><b>Ana Menü</b> · Sezon 1: Kül Yağmurları</sub>
-    </td>
-    <td width="33%" align="center">
-      <img src="docs/readme/sinif.jpg" alt="Karakter ve Sınıf Seçimi" width="100%"><br>
-      <sub><b>Karakter Yaratma</b> · 8 Sınıf ve Tek Can</sub>
-    </td>
-    <td width="33%" align="center">
-      <img src="docs/readme/kasaba.jpg" alt="Kül Kalesi ve Kafes Asansör" width="100%"><br>
-      <sub><b>Kül Kalesi</b> · Kafes Asansör ve Harita Cihazı</sub>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <a href="docs/doku_paketi/KULLANIM_REHBERI.md">
-    <img src="docs/readme/doku_vitrin.jpg" alt="On Biyom ve Nano Banana 3 Dikişsiz PBR Doku Paketi" width="100%">
-  </a>
-</p>
-
-<p align="center"><img src="docs/readme/ayirici.svg" alt="" width="100%"></p>
-
-## Cihazlar ve Kontroller
-
-| Platform | Kurulum ve Kontroller |
-|---|---|
-| **Masaüstü Tarayıcı** | [emreozslu.github.io/K-l-Mahzeni](https://emreozslu.github.io/K-l-Mahzeni/) adresini aç, kurulum gerekmez. `WASD` yürü · `Boşluk` ve `1–4` beceri · `Shift` takla · `Q / E` iksir |
-| **Android (APK)** | [Son sürüm APK'yı indir](https://github.com/EmreOzslu/K-l-Mahzeni/releases/download/apk-latest/KulMahzeni.apk) ve kur (ilk kurulumda *bilinmeyen kaynaklara izin ver* ister). Aynı imzayla güncellenir; eski kayıtlar silinmez |
-| **iPad ve iPhone** | Safari'de oyunu aç → **Paylaş** → **Ana Ekrana Ekle**. Tam ekran PWA olarak çalışır, uyarlanabilir dokunmatik HUD devreye girer |
-| **Oyun Kumandası** | DualShock, DualSense ve Xbox kumandaları tüm cihazlarda tak-çalıştır desteklenir. Sol üstteki düğmeden **Türkçe / English** dil geçişi yapılabilir |
-
-<br>
+<p align="center"><sub>Season menu · Character creation</sub></p>
 
 <details>
-<summary><b>Mimari, 60 FPS Mühendisliği ve Geliştirici Rehberi</b></summary>
+<summary>More from the game world</summary>
 
-<br>
-
-**Sıfır çalışma zamanı bağımlılığı:** Saf Vanilla JavaScript + **three.js r147**. Harici paket yöneticisi, bundler veya sunucu derlemesi yoktur; `src/` altındaki modüller düzenlenir ve Python derleyicisi çevrimdışı da çalışabilen tek dosyalık `index.html` çıktısını üretir. `main` dalına yapılan gönderimler GitHub Pages sitesini ve imzalı Android APK/AAB paketini otomatik günceller.
-
-- **60 FPS Kırmızı Çizgi:** Orta sınıf Android ve iPad (`MID` kalite) hedefinde kare başına JS bütçesi `< 6 ms`, zindan çizim çağrısı `≤ 260`, kale çizim çağrısı `≤ 500` tutulur; tekrar eden tüm çevre öğeleri `InstancedMesh` ile tek çağrıda çizilir ve dinamik kalite yöneticisi (`69_fps.js`) kare hızını korur.
-- **Stokastik PBR & Yıpranma:** `tools/texpack.py` ham dokulardan sarmalı Sobel normal ve pürüzlülük haritaları (`_diff`, `_nor`, `_rough.webp`) üretir, en az hata kesimiyle (`quilting`) kenar dikişlerini onarır.
-
-```bash
-python3 tools/build.py --check          # tek dosyalık index.html derle ve sözdizimini denetle
-python3 tools/qa.py                     # duman testi (Playwright)
-python3 tools/perf.py --war             # 60 düşmanlı savaş FPS / çizim çağrısı kapısı
-python3 tools/texpack.py denetle        # assets/tex/ dikişsizlik ve boyut denetimi
-```
-
-| Kaynak | Açıklama |
-|---|---|
-| **Yol Haritası (5 Faz)** | [docs/plan/README.md](docs/plan/README.md) · Canlı durum: [docs/PLAN.md](docs/PLAN.md) |
-| **Geliştirici & Ajan Kartı** | [docs/AGENT_QUICK.md](docs/AGENT_QUICK.md) (tüm kurallar, kancalar ve kapılar) |
-| **Doku Paketi & Rehber** | [docs/doku_paketi/KULLANIM_REHBERI.md](docs/doku_paketi/KULLANIM_REHBERI.md) · Üretim standardı: [docs/fikir/DOKU_PAKET.md](docs/fikir/DOKU_PAKET.md) |
-| **Tasarım Sistemi** | [docs/tasarim/](docs/tasarim/README.md) (14 Stitch referans ekranı ve renk/tipografi belirteçleri) |
-| **Mimari Tarihçe** | [docs/arsiv/HANDOFF.md](docs/arsiv/HANDOFF.md) |
-| **Üretim Araçları** | [Varlık Atölyesi](https://emreozslu.github.io/K-l-Mahzeni/editor/) · Oyun içi stüdyo `?dev=1` ([docs/fikir/STUDYO.md](docs/fikir/STUDYO.md)) |
+![Ash Well history and five chapter bosses](docs/readme/dunya_ve_patronlar.jpg)
+![Eight classes and their ascension paths](docs/readme/siniflar_vitrin.jpg)
+![Biome materials and texture previews](docs/readme/doku_vitrin.jpg)
 
 </details>
 
-<p align="center"><img src="docs/readme/ayirici.svg" alt="" width="100%"></p>
+## Play on your device
 
-<div align="center">
-  <sub>
-    <b>Kül Mahzeni</b> &nbsp;·&nbsp; three.js (MIT) &nbsp;·&nbsp; Poly Haven (CC0) &nbsp;·&nbsp; KayKit (CC0) &nbsp;·&nbsp; Quaternius (CC0) &nbsp;·&nbsp; Kenney (CC0) &nbsp;·&nbsp; <a href="assets/CREDITS.md">Tüm Emeği Geçenler</a>
-  </sub>
-</div>
+- **Desktop browser:** [Open the game](https://emreozslu.github.io/K-l-Mahzeni/). Move with `WASD`, dodge with `Shift`, use skills with `Space` and `1–4`, and use potions with `Q` / `E`.
+- **iPhone and iPad:** Open the game in Safari. For a home-screen shortcut, choose **Share → Add to Home Screen**.
+- **Android:** Download `KulMahzeni.apk` from the [project’s GitHub release](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest). Android may ask you to allow installation from the app you downloaded it with.
+- **Gamepad and language:** The game supports controller input. The in-game language switch is separate from this README.
+
+## Development
+
+The game uses vanilla JavaScript and three.js r147. Source lives in [`src/`](src/README.md) and [the build tool](tools/build.py) produces the web entry point. The project targets smooth play on mid-range Android devices and iPad; performance varies by device and settings.
+
+[Repository map](docs/README.md) · [Developer guide](docs/AGENT_QUICK.md) · [Roadmap](docs/plan/README.md) · [Design system](docs/tasarim/README.md) · [Report an issue](https://github.com/EmreOzslu/K-l-Mahzeni/issues)
+
+<p align="center"><img src="docs/readme/ayirici.svg" width="100%" alt=""></p>
+
+## AI assistance, credits and rights
+
+This is an independent game project by Emre Can Özuslu. AI tools assisted with parts of development and with some visual material, sound effects and voice-over. The game also uses third-party assets and libraries. The [asset credits](assets/CREDITS.md) record the sources and terms documented for those materials.
+
+The project’s own materials are governed by its [repository license](LICENSE). Public access to the repository is not an open-source license for the game. Third-party components retain their own terms; see the [three.js MIT notice](vendor/three-r147/LICENSE) and the [asset credits](assets/CREDITS.md) for the relevant notices. No affiliation with or endorsement by the credited tool or asset providers is implied.
+
+<sub>© 2025–2026 Emre Can Özuslu. See the linked notices for applicable terms.</sub>
