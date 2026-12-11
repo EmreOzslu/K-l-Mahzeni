@@ -1,7 +1,7 @@
 /* 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py).
    Oyuncunun prosedürel rig'i aynen çalışır (koşu, saldırı, pozlar); GLB iskeleti her karede rig gruplarını kemik kemik izler, prosedürel gövde gizlenir,
    silah ve kalkan GLB'nin eline/ön koluna taşınır. Tek çizim çağrısı (eski gövde ~17). Kapatma: SET.kg170=false */
-const KG170={URL:{sovalye:'assets/hero/sovalye.glb',bekci:'assets/hero/bekci.glb'},C:{},
+const KG170={URL:{sovalye:'assets/hero/sovalye.glb',bekci:'assets/hero/bekci.glb',rahip:'assets/hero/rahip.glb'},C:{},
  MAP:{pelvis:'hips',spine_03:'chest',head:'head',upperarm_l:'armR',lowerarm_l:'elbowR',hand_l:'handR',upperarm_r:'armL',lowerarm_r:'elbowL',hand_r:'handL',thigh_l:'legR',calf_l:'kneeR',thigh_r:'legL',calf_r:'kneeL'},
  LIMB:{upperarm_l:'lowerarm_l',lowerarm_l:'hand_l',upperarm_r:'lowerarm_r',lowerarm_r:'hand_r',thigh_l:'calf_l',calf_l:'foot_l',thigh_r:'calf_r',calf_r:'foot_r'},
  qb:new THREE.Quaternion(),q:new THREE.Quaternion(),v:new THREE.Vector3(),v2:new THREE.Vector3(),down:new THREE.Vector3(0,-1,0)};

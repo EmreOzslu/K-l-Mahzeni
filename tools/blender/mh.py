@@ -27,15 +27,18 @@ def _target(rel, w, V):
 def mh_build(muscle=.8, weight=.5, height=.75, extra=(), name='Hero', boy=1.82):
     V0, VT, G, F = _obj(); V = V0.copy()
     _target('macrodetails/caucasian-male-young.target.gz', 1.0, V)
-    # kas: ortalama(0.5)..maks(1.0) arası; kilo ortalama
-    m = max(0, min(1, (muscle - .5) / .5)); wt = 'averageweight'
-    _target('macrodetails/universal-male-young-averagemuscle-%s.target.gz' % wt, 1 - m, V)
-    _target('macrodetails/universal-male-young-maxmuscle-%s.target.gz' % wt, m, V)
+    # kas ve kilo: 0=min, .5=ortalama, 1=maks; 3x3 ızgarada çift doğrusal karışım (knight: kas 1, kilo .5 → eskisiyle aynı)
+    def tri(x):
+        x = max(0, min(1, x)) * 2; i = min(1, int(x)); f = x - i; return {i: 1 - f, i + 1: f}
+    MU = ['minmuscle', 'averagemuscle', 'maxmuscle']; WE = ['minweight', 'averageweight', 'maxweight']
     h = max(0, (height - .5) / .5)
-    _target('macrodetails/height/male-young-averagemuscle-averageweight-maxheight.target.gz', h * (1 - m), V)
-    _target('macrodetails/height/male-young-maxmuscle-averageweight-maxheight.target.gz', h * m, V)
-    _target('macrodetails/proportions/male-young-averagemuscle-averageweight-idealproportions.target.gz', 1 - m, V)
-    _target('macrodetails/proportions/male-young-maxmuscle-averageweight-idealproportions.target.gz', m, V)
+    for i, a in tri(muscle).items():
+        for j, b in tri(weight).items():
+            w = a * b
+            if w < 1e-6: continue
+            _target('macrodetails/universal-male-young-%s-%s.target.gz' % (MU[i], WE[j]), w, V)
+            _target('macrodetails/height/male-young-%s-%s-maxheight.target.gz' % (MU[i], WE[j]), h * w, V)
+            _target('macrodetails/proportions/male-young-%s-%s-idealproportions.target.gz' % (MU[i], WE[j]), w, V)
     for rel, w in extra: _target(rel, w, V)
     # MH (dm, Y yukarı, +Z ön) -> Blender (m, Z yukarı, -Y ön)
     B = np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1) * .1
