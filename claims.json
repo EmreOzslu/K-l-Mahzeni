@@ -1,4 +1,14 @@
 {
   "version": 1,
-  "claims": {}
+  "claims": {
+    "KM-HUD-GLASS-218": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-hud-glass-218",
+      "branch": "dot/km-hud-glass-218",
+      "base": "dbcca6051d0d8325d6ee6b6498586b23fe895974",
+      "paths": [
+        "src/css/218_hud_ince.css"
+      ]
+    }
+  }
 }
