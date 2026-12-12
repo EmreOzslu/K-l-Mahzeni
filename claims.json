@@ -10,15 +10,6 @@
         "src/js/x/211_ux_baslangic.js"
       ]
     },
-    "KM50-MOBIL-20261212": {
-      "agent": "gpt-6.3-astra",
-      "id": "km50-mobil-20261212",
-      "branch": "dot/km50-mobil-20261212",
-      "base": "22faef6b7b49a259ae75fe91aade0debca217956",
-      "paths": [
-        "src/css/99_zz193_ux_mobil.css"
-      ]
-    },
     "KM50-CANTA-20261212": {
       "agent": "gpt-6.3-astra",
       "id": "km50-canta-20261212",
@@ -26,6 +17,15 @@
       "base": "22faef6b7b49a259ae75fe91aade0debca217956",
       "paths": [
         "src/js/x/212_ux_canta.js"
+      ]
+    },
+    "KM50-MOBIL-20261212": {
+      "agent": "gpt-6.3-astra",
+      "id": "km50-mobil-20261212",
+      "branch": "dot/km50-mobil-20261212",
+      "base": "22faef6b7b49a259ae75fe91aade0debca217956",
+      "paths": [
+        "src/css/193_ux_mobil.css"
       ]
     }
   }
