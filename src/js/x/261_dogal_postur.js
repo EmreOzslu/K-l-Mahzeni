@@ -12,6 +12,38 @@ const POSTURE277=(()=>{
   rahibe:[.079,.093,.88,.47],dansci:[.085,.143,.72,.39],avci:[.151,.101,.83,.56],
   arbalet:[.063,.079,.88,.70],cadi:[.055,.081,.91,.43]
  };
+ // Chest pitch, counter-turn, lateral impulse, two elbow weights, and
+ // recoil time. No layout shares another class's motion grammar.
+ const strikes={
+  sovalye:[.138,.181,.060,.086,.092,.55,.60], // broad two-hand sweep
+  bekci:[.151,.146,.112,.178,.067,.68,.72], // delayed chain recovery
+  avci:[-.035,.082,.040,.130,.028,.31,.38], // bow draw breathing space
+  arbalet:[-.107,.042,.025,.103,.103,.24,.36], // short recoil into braced chest
+  rahibe:[.109,.048,.037,.127,.045,.37,.45], // chest follows straight point
+  dansci:[.066,.201,.166,.101,.160,.44,.34], // asymmetrical counterweight
+  cadi:[-.059,.067,.062,.096,.112,.46,.58], // compact spell chamber
+  rahip:[.093,.128,.091,.139,.049,.62,.64]  // staff, scythe or a retained book
+ };
+ const poseScratch=new Float32Array(6),isStrike=tag=>tag==='attack'||tag==='spell'||tag==='curse';
+ const castTypes=new Set(['arc','line','circle','ground','cone','chain','proj','rain','summon','wall','curse','corpse','buff','orbit']);
+ function crest(u,peak){
+  return u<=peak?ease180(u/peak):1-ease180((u-peak)/(1-peak));
+ }
+ function accents(cls,t,contact,step,type,out=[]){
+  const f=strikes[cls];if(!f)return null;
+  t=unit180(t);contact=clamp(contact,.04,.95);
+  const early=t<contact;
+  const u=early?t/contact:(t-contact)/(1-contact);
+  const fin=step>=2, amount=(fin?1.16:step===1?.78:.91)*Math.min(1,(early?contact:1-contact)/.17);
+  const shoulder=crest(u,early?f[6]:f[5]);
+  const recoil=crest(u,early?.70:Math.max(.13,f[5]-.105));
+  const axis=(type==='line'||cls==='rahibe'||cls==='arbalet')?.66:1;
+  const dir=step===1?-1:1;
+  const q=amount*shoulder;
+  out[0]=f[0]*q*(early?-.64:1);out[1]=f[1]*q*(early?.72:-1)*axis*dir;out[2]=f[2]*q*(early?.68:-1)*dir;
+  out[3]=f[3]*amount*recoil*(early?-1:.78);out[4]=f[4]*amount*recoil*(early?-.63:1);out[5]=q;
+  return out;
+ }
  const fixed={bow:1,xbow:1,spear:1,scythe:1,great:1,axe:1,hammer:1};
  const nec={r_iskelet:'raise',r_buyucu:'raise',r_golem:'raise',
   r_mizrak:'point',r_kanmizrak:'point',r_hapis:'point',r_curume:'point',
@@ -33,7 +65,7 @@ const POSTURE277=(()=>{
  function apply(r,dt){
   if(!dt||!P||r!==P.rig||!r.elbowR||!r.elbowL||!r.armR||!r.armL||!r.chest||!r.head||
     !forms[P.cls]||MODE!=='play'||P.dead||P.riding||P.roll>0||r.roll10||P.jump||P.leap||P.whirl||
-    P.hurt>.20||P.ail?.frozen||SET.nf12||KOR182.reduce.matches||r.vA&&!P.dashS){
+    P.hurt>.20||P.ail?.frozen||SET.nf12||KOR182.reduce.matches||r.vA&&!P.dashS&&!P.act){
     if(r?.post277){r.post277.speed=0;r.post277.step=0;r.post277.accel=0;r.post277.dash=0;}
     return;
   }
@@ -63,10 +95,23 @@ const POSTURE277=(()=>{
   q.dash=Math.max(0,q.dash-frame*6.8);
   if(P.act&&!(P.actSk?.a==='dash'&&q.dash>0)){
    q.dash=0;
-   const kind=p==='rahip'&&nec[P.actSk?.key];
-   if(!kind||grip)return;
-   save(q);
+   const sk=P.actSk,kind=p==='rahip'&&nec[sk?.key],type=sk?.a;
+   if(!castTypes.has(type)||P.act==='rollstrike'||!P.actDur||
+     !sk?.tags?.some(isStrike))return;
    const phase=unit180(TEMAS272.phase(P)/Math.max(.1,P.actDur||0));
+   const main=sk===SKILLS[P.load[0]];
+   const stage=main?(type==='proj'?(P.pc||0):p==='rahibe'?(cue262.stage(P)??0):(P.combo||0)):0;
+   const [pitch,turn,lean,bendR,bendL,wave]=accents(p,phase,impact180(P),stage,type,poseScratch);
+   save(q);
+   c.x+=pitch;c.y+=turn;c.z+=lean;h.x-=pitch*.79;h.y-=turn*.70;h.z-=lean*.77;
+   // Ranged supports and heavy weapon palms get the smallest adjustment;
+   // the final weapon IK has authority over the actual grip.
+   const rightSupport=(m==='bow'||m==='xbow')?.34:grip?.57:1;
+   const leftSupport=(grip||r.book2?.visible)?.34:1;
+   eR.x=lerp(eR.x,clamp(eR.x+bendR*rightSupport,-1.55,-.15),Math.min(1,wave*1.8));
+   eL.x=lerp(eL.x,clamp(eL.x+bendL*leftSupport,-1.56,-.16),Math.min(1,wave*1.8));
+   aR.z+=right*(.067*wave*rightSupport);aL.z+=left*(.061*wave*leftSupport);
+   if(!kind||grip)return;
    const w=Math.sin(Math.PI*phase)**1.15,release=ease180(phase/.41);
    const book=!!r.book2?.visible;
    const yr=kind==='point'?-1.52:kind==='raise'?-.64-release*.59:-.86-release*.31;
@@ -107,5 +152,5 @@ const POSTURE277=(()=>{
   eL.x=clamp(eL.x-(hinge*.43-.114*counter)*gait*other,-1.47,-.19);
   c.y+=cycle*gait*.037;c.z+=counter*gait*.027;h.y-=cycle*gait*.032;h.z-=counter*gait*.021;
  }
- return {clear,apply};
+ return {clear,apply,accents};
 })();
