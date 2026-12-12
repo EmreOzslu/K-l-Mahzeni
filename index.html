@@ -43080,6 +43080,15 @@ const EXTRA247={
  rahip:['Kül Orağı','Boş Çanın Orakçısı','Son Kandilin Tırpanı']
 };
 const KALIP247={...EXTRA247,rahibe:SPEAR241,avci:BOW242,dansci:DANCE245,cadi:STORM246};
+const ARMOR248={
+ sovalye:{armor:'Örs Naibinin Plakası',helm:'Çatlak Örsün Tacı'},
+ avci:{armor:'Akdağ Avcısının Derisi',helm:'Akdağ’ın Çatalı'},
+ arbalet:{armor:'Kuşatma Makarası',helm:'Sürgülü Siper'},
+ rahibe:{armor:'Mabet Yürüyüşü',helm:'Nöbet Yayı'},
+ dansci:{armor:'Yarım Ayın Dokuması',helm:'Son Dönüşün Yüzlüğü'},
+ cadi:{armor:'Gök Yarığının Cübbesi',helm:'Paratoner Tacı'},
+ rahip:{armor:'Son Defin Cübbesi',helm:'Kemik Kandil'}
+};
 const GEAR222={
  sovalye:{m:'sword',armor:['İsli Çırak Yeleği','Kırık Kayış Göğüslüğü','Dövme Ocak Zırhı','Körükçü Muhafazası','Kor Nöbetçisi Plakası','Sönmeyen Ocağın Zırhı'],helm:['Yamalar Başlığı','Yarım Demir Siper','Körükçü Tolgası','Kor Alınlığı','Ocak Muhafızı Miğferi','Kül Hükümdarının Siperliği'],weapon:['Çentikli Demir','Körük Ağzı','Perçin Usturası','Yemin Palası','Ocak Dilimi','Körüğün Yemini','Kara Örsün Dişi','Sönmeyen Ocağın Ağzı']},
  bekci:{m:'flail',armor:['Hamal Omuzluğu','Kapı İşçisi Kuşağı','Sarnıç Göğüslüğü','Düğüm Bekçisi Zırhı','Mühür Kırılmazı','Yedinci Kapının Zırhı'],helm:['İpçi Başlığı','İsli Burunluk','Sarnıç Siperi','Düğüm Miğferi','Kilittaşının Tacı','Yedinci Kapının Miğferi'],weapon:['Kuyu Çekülü','Kırık Kilit','Hamalın Ağırlığı','Sarnıç Çanı','Düğüm Sökücü','Mühür Tokmağı','Yedinci Sürgü','Kapanmayan Kapı']},
@@ -43103,6 +43112,7 @@ const GEAR222={
  for(const n of DANCE245)GEARBASE222.set(n,{n,cls:'dansci',m:'blades'});
  for(const n of STORM246)GEARBASE222.set(n,{n,cls:'cadi',m:'wand'});
  for(const [cls,list] of Object.entries(EXTRA247))for(const n of list)GEARBASE222.set(n,{n,cls,m:GEAR222[cls].m});
+ for(const pair of Object.values(ARMOR248))for(const n of Object.values(pair))GEARBASE222.set(n,{n});
  Object.freeze(GEAR222);
  // Eşsiz/mitik üreticiler içte sıradan kalıp çeker; bu geçici kalıp koleksiyona girmez.
  let named=0;
@@ -43120,7 +43130,8 @@ const GEAR222={
   let tier,n;
   if(h%100>=55){
    const extra=KALIP247[cls];
-   if(cls==='bekci'&&CHAIN243[slot]&&it.rar===3&&it.il>=24&&h%100<70){tier=6;n=CHAIN243[slot];}
+   const gilded=cls==='bekci'?CHAIN243:ARMOR248[cls];
+   if(gilded?.[slot]&&it.rar===3&&it.il>=24&&h%100<70){tier=6;n=gilded[slot];}
    else{
     if(!extra||slot!=='weapon'||h%100>=70)return it;
     const j=it.rar===3&&it.il>=26?2:it.rar>=1&&it.il>=11?1:0;
@@ -43407,12 +43418,71 @@ const GEAR223=(()=>{
    b.disk(0,y+.124,z+.121,.014,.027,.011,brass,H,1,6);
   }
  }
+ // Artwork uses shoulder/waist sockets and the actual head bone. Triples are
+ // independent profiles, not color variations of the same piece.
+ const relic223={
+  // [steel, trim, inset, armor profiles, crown profiles, extra front/toe]
+  0:[0x40444a,0xab865b,0x713b2c, // anvil gorget, stepped cheek wings
+   [[[-.32,.71,.05,.06],[-.16,.81,.06,.07],[0,.84,.09,.09],[.16,.81,.06,.07],[.32,.71,.05,.06]],[[0,.19,.04,.03],[0,.41,.06,.065],[0,.68,.058,.085]]],
+   [[[-.96,.32,.91,.19],[-.69,.89,1.01,.20],[-.38,1.28,.65,.25],[.02,1.54,.18,.22]],[[.96,.32,.91,.19],[.69,.89,1.01,.20],[.41,1.30,.66,.22],[.21,1.41,.18,.17]],[[0,1.56,.30,.32],[0,1.84,-.12,.30],[0,1.58,-.78,.26]]],-1],
+  2:[0x34423a,0x9b9671,0x758665, // fur collar, asymmetrical fork antlers
+   [[[-.69,.27,.05,.075],[-.35,.42,.06,.063],[.08,.63,.062,.052],[.62,.81,.025,.035]],[[.63,.33,.03,.041],[.48,.58,.051,.066],[.65,.81,.052,.07],[.91,.94,.023,.034]]],
+   [[[-.65,.94,.59,.18],[-1.06,1.25,.10,.17],[-1.37,1.55,-.36,.13],[-1.38,1.99,-.55,.033]],[[-1.33,1.48,-.33,.11],[-1.78,1.63,-.83,.044]],[[.62,.94,.46,.17],[.93,1.32,-.12,.13],[1.52,1.69,-.68,.034]]],1],
+  3:[0x42464a,0x998161,0x68574b, // flat slotted crossbow pavise and low shutters
+   [[[-.76,.42,.03,.038],[-.69,.72,.035,.051],[-.21,.84,.054,.036]],[[.47,.29,.04,.071],[.54,.54,.071,.081],[.61,.78,.044,.068]],[[.17,.33,.055,.02],[.16,.61,.071,.032],[.21,.83,.045,.033]]],
+   [[[-1.29,.59,.79,.15],[-.79,.67,1.22,.16],[0,.66,1.27,.16],[.79,.67,1.22,.16],[1.29,.59,.79,.15]],[[-1.13,.20,.72,.13],[-.89,.49,1.04,.13],[-.61,.51,1.16,.14]],[[.64,.17,1.13,.25],[.82,.42,1.15,.26],[1.01,.73,.84,.14]]],0],
+  4:[0x514049,0xb7a18c,0x876276, // column plates in a lancet + open votive arch
+   [[[0,.105,.047,.022],[0,.41,.078,.048],[0,.72,.077,.064],[0,.91,.034,.043]],[[-.58,.25,.031,.032],[-.63,.55,.049,.038],[-.50,.81,.042,.036]],[[.58,.25,.031,.032],[.63,.55,.049,.038],[.50,.81,.042,.036]]],
+   [[[-1.06,.69,.29,.15],[-1.29,1.24,-.02,.11],[-.97,1.83,-.33,.12],[-.40,2.07,-.42,.12],[0,2.11,-.43,.11]],[[1.06,.69,.29,.15],[1.29,1.24,-.02,.11],[.97,1.83,-.33,.12],[.40,2.07,-.42,.12],[0,2.11,-.43,.11]],[[0,1.12,.75,.18],[0,1.63,.56,.19],[0,1.90,.22,.045]]],-1],
+  5:[0x454556,0xb8b4c7,0x736486, // spiral cuirass, one broken crescent on mask
+   [[[-.66,.26,.037,.037],[-.35,.16,.061,.067],[.37,.33,.075,.055],[.61,.53,.045,.035],[.34,.77,.05,.02]],[[.30,.38,.033,.03],[-.22,.49,.063,.047],[-.52,.71,.052,.054],[-.34,.88,.025,.014]]],
+   [[[-.96,.18,1.01,.16],[-.77,.56,1.23,.21],[-.28,.79,1.22,.18],[.43,.56,1.21,.17],[.85,.31,.93,.11]],[[.87,.45,.87,.16],[1.31,1.00,.51,.19],[1.22,1.58,-.02,.15],[.72,1.85,-.61,.041]]],1],
+  6:[0x344454,0xa9b0ac,0x558491, // forked shoulder mantle / tall split conductor
+   [[[-.79,.89,.035,.043],[-.57,.64,.05,.053],[-.16,.49,.064,.04],[-.47,.24,.03,.028]],[[.72,.85,.048,.052],[.28,.62,.068,.054],[.54,.44,.045,.042],[.10,.11,.067,.023]]],
+   [[[-.57,.95,.71,.16],[-.81,1.42,.10,.18],[-.38,1.92,-.19,.13],[-.56,2.23,-.45,.032]],[[.47,.75,.93,.16],[.83,1.27,.22,.17],[.38,1.56,-.07,.13],[.55,1.94,-.28,.043]]],-1],
+  7:[0x473c3c,0xa29177,0x763c42, // breast ribs and descending funerary cheek cage
+   [[[-.80,.68,.032,.04],[-.59,.65,.048,.052],[-.20,.54,.057,.054],[-.13,.39,.03,.028]],[[.80,.68,.032,.04],[.59,.65,.048,.052],[.20,.54,.057,.054],[.13,.39,.03,.028]],[[0,.24,.040,.042],[0,.53,.066,.058],[0,.73,.062,.054]]],
+   [[[-1.14,.10,.66,.16],[-.96,.59,.86,.22],[-.37,1.16,.68,.18],[0,1.46,.22,.15]],[[1.14,.10,.66,.16],[.96,.59,.86,.22],[.37,1.16,.68,.18],[0,1.46,.22,.15]],[[-.75,-.28,.95,.16],[-.50,-.48,1.19,.14],[0,-.53,1.30,.17],[.50,-.48,1.19,.14],[.75,-.28,.95,.16]]],0]
+ };
+ function relicShape223(b,r,slot){
+  const [wa,sh,y,z,k]=r, [metal,edge,inset,plates,crown,side]=relic223[k];
+  const h=sh-wa,small=h<.43;
+  if(slot==='armor'){
+   // Tier three is the open armhole body. The relic's own hardware makes the outline.
+   armor(b,r,3);
+   const w=small?.191:.224,front=small?.218:.244;
+   const spine=y=>{
+    const f=cl((y-wa)/h);
+    return f<.44?['spine_01','spine_02',f/.44]:['spine_02','spine_03',cl((f-.44)/.31)];
+   };
+   for(const [i,p] of plates.entries())b.leaf(p.map(([x,t,d,a])=>[
+    x*w,wa+t*h,front+d-Math.abs(x)**2*.16,a,.012*Math.sign(x),.014
+   ]),i%2||k===5?inset:metal,edge,spine);
+   for(const s of (side===0?[-1,1]:[side])){
+    const big=k===0||k===3,slim=k===5||k===6,top=k===4?.094:k===6?.065:.024;
+    b.leaf([[s*w*.55,sh-.082,.144,.028,.008,.012],[s*(w+.014),sh+top,.10,big?.062:.046,.013,.021],
+      [s*(w+(big?.081:slim?.050:.057)),sh+(slim?.052:-.033),.023,big?.054:.033,.018,.023],
+      [s*(w+(big?.077:.035)),sh-(k===3?.171:.105),-.024,.017,.009,.012]],metal,edge,
+      ['spine_03',s>0?'upperarm_l':'upperarm_r',.39]);
+   }
+   b.disk(0,wa+h*.63,front+.093,.015,.023,.01,inset,'spine_03',1,k===3?4:6);
+   return;
+  }
+  const rx=small?.091:.108,rz=small?.098:.116,hy=small?.11:.12,H='head';
+  // Modest open-faced cap under the own silhouette; do not stack generic horns.
+  helm(b,r,2);
+  for(const [i,p] of crown.entries())b.leaf(p.map(([x,j,u,v])=>[
+   x*rx,y+j*hy,z+u*rz,v*rx,.006*Math.sign(x),.012
+  ]),i===2?inset:metal,edge,H,p.every(a=>a[2]<0));
+  const pins=k===3?[-.065,-.036,.035,.066]:k===5?[-.039,-.012,.015]:[-.044,.044];
+  for(const x of pins)b.disk(x,y+hy*.53,z+rz*1.255,.005,.006,.005,edge,H,1,5);
+ }
  function active(cls,slot,t,ref){
   const row=rows[cls],bell=cls==='bekci'&&t===6;
-  if(!row||!ref?.isSkinnedMesh||!Number.isInteger(t)||t<0||(t>5&&!bell))return null;
+  if(!row||!ref?.isSkinnedMesh||!Number.isInteger(t)||t<0||t>6||(slot!=='armor'&&slot!=='helm'))return null;
   const id=cls+'/'+slot+'/'+t,have=cache.get(id);if(have)return have;
   const b=builder(ref),m=Math.min(5,t);
-  if(bell)bell243(b,row,slot);else if(slot==='armor')armor(b,row,t);else if(slot==='helm')helm(b,row,t);else return null;
+  if(bell)bell243(b,row,slot);else if(t===6)relicShape223(b,row,slot);else if(slot==='armor')armor(b,row,t);else if(slot==='helm')helm(b,row,t);else return null;
   const geometry=b.finish(), material=new THREE.MeshStandardMaterial({
    vertexColors:true,metalness:metals[m],roughness:rough[m],side:THREE.DoubleSide,
    envMapIntensity:1.08

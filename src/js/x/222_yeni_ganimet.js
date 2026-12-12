@@ -14,6 +14,15 @@ const EXTRA247={
  rahip:['Kül Orağı','Boş Çanın Orakçısı','Son Kandilin Tırpanı']
 };
 const KALIP247={...EXTRA247,rahibe:SPEAR241,avci:BOW242,dansci:DANCE245,cadi:STORM246};
+const ARMOR248={
+ sovalye:{armor:'Örs Naibinin Plakası',helm:'Çatlak Örsün Tacı'},
+ avci:{armor:'Akdağ Avcısının Derisi',helm:'Akdağ’ın Çatalı'},
+ arbalet:{armor:'Kuşatma Makarası',helm:'Sürgülü Siper'},
+ rahibe:{armor:'Mabet Yürüyüşü',helm:'Nöbet Yayı'},
+ dansci:{armor:'Yarım Ayın Dokuması',helm:'Son Dönüşün Yüzlüğü'},
+ cadi:{armor:'Gök Yarığının Cübbesi',helm:'Paratoner Tacı'},
+ rahip:{armor:'Son Defin Cübbesi',helm:'Kemik Kandil'}
+};
 const GEAR222={
  sovalye:{m:'sword',armor:['İsli Çırak Yeleği','Kırık Kayış Göğüslüğü','Dövme Ocak Zırhı','Körükçü Muhafazası','Kor Nöbetçisi Plakası','Sönmeyen Ocağın Zırhı'],helm:['Yamalar Başlığı','Yarım Demir Siper','Körükçü Tolgası','Kor Alınlığı','Ocak Muhafızı Miğferi','Kül Hükümdarının Siperliği'],weapon:['Çentikli Demir','Körük Ağzı','Perçin Usturası','Yemin Palası','Ocak Dilimi','Körüğün Yemini','Kara Örsün Dişi','Sönmeyen Ocağın Ağzı']},
  bekci:{m:'flail',armor:['Hamal Omuzluğu','Kapı İşçisi Kuşağı','Sarnıç Göğüslüğü','Düğüm Bekçisi Zırhı','Mühür Kırılmazı','Yedinci Kapının Zırhı'],helm:['İpçi Başlığı','İsli Burunluk','Sarnıç Siperi','Düğüm Miğferi','Kilittaşının Tacı','Yedinci Kapının Miğferi'],weapon:['Kuyu Çekülü','Kırık Kilit','Hamalın Ağırlığı','Sarnıç Çanı','Düğüm Sökücü','Mühür Tokmağı','Yedinci Sürgü','Kapanmayan Kapı']},
@@ -37,6 +46,7 @@ const GEAR222={
  for(const n of DANCE245)GEARBASE222.set(n,{n,cls:'dansci',m:'blades'});
  for(const n of STORM246)GEARBASE222.set(n,{n,cls:'cadi',m:'wand'});
  for(const [cls,list] of Object.entries(EXTRA247))for(const n of list)GEARBASE222.set(n,{n,cls,m:GEAR222[cls].m});
+ for(const pair of Object.values(ARMOR248))for(const n of Object.values(pair))GEARBASE222.set(n,{n});
  Object.freeze(GEAR222);
  // Eşsiz/mitik üreticiler içte sıradan kalıp çeker; bu geçici kalıp koleksiyona girmez.
  let named=0;
@@ -54,7 +64,8 @@ const GEAR222={
   let tier,n;
   if(h%100>=55){
    const extra=KALIP247[cls];
-   if(cls==='bekci'&&CHAIN243[slot]&&it.rar===3&&it.il>=24&&h%100<70){tier=6;n=CHAIN243[slot];}
+   const gilded=cls==='bekci'?CHAIN243:ARMOR248[cls];
+   if(gilded?.[slot]&&it.rar===3&&it.il>=24&&h%100<70){tier=6;n=gilded[slot];}
    else{
     if(!extra||slot!=='weapon'||h%100>=70)return it;
     const j=it.rar===3&&it.il>=26?2:it.rar>=1&&it.il>=11?1:0;
