@@ -1,5 +1,5 @@
 /* ================= VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı ================= */
-const IMP={t:0,hs:0,big:0};if(SET.impact==null)SET.impact=1;
+const IMP={hs:0,big:0};if(SET.impact==null)SET.impact=1;
 const IMPC={phys:[[1,.95,.85],[1,.75,.45]],fire:C_FIRE,cold:C_ICE,light:C_LIT};
 function impSpray(x,z,dx,dz,el,n,spd,big){const cols=IMPC[el]||IMPC.phys;const l=Math.hypot(dx,dz)||1,nx=dx/l,nz=dz/l;const N=Math.max(2,Math.round(n*(typeof PBUD!=='undefined'?PBUD:1)));
  for(let i=0;i<N;i++){const a=Math.atan2(nz,nx)+R(-.55,.55),s=spd*R(.45,1.15);PA.emit(x,R(.7,1.3),z,Math.cos(a)*s,R(1,4.5)*(big?1.4:1),Math.sin(a)*s,R(.18,.42),R(.05,.11)*(big?1.5:1),pick(cols),11,2.2,0);}
@@ -8,13 +8,12 @@ function impSpray(x,z,dx,dz,el,n,spd,big){const cols=IMPC[el]||IMPC.phys;const l
  const dmg=Math.max(0,h0-Math.max(0,e.hp));if(dmg<=0||!SET.impact)return r;const pct=Math.min(1,dmg/mx),k=e.dead?1:Math.min(1,pct*3.5);const fx=(o&&o.fx!=null)?o.fx:P.x,fz=(o&&o.fz!=null)?o.fz:P.z;let dx=e.x-fx,dz=e.z-fz;if(Math.hypot(dx,dz)<.05){dx=Math.sin(P.face||0);dz=Math.cos(P.face||0);}
  const heavy=e.boss||e.lord||e.rar>=2;const el=(s&&s.sk&&s.sk.el)||'phys';const now=performance.now();const big=pct>.18||e.dead;
  /* 1) yönlü kıvılcım + kan saçılması */impSpray(e.x,e.z,dx,dz,el,big?14:7,big?9:6,big);
- /* 2) temas halkası ve zemin izi */if(now-IMP.t>45){IMP.t=now;ringFx(e.x,e.z,el==='fire'?0xff8030:el==='cold'?0x9fe8ff:el==='light'?0xd8b0ff:0xfff0d0,.15,big?1.6:.9,.16,.9,.9);}
- /* 3) savrulma: hafif düşman zıplayıp geri kayar, ağır düşman sarsılır */const l=Math.hypot(dx,dz)||1;
+ /* 2) savrulma: hafif düşman zıplayıp geri kayar, ağır düşman sarsılır */const l=Math.hypot(dx,dz)||1;
  if(!heavy&&!e.dead){const kb=(1.5+k*5)*(o&&o.kb?Math.min(2,o.kb/3):1);e.kb=e.kb||[0,0];e.kb[0]+=dx/l*kb;e.kb[1]+=dz/l*kb;e.hop=Math.max(e.hop||0,.12+k*.35);}else if(!e.dead){e.jit=.12;}
  e.tilt=Math.min(.55,(e.tilt||0)+.18+k*.35);e.tdx=dx/l;e.tdz=dz/l;
- /* 4) ağırlıklı duraksama + kamera itişi */const hs=e.dead?(heavy?.1:.055):big?.045:.022;hitstop(hs);camPunch(dx,dz,(big?.32:.12)*SET.impact);if(big)shake(heavy?.28:.16);
+ /* 3) ağırlıklı duraksama + kamera itişi */const hs=e.dead?(heavy?.1:.055):big?.045:.022;hitstop(hs);camPunch(dx,dz,(big?.32:.12)*SET.impact);if(big)shake(heavy?.28:.16);
  if(big&&now-IMP.big>160){IMP.big=now;sfx('slam');document.body.classList.remove('imp');void document.body.offsetWidth;document.body.classList.add('imp');try{cam.zoomT=.95;setTimeout(()=>{cam.zoomT=1;},90);}catch(_){}}
- /* 5) ölüm: havaya savrulma, dönerek düşme, kemik/kan patlaması */if(e.dead&&!e.fling&&!heavy){e.fling=1;const f=6+k*7;e.dvx=dx/l*f;e.dvz=dz/l*f;e.fvy=4+k*5;e.fy=0;e.fspin=R(-9,9);impSpray(e.x,e.z,dx,dz,'phys',18,11,true);decal(TEX.crack||null,e.x,e.z,1.6,0x2a0606,.7,6);}
+ /* 4) ölüm: havaya savrulma, dönerek düşme, kemik/kan patlaması */if(e.dead&&!e.fling&&!heavy){e.fling=1;const f=6+k*7;e.dvx=dx/l*f;e.dvz=dz/l*f;e.fvy=4+k*5;e.fy=0;e.fspin=R(-9,9);impSpray(e.x,e.z,dx,dz,'phys',18,11,true);decal(TEX.crack||null,e.x,e.z,1.6,0x2a0606,.7,6);}
  }catch(x){}return r;};}
 /* her kare: zıplama, eğilme, savrulma uçuşu */
 let IMPL=performance.now();function impFrame(){const now=performance.now();const dt=Math.min(.05,(now-IMPL)/1000);IMPL=now;if(!Z||!Z.enemies||MODE!=='play')return;const pz=typeof panelOpen==='function'&&panelOpen();if(pz)return;for(const e of Z.enemies){if(!e.rig)continue;const R0=e.rig.root,B=e.rig.body;

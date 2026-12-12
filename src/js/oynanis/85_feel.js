@@ -8,12 +8,10 @@ function wpnW10(){try{const w=P.eq&&P.eq.weapon;const m=w?(w.m||(baseOf(w.base)|
 const HSW10=[.018,.032,.05];
 /* küresel duraksama tavanı: 240 ms pencerede toplam en fazla 0,12 sn */
 {const _hs=hitstop;hitstop=function(t){const now=performance.now();if(now-FEEL10.hsWin>240){FEEL10.hsWin=now;FEEL10.hsSum=0;}const lv=SET.impact==null?1:SET.impact;t*=lv?(lv<1?.6:1):0;const room=Math.max(0,.12-FEEL10.hsSum);t=Math.min(t,room);if(t<=0)return;FEEL10.hsSum+=t;return _hs.call(this,t);};}
-/* düşman tepki katmanları: sıkış-uza, parlama sprite'ı, şok halkası, element ölümü */
-const ELC10={phys:0xfff0d8,fire:0xff7a30,cold:0x9fe8ff,light:0xd8b8ff,chaos:0x9aff7a};
+/* düşman tepki katmanları: sıkış-uza, parlama sprite'ı, element ölümü */
 function impactFeedback10(e,dmg,el,dx,dz,w,crit){if(!e||!SET.impact)return;el=el||'phys';const mx=e.max||1,pct=Math.min(1,dmg/mx),heavy=pct>.15||crit;
  if(!(e.sq10>0)&&e.rig)e.sc10=e.rig.root.scale.x||1;e.sq10=heavy?.16:.1;e.sqT10=0;
  try{flashFx(e.x,1.05,e.z,heavy?0xffffff:0xfff2d8,heavy?1.25:.8,.04);}catch(x){}
- if(heavy)try{ringFx(e.x,e.z,ELC10[el]||0xfff0d0,.12,1.3,.09,.95,.7);}catch(x){}
  /* zırhlı hedefte metal kıvılcım, etli hedefte koyu damla */const metal=e.armorT||/golem|knight|sovalye|zirh|iron|demir|skel|kemik/.test(String(e.t||''));
  if(metal)try{sparks(e.x,1.1,e.z,[[1,.95,.7],[1,.7,.3]],heavy?8:4,3,.25,.06);}catch(x){}
  /* duruş: orta yaratık 3 vuruşta bir sendeler (hasar artırmayan kısa yavaşlatma) */
