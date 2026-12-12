@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-CADI-YILDIZ-0735": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-cadi-yildiz-0735",
-      "branch": "dot/ultra-cadi-yildiz-0735",
-      "base": "445965888f3db81ab1c9a49b9e4c5f329a6adb12",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/yildiz_yarigi.py",
-        "assets/hero/yildizyarigi.glb"
-      ]
-    },
     "FAB-AYNA-TUTULMA-0740": {
       "agent": "gpt-6.3-astra",
       "id": "fab-ayna-tutulma-0740",
@@ -20,6 +8,18 @@
       "base": "d06b3002744bb82528df17a93fd0f17680a532ab",
       "paths": [
         "src/js/x/191_tutulma_ciftesi.js"
+      ]
+    },
+    "FAB-BEKCI-KAPI-0741": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-bekci-kapi-0741",
+      "branch": "dot/ultra-bekci-kapi-0741",
+      "base": "148dc42a6934ddb711a18ff6f43e80875b642b68",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/kapi_muhru.py",
+        "assets/hero/kapimuhru.glb"
       ]
     }
   }
