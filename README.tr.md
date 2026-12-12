@@ -47,7 +47,7 @@
 ## Cihazlar ve kontroller
 
 - **Masaüstü tarayıcı:** [Oyunu aç](https://emreozslu.github.io/K-l-Mahzeni/). `WASD` ile yürü, `Shift` ile kaç, `Boşluk` ve `1–4` ile becerileri, `Q` / `E` ile iksirleri kullan.
-- **iPhone ve iPad:** Oyunu Safari’de aç. Ana ekrana kısayol eklemek için **Paylaş → Ana Ekrana Ekle** seçeneğini kullan.
+- **iPhone ve iPad:** Oyunu Safari’de aç ve cihazını yatay çevir. Ana ekrana kısayol eklemek için **Paylaş → Ana Ekrana Ekle** seçeneğini kullan.
 - **Android:** [Projenin GitHub sürümünden](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) `KulMahzeni.apk` dosyasını indir. Android, indirdiğin uygulamanın APK yüklemesine izin vermeni isteyebilir.
 - **Kumanda ve dil:** Oyun kumanda girişini destekler. Oyun içindeki dil seçimi, bu README’nin dilinden bağımsızdır.
 

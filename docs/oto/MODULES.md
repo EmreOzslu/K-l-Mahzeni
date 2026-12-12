@@ -127,7 +127,7 @@
 | `84_regions2.js` | ALFA 0.9.9 · Diyarlar (çalışma zamanı): çatılar, patron yolu, kısım geçişleri, Ruh Yoldaşı ödülü | 2 |
 | `85_feel.js` | ALFA 1.0 · Faz 1a: Vuruş tokluğu (PvE+PvP tek boru hattı) ve hasar alma geri bildirimi | 9 |
 | `86_net10.js` | ALFA 1.0 · Faz 1b: Uzak oyuncu görünümü, arena akışı, ağ dayanıklılığı | 6 |
-| `87_portrait.js` | ALFA 1.0 · Faz 2: Dikey ekran, tek el modu, mobil HUD düzeni, başparmak yayı | 8 |
+| `87_portrait.js` | 87 · Telefon ve tablet yatay oynanır. Dikeyde yalnız döndürme bildirimi. | 6 |
 | `88_look.js` | ALFA 1.0 · Faz 3: Karakter estetiği — oranlar, sınıf siluetleri, kenar ışığı, duruş; düşman doğuşu | 5 |
 | `89_perf10.js` | ALFA 1.0 · Faz 4: Performans — kademeli ses, harici varlık, sıfır tahsisli ışık, devasa kat dalga yedeği, ısınma koruması | 8 |
 | `90_flow10.js` | ALFA 1.0 · Faz 5: Akıcılık, adil ölüm, boss, ses miksajı, geçiş kemerleri | 4 |

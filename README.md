@@ -47,7 +47,7 @@
 ## Play on your device
 
 - **Desktop browser:** [Open the game](https://emreozslu.github.io/K-l-Mahzeni/). Move with `WASD`, dodge with `Shift`, use skills with `Space` and `1–4`, and use potions with `Q` / `E`.
-- **iPhone and iPad:** Open the game in Safari. For a home-screen shortcut, choose **Share → Add to Home Screen**.
+- **iPhone and iPad:** Open the game in Safari and turn your device to landscape. For a home-screen shortcut, choose **Share → Add to Home Screen**.
 - **Android:** Download `KulMahzeni.apk` from the [project’s GitHub release](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest). Android may ask you to allow installation from the app you downloaded it with.
 - **Gamepad and language:** The game supports controller input. The in-game language switch is separate from this README.
 

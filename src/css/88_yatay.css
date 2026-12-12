@@ -1,0 +1,12 @@
+/* Telefon/tablet koruması masaüstü dar pencereleri etkilemez. */
+#kmRotate87[hidden]{display:none!important}
+#kmRotate87{position:fixed;inset:0;display:grid;place-items:center;z-index:2147483647;
+ background:radial-gradient(ellipse at 50% 41%,#272d29,#151915 61%,#0d0f0d);color:#efdfbd;text-align:center;
+ box-sizing:border-box;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));
+ overscroll-behavior:contain;touch-action:none}
+#kmRotate87>div{width:min(100%,31rem)}
+#kmRotate87 svg{display:block;margin:0 auto 17px;color:#c6a973}
+#kmRotate87 small{font:650 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#b9aa8e}
+#kmRotate87 h1{font:500 clamp(26px,8.5vw,48px)/1.08 KMCinzel,Cinzel,Georgia,serif;margin:12px 0;color:#f5ebd7}
+#kmRotate87 p{font:400 15px/1.56 Inter,system-ui,sans-serif;margin:0 auto;color:#cec9b8;max-width:25rem}
+body.km-landscape-blocked>*:not(#kmRotate87){visibility:hidden!important}

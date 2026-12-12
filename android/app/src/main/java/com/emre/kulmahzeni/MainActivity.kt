@@ -174,14 +174,10 @@ class MainActivity : AppCompatActivity() {
             v.vibrate(VibrationEffect.createOneShot(ms.coerceIn(5, 600), VibrationEffect.DEFAULT_AMPLITUDE))
         }
 
-        /** Ekran yönü: "auto" | "land" | "port" (oyun ayarından) */
+        /** Mobil oyun yalnız yatay; eski web istemcilerinin port isteği de yataya düşer. */
         @JavascriptInterface
-        fun setOrientation(m: String) = runOnUiThread {
-            requestedOrientation = when (m) {
-                "land" -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                "port" -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
-                else -> ActivityInfo.SCREEN_ORIENTATION_FULL_USER
-            }
+        fun setOrientation(@Suppress("UNUSED_PARAMETER") m: String) = runOnUiThread {
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         }
 
         @JavascriptInterface

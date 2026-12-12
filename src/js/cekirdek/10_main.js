@@ -143,7 +143,10 @@ function render(){if(composer){try{composer.render();return;}catch(e){composer=n
 function previewTick(dt){T+=dt;if(MODE==='title'){const a=T*.08;camera.position.set(30+Math.sin(a)*18,12,26+Math.cos(a)*18);camera.lookAt(30,1,26);}
  else if(MODE==='create'&&P&&P.rig){P.rig.yaw.rotation.y+=dt*.6;camera.position.set(30.2,2.4,20.5+5.6);camera.lookAt(30.2,1.1,20.5);torch.position.set(30.5,2.8,22.6);torch.intensity=2.2;
   animRig(P.rig,dt,{spd:0,act:P.act,actT:P.actT,actDur:P.actDur,hurt:0,T});if(P.act){P.actT+=dt;if(P.actT>P.actDur)P.act=null;}if(!P.rig.gm)gmPlayer(0);if(P.rig.gm){if(!P.rig.gmCheer){P.rig.gmCheer=1;gmPlay(P.rig,'Spellcast_Raise',{once:true});setTimeout(()=>{if(P.rig&&P.rig.gm)gmPlay(P.rig,'Idle');},1600);}P.rig.gm.mixer.update(dt);}}}
-let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.min(.05,(now-last)/1000);try{updatePad(raw);}catch(e){if(!window.__pe){window.__pe=1;console.error('PAD',e.stack)}}FPS=lerp(FPS,1000/Math.max(1,now-last),.05);last=now;fpsT-=raw;if(fpsT<=0){fpsT=.5;const f=$('#fps');if(f)f.textContent=Math.round(FPS)+' fps';}
+let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.min(.05,(now-last)/1000);
+ const sideways=typeof landscapeBlock87==='function'&&landscapeBlock87();
+ if(sideways&&!(MODE==='play'&&NET.on)){last=now;if(typeof SHIP176!=='undefined'&&SHIP176.active)SHIP176.active.prev=now;return;}
+ try{if(!sideways)updatePad(raw);}catch(e){if(!window.__pe){window.__pe=1;console.error('PAD',e.stack)}}FPS=lerp(FPS,1000/Math.max(1,now-last),.05);last=now;fpsT-=raw;if(fpsT<=0){fpsT=.5;const f=$('#fps');if(f)f.textContent=Math.round(FPS)+' fps';}
  try{
  if(MODE==='ship176'){render();return;}
  if(MODE==='create'&&document.body.classList.contains('creator-art174'))return;
@@ -153,7 +156,7 @@ let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.
  updateZoneAnim(dt);updateFx(dt);PA.update(dt);PN.update(dt);updateLights(raw,T);cam.zoom=lerp(cam.zoom,cam.zoomT||1,Math.min(1,raw*3));updateCamera(raw);updatePlayerVisual(dt||0);updateLabels();updateDN(raw);hud(raw);
  mmT-=raw;if(mmT<=0){mmT=NET.on?.08:.2;drawMap();}try{drsTick(raw);}catch(e){}
  }catch(err){console.error(err);}
- render();}
+ if(!sideways)render();}
 
 /* ---------- title / creation ---------- */
 function showSlots(note){const O=$('#slotO');O.classList.remove('hide');let h=`<div class="slw"><div class="slh"><h2>Kayıt Slotları</h2><span>${note?esc(note):'16 ayrı karakter · dokun: oyna'}</span><button class="btn" data-sl="x">Kapat</button></div><div class="slg">`;
@@ -191,7 +194,7 @@ $('#cGo').onclick=()=>{try{auInit();const n=$('#cName').value.trim();if(n.length
 $('#cName').addEventListener('input',()=>{if(P)P.name=$('#cName').value;});
 setInterval(save,15000);
 /* ses: sekmeden çıkınca kapanıp geri gelmeme düzeltmesi */
-function auWake(){if(!AU.ctx)return;try{if(AU.ctx.state!=='running')AU.ctx.resume().then(()=>{try{if(BGMS&&AU.ctx.state==='running'&&typeof setBgmVol==='function')setBgmVol();}catch(e){}}).catch(()=>{});}catch(e){}}
+function auWake(){if(!AU.ctx||(typeof landscapeBlock87==='function'&&landscapeBlock87()&&!NET.on))return;try{if(AU.ctx.state!=='running')AU.ctx.resume().then(()=>{try{if(BGMS&&AU.ctx.state==='running'&&typeof setBgmVol==='function')setBgmVol();}catch(e){}}).catch(()=>{});}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();try{AU.ctx&&AU.ctx.suspend();}catch(e){}}else{auWake();setTimeout(auWake,300);}});
 addEventListener('pageshow',auWake);addEventListener('focus',auWake);addEventListener('pagehide',()=>save());
 ['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,auWake,{capture:true,passive:true}));setInterval(()=>{if(!document.hidden)auWake();},2000);
