@@ -11,6 +11,15 @@
       ],
       "id": "fab-item-0456",
       "base": "90be8fb1f0d71b28ef91e2aeeab0c1a1fb2c6e13"
+    },
+    "FAB-MOB-0456": {
+      "agent": "manual",
+      "branch": "dot/ultra-mobile-0456",
+      "paths": [
+        "src/js/arayuz/80_mobile.js"
+      ],
+      "id": "fab-mob-0456",
+      "base": "b3339f9ab9f9fd15c1af29094fbb3bc095e5d4da"
     }
   }
 }
