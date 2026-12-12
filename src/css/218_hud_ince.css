@@ -5,6 +5,29 @@
   font-family:'KMCinzel',Cinzel,Georgia,'Noto Sans Symbols 2',serif!important
  }
  @media (orientation:landscape){
+  /* Tek kaynak göstergesi grubu: gerçek küreler altta, ikinci bar yok.
+     Portre altındaki eski tecrübe çubuğu da oyun görüşünü kapatmasın. */
+  #hud :is(#hgbH,#hgbM,#plate #pXp){display:none!important}
+  body:is(.hud-pc,.hud-mob) #hud :is(#plate,#pTx){background:none!important;box-shadow:none!important}
+  body:is(.hud-pc,.hud-mob) #hud #pTx :is(b,small){text-shadow:0 1px 3px #080709,0 0 5px #080709}
+  body:is(.hud-pc,.hud-mob) #hud #mmc{
+   background:#0b0a093d!important;box-shadow:0 0 0 1px #ae977295,0 0 5px #0005!important
+  }
+  body:is(.hud-pc,.hud-mob) #hud #mm{opacity:.80}
+  body.hud-pc #hud #slots{
+   background:linear-gradient(90deg,transparent,#100e0b62 18% 82%,transparent)!important;
+   border-color:#8f76504d!important;box-shadow:none!important
+  }
+  body.hud-pc #hud #slots::after{background:none!important;border-top-color:#8f76504d}
+  body:is(.hud-pc,.hud-mob) #hud :is(#ctx,#bSet,#bInv,#bSk,#bPas){background:#16120d69!important;box-shadow:0 0 0 1px #a5895955!important}
+  body.hud-mob #hud :is(#hgm .hg-row,.hg-orb):not(.low),
+  body.hud-pc #hud .hg-orb:not(.low){
+   background:linear-gradient(#19161980,#08070a80) padding-box,
+     conic-gradient(#d3b27a86,#6245238c 30%,#c5a7758c 58%,#60482e85 83%,#d3b27a86) border-box!important;
+   box-shadow:0 0 0 1px #0e0a0b9c,0 2px 5px #0006!important
+  }
+  body:is(.hud-pc,.hud-mob) #hud :is(#hgm .hg-row>i,.hg-orb .hg-liq){opacity:.76}
+  body.hud-mob #joyb{background:radial-gradient(circle,#362e241a,transparent 72%);box-shadow:inset 0 0 0 1px #9c815439}
   body.hud-mob{
    --ink218:clamp(.73,calc(.82 * var(--tb12,1)),1);
    --t-mm:clamp(72px,calc(clamp(86px,25vmin,114px) * var(--ink218)),114px)!important;
@@ -18,8 +41,8 @@
    --edge218:calc(100% * var(--ink218));
    --trim218:#b29267;--tone218:#30251c;
    border:0!important;box-shadow:none!important;
-   background:radial-gradient(closest-side,var(--tone218),#15100f calc(var(--edge218) - 3px),
-    var(--trim218) calc(var(--edge218) - 2px),#100d0b var(--edge218),transparent calc(var(--edge218) + 1px))!important
+   background:radial-gradient(closest-side,color-mix(in srgb,var(--tone218) 66%,transparent),#15100f68 calc(var(--edge218) - 3px),
+    var(--trim218) calc(var(--edge218) - 2px),#100d0b7c var(--edge218),transparent calc(var(--edge218) + 1px))!important
   }
   body.hud-mob #slots #s0{--tone218:#70241b;--trim218:#f2be87}
   body.hud-mob #slots #sR{--tone218:#2e5558;--trim218:#8bc1c0}
