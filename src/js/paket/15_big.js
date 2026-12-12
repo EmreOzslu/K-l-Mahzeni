@@ -33,7 +33,7 @@ function compareIt(it){if(!it||it.kind!=='gear'||it.unid)return null;const sig=e
  if(it.cls&&it.cls!==P.cls)return CMP.c[it.id]={sc:0,d:0,h:0,a:0};const sl=it.slot==='ring'?slotFor(it):it.slot;if(!(sl in P.eq)&&!DOLL.includes(sl))return null;
  const b=measure(),n=previewStats09(it,sl,measure);
  const pd=b.d?(n.d-b.d)/b.d:0,ph=b.h?(n.h-b.h)/b.h:0,pa=b.a?(n.a-b.a)/Math.max(1,b.a):0;const sc=Math.max(0,Math.min(100,Math.round(50+pd*180+ph*120+pa*30)));return CMP.c[it.id]={sc,d:pd,h:ph,a:pa};}
-const pct=v=>`<span class="${v>.001?'up':v<-.001?'dn':''}">${v>0?'+':''}${(v*100).toFixed(1)}%</span>`;
+const pct=v=>`<span class="${v>.001?'up':v<-.001?'dn2':''}">${v>0?'+':''}${(v*100).toFixed(1)}%</span>`;
 {const _tf3=tipFull;tipFull=function(sel){let h=_tf3(sel);try{if(sel&&sel.it&&sel.src==='inv'&&sel.it.kind==='gear'){const c=compareIt(sel.it);if(c)h=h.replace(h.includes('<div class="cmpStats">')?'<div class="cmpStats">':'<div class="xlk">',`<div class="xcmp"><b>${sel.it.slot==='ring'?ringLabel09(slotFor(sel.it)):T16('Takarsan','If equipped')}</b><span>DPS ${pct(c.d)}</span><span>${T16('Can','Life')} ${pct(c.h)}</span><span>${T16('Savunma','Defense')} ${pct(c.a)}</span><em style="--s:${c.sc}">${c.sc}</em></div>$&`);}}catch(e){}return h;};}
 {const _ch2=cellHTML;cellHTML=function(it,attr,sel){let h=_ch2(it,attr,sel);if(it&&it.kind==='gear'&&!it.unid&&PANEL==='inv'){const c=CMP.c[it.id];if(c&&c.sc)h=h.replace(/<\/button>$/,`<b class="scb" style="--s:${c.sc}">${c.sc}</b></button>`);}return h;};}
 let UPONLY=false;

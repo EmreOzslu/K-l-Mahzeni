@@ -21,7 +21,7 @@ if(it.k&&typeof MATS!=='undefined'&&MATS[it.k])a.push(MATS[it.k].n)}catch(e){}re
 cellHTML=function(it,attr,sel){if(it&&SR120.it.length<4000){SR120.it.push(it)
 attr=(attr||'')+` data-sr120="${SR120.it.length-1}"`}return _c.call(this,it,attr,sel)}}
 function srHTML120(q){const en=typeof LANG12!=='undefined'&&LANG12==='en'
-return `<div class="sr120"><input type="search" data-sr120q="1" value="${esc(q||'')}" placeholder="${en?'Search: name, type, mod… (e.g. ring, fire)':'Ara: ad, tür, özellik… (örn. yüzük, ateş)'}" aria-label="${en?'Search items':'Eşya ara'}" maxlength="30" enterkeyhint="search"><b class="sr120n"></b><button type="button" class="sr120x" aria-label="${en?'Clear':'Temizle'}">✕</button></div>`}
+return `<div class="sr120"><input type="search" data-sr120q="1" value="${esc(q||'')}" placeholder="${PANEL==='inv'?(en?'Search items…':'Eşya ara…'):(en?'Search: name, type, mod… (e.g. ring, fire)':'Ara: ad, tür, özellik… (örn. yüzük, ateş)')}" aria-label="${en?'Search items':'Eşya ara'}" maxlength="30" enterkeyhint="search"><b class="sr120n"></b><button type="button" class="sr120x" aria-label="${en?'Clear':'Temizle'}">✕</button></div>`}
 function srApply120(){const B=$('#pBody')
 if(!B)return
  const q=srNorm120(SR120.q[srKey120()]||'').trim(),box=B.querySelector('.sr120')

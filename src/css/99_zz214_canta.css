@@ -1,0 +1,87 @@
+/* Arama, yükler ve toplu işlemler çanta sekmelerinden bağımsız. */
+html body #panel[data-k02="inv"] #pBody{
+ --u:calc(1px / var(--pz,1));--space:calc(6 * var(--u));
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;
+ align-content:start;align-items:center;gap:var(--space);scroll-padding:var(--space)}
+#panel #pBody:has(>.inv5)>*{grid-column:1/-1;min-width:0}
+html body #panel[data-k02="inv"] #pBody>.sr120{grid-area:1/1;margin:0!important;position:relative!important;padding:0!important}
+html body #panel[data-k02="inv"] #pBody>.arm15{grid-area:1/2;overflow-x:auto;flex-wrap:nowrap;margin:0!important;gap:4px}
+html body #panel[data-k02="inv"] #pBody>.bar14{grid-area:1/3;margin:0;gap:3px}
+html body #panel[data-k02="inv"] #pBody>.arm15 .btn{
+ min-height:calc(37 * var(--u))!important;min-width:calc(35 * var(--u))!important;
+ padding-inline:calc(7 * var(--u))!important;color:#e1d0b9}
+html body #panel[data-k02="inv"] #pBody>.arm15 .btn::after{inset:0}
+html body #panel[data-k02="inv"] #pBody>.sr120 input{
+ font:500 calc(13 * var(--u))/1.2 system-ui,sans-serif!important;
+ min-height:calc(37 * var(--u))!important;border-radius:4px;background:#0c0d0fee;border-color:#60513d}
+html body #panel[data-k02="inv"] #pBody>.bar14 .ib14{
+ width:calc(39 * var(--u))!important;height:calc(39 * var(--u))!important;
+ border-color:#594a39;background:linear-gradient(#312821,#171619);border-radius:4px}
+#panel #pBody>.bar14 .ib14 svg{width:52%;height:52%}
+html body #panel[data-k02="inv"] #pBody>.inv5{
+ height:auto;grid-column:1/-1;min-width:0;align-items:start;gap:var(--space);
+ grid-template-columns:20% minmax(0,1fr) 31%}
+#panel #pBody .inv5 :is(.dollw,.tipw,.bagw){min-width:0}
+#panel #pBody .inv5 .bagw{grid-column:auto;order:0}
+#panel #pBody .inv5 .bt5{gap:3px;align-items:center;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+html body #panel #pBody .inv5 .bt5 .tab{
+ flex:1 0 auto;font:650 calc(12 * var(--u))/1.2 system-ui,sans-serif!important;
+ min-height:calc(36 * var(--u))!important;padding:0 calc(6 * var(--u))!important;border-radius:3px}
+html body #panel #pBody .inv5 .bt5 .tab::after{inset:0}
+#panel #pBody .inv5 .cap5{min-width:max-content;margin:0 3px}
+#panel #pBody .inv5 .bag5{grid-template-columns:repeat(8,minmax(0,1fr));gap:calc(3 * var(--u));
+ padding:calc(4 * var(--u));background:#0b0b0dd9;border:1px solid #534739;border-radius:5px}
+#panel #pBody .inv5 .ic5{border-radius:4px}
+#panel #pBody .inv5 button.ic5 svg{width:76%;height:76%}
+html body #panel #pBody .inv5 .ic5.e.sl{color:#897660;opacity:1;background:#191919;border:1px solid #594c3c}
+#panel #pBody .inv5 .doll5{background:radial-gradient(ellipse at 50% 45%,#493627,#141313 75%);border:1px solid #695239;border-radius:5px}
+#panel #pBody .inv5 .doll5 .sil{color:#deb47a22}
+html body #panel #pBody .inv5 .tipw{
+ position:sticky;top:0;max-height:calc((100dvh - 110px) / var(--pz,1));overflow:auto;
+ overscroll-behavior:contain;scrollbar-color:#997746 #1a1512;scrollbar-width:thin}
+html body #panel #pBody .inv5 .tip{
+ padding:calc(9 * var(--u));font:500 calc(13 * var(--u))/1.45 system-ui,sans-serif!important;
+ color:#ebdcc7;border-top:2px solid var(--rc)!important;border-radius:4px}
+#panel #pBody .inv5 .tip .tih{display:flex;gap:8px;align-items:center;text-align:left}
+html body #panel #pBody .inv5 .tip .tih h3{font-size:calc(15 * var(--u))!important;line-height:1.25;overflow-wrap:anywhere;text-align:left}
+#panel #pBody .tip :is(.bs,.im,.md,.tip0,.vi,.asp,.tmp){font:inherit;letter-spacing:0}
+#panel #pBody .tip .tip0{padding:calc(25 * var(--u)) 0}
+#panel #pBody .tip .tip0::before{content:"";display:block;height:calc(28 * var(--u));background:var(--raven190) center/100% auto no-repeat;margin-bottom:8px}
+#panel #pBody .tip .tip0 small{font:500 calc(12 * var(--u))/1.4 system-ui,sans-serif;color:#b7c79f}
+@media(orientation:landscape) and (max-height:540px){
+ html body #panel #pBody .inv5 .doll5{max-width:none;aspect-ratio:1/1.23}
+ html body #panel #pBody .inv5 .ds .ic5{width:calc(41 * var(--u));height:calc(41 * var(--u))}
+ html body #panel #pBody .inv5 button.ic5[data-eq]::after{inset:-1px}
+ #panel #pBody .inv5 .chr .ic5{width:calc(37 * var(--u));height:calc(37 * var(--u))}
+}
+@media(max-width:790px) and (orientation:landscape){
+ html body #panel[data-k02="inv"] #pBody{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto}
+ #panel #pBody>.arm15>span{display:none}
+ html body #panel[data-k02="inv"] #pBody>.inv5{grid-template-columns:21% minmax(0,1fr) 28%}
+ html body #panel #pBody .inv5 .ds .ic5{width:calc(35 * var(--u));height:calc(35 * var(--u))}
+}
+@media(orientation:portrait),(max-width:575px){
+ html body #panel[data-k02="inv"] #pBody{display:block}
+ html body #panel[data-k02="inv"] #pBody>.inv5{grid-template-columns:1fr}
+ html body #panel #pBody .inv5 .tipw{position:static;order:-1}
+ #panel #pBody .inv5 .bagw{order:-2}
+}
+#panel #pBody .tip .xcmp .dn2{color:#ff9287}
+#panel #pBody .tip .xcmp{font:600 calc(12 * var(--u))/1.3 system-ui,sans-serif}
+#panel #pBody .inv5 .tip .tih .tic{flex-shrink:0}
+#panel #pBody .inv5 .tip .tih .tic svg{width:80%;height:80%}
+@media(min-height:541px) and (orientation:landscape){
+ #panel #pBody .inv5 .doll5{aspect-ratio:1/1.42}
+ #panel #pBody .inv5 .ds .ic5{width:clamp(40px,4vw,52px);height:auto}
+ #panel #pBody .inv5 .ds small{font:500 11px/1.1 system-ui,sans-serif;color:#c8b799}
+}
+html body #panel[data-k02="inv"] #pBody>.bar14 button.ib14{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-width:calc(44 * var(--u));min-height:calc(44 * var(--u));padding:0;gap:2px;
+ font:600 calc(17 * var(--u))/1 system-ui,sans-serif}
+html body #panel #pBody>.bar14 button.ib14 svg{width:calc(18 * var(--u));height:calc(18 * var(--u));pointer-events:none}
+#panel #pBody>.bar14 button.ib14::after{
+ content:attr(data-caption);position:static;display:block;pointer-events:none;
+ font:600 calc(10 * var(--u))/1.15 system-ui,sans-serif;letter-spacing:0;color:#f1dfbe}
+#panel #pBody>.bar14 button.ib14:is([data-bulk="junk"],[data-bx="salv"]){color:#eca184}
+html body #panel #pBody>.bar14 button.ib14.on{border-color:#eac18c;background:#50361c}

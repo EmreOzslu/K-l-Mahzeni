@@ -1,0 +1,95 @@
+/* Kül Mahzeni • giriş */
+html body #startO.fr5{
+ background:linear-gradient(90deg,#08090bee,transparent 53%),url("assets/ui/esik.webp") 42% center/cover no-repeat,#0b0c0d;
+}
+#startO.fr5 .fr5w::after{box-shadow:inset 0 0 9vmin #06060899}
+#startO.fr5 .fr5tag{display:none}
+html body #startO.fr5 .fr5l{
+ width:min(41vw,480px);max-height:calc(100dvh - 24px - var(--st,0px) - var(--sb,0px));
+ gap:clamp(10px,3vh,30px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#846444 transparent;
+}
+#startO.fr5 .fr5logo .kmMark210{
+ font-size:min(4.2vw,52px);color:#f6e6c7;letter-spacing:.08em;
+ text-shadow:0 1px #fff5da,0 3px 12px #030305}
+#startO.fr5 .fr5logo #s1title{max-width:min(72%,308px,55vh)}
+html body #startO.fr5 .fr5m .fr5i:not(.hide):not(.fr5c){
+ display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;
+ gap:3px 12px;align-content:center;padding:9px 16px;min-height:58px;
+ color:#ffeccc;font:700 clamp(14px,1.56vw,19px)/1.2 var(--ft76),Georgia,serif;
+ background:linear-gradient(95deg,#231d18ee,#131719c9);border:1px solid #80634488;
+ border-radius:3px;box-shadow:inset 0 1px #fff1ba0d;transform:none
+}
+html body #startO.fr5 .fr5m .fr5i:not(.hide):not(.fr5c)::before{
+ grid-row:1/3;align-self:center;box-sizing:border-box;width:34px;height:34px;
+ border:1px solid #a68855;border-radius:50%;color:#fce1a4;background:radial-gradient(#473522,#191514);font:19px/1 Georgia,serif}
+html body #startO.fr5 .fr5m .fr5i[data-sub]::after{
+ position:static;grid-column:2;color:#c9bda7;letter-spacing:.01em;font:500 clamp(11px,1.1vw,14px)/1.3 system-ui,sans-serif}
+html body #startO.fr5 .fr5m:not(:has(#bCont:not(.hide))) #bNew.fr5i:not(:disabled):not(.hide),
+html body #startO.fr5 .fr5m button.fr5i:not(.hide):not(:disabled):is(:focus-visible,:hover){
+ background:linear-gradient(100deg,#593020f5,#291a13e8);border-color:#c69861;
+ box-shadow:inset 3px 0 #e8ae69,inset 0 1px #ffebbf33}
+#startO.fr5 .fr5m button:active{filter:brightness(1.2)}
+#startO.fr5 .fr5hint,#startO.fr5 #fr5acc small{font:500 12px/1.45 system-ui,sans-serif;color:#d7c6ae}
+#startO.fr5 #fr5acc{background:#0b0b0ee6;border:1px solid #997d5b;min-height:44px;box-sizing:border-box}
+@media(max-height:520px){
+ html body #startO.fr5 .fr5l{gap:8px;max-height:calc(100dvh - 42px)}
+ #startO.fr5:has(#bCont:not(.hide)) .fr5logo #s1title{max-width:min(58%,40vh)}
+ #startO.fr5 #fr5acc small{font-size:11px}
+}
+@media(max-height:365px) and (orientation:landscape){
+ #startO.fr5:has(#bCont:not(.hide)) #s1title{display:none}
+ html body #startO.fr5 .fr5m .fr5i:not(.hide):not(.fr5c){padding-block:5px;min-height:48px}
+}
+/* Portreyi renk duvarlarına kesmeden erit. */
+@media(orientation:landscape){
+ html body #createO.cr5.folio178.art174-on .classArt174 img{
+  width:calc(100% - var(--right178));height:calc(100% - var(--rail178) + 12px);
+  top:0;object-fit:cover;object-position:50% 5%;
+  mask-image:linear-gradient(90deg,transparent,#000 17%,#000 77%,transparent)}
+ html body #createO.cr5.folio178 .classArt174::before{
+  background:linear-gradient(#11130fc9,transparent 19%,transparent 64%,#101311 99%)}
+ #createO.folio178 .kmNav210{border-radius:3px;background:#0e1111ed;border-color:#8b734d}
+ #createO.folio178 #cGo{background:linear-gradient(#fae5b3,#ddbb80);color:#1a130c}
+}
+#labels .lbl.npc.covered162{visibility:hidden!important}
+#labels .lbl.npc:not(.pl){background:#14110ee6;border:1px solid #80664a99;color:#ffe9be;
+ text-shadow:0 1px 2px #000;border-radius:3px;font:650 12px/1.3 system-ui,sans-serif;padding:3px 7px}
+html body.hud-mob #labels .lbl.npc:not(.pl){font-size:11px!important}
+#labels .lbl.npc>span{color:#d8c4a6!important}
+html body.hud-mob #hud #plate{zoom:.86!important}
+html body.hud-mob #hud #plate #lvS{display:none}
+html body.hud-mob #hud #plate #lvN{font-size:14px!important}
+html body.hud-mob #hud #plate #lvC{font:500 12px/1.25 system-ui,sans-serif!important;color:#eddec1}
+html body.hud-mob #hud #slots .hs.empty{border:1px solid #998369a6!important;opacity:.88!important;background:#100f10ba!important}
+html body.hud-mob #hud #slots .hs.empty .lkv{font:650 11px/1.1 system-ui,sans-serif!important;letter-spacing:0;color:#ede0c7}
+html body.hud-mob #hud #slots #sR{border-radius:50%!important;border:1px solid #87acae!important;
+ background:radial-gradient(ellipse at 45% 25%,#335557,#131a1d 72%)!important;
+ box-shadow:0 0 0 2px #121213,inset 0 0 0 2px #0c1013,inset 0 0 0 3px #609296!important}
+html body.hud-mob #hud #slots #sR .hg-lab{display:none}
+html body.hud-mob #hud #slots #sR .hg-run{color:#dbffff;inset:18%;
+ --hg-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='23' cy='6' r='3.1'/%3E%3Cpath d='M2 8h10l-3 2H2zm-1 6h7l-1 2H1zm10 1 5-6 6 1 2 5 6-2-1 3-7 3-3-4-3 4 6 3-3 8-3-1 2-5-7-3 3-7-4 3-5-1zM1 26l7-2 3-4 4 2-5 5-8 2z'/%3E%3C/svg%3E")}
+html body.hud-mob #hud #slots #s0 .hg-skull{inset:16%;color:#fff0c5;
+ --hg-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M8 37Q22 29 39 5Q31 29 8 37M6 42Q27 37 44 15Q32 39 6 42M5 32Q17 22 27 7Q22 25 5 32M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z'/%3E%3C/svg%3E")}
+html body.hud-mob #hud :is(#f0,#f1)>b{
+ position:absolute!important;right:-1px!important;bottom:-2px!important;
+ min-width:16px;border:1px solid #977444;border-radius:10px;background:#100e0c;
+ font:700 11px/15px system-ui,sans-serif!important;color:#ffeaca}
+html body #createO.cr5.folio178 #cCloak .sw.on{position:relative}
+html body #createO.cr5.folio178 #cCloak .sw.on::after{
+ content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 18px/1 system-ui;
+ text-shadow:0 1px 4px black}
+html body #createO.cr5.folio178 .folioRailHead178 small{display:none}
+html body.hud-mob #hud #slots #sR .kc118 rect{rx:50%;ry:50%}
+html body #startO.fr5 .fr5m #bNew.fr5i:not(.hide):not(:disabled):not(.fr5c){
+ border-color:#b18353;background:linear-gradient(110deg,#542e1e,#211814e8);color:#ffedcd}
+/* Dar ekranda iki ayrı satır. Harita altındaki etkileşim tuşunu örtme. */
+html body.hud-mob #banner.show{
+ top:calc(var(--t-st,0px) + 6px)!important;right:50%!important;translate:50% 0;
+ flex-direction:column;align-items:center;gap:2px;max-width:min(39vw,340px)!important;
+ text-align:center!important;background:linear-gradient(90deg,transparent,#100f0ef0 14% 86%,transparent)!important;
+ border:0!important;padding:4px 12px!important;pointer-events:none}
+html body.hud-mob #banner.show :is(h2,p){
+ width:100%;max-width:100%!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ font:650 12px/1.2 system-ui,sans-serif!important;letter-spacing:.015em!important}
+html body.hud-mob #banner.show p{color:#eadcc6!important;font-weight:500!important;font-size:11px!important}
+html body.pnlo10 #banner{visibility:hidden!important}

@@ -12,15 +12,20 @@ const IC14={smart:['ϟ','Akıllı kuşan'],junk:['¤','Gereksizi sat'],salv:['�
  if(PANEL!=='inv')return r;const b=$('#pBody');if(!b||b.querySelector('.bar14'))return r;
  const bar=document.createElement('div');bar.className='bar14';const menu=document.createElement('div');menu.className='menu14';
  const bx=b.querySelector('.bagx'),pick=(sel)=>b.querySelector(sel);
+ const captions={smart:T16('Kuşan','Equip'),junk:T16('Sat','Sell'),salv:T16('Sök','Salvage'),id:T16('Tanı','Identify')};
  const pri={smart:pick('[data-bulk="smart"]'),junk:pick('[data-bulk="junk"]'),id:pick('[data-bulk="id"]'),salv:pick('[data-bx="salv"]')};
- for(const k of['smart','junk','salv','id']){const e=pri[k];if(!e)continue;e.className='ib14';e.textContent=IC14[k][0];e.title=IC14[k][1];e.setAttribute('aria-label',IC14[k][1]);bar.appendChild(e);}
+ for(const k of['smart','junk','salv','id']){const e=pri[k];if(!e)continue;e.className='ib14';e.dataset.caption=captions[k];
+  if(k==='id')e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>';
+  else e.textContent=IC14[k][0];
+  e.title=IC14[k][1];e.setAttribute('aria-label',IC14[k][1]);bar.appendChild(e);}
  const gear=document.createElement('button');gear.type='button';gear.className='ib14 g14';gear.textContent='⚙';gear.title='Filtre, sıralama, toplu satış';gear.setAttribute('aria-label','Filtre ve sıralama');bar.appendChild(gear);
  if(bx){for(const e of bx.querySelectorAll('[data-bx]'))if(e!==pri.salv)e.remove();menu.appendChild(bx);}
  const rest=[...b.querySelectorAll('[data-bulk]')].filter(e=>!e.classList.contains('ib14'));if(rest.length){const rw=document.createElement('div');rw.className='bgxs';rw.innerHTML='<small>Toplu</small>';for(const e of rest){e.className='tg act';rw.appendChild(e);}menu.appendChild(rw);}
  for(const e of b.querySelectorAll('.bagx .tg.act'))e.remove();
  const old=[...b.querySelectorAll('.row')].find(x=>!x.children.length&&!x.textContent.trim());if(old)old.remove();
- gear.onclick=()=>{menu.classList.toggle('on');gear.classList.toggle('on');};
- const bt=b.querySelector('.bt5');if(bt){bt.appendChild(bar);}else b.insertAdjacentElement('afterbegin',bar);
+ gear.dataset.caption=T16('Filtre','Filter');gear.setAttribute('aria-expanded','false');
+ gear.onclick=()=>{const on=menu.classList.toggle('on');gear.classList.toggle('on',on);gear.setAttribute('aria-expanded',String(on));};
+ b.insertAdjacentElement('afterbegin',bar);
  const host=b.querySelector('.bagw')||b;host.insertBefore(menu,host.querySelector('.bag5')||null);
  const isA=ev=>ev.target.closest&&ev.target.closest('.ib14')&&!ev.target.closest('.g14');bar.addEventListener('click',ev=>{if(isA(ev))INV14.snap=snap14();},true);bar.addEventListener('click',ev=>{if(isA(ev))undoBar14();});}catch(e){console.warn('inv14',e);}return r;};}
 {const _cp=closePanel;closePanel=function(){document.body.classList.remove('pan14');return _cp.apply(this,arguments);};}

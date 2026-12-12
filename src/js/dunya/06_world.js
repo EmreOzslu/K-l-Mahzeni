@@ -210,9 +210,12 @@ function buildTiles(z){const M=actMats(z.kind==='town'?'town':z.act),W=z.W,H=z.H
  const fg=new THREE.BoxGeometry(1,.6,1);
  fl.forEach((arr,v)=>{if(!arr.length)return;const im=new THREE.InstancedMesh(fg,v>=2?MG.floor[v-2]:M.floor[v],arr.length);arr.forEach(([x,y],k)=>{q.setFromAxisAngle(Y,RI(0,3)*Math.PI/2);p.set(x+.5,-.3+R(-.012,.012),y+.5);s.set(1,1,1);m.compose(p,q,s);im.setMatrixAt(k,m);
   const w=warm(x+.5,y+.5),b=R(.82,1.04);c.setRGB(b*(1+w*.5),b*(1+w*.22),b*(1+w*.02));im.setColorAt(k,c);});z.group.add(im);});
+ // Kapalı mahzenlerde duvar gövdesi koyu, üst taşları soğuk gri.
+ // Mevcut örnek renkleri kullanılır, tohum ve hücre boyutları korunur.
+ const crypt=z.kind==='dungeon'&&!OUT;
  const wim=new THREE.InstancedMesh(RG.box,M.wall,wl.length),cim=new THREE.InstancedMesh(RG.box,M.cap,wl.length);
  wl.forEach(([x,y],k)=>{const pl=z.pil.has(y*W+x),h=pl?2.6:(z.kind==='town'||(z.hs9&&z.hs9.has(y*W+x))?R(2.2,2.6)+(x%3===0?.4:0):R(.95,1.4)),sw=pl?.78:1;q.identity();p.set(x+.5,h/2-.05,y+.5);s.set(sw,h,sw);m.compose(p,q,s);wim.setMatrixAt(k,m);
-  const w=warm(x+.5,y+.5),b=R(.75,1.05);c.setRGB(b*(1+w*.45),b*(1+w*.2),b);wim.setColorAt(k,c);p.set(x+.5,h,y+.5);s.set(sw+.08,.1,sw+.08);m.compose(p,q,s);cim.setMatrixAt(k,m);cim.setColorAt(k,c);});
+  const w=warm(x+.5,y+.5),b=R(.75,1.05);c.setRGB(b*(1+w*.45),b*(1+w*.2),b);if(crypt)c.multiplyScalar(.53);wim.setColorAt(k,c);p.set(x+.5,h,y+.5);s.set(sw+.08,.1,sw+.08);m.compose(p,q,s);cim.setMatrixAt(k,m);if(crypt)c.setRGB(b*(.39+w*.22),b*(.43+w*.12),b*.56);cim.setColorAt(k,c);});
  z.group.add(wim,cim);
  if(trees.length){const tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.2,1,6),mkMat(0x3a2a1c),trees.length),fo1=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),mkMat(0x2a4a2a,{r:.95}),trees.length),fo2=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),mkMat(0x325a30,{r:.95}),trees.length);
   const rk=[];trees.forEach(([x,y],k)=>{const near=nearOpen(z,x,y);const isRock=near&&hash2(x,y,7)<.22;const ox=R(-.3,.3),oz=R(-.3,.3);const h=isRock?0:R(2.4,4.4)*(near?.6:1);
