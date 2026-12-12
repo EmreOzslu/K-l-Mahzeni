@@ -50,6 +50,27 @@
         "src/js/paket/60_final.js",
         "src/js/paket/99zzzzzzzzzzzz_fix26.js"
       ]
+    },
+    "KM24-TELEGRAPH-217": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-telegraph-217",
+      "branch": "dot/km24-telegraph-217",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/js/x/217_tehlike_isareti.js"
+      ]
+    },
+    "KM24-DAMAGE": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-damage",
+      "branch": "dot/km24-damage",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/js/arayuz/09_ui.js",
+        "src/js/arayuz/34_mobclean.js",
+        "src/js/cekirdek/99zzz_perf12.js",
+        "src/js/x/67_okunur.js"
+      ]
     }
   }
 }
