@@ -399,3 +399,4 @@
 | `x/192_ejder_kilici.js` | 192 · Ejder Kılıcı. İki kara mine kıvrımı arasında yüzen seladon pullar. | 3 |
 | `x/193_demir_salkim.js` | 193 · Demir Salkım. Üç mühür yaprağı altında asılı arma damlaları; | 3 |
 | `x/194_ruh_kuresi.js` | 194 · Ruh Küresi: bronz meridyenlerde sıkışmış bir fırtına. | 3 |
+| `x/195_kan_degnegi.js` | 195 · Kan Değneği. Kemik halkalarda nar taneleri, nadirde yana açılan oyma taç. | 4 |
