@@ -98,7 +98,8 @@
       "branch": "dot/km24-font-preload",
       "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
       "paths": [
-        "src/template.html"
+        "src/template.html",
+        "src/js/x/76_faz1.js"
       ]
     }
   }
