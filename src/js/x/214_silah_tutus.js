@@ -194,8 +194,21 @@
   const grip=pos(V[2],r.handR),guide=V[3].set(0,cross?-.025:0,z).applyMatrix4(W.matrixWorld);
   // En küçük gerekli taşıma: destek erişemezse iki avucu birlikte yaklaştır.
   const offset=V[4].subVectors(guide,left),move=V[5].copy(offset).clampLength(0,span).sub(offset);
-  grip.addScaledVector(move,1-release).sub(right).clampLength(0,radius).add(right);
-  guide.add(V[13].subVectors(grip,pos(V[14],r.handR))).lerp(pos(V[15],r.handL),release);
+  if(heavy){
+   // Preserve the authored separation, projecting both palms together onto
+   // the intersection of their reach volumes. The old single projection
+   // could put the second palm out of reach again when the first was clamped.
+   const between=V[13].subVectors(guide,grip),to=V[14];
+   for(let i=0;i<4;i++){
+    offset.copy(grip).add(between).sub(left);
+    move.copy(offset).clampLength(0,span).sub(offset);
+    grip.add(move);to.copy(grip).sub(right).clampLength(0,radius);grip.copy(right).add(to);
+   }
+   guide.copy(grip).add(between);
+  }else{
+   grip.addScaledVector(move,1-release).sub(right).clampLength(0,radius).add(right);
+   guide.add(V[13].subVectors(grip,pos(V[14],r.handR))).lerp(pos(V[15],r.handL),release);
+  }
   solve(r,R,right,grip,1);
   solve(r,L,left,guide,-1);
   swivel(R,W,1);swivel(L,W,1-release);
