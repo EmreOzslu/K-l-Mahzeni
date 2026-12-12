@@ -132,13 +132,13 @@ const cam={x:0,z:0,shake:0,zoom:1,px:0,pz:0};function camPunch(dx,dz,a){if(SET.s
 function shake(a){if(typeof rumble==='function')rumble(Math.min(1,a*1.6),Math.min(1,a*1.2),70+a*220);if(SET.shake===false)return;cam.shake=Math.min(1.1,cam.shake+a);}
 function hitstop(t){HS=Math.max(HS,t);}
 var CLA={x:0,z:0,m:1.5};
-// Yalnız normal oyunda: mesafe ve yataydan bakış açısı %10 azalır.
-// Sabit profilleri bir kez hesapla; yatay doğrultu, odak ve zoom aynıdır.
-function lens03(h,back){
- const d=.9*Math.hypot(h,back),pitch=.9*Math.atan2(h,back);
+// Normal yatay kamera: önceki mesafenin %107'si, bakış açısının %94'ü.
+// Dikey profil, yön, hedef ve zoom değişmez; profiller yalnız bir kez hesaplanır.
+function lens03(h,back,range=.9,tilt=.9){
+ const d=range*Math.hypot(h,back),pitch=tilt*Math.atan2(h,back);
  return {h:d*Math.sin(pitch),back:d*Math.cos(pitch)};
 }
-const wide03=lens03(13.8,7.6),tall03=lens03(19,9);
+const wide03=lens03(13.8,7.6,.9*1.07,.9*.94),tall03=lens03(19,9);
 function gameView03(){
  if(MODE!=='play'||!Z||IN27.on||SHIP176.active||(K21.desc&&K21.cage)||
     (REH96.on&&REH96.st===0&&REH96.fly?.[REH96.fi]))return null;
