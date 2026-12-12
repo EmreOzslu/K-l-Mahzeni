@@ -109,3 +109,12 @@ html body #createO.cr5 #cCloak .sw.on{outline:2px solid #edcf96!important;outlin
  html body #createO.cr5 .cgo{bottom:0;background:#171412;position:static;padding:2px 0 0!important}
  html body #createO.cr5 .cr>*{flex-shrink:0}
 }
+
+/* Kafes Yemini: mevcut 3D sahnenin karaktere özel hareket kontrolü */
+#kafCreator173{margin:8px 0 0;padding:7px 8px;border:1px solid #62523e;border-left:2px solid var(--class-ink);background:linear-gradient(110deg,#33291f,#1b1714);color:#dacaad}
+#kafCreator173>strong{display:block;color:#e4cc9e;font-size:11px;letter-spacing:.14em;margin-bottom:4px}
+#kafCreator173>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+#kafCreator173 select,#kafCreator173 button{box-sizing:border-box;min-height:44px;min-width:0;padding:4px 7px;font-size:12px;color:#ead9bb;border:1px solid #766249;border-radius:2px;background:#272019}
+#kafCreator173 button{background:#4b3825;white-space:nowrap}
+#kafCreator173 :focus-visible{outline:2px solid #e4bf7f;outline-offset:2px}
+#kafCreator173 small{display:block;color:#bbae97;font-size:11px;margin-top:5px}

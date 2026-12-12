@@ -156,3 +156,45 @@ function openStudio173(){
  sw.textContent=label();sw.onclick=()=>{SET.kafes173=!enabled173();saveSet();sw.textContent=label();};
  box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px';box.append(open,sw);p.prepend(box);
  return out;};}
+
+/* Karakter seçimi: aynı oyun sahnesi ve renderer; yalnız seçili sınıf yüklenir. */
+const CREATOR173={rig:null,entry:null,bank:null,clip:'idle',started:0,rev:0,reduced:matchMedia('(prefers-reduced-motion: reduce)')};
+function applyCreator173(r,K){
+ const v=CREATOR173;
+ if(MODE!=='create'||v.rig!==r||!v.bank)return false;
+ const c=v.bank.klip[v.clip];if(!c)return false;
+ const h=HAREKET173,dt=v.started?(performance.now()-v.started)/1000:0;
+ const phase=c.loop?(dt/c.sn)%1:Math.min(1,dt/c.sn);
+ const f=phase*(c.n-1),i=Math.min(c.n-2,Math.floor(f));
+ for(const b of K.bones){
+  const t=c.by[b.n];
+  b.b.quaternion.copy(t?h.q.slerpQuaternions(quat173(h.q0,t.a,i*4),quat173(h.q2,t.a,(i+1)*4),f-i):b.rest);
+ }
+ const t=c.t.find(x=>x.w===3&&x.name==='Root');
+ K.s.position.set(0,K.y0+(t?(t.a[i*3+1]+(t.a[(i+1)*3+1]-t.a[i*3+1])*(f-i)-t.a[1])/12000*K.s.scale.y:0),0);
+ return true;
+}
+{const _create=renderCreate;renderCreate=function(){
+ const out=_create.apply(this,arguments),v=CREATOR173,p=$('#clsInfo'),r=P&&P.rig;
+ if(MODE!=='create'||!r||!p)return out;
+ const h=text173,revision=++v.rev;
+ v.rig=r;v.bank=null;v.clip='idle';v.started=0;
+ const box=document.createElement('section');box.id='kafCreator173';
+ box.innerHTML='<strong>'+h('KAFES YEMİNİ','CAGE OATH')+'</strong><div><select disabled aria-label="'+h('Sınıf hareketleri','Class moves')+'"></select><button disabled type="button">'+h('İmzayı izle','Play signature')+'</button></div><small role="status">'+h('Sınıf provası yükleniyor…','Loading class rehearsal…')+'</small>';
+ p.appendChild(box);
+ const sel=box.querySelector('select'),btn=box.querySelector('button'),note=box.querySelector('small'),ent=bank173(SELCLS);
+ v.entry=ent;
+ if(!ent)return out;
+ // Tek sınıfın klipleri; sınıf hızla değiştirilirse geç yanıt yeni sahneyi ezmez.
+ ent.p.then(bank=>{
+  if(v.rev!==revision||MODE!=='create'||P.rig!==r||!box.isConnected)return;
+  if(!bank){note.textContent=h('Önizleme yüklenemedi.','Preview did not load.');return;}
+  v.bank=bank;v.started=v.reduced.matches?0:performance.now();
+  const caption=()=>{note.textContent=h('Zırh vitrini','Armor showcase')+' · '+bank.klip[v.clip].ad+' · 30 '+h('hareket','moves');};
+  for(const [id,c] of Object.entries(bank.klip))sel.add(new Option(c.ad,id));
+  sel.value='idle';sel.disabled=false;btn.disabled=false;caption();
+  function choose(id){if(MODE!=='create'||P.rig!==r||v.rev!==revision)return;v.clip=id;sel.value=id;v.started=performance.now();caption();}
+  sel.onchange=()=>choose(sel.value);btn.onclick=()=>choose('sig_a');
+ });
+ return out;
+};}

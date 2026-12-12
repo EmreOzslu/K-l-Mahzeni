@@ -11,3 +11,9 @@ Sekiz mevcut Blender sınıf rigine 30'ar yerinde hareket. Oyun modelleri çoğa
 ## Kaynak ve yenileme
 
 Blender/Three.js üretim paketinin GLB ve animasyonlar.json dosyalarını aynı klasöre aç; tools/hareket_bankasi.py ile assets/hareket klasörünü üret. Banka düzenli zaman adımlarını, quaternion ve kök konum örneklerini 16 bit olarak saklar. Üretim paketi ve bankalar, aynı sekiz 53 kemikli sınıf rigine dayanır.
+
+## Karakter seçimi
+
+- Sınıf seçerken tam zırh vitrini gösterilir; başlangıç ekipmanı değişmez. Hareket menüsünde seçili sınıfın 30 klibi, **İmzayı izle** ile ilk imza hareketi oynar.
+- Prova ek WebGL bağlamı veya ikinci model istemez. Yalnız seçili sınıfın hareket bankası indirilir; azaltılmış hareket tercihinde otomatik oynatma durur.
+- Sekiz sınıfta ortak kül tonlaması ve sınıfa özel renk dengesi; Kül Şövalyesinde Blender kaynaklı yemin kayışı ve kafes mührü. Temel anatomiler mevcut modellerdir.
