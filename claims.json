@@ -2,8 +2,8 @@
   "version": 1,
   "claims": {
     "FAB-PERF-0456": {
-      "agent": "manual",
-      "branch": "dot/fabrika-0456",
+      "agent": "gpt-6.3-astra",
+      "branch": "dot/ultra-perf-0456",
       "paths": [
         "src/js/cekirdek/76_r1.js"
       ],
@@ -11,8 +11,8 @@
       "base": "90be8fb1f0d71b28ef91e2aeeab0c1a1fb2c6e13"
     },
     "FAB-ITEM-0456": {
-      "agent": "manual",
-      "branch": "dot/fabrika-0456",
+      "agent": "gpt-6.3-astra",
+      "branch": "dot/item-reader-0456",
       "paths": [
         "src/js/arayuz/09_ui.js",
         "src/js/paket/15_big.js",
