@@ -395,3 +395,4 @@
 | `x/188_kiyamet_tirpani.js` | 188 · Kıyamet Tırpanı. Bakır pası üzerinde kırık kemik ay; boşlukta üç ruh taşı. | 3 |
 | `x/189_ejder_mizragi.js` | 189 · Ejder Mızrağı. Fırınlanmış mine, bakır pullar, nadir örneklerde çift kuyruklu sancak. | 4 |
 | `x/190_golge_yayi.js` | 190 · Gölge Yayı. İki kara yaprak arasında yosun damlaları; nadir örnekte oyuk defne kanatları. | 4 |
+| `x/191_tutulma_ciftesi.js` | 191 · Tutulma Çiftesi. İki gümüş ayın kırık yansımaları; nadirde dışarıda ikinci, açık bir taç. | 3 |
