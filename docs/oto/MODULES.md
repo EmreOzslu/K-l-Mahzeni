@@ -25,7 +25,7 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 31 |
-| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 52 |
+| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 53 |
 | `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 23 |
 | `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
 | `07d_extra.js` | combos · unique green effects · chapter boon cards · enemy variants · item variety | 21 |
@@ -445,3 +445,5 @@
 | `x/262_beceri_poz_baglari.js` | 262 · Ayrı sağ/sol el ve gövde pozları asıl becerilere bağlanır. | 10 |
 | `x/263_menzilli_beceri_pozlari.js` | 263 · Dört sınıfın ikincil becerileri. Yalnız yüklenirken poz verisi kurar. | 9 |
 | `x/264_nihai_beden_pozlari.js` | 264 · Nihai / Yol becerisinin gerçekleşen aşamasına takılan görsel poz. | 4 |
+| `x/265_kayitli_darbe_sesi.js` | 265 · CC0 recordings at true projectile and contact events. No gameplay state changes. | 4 |
+| `x/266_akrobatik_inis.js` | 266 · Geri sıçrama ve yansıma adımı: görünür sıkışma, havada taşıma, iniş. | 1 |

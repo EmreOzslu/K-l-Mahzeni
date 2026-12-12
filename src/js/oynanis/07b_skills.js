@@ -18,8 +18,7 @@ const ARCH={
    for(let k=.8;k<len;k+=1.1){const x=P.x+fx*k,z=P.z+fz*k;impactDecal(TEX.crack,x,z,R(1.4,2),0xffffff,.8,10);elBurst(x,.2,z,s.sk.el,.5);breakAt(x,z,1);}});},
  circle(s){after(firstSkillImpact07(s),()=>circleAt(P.x,P.z,s,s.p.r*Math.sqrt(s.area),1,true));},
  proj(s){const p=s.p,n=s.proj,sp=p.spread||.17;const k=p.kind;const sounds=k.startsWith('arrow')?'arrow':k==='fireball'?'fire':k==='bolt'?'zap':k==='ice'?'ice':'swing';
-  if(!cue262.tracked(s))sfx(sounds);
-  const fire=()=>{if(cue262.tracked(s)&&!cue262.phase(s))sfx(sounds);for(let i=0;i<n;i++){const a=P.face+(i-(n-1)/2)*sp;spawnProj({kind:k,x:P.x+Math.sin(a)*.6,z:P.z+Math.cos(a)*.6,y:1.1,ang:a,spd:p.spd||14,life:p.life||1.3,own:'p',s,r:k==='arrowbig'?.4:.28,pierce:s.pierce,bounce:s.bounce,expl:p.expl});}};
+  const fire=()=>{if(!(cue262.tracked(s)?cue262.phase(s):FOLEY281.release(s,k)))sfx(sounds);for(let i=0;i<n;i++){const a=P.face+(i-(n-1)/2)*sp;spawnProj({kind:k,x:P.x+Math.sin(a)*.6,z:P.z+Math.cos(a)*.6,y:1.1,ang:a,spd:p.spd||14,life:p.life||1.3,own:'p',s,r:k==='arrowbig'?.4:.28,pierce:s.pierce,bounce:s.bounce,expl:p.expl});}};
   if(s.sk.anim==='shoot')after(firstSkillImpact07(s),fire);else fire();if(k==='fireball')addLight(P.x,1.5,P.z,0xff8030,2,.15);},
  chain(s,t){sfx('zap');if(!t||!t.e){const[x,z]=tpos(null,6);boltFx([[P.x,1.2,P.z],[x,.3,z]],ELFX[s.sk.el]);return;}chainFrom(P.x,P.z,1.2,s,new Set(),false,t.e);},
  ground(s,t){const p=s.p;const[x,z]=p.self?[P.x,P.z]:tpos(t,6),r=p.r*Math.sqrt(s.area);

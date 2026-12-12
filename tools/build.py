@@ -113,6 +113,12 @@ def build(single=False):
             return externalize(name, text, written)
         if name == '49z_s1img.js':
             return inline_season(text)
+        if name == '265_kayitli_darbe_sesi.js':
+            import base64
+            def wave(match):
+                with open(os.path.join(ROOT, match.group(0)), 'rb') as fh:
+                    return 'data:audio/mpeg;base64,' + base64.b64encode(fh.read()).decode('ascii')
+            return re.sub(r'assets/combat-audio/[a-z0-9]+\.mp3', wave, text)
         return inline_audio(name, text)
 
     js = '\n'.join(module(f) for f in modules())

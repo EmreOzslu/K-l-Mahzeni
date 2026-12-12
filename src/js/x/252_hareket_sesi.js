@@ -139,13 +139,13 @@ const cue262=(()=>{
    const q={s,p:P,z:Z,w,cls,step,id,g,stamp:P.actStamp,t:T,phases:0,impact:false,ready:false};
    casts.set(s,q);players.set(P,q);
    // Anlık atışta çekişi salım sesine bindirme.
-   if(P.actContact07>=.055)q.ready=play(q,'wind',false);
+   if(P.actContact07>=.055&&!FOLEY281.ready(s))q.ready=play(q,'wind',false);
   },
   phase(s,phase='release'){
    const q=casts.get(s);if(!q||!live(q))return false;
    const bit=phase==='wave'?2:1;
    if(q.phases&bit)return true;
-   if(!play(q,phase,false))return false;
+   if(!(phase==='release'&&FOLEY281.release(s))&&!play(q,phase,false))return false;
    q.phases|=bit;return true;
   },
   hit(e,s,crit,o,metalVoice){
@@ -158,13 +158,13 @@ const cue262=(()=>{
   },
   tracked:s=>casts.has(s),
   released:s=>!!(casts.get(s)?.phases&1),
-  handled:(s,o)=>(!!casts.get(s)?.impact||surface265.hasVoice(s))&&(!o||!!o.cue262),
+  handled:(s,o)=>(!!casts.get(s)?.impact||surface265.hasVoice(s)||FOLEY281.handled(s))&&(!o||!!o.cue262),
   voicing(p){const q=players.get(p);return !!q&&current(q)&&(q.ready||!!q.phases);},
   stage(p){const q=players.get(p);return q&&q.stamp===p.actStamp&&q.id.startsWith('rahibe-')?q.step:null;},
   recover(){
    const q=P&&players.get(P);if(!q||q.done||!current(q)||P.actT<P.actDur*.82)return;
    q.done=true;
-   if(q.ready||q.phases)play(q,'rest',false);
+   if((q.ready||q.phases)&&!FOLEY281.released(q.s))play(q,'rest',false);
   }
  };
 })();

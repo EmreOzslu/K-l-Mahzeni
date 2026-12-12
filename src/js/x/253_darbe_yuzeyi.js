@@ -71,17 +71,17 @@ const surface265=(()=>{
  return {
   accept(s){if(s&&s.key&&!s.cosm)initialized.add(s);},
   hasVoice(s){return !!s&&voiced.has(s);},
-  armor(e,s,o,element){
+  armor(e,s,o,element,quiet=false){
    if(element!=='phys'||!valid(s,o,e)||!metal(e)||!once(s,1))return false;
    try{mark('armor',e,o.fx??P.x,o.fz??P.z);}catch(_){}
    const m=P.eq?.weapon?.m||P.rig?.wm10;
    const id=/mace|flail|hammer|great|axe/.test(m)?'mass':/pierce|bow|spear/.test(m)||s.sk.a==='proj'?'point':'edge';
-   if(play(id)){voiced.add(s);return true;}
+   if(!quiet&&play(id)){voiced.add(s);return true;}
    return false;
   },
-  blocked(e,s,o){
+  blocked(e,s,o,quiet=false){
    if(!valid(s,o,e)||!once(s,2))return false;
-   play('ward');
+   if(!quiet)play('ward');
    try{return mark('ward',e,o.fx??P.x,o.fz??P.z);}catch(_){return false;}
   },
   absorb(src,broken){
