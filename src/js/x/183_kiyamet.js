@@ -28,6 +28,7 @@
  pair183('IsciDemiri','assets/hero/iscidemiri.glb?v=50e5811e','Zincir Zırh','Demir Miğfer',0,1,'bekci');
  pair183('KeceMuhur','assets/hero/kecemuhur.glb?v=4b1dc42e','Yırtık Cübbe','Rahip Kukuletası',0,1,'rahip');
  pair183('CirakDemiri','assets/hero/cirakdemiri.glb?v=62171d09','Zincir Zırh','Demir Miğfer',0,1);
+ pair183('KizilDis','assets/hero/kizildis.glb?v=6b856e1b','Ejder Pulu Zırh','Ejder Kemiği Miğfer',2,3,'rahibe');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
