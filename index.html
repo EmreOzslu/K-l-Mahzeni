@@ -42624,7 +42624,7 @@ const GEAR223=(()=>{
   };
   const inset=(x,z,r,y=.029)=>face([[z-r*1.85,x,0,y],[z,x,r,y],[z+r*1.85,x,0,y]],accent);
   const ribs=(path,col=mid,n=5,rat=.75)=>tube(path,col,n,rat);
-  let roll=0,bowy=0,pivot=[0,.032,.5];
+  let roll=0,bowy=0,pivot=[0,.032,.5],bowString=null;
   if(cls==='sovalye'||cls==='dansci'){
    const twin=cls==='dansci',sz=twin?.65:1,cut=twin?.21:.155;
    const recipes=twin?[
@@ -42699,8 +42699,11 @@ const GEAR223=(()=>{
     }
     if(high)for(let j=0;j<t-4;j++){const u=.29+j*.10;ribs([[0,q*u*s,b*.75,.016],[.072+j*.012,q*(u+.09)*s,b*.66,.029],[.08+j*.013,q*(u+.215)*s,b*.42,0]],j%2?mid:pale,4);}
    }
-   ribs([[0,-h*(t%2?.89:.96),z-.028,0],[0,-h*.45,z-.024,.006],[0,.02,z-.024,.006],[0,h*.53,z-.026,.006],[0,h,z-.028,0]],pale,4,.9);
-   bowy=.58;pivot=[0,h*.23,b*.72];
+   bowy=.58;
+   // Uçlar modelin gerçek limb profiline bağlı. Orta nokta x214'te atış elini izler.
+   const rest=z-.032;
+   bowString=[Math.sin(bowy)*rest,-h*(t%2?.89:.96),h,Math.cos(bowy)*rest];
+   pivot=[0,h*.23,b*.72];
   }else if(cls==='arbalet'){
    const shape=[
     [.402,.23,.029,.00],[.445,.30,.046,.02],[.414,.27,.074,.07],[.51,.35,.046,-.033],
@@ -42774,7 +42777,7 @@ const GEAR223=(()=>{
   g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));g.computeVertexNormals();
   if(roll)g.rotateZ(roll);if(bowy)g.rotateY(bowy);
   if(roll||bowy)new THREE.Vector3(...pivot).applyEuler(new THREE.Euler(0,bowy,roll)).toArray(pivot);
-  return {g,pivot};
+  return {g,pivot,bowString};
  }
  const classes=['sovalye','bekci','avci','arbalet','rahibe','dansci','cadi','rahip'];
  const combat={
@@ -42808,6 +42811,15 @@ const GEAR223=(()=>{
      color:p[3],transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide
     }));
     e.position.fromArray(art.pivot);e.visible=false;w.add(e);
+    if(art.bowString){
+     const [x,lo,hi,z]=art.bowString;
+     const g=new THREE.BufferGeometry(),a=new THREE.Float32BufferAttribute([x,lo,z,x,0,z,x,hi,z],3);
+     g.setAttribute('position',a.setUsage(THREE.DynamicDrawUsage));
+     const m=new THREE.LineBasicMaterial({color:t<3?0x969078:0xb6aa89});
+     m.addEventListener('dispose',()=>g.dispose());
+     const line=new THREE.Line(g,m);line.frustumCulled=false;line.name='kiris224';w.add(line);
+     w.string214={a,x,z,drawn:false};
+    }
     w.kor182={hit224:e,flash224:new THREE.Color(t<2?p[2]:p[3]),light224:new THREE.Color(p[2]),t:0,cast:null,shots:new WeakSet(),marks:new WeakSet()};
     return w;
    }};
