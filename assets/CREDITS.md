@@ -62,3 +62,5 @@ Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir
 - `tex/velour_velvet_*.webp` · Poly Haven, CC0
 - `tex/wool_boucle_*.webp` · Poly Haven, CC0
 - `hero/*.glb` · MakeHuman/MPFB2 CC0 gövde + Blender'da üretilen zırh (tools/blender/sovalye.py, bekci.py, rahip.py, cadi.py, avci.py, arbalet.py, rahibe.py, dansci.py)
+
+Hareket Atölyesi (assets/hareket/*.json): Kafes Yemini sınıf paketinde mevcut rigler için hazırlanan proje içi prosedürel animasyon eğrileri. Mesh, ses veya yeni harici varlık içermez.

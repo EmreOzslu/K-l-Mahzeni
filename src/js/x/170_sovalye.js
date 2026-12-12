@@ -89,6 +89,7 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
   if(e.g)e.b.quaternion.copy(pm).invert().multiply(e.m);
   else if(e.bl){T.q2.slerpQuaternions(e.bl[0].D,e.bl[1].D,e.bl[2]);e.m.copy(T.q2).multiply(e.qa);e.b.quaternion.copy(pm).invert().multiply(e.m);}
   else{e.b.quaternion.copy(e.rest);e.m.copy(pm).multiply(e.rest);}}
+ if(typeof apply173==='function')apply173(r,K);
  K.s.updateMatrixWorld(true);
  /* duruşta ayaklar yerde sabit: ağırlık aktarımı (kalça ~5 cm kayma + eğim) prosedürel bacak boyuna göre; daha uzun GLB bacağında ayak kayıyordu.
     boşta iken iki ayağın ortası yaw düzleminde kökün altına çekilir (gövde salınır, ayak kımıldamaz; dönüşte eksen de ayak ortası) */
