@@ -1,4 +1,20 @@
 {
   "version": 1,
-  "claims": {}
+  "claims": {
+    "FAB-RUHBAN-0526": {
+      "agent": "manual",
+      "branch": "dot/ultra-ruhban-0526",
+      "paths": [
+        "tools/blender/ruhban_etek.py",
+        "tools/blender/rahip.py",
+        "tools/blender/rahibe.py",
+        "tools/tests/ruhban_etek.py",
+        "assets/hero/rahip.glb",
+        "assets/hero/rahibe.glb",
+        "src/js/x/170_sovalye.js"
+      ],
+      "id": "fab-ruhban-0526",
+      "base": "350df28fac1d1f8096a13b53d7611945165f48cc"
+    }
+  }
 }
