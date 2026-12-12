@@ -32,6 +32,21 @@
         "src/js/paket/61_v15.js",
         "src/css/99_zz230_bildirim.css"
       ]
+    },
+    "KM-AUDIO-LIFECYCLE": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-audio-lifecycle",
+      "branch": "dot/km-audio-lifecycle",
+      "base": "d5bb78893ba73fff3beb5b24826481b8e1781be3",
+      "paths": [
+        "src/js/cekirdek/01_util.js",
+        "src/js/cekirdek/10_main.js",
+        "src/js/cekirdek/33_android.js",
+        "src/js/cekirdek/89_perf10.js",
+        "src/js/arayuz/87_portrait.js",
+        "src/js/paket/92_fix10.js",
+        "src/js/paket/99zzzzzz_fix16.js"
+      ]
     }
   }
 }
