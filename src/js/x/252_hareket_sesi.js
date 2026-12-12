@@ -22,11 +22,34 @@ const cue262=(()=>{
   s_ezici:['sovalye',92,840,.137,'stone',.037],
   z_cakma:['bekci',76,610,.153,'chain',.046],
   c_buzhalka:['cadi',310,2370,.173,'glass',.032],
-  r_mizrak:['rahip',164,1200,.095,'hollow',.018]
+  r_mizrak:['rahip',164,1200,.095,'hollow',.018],
+  a_coklu:['avci',181,1250,.106,'string',.023],
+  b_sacma:['arbalet',89,1040,.144,'lock',.022],
+  m_supurge:['rahibe',157,1175,.128,'steel',.028],
+  y_yay:['dansci',237,2100,.123,'glass',.038]
  };
  const bank=new Map(),casts=new WeakMap(),players=new WeakMap(),hz=22050,tau=Math.PI*2;
  const model={steel:[.40,.28,1.71],stone:[.47,.12,1.37],chain:[.45,.32,1.46],glass:[.22,.35,2.18],
   hollow:[.35,.20,1.28],string:[.40,.15,1.98],lock:[.46,.22,1.53],spark:[.52,.20,1.83],bell:[.21,.31,2.56]};
+ // First real contact only. No new meshes, lights or full-screen flash.
+ const grains263={
+  a_coklu:[[.68,.76,.55],.33,.08,2.8,-.32,3],
+  b_sacma:[[.89,.68,.40],.31,.12,1.25,1.9,11],
+  m_supurge:[[1,.49,.15],.46,.13,2.1,.74,6],
+  y_yay:[[.71,.87,1],.27,.23,1.3,.11,1]
+ };
+ function trace263(id,e,o){
+  const g=grains263[id];if(!g||LOW||SET.nf12||KOR182.reduce.matches||!FX13.on||fxLv110()===0||e.rig?.root?.visible===false)return;
+  const n=MID?2:4;if((PA.sparkCount||0)+n>PA.n*.07)return;
+  const dx=e.x-o.fx,dz=e.z-o.fz,d=Math.hypot(dx,dz)||1,ux=dx/d,uz=dz/d;
+  const [rgb,width,lift,side,flow,gravity]=g;
+  PA.sparkCount=(PA.sparkCount||0)+n;
+  for(let i=0;i<n;i++){
+   const a=((i+.5)/n-.5)*2,b=id==='y_yay'?.13*(1-a*a):.012;
+   const x=e.x-ux*.22+uz*a*width,z=e.z-uz*.22-ux*a*width;
+   PA.emit(x,.85+b+lift*a,z,ux*flow+uz*a*side,lift*(2-a),uz*flow-ux*a*side,.119+.026*Math.abs(a),.09+.032*(1-Math.abs(a)),rgb,gravity,1.12,-.68);
+  }
+ }
  let ctx=null,playing=0;
  function getBuffer(c,q,phase,hard){
   const key=q.id+':'+q.step+':'+phase+':'+Number(hard);
@@ -49,9 +72,10 @@ const cue262=(()=>{
    const pitch=tau*(t+(lead?1.40:-.75)*t*t),low=Math.sin(bass*pitch)*(land?.55:wave?.44:tail?.09:.19);
    const attack=(Math.sin(edge*pitch)+.43*Math.sin(edge*ratio*pitch))*(hard?1.20:1)*ring*(lead?.32:tail?.43:1);
    const second=t-gap*(q.step===1?.69:1);
+   const repeat=(q.id==='a_coklu'||q.id==='y_yay')&&!lead&&!land&&!tail&&t>2*gap?.13*Math.sin(tau*edge*1.56*(t-2*gap))*Math.exp(-58*(t-2*gap)):0;
    const echo=second>0?Math.sin(tau*edge*(kind==='bell'?.67:1.24)*second)*Math.exp(-46*second)*(q.cls==='dansci'||kind==='lock'?.22:.09):0;
    const envelope=Math.min(1,i/(lead?110:27),Math.max(0,(n-i-1)/95))*Math.pow(Math.max(0,1-f),lead?.82:1.45);
-   a[i]=(dry+low+attack*Math.exp(-t*(tail?43:land?22:31))+echo)*envelope;
+   a[i]=(dry+low+attack*Math.exp(-t*(tail?43:land?22:31))+echo+repeat)*envelope;
    peak=Math.max(peak,Math.abs(a[i]));
   }
   const norm=Math.min(2.2,.68/Math.max(.01,peak));
@@ -106,6 +130,7 @@ const cue262=(()=>{
    const q=casts.get(s);
    if(!o?.cue262||!q||!live(q)||!(+SET.impact>0)||e.pvp!=null)return false;
    if(q.impact)return true;
+   if(!q.trace263){q.trace263=true;try{trace263(q.id,e,o);}catch(_){}}
    q.impact=play(q,'hit',crit||!!e.boss||e.rar>=2||(e.res?.phys||0)>=18);
    return q.impact;
   },
@@ -113,7 +138,7 @@ const cue262=(()=>{
   released:s=>!!(casts.get(s)?.phases&1),
   handled:(s,o)=>!!casts.get(s)?.impact&&(!o||!!o.cue262),
   voicing(p){const q=players.get(p);return !!q&&current(q)&&(q.ready||!!q.phases);},
-  stage(p){const q=players.get(p);return q?.stamp===p.actStamp&&q.id.startsWith('rahibe-')?q.step:null;},
+  stage(p){const q=players.get(p);return q&&q.stamp===p.actStamp&&q.id.startsWith('rahibe-')?q.step:null;},
   recover(){
    const q=P&&players.get(P);if(!q||q.done||!current(q)||P.actT<P.actDur*.82)return;
    q.done=true;

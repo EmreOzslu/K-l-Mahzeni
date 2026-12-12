@@ -248,7 +248,32 @@
    [.53,{aR:-1.53,aL:-.73,aRz:.33,chY:-.45,chX:.11,lg:.159,fw:.067}],
    [.76,{aR:-.87,aL:-.74,aRz:.16,chY:-.16,lg:.07}],[1,{}]],.4]
  };
- for(const [c,[skill,keys]] of Object.entries(spell261)){keys.cont253=true;ANIMS['scene261_'+c+'_'+skill]=keys;}
+ // The second set keeps each class's native release and reach, but no
+ // longer borrows the same all-purpose shoulders for these equipped moves.
+ const skill263={
+  avci:['a_coklu',bow257(.12,.39,.075),'v_firlat',.36,'bow'],
+  arbalet:['b_sacma',xbow257(.29,.26,.15),'v_savurus',.30,'xbow'],
+  rahibe:['m_supurge',[[0,{}],
+   [.13,{aR:-.89,aL:-1.17,aRz:-.25,chY:.29,chZ:.104,lg:.11}],
+   [.27,{aR:-1.22,aL:-1.59,aRz:-.65,chY:.69,chZ:.144,chX:-.09,lg:.26}],
+   [.40,{aR:-1.49,aL:-1.32,aRz:.30,chY:-.54,chX:.24,chZ:-.065,lg:.34,fw:.14}],
+   [.57,{aR:-1.06,aL:-1.12,aRz:.61,chY:-.91,chZ:-.123,chX:.18,lg:.28,fw:.085}],
+   [.78,{aR:-.78,aL:-.97,aRz:.19,chY:-.35,chZ:-.045,lg:.10}],[1,{}]],'v_balyoz',.40,'spear'],
+  dansci:['y_yay',[[0,{}],
+   [.14,{aL:-1.71,aR:-.77,aLz:-.47,aRz:.25,chY:-.44,chZ:.10,lg:.11}],
+   [.25,{aL:-1.54,aR:-1.15,aLz:-.73,aRz:.40,chX:-.12,chY:-.56,chZ:.14,lg:.22}],
+   [.38,{aL:-1.35,aR:-1.71,aLz:.59,aRz:-.72,chX:.12,chY:.17,chZ:-.14,lg:.13,fw:.145}],
+   [.54,{aL:-1.05,aR:-1.61,aLz:.69,aRz:-.75,chY:.36,chX:.06,chZ:-.13,lg:.16}],
+   [.74,{aL:-.8,aR:-1.14,aLz:.22,aRz:-.32,chY:.16,chZ:-.048,lg:.10}],[1,{}]],'v_firlat',.38,'blades']
+ };
+ for(const [c,[skill,keys,cue,mask]] of Object.entries(spell261)){
+  const id='scene261_'+c+'_'+skill;keys.cont253=true;ANIMS[id]=keys;
+  spell261[c]={skill,id,cue,mask:mask||(c==='cadi'?'v_dokuma':c==='rahip'?'v_firlat':'v_yaryar')};
+ }
+ for(const [c,[skill,keys,mask,cue,weapon]] of Object.entries(skill263)){
+  const id=(c==='avci'?'k_a_263_':'scene263_')+c+'_'+skill;keys.cont253=true;ANIMS[id]=keys;
+  spell261[c]={skill,id,cue,mask,weapon};
+ }
  const clips={},names=['light_a','light_b','light_c'];
  for(const c in basic){
   const row=clips[c]=[];
@@ -394,12 +419,50 @@
   const k=original(p),m=p.rig?.m215;
   return k&&k!=='heavy'&&m&&m.stamp===p.actStamp&&active(p.rig)&&primary(p)?names[m.i]:k;
  };
+ // A short inertial transition, sampled from the previous *displayed*
+ // pose. Its weight is zero before the next hit. Leg/root/contact solvers
+ // stay untouched, including the hand-IK and foot anchor paths.
+ const hold263={sovalye:.125,bekci:.135,dansci:.084,rahibe:.103,avci:.092,arbalet:.112,cadi:.102,rahip:.117};
+ function bridge263(r,m,s,strike,contact){
+  if(s.hurt>0||r.vA||SET.nf12||KOR182.reduce.matches||CHG10.on){m.bridge=null;return;}
+  let q=m.bridge;
+  if(!q&&!strike)return;
+  if(!q){
+   const hand=!(TWOH10[r.wm10]||['bow','xbow','staff'].includes(r.wm10));
+   const bones=hand?[r.chest,r.head,r.armR,r.armL,r.elbowR,r.elbowL]:[r.chest,r.head];
+   q=m.bridge={bones,from:bones.map(o=>o.quaternion.clone()),last:bones.map(o=>o.quaternion.clone()),
+     stamp:P.actStamp,strike:false,kept:false,len:0,t:0,zone:Z,weapon:P.eq.weapon};
+  }
+  if(q.zone!==Z||q.weapon!==P.eq.weapon||(!strike&&s.act)){m.bridge=null;return;}
+  const edge=(q.stamp!==P.actStamp||!strike)&&q.strike;
+  if(edge){
+   // New bow/magic aims need an unobstructed opening; the dancer's
+   // compact idle settles without extra drag. Still smooth the other edge.
+   const clear=(strike?(P.cls==='avci'||P.cls==='cadi'):P.cls==='dansci')||q.bones[0].quaternion.angleTo(q.last[0])<.062;
+   const start=hold263[P.cls]*(strike?.75:1);
+   q.len=q.kept&&!clear?Math.min(start,strike?(s.actDur||.4)*Math.max(.025,contact)*.78:start):0;q.t=0;
+   if(q.len)for(let i=0;i<q.bones.length;i++)q.from[i].copy(q.last[i]);
+  }
+  let w=0;
+  if(q.t<q.len){
+   if(strike&&s.actT>=s.actDur*contact)q.t=q.len;
+   else{q.t+=m.dt;w=1-ease180(q.t/q.len);}
+  }
+  for(let i=0;i<q.bones.length;i++){
+   const b=q.bones[i];
+   if(w>0)b.quaternion.slerp(q.from[i],w*(i<2?1:.68));
+   if(strike)q.last[i].copy(b.quaternion);
+  }
+  q.stamp=P.actStamp;q.strike=strike;q.kept=strike&&s.actT>=s.actDur*contact;
+  if(!strike&&q.t>=q.len)m.bridge=null;
+ }
  animRig=function(r,dt,s){
   if(dt&&s&&P&&r===P.rig&&(!klip125.hook||!klip125.ok)&&(P.roll>0||P.dashS||r.ev215?.left)){
+   if(r.m215)r.m215.bridge=null;
    const result=draw.apply(this,arguments);recover(r,dt);return result;
   }
   if(!dt||!s||!active(r)){
-   if(r?.m215){r.m215.flow=0;r.m215.pending=false;r.m215.w=0;r.m215.pace=0;}
+   if(r?.m215){r.m215.flow=0;r.m215.pending=false;r.m215.w=0;r.m215.pace=0;r.m215.bridge=null;}
    return draw.apply(this,arguments);
   }
   const p=P,c=p.cls,m=r.m215||(r.m215={stamp:-1,i:0,at:-10,w:0,pace:0,edge:0,pending:false,view:{}});
@@ -408,19 +471,20 @@
   m.pace+=(speed-m.pace)*(1-Math.exp(-dt*(speed>m.pace?14:10)));
   m.start=speed-m.pace;
   const show=spell261[c];
-  if(show&&s.act&&s.act===p.act&&s.actDur>0&&p.actSk===SKILLS[show[0]]&&p.act!=='rollstrike'&&
-    (!r.vA||r.vA.n===(c==='cadi'?'v_dokuma':c==='rahip'?'v_firlat':'v_balyoz')||r.vA.n==='v_yaryar')){
+  if(show&&s.act&&s.act===p.act&&s.actDur>0&&p.actSk===SKILLS[show.skill]&&p.act!=='rollstrike'&&
+    (!show.weapon||r.wm10===show.weapon)&&(!r.vA||r.vA.n===show.mask||(!show.weapon&&r.vA.n==='v_balyoz'))){
    if(r.vA)r.vA=null;
-   if(m.showStamp!==p.actStamp){m.showStamp=p.actStamp;m.showContact=impact180(p);}
+   if(m.showStamp!==p.actStamp){m.showStamp=p.actStamp;m.showContact=show.skill==='b_sacma'&&p.actContactStamp07===p.actStamp?clamp((p.actContact07-.1)/p.actDur,.04,.9):impact180(p);}
    const view=m.view,phase=unit180(s.actT/s.actDur);
-   view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;view.act='scene261_'+c+'_'+show[0];
-   view.actT=s.actDur*remap180(phase,m.showContact,show[2]);m.w=0;m.flow=0;
-   return draw.call(this,r,dt,view);
+   view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;view.act=show.id;
+   view.actT=s.actDur*remap180(phase,m.showContact,show.cue);m.w=0;m.flow=0;
+   if(c==='avci'){r.cbS10=p.actStamp;r.cb10=0;}
+   const out=draw.call(this,r,dt,view);bridge263(r,m,s,true,m.showContact);return out;
   }
   if(s.act&&s.act===p.act&&s.actDur>0&&primary(p)){
    // 64_anim bütün sınıflarda temel saldırıyı aynı üç hareketle maskeliyordu.
    // Yalnız o geçici pozu bırak; sendeleme, zafer ve diğer beceriler korunur.
-   if(r.vA&&!BASIC3.includes(r.vA.n)){m.flow=0;return draw.apply(this,arguments);}
+   if(r.vA&&!BASIC3.includes(r.vA.n)){m.flow=0;m.bridge=null;return draw.apply(this,arguments);}
    if(r.vA)r.vA=null;
    if(m.stamp!==p.actStamp){
     // Mızrak 'line': oyun kombo sayacı yok. Yalnız görsel, araya başka beceri girince sıfırla.
@@ -441,12 +505,12 @@
    const back=(phase-contact)/Math.max(.1,1-contact);
    m.w=m.edge*(1-ease180(phase/Math.max(.025,.62*contact)))+ease180((back-.5)*2);
    const out=draw.call(this,r,dt,view);
-   finish(r,m,c);return out;
+   finish(r,m,c);bridge263(r,m,s,true,contact);return out;
   }
   const result=draw.apply(this,arguments);
-  if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;return result;}
+  if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;m.bridge=null;return result;}
   m.w+=(1-m.w)*(1-Math.exp(-dt*gait[c][5]));
-  finish(r,m,c);
+  finish(r,m,c);bridge263(r,m,s,false,0);
   return result;
  };
 }
