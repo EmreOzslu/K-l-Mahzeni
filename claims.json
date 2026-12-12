@@ -13,13 +13,13 @@
         "assets/hero/bulutcozgusu.glb"
       ]
     },
-    "FAB-AVCI-DIS-0818": {
+    "FAB-MIZRAK-FALANKS-0824": {
       "agent": "gpt-6.3-astra",
-      "id": "fab-avci-dis-0818",
-      "branch": "dot/ultra-avci-dis-0818",
-      "base": "f41752276606928a6836f781cce9f5adbda71ac7",
+      "id": "fab-mizrak-falanks-0824",
+      "branch": "dot/ultra-mizrak-falanks-0824",
+      "base": "ff3b684cb308cf5d3e9e7240ae3aa776d6c7c336",
       "paths": [
-        "src/js/x/197_kiyamet_disi.js"
+        "src/js/x/198_falanks_kargisi.js"
       ]
     }
   }
