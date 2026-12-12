@@ -11634,6 +11634,12 @@ if(!renderBoot03){
  return;
 }
 const renderer=renderBoot03;
+// A recovery context has a lower pixel budget for this session only. Legacy
+// Android/tablet startup hooks must not put its first large allocation back.
+if(renderSafe03){
+ const assignRatio=renderer.setPixelRatio;
+ renderer.setPixelRatio=function(value){return assignRatio.call(this,value===undefined?value:Math.min(1,value));};
+}
 const QL=renderSafe03?'low':QREQUEST03,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,renderSafe03?1:HIGH?1.75:MID?1.5:1.15));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=MOBILE?1.22:1.3;
@@ -18575,9 +18581,9 @@ const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,g
 try{drsTick=function(){};}catch(e){}
 const FG_PR=[1,.9,.85,.75,.65,.55];/* lv2+: bloom kapalı (en pahalı GPU işi) */
 /* taban DPR her zaman profilin hedefi: renderer'dan okunursa (zaten düşürülmüş değer) her resize/sekme dönüşünde üst üste küçülüyordu */
-function dprBase10(){let m=HIGH?1.75:MID?1.5:1.15;try{if(typeof AND_WEB!=='undefined'&&AND_WEB)m=Math.min(m,1.5);}catch(e){}if(TV10)return Math.min(devicePixelRatio||1,1280/Math.max(1,innerWidth));/* TV: iç tampon en çok 1280 px genişlik */
+function dprBase10(){if(renderSafe03)return Math.min(devicePixelRatio||1,1);let m=HIGH?1.75:MID?1.5:1.15;try{if(typeof AND_WEB!=='undefined'&&AND_WEB)m=Math.min(m,1.5);}catch(e){}if(TV10)return Math.min(devicePixelRatio||1,1280/Math.max(1,innerWidth));/* TV: iç tampon en çok 1280 px genişlik */
  return Math.min(devicePixelRatio||1,m);}
-function fgApply(){try{FGOV.base=dprBase10();const pr=FGOV.base*FG_PR[FGOV.lv];
+function fgApply(){try{FGOV.base=renderSafe03?Math.min(dprBase10(),1):dprBase10();const pr=FGOV.base*FG_PR[FGOV.lv];
  if(FGOV.lv>=2){if(composer){FGOV.comp=composer;composer=null;}}else if(FGOV.comp&&!composer){composer=FGOV.comp;FGOV.comp=null;}
  /* 60 FPS şiarı: kademe düştükçe zemin shader'ı da hafifler (tex12: 1 tam · .5 hafif · 0 tek örnek) ve efekt sprite tavanı yarıya iner */
   try{if(typeof TX12!=='undefined'&&TX12.qb!=null)TX12.q.value=Math.min(TX12.qb,[1,1,.5,0,0,0][FGOV.lv]);if(typeof FX13!=='undefined'){if(FX13.max0==null)FX13.max0=FX13.max;FX13.max=FGOV.lv>=3?Math.min(FX13.max0,35):FX13.max0;}}catch(e){}
@@ -35229,8 +35235,8 @@ setTimeout(kkLoad134,700);
 const KL138={rt:null,qs:null,qc:null,qm:null,ok:null,w:0,h:0,v:null,busy:false,sk:-1,sc:-1,u:[]};
 function kv138(){const k=null;return k==null?10:Math.max(0,Math.min(30,+k||0));}
 function cv138(){const k=null;return k==null?40:Math.max(0,Math.min(80,+k||0));}
-function lock138(){try{return mode132()==='ultra'&&!TV10;}catch(e){return false;}}
-function on138(){return kv138()>0||cv138()>0;}
+function lock138(){try{return !renderSafe03&&mode132()==='ultra'&&!TV10;}catch(e){return false;}}
+function on138(){return !renderSafe03&&(kv138()>0||cv138()>0);}
 /* ---- 1) DPR kilidi ---- */
 {const _db=dprBase10;dprBase10=function(){if(lock138())return Math.min(devicePixelRatio||1,3);return _db.apply(this,arguments);};}
 {const _fa=fgApply;fgApply=function(){if(!lock138())return _fa.apply(this,arguments);const o=FG_PR.slice();for(let i=0;i<FG_PR.length;i++)FG_PR[i]=1;try{return _fa.apply(this,arguments);}finally{for(let i=0;i<o.length;i++)FG_PR[i]=o[i];}};}

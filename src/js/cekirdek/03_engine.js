@@ -39,6 +39,12 @@ if(!renderBoot03){
  return;
 }
 const renderer=renderBoot03;
+// A recovery context has a lower pixel budget for this session only. Legacy
+// Android/tablet startup hooks must not put its first large allocation back.
+if(renderSafe03){
+ const assignRatio=renderer.setPixelRatio;
+ renderer.setPixelRatio=function(value){return assignRatio.call(this,value===undefined?value:Math.min(1,value));};
+}
 const QL=renderSafe03?'low':QREQUEST03,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,renderSafe03?1:HIGH?1.75:MID?1.5:1.15));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=MOBILE?1.22:1.3;
