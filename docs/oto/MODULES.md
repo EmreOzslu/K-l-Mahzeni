@@ -409,3 +409,4 @@
 | `x/202_firtina_degnegi.js` | 202 · Fırtına Değneği. Kıyıya vurmuş dal, bronz bulutlar ve katlı kuvars. | 3 |
 | `x/203_olum_tirpani.js` | 203 · Ölüm Tırpanı. Yıkanmış ahşap, yarım fosil ve çentikli yas halkası. | 3 |
 | `x/204_kul_mizragi.js` | 204 · Kül Mızrağı. Geçit alayının küt damgası; kül ağacı, yıpranmış tunç | 3 |
+| `x/205_ay_kanatlari.js` | 205 · Ay Kanatları. Biri öbürünün yansıması olan iki mat cam yelpaze; | 4 |
