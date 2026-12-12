@@ -199,7 +199,8 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  if(P.buff.hirs&&chance(.25))dropGold(RI(1,4)*(1+Z.alvl*.3),e.x+R(-.5,.5),e.z+R(-.5,.5));
  const kd=o.kb||(s.atk?2.5:1.2);if(!e.boss&&o.fx!=null){const l=Math.hypot(e.x-o.fx,e.z-o.fz)||1;e.kb[0]+=(e.x-o.fx)/l*kd;e.kb[1]+=(e.z-o.fz)/l*kd;}
  if(top==='phys'||s.atk)blood(e.x,.9,e.z,crit?10:5);
- if(crit){sfx('crit');hitstop(.05);if(melee)shake(.12);}else sfx(melee?'flesh':'hit');if(melee&&(e.max>60||e.res.phys>0))sfx('clang');
+ const voiced=cue262.hit(e,s,crit,o);
+ if(crit){if(!voiced)sfx('crit');hitstop(.05);if(melee)shake(.12);}else if(!voiced)sfx(melee?'flesh':'hit');if(!voiced&&melee&&(e.max>60||e.res.phys>0))sfx('clang');
  if(e.hp>0&&s.key)mOnHit(e,s,tot,crit,melee);if(e.hp>0&&s.key&&!e.dead)uHit(e,s,tot,crit);
  if(e.hp<=0&&!e.dead){const dx=e.x-(o.fx!=null?o.fx:P.x),dz=e.z-(o.fz!=null?o.fz:P.z);killEnemy(e,s,{dx,dz,crit,over:-e.hp/e.max,el:top,force:(o.kb||2)/3,big:o.kb>=5&&chance(.5)});}return tot;}
 function luckyHit(e,s){const c=(s.coef||.5)*(1+ST.luck/100);
@@ -288,7 +289,7 @@ function updateTele(dt){for(let i=Z.tele.length-1;i>=0;i--){const o=Z.tele[i];o.
   if(o.shape==='circle'||o.shape==='cone')o.fill.scale.setScalar(Math.max(.01,o.r*k));else if(o.shape==='ring')o.fill.scale.setScalar(lerp(o.r2,o.r,k));else o.fill.scale.set(o.w,Math.max(.01,o.len*k),1);
   if(o.t>=o.delay){Z.tele.splice(i,1);Z.group.remove(o.g);o.g.traverse(m=>{if(m.material)m.material.dispose();if(m.userData.own&&m.geometry)m.geometry.dispose();});
    if(o.own==='e'){if(!(o.src&&o.src.dead&&o.cancelOnDeath)&&teleHits(o,P.x,P.z))enemyHitPlayer(o.src,o.dmg,o.el,'aoe');}
-   else{for(const e of Z.enemies.slice())if(!e.dead&&teleHits(o,e.x,e.z,e.r))dealHit(e,o.s,o.mult||1,{fx:o.x,fz:o.z,kb:4});breakAt(o.x,o.z,o.r||1);}
+   else{for(const e of Z.enemies.slice())if(!e.dead&&teleHits(o,e.x,e.z,e.r))dealHit(e,o.s,o.mult||1,{fx:o.x,fz:o.z,kb:4,cue262:o.cue262});breakAt(o.x,o.z,o.r||1);}
    if(o.onRes)o.onRes();}}}
 function hazard(o){o.tick=0;o.age=0;if((o.kind==='fire'||o.kind==='pool')&&Z.hazards.length<60){decal(o.kind==='pool'?TEX.rune:TEX.scorch,o.x,o.z,o.r*2.2,o.kind==='pool'?({cold:0x60c0ff,light:0xc060ff,fire:0xff6020}[o.el]||0x9020c0):0xffffff,.7,o.t+1,o.kind==='pool');}Z.hazards.push(o);return o;}
 function updateHaz(dt){for(let i=Z.hazards.length-1;i>=0;i--){const h=Z.hazards[i];h.age+=dt;h.tick-=dt;
@@ -324,7 +325,7 @@ function updateProj(dt){for(let i=PROJ.length-1;i>=0;i--){const p=PROJ[i];p.x+=p
   if(p.own==='p'){if(p.light)DL.length<4&&0;
    let hitE=null;for(const e of Z.enemies){if(e.dead||p.hit.has(e))continue;const rr=e.r+p.r,dx=e.x-p.x,dz=e.z-p.z;if(rr>0&&Math.abs(dx)<rr&&Math.abs(dz)<rr&&dx*dx+dz*dz<rr*rr){hitE=e;break;}}
    if(hitE){p.hit.add(hitE);if(p.expl||p.kind==='ember'){explode(p,hitE);if(p.bounce>0)bounceProj(p,hitE);else{killProj(i);}continue;}
-    dealHit(hitE,p.s,p.mult||1,{fx:p.x-p.vx,fz:p.z-p.vz,kb:3});sparks(p.x,p.y,p.z,[[1,1,.9]],5,3,.3,.08);
+    dealHit(hitE,p.s,p.mult||1,{fx:p.x-p.vx,fz:p.z-p.vz,kb:3,cue262:true});sparks(p.x,p.y,p.z,[[1,1,.9]],5,3,.3,.08);
     if(p.own==='p'&&ST.explAll&&!p.expl&&p.s){fireBurst(p.x,.8,p.z,.7);for(const o of Z.enemies)if(!o.dead&&o!==hitE&&dist(o.x,o.z,p.x,p.z)<1.6)dealHit(o,p.s,.35*(p.mult||1),{fx:p.x,fz:p.z,kb:2});}
     if(p.pierce>0){p.pierce--;continue;}if(p.bounce>0){bounceProj(p,hitE);continue;}killProj(i);continue;}
    if(hitBreakable(p.x,p.z,.4)&&!p.pierce){if(p.expl)explode(p,null);killProj(i);continue;}
@@ -368,7 +369,8 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  const fire=()=>{if(melee){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
  const dl=melee?Math.min(.17,P.actDur*.32):['proj','chain'].includes(sk.a)?Math.min(.1,P.actDur*.27):0;
  P.actContact07=dl+firstSkillImpact07(s);P.actContactStamp07=P.actStamp;
- if(dl>0)P.pend={t:dl,fn:fire};else fire();if(P.cls==='arbalet'&&(sk.tags.includes('projectile')||sk.a==='cone'))after(.05,()=>sfx('xb'));netUseSkill(key,t);
+ cue262.begin(s,idx);
+ if(dl>0)P.pend={t:dl,fn:fire};else fire();if(P.cls==='arbalet'&&(sk.tags.includes('projectile')||sk.a==='cone'))after(.05,()=>{if(!cue262.released(s))sfx('xb');});netUseSkill(key,t);
  if(idx===0&&s.combo!=null)mOnCombo(s,s.combo);comboCheck(sk,s,t);
  if(sk.gen&&!ST.bloodMagic)P.mp=Math.min(ST.maxMp,P.mp+sk.gen);
  return true;}

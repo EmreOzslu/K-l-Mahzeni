@@ -432,3 +432,4 @@
 | `x/235_ilk_yukseltme.js` | First-floor equipment coaching follows actual pickup/equip; never selects or equips an item. | 2 |
 | `x/238_ilah_kusagi.js` | 238 · İlahlıkta dövülmüş sırt kuşağı: bir opak ağ, parçacık/ışık yok. Karakterin teçhizatı değişmez. | 4 |
 | `x/251_kumas_esneme.js` | 251 · Legendary cloth by class. The metal and normal cape do not share these morphs. | 6 |
+| `x/252_hareket_sesi.js` | 252 · Gerçek beceri olaylarına bağlı, özgün savaş sesleri. | 6 |

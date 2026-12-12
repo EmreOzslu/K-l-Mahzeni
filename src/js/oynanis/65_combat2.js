@@ -36,7 +36,7 @@ let OFK5=-1;XTICK.push(dt=>{if(!P||!P.rig)return;const on=P.buff.ofke>0;const sx
  if(wasNear&&performance.now()-lastFight>1200){wasNear=false;P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.06);document.body.classList.add('breath5');setTimeout(()=>document.body.classList.remove('breath5'),1800);try{for(const o of Z.ground||[])if(o.kind==='item'&&o.g)flashFx(o.x,.6,o.z,0xfff0c0,.6,.4);}catch(e){}
   try{if(DMG)DMG.gain.setTargetAtTime(.22,AU.ctx.currentTime,.3);setTimeout(()=>{try{if(!BMON&&dmusWant())DMG.gain.setTargetAtTime(.4,AU.ctx.currentTime,1);}catch(e){}},2200);}catch(e){}}});}
 /* 8) Element sesleri: vuruşa element katmanı */
-{let lt=0;const _dh=dealHit;dealHit=function(e,s,m,o){const r=_dh.apply(this,arguments);try{const now=performance.now();if(now-lt>90&&s&&s.sk){const el=s.sk.el;if(el==='fire'){sfx('fire');lt=now;}else if(el==='cold'){sfx('ice');lt=now;}else if(el==='light'){sfx('zap');lt=now;}}}catch(x){}return r;};}
+{let lt=0;const _dh=dealHit;dealHit=function(e,s,m,o){const r=_dh.apply(this,arguments);try{const now=performance.now();if(now-lt>90&&s&&s.sk&&(!o||!cue262.handled(s,o))){const el=s.sk.el;if(el==='fire'){sfx('fire');lt=now;}else if(el==='cold'){sfx('ice');lt=now;}else if(el==='light'){sfx('zap');lt=now;}}}catch(x){}return r;};}
 /* ===== ÇAKIŞMA ÖNLEME ===== */
 /* büyük yazılar tek sırada: aynı anda en fazla 1 büyük ortalı yazı, diğerleri yukarı kayar */
 /* V7-39: üst üste dizme kaldırıldı; merkez-üst bildirimler x/142_zarif.js kuyruğunda tek tek çıkar */

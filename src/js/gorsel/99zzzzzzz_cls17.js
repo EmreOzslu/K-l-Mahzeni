@@ -100,7 +100,7 @@ function cls17Hide(){const p=CLS17.pool;if(!p||p.hid)return;p.sp.forEach(s=>s.vi
 /* ---- Y3: saldırı imzası (elde sınıfa özel kısa patlama) ---- */
 XTICK.push(()=>{
  if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||!P.act||MODE!=='play'||P.actStamp===CLS17.stamp)return;
- CLS17.stamp=P.actStamp;snd17(P.cls+'_atk',.55);const A=CLS17.A[P.cls];if(LOW||!A||!FX13.on)return;
+ CLS17.stamp=P.actStamp;if(!cue262.voicing(P))snd17(P.cls+'_atk',.55);const A=CLS17.A[P.cls];if(LOW||!A||!FX13.on)return;
  try{const r=P.rig,h=(P.cls==='rahip'||P.cls==='rahibe'||P.cls==='cadi')?r.handL:r.handR;h.getWorldPosition(CLS17.v);const v=CLS17.v;
   if(P.cls==='rahip'){spr13('dsmoke',v.x,v.y,v.z,.9,.5,{col:0x10301c,op:.8,gr:1.2,up:.6});spr13('ember',v.x,v.y,v.z,.6,.3,{col:A.hand,gr:1.6});}
   else if(P.cls==='rahibe'){spr13('dsmoke',v.x,v.y,v.z,.7,.45,{col:0x2a1840,op:.6,gr:1.1,up:.5});spr13('ember',v.x,v.y,v.z,.5,.28,{col:A.hand,gr:1.5});}
@@ -175,7 +175,7 @@ ON.add('hit',(e,s,dmg,crit,o)=>{
 },0,'yarma17');
 XTICK.push(()=>{if(P&&P.act&&!yarma17(P)&&P.actT/Math.max(.01,P.actDur)>=.4)finish17();});
 function finish17(){if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||!P.act||CH17.fx||!P.act.startsWith('c17_')||!P.act.endsWith('_2'))return;
- CH17.fx=1;snd17(P.cls+'_fin',.8);if(LOW||!FX13.on)return;
+ CH17.fx=1;if(!cue262.handled(CH17.cast))snd17(P.cls+'_fin',.8);if(LOW||!FX13.on)return;
  try{const fx=P.x+Math.sin(P.face)*1.1,fz=P.z+Math.cos(P.face)*1.1,A=CLS17.A[P.cls]||{};
   if(P.cls==='rahip'){spr13('dsmoke',fx,.4,fz,1.8,.7,{col:0x0c2014,op:.85,gr:1,up:.5});spr13('ember',fx,.5,fz,1.1,.4,{col:A.hand,gr:1.8});decal13('rune',fx,fz,2.2,4,{col:0x3aff90,op:.5,spin:1.2});}
   else if(P.cls==='cadi'){spr13('bolt',P.x+Math.sin(P.face)*.7,1.5,P.z+Math.cos(P.face)*.7,1.4,.3,{col:A.hand,gr:.9});spr13('rune',P.x,1.2,P.z,1.6,.45,{col:0x7fb8ff,gr:1});}

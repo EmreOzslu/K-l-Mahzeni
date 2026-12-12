@@ -149,7 +149,7 @@ let focus216=()=>false;
   const q=contact(e,s,dmg,o);if(!q)return;
   casts.delete(s);
   if(!CLS17.on)return;
-  if(q.step===2&&q.cls!=='sovalye')snd17(q.cls+'_fin',.8);
+  if(q.step===2&&q.cls!=='sovalye'&&!cue262.handled(s))snd17(q.cls+'_fin',.8);
   if(!q.focusDone)mark(e,q.cls,q.step,o.fx,o.fz,q.motif);
  },-2,'imza216');
 }

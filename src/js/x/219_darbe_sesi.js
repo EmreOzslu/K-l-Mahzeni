@@ -69,7 +69,7 @@
   const c=AU.ctx,q=stamps.get(s);
   if(!q||!e||!o||s.cosm||!(dmg>0)||MODE!=='play'||q.p!==P||q.z!==Z||q.cls!==P.cls||P.dead||P.eq?.weapon!==q.w||!fit219(e,s,q,o))return;
   stamps.delete(s); // Çoklu hedef / sekme: kullanım başına bir ağırlık vurgusu.
-  if(!SET.sound||!SET.impact||SET.sfxVol===0||!c||c.state!=='running'||!AU.m)return;
+  if(cue262.handled(s)||!audible10()||!SET.impact||SET.sfxVol===0||!c||c.state!=='running'||!AU.m)return;
   if(owner!==c){owner=c;bank.clear();last=-Infinity;active=0;}
   const now=c.currentTime;if(now-last<.066||active>=3)return;
   const k=crit||e.dead?2:e.boss||e.rar>=2||(e.res?.phys||0)>=18?1:0;

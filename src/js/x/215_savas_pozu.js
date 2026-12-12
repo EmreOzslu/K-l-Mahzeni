@@ -424,7 +424,7 @@
    if(r.vA)r.vA=null;
    if(m.stamp!==p.actStamp){
     // Mızrak 'line': oyun kombo sayacı yok. Yalnız görsel, araya başka beceri girince sıfırla.
-    m.i=c==='rahibe'?(p.actStamp===m.stamp+1&&T-m.at<1.1?(m.i+1)%3:0):
+    m.i=c==='rahibe'?(cue262.stage(p)??(p.actStamp===m.stamp+1&&T-m.at<1.1?(m.i+1)%3:0)):
      clamp((p.actSk.a==='proj'?p.pc:p.combo)||0,0,2);
     m.edge=m.w;m.stamp=p.actStamp;m.at=T;m.contact=impact180(p);
    }
