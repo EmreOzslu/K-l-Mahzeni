@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-380 fonksiyon sarılıyor, toplam 1377 sarmalayıcı.
+381 fonksiyon sarılıyor, toplam 1379 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -175,6 +175,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `prfShow25` | 99zzzzzzzzzzz_prf25.js | 3 | 99zzzzzzzzzzzzzz_olcum27 → 260_rota → 260_rota |
 | `heroBuild` | 23_hero.js | 3 | 35_gear → 36_zirh → 38_suslem |
 | `rig29` | 29_halk.js | 3 | 35_town → 95_studyo → 99_beden |
+| `updatePlayerVisual` | 10_main.js | 3 | 238_ilah_kusagi → 251_kumas_esneme → 264_donus |
 | `skillsHTML` | 09_ui.js | 2 | 13_content → 39_wave3 |
 | `invHTML` | 09_ui.js | 2 | 15_big → 99zzzzzz_r3 |
 | `uActive` | 07d_extra.js | 2 | 15_big → 18_km2 |
@@ -225,7 +226,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `gemGive` | 15_big.js | 2 | 159_efsmuc → 159_efsmuc |
 | `shipShow176` | 176_gemi_acilis.js | 2 | 211_ux_baslangic → 233_npc_diyalog |
 | `u170` | 170_sovalye.js | 2 | 213_pelerin_akisi → 214_silah_tutus |
-| `updatePlayerVisual` | 10_main.js | 2 | 238_ilah_kusagi → 251_kumas_esneme |
 | `mUpdate` | 07c_mastery.js | 1 | 13_content |
 | `uStats` | 07d_extra.js | 1 | 13_content |
 | `openGuardChest` | 08_events.js | 1 | 13_content |
@@ -443,3 +443,4 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `prfStart25` | 99zzzzzzzzzzz_prf25.js | 1 | 260_rota |
 | `prfText25` | 99zzzzzzzzzzz_prf25.js | 1 | 260_rota |
 | `v` | 223_yeni_zirh.js | 1 | 262_hasar |
+| `applyBody180` | 180_oyun_hareket.js | 1 | 264_donus |

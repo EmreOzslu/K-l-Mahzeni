@@ -444,3 +444,4 @@
 | `x/261_kanca.js` | KANCA261 · V8-02 · Kanca göçü ve 'floor' olayı | 2 |
 | `x/262_hasar.js` | HASAR262 · V8-03 · Gerçek hasar dökümü | 4 |
 | `x/263_kayit.js` | KAYIT263 · V8-04 · Üç kuşak kayıt yedeği ve elle geri yükleme | 4 |
+| `x/264_donus.js` | DONUS264 · V8-05 · Gövde öncülüklü dönüş ve kalkış/duruş eğilmesi (yalnız yerel oyuncunun GLB iskeletinde, görsel) | 2 |
