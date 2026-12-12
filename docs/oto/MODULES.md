@@ -442,3 +442,4 @@
 | `x/259_temas.js` | Animasyon saati ayrı tutulur. Hasar, yapay zekâ ve bekleme süreleri ilerler. | 2 |
 | `x/260_rota.js` | ROTA260 · V8-01 · Sabit ölçüm rotası ve kare süresi yüzdelikleri | 5 |
 | `x/261_kanca.js` | KANCA261 · V8-02 · Kanca göçü ve 'floor' olayı | 2 |
+| `x/262_hasar.js` | HASAR262 · V8-03 · Gerçek hasar dökümü | 4 |
