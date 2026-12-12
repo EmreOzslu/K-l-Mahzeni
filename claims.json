@@ -1,24 +1,4 @@
 {
   "version": 1,
-  "claims": {
-    "FAB-CAPE-0526": {
-      "agent": "manual",
-      "branch": "dot/ultra-cape-0526",
-      "paths": [
-        "src/js/gorsel/23_hero.js",
-        "src/js/gorsel/99zzz_body12.js"
-      ],
-      "id": "fab-cape-0526",
-      "base": "9ffc4803ef18d728efd8c5bda0ac8dc5f58cbb53"
-    },
-    "FAB-RIM-0526": {
-      "agent": "manual",
-      "branch": "dot/ultra-rim-0526",
-      "paths": [
-        "src/js/x/170_sovalye.js"
-      ],
-      "id": "fab-rim-0526",
-      "base": "9ffc4803ef18d728efd8c5bda0ac8dc5f58cbb53"
-    }
-  }
+  "claims": {}
 }
