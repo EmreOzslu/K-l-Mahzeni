@@ -11,20 +11,18 @@
       "id": "fab-mezar-yer-0556",
       "base": "d4ced2b28d0612207cd8156baa2711da3de3b199"
     },
-    "FAB-PUL-EJDER-0556": {
+    "FAB-SARNIC-0556": {
       "agent": "gpt-6.3-astra",
-      "branch": "dot/ultra-pul-ejder-0556",
+      "branch": "dot/ultra-sarnic-0556",
       "paths": [
-        "tools/blender/kiyamet.py",
         "tools/blender/ocak.py",
-        "tools/blender/pul_ejder.py",
+        "tools/blender/sarnic.py",
         "tools/tests/kiyamet.py",
-        "src/js/x/183_kiyamet.js",
-        "assets/hero/pul.glb",
-        "assets/hero/ejder.glb"
+        "assets/hero/sarnic.glb",
+        "src/js/x/183_kiyamet.js"
       ],
-      "id": "fab-pul-ejder-0556",
-      "base": "abd98f7677598384178389b7b210ff95b476203c"
+      "id": "fab-sarnic-0556",
+      "base": "8bb0480e70727d9a92f6dadb5bc2f8603ab88d49"
     }
   }
 }
