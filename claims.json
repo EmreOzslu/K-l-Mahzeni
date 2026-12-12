@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-MIZRAK-EJDER-0716": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-mizrak-ejder-0716",
-      "branch": "dot/ultra-mizrak-ejder-0716",
-      "base": "5bbd09068334a5af258b70ac4dbca80076da2d49",
-      "paths": [
-        "src/js/x/189_ejder_mizragi.js"
-      ]
-    },
     "FAB-MIZRAK-OCAK-0720": {
       "agent": "gpt-6.3-astra",
       "id": "fab-mizrak-ocak-0720",
@@ -20,6 +11,15 @@
         "tools/tests/kiyamet.py",
         "tools/blender/ocak_sancagi.py",
         "assets/hero/ocaksancagi.glb"
+      ]
+    },
+    "FAB-AVCI-YAY-0724": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-avci-yay-0724",
+      "branch": "dot/ultra-avci-yay-0724",
+      "base": "34441ea3d362de74446dd4b00b27b675e9e3cbe6",
+      "paths": [
+        "src/js/x/190_golge_yayi.js"
       ]
     }
   }
