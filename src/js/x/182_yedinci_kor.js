@@ -76,17 +76,24 @@ function shine182(k){
  return combo.apply(this,arguments);};}
 ON.add('skill',idx=>{
  const k=P?.rig?.weapon?.kor182;
- if(!k)return;
+ if(!k||k.kit.projectile)return;
  if(k.kit.arc){if(idx!==0||k.stamp!==P.actStamp)k.cast=null;}
  else k.cast=idx===0&&yarma17(P)?CH17.cast:null;
 },0,'kor182');
+function pulse182(k){
+ if(!FX13.on||SET.nf12||KOR182.reduce.matches)return;
+ k.t=k.kit.life;k.kit.shine(k);
+}
 ON.add('hit',(e,s,dmg,crit,o)=>{
  const k=P?.rig?.weapon?.kor182;
+ if(k?.kit.projectile){
+  if(dmg>0&&kit182(P.eq?.weapon)===k.kit&&k.kit.projectile(k,e,s,o))pulse182(k);
+  return;
+ }
  if(!k||!s||s!==k.cast||kit182(P.eq?.weapon)!==k.kit||o?.fx!==P.x||o?.fz!==P.z||!(dmg>0))return;
  if(k.kit.arc){
   if(MODE!=='play'||P.cls!==k.kit.cls||P.dead||P.roll>0||P.pend||!P.act||P.actStamp!==k.stamp||P.actSk!==s.sk||P.combo!==s.combo)return;
  }else if(s!==CH17.cast||!CH17.hit||!yarma17(P))return;
- k.cast=null;if(!FX13.on||SET.nf12||KOR182.reduce.matches)return;
- k.t=k.kit.life;k.kit.shine(k);
+ k.cast=null;pulse182(k);
 },-1,'kor182');
 XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.t-dt);k.kit.shine(k);});
