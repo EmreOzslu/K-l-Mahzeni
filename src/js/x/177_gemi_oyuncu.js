@@ -36,6 +36,12 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    if(guide&&m.emissive)m.emissive.setRGB(0,0,0);
    else if(m.emissiveIntensity)m.emissiveIntensity=Math.min(1.4,m.emissiveIntensity);
   }
+  // Material.clone, onBeforeCompile ile önbellek anahtarını taşımaz; kırık gri
+  // kumaşın turuncuya dönmesini ve üniforma değerlerinin düz nesne olmasını önle.
+  if(!guide&&old.userData.rim170){
+   m.userData.rim170=old.userData.rim170;m.userData.kafesTint=old.userData.kafesTint;
+   m.onBeforeCompile=old.onBeforeCompile;m.customProgramCacheKey=old.customProgramCacheKey;
+  }
   if(baseGuide){
    // Remap only the woven dress blues (not skin, eyes, or braid) to oilcloth teal.
    m.onBeforeCompile=sh=>{
@@ -83,13 +89,20 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   const bed=role==='bed',guide=role==='guide',stand=new T.Group();
   const block=bed?new T.Group():where;if(bed)where.add(block);block.add(stand);stand.add(copy);
   const allowedGuide=new Set(['kg_base','kg_boots','kg_gloves']);
+  // Portre seçimi sırasında rig yok. startGame daha sonra sıradan 1. seviye
+  // göğüslük verir. Burada eşya üretmeden, kol ve ayaktaki başlangıç katmanlarını da seç.
+  if(!guide&&!preview){
+   const pt={},kafes=[];
+   copy.traverse(o=>{if(o.isMesh){pt[o.name]=o;if(o.name.startsWith('kafes_'))kafes.push(o);}});
+   look170(pt,kafes,{armor:{il:1,rar:0}},false);
+  }
   copy.traverse(o=>{
    if(o.isBone){bones[o.name]=o;rest[o.name]=o.quaternion.clone();return;}
    if(!o.isMesh)return;
    if(o.skeleton)skeletons.add(o.skeleton);
    if(guide)o.visible=allowedGuide.has(o.name);
    else if(parts.has(o.name))o.visible=parts.get(o.name);
-   else o.visible=!/^kg_start/.test(o.name)&&o.name!=='kg_shoes';
+
    if(!o.visible)return;
    const src=o.material,baseGuide=guide&&o.name==='kg_base';
    const assign=z=>{

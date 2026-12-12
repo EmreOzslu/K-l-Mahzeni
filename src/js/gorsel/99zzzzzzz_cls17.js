@@ -54,6 +54,8 @@ const CLS17={on:SET.cls17!==false,
 
 /* ---- Y2: aura havuzu (bir kez kurulur; sınıf değişince yeniden boyanır) ---- */
 function cls17Mat(k,col,add,op){return new THREE.SpriteMaterial({map:fxt13(k,0),transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,color:col,opacity:op});}
+const auraMotion17=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
+function auraOff17(){return LOW||!FX13.on||!!auraMotion17?.matches;}
 function cls17Build(){
  const A=CLS17.A[P.cls]||{};const old=CLS17.pool;
  if(old){old.sp.forEach(s=>{scene.remove(s);s.material.dispose();});if(old.ring){scene.remove(old.ring);old.ring.material.dispose();}old.souls.forEach(s=>{scene.remove(s.s);s.s.material.dispose();});}
@@ -65,20 +67,27 @@ function cls17Build(){
   const g=new THREE.Mesh(DGEO13,m);g.scale.setScalar(A.ring==='rune'?1.7:2.2);g.renderOrder=2;g.visible=false;scene.add(g);p.ring=g;}
  if(A.soul)for(let i=0;i<6;i++){const s=new THREE.Sprite(cls17Mat('ember',A.wc,1,0));s.scale.setScalar(.34);s.renderOrder=6;s.visible=false;scene.add(s);p.souls.push({s,t:-1});}}
 XTICK.push(dt=>{
- if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||MODE!=='play')return cls17Hide();
+ if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||MODE!=='play'||auraOff17()||P.dead||P.rig.kgw||!P.rig.root.visible)return cls17Hide();
  if(!CLS17.pool||CLS17.cls!==P.cls)cls17Build();
  const p=CLS17.pool,A=CLS17.A[P.cls]||{},r=P.rig;p.hid=0;if(!p.sp.length&&!p.ring&&!p.souls.length)return;
  const st=r.c17||{cb:0,lev:0},cb=st.cb||0,T=performance.now()/1000,dead=P.dead?0:1,y0=(r.root.position.y||0)+(st.lev||0);
+ // Kameranın sağ ekseni boyunca omuz genişliğini koru; gövdeyi geçen
+ // zerrecik önce söner. Ekran boyutu ve kamera uzaklığından bağımsız.
+ const right=camera.matrixWorld.elements,span=.33*(r.yaw?.scale.x||1);
+ if(A.rune&&p.sp.length)r.handL.getWorldPosition(CLS17.v);
  /* dönen parçacıklar */
  for(let i=0;i<p.sp.length;i++){const s=p.sp[i],ph=s.userData.ph;s.visible=!!dead;if(!dead)continue;
   if(A.rune){/* cadı: boş elin çevresinde (göğüs önü) küçük yörünge */
-   r.handL.getWorldPosition(CLS17.v);const a=T*2.4+ph;s.position.set(CLS17.v.x+Math.cos(a)*.22,CLS17.v.y+Math.sin(a*1.3)*.12+.05,CLS17.v.z+Math.sin(a)*.22);s.material.opacity=(.35+.5*cb)*(.75+.25*Math.sin(T*7+ph));s.material.rotation=a;}
+   const a=T*2.4+ph;s.position.set(CLS17.v.x+Math.cos(a)*.22,CLS17.v.y+Math.sin(a*1.3)*.12+.05,CLS17.v.z+Math.sin(a)*.22);s.material.opacity=(.35+.5*cb)*(.75+.25*Math.sin(T*7+ph));s.material.rotation=a;}
   else if(A.ember){/* şövalye: omuzlardan yükselen kor, yalnız savaşta */
    const k=((T*.55+ph/6.283)%1);s.position.set(P.x+Math.cos(ph*3.1)*.35,y0+1.25+k*1.1,P.z+Math.sin(ph*3.1)*.35);s.material.opacity=cb*.8*(1-k)*(k<.15?k/.15:1);}
   else{/* ruh / parıltı: gövde çevresinde yavaş yörünge, inip çıkar */
    const a=T*(.9+.15*i)+ph,rad=.62+.08*Math.sin(T*1.3+ph);s.position.set(P.x+Math.cos(a)*rad,y0+.9+.45*Math.sin(T*.8+ph*1.7),P.z+Math.sin(a)*rad);s.material.opacity=(.3+.6*cb)*(.65+.35*Math.sin(T*3+ph));}
+  const lateral=Math.abs(right[0]*(s.position.x-P.x)+right[4]*(s.position.y-y0-1)+right[8]*(s.position.z-P.z));
+  const fade=clamp((lateral-span*.53)/(.72*span),0,1);
+  s.material.opacity*=fade*fade*(3-2*fade)*.62;
   if(s.material.opacity<.03)s.visible=false;}
- if(p.ring){const g=p.ring;g.visible=!!dead;if(dead){const gy=typeof gY10==='function'?gY10(P.x,P.z):0;g.position.set(P.x,gy+.03,P.z);g.rotation.y+=dt*(A.ring==='rune'?.6:.25);g.material.opacity=A.ro*(.35+.65*cb)*(A.ring==='rune'?(.75+.25*Math.sin(T*2.5)):1);}}
+ if(p.ring){const g=p.ring;g.visible=!!dead;if(dead){const gy=typeof gY10==='function'?gY10(P.x,P.z):0;g.position.set(P.x,gy+.03,P.z);g.material.opacity=A.ro*(.14+.26*cb);}}
  /* Y4: ruh hasadı */
  for(const q of p.souls){if(q.t<0)continue;q.t+=dt/q.dur;const s=q.s;
   if(q.t>=1||P.dead){q.t=-1;s.visible=false;if(!P.dead)try{snd17('soul',.5);spr13('ember',P.x,y0+1.1,P.z,.7,.3,{col:A.hand,gr:1.4});}catch(e){}continue;}
@@ -102,7 +111,7 @@ XTICK.push(()=>{
 
 /* ---- Y4: ölen düşmandan ruh (nekromant/rahibe; 12 m içinde) ---- */
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);
- try{if(!CLS17.on||LOW||!was||!e||!e.dead||e.dummy10||typeof P==='undefined'||!P||!CLS17.pool)return r;
+ try{if(!CLS17.on||auraOff17()||!was||!e||!e.dead||e.dummy10||typeof P==='undefined'||!P||!CLS17.pool||CLS17.pool.hid||P.dead||MODE!=='play')return r;
   const A=CLS17.A[P.cls];if(!A||!A.soul)return r;if((e.x-P.x)*(e.x-P.x)+(e.z-P.z)*(e.z-P.z)>144)return r;
   const q=CLS17.pool.souls.find(q=>q.t<0);if(!q)return r;
   q.t=0;q.dur=.55+Math.random()*.3;q.x=e.x;q.y=1;q.z=e.z;const sd=Math.random()<.5?-1:1;q.sx=(e.z-P.z)*.25*sd;q.sz=-(e.x-P.x)*.25*sd;q.s.visible=true;q.s.position.set(e.x,1,e.z);

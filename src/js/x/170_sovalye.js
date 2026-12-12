@@ -19,7 +19,7 @@ function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]}
 const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:0xb0ff80,arbalet:0xffc060,rahibe:0xc8a0ff,dansci:0xbfe8ff},RIMK170=.5,RIM170L=[];/* .55 → %40 kısık (.33) → netlik %50 artırıldı (.5, Emre 2026-12-11); oyunda (sınıf seçildi) ×1.1, ilah ×1.2 daha: rimm170 */
 const KAFES_TINT170={sovalye:0x815042,bekci:0x536451,cadi:0x536278,rahip:0x784e4b,avci:0x546858,arbalet:0x83644c,rahibe:0x806454,dansci:0x666474};
 function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTint=this.userData.kafesTint;
- // Rahip: iç kıvrımlar siluet değil. Bel geçişi pozdan önce, sadece tepe başına.
+ // Uzun cüppelerde iç kıvrımlar siluet değil. Bel geçişi pozdan önce, sadece tepe başına.
  const hem=this.userData.robe170?'varying float vRobe170;':'';
  if(hem)sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+hem)
   .replace('#include <begin_vertex>','#include <begin_vertex>\nvRobe170=smoothstep(1.08,1.20,position.y);');
@@ -35,12 +35,25 @@ function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTi
  diffuseColor.rgb=clamp(mix(vec3(kY),kC,kSkin?.995:.76)*(1.0-kBias*.23)+kafesTint*kBias*.8,0.0,1.0);`}
  #endif
  `)
+ // Uzak izometrik planda dar metal parıltılarını genişlet; yakındaki ayrıntı kalsın.
+ .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+ float distance170=smoothstep(6.,14.,vViewPosition.z);
+ roughnessFactor=max(roughnessFactor,.19+.19*distance170);
+ `)
+ .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+ #ifdef USE_NORMALMAP
+ normal=normalize(mix(normal,geometryNormal,.32*distance170));
+ #endif
+ `)
  .replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;')
  .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
  {
   // Kameranın sol üstünden yumuşak dolgu; metal ve kumaşın albedosunu koru.
   float key170=max(0.0,dot(normal,vec3(-.48,.64,.60)));
-  reflectedLight.indirectDiffuse+=diffuseColor.rgb*(.055+.29*key170);
+  // Koyu, az ışık alan kıvrımlara yumuşak gök yansıması. Açık yüzeyleri ağartma.
+  float shade170=1.-smoothstep(.0,.085,dot(diffuseColor.rgb,vec3(.213,.715,.072)));
+  reflectedLight.indirectDiffuse+=diffuseColor.rgb*(.055+.29*key170)
+   +vec3(.008,.009,.010)*shade170*(.22+.78*key170);
   float nv170=dot(normalize(vNormal),normalize(vViewPosition));
   float edge170=smoothstep(0.,.08,nv170)*(1.-smoothstep(.08,.33,nv170));
   if(gl_FrontFacing)totalEmissiveRadiance+=rimC170*${hem?'vRobe170*':''}(.19*edge170);
@@ -49,7 +62,7 @@ function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTi
 function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiplyScalar(RIMK170*(KG170.rm||1));RIM170L.push({c:rc,h:RIM170[cls]||0xffffff});
  const tint=new THREE.Color(KAFES_TINT170[cls]||0x777777);const gray=(tint.r+tint.g+tint.b)/3;tint.r-=gray;tint.g-=gray;tint.b-=gray;
  // GLB'de aynı malzeme çizme ve zırhta da kullanılır. Yalnız tabanı ayır; dokular ortak.
- const robe=cls==='rahip'&&s.getObjectByName('kg_base');
+ const robe=(cls==='rahip'||cls==='cadi'||cls==='rahibe')&&s.getObjectByName('kg_base');
  if(robe&&robe.isMesh&&robe.material){robe.material=robe.material.clone();robe.material.userData.robe170=true;}
  // Şövalyenin acemi kumaşı: atlas detayını koru, turuncuyu kül-griye çevir.
  // Paylaşılan yüz, metal ve sonradan giyilen zırh malzemelerine uygulanmaz.
@@ -77,7 +90,7 @@ function clone170(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)
  c.traverse(o=>{if(o.isMesh){o.userData.ol=1;o.userData.h76=1;}if(o.isSkinnedMesh){const sk=o.skeleton;o.bind(new THREE.Skeleton(sk.bones.map(b=>by[b.name]),sk.boneInverses),o.bindMatrix);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;}});return c;}
 function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.kg170||!E||!E.g)return;
  const s=clone170(E.g.scene);s.updateMatrixWorld(true);r.root.updateMatrixWorld(true);
- const keep=new Set();['weapon','weaponL10','shield'].forEach(k=>{if(r[k])r[k].traverse(o=>keep.add(o));});
+ const keep=new Set();['weapon','weaponL10','shield','book2'].forEach(k=>{if(r[k])r[k].traverse(o=>keep.add(o));});
  /* prosedürel gövdenin boyu ve taban yüksekliği (silah/kalkan hariç) */
  let y0=1e9,y1=-1e9;const bb=new THREE.Box3();r.root.traverse(o=>{if(!o.isMesh||keep.has(o)||o.userData.sk17||!o.geometry)return;bb.setFromObject(o);if(bb.isEmpty())return;y0=Math.min(y0,bb.min.y);y1=Math.max(y1,bb.max.y);});
  const gb=new THREE.Box3().setFromObject(s),h=gb.max.y-gb.min.y,bw=r.body.getWorldPosition(new THREE.Vector3());
@@ -114,9 +127,9 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
  u170(r);}
 /* prosedürel gövdeyi gizle (sonradan eklenen pelerin/tabard/imza parçaları dahil); silah, kalkan, GLB ve efektler kalır; sk17 kaynakları (katman 31) zaten çizilmez */
 function rimm170(){const m=(typeof MODE!=='undefined'&&MODE!=='create'?1.1:1)*(typeof P!=='undefined'&&P&&P.ilah>0?1.2:1);if(m===KG170.rm)return;KG170.rm=m;for(const o of RIM170L)o.c.setHex(o.h).multiplyScalar(RIMK170*m);}
-function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield||x===r.weaponL10)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1))x.visible=false;/* sk17 kaynağı da: DEC17 değişen parçayı (168 diz/dirsek kapağı) katman 0'a geri alıyordu → GLB dizinde beyaz top */if(x.children.length)hide170(x,K,r);}}
-function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{},pt=K.parts;
- const display=MODE==='create';
+function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield||x===r.weaponL10||x===r.book2)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1))x.visible=false;/* sk17 kaynağı da: DEC17 değişen parçayı (168 diz/dirsek kapağı) katman 0'a geri alıyordu → GLB dizinde beyaz top */if(x.children.length)hide170(x,K,r);}}
+// Karakter yaratma mankenini değil oyuna girerken görünen parçaları gemi de kullanır.
+function look170(pt,kafes,E,display){
  for(const n in EQ170)if(pt[n])pt[n].visible=display||!!E[EQ170[n]];
  /* Önizleme boş, yeni oyun ise 1. seviye sıradan göğüslükle başlar. */
  if(pt.kg_start_armor){
@@ -127,10 +140,16 @@ function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{},pt=K.parts;
  if(pt.kg_start_gloves)pt.kg_start_gloves.visible=!display&&!E.gloves;
  if(pt.kg_start_boots)pt.kg_start_boots.visible=!display&&!E.boots;
  if(pt.kg_shoes)pt.kg_shoes.visible=!display&&!E.boots;/* kg_start_boots yalnız baldır sargısı */
- for(const piece of K.kafes)piece.visible=display||!!pt.kg_armor?.visible;
+ for(const piece of kafes)piece.visible=display||!!pt.kg_armor?.visible;
+}
+function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{};
+ look170(K.parts,K.kafes,E,MODE==='create');
  /* Boş yuvada iki eli de gizle; yalnız burada gizlenen grupları geri aç. */
  const w=!!E.weapon;if(!w){if(r.weapon&&r.weapon.visible){r.weapon.visible=false;K.wh|=1;}if(r.shield&&r.shield.visible){r.shield.visible=false;K.wh|=2;}if(r.weaponL10&&r.weaponL10.visible){r.weaponL10.visible=false;K.wh|=4;}}
- else if(K.wh){if(K.wh&1&&r.weapon)r.weapon.visible=true;if(K.wh&2&&r.shield)r.shield.visible=true;if(K.wh&4&&r.weaponL10)r.weaponL10.visible=true;K.wh=0;}}
+ else if(K.wh){if(K.wh&1&&r.weapon)r.weapon.visible=true;if(K.wh&2&&r.shield)r.shield.visible=true;if(K.wh&4&&r.weaponL10)r.weaponL10.visible=true;K.wh=0;}
+ // R2 kitabı geç oluşur; yalnız asa/değnek eldeyken görünür, çift elde kalmaz.
+ if(r.book2)r.book2.visible=w&&(r.wm10==='staff'||r.wm10==='wand')&&!!r.weapon?.visible&&r.weapon.parent===r.handR;
+}
 function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb,q=T.q,v=T.v,v2=T.v2;
  hide170(r.root,K,r);eq170(r,K);
  // Get the procedural world pose once. World getters would revisit every bone's ancestors.

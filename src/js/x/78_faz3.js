@@ -21,16 +21,47 @@ function wellGlow78(z){if(typeof K21==='undefined'||!K21.cx)return;const cx=K21.
 /* ---------- 2–4) yapılar ---------- */
 function free78(z,x,y){try{return cellAt(z,Math.floor(x),Math.floor(y))===0;}catch(e){return false;}}
 function solid78(z,x0,y0,x1,y1){for(let y=Math.floor(y0);y<=Math.floor(y1);y++)for(let x=Math.floor(x0);x<=Math.floor(x1);x++)if(x>=0&&y>=0&&x<z.W&&y<z.H)z.grid[y*z.W+x]=1;}
-/* Emre 2026-12-11: heykel %30 büyük ve savaşçı pozunda: geniş duruş, sağ kolda havaya kaldırılmış kılıç, sol kolda kalkan, arkada pelerin. Tek Bag21. */
-function statue78(S,x,z,face){const c=Math.cos(face),s=Math.sin(face),K=1.3;const L=(dx,dz)=>[x+(dx*c+dz*s)*K,z+(-dx*s+dz*c)*K];const st=0x968e82,dk=0x5e5850,lt=0xb4ac9e;
+/* 37. Singvar: önceki heykelin boyu ×1,20. Kaide aynı geçiş alanında,
+   yüzey ve oyma ayrıntıları tek statik taş örgüsünde. */
+function statue78(S,x,z,face){
+ const c=Math.cos(face),s=Math.sin(face),K=1.3*1.2,st=0x9c9486,dk=0x5b5750,lt=0xbfb19a,ash=0x777363;
+ const L=(a,b)=>[x+(a*c+b*s)*K,z+(-a*s+b*c)*K];
  const B=(dx,y,dz,w,h,d,col)=>{const p=L(dx,dz);S.box(p[0],y*K,p[1],w*K,h*K,d*K,col,face);};
- B(0,.35,0,1.7,.7,1.7,dk);B(0,.85,0,1.35,.3,1.35,st);B(0,1.02,0,1.1,.06,1.1,dk);
- /* geniş duruş: sol bacak öne, sağ bacak geriye açık */
- B(-.26,1.5,.16,.22,1.0,.26,st);B(.27,1.5,-.14,.22,1.0,.26,st);B(-.26,1.08,.24,.26,.16,.4,dk);B(.27,1.08,-.06,.26,.16,.4,dk);
- B(0,2.08,0,.62,.26,.4,dk);/* kemer */B(0,2.55,0,.72,.8,.42,st);/* gövde */B(0,2.92,0,.9,.18,.48,st);/* omuz */
- B(0,2.3,-.24,.86,1.5,.07,dk);/* pelerin */B(0,3.12,0,.2,.14,.2,st);B(0,3.36,0,.32,.36,.32,st);B(0,3.62,0,.36,.1,.36,dk);/* boyun, baş, miğfer */
- /* sağ kol yukarı, kılıç havada */B(.5,3.15,0,.17,.62,.17,st);B(.5,3.55,0,.15,.3,.15,st);B(.5,3.72,0,.5,.07,.12,st);B(.5,4.55,0,.09,1.55,.05,lt);B(.5,5.36,0,.05,.1,.04,lt);
- /* sol kol önde, kalkan */B(-.48,2.65,.14,.16,.58,.16,st);B(-.56,2.55,.34,.62,.78,.08,dk);B(-.56,2.55,.39,.18,.18,.06,lt);}
+ const G=(geo,dx,y,dz,w,h,d,col,rx=0,rz=0)=>{
+  const p=L(dx,dz);S.add(geo,p[0],y*K,p[1],w*K,h*K,d*K,col,rx,face,rz);
+ };
+ const taper=new THREE.CylinderGeometry(.5,.64,1,8);
+ function stone(points,depth,bevel,dx,y,dz,col){
+  const sh=new THREE.Shape();points.forEach(([a,b],i)=>i?sh.lineTo(a,b):sh.moveTo(a,b));sh.closePath();
+  const g=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:bevel>0,bevelSize:bevel,bevelThickness:bevel,bevelSegments:1,steps:1});
+  g.translate(0,0,-depth/2);G(g,dx,y,dz,1,1,1,col);g.dispose();
+ }
+ // Dar kaide, katmanlı silme ve yüzünde kabartma taş plaka.
+ B(0,.22,0,1.28,.44,1.66,dk);B(0,.48,0,1.24,.10,1.54,lt);
+ B(0,.70,0,1.08,.34,1.35,ash);B(0,.92,0,1.22,.105,1.51,st);B(0,1.00,0,1.09,.06,1.27,dk);
+ B(0,.72,.683,.66,.24,.025,dk);B(0,.72,.702,.61,.195,.022,lt);
+ for(let i=-1;i<=1;i++)B(i*.105,.72,.72,.023,.114- Math.abs(i)*.025,.01,ash);
+ // Yük taşıyan bacak önde; dizlikler, göğüslük, kemer ve kıvrımlı pelerin.
+ G(taper,-.24,1.54,.14,.30,.98,.27,st,-.08,.035);G(taper,.25,1.53,-.13,.29,.96,.26,ash,.11,-.06);
+ B(-.25,1.09,.23,.27,.15,.42,dk);B(.26,1.09,-.025,.27,.15,.40,dk);
+ B(-.24,1.66,.279,.23,.22,.11,lt);B(.25,1.63,.013,.23,.21,.10,st);
+ B(0,2.08,0,.63,.24,.41,dk);B(0,2.08,.219,.15,.115,.04,lt);
+ G(taper,0,2.55,0,.59,.82,.38,st,0,Math.PI);
+ B(0,2.83,.215,.56,.16,.09,lt);B(0,2.92,0,.86,.15,.44,st);
+ for(let i=-1;i<=1;i++)G(taper,i*.246,2.28,-.26,.27,1.40,.091,i===0?ash:dk,-.12,i*.062);
+ B(0,3.10,0,.20,.14,.20,ash);G(taper,0,3.34,0,.33,.39,.35,st,0,Math.PI);
+ B(0,3.50,.024,.35,.07,.37,lt);B(0,3.36,.197,.25,.052,.025,dk);
+ G(taper,.48,3.13,0,.215,.66,.22,ash,-.06,-.14);B(.54,3.54,0,.19,.30,.18,st);
+ // Kırık uçlu değil: tek keskin siluet, oyulu oluk ve ağır taş kılıç kabzası.
+ B(.54,3.72,0,.52,.10,.16,lt);
+ stone([[-.079,0],[.079,0],[.057,1.24],[0,1.635],[-.057,1.24]],.073,.012,.54,3.758,0,lt);
+ B(.54,4.45,.05,.025,1.16,.007,ash);
+ G(taper,-.47,2.67,.14,.22,.59,.21,ash,.26,.06);
+ stone([[-.32,.37],[.32,.37],[.28,-.16],[0,-.48],[-.28,-.16]],.11,.028,-.57,2.56,.33,dk);
+ stone([[-.27,.31],[.27,.31],[.23,-.14],[0,-.40],[-.23,-.14]],.035,.012,-.57,2.56,.414,st);
+ stone([[0,.22],[.14,.025],[0,-.19],[-.14,.025]],.032,.008,-.57,2.56,.445,lt);
+ taper.dispose();
+}
 function build78(z){if(!z||z.f78||typeof K21==='undefined'||typeof Bag21==='undefined'||typeof mats21!=='function')return;z.f78=1;const M=mats21();
  const S=new Bag21(),Wd=new Bag21(),Cl=new Bag21(),Mt=new Bag21(),Gl=new Bag21();
  /* heykel: kuyunun batısı, kuyuya bakar */
@@ -40,7 +71,7 @@ function build78(z){if(!z||z.f78||typeof K21==='undefined'||typeof Bag21==='unde
   z.labels=z.labels.filter(l=>!/^(Dünya Kademesi|World Tier)$/.test(l.t||''));
   const ti=z.inter.find(i=>i.kind==='tier');if(ti){ti.x=sx+1.25;ti.z=sz;ti.r=2.2;ti.label=T76('statue')+' · '+(typeof t27==='function'?t27('Dünya Kademesi','World Tier'):'Dünya Kademesi');}
   else z.inter.push({kind:'tier',x:sx+1.25,z:sz,r:2.2,label:T76('statue'),act:()=>openNpc('tier')});
-  z.labels.push({x:sx,y:7.3,z:sz,t:T76('statue'),sub:(typeof t27==='function'?t27('Dünya Kademesi','World Tier'):'Dünya Kademesi')+' · '+T76('statued')});}
+  z.labels.push({x:sx,y:8.75,z:sz,t:T76('statue'),sub:(typeof t27==='function'?t27('Dünya Kademesi','World Tier'):'Dünya Kademesi')+' · '+T76('statued')});}
  /* konsey sarayı cephesi (kuzey, arka plan) */
  const px=23,pz=-4.5;S.box(px,.6,pz+2.2,20,1.2,2.6,0x5a554e);S.box(px,1.3,pz+1.4,18,.3,1.2,0x6a655e);S.box(px,4.6,pz,18,8.4,3,0x4e4a44);
  for(let i=0;i<8;i++){const x=px-7.7+i*2.2;S.cyl(x,4.2,pz+1.75,.32,6.8,0x7a756d);S.box(x,7.75,pz+1.75,.8,.3,.8,0x6a655e);}

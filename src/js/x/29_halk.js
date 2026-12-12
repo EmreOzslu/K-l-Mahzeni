@@ -126,19 +126,19 @@ function rig29(o){if(o.rig)return;const L=PAL29[o.kind]||PAL29.work,p=JOBCOL29[o
  if(TEX&&TEX.dot){if(!HK29.shM)HK29.shM=new THREE.MeshBasicMaterial({map:TEX.dot,color:0x000000,transparent:true,opacity:.42,depthWrite:false});const sh=new THREE.Mesh(FXG.plane,HK29.shM);sh.rotation.x=-Math.PI/2;sh.position.y=.03;sh.scale.setScalar(.9);sh.renderOrder=1;o.root.add(sh);}
  o.inter={kind:'npc3',x:o.x,z:o.z,r:1.25,label:o.n+' · '+o.title,g:o.root,hidden:true,act(){talk29(o);}};TOWN.inter.push(o.inter);}
 /* ---------- yol ---------- */
-function goal29(o,x,z){o.gx=x;o.gz=z;o.path=null;o.pi=0;const d=Math.hypot(P.x-o.x,P.z-o.z),d2=Math.hypot(P.x-x,P.z-z);
+function goal29(o,x,z){if(blocked(x,z,.28)){const p=tlFree10(x,z);x=p.x;z=p.z;}o.gx=x;o.gz=z;o.path=null;o.pi=0;const d=Math.hypot(P.x-o.x,P.z-o.z),d2=Math.hypot(P.x-x,P.z-z);
  if(d>30&&d2>30){o.x=x;o.z=z;o.m='arr';return;}if(Math.hypot(x-o.x,z-o.z)<.3){o.m='arr';return;}
  if(losClear(o.x,o.z,x,z)&&walkLine(o.x,o.z,x,z)){o.path=[{x,z}];o.m='walk';return;}
  const key=Math.floor(o.x)+','+Math.floor(o.z)+'>'+Math.floor(x)+','+Math.floor(z);const c=HK29.paths[key];if(c){o.path=c;o.m='walk';return;}o.pk=key;o.m='wait';if(HK29.pq.indexOf(o)<0)HK29.pq.push(o);}
 function pathTick29(){const o=HK29.pq.shift();if(!o||o.m!=='wait')return;let p=null;try{p=astar(o.x,o.z,o.gx,o.gz);}catch(e){}
- if(p&&p.length){if(HK29.np++>500){HK29.paths={};HK29.np=0;}HK29.paths[o.pk]=p;o.path=p;o.m='walk';}else{if(!o.vis){o.x=o.gx;o.z=o.gz;o.m='arr';}else{o.path=[{x:o.gx,z:o.gz}];o.m='walk';}}}
+ if(p&&p.length){if(HK29.np++>500){HK29.paths={};HK29.np=0;}HK29.paths[o.pk]=p;o.path=p;o.m='walk';}else{if(!o.vis){o.x=o.gx;o.z=o.gz;o.m='arr';}else if(walkLine(o.x,o.z,o.gx,o.gz)){o.path=[{x:o.gx,z:o.gz}];o.m='walk';}else{o.m='act';o.dw=0;}}}
 /* ---------- bölüm başlatma ---------- */
 function seat29(o){const S=HK29.seats;for(let k=0;k<HANS29.length;k++){const i=(k+o.k*5)%HANS29.length;if(!S[i]||S[i]===o){S[i]=o;o.seat=i;return HANS29[i];}}return null;}
 function unseat29(o){if(o.seat>=0&&HK29.seats[o.seat]===o)HK29.seats[o.seat]=null;o.seat=-1;}
 function chat29(o){for(let k=0;k<CHAT29.length;k++){const i=(k+o.k)%CHAT29.length,C=HK29.chat[i]||(HK29.chat[i]=[null,null]);for(let s=0;s<2;s++)if(!C[s]||C[s]===o){C[s]=o;o.chat=[i,s];const q=CHAT29[i][s],w=CHAT29[i][1-s];return[q[0],q[1],w[0],w[1]];}}return null;}
 function unchat29(o){if(o.chat){const C=HK29.chat[o.chat[0]];if(C&&C[o.chat[1]]===o)C[o.chat[1]]=null;o.chat=null;}}
 function release29(o){unseat29(o);unchat29(o);if(o.box)o.box.visible=false;if(o.tool)o.tool.visible=false;o.carry=0;}
-function begin29(o,spec,snap){release29(o);o.spec=spec;o.sub=0;o.dw=0;o.a='idle';o.pl='';let T=null;
+function begin29(o,spec,snap){release29(o);o.spec=spec;o.fx=o.fz=null;o.mv=0;o.stuck=0;o.sub=0;o.dw=0;o.a='idle';o.pl='';let T=null;
  switch(spec.t){
   case'home':T=home29(o);o.after='hide';break;
   case'down':{const w=SPOT29.well[o.k%3];T=[w[0],w[1]];o.after='down';o.pl='kuyu';break;}
@@ -182,23 +182,26 @@ function step29(o,dt){const c=HK29.c;if(!c)return;
  if(o.hid){return;}
  if(!held&&!o.talk){
   if(o.m==='arr'){arrive29(o);}
-  else if(o.m==='walk'){const p=o.path&&o.path[o.pi];if(!p){o.m='arr';}else{walkTo29(o,p.x,p.z,dt,false);if(Math.hypot(p.x-o.x,p.z-o.z)<.25){o.pi++;if(o.pi>=o.path.length){o.x=o.gx;o.z=o.gz;o.m='arr';}}}}
+  else if(o.m==='walk'){const p=o.path&&o.path[o.pi];if(!p){o.m='arr';}else{walkTo29(o,p.x,p.z,dt,false);if(Math.hypot(p.x-o.x,p.z-o.z)<.25){o.pi++;if(o.pi>=o.path.length){o.m='arr';}}}}
   else if(o.m==='act'&&o.dw>0){o.dw-=dt;if(o.dw<=0)dwellDone29(o);}}
  pose29(o,dt);}
 function walkTo29(o,x,z,dt,free){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz)||1;let vx=dx/d,vz=dz/d;const dP=Math.hypot(P.x-o.x,P.z-o.z);
- if(dP<1.3){const sx=-vz,sz=vx,sd=(P.x-o.x)*sx+(P.z-o.z)*sz>0?-1:1;vx+=sx*sd*1.1;vz+=sz*sd*1.1;const l=Math.hypot(vx,vz)||1;vx/=l;vz/=l;}
+ if(dP<1.3&&dP>.12&&(P.x-o.x)*vx+(P.z-o.z)*vz>0){const sx=-vz,sz=vx,sd=(P.x-o.x)*sx+(P.z-o.z)*sz>0?-1:1;vx+=sx*sd*1.1;vz+=sz*sd*1.1;const l=Math.hypot(vx,vz)||1;vx/=l;vz/=l;}
  const sp=o.spd*(o.spec&&o.spec.t==='play'?1.7:1)*(o.carry?.85:1),x0=o.x,z0=o.z;const st=Math.min(d,sp*dt);
- if(o.vis)moveEnt(o,vx*st,vz*st,.22);else{o.x+=vx*st;o.z+=vz*st;}
- const mv=Math.hypot(o.x-x0,o.z-z0);if(mv<st*.3){if((o.stuck+=dt)>2){o.stuck=0;o.x=x;o.z=z;}}else o.stuck=0;
- o.mv=mv/Math.max(dt,1e-3);if(o.rig){const yw=Math.atan2(vx,vz);o.rig.yaw.rotation.y+=angDiff(yw,o.rig.yaw.rotation.y)*Math.min(1,dt*8);}}
+ moveEnt(o,vx*st,vz*st,.28);
+ const mx=o.x-x0,mz=o.z-z0,mv=Math.hypot(mx,mz);
+ if(mv<st*.3){if((o.stuck+=dt)>2){o.stuck=0;if(free){o.st='idle';}else{
+  if(o.pk)delete HK29.paths[o.pk];o.path=null;o.pi=0;o.pk=Math.floor(o.x)+','+Math.floor(o.z)+'>'+Math.floor(o.gx)+','+Math.floor(o.gz);o.m='wait';
+  if(!HK29.pq.includes(o))HK29.pq.push(o);}}}else o.stuck=0;
+ o.mv=mv/Math.max(dt,1e-3);if(o.rig&&mv>.001){const yw=Math.atan2(mx,mz);o.rig.yaw.rotation.y+=angDiff(yw,o.rig.yaw.rotation.y)*(1-Math.exp(-dt*6));}}
 /* ---------- duruşlar ---------- */
 function pose29(o,dt){const r=o.rig;o.root.position.x=o.x;o.root.position.z=o.z;if(o.inter){o.inter.x=o.x;o.inter.z=o.z;}if(!r||!o.vis)return;
- const moving=o.m==='walk'&&!o.sz28&&!o.talk||(o.st==='go'&&o.m28);V29.T=T;V29.spd=moving?Math.min(3,(o.mv||o.spd))*1.6:0;animRig(r,dt,V29);
+ const moving=o.m==='walk'&&!o.sz28&&!o.talk||(o.st==='go'&&o.m28);V29.T=T;V29.spd=moving?Math.min(3,(o.mv??0))*1.6:0;animRig(r,dt,V29);
  if(o.tool)o.tool.visible=!moving&&(o.a==='fish'||o.a==='sweep');
  if(moving){if(o.carry){r.armL.rotation.x=r.armR.rotation.x=-1.2;}else if(o.kind==='kid'&&r.body)r.body.position.y+=Math.abs(Math.sin(T*9+o.ph))*.08;return;}
  const t=(o.tp=(o.tp||0)+dt)+o.ph;let face=null;
- if(o.talk)face=[P.x,P.z];else if(o.fx||o.fz)face=[o.fx,o.fz];
- if(face&&!o.sz28){const yw=Math.atan2(face[0]-o.x,face[1]-o.z);r.yaw.rotation.y+=angDiff(yw,r.yaw.rotation.y)*Math.min(1,dt*5);}
+ if(o.talk)face=[P.x,P.z];else if(o.fx!=null&&o.fz!=null)face=[o.fx,o.fz];
+ if(face&&!o.sz28&&Math.hypot(face[0]-o.x,face[1]-o.z)>.22){const yw=Math.atan2(face[0]-o.x,face[1]-o.z);r.yaw.rotation.y+=angDiff(yw,r.yaw.rotation.y)*Math.min(1,dt*5);}
  const sitL=v=>{if(r.legL){r.legL.rotation.x=r.legR.rotation.x=v;}};let a=o.talk?(o.a==='sit'||o.a==='drink'||o.a==='eat'||o.a==='sitg'||o.a==='rim'||o.a==='beg'?o.a:'talk'):o.sz28&&(o.a==='idle'||o.a==='work')?'talk':o.a;
  /* Emre 2026-12-10: yukaridan kamerada oturan/yere cokmus sakin yatiyor ve yere gomulmus gorunuyor: hepsi ayakta */if(a==='sit'||a==='sitg'||a==='rim'||a==='beg'||a==='scrub')a='idle';
  switch(a){
@@ -228,7 +231,7 @@ function pose29(o,dt){const r=o.rig;o.root.position.x=o.x;o.root.position.z=o.z;
 /* ---------- görünürlük + bütçe ---------- */
 function inside29(o){if(typeof KB21==='undefined')return null;for(const b of KB21)if(inRect21(o.x,o.z,b,-.2))return b;return null;}
 function seeIn29(b){if(inRect21(P.x,P.z,b,-.3))return true;for(const F of (K21.fade||[]))if(F.b===b)return F.o<.9;return false;}
-function visTick29(){const L=[];for(const o of HK29.list){o.wantVis=false;if(o.hid)continue;const d=Math.hypot(o.x-P.x,o.z-P.z);if(d>26)continue;const b=inside29(o);if(b&&!seeIn29(b))continue;L.push([o,d-(o.talk||o.sz28?99:0)]);}
+function visTick29(){HK29.cap=(LOW||SET.bat||SET.q==='low')?8:(typeof HIGH!=='undefined'&&HIGH?17:12);const L=[];for(const o of HK29.list){o.wantVis=false;if(o.hid)continue;const d=Math.hypot(o.x-P.x,o.z-P.z);if(d>(o.vis?28:24))continue;const b=inside29(o);if(b&&!seeIn29(b))continue;L.push([o,d-(o.talk||o.sz28?99:o.vis?2.5:0)]);}
  L.sort((a,b)=>a[1]-b[1]);let built=0;for(let i=0;i<L.length&&i<HK29.cap;i++){const o=L[i][0];if(!o.rig){if(built>=1)continue;built++;rig29(o);}o.wantVis=true;}}
 /* ---------- Han büyümesi ve sığınmacı kampı (tek seferlik, birleşik geometri) ---------- */
 function camp29(z){if(HK29.cg||typeof Bag21==='undefined')return;const M=mats21(),C=new Bag21(),W=new Bag21(),G=new Bag21();

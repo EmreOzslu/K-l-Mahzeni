@@ -23,15 +23,19 @@ function outline(rig,col,th){if(!rig||rig.ol===col)return;rig.ol=col;const add=[
 XTICK.push(dt=>{if(LOW)return;if(P.rig)outline(P.rig,0x0a0604,.07);for(const k in NET.remote){const r=NET.remote[k];if(r.rig)outline(r.rig,0x0a2a3a,.07);}if(!Z||!Z.enemies)return;for(const e of Z.enemies){if(e.dead||!e.rig||e.olDone)continue;if(e.boss){outline(e.rig,0x5a0808,.08);e.olDone=1;}else if(e.champ){outline(e.rig,0x6a1000,.08);e.olDone=1;}else if(e.rar>=2){outline(e.rig,0x4a3a00,.06);e.olDone=1;}}});
 /* ---------- G3: oyuncu feneri (Diablo tarzı sıcak ışık halesi) ---------- */
 const LANT=new THREE.PointLight(0xffb070,0,9,1.6);scene.add(LANT);
-XTICK.push(dt=>{if(!P.rig){LANT.intensity=0;return;}const dk=inDungeon()?(Z.act===1?1.6:1.05):.55;LANT.intensity=lerp(LANT.intensity,dk*(1+Math.sin(T*7)*.04+Math.sin(T*13)*.03),.1);LANT.position.set(P.x,2.4,P.z);LANT.distance=Z&&Z.act===1&&inDungeon()?11:9;});
+XTICK.push(dt=>{if(!P.rig){LANT.intensity=0;return;}const dk=inDungeon()?(Z.act===1?1.6:1.05):.55;
+ // Titremeyen fener, kare hızından bağımsız geçiş. Tepeye çıkınca gövdenin içine girmez.
+ LANT.intensity=lerp(LANT.intensity,dk,1-Math.exp(-6.3*dt));
+ const terrain=typeof gY10==='function'&&Z?gY10(P.x,P.z):0;
+ LANT.position.set(P.x,2.4+terrain,P.z);LANT.distance=Z&&Z.act===1&&inDungeon()?11:9;});
 /* ---------- G4: bölge renk derecelendirmesi + film greni ---------- */
 const GRADE=[ 'contrast(1.1) saturate(1.08) sepia(.08)','contrast(1.14) saturate(.9) hue-rotate(-6deg)','contrast(1.06) saturate(1.15)','contrast(1.12) saturate(1.2) sepia(.12)','contrast(1.1) saturate(.95) hue-rotate(8deg)'];
 let GRD='';XTICK.push(dt=>{const f=SET.q==='low'?'':Z===TOWN?'contrast(1.06) saturate(1.05) sepia(.06)':inDungeon()?GRADE[Z.act]||'':'';if(f!==GRD){GRD=f;renderer.domElement.style.filter=f;}});
 (function(){const c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d');const id=g.createImageData(160,160);for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=22;}g.putImageData(id,0,0);const el=document.createElement('div');el.id='grain';el.style.backgroundImage=`url(${c.toDataURL()})`;document.body.appendChild(el);})();
-/* ---------- G5: metal yansımaları (ortam haritası) + silah parıltısı ---------- */
+/* ---------- G5: metal yansımaları (ortam haritası) ---------- */
 (function(){if(!HIGH)return;try{const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#3a4a66');gr.addColorStop(.45,'#c8a070');gr.addColorStop(.55,'#4a3020');gr.addColorStop(1,'#0a0604');g.fillStyle=gr;g.fillRect(0,0,256,128);for(let i=0;i<14;i++){g.fillStyle=`rgba(255,200,140,${Math.random()*.6})`;g.fillRect(Math.random()*256,40+Math.random()*30,6,4);}
  const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromEquirectangular(t).texture;pm.dispose();}catch(e){}})();
-let GLT=0;XTICK.push(dt=>{GLT-=dt;if(GLT>0||!P.rig||!P.rig.weapon)return;GLT=R(2.5,4.5);const w=P.rig.weapon;const v=new THREE.Vector3();w.getWorldPosition(v);vSprite(v.x,v.y+.3,v.z,'star_06',0xfff0d0,.9,.35,2);});
+/* Savaş dışı rastgele el parlaması yok. Gerçek temas imzaları ayrı kanalda. */
 
 /* ---------- M1: STİL RÜTBESİ (D → SSS) ---------- */
 const RANKS=[['D','#9a8a7a',0],['C','#c8b090',.1],['B','#7fd8ff',.2],['A','#ffd060',.35],['S','#ff8a3a',.5],['SS','#ff4a6a',.75],['SSS','#e070ff',1]];
