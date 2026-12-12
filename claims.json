@@ -1,16 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "KM24-HITBOX": {
-      "agent": "gpt-6.3-astra",
-      "id": "km24-hitbox",
-      "branch": "dot/km24-hitbox",
-      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
-      "paths": [
-        "src/js/x/172_boy.js",
-        "src/js/oynanis/07_combat.js"
-      ]
-    },
     "KM24-CLOTH": {
       "agent": "gpt-6.3-astra",
       "id": "km24-cloth",
@@ -27,6 +17,37 @@
       "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
       "paths": [
         "src/js/x/214_silah_tutus.js"
+      ]
+    },
+    "KM24-HITBOX": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-hitbox",
+      "branch": "dot/km24-hitbox",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/js/x/172_boy.js",
+        "src/js/oynanis/07_combat.js",
+        "src/js/x/180_oyun_hareket.js",
+        "src/js/paket/60_final.js",
+        "src/js/paket/99zzzzzzzzzzzz_fix26.js"
+      ]
+    },
+    "KM24-MOTION": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-motion",
+      "branch": "dot/km24-motion215",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/js/x/215_savas_pozu.js"
+      ]
+    },
+    "KM24-FX": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-fx",
+      "branch": "dot/km24-fx216",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/js/x/216_savas_imzasi.js"
       ]
     }
   }
