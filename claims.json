@@ -31,6 +31,17 @@
         "src/js/arayuz/99zzzzzzz_mmic16.js",
         "src/js/arayuz/99zzzz_set14.js"
       ]
+    },
+    "KM-LEVEL-NO-HITCH": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-level-no-hitch",
+      "branch": "dot/km-level-no-hitch",
+      "base": "a461ebed664e90ab7207336b4d41c6210e3d43b6",
+      "paths": [
+        "src/js/oynanis/07_combat.js",
+        "src/js/oynanis/07c_mastery.js",
+        "src/css/229_seviye_sakin.css"
+      ]
     }
   }
 }
