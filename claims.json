@@ -1,23 +1,4 @@
 {
   "version": 1,
-  "claims": {
-    "FAB-TELE-0526": {
-      "agent": "gpt-6.3-astra",
-      "branch": "dot/ultra-tele-0526",
-      "paths": [
-        "src/js/oynanis/99zzzzzz_r2.js"
-      ],
-      "id": "fab-tele-0526",
-      "base": "d6344f591965ee967f2b7c2a1563e0524a6156fb"
-    },
-    "FAB-ROLL-0526": {
-      "agent": "gpt-6.3-astra",
-      "branch": "dot/ultra-roll-0526",
-      "paths": [
-        "src/js/cekirdek/10_main.js"
-      ],
-      "id": "fab-roll-0526",
-      "base": "d6344f591965ee967f2b7c2a1563e0524a6156fb"
-    }
-  }
+  "claims": {}
 }
