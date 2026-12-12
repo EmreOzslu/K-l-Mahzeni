@@ -61,6 +61,15 @@
       "paths": [
         "src/css/218_hud_ince.css"
       ]
+    },
+    "KM-DASH-RECOVERY": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-dash-recovery",
+      "branch": "dot/km-dash-recovery",
+      "base": "887b05fd6c2ee1ea92a252c77dda996ebadde763",
+      "paths": [
+        "src/js/x/215_savas_pozu.js"
+      ]
     }
   }
 }
