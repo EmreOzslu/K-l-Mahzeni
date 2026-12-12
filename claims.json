@@ -10,6 +10,36 @@
         "src/js/x/213_pelerin_akisi.js",
         "src/js/x/214_silah_tutus.js"
       ]
+    },
+    "KM-PERF-HIDDEN": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-perf-hidden",
+      "branch": "dot/km-perf-hidden",
+      "base": "3d3f65a8e222e41f349a7a84a68e6c2ee4415338",
+      "paths": [
+        "src/js/oynanis/26_action.js"
+      ]
+    },
+    "KM-PERF-MATRICES": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-perf-matrices",
+      "branch": "dot/km-perf-matrices",
+      "base": "3d3f65a8e222e41f349a7a84a68e6c2ee4415338",
+      "paths": [
+        "src/js/gorsel/94_grip10.js",
+        "src/js/gorsel/99zzzzz_grip15.js"
+      ]
+    },
+    "KM-CAMERA-ANGLE": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-camera-angle",
+      "branch": "dot/km-camera-angle",
+      "base": "3d3f65a8e222e41f349a7a84a68e6c2ee4415338",
+      "paths": [
+        "src/js/cekirdek/03_engine.js",
+        "src/js/cekirdek/10_main.js",
+        "src/js/arayuz/11_pad.js"
+      ]
     }
   }
 }
