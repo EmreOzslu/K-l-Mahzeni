@@ -43066,6 +43066,7 @@ document.head.appendChild(style221);
 const GEAR222Ready=new Set(['weapon','armor','helm']);
 // Stock kalıplarına yeni silüet; nadirlik rulu ve eski seri ayrı kalır.
 const SPEAR241=['Kül Harmanı','Vardek’in Tırnağı','Yarık Güneş'];
+const BOW242=['Yel Sürgünü','Ayaz Dişi','Kırık Ayın Yayı'];
 const GEAR222={
  sovalye:{m:'sword',armor:['İsli Çırak Yeleği','Kırık Kayış Göğüslüğü','Dövme Ocak Zırhı','Körükçü Muhafazası','Kor Nöbetçisi Plakası','Sönmeyen Ocağın Zırhı'],helm:['Yamalar Başlığı','Yarım Demir Siper','Körükçü Tolgası','Kor Alınlığı','Ocak Muhafızı Miğferi','Kül Hükümdarının Siperliği'],weapon:['Çentikli Demir','Körük Ağzı','Perçin Usturası','Yemin Palası','Ocak Dilimi','Körüğün Yemini','Kara Örsün Dişi','Sönmeyen Ocağın Ağzı']},
  bekci:{m:'flail',armor:['Hamal Omuzluğu','Kapı İşçisi Kuşağı','Sarnıç Göğüslüğü','Düğüm Bekçisi Zırhı','Mühür Kırılmazı','Yedinci Kapının Zırhı'],helm:['İpçi Başlığı','İsli Burunluk','Sarnıç Siperi','Düğüm Miğferi','Kilittaşının Tacı','Yedinci Kapının Miğferi'],weapon:['Kuyu Çekülü','Kırık Kilit','Hamalın Ağırlığı','Sarnıç Çanı','Düğüm Sökücü','Mühür Tokmağı','Yedinci Sürgü','Kapanmayan Kapı']},
@@ -43084,6 +43085,7 @@ const GEAR222={
   for(const slot of ['armor','helm','weapon'])ref[slot].forEach(n=>GEARBASE222.set(n,{n,...(slot==='weapon'?{cls,m:ref.m}:{})}));
  }
  for(const n of SPEAR241)GEARBASE222.set(n,{n,cls:'rahibe',m:'spear'});
+ for(const n of BOW242)GEARBASE222.set(n,{n,cls:'avci',m:'bow'});
  Object.freeze(GEAR222);
  // Eşsiz/mitik üreticiler içte sıradan kalıp çeker; bu geçici kalıp koleksiyona girmez.
  let named=0;
@@ -43100,9 +43102,10 @@ const GEAR222={
   let h=Math.imul(it.id^0x461de93,0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);h=(h^(h>>>16))>>>0;
   let tier,n;
   if(h%100>=55){
-   if(cls!=='rahibe'||slot!=='weapon'||h%100>=70)return it;
+   const extra=cls==='rahibe'?SPEAR241:cls==='avci'?BOW242:null;
+   if(!extra||slot!=='weapon'||h%100>=70)return it;
    const j=it.rar===3&&it.il>=26?2:it.rar>=1&&it.il>=11?1:0;
-   tier=8+j;n=SPEAR241[j];
+   tier=8+j;n=extra[j];
   }else{
    const lv=slot==='weapon'?weaponLv:levels,rr=slot==='weapon'?weaponR:rarities;
    tier=lv.length-1;
@@ -43511,6 +43514,29 @@ const GEAR223=(()=>{
    }
    if(high){band(0,0,z+.085,w*.55,.097,.016,pale,8);clasp(.255);}
    pivot=[0,.051,z];
+  }else if(cls==='avci'&&t>=8){
+   // Üç ayrı fantastik silüet; dikiş ve kemerler tek ağda.
+   const f=t-8,p=[.59,.64,.70][f],q=[.56,.57,.65][f],rest=[-.025,-.097,-.116][f];
+   const hide=0x28241c,wood=0x594a36,cold=0x7a8e84,edge=0xa39870;
+   ribs([[0,-.128,0,0],[0,-.091,0,.038],[0,.091,0,.038],[0,.128,0,0]],hide,7);
+   for(const side of [-1,1]){
+    const h=side>0?p:q;
+    const outline=f===0?[[.102,.014,.034],[.34,.073,.032],[.67,.123,.023],[.89,.066,.017],[1,rest,.012]]:
+     f===1?[[.105,0,.04],[.31,.115,.043],[.55,.139,.048],[.74,.091,.032],[.98,-.064,.028],[1,rest,.013]]:
+     [[.106,-.006,.052],[.26,.104,.043],[.42,.181,.042],[.60,.174,.039],[.75,.111,.037],[.92,-.071,.028],[1,rest,.013]];
+    ribs(outline.map(([y,z,w])=>[0,side*h*y,z,w]),f===0?wood:f===1?cold:edge,7);
+    const join=(y,z,w,x=.013)=>[x,side*h*y,z,w];
+    if(f===0){
+     ribs([join(.100,.011,.033),join(.243,.053,.030),join(.314,.066,0)],wood,5);
+    }else if(f===1){
+     ribs([join(.29,.111,0),join(.47,.212,.037),join(.59,.237,.027),join(.70,.179,0)],edge,5);
+     ribs([join(.69,.110,.025),join(.84,.033,.019),join(.91,-.017,0)],cold,4);
+    }else{
+     ribs([join(.26,.104,.033),join(.43,-.056,.025),join(.62,-.059,.023),join(.79,.071,.028),join(.93,-.075,.017)],cold,6);
+     ribs([join(.44,.181,.022),join(.56,.232,.032),join(.69,.182,.013),join(.73,.124,0)],edge,5);
+    }
+   }
+   bowy=.58;bowString=[Math.sin(bowy)*rest,-q,p,Math.cos(bowy)*rest];pivot=[0,p*.23,.08];
   }else if(cls==='avci'){
    // Mevcut yay eli Y boyunca, çekiç burnu Z yönünde; grip orijini sabit.
    const profiles=[
@@ -43644,7 +43670,7 @@ const GEAR223=(()=>{
  };
  for(let i=0;i<classes.length;i++){
   const cls=classes[i],d=GEAR222[cls],p=metals[i],rules=combat[cls]||{};
-  const names=cls==='rahibe'?d.weapon.concat(SPEAR241):d.weapon;
+  const names=cls==='rahibe'?d.weapon.concat(SPEAR241):cls==='avci'?d.weapon.concat(BOW242):d.weapon;
   for(let t=0;t<names.length;t++){
    const base=names[t],stage=t<8?t:[0,4,7][t-8],life=.145+stage*.009;let art;
    const kit={base,cls,m:d.m,life,...rules,km224:true,shine(k){
@@ -43704,6 +43730,18 @@ const GEAR223=(()=>{
  iconSVG=function(it){
   const i=SPEAR241.indexOf(it?.base);
   return i<0?prev.apply(this,arguments):'<svg viewBox="0 0 24 24" data-spear241="'+i+'"><g transform="translate(18 3) rotate(40)">'+marks[i]+'<path d="M0 12V23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g></svg>';
+ };
+}
+{
+ const marks=[
+  '<path d="M5 4Q19 12 5 20L9 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+  '<path d="M5 3L13 6L19 10L17 12L19 14L13 18L5 21L9 12Z M7 6L14 9L16 12L14 15L7 18L10 12Z" fill="currentColor" fill-rule="evenodd"/>',
+  '<path d="M5 2L16 5L20 11L18 13L20 16L15 21L5 22L9 12Z M7 5L14 7L16 10L12 12L17 14L14 18L7 20L11 12Z" fill="currentColor" fill-rule="evenodd"/>'
+ ];
+ const prev=iconSVG;
+ iconSVG=function(it){
+  const j=BOW242.indexOf(it?.base);
+  return j<0?prev.apply(this,arguments):'<svg viewBox="0 0 24 24" data-bow242="'+j+'">'+marks[j]+'</svg>';
  };
 }
 

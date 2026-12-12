@@ -3,6 +3,7 @@
 const GEAR222Ready=new Set(['weapon','armor','helm']);
 // Stock kalıplarına yeni silüet; nadirlik rulu ve eski seri ayrı kalır.
 const SPEAR241=['Kül Harmanı','Vardek’in Tırnağı','Yarık Güneş'];
+const BOW242=['Yel Sürgünü','Ayaz Dişi','Kırık Ayın Yayı'];
 const GEAR222={
  sovalye:{m:'sword',armor:['İsli Çırak Yeleği','Kırık Kayış Göğüslüğü','Dövme Ocak Zırhı','Körükçü Muhafazası','Kor Nöbetçisi Plakası','Sönmeyen Ocağın Zırhı'],helm:['Yamalar Başlığı','Yarım Demir Siper','Körükçü Tolgası','Kor Alınlığı','Ocak Muhafızı Miğferi','Kül Hükümdarının Siperliği'],weapon:['Çentikli Demir','Körük Ağzı','Perçin Usturası','Yemin Palası','Ocak Dilimi','Körüğün Yemini','Kara Örsün Dişi','Sönmeyen Ocağın Ağzı']},
  bekci:{m:'flail',armor:['Hamal Omuzluğu','Kapı İşçisi Kuşağı','Sarnıç Göğüslüğü','Düğüm Bekçisi Zırhı','Mühür Kırılmazı','Yedinci Kapının Zırhı'],helm:['İpçi Başlığı','İsli Burunluk','Sarnıç Siperi','Düğüm Miğferi','Kilittaşının Tacı','Yedinci Kapının Miğferi'],weapon:['Kuyu Çekülü','Kırık Kilit','Hamalın Ağırlığı','Sarnıç Çanı','Düğüm Sökücü','Mühür Tokmağı','Yedinci Sürgü','Kapanmayan Kapı']},
@@ -21,6 +22,7 @@ const GEAR222={
   for(const slot of ['armor','helm','weapon'])ref[slot].forEach(n=>GEARBASE222.set(n,{n,...(slot==='weapon'?{cls,m:ref.m}:{})}));
  }
  for(const n of SPEAR241)GEARBASE222.set(n,{n,cls:'rahibe',m:'spear'});
+ for(const n of BOW242)GEARBASE222.set(n,{n,cls:'avci',m:'bow'});
  Object.freeze(GEAR222);
  // Eşsiz/mitik üreticiler içte sıradan kalıp çeker; bu geçici kalıp koleksiyona girmez.
  let named=0;
@@ -37,9 +39,10 @@ const GEAR222={
   let h=Math.imul(it.id^0x461de93,0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);h=(h^(h>>>16))>>>0;
   let tier,n;
   if(h%100>=55){
-   if(cls!=='rahibe'||slot!=='weapon'||h%100>=70)return it;
+   const extra=cls==='rahibe'?SPEAR241:cls==='avci'?BOW242:null;
+   if(!extra||slot!=='weapon'||h%100>=70)return it;
    const j=it.rar===3&&it.il>=26?2:it.rar>=1&&it.il>=11?1:0;
-   tier=8+j;n=SPEAR241[j];
+   tier=8+j;n=extra[j];
   }else{
    const lv=slot==='weapon'?weaponLv:levels,rr=slot==='weapon'?weaponR:rarities;
    tier=lv.length-1;
