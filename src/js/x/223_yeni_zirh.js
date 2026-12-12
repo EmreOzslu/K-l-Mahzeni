@@ -130,20 +130,38 @@ const GEAR223=(()=>{
    for(const st of sig)strip(st.map(([k,y])=>[...point(.60+y*.68,k,.053),.008+t*.002,.009,.012]),t===3?pig:trim,iron);
    if(t>=4)mark(.56,0,.023+(clz%3)*.007,.033,pig,.027,clz===1?8:4);
   }
-  if(t>=4){
-   // Rear silhouette earned in loot. Back hem bends with pelvis rather than feet.
-   const style=[1,.76,.91,.72,1.06,.78,1.14,1.08][clz], len=(t===4?.39:.56)*style;
-   const strips=t===4?(clz%2?2:1):(clz===5||clz===6?3:2);
-   for(let j=0;j<strips;j++){
-    const off=(j-(strips-1)/2)/strips;
-    const clothRows=Array.from({length:7},(_,i)=>Array.from({length:11},(_,k)=>{
-     const u=i/6,v=k/5-1,wid=w*(.82+u*.38)/strips;
-     const y=sh-.07-len*u+u**3*((clz===0?.09:.052)*Math.cos(v*pi*.75)+(clz%2?.026*v:0));
-     const x=off*2*w*(1+u*.26)+v*wid, z=-.169-.102*u-.016*Math.cos(v*7+clz)*u;
-     return b.v(x,y,z,k===0||k===10||i===6?trim:cloth,.8+.23*Math.cos(k*1.6),['spine_03','pelvis',cl((u-.12)*.79)]);
-    }));b.weave(clothRows,false,true);
-   }
-  }
+ }
+ // Gerçek sırt dikişine oturan tek parça yün. Omuz hattı zırhın üst
+ // sırasındaki 13 düğümle aynı koordinatlardadır. Üstte aralık yok.
+ function mantle(ref,r,t){
+  const [,sh,,,c,,,,,pig]=r,small=sh<1.46, b=builder(ref);
+  const w=(small?.167:.202)*(c===5?.92:c===1?1.04:1);
+  const len=(t===4?.39:.56)*[1,.76,.91,.72,1.06,.78,1.14,1.08][c];
+  const dye=[0x683634,0x365350,0x465338,0x644037,0x643a4b,0x393959,0x2e485c,0x54222b][c];
+  const folds=[0,.005,.045,.14,.24,.36,.48,.60,.73,.82,.903,.93,.955,.985,1];
+  const rows=folds.map((u,i)=>Array.from({length:15},(_,j)=>{
+   const k=j===0?-.75:j===14?.75:(j-7)*.125*(j===1||j===13?.945:1);
+   const q=k/.75,v=Math.abs(q),wave=Math.cos(q*3.4*pi+.43*c+u*.83);
+   const open=cl(u/.16),blend=open*open*(3-2*open);
+   const top=sh-.077+Math.abs(k)*.078;
+   const back=-(small?.128:.126)-.02+Math.abs(k)**3.8*.13-.012*Math.sin(k*21+15.2);
+   const cut=[.084*v,.035*v*v,.085*q,.043*v+.03*q,.08*v-.025*q,
+      .082*(1-v)**2-.047*q,.064*Math.cos(q*pi*1.4),.10*v*v][c];
+   const drop=(t===4?.56:1)*u**3*(cut+.010*wave);
+   const x=w*k*(1.095+u*(t===4?.33:.49)+.073*Math.sin(pi*u))+.01*wave*u;
+   // Dar yakayı omuzun üstünden dışa sar; üst zırhın üçgenleri kumaştan çıkmasın.
+   const y=top-(top-sh+.077)*blend-len*u+drop+(i===1?.01:0);
+   const z=i?-.174-.049*u-.016*wave*(.47+.53*u)+.020*v**3:back;
+   const stitch=!j||j===14||i===14||i===11&&t===5;
+   const shade=stitch?.67:.79+.21*wave+.063*Math.sin(q*26+u*4);
+   return b.v(x,y,z,stitch?pig:dye,shade,['spine_03','pelvis',.82*cl((u-.19)/.81)]);
+  }));
+  b.weave(rows);
+  const g=b.finish();
+  g.userData.seam=rows[0].length*2;
+  g.attributes.position.setUsage(THREE.DynamicDrawUsage);
+  g.attributes.normal.setUsage(THREE.DynamicDrawUsage);
+  return g;
  }
  function helm(b,r,t){
   const [,,y,z,clz,cloth,hide,iron,edge,pig]=r;
@@ -214,12 +232,16 @@ const GEAR223=(()=>{
   const base=ref.material;
   if(base?.userData?.rim170){material.userData.rim170=base.userData.rim170;material.userData.kafesTint=base.userData.kafesTint;
    material.onBeforeCompile=rim170;material.customProgramCacheKey=()=>'rim170-kafes';}
-  const part={geometry,material};cache.set(id,part);return part;
+  const part={geometry,material,cape:slot==='armor'&&t>=4?mantle(ref,row,t):null};cache.set(id,part);return part;
  }
+ // Yün ile metal aynı yansımayı paylaşmasın. Tüm sınıflarda tek mat malzeme.
+ const wool=new THREE.MeshStandardMaterial({vertexColors:true,metalness:0,roughness:.98,
+  envMapIntensity:.34,side:THREE.DoubleSide});
  const before=eq170;
  eq170=function(r,K){
   const ans=before(r,K), display=P?.rig===r&&MODE!=='create'&&P.cls===r.kgc;
   if(!display&&!K.forged223)return ans;
+  if(K.forged223?.cape)K.forged223.cape.visible=false;
   for(const slot of ['armor','helm']){
    const id='kg_'+slot,ref=K.parts[id],d=display?P.eq?.[slot]?.km222:null;
    const current=d?.cls===r.kgc&&d.slot===slot?active(r.kgc,slot,d.tier,ref):null;
@@ -233,6 +255,14 @@ const GEAR223=(()=>{
    if(mesh.geometry!==current.geometry){mesh.geometry=current.geometry;mesh.material=current.material;}
    mesh.visible=true;ref.visible=false;
    if(slot==='armor'){
+    if(current.cape){
+     const p=K.forged223;
+     if(!p.cape){
+      const o=p.cape=ref.clone(false);o.name='km223_cape';o.bind(ref.skeleton,ref.bindMatrix);
+      o.material=wool;o.castShadow=false;o.frustumCulled=false;ref.parent.add(o);
+     }
+     p.cape.geometry=current.cape;p.cape.visible=true;
+    }
     if(K.parts.kg_start_armor)K.parts.kg_start_armor.visible=false;
     if(K.panel213)K.panel213.visible=false;
     for(const v of K.kafes)v.visible=false;

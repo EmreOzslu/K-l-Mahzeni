@@ -17,6 +17,16 @@
   3078:['rahibe',1944,3078,-.2073,1.4398,-.1485,1.448,.264],
   6939:['rahip',5981,6939,-.228,1.4588,-.1591,1.468,.166]
  };
+ function weights(b,lo,hi,top,bottom){
+  const length=top-bottom-.055,w=new Float32Array((hi-lo)*4);
+  for(let i=lo,k=0;i<hi;i++,k+=4){
+   const h=Math.max(0,top-b[i*3+1]-.055),u=Math.min(1,h/length);
+   const phase=5*u+4*b[i*3];
+   w[k]=u*u*(1.65-.65*u);w[k+1]=.5/Math.max(.1,h);
+   w[k+2]=Math.sin(phase);w[k+3]=Math.cos(phase);
+  }
+  return {w,length};
+ }
  function cloth(g,cls){
   if(cache.has(g))return cache.get(g);
   const p=g.attributes.position,row=panels[p.count];
@@ -34,13 +44,7 @@
   const geom=new THREE.BufferGeometry(),pos=p.clone().setUsage(THREE.DynamicDrawUsage);
   for(const k in g.attributes)geom.setAttribute(k,k==='position'?pos:g.attributes[k]);
   geom.setIndex(g.index);
-  const length=top-bottom-.055,w=new Float32Array((hi-lo)*4);
-  for(let i=lo,k=0;i<hi;i++,k+=4){
-   const h=Math.max(0,top-b[i*3+1]-.055),u=Math.min(1,h/length);
-   const phase=5*u+4*b[i*3];
-   w[k]=u*u*(1.65-.65*u);w[k+1]=.5/Math.max(.1,h);
-   w[k+2]=Math.sin(phase);w[k+3]=Math.cos(phase);
-  }
+  const {w,length}=weights(b,lo,hi,top,bottom);
   const f={geom,pos,b,lo,hi,w,length};
   if(only.length){
    // Deri Yelek ve Zincir Zırh tüm başlangıç örgüsünü değiştiriyor.
@@ -198,7 +202,22 @@
  }
  u170=function(r){
   const result=pose213.apply(this,arguments);
-  if(P?.rig===r&&r?.kg170)carry(r,r.kg170);
+  if(P?.rig===r&&r?.kg170){
+   const K=r.kg170,cape=K.forged223?.cape;
+   carry(r,K);
+   // 223, 213'ten sonra görünürlüğü seçer. Yalnız son görünen kumaşı sür.
+   if(cape?.visible&&K.s.visible&&MODE==='play'){
+    const geom=cape.geometry;
+    let f=cache.get(geom);
+    if(!f){
+     const pos=geom.attributes.position,b=pos.array.slice(),hi=pos.count,box=geom.boundingBox;
+     f={geom,pos,b,lo:0,hi,forged:true,...weights(b,0,hi,box.max.y,box.min.y)};
+     f.w.fill(0,0,geom.userData.seam*4);
+     cache.set(geom,f);
+    }
+    flow(r,K,f);
+   }
+  }
   return result;
  };
  function flow(r,K,f){
@@ -214,13 +233,16 @@
    const turn=Math.atan2(Math.sin(d),Math.cos(d))/dt;
    const side=(dx*Math.cos(yaw)-dz*Math.sin(yaw))/dt;
    const speed=Math.min(1,Math.sqrt(dx*dx+dz*dz)/(5.2*dt));
-   const tx=Math.max(-.21,Math.min(.21,.041*turn-.03*side)),tz=.33*speed;
+   const tx=Math.max(-.21,Math.min(.21,.041*turn-.03*side));
+   // Kayış sırtı bastırırken etek yana salınabilir ama geriye fazla açılamaz.
+   const tz=(f.forged&&K.mount213?.a.visible ? .055 : .33)*speed;
    const steps=Math.ceil(dt*90),h=dt/steps;
    for(let i=0;i<steps;i++){
     s.vx+=((tx-s.x)*116-14*s.vx)*h;s.x+=s.vx*h;
     s.vz+=((tz-s.z)*94-14*s.vz)*h;s.z+=s.vz*h;
    }
   }
+  if(f.forged&&K.mount213?.a.visible&&s.z>.082){s.z=.082;s.vz=Math.min(0,s.vz);}
   const {b,lo,hi,pos,w,length}=f,a=pos.array;
   const quiet=reduced&&reduced.matches,scale=Math.min(1.12,length)*(quiet?.52:1);
   const phase=quiet?0:t*3.9+(r.ph||0)*.54;
@@ -235,6 +257,7 @@
    a[j]=b[j]+side;a[j+1]=b[j+1]+.13*back+(back*back+side*side)*w[k+1];a[j+2]=b[j+2]-back;
   }
   pos.updateRange.offset=lo*3;pos.updateRange.count=(hi-lo)*3;pos.needsUpdate=true;
+  if(f.forged)f.geom.computeVertexNormals();
  }
  eq170=function(r,K){
   const result=equip(r,K);
@@ -242,6 +265,8 @@
   if(K.panel213)K.panel213.visible=false;
   if(MODE!=='play'||!K.s.visible)return result;
   if(!K.fit213)fitRobe(r,K);
+  const forged=P.eq?.armor?.km222;
+  if(forged?.slot==='armor'&&forged.cls===r.kgc&&K.parts.kg_armor?.isSkinnedMesh)return result;
   const start=K.parts.kg_start_armor,m=start?.visible?start:K.parts.kg_armor;
   if(!m?.visible)return result;
   const count=m.geometry.attributes.position.count;

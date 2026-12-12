@@ -416,7 +416,7 @@
 | `x/210_sunum.js` | Ön yüz ve yolcu kaydı: olayla çalışır, oyun döngüsüne iş eklemez. | 3 |
 | `x/211_ux_baslangic.js` | 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. | 2 |
 | `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |
-| `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 12 |
+| `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 13 |
 | `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 10 |
 | `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 13 |
 | `x/216_savas_imzasi.js` | 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı, | 3 |
@@ -425,6 +425,6 @@
 | `x/220_kuyu_isaret.js` | x220 · Kül Kuyusu / meydan yön bulma. Tek mat atlas; ışık, çarpışma ve kare kancası yok. | 3 |
 | `x/221_mahzen_odagi.js` | x221 · Mahzen odağı: yan bölgelerin yeni seferlerini kapat, kayıtlarına/aktif seferlerine dokunma. | 4 |
 | `x/222_yeni_ganimet.js` | 222 · Yol kıyafetinden mahzen ustalığına: sekiz sınıf için 160 yeni ekipman. | 5 |
-| `x/223_yeni_zirh.js` | 223 · Kül İşliği: eight Blender bind poses, six distinct signed silhouettes per armor and head slot. | 13 |
+| `x/223_yeni_zirh.js` | 223 · Kül İşliği: eight Blender bind poses, six distinct signed silhouettes per armor and head slot. | 15 |
 | `x/224_yeni_silahlar.js` | 224 · Yeni ocak silahları: sekiz silüet ailesi, 64 ayrı profil. Temas ve donanım 182'yi kullanır. | 14 |
 | `x/225_ilk_kiyafet.js` | 225 · İlk kıyafet: yeni oyunun ödünç göğüslüğü ve gemideki aynı silüet. | 6 |
