@@ -1,13 +1,52 @@
 {
   "version": 1,
   "claims": {
-    "KM-HUD-GLASS-218": {
+    "KM-STAGE15-MOTION": {
       "agent": "gpt-6.3-astra",
-      "id": "km-hud-glass-218",
-      "branch": "dot/km-hud-glass-218",
-      "base": "dbcca6051d0d8325d6ee6b6498586b23fe895974",
+      "id": "km-stage15-motion",
+      "branch": "dot/km-stage15-motion",
+      "base": "90584b7e11e597409693a0157022669189f00cc1",
       "paths": [
-        "src/css/218_hud_ince.css"
+        "src/js/x/215_savas_pozu.js"
+      ]
+    },
+    "KM-STAGE15-GRIP": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-stage15-grip",
+      "branch": "dot/km-stage15-grip",
+      "base": "90584b7e11e597409693a0157022669189f00cc1",
+      "paths": [
+        "src/js/x/214_silah_tutus.js"
+      ]
+    },
+    "KM-STAGE15-PACE": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-stage15-pace",
+      "branch": "dot/km-stage15-pace",
+      "base": "90584b7e11e597409693a0157022669189f00cc1",
+      "paths": [
+        "src/js/oynanis/99x_bal11.js"
+      ]
+    },
+    "KM-STAGE15-CLARITY": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-stage15-clarity",
+      "branch": "dot/km-stage15-clarity",
+      "base": "90584b7e11e597409693a0157022669189f00cc1",
+      "paths": [
+        "src/js/x/170_sovalye.js",
+        "src/js/x/177_gemi_oyuncu.js",
+        "src/js/gorsel/17_gfx.js",
+        "src/js/gorsel/99zzzzzzz_cls17.js"
+      ]
+    },
+    "KM-STAGE15-AUDIO": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-stage15-audio",
+      "branch": "dot/km-stage15-audio",
+      "base": "90584b7e11e597409693a0157022669189f00cc1",
+      "paths": [
+        "src/js/x/219_darbe_sesi.js"
       ]
     }
   }
