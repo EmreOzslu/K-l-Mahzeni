@@ -6,6 +6,10 @@
  function envelope217(o,steps){
   const pos=[],quad=(a,b,c,d)=>pos.push(...a,...b,...c,...a,...c,...d);
   const pt=(r,t)=>[r*Math.cos(t),r*Math.sin(t),0];
+  const strip=(x0,y0,x1,y1,w)=>{
+   const d=Math.hypot(x1-x0,y1-y0)||1,nx=(y0-y1)*w/d,ny=(x1-x0)*w/d;
+   quad([x0-nx,y0-ny,0],[x1-nx,y1-ny,0],[x1+nx,y1+ny,0],[x0+nx,y0+ny,0]);
+  };
   const band=(a,b,t0,arc,n)=>{
    for(let i=0;i<n;i++){
     const t=t0+arc*i/n,u=t0+arc*(i+1)/n;
@@ -18,10 +22,31 @@
    const rect=(l,b,r,t)=>quad([l,b,0],[r,b,0],[r,t,0],[l,t,0]);
    rect(-x,b,x,b+s);rect(-x,y-s,x,y);
    rect(-x,b+s,-x+s,y-s);rect(x-s,b+s,x,y-s);
+   if(o.sign264==='rush'){
+    // Arrowheads point forward inside the hazardous lane; rails still show
+    // the complete hit envelope. Nothing is drawn outside the collision area.
+    const h=Math.min(x*.58,.46),d=Math.min(.37,h*.82);
+    const n=LOW?2:3,t=Math.max(.036,Math.min(.068,s*.48));
+    for(let i=0;i<n;i++){
+     const k=b+(y-b)*(.24+i*.52/(n-1));
+     strip(-h,k-d,0,k+d,t);strip(0,k+d,h,k-d,t);
+    }
+   }
   }else{
    const w=edge(o.r),a=o.shape==='cone'?o.arc:tau,t=-a/2;
    band(o.r-w,o.r,t,a,steps);
-   if(o.shape==='ring'&&o.r2>0)band(o.r2,o.r2+Math.min(w,(o.r-o.r2)*.4),t,a,steps);
+   if(o.shape==='ring'&&o.r2>0){
+    band(o.r2,o.r2+Math.min(w,(o.r-o.r2)*.4),t,a,steps);
+    if(o.sign264==='annulus'){
+     // Inward chevrons sit only in the danger band and point to its safe hole.
+     // The separate outer continuous rim remains unchanged.
+     const n=LOW?4:8,th=Math.min(.06,.017*o.r2),h=Math.min(.42,(o.r-o.r2)*.24);
+     for(let i=0;i<n;i++){
+      const k=(i+.5)*tau/n,p=pt(o.r2+w*1.28,k),l=pt(o.r2+w+h,k-.070),r=pt(o.r2+w+h,k+.070);
+      strip(l[0],l[1],p[0],p[1],th);strip(p[0],p[1],r[0],r[1],th);
+     }
+    }
+   }
    if(o.shape==='cone'&&a<tau){
     const q=Math.min(a*.22,w/o.r*1.36);
     band(0,o.r-w,t,q,1);band(0,o.r-w,t+a-q,q,1);
@@ -46,7 +71,7 @@
   const steps=o.shape==='circle'?40:ring?36:24;
   // teleHits varsayılan oyuncu merkezi payı .3; koni açısına .1 ekler.
   const limit={shape:o.shape,r:o.r+.3,r2:Math.max(0,o.r2-.3),arc:Math.min(tau,o.arc+.2),
-   start:-.3,len:o.len+.3,w:o.w+.6};
+   start:-.3,len:o.len+.3,w:o.w+.6,sign264:o.warnKind264};
   const geo=envelope217(limit,steps);
   if(ring){
    // Dolgu yarıçapla ölçeklenmez: güvenli merkez hep boş, halka açısal olarak dolar.

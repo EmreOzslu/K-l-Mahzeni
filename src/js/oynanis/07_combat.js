@@ -114,7 +114,7 @@ function basicAI(e,dt,d,dx,dz,slow){let[tg,td]=pickTarget(e,d);const tx=tg.x-e.x
    tele({shape:'circle',x:x1,z:z1,r:1.3,delay:.62,dmg:e.dmg*1.2,el:e.d.el,own:'e',src:e,col:0xff5030,onRes:()=>{smoke(x1,.1,z1,6);sfx('slam');shake(.12);}});
    e.onAct=(d2,at)=>{const k=clamp(at/.62,0,1);if(k<1){e.x=lerp(x0,x1,k);e.z=lerp(z0,z1,k);e.rig.root.position.y=Math.sin(k*Math.PI)*1.6;}else e.rig.root.position.y=0;};return 0;}}
  if(ai==='charger'){e.tm.ch=(e.tm.ch==null?R(1,2):e.tm.ch)-dt;if(e.tm.ch<=0&&d>3&&d<10&&los&&tg===P){e.tm.ch=R(4,6);const an=Math.atan2(dx,dz),len=Math.min(11,d+2);enemyAct(e,'bite',.6+len/14);e.hitAt=5;sfx('roar');
-   tele({shape:'line',x:e.x,z:e.z,ang:an,len,w:1.5,delay:.65,dmg:e.dmg*1.5,el:'phys',own:'e',src:e,col:0xff4020});let moved=0;
+   tele({shape:'line',x:e.x,z:e.z,ang:an,len,w:1.5,warnKind264:'rush',delay:.65,dmg:e.dmg*1.5,el:'phys',own:'e',src:e,col:0xff4020});let moved=0;
    e.onAct=(d2,at)=>{if(at>.6&&moved<len){const st=d2*15;moved+=st;e.moving=7;moveEnt(e,Math.sin(an)*st,Math.cos(an)*st,e.r);smoke(e.x,.1,e.z,1,[.15,.12,.1]);}else e.moving=0;};return 0;}}
  if(ai==='exploder'){if(d<1.8&&!e.fuse){e.fuse=1;enemyAct(e,'claw',.9);e.hitAt=5;sfx('summon');const ex=e;
    tele({shape:'circle',x:e.x,z:e.z,r:2.3,delay:.85,dmg:e.dmg*1.6,el:'fire',own:'e',src:e,col:0xffa020,onRes:()=>{if(ex.dead)return;fireBurst(ex.x,.8,ex.z,1.6);sfx('boom');shake(.4);decal(TEX.scorch,ex.x,ex.z,3.5,0xffffff,.9,20);
@@ -150,7 +150,7 @@ function doPattern(e,p,d,dx,dz){const a=Math.atan2(dx,dz),el=e.d.el,dm=e.dmg,col
  switch(p){
   case'cleave':if(d>4.5)return false;enemyAct(e,'swing',.95);tele({shape:'cone',x:e.x,z:e.z,r:3.6,ang:a,arc:1.9,delay:.7,dmg:dm*1.25,el,own:'e',src:e,onRes:()=>{sparks(e.x+Math.sin(a)*2,.8,e.z+Math.cos(a)*2,[[1,.9,.7]],14,4,.4,.1);shake(.2);}});return true;
   case'slam':enemyAct(e,'slam',1.15);tele({shape:'circle',x:e.x,z:e.z,r:3.8,delay:.95,dmg:dm*1.5,el,own:'e',src:e,col,onRes:()=>{shake(.5);smoke(e.x,.2,e.z,14,null,1.2,1.4);decal(TEX.crack,e.x,e.z,5,0xffffff,.8,20);sfx('slam');}});
-   if(e.ph2)tele({shape:'ring',x:e.x,z:e.z,r:7,r2:4,delay:1.45,dmg:dm*1.1,el,own:'e',src:e,col});return true;
+   if(e.ph2)tele({shape:'ring',x:e.x,z:e.z,r:7,r2:4,warnKind264:'annulus',delay:1.45,dmg:dm*1.1,el,own:'e',src:e,col});return true;
   case'summon':{if(Z.enemies.filter(o=>o.summon&&!o.dead).length>7)return false;enemyAct(e,'cast',1);const n=e.ph2?4:3;
    for(let i=0;i<n;i++){const an=i/n*6.28+R(0,1),x=e.x+Math.sin(an)*2.5,z=e.z+Math.cos(an)*2.5;if(blocked(x,z,.4))continue;ringFx(x,z,0x9040ff,.2,1.4,.6);after(.5,()=>{const s=spawnEnemy(Z,e.d.summon,x,z,0,{summon:1,aggro:1,xpm:.3});if(s)smoke(x,.3,z,6,[.2,.1,.25]);});}return true;}
   case'rain':{enemyAct(e,'cast',1.1);const n=e.ph2?8:5;for(let i=0;i<n;i++){const x=P.x+(i?R(-3.5,3.5):0),z=P.z+(i?R(-3.5,3.5):0),dl=.9+i*.12;
