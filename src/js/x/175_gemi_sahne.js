@@ -349,15 +349,14 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const actors=group(world);
  const cast=typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce}):null;
  if(cast){
-  if(cast.sleeper){bunk.add(cast.sleeper);cast.sleeper.position.set(0,.395,.05);}
   if(cast.hero)actors.add(cast.hero);
   if(cast.thyra)actors.add(cast.thyra);
  }
- const view=new T.Vector4(),look=new T.Vector3();
+ const view=new T.Vector4(),look=new T.Vector3(),berthUp=new T.Vector3();
  // Continuous blocking in scene time; camera cuts and viewport never move an actor.
  // Seconds are locked to the Turkish/English narrative clock in 176 (not shot-local time).
  const heroPath=[
-  [0,-.16,.94,.22], [12.70,-.16,.94,2.93], [15.30,.18,-2.00,2.93],
+  [0,-.16,.94,2.93], [14.15,-.16,.94,2.93], [16.10,.18,-2.00,2.93],
   [17.65,.67,-3.42,2.54], [18.4,.85,-3.65,2.40], [21.60,.70,-3.92,-1.90+Math.PI*2],
   [66.9,.70,-3.92,-1.90+Math.PI*2], [69.2,.70,-3.92,3.06], [75.2,.68,-5.04,3.06],
   [78.3,.68,-5.04,-1.88+Math.PI*2], [100,.68,-5.04,-1.88+Math.PI*2],
@@ -382,6 +381,19 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   actor.rotation.y=a[3]+da*v;
   return reduce||d<.05?0:Math.sin((time-5)*7.6)*Math.min(1,d/(b[0]-a[0])*1.45)*Math.sin(Math.PI*p);
  }
+ // Aynı rig: sırtüstü → dirsek desteği → oturuş → ayaklar zeminde.
+ function wakeActor175(actor,time){
+  if(!actor||time>=14.15)return 0;
+  const brace=ease((time-10.4)/1.45),sit=ease((time-11.85)/1.05),stand=ease((time-13.02)/1.13);
+  const hip=cast.heroPelvis||.88;
+  const pitch=Math.PI*.5-.49*brace-1.08*sit+.14*Math.sin(Math.PI*stand);
+  const yaw=mix(Math.PI,2.93,sit);
+  actor.rotation.set(Math.max(0,pitch),yaw,-.13*brace*(1-sit),'XYZ');
+  berthUp.set(0,hip,0).applyQuaternion(actor.quaternion);
+  const x=mix(-.76,-.16,sit),y=mix(mix(.52,.72,sit),hip,stand),z=mix(1.10,.94,sit);
+  actor.position.set(x-berthUp.x,y-berthUp.y,z-berthUp.z);
+  return (brace+.7*sit)*(1-stand);
+ }
  let last='',start=0;
  /* Oyun kamerasıyla aynı 40° lens ve eğim; oynanış uzaklığı / 1.5.
     Here rows are stage aim points, yaw offsets and dolly duration, not close-up cameras. */
@@ -389,7 +401,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   establish:[0,-1.4,.15,.50,-2.15,.23,-.46,-.36,5],
   hold:[-.32,.22,.30,-.10,-.18,.29,.30,.36,5.5],
   call:[-.23,-.65,.35,.02,-1.21,.32,.31,.26,6.8],
-  rise:[-.04,-2.0,.43,.31,-2.72,.38,.19,.14,5.8],
+  rise:[-.30,.35,.43,.26,-2.62,.40,.31,.16,6.0],
   deck:[.02,-3.22,.48,.13,-3.84,.42,.32,.26,10.0],
   look:[.04,-3.70,.64,.14,-3.88,.48,.22,.18,9],
   sea:[1.40,-5.01,.23,2.21,-5.49,.17,.43,.51,10],
@@ -462,12 +474,13 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    const blend=ease((time-17.55)/.9);
    actors.position.y=ship.position.y*blend;
    actors.rotation.set(ship.rotation.x*blend,0,mix(hold.rotation.z,ship.rotation.z,blend));
-   const th=cast.thyra,h=cast.hero,sl=cast.sleeper;
-   if(sl)sl.visible=time<12;
-   if(h)h.visible=time>=12;
+   const th=cast.thyra,h=cast.hero;
+   if(h)h.visible=true;
    if(th)th.visible=time>=5;
+   if(h)h.rotation.set(0,0,0);
    const heroStep=placeActor175(h,heroPath,time),thyraStep=placeActor175(th,thyraPath,time);
-   cast.update?.({beat:b,shot,index,time,elapsed,speaking,mouth,phase,voiced,heroStep,thyraStep});
+   const bracing=wakeActor175(h,time);
+   cast.update?.({beat:b,shot,index,time,elapsed,speaking,mouth,phase,voiced,heroStep,thyraStep,bracing});
   }
   const exposure=renderer.toneMappingExposure;
   try{renderer.toneMappingExposure=inside?1.09:1.17;renderer.render(world,cam);}

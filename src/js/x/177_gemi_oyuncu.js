@@ -1,8 +1,8 @@
 /* 177 · Açılış oyuncuları: seçilen sınıfın önbellekteki KG170 GLB'si + MakeHuman tabanlı Thyra.
    Yalnız klon iskeletler/özel malzemeler değişir; oyun ağı, sınıf dokuları ve orijinal rig değişmez. */
 function makeShipActors177({heroClass,player,reducedMotion=false}={}){
- const T=THREE,hero=new T.Group(),sleeper=new T.Group(),thyra=new T.Group();
- hero.name='Ship Hero';sleeper.name='Ship Hero · Berth';thyra.name='Thyra · Harbour Guide';
+ const T=THREE,hero=new T.Group(),thyra=new T.Group();
+ hero.name='Ship Hero';thyra.name='Thyra · Harbour Guide';
  const ownedMaterials=new Set(),ownedGeometries=new Set(),skeletons=new Set();
  const M=m=>(ownedMaterials.add(m),m),G=g=>(ownedGeometries.add(g),g);
  const C=h=>new T.Color().setHex(h).convertSRGBToLinear();
@@ -14,7 +14,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
  const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n);};
  const presets={sovalye:1.81,bekci:1.87,arbalet:1.72,cadi:1.72,avci:1.81,dansci:1.74,rahip:1.81,rahibe:1.73};
  const bbox=new T.Box3(),q=new T.Quaternion(),q2=new T.Quaternion(),dir=new T.Vector3(),src=new T.Vector3(),eul=new T.Euler();
- let closed=false,H=null,B=null,W=null,lastShot=-2,jawSmooth=0,roundSmooth=0,lastTime=0,voiceLevel=0;
+ let closed=false,H=null,W=null,lastShot=-2,jawSmooth=0,roundSmooth=0,lastTime=0,voiceLevel=0;
  const preview=player?.cls===heroClass?player.rig?.kg170?.s:null;
  const parts=new Map();
  if(preview)preview.traverse(o=>{if(o.isMesh)parts.set(o.name,o.visible);});
@@ -86,8 +86,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
  function actor(source,where,role,key){
   if(!source||closed)return null;
   const copy=clone170(source),cachedMat=new Map(),bones={},rest={};
-  const bed=role==='bed',guide=role==='guide',stand=new T.Group();
-  const block=bed?new T.Group():where;if(bed)where.add(block);block.add(stand);stand.add(copy);
+  const guide=role==='guide';where.add(copy);
   const allowedGuide=new Set(['kg_base','kg_boots','kg_gloves']);
   // Portre seçimi sırasında rig yok. startGame daha sonra sıradan 1. seviye
   // göğüslük verir. Burada eşya üretmeden, kol ve ayaktaki başlangıç katmanlarını da seç.
@@ -116,8 +115,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   if(baseGeo?.boundingBox)bbox.copy(baseGeo.boundingBox);else bbox.setFromObject(copy);
   const size=bbox.max.y-bbox.min.y,k=(presets[key]||1.76)/Math.max(1.2,size);
   copy.scale.multiplyScalar(k);copy.position.y-=bbox.min.y*k;
-  if(bed){block.rotation.set(Math.PI/2,Math.PI,0,'XYZ');stand.position.y=-(presets[key]||1.76)*.50;block.position.y=.03;}
-  const data={copy,bones,rest,base,bed,guide,armSign:1};
+  const data={copy,bones,rest,base,guide,armSign:1};
   copy.updateMatrixWorld(true);
   if(bones.upperarm_l&&bones.upperarm_r){
    const lx=bones.upperarm_l.getWorldPosition(new T.Vector3()).x,rx=bones.upperarm_r.getWorldPosition(new T.Vector3()).x;
@@ -223,11 +221,11 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   target.getWorldPosition(foil);a.copy.worldToLocal(foil);
   return Math.max(-1,Math.min(1,foil.x/Math.max(.25,Math.hypot(foil.x,foil.z)*.63)));
  }
- function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,heroStep=0,thyraStep=0}={}){
+ function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,heroStep=0,thyraStep=0,bracing=0}={}){
   if(closed)return;
   const hold=beat==='hold'||shot==='wake',rise=beat==='rise'||shot==='rise',call=beat==='call'&&!rise;
   const deck=beat==='deck'||beat==='look',harbor=beat==='harbor'||beat==='land';
-  shown(H,rise||deck||harbor);shown(B,hold||call);shown(W,!hold);
+  shown(H,true);shown(W,!hold);
   const i=index>=0&&index<13?index:(hold?0:rise?2:call?1:deck?3:12),p=clamp(phase);
   const cut=i!==lastShot,dt=Math.min(.08,Math.max(.004,time-lastTime));
   if(cut){lastShot=i;jawSmooth=0;roundSmooth=0;voiceLevel=0;if(W?.face)W.face.fill(0);}lastTime=time;
@@ -265,39 +263,28 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    case 12: gaze=.25+.64*P(.42,.72,1);weight=.27*P(.21,.45,.84);nod=.059*P(.46,.67,.91);
     lanternLift=.23*P(.37,.65,.88);brow=.27*P(.28,.46,.85);answer=.49*P(.38,.65,.94);break;
   }
-  if(B&&(hold||call)){
-   const a=B,awake=(hold?.58:1)*answer;
-   restTurn(a,'spine_02',.080*awake+.025*inhale,0,.055*awake);
-   restTurn(a,'spine_03',.041*awake+ocean,.055*awake,.064*awake);
-   restTurn(a,'head',.055-.31*awake,-.34*awake,.147*awake);
-   for(const d of ['l','r']){
-    const sign=d==='l'?a.armSign:-a.armSign,brace=d==='l'?awake*.61:awake*.22;
-    aim(a,'upperarm_'+d,'lowerarm_'+d,(.23+.16*brace)*sign,-1,.21-.11*brace);
-    aim(a,'lowerarm_'+d,'hand_'+d,-(.36+.34*brace)*sign,-.56+brace*.45,.21+brace*.22);
-   }
-  }
-  if(H&&(rise||deck||harbor)){
+  if(H){
    const a=H,inMotion=reducedMotion?0:heroStep;
    const foilLook=eyeToward(a,thyra),down=i===6?.16:i===11?.075:.035;
-   const caution=i===6||i===11?answer:0;
+   const caution=i===6||i===11?answer:0,breath=reducedMotion?0:.021*Math.sin(time*2.38);
    a.copy.position.x=-.012*answer;
-   restTurn(a,'spine_02',.026*inhale+(rise?.20*answer:0),-.04*caution,.047*answer);
+   restTurn(a,'spine_02',.026*inhale+breath+(rise?.20*answer:0)+.11*bracing,-.04*caution,.047*answer);
    restTurn(a,'spine_03',ocean+.048*caution,.065*answer*foilLook,-.019*answer);
    restTurn(a,'neck_01',down*.43*answer,.092*answer*foilLook,0);
-   restTurn(a,'head',down*answer-.08*P(.65,.82,1),(.062+.23*answer)*foilLook,.013+.059*caution);
+   restTurn(a,'head',down*answer-.08*P(.65,.82,1),(.062+.23*answer)*foilLook,.013+.059*caution+.16*bracing);
    for(const d of ['l','r']){
     const sign=d==='l'?a.armSign:-a.armSign,move=inMotion*sign;
-    const brace=d==='r'?caution:answer*.20;
-    aim(a,'upperarm_'+d,'lowerarm_'+d,sign*(.17+.11*brace),-1,.24*move+.17*brace);
-    aim(a,'lowerarm_'+d,'hand_'+d,sign*(.076-.20*brace),-1+.14*brace,.15+.28*move+.29*brace);
-    aim(a,'thigh_'+d,'calf_'+d,sign*.062,-1,move*.35+.048*answer);
-    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-move)*.50);
+    const support=Math.min(1,bracing*(d==='l'?.70:.25)),brace=(d==='r'?caution:answer*.20)+support;
+    aim(a,'upperarm_'+d,'lowerarm_'+d,sign*(.17+.11*brace+.38*support),-1,.24*move+.17*brace-.48*support);
+    aim(a,'lowerarm_'+d,'hand_'+d,sign*(.076-.20*brace),-1+.14*brace,.15+.28*move+.29*brace-.43*support);
+    aim(a,'thigh_'+d,'calf_'+d,sign*.062,-1,move*.35+.048*answer+.46*bracing);
+    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-move)*.50-.61*bracing);
     aim(a,'foot_'+d,'ball_'+d,0,-.20,1);
    }
   }
   if(W&&!hold){
    const a=W,gait=reducedMotion?0:thyraStep;
-   const ey=eyeToward(a,call?sleeper:hero),look=gaze>=0?gaze*(Math.abs(ey)<.11?.32:ey):gaze*(i===9?.91:.66);
+   const ey=eyeToward(a,hero),look=gaze>=0?gaze*(Math.abs(ey)<.11?.32:ey):gaze*(i===9?.91:.66);
    const sway=(.017+ocean)*weight;
    a.copy.position.x=sway;
    restTurn(a,'spine_01',.018+.033*inhale+ocean+(call?.27*P(.08,.32,.78):0),.031*gait,-.061*weight);
@@ -344,21 +331,21 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   }
  }
  const heroReady=obtain(heroClass).then(source=>{
-  if(source&&!closed){H=actor(source,hero,'hero',heroClass);B=actor(source,sleeper,'bed',heroClass);}
+  if(source&&!closed){H=actor(source,hero,'hero',heroClass);}
  });
  const thyraReady=obtain('cadi').then(guide=>{
   if(guide&&!closed){W=actor(guide,thyra,'guide','cadi');if(W){props(W);face(W);}}
  });
  const ready=Promise.allSettled([heroReady,thyraReady]).then(out=>{
   for(const k of out)if(k.status==='rejected')console.warn('gemi177 oyuncu',k.reason);
-  return {hero:!!H&&!!B,thyra:!!W&&!!W.face};
+  return {hero:!!H,thyra:!!W&&!!W.face};
  });
  function dispose(){
   if(closed)return;closed=true;
-  for(const o of [hero,sleeper,thyra]){o.removeFromParent();o.clear();}
+  for(const o of [hero,thyra]){o.removeFromParent();o.clear();}
   for(const k of skeletons)k.dispose();
   for(const k of ownedMaterials)k.dispose();
   for(const k of ownedGeometries)k.dispose();
  }
- return {hero,sleeper,thyra,update,dispose,ready};
+ return {hero,thyra,update,dispose,ready,get heroPelvis(){return (presets[heroClass]||1.76)*.49;}};
 }
