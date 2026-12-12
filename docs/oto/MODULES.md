@@ -37,7 +37,7 @@
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 15 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
-| `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 35 |
+| `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 36 |
 | `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 6 |
 | `11_pad.js` | GAMEPAD (DualShock 4 / standard mapping) | 11 |
 | `12_net.js` | ONLINE CO-OP (up to 4) — WebRTC P2P, serverless copy-paste invite codes | 22 |
@@ -447,3 +447,4 @@
 | `x/264_nihai_beden_pozlari.js` | 264 · Nihai / Yol becerisinin gerçekleşen aşamasına takılan görsel poz. | 4 |
 | `x/265_kayitli_darbe_sesi.js` | 265 · CC0 recordings at true projectile and contact events. No gameplay state changes. | 4 |
 | `x/266_akrobatik_inis.js` | 266 · Geri sıçrama ve yansıma adımı: görünür sıkışma, havada taşıma, iniş. | 1 |
+| `x/267_buyu_silueti.js` | Three distinct readings at the gameplay camera: rising flame, angular ice, | 5 |

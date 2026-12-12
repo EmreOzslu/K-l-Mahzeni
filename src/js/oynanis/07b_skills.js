@@ -40,7 +40,7 @@ const ARCH={
   else if(p.line){const[fx,fz]=fwd();for(let i=1;i<=n;i++)pts.push([P.x+fx*i*.9,P.z+fz*i*.9]);}
   else{const[x,z]=tpos(t,5);const a=Math.atan2(x-P.x,z-P.z),px=Math.cos(a),pz=-Math.sin(a);for(let i=0;i<n;i++){const o=(i-(n-1)/2)*.9;pts.push([x+px*o,z+pz*o]);}}
   sfx(kind==='fire'?'fire':'slam');pts.forEach(([hx,hz],i)=>{if(projWall(hx,hz))return;after(i*.03,()=>{const h=hazard({x:hx,z:hz,r:.65,t:T2,s,mult:1,own:'p',kind});
-   if(kind==='spike'){const sp=new THREE.Mesh(RG.cone,mkMat(0xd8ccb0));sp.position.set(hx,0,hz);sp.scale.set(.18,.01,.18);Z.group.add(sp);h.mesh=sp;h.grow=1;}else fireBurst(hx,.3,hz,.4);});});},
+   if(kind==='spike'){const sp=new THREE.Mesh(RG.cone,mkMat(0xd8ccb0));sp.position.set(hx,0,hz);sp.scale.set(.18,.01,.18);Z.group.add(sp);h.mesh=sp;h.grow=1;}else{SPELL282.wall(hx,hz,T2);sparks(hx,.22,hz,C_FIRE,3,2,.28,.07,5);}});});},
  leap(s,t){const[x0,z0]=[P.x,P.z];let[x1,z1]=tpos(t,5);const d=dist(x0,z0,x1,z1);if(d>s.p.range){x1=x0+(x1-x0)/d*s.p.range;z1=z0+(z1-z0)/d*s.p.range;}
   if(blocked(x1,z1,.3)){x1=x0;z1=z0;}P.leap={x0,z0,x1,z1,t:0,dur:.48,s};P.ifr=.5;sfx('leap');},
  dash(s,t){const p=s.p;let[fx,fz]=fwd();
@@ -54,7 +54,8 @@ const ARCH={
  totem(s,t){const[x,z]=tpos(t,3);if(blocked(x,z,.3))return;addAlly({kind:'totem',tk:s.p.kind,x,z,t:s.p.dur*s.dur,rate:s.p.rate,s,r:.4});sfx('slam');},
  trap(s,t){const[x,z]=tpos(t,4);addAlly({kind:'trap',x,z,t:12,arm:.5,s,r:.3});sfx('arrow');},
  cone(s){const p=s.p,r=p.r*Math.sqrt(s.area);const[fx,fz]=fwd();const el=s.sk.el;if(!cue262.phase(s))sfx(el==='fire'?'fire':el==='cold'?'ice':'swing');
-  for(let i=0;i<qn(40);i++){const a=P.face+R(-p.arc/2,p.arc/2),sp=R(6,12)*r/4.5;PA.emit(P.x+fx*.5,1,P.z+fz*.5,Math.sin(a)*sp,R(-.3,.5),Math.cos(a)*sp,R(.3,.45),R(.25,.5),el==='fire'?pick(C_FIRE):el==='cold'?pick(C_ICE):[.9,.8,.7],0,2,1.5);}
+  if(el==='fire')SPELL282.breath(P.x,P.z,P.face,r,p.arc);
+  for(let i=0;i<qn(el==='fire'?11:40);i++){const a=P.face+R(-p.arc/2,p.arc/2),sp=R(6,12)*r/4.5;PA.emit(P.x+fx*.5,1,P.z+fz*.5,Math.sin(a)*sp,R(-.3,.5),Math.cos(a)*sp,R(.3,.45),R(.25,.5),el==='fire'?pick(C_FIRE):el==='cold'?pick(C_ICE):[.9,.8,.7],0,2,1.5);}
   after(firstSkillImpact07(s),()=>{let n=0;for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);if(d<r+e.r&&Math.abs(angDiff(Math.atan2(dx,dz),P.face))<p.arc/2+.15)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:3,noLuck:n++>3,cue262:true});}});},
  curse(s,t){const[x,z]=tpos(t,5),r=s.p.r*Math.sqrt(s.area);decal(TEX.rune,x,z,r*2,s.sk.key==='r_curume'?0x60ff80:0xff4060,.6,2.5,true);ringFx(x,z,0xc040ff,.3,r,.5);sfx('buff');
   for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,x,z)<r+e.r){e.ail.curse=s.p.dur*s.dur;if(s.p.slow)e.ail.cslow=s.p.dur*s.dur;aggro(e);}},
@@ -74,10 +75,18 @@ const ARCH={
   for(let i=0;i<p.n;i++){const mine=Z.allies.filter(a=>a.kind==='minion'&&a.mk===p.kind);if(mine.length>=max){killAlly(mine[0]);}
    const a=R(0,6.28),x=P.x+Math.sin(a)*1.5,z=P.z+Math.cos(a)*1.5;if(blocked(x,z,.3))continue;ringFx(x,z,0xa03050,.2,1.4,.5);smoke(x,.2,z,6,[.2,.05,.08]);addAlly({kind:'minion',mk:p.kind,x,z,t:1e9,s});}}
 };
-function circleAt(x,z,s,r,mult,voiced){const el=s.sk.el,col=ELFX[el];if(!voiced||!cue262.phase(s))sfx(el==='cold'?'ice':el==='light'?'zap':el==='fire'?'boom':'slam');ringFx(x,z,col,.4,r,.35);ringFx(x,z,0xffffff,.2,r*.8,.25,.1,.5);
- for(let i=0;i<qn(36);i++){const a=i/36*6.28;PA.emit(x,.4,z,Math.cos(a)*r*3,R(0,1),Math.sin(a)*r*3,.3,R(.12,.2),el==='cold'?pick(C_ICE):el==='fire'?pick(C_FIRE):el==='light'?pick(C_LIT):[.8,.15,.15],0,4,0);}
- if(el==='light')for(let i=0;i<5;i++){const a=R(0,6.28);boltFx([[x,1,z],[x+Math.sin(a)*r,.2,z+Math.cos(a)*r]],0xc0b0ff);}
- decal(TEX.rune,x,z,r*2,col,.35,2,true);hitArea(x,z,r,s,mult,{kb:2,cue262:voiced});}
+function circleAt(x,z,s,r,mult,voiced){const el=s.sk.el,col=ELFX[el];if(!voiced||!cue262.phase(s))sfx(el==='cold'?'ice':el==='light'?'zap':el==='fire'?'boom':'slam');
+ if(el==='cold'){SPELL282.frost(x,.045,z,r);ringFx(x,z,0xa6d2de,.42,r,.36,.105,.33);}
+ else if(el==='fire'){fireBurst(x,.18,z,clamp(r*.63,.55,2.45));ringFx(x,z,0xd66b29,.35,r,.24,.06,.22);}
+ else if(el==='light'){
+  for(let i=0;i<6;i++){const a=i*Math.PI/3+R(-.18,.18),b=a+R(-.25,.25),sr=r*R(.76,1);
+   boltFx([[x,.89,z],[x+Math.sin(b)*sr*.50,.38,z+Math.cos(b)*sr*.50],[x+Math.sin(a)*sr,.1,z+Math.cos(a)*sr]],0xc0b0ff);}
+  addLight(x,1.3,z,0xa090ff,1.8,.13);
+ }else{
+  ringFx(x,z,col,.4,r,.35);sparks(x,.27,z,[[.64,.49,.36]],20,r*2.2,.32,.10,6);
+  decal(TEX.rune,x,z,r*2,col,.24,1.5,true);
+ }
+ hitArea(x,z,r,s,mult,{kb:2,cue262:voiced});}
 function novaAt(x,z,s,mult){circleAt(x,z,s,3.4*Math.sqrt(s.area),mult);}
 function dropStrike(x,z,s,sr,vis){const col=vis==='fire'?0xff8030:vis==='ice'?0xa0e8ff:vis==='bolt'?0xd0c0ff:0xd8c8a8;
  if(vis==='bolt'){boltFx([[x+R(-1,1),10,z+R(-1,1)],[x,0,z]],0xd0c0ff);sparks(x,.2,z,C_LIT,8,4,.3,.1);sfx('zap');addLight(x,2,z,0xa090ff,2.5,.12);hitArea(x,z,sr,s,1,{kb:1});return;}

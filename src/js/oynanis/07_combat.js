@@ -339,10 +339,10 @@ function prjMesh(kind){const g=new THREE.Group();
  else if(kind==='blade'){mesh(RG.box,mkMat(0xd0d0d8,{m:.9,r:.2}),g,0,0,0,.4,.03,.1);mesh(FXG.sph,fadeMat(0xffffff,.25),g,0,0,0,.2);}
  else{const col={cold:0x80e0ff,fire:0xff8a30,light:0xd090ff,orbcold:0x80e0ff,orbfire:0xff7a20,orblight:0xd070ff,orbphys:0xff4040}[kind]||0xffffff;mesh(FXG.sph,new THREE.MeshBasicMaterial({color:0xffffff}),g,0,0,0,.09);mesh(FXG.sph,fadeMat(col,.6),g,0,0,0,.22);g.userData.c=hexArr(col);}
  return g;}
-function spawnProj(o){netEmitFX('proj',o);o.m=prjMesh(o.kind);if(o.big)o.m.scale.setScalar(1.4);o.m.position.set(o.x,o.y||1,o.z);o.m.rotation.y=o.ang;o.vx=Math.sin(o.ang)*o.spd;o.vz=Math.cos(o.ang)*o.spd;o.hit=o.hit||new Set();o.tr=0;scene.add(o.m);PROJ.push(o);return o;}
+function spawnProj(o){netEmitFX('proj',o);o.m=prjMesh(o.kind);if(o.big)o.m.scale.setScalar(1.4);o.m.position.set(o.x,o.y||1,o.z);o.m.rotation.y=o.ang;o.vx=Math.sin(o.ang)*o.spd;o.vz=Math.cos(o.ang)*o.spd;o.hit=o.hit||new Set();o.tr=0;scene.add(o.m);SPELL282.trail(o);PROJ.push(o);return o;}
 function killProj(i){const p=PROJ[i];scene.remove(p.m);p.m.traverse(m=>m.material&&m.material.dispose());PROJ.splice(i,1);}
-function updateProj(dt){for(let i=PROJ.length-1;i>=0;i--){const p=PROJ[i];p.x+=p.vx*dt;p.z+=p.vz*dt;p.life-=dt;p.m.position.set(p.x,p.y||1,p.z);p.tr-=dt;
-  if(p.tr<=0){p.tr=.03/QF;if(p.kind==='fireball'||p.kind==='ember'){PA.emit(p.x,p.y,p.z,R(-.3,.3),R(0,.5),R(-.3,.3),R(.2,.4),p.kind==='ember'?.12:.3,pick(C_FIRE),-.5,2,-.3);}
+function updateProj(dt){for(let i=PROJ.length-1;i>=0;i--){const p=PROJ[i];p.x+=p.vx*dt;p.z+=p.vz*dt;p.life-=dt;p.m.position.set(p.x,p.y||1,p.z);SPELL282.track(p,dt);p.tr-=dt;
+  if(p.tr<=0){p.tr=.03/QF;if(p.kind==='fireball'||p.kind==='ember'){PA.emit(p.x,p.y,p.z,R(-.3,.3),R(0,.5),R(-.3,.3),R(.2,.4),p.kind==='ember'?.12:p.fire282?.085:.3,pick(C_FIRE),-.5,2,-.3);}
    else if(p.kind==='spear'||p.kind==='arrowbig'||p.kind==='bone')PA.emit(p.x,p.y,p.z,0,0,0,.2,.12,[.9,.88,.8],0,0,0);
    else if(p.kind==='sword'){p.m.rotation.x+=.6;PA.emit(p.x,p.y,p.z,0,.3,0,.3,.25,pick(C_FIRE),0,0,0);}
    else if(p.kind==='arrowf')PA.emit(p.x,p.y,p.z,0,.2,0,.25,.18,pick(C_FIRE),0,0,0);else if(p.kind==='arrowi'||p.kind==='ice')PA.emit(p.x,p.y,p.z,0,0,0,.3,.14,pick(C_ICE),0,0,0);
@@ -468,7 +468,7 @@ function breakAt(x,z,r){for(const b of Z.brk)if(!b.dead&&dist(b.x,b.z,x,z)<b.r+r
 function chainFrom(x,z,y,s,hit,proc,first){let cur=first||null;if(!cur){let bd=6;for(const e of Z.enemies){if(e.dead||hit.has(e))continue;const d=dist(e.x,e.z,x,z);if(d<bd){bd=d;cur=e;}}}if(!cur)return;
  const pts=[[x,y,z]];let n=s.chains+1;while(cur&&n-->0){hit.add(cur);pts.push([cur.x,1,cur.z]);dealHit(cur,s,1,{noLuck:proc||n<s.chains-1});sparks(cur.x,1,cur.z,C_LIT,8,3,.35,.08,2);
   let nx=null,bd=5.5;for(const e of Z.enemies){if(e.dead||hit.has(e))continue;const d=dist(e.x,e.z,cur.x,cur.z);if(d<bd){bd=d;nx=e;}}cur=nx;}
- boltFx(pts,0xb8a8ff);addLight(pts[1][0],1.5,pts[1][2],0xa090ff,2,.12);}
+ boltFx(pts,0xb8a8ff,null,true);addLight(pts[1][0],1.5,pts[1][2],0xa090ff,2,.12);}
 function doRoll(){if(P.dead||P.roll>0||P.rollCd>0||P.ail.frozen>0)return;let dx=INP.mv.x,dz=INP.mv.z;if(Math.hypot(dx,dz)<.1){dx=Math.sin(P.face);dz=Math.cos(P.face);}const l=Math.hypot(dx,dz);
  mOnRoll();uRoll();ilahRoll();P.rdx=dx/l;P.rdz=dz/l;P.roll=.34;P.ifr=.3;P.rollCd=.6;P.busy=0;P.act=null;P.face=Math.atan2(P.rdx,P.rdz);sfx('roll');smoke(P.x,.1,P.z,4,[.12,.1,.08],.5,.8);}
 

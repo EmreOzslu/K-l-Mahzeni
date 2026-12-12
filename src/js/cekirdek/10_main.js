@@ -38,8 +38,8 @@ function buildPlayerRig(){
 /* ---------- zones ---------- */
 function applyEnv(z){const A=z.kind==='town'?TOWNPAL:ACTS[z.act];scene.fog.color.setHex(A.fog);scene.background.setHex(A.fog);hemi.color.setHex(A.hemi[0]);hemi.groundColor.setHex(A.hemi[1]);hemi.intensity=A.hemi[2];
  dirL.color.setHex(A.dir[0]);dirL.intensity=A.dir[1];scene.fog.near=(A.outdoor?17:15)+6;scene.fog.far=(A.outdoor?38:31)+11;setAmbience(z.kind==='town'?'town':z.boss&&z.bossOn?'boss':A.amb);}
-function clearTransient(){DUEL279.clear();for(const p of PROJ){scene.remove(p.m);}PROJ.length=0;TIMERS.length=0;clearDebris();for(const o of P.orbits)if(o.meshes)o.meshes.forEach(m=>scene.remove(m));P.orbits=[];PA.clear();PN.clear();DL.length=0;
- for(let i=fxl.length-1;i>=0;i--){scene.remove(fxl[i].mesh);}fxl.length=0;P.whirl=null;P.leap=null;P.dashS=null;P.busy=0;P.roll=0;}
+function clearTransient(){DUEL279.clear();for(const p of PROJ){scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}PROJ.length=0;TIMERS.length=0;clearDebris();for(const o of P.orbits)if(o.meshes)o.meshes.forEach(m=>scene.remove(m));P.orbits=[];PA.clear();PN.clear();DL.length=0;
+ for(let i=fxl.length-1;i>=0;i--){const m=fxl[i].mesh;scene.remove(m);if(m.name.startsWith("spell282-"))m.material.dispose();}fxl.length=0;P.whirl=null;P.leap=null;P.dashS=null;P.busy=0;P.roll=0;}
 function switchZone(z,pos){if(Z)sfx('door');if(Z){scene.remove(Z.group);hideZoneLabels(Z);}clearTransient();Z=z;scene.add(z.group);P.x=pos.x;P.z=pos.z;applyEnv(z);FLOW=null;flowT=0;lightSort=0;calcStats();updateCamera(0,true);
  if(TOWN&&TOWN.back){TOWN.back.hidden=!DZ;TOWN.back.g.visible=!!DZ;}if(P.riding&&P.mRig)P.mRig.root.position.set(P.x,0,P.z);}
 function disposeZone(z){if(!z||z===TOWN)return;hideZoneLabels(z);for(const o of z.ground)if(o.el)o.el.remove();z.group.traverse(o=>{if(o.isInstancedMesh){o.geometry.dispose();}if(o.material&&o.material.map&&o.material.map!==TEX.water&&o.material.map!==TEX.lava&&o.material.map.image&&o.material.map.image.width===64&&o.material.map!==TEX.grime){}});}

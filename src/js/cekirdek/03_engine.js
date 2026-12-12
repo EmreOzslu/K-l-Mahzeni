@@ -108,8 +108,11 @@ function sparks(x,y,z,cols,n,spd,life,size,grav){
  for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
 function smoke(x,y,z,n,col,size,life,opacity=1){for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}
-function fireBurst(x,y,z,r){sparks(x,y,z,C_FIRE,20*r,5*r,.6,.3,2);for(let i=0;i<qn(14*r);i++){const a=R(0,6.28),s=R(.5,2.5)*r;PA.emit(x,y,z,Math.cos(a)*s,R(.5,2.5),Math.sin(a)*s,R(.3,.6),R(.5,.9)*r,pick(C_FIRE),-1,3,1.5);}smoke(x,y,z,8*r,null,.9*r,1.2);}
-function frostBurst(x,y,z,r){sparks(x,y,z,C_ICE,22*r,6*r,.6,.18,5);for(let i=0;i<qn(10*r);i++){const a=R(0,6.28),s=R(.5,2)*r;PA.emit(x,y,z,Math.cos(a)*s,R(0,1),Math.sin(a)*s,R(.3,.6),R(.4,.8)*r,[.5,.8,1],0,3,1.5);}}
+function fireBurst(x,y,z,r){const v=Math.min(2.55,r);
+ SPELL282.flare(x,y,z,v);sparks(x,y,z,C_FIRE,9*v,3.8*v,.42,.085,4.8);
+ smoke(x,y,z,4*v,[.09,.062,.044],.63*v,.86,.57);}
+function frostBurst(x,y,z,r){SPELL282.frost(x,Math.max(.04,y*.48),z,Math.min(3.7,r)*1.16);
+ sparks(x,y,z,C_ICE,11*r,4.1*r,.37,.072,7.5);}
 
 /* ---------- fx meshes ---------- */
 const FXG={ring:new THREE.RingGeometry(.86,1,48),disc:new THREE.CircleGeometry(1,40),arc:new THREE.RingGeometry(.4,1,24,1,-1.2,2.4),sph:new THREE.SphereGeometry(1,14,10),plane:new THREE.PlaneGeometry(1,1),cone:new THREE.ConeGeometry(1,1,10)};
@@ -120,7 +123,15 @@ function updateFx(dt){for(let i=fxl.length-1;i>=0;i--){const f=fxl[i];f.life-=dt
  if(f.life<=0){scene.remove(f.mesh);f.mesh.traverse(o=>{if(o.material&&o.material.dispose)o.material.dispose();if(o.geometry&&o.userData.own)o.geometry.dispose();});fxl.splice(i,1);}}}
 function ringFx(x,z,col,r0,r1,life,y,op){const m=new THREE.Mesh(FXG.ring,fadeMat(col,op||.9));m.rotation.x=-Math.PI/2;m.position.set(x,y||.06,z);return addFx(m,life,(o,k)=>{o.scale.setScalar(lerp(r0,r1,easeOut(k)));o.material.opacity=(op||.9)*(1-k);});}
 function flashFx(x,y,z,col,r,life){const m=new THREE.Mesh(FXG.sph,fadeMat(col,.8));m.position.set(x,y,z);return addFx(m,life||.25,(o,k)=>{o.scale.setScalar(r*(.3+k));o.material.opacity=.8*(1-k);});}
-function boltFx(pts,col,w){const g=new THREE.BufferGeometry();const arr=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];const n=6;let px=a[0],py=a[1],pz=a[2];for(let j=1;j<=n;j++){const t=j/n,jit=j===n?0:.35;const x=lerp(a[0],b[0],t)+R(-jit,jit),y=lerp(a[1],b[1],t)+R(-jit,jit)*.5,z=lerp(a[2],b[2],t)+R(-jit,jit);arr.push(px,py,pz,x,y,z);px=x;py=y;pz=z;}}
+function boltFx(pts,col,w,fork=false){const g=new THREE.BufferGeometry();const arr=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];const n=6;let px=a[0],py=a[1],pz=a[2];for(let j=1;j<=n;j++){const t=j/n,jit=j===n?0:.35;const x=lerp(a[0],b[0],t)+R(-jit,jit),y=lerp(a[1],b[1],t)+R(-jit,jit)*.5,z=lerp(a[2],b[2],t)+R(-jit,jit);arr.push(px,py,pz,x,y,z);px=x;py=y;pz=z;}}
+ if(fork){for(let i=0;i<pts.length-1;i++){
+  const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[2]-a[2],d=Math.hypot(dx,dz);
+  if(d<.85)continue;
+  // Start on the actual jittered trunk, then splay off it without implying another hit.
+  const k=i*36+15,x=arr[k],y=arr[k+1],z=arr[k+2],sg=i%2?1:-1,rad=Math.min(.55,d*.23);
+  const mx=x+(dx*.21+dz*sg*rad*.56)/d,mz=z+(dz*.21-dx*sg*rad*.56)/d;
+  arr.push(x,y,z,mx,y+.12,mz,mx,y+.12,mz,x+(dx*.39+dz*sg*rad)/d,y-.1,z+(dz*.39-dx*sg*rad)/d);
+ }}
  g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,blending:THREE.AdditiveBlending}));l.userData.own=1;
  addFx(l,.18,(o,k)=>{o.material.opacity=1-k;});const l2=l.clone();l2.material=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,blending:THREE.AdditiveBlending});addFx(l2,.1,(o,k)=>{o.material.opacity=1-k;});}
 
