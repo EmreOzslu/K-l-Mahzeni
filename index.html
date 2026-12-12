@@ -36313,7 +36313,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    const moving=b==='rise'||take==='deck';
    const step=reduce||!moving?0:Math.sin(clock*6.8)*(1-ease((clock-1.48)/1.05)),walkLead=reduce||!moving?1:ease(clock/2.65);
    const th=cast.thyra,h=cast.hero,sl=cast.sleeper;
-   if(sl)sl.visible=b==='hold';
+   if(sl)sl.visible=b==='hold'||b==='call';
    if(h){
     h.visible=b==='look'||b==='rise'||take==='hero'||take==='deck'||take==='portHero'||take==='land';
     if(inside){
