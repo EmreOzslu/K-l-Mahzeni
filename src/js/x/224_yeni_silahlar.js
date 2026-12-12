@@ -221,6 +221,27 @@
    }
    if(t===5||t===7)band(0,.035,base-.13,w*.75,.082,.013,gilt,10);
    roll=.81;pivot=[off*.2,.046,base+.047];
+  }else if(cls==='cadi'&&t>=8){
+   const d=t-8,coal=0x362c38,iron=0x56586c,ice=0x8faabf,brass=0x8a6c58;
+   stem(-.20,d===2?.41:.35,.030);clasp(-.139,.040);clasp(.093,.037);
+   if(d===0){
+    ribs([[0,0,.26,.032],[.023,.017,.37,.032],[.050,.018,.48,.023],[.080,.020,.60,0]],coal,5);
+    face([[.42,.04,0],[.478,.055,.026],[.559,.068,.012],[.60,.08,0]],ice);
+   }else if(d===1){
+    ribs([[0,0,.27,.038],[-.043,.012,.39,.047],[-.102,.022,.49,.023],[-.103,.031,.61,0]],iron,6);
+    ribs([[.004,0,.30,.030],[.052,.010,.406,.036],[.116,.030,.494,.027],[.158,.046,.57,0]],brass,5);
+    face([[.420,0,0],[.478,.012,.048,.028],[.595,.028,.030,.039],[.727,.021,0]],ice);
+   }else{
+    for(const r of [-1,1]){
+     ribs([[r*.024,0,.309,.034],[r*.115,.013,.465,.040],[r*.163,.016,.596,.035],
+       [r*.129,.019,.716,.028],[r*.037,.015,.797,.014],[r*.004,0,.825,0]],iron,6);
+     ribs([[r*.068,.022,.379,.015],[r*.125,.029,.488,.015],[r*.151,.032,.589,.013],[r*.094,.035,.699,0]],brass,5);
+     face([[.493,r*.126,0],[.59,r*.179,.035,.016],[.657,r*.168,.024,.03],[.707,r*.131,0]],ice);
+    }
+    face([[.42,0,0],[.542,0,.048,.027],[.659,0,.027,.02],[.729,0,0]],ice);
+    band(0,.008,.348,.060,.030,.010,brass,8);
+   }
+   roll=.36;pivot=[0,.028,d===2?.56:.47];
   }else if(cls==='cadi'){
    const h=[.46,.52,.50,.57,.56,.62,.65,.69][t],w=[.037,.054,.064,.079,.098,.104,.12,.134][t];
    stem(-.19,h-.072,.029);clasp(-.132);clasp(.12);
@@ -272,7 +293,7 @@
  };
  for(let i=0;i<classes.length;i++){
   const cls=classes[i],d=GEAR222[cls],p=metals[i],rules=combat[cls]||{};
-  const names=cls==='rahibe'?d.weapon.concat(SPEAR241):cls==='avci'?d.weapon.concat(BOW242):cls==='dansci'?d.weapon.concat(DANCE245):d.weapon;
+  const names=cls==='rahibe'?d.weapon.concat(SPEAR241):cls==='avci'?d.weapon.concat(BOW242):cls==='dansci'?d.weapon.concat(DANCE245):cls==='cadi'?d.weapon.concat(STORM246):d.weapon;
   for(let t=0;t<names.length;t++){
    const base=names[t],stage=t<8?t:[0,4,7][t-8],life=.145+stage*.009;let art;
    const kit={base,cls,m:d.m,life,...rules,km224:true,shine(k){
@@ -356,5 +377,17 @@
  iconSVG=function(it){
   const j=DANCE245.indexOf(it?.base);
   return j<0?prev.apply(this,arguments):'<svg viewBox="0 0 24 24" data-dance245="'+j+'">'+marks[j]+'</svg>';
+ };
+}
+{
+ const marks=[
+  '<path d="M17 3 18 6 15 11 5 22 3 20l9-12z" fill="currentColor"/>',
+  '<path d="M14 1l1 4 2 2 5-2-2 4-5 3L5 22l-2-2 10-10-1-4z" fill="currentColor"/>',
+  '<path d="M16 1l5 2 1 5-4 5-5 1-8 8-2-2 8-9 1-6 4-4zm0 3-2 4 1 3 3-2 1-4z" fill="currentColor" fill-rule="evenodd"/>'
+ ];
+ const before=iconSVG;
+ iconSVG=function(it){
+  const j=STORM246.indexOf(it?.base);
+  return j<0?before.apply(this,arguments):'<svg viewBox="0 0 24 24" data-storm246="'+j+'">'+marks[j]+'</svg>';
  };
 }
