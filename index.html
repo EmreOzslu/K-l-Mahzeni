@@ -41691,6 +41691,32 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   g[2].position.copy(p).applyMatrix4(inv.copy(g[1].matrixWorld).invert());
   g[2].updateWorldMatrix(false,true);
  }
+ // İki kollu çözüm dirseği indirirken avuç hattını da çevirir.
+ // Dirsek-avuç doğrusu çevresindeki serbest ekseni kullan: kemik boyu,
+ // bilek bükümü, iki avuç merkezi ve eşyanın dünya pozu değişmeden kalsın.
+ function swivel(g,W,weight){
+  if(!g[6]||!g[7])return;
+  const low=g[3],axis=V[0],p=V[1],q=V[2],v=V[3];
+  inv.copy(low.parent.matrixWorld).invert();
+  pos(axis,g[2]).sub(pos(v,low)).transformDirection(inv);
+  pos(p,g[6]).sub(pos(v,g[7])).transformDirection(inv);
+  q.set(0,0,1).transformDirection(W.matrixWorld).transformDirection(inv);
+  const a=p.dot(q),c=axis.dot(p)*axis.dot(q),b=v.crossVectors(p,q).dot(axis);
+  // Döndürülmüş nokta çarpımı c+(a−c)cos(u)+b sin(u).
+  // Neredeyse dikken iki yön arasında kare kare ters dönmesin.
+  const limit=.61,sgn=a<0?-1:1;
+  const want=clamp(Math.atan2(b*sgn,(a-c)*sgn),-limit,limit);
+  const strength=clamp((Math.abs(a)-.012)*10,0,1)*clamp(Math.hypot(a-c,b)*6,0,1);
+  const target=want*strength*weight;
+  const state=g.roll214||(g.roll214={v:target,t:last});
+  const dt=(last-state.t)*.001;
+  if(dt<0||dt>.14)state.v=target;
+  else if(dt>0)state.v+=clamp((target-state.v)*(1-Math.exp(-dt*25)),-6.25*dt,6.25*dt);
+  state.t=last;
+  if(Math.abs(state.v)<.001)return;
+  low.quaternion.premultiply(turn.setFromAxisAngle(axis,state.v)).normalize();
+  low.updateWorldMatrix(false,true);
+ }
  function book(r){
   const b=r.book2;
   if(!b?.visible||b.parent!==r.handL||b.held214)return;
@@ -41774,6 +41800,7 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   guide.add(V[13].subVectors(grip,pos(V[14],r.handR))).lerp(pos(V[15],r.handL),release);
   solve(r,R,right,grip,1);
   solve(r,L,left,guide,-1);
+  swivel(R,W,1);swivel(L,W,1-release);
   return result;
  };
 })();
