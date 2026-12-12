@@ -12,7 +12,7 @@ function rotaPct260(p){const n=Math.min(ROTA260.n,ROTA260.buf.length);if(!n)retu
 {const _pt=prfText25;prfText25=function(R){const s=_pt.apply(this,arguments);if(!R||R.p50==null)return s;const i=s.indexOf('\n',s.indexOf('FPS '));
  const l=`kare süresi p50 ${R.p50} ms · p95 ${R.p95} ms · p99 ${R.p99} ms (${R.nfr} kare)`+(R.stage?` · aşama ${R.stage}`:'');return i<0?s+l+'\n':s.slice(0,i+1)+l+'\n'+s.slice(i+1);};}
 /* rota sırasında oyuncu hasar almaz; savaşın ölçümü ölümle bölünmesin */
-{const _eh=enemyHitPlayer;enemyHitPlayer=function(){if(ROTA260.koru)return;return _eh.apply(this,arguments);};}
+ON.add('hurt',d=>ROTA260.koru?0:undefined,1000,'rota260');
 const ROTA260_ST=[
  {k:'kale',pre:()=>{if(Z!==TOWN)goTown();},wait:3000},
  {k:'zindan',pre:()=>{enterFloor(2,55);},wait:6000},

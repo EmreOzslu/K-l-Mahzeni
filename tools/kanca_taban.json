@@ -1,0 +1,10 @@
+{
+ "killEnemy": 74,
+ "dealHit": 63,
+ "enterFloor": 46,
+ "renderPanel": 51,
+ "enemyHitPlayer": 29,
+ "useSkill": 25,
+ "spawnProj": 1,
+ "switchZone": 34
+}

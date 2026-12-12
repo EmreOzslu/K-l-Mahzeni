@@ -23,7 +23,7 @@ XSTAT.push(add=>{add('allMore',mir('dmg')*5);add('lifeP',mir('hp')*5);add('rares
 let DDLEFT=0;
 {const _pd2=playerDie;playerDie=function(){if(DDLEFT>0&&inDungeon()&&!P.dead){DDLEFT--;P.hp=ST.maxHp*.5;P.ifr=2.5;hitstop(.4);shake(.9);flashFx(P.x,1.2,P.z,0xff2040,5,.5);ringFx(P.x,P.z,0xff2040,.3,7,.8);const s=uS();if(s)hitArea(P.x,P.z,6,s,3,{kb:10});bigMsg('ÖLÜME MEYDAN OKUMA','#ff4060');sfx('myth');msg(`Kalan hak: ${DDLEFT}`);return;}_pd2();};}
 {const _sz3=switchZone;switchZone=function(z,pos){const from=Z;_sz3(z,pos);if(from===TOWN&&z&&z.kind==='dungeon'){DDLEFT=mir('dd');RUNHP=0;runStart();calcStats();}if(z===TOWN&&from&&from.kind==='dungeon')runEnd();};}
-{const _kK=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kK(e,s,i);if(!e||w)return;X2();if(inDungeon())P.kara+=e.boss?15:e.rar>=2?1:0;};}
+
 {const _ef6=enterFloor;enterFloor=function(f,s){const b=Z;_ef6(f,s);if(Z!==b&&inDungeon()){P.kara=(P.kara||0)+2;doorOffer();RUN&&RUN.floors++;chaosFloor();barrels();if(chance(.12))after(2,()=>EV.charon(Z,Z.start.x+R(-3,3),Z.start.z+R(-3,3)));}};}
 const KEEPS={smith:{n:'Örsten Kıvılcım',d:'+%15 zırh, +%5 hasar',st:{armP:15,allMore:5}},alch:{n:'Boş Şişe',d:'+%30 iksir etkisi, +%2 can yenileme',st:{flaskP:30,regen:20}},occ:{n:'Mühürlü Göz',d:'+%5 kritik şansı',st:{crit:5}},gam:{n:'Hileli Zar',d:'+%20 eşya nadirliği, +%15 altın',st:{rares:20}},stab:{n:'Nal Tılsımı',d:'+%12 hareket hızı',st:{move:12}}};
 XSTAT.push(add=>{const k=P.keep&&KEEPS[P.keep];if(k)for(const s in k.st)add(s,k.st[s]);});
@@ -38,7 +38,7 @@ townStation('mirror',4.5,20,0xb080ff,'Gece Aynası','Kalıcı güç · emanetler
 /* ===== 3) TANRI ÇAĞRISI (ultimate) ===== */
 let CALL=0;
 {const _dh3=dealHit;dealHit=function(e,s,m,o){const r=_dh3(e,s,m,o);if(e&&s&&!s.cosm&&!s.call&&inDungeon())CALL=Math.min(100,CALL+.9*(1+mir('call')*.15));return r;};}
-{const _kc=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kc(e,s,i);if(!e||w)return;if(inDungeon())CALL=Math.min(100,CALL+(e.rar>=2?8:2.5)*(1+mir('call')*.15));};}
+
 function godCall(){if(CALL<100||!inDungeon()||P.dead)return;CALL=0;const fams={};for(const b of activeBoons())fams[b.f]=(fams[b.f]||0)+1;const f=Object.keys(fams).sort((a,b)=>fams[b]-fams[a])[0];const col=f&&BFAM[f]?parseInt(BFAM[f].c.slice(1),16):parseInt(CLASSES[P.cls].rc.slice(1),16);
  hitstop(.3);P.ifr=1.5;shake(1);bigMsg((f&&BFAM[f]?BFAM[f].n:'TANRI')+' ÇAĞRISI',BFAM[f]?BFAM[f].c:'#ffd060');sfx('myth');sfx('boom');const s=uS();
  for(let i=0;i<5;i++)after(i*.12,()=>{ringFx(P.x,P.z,col,.4,3+i*2,.5);vSprite(P.x,1.5,P.z,'flare_01',col,4+i,.4);if(s){const s2=Object.assign({},s,{call:1});hitArea(P.x,P.z,3+i*1.6,s2,1.4,{kb:6});}});
@@ -88,7 +88,7 @@ XTICK.push(dt=>{if(!inDungeon()||guestNet())return;for(const e of Z.enemies){if(
   if(k==='kalkan'){e.at=6;e.shieldT=2;ringFx(e.x,e.z,0x7fd8ff,.3,1.5,.4);}else if(k==='ates'){e.at=1.2;tele({shape:'circle',x:e.x,z:e.z,r:1.1,delay:.9,dmg:e.dmg*.7,el:'fire',own:'e',src:e,col:0xff6a20});}
   else if(k==='isin'&&d<14&&d>4){e.at=5;flashFx(e.x,1,e.z,0xc070ff,1.4,.2);const a=R(0,6.28);const fp=freeSpot(Z,P.x+Math.cos(a)*2.5,P.z+Math.sin(a)*2.5);e.x=fp.x;e.z=fp.z;if(e.rig)e.rig.root.position.set(e.x,0,e.z);flashFx(e.x,1,e.z,0xc070ff,1.4,.2);sfx('tele');}
   else if(k==='cagir'){e.at=8;for(let i=0;i<2;i++){const fp=freeSpot(Z,e.x+R(-1.5,1.5),e.z+R(-1.5,1.5));const m=spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,0,{summon:1,aggro:1});if(m){m.summon=1;smoke(fp.x,.2,fp.z,4);}}}else e.at=2;}});
-{const _kA=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kA(e,s,i);if(!e||w||!e.afx||!e.afx.includes('patla'))return;const x=e.x,z=e.z;tele({shape:'circle',x,z,r:2.4,delay:.9,dmg:e.dmg*1.6,el:'fire',own:'e',src:null,net:1,col:0xffb040,onRes:()=>{fireBurst(x,.5,z,1.3);sfx('boom');}});};}
+
 
 /* ===== 10) LEJYON (donmuş ordu) ===== */
 EV.legion=function(z,x,y){const g=new THREE.Group();g.position.set(x,0,y);mesh(new THREE.CylinderGeometry(.35,.6,2.6,6),propMats().stoneD,g,0,1.3,0);const cr=mesh(RG.oct,mkMat(0xbfe8ff,{e:0x7fd8ff,ei:1.8,nomap:1}),g,0,2.9,0,.3,.5,.3);z.anim.push({t:'spin',o:cr});z.group.add(g);
@@ -96,13 +96,13 @@ EV.legion=function(z,x,y){const g=new THREE.Group();g.position.set(x,0,y);mesh(n
  z.inter.push({kind:'legion',x,z:y,r:2,label:'Lejyon Monoliti · dokun',g,act:function(){this.used=true;cr.visible=false;banner('LEJYON','8 saniye: donmuş ordu 2 kat hasar alır!');sfx('shatter');shake(.5);z.legionT=8;}});msg('<b style="color:#bfe8ff">❄ Lejyon</b> bu katta donmuş bekliyor');};
 XTICK.push(dt=>{if(!inDungeon()||!Z.legionT)return;Z.legionT-=dt;if(Z.legionT<=0){Z.legionT=0;for(const e of Z.enemies)if(e.legion&&!e.dead){e.ail.frozen=0;e.aggro=true;}banner('Lejyon uyandı','Savaş!');sfx('roar');}});
 {const _dh4=dealHit;dealHit=function(e,s,m,o){if(e&&e.legion&&Z.legionT>0)m=(m||1)*2;if(e&&e.legion&&!Z.legionT&&e.ail&&e.ail.frozen>100)return 0;return _dh4(e,s,m,o);};}
-{const _kL=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kL(e,s,i);if(!e||w||!e.legion||guestNet())return;if(chance(.35))dropItem(makeGear(Z.alvl,rollRarity(.8)),e.x,e.z);else if(chance(.4))dropCur(rollCurrency(),e.x,e.z);};}
+
 
 /* ===== 11) KÜL FIRTINASI (Helltide) ===== */
 EV.storm=function(z){z.storm=90;z.cin=0;banner('KÜL FIRTINASI','90 sn · düşmanlar kor düşürür, korlarla Işkence Sandıklarını aç');sfx('phase');for(let i=0;i<2;i++){const r=pick(z.rooms);const p=randIn(z,r,1.3);if(!p)continue;const g=chestMesh(false);g.scale.setScalar(1.4);g.position.set(p.x,0,p.z);z.group.add(g);z.lights.push({x:p.x,y:1,z:p.z,c:0xff2010,i:1.6,r:5});
   z.inter.push({kind:'tchest',x:p.x,z:p.z,r:1.8,get label(){return 'Işkence Sandığı · 15 kor ('+(Z.cin||0)+')';},g,act:function(){if((Z.cin||0)<15){msg('15 kor gerekli');return;}Z.cin-=15;this.used=true;lidOpen(this);sfx('chest');sfx('curr_x');for(let k=0;k<3;k++)after(.2*k,()=>dropItem(makeGear(Z.alvl+1,Math.max(2,rollRarity(1.4))),p.x+R(-1,1),p.z+R(.4,1.3)));}});}};
 XTICK.push(dt=>{if(!inDungeon()||!Z.storm)return;Z.storm-=dt;if(chance(dt*10))PA.emit(P.x+R(-10,10),R(4,7),P.z+R(-8,8),R(-1,1),-R(2,4),R(-1,1),2,.1,[[1,.3,.1],[.4,.1,.05]],0,1,0);if(Z.storm<=0){Z.storm=0;banner('Fırtına dindi','');}});
-{const _kC=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kC(e,s,i);if(!e||w||!inDungeon()||!Z.storm)return;Z.cin=(Z.cin||0)+(e.rar>=2?3:1);};}
+
 {const _eh5=enemyHitPlayer;enemyHitPlayer=function(src,d,el,k){if(Z&&Z.storm)d*=1.3;return _eh5(src,d,el,k);};}
 
 /* ===== 12) GOBLİN ÇEŞİTLERİ ===== */
@@ -117,7 +117,7 @@ function barrels(){if(!Z.brk)return;for(const b of Z.brk){if(b.kind!=='barrel'||
 MERCS.kuzgun={n:'Kuzgun Vera',mk:'skelW',col:0x1a1a22,d:'Suikastçi — kritik vuruşlar, gölgeden gölgeye atlar.',heal:0,cost:800};
 const MSK={dora:[['Kalkan Darbesi',3],['Siper',6],['Savaş Narası',10]],lem:[['Büyük Şifa',3],['Arınma',6],['Kutsama',10]],fen:[['Ok Yağmuru',3],['Zehirli Ok',6],['Keskin Göz',10]],kuzgun:[['Gölge Adımı',3],['Kan Dansı',6],['Suikast',10]]};
 function mLv(k){X2();return Math.min(15,1+Math.floor(Math.sqrt((P.mercXp[k]||0)/40)));}
-{const _kM=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kM(e,s,i);if(!e||w||!P.merc)return;const b=mLv(P.merc);P.mercXp[P.merc]=(P.mercXp[P.merc]||0)+(e.rar>=2?6:1);if(mLv(P.merc)>b){banner(MERCS[P.merc].n,'Seviye '+mLv(P.merc));sfx('lvl');}};}
+
 XSTAT.push(add=>{if(!P.merc)return;const l=mLv(P.merc);if(P.merc==='dora'&&l>=6)add('allRes',10);if(P.merc==='dora'&&l>=10)add('allMore',15);if(P.merc==='lem'&&l>=10)add('allRes',8);if(P.merc==='fen'&&l>=10)add('crit',5);if(P.merc==='kuzgun'&&l>=6)add('aspd',12);});
 XTICK.push(dt=>{if(!P.merc||!inDungeon())return;const a=Z.allies.find(x=>x.merc);if(!a)return;const l=mLv(P.merc);a.sk=(a.sk||4)-dt;const s=uS();if(a.sk>0||!s)return;a.sk=7;const e=nearestEnemy(a.x,a.z,9);
  if(P.merc==='dora'&&l>=3&&e){tele({shape:'circle',x:a.x,z:a.z,r:2.6,delay:.35,own:'p',s:Object.assign({},s,{call:1}),mult:.9*(1+l*.08),col:0xffb060});}
@@ -135,15 +135,14 @@ XTICK.push(dt=>{if(REIN.cd>0)REIN.cd-=dt;actBtns();});
 const PETS={isik:{n:'Işık Ruhu',c:0x9fe8ff,d:'Şimşek atar'},kuzgun:{n:'Kuzgun',c:0x2a2a3a,d:'+%15 altın',st:{}},alev:{n:'Alev Ruhu',c:0xff7a20,d:'Ateş topları atar, +%10 ateş hasarı',st:{fireP:10}},kedi:{n:'Kül Kedisi',c:0xb0a080,d:'+%8 hareket, +%10 nadirlik',st:{move:8,rares:10}},kristal:{n:'Kristal Ruh',c:0xc080ff,d:'+%5 kritik',st:{crit:5}}};
 XSTAT.push(add=>{if(!P.petUnl||P.pet===false)return;const p=PETS[P.petSel||'isik'];if(p&&p.st)for(const k in p.st)add(k,p.st[k]);});
 {const _dg4=dropGold;dropGold=function(n,x,z){return _dg4(n*((P.petSel==='kuzgun')?1.15:1),x,z);};}
-{const _kP=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kP(e,s,i);if(!e||w)return;X2();if((e.boss||e.champ)&&chance(.12)){const lk=Object.keys(PETS).filter(k=>!P.pets[k]);if(lk.length){const k=pick(lk);P.pets[k]=1;banner('Yeni evcil: '+PETS[k].n,'Gardıroptan seç');sfx('myth');}}};}
+
 XTICK.push(dt=>{if(PET.m&&PET.m.userData.core){const c=PETS[P.petSel||'isik'].c;const mt=PET.m.userData.core.material;if(mt.color.getHex()!==c){mt.color.setHex(c);if(mt.emissive)mt.emissive.setHex(c);}}});
 {const _wh2=XP.ward.html;XP.ward.html=function(){X2();return _wh2().replace('<p class="xnote">',`<div class="xw"><h4>Evcil (koleksiyon ${Object.keys(P.pets).length}/5)</h4><div class="xwr">${Object.keys(PETS).map(k=>{const ok=P.pets[k];return `<button class="xwo${(P.petSel||'isik')===k?' on':''}${ok?'':' lk'}" data-petk="${k}" ${ok?'':'disabled'} title="${esc(PETS[k].d)}"><em style="background:#${PETS[k].c.toString(16).padStart(6,'0')}"></em><span>${ok?esc(PETS[k].n):'⚿'}</span></button>`;}).join('')}</div><small class="xnote">Patron ve şampiyonlardan nadiren yeni evcil çıkar.</small></div><p class="xnote">`);};
  const _wb2=XP.ward.bind;XP.ward.bind=function(B){_wb2(B);B.querySelectorAll('[data-petk]').forEach(b=>b.onclick=()=>{P.petSel=b.dataset.petk;calcStats();renderPanel();save();});};}
 
 /* ===== 17) TEMİZ! (son düşman yavaş çekim) ===== */
 const KC=[];
-{const _kT=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kT(e,s,i);if(!e||w||!inDungeon())return;const now=performance.now();KC.push(now);while(KC.length&&now-KC[0]>6000)KC.shift();
- if(KC.length>=5&&!Z.enemies.some(o=>!o.dead&&o!==e&&Math.hypot(o.x-P.x,o.z-P.z)<14)){KC.length=0;hitstop(.25);camPunch(0,0,.3);bigMsg('TEMİZ!','#ffe0a8');sfx('elitekill');}};}
+
 
 /* ===== 18) KAOS KAPISI ===== */
 const CURSES=[{n:'Zayıflık',d:'-%25 hasar',st:{allMore:-25}},{n:'Kırılganlık',d:'-%30 can',st:{lifeP:-30}},{n:'Ağırlık',d:'-%20 hareket',st:{move:-20}}];const BLESS=[{n:'Kaos Gücü',d:'+%40 hasar',st:{allMore:40}},{n:'Kaos Derisi',d:'+%40 can',st:{lifeP:40}},{n:'Kaos Gözü',d:'+%12 kritik, +%50 kritik çarpanı',st:{crit:12,critM:50}},{n:'Kaos Rüzgârı',d:'+%30 saldırı/büyü hızı',st:{aspd:30,cspd:30}}];
@@ -155,7 +154,7 @@ XSTAT.push(add=>{const C=P.chaos;if(!C)return;const o=C.left>0?C.c:C.b;for(const
 /* ===== 19) MİMİK SANDIKLAR ===== */
 ENEMY.mimic=Object.assign({},ENEMY.brute||ENEMY.zombie,{n:'Mimik',col:0x6a4a20,eye:0xff3020,xp:80,sc:1.1});
 {const _oc=openChest;openChest=function(it){if(inDungeon()&&!guestNet()&&chance(.14)){it.used=true;if(it.g)it.g.visible=false;const e=spawnEnemy(Z,'mimic',it.x,it.z,2,{aggro:1});if(e){e.mimic=1;e.max*=3;e.hp=e.max;e.aggro=true;e.name='Mimik';}bigMsg('MİMİK!','#ff6a3a');sfx('bgrowl');shake(.4);return;}return _oc(it);};}
-{const _kMi=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kMi(e,s,i);if(!e||w||!e.mimic)return;for(let k=0;k<3;k++)after(.2*k,()=>dropItem(makeGear(Z.alvl+1,Math.max(2,rollRarity(1.2))),e.x+R(-1,1),e.z+R(-1,1)));dropGold(Math.round(R(80,140)*(1+Z.alvl*.5)),e.x,e.z);};}
+
 
 /* ===== 20) üst çiplere ek: takla şarjı, kor, kaos ===== */
 {const _xh=xhud;xhud=function(dt){_xh(dt);const el=$('#xhud');if(!el||!inDungeon())return;let h='';const max=2+mir('dash');h+=`<span class="xc">⟫ ${'●'.repeat(RCH2)}${'○'.repeat(Math.max(0,max-RCH2))}</span>`;if(Z.storm)h+=`<span class="xc pc">♨ Fırtına ${Math.ceil(Z.storm)} sn · kor ${Z.cin||0}</span>`;if(Z.legionT)h+=`<span class="xc bs">❄ Lejyon ${Math.ceil(Z.legionT)}</span>`;if(P.chaos)h+=`<span class="xc" style="color:#c080ff">⧖ ${P.chaos.left>0?P.chaos.c.n+' '+P.chaos.left:P.chaos.b.n}</span>`;if(Z.reward)h+=`<span class="xc" style="color:${DOORS[Z.reward].c}">${DOORS[Z.reward].ic} ${DOORS[Z.reward].n}</span>`;if(DDLEFT)h+=`<span class="xc" style="color:#ff6a8a">♥ ×${DDLEFT}</span>`;

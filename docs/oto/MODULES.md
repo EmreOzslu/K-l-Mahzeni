@@ -51,7 +51,7 @@
 | `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 38 |
 | `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 15 |
 | `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 40 |
-| `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 31 |
+| `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 29 |
 | `17_gfx.js` | GRAFİK 5 + MEKANİK 5 | 14 |
 | `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 47 |
 | `19_ascend.js` | YÜCE USTALIKLAR: 40-100 her 10 seviye + İlah 1-9 her seviye, üstel büyüyen | 10 |
@@ -441,3 +441,4 @@
 | `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 8 |
 | `x/259_temas.js` | Animasyon saati ayrı tutulur. Hasar, yapay zekâ ve bekleme süreleri ilerler. | 2 |
 | `x/260_rota.js` | ROTA260 · V8-01 · Sabit ölçüm rotası ve kare süresi yüzdelikleri | 5 |
+| `x/261_kanca.js` | KANCA261 · V8-02 · Kanca göçü ve 'floor' olayı | 2 |
