@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "KM-CLEAN-LOOT": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-clean-loot",
-      "branch": "dot/km-clean-loot",
-      "base": "f80a9de43fd1fe32a9008aaa9c502206ce3d3f50",
-      "paths": [
-        "src/js/oynanis/08_events.js"
-      ]
-    },
     "KM-ULTRA-MOTION": {
       "agent": "gpt-6.3-astra",
       "id": "km-ultra-motion",
@@ -36,6 +27,16 @@
       "paths": [
         "src/js/x/224_yeni_silahlar.js",
         "tools/tests/km224_bow.cjs"
+      ]
+    },
+    "KM-CLEAN-LOOT": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-clean-loot",
+      "branch": "dot/km-clean-loot",
+      "base": "634cb46625e8f1f244690eaaf6548ad6d7849c42",
+      "paths": [
+        "src/js/oynanis/08_events.js",
+        "src/js/oynanis/07_combat.js"
       ]
     }
   }
