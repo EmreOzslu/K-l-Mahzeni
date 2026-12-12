@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "KM-ULTRA-MOTION": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-ultra-motion",
-      "branch": "dot/km-ultra-motion",
-      "base": "634cb46625e8f1f244690eaaf6548ad6d7849c42",
-      "paths": [
-        "src/js/x/215_savas_pozu.js"
-      ]
-    },
     "KM-ULTRA-BOW": {
       "agent": "gpt-6.3-astra",
       "id": "km-ultra-bow",
@@ -20,18 +11,6 @@
         "tools/tests/km224_bow.cjs"
       ]
     },
-    "KM-ULTRA-IMPACT": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-ultra-impact",
-      "branch": "dot/km-ultra-impact",
-      "base": "967d3e642aacd85c17a5fc9caef74f563e86cb99",
-      "paths": [
-        "src/js/x/219_darbe_sesi.js",
-        "src/js/oynanis/07_combat.js",
-        "src/js/oynanis/07b_skills.js",
-        "tools/tests/km219_contact.cjs"
-      ]
-    },
     "KM-HUD-NO-DUP": {
       "agent": "gpt-6.3-astra",
       "id": "km-hud-no-dup",
@@ -40,21 +19,6 @@
       "paths": [
         "src/template.html",
         "src/js/arayuz/80_mobile.js"
-      ]
-    },
-    "KM-WELL-ENTRY": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-well-entry",
-      "branch": "dot/km-well-entry",
-      "base": "967d3e642aacd85c17a5fc9caef74f563e86cb99",
-      "paths": [
-        "src/js/dunya/99zzzzzzzzzzzzz_kale21.js",
-        "src/js/dunya/99y_nav11.js",
-        "src/js/arayuz/09b_hud.js",
-        "src/js/arayuz/10b_click.js",
-        "src/js/cekirdek/10_main.js",
-        "src/js/x/128_ilkadim.js",
-        "src/js/arayuz/09_ui.js"
       ]
     },
     "KM-DIALOG-UNLOCK": {
@@ -72,6 +36,15 @@
         "src/css/136_dlg.css",
         "src/css/146_kuyu.css",
         "src/js/x/149_npccol.js"
+      ]
+    },
+    "KM-TOUCH-TARGETS": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-touch-targets",
+      "branch": "dot/km-touch-targets",
+      "base": "34d9d346294f64505ff2bde0bc2b1340d4840922",
+      "paths": [
+        "src/css/228_dokunma_hedef.css"
       ]
     }
   }
