@@ -13,6 +13,8 @@ BRANCH = "ops/ajan-kilitleri"
 REF = "refs/heads/" + BRANCH
 ENTRY = "claims.json"
 LIMIT = 128
+OWN_PATHS = 8    # al ile yazılan yeni kilit en çok bu kadar yol
+READ_PATHS = 16  # başka ajanın (ör. 9 yollu) eski kaydı okumayı kilitlemesin
 GENERATED = {"index.html", "editor/index.html", "docs/oto/CHANGELOG.md",
              "docs/oto/HOOKS.md", "docs/oto/MODULES.md"}
 
@@ -78,7 +80,7 @@ def snapshot():
             raise ValueError("schema")
         for k, c in claims.items():
             if (not re.fullmatch(r"[A-Z0-9][A-Z0-9_.-]{0,31}", k)
-                    or not isinstance(c["paths"], list) or not 1 <= len(c["paths"]) <= 8
+                    or not isinstance(c["paths"], list) or not 1 <= len(c["paths"]) <= READ_PATHS
                     or not all(isinstance(c[key], str) for key in ("agent", "branch", "id", "base"))
                     or not all(path(p) == p for p in c["paths"])):
                 raise ValueError("schema")
@@ -149,7 +151,7 @@ def execute(args):
         if out("status", "--porcelain"):
             raise Stop("İşe başlamadan temiz bir görev kopyası kullan.")
         paths = list(dict.fromkeys(path(p) for p in args.path))
-        if len(paths) > 8:
+        if len(paths) > OWN_PATHS:
             raise Stop("En çok sekiz dosya veya klasör yolu gir.")
         desired = {"agent": args.agent, "branch": b, "paths": paths,
                    "id": uuid.uuid4().hex, "base": out("rev-parse", "HEAD")}
