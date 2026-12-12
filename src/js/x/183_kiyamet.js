@@ -22,6 +22,7 @@
  pair183('KapiMuhru','assets/hero/kapimuhru.glb?v=2cca1052','Kral Muhafız Zırhı','Kıyamet Miğferi',2,3,'bekci');
  pair183('PatikaDerisi','assets/hero/patikaderisi.glb?v=e3a214b2','Avcı Yeleği','Gezgin Başlığı',0,1,'avci');
  pair183('SiperKusagi','assets/hero/siperkusagi.glb?v=507351d0','Pul Zırh','Çelik Tolga',0,1,'arbalet');
+ pair183('ProvaIzi','assets/hero/provaizi.glb?v=44a68f18','Avcı Yeleği','Gezgin Başlığı',0,1,'dansci');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
