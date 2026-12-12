@@ -43071,6 +43071,7 @@ const GEAR222Ready=new Set(['weapon','armor','helm']);
 const SPEAR241=['Kül Harmanı','Vardek’in Tırnağı','Yarık Güneş'];
 const BOW242=['Yel Sürgünü','Ayaz Dişi','Kırık Ayın Yayı'];
 const CHAIN243={armor:'Çan Dökümcüsünün Göğüslüğü',helm:'Çan Dökümcüsünün Miğferi'};
+const DANCE245=['Çırak Adımı','Kör Ayna','Ay Tutulmasının İkizi'];
 const GEAR222={
  sovalye:{m:'sword',armor:['İsli Çırak Yeleği','Kırık Kayış Göğüslüğü','Dövme Ocak Zırhı','Körükçü Muhafazası','Kor Nöbetçisi Plakası','Sönmeyen Ocağın Zırhı'],helm:['Yamalar Başlığı','Yarım Demir Siper','Körükçü Tolgası','Kor Alınlığı','Ocak Muhafızı Miğferi','Kül Hükümdarının Siperliği'],weapon:['Çentikli Demir','Körük Ağzı','Perçin Usturası','Yemin Palası','Ocak Dilimi','Körüğün Yemini','Kara Örsün Dişi','Sönmeyen Ocağın Ağzı']},
  bekci:{m:'flail',armor:['Hamal Omuzluğu','Kapı İşçisi Kuşağı','Sarnıç Göğüslüğü','Düğüm Bekçisi Zırhı','Mühür Kırılmazı','Yedinci Kapının Zırhı'],helm:['İpçi Başlığı','İsli Burunluk','Sarnıç Siperi','Düğüm Miğferi','Kilittaşının Tacı','Yedinci Kapının Miğferi'],weapon:['Kuyu Çekülü','Kırık Kilit','Hamalın Ağırlığı','Sarnıç Çanı','Düğüm Sökücü','Mühür Tokmağı','Yedinci Sürgü','Kapanmayan Kapı']},
@@ -43091,6 +43092,7 @@ const GEAR222={
  for(const n of SPEAR241)GEARBASE222.set(n,{n,cls:'rahibe',m:'spear'});
  for(const n of BOW242)GEARBASE222.set(n,{n,cls:'avci',m:'bow'});
  for(const n of Object.values(CHAIN243))GEARBASE222.set(n,{n});
+ for(const n of DANCE245)GEARBASE222.set(n,{n,cls:'dansci',m:'blades'});
  Object.freeze(GEAR222);
  // Eşsiz/mitik üreticiler içte sıradan kalıp çeker; bu geçici kalıp koleksiyona girmez.
  let named=0;
@@ -43107,7 +43109,7 @@ const GEAR222={
   let h=Math.imul(it.id^0x461de93,0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);h=(h^(h>>>16))>>>0;
   let tier,n;
   if(h%100>=55){
-   const extra=cls==='rahibe'?SPEAR241:cls==='avci'?BOW242:null;
+   const extra=cls==='rahibe'?SPEAR241:cls==='avci'?BOW242:cls==='dansci'?DANCE245:null;
    if(cls==='bekci'&&CHAIN243[slot]&&it.rar===3&&it.il>=24&&h%100<70){tier=6;n=CHAIN243[slot];}
    else{
     if(!extra||slot!=='weapon'||h%100>=70)return it;
@@ -43493,7 +43495,26 @@ const GEAR223=(()=>{
   const inset=(x,z,r,y=.029)=>face([[z-r*1.85,x,0,y],[z,x,r,y],[z+r*1.85,x,0,y]],accent);
   const ribs=(path,col=mid,n=5,rat=.75)=>tube(path,col,n,rat);
   let roll=0,bowy=0,pivot=[0,.032,.5],bowString=null;
-  if(cls==='sovalye'||cls==='dansci'){
+  if(cls==='dansci'&&t>=8){
+   const d=t-8,ink=0x454653,tin=0x8e9cbb,mirror=0xb9c5d2,gilt=0xa18a60;
+   stem(-.16,.13,.033);clasp(-.129,.041);clasp(.09,.043);
+   if(d===0){
+    face([[.118,0,.036],[.27,.039,.063],[.43,.090,.052],[.62,.128,0]],tin);
+    face([[.23,.046,0],[.34,.073,.021,.025],[.51,.114,.013,.011],[.60,.127,0]],ink);
+   }else if(d===1){
+    face([[.108,.008,.042],[.245,.075,.071],[.365,.128,.082],[.47,.177,.069],[.57,.176,.04],[.65,.199,0]],mirror);
+    face([[.19,-.073,0],[.28,-.057,.044],[.42,.005,.032],[.55,.113,0]],tin);
+    ribs([[0,0,.106,.029],[-.068,.02,.18,.024],[-.09,.031,.239,.014]],gilt,5);
+   }else{
+    for(const s of [-1,1]){
+     face([[.112,s*.012,.024],[.264,s*.090,.048],[.391,s*.154,.051],[.516,s*.168,.034],[.663,s*.067,0]],s>0?mirror:tin);
+     ribs([[s*.023,.012,.14,.018],[s*.111,.029,.273,.019],[s*.158,.027,.385,.012],[s*.138,.018,.492,0]],gilt,5);
+    }
+    face([[.18,0,0],[.258,0,.047,.024],[.342,0,.031,.025],[.414,0,0]],ink);
+    band(0,.015,.191,.064,.051,.009,gilt,8);
+   }
+   roll=.54;pivot=[0,.041,.29];
+  }else if(cls==='sovalye'||cls==='dansci'){
    const twin=cls==='dansci',sz=twin?.65:1,cut=twin?.21:.155;
    const recipes=twin?[
     [[.11,0,.034],[.33,.052,.053],[.55,.117,.039],[.69,.154,0]],
@@ -43704,7 +43725,7 @@ const GEAR223=(()=>{
  };
  for(let i=0;i<classes.length;i++){
   const cls=classes[i],d=GEAR222[cls],p=metals[i],rules=combat[cls]||{};
-  const names=cls==='rahibe'?d.weapon.concat(SPEAR241):cls==='avci'?d.weapon.concat(BOW242):d.weapon;
+  const names=cls==='rahibe'?d.weapon.concat(SPEAR241):cls==='avci'?d.weapon.concat(BOW242):cls==='dansci'?d.weapon.concat(DANCE245):d.weapon;
   for(let t=0;t<names.length;t++){
    const base=names[t],stage=t<8?t:[0,4,7][t-8],life=.145+stage*.009;let art;
    const kit={base,cls,m:d.m,life,...rules,km224:true,shine(k){
@@ -43776,6 +43797,18 @@ const GEAR223=(()=>{
  iconSVG=function(it){
   const j=BOW242.indexOf(it?.base);
   return j<0?prev.apply(this,arguments):'<svg viewBox="0 0 24 24" data-bow242="'+j+'">'+marks[j]+'</svg>';
+ };
+}
+{
+ const marks=[
+  '<path d="M6 19l2-6 6-8 4-3-1 6-6 8-5 3zm-3 2 4-4 2 2-4 4z" fill="currentColor"/>',
+  '<path d="M7 18 4 11 3 6l3 3 4 2 6-7 5-2-2 6-5 4-3 5-4 1zm-4 4 3-5 3 2-4 4z" fill="currentColor"/>',
+  '<path d="M5 18 4 12 6 5 10 2 9 7l3 3 5-5 5-2-2 6-7 8-5 2-3-1zm3-3 3-1 3-4-2 1-3-1-1 5zm-5 7 3-5 3 2-4 4z" fill="currentColor" fill-rule="evenodd"/>'
+ ];
+ const prev=iconSVG;
+ iconSVG=function(it){
+  const j=DANCE245.indexOf(it?.base);
+  return j<0?prev.apply(this,arguments):'<svg viewBox="0 0 24 24" data-dance245="'+j+'">'+marks[j]+'</svg>';
  };
 }
 
