@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-CADI-COZGU-0816": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-cadi-cozgu-0816",
-      "branch": "dot/ultra-cadi-cozgu-0816",
-      "base": "3935bf6f1c6f69a0e4ef2ace34a963dae6f889a6",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/bulut_cozgusu.py",
-        "assets/hero/bulutcozgusu.glb"
-      ]
-    },
     "FAB-MIZRAK-FALANKS-0824": {
       "agent": "gpt-6.3-astra",
       "id": "fab-mizrak-falanks-0824",
@@ -20,6 +8,18 @@
       "base": "ff3b684cb308cf5d3e9e7240ae3aa776d6c7c336",
       "paths": [
         "src/js/x/198_falanks_kargisi.js"
+      ]
+    },
+    "FAB-BEKCI-ISCI-0826": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-bekci-isci-0826",
+      "branch": "dot/ultra-bekci-isci-0826",
+      "base": "841088b500ec61da824355a17515652f230c00f7",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/isci_demiri.py",
+        "assets/hero/iscidemiri.glb"
       ]
     }
   }
