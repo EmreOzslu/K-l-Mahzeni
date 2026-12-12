@@ -1,21 +1,21 @@
 /* ================= GÖRSEL CİLA + 10 YENİ ÖZELLİK ================= */
 PERSIST.push('grave','ftime','wheelDay','pet','dpsBest','qtrack');
 /* ---------- üst bilgi çipleri ---------- */
-const RULEIC=['☄','☾','☁','♨','♪'];
+const RULEIC=['fire','moon','cloud','fire','note'];
 let XH_T=0;
 function xhud(dt){XH_T-=dt;if(XH_T>0)return;XH_T=.2;let el=$('#xhud');if(!el){el=document.createElement('div');el.id='xhud';$('#hud').appendChild(el);}
  const c=[];if(inDungeon()){const a=Z.act;
-  if(Z.kuyu)c.push(`<span class="xc ku" title="${esc(Object.keys(Z.mods||{}).map(k=>modText(k,Z.mods[k])).join(' · '))}">⛬ Kuyu ${Z.kuyu}<small>${Object.keys(Z.mods||{}).length} kural</small></span>`);
+  if(Z.kuyu)c.push(`<span class="xc ku" title="${esc(Object.keys(Z.mods||{}).map(k=>modText(k,Z.mods[k])).join(' · '))}">${markSVG16('well')} Kuyu ${Z.kuyu}<small>${Object.keys(Z.mods||{}).length} kural</small></span>`);
   let extra='';if(a===2){const p=Math.min(1,RULE.still/2);extra=`<i class="xm" style="width:${p*100}%;background:${p>=1?'#7ae040':'#5a8a30'}"></i>`;}
   if(a===4){extra=RULE.bell>0?`<small style="color:#c070ff">ÇILGIN ${Math.ceil(RULE.bell)}</small>`:`<small>${Math.max(0,Math.ceil(15+RULE.bell))} sn</small>`;}
-  c.push(`<span class="xc r${a}" title="${esc(ACTRULE[a].d)}">${RULEIC[a]} ${ACTRULE[a].n}${extra}</span>`);
-  if(PACT&&PACT.z===Z)c.push(`<span class="xc pc" title="${esc(PACT.d)}">⛧ ${esc(PACT.n)}</span>`);
-  const b=Z.enemies.find(e=>e.boss&&!e.dead&&e.bm&&e.bm.pil&&e.shieldT>0);if(b){const al=b.bm.pil.filter(p=>!p.dead).length;c.push(`<span class="xc bs">◈ Sütunlar ${3-al}/3</span>`);}
-  const g=Z.enemies.find(e=>e.gob&&!e.dead);if(g)c.push(`<span class="xc gb">¤ Goblin ${Math.ceil(g.gob)} sn</span>`);
-  if(Z.clrN&&!Z.clrDone&&!Z.boss)c.push(`<span class="xc cl" title="Katın %90'ını temizle → ödül">⚑ Temizlik %${Math.floor(Z.clr*100)}<i class="xm" style="width:${Math.min(100,Z.clr/.9*100)}%"></i></span>`);
-  if(Z.ft!=null){const best=(P.ftime||{})[Z.kuyu?'k'+Z.kuyu:Z.floor];c.push(`<span class="xc ti">⏱ ${fmtT(Z.ft)}${best?`<small>en iyi ${fmtT(best)}</small>`:''}</span>`);}
-  if(DPS.v>1)c.push(`<span class="xc dp">⚔ ${fmtN(DPS.v)} DPS<small>rekor ${fmtN(P.dpsBest||0)}</small></span>`);}
- if(BONDN)c.push(`<span class="xc bd">❖ Bağ ×${BONDN}</span>`);
+  c.push(`<span class="xc r${a}" title="${esc(ACTRULE[a].d)}">${markSVG16(RULEIC[a])} ${ACTRULE[a].n}${extra}</span>`);
+  if(PACT&&PACT.z===Z)c.push(`<span class="xc pc" title="${esc(PACT.d)}">${markSVG16('rune')} ${esc(PACT.n)}</span>`);
+  const b=Z.enemies.find(e=>e.boss&&!e.dead&&e.bm&&e.bm.pil&&e.shieldT>0);if(b){const al=b.bm.pil.filter(p=>!p.dead).length;c.push(`<span class="xc bs">${markSVG16('cache')} Sütunlar ${3-al}/3</span>`);}
+  const g=Z.enemies.find(e=>e.gob&&!e.dead);if(g)c.push(`<span class="xc gb">${markSVG16('coin')} Goblin ${Math.ceil(g.gob)} sn</span>`);
+  if(Z.clrN&&!Z.clrDone&&!Z.boss)c.push(`<span class="xc cl" title="Katın %90'ını temizle → ödül">${markSVG16('banner')} Temizlik %${Math.floor(Z.clr*100)}<i class="xm" style="width:${Math.min(100,Z.clr/.9*100)}%"></i></span>`);
+  if(Z.ft!=null){const best=(P.ftime||{})[Z.kuyu?'k'+Z.kuyu:Z.floor];c.push(`<span class="xc ti">${markSVG16('clock')} ${fmtT(Z.ft)}${best?`<small>en iyi ${fmtT(best)}</small>`:''}</span>`);}
+  if(DPS.v>1)c.push(`<span class="xc dp">${markSVG16('sword')} ${fmtN(DPS.v)} DPS<small>rekor ${fmtN(P.dpsBest||0)}</small></span>`);}
+ if(BONDN)c.push(`<span class="xc bd">${markSVG16('rune')} Bağ ×${BONDN}</span>`);
  const h=c.join('');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;}
  qTracker();}
 function fmtT(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0');}
@@ -25,15 +25,25 @@ function qTracker(){let el=$('#xqt');X0();if(!el){el=document.createElement('div
  if(!P.qd){el.innerHTML='';return;}const show=P.qtrack!==false;const L=P.qd.L;const done=L.filter(q=>q.done).length;
  const h=`<b>Günlük ${done}/3 ${show?'▾':'▸'}</b>`+(show?L.map(q=>`<div class="${q.done?'ok':''}"><span>${esc(q.n.replace('{x}',q.x))}</span><i style="width:${Math.round(q.p/q.x*100)}%"></i><small>${q.done?'✔':q.p+'/'+q.x}</small></div>`).join(''):'');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;}}
 /* ---------- harita işaretleri ---------- */
-function mmX(ox,oy,s){if(!Z)return;const ic=(x,y,ch,col)=>{mmc.font='bold 11px sans-serif';mmc.textAlign='center';mmc.textBaseline='middle';mmc.fillStyle='#000';mmc.fillText(ch,x+1,y+1);mmc.fillStyle=col;mmc.fillText(ch,x,y);};
- for(const it of Z.inter){if(it.used||it.hidden)continue;const X=ox+it.x*s,Y=oy+it.z*s;if(X<-5||Y<-5||X>205||Y>205)continue;
-  if(it.kind==='cage')ic(X,Y,'⛓','#9fe07a');else if(it.kind==='shrine'&&it.label==='Şeytan Sunağı')ic(X,Y,'⛧','#ff3a6a');else if(it.kind==='grave')ic(X,Y,'✝','#ffd060');else if(it.kind&&it.kind.startsWith('xs_'))ic(X,Y,'◆','#ffb060');}
- for(const e of Z.enemies){if(e.dead)continue;if(e.gob||e.champ){const X=ox+e.x*s,Y=oy+e.z*s;ic(X,Y,e.gob?'$':'☠',e.gob?'#ffd040':'#ff3a3a');}}}
+function mmX(ox,oy,s){
+ if(!Z)return;
+ for(const it of Z.inter){
+  if(it.used||it.hidden)continue;
+  const X=ox+it.x*s,Y=oy+it.z*s;if(X<-5||Y<-5||X>205||Y>205)continue;
+  if(it.kind==='cage')markCanvas16(mmc,'cave',X,Y,12,'#9fe07a');
+  else if(it.kind==='shrine'&&it.label==='Şeytan Sunağı')markCanvas16(mmc,'rune',X,Y,12,'#ff3a6a');
+  else if(it.kind==='grave')markCanvas16(mmc,'grave',X,Y,12,'#ffd060');
+  else if(it.kind?.startsWith('xs_'))markCanvas16(mmc,'cache',X,Y,11,'#ffb060');
+ }
+ for(const e of Z.enemies){
+  if(e.dead||(!e.gob&&!e.champ))continue;
+  const X=ox+e.x*s,Y=oy+e.z*s;if(X<-5||Y<-5||X>205||Y>205)continue;
+  markCanvas16(mmc,e.gob?'coin':'skull',X,Y,12,e.gob?'#ffd040':'#ff3a3a');
+ }
+}
 /* ---------- skill yuvası rün rozeti ---------- */
 {const _sb=skillBtnHTML;skillBtnHTML=function(i){let h=_sb(i);const k=P&&P.load&&P.load[i];if(k&&P.runes&&P.runes[k]>=0&&RUNES_OF(k))h+=`<b class="rbdg">${['I','II','III'][P.runes[k]]}</b>`;return h;};}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rune]'))setTimeout(()=>{try{refreshSkillBtns();}catch(x){}},30);});
-/* ---------- istasyonların üstünde süzülen simgeler ---------- */
-(function(){for(const it of TOWN.inter){if(!it.kind||!it.kind.startsWith('xs_'))continue;const L=TOWN.labels.find(l=>Math.abs(l.x-it.x)<.1&&Math.abs(l.z-it.z)<.1);if(L){if(L.el){L.el.remove();L.el=null;}const ic={xs_town:'⚒ ',xs_kuyu:'⛬ ',xs_board:'❡ ',xs_ward:'♛ ',xs_wheel:'☸ '}[it.kind]||'';L.t=ic+L.t;}}})();
 /* ---------- başarım ilerleme sayıları ---------- */
 const ACHP={k100:['kills',100],k1k:['kills',1e3],k10k:['kills',1e4],e50:['elites',50],e500:['elites',500],b5:['bosses',5],g1:['goblins',1],r3:['rescues',3],p3:['pacts',3],t5:['townUp',5],q10:['quests',10],c500:['casts',500]};
 {const _bh=XP.board.html;XP.board.html=function(){let h=_bh();if((PTAB||'q')!=='a')return h;for(const k in ACHP){const[st,n]=ACHP[k];const v=Math.min(n,P.stt[st]||0);const a=ACHS.find(x=>x[0]===k);if(!a||P.ach[k])continue;h=h.replace(`<small>${esc(a[2])}</small>`,`<small>${esc(a[2])}</small><em class="xap"><i style="width:${v/n*100}%"></i><u>${fmtN(v)}/${fmtN(n)}</u></em>`);}return h;};}

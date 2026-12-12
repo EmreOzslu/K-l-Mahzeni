@@ -49,7 +49,7 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 38 |
-| `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 16 |
+| `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 15 |
 | `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 40 |
 | `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 31 |
 | `17_gfx.js` | GRAFİK 5 + MEKANİK 5 | 14 |
@@ -214,7 +214,7 @@
 | `99zzzzzzz_dus35.js` | V1-06 · Düşman gövdeleri: kutu piyon yerine prosedürel anatomi | 15 |
 | `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 27 |
 | `99zzzzzzz_hud16.js` | V7-35: HUD16 yerleşim iticisi (hudLay16, inline translate) kaldırıldı; HUD tek sabit düzen. Aşağıda yalnız Hata 9 (odak işareti). | 1 |
-| `99zzzzzzz_mmic16.js` | MMIC16 · Minimapte NPC simgeleri (2026-12-03, Emre isteği) | 2 |
+| `99zzzzzzz_mmic16.js` | MMIC16 · Tek atlas: Hud, kasaba etiketleri ve mini haritada yazı tipinden bağımsız çizgi simgeleri. | 4 |
 | `99zzzzzzzz_en21.js` | EN21 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) | 4 |
 | `99zzzzzzzz_fx18.js` | Alfa 1.8 · (1) yerdeki ateşler: düz turuncu koniler → repo dokusu (fx_ember_0), toplamsal karışım | 4 |
 | `99zzzzzzzz_rot21.js` | ROT21 · Dokunmatikte (Android) karakterin hedefler arasında fırıl fırıl dönmesi | 1 |

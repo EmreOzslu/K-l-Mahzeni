@@ -27,7 +27,7 @@ function wellMark11(x,y){
   // Bilerek kısa: 75 px mini haritada da simgeye yapışmayan Cinzel etiketi.
   if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17;mmc.font='700 13px KMCinzel, Cinzel, serif';mmc.textAlign='center';mmc.textBaseline='middle';
    mmc.strokeStyle='#241a13';mmc.lineWidth=3.3;mmc.strokeText(label,x,ty);mmc.fillStyle=col;mmc.fillText(label,x,ty);}
- }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();mmc.fillStyle=col;mmc.font='bold 11px sans-serif';mmc.textAlign='center';mmc.fillText('⬇',X,Y+4);}
+ }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,'down',X,Y,11,col);}
  else{mmc.translate(100+(X-100)*84/d,100+(Y-100)*84/d);mmc.rotate(Math.atan2(Y-100,X-100));mmc.fillStyle=col;mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-5,-6);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();}
  mmc.restore();}catch(e){}return out;};}
 /* yeni oyuncuya kalede yön: ilk inişe kadar üst ipucu */

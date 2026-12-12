@@ -14629,21 +14629,21 @@ window.__x={enterKuyu,openX,EV,say,makeUnique,BFX,runeSet,achCheck,qEnsure,get Z
 /* ================= GÖRSEL CİLA + 10 YENİ ÖZELLİK ================= */
 PERSIST.push('grave','ftime','wheelDay','pet','dpsBest','qtrack');
 /* ---------- üst bilgi çipleri ---------- */
-const RULEIC=['☄','☾','☁','♨','♪'];
+const RULEIC=['fire','moon','cloud','fire','note'];
 let XH_T=0;
 function xhud(dt){XH_T-=dt;if(XH_T>0)return;XH_T=.2;let el=$('#xhud');if(!el){el=document.createElement('div');el.id='xhud';$('#hud').appendChild(el);}
  const c=[];if(inDungeon()){const a=Z.act;
-  if(Z.kuyu)c.push(`<span class="xc ku" title="${esc(Object.keys(Z.mods||{}).map(k=>modText(k,Z.mods[k])).join(' · '))}">⛬ Kuyu ${Z.kuyu}<small>${Object.keys(Z.mods||{}).length} kural</small></span>`);
+  if(Z.kuyu)c.push(`<span class="xc ku" title="${esc(Object.keys(Z.mods||{}).map(k=>modText(k,Z.mods[k])).join(' · '))}">${markSVG16('well')} Kuyu ${Z.kuyu}<small>${Object.keys(Z.mods||{}).length} kural</small></span>`);
   let extra='';if(a===2){const p=Math.min(1,RULE.still/2);extra=`<i class="xm" style="width:${p*100}%;background:${p>=1?'#7ae040':'#5a8a30'}"></i>`;}
   if(a===4){extra=RULE.bell>0?`<small style="color:#c070ff">ÇILGIN ${Math.ceil(RULE.bell)}</small>`:`<small>${Math.max(0,Math.ceil(15+RULE.bell))} sn</small>`;}
-  c.push(`<span class="xc r${a}" title="${esc(ACTRULE[a].d)}">${RULEIC[a]} ${ACTRULE[a].n}${extra}</span>`);
-  if(PACT&&PACT.z===Z)c.push(`<span class="xc pc" title="${esc(PACT.d)}">⛧ ${esc(PACT.n)}</span>`);
-  const b=Z.enemies.find(e=>e.boss&&!e.dead&&e.bm&&e.bm.pil&&e.shieldT>0);if(b){const al=b.bm.pil.filter(p=>!p.dead).length;c.push(`<span class="xc bs">◈ Sütunlar ${3-al}/3</span>`);}
-  const g=Z.enemies.find(e=>e.gob&&!e.dead);if(g)c.push(`<span class="xc gb">¤ Goblin ${Math.ceil(g.gob)} sn</span>`);
-  if(Z.clrN&&!Z.clrDone&&!Z.boss)c.push(`<span class="xc cl" title="Katın %90'ını temizle → ödül">⚑ Temizlik %${Math.floor(Z.clr*100)}<i class="xm" style="width:${Math.min(100,Z.clr/.9*100)}%"></i></span>`);
-  if(Z.ft!=null){const best=(P.ftime||{})[Z.kuyu?'k'+Z.kuyu:Z.floor];c.push(`<span class="xc ti">⏱ ${fmtT(Z.ft)}${best?`<small>en iyi ${fmtT(best)}</small>`:''}</span>`);}
-  if(DPS.v>1)c.push(`<span class="xc dp">⚔ ${fmtN(DPS.v)} DPS<small>rekor ${fmtN(P.dpsBest||0)}</small></span>`);}
- if(BONDN)c.push(`<span class="xc bd">❖ Bağ ×${BONDN}</span>`);
+  c.push(`<span class="xc r${a}" title="${esc(ACTRULE[a].d)}">${markSVG16(RULEIC[a])} ${ACTRULE[a].n}${extra}</span>`);
+  if(PACT&&PACT.z===Z)c.push(`<span class="xc pc" title="${esc(PACT.d)}">${markSVG16('rune')} ${esc(PACT.n)}</span>`);
+  const b=Z.enemies.find(e=>e.boss&&!e.dead&&e.bm&&e.bm.pil&&e.shieldT>0);if(b){const al=b.bm.pil.filter(p=>!p.dead).length;c.push(`<span class="xc bs">${markSVG16('cache')} Sütunlar ${3-al}/3</span>`);}
+  const g=Z.enemies.find(e=>e.gob&&!e.dead);if(g)c.push(`<span class="xc gb">${markSVG16('coin')} Goblin ${Math.ceil(g.gob)} sn</span>`);
+  if(Z.clrN&&!Z.clrDone&&!Z.boss)c.push(`<span class="xc cl" title="Katın %90'ını temizle → ödül">${markSVG16('banner')} Temizlik %${Math.floor(Z.clr*100)}<i class="xm" style="width:${Math.min(100,Z.clr/.9*100)}%"></i></span>`);
+  if(Z.ft!=null){const best=(P.ftime||{})[Z.kuyu?'k'+Z.kuyu:Z.floor];c.push(`<span class="xc ti">${markSVG16('clock')} ${fmtT(Z.ft)}${best?`<small>en iyi ${fmtT(best)}</small>`:''}</span>`);}
+  if(DPS.v>1)c.push(`<span class="xc dp">${markSVG16('sword')} ${fmtN(DPS.v)} DPS<small>rekor ${fmtN(P.dpsBest||0)}</small></span>`);}
+ if(BONDN)c.push(`<span class="xc bd">${markSVG16('rune')} Bağ ×${BONDN}</span>`);
  const h=c.join('');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;}
  qTracker();}
 function fmtT(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0');}
@@ -14653,15 +14653,25 @@ function qTracker(){let el=$('#xqt');X0();if(!el){el=document.createElement('div
  if(!P.qd){el.innerHTML='';return;}const show=P.qtrack!==false;const L=P.qd.L;const done=L.filter(q=>q.done).length;
  const h=`<b>Günlük ${done}/3 ${show?'▾':'▸'}</b>`+(show?L.map(q=>`<div class="${q.done?'ok':''}"><span>${esc(q.n.replace('{x}',q.x))}</span><i style="width:${Math.round(q.p/q.x*100)}%"></i><small>${q.done?'✔':q.p+'/'+q.x}</small></div>`).join(''):'');if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h;}}
 /* ---------- harita işaretleri ---------- */
-function mmX(ox,oy,s){if(!Z)return;const ic=(x,y,ch,col)=>{mmc.font='bold 11px sans-serif';mmc.textAlign='center';mmc.textBaseline='middle';mmc.fillStyle='#000';mmc.fillText(ch,x+1,y+1);mmc.fillStyle=col;mmc.fillText(ch,x,y);};
- for(const it of Z.inter){if(it.used||it.hidden)continue;const X=ox+it.x*s,Y=oy+it.z*s;if(X<-5||Y<-5||X>205||Y>205)continue;
-  if(it.kind==='cage')ic(X,Y,'⛓','#9fe07a');else if(it.kind==='shrine'&&it.label==='Şeytan Sunağı')ic(X,Y,'⛧','#ff3a6a');else if(it.kind==='grave')ic(X,Y,'✝','#ffd060');else if(it.kind&&it.kind.startsWith('xs_'))ic(X,Y,'◆','#ffb060');}
- for(const e of Z.enemies){if(e.dead)continue;if(e.gob||e.champ){const X=ox+e.x*s,Y=oy+e.z*s;ic(X,Y,e.gob?'$':'☠',e.gob?'#ffd040':'#ff3a3a');}}}
+function mmX(ox,oy,s){
+ if(!Z)return;
+ for(const it of Z.inter){
+  if(it.used||it.hidden)continue;
+  const X=ox+it.x*s,Y=oy+it.z*s;if(X<-5||Y<-5||X>205||Y>205)continue;
+  if(it.kind==='cage')markCanvas16(mmc,'cave',X,Y,12,'#9fe07a');
+  else if(it.kind==='shrine'&&it.label==='Şeytan Sunağı')markCanvas16(mmc,'rune',X,Y,12,'#ff3a6a');
+  else if(it.kind==='grave')markCanvas16(mmc,'grave',X,Y,12,'#ffd060');
+  else if(it.kind?.startsWith('xs_'))markCanvas16(mmc,'cache',X,Y,11,'#ffb060');
+ }
+ for(const e of Z.enemies){
+  if(e.dead||(!e.gob&&!e.champ))continue;
+  const X=ox+e.x*s,Y=oy+e.z*s;if(X<-5||Y<-5||X>205||Y>205)continue;
+  markCanvas16(mmc,e.gob?'coin':'skull',X,Y,12,e.gob?'#ffd040':'#ff3a3a');
+ }
+}
 /* ---------- skill yuvası rün rozeti ---------- */
 {const _sb=skillBtnHTML;skillBtnHTML=function(i){let h=_sb(i);const k=P&&P.load&&P.load[i];if(k&&P.runes&&P.runes[k]>=0&&RUNES_OF(k))h+=`<b class="rbdg">${['I','II','III'][P.runes[k]]}</b>`;return h;};}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rune]'))setTimeout(()=>{try{refreshSkillBtns();}catch(x){}},30);});
-/* ---------- istasyonların üstünde süzülen simgeler ---------- */
-(function(){for(const it of TOWN.inter){if(!it.kind||!it.kind.startsWith('xs_'))continue;const L=TOWN.labels.find(l=>Math.abs(l.x-it.x)<.1&&Math.abs(l.z-it.z)<.1);if(L){if(L.el){L.el.remove();L.el=null;}const ic={xs_town:'⚒ ',xs_kuyu:'⛬ ',xs_board:'❡ ',xs_ward:'♛ ',xs_wheel:'☸ '}[it.kind]||'';L.t=ic+L.t;}}})();
 /* ---------- başarım ilerleme sayıları ---------- */
 const ACHP={k100:['kills',100],k1k:['kills',1e3],k10k:['kills',1e4],e50:['elites',50],e500:['elites',500],b5:['bosses',5],g1:['goblins',1],r3:['rescues',3],p3:['pacts',3],t5:['townUp',5],q10:['quests',10],c500:['casts',500]};
 {const _bh=XP.board.html;XP.board.html=function(){let h=_bh();if((PTAB||'q')!=='a')return h;for(const k in ACHP){const[st,n]=ACHP[k];const v=Math.min(n,P.stt[st]||0);const a=ACHS.find(x=>x[0]===k);if(!a||P.ach[k])continue;h=h.replace(`<small>${esc(a[2])}</small>`,`<small>${esc(a[2])}</small><em class="xap"><i style="width:${v/n*100}%"></i><u>${fmtN(v)}/${fmtN(n)}</u></em>`);}return h;};}
@@ -20615,7 +20625,7 @@ function wellMark11(x,y){
   // Bilerek kısa: 75 px mini haritada da simgeye yapışmayan Cinzel etiketi.
   if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17;mmc.font='700 13px KMCinzel, Cinzel, serif';mmc.textAlign='center';mmc.textBaseline='middle';
    mmc.strokeStyle='#241a13';mmc.lineWidth=3.3;mmc.strokeText(label,x,ty);mmc.fillStyle=col;mmc.fillText(label,x,ty);}
- }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();mmc.fillStyle=col;mmc.font='bold 11px sans-serif';mmc.textAlign='center';mmc.fillText('⬇',X,Y+4);}
+ }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,'down',X,Y,11,col);}
  else{mmc.translate(100+(X-100)*84/d,100+(Y-100)*84/d);mmc.rotate(Math.atan2(Y-100,X-100));mmc.fillStyle=col;mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-5,-6);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();}
  mmc.restore();}catch(e){}return out;};}
 /* yeni oyuncuya kalede yön: ilk inişe kadar üst ipucu */
@@ -22515,8 +22525,19 @@ function dismiss14(o){return[...o.querySelectorAll('button')].find(x=>/^(Kapat|V
   o.onclick=e=>{if(e.target===o&&performance.now()-(o._t14||0)>400){const d=dismiss14(o);if(d)d.click();}};}}catch(e){}return o;};}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=document.getElementById('rcO');if(!o||o.classList.contains('hide'))return;const d=dismiss14(o);if(d){e.stopImmediatePropagation();e.preventDefault();d.click();}},true);
 /* ---- E9 · kale etiketleri: yakında (7 birim) tam ad, uzakta yalnız ikon ---- */
-function ic14(t){const s=String(t||'');const m=/^(\p{Extended_Pictographic})/u.exec(s);if(m)return m[1];return /Demirci/.test(s)?'⚒':/Simyac/.test(s)?'⚗':/Sandık/.test(s)?'▣':/Geçit|Işınlan/.test(s)?'✦':/Kumar/.test(s)?'⚄':/Okült/.test(s)?'◉':/Seyis|Ahır/.test(s)?'♞':/Kademe/.test(s)?'☠':/Harita/.test(s)?'⌖':'•';}
-{const _ul=updateLabels;updateLabels=function(){const r=_ul.apply(this,arguments);try{if(!Z||Z!==TOWN||!Z.labels||typeof P==='undefined'||!P)return r;for(const L of Z.labels){const el=L.el;if(!el||el.style.display==='none')continue;if(el._full==null)el._full=el.innerHTML;const far=dist(L.x,L.z,P.x,P.z)>7;if(far!==!!el._far){el._far=far;el.innerHTML=far?'<span style="font-size:14px">'+esc(ic14(L.t))+'</span>':el._full;}}}catch(e){}return r;};}
+{const _ul=updateLabels;updateLabels=function(){
+ const r=_ul.apply(this,arguments);try{
+  if(!Z||!Z.labels||!P)return r;
+  for(const L of Z.labels){
+   const el=L.el;if(!el||el.style.display==='none')continue;
+   const m=markLabel16(L),far=Z===TOWN&&dist(L.x,L.z,P.x,P.z)>7;
+   if(el._mark14===m&&el._far===far)continue;
+   el._mark14=m;el._far=far;
+   if(far){el.innerHTML='<span style="font-size:14px">'+markSVG16(m.key||'person')+'</span>';el.setAttribute('aria-label',m.name);}
+   else{el.removeAttribute('aria-label');el.innerHTML=(m.key&&m.name!==m.raw?markSVG16(m.key)+' ':'')+esc(m.name)+(L.sub?'<br><span style="font-size:10px;color:#a19380">'+esc(L.sub)+'</span>':'');}
+  }
+ }catch(e){}return r;
+};}
 /* ---- P11 · açılış pencereleri kuyruğu: başka bir panel/pencere açıkken günlük mühür ve sezon girişi bekler (61_v15, 50_season bu kontrolü çağırır) ---- */
 function busy14(){try{if(typeof PANEL!=='undefined'&&PANEL)return true;if(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)return true;const v=id=>{const e=document.getElementById(id);return !!e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';};return v('rcO')||v('boonO')||v('deadO')||v('w4intro')||v('atl7')||v('dly5')||v('s1intro')||v('kmnew');}catch(e){return false;}}
 
@@ -24402,36 +24423,85 @@ document.addEventListener('pointerup',ev=>{try{
   setTimeout(()=>{try{if(b.isConnected){if(PFE!==b)mark(b);return}if(S&&typeof pfFind16==='function'){const c=pfFind16(S);if(c&&c!==PFE)mark(c)}}catch(e){}},60);
 }catch(e){}},true);
 
-/* ========== MMIC16 · Minimapte NPC simgeleri (2026-12-03, Emre isteği) ==========
-   Kasabada NPC/istasyon etiketleri uzaklaşınca tek simgeye iniyor (99zzzz_set14 `ic14`). Minimapte ise hepsi
-   aynı sarı elmastı; ne oldukları anlaşılmıyordu. Artık minimapte de AYNI simge, aynı görünümle (koyu zemin,
-   altın çerçeve, 44_icons SVG glifi) çizilir.
-   60 FPS: drawMap saniyede 5 kez çalışır (online 12). Her glif bir kez SVG'den küçük bir tuvale işlenir ve
-   önbelleğe alınır; sonra yalnız drawImage. Kare başına iş yok, yeni nesne yok. */
-const MMIC16={c:{},R:10,ink:'#f3d9a8',bg:'rgba(20,14,8,.88)',rim:'#8a6a3a'};
-// Glif → önbellekli küçük tuval (disk + çerçeve + simge). SVG yüklenene kadar metin glifiyle çizilir.
-function mmIco16(ch){let o=MMIC16.c[ch];if(o)return o.cv;
-  const R=MMIC16.R,S=R*2+2,cv=document.createElement('canvas');cv.width=cv.height=S*2;   // 2× çözünürlük: retina'da keskin
-  o=MMIC16.c[ch]={cv,ok:false};
-  const paint=img=>{const g=cv.getContext('2d');g.clearRect(0,0,S*2,S*2);g.save();g.scale(2,2);
-    g.beginPath();g.arc(S/2,S/2,R,0,7);g.fillStyle=MMIC16.bg;g.fill();g.lineWidth=1.4;g.strokeStyle=MMIC16.rim;g.stroke();
-    if(img){const k=R*1.3;g.drawImage(img,S/2-k/2,S/2-k/2,k,k)}
-    else{g.fillStyle=MMIC16.ink;g.font=`${Math.round(R*1.15)}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(ch,S/2,S/2+.5)}
-    g.restore()};
-  paint(null);
-  // Uzak etiketteki ile aynı SVG (44_icons): yalnız eşlemesi olan glifler; yoksa metin glifi kalır (DOM'da da öyle).
-  try{if(typeof KGMAP!=='undefined'&&KGMAP[ch]&&typeof kgSvg==='function'){
-    const svg=kgSvg(ch).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" ').replace(/currentColor/g,MMIC16.ink);
-    const img=new Image();img.onload=()=>{paint(img);o.ok=true};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}}catch(e){}
-  return cv}
+/* MMIC16 · Tek atlas: Hud, kasaba etiketleri ve mini haritada yazı tipinden bağımsız çizgi simgeleri. */
+const MARK16={
+ hammer:'M4 19l8-8m-3-5 6-3 5 5-3 6z',
+ flask:'M9 3h6m-5 0v6L5 18q-1 2 2 2h10q3 0 2-2l-5-9V3M8 15h8',
+ chest:'M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8H4zm0 2h16m-10 0v3h4v-3',
+ gate:'M4 21h16M7 21V8a5 5 0 0 1 10 0v13m-7-7 2 2 2-2m-2 2v-5',
+ dice:'M6 4h12l2 2v12l-2 2H6l-2-2V6zm3 5h.01m3 3h.01m3 3h.01',
+ rune:'M12 2 21 12 12 22 3 12zM12 6v12m0-10 4 3-4 3',
+ horse:'M5 20h14m-12-2 2-4-3-3 3-4 2-4 2 3 3 1 3 4-2 2-4-2 1 7',
+ skull:'M7 16v-2a7 7 0 1 1 10 0v2l-2 1v3H9v-3zm3 1v3m4-3v3M9 10h.01m6 0h.01',
+ map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14',
+ cup:'M4 7h12v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zm12 2h2a2 2 0 1 1 0 4h-2M3 22h15',
+ scales:'M12 4v16m-7 0h14M4 8h16M7 8l-4 6h8zm10 0-4 6h8z',
+ sword:'M5 19l12-12m-9 8 4 4m-2-7 7-8 5-1-1 5-8 7M4 20l-1 1',
+ board:'M5 4h14v16H5zm4 4h6M9 12h6m-6 4h4',
+ well:'M5 6h14M7 6v13m10-13v13M5 19h14M12 6v8m-2 0h4v3h-4z',
+ wheel:'M21 12a9 9 0 1 0-18 0 9 9 0 0 0 18 0zM12 3v18M3 12h18',
+ cave:'M5 20V8l3-4h8l3 4v12zm4 0V8m6 12V8m-10 4h14',
+ grave:'M12 4v15m-5-10h10M7 20h10',
+ cache:'M12 3 21 12 12 21 3 12zM8 12h8m-4-4v8',
+ coin:'M20 12a8 8 0 1 0-16 0 8 8 0 0 0 16 0zM15 9H9v6h6',
+ down:'M12 4v15m-5-5 5 5 5-5',
+ fire:'M12 21q-7-1-6-8 1 2 3 2-2-5 5-11 0 6 3 9 3 6-5 8z',
+ moon:'M16 4a8.5 8.5 0 1 0 4 12 8 8 0 0 1-4-12z',
+ cloud:'M6 17a4 4 0 0 1-1-8 6 6 0 0 1 11 0 4 4 0 1 1 2 8z',
+ note:'M8 18V6l10-2v12M8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm10-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
+ banner:'M5 21V4h14l-3 4 3 4H5',
+ clock:'M20 12a8 8 0 1 0-16 0 8 8 0 0 0 16 0zM12 7v5l3 2',
+ person:'M16 8a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM5 20v-2c0-5 14-5 14 0v2',
+ warn:'M12 4 21 20H3zm0 6v4m0 3h.01'
+};
+const MARKLABEL16=[
+ ['hammer',/Demirci|Demirhane|Döküm|Smith|Forge|Foundry/i],['flask',/Simyac|Simya|Alchem/i],
+ ['chest',/Sandık|Stash/i],['gate',/Geçit|Işınlan|Waypoint|Gate Stone/i],
+ ['dice',/Kumar|Gambler/i],['rune',/Okült|Occult|Mühürhane|Sealhouse|Rün Sunağı/i],
+ ['horse',/Seyis|Ahır|Stable/i],['skull',/Kademe|World Tier|Singvar|Bekçisi Hask|Bölüm Muhafızı/i],
+ ['map',/Harita|Atlas|Cartogra/i],['cup',/Taverna|Hancı|Inn|Tavern|Brann/i],
+ ['scales',/Çarşı|Bazaar/i],['sword',/Talim|Barracks|Training/i],['board',/Pano|Board/i],
+ ['well',/Kuyu|Well/i],['wheel',/Çark|Wheel/i],['warn',/Boss Mahzeni|Boss Chamber/i],
+ ['grave',/Mezarın|Your Grave/i],['fire',/Güvenli Köşe|Safe Corner/i],
+];
+const markPrefix16=/^(?:[\p{Extended_Pictographic}♁ᚱ≈⌖❡☸♛⛬]+\uFE0F?\s*)/u;
+function markLabel16(L){
+ const raw=String(L.t||'');
+ if(L._mark16?.raw===raw)return L._mark16;
+ const name=raw.replace(markPrefix16,'').trimStart();
+ const key=MARKLABEL16.find(row=>row[1].test(name))?.[0]||(raw!==name?'person':null);
+ return L._mark16={raw,name,key};
+}
+function markSVG16(key){
+ const d=MARK16[key];return d?'<svg class="kg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="'+d+'" style="fill:none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>':'';
+}
+const MARKPATH16=Object.create(null);
+function markCanvas16(g,key,x,y,size,ink){
+ g.save();g.translate(x-size*.5,y-size*.5);g.scale(size/24,size/24);
+ g.lineJoin='round';g.lineCap='round';g.strokeStyle='#16100c';g.lineWidth=4.1;
+ const d=MARK16[key],p=d&&typeof Path2D==='function'&&(MARKPATH16[key]||(MARKPATH16[key]=new Path2D(d)));
+ if(p)g.stroke(p);else{g.beginPath();g.moveTo(12,4);g.lineTo(20,12);g.lineTo(12,20);g.lineTo(4,12);g.closePath();g.stroke();}
+ g.strokeStyle=ink;g.lineWidth=2.15;if(p)g.stroke(p);else g.stroke();g.restore();
+}
+const MMIC16={c:Object.create(null),R:10,ink:'#f3d9a8',bg:'rgba(20,14,8,.88)',rim:'#8a6a3a'};
+function mmIco16(key){
+ let cv=MMIC16.c[key];if(cv)return cv;
+ const R=MMIC16.R,S=R*2+2;cv=document.createElement('canvas');cv.width=cv.height=S*2;
+ const g=cv.getContext('2d');g.scale(2,2);g.beginPath();g.arc(S/2,S/2,R,0,Math.PI*2);
+ g.fillStyle=MMIC16.bg;g.fill();g.lineWidth=1.4;g.strokeStyle=MMIC16.rim;g.stroke();
+ markCanvas16(g,key,S/2,S/2,16,MMIC16.ink);
+ return MMIC16.c[key]=cv;
+}
 {const _dm=drawMap;drawMap=function(){const r=_dm.apply(this,arguments);
-  try{if(!Z||typeof TOWN==='undefined'||Z!==TOWN||!Z.labels||!P||typeof ic14!=='function')return r;
-    const s=Math.min(200/30,4.2)*(cam.zoom>1.1?.8:1),R=MMIC16.R,S=R*2+2;
-    for(const L of Z.labels){const X=100+(L.x-P.x)*s,Y=100+(L.z-P.z)*s,dx=X-100,dy=Y-100,d2=dx*dx+dy*dy;
-      if(d2>88*88||d2<9*9)continue;   // harita çemberi dışı ve oyuncu okunun üstü atlanır
-      const ch=ic14(L.t);if(!ch||ch==='•')continue;
-      mmc.drawImage(mmIco16(ch),X-S/2,Y-S/2,S,S)}
-  }catch(e){}return r}}
+ try{if(!Z||Z!==TOWN||!Z.labels||!P)return r;
+  const s=Math.min(200/30,4.2)*(cam.zoom>1.1?.8:1),S=MMIC16.R*2+2;
+  for(const L of Z.labels){
+   const dx=(L.x-P.x)*s,dy=(L.z-P.z)*s,d2=dx*dx+dy*dy;
+   if(d2>88*88||d2<9*9)continue;
+   const key=markLabel16(L).key;if(!key)continue;
+   mmc.drawImage(mmIco16(key),100+dx-S/2,100+dy-S/2,S,S);
+  }
+ }catch(e){}return r;};}
 
 /* ================= EN21 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) ================= */
 Object.assign(EN12D.ui,{

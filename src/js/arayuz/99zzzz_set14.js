@@ -21,7 +21,18 @@ function dismiss14(o){return[...o.querySelectorAll('button')].find(x=>/^(Kapat|V
   o.onclick=e=>{if(e.target===o&&performance.now()-(o._t14||0)>400){const d=dismiss14(o);if(d)d.click();}};}}catch(e){}return o;};}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=document.getElementById('rcO');if(!o||o.classList.contains('hide'))return;const d=dismiss14(o);if(d){e.stopImmediatePropagation();e.preventDefault();d.click();}},true);
 /* ---- E9 · kale etiketleri: yakında (7 birim) tam ad, uzakta yalnız ikon ---- */
-function ic14(t){const s=String(t||'');const m=/^(\p{Extended_Pictographic})/u.exec(s);if(m)return m[1];return /Demirci/.test(s)?'⚒':/Simyac/.test(s)?'⚗':/Sandık/.test(s)?'▣':/Geçit|Işınlan/.test(s)?'✦':/Kumar/.test(s)?'⚄':/Okült/.test(s)?'◉':/Seyis|Ahır/.test(s)?'♞':/Kademe/.test(s)?'☠':/Harita/.test(s)?'⌖':'•';}
-{const _ul=updateLabels;updateLabels=function(){const r=_ul.apply(this,arguments);try{if(!Z||Z!==TOWN||!Z.labels||typeof P==='undefined'||!P)return r;for(const L of Z.labels){const el=L.el;if(!el||el.style.display==='none')continue;if(el._full==null)el._full=el.innerHTML;const far=dist(L.x,L.z,P.x,P.z)>7;if(far!==!!el._far){el._far=far;el.innerHTML=far?'<span style="font-size:14px">'+esc(ic14(L.t))+'</span>':el._full;}}}catch(e){}return r;};}
+{const _ul=updateLabels;updateLabels=function(){
+ const r=_ul.apply(this,arguments);try{
+  if(!Z||!Z.labels||!P)return r;
+  for(const L of Z.labels){
+   const el=L.el;if(!el||el.style.display==='none')continue;
+   const m=markLabel16(L),far=Z===TOWN&&dist(L.x,L.z,P.x,P.z)>7;
+   if(el._mark14===m&&el._far===far)continue;
+   el._mark14=m;el._far=far;
+   if(far){el.innerHTML='<span style="font-size:14px">'+markSVG16(m.key||'person')+'</span>';el.setAttribute('aria-label',m.name);}
+   else{el.removeAttribute('aria-label');el.innerHTML=(m.key&&m.name!==m.raw?markSVG16(m.key)+' ':'')+esc(m.name)+(L.sub?'<br><span style="font-size:10px;color:#a19380">'+esc(L.sub)+'</span>':'');}
+  }
+ }catch(e){}return r;
+};}
 /* ---- P11 · açılış pencereleri kuyruğu: başka bir panel/pencere açıkken günlük mühür ve sezon girişi bekler (61_v15, 50_season bu kontrolü çağırır) ---- */
 function busy14(){try{if(typeof PANEL!=='undefined'&&PANEL)return true;if(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)return true;const v=id=>{const e=document.getElementById(id);return !!e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';};return v('rcO')||v('boonO')||v('deadO')||v('w4intro')||v('atl7')||v('dly5')||v('s1intro')||v('kmnew');}catch(e){return false;}}
