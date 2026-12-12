@@ -403,3 +403,4 @@
 | `x/196_agir_arbalet.js` | 196 · Ağır Arbalet: yıpranmış ahşap ve kesik köşeli demir bir lonca arması. | 4 |
 | `x/197_kiyamet_disi.js` | 197 · Kıyamet Dişi. Dumanlı camda iki fay, arada asılı ayaz mührü. | 4 |
 | `x/198_falanks_kargisi.js` | 198 · Falanks Kargısı. Kat kat tunç tören arması, iki kül kurdelesi; | 4 |
+| `x/199_hilal_bicaklari.js` | 199 · Hilal Bıçakları: isli talim ayları, çentikli kalay ve hardal sargı. | 3 |
