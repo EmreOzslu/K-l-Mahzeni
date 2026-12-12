@@ -68,7 +68,8 @@ function combat15(r,dt){const st=r.g15||(r.g15={w:0,cb:0,last:-1e9,scan:0,act:0,
    dirQ15(two?G.rel.two:G.rel.one,G.q2);if(chainQ15(r,W.parent,G.q)){G.q.invert().multiply(G.q2);W.quaternion.slerp(G.q,wR);}}
   const wO=big?clamp(st.act-st.str,0,1):st.act;
   if(two&&wO>.02){/* saldırıda sol el sapı bırakmaz: sapın üstündeki noktayı göğüs uzayında bul, IK ile götür */
-   r.root.updateMatrixWorld(true);const gp=G.gp.set(0,0,m==='spear'?.34:-.16);W.localToWorld(gp);r.chest.worldToLocal(gp);
+   /* W ile göğüs aynı ata zincirinde; tüm iskeleti yeniden dolaşma. */
+   W.updateWorldMatrix(true,false);const gp=G.gp.set(0,0,m==='spear'?.34:-.16);W.localToWorld(gp);r.chest.worldToLocal(gp);
    const a0=r.armL.rotation.x,a1=r.armL.rotation.y,a2=r.armL.rotation.z,e0=r.elbowL.rotation.x,w=wO;
    ik10(r,r.armL,r.elbowL,[gp.x,gp.y,gp.z]);const q=(a,b)=>a+(b-a)*w;
    r.armL.rotation.set(q(a0,r.armL.rotation.x),q(a1,r.armL.rotation.y),q(a2,r.armL.rotation.z));r.elbowL.rotation.x=q(e0,r.elbowL.rotation.x);}

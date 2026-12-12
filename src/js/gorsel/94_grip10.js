@@ -8,7 +8,7 @@ function ik10(r,arm,elb,T){if(!T||!arm||!elb)return;const sx=arm.position.x,sy=a
  const beta=Math.atan2(f,Math.max(.001,Math.hypot(d,0)))+(d<0?0:0);const phi=Math.atan2(f,d)-al;arm.rotation.set(-phi,0,Math.asin(clamp(lx/D,-.9,.9)));elb.rotation.set(-(Math.PI-eps),0,0);}
 /* silahın dünya yönünü göğse kilitle: kol nasıl dönerse dönsün arbalet yatay/ileri, yay dik kalır */
 const GQ10={c:new THREE.Quaternion(),p:new THREE.Quaternion(),w0:new THREE.Quaternion(),e:new THREE.Euler()};
-function gripLock10(r,W){if(!W.parent)return;r.root.updateMatrixWorld(true);r.chest.getWorldQuaternion(GQ10.c);W.parent.getWorldQuaternion(GQ10.p);
+function gripLock10(r,W){if(!W.parent)return;/* r147 getWorldQuaternion iki üst zinciri zaten günceller. */r.chest.getWorldQuaternion(GQ10.c);W.parent.getWorldQuaternion(GQ10.p);
  GQ10.w0.setFromEuler(GQ10.e.set(W.userData.rx10||0,0,0));W.quaternion.copy(GQ10.p.invert().multiply(GQ10.c).multiply(GQ10.w0));}
 function shootAct10(a){return a==='shoot'||a==='xfire'||/^k_[ab]_/.test(a||'');}
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);if(!r||!r.knee10||!r.weapon||!r.wm10)return;try{
