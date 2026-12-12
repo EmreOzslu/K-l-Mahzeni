@@ -1,11 +1,20 @@
 /* GEMI-ACILIS: yeni karakterde 8 sn öneri → ambar → güverte → Kül Limanı. */
 const SHIP176={active:null,pass:false};
+// 112 seconds of narrative after the eight-second player advice card.
 const SHIP_LINES176=[
- {beat:'hold',duration:2.8,tr:'',en:''},
- {beat:'call',duration:4.8,tr:'Uyandın mı? Haydi, güverteye gel. Limana yaklaşıyoruz.',en:'You awake? Come up on deck. We’re nearing port.',voice:'call'},
- {beat:'deck',duration:7.1,key:'s1',tr:'Kül Denizi’nin öbür yakasında bir söylenti dolaşıyor… limandan limana, meyhaneden meyhaneye.',en:'A rumour is travelling the far side of the Ash Sea, from harbour to harbour, from tavern to tavern.'},
- {beat:'deck',duration:8.7,key:'s2',tr:'Kül Kalesi’nin ortasında dibi olmayan bir kuyu açılmış, diyorlar. İnenler ya zengin dönüyor… ya hiç dönmüyor.',en:'They say a bottomless well has opened in Ash Fortress. Those who go down either come back rich… or don’t come back at all.'},
- {beat:'harbor',duration:4.4,key:'s3',tr:'Sen de duydun. Ve sen de geldin.',en:'You heard it too. And here you are.'}
+ {beat:'hold',shot:'wake',duration:5,tr:'',en:''},
+ {beat:'call',shot:'thyra',duration:7,tr:'Uyandın mı? Haydi, güverteye gel. Limanın feneri görünmek üzere.',en:'You awake? Come up on deck. We should see the harbour light any moment.',voice:'call'},
+ {beat:'call',shot:'rise',duration:6,tr:'',en:''},
+ {beat:'deck',shot:'crossing',duration:9,key:'s1',tr:'Kül Denizi’nin öbür yakasında bir söylenti dolaşıyor… limandan limana, meyhaneden meyhaneye.',en:'A rumour is travelling the far side of the Ash Sea, from harbour to harbour, from tavern to tavern.'},
+ {beat:'deck',shot:'sea',duration:10,tr:'Şu suya bak. Daha dün açıktı. Rüzgâr kıyıdan döndüğünde yağmurun içine kül karışıyor. Bu, karaya yaklaştığımızın ilk işareti.',en:'Look at the water. It was clear yesterday. When the wind blows off the shore, ash gets into the rain. It’s the first sign we’re nearing land.'},
+ {beat:'deck',shot:'thyra',duration:10,key:'s2',tr:'Kül Kalesi’nin ortasında dibi olmayan bir kuyu açılmış, diyorlar. İnenler ya zengin dönüyor… ya hiç dönmüyor.',en:'They say a bottomless well has opened in Ash Fortress. Those who go down either come back rich… or don’t come back at all.'},
+ {beat:'deck',shot:'hero',duration:10,tr:'Ağabeyim de zengin döneceğini söyledi. Üç gün sonra kalkanını getirdiler. Adamlar kalkanı kimin taşıdığını hatırlamıyordu.',en:'My brother said he’d come back rich. Three days later they brought me his shield. The men couldn’t remember who carried it back.'},
+ {beat:'deck',shot:'sea',duration:10,tr:'Onun ardından inmeyi düşündüm. Sonra fark ettim: limanda kuyudan çıkana su uzatacak kimse kalmamıştı. Ben burada kalıyorum.',en:'I thought about going down after him. Then I realised there was no one left at the harbour to give the survivors water. So I stay.'},
+ {beat:'deck',shot:'thyra',duration:10,tr:'Daha önce beni görmediysen adım Thyra. Bu limanda sana kaleye çıkan yolu söylerim. Kalmak mı, inmek mi, ona ben karar vermem.',en:'If we’ve never met, I’m Thyra. I can show you the road to the fortress. Whether you stay or go down is not for me to decide.'},
+ {beat:'harbor',shot:'lighthouse',duration:9,title:'harbor',tr:'Bak, iki kere parladı. Fenerci bizi gördü. Birazdan bordayı yana verince halatları boş bırak; tayfa işini bilir.',en:'Look, two flashes. The keeper saw us. When we come alongside, leave the ropes to the crew. They know what they’re doing.'},
+ {beat:'harbor',shot:'mooring',duration:10,tr:'Rıhtımdan yukarı çıkınca dövülen demiri duyarsın. Ozan’a uğra. Kuyunun önce neyi aldığını ona sor, ne verdiğini değil.',en:'Follow the sound of ringing iron up from the quay. Find Ozan. Ask him what the well took first, not what it gave.'},
+ {beat:'harbor',shot:'hero',duration:9,tr:'Yanına bir iksir al. İnen herkes aşağıda bir ses duyduğunu söyler. Sen adını duysan bile cevap vermek zorunda değilsin.',en:'Take a flask with you. Everyone who goes down says they heard a voice. Even if you hear your own name, you don’t have to answer.'},
+ {beat:'harbor',shot:'arrival',duration:7,key:'s3',tr:'Sen de duydun. Ve sen de geldin.',en:'You heard it too. And here you are.'}
 ];
 function lang176(tr,en){return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}
 function sound176(ctx,url){return fetch(url).then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer();}).then(b=>ctx.decodeAudioData(b)).catch(()=>null);}
@@ -48,7 +57,11 @@ function mouth176(a,t,line){
  }
  const words=line.key&&typeof TVW41!=='undefined'?TVW41[line.key]:null;
  if(words){let w=null;for(let i=0;i<words.length&&words[i][1]<=t;i++)w=words[i];if(!w||t-w[1]>Math.min(.55,w[0].length*.055+.12))return 0;}
- else if(t>.15&&t<line.duration-.6&&line.voice)return Math.max(0,.26+.31*Math.sin(t*18));
+ else if(t>.15&&t<line.duration-.6&&line.tr){
+  // Unvoiced script: rhythmic mouth and breath cues without pretending there is speech audio.
+  const syllable=.5+.5*Math.sin(t*13.1),breath=.5+.5*Math.cos(t*2.35);
+  return Math.max(0,.12+.53*syllable*breath);
+ }
  else return 0;
  return Math.max(0,.24+.29*Math.sin(t*20));
 }
@@ -76,26 +89,43 @@ function shipShow176(player,resume){
  const button=n.querySelector('button');button.onclick=shipFinish176;button.focus({preventScroll:true});
  n.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();button.focus();}});
  prepare176(a);
- if(typeof shipScene175==='function'){try{a.stage=shipScene175({renderer,heroClass:player.cls,reducedMotion:a.reduced});}catch(e){n.classList.add('noStage176');console.warn('gemi176 sahne',e);}}
- else n.classList.add('noStage176');
+ if(typeof shipScene175==='function'){try{
+  a.stage=shipScene175({renderer,heroClass:player.cls,player:P,reducedMotion:a.reduced});
+  if(a.stage.ready){
+   a.loading=true;a.loadingAt=performance.now();
+   a.stage.ready.then(r=>{a.loading=false;a.castFailed=!r||!r.hero||!r.thyra;},()=>{a.loading=false;a.castFailed=true;});
+  }
+ }catch(e){a.castFailed=true;n.classList.add('noStage176');console.warn('gemi176 sahne',e);}}
+ else{a.castFailed=true;n.classList.add('noStage176');}
 }
 function shipRender176(a){
  const now=performance.now();a.t+=document.hidden?0:Math.min(.125,(now-a.prev)/1000);a.prev=now;
- if(a.t<7.55)return;
+ if(a.t>=8&&a.loading&&now-a.loadingAt>23000){a.loading=false;a.castFailed=true;}
+ if(a.t>=8&&(a.loading||a.castFailed)){
+  a.t=8;
+  if(!a.ui.dataset.waiting||a.castFailed&&!a.ui.dataset.unavailable){
+   a.ui.dataset.waiting='1';
+   const advice=a.ui.querySelector('.shipAdvice176 h2');
+   if(a.castFailed){a.ui.dataset.unavailable='1';advice.textContent=lang176('Sahne yüklenemedi','The scene could not load');a.ui.querySelector('button').textContent=lang176('Oyuna devam et','Continue to game');}
+   else advice.textContent=lang176('Gemi ve karakterler yükleniyor…','Loading ship and characters…');
+  }
+  return;
+ }
+ if(a.t<7.55||a.loading||a.castFailed)return;
  const index=a.t<8?0:(()=>{let duration=0;for(let i=0;i<SHIP_LINES176.length;i++){duration+=SHIP_LINES176[i].duration;if(a.t-8<duration)return i;}return SHIP_LINES176.length;})();
  if(index>=SHIP_LINES176.length){shipFinish176();return;}
  const line=SHIP_LINES176[index];
  if(a.t>=8&&a.i!==index){
   a.i=index;a.start=8+SHIP_LINES176.slice(0,index).reduce((n,b)=>n+b.duration,0);
-  a.ui.classList.add('scene176');a.ui.dataset.beat=line.beat;
+  a.ui.classList.add('scene176');a.ui.dataset.beat=line.beat;a.ui.dataset.shot=line.shot;
   a.caption.hidden=!line.tr;a.caption.querySelector('p').textContent=lang176(line.tr,line.en);
-  a.title.textContent=index===0?lang176('KÜL DENİZİ','THE ASH SEA'):index===4?lang176('KÜL LİMANI','ASH HARBOUR'):'';
+  a.title.textContent=index===0?lang176('KÜL DENİZİ','THE ASH SEA'):line.title==='harbor'?lang176('KÜL LİMANI','ASH HARBOUR'):'';
   line176(a,line);
  }
  const elapsed=Math.max(0,a.t-a.start),mouth=a.i>=0?mouth176(a,elapsed,line):0;
  a.mouth+=(mouth-a.mouth)*.33;
- if(a.stage)try{a.stage.render({time:Math.max(0,a.t-8),beat:line.beat,elapsed,phase:Math.min(1,elapsed/line.duration),speaking:a.mouth>.04,mouth:a.mouth});}
- catch(e){console.warn('gemi176 çizim',e);try{a.stage.dispose();}catch(_){}a.stage=null;a.ui.classList.add('noStage176');}
+ if(a.stage)try{a.stage.render({time:Math.max(0,a.t-8),beat:line.beat,shot:line.shot,index,elapsed,phase:Math.min(1,elapsed/line.duration),speaking:a.mouth>.04,mouth:a.mouth});}
+ catch(e){console.warn('gemi176 çizim',e);try{a.stage.dispose();}catch(_){}a.stage=null;a.castFailed=true;a.ui.classList.remove('scene176');a.ui.classList.add('noStage176');a.caption.hidden=true;}
 }
 {const _start=startGame;startGame=function(p,fresh){
  if(!fresh||!p||SHIP176.pass||typeof MODE==='undefined'||MODE!=='create')return _start.apply(this,arguments);

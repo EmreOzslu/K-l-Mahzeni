@@ -20,6 +20,7 @@ Yazı tipi:
 ## Eşleme (tools/lisans.py)
 - `intro/class-*.webp` · Proje için özgün, yapay zekâ destekli 2D sınıf resimleri
 - `intro/sea-rain-loop.mp3` · Proje içi prosedürel yağmur ve deniz; dış örnek yok
+- `intro/ship2-*.webp` · Kül Denizi için özgün, yapay zekâ destekli çevre resimleri
 Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir; yeni varlık eklerken buraya satır ekle.
 - `*.glb` · Poly Haven, CC0
 - `kk/*.glb` · KayKit Dungeon Remastered (Kay Lousberg), CC0
@@ -71,3 +72,5 @@ Hareket Atölyesi (assets/hareket/*.json): Kafes Yemini sınıf paketinde mevcut
 - `intro/sea-rain-loop.mp3`: özgün prosedürel yağmur/deniz döngüsü, dışarıdan alınan ses örneği içermez.
 - Thyra'nın mevcut Türkçe replikleri oyunun önceki ElevenLabs/TVO41 kayıtlarından alınır. Yeni çağrı altyazılıdır; cihazda yerel Türkçe ses varsa cihazın ses motoru kullanılır.
 - Karakter seçimindeki Kafes Yemini resimleri, proje için yapay zekâ yardımıyla hazırlanmış 2D yorumlardır.
+
+- Yeni Thyra görünümü, mevcut MakeHuman/MPFB2 tabanlı karakter iskeleti ve gövdesinden türetilir; sahneye özel kıyafet, aksesuar ve yüz deformasyonları proje içinde hazırlanmıştır.
