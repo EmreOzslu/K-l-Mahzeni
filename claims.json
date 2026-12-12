@@ -1,26 +1,4 @@
 {
   "version": 1,
-  "claims": {
-    "KM-CITY-FOCUS": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-city-focus",
-      "branch": "dot/km-city-focus",
-      "base": "887b05fd6c2ee1ea92a252c77dda996ebadde763",
-      "paths": [
-        "src/js/x/221_mahzen_odagi.js",
-        "src/js/paket/13_content.js",
-        "src/js/dunya/06_world.js",
-        "src/js/dunya/99y_nav11.js"
-      ]
-    },
-    "KM-CITY-PERIMETER": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-city-perimeter",
-      "branch": "dot/km-city-perimeter",
-      "base": "d2016c7bb5edaf87703554086e641f6ff071bcac",
-      "paths": [
-        "src/js/dunya/99yk_kasaba148.js"
-      ]
-    }
-  }
+  "claims": {}
 }
