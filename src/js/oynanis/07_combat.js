@@ -217,7 +217,7 @@ function killEnemy(e,s,info){if(e.dead)return;if(NET.on&&!NET.host&&e.nid!=null&
  if(ST.killNova&&chance(ST.killNova))novaAt(e.x,e.z,skillInst('c_buzhalka'),.7);
  if(ST.manaOrb&&chance(ST.manaOrb))dropOrb(e.x,e.z,'mana');
  if(e.breach){const n=e.rar>=2?RI(4,8):RI(1,3);for(let i=0;i<n;i++)dropCur('splinter',e.x+R(-.6,.6),e.z+R(-.6,.6));}
- if(!e.summon&&!e.mapBoss&&!e.boss&&!e.noDrop12)dropLoot(e.x,e.z,e.rar);
+ if(!e.summon&&!e.mapBoss&&!e.boss&&!e.noDrop12)enemyLoot08(e);
  else if(e.summon&&!e.noDrop12&&chance(.15))dropGold(RI(2,6),e.x,e.z);
  if(e.boss)bossDefeated(e);
  mOnKill(e,info);uKill(e);

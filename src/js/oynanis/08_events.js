@@ -20,10 +20,23 @@ function dropGold(n,x,z){if(!Z)return;n=Math.max(1,Math.round(n*(P.buff.hirs?2:1
 function dropMat(k,n,x,z){if(!Z)return;const g=new THREE.Group();const c=parseInt(MATS[k].c.slice(1),16);mesh(RG.box,mkMat(c,{e:c,ei:.4,m:.5,nomap:1}),g,0,.1,0,.14,.14,.14);g.position.set(x,0,z);Z.group.add(g);const o={kind:'mat',mk:k,n,g,x,z,t:0};popIn(o);groundLabel(o,MATS[k].n+(n>1?' x'+n:''),'');o.el.style.color=MATS[k].c;Z.ground.push(o);}
 function dropOrb(x,z,type){if(!Z)return;const g=new THREE.Group();const c=type==='mana'?0x4070ff:0xff2020;mesh(FXG.sph,new THREE.MeshBasicMaterial({color:c}),g,0,.35,0,.13);mesh(FXG.sph,fadeMat(c,.35),g,0,.35,0,.26);
  g.position.set(x,0,z);Z.group.add(g);const o={kind:'orb',ot:type,g,x,z,t:0};popIn(o);Z.ground.push(o);}
+/* Sıradan ilk kat düşüşünün kaynağı, eşyanın/kaydın üstüne yazılmaz. */
+const plainLoot08=new WeakMap();
+let ordinarySource08=null;
+function enemyLoot08(e){
+ const prev=ordinarySource08;
+ ordinarySource08=e.rar===0&&!e.boss&&!e.mapBoss&&!e.summon&&!e.guard&&!e.champ&&!e.breach&&!e.w4gate&&
+  !e.quest&&!e.bound&&!e.duel&&!e.gobLoot&&!e.lord&&!e.mid&&Z?.floor===1&&!Z.boss&&!Z.prolog10&&realFloor(Z)?Z:null;
+ try{return dropLoot(e.x,e.z,e.rar);}finally{ordinarySource08=prev;}
+}
 function dropLoot(x,z,rar,boss){const Ti=TIERS[P.tier];const q=(1+(Z.wq||0)/100)*Ti.drop;
  let n=boss?RI(4,6):rar===2?RI(1,3):rar===1?(chance(.4)?1:0):(chance(.1*q)?1:0);
  const il=Z.alvl+(chance(.3)?1:0);
- for(let i=0;i<n;i++)dropItem(chance(MY_ODDS*(boss?5:rar===2?2:1))?makeMythic(il):makeGear(il,ilahLoot(rollRarity(boss?1.6:rar===2?.8:rar===1?.3:0))),x+R(-1,1),z+R(-1,1));
+ for(let i=0;i<n;i++){
+  const it=chance(MY_ODDS*(boss?5:rar===2?2:1))?makeMythic(il):makeGear(il,ilahLoot(rollRarity(boss?1.6:rar===2?.8:rar===1?.3:0)));
+  if(!boss&&rar===0&&it?.rar===0&&ordinarySource08===Z)plainLoot08.set(it,Z);
+  dropItem(it,x+R(-1,1),z+R(-1,1));
+ }
  if(boss)dropItem(makeGear(il+1,chance(.5)?4:3),x+R(-1,1),z+R(-1,1));
  const cc=(boss?3:rar===2?.8:rar===1?.2:.055)*q;let k=Math.floor(cc)+(chance(cc%1)?1:0);while(k-->0)dropCur(rollCurrency(),x+R(-.8,.8),z+R(-.8,.8));
  if(chance(boss?.7:rar===2?.12:.012))dropItem(makeSupport(),x+R(-.8,.8),z+R(-.8,.8));
@@ -33,7 +46,39 @@ function dropLoot(x,z,rar,boss){const Ti=TIERS[P.tier];const q=(1+(Z.wq||0)/100)
  if(chance(rar>=1?.6:.1))dropOrb(x+R(-.5,.5),z+R(-.5,.5),'life');
  if(chance(boss?1:rar===2?.5:.04))dropMat(boss||rar===2&&chance(.3)?'ruh':'demir',boss?RI(3,6):1,x+R(-.6,.6),z+R(-.6,.6));if(boss&&chance(.5))dropMat('kor',1,x,z+1);}
 function removeGround(i){const o=Z.ground[i];Z.group.remove(o.g);o.g.traverse(m=>{if(m.material&&m.material.dispose)m.material.dispose();if(m.userData.own)m.geometry.dispose();});if(o.el)o.el.remove();Z.ground.splice(i,1);}
-function wantAuto(it){if(it.kind==='charm')return SET.pick>0&&charmCnt()<CHARM_MAX;if(it.kind!=='gear')return SET.pick>0;if(SET.pick===3)return !it.unid?isUpgrade(it)>0:it.rar>=2;if(!it.unid&&isUpgrade(it)>0)return true;if(SET.pick===2)return true;if(SET.pick===1)return it.rar>=1;return false;}
+/* Yalnız açıkça düz eşyalar. Sonradan eklenen, tanınmayan her öznitelik korumalı. */
+const plainKeys08=new Set(['id','kind','slot','base','m','cls','rar','il','q','imp','def','mods','unid','cor','asp','name','bt','nw','_k']);
+function plainGear08(it){
+ return !!(it&&it.kind==='gear'&&it.rar===0&&it.unid===false&&it.cor===false&&it.asp==null&&
+  it.q===0&&it.mods?.length===0&&Object.keys(it).every(k=>plainKeys08.has(k)));
+}
+function sameNumbers08(a,b){
+ if(!a||!b)return a===b;
+ const keys=Object.keys(a);
+ return keys.length===Object.keys(b).length&&keys.every(k=>typeof a[k]==='number'&&Number.isFinite(a[k])&&a[k]===b[k]);
+}
+function earlyDuplicate08(it){
+ if(!Z||plainLoot08.get(it)!==Z||!plainGear08(it))return false;
+ let need=it.slot==='ring'?2:1;
+ function repeats(o){
+  return o!==it&&plainGear08(o)&&o.slot===it.slot&&o.base===it.base&&o.name===it.name&&
+   o.m===it.m&&o.cls===it.cls&&o.il===it.il&&o.bt===it.bt&&sameNumbers08(o.imp,it.imp)&&sameNumbers08(o.def,it.def);
+ }
+ for(const k in P.eq)if(repeats(P.eq[k])&&--need===0)return true;
+ for(const o of P.inv)if(repeats(o)&&--need===0)return true;
+ return false;
+}
+function wantAuto(it){
+ // Bu seçim eşya/küre dışı kaynak toplamanın ayarı değildir.
+ if(SET.pick===0)return false;
+ if(it.kind==='charm')return SET.pick>0&&charmCnt()<CHARM_MAX;
+ if(it.kind!=='gear')return SET.pick>0;
+ if(SET.pick===3)return !it.unid?isUpgrade(it)>0:it.rar>=2;
+ if(!it.unid&&isUpgrade(it)>0)return SET.pick!==1||!earlyDuplicate08(it);
+ if(SET.pick===2)return true;
+ if(SET.pick===1)return it.rar>=1;
+ return false;
+}
 function pickup(o,manual){const i=Z.ground.indexOf(o);if(i<0)return;
  if(o.kind==='item'){if(o.it.kind==='charm'?charmCnt()>=CHARM_MAX:invCnt()>=INV_MAX){if(manual||!P.fullWarn){msg('Çanta dolu');P.fullWarn=3;}return;}P.inv.push(o.it);o.it.nw=1;sfx('pick');if(o.it.kind==='gear'&&!o.it.unid&&isUpgrade(o.it)>0)upToast(o.it);msg(`<span class="${rarCls(o.it)}">${esc(labelText(o.it))}</span> alındı`);}
  else if(o.kind==='cur'){P.cur[o.ck]=(P.cur[o.ck]||0)+1;sfx('pick');if(o.ck!=='splinter')msg(`<span class="rc">${CURR[o.ck].n}</span>`);}
