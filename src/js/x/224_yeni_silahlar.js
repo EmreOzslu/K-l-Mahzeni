@@ -140,6 +140,29 @@
    }
    ribs([[-span,0,q-(t%2?.095:.045),0],[-span*.43,.021,q-.059,.007],[0,.037,q-.101,.007],[span*.43,.021,q-.059,.007],[span,0,q-(t%2?.095:.045),0]],pale,4);
    pivot=[0,.098,q-.06];
+  }else if(cls==='rahibe'&&t>=8){
+   // Oyun modeli: yalın yaprak → yana kırık dövme diş → açık güneş çerçevesi.
+   const form=t-8,copper=0xb18a58,iman=0x87aab0,steel=0x556166,black=0x313239;
+   stem(-.41,form===0?.99:.88,.033);clasp(-.32);clasp(.12);
+   if(form===0){
+    face([[.87,0,0],[1.0,0,.031],[1.12,.006,.059],[1.24,.013,.043],[1.39,.025,0]],steel);
+    face([[1.042,.002,0],[1.147,.012,.022,.027],[1.30,.018,.014,.017],[1.39,.025,0]],pale);
+   }else if(form===1){
+    face([[.77,0,0],[.91,.021,.045],[1.08,.077,.107],[1.19,.18,.112],[1.24,.253,.055],[1.18,.29,0]],mid);
+    face([[.94,.005,0],[1.03,-.058,.062],[1.23,-.119,.066],[1.40,-.089,.041],[1.53,-.057,0]],pale);
+    ribs([[-.01,.022,.817,.019],[.09,.031,.989,.021],[.16,.03,1.13,.013],[.29,0,1.18,0]],copper,5);
+    clasp(.718,.043);clasp(.752,.039);
+   }else{
+    face([[.68,0,0],[.86,0,.065],[.99,0,.035],[1.27,0,.014],[1.53,0,0]],black);
+    for(const s of [-1,1]){
+     ribs([[0,0,.824,.037],[s*.164,.018,.98,.055],[s*.227,.015,1.164,.043],[s*.132,.008,1.365,.027],[0,0,1.56,.007]],copper,5);
+     face([[.99,s*.156,0],[1.102,s*.215,.054],[1.205,s*.247,.034],[1.303,s*.178,0]],steel);
+     ribs([[s*.074,.037,1.378,.011],[s*.133,.044,1.295,.012],[s*.186,.041,1.195,.010]],pale,4);
+    }
+    face([[1.018,0,0],[1.135,0,.062,.035],[1.279,0,.043,.025],[1.389,0,0]],iman);
+    clasp(.743,.051);
+   }
+   roll=.81;pivot=[0,.039,form===0?1.10:1.14];
   }else if(cls==='rahibe'){
    const spec=[
     [1.245,.062,.22,.018],[1.350,.075,.28,.056],[1.426,.103,.34,-.03],[1.49,.110,.32,.065],
@@ -207,24 +230,25 @@
  };
  for(let i=0;i<classes.length;i++){
   const cls=classes[i],d=GEAR222[cls],p=metals[i],rules=combat[cls]||{};
-  for(let t=0;t<d.weapon.length;t++){
-   const base=d.weapon[t],life=.145+t*.009;let art;
+  const names=cls==='rahibe'?d.weapon.concat(SPEAR241):d.weapon;
+  for(let t=0;t<names.length;t++){
+   const base=names[t],stage=t<8?t:[0,4,7][t-8],life=.145+stage*.009;let art;
    const kit={base,cls,m:d.m,life,...rules,km224:true,shine(k){
     const u=k.t/life,v=u*u,a=k.hit224,a2=k.twin224;
     a.visible=u>0;if(a2)a2.visible=a.visible;
     if(a.visible){
      const s=.65+(1-u)*.65,m=a.material;
-     a.scale.set(s, s*.58, s*(1+((t%3)*.21)));a.rotation.z=(t-3)*.19*(1-u);
+     a.scale.set(s, s*.58, s*(1+((stage%3)*.21)));a.rotation.z=(stage-3)*.19*(1-u);
      if(a2){a2.scale.copy(a.scale);a2.rotation.z=a.rotation.z;}
-     m.opacity=Math.min(.64,u*(.29+t*.042));
+     m.opacity=Math.min(.64,u*(.29+stage*.042));
      m.color.copy(k.flash224).lerp(k.light224,(1-v)*.45);
     }
    },make(it){
     if(!art)art=forge(t,p,cls);
     const w=new THREE.Group();w.name=base;w.userData.silah72=1;
-    const mat=new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:11+t*2,specular:0x21252a,emissive:0x040405,side:THREE.DoubleSide});
+    const mat=new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:11+stage*2,specular:0x21252a,emissive:0x040405,side:THREE.DoubleSide});
     mat.userData.tx13=1;mesh(art.g,mat,w).userData.ol=1;
-    const e=new THREE.Mesh(t>=5?new THREE.TorusGeometry(.038+t*.004,.005,4,6+t):new THREE.OctahedronGeometry(.030+t*.004),new THREE.MeshBasicMaterial({
+    const e=new THREE.Mesh(stage>=5?new THREE.TorusGeometry(.038+stage*.004,.005,4,6+stage):new THREE.OctahedronGeometry(.030+stage*.004),new THREE.MeshBasicMaterial({
      color:p[3],transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide
     }));
     e.position.fromArray(art.pivot);e.visible=false;w.add(e);
@@ -237,7 +261,7 @@
      const line=new THREE.Line(g,m);line.frustumCulled=false;line.name='kiris224';w.add(line);
      w.string214={a,x,z,drawn:false};
     }
-    w.kor182={hit224:e,flash224:new THREE.Color(t<2?p[2]:p[3]),light224:new THREE.Color(p[2]),t:0,cast:null,shots:new WeakSet(),marks:new WeakSet()};
+    w.kor182={hit224:e,flash224:new THREE.Color(stage<2?p[2]:p[3]),light224:new THREE.Color(p[2]),t:0,cast:null,shots:new WeakSet(),marks:new WeakSet()};
     return w;
    }};
    if(rules.source)kit.projectile=KIT182.get(rules.source)?.projectile;
@@ -253,5 +277,18 @@
    for(const o of r.weapon.children){const twin=o.clone(false);left.add(twin);if(o===k.hit224)k.twin224=twin;}
   }
   return out;
+ };
+}
+/* Silüet çantada da okunur; nadirlik rengi bu ikonun şekli değildir. */
+{
+ const marks=[
+  '<path d="M0 1L-3 6L0 13L3 6Z" fill="currentColor"/>',
+  '<path d="M-2 13L-4 7L-2 1L1 6L5 3L4 8L1 13Z" fill="currentColor"/>',
+  '<path d="M0 1L-5 7L0 14L5 7Z M0 4L3 7L0 11L-3 7Z" fill="currentColor" fill-rule="evenodd"/><path d="M0 6L1 7L0 9L-1 7Z" fill="currentColor"/>'
+ ];
+ const prev=iconSVG;
+ iconSVG=function(it){
+  const i=SPEAR241.indexOf(it?.base);
+  return i<0?prev.apply(this,arguments):'<svg viewBox="0 0 24 24" data-spear241="'+i+'"><g transform="translate(18 3) rotate(40)">'+marks[i]+'<path d="M0 12V23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></g></svg>';
  };
 }
