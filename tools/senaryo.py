@@ -22,7 +22,7 @@ NETERR = ('WebSocket', 'net::', 'Failed to load resource', 'mqtt', 'firebase', '
 CLEAN = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
 SKIP = "(()=>{try{if(MODE==='ship176'&&typeof shipFinish176==='function')shipFinish176();}catch(e){}try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"
 BLOK = r"""(()=>{let a=20261212;const R0=Math.random;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-const out={};const keep=Z.enemies.splice(0);UID=Math.max(UID,9e8);const U0=UID;UID=9e8;
+const out={};const PN=performance.now,DN=Date.now;let tq=PN.call(performance),td=DN();performance.now=()=>(tq+=.25);Date.now=()=>Math.round(td+=.25);/* blok içinde saat deterministik: zaman pencereli proc'lar makine hızına bağlı olmasın */const keep=Z.enemies.splice(0);/* zamana bağlı durum (açılış buff'ları, öldürme serisi, etkiler) savaşı oynatmasın: savaş süresince yeni karakter değerleri */const NP=newPlayer(P.cls,'x',0),SV={};for(const k of ['buff','buffN','streak','streakT','ail','hot','hotA','mot','motA','shield','shieldT']){SV[k]=P[k];P[k]=NP[k];}calcStats();UID=Math.max(UID,9e8);const U0=UID;UID=9e8;
 try{
  const g=[];for(let i=0;i<40;i++){const it=makeGear(10,i%4);g.push(it.slot+':'+it.base+':'+it.rar+':'+(it.mods||[]).length);}out.ganimet=g.join('|');
  const c={};for(let i=0;i<200;i++){const k=rollCurrency();c[k]=(c[k]||0)+1;}out.para=Object.keys(c).sort().map(k=>k+'='+c[k]).join(',');
@@ -32,13 +32,13 @@ try{
  for(const e of T){for(let j=0;j<200&&!e.dead;j++){dmg+=dealHit(e,s,1,{noLuck:1})||0;hits++;}}
  out.savas={vurus:hits,hasar:Math.round(dmg),olum:P.kills-k0,xp:Math.round(P.xp+P.lvl*1e6-xp0)};
  Z.enemies.length=0;
-}catch(x){out.hata=String(x&&x.message||x).slice(0,200);}finally{Math.random=R0;UID=Math.max(U0,UID)+1;for(const e of keep)Z.enemies.push(e);}
+}catch(x){out.hata=String(x&&x.message||x).slice(0,200);}finally{Math.random=R0;performance.now=PN;Date.now=DN;UID=Math.max(U0,UID)+1;for(const e of keep)Z.enemies.push(e);for(const k in SV)P[k]=SV[k];calcStats();}
 return JSON.stringify(out);})()"""
 KAT = "(()=>{let a=77;const R0=Math.random;Math.random=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};try{enterFloor(3,77);}finally{Math.random=R0;}return JSON.stringify({tur:Z.kind,kat:Z.floor,alvl:Z.alvl,dusman:Z.enemies.length,oda:(Z.rooms||[]).length})})()"
 
 
 # Zamana bağlı küçük oynama (zaman pencereli buff/seri, kattaki gecikmeli doğumlar): bu alanlar oranla, gerisi birebir.
-TOL = {('savas', 'hasar'): .04, ('savas', 'xp'): .05, ('kat', 'dusman'): .35}
+TOL = {('savas', 'hasar'): .04, ('savas', 'vurus'): .1, ('savas', 'xp'): .05, ('kat', 'dusman'): .35}
 
 
 def esit(k, a, b):

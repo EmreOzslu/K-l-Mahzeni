@@ -3,8 +3,8 @@
  "para": "alch=16,aug=24,chaos=8,divine=1,exalt=5,regal=14,scrap=17,trans=26,vaal=6,whet=26,wis=57",
  "dusman": "angel:327,arbalist12:63,archer:60,bellpriest12:112,bloat12:93,bloodweave12:95,bomber:71,bonebeast12:49",
  "savas": {
-  "vurus": 52,
-  "hasar": 273,
+  "vurus": 44,
+  "hasar": 254,
   "olum": 8,
   "xp": 1000083
  },
@@ -12,7 +12,7 @@
   "tur": "dungeon",
   "kat": 3,
   "alvl": 2,
-  "dusman": 34,
+  "dusman": 40,
   "oda": 13
  }
 }
