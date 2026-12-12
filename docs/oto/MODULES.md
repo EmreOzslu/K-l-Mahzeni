@@ -406,3 +406,4 @@
 | `x/199_hilal_bicaklari.js` | 199 · Hilal Bıçakları: isli talim ayları, çentikli kalay ve hardal sargı. | 3 |
 | `x/200_kul_kilici.js` | 200 · Kül Kılıcı. Ocak isi, kör perçinler ve parçalı kül şeridi. | 3 |
 | `x/201_kuzgun_yayi.js` | 201 · Kuzgun Yayı. Alacakaranlık ağacında biri uyanık, biri uyuyan iki baş; | 3 |
+| `x/202_firtina_degnegi.js` | 202 · Fırtına Değneği. Kıyıya vurmuş dal, bronz bulutlar ve katlı kuvars. | 3 |
