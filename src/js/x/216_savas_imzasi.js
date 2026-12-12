@@ -1,10 +1,11 @@
 /* 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı,
    yalnız mevcut parçacık havuzu; yeni çizim, ışık, zemin işareti veya saat yok. */
+let focus216=()=>false;
 {
  const signatures={
   sovalye:[1,.46,.16],bekci:[.89,.67,.39],rahibe:[1,.76,.47],dansci:[.69,.87,1],
   avci:[.54,.84,.55],arbalet:[.92,.62,.26],cadi:[.46,.62,1],rahip:[.87,.24,.35]
- },pearl=[1,.9,.74],frost=[.81,.94,1],casts=new WeakMap(),cast=uCast,finish=finish17;
+ },pearl=[1,.9,.74],frost=[.81,.94,1],brass=[.92,.67,.38],steel=[.64,.82,.91],casts=new WeakMap(),cast=uCast,finish=finish17;
  let pending=null,active=null;
  uCast=function(s){
   const out=cast.apply(this,arguments);
@@ -27,13 +28,13 @@
  };
  function mark(e,c,step,fx,fz){
   if(LOW||fxLv110()===0||!FX13.on||SET.nf12||KOR182.reduce.matches||e.rig?.root?.visible===false)return;
-  const n=MID?3:4,count=n*2;
+  const n=MID?3:4,focused=c==='bekci'||c==='dansci',count=focused?(MID?3:c==='bekci'?5:4):n*2;
   if((PA.sparkCount||0)+count>PA.n*.075)return;
   PA.sparkCount=(PA.sparkCount||0)+count;
   const dx=e.x-fx,dz=e.z-fz,len=Math.hypot(dx,dz);
   const u=len?dx/len:Math.sin(P.face),v=len?dz/len:Math.cos(P.face);
   const radius=Math.min(.82,e.r||.34),x=e.x-u*radius*.7,z=e.z-v*radius*.7,y=Math.min(1.48,.63+radius);
-  const power=step>=2?1.25:1,side=step===1?-1:1,col=signatures[c];
+  const power=step>=2?(focused?1.12:1.25):1,side=step===1?-1:1,col=signatures[c];
   for(let i=0;i<count;i++){
    const j=i>>1,t=(j+1)/n,d=(i&1?1:-1)*side;
    let a=0,b=0,h=0,da=0,db=0,dh=0,g=0,tint=col,life=.14+.065*t,size=.22-.06*t;
@@ -44,16 +45,20 @@
      if(!j){tint=pearl;life=.11;size=.255;da*=.35;dh*=.35;g=0;}
      else{life=.16+t*.06;size=.205-t*.045;}
      break;
-    case 'bekci': // halkalar iki yana ağır düşer
-     a=d*.28;b=(t-.5)*.39;da=d*(.8+1.6*t);dh=2.7-1.8*t;g=14;break;
+    case 'bekci': // tek temas parıltısı; ağır, kısa pirinç parçaları aşağı iner
+     a=i?d*(.075+.060*j):0;b=i?.035*j:-.075;h=i?-.115-.026*j:-.052;
+     da=i?d*(.68+.33*j):0;db=i?.30:.14;dh=i?.54-.26*j:.10;g=i?15:0;
+     tint=i?brass:pearl;life=i?.18+j*.018:.083;size=i?.136-j*.017:.187;break;
     case 'rahibe': // açık renkli dar uç, temas ekseninde ardışık pirinç izleri
      a=d*(.042+t*.045);b=(t-.33)*.57;h=(t-.5)*.075;
      da=d*.22;db=1.1+2.55*t;dh=.22;
      if(!j){tint=pearl;life=.105;size=.248;db=.48;}
      else{life=.125+t*.05;size=.175-t*.027;}
      break;
-    case 'dansci': // karşıt yönlü iki hilal
-     h=(t-.5)*.82;a=d*(.36-.96*h*h);da=d*1.3;dh=d*1.9;db=h*2;if(d>0)tint=frost;break;
+    case 'dansci': // iki bıçak farklı yükseklikte, kısa ve parlak iz bırakır
+     a=d*(.073+.073*j);h=.12*d-(j?.045:0);b=j?.038:-.064;
+     da=d*(1.64+.2*j);db=.53+.20*j;dh=.82*d;g=0;tint=i&1?frost:steel;
+     life=j?.106:.115;size=j?.102:.134;break;
     case 'avci': // geriye açılan tüyler
      a=d*t*.23;b=-t*.18;da=d*t*2.6;db=-1.6*t;dh=.35+1.9*t;g=3;break;
     case 'arbalet': // keskin pirinç kıymıklar
@@ -66,8 +71,9 @@
    PA.emit(x+v*a+u*b,y+h,z-u*a+v*b,(v*da+u*db)*power,dh*power,(v*db-u*da)*power,
     life*power,size*power,tint,g,1.1,-.65);
   }
+  return focused;
  }
- ON.add('hit',(e,s,dmg,crit,o)=>{
+ function contact(e,s,dmg,o){
   const q=casts.get(s);
   if(!q||!e||!o||!(dmg>0)||MODE!=='play'||!P||P.dead||q.zone!==Z||q.cls!==P.cls||q.item!==P.eq?.weapon)return;
   if(s.sk.a==='proj'){
@@ -80,9 +86,20 @@
    if(i<0)return;
   }else if(q.action!==active||P.roll>0||P.pend||active.stamp!==P.actStamp||s.sk!==P.actSk||o.fx!==P.x||o.fz!==P.z||
     typeof o.noLuck!=='boolean'||o.kb!==(s.sk.a==='line'?5:s.combo===2?7:3.5))return;
+  return q;
+ }
+ // Run at the positive-damage visual slot, before the generic flash. The outer
+ // hit event still owns cast cleanup and audio (including when impact is off).
+ focus216=(e,s,dmg,o)=>{
+  const c=P?.cls;if(!CLS17.on||(c!=='bekci'&&c!=='dansci'))return false;
+  const q=contact(e,s,dmg,o);if(!q||q.focusDone)return false;
+  q.focusDone=true;return mark(e,c,q.step,o.fx,o.fz);
+ };
+ ON.add('hit',(e,s,dmg,crit,o)=>{
+  const q=contact(e,s,dmg,o);if(!q)return;
   casts.delete(s);
   if(!CLS17.on)return;
   if(q.step===2&&q.cls!=='sovalye')snd17(q.cls+'_fin',.8);
-  mark(e,q.cls,q.step,o.fx,o.fz);
+  if(!q.focusDone)mark(e,q.cls,q.step,o.fx,o.fz);
  },-2,'imza216');
 }

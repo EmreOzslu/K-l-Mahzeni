@@ -9,9 +9,9 @@ const HSW10=[.018,.032,.05];
 /* küresel duraksama tavanı: 240 ms pencerede toplam en fazla 0,12 sn */
 {const _hs=hitstop;hitstop=function(t){const now=performance.now();if(now-FEEL10.hsWin>240){FEEL10.hsWin=now;FEEL10.hsSum=0;}const lv=SET.impact==null?1:SET.impact;t*=lv?(lv<1?.6:1):0;const room=Math.max(0,.12-FEEL10.hsSum);t=Math.min(t,room);if(t<=0)return;FEEL10.hsSum+=t;return _hs.call(this,t);};}
 /* düşman tepki katmanları: sıkış-uza, parlama sprite'ı, element ölümü */
-function impactFeedback10(e,dmg,el,dx,dz,w,crit){if(!e||!SET.impact)return;el=el||'phys';const mx=e.max||1,pct=Math.min(1,dmg/mx),heavy=pct>.15||crit;
+function impactFeedback10(e,dmg,el,dx,dz,w,crit,focused){if(!e||!SET.impact)return;el=el||'phys';const mx=e.max||1,pct=Math.min(1,dmg/mx),heavy=pct>.15||crit;
  if(!(e.sq10>0)&&e.rig)e.sc10=e.rig.root.scale.x||1;e.sq10=heavy?.16:.1;e.sqT10=0;
- try{flashFx(e.x,1.05,e.z,heavy?0xffffff:0xfff2d8,heavy?1.25:.8,.04);}catch(x){}
+ if(!focused)try{flashFx(e.x,1.05,e.z,heavy?0xffffff:0xfff2d8,heavy?1.25:.8,.04);}catch(x){}
  /* zırhlı hedefte metal kıvılcım, etli hedefte koyu damla */const metal=e.armorT||/golem|knight|sovalye|zirh|iron|demir|skel|kemik/.test(String(e.t||''));
  if(metal)try{sparks(e.x,1.1,e.z,[[1,.95,.7],[1,.7,.3]],heavy?8:4,3,.25,.06);}catch(x){}
  /* duruş: orta yaratık 3 vuruşta bir sendeler (hasar artırmayan kısa yavaşlatma) */
@@ -24,7 +24,7 @@ function impactFeedback10(e,dmg,el,dx,dz,w,crit){if(!e||!SET.impact)return;el=el
  const d=Math.max(0,h0-Math.max(0,e.hp));if(e.pvp!=null){/* PvP: istatistik (hasar e.hp=1e9 ile sıfırlanıyor; r döner) */return r;}
  if(d>0){const fx=(o&&o.fx!=null)?o.fx:P.x,fz=(o&&o.fz!=null)?o.fz:P.z;let dx=e.x-fx,dz=e.z-fz;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;const melee=s&&s.sk&&s.sk.tags&&s.sk.tags.includes('melee');
   if(melee&&!e.boss){const w=wpnW10();hitstop(HSW10[w]*(e.dead?1.2:1));}
-  impactFeedback10(e,d,(s&&s.sk&&s.sk.el)||'phys',dx,dz,0,!!(o&&o.cr));}}catch(x){}return r;};}
+  impactFeedback10(e,d,(s&&s.sk&&s.sk.el)||'phys',dx,dz,0,!!(o&&o.cr),focus216(e,s,d,o));}}catch(x){}return r;};}
 /* kare: sıkış-uza ve element ölüm sönümlemesi (animRig sonrası) */
 function feelFrame10(dt){if(!Z||!Z.enemies)return;for(const e of Z.enemies){const R0=e.rig&&e.rig.root;if(!R0)continue;
  if(e.sq10>0){e.sqT10+=dt;const k=Math.max(0,1-e.sqT10/.12);const s=e.sq10*k*Math.sin(Math.min(1,e.sqT10/.12)*Math.PI);const b=e.sc10||1;R0.scale.set(b*(1+s),b*(1-s),b*(1+s));if(k<=0){e.sq10=0;R0.scale.setScalar(b);}}
