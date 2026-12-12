@@ -1,1 +1,1 @@
-{"version":1,"claims":{}}
+{"version":1,"claims":{"FAB-HUD-01":{"agent":"manual","branch":"feat/fabrika-ilk-hud","paths":["src/css/99_zz181_savas_hud.css","src/js/oynanis/08_events.js","index.html","docs/oto"],"id":"2aa79e27317643c284763a3afad1ddf8","base":"dc7661c8574e81f1fe212b8767c70312946a4330"}}}
