@@ -2,6 +2,8 @@
    Konum, ivme, animasyon olayı, yetenek maliyeti, hasar ve tutuş kancaları değişmez. */
 const MOTION180={
  // adım desteği, düzeltme payı, gövde salınımı, vuruş hazırlığı (görsel)
+ // Gölge Avcısı: yük öne, bakış ufukta. Kalça ve tutuşa ayrı ofset yok.
+ scout:{spine_01:.065,spine_02:.078,spine_03:.062,neck_01:-.089,head:-.092},
  profile:{sovalye:[1,.26,.80,1],bekci:[1,.27,.78,1.06],cadi:[.82,.17,.70,.67],rahip:[.89,.18,.74,.84],
   avci:[.92,.24,.83,.80],arbalet:[1,.21,.62,.64],rahibe:[.86,.19,.75,.86],dansci:[.87,.25,.94,.83]},
  axes:['spine_01','spine_02','spine_03','neck_01','head'],
@@ -24,10 +26,10 @@ function state180(r,K,p){
  if(K.motion180)return K.motion180;
  return K.motion180={legs:[leg180(K,'l'),leg180(K,'r')],phaseBones:K.bones.filter(b=>MOTION180.axes.includes(b.n)).map(b=>({b,pose:new THREE.Quaternion()})),
   ax:p.x,az:p.z,stamp:-1,footStamp:-1,oldZone:null,hasFoot:false,age:0,side:-1,poll:true,
-  clip:null,speed:0,attack:'',attackStamp:null,dt:1/60,profile:MOTION180.profile[p.cls]||MOTION180.profile.sovalye};
+  clip:null,speed:0,watch:0,attack:'',attackStamp:null,dt:1/60,profile:MOTION180.profile[p.cls]||MOTION180.profile.sovalye};
 }
 function reset180(S){
- if(!S||S.poll)return;S.poll=true;S.hasFoot=false;S.footStamp=-1;S.side=-1;S.age=0;S.speed=0;S.clip=null;S.attackStamp=null;
+ if(!S||S.poll)return;S.poll=true;S.hasFoot=false;S.footStamp=-1;S.side=-1;S.age=0;S.speed=0;S.watch=0;S.clip=null;S.attackStamp=null;
  for(const L of S.legs)if(L){L.weight=0;L.lag=0;}
  for(const b of S.phaseBones)b.pose.identity();
 }
@@ -81,6 +83,11 @@ function applyBody180(r,K,p=P,stamp=last){
   const cue=a&&a.vurgu>0&&a.vurgu<a.sn?a.vurgu/a.sn:.48;
   const phase=key?remap180(t,S.contact||.32,cue):0;
   const attackWeight=key?ease180(t/.095)*(1-ease180((t-.75)/.25)):0;
+  const scout=p.cls==='avci'&&r.wm10==='bow'&&CLS17.on;
+  if(scout){
+   const rest=!p.act&&!r.vA&&sp<.01&&!(p.hurt>0)&&Math.abs(angDiff(p.face,r.yaw.rotation.y))<.04;
+   S.watch+=((rest?1:0)-S.watch)*(1-Math.exp(-S.dt*(rest?5:20)));
+  }else S.watch=0;
   const Q=MOTION180.q;
   for(const x of S.phaseBones){
    const n=x.b.n;
@@ -90,6 +97,10 @@ function applyBody180(r,K,p=P,stamp=last){
    // Advance the authored accent to the current attack's real fire/release point.
    const w=S.profile[2]*(n==='head'?.82:1);
    Q[0].slerp(Q[3].identity(),1-.53*w);
+   if(S.watch>.001&&!p.act&&!r.vA){
+    const half=MOTION180.scout[n]*S.watch*.5;
+    Q[0].multiply(Q[6].set(Math.sin(half),0,0,Math.cos(half)));
+   }
    if(key){
     layer180(Q[4],a,n,phase);
     if(n==='spine_02'||n==='spine_03'){
