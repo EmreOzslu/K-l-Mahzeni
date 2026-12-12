@@ -1,4 +1,18 @@
 {
   "version": 1,
-  "claims": {}
+  "claims": {
+    "FAB-ROBE-0456": {
+      "agent": "manual",
+      "branch": "dot/ultra-robe-0456",
+      "paths": [
+        "tools/blender/cadi.py",
+        "tools/blender/cadi_etek.py",
+        "tools/tests/cadi_etek.py",
+        "assets/hero/cadi.glb",
+        "src/js/x/170_sovalye.js"
+      ],
+      "id": "fab-robe-0456",
+      "base": "a859e80d8f00265f71f3389f9a459cf8a19f25d3"
+    }
+  }
 }
