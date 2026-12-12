@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-SOVALYE-CIRAK-0840": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-sovalye-cirak-0840",
-      "branch": "dot/ultra-sovalye-cirak-0840",
-      "base": "ff7bd726a7411073a1c8da2bd809761caefbb889",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/cirak_demiri.py",
-        "assets/hero/cirakdemiri.glb"
-      ]
-    },
     "FAB-AVCI-KUZGUN-0844": {
       "agent": "gpt-6.3-astra",
       "id": "fab-avci-kuzgun-0844",
@@ -20,6 +8,18 @@
       "base": "acd03c7d11656fdf75b3b85604fba5246eab12dc",
       "paths": [
         "src/js/x/201_kuzgun_yayi.js"
+      ]
+    },
+    "FAB-MIZRAK-KIZIL-0846": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-mizrak-kizil-0846",
+      "branch": "dot/ultra-mizrak-kizil-0846",
+      "base": "c89e8c759ccef85f036051dc0d5a852b2d3b7e03",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/kizil_dis.py",
+        "assets/hero/kizildis.glb"
       ]
     }
   }
