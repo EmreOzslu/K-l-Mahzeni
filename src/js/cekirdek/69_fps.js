@@ -1,7 +1,14 @@
 /* ===== 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) ===== */
+const GFX69={lost:false,node:null,retry:null,timer:0};
 const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,grace:0,need:20,upT:0,pb0:null};
 /* 1) 90/120 Hz ekranlarda oyunu 60'a sabitle: gereksiz işi kes, ısınma/kısma olmasın */
-{const _lp=loop;loop=function(now){const I=1000/(SET.bat?30:(FGOV.hz||60));/* FGOV.hz: 64_hz yüksek yenilemede 90/120 */if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
+{const _lp=loop;loop=function(now){
+ if(GFX69.lost&&!NET.on){
+  requestAnimationFrame(loop);last=now;
+  if(typeof SHIP176!=='undefined'&&SHIP176.active)SHIP176.active.prev=now;
+  return;
+ }
+ const I=1000/(SET.bat?30:(FGOV.hz||60));/* FGOV.hz: 64_hz yüksek yenilemede 90/120 */if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
  if(now<FGOV.next-3){requestAnimationFrame(loop);return;}FGOV.next=Math.max(FGOV.next+I,now+I*.75);
  if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;if(d<400)FGOV.ema+=(Math.min(d,120)-FGOV.ema)*.08;/* çok yavaş kareler de sayılır (eskiden 120+ ms hiç sayılmıyordu → ağır yükte yönetici kör kalıyordu); 400+ ms sekme/yükleme takılmasıdır */}FGOV.last=now;return _lp(now);};}
 /* 2) eski çakışan çözünürlük ayarlayıcıyı devre dışı bırak — tek yönetici */
@@ -17,7 +24,7 @@ function fgApply(){try{FGOV.base=dprBase10();const pr=FGOV.base*FG_PR[FGOV.lv];
   renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight,false);if(composer){composer.setPixelRatio&&composer.setPixelRatio(pr);composer.setSize(innerWidth,innerHeight);}
  if(typeof PBUD!=='undefined'){if(FGOV.pb0==null)FGOV.pb0=PBUD;PBUD=FGOV.lv>=2?Math.min(FGOV.pb0,.6):FGOV.pb0;}}catch(e){}}
 /* 3) karar: belirgin düşüşte in, 8 sn kesintisiz 55+ FPS'te geri çık; kısa sürede yine düşerse bekleme ikiye katlanır (titreşim yok) */
-setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden)return;const now=performance.now();if(now<FGOV.grace){FGOV.bad=0;FGOV.good=0;return;}
+setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden||GFX69.lost)return;const now=performance.now();if(now<FGOV.grace){FGOV.bad=0;FGOV.good=0;return;}
  const fps=1000/FGOV.ema*(SET.bat?2:1);
  if(fps<56.5){FGOV.good=0;if(++FGOV.bad>=(fps<48?1:2)&&FGOV.lv<FG_PR.length-1){if(now-FGOV.upT<20000)FGOV.need=Math.min(80,FGOV.need*2);FGOV.lv++;FGOV.bad=0;FGOV.lockUp=now+6000;fgApply();}}
  else{FGOV.bad=0;if(fps>=59&&now>FGOV.lockUp&&FGOV.lv>0){if(++FGOV.good>=FGOV.need){FGOV.lv--;FGOV.good=0;FGOV.upT=now;FGOV.lockUp=now+2000;fgApply();}}else FGOV.good=0;
@@ -29,6 +36,44 @@ function visBack10(){const now=performance.now();FGOV.next=0;FGOV.last=0;FGOV.em
 document.addEventListener('visibilitychange',()=>{if(document.hidden){FGOV.grace=Infinity;}else visBack10();});
 addEventListener('pageshow',e=>{if(e.persisted||!document.hidden)visBack10();});
 addEventListener('focus',()=>{if(FGOV.grace===Infinity||performance.now()<FGOV.grace)visBack10();});
-/* 5) WebGL bağlam kaybı: kaybı kabul et (geri gelebilsin), geri gelince boyutları ve kaliteyi temizce kur */
-try{const cv=renderer.domElement;cv.addEventListener('webglcontextlost',e=>{e.preventDefault();FGOV.grace=Infinity;},false);
- cv.addEventListener('webglcontextrestored',()=>{visBack10();try{msg('Grafik bağlamı yenilendi');}catch(e){}},false);}catch(e){}
+/* 5) Kayıp canvas altında tek oyunculu dövüş veya sinematik ilerlememeli.
+   Çevrimiçi simülasyon korunur; sahne geri geldiğinde yeniden yükleme gerekmez. */
+function releaseGfx69(){
+ try{relAll9('graphics context');INP.keys={};INP.mv.x=INP.mv.z=0;INP.auto0=false;INP.pad=null;INP.padAim=false;IN9.ptr.clear();CLK.kind=null;}catch(_){}
+}
+function showGfx69(e){
+ e.preventDefault();
+ if(GFX69.lost)return;
+ GFX69.lost=true;FGOV.grace=Infinity;releaseGfx69();
+ const n=document.createElement('section');n.id='gfxRepair69';
+ const heading=document.createElement('h2'),status=document.createElement('p'),retry=document.createElement('button');
+ const tr=typeof LANG12==='undefined'?SET.lang!=='en':LANG12!=='en';
+ heading.textContent=tr?'Grafik geri yükleniyor':'Restoring graphics';
+ status.setAttribute('role','status');status.textContent=NET.on?
+  (tr?'Bağlantı açık. Grafik yeniden hazırlanıyor.':'The connection is active while graphics recover.'):
+  (tr?'Görüntü geri gelene kadar oyun duraklatıldı.':'The game is paused until graphics recover.');
+ retry.type='button';retry.className='btn';retry.hidden=true;
+ retry.textContent=tr?'Sayfayı yenile':'Reload page';retry.onclick=()=>location.reload();
+ n.append(heading,status,retry);document.body.appendChild(n);GFX69.node=n;GFX69.retry=retry;
+ GFX69.timer=setTimeout(()=>{retry.hidden=false;
+  if(!document.hidden&&!document.body.classList.contains('km-landscape-blocked'))retry.focus({preventScroll:true});
+ },4500);
+}
+function restoreGfx69(){
+ if(GFX69.lost){GFX69.lost=false;clearTimeout(GFX69.timer);GFX69.timer=0;
+  GFX69.node?.remove();GFX69.node=GFX69.retry=null;releaseGfx69();}
+ visBack10();
+}
+for(const k of ['keydown','keyup','pointerdown','pointerup','touchstart','touchend','click','wheel']){
+ addEventListener(k,e=>{
+  if(!GFX69.lost||e.ctrlKey||e.metaKey)return;
+  if(e.type==='keydown'||e.type==='keyup'){
+   if(e.target===GFX69.retry&&e.type==='keydown'&&(e.key==='Enter'||e.key===' '))GFX69.retry.click();
+  }else if(e.target instanceof Node&&GFX69.node?.contains(e.target))return;
+  if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();
+ },{capture:true,passive:false});
+}
+{const _r=render;render=function(){if(!GFX69.lost)return _r.apply(this,arguments);};}
+{const _p=updatePad;updatePad=function(){if(!GFX69.lost)return _p.apply(this,arguments);};}
+try{const cv=renderer.domElement;cv.addEventListener('webglcontextlost',showGfx69);
+ cv.addEventListener('webglcontextrestored',restoreGfx69);}catch(_){}
