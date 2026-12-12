@@ -16168,17 +16168,15 @@ const SAM={
  arbalet:[['lances','Saçma Atışı','➹',0xffc060,4.8,7],['meteor','Barut Bombardımanı','✶',0xff8a2a,5,11],['dash','Geri Sıçrama','➶',0xffd080,2.6,6],['nova','Kara Barut','✹',0xffa040,4.4,10],['chain','Seken Kurşun','ϟ',0xffe080,4,8]],
  rahibe:[['nova','Kutsal Halka','✹',0xffe8a0,4.2,10],['rain','Işık Yağmuru','☈',0xfff0c0,4.6,12],['blink','Melek Adımı','✧',0xffffff,3.4,8],['vortex','Arınma','◎',0xd0b0ff,4.4,13],['chain','İlahi Zincir','ϟ',0xffd870,4.2,8]],
  bekci:[['vortex','Zincir Çekişi','◎',0xa0a0b0,4.8,12],['leap','Demir Düşüş','⤒',0xc0c0d0,4.6,10],['spin','Zincir Fırtınası','✺',0x8a8a9a,5,12],['dash','Bekçi Hücumu','➶',0xb0b0c0,3.2,7],['nova','Pas Dalgası','✹',0xc08050,4.2,10]]};
-const SACD={};let SAEL=null;
+const SACD={};
 function saList(){return(SAM[P.cls]||SAM.sovalye).map((a,i)=>({id:i,arch:a[0],n:a[1],ic:a[2],c:a[3],k:a[4],cd:a[5]}));}
 function saCast(i){if(!P||P.dead||!Z||Z.kind==='town'){if(Z&&Z.kind==='town')msg('Süper hareketler kasabada kapalı');return;}const m=saList()[i];if(!m)return;if((SACD[i]||0)>0){sfx('ui_err');return;}const s=uS();if(!s){msg('Önce bir beceri tak');return;}
  if(P.riding)dismount(true);m.s=s;m.k*=1+Math.min(2,(P.lvl||1)/60);SACD[i]=m.cd*(1-Math.min(.4,(ST.cdr||0)/100));
  /* yön: en yakın düşmana dön */let b=null,bd=10;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
- try{SA_ARCH[m.arch](m);}catch(e){console.warn(e);}bigMsg(m.n,'#'+m.c.toString(16).padStart(6,'0'));try{stat('super');}catch(x){}rumble&&rumble(.6,.5,160);saUI();}
-function saUI(){if(!SAEL){SAEL=document.createElement('div');SAEL.id='sabar';document.body.appendChild(SAEL);SAEL.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-sa]');if(b){e.preventDefault();e.stopPropagation();saCast(+b.dataset.sa);}});}
- const L=saList(),show=P&&Z&&Z.kind!=='town'&&MODE==='play'&&!PANEL&&!BOON_OPEN&&!(P.dead)&&!(typeof padOverlay==='function'&&padOverlay());if(SAEL._sh!==show){SAEL._sh=show;SAEL.style.display=show?'flex':'none';}if(!show)return;let sig=P.cls+L.length;for(let i=0;i<L.length;i++)sig+=','+Math.ceil(SACD[i]||0);if(SAEL.dataset.s===sig)return;SAEL.dataset.s=sig;
- SAEL.innerHTML=L.map((m,i)=>{const cd=SACD[i]||0;const col='#'+m.c.toString(16).padStart(6,'0');return`<button data-sa="${i}" class="${cd>0?'cd':''}" style="--c:${col}" title="${m.n}"><i>${m.ic}</i><b>${cd>0?Math.ceil(cd):['5','6','7','8','9'][i]}</b></button>`;}).join('');}
-let SAT26=0;XTICK.push(dt=>{for(const k in SACD)if(SACD[k]>0)SACD[k]-=dt;/* 60 FPS: çubuk saniyede 10 kez yeterli (sayaç tam saniye gösterir) */SAT26-=dt;if(SAT26>0)return;SAT26=.1;saUI();});
-setInterval(()=>saUI(),400);
+ try{SA_ARCH[m.arch](m);}catch(e){console.warn(e);}bigMsg(m.n,'#'+m.c.toString(16).padStart(6,'0'));try{stat('super');}catch(x){}rumble&&rumble(.6,.5,160);}
+ // Nihai beceriler görünür beceri yuvalarını kullanır; eski #sabar her
+ // platformda gizlidir. Yalnız oyun sayacını güncelle, DOM döngüsü/timer yok.
+XTICK.push(dt=>{for(const k in SACD)if(SACD[k]>0)SACD[k]-=dt;});
 addEventListener('keydown',e=>{if(e.repeat||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;const i={Digit5:0,Digit6:1,Digit7:2,Digit8:3,Digit9:4}[e.code];if(i!=null&&MODE==='play'&&!PANEL)saCast(i);});
 /* kol: D-pad SOL (kısa bas-bırak) → süper halka. Halka açıkken ✕/○/□/△/R1 hareket seçer.
    seçimde kullanılan tuş BIRAKILANA kadar oyundan gizlenir → saldırı/takla/iksir asla aynı anda tetiklenmez */
