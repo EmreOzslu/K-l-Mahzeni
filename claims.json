@@ -13,13 +13,13 @@
         "assets/hero/aykirigi.glb"
       ]
     },
-    "FAB-RAHIP-TIRPAN-0708": {
+    "FAB-MIZRAK-EJDER-0716": {
       "agent": "gpt-6.3-astra",
-      "id": "fab-rahip-tirpan-0708",
-      "branch": "dot/ultra-rahip-tirpan-0708",
-      "base": "8df6e59e4a88df43243c04be03c40b420dda4a93",
+      "id": "fab-mizrak-ejder-0716",
+      "branch": "dot/ultra-mizrak-ejder-0716",
+      "base": "5bbd09068334a5af258b70ac4dbca80076da2d49",
       "paths": [
-        "src/js/x/188_kiyamet_tirpani.js"
+        "src/js/x/189_ejder_mizragi.js"
       ]
     }
   }
