@@ -73,6 +73,24 @@
         "src/js/x/109_okunur.js",
         "src/js/arayuz/56_flow.js"
       ]
+    },
+    "KM24-HUD-218": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-hud-218",
+      "branch": "dot/km24-hud-218",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/css/218_hud_ince.css"
+      ]
+    },
+    "KM24-HERO-170": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-hero-170",
+      "branch": "dot/km24-hero-170",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/js/x/170_sovalye.js"
+      ]
     }
   }
 }
