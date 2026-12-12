@@ -1,25 +1,25 @@
 {
   "version": 1,
   "claims": {
-    "FAB-MIZRAK-KUL-0928": {
+    "FAB-AYNA-KANAT-1029": {
       "agent": "gpt-6.3-astra",
-      "id": "fab-mizrak-kul-0928",
-      "branch": "dot/ultra-mizrak-kul-0928",
-      "base": "109937342ebeacc7408231f3fcc0f9cf8588095c",
+      "id": "fab-ayna-kanat-1029",
+      "branch": "dot/ultra-ayna-kanat-1029",
+      "base": "542f14323566f5fb81e8794fb6884c445cb534fa",
       "paths": [
-        "src/js/x/204_kul_mizragi.js"
+        "src/js/x/205_ay_kanatlari.js"
       ]
     },
-    "FAB-AYNA-KIRIK-0928": {
+    "FAB-RAHIP-RUH-1029": {
       "agent": "gpt-6.3-astra",
-      "id": "fab-ayna-kirik-0928",
-      "branch": "dot/ultra-ayna-kirik-0928",
-      "base": "109937342ebeacc7408231f3fcc0f9cf8588095c",
+      "id": "fab-rahip-ruh-1029",
+      "branch": "dot/ultra-rahip-ruh-1029",
+      "base": "542f14323566f5fb81e8794fb6884c445cb534fa",
       "paths": [
         "src/js/x/183_kiyamet.js",
         "tools/tests/kiyamet.py",
-        "tools/blender/kirik_ayna.py",
-        "assets/hero/kirikayna.glb"
+        "tools/blender/ruh_dugumu.py",
+        "assets/hero/ruhdugumu.glb"
       ]
     }
   }
