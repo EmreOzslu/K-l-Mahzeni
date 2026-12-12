@@ -1,4 +1,26 @@
 {
   "version": 1,
-  "claims": {}
+  "claims": {
+    "FAB-KOR-0556": {
+      "agent": "gpt-6.3-astra",
+      "branch": "dot/ultra-kor-0556",
+      "paths": [
+        "src/js/x/182_yedinci_kor.js"
+      ],
+      "id": "fab-kor-0556",
+      "base": "7762a3f412a6578a8f010af307c59b797c4fa244"
+    },
+    "FAB-KIYAMET-0556": {
+      "agent": "gpt-6.3-astra",
+      "branch": "dot/ultra-kiyamet-0556",
+      "paths": [
+        "tools/blender/kiyamet.py",
+        "assets/hero/kiyamet.glb",
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py"
+      ],
+      "id": "fab-kiyamet-0556",
+      "base": "7762a3f412a6578a8f010af307c59b797c4fa244"
+    }
+  }
 }
