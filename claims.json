@@ -1,1 +1,1 @@
-{"version":1,"claims":{"SECIM-TEMIZLIK":{"agent":"manual","branch":"fix/secim-temizlik","paths":["src/js/cekirdek/10_main.js","src/js/x","src/css","index.html","docs/oto"],"id":"d981b4c94c0445aeac81b0c0d062d42","base":"1d6b91dde9aaf7f48f513ed997f2646764c35ee3"}}}
+{"version":1,"claims":{"SECIM-TEMIZLIK":{"agent":"manual","branch":"fix/secim-temizlik","paths":["src/js/cekirdek/10_main.js","src/js/x","src/css","index.html","docs/oto","src/js/gorsel/99zzzzzzz_cls17.js"],"id":"d981b4c94c0445aeac81b0c0d062d42","base":"1d6b91dde9aaf7f48f513ed997f2646764c35ee3"}}}
