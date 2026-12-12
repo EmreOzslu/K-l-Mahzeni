@@ -137,24 +137,42 @@ const AN17={
  arbalet:[G.xb(.16),G.xb(.3,.05,.45),G.xb(.12,0,.2,2,1)]};
 /* rahibe/bekçi/dansçı kendi beceri animasyonlarını kullanır (99w_cls10); yalnız ortak combo1/2 yerine tekrar + aynalama */
 for(const c in AN17)AN17[c].forEach((k,i)=>{ANIMS['c17_'+c+'_'+i]=k;});
-const CH17={i:0,t:0,fx:0};
+const CH17={i:0,t:0,fx:0,cast:null,stamp:-1,contact:0,hit:false};
+/* Yarma: mOnCombo yalnız kabul edilen temel saldırının gerçek örneğini taşır.
+   P.pend kesik izini başlatır; ARCH.arc temas için ayrıca bekler. */
+{const _mc=mOnCombo;mOnCombo=function(s,i){
+ if(CLS17.on&&P&&P.cls==='sovalye'&&s.sk===SKILLS.s_yarma&&i<3&&P.pend){
+  CH17.cast=s;CH17.stamp=P.actStamp;CH17.hit=false;
+  CH17.contact=Math.min(.9,(P.pend.t+(i===2?.16:.08)/s.speed)/P.actDur);
+ }
+ return _mc.apply(this,arguments);};}
+function yarma17(p){return p.cls==='sovalye'&&p.actSk===SKILLS.s_yarma&&p.actStamp===CH17.stamp&&CH17.cast?.combo===p.combo;}
 {const _us=useSkill;useSkill=function(idx){const st0=P&&P.actStamp;const r=_us.apply(this,arguments);
  try{if(!CLS17.on||!P||idx!==0||P.actStamp===st0||!P.act||!P.load||P.actSk!==SKILLS[P.load[0]])return r;
-  const ch=AN17[P.cls];if(!ch||P.act==='combo3'||P.act==='rollstrike')return r;CH17.i=CH17.t>0?(CH17.i+1)%3:0;CH17.t=1.1;CH17.fx=0;
+  const ch=AN17[P.cls];if(!ch||P.act==='combo3'||P.act==='rollstrike')return r;
+  CH17.i=yarma17(P)?P.combo:CH17.t>0?(CH17.i+1)%3:0;CH17.t=1.1;CH17.fx=0;
   P.act='c17_'+P.cls+'_'+CH17.i;
  }catch(e){}return r;};}
 XTICK.push(dt=>{if(CH17.t>0)CH17.t-=dt;});/* zincir penceresi oyun zamanıyla (yavaş çekimde de doğru) */
 /* 91_rig10'un genel kombo bükmesi (ayna/ek eğim) bu animasyonlara karışmasın */
 {const _ar=animRig;animRig=function(r,dt,s){if(s&&typeof s.act==='string'&&s.act.charCodeAt(0)===99&&s.act.startsWith('c17_')&&typeof P!=='undefined'&&P&&r===P.rig){r.cbS10=P.actStamp;r.cb10=0;}return _ar.apply(this,arguments);};}
 /* bitirici (3.) vuruş efekti, darbe anında bir kez */
-XTICK.push(()=>{if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||!P.act||CH17.fx||!P.act.startsWith('c17_')||!P.act.endsWith('_2'))return;
- if(P.actT/Math.max(.01,P.actDur)<.4)return;CH17.fx=1;snd17(P.cls+'_fin',.8);if(LOW||!FX13.on)return;
+/* Ustalık alanı aynı s ile başka bir merkezden vurabilir; yalnız oyuncunun kendi yayı. */
+ON.add('hit',(e,s,dmg,crit,o)=>{
+ if(s!==CH17.cast||CH17.hit||!(dmg>0)||!o||!CLS17.on||MODE!=='play'||!P||P.dead||P.pend||P.roll>0||!yarma17(P))return;
+ if(o.fx!==P.x||o.fz!==P.z||P.act!=='c17_sovalye_'+s.combo)return;
+ CH17.hit=true;CH17.contact=P.actT/P.actDur;
+ if(s.combo===2)finish17();
+},0,'yarma17');
+XTICK.push(()=>{if(P&&P.act&&!yarma17(P)&&P.actT/Math.max(.01,P.actDur)>=.4)finish17();});
+function finish17(){if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||!P.act||CH17.fx||!P.act.startsWith('c17_')||!P.act.endsWith('_2'))return;
+ CH17.fx=1;snd17(P.cls+'_fin',.8);if(LOW||!FX13.on)return;
  try{const fx=P.x+Math.sin(P.face)*1.1,fz=P.z+Math.cos(P.face)*1.1,A=CLS17.A[P.cls]||{};
   if(P.cls==='rahip'){spr13('dsmoke',fx,.4,fz,1.8,.7,{col:0x0c2014,op:.85,gr:1,up:.5});spr13('ember',fx,.5,fz,1.1,.4,{col:A.hand,gr:1.8});decal13('rune',fx,fz,2.2,4,{col:0x3aff90,op:.5,spin:1.2});}
   else if(P.cls==='cadi'){spr13('bolt',P.x+Math.sin(P.face)*.7,1.5,P.z+Math.cos(P.face)*.7,1.4,.3,{col:A.hand,gr:.9});spr13('rune',P.x,1.2,P.z,1.6,.45,{col:0x7fb8ff,gr:1});}
   else if(P.cls==='sovalye'){spr13('smoke',fx,.3,fz,1.6,.6,{gr:1.2,up:.3,op:.7});spr13('ember',fx,.4,fz,1,.35,{col:A.hand,gr:1.6});try{shake(.18);}catch(e){}}
   else spr13('ember',P.x,1.2,P.z,.7,.3,{col:A.hand,gr:1.3});
- }catch(e){}});
+ }catch(e){}}
 
 /* ================= Y6 · Sınıf ses imzaları (SX2 sentezi; dosya yok, ilk çalışta üretilip önbelleğe alınır) =================
    _atk: her saldırı/beceri başında, mevcut sesin üstüne ince katman · _fin: zincirin bitirici vuruşu · soul: ruh kahramana ulaşınca

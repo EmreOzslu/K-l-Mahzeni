@@ -37,6 +37,7 @@ function attack180(p){
  const tags=sk.tags||[],a=sk.a,strike=tags.includes('attack');
  if(!strike&&!tags.includes('spell'))return null;
  const light=(p.load&&p.load[0]&&SKILLS[p.load[0]]===sk)||/^combo[123]$/.test(p.act);
+ if(yarma17(p))return p.combo===2?'light_c':p.combo===1?'light_b':'light_a';
  const ix=p.combo||p.pc||0;
  return light?(ix===2?'light_b':ix===3?'light_c':'light_a'):'heavy';
 }
@@ -76,6 +77,7 @@ function applyBody180(r,K,p=P,stamp=last){
   if(key&&(S.attackStamp!==p.actStamp||S.attack!==p.act)){
    S.attackStamp=p.actStamp;S.attack=p.act;S.contact=impact180(p);
   }
+  if(key&&yarma17(p))S.contact=CH17.contact;
   const cue=a&&a.vurgu>0&&a.vurgu<a.sn?a.vurgu/a.sn:.48;
   const phase=key?remap180(t,S.contact||.32,cue):0;
   const attackWeight=key?ease180(t/.095)*(1-ease180((t-.75)/.25)):0;
