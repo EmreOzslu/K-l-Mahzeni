@@ -1,14 +1,4 @@
 {
   "version": 1,
-  "claims": {
-    "KM-KNIGHT-ASH-20261212": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-knight-ash-20261212",
-      "branch": "dot/km-knight-ash",
-      "base": "6a0f0d5b61e77f33078ed13e47a63cb0a56809b8",
-      "paths": [
-        "src/js/x/170_sovalye.js"
-      ]
-    }
-  }
+  "claims": {}
 }
