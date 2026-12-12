@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "KM-RED-CARRY": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-red-carry",
-      "branch": "dot/km-red-carry",
-      "base": "46788c36ff5349b02e824e330319ce43c7388764",
-      "paths": [
-        "src/js/x/214_silah_tutus.js"
-      ]
-    },
     "KM-MATTE-CLOTH": {
       "agent": "gpt-6.3-astra",
       "id": "km-matte-cloth",
@@ -18,18 +9,6 @@
       "paths": [
         "src/js/x/223_yeni_zirh.js",
         "src/js/x/213_pelerin_akisi.js"
-      ]
-    },
-    "KM-ICON-LINES": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-icon-lines",
-      "branch": "dot/km-icon-lines",
-      "base": "46788c36ff5349b02e824e330319ce43c7388764",
-      "paths": [
-        "src/js/paket/14_more.js",
-        "src/js/dunya/99y_nav11.js",
-        "src/js/arayuz/99zzzzzzz_mmic16.js",
-        "src/js/arayuz/99zzzz_set14.js"
       ]
     },
     "KM-LEVEL-NO-HITCH": {
@@ -41,6 +20,17 @@
         "src/js/oynanis/07_combat.js",
         "src/js/oynanis/07c_mastery.js",
         "src/css/229_seviye_sakin.css"
+      ]
+    },
+    "KM-DAILY-NO-MODAL": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-daily-no-modal",
+      "branch": "dot/km-daily-no-modal",
+      "base": "d21341d4cd124f50f85a5735fe4ac6f8a2e58a25",
+      "paths": [
+        "src/js/arayuz/09_ui.js",
+        "src/js/paket/61_v15.js",
+        "src/css/99_zz230_bildirim.css"
       ]
     }
   }
