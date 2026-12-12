@@ -38,7 +38,8 @@
       "paths": [
         "src/js/cekirdek/03_engine.js",
         "src/js/cekirdek/10_main.js",
-        "src/js/arayuz/11_pad.js"
+        "src/js/arayuz/11_pad.js",
+        "src/js/paket/60_final.js"
       ]
     }
   }
