@@ -26,8 +26,13 @@ async function requestLandscape87(){
  }
 }
 for(const id of ['bNew','bCont'])document.getElementById(id)?.addEventListener('click',requestLandscape87,true);
+// Slot buttons are rebuilt on each open; capture preserves the original tap for lock().
+document.getElementById('slotO')?.addEventListener('click',e=>{
+ const b=e.target.closest?.('button[data-sl]');
+ if(b&&/^[np]\d+$/.test(b.dataset.sl))requestLandscape87();
+},true);
 function syncLandscape87(){
- const blocked=!!MOBILE&&LAND87.media.matches&&!LAND87.trying&&(IS_APK||LAND87.armed||MODE==='play'),old=LAND87.blocked;
+ const blocked=!!MOBILE&&LAND87.media.matches&&!LAND87.trying&&(IS_APK||LAND87.armed||MODE==='create'||MODE==='ship176'||MODE==='play'),old=LAND87.blocked;
  document.body.classList.toggle('port',!MOBILE&&LAND87.media.matches);
  document.body.classList.toggle('land',!LAND87.media.matches);
  if(blocked===old)return;
@@ -53,6 +58,10 @@ function syncLandscape87(){
 }
 function orientLandscape87(){syncLandscape87();if(!landscapeBlock87())reflowHud(90);}
 addEventListener('resize',orientLandscape87,{passive:true});
+// Some browsers restore a suspended tab without replaying its orientation event.
+function resumeLandscape87(){if(MOBILE&&!document.hidden)orientLandscape87();}
+addEventListener('pageshow',resumeLandscape87,{passive:true});
+document.addEventListener('visibilitychange',resumeLandscape87,{passive:true});
 addEventListener('orientationchange',()=>{orientLandscape87();setTimeout(orientLandscape87,220);},{passive:true});
 if(LAND87.media.addEventListener)LAND87.media.addEventListener('change',orientLandscape87);
 else if(LAND87.media.addListener)LAND87.media.addListener(orientLandscape87);

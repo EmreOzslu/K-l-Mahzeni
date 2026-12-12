@@ -140,9 +140,23 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  // Tavan çizilmez: oyundaki kesit kamera açısı için kiriş ve döşeme göz hizasını kapatmaz.
  for(const [x,y,z,a] of [[-2.10,0,2.63,.81],[-2.59,0,.18,.91],[-2.28,0,-1.8,.84],[2.65,0,-.35,.95],[2.54,.95,-.32,.64],[-2,0,-5,.82],[2.1,0,-5.2,.85]])panel(cargo,x,y,z,a,a*.94,a*.83);
  inst(hold,box,hwood,floor);inst(hold,box,hwood,cargo);
- const ladder=group(hold,1.14,0,-4.74);ladder.rotation.x=-.19;
- for(const n of [-1,1])bx(ladder,oiled,n*.41,1.46,0,.115,3.10,.152);
- for(let i=0;i<10;i++)bx(ladder,hwood,0,.19+i*.275,.012,.90,.091,.145);
+ // The continuous stair uses the same trajectory as the actors. Eight open
+ // oak treads, upper lip and a rail; cabin and deck now have different elevations.
+ const stair175={x:.86,z:-3.16,n:8,run:.236,rise:.20},floorY175=-1.60;
+ const stair=group(hold,stair175.x,0,stair175.z);
+ hold.position.y=floorY175;
+ for(let i=1;i<=stair175.n;i++){
+  const z=-stair175.run*i,y=stair175.rise*i;
+  bx(stair,hwood,0,y-.041,z,1.11,.082,.260);
+  bx(stair,trim,0,y-.069,z+.115,1.13,.070,.042);
+  if(i%2)bx(stair,bronze,.46,y+.005,z,.028,.012,.028);
+ }
+ for(const n of [-1,1]){
+  pipe(stair,[[n*.53,.64,.04],[n*.53,1.06,-.49],[n*.53,1.58,-1.12],[n*.53,2.22,-1.89]],.037,oiled,14,8);
+  for(const i of [0,3,6,8])bx(stair,trim,n*.52,.357+i*.20,-i*.236,.063,.68,.067);
+ }
+ bx(stair,oiled,0,1.548,-2.18,1.48,.10,.56);
+
  const bunk=group(hold,-.76,0,1.05);
  bx(bunk,trim,0,.15,0,.85,.23,2.04);bx(bunk,quilt,0,.267,0,.82,.10,1.94);
  mesh(bunk,ball,linen,0,.32,.77,.351,.086,.24);
@@ -311,7 +325,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   gl_FragColor=vec4(mix(vec3(.048,.061,.071),ink,mood),1.);
  }`}));
  const oceanG=G(new T.PlaneGeometry(185,170,45,40).rotateX(-Math.PI/2).translate(0,0,-32));
- mesh(exterior,oceanG,ocean,0,-.91,0);
+ const oceanSurface=mesh(exterior,oceanG,ocean,0,-.91,0);
  // İnce yağmur tek çizim: cam alanında görülebilir, yüzleri örtmez.
  if(!reduce){
   const rainP=[],rainA=[];
@@ -356,27 +370,37 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  // Continuous blocking in scene time; camera cuts and viewport never move an actor.
  // Seconds are locked to the Turkish/English narrative clock in 176 (not shot-local time).
  const heroPath=[
-  [0,-.16,.94,2.93], [14.15,-.16,.94,2.93], [16.10,.18,-2.00,2.93],
-  [17.65,.67,-3.42,2.54], [18.4,.85,-3.65,2.40], [21.60,.70,-3.92,-1.90+Math.PI*2],
+  [0,-.16,.94,2.93], [14.15,-.16,.94,2.93], [15.83,.56,-2.13,2.89],
+  [16.63,.86,-3.16,Math.PI], [19.14,.86,-5.05,Math.PI], [19.72,.87,-5.19,3.46],
+  [21.65,.67,-4.92,-1.13+Math.PI*2], [24.30,.70,-3.92,-1.90+Math.PI*2],
   [66.9,.70,-3.92,-1.90+Math.PI*2], [69.2,.70,-3.92,3.06], [75.2,.68,-5.04,3.06],
   [78.3,.68,-5.04,-1.88+Math.PI*2], [100,.68,-5.04,-1.88+Math.PI*2],
   [107,.47,-5.62,3.39]
  ];
  const thyraPath=[
   [0,.43,-1.50,-.43], [5,.43,-1.50,-.43], [6.55,-.02,-.01,-.62], [11.45,-.02,-.01,-.62],
-  [12.65,.11,-.48,-2.83], [15.28,.67,-2.85,-3.28], [17.45,.92,-4.05,-3.28],
-  [18.52,.73,-4.22,-2.96], [20.93,-.44,-4.31,1.24-Math.PI*2],
+  [12.65,.11,-.48,-2.83], [15.11,.86,-3.16,-Math.PI], [17.62,.86,-5.05,-Math.PI],
+  [18.50,.06,-5.30,-1.78], [21.4,-.40,-4.62,1.24-Math.PI*2], [24.30,-.44,-4.31,1.24-Math.PI*2],
   [66.9,-.44,-4.31,1.24-Math.PI*2], [68.4,-.44,-4.31,-3.02], [73.7,-.55,-5.44,-3.02],
   [76.15,-.55,-5.44,1.26-Math.PI*2], [100,-.55,-5.44,1.26-Math.PI*2],
   [105.8,-.85,-5.91,-3.23]
  ];
- function placeActor175(actor,path,time){
+ function stairProgress175(time,guide){
+  const at=guide?15.11:16.63;
+  return ease((time-at)/2.51);
+ }
+ function stairHeight175(p){
+  const step=p*stair175.n,k=Math.floor(step);
+  return floorY175+stair175.rise*(k+ease(step-k));
+ }
+ function placeActor175(actor,path,time,guide=false){
   if(!actor)return 0;
   let i=1;while(i<path.length-1&&time>=path[i][0])i++;
   const a=path[i-1],b=path[i],p=clamp((time-a[0])/(b[0]-a[0])),v=ease(p);
   const dx=b[1]-a[1],dz=b[2]-a[2],d=Math.hypot(dx,dz);
   const da=Math.atan2(Math.sin(b[3]-a[3]),Math.cos(b[3]-a[3]));
-  const deckY=.018*ease((time-17.65)/.85);
+  const climb=stairProgress175(time,guide);
+  const deckY=stairHeight175(climb)+.018*ease((climb-.94)/.06);
   actor.position.set(a[1]+dx*v,deckY,a[2]+dz*v);
   actor.rotation.y=a[3]+da*v;
   return reduce||d<.05?0:Math.sin((time-5)*7.6)*Math.min(1,d/(b[0]-a[0])*1.45)*Math.sin(Math.PI*p);
@@ -391,7 +415,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   actor.rotation.set(Math.max(0,pitch),yaw,-.13*brace*(1-sit),'XYZ');
   berthUp.set(0,hip,0).applyQuaternion(actor.quaternion);
   const x=mix(-.76,-.16,sit),y=mix(mix(.52,.72,sit),hip,stand),z=mix(1.10,.94,sit);
-  actor.position.set(x-berthUp.x,y-berthUp.y,z-berthUp.z);
+  actor.position.set(x-berthUp.x,floorY175+y-berthUp.y,z-berthUp.z);
   return (brace+.7*sit)*(1-stand);
  }
  let last='',start=0;
@@ -401,8 +425,9 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   establish:[0,-1.4,.15,.50,-2.15,.23,-.46,-.36,5],
   hold:[-.32,.22,.30,-.10,-.18,.29,.30,.36,5.5],
   call:[-.23,-.65,.35,.02,-1.21,.32,.31,.26,6.8],
-  rise:[-.30,.35,.43,.26,-2.62,.40,.31,.16,6.0],
-  deck:[.02,-3.22,.48,.13,-3.84,.42,.32,.26,10.0],
+  rise:[-.30,.35,.43,.75,-4.60,.51,.31,.22,6.0],
+  stairs:[.75,-4.60,.51,.75,-4.71,.67,.22,.20,1.14],
+  deck:[.35,-4.88,.64,.13,-3.84,.42,.20,.26,8.5],
   look:[.04,-3.70,.64,.14,-3.88,.48,.22,.18,9],
   sea:[1.40,-5.01,.23,2.21,-5.49,.17,.43,.51,10],
   lee:[-1.38,-3.61,.21,-2.19,-4.24,.20,-.36,-.45,10],
@@ -417,13 +442,14 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  function render({time=0,beat='hold',shot,index=0,elapsed=0,speaking=false,mouth=0,phase,voiced}={}){
   if(dead)return;
   const b=beat==='wake'?'hold':beat==='arrival'?'harbor':shot==='rise'?'rise':beat;
-  const inside=b==='hold'||b==='call'||b==='rise',port=b==='harbor'||b==='land';
-  const take=inside?b:shot==='sea'&&index>6?'lee':shot==='hero'&&port?'portHero':shot==='arrival'?'land':shots[shot]?shot:b;
+  const inside=time<19.14,port=b==='harbor'||b==='land';
+  const airY=floorY175*(1-ease((time-16.20)/2.94));
+  const take=inside?(b==='deck'?'stairs':b):shot==='sea'&&index>6?'lee':shot==='hero'&&port?'portHero':shot==='arrival'?'land':shots[shot]?shot:b;
   const q=shots[take]||shots.hold,tag=take+index;
   if(tag!==last){last=tag;start=time-elapsed;}
   const clock=Math.max(elapsed,time-start),t=reduce?0:time,slide=reduce?.50:ease(clock/q[8]),wind=Math.sin(t*1.36),tilt=Math.sin(t*.89);
   hold.visible=inside;ship.visible=!inside;dock.visible=port;
-  seaMood.value=inside?.50:1;
+  seaMood.value=inside?.50:1;oceanSurface.position.y=inside?floorY175-.86:-.91;
   if(exterior.userData.rain)exterior.userData.rain.visible=!inside;
   skyPlane.visible=!inside&&!!sky.map;
   const matte=take==='mooring'&&seawall.map?seawall:harbor;
@@ -443,8 +469,8 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   rim.intensity=inside?.58:1.05;
   ambient.intensity=inside?.69:.80;
   lamp.intensity=(inside?2.25:1.05)*(1+.064*Math.sin(t*6.1)+.061*Math.sin(t*17.4));
-  lamp.position.set(inside?-.98:-1.68,inside?1.60:.83,inside?.59:-4.0);
-  fill.intensity=inside?(b==='call'?1.25:.74):.64;fill.position.set(1.8,2.30,inside?-2.14:-5.8);
+  lamp.position.set(inside?-.98:-1.68,inside?1.60+floorY175:.83,inside?.59:-4.0);
+  fill.intensity=inside?(b==='call'?1.25:.74):.64;fill.position.set(1.8,2.30+(inside?floorY175:0),inside?-2.14:-5.8);
   renderer.getViewport(view);
   const aspect=Math.max(.05,view.z/Math.max(1,view.w)),narrow=ease((1.14-aspect)/.67);
   const mobile=typeof document!=='undefined'&&document.body?.classList.contains('mob');
@@ -454,8 +480,8 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   const yaw=mix(q[6],q[7],slide)*(1-.60*narrow);
   const tx=mix(q[0],q[3],slide),tz=mix(q[1],q[4],slide)+(q[9]?dock.position.z:0),ty=mix(q[2],q[5],slide);
   const distance=Math.hypot(height,back);
-  look.set(tx,ty,tz);
-  cam.position.set(tx+Math.sin(yaw)*back,ty+height,tz+Math.cos(yaw)*back);
+  look.set(tx,ty+airY,tz);
+  cam.position.set(tx+Math.sin(yaw)*back,ty+airY+height,tz+Math.cos(yaw)*back);
   // Preserve the far side of the cutaway and the ribs, hide only the near-side wall.
   holdSide[0].visible=yaw>=0;holdSide[1].visible=yaw<0;
   world.fog.near=distance+(inside?3.0:4.8);world.fog.far=distance+(inside?17:54);
@@ -471,16 +497,17 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    harborPlane.rotation.x=-.73;
   }
   if(cast){
-   const blend=ease((time-17.55)/.9);
+   const blend=ease((time-18.8)/.78);
    actors.position.y=ship.position.y*blend;
    actors.rotation.set(ship.rotation.x*blend,0,mix(hold.rotation.z,ship.rotation.z,blend));
    const th=cast.thyra,h=cast.hero;
    if(h)h.visible=true;
    if(th)th.visible=time>=5;
    if(h)h.rotation.set(0,0,0);
-   const heroStep=placeActor175(h,heroPath,time),thyraStep=placeActor175(th,thyraPath,time);
-   const bracing=wakeActor175(h,time);
-   cast.update?.({beat:b,shot,index,time,elapsed,speaking,mouth,phase,voiced,heroStep,thyraStep,bracing});
+   const heroStep=placeActor175(h,heroPath,time),thyraStep=placeActor175(th,thyraPath,time,true);
+   const bracing=wakeActor175(h,time),hStair=stairProgress175(time,false),tStair=stairProgress175(time,true);
+   const stairGait=p=>p>0&&p<1?Math.sin(Math.PI*p*stair175.n)*ease(p*8)*ease((1-p)*8):0;
+   cast.update?.({beat:b,shot,index,time,elapsed,speaking,mouth,phase,voiced,heroStep,thyraStep,bracing,hClimb:stairGait(hStair),tClimb:stairGait(tStair)});
   }
   const exposure=renderer.toneMappingExposure;
   try{renderer.toneMappingExposure=inside?1.09:1.17;renderer.render(world,cam);}

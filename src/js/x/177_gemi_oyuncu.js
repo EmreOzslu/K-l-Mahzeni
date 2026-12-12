@@ -221,7 +221,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   target.getWorldPosition(foil);a.copy.worldToLocal(foil);
   return Math.max(-1,Math.min(1,foil.x/Math.max(.25,Math.hypot(foil.x,foil.z)*.63)));
  }
- function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,heroStep=0,thyraStep=0,bracing=0}={}){
+ function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,heroStep=0,thyraStep=0,bracing=0,hClimb=0,tClimb=0}={}){
   if(closed)return;
   const hold=beat==='hold'||shot==='wake',rise=beat==='rise'||shot==='rise',call=beat==='call'&&!rise;
   const deck=beat==='deck'||beat==='look',harbor=beat==='harbor'||beat==='land';
@@ -264,7 +264,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
     lanternLift=.23*P(.37,.65,.88);brow=.27*P(.28,.46,.85);answer=.49*P(.38,.65,.94);break;
   }
   if(H){
-   const a=H,inMotion=reducedMotion?0:heroStep;
+   const a=H,inMotion=reducedMotion?0:heroStep*(1-.65*Math.abs(hClimb));
    const foilLook=eyeToward(a,thyra),down=i===6?.16:i===11?.075:.035;
    const caution=i===6||i===11?answer:0,breath=reducedMotion?0:.021*Math.sin(time*2.38);
    a.copy.position.x=-.012*answer;
@@ -274,11 +274,12 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    restTurn(a,'head',down*answer-.08*P(.65,.82,1),(.062+.23*answer)*foilLook,.013+.059*caution+.16*bracing);
    for(const d of ['l','r']){
     const sign=d==='l'?a.armSign:-a.armSign,move=inMotion*sign;
+    const lift=Math.max(0,hClimb*(d==='l'?1:-1));
     const support=Math.min(1,bracing*(d==='l'?.70:.25)),brace=(d==='r'?caution:answer*.20)+support;
     aim(a,'upperarm_'+d,'lowerarm_'+d,sign*(.17+.11*brace+.38*support),-1,.24*move+.17*brace-.48*support);
     aim(a,'lowerarm_'+d,'hand_'+d,sign*(.076-.20*brace),-1+.14*brace,.15+.28*move+.29*brace-.43*support);
-    aim(a,'thigh_'+d,'calf_'+d,sign*.062,-1,move*.35+.048*answer+.46*bracing);
-    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-move)*.50-.61*bracing);
+    aim(a,'thigh_'+d,'calf_'+d,sign*.062,-1,move*.35+.048*answer+.46*bracing+.75*lift);
+    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-move)*.50-.61*bracing-.88*lift);
     aim(a,'foot_'+d,'ball_'+d,0,-.20,1);
    }
   }
@@ -293,6 +294,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    restTurn(a,'head',-.038+nod+ocean*.38,look*.18,tilt);
    for(const d of ['l','r']){
     const left=d==='l',s=left?a.armSign:-a.armSign,swing=gait*s;
+    const stepLift=Math.max(0,tClimb*(left?1:-1));
     // Sol el sözün yönünü gösterir; sağ el ışığın ağırlığını taşır.
     const lift=left?(beckon+point+guard):lanternLift*.72, reach=(left?point:0);
     aim(a,'upperarm_'+d,'lowerarm_'+d,s*(.12+.31*reach+.10*beckon),-1+lift*.60,.12+.50*lift+.24*swing);
@@ -304,8 +306,8 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
      restTurn(a,name+'_01_'+d,-.16+open*.19-grip*.35,0,0);
      restTurn(a,name+'_02_'+d,-.13+open*.17-grip*.39,0,0);
     }
-    aim(a,'thigh_'+d,'calf_'+d,s*(.049+.015*weight),-1,swing*.35+.026*inhale);
-    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-swing)*.48);
+    aim(a,'thigh_'+d,'calf_'+d,s*(.049+.015*weight),-1,swing*.35+.026*inhale+.70*stepLift);
+    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-swing)*.48-.82*stepLift);
     aim(a,'foot_'+d,'ball_'+d,0,-.20,1);
    }
    if(a.lamp){
