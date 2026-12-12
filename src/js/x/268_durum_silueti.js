@@ -1,6 +1,7 @@
 /* An effect on the enemy means the status is active, not merely that the attack used
    that element. One streamed mesh for nearby foes, depth-tested against the room. */
-const AIL283=(()=>{
+// Hoisted deliberately: the original boot switches to town before the x modules run.
+var AIL283=(()=>{
  const max=12,geo=new THREE.BufferGeometry(),count=max*24*3;
  const pp=new THREE.BufferAttribute(new Float32Array(count*3),3).setUsage(THREE.DynamicDrawUsage);
  const cc=new THREE.BufferAttribute(new Float32Array(count*3),3).setUsage(THREE.DynamicDrawUsage);
