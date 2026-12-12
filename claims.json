@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "KM-TOUCH-TARGETS": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-touch-targets",
-      "branch": "dot/km-touch-targets",
-      "base": "34d9d346294f64505ff2bde0bc2b1340d4840922",
-      "paths": [
-        "src/css/228_dokunma_hedef.css"
-      ]
-    },
     "KM-RED-CARRY": {
       "agent": "gpt-6.3-astra",
       "id": "km-red-carry",
