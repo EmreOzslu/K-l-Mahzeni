@@ -38,6 +38,19 @@
         "src/js/oynanis/08_events.js",
         "src/js/oynanis/07_combat.js"
       ]
+    },
+    "KM-WELL-ENTRY": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-well-entry",
+      "branch": "dot/km-well-entry",
+      "base": "634cb46625e8f1f244690eaaf6548ad6d7849c42",
+      "paths": [
+        "src/js/dunya/99zzzzzzzzzzzzz_kale21.js",
+        "src/js/dunya/99y_nav11.js",
+        "src/js/arayuz/09b_hud.js",
+        "src/js/arayuz/10b_click.js",
+        "src/js/cekirdek/10_main.js"
+      ]
     }
   }
 }
