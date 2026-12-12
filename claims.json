@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-ARB-TAHKIM-1057": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-arb-tahkim-1057",
-      "branch": "dot/ultra-arb-tahkim-1057",
-      "base": "a5ad22b46cb808afb66f88b30cc0c64d4b811980",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/tahkim_muhru.py",
-        "assets/hero/tahkimmuhru.glb"
-      ]
-    },
     "FAB-MIZRAK-GONDER-1128": {
       "agent": "gpt-6.3-astra",
       "id": "fab-mizrak-gonder-1128",
@@ -20,6 +8,18 @@
       "base": "8c4397dfb74b1a86f06d594cbff695ee377d8a3c",
       "paths": [
         "src/js/x/207_kizil_gonder.js"
+      ]
+    },
+    "FAB-CADI-YAGMUR-1228": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-cadi-yagmur-1228",
+      "branch": "dot/ultra-cadi-yagmur-1228",
+      "base": "d1089848a63f55ff2b156b87152b086a6bdaa8c6",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/yagmur_muhru.py",
+        "assets/hero/yagmurmuhru.glb"
       ]
     }
   }
