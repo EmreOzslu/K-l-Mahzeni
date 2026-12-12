@@ -85,7 +85,7 @@ function updateEnemies(dt){const L=Z.enemies;let SW=null;const unswap=()=>{if(SW
   const R0=e.rig;R0.root.position.set(e.x,R0.root.position.y,e.z);R0.yaw.rotation.y+=angDiff(e.face,R0.yaw.rotation.y)*Math.min(1,dt*10);
   if(e.ail.frozen>0){R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(0x3080b0));}
   else R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(e.flash>.06?0xffffff:e.flash>0?0x803020:e.ail.shock>0&&Math.sin(T*30)>0?0x403060:e.breach?0x5a1080:e.ail.stunned>0?0x302810:0));
-  if(!gmEnemy(e,dt,mvSpd)&&e.ail.frozen<=0)animRig(R0,e.ail.stunned>0?0:dt,{spd:mvSpd,act:e.act,actT:e.actT,actDur:e.actDur,hurt:e.hurt,T});else if(R0.gm)gmFlash(R0,e.flash>.06?0xffffff:e.ail.frozen>0?0x3080b0:e.flash>0?0x803020:null);
+  if(!TEMAS272.held(e)&&!gmEnemy(e,dt,mvSpd)&&e.ail.frozen<=0)animRig(R0,e.ail.stunned>0?0:dt,{spd:mvSpd,act:e.act,actT:e.actT,actDur:e.actDur,hurt:e.hurt,T});else if(R0.gm)gmFlash(R0,e.flash>.06?0xffffff:e.ail.frozen>0?0x3080b0:e.flash>0?0x803020:null);
   if(e.ail.stunned>0&&chance(.15))PA.emit(e.x+R(-.3,.3),(1.9*(e.d.sc||1)),e.z+R(-.3,.3),R(-.5,.5),.3,R(-.5,.5),.4,.08,[1,1,.6],0,0,0);
   if(e.bar){e.bar.visible=e.hp<e.max||e.ail.stunB>0;if(e.bar.visible){e.fg.scale.x=Math.max(0,e.hp/e.max);e.sb.scale.x=Math.min(1,e.ail.stunB);e.bar.quaternion.copy(camera.quaternion);}}
   if(e.shieldT>0){e.shieldT-=dt;if(!e.shieldM){e.shieldM=new THREE.Mesh(FXG.sph,fadeMat(0xffe080,.25));e.shieldM.scale.setScalar(1.1*(e.d.sc||1));e.shieldM.position.y=.9*(e.d.sc||1);e.rig.root.add(e.shieldM);}e.shieldM.visible=true;}else if(e.shieldM)e.shieldM.visible=false;
@@ -188,7 +188,7 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  let tot=0,top='phys',tv=0;for(const el of ELS){const v0=s.pk[el]*mult;if(!v0){p[el]=0;continue;}let v=v0*(1-clamp(e.res[el],-100,90)/100)*more;if(crit)v*=ST.critM;p[el]=v;tot+=v;if(v>tv){tv=v;top=el;}}
  tot=Math.max(1,Math.round(tot*R(.93,1.07)));e.hp-=tot;if(NET.on&&!NET.host&&e.nid!=null)sendP(NET.peers[0],{k:'dm',z:zoneKey(),n:e.nid,v:tot});e.flash=.11;e.hurt=Math.min(1,e.hurt+.5);aggro(e);if(e.bar)e.bar.visible=true;
  {const fx0=o.fx!=null?o.fx:P.x,fz0=o.fz!=null?o.fz:P.z,l0=Math.hypot(e.x-fx0,e.z-fz0)||1;dmgNum(e.x,e.z,tot,top,crit,0,(e.x-fx0)/l0,(e.z-fz0)/l0);}
- e.sq=1;const melee=s.sk&&s.sk.tags&&s.sk.tags.includes('melee');if(s.key&&(melee||crit))camPunch(e.x-P.x,e.z-P.z,(crit?.16:.06)*feel());if(crit&&s.key){critFlash();vSprite(e.x,1.2,e.z,'star_06',0xfff0b0,2.2,.25,1.5);}if(melee){hitstop(Math.min(.075,(crit?.065:.04)*feel()));rumble(crit?.7:.15,crit?.5:.35,crit?120:45);if(navigator.vibrate&&MOBILE)try{navigator.vibrate(crit?25:10);}catch(_){}}
+ e.sq=1;const melee=s.sk&&s.sk.tags&&s.sk.tags.includes('melee');if(!o.local272&&s.key&&(melee||crit))camPunch(e.x-P.x,e.z-P.z,(crit?.16:.06)*feel());if(crit&&s.key){critFlash();vSprite(e.x,1.2,e.z,'star_06',0xfff0b0,2.2,.25,1.5);}if(melee){if(!o.local272)hitstop(Math.min(.075,(crit?.065:.04)*feel()));rumble(crit?.7:.15,crit?.5:.35,crit?120:45);if(navigator.vibrate&&MOBILE)try{navigator.vibrate(crit?25:10);}catch(_){}}
  if(p.fire>0&&chance(s.ign+(crit?.25:0))){const dps=p.fire*.28,dur=4*(1+ST.igniteDur/100);if(dps*dur>A.ignD*A.ign){A.ignD=dps;A.ign=dur;}}
  if(p.cold>0)A.frz+=p.cold/(e.max*(e.boss?1.3:.4))*s.frz;
  if(p.light>0&&chance(s.shk+(crit?.2:0)))A.shock=4;
@@ -199,10 +199,10 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  if(P.buff.hirs&&chance(.25))dropGold(RI(1,4)*(1+Z.alvl*.3),e.x+R(-.5,.5),e.z+R(-.5,.5));
  const kd=o.kb||(s.atk?2.5:1.2);if(!e.boss&&o.fx!=null){const l=Math.hypot(e.x-o.fx,e.z-o.fz)||1;e.kb[0]+=(e.x-o.fx)/l*kd;e.kb[1]+=(e.z-o.fz)/l*kd;}
  if(top==='phys'||s.atk)blood(e.x,.9,e.z,crit?10:5);
- TRACE271.hit(s,o);EPIC266.hit(e,s,o);
+ TRACE271.hit(s,o);EPIC266.hit(e,s,o);if(o.local272)TEMAS272.hit(e,s,o);
  const metalVoice=surface265.armor(e,s,o,top);
  const voiced=cue262.hit(e,s,crit,o,metalVoice)||metalVoice;
- if(crit){if(!voiced)sfx('crit');hitstop(.05);if(melee)shake(.12);}else if(!voiced)sfx(melee?'flesh':'hit');if(!voiced&&melee&&(e.max>60||e.res.phys>0))sfx('clang');
+ if(crit){if(!voiced)sfx('crit');if(!o.local272){hitstop(.05);if(melee)shake(.12);}}else if(!voiced)sfx(melee?'flesh':'hit');if(!voiced&&melee&&(e.max>60||e.res.phys>0))sfx('clang');
  if(e.hp>0&&s.key)mOnHit(e,s,tot,crit,melee);if(e.hp>0&&s.key&&!e.dead)uHit(e,s,tot,crit);
  if(e.hp<=0&&!e.dead){const dx=e.x-(o.fx!=null?o.fx:P.x),dz=e.z-(o.fz!=null?o.fz:P.z);killEnemy(e,s,{dx,dz,crit,over:-e.hp/e.max,el:top,force:(o.kb||2)/3,big:o.kb>=5&&chance(.5)});}return tot;}
 function luckyHit(e,s){const c=(s.coef||.5)*(1+ST.luck/100);
@@ -371,7 +371,7 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  const fire=()=>{if(melee&&!TRACE271.will(s)){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
  const dl=melee?Math.min(.17,P.actDur*.32):['proj','chain'].includes(sk.a)?Math.min(.1,P.actDur*.27):0;
  P.actContact07=dl+firstSkillImpact07(s);P.actContactStamp07=P.actStamp;
- surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);TRACE271.accept(s);TRACE271.focus(s);
+ TEMAS272.begin(s);surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);TRACE271.accept(s);TRACE271.focus(s);
  if(dl>0)P.pend={t:dl,fn:fire};else fire();if(P.cls==='arbalet'&&(sk.tags.includes('projectile')||sk.a==='cone'))after(.05,()=>{if(!cue262.released(s))sfx('xb');});netUseSkill(key,t);
  if(idx===0&&s.combo!=null)mOnCombo(s,s.combo);comboCheck(sk,s,t);
  if(sk.gen&&!ST.bloodMagic)P.mp=Math.min(ST.maxMp,P.mp+sk.gen);

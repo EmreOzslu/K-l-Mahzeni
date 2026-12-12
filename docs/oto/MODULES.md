@@ -439,3 +439,4 @@
 | `x/256_esnek_darbe.js` | 256 · Sadece animasyon: kesintisiz tempo ve eklemlere yayılan ağırlık. | 2 |
 | `x/257_dusman_darbe_tepkisi.js` | 257 · Ağır darbe omuz/başta devam eder; hafif darbe kısa geri sekme. | 2 |
 | `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 7 |
+| `x/259_temas.js` | Animasyon saati ayrı tutulur. Hasar, yapay zekâ ve bekleme süreleri ilerler. | 2 |

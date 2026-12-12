@@ -13,8 +13,8 @@ const FLUID269=(()=>{
  // Split at the existing strike accent; both sides use the same derivative.
  function remap(t,c,a){
   t=unit180(t);c=clamp(c,.04,.95);a=clamp(a,.04,.95);
-  const h=1-c,u=a/c,v=(1-a)/h,d=tangent(u,v,c,h);
-  return t<=c?hermite(0,a,.72*u,d,c,t/c):hermite(a,1,d,.67*v,h,(t-c)/h);
+  const h=1-c,u=a/c,v=(1-a)/h,d=Math.min(2.25*Math.min(u,v),1.32*tangent(u,v,c,h));
+  return t<=c?hermite(0,a,.55*u,d,c,t/c):hermite(a,1,d,.67*v,h,(t-c)/h);
  }
  function lane(data){
   const d=data.map(([t,v],i)=>{

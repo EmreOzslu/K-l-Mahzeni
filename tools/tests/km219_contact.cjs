@@ -7,7 +7,7 @@ const ctx={state:'running',currentTime:0,
  createBuffer(ch,n,hz){buffers++;assert.equal(ch,1);assert.equal(hz,22050);const a=new Float32Array(n);return {getChannelData:()=>a};},
  createBufferSource(){return {playbackRate:{value:1},connect(g){this.g=g;},start(){seen.push(this);},disconnect(){this.done=true;}};},
  createGain(){return {gain:{value:0},connect(node){assert.equal(node,sandbox.AU.m);},disconnect(){this.done=true;}};}};
-const sandbox={P,SET,AU:{ctx,m:{}},MODE:'play',Z:{},PROJ:[],ON:{add(n,f){hooks[n]=f;}},uCast:()=>42};
+const sandbox={P,SET,cue262:{handled:()=>false},audible10:()=>SET.sound,AU:{ctx,m:{}},MODE:'play',Z:{},PROJ:[],ON:{add(n,f){hooks[n]=f;}},uCast:()=>42};
 vm.runInNewContext(src,sandbox);
 function cast(m='sword',step=0,a='arc'){
  P.rig.wm10=m;P.actStamp++;const s={sk:{a}};P.actSk=s.sk;

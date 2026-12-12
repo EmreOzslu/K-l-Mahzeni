@@ -3,7 +3,7 @@
 function wClass(){const w=P.eq&&P.eq.weapon;const n=((w&&(w.base||''))+' '+(w&&w.name||'')).toLocaleLowerCase('tr');if(/balta|gürz|çekiç|topuz|tokmak|büyük|iki el|ağır|kazma|orak|teber/.test(n))return'agir';if(/hançer|bıçak|yay|tatar|asa|değnek|kama|ince/.test(n))return'hafif';return P.cls==='sovalye'?'agir':P.cls==='avci'?'hafif':'orta';}
 let WCL='orta';setInterval(()=>{try{const w=wClass();if(w!==WCL){WCL=w;calcStats();}}catch(e){}},1500);
 {const _cs=calcStats;calcStats=function(){const r=_cs.apply(this,arguments);try{if(WCL==='hafif')ST.aspd*=1.1;if(WCL==='agir')ST.aspd*=.93;}catch(e){}return r;};}
-{const _dh=dealHit;dealHit=function(e,s,m,o){const isB=s&&s.key&&s.key===P.load[0];if(isB&&WCL==='agir'&&o)o=Object.assign({},o,{kb:(o.kb||2.5)*1.6});const h0=e&&e.hp;const r=_dh.call(this,e,s,m,o);try{if(isB&&e&&h0>e.hp){if(WCL==='agir'){hitstop(.05);camPunch(e.x-P.x,e.z-P.z,.2);
+{const _dh=dealHit;dealHit=function(e,s,m,o){const isB=s&&s.key&&s.key===P.load[0];if(isB&&WCL==='agir'&&o)o=Object.assign({},o,{kb:(o.kb||2.5)*1.6});const h0=e&&e.hp;const r=_dh.call(this,e,s,m,o);try{if(isB&&e&&h0>e.hp){if(WCL==='agir'){if(!o?.local272){hitstop(.05);camPunch(e.x-P.x,e.z-P.z,.2);}
  /* ağır savrulma: savrulan düşman başkasına çarparsa o da hasar alır */for(const f of Z.enemies){if(f===e||f.dead||f.boss)continue;if(dist(f.x,f.z,e.x,e.z)<1.1){_dh.call(this,f,s,.35,{noLuck:1,fx:e.x,fz:e.z,kb:3});sparks(f.x,1,f.z,[[1,.9,.7]],5,3,.3,.06);}}}}}catch(x){}return r;};}
 /* 2) KALKAN/DURUŞ KIRMA: seçkin ve iri düşmanlarda duruş barı */
 function poiseOf(e){if(e.poise==null){e.pmax=e.max*(e.boss?.25:.45);e.poise=e.pmax;}return e.poise;}

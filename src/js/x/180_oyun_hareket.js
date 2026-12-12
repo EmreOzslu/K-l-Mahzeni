@@ -77,7 +77,7 @@ function applyBody180(r,K,p=P,stamp=last){
   const move=ease180((S.speed-.045)/.30),jog=ease180((S.speed-.40)/.50);
   const ph=(((r.ph||0)/(2*Math.PI))%1+1)%1,breath=bank?.data?.klip.idle;
   const idle=(stamp*.001/(breath?.sn||2.7))%1,clips=bank?.data?.klip;
-  const key=attack180(p),a=key&&clips?.[key],t=key?unit180(p.actT/p.actDur):0;
+  const key=attack180(p),a=key&&clips?.[key],t=key?unit180(TEMAS272.phase(p)/p.actDur):0;
   if(key&&(S.attackStamp!==p.actStamp||S.attack!==p.act)){
    S.attackStamp=p.actStamp;S.attack=p.act;S.contact=impact180(p);
   }

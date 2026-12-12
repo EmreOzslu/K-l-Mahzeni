@@ -3,7 +3,7 @@
 const surface265=(()=>{
  const notes={
   edge:[168,1733,.122,.19,.37,2.01],mass:[96,864,.162,.31,.28,1.43],point:[207,2130,.082,.18,.30,1.63],
-  ward:[135,1072,.158,.34,.18,2.49],absorb:[186,1920,.140,.24,.16,1.82],shatter:[115,2510,.186,.45,.18,1.67]
+  bone:[246,1830,.106,.63,.065,1.83],ward:[109,520,.136,.15,.05,1.66],absorb:[186,1920,.140,.24,.16,1.82],shatter:[115,2510,.186,.45,.18,1.67]
  };
  const colors={armor:[.74,.85,.94],ward:[.98,.81,.45],absorb:[.46,.78,1],shatter:[.69,.91,1]};
  const initialized=new WeakSet(),voiced=new WeakSet(),shown=new WeakMap();
@@ -22,8 +22,11 @@ const surface265=(()=>{
    const gritSound=(w-low)*grit*Math.exp(-t*(id==='shatter'?31:95));
    const echo=Math.max(0,t-(id==='mass'?.035:.019));
    const aftermath=echo>0?Math.sin(tau*edge*.73*echo)*Math.exp(-42*echo)*(id==='ward'?.21:.12):0;
+   const lag=t-.018;
+   const bass=lag>0?Math.sin(tau*(102*lag-172*lag*lag))*Math.min(1,lag*280)*Math.exp(-23*lag)*(id==='mass'?.65:.37):0;
+   const crack=id==='bone'&&lag>0?(w-low)*.38*Math.exp(-lag*132):0;
    const body=id==='absorb'||id==='shatter'?Math.sin(tau*(edge*.37*t+edge*.73*t*t))*.27*Math.exp(-16*t):0;
-   v[i]=(head+inharm+gritSound+aftermath+body)*Math.min(1,i/32)*Math.pow(1-j,1.3);
+   v[i]=(head+bass+crack+inharm+gritSound+aftermath+body)*Math.min(1,i/32)*Math.pow(1-j,1.3);
    peak=Math.max(peak,Math.abs(v[i]));
   }
   const a=Math.min(2,.64/Math.max(.02,peak));for(let i=0;i<n;i++)v[i]*=a;
@@ -70,7 +73,10 @@ const surface265=(()=>{
   accept(s){if(s&&s.key&&!s.cosm)initialized.add(s);},
   hasVoice(s){return !!s&&voiced.has(s);},
   armor(e,s,o,element){
-   if(element!=='phys'||!valid(s,o,e)||!metal(e)||!once(s,1))return false;
+   if(element!=='phys'||!valid(s,o,e))return false;
+   const plate=metal(e);
+   if(!plate&&ENEMY[e.t]?.rig!=='skel'||!once(s,1))return false;
+   if(!plate){if(!play('bone'))return false;voiced.add(s);return true;}
    try{mark('armor',e,o.fx??P.x,o.fz??P.z);}catch(_){}
    const m=P.eq?.weapon?.m||P.rig?.wm10;
    const id=/mace|flail|hammer|great|axe/.test(m)?'mass':/pierce|bow|spear/.test(m)||s.sk.a==='proj'?'point':'edge';

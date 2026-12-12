@@ -109,7 +109,7 @@ function updatePlayer(dt){const K=INP.keys;
  if(A.frozen>0){spd=0;}
  // special movement states
  if(P.leap){const l=P.leap;l.t+=dt;const k=Math.min(1,l.t/l.dur);P.x=lerp(l.x0,l.x1,k);P.z=lerp(l.z0,l.z1,k);P.rig.root.position.y=Math.sin(k*Math.PI)*2.2;P.face=Math.atan2(l.x1-l.x0,l.z1-l.z0);
-  if(k>=1){P.leap=null;P.rig.root.position.y=0;const s=l.s,r=s.p.r*Math.sqrt(s.area);shake(.45);hitstop(.05);sfx('slam');elBurst(P.x,.2,P.z,s.sk.el,1.4);ringFx(P.x,P.z,ELFX[s.sk.el],.4,r,.35);impactDecal(TEX.crack,P.x,P.z,r*1.6,0xffffff,.85,14);hitArea(P.x,P.z,r,s,1,{kb:5});}}
+  if(k>=1){P.leap=null;P.rig.root.position.y=0;const s=l.s,r=s.p.r*Math.sqrt(s.area);sfx('slam');elBurst(P.x,.2,P.z,s.sk.el,1.4);ringFx(P.x,P.z,ELFX[s.sk.el],.4,r,.35);impactDecal(TEX.crack,P.x,P.z,r*1.6,0xffffff,.85,14);hitArea(P.x,P.z,r,s,1,{kb:5,local272:true,landing272:true,cue262:true});}}
  else if(P.dashS){const d=P.dashS;d.t-=dt;const st=d.spd*dt;moveEnt(P,d.dx*st,d.dz*st,.3);if(!d.back)P.face=Math.atan2(d.dx,d.dz);
   if(chance(.8))PA.emit(P.x,.8,P.z,0,.3,0,.3,.35,hexArr(ELFX[d.s.sk.el]),0,0,0);
   if(d.back){d.vt-=dt;if(d.vt<=0&&d.volley>0){d.vt=.05;d.volley--;const e=nearestEnemy(P.x,P.z,12);const a=e?Math.atan2(e.x-P.x,e.z-P.z):Math.atan2(-d.dx,-d.dz);P.face=a;spawnProj({kind:'arrow',x:P.x,z:P.z,y:1.2,ang:a+R(-.1,.1),spd:24,life:.7,own:'p',s:d.s,r:.28,pierce:0,bounce:0});sfx('arrow');}}
@@ -136,7 +136,7 @@ function updatePlayer(dt){const K=INP.keys;
  const cx=Math.floor(P.x),cz=Math.floor(P.z);if(Z.seen)for(let a=-8;a<=8;a++)for(let b=-8;b<=8;b++){const i=cx+a,j=cz+b;if(i>=0&&j>=0&&i<Z.W&&j<Z.H&&a*a+b*b<64)Z.seen[j*Z.W+i]=1;}
 }
 function updatePlayerVisual(dt){let r=P.rig;if(!r)return;if(r.eqSig!==eqSig()&&!NORIG){buildPlayerRig();r=P.rig;}r.root.position.x=P.x;r.root.position.z=P.z;if(!P.whirl)r.yaw.rotation.y+=angDiff(P.face,r.yaw.rotation.y)*Math.min(1,dt*16);
- animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0),act:P.act,actT:P.actT,actDur:P.actDur,hurt:P.hurt,T});gmPlayer(dt);if(dt>0)basicGrip267(r);
+ animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0),act:P.act,actT:TEMAS272.phase(P),actDur:P.actDur,hurt:P.hurt,T});gmPlayer(dt);if(dt>0)basicGrip267(r);
  if(r.bowHand&&!P.act){r.armL.rotation.x=-.4;}
  if(P.riding&&P.mRig){const m=P.mRig;m.root.position.set(P.x,0,P.z);m.yaw.rotation.y+=angDiff(P.face,m.yaw.rotation.y)*Math.min(1,dt*10);animRig(m,dt,{spd:(P.moving||0)*.8,act:null,hurt:0,T});
   r.root.position.y=.62*1.55+(m.hips.position.y||0);r.yaw.rotation.y=m.yaw.rotation.y;if(r.legL){r.legL.rotation.set(-1.3,0,.45);r.legR.rotation.set(-1.3,0,-.45);}}

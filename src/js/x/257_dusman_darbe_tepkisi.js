@@ -10,7 +10,8 @@
  function show(r){
   const q=heavies.get(r);if(!q)return;
   const sec=T-q.at;
-  if(sec<0||sec>=q.len||q.e.dead||q.zone!==Z){heavies.delete(r);return;}
+  if(sec<0)return;
+  if(sec>=q.len||q.e.dead||q.zone!==Z){heavies.delete(r);return;}
   if(LOW||SET.nf12||KOR182.reduce.matches||!FX13.on||fxLv110()===0||
      q.e.act&&(q.e.boss||q.e.onAct||q.e.charging)||!r.root.visible)return;
   const chest=r.chest,head=r.head||chest;
@@ -23,9 +24,9 @@
   const base=u<q.peak?ease180(u/q.peak):1-ease180((u-q.peak)/(1-q.peak));
   const overs=q.big&&u>.53?Math.sin(Math.PI*unit180((u-.53)/.47))*.19:0;
   const w=base-overs;
-  chest.rotation.x+=z*q.a*w;
+  chest.rotation.x+=z*q.a*w*(q.point?1.32:1);
   chest.rotation.z-=x*q.a*w*.86;
-  chest.rotation.y+=x*q.a*(base*.43+overs*.20);
+  chest.rotation.y+=(q.point?x*.16:x*.55+q.side*.32)*q.a*(base+overs*.4);
   if(head===chest)return;
   const d=unit180((u-(q.big?.09:.04))/(q.big?.91:.96)),b=d<.26?ease180(d/.26):1-ease180((d-.26)/.74);
   head.rotation.x+=z*q.a*(b*.65-base*.30);
@@ -41,7 +42,7 @@
   const strong=s.combo>=2||EPIC266.strong(s)||n/Math.max(1,e.max)>=.17,prev=heavies.get(e.rig);
   if(prev?.big&&!strong&&T-prev.at<.14)return n;
   const a=(strong?.40:.14)*Math.min(1,+SET.impact)*(e.boss?.47:1);
-  heavies.set(e.rig,{e,zone:Z,x:dx/d,zdir:dz/d,at:T,a,len:strong?.278:.132,peak:strong?.23:.25,big:strong});
+  heavies.set(e.rig,{e,zone:Z,x:dx/d,zdir:dz/d,point:P.rig?.wm10==='spear',side:s.combo===1?-1:1,at:Math.max(T,e.hold272||0),a,len:strong?.278:.132,peak:strong?.23:.25,big:strong});
   return n;
  };
  animRig=function(r,dt){

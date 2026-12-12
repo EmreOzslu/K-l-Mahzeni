@@ -70,9 +70,9 @@ const FULL268=(()=>{
      upper=FLUID269.shoulder(t0),follow=FLUID269.step(t0),eyes=FLUID269.eyes(t0);
    const fin=step>=2?1:(step===1?.67:.73),amount=(special?.91:fin)*(1-.48*unit180((motion||0)/2.9));
    const turn=lead*yaw*dir*amount,shove=follow*push*front*amount,
-     load=FLUID269.press(t0)*drop*amount,sway=(lead*.64+follow*.49)*lean*dir*amount;
+     load=(FLUID269.press(t0)+(step>=2?.38:.09)*Math.max(0,1-Math.abs(t0)*3))*drop*amount,sway=(lead*.64+follow*.49)*lean*dir*amount;
    const U0=r.legL,U1=r.legR,K0=r.kneeL,K1=r.kneeR;
-   const planted=!LOW&&(motion||0)<1.2&&U0&&U1&&K0?.parent===U0&&K1?.parent===U1;
+   const planted=(!LOW||step>=2)&&!P.leap&&!P.jump&&!P.roll&&!P.dashS&&(motion||0)<1.2&&U0&&U1&&K0?.parent===U0&&K1?.parent===U1;
    if(planted){
     r.hips.updateWorldMatrix(true,false);
     U0.updateWorldMatrix(false,false);U1.updateWorldMatrix(false,false);

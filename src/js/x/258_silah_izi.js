@@ -105,7 +105,7 @@ const TRACE271=(()=>{
   if(j){
    a.pos.needsUpdate=true;a.uv.needsUpdate=true;a.m.geometry.setDrawRange(0,j);
    a.m.material.uniforms.tint.value.setHex(pigment[current.kind]);
-   a.m.material.uniforms.punch.value=current.confirmed?(current.fin?1:.60):current.fin?.48:.19;
+   a.m.material.uniforms.punch.value=current.confirmed?.26+(current.fin?.74:.42)*Math.max(0,1-(T-current.impact)/.103):.14;
   }
  }
  function armed(r){return r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
@@ -119,7 +119,7 @@ const TRACE271=(()=>{
   },
   will(s){const q=casts.get(s);return !!q&&good()&&P.rig===q.r&&q.z===Z&&P.actStamp===q.stamp&&P.roll<=0&&armed(q.r)&&q.w===q.r.weapon;},
   hit(s,o){
-   const q=casts.get(s);if(q&&o?.cue262&&this.will(s))q.confirmed=true;
+   const q=casts.get(s);if(q&&o?.cue262&&this.will(s)){q.confirmed=true;q.impact=T;}
   },
   frame(r,stamp){
    if(stamp===frame)return;frame=stamp;
@@ -135,8 +135,9 @@ const TRACE271=(()=>{
    const a=rail(0),dual=(r.wm10==='blades'&&r.weaponL10?.visible),b=dual&&!LOW?rail(1):null;
    const d=P.actDur,ph=d>0?P.actT/d:0,hit=d>0?(P.actContact07||d*.4)/d:.4;
    if(P.act&&P.actStamp===current.stamp&&ph>=Math.max(.08,hit-.30)&&ph<=Math.min(.91,hit+.41)){
-    sample(a,current.w,current.kind,current.fin);
-    if(b)sample(b,r.weaponL10,current.kind,current.fin);
+    const wide=current.confirmed&&T-current.impact<.071;
+    sample(a,current.w,current.kind,wide);
+    if(b)sample(b,r.weaponL10,current.kind,current.confirmed&&T-current.impact>=.045&&T-current.impact<.12);
    }
    draw(a,current);if(b)draw(b,current);
    if(rails[1]&&!b)reset(rails[1]);

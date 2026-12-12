@@ -21,7 +21,7 @@ function ascendFx(l){const c=l>=30?0xff7a20:l>=20?0xffc050:0xffe8a0;cine(1.4);fo
  banner(l===30?'Kül Efendisi':l===20?'Uyanmış Savaşçı':'Kanla Sınanmış','Seviye '+l+' · hareketlerin artık daha ölümcül');}
 /* hooks */
 function mOnCombo(s,combo){if(!hasM('finisher'))return;const last=hasM('combo4')?3:2;if(combo!==last)return;
- after(.16,()=>{const[fx,fz]=fwd();const x=P.x+fx*1.5,z=P.z+fz*1.5;hitArea(x,z,2.4+(combo===3?.8:0),s,.6,{kb:5});impactDecal(TEX.crack,x,z,3.2,0xffffff,.85,10);ringFx(x,z,0xffb060,.3,3.2,.4);smoke(x,.1,z,8,null,1,1.2);shake(.35*feel());hitstop(.06);rumble(.9,.6,160);sfx('slam');});}
+ after(.16,()=>{const[fx,fz]=fwd();const x=P.x+fx*1.5,z=P.z+fz*1.5;const hits=hitArea(x,z,2.4+(combo===3?.8:0),s,.6,{kb:5,local272:true});impactDecal(TEX.crack,x,z,3.2,0xffffff,.85,10);ringFx(x,z,0xffb060,.3,3.2,.4);smoke(x,.1,z,8,null,1,1.2);if(hits){rumble(.9,.6,160);sfx('slam');}});}
 function mOnRoll(){if(hasM('rollstrike'))P.rollAtkT=.7;if(!hasM('ghost'))return;for(let i=0;i<4;i++)after(i*.06,()=>{if(!P.rig)return;const g=ghostOf(P.rig);if(g){scene.add(g);addFx(g,.35,(o,k)=>{o.traverse(m=>{if(m.material)m.material.opacity=.35*(1-k);});if(k>=1)scene.remove(o);});}});}
 function ghostOf(rig){const g=new THREE.Group();const mat=new THREE.MeshBasicMaterial({color:CLASSES[P.cls]?new THREE.Color(CLASSES[P.cls].rc):0xffffff,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending});
  rig.root.updateMatrixWorld(true);rig.root.traverse(o=>{if(o.isMesh&&o.geometry&&o.visible&&o.geometry.type!=='PlaneGeometry'&&o!==rig.root){const m=new THREE.Mesh(o.geometry,mat);o.matrixWorld.decompose(m.position,m.quaternion,m.scale);g.add(m);}});return g.children.length?g:null;}
