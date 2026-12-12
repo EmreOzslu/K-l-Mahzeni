@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-AVCI-KUZGUN-0844": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-avci-kuzgun-0844",
-      "branch": "dot/ultra-avci-kuzgun-0844",
-      "base": "acd03c7d11656fdf75b3b85604fba5246eab12dc",
-      "paths": [
-        "src/js/x/201_kuzgun_yayi.js"
-      ]
-    },
     "FAB-MIZRAK-KIZIL-0846": {
       "agent": "gpt-6.3-astra",
       "id": "fab-mizrak-kizil-0846",
@@ -20,6 +11,15 @@
         "tools/tests/kiyamet.py",
         "tools/blender/kizil_dis.py",
         "assets/hero/kizildis.glb"
+      ]
+    },
+    "FAB-CADI-FIRTINA-0848": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-cadi-firtina-0848",
+      "branch": "dot/ultra-cadi-firtina-0848",
+      "base": "c5cbeb1242d04dc81bdddfd55219773d73f5d6d5",
+      "paths": [
+        "src/js/x/202_firtina_degnegi.js"
       ]
     }
   }
