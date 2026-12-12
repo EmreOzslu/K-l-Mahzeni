@@ -12658,7 +12658,7 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  if(P.buff.hirs&&chance(.25))dropGold(RI(1,4)*(1+Z.alvl*.3),e.x+R(-.5,.5),e.z+R(-.5,.5));
  const kd=o.kb||(s.atk?2.5:1.2);if(!e.boss&&o.fx!=null){const l=Math.hypot(e.x-o.fx,e.z-o.fz)||1;e.kb[0]+=(e.x-o.fx)/l*kd;e.kb[1]+=(e.z-o.fz)/l*kd;}
  if(top==='phys'||s.atk)blood(e.x,.9,e.z,crit?10:5);
- EPIC266.hit(e,s,o);
+ TRACE271.hit(s,o);EPIC266.hit(e,s,o);
  const metalVoice=surface265.armor(e,s,o,top);
  const voiced=cue262.hit(e,s,crit,o,metalVoice)||metalVoice;
  if(crit){if(!voiced)sfx('crit');hitstop(.05);if(melee)shake(.12);}else if(!voiced)sfx(melee?'flesh':'hit');if(!voiced&&melee&&(e.max>60||e.res.phys>0))sfx('clang');
@@ -12827,10 +12827,10 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  if(idx===0&&P.rollAtkT>0){P.rollAtkT=0;for(const el of ELS)s.pk[el]*=2;P.act='rollstrike';const[fx,fz]=fwd();moveEnt(P,fx*1.4,fz*1.4,.3);smoke(P.x,.1,P.z,5,null,.6,.8);sfx('swing');}
  else if(idx===0&&sk.a==='arc'){P.combo=(P.comboT>0?(P.combo+1)%(hasM('combo4')?4:3):0);P.comboT=1.1;s.combo=P.combo;if(P.combo===1)P.act='combo1';if(P.combo===3){P.act='combo3';P.actDur*=1.35;for(const el of ELS)s.pk[el]*=2.4;s.stun*=2.5;P.busy*=1.5;}if(P.combo===2){P.act='combo2';P.actDur*=1.2;for(const el of ELS)s.pk[el]*=1.8;s.stun*=2;P.busy*=1.35;}}
  const melee=(['arc','line','cone','circle'].includes(sk.a)&&sk.tags.includes('attack'))||(sk.a==='ground'&&s.p.self);
- const fire=()=>{if(melee){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
+ const fire=()=>{if(melee&&!TRACE271.will(s)){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
  const dl=melee?Math.min(.17,P.actDur*.32):['proj','chain'].includes(sk.a)?Math.min(.1,P.actDur*.27):0;
  P.actContact07=dl+firstSkillImpact07(s);P.actContactStamp07=P.actStamp;
- surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);
+ surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);TRACE271.accept(s);TRACE271.focus(s);
  if(dl>0)P.pend={t:dl,fn:fire};else fire();if(P.cls==='arbalet'&&(sk.tags.includes('projectile')||sk.a==='cone'))after(.05,()=>{if(!cue262.released(s))sfx('xb');});netUseSkill(key,t);
  if(idx===0&&s.combo!=null)mOnCombo(s,s.combo);comboCheck(sk,s,t);
  if(sk.gen&&!ST.bloodMagic)P.mp=Math.min(ST.maxMp,P.mp+sk.gen);
@@ -12862,7 +12862,7 @@ function arcFx(x,z,face,r,col,y){const g=new THREE.Group(),m=new THREE.Mesh(FXG.
 const ARCH={
  arc(s){const p=s.p,big=s.combo===2,r=p.r*Math.sqrt(s.area)*(big?1.2:1),hits=p.hits||1;for(let h=0;h<hits;h++)after(firstSkillImpact07(s)+h*.13,()=>{const[fx,fz]=fwd();let n=0;if(h||!cue262.phase(s))sfx(big&&s.sk!==SKILLS[P.load[0]]?'slam':'swing');if(big){shake(.35);hitstop(.07);elBurst(P.x+fx*1.5,.3,P.z+fz*1.5,s.sk.el,1);}
    for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);if(d<r+e.r&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<p.arc/2+.2)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:big?7:3.5,noLuck:n++>2,cue262:h===0});}
-   breakAt(P.x+fx*1.2,P.z+fz*1.2,1.2);const fc=P.face+((s.combo===1||h%2)?.35:-.15);arcFx(P.x,P.z,fc,r,ELFX[s.sk.el]);arcFx(P.x,P.z,fc,r*.82,0xffffff,.8);if(big)arcFx(P.x,P.z,fc+.4,r*1.1,ELFX[s.sk.el],.6);
+   breakAt(P.x+fx*1.2,P.z+fz*1.2,1.2);const fc=P.face+((s.combo===1||h%2)?.35:-.15);if(!TRACE271.will(s)){arcFx(P.x,P.z,fc,r,ELFX[s.sk.el]);arcFx(P.x,P.z,fc,r*.82,0xffffff,.8);if(big)arcFx(P.x,P.z,fc+.4,r*1.1,ELFX[s.sk.el],.6);}
    for(let i=0;i<qn(8);i++){const a=P.face+R(-p.arc/2,p.arc/2);PA.emit(P.x+Math.sin(a)*r*.85,.8,P.z+Math.cos(a)*r*.85,Math.sin(a)*2,R(0,1),Math.cos(a)*2,.25,.1,hexArr(ELFX[s.sk.el]),2,2,0);}});},
  line(s){const[fx,fz]=fwd(),len=s.p.len*Math.sqrt(s.area),w=s.p.w*Math.sqrt(s.area);
   after(firstSkillImpact07(s),()=>{if(!cue262.phase(s))sfx(s.sk===SKILLS[P.load[0]]?'swing':'slam');shake(.35);hitstop(.05);let n=0;
@@ -24883,6 +24883,7 @@ function hitFx18(e,s,o){if(LOW&&chance(.5))return;if(!fxBudget18())return;const 
  else if(!a&&!tags.length)kind='slash';
  else kind='rune';
  if(el==='light')kind='bolt';
+ if(o?.cue262&&(kind==='slash'||kind==='thrust')&&TRACE271.will(s))return;
  if(kind==='slash'){slashFx(e.x,e.z,ang,col,size*1.1,Math.random()<.5,crit?'slash_03':null);return;}
  if(kind==='blunt'){hitSpr18('light_03',col,e.x,0,e.z,size*1.4,.32,.55,1);hitSpr18('scorch_02',col,e.x,0,e.z,size*.9,.22,.5,1);return;}
  if(kind==='thrust'){hitSpr18('trace_04',col,e.x,.9,e.z,size*1.2,.2,.8,0,ang);return;}
@@ -37345,7 +37346,7 @@ function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)
  try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>14000||!E||E.st===3){
    unwait170(r);
    if(MODE==='play'&&!r.kgWaitNote){r.kgWaitNote=true;msg(LANG12==='en'?'The character model is not ready; using the temporary appearance.':'Karakter modeli hazır değil; geçici görünüm kullanılıyor.');}
-  }else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
+  }else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}TRACE271.frame(r,last);}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
  /* tutuş (dirsek/el grubunu GLB kemiğine taşıma) yalnız çizim süresince: kalıcı kalınca bir sonraki karede IK (grip15 ağır silah, ik10) GLB'nin kol boyuyla
     çözüyordu; vuruşta kol donup kalabiliyordu (ölçüm: kol −0.16'da sabit, dirsek −2.21 bükük; prosedürelde −1.85 → +0.83 savrulur). Çizimden sonra asıl konum */
  try{return _r.apply(this,arguments);}finally{const K=P&&P.rig&&P.rig.kg170;if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}};}
@@ -45300,7 +45301,7 @@ const EPIC266=(()=>{
    if(!q||q.done||!o?.cue262||P!==q.p||Z!==q.z||P.eq?.weapon!==q.w||P.dead||
       P.actStamp!==q.stamp||P.actSk!==s.sk||P.roll>0||e.pvp!=null||
       !Number.isFinite(o.fx)||!Number.isFinite(o.fz))return;
-   q.done=true;try{present(e,q,o);}catch(_){}
+   q.done=true;if(!TRACE271.will(s))try{present(e,q,o);}catch(_){}
   },
   strong:s=>{const q=casts.get(s);return !!(q?.done&&q.fin);},
   weighted:s=>!!casts.get(s)?.done,
@@ -45530,6 +45531,155 @@ const FLUID269=(()=>{
   return renderPose.apply(this,arguments);
  };
 }
+
+/* 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz.
+   Silah kemiğine, animasyona, ayak izine ve oyun temasına hiç yazmaz. */
+const TRACE271=(()=>{
+ const kinds={sword:0,great:0,axe:1,hammer:1,mace:1,flail:1,scythe:2,spear:3,blades:4,dagger:4};
+ const pigment=[0xf5b172,0xe7b47d,0xeb8c9c,0xf1c78d,0xc8f0ff];
+ const models=new WeakMap(),casts=new WeakMap(),N=16,V=Array.from({length:6},()=>new THREE.Vector3());
+ const mat=new THREE.Matrix4(),inv=new THREE.Matrix4(),z0=new THREE.Vector3(0,0,0);
+ let current=null,frame=-1;
+ const rails=[];
+ function good(){
+  return MODE==='play'&&Z?.kind==='dungeon'&&!SET.nf12&&!KOR182.reduce.matches&&FX13.on&&fxLv110()>0;
+ }
+ function samplingBox(w,type){
+  const leaf=w.children.find(x=>x.visible&&x.userData.glb);
+  const stamp=leaf||w.children.find(x=>x.isMesh&&x.visible);
+  const cache=models.get(w);if(cache&&cache.stamp===stamp)return cache;
+  // Sample the visible model once, in the weapon's own frame (not world
+  // axes). Cosmetic glow, duplicate outline and added hilt do not set the tip.
+  w.updateWorldMatrix(true,true);inv.copy(w.matrixWorld).invert();
+  let best=-Infinity,tip=new THREE.Vector3(),furthest=new THREE.Vector3(),maxZ=0;
+  const src=leaf?[leaf]:(w.kor182?[w.children[0]]:w.children.filter(x=>x.visible));
+  for(const root of src){
+   if(!root?.visible)continue;
+   root.traverseVisible(o=>{
+    if(!o.isMesh||!o.geometry?.attributes?.position||o.material?.transparent&&o.material.opacity<.6)return;
+    mat.multiplyMatrices(inv,o.matrixWorld);
+    const a=o.geometry.attributes.position,skip=Math.max(1,Math.floor(a.count/350));
+    for(let i=0;i<a.count;i+=skip){
+     const p=V[0].fromBufferAttribute(a,i).applyMatrix4(mat);
+     if(p.z>maxZ){maxZ=p.z;furthest.copy(p);}
+     const score=type===2?p.z+.48*Math.abs(p.x)+.28*Math.abs(p.y):p.z;
+     if(score>best){tip.copy(p);best=score;}
+    }
+   });
+  }
+  if(!(maxZ>.20&&maxZ<2.9))tip.set(0,0,type===3?1.19:type===2?1.14:type===4?.54:.81);
+  else if(type===2&&tip.z<maxZ*.75)tip.copy(furthest);
+  // A blunt profile draws from the head's center rather than one side of
+  // a wide hammer. The tip of a thin blade or spear is not widened.
+  if(type===1){tip.x*=.55;tip.y*=.68;}
+  const r={stamp,tip};models.set(w,r);return r;
+ }
+ function rail(i){
+  if(rails[i])return rails[i];
+  const geom=new THREE.BufferGeometry(),pos=new THREE.Float32BufferAttribute(new Float32Array((N-1)*36),3).setUsage(THREE.DynamicDrawUsage),
+    uv=new THREE.Float32BufferAttribute(new Float32Array((N-1)*24),2).setUsage(THREE.DynamicDrawUsage);
+  geom.setAttribute('position',pos);geom.setAttribute('uv',uv);
+  const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
+   uniforms:{tint:{value:new THREE.Color()},punch:{value:0}},
+   vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:`uniform vec3 tint;uniform float punch;varying vec2 v;
+    void main(){float strip=smoothstep(.015,.25,v.y)*(1.-smoothstep(.91,1.,v.y));
+    float gleam=exp(-42.*abs(v.y-.83));
+    vec3 ink=tint*(.48+.89*gleam)+vec3(.15,.12,.09)*gleam*punch;
+    float a=(.27+.40*punch)*strip*pow(max(v.x,0.),1.35)*(.72+.28*gleam);
+    gl_FragColor=vec4(ink,a);
+    #include <tonemapping_fragment>
+    #include <encodings_fragment>
+    }`});
+  const m=new THREE.Mesh(geom,material);m.name='weaponSweep271:'+i;m.visible=false;m.frustumCulled=false;m.renderOrder=9;scene.add(m);
+  return rails[i]={m,pos,uv,data:Array.from({length:N},()=>({p:new THREE.Vector3(),q:new THREE.Vector3(),t:0})),head:0,n:0,w:null};
+ }
+ function reset(a){a.head=0;a.n=0;a.w=null;a.m.visible=false;}
+ function sample(a,w,k,wide){
+  if(w!==a.w){reset(a);a.w=w;}
+  const t=samplingBox(w,k).tip;w.updateWorldMatrix(true,false);
+  const q=V[1].copy(t).applyMatrix4(w.matrixWorld),
+   p=V[2].copy(t).lerp(z0,k===3?(wide?.45:.31):wide?.61:.44).applyMatrix4(w.matrixWorld);
+  const last=a.n?a.data[(a.head+N-1)%N]:null;
+  if(last){
+   const d=q.distanceToSquared(last.q);
+   if(d<.0010)return;
+   if(d>6.5){reset(a);a.w=w;}
+  }
+  const d=a.data[a.head];d.t=T;d.p.copy(p);d.q.copy(q);a.head=(a.head+1)%N;a.n=Math.min(N,a.n+1);
+ }
+ function spearPoint(a,j,d,age,sign,side){
+  a.pos.setXYZ(j,d.q.x+sign*side.x,d.q.y,d.q.z+sign*side.z);a.uv.setXY(j,age,sign<0?.18:.84);
+ }
+ function draw(a,current){
+  const life=current.fin?.215:.142;
+  while(a.n&&T-a.data[(a.head+N-a.n)%N].t>life)a.n--;
+  let j=0;
+  for(let k=1;k<a.n;k++){
+   const x=a.data[(a.head+N-a.n+k-1)%N],y=a.data[(a.head+N-a.n+k)%N];
+   const fx=clamp(1-(T-x.t)/life,0,1),fy=clamp(1-(T-y.t)/life,0,1);
+   if(current.kind===3){
+    // On a straight thrust the hilt-to-tip ribbon is edge-on and
+    // nearly zero area. A thin trace centered on the same tip samples
+    // keeps the forward jab readable without drawing another arc.
+    const side=V[3].set(y.q.z-y.p.z,0,y.p.x-y.q.x);
+    if(side.lengthSq()<.001)side.set(1,0,0);
+    side.setLength(current.fin?.122:.078);
+    spearPoint(a,j++,x,fx,-1,side);spearPoint(a,j++,x,fx,1,side);spearPoint(a,j++,y,fy,1,side);
+    spearPoint(a,j++,x,fx,-1,side);spearPoint(a,j++,y,fy,1,side);spearPoint(a,j++,y,fy,-1,side);
+   }
+   a.pos.setXYZ(j,x.p.x,x.p.y,x.p.z);a.uv.setXY(j++,fx,0);
+   a.pos.setXYZ(j,x.q.x,x.q.y,x.q.z);a.uv.setXY(j++,fx,1);
+   a.pos.setXYZ(j,y.q.x,y.q.y,y.q.z);a.uv.setXY(j++,fy,1);
+   a.pos.setXYZ(j,x.p.x,x.p.y,x.p.z);a.uv.setXY(j++,fx,0);
+   a.pos.setXYZ(j,y.q.x,y.q.y,y.q.z);a.uv.setXY(j++,fy,1);
+   a.pos.setXYZ(j,y.p.x,y.p.y,y.p.z);a.uv.setXY(j++,fy,0);
+  }
+  a.m.visible=j>0;
+  if(j){
+   a.pos.needsUpdate=true;a.uv.needsUpdate=true;a.m.geometry.setDrawRange(0,j);
+   a.m.material.uniforms.tint.value.setHex(pigment[current.kind]);
+   a.m.material.uniforms.punch.value=current.confirmed?(current.fin?1:.60):current.fin?.48:.19;
+  }
+ }
+ function armed(r){return r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
+ return {
+  accept(s){
+   if(!good()||P.roll>0||P.act==='rollstrike'||P.dashS||P.leap||!armed(P.rig)||
+      !s.sk.tags.includes('attack')||s.sk.a!=='arc'&&!(s.sk.a==='line'&&P.rig.wm10==='spear'))return;
+   const r=P.rig,kind=kinds[r.wm10];if(kind===undefined)return;
+   const step=s.combo??(r.wm10==='spear'?cue262.stage(P):0);
+   casts.set(s,{r,z:Z,w:r.weapon,kind,stamp:P.actStamp,fin:step>=2,confirmed:false,cast:s});
+  },
+  will(s){const q=casts.get(s);return !!q&&good()&&P.rig===q.r&&q.z===Z&&P.actStamp===q.stamp&&P.roll<=0&&armed(q.r)&&q.w===q.r.weapon;},
+  hit(s,o){
+   const q=casts.get(s);if(q&&o?.cue262&&this.will(s))q.confirmed=true;
+  },
+  frame(r,stamp){
+   if(stamp===frame)return;frame=stamp;
+   if(!good()||!r||!armed(r)){if(current){current=null;for(const a of rails)reset(a);}return;}
+   const q=currentCast271;
+   if(q&&q!==current&&q.stamp===P.actStamp&&q.r===r&&q.z===Z){
+    for(const a of rails)reset(a);current=q;
+   }
+   if(!current)return;
+   if(current.w!==r.weapon||current.r!==r||current.z!==Z||P.roll>0||P.dashS||P.leap||P.jump){
+    current=null;for(const a of rails)reset(a);return;
+   }
+   const a=rail(0),dual=(r.wm10==='blades'&&r.weaponL10?.visible),b=dual&&!LOW?rail(1):null;
+   const d=P.actDur,ph=d>0?P.actT/d:0,hit=d>0?(P.actContact07||d*.4)/d:.4;
+   if(P.act&&P.actStamp===current.stamp&&ph>=Math.max(.08,hit-.30)&&ph<=Math.min(.91,hit+.41)){
+    sample(a,current.w,current.kind,current.fin);
+    if(b)sample(b,r.weaponL10,current.kind,current.fin);
+   }
+   draw(a,current);if(b)draw(b,current);
+   if(rails[1]&&!b)reset(rails[1]);
+   if(!P.act&&!a.n&&!b?.n)current=null;
+  },
+  focus(s){currentCast271=casts.get(s)||null;}
+ };
+})();
+let currentCast271=null;
 
 })();
 </script>

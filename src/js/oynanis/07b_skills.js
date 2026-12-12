@@ -8,7 +8,7 @@ function arcFx(x,z,face,r,col,y){const g=new THREE.Group(),m=new THREE.Mesh(FXG.
 const ARCH={
  arc(s){const p=s.p,big=s.combo===2,r=p.r*Math.sqrt(s.area)*(big?1.2:1),hits=p.hits||1;for(let h=0;h<hits;h++)after(firstSkillImpact07(s)+h*.13,()=>{const[fx,fz]=fwd();let n=0;if(h||!cue262.phase(s))sfx(big&&s.sk!==SKILLS[P.load[0]]?'slam':'swing');if(big){shake(.35);hitstop(.07);elBurst(P.x+fx*1.5,.3,P.z+fz*1.5,s.sk.el,1);}
    for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);if(d<r+e.r&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<p.arc/2+.2)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:big?7:3.5,noLuck:n++>2,cue262:h===0});}
-   breakAt(P.x+fx*1.2,P.z+fz*1.2,1.2);const fc=P.face+((s.combo===1||h%2)?.35:-.15);arcFx(P.x,P.z,fc,r,ELFX[s.sk.el]);arcFx(P.x,P.z,fc,r*.82,0xffffff,.8);if(big)arcFx(P.x,P.z,fc+.4,r*1.1,ELFX[s.sk.el],.6);
+   breakAt(P.x+fx*1.2,P.z+fz*1.2,1.2);const fc=P.face+((s.combo===1||h%2)?.35:-.15);if(!TRACE271.will(s)){arcFx(P.x,P.z,fc,r,ELFX[s.sk.el]);arcFx(P.x,P.z,fc,r*.82,0xffffff,.8);if(big)arcFx(P.x,P.z,fc+.4,r*1.1,ELFX[s.sk.el],.6);}
    for(let i=0;i<qn(8);i++){const a=P.face+R(-p.arc/2,p.arc/2);PA.emit(P.x+Math.sin(a)*r*.85,.8,P.z+Math.cos(a)*r*.85,Math.sin(a)*2,R(0,1),Math.cos(a)*2,.25,.1,hexArr(ELFX[s.sk.el]),2,2,0);}});},
  line(s){const[fx,fz]=fwd(),len=s.p.len*Math.sqrt(s.area),w=s.p.w*Math.sqrt(s.area);
   after(firstSkillImpact07(s),()=>{if(!cue262.phase(s))sfx(s.sk===SKILLS[P.load[0]]?'swing':'slam');shake(.35);hitstop(.05);let n=0;

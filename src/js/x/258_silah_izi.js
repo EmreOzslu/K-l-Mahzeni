@@ -1,0 +1,148 @@
+/* 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz.
+   Silah kemiğine, animasyona, ayak izine ve oyun temasına hiç yazmaz. */
+const TRACE271=(()=>{
+ const kinds={sword:0,great:0,axe:1,hammer:1,mace:1,flail:1,scythe:2,spear:3,blades:4,dagger:4};
+ const pigment=[0xf5b172,0xe7b47d,0xeb8c9c,0xf1c78d,0xc8f0ff];
+ const models=new WeakMap(),casts=new WeakMap(),N=16,V=Array.from({length:6},()=>new THREE.Vector3());
+ const mat=new THREE.Matrix4(),inv=new THREE.Matrix4(),z0=new THREE.Vector3(0,0,0);
+ let current=null,frame=-1;
+ const rails=[];
+ function good(){
+  return MODE==='play'&&Z?.kind==='dungeon'&&!SET.nf12&&!KOR182.reduce.matches&&FX13.on&&fxLv110()>0;
+ }
+ function samplingBox(w,type){
+  const leaf=w.children.find(x=>x.visible&&x.userData.glb);
+  const stamp=leaf||w.children.find(x=>x.isMesh&&x.visible);
+  const cache=models.get(w);if(cache&&cache.stamp===stamp)return cache;
+  // Sample the visible model once, in the weapon's own frame (not world
+  // axes). Cosmetic glow, duplicate outline and added hilt do not set the tip.
+  w.updateWorldMatrix(true,true);inv.copy(w.matrixWorld).invert();
+  let best=-Infinity,tip=new THREE.Vector3(),furthest=new THREE.Vector3(),maxZ=0;
+  const src=leaf?[leaf]:(w.kor182?[w.children[0]]:w.children.filter(x=>x.visible));
+  for(const root of src){
+   if(!root?.visible)continue;
+   root.traverseVisible(o=>{
+    if(!o.isMesh||!o.geometry?.attributes?.position||o.material?.transparent&&o.material.opacity<.6)return;
+    mat.multiplyMatrices(inv,o.matrixWorld);
+    const a=o.geometry.attributes.position,skip=Math.max(1,Math.floor(a.count/350));
+    for(let i=0;i<a.count;i+=skip){
+     const p=V[0].fromBufferAttribute(a,i).applyMatrix4(mat);
+     if(p.z>maxZ){maxZ=p.z;furthest.copy(p);}
+     const score=type===2?p.z+.48*Math.abs(p.x)+.28*Math.abs(p.y):p.z;
+     if(score>best){tip.copy(p);best=score;}
+    }
+   });
+  }
+  if(!(maxZ>.20&&maxZ<2.9))tip.set(0,0,type===3?1.19:type===2?1.14:type===4?.54:.81);
+  else if(type===2&&tip.z<maxZ*.75)tip.copy(furthest);
+  // A blunt profile draws from the head's center rather than one side of
+  // a wide hammer. The tip of a thin blade or spear is not widened.
+  if(type===1){tip.x*=.55;tip.y*=.68;}
+  const r={stamp,tip};models.set(w,r);return r;
+ }
+ function rail(i){
+  if(rails[i])return rails[i];
+  const geom=new THREE.BufferGeometry(),pos=new THREE.Float32BufferAttribute(new Float32Array((N-1)*36),3).setUsage(THREE.DynamicDrawUsage),
+    uv=new THREE.Float32BufferAttribute(new Float32Array((N-1)*24),2).setUsage(THREE.DynamicDrawUsage);
+  geom.setAttribute('position',pos);geom.setAttribute('uv',uv);
+  const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
+   uniforms:{tint:{value:new THREE.Color()},punch:{value:0}},
+   vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:`uniform vec3 tint;uniform float punch;varying vec2 v;
+    void main(){float strip=smoothstep(.015,.25,v.y)*(1.-smoothstep(.91,1.,v.y));
+    float gleam=exp(-42.*abs(v.y-.83));
+    vec3 ink=tint*(.48+.89*gleam)+vec3(.15,.12,.09)*gleam*punch;
+    float a=(.27+.40*punch)*strip*pow(max(v.x,0.),1.35)*(.72+.28*gleam);
+    gl_FragColor=vec4(ink,a);
+    #include <tonemapping_fragment>
+    #include <encodings_fragment>
+    }`});
+  const m=new THREE.Mesh(geom,material);m.name='weaponSweep271:'+i;m.visible=false;m.frustumCulled=false;m.renderOrder=9;scene.add(m);
+  return rails[i]={m,pos,uv,data:Array.from({length:N},()=>({p:new THREE.Vector3(),q:new THREE.Vector3(),t:0})),head:0,n:0,w:null};
+ }
+ function reset(a){a.head=0;a.n=0;a.w=null;a.m.visible=false;}
+ function sample(a,w,k,wide){
+  if(w!==a.w){reset(a);a.w=w;}
+  const t=samplingBox(w,k).tip;w.updateWorldMatrix(true,false);
+  const q=V[1].copy(t).applyMatrix4(w.matrixWorld),
+   p=V[2].copy(t).lerp(z0,k===3?(wide?.45:.31):wide?.61:.44).applyMatrix4(w.matrixWorld);
+  const last=a.n?a.data[(a.head+N-1)%N]:null;
+  if(last){
+   const d=q.distanceToSquared(last.q);
+   if(d<.0010)return;
+   if(d>6.5){reset(a);a.w=w;}
+  }
+  const d=a.data[a.head];d.t=T;d.p.copy(p);d.q.copy(q);a.head=(a.head+1)%N;a.n=Math.min(N,a.n+1);
+ }
+ function spearPoint(a,j,d,age,sign,side){
+  a.pos.setXYZ(j,d.q.x+sign*side.x,d.q.y,d.q.z+sign*side.z);a.uv.setXY(j,age,sign<0?.18:.84);
+ }
+ function draw(a,current){
+  const life=current.fin?.215:.142;
+  while(a.n&&T-a.data[(a.head+N-a.n)%N].t>life)a.n--;
+  let j=0;
+  for(let k=1;k<a.n;k++){
+   const x=a.data[(a.head+N-a.n+k-1)%N],y=a.data[(a.head+N-a.n+k)%N];
+   const fx=clamp(1-(T-x.t)/life,0,1),fy=clamp(1-(T-y.t)/life,0,1);
+   if(current.kind===3){
+    // On a straight thrust the hilt-to-tip ribbon is edge-on and
+    // nearly zero area. A thin trace centered on the same tip samples
+    // keeps the forward jab readable without drawing another arc.
+    const side=V[3].set(y.q.z-y.p.z,0,y.p.x-y.q.x);
+    if(side.lengthSq()<.001)side.set(1,0,0);
+    side.setLength(current.fin?.122:.078);
+    spearPoint(a,j++,x,fx,-1,side);spearPoint(a,j++,x,fx,1,side);spearPoint(a,j++,y,fy,1,side);
+    spearPoint(a,j++,x,fx,-1,side);spearPoint(a,j++,y,fy,1,side);spearPoint(a,j++,y,fy,-1,side);
+   }
+   a.pos.setXYZ(j,x.p.x,x.p.y,x.p.z);a.uv.setXY(j++,fx,0);
+   a.pos.setXYZ(j,x.q.x,x.q.y,x.q.z);a.uv.setXY(j++,fx,1);
+   a.pos.setXYZ(j,y.q.x,y.q.y,y.q.z);a.uv.setXY(j++,fy,1);
+   a.pos.setXYZ(j,x.p.x,x.p.y,x.p.z);a.uv.setXY(j++,fx,0);
+   a.pos.setXYZ(j,y.q.x,y.q.y,y.q.z);a.uv.setXY(j++,fy,1);
+   a.pos.setXYZ(j,y.p.x,y.p.y,y.p.z);a.uv.setXY(j++,fy,0);
+  }
+  a.m.visible=j>0;
+  if(j){
+   a.pos.needsUpdate=true;a.uv.needsUpdate=true;a.m.geometry.setDrawRange(0,j);
+   a.m.material.uniforms.tint.value.setHex(pigment[current.kind]);
+   a.m.material.uniforms.punch.value=current.confirmed?(current.fin?1:.60):current.fin?.48:.19;
+  }
+ }
+ function armed(r){return r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
+ return {
+  accept(s){
+   if(!good()||P.roll>0||P.act==='rollstrike'||P.dashS||P.leap||!armed(P.rig)||
+      !s.sk.tags.includes('attack')||s.sk.a!=='arc'&&!(s.sk.a==='line'&&P.rig.wm10==='spear'))return;
+   const r=P.rig,kind=kinds[r.wm10];if(kind===undefined)return;
+   const step=s.combo??(r.wm10==='spear'?cue262.stage(P):0);
+   casts.set(s,{r,z:Z,w:r.weapon,kind,stamp:P.actStamp,fin:step>=2,confirmed:false,cast:s});
+  },
+  will(s){const q=casts.get(s);return !!q&&good()&&P.rig===q.r&&q.z===Z&&P.actStamp===q.stamp&&P.roll<=0&&armed(q.r)&&q.w===q.r.weapon;},
+  hit(s,o){
+   const q=casts.get(s);if(q&&o?.cue262&&this.will(s))q.confirmed=true;
+  },
+  frame(r,stamp){
+   if(stamp===frame)return;frame=stamp;
+   if(!good()||!r||!armed(r)){if(current){current=null;for(const a of rails)reset(a);}return;}
+   const q=currentCast271;
+   if(q&&q!==current&&q.stamp===P.actStamp&&q.r===r&&q.z===Z){
+    for(const a of rails)reset(a);current=q;
+   }
+   if(!current)return;
+   if(current.w!==r.weapon||current.r!==r||current.z!==Z||P.roll>0||P.dashS||P.leap||P.jump){
+    current=null;for(const a of rails)reset(a);return;
+   }
+   const a=rail(0),dual=(r.wm10==='blades'&&r.weaponL10?.visible),b=dual&&!LOW?rail(1):null;
+   const d=P.actDur,ph=d>0?P.actT/d:0,hit=d>0?(P.actContact07||d*.4)/d:.4;
+   if(P.act&&P.actStamp===current.stamp&&ph>=Math.max(.08,hit-.30)&&ph<=Math.min(.91,hit+.41)){
+    sample(a,current.w,current.kind,current.fin);
+    if(b)sample(b,r.weaponL10,current.kind,current.fin);
+   }
+   draw(a,current);if(b)draw(b,current);
+   if(rails[1]&&!b)reset(rails[1]);
+   if(!P.act&&!a.n&&!b?.n)current=null;
+  },
+  focus(s){currentCast271=casts.get(s)||null;}
+ };
+})();
+let currentCast271=null;

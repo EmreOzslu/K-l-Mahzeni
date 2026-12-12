@@ -28,6 +28,7 @@ function hitFx18(e,s,o){if(LOW&&chance(.5))return;if(!fxBudget18())return;const 
  else if(!a&&!tags.length)kind='slash';
  else kind='rune';
  if(el==='light')kind='bolt';
+ if(o?.cue262&&(kind==='slash'||kind==='thrust')&&TRACE271.will(s))return;
  if(kind==='slash'){slashFx(e.x,e.z,ang,col,size*1.1,Math.random()<.5,crit?'slash_03':null);return;}
  if(kind==='blunt'){hitSpr18('light_03',col,e.x,0,e.z,size*1.4,.32,.55,1);hitSpr18('scorch_02',col,e.x,0,e.z,size*.9,.22,.5,1);return;}
  if(kind==='thrust'){hitSpr18('trace_04',col,e.x,.9,e.z,size*1.2,.2,.8,0,ang);return;}

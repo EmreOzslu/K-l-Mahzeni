@@ -87,7 +87,7 @@ const EPIC266=(()=>{
    if(!q||q.done||!o?.cue262||P!==q.p||Z!==q.z||P.eq?.weapon!==q.w||P.dead||
       P.actStamp!==q.stamp||P.actSk!==s.sk||P.roll>0||e.pvp!=null||
       !Number.isFinite(o.fx)||!Number.isFinite(o.fz))return;
-   q.done=true;try{present(e,q,o);}catch(_){}
+   q.done=true;if(!TRACE271.will(s))try{present(e,q,o);}catch(_){}
   },
   strong:s=>{const q=casts.get(s);return !!(q?.done&&q.fin);},
   weighted:s=>!!casts.get(s)?.done,
