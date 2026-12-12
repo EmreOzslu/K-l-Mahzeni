@@ -11575,7 +11575,20 @@ const cam={x:0,z:0,shake:0,zoom:1,px:0,pz:0};function camPunch(dx,dz,a){if(SET.s
 function shake(a){if(typeof rumble==='function')rumble(Math.min(1,a*1.6),Math.min(1,a*1.2),70+a*220);if(SET.shake===false)return;cam.shake=Math.min(1.1,cam.shake+a);}
 function hitstop(t){HS=Math.max(HS,t);}
 var CLA={x:0,z:0,m:1.5};
-function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.body.classList.contains('mob')?.81:1.35,h=(port?19:13.8)*cam.zoom*cm,back=(port?9:7.6)*cam.zoom*cm;
+// Yalnız normal oyunda: mesafe ve yataydan bakış açısı %10 azalır.
+// Sabit profilleri bir kez hesapla; yatay doğrultu, odak ve zoom aynıdır.
+function lens03(h,back){
+ const d=.9*Math.hypot(h,back),pitch=.9*Math.atan2(h,back);
+ return {h:d*Math.sin(pitch),back:d*Math.cos(pitch)};
+}
+const wide03=lens03(13.8,7.6),tall03=lens03(19,9);
+function gameView03(){
+ if(MODE!=='play'||!Z||IN27.on||SHIP176.active||(K21.desc&&K21.cage)||
+    (REH96.on&&REH96.st===0&&REH96.fly?.[REH96.fi]))return null;
+ return innerWidth<innerHeight?tall03:wide03;
+}
+function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.body.classList.contains('mob')?.81:1.35,view=gameView03(),
+ h=(view?view.h:port?19:13.8)*cam.zoom*cm,back=(view?view.back:port?9:7.6)*cam.zoom*cm;
  const k=snap?1:1-Math.exp(-dt*7);{const kk=1-Math.exp(-dt*2.6);CLA.x=lerp(CLA.x,(INP.mv.x||0)*CLA.m,kk);CLA.z=lerp(CLA.z,(INP.mv.z||0)*CLA.m*.8,kk);}const lx=CLA.x,lz=CLA.z;cam.x=lerp(cam.x,P.x+lx,k);cam.z=lerp(cam.z,P.z+lz,k);
  const s=cam.shake*cam.shake*.48*(SET.shkM==null?1:SET.shkM);
  const phase=cam.shakePhase=((cam.shakePhase||0)+dt*53)%(20*Math.PI);
