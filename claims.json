@@ -1,27 +1,4 @@
 {
   "version": 1,
-  "claims": {
-    "FAB-ROBE-0456": {
-      "agent": "manual",
-      "branch": "dot/ultra-robe-0456",
-      "paths": [
-        "tools/blender/cadi.py",
-        "tools/blender/cadi_etek.py",
-        "tools/tests/cadi_etek.py",
-        "assets/hero/cadi.glb",
-        "src/js/x/170_sovalye.js"
-      ],
-      "id": "fab-robe-0456",
-      "base": "a859e80d8f00265f71f3389f9a459cf8a19f25d3"
-    },
-    "FAB-GAIT-0526": {
-      "agent": "manual",
-      "branch": "dot/ultra-gait-0526",
-      "paths": [
-        "src/js/x/125_klip.js"
-      ],
-      "id": "fab-gait-0526",
-      "base": "a859e80d8f00265f71f3389f9a459cf8a19f25d3"
-    }
-  }
+  "claims": {}
 }
