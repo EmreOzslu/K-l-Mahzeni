@@ -143,11 +143,11 @@ function updatePlayer(dt){const K=INP.keys;
  const cx=Math.floor(P.x),cz=Math.floor(P.z);if(Z.seen)for(let a=-8;a<=8;a++)for(let b=-8;b<=8;b++){const i=cx+a,j=cz+b;if(i>=0&&j>=0&&i<Z.W&&j<Z.H&&a*a+b*b<64)Z.seen[j*Z.W+i]=1;}
 }
 function updatePlayerVisual(dt){let r=P.rig;if(!r)return;if(r.eqSig!==eqSig()&&!NORIG){buildPlayerRig();r=P.rig;}r.root.position.x=P.x;r.root.position.z=P.z;if(!P.whirl)r.yaw.rotation.y+=angDiff(P.face,r.yaw.rotation.y)*Math.min(1,dt*16);
- SKILLPOSE279.clear(r);POSTURE277.clear(r);animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0),act:P.act,actT:TEMAS272.phase(P),actDur:P.actDur,hurt:P.hurt,T});POSTURE277.apply(r,dt);SKILLPOSE279.compose(P,r,dt);gmPlayer(dt);if(dt>0)basicGrip267(r);
+ ULPOSE280.undo(r);SKILLPOSE279.clear(r);POSTURE277.clear(r);animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0),act:P.act,actT:TEMAS272.phase(P),actDur:P.actDur,hurt:P.hurt,T});POSTURE277.apply(r,dt);SKILLPOSE279.compose(P,r,dt);const rise280=ULPOSE280.apply(r,P)||0;gmPlayer(dt);if(dt>0)basicGrip267(r);
  if(r.bowHand&&!P.act){r.armL.rotation.x=-.4;}
  if(P.riding&&P.mRig){const m=P.mRig;m.root.position.set(P.x,0,P.z);m.yaw.rotation.y+=angDiff(P.face,m.yaw.rotation.y)*Math.min(1,dt*10);animRig(m,dt,{spd:(P.moving||0)*.8,act:null,hurt:0,T});
   r.root.position.y=.62*1.55+(m.hips.position.y||0);r.yaw.rotation.y=m.yaw.rotation.y;if(r.legL){r.legL.rotation.set(-1.3,0,.45);r.legR.rotation.set(-1.3,0,-.45);}}
- else if(!P.leap)r.root.position.y=DUEL279.lift();
+ else if(!P.leap)r.root.position.y=Math.max(rise280,DUEL279.lift());
  if(P.shield>0&&!P.shieldM){P.shieldM=new THREE.Mesh(FXG.sph,fadeMat(P.shieldC||0xffffff,.18));P.shieldM.scale.set(.75,1.1,.75);P.shieldM.position.y=.9;r.root.add(P.shieldM);}
  if(P.shieldM){P.shieldM.visible=P.shield>0;P.shieldM.material.opacity=.12+Math.sin(T*4)*.05;}
  torch.position.set(P.x-.38,2.7,P.z+.68);torch.intensity=(Z===TOWN?1.08:1.28)+Math.sin(T*7)*.035+Math.sin(T*11)*.018;}

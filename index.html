@@ -14301,11 +14301,11 @@ function updatePlayer(dt){const K=INP.keys;
  const cx=Math.floor(P.x),cz=Math.floor(P.z);if(Z.seen)for(let a=-8;a<=8;a++)for(let b=-8;b<=8;b++){const i=cx+a,j=cz+b;if(i>=0&&j>=0&&i<Z.W&&j<Z.H&&a*a+b*b<64)Z.seen[j*Z.W+i]=1;}
 }
 function updatePlayerVisual(dt){let r=P.rig;if(!r)return;if(r.eqSig!==eqSig()&&!NORIG){buildPlayerRig();r=P.rig;}r.root.position.x=P.x;r.root.position.z=P.z;if(!P.whirl)r.yaw.rotation.y+=angDiff(P.face,r.yaw.rotation.y)*Math.min(1,dt*16);
- SKILLPOSE279.clear(r);POSTURE277.clear(r);animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0),act:P.act,actT:TEMAS272.phase(P),actDur:P.actDur,hurt:P.hurt,T});POSTURE277.apply(r,dt);SKILLPOSE279.compose(P,r,dt);gmPlayer(dt);if(dt>0)basicGrip267(r);
+ ULPOSE280.undo(r);SKILLPOSE279.clear(r);POSTURE277.clear(r);animRig(r,P.dead?0:dt,{spd:P.riding?0:(P.moving||0),act:P.act,actT:TEMAS272.phase(P),actDur:P.actDur,hurt:P.hurt,T});POSTURE277.apply(r,dt);SKILLPOSE279.compose(P,r,dt);const rise280=ULPOSE280.apply(r,P)||0;gmPlayer(dt);if(dt>0)basicGrip267(r);
  if(r.bowHand&&!P.act){r.armL.rotation.x=-.4;}
  if(P.riding&&P.mRig){const m=P.mRig;m.root.position.set(P.x,0,P.z);m.yaw.rotation.y+=angDiff(P.face,m.yaw.rotation.y)*Math.min(1,dt*10);animRig(m,dt,{spd:(P.moving||0)*.8,act:null,hurt:0,T});
   r.root.position.y=.62*1.55+(m.hips.position.y||0);r.yaw.rotation.y=m.yaw.rotation.y;if(r.legL){r.legL.rotation.set(-1.3,0,.45);r.legR.rotation.set(-1.3,0,-.45);}}
- else if(!P.leap)r.root.position.y=DUEL279.lift();
+ else if(!P.leap)r.root.position.y=Math.max(rise280,DUEL279.lift());
  if(P.shield>0&&!P.shieldM){P.shieldM=new THREE.Mesh(FXG.sph,fadeMat(P.shieldC||0xffffff,.18));P.shieldM.scale.set(.75,1.1,.75);P.shieldM.position.y=.9;r.root.add(P.shieldM);}
  if(P.shieldM){P.shieldM.visible=P.shield>0;P.shieldM.material.opacity=.12+Math.sin(T*4)*.05;}
  torch.position.set(P.x-.38,2.7,P.z+.68);torch.intensity=(Z===TOWN?1.08:1.28)+Math.sin(T*7)*.035+Math.sin(T*11)*.018;}
@@ -16642,7 +16642,7 @@ function saList(){return(SAM[P.cls]||SAM.sovalye).map((a,i)=>({id:i,arch:a[0],n:
 function saCast(i){if(!P||P.dead||!Z||Z.kind==='town'){if(Z&&Z.kind==='town')msg('Süper hareketler kasabada kapalı');return;}const m=saList()[i];if(!m)return;if((SACD[i]||0)>0){sfx('ui_err');return;}const s=uS();if(!s){msg('Önce bir beceri tak');return;}
  if(P.riding)dismount(true);m.s=s;m.k*=1+Math.min(2,(P.lvl||1)/60);SACD[i]=m.cd*(1-Math.min(.4,(ST.cdr||0)/100));
  /* yön: en yakın düşmana dön */let b=null,bd=10;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
- try{SA_ARCH[m.arch](m);}catch(e){console.warn(e);}bigMsg(m.n,'#'+m.c.toString(16).padStart(6,'0'));try{stat('super');}catch(x){}rumble&&rumble(.6,.5,160);}
+ try{SA_ARCH[m.arch](m);ULPOSE280.start(m.arch,i);}catch(e){console.warn(e);}bigMsg(m.n,'#'+m.c.toString(16).padStart(6,'0'));try{stat('super');}catch(x){}rumble&&rumble(.6,.5,160);}
  // Nihai beceriler görünür beceri yuvalarını kullanır; eski #sabar her
  // platformda gizlidir. Yalnız oyun sayacını güncelle, DOM döngüsü/timer yok.
 XTICK.push(dt=>{for(const k in SACD)if(SACD[k]>0)SACD[k]-=dt;});
@@ -24107,7 +24107,7 @@ function yolCombo18(p,god){const s=uS();if(!s)return;const n=p.cb.length,gap=god
  bigMsg(p.sk,hexC18(p.c));sfx(god?'mythdrop':'myth');if(god){cine(1.6);yolFlash18(p.c,.5);}
  for(let i=0;i<n;i++)after(i*gap,()=>{if(!P||P.dead||!Z)return;const m={arch:p.cb[i],n:p.sk,ic:'✦',c:p.c,k:base*(i===n-1?1.5:1),cd:0,s};
   let b=null,bd=11;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
-  CAP10.ok=1;try{SA_ARCH[m.arch](m);}catch(e){console.warn('yol18',e);}finally{CAP10.ok=0;}
+  CAP10.ok=1;try{SA_ARCH[m.arch](m);ULPOSE280.start(m.arch,i,god,true);}catch(e){console.warn('yol18',e);}finally{CAP10.ok=0;}
   if(i===n-1){after(.25,()=>yolFinale18(p,god,s));}});}
 function yolFinale18(p,god,s){if(!P||!Z)return;const x=P.x,z=P.z,c=p.c,k=vfxLv10();
  flashFx(x,1,z,c,god?6:3.5,.35);vRune(x,z,'magic_05',c,god?10:6,god?1.6:1,2);if(god)vRune(x,z,'magic_02',0xffffff,7,1.4,-3);
@@ -46681,6 +46681,88 @@ const SKILLPOSE279=(()=>{
  add('r_can',50,[16,-119,-98,-18,14,-5,9,4,9],[30,-211,-122,-21,13,-16,19,-2,16,-4,-12],
   [50,-99,-86,7,14,26,-14,5,33,11,12],[62,-67,-74,16,21,37,-22,7,41,14,15],[82,-73,-81,-6,19,16,-25,8,23,6,7]);
 }
+
+/* 264 · Nihai / Yol becerisinin gerçekleşen aşamasına takılan görsel poz.
+   Sınıf, arketip ve bitiriş niteliği farklıdır. Konum/hasar/sağlık yazılmaz. */
+const ULPOSE280=(()=>{
+ // pitch, torso turn, lateral weight, right arm, left arm, guard bias, tempo
+ const classWeights={
+  sovalye:[1.13,1.04,.81,1.13,.99,.12,1.08],
+  bekci:[1.06,1.24,1.15,1.19,.71,.21,1.12],
+  avci:[.84,.88,.91,.92,1.11,.08,.86],
+  arbalet:[.73,.69,.78,.77,.85,.04,.91],
+  rahibe:[1.02,.80,.73,.88,1.07,.13,.96],
+  dansci:[.78,1.32,1.26,1.12,1.10,.15,.88],
+  cadi:[.62,.88,.84,1.02,1.16,.08,.96],
+  rahip:[.92,.96,1.04,1.16,.74,.17,1.02]
+ };
+ // Duration, real cue from SA_ARCH, draw / cede / turn / drop / left/right spread.
+ const moves={
+  dash:[.43,.19,-.19,.26,.36,.10,.37,-.14,.16],
+  leap:[.62,.37,-.20,.38,.31,.06,-.39,-.44,.29],
+  spin:[1.17,1.05,-.12,.26,.57,.13,.31,-.18,.33],
+  nova:[.57,.32,.14,-.29,.22,.16,-.39,-.53,.34],
+  vortex:[1.15,1,.18,-.33,.32,.09,-.51,-.32,.25],
+  chain:[.66,.14,-.073,.14,.31,.08,-.33,-.29,.21],
+  rain:[.87,.24,.10,-.25,.26,.12,-.43,-.48,.29],
+  blink:[.45,.08,-.12,.24,.47,.17,.38,-.13,.21],
+  lances:[.59,.20,-.12,.17,.26,.06,-.58,-.21,.14],
+  meteor:[.75,.35,.14,-.31,.35,.13,-.31,-.42,.22]
+ };
+ const states=new WeakMap(),snapshots=new WeakMap();
+ const smooth=(t)=>ease180(t);
+ function mix(c,k,t,stage,god,limited){
+  const row=classWeights[c],m=moves[k];if(!row||!m)return null;
+  const [span,at,p0,p1,tw,lean,r,l,z]=m,[sx,sy,sz,sr,sl,guard,tempo]=row;
+  const duration=limited?Math.min(span,.53):span*tempo;
+  const real=Math.min(duration*.87,at),u=unit180(t/duration),pre=t<real;
+  const x=pre?unit180(t/Math.max(.04,real)):unit180((t-real)/Math.max(.05,duration-real));
+  const build=pre?Math.sin(x*Math.PI)*.69:0;
+  const impact=pre?smooth(x):1-smooth(x*.92);
+  const turn=(stage%2?-1:1)*(k==='blink'?-1:1);
+  const big=(god?1.16:1)*(1-smooth((u-.86)/.14));
+  const base=big*smooth(u/.12),drive=base*impact,wait=base*build;
+  const pulse=(k==='spin'||k==='rain'||k==='chain')?Math.sin(u*Math.PI*(k==='chain'?8:5))*drive*.19:0;
+  return [
+   sx*(wait*p0+drive*p1), sy*turn*(wait*tw*.58-drive*tw*.60+pulse),
+   sz*turn*lean*(drive*.64-wait*.79),
+   Math.max(-.78,Math.min(.78,sr*(r*drive-(k==='lances'?.23:.11)*wait))),sl*(l*drive+guard*wait),
+   z*base*(.52*impact-.31*build),duration
+  ];
+ }
+ function start(arch,stage=0,god=false,successive=false){
+  if(!moves[arch]||!classWeights[P?.cls]||!P?.rig||P.dead||MODE!=='play'||Z?.kind==='town')return;
+  const q=states.get(P)||{};
+  q.arch=arch;q.at=T;q.z=Z;q.p=P;q.stamp=P.actStamp;q.stage=stage;q.god=god;q.successive=successive;
+  states.set(P,q);
+ }
+ function undo(r){
+  const q=r&&snapshots.get(r);if(!q?.written)return;q.written=false;
+  for(let i=0;i<q.bones.length;i++)q.bones[i].quaternion.copy(q.base[i]);
+ }
+ function apply(r,p){
+  const q=p&&states.get(p);
+  if(!r||!q||q.p!==p||q.z!==Z||q.stamp!==p.actStamp||p.dead||p.roll>0||p.riding||p.hurt>.24||
+     SET.nf12||KOR182.reduce.matches||SET.motion180===false)return;
+  const t=Math.max(0,T-q.at);
+  const v=mix(p.cls,q.arch,t,q.stage,q.god,q.successive);
+  if(!v||t>=v[6]||!r.armR||!r.armL)return;
+  let snapshot=snapshots.get(r);
+  if(!snapshot){const bones=[r.chest,r.head,r.armR,r.armL].filter(Boolean);snapshot={bones,base:bones.map(b=>b.quaternion.clone()),written:false};snapshots.set(r,snapshot);}
+  snapshot.written=true;for(let i=0;i<snapshot.bones.length;i++)snapshot.base[i].copy(snapshot.bones[i].quaternion);
+  const a=r.armR.rotation,b=r.armL.rotation,c=r.chest.rotation,h=r.head.rotation;
+  const m=r.wm10,heavy=TWOH10[m]||m==='sword'&&p.cls==='sovalye',recoil=m==='bow'||m==='xbow';
+  const w=heavy?.66:recoil?.55:1, sideR=Math.sign(r.armR.position.x)||1,sideL=Math.sign(r.armL.position.x)||-1;
+  c.x+=v[0];c.y+=v[1];c.z+=v[2];h.x-=v[0]*.79;h.y-=v[1]*.73;h.z-=v[2]*.81;
+  a.x=clamp(a.x+v[3]*w,-2.4,.58);b.x=clamp(b.x+v[4]*w,-2.4,.60);
+  a.z+=sideR*v[5]*w;b.z+=sideL*v[5]*w*.83;
+  // SA_ARCH advances horizontal motion itself. Its jump height was discarded
+  // by the standard grounded render on the next frame, not by collision.
+  return q.arch==='leap'&&!p.leap&&t<.35?Math.sin(Math.PI*t/.35)*1.70:0;
+ }
+ function read(r){const q=P?.rig===r&&states.get(P);return q?{arch:q.arch,stage:q.stage,successive:q.successive,on:!!snapshots.get(r)?.written}:null;}
+ return {start,undo,apply,mix,read};
+})();
 
 })();
 </script>

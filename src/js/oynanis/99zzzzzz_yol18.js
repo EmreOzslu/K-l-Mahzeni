@@ -101,7 +101,7 @@ function yolCombo18(p,god){const s=uS();if(!s)return;const n=p.cb.length,gap=god
  bigMsg(p.sk,hexC18(p.c));sfx(god?'mythdrop':'myth');if(god){cine(1.6);yolFlash18(p.c,.5);}
  for(let i=0;i<n;i++)after(i*gap,()=>{if(!P||P.dead||!Z)return;const m={arch:p.cb[i],n:p.sk,ic:'✦',c:p.c,k:base*(i===n-1?1.5:1),cd:0,s};
   let b=null,bd=11;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
-  CAP10.ok=1;try{SA_ARCH[m.arch](m);}catch(e){console.warn('yol18',e);}finally{CAP10.ok=0;}
+  CAP10.ok=1;try{SA_ARCH[m.arch](m);ULPOSE280.start(m.arch,i,god,true);}catch(e){console.warn('yol18',e);}finally{CAP10.ok=0;}
   if(i===n-1){after(.25,()=>yolFinale18(p,god,s));}});}
 function yolFinale18(p,god,s){if(!P||!Z)return;const x=P.x,z=P.z,c=p.c,k=vfxLv10();
  flashFx(x,1,z,c,god?6:3.5,.35);vRune(x,z,'magic_05',c,god?10:6,god?1.6:1,2);if(god)vRune(x,z,'magic_02',0xffffff,7,1.4,-3);
