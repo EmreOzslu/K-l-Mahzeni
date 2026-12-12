@@ -125,7 +125,7 @@ function basicAI(e,dt,d,dx,dz,slow){let[tg,td]=pickTarget(e,d);const tx=tg.x-e.x
  if(gd>reach){chase(e,gx,gz,Math.hypot(gx,gz)||1,e.spd*slow*dt,los);spd=e.spd;}
  else if(e.cd<=0){
   if(ai==='slammer'){enemyAct(e,'slam',1);const a=e.face,sx=e.x+Math.sin(a)*1.1*(e.d.sc||1),sz=e.z+Math.cos(a)*1.1*(e.d.sc||1);
-   tele({shape:'circle',x:sx,z:sz,r:1.7*(e.d.sc||1)*.8,delay:.62,dmg:e.dmg*1.35,el:e.d.el,own:'e',src:e,onRes:()=>{shake(.2);smoke(sx,.1,sz,6);impactDecal(TEX.crack,sx,sz,2,0xffffff,.7,12);sfx('slam');for(const a2 of Z.allies)if(dist(a2.x,a2.z,sx,sz)<1.6)hitTarget(e,a2,e.dmg,e.d.el);}});}
+   tele({shape:'circle',x:sx,z:sz,r:1.7*(e.d.sc||1)*.8,delay:.62,dmg:e.dmg*1.35,el:e.d.el,own:'e',src:e,onRes:()=>{shake(.2);smoke(sx,.1,sz,6,null,.3,.6,SURFACE_HAZE276);impactDecal(TEX.crack,sx,sz,2,0xffffff,.7,12);sfx('slam');for(const a2 of Z.allies)if(dist(a2.x,a2.z,sx,sz)<1.6)hitTarget(e,a2,e.dmg,e.d.el);}});}
   else enemyAct(e,e.rig.kind==='beast'?'bite':(e.rig.weapon?'swing':'claw'),.55);}
  return spd;}
 function chase(e,dx,dz,d,step,los){if(los&&d<12){moveEnt(e,dx/d*step,dz/d*step,e.r);return;}const f=FLOW&&flowDir(e);if(f){moveEnt(e,f[0]*step,f[1]*step,e.r);e.face=Math.atan2(f[0],f[1]);}else moveEnt(e,dx/d*step,dz/d*step,e.r);}
@@ -149,7 +149,7 @@ function bossAI(e,dt,d,dx,dz,slow){const t=e.tm;if(e.phT>0){e.phT-=dt;e.shieldT=
 function doPattern(e,p,d,dx,dz){const a=Math.atan2(dx,dz),el=e.d.el,dm=e.dmg,col=el==='fire'?0xff5020:el==='cold'?0x50a0ff:el==='light'?0xc060ff:0xff3020,sc=e.d.sc||2;
  switch(p){
   case'cleave':if(d>4.5)return false;enemyAct(e,'swing',.95);tele({shape:'cone',x:e.x,z:e.z,r:3.6,ang:a,arc:1.9,delay:.7,dmg:dm*1.25,el,own:'e',src:e,onRes:()=>{sparks(e.x+Math.sin(a)*2,.8,e.z+Math.cos(a)*2,[[1,.9,.7]],14,4,.4,.1);shake(.2);}});return true;
-  case'slam':enemyAct(e,'slam',1.15);tele({shape:'circle',x:e.x,z:e.z,r:3.8,delay:.95,dmg:dm*1.5,el,own:'e',src:e,col,onRes:()=>{shake(.5);smoke(e.x,.2,e.z,14,null,1.2,1.4);impactDecal(TEX.crack,e.x,e.z,5,0xffffff,.8,20);sfx('slam');}});
+  case'slam':enemyAct(e,'slam',1.15);tele({shape:'circle',x:e.x,z:e.z,r:3.8,delay:.95,dmg:dm*1.5,el,own:'e',src:e,col,onRes:()=>{shake(.5);smoke(e.x,.2,e.z,14,null,1.2,1.4,SURFACE_HAZE276);impactDecal(TEX.crack,e.x,e.z,5,0xffffff,.8,20);sfx('slam');}});
    if(e.ph2)tele({shape:'ring',x:e.x,z:e.z,r:7,r2:4,warnKind264:'annulus',delay:1.45,dmg:dm*1.1,el,own:'e',src:e,col});return true;
   case'summon':{if(Z.enemies.filter(o=>o.summon&&!o.dead).length>7)return false;enemyAct(e,'cast',1);const n=e.ph2?4:3;
    for(let i=0;i<n;i++){const an=i/n*6.28+R(0,1),x=e.x+Math.sin(an)*2.5,z=e.z+Math.cos(an)*2.5;if(blocked(x,z,.4))continue;ringFx(x,z,0x9040ff,.2,1.4,.6);after(.5,()=>{const s=spawnEnemy(Z,e.d.summon,x,z,0,{summon:1,aggro:1,xpm:.3});if(s)smoke(x,.3,z,6,[.2,.1,.25]);});}return true;}
@@ -163,7 +163,7 @@ function doPattern(e,p,d,dx,dz){const a=Math.atan2(dx,dz),el=e.d.el,dm=e.dmg,col
   case'line':{enemyAct(e,'slam',1.05);const spread=e.ph2?[-.5,-.25,0,.25,.5]:[-.35,0,.35];spread.forEach(o=>{const an=a+o;tele({shape:'line',x:e.x,z:e.z,ang:an,len:10,w:1.3,delay:.85,dmg:dm*1.2,el,own:'e',src:e,col,
     onRes:()=>{for(let k=1;k<10;k+=1.5){const x=e.x+Math.sin(an)*k,z=e.z+Math.cos(an)*k;fireBurst(x,.2,z,.45);if(e.ph2&&k>2&&chance(.5))hazard({x,z,r:.8,t:3,dps:dm*.4,el,own:'e',kind:'fire'});}sfx('boom');}});});return true;}
   case'leap':{if(d<3)return false;const x1=P.x,z1=P.z,x0=e.x,z0=e.z;enemyAct(e,'slam',1.1);sfx('leap');
-   tele({shape:'circle',x:x1,z:z1,r:3.2,delay:.95,dmg:dm*1.5,el,own:'e',src:e,col,onRes:()=>{shake(.7);hitstop(.08);sfx('slam');smoke(x1,.2,z1,16,null,1.3,1.4);impactDecal(TEX.crack,x1,z1,5,0xffffff,.85,20);elBurst(x1,.3,z1,el,1.5);}});
+   tele({shape:'circle',x:x1,z:z1,r:3.2,delay:.95,dmg:dm*1.5,el,own:'e',src:e,col,onRes:()=>{shake(.7);hitstop(.08);sfx('slam');smoke(x1,.2,z1,16,null,1.3,1.4,SURFACE_HAZE276);impactDecal(TEX.crack,x1,z1,5,0xffffff,.85,20);elBurst(x1,.3,z1,el,1.5);}});
    e.onAct=(d2,at)=>{const k=clamp(at/.95,0,1);if(!blocked(lerp(x0,x1,k),lerp(z0,z1,k),e.r)){e.x=lerp(x0,x1,k);e.z=lerp(z0,z1,k);}e.rig.root.position.y=k<1?Math.sin(k*Math.PI)*4:0;};return true;}
   case'wave':{enemyAct(e,'cast',1.3);for(let w=0;w<(e.ph2?3:2);w++)after(.5+w*.55,()=>{if(e.dead)return;const n=30,gap=RI(0,n-1),off=w*.1;sfx('fire');for(let i=0;i<n;i++){if(Math.abs(i-gap)<3)continue;spawnProj({kind:'orb'+el,x:e.x,z:e.z,y:1.1,ang:i/n*6.283+off,spd:5.2,life:3.2,own:'e',dmg:dm*.7,el,src:e,r:.28,big:1});}});return true;}
   case'pools':{enemyAct(e,'cast',.9);for(let i=0;i<(e.ph2?5:3);i++){const x=P.x+(i?R(-4,4):0),z=P.z+(i?R(-4,4):0);tele({shape:'circle',x,z,r:1.8,delay:.9,dmg:dm*.5,el,own:'e',src:e,col,onRes:()=>{hazard({x,z,r:1.6,t:6,dps:dm*.55,el,own:'e',kind:el==='fire'?'fire':'pool'});elBurst(x,.2,z,el,.8);}});}return true;}
@@ -214,7 +214,7 @@ function killEnemy(e,s,info){if(e.dead)return;if(NET.on&&!NET.host&&e.nid!=null&
  const xp=e.d.xp*(1+.25*(Z.alvl-1))*TIERS[P.tier].xp*(e.rar===3?20:e.rar===2?4:e.rar===1?1.6:1)*e.xpm;gainXp(Math.round(xp));
  const ch=e.rar>=2?1:e.rar===1?.4:.2;for(let f=0;f<2;f++)P.flp[f]=(P.flp[f]||0)+ch;for(let f=0;f<2;f++)while(P.flp[f]>=1){P.flp[f]-=1;if(P.fl[f]<P.flMax)P.fl[f]++;}
  P.charmCh=P.charmCh.map(c=>Math.min(1,c+(e.rar>=2?.5:.12)));
- blood(e.x,.8,e.z,14);decal(pick(TEX.blood),e.x,e.z,R(.9,1.6),0xffffff,.85,30);
+ blood(e.x,.8,e.z,14);decal(pick(TEX.blood),e.x,e.z,R(.9,1.6),0xffffff,.85*SURFACE_HAZE276,30);
  if(e.ail.ign>0&&ST.igniteSpread){for(const o of Z.enemies)if(!o.dead&&o!==e&&dist(o.x,o.z,e.x,e.z)<3.2){o.ail.ign=Math.max(o.ail.ign,3);o.ail.ignD=Math.max(o.ail.ignD,e.ail.ignD);}fireBurst(e.x,.6,e.z,.8);}
  if(e.ail.stunned>0&&ST.stunExplode){const dmg=e.max*.12;flashFx(e.x,.8,e.z,0xffd090,2.6,.3);shake(.25);for(const o of Z.enemies)if(!o.dead&&o!==e&&dist(o.x,o.z,e.x,e.z)<2.8){o.hp-=dmg;dmgNum(o.x,o.z,Math.round(dmg),'phys');if(o.hp<=0)killEnemy(o);}}
  if(ST.killNova&&chance(ST.killNova))novaAt(e.x,e.z,skillInst('c_buzhalka'),.7);
@@ -371,7 +371,7 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  const fire=()=>{if(melee&&(!TRACE271.will(s)||sk.a==='arc')){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
  const dl=melee?Math.min(.17,P.actDur*.32):['proj','chain'].includes(sk.a)?Math.min(.1,P.actDur*.27):0;
  P.actContact07=dl+firstSkillImpact07(s);P.actContactStamp07=P.actStamp;
- TEMAS272.begin(s);surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);TRACE271.accept(s);TRACE271.focus(s);
+ TEMAS272.begin(s);surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);TRACE271.accept(s);TRACE271.focus(s);EFFORT276.accept(s,idx);
  if(dl>0)P.pend={t:dl,fn:fire};else fire();if(P.cls==='arbalet'&&(sk.tags.includes('projectile')||sk.a==='cone'))after(.05,()=>{if(!cue262.released(s))sfx('xb');});netUseSkill(key,t);
  if(idx===0&&s.combo!=null)mOnCombo(s,s.combo);comboCheck(sk,s,t);
  if(sk.gen&&!ST.bloodMagic)P.mp=Math.min(ST.maxMp,P.mp+sk.gen);

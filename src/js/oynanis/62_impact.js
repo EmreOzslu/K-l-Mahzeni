@@ -20,7 +20,7 @@ function impSpray(x,z,dx,dz,el,n,spd,big){const cols=IMPC[el]||IMPC.phys;const l
  }catch(x){}return r;};}
 /* her kare: zıplama, eğilme, savrulma uçuşu */
 let IMPL=performance.now();function impFrame(){const now=performance.now();const dt=Math.min(.05,(now-IMPL)/1000);IMPL=now;if(!Z||!Z.enemies||MODE!=='play')return;const pz=typeof panelOpen==='function'&&panelOpen();if(pz)return;for(const e of Z.enemies){if(!e.rig)continue;const R0=e.rig.root,B=e.rig.body;
- if(e.dead&&e.fling&&e.fvy!=null){e.fy+=e.fvy*dt;e.fvy-=22*dt;if(e.fy<=0){e.fy=0;if(Math.abs(e.fvy)>3){e.fvy=-e.fvy*.28;e.dvx*=.5;e.dvz*=.5;smoke(e.x,.2,e.z,3);}else e.fvy=null;}R0.position.y=e.fy;B.rotation.z+=e.fspin*dt*(e.fy>0?1:.1);continue;}
+ if(e.dead&&e.fling&&e.fvy!=null){e.fy+=e.fvy*dt;e.fvy-=22*dt;if(e.fy<=0){e.fy=0;if(Math.abs(e.fvy)>3){e.fvy=-e.fvy*.28;e.dvx*=.5;e.dvz*=.5;smoke(e.x,.2,e.z,3,null,.3,.6,SURFACE_HAZE276);}else e.fvy=null;}R0.position.y=e.fy;B.rotation.z+=e.fspin*dt*(e.fy>0?1:.1);continue;}
  if(e.dead)continue;if(e.hop>0){e.hopT=(e.hopT||0)+dt;const h=Math.max(0,Math.sin(Math.min(1,e.hopT/.22)*Math.PI))*e.hop;R0.position.y=h;if(e.hopT>=.22){e.hop=0;e.hopT=0;R0.position.y=0;}}
  if(e.tilt>0){e.tilt=Math.max(0,e.tilt-dt*3.2);B.rotation.x=-e.tilt*.9;if(!e.tilt)B.rotation.x=0;}
  if(e.jit>0){e.jit-=dt;R0.position.x=e.x+R(-.06,.06);R0.position.z=e.z+R(-.06,.06);}}}

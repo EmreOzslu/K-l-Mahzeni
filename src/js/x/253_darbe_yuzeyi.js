@@ -22,7 +22,9 @@ const surface265=(()=>{
    const gritSound=(w-low)*grit*Math.exp(-t*(id==='shatter'?31:95));
    const echo=Math.max(0,t-(id==='mass'?.035:.019));
    const aftermath=echo>0?Math.sin(tau*edge*.73*echo)*Math.exp(-42*echo)*(id==='ward'?.21:.12):0;
-   const body=id==='absorb'||id==='shatter'?Math.sin(tau*(edge*.37*t+edge*.73*t*t))*.27*Math.exp(-16*t):0;
+   const d0=Math.max(0,t-.009);
+   const body=id==='absorb'||id==='shatter'?Math.sin(tau*(edge*.37*t+edge*.73*t*t))*.27*Math.exp(-16*t):
+    Math.sin(tau*(f*.68*d0-f*1.1*d0*d0))*Math.min(1,d0*460)*(id==='ward'?.17:.29)*Math.exp(-d0*30);
    v[i]=(head+inharm+gritSound+aftermath+body)*Math.min(1,i/32)*Math.pow(1-j,1.3);
    peak=Math.max(peak,Math.abs(v[i]));
   }

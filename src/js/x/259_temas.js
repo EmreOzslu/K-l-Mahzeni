@@ -17,7 +17,7 @@ const TEMAS272=(()=>{
    const chip=i>=n,a=2*((i-(chip?n:0)+.5)/(chip?chips:n))-1;
    const sweep=a*(chip?2.6:1.8);
    PN.emit(x+dz*a*.32,.065,z-dx*a*.32,dx*.48+dz*sweep,chip?.92+.44*Math.abs(a):.16,
-    dz*.48-dx*sweep,chip?.22:.35,chip?.074:.19,chip?stone:dust,chip?9:-.14,chip?2:3.5,chip?0:1.65);
+    dz*.48-dx*sweep,chip?.22:.35,chip?.074:.19,chip?stone:dust,chip?9:-.14,chip?2:3.5,chip?0:1.65,SURFACE_HAZE276);
   }
  }
  return {

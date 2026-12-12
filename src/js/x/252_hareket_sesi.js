@@ -76,7 +76,10 @@ const cue262=(()=>{
    const repeat=(q.id==='a_coklu'||q.id==='y_yay')&&!lead&&!land&&!tail&&t>2*gap?.13*Math.sin(tau*edge*1.56*(t-2*gap))*Math.exp(-58*(t-2*gap)):0;
    const echo=second>0?Math.sin(tau*edge*(kind==='bell'?.67:1.24)*second)*Math.exp(-46*second)*(q.cls==='dansci'||kind==='lock'?.22:.09):0;
    const envelope=Math.min(1,i/(lead?110:27),Math.max(0,(n-i-1)/95))*Math.pow(Math.max(0,1-f),lead?.82:1.45);
-   a[i]=(dry+low+thump+attack*Math.exp(-t*(tail?43:land?22:31))+echo+repeat)*envelope;
+   const d0=Math.max(0,t-(weighted?.010:.006));
+   const slam=land?(noise-mid)*.132*Math.exp(-t*119)
+    +Math.sin(tau*(bass*.68*d0-bass*.85*d0*d0))*(weighted?.32:.22)*Math.min(1,d0*450)*Math.exp(-33*d0):0;
+   a[i]=(dry+low+thump+slam+attack*Math.exp(-t*(tail?43:land?22:31))+echo+repeat)*envelope;
    peak=Math.max(peak,Math.abs(a[i]));
   }
   const norm=Math.min(2.2,.68/Math.max(.01,peak));

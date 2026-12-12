@@ -41,7 +41,7 @@
   if(!(d>.015))return n;
   const strong=s.combo>=2||EPIC266.strong(s)||n/Math.max(1,e.max)>=.17,prev=heavies.get(e.rig);
   if(prev?.big&&!strong&&T-prev.at<.14)return n;
-  const a=(strong?.40:.14)*Math.min(1,+SET.impact)*(e.boss?.47:1);
+  const a=(strong?.47:.16)*Math.min(1,+SET.impact)*(e.boss?.47:1);
   heavies.set(e.rig,{e,zone:Z,x:dx/d,zdir:dz/d,point:P.rig?.wm10==='spear',side:s.combo===1?-1:1,at:Math.max(T,e.hold272||0),a,len:strong?.278:.132,peak:strong?.23:.25,big:strong});
   return n;
  };
