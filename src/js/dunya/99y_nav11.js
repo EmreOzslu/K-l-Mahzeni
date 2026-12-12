@@ -6,7 +6,7 @@ function beamAt11(z,x,y,col){const m=new THREE.Mesh(BEAMG11,new THREE.MeshBasicM
  NAV11.beams.push({z,m,ring,ph:Math.random()*6});}
 function navGoal11(z){if(!z||!z.inter||z.kind==='town')return null;return z.inter.find(i=>i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit')&&!i.hidden)||null;}
 XTICK.push(dt=>{for(const b of NAV11.beams){if(b.z!==Z)continue;b.ph+=dt;b.m.material.opacity=.14+.08*Math.sin(b.ph*2);b.ring.scale.setScalar(1+.15*Math.sin(b.ph*3));b.m.rotation.y+=dt*.4;}
- /* çıkış portalı bölgeye geçişten sonra eklenir (ya da patron ölünce görünür): bulunca sütun */if(Z&&Z.kind==='dungeon'){const g=navGoal11(Z);if(g&&Z.nav11g!==g){Z.nav11g=g;beamAt11(Z,g.x,g.z,0x3fe0cc);}}});
+ /* çıkış portalı bölgeye geçişten sonra eklenir (ya da patron ölünce görünür): bulunca sütun */if(Z&&Z.kind==='dungeon'){const g=navGoal11(Z);if(g&&!g.guide96&&Z.nav11g!==g){Z.nav11g=g;beamAt11(Z,g.x,g.z,0x3fe0cc);}}});
 /* Tanınır taş ağız + iniş çentiği; portal rengi ve darbeli halka yok. */
 function wellMark11(x,y){
  mmc.fillStyle='#211812';mmc.strokeStyle='#e6c58e';mmc.lineWidth=1.8;

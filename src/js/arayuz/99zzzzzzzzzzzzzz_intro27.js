@@ -229,14 +229,14 @@ const BEATS27=[
    /* önce çatısıyla bütün bina, meydan tarafından geniş açı (2 sn); sonra çatı solar, kapı yönünden dik açıyla içeri süzülür (4 sn) */
    const ext=orb27([cx,2.6,cz],[az+s*24,30,v?21:19,36],[az+s*12,27,v?18:16.5,33]),TE=2,TI=4,inn=orb27([cx,.4,cz],[az+s*8,66,14,42],[az+s*2,58,11,40]);
    cut27(k=>{const t=k*(TE+TI);if(t<TE){K21.cinIn=null;return ext(t/TE);}K21.cinIn=b.id;return inn((t-TE)/TI);},TE+TI);
-   try{ringFx(dx,dz,b.col,.4,2.6,1.6);flashFx(dx,1.2,dz,b.col,2.5,.8);}catch(_){}plate27(b,id);
+   try{ringFx(dx,dz,0xffd45a,.65,2.5,1.35,.12,.75);}catch(_){}plate27(b,id);
    if(v){if(EN27i)say27({who:GD27,col:0x3e5a5a,tr:BTXT27[id],en:BTXT27[id]});else say27({who:GD27,col:0x3e5a5a,vo:id,hold:.5});}else stopLine27(1);},
-  tick(){IN27.pt=(IN27.pt||0)+IN27.dt;if(IN27.pt>1.1){IN27.pt=0;const[dx,dz]=door27(id),b=b27(id);try{b&&ringFx(dx,dz,b.col,.4,2.2,1.0);}catch(_){}}},
+  tick(){IN27.pt=(IN27.pt||0)+IN27.dt;if(IN27.pt>1.1){IN27.pt=0;const[dx,dz]=door27(id),b=b27(id);try{b&&ringFx(dx,dz,0xffd45a,.65,2.3,1.0,.12,.75);}catch(_){}}},
   until(){return v?lineDone27()&&IN27.bt>=6:IN27.bt>=6;},max:v?16:6.4})),
  /* 15 · kuyu: tepeden içine bakış */
  {go(){plate27(null);stopLine27(1);const cx=K21.cx,cz=K21.cz;place27(cx-1.6,cz+3.9,cx+1.4,cz+4.6);IN27.look=[cx,cz];
    chap27(4,ti27('Kuyu','The Well'),ti27('meydanın ortası','heart of the square'));cut27(dolly27([cx+.25,13,cz+1.8,cx,-4,cz],[cx+.12,4.8,cz+.8,cx,-4,cz],[46,32],1),8.2);title27(ti27('KÜL KUYUSU','THE ASH WELL'),ti27('dibini gören olmadı','no one has seen the bottom'));
-   try{ringFx(cx,cz,0xff7a30,.6,3.4,1.4);}catch(_){}IN27.kq=0;},
+   try{ringFx(cx,cz,0xffd45a,.6,3.4,1.4);}catch(_){}IN27.kq=0;},
   tick(){if(!IN27.kq&&IN27.bt>1.6){IN27.kq=1;title27(null);say27({who:GD27,col:0x3e5a5a,vo:'kuyu',hold:.4,en:'This is the Ash Well. The cage takes you a little deeper every time… No one has seen the bottom.'});}
    if(IN27.kq&&!IN27.iq&&lineDone27()){IN27.iq=1;IN27.it=IN27.bt;iris27();}},
   /* kesme irisin tam kapandığı anda (2,4 sn'lik animasyonun ~%50'si) */

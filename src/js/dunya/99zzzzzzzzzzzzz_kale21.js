@@ -1,7 +1,7 @@
 /* KALE21 · Alfa 1.5 · Kül Kalesi yeni düzen: ortada Kül Kuyusu (taş ağız = mahzene iniş), çevresinde
  içine girilen 6 bina (Han, Demirhane, Simyahane, Mühürhane, Çarşı, Talimhane&Ahır). Ortalıkta duran taş sütunlar (xs_*) kalkar;
  her işlev kendi binasında ona uygun bir eşyaya (pano, tezgâh, ocak, ayna…) bağlanır. Renk kodu yalnız tente, kapı, sancak ve
- pencere kepengindedir (soluk); duvarlar ortak taş/ahşap. Çatı kesme: içerideyken çatı ve ön (güney) duvar saydamlaşır.
+ pencere kepenginde ve düşük doygunluklu taş dış cephededir; malzemeler ortak. Çatı kesme: içerideyken çatı ve ön (güney) duvar saydamlaşır.
  NPC'ler binada iş noktaları arasında dolaşır (örs, körük, kazan, raf…); oyuncu tezgâha yaklaşınca işini bırakıp gelir.
  Çizim: tüm statik dış/iç parçalar malzeme başına tek birleşik mesh (≈6 çağrı) + bina başına 2 saydamlaşan mesh (12) + kuyu (≈4).
  Eski 11 çekirdek ev ve 4 tezgâh kalktığı için toplam çağrı düşer. Kare başına ayırma yok. */
@@ -132,7 +132,7 @@ const BT21={han:['nw_brick_0','nr_slate_0',0xd8c8b0],demir:['tw_brick','nr_slate
 const BM21={};
 function bmat21(b){if(BM21[b.id])return BM21[b.id];const M=mats21(),t=BT21[b.id];const mk=(base,n)=>{const m=base.clone();try{if(typeof txSet12==='function')txSet12(m,n);else m.map=pbr(n,'diff');}catch(e){}return m;};
  return BM21[b.id]=t?{wall:mk(M.stone,t[0]),roof:mk(M.wood,t[1])}:{wall:M.stone,roof:M.wood};}
-function wallC21(b){const t=BT21[b.id];return mix21(t?t[2]:STONE21,b.col,b.id==='han'||b.id==='carsi'?.2:.16);}
+function wallC21(b){const t=BT21[b.id];return mix21(t?t[2]:STONE21,b.col,b.id==='han'||b.id==='carsi'?.34:.29);}
 /* köşe kapısı ('se','sw','ne','nw', m): köşe 45° pahlanır, kapı kuyuya bakar; m: pah boyu (hücre), ortadaki m-1 hücre açık */
 function cor21(b){const[ds,m]=b.door;if(ds.length!==2)return null;const[x0,y0,x1,y1]=b.r;const sz=ds[0]==='s'?1:-1,sx=ds[1]==='e'?1:-1;
  const cx=sx>0?x1+.5:x0+.5,cz=sz>0?y1+.5:y0+.5,ax=cx-sx*m,az=cz,L=m*Math.SQRT2,ux=(sx*m)/L,uz=(-sz*m)/L,nx=sx/Math.SQRT2,nz=sz/Math.SQRT2;

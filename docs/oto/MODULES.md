@@ -224,7 +224,7 @@
 | `99zzzzzzzzzz_net18.js` | Alfa 1.8 · AĞ AKICILIĞI: uzak oyuncular ve düşmanlar oyunun kendi parçası gibi aksın | 5 |
 | `99zzzzzzzzzz_pose24.js` | POSE24 · Karakter yan yatma koruması | 2 |
 | `99zzzzzzzzzzz_cmb25.js` | CMB25 · Part 3 (dövüş ve build derinliği) | 18 |
-| `99zzzzzzzzzzz_cnt25.js` | CNT25 · Part 4 (içerik, endgame, dünya) | 28 |
+| `99zzzzzzzzzzz_cnt25.js` | CNT25 · Part 4 (içerik, endgame, dünya) | 25 |
 | `99zzzzzzzzzzz_net25.js` | NET25 · Part 5 (online / altyapı) | 12 |
 | `99zzzzzzzzzzz_prf25.js` | PRF25 · Part 1 (FPS ve ölçüm) | 8 |
 | `99zzzzzzzzzzz_rk18.js` | Alfa 1.8 · DERİNLİK İTİBARI: "o adam o kadar derine inmiş" hissi | 18 |
@@ -309,7 +309,7 @@
 | `x/82_ortam.js` | x82 · Ortam etkileşimi + kurulum→sonuç becerileri + Hades tarzı ruh kartları | 3 |
 | `x/83_vitrin.js` | x83 · Demirci önce→sonra (tasarım: "Demirci Ocağı") | 1 |
 | `x/95_studyo.js` | DV95 · Geliştirici Stüdyosu (iPad için sade, oyunun içinde, edilgen katman) | 55 |
-| `x/96_rehber.js` | REH96 · Hızlı Rehber: yeni karakter, TUT25 'İlk adımlar' kartı bittikten sonra; yeni karakter, prologdan sonra kalede ~6 sn'lik kamera turu → mahzen girişi (wp) → 1. kat → bekçi → portal → 2. kat. | 5 |
+| `x/96_rehber.js` | Thyra: one live objective at a time. No camera takeover, control lock, or mandatory town errands. | 10 |
 | `x/97_studyo.js` | STUDYO97 · İlk stüdyo denetimi düzeltmeleri (docs/studyo/BIRIMLER.md, tools/studyo.py) | 0 |
 | `x/98_mobilyay.js` | MY98 · Mobil başparmak yayı (Emre, 2026-12-07) | 4 |
 | `x/99_beden.js` | x99 · Canlı Beden: anatomik parça kütüphanesi (V6-02) + kasaba halkının bedeni (V6-03) | 24 |

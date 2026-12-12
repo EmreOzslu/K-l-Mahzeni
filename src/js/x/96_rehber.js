@@ -1,41 +1,179 @@
-/* ================= REH96 · Hızlı Rehber: yeni karakter, TUT25 'İlk adımlar' kartı bittikten sonra; yeni karakter, prologdan sonra kalede ~6 sn'lik kamera turu → mahzen girişi (wp) → 1. kat → bekçi → portal → 2. kat.
-   Amaç tek cümle: "En dibe in." Her adım tek satır; yön oku (DI4 #43) + ışık izi hedefi gösterir. Her an "Geç" ile kapanır. Kare başına DOM yazımı yok (yalnız adım değişince). ================= */
+/* Thyra: one live objective at a time. No camera takeover, control lock, or mandatory town errands. */
 PERSIST.push('reh96');
-try{OV_SKIP.add('reh96');}catch(e){}
-/* orta-üst kart sırası (x/60_ilk Q60): konuşma, ipucu, başarım ve İlk adımlar kartı öndeyken rehber kutusu bekler */
-try{Q60.push('#reh96');}catch(e){}
-const REH96={on:false,st:0,t:0,el:null,fly:null,fi:0,f0:0,
- /* duraklar ada değil işleve göre bulunur (kale düzeni ve NPC adları değişebilir) */
- stops:[[i=>i.npc==='smith',['Demirci · eşyanı güçlendir, sök','Smith · upgrade and salvage gear']],[i=>i.npc==='alch',['Simyacı · iksir','Alchemist · potions']],[i=>i.kind==='stash',['Sandık · fazlasını sakla','Stash · store the surplus']],[i=>i.kind==='wp',null]]};
-function L96(tr,en){return (typeof LANG12!=='undefined'&&LANG12==='en')?en:tr;}
-function wpName96(){try{const w=TOWN.inter.find(i=>i.kind==='wp');return w?String(w.label).split(' · ')[0]:L96('Mahzen girişi','Crypt entrance');}catch(e){return L96('Mahzen girişi','Crypt entrance');}}
-function rehBox96(h){let e=REH96.el;if(!e){e=document.createElement('div');e.id='reh96';document.body.appendChild(e);REH96.el=e;
-  e.addEventListener('click',ev=>{if(ev.target.closest('[data-reh96x]')){ev.stopPropagation();rehEnd96(true);}});}
- if(h==null){e.style.display='none';return;}e.style.display='';e.innerHTML=`<b>${L96('Hedef: en dibe in','Goal: reach the bottom')}</b><span>${h}</span><button type="button" class="btn sm" data-reh96x="1">${L96('Geç','Skip')}</button>`;}
-function rehBlk96(){const n=performance.now();if(n-(REH96.bt||0)<250)return REH96.bv;REH96.bt=n;let b=false;try{b=!!((typeof IN27!=='undefined'&&IN27.on)||document.getElementById('cin27')||(typeof fight60==='function'&&fight60())||PANEL||document.getElementById('tut25')||(typeof DLG!=='undefined'&&DLG.on)||(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)||document.querySelector('.modal,#w4intro,#dly5,#kmnew,#cmdO,#s1intro,#boonO'));}catch(e){}return REH96.bv=b;}
-function rehTrail96(){try{if(typeof AR15!=='undefined'&&typeof DI15D!=='undefined')AR15.trail=DI15D.trailS;}catch(e){}}
-function rehStart96(){if(REH96.on||P.reh96)return;const T=TOWN&&TOWN.inter||[];
- REH96.fly=REH96.stops.map(([f,t])=>{const i=T.find(f);return i?{x:i.x,z:i.z,t:t?L96(t[0],t[1]):(wpName96()+L96(' · mahzene buradan inilir',' · the way down into the crypt'))}:null;}).filter(Boolean);
- REH96.on=true;REH96.st=0;REH96.t=0;REH96.fi=-1;REH96.w=performance.now();try{sfx('ui_open');}catch(e){}rehBox96(L96('Kısa tur: neyin nerede olduğu','Quick tour: where things are'));}
-function rehEnd96(skip){REH96.on=false;REH96.fly=null;P.reh96=1;rehBox96(null);try{save();}catch(e){}
- if(!skip){try{banner(L96('REHBER TAMAM','TUTORIAL DONE'),L96('Her katın portalı bir alta iner · en dibe in','Each floor portal leads one deeper · reach the bottom'));sfx('lvl');}catch(e){}}}
-function rehStep96(s,h){REH96.st=s;REH96.t=0;rehBox96(h);rehTrail96();}
-/* kamera turu: yalnız kamera hedefi duraklara kayar (oyuncu yerinde kalır) */
-{const _uc=updateCamera;updateCamera=function(dt,snap){const f=REH96.on&&REH96.st===0&&REH96.fly&&REH96.fly[REH96.fi];if(!f||!P)return _uc.apply(this,arguments);
-  const ox=P.x,oz=P.z;P.x=f.x;P.z=f.z+1.5;try{return _uc.call(this,dt*.55,snap);}finally{P.x=ox;P.z=oz;}};}
-/* rehberde yön oku: zindanda portal kapalıysa önce kat bekçisini göster */
-{const _ng=navGoal11;navGoal11=function(z){const g=_ng.apply(this,arguments);try{if(REH96.on&&z&&z.kind==='dungeon'&&!g){const c=z.inter.find(i=>i.kind==='gchest'&&!i.used);if(c)return c;if(z.mid&&!z.mid.dead){if(z.mid.e&&!z.mid.e.dead)return z.mid.e;if(z.mid.x!=null)return z.mid;}const gd=z.enemies&&z.enemies.find(e=>e.guard&&!e.dead);if(gd)return gd;if(z.exitIt)return z.exitIt;}}catch(e){}return g;};}
-XTICK.push(dt=>{if(!P||MODE!=='play')return;
- if(!REH96.on){if(P.reh96)return;
-  if(P.lvl>2||(P.maxFloor||1)>1||(typeof NET!=='undefined'&&NET.on)){P.reh96=1;return;}/* eski karakter: rehber yok */
-  if(Z!==TOWN||(typeof PRO10!=='undefined'&&(PRO10.on||PRO10.intro))||rehBlk96()){REH96.sw=0;return;}
-  const nw=performance.now();if(!REH96.sw)REH96.sw=nw;if(nw-REH96.sw>(P.prolog10?1200:4000))rehStart96();return;}
- {const b=rehBlk96();if(b!==REH96.hb&&REH96.el){REH96.hb=b;REH96.el.style.visibility=b?'hidden':'';}}
- REH96.t+=dt;const s=REH96.st;
- if(s===0&&inDungeon()){REH96.fly=null;rehStep96(1,'');}
- if(REH96.st===0){const nw=performance.now();if(rehBlk96()){REH96.w+=nw-(REH96.ln||nw);REH96.ln=nw;return;}REH96.ln=nw;INP.mv.x=0;INP.mv.z=0;const i=Math.floor((performance.now()-REH96.w)/1500);if(i!==REH96.fi){REH96.fi=i;const f=REH96.fly[i];if(f)rehBox96(`<i>${i+1}/${REH96.fly.length}</i> ${f.t}`);}
-  if(i>=REH96.fly.length){rehStep96(1,L96('Oku izle: <b>'+esc(wpName96())+'</b> noktasına git, dokun ve <b>1. Kat</b>a in','Follow the arrow to <b>'+esc(wpName96())+'</b>, tap it and descend to <b>Floor 1</b>'));try{updateCamera(0,true);}catch(e){}}return;}
- if(s===1){if(inDungeon()){REH96.f0=Z.floor||1;rehStep96(2,L96('Kat bekçisini yen, <b>Bekçi Sandığı</b>nı aç → çıkış portalı açılır. Ok yolu gösterir','Defeat the floor guard, open the <b>Guard Chest</b> → the exit portal opens. The arrow shows the way'));}return;}
- if(s===2){if(Z===TOWN){rehStep96(1,L96('Mahzene dönmek için <b>'+esc(wpName96())+'</b> noktasına dokun','Tap <b>'+esc(wpName96())+'</b> to return to the crypt'));return;}
-  if(inDungeon()&&Z.exitIt&&!Z.exitIt.hidden&&!REH96.op){REH96.op=1;rehStep96(2,L96('Portal açıldı. İçine gir → <b>bir alt kat</b>','The portal is open. Step in → <b>one floor deeper</b>'));}
-  if(inDungeon()&&(Z.floor||1)>REH96.f0)rehEnd96(false);}});
+OV_SKIP.add('reh96');
+Q60[Q60.indexOf('#dlg.on')]='#dlg.on:not(.thin146)';
+Q60.push('#reh96');
+const REH96={on:false,owner:null,el:null,pin:null,next:0,key:'',goal:null,cast:false,voice:null,voiced:new Set(),control:null,tour:-1};
+function L96(tr,en){return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}
+const TOUR96=[
+ ['talim','Burada kuklaya vurarak alıştırma yaparsın.','Practise your attacks on the dummies here.',5.6],
+ ['carsi','Gardırop ve pazar burada. Şimdilik uğraman gerekmiyor.','The wardrobe and vendors are here. You can come back later.',4.2],
+ ['muhur','Rünler ve ileri seviye işler burada. Sonra dönersin.','Runes and advanced upgrades are here. Come back later.',4.85],
+ ['demir','Fazla ekipmanı burada sökebilir, kullandığın eşyayı güçlendirebilirsin.','Salvage spare gear and upgrade what you use here.',0],
+ ['han','Görev panosu ve eşya sandığın burada.','The quest board and your stash are here.',99],
+ ['simya','İksirin biterse buraya gel.','Come here if you run out of potions.',3.45],
+];
+function rehSilence96(){if(REH96.voice){try{REH96.voice.stop();}catch(_){}REH96.voice=null;}}
+function rehClear96(){
+ REH96.on=false;REH96.goal=null;REH96.key='';REH96.next=0;rehShow96(false);
+}
+function rehEnd96(){
+ if(!P||P!==REH96.owner)return;
+ P.reh96=1;rehClear96();save();
+}
+function rehShow96(on){
+ if(REH96.el)REH96.el.hidden=!on;
+ if(!on){
+  if(REH96.pin)REH96.pin.hidden=true;
+  if(REH96.control)REH96.control.classList.remove('thyraControl96');
+  REH96.control=null;
+  rehSilence96();
+ }
+}
+function rehBox96(key,label,line,control,action='',actionFn=null){
+ if(!REH96.el){
+  const e=document.createElement('aside');e.id='reh96';e.hidden=true;
+  e.innerHTML='<img width="30" height="36" alt="" draggable="false"><div class="words96"><b>Thyra</b><div class="line96" role="status"></div></div><button type="button" class="tour96" hidden></button><button type="button" data-reh96x></button>';
+  const img=e.querySelector('img');img.src='assets/ui/npc-dialog-arc1/thyra.png';img.onerror=()=>{img.hidden=true;};
+  const b=e.querySelector('[data-reh96x]');b.textContent=L96('Geç','Skip');b.setAttribute('aria-label',L96('Rehberi geç','Skip tutorial'));b.onclick=rehEnd96;
+  document.body.appendChild(e);REH96.el=e;
+ }
+ if(REH96.key!==key){
+  rehSilence96();
+  const lineEl=REH96.el.querySelector('.line96');
+  lineEl.textContent=label+' '+line;
+  REH96.key=key;
+ }
+ const extra=REH96.el.querySelector('.tour96');
+ if(extra.textContent!==action)extra.textContent=action;
+ extra.hidden=!action;extra.onclick=actionFn;
+ const btn=control?document.getElementById(control):null;
+ if(btn!==REH96.control){
+  if(REH96.control)REH96.control.classList.remove('thyraControl96');
+  if(btn)btn.classList.add('thyraControl96');
+  REH96.control=btn;
+ }
+ rehShow96(true);
+}
+function rehVoice96(clip,stop=99){
+ if(!stop||REH96.voiced.has(clip)||!voOk27()||document.hidden)return;
+ REH96.voiced.add(clip);
+ const owner=P, key=REH96.key;
+ // Existing Thyra recordings only; excerpts stop before outdated NPC names.
+ const current=()=>P===owner&&REH96.on&&REH96.key===key&&!REH96.el.hidden&&!PANEL&&!document.hidden&&voOk27();
+ const play=buf=>{if(!current())return;try{
+  const src=AU.ctx.createBufferSource();src.buffer=buf;src.connect(AU.m);REH96.voice=src;
+  src.onended=()=>{src.disconnect();if(REH96.voice===src)REH96.voice=null;};src.start(0,0,Math.min(stop,buf.duration));
+ }catch(_){}};
+ if(IN27.vo[clip])return play(IN27.vo[clip]);
+ sndBytes10(TVO41[clip]).then(bytes=>AU.ctx.decodeAudioData(bytes)).then(play).catch(()=>{});
+}
+function rehMark96(){
+ const g=REH96.goal;
+ if(!g||!REH96.el||REH96.el.hidden||REH96.el.classList.contains('q60')){if(REH96.pin)REH96.pin.hidden=true;return;}
+ const e=REH96.pin||(REH96.pin=document.createElement('div'));
+ if(!e.isConnected){e.id='thyraPin96';e.setAttribute('aria-hidden','true');e.innerHTML='<i></i><span></span>';document.body.appendChild(e);}
+ const waypoint=g.way;
+ const [x,y]=toScreen(waypoint?waypoint.x:g.x,waypoint?.h??g.h,waypoint?waypoint.z:g.z);
+ if(!Number.isFinite(x+y)){e.hidden=true;return;}
+ const w=innerWidth,h=innerHeight,compact=h<470&&tch131();
+ const px=clamp(x,compact?Math.max(72,w*.23):58,compact?w-Math.max(145,w*.25):w-58),py=clamp(y,compact?127:116,h-80),edge=x!==px||y!==py;
+ const ang=edge?Math.atan2(y-h*.52,x-w*.5)*180/Math.PI+90:0;
+ const mx=Math.round(px),my=Math.round(py),a=Math.round(ang);
+ if(e._x96!==mx||e._y96!==my){e._x96=mx;e._y96=my;e.style.transform='translate3d('+mx+'px,'+my+'px,0)';}
+ if(e._a96!==a){e._a96=a;e.style.setProperty('--aim96',a+'deg');}
+ e.classList.toggle('edge',edge);
+ const name=e.lastElementChild;const label=waypoint?L96('Bu yönden','This way'):g.name;if(name.textContent!==label)name.textContent=label;
+ e.hidden=false;
+}
+{const old=useSkill;useSkill=function(){
+ const hit=old.apply(this,arguments);if(hit!==false&&REH96.on&&P===REH96.owner&&inDungeon())REH96.cast=true;return hit;
+};}
+// Point the minimap at the same next dungeon objective without leaving permanent beams on enemies.
+{const old=navGoal11;navGoal11=function(z){
+ if(REH96.on&&P===REH96.owner&&z===Z&&z.kind==='dungeon'&&REH96.goal&&REH96.goal.zn===z)return REH96.goal;
+ return old.apply(this,arguments);
+};}
+function rehGoal96(it,name,h=1.5){
+ if(!it){REH96.goal=null;return;}
+ const p=REH96.goal;
+ const same=p&&p.target===it&&p.zn===Z&&p.name===name;
+ const g=same?p:(REH96.goal={target:it,zn:Z,name,h,guide96:1});g.x=it.x;g.z=it.z;
+ const now=performance.now();
+ if(Math.hypot(P.x-g.x,P.z-g.z)<=3){g.way=null;return;}
+ if(now>=(REH96.routeAt||0)){
+  REH96.routeAt=now+1100;g.way=null;
+  if(!walkLine(P.x,P.z,g.x,g.z)){
+   const pts=astar(P.x,P.z,g.x,g.z),w=pts&&pts[0];
+   if(w&&Math.hypot(w.x-g.x,w.z-g.z)>1)g.way={x:w.x,z:w.z,h:.35};
+  }
+ }
+}
+function rehTick96(){
+ if(REH96.owner!==P){rehClear96();REH96.owner=P;REH96.cast=false;REH96.voiced.clear();REH96.tour=-1;}
+ if(!P||MODE!=='play'||P.dead||document.hidden||NET.on||SET.tut25===false||P.reh96){rehClear96();return;}
+ if((P.maxFloor||1)>1){if(REH96.on)rehEnd96();return;}
+ if(P.lvl>2&&!REH96.on&&(P.kills||0)>0)return;
+ if(Z!==TOWN&&!(inDungeon()&&Z.floor===1)){rehShow96(false);return;}
+ if(PRO10.on||PRO10.intro||IN27.on||document.querySelector('#shipIntro176,#cin27,.modal,#gate27,#kmnew,#s1intro,#dly5,#w4intro')||PANEL||(DLG.on&&!dlgPassive146())||BOON_OPEN){
+  rehShow96(false);return;
+ }
+ REH96.on=true;
+ const dev=dev131(),touch=dev==='ptr'&&tch131();
+ const interact=touch?L96('Sağdaki etkileşim simgesine dokun.','Tap the interact icon on the right.'):dev==='pad'?L96('Yaklaşınca A / × tuşuna bas.','Press A / × when close.'):L96('Yaklaşınca F’ye bas.','Press F when close.');
+ if(Z===TOWN){
+  const well=Z.wellEntry21;if(!well){rehShow96(false);return;}
+  const name=L96('Kül Kuyusu','Ash Well'),near=nearestInter()===well;
+  const move=touch?L96('Sol alttaki çubuğu sürükle.','Drag the stick at bottom left.'):dev==='pad'?L96('Sol çubuğu kullan.','Use the left stick.'):L96('WASD ile yürü.','Move with WASD.');
+  const stop=TOUR96[REH96.tour];
+  if(stop){
+   const [id,tr,en,secs]=stop,b=b27(id);
+   if(b){
+    if(!b.rehDoor96){const [x,z]=door27(id);b.rehDoor96={x,z};}
+    const d=b.rehDoor96,close=Math.hypot(P.x-d.x,P.z-d.z)<4;
+    const title=L96(b.n,b.en),step='tour:'+id+':'+close+':'+dev;
+    rehGoal96(d,title,1.7);
+    rehBox96(step,title+'.',close?L96(tr,en):L96('Sarı oku izle, kapıya yaklaş.','Follow the yellow arrow to the doorway.'),null,close?L96('Sonraki','Next'):L96('Kuyuya dön','Back to well'),()=>{
+     REH96.tour=close&&REH96.tour+1<TOUR96.length?REH96.tour+1:-1;REH96.next=0;
+    });
+    if(close)rehVoice96(id,secs);
+    return;
+   }
+  }
+  rehGoal96(well,name,1.5);
+  rehBox96((near?'well:':'walk:')+dev,name+'.',near?interact:move+' '+L96('Sarı oku takip et.','Follow the yellow arrow.'),near&&touch?'ctx':null,L96('Kale turu','Keep tour'),()=>{REH96.tour=0;REH96.next=0;});
+  if(near)rehVoice96('kuyu');
+ }else{
+  const en=Z.enemies,guard=en.find(e=>e.guard&&!e.dead&&!e.hidden);
+  const chest=Z.inter.find(i=>i.kind==='gchest'&&!i.used&&!i.hidden);
+  const door=Z.exitIt&&!Z.exitIt.hidden?Z.exitIt:null;
+  if(door){
+   const name=L96('Açık portal','Open portal');rehGoal96(door,name,2);
+   const near=nearestInter()===door;
+   const confirm=near&&CONFP?.it===door&&performance.now()-CONFP.t<2800;
+   const hint=near?(confirm?L96('Alt kata inmek için bir kez daha bas.','Press once more to descend.'):interact):L96('Yerdeki eşyaları al, sonra sarı portala yaklaş.','Pick up dropped gear, then approach the yellow marker.');
+   rehBox96('portal:'+dev+':'+near+':'+confirm,name+'.',hint,near&&touch?'ctx':null);
+  }else if(chest){
+   const name=L96('Bekçi Sandığı','Guard Chest');rehGoal96(chest,name,1.3);
+   rehBox96('chest:'+dev,L96('Sandığı aç.','Open the chest.'),interact,nearestInter()===chest&&touch?'ctx':null);
+  }else if(!REH96.cast&&!(P.kills>0)){
+   let best=null,d0=Infinity;for(const e of en){if(e.dead||e.hidden||e.ally||e.hp<=0)continue;const d=(e.x-P.x)**2+(e.z-P.z)**2;if(d<d0){d0=d;best=e;}}
+   const act=touch?L96('Sağ alttaki ana saldırıya dokun.','Tap the main attack at bottom right.'):dev==='pad'?L96('A / × ile saldır.','Attack with A / ×.'):L96('Boşluk tuşuyla saldır.','Attack with Space.');
+   rehGoal96(best,L96('İlk düşman','First enemy'),2.4);
+   rehBox96('attack:'+dev,L96('Düşmana yaklaş.','Get close to the enemy.'),act,touch?'s0':null);
+  }else{
+   rehGoal96(guard,L96('Kat Bekçisi','Floor Guard'),2.8);
+   rehBox96('guard:'+dev,L96('Kat Bekçisi’ni yen.','Defeat the Floor Guard.'),L96('Sarı oku izle. Bekçinin sandığı çıkışı açar.','Follow the yellow arrow. The guard’s chest opens the exit.'));
+  }
+ }
+}
+{const redraw=hud;hud=function(){
+ const out=redraw.apply(this,arguments);
+ const now=performance.now();
+ if(now>=REH96.next){rehTick96();REH96.next=now+180;}
+ if(REH96.on)rehMark96();return out;
+};}
+/* These states stop normal player ticks, so clear the HUD at the transition itself. */
+{const old=showTitle;showTitle=function(){rehClear96();return old.apply(this,arguments);};}
+{const old=playerDie;playerDie=function(){rehShow96(false);return old.apply(this,arguments);};}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)rehShow96(false);});

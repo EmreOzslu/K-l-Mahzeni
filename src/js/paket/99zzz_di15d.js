@@ -28,7 +28,7 @@ function arMesh15(){if(AR15.mesh)return;const s=new THREE.Shape();s.moveTo(0,.32
 function arChip15(){if(AR15.el)return AR15.el;const e=document.createElement('button');e.id='ar15';e.type='button';e.title='Yol göster';document.body.appendChild(e);
  e.addEventListener('click',ev=>{ev.stopPropagation();AR15.trail=AR15.trail>0?0:DI15D.trailS;sfx('ui_tab');});return AR15.el=e;}
 XTICK.push(dt=>{if(!P||!Z||MODE!=='play'){if(AR15.mesh){AR15.mesh.visible=false;AR15.pts.visible=false;}if(AR15.el&&AR15.m!==-1){AR15.m=-1;AR15.el.style.display='none';}return;}
- const now=performance.now();if(now>=AR15.t){AR15.t=now+200;let g=null;try{g=navGoal11(Z);}catch(e){}AR15.g=g;if(AR15.z!==Z){AR15.z=Z;AR15.trail=0;}
+ const now=performance.now();if(now>=AR15.t){AR15.t=now+200;let g=null;try{g=navGoal11(Z);}catch(e){}if(g&&g.guide96)g=null;AR15.g=g;if(AR15.z!==Z){AR15.z=Z;AR15.trail=0;}
   const d=g?Math.hypot(g.x-P.x,g.z-P.z):0,on=g&&d>DI15D.arrowMin&&d<DI15D.arrowMax&&!P.dead,m=on?Math.round(d):-1;
   if(m!==AR15.m){AR15.m=m;const e=arChip15();if(m<0)e.style.display='none';else{e.style.display='block';e.textContent=`➤ ${m} m`;}}}
  const g=AR15.g;arMesh15();const d=g?Math.hypot(g.x-P.x,g.z-P.z):0,on=AR15.m>=0;AR15.mesh.visible=on;
