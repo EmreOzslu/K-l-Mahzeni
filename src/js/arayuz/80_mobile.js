@@ -15,7 +15,11 @@ function au9Chip(){const a=$('#bAuto9');if(a)a.classList.toggle('on9',!!SET.auto
 setTimeout(mobHud9,300);setInterval(()=>{if(MOB9()&&!document.body.classList.contains('mh9'))mobHud9();},2000);
 /* ---- B) OTOMATİK KUŞANMA: daha iyi eşya gelince kendiliğinden giyilir ---- */
 let AEQ9=0;
-function autoEq9(){if(!MOB9()||SET.aeq9===false||!P||P.dead||MODE!=='play')return;const now=performance.now();if(now-AEQ9<1200)return;
+/* Panelde incelenen eşyanın yeri değişmesin; zamanlayıcılar oyun döngüsünden bağımsızdır. */
+function autoBagReady9(){if(!MOB9()||MODE!=='play'||!P||P.dead||PANEL||landscapeBlock87())return false;
+ for(const el of document.querySelectorAll(GSEL+',#slotO,#cmdO,#atl7'))if(!el.classList.contains('hide')&&el.getClientRects().length)return false;
+ return true;}
+function autoEq9(){if(SET.aeq9===false||!autoBagReady9())return;const now=performance.now();if(now-AEQ9<1200)return;
  const up=P.inv.some(it=>it&&it.kind==='gear'&&!it.unid&&!(it.cls&&it.cls!==P.cls)&&isUpgrade(it)>0);if(!up)return;AEQ9=now;const sig=()=>Object.keys(P.eq).map(k=>P.eq[k]&&P.eq[k].id).join(',');const s0=sig();
  try{smartEquip();}catch(e){return;}if(sig()!==s0){calcStats();llPush('⛨ Daha iyi eşya otomatik kuşanıldı');try{sfx('eq_a');}catch(e){}}}
 setInterval(autoEq9,700);
@@ -62,7 +66,7 @@ setInterval(()=>{try{
 /* 17) yürürken sandık/sunak/mezar aç (kat değiştiren ve kumar/lanet etkileşimleri hariç) */
 setInterval(()=>{try{if(!MOB9()||!SET.auto9||MODE!=='play'||!Z||P.dead||PANEL)return;for(const it of Z.inter||[]){if(it.used||it.hidden||!it.act)continue;if(!/chest|shrine|well|urn|grave|echo8|w3secret|kuyu|sandik/i.test(it.kind||''))continue;if(/cchest5|curse|bet|kuyu|kafes|cage|inis|desc|wp|portal|stair|gate/i.test(it.kind)||/İn|Desc|Kafes|Geçit|Kuyu|iniş/i.test(String(it.label||'')))continue;/* Emre 2026-12-10: iniş taşı/kuyu yanından geçince kendiliğinden tetiklenmesin */if(dist(it.x,it.z,P.x,P.z)<Math.min(1.3,it.r||1.3)){it.act();break;}}}catch(e){}},300);
 /* 19) çanta dolunca sıradan (beyaz) eşyaları sök */
-setInterval(()=>{try{if(!MOB9()||!SET.auto9||MODE!=='play'||!P)return;if(invCnt()<INV_MAX-1)return;let n=0;for(const it of P.inv.slice()){if(it.kind==='gear'&&it.rar===0&&!it.lock&&!(isUpgrade(it)>0)){salvage(it);n++;}}if(n){llPush(`♻ Çanta doluydu · ${n} sıradan eşya söküldü`);calcStats();}}catch(e){}},2500);
+setInterval(()=>{try{if(!SET.auto9||!autoBagReady9()||invCnt()<INV_MAX-1)return;let n=0;for(const it of P.inv.slice()){if(it.kind==='gear'&&it.rar===0&&!it.lock&&!(isUpgrade(it)>0)){salvage(it);n++;}}if(n){llPush(`♻ Çanta doluydu · ${n} sıradan eşya söküldü`);calcStats();}}catch(e){}},2500);
 /* ayarlar */
 {const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);if(!MOB9())return h;return h.replace('<div class="list">',`<div class="list"><div class="li"><span>Mobil savaş otomasyonu <small style="color:var(--dim)">(20 sistem · ${AUTO9_LIST.slice(0,4).join(', ')}…)</small></span><button class="btn sm${SET.auto9?' pri':''}" data-s9="auto">${SET.auto9?'Açık':'Kapalı'}</button></div><div class="li"><span>Daha iyi eşyayı otomatik kuşan</span><button class="btn sm${SET.aeq9===false?'':' pri'}" data-s9="aeq">${SET.aeq9===false?'Kapalı':'Açık'}</button></div>`);};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-s9]');if(!b)return;if(b.dataset.s9==='auto')SET.auto9=!SET.auto9;else SET.aeq9=SET.aeq9===false;saveSet();au9Chip();try{renderPanel();}catch(x){}},true);
