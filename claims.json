@@ -5,41 +5,31 @@
       "agent": "gpt-6.3-astra",
       "id": "km-red-carry",
       "branch": "dot/km-red-carry",
-      "base": "6fbe6e1d95f8a3cdca7fd930b309999ac1259660",
+      "base": "46788c36ff5349b02e824e330319ce43c7388764",
       "paths": [
-        "src/js/x/213_pelerin_akisi.js",
         "src/js/x/214_silah_tutus.js"
       ]
     },
-    "KM-PERF-HIDDEN": {
+    "KM-MATTE-CLOTH": {
       "agent": "gpt-6.3-astra",
-      "id": "km-perf-hidden",
-      "branch": "dot/km-perf-hidden",
-      "base": "3d3f65a8e222e41f349a7a84a68e6c2ee4415338",
+      "id": "km-matte-cloth",
+      "branch": "dot/km-matte-cloth",
+      "base": "46788c36ff5349b02e824e330319ce43c7388764",
       "paths": [
-        "src/js/oynanis/26_action.js"
+        "src/js/x/223_yeni_zirh.js",
+        "src/js/x/213_pelerin_akisi.js"
       ]
     },
-    "KM-PERF-MATRICES": {
+    "KM-ICON-LINES": {
       "agent": "gpt-6.3-astra",
-      "id": "km-perf-matrices",
-      "branch": "dot/km-perf-matrices",
-      "base": "3d3f65a8e222e41f349a7a84a68e6c2ee4415338",
+      "id": "km-icon-lines",
+      "branch": "dot/km-icon-lines",
+      "base": "46788c36ff5349b02e824e330319ce43c7388764",
       "paths": [
-        "src/js/gorsel/94_grip10.js",
-        "src/js/gorsel/99zzzzz_grip15.js"
-      ]
-    },
-    "KM-CAMERA-ANGLE": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-camera-angle",
-      "branch": "dot/km-camera-angle",
-      "base": "3d3f65a8e222e41f349a7a84a68e6c2ee4415338",
-      "paths": [
-        "src/js/cekirdek/03_engine.js",
-        "src/js/cekirdek/10_main.js",
-        "src/js/arayuz/11_pad.js",
-        "src/js/paket/60_final.js"
+        "src/js/paket/14_more.js",
+        "src/js/dunya/99y_nav11.js",
+        "src/js/arayuz/99zzzzzzz_mmic16.js",
+        "src/js/arayuz/99zzzz_set14.js"
       ]
     }
   }
