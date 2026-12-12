@@ -29,10 +29,11 @@ function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTi
  #ifdef USE_MAP
  vec3 kC=diffuseColor.rgb;
  float kY=dot(kC,vec3(.2126,.7152,.0722));
+ ${this.userData.ashStart170?'diffuseColor.rgb=mix(kC,vec3(kY)*vec3(.66,.76,.87),.94);':`
  float kCh=max(max(kC.r,kC.g),kC.b)-min(min(kC.r,kC.g),kC.b);
  bool kSkin=kC.r>kC.g*1.34&&kC.g>kC.b*1.1&&kY>.045&&kY<.64;
  float kBias=kSkin?0.0:clamp((kCh-.055)*.94,0.0,.28);
- diffuseColor.rgb=clamp(mix(vec3(kY),kC,kSkin?.995:.76)*(1.0-kBias*.23)+kafesTint*kBias*.8,0.0,1.0);
+ diffuseColor.rgb=clamp(mix(vec3(kY),kC,kSkin?.995:.76)*(1.0-kBias*.23)+kafesTint*kBias*.8,0.0,1.0);`}
  #endif
  `);sh.fragmentShader=sh.fragmentShader.replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{float nd=dot(normalize(vNormal),normalize(vViewPosition)),rk=(gl_FrontFacing&&nd>0.0)?1.0-nd:0.0;totalEmissiveRadiance+=rimC170*'+(hem?'vRobe170*':'')+'(smoothstep(.74,.96,rk)*1.3);/* arka yüz ve n·v≤0 (normali ters etek/pelerin yüzü: cadı, rahip) hiç ışımaz, bant dar (.8–.97): eskiden max(..,0)=0 → etek tam güç beyaz parlıyordu. Ekran türevli yüz normali yazılım çizicide zindanı 73→60 kare düşürdü, kullanılmıyor */}');}
 function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiplyScalar(RIMK170*(KG170.rm||1));RIM170L.push({c:rc,h:RIM170[cls]||0xffffff});
@@ -40,7 +41,21 @@ function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiply
  // GLB'de aynı malzeme çizme ve zırhta da kullanılır. Yalnız tabanı ayır; dokular ortak.
  const robe=cls==='rahip'&&s.getObjectByName('kg_base');
  if(robe&&robe.isMesh&&robe.material){robe.material=robe.material.clone();robe.material.userData.robe170=true;}
- s.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!m)return;m.envMapIntensity=1.45;if(o.name.startsWith('kg_start_')){m.metalness=0;m.roughness=.94;}
+ // Şövalyenin acemi kumaşı: atlas detayını koru, turuncuyu kül-griye çevir.
+ // Paylaşılan yüz, metal ve sonradan giyilen zırh malzemelerine uygulanmaz.
+ const ash=new Map();
+ s.traverse(o=>{if(!o.isMesh||!o.material)return;
+  if(cls==='sovalye'&&o.name.startsWith('kg_start_')){
+   const src=o.material;
+   if(!ash.has(src)){
+    const m=src.clone(),h=0x59636e,c=new THREE.Color(h).multiplyScalar(RIMK170*(KG170.rm||1));
+    m.userData.ashStart170=true;m.userData.rim170={value:c};m.userData.kafesTint={value:tint};
+    m.onBeforeCompile=rim170;m.customProgramCacheKey=()=>'rim170-ash-starter';
+    RIM170L.push({c,h});ash.set(src,m);
+   }
+   o.material=ash.get(src);
+  }
+  const m=o.material;m.envMapIntensity=1.45;if(o.name.startsWith('kg_start_')){m.metalness=0;m.roughness=.94;}
   else if(m.metalnessMap){m.metalness=.86;m.roughness=.88;}
   else{m.metalness=.7;m.roughness=.95;}if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=3.2;}
   if(!m.userData.rim170){m.userData.rim170={value:rc};m.userData.kafesTint={value:tint};m.onBeforeCompile=rim170;m.customProgramCacheKey=m.userData.robe170?()=>'rim170-kafes-robe':()=>'rim170-kafes';}m.needsUpdate=true;});}
