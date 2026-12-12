@@ -1,19 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-CADI-TAC-0626": {
-      "agent": "gpt-6.3-astra",
-      "branch": "dot/ultra-cadi-tac-0626",
-      "paths": [
-        "tools/blender/kultaci.py",
-        "assets/hero/kultaci.glb",
-        "tools/blender/ocak.py",
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py"
-      ],
-      "id": "fab-cadi-tac-0626",
-      "base": "be4d4f60bb5896de3814b0083311991e61fbb4b1"
-    },
     "FAB-CADI-ASA-0626": {
       "agent": "gpt-6.3-astra",
       "branch": "dot/ultra-cadi-asa-0626",
@@ -23,6 +10,18 @@
       ],
       "id": "fab-cadi-asa-0626",
       "base": "5e5206f787aadd26e137a7c7039a250fbbc8c985"
+    },
+    "FAB-ARB-PERDE": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-arb-perde",
+      "branch": "dot/ultra-arb-perde",
+      "base": "74ff53601a3cfa5f0c8429e308d521fb3c2a5dd6",
+      "paths": [
+        "tools/blender/is_perdesi.py",
+        "assets/hero/isperdesi.glb",
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py"
+      ]
     }
   }
 }
