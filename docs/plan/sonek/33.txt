@@ -1,3 +1,0 @@
-dal: claude/laughing-hawking-nkne53
-tarih: 2026-12-04
-modül: src/js/x/33_ayar.js

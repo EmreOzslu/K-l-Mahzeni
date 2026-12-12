@@ -1,7 +1,0 @@
-/* x122 · V3-13 · hızlı mesaj çarkı */
-#qm122{position:fixed;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;z-index:70;display:none;border-radius:50%;background:radial-gradient(circle,rgba(12,9,6,.85) 0 30%,rgba(12,9,6,.6) 31% 68%,rgba(12,9,6,0) 70%)}
-#qm122.on{display:block}
-#qm122 [data-qm122]{position:absolute;left:50%;top:50%;width:84px;height:52px;margin:-26px 0 0 -42px;transform:translate(var(--x),var(--y));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(30,22,14,.92);color:#efe2c8;font:600 12px/1.1 var(--fb76);cursor:pointer}
-#qm122 [data-qm122] i{font-style:normal;font-size:18px;line-height:1;color:var(--c)}
-#qm122 [data-qm122].sel,#qm122 [data-qm122].pfoc,#qm122 [data-qm122]:hover{background:color-mix(in srgb,var(--c) 30%,#1e160e);border-color:var(--c);color:#fff;transform:translate(var(--x),var(--y)) scale(1.1)}
-#qm122 .qm122x{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1px solid rgba(255,214,150,.3);background:rgba(30,22,14,.9);color:#efe2c8;cursor:pointer}

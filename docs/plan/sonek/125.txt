@@ -1,3 +1,0 @@
-dal: ccr-c0d161d3-cnfx3e
-tarih: 2026-12-08
-modül: src/js/x/125_klip.js

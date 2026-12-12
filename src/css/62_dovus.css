@@ -1,7 +1,0 @@
-/* DOVUS62 · kusursuz kaçış / kırılma etiketi ve hedef çubuğundaki kırılma çizgisi */
-#pd62{position:fixed;z-index:35;transform:translate(-50%,-100%);font:900 15px Cinzel,serif;letter-spacing:.08em;text-shadow:0 0 8px #000,0 1px 2px #000;pointer-events:none;opacity:0;white-space:nowrap}
-#pd62.on{animation:pd62 .9s ease-out forwards}
-@keyframes pd62{0%{opacity:0;transform:translate(-50%,-80%) scale(.8)}15%{opacity:1;transform:translate(-50%,-100%) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-150%) scale(1)}}
-#bbP62{height:3px;margin-top:2px;background:#0b1a1e;border-radius:2px;overflow:hidden}
-#bbP62 i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fb8d0,#9ff0ff);transition:width .25s}
-#bbP62.full i{background:#e8fbff;box-shadow:0 0 6px #7fe0ff}

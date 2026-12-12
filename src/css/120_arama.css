@@ -1,9 +1,0 @@
-/* x120 · V3-15 · panel arama kutusu */
-#pBody .sr120{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;margin:0 0 8px;padding:6px 0;background:linear-gradient(var(--bg2,#14100b) 80%,transparent)}
-#pBody .sr120 input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,214,150,.28);background:rgba(8,6,4,.85);color:#f1e6cf;font:14px/1.2 var(--fb76)}
-#pBody .sr120 input:focus{outline:2px solid #e8b860;outline-offset:1px}
-#pBody .sr120 .sr120n{min-width:3em;text-align:right;color:#e8d6b3;font:600 12px var(--fb76)}
-#pBody .sr120 .sr120x{display:none;width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,214,150,.28);background:rgba(30,22,14,.9);color:#efe2c8;cursor:pointer}
-#pBody .sr120.on .sr120x{display:block}
-#pBody .sr120h{box-shadow:0 0 0 2px #ffcf6a,0 0 10px rgba(255,200,90,.55)!important}
-#pBody .sr120d{opacity:.28;filter:saturate(.3)}

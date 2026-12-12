@@ -1,3 +1,0 @@
-dal: claude/jolly-einstein-97wvmn
-tarih: 2026-12-07
-modül: src/js/x/110_efekt.js

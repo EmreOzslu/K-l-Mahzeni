@@ -1,3 +1,0 @@
-dal: claude/sweet-mccarthy-z1n0zo
-tarih: 2026-12-07
-modül: src/js/x/100_deri.js

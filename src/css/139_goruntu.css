@@ -1,5 +1,0 @@
-/* V7-34 · Ayarlar "Görüntü" grubu */
-#panel .grup138{margin-top:10px;padding-top:8px;border-top:1px solid rgba(201,162,75,.35)}
-#panel .grup138 h3{font:700 14px/1.25 'KMCinzel',var(--ft76),serif;letter-spacing:.08em;color:#c9a24b;margin:0 0 6px}
-#panel .aciklama132{font-size:12px;opacity:.6;margin:-2px 0 6px}
-@media (pointer:coarse){#panel .grup138 .btn.sm{min-height:44px;min-width:44px}}

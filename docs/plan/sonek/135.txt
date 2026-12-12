@@ -1,3 +1,0 @@
-dal: claude/kind-hopper-u681qq
-tarih: 2026-12-08
-modül: src/js/x/135_menu.js

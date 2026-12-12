@@ -1,3 +1,0 @@
-dal: claude/inspiring-hypatia-p0wtyi
-tarih: 2026-12-07
-modül: src/js/x/102_dusman.js

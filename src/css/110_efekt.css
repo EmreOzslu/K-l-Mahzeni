@@ -1,6 +1,0 @@
-/* x110 · V3-07 efekt yoğunluğu + sarsıntı kaydırıcıları (src/js/x/110_efekt.js) */
-.fx110{display:flex;align-items:center;gap:10px}
-.fx110 input[type=range]{flex:1;max-width:220px;min-height:28px;accent-color:var(--gold1,#D4BA8A)}
-.fx110 b{min-width:62px;color:var(--gold1,#D4BA8A)}
-/* 56_flow'un eski sarsıntı düğmeleri: tek kontrol kalsın */
-#pBody .row:has(>[data-flw^="shk:"]){display:none!important}

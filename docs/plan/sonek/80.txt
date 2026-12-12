@@ -1,3 +1,0 @@
-dal: claude/lucid-hypatia-dr5kno
-tarih: 2026-12-07
-modül: src/js/x/80_faz5.js · FAZ5 (ana istem)

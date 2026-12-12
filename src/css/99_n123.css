@@ -1,7 +1,0 @@
-/* 123 · Küre ipucu tablosu */
-#ct14 .cr123{display:block}
-#ct14 .cr123 p{margin:0 0 4px}
-#ct14 .cr123 em{display:block;font-style:normal;color:var(--tq2,#6B9494);margin:4px 0 2px}
-#ct14 .cr123 ul{list-style:none;margin:0;padding:0}
-#ct14 .cr123 li{display:flex;gap:8px;line-height:1.35}
-#ct14 .cr123 li b{min-width:34px;text-align:right;color:var(--brs2,#D4BA8A)}

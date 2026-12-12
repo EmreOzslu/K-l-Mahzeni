@@ -1,1 +1,0 @@
--keepclassmembers class com.emre.kulmahzeni.** { @android.webkit.JavascriptInterface <methods>; }

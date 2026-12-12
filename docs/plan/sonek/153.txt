@@ -1,3 +1,0 @@
-dal: claude/exciting-hypatia-1dtkqr
-tarih: 2026-12-10
-modül: src/js/x/153_ipad.js

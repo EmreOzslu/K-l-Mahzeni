@@ -1,7 +1,0 @@
-/* KUMANDA32 · çekmecede kumanda imleci (↑↓ ile seçili satır) */
-
-#drw10{position:fixed;left:calc(var(--sl,0px) + 8px);top:calc(var(--st,0px) + 120px);z-index:44;display:none;flex-direction:column;gap:4px;padding:6px;border-radius:6px;background:rgba(14,9,6,.92);border:1px solid rgba(200,176,144,.35);box-shadow:0 8px 24px rgba(0,0,0,.6)}
-#drw10.on{display:flex}
-#drw10 button{display:flex;align-items:center;gap:10px;min-width:150px;padding:8px 12px;border:0;border-radius:4px;background:rgba(60,40,24,.45);color:#ffe0a8;font:600 13px/1 sans-serif;text-align:left}
-#drw10 button i{font-style:normal;width:20px;text-align:center;color:#7fe0ff}
-#drw10 button.pf32{outline:2px solid #7fe0ff;outline-offset:-2px;background:rgba(127,224,255,.16)}

@@ -1,8 +1,0 @@
-/* V7-18 · ilk adım hapı + yeni oyuncu kasabasında kalabalığı gizle */
-
-
-
-
-#labels .lbl.h128{opacity:0!important}
-/* V7-35: ilk adim ipucu seridi (#ilk128) kaldirildi; ayni konuyu anlatan eski ipuclari gizli kalir */
-body.ilk128 #gl14,body.ilk128 #xqt,body.ilk128 #xhud .xtut,body.ilk128 #tut25{display:none!important}

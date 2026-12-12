@@ -1,3 +1,0 @@
-dal: claude/lucid-hypatia-dr5kno
-tarih: 2026-12-07
-modül: src/js/x/83_vitrin.js · demirci önce→sonra

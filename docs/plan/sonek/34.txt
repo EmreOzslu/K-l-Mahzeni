@@ -1,3 +1,0 @@
-dal: ccr-b4a14e11-910z6t
-tarih: 2026-12-04
-modül: src/js/x/34_ad.js
