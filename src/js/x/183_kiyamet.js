@@ -25,6 +25,7 @@
  pair183('ProvaIzi','assets/hero/provaizi.glb?v=44a68f18','Avcı Yeleği','Gezgin Başlığı',0,1,'dansci');
  pair183('IlkNobet','assets/hero/ilknobet.glb?v=148ed51e','Pul Zırh','Çelik Tolga',0,1,'rahibe');
  pair183('BulutCozgusu','assets/hero/bulutcozgusu.glb?v=f6273e98','Ayin Cübbesi','Ayin Taçlığı',0,1,'cadi');
+ pair183('IsciDemiri','assets/hero/iscidemiri.glb?v=50e5811e','Zincir Zırh','Demir Miğfer',0,1,'bekci');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
