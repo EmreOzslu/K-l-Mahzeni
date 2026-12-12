@@ -1,0 +1,56 @@
+/* 210 · Açılış, yolcu kaydı ve oyun içi okuma hiyerarşisi. */
+#startO .fr5logo .kmMark210{
+ margin:0 0 2px;text-align:center;color:#f5e9d4;font:650 clamp(26px,4.5vw,58px)/1 var(--ft76,Georgia),serif;
+ letter-spacing:.085em;text-transform:uppercase;text-shadow:0 3px 18px #000;
+}
+#startO .fr5logo #s1title{max-width:min(330px,100%);margin-inline:auto}
+#startO.fr5 .fr5m:not(:has(#bCont:not(.hide))) #bNew:not(:disabled){
+ border-color:#c5a276;background:linear-gradient(105deg,#513624,#291d16 74%);
+ color:#fff2db;box-shadow:inset 0 1px #e5c09640,inset 3px 0 #dfa46b,0 4px 16px #0006
+}
+#startO .fr5m .fr5i:focus-visible,#fr5acc:focus-visible,.kmNav210 button:focus-visible{
+ outline:2px solid #ffe2aa;outline-offset:2px
+}
+@media (max-height:500px) and (orientation:landscape){
+ #startO.fr5 #bAcc{display:none}
+ #startO .fr5logo .kmMark210{font-size:clamp(25px,4.5vw,40px)}
+ #startO .fr5logo #s1title{max-width:min(285px,95%)}
+ #startO #fr5acc{min-height:44px;box-sizing:border-box;padding-block:5px;max-width:45vw}
+ #startO .fr5m .fr5i{min-height:46px}
+}
+#kmNameLen210{float:inline-end;color:#b9bca7;font:600 11px/1.15 system-ui,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
+#cErr:not(:empty){color:#ffb794;font:600 12px/1.35 system-ui,sans-serif}
+html body #createO.cr5.folio178 #cName[aria-invalid="true"]{border-color:#ffac8d!important}
+.kmNav210{position:absolute;z-index:2;bottom:calc(var(--rail178) + 13px);left:var(--pad178);display:flex;align-items:center;gap:6px;padding:2px;background:#151715ea;border:1px solid #c4b6975e;color:#ede3c9}
+#createO .kmNav210 button{box-sizing:border-box}
+.kmNav210 output{min-width:48px;text-align:center;font:650 12px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.kmNav210 button{padding:0;border:1px solid #8f82634d;background:#252720;color:#f5e3bc;width:44px;height:44px;cursor:pointer;font:400 26px/1 Georgia,serif}
+.kmNav210 button:hover{background:#414335}
+html body #createO.cr5.folio178:has(.kmNav210) .folioPlate178{display:none}
+@media (max-height:520px) and (orientation:landscape){
+ html body #createO.cr5.folio178 .classArt174 img{
+  inset:7px var(--right178) auto 0;width:calc(100% - var(--right178));height:calc(100% - var(--rail178) - 8px);
+  object-fit:contain;object-position:50% 50%;mask-image:radial-gradient(ellipse 94% 88% at 50% 41%,#000 43%,#000b 66%,transparent 98%)
+ }
+ html body #createO.cr5.folio178 .classArt174::before{
+  background:linear-gradient(90deg,#17191533,transparent 40%,#121615ed 85%)
+ }
+}
+@media (orientation:portrait) and (max-width:820px){.kmNav210{top:calc(var(--portrait178) - 52px);bottom:auto}}
+body.hud-mob #hud #slots .hs.empty:has(.lkv){
+ border-style:dashed;box-shadow:none!important;background:#151411a0!important;color:#ccc0a7
+}
+body.hud-mob #hud #slots .hs.empty .lkv{
+ color:#dfd3bb;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums
+}
+body:is(.hud-pc,.hud-mob) #hud #slots .hs .ct:not(:empty){
+ background:#151109e8;color:#fff5dc;border:1px solid #b78c58;text-shadow:0 1px 2px #000;
+ font-variant-numeric:tabular-nums
+}
+#panel #pBody{overscroll-behavior:contain;scroll-padding-block:12px}
+@media (prefers-reduced-motion:reduce){
+ #startO .fr5ash{display:none}
+ #startO :is(.fr5logo img,.fr5tag,.fr5m,.fr5hint,.fr5i),#createO .kmNav210 button{animation:none!important;transition:none!important}
+ #startO .fr5m .fr5i:is(:hover,:focus-visible){transform:none}
+ body:has(#oH.low) #lowhp{opacity:.22!important}
+}

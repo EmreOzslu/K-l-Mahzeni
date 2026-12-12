@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="Kül Mahzeni · Kül Yağmurları Sezon 1 — tarayıcıda ücretsiz oynanan karanlık ARPG. iPad, Android ve PC'de çalışır.">
+<meta name="description" content="Kül Mahzeni · Beta 1. Sekiz sınıflı karanlık bir aksiyon RPG. Tarayıcıda ücretsiz oyna.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Kül Mahzeni"><meta property="og:url" content="https://emreozslu.github.io/K-l-Mahzeni/">
-<meta property="og:title" content="Kül Mahzeni · Kül Yağmurları Sezon 1"><meta property="og:description" content="Tarayıcıda ücretsiz karanlık ARPG · iPad · Android · PC — Alfa 0.9.8.1">
-<meta property="og:image" content="https://emreozslu.github.io/K-l-Mahzeni/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kül Yağmurları · Sezon 1">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kül Mahzeni · Kül Yağmurları Sezon 1"><meta name="twitter:description" content="Tarayıcıda ücretsiz karanlık ARPG · iPad · Android · PC — Alfa 0.9.8.1"><meta name="twitter:image" content="https://emreozslu.github.io/K-l-Mahzeni/og.jpg">
+<meta property="og:title" content="Kül Mahzeni · Beta 1"><meta property="og:description" content="Sekiz sınıf arasından seç, Kül Kalesi’nin altına in. Tarayıcıda ücretsiz oyna.">
+<meta property="og:image" content="https://emreozslu.github.io/K-l-Mahzeni/og-beta1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kül Mahzeni Beta 1 kapağı: Karanlık bir sarnıca inen fenerli şövalye.">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:image:alt" content="Kül Mahzeni Beta 1 kapağı: Karanlık bir sarnıca inen fenerli şövalye.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kül Mahzeni · Beta 1"><meta name="twitter:description" content="Sekiz sınıf arasından seç, Kül Kalesi’nin altına in. Tarayıcıda ücretsiz oyna."><meta name="twitter:image" content="https://emreozslu.github.io/K-l-Mahzeni/og-beta1.jpg">
 <link rel="icon" href="icon-192.png" type="image/png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0805"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Kül Mahzeni · Kül Yağmurları Sezon 1</title>
+<title>Kül Mahzeni · Beta 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <style>
@@ -5075,6 +5077,63 @@ html body.hud-pc #hud .hg-bar::after{
  background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#130d0cbb calc(25% - 1px) 25%)}
 @media(prefers-reduced-motion:reduce){
  html body.hud-mob #hud #hgm .hg-row>i,html body.hud-pc #hud .hg-orb .hg-liq{transition:none}}
+
+/* 210 · Açılış, yolcu kaydı ve oyun içi okuma hiyerarşisi. */
+#startO .fr5logo .kmMark210{
+ margin:0 0 2px;text-align:center;color:#f5e9d4;font:650 clamp(26px,4.5vw,58px)/1 var(--ft76,Georgia),serif;
+ letter-spacing:.085em;text-transform:uppercase;text-shadow:0 3px 18px #000;
+}
+#startO .fr5logo #s1title{max-width:min(330px,100%);margin-inline:auto}
+#startO.fr5 .fr5m:not(:has(#bCont:not(.hide))) #bNew:not(:disabled){
+ border-color:#c5a276;background:linear-gradient(105deg,#513624,#291d16 74%);
+ color:#fff2db;box-shadow:inset 0 1px #e5c09640,inset 3px 0 #dfa46b,0 4px 16px #0006
+}
+#startO .fr5m .fr5i:focus-visible,#fr5acc:focus-visible,.kmNav210 button:focus-visible{
+ outline:2px solid #ffe2aa;outline-offset:2px
+}
+@media (max-height:500px) and (orientation:landscape){
+ #startO.fr5 #bAcc{display:none}
+ #startO .fr5logo .kmMark210{font-size:clamp(25px,4.5vw,40px)}
+ #startO .fr5logo #s1title{max-width:min(285px,95%)}
+ #startO #fr5acc{min-height:44px;box-sizing:border-box;padding-block:5px;max-width:45vw}
+ #startO .fr5m .fr5i{min-height:46px}
+}
+#kmNameLen210{float:inline-end;color:#b9bca7;font:600 11px/1.15 system-ui,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums}
+#cErr:not(:empty){color:#ffb794;font:600 12px/1.35 system-ui,sans-serif}
+html body #createO.cr5.folio178 #cName[aria-invalid="true"]{border-color:#ffac8d!important}
+.kmNav210{position:absolute;z-index:2;bottom:calc(var(--rail178) + 13px);left:var(--pad178);display:flex;align-items:center;gap:6px;padding:2px;background:#151715ea;border:1px solid #c4b6975e;color:#ede3c9}
+#createO .kmNav210 button{box-sizing:border-box}
+.kmNav210 output{min-width:48px;text-align:center;font:650 12px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.kmNav210 button{padding:0;border:1px solid #8f82634d;background:#252720;color:#f5e3bc;width:44px;height:44px;cursor:pointer;font:400 26px/1 Georgia,serif}
+.kmNav210 button:hover{background:#414335}
+html body #createO.cr5.folio178:has(.kmNav210) .folioPlate178{display:none}
+@media (max-height:520px) and (orientation:landscape){
+ html body #createO.cr5.folio178 .classArt174 img{
+  inset:7px var(--right178) auto 0;width:calc(100% - var(--right178));height:calc(100% - var(--rail178) - 8px);
+  object-fit:contain;object-position:50% 50%;mask-image:radial-gradient(ellipse 94% 88% at 50% 41%,#000 43%,#000b 66%,transparent 98%)
+ }
+ html body #createO.cr5.folio178 .classArt174::before{
+  background:linear-gradient(90deg,#17191533,transparent 40%,#121615ed 85%)
+ }
+}
+@media (orientation:portrait) and (max-width:820px){.kmNav210{top:calc(var(--portrait178) - 52px);bottom:auto}}
+body.hud-mob #hud #slots .hs.empty:has(.lkv){
+ border-style:dashed;box-shadow:none!important;background:#151411a0!important;color:#ccc0a7
+}
+body.hud-mob #hud #slots .hs.empty .lkv{
+ color:#dfd3bb;font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums
+}
+body:is(.hud-pc,.hud-mob) #hud #slots .hs .ct:not(:empty){
+ background:#151109e8;color:#fff5dc;border:1px solid #b78c58;text-shadow:0 1px 2px #000;
+ font-variant-numeric:tabular-nums
+}
+#panel #pBody{overscroll-behavior:contain;scroll-padding-block:12px}
+@media (prefers-reduced-motion:reduce){
+ #startO .fr5ash{display:none}
+ #startO :is(.fr5logo img,.fr5tag,.fr5m,.fr5hint,.fr5i),#createO .kmNav210 button{animation:none!important;transition:none!important}
+ #startO .fr5m .fr5i:is(:hover,:focus-visible){transform:none}
+ body:has(#oH.low) #lowhp{opacity:.22!important}
+}
 
 </style>
 </head>
@@ -12665,7 +12724,18 @@ function updateLabels(){if(!Z)return;const used=labelXY08;used.length=0;
   labelShow08(el,true);labelPlace08(el,sx,sy);}
  for(const L of Z.labels){if(!L.el){L.el=document.createElement('div');L.el.className='lbl npc';L.el.innerHTML=esc(L.t)+(L.sub?`<br><span style="font-size:10px;color:#a19380">${esc(L.sub)}</span>`:'');LBL.appendChild(L.el);}
   const el=L.el;if(dist(L.x,L.z,P.x,P.z)>=22){labelShow08(el,false);continue;}
-  const[sx,sy,v]=toScreen(L.x,L.y,L.z);labelShow08(el,v);if(v)labelPlace08(el,sx,sy);}}
+  const[sx,sy0,v]=toScreen(L.x,L.y,L.z);
+  if(!v){labelShow08(el,false);continue;}
+  // Reserve loot first; spread city titles only. Fixed passes, no DOM reads.
+  if(Z.kind!=='town'){labelShow08(el,true);labelPlace08(el,sx,sy0);continue;}
+  let sy=sy0,placed=false;
+  for(let row=0;row<4;row++){
+   let clear=true;
+   for(let i=0;i<used.length;i+=2)if(Math.abs(used[i]-sx)<103&&Math.abs(used[i+1]-sy)<21){clear=false;break;}
+   if(clear&&sy>=28){placed=true;break;}sy=sy0-(row+1)*22;
+  }
+  labelShow08(el,placed);
+  if(placed){used.push(sx,sy);labelPlace08(el,sx,sy);}}}
 function hideZoneLabels(z){if(!z)return;for(const o of z.ground)if(o.el)o.el.style.display='none';for(const L of z.labels)if(L.el)L.el.style.display='none';}
 
 /* ---------- interactables ---------- */
@@ -40333,6 +40403,66 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   }
   return out;
  };
+}
+
+/* Ön yüz ve yolcu kaydı: olayla çalışır, oyun döngüsüne iş eklemez. */
+{
+ const logo=$('#startO .fr5logo'),rail=$('#clsCards'),creator=$('#createO'),plate=creator?.querySelector('.folioPlate178');
+ if(logo?.querySelector('#s1title')&&!logo.querySelector('.kmMark210')){
+  const h=document.createElement('h1');h.className='kmMark210';h.textContent='Kül Mahzeni';logo.prepend(h);
+ }
+ const name=$('#cName'),err=$('#cErr');
+ if(name&&err){
+  const n=document.createElement('span');n.id='kmNameLen210';n.setAttribute('aria-hidden','true');
+  name.previousElementSibling?.append(n);
+  name.setAttribute('aria-describedby','cErr');err.setAttribute('aria-live','polite');
+  const state=()=>{
+   const s=name.value.length+' / '+name.maxLength;if(n.textContent!==s)n.textContent=s;
+   const bad=String(name.classList.contains('bad'));if(name.getAttribute('aria-invalid')!==bad)name.setAttribute('aria-invalid',bad);
+  };
+  name.addEventListener('input',state);state();
+  new MutationObserver(state).observe(name,{attributes:true,attributeFilter:['class']});
+ }
+ if(rail&&creator&&plate){
+  const nav=document.createElement('div'); nav.className='kmNav210';nav.setAttribute('role','group');
+  nav.innerHTML='<button type="button" aria-controls="clsCards">‹</button><output aria-live="polite"></output><button type="button" aria-controls="clsCards">›</button>';
+  plate.after(nav);
+  const [prev,out,next]=nav.children;
+  const update=()=>{
+   const items=Array.from(rail.querySelectorAll('[data-cls]')),i=items.findIndex(b=>b.getAttribute('aria-pressed')==='true'),en=document.documentElement.lang==='en';
+   if(i<0)return;
+   nav.setAttribute('aria-label',en?'Browse classes':'Sınıflara göz at');
+   prev.setAttribute('aria-label',en?'Previous class':'Önceki sınıf');next.setAttribute('aria-label',en?'Next class':'Sonraki sınıf');
+   const s=String(i+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');if(out.textContent!==s)out.textContent=s;
+  };
+  const step=e=>{
+   const items=Array.from(rail.querySelectorAll('[data-cls]')),i=items.findIndex(b=>b.getAttribute('aria-pressed')==='true');if(i<0||!items.length)return;
+   items[(i+(e.currentTarget===next?1:items.length-1))%items.length].click();
+   e.currentTarget.focus({preventScroll:true});update();
+  };
+  prev.addEventListener('click',step);next.addEventListener('click',step);
+  const obs=new MutationObserver(update);
+  obs.observe(rail,{childList:true});
+  obs.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  update();
+ }
+ const panel=$('#panel');
+ if(panel){
+  panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','pTitle');
+  let shown=!panel.classList.contains('hide'),opener=null;
+  document.addEventListener('focusin',e=>{
+   if(!shown&&!panel.contains(e.target)&&e.target.matches('button:not(:disabled),a[href]'))opener=e.target;
+  });
+  new MutationObserver(()=>{
+   const open=!panel.classList.contains('hide');if(open===shown)return;
+   shown=open;
+   if(open){if(typeof OG131!=='undefined'&&OG131.dev==='kb'&&!panel.contains(document.activeElement))$('#pClose')?.focus({preventScroll:true});}
+   else{
+    const old=opener;opener=null;
+    if(old?.isConnected&&old.getClientRects().length&&(document.activeElement===document.body||panel.contains(document.activeElement)))old.focus({preventScroll:true});
+   }
+  }).observe(panel,{attributes:true,attributeFilter:['class']});
+ }
 }
 
 })();

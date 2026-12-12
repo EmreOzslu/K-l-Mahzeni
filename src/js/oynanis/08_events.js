@@ -62,7 +62,18 @@ function updateLabels(){if(!Z)return;const used=labelXY08;used.length=0;
   labelShow08(el,true);labelPlace08(el,sx,sy);}
  for(const L of Z.labels){if(!L.el){L.el=document.createElement('div');L.el.className='lbl npc';L.el.innerHTML=esc(L.t)+(L.sub?`<br><span style="font-size:10px;color:#a19380">${esc(L.sub)}</span>`:'');LBL.appendChild(L.el);}
   const el=L.el;if(dist(L.x,L.z,P.x,P.z)>=22){labelShow08(el,false);continue;}
-  const[sx,sy,v]=toScreen(L.x,L.y,L.z);labelShow08(el,v);if(v)labelPlace08(el,sx,sy);}}
+  const[sx,sy0,v]=toScreen(L.x,L.y,L.z);
+  if(!v){labelShow08(el,false);continue;}
+  // Reserve loot first; spread city titles only. Fixed passes, no DOM reads.
+  if(Z.kind!=='town'){labelShow08(el,true);labelPlace08(el,sx,sy0);continue;}
+  let sy=sy0,placed=false;
+  for(let row=0;row<4;row++){
+   let clear=true;
+   for(let i=0;i<used.length;i+=2)if(Math.abs(used[i]-sx)<103&&Math.abs(used[i+1]-sy)<21){clear=false;break;}
+   if(clear&&sy>=28){placed=true;break;}sy=sy0-(row+1)*22;
+  }
+  labelShow08(el,placed);
+  if(placed){used.push(sx,sy);labelPlace08(el,sx,sy);}}}
 function hideZoneLabels(z){if(!z)return;for(const o of z.ground)if(o.el)o.el.style.display='none';for(const L of z.labels)if(L.el)L.el.style.display='none';}
 
 /* ---------- interactables ---------- */

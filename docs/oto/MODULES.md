@@ -32,7 +32,7 @@
 | `07e_vfx.js` | Kenney Particle Pack (CC0) sprite VFX | 1 |
 | `07f_ilah.js` | Level 100 → İlah I–IX | 3 |
 | `07g_mythic.js` | MİTİK EŞYALAR (rar 5) | 5 |
-| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 16 |
+| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 17 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 50 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 15 |
@@ -413,3 +413,4 @@
 | `x/207_kizil_gonder.js` | 207 · Kızıl Gönder. Tören bayrağı: katlanmış al kumaş üzerine boyalı | 4 |
 | `x/208_km20_silah_a.js` | 208 · Mahzen alametleri. Yedi eski tabanın yalnız eldeki görünüşü; | 9 |
 | `x/209_km20_silah_b.js` | 209 · Dört sınıfın tılsımları. Yalnız kayıtlı tabanlar, 182'nin kimlik ve temas süzgeci. | 13 |
+| `x/210_sunum.js` | Ön yüz ve yolcu kaydı: olayla çalışır, oyun döngüsüne iş eklemez. | 3 |
