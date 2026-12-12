@@ -27,6 +27,16 @@
       "paths": [
         "src/js/x/219_darbe_sesi.js"
       ]
+    },
+    "KM-ULTRA-BOW": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-ultra-bow",
+      "branch": "dot/km-ultra-bow",
+      "base": "634cb46625e8f1f244690eaaf6548ad6d7849c42",
+      "paths": [
+        "src/js/x/224_yeni_silahlar.js",
+        "tools/tests/km224_bow.cjs"
+      ]
     }
   }
 }
