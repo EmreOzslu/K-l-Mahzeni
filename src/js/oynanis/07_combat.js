@@ -379,6 +379,68 @@ function firstSkillImpact07(s){
   default: return 0;
  }
 }
+// A short, cancellable step, not a dash. Only the player's basic sword
+// chain owns this state. No references to an enemy go into the save.
+const DUEL279=(()=>{
+ let q=null;
+ const manual=()=>INP.padAim||INP.mouse&&INP.mAim&&!INP.lockE;
+ function sword(){
+  const m=P.rig?.wm10;
+  return P.cls==='sovalye'&&(m==='sword'||m==='great')&&Z?.kind==='dungeon'&&MODE==='play';
+ }
+ function valid(e){
+  return e&&!e.dead&&!e.ally&&e.pvp==null&&e.rig?.root?.visible!==false&&
+   Math.hypot(e.x-P.x,e.z-P.z)<4.25&&losClear(P.x,P.z,e.x,e.z);
+ }
+ function active(){
+  return q&&MODE==='play'&&q.p===P&&q.zone===Z&&q.stamp===P.actStamp&&P.act&&!P.dead&&!(P.roll>0)&&!P.whirl&&
+   !P.dashS&&!P.leap&&!P.jump&&!P.riding&&!P.ail?.frozen&&P.eq.weapon===q.weapon;
+ }
+ return {
+  begin(s,t){
+   const prev=q;q=null;
+   if(!sword()||s.sk!==SKILLS.s_yarma||s.combo==null||P.act==='rollstrike')return;
+   let e=t?.e;
+   const retain=s.combo>0&&!manual()&&!INP.lockE&&prev?.p===P&&prev.zone===Z&&prev.stamp+1===P.actStamp;
+   if(retain&&valid(prev.e)&&Z.enemies.includes(prev.e)&&
+      (!e||Math.hypot(prev.e.x-P.x,prev.e.z-P.z)<Math.hypot(e.x-P.x,e.z-P.z)+.7))e=prev.e;
+   if(!valid(e)||manual())e=null;
+   const i=Math.min(2,s.combo);
+   q={p:P,zone:Z,stamp:P.actStamp,weapon:P.eq.weapon,e,i,progress:0,c:P.actContact07,
+      reach:i===2?1.28:i===1?.52:.86,side:i===1?-.51:i===2?.19:.22};
+   if(e)P.face=Math.atan2(e.x-P.x,e.z-P.z);
+  },
+  clear(){q=null;},
+  owns(){return !!active();},
+  tick(dt){
+   if(!active()){q=null;return;}
+   const e=q.e;
+   if(!e)return;
+   if(manual()||INP.lockE&&INP.lockE!==e||!valid(e)||P.hurt>0||P.tpCast>0||P.mountCast>0){q.e=null;return;}
+   const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);
+   if(d<.05)return;
+   const x=dx/d,z=dz/d,stick=Math.hypot(INP.mv.x,INP.mv.z);
+   // Release immediately to the player's retreat, sidestep or dodge.
+   if(stick>.18&&(x*INP.mv.x+z*INP.mv.z)<stick*.45){q.e=null;return;}
+   const turn=angDiff(Math.atan2(dx,dz),P.face);
+   if(Math.abs(turn)>1.35){q.e=null;return;}
+   if(P.actT<=q.c+.06)P.face+=clamp(turn,-dt*11,dt*11);
+   const u=clamp((P.actT/q.c-.07)/.86,0,1),f=u*u*(3-2*u),df=f-q.progress;
+   q.progress=f;
+   if(df<=0||SET.nf12||KOR182.reduce.matches)return;
+   const gap=Math.max(1.12,(e.r||.3)+.83);
+   const forward=Math.min(q.reach*df*(stick>.18?.4:1),Math.max(0,d-gap)),side=q.side*df*(stick>.18?.55:1);
+   const mx=x*forward+z*side,mz=z*forward-x*side;
+   if(!blocked(P.x+mx,P.z+mz,.3))moveEnt(P,mx,mz,.3);
+   else if(forward>0)moveEnt(P,x*forward,z*forward,.3);
+  },
+  lift(){
+   if(!active()||SET.nf12||KOR182.reduce.matches||P.hurt>0)return 0;
+   const u=clamp((TEMAS272.phase(P)/q.c-.09)/.89,0,1);
+   return 4*u*(1-u)*(q.i===2?.52:q.i===1?.105:.035);
+  }
+ };
+})();
 function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.frozen>0||Z.kind==='town'||P.leap||P.dashS)return false;if(P.riding){dismount(true);}
  if(P.busy>0||P.whirl||P.pend)return false;const sk=SKILLS[key];if((P.cds[key]||0)>0)return false;
  const s=skillInst(key);if(!payCost(s.cost)){if(P.noMana<=0){msg((ST.bloodMagic?'Can':CLASSES[P.cls].res)+' yetmiyor');P.noMana=1.5;}return false;}
@@ -394,7 +456,7 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  const fire=()=>{if(melee&&(!TRACE271.will(s)||sk.a==='arc')){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
  const dl=melee?Math.min(.17,P.actDur*.32):['proj','chain'].includes(sk.a)?Math.min(.1,P.actDur*.27):0;
  P.actContact07=dl+firstSkillImpact07(s);P.actContactStamp07=P.actStamp;
- TEMAS272.begin(s);surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);TRACE271.accept(s);TRACE271.focus(s);EFFORT276.accept(s,idx);
+ DUEL279.begin(s,t);TEMAS272.begin(s);surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);TRACE271.accept(s);TRACE271.focus(s);EFFORT276.accept(s,idx);
  if(dl>0)P.pend={t:dl,fn:fire};else fire();if(P.cls==='arbalet'&&(sk.tags.includes('projectile')||sk.a==='cone'))after(.05,()=>{if(!cue262.released(s))sfx('xb');});netUseSkill(key,t);
  if(idx===0&&s.combo!=null)mOnCombo(s,s.combo);comboCheck(sk,s,t);
  if(sk.gen&&!ST.bloodMagic)P.mp=Math.min(ST.maxMp,P.mp+sk.gen);

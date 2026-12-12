@@ -34,7 +34,7 @@ let IMPL=performance.now();function impFrame(){const now=performance.now();const
  if(e.jit>0){e.jit-=dt;R0.position.x=e.x+R(-.06,.06);R0.position.z=e.z+R(-.06,.06);}}}
 {const _rn=render;render=function(){try{impFrame();}catch(e){}return _rn.apply(this,arguments);};}
 /* oyuncu saldırısında ileri hamle (yakın dövüş): hedefe 0,25 birim ağırlık aktarımı */
-{const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);try{if(r!==false&&P.load[i]){const sk=SKILLS[P.load[i]];if(sk&&sk.tags&&sk.tags.includes('melee')){const t=aimTarget(4);if(t&&t.e){const d=dist(t.x,t.z,P.x,P.z);if(d>1&&d<4){moveEnt(P,(t.x-P.x)/d*.28,(t.z-P.z)/d*.28,.3);}}camPunch(Math.sin(P.face||0),Math.cos(P.face||0),.08);}}}catch(e){}return r;};}
+{const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);try{if(r!==false&&P.load[i]){const sk=SKILLS[P.load[i]];if(!DUEL279.owns()&&sk&&sk.tags&&sk.tags.includes('melee')){const t=aimTarget(4);if(t&&t.e){const d=dist(t.x,t.z,P.x,P.z);if(d>1&&d<4){moveEnt(P,(t.x-P.x)/d*.28,(t.z-P.z)/d*.28,.3);}}camPunch(Math.sin(P.face||0),Math.cos(P.face||0),.08);}}}catch(e){}return r;};}
 /* ayar: vuruş şiddeti */
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Vuruş hissi ${[0,.6,1].map(v=>`<button class="btn sm${SET.impact===v?' pri':''}" data-imp="${v}">${v===0?'kapalı':v===1?'tam':'yumuşak'}</button>`).join('')}</div></div>`;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-imp]');if(!b)return;SET.impact=+b.dataset.imp;saveSet();renderPanel();});

@@ -38,7 +38,7 @@ function buildPlayerRig(){
 /* ---------- zones ---------- */
 function applyEnv(z){const A=z.kind==='town'?TOWNPAL:ACTS[z.act];scene.fog.color.setHex(A.fog);scene.background.setHex(A.fog);hemi.color.setHex(A.hemi[0]);hemi.groundColor.setHex(A.hemi[1]);hemi.intensity=A.hemi[2];
  dirL.color.setHex(A.dir[0]);dirL.intensity=A.dir[1];scene.fog.near=(A.outdoor?17:15)+6;scene.fog.far=(A.outdoor?38:31)+11;setAmbience(z.kind==='town'?'town':z.boss&&z.bossOn?'boss':A.amb);}
-function clearTransient(){for(const p of PROJ){scene.remove(p.m);}PROJ.length=0;TIMERS.length=0;clearDebris();for(const o of P.orbits)if(o.meshes)o.meshes.forEach(m=>scene.remove(m));P.orbits=[];PA.clear();PN.clear();DL.length=0;
+function clearTransient(){DUEL279.clear();for(const p of PROJ){scene.remove(p.m);}PROJ.length=0;TIMERS.length=0;clearDebris();for(const o of P.orbits)if(o.meshes)o.meshes.forEach(m=>scene.remove(m));P.orbits=[];PA.clear();PN.clear();DL.length=0;
  for(let i=fxl.length-1;i>=0;i--){scene.remove(fxl[i].mesh);}fxl.length=0;P.whirl=null;P.leap=null;P.dashS=null;P.busy=0;P.roll=0;}
 function switchZone(z,pos){if(Z)sfx('door');if(Z){scene.remove(Z.group);hideZoneLabels(Z);}clearTransient();Z=z;scene.add(z.group);P.x=pos.x;P.z=pos.z;applyEnv(z);FLOW=null;flowT=0;lightSort=0;calcStats();updateCamera(0,true);
  if(TOWN&&TOWN.back){TOWN.back.hidden=!DZ;TOWN.back.g.visible=!!DZ;}if(P.riding&&P.mRig)P.mRig.root.position.set(P.x,0,P.z);}
@@ -122,7 +122,7 @@ function updatePlayer(dt){const K=INP.keys;
   if(d.back){d.vt-=dt;if(d.vt<=0&&d.volley>0){d.vt=.05;d.volley--;const e=nearestEnemy(P.x,P.z,12);const a=e?Math.atan2(e.x-P.x,e.z-P.z):Math.atan2(-d.dx,-d.dz);P.face=a;spawnProj({kind:'arrow',x:P.x,z:P.z,y:1.2,ang:a+R(-.1,.1),spd:24,life:.7,own:'p',s:d.s,r:.28,pierce:0,bounce:0});sfx('arrow');}}
   else for(const e of Z.enemies){if(e.dead||d.hit.has(e))continue;if(dist(e.x,e.z,P.x,P.z)<d.w/2+e.r+.3){d.hit.add(e);dealHit(e,d.s,1,{fx:P.x-d.dx,fz:P.z-d.dz,kb:4});}}
   if(d.t<=0)P.dashS=null;}
- else if(P.roll>0){P.roll-=dt;const rk=Math.max(0,Math.min(1,1-P.roll/.34));const rv=rk<.8?1.12:lerp(1.12,.42,(rk-.8)/.2);const rs=13*ST.rollDist*(hasM('ghost')?1.15:1)*rv;moveEnt(P,P.rdx*rs*dt,P.rdz*rs*dt,.3);{const B=P.rig.body,Y=P.rig.yaw;if(P.rig.gm){B.rotation.x=0;Y.position.y=Math.sin(rk*Math.PI)*.12;Y.position.x=0;Y.position.z=0;}
+ else if(P.roll>0){P.roll=Math.max(0,P.roll-dt);const rk=Math.max(0,Math.min(1,1-P.roll/.34));const rv=rk<.8?1.12:lerp(1.12,.42,(rk-.8)/.2);const rs=13*ST.rollDist*(hasM('ghost')?1.15:1)*rv;moveEnt(P,P.rdx*rs*dt,P.rdz*rs*dt,.3);{const B=P.rig.body,Y=P.rig.yaw;if(P.rig.gm){B.rotation.x=0;Y.position.y=Math.sin(rk*Math.PI)*.12;Y.position.x=0;Y.position.z=0;}
   // 93/215: eklemli kahramanın (GLB veya yedek) kaçışı iskeletten gelir.
   // 16'nın sınırladığı tam dönüşü 77'nin geçiş belleğine sokma.
   else if(P.rig.knee10){B.rotation.x=0;B.scale.set(1,1,1);Y.position.set(0,0,0);}
@@ -138,7 +138,7 @@ function updatePlayer(dt){const K=INP.keys;
  if(INP.padAim)P.face=Math.atan2(INP.mw.x-P.x,INP.mw.z-P.z);
  const want=[INP.hold[0]||(INP.mDown&&INP.forceAtk)||INP.auto0,INP.hold[1]||INP.rDown,INP.hold[2],INP.hold[3],INP.hold[4]];
  for(let i=0;i<5;i++)if(want[i]&&useSkill(i))break;
- if(P.act){P.actT+=dt;if(P.actT>=P.actDur)P.act=null;}
+ if(P.act){P.actT+=dt;DUEL279.tick(dt);if(P.actT>=P.actDur)P.act=null;}
  // seen
  const cx=Math.floor(P.x),cz=Math.floor(P.z);if(Z.seen)for(let a=-8;a<=8;a++)for(let b=-8;b<=8;b++){const i=cx+a,j=cz+b;if(i>=0&&j>=0&&i<Z.W&&j<Z.H&&a*a+b*b<64)Z.seen[j*Z.W+i]=1;}
 }
@@ -147,7 +147,7 @@ function updatePlayerVisual(dt){let r=P.rig;if(!r)return;if(r.eqSig!==eqSig()&&!
  if(r.bowHand&&!P.act){r.armL.rotation.x=-.4;}
  if(P.riding&&P.mRig){const m=P.mRig;m.root.position.set(P.x,0,P.z);m.yaw.rotation.y+=angDiff(P.face,m.yaw.rotation.y)*Math.min(1,dt*10);animRig(m,dt,{spd:(P.moving||0)*.8,act:null,hurt:0,T});
   r.root.position.y=.62*1.55+(m.hips.position.y||0);r.yaw.rotation.y=m.yaw.rotation.y;if(r.legL){r.legL.rotation.set(-1.3,0,.45);r.legR.rotation.set(-1.3,0,-.45);}}
- else if(!P.leap)r.root.position.y=0;
+ else if(!P.leap)r.root.position.y=DUEL279.lift();
  if(P.shield>0&&!P.shieldM){P.shieldM=new THREE.Mesh(FXG.sph,fadeMat(P.shieldC||0xffffff,.18));P.shieldM.scale.set(.75,1.1,.75);P.shieldM.position.y=.9;r.root.add(P.shieldM);}
  if(P.shieldM){P.shieldM.visible=P.shield>0;P.shieldM.material.opacity=.12+Math.sin(T*4)*.05;}
  torch.position.set(P.x-.38,2.7,P.z+.68);torch.intensity=(Z===TOWN?1.08:1.28)+Math.sin(T*7)*.035+Math.sin(T*11)*.018;}

@@ -217,7 +217,7 @@ function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)
   }else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}TRACE271.frame(r,last);}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
  /* tutuş (dirsek/el grubunu GLB kemiğine taşıma) yalnız çizim süresince: kalıcı kalınca bir sonraki karede IK (grip15 ağır silah, ik10) GLB'nin kol boyuyla
     çözüyordu; vuruşta kol donup kalabiliyordu (ölçüm: kol −0.16'da sabit, dirsek −2.21 bükük; prosedürelde −1.85 → +0.83 savrulur). Çizimden sonra asıl konum */
- try{return _r.apply(this,arguments);}finally{const K=P&&P.rig&&P.rig.kg170;if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}};}
+ try{return _r.apply(this,arguments);}finally{const K=P&&P.rig&&P.rig.kg170;if(K?.drawBlade279){K.drawBlade279.quaternion.copy(K.original279);K.drawBlade279=null;}if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}};}
 /* No default class GLB on the title or class picker: requested only by gameplay,
    the cinematic or the dedicated workshop. */
 /* A managed hero never attaches the unrelated legacy KayKit player model as

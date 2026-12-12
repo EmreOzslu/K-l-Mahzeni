@@ -533,6 +533,8 @@
   if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;m.bridge=null;return result;}
   m.w+=(1-m.w)*(1-Math.exp(-dt*gait[c][5]));
   finish(r,m,c);bridge263(r,m,s,false,0);
+  if(c==='sovalye'&&(r.wm10==='sword'||r.wm10==='great')&&!p.roll&&!p.jump&&!p.dashS&&!p.leap)
+   FULL268.guard(r,m.w*(1-ease180(m.pace*2.6)));
   return result;
  };
 }

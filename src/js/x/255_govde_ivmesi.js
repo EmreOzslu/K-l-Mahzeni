@@ -41,6 +41,8 @@ const FULL268=(()=>{
   pos(K,knee);F.copy(ankle).applyMatrix4(knee.matrixWorld);
   tilt(knee,V[5].subVectors(F,K),V[6].copy(axis).multiplyScalar(length).add(H).sub(K));
  }
+ const tucked=[[-1.04,.08,-.21],[.18,-.05,.21],[1.18,0,0],[.96,0,0]]
+  .map(v=>new THREE.Quaternion().setFromEuler(new THREE.Euler(...v)));
  function phase(t,a,b){return ease180((t-a)/(b-a));}
  function side(clip,step){
   let d=direction.get(clip);if(d===undefined){
@@ -57,6 +59,16 @@ const FULL268=(()=>{
   s.hip.copy(r.hips.position);s.on=true;
  }
  return {
+  guard(r,w){
+   if(!r.head||!r.chest||!r.hips||!r.legL||!r.legR||!r.kneeL||!r.kneeR||w<.001||SET.nf12||KOR182.reduce.matches)return;
+   remember(r);
+   const q=r.full268;q.flex=0;
+   r.hips.position.y-=.044*w;
+   r.hips.rotation.y+=.17*w;
+   r.legL.rotation.z-=.22*w;r.legR.rotation.z+=.22*w;
+   r.legL.rotation.x-=.41*w;r.kneeL.rotation.x+=.32*w;
+   r.legR.rotation.x+=.08*w;r.kneeR.rotation.x+=.19*w;
+  },
   clear(r){const s=r?.full268;if(!s?.on)return;s.on=false;
    for(let i=0;i<s.bones.length;i++)s.bones[i].quaternion.copy(s.rot[i]);
    r.hips.position.copy(s.hip);
@@ -112,11 +124,30 @@ const FULL268=(()=>{
     const wind=phase(t0,-1,-.44)*(1-phase(t0,-.44,.04));
     const drive=phase(t0,-.28,.09)*(1-phase(t0,.24,.95));
     const lift=finish?Math.sin(Math.PI*phase(t0,-.93,-.055)):0;
-    r.hips.position.y+=lift*.24;
+    const cut=!special&&DUEL279.owns();
+    if(cut&&U0&&U1&&K0&&K1){
+     const leadLeg=step===1?U1:U0,trail=step===1?U0:U1;
+     const leadKnee=step===1?K1:K0,trailKnee=step===1?K0:K1;
+     if(finish){
+      // Blend out the grounded IK while airborne. Stacking a jump on
+      // the planted leg rotations would pull both knees apart.
+      const air=ease180(lift);
+      U0.quaternion.slerp(tucked[0],air);U1.quaternion.slerp(tucked[1],air);
+      K0.quaternion.slerp(tucked[2],air);K1.quaternion.slerp(tucked[3],air);
+     }else{
+      leadLeg.rotation.x-=wind*.32;leadKnee.rotation.x+=wind*.38;
+     }
+     trail.rotation.x+=drive*.19;
+     trailKnee.rotation.x+=drive*.14;
+     r.hips.rotation.y+=dir*(drive*.28-wind*.24);
+     r.hips.rotation.z+=dir*.085*lift;
+     r.hips.position.y-=drive*(finish?.082:.037);
+    }
+    if(!cut)r.hips.position.y+=lift*.24;
     r.hips.position.z+=(drive*.18-wind*.085)*amount;
     r.hips.rotation.z+=dir*(wind*.16-drive*.14)*amount;
     r.chest.rotation.z+=dir*(wind*.24-drive*.19)*amount;
-    if(finish&&U0&&U1&&K1){
+    if(!cut&&finish&&U0&&U1&&K1){
      U1.rotation.x+=lift*.85;K1.rotation.x+=lift*.71;
      U0.rotation.x-=lift*.46;
     }
