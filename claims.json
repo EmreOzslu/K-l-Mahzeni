@@ -1,1 +1,1 @@
-{"version":1,"claims":{}}
+{"version":1,"claims":{"WEB-YAYIN-FPS":{"agent":"manual","branch":"fix/yayin-onbellek-uyum","paths":["src/js/cekirdek","src/js/x","sw.js","tools","docs/plan/sonek","index.html"],"id":"0a8cb269ef2d4026910db8112c65a3a1","base":"08f6dd58f362611f313ef72d5f24c28b2383f2a1"}}}
