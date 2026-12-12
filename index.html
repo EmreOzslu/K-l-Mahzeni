@@ -18000,10 +18000,19 @@ function mergeRig6(r){const refs=new Set();for(const k in r){const v=r[k];if(v&&
 {const _br=buildRig;buildRig=function(o){const r=_br.apply(this,arguments);try{if(r&&!(o&&o.hero)&&!r.hero&&SET.merge6!==false)mergeRig6(r);}catch(e){console.warn('mergeRig6',e);}return r;};}
 {const _dr=disposeRig;disposeRig=function(r){try{r.root.traverse(o=>{if(o.geometry&&o.geometry.userData&&o.geometry.userData.own6)o.geometry.dispose();});}catch(e){}return _dr.apply(this,arguments);};}
 /* ---- 2) Konum ızgarası: düşman ayrışması O(n²) yerine komşu hücreler ---- */
-const SG6={on:false,m:new Map(),out:[]};
+const SG6={on:false,m:new Map(),out:[],pool:[]};
 function sgKey6(x,z){return((x>>1)+512)*4096+((z>>1)+512);}
-function sgNear6(e){const o=SG6.out;o.length=0;const cx=Math.floor(e.x)>>1,cz=Math.floor(e.z)>>1;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=SG6.m.get(((cx+a)+512)*4096+((cz+b)+512));if(L)for(const q of L)o.push(q);}return o.slice();}
-{const _ue=updateEnemies;updateEnemies=function(){try{const L=Z&&Z.enemies;if(L&&L.length>24){SG6.m.clear();for(const e of L){if(e.dead)continue;const k=sgKey6(Math.floor(e.x),Math.floor(e.z));let a=SG6.m.get(k);if(!a)SG6.m.set(k,a=[]);a.push(e);}SG6.on=true;}else SG6.on=false;}catch(e){SG6.on=false;}return _ue.apply(this,arguments);};}
+/* Yalnız updateEnemies'in iç döngüsü tüketir; sonraki sorgu aynı listeyi kullanır. */
+function sgNear6(e){const o=SG6.out;let n=0;const cx=Math.floor(e.x)>>1,cz=Math.floor(e.z)>>1;
+ for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=SG6.m.get(((cx+a)+512)*4096+((cz+b)+512));if(L)for(let i=0;i<L.length;i++)o[n++]=L[i];}o.length=n;return o;}
+{const _ue=updateEnemies;updateEnemies=function(){
+ const {m,pool,out}=SG6;let used=0;
+ try{const L=Z&&Z.enemies;if(L&&L.length>24){for(const e of L){if(e.dead)continue;const k=sgKey6(Math.floor(e.x),Math.floor(e.z));let a=m.get(k);
+  if(!a){a=pool[used]||(pool[used]=[]);used++;m.set(k,a);}a.push(e);}SG6.on=true;}}catch(e){SG6.on=false;}
+ try{return _ue.apply(this,arguments);}finally{
+  /* Seyrek kata veya kasabaya geçince eski düşmanları bellekte tutma. */
+  SG6.on=false;if(used){m.clear();out.length=0;for(let i=0;i<used;i++)pool[i].length=0;}
+ }};}
 /* ---- 3) HUD: mobilde saniyede 30 kez (kare başına iş yarıya) ---- */
 {let hc=0;const _h=hud;hud=function(){if(document.body.classList.contains('mob')&&(++hc&1)&&!P.dead)return;return _h.apply(this,arguments);};}
 /* ---- 4) Müzik akış olarak: 2 parçanın ~170 MB'lık çözülmüş hâli yerine sıkıştırılmış akış ---- */
