@@ -48,6 +48,15 @@
       "paths": [
         "src/js/x/219_darbe_sesi.js"
       ]
+    },
+    "KM-STAGE15-TOWNNPC": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-stage15-townnpc",
+      "branch": "dot/km-stage15-townnpc",
+      "base": "90584b7e11e597409693a0157022669189f00cc1",
+      "paths": [
+        "src/js/dunya/98_town10.js"
+      ]
     }
   }
 }
