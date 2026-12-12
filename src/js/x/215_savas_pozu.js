@@ -134,12 +134,38 @@
    keys.cont253=true;ANIMS[id]=keys;
   }
  }
+ // Kit-specific draw / recoil / recovery, with a single release cue.
+ const ranged257={
+  avci:[[[.015,.12,.20],[.035,.18,-.18],[.07,.21,.25]],[[.07,.17,-.29],[.11,.24,.17],[.13,.31,-.35]],[[.16,.26,.30],[.20,.29,-.31],[.24,.38,.37]]],
+  arbalet:[[[.075,.05,.10],[.080,.11,-.12],[.091,.13,.14]],[[.11,.16,-.14],[.13,.20,.11],[.14,.24,-.18]],[[.16,.22,.12],[.18,.26,-.17],[.20,.33,.20]]]
+ };
+ function bow257(u,kn,tw){
+  return [[0,{aL:-1.05,aR:-.83}],[.115,{aL:-1.37-u,aR:-1.13-u,aRz:.19,lg:kn*.50,chY:tw*.36}],
+   [.257,{aL:-1.52-u,aR:-1.29-u,aRz:.46,aLz:-.045,chX:-u*.41,chY:tw,lg:kn}],
+   [.36,{aL:-1.6-u,aR:-.87-u,aRz:.81,aLz:-.051,chX:-u*.43-.089,chY:tw*.60,fw:-.041,lg:kn}],
+   [.49,{aL:-1.48-u,aR:-.78-u,aRz:.69,chX:-u*.3-.05,chY:tw*.34,fw:-.037,lg:kn*.72}],
+   [.697,{aL:-1.37-u,aR:-1.02-u,aRz:.42,chY:tw*.22,lg:kn*.49}],[1,{aL:-1.05,aR:-.83}]];
+ }
+ function xbow257(k,kn,tw){
+  return [[0,{aL:-1.17,aR:-1.26}],[.105,{aL:-1.32,aR:-1.40,chX:.053,chY:tw*.38,lg:kn*.45}],
+   [.225,{aL:-1.44,aR:-1.52,chX:.021,chY:tw,lg:kn}],
+   [.30,{aL:-1.53-k*.79,aR:-1.51-k*1.26,chX:-k*.89,chY:tw*.53,fw:-k*.50,lg:kn,hd:-k*.55}],
+   [.43,{aL:-1.38-k*.31,aR:-1.47-k*.53,chX:-k*.69,chY:tw*.26,fw:-k*.37,lg:kn*.75}],
+   [.73,{aL:-1.27,aR:-1.39,chX:-k*.11,chY:tw*.2,fw:-k*.08,lg:kn*.40}],[1,{aL:-1.17,aR:-1.26}]];
+ }
+ for(const [c,profiles] of Object.entries(ranged257))for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+  const isBow=c==='avci',id=(isBow?'k_a_257_':'c17_257_')+c+'_'+i+'_'+j;
+  const keys=(isBow?bow257:xbow257)(...profiles[i][j]);keys.cont253=true;ANIMS[id]=keys;
+ }
  function namedVariant255(c,it,step){
-  if(c!=='dansci'&&c!=='rahibe'||it?.uid)return null;
-  const names=c==='dansci'?DANCE245:SPEAR241,name=it?.base,i=names.indexOf(name);
+  if(!it||it.uid)return null;
+  const names=c==='dansci'?DANCE245:c==='rahibe'?SPEAR241:c==='avci'?BOW242:c==='arbalet'?EXTRA247.arbalet:null;
+  if(!names)return null;
+  const i=names.indexOf(it.base);
   if(i<0)return null;
-  const id='c17_255_'+c+'_'+i+'_'+step;
-  if(!named255.has(id))named255.set(id,{id,cue:.4});
+  const pre=c==='avci'?'k_a_257_':c==='arbalet'?'c17_257_':'c17_255_',cue=c==='avci'?.36:c==='arbalet'?.30:.4;
+  const id=pre+c+'_'+i+'_'+step;
+  if(!named255.has(id))named255.set(id,{id,cue});
   return named255.get(id);
  }
  const clips={},names=['light_a','light_b','light_c'];
