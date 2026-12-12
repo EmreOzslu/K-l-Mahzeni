@@ -176,7 +176,8 @@ function decorateTown(z){const fc=TOWNPAL.flame,M=propMats();
  z.lights.push({x:24,y:1.3,z:35.5,c:0xff3020,i:1.3,r:5});z.inter.push({kind:'tier',x:24,z:35.5,r:1.8,label:'Kademe Sunağı',act:()=>openNpc('tier')});z.labels.push({x:24,y:1.9,z:35.5,t:'Dünya Kademesi'});
  const md=new THREE.Group();md.position.set(36,0,35.5);mesh(RG.cyl,M.stoneD,md,0,.08,0,1.6,.16,1.6);for(let i=0;i<4;i++){const a=i/4*6.28+.78;mesh(new THREE.CylinderGeometry(.1,.16,1,4),M.stone,md,Math.cos(a)*1.4,.5,Math.sin(a)*1.4);}
  const mr=new THREE.Mesh(FXG.plane,M.rune.clone());mr.material.color.setHex(0xd8c090);mr.rotation.x=-Math.PI/2;mr.position.y=.18;mr.scale.setScalar(2.6);md.add(mr);z.anim.push({t:'rot',o:mr});z.group.add(md);
- z.inter.push({kind:'device',x:36,z:35.5,r:2.2,label:'Harita Cihazı',act:()=>openNpc('device')});z.labels.push({x:36,y:1.4,z:35.5,t:'Harita Cihazı'});
+ const deviceLabel={x:36,y:1.4,z:35.5,t:'Harita Cihazı'};
+ z.inter.push({kind:'device',x:36,z:35.5,r:2.2,label:'Harita Cihazı',act:()=>openNpc('device'),stationVisual:md,stationLabel:deviceLabel});z.labels.push(deviceLabel);
  // preview pedestal
  const pd=new THREE.Group();pd.position.set(30,0,20.5);mesh(RG.cyl,M.stoneD,pd,0,.12,0,1.1,.24,1.1);mesh(RG.cyl,M.stone,pd,0,.28,0,.9,.1,.9);z.group.add(pd);
 }

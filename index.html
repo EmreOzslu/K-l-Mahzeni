@@ -12121,7 +12121,8 @@ function decorateTown(z){const fc=TOWNPAL.flame,M=propMats();
  z.lights.push({x:24,y:1.3,z:35.5,c:0xff3020,i:1.3,r:5});z.inter.push({kind:'tier',x:24,z:35.5,r:1.8,label:'Kademe Sunağı',act:()=>openNpc('tier')});z.labels.push({x:24,y:1.9,z:35.5,t:'Dünya Kademesi'});
  const md=new THREE.Group();md.position.set(36,0,35.5);mesh(RG.cyl,M.stoneD,md,0,.08,0,1.6,.16,1.6);for(let i=0;i<4;i++){const a=i/4*6.28+.78;mesh(new THREE.CylinderGeometry(.1,.16,1,4),M.stone,md,Math.cos(a)*1.4,.5,Math.sin(a)*1.4);}
  const mr=new THREE.Mesh(FXG.plane,M.rune.clone());mr.material.color.setHex(0xd8c090);mr.rotation.x=-Math.PI/2;mr.position.y=.18;mr.scale.setScalar(2.6);md.add(mr);z.anim.push({t:'rot',o:mr});z.group.add(md);
- z.inter.push({kind:'device',x:36,z:35.5,r:2.2,label:'Harita Cihazı',act:()=>openNpc('device')});z.labels.push({x:36,y:1.4,z:35.5,t:'Harita Cihazı'});
+ const deviceLabel={x:36,y:1.4,z:35.5,t:'Harita Cihazı'};
+ z.inter.push({kind:'device',x:36,z:35.5,r:2.2,label:'Harita Cihazı',act:()=>openNpc('device'),stationVisual:md,stationLabel:deviceLabel});z.labels.push(deviceLabel);
  // preview pedestal
  const pd=new THREE.Group();pd.position.set(30,0,20.5);mesh(RG.cyl,M.stoneD,pd,0,.12,0,1.1,.24,1.1);mesh(RG.cyl,M.stone,pd,0,.28,0,.9,.1,.9);z.group.add(pd);
 }
@@ -14289,7 +14290,8 @@ XTICK.push(dt=>{if(DLG.on){DLG.t-=dt;if(DLG.t<=0)dlgNext();}});
 function townStation(key,x,y,col,title,sub,act){const z=TOWN;const M=propMats();const p=freeSpot(z,x,y);const g=new THREE.Group();g.position.set(p.x,0,p.z);
  mesh(new THREE.CylinderGeometry(.32,.5,1.9,6),M.stoneD,g,0,.95,0);const cr=mesh(RG.oct,mkMat(col,{e:col,ei:1.6,nomap:1}),g,0,2.25,0,.26,.4,.26);z.anim.push({t:'spin',o:cr});
  const rn=new THREE.Mesh(FXG.plane,M.rune.clone());rn.material.color.setHex(col);rn.material.opacity=.5;rn.rotation.x=-Math.PI/2;rn.position.y=.04;rn.scale.setScalar(2.2);g.add(rn);z.anim.push({t:'rot',o:rn});z.group.add(g);
- z.lights.push({x:p.x,y:2.2,z:p.z,c:col,i:1.2,r:5});z.inter.push({kind:'xs_'+key,x:p.x,z:p.z,r:2,label:title,act});z.labels.push({x:p.x,y:2.9,z:p.z,t:title,sub});}
+ const stationLight={x:p.x,y:2.2,z:p.z,c:col,i:1.2,r:5},stationLabel={x:p.x,y:2.9,z:p.z,t:title,sub};
+ z.lights.push(stationLight);z.inter.push({kind:'xs_'+key,x:p.x,z:p.z,r:2,label:title,act,stationVisual:g,stationLight,stationLabel});z.labels.push(stationLabel);}
 
 /* ===================== 1) BÖLGE KİMLİĞİ ===================== */
 const ACTRULE=[
@@ -20454,9 +20456,8 @@ function wBack11(r,W,on,side){if(!W)return;const u=W.userData;if(on){if(!u.home1
  else if(u.home11&&W.parent===r.chest){u.home11.add(W);W.position.set(0,0,0);W.rotation.set(u.rx10||0,0,0);}}
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);try{if(!r||!r.weapon||!r.chest||!r.knee10)return;const safe=typeof MODE!=='undefined'&&MODE==='play'&&Z&&Z.kind==='town';wBack11(r,r.weapon,safe,0);if(r.weaponL10)wBack11(r,r.weaponL10,safe,-1);}catch(e){}};}
 
-/* ================= Alfa 1.1 · Yön bulma: mahzen girişi (kalede Geçit Taşı, zindanda çıkış portalı) uzaktan görünen ışık sütunu + mini haritada nabız atan işaret ve kenar oku;
-   kalede 5 bölge arasında ışınlayan stilize dikili taşlar ================= */
-const NAV11={beams:[],stones:[]};
+/* ================= Alfa 1.1 · Yön bulma: mahzen girişi (kalede Geçit Taşı, zindanda çıkış portalı) uzaktan görünen ışık sütunu + mini haritada nabız atan işaret ve kenar oku ================= */
+const NAV11={beams:[]};
 const BEAMG11=new THREE.CylinderGeometry(.32,.5,14,14,1,true);
 function beamAt11(z,x,y,col){const m=new THREE.Mesh(BEAMG11,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.2,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.set(x,7,y);z.group.add(m);
  const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.1,40),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(x,.08,y);z.group.add(ring);
@@ -20471,21 +20472,6 @@ XTICK.push(dt=>{for(const b of NAV11.beams){if(b.z!==Z)continue;b.ph+=dt;b.m.mat
   else{const a=Math.atan2(Y-100,X-100);mmc.translate(100+Math.cos(a)*84,100+Math.sin(a)*84);mmc.rotate(a);mmc.fillStyle=col;mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-5,-6);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();}mmc.restore();}catch(e){}};}
 /* yeni oyuncuya kalede yön: ilk inişe kadar üst ipucu */
 setInterval(()=>{try{if(MODE!=='play'||!P||Z!==TOWN||(P.maxFloor||1)>1||panelOpen())return;if((NAV11.hn||0)<2&&(!NAV11.hint||performance.now()-NAV11.hint>40000)){NAV11.hint=performance.now();NAV11.hn=(NAV11.hn||0)+1;/* V7-35: üst ortada Geçit Taşı mesajı gösterilmez */}}catch(e){}},5000);
-/* dikili taşlar: kale bölgeleri arası ışınlanma */
-const STN11=[['Meydan',22,33.4],['Çarşı Mahallesi',80,27],['Kül Bahçeleri',24,69],['Kanal Rıhtımı',78,71],['Kervan Kapısı',52,40]];
-function stoneMesh11(){const g=new THREE.Group();const M=propMats();const ob=new THREE.Mesh(new THREE.CylinderGeometry(.22,.42,2.4,4),M.stoneD);ob.position.y=1.2;ob.rotation.y=Math.PI/4;g.add(ob);
- const cap=new THREE.Mesh(new THREE.ConeGeometry(.24,.45,4),M.stoneD);cap.position.y=2.62;cap.rotation.y=Math.PI/4;g.add(cap);
- const glow=new THREE.MeshBasicMaterial({color:0x7fe0ff,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false});
- const band=new THREE.Mesh(new THREE.TorusGeometry(.38,.03,6,24),glow);band.rotation.x=Math.PI/2;band.position.y=1.5;g.add(band);
- const cr=new THREE.Mesh(new THREE.OctahedronGeometry(.16),glow);cr.position.y=3.1;g.add(cr);
- const base=new THREE.Mesh(new THREE.CylinderGeometry(.75,.85,.18,8),M.stoneD);base.position.y=.09;g.add(base);g.userData.cr=cr;g.userData.band=band;return g;}
-function stoneTp11(i){const s=NAV11.stones[i];if(!s)return;modalClose();try{flashFx(P.x,1,P.z,0x7fe0ff,2,.3);sfx('portal');}catch(e){}P.x=s.x+1.2;P.z=s.z+.6;try{updateCamera(0,true);flashFx(P.x,1,P.z,0x7fe0ff,2,.3);}catch(e){}msg('<b style="color:#7fe0ff">◆ '+s.n+'</b>');}
-function stoneOpen11(cur){modal(`<div class="rcw"><small>DİKİLİ TAŞ</small><h3>Nereye gideceksin?</h3><div class="row" style="flex-wrap:wrap;gap:6px;justify-content:center">${NAV11.stones.map((s,i)=>`<button class="btn${i===cur?'':' pri'}" data-st11="${i}" ${i===cur?'disabled':''}>${s.n}</button>`).join('')}<button class="btn" data-st11x="1">Kapat</button></div></div>`,
- o=>{o.querySelectorAll('[data-st11]').forEach(b=>b.onclick=()=>stoneTp11(+b.dataset.st11));const x=o.querySelector('[data-st11x]');if(x)x.onclick=()=>modalClose();});}
-function stonesBuild11(z){if(!z||z.st11)return;z.st11=1;STN11.forEach(([n,x,y],i)=>{const fp=freeSpot(z,x,y);if(!fp)return;const g=stoneMesh11();g.position.set(fp.x,0,fp.z);z.group.add(g);z.lights.push({x:fp.x,y:2,z:fp.z,c:0x7fe0ff,i:1.2,r:5,fl:1});
- z.labels.push({x:fp.x,y:3.5,z:fp.z,t:'Işınlanma Taşı',sub:n});NAV11.stones.push({n,x:fp.x,z:fp.z,g});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:'Işınlanma Taşı · '+n,g,act(){stoneOpen11(i);}});});}
-try{if(typeof TOWN!=='undefined'&&TOWN)stonesBuild11(TOWN);}catch(e){console.warn('st11',e);}
-XTICK.push(dt=>{if(Z!==TOWN)return;for(const s of NAV11.stones){const u=s.g.userData;u.cr.rotation.y+=dt*1.5;u.cr.position.y=3.1+Math.sin(T*2+s.x)*.08;u.band.rotation.z+=dt*.8;}});
 
 /* KASABA148 · Kül Kalesi malzeme çeşitliliği: (1) 17 dış ev: tohumlu 6 duvar + 4 çatı + üst kat (cumba) + taş taban/köşe taşı, (2) 6 ana bina: koyu taş taban, köşe taşları, üst kat kaplaması, iç zemin dokusu, (3) zemin: meydan arnavut kaldırımı, kuyu döşemesi, bina önleri/avlular, dış mahalle toprak-kül, kenarlarda ağır kenar geçişi.
    Kale21'den ÖNCE yüklenir (dosya sırası): yalnız sarmalar; çizim çağrısı +~25 (tekrar eden dekor birleşik torba / InstancedMesh), yeni ışık yok, malzemeler önbellekli. Harita üretimi/tohum değişmez (yalnız görünüş; seçim hash2 ile sabit). */
@@ -42072,6 +42058,78 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
  build21=function(z){const r=boot.apply(this,arguments);install(z);return r;};
  install(TOWN);
 })();
+
+/* x221 · Mahzen odağı: yan bölgelerin yeni seferlerini kapat, kayıtlarına/aktif seferlerine dokunma. */
+const SIDE221=new Set(['device','xs_world','xs_w10kuzey','xs_w10dogu','xs_w10bati','xs_w10bozkir','xs_sea','xs_atlas','xs_train','xs_train10','xs_uber12']);
+const SOON221=[
+ ['Açık Dünya','Open World','Kül Bozkırı, sınır bölgeleri ve Ocak','Ashen Steppe, borderlands and the Hearth'],
+ ['Atlas','Atlas','Harita Cihazı ve yan seferler','Map Device and side expeditions'],
+ ['Kül Denizi','Ashen Sea','Liman ve batık takımadalar','Harbor and sunken archipelago'],
+ ['Talim ve Arena','Training and Arena','Talim alanları, arena ve haftalık patron','Training grounds, arena and the weekly boss']
+];
+const soonTitle221=()=>T16('Çok Yakında','Coming Soon');
+function soonOpen221(){
+ if(MODE!=='play'||!P)return;
+ XP.soon221.t=soonTitle221();
+ openX('soon221');
+}
+XP.soon221={t:'Çok Yakında',html:()=>`<section class="soon221" aria-label="${soonTitle221()}"><p>${T16('Şimdilik ana rota: Kül Kalesi → Kül Kuyusu → Mahzen.','For now, follow the main route: Ashen Keep → Ash Well → Crypt.')}</p><ul>${SOON221.map(([tr,en,trd,end])=>`<li><b>${T16(tr,en)}</b><small>${T16(trd,end)}</small></li>`).join('')}</ul></section>`};
+function scrubTown221(z){
+ if(!z||z!==TOWN||z.focus221)return;
+ z.focus221=true;
+ const take=(list,obj)=>{if(!obj)return;const i=list.indexOf(obj);if(i>=0)list.splice(i,1);};
+ const hidden=new Set();
+ for(let i=z.inter.length-1;i>=0;i--){
+  const it=z.inter[i];
+  if(!SIDE221.has(it.kind))continue;
+  const g=it.stationVisual||it.g;
+  if(g){hidden.add(g);if(g.parent)g.parent.remove(g);}
+  take(z.lights,it.stationLight);
+  if(it.stationLabel?.el)it.stationLabel.el.remove();
+  take(z.labels,it.stationLabel);
+  z.inter.splice(i,1);
+ }
+ for(let i=z.anim.length-1;i>=0;i--){
+  let o=z.anim[i].o||z.anim[i].g;
+  while(o&&!hidden.has(o))o=o.parent;
+  if(o)z.anim.splice(i,1);
+ }
+}
+scrubTown221(TOWN);
+{const prev=buildTown;buildTown=function(){const r=prev.apply(this,arguments);scrubTown221(TOWN);return r;};}
+/* M opens the real local map. Its footer points to the single noninteractive preview. */
+openMap12=function(){mapOpen114();};
+{const prev=mapOpen114;mapOpen114=function(){
+ const r=prev.apply(this,arguments),footer=MAP114.on&&MAP114.el?.querySelector('.m114f');
+ if(footer&&Z===TOWN){
+  let b=footer.querySelector('[data-soon221]');
+  if(!b){
+   b=document.createElement('button');b.type='button';b.className='btn sm';b.dataset.soon221='1';
+   b.onclick=()=>{mapClose114();soonOpen221();};footer.appendChild(b);
+  }
+  b.hidden=false;b.textContent=soonTitle221();
+ }else if(footer){const b=footer.querySelector('[data-soon221]');if(b)b.hidden=true;}
+ return r;
+};}
+/* Guard stale/menu entry points before consuming a key, dispatching an arena, or creating a zone.
+   Do not gate normal enterFloor/enterKuyu, goTown, returnToDungeon, or progression within a live side run. */
+{const prev=openNpc;openNpc=function(k){if(k==='device')return soonOpen221();return prev.apply(this,arguments);};}
+{const prev=openX;openX=function(k){if(k==='sea'||k==='atlas')return soonOpen221();return prev.apply(this,arguments);};}
+openMap=()=>{};
+enterWorld=()=>{};
+enterDir10=()=>{};
+enterTraining=()=>{};
+enterTrain10=()=>{};
+openUber12=soonOpen221;
+enterUber12=()=>{};
+atEnter=()=>{};
+{const prev=enterSea;enterSea=function(d){if(Z?.sea&&d===Z.sea+1)return prev.apply(this,arguments);};}
+arenaStart=soonOpen221;
+{const prev=arenaEnter;arenaEnter=function(){if(Z?.pvp)return prev.apply(this,arguments);};}
+const style221=document.createElement('style');
+style221.textContent=`
+.soon221{max-width:640px;margin:auto;font-family:Cinzel,Georgia,serif}.soon221>p{color:var(--dim,#c3b59f);font-size:12px}.soon221 ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}.soon221 li{padding:9px 12px;border:1px solid #b7986c55;border-radius:6px;background:#211a1466}.soon221 b,.soon221 small{display:block;font-family:inherit}.soon221 b{font-size:12px;color:#efdbb7}.soon221 small{color:#c3b59f;padding-top:4px;font-size:10px}.m114f>[data-soon221]{margin-inline-start:auto;font-family:Cinzel,Georgia,serif}.m114f>[data-soon221][hidden],[data-arena]{display:none!important}`;
+document.head.appendChild(style221);
 
 })();
 </script>

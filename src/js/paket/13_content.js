@@ -19,7 +19,8 @@ XTICK.push(dt=>{if(DLG.on){DLG.t-=dt;if(DLG.t<=0)dlgNext();}});
 function townStation(key,x,y,col,title,sub,act){const z=TOWN;const M=propMats();const p=freeSpot(z,x,y);const g=new THREE.Group();g.position.set(p.x,0,p.z);
  mesh(new THREE.CylinderGeometry(.32,.5,1.9,6),M.stoneD,g,0,.95,0);const cr=mesh(RG.oct,mkMat(col,{e:col,ei:1.6,nomap:1}),g,0,2.25,0,.26,.4,.26);z.anim.push({t:'spin',o:cr});
  const rn=new THREE.Mesh(FXG.plane,M.rune.clone());rn.material.color.setHex(col);rn.material.opacity=.5;rn.rotation.x=-Math.PI/2;rn.position.y=.04;rn.scale.setScalar(2.2);g.add(rn);z.anim.push({t:'rot',o:rn});z.group.add(g);
- z.lights.push({x:p.x,y:2.2,z:p.z,c:col,i:1.2,r:5});z.inter.push({kind:'xs_'+key,x:p.x,z:p.z,r:2,label:title,act});z.labels.push({x:p.x,y:2.9,z:p.z,t:title,sub});}
+ const stationLight={x:p.x,y:2.2,z:p.z,c:col,i:1.2,r:5},stationLabel={x:p.x,y:2.9,z:p.z,t:title,sub};
+ z.lights.push(stationLight);z.inter.push({kind:'xs_'+key,x:p.x,z:p.z,r:2,label:title,act,stationVisual:g,stationLight,stationLabel});z.labels.push(stationLabel);}
 
 /* ===================== 1) BÖLGE KİMLİĞİ ===================== */
 const ACTRULE=[
