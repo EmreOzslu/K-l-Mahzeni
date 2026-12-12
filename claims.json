@@ -1,17 +1,4 @@
 {
   "version": 1,
-  "claims": {
-    "FAB-ARB-PERDE": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-arb-perde",
-      "branch": "dot/ultra-arb-perde",
-      "base": "74ff53601a3cfa5f0c8429e308d521fb3c2a5dd6",
-      "paths": [
-        "tools/blender/is_perdesi.py",
-        "assets/hero/isperdesi.glb",
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py"
-      ]
-    }
-  }
+  "claims": {}
 }
