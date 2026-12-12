@@ -7,6 +7,7 @@ import numpy as np
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mh import mh_build
+from ruhban_etek import fit as skirt_weights
 ARG = sys.argv
 TRI = int(ARG[ARG.index('--tri') + 1]) if '--tri' in ARG else 20000
 RES = int(ARG[ARG.index('--res') + 1]) if '--res' in ARG else 2048
@@ -304,7 +305,7 @@ def ss(a, b, x): t = max(0, min(1, (x - a) / (b - a))); return t * t * (3 - 2 * 
 # ================= TABAN: cüppe (gövde + uzun kol), etek, ip kuşak, sargılı ayak =================
 SLOT = 'base'
 P(plate(TORSO + ['lowerarm'], .011, ROBE, th=.004, sm=3, name='Robe', keep=neckhole, cuts=[slv('lowerarm_l', .8, .28), slv('lowerarm_r', .8, .28)]))
-# etek: belden topuğa genişleyen kıvrımlı huni (leğen + uyluk ağırlıklı, bacak öne gidince açılır)
+# etek: belden topuğa genişleyen kıvrımlı huni (bel sabit; ön panel uyluğu, arka kıvrım baldırı izler)
 bz = pz + .05; hv = [v.co for v in body.data.vertices if abs(v.co.z - (pz - .03)) < .025]
 rx0 = max(abs(p.x) for p in hv) + .034; ya, yb = min(p.y for p in hv) - .05, max(p.y for p in hv) + .03; yc = (ya + yb) / 2; ry0 = (yb - ya) / 2
 NR, NS = 40, 22; Vs = []; Fs = []
@@ -321,7 +322,10 @@ so_ = sk.modifiers.new('so', 'SOLIDIFY'); so_.thickness = .005; so_.offset = 1; 
 for p_ in sk.data.polygons: p_.use_smooth = True
 def skw(c):
     t = max(0, min(1, (bz - c.z) / (bz - .07))); pw = max(0, 1 - 1.15 * t ** .6); rest = 1 - pw; sl = ss(-.55, .55, c.x / max(.05, rx0 * (1 + .6 * t)))
-    return {'pelvis': pw, 'thigh_l': rest * sl, 'thigh_r': rest * (1 - sl)}
+    old = {'pelvis': pw, 'thigh_l': rest * sl, 'thigh_r': rest * (1 - sl)}
+    return skirt_weights(c.x, c.z, -c.y, skirt_top, old)
+skirt_top = max(v.co.z for v in sk.data.vertices)
+for bone in ('calf_l', 'calf_r'): sk.vertex_groups.new(name=bone)
 wset(sk, skw); sk['slot'] = 'base'; PRE.append(sk)
 P(plate(['pelvis', 'spine_01'], .03, ROBET, th=.008, sm=6, name='Sash', cuts=[(V(0, 0, pz + .045), V(0, 0, 1)), (V(0, 0, pz + .085), V(0, 0, -1))]))
 for dx in (-.03, -.005):

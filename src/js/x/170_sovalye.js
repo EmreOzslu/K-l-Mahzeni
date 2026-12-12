@@ -1,7 +1,7 @@
 /* 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py).
    Oyuncunun prosedürel rig'i aynen çalışır (koşu, saldırı, pozlar); GLB iskeleti her karede rig gruplarını kemik kemik izler, prosedürel gövde gizlenir,
    silah ve kalkan GLB'nin eline/ön koluna taşınır. Tek çizim çağrısı (eski gövde ~17). Kapatma: SET.kg170=false */
-const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=8d8de3cc',bekci:'assets/hero/bekci.glb',rahip:'assets/hero/rahip.glb',cadi:'assets/hero/cadi.glb?v=4f2c956e',avci:'assets/hero/avci.glb',arbalet:'assets/hero/arbalet.glb',rahibe:'assets/hero/rahibe.glb',dansci:'assets/hero/dansci.glb'},C:{},
+const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=8d8de3cc',bekci:'assets/hero/bekci.glb',rahip:'assets/hero/rahip.glb?v=b0415726',cadi:'assets/hero/cadi.glb?v=4f2c956e',avci:'assets/hero/avci.glb',arbalet:'assets/hero/arbalet.glb',rahibe:'assets/hero/rahibe.glb?v=ae6bbf7d',dansci:'assets/hero/dansci.glb'},C:{},
  MAP:{pelvis:'hips',spine_03:'chest',head:'head',upperarm_l:'armR',lowerarm_l:'elbowR',hand_l:'handR',upperarm_r:'armL',lowerarm_r:'elbowL',hand_r:'handL',thigh_l:'legR',calf_l:'kneeR',thigh_r:'legL',calf_r:'kneeL'},
  /* eşlenmeyen ara kemikler: iki eşli kemiğin dönüş farkı arasında pay (göğüs bükülmesi üç omura, baş dönüşü boyunla paylaşılır) */
  BLEND:{spine_01:['pelvis','spine_03',.34],spine_02:['pelvis','spine_03',.67],neck_01:['spine_03','head',.5]},
