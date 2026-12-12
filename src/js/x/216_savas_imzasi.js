@@ -36,14 +36,22 @@
   const power=step>=2?1.25:1,side=step===1?-1:1,col=signatures[c];
   for(let i=0;i<count;i++){
    const j=i>>1,t=(j+1)/n,d=(i&1?1:-1)*side;
-   let a=0,b=0,h=0,da=0,db=0,dh=0,g=0,tint=col;
+   let a=0,b=0,h=0,da=0,db=0,dh=0,g=0,tint=col,life=.14+.065*t,size=.22-.06*t;
    switch(c){
-    case 'sovalye': // çapraz kor yarığı
-     a=d*t*.32;h=d*side*t*.25;da=d*t*2;dh=1.1+h*5;g=4;if(!j)tint=pearl;break;
+    case 'sovalye': // önce kısa çelik çizgisi, ardından çapraz kor parçaları
+     a=d*(.08+t*.32);h=d*side*(.10+t*.31);b=-.04;
+     da=d*t*1.85;dh=d*side*t*1.9;g=4;
+     if(!j){tint=pearl;life=.11;size=.255;da*=.35;dh*=.35;g=0;}
+     else{life=.16+t*.06;size=.205-t*.045;}
+     break;
     case 'bekci': // halkalar iki yana ağır düşer
      a=d*.28;b=(t-.5)*.39;da=d*(.8+1.6*t);dh=2.7-1.8*t;g=14;break;
-    case 'rahibe': // paralel iki ince deliş
-     a=d*.105;b=t*.46;da=d*.44;db=1.8+3*t;dh=.45;if(j===n-1)tint=pearl;break;
+    case 'rahibe': // açık renkli dar uç, temas ekseninde ardışık pirinç izleri
+     a=d*(.042+t*.045);b=(t-.33)*.57;h=(t-.5)*.075;
+     da=d*.22;db=1.1+2.55*t;dh=.22;
+     if(!j){tint=pearl;life=.105;size=.248;db=.48;}
+     else{life=.125+t*.05;size=.175-t*.027;}
+     break;
     case 'dansci': // karşıt yönlü iki hilal
      h=(t-.5)*.82;a=d*(.36-.96*h*h);da=d*1.3;dh=d*1.9;db=h*2;if(d>0)tint=frost;break;
     case 'avci': // geriye açılan tüyler
@@ -56,7 +64,7 @@
      a=d*(.33+.32*t);h=.32-.54*t;da=-6*a;dh=1.6*t;g=6;break;
    }
    PA.emit(x+v*a+u*b,y+h,z-u*a+v*b,(v*da+u*db)*power,dh*power,(v*db-u*da)*power,
-    (.14+.065*t)*power,(.22-.06*t)*power,tint,g,1.1,-.65);
+    life*power,size*power,tint,g,1.1,-.65);
   }
  }
  ON.add('hit',(e,s,dmg,crit,o)=>{
