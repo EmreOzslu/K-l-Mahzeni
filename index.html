@@ -2817,6 +2817,11 @@ body.shipTake176 #levelToast229,body.km-odak #levelToast229{visibility:hidden}
 #gfxRepair69 p{font:15px/1.5 system-ui,sans-serif}
 #gfxRepair69 button[hidden]{display:none}
 
+/* Kuyu başlangıcındaki tek görev, kilitli katların arasında kaybolmasın. */
+.firstWell234{display:grid;justify-items:start;gap:8px;margin:4px 0 10px;padding:10px;border:1px solid #68523c;border-radius:3px;background:#201811}
+.firstWell234>.firstWellGo234{min-height:44px;min-width:44px;touch-action:manipulation}
+.firstWell234>p{margin:0;color:#d8c6ae;font:13px/1.4 system-ui,sans-serif}
+
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
 #cin27 .lg27 button{position:sticky;bottom:0;min-height:44px}
@@ -22476,14 +22481,14 @@ function mahzen17(z,sh){if(!z)return'';if(z.kind==='town')return'Kül Kalesi';if
 function tierN17(){try{return (TIERS[P.tier||0].n||'').split('·')[0].trim();}catch(e){return'';}}
 /* yeni kat → puan, rekor */
 const DP17={lb:0};
-function dpCheck17(z){try{if(!z||z.kind!=='dungeon'||(NET&&NET.on&&!NET.host)||z.kuyu)return;const D=dpX17(),s=dpOf17(z);if(s<=D.best)return;const r0=rank17(D.all);D.best=s;
+function dpCheck17(z){try{if(!z||z.kind!=='dungeon'||(NET&&NET.on&&!NET.host)||z.kuyu)return;const D=dpX17(),s=dpOf17(z);if(s<=D.best)return;const first=!D.all&&z.floor===1,r0=rank17(D.all);D.best=s;
  if(s>D.all){D.all=s;D.f=z.floor;D.t=P.tier||0;const r1=rank17(D.all);
-  if(r1!==r0){banner('Yeni Rütbe: '+r1[1],`${s} Derinlik Puanı`);try{sfx('drop4');}catch(e){}}
+  if(!first){if(r1!==r0){banner('Yeni Rütbe: '+r1[1],`${s} Derinlik Puanı`);try{sfx('drop4');}catch(e){}}
   else{banner('Yeni Derinlik Rekoru',`${s} DP · ${mahzen17(z)} · Kademe ${tierN17()}`);try{sfx('streak');}catch(e){}}
-  try{flashFx(P.x,1,P.z,parseInt(r1[2].slice(1),16),3.2,.6);shake(.25);}catch(e){}}
+  try{flashFx(P.x,1,P.z,parseInt(r1[2].slice(1),16),3.2,.6);shake(.25);}catch(e){}}}
  else msg(`<b style="color:#ffd070">Haftalık rekor</b> · ${s} DP`);
  const now=Date.now();if(now-DP17.lb>RK17.lbMs){DP17.lb=now;dpPush17(s);}try{save();}catch(e){}}catch(e){}}
-{const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{setTimeout(()=>dpCheck17(z),1200);}catch(e){}return r;};}
+{const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{if(z?.kind==='dungeon'){const owner=P;setTimeout(()=>{if(MODE==='play'&&Z===z&&P===owner)dpCheck17(z);},1200);}}catch(e){}return r;};}
 /* haftalık tablo (MQTT, sunucusuz; kul kuyusu tablosuyla aynı yol, ayrı konu) */
 const DPLB17={rows:[],busy:false,t:0};
 function dpTopic17(){return'kulmahzeni/v1/dp/'+weekNo()+'/';}
@@ -22512,10 +22517,20 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 {const _rp=renderPanel;renderPanel=function(){if(!(PANEL==='npc'&&NPCK==='wp'))return _rp.apply(this,arguments);
  const tab=PTAB==='wt'||PTAB==='rk'?PTAB:'g';let r;
  if(tab==='wt'){NPCK='tier';try{r=_rp.apply(this,arguments);}finally{NPCK='wp';}}else r=_rp.apply(this,arguments);
- try{$('#pTitle').textContent='Geçit Taşı';const T=[['g','Geçit'],['wt','Dünya Kademesi'],['rk','Rekabet']];const pt=$('#pTabs');
+ try{$('#pTitle').textContent=T16('Kül Kuyusu','Ash Well');const T=[['g',T16('İniş','Descend')],['wt',T16('Dünya Kademesi','World Tier')],['rk',T16('Rekabet','Competition')]];const pt=$('#pTabs');
   pt.innerHTML=T.map(([k,n])=>`<button class="tab${tab===k?' on':''}" data-tab="${k}">${n}</button>`).join('');
   pt.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{PTAB=b.dataset.tab==='g'?null:b.dataset.tab;SEL=null;sfx('ui_tab');renderPanel();});
-  if(tab==='rk'){const B=$('#pBody');if(B)B.innerHTML=rkHTML17();}}catch(e){}return r;};}
+  if(tab==='rk'){const B=$('#pBody');if(B)B.innerHTML=rkHTML17();}
+  if(tab==='g'&&P.maxFloor===1&&P.lvl===1&&!P.kills&&!P.dp17?.all){
+   const B=$('#pBody'),start=B?.querySelector('[data-wp="1"]');
+   if(start){
+    const section=document.createElement('section'),hint=document.createElement('p');
+    section.className='firstWell234';hint.textContent=T16('Giriş katı. İlerledikçe kontrol noktaları burada açılır.','The entrance floor. Checkpoints will appear here as you progress.');
+    start.className='btn pri firstWellGo234';start.textContent=T16('İlk mahzene in','Enter the first crypt');start.title='';
+    section.append(start,hint);B.replaceChildren(section);
+   }
+  }
+ }catch(e){}return r;};}
 /* 60 FPS: piksel bütçesi (büyük ekranlarda iç çözünürlük) */
 {const _db=dprBase10;dprBase10=function(){const v=_db.apply(this,arguments);try{const px=Math.max(1,innerWidth*innerHeight),B=HIGH?RK17.pix.high:MID?RK17.pix.mid:RK17.pix.low;return Math.max(.75,Math.min(v,Math.sqrt(B/px)));}catch(e){return v;}};}
 try{setTimeout(()=>{try{fgApply();}catch(e){}},500);}catch(e){}
