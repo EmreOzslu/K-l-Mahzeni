@@ -223,7 +223,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   target.getWorldPosition(foil);a.copy.worldToLocal(foil);
   return Math.max(-1,Math.min(1,foil.x/Math.max(.25,Math.hypot(foil.x,foil.z)*.63)));
  }
- function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,step=0,walkLead=1}={}){
+ function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,heroStep=0,thyraStep=0}={}){
   if(closed)return;
   const hold=beat==='hold'||shot==='wake',rise=beat==='rise'||shot==='rise',call=beat==='call'&&!rise;
   const deck=beat==='deck'||beat==='look',harbor=beat==='harbor'||beat==='land';
@@ -277,7 +277,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    }
   }
   if(H&&(rise||deck||harbor)){
-   const a=H,inMotion=reducedMotion?0:step;
+   const a=H,inMotion=reducedMotion?0:heroStep;
    const foilLook=eyeToward(a,thyra),down=i===6?.16:i===11?.075:.035;
    const caution=i===6||i===11?answer:0;
    a.copy.position.x=-.012*answer;
@@ -296,11 +296,11 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    }
   }
   if(W&&!hold){
-   const a=W,gait=reducedMotion||(!deck&&!rise)?0:step;
+   const a=W,gait=reducedMotion?0:thyraStep;
    const ey=eyeToward(a,call?sleeper:hero),look=gaze>=0?gaze*(Math.abs(ey)<.11?.32:ey):gaze*(i===9?.91:.66);
    const sway=(.017+ocean)*weight;
    a.copy.position.x=sway;
-   restTurn(a,'spine_01',.018+.033*inhale+ocean,.031*gait,-.061*weight);
+   restTurn(a,'spine_01',.018+.033*inhale+ocean+(call?.27*P(.08,.32,.78):0),.031*gait,-.061*weight);
    restTurn(a,'spine_03',.021+.038*inhale-.023*release,-.041*gait+.063*look,-.028*weight+.036*gait);
    restTurn(a,'neck_01',.024*inhale+nod*.36,look*.095,tilt*.41);
    restTurn(a,'head',-.038+nod+ocean*.38,look*.18,tilt);

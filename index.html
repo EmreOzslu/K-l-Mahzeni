@@ -37724,13 +37724,42 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const motesMat=M(new T.PointsMaterial({color:0xffd2a3,size:.018,transparent:true,depthWrite:false,opacity:.57}));
  const motes=new T.Points(airG,motesMat);hold.add(motes);
  /* Gerçek rigler 177'de; sahnenin blokajı 175'te. */
+ const actors=group(world);
  const cast=typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce}):null;
  if(cast){
   if(cast.sleeper){bunk.add(cast.sleeper);cast.sleeper.position.set(0,.395,.05);}
-  if(cast.hero){ship.add(cast.hero);cast.hero.position.set(.69,0,-2.32);}
-  if(cast.thyra)world.add(cast.thyra);
+  if(cast.hero)actors.add(cast.hero);
+  if(cast.thyra)actors.add(cast.thyra);
  }
- const view=new T.Vector4(),look=new T.Vector3(),mark=new T.Vector3();
+ const view=new T.Vector4(),look=new T.Vector3();
+ // Continuous blocking in scene time; camera cuts and viewport never move an actor.
+ // Seconds are locked to the Turkish/English narrative clock in 176 (not shot-local time).
+ const heroPath=[
+  [0,-.16,.94,.22], [12.70,-.16,.94,2.93], [15.30,.18,-2.00,2.93],
+  [17.65,.67,-3.42,2.54], [18.4,.85,-3.65,2.40], [21.60,.70,-3.92,-1.90+Math.PI*2],
+  [66.9,.70,-3.92,-1.90+Math.PI*2], [69.2,.70,-3.92,3.06], [75.2,.68,-5.04,3.06],
+  [78.3,.68,-5.04,-1.88+Math.PI*2], [100,.68,-5.04,-1.88+Math.PI*2],
+  [107,.47,-5.62,3.39]
+ ];
+ const thyraPath=[
+  [0,.43,-1.50,-.43], [5,.43,-1.50,-.43], [6.55,-.02,-.01,-.62], [11.45,-.02,-.01,-.62],
+  [12.65,.11,-.48,-2.83], [15.28,.67,-2.85,-3.28], [17.45,.92,-4.05,-3.28],
+  [18.52,.73,-4.22,-2.96], [20.93,-.44,-4.31,1.24-Math.PI*2],
+  [66.9,-.44,-4.31,1.24-Math.PI*2], [68.4,-.44,-4.31,-3.02], [73.7,-.55,-5.44,-3.02],
+  [76.15,-.55,-5.44,1.26-Math.PI*2], [100,-.55,-5.44,1.26-Math.PI*2],
+  [105.8,-.85,-5.91,-3.23]
+ ];
+ function placeActor175(actor,path,time){
+  if(!actor)return 0;
+  let i=1;while(i<path.length-1&&time>=path[i][0])i++;
+  const a=path[i-1],b=path[i],p=clamp((time-a[0])/(b[0]-a[0])),v=ease(p);
+  const dx=b[1]-a[1],dz=b[2]-a[2],d=Math.hypot(dx,dz);
+  const da=Math.atan2(Math.sin(b[3]-a[3]),Math.cos(b[3]-a[3]));
+  const deckY=.018*ease((time-17.65)/.85);
+  actor.position.set(a[1]+dx*v,deckY,a[2]+dz*v);
+  actor.rotation.y=a[3]+da*v;
+  return reduce||d<.05?0:Math.sin((time-5)*7.6)*Math.min(1,d/(b[0]-a[0])*1.45)*Math.sin(Math.PI*p);
+ }
  let last='',start=0;
  /* Oyun kamerasıyla aynı 40° lens ve eğim; oynanış uzaklığı / 1.5.
     Here rows are stage aim points, yaw offsets and dolly duration, not close-up cameras. */
@@ -37808,32 +37837,15 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    harborPlane.rotation.x=-.73;
   }
   if(cast){
-   const moving=b==='rise'||take==='deck';
-   const step=reduce||!moving?0:Math.sin(clock*6.8)*(1-ease((clock-1.48)/1.05)),walkLead=reduce||!moving?1:ease(clock/2.65);
+   const blend=ease((time-17.55)/.9);
+   actors.position.y=ship.position.y*blend;
+   actors.rotation.set(ship.rotation.x*blend,0,mix(hold.rotation.z,ship.rotation.z,blend));
    const th=cast.thyra,h=cast.hero,sl=cast.sleeper;
-   if(sl)sl.visible=b==='hold'||b==='call';
-   if(h){
-    h.visible=b==='look'||b==='rise'||take==='hero'||take==='deck'||take==='portHero'||take==='land';
-    if(inside){
-     if(h.parent!==hold)hold.add(h);
-     h.position.set(mix(-.15,-.02,walkLead),0,mix(-1.34,-3.04,walkLead));h.rotation.y=2.65;
-    }else{
-     if(h.parent!==ship)ship.add(h);
-     h.position.set(take==='land'?.52:take==='deck'?mix(.74,.30,narrow):port?.99:.74,.018,take==='land'?-5.37:take==='deck'?mix(-3.80,-4.04,narrow):port?-4.46:-3.80);h.rotation.y=take==='hero'?-.23:take==='portHero'?-.02:port?2.82:2.25;
-    }
-   }
-   if(th){
-    th.visible=(b==='call'||b==='rise'||b==='deck'||b==='look'||port)&&take!=='sea'&&take!=='lee'&&take!=='mooring'&&take!=='lighthouse';
-    if(inside){
-     if(th.parent!==hold)hold.add(th);
-     th.position.set(b==='call'?.30:mix(.32,.73,walkLead),.009,b==='call'?-1.41:mix(-2.22,-4.15,walkLead));th.rotation.y=b==='call'?-.05:2.77;
-    }else{
-     if(th.parent!==ship)ship.add(th);
-     mark.set(take==='land'?-.46:port?-.69:mix(.14,-.25,walkLead),.018,take==='land'?-5.69:port?-4.88:mix(-3.56,-4.37,walkLead));
-     th.position.copy(mark);th.rotation.y=port?2.69:take==='thyra'?-.08:mix(1.55,-.07,ease(clock/2.22));
-    }
-   }
-   cast.update?.({beat:b,shot,index,time,elapsed,beatElapsed:clock,speaking,mouth,phase,voiced,step,walkLead});
+   if(sl)sl.visible=time<12;
+   if(h)h.visible=time>=12;
+   if(th)th.visible=time>=5;
+   const heroStep=placeActor175(h,heroPath,time),thyraStep=placeActor175(th,thyraPath,time);
+   cast.update?.({beat:b,shot,index,time,elapsed,speaking,mouth,phase,voiced,heroStep,thyraStep});
   }
   const exposure=renderer.toneMappingExposure;
   try{renderer.toneMappingExposure=inside?1.09:1.17;renderer.render(world,cam);}
@@ -38227,7 +38239,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   target.getWorldPosition(foil);a.copy.worldToLocal(foil);
   return Math.max(-1,Math.min(1,foil.x/Math.max(.25,Math.hypot(foil.x,foil.z)*.63)));
  }
- function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,step=0,walkLead=1}={}){
+ function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,heroStep=0,thyraStep=0}={}){
   if(closed)return;
   const hold=beat==='hold'||shot==='wake',rise=beat==='rise'||shot==='rise',call=beat==='call'&&!rise;
   const deck=beat==='deck'||beat==='look',harbor=beat==='harbor'||beat==='land';
@@ -38281,7 +38293,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    }
   }
   if(H&&(rise||deck||harbor)){
-   const a=H,inMotion=reducedMotion?0:step;
+   const a=H,inMotion=reducedMotion?0:heroStep;
    const foilLook=eyeToward(a,thyra),down=i===6?.16:i===11?.075:.035;
    const caution=i===6||i===11?answer:0;
    a.copy.position.x=-.012*answer;
@@ -38300,11 +38312,11 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    }
   }
   if(W&&!hold){
-   const a=W,gait=reducedMotion||(!deck&&!rise)?0:step;
+   const a=W,gait=reducedMotion?0:thyraStep;
    const ey=eyeToward(a,call?sleeper:hero),look=gaze>=0?gaze*(Math.abs(ey)<.11?.32:ey):gaze*(i===9?.91:.66);
    const sway=(.017+ocean)*weight;
    a.copy.position.x=sway;
-   restTurn(a,'spine_01',.018+.033*inhale+ocean,.031*gait,-.061*weight);
+   restTurn(a,'spine_01',.018+.033*inhale+ocean+(call?.27*P(.08,.32,.78):0),.031*gait,-.061*weight);
    restTurn(a,'spine_03',.021+.038*inhale-.023*release,-.041*gait+.063*look,-.028*weight+.036*gait);
    restTurn(a,'neck_01',.024*inhale+nod*.36,look*.095,tilt*.41);
    restTurn(a,'head',-.038+nod+ocean*.38,look*.18,tilt);
