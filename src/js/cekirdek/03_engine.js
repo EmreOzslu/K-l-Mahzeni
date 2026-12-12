@@ -68,23 +68,35 @@ addEventListener('resize',resize);
 class PSys{
  constructor(n,add){this.n=n;this.p=new Float32Array(n*3);this.v=new Float32Array(n*3);this.c=new Float32Array(n*3);this.s=new Float32Array(n);this.a=new Float32Array(n);
   this.l=new Float32Array(n);this.ml=new Float32Array(n);this.g=new Float32Array(n);this.d=new Float32Array(n);this.gr=new Float32Array(n);this.s0=new Float32Array(n);this.i=0;
+  this.liveSlots=new Int32Array(n);this.slotIndex=new Int32Array(n);this.slotIndex.fill(-1);this.colorDirty=false;
   for(let k=0;k<n;k++)this.p[k*3+1]=-999;
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(this.p,3));geo.setAttribute('color',new THREE.BufferAttribute(this.c,3));
-  geo.setAttribute('size',new THREE.BufferAttribute(this.s,1));geo.setAttribute('alpha',new THREE.BufferAttribute(this.a,1));
+  const geo=new THREE.BufferGeometry(),dynamic=(a,n)=>new THREE.BufferAttribute(a,n).setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('position',dynamic(this.p,3));geo.setAttribute('color',dynamic(this.c,3));
+  geo.setAttribute('size',dynamic(this.s,1));geo.setAttribute('alpha',dynamic(this.a,1));
   this.mat=new THREE.ShaderMaterial({uniforms:{scale:{value:400}},transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,
    vertexShader:'attribute float size;attribute float alpha;attribute vec3 color;varying vec3 vC;varying float vA;uniform float scale;void main(){vC=color;vA=alpha;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=size*scale/-mv.z;gl_Position=projectionMatrix*mv;}',
    fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d)*vA;if(a<.01)discard;gl_FragColor=vec4(vC,a);}'});
   this.pts=new THREE.Points(geo,this.mat);this.pts.frustumCulled=false;this.pts.renderOrder=5;scene.add(this.pts);this.geo=geo;this.alive=0;}
  emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow){const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
   this.p[k3]=x;this.p[k3+1]=y;this.p[k3+2]=z;this.v[k3]=vx;this.v[k3+1]=vy;this.v[k3+2]=vz;this.c[k3]=col[0];this.c[k3+1]=col[1];this.c[k3+2]=col[2];
-  this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.a[k]=1;}
- update(dt){this.sparkCount=0;if(dt<=0)return;const p=this.p,v=this.v;for(let k=0;k<this.n;k++){if(this.l[k]<=0)continue;this.l[k]-=dt;const k3=k*3;
-   if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;continue;}
+  this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.a[k]=1;this.colorDirty=true;
+  if(life>0&&this.slotIndex[k]<0){this.slotIndex[k]=this.alive;this.liveSlots[this.alive++]=k;}
+  else if(!(life>0)){if(this.slotIndex[k]>=0)this.removeLive(this.slotIndex[k],k);this.p[k3+1]=-999;this.a[k]=0;}}
+ removeLive(j,k){const tail=this.liveSlots[--this.alive];if(j<this.alive){this.liveSlots[j]=tail;this.slotIndex[tail]=j;}this.slotIndex[k]=-1;}
+
+ update(dt){this.sparkCount=0;if(dt<=0||!this.alive&&!this.wasLive&&!this.colorDirty)return;
+  const p=this.p,v=this.v;let j=0;while(j<this.alive){const k=this.liveSlots[j];this.l[k]-=dt;const k3=k*3;
+   if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;this.removeLive(j,k);continue;}
+   j++;
    v[k3+1]-=this.g[k]*dt;const dr=1-this.d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
    const t=this.l[k]/this.ml[k];this.a[k]=Math.min(1,t*2.2);this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));}
-  let live=0;for(let k=0;k<this.n;k++)if(this.l[k]>0){live=1;break;}if(!live&&!this.wasLive)return;this.wasLive=live;
-  const at=this.geo.attributes;at.position.needsUpdate=at.color.needsUpdate=at.size.needsUpdate=at.alpha.needsUpdate=true;}
- clear(){for(let k=0;k<this.n;k++){this.l[k]=0;this.p[k*3+1]=-999;this.a[k]=0;}}
+  this.wasLive=this.alive>0;
+  const at=this.geo.attributes;at.position.needsUpdate=at.size.needsUpdate=at.alpha.needsUpdate=true;
+  if(this.colorDirty){at.color.needsUpdate=true;this.colorDirty=false;}}
+ clear(){
+  while(this.alive){const k=this.liveSlots[--this.alive];this.slotIndex[k]=-1;this.l[k]=0;this.p[k*3+1]=-999;this.a[k]=0;}
+  this.geo.attributes.position.needsUpdate=this.geo.attributes.alpha.needsUpdate=true;this.wasLive=false;
+ }
 }
 const PA=new PSys(LOW?1200:MID?2200:3200,true),PN=new PSys(LOW?450:MID?900:1300,false);window.PA=PA;window.PN=PN;
 const QF=LOW?.45:MID?.7:1,qn=n=>Math.max(1,Math.round(n*QF));

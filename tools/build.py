@@ -69,6 +69,36 @@ def externalize(name, text, written):
     return B64_MP3.sub(rep, text)
 
 
+def inline_audio(name, text):
+    """Restore original MP3 bytes only for standalone offline exports."""
+    import base64
+    if name not in AUDIO_MODULES:
+        return text
+    ref = re.compile(r"([\"'])@(assets/(?:snd/[0-9a-f]{16}|(?:boss|dungeon)_music)\.mp3)\1")
+
+    def rep(m):
+        with open(os.path.join(ROOT, m.group(2)), 'rb') as fh:
+            payload = base64.b64encode(fh.read()).decode('ascii')
+        return m.group(1) + payload + m.group(1)
+
+    return ref.sub(rep, text)
+
+
+def inline_season(text):
+    """Single-file exports carry the exact four WebP payloads again."""
+    import base64
+    pattern = re.compile(r"assets/season/packed/s1_[a-z]+-[0-9a-f]{12}\.webp")
+
+    def rep(m):
+        with open(os.path.join(ROOT, m.group(0)), 'rb') as fh:
+            raw = fh.read()
+        if hashlib.sha256(raw).hexdigest()[:12] != m.group(0).rsplit('-', 1)[1][:-5]:
+            sys.exit('hata: görsel özeti uyuşmuyor: ' + m.group(0))
+        return 'data:image/webp;base64,' + base64.b64encode(raw).decode('ascii')
+
+    return pattern.sub(rep, text)
+
+
 def vendor_script(m):
     url = m.group(1)
     rel = 'build/three.min.js' if url.endswith('three.min.js') else re.split(r'three@[\d.]+/', url)[1]
@@ -77,7 +107,15 @@ def vendor_script(m):
 
 def build(single=False):
     written = set()
-    js = '\n'.join(read(f) if single else externalize(os.path.basename(f), read(f), written) for f in modules())
+    def module(path):
+        name, text = os.path.basename(path), read(path)
+        if not single:
+            return externalize(name, text, written)
+        if name == '49z_s1img.js':
+            return inline_season(text)
+        return inline_audio(name, text)
+
+    js = '\n'.join(module(f) for f in modules())
     html = read(os.path.join(SRC, 'template.html')).replace('/*CSS*/', css_text()).replace('/*JS*/', js)
     html = re.sub(r'<script src="([^"]+)"[^>]*></script>', vendor_script, html)
     if 'src="https' in html:

@@ -1,5 +1,5 @@
 /* ================= SEZON 1 · KÜL YAĞMURLARI ================= */
-const S1IMG=n=>(typeof S1DATA!=='undefined'&&S1DATA[n])||ASSET_BASE+'season/'+n+'.webp';
+const S1IMG=n=>{const url=typeof S1DATA!=='undefined'&&S1DATA[n];return typeof url==='string'?(url.startsWith('assets/')?ASSET_BASE+url.slice(7):url):ASSET_BASE+'season/'+n+'.webp';};
 PERSIST.push('s1');
 function S1(){P.s1=P.s1||{kr:0,krT:0,rk:0,re:0,cl:[],shop:0};return P.s1;}
 /* 1) Başlık ekranı: sezon logosu */

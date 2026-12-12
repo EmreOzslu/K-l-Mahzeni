@@ -19,7 +19,14 @@ function eqLook(){const L=CLASSES[P.cls].look,E=P.eq,o={rig:'hum',col:L.col,skin
  if(E.helm){o.helm=mc(E.helm);o.hood=null;o.helmS=E.helm.rar>=3?'horn':E.helm.rar>=1?'crest':'';o.helmE=E.helm.rar>=3?(E.helm.rar===5?0x3dffd0:E.helm.rar===4?0xd4a35a:0xff7a20):0;}
  if(E.armor){o.col=mixCol(L.col,mc(E.armor),.42);o.pads=mc(E.armor);o.padsBig=E.armor.rar>=2;}
  if(E.gloves)o.gloves=mc(E.gloves);if(E.boots)o.boots=mixCol(mc(E.boots),0x2a1a10,.35);if(E.belt)o.beltC=mixCol(mc(E.belt),0x3a2410,.5);if(E.amulet)o.amulet=RCOL[E.amulet.rar];if(E.armor&&E.armor.rar===5)o.cloak=0x0e4a40;return o;}
-function eqSig(){return P.cls+'|'+P.cloak+'|'+['helm','armor','gloves','boots','belt','amulet'].map(s=>P.eq[s]?s[0]+P.eq[s].rar:'').join('');}
+const EQL10=['helm','armor','gloves','boots','belt','amulet'],EQS10=[],NOEQ10=Symbol();
+let EQCL10=null,EQCO10=null,EQTEXT10='';
+function eqSig(){
+ const c=P.cls,k=P.cloak,e=P.eq;let changed=c!==EQCL10||k!==EQCO10;
+ for(let i=0;i<EQL10.length;i++){const item=e[EQL10[i]],value=item?item.rar:NOEQ10;if(EQS10[i]!==value){EQS10[i]=value;changed=true;}}
+ if(changed){EQCL10=c;EQCO10=k;let t=c+'|'+k+'|';for(let i=0;i<EQL10.length;i++)if(e[EQL10[i]])t+=EQL10[i][0]+EQS10[i];EQTEXT10=t;}
+ return EQTEXT10;
+}
 function buildPlayerRig(){
  // Ekipman değişirken yürüyüşün o anki açısını yeni modele aktar.
  const heading=P.rig?.yaw?.rotation.y??P.face;
