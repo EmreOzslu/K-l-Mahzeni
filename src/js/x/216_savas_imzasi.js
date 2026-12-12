@@ -6,6 +6,34 @@ let focus216=()=>false;
   sovalye:[1,.46,.16],bekci:[.89,.67,.39],rahibe:[1,.76,.47],dansci:[.69,.87,1],
   avci:[.54,.84,.55],arbalet:[.92,.62,.26],cadi:[.46,.62,1],rahip:[.87,.24,.35]
  },pearl=[1,.9,.74],frost=[.81,.94,1],brass=[.92,.67,.38],steel=[.64,.82,.91],casts=new WeakMap(),cast=uCast,finish=finish17;
+ // Local contact profiles: lateral, depth, height, their three velocities,
+ // gravity, life, width and pigment. The first three points hold the motif on MID.
+ const colors216=[steel,frost,brass,pearl,[.71,.55,.84],[.89,.49,.23]];
+ const links216={
+  dansci:[
+   // Çırak Adımı: two nearly parallel low cuts; the third point trails the leading cut.
+   [[-.17,-.05,-.06, 1.65,.16,.25,0,.11,.12,0],[.01,-.035,-.015, 1.65,.16,.25,0,.105,.13,1],[-.13,.06,.085,1.70,.23,.32,0,.095,.10,0],[.075,.07,.14,1.7,.23,.32,0,.09,.10,1]],
+   // Kör Ayna: shoulder-high hook turns inward; two splinters fall along the return.
+   [[.14,-.052,.17, -.5,.21,-.34,6,.13,.137,1],[.22,.052,.02,-1.65,.42,-.18,7,.138,.112,4],[.085,.15,-.10,-1.40,.56,-.42,7,.12,.104,0],[.215,.113,-.15,-.98,.36,-.34,8,.125,.083,4]],
+   // Ay Tutulmasının İkizi: opposite curved halves diverge on the cut, not a center burst.
+   [[-.105,-.028,.13,-1.29,.33,-.50,0,.134,.125,1],[.105,.028,-.115,1.29,.33,.50,0,.134,.125,4],[-.195,.076,.055,-1.78,.22,-.55,0,.112,.095,4],[.195,.093,-.044,1.78,.22,.55,0,.112,.095,1]]
+  ],
+  rahibe:[
+   // Kül Harmanı: compact spike in the thrust axis, a streak rather than a spray.
+   [[0,-.13,-.025,0,1.45,.02,0,.102,.15,3],[0,-.013,-.018,0,1.85,.05,0,.110,.123,2],[0,.122,-.012,0,2.15,.08,0,.115,.095,2],[.019,.205,-.012,.09,2.35,.1,0,.094,.083,5]],
+   // Vardek’in Tırnağı: outgoing point with an offset hooked tail dropping towards the shaft.
+   [[-.02,-.045,.035,.15,.78,.14,3,.10,.144,3],[.115,.041,.092,.28,.12,-.36,7,.138,.112,2],[.195,-.023,-.069,.59,-.65,-.68,9,.162,.095,5],[.14,-.158,-.105,.48,-1.12,-.34,9,.14,.088,2]],
+   // Yarık Güneş: left and right outward prongs with an off-axis downward core.
+   [[-.137,.029,.053,-1.0,.70,.32,2,.126,.116,2],[.137,.029,.053,1.0,.70,.32,2,.126,.116,2],[0,-.02,-.09,0,.91,-.93,10,.144,.147,3],[.014,.136,.144,.04,1.15,.7,3,.11,.087,5]]
+  ]
+ };
+ function weaponMotif216(c,it){
+  const k=it?.km222,i=k?.tier-8;
+  if(!it||it.uid||k?.cls!==c||k.slot!=='weapon'||!Number.isInteger(i)||i<0||i>2)return null;
+  if(c==='dansci'&&it.cls===c&&it.m==='blades'&&it.base===DANCE245[i])return links216.dansci[i];
+  if(c==='rahibe'&&it.cls===c&&it.m==='spear'&&it.base===SPEAR241[i])return links216.rahibe[i];
+  return null;
+ }
  let pending=null,active=null;
  uCast=function(s){
   const out=cast.apply(this,arguments);
@@ -18,7 +46,8 @@ let focus216=()=>false;
   const a=s.sk.a;
   if(a!=='arc'&&a!=='line'&&!(a==='proj'&&!s.p.expl))return;
   active={cls:P.cls,stamp:P.actStamp};
-  casts.set(s,{action:active,cls:P.cls,item:P.eq?.weapon,zone:Z,step:a==='proj'?P.pc:s.combo});
+  const item=P.eq?.weapon;
+  casts.set(s,{action:active,cls:P.cls,item,motif:weaponMotif216(P.cls,item),zone:Z,step:a==='proj'?P.pc:s.combo});
  },0,'imza216');
  // 17'nin zaman tabanlı son vuruşu isabetsiz atışta da çalıyordu.
  // Şövalyenin zaten temasla çalışan Yarma bitirişi ve diğer beceriler korunur.
@@ -26,9 +55,9 @@ let focus216=()=>false;
   if(active&&P&&active.stamp===P.actStamp&&active.cls===P.cls&&P.cls!=='sovalye')return;
   return finish.apply(this,arguments);
  };
- function mark(e,c,step,fx,fz){
+ function mark(e,c,step,fx,fz,motif){
   if(LOW||fxLv110()===0||!FX13.on||SET.nf12||KOR182.reduce.matches||e.rig?.root?.visible===false)return;
-  const n=MID?3:4,focused=c==='bekci'||c==='dansci',count=focused?(MID?3:c==='bekci'?5:4):n*2;
+  const n=MID?3:4,focused=!!motif||c==='bekci'||c==='dansci',count=focused?(MID?3:c==='bekci'?5:4):n*2;
   if((PA.sparkCount||0)+count>PA.n*.075)return;
   PA.sparkCount=(PA.sparkCount||0)+count;
   const dx=e.x-fx,dz=e.z-fz,len=Math.hypot(dx,dz);
@@ -38,7 +67,10 @@ let focus216=()=>false;
   for(let i=0;i<count;i++){
    const j=i>>1,t=(j+1)/n,d=(i&1?1:-1)*side;
    let a=0,b=0,h=0,da=0,db=0,dh=0,g=0,tint=col,life=.14+.065*t,size=.22-.06*t;
-   switch(c){
+   if(motif){
+    let k;[a,b,h,da,db,dh,g,life,size,k]=motif[i];
+    a*=side;da*=side;tint=colors216[k];
+   }else switch(c){
     case 'sovalye': // önce kısa çelik çizgisi, ardından çapraz kor parçaları
      a=d*(.08+t*.32);h=d*side*(.10+t*.31);b=-.04;
      da=d*t*1.85;dh=d*side*t*1.9;g=4;
@@ -91,15 +123,15 @@ let focus216=()=>false;
  // Run at the positive-damage visual slot, before the generic flash. The outer
  // hit event still owns cast cleanup and audio (including when impact is off).
  focus216=(e,s,dmg,o)=>{
-  const c=P?.cls;if(!CLS17.on||(c!=='bekci'&&c!=='dansci'))return false;
-  const q=contact(e,s,dmg,o);if(!q||q.focusDone)return false;
-  q.focusDone=true;return mark(e,c,q.step,o.fx,o.fz);
+  const c=P?.cls;if(!CLS17.on||(c!=='bekci'&&c!=='dansci'&&c!=='rahibe'))return false;
+  const q=contact(e,s,dmg,o);if(!q||q.focusDone||(c==='rahibe'&&!q.motif))return false;
+  q.focusDone=true;return mark(e,c,q.step,o.fx,o.fz,q.motif);
  };
  ON.add('hit',(e,s,dmg,crit,o)=>{
   const q=contact(e,s,dmg,o);if(!q)return;
   casts.delete(s);
   if(!CLS17.on)return;
   if(q.step===2&&q.cls!=='sovalye')snd17(q.cls+'_fin',.8);
-  if(!q.focusDone)mark(e,q.cls,q.step,o.fx,o.fz);
+  if(!q.focusDone)mark(e,q.cls,q.step,o.fx,o.fz,q.motif);
  },-2,'imza216');
 }
