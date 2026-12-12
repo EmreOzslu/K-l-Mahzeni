@@ -13,13 +13,13 @@
         "assets/hero/kizildis.glb"
       ]
     },
-    "FAB-CADI-FIRTINA-0848": {
+    "FAB-RAHIP-OLUM-0852": {
       "agent": "gpt-6.3-astra",
-      "id": "fab-cadi-firtina-0848",
-      "branch": "dot/ultra-cadi-firtina-0848",
-      "base": "c5cbeb1242d04dc81bdddfd55219773d73f5d6d5",
+      "id": "fab-rahip-olum-0852",
+      "branch": "dot/ultra-rahip-olum-0852",
+      "base": "c548264923b8a9926ee628fd912af106056f641f",
       "paths": [
-        "src/js/x/202_firtina_degnegi.js"
+        "src/js/x/203_olum_tirpani.js"
       ]
     }
   }
