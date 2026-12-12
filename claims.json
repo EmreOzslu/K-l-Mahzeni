@@ -1,25 +1,4 @@
 {
   "version": 1,
-  "claims": {
-    "KM20-BATCH-20261212": {
-      "agent": "gpt-6.3-astra",
-      "id": "km20-batch-20261212",
-      "branch": "dot/km20-batch-20261212",
-      "base": "bf13dfb496b68304070f2ea9939a0f2b97b1c112",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "src/js/x/208_km20_silah_a.js",
-        "src/js/x/209_km20_silah_b.js",
-        "tools/blender/km20_sovalye.py",
-        "tools/blender/km20_bekci.py",
-        "tools/blender/km20_avci.py",
-        "tools/blender/km20_arbalet.py",
-        "tools/blender/km20_rahibe.py",
-        "tools/blender/km20_dansci.py",
-        "tools/blender/km20_cadi.py",
-        "tools/blender/km20_rahip.py"
-      ]
-    }
-  }
+  "claims": {}
 }
