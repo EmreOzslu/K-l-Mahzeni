@@ -1,17 +1,4 @@
 {
   "version": 1,
-  "claims": {
-    "KM-CITY-FOCUS": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-city-focus",
-      "branch": "dot/km-city-focus",
-      "base": "4ab8db0e017c7058c58fd60eb03caaef7ec75c82",
-      "paths": [
-        "src/js/dunya/99y_nav11.js",
-        "src/js/dunya/06_world.js",
-        "src/js/paket/13_content.js",
-        "src/js/x/221_mahzen_odagi.js"
-      ]
-    }
-  }
+  "claims": {}
 }
