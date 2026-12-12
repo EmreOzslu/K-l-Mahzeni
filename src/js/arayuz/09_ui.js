@@ -60,21 +60,38 @@ function previewStats09(it,slot,snapshot){
  try{P.eq[slot]=it;calcStats();return snapshot();}
  finally{if(had)P.eq[slot]=old;else delete P.eq[slot];try{calcStats();}finally{NORIG=prev;P.hp=hp;P.mp=mp;P.es=es;}}
 }
+const SNNEN09={maxHp:'Life',maxEs:'Energy shield',maxMp:'Mana',armor:'Armor',eva:'Evasion',atk:'Attack power',spell:'Spell power',fire:'Fire res.',cold:'Cold res.',light:'Lightning res.',move:'Speed'};
+function ringLabel09(slot){return T16('Yüzük ','Ring ')+(slot==='ring1'?1:2);}
 function compareHTML(it,slot){
- const a=statSnap(),b=previewStats09(it,slot,statSnap),rows=[];
+ const a=statSnap(),b=previewStats09(it,slot,statSnap),rows=[],labels=T16(SNN,SNNEN09);
+ /* İki düğme aynı yüzüğü farklı parçalarla değiştirir. Her sütunda yalnız o yuvanın net farkı. */
+ if(it.slot==='ring'){
+  const other=(P.eq.ring1||P.eq.ring2)?previewStats09(it,slot==='ring1'?'ring2':'ring1',statSnap):b;
+  const slots=slot==='ring1'?[b,other]:[other,b];
+  for(const k in a){
+   const ds=slots.map(s=>s[k]-a[k]);
+   if(!ds.some(d=>Number.isFinite(d)&&Math.abs(d)>=.05))continue;
+   const cells=ds.map((d,i)=>{
+    if(!Number.isFinite(d)||Math.abs(d)<.05)return '<td>–</td>';
+    const digits=k==='move'||Math.abs(d)<.1?2:Math.abs(d)<1?1:0;
+    return `<td class="${d>0?'up':'dn2'}" title="${+Number(a[k]).toFixed(digits)} → ${+Number(slots[i][k]).toFixed(digits)}">${d>0?'+':''}${+d.toFixed(digits)}</td>`;
+   });
+   rows.push(`<tr><th scope="row">${labels[k]}</th>${cells.join('')}</tr>`);
+  }
+  return rows.length?`<div class="cmpStats"><table class="ringDiff09"><thead><tr><th scope="col">${T16('Değişim','Change')}</th><th scope="col">${ringLabel09('ring1')}</th><th scope="col">${ringLabel09('ring2')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'';
+ }
  for(const k in a){
   const d=b[k]-a[k];if(!Number.isFinite(d)||Math.abs(d)<.05)continue;
   const digits=k==='move'?2:Math.abs(d)<.1?2:Math.abs(d)<1?1:0;
   const pct=['atk','spell'].includes(k)&&a[k]?` (${d>0?'+':''}${+(d/a[k]*100).toFixed(1)}%)`:'';
-  rows.push(`<div><span>${SNN[k]}</span><span>${+Number(a[k]).toFixed(digits)} → ${+Number(b[k]).toFixed(digits)}</span><b class="${d>0?'up':'dn2'}">${d>0?'+':''}${+d.toFixed(digits)}${pct}</b></div>`);
+  rows.push(`<div><span>${labels[k]}</span><span>${+Number(a[k]).toFixed(digits)} → ${+Number(b[k]).toFixed(digits)}</span><b class="${d>0?'up':'dn2'}">${d>0?'+':''}${+d.toFixed(digits)}${pct}</b></div>`);
  }
- const ring=it.slot==='ring'?`<span>${slot==='ring1'?'Yüzük 1':'Yüzük 2'}</span>`:'';
- return rows.length?`<div class="cmpStats"><header><span>Kuşanırsan</span>${ring}</header>${rows.join('')}</div>`:'';
+ return rows.length?`<div class="cmpStats"><header><span>Kuşanırsan</span></header>${rows.join('')}</div>`:'';
 }
 function craftRow(it){const ks=Object.keys(CRAFT).filter(k=>(P.cur[k]||0)>0&&CRAFT[k].ok(it));if(!ks.length)return'';return `<div class="craft">${ks.map(k=>`<button class="btn sm" data-cr="${k}" title="${esc(CURR[k].d)}">${CURR[k].s} (${P.cur[k]})</button>`).join('')}</div>`;}
 function tipFull(S){const it=S.it;let h=tipHTML(it),acts='';
  if(S.src==='inv'){
-  if(it.kind==='gear'&&!it.unid&&(!it.cls||it.cls===P.cls)){if(it.slot==='ring')acts+=`<button class="btn pri sm" data-act="eq:ring1">Yüzük 1</button><button class="btn pri sm" data-act="eq:ring2">Yüzük 2</button>`;else acts+=`<button class="btn pri sm" data-act="eq:${it.slot}">Kuşan</button>`;}
+  if(it.kind==='gear'&&!it.unid&&(!it.cls||it.cls===P.cls)){if(it.slot==='ring')acts+=`<button class="btn pri sm" data-act="eq:ring1">${ringLabel09('ring1')}</button><button class="btn pri sm" data-act="eq:ring2">${ringLabel09('ring2')}</button>`;else acts+=`<button class="btn pri sm" data-act="eq:${it.slot}">Kuşan</button>`;}
   if(it.kind==='charm')acts+=`<button class="btn pri sm" data-act="charm">Tak</button>`;
   if(Z&&Z.kind==='town'&&STASH_MAX>P.stash.length&&PANEL==='npc')acts+=`<button class="btn sm" data-act="stash">Sandığa</button>`;
   acts+=`<button class="btn sm" data-act="sell">Sat (${itemValue(it)})</button>`;}
@@ -102,15 +119,18 @@ function bindPanel(){const B=$('#pBody');
     const tip=$('#tip');if(tip&&tip.getBoundingClientRect().top>body.getBoundingClientRect().bottom-100)tip.scrollIntoView({block:'start'});},400);}
   setTimeout(()=>{const nb=$(`[data-i="${b.dataset.i}"]`);if(nb)nb._t=now;},0);};
   b.oncontextmenu=e=>{e.preventDefault();const x=it();if(x)quickAct(x);};
-  b.onpointerenter=e=>{if(e.pointerType!=='mouse')return;const x=it();if(!x)return;x.nw=0;b.classList.remove('nw');const t=$('#tip');if(t){t.innerHTML=tipFull({src:'inv',it:x});t.style.setProperty('--rc',itemCol(x));}};
-  b.onpointerleave=e=>{if(e.pointerType!=='mouse')return;const t=$('#tip');if(t&&SEL){t.innerHTML=tipFull(SEL);t.style.setProperty('--rc',itemCol(SEL.it));}else if(t)t.innerHTML='<div class="tip0">Bir eşyaya dokun<br><small>Çift tık / sağ tık: kuşan · Shift+tık: sat</small></div>';};
+  b.onpointerenter=e=>{if(e.pointerType!=='mouse')return;const x=it();if(!x)return;x.nw=0;b.classList.remove('nw');const t=$('#tip');if(t&&(!SEL||SEL.it!==x)){t.innerHTML=tipFull({src:'inv',it:x});t.querySelectorAll('button').forEach(btn=>btn.inert=true);t.style.setProperty('--rc',itemCol(x));}};
+  b.onpointerleave=e=>{if(e.pointerType!=='mouse'||(SEL&&SEL.it===it()))return;const t=$('#tip');if(t&&SEL){t.innerHTML=tipFull(SEL);t.style.setProperty('--rc',itemCol(SEL.it));}else if(t)t.innerHTML='<div class="tip0">Bir eşyaya dokun<br><small>Çift tık / sağ tık: kuşan · Shift+tık: sat</small></div>';};
   b.addEventListener('click',e=>{if(e.shiftKey){const x=it();if(x&&!x.lock){P.gold+=itemValue(x);P.inv.splice(P.inv.indexOf(x),1);SEL=null;sfx('gold');renderPanel();}}},true);});
  B.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{SEL={src:'eq',it:P.eq[b.dataset.eq],slot:b.dataset.eq};renderPanel();});
  B.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{SEL={src:'ch',it:P.charms[+b.dataset.ch],idx:+b.dataset.ch};renderPanel();});
  B.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{SEL={src:'stash',it:P.stash[+b.dataset.st]};renderPanel();});
- B.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>itemAction(b.dataset.act));
+ /* Çanta kartı fare/kumanda gezintisinde yeniden yazılır; olay sabit kapsayıcıda kalmalı. */
+ const tip=B.querySelector('#tip');
+ const apply=b=>{if(!b||b.inert||!SEL)return;if(b.dataset.act)itemAction(b.dataset.act);else if(applyCurrency(b.dataset.cr,SEL.it)){calcStats();renderPanel();}};
+ if(tip)tip.onclick=e=>apply(e.target.closest('[data-act],[data-cr]'));
+ B.querySelectorAll('[data-act],[data-cr]').forEach(b=>{if(!tip||!tip.contains(b))b.onclick=()=>apply(b);});
  B.querySelectorAll('[data-itab]').forEach(b=>b.onclick=()=>{ITAB=b.dataset.itab;renderPanel();});
- B.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{if(SEL&&applyCurrency(b.dataset.cr,SEL.it)){calcStats();renderPanel();}});
  B.querySelectorAll('[data-bulk]').forEach(b=>b.onclick=()=>{const k=b.dataset.bulk;
   if(k==='smart'){smartEquip();return;}if(k==='junk'){sellJunk();return;}
   if(k==='id'){let n=0;for(const it of P.inv)if(it.unid&&P.cur.wis>0){P.cur.wis--;it.unid=false;n++;if(it.rar===4)sfx('unique');}msg(n?n+' eşya tanımlandı':'Tanımlanacak eşya ya da parşömen yok');}

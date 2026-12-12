@@ -39,3 +39,12 @@ html body.mob #panel #pBody .cmpStats{font-size:calc(13px / var(--pz,1));letter-
 html body.mob #panel #pBody .cmpStats>div>span:nth-child(2){white-space:nowrap}
 html body.mob #panel #pBody .bt5 button.tab{font-size:calc(12px / var(--pz,1))!important;letter-spacing:0}
 html body.mob #panel #pBody .inv5 .tip{line-height:1.45}
+/* Yüzükte iki ayrı değişim hedefi: işaretli net farklar, sabit sütunlar. */
+#panel .ringDiff09{width:100%;table-layout:fixed;border-collapse:collapse;color:#d9cab1;font-family:var(--fb76);letter-spacing:normal;text-transform:none}
+#panel .ringDiff09 :is(th,td){padding:4px;text-align:right;font-weight:700;overflow-wrap:anywhere}
+#panel .ringDiff09 th:first-child{width:40%;text-align:left}
+#panel .ringDiff09 thead{background:#352a1e;color:#ecd1a6;border-bottom:1px solid #685131}
+#panel .ringDiff09 thead th{padding:4px 2px;font-size:.9em}
+#panel .ringDiff09 tbody th{color:#e1d6c5;font-weight:400}
+#panel .ringDiff09 tbody tr:nth-child(even){background:#ffffff08}
+#panel .ringDiff09 td{border-left:1px solid #3d3731}

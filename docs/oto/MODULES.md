@@ -33,7 +33,7 @@
 | `07f_ilah.js` | Level 100 → İlah I–IX | 3 |
 | `07g_mythic.js` | MİTİK EŞYALAR (rar 5) | 5 |
 | `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 16 |
-| `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 48 |
+| `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 50 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 15 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
@@ -50,7 +50,7 @@
 |---|---|---:|
 | `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 38 |
 | `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 16 |
-| `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 39 |
+| `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 40 |
 | `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 31 |
 | `17_gfx.js` | GRAFİK 5 + MEKANİK 5 | 14 |
 | `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 47 |
