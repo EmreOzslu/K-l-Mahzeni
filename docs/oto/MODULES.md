@@ -442,3 +442,5 @@
 | `x/259_temas.js` | Animasyon saati ayrı tutulur. Hasar, yapay zekâ ve bekleme süreleri ilerler. | 2 |
 | `x/260_efor_sesi.js` | 260 · Özgün, kısa itiş nefesleri. Karakter gövdesine uygun ses; | 3 |
 | `x/261_dogal_postur.js` | 261 · Ağırlık taşıyan kol da yürür. Kök, kemik uzunluğu, oyun saati | 8 |
+| `x/262_beceri_poz_baglari.js` | 262 · Ayrı sağ/sol el ve gövde pozları asıl becerilere bağlanır. | 10 |
+| `x/263_menzilli_beceri_pozlari.js` | 263 · Dört sınıfın ikincil becerileri. Yalnız yüklenirken poz verisi kurar. | 9 |

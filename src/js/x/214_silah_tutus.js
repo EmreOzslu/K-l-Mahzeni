@@ -140,7 +140,8 @@ let basicGrip267=()=>{};
   const d=tips[w.kor182?.kit?.base],s=w.string214||(d&&string214(w,d));
   const legacy=!s&&BW79.rig===r&&BW79.b?.parent===w&&BW79.arrow?.visible;
   if(!s&&!legacy)return;
-  const act=P.act&&P.actDur>0&&(shootAct10(P.act)||P.actSk?.a==='proj');
+  const tagged=SKILLPOSE279.release(P.cls,P.actSk);
+  const act=P.act&&P.actDur>0&&(tagged??(shootAct10(P.act)||P.actSk?.a==='proj'));
   const t=act?clamp(P.actT/P.actDur,0,1):0,fire=legacy?.60:act?impact180(P):.27;
   const grab=clamp(t/Math.max(.04,fire*.62),0,1);
   const hold=smooth(grab)*(1-smooth(clamp((t-fire)/.13,0,1)));
@@ -247,7 +248,7 @@ let basicGrip267=()=>{};
   if(!spear&&!cross&&!heavy||W.parent!==r.handR)return result;
   const t=P.act&&P.actDur>0?clamp(P.actT/P.actDur,0,1):0;
   // Atış sonrası kurma ve fırlatma sırasında serbest elin özgün hareketi geri gelir.
-  const release=cross&&t>.60&&t<.95?Math.sin((t-.60)/.35*Math.PI):spear&&P.act==='sp_throw'?Math.sin(t*Math.PI):0;
+  const release=cross&&SKILLPOSE279.release(P.cls,P.actSk)!==false&&t>.60&&t<.95?Math.sin((t-.60)/.35*Math.PI):spear&&P.act==='sp_throw'?Math.sin(t*Math.PI):0;
   rigid(R);rigid(L);
   const right=V[0],left=V[1],radius=reach(R,right),span=reach(L,left);
   if(!(radius>.2&&span>.2))return result;

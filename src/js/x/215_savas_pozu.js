@@ -478,7 +478,10 @@
    if(r.m215)r.m215.bridge=null;
    const result=draw.apply(this,arguments);recover(r,dt);return result;
   }
-  if(!dt||!s||!active(r)){
+  const skill=dt&&s&&P&&r===P.rig&&!SET.nf12&&!KOR182.reduce.matches&&SKILLPOSE279.find(P.cls,P.actSk);
+  const authored=skill?.mode==='pose'&&MODE==='play'&&Z?.kind==='dungeon'&&CLS17.on&&
+   SET.motion180!==false&&!!P.act&&!P.dead&&!P.roll&&!P.leap&&!P.dashS&&!P.whirl&&!P.riding&&!P.jump&&!P.ail?.frozen&&r.chest&&r.armR&&r.armL;
+  if(!dt||!s||!active(r)&&!authored){
    if(r?.m215){r.m215.flow=0;r.m215.pending=false;r.m215.w=0;r.m215.pace=0;r.m215.bridge=null;}
    return draw.apply(this,arguments);
   }
@@ -487,11 +490,11 @@
   const speed=unit180((s.spd||0)/4.2);
   m.pace+=(speed-m.pace)*(1-Math.exp(-dt*(speed>m.pace?14:10)));
   m.start=speed-m.pace;
-  const show=spell261[c];
+  const fresh=skill,show=fresh?.mode==='pose'?fresh:spell261[c];
   if(show&&s.act&&s.act===p.act&&s.actDur>0&&p.actSk===SKILLS[show.skill]&&p.act!=='rollstrike'&&
-    (!show.weapon||r.wm10===show.weapon)&&(!r.vA||r.vA.n===show.mask||(!show.weapon&&r.vA.n==='v_balyoz'))){
+    (!show.weapon||r.wm10===show.weapon)&&(fresh===show||!r.vA||r.vA.n===show.mask||(!show.weapon&&r.vA.n==='v_balyoz'))){
    if(r.vA)r.vA=null;
-   if(m.showStamp!==p.actStamp){m.showStamp=p.actStamp;m.showContact=show.skill==='b_sacma'&&p.actContactStamp07===p.actStamp?clamp((p.actContact07-.1)/p.actDur,.04,.9):impact180(p);}
+   if(m.showStamp!==p.actStamp){m.showStamp=p.actStamp;m.showContact=fresh===show?SKILLPOSE279.contact(p,show):show.skill==='b_sacma'&&p.actContactStamp07===p.actStamp?clamp((p.actContact07-.1)/p.actDur,.04,.9):impact180(p);}
    const view=m.view,phase=unit180(s.actT/s.actDur);
    view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;view.act=show.id;
    view.actFeetT=s.actDur*remap180(phase,m.showContact,show.cue);

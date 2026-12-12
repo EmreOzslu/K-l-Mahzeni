@@ -24,7 +24,8 @@ function shootAct10(a){return a==='shoot'||a==='xfire'||/^k_[ab]_/.test(a||'');}
  /* --- yay ve arbalet: silahın yönü kola değil gövdeye (göğüs) kilitli; eller iki kemikli IK ile hedef noktaya gider (beklerken, yürürken, atarken) --- */
  else if(m==='bow'||m==='xbow'){const sw=s.spd>0?Math.sin(r.ph||0):0,a2=clamp((s.spd||0)/2.4,0,1);let L,Rt;
   if(m==='xbow'){/* dipçik sağ omuz boşluğunda, sağ el kabzada, sol el kundağın altında; atışta omuz tepmesi, sonra sol elle kurma */
-   const kick=act&&t>.3&&t<.55?Math.sin((t-.3)/.25*Math.PI):0,rl=act&&t>.6&&t<.95?Math.sin((t-.6)/.35*Math.PI):0,low=act?0:.06+a2*.04;
+   const release=act&&(!local||MODE!=='play'||SKILLPOSE279.release(P.cls,P.actSk)!==false);
+   const kick=release&&t>.3&&t<.55?Math.sin((t-.3)/.25*Math.PI):0,rl=release&&t>.6&&t<.95?Math.sin((t-.6)/.35*Math.PI):0,low=act?0:.06+a2*.04;
    Rt=[.15,.5-low+kick*.05,.16-kick*.06];L=rl>0?[.02,.34-rl*.12,.3]:[.07,.48-low+kick*.05,.44-kick*.06];r.chest.rotation.x-=kick*.14;}
   else{/* sol kol yayı ileri uzatır; atışta sağ el kirişi çene hizasına çeker, bırakışta geri teper */
    const draw=act&&shootAct10(act)?(t<.3?smooth(t/.3):t<.36?1:Math.max(0,1-(t-.36)/.2)):0,rel=act&&t>=.36&&t<.6?Math.sin((t-.36)/.24*Math.PI):0;
