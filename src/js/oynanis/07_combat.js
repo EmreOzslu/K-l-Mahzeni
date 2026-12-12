@@ -40,7 +40,7 @@ function spawnEnemy(z,t,x,y,rar,o){o=o||{};const d=o.boss?BOSS[t]:ENEMY[t];if(!d
 function spawnZone(z){if(z.kind==='town'||z.boss)return;const A=ACTS[z.act],m=z.mods||{};
  z.rooms.forEach((r,i)=>{if(i===0)return;let n=RI(3,6)+Math.floor(Math.min(z.alvl,30)/9);n=Math.min(13,Math.round(n*1.6*(1+(m.packs||0)/100)*(1+Math.min(.3,(z.ff||0)*.006))));if(r===z.exitRoom)n+=2;if(z.enemies.length>(LOW?110:150))return;
   const magic=chance(.18),aff=magic?[pick(['vamp','hiz','ates','dirc','kalkan'])]:null,mainT=pick(A.mobs);
-  for(let k=0;k<n;k++){const p=randIn(z,r);if(!p)continue;spawnEnemy(z,chance(.65)?mainT:pick(A.mobs),p.x,p.z,magic?1:0,{aff});}});
+  for(let k=0;k<n;k++){const p=randIn(z,r);if(!p)continue;spawnEnemy(z,chance(.65)?mainT:packPick266(A.mobs,mainT),p.x,p.z,magic?1:0,{aff});}});
  const nr=RI(1,2)+(m.rares||0)+(z.alvl>10?1:0);
  for(let i=0;i<nr;i++){const r=pick(z.rooms.slice(1)),p=randIn(z,r);if(!p)continue;const t=pick(A.mobs);spawnEnemy(z,t,p.x,p.z,2);for(let k=0;k<2;k++){const q=randIn(z,r);if(q)spawnEnemy(z,t,q.x,q.z,1,{aff:['hiz']});}}
  if(z.kind==='dungeon'){const er=z.exitRoom;const p=randIn(z,er,1.5)||{x:er.cx+.5,z:er.cy+.5};const big=A.mobs.filter(m=>ENEMY[m]&&(ENEMY[m].sc||1)>=1.1);const t=pick(big.length?big:A.mobs);
