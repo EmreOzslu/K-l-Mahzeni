@@ -342,7 +342,7 @@
 | `x/124_surum.js` | 124 · Yeni sürüm bildirimi (V5-19) | 1 |
 | `x/125_klip.js` | V1-03 · Hazır animasyon: tools/retarget.py klipleri (assets/anim/q_idle,q_walk,q_run.json) oyuncunun rig'ine duruma bağlı bağlanır | 6 |
 | `x/126_cila.js` | x126 · Testçi cilası (2026-12-08, testci ajanı · qa_out/deneyim/degerlendirme.md hızlı kazanımlar) | 8 |
-| `x/127_odak.js` | 127 · Girdi katmanı: diyalog / seçim / modal / panel açıkken dövüş tuşları girdiyi bırakır (body.km-odak) | 2 |
+| `x/127_odak.js` | 127 · Girdi katmanı: diyalog / seçim / modal / panel açıkken dövüş tuşları girdiyi bırakır (body.km-odak) | 1 |
 | `x/128_ilkadim.js` | V7-18 · yeni oyuncu kasabada: tek yönlendirme ("Sıradaki adım" hapı); kalabalık duyurular ilk inişe kadar susar | 1 |
 | `x/129_kisa.js` | V7-19 · panel düğmeleri: kısa etiket (≤2 kelime) + tek renk simge + ipucu (title, mobilde uzun basış). Yalnız panel çizilince çalışır, kare başına iş yok. | 5 |
 | `x/130_klipayar.js` | V1-03 · Ayarlar → Oyun: "Hazır animasyon" aç/kapa (SET.klip). 125_klip.js her karede SET.klip===false'a bakar; ek kanca gerekmez. | 1 |
@@ -354,7 +354,7 @@
 | `x/142_zarif.js` | V7-39 · Merkez-üst bildirim kuyruğu: .tst5 .ph5 .ach5 #w1title aynı anda en çok 1; bekleyen ≤3, aynı anahtar birleşir, taşarsa en az önemli düşer. Kare başına iş yok (yalnız setTimeout). | 1 |
 | `x/144_npcyaw.js` | V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. | 0 |
 | `x/145_sehir.js` | x145 · Şehir Dengesi, Asker Kafesçi Devriyesi, NPC Çakışma Engeli & FPS Optimizasyonu | 13 |
-| `x/146_kuyu.js` | x146 · Sağ Kenar İkon Etkileşim Düğmesi (#ctx) & Mahzen Savaş-Kesmez İnce Paneller | 10 |
+| `x/146_kuyu.js` | x146 · Sağ Kenar İkon Etkileşim Düğmesi (#ctx) & Mahzen Savaş-Kesmez İnce Paneller | 11 |
 | `x/149_npccol.js` | x149 · Kasabada içinden geçme yok (Emre 2026-12-10): (1) oyuncu kasaba NPC'lerinin içinden geçmez (yumuşak itme); | 13 |
 | `x/150_karakter.js` | x150 · V7-12 karakter yaratma: tek sabit kamera (tam boy, hafif 3/4), serbest alana göre ortalanır; ekran kapanınca önizleme rig'i serbest | 2 |
 | `x/151_kuyu2.js` | x151 · Kuyu 2 · derinlik yanılsaması, kuyunun saati, karşı ağırlık + zincir, iniş töreni | 13 |

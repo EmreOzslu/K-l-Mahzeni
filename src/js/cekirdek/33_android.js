@@ -1,6 +1,6 @@
 /* ================= ANDROID KABUĞU KÖPRÜSÜ ================= */
 const IS_APK=/KulMahzeniAndroid/.test(navigator.userAgent);
-window.KMBack=function(){try{if(typeof SAR!=='undefined'&&SAR){SAR=null;radial();return true;}const ov=padOverlay();if(ov){padBack();return true;}if(PANEL){closePanel();return true;}if(typeof DLG!=='undefined'&&DLG.on){dlgNext();return true;}}catch(e){}return false;};
+window.KMBack=function(){try{if(typeof SAR!=='undefined'&&SAR){SAR=null;radial();return true;}const ov=padOverlay();if(ov){padBack();return true;}if(PANEL){closePanel();return true;}if(typeof DLG!=='undefined'&&DLG.on){skip131();return true;}}catch(e){}return false;};
 window.KMPause=function(){try{if(P&&MODE==='play')save();}catch(e){}try{if(AU&&AU.ctx&&AU.ctx.state==='running')AU.ctx.suspend();}catch(e){}};
 window.KMResume=function(){try{if(AU&&AU.ctx&&AU.ctx.state!=='running'){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}}catch(e){}};
 if(IS_APK){document.documentElement.classList.add('apk');

@@ -44,7 +44,7 @@ function updatePad(dt){const g=padGet();if(!g){if(PAD.active){PAD.active=false;I
  if(down(2)&&$('#upq').classList.contains('on')&&!INP.hold[1]){}
  INP.pad=(lx||ly)?{x:lx,y:ly}:null;
  if(rx||ry){INP.mouse=true;INP.mAim=true;INP.padAim=true;INP.mw.x=P.x+rx*6;INP.mw.z=P.z+ry*6;P.face=Math.atan2(rx,ry);}else if(INP.padAim){INP.padAim=false;INP.mAim=false;}
- if(typeof DLG!=='undefined'&&DLG.on&&down(0)){dlgNext();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
+ if(typeof DLG!=='undefined'&&DLG.on&&!dlgPassive146()&&down(0)){dlgNext();PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
  const near=nearestInter();
  if(down(0)&&near){near.act();PAD.cross=false;}else if(down(0))PAD.cross=true;if(!B(0))PAD.cross=false;
  INP.hold[0]=PAD.cross;INP.hold[1]=B(2);INP.hold[2]=B(3);INP.hold[3]=B(5);INP.hold[4]=B(7);

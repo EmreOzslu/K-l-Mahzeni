@@ -72,7 +72,7 @@ function split149(s,M){s=String(s||'').replace(/\s+/g,' ').trim();if(s.length<=M
  const cut=t=>{const r=[];while(t.length>M){let c=-1,re=/[;:,—–]\s/g,m;while((m=re.exec(t))&&m.index<M)c=m.index+m[0].length;if(c<M*.4){c=t.lastIndexOf(' ',M);if(c<1)c=M;}r.push(t.slice(0,c).trim());t=t.slice(c).trim();}if(t)r.push(t);return r;};
  for(const x0 of sen){const x=x0.trim();if(!x)continue;if((cur?cur.length+1:0)+x.length<=M){cur=cur?cur+' '+x:x;continue;}if(cur)out.push(cur);cur='';
   if(x.length<=M)cur=x;else{const r=cut(x);cur=r.pop();out.push(...r);}}if(cur)out.push(cur);return out;}
-{const _say=say;say=function(name,lines,col){const M=document.body.classList.contains('mob')?80:120,L=[];for(const l of(lines||[]))for(const p of split149(l,M))L.push(p);return _say.call(this,name,L,col);};}
+{const _say=say;say=function(name,lines,col,vk){if(vk||dlgPassive146())return _say.apply(this,arguments);const M=document.body.classList.contains('mob')?80:120,L=[];for(const l of(lines||[]))for(const p of split149(l,M))L.push(p);return _say.call(this,name,L,col);};}
 /* mahzende diyalog süresi 2,6 sn'ye kesiliyordu: parça kısa olsa da okunacak kadar kalsın */
 {const _dn=dlgNext;dlgNext=function(){const r=_dn.apply(this,arguments);try{if(DLG.on){const p=document.querySelector('#dlg p');const n=p?p.textContent.length:0;DLG.t=Math.max(DLG.t,1.6+n*.05);}}catch(e){}return r;};}
 /* Emre 2026-12-10: portal ışınlanması belli olmuyordu. Döküm sırasında yükselen ışık sütunu + sarmal kıvılcım + nabız halkası ve

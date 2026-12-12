@@ -185,16 +185,17 @@ if(typeof doorAsk18==='function'){
  };
 }
 
-/* Mahzende diyalog (#dlg) ince, tıklama geçirgen üst şerit ve kısa süreli olur */
+/* Mahzen replikleri bilgi şerididir; giriş/menü veya girdi kilidi değildir. */
+function dlgPassive146(){return !!(Z&&Z.kind==='dungeon');}
 if(typeof dlgNext==='function'){
  const _dn146=dlgNext;
  dlgNext=function(){
   const r=_dn146.apply(this,arguments);
   try{
    const el=document.getElementById('dlg');
-   const dun=typeof inDungeon==='function'&&inDungeon();
+   const dun=dlgPassive146();
    if(el)el.classList.toggle('thin146',!!dun);
-   if(dun&&typeof DLG!=='undefined'&&DLG.on){DLG.t=Math.min(DLG.t,2.6);}
+   if(el?.classList.contains('on')){el.scrollTop=0;const p=el.querySelector('p');if(p)p.scrollTop=0;}
   }catch(e){}
   return r;
  };
@@ -229,8 +230,9 @@ if(typeof switchZone==='function'){
     if(el)el.classList.add('thin146');
    }else{
     if(el){el.classList.remove('thin146','on');}
-    if(typeof DLG!=='undefined'){DLG.q.length=0;DLG.on=false;}
+    if(typeof DLG!=='undefined'&&DLG.on)skip131(true);
    }
+   odak127();
   }catch(e){}
   return r;
  };

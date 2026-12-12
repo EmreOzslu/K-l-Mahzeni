@@ -1,11 +1,22 @@
 /* ================= MOBİL RAHATLIK: sade HUD + otomatik kuşanma + 20 parçalı savaş otomasyonu (sadece mobil) ================= */
 const MOB9=()=>document.body.classList.contains('mob');
-/* ---- A) HUD: can/mana küreleri sol kenara, alt bar/flask/çanta kalkar; çanta harita sütununa ---- */
-function mobHud9(){try{const on=MOB9()&&HMODE==='mob';document.body.classList.toggle('mh9',on);if(!on)return;
- let c=$('#orb9');if(!c){c=document.createElement('div');c.id='orb9';$('#hud').appendChild(c);}
- for(const id of['oH','oM']){const o=$('#'+id);if(o&&o.parentNode!==c)c.appendChild(o);}
- const vh=innerHeight,sz=Math.max(52,Math.min(76,vh*.15))*.8,k=sz/176;c.style.transform=`scale(${k})`;c.style.height=(176*2+30)+'px';const pl=$('#plate');const pb=pl?pl.getBoundingClientRect().bottom:60;c.style.top=Math.round(Math.max(56,pb+8)+vh*.08)+'px';c.style.bottom='auto';document.documentElement.style.setProperty('--xt9',Math.round(Math.max(56,pb+8))+'px');
- const oH=$('#oH'),oM=$('#oM');if(oH)oH.style.cssText='left:0;top:0;width:176px;height:176px';if(oM)oM.style.cssText='left:0;top:206px;width:176px;height:176px';
+/* ---- A) Mobil yardımcı kontroller: can ve kaynak yalnız alttaki HUD'da ---- */
+function mobHud9(){try{const on=MOB9()&&HMODE==='mob';document.body.classList.toggle('mh9',on);
+ // Eski sol küre grubu bir önceki düzen açıkken kalmışsa, masaüstü kürelerini
+ // kendi özgün yuvalarına döndür. Mobil alt çubuk ayrı ve tek göstergedir.
+ const legacy=$('#orb9');
+ if(legacy){
+  for(const [o,target] of [['#oH','#hL'],['#oM','#hR']]){
+   const orb=$(o),parent=$(target);if(orb?.parentNode!==legacy||!parent)continue;
+   orb.style.removeProperty('left');orb.style.removeProperty('top');
+   orb.style.removeProperty('width');orb.style.removeProperty('height');
+   parent.prepend(orb);
+  }
+  legacy.remove();
+ }
+ if(!on)return;
+ const plate=$('#plate'),bottom=plate?plate.getBoundingClientRect().bottom:60;
+ document.documentElement.style.setProperty('--xt9',Math.round(Math.max(56,bottom+8))+'px');
  let b=$('#bInv9');if(!b){b=document.createElement('button');b.className='dia';b.id='bInv9';b.setAttribute('aria-label','Çanta');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 13H4L5 8zm2 0h4V6a2 2 0 0 0-4 0z" fill="currentColor"/></svg>';b.style.cssText='left:-30px;top:55px';b.onclick=()=>togglePanel('inv');$('#mmw').appendChild(b);}
  let a=$('#bAuto9');if(!a){a=document.createElement('button');a.className='dia';a.id='bAuto9';a.setAttribute('aria-label','Otomasyon');a.innerHTML='<b>OTO</b>';a.style.cssText='left:-30px;top:100px';a.onclick=()=>{SET.auto9=!SET.auto9;saveSet();au9Chip();llPush(!SET.auto9?'∥ Savaş otomasyonu kapalı':'▶ Savaş otomasyonu açık');};$('#mmw').appendChild(a);}
  au9Chip();const xp=$('#xpb');if(xp)xp.style.cssText=`position:fixed;left:30vw;width:34vw;bottom:calc(var(--sb) + 3px);top:auto;right:auto`;

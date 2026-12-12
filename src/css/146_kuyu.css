@@ -180,70 +180,90 @@ body.dun60 #w1title p{
   opacity:.85!important;
 }
 
-/* Diyalog kutusu mahzende ince, üst kenarda, tıklama geçirgen tek satır alt yazı şeridine dönüşür */
-body.dun60 #dlg,
-#dlg.thin146{
+/* Mahzen repliği: kırpılmayan metin; yalnız metin alanı ve kapatma dokunulabilir. */
+html body.dun60 #dlg.thin146{
+  position:fixed!important;
   pointer-events:none!important;
-  top:calc(var(--st, 0px) + 42px)!important;
+  top:calc(var(--t-st, var(--st,0px)) + 42px)!important;
   bottom:auto!important;
   left:50%!important;
   right:auto!important;
   transform:translateX(-50%)!important;
-  width:auto!important;
-  min-width:0!important;
-  max-width:min(86vw, 560px)!important;
+  width:min(53vw, 510px)!important;
+  min-width:min(48vw,300px)!important;
+  max-width:calc(100vw - 32px)!important;
   min-height:0!important;
-  max-height:36px!important;
-  padding:5px 12px!important;
-  border-radius:3px!important;
-  border:1px solid rgba(184,155,106,.35)!important;
-  background:rgba(16,13,11,.74)!important;
-  box-shadow:0 2px 10px rgba(0,0,0,.45)!important;
-  display:flex!important;
-  flex-wrap:nowrap!important;
-  align-items:center!important;
-  gap:8px!important;
+  max-height:min(40vh,165px)!important;
+  padding:7px 8px 7px 12px!important;
+  border-radius:5px!important;
+  border:1px solid rgba(184,155,106,.4)!important;
+  background:rgba(16,13,11,.87)!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.25)!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 44px;
+  grid-template-rows:auto minmax(0,1fr);
+  gap:2px 8px!important;
   overflow:hidden!important;
   opacity:0;
-  transition:opacity .18s ease!important;
+  z-index:35;
+  box-sizing:border-box;
 }
-body.dun60 #dlg.on,
-#dlg.thin146.on{opacity:1!important}
-body.dun60 #dlg:not(.on),
-#dlg.thin146:not(.on){display:none!important}
-body.dun60 #dlg > b,
-#dlg.thin146 > b{
-  display:inline!important;
+html body.dun60 #dlg.thin146.on{opacity:1!important}
+html body.dun60 #dlg.thin146:not(.on){display:none!important}
+html body.dun60 #dlg.thin146 > b{
+  grid-area:1 / 1;
+  display:block!important;
   width:auto!important;
-  align-self:auto!important;
   margin:0!important;
   padding:0!important;
   border:0!important;
-  font-size:11px!important;
-  line-height:1.2!important;
-  white-space:nowrap!important;
-  flex:0 0 auto!important;
+  font:650 11px/1.24 var(--ft76,inherit)!important;
+  overflow-wrap:anywhere!important;
+  white-space:normal!important;
 }
-body.dun60 #dlg > p,
-#dlg.thin146 > p{
-  font-size:11.5px!important;
-  line-height:1.25!important;
+html body.dun60 #dlg.thin146 > p{
+  grid-area:2 / 1;
+  display:block!important;
   margin:0!important;
   padding:0!important;
   max-width:none!important;
   min-height:0!important;
-  flex:1 1 auto!important;
+  max-height:min(28vh,114px)!important;
+  font:500 13px/1.42 var(--ft76,inherit)!important;
   color:#e2d8c8!important;
-  white-space:nowrap!important;
-  overflow:hidden!important;
-  text-overflow:ellipsis!important;
+  overflow:auto!important;
+  overflow-wrap:anywhere!important;
+  white-space:normal!important;
+  text-overflow:clip!important;
+  -webkit-line-clamp:unset!important;
   -webkit-mask-image:none!important;
   mask-image:none!important;
+  overscroll-behavior:contain;
+  touch-action:pan-y;
+  pointer-events:auto!important;
 }
-body.dun60 #dlg > i,
-#dlg.thin146 > i,
-body.dun60 #dlg .og131,
-#dlg.thin146 .og131{display:none!important}
+html body.dun60 #dlg.thin146 > i{display:none!important}
+html body.dun60 #dlg.thin146 .og131{
+  grid-area:1 / 2 / 3 / 3;
+  display:grid!important;
+  place-items:center;
+  height:44px;
+  margin:0!important;
+  pointer-events:none;
+}
+html body.dun60 #dlg.thin146 .d146-dlg-x{
+  width:44px; height:44px;
+  box-sizing:border-box;
+  padding:0;
+  color:#e2d8c8;
+  background:rgba(43,35,29,.72);
+  border:1px solid rgba(184,155,106,.5);
+  border-radius:4px;
+  font:600 20px/1 var(--ft76,inherit)!important;
+  pointer-events:auto!important;
+  touch-action:manipulation;
+}
+html body.dun60 #dlg.thin146 .d146-dlg-x:focus-visible{outline:2px solid #d4ba8a;outline-offset:-3px}
 
 /* Bildirim / başarı / faz / mesaj şeritleri mahzende savaşı asla kesmez */
 body.dun60 .tst5,

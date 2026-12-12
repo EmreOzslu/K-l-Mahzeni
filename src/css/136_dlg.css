@@ -32,5 +32,4 @@ body:is(.mob,.tch68) #dlg .og131 .og131s{position:sticky}
 #rcO .rcw [data-ch] small{color:#9a8f7f!important;letter-spacing:.04em;font-weight:400}
 #rcO .rcw [data-ch] b::first-letter{color:var(--brs1,#B89B6A);font-size:.85em}
 /* Atla düğmesi metnin üstüne binmesin: yatay dokunmatikte sağda düğme sütunu kadar boşluk; kayan metnin altı yumuşak solar */
-body:is(.mob,.tch68).land #dlg:has(.og131s) p{padding-right:76px}
-body:is(.mob,.tch68) #dlg p{-webkit-mask-image:linear-gradient(#000 calc(100% - 10px),transparent);mask-image:linear-gradient(#000 calc(100% - 10px),transparent)}
+body:is(.mob,.tch68).land #dlg:not(.thin146):has(.og131s) p{padding-right:76px}
