@@ -18,6 +18,8 @@ Yazı tipi:
 - Deri ayrıntı dokuları assets/tex/nc_skin_e0..e3 (renk/normal/pürüzlülük): Emre'nin sağladığı yüz atlaslarının alın bölgesinden tools/deri.py ile türetildi.
 
 ## Eşleme (tools/lisans.py)
+- `intro/class-*.webp` · Proje için özgün, yapay zekâ destekli 2D sınıf resimleri
+- `intro/sea-rain-loop.mp3` · Proje içi prosedürel yağmur ve deniz; dış örnek yok
 Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir; yeni varlık eklerken buraya satır ekle.
 - `*.glb` · Poly Haven, CC0
 - `kk/*.glb` · KayKit Dungeon Remastered (Kay Lousberg), CC0
@@ -64,3 +66,8 @@ Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir
 - `hero/*.glb` · MakeHuman/MPFB2 CC0 gövde + Blender'da üretilen zırh (tools/blender/sovalye.py, bekci.py, rahip.py, cadi.py, avci.py, arbalet.py, rahibe.py, dansci.py)
 
 Hareket Atölyesi (assets/hareket/*.json): Kafes Yemini sınıf paketinde mevcut rigler için hazırlanan proje içi prosedürel animasyon eğrileri. Mesh, ses veya yeni harici varlık içermez.
+
+### Kül Denizi: açılış
+- `intro/sea-rain-loop.mp3`: özgün prosedürel yağmur/deniz döngüsü, dışarıdan alınan ses örneği içermez.
+- Thyra'nın mevcut Türkçe replikleri oyunun önceki ElevenLabs/TVO41 kayıtlarından alınır. Yeni çağrı altyazılıdır; cihazda yerel Türkçe ses varsa cihazın ses motoru kullanılır.
+- Karakter seçimindeki Kafes Yemini resimleri, proje için yapay zekâ yardımıyla hazırlanmış 2D yorumlardır.

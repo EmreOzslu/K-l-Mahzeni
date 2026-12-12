@@ -58,7 +58,7 @@ setTimeout(btApply77,1500);{const _sz=switchZone;switchZone=function(){const r=_
 /* ---------- 5) giriş seçimi ---------- */
 function exAsk77(go){const o=document.createElement('div');o.id='ex77';o.innerHTML=`<div class="in"><h3>${T76('exq')}</h3>${[1,2,3].map(i=>`<button type="button" data-ex77="${i}"><b>${T76('ex'+i)}</b><small>${T76('ex'+i+'d')}</small></button>`).join('')}</div>`;
  document.body.appendChild(o);o.addEventListener('click',e=>{const b=e.target.closest('[data-ex77]');if(!b)return;const v=+b.dataset.ex77;try{localStorage.setItem('km_exp77',String(v));if(v>=2)localStorage.setItem('km_s1_seen','1');}catch(x){}try{sfx('ui_ok');}catch(x){}o.remove();go(v);});}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#bNew');if(!b)return;let seen=null;try{seen=localStorage.getItem('km_exp77')||localStorage.getItem('km_s1_seen');}catch(x){seen='1';}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#bNew');if(!b||typeof SHIP176!=='undefined')return;let seen=null;try{seen=localStorage.getItem('km_exp77')||localStorage.getItem('km_s1_seen');}catch(x){seen='1';}
  if(seen||EX77.pass)return;e.preventDefault();e.stopImmediatePropagation();exAsk77(()=>{EX77.pass=1;b.click();});},true);
 const EX77={pass:0};
 /* deneyimli ve eski oyuncuya prolog kendiliğinden atlanır */

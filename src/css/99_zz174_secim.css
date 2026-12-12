@@ -1,0 +1,52 @@
+/* 2D animated folio. The 3D preview remains visible until its replacement really loads. */
+.classArt174{display:none}
+body.creator-art174 #wrap{visibility:hidden}
+html body #createO.art174-on{isolation:isolate}
+html body #createO.art174-on #kafCreator173{display:none}
+html body #createO.art174-on .classArt174{
+ --art-ink:#a98b66;--art-left:304px;--art-right:352px;--art-top:42px;--art-bottom:12px;
+ position:absolute;display:block;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+ background:radial-gradient(ellipse at 48% 42%,#2c2620,#181613 58%,#100f0e 100%);
+}
+.classArt174 img{
+ position:absolute;display:block;
+ left:var(--art-left);top:var(--art-top);
+ width:max(1px,calc(100% - var(--art-left) - var(--art-right)));
+ height:max(1px,calc(100% - var(--art-top) - var(--art-bottom)));
+ object-fit:contain;object-position:center;transform-origin:50% 39%;
+ -webkit-mask-image:radial-gradient(ellipse 70% 65%,#000 40%,transparent 93%);
+ mask-image:radial-gradient(ellipse 70% 65%,#000 40%,transparent 93%);
+ animation:folioBreath174 11s ease-in-out infinite;
+}
+.classArt174::before,.classArt174::after{content:"";position:absolute;pointer-events:none;display:block}
+.classArt174::before{
+ inset:var(--art-top) var(--art-right) var(--art-bottom) var(--art-left);
+ background:radial-gradient(ellipse at center,color-mix(in srgb,var(--art-ink) 22%,transparent),transparent 67%);
+ animation:folioGlow174 11s ease-in-out infinite;
+}
+.classArt174::after{
+ inset:var(--art-top) var(--art-right) var(--art-bottom) var(--art-left);
+ background:
+ radial-gradient(circle at 27% 72%,var(--art-ink) 0 1px,transparent 2px),
+ radial-gradient(circle at 34% 58%,var(--art-ink) 0 1px,transparent 2px),
+ radial-gradient(circle at 63% 66%,var(--art-ink) 0 1.25px,transparent 2.5px),
+ radial-gradient(circle at 71% 50%,var(--art-ink) 0 1px,transparent 2px),
+ radial-gradient(circle at 42% 77%,#c1a488 0 1px,transparent 2px),
+ radial-gradient(circle at 83% 62%,#c1a488 0 1px,transparent 2px);
+ animation:folioAsh174 7s linear infinite;
+}
+@keyframes folioBreath174{0%,100%{transform:scale(1)}50%{transform:scale(1.026) translateY(-.9%)}}
+@keyframes folioGlow174{0%,100%{opacity:.56}50%{opacity:1}}
+@keyframes folioAsh174{0%{opacity:0;transform:translateY(3%)}26%,65%{opacity:.48}100%{opacity:0;transform:translateY(-8%)}}
+@media (max-width:760px) and (orientation:portrait){
+ html body #createO.art174-on .classArt174{--art-left:0px;--art-right:0px;--art-top:30px;--art-bottom:calc(min(46svh,400px) + 90px)}
+ .classArt174 img{object-fit:cover;object-position:50% 29%}
+}
+@media (max-height:500px) and (orientation:landscape),(max-width:760px) and (orientation:landscape){
+ html body #createO.art174-on .classArt174{--art-left:218px;--art-right:calc(min(310px,42vw) + 8px);--art-top:6px;--art-bottom:8px}
+ .classArt174 img{object-fit:cover;object-position:50% 25%}
+}
+@media (prefers-reduced-motion:reduce){
+ .classArt174 img,.classArt174::before{animation:none}
+ .classArt174::after{display:none}
+}
