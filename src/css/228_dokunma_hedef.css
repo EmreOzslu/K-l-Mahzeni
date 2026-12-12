@@ -1,0 +1,29 @@
+/* 228 · Yatay dokunmada daha rahat eylem: görünmez hedef yayı, mevcut simge ve olaylar. */
+@media (orientation:landscape) and (any-pointer:coarse){
+ /* 146'nın daha küçük sağ ikonuyla çakışmamak için genişleme en çok 4px sağa.
+    Taklanın beceri yayına uzak sol tarafı daha çok pay alır. */
+ html body.hud-mob #hud #slots :is(#sR,#s0):not(:disabled):not(.empty)::before,
+ html body.hud-mob #hud #ctx:not(:disabled)::before{
+  content:"";
+  display:block!important;
+  position:absolute;
+  inset:var(--tap228,-4px);
+  transform:none!important;
+  background:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:inherit;
+  pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+ }
+ html body.hud-mob #hud #slots #sR{--tap228:-4px -3px -6px -7px}
+ html body.hud-mob #hud #slots #s0{--tap228:-4px -6px -5px -3px}
+ /* Sağ kenarda 146'nın 8px ayırma tamponunun yarısı kullanılır. */
+ html body.hud-mob #hud #ctx{--tap228:-4px}
+ /* Alçak ekranlarda bağlam eylemi Takla'nın üstüne yerleşir: aradaki
+    dikey boşluk aynı kalır. Görünmez alan yalnızca yana ve dışa açılır. */
+ @media (max-height:330px){
+  html body.hud-mob #hud #slots #sR{--tap228:0 -3px -6px -7px}
+  html body.hud-mob #hud #ctx{--tap228:-4px -4px 0}
+ }
+}
