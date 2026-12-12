@@ -10,18 +10,6 @@
         "src/js/x/182_yedinci_kor.js",
         "src/js/x/187_kiyamet_arbaleti.js"
       ]
-    },
-    "FAB-AVCI-KOZ-0656": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-avci-koz-0656",
-      "branch": "dot/ultra-avci-koz-0656",
-      "base": "f492f9b1798e12cbd088bc8bc1860ae7fe805a04",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/kor_izi.py",
-        "assets/hero/korizi.glb"
-      ]
     }
   }
 }
