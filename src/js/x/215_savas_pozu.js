@@ -85,6 +85,63 @@
   const id='c17_215_'+c+'_'+w+'_'+i;if(keys.length===8)keys.cont253=true;ANIMS[id]=keys;
   return {id,cue:keys.length===8?.395:keys[1][0]+.2*(keys[2][0]-keys[1][0])};
  });
+ // Named weapons keep their own rehearsed 3-beat sequence; these are
+ // visual accents for the existing skill, not extra hits or an input shortcut.
+ const weapon255={
+  dansci:[
+   // Çırak: compact diagonal cuts, then a low cross that stays inside the guard.
+   [[1,.53,.12,.50,.18],[ -1,.49,.13,.47,.28],[1,.67,.28,.73,.41]],
+   // Kör Ayna: high feint on the outer arm, fast inner return, open shoulder finish.
+   [[-1,.70,.15,.75,.38],[1,.82,.23,.60,.64],[-1,.68,.22,.89,.51]],
+   // Tutulma: crossed preparation and two outward edges on the closing beat.
+   [[1,.60,.21,.81,.26],[-1,.62,.24,.85,.43],[1,.96,.37,1,.78]]],
+  rahibe:[
+   // Harman: short, forward jabs.
+   [[1,.19,.07,.40,.12],[1,.24,.11,.48,.21],[1,.30,.16,.56,.37]],
+   // Tırnak: angled recovery, wrist held down; the actual hit still follows the thrust.
+   [[-1,.52,.14,.71,.62],[1,.48,.20,.59,.49],[-1,.64,.25,.77,.69]],
+   // Yarık Güneş: tall preparation, then tightly aligned centreline at contact.
+   [[1,.47,.17,.83,.31],[-1,.59,.23,.80,.52],[1,.76,.28,.91,.72]]]
+ };
+ const named255=new Map();
+ function blade255(i,j,s,yaw,low,wide,hesitate){
+  const twin=j===2&&i===2,reverse=i===1&&j===0;
+  return [[0,{aR:-.38,aL:-.46}],
+   [.12,{aR:-.86,aL:-.73,chY:.22*s*yaw,chZ:-s*.052,lg:low*.37}],
+   [.265,{aR:-1.38-(twin?.10:.32)*wide,aL:-.79-(twin?.79:.15)*wide,aRz:-.51*s*wide,aLz:.45*s*wide,
+    chX:.055+hesitate*.055,chY:s*yaw*.72,chZ:-.10*s*wide,lg:low,lk:-s*.078}],
+   [.4,{aR:-1.38-(twin?.34:.11)*wide,aL:-1.05-(twin?.28:.32)*wide,aRz:.49*s*wide,aLz:-.49*s*wide,
+    chX:.14+(reverse?.04:0),chY:-s*yaw*.27,chZ:.045*s,lg:low*.71,fw:.115+low*.14,lk:s*.11}],
+   [.545,{aR:-1.20,aL:-.98,aRz:(twin?.94:.60)*s*wide,aLz:-(twin?.99:.56)*s*wide,
+    chX:.113,chY:-s*yaw*.61,chZ:.075*s,lg:low*.84,lk:s*.125,fw:.094}],
+   [.755,{aR:-.75,aL:-.73,aRz:.24*s*wide,aLz:-.21*s*wide,chY:-s*yaw*.27,lg:low*.25,fw:.035}],
+   [1,{aR:-.38,aL:-.46}]];
+ }
+ function lance255(i,j,s,yaw,low,wide,hesitate){
+  const lift=(j===1?.52:j===0?.20:.10)+i*.11,rank=i===2?1:0;
+  return [[0,{aR:-.68,aL:-.91}],
+   [.10,{aR:-.59-lift*.38,aL:-.96-lift*.28,chY:.16*s*yaw,lg:low*.32}],
+   [.245,{aR:-.52-lift,aL:-1.01-lift*.52,aRz:-.34*s*wide,aLz:.19*s*wide,chY:s*yaw*.69,chX:-.085-hesitate*.043,lg:low*.90,fw:-.03-rank*.044}],
+   [.4,{aR:-1.37-.16*wide,aL:-1.24-.11*wide,aRz:-.035*s,aLz:.033*s,chY:-.13*s*yaw,chX:.13+low*.16,lg:low*.76,fw:.13+rank*.073}],
+   [.535,{aR:-1.23-lift*.18,aL:-1.1,aRz:.17*s*wide,aLz:-.10*s*wide,chY:-s*yaw*.33,chX:.13,lg:low*.71,fw:.091+rank*.055}],
+   [.722,{aR:-.86,aL:-.91,aRz:.04*s,chY:-s*yaw*.17,chX:.064,lg:low*.4,fw:.045}],
+   [1,{aR:-.68,aL:-.91}]];
+ }
+ for(const [c,rows] of Object.entries(weapon255)){
+  // Registration is lazy: the names are declared later in the generated bundle.
+  for(let i=0;i<rows.length;i++)for(let j=0;j<3;j++){
+   const id='c17_255_'+c+'_'+i+'_'+j,fn=c==='dansci'?blade255:lance255,keys=fn(i,j,...rows[i][j]);
+   keys.cont253=true;ANIMS[id]=keys;
+  }
+ }
+ function namedVariant255(c,it,step){
+  if(c!=='dansci'&&c!=='rahibe'||it?.uid)return null;
+  const names=c==='dansci'?DANCE245:SPEAR241,name=it?.base,i=names.indexOf(name);
+  if(i<0)return null;
+  const id='c17_255_'+c+'_'+i+'_'+step;
+  if(!named255.has(id))named255.set(id,{id,cue:.4});
+  return named255.get(id);
+ }
  const clips={},names=['light_a','light_b','light_c'];
  for(const c in basic){
   const row=clips[c]=[];
@@ -257,7 +314,7 @@
    const view=m.view,phase=unit180(s.actT/s.actDur);
    const contact=yarma17(p)?CH17.contact:m.contact;
    view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;
-   const variant=alt[c]?.[r.wm10]?.[m.i];
+   const variant=namedVariant255(c,p.eq?.weapon,m.i)||alt[c]?.[r.wm10]?.[m.i];
    view.act=variant?.id||clips[c][m.i];
    view.actT=s.actDur*remap180(phase,contact,variant?.cue||accents[c]?.[m.i]||.4);
    // k_a_ adı GRIP10 çekişini açar; 91'in duvar saatine bağlı ikinci aynalamasını önle.
