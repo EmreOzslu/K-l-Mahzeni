@@ -1,38 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "KM-MATTE-CLOTH": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-matte-cloth",
-      "branch": "dot/km-matte-cloth",
-      "base": "46788c36ff5349b02e824e330319ce43c7388764",
-      "paths": [
-        "src/js/x/223_yeni_zirh.js",
-        "src/js/x/213_pelerin_akisi.js"
-      ]
-    },
-    "KM-LEVEL-NO-HITCH": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-level-no-hitch",
-      "branch": "dot/km-level-no-hitch",
-      "base": "a461ebed664e90ab7207336b4d41c6210e3d43b6",
-      "paths": [
-        "src/js/oynanis/07_combat.js",
-        "src/js/oynanis/07c_mastery.js",
-        "src/css/229_seviye_sakin.css"
-      ]
-    },
-    "KM-DAILY-NO-MODAL": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-daily-no-modal",
-      "branch": "dot/km-daily-no-modal",
-      "base": "d21341d4cd124f50f85a5735fe4ac6f8a2e58a25",
-      "paths": [
-        "src/js/arayuz/09_ui.js",
-        "src/js/paket/61_v15.js",
-        "src/css/99_zz230_bildirim.css"
-      ]
-    },
     "KM-AUDIO-LIFECYCLE": {
       "agent": "gpt-6.3-astra",
       "id": "km-audio-lifecycle",
@@ -45,7 +13,9 @@
         "src/js/cekirdek/89_perf10.js",
         "src/js/arayuz/87_portrait.js",
         "src/js/paket/92_fix10.js",
-        "src/js/paket/99zzzzzz_fix16.js"
+        "src/js/paket/99zzzzzz_fix16.js",
+        "src/js/arayuz/09_ui.js",
+        "src/js/x/176_gemi_acilis.js"
       ]
     }
   }
