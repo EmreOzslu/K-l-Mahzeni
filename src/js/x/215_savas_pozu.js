@@ -157,13 +157,69 @@
   const isBow=c==='avci',id=(isBow?'k_a_257_':'c17_257_')+c+'_'+i+'_'+j;
   const keys=(isBow?bow257:xbow257)(...profiles[i][j]);keys.cont253=true;ANIMS[id]=keys;
  }
+ // Three complete visual beats per item, built from different silhouettes
+ // (not from mirrored copies). No new collision samples or action windows.
+ const beats259={
+  // Kömür (close cuts), Kemer (bind-return), Ocak (high guard and settled finish).
+  sovalye:[[[1,.48,.11,.39],[1,.56,.13,.51],[-1,.68,.26,.46]],
+    [[-1,.71,.18,.44],[1,.48,.09,.71],[1,.84,.23,.81]],
+    [[1,.63,.48,.39],[-1,.75,.21,.65],[1,.89,.76,.38]]],
+  // Çekül (low load), Çan (descending arc), Ferman (held then broad finish).
+  bekci:[[[1,.44,.32,.35],[-1,.56,.39,.42],[1,.64,.47,.49]],
+    [[-1,.63,.55,.24],[1,.71,.33,.51],[-1,.77,.68,.55]],
+    [[1,.63,.43,.72],[-1,.81,.58,.68],[1,.95,.78,.84]]],
+  // Sürgün (one-handed focus), Çatal (split guard), Göz (wide gather then compress).
+  cadi:[[[1,.38,.22,.42],[1,.46,.17,.46],[-1,.53,.29,.57]],
+    [[-1,.57,.35,.63],[1,.63,.52,.46],[-1,.67,.59,.71]],
+    [[1,.65,.68,.57],[-1,.77,.57,.77],[1,.83,.79,.88]]],
+  // Orak (close draw), Çan (side cut), Kandil (high sweep/low recovery).
+  rahip:[[[1,.52,.32,.33],[-1,.57,.41,.47],[1,.68,.43,.55]],
+    [[-1,.64,.45,.68],[1,.72,.52,.60],[-1,.76,.64,.67]],
+    [[1,.72,.67,.45],[-1,.81,.59,.74],[1,.92,.77,.91]]]
+ };
+ function knight259(s,t,h,drive){
+  return [[0,{aR:-.53,aL:-.79}],
+   [.12,{aR:-.83-h*.28,aL:-.9,chY:s*t*.24,lg:.052+drive*.075}],
+   [.264,{aR:-1.36-h*.63,aL:-1.01,aRz:-s*.62*(1-h*.43),aLz:.128,chY:s*t*.79,chX:-.07-h*.10,lg:.07+drive*.14,lk:-s*.071}],
+   [.4,{aR:-1.12+h*.30,aL:-.91,aRz:s*.32,aLz:.10,chY:-s*t*.44,chX:.103+h*.15,lg:.09+drive*.14,fw:.075+drive*.075,lk:s*.075}],
+   [.55,{aR:-.91+h*.31,aL:-.82,aRz:s*.61,aLz:.07,chY:-s*t*.72,chX:.088+h*.14,lg:.118+drive*.103,fw:.065}],
+   [.75,{aR:-.62,aL:-.78,aRz:s*.14,chY:-s*t*.26,lg:.044}],
+   [1,{aR:-.53,aL:-.79}]];
+ }
+ function chain259(s,t,h,drive){
+  return [[0,{aR:-.51,aL:-.63}],
+   [.105,{aR:-.43-h*.41,aL:-.78,aRz:-s*.28,chY:s*t*.36,chX:.071,lg:.11+drive*.071}],
+   [.253,{aR:-.88-h*1.44,aL:-.69,aRz:-s*.81*(1-h*.47),aLz:s*.21,chY:s*t*.99,chZ:s*.08,
+    chX:-h*.19,lg:.052+drive*.16,lk:-s*.09}],
+   [.4,{aR:-1.12+h*.22,aL:-.78,aRz:s*.21,aLz:-s*.16,chY:-s*t*.32,chX:.16+h*.13,lg:.10+drive*.22,fw:.073+drive*.068}],
+   [.53,{aR:-.69+h*.31,aL:-.52,aRz:s*.79,chY:-s*t*.77,chX:.12+h*.16,chZ:-s*.094,lg:.172+drive*.14,lk:s*.098}],
+   [.765,{aR:-.51,aL:-.62,aRz:s*.29,chY:-s*t*.24,chX:.07,lg:.066+drive*.061}],[1,{aR:-.51,aL:-.63}]];
+ }
+ function wand259(s,t,h,drive){
+  return [[0,{aR:-.48,aL:-.56}],[.09,{aR:-.71-h*.13,aL:-.74-drive*.24,aRz:-s*.14,chY:s*t*.33,lg:h*.07}],
+   [.235,{aR:-.99-h*.52,aL:-.84-drive*.71,aRz:-s*(.24+drive*.31),aLz:s*(.08+h*.40),chY:s*t*.62,chX:-.078-h*.11,chZ:s*.08,lg:h*.13}],
+   [.4,{aR:-1.94+h*.20,aL:-.66-drive*.37,aRz:s*.095,aLz:-s*(.10+h*.11),chY:-s*t*.33,chX:.045+h*.105,fw:.036+drive*.035}],
+   [.55,{aR:-1.60+h*.19,aL:-.98-drive*.28,aRz:s*.33,aLz:-s*.37,chY:-s*t*.51,chX:-.021,chZ:-s*.054,lg:h*.062}],
+   [.76,{aR:-.85,aL:-.71,aRz:s*.12,chY:-s*t*.14}],[1,{aR:-.48,aL:-.56}]];
+ }
+ function reaper259(s,t,h,drive){
+  return [[0,{aR:-.54,aL:-.69}],[.119,{aR:-.71-h*.53,aL:-.88,aRz:-s*.24,chY:s*t*.36,chX:-h*.074,lg:drive*.10}],
+   [.27,{aR:-1.33-h*.69,aL:-1.09-h*.33,aRz:-s*.69*(1-h*.27),aLz:s*.29,chY:s*t*.82,chZ:-s*.062,lg:drive*.175}],
+   [.4,{aR:-1.31+h*.34,aL:-1.08+h*.20,aRz:s*.24,aLz:-s*.21,chY:-s*t*.47,chX:.123+h*.161,fw:.095+drive*.076,lg:.105+drive*.13}],
+   [.575,{aR:-.84+h*.14,aL:-.72+h*.13,aRz:s*.69,aLz:-s*.32,chY:-s*t*.77,chX:.119+h*.11,chZ:s*.08,lg:.106+drive*.142,lk:s*.09}],
+   [.79,{aR:-.59,aL:-.72,aRz:s*.18,chY:-s*t*.26,chX:.034,lg:.05}],[1,{aR:-.54,aL:-.69}]];
+ }
+ const by259={sovalye:knight259,bekci:chain259,cadi:wand259,rahip:reaper259};
+ for(const [c,rows] of Object.entries(beats259))for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+  const k=by259[c](...rows[i][j]);k.cont253=true;ANIMS['c17_259_'+c+'_'+i+'_'+j]=k;
+ }
  function namedVariant255(c,it,step){
   if(!it||it.uid)return null;
-  const names=c==='dansci'?DANCE245:c==='rahibe'?SPEAR241:c==='avci'?BOW242:c==='arbalet'?EXTRA247.arbalet:null;
+  const names=c==='dansci'?DANCE245:c==='rahibe'?SPEAR241:c==='avci'?BOW242:c==='arbalet'?EXTRA247.arbalet:c==='cadi'?STORM246:EXTRA247[c];
   if(!names)return null;
   const i=names.indexOf(it.base);
   if(i<0)return null;
-  const pre=c==='avci'?'k_a_257_':c==='arbalet'?'c17_257_':'c17_255_',cue=c==='avci'?.36:c==='arbalet'?.30:.4;
+  const pre=c==='avci'?'k_a_257_':c==='arbalet'?'c17_257_':by259[c]?'c17_259_':'c17_255_',cue=c==='avci'?.36:c==='arbalet'?.30:.4;
   const id=pre+c+'_'+i+'_'+step;
   if(!named255.has(id))named255.set(id,{id,cue});
   return named255.get(id);
