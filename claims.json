@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-AYNA-KANAT-1029": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-ayna-kanat-1029",
-      "branch": "dot/ultra-ayna-kanat-1029",
-      "base": "542f14323566f5fb81e8794fb6884c445cb534fa",
-      "paths": [
-        "src/js/x/205_ay_kanatlari.js"
-      ]
-    },
     "FAB-RAHIP-RUH-1029": {
       "agent": "gpt-6.3-astra",
       "id": "fab-rahip-ruh-1029",
@@ -20,6 +11,15 @@
         "tools/tests/kiyamet.py",
         "tools/blender/ruh_dugumu.py",
         "assets/hero/ruhdugumu.glb"
+      ]
+    },
+    "FAB-ARB-CIFTE-1035": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-arb-cifte-1035",
+      "branch": "dot/ultra-arb-cifte-1035",
+      "base": "9f97b4f11f13d69acbfd2cab2a37fbf9aeb0e018",
+      "paths": [
+        "src/js/x/206_cifte_arbalet.js"
       ]
     }
   }
