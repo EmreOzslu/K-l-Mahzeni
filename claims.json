@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-KIYAMET-0556": {
-      "agent": "gpt-6.3-astra",
-      "branch": "dot/ultra-kiyamet-0556",
-      "paths": [
-        "tools/blender/kiyamet.py",
-        "assets/hero/kiyamet.glb",
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py"
-      ],
-      "id": "fab-kiyamet-0556",
-      "base": "7762a3f412a6578a8f010af307c59b797c4fa244"
-    },
     "FAB-MEZAR-YER-0556": {
       "agent": "gpt-6.3-astra",
       "branch": "dot/ultra-mezar-yer-0556",
@@ -22,6 +10,21 @@
       ],
       "id": "fab-mezar-yer-0556",
       "base": "d4ced2b28d0612207cd8156baa2711da3de3b199"
+    },
+    "FAB-PUL-EJDER-0556": {
+      "agent": "gpt-6.3-astra",
+      "branch": "dot/ultra-pul-ejder-0556",
+      "paths": [
+        "tools/blender/kiyamet.py",
+        "tools/blender/ocak.py",
+        "tools/blender/pul_ejder.py",
+        "tools/tests/kiyamet.py",
+        "src/js/x/183_kiyamet.js",
+        "assets/hero/pul.glb",
+        "assets/hero/ejder.glb"
+      ],
+      "id": "fab-pul-ejder-0556",
+      "base": "abd98f7677598384178389b7b210ff95b476203c"
     }
   }
 }
