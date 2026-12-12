@@ -7,6 +7,13 @@ const BOW242=['Yel Sürgünü','Ayaz Dişi','Kırık Ayın Yayı'];
 const CHAIN243={armor:'Çan Dökümcüsünün Göğüslüğü',helm:'Çan Dökümcüsünün Miğferi'};
 const DANCE245=['Çırak Adımı','Kör Ayna','Ay Tutulmasının İkizi'];
 const STORM246=['Gök Sürgünü','Dolu Çatalı','Göğün Açık Gözü'];
+const EXTRA247={
+ sovalye:['Kömür Usturası','Kemer Yaran','Ocakların Mührü'],
+ bekci:['Kör Çekül','Yarma Çanı','Kilitlerin Fermanı'],
+ arbalet:['Kuru Eşik','Siper Mandalı','Kör Mazgalın Yayı'],
+ rahip:['Kül Orağı','Boş Çanın Orakçısı','Son Kandilin Tırpanı']
+};
+const KALIP247={...EXTRA247,rahibe:SPEAR241,avci:BOW242,dansci:DANCE245,cadi:STORM246};
 const GEAR222={
  sovalye:{m:'sword',armor:['İsli Çırak Yeleği','Kırık Kayış Göğüslüğü','Dövme Ocak Zırhı','Körükçü Muhafazası','Kor Nöbetçisi Plakası','Sönmeyen Ocağın Zırhı'],helm:['Yamalar Başlığı','Yarım Demir Siper','Körükçü Tolgası','Kor Alınlığı','Ocak Muhafızı Miğferi','Kül Hükümdarının Siperliği'],weapon:['Çentikli Demir','Körük Ağzı','Perçin Usturası','Yemin Palası','Ocak Dilimi','Körüğün Yemini','Kara Örsün Dişi','Sönmeyen Ocağın Ağzı']},
  bekci:{m:'flail',armor:['Hamal Omuzluğu','Kapı İşçisi Kuşağı','Sarnıç Göğüslüğü','Düğüm Bekçisi Zırhı','Mühür Kırılmazı','Yedinci Kapının Zırhı'],helm:['İpçi Başlığı','İsli Burunluk','Sarnıç Siperi','Düğüm Miğferi','Kilittaşının Tacı','Yedinci Kapının Miğferi'],weapon:['Kuyu Çekülü','Kırık Kilit','Hamalın Ağırlığı','Sarnıç Çanı','Düğüm Sökücü','Mühür Tokmağı','Yedinci Sürgü','Kapanmayan Kapı']},
@@ -29,6 +36,7 @@ const GEAR222={
  for(const n of Object.values(CHAIN243))GEARBASE222.set(n,{n});
  for(const n of DANCE245)GEARBASE222.set(n,{n,cls:'dansci',m:'blades'});
  for(const n of STORM246)GEARBASE222.set(n,{n,cls:'cadi',m:'wand'});
+ for(const [cls,list] of Object.entries(EXTRA247))for(const n of list)GEARBASE222.set(n,{n,cls,m:GEAR222[cls].m});
  Object.freeze(GEAR222);
  // Eşsiz/mitik üreticiler içte sıradan kalıp çeker; bu geçici kalıp koleksiyona girmez.
  let named=0;
@@ -45,7 +53,7 @@ const GEAR222={
   let h=Math.imul(it.id^0x461de93,0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);h=(h^(h>>>16))>>>0;
   let tier,n;
   if(h%100>=55){
-   const extra=cls==='rahibe'?SPEAR241:cls==='avci'?BOW242:cls==='dansci'?DANCE245:cls==='cadi'?STORM246:null;
+   const extra=KALIP247[cls];
    if(cls==='bekci'&&CHAIN243[slot]&&it.rar===3&&it.il>=24&&h%100<70){tier=6;n=CHAIN243[slot];}
    else{
     if(!extra||slot!=='weapon'||h%100>=70)return it;

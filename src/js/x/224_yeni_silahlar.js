@@ -42,7 +42,68 @@
   const inset=(x,z,r,y=.029)=>face([[z-r*1.85,x,0,y],[z,x,r,y],[z+r*1.85,x,0,y]],accent);
   const ribs=(path,col=mid,n=5,rat=.75)=>tube(path,col,n,rat);
   let roll=0,bowy=0,pivot=[0,.032,.5],bowString=null;
-  if(cls==='dansci'&&t>=8){
+  if(t>=8&&EXTRA247[cls]){
+   const f=t-8,bronze=0xa78456,iron=0x4f5963,oil=0x323742,white=0x93a2aa;
+   if(cls==='sovalye'){
+    stem(-.18,.14,.034);clasp(-.131);clasp(.09);
+    if(f===0){
+     face([[.133,0,.04],[.34,.019,.064],[.93,.03,.054],[1.05,.06,0]],iron);
+     ribs([[-.1,0,.13,0],[-.055,0,.16,.018],[.075,0,.155,.018],[.13,0,.115,0]],white,5);
+    }else if(f===1){
+     face([[.12,0,.055],[.35,-.025,.09],[.55,-.065,.061],[.83,-.084,.124],[1.01,-.055,0]],white);
+     ribs([[-.14,0,.25,0],[-.16,0,.19,.024],[.025,0,.135,.026],[.11,0,.2,.021],[.143,0,.31,0]],bronze,5);
+    }else{
+     face([[.11,0,.073],[.31,0,.127],[.50,0,.047],[.69,0,.092],[.94,0,.067],[1.18,0,0]],iron);
+     for(const s of [-1,1]){
+      ribs([[s*.031,.004,.112,.025],[s*.14,.012,.271,.035],[s*.171,.016,.403,.027],[s*.105,.018,.53,0]],bronze,6);
+      ribs([[s*.025,.031,.426,.017],[s*.053,.035,.679,.029],[s*.039,.027,.882,.014],[0,.018,1.13,0]],white,4);
+     }
+     band(0,.04,.276,.065,.071,.009,bronze,9);
+    }
+    roll=.29;pivot=[0,.039,.56];
+   }else if(cls==='bekci'){
+    stem(-.176,.42,.035);clasp(-.11);clasp(.08);
+    if(f===0)face([[.27,0,.029],[.38,0,.103],[.49,0,.072],[.62,0,0]],iron);
+    else if(f===1){
+     band(0,.02,.456,.14,.112,.030,iron,7);
+     for(const s of [-1,1])face([[.32,0,.042],[.40,s*.124,.039],[.485,s*.195,.065],[.56,s*.177,.02],[.61,s*.127,0]],bronze);
+    }else{
+     band(0,.027,.476,.169,.133,.025,bronze,6);
+     band(0,-.049,.476,.135,.112,.018,iron,6);
+     for(let k=0;k<6;k++){const a=k*Math.PI/3,x=Math.cos(a),y=Math.sin(a);
+      ribs([[0,0,.37,.031],[x*.139,y*.121,.419,.027],[x*.192,y*.162,.476,.025],[x*.161,y*.119,.611,0]],k%2?white:bronze,5);
+     }
+     face([[.31,0,.043],[.433,0,.070],[.57,0,0]],oil);
+    }
+    pivot=[0,.05,.464];
+   }else if(cls==='arbalet'){
+    const q=[.412,.476,.535][f],span=[.257,.335,.397][f];
+    ribs([[0,0,-.218,0],[0,0,-.15,.042],[0,0,.076,.039],[0,.02,q,.058],[0,.024,q+.1,0]],oil,7,1.02);
+    for(const s of [-1,1]){
+     const rim=[[0,.025,q,.047],[s*span*.42,.037,q+.02,.041],[s*span*.8,.041,q-(f===0?.024:.1),.038],[s*span,.053,q-.10,0]];
+     ribs(rim,iron,5);
+     if(f>=1)ribs([[s*.052,.05,q-.06,.019],[s*span*.49,.093,q-.046,.036],[s*span*.83,.068,q-.12,.029],[s*span,.053,q-.1,0]],bronze,5);
+     if(f===2)ribs([[s*.061,.013,q-.199,.025],[s*span*.51,-.011,q-.196,.031],[s*span*.745,.024,q-.146,.019],[s*span,.053,q-.10,0]],white,5);
+    }
+    ribs([[-span,.053,q-.1,.004],[0,.053,q-.1,.004],[span,.053,q-.1,.004]],white,3);
+    if(f>=1)band(0,.049,q-.165,f===2?.084:.051,.037,.012,bronze,8);
+    pivot=[0,.083,q-.072];
+   }else{
+    const z=[.69,.74,.8][f],span=[.59,.66,.76][f];
+    stem(-.32,z,.034);clasp(-.26);clasp(.1);
+    face([[z-.09,0,.033],[z-.005,-span*.23,.075],[z+.14,-span*.53,.097],[z+.18,-span*.78,.081],[z+.1,-span,0]],iron);
+    if(f>=1){
+     ribs([[0,.013,z-.04,.034],[-span*.25,.035,z-.06,.026],[-span*.57,.042,z+.007,.025],[-span*.881,.031,z+.11,.016],[-span,0,z+.1,0]],bronze,5);
+     face([[z-.108,0,.018],[z+.002,.11,.055],[z+.057,.20,0]],white);
+    }
+    if(f===2){
+     face([[z+.067,0,.037],[z+.23,-span*.24,.059],[z+.314,-span*.52,.055],[z+.277,-span*.755,0]],white);
+     band(-.10,.035,z+.063,.068,.073,.013,bronze,9);
+     ribs([[-.014,.022,z-.091,.021],[-span*.38,.029,z-.012,.022],[-span*.725,.02,z+.039,.012],[-span*.854,.015,z+.084,0]],white,5);
+    }
+    pivot=[-.1,.049,z+.04];
+   }
+  }else if(cls==='dansci'&&t>=8){
    const d=t-8,ink=0x454653,tin=0x8e9cbb,mirror=0xb9c5d2,gilt=0xa18a60;
    stem(-.16,.13,.033);clasp(-.129,.041);clasp(.09,.043);
    if(d===0){
@@ -293,7 +354,7 @@
  };
  for(let i=0;i<classes.length;i++){
   const cls=classes[i],d=GEAR222[cls],p=metals[i],rules=combat[cls]||{};
-  const names=cls==='rahibe'?d.weapon.concat(SPEAR241):cls==='avci'?d.weapon.concat(BOW242):cls==='dansci'?d.weapon.concat(DANCE245):cls==='cadi'?d.weapon.concat(STORM246):d.weapon;
+  const names=d.weapon.concat(KALIP247[cls]);
   for(let t=0;t<names.length;t++){
    const base=names[t],stage=t<8?t:[0,4,7][t-8],life=.145+stage*.009;let art;
    const kit={base,cls,m:d.m,life,...rules,km224:true,shine(k){
