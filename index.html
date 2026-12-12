@@ -12498,6 +12498,7 @@ function buildTiles(z){const M=actMats(z.kind==='town'?'town':z.act),W=z.W,H=z.H
  const wim=new THREE.InstancedMesh(RG.box,M.wall,wl.length),cim=new THREE.InstancedMesh(RG.box,M.cap,wl.length);
  wl.forEach(([x,y],k)=>{const pl=z.pil.has(y*W+x),h=pl?2.6:(z.kind==='town'||(z.hs9&&z.hs9.has(y*W+x))?R(2.2,2.6)+(x%3===0?.4:0):R(.95,1.4)),sw=pl?.78:1;q.identity();p.set(x+.5,h/2-.05,y+.5);s.set(sw,h,sw);m.compose(p,q,s);wim.setMatrixAt(k,m);
   const w=warm(x+.5,y+.5),b=R(.75,1.05);c.setRGB(b*(1+w*.45),b*(1+w*.2),b);if(crypt)c.multiplyScalar(.53);wim.setColorAt(k,c);p.set(x+.5,h,y+.5);s.set(sw+.08,.1,sw+.08);m.compose(p,q,s);cim.setMatrixAt(k,m);if(crypt)c.setRGB(b*(.39+w*.22),b*(.43+w*.12),b*.56);cim.setColorAt(k,c);});
+ if(!OUT&&z.kind!=='town'){wim.userData.stageWall285=1;cim.userData.stageWall285=2;}
  z.group.add(wim,cim);
  if(trees.length){const tr=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.2,1,6),mkMat(0x3a2a1c),trees.length),fo1=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),mkMat(0x2a4a2a,{r:.95}),trees.length),fo2=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,7),mkMat(0x325a30,{r:.95}),trees.length);
   const rk=[];trees.forEach(([x,y],k)=>{const near=nearOpen(z,x,y);const isRock=near&&hash2(x,y,7)<.22;const ox=R(-.3,.3),oz=R(-.3,.3);const h=isRock?0:R(2.4,4.4)*(near?.6:1);
@@ -12590,7 +12591,7 @@ function enemyAct(e,act,dur){e.actStamp=(e.actStamp||0)+1;e.act=act;e.actT=0;e.a
 function shootAt(e,kind,spdP,dmgM){const lead=.35,tx=P.x+(INP.mv.x*ST.move*lead),tz=P.z+(INP.mv.z*ST.move*lead);const a=Math.atan2(tx-e.x,tz-e.z);
  spawnProj({kind,x:e.x+Math.sin(a)*.5,z:e.z+Math.cos(a)*.5,y:1.1*(e.d.sc||1),ang:a,spd:spdP||7.5,life:2.4,own:'e',dmg:e.dmg*(dmgM||1),el:e.d.el,src:e,r:.25});}
 function updateEnemies(dt){const L=Z.enemies;let SW=null;const unswap=()=>{if(SW){P.x=SW.x;P.z=SW.z;P.dead=SW.d;NET.tg=null;SW=null;}};
- try{for(let i=L.length-1;i>=0;i--){unswap();const e=L[i];
+ try{for(let i=L.length-1;i>=0;i--){unswap();const e=L[i];if(e.boss)BOSSPREP285?.undo(e.rig);
   if(NET.on&&NET.host&&!e.dead&&Object.keys(NET.remote).length){const r=nearestPlayerFor(e);if(r){SW={x:P.x,z:P.z,d:P.dead};P.x=r.x;P.z=r.z;P.dead=false;NET.tg=r;}}
   if(e.dead){e.dead+=dt;if(e.gone&&e.dead>.1){Z.group.remove(e.rig.root);disposeRig(e.rig);L.splice(i,1);continue;}const k=Math.min(1,e.dead/.35);if(e.rig.gm)gmEnemy(e,dt,0);else e.rig.body.rotation.x=-easeOut(k)*1.45;
    if(e.dvx||e.dvz){moveEnt(e,e.dvx*dt,e.dvz*dt,e.r);e.dvx*=1-dt*5;e.dvz*=1-dt*5;e.rig.root.position.x=e.x;e.rig.root.position.z=e.z;}
@@ -12622,7 +12623,8 @@ function updateEnemies(dt){const L=Z.enemies;let SW=null;const unswap=()=>{if(SW
   const R0=e.rig;R0.root.position.set(e.x,R0.root.position.y,e.z);R0.yaw.rotation.y+=angDiff(e.face,R0.yaw.rotation.y)*Math.min(1,dt*10);
   if(e.ail.frozen>0){R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(0x3080b0));}
   else R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(e.flash>.06?0xffffff:e.flash>0?0x803020:e.ail.shock>0&&Math.sin(T*30)>0?0x403060:e.breach?0x5a1080:e.ail.stunned>0?0x302810:0));
-  if(!TEMAS272.held(e)&&!gmEnemy(e,dt,mvSpd)&&e.ail.frozen<=0)animRig(R0,e.ail.stunned>0?0:dt,{spd:mvSpd,act:e.act,actT:e.actT,actDur:e.actDur,hurt:e.hurt,T});else if(R0.gm)gmFlash(R0,e.flash>.06?0xffffff:e.ail.frozen>0?0x3080b0:e.flash>0?0x803020:null);
+  if(!TEMAS272.held(e)&&!gmEnemy(e,dt,mvSpd)&&e.ail.frozen<=0)animRig(R0,e.ail.stunned>0?0:dt,{spd:mvSpd,act:e.act,actT:e.boss?(BOSSPREP285?.clock(e)??e.actT):e.actT,actDur:e.actDur,hurt:e.hurt,T});else if(R0.gm)gmFlash(R0,e.flash>.06?0xffffff:e.ail.frozen>0?0x3080b0:e.flash>0?0x803020:null);
+  if(e.boss)BOSSPREP285?.apply(e,R0);
   if(e.ail.stunned>0&&chance(.15))PA.emit(e.x+R(-.3,.3),(1.9*(e.d.sc||1)),e.z+R(-.3,.3),R(-.5,.5),.3,R(-.5,.5),.4,.08,[1,1,.6],0,0,0);
   if(e.bar){e.bar.visible=e.hp<e.max||e.ail.stunB>0;if(e.bar.visible){e.fg.scale.x=Math.max(0,e.hp/e.max);e.sb.scale.x=Math.min(1,e.ail.stunB);e.bar.quaternion.copy(camera.quaternion);}}
   if(e.shieldT>0){e.shieldT-=dt;if(!e.shieldM){e.shieldM=new THREE.Mesh(FXG.sph,fadeMat(0xffe080,.25));e.shieldM.scale.setScalar(1.1*(e.d.sc||1));e.shieldM.position.y=.9*(e.d.sc||1);e.rig.root.add(e.shieldM);}e.shieldM.visible=true;}else if(e.shieldM)e.shieldM.visible=false;
@@ -19257,7 +19259,7 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
  /* 3) zemin çıkartmaları */
  B.dec.forEach((dk,di)=>{const L=floor.filter(([x,y])=>hash2(x,y,id+di*31)<(dk==='lava'||dk==='puddle'?.05:.085)&&vnoise(x*.15,y*.15,id+di)>.45);if(!L.length)return;
   const mat=new THREE.MeshBasicMaterial({map:decalTex(dk),transparent:true,depthWrite:false,blending:dk==='lava'||dk==='sparkle'?THREE.AdditiveBlending:THREE.NormalBlending,opacity:dk==='lava'?.9:dk==='ash'||dk==='bonedust'?.85*SURFACE_HAZE276:.85,polygonOffset:true,polygonOffsetFactor:-2});
-  const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),mat,L.length);im.frustumCulled=false;L.forEach(([x,y],k)=>{E.set(-Math.PI/2,0,R(0,6));q.setFromEuler(E);p.set(x+.5+R(-.2,.2),.012+di*.002,y+.5+R(-.2,.2));const sc=R(1.1,2.2);s.set(sc,sc,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);});
+  const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),mat,L.length);im.frustumCulled=false;if(dk==='moss')im.userData.stageHaze285='moss';L.forEach(([x,y],k)=>{E.set(-Math.PI/2,0,R(0,6));q.setFromEuler(E);p.set(x+.5+R(-.2,.2),.012+di*.002,y+.5+R(-.2,.2));const sc=R(1.1,2.2);s.set(sc,sc,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);});
  /* 4) objeler: duvar diplerine, köşelere kümelenmiş */
  const props=B.props.slice(0,lite?3:5);props.forEach((pk,pi)=>{const P5=prop5(pk);const want=Math.round((pk==='sarco'||pk==='statue'||pk==='obelisk'?6:pk==='web'||pk==='banner'?10:16)*(W*H/4900)*(lite?.6:1));
   const cand=nearW.filter(([x,y,w])=>okSpot(x,y)&&hash2(x,y,id+pi*97)<.5&&(pk==='web'?w>=2:true));shuffle(cand);const L=cand.slice(0,want);if(!L.length)return;
@@ -19265,9 +19267,9 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
    const face=Math.atan2(-wx,-wz);E.set(0,pk==='web'||pk==='banner'?face:R(0,6),0);q.setFromEuler(E);const sc=pk==='web'?1:R(.8,1.25);p.set(x+.5+ox,0,y+.5+oz);s.set(sc,sc,sc);m.compose(p,q,s);im.setMatrixAt(k,m);
    if(im.instanceColor!==undefined){c.setRGB(R(.85,1.1),R(.85,1.05),R(.85,1.05));im.setColorAt(k,c);}});z.group.add(im);});
  /* 5) uçurum boşluğu + köprüler */
- if(z.void5&&z.void5.size){const am=new THREE.MeshBasicMaterial({color:B.fog,transparent:true,opacity:1});const ab=new THREE.Mesh(new THREE.PlaneGeometry(W,H),am);ab.rotation.x=-Math.PI/2;ab.position.set(W/2,-2.6,H/2);z.group.add(ab);
+ if(z.void5&&z.void5.size){const am=new THREE.MeshBasicMaterial({color:B.fog,transparent:true,opacity:1});const ab=new THREE.Mesh(new THREE.PlaneGeometry(W,H),am);ab.rotation.x=-Math.PI/2;ab.position.set(W/2,-2.6,H/2);ab.userData.terFixed285=1;z.group.add(ab);
   const gl=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:softTex(),color:B.wall==='obsidian'||B.wall==='iron'?0xff5a20:0x3a8aff,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));gl.rotation.x=-Math.PI/2;gl.position.set(W/2,-2.5,H/2);gl.scale.set(.35,.35,1);
-  const vs=[...z.void5];const vx=vs.reduce((a,i)=>a+i%W,0)/vs.length,vy=vs.reduce((a,i)=>a+((i/W)|0),0)/vs.length;gl.position.set(vx+.5,-2.5,vy+.5);z.group.add(gl);}
+  const vs=[...z.void5];const vx=vs.reduce((a,i)=>a+i%W,0)/vs.length,vy=vs.reduce((a,i)=>a+((i/W)|0),0)/vs.length;gl.position.set(vx+.5,-2.5,vy+.5);gl.userData.terFixed285=1;z.group.add(gl);}
  if(z.bridge5&&z.bridge5.length){const pm=mkMat(0x5a3a22,{r:.9});const pl=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.08,.22),pm,z.bridge5.length*4);pl.frustumCulled=false;let k=0;
   z.bridge5.forEach(([x,y,hz])=>{for(let i=0;i<4;i++){q.setFromAxisAngle(Y,hz?Math.PI/2:0);const o=-.36+i*.24;p.set(x+.5+(hz?o:0),.04,y+.5+(hz?0:o));s.set(1,1,1);m.compose(p,q,s);pl.setMatrixAt(k++,m);}});z.group.add(pl);}
  /* 6) kürsü (dais) */
@@ -19277,7 +19279,7 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
  if(B.fx.includes('shaft')&&!lite){const rs=z.rooms.filter((r,i)=>i>0&&r.w>=8).slice(0,6);if(rs.length){const sm=new THREE.MeshBasicMaterial({color:0xffe0b0,transparent:true,opacity:.06,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
   const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(.5,1.5,7,16,1,true),sm,rs.length);im.frustumCulled=false;rs.forEach((r,k)=>{E.set(.25,R(0,6),.12);q.setFromEuler(E);p.set(r.cx+.5,3.2,r.cy+.5);s.set(1,1,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);}}
  if(B.fx.includes('mist')){const L=floor.filter(([x,y])=>hash2(x,y,id+77)<.02);if(L.length){const mm=new THREE.MeshBasicMaterial({map:softTex(),color:B.wall==='crystal'?0x9ad8ff:0xc8d8c8,transparent:true,opacity:.16,depthWrite:false});
-  const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),mm,L.length);im.frustumCulled=false;L.forEach(([x,y],k)=>{E.set(-Math.PI/2,0,R(0,6));q.setFromEuler(E);p.set(x+.5,.3+R(0,.2),y+.5);const sc=R(4,7);s.set(sc,sc,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);}}
+  const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),mm,L.length);im.frustumCulled=false;im.userData.stageHaze285='mist';L.forEach(([x,y],k)=>{E.set(-Math.PI/2,0,R(0,6));q.setFromEuler(E);p.set(x+.5,.3+R(0,.2),y+.5);const sc=R(4,7);s.set(sc,sc,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);}}
  if(B.fx.includes('chains')){const L=nearW.filter(([x,y])=>hash2(x,y,id+55)<.05);if(L.length){const cm=mkMat(0x2a2a2e,{m:.6,r:.5});const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(.025,.025,1,6),cm,L.length);im.frustumCulled=false;
   L.forEach(([x,y],k)=>{const len=R(1.2,2.4);q.identity();p.set(x+.5,3.1-len/2,y+.5);s.set(1,len,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);}}
 }
@@ -20800,7 +20802,11 @@ function terEdges10(z,M){const W=z.W,H=z.H,lips=[],rocks=[];for(let y=0;y<H;y++)
 /* her kare: nesnenin kodca konan yüksekliği + zemin; başka kod yüksekliği yeniden yazarsa onu taban alır (zıplama/sallanma ile çakışmaz) */
 function terLift10(o,zone){if(!o||!o.position)return;const u=o.userData;const g=gY10(o.position.x,o.position.z,zone);
  if(u.w10===undefined||o.position.y!==u.w10)u.b10=o.position.y;const y=u.b10+g;o.position.y=y;u.w10=y;}
-function terPass10(){if(!Z||!Z.h10)return;for(const o of Z.group.children){if(o.isInstancedMesh)continue;terLift10(o);}
+function terPass10(){if(!Z||!Z.h10)return;for(const o of Z.group.children){
+  // The mask spans the entire map. Raising it by the height of its centre
+  // would put it through the slopes elsewhere in the room.
+  if(o.isInstancedMesh||o.userData.vm14||o.userData.terFixed285)continue;
+  terLift10(o);}
  if(P&&P.rig)terLift10(P.rig.root);if(P&&P.mRig)terLift10(P.mRig.root);
  if(typeof fxl!=='undefined')for(const f of fxl)if(f.mesh&&f.mesh.parent===scene)terLift10(f.mesh);
  if(typeof NET!=='undefined'&&NET.on)for(const k in NET.remote){const r=NET.remote[k];if(r.rig&&r.rig.root.parent===scene)terLift10(r.rig.root);}
@@ -47128,6 +47134,191 @@ var AIL283=(()=>{
   }
  }
  return {update,clear};
+})();
+
+/* 285 · Scene readability. Lower only stone between the camera and a readable
+   combatant, never its map/collision cell. No new draw calls or materials. */
+const STAGE285=(()=>{
+ const zoneIndex=new WeakMap(),tmp=new THREE.Matrix4(),baseBox=new THREE.Box3(),
+   ray=new THREE.Ray(),head=new THREE.Vector3(),intersection=new THREE.Vector3(),
+   target=new Set(),active=new Set(),dirty=new Set();
+ let zone=null,scan=0,fade=0,engaged=false,lock=null,extra=null;
+ const eligible=z=>z&&(z.kind==='dungeon'||z.kind==='map')&&!z.world&&!z.kk134&&z.grid;
+ function index(z){
+  const found=zoneIndex.get(z);if(found)return found;
+  const walls=new Map(),amb=[];
+  for(const im of z.group.children){
+   if(im.userData.stageHaze285)amb.push({im,op:im.material.opacity,k:im.userData.stageHaze285==='mist'?.36:.59});
+   if(!im.isInstancedMesh||!im.userData.stageWall285)continue;
+   if(!im.geometry.boundingBox)im.geometry.computeBoundingBox();
+   for(let j=0;j<im.count;j++){
+    im.getMatrixAt(j,tmp);const e=tmp.elements,x=Math.floor(e[12]),y=Math.floor(e[14]);
+    if(x<0||y<0||x>=z.W||y>=z.H||e[13]<-.5||z.grid[y*z.W+x]!==1)continue;
+    baseBox.copy(im.geometry.boundingBox).applyMatrix4(tmp);
+    if(baseBox.max.y<.3)continue;
+    const k=y*z.W+x,item=walls.get(k)||{body:null,cap:null,weight:0};
+    const v={im,j,mat:tmp.clone(),box:baseBox.clone()};
+    if(im.userData.stageWall285===1)item.body=v;else item.cap=v;
+    walls.set(k,item);
+   }
+  }
+  const r={walls,amb};zoneIndex.set(z,r);return r;
+ }
+ // Anchor the visible stone stub to the original lowest point. A cap travels with
+ // its body; the rock/cap share the existing instancing, index and material.
+ function edit(v,bottom,f){
+  if(!v?.im.parent)return;
+  tmp.copy(v.mat);
+  if(f!==1){const e=tmp.elements;e[1]*=f;e[5]*=f;e[9]*=f;e[13]=bottom+(e[13]-bottom)*f;}
+  v.im.setMatrixAt(v.j,tmp);dirty.add(v.im);
+ }
+ function write(q,f){const v=q.body;if(!v)return;edit(v,v.box.min.y,f);edit(q.cap,v.box.min.y,f);}
+ function flush(){for(const im of dirty)im.instanceMatrix.needsUpdate=true;dirty.clear();}
+ function reset(){
+  for(const q of active){write(q,1);q.weight=0;}
+  active.clear();target.clear();flush();
+  if(zone){const a=zoneIndex.get(zone)?.amb;if(a)for(const b of a)b.im.material.opacity=b.op;}
+  zone=null;engaged=false;lock=extra=null;scan=0;fade=0;
+ }
+ function assess(z){
+  lock=extra=null;let best=6.25;
+  const explicit=INP.lockE;
+  engaged=false;
+  for(const e of z.enemies){
+   if(e.dead||e.ally||!e.rig?.root?.visible)continue;
+   const dx=e.x-P.x,dz=e.z-P.z,r2=dx*dx+dz*dz;
+   if(r2>121)continue;
+   if(e.aggro||e.act||e===explicit)engaged=true;
+   if(e.boss&&(e.aggro||e===explicit))lock=e;
+   else if(r2<64&&e===explicit)lock=e;
+   else if(r2<best&&e.act){extra=e;best=r2;}
+  }
+ }
+ function occlusion(z,d,x,y,w){
+  head.set(x,y,w);ray.origin.copy(camera.position);
+  ray.direction.subVectors(head,ray.origin);const len=ray.direction.length();
+  if(len<.1)return;ray.direction.multiplyScalar(1/len);
+  const cx=Math.floor(x),cy=Math.floor(w),r=4;
+  for(let j=Math.max(0,cy-r);j<=Math.min(z.H-1,cy+r);j++)
+   for(let i=Math.max(0,cx-r);i<=Math.min(z.W-1,cx+r);i++){
+    const q=d.walls.get(j*z.W+i),v=q?.body;if(!v||!v.im.parent||target.has(q))continue;
+    if(!ray.intersectBox(v.box,intersection)&&(!q.cap||!ray.intersectBox(q.cap.box,intersection)))continue;
+    if(ray.origin.distanceToSquared(intersection)<(len-.12)**2&&target.size<(LOW?10:18))target.add(q);
+   }
+ }
+ function update(z,dt){
+  if(MODE!=='play'||!P?.rig||P.dead||!eligible(z)){if(zone)reset();return;}
+  if(zone!==z){reset();zone=z;}
+  const d=index(z),calm=KOR182.reduce.matches||SET.nf12;
+  if((scan-=dt)<=0){
+   assess(z);target.clear();scan=.045;
+   const py=gY10(P.x,P.z,z)+(P.riding?.98:.38);
+   occlusion(z,d,P.x,py,P.z);
+   if(lock&&!lock.dead)occlusion(z,d,lock.x,gY10(lock.x,lock.z,z)+(lock.boss?.95:.45),lock.z);
+   if(!LOW&&extra&&extra!==lock&&!extra.dead)occlusion(z,d,extra.x,gY10(extra.x,extra.z,z)+.45,extra.z);
+  }
+  for(const q of target)active.add(q);
+  for(const q of active){
+   const w=target.has(q)?1:0,next=calm?w:q.weight+(w-q.weight)*Math.min(1,(w?19:12)*dt);
+   const v=Math.abs(w-next)<.013?w:next;
+   if(v!==q.weight){q.weight=v;write(q,1-.76*v);}
+   if(!v&&!w)active.delete(q);
+  }
+  flush();
+  const blend=fade+((engaged?1:0)-fade)*Math.min(1,dt*(engaged?6:2.4));
+  if(Math.abs(blend-fade)>.001){fade=blend;for(const q of d.amb)q.im.material.opacity=q.op*(1-(1-q.k)*fade);}
+ }
+ let at,bad;
+ const renderStage=render;
+ render=function(){
+  const now=performance.now(),dt=at==null?1/60:clamp((now-at)/1000,.002,.05);at=now;
+  if(Z!==bad)try{update(Z,dt);}catch(e){bad=Z;reset();console.warn('sahne285',e);}
+  return renderStage.apply(this,arguments);
+ };
+ return {update,reset};
+})();
+
+/* Boss tell artwork. Attack ownership, telegraphs, movement and damage remain
+   in doPattern/bossAI. This layer samples a different part of the existing
+   animation at the authored contact, then adds pattern-specific upper poses. */
+var BOSSPREP285=(()=>{
+ const profiles={
+  // contact seconds; chest pitch/yaw/roll; right shoulder pitch/roll;
+  // left shoulder pitch/roll; head pitch. Wind-up shapes are intentionally distinct.
+  cleave:[.70,-.10,.46,-.14,-.23,-.46,.38,.17,.08],
+  slam:[.95,-.19,-.05,.03,-.43,-.29,-.36,.31,-.15],
+  charge:[.80,.47,-.14,-.10,.27,-.23,-.62,.38,.17],
+  leap:[.95,.32,.10,.07,.52,-.42,.36,.39,.14],
+  line:[.85,.07,-.31,.17,-.45,-.52,.22,.15,.04],
+  summon:[.50,.22,-.10,.01,.30,-.46,.27,.52,.18],
+  rain:[.90,-.21,-.20,-.11,-.50,-.32,.45,.25,-.24],
+  ring:[.60,-.10,.08,0,.35,-.63,.32,.61,-.12],
+  spiral:[.56,-.05,.35,-.18,.27,-.39,-.39,.48,-.08],
+  blink:[.35,.24,-.25,.16,.30,-.34,-.19,.36,.08],
+  nova:[1,-.26,.06,0,-.36,-.48,-.33,.49,-.17],
+  wave:[.50,.20,-.08,0,-.38,-.41,-.36,.39,.13],
+  pools:[.90,.28,.18,.08,.29,-.40,-.44,.34,.18]
+ };
+ const eState=new WeakMap(),rState=new WeakMap(),models=new WeakMap(),old=doPattern;
+ doPattern=function(e,k){
+  const ok=old.apply(this,arguments);
+  if(ok&&e.boss&&profiles[k]&&e.act)eState.set(e,{k,stamp:e.actStamp,z:Z,act:e.act});
+  return ok;
+ };
+ const unit=x=>Math.max(0,Math.min(1,x)),ss=x=>{const t=unit(x);return t*t*(3-2*t);};
+ function phase(k,t,d,act){
+  const p=profiles[k];if(!p||!(d>0))return t;
+  const impact=Math.max(.20,Math.min(p[0],d-.02)),load=impact*.68;
+  const wind=act==='swing'?.33:act==='slam'?.46:.32,hit=act==='cast'?.63:.75;
+  const a=t<load?wind*ss(t/load):t<impact?wind+(hit-wind)*ss((t-load)/(impact-load)):
+   hit+(1-hit)*ss((t-impact)/(Math.max(.025,d-impact)));
+  return d*a;
+ }
+ function current(e){
+  const q=eState.get(e);
+  return q&&q.z===Z&&q.stamp===e.actStamp&&q.act===e.act&&!e.dead&&
+    !(e.ail.frozen>0||e.ail.stunned>0)&&!(e.stun>0)?q:null;
+ }
+ function clock(e){const q=current(e);return q?phase(q.k,e.actT,e.actDur,e.act):e.actT;}
+ function parts(r){
+  if(!r.gm)return [r.chest,r.armR,r.armL,r.head];
+  const m=r.gm.obj,old=models.get(m);if(old)return old;
+  let c=null,a=null,b=null,h=null;
+  m.traverse(o=>{if(!o.isBone)return;const n=o.name.toLowerCase().replace(/[^a-z0-9]/g,'');
+   if(n==='spine'||n==='chest'||n==='spine01')c=c||o;
+   if(/(?:upperarmr|rightarm|armr|rightupperarm)$/.test(n))a=a||o;
+   if(/(?:upperarml|leftarm|arml|leftupperarm)$/.test(n))b=b||o;
+   if(n==='head'||n.endsWith('neck'))h=h||o;
+  });
+  const out=[c||m,a,b,h];models.set(m,out);return out;
+ }
+ function undo(r){
+  const s=rState.get(r);
+  if(!s?.active)return;
+  s.active=false;
+  for(let i=0;i<4;i++)if(s.parts[i])s.parts[i].quaternion.copy(s.q[i]);
+ }
+ function apply(e,r){
+  const q=current(e);if(!q||!r.root.visible||TEMAS272.held(e))return;
+  const p=profiles[q.k],t=e.actT,d=e.actDur,hit=Math.min(p[0],d*.97);
+  if(!(t>=0&&d>0))return;
+  const k=KOR182.reduce.matches?.55:1;
+  const w=ss(t/(hit*.51))*(1-ss((t-hit*.66)/(hit*.40)))*k;
+  const follow=ss((t-hit*.91)/(.085+hit*.04))*(1-ss((t-hit-.075)/Math.max(.11,d-hit-.03)))*k;
+  const drive=q.k==='charge'?.29:q.k==='cleave'?.10:q.k==='leap'||q.k==='slam'?.24:.12;
+  if(w<.0001&&follow<.0001)return;
+  const host=r.gm?.obj||r;
+  let s=rState.get(r);
+  if(!s||s.host!==host){s={host,parts:parts(r),q:Array.from({length:4},()=>new THREE.Quaternion()),active:false};rState.set(r,s);}
+  for(let i=0;i<4;i++)if(s.parts[i])s.q[i].copy(s.parts[i].quaternion);
+  const [body,ar,al,head]=s.parts,rr=r.gm?.72:1;
+  if(body){body.rotation.x+=rr*(p[1]*w+drive*follow);body.rotation.y+=rr*p[2]*(w-follow*.58);body.rotation.z+=rr*p[3]*w;}
+  if(ar){ar.rotation.x+=p[4]*w+follow*drive*.7;ar.rotation.z+=p[5]*w;}
+  if(al){al.rotation.x+=p[6]*w+follow*drive*.62;al.rotation.z+=p[7]*w;}
+  if(head)head.rotation.x+=p[8]*w-follow*.08;
+  s.active=true;
+ }
+ return {undo,apply,clock,phase};
 })();
 
 })();

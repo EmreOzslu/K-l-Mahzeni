@@ -39,7 +39,11 @@ function terEdges10(z,M){const W=z.W,H=z.H,lips=[],rocks=[];for(let y=0;y<H;y++)
 /* her kare: nesnenin kodca konan yüksekliği + zemin; başka kod yüksekliği yeniden yazarsa onu taban alır (zıplama/sallanma ile çakışmaz) */
 function terLift10(o,zone){if(!o||!o.position)return;const u=o.userData;const g=gY10(o.position.x,o.position.z,zone);
  if(u.w10===undefined||o.position.y!==u.w10)u.b10=o.position.y;const y=u.b10+g;o.position.y=y;u.w10=y;}
-function terPass10(){if(!Z||!Z.h10)return;for(const o of Z.group.children){if(o.isInstancedMesh)continue;terLift10(o);}
+function terPass10(){if(!Z||!Z.h10)return;for(const o of Z.group.children){
+  // The mask spans the entire map. Raising it by the height of its centre
+  // would put it through the slopes elsewhere in the room.
+  if(o.isInstancedMesh||o.userData.vm14||o.userData.terFixed285)continue;
+  terLift10(o);}
  if(P&&P.rig)terLift10(P.rig.root);if(P&&P.mRig)terLift10(P.mRig.root);
  if(typeof fxl!=='undefined')for(const f of fxl)if(f.mesh&&f.mesh.parent===scene)terLift10(f.mesh);
  if(typeof NET!=='undefined'&&NET.on)for(const k in NET.remote){const r=NET.remote[k];if(r.rig&&r.rig.root.parent===scene)terLift10(r.rig.root);}

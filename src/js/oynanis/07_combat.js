@@ -53,7 +53,7 @@ function enemyAct(e,act,dur){e.actStamp=(e.actStamp||0)+1;e.act=act;e.actT=0;e.a
 function shootAt(e,kind,spdP,dmgM){const lead=.35,tx=P.x+(INP.mv.x*ST.move*lead),tz=P.z+(INP.mv.z*ST.move*lead);const a=Math.atan2(tx-e.x,tz-e.z);
  spawnProj({kind,x:e.x+Math.sin(a)*.5,z:e.z+Math.cos(a)*.5,y:1.1*(e.d.sc||1),ang:a,spd:spdP||7.5,life:2.4,own:'e',dmg:e.dmg*(dmgM||1),el:e.d.el,src:e,r:.25});}
 function updateEnemies(dt){const L=Z.enemies;let SW=null;const unswap=()=>{if(SW){P.x=SW.x;P.z=SW.z;P.dead=SW.d;NET.tg=null;SW=null;}};
- try{for(let i=L.length-1;i>=0;i--){unswap();const e=L[i];
+ try{for(let i=L.length-1;i>=0;i--){unswap();const e=L[i];if(e.boss)BOSSPREP285?.undo(e.rig);
   if(NET.on&&NET.host&&!e.dead&&Object.keys(NET.remote).length){const r=nearestPlayerFor(e);if(r){SW={x:P.x,z:P.z,d:P.dead};P.x=r.x;P.z=r.z;P.dead=false;NET.tg=r;}}
   if(e.dead){e.dead+=dt;if(e.gone&&e.dead>.1){Z.group.remove(e.rig.root);disposeRig(e.rig);L.splice(i,1);continue;}const k=Math.min(1,e.dead/.35);if(e.rig.gm)gmEnemy(e,dt,0);else e.rig.body.rotation.x=-easeOut(k)*1.45;
    if(e.dvx||e.dvz){moveEnt(e,e.dvx*dt,e.dvz*dt,e.r);e.dvx*=1-dt*5;e.dvz*=1-dt*5;e.rig.root.position.x=e.x;e.rig.root.position.z=e.z;}
@@ -85,7 +85,8 @@ function updateEnemies(dt){const L=Z.enemies;let SW=null;const unswap=()=>{if(SW
   const R0=e.rig;R0.root.position.set(e.x,R0.root.position.y,e.z);R0.yaw.rotation.y+=angDiff(e.face,R0.yaw.rotation.y)*Math.min(1,dt*10);
   if(e.ail.frozen>0){R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(0x3080b0));}
   else R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(e.flash>.06?0xffffff:e.flash>0?0x803020:e.ail.shock>0&&Math.sin(T*30)>0?0x403060:e.breach?0x5a1080:e.ail.stunned>0?0x302810:0));
-  if(!TEMAS272.held(e)&&!gmEnemy(e,dt,mvSpd)&&e.ail.frozen<=0)animRig(R0,e.ail.stunned>0?0:dt,{spd:mvSpd,act:e.act,actT:e.actT,actDur:e.actDur,hurt:e.hurt,T});else if(R0.gm)gmFlash(R0,e.flash>.06?0xffffff:e.ail.frozen>0?0x3080b0:e.flash>0?0x803020:null);
+  if(!TEMAS272.held(e)&&!gmEnemy(e,dt,mvSpd)&&e.ail.frozen<=0)animRig(R0,e.ail.stunned>0?0:dt,{spd:mvSpd,act:e.act,actT:e.boss?(BOSSPREP285?.clock(e)??e.actT):e.actT,actDur:e.actDur,hurt:e.hurt,T});else if(R0.gm)gmFlash(R0,e.flash>.06?0xffffff:e.ail.frozen>0?0x3080b0:e.flash>0?0x803020:null);
+  if(e.boss)BOSSPREP285?.apply(e,R0);
   if(e.ail.stunned>0&&chance(.15))PA.emit(e.x+R(-.3,.3),(1.9*(e.d.sc||1)),e.z+R(-.3,.3),R(-.5,.5),.3,R(-.5,.5),.4,.08,[1,1,.6],0,0,0);
   if(e.bar){e.bar.visible=e.hp<e.max||e.ail.stunB>0;if(e.bar.visible){e.fg.scale.x=Math.max(0,e.hp/e.max);e.sb.scale.x=Math.min(1,e.ail.stunB);e.bar.quaternion.copy(camera.quaternion);}}
   if(e.shieldT>0){e.shieldT-=dt;if(!e.shieldM){e.shieldM=new THREE.Mesh(FXG.sph,fadeMat(0xffe080,.25));e.shieldM.scale.setScalar(1.1*(e.d.sc||1));e.shieldM.position.y=.9*(e.d.sc||1);e.rig.root.add(e.shieldM);}e.shieldM.visible=true;}else if(e.shieldM)e.shieldM.visible=false;

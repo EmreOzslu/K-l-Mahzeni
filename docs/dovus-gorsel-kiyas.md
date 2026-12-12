@@ -23,3 +23,11 @@ Kıyas: [Lost Ark'ın Guardian Raid rehberi](https://www.playlostark.com/en-us/g
 | 15 | Yazılım testleri fiziksel telefon doğrulaması değil. | Yatay iOS/Android’de ilk giriş, uzun savaş, geri dönüş ve kare süresi gerçek donanımda ölçülmeli. |
 
 Bu turda 1–3. maddeler için hareket ve şekil ayrımı yapıldı: alev dilleri, kalıcı alev sırası, ileri süzülen koni, açısal buz kristalleri ve kontak hattından çatallanan şimşek. 5. madde için gerçek yanma, donma ve şok süresi boyunca hedefte üç ayrı küçük işaret eklendi. Düşman uyarısına, saldırı alanına, beceri temas zamanına, hasar hesabına ve oyun kurallarına dokunulmadı. Geri kalan maddeler bitmiş sayılmaz.
+
+
+## Mahzen odası ve patron paketi
+
+- Kamera ile kahramanın veya yakın tehdidin arasında kalan taşın yalnızca görünen yüksekliği azalır; taşın tabanı ve ızgara çarpışması kalır. Engel açının dışına çıkınca özgün biçim geri gelir. Bütün duvarları saydamlaştıran bir katman değildir.
+- Biyom sisi ve yosun lekeleri çatışmada geri çekilir. Aktif hasar alanları, patron sınırları, kül ve silah izlerinin kuralları aynı kalır.
+- On üç patron kalıbı için hazırlık pozu var. Mezar Kralı'nda gerçek kesiş, ağır darbe, hücum, yağmur, çağırma ve sıçrama yolları önceki sürümle karşılaştırıldı: şekil, isabet ve hasar değerleri eşleşti. Fark poz ve animasyon örneklemesinde.
+- Görsel kontroller masaüstü ve telefon boyutunda Chromium'da, normal açılış WebKit'te yapıldı; fiziksel iPad/Android ölçümü değil.
