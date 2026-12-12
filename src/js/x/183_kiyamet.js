@@ -14,6 +14,7 @@
  pair183('Sarnic','assets/hero/sarnic.glb?v=879f8230','Kül Levha','Kül Dökme Miğfer',2,3,'bekci');
  pair183('KulTaci','assets/hero/kultaci.glb?v=c96c002c',null,'Kül Tacı',3,3,'cadi');
  pair183('IsPerdesi','assets/hero/isperdesi.glb?v=44be314f','Gölge Derisi','Gölge Maskesi',2,3,'arbalet');
+ pair183('KorIzi','assets/hero/korizi.glb?v=a0ea3b32','Kuzgun Zırhı','Kurt Postu Başlık',2,3,'avci');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
