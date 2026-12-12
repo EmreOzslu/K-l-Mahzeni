@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-AYNA-VEIL-0708": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-ayna-veil-0708",
-      "branch": "dot/ultra-ayna-veil-0708",
-      "base": "8df6e59e4a88df43243c04be03c40b420dda4a93",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/ay_kirigi.py",
-        "assets/hero/aykirigi.glb"
-      ]
-    },
     "FAB-MIZRAK-EJDER-0716": {
       "agent": "gpt-6.3-astra",
       "id": "fab-mizrak-ejder-0716",
@@ -20,6 +8,18 @@
       "base": "5bbd09068334a5af258b70ac4dbca80076da2d49",
       "paths": [
         "src/js/x/189_ejder_mizragi.js"
+      ]
+    },
+    "FAB-MIZRAK-OCAK-0720": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-mizrak-ocak-0720",
+      "branch": "dot/ultra-mizrak-ocak-0720",
+      "base": "a90d70a1b5fbc01201c134844fedb435e4500a33",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/ocak_sancagi.py",
+        "assets/hero/ocaksancagi.glb"
       ]
     }
   }
