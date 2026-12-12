@@ -103,34 +103,111 @@
   dress.setAttribute('position',pos).setAttribute('skinIndex',joint).setAttribute('skinWeight',weight);
   tailored.set(old,{dress,src:bg,foot});m.geometry=dress;boots.geometry=foot;
  }
- // Yalnız kasabadaki görünür sırt aksesuarı. Her çizim omuz yuvasının
- // temel pozundan başlar; kumaşın sönümlü hareketiyle mesafe açılır.
- const tilt213=new THREE.Quaternion();
- function carry(r,s){
-  const a=r.weapon;
-  if(Z?.kind!=='town'||!a?.visible||a.parent!==r.chest||!P.eq?.weapon)return;
-  const drag=clamp(s.z,0,.33),bow=r.wm10==='bow',pair=r.wm10==='blades';
-  if(pair){
-   a.position.set(.245,.56,-.28);a.quaternion.copy(WB11.q).premultiply(tilt213.set(0,0,Math.sin(.435),Math.cos(.435)));
-   const b=r.weaponL10;
-   if(b?.visible&&b.parent===r.chest){
-    b.position.set(-.245,.56,-.365-.18*drag);
-    b.quaternion.copy(WB11.q).premultiply(tilt213.set(0,0,Math.sin(.55),Math.cos(.55)));
-    const h=.145+.49*drag;b.quaternion.premultiply(tilt213.set(Math.sin(h),0,0,Math.cos(h)));
+ // 11 yalnız eşyayı taşır. 170'in son pozundan sonra sırttaki tokayı
+ // Blender göğüs kemiğinin BAĞ pozunda tanımla. Giysi/pelerin
+ // değişse de aynı yuvayı izle; taşıyıcı grup ve el ebeveynleri değişmez.
+ const pose213=u170, mount213=new THREE.Matrix4(),turn213=new THREE.Matrix4(),
+       basis213=new THREE.Quaternion(),angle213=new THREE.Euler();
+ // [omuzdan aşağı, merkezden sağa, diyagonal, eğim, giysisiz, zırh, pelerin]
+ // Son üç değer omurgadan dışa uzaklık. Kısa ve uzun gövdede aynı dikiş.
+ const back213={
+  sword: [.085,.124,.59,.00,.161,.211,.271],
+  flail: [.085,.124,.59,.06,.190,.218,.269],
+  bow:   [.310,0,.59,.00,.228,.238,.313],
+  xbow:  [.180,.107,.59,.00,.212,.22,.276],
+  spear: [.085,.124,.74,.00,.143,.189,.259],
+  blades:[.085,.128,-.19,.02,.184,.205,.245],
+  wand:  [.085,.124,.59,.09,.14,.195,.259],
+  scythe:[.085,.124,.74,.00,.143,.189,.243]
+ };
+ // Deri köprü ve eskitilmiş pirinç kenar, sırtla siluet arasını kapatır.
+ // Tek paylaşılan geometri, yalnız kasabada görünür; eşyanın parçası değil.
+ let buckle213;
+ function buckle(chest){
+  if(!buckle213){
+   const a=[],c=[],ix=[];
+   // İki kayış üst ve alt dikişten tokaya daralır. Tek ağ; havada
+   // duran bir eşya veya sırta dik kalın bir çubuk görünümü oluşmasın.
+   for(const s of [-1,1]){
+    const first=a.length/3;
+    for(const [z,w,h,r,metal]of [[0,.039,.018,.115,0],[.68,.024,.009,.047,0],[.79,.028,.012,.035,1],[.87,.028,.012,.026,1],[1,.025,.012,.006,0]]){
+     for(let i=0;i<4;i++){
+      const k=a.length/3;
+      a.push(i<2?-w:w,s*r+(i===1||i===2?h:-h),-z);
+      if(metal)c.push(.29,.16,.051);else c.push(.052,.024,.011);
+      if(k>=first+4){const n=i===3?k-3:k+1;ix.push(k-4,k,n,n,n-4,k-4);}
+     }
+    }
    }
-  }else{
-   const h=bow?.9+.28*drag:.14+.47*drag;
-   a.position.set(.23,bow?.385:.68,bow?-.405-.18*drag:-.365-.17*drag);
-   a.quaternion.copy(WB11.q).premultiply(tilt213.set(Math.sin(h),0,0,Math.cos(h)));
+   buckle213=new THREE.BufferGeometry().setIndex(ix);
+   buckle213.setAttribute('position',new THREE.Float32BufferAttribute(a,3));
+   buckle213.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+   buckle213.computeVertexNormals();
+  }
+  const o=new THREE.Mesh(buckle213,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));
+  o.name='km_sirt_tokasi213';o.matrixAutoUpdate=false;chest.add(o);return o;
+ }
+ function carry(r,K){
+  const a=r.weapon,m=r.wm10;
+  if(K.mount213){K.mount213.a.visible=false;if(K.mount213.b)K.mount213.b.visible=false;}
+  if(MODE!=='play'||Z?.kind!=='town'||!K.s.visible||!K.s.parent||!a?.visible||
+    a.parent!==r.chest||!P.eq?.weapon||VK72.cur||VK72.preview)return;
+  const base=K.parts.kg_base,sk=base?.skeleton;
+  if(!sk)return;
+  let slot=K.mount213;
+  if(!slot){
+   const i=sk.bones.findIndex(b=>b.name==='spine_03');
+   if(i<0)return;
+   const small=r.kgc==='rahibe'||r.kgc==='dansci'||r.kgc==='cadi';
+   slot=K.mount213={i,h:small?1.41:1.51,a:buckle(r.chest)};
+  }
+  mount213.copy(r.chest.matrixWorld).invert().multiply(sk.bones[slot.i].matrixWorld)
+   .multiply(sk.boneInverses[slot.i]).multiply(base.bindMatrix);
+  basis213.setFromRotationMatrix(turn213.extractRotation(mount213)).normalize();
+  const armor=K.parts.kg_armor,start=K.parts.kg_start_armor,flow=K.flow213;
+  const cloth=!!(flow&&((armor?.visible&&armor.geometry===flow.f.geom)||
+      (start?.visible&&start.geometry===flow.f.geom)||K.panel213?.visible));
+  const forged=K.forged223?.armor?.visible,tail=forged&&P.eq.armor?.km222?.tier>=4;
+  const drag=cloth?clamp(flow.z,0,.33):0,plain=!armor?.visible&&!forged&&!start?.visible;
+  const row=back213[m]||back213.sword,modern=a.kor182?.kit?.km224;
+  const y=slot.h-row[0],bow=m==='bow',twin=m==='blades';
+  let depth=row[plain?4:cloth||tail?6:5],tilt=row[3]+(plain?.10:cloth||tail?.24:.14)+drag*.66;
+  if(m==='sword'&&start?.visible)depth=.282;
+  if(m==='flail'&&modern)tilt+=.18;
+  if(bow&&cloth){depth=.368;tilt=.36+drag*.30;}
+  if(twin&&cloth)depth=.214;
+  if(m==='spear'&&tail)depth=.296;
+  // Eşyanın imza düzlemini sırta yatır; sol parçanın negatif ölçeği korunur.
+  const roll=bow?(a.kor182?(a.name==='Gölge Yayı'?.96:.99):Math.PI/2):
+    m==='xbow'?Math.PI:m==='scythe'&&!modern?-Math.PI/2:
+    twin?(modern?-.54:1.03):m==='wand'?-.77:m==='spear'?-.81:m==='sword'?-.30:0;
+  for(let j=0;j<=(twin?1:0);j++){
+   const w=j?r.weaponL10:a;
+   if(!w?.visible||w.parent!==r.chest)continue;
+   const s=j?-1:1,x=(twin?(a.name==='Tutulma Çiftesi'?.213:modern?.154:row[1]):row[1])*s;
+   w.position.set(x,y,-depth).applyMatrix4(mount213);
+   angle213.set(bow?tilt:Math.PI/2+tilt,bow?roll:0,-s*row[2],'ZXY');
+   w.quaternion.setFromEuler(angle213).premultiply(basis213);
+   if(!bow&&roll)w.rotateZ(roll*s);
+   w.updateWorldMatrix(false,true);
+   const o=j?(slot.b||(slot.b=buckle(r.chest))):slot.a;
+   o.visible=true;
+   o.matrix.copy(mount213).multiply(turn213.makeScale(1,1,depth-.032).setPosition(x,y,-.05));
+   o.matrixWorldNeedsUpdate=true;
   }
  }
+ u170=function(r){
+  const result=pose213.apply(this,arguments);
+  if(P?.rig===r&&r?.kg170)carry(r,r.kg170);
+  return result;
+ };
  function flow(r,K,f){
   const yaw=r.yaw.rotation.y,px=P.x,pz=P.z,t=T;
   if(!Number.isFinite(t+yaw+px+pz))return;
   let s=K.flow213;
   if(!s)s=K.flow213={x:0,z:0,vx:0,vz:0,px,pz,yaw,t};
   const dt=t-s.t,dx=px-s.px,dz=pz-s.pz,d=yaw-s.yaw;
-  if(!dt&&s.f===f)return carry(r,s); // aynı karede ikinci kamera / duraklatma
+  if(!dt&&s.f===f)return; // aynı karede ikinci kamera / duraklatma
   s.t=t;s.px=px;s.pz=pz;s.yaw=yaw;s.f=f;
   if(dt<0||dt>.18||dx*dx+dz*dz>2.25)s.x=s.z=s.vx=s.vz=0;
   else if(dt>0){
@@ -144,7 +221,6 @@
     s.vz+=((tz-s.z)*94-14*s.vz)*h;s.z+=s.vz*h;
    }
   }
-  carry(r,s);
   const {b,lo,hi,pos,w,length}=f,a=pos.array;
   const quiet=reduced&&reduced.matches,scale=Math.min(1.12,length)*(quiet?.52:1);
   const phase=quiet?0:t*3.9+(r.ph||0)*.54;
