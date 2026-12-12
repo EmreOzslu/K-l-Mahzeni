@@ -3,12 +3,13 @@ let NORIG=false;
 let UID=(Date.now()%1e8)|0;
 const tierM=(il,p)=>p?Math.sqrt(1+(il-1)*.12):1+(il-1)*.15;
 function rollAff(a,il){const v=R(a.a,a.b)*tierM(il,a.p);return a.f?Math.round(v*10)/10:Math.max(1,Math.round(v));}
-const baseOf=n=>{for(const s in BASES)for(const b of BASES[s])if(b.n===n)return b;return null;};
+const GEARBASE222=new Map();
+const baseOf=n=>{if(GEARBASE222.has(n))return GEARBASE222.get(n);for(const s in BASES)for(const b of BASES[s])if(b.n===n)return b;return null;};
 function rarCls(it){if(it.kind==='support')return'rs';if(it.kind==='charm')return'rch';if(it.kind==='waystone')return'r'+it.rar;return'r'+it.rar;}
 function affPool(it){if(it.kind==='waystone')return WMODS.filter(a=>!it.mods.some(m=>m.k===a.k));const sl=it.slot;return AFF.filter(a=>(!a.sl||a.sl.includes(sl))&&!it.mods.some(m=>m.k===a.k));}
 function addRandMod(it){const pool=affPool(it);if(!pool.length)return false;const a=wpick(pool,x=>x.w||5);
  const v=it.kind==='waystone'?RI(a.a,a.b):rollAff(a,it.il);it.mods.push({k:a.k,v});return true;}
-function setDefs(it){const b=baseOf(it.base);it.def={};if(!b||!b.d)return;const m=(DEFM[it.slot]||0)*(1+(b.t||0)*.18),il=it.il;
+function setDefs(it){const b=baseOf(it.km222?.from||it.base);it.def={};if(!b||!b.d)return;const m=(DEFM[it.slot]||0)*(1+(b.t||0)*.18),il=it.il;
  const arm=Math.round((12+il*4)*m*R(.85,1.15)),eva=Math.round((12+il*4)*m*R(.85,1.15)),es=Math.round((6+il*1.7)*m*R(.85,1.15));
  if(b.d==='arm')it.def.armor=arm;else if(b.d==='eva')it.def.eva=eva;else if(b.d==='es')it.def.es=es;else if(b.d==='armes'){it.def.armor=Math.round(arm*.6);it.def.es=Math.round(es*.6);}}
 function nameItem(it){if(it.kind!=='gear'||it.rar===4)return;
