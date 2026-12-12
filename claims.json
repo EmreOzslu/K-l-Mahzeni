@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-BEKCI-KAPI-0741": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-bekci-kapi-0741",
-      "branch": "dot/ultra-bekci-kapi-0741",
-      "base": "148dc42a6934ddb711a18ff6f43e80875b642b68",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/kapi_muhru.py",
-        "assets/hero/kapimuhru.glb"
-      ]
-    },
     "FAB-SOVALYE-EJDER-0748": {
       "agent": "gpt-6.3-astra",
       "id": "fab-sovalye-ejder-0748",
@@ -20,6 +8,18 @@
       "base": "90a2265ca1c8c4bea0ab454423e26eda33959242",
       "paths": [
         "src/js/x/192_ejder_kilici.js"
+      ]
+    },
+    "FAB-AVCI-PATIKA-0749": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-avci-patika-0749",
+      "branch": "dot/ultra-avci-patika-0749",
+      "base": "83cd56a501fe408ab8e707933a6adaf2eeb9cd20",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/patika_derisi.py",
+        "assets/hero/patikaderisi.glb"
       ]
     }
   }
