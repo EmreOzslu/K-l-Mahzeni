@@ -1,4 +1,5 @@
 """python tools/tests/kiyamet.py [--replay] · GLB, skeleton and optional Blender replay."""
+from collections import Counter
 from hashlib import sha1
 import json
 import math
@@ -41,8 +42,10 @@ def check(model, prefix, caps=(11078, 4150)):
     digest = sha1(f'blob {len(gear.raw)}\0'.encode()+gear.raw).hexdigest()[:8]
     assert f"pair183('{prefix}','assets/hero/{name}.glb?v={digest}'" in loader
     pieces = {m['name']: m['primitives'] for m in gear.doc['meshes']}
-    assert sorted(pieces) == [prefix+'_armor', prefix+'_helm']
-    for piece, limit in [(prefix+'_armor', caps[0]), (prefix+'_helm', caps[1])]:
+    limits = {prefix+'_'+slot: cap for slot, cap in zip(('armor','helm'), caps) if cap is not None}
+    assert pieces.keys() == limits.keys()
+    assert gear.doc['scenes'][0]['nodes'] == [0,*range(len(skin['joints']), len(gear.doc['nodes']))]
+    for piece, limit in limits.items():
         p, = pieces[piece]
         attr = p['attributes']
         vs, ns, cs, js, ws = [gear.rows(attr[k]) for k in ('POSITION', 'NORMAL', 'COLOR_0', 'JOINTS_0', 'WEIGHTS_0')]
@@ -57,6 +60,17 @@ def check(model, prefix, caps=(11078, 4150)):
             a,b,c = [vs[i] for i in indices[k:k+3]]
             u,v = ([x-y for x,y in zip(z,a)] for z in (b,c))
             assert math.hypot(*(u[i]*v[i-1]-v[i]*u[i-1] for i in range(3))) > 1e-9
+        if prefix == 'KulTaci':
+            # Rigid head binding, unbroken shell edges, room for the Witch's braid.
+            head = next(i for i,j in enumerate(skin['joints']) if gear.doc['nodes'][j]['name']=='head')
+            assert all(j[0]==head and w[0]==255 for j,w in zip(js,ws))
+            assert all(y>1.62 and (abs(x)>.036 or z>-.03 or y>1.72) for x,y,z in vs)
+            assert len(gear.raw)<85_000 and len(gear.doc['meshes'])==1
+            edges = Counter()
+            for i in range(0,len(indices),3):
+                a,b,c = indices[i:i+3]
+                edges.update(((a,b),(b,c),(c,a)))
+            assert all(n==1 and edges[b,a]==1 for (a,b),n in edges.items())
         print(piece,len(vs),'vertices',len(indices)//3,'triangles')
     print('OK',digest,len(gear.raw),'bytes')
     return gear.raw
@@ -67,6 +81,7 @@ def main():
     originals = {k: check(model, k) for k in ('Kiyamet', 'Pul', 'Ejder')}
     # Same 53 names as the Knight, but not the same inverse binds.
     originals['Sarnic'] = check(Asset('bekci'), 'Sarnic', (7000, 1081))
+    originals['KulTaci'] = check(Asset('cadi'), 'KulTaci', (None, 2000))
     if '--replay' in sys.argv:
         with TemporaryDirectory() as temp:
             def build(script, out):
@@ -76,6 +91,7 @@ def main():
             build('kiyamet.py', Path(temp)/'kiyamet.glb')
             build('pul_ejder.py', temp)
             build('sarnic.py', Path(temp)/'sarnic.glb')
+            build('kultaci.py', Path(temp)/'kultaci.glb')
             for name, raw in originals.items():
                 assert (Path(temp)/(name.lower()+'.glb')).read_bytes()==raw, name
             print('OK: all GLBs reproduced byte-for-byte')

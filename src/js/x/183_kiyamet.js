@@ -1,33 +1,38 @@
-/* Kül Şövalyesi ve Zincir Bekçisi · tek giydirme kancası. İsim, özellik ve kayıt üretilmez.
+/* Tekli ve çift ekipman · tek giydirme kancası. İsim, özellik ve kayıt üretilmez.
    Eşyanın sabit taban adı + nadirliği görünümü seçer; karışık çiftler de bağımsızdır. */
 {
  const previous=eq170,gear183=Object.create(null);
  function pair183(prefix,url,armor,helm,min,max,cls='sovalye'){
   const slots=gear183[cls]||(gear183[cls]={armor:Object.create(null),helm:Object.create(null)});
-  const pack={prefix,url,min,max,ready:null,loading:false,retry:0};
-  slots.armor[armor]=slots.helm[helm]=pack;
+  const pack={prefix,url,armor,helm,min,max,ready:null,loading:false,retry:0};
+  if(armor)slots.armor[armor]=pack;
+  if(helm)slots.helm[helm]=pack;
  }
  pair183('Kiyamet','assets/hero/kiyamet.glb?v=915ed2db','Kıyamet Plakası','Kıyamet Miğferi',2,Infinity);
  pair183('Pul','assets/hero/pul.glb?v=60d4d4bc','Pul Zırh','Çelik Tolga',0,1);
  pair183('Ejder','assets/hero/ejder.glb?v=18aa87e4','Ejder Pulu Zırh','Ejder Kemiği Miğfer',2,3);
  pair183('Sarnic','assets/hero/sarnic.glb?v=879f8230','Kül Levha','Kül Dökme Miğfer',2,3,'bekci');
+ pair183('KulTaci','assets/hero/kultaci.glb?v=c96c002c',null,'Kül Tacı',3,3,'cadi');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
   const fail=()=>{pack.loading=false;pack.retry=performance.now()+30000;};
   loader.load(pack.url,asset=>{
-   const armor=asset.scene.getObjectByName(pack.prefix+'_armor'),helm=asset.scene.getObjectByName(pack.prefix+'_helm');
+   const armor=pack.armor&&asset.scene.getObjectByName(pack.prefix+'_armor');
+   const helm=pack.helm&&asset.scene.getObjectByName(pack.prefix+'_helm');
+   if((pack.armor&&!armor)||(pack.helm&&!helm))return fail();
    for(const mesh of [armor,helm]){
-    if(!mesh?.isSkinnedMesh||!mesh.geometry.attributes.color||
+    if(!mesh)continue;
+    if(!mesh.isSkinnedMesh||!mesh.geometry.attributes.color||
        mesh.skeleton.bones.length!==reference.skeleton.bones.length||
        !mesh.skeleton.bones.every((bone,i)=>bone.name===reference.skeleton.bones[i].name&&
           mesh.skeleton.boneInverses[i].equals(reference.skeleton.boneInverses[i])))return fail();
    }
-   // Çift başına tek köşe boyalı malzeme; doku veya ikinci iskelet kopyalanmaz.
-   const m=armor.material,base=reference.material;
+   // Paket başına tek köşe boyalı malzeme; doku veya ikinci iskelet kopyalanmaz.
+   const m=(armor||helm).material,base=reference.material;
    m.userData.rim170=base.userData.rim170;m.userData.kafesTint=base.userData.kafesTint;
    m.onBeforeCompile=base.onBeforeCompile;m.customProgramCacheKey=base.customProgramCacheKey;
-   pack.ready={armor:armor.geometry,helm:helm.geometry,material:m};pack.loading=false;
+   pack.ready={armor:armor?.geometry,helm:helm?.geometry,material:m};pack.loading=false;
   },undefined,fail);
  }
  function select183(table,item,reference){
@@ -48,10 +53,12 @@
   if(!armor&&!helm&&!K.kiyamet183)return result;
   const orig=K.kiyamet183||(K.kiyamet183={body:body.geometry,head:head.geometry,bm:body.material,hm:head.material});
   if(armor)for(const piece of K.kafes)piece.visible=false; // eski göğüs kayışı
-  if(orig.armor===armor&&orig.helm===helm)return result;
-  body.geometry=armor?armor.armor:orig.body;body.material=armor?armor.material:orig.bm;
-  head.geometry=helm?helm.helm:orig.head;head.material=helm?helm.material:orig.hm;
-  orig.armor=armor;orig.helm=helm;
+  if((orig.armor||null)!==armor){
+   body.geometry=armor?armor.armor:orig.body;body.material=armor?armor.material:orig.bm;orig.armor=armor;
+  }
+  if((orig.helm||null)!==helm){
+   head.geometry=helm?helm.helm:orig.head;head.material=helm?helm.material:orig.hm;orig.helm=helm;
+  }
   return result;
  };
 }

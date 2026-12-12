@@ -97,8 +97,8 @@ pos, faces, paint, weights = [], [], [], []
 
 
 def pack(dest, source=SOURCE, title='Kırık Çan'):
-    """Write this pair, leaving an empty work list for the next asset."""
-    assert len(meshes) == 2
+    """Write an isolated slot or pair, leaving an empty work list for the next asset."""
+    assert 1 <= len(meshes) <= 2
     raw = source.read_bytes()
     n = struct.unpack_from('<I', raw, 12)[0]
     hero = json.loads(raw[20:20+n])
@@ -112,7 +112,7 @@ def pack(dest, source=SOURCE, title='Kırık Çan'):
     # order. No importer re-bake, animation, runtime rig or image duplication.
     raw_out=bytearray()
     doc={'asset':{'version':'2.0','generator':'Kül Mahzeni / Blender '+title},
-         'scenes':[{'nodes':[0,len(joints),len(joints)+1]}],'scene':0,
+         'scenes':[{'nodes':[0,*range(len(joints),len(joints)+len(meshes))]}],'scene':0,
          'meshes':[],'nodes':[],'bufferViews':[],'accessors':[],
          'materials':[{'name':'Forged','doubleSided':True,'pbrMetallicRoughness':{'metallicFactor':.45,'roughnessFactor':.61}}]}
 
