@@ -89,6 +89,21 @@ const cue262=(()=>{
  }
  function live(q){return MODE==='play'&&P===q.p&&Z===q.z&&!P.dead&&P.eq?.weapon===q.w&&!NET.cosm;}
  function current(q){return live(q)&&P.actStamp===q.stamp&&P.actSk===q.s.sk&&P.act&&!(P.roll>0);}
+ // Two damped early reflections. No feedback loop or per-hit delay nodes.
+ let room;
+ function reflect(c,g){
+  if(LOW||!c.createDelay||Z?.kind!=='dungeon')return;
+  if(room?.ctx!==c||room.out!==AU.m){
+   const input=c.createBiquadFilter();input.type='lowpass';input.frequency.value=2400;
+   for(const [seconds,level] of [[.071,.18],[.137,.09]]){
+    const delay=c.createDelay(.2),send=c.createGain();
+    delay.delayTime.value=seconds;send.gain.value=level;
+    input.connect(delay);delay.connect(send);send.connect(AU.m);
+   }
+   room={ctx:c,out:AU.m,input};
+  }
+  g.connect(room.input);
+ }
  function play(q,phase,hard){
   const c=AU.ctx;
   if(!c||c.state!=='running'||!AU.m||!audible10()||!(+SET.sfxVol>0))return false;
@@ -103,6 +118,7 @@ const cue262=(()=>{
    const gain=epic?.72:weighted?.61:phase==='wind'?.17:phase==='rest'?.13:phase==='hit'?(hard?.63:.53):phase==='wave'?.39:.38;
    g.gain.value=gain*(phase==='hit'?Math.min(1,+SET.impact):1)*(VOL10.ok?1:clamp(+SET.sfxVol,0,1));
    source.connect(g);g.connect(AU.m);
+   if(phase==='hit'||phase==='wave')reflect(c,g);
    source.onended=()=>{if(ctx===c)playing=Math.max(0,playing-1);source.disconnect();g.disconnect();};
    source.start();playing++;return true;
   }catch(_){return false;}

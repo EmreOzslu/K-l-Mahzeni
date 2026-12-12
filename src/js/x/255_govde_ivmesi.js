@@ -121,6 +121,26 @@ const FULL268=(()=>{
      U0.rotation.x-=lift*.46;
     }
    }
+   // Continue the lower body's stride while the upper body completes
+   // the cut. Each class braces and releases on its own contact clock.
+   const coil=phase(t0,-1,-.42)*(1-phase(t0,-.42,.04));
+   const release=phase(t0,-.19,.14)*(1-phase(t0,.22,.94));
+   const snap=(release-coil)*dir*amount;
+   if(!planted&&melee){
+    r.hips.rotation.y+=turn*.42;
+    r.hips.rotation.z+=snap*.094;
+   }
+   if(c==='dansci'){
+    r.hips.rotation.y+=snap*.26;
+   }else if(c==='bekci'||c==='rahip'){
+    r.hips.position.y-=release*.045*amount;
+   }else if(c==='rahibe'){
+    r.hips.position.z+=amount*(release*.135-coil*.084);
+   }else if(!melee){
+    const bow=c==='avci'||c==='arbalet';
+    r.hips.rotation.y+=snap*(bow?.075:.125);
+    r.hips.position.y+=amount*(bow?-.032:.048)*coil;
+   }
    // Upper body sails through instead of stopping at the hip's peak.
    const chestYaw=shoulder*dir*amount*upper*sweep,dx=(upper*.16+follow*.10)*amount*front*sweep;
    r.chest.rotation.y+=chestYaw+(planted?.18:.55)*turn;

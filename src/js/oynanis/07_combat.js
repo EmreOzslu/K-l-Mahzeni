@@ -24,7 +24,7 @@ function spawnEnemy(z,t,x,y,rar,o){o=o||{};const d=o.boss?BOSS[t]:ENEMY[t];if(!d
  const hpm=rar===3?1:rar===2?3.5:rar===1?1.8:1;
  const e={t,d,rig,x,z:y,r:.32*(d.sc||1)*sz,hp:d.hp*zm.hp*hpm*(o.hpMul||1),dmg:d.dmg*zm.dmg*(rar===2?1.35:rar===1?1.12:1),spd:d.spd*zm.spd*R(.92,1.08),rar,aff:[],name:d.n,
   res:Object.assign({phys:0,fire:0,cold:0,light:0},d.res||{}),ail:{ign:0,ignD:0,frz:0,frozen:0,shock:0,stunB:0,stunned:0,vuln:0},aggro:!!o.aggro,cd:R(.5,1.5),act:null,actT:0,actDur:0,
-  face:R(0,6),flash:0,hurt:0,dead:0,boss:!!o.boss,breach:!!o.breach,ev:!!o.ev,summon:!!o.summon,xpm:o.xpm==null?1:o.xpm,tm:{sk:R(2,5)},kb:[0,0]};
+  face:R(0,6),flash:0,hurt:0,dead:0,boss:!!o.boss,breach:!!o.breach,ev:!!o.ev,summon:!!o.summon,xpm:o.xpm==null?1:o.xpm,tm:{sk:R(2,5),lane:z.enemies.length%2?1:-1},kb:[0,0]};
  e.max=e.hp;
  if(rar===1&&o.aff)e.aff=o.aff.slice();
  if(rar===2){e.aff=shuffle(Object.keys(ELITE)).slice(0,RI(2,3));e.name=pick(RN1)+' '+pick(RN2);}
@@ -107,7 +107,17 @@ function basicAI(e,dt,d,dx,dz,slow){let[tg,td]=pickTarget(e,d);const tx=tg.x-e.x
   if(ai==='summoner'){e.tm.sum=(e.tm.sum==null?R(1,3):e.tm.sum)-dt;if(e.tm.sum<=0&&d<11){e.tm.sum=R(6,8);const mine=Z.enemies.filter(o=>o.owner===e&&!o.dead).length;if(mine<4){enemyAct(e,'cast',.9);e.sumNow=1;sfx('summon');
     for(let k=0;k<2;k++){const a=R(0,6.28),x=e.x+Math.sin(a)*1.8,z=e.z+Math.cos(a)*1.8;if(blocked(x,z,.4))continue;ringFx(x,z,0x60ff80,.2,1.3,.6);decal(TEX.rune,x,z,1.6,0x60ff80,.6,1.5,true);
      after(.6,()=>{if(e.dead)return;const m=spawnEnemy(Z,'zombie',x,z,0,{summon:1,aggro:1,xpm:.4});if(m){m.owner=e;m.rig.root.position.y=-1;m.rise=1;}});}return 0;}}}
-  if(los&&td<9.5){if(td<3.5&&e.cd>.3){mvAway(e,tx,tz,td,e.spd*slow*dt);spd=e.spd;}else if(e.cd<=0){enemyAct(e,e.d.bow?'shoot':'cast',.7);}}
+  if(los&&td<9.5){if(td<3.5&&e.cd>.3){
+   // Retreat diagonally when cornered; never slide through dungeon walls.
+   const ux=tx/(td||1),uz=tz/(td||1),s=e.spd*slow*dt;
+   if(!blocked(e.x-ux*.65,e.z-uz*.65,e.r))mvAway(e,tx,tz,td||1,s);
+   else{
+    let lane=e.tm.lane||1;
+    if(blocked(e.x+lane*uz*.55,e.z-lane*ux*.55,e.r))lane=-lane;
+    e.tm.lane=lane;moveEnt(e,uz*lane*s,-ux*lane*s,e.r);
+   }
+   spd=e.spd;
+  }else if(e.cd<=0){enemyAct(e,e.d.bow?'shoot':'cast',.7);}}
   else{chase(e,dx,dz,d,e.spd*slow*dt,los);spd=e.spd;}return spd;}
  if(ai==='blink'){e.tm.bl=(e.tm.bl||R(3,5))-dt;if(e.tm.bl<=0&&d>2.5&&d<11){e.tm.bl=R(3.5,5.5);blinkTo(e,P.x+R(-1.5,1.5),P.z+R(-1.5,1.5));}}
  if(ai==='leaper'){e.tm.lp=(e.tm.lp==null?R(1,2.5):e.tm.lp)-dt;if(e.tm.lp<=0&&d>2.8&&d<8.5&&los&&tg===P){e.tm.lp=R(3,4.5);const x1=P.x,z1=P.z,x0=e.x,z0=e.z;enemyAct(e,'claw',.75);e.hitAt=2;
@@ -121,7 +131,11 @@ function basicAI(e,dt,d,dx,dz,slow){let[tg,td]=pickTarget(e,d);const tx=tg.x-e.x
     for(const o of Z.enemies)if(o!==ex&&!o.dead&&dist(o.x,o.z,ex.x,ex.z)<2.3){o.hp-=ex.dmg;if(o.hp<=0)killEnemy(o);}ex.xpm=1;killEnemy(ex,null,{dx:0,dz:0,over:1,el:'fire',big:1});}});
    e.onAct=()=>{const s=1+Math.sin(T*30)*.06;e.rig.body.scale.setScalar((e.d.sc||1)*s*1.08);e.rig.mats.forEach(m=>m.emissive&&m.emissive.setHex(Math.sin(T*25)>0?0x804000:0x200000));};return 0;}}
  let gx=dx,gz=dz,gd=d;if(tg!==P){gx=tx;gz=tz;gd=td;}
- if(ai==='flank'&&gd>2.4&&tg===P){const sd=(e.t.charCodeAt(0)+Math.floor(e.ph*10))%2?1:-1;const a=Math.atan2(dx,dz)+sd*.9;gx=Math.sin(a)*d;gz=Math.cos(a)*d;}
+ if(ai==='flank'&&gd>reach&&tg===P&&los){
+  const a=(e.tm.lane||1)*.86*clamp((gd-reach)/2,0,1),sn=Math.sin(a),cs=Math.cos(a);
+  const x=dx*cs+dz*sn,z=dz*cs-dx*sn;
+  if(!blocked(e.x+x*.72/d,e.z+z*.72/d,e.r)){gx=x;gz=z;}
+ }
  if(gd>reach){chase(e,gx,gz,Math.hypot(gx,gz)||1,e.spd*slow*dt,los);spd=e.spd;}
  else if(e.cd<=0){
   if(ai==='slammer'){enemyAct(e,'slam',1);const a=e.face,sx=e.x+Math.sin(a)*1.1*(e.d.sc||1),sz=e.z+Math.cos(a)*1.1*(e.d.sc||1);
@@ -144,7 +158,16 @@ function bossAI(e,dt,d,dx,dz,slow){const t=e.tm;if(e.phT>0){e.phT-=dt;e.shieldT=
  e.face=Math.atan2(dx,dz);let spd=0;
  if(d>2.8){chase(e,dx,dz,d,e.spd*slow*dt,true);spd=e.spd;}
  t.pat=(t.pat==null?1.5:t.pat)-dt;
- if(t.pat<=0){const p=pick(e.d.pat);if(doPattern(e,p,d,dx,dz))t.pat=(e.ph3?1.1:e.ph2?1.5:2.3)*R(.85,1.15);else t.pat=.3;}
+ if(t.pat<=0){
+  const pool=e.d.pat;let p=pick(pool);
+  if(p===t.previous277&&!t.retry277){
+   const start=pool.indexOf(p);
+   for(let i=1;i<pool.length&&p===t.previous277;i++)p=pool[(start+i)%pool.length];
+  }
+  if(doPattern(e,p,d,dx,dz)){
+   t.previous277=p;t.retry277=false;t.pat=(e.ph3?1.1:e.ph2?1.5:2.3)*R(.85,1.15);
+  }else{t.retry277=true;t.pat=.3;}
+ }
  return spd;}
 function doPattern(e,p,d,dx,dz){const a=Math.atan2(dx,dz),el=e.d.el,dm=e.dmg,col=el==='fire'?0xff5020:el==='cold'?0x50a0ff:el==='light'?0xc060ff:0xff3020,sc=e.d.sc||2;
  switch(p){

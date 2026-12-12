@@ -136,13 +136,42 @@ function decal(tex,x,z,size,col,op,life,blend,zone){const ZZ=zone||Z;if(!ZZ)retu
 function updateDecals(dt){if(!Z)return;for(let i=Z.decals.length-1;i>=0;i--){const d=Z.decals[i];if(d.life>900)continue;d.life-=dt;if(d.life<4)d.m.material.opacity=d.op*Math.max(0,d.life/4);if(d.life<=0){Z.group.remove(d.m);decalFree10(d.m);Z.decals.splice(i,1);}}}
 
 /* ---------- lights ---------- */
-const DL=[];let lightSort=0,lightCand=[];
+const DL=[];let lightSort=0,lightCand=[],lightZone277=null;
 function addLight(x,y,z,c,i,t){DL.push({x,y,z,c:new THREE.Color(c),i,t,max:t});}
 function updateLights(dt,T){
  for(let i=DL.length-1;i>=0;i--){DL[i].t-=dt;if(DL[i].t<=0)DL.splice(i,1);}
- lightSort-=dt;if(lightSort<=0&&Z){lightSort=.25;lightCand=Z.lights.filter(l=>Math.abs(l.x-P.x)<15&&Math.abs(l.z-P.z)<15).sort((a,b)=>dist(a.x,a.z,P.x,P.z)-dist(b.x,b.z,P.x,P.z));}
- const dyn=DL.slice().sort((a,b)=>b.i-a.i).slice(0,2);let li=0;
- for(const d of dyn){if(li>=LP.length)break;const l=LP[li++];l.position.set(d.x,d.y,d.z);l.color.copy(d.c);l.intensity=d.i*(d.t/d.max);l.distance=9;}
+ rankLights277(dt,T);
+}
+function rankLights277(dt,T){
+ lightSort-=dt;
+ if(Z&&(lightSort<=0||lightZone277!==Z)){
+  lightZone277=Z;lightSort=.25;lightCand.length=0;
+  // Keep only lights that can reach an existing pool slot.
+  for(const l of Z.lights){
+   const x=l.x-P.x,z=l.z-P.z;
+   if(Math.abs(x)>=15||Math.abs(z)>=15)continue;
+   const d=x*x+z*z;let i=lightCand.length;
+   while(i>0){
+    const o=lightCand[i-1],dx=o.x-P.x,dz=o.z-P.z;
+    if(dx*dx+dz*dz<=d)break;
+    i--;
+   }
+   if(i>=LP.length)continue;
+   for(let j=Math.min(LP.length-1,lightCand.length);j>i;j--)lightCand[j]=lightCand[j-1];
+   lightCand[i]=l;
+  }
+ }
+ // Rank by remaining brightness. A fading burst frees its slot naturally.
+ let first=null,second=null,top=0,next=0,li=0;
+ for(const d of DL){
+  const power=d.i*d.t/d.max;
+  if(power>top){second=first;next=top;first=d;top=power;}
+  else if(power>next){second=d;next=power;}
+ }
+ for(;li<2&&li<LP.length;li++){
+  const d=li?second:first;if(!d)break;
+  const l=LP[li];l.position.set(d.x,d.y,d.z);l.color.copy(d.c);l.intensity=li?next:top;l.distance=9;
+ }
  for(const s of lightCand){if(li>=LP.length)break;const l=LP[li++];l.position.set(s.x,s.y,s.z);l.color.setHex(s.c);l.distance=s.r||8.5;
   l.intensity=s.i*(s.fl?(.82+.12*Math.sin(T*9+s.x)+.08*Math.sin(T*23+s.z)):1);}
  for(;li<LP.length;li++)LP[li].intensity=0;
@@ -166,8 +195,10 @@ function gameView03(){
  return innerWidth<innerHeight?tall03:wide03;
 }
 function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.body.classList.contains('mob')?.81:1.35,view=gameView03(),
- h=(view?view.h:port?19:13.8)*cam.zoom*cm,back=(view?view.back:port?9:7.6)*cam.zoom*cm;
- const k=snap?1:1-Math.exp(-dt*7);{const kk=1-Math.exp(-dt*2.6);CLA.x=lerp(CLA.x,(INP.mv.x||0)*CLA.m,kk);CLA.z=lerp(CLA.z,(INP.mv.z||0)*CLA.m*.8,kk);}const lx=CLA.x,lz=CLA.z;cam.x=lerp(cam.x,P.x+lx,k);cam.z=lerp(cam.z,P.z+lz,k);
+ focus=!snap&&MODE==='play'&&Z?.kind==='dungeon'&&CAM7.zone===Z&&!P.dead&&cam.zoom>.8&&cam.zoom<1.3,
+ zoom=cam.zoom*cm*(focus?CAM7.m:1),
+ h=(view?view.h:port?19:13.8)*zoom,back=(view?view.back:port?9:7.6)*zoom;
+ const k=snap?1:1-Math.exp(-dt*7);{const kk=1-Math.exp(-dt*2.6);CLA.x=lerp(CLA.x,(INP.mv.x||0)*CLA.m,kk);CLA.z=lerp(CLA.z,(INP.mv.z||0)*CLA.m*.8,kk);}const lx=CLA.x+(focus?CAM7.x:0),lz=CLA.z+(focus?CAM7.z:0);cam.x=lerp(cam.x,P.x+lx,k);cam.z=lerp(cam.z,P.z+lz,k);
  const s=cam.shake*cam.shake*.48*(SET.shkM==null?1:SET.shkM);
  const phase=cam.shakePhase=((cam.shakePhase||0)+dt*53)%(20*Math.PI);
  const sx=s*Math.sin(phase)*.5,sz=s*Math.sin(phase*1.3)*.4;cam.shake=Math.max(0,cam.shake-dt*2.2);

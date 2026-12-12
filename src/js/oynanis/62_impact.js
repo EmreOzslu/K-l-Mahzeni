@@ -16,11 +16,19 @@ function impSpray(x,z,dx,dz,el,n,spd,big){const cols=IMPC[el]||IMPC.phys;const l
  if(!o?.local272){const hs=e.dead?(heavy?.1:.055):big?.045:.022;hitstop(hs);camPunch(dx,dz,(big?.32:.12)*SET.impact);if(big)shake(heavy?.28:.16);
  if(accent){document.body.classList.remove('imp');void document.body.offsetWidth;document.body.classList.add('imp');try{cam.zoomT=.95;setTimeout(()=>{cam.zoomT=1;},90);}catch(_){}}
  }
- /* 4) ölüm: havaya savrulma, dönerek düşme, kemik/kan patlaması */if(e.dead&&!e.fling&&!heavy){e.fling=1;const f=6+k*7;e.dvx=dx/l*f;e.dvz=dz/l*f;e.fvy=4+k*5;e.fy=0;e.fspin=R(-9,9);impSpray(e.x,e.z,dx,dz,'phys',18,11,true);impactDecal(TEX.crack||null,e.x,e.z,1.6,0x2a0606,.7,6);}
+ /* 4) ölüm: havaya savrulma, dönerek düşme, kemik/kan patlaması */if(e.dead&&!e.fling&&!heavy&&!e.gone&&!e.ash&&!e.shock277&&!SET.nf12&&!KOR182.reduce.matches){
+  const fin=s?.combo>=2,force=clamp((o?.kb||3)*.14,.3,1),side=s?.combo===1?-1:1;
+  e.fling=1;const f=2.8+force*4+(fin?2:0);
+  e.dvx=dx/l*f;e.dvz=dz/l*f;e.fvy=1.7+2.4*force+(fin?1.4:0);
+  e.fy=0;e.fspin=side*(1.4+force*1.8);e.bounces277=0;
+ }
  }catch(x){}return r;};}
 /* her kare: zıplama, eğilme, savrulma uçuşu */
 let IMPL=performance.now();function impFrame(){const now=performance.now();const dt=Math.min(.05,(now-IMPL)/1000);IMPL=now;if(!Z||!Z.enemies||MODE!=='play')return;const pz=typeof panelOpen==='function'&&panelOpen();if(pz)return;for(const e of Z.enemies){if(!e.rig)continue;const R0=e.rig.root,B=e.rig.body;
- if(e.dead&&e.fling&&e.fvy!=null){e.fy+=e.fvy*dt;e.fvy-=22*dt;if(e.fy<=0){e.fy=0;if(Math.abs(e.fvy)>3){e.fvy=-e.fvy*.28;e.dvx*=.5;e.dvz*=.5;smoke(e.x,.2,e.z,3,null,.3,.6,SURFACE_HAZE276);}else e.fvy=null;}R0.position.y=e.fy;B.rotation.z+=e.fspin*dt*(e.fy>0?1:.1);continue;}
+ if(e.dead&&e.fling&&e.fvy!=null){e.fy+=e.fvy*dt;e.fvy-=22*dt;if(e.fy<=0){e.fy=0;if(Math.abs(e.fvy)>3&&!e.bounces277){e.bounces277=1;e.fvy=-e.fvy*.28;e.dvx*=.5;e.dvz*=.5;smoke(e.x,.2,e.z,3,null,.3,.6,SURFACE_HAZE276);}else e.fvy=null;}R0.position.y=e.fy;B.rotation.z+=e.fspin*dt*(e.fy>0?1:.1);continue;}
+ if(e.dead&&e.shock277&&e.dead<.32&&!SET.nf12&&!KOR182.reduce.matches){
+  B.rotation.z=Math.sin(e.dead*86)*.22*(1-e.dead/.32);
+ }
  if(e.dead)continue;if(e.hop>0){e.hopT=(e.hopT||0)+dt;const h=Math.max(0,Math.sin(Math.min(1,e.hopT/.22)*Math.PI))*e.hop;R0.position.y=h;if(e.hopT>=.22){e.hop=0;e.hopT=0;R0.position.y=0;}}
  if(e.tilt>0){e.tilt=Math.max(0,e.tilt-dt*3.2);B.rotation.x=-e.tilt*.9;if(!e.tilt)B.rotation.x=0;}
  if(e.jit>0){e.jit-=dt;R0.position.x=e.x+R(-.06,.06);R0.position.z=e.z+R(-.06,.06);}}}

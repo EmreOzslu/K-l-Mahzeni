@@ -28,7 +28,7 @@ addEventListener('resize',()=>reflowHud(60));addEventListener('orientationchange
 function padKey(i){return PAD.glyph?['✕','□','△','R1','R2','○','↓'][i]:(HMODE==='mob'?'':['Spc','1','2','3','4','⇧','T'][i]);}
 function nextLocked(i){if(!P||!CLASSES[P.cls])return null;const L=CLASSES[P.cls].sk.filter(k=>SKILLS[k]&&(SKILLS[k].lvl||1)>P.lvl&&!P.load.includes(k)).sort((x,y)=>SKILLS[x].lvl-SKILLS[y].lvl);let n=0;for(let j=0;j<i;j++)if(!P.load[j])n++;return L[n]||null;}
 function skillBtnHTML(i){const key=P.load[i];const sk=key&&SKILLS[key];const nl=!sk&&nextLocked(i);const ic=sk?ICON[sk.ic]:nl?ICON[SKILLS[nl].ic]||ICON.empty:ICON.empty;
- return `<div class="ic${nl?' lk':''}"><svg viewBox="0 0 24 24">${ic}</svg></div>${nl?`<span class="lkv">Sv ${SKILLS[nl].lvl}</span>`:''}<div class="cd"></div><span class="ct"></span><span class="k">${padKey(i)}</span>${i?'':'<i class="hg-ico hg-skull"></i>'}`;}
+ return `<div class="ic${nl?' lk':''}"><svg viewBox="0 0 24 24">${ic}</svg></div>${nl?`<span class="lkv">Sv ${SKILLS[nl].lvl}</span>`:''}<div class="cd"></div><span class="ct"></span><span class="k">${padKey(i)}</span>${i?'':'<i class="hg-ico hg-skull"></i><span class="chain277" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'}`;}
 function autoLoad(){if(!P||!P.cls||!CLASSES[P.cls])return false;if(!Array.isArray(P.load))P.load=[];while(P.load.length<5)P.load.push(null);P.load.length=5;const CS=CLASSES[P.cls].sk;for(let i=0;i<5;i++){const k=P.load[i];if(k&&(!SKILLS[k]||!CS.includes(k)||(SKILLS[k].lvl||1)>P.lvl)){P.load[i]=null;}}for(let i=0;i<5;i++)for(let j=0;j<i;j++)if(P.load[i]&&P.load[i]===P.load[j])P.load[i]=null;if(!P.load[0]){const f=CS.find(k=>SKILLS[k]&&(SKILLS[k].lvl||1)<=P.lvl&&!P.load.includes(k));if(f)P.load[0]=f;}if(P.skSeen)P.skSeen=P.skSeen.filter(k=>P.load.includes(k)||CS.includes(k));const L=CLASSES[P.cls].sk.filter(k=>SKILLS[k]&&(SKILLS[k].lvl||1)<=P.lvl).sort((a,b)=>(SKILLS[a].lvl||1)-(SKILLS[b].lvl||1));P.skSeen=P.skSeen||[];let ch=false;for(const k of L){const fresh=!P.skSeen.includes(k);if(fresh)P.skSeen.push(k);if(!fresh&&!P.load.some((x,i)=>i>0&&!x))continue;if(!fresh&&P.skLock)continue;if(P.load.includes(k))continue;const j=P.load.findIndex((x,i)=>i>0&&!x);const j0=P.load[0]?j:0;if(j0>=0){P.load[j0]=k;ch=true;if(MODE==='play')msg('Yeni beceri yerleşti: <b>'+esc(SKILLS[k].n)+'</b>');}}return ch;}
 function refreshSkillBtns(){try{autoLoad();}catch(e){}HUDSIG=(P.load||[]).join(',')+'|'+P.lvl;for(let i=0;i<5;i++){const b=$('#s'+i);if(!b)continue;b.innerHTML=skillBtnHTML(i);b.classList.toggle('empty',!P.load[i]);const c=P.load[i]&&SKILLS[P.load[i]]&&SKILLS[P.load[i]].el;b.style.setProperty('--ec',c?ELC[c]:'#f0d9b0');b.classList.remove('red','vio','grn');if(HMODE==='mob'&&i>0)b.classList.add(c==='cold'?'vio':c==='light'?'grn':'red');HC['#s'+i+' .cdbackground']=null;HC['#s'+i+' .ctt']=null;}
  [['sR',5],['sT',6]].forEach(([id,i])=>{const k=$('#'+id+' .k');if(k)k.textContent=padKey(i);});
@@ -55,6 +55,13 @@ function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0'
  setS('#lowhp','opacity',low?(.5+Math.sin(T*6)*.3).toFixed(2):'0');
  if(low){HC.beat=(HC.beat||0)-dt;if(HC.beat<=0){HC.beat=.9;sfx('beat');}}
  for(let i=0;i<5;i++){const key=P.load[i];if(!key)continue;const cd=P.cds[key]||0,mx=P.cdMax[key]||1;const f=cd>0?cd/mx:0;const el=$('#s'+i);
+  if(i===0&&el){
+   const kind=SKILLS[key]?.a,arc=kind==='arc',ranged=kind==='proj';
+   const count=arc&&hasM('combo4')?4:3;
+   const step=P.comboT>0&&!P.dead&&(arc||ranged)?1+(arc?P.combo:P.pc)||0:0;
+   const state=step>0?step+'-'+count:'';
+   if(el.dataset.chain!==state)el.dataset.chain=state;
+  }
   const was=HC['rd'+i];HC['rd'+i]=cd>0;if(was&&cd<=0){el.classList.remove('ready');void el.offsetWidth;el.classList.add('ready');sfx('ready');}
   setS('#s'+i,'--hg-lv',f.toFixed(2));setS('#s'+i+' .cd','background',f>0?`conic-gradient(from 0deg,rgba(255,200,120,.0) 0,rgba(0,0,0,.72) 0 ${(f*360).toFixed(0)}deg,transparent 0)`:'none');setT('#s'+i+' .ct',cd>0?(cd>=3?Math.ceil(cd):(Math.ceil(cd*10)/10).toFixed(1)):'');
   const c=SKILLS[key].cost*ST.costMul;const ok=ST.bloodMagic?P.hp>c*1.2:P.mp>=c;if(el.classList.contains('no')===ok)el.classList.toggle('no',!ok);}

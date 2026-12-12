@@ -137,10 +137,21 @@ function updateDebris(dt){for(let i=DEB.length-1;i>=0;i--){const d=DEB[i];d.t+=d
 function clearDebris(){for(const d of DEB)scene.remove(d.m);DEB.length=0;}
 function killFX(e,info){const dx=info.dx||0,dz=info.dz||0,l=Math.hypot(dx,dz)||1,nx=dx/l,nz=dz/l,F=info.force||1;
  const col=e.d.col;const r=e.rig;
- if(e.ail.frozen>0||info.el==='cold'&&info.over>.4&&chance(.6)){sfx('shatter');hitstop(.04);r.root.visible=false;e.gone=1;
+ if(e.ail.frozen>0||info.el==='cold'&&!e.boss){sfx('shatter');r.root.visible=false;e.gone=1;
   for(let i=0;i<qn(14);i++)spawnDebris(e.x,R(.3,1.4)*(e.d.sc||1),e.z,nx*R(2,6)+R(-3,3),R(2,7),nz*R(2,6)+R(-3,3),'ice');frostBurst(e.x,1,e.z,1);return;}
- if(info.el==='fire'&&(info.over>.25||chance(.4))){sfx('ash');e.ash=1;r.mats.forEach(m=>{m.color&&m.color.setHex(0x1a1410);m.emissive&&m.emissive.setHex(0x602000);});
-  for(let i=0;i<qn(20);i++)PA.emit(e.x+R(-.3,.3),R(.2,1.6)*(e.d.sc||1),e.z+R(-.3,.3),R(-.5,.5),R(1,3),R(-.5,.5),R(.6,1.4),R(.05,.12),pick(C_FIRE),-.5,.5,0);}
+ if(info.el==='fire'&&!e.boss){sfx('ash');e.ash=1;r.mats.forEach(m=>{m.color&&m.color.setHex(0x1a1410);m.emissive&&m.emissive.setHex(0x602000);});
+  for(let i=0;i<qn(20);i++)PA.emit(e.x+R(-.3,.3),R(.2,1.6)*(e.d.sc||1),e.z+R(-.3,.3),R(-.5,.5),R(1,3),R(-.5,.5),R(.6,1.4),R(.05,.12),pick(C_FIRE),-.5,.5,0);
+  e.dvx=nx*1.7;e.dvz=nz*1.7;return;}
+ if(info.el==='light'&&!e.boss){
+  e.shock277=true;e.dvx=nx*3;e.dvz=nz*3;
+  if(FX13.on&&!SET.nf12&&!KOR182.reduce.matches){
+   for(let i=0;i<qn(12);i++){
+    const a=i*2.4;
+    PA.emit(e.x,.35+i*.08,e.z,Math.sin(a)*3.6,R(.3,2.5),Math.cos(a)*3.6,.22,.09,pick(C_LIT),5,3,-2);
+   }
+  }
+  return;
+ }
  if(info.over>.35||info.crit&&chance(.55)||info.big){sfx('gib');rumble(.5,.8,110);blood(e.x,1,e.z,26,Math.atan2(nx,nz));
   if(r.head&&r.kind!=='beast'&&chance(.7)){const wp=new THREE.Vector3();r.head.getWorldPosition(wp);r.head.parent.remove(r.head);r.head.position.set(0,0,0);r.head.scale.multiplyScalar(e.d.sc||1);
    spawnDebris(wp.x,wp.y,wp.z,nx*R(3,7)*F+R(-1,1),R(5,9),nz*R(3,7)*F+R(-1,1),'gore',col,r.head);}
