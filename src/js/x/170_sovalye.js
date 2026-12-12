@@ -153,15 +153,15 @@ function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{};
 function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb,q=T.q,v=T.v,v2=T.v2;
  hide170(r.root,K,r);eq170(r,K);
  // Get the procedural world pose once. World getters would revisit every bone's ancestors.
- r.root.updateWorldMatrix(true,true);r.body.matrixWorld.decompose(T.wPos,qb,T.wScale);qb.invert();
+ r.root.updateWorldMatrix(true,true);r.body.matrixWorld.decompose(T.wPos,qb,T.wScale);qb.normalize().invert();
  const bodyScale=Math.max(1e-6,T.wScale.y),bm=r.body.matrixWorld.elements;
  K.s.position.set(r.hips.position.x-K.h0.x,K.y0+r.hips.position.y-K.h0.y,r.hips.position.z-K.h0.z);
  const L=K.bones;
- for(let i=0;i<L.length;i++){const e=L[i];if(e.g){e.g.matrixWorld.decompose(T.wPos,q,T.wScale);e.m.copy(qb).multiply(q).multiply(e.C);e.D.copy(e.m).multiply(e.Ci);}}
+ for(let i=0;i<L.length;i++){const e=L[i];if(e.g){e.g.matrixWorld.decompose(T.wPos,q,T.wScale);e.m.copy(qb).multiply(q.normalize()).multiply(e.C).normalize();e.D.copy(e.m).multiply(e.Ci);}}
  for(let i=0;i<L.length;i++){const e=L[i],pm=e.p<0?e.pm0:L[e.p].m;
   if(e.g)e.b.quaternion.copy(pm).invert().multiply(e.m);
   else if(e.bl){T.q2.slerpQuaternions(e.bl[0].D,e.bl[1].D,e.bl[2]);e.m.copy(T.q2).multiply(e.qa);e.b.quaternion.copy(pm).invert().multiply(e.m);}
-  else{e.b.quaternion.copy(e.rest);e.m.copy(pm).multiply(e.rest);}}
+  else{e.b.quaternion.copy(e.rest);e.m.copy(pm).multiply(e.rest);}e.b.quaternion.normalize();}
  if(typeof applyCreator173==='function'&&applyCreator173(r,K)){K.s.updateMatrixWorld(true);return;}
  const body180=typeof applyBody180==='function'&&applyBody180(r,K);
  if(!body180&&typeof apply173==='function')apply173(r,K);
