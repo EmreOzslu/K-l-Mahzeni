@@ -1,1 +1,1 @@
-{"version":1,"claims":{}}
+{"version":1,"claims":{"GEMI-V2":{"agent":"manual","branch":"feat/gemi-sinematik-v2","paths":["src/js/x/175_gemi_sahne.js","src/js/x/176_gemi_acilis.js","src/js/x/177_gemi_oyuncu.js","assets/intro","assets/CREDITS.md","docs/fikir/GEMI_ACILIS.md","docs/plan/sonek/177.txt","index.html"],"id":"7abb6a68aff14ae29217580dce49602d","base":"78684c691dfd73f61626df5b80947615b57d4784"}}}
