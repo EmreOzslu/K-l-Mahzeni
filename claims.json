@@ -13,26 +13,6 @@
         "src/js/dunya/99y_nav11.js"
       ]
     },
-    "KM-DASH-RECOVERY": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-dash-recovery",
-      "branch": "dot/km-dash-recovery",
-      "base": "887b05fd6c2ee1ea92a252c77dda996ebadde763",
-      "paths": [
-        "src/js/x/215_savas_pozu.js",
-        "src/js/cekirdek/10_main.js"
-      ]
-    },
-    "KM-CITY-PROPS": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-city-props",
-      "branch": "dot/km-city-props",
-      "base": "887b05fd6c2ee1ea92a252c77dda996ebadde763",
-      "paths": [
-        "src/js/dunya/45_town3.js",
-        "src/js/dunya/43_world2.js"
-      ]
-    },
     "KM-CITY-PERIMETER": {
       "agent": "gpt-6.3-astra",
       "id": "km-city-perimeter",
