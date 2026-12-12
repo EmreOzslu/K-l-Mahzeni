@@ -1,4 +1,33 @@
 {
   "version": 1,
-  "claims": {}
+  "claims": {
+    "KM24-HITBOX": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-hitbox",
+      "branch": "dot/km24-hitbox",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/js/x/172_boy.js",
+        "src/js/oynanis/07_combat.js"
+      ]
+    },
+    "KM24-CLOTH": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-cloth",
+      "branch": "dot/km24-cloth",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/js/x/213_pelerin_akisi.js"
+      ]
+    },
+    "KM-GRIP-214B": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-grip-214b",
+      "branch": "dot/km-grip-214b",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/js/x/214_silah_tutus.js"
+      ]
+    }
+  }
 }
