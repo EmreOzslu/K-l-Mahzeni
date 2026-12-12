@@ -448,3 +448,4 @@
 | `x/265_uyari.js` | UYARI265 · V8-06 · Ortak uyarı dili: element rengi + tehlikeli yakın dövüş hazırlık parıltısı | 2 |
 | `x/266_rol.js` | ROL266 · V8-07 · Düşman rolleri ve grup kompozisyonu | 1 |
 | `x/267_derinlik.js` | DERINLIK267 · V8-08 · Derinlik serisi: "bir kat daha mı, kaleye mi?" kararına gerçek bedel | 2 |
+| `x/268_donum.js` | DONUM268 · V8-09 · 250 katın ritmi: her diyarda (5 kat) bir dönüm katı ve bir güvenli oda | 6 |
