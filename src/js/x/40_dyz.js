@@ -82,7 +82,7 @@ function minion40(a,dt,idx,n,taken){
  if(a.act){a.actT+=dt;if(a.onAct)a.onAct(dt,a.actT);
   if(!a.hd&&a.actT>a.actDur*(a.hitAt||.5)){a.hd=1;const t=a.tgt;
    if(mage&&t&&!t.dead){const an=Math.atan2(t.x-a.x,t.z-a.z),k=a.k40%3===2?[-.22,0,.22]:[0];for(const o of k)spawnProj({kind:'ice',x:a.x,z:a.z,y:1.2,ang:an+o,spd:14,life:1,own:'p',s:ms,r:.25,pierce:0,bounce:0});}
-   else if(gol){const big=a.k40%3===2,r0=big?2.6:1.8;hitArea(a.x+Math.sin(a.face)*.8,a.z+Math.cos(a.face)*.8,r0,ms,big?1.5:1,{kb:big?7:4});shake(big?.25:.12);smoke(a.x,.2,a.z,big?8:4);if(big)try{decal(TEX.crack,a.x,a.z,3,0xffffff,.7,8);}catch(x){}}
+   else if(gol){const big=a.k40%3===2,r0=big?2.6:1.8;hitArea(a.x+Math.sin(a.face)*.8,a.z+Math.cos(a.face)*.8,r0,ms,big?1.5:1,{kb:big?7:4});shake(big?.25:.12);smoke(a.x,.2,a.z,big?8:4);if(big)try{impactDecal(TEX.crack,a.x,a.z,3,0xffffff,.7,8);}catch(x){}}
    else if(t&&!t.dead&&dist(t.x,t.z,a.x,a.z)<range+.9){const heavy=a.k40%3===2;dealHit(t,ms,heavy?1.6:a.k40%3===1?1.15:1,{fx:a.x,fz:a.z,kb:heavy?4.5:2,noLuck:1});if(heavy)try{smoke(t.x,.2,t.z,3,[.2,.18,.15]);}catch(x){}}}
   if(a.actT>=a.actDur){a.act=null;a.onAct=null;a.k40=(a.k40||0)+1;}}
  else{

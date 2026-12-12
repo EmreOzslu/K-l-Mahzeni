@@ -13,7 +13,7 @@ function impSpray(x,z,dx,dz,el,n,spd,big){const cols=IMPC[el]||IMPC.phys;const l
  e.tilt=Math.min(.55,(e.tilt||0)+.18+k*.35);e.tdx=dx/l;e.tdz=dz/l;
  /* 3) ağırlıklı duraksama + kamera itişi */const hs=e.dead?(heavy?.1:.055):big?.045:.022;hitstop(hs);camPunch(dx,dz,(big?.32:.12)*SET.impact);if(big)shake(heavy?.28:.16);
  if(big&&now-IMP.big>160){IMP.big=now;if(!o||!cue262.handled(s,o))sfx('slam');document.body.classList.remove('imp');void document.body.offsetWidth;document.body.classList.add('imp');try{cam.zoomT=.95;setTimeout(()=>{cam.zoomT=1;},90);}catch(_){}}
- /* 4) ölüm: havaya savrulma, dönerek düşme, kemik/kan patlaması */if(e.dead&&!e.fling&&!heavy){e.fling=1;const f=6+k*7;e.dvx=dx/l*f;e.dvz=dz/l*f;e.fvy=4+k*5;e.fy=0;e.fspin=R(-9,9);impSpray(e.x,e.z,dx,dz,'phys',18,11,true);decal(TEX.crack||null,e.x,e.z,1.6,0x2a0606,.7,6);}
+ /* 4) ölüm: havaya savrulma, dönerek düşme, kemik/kan patlaması */if(e.dead&&!e.fling&&!heavy){e.fling=1;const f=6+k*7;e.dvx=dx/l*f;e.dvz=dz/l*f;e.fvy=4+k*5;e.fy=0;e.fspin=R(-9,9);impSpray(e.x,e.z,dx,dz,'phys',18,11,true);impactDecal(TEX.crack||null,e.x,e.z,1.6,0x2a0606,.7,6);}
  }catch(x){}return r;};}
 /* her kare: zıplama, eğilme, savrulma uçuşu */
 let IMPL=performance.now();function impFrame(){const now=performance.now();const dt=Math.min(.05,(now-IMPL)/1000);IMPL=now;if(!Z||!Z.enemies||MODE!=='play')return;const pz=typeof panelOpen==='function'&&panelOpen();if(pz)return;for(const e of Z.enemies){if(!e.rig)continue;const R0=e.rig.root,B=e.rig.body;

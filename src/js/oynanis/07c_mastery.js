@@ -21,7 +21,7 @@ function ascendFx(l){const c=l>=30?0xff7a20:l>=20?0xffc050:0xffe8a0;cine(1.4);fo
  banner(l===30?'Kül Efendisi':l===20?'Uyanmış Savaşçı':'Kanla Sınanmış','Seviye '+l+' · hareketlerin artık daha ölümcül');}
 /* hooks */
 function mOnCombo(s,combo){if(!hasM('finisher'))return;const last=hasM('combo4')?3:2;if(combo!==last)return;
- after(.16,()=>{const[fx,fz]=fwd();const x=P.x+fx*1.5,z=P.z+fz*1.5;hitArea(x,z,2.4+(combo===3?.8:0),s,.6,{kb:5});decal(TEX.crack,x,z,3.2,0xffffff,.85,10);ringFx(x,z,0xffb060,.3,3.2,.4);smoke(x,.1,z,8,null,1,1.2);shake(.35*feel());hitstop(.06);rumble(.9,.6,160);sfx('slam');});}
+ after(.16,()=>{const[fx,fz]=fwd();const x=P.x+fx*1.5,z=P.z+fz*1.5;hitArea(x,z,2.4+(combo===3?.8:0),s,.6,{kb:5});impactDecal(TEX.crack,x,z,3.2,0xffffff,.85,10);ringFx(x,z,0xffb060,.3,3.2,.4);smoke(x,.1,z,8,null,1,1.2);shake(.35*feel());hitstop(.06);rumble(.9,.6,160);sfx('slam');});}
 function mOnRoll(){if(hasM('rollstrike'))P.rollAtkT=.7;if(!hasM('ghost'))return;for(let i=0;i<4;i++)after(i*.06,()=>{if(!P.rig)return;const g=ghostOf(P.rig);if(g){scene.add(g);addFx(g,.35,(o,k)=>{o.traverse(m=>{if(m.material)m.material.opacity=.35*(1-k);});if(k>=1)scene.remove(o);});}});}
 function ghostOf(rig){const g=new THREE.Group();const mat=new THREE.MeshBasicMaterial({color:CLASSES[P.cls]?new THREE.Color(CLASSES[P.cls].rc):0xffffff,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending});
  rig.root.updateMatrixWorld(true);rig.root.traverse(o=>{if(o.isMesh&&o.geometry&&o.visible&&o.geometry.type!=='PlaneGeometry'&&o!==rig.root){const m=new THREE.Mesh(o.geometry,mat);o.matrixWorld.decompose(m.position,m.quaternion,m.scale);g.add(m);}});return g.children.length?g:null;}
@@ -55,6 +55,6 @@ function levelUpFx(quiet=false){if(quiet)levelNotice229();else{const c=0xffc860;
  const el=$('#lvlfx');if(el){el.innerHTML=`<b>SEVİYE ${P.lvl}</b><span>güç akıyor</span>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}
  const col=new THREE.Mesh(new THREE.CylinderGeometry(.5,1.1,16,18,1,true),fadeMat(c,.7));col.position.set(P.x,8,P.z);scene.add(col);addFx(col,1.3,(o,k)=>{o.material.opacity=.7*(1-k);o.scale.set(1+k*2,1,1+k*2);if(k>=1)scene.remove(o);});
  flashFx(P.x,1,P.z,0xfff0c0,4.5,.35);for(let i=0;i<3;i++)after(i*.1,()=>ringFx(P.x,P.z,i?0xffa040:0xfff0c0,.3,3+i*2.2,.55));
- sparks(P.x,.6,P.z,[[1,.9,.5],[1,.7,.3]],60,7,1.1,.14,-1);decal(TEX.crack,P.x,P.z,4,0xffe0a0,.7,8);}
+ sparks(P.x,.6,P.z,[[1,.9,.5],[1,.7,.3]],60,7,1.1,.14,-1);impactDecal(TEX.crack,P.x,P.z,4,0xffe0a0,.7,8);}
  for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<6.5){const l=dist(e.x,e.z,P.x,P.z)||1;if(!e.boss){e.kb[0]+=(e.x-P.x)/l*9;e.kb[1]+=(e.z-P.z)/l*9;}e.ail.stunB+=.6;const d=Math.round(10+P.lvl*9);e.hp-=d;dmgNum(e.x,e.z,d,'gold',true);if(e.hp<=0)killEnemy(e);}
  P.hp=ST.maxHp;P.mp=ST.rage?P.mp:ST.maxMp;}

@@ -1,7 +1,7 @@
 /* ================= v1.6 · combat derinliği: duvara çarptırma, aşırı öldürme, arkadan vuruş, kritik zinciri, ruh emme, Öfke Kalbi, nefes anı ================= */
 /* 1) Duvara çarptırma: savrulan düşman duvara çarparsa ek hasar + sersemleme */
 {let last=0;XTICK.push(()=>{if(!Z||!Z.enemies)return;for(const e of Z.enemies){if(e.dead||!e.kb||e.boss||e.lord)continue;const v=Math.hypot(e.kb[0],e.kb[1]);if(v<3)continue;const nx=e.x+e.kb[0]/v*.55,nz=e.z+e.kb[1]/v*.55;if(blocked(nx,nz,.2)&&!(e.wallT>performance.now())){e.wallT=performance.now()+700;e.kb[0]=e.kb[1]=0;
- const s=skillInst(P.load[0]||CLASSES[P.cls].load[0]);e.ail.stunned=Math.max(e.ail.stunned||0,.6);dealHit(e,s,.6*(e.rar>=2?1.3:1),{noLuck:1,kb:0});smoke(nx,.6,nz,6,[.3,.28,.25],1,.8);sparks(nx,1,nz,[[.7,.65,.6]],10,4,.4,.07);decal(TEX.crack,nx,nz,1.2,0xffffff,.6,6);
+ const s=skillInst(P.load[0]||CLASSES[P.cls].load[0]);e.ail.stunned=Math.max(e.ail.stunned||0,.6);dealHit(e,s,.6*(e.rar>=2?1.3:1),{noLuck:1,kb:0});smoke(nx,.6,nz,6,[.3,.28,.25],1,.8);sparks(nx,1,nz,[[.7,.65,.6]],10,4,.4,.07);impactDecal(TEX.crack,nx,nz,1.2,0xffffff,.6,6);
  const now=performance.now();if(now-last>120){last=now;sfx('slam');shake(.2);v5Float(e.x,e.z,'ÇARPMA','#e8d0b0');}}}});}
 /* 2) Aşırı öldürme: fazla hasar en yakın düşmana sıçrar; %200 üstü parçalanma */
 let OVK=0;{const _dh=dealHit;dealHit=function(e,s,m,o){if(!e||e.dead||OVK||P.lvl<20)return _dh.apply(this,arguments);const h0=e.hp;const r=_dh.apply(this,arguments);try{if(e.dead&&h0>0){const raw=(typeof r==='number'&&r>0)?r:0;const over=raw-h0;if(over>e.max*.3){let best=null,bd=6;for(const f of Z.enemies){if(f===e||f.dead)continue;const d=dist(f.x,f.z,e.x,e.z);if(d<bd){bd=d;best=f;}}

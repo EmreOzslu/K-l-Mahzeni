@@ -47,7 +47,7 @@ function w1Gen(z){if(!realFloor(z)||z.w1)return;z.w1=1;const s=z.rooms[0];
  for(const r of z.rooms){if(r===s||!chance(.35))continue;for(let k=0;k<RI(1,2);k++){const p=randIn(z,r,1.3);if(!p)continue;const g=propMesh('barrel',z,p.x,p.z);g.traverse(m=>{if(m.material&&m.material.color){m.material=m.material.clone();m.material.color.multiplyScalar(.7).add(new THREE.Color(0x401008));}});const c=mesh(RG.cyl,mkMat(0xff3a10,{e:0xff3010,ei:1.4,nomap:1}),g,0,.8,0,.12,.06,.12);z.brk.push({x:p.x,z:p.z,r:.4,g,kind:'barrel',boom:1});}}
 }
 {const _bp=breakProp;breakProp=function(b){const was=b.dead;_bp(b);if(was||!b.boom||!Z)return;const x=b.x,y=b.z;after(.12,()=>{fireBurst(x,.5,y,1.6);ringFx(x,y,0xff7020,.3,3.2,.45);flashFx(x,1,y,0xffa040,4,.25);shake(.35);sfx('boom');
- const s=uS();if(s)hitArea(x,y,3,Object.assign({},s,{call:1}),2.2,{kb:8});if(dist(P.x,P.z,x,y)<2.6)enemyHitPlayer(null,ST.maxHp*.12,'fire','aoe');for(const o of Z.brk)if(!o.dead&&o.boom&&dist(o.x,o.z,x,y)<3.2)after(.18,()=>breakProp(o));decal(TEX.scorch,x,y,3,0xffffff,.8,30);});};}
+ const s=uS();if(s)hitArea(x,y,3,Object.assign({},s,{call:1}),2.2,{kb:8});if(dist(P.x,P.z,x,y)<2.6)enemyHitPlayer(null,ST.maxHp*.12,'fire','aoe');for(const o of Z.brk)if(!o.dead&&o.boom&&dist(o.x,o.z,x,y)<3.2)after(.18,()=>breakProp(o));impactDecal(TEX.scorch,x,y,3,0xffffff,.8,30);});};}
 {const _efw=enterFloor;enterFloor=function(f,s){const b=Z;_efw(f,s);if(Z!==b&&Z&&!guestNet())try{w1Gen(Z);}catch(e){console.warn('w1Gen',e);}};}
 /* oda olayları + nefes + tuzaklar + roller + patron sahnesi */
 let W1T=0;
