@@ -46,6 +46,15 @@
       "paths": [
         "src/css/228_dokunma_hedef.css"
       ]
+    },
+    "KM-RED-BODY": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-red-body",
+      "branch": "dot/km-red-body",
+      "base": "6fbe6e1d95f8a3cdca7fd930b309999ac1259660",
+      "paths": [
+        "src/js/x/125_klip.js"
+      ]
     }
   }
 }
