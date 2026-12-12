@@ -13,6 +13,7 @@
  pair183('Ejder','assets/hero/ejder.glb?v=18aa87e4','Ejder Pulu Zırh','Ejder Kemiği Miğfer',2,3);
  pair183('Sarnic','assets/hero/sarnic.glb?v=879f8230','Kül Levha','Kül Dökme Miğfer',2,3,'bekci');
  pair183('KulTaci','assets/hero/kultaci.glb?v=c96c002c',null,'Kül Tacı',3,3,'cadi');
+ pair183('IsPerdesi','assets/hero/isperdesi.glb?v=44be314f','Gölge Derisi','Gölge Maskesi',2,3,'arbalet');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;

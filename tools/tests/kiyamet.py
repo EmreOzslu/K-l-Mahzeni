@@ -82,6 +82,7 @@ def main():
     # Same 53 names as the Knight, but not the same inverse binds.
     originals['Sarnic'] = check(Asset('bekci'), 'Sarnic', (7000, 1081))
     originals['KulTaci'] = check(Asset('cadi'), 'KulTaci', (None, 2000))
+    originals['IsPerdesi'] = check(Asset('arbalet'), 'IsPerdesi', (6944, 742))
     if '--replay' in sys.argv:
         with TemporaryDirectory() as temp:
             def build(script, out):
@@ -92,6 +93,7 @@ def main():
             build('pul_ejder.py', temp)
             build('sarnic.py', Path(temp)/'sarnic.glb')
             build('kultaci.py', Path(temp)/'kultaci.glb')
+            build('is_perdesi.py', Path(temp)/'isperdesi.glb')
             for name, raw in originals.items():
                 assert (Path(temp)/(name.lower()+'.glb')).read_bytes()==raw, name
             print('OK: all GLBs reproduced byte-for-byte')
