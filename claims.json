@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-AYNA-PROVA-0802": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-ayna-prova-0802",
-      "branch": "dot/ultra-ayna-prova-0802",
-      "base": "949b419614751ec179b40ae56ac1dbea94ab567b",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/prova_izi.py",
-        "assets/hero/provaizi.glb"
-      ]
-    },
     "FAB-RAHIP-KAN-0804": {
       "agent": "gpt-6.3-astra",
       "id": "fab-rahip-kan-0804",
@@ -20,6 +8,18 @@
       "base": "c230f4d47aa16583bde26f956cc57178e03e5534",
       "paths": [
         "src/js/x/195_kan_degnegi.js"
+      ]
+    },
+    "FAB-MIZRAK-NOBET-0808": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-mizrak-nobet-0808",
+      "branch": "dot/ultra-mizrak-nobet-0808",
+      "base": "0061fa8190e0316df03d347ce91c1e13eeb2cfab",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/ilk_nobet.py",
+        "assets/hero/ilknobet.glb"
       ]
     }
   }
