@@ -1,52 +1,13 @@
 {
   "version": 1,
   "claims": {
-    "KM-GEAR40-DROP": {
+    "KM-CLEAN-LOOT": {
       "agent": "gpt-6.3-astra",
-      "id": "km-gear40-drop",
-      "branch": "dot/km-gear40-drop",
-      "base": "1d3bdf2c749122f7940c87844e091c742c3d9a08",
+      "id": "km-clean-loot",
+      "branch": "dot/km-clean-loot",
+      "base": "f80a9de43fd1fe32a9008aaa9c502206ce3d3f50",
       "paths": [
-        "src/js/oynanis/05_items.js",
-        "src/js/x/222_yeni_ganimet.js",
-        "tools/tests/km222_gear.py"
-      ]
-    },
-    "KM-GEAR40-ARMOR": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-gear40-armor",
-      "branch": "dot/km-gear40-armor",
-      "base": "1d3bdf2c749122f7940c87844e091c742c3d9a08",
-      "paths": [
-        "src/js/x/223_yeni_zirh.js"
-      ]
-    },
-    "KM-GEAR40-WEAPON": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-gear40-weapon",
-      "branch": "dot/km-gear40-weapon",
-      "base": "1d3bdf2c749122f7940c87844e091c742c3d9a08",
-      "paths": [
-        "src/js/x/224_yeni_silahlar.js"
-      ]
-    },
-    "KM-GEAR40-START": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-gear40-start",
-      "branch": "dot/km-gear40-start",
-      "base": "1d3bdf2c749122f7940c87844e091c742c3d9a08",
-      "paths": [
-        "src/js/x/225_ilk_kiyafet.js"
-      ]
-    },
-    "KM-CONTACT-READ": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-contact-read",
-      "branch": "dot/km-contact-read",
-      "base": "529f572eb3b24b1b5641b91c2fbc6983c0a99cfe",
-      "paths": [
-        "src/js/oynanis/62_impact.js",
-        "src/js/oynanis/85_feel.js"
+        "src/js/oynanis/08_events.js"
       ]
     }
   }
