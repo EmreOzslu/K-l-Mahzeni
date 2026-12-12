@@ -2579,6 +2579,78 @@ html body #panel .tz .tzmod{min-height:44px;box-sizing:border-box;display:flex;a
 
 .glf165{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:4px;width:100%}.glb165{display:flex;align-items:center;gap:4px;padding:3px 4px;font-size:10px;line-height:1.15;min-height:36px;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;flex-wrap:wrap;text-align:left;border:1px solid #3D3731}.glb165 i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}.glb165 small{margin-left:12px;flex-basis:100%;opacity:.75}.glb165.on{border-color:#B89B6A;background:#8C734B33}.gtp165{display:block;margin-top:3px;font-size:11px;color:#D4BA8A}
 
+/* Yatay dokunma hedefleri; sağ formun yükseklik sınırı masaüstünde de geçerli. */
+@media (pointer:coarse) and (orientation:landscape){
+ html body #lang12{
+  box-sizing:border-box;min-width:44px;min-height:44px;
+  top:max(3px,env(safe-area-inset-top));left:max(3px,env(safe-area-inset-left));
+  font:650 12px/1 system-ui,sans-serif;touch-action:manipulation
+ }
+ html body #startO.fr5:has(#fr5acc:not(.hide)) #bAcc{display:none}
+ html body #createO.cr5.folio178:has(.kmNav210) .folioRailHead178 small{display:none}
+ html body #createO.cr5.folio178 .cr .folioDetail178 summary{min-height:44px}
+ html body #createO.cr5.folio178 .cr #cCloak .sw{
+  flex:0 0 44px;min-height:44px!important;height:44px!important;transform:none
+ }
+ html body #createO.cr5.folio178 .cr #cCloak .sw.on{transform:none}
+ html body #createO.cr5.folio178 .cr .row.cgo{
+  position:static!important;margin:0!important;padding:2px 0 0!important;
+  width:auto!important;min-height:48px;flex-shrink:0
+ }
+ html body #createO.cr5.folio178 .cr{overscroll-behavior:contain;scroll-padding-block:6px}
+ html body #createO.cr5.folio178 .cr #cHCw{align-items:center;min-height:44px}
+ html body.hud-mob #hud #ctx .key146{display:none!important}
+ html body.hud-mob #hud #slots #sR .hg-lab{font:650 11px/1 system-ui,sans-serif;letter-spacing:.03em}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ html body #createO.cr5.folio178 .cr #clsInfo p{font-size:12px!important;line-height:1.3!important;margin:3px 0 4px!important}
+ html body #createO.cr5.folio178 .cr .folioDetail178{margin-bottom:0}
+ html body #createO.cr5.folio178 .cr #cCloak{overscroll-behavior-inline:contain;scrollbar-width:thin}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:380px){
+ html body #createO.cr5.folio178 .cr:has(#cHCw){
+  display:grid!important;grid-template-columns:minmax(0,1fr) 85px;align-content:start;gap:2px 6px!important;
+  padding-block:4px!important;grid-auto-rows:max-content
+ }
+ html body #createO.cr5.folio178 .cr:has(#cHCw)>*{grid-column:1/-1}
+ html body #createO.cr5.folio178 .cr:has(#cHCw)>#cName{grid-column:1;min-width:0}
+ html body #createO.cr5.folio178 .cr:has(#cHCw)>#cHCw{grid-column:2;grid-row:3;gap:2px 5px;align-items:center}
+ html body #createO.cr5.folio178 .cr:has(#cHCw:has(input:checked)) #cHCw{
+  grid-row:auto;grid-column:1/-1
+ }
+ html body #createO.cr5.folio178 .cr:has(#cHCw:has(input:checked)) #cName{grid-column:1/-1}
+}
+@media (orientation:landscape) and (max-width:690px){
+ html body.hud-mob #hud :is(#hgm,#f0,#f1){translate:clamp(-51px,calc(50vw - 53vh - 167px),0px) 0}
+}
+@media (orientation:landscape) and (max-height:330px){
+ html body.hud-mob #hud #ctx{
+  top:auto!important;bottom:calc(var(--t-sb,0px) + 75px)!important;
+  right:calc(var(--t-sr,0px) + 220px)!important;left:auto!important;
+  transform:none!important;translate:none!important
+ }
+}
+/* Kısa tablet: sağ form alttaki üç sınıf kartının dokunma alanını kapatmasın. */
+@media (orientation:landscape) and (min-height:521px){
+ html body #createO.cr5.folio178.art174-on .cr{
+  box-sizing:border-box;min-height:0!important;
+  max-height:calc(100% - var(--rail178) - max(79px,calc(env(safe-area-inset-top) + 62px)) - 12px)!important;
+  padding:10px 12px!important;gap:4px!important
+ }
+ html body #createO.cr5.folio178.art174-on .cr>*{flex-shrink:0}
+ html body #createO.cr5.folio178.art174-on .cr #cCloak{flex-wrap:nowrap!important;overflow-x:auto}
+}
+@media (orientation:landscape) and (min-height:521px){
+ html body #createO.cr5.folio178.art174-on .cr .row.cgo{
+  position:sticky!important;bottom:-10px!important;z-index:2;
+  flex-shrink:0;padding:5px 0 8px!important;min-height:55px;
+  box-sizing:border-box
+ }
+ html body #createO.cr5.folio178.art174-on .cr{scroll-padding-bottom:60px}
+ html body #createO.cr5.folio178.art174-on .cr #clsInfo p{margin:4px 0 6px!important}
+ html body #createO.cr5.folio178.art174-on .cr #cHCw{scroll-margin-bottom:8px}
+}
+
 /* x28 · liman girişi bina kartı (intro27): küçük ekranda taşmasın, Başla düğmesi hep görünsün */
 #cin27 .lg27{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box}
 #cin27 .lg27 button{position:sticky;bottom:0;min-height:44px}
@@ -40463,6 +40535,99 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
    }
   }).observe(panel,{attributes:true,attributeFilter:['class']});
  }
+}
+
+/* 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. */
+{
+ const hint=$('#startO .fr5hint'),name=$('#cName'),err=$('#cErr'),colors=$('#cCloak');
+ const labels=[
+  ['Sınıf rengi','Class colour'],['Kömür','Charcoal'],['Eskitilmiş pirinç','Antique brass'],
+  ['Petrol mavisi','Deep teal'],['Mürdüm','Plum'],['Bordo','Burgundy'],['Orman yeşili','Forest green'],
+  ['Zümrüt','Emerald'],['Koyu kehribar','Dark amber'],['Çivit','Indigo'],['Gümüş','Silver']
+ ];
+ function hint211(){
+  if(!hint)return;
+  const kb=SET.kb12||{},key=k=>{const c=kb[k]||k;return c==='Space'?T16('Boşluk','Space'):kn12(c);};
+  hint.style.color='#d2c3a9';hint.style.fontFamily='Inter, system-ui, sans-serif';
+  if(matchMedia('(pointer:coarse)').matches){
+   hint.textContent=T16('Solda hareket · sağda beceriler','Move on the left · skills on the right');return;
+  }
+  const move=['KeyW','KeyA','KeyS','KeyD'].map(key).join('');
+  hint.textContent=move+' '+T16('hareket','move')+' · '+key('Space')+' '+T16('saldırı','attack')+' · '+key('KeyF')+' '+T16('etkileşim','interact');
+ }
+ function swatch211(){
+  if(!colors)return;
+  colors.setAttribute('role','group');colors.setAttribute('aria-label',T16('Pelerin rengi','Cloak colour'));
+  for(const b of colors.querySelectorAll('[data-ck]')){
+   const l=labels[+b.dataset.ck];if(!l)continue;
+   b.title=T16(...l);b.setAttribute('aria-label',T16('Pelerin: ','Cloak: ')+b.title);
+  }
+ }
+ const title=showTitle;
+ showTitle=function(){const out=title.apply(this,arguments);hint211();return out;};
+ const create=showCreate;
+ showCreate=function(){
+  const fresh=MODE!=='create';
+  if(fresh){
+   const hc=$('#cHC');if(hc)hc.checked=false;
+   name?.classList.remove('bad');if(err)err.textContent='';
+  }
+  const out=create.apply(this,arguments);
+  if(fresh){
+   const pane=$('#createO .cr');if(pane)pane.scrollTop=0;
+   if(!matchMedia('(pointer:coarse)').matches)$('#clsCards .on')?.focus({preventScroll:true});
+  }
+  return out;
+ };
+ if(name){
+  name.minLength=2;name.required=true;
+  name.placeholder=T16('İsim · 2–16 karakter','Name · 2–16 characters');
+  name.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&(e.isComposing||e.repeat||e.keyCode===229))e.stopImmediatePropagation();
+  },true);
+ }
+ if(colors)new MutationObserver(swatch211).observe(colors,{childList:true});
+ const ship=shipShow176;
+ shipShow176=function(){
+  const out=ship.apply(this,arguments),b=$('#shipIntro176 .shipSkip176');
+  if(b){
+   b.setAttribute('aria-keyshortcuts','Escape');
+   if(!matchMedia('(pointer:coarse)').matches)b.textContent=T16('Açılışı geç · Esc','Skip opening · Esc');
+  }
+  return out;
+ };
+ hint211();swatch211();
+}
+
+/* 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru.
+   #pBody sabittir; yalnız gerçek satış düğmelerinde çalışır, kare maliyeti yoktur. */
+{
+ const body=document.getElementById('pBody');
+ body?.addEventListener('click',e=>{
+  const b=e.target.closest?.('[data-bulk="0"],[data-bulk="1"],[data-sellr="2"]');
+  if(!b||b.disabled||!P||!Array.isArray(P.inv))return;
+  const rar=Number(b.dataset.sellr??b.dataset.bulk);
+  const match=it=>it.kind==='gear'&&it.rar===rar&&!it.unid;
+  const locked=P.inv.filter(it=>match(it)&&it.lock).length;
+  // Eski nadir satış yolu, satılan eşyanın tekrar işlenebildiği bir kart bırakıyordu.
+  if(!locked){
+   if(rar===2&&SEL?.src==='inv'&&P.inv.includes(SEL.it)&&match(SEL.it))SEL=null;
+   return;
+  }
+  e.preventDefault();e.stopPropagation();
+  let gold=0;
+  const keep=P.inv.filter(it=>{
+   if(it.lock||!match(it))return true;
+   gold+=itemValue(it);return false;
+  });
+  if(keep.length!==P.inv.length){
+   P.inv=keep;P.gold+=gold;SEL=null;
+   if(rar!==2)sfx('gold');
+   renderPanel();
+  }
+  const gain=gold?'+'+gold+T16(' altın · ',' gold · '):'';
+  msg(gain+T16(locked+' kilitli eşya korundu',locked+' locked '+(locked===1?'item':'items')+' kept'));
+ },true);
 }
 
 })();

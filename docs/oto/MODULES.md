@@ -414,3 +414,5 @@
 | `x/208_km20_silah_a.js` | 208 · Mahzen alametleri. Yedi eski tabanın yalnız eldeki görünüşü; | 9 |
 | `x/209_km20_silah_b.js` | 209 · Dört sınıfın tılsımları. Yalnız kayıtlı tabanlar, 182'nin kimlik ve temas süzgeci. | 13 |
 | `x/210_sunum.js` | Ön yüz ve yolcu kaydı: olayla çalışır, oyun döngüsüne iş eklemez. | 3 |
+| `x/211_ux_baslangic.js` | 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. | 2 |
+| `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |

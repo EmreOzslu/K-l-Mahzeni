@@ -1,0 +1,71 @@
+/* Yatay dokunma hedefleri; sağ formun yükseklik sınırı masaüstünde de geçerli. */
+@media (pointer:coarse) and (orientation:landscape){
+ html body #lang12{
+  box-sizing:border-box;min-width:44px;min-height:44px;
+  top:max(3px,env(safe-area-inset-top));left:max(3px,env(safe-area-inset-left));
+  font:650 12px/1 system-ui,sans-serif;touch-action:manipulation
+ }
+ html body #startO.fr5:has(#fr5acc:not(.hide)) #bAcc{display:none}
+ html body #createO.cr5.folio178:has(.kmNav210) .folioRailHead178 small{display:none}
+ html body #createO.cr5.folio178 .cr .folioDetail178 summary{min-height:44px}
+ html body #createO.cr5.folio178 .cr #cCloak .sw{
+  flex:0 0 44px;min-height:44px!important;height:44px!important;transform:none
+ }
+ html body #createO.cr5.folio178 .cr #cCloak .sw.on{transform:none}
+ html body #createO.cr5.folio178 .cr .row.cgo{
+  position:static!important;margin:0!important;padding:2px 0 0!important;
+  width:auto!important;min-height:48px;flex-shrink:0
+ }
+ html body #createO.cr5.folio178 .cr{overscroll-behavior:contain;scroll-padding-block:6px}
+ html body #createO.cr5.folio178 .cr #cHCw{align-items:center;min-height:44px}
+ html body.hud-mob #hud #ctx .key146{display:none!important}
+ html body.hud-mob #hud #slots #sR .hg-lab{font:650 11px/1 system-ui,sans-serif;letter-spacing:.03em}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ html body #createO.cr5.folio178 .cr #clsInfo p{font-size:12px!important;line-height:1.3!important;margin:3px 0 4px!important}
+ html body #createO.cr5.folio178 .cr .folioDetail178{margin-bottom:0}
+ html body #createO.cr5.folio178 .cr #cCloak{overscroll-behavior-inline:contain;scrollbar-width:thin}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:380px){
+ html body #createO.cr5.folio178 .cr:has(#cHCw){
+  display:grid!important;grid-template-columns:minmax(0,1fr) 85px;align-content:start;gap:2px 6px!important;
+  padding-block:4px!important;grid-auto-rows:max-content
+ }
+ html body #createO.cr5.folio178 .cr:has(#cHCw)>*{grid-column:1/-1}
+ html body #createO.cr5.folio178 .cr:has(#cHCw)>#cName{grid-column:1;min-width:0}
+ html body #createO.cr5.folio178 .cr:has(#cHCw)>#cHCw{grid-column:2;grid-row:3;gap:2px 5px;align-items:center}
+ html body #createO.cr5.folio178 .cr:has(#cHCw:has(input:checked)) #cHCw{
+  grid-row:auto;grid-column:1/-1
+ }
+ html body #createO.cr5.folio178 .cr:has(#cHCw:has(input:checked)) #cName{grid-column:1/-1}
+}
+@media (orientation:landscape) and (max-width:690px){
+ html body.hud-mob #hud :is(#hgm,#f0,#f1){translate:clamp(-51px,calc(50vw - 53vh - 167px),0px) 0}
+}
+@media (orientation:landscape) and (max-height:330px){
+ html body.hud-mob #hud #ctx{
+  top:auto!important;bottom:calc(var(--t-sb,0px) + 75px)!important;
+  right:calc(var(--t-sr,0px) + 220px)!important;left:auto!important;
+  transform:none!important;translate:none!important
+ }
+}
+/* Kısa tablet: sağ form alttaki üç sınıf kartının dokunma alanını kapatmasın. */
+@media (orientation:landscape) and (min-height:521px){
+ html body #createO.cr5.folio178.art174-on .cr{
+  box-sizing:border-box;min-height:0!important;
+  max-height:calc(100% - var(--rail178) - max(79px,calc(env(safe-area-inset-top) + 62px)) - 12px)!important;
+  padding:10px 12px!important;gap:4px!important
+ }
+ html body #createO.cr5.folio178.art174-on .cr>*{flex-shrink:0}
+ html body #createO.cr5.folio178.art174-on .cr #cCloak{flex-wrap:nowrap!important;overflow-x:auto}
+}
+@media (orientation:landscape) and (min-height:521px){
+ html body #createO.cr5.folio178.art174-on .cr .row.cgo{
+  position:sticky!important;bottom:-10px!important;z-index:2;
+  flex-shrink:0;padding:5px 0 8px!important;min-height:55px;
+  box-sizing:border-box
+ }
+ html body #createO.cr5.folio178.art174-on .cr{scroll-padding-bottom:60px}
+ html body #createO.cr5.folio178.art174-on .cr #clsInfo p{margin:4px 0 6px!important}
+ html body #createO.cr5.folio178.art174-on .cr #cHCw{scroll-margin-bottom:8px}
+}
