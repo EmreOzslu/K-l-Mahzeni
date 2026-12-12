@@ -32,10 +32,8 @@ const STK17={e:null,t:0};
 /* 7) Vuruş duraksaması bütçesi: küçük duraksamalar 250 ms'de bir */
 {let last=0;const _hs=hitstop;hitstop=function(t){const now=performance.now();if(t<.07&&now-last<140)return;last=now;return _hs.call(this,Math.min(t,.11));};}
 {const _sh=shake;shake=function(a){return _sh.call(this,a*(SET.shkM==null?1:SET.shkM));};}
-/* 8) Hasar sayıları: aynı noktaya 150 ms içinde gelen vuruşlar tek sayıda toplanır; kritikte kısa titreşim */
-{const MRG=new Map();let hc=0;const _dn=dmgNum;dmgNum=function(x,z,v,type,crit,size,dx,dz){const now=performance.now();if(crit&&now-hc>140){hc=now;hap(12);}
- if(!crit&&typeof v==='number'){const k=Math.round(x*2)+','+Math.round(z*2)+','+type;const m=MRG.get(k);if(m&&now-m.t<150&&m.el.isConnected){m.v+=v;m.t=now;m.el.textContent=Math.round(m.v);return;}const r=_dn.apply(this,arguments);try{const L=DNS[DNS.length-1];if(L&&L.el)MRG.set(k,{el:L.el,v,t:now});if(MRG.size>80)MRG.clear();}catch(e){}return r;}
- return _dn.apply(this,arguments);};}
+/* 8) Critical haptic; display coalescing has one owner (67). */
+{let hc=0;const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){const now=performance.now();if(crit&&now-hc>140){hc=now;hap(12);}return _dn.apply(this,arguments);};}
 /* 9) Gölgelendirici ön ısıtma: her bölge girişinde sahne bir kez derlenir (ilk efekt takılması yok) */
 {const _sz=switchZone;switchZone=function(){const r=_sz.apply(this,arguments);try{requestAnimationFrame(()=>{try{renderer.compile(scene,camera);}catch(e){}});}catch(e){}return r;};}
 /* 10) Performans katmanı: FPS, kare süresi, %1 düşük, çizim çağrısı, bellek + ilk açılışta cihaz profili */

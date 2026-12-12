@@ -28,8 +28,8 @@ function wax172(w){const W=WP172;w.updateWorldMatrix(true,true);W.m.copy(w.matri
  /* NPC dik duruş: yana yatma (kalça/göğüs/baş z) sınırlı; kontrapost katmanları tabanı kaydırsa da NPC hiçbir zaman 6-8°'den fazla yatmaz */
  if(r&&r.npc172&&!(s&&s.act)){const c=(o,m)=>{if(o){const z=o.rotation.z;if(z>m)o.rotation.z=m;else if(z<-m)o.rotation.z=-m;}};c(r.hips,.07);c(r.chest,.08);c(r.head,.1);}
  return out;};}
-/* düşmanlar da okunur boyda (Emre: "karakteri büyüttük, düşmanlar çok küçük kalmasın"): sıradan +%10, patron +%5. Yalnız görüntü (yaw); çarpışma yarıçapı aynı */
-{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(on172()&&e&&e.rig&&e.rig.yaw&&!e.rig.boy172){e.rig.boy172=1;e.rig.yaw.scale.multiplyScalar(o&&o.boss?1.05:1.1);}}catch(er){console.warn('boy172e',er);}return e;};}
+/* düşmanlar da okunur boyda (Emre: "karakteri büyüttük, düşmanlar çok küçük kalmasın"): sıradan +%10, patron +%5. Yaw ve temas yarıçapı aynı çarpanı paylaşır; saldırı menzili değişmez */
+{const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(on172()&&e&&e.rig&&e.rig.yaw&&!e.rig.boy172){e.rig.boy172=1;const k=e.boss?1.05:1.1;e.rig.yaw.scale.multiplyScalar(k);e.r*=k;}}catch(er){console.warn('boy172e',er);}return e;};}
 /* "arkada kalınca aura" (149) Blender sonrası yürürken karakterin üstüne düşüyordu (Emre): sprite gövdenin .55 m önündeydi, %17 büyük GLB'nin kalkanı/kolu/silahı/pelerini
    bundan daha öne taşıp "örten nesne" sayılıyordu. Sprite boya göre 1.15 m öne ve %17 büyük; araya giren gerçek nesneler (duvar, ağaç, çatı) bundan uzakta kalır. */
 XTICK.push(()=>{try{const s=typeof AU149!=='undefined'&&AU149.s;if(!s||!s.visible||!on172())return;const k=(P.rig&&P.rig.yaw?P.rig.yaw.scale.x:1);

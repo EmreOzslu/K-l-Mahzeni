@@ -45,6 +45,8 @@ function attack180(p){
 }
 function impact180(p){
  if(!p.actSk||!p.actDur)return .32;
+ if(p.actContactStamp07===p.actStamp&&Number.isFinite(p.actContact07)&&p.actContact07>0)
+  return Math.min(.90,Math.max(.04,p.actContact07/p.actDur));
  // The existing queue is read, never changed. If it already fired, mirror the visual cue.
  if(p.pend&&Number.isFinite(p.pend.t))return Math.min(.65,Math.max(.04,(p.actT+Math.max(0,p.pend.t))/p.actDur));
  const sk=p.actSk,a=sk.a;

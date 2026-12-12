@@ -4,16 +4,21 @@
        Dokunmatikte basılı tutma eşiği 110 → 70 ms. */
 /* ---------- S1 beceri kuyruğu ---------- */
 const TQ26={i:-1,t:0};
-function tq26(i){TQ26.i=i;TQ26.t=performance.now();}
-{const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);if(r!==false&&r!=null&&i===TQ26.i)TQ26.i=-1;return r;};}
-XTICK.push(()=>{if(TQ26.i<0||!P||P.dead)return;if(performance.now()-TQ26.t>450){TQ26.i=-1;return;}if(PANEL||Z.kind==='town'){TQ26.i=-1;return;}const i=TQ26.i;try{if(useSkill(i))TQ26.i=-1;}catch(e){TQ26.i=-1;}});
+function tq26(i){
+ if(MODE!=='play'||PANEL||!P||P.dead||!Z||Z.kind==='town'||!P.load[i])return;
+ TQ26.i=i;TQ26.t=performance.now();TQ26.p=P;TQ26.z=Z;TQ26.key=P.load[i];
+}
+{const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);if(r!==false&&r!=null&&i===TQ26.i){TQ26.i=-1;if(typeof INB10!=='undefined'&&INB10.sk===i)INB10.sk=-1;}return r;};}
+XTICK.push(()=>{if(TQ26.i<0)return;if(!P||P.dead||TQ26.p!==P||TQ26.z!==Z||TQ26.key!==P.load[TQ26.i]||performance.now()-TQ26.t>450){TQ26.i=-1;return;}if(PANEL||Z.kind==='town'){TQ26.i=-1;return;}const i=TQ26.i;try{if(useSkill(i))TQ26.i=-1;}catch(e){TQ26.i=-1;}});
 {const D={};
- addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('#s0,#s1,#s2,#s3,#s4');if(!b)return;const i=+b.id.slice(1);D[e.pointerId]={i,x:e.clientX,y:e.clientY,t:performance.now()};
+ addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('#s0,#s1,#s2,#s3,#s4');if(!b)return;const i=+b.id.slice(1);D[e.pointerId]={i,x:e.clientX,y:e.clientY,t:performance.now(),stamp:P?.actStamp||0, key:P?.load?.[i]};
   if(e.pointerType==='mouse')tq26(i);
   else if(i>0)setTimeout(()=>{if(D[e.pointerId]&&typeof AIMO!=='undefined'&&AIMO.i===i&&!AIMO.on&&!INP.hold[i]){INP.hold[i]=true;b.classList.add('on');}},70);},true);
- const up=e=>{const d=D[e.pointerId];if(!d)return;delete D[e.pointerId];if(e.type==='pointercancel')return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<18&&performance.now()-d.t<400)tq26(d.i);};
+ const up=e=>{const d=D[e.pointerId];if(!d)return;delete D[e.pointerId];if(e.type==='pointercancel'||e.pointerType==='mouse'||(d.key&&d.stamp!==(P?.actStamp||0)&&P?.actSk===SKILLS[d.key]))return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<18&&performance.now()-d.t<400)tq26(d.i);};
  addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);}
-addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||PANEL)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;const i={Digit1:1,Digit2:2,Digit3:3,Digit4:4}[e.code];if(i)tq26(i);});
+addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||PANEL)return;const t=e.target&&e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t)||e.target?.isContentEditable)return;const i={Space:0,Digit1:1,Digit2:2,Digit3:3,Digit4:4}[e.code];if(i!=null)tq26(i);});
+addEventListener('blur',()=>{TQ26.i=-1;});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)TQ26.i=-1;});
 /* ---------- S2 düşmana bakış: gövde değil yalnız kafa (±80°, arkaya dönmez) ----------
    cmb23 yakın düşman varken tüm gövdeyi ona çeviriyordu. Artık yürürken gövde hareket yönüne bakar;
    kilitli düşmana yalnız kafa döner, en çok 80° (1,4 rad). Düşman tam arkadaysa kafa öne döner. Animasyonun yazdığı değerin üstüne eklenir. */

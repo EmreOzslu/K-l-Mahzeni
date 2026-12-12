@@ -33,7 +33,7 @@
 | `07f_ilah.js` | Level 100 → İlah I–IX | 3 |
 | `07g_mythic.js` | MİTİK EŞYALAR (rar 5) | 5 |
 | `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 17 |
-| `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 50 |
+| `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 52 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 15 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
@@ -185,7 +185,7 @@
 | `99zzz_i18n12.js` | Alfa 1.2+ · English / İngilizce (Ayarlar → Dil · başlık ekranında TR/EN) | 39 |
 | `99zzz_ic12.js` | Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları) | 15 |
 | `99zzz_net12.js` | Alfa 1.2 · Çevrimiçi | 5 |
-| `99zzz_perf12.js` | Alfa 1.2 · Performans | 11 |
+| `99zzz_perf12.js` | Alfa 1.2 · Performans | 10 |
 | `99zzz_rk17.js` | RK17 · Derinlik rekabeti + Geçit Taşı sekmeleri + çözünürlük bütçesi | 8 |
 | `99zzz_snd12.js` | Alfa 1.2+ · Açık kaynak ses (CC0, assets/sfx12/CREDITS.md): Kenney kayıtları mevcut ses havuzlarına ek varyant olarak girer | 3 |
 | `99zzz_tex12.js` | Alfa 1.2+ · Emre'nin doku paketleri (assets/tex/em_*: renk + türetilmiş normal + pürüzlülük, döşenebilir) | 21 |
@@ -324,7 +324,7 @@
 | `x/105_kahraman.js` | V6-14 · Kahramana Beden Anayasası: biçim, bağlantı noktası, bakış, birleştirme (8 sınıf) | 11 |
 | `x/106_hudmob.js` | N01 · Mobil HUD durum sınıfları. CSS'te :has([style*=…]) kullanmak, oyunun her karede değiştirdiği | 0 |
 | `x/107_panel.js` | N02 · Paneller tasarım diline (docs/tasarim: envanter, demirci, ayarlar, ana menü) uyarlandı. | 2 |
-| `x/109_okunur.js` | x109 · N15 + V3-14 · Okunurluk 2. tur: küçük yazı netliği, 3 renk körü paleti, sade hasar sayısı | 8 |
+| `x/109_okunur.js` | x109 · N15 + V3-14 · Okunurluk 2. tur: küçük yazı netliği, 3 renk körü paleti, sade hasar sayısı | 6 |
 | `x/110_efekt.js` | x110 · V3-07 · Efekt yoğunluğu ve ekran sarsıntısı: iki üç kademeli kaydırıcı (Ayarlar → Görsel) | 3 |
 | `x/111_ceviri.js` | x111 · N18 · İngilizce modda kalan Türkçe arayüz metinleri (tools/i18n_audit.py, 2026-12-07: 41 metin → 0) | 7 |
 | `x/112_yolipucu.js` | x112 · N04 · Yol & Uyanış ekranında iç içe ipuçları | 5 |
@@ -416,5 +416,8 @@
 | `x/210_sunum.js` | Ön yüz ve yolcu kaydı: olayla çalışır, oyun döngüsüne iş eklemez. | 3 |
 | `x/211_ux_baslangic.js` | 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. | 2 |
 | `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |
-| `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 5 |
-| `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 3 |
+| `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 8 |
+| `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 4 |
+| `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 6 |
+| `x/216_savas_imzasi.js` | 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı, | 3 |
+| `x/217_tehlike_isareti.js` | 217 · Düşman yer uyarıları. Sabit sınır = tehlike alanı, dolan bölüm = süre. | 4 |

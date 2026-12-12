@@ -12,6 +12,7 @@ addEventListener('pointermove',e=>{if(AIMO.i<0||e.pointerId!==AIMO.id)return;con
  if(AIMO.on){const l=Math.hypot(dx,dy)||1;AIMO.dx=dx/l;AIMO.dz=dy/l;const g=aimMesh();g.position.set(P.x,.06,P.z);g.rotation.y=Math.atan2(AIMO.dx,AIMO.dz);const r=AIMO.el.getBoundingClientRect();
   AIMO.cancel=e.clientX>r.left-20&&e.clientY<r.bottom+20;AIMO.el.classList.toggle('hot',AIMO.cancel);g.userData.m.material.color.setHex(AIMO.cancel?0xff4030:0xffd070);g.userData.h.material.color.setHex(AIMO.cancel?0xff4030:0xffd070);}},true);
 const aimEnd=e=>{if(AIMO.i<0||e.pointerId!==AIMO.id)return;const i=AIMO.i;clearTimeout(AIMO.t);const b=document.getElementById('s'+i);
+ if(e.type==='pointercancel'){if(AIMO.on)aimShow(false);AIMO.on=false;AIMO.fire=false;AIMO.i=-1;INP.hold[i]=false;b?.classList.remove('on');return;}
  if(AIMO.on){aimShow(false);if(!AIMO.cancel){AIMO.fire=true;setTimeout(()=>{INP.hold[i]=true;setTimeout(()=>{INP.hold[i]=false;AIMO.fire=false;},90);},0);}else{sfx('ui_close');}}
  else if(!INP.hold[i]){setTimeout(()=>{INP.hold[i]=true;setTimeout(()=>{INP.hold[i]=false;},90);},0);}else{INP.hold[i]=false;}
  if(b)b.classList.remove('on');AIMO.on=false;AIMO.i=-1;};

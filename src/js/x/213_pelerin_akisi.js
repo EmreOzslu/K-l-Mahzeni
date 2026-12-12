@@ -51,13 +51,86 @@
   }
   cache.set(g,f);cache.set(geom,f);return f;
  }
+ // Uzun cüppe altında yalnız dışarıdan görülen botu çiz. Üstte kalan
+ // kapalı baldır parçaları eteği kesiyordu; taban ve burun aynen kalır.
+ // kg_base sayısı, etek adası, ilk köşe, kg_boots sayısı, kapalı ayak adaları.
+ const robes={
+  cadi:[15245,6866,7536,.1937,.9921,.021,2703,1141],
+  rahibe:[12446,4627,5249,.1894,.9947,.0213,1713,1061],
+  rahip:[9674,3313,3930,.1901,1.0788,.0409,2104,485,760,1247]
+ };
+ const tailored=new WeakMap();
+ function layer(g){
+  const out=new THREE.BufferGeometry();
+  for(const k in g.attributes)out.setAttribute(k,g.attributes[k]);
+  return out.setIndex(g.index);
+ }
+ function fitRobe(r,K){
+  K.fit213=true;
+  const row=robes[r.kgc],m=K.parts.kg_base,boots=K.parts.kg_boots;
+  if(!row||!m?.isSkinnedMesh||!boots?.isSkinnedMesh)return;
+  const old=m.geometry,bg=boots.geometry,hit=tailored.get(old);
+  if(hit&&hit.src===bg){m.geometry=hit.dress;boots.geometry=hit.foot;return;}
+  const [count,lo,hi,x,y,z,n,end,start2,end2]=row;
+  const {position:p,skinIndex:j,skinWeight:w}=old.attributes;
+  if(!j||!w||!bg.index||p.count!==count||bg.attributes.position.count!==n||
+     Math.abs(p.getX(lo)-x)+Math.abs(p.getY(lo)-y)+Math.abs(p.getZ(lo)-z)>.001)return;
+  const bones=['thigh_l','thigh_r','calf_l','calf_r'].map(k=>m.skeleton.bones.findIndex(o=>o.name===k));
+  if(bones.includes(-1))return;
+  const idx=bg.index.array,keep=[];
+  for(let i=0;i<idx.length;i+=3){
+   const a=idx[i],b=idx[i+1],c=idx[i+2],min=Math.min(a,b,c),max=Math.max(a,b,c);
+   if(max<end||(min>=start2&&max<end2))keep.push(a,b,c);
+   else if(min<end||(start2!=null&&min<end2&&max>=start2))return;
+  }
+  if(!keep.length)return;
+  // Yeni zırh/kayıt üretme. Her model için yalnız bir kez ve kaynaktan
+  // ayrı hesapla; bel ile diz üstüne ve ayak kemiklerine dokunma.
+  const dress=layer(old),foot=layer(bg).setIndex(keep);
+  const pos=p.clone(),joint=j.clone(),weight=w.clone();
+  let top=0;
+  for(let i=lo;i<hi;i++)top=Math.max(top,p.getY(i));
+  for(let i=lo;i<hi;i++){
+   const h=p.getY(i)/top,u=p.getX(i),v=p.getZ(i);
+   const t=clamp((.86-h)/.45,0,1),flare=t*t*(3-2*t);
+   pos.setXYZ(i,u*(1+.09*flare),p.getY(i),v+(v-.02)*.24*flare);
+   if(h>.65)continue;
+   const left=clamp(.5+u/.16,0,1),front=clamp((v+.07)/.17,0,1);
+   const q=clamp((.60-h)/.22,0,1),calf=q*q*(3-2*q)*(.95-.10*front);
+   joint.setXYZW(i,bones[0],bones[1],bones[2],bones[3]);
+   weight.setXYZW(i,left*(1-calf),(1-left)*(1-calf),left*calf,(1-left)*calf);
+  }
+  dress.setAttribute('position',pos).setAttribute('skinIndex',joint).setAttribute('skinWeight',weight);
+  tailored.set(old,{dress,src:bg,foot});m.geometry=dress;boots.geometry=foot;
+ }
+ // Yalnız kasabadaki görünür sırt aksesuarı. Her çizim omuz yuvasının
+ // temel pozundan başlar; kumaşın sönümlü hareketiyle mesafe açılır.
+ const tilt213=new THREE.Quaternion();
+ function carry(r,s){
+  const a=r.weapon;
+  if(Z?.kind!=='town'||!a?.visible||a.parent!==r.chest||!P.eq?.weapon)return;
+  const drag=clamp(s.z,0,.33),bow=r.wm10==='bow',pair=r.wm10==='blades';
+  if(pair){
+   a.position.set(.245,.56,-.28);a.quaternion.copy(WB11.q).premultiply(tilt213.set(0,0,Math.sin(.435),Math.cos(.435)));
+   const b=r.weaponL10;
+   if(b?.visible&&b.parent===r.chest){
+    b.position.set(-.245,.56,-.365-.18*drag);
+    b.quaternion.copy(WB11.q).premultiply(tilt213.set(0,0,Math.sin(.55),Math.cos(.55)));
+    const h=.145+.49*drag;b.quaternion.premultiply(tilt213.set(Math.sin(h),0,0,Math.cos(h)));
+   }
+  }else{
+   const h=bow?.9+.28*drag:.14+.47*drag;
+   a.position.set(.23,bow?.385:.68,bow?-.405-.18*drag:-.365-.17*drag);
+   a.quaternion.copy(WB11.q).premultiply(tilt213.set(Math.sin(h),0,0,Math.cos(h)));
+  }
+ }
  function flow(r,K,f){
   const yaw=r.yaw.rotation.y,px=P.x,pz=P.z,t=T;
   if(!Number.isFinite(t+yaw+px+pz))return;
   let s=K.flow213;
   if(!s)s=K.flow213={x:0,z:0,vx:0,vz:0,px,pz,yaw,t};
   const dt=t-s.t,dx=px-s.px,dz=pz-s.pz,d=yaw-s.yaw;
-  if(!dt&&s.f===f)return; // aynı karede ikinci kamera / duraklatma
+  if(!dt&&s.f===f)return carry(r,s); // aynı karede ikinci kamera / duraklatma
   s.t=t;s.px=px;s.pz=pz;s.yaw=yaw;s.f=f;
   if(dt<0||dt>.18||dx*dx+dz*dz>2.25)s.x=s.z=s.vx=s.vz=0;
   else if(dt>0){
@@ -71,6 +144,7 @@
     s.vz+=((tz-s.z)*94-14*s.vz)*h;s.z+=s.vz*h;
    }
   }
+  carry(r,s);
   const {b,lo,hi,pos,w,length}=f,a=pos.array;
   const quiet=reduced&&reduced.matches,scale=Math.min(1.12,length)*(quiet?.52:1);
   const phase=quiet?0:t*3.9+(r.ph||0)*.54;
@@ -91,6 +165,7 @@
   if(!P||P.rig!==r)return result;
   if(K.panel213)K.panel213.visible=false;
   if(MODE!=='play'||!K.s.visible)return result;
+  if(!K.fit213)fitRobe(r,K);
   const start=K.parts.kg_start_armor,m=start?.visible?start:K.parts.kg_armor;
   if(!m?.visible)return result;
   const count=m.geometry.attributes.position.count;

@@ -76,7 +76,12 @@ function updateEnemies(dt){const L=Z.enemies;let SW=null;const unswap=()=>{if(SW
   }
   if(!isPuppet(e)&&(e.kb[0]||e.kb[1])){moveEnt(e,e.kb[0]*dt,e.kb[1]*dt,e.r);e.kb[0]*=1-dt*9;e.kb[1]*=1-dt*9;if(Math.abs(e.kb[0])+Math.abs(e.kb[1])<.05)e.kb[0]=e.kb[1]=0;}
   if(d<14)for(const o of (SG6.on?sgNear6(e):L)){if(o===e||o.dead)continue;const ox=e.x-o.x,oz=e.z-o.z;if(Math.abs(ox)>1.5||Math.abs(oz)>1.5)continue;const od=Math.hypot(ox,oz),mn=e.r+o.r+.05;if(od<mn&&od>.001){const p=(mn-od)*.5;moveEnt(e,ox/od*p,oz/od*p,e.r);}}
-  if(d<e.r+.32){moveEnt(e,-dx/d*(e.r+.32-d)*.5,-dz/d*(e.r+.32-d)*.5,e.r);}
+  // Yapay zekâ adımından sonraki gerçek konum; aynı noktada yön yine tanımlı.
+  if(dt>0&&d<e.r+.8){
+   const ox=e.x-P.x,oz=e.z-P.z,gap=Math.hypot(ox,oz),contact=e.r+.32;
+   if(gap<contact){const push=(contact-gap)*.5,deg=Number.isFinite(e.face)?e.face:0;
+    moveEnt(e,(gap>.0001?ox/gap:Math.sin(deg))*push,(gap>.0001?oz/gap:Math.cos(deg))*push,e.r);}
+  }
   const R0=e.rig;R0.root.position.set(e.x,R0.root.position.y,e.z);R0.yaw.rotation.y+=angDiff(e.face,R0.yaw.rotation.y)*Math.min(1,dt*10);
   if(e.ail.frozen>0){R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(0x3080b0));}
   else R0.mats.forEach(m=>m.emissive&&m.emissive.setHex(e.flash>.06?0xffffff:e.flash>0?0x803020:e.ail.shock>0&&Math.sin(T*30)>0?0x403060:e.breach?0x5a1080:e.ail.stunned>0?0x302810:0));
@@ -317,7 +322,7 @@ function updateProj(dt){for(let i=PROJ.length-1;i>=0;i--){const p=PROJ[i];p.x+=p
    else if(p.kind==='arrowf')PA.emit(p.x,p.y,p.z,0,.2,0,.25,.18,pick(C_FIRE),0,0,0);else if(p.kind==='arrowi'||p.kind==='ice')PA.emit(p.x,p.y,p.z,0,0,0,.3,.14,pick(C_ICE),0,0,0);
    else if(p.kind==='bolt')PA.emit(p.x+R(-.1,.1),p.y+R(-.1,.1),p.z+R(-.1,.1),0,0,0,.18,.16,pick(C_LIT),0,0,0);else if(p.m.userData.c)PA.emit(p.x,p.y,p.z,R(-.2,.2),R(-.2,.2),R(-.2,.2),.3,.15,p.m.userData.c,0,1,0);}
   if(p.own==='p'){if(p.light)DL.length<4&&0;
-   let hitE=null;for(const e of Z.enemies){if(e.dead||p.hit.has(e))continue;if(Math.abs(e.x-p.x)<1.2&&Math.abs(e.z-p.z)<1.2&&dist(e.x,e.z,p.x,p.z)<e.r+p.r){hitE=e;break;}}
+   let hitE=null;for(const e of Z.enemies){if(e.dead||p.hit.has(e))continue;const rr=e.r+p.r,dx=e.x-p.x,dz=e.z-p.z;if(rr>0&&Math.abs(dx)<rr&&Math.abs(dz)<rr&&dx*dx+dz*dz<rr*rr){hitE=e;break;}}
    if(hitE){p.hit.add(hitE);if(p.expl||p.kind==='ember'){explode(p,hitE);if(p.bounce>0)bounceProj(p,hitE);else{killProj(i);}continue;}
     dealHit(hitE,p.s,p.mult||1,{fx:p.x-p.vx,fz:p.z-p.vz,kb:3});sparks(p.x,p.y,p.z,[[1,1,.9]],5,3,.3,.08);
     if(p.own==='p'&&ST.explAll&&!p.expl&&p.s){fireBurst(p.x,.8,p.z,.7);for(const o of Z.enemies)if(!o.dead&&o!==hitE&&dist(o.x,o.z,p.x,p.z)<1.6)dealHit(o,p.s,.35*(p.mult||1),{fx:p.x,fz:p.z,kb:2});}
@@ -337,8 +342,19 @@ function explode(p,direct){const ex=p.expl||p.s.p&&p.s.p.expl||1.55;const r=(p.k
 function aimTarget(range){if(INP.lockE&&!INP.lockE.dead)return{x:INP.lockE.x,z:INP.lockE.z,e:INP.lockE};if(INP.mouse&&INP.mAim){const m=INP.mw;let best=null,bd=1.8;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,m.x,m.z);if(d<bd){bd=d;best=e;}}return best?{x:best.x,z:best.z,e:best}:{x:m.x,z:m.z};}
  let best=null,bd=range;for(const e of Z.enemies){if(e.dead||!e.rig.root.visible)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd&&(d<2.5||losClear(P.x,P.z,e.x,e.z))){bd=d;best=e;}}return best?{x:best.x,z:best.z,e:best}:null;}
 function payCost(c){if(c<=0)return true;if(ST.bloodMagic){if(P.hp<=c*1.2+1)return false;P.hp-=c*1.2;return true;}if(P.mp<c)return false;P.mp-=c;return true;}
+/* Görsel vurgunun ilk temas/atış salımıyla ortak saati. Hasar kararı ARCH'ta kalır. */
+function firstSkillImpact07(s){
+ switch(s.sk.a){
+  case 'arc': return (s.combo===2?.16:.08)/s.speed;
+  case 'line': return .22/s.speed;
+  case 'circle': return .12/s.speed;
+  case 'cone': return .1;
+  case 'proj': return s.sk.anim==='shoot'?.1/s.speed:0;
+  default: return 0;
+ }
+}
 function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.frozen>0||Z.kind==='town'||P.leap||P.dashS)return false;if(P.riding){dismount(true);}
- if(P.busy>0||P.whirl)return false;const sk=SKILLS[key];if((P.cds[key]||0)>0)return false;
+ if(P.busy>0||P.whirl||P.pend)return false;const sk=SKILLS[key];if((P.cds[key]||0)>0)return false;
  const s=skillInst(key);if(!payCost(s.cost)){if(P.noMana<=0){msg((ST.bloodMagic?'Can':CLASSES[P.cls].res)+' yetmiyor');P.noMana=1.5;}return false;}
  P.busy=s.atk?1/(1.45*s.rate):1/s.rate;
  if(sk.cd){P.cds[key]=sk.cd*(s.cdM||1)*(1-ST.cdr/100)*(P.buff.kanal?.5:1);P.cdMax[key]=P.cds[key];}
@@ -351,6 +367,7 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  const melee=(['arc','line','cone','circle'].includes(sk.a)&&sk.tags.includes('attack'))||(sk.a==='ground'&&s.p.self);
  const fire=()=>{if(melee){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
  const dl=melee?Math.min(.17,P.actDur*.32):['proj','chain'].includes(sk.a)?Math.min(.1,P.actDur*.27):0;
+ P.actContact07=dl+firstSkillImpact07(s);P.actContactStamp07=P.actStamp;
  if(dl>0)P.pend={t:dl,fn:fire};else fire();if(P.cls==='arbalet'&&(sk.tags.includes('projectile')||sk.a==='cone'))after(.05,()=>sfx('xb'));netUseSkill(key,t);
  if(idx===0&&s.combo!=null)mOnCombo(s,s.combo);comboCheck(sk,s,t);
  if(sk.gen&&!ST.bloodMagic)P.mp=Math.min(ST.maxMp,P.mp+sk.gen);

@@ -7,8 +7,8 @@
    6) Ekonomi: zor → nefes → zor ritmi (her 5. kat "nefes" katı: +%20 TP, az kesinti); diğer katlarda %20 daha az TP, sıradan düşmandan eşya düşüşü seyrek
    Merkezi sözlük: T76(k) → LANG12'ye göre EN/TR. */
 const T76D={
- font:['Yazı tipi','Typeface'],kadim:['Kadim Yazıt','Ancient Inscription'],parsomen:['Karanlık Parşömen','Dark Parchment'],kronik:['Kül Kronikleri','Ash Chronicles'],saf:['Saf Okunurluk','Pure Legibility'],
- fontd:['Başlıklar Cinzel, sayılar sabit genişlikte.','Titles in Cinzel, numbers in tabular figures.'],
+ font:['Yazı stili','Type style'],kadim:['Kadim Yazıt','Ancient Inscription'],parsomen:['Karanlık Parşömen','Dark Parchment'],kronik:['Kül Kronikleri','Ash Chronicles'],saf:['Saf Okunurluk','Pure Legibility'],
+ fontd:['Cinzel sabit; ön ayarlar yalnızca boyu, ağırlığı ve aralığı değiştirir.','Cinzel stays the same; presets change size, weight and spacing only.'],
  relief:['Nefes katı','Breather floor'],reliefd:['Bu katta daha çok deneyim ve ganimet.','More experience and loot on this floor.']};
 function T76(k){const r=T76D[k];if(!r)return k;return (typeof LANG12!=='undefined'&&LANG12==='en')?r[1]:r[0];}
 /* ---------- 1) font önayarları ---------- */

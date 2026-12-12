@@ -1,0 +1,44 @@
+/* 218 · Yazı tipi tek; okunurluk, metin ve dokunma ölçekleri bağımsız.
+   Katman yalnız eski !important font kısayolları ve sabit HUD derileri için. */
+@layer km218 {
+ body,body :where(:not(code,pre,kbd,samp,code *,pre *,kbd *,samp *,svg,svg *)){
+  font-family:'KMCinzel',Cinzel,Georgia,'Noto Sans Symbols 2',serif!important
+ }
+ @media (orientation:landscape){
+  body.hud-mob{
+   --ink218:clamp(.73,calc(.82 * var(--tb12,1)),1);
+   --t-mm:clamp(72px,calc(clamp(86px,25vmin,114px) * var(--ink218)),114px)!important;
+   --cup:clamp(44px,calc(clamp(52px,13.5vmin,58px) * var(--ink218)),58px)!important
+  }
+  body.hud-mob #plate{zoom:clamp(.74,calc(.75 * var(--tb12,1)),.95)!important}
+  body.hud-mob #plate :is(#lvC,#lvS){font-size:13.5px!important;line-height:1.12!important}
+  body.hud-mob #hgm .hg-row>em{font-size:max(10px,calc(var(--cup)*.185))!important}
+  /* Dış düğmeyi ölçekleme: dokunma ve yönlü hedefin merkezi sabit. */
+  body.hud-mob #slots .hs,body.hud-mob :is(#f0,#f1){
+   --edge218:calc(100% * var(--ink218));
+   --trim218:#b29267;--tone218:#30251c;
+   border:0!important;box-shadow:none!important;
+   background:radial-gradient(closest-side,var(--tone218),#15100f calc(var(--edge218) - 3px),
+    var(--trim218) calc(var(--edge218) - 2px),#100d0b var(--edge218),transparent calc(var(--edge218) + 1px))!important
+  }
+  body.hud-mob #slots #s0{--tone218:#70241b;--trim218:#f2be87}
+  body.hud-mob #slots #sR{--tone218:#2e5558;--trim218:#8bc1c0}
+  body.hud-mob #slots .hs.empty{--tone218:#181716;--trim218:#897654;opacity:.68!important}
+  body.hud-mob #slots .hs :is(.ic,.hg-ico,.cd,.kc118),body.hud-mob :is(#f0,#f1)::before{scale:var(--ink218)}
+  body.hud-mob #slots #s0::after{display:none!important}
+  body.hud-mob #slots .hs .ic{inset:3px!important}
+  body.hud-mob #slots .hs .lkv{font-size:clamp(10px,calc(13px * var(--ink218)),13px)!important}
+  body.hud-mob :is(#f0,#f1)>b{right:1px!important;bottom:0!important}
+  body.hud-pc{--t-d:clamp(84px,6.35vw,122px)!important;--t-mm:clamp(128px,11vw,210px)!important}
+  body.hud-pc #plate{zoom:.88}
+  body.hud-pc #slots{gap:6px!important;padding:5px 12px 18px!important}
+ }
+ /* Sağ değerini 146 satır içinde yazar; dar ekranda sol kenarı taklaya bağla. */
+ @media (orientation:landscape) and (max-height:330px){
+  body.hud-mob #hud #ctx{
+   transition:none!important;
+   left:calc(100% - var(--t-cx) - 2.29 * var(--t-D) - 29px)!important;
+   bottom:calc(var(--t-cy) + .77 * var(--t-D) - 24px)!important
+  }
+ }
+}

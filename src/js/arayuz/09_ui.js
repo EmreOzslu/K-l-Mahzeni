@@ -3,10 +3,56 @@ const INV_MAX=48,CHARM_MAX=48,STASH_MAX=80;
 function msg(h){const d=document.createElement('div');d.className='msg';d.innerHTML=h;$('#msgs').appendChild(d);setTimeout(()=>d.remove(),3500);while($('#msgs').children.length>5)$('#msgs').firstChild.remove();}
 function banner(t,s){const b=$('#banner');b.innerHTML=`<h2>${esc(t)}</h2>${s?`<p>${s}</p>`:''}`;b.classList.remove('show');void b.offsetWidth;b.classList.add('show');}
 const DNS=[];const DNC={phys:'#f4eee2',fire:'#ffa050',cold:'#8fe0ff',light:'#f0e070',hurt:'#ff4a4a',evade:'#d0d0d0',stun:'#fff0b0',gold:'#f1c15a'};
-function dmgNum(x,z,v,type,crit,size,dx,dz){if(DNS.length>44){const o=DNS.shift();o.el.remove();}const el=document.createElement('div');el.className='dn';el.textContent=crit?v+'!':v;el.style.color=DNC[type]||'#fff';
- const fs=size===1?12:size===2?15:crit?22:type==='hurt'?17:15;el.style.fontSize=fs+'px';LBL.appendChild(el);DNS.push({el,x:x+R(-.2,.2),z,y:1.7,t:0,vx:dx!=null?dx*2.2+R(-.3,.3):R(-.6,.6),vz:dz!=null?dz*2.2:0,crit,big:+v>0&&crit});}
-function updateDN(dt){for(let i=DNS.length-1;i>=0;i--){const n=DNS[i];n.t+=dt||.016;const[sx,sy]=toScreen(n.x+n.vx*n.t,n.y+n.t*3.2-n.t*n.t*3.4,n.z+(n.vz||0)*n.t);const sc=n.crit?(n.t<.12?1.8-n.t*6.6:1):(n.t<.08?1.3:1);
- n.el.style.transform=`translate(${sx|0}px,${sy|0}px) translate(-50%,-50%) scale(${sc})`;n.el.style.opacity=Math.min(1,(1-n.t)*2.2);if(n.t>1){n.el.remove();DNS.splice(i,1);}}}
+/* Each visible label takes a bounded screen-space slot. Critical and player
+   feedback are placed first, then older ordinary numbers. No DOM geometry reads. */
+const DNslots=new Float32Array(48*4),DNpoint=new THREE.Vector3(),DNmotion=matchMedia('(prefers-reduced-motion: reduce)');
+const DNlanes=[0,0,0,-1,-1,0,1,0,0,-2,-1,-1,1,-1,-1,-2,1,-2,0,-3,-2,-1,2,-1,-2,0,2,0,-1,-3,1,-3,0,-4];
+function dmgNum(x,z,v,type,crit,size,dx,dz){
+ if(DNS.length>44){const o=DNS.shift();o.el.remove();}
+ const el=document.createElement('div');el.className='dn';el.textContent=crit?v+'!':v;el.style.visibility='hidden';el.style.color=DNC[type]||'#fff';
+ if(typeof LANG12!=='undefined'&&LANG12==='en')el.textContent=el.textContent.replace(/^\d{4,}(?=!?$)/,text=>text.replace(/\B(?=(\d{3})+(?!\d))/g,','));
+ LBL.appendChild(el);DNS.push({el,x:x+R(-.2,.2),z,y:1.7,t:0,age:0,vx:dx!=null?dx*2.2+R(-.3,.3):R(-.6,.6),vz:dz!=null?dz*2.2:0,crit,big:+v>0&&crit,
+  type,size,zone:Z,lane:0,sx:0,sy:0,ndc:0,visible:false});
+}
+function dnPriority(n){return n.type==='hurt'||n.type==='heal'||n.type==='player'?2:n.crit?1:0;}
+function updateDN(dt){
+ const W=innerWidth,H=innerHeight;
+ if(DNS.length)camera.updateMatrixWorld();
+ for(let i=DNS.length-1;i>=0;i--){const n=DNS[i];n.t+=dt||.016;n.age+=dt||.016;
+  if(n.t>1||n.age>1.45||n.zone!==Z){n.el.remove();DNS.splice(i,1);}
+ }
+ let L=0;const tiny=document.body.classList.contains('mob'),quiet=DNmotion.matches||SET.nf12===true;
+ for(let rank=2;rank>=0;rank--)for(let i=0;i<DNS.length;i++){
+  const n=DNS[i];if(dnPriority(n)!==rank)continue;
+  const t=quiet?0:n.t;
+  const x=n.x+n.vx*t,z=n.z+n.vz*t;
+  DNpoint.set(x,n.y+t*3.2-t*t*3.4+(typeof gY10==='function'?gY10(n.x,n.z):0),z).project(camera);
+  n.visible=false;n.ndc=DNpoint.z;
+  const fs=n.crit?(tiny?13:18):rank===2?(tiny?11:15):n.size===1?(tiny?9:11):(tiny?10:13);
+  const sc=quiet?1:n.crit?1+Math.max(0,.26-n.t*2):1+Math.max(0,.16-n.t*2);
+  n.fs=fs;n.scale=sc;
+  if(n.appliedFS!==fs){n.el.style.setProperty('font-size',fs+'px','important');n.appliedFS=fs;}
+  const sx=(DNpoint.x+1)*W/2,sy=(1-DNpoint.y)*H/2;
+  const h=Math.ceil(fs*1.35*sc/2)+2,w=Math.min(W*.27,Math.ceil(n.el.textContent.length*fs*.73*sc/2)+5);
+  if(n.ndc>=-1&&n.ndc<=1&&sx>=-10&&sy>=-10&&sx<=W+10&&sy<=H+10){
+   for(let j=-1;j<DNlanes.length/2;j++){
+    const lane=j<0?n.lane:j;if(j>=0&&lane===n.lane)continue;
+    const px=clamp(sx+DNlanes[lane*2]*Math.max(42,w*2+17),w+5,W-w-5);
+    const py=clamp(sy+DNlanes[lane*2+1]*(tiny?27:34),h+5,H-h-5);
+    let k=0;for(;k<L;k+=4)if(Math.abs(DNslots[k]-px)<DNslots[k+2]+w&&Math.abs(DNslots[k+1]-py)<DNslots[k+3]+h)break;
+    if(k<L)continue;
+    n.visible=true;n.sx=px;n.sy=py;n.lane=lane;
+    DNslots[L++]=px;DNslots[L++]=py;DNslots[L++]=w;DNslots[L++]=h;break;
+   }
+  }
+  n.alpha=n.visible?clamp((1-n.t)*2.2,0,1):0;
+  if(SET.dnGL12===false){
+   n.el.style.visibility=n.visible?'visible':'hidden';
+   if(n.visible){n.el.style.transform=`translate(${n.sx|0}px,${n.sy|0}px) translate(-50%,-50%) scale(${sc})`;n.el.style.opacity=n.alpha;}
+  }
+ }
+ if(typeof drawDn12==='function')drawDn12(W,H);
+}
 
 /* ---------- HUD ---------- */
 const HC={};function setS(id,prop,v){const k=id+prop;if(HC[k]!==v){HC[k]=v;const el=$(id);if(el)el.style[prop]=v;}}

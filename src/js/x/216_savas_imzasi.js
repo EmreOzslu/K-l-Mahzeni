@@ -1,0 +1,80 @@
+/* 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı,
+   yalnız mevcut parçacık havuzu; yeni çizim, ışık, zemin işareti veya saat yok. */
+{
+ const signatures={
+  sovalye:[1,.46,.16],bekci:[.89,.67,.39],rahibe:[1,.76,.47],dansci:[.69,.87,1],
+  avci:[.54,.84,.55],arbalet:[.92,.62,.26],cadi:[.46,.62,1],rahip:[.87,.24,.35]
+ },pearl=[1,.9,.74],frost=[.81,.94,1],casts=new WeakMap(),cast=uCast,finish=finish17;
+ let pending=null,active=null;
+ uCast=function(s){
+  const out=cast.apply(this,arguments);
+  pending=s&&P?.actSk===s.sk&&signatures[P.cls]&&s.sk===SKILLS[P.load[0]]?s:null;
+  return out;
+ };
+ ON.add('skill',slot=>{
+  const s=pending;pending=null;active=null;
+  if(slot!==0||!s||!P.pend||P.act==='rollstrike'||s.sk!==P.actSk)return;
+  const a=s.sk.a;
+  if(a!=='arc'&&a!=='line'&&!(a==='proj'&&!s.p.expl))return;
+  active={cls:P.cls,stamp:P.actStamp};
+  casts.set(s,{action:active,cls:P.cls,item:P.eq?.weapon,zone:Z,step:a==='proj'?P.pc:s.combo});
+ },0,'imza216');
+ // 17'nin zaman tabanlı son vuruşu isabetsiz atışta da çalıyordu.
+ // Şövalyenin zaten temasla çalışan Yarma bitirişi ve diğer beceriler korunur.
+ finish17=function(){
+  if(active&&P&&active.stamp===P.actStamp&&active.cls===P.cls&&P.cls!=='sovalye')return;
+  return finish.apply(this,arguments);
+ };
+ function mark(e,c,step,fx,fz){
+  if(LOW||fxLv110()===0||!FX13.on||SET.nf12||KOR182.reduce.matches||e.rig?.root?.visible===false)return;
+  const n=MID?3:4,count=n*2;
+  if((PA.sparkCount||0)+count>PA.n*.075)return;
+  PA.sparkCount=(PA.sparkCount||0)+count;
+  const dx=e.x-fx,dz=e.z-fz,len=Math.hypot(dx,dz);
+  const u=len?dx/len:Math.sin(P.face),v=len?dz/len:Math.cos(P.face);
+  const radius=Math.min(.82,e.r||.34),x=e.x-u*radius*.7,z=e.z-v*radius*.7,y=Math.min(1.48,.63+radius);
+  const power=step>=2?1.25:1,side=step===1?-1:1,col=signatures[c];
+  for(let i=0;i<count;i++){
+   const j=i>>1,t=(j+1)/n,d=(i&1?1:-1)*side;
+   let a=0,b=0,h=0,da=0,db=0,dh=0,g=0,tint=col;
+   switch(c){
+    case 'sovalye': // çapraz kor yarığı
+     a=d*t*.32;h=d*side*t*.25;da=d*t*2;dh=1.1+h*5;g=4;if(!j)tint=pearl;break;
+    case 'bekci': // halkalar iki yana ağır düşer
+     a=d*.28;b=(t-.5)*.39;da=d*(.8+1.6*t);dh=2.7-1.8*t;g=14;break;
+    case 'rahibe': // paralel iki ince deliş
+     a=d*.105;b=t*.46;da=d*.44;db=1.8+3*t;dh=.45;if(j===n-1)tint=pearl;break;
+    case 'dansci': // karşıt yönlü iki hilal
+     h=(t-.5)*.82;a=d*(.36-.96*h*h);da=d*1.3;dh=d*1.9;db=h*2;if(d>0)tint=frost;break;
+    case 'avci': // geriye açılan tüyler
+     a=d*t*.23;b=-t*.18;da=d*t*2.6;db=-1.6*t;dh=.35+1.9*t;g=3;break;
+    case 'arbalet': // keskin pirinç kıymıklar
+     a=d*.19;h=(t-.5)*.31;da=d*(2+t);db=1.3;dh=6*t-2.7;g=8;if(!j)tint=pearl;break;
+    case 'cadi': // çatallanan kıvılcım
+     a=d*(j%2?.34:.14);h=t*.48;da=d*1.8*t;dh=1.5+1.7*t;if(j%2)tint=frost;break;
+    case 'rahip': // merkeze geri kıvrılan kan damlaları
+     a=d*(.33+.32*t);h=.32-.54*t;da=-6*a;dh=1.6*t;g=6;break;
+   }
+   PA.emit(x+v*a+u*b,y+h,z-u*a+v*b,(v*da+u*db)*power,dh*power,(v*db-u*da)*power,
+    (.14+.065*t)*power,(.22-.06*t)*power,tint,g,1.1,-.65);
+  }
+ }
+ ON.add('hit',(e,s,dmg,crit,o)=>{
+  const q=casts.get(s);
+  if(!q||!e||!o||!(dmg>0)||MODE!=='play'||!P||P.dead||q.zone!==Z||q.cls!==P.cls||q.item!==P.eq?.weapon)return;
+  if(s.sk.a==='proj'){
+   if(o.kb!==3)return;
+   let i=PROJ.length;
+   while(i--){
+    const p=PROJ[i];
+    if(p.s===s&&p.own==='p'&&p.kind===s.p.kind&&p.hit.has(e)&&o.fx===p.x-p.vx&&o.fz===p.z-p.vz)break;
+   }
+   if(i<0)return;
+  }else if(q.action!==active||P.roll>0||P.pend||active.stamp!==P.actStamp||s.sk!==P.actSk||o.fx!==P.x||o.fz!==P.z||
+    typeof o.noLuck!=='boolean'||o.kb!==(s.sk.a==='line'?5:s.combo===2?7:3.5))return;
+  casts.delete(s);
+  if(!CLS17.on)return;
+  if(q.step===2&&q.cls!=='sovalye')snd17(q.cls+'_fin',.8);
+  mark(e,q.cls,q.step,o.fx,o.fz);
+ },-2,'imza216');
+}

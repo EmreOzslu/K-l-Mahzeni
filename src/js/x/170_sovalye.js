@@ -14,9 +14,8 @@ function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]}
  L.load(KG170.URL[cls],g=>{E.g=g;E.st=2;tune170(g.scene,cls);const c=E.cb;E.cb=[];c.forEach(f=>{try{f();}catch(e){console.warn('sovalye170',e);}});},null,e=>{E.st=3;console.warn('sovalye170 glb',e);});}
 /* dış hat (17_gfx outline) ve hayalet izi (ghostOf) iskeletsiz kopya üretir → A-pozda gölge hayalet kalırdı: GLB'yi ikisinden de muaf tut */
 {const _g=ghostOf;ghostOf=function(r){const K=r&&r.kg170;if(K)K.s.visible=false;try{return _g.apply(this,arguments);}finally{if(K)K.s.visible=true;}};}
-/* oyun ışığı loş: metal bir tık az, kor çatlakları ve göz ışıltısı belirgin */
-/* okunurluk: sınıf renginde kenar ışığı (fresnel) — siluet loş zeminde de seçilsin; aynı gölgelendiricide, ek çizim yok.
-   rk³ yumuşak geçişi tüm gövdeye yayılıp "aura" gibi duruyordu (Emre): smoothstep ile yalnız siluette ince, keskin bant */
+/* Sınıf kenarı yalnız öne bakan yüzlerde; teğette kesilmeden söner.
+   Ekipmanı belirginleştiren asıl ışık yüzey renginden gelir, tam ekran geçiş yok. */
 const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:0xb0ff80,arbalet:0xffc060,rahibe:0xc8a0ff,dansci:0xbfe8ff},RIMK170=.5,RIM170L=[];/* .55 → %40 kısık (.33) → netlik %50 artırıldı (.5, Emre 2026-12-11); oyunda (sınıf seçildi) ×1.1, ilah ×1.2 daha: rimm170 */
 const KAFES_TINT170={sovalye:0x815042,bekci:0x536451,cadi:0x536278,rahip:0x784e4b,avci:0x546858,arbalet:0x83644c,rahibe:0x806454,dansci:0x666474};
 function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTint=this.userData.kafesTint;
@@ -35,7 +34,18 @@ function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTi
  float kBias=kSkin?0.0:clamp((kCh-.055)*.94,0.0,.28);
  diffuseColor.rgb=clamp(mix(vec3(kY),kC,kSkin?.995:.76)*(1.0-kBias*.23)+kafesTint*kBias*.8,0.0,1.0);`}
  #endif
- `);sh.fragmentShader=sh.fragmentShader.replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n{float nd=dot(normalize(vNormal),normalize(vViewPosition)),rk=(gl_FrontFacing&&nd>0.0)?1.0-nd:0.0;totalEmissiveRadiance+=rimC170*'+(hem?'vRobe170*':'')+'(smoothstep(.74,.96,rk)*1.3);/* arka yüz ve n·v≤0 (normali ters etek/pelerin yüzü: cadı, rahip) hiç ışımaz, bant dar (.8–.97): eskiden max(..,0)=0 → etek tam güç beyaz parlıyordu. Ekran türevli yüz normali yazılım çizicide zindanı 73→60 kare düşürdü, kullanılmıyor */}');}
+ `)
+ .replace('uniform vec3 emissive;','uniform vec3 emissive;\nuniform vec3 rimC170;')
+ .replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+ {
+  // Kameranın sol üstünden yumuşak dolgu; metal ve kumaşın albedosunu koru.
+  float key170=max(0.0,dot(normal,vec3(-.48,.64,.60)));
+  reflectedLight.indirectDiffuse+=diffuseColor.rgb*(.055+.29*key170);
+  float nv170=dot(normalize(vNormal),normalize(vViewPosition));
+  float edge170=smoothstep(0.,.08,nv170)*(1.-smoothstep(.08,.33,nv170));
+  if(gl_FrontFacing)totalEmissiveRadiance+=rimC170*${hem?'vRobe170*':''}(.19*edge170);
+ }
+ `);}
 function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiplyScalar(RIMK170*(KG170.rm||1));RIM170L.push({c:rc,h:RIM170[cls]||0xffffff});
  const tint=new THREE.Color(KAFES_TINT170[cls]||0x777777);const gray=(tint.r+tint.g+tint.b)/3;tint.r-=gray;tint.g-=gray;tint.b-=gray;
  // GLB'de aynı malzeme çizme ve zırhta da kullanılır. Yalnız tabanı ayır; dokular ortak.
@@ -43,6 +53,8 @@ function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiply
  if(robe&&robe.isMesh&&robe.material){robe.material=robe.material.clone();robe.material.userData.robe170=true;}
  // Şövalyenin acemi kumaşı: atlas detayını koru, turuncuyu kül-griye çevir.
  // Paylaşılan yüz, metal ve sonradan giyilen zırh malzemelerine uygulanmaz.
+ // Yalnız renk atlasında, ilk yüklemede. Pil ve düşük kalite aynı kalır.
+ const an=LOW||mode132()==='pil'?1:Math.min(2,GFX10.an);
  const ash=new Map();
  s.traverse(o=>{if(!o.isMesh||!o.material)return;
   if(cls==='sovalye'&&o.name.startsWith('kg_start_')){
@@ -55,9 +67,11 @@ function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiply
    }
    o.material=ash.get(src);
   }
-  const m=o.material;m.envMapIntensity=1.45;if(o.name.startsWith('kg_start_')){m.metalness=0;m.roughness=.94;}
+  const m=o.material;
+  if(m.map&&m.map.anisotropy<an)m.map.anisotropy=an;
+  m.envMapIntensity=1.45;if(o.name.startsWith('kg_start_')){m.metalness=0;m.roughness=.94;}
   else if(m.metalnessMap){m.metalness=.86;m.roughness=.88;}
-  else{m.metalness=.7;m.roughness=.95;}if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=3.2;}
+  else{m.metalness=.7;m.roughness=.95;}if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=.65;}
   if(!m.userData.rim170){m.userData.rim170={value:rc};m.userData.kafesTint={value:tint};m.onBeforeCompile=rim170;m.customProgramCacheKey=m.userData.robe170?()=>'rim170-kafes-robe':()=>'rim170-kafes';}m.needsUpdate=true;});}
 function clone170(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)by[o.name]=o;});
  c.traverse(o=>{if(o.isMesh){o.userData.ol=1;o.userData.h76=1;}if(o.isSkinnedMesh){const sk=o.skeleton;o.bind(new THREE.Skeleton(sk.bones.map(b=>by[b.name]),sk.boneInverses),o.bindMatrix);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;}});return c;}
