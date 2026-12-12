@@ -27,6 +27,16 @@
       "paths": [
         "src/css/193_ux_mobil.css"
       ]
+    },
+    "KM50-GRAPHICS-20261212": {
+      "agent": "gpt-6.3-astra",
+      "id": "km50-graphics-20261212",
+      "branch": "dot/km50-graphics-20261212",
+      "base": "22faef6b7b49a259ae75fe91aade0debca217956",
+      "paths": [
+        "src/js/cekirdek/10_main.js",
+        "src/js/cekirdek/69_fps.js"
+      ]
     }
   }
 }
