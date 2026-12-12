@@ -400,3 +400,4 @@
 | `x/193_demir_salkim.js` | 193 · Demir Salkım. Üç mühür yaprağı altında asılı arma damlaları; | 3 |
 | `x/194_ruh_kuresi.js` | 194 · Ruh Küresi: bronz meridyenlerde sıkışmış bir fırtına. | 3 |
 | `x/195_kan_degnegi.js` | 195 · Kan Değneği. Kemik halkalarda nar taneleri, nadirde yana açılan oyma taç. | 4 |
+| `x/196_agir_arbalet.js` | 196 · Ağır Arbalet: yıpranmış ahşap ve kesik köşeli demir bir lonca arması. | 4 |
