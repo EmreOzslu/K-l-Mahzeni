@@ -2,13 +2,13 @@
 
 **Neden:** Kod, plan ve otomatik raporlar (`docs/oto/WRAP_MAP.md`, `HOOKS.md`, `XTICK_AUDIT.md`, `docs/PLAN.md`) okunarak çıkan 20 büyük eksik. Emre sırayla yapılmasını istedi; her madde bitince ayrı commit + dal push.
 
-**Eski maddelerle ilişki:** V8 eski maddeleri kopyalamaz, onları üst başlıkta toplar. Bir V8 maddesi eski bir kodu "içerir" diyorsa o eski kod da aynı işle kapanabilir; eski koda ayrıca dokunan ajan önce V8 kaydına (`docs/plan/bitti/V8-xx.md`) bakar.
+**Eski maddelerle ilişki:** V8 eski maddeleri kopyalamaz, onları üst başlıkta toplar. Bir V8 maddesi eski bir kodu "içerir" diyorsa o eski kod da aynı işle kapanabilir; eski koda ayrıca dokunan ajan önce V8 notuna (`docs/plan/not/V8-xx.md`) bakar.
 
 **ChatGPT / Codex / Gemini için kurallar (notlar karışmasın, çakışma olmasın):**
-1. Her V8 maddesinin notu **yalnız kendi dosyasında**: `docs/plan/bitti/V8-xx.md` (`plan.py bitir` yazar). Ortak özet dosyası yok; başka maddenin notuna ekleme yapma, yeni madde notu için yeni dosya.
+1. Her V8 maddesinin çalışma notu **yalnız kendi dosyasında**: `docs/plan/not/V8-xx.md` (ne yapıldı, nasıl denenir, kalan, tuzaklar). Ortak özet dosyası yok; başka maddenin notuna ekleme yapma. `docs/plan/bitti/V8-xx.md` (`plan.py bitir`) yalnız main'e birleştirme doğrulandıktan sonra, tek yayıncı tarafından yazılır.
 2. Yazmadan önce `python3 tools/agent.py al V8-xx --ajan codex --yol YOL` (en çok 8 yol). Okuma kilitsizdir. `agent.py durum` dolu bir alan gösteriyorsa o dosyaya dokunma: yeni modülde sarmala (`src/js/x/<NN>_<ad>.js`, `plan.py sonek`).
 3. V8 işleri mümkün olduğunca **yeni dosyada** yapılır (yeni `x/` modülü, yeni `tools/*.py`, yeni `src/css/<NN>_*.css`); mevcut büyük dosyalar yalnız zorunluysa ve kilitle.
-4. "Bu oturumda yapılan" ile "kalan" ayrımı bitti notunda açık yazılır. Kalan kısım için madde **yeniden açılmaz**; kalan iş yeni bir V8 alt kodu (`V8-21`…) olarak bu tabloya eklenir.
+4. "Bu oturumda yapılan" ile "kalan" ayrımı `not/` dosyasında açık yazılır. Kalan kısım için madde **yeniden açılmaz**; kalan iş yeni bir V8 alt kodu (`V8-21`…) olarak bu tabloya eklenir.
 5. Cihazda ölçülmeyen hiçbir şey "ölçüldü" yazılmaz.
 
 **Boy:** S ≈ birkaç saat · M ≈ yarım gün · L ≈ 1–2 gün · XL ≈ birçok oturum.
