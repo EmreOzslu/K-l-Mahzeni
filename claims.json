@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-BEKCI-ISCI-0826": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-bekci-isci-0826",
-      "branch": "dot/ultra-bekci-isci-0826",
-      "base": "841088b500ec61da824355a17515652f230c00f7",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/isci_demiri.py",
-        "assets/hero/iscidemiri.glb"
-      ]
-    },
     "FAB-AYNA-HILAL-0828": {
       "agent": "gpt-6.3-astra",
       "id": "fab-ayna-hilal-0828",
@@ -20,6 +8,18 @@
       "base": "c81b38d3af04bae277e55864280141e73672c1c6",
       "paths": [
         "src/js/x/199_hilal_bicaklari.js"
+      ]
+    },
+    "FAB-RAHIP-KECE-0831": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-rahip-kece-0831",
+      "branch": "dot/ultra-rahip-kece-0831",
+      "base": "62dc2545e27bcca50098187ccec5a4086b10e83a",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/kece_muhur.py",
+        "assets/hero/kecemuhur.glb"
       ]
     }
   }
