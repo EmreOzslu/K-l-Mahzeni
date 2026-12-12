@@ -408,3 +408,4 @@
 | `x/201_kuzgun_yayi.js` | 201 · Kuzgun Yayı. Alacakaranlık ağacında biri uyanık, biri uyuyan iki baş; | 3 |
 | `x/202_firtina_degnegi.js` | 202 · Fırtına Değneği. Kıyıya vurmuş dal, bronz bulutlar ve katlı kuvars. | 3 |
 | `x/203_olum_tirpani.js` | 203 · Ölüm Tırpanı. Yıkanmış ahşap, yarım fosil ve çentikli yas halkası. | 3 |
+| `x/204_kul_mizragi.js` | 204 · Kül Mızrağı. Geçit alayının küt damgası; kül ağacı, yıpranmış tunç | 3 |

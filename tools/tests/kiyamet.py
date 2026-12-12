@@ -60,6 +60,11 @@ def check(model, prefix, caps=(11078, 4150)):
             a,b,c = [vs[i] for i in indices[k:k+3]]
             u,v = ([x-y for x,y in zip(z,a)] for z in (b,c))
             assert math.hypot(*(u[i]*v[i-1]-v[i]*u[i-1] for i in range(3))) > 1e-9
+        if prefix == 'KirikAyna' and piece.endswith('_helm'):
+            # Half-mask stays on the front of the head. Crown, mouth and braid remain free.
+            head = next(i for i,j in enumerate(skin['joints']) if gear.doc['nodes'][j]['name']=='head')
+            assert all(j[0]==head and w[0]==255 for j,w in zip(js,ws))
+            assert all(z>0 and (abs(x)>.026 or y>1.55) for x,y,z in vs)
         if prefix in ('KulTaci','YildizYarigi','BulutCozgusu') and piece.endswith('_helm'):
             # Rigid head binding, unbroken shell edges, room for the Witch's braid.
             head = next(i for i,j in enumerate(skin['joints']) if gear.doc['nodes'][j]['name']=='head')
@@ -100,6 +105,7 @@ def main():
     originals['CirakDemiri'] = check(Asset('sovalye'), 'CirakDemiri', (3672, 917))
     originals['KizilDis'] = check(Asset('rahibe'), 'KizilDis', (3946, 1147))
     originals['SessizPusu'] = check(Asset('avci'), 'SessizPusu', (4096, 2219))
+    originals['KirikAyna'] = check(Asset('dansci'), 'KirikAyna', (3600, 1500))
     if '--replay' in sys.argv:
         with TemporaryDirectory() as temp:
             def build(script, out):
@@ -127,6 +133,7 @@ def main():
             build('cirak_demiri.py', Path(temp)/'cirakdemiri.glb')
             build('kizil_dis.py', Path(temp)/'kizildis.glb')
             build('sessiz_pusu.py', Path(temp)/'sessizpusu.glb')
+            build('kirik_ayna.py', Path(temp)/'kirikayna.glb')
             for name, raw in originals.items():
                 assert (Path(temp)/(name.lower()+'.glb')).read_bytes()==raw, name
             print('OK: all GLBs reproduced byte-for-byte')
