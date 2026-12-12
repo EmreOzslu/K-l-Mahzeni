@@ -1,14 +1,25 @@
 {
   "version": 1,
   "claims": {
-    "FAB-ARB-KIYAMET-0656": {
+    "FAB-AYNA-VEIL-0708": {
       "agent": "gpt-6.3-astra",
-      "id": "fab-arb-kiyamet-0656",
-      "branch": "dot/ultra-arb-kiyamet-0656",
-      "base": "f492f9b1798e12cbd088bc8bc1860ae7fe805a04",
+      "id": "fab-ayna-veil-0708",
+      "branch": "dot/ultra-ayna-veil-0708",
+      "base": "8df6e59e4a88df43243c04be03c40b420dda4a93",
       "paths": [
-        "src/js/x/182_yedinci_kor.js",
-        "src/js/x/187_kiyamet_arbaleti.js"
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/ay_kirigi.py",
+        "assets/hero/aykirigi.glb"
+      ]
+    },
+    "FAB-RAHIP-TIRPAN-0708": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-rahip-tirpan-0708",
+      "branch": "dot/ultra-rahip-tirpan-0708",
+      "base": "8df6e59e4a88df43243c04be03c40b420dda4a93",
+      "paths": [
+        "src/js/x/188_kiyamet_tirpani.js"
       ]
     }
   }
