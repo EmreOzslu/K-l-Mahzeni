@@ -57,7 +57,7 @@ const KIT182=new Map([['n_kor',{m:'sword',base:'Kül Palası',make:makeKor182,li
 function kit182(it){return it&&KIT182.get(it.uid||it.base);}
 {const base=weaponMesh;weaponMesh=function(m,col){
  const it=P?.eq?.weapon,d=kit182(it);
- if(d&&d.m===m&&d.base===WSEED&&P.cls==='sovalye'&&!VK72.cur&&!(VK72.over['silah:'+m]&&!VK72.noOver)){
+ if(d&&d.m===m&&d.base===WSEED&&P.cls===(d.cls||'sovalye')&&!VK72.cur&&!(VK72.over['silah:'+m]&&!VK72.noOver)){
   const w=d.make(it);w.kor182.kit=d;return w;
  }
  return base.apply(this,arguments);};}
@@ -69,13 +69,23 @@ function shine182(k){
  const a=k.flare;a.visible=u>0&&!LOW&&!SET.nf12&&!KOR182.reduce.matches;
  if(a.visible){a.position.z=.18+.8*(1-u);a.scale.setScalar(.65+.35*u);a.material.opacity=u*.8;}
 }
+// İlk yuva yayları: kopya/yankı yerine kabul edilen özgün saldırı örneğini izle.
+{const combo=mOnCombo;mOnCombo=function(s,i){
+ const k=P?.rig?.weapon?.kor182;
+ if(k?.kit.arc&&P.pend&&s.sk===SKILLS[k.kit.arc]){k.cast=s;k.stamp=P.actStamp;}
+ return combo.apply(this,arguments);};}
 ON.add('skill',idx=>{
  const k=P?.rig?.weapon?.kor182;
- if(k)k.cast=idx===0&&yarma17(P)?CH17.cast:null;
+ if(!k)return;
+ if(k.kit.arc){if(idx!==0||k.stamp!==P.actStamp)k.cast=null;}
+ else k.cast=idx===0&&yarma17(P)?CH17.cast:null;
 },0,'kor182');
 ON.add('hit',(e,s,dmg,crit,o)=>{
  const k=P?.rig?.weapon?.kor182;
- if(!k||!s||s!==k.cast||s!==CH17.cast||!CH17.hit||!yarma17(P)||kit182(P.eq?.weapon)!==k.kit||o?.fx!==P.x||o?.fz!==P.z||!(dmg>0))return;
+ if(!k||!s||s!==k.cast||kit182(P.eq?.weapon)!==k.kit||o?.fx!==P.x||o?.fz!==P.z||!(dmg>0))return;
+ if(k.kit.arc){
+  if(MODE!=='play'||P.cls!==k.kit.cls||P.dead||P.roll>0||P.pend||!P.act||P.actStamp!==k.stamp||P.actSk!==s.sk||P.combo!==s.combo)return;
+ }else if(s!==CH17.cast||!CH17.hit||!yarma17(P))return;
  k.cast=null;if(!FX13.on||SET.nf12||KOR182.reduce.matches)return;
  k.t=k.kit.life;k.kit.shine(k);
 },-1,'kor182');
