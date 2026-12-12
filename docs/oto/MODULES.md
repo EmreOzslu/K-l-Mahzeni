@@ -388,3 +388,4 @@
 | `x/181_web_yenile.js` | 181 · Site dosyaları yenilenir; kayıt/ayar/hesap depolarına dokunulmaz. | 1 |
 | `x/182_yedinci_kor.js` | 182 · Yedinci Kor. Eşya kimliği n_kor; Kül Palası'nın sıradan sürümü, ganimet ve yedinci vuruş kuralı değişmez. | 4 |
 | `x/183_kiyamet.js` | Kül Şövalyesi · tek giydirme kancası. İsim, özellik ve kayıt üretilmez. | 2 |
+| `x/184_mezar_yer.js` | 184 · Mezar Gürzü ve Yer Kıran. Geometri kuşanınca bir kez üretilir. | 5 |

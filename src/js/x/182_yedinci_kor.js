@@ -52,8 +52,14 @@ function makeKor182(){
  const flare=mesh(arc,new THREE.MeshBasicMaterial({color:0xffc361,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),w);
  flare.visible=false;w.kor182={gem,flare,t:0,cast:null};return w;
 }
+// Tek kuşanma ve temas yolu: eşsizler uid, normal eşyalar taban adı ile seçilir.
+const KIT182=new Map([['n_kor',{m:'sword',base:'Kül Palası',make:makeKor182,life:.22,shine:shine182}]]);
+function kit182(it){return it&&KIT182.get(it.uid||it.base);}
 {const base=weaponMesh;weaponMesh=function(m,col){
- if(m==='sword'&&WSEED==='Kül Palası'&&P?.cls==='sovalye'&&P.eq?.weapon?.uid==='n_kor'&&!VK72.cur&&!(VK72.over['silah:sword']&&!VK72.noOver))return makeKor182();
+ const it=P?.eq?.weapon,d=kit182(it);
+ if(d&&d.m===m&&d.base===WSEED&&P.cls==='sovalye'&&!VK72.cur&&!(VK72.over['silah:'+m]&&!VK72.noOver)){
+  const w=d.make(it);w.kor182.kit=d;return w;
+ }
  return base.apply(this,arguments);};}
 // Genel rünler oyma ve açık kemerlerin üzerine bir kez daha basılmasın.
 {const ornament=wOrn38;wOrn38=function(w){return w?.kor182?null:ornament.apply(this,arguments);};}
@@ -69,8 +75,8 @@ ON.add('skill',idx=>{
 },0,'kor182');
 ON.add('hit',(e,s,dmg,crit,o)=>{
  const k=P?.rig?.weapon?.kor182;
- if(!k||!s||s!==k.cast||s!==CH17.cast||!CH17.hit||!yarma17(P)||P.eq?.weapon?.uid!=='n_kor'||o?.fx!==P.x||o?.fz!==P.z||!(dmg>0))return;
+ if(!k||!s||s!==k.cast||s!==CH17.cast||!CH17.hit||!yarma17(P)||kit182(P.eq?.weapon)!==k.kit||o?.fx!==P.x||o?.fz!==P.z||!(dmg>0))return;
  k.cast=null;if(!FX13.on||SET.nf12||KOR182.reduce.matches)return;
- k.t=.22;shine182(k);
+ k.t=k.kit.life;k.kit.shine(k);
 },-1,'kor182');
-XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.t-dt);shine182(k);});
+XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.t-dt);k.kit.shine(k);});
