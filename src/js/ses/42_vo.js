@@ -1,16 +1,16 @@
 /* ================= SESLİ ANLATIM (ElevenLabs): bariton anlatıcı + karakterler, hafif yankı, yazı sesle senkron akar ================= */
 const VO={
  intro:{f:'intro',n:'Anlatıcı',t:'Dinle… Kül ilk yağdığında, kimse korkmadı. Sıcaktı. Çocuklar onu avuçlarına aldı… yaşlılar pencerelerini ardına kadar açtı. Sonra… ateş konuştu. Aşağıdan. Derinden. Bir annenin, kaybettiği çocuğunu çağırdığı gibi. Ve o gece Kül Kalesi\'nde… hiç kimse… bir daha uyumadı.'},
- ozan0:{f:'ozan0',n:'Demirci Ozan',t:'Demek uyandın… Kapı yine açık, evlat. Üç kez mühürledim onu… üçünde de şafakta aralık buldum. Güneydeki portal seni ağzına kadar götürür. Yanına iksir al. Çünkü aşağıda… kimse sana su vermez.'},
+ ozan0:{f:'ozan0',n:'Demirci Aldrek',t:'Demek uyandın… Kapı yine açık, evlat. Üç kez mühürledim onu… üçünde de şafakta aralık buldum. Güneydeki portal seni ağzına kadar götürür. Yanına iksir al. Çünkü aşağıda… kimse sana su vermez.'},
  a1pro:{f:'a1pro',n:'Anlatıcı',t:'Kül Mahzeni. Taşlar ıslak… oysa buraya tek bir yağmur damlası bile ulaşmadı. Duvarlardaki tırnak izlerine bak. Kaçmak isteyenlerin değil bunlar… daha derine inmek isteyenlerin.'},
- a1ozan:{f:'a1ozan',n:'Demirci Ozan',t:'O kapıyı ben mühürledim. Üç kez. Aşağıdaki şey çıkmak istemiyor… bizi çağırıyor. Ve en korkuncu ne, biliyor musun? Bazı geceler… gitmek istiyorum.'},
+ a1ozan:{f:'a1ozan',n:'Demirci Aldrek',t:'O kapıyı ben mühürledim. Üç kez. Aşağıdaki şey çıkmak istemiyor… bizi çağırıyor. Ve en korkuncu ne, biliyor musun? Bazı geceler… gitmek istiyorum.'},
  hask:{f:'hask',n:'Kapı Bekçisi Hask',t:'Ozan mı gönderdi seni? Kapıyı kapatasın diye mi? Ha! Kapı içeriden açılır, evlat… Ve ben… içerideyim.'},
  a1mid:{f:'a1mid',n:'Anlatıcı',t:'Muhafızın küllerinin arasında… bir mühür parçası parlıyor. Üzerindeki damga tanıdık. Ozan\'ın çekici. Kapıyı ilk açan… oydu.'},
  a1pre:{f:'a1pre',n:'Mezar Kralı Vorh',t:'Yukarıda… hâlâ yağmur yağıyor mu? Ben unuttum. Kül her şeyi unutturur, ölümlü. Önce yüzleri… sonra isimleri… ve en son… neden burada beklediğini.'},
  a1epi:{f:'a1epi',n:'Mezar Kralı Vorh',t:'Ben… kapıyı tutuyordum. Bin yıl… tek başıma. Şimdi… kim tutacak?'},
  a1epi2:{f:'a1epi2',n:'Anlatıcı',t:'Taht boşaldı. Ama kül… durmadı. Daha derinden, suyun altından… boğuk bir çan yükseliyor. Biri hâlâ dua ediyor.'}};
 /* hikâye satırlarını seslendirilmiş metinle değiştir */
-try{const S=STORY[0];S.pro=[['Anlatıcı',VO.a1pro.t,'a1pro'],['Demirci Ozan',VO.a1ozan.t,'a1ozan']];S.mid=[S.mid[0],['Anlatıcı',VO.a1mid.t,'a1mid']];S.pre=[['Mezar Kralı Vorh',VO.a1pre.t,'a1pre']];S.epi=[['Mezar Kralı Vorh',VO.a1epi.t,'a1epi'],['Anlatıcı',VO.a1epi2.t,'a1epi2']];}catch(e){}
+try{const S=STORY[0];S.pro=[['Anlatıcı',VO.a1pro.t,'a1pro'],['Demirci Aldrek',VO.a1ozan.t,'a1ozan']];S.mid=[S.mid[0],['Anlatıcı',VO.a1mid.t,'a1mid']];S.pre=[['Mezar Kralı Vorh',VO.a1pre.t,'a1pre']];S.epi=[['Mezar Kralı Vorh',VO.a1epi.t,'a1epi'],['Anlatıcı',VO.a1epi2.t,'a1epi2']];}catch(e){}
 const VOV='v2';const VOB={};let VOCUR=null;
 function voBuf(k){if(VOB[k])return VOB[k];const v=VO[k];if(!v||!AU.ctx)return Promise.reject();return VOB[k]=fetch(ASSET_BASE+'vo/'+v.f+'_'+VOV+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AU.ctx.decodeAudioData(b,ok,no)));}
 function voStop(){if(VOCUR){try{VOCUR.src.stop();}catch(e){}VOCUR=null;}}
@@ -41,6 +41,6 @@ function voPre(){['intro','ozan0','a1pro','a1ozan','hask'].forEach(k=>voBuf(k).c
  let fin=false;const end=()=>{if(fin)return;fin=true;voStop();o.classList.add('out');setTimeout(()=>{o.remove();done&&done();},900);};o.querySelector('.sk').onclick=end;
  voPlay('intro',dur=>{const D=dur||16;const tot=sent.reduce((a,s)=>a+s.length,0);let acc=0;sent.forEach(s=>{const at=acc/tot*D;acc+=s.length;setTimeout(()=>{if(fin)return;const p=document.createElement('p');p.textContent=s;vt.appendChild(p);while(vt.children.length>3)vt.removeChild(vt.firstChild);},at*1000);});
   setTimeout(()=>{if(fin)return;vt.style.opacity=.25;h1.style.animation='';h1.style.animationDelay='0s';},D*1000+200);setTimeout(end,D*1000+4200);});};}
-{const _sg2=startGame;startGame=function(p,fresh){if(!fresh)return _sg2.apply(this,arguments);const _say0=say;let once=0;say=function(n,l,c,vk){if(!once&&n==='Demirci Ozan'&&!vk&&l&&l.length===2){once=1;say=_say0;return _say0(n,[VO.ozan0.t],c,'ozan0');}return _say0.apply(this,arguments);};const r=_sg2.apply(this,arguments);setTimeout(()=>{if(say!==_say0&&!once)say=_say0;},60000);return r;};}
+{const _sg2=startGame;startGame=function(p,fresh){if(!fresh)return _sg2.apply(this,arguments);const _say0=say;let once=0;say=function(n,l,c,vk){if(!once&&n==='Demirci Aldrek'&&!vk&&l&&l.length===2){once=1;say=_say0;return _say0(n,[VO.ozan0.t],c,'ozan0');}return _say0.apply(this,arguments);};const r=_sg2.apply(this,arguments);setTimeout(()=>{if(say!==_say0&&!once)say=_say0;},60000);return r;};}
 /* Hask repliği seslendirilmiş */
 {const _s3=say;say=function(n,l,c,vk){if(!vk&&n==='Kapı Bekçisi Hask'&&l&&l.length===1)return _s3(n,[VO.hask.t],c,'hask');return _s3.apply(this,arguments);};}

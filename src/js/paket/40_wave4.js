@@ -2,7 +2,7 @@
 PERSIST.push('story','tut');
 /* --- 12) 4 perdelik hikâye: giriş · ihanet (25. kat) · patron öncesi · sonsöz --- */
 const STORY=[
- {pro:[['Anlatıcı','Kül ilk yağdığında kimse korkmadı. Sıcaktı. Çocuklar avuçlarına aldı.'],['Anlatıcı','Sonra ateş aşağıdan konuşmaya başladı. Mahzenin kapısı her sabah biraz daha açık bulundu.'],['Demirci Ozan','O kapıyı ben mühürledim. Üç kez. Aşağıda kim varsa… dışarı çıkmak istemiyor. Bizi içeri çağırıyor.']],
+ {pro:[['Anlatıcı','Kül ilk yağdığında kimse korkmadı. Sıcaktı. Çocuklar avuçlarına aldı.'],['Anlatıcı','Sonra ateş aşağıdan konuşmaya başladı. Mahzenin kapısı her sabah biraz daha açık bulundu.'],['Demirci Aldrek','O kapıyı ben mühürledim. Üç kez. Aşağıda kim varsa… dışarı çıkmak istemiyor. Bizi içeri çağırıyor.']],
   mid:[['Gölge','Kralı devireceğini mi sanıyorsun? Vorh tahtını korumuyor. Kapıyı tutuyor.'],['Anlatıcı','Muhafızın küllerinde bir mühür parçası: Ozan\'ın damgası. Kapıyı ilk açan da oydu.']],
   pre:[['Mezar Kralı Vorh','Yukarıda hâlâ yağmur yağıyor mu? Ben unuttum. Kül her şeyi unutturur.']],
   epi:[['Mezar Kralı Vorh','Ben… kapıyı tutuyordum. Şimdi kim tutacak?'],['Anlatıcı','Taht boşaldı. Kül durmadı. Daha aşağıdan, boğuk bir çan sesi geliyor.']]},
@@ -10,7 +10,7 @@ const STORY=[
   mid:[['Gölge','Ilse ateşi durdurmaya çalıştı. Kasaban ona ne yaptı, biliyor musun? Kapıları üstüne kilitledi.'],['Anlatıcı','Kilidin üstündeki isim tanıdık: Kül Kalesi Konseyi. Ve altında, küçük, Gözcü Aldis\'in işareti.']],
   pre:[['Boğulmuş Rahibe Ilse','Islak taşa basma. Ağlayan biziz.']],
   epi:[['Boğulmuş Rahibe Ilse','Su beni affetti. Sen etme.'],['Anlatıcı','Katakombların dibi kızıl ışıkla yanıyor. Biri aşağıda, külü dövüyor.']]},
- {pro:[['Anlatıcı','Kızıl Dökümhane. Kül burada eritildi, zırha, kılıca, kasabanın zenginliğine döküldü.'],['Demirci Ozan','Evet. Ben de burada çıraktım. Kethra Ana\'nın elinden öğrendim her şeyi. Bilmiyordum demeyeceğim.']],
+ {pro:[['Anlatıcı','Kızıl Dökümhane. Kül burada eritildi, zırha, kılıca, kasabanın zenginliğine döküldü.'],['Demirci Aldrek','Evet. Ben de burada çıraktım. Kethra Ana\'nın elinden öğrendim her şeyi. Bilmiyordum demeyeceğim.']],
   mid:[['Gölge','Kuşandığın zırhın her halkası bir yakarıştan. Kasaba seni bunun için gönderdi: ocağı yeniden yakman için.'],['Anlatıcı','Ozan\'ın çekici muhafızın elinde. İhanet ikiye bölündü: kapıyı açan da, kapatan da oydu.']],
   pre:[['Demirci Ana Kethra','Gel evlat. Senin de içinde biraz kül var. Hepimizin var.']],
   epi:[['Demirci Ana Kethra','Ocağı söndürebilirsin. Ama yaktığı şeyi geri getiremezsin.'],['Anlatıcı','Örsün altında bir merdiven. Kemiklerden örülmüş bir katedrale iniyor.']]},
@@ -27,7 +27,7 @@ function w4Intro(done){let o=document.getElementById('w4intro');if(!o){o=documen
  o.innerHTML='<div class="rain"></div>'+L.map((t,i)=>`<p style="animation-delay:${.6+i*2.4}s">${t}</p>`).join('')+'<h1 style="animation-delay:8s">KÜL MAHZENİ</h1><button class="sk">Geç ›</button>';o.classList.add('on');
  try{sfx('bell');setTimeout(()=>sfx('thunder'),5200);}catch(e){}
  let fin=false;const end=()=>{if(fin)return;fin=true;o.classList.add('out');setTimeout(()=>{o.remove();done&&done();},900);};o.querySelector('.sk').onclick=end;o.onclick=e=>{if(e.target===o)end();};setTimeout(end,11500);}
-{const _sg=startGame;startGame=function(p,fresh){_sg.apply(this,arguments);if(fresh){X3();P.tut={mv:0,k:0,pot:0,sa:0,boss:0,ox:P.x,oz:P.z};w4Intro(()=>{say('Demirci Ozan',['Uyandın demek. Mahzenin kapısı yine açık. Kasabanın güneyindeki portal seni doğrudan girişe götürür.','Yanına iksir al. Aşağıda kimse sana su vermez.'],'#ffb060');});}};}
+{const _sg=startGame;startGame=function(p,fresh){_sg.apply(this,arguments);if(fresh){X3();P.tut={mv:0,k:0,pot:0,sa:0,boss:0,ox:P.x,oz:P.z};w4Intro(()=>{say('Demirci Aldrek',['Uyandın demek. Mahzenin kapısı yine açık. Kasabanın güneyindeki portal seni doğrudan girişe götürür.','Yanına iksir al. Aşağıda kimse sana su vermez.'],'#ffb060');});}};}
 /* --- ilk 10 dakika: rehber hedefler + sahnelenmiş ilk karşılaşma --- */
 const TUT=[['mv','Etrafı keşfet (hareket et)'],['k','3 düşman öldür'],['pot','Bir iksir iç'],['sa','Art arda vurarak bir KOMBO süper hareketi tetikle'],['boss','Kapı Bekçisi Hask\'ı yen']];
 function w4TutStep(k){if(!P.tut||P.tut[k]===1)return;P.tut[k]=1;const d=TUT.find(t=>t[0]===k);if(d){msg('<b style="color:#9fe07a">✓ '+d[1]+'</b>');sfx('ui_tab');}if(TUT.every(t=>P.tut[t[0]]===1)){P.tut.done=1;after(1,()=>{banner('İlk Adımlar tamamlandı','Artık mahzen seni tanıyor');sfx('vo_lvl');dropGold(80,P.x+1,P.z);});}save();}

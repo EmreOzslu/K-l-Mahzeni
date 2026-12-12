@@ -64,5 +64,5 @@ setTimeout(()=>{try{if(!CMDS.some(c=>c[1]==='Haftalık Sefer'))CMDS.unshift(['�
 setTimeout(()=>{try{if(CL.tok)sfLoad();}catch(e){}},8000);
 /* kasabada Sefer Ustası */
 function sfSpawn(z){if(!z||z.sfN)return;z.sfN=1;const fp=freeSpot(z,40,30);const rig=buildRig({rig:'hum',col:0x5a1a10,skin:0xb88868,eye:0x222222,cloak:0x2a0a06});rig.root.position.set(fp.x,0,fp.z);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
- z.labels.push({x:fp.x,y:2.2,z:fp.z,t:'Sefer Ustası Doğan',sub:'Haftalık Sefer'});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:'Doğan · Haftalık Sefer',g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);sfx('ui_tab');openX('sefer');}});}
+ z.labels.push({x:fp.x,y:2.2,z:fp.z,t:'Sefer Ustası Rhovan',sub:'Haftalık Sefer'});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:'Rhovan · Haftalık Sefer',g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);sfx('ui_tab');openX('sefer');}});}
 try{if(TOWN)sfSpawn(TOWN);}catch(e){}

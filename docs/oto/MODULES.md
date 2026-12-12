@@ -137,7 +137,7 @@
 | `94_grip10.js` | 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı | 6 |
 | `95_col10.js` | 1.0.6+ · Çarpışma: katı dekor daireleri (kapı/koridor ağzında asla), oyuncu–düşman yumuşak ayırma, duvar arkasına vuruş yok | 6 |
 | `97_net10.js` | 1.0.6+ · Ağ: hızlı kanaldan ping (EMA + sarsıntı), uyarlanır enterpolasyon gecikmesi, P2P geçici kopmada sabır + yeniden deneme, yol göstergesi, PvP takla gecikme telafisi | 4 |
-| `98_town10.js` | 1.0.6+ · Yaşayan Kül Kalesi: NPC iş döngüleri + oyuncuya dönme, 3 görev veren (Barlas/İlyas/Mira), 18→30 canlı aktör (muhafız, işçi, sığınmacı, köpek, at, fare, kuzgun), bark balonları, konumsal ses, patron sancakları | 23 |
+| `98_town10.js` | 1.0.6+ · Yaşayan Kül Kalesi: NPC iş döngüleri + oyuncuya dönme, 3 görev veren (Vardek/Edrun/Mira), 18→30 canlı aktör (muhafız, işçi, sığınmacı, köpek, at, fare, kuzgun), bark balonları, konumsal ses, patron sancakları | 23 |
 | `99_vfx10.js` | 1.0.6+ · VFX disiplini (anti-"Çin pavyonu"): erken seviyede az, sade, koyu efekt; güç arttıkça görkem. Telgraf halkaları/uyarılar ölçeklenmez | 2 |
 | `99b_capstone10.js` | 1.0.6+ · Süper hareketler → yüksek bedelli nihai sınıf becerileri (Lv 24/28/32/36/40). #sabar çubuğu, kumanda süper çarkı (#sarad), | 3 |
 | `99c_wpboss10.js` | 1.0.6+ · Kontrol noktası ekranı: 25. kat kehribar, 50. kat kızıl parıltı; tıklayınca doğrudan inmek yerine patron önizleme kartı ve "Mahzene Gir". | 2 |
@@ -428,4 +428,4 @@
 | `x/223_yeni_zirh.js` | 223 · Kül İşliği: eight Blender bind poses, six distinct signed silhouettes per armor and head slot. | 15 |
 | `x/224_yeni_silahlar.js` | 224 · Yeni ocak silahları: sekiz silüet ailesi, 64 ayrı profil. Temas ve donanım 182'yi kullanır. | 14 |
 | `x/225_ilk_kiyafet.js` | 225 · İlk kıyafet: yeni oyunun ödünç göğüslüğü ve gemideki aynı silüet. | 6 |
-| `x/233_npc_diyalog.js` | 233 · Etkileşim NPC'lerinin küçük kartı. Mevcut diyalog kuyruğu ve tuşlar aynen çalışır. | 1 |
+| `x/233_npc_diyalog.js` | 233 · Canonical illustrated NPC roster. Game/saves keep their existing internal IDs. | 2 |

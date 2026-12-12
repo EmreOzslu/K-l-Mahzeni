@@ -82,8 +82,8 @@ if(typeof llPush==='function'){const _lp=llPush;llPush=function(){if(SET.mute14)
  d.onclick=ev=>{if(!ev.target.closest('button'))return;SET.mute14=!SET.mute14;saveSet();d.innerHTML=f();};const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}catch(e){}return r;};}
 
 /* ---------- B28 · İngilizce diyaloglar (say) ---------- */
-const EN14S={n:{'Anlatıcı':'Narrator','Batık Amiral Oskar':'Sunken Admiral Oskar','Demirci Ozan':'Ozan the Smith','Gözcü Aldis':'Aldis the Watcher','Ilsa':'Ilsa','Kapı Bekçisi Hask':'Hask the Gatekeeper','Kâhin Sigrun':'Sigrun the Seer','Kâhya Nedim':'Steward Nedim',
-  'Sur Komutanı Barlas':'Wall Commander Barlas','Kör Ozan İlyas':'Blind Bard İlyas','Yaralı İzci Mira':'Mira the Wounded Scout'},
+const EN14S={n:{'Anlatıcı':'Narrator','Batık Amiral Oskar':'Sunken Admiral Oskar','Demirci Aldrek':'Aldrek the Smith','Gözcü Aldis':'Aldis the Watcher','Ilsa':'Ilsa','Kapı Bekçisi Hask':'Hask the Gatekeeper','Kâhin Sigrun':'Sigrun the Seer','Kâhya Velkren':'Steward Velkren',
+  'Sur Komutanı Vardek':'Wall Commander Vardek','Kör Ozan Edrun':'Blind Bard Edrun','Yaralı İzci Myrwen':'Myrwen the Wounded Scout'},
  l:{'...teşekkürler. Kül diner. Ama başka bir kalp hep vardır.':'...thank you. The ash settles. But there is always another heart.',
   'Bozkır artık senin, hükümdar. Yine de gözünü açık tut.':'The steppe is yours now, ruler. Still, keep your eyes open.',
   'Bu yalnızca başlangıçtı. Daha ağır adımlar duyuluyor…':'That was only the beginning. Heavier footsteps echo below…',

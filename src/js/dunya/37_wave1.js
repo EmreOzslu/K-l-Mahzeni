@@ -3,7 +3,7 @@ PERSIST.push('lore');
 const LORE=[
  'Kül ilk yağdığında kimse korkmadı. Sıcaktı. Çocuklar avuçlarına aldı.',
  'Mahzeni kazanlar kral için değil, sıcaklık için kazdı. Aşağıda ateş hâlâ yanıyor diyorlardı.',
- 'Demirci Ozan bu kapıyı üç kez mühürledi. Üçünde de sabah açık buldu.',
+ 'Demirci Aldrek bu kapıyı üç kez mühürledi. Üçünde de sabah açık buldu.',
  'Ziyafet bitmeden ışıklar söndü. Tabaklar hâlâ dolu, misafirler hâlâ oturuyor.',
  'Turkuaz alev yakmaz; hatırlatır. Unuttuğun her şeyi, tek tek.',
  'Zincirler aşağıyı tutmak için değildi. Yukarıdakileri aşağı çekmek içindi.',

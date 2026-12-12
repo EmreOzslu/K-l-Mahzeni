@@ -74,3 +74,6 @@ Hareket Atölyesi (assets/hareket/*.json): Kafes Yemini sınıf paketinde mevcut
 - Karakter seçimindeki Kafes Yemini resimleri, proje için yapay zekâ yardımıyla hazırlanmış 2D yorumlardır.
 
 - Yeni Thyra görünümü, mevcut MakeHuman/MPFB2 tabanlı karakter iskeleti ve gövdesinden türetilir; sahneye özel kıyafet, aksesuar ve yüz deformasyonları proje içinde hazırlanmıştır.
+
+### Kül Mahzeni: çizim NPC portreleri
+- `ui/npc-dialog-arc1/*.png`: Kül Mahzeni için ChatGPT görsel üretimiyle hazırlanmış özgün kurgusal karakter illüstrasyonları; gerçek kişilerin fotoğrafları kullanılmadı.

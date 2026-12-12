@@ -84,7 +84,7 @@ Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyu
 ## Alfa 1.0.7 · Yaşayan Kale
 
 - **Yaşayan Kül Kalesi** · 30'a kadar canlı aktör: nöbet tutan ve devriye gezen muhafızlar, sandık taşıyan işçiler, ateş başında ısınan sığınmacılar, köpekler (sevebilirsin), atlar, fareler, kuzgunlar. Yanlarından geçerken sana göre konuşurlar. Demirci örse vurur, Simyacı karıştırır, Okültist rün küresine odaklanır; yaklaşınca sana dönerler. Devirdiğin her bölge patronunun sancağı meydanda.
-- **3 yeni görev veren** · Sur Komutanı Barlas (seçkin avı), Kör Ozan İlyas (lord/patron avı, ateş başında lavta çalar), Yaralı İzci Mira (keşif). Başlarında ! ve ? işaretleri; ödül altın ve nadir eşya.
+- **3 yeni görev veren** · Sur Komutanı Vardek (seçkin avı), Kör Ozan Edrun (lord/patron avı, ateş başında lavta çalar), Yaralı İzci Myrwen (keşif). Başlarında ! ve ? işaretleri; ödül altın ve nadir eşya.
 - **Nihai beceriler** · Süper hareketler artık beceri ağacında: Lv 24, 28, 32, 36 ve 40'ta açılan, yüksek bedelli nihai beceriler. Süper çubuğu ve kol çarkı kalktı.
 - **Patron önizlemesi** · Geçit Taşı'nda 25. katlar kehribar, 50. katlar kızıl parlar; dokununca patron kartı ve "Mahzene Gir".
 - **Silah tutuşları** · Asa her zaman dik, yay çekilip bırakılır, arbalet iki elle nişan alıp geri teper ve kurulur, iki elli silahlarda sol el sapta. **Ateş Topu** basılı tutulunca şarj olur: 1 sn'de iki kat hasar ve büyük patlama.
@@ -265,5 +265,5 @@ Bu dosya `tools/build.py` tarafından `src/js/cekirdek/27_v103.js` içindeki oyu
 - **Su gibi akış** · Girdi tamponu, köşe kaydırma, akış hızı ve savaş dışı tempo, akıllı hedefleme, ileri görüş kamerası, hasar sayısı birleştirme, bekleme süresi parlaması ve ondalık sayaç, titreşim, takip eden joystick, geniş dokunma alanları, mıknatıslı ganimet, performans katmanı (F3) ve ilk açılışta cihaz profili.
 - **Akıcılık** · Daha hafif ışıma, Android’de dengeli çözünürlük, ani kalite düşüşleri yok.
 - **Bulut Kayıt** · Ayarlar → GitHub ile kayıtların her cihazda.
-- **Kâhya Nedim** · 1000 altına odağını seç, bütün buildini o kursun.
+- **Kâhya Velkren** · 1000 altına odağını seç, bütün buildini o kursun.
 - **Ferah ekran** · Bildirimler sağ şeritte, kare etkinlik simgeleri, katlanır günlük görevler.

@@ -302,7 +302,7 @@ proStart10=function(){if(!P)return;P.prolog10=1;if(!P.intro27&&MODE==='play'&&!(
 /* açılış yazısı yerine giriş: yeni karakter */
 {const _wi=w4Intro;w4Intro=function(done){if(P&&!P.intro27&&P.lvl<=1&&!(P.xp>0)&&!(typeof NET!=='undefined'&&NET.on)){P.prolog10=1;setTimeout(()=>{if(!intro27Start(done)&&done)done();},120);return;}return _wi.apply(this,arguments);};}
 /* yeni karakterde eski "Uyandın demek…" konuşması girişle çelişir: ilk say() çağrısı yutulur */
-{const _sy=say;say=function(name,lines){if(IN27.eatSay&&name==='Demirci Ozan'){IN27.eatSay=0;return;}return _sy.apply(this,arguments);};}
+{const _sy=say;say=function(name,lines){if(IN27.eatSay&&name==='Demirci Aldrek'){IN27.eatSay=0;return;}return _sy.apply(this,arguments);};}
 {const _sg=startGame;startGame=function(p,fresh){if(fresh)IN27.eatSay=1;return _sg.apply(this,arguments);};}
 {const st=document.createElement('style');st.textContent=`
 body.cin27>*:not(#wrap):not(canvas):not(#cin27):not(#k21fade):not(script):not(style):not(#rcO),body.cin27 #wrap>*:not(canvas):not(#k21fade){visibility:hidden!important}

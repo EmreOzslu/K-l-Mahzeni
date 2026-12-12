@@ -1,4 +1,4 @@
-/* ================= 1.0.6+ · Yaşayan Kül Kalesi: NPC iş döngüleri + oyuncuya dönme, 3 görev veren (Barlas/İlyas/Mira), 18→30 canlı aktör (muhafız, işçi, sığınmacı, köpek, at, fare, kuzgun), bark balonları, konumsal ses, patron sancakları ================= */
+/* ================= 1.0.6+ · Yaşayan Kül Kalesi: NPC iş döngüleri + oyuncuya dönme, 3 görev veren (Vardek/Edrun/Mira), 18→30 canlı aktör (muhafız, işçi, sığınmacı, köpek, at, fare, kuzgun), bark balonları, konumsal ses, patron sancakları ================= */
 PERSIST.push('tq10');
 const TL10={on:false,zid:-1,act:[],npc:[],qg:{},qgWait:[],actWait:[],raven:[],t:0,bark:null,barkT:0,barkCd:0,snd:{fire:0,lute:0},acts:-1,ped:null};
 const TLV10=new THREE.Vector3();
@@ -33,11 +33,11 @@ function tlSfx10(f,d,type,v,x,z){if(!AU.ctx||!SET.sound||panelOpen())return;cons
  }catch(e){if(!r.err98){r.err98=1;console.warn('town98',e);}}};}
 /* ---------- 2) görev verenler ---------- */
 const QG10={
- barlas:{n:'Sur Komutanı Barlas',sub:'Sur Nöbeti',col:0x3a3e48,skin:0xb08868,helm:0x5a5a62,pads:0x6a6a72,wpn:'sword',x:30,y:46.5,need:p=>5+Math.min(10,p.n*2),goal:'elit ya da şampiyon devir',ev:'elite',
+ barlas:{n:'Sur Komutanı Vardek',sub:'Sur Nöbeti',col:0x3a3e48,skin:0xb08868,helm:0x5a5a62,pads:0x6a6a72,wpn:'sword',x:30,y:46.5,need:p=>5+Math.min(10,p.n*2),goal:'elit ya da şampiyon devir',ev:'elite',
   intro:['Surlar dayanıyor ama içeri sızanlar var. Mahzenden çıkan seçkinleri biz değil, sen durdurursun.'],run:['Seçkinleri say, asker. Ben de sayıyorum.'],end:['İyi iş. Nöbetçiler bu gece biraz daha rahat uyuyacak.']},
- ilyas:{n:'Kör Ozan İlyas',sub:'Ateş başında',col:0x4a3020,skin:0xc8a080,cloak:0x3a2414,x:34.2,y:29.5,need:p=>1,goal:'Kat Lordu ya da patron devir',ev:'boss',
+ ilyas:{n:'Kör Ozan Edrun',sub:'Ateş başında',col:0x4a3020,skin:0xc8a080,cloak:0x3a2414,x:34.2,y:29.5,need:p=>1,goal:'Kat Lordu ya da patron devir',ev:'boss',
   intro:['Gözüm görmez ama kulağım duyar: aşağıda bir lord daha uyandı. Dev onu, ben de şarkısını yazayım.'],run:['Şarkının sonu yazılmadı. Hâlâ nefes alıyor.'],end:['İşte şarkının son dizesi. Kül bile bu gece dinleyecek.']},
- mira:{n:'Yaralı İzci Mira',sub:'Kervan Kapısı',col:0x3a4a2a,skin:0xc89a78,hood:0x2e3a22,x:54,y:22,need:p=>3,goal:'yeni kat in (keşif)',ev:'floor',
+ mira:{n:'Yaralı İzci Myrwen',sub:'Kervan Kapısı',col:0x3a4a2a,skin:0xc89a78,hood:0x2e3a22,x:54,y:22,need:p=>3,goal:'yeni kat in (keşif)',ev:'floor',
   intro:['Keşif ekibim mahzende kayboldu. İzlerini sürmem lazım ama bu bacakla olmaz. Aşağıya in, gördüklerini anlat.'],run:['Her kat bir iz. Devam et.'],end:['Bu izler… ekibimden biri hâlâ yaşıyor olabilir. Teşekkürler.']}};
 function tq10(){if(!P.tq10)P.tq10={};for(const k in QG10)if(!P.tq10[k])P.tq10[k]={s:0,c:0,n:0};return P.tq10;}
 function qgReward10(k){const q=tq10()[k];const g=Math.round((80+P.lvl*30)*(1+q.n*.15)*(k==='ilyas'?1.8:1));P.gold+=g;try{dropItem(makeGear(Math.max(2,P.lvl),2),P.x+R(-.8,.8),P.z+1);}catch(e){}msg(`<span style="color:#ffe0a8">${QG10[k].n}: +${g} altın</span>`);try{sfx('uiOk');}catch(e){}}

@@ -57,7 +57,7 @@ function w5Dress(z){if(!z||z.w5||z.kind!=='dungeon'||!z.rooms)return;z.w5=1;cons
 const NPC2={
  murat:{n:'Fener Bekçisi Mord',col:0x2a3a4a,skin:0xb08060,lines:['Fenerleri ben yakarım, kül söndürür. Yirmi yıldır aynı kavga.','Gece portalın yanında bir gölge gördüm. Sana benziyordu… ama daha yorgun.','Turkuaz ışık mı? O fener değil evlat. Ona bakma.']},
  leman:{n:'Çamaşırcı Lenna',col:0x6a4a5a,skin:0xc89a78,lines:['Çamaşırlar asla kurumuyor. Yağmur yok, ama her şey ıslak.','Kocam mahzene indi. Gömleğini hâlâ yıkıyorum, dönerse temiz olsun.','Ozan\'a güvenme. Ellerinde hep kurum vardı, örse dokunmadığı günlerde bile.']},
- tavsan:{n:'Sokak Çocuğu Tavşan',col:0x5a4a2a,skin:0xd0a080,lines:['Bir altın ver, sana sırrı söyleyeyim: çatlak duvarlar parlar!','Fareler aşağıdan geliyor. Onlar da kaçıyor bence.','Büyüyünce senin gibi olacağım. Ya da… hiç büyümeyeceğim.']},
+ tavsan:{n:'Sokak Ulağı Rillik',col:0x5a4a2a,skin:0xd0a080,lines:['Bir altın ver, sana sırrı söyleyeyim: çatlak duvarlar parlar!','Fareler aşağıdan geliyor. Onlar da kaçıyor bence.','Büyüyünce senin gibi olacağım. Ya da… hiç büyümeyeceğim.']},
  kemal:{n:'Emekli Muhafız Kell',col:0x4a4a40,skin:0xa87858,lines:['Ağır düşman yere vurmadan önce omzunu kaldırır. Gördüğün an çekil.','Şamanı ilk sen indir. Yoksa sürü bitmez.','Kırmızı fıçıların yanında savaşma. Ya da… tam onların yanında savaş.']},
  aras:{n:'Gezgin Ozan Aric',col:0x3a2a5a,skin:0xc8a080,lines:['Bir türkü yazıyorum: "Kül yağdı, kimse korkmadı…" Sonunu bulamadım.','Kemik Katedrali\'nde çanlar kendi kendine çalarmış. Ben buna şarkı derim.','Bana bir hikâye getir, sana bir şarkı vereyim. Adil değiş tokuş.']}};
 function w5Town(z){if(!z||z.w5t||z.kind!=='town')return;z.w5t=1;const lite=typeof P2L==='function'&&P2L();

@@ -54,3 +54,9 @@
   font:500 11px/1.2 system-ui,sans-serif!important;
  }
 }
+/* Service title, resident card and cinematic captions reuse the same painted roster. */
+.npcService233{width:26px;height:32px;object-fit:cover;vertical-align:middle;margin-inline-end:6px;border:1px solid #665238;border-radius:2px}
+.npcLocal233,.npcShip233{width:32px;height:40px;object-fit:cover;border:1px solid #665238;border-radius:2px;pointer-events:none}
+.npcShip233{float:left;margin:0 8px 1px 0}
+html body.dun60 #dlg.thin146:has(>.npcP233){padding-left:48px!important;min-height:47px!important}
+html body.dun60 #dlg.thin146>.npcP233{display:block;position:absolute;left:6px;top:4px;width:34px;height:41px;object-fit:cover;border:1px solid #665238;border-radius:2px}
