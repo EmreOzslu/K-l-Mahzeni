@@ -37,6 +37,24 @@
         "src/js/cekirdek/10_main.js",
         "src/js/cekirdek/69_fps.js"
       ]
+    },
+    "KM-CAPE-213": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-cape-213",
+      "branch": "dot/km-cape-213",
+      "base": "22faef6b7b49a259ae75fe91aade0debca217956",
+      "paths": [
+        "src/js/x/213_pelerin_akisi.js"
+      ]
+    },
+    "KM-GRIP-214": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-grip-214",
+      "branch": "dot/km-grip-214",
+      "base": "22faef6b7b49a259ae75fe91aade0debca217956",
+      "paths": [
+        "src/js/x/214_silah_tutus.js"
+      ]
     }
   }
 }
