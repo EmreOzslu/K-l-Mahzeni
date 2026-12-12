@@ -1,5 +1,5 @@
 /* 87 · Telefon ve tablet yatay oynanır. Dikeyde yalnız döndürme bildirimi. */
-const LAND87={blocked:false,last:0,previous:new Map(),media:matchMedia('(orientation: portrait)')};
+const LAND87={blocked:false,armed:false,trying:false,last:0,previous:new Map(),media:matchMedia('(orientation: portrait)')};
 const PT10=LAND87; // older HUD layout hooks read the same timestamp
 function isPort10(){return !MOBILE&&LAND87.media.matches;}
 function landscapeBlock87(){return LAND87.blocked;}
@@ -7,8 +7,27 @@ function landscapeText87(){
  const p=new URLSearchParams(location.search).get('lang');
  const pref=p==='tr'||p==='en'?p:SET.lang;return pref==='tr'||(pref!=='en'&&(navigator.languages||[navigator.language]).some(x=>/^tr\b/i.test(x)));
 }
+/* Yatay kilit yalnız gerçek oturum başlatma dokunuşunda istenir. */
+async function requestLandscape87(){
+ if(!MOBILE||LAND87.trying||LAND87.blocked)return;
+ LAND87.armed=true;
+ if(IS_APK){try{window.KMAndroid?.setOrientation('land');}catch(_){}syncLandscape87();return;}
+ const o=screen.orientation,d=document.documentElement;
+ if(typeof o?.lock!=='function'){syncLandscape87();return;}
+ LAND87.trying=true;
+ const timeout=setTimeout(()=>{LAND87.trying=false;syncLandscape87();},1000);
+ try{
+  if(!document.fullscreenElement&&!matchMedia('(display-mode: standalone)').matches&&d.requestFullscreen){
+   try{await d.requestFullscreen({navigationUI:'hide'});}catch(_){}
+  }
+  await o.lock('landscape');
+ }catch(_){}finally{
+  clearTimeout(timeout);LAND87.trying=false;syncLandscape87();
+ }
+}
+for(const id of ['bNew','bCont'])document.getElementById(id)?.addEventListener('click',requestLandscape87,true);
 function syncLandscape87(){
- const blocked=!!MOBILE&&LAND87.media.matches,old=LAND87.blocked;
+ const blocked=!!MOBILE&&LAND87.media.matches&&!LAND87.trying&&(IS_APK||LAND87.armed||MODE==='play'),old=LAND87.blocked;
  document.body.classList.toggle('port',!MOBILE&&LAND87.media.matches);
  document.body.classList.toggle('land',!LAND87.media.matches);
  if(blocked===old)return;

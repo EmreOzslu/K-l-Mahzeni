@@ -18,4 +18,4 @@ const GSC=1.3;
  z.W=W2;z.H=H2;z.grid=g2;z.pil=pil;if(z.start){z.start={x:z.start.x*GSC,z:z.start.z*GSC};const sx=Math.floor(z.start.x),sz=Math.floor(z.start.z);g2[sz*W2+sx]=0;}z.seen=new Uint8Array(W2*H2);}catch(e){console.warn('scale',e);}return r;};}
 /* güç açılımları: 20. seviyeden sonra kombolar ve patlamalar kademeli açılır */
 const UNL=[[20,'Element reaksiyonları · Aşırı öldürme · Elementsel zemin'],[22,'Zırh kırığı patlatması'],[24,'Ritim bitiricisi'],[25,'Zincir: 3 beceri → nova'],[26,'Takla saldırısı'],[28,'Kırılganlık patlaması'],[30,'Yankı'],[32,'Öfke Kalbi (R)'],[35,'Kritik fırtınası']];
-let UNLV=-1;XTICK.push(()=>{if(!P||MODE!=='play')return;if(UNLV<0){UNLV=P.lvl;return;}if(P.lvl>UNLV){for(const[l,n]of UNL)if(l>UNLV&&l<=P.lvl){setTimeout(()=>{try{inv5Toast('YENİ GÜÇ AÇILDI',n,'#ffd070');sfx('lvl');}catch(e){}},900);}UNLV=P.lvl;}});
+let UNLV=-1;XTICK.push(()=>{if(!P||MODE!=='play')return;if(UNLV<0){UNLV=P.lvl;return;}if(P.lvl>UNLV){for(const[l,n]of UNL)if(l>UNLV&&l<=P.lvl){setTimeout(()=>{try{if(MOBILE)banner(T16('Yeni güç','New power'),esc(n));else inv5Toast('YENİ GÜÇ AÇILDI',n,'#ffd070');sfx('lvl');}catch(e){}},900);}UNLV=P.lvl;}});

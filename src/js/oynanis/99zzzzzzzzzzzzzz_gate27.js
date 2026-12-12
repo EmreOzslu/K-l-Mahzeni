@@ -45,6 +45,10 @@ function gateSeed27(){if(!P)return;if(!P.gate27||typeof P.gate27!=='object'){P.g
 /* ---------- tanıtım anı: seviye atlayınca açılan sistem ---------- */
 const GQ27=[];let GB27=null;
 function gateShow27(){if(GB27||!GQ27.length)return;const id=GQ27.shift(),g=G27[id];if(!g)return gateShow27();const[ic,n]=gateName27(id);
+ if(MOBILE){
+  const more=GQ27.length;GQ27.length=0;
+  banner(t27('Açıldı','Unlocked'),esc(n)+(more?' +'+more:''));try{sfx('ui_open');}catch(_){}return;
+ }
  const d=document.createElement('div');d.id='gate27';d.innerHTML=`<i>${ic}</i><div><small>◌ ${t27('YENİ AÇILDI','UNLOCKED')} · ${esc(g[2])}</small><b>${esc(n)}</b><span>${esc(g[3])}</span></div><button class="btn sm pri" data-g27="go">${t27('Aç','Open')}</button><button class="btn sm" data-g27="x">✕</button>`;
  document.body.appendChild(d);GB27=d;try{sfx('ui_open');}catch(_){}
  const done=()=>{if(GB27!==d)return;d.classList.add('out');setTimeout(()=>{d.remove();if(GB27===d)GB27=null;gateShow27();},350);};
