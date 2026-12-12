@@ -66,7 +66,7 @@ function openPanel(kind,tab){if(!PANEL)sfx('ui_open');PANEL=kind;PTAB=tab||PTAB;
 function closePanel(){if(PANEL)sfx('ui_close');PANEL=null;SEL=null;$('#panel').classList.add('hide');calcStats();refreshSkillBtns();}
 function togglePanel(k){if(PANEL===k)closePanel();else{SEL=null;PTAB=null;openPanel(k);}}
 function renderPanel(){const T2={inv:'Çanta',skills:'Beceriler',pas:'Gelişim',npc:'',set:'Ayarlar',net:'Parti · Çevrimiçi'};let title=T2[PANEL]||'';
- if(PANEL==='x'&&XP[XK])title=XP[XK].t;if(PANEL==='npc')title={smith:NPCS.smith.n,alch:NPCS.alch.n,occ:NPCS.occ.n,gam:NPCS.gam.n,stash:'Sandık',wp:'Geçit Taşı',tier:'Dünya Kademesi',device:'Harita Cihazı',stab:NPCS.stab.n}[NPCK];
+ if(PANEL==='x'&&XP[XK])title=XP[XK].t;if(PANEL==='npc')title={smith:NPCS.smith.n,alch:NPCS.alch.n,occ:NPCS.occ.n,gam:NPCS.gam.n,stash:'Sandık',wp:T16('Kül Kuyusu','Ash Well'),tier:'Dünya Kademesi',device:'Harita Cihazı',stab:NPCS.stab.n}[NPCK];
  $('#pTitle').textContent=title;$('#pGold').textContent=P.gold+' altın';let tabs='';
  if(PANEL==='pas'){PTAB=PTAB||'tree';tabs=[['tree','Ağaç'],['asc','Yükseliş'],['char','Karakter']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}" aria-pressed="${PTAB===k}">${n}</button>`).join('');}
  if(PANEL==='npc'&&NPCK==='smith'){PTAB=PTAB||'salv';tabs=[['salv','Söküm'],['craft','Üretim'],['temper','Tavlama'],['sell','Satış']].map(([k,n])=>`<button class="tab${PTAB===k?' on':''}" data-tab="${k}" aria-pressed="${PTAB===k}">${n}</button>`).join('');}

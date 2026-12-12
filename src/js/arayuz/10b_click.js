@@ -28,7 +28,7 @@ function clickSteer(dt){INP.auto0=false;INP.lockE=null;if(!CLK.kind)return null;
  if(CLK.kind==='enemy'){const e=CLK.tgt;if(!e||e.dead||e.gone){CLK.kind=null;return null;}INP.lockE=e;const d=dist(e.x,e.z,P.x,P.z),rng=basicRange()+(e.r||.4);
   if(d<=rng&&(rng<3||losClear(P.x,P.z,e.x,e.z))){if(INP.mDown||CLK.atkT<.35){INP.auto0=true;CLK.atkT+=dt;}else CLK.kind=null;P.face=Math.atan2(e.x-P.x,e.z-P.z);return null;}
   CLK.repath-=dt;if(CLK.repath<=0||!CLK.path){CLK.path=astar(P.x,P.z,e.x,e.z);CLK.pi=0;CLK.repath=.35;}}
- if(CLK.kind==='inter'){const o=CLK.o;if(!o||o.used){CLK.kind=null;return null;}if(dist(o.x,o.z,P.x,P.z)<Math.max(1.2,(o.r||1.6)*.85)){CLK.kind=null;try{o.act();}catch(e){}return null;}}
+ if(CLK.kind==='inter'){const o=CLK.o;if(!o||o.used){CLK.kind=null;return null;}if(o.well21?wellNear21(P.x,P.z):dist(o.x,o.z,P.x,P.z)<Math.max(1.2,(o.r||1.6)*.85)){CLK.kind=null;try{o.act();}catch(e){}return null;}}
  if(CLK.kind==='ground'){const o=CLK.o;if(!o||Z.ground.indexOf(o)<0){CLK.kind=null;return null;}if(dist(o.x,o.z,P.x,P.z)<1.1){CLK.kind=null;pickup(o,true);return null;}}
  const p=CLK.path;let tx,tz;
  if(p&&CLK.pi<p.length){const w=p[CLK.pi];if(dist(w.x,w.z,P.x,P.z)<.32){CLK.pi++;if(CLK.pi>=p.length){if(CLK.kind==='move'&&!INP.mDown)CLK.kind=null;return null;}}const w2=p[Math.min(CLK.pi,p.length-1)];tx=w2.x;tz=w2.z;}
@@ -39,7 +39,12 @@ function clickSteer(dt){INP.auto0=false;INP.lockE=null;if(!CLK.kind)return null;
 function hoverUpdate(){HOV=null;HOVI=null;if(!INP.mouse||INP.cx<0||PANEL||MODE!=='play'||!Z){setCur('');return;}
  let bd=1e9;for(const e of Z.enemies){if(e.dead||e.gone||e.ally)continue;if(dist(e.x,e.z,P.x,P.z)>22)continue;const h=(e.d&&e.d.sc||1)*(e.boss?1.4:.9);const[sx,sy,v]=toScreen(e.x,h,e.z);if(!v)continue;
   const rad=Math.max(26,46*(e.d&&e.d.sc||1)*(e.boss?1.6:1));const d=Math.hypot(sx-INP.cx,(sy-INP.cy)*.8);if(d<rad&&d<bd){bd=d;HOV=e;}}
- if(!HOV){for(const it of Z.inter){if(it.used||it.hidden)continue;if(dist(it.x,it.z,P.x,P.z)>20)continue;const[sx,sy,v]=toScreen(it.x,.8,it.z);if(!v)continue;const d=Math.hypot(sx-INP.cx,sy-INP.cy);if(d<44&&d<bd){bd=d;HOVI=it;}}}
+ if(!HOV){for(const it of Z.inter){if(it.used||it.hidden)continue;if(dist(it.x,it.z,P.x,P.z)>20)continue;const[sx,sy,v]=toScreen(it.well21?K21.cx:it.x,it.well21?.98:.8,it.well21?K21.cz:it.z);if(!v)continue;
+  const dx=sx-INP.cx,dy=sy-INP.cy;
+  if(it.well21){
+   const [ex]=toScreen(K21.cx+3.6,.98,K21.cz),rx=clamp(Math.abs(ex-sx),33,92),d=Math.hypot(dx,dy*1.6);
+   if(d<rx&&d<bd){bd=d;HOVI=it;}
+  }else{const d=Math.hypot(dx,dy);if(d<44&&d<bd){bd=d;HOVI=it;}}}}
  setCur(HOV?'atk':HOVI?'use':'');
  if(!HOVRING){HOVRING=new THREE.Mesh(new THREE.RingGeometry(.78,1,40),new THREE.MeshBasicMaterial({color:0xff3a20,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));HOVRING.rotation.x=-Math.PI/2;HOVRING.renderOrder=5;scene.add(HOVRING);}
  const t=HOV||(CLK.kind==='enemy'&&CLK.tgt&&!CLK.tgt.dead?CLK.tgt:null);HOVRING.visible=!!t;if(t){HOVRING.position.set(t.x,.05,t.z);const r=(t.r||.45)*1.5+.15+Math.sin(T*8)*.04;HOVRING.scale.setScalar(r);HOVRING.material.color.setHex(t.rar===3?0xff7a20:t.rar===2?0xffd040:0xff3a20);}}
