@@ -60,7 +60,7 @@ def check(model, prefix, caps=(11078, 4150)):
             a,b,c = [vs[i] for i in indices[k:k+3]]
             u,v = ([x-y for x,y in zip(z,a)] for z in (b,c))
             assert math.hypot(*(u[i]*v[i-1]-v[i]*u[i-1] for i in range(3))) > 1e-9
-        if prefix in ('KulTaci','YildizYarigi') and piece.endswith('_helm'):
+        if prefix in ('KulTaci','YildizYarigi','BulutCozgusu') and piece.endswith('_helm'):
             # Rigid head binding, unbroken shell edges, room for the Witch's braid.
             head = next(i for i,j in enumerate(skin['joints']) if gear.doc['nodes'][j]['name']=='head')
             assert all(j[0]==head and w[0]==255 for j,w in zip(js,ws))
@@ -94,6 +94,7 @@ def main():
     originals['SiperKusagi'] = check(Asset('arbalet'), 'SiperKusagi', (4644, 628))
     originals['ProvaIzi'] = check(Asset('dansci'), 'ProvaIzi', (2244, 1092))
     originals['IlkNobet'] = check(Asset('rahibe'), 'IlkNobet', (3296, 816))
+    originals['BulutCozgusu'] = check(Asset('cadi'), 'BulutCozgusu', (2420, 344))
     if '--replay' in sys.argv:
         with TemporaryDirectory() as temp:
             def build(script, out):
@@ -115,6 +116,7 @@ def main():
             build('siper_kusagi.py', Path(temp)/'siperkusagi.glb')
             build('prova_izi.py', Path(temp)/'provaizi.glb')
             build('ilk_nobet.py', Path(temp)/'ilknobet.glb')
+            build('bulut_cozgusu.py', Path(temp)/'bulutcozgusu.glb')
             for name, raw in originals.items():
                 assert (Path(temp)/(name.lower()+'.glb')).read_bytes()==raw, name
             print('OK: all GLBs reproduced byte-for-byte')
