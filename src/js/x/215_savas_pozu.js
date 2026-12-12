@@ -63,14 +63,57 @@
  function active(r){return P&&r===P.rig&&CLS17.on&&Z?.kind==='dungeon'&&gate180(P,r)&&
   P.eq?.weapon&&r.weapon?.visible&&guard[P.cls];}
  function primary(p){return p.actSk&&p.actSk===SKILLS[basic[p.cls]]&&p.load[0]===basic[p.cls]&&p.act!=='rollstrike'&&p.act!=='combo3';}
- const draw=animRig,original=attack180;
+ // Koşuda öne yük, omuzların karşı dönüşü, yan ağırlık, hareketli gard,
+ // soluk frekansı ve gardın oturma hızı. Bacak / ayak kilidi 180'de kalır.
+ const gait={
+  sovalye:[.067,.076,.028,.47,2.05,9], bekci:[.094,.092,.052,.42,1.8,8],
+  dansci:[.018,.116,.063,.64,2.35,16],rahibe:[.042,.052,.022,.62,2.1,12],
+  avci:[.105,.064,.031,.55,2.6,15],arbalet:[.079,.033,.012,.75,2.25,10],
+  cadi:[-.056,.044,.026,.68,1.7,11],rahip:[.087,.069,.048,.56,1.55,8]
+ };
+ // q_idle/q_walk/q_run ortak klibi önceki gövde gardını tamamen ezebiliyor.
+ // Aynı örnekleme bittikten sonra hareketin üstüne ekle. Sonraki karede 125
+ // kayıtlı dönüşleri geri koyar; açı birikmez, iki el bağı ayrıca oynatılmaz.
+ function carry(r,m,c,bank){
+  if(m.w<.001)return;
+  const b=gait[c],g=guard[c],a=m.pace,w=m.w,rest=w*(1-a),hold=w*(1-a*(1-b[3]));
+  const ph=bank?klip125.u*6.28318530718:r.ph||0,step=w*a*Math.sin(ph);
+  const breath=.013*Math.sin(T*b[4])*rest;
+  const x=hold*g[0]+w*(a*b[0]+.078*m.start)+breath;
+  const y=hold*g[1]+step*b[1],z=hold*g[2]+w*a*b[2]*Math.cos(ph);
+  const ch=r.chest.rotation,hd=r.head.rotation;
+  ch.x+=x;ch.y+=y;ch.z+=z;hd.x-=x*.72;
+  if(bank){hd.y-=y*.76;hd.z-=z*.57;}
+  if(!TWOH10[r.wm10]&&r.wm10!=='bow'&&r.wm10!=='xbow'){
+   const k=rest+.32*a*w;
+   r.armR.rotation.x+=k*g[3];r.armL.rotation.x+=k*g[4];
+   r.armR.rotation.z+=k*g[5];r.armL.rotation.z+=k*g[6];
+  }
+ }
+ const draw=animRig,original=attack180,sample=klip125.uygula;
+ klip125.uygula=function(r,dt,s){
+  const result=sample.apply(this,arguments),m=r.m215;
+  if(m&&m.pending&&!this.ad){m.pending=false;carry(r,m,P.cls,this.has);}
+  return result;
+ };
+ function finish(r,m,c){
+  if(klip125.hook&&klip125.ok&&r.knee10&&!r.gm)m.pending=true;
+  else carry(r,m,c,false);
+ }
  attack180=function(p){
   const k=original(p),m=p.rig?.m215;
   return k&&k!=='heavy'&&m&&m.stamp===p.actStamp&&active(p.rig)&&primary(p)?names[m.i]:k;
  };
  animRig=function(r,dt,s){
-  if(!dt||!s||!active(r))return draw.apply(this,arguments);
-  const p=P,c=p.cls,m=r.m215||(r.m215={stamp:-1,i:0,at:-10,w:0,view:{}});
+  if(!dt||!s||!active(r)){
+   if(r?.m215){r.m215.pending=false;r.m215.w=0;r.m215.pace=0;}
+   return draw.apply(this,arguments);
+  }
+  const p=P,c=p.cls,m=r.m215||(r.m215={stamp:-1,i:0,at:-10,w:0,pace:0,edge:0,pending:false,view:{}});
+  m.pending=false;
+  const speed=unit180((s.spd||0)/4.2);
+  m.pace+=(speed-m.pace)*(1-Math.exp(-dt*(speed>m.pace?14:10)));
+  m.start=speed-m.pace;
   if(s.act&&s.act===p.act&&s.actDur>0&&primary(p)){
    // 64_anim bütün sınıflarda temel saldırıyı aynı üç hareketle maskeliyordu.
    // Yalnız o geçici pozu bırak; sendeleme, zafer ve diğer beceriler korunur.
@@ -80,7 +123,7 @@
     // Mızrak 'line': oyun kombo sayacı yok. Yalnız görsel, araya başka beceri girince sıfırla.
     m.i=c==='rahibe'?(p.actStamp===m.stamp+1&&T-m.at<1.1?(m.i+1)%3:0):
      clamp((p.actSk.a==='proj'?p.pc:p.combo)||0,0,2);
-    m.stamp=p.actStamp;m.at=T;m.contact=impact180(p);
+    m.edge=m.w;m.stamp=p.actStamp;m.at=T;m.contact=impact180(p);
    }
    const view=m.view,phase=unit180(s.actT/s.actDur);
    const contact=yarma17(p)?CH17.contact:m.contact;
@@ -90,20 +133,17 @@
    view.actT=s.actDur*remap180(phase,contact,variant?.cue||accents[c]?.[m.i]||.4);
    // k_a_ adı GRIP10 çekişini açar; 91'in duvar saatine bağlı ikinci aynalamasını önle.
    if(c==='avci'){r.cbS10=p.actStamp;r.cb10=0;}
-   m.w=0;
-   return draw.call(this,r,dt,view);
+   // Gardı tek karede düşürme. Gerçek temas çevresinde %0 katkı;
+   // son bölümde dönüşü başlat, zincir erken girerse kaldığı açıdan al.
+   const back=(phase-contact)/Math.max(.1,1-contact);
+   m.w=m.edge*(1-ease180(phase/Math.max(.025,.62*contact)))+ease180((back-.5)*2);
+   const out=draw.call(this,r,dt,view);
+   finish(r,m,c);return out;
   }
   const result=draw.apply(this,arguments);
-  const target=s.act||r.vA||s.hurt>0?0:1-ease180((s.spd||0)/1.7);
-  m.w+=(target-m.w)*(1-Math.exp(-dt*(target>m.w?10:21)));
-  if(m.w>.001&&!s.act&&!r.vA){
-   const w=m.w,g=guard[c],ch=r.chest.rotation;
-   ch.x+=w*g[0];ch.y+=w*g[1];ch.z+=w*g[2];r.head.rotation.x-=w*g[0]*.67;
-   if(!TWOH10[r.wm10]){
-    r.armR.rotation.x+=w*g[3];r.armL.rotation.x+=w*g[4];
-    r.armR.rotation.z+=w*g[5];r.armL.rotation.z+=w*g[6];
-   }
-  }
+  if(s.act||r.vA||s.hurt>0){m.w=0;return result;}
+  m.w+=(1-m.w)*(1-Math.exp(-dt*gait[c][5]));
+  finish(r,m,c);
   return result;
  };
 }

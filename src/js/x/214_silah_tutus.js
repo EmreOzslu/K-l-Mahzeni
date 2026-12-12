@@ -47,20 +47,119 @@
   g[2].position.copy(local).applyMatrix4(low.matrixWorld).applyMatrix4(inv.copy(g[1].matrixWorld).invert());
   g[2].updateWorldMatrix(false,true);
  }
+ // İthal modellerin ekseni tüm model kutusunun ortasıdır, avuç kesiti değil.
+ // Yalnız doğrulanmış GLB kopyası: geç yükleme ve kuşanma sırası bağımsız.
+ const centers={
+  wooden_axe:[0,.098],wooden_axe_02:[0,.104],wooden_axe_03:[.001,.062],hatchet:[0,.056],
+  antique_katana_01:[.004,0],wooden_handle_saber:[0,-.006],machete:[0,.008],
+  ornate_medieval_dagger:[-.029,0],cross_pein_hammer:[-.012,.006],ornate_war_hammer:[-.009,0]
+ };
+ function center(W,m){
+  if(W.kor182||W.center214||!WGLB[m])return;
+  for(const a of W.children){
+   if(!a.userData.glb)continue;
+   const n=a.children[0]?.children[0]?.name,d=centers[n];
+   W.center214=true;
+   if(!d||VK72.over['glb:'+n]||!WGLB[m].some(x=>x[0]===n))return;
+   a.position.x-=d[0];a.position.y-=n==='machete'&&m==='dagger'?.005:d[1];
+   a.updateWorldMatrix(false,true);return;
+  }
+ }
+ // Kapalı parmakların oluşturduğu ekseni tutuşa döndür. Dik kesişimi
+ // yumuşat; bileği asla ters döndürme veya avucu koldan ayırma.
+ const correction=new THREE.Quaternion();
+ function wrist(g,W,bow,support=false){
+  if(!g?.[7]||!g[6]||!g[5]||!W?.visible||(!support&&W.parent!==g[2]))return;
+  const hand=g[4],p=V[0],q=V[1];
+  inv.copy(hand.parent.matrixWorld).invert();
+  pos(p,g[6]).sub(pos(V[2],g[7])).transformDirection(inv);
+  q.set(0,bow?1:0,bow?0:1).transformDirection(W.matrixWorld).transformDirection(inv);
+  const dot=p.dot(q);
+  if(dot<0)q.negate();
+  turn.setFromUnitVectors(p,q);
+  correction.identity().rotateTowards(turn,.53*clamp(Math.abs(dot)*4,0,1));
+  const cache=g.wrist214||(g.wrist214={q:correction.clone(),t:last});
+  const dt=(last-cache.t)*.001;
+  if(dt<0||dt>.14)cache.q.copy(correction);
+  else if(dt>0)cache.q.slerp(correction,1-Math.exp(-dt*24));
+  cache.t=last;
+  hand.quaternion.premultiply(cache.q).normalize();hand.updateWorldMatrix(false,true);
+  // Aynı merkez tanımı: x170 bilek + orta parmak + kıvrılan iki eklem.
+  pos(p,hand).lerp(pos(q,g[5]),.55).lerp(pos(q,g[6]),1/7).lerp(pos(q,g[7]),1/8);
+  g[2].position.copy(p).applyMatrix4(inv.copy(g[1].matrixWorld).invert());
+  g[2].updateWorldMatrix(false,true);
+ }
+ function book(r){
+  const b=r.book2;
+  if(!b?.visible||b.parent!==r.handL||b.held214)return;
+  // Kitabın kapağını avuca oturt, arka kenarı parmakların içinde tut.
+  b.position.set(0,-.032,.059).applyQuaternion(b.quaternion);
+  b.updateWorldMatrix(false,true);b.held214=true;
+ }
+ // Özel yaylar klasik RG.bow parçası taşımadığından 79'un kirişi yok.
+ // İki uç sanatçı modeline sabit; orta nokta çizimde görülen eli izler.
+ const tips={'Kuzgun Yayı':[.54,-.034,.58],'Gölge Yayı':[.625,-.074,.61],
+  'Kemik Yay':[.59,-.046,0],'Fırtına Yayı':[.623,-.012,0]};
+ function string214(w,d){
+  const x=d[1]*Math.sin(d[2]),z=d[1]*Math.cos(d[2]);
+  const geo=new THREE.BufferGeometry(),a=new THREE.Float32BufferAttribute([x,-d[0],z,x,0,z,x,d[0],z],3);
+  geo.setAttribute('position',a.setUsage(THREE.DynamicDrawUsage));
+  const mat=new THREE.LineBasicMaterial({color:0xb0a078,transparent:true,opacity:.71,depthWrite:false});
+  mat.addEventListener('dispose',()=>geo.dispose());
+  const line=new THREE.Line(geo,mat);line.frustumCulled=false;w.add(line);
+  return w.string214={a,x,z,drawn:false};
+ }
+ function bow214(r,w,R){
+  const d=tips[w.kor182?.kit?.base],s=w.string214||(d&&string214(w,d));
+  const legacy=!s&&BW79.rig===r&&BW79.b?.parent===w&&BW79.arrow?.visible;
+  if(!s&&!legacy)return;
+  const act=P.act&&P.actDur>0&&(shootAct10(P.act)||P.actSk?.a==='proj');
+  const t=act?clamp(P.actT/P.actDur,0,1):0,fire=legacy?.60:act?impact180(P):.27;
+  const grab=clamp(t/Math.max(.04,fire*.62),0,1);
+  const hold=smooth(grab)*(1-smooth(clamp((t-fire)/.13,0,1)));
+  if(hold>0){
+   const p=V[2],goal=V[3],shoulder=V[0];
+   rigid(R);pos(shoulder,R[3].parent);pos(p,r.handR);
+   if(legacy)pos(goal,BW79.arrow);
+   else{
+    goal.copy(p).applyMatrix4(inv.copy(w.matrixWorld).invert());
+    goal.set(clamp(goal.x,-.14,.14),clamp(goal.y,-.055,.055),Math.min(-.24,goal.z));
+    goal.applyMatrix4(w.matrixWorld);
+   }
+   goal.lerp(p,1-hold);solve(r,R,shoulder,goal,1);
+  }
+  if(s&&(hold||s.drawn)){
+   const c=V[5].set(s.x,0,s.z);
+   if(hold)c.lerp(pos(V[4],r.handR).applyMatrix4(inv.copy(w.matrixWorld).invert()),hold);
+   s.a.setXYZ(1,c.x,c.y,c.z);s.a.needsUpdate=true;s.drawn=!!hold;
+  }
+ }
  u170=function(r){
   const result=draw.apply(this,arguments);
+  const cord=r?.weapon?.string214;
+  if(cord?.drawn&&(!P?.act||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||P.dead||P.riding||P.jump||P.roll>0||r.roll10)){
+   cord.a.setXYZ(1,cord.x,0,cord.z);cord.a.needsUpdate=true;cord.drawn=false;
+  }
   if(!P||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||!P.eq?.weapon||P.dead||P.riding||P.jump||P.roll>0||r.roll10)return result;
   const spear=P.cls==='rahibe'&&r.wm10==='spear',cross=P.cls==='arbalet'&&r.wm10==='xbow';
   const m=r.wm10,knight=P.cls==='sovalye'&&(m==='great'||m==='axe'||m==='hammer');
   const heavy=knight||(P.cls==='rahip'&&m==='scythe');
-  if(!spear&&!cross&&!heavy)return result;
   if(heavy&&(r.shield?.visible||r.book2?.visible||r.weaponL10?.visible))return result;
   const K=r.kg170,W=r.weapon,R=K?.grip?.R,L=K?.grip?.L;
-  if(!K?.s?.parent||!K.s.visible||!W?.visible||W.parent!==r.handR||!R?.[3]?.parent||!L?.[3]?.parent||!R[4]||!L[4])return result;
+  if(!K?.s?.parent||!K.s.visible||!W?.visible||!R?.[3]?.parent||!L?.[3]?.parent||!R[4]||!L[4]||VK72.cur||VK72.preview)return result;
+  center(W,m);
+  if(P.cls==='rahip')book(r);
+  if(m==='orb')return result;
+  const bow=m==='bow';
+  wrist(bow?L:R,W,bow);
+  if(bow){if(W.parent===r.handL)bow214(r,W,R);return result;}
+  if(m==='blades')wrist(L,r.weaponL10,false);
+  if(heavy||spear)wrist(L,W,false,true);
+  if(!spear&&!cross&&!heavy||W.parent!==r.handR)return result;
   const t=P.act&&P.actDur>0?clamp(P.actT/P.actDur,0,1):0;
   // Atış sonrası kurma ve fırlatma sırasında serbest elin özgün hareketi geri gelir.
   const release=cross&&t>.60&&t<.95?Math.sin((t-.60)/.35*Math.PI):spear&&P.act==='sp_throw'?Math.sin(t*Math.PI):0;
-  if(heavy){rigid(R);rigid(L);}
+  rigid(R);rigid(L);
   const right=V[0],left=V[1],radius=reach(R,right),span=reach(L,left);
   if(!(radius>.2&&span>.2))return result;
   // Kısa balta/çekiç sapının arkası avuçtan kısa. Bu modellerde ikinci
