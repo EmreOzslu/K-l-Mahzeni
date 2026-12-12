@@ -1,4 +1,28 @@
 {
   "version": 1,
-  "claims": {}
+  "claims": {
+    "KM10-UI-20261212": {
+      "agent": "gpt-6.3-astra",
+      "id": "km10-ui-20261212",
+      "branch": "dot/km10-ui-20261212",
+      "base": "cac1552446d9324944dba1eb9c6f533a983580d6",
+      "paths": [
+        "src/css/99_zz192_sunum.css",
+        "src/js/x/210_sunum.js",
+        "src/js/oynanis/08_events.js",
+        "src/template.html",
+        "og-beta1.jpg"
+      ]
+    },
+    "KM10-SHOWCASE-20261212": {
+      "agent": "gpt-6.3-astra",
+      "id": "km10-showcase-20261212",
+      "branch": "dot/km10-showcase-20261212",
+      "base": "cac1552446d9324944dba1eb9c6f533a983580d6",
+      "paths": [
+        "README.md",
+        "README.tr.md"
+      ]
+    }
+  }
 }
