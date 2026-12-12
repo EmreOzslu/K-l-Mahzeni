@@ -430,3 +430,4 @@
 | `x/225_ilk_kiyafet.js` | 225 · İlk kıyafet: yeni oyunun ödünç göğüslüğü ve gemideki aynı silüet. | 6 |
 | `x/233_npc_diyalog.js` | 233 · Canonical illustrated NPC roster. Game/saves keep their existing internal IDs. | 2 |
 | `x/235_ilk_yukseltme.js` | First-floor equipment coaching follows actual pickup/equip; never selects or equips an item. | 2 |
+| `x/238_ilah_kusagi.js` | 238 · İlahlıkta dövülmüş sırt kuşağı: bir opak ağ, parçacık/ışık yok. Karakterin teçhizatı değişmez. | 4 |
