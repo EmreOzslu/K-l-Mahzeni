@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-AVCI-PATIKA-0749": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-avci-patika-0749",
-      "branch": "dot/ultra-avci-patika-0749",
-      "base": "83cd56a501fe408ab8e707933a6adaf2eeb9cd20",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/patika_derisi.py",
-        "assets/hero/patikaderisi.glb"
-      ]
-    },
     "FAB-BEKCI-SALKIM-0754": {
       "agent": "gpt-6.3-astra",
       "id": "fab-bekci-salkim-0754",
@@ -20,6 +8,18 @@
       "base": "aedc42fe527941d32082b7125c3a9a1ccda30237",
       "paths": [
         "src/js/x/193_demir_salkim.js"
+      ]
+    },
+    "FAB-ARB-SIPER-0756": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-arb-siper-0756",
+      "branch": "dot/ultra-arb-siper-0756",
+      "base": "9af2d8633c003cd46199ba1830ebd54599ec0d26",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/siper_kusagi.py",
+        "assets/hero/siperkusagi.glb"
       ]
     }
   }
