@@ -19,3 +19,5 @@ Yeni karakterlerde açılır. Eski kayıtların oynanışa girişi değişmez, s
 | 01:53–02:00 | Son replik, iskele ve mevcut kale oynanışına geçiş. | Mevcut Thyra kaydı ve ambiyans |
 
 Türkçe/İngilizce repliklerin kaynağı `src/js/x/176_gemi_acilis.js`. Sesli satırlarda ağız genliğini ses örneği; geri kalanında sahneye göre zamanlanmış ifade ve nefes kontrol eder. Ses olmayan sahneler dış hizmet gerektirmez.
+
+Kamera oyun içi izometrik kadraja yakındır; oyuncu ve Thyra mümkün olduğunda aynı plan içinde kalır. Yakın yüz planları yerine duruş, bakış ve el hareketi öne çıkar. Ses kaydı olmayan satırlarda ağız hareketi kelime uzunluğu ve noktalama durakları ile zamanlanır; ses kaydı olanlarda ses genliği kullanılır.

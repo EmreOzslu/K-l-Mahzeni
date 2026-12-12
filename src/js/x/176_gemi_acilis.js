@@ -49,21 +49,33 @@ function line176(a,line){
   if(v){const u=new SpeechSynthesisUtterance(line.tr);u.voice=v;u.lang='tr-TR';u.rate=.94;u.onstart=()=>{if(a.utterance===u)a.speaking=true;};u.onend=u.onerror=()=>{if(a.utterance===u)a.speaking=false;};a.utterance=u;speechSynthesis.speak(u);}
  }
 }
-function mouth176(a,t,line){
+/* A silent line still has intentions and breaths, not a periodic lip twitch. */
+function phrase176(line){
+ if(!line.tr)return [];
+ const marks=line.key&&typeof TVW41!=='undefined'?TVW41[line.key]:null;
+ const tokens=(marks||line.tr.split(/\s+/).map(w=>[w,null])).filter(([w])=>!!w);
+ let t=0;
+ const spans=tokens.map(([w,start],i)=>{
+  const vowels=(w.match(/[aeıioöuü]/gi)||[]).length||1,body=.095+vowels*.085;
+  const stop=/[.?!…]$/.test(w)?.34:/[,;:]$/.test(w)?.16:.035;
+  const seg={from:start==null?t:start,len:marks?Math.max(.075,Math.min(body+.16,(marks[i+1]?.[1]??(start+body+.15))-start-.035)):body,vowels};
+  t+=body+stop;return seg;
+ });
+ if(marks)return spans;
+ const speak=Math.max(.55,Math.min(line.duration-.75,t*1.20)),scale=speak/Math.max(.1,t);
+ return spans.map(x=>({from:.24+x.from*scale,len:x.len*scale,vowels:x.vowels}));
+}
+function mouth176(a,t){
  if(a.speaking&&a.voice&&a.meter){
   const x=a.samples;a.meter.getByteTimeDomainData(x);let energy=0;
   for(let i=0;i<x.length;i++){const q=(x[i]-128)/128;energy+=q*q;}
-  return Math.min(1,Math.sqrt(energy/x.length)*6.5);
+  return Math.min(.92,Math.max(0,(Math.sqrt(energy/x.length)-.012)*6.4));
  }
- const words=line.key&&typeof TVW41!=='undefined'?TVW41[line.key]:null;
- if(words){let w=null;for(let i=0;i<words.length&&words[i][1]<=t;i++)w=words[i];if(!w||t-w[1]>Math.min(.55,w[0].length*.055+.12))return 0;}
- else if(t>.15&&t<line.duration-.6&&line.tr){
-  // Unvoiced script: rhythmic mouth and breath cues without pretending there is speech audio.
-  const syllable=.5+.5*Math.sin(t*13.1),breath=.5+.5*Math.cos(t*2.35);
-  return Math.max(0,.12+.53*syllable*breath);
- }
- else return 0;
- return Math.max(0,.24+.29*Math.sin(t*20));
+ const list=a.phrase;let c=null;if(list)for(let i=list.length-1;i>=0;i--)if(t>=list[i].from){c=list[i];break;}
+ if(!c||t-c.from>=c.len)return 0;
+ const u=(t-c.from)/c.len,v=Math.sin(Math.PI*u);
+ const syllable=.62+.38*Math.sin((u*c.vowels+.23)*Math.PI)**2;
+ return Math.min(.60,v*syllable*(.23+Math.min(c.vowels,4)*.065));
 }
 function shipFinish176(){
  const a=SHIP176.active;if(!a)return;SHIP176.active=null;
@@ -120,11 +132,11 @@ function shipRender176(a){
   a.ui.classList.add('scene176');a.ui.dataset.beat=line.beat;a.ui.dataset.shot=line.shot;
   a.caption.hidden=!line.tr;a.caption.querySelector('p').textContent=lang176(line.tr,line.en);
   a.title.textContent=index===0?lang176('KÜL DENİZİ','THE ASH SEA'):line.title==='harbor'?lang176('KÜL LİMANI','ASH HARBOUR'):'';
-  line176(a,line);
+  a.phrase=phrase176(line);line176(a,line);
  }
- const elapsed=Math.max(0,a.t-a.start),mouth=a.i>=0?mouth176(a,elapsed,line):0;
+ const elapsed=Math.max(0,a.t-a.start),mouth=a.i>=0?mouth176(a,elapsed):0;
  a.mouth+=(mouth-a.mouth)*.33;
- if(a.stage)try{a.stage.render({time:Math.max(0,a.t-8),beat:line.beat,shot:line.shot,index,elapsed,phase:Math.min(1,elapsed/line.duration),speaking:a.mouth>.04,mouth:a.mouth});}
+ if(a.stage)try{a.stage.render({time:Math.max(0,a.t-8),beat:line.beat,shot:line.shot,index,elapsed,phase:Math.min(1,elapsed/line.duration),speaking:a.mouth>.025,voiced:a.speaking,mouth:a.mouth});}
  catch(e){console.warn('gemi176 çizim',e);try{a.stage.dispose();}catch(_){}a.stage=null;a.castFailed=true;a.ui.classList.remove('scene176');a.ui.classList.add('noStage176');a.caption.hidden=true;}
 }
 {const _start=startGame;startGame=function(p,fresh){

@@ -14,7 +14,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
  const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{n=clamp(n);return n*n*(3-2*n);};
  const presets={sovalye:1.81,bekci:1.87,arbalet:1.72,cadi:1.72,avci:1.81,dansci:1.74,rahip:1.81,rahibe:1.73};
  const bbox=new T.Box3(),q=new T.Quaternion(),q2=new T.Quaternion(),dir=new T.Vector3(),src=new T.Vector3(),eul=new T.Euler();
- let closed=false,H=null,B=null,W=null,firstDeck=null;
+ let closed=false,H=null,B=null,W=null,lastShot=-2,jawSmooth=0,roundSmooth=0,lastTime=0,voiceLevel=0;
  const preview=player?.cls===heroClass?player.rig?.kg170?.s:null;
  const parts=new Map();
  if(preview)preview.traverse(o=>{if(o.isMesh)parts.set(o.name,o.visible);});
@@ -176,7 +176,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
  function face(a){
   const mesh=a.base;if(!mesh)return;
   const g=G(mesh.geometry.clone()),attr=g.attributes.position;
-  const names=['jawOpen','lipRound','listeningBrow','blink'],axes=names.map(()=>new Float32Array(attr.count*3));
+  const names=['jawOpen','lipRound','listeningBrow','blinkL','blinkR','focusShift','lipSpread'],axes=names.map(()=>new Float32Array(attr.count*3));
   const window=(d,w)=>1-smooth(Math.abs(d)/w);
   for(let i=0;i<attr.count;i++){
    const x=attr.getX(i),y=attr.getY(i),z=attr.getZ(i),i3=i*3;
@@ -191,78 +191,142 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    const eyes=window(Math.abs(x)-.035,.032)*front;
    const brow=eyes*window(y-1.628,.024);
    axes[2][i3+1]=.0046*brow*(x>0?1:.67);
-   const lid=eyes*window(y-1.612,.014);axes[3][i3+1]=-Math.max(0,y-1.608)*lid*.92;
+   const lid=eyes*window(y-1.612,.014),j=x>0?3:4;
+   axes[j][i3+1]=(-Math.max(0,y-1.606)*1.04+Math.max(0,1.604-y)*.33)*lid;
+   const eyeCore=window(Math.abs(x)-.034,.014)*window(y-1.612,.008)*smooth((z-.108)/.024);
+   axes[5][i3]=.0037*eyeCore;
+   axes[6][i3]=x*.14*lips;axes[6][i3+1]=Math.min(0,y-1.553)*.16*lips;
   }
   g.morphTargetsRelative=true;g.morphAttributes.position=axes.map((ab,i)=>{const b=new T.BufferAttribute(ab,3);b.name=names[i];return b;});
   mesh.geometry=g;mesh.updateMorphTargets();a.face=mesh.morphTargetInfluences;
  }
  const shown=(a,yes)=>{if(a)a.copy.visible=yes;};
- function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,step=0,walkLead=1}={}){
+ const foil=new T.Vector3(), breathPulse=(p,a,m,b)=>smooth((p-a)/Math.max(.001,m-a))*(1-smooth((p-m)/Math.max(.001,b-m)));
+ const blinkAt=(t,x)=>breathPulse(t,x-.066,x,x+.112);
+ // Göz kırpmaları kesime göre yazıldı; bakış kararından sonra, vurgudan önce.
+ const blinkPlan=[[1.1,3.8],[.81,4.18,6.42],[2.4,5.12],[2.29,6.71],[1.63,5.6,8.68],[3.91,7.54],[2.03,7.81],[2.91,8.61],[1.90,6.83],[.72,5.84],[2.65,8.23],[4.27,7.92],[1.76,5.87]];
+ function eyeToward(a,target){
+  if(!target)return 0;
+  target.getWorldPosition(foil);a.copy.worldToLocal(foil);
+  return Math.max(-1,Math.min(1,foil.x/Math.max(.25,Math.hypot(foil.x,foil.z)*.63)));
+ }
+ function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,step=0,walkLead=1}={}){
   if(closed)return;
-  const hold=beat==='hold',call=beat==='call',deck=beat==='deck',harbor=beat==='harbor';
-  shown(H,deck||harbor);shown(B,hold||call);shown(W,!hold);
-  const t=reducedMotion?0:time;
-  if(deck&&firstDeck===null)firstDeck=time-elapsed;
-  const sec=deck?time-firstDeck:elapsed;
-  const lean=reducedMotion?0:Math.sin(t*2.1)*.018;
+  const hold=beat==='hold'||shot==='wake',rise=beat==='rise'||shot==='rise',call=beat==='call'&&!rise;
+  const deck=beat==='deck'||beat==='look',harbor=beat==='harbor'||beat==='land';
+  shown(H,rise||deck||harbor);shown(B,hold||call);shown(W,!hold);
+  const i=index>=0&&index<13?index:(hold?0:rise?2:call?1:deck?3:12),p=clamp(phase);
+  const cut=i!==lastShot,dt=Math.min(.08,Math.max(.004,time-lastTime));
+  if(cut){lastShot=i;jawSmooth=0;roundSmooth=0;voiceLevel=0;if(W?.face)W.face.fill(0);}lastTime=time;
+  const t=reducedMotion?0:time,acting=reducedMotion?.46:1;
+  const P=(a,m,b)=>breathPulse(p,a,m,b)*acting;
+  const inhale=P(0,.065,.18),release=P(.80,.92,1);
+  const ocean=reducedMotion?0:Math.sin(t*1.09)*.009+Math.sin(t*.71)*.006;
+  let weight=0,gaze=0,nod=0,tilt=0,beckon=0,point=0,guard=0,lanternLift=0,answer=0,brow=0;
+  switch(i){
+   case 0: answer=P(.16,.44,.91)*.55;break; // Kül kokusuna uyanış
+   case 1: gaze=.80;weight=.27;nod=-.07*P(.03,.19,.32)+.055*P(.57,.69,.90);
+    beckon=.91*P(.25,.42,.69);lanternLift=.42*P(.01,.21,.62);brow=.38*P(.03,.17,.27);answer=.46*P(.41,.66,.91);break;
+   case 2: gaze=.52-.84*P(.31,.68,.98);weight=.54*P(.12,.38,.93);
+    nod=.14*P(.08,.29,.70);answer=.90*P(.07,.44,.96);break;
+   case 3: gaze=.50-.83*P(.54,.69,.97);weight=.44*P(.16,.41,.86);nod=.13*P(.18,.31,.47);
+    beckon=.38*P(.29,.48,.77);brow=.21*P(.37,.52,.69);answer=.32*P(.44,.68,.84);break;
+   case 4: gaze=-.83;weight=-.48*P(.09,.34,.83);point=.55*P(.09,.28,.57);
+    nod=.19*P(.06,.21,.55);brow=.27*P(.55,.73,.91);answer=.72*P(.18,.47,.91);break;
+   case 5: gaze=.56;weight=.32;nod=.092*P(.19,.35,.60)-.105*P(.69,.86,.99);
+    guard=.38*P(.46,.67,.86);brow=.21*P(.10,.33,.52)-.35*P(.56,.76,.96);answer=.41*P(.70,.84,.97);break;
+   case 6: gaze=.37-.70*P(.25,.51,.88);weight=-.32*P(.13,.46,.91);nod=.14*P(.15,.46,.91);
+    tilt=-.085*P(.23,.47,.86);guard=.49*P(.14,.35,.81);brow=-.44*P(.26,.49,.81);
+    answer=.83*P(.32,.59,.91);break;
+   case 7: gaze=-.68+.90*P(.47,.79,1);weight=.35*P(.48,.77,.99);nod=-.092*P(.52,.79,.97);
+    beckon=.27*P(.44,.60,.88);lanternLift=.34*P(.57,.79,1);brow=.25*P(.52,.75,.96);answer=.40*P(.66,.84,1);break;
+   case 8: gaze=.79;weight=.29;nod=.079*P(.14,.37,.56);tilt=.067*P(.30,.48,.76);
+    guard=.27*P(.11,.23,.50);beckon=.34*P(.51,.71,.93);brow=.29*P(.10,.28,.45);answer=.47*P(.15,.42,.72);break;
+   case 9: gaze=-.86+.53*P(.64,.81,1);weight=-.38;nod=-.067*P(.07,.23,.46);
+    point=.87*P(.04,.21,.43)+.18*P(.29,.39,.49);lanternLift=.31*P(.49,.67,.91);
+    brow=.41*P(.04,.19,.36);answer=.68*P(.12,.32,.61);break;
+   case 10: gaze=-.37+.70*P(.58,.78,1);weight=.41*P(.25,.46,.77);nod=.10*P(.50,.70,.97);
+    point=.32*P(.19,.34,.58);beckon=.24*P(.52,.73,.92);brow=-.30*P(.53,.73,.96);answer=.34*P(.49,.67,.90);break;
+   case 11: gaze=.78;weight=.25;nod=-.12*P(.42,.68,.97);guard=.61*P(.32,.61,.92);
+    tilt=-.055*P(.32,.61,.92);brow=-.43*P(.33,.60,.92);answer=.82*P(.53,.74,.98);break;
+   case 12: gaze=.25+.64*P(.42,.72,1);weight=.27*P(.21,.45,.84);nod=.059*P(.46,.67,.91);
+    lanternLift=.23*P(.37,.65,.88);brow=.27*P(.28,.46,.85);answer=.49*P(.38,.65,.94);break;
+  }
   if(B&&(hold||call)){
-   const a=B,awake=reducedMotion?0:smooth((elapsed-.68)/2.4)*(hold?.5:1);
-   restTurn(a,'spine_03',.035*awake+lean,0,.045*awake);
-   restTurn(a,'head',.05-.18*awake,-.33*awake,.07*awake);
+   const a=B,awake=(hold?.58:1)*answer;
+   restTurn(a,'spine_02',.080*awake+.025*inhale,0,.055*awake);
+   restTurn(a,'spine_03',.041*awake+ocean,.055*awake,.064*awake);
+   restTurn(a,'head',.055-.31*awake,-.34*awake,.147*awake);
    for(const d of ['l','r']){
-    const sign=d==='l'?a.armSign:-a.armSign;
-    aim(a,'upperarm_'+d,'lowerarm_'+d,.19*sign,-1,.21);
-    aim(a,'lowerarm_'+d,'hand_'+d,-.54*sign,-.43,.21);
+    const sign=d==='l'?a.armSign:-a.armSign,brace=d==='l'?awake*.61:awake*.22;
+    aim(a,'upperarm_'+d,'lowerarm_'+d,(.23+.16*brace)*sign,-1,.21-.11*brace);
+    aim(a,'lowerarm_'+d,'hand_'+d,-(.36+.34*brace)*sign,-.56+brace*.45,.21+brace*.22);
    }
   }
-  if(H&&(deck||harbor)){
-   const a=H;
-   restTurn(a,'spine_03',lean,0,0);restTurn(a,'head',.04,.20+.045*Math.sin(t),.01);
+  if(H&&(rise||deck||harbor)){
+   const a=H,inMotion=reducedMotion?0:step;
+   const foilLook=eyeToward(a,thyra),down=i===6?.16:i===11?.075:.035;
+   const caution=i===6||i===11?answer:0;
+   a.copy.position.x=-.012*answer;
+   restTurn(a,'spine_02',.026*inhale+(rise?.20*answer:0),-.04*caution,.047*answer);
+   restTurn(a,'spine_03',ocean+.048*caution,.065*answer*foilLook,-.019*answer);
+   restTurn(a,'neck_01',down*.43*answer,.092*answer*foilLook,0);
+   restTurn(a,'head',down*answer-.08*P(.65,.82,1),(.062+.23*answer)*foilLook,.013+.059*caution);
    for(const d of ['l','r']){
-    const sign=d==='l'?a.armSign:-a.armSign;
-    const move=deck&&!reducedMotion?step*sign:0;
-    aim(a,'upperarm_'+d,'lowerarm_'+d,sign*.16,-1,.22*move);
-    aim(a,'lowerarm_'+d,'hand_'+d,sign*.073,-1,.16+.23*move);
-    aim(a,'thigh_'+d,'calf_'+d,sign*.059,-1,move*.34);
-    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-move)*.47);
+    const sign=d==='l'?a.armSign:-a.armSign,move=inMotion*sign;
+    const brace=d==='r'?caution:answer*.20;
+    aim(a,'upperarm_'+d,'lowerarm_'+d,sign*(.17+.11*brace),-1,.24*move+.17*brace);
+    aim(a,'lowerarm_'+d,'hand_'+d,sign*(.076-.20*brace),-1+.14*brace,.15+.28*move+.29*brace);
+    aim(a,'thigh_'+d,'calf_'+d,sign*.062,-1,move*.35+.048*answer);
+    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-move)*.50);
     aim(a,'foot_'+d,'ball_'+d,0,-.20,1);
    }
   }
   if(W&&!hold){
-   const a=W,word=speaking&&!reducedMotion?Math.sin(Math.PI*clamp(phase)):0;
-   const beckon=!reducedMotion&&call?smooth((elapsed-.35)/.55)*(1-smooth((elapsed-2.81)/1.22)):0;
-   const point=!reducedMotion&&harbor?smooth((elapsed-.51)/.8)*(1-smooth((elapsed-3)/1.2)):0;
-   const gait=reducedMotion||!deck?0:step;
-   restTurn(a,'spine_01',.02+lean,.032*gait,0);
-   restTurn(a,'spine_03',.015+lean,-.034*gait-.06*beckon,.034*gait);
-   restTurn(a,'neck_01',.01+.018*word,.041*Math.sin(t*.62),0);
-   restTurn(a,'head',-.023+lean+.025*word,(call?-.044:harbor?-.09:.11)+.055*Math.sin(t*.67),-.028-.028*word);
+   const a=W,gait=reducedMotion||(!deck&&!rise)?0:step;
+   const ey=eyeToward(a,call?sleeper:hero),look=gaze>=0?gaze*(Math.abs(ey)<.11?.32:ey):gaze*(i===9?.91:.66);
+   const sway=(.017+ocean)*weight;
+   a.copy.position.x=sway;
+   restTurn(a,'spine_01',.018+.033*inhale+ocean,.031*gait,-.061*weight);
+   restTurn(a,'spine_03',.021+.038*inhale-.023*release,-.041*gait+.063*look,-.028*weight+.036*gait);
+   restTurn(a,'neck_01',.024*inhale+nod*.36,look*.095,tilt*.41);
+   restTurn(a,'head',-.038+nod+ocean*.38,look*.18,tilt);
    for(const d of ['l','r']){
-    const s=d==='l'?a.armSign:-a.armSign;
-    const lift=d==='l'?beckon:point,swing=gait*s;
-    aim(a,'upperarm_'+d,'lowerarm_'+d,s*(.145+.18*lift),-1+lift*.56, .13+.49*lift+.20*swing);
-    aim(a,'lowerarm_'+d,'hand_'+d,s*(.065+.22*point),-1+lift*(1.1+.13*Math.sin(t*5)),.22+.83*lift+.30*swing);
-    restTurn(a,'hand_'+d,.11+.19*beckon*Math.sin(t*6.8),0,-.04*s);
+    const left=d==='l',s=left?a.armSign:-a.armSign,swing=gait*s;
+    // Sol el sözün yönünü gösterir; sağ el ışığın ağırlığını taşır.
+    const lift=left?(beckon+point+guard):lanternLift*.72, reach=(left?point:0);
+    aim(a,'upperarm_'+d,'lowerarm_'+d,s*(.12+.31*reach+.10*beckon),-1+lift*.60,.12+.50*lift+.24*swing);
+    aim(a,'lowerarm_'+d,'hand_'+d,s*(.041+.26*reach-.28*(left?guard:0)),-1+lift*1.21,.16+.99*lift+.24*swing);
+    restTurn(a,'hand_'+d,.09-.21*reach+.16*(left?guard:0),left?.23*beckon:0,-s*(.039+.22*reach+.092*beckon));
     for(const name of ['middle','index','ring','pinky']){
-     const open=d==='l'?beckon:0;
-     restTurn(a,name+'_01_'+d,-.12-.20*open+Math.sin(t*5.2)*open*.14,0,0);
-     restTurn(a,name+'_02_'+d,-.11+.19*open,0,0);
+     const open=left?(beckon*.78+(name==='index'?point*.91:point*.13)):0;
+     const grip=left?guard*.34:.12+lanternLift*.22;
+     restTurn(a,name+'_01_'+d,-.16+open*.19-grip*.35,0,0);
+     restTurn(a,name+'_02_'+d,-.13+open*.17-grip*.39,0,0);
     }
-    aim(a,'thigh_'+d,'calf_'+d,s*.038,-1,swing*.36);
-    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-swing)*.52);
+    aim(a,'thigh_'+d,'calf_'+d,s*(.049+.015*weight),-1,swing*.35+.026*inhale);
+    aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-swing)*.48);
     aim(a,'foot_'+d,'ball_'+d,0,-.20,1);
    }
    if(a.lamp){
-    a.bones.hand_r.getWorldQuaternion(q);
-    a.copy.getWorldQuaternion(q2);a.lamp.quaternion.copy(q.invert().multiply(q2));
-    a.lamp.rotateZ(Math.sin(t*2.5)*.08+gait*.09);
+    a.bones.hand_r.getWorldQuaternion(q);a.copy.getWorldQuaternion(q2);
+    a.lamp.quaternion.copy(q.invert().multiply(q2));
+    a.lamp.rotateZ(ocean*3.4+gait*.096-lanternLift*.09);
    }
    if(a.face){
-    const amplitude=speaking?clamp(mouth):0;
-    a.face[0]=amplitude*(.73+.22*Math.sin(sec*12)**2);
-    a.face[1]=amplitude*(.25+.54*Math.sin(sec*8.2+.6)**2);
-    a.face[2]=.20*word+amplitude*.26;
-    a.face[3]=reducedMotion?0:Math.max(0,1-Math.abs((t+.71)%4.6-3.88)*12);
+    // Use the audio/caption envelope supplied by 176. No mechanical fallback jaw loop.
+    const raw=(i===0||i===2)?0:clamp(mouth),amp=voiced?(speaking?raw:0):raw*.82;
+    const attack=1-Math.exp(-dt*(amp>jawSmooth?23:17));
+    voiceLevel+=(amp-voiceLevel)*(1-Math.exp(-dt*6));
+    const crest=clamp((amp-voiceLevel)*2.4+.35),jaw=amp*(.74+.21*crest);
+    const round=amp*(.54-.24*crest)+release*.035;
+    jawSmooth+=(jaw-jawSmooth)*attack;roundSmooth+=(round-roundSmooth)*(1-Math.exp(-dt*14));
+    a.face[0]=jawSmooth;a.face[1]=roundSmooth;a.face[2]=brow+.12*inhale;
+    let left=0,right=0;
+    if(!reducedMotion)for(const at of blinkPlan[i]){
+     left=Math.max(left,blinkAt(elapsed,at));right=Math.max(right,blinkAt(elapsed,at+.020+(i%3)*.008)*.93);
+    }
+    a.face[3]=left;a.face[4]=right;a.face[5]=look*.76;a.face[6]=amp*.37*crest;
    }
   }
  }

@@ -178,8 +178,9 @@ html body #createO.cr5.folio178 .cgo #cGo:hover{filter:brightness(1.1)}
 @media (orientation:landscape) and (max-height:520px){
  html body #createO.cr5.folio178{--pad178:10px;--rail178:76px;--right178:min(365px,49vw)}
  .folioHead178{left:52px;min-height:29px;padding:2px 0 3px}
- html body #createO.cr5.folio178 .cr{top:48px!important;padding:8px 10px!important;gap:4px!important;bottom:calc(var(--rail178) + 4px)!important}
- html body #createO.cr5.folio178 .cl{padding:4px var(--pad178)!important}
+ .folioHead178{right:calc(var(--right178) + 20px)}.folioHead178 b{display:none}
+ html body #createO.cr5.folio178 .cr{top:7px!important;padding:8px 10px!important;gap:4px!important;bottom:7px!important;height:calc(100% - 14px)!important;min-height:0!important}
+ html body #createO.cr5.folio178 .cl{padding:4px var(--pad178)!important;right:calc(var(--right178) + var(--pad178))!important}
  html body #createO.cr5.folio178 #clsCards .clsc{min-height:46px!important}
  html body #createO.cr5.folio178 #clsInfo h3{font-size:26px!important}
  .folioPlate178{bottom:calc(var(--rail178) + 10px)}.folioPlate178 div{font-size:30px}

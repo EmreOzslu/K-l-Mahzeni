@@ -12,6 +12,11 @@
   cl.insertBefore(railHeader,rail);c.prepend(head);c.append(plate);
   const title=(tr,en)=>typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;
   let opened=false,key='',railX=0;
+  function reveal(b){
+   if(!b)return;const r=rail.getBoundingClientRect(),q=b.getBoundingClientRect();
+   if(q.left<r.left)rail.scrollLeft+=q.left-r.left;
+   else if(q.right>r.right)rail.scrollLeft+=q.right-r.right;
+  }
   rail.addEventListener('scroll',()=>{railX=rail.scrollLeft;},{passive:true});
   rail.addEventListener('keydown',e=>{
    if(e.altKey||e.ctrlKey||e.metaKey)return;
@@ -19,7 +24,7 @@
    const items=Array.from(rail.querySelectorAll('[data-cls]'));let i=items.indexOf(b);
    const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
    if(dir)i=(i+dir+items.length)%items.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=items.length-1;else return;
-   e.preventDefault();e.stopPropagation();items[i].click();const sel=rail.querySelector('[aria-pressed="true"]');sel?.focus({preventScroll:true});sel?.scrollIntoView({block:'nearest',inline:'nearest'});
+   e.preventDefault();e.stopPropagation();items[i].click();const sel=rail.querySelector('[aria-pressed="true"]');sel?.focus({preventScroll:true});reveal(sel);
   });
   function refresh(){
    head.querySelector('b').textContent=title('YOLCU KAYDI','PASSENGER REGISTER');
@@ -48,7 +53,7 @@
    const hc=$('#cHCw'),hardTitle=hc?.querySelector('b'),hardInfo=hc?.querySelector('small');
    if(hardTitle)hardTitle.textContent=title('Tek Can','One Life');
    if(hardInfo)hardInfo.textContent=title('Ölürsen hayalete dönüşürsün. +%30 ganimet, +%20 tecrübe.','On death you become a ghost. +30% loot, +20% experience.');
-   if(key!==id){key=id;active.scrollIntoView({block:'nearest',inline:'nearest'});railX=rail.scrollLeft;}
+   if(key!==id){key=id;reveal(active);railX=rail.scrollLeft;}
    else if(Math.abs(railX-rail.scrollLeft)>1)rail.scrollLeft=railX;
   }
   const _r=renderCreate;renderCreate=function(){const r=_r.apply(this,arguments);refresh();return r;};

@@ -94,23 +94,27 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   return o;
  }
  /* Ambar: dalga ile birlikte kayan kavisli omurga, döşeme, kirişler ve yük. */
- const floor=[],hbeams=[],cargo=[];
+ const floor=[],cargo=[],holdSide=[];
  for(let ix=-7;ix<=7;ix++)for(let iz=0;iz<4;iz++){
   const a=(iz-.5)*2.50+(Math.abs(ix)%2)*.43-3.1;
   floor.push([ix*.42,-.06,a,.413,.12,2.485,0,0,0,stain()]);
  }
  for(const n of [-1,1]){
-  for(let j=0;j<12;j++){const y=.13+j*.207,x=n*(2.29+.75*Math.sin(y*.65));floor.push([x,y,-1.12,.16,.208,10.3,0,0,-n*.24,stain()]);}
-  for(const z of [-5.7,-4.35,-2.68,-.78,1.26,3.1]){
-   pipe(hold,[[n*2.00,-.05,z],[n*2.39,.39,z],[n*2.74,1.31,z],[n*2.91,2.36,z],[n*2.62,2.65,z]],.106,trim,10,6);
-   hbeams.push([n*2.59,2.57,z,.45,.22,.21,0,0,n*.37]);
+  const side=group(hold),slats=[],joints=[];
+  holdSide.push(side);
+  for(let j=0;j<12;j++){
+   const y=.13+j*.207,x=n*(2.29+.75*Math.sin(y*.65));
+   slats.push([x,y,-1.12,.16,.208,10.3,0,0,-n*.24,stain()]);
   }
+  for(const z of [-5.7,-4.35,-2.68,-.78,1.26,3.1]){
+   pipe(side,[[n*2.00,-.05,z],[n*2.39,.39,z],[n*2.74,1.31,z],[n*2.91,2.36,z],[n*2.62,2.65,z]],.106,trim,10,6);
+   joints.push([n*2.59,2.57,z,.45,.22,.21,0,0,n*.37]);
+  }
+  inst(side,box,hwood,slats);inst(side,box,trim,joints);
  }
- for(const z of [-5.8,-4.35,-2.68,-.78,1.26,3.1]){
-  hbeams.push([0,2.67,z,6.05,.25,.23],[0,2.82,z-.71,6.10,.12,1.30]);
- }
+ // Tavan çizilmez: oyundaki kesit kamera açısı için kiriş ve döşeme göz hizasını kapatmaz.
  for(const [x,y,z,a] of [[-2.10,0,2.63,.81],[-2.59,0,.18,.91],[-2.28,0,-1.8,.84],[2.65,0,-.35,.95],[2.54,.95,-.32,.64],[-2,0,-5,.82],[2.1,0,-5.2,.85]])panel(cargo,x,y,z,a,a*.94,a*.83);
- inst(hold,box,hwood,floor);inst(hold,box,trim,hbeams);inst(hold,box,hwood,cargo);
+ inst(hold,box,hwood,floor);inst(hold,box,hwood,cargo);
  const holdBackdrop=basic(0xffffff,{fog:false,toneMapped:false});
  texture(holdBackdrop,'assets/intro/ship2-hold.webp');
  mesh(hold,plate,holdBackdrop,0,1.25,-6.45,3.15,1.62,1);
@@ -206,8 +210,20 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const harbor=basic(0xffffff,{fog:false,toneMapped:false,transparent:true,depthWrite:false,opacity:0});
  const seawall=basic(0xffffff,{fog:false,toneMapped:false,transparent:true,depthWrite:false,opacity:0});
  texture(sky,'assets/intro/ship2-sky.webp');texture(harbor,'assets/intro/ship2-harbor.webp');texture(seawall,'assets/intro/ship2-quay.webp');
- const skyPlane=mesh(cam,plate,sky,0,0,-131),harborPlane=mesh(cam,plate,harbor,0,0,-130);
- skyPlane.material.depthWrite=false;skyPlane.renderOrder=-2;harborPlane.renderOrder=-1;skyPlane.frustumCulled=harborPlane.frustumCulled=false;
+ const skyPlane=mesh(cam,plate,sky,0,0,-131);
+ skyPlane.material.depthWrite=false;skyPlane.renderOrder=-2;skyPlane.frustumCulled=false;
+ const harborPlane=mesh(dock,plate,harbor,0,3.05,-4.7,14.4,4.8,1);
+ harborPlane.rotation.x=-.54;
+ if(typeof document!=='undefined'){
+  const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d');
+  if(ctx){
+   const g=ctx.createRadialGradient(32,31,10,32,32,31);
+   g.addColorStop(0,'#fff');g.addColorStop(.65,'#ddd');g.addColorStop(1,'#000');
+   ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
+   const reveal=new T.CanvasTexture(c);textures.add(reveal);
+   harbor.alphaMap=seawall.alphaMap=reveal;
+  }
+ }
  const exterior=new T.Group();world.add(exterior);
  const clockUniform={value:0},whiteFoam={value:new T.Vector3(.32,.49,.48)};
  const ocean=M(new T.ShaderMaterial({uniforms:{t:clockUniform,foamInk:whiteFoam},vertexShader:`
@@ -284,32 +300,33 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  const view=new T.Vector4(),look=new T.Vector3(),mark=new T.Vector3();
  let last='',start=0;
- /* camera pos→pos, aim→aim; short iris-like dolly distances, no disorienting whip. */
+ /* Oyun kamerasıyla aynı 40° lens ve eğim; oynanış uzaklığı / 1.5.
+    Here rows are stage aim points, yaw offsets and dolly duration, not close-up cameras. */
  const shots={
-  establish:[-6.8,3.3,8.6,-4.8,3.15,7.9,-.21,1.60,-5.6,-.10,1.4,-5.6,42,3.4],
-  hold:[.56,.68,2.66,.65,.69,2.43,-.78,.48,1.08,-.74,.51,.92,36,3],
-  call:[.77,1.19,1.24,.61,1.29,1.00,.23,1.18,-1.37,.22,1.26,-1.46,35,4.4],
-  rise:[1.28,1.08,2.11,.95,1.99,1.44,.76,1.52,-3.07,.32,1.76,-4.02,39,3.2],
-  deck:[1.22,1.40,-1.56,.48,1.49,-2.13,-.12,1.26,-4.10,-.25,1.33,-4.65,36,9],
-  look:[.95,1.64,-2.3,1.14,1.72,-2.54,-.14,1.27,-4.71,-.03,1.40,-4.77,41,9],
-  harbor:[1.30,1.62,-2.95,.77,1.74,-3.76,-.32,1.68,-20,-.13,1.90,-19,44,5],
-  sea:[1.95,1.17,-3.04,2.09,1.45,-3.26,9.1,.14,-10.0,11.8,.19,-13.5,47,9],
-  lee:[-1.82,1.11,-3.73,-2.18,1.43,-3.83,-9.2,.12,-11.2,-12.4,.44,-14.0,44,9],
-  thyra:[.06,1.54,-2.63,.21,1.62,-2.96,-.29,1.45,-4.37,-.29,1.46,-4.40,34,9.5],
-  hero:[.23,1.46,-2.48,.29,1.58,-2.65,.70,1.34,-3.79,.70,1.47,-3.79,35,9],
-  lighthouse:[1.05,1.71,-3.38,.59,1.88,-3.72,-5.55,2.79,-19,-5.81,3.01,-17.4,40,8.5],
-  mooring:[-1.22,1.82,-5.47,-1.58,1.65,-5.72,-3.36,.78,-12.66,-3.89,.78,-11.51,45,9],
-  portHero:[1.16,1.51,-3.01,.69,1.63,-3.32,.99,1.35,-4.48,.91,1.46,-4.51,35,8],
-  land:[.20,1.86,-1.50,.20,2.19,-2.03,-.35,2.22,-19,-.30,2.39,-18,43,4.7]
+  establish:[0,-1.4,.15,.50,-2.15,.23,-.46,-.36,5],
+  hold:[-.32,.22,.30,-.10,-.18,.29,.30,.36,5.5],
+  call:[-.23,-.65,.35,.02,-1.21,.32,.31,.26,6.8],
+  rise:[-.04,-2.0,.43,.31,-2.72,.38,.19,.14,5.8],
+  deck:[.02,-3.22,.48,.13,-3.84,.42,.32,.26,10.0],
+  look:[.04,-3.70,.64,.14,-3.88,.48,.22,.18,9],
+  sea:[1.40,-5.01,.23,2.21,-5.49,.17,.43,.51,10],
+  lee:[-1.38,-3.61,.21,-2.19,-4.24,.20,-.36,-.45,10],
+  thyra:[-.18,-3.56,.52,-.02,-3.95,.45,.15,.22,10],
+  hero:[.40,-3.66,.51,.28,-3.94,.43,.29,.22,10],
+  harbor:[.05,-5.7,.44,.17,-6.55,.37,.27,.23,9],
+  lighthouse:[-5.77,-1.14,1.40,-5.64,-1.64,1.52,.24,.31,9,1],
+  mooring:[-1.62,6.55,.41,-1.46,6.01,.29,-.20,-.13,10,1],
+  portHero:[.51,-5.18,.45,.26,-5.60,.37,.19,.25,9],
+  land:[.13,-6.66,.41,.11,-7.49,.28,.20,.15,7]
  };
- function render({time=0,beat='hold',shot,index=0,elapsed=0,speaking=false,mouth=0,phase}={}){
+ function render({time=0,beat='hold',shot,index=0,elapsed=0,speaking=false,mouth=0,phase,voiced}={}){
   if(dead)return;
   const b=beat==='wake'?'hold':beat==='arrival'?'harbor':shot==='rise'?'rise':beat;
   const inside=b==='hold'||b==='call'||b==='rise',port=b==='harbor'||b==='land';
   const take=inside?b:shot==='sea'&&index>6?'lee':shot==='hero'&&port?'portHero':shot==='arrival'?'land':shots[shot]?shot:b;
   const q=shots[take]||shots.hold,tag=take+index;
   if(tag!==last){last=tag;start=time-elapsed;}
-  const clock=Math.max(elapsed,time-start),t=reduce?0:time,slide=reduce?.50:ease(clock/q[13]),wind=Math.sin(t*1.36),tilt=Math.sin(t*.89);
+  const clock=Math.max(elapsed,time-start),t=reduce?0:time,slide=reduce?.50:ease(clock/q[8]),wind=Math.sin(t*1.36),tilt=Math.sin(t*.89);
   hold.visible=inside;ship.visible=exterior.visible=!inside;dock.visible=port;
   if(exterior.userData.rain)exterior.userData.rain.visible=!inside;
   holdBackdrop.visible=!!holdBackdrop.map;skyPlane.visible=!inside&&!!sky.map;
@@ -325,7 +342,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   motes.position.y=Math.sin(t*.24)*.48;motes.position.x=Math.sin(t*.4)*.51;
   world.background.setHex(inside?0x19191c:0x324750);
   world.fog.color.setHex(inside?0x211d1b:0x607275);
-  world.fog.near=inside?4.55:9.5;world.fog.far=inside?10.75:50;
+  /* Fog ranges are reset after calculating the isometric distance. */
   key.color.setHex(inside?0xfdd2a8:0xc9e1ec);key.intensity=inside?1.15:1.21;
   rim.intensity=inside?.58:1.05;
   ambient.intensity=inside?.80:.91;
@@ -333,18 +350,29 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   lamp.position.set(inside?-.98:-1.68,inside?1.60:.83,inside?.59:-4.0);
   fill.intensity=inside?(b==='call'?1.25:.74):.64;fill.position.set(1.8,2.30,inside?-2.14:-5.8);
   renderer.getViewport(view);
-  const aspect=view.z/Math.max(1,view.w),narrow=ease((1.11-aspect)/.62);
-  const fov=q[12]+narrow*(port?14:11);
-  cam.position.set(mix(q[0],q[3],slide),mix(q[1],q[4],slide),mix(q[2],q[5],slide));
-  look.set(mix(q[6],q[9],slide),mix(q[7],q[10],slide),mix(q[8],q[11],slide));
-  if(port&&take!=='lighthouse'&&take!=='mooring')look.x-=.13*narrow;
-  if(b==='hold')look.x-=.06*narrow;
+  const aspect=Math.max(.05,view.z/Math.max(1,view.w)),narrow=ease((1.14-aspect)/.67);
+  const mobile=typeof document!=='undefined'&&document.body?.classList.contains('mob');
+  const portrait=aspect<1/1.05,period=mobile?.81:1.35;
+  const portraitScale=portrait?1.24*1.2:1,scale=period*portraitScale/1.5;
+  const height=(portrait?19:13.8)*scale,back=(portrait?9:7.6)*scale;
+  const yaw=mix(q[6],q[7],slide)*(1-.60*narrow);
+  const tx=mix(q[0],q[3],slide),tz=mix(q[1],q[4],slide)+(q[9]?dock.position.z:0),ty=mix(q[2],q[5],slide);
+  const distance=Math.hypot(height,back);
+  look.set(tx,ty,tz);
+  cam.position.set(tx+Math.sin(yaw)*back,ty+height,tz+Math.cos(yaw)*back);
+  // Preserve the far side of the cutaway and the ribs, hide only the near-side wall.
+  holdSide[0].visible=yaw>=0;holdSide[1].visible=yaw<0;
+  world.fog.near=distance+(inside?3.0:4.8);world.fog.far=distance+(inside?17:54);
+  const fov=40;
   if(cam.aspect!==aspect||cam.fov!==fov){cam.aspect=aspect;cam.fov=fov;cam.updateProjectionMatrix();}
   cam.lookAt(look);
-  const ar=16/9,farH=Math.tan(fov*Math.PI/360)*132,halfW=farH*aspect;
-  for(const mesh of [skyPlane,harborPlane]){
-   const h=Math.max(farH*1.03,halfW/ar)*1.03;
-   mesh.scale.set(h*ar,h,1);mesh.position.y=(mesh===skyPlane?0:.36)*h;
+  const farH=Math.tan(fov*Math.PI/360)*132;
+  const skyHalfHeight=Math.max(farH,farH*aspect/(16/9))*1.03;
+  skyPlane.scale.set(skyHalfHeight*(16/9),skyHalfHeight,1);
+  if(port){
+   harborPlane.position.x=take==='lighthouse'?-2.5:0;
+   harborPlane.position.z=take==='mooring'?-2.9:-4.5;
+   harborPlane.rotation.x=-.73;
   }
   if(cast){
    const moving=b==='rise'||take==='deck';
@@ -362,7 +390,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
     }
    }
    if(th){
-    th.visible=(b==='call'||b==='rise'||b==='deck'||b==='look'||port)&&take!=='sea'&&take!=='lee'&&take!=='mooring';
+    th.visible=(b==='call'||b==='rise'||b==='deck'||b==='look'||port)&&take!=='sea'&&take!=='lee'&&take!=='mooring'&&take!=='lighthouse';
     if(inside){
      if(th.parent!==hold)hold.add(th);
      th.position.set(b==='call'?.30:mix(.32,.73,walkLead),.009,b==='call'?-1.41:mix(-2.22,-4.15,walkLead));th.rotation.y=b==='call'?-.05:2.77;
@@ -372,7 +400,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
      th.position.copy(mark);th.rotation.y=port?2.69:take==='thyra'?-.08:mix(1.55,-.07,ease(clock/2.22));
     }
    }
-   cast.update?.({beat:b,time,elapsed:clock,speaking,mouth,phase,step,walkLead});
+   cast.update?.({beat:b,shot,index,time,elapsed,beatElapsed:clock,speaking,mouth,phase,voiced,step,walkLead});
   }
   const exposure=renderer.toneMappingExposure;
   try{renderer.toneMappingExposure=inside?1.09:1.17;renderer.render(world,cam);}
