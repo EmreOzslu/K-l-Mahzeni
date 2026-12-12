@@ -1,16 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-MEZAR-YER-0556": {
-      "agent": "gpt-6.3-astra",
-      "branch": "dot/ultra-mezar-yer-0556",
-      "paths": [
-        "src/js/x/182_yedinci_kor.js",
-        "src/js/x/184_mezar_yer.js"
-      ],
-      "id": "fab-mezar-yer-0556",
-      "base": "d4ced2b28d0612207cd8156baa2711da3de3b199"
-    },
     "FAB-SARNIC-0556": {
       "agent": "gpt-6.3-astra",
       "branch": "dot/ultra-sarnic-0556",
