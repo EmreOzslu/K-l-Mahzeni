@@ -9,6 +9,7 @@ V8-11 · --sim: sınıf × yükseliş build simülasyonu, kat eğrisi boyunca (1
   (patron başına 2 puan: kat 51+ → 2, 101+ → 4). DPS endeksi = gerçek dealHit (kritiksiz şans yok, noLuck) ortalaması × hız (attack: aspd, büyü: cspd),
   iki yüklü beceriden iyisi. EHP = (can+KK) / gerçek alınan hasar oranı (enemyHitPlayer, fiziksel+3 element ortalaması, 40 vuruş seed'li).
   Aynı katta log-uzayda ortalamadan 2 standart sapma dışındaki DPS/EHP ✘ ile işaretlenir. --sim --kapi: işaret varsa çıkış 1.
+  Saat deterministik (çağrı başına +0,25 ms, build başına +60 sn): zaman pencereli proc'lar sırayla değişmesin.
   Pasif ağaç, destek taşları, mücevher ve efsanevi eşya simüle EDİLMEZ (hepsi için eşit: sıfır).
   Kullanım: python3 tools/denge.py --sim [--json] [--kapi]"""
 import asyncio, functools, http.server, socketserver, threading, os, sys, glob, json
@@ -54,17 +55,17 @@ async def main():
     sys.exit(1 if bad else 0)
 SIMF=r"""(f=>{let a=f*7919+13;const R0=Math.random,rnd=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
  const out={f,alvl:Z.alvl,rows:[]};const keep=Z.enemies.splice(0);const U0=UID;const KEYS=['cls','lvl','eq','tree','treePts','asc','ascN','ascPts','load','sup','auras','tier','charms','mythic','buff','buffN','streak','streakT','ail','shield','shieldT','flaskLv','hp','mp','es','ifr','dead','mount','riding'];
- const SV={};for(const k of KEYS)SV[k]=P[k];const H0=ON.has('die');
+ const SV={};for(const k of KEYS)SV[k]=P[k];const PN=performance.now,DN=Date.now;let tq=PN.call(performance),td=DN();performance.now=()=>(tq+=.25);Date.now=()=>Math.round(td+=.25);const H0=ON.has('die');
  const med=v=>{v=v.slice().sort((x,y)=>x-y);return v[v.length>>1]||1;};
  try{Math.random=rnd;const L=Math.max(1,Z.alvl||1),nA=f>100?4:f>50?2:0;
   const mk=ACTS[Z.act].mobs.filter(k=>ENEMY[k]);const ref=mk.map(k=>spawnEnemy(Z,k,P.x+30,P.z+30,0,{})).filter(Boolean);
   out.mobHp=Math.round(med(ref.map(e=>e.max)));out.mobDmg=+med(ref.map(e=>e.dmg)).toFixed(1);const dummy=ref[0];Z.enemies.length=0;
   const ascs=nA?[null,...Object.keys(ASC)]:[null];
-  for(const cls of Object.keys(CLASSES))for(const asc of ascs){a=f*7919+13;const NP=newPlayer(cls,'Sim',0);for(const k of KEYS)if(k in NP)P[k]=NP[k];
+  for(const cls of Object.keys(CLASSES))for(const asc of ascs){a=f*7919+13;tq+=6e4;td+=6e4;/* her build öncesi 60 sn: zaman pencereli proc'lar her build'e eşit düşsün (yoksa ilk build şişer) */const NP=newPlayer(cls,'Sim',0);for(const k of KEYS)if(k in NP)P[k]=NP[k];
    P.cls=cls;P.lvl=L;P.asc=asc;P.ascN=asc?[0,1,2,3].slice(0,nA):[];P.eq={};
    for(const s of GSLOTS){const mk1=()=>{let it=null;for(let t=0;t<30;t++){it=makeGear(L,2,s);if(s!=='weapon'||it.cls===cls)break;}if(it){it.unid=false;}return it;};
     if(s==='ring'){P.eq.ring1=mk1();P.eq.ring2=mk1();}else P.eq[s]=mk1();}
-   calcStats();P.hp=ST.maxHp;P.es=ST.maxEs||0;
+   calcStats();P.hp=ST.maxHp;P.es=ST.maxEs||0;P.mp=ST.maxMp||0;if('rage' in P)P.rage=0;
    /* DPS */
    let best=0,bk='';for(const k of (CLASSES[cls].load||[]).filter(Boolean).slice(0,2)){const sk=skillInst(k);if(!sk)continue;Z.enemies.push(dummy);dummy.dead=false;dummy.max=dummy.hp=1e12;
     let d=0;for(let i=0;i<30;i++)d+=dealHit(dummy,sk,1,{noLuck:1})||0;Z.enemies.length=0;const tg=(SKILLS[k]&&SKILLS[k].tags)||[];const sp=tg.includes('attack')?(ST.aspd||1):(ST.cspd||1);const v=d/30*sp;if(v>best){best=v;bk=k;}}
@@ -74,7 +75,7 @@ SIMF=r"""(f=>{let a=f*7919+13;const R0=Math.random,rnd=()=>{a=a+0x6D2B79F5|0;let
    const rate=tk/(n*out.mobDmg)||1e-3;
    out.rows.push({cls,asc:asc||'-',sk:bk,dps:+best.toFixed(1),ehp:Math.round(pool/rate),hp:Math.round(ST.maxHp),es:Math.round(ST.maxEs||0),mit:+(1-rate).toFixed(2)});}
  }catch(x){out.hata=String(x&&x.stack||x).slice(0,300);}
- finally{Math.random=R0;UID=Math.max(U0,UID)+1;for(const k of KEYS)P[k]=SV[k];P.dead=false;calcStats();Z.enemies.length=0;for(const e of keep)Z.enemies.push(e);}
+ finally{Math.random=R0;performance.now=PN;Date.now=DN;UID=Math.max(U0,UID)+1;for(const k of KEYS)P[k]=SV[k];P.dead=false;calcStats();Z.enemies.length=0;for(const e of keep)Z.enemies.push(e);}
  return JSON.stringify(out);})"""
 
 async def sim():
