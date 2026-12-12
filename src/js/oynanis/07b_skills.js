@@ -14,6 +14,7 @@ const ARCH={
  line(s){const[fx,fz]=fwd(),len=s.p.len*Math.sqrt(s.area),w=s.p.w*Math.sqrt(s.area);
   after(firstSkillImpact07(s),()=>{if(!cue262.phase(s))sfx(s.sk===SKILLS[P.load[0]]?'swing':'slam');let n=0;
    for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,al=dx*fx+dz*fz,pe=Math.abs(dx*fz-dz*fx);if(al>-.5&&al<len+e.r&&pe<w/2+e.r)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:5,noLuck:n++>3,local272:true,cue262:true});}
+   if(s.key==='s_ezici')TEMAS272.land(s,P.x+fx*Math.min(len,1.7),P.z+fz*Math.min(len,1.7));
    for(let k=.8;k<len;k+=1.1){const x=P.x+fx*k,z=P.z+fz*k;impactDecal(TEX.crack,x,z,R(1.4,2),0xffffff,.8,10);elBurst(x,.2,z,s.sk.el,.5);breakAt(x,z,1);}});},
  circle(s){after(firstSkillImpact07(s),()=>circleAt(P.x,P.z,s,s.p.r*Math.sqrt(s.area),1,true));},
  proj(s){const p=s.p,n=s.proj,sp=p.spread||.17;const k=p.kind;const sounds=k.startsWith('arrow')?'arrow':k==='fireball'?'fire':k==='bolt'?'zap':k==='ice'?'ice':'swing';
@@ -32,7 +33,7 @@ const ARCH={
    else if(p.bell){sfx('bell');shake(.7);frostBurst(x,.5,z,2.5);ringFx(x,z,0x9fdcff,.5,r*1.6,.6);for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,x,z)<r*1.3)e.ail.frz+=1.2;}
    else if(p.cloud){sfx('fire');for(let i=0;i<qn(26);i++)PN.emit(x+R(-r,r)*.7,.3,z+R(-r,r)*.7,R(-.3,.3),R(.1,.5),R(-.3,.3),R(2,3.5),R(1,1.6),[.25,.35,.15],0,.3,1);}
    else if(p.blood){sfx('gib');decal(pick(TEX.blood),x,z,r*2.2,0xffffff,.9,5);blood(x,.3,z,20);}
-   else{if(!cue262.phase(s))sfx('slam');shake(.45);impactDecal(TEX.crack,x,z,r*1.6,0xffffff,.85,14);elBurst(x,.3,z,s.sk.el,1.4);ringFx(x,z,col,.4,r*1.2,.35);}
+   else{if(s.key==='z_cakma')TEMAS272.land(s,x,z);if(!cue262.phase(s))sfx('slam');shake(.45);impactDecal(TEX.crack,x,z,r*1.6,0xffffff,.85,14);elBurst(x,.3,z,s.sk.el,1.4);ringFx(x,z,col,.4,r*1.2,.35);}
    if(p.haz)hazard({x,z,r:r*.8,t:p.cloud?4:p.blood?4:3,s,mult:p.cloud||p.blood?1:.35,own:'p',kind:p.cloud?'cloud':p.blood?'blood':'fire'});
    if(p.after)tele({shape:'ring',x,z,r:r*1.8,r2:r*.9,delay:.7,own:'p',s,mult:.8,col,onRes:()=>{shake(.3);if(!cue262.phase(s,'wave'))sfx('slam');ringFx(x,z,col,r,r*1.9,.3);}});}});},
  wall(s,t){const p=s.p;const n=Math.round(p.n*Math.sqrt(s.area));const el=s.sk.el,kind=el==='fire'?'fire':'spike';const T2=(p.t||3)*s.dur;
