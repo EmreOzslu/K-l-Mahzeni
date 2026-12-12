@@ -48,7 +48,7 @@ function clone170(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)
  c.traverse(o=>{if(o.isMesh){o.userData.ol=1;o.userData.h76=1;}if(o.isSkinnedMesh){const sk=o.skeleton;o.bind(new THREE.Skeleton(sk.bones.map(b=>by[b.name]),sk.boneInverses),o.bindMatrix);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;}});return c;}
 function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.kg170||!E||!E.g)return;
  const s=clone170(E.g.scene);s.updateMatrixWorld(true);r.root.updateMatrixWorld(true);
- const keep=new Set();['weapon','shield'].forEach(k=>{if(r[k])r[k].traverse(o=>keep.add(o));});
+ const keep=new Set();['weapon','weaponL10','shield'].forEach(k=>{if(r[k])r[k].traverse(o=>keep.add(o));});
  /* prosedürel gövdenin boyu ve taban yüksekliği (silah/kalkan hariç) */
  let y0=1e9,y1=-1e9;const bb=new THREE.Box3();r.root.traverse(o=>{if(!o.isMesh||keep.has(o)||o.userData.sk17||!o.geometry)return;bb.setFromObject(o);if(bb.isEmpty())return;y0=Math.min(y0,bb.min.y);y1=Math.max(y1,bb.max.y);});
  const gb=new THREE.Box3().setFromObject(s),h=gb.max.y-gb.min.y,bw=r.body.getWorldPosition(new THREE.Vector3());
@@ -85,7 +85,7 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
  u170(r);}
 /* prosedürel gövdeyi gizle (sonradan eklenen pelerin/tabard/imza parçaları dahil); silah, kalkan, GLB ve efektler kalır; sk17 kaynakları (katman 31) zaten çizilmez */
 function rimm170(){const m=(typeof MODE!=='undefined'&&MODE!=='create'?1.1:1)*(typeof P!=='undefined'&&P&&P.ilah>0?1.2:1);if(m===KG170.rm)return;KG170.rm=m;for(const o of RIM170L)o.c.setHex(o.h).multiplyScalar(RIMK170*m);}
-function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1))x.visible=false;/* sk17 kaynağı da: DEC17 değişen parçayı (168 diz/dirsek kapağı) katman 0'a geri alıyordu → GLB dizinde beyaz top */if(x.children.length)hide170(x,K,r);}}
+function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield||x===r.weaponL10)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1))x.visible=false;/* sk17 kaynağı da: DEC17 değişen parçayı (168 diz/dirsek kapağı) katman 0'a geri alıyordu → GLB dizinde beyaz top */if(x.children.length)hide170(x,K,r);}}
 function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{},pt=K.parts;
  const display=MODE==='create';
  for(const n in EQ170)if(pt[n])pt[n].visible=display||!!E[EQ170[n]];
@@ -99,9 +99,9 @@ function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{},pt=K.parts;
  if(pt.kg_start_boots)pt.kg_start_boots.visible=!display&&!E.boots;
  if(pt.kg_shoes)pt.kg_shoes.visible=!display&&!E.boots;/* kg_start_boots yalnız baldır sargısı */
  for(const piece of K.kafes)piece.visible=display||!!pt.kg_armor?.visible;
- /* silahsız (karakter yaratma, ilk an): kılıç ve kalkan sonradan kuşanılır */
- const w=!!E.weapon;if(!w){if(r.weapon&&r.weapon.visible){r.weapon.visible=false;K.wh|=1;}if(r.shield&&r.shield.visible){r.shield.visible=false;K.wh|=2;}}
- else if(K.wh){if(K.wh&1&&r.weapon)r.weapon.visible=true;if(K.wh&2&&r.shield)r.shield.visible=true;K.wh=0;}}
+ /* Boş yuvada iki eli de gizle; yalnız burada gizlenen grupları geri aç. */
+ const w=!!E.weapon;if(!w){if(r.weapon&&r.weapon.visible){r.weapon.visible=false;K.wh|=1;}if(r.shield&&r.shield.visible){r.shield.visible=false;K.wh|=2;}if(r.weaponL10&&r.weaponL10.visible){r.weaponL10.visible=false;K.wh|=4;}}
+ else if(K.wh){if(K.wh&1&&r.weapon)r.weapon.visible=true;if(K.wh&2&&r.shield)r.shield.visible=true;if(K.wh&4&&r.weaponL10)r.weaponL10.visible=true;K.wh=0;}}
 function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb,q=T.q,v=T.v,v2=T.v2;
  hide170(r.root,K,r);eq170(r,K);
  // Get the procedural world pose once. World getters would revisit every bone's ancestors.
