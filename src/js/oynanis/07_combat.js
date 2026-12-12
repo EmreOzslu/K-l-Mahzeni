@@ -182,7 +182,7 @@ function ailTick(e,dt){const A=e.ail;
  if(A.stunned>0)A.stunned-=dt;A.stunB=Math.max(0,A.stunB-dt*.12);
  if(A.stunB>=1){A.stunned=e.boss?3:2;A.stunB=0;dmgNum(e.x,e.z,e.boss?'SERSEMLEDİ':'Sersemledi','stun',false,2);shake(.15);if(e.boss){shake(.5);hitstop(.12);}}
 }
-function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||{};if(e.shieldT>0){sparks(e.x,1,e.z,[[1,.9,.5]],4,2,.3,.08);return 0;}
+function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||{};if(e.shieldT>0){if(!surface265.blocked(e,s,o))sparks(e.x,1,e.z,[[1,.9,.5]],4,2,.3,.08);return 0;}
  mult=mult||1;const p={};let crit=chance(s.crit/100)||!!P.buff.olum;let more=1;const A=e.ail;
  if(A.shock>0)more*=1.2;if(A.curse>0)more*=1.25;if(A.vuln>0)more*=1.2*(1+ST.vsVuln/100);if(A.stunned>0)more*=1.3*(1+ST.vsStun/100);if(A.frozen>0)more*=1+ST.vsFrozen/100;if(A.ign>0)more*=1+ST.vsIgnited/100;
  let tot=0,top='phys',tv=0;for(const el of ELS){const v0=s.pk[el]*mult;if(!v0){p[el]=0;continue;}let v=v0*(1-clamp(e.res[el],-100,90)/100)*more;if(crit)v*=ST.critM;p[el]=v;tot+=v;if(v>tv){tv=v;top=el;}}
@@ -199,7 +199,8 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  if(P.buff.hirs&&chance(.25))dropGold(RI(1,4)*(1+Z.alvl*.3),e.x+R(-.5,.5),e.z+R(-.5,.5));
  const kd=o.kb||(s.atk?2.5:1.2);if(!e.boss&&o.fx!=null){const l=Math.hypot(e.x-o.fx,e.z-o.fz)||1;e.kb[0]+=(e.x-o.fx)/l*kd;e.kb[1]+=(e.z-o.fz)/l*kd;}
  if(top==='phys'||s.atk)blood(e.x,.9,e.z,crit?10:5);
- const voiced=cue262.hit(e,s,crit,o);
+ const metalVoice=surface265.armor(e,s,o,top);
+ const voiced=cue262.hit(e,s,crit,o,metalVoice)||metalVoice;
  if(crit){if(!voiced)sfx('crit');hitstop(.05);if(melee)shake(.12);}else if(!voiced)sfx(melee?'flesh':'hit');if(!voiced&&melee&&(e.max>60||e.res.phys>0))sfx('clang');
  if(e.hp>0&&s.key)mOnHit(e,s,tot,crit,melee);if(e.hp>0&&s.key&&!e.dead)uHit(e,s,tot,crit);
  if(e.hp<=0&&!e.dead){const dx=e.x-(o.fx!=null?o.fx:P.x),dz=e.z-(o.fz!=null?o.fz:P.z);killEnemy(e,s,{dx,dz,crit,over:-e.hp/e.max,el:top,force:(o.kb||2)/3,big:o.kb>=5&&chance(.5)});}return tot;}
@@ -254,8 +255,8 @@ function enemyHitPlayer(src,dmg,el,kind){if(NET.tg&&!(src&&src.net)){if(!NET.tg.
  if(src&&src.fireAdd&&el==='phys'){const f=dmg*src.fireAdd*(1-ST.res.fire/100);a+=f;}
  if(el==='phys'){const arm=ST.armor*(ST.asp.kemik&&P.es>=ST.maxEs-1&&ST.maxEs>0?1+ST.asp.kemik/100:1);const red=Math.min(.85,arm/(arm+7*a+30));a*=(1-red)*(1-ST.physRed);}
  else a*=1-ST.res[el]/100;
- a=Math.max(1,a);let left=a;if(P.shield>0){const ab=Math.min(P.shield,left);P.shield-=ab;left-=ab;sparks(P.x,1,P.z,[hexArr(P.shieldC||0xffffff)],4,2,.3,.08);}if(P.es>0){const ab=Math.min(P.es,left);P.es-=ab;left-=ab;}if(P.riding)dismount();if(ST.rage)P.mp=Math.min(ST.maxMp,P.mp+2);
- P.hp-=left;P.lastHit=0;if(src&&src.name)P.lastKiller=src.name;dmgNum(P.x,P.z,Math.round(a),'hurt');sfx('hurt');P.hurt=.6;shake(Math.min(.35,a/ST.maxHp*2.5));$('#lowhp').style.opacity=.9;
+ a=Math.max(1,a);let left=a,shieldVoice=false;if(P.shield>0){const ab=Math.min(P.shield,left);P.shield-=ab;left-=ab;const cue=ab>0?surface265.absorb(src,P.shield<=0):0;shieldVoice=!!(cue&1);if(!(cue&2))sparks(P.x,1,P.z,[hexArr(P.shieldC||0xffffff)],4,2,.3,.08);}if(P.es>0){const ab=Math.min(P.es,left);P.es-=ab;left-=ab;}if(P.riding)dismount();if(ST.rage)P.mp=Math.min(ST.maxMp,P.mp+2);
+ P.hp-=left;P.lastHit=0;if(src&&src.name)P.lastKiller=src.name;dmgNum(P.x,P.z,Math.round(a),'hurt');if(!shieldVoice||left>0)sfx('hurt');P.hurt=.6;shake(Math.min(.35,a/ST.maxHp*2.5));$('#lowhp').style.opacity=.9;
  if(src&&src.aff&&src.aff.includes('vamp'))src.hp=Math.min(src.max,src.hp+src.max*.08);
  if(el==='cold'&&!P.buff.buzB){P.ail.chill=2.2;if(a>ST.maxHp*.12&&chance(.4)){P.ail.frozen=.7;}charmTrigger('chill');}
  if(el==='fire'&&!P.buff.kor&&chance(.35)){P.ail.ign=3;P.ail.ignD=a*.12;charmTrigger('ign');}
@@ -369,7 +370,7 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  const fire=()=>{if(melee){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
  const dl=melee?Math.min(.17,P.actDur*.32):['proj','chain'].includes(sk.a)?Math.min(.1,P.actDur*.27):0;
  P.actContact07=dl+firstSkillImpact07(s);P.actContactStamp07=P.actStamp;
- cue262.begin(s,idx);
+ surface265.accept(s);cue262.begin(s,idx);
  if(dl>0)P.pend={t:dl,fn:fire};else fire();if(P.cls==='arbalet'&&(sk.tags.includes('projectile')||sk.a==='cone'))after(.05,()=>{if(!cue262.released(s))sfx('xb');});netUseSkill(key,t);
  if(idx===0&&s.combo!=null)mOnCombo(s,s.combo);comboCheck(sk,s,t);
  if(sk.gen&&!ST.bloodMagic)P.mp=Math.min(ST.maxMp,P.mp+sk.gen);

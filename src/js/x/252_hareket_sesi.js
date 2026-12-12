@@ -126,17 +126,17 @@ const cue262=(()=>{
    if(!play(q,phase,false))return false;
    q.phases|=bit;return true;
   },
-  hit(e,s,crit,o){
+  hit(e,s,crit,o,metalVoice){
    const q=casts.get(s);
    if(!o?.cue262||!q||!live(q)||!(+SET.impact>0)||e.pvp!=null)return false;
    if(q.impact)return true;
    if(!q.trace263){q.trace263=true;try{trace263(q.id,e,o);}catch(_){}}
-   q.impact=play(q,'hit',crit||!!e.boss||e.rar>=2||(e.res?.phys||0)>=18);
+   q.impact=metalVoice||play(q,'hit',crit||!!e.boss||e.rar>=2||(e.res?.phys||0)>=18);
    return q.impact;
   },
   tracked:s=>casts.has(s),
   released:s=>!!(casts.get(s)?.phases&1),
-  handled:(s,o)=>!!casts.get(s)?.impact&&(!o||!!o.cue262),
+  handled:(s,o)=>(!!casts.get(s)?.impact||surface265.hasVoice(s))&&(!o||!!o.cue262),
   voicing(p){const q=players.get(p);return !!q&&current(q)&&(q.ready||!!q.phases);},
   stage(p){const q=players.get(p);return q&&q.stamp===p.actStamp&&q.id.startsWith('rahibe-')?q.step:null;},
   recover(){
