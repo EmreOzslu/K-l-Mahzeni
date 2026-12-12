@@ -20,8 +20,11 @@ function eqLook(){const L=CLASSES[P.cls].look,E=P.eq,o={rig:'hum',col:L.col,skin
  if(E.armor){o.col=mixCol(L.col,mc(E.armor),.42);o.pads=mc(E.armor);o.padsBig=E.armor.rar>=2;}
  if(E.gloves)o.gloves=mc(E.gloves);if(E.boots)o.boots=mixCol(mc(E.boots),0x2a1a10,.35);if(E.belt)o.beltC=mixCol(mc(E.belt),0x3a2410,.5);if(E.amulet)o.amulet=RCOL[E.amulet.rar];if(E.armor&&E.armor.rar===5)o.cloak=0x0e4a40;return o;}
 function eqSig(){return P.cls+'|'+P.cloak+'|'+['helm','armor','gloves','boots','belt','amulet'].map(s=>P.eq[s]?s[0]+P.eq[s].rar:'').join('');}
-function buildPlayerRig(){if(P.rig){scene.remove(P.rig.root);disposeRig(P.rig);}
- P.rig=buildRig(eqLook());P.rig.eqSig=eqSig();
+function buildPlayerRig(){
+ // Ekipman değişirken yürüyüşün o anki açısını yeni modele aktar.
+ const heading=P.rig?.yaw?.rotation.y??P.face;
+ if(P.rig){scene.remove(P.rig.root);disposeRig(P.rig);}
+ P.rig=buildRig(eqLook());if(Number.isFinite(heading))P.rig.yaw.rotation.y=heading;P.rig.eqSig=eqSig();
  const ring=new THREE.Mesh(FXG.ring,fadeMat(CLASSES[P.cls].rc==='#ff6a2a'?0xff8a3c:0xffd0a0,.25));ring.rotation.x=-Math.PI/2;ring.position.y=.03;ring.scale.setScalar(.55);P.rig.root.add(ring);
  scene.add(P.rig.root);P.rig.wkey=null;calcStats();}
 

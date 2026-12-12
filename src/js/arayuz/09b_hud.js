@@ -41,10 +41,13 @@ function orbSet(id,f,prev){const o=$(id);if(!o)return;const v=clamp(f,0,1);const
  if(old!==undefined){if(v<old-.04){o.classList.remove('hit');void o.offsetWidth;o.classList.add('hit');}else if(v>old+.03){o.classList.remove('gain');void o.offsetWidth;o.classList.add('gain');}}}
 function fmtN(n){n=Math.max(0,Math.floor(n));return n>=10000?(n/1000).toFixed(n>=100000?0:1)+'k':''+n;}
 function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0')||{}).firstChild))refreshSkillBtns();
- orbSet('#oH',P.hp/ST.maxHp);setT('#hpT',fmtN(Math.ceil(P.hp)));setT('#mbH span',fmtN(Math.ceil(P.hp))+' '+T16('CAN','LIFE'));
- const low=P.hp<ST.maxHp*.3&&!P.dead;$('#oH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);
+ orbSet('#oH',P.hp/ST.maxHp);setT('#hpT',fmtN(Math.ceil(P.hp)));setT('#mbH span',fmtN(Math.ceil(P.hp)));setT('#mbH em',T16('CAN','LIFE'));
+ const low=P.hp<ST.maxHp*.3&&!P.dead;$('#oH').classList.toggle('low',low);$('#mbH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);
  setS('#esR','--e',ST.maxEs?(P.es/ST.maxEs).toFixed(3):'0');setS('#esR','display',ST.maxEs?'block':'none');
- const mf=ST.maxMp?P.mp/ST.maxMp:0;orbSet('#oM',mf);setT('#mpT',ST.bloodMagic?'Kan':fmtN(P.mp));setT('#mpL',(CLASSES[P.cls]?CLASSES[P.cls].res:'Mana').toLocaleUpperCase('tr'));setT('#mbM span',(ST.bloodMagic?'Kan':fmtN(P.mp))+' '+(CLASSES[P.cls]?CLASSES[P.cls].res:'Mana').toLocaleUpperCase('tr'));$('#oM').classList.toggle('heal',P.mot>0);
+ const mf=ST.maxMp?P.mp/ST.maxMp:0;orbSet('#oM',mf);const value=ST.bloodMagic?T16('Kan','Blood'):fmtN(P.mp);
+ const resource=ST.bloodMagic?T16('BÜYÜ','MAGIC'):(CLASSES[P.cls]?.res||'Mana').toLocaleUpperCase('tr');
+ setT('#mpT',value);setT('#mbM span',value);setT('#mpL',resource);setT('#mbM em',resource);
+ $('#oM').classList.toggle('heal',P.mot>0);
  if(CLASSES[P.cls]&&HC.orbCls!==P.cls){HC.orbCls=P.cls;$('#oM').style.setProperty('--rc',CLASSES[P.cls].rc);}
  if(P.streak>=5){setS('#streak','display','block');setT('#streakN','x'+P.streak);setS('#streakT','width',(P.streakT/3.2*100).toFixed(0)+'%');}else setS('#streak','display','none');
  $('#bMnt').classList.toggle('on',!!P.riding);setS('#bMnt','opacity',P.mount?'1':'.35');

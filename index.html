@@ -3227,20 +3227,6 @@ body.mob.port.tch68 #touch::before{bottom:calc(var(--sb,0px) + 70px)}
 #bCont.fr5c{border-color:var(--brs1,#B89B6A)!important;background:linear-gradient(90deg,rgba(168,145,106,.24),rgba(168,145,106,.07) 70%,rgba(23,20,18,.7))!important}
 #bCont.fr5c small{color:#6B9494!important}
 
-/* N03 · Çantada kahraman vitrini (src/js/x/108_vitrin.js). Şerit CSS steps() ile döner: yalnız transform. */
-.vt03{margin-top:10px;border:1px solid var(--line,#3D3731);border-radius:3px;background:radial-gradient(ellipse 60% 22% at 50% 88%,rgba(168,145,106,.20),rgba(168,145,106,0) 70%),linear-gradient(180deg,rgba(13,11,9,.35),rgba(23,20,18,.85));
- display:flex;flex-direction:column;align-items:center;padding:8px 8px 6px;position:relative}
-.vt03::before{content:"";position:absolute;left:50%;bottom:30px;width:46%;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(168,145,106,.55),transparent)}
-.vt03w{width:170px;height:240px;overflow:hidden;position:relative;cursor:default;touch-action:pan-y;opacity:0;transition:opacity .25s}
-.vt03.f0 .vt03w,.vt03.on .vt03w{opacity:1}
-.vt03.drag .vt03w{cursor:grabbing}
-.vt03w canvas{display:block;height:100%;will-change:transform}
-.vt03.on:not(.drag) .vt03w canvas{animation:none}
-@keyframes vt03{to{transform:translateX(-100%)}}
-.vt03n{font:600 10px/1.3 var(--fb76);letter-spacing:.16em;text-transform:uppercase;color:#6B9494;margin-top:4px;text-align:center}
-@media (max-height:520px){.vt03{margin-top:6px;padding:4px}.vt03w{width:112px;height:158px}.vt03::before{bottom:22px}}
-@media (prefers-reduced-motion:reduce){.vt03.on:not(.drag) .vt03w canvas{animation:none}}
-
 /* 123 · Küre ipucu tablosu */
 #ct14 .cr123{display:block}
 #ct14 .cr123 p{margin:0 0 4px}
@@ -4472,7 +4458,6 @@ html body.mob #panel .ph #pGold{font-size:9px!important}
 html body.mob #panel .clw.n26 .lb26{font-size:9.1px}
 html body.mob #panel[data-k02="set"] .li>span:first-child{font-size:9.1px}
 html body.mob #panel[data-k02="set"] .li>span:first-child small{font-size:9px}
-html body.mob .vt03n{font-size:9px}
 html body.mob #upd124{font-size:9.1px}
 html body.mob #upd124 .x124{font-size:9.8px}
 html body.mob:not(.mob) #dlg i::after{font-size:9px}
@@ -5000,12 +4985,10 @@ body.hud-mob #hud #hgm .hg-row{
  height:18px;line-height:18px;background:#100c0b;box-shadow:inset 0 0 0 1px #9378555e;
  border-radius:2px;
 }
-body.hud-mob #hud #hgm #mbM{height:15px;line-height:15px}
 body.hud-mob #hud #hgm .hg-row>span{
  font-size:12px;letter-spacing:.02em;text-shadow:0 1px 2px #050302,0 0 2px #050302;
  white-space:nowrap;
 }
-body.hud-mob #hud #hgm #mbM>span{color:#f7eafa;font-size:11px}
 body.hud-mob #hud #slots .hs{
  --hg-d:max(44px,calc(var(--t-D)*var(--k)));
  box-shadow:0 0 0 1px var(--rc,var(--hud-line)),0 0 0 2px #100d0c,inset 0 0 0 1px #0e0b09!important;
@@ -5029,18 +5012,6 @@ body.hud-mob #hud #sT{--dx:-1.73;--dy:1.76}
 
 /* Kuzgun • bezeme, metin ve dokunma yüzeylerinden bağımsız */
 :root{--raven190:url("assets/ui/kuzgun.webp")}
-html body.hud-mob #hud #hgm.hg-mbar{
- padding:5px 6px 4px!important;gap:2px;overflow:visible!important;
- background:linear-gradient(115deg,#463425,#100d0d 22%,#211a16 72%,#473424)!important;
- border-color:#b49060!important;box-shadow:0 0 0 2px #100e0d,inset 0 1px #e6c28d66,0 3px 6px #0009!important}
-html body.hud-mob #hud #hgm.hg-mbar::before{
- content:"";display:block!important;position:absolute;top:-16px;left:50%;margin:0;
- width:125%;height:22px;transform:translateX(-50%);pointer-events:none;
- background:var(--raven190) center/100% 52px no-repeat!important;border:none;box-shadow:none}
-html body.hud-mob #hud #hgm .hg-row>span{
- font:700 clamp(12px,1.55vw,14px)/17px var(--font180)!important;
- letter-spacing:.01em;font-variant-numeric:tabular-nums!important;color:#fff5df!important}
-html body.hud-mob #hud #hgm #mbM>span{line-height:15px!important}
 html body.hud-pc #hud #slots::after{
  content:"";display:block;position:absolute;inset:auto 0 0;height:18px;pointer-events:none;
  background:var(--raven190) center/245px 43px no-repeat!important;border:0}
@@ -5058,6 +5029,52 @@ html body #tp129#tp129,html body #xtip#xtip:is(.on) :is(b,span){
  font:600 13px/1.32 system-ui,sans-serif!important;letter-spacing:0!important;overflow-wrap:anywhere}
 html body #xtip#xtip.on{zoom:1!important;max-width:min(290px,52vw)!important;max-height:25dvh;overflow:auto;pointer-events:auto;cursor:pointer}
 html body #tp129#tp129{box-sizing:border-box;background:#171412fa;color:#ffe3ae;border-color:#ae8956}
+
+/* Cam hazneler. Sıvı seviyesi hem PC hem dokunmatikte aynı HUD değerini izler. */
+body #hud :is(#mbH,#oH,#hgbH){
+ --glint:#ffab89;--mid:#cc2631;--deep:#600d24;--base:#290614}
+body #hud :is(#mbM,#oM,#hgbM){
+ --glint:#9df6ff;--mid:#147baf;--deep:#233979;--base:#0b1434}
+html body.hud-mob{--cup:clamp(52px,13.5vmin,64px);--t-mbw:calc(2 * var(--cup) + 31px)}
+html body.hud-mob #hud #hgm.hg-mbar{
+ display:flex;flex-direction:row;justify-content:space-between;align-items:center;
+ width:var(--t-mbw);height:var(--cup);padding:0!important;gap:0;overflow:visible;
+ background:none!important;box-shadow:none!important;border:none!important;opacity:1!important}
+html body.hud-mob #hud #hgm.hg-mbar::before{
+ display:block;content:"";position:absolute;inset:0;margin:0;width:100%;height:100%;
+ background:var(--raven190) center/160% 94% no-repeat;transform:none;box-shadow:none}
+html body.hud-mob #hud #hgm .hg-row{
+ box-sizing:border-box;width:var(--cup);height:var(--cup);display:flex;flex-direction:column;
+ align-items:center;justify-content:center;isolation:isolate;gap:1px}
+html body.hud-mob #hud #hgm .hg-row,html body.hud-pc #hud .hg-orb{
+ border-radius:50%;border:2px solid transparent;
+ background:linear-gradient(#16171f,#08090d) padding-box,
+ conic-gradient(#fff0bd,#896035 14%,#e9c282 25%,#674629 38%,#c5a775 50%,#513420 62%,#caa363 76%,#796044 86%,#fff0bd) border-box;
+ box-shadow:0 0 0 1px #080707,0 0 0 3px #594433,0 0 0 4px #100d0bf2,0 3px 7px #000c}
+html body.hud-mob #hud #hgm .hg-row>i,html body.hud-pc #hud .hg-orb .hg-liq{
+ transform:translateY(calc((1 - var(--hg-lv,0)) * 100%));transition:transform .16s ease-out;
+ background:radial-gradient(ellipse at 50% 108%,var(--glint),transparent 43%),
+ radial-gradient(ellipse at 35% 15%,var(--mid),var(--deep) 64%,var(--base))!important;
+ box-shadow:inset 0 2px var(--glint),inset 0 5px 9px var(--mid)!important}
+html body.hud-mob #hud #hgm .hg-row::after,html body.hud-pc #hud .hg-orb::after{
+ content:"";position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse 32% 11% at 40% 11%,#fffb,transparent 90%),
+ radial-gradient(ellipse 19% 8% at 68% 87%,#fff5,transparent),
+ radial-gradient(circle,#07071180 16%,transparent 68%);
+ box-shadow:inset 0 0 0 1px #100b0a,inset 0 -2px 3px #ffffff57,inset 0 3px 6px #0009}
+html body.hud-mob #hud #hgm .hg-row>:is(span,em),html body.hud-pc #hud .hg-orb :is(b,em){
+ position:relative;z-index:4;color:#fffaeb!important;font-family:system-ui,sans-serif!important;
+ font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000,0 0 4px #000;letter-spacing:0}
+html body.hud-mob #hud #hgm .hg-row>span{font-size:calc(var(--cup)*.286)!important;line-height:1.1;font-weight:800}
+html body.hud-mob #hud #hgm .hg-row>em{font:700 calc(var(--cup)*.19)/1.1 system-ui,sans-serif}
+html body.hud-mob #hud #hgm #mbH.low,html body.hud-pc #hud #oH.low{
+ box-shadow:0 0 0 2px #41060b,0 0 0 4px #ff7257,0 0 11px #eb2519}
+html body.hud-pc #hud .hg-bar>i{background:linear-gradient(var(--glint),var(--mid) 38%,var(--deep))}
+html body.hud-pc #hud .hg-bar::after{
+ content:"";display:block;position:absolute;inset:0;
+ background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#130d0cbb calc(25% - 1px) 25%)}
+@media(prefers-reduced-motion:reduce){
+ html body.hud-mob #hud #hgm .hg-row>i,html body.hud-pc #hud .hg-orb .hg-liq{transition:none}}
 
 </style>
 </head>
@@ -5108,7 +5125,7 @@ window.addEventListener('unhandledrejection',function(e){if(window.__benign(e.re
   <div class="hg-orb ruh mp" id="oM"><div class="hg-liq"><i class="hg-wv"></i></div><b id="mpT"></b><em id="mpL">RUH</em></div>
   <div class="hg-bar ruh" id="hgbM"><i></i></div>
   <button class="sq hg-slot" id="bInv" aria-label="Çanta"><svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 13H4L5 8zm2 0h4V6a2 2 0 0 0-4 0z" fill="currentColor"/></svg><span class="k">I</span></button><button class="sq hg-slot" id="bSk" aria-label="Beceriler"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg><span class="k">K</span></button><button class="sq hg-slot" id="bPas" aria-label="Gelişim"><svg viewBox="0 0 24 24"><path d="M12 7v5M12 12l-6 4M12 12l6 4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="5" r="2.6" fill="currentColor"/><circle cx="6" cy="18" r="2.6" fill="currentColor"/><circle cx="18" cy="18" r="2.6" fill="currentColor"/></svg><span class="k">P</span></button></div>
- <div class="hg-mbar" id="hgm"><div class="hg-row can" id="mbH"><i></i><span></span></div><div class="hg-row ruh" id="mbM"><i></i><span></span></div></div>
+ <div class="hg-mbar" id="hgm"><div class="hg-row can" id="mbH"><i></i><span></span><em></em></div><div class="hg-row ruh" id="mbM"><i></i><span></span><em></em></div></div>
  <div id="xpb"><i id="xpF"></i></div>
  <div id="slots">
   <button class="hs b" id="s0"></button><button class="hs" id="s1"></button><button class="hs" id="s2"></button><button class="hs" id="s3"></button><button class="hs" id="s4"></button>
@@ -13051,10 +13068,13 @@ function orbSet(id,f,prev){const o=$(id);if(!o)return;const v=clamp(f,0,1);const
  if(old!==undefined){if(v<old-.04){o.classList.remove('hit');void o.offsetWidth;o.classList.add('hit');}else if(v>old+.03){o.classList.remove('gain');void o.offsetWidth;o.classList.add('gain');}}}
 function fmtN(n){n=Math.max(0,Math.floor(n));return n>=10000?(n/1000).toFixed(n>=100000?0:1)+'k':''+n;}
 function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0')||{}).firstChild))refreshSkillBtns();
- orbSet('#oH',P.hp/ST.maxHp);setT('#hpT',fmtN(Math.ceil(P.hp)));setT('#mbH span',fmtN(Math.ceil(P.hp))+' '+T16('CAN','LIFE'));
- const low=P.hp<ST.maxHp*.3&&!P.dead;$('#oH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);
+ orbSet('#oH',P.hp/ST.maxHp);setT('#hpT',fmtN(Math.ceil(P.hp)));setT('#mbH span',fmtN(Math.ceil(P.hp)));setT('#mbH em',T16('CAN','LIFE'));
+ const low=P.hp<ST.maxHp*.3&&!P.dead;$('#oH').classList.toggle('low',low);$('#mbH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);
  setS('#esR','--e',ST.maxEs?(P.es/ST.maxEs).toFixed(3):'0');setS('#esR','display',ST.maxEs?'block':'none');
- const mf=ST.maxMp?P.mp/ST.maxMp:0;orbSet('#oM',mf);setT('#mpT',ST.bloodMagic?'Kan':fmtN(P.mp));setT('#mpL',(CLASSES[P.cls]?CLASSES[P.cls].res:'Mana').toLocaleUpperCase('tr'));setT('#mbM span',(ST.bloodMagic?'Kan':fmtN(P.mp))+' '+(CLASSES[P.cls]?CLASSES[P.cls].res:'Mana').toLocaleUpperCase('tr'));$('#oM').classList.toggle('heal',P.mot>0);
+ const mf=ST.maxMp?P.mp/ST.maxMp:0;orbSet('#oM',mf);const value=ST.bloodMagic?T16('Kan','Blood'):fmtN(P.mp);
+ const resource=ST.bloodMagic?T16('BÜYÜ','MAGIC'):(CLASSES[P.cls]?.res||'Mana').toLocaleUpperCase('tr');
+ setT('#mpT',value);setT('#mbM span',value);setT('#mpL',resource);setT('#mbM em',resource);
+ $('#oM').classList.toggle('heal',P.mot>0);
  if(CLASSES[P.cls]&&HC.orbCls!==P.cls){HC.orbCls=P.cls;$('#oM').style.setProperty('--rc',CLASSES[P.cls].rc);}
  if(P.streak>=5){setS('#streak','display','block');setT('#streakN','x'+P.streak);setS('#streakT','width',(P.streakT/3.2*100).toFixed(0)+'%');}else setS('#streak','display','none');
  $('#bMnt').classList.toggle('on',!!P.riding);setS('#bMnt','opacity',P.mount?'1':'.35');
@@ -13173,8 +13193,11 @@ function eqLook(){const L=CLASSES[P.cls].look,E=P.eq,o={rig:'hum',col:L.col,skin
  if(E.armor){o.col=mixCol(L.col,mc(E.armor),.42);o.pads=mc(E.armor);o.padsBig=E.armor.rar>=2;}
  if(E.gloves)o.gloves=mc(E.gloves);if(E.boots)o.boots=mixCol(mc(E.boots),0x2a1a10,.35);if(E.belt)o.beltC=mixCol(mc(E.belt),0x3a2410,.5);if(E.amulet)o.amulet=RCOL[E.amulet.rar];if(E.armor&&E.armor.rar===5)o.cloak=0x0e4a40;return o;}
 function eqSig(){return P.cls+'|'+P.cloak+'|'+['helm','armor','gloves','boots','belt','amulet'].map(s=>P.eq[s]?s[0]+P.eq[s].rar:'').join('');}
-function buildPlayerRig(){if(P.rig){scene.remove(P.rig.root);disposeRig(P.rig);}
- P.rig=buildRig(eqLook());P.rig.eqSig=eqSig();
+function buildPlayerRig(){
+ // Ekipman değişirken yürüyüşün o anki açısını yeni modele aktar.
+ const heading=P.rig?.yaw?.rotation.y??P.face;
+ if(P.rig){scene.remove(P.rig.root);disposeRig(P.rig);}
+ P.rig=buildRig(eqLook());if(Number.isFinite(heading))P.rig.yaw.rotation.y=heading;P.rig.eqSig=eqSig();
  const ring=new THREE.Mesh(FXG.ring,fadeMat(CLASSES[P.cls].rc==='#ff6a2a'?0xff8a3c:0xffd0a0,.25));ring.rotation.x=-Math.PI/2;ring.position.y=.03;ring.scale.setScalar(.55);P.rig.root.add(ring);
  scene.add(P.rig.root);P.rig.wkey=null;calcStats();}
 
@@ -32330,67 +32353,6 @@ function setRows02(b){b.querySelectorAll('.clw:not([data-n26])').forEach(c=>{if(
  if(bt.length===1&&c.children.length===1&&![...c.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim())){const m=/^([^:]{2,40}):\s*(.{1,24})$/.exec(bt[0].textContent.trim());if(m){bt[0].textContent=m[2];c.insertBefore(document.createTextNode(m[1]),bt[0]);}}});
  if(typeof setNorm26==='function')setNorm26(b);}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);pn02();return r;};}
-
-/* N03 · Envanterin yanında karakterin 3B vitrini. V7-37: dönmez; tek kare, yüz kameraya, sabit poz.
-   Kalıcı maliyet 0 çizim çağrısı: oyuncunun gerçek rig'i N açıdan, ana render'dan HEMEN ÖNCE ana tuvalin sol alt
-   köşesine makasla (scissor) çizilir ve 2B şeride kopyalanır; aynı karede ana render tüm tuvali yeniden çizdiği için
-   ekranda iz kalmaz. Şerit CSS steps() ile döner (yalnız transform → kompozitör, JS yok).
-   Üretim kare başına 1 açı (N kare sürer), yalnız çanta açıkken ve donanım/rig değişince.
-   Işık seti ana sahneyle aynı (katman 30 geçici açılır) → shader yeniden derlenmez; gölge haritası yeniden çizilmez.
-   Poz üretim başında dondurulur (açılar arasında nefes/yürüyüş titremesi olmaz). SET.vitrin03===false → kapalı. */
-const VT03={el:null,cv:null,ctx:null,kr:null,i:0,n:0,fw:0,fh:0,cw:170,ch:240,rw:170,rh:240,objs:null,lights:null,snap:null,cam:null,box:null,ok:false,pend:false};
-/* Emre 2026-12-10: mobil tarayıcıda çanta açılınca oyuncu kayboluyordu (vitrin gerçek rig'i ayrı ışık setiyle çiziyor): mobilde kapalı */
-function vtOn03(){return SET.vitrin03!==false&&!document.body.classList.contains('mob')&&MODE==='play'&&PANEL==='inv'&&P&&P.rig&&P.rig.root&&typeof renderer!=='undefined';}
-function vtEl03(){if(VT03.el)return VT03.el;const d=document.createElement('div');d.className='vt03';
- d.innerHTML='<div class="vt03w"><canvas></canvas></div><span class="vt03n"></span>';VT03.cv=d.querySelector('canvas');VT03.ctx=VT03.cv.getContext('2d');
- /* sürükleyerek çevir: animasyonu durdur, kareyi işaretçiye bağla */
- let sx=0,s0=0,drag=false;const w=d.querySelector('.vt03w');
- w.addEventListener('pointerdown',e=>{if(!VT03.ok||VT03.n<2)return;drag=true;sx=e.clientX;s0=VT03.fr||0;d.classList.add('drag');try{w.setPointerCapture(e.pointerId);}catch(x){}});
- w.addEventListener('pointermove',e=>{if(!drag)return;const n=VT03.n,f=((Math.round(s0-(e.clientX-sx)/9)%n)+n)%n;VT03.fr=f;VT03.cv.style.transform=`translateX(${-f/n*100}%)`;});
- const up=()=>{if(!drag)return;drag=false;};w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
- w.addEventListener('dblclick',()=>{d.classList.remove('drag');VT03.cv.style.transform='';});
- return VT03.el=d;}
-function vtPlace03(){const tw=document.querySelector('#pBody .tipw');if(!tw)return;const d=vtEl03();if(d.parentElement!==tw)tw.appendChild(d);
- const n=d.querySelector('.vt03n');const C=CLASSES[P.cls];const t=(P.name||'')+(C?' · '+C.n:'');if(n.textContent!==t)n.textContent=t;}
-function vtStart03(){const r=P.rig,root=r.root,low=typeof LOW!=='undefined'&&LOW;
- VT03.n=1;/* V7-37: dönmez, tek kare önden (yüz kameraya); üretim 1 çizim + 1 kopya, çanta açılışında takılma yok */const pr=renderer.getPixelRatio(),q=Math.min(low?1:2,devicePixelRatio||1),sz0=renderer.getSize(new THREE.Vector2());
- const k=Math.min(q/pr,sz0.x*.9/VT03.cw,sz0.y*.9/VT03.ch);VT03.rw=Math.round(VT03.cw*k);VT03.rh=Math.round(VT03.ch*k);VT03.fw=Math.round(VT03.rw*pr);VT03.fh=Math.round(VT03.rh*pr);
- VT03.cv.width=VT03.fw*VT03.n;VT03.cv.height=VT03.fh;VT03.cv.style.width=(VT03.n*100)+'%';VT03.ctx.clearRect(0,0,VT03.cv.width,VT03.cv.height);
- const objs=[],snap=[],B=new THREE.Box3(),S=new THREE.Vector3();root.updateMatrixWorld(true);root.traverse(o=>{snap.push([o,o.position.clone(),o.quaternion.clone(),o.scale.clone(),o.visible]);if(!(o.isMesh||o.isSkinnedMesh)||!o.layers.test(camera.layers)||!o.geometry)return;
-  if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();B.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld).getSize(S);if(S.y<.05&&Math.max(S.x,S.z)>.3)return;/* yer halkası / gölge diski */objs.push(o);});
- const lights=[];scene.traverse(o=>{if(o.isLight)lights.push(o);});
- VT03.objs=objs;VT03.snap=snap;VT03.lights=lights;VT03.i=0;VT03.ok=false;VT03.el.classList.remove('on','drag');VT03.cv.style.transform='';
- /* çerçeve: dönüş 0'da sınır kutusu (genişlik için xz'nin en büyüğü) */
- const ry=root.rotation.y;root.rotation.y=0;root.updateMatrixWorld(true);const b=new THREE.Box3();for(const o of objs){if(o.geometry){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const bb=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);b.union(bb);}}
- root.rotation.y=ry;root.updateMatrixWorld(true);
- if(b.isEmpty())return;
- const c=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3()),wp=root.getWorldPosition(new THREE.Vector3());c.x=wp.x;c.z=wp.z;/* yatay merkez: kök (silah kutuyu kaydırmasın) */const hh=sz.y*.5*1.08,hw=Math.min(Math.max(sz.x,sz.z)*.5,sz.y*.36)*1.05;
- const cam=VT03.cam||(VT03.cam=new THREE.PerspectiveCamera(26,1,.05,60));cam.aspect=VT03.cw/VT03.ch;const t=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
- const d=Math.max(hh/t,hw/(t*cam.aspect))+Math.min(hw,sz.y*.2);cam.position.set(c.x,c.y+sz.y*.06,c.z+d);cam.lookAt(c.x,c.y,c.z);cam.near=Math.max(.05,d-hw*3);cam.far=d+hw*3;cam.updateProjectionMatrix();
- cam.layers.set(30);VT03.box=c;VT03.root=root;VT03.pend=true;}
-const VTV03=new THREE.Vector4(),VTS03=new THREE.Vector4(),VTC03=new THREE.Color();
-function vtShot03(){const r=P.rig,root=r.root,n=VT03.n,i=VT03.i;if(root!==VT03.root){VT03.pend=false;VT03.objs=VT03.snap=VT03.lights=null;return;}/* rig yeniden kuruldu: eskiyi çizme */
- const cur=VT03.snap.map(s=>[s[0].position.clone(),s[0].quaternion.clone(),s[0].scale.clone(),s[0].visible]);
- const ry=root.rotation.y,rp=root.position.clone();
- const bg=scene.background,au=renderer.shadowMap.autoUpdate,ex=renderer.toneMappingExposure,ca=renderer.getClearAlpha(),sc=renderer.getScissorTest();renderer.getClearColor(VTC03);renderer.getViewport(VTV03);renderer.getScissor(VTS03);
- try{for(const s of VT03.snap){s[0].position.copy(s[1]);s[0].quaternion.copy(s[2]);s[0].scale.copy(s[3]);s[0].visible=s[4];}
-  root.position.copy(rp);root.rotation.y=Math.PI/2+i/n*Math.PI*2;/* 0. kare önden */root.updateMatrixWorld(true);
-  for(const o of VT03.objs)o.layers.enable(30);for(const l of VT03.lights)l.layers.enable(30);
-  scene.background=null;renderer.shadowMap.autoUpdate=false;renderer.toneMappingExposure=ex*1.25;renderer.setClearColor(0x000000,0);
-  renderer.setRenderTarget(null);renderer.setViewport(0,0,VT03.rw,VT03.rh);renderer.setScissor(0,0,VT03.rw,VT03.rh);renderer.setScissorTest(true);
-  renderer.clear(true,true,false);renderer.render(scene,VT03.cam);
-  const C=renderer.domElement;VT03.ctx.drawImage(C,0,C.height-VT03.fh,VT03.fw,VT03.fh,i*VT03.fw,0,VT03.fw,VT03.fh);}
- finally{for(const o of VT03.objs)o.layers.disable(30);for(const l of VT03.lights)l.layers.disable(30);
-  scene.background=bg;renderer.shadowMap.autoUpdate=au;renderer.toneMappingExposure=ex;renderer.setClearColor(VTC03,ca);
-  renderer.setScissorTest(sc);renderer.setScissor(VTS03);renderer.setViewport(VTV03);
-  VT03.snap.forEach((s,k)=>{const c=cur[k];s[0].position.copy(c[0]);s[0].quaternion.copy(c[1]);s[0].scale.copy(c[2]);s[0].visible=c[3];});
-  root.rotation.y=ry;root.position.copy(rp);root.updateMatrixWorld(true);}
- if(i===0)VT03.el.classList.add('f0');
- VT03.i++;if(VT03.i>=n){VT03.pend=false;VT03.ok=true;VT03.objs=VT03.snap=VT03.lights=null;VT03.root=null;VT03.el.style.setProperty('--n03',n);VT03.el.classList.add('on');}}
-/* rig kimliği değişince (kuşanma → oyun döngüsünde yeniden kurulur) yeniden üret; kontrol yalnız çanta açıkken, tek eşitlik */
-function vtChk03(){if(P.rig.root!==VT03.kr){VT03.kr=P.rig.root;VT03.el.classList.remove('f0');vtStart03();}}
-{const _rn=render;render=function(){try{if(VT03.el&&VT03.el.isConnected&&vtOn03()){vtChk03();if(VT03.pend)vtShot03();}}catch(e){VT03.pend=false;}return _rn.apply(this,arguments);};}
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(vtOn03()){vtPlace03();vtChk03();}}catch(e){}return r;};}
 
 /* ===== x109 · N15 + V3-14 · Okunurluk 2. tur: küçük yazı netliği, 3 renk körü paleti, sade hasar sayısı =====
    1) N15 "Okunaklı küçük yazı" (SET.ok109, varsayılan açık): etkin boyu ~9 px ve altında kalan metin kümeleri
