@@ -91,6 +91,15 @@
       "paths": [
         "src/js/x/170_sovalye.js"
       ]
+    },
+    "KM24-FONT-PRELOAD": {
+      "agent": "gpt-6.3-astra",
+      "id": "km24-font-preload",
+      "branch": "dot/km24-font-preload",
+      "base": "b82ff2b22f84e46affcb60502ae0f21332fcb221",
+      "paths": [
+        "src/template.html"
+      ]
     }
   }
 }
