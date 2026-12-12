@@ -8,8 +8,6 @@ const SNDPRI10=/^(el_)?(hit|crit|swing|slam|ui|uiOk|punch|whM|whS|swoosh|kick|ev
 loadSamples=function(){if(!AU.ctx)return;if(!SND10.t0){SND10.t0=performance.now();const hi=[],lo=[];for(const k in SMPB64){if(SMP[k])continue;SMP[k]=[];(SNDPRI10.test(k)?hi:lo).push(k);}SND10.q=hi.concat(lo);}
  const pump=()=>{if(!SND10.q.length){SND10.done=performance.now()-SND10.t0;return;}const batch=SND10.q.splice(0,6);Promise.all(batch.map(k=>Promise.all((SMPB64[k]||[]).map(s=>sndDecode10(k,s))))).then(()=>setTimeout(pump,MODE==='play'?90:20));};
  if(!SND10.busy){SND10.busy=1;pump();}};
-/* müzik akışı: dosya yolu varsa doğrudan akıt */
-if(typeof mel6==='function'){const _m6=mel6;mel6=function(b64){if(typeof b64==='string'&&b64.charCodeAt(0)===64){const el=new Audio(b64.slice(1));el.loop=true;el.preload='auto';el.crossOrigin='anonymous';return el;}return _m6.apply(this,arguments);};}
 /* --- dinamik ışık: sıfır tahsis (havuzlu renk, yerinde silme, sıralamasız en parlak 2) --- */
 const DLP10=[];
 addLight=function(x,y,z,c,i,t){let d=DLP10.pop();if(!d)d={c:new THREE.Color()};d.x=x;d.y=y;d.z=z;d.c.set(c);d.i=i;d.t=t;d.max=t;DL.push(d);if(DL.length>24){const o=DL.shift();DLP10.push(o);}};

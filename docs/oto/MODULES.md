@@ -118,7 +118,7 @@
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
 | `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
 | `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 23 |
-| `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 13 |
+| `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
 | `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 25 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |
 | `79_input.js` | KONTROL SAĞLAMLAŞTIRMA: takılı kalan tuş/joystick/beceri yok | 4 |
@@ -129,10 +129,10 @@
 | `86_net10.js` | ALFA 1.0 · Faz 1b: Uzak oyuncu görünümü, arena akışı, ağ dayanıklılığı | 6 |
 | `87_portrait.js` | 87 · Telefon ve tablet yatay oynanır. Dikeyde yalnız döndürme bildirimi. | 6 |
 | `88_look.js` | ALFA 1.0 · Faz 3: Karakter estetiği — oranlar, sınıf siluetleri, kenar ışığı, duruş; düşman doğuşu | 5 |
-| `89_perf10.js` | ALFA 1.0 · Faz 4: Performans — kademeli ses, harici varlık, sıfır tahsisli ışık, devasa kat dalga yedeği, ısınma koruması | 8 |
+| `89_perf10.js` | ALFA 1.0 · Faz 4: Performans — kademeli ses, harici varlık, sıfır tahsisli ışık, devasa kat dalga yedeği, ısınma koruması | 7 |
 | `90_flow10.js` | ALFA 1.0 · Faz 5: Akıcılık, adil ölüm, boss, ses miksajı, geçiş kemerleri | 4 |
 | `91_rig10.js` | ALFA 1.0.6 · İnsansı iskelet: diz/dirsek eklemleri, yırtmaçlı çok panelli cübbe + bacak itme çözücüsü, | 14 |
-| `92_fix10.js` | 1.0.6+ · Düzeltmeler: panel açıkken mobil düğme kilidi (pırpır), Safari/iOS müzik kilidi ve kesinti sonrası ses | 2 |
+| `92_fix10.js` | 1.0.6+ · Düzeltmeler: panel açıkken mobil düğme kilidi (pırpır), Safari/iOS müzik kilidi ve kesinti sonrası ses | 1 |
 | `93_anim10.js` | 1.0.6+ · Animasyon: kırbaç zinciri (kalça → göğüs → kol → dirsek faz kayması) ve sınıfa özel takla | 3 |
 | `94_grip10.js` | 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı | 6 |
 | `95_col10.js` | 1.0.6+ · Çarpışma: katı dekor daireleri (kapı/koridor ağzında asla), oyuncu–düşman yumuşak ayırma, duvar arkasına vuruş yok | 6 |
@@ -198,7 +198,7 @@
 | `99zzzzz_nav14.js` | K3 · Kalede yön bulma + NPC başlıkları | 4 |
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |
 | `99zzzzzz_dov16.js` | Paket 1 · Dövüş, düşman ve zindan oynanışı (dov16) | 14 |
-| `99zzzzzz_fix16.js` | R1 · Hata avı (Y1 Y2 Y3 Y4 Y6 Y9 F19) | 17 |
+| `99zzzzzz_fix16.js` | R1 · Hata avı (Y1 Y2 Y3 Y4 Y6 Y9 F19) | 15 |
 | `99zzzzzz_on.js` | ON · Alfa 1.4 · Öncelikli olay sistemi (sarmalama zincirinin yerini alır) | 4 |
 | `99zzzzzz_r2.js` | R2 · Dövüş hissi | 13 |
 | `99zzzzzz_r3.js` | R3 · Arayüz cilası | 18 |

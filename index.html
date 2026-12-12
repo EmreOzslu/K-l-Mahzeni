@@ -5027,6 +5027,38 @@ body.hud-mob #hud #sT{--dx:-1.73;--dy:1.76}
  body.hud-pc #hud .hg-orb.low::before,body.hud-pc #hud .hg-orb.hit{animation:none}
 }
 
+/* Kuzgun • bezeme, metin ve dokunma yüzeylerinden bağımsız */
+:root{--raven190:url("assets/ui/kuzgun.webp")}
+html body.hud-mob #hud #hgm.hg-mbar{
+ padding:5px 6px 4px!important;gap:2px;overflow:visible!important;
+ background:linear-gradient(115deg,#463425,#100d0d 22%,#211a16 72%,#473424)!important;
+ border-color:#b49060!important;box-shadow:0 0 0 2px #100e0d,inset 0 1px #e6c28d66,0 3px 6px #0009!important}
+html body.hud-mob #hud #hgm.hg-mbar::before{
+ content:"";display:block!important;position:absolute;top:-16px;left:50%;margin:0;
+ width:125%;height:22px;transform:translateX(-50%);pointer-events:none;
+ background:var(--raven190) center/100% 52px no-repeat!important;border:none;box-shadow:none}
+html body.hud-mob #hud #hgm .hg-row>span{
+ font:700 clamp(12px,1.55vw,14px)/17px var(--font180)!important;
+ letter-spacing:.01em;font-variant-numeric:tabular-nums!important;color:#fff5df!important}
+html body.hud-mob #hud #hgm #mbM>span{line-height:15px!important}
+html body.hud-pc #hud #slots::after{
+ content:"";display:block;position:absolute;inset:auto 0 0;height:18px;pointer-events:none;
+ background:var(--raven190) center/245px 43px no-repeat!important;border:0}
+html body #panel.panel>.ph{
+ background:var(--raven190) center bottom -17px/ min(40%,320px) 52px no-repeat,
+ radial-gradient(ellipse at 50% 110%,#57332388,transparent 58%),
+ linear-gradient(110deg,#32251c,#161416 42%,#211b16)!important;
+ box-shadow:inset 0 1px #e6c28d38,inset 0 -1px #100c09}
+html body #panel.panel #pTabs{min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+html body #panel.panel #pTabs>*{flex-shrink:0}
+html body.mob #panel.panel #pClose{min-width:calc(44px / var(--pz,1));min-height:calc(44px / var(--pz,1));flex-shrink:0}
+html body.mob #panel.panel #pBody :is(.tip p,.cmpStats,.btn){font-size:max(12px,calc(12px / var(--pz,1)))}
+html body.pnlo10 :is(#xtip,#lootlog,#padhint,#reh96,#tut25,#gate27,.achT,.ach5){visibility:hidden!important;pointer-events:none!important}
+html body #tp129#tp129,html body #xtip#xtip:is(.on) :is(b,span){
+ font:600 13px/1.32 system-ui,sans-serif!important;letter-spacing:0!important;overflow-wrap:anywhere}
+html body #xtip#xtip.on{zoom:1!important;max-width:min(290px,52vw)!important;max-height:25dvh;overflow:auto;pointer-events:auto;cursor:pointer}
+html body #tp129#tp129{box-sizing:border-box;background:#171412fa;color:#ffe3ae;border-color:#ae8956}
+
 </style>
 </head>
 <body>
@@ -14084,8 +14116,8 @@ XTICK.push(dt=>{const now=performance.now();while(DPS.w.length&&now-DPS.w[0][0]>
 PERSIST.push('path','rst','rsock','notes','ngp','merc','mercLv','seas','shards','mparts','gems','tips','bk','heartDone','riftT');
 function X1(){X0();P.rst=P.rst||{};P.rsock=P.rsock||[];P.notes=P.notes||{};P.seas=P.seas||{id:'',pts:0,cl:{}};P.gems=P.gems||{};P.tips=P.tips||{};P.bk=P.bk||{};P.mparts=P.mparts||0;P.shards=P.shards||0;}
 /* ---------- ilk karşılaşma ipuçları ---------- */
-function tip(k,t){X1();if(P.tips[k])return;P.tips[k]=1;let el=$('#xtip');if(!el){el=document.createElement('div');el.id='xtip';document.body.appendChild(el);el.onclick=()=>el.classList.remove('on');}
- el.innerHTML=`<b>☼ İpucu</b><span>${t}</span>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),7000);save();}
+function tip(k,t){if(PANEL||document.body.classList.contains("pnlo10"))return;X1();if(P.tips[k])return;P.tips[k]=1;let el=$('#xtip');if(!el){el=document.createElement('div');el.id='xtip';document.body.appendChild(el);el.onclick=()=>el.classList.remove('on');}
+ el.innerHTML=`<b>☼ İpucu</b><span>${t}</span>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),4500);save();}
 XTICK.push(dt=>{X1();if(P.lvl>=8)tip('rune','İlk rünün açıldı! <b>Beceriler</b> panelinin altından bir varyant seç.');if(P.lvl>=30&&!P.path)tip('path','30. seviye: <b>Yol Seçimi</b> açıldı — Kodeks (C) → Yol.');if(kuyuOpen())tip('kuyu','<b>Kül Kuyusu</b> açıldı: kasabadaki kırmızı kristal.');if(P.lvl>=5)tip('pet','Ruh Yoldaşın yanında! Gardıroptan kapatılabilir.');if(Z===TOWN&&P.lvl>=3)tip('town','Kasabada yeni istasyonlar var: Kale Ustası, Görev Panosu, Gardırop, Şans Çarkı, Efsun Masası, Taverna, Rün Sunağı.');});
 
 /* ===================== 1) KODEKS ===================== */
@@ -18107,16 +18139,46 @@ function sgNear6(e){const o=SG6.out;let n=0;const cx=Math.floor(e.x)>>1,cz=Math.
 /* ---- 3) HUD: mobilde saniyede 30 kez (kare başına iş yarıya) ---- */
 {let hc=0;const _h=hud;hud=function(){if(document.body.classList.contains('mob')&&(++hc&1)&&!P.dead)return;return _h.apply(this,arguments);};}
 /* ---- 4) Müzik akış olarak: 2 parçanın ~170 MB'lık çözülmüş hâli yerine sıkıştırılmış akış ---- */
-function mel6(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const el=new Audio(URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})));el.loop=true;el.preload='auto';el.crossOrigin='anonymous';return el;}
+// Müzik de efektler gibi aynı Web Audio grafiğinde. Durunca büyük PCM tamponunu bırak.
+function mel6(path){
+ const c=AU.ctx,output=c.createGain();
+ let source=null,offset=0,start=0,rate=1,pending=null,wanted=false,retry=0;
+ function position(){return source?(offset+(c.currentTime-start)*rate)%source.buffer.duration:offset;}
+ function stop(){if(source){offset=position();source.stop();source.disconnect();source=null;}}
+ return {
+  output,get paused(){return !wanted;},
+  set playbackRate(v){offset=position();start=c.currentTime;rate=v;if(source)source.playbackRate.value=v;},
+  set currentTime(v){offset=v;start=c.currentTime;if(source){const buffer=source.buffer;stop();offset=v;begin(buffer);}},
+  pause(){wanted=false;stop();},
+  async play(){
+   if(Date.now()<retry)return;
+   wanted=true;
+   if(source||pending)return pending;
+   pending=fetch(path.startsWith('@')?path.slice(1):'data:audio/mpeg;base64,'+path)
+    .then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer();})
+    .then(data=>wanted?c.decodeAudioData(data):null)
+    .then(buffer=>{if(wanted&&buffer)begin(buffer);else wanted=false;})
+    .catch(e=>{wanted=false;retry=Date.now()+10000;throw e;})
+    .finally(()=>{pending=null;});
+   return pending;
+  }
+ };
+ function begin(buffer){
+  source=c.createBufferSource();source.buffer=buffer;source.loop=true;
+  source.playbackRate.value=rate;source.connect(output);start=c.currentTime;
+  source.start(0,offset%buffer.duration);
+ }
+}
+
 const MU6={d:null,dn:null,b:null,bn:null,bg:null,bOn:false,pT:0};
 dmusLoad=function(){};bmusLoad=function(){};
 dmusSync=function(){if(!AU.ctx)return;const c=AU.ctx,want=dmusWant();
- if(want&&!MU6.d){try{MU6.d=mel6(DMUS64);MU6.dn=c.createMediaElementSource(MU6.d);DMG=c.createGain();DMG.gain.value=0;DMF=c.createBiquadFilter();DMF.type='lowpass';DMF.frequency.value=18000;MU6.dn.connect(DMF);DMF.connect(DMG);DMG.connect(AU.m);}catch(e){return;}}
+ if(want&&!MU6.d){try{MU6.d=mel6(DMUS64);MU6.dn=MU6.d.output;DMG=c.createGain();DMG.gain.value=0;DMF=c.createBiquadFilter();DMF.type='lowpass';DMF.frequency.value=18000;MU6.dn.connect(DMF);DMF.connect(DMG);DMG.connect(AU.m);}catch(e){return;}}
  if(!MU6.d)return;const on=want&&!MU6.bOn;if(on){clearTimeout(MU6.pT);MU6.pT=0;if(MU6.d.paused)MU6.d.play().catch(()=>{});}
  DMG.gain.setTargetAtTime(on?.4:0,c.currentTime,on?.8:.5);if(!on&&!MU6.d.paused&&!MU6.pT)MU6.pT=setTimeout(()=>{MU6.pT=0;if(!(dmusWant()&&!MU6.bOn))MU6.d.pause();},2500);
  if(typeof BGMG!=='undefined'&&BGMG)BGMG.gain.setTargetAtTime(want?0:(SET.sound?.3:0),c.currentTime,.6);};
 setInterval(()=>{try{if(!AU.ctx)return;const c=AU.ctx,on=bossFightOn();
- if(on&&!MU6.bOn){if(!MU6.b){MU6.b=mel6(BMUS64);MU6.bn=c.createMediaElementSource(MU6.b);MU6.bg=c.createGain();MU6.bg.gain.value=0;MU6.bn.connect(MU6.bg);MU6.bg.connect(AU.m);}
+ if(on&&!MU6.bOn){if(!MU6.b){MU6.b=mel6(BMUS64);MU6.bn=MU6.b.output;MU6.bg=c.createGain();MU6.bg.gain.value=0;MU6.bn.connect(MU6.bg);MU6.bg.connect(AU.m);}
   MU6.bOn=true;BMON=true;MU6.b.currentTime=0;MU6.b.play().catch(()=>{});MU6.bg.gain.setTargetAtTime(.5,c.currentTime,.5);dmusSync();}
  else if(!on&&MU6.bOn){MU6.bOn=false;BMON=false;MU6.bg.gain.setTargetAtTime(0,c.currentTime,1.2);setTimeout(()=>{if(!MU6.bOn)MU6.b.pause();},5000);dmusSync();}}catch(e){}},400);
 /* ---- 5) PWA: GitHub Pages'te çevrimdışı önbellek + ana ekrana ekle (her açılışta önce ağ, yoksa önbellek) ---- */
@@ -18812,8 +18874,6 @@ const SNDPRI10=/^(el_)?(hit|crit|swing|slam|ui|uiOk|punch|whM|whS|swoosh|kick|ev
 loadSamples=function(){if(!AU.ctx)return;if(!SND10.t0){SND10.t0=performance.now();const hi=[],lo=[];for(const k in SMPB64){if(SMP[k])continue;SMP[k]=[];(SNDPRI10.test(k)?hi:lo).push(k);}SND10.q=hi.concat(lo);}
  const pump=()=>{if(!SND10.q.length){SND10.done=performance.now()-SND10.t0;return;}const batch=SND10.q.splice(0,6);Promise.all(batch.map(k=>Promise.all((SMPB64[k]||[]).map(s=>sndDecode10(k,s))))).then(()=>setTimeout(pump,MODE==='play'?90:20));};
  if(!SND10.busy){SND10.busy=1;pump();}};
-/* müzik akışı: dosya yolu varsa doğrudan akıt */
-if(typeof mel6==='function'){const _m6=mel6;mel6=function(b64){if(typeof b64==='string'&&b64.charCodeAt(0)===64){const el=new Audio(b64.slice(1));el.loop=true;el.preload='auto';el.crossOrigin='anonymous';return el;}return _m6.apply(this,arguments);};}
 /* --- dinamik ışık: sıfır tahsis (havuzlu renk, yerinde silme, sıralamasız en parlak 2) --- */
 const DLP10=[];
 addLight=function(x,y,z,c,i,t){let d=DLP10.pop();if(!d)d={c:new THREE.Color()};d.x=x;d.y=y;d.z=z;d.c.set(c);d.i=i;d.t=t;d.max=t;DL.push(d);if(DL.length>24){const o=DL.shift();DLP10.push(o);}};
@@ -18993,19 +19053,6 @@ function clothStep10(r,dt,a){const far=typeof P!=='undefined'&&P&&r!==P.rig&&r.r
 function pnlSync10(){const p=$('#panel'),s=$('#slotO');const o=!!(p&&!p.classList.contains('hide'))||!!(s&&!s.classList.contains('hide'));if(document.body.classList.contains('pnlo10')!==o)document.body.classList.toggle('pnlo10',o);}
 try{const mo=new MutationObserver(pnlSync10);for(const id of['#panel','#slotO']){const el=$(id);if(el)mo.observe(el,{attributes:true,attributeFilter:['class']});}pnlSync10();}catch(e){}
 
-/* --- iOS Safari: <audio> öğesi yalnız dokunuş içinde play() çağrılırsa açılır. Müzik setInterval'dan başlatıldığı için
-       reddediliyordu (hata sessizce yutuluyordu). İlk dokunuşta iki müzik öğesini de sessiz kazançla bir kez çalıp kilidini aç. --- */
-const MUL10={d:false,b:false};
-function musUnlock10(){const c=AU.ctx;if(!c)return;
- if(c.state!=='running'){try{const p=c.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
- if(!SET.sound)return;
- try{if(!MU6.d&&typeof DMUS64!=='undefined'){MU6.d=mel6(DMUS64);MU6.dn=c.createMediaElementSource(MU6.d);DMG=c.createGain();DMG.gain.value=0;DMF=c.createBiquadFilter();DMF.type='lowpass';DMF.frequency.value=18000;MU6.dn.connect(DMF);DMF.connect(DMG);DMG.connect(AU.m);}}catch(e){}
- try{if(!MU6.b&&typeof BMUS64!=='undefined'){MU6.b=mel6(BMUS64);MU6.bn=c.createMediaElementSource(MU6.b);MU6.bg=c.createGain();MU6.bg.gain.value=0;MU6.bn.connect(MU6.bg);MU6.bg.connect(AU.m);}}catch(e){}
- const tryEl=(el,k,keep)=>{if(!el||MUL10[k])return;if(!el.paused){MUL10[k]=true;return;}try{const p=el.play();if(p&&p.then)p.then(()=>{MUL10[k]=true;if(!keep())el.pause();}).catch(()=>{});}catch(e){}};
- tryEl(MU6.d,'d',()=>typeof dmusWant==='function'&&dmusWant()&&!MU6.bOn);
- tryEl(MU6.b,'b',()=>MU6.bOn);}
-{const h=()=>{try{musUnlock10();}catch(e){}if(MUL10.d&&MUL10.b&&AU.ctx&&AU.ctx.state==='running')for(const t of['pointerup','touchend','click','keydown']){removeEventListener(t,h,true);removeEventListener(t,h,false);}};
- for(const t of['pointerup','touchend','click','keydown']){addEventListener(t,h,true);addEventListener(t,h,false);}}
 /* --- iOS arama/kilit/uygulama değişimi sonrası AudioContext 'interrupted' kalır ('suspended' değil): dönüşte ve ilk dokunuşta yeniden başlat --- */
 document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&AU.ctx&&AU.ctx.state!=='running'&&SET.sound){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});setTimeout(()=>{try{dmusSync();}catch(e){}},300);}}catch(e){}});
 
@@ -21487,7 +21534,7 @@ if(typeof netRevived==='function'){const _nr=netRevived;netRevived=function(){co
 /* açık dünya müziği: mahzen müziği susar, bozkır teması çalar (müzik kanalından, ses ayarına uyar) */
 {const _dw=dmusWant;dmusWant=function(){return _dw.apply(this,arguments)&&!(Z&&Z.world);};}
 setInterval(()=>{try{const c=AU.ctx;if(!c)return;const want=MODE==='play'&&Z&&Z.world&&SET.sound&&!(typeof BMON!=='undefined'&&BMON);
- if(want&&!SN12.mus){const el=new Audio(SN12.b+'battle_theme_a.mp3');el.loop=true;el.preload='auto';el.crossOrigin='anonymous';const n=c.createMediaElementSource(el);SN12.mg=c.createGain();SN12.mg.gain.value=0;n.connect(SN12.mg);
+ if(want&&!SN12.mus){const el=mel6('@'+SN12.b+'battle_theme_a.mp3'),n=el.output;SN12.mg=c.createGain();SN12.mg.gain.value=0;n.connect(SN12.mg);
   SN12.mg.connect(AU.mus10||AU.m);SN12.mus=el;try{dmusSync();}catch(e){}}
  if(!SN12.mus)return;if(want){if(SN12.mus.paused)SN12.mus.play().catch(()=>{});SN12.mg.gain.setTargetAtTime(.42,c.currentTime,1.2);clearTimeout(SN12.pt);SN12.pt=0;}
  else{SN12.mg.gain.setTargetAtTime(0,c.currentTime,.6);if(!SN12.mus.paused&&!SN12.pt)SN12.pt=setTimeout(()=>{SN12.pt=0;if(!(Z&&Z.world))SN12.mus.pause();},2500);}
@@ -22061,10 +22108,6 @@ setInterval(()=>{try{if(typeof PAD==='undefined'||!PAD.on)return;if(document.has
  padFocus16();const now=performance.now();if(!PADF16.lost)PADF16.lost=now;
  if(now-PADF16.lost>3000&&!PADF16.hint&&MODE==='play'){PADF16.hint=1;msg(T16('Kumanda yanıt vermiyorsa ekrana bir kez dokun (Safari odağı kaybetti)','If the controller stops responding, tap the screen once (Safari lost focus)'));}}catch(e){}},1000);
 function T16(tr,en){try{return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}catch(e){return tr;}}
-/* Y6/Y9 · Safari: müzik "medya" sayılıyor (Şimdi Çalıyor, medya tuşları müziği durduruyor), tam ekrandan gereksiz çıkış.
-   Medya tuşları/kilit ekranı oyunu kontrol etmesin: oynat/duraklat/atla işleyicileri boş; AudioContext kesintisini (iOS 'interrupted') ilk girdide toparla. */
-if('mediaSession' in navigator){try{const ms=navigator.mediaSession;try{ms.metadata=new MediaMetadata({title:'Kül Mahzeni',artist:'',album:''});}catch(e){}
- for(const a of['play','pause','stop','seekbackward','seekforward','seekto','previoustrack','nexttrack'])try{ms.setActionHandler(a,()=>{});}catch(e){}}catch(e){}}
 function auWake16(){try{if(typeof AU!=='undefined'&&AU.ctx&&AU.ctx.state!=='running'&&!document.hidden){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
 addEventListener('pointerdown',auWake16,true);addEventListener('keydown',auWake16,true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(auWake16,200);});
 /* tam ekran: oyun sırasında istemeden çıkılırsa küçük "⛶ Tam ekran" düğmesi; iPhone Safari'de tam ekran API yok → bir kez "Ana Ekrana Ekle" ipucu */
@@ -22138,12 +22181,8 @@ const HD16={n:0};
 function cl16(o,k,m){const v=o[k];if(v!==v){o[k]=0;HD16.n++;return;}if(v>m){o[k]=m;HD16.n++;}else if(v<-m){o[k]=-m;HD16.n++;}}
 {const _ar=animRig;animRig=function(r,dt,s){const ret=_ar.apply(this,arguments);try{if(r&&r.hero10&&r.head){const h=r.head.rotation;cl16(h,'x',.8);cl16(h,'y',.7);cl16(h,'z',.15);
   if(r.body){cl16(r.body.rotation,'z',.2);cl16(r.body.rotation,'x',1.5);}if(r.chest){cl16(r.chest.rotation,'z',.45);}}}catch(e){}return ret;};}
-/* Y9 · iPad: müzik <audio> (sessiz tuşunu yok sayar) efektler Web Audio (sessiz tuşuna uyar) → biri duyulup öbürü duyulmuyordu.
-   Safari 16.4+ Audio Session: tek oturum 'playback' → ikisi birlikte duyulur. Müzik öğeleri AirPlay/uzak oynatmaya kapalı (medya cihazı sanılmasın). */
-try{if(navigator.audioSession&&SAF16)navigator.audioSession.type='playback';}catch(e){}
-function auEl16(el){try{if(!el||el.__f16)return;el.__f16=1;el.disableRemotePlayback=true;el.setAttribute('x-webkit-airplay','deny');el.setAttribute('playsinline','');el.setAttribute('controlslist','nodownload noplaybackrate');}catch(e){}}
-{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&AC.prototype.createMediaElementSource){const _c=AC.prototype.createMediaElementSource;AC.prototype.createMediaElementSource=function(el){auEl16(el);return _c.apply(this,arguments);};}}
-try{if(typeof MU6!=='undefined'){auEl16(MU6.d);auEl16(MU6.b);}if(typeof SN12!=='undefined')auEl16(SN12.mus);}catch(e){}
+// Safari’de oyun sesini diğer uygulamalarla karıştır.
+try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(e){}
 
 /* ON · Alfa 1.4 · Öncelikli olay sistemi (sarmalama zincirinin yerini alır)
  Neden: 850+ sarmalayıcı zinciri sırası dosya adına bağlı, okunmuyor, her katman kare/vuruş başına ek çağrı.
@@ -33911,13 +33950,47 @@ e.dataset.k129='1';e.title=tip;e.dataset.tp129=tip;e.setAttribute('aria-label',t
 e.innerHTML='<svg class="ic129" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">'+IC129[ic]+'</svg>'+s+suf;}}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{kisa129()}catch(e){}return r;};}
 /* dokunmatikte ipucu: 450 ms basılı tut → küçük etiket (opaklık geçişi; kare başına iş yok) */
-{let tm=0,el=null,hid=0;const tp=()=>{let x=document.getElementById('tp129');if(!x){x=document.createElement('div');x.id='tp129';document.body.appendChild(x);}return x;};
-const hide=()=>{clearTimeout(tm);if(el){el=null;const x=document.getElementById('tp129');if(x)x.classList.remove('on');}};
-document.addEventListener('touchstart',ev=>{const b=ev.target.closest&&ev.target.closest('[data-tp129]');if(!b)return;clearTimeout(tm);
-tm=setTimeout(()=>{const r=b.getBoundingClientRect(),x=tp();x.textContent=b.dataset.tp129;el=b;hid=Date.now();
-const tw129=Math.min(innerWidth-16,260);x.style.maxWidth=tw129+'px';x.style.transform='translate('+Math.round(Math.max(8,Math.min(innerWidth-tw129-8,r.left+r.width/2-tw129/2)))+'px,'+Math.round(Math.max(8,r.top-40))+'px)';x.classList.add('on');},450);},{passive:true});
-for(const n of ['touchend','touchcancel','touchmove'])document.addEventListener(n,()=>{if(n==='touchend'&&el&&Date.now()-hid>0){const t=setTimeout(hide,1400);}else if(n!=='touchend')hide();else clearTimeout(tm);},{passive:true});
-document.addEventListener('click',ev=>{if(Date.now()-hid<1500&&el&&ev.target.closest&&ev.target.closest('[data-tp129]')===el){ev.stopPropagation();ev.preventDefault();hid=0;}},true);}
+{
+ let hold,expiry,active;
+ function hide(){
+  clearTimeout(hold);clearTimeout(expiry);active=null;
+  document.getElementById('tp129')?.classList.remove('on');
+ }
+ function reset(){
+  hide();
+  const tip=document.getElementById('xtip');
+  if(tip){clearTimeout(tip._t);tip.classList.remove('on','q60');}
+ }
+ for(const n of ['resize','blur','pagehide'])window.addEventListener(n,reset);
+ document.addEventListener('visibilitychange',reset);
+ const panel=document.getElementById('panel');
+ if(panel)new MutationObserver(reset).observe(panel,{attributes:true,attributeFilter:['class','data-k02']});
+ document.addEventListener('touchstart',ev=>{
+  hide();
+  const b=ev.target.closest?.('[data-tp129]');
+  if(!b||ev.touches.length!==1)return;
+  hold=setTimeout(()=>{
+   if(!b.isConnected||!b.getClientRects().length)return;
+   const r=b.getBoundingClientRect();
+   let x=document.getElementById('tp129');
+   if(!x){x=document.createElement('div');x.id='tp129';x.role='tooltip';document.body.appendChild(x);}
+   x.textContent=b.dataset.tp129;x.style.maxWidth=Math.min(innerWidth-16,260)+'px';
+   const w=x.offsetWidth,h=x.offsetHeight;
+   const left=Math.max(8,Math.min(innerWidth-w-8,r.left+(r.width-w)/2));
+   const top=r.top>=h+14?r.top-h-6:Math.max(8,Math.min(innerHeight-h-8,r.bottom+6));
+   x.style.transform='translate('+Math.round(left)+'px,'+Math.round(top)+'px)';
+   active=b;x.classList.add('on');expiry=setTimeout(hide,3500);
+  },450);
+ },{passive:true,capture:true});
+ for(const n of ['touchcancel','touchmove','scroll'])document.addEventListener(n,hide,{passive:true,capture:true});
+ document.addEventListener('touchend',()=>{
+  clearTimeout(hold);if(active){clearTimeout(expiry);expiry=setTimeout(hide,1100);}
+ },true);
+ document.addEventListener('click',ev=>{
+  if(active&&ev.target.closest?.('[data-tp129]')===active){ev.stopPropagation();ev.preventDefault();active=null;return;}
+  hide();
+ },true);
+}
 
 /* V1-03 · Ayarlar → Oyun: "Hazır animasyon" aç/kapa (SET.klip). 125_klip.js her karede SET.klip===false'a bakar; ek kanca gerekmez. */
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.klip130'))return r;

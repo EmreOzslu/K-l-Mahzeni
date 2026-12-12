@@ -1,0 +1,31 @@
+/* Kuzgun • bezeme, metin ve dokunma yüzeylerinden bağımsız */
+:root{--raven190:url("assets/ui/kuzgun.webp")}
+html body.hud-mob #hud #hgm.hg-mbar{
+ padding:5px 6px 4px!important;gap:2px;overflow:visible!important;
+ background:linear-gradient(115deg,#463425,#100d0d 22%,#211a16 72%,#473424)!important;
+ border-color:#b49060!important;box-shadow:0 0 0 2px #100e0d,inset 0 1px #e6c28d66,0 3px 6px #0009!important}
+html body.hud-mob #hud #hgm.hg-mbar::before{
+ content:"";display:block!important;position:absolute;top:-16px;left:50%;margin:0;
+ width:125%;height:22px;transform:translateX(-50%);pointer-events:none;
+ background:var(--raven190) center/100% 52px no-repeat!important;border:none;box-shadow:none}
+html body.hud-mob #hud #hgm .hg-row>span{
+ font:700 clamp(12px,1.55vw,14px)/17px var(--font180)!important;
+ letter-spacing:.01em;font-variant-numeric:tabular-nums!important;color:#fff5df!important}
+html body.hud-mob #hud #hgm #mbM>span{line-height:15px!important}
+html body.hud-pc #hud #slots::after{
+ content:"";display:block;position:absolute;inset:auto 0 0;height:18px;pointer-events:none;
+ background:var(--raven190) center/245px 43px no-repeat!important;border:0}
+html body #panel.panel>.ph{
+ background:var(--raven190) center bottom -17px/ min(40%,320px) 52px no-repeat,
+ radial-gradient(ellipse at 50% 110%,#57332388,transparent 58%),
+ linear-gradient(110deg,#32251c,#161416 42%,#211b16)!important;
+ box-shadow:inset 0 1px #e6c28d38,inset 0 -1px #100c09}
+html body #panel.panel #pTabs{min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+html body #panel.panel #pTabs>*{flex-shrink:0}
+html body.mob #panel.panel #pClose{min-width:calc(44px / var(--pz,1));min-height:calc(44px / var(--pz,1));flex-shrink:0}
+html body.mob #panel.panel #pBody :is(.tip p,.cmpStats,.btn){font-size:max(12px,calc(12px / var(--pz,1)))}
+html body.pnlo10 :is(#xtip,#lootlog,#padhint,#reh96,#tut25,#gate27,.achT,.ach5){visibility:hidden!important;pointer-events:none!important}
+html body #tp129#tp129,html body #xtip#xtip:is(.on) :is(b,span){
+ font:600 13px/1.32 system-ui,sans-serif!important;letter-spacing:0!important;overflow-wrap:anywhere}
+html body #xtip#xtip.on{zoom:1!important;max-width:min(290px,52vw)!important;max-height:25dvh;overflow:auto;pointer-events:auto;cursor:pointer}
+html body #tp129#tp129{box-sizing:border-box;background:#171412fa;color:#ffe3ae;border-color:#ae8956}

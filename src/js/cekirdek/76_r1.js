@@ -34,16 +34,46 @@ function sgNear6(e){const o=SG6.out;let n=0;const cx=Math.floor(e.x)>>1,cz=Math.
 /* ---- 3) HUD: mobilde saniyede 30 kez (kare başına iş yarıya) ---- */
 {let hc=0;const _h=hud;hud=function(){if(document.body.classList.contains('mob')&&(++hc&1)&&!P.dead)return;return _h.apply(this,arguments);};}
 /* ---- 4) Müzik akış olarak: 2 parçanın ~170 MB'lık çözülmüş hâli yerine sıkıştırılmış akış ---- */
-function mel6(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const el=new Audio(URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})));el.loop=true;el.preload='auto';el.crossOrigin='anonymous';return el;}
+// Müzik de efektler gibi aynı Web Audio grafiğinde. Durunca büyük PCM tamponunu bırak.
+function mel6(path){
+ const c=AU.ctx,output=c.createGain();
+ let source=null,offset=0,start=0,rate=1,pending=null,wanted=false,retry=0;
+ function position(){return source?(offset+(c.currentTime-start)*rate)%source.buffer.duration:offset;}
+ function stop(){if(source){offset=position();source.stop();source.disconnect();source=null;}}
+ return {
+  output,get paused(){return !wanted;},
+  set playbackRate(v){offset=position();start=c.currentTime;rate=v;if(source)source.playbackRate.value=v;},
+  set currentTime(v){offset=v;start=c.currentTime;if(source){const buffer=source.buffer;stop();offset=v;begin(buffer);}},
+  pause(){wanted=false;stop();},
+  async play(){
+   if(Date.now()<retry)return;
+   wanted=true;
+   if(source||pending)return pending;
+   pending=fetch(path.startsWith('@')?path.slice(1):'data:audio/mpeg;base64,'+path)
+    .then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer();})
+    .then(data=>wanted?c.decodeAudioData(data):null)
+    .then(buffer=>{if(wanted&&buffer)begin(buffer);else wanted=false;})
+    .catch(e=>{wanted=false;retry=Date.now()+10000;throw e;})
+    .finally(()=>{pending=null;});
+   return pending;
+  }
+ };
+ function begin(buffer){
+  source=c.createBufferSource();source.buffer=buffer;source.loop=true;
+  source.playbackRate.value=rate;source.connect(output);start=c.currentTime;
+  source.start(0,offset%buffer.duration);
+ }
+}
+
 const MU6={d:null,dn:null,b:null,bn:null,bg:null,bOn:false,pT:0};
 dmusLoad=function(){};bmusLoad=function(){};
 dmusSync=function(){if(!AU.ctx)return;const c=AU.ctx,want=dmusWant();
- if(want&&!MU6.d){try{MU6.d=mel6(DMUS64);MU6.dn=c.createMediaElementSource(MU6.d);DMG=c.createGain();DMG.gain.value=0;DMF=c.createBiquadFilter();DMF.type='lowpass';DMF.frequency.value=18000;MU6.dn.connect(DMF);DMF.connect(DMG);DMG.connect(AU.m);}catch(e){return;}}
+ if(want&&!MU6.d){try{MU6.d=mel6(DMUS64);MU6.dn=MU6.d.output;DMG=c.createGain();DMG.gain.value=0;DMF=c.createBiquadFilter();DMF.type='lowpass';DMF.frequency.value=18000;MU6.dn.connect(DMF);DMF.connect(DMG);DMG.connect(AU.m);}catch(e){return;}}
  if(!MU6.d)return;const on=want&&!MU6.bOn;if(on){clearTimeout(MU6.pT);MU6.pT=0;if(MU6.d.paused)MU6.d.play().catch(()=>{});}
  DMG.gain.setTargetAtTime(on?.4:0,c.currentTime,on?.8:.5);if(!on&&!MU6.d.paused&&!MU6.pT)MU6.pT=setTimeout(()=>{MU6.pT=0;if(!(dmusWant()&&!MU6.bOn))MU6.d.pause();},2500);
  if(typeof BGMG!=='undefined'&&BGMG)BGMG.gain.setTargetAtTime(want?0:(SET.sound?.3:0),c.currentTime,.6);};
 setInterval(()=>{try{if(!AU.ctx)return;const c=AU.ctx,on=bossFightOn();
- if(on&&!MU6.bOn){if(!MU6.b){MU6.b=mel6(BMUS64);MU6.bn=c.createMediaElementSource(MU6.b);MU6.bg=c.createGain();MU6.bg.gain.value=0;MU6.bn.connect(MU6.bg);MU6.bg.connect(AU.m);}
+ if(on&&!MU6.bOn){if(!MU6.b){MU6.b=mel6(BMUS64);MU6.bn=MU6.b.output;MU6.bg=c.createGain();MU6.bg.gain.value=0;MU6.bn.connect(MU6.bg);MU6.bg.connect(AU.m);}
   MU6.bOn=true;BMON=true;MU6.b.currentTime=0;MU6.b.play().catch(()=>{});MU6.bg.gain.setTargetAtTime(.5,c.currentTime,.5);dmusSync();}
  else if(!on&&MU6.bOn){MU6.bOn=false;BMON=false;MU6.bg.gain.setTargetAtTime(0,c.currentTime,1.2);setTimeout(()=>{if(!MU6.bOn)MU6.b.pause();},5000);dmusSync();}}catch(e){}},400);
 /* ---- 5) PWA: GitHub Pages'te çevrimdışı önbellek + ana ekrana ekle (her açılışta önce ağ, yoksa önbellek) ---- */

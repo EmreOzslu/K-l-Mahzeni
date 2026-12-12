@@ -2,8 +2,8 @@
 PERSIST.push('path','rst','rsock','notes','ngp','merc','mercLv','seas','shards','mparts','gems','tips','bk','heartDone','riftT');
 function X1(){X0();P.rst=P.rst||{};P.rsock=P.rsock||[];P.notes=P.notes||{};P.seas=P.seas||{id:'',pts:0,cl:{}};P.gems=P.gems||{};P.tips=P.tips||{};P.bk=P.bk||{};P.mparts=P.mparts||0;P.shards=P.shards||0;}
 /* ---------- ilk karşılaşma ipuçları ---------- */
-function tip(k,t){X1();if(P.tips[k])return;P.tips[k]=1;let el=$('#xtip');if(!el){el=document.createElement('div');el.id='xtip';document.body.appendChild(el);el.onclick=()=>el.classList.remove('on');}
- el.innerHTML=`<b>☼ İpucu</b><span>${t}</span>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),7000);save();}
+function tip(k,t){if(PANEL||document.body.classList.contains("pnlo10"))return;X1();if(P.tips[k])return;P.tips[k]=1;let el=$('#xtip');if(!el){el=document.createElement('div');el.id='xtip';document.body.appendChild(el);el.onclick=()=>el.classList.remove('on');}
+ el.innerHTML=`<b>☼ İpucu</b><span>${t}</span>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),4500);save();}
 XTICK.push(dt=>{X1();if(P.lvl>=8)tip('rune','İlk rünün açıldı! <b>Beceriler</b> panelinin altından bir varyant seç.');if(P.lvl>=30&&!P.path)tip('path','30. seviye: <b>Yol Seçimi</b> açıldı — Kodeks (C) → Yol.');if(kuyuOpen())tip('kuyu','<b>Kül Kuyusu</b> açıldı: kasabadaki kırmızı kristal.');if(P.lvl>=5)tip('pet','Ruh Yoldaşın yanında! Gardıroptan kapatılabilir.');if(Z===TOWN&&P.lvl>=3)tip('town','Kasabada yeni istasyonlar var: Kale Ustası, Görev Panosu, Gardırop, Şans Çarkı, Efsun Masası, Taverna, Rün Sunağı.');});
 
 /* ===================== 1) KODEKS ===================== */

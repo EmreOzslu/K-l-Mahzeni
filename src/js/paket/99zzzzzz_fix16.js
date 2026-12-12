@@ -31,10 +31,6 @@ setInterval(()=>{try{if(typeof PAD==='undefined'||!PAD.on)return;if(document.has
  padFocus16();const now=performance.now();if(!PADF16.lost)PADF16.lost=now;
  if(now-PADF16.lost>3000&&!PADF16.hint&&MODE==='play'){PADF16.hint=1;msg(T16('Kumanda yanıt vermiyorsa ekrana bir kez dokun (Safari odağı kaybetti)','If the controller stops responding, tap the screen once (Safari lost focus)'));}}catch(e){}},1000);
 function T16(tr,en){try{return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}catch(e){return tr;}}
-/* Y6/Y9 · Safari: müzik "medya" sayılıyor (Şimdi Çalıyor, medya tuşları müziği durduruyor), tam ekrandan gereksiz çıkış.
-   Medya tuşları/kilit ekranı oyunu kontrol etmesin: oynat/duraklat/atla işleyicileri boş; AudioContext kesintisini (iOS 'interrupted') ilk girdide toparla. */
-if('mediaSession' in navigator){try{const ms=navigator.mediaSession;try{ms.metadata=new MediaMetadata({title:'Kül Mahzeni',artist:'',album:''});}catch(e){}
- for(const a of['play','pause','stop','seekbackward','seekforward','seekto','previoustrack','nexttrack'])try{ms.setActionHandler(a,()=>{});}catch(e){}}catch(e){}}
 function auWake16(){try{if(typeof AU!=='undefined'&&AU.ctx&&AU.ctx.state!=='running'&&!document.hidden){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
 addEventListener('pointerdown',auWake16,true);addEventListener('keydown',auWake16,true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(auWake16,200);});
 /* tam ekran: oyun sırasında istemeden çıkılırsa küçük "⛶ Tam ekran" düğmesi; iPhone Safari'de tam ekran API yok → bir kez "Ana Ekrana Ekle" ipucu */
@@ -108,9 +104,5 @@ const HD16={n:0};
 function cl16(o,k,m){const v=o[k];if(v!==v){o[k]=0;HD16.n++;return;}if(v>m){o[k]=m;HD16.n++;}else if(v<-m){o[k]=-m;HD16.n++;}}
 {const _ar=animRig;animRig=function(r,dt,s){const ret=_ar.apply(this,arguments);try{if(r&&r.hero10&&r.head){const h=r.head.rotation;cl16(h,'x',.8);cl16(h,'y',.7);cl16(h,'z',.15);
   if(r.body){cl16(r.body.rotation,'z',.2);cl16(r.body.rotation,'x',1.5);}if(r.chest){cl16(r.chest.rotation,'z',.45);}}}catch(e){}return ret;};}
-/* Y9 · iPad: müzik <audio> (sessiz tuşunu yok sayar) efektler Web Audio (sessiz tuşuna uyar) → biri duyulup öbürü duyulmuyordu.
-   Safari 16.4+ Audio Session: tek oturum 'playback' → ikisi birlikte duyulur. Müzik öğeleri AirPlay/uzak oynatmaya kapalı (medya cihazı sanılmasın). */
-try{if(navigator.audioSession&&SAF16)navigator.audioSession.type='playback';}catch(e){}
-function auEl16(el){try{if(!el||el.__f16)return;el.__f16=1;el.disableRemotePlayback=true;el.setAttribute('x-webkit-airplay','deny');el.setAttribute('playsinline','');el.setAttribute('controlslist','nodownload noplaybackrate');}catch(e){}}
-{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&AC.prototype.createMediaElementSource){const _c=AC.prototype.createMediaElementSource;AC.prototype.createMediaElementSource=function(el){auEl16(el);return _c.apply(this,arguments);};}}
-try{if(typeof MU6!=='undefined'){auEl16(MU6.d);auEl16(MU6.b);}if(typeof SN12!=='undefined')auEl16(SN12.mus);}catch(e){}
+// Safari’de oyun sesini diğer uygulamalarla karıştır.
+try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch(e){}
