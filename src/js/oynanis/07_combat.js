@@ -361,7 +361,7 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  const t=aimTarget(s.range||12);if(t)P.face=Math.atan2(t.x-P.x,t.z-P.z);
  P.act=sk.anim;P.actSk=sk;P.actStamp=(P.actStamp||0)+1;P.actT=0;P.actDur=Math.max(.3,Math.min(P.busy*1.15,.62));
  P.busy*=mBusy()*uBusy();uCast(s);
- if(idx===0&&sk.a==='proj'){P.pc=(P.comboT>0?((P.pc||0)+1)%3:0);P.comboT=1.1;if(P.pc===2){for(const el of ELS)s.pk[el]*=2.3;s.pierce+=3;s.big=1;P.busy*=1.3;after(.06,()=>{flashFx(P.x+Math.sin(P.face),1.2,P.z+Math.cos(P.face),0xfff0c0,1.6,.18);shake(.25*feel());sfx('slam');camPunch(-Math.sin(P.face),-Math.cos(P.face),.12);});}}
+ if(idx===0&&sk.a==='proj'){P.pc=(P.comboT>0?((P.pc||0)+1)%3:0);P.comboT=1.1;if(P.pc===2){for(const el of ELS)s.pk[el]*=2.3;s.pierce+=3;s.big=1;P.busy*=1.3;after(.06,()=>{flashFx(P.x+Math.sin(P.face),1.2,P.z+Math.cos(P.face),0xfff0c0,1.6,.18);shake(.25*feel());camPunch(-Math.sin(P.face),-Math.cos(P.face),.12);});}}
  if(idx===0&&P.rollAtkT>0){P.rollAtkT=0;for(const el of ELS)s.pk[el]*=2;P.act='rollstrike';const[fx,fz]=fwd();moveEnt(P,fx*1.4,fz*1.4,.3);smoke(P.x,.1,P.z,5,null,.6,.8);sfx('swing');}
  else if(idx===0&&sk.a==='arc'){P.combo=(P.comboT>0?(P.combo+1)%(hasM('combo4')?4:3):0);P.comboT=1.1;s.combo=P.combo;if(P.combo===1)P.act='combo1';if(P.combo===3){P.act='combo3';P.actDur*=1.35;for(const el of ELS)s.pk[el]*=2.4;s.stun*=2.5;P.busy*=1.5;}if(P.combo===2){P.act='combo2';P.actDur*=1.2;for(const el of ELS)s.pk[el]*=1.8;s.stun*=2;P.busy*=1.35;}}
  const melee=(['arc','line','cone','circle'].includes(sk.a)&&sk.tags.includes('attack'))||(sk.a==='ground'&&s.p.self);

@@ -12567,7 +12567,7 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  const t=aimTarget(s.range||12);if(t)P.face=Math.atan2(t.x-P.x,t.z-P.z);
  P.act=sk.anim;P.actSk=sk;P.actStamp=(P.actStamp||0)+1;P.actT=0;P.actDur=Math.max(.3,Math.min(P.busy*1.15,.62));
  P.busy*=mBusy()*uBusy();uCast(s);
- if(idx===0&&sk.a==='proj'){P.pc=(P.comboT>0?((P.pc||0)+1)%3:0);P.comboT=1.1;if(P.pc===2){for(const el of ELS)s.pk[el]*=2.3;s.pierce+=3;s.big=1;P.busy*=1.3;after(.06,()=>{flashFx(P.x+Math.sin(P.face),1.2,P.z+Math.cos(P.face),0xfff0c0,1.6,.18);shake(.25*feel());sfx('slam');camPunch(-Math.sin(P.face),-Math.cos(P.face),.12);});}}
+ if(idx===0&&sk.a==='proj'){P.pc=(P.comboT>0?((P.pc||0)+1)%3:0);P.comboT=1.1;if(P.pc===2){for(const el of ELS)s.pk[el]*=2.3;s.pierce+=3;s.big=1;P.busy*=1.3;after(.06,()=>{flashFx(P.x+Math.sin(P.face),1.2,P.z+Math.cos(P.face),0xfff0c0,1.6,.18);shake(.25*feel());camPunch(-Math.sin(P.face),-Math.cos(P.face),.12);});}}
  if(idx===0&&P.rollAtkT>0){P.rollAtkT=0;for(const el of ELS)s.pk[el]*=2;P.act='rollstrike';const[fx,fz]=fwd();moveEnt(P,fx*1.4,fz*1.4,.3);smoke(P.x,.1,P.z,5,null,.6,.8);sfx('swing');}
  else if(idx===0&&sk.a==='arc'){P.combo=(P.comboT>0?(P.combo+1)%(hasM('combo4')?4:3):0);P.comboT=1.1;s.combo=P.combo;if(P.combo===1)P.act='combo1';if(P.combo===3){P.act='combo3';P.actDur*=1.35;for(const el of ELS)s.pk[el]*=2.4;s.stun*=2.5;P.busy*=1.5;}if(P.combo===2){P.act='combo2';P.actDur*=1.2;for(const el of ELS)s.pk[el]*=1.8;s.stun*=2;P.busy*=1.35;}}
  const melee=(['arc','line','cone','circle'].includes(sk.a)&&sk.tags.includes('attack'))||(sk.a==='ground'&&s.p.self);
@@ -12603,12 +12603,12 @@ function hitArea(x,z,r,s,mult,o){let n=0;for(const e of Z.enemies.slice())if(!e.
 function arcFx(x,z,face,r,col,y){const g=new THREE.Group(),m=new THREE.Mesh(FXG.arc,fadeMat(col,.9));m.rotation.x=-Math.PI/2;g.add(m);g.position.set(x,y||.75,z);g.rotation.y=face-Math.PI/2+.6;g.scale.setScalar(r);
  addFx(g,.26,(o,k)=>{o.children[0].material.opacity=.9*(1-k*k);o.rotation.y=face-Math.PI/2+.6-easeOut(Math.min(1,k*2.5))*1.2;o.scale.setScalar(r*(.9+k*.2));});}
 const ARCH={
- arc(s){const p=s.p,big=s.combo===2,r=p.r*Math.sqrt(s.area)*(big?1.2:1),hits=p.hits||1;for(let h=0;h<hits;h++)after(firstSkillImpact07(s)+h*.13,()=>{const[fx,fz]=fwd();let n=0;sfx(big?'slam':'swing');if(big){shake(.35);hitstop(.07);elBurst(P.x+fx*1.5,.3,P.z+fz*1.5,s.sk.el,1);}
+ arc(s){const p=s.p,big=s.combo===2,r=p.r*Math.sqrt(s.area)*(big?1.2:1),hits=p.hits||1;for(let h=0;h<hits;h++)after(firstSkillImpact07(s)+h*.13,()=>{const[fx,fz]=fwd();let n=0;sfx(big&&s.sk!==SKILLS[P.load[0]]?'slam':'swing');if(big){shake(.35);hitstop(.07);elBurst(P.x+fx*1.5,.3,P.z+fz*1.5,s.sk.el,1);}
    for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);if(d<r+e.r&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<p.arc/2+.2)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:big?7:3.5,noLuck:n++>2});}
    breakAt(P.x+fx*1.2,P.z+fz*1.2,1.2);const fc=P.face+((s.combo===1||h%2)?.35:-.15);arcFx(P.x,P.z,fc,r,ELFX[s.sk.el]);arcFx(P.x,P.z,fc,r*.82,0xffffff,.8);if(big)arcFx(P.x,P.z,fc+.4,r*1.1,ELFX[s.sk.el],.6);
    for(let i=0;i<qn(8);i++){const a=P.face+R(-p.arc/2,p.arc/2);PA.emit(P.x+Math.sin(a)*r*.85,.8,P.z+Math.cos(a)*r*.85,Math.sin(a)*2,R(0,1),Math.cos(a)*2,.25,.1,hexArr(ELFX[s.sk.el]),2,2,0);}});},
  line(s){const[fx,fz]=fwd(),len=s.p.len*Math.sqrt(s.area),w=s.p.w*Math.sqrt(s.area);
-  after(firstSkillImpact07(s),()=>{sfx('slam');shake(.35);hitstop(.05);let n=0;
+  after(firstSkillImpact07(s),()=>{sfx(s.sk===SKILLS[P.load[0]]?'swing':'slam');shake(.35);hitstop(.05);let n=0;
    for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,al=dx*fx+dz*fz,pe=Math.abs(dx*fz-dz*fx);if(al>-.5&&al<len+e.r&&pe<w/2+e.r)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:5,noLuck:n++>3});}
    for(let k=.8;k<len;k+=1.1){const x=P.x+fx*k,z=P.z+fz*k;decal(TEX.crack,x,z,R(1.4,2),0xffffff,.8,10);elBurst(x,.2,z,s.sk.el,.5);breakAt(x,z,1);}});},
  circle(s){after(firstSkillImpact07(s),()=>circleAt(P.x,P.z,s,s.p.r*Math.sqrt(s.area),1));},
@@ -41646,11 +41646,51 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   avci:[.105,.064,.031,.55,2.6,15],arbalet:[.079,.033,.012,.75,2.25,10],
   cadi:[-.056,.044,.026,.68,1.7,11],rahip:[.087,.069,.048,.56,1.55,8]
  };
+ // Klipteki omuz dönüşünün taşınan yüke kalan payı, oturma hızı,
+ // dönüşte gövde eğimi; serbest kol için sağ/sol omuz, dirsek, dışa açı, salınım.
+ // İki avuç kilidinde yalnız gövdeyi dengele, 94/214'ün zincirine girme.
+ const load={
+  sovalye:[.45,21,.075, .02,-.18,.62,.89,.17,.23,.27],
+  bekci:  [.49,18,.097, .10,-.09,.52,.73,.23,.19,.33],
+  dansci: [.69,31,.145,-.12, .13,.71,.46,.30,.36,.46],
+  avci:   [.52,27,.112, .10,-.11,.68,.50,.17,.22,.39],
+  cadi:   [.35,22,.049, .05,-.27,.88,.73,.19,.25,.19],
+  arbalet:[.28,20,.043],rahibe:[.39,24,.086],rahip:[.38,18,.064]
+ };
+ function balance(r,m,c,hold,ph){
+  const p=load[c],ch=r.chest.rotation,hd=r.head.rotation,h=r.hips.rotation;
+  const a=m.pace,rate=1-Math.exp(-p[1]*m.dt);
+  // Boşta klibin +kalça / -göğüs karşı dönüşü birbirini zaten götürür.
+  // Dünya yönüne göre kalan savrulmayı süz; adım saati ve ayaklar değişmesin.
+  const guardY=hold*guard[c][1],yaw=ch.y+h.y;
+  if(!m.flow){m.pitch=ch.x;m.twist=yaw;m.lean=ch.z;m.turn=0;m.flow=0;}
+  m.flow+=(1-m.flow)*rate;
+  const k=m.w*klip125.G*m.flow;
+  const turn=clamp(angDiff(P.face,r.yaw.rotation.y),-1,1);
+  m.turn+=(turn-m.turn)*rate;
+  m.twist+=(guardY+(yaw-guardY)*p[0]+.07*m.turn-m.twist)*rate;
+  m.pitch+=(ch.x-m.pitch)*rate;
+  m.lean+=(ch.z-a*m.turn*p[2]-m.lean)*rate;
+  const dx=(m.pitch-ch.x)*k,dy=(m.twist-yaw)*k,dz=(m.lean-ch.z)*k;
+  ch.x+=dx;ch.y+=dy;ch.z+=dz;
+  hd.x-=dx*.73;hd.y+=.17*m.turn*k-dy*.84;hd.z-=dz*.56;
+  if(p.length===3||TWOH10[r.wm10]||r.wm10==='staff'||r.wm10==='xbow')return;
+  // Karşı adımda dirseği topla; taşınan el merkez çizgisini kesmesin.
+  // Avcının sol eli yayda, yakın gardda tek el hedefi 15'in denetiminde.
+  const w=k*(1-unit180((r.g15?.cb||0)*1.2)),s=a*Math.cos(ph),swing=p[9]*s;
+  if(w<.002)return;
+  const R=r.armR.rotation,L=r.armL.rotation;
+  R.x=lerp(R.x,p[3]-swing,.66*w);R.z=lerp(R.z,p[7],.88*w);
+  r.elbowR.rotation.x=lerp(r.elbowR.rotation.x,-p[5]-.19*a-.13*s,.78*w);
+  if(r.wm10==='bow')return;
+  L.x=lerp(L.x,p[4]+swing,.66*w);L.z=lerp(L.z,-p[8],.88*w);
+  r.elbowL.rotation.x=lerp(r.elbowL.rotation.x,-p[6]-.18*a+.13*s,.78*w);
+ }
  // q_idle/q_walk/q_run ortak klibi önceki gövde gardını tamamen ezebiliyor.
  // Aynı örnekleme bittikten sonra hareketin üstüne ekle. Sonraki karede 125
  // kayıtlı dönüşleri geri koyar; açı birikmez, iki el bağı ayrıca oynatılmaz.
  function carry(r,m,c,bank){
-  if(m.w<.001)return;
+  if(m.w<.001){m.flow=0;return;}
   const b=gait[c],g=guard[c],a=m.pace,w=m.w,rest=w*(1-a),hold=w*(1-a*(1-b[3]));
   const ph=bank?klip125.u*6.28318530718:r.ph||0,step=w*a*Math.sin(ph);
   const breath=.013*Math.sin(T*b[4])*rest;
@@ -41664,6 +41704,10 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
    r.armR.rotation.x+=k*g[3];r.armL.rotation.x+=k*g[4];
    r.armR.rotation.z+=k*g[5];r.armL.rotation.z+=k*g[6];
   }
+  // Temel vuruşun ilk karelerinde pozun son düzeltmesini gardla birlikte söndür.
+  // Temasta sıfır. Yeni gardı ancak hareket tekrar başladığında kur.
+  if(bank&&r.kg170&&r.yaw&&(!P.act||m.flow)&&!r.ev215?.left&&!(P.hurt>0)&&!r.vA&&!CHG10.on)balance(r,m,c,hold,ph);
+  else m.flow=0;
  }
  // Kaçış, gövdeyi ayak çevresinde tam tur döndürmek yerine eklemlere
  // dağılır. Öne eğim, ön omuz, yan yatış, diz, ön adım, iniş eğimi, toparlanma.
@@ -41732,18 +41776,18 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
    const result=draw.apply(this,arguments);recover(r,dt);return result;
   }
   if(!dt||!s||!active(r)){
-   if(r?.m215){r.m215.pending=false;r.m215.w=0;r.m215.pace=0;}
+   if(r?.m215){r.m215.flow=0;r.m215.pending=false;r.m215.w=0;r.m215.pace=0;}
    return draw.apply(this,arguments);
   }
   const p=P,c=p.cls,m=r.m215||(r.m215={stamp:-1,i:0,at:-10,w:0,pace:0,edge:0,pending:false,view:{}});
-  m.pending=false;
+  m.dt=Math.min(dt,.06);m.pending=false;
   const speed=unit180((s.spd||0)/4.2);
   m.pace+=(speed-m.pace)*(1-Math.exp(-dt*(speed>m.pace?14:10)));
   m.start=speed-m.pace;
   if(s.act&&s.act===p.act&&s.actDur>0&&primary(p)){
    // 64_anim bütün sınıflarda temel saldırıyı aynı üç hareketle maskeliyordu.
    // Yalnız o geçici pozu bırak; sendeleme, zafer ve diğer beceriler korunur.
-   if(r.vA&&!BASIC3.includes(r.vA.n))return draw.apply(this,arguments);
+   if(r.vA&&!BASIC3.includes(r.vA.n)){m.flow=0;return draw.apply(this,arguments);}
    if(r.vA)r.vA=null;
    if(m.stamp!==p.actStamp){
     // Mızrak 'line': oyun kombo sayacı yok. Yalnız görsel, araya başka beceri girince sıfırla.
@@ -41767,7 +41811,7 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
    finish(r,m,c);return out;
   }
   const result=draw.apply(this,arguments);
-  if(s.act||r.vA||s.hurt>0){m.w=0;return result;}
+  if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;return result;}
   m.w+=(1-m.w)*(1-Math.exp(-dt*gait[c][5]));
   finish(r,m,c);
   return result;
@@ -41953,17 +41997,19 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
  const family={sword:'blade',axe:'blade',great:'blade',dagger:'blade',blades:'blade',
   mace:'blunt',hammer:'blunt',flail:'chain',spear:'pole',bow:'bow',xbow:'bolt',
   staff:'arcane',wand:'arcane',orb:'arcane',scepter:'arcane',scythe:'reaper'};
- // Gövde frekansı, üst harmonik, vurma tınısı, kısa kuyruk.
- const voice={blade:[155,1180,.26,.080],blunt:[92,430,.43,.105],chain:[123,1650,.32,.110],
-  pole:[169,725,.30,.070],bow:[208,945,.29,.063],bolt:[129,880,.47,.079],
-  arcane:[252,1385,.16,.150],reaper:[102,930,.40,.140]};
+ // Gövde, üst harmonik, pürüz, kuyruk, küçük hoparlörde duyulan orta bant ve sönümü.
+ const voice={blade:[155,1180,.26,.080,394,60],blunt:[92,430,.43,.105,233,40],chain:[123,1650,.32,.110,318,47],
+  pole:[169,725,.30,.070,492,74],bow:[208,945,.29,.063,553,87],bolt:[129,880,.47,.079,337,65],
+  arcane:[252,1385,.16,.150,630,41],reaper:[102,930,.40,.140,264,38]};
  const stamps=new WeakMap(),orig=uCast,bank=new Map(),hz=22050,pi=Math.PI*2;
- let last=-Infinity,owner=null,active=0;
+ let last=-Infinity,owner=null,active=0,pending=null;
  function shape219(c,f,k){
   const id=f+':'+k;if(bank.has(id))return bank.get(id);
   const v=voice[f],d=v[3]*(k===2?1.35:1),n=Math.ceil(hz*d),b=c.createBuffer(1,n,hz),a=b.getChannelData(0);
   let seed=2+v[0]*31+k*147,lp=0,peak=0;
   const attack=k===1?.74:k===2?.91:1,grit=v[2]*(k===1?1.36:1),tail=v[1]*(k===1?1.52:k===2?1.23:.79);
+  // Tek tampon: kısa ilk temas, ardından yükselen orta gövde. Ayrı düğüm veya gecikmiş tetik yok.
+  const bodyHz=pi*v[4]*(k===1?1.16:k===2?.88:1),weight=k===1?.26:k===2?.42:.34;
   for(let i=0;i<n;i++){
    const t=i/hz,h=t/d,e=Math.min(1,i/22)*Math.pow(1-h,2);
    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
@@ -41973,7 +42019,9 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
    const rattle=f==='chain'?(.7+.3*Math.cos(pi*74*t)):1;
    const edge=high*grit*Math.exp(-t*87)*rattle+lp*.18*Math.exp(-t*34);
    const after=f==='arcane'||f==='reaper'?Math.sin(pi*tail*.53*t)*.13*Math.exp(-t*18):0;
-   a[i]=(bass+snap+edge+after)*e*.75;peak=Math.max(peak,Math.abs(a[i]));
+   const touch=(high*.46+Math.sin(pi*tail*1.94*t)*.20)*Math.max(0,1-t*285);
+   const body=weight*Math.sin(bodyHz*t*(1.08-1.6*t))*Math.min(1,t*210)*Math.exp(-v[5]*t);
+   a[i]=(bass+snap+edge+after+touch+body)*e*.75;peak=Math.max(peak,Math.abs(a[i]));
   }
   if(peak>.78)for(let i=0;i<n;i++)a[i]*=.78/peak;
   bank.set(id,b);return b;
@@ -41990,23 +42038,37 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   return typeof o.noLuck==='boolean'&&o.kb===(s.sk.a==='line'?5:s.sk.a==='cone'?3:s.combo===2?7:3.5);
  }
  uCast=function(s){
-  const res=orig.apply(this,arguments);
+  const res=orig.apply(this,arguments);pending=null;
   if(MODE==='play'&&P?.actSk===s?.sk&&s&&['arc','line','cone','proj'].includes(s.sk.a)){
-   const g=family[P.rig?.wm10||P.eq?.weapon?.m];
-   if(g)stamps.set(s,{g,p:P,z:Z,stamp:P.actStamp,w:P.eq?.weapon});
+   const m=P.rig?.wm10||P.eq?.weapon?.m,g=family[m];
+   if(g){
+    pending={g,p:P,z:Z,stamp:P.actStamp,w:P.eq?.weapon,cls:P.cls,step:0,
+     rate:m==='blades'||m==='dagger'?1.095:m==='great'?.925:1};
+    stamps.set(s,pending);
+   }
   }
   return res;
  };
+ // uCast sırasında kombo henüz belli değil; uçuşta sıradaki atış bu vurguyu değiştiremez.
+ ON.add('skill',slot=>{
+  const q=pending;pending=null;
+  if(slot===0&&q&&q.p===P&&q.stamp===P.actStamp&&P.act!=='rollstrike')
+   q.step=P.actSk.a==='proj'?P.pc:P.act?.startsWith('c17_')?CH17.i:0;
+ },0,'darbe219');
  ON.add('hit',(e,s,dmg,crit,o)=>{
   const c=AU.ctx,q=stamps.get(s);
-  if(!q||!e||!o||!(dmg>0)||MODE!=='play'||q.p!==P||q.z!==Z||P.dead||P.eq?.weapon!==q.w||!fit219(e,s,q,o))return;
+  if(!q||!e||!o||s.cosm||!(dmg>0)||MODE!=='play'||q.p!==P||q.z!==Z||q.cls!==P.cls||P.dead||P.eq?.weapon!==q.w||!fit219(e,s,q,o))return;
   stamps.delete(s); // Çoklu hedef / sekme: kullanım başına bir ağırlık vurgusu.
   if(!SET.sound||!SET.impact||SET.sfxVol===0||!c||c.state!=='running'||!AU.m)return;
   if(owner!==c){owner=c;bank.clear();last=-Infinity;active=0;}
   const now=c.currentTime;if(now-last<.066||active>=3)return;
   const k=crit||e.dead?2:e.boss||e.rar>=2||(e.res?.phys||0)>=18?1:0;
   const source=c.createBufferSource(),g=c.createGain();
-  source.buffer=shape219(c,q.g,k);g.gain.value=Math.min(.65,(k===2?.61:k===1?.51:.45)*SET.impact);
+  const step=s.combo??(s.big?2:q.step);
+  source.buffer=shape219(c,q.g,k);
+  // Dönüş kısa ve çevik, bitiriş daha kalın; mobilde de tek kaynak ve aynı tepe sınırı.
+  if(source.playbackRate)source.playbackRate.value=q.rate*(step>=2?.91:step===1?1.06:1);
+  g.gain.value=Math.min(.65,(k===2?.61:k===1?.51:.45)*SET.impact*(step>=2?1.13:step===1?.94:1));
   source.connect(g);g.connect(AU.m);last=now;active++;
   source.onended=()=>{if(owner===c)active=Math.max(0,active-1);source.disconnect();g.disconnect();};
   source.start();

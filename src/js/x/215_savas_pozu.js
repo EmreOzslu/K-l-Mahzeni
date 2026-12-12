@@ -71,11 +71,51 @@
   avci:[.105,.064,.031,.55,2.6,15],arbalet:[.079,.033,.012,.75,2.25,10],
   cadi:[-.056,.044,.026,.68,1.7,11],rahip:[.087,.069,.048,.56,1.55,8]
  };
+ // Klipteki omuz dönüşünün taşınan yüke kalan payı, oturma hızı,
+ // dönüşte gövde eğimi; serbest kol için sağ/sol omuz, dirsek, dışa açı, salınım.
+ // İki avuç kilidinde yalnız gövdeyi dengele, 94/214'ün zincirine girme.
+ const load={
+  sovalye:[.45,21,.075, .02,-.18,.62,.89,.17,.23,.27],
+  bekci:  [.49,18,.097, .10,-.09,.52,.73,.23,.19,.33],
+  dansci: [.69,31,.145,-.12, .13,.71,.46,.30,.36,.46],
+  avci:   [.52,27,.112, .10,-.11,.68,.50,.17,.22,.39],
+  cadi:   [.35,22,.049, .05,-.27,.88,.73,.19,.25,.19],
+  arbalet:[.28,20,.043],rahibe:[.39,24,.086],rahip:[.38,18,.064]
+ };
+ function balance(r,m,c,hold,ph){
+  const p=load[c],ch=r.chest.rotation,hd=r.head.rotation,h=r.hips.rotation;
+  const a=m.pace,rate=1-Math.exp(-p[1]*m.dt);
+  // Boşta klibin +kalça / -göğüs karşı dönüşü birbirini zaten götürür.
+  // Dünya yönüne göre kalan savrulmayı süz; adım saati ve ayaklar değişmesin.
+  const guardY=hold*guard[c][1],yaw=ch.y+h.y;
+  if(!m.flow){m.pitch=ch.x;m.twist=yaw;m.lean=ch.z;m.turn=0;m.flow=0;}
+  m.flow+=(1-m.flow)*rate;
+  const k=m.w*klip125.G*m.flow;
+  const turn=clamp(angDiff(P.face,r.yaw.rotation.y),-1,1);
+  m.turn+=(turn-m.turn)*rate;
+  m.twist+=(guardY+(yaw-guardY)*p[0]+.07*m.turn-m.twist)*rate;
+  m.pitch+=(ch.x-m.pitch)*rate;
+  m.lean+=(ch.z-a*m.turn*p[2]-m.lean)*rate;
+  const dx=(m.pitch-ch.x)*k,dy=(m.twist-yaw)*k,dz=(m.lean-ch.z)*k;
+  ch.x+=dx;ch.y+=dy;ch.z+=dz;
+  hd.x-=dx*.73;hd.y+=.17*m.turn*k-dy*.84;hd.z-=dz*.56;
+  if(p.length===3||TWOH10[r.wm10]||r.wm10==='staff'||r.wm10==='xbow')return;
+  // Karşı adımda dirseği topla; taşınan el merkez çizgisini kesmesin.
+  // Avcının sol eli yayda, yakın gardda tek el hedefi 15'in denetiminde.
+  const w=k*(1-unit180((r.g15?.cb||0)*1.2)),s=a*Math.cos(ph),swing=p[9]*s;
+  if(w<.002)return;
+  const R=r.armR.rotation,L=r.armL.rotation;
+  R.x=lerp(R.x,p[3]-swing,.66*w);R.z=lerp(R.z,p[7],.88*w);
+  r.elbowR.rotation.x=lerp(r.elbowR.rotation.x,-p[5]-.19*a-.13*s,.78*w);
+  if(r.wm10==='bow')return;
+  L.x=lerp(L.x,p[4]+swing,.66*w);L.z=lerp(L.z,-p[8],.88*w);
+  r.elbowL.rotation.x=lerp(r.elbowL.rotation.x,-p[6]-.18*a+.13*s,.78*w);
+ }
  // q_idle/q_walk/q_run ortak klibi önceki gövde gardını tamamen ezebiliyor.
  // Aynı örnekleme bittikten sonra hareketin üstüne ekle. Sonraki karede 125
  // kayıtlı dönüşleri geri koyar; açı birikmez, iki el bağı ayrıca oynatılmaz.
  function carry(r,m,c,bank){
-  if(m.w<.001)return;
+  if(m.w<.001){m.flow=0;return;}
   const b=gait[c],g=guard[c],a=m.pace,w=m.w,rest=w*(1-a),hold=w*(1-a*(1-b[3]));
   const ph=bank?klip125.u*6.28318530718:r.ph||0,step=w*a*Math.sin(ph);
   const breath=.013*Math.sin(T*b[4])*rest;
@@ -89,6 +129,10 @@
    r.armR.rotation.x+=k*g[3];r.armL.rotation.x+=k*g[4];
    r.armR.rotation.z+=k*g[5];r.armL.rotation.z+=k*g[6];
   }
+  // Temel vuruşun ilk karelerinde pozun son düzeltmesini gardla birlikte söndür.
+  // Temasta sıfır. Yeni gardı ancak hareket tekrar başladığında kur.
+  if(bank&&r.kg170&&r.yaw&&(!P.act||m.flow)&&!r.ev215?.left&&!(P.hurt>0)&&!r.vA&&!CHG10.on)balance(r,m,c,hold,ph);
+  else m.flow=0;
  }
  // Kaçış, gövdeyi ayak çevresinde tam tur döndürmek yerine eklemlere
  // dağılır. Öne eğim, ön omuz, yan yatış, diz, ön adım, iniş eğimi, toparlanma.
@@ -157,18 +201,18 @@
    const result=draw.apply(this,arguments);recover(r,dt);return result;
   }
   if(!dt||!s||!active(r)){
-   if(r?.m215){r.m215.pending=false;r.m215.w=0;r.m215.pace=0;}
+   if(r?.m215){r.m215.flow=0;r.m215.pending=false;r.m215.w=0;r.m215.pace=0;}
    return draw.apply(this,arguments);
   }
   const p=P,c=p.cls,m=r.m215||(r.m215={stamp:-1,i:0,at:-10,w:0,pace:0,edge:0,pending:false,view:{}});
-  m.pending=false;
+  m.dt=Math.min(dt,.06);m.pending=false;
   const speed=unit180((s.spd||0)/4.2);
   m.pace+=(speed-m.pace)*(1-Math.exp(-dt*(speed>m.pace?14:10)));
   m.start=speed-m.pace;
   if(s.act&&s.act===p.act&&s.actDur>0&&primary(p)){
    // 64_anim bütün sınıflarda temel saldırıyı aynı üç hareketle maskeliyordu.
    // Yalnız o geçici pozu bırak; sendeleme, zafer ve diğer beceriler korunur.
-   if(r.vA&&!BASIC3.includes(r.vA.n))return draw.apply(this,arguments);
+   if(r.vA&&!BASIC3.includes(r.vA.n)){m.flow=0;return draw.apply(this,arguments);}
    if(r.vA)r.vA=null;
    if(m.stamp!==p.actStamp){
     // Mızrak 'line': oyun kombo sayacı yok. Yalnız görsel, araya başka beceri girince sıfırla.
@@ -192,7 +236,7 @@
    finish(r,m,c);return out;
   }
   const result=draw.apply(this,arguments);
-  if(s.act||r.vA||s.hurt>0){m.w=0;return result;}
+  if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;return result;}
   m.w+=(1-m.w)*(1-Math.exp(-dt*gait[c][5]));
   finish(r,m,c);
   return result;
