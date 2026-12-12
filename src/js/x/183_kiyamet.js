@@ -19,6 +19,7 @@
  pair183('OcakSancagi','assets/hero/ocaksancagi.glb?v=1b9d150a','Kral Muhafız Zırhı','Kıyamet Miğferi',2,3,'rahibe');
  pair183('GeceMuhru','assets/hero/gecemuhru.glb?v=abcfeb34','Mühür Zırhı','Yıldız Hâlesi',2,3,'rahip');
  pair183('YildizYarigi','assets/hero/yildizyarigi.glb?v=5b469280','Yıldız Örtüsü','Yıldız Hâlesi',2,3,'cadi');
+ pair183('KapiMuhru','assets/hero/kapimuhru.glb?v=2cca1052','Kral Muhafız Zırhı','Kıyamet Miğferi',2,3,'bekci');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
