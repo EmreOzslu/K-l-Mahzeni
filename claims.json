@@ -1,25 +1,24 @@
 {
   "version": 1,
   "claims": {
-    "FAB-MIZRAK-GONDER-1128": {
+    "KM20-BATCH-20261212": {
       "agent": "gpt-6.3-astra",
-      "id": "fab-mizrak-gonder-1128",
-      "branch": "dot/ultra-mizrak-gonder-1128",
-      "base": "8c4397dfb74b1a86f06d594cbff695ee377d8a3c",
-      "paths": [
-        "src/js/x/207_kizil_gonder.js"
-      ]
-    },
-    "FAB-CADI-YAGMUR-1228": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-cadi-yagmur-1228",
-      "branch": "dot/ultra-cadi-yagmur-1228",
-      "base": "d1089848a63f55ff2b156b87152b086a6bdaa8c6",
+      "id": "km20-batch-20261212",
+      "branch": "dot/km20-batch-20261212",
+      "base": "bf13dfb496b68304070f2ea9939a0f2b97b1c112",
       "paths": [
         "src/js/x/183_kiyamet.js",
         "tools/tests/kiyamet.py",
-        "tools/blender/yagmur_muhru.py",
-        "assets/hero/yagmurmuhru.glb"
+        "src/js/x/208_km20_silah_a.js",
+        "src/js/x/209_km20_silah_b.js",
+        "tools/blender/km20_sovalye.py",
+        "tools/blender/km20_bekci.py",
+        "tools/blender/km20_avci.py",
+        "tools/blender/km20_arbalet.py",
+        "tools/blender/km20_rahibe.py",
+        "tools/blender/km20_dansci.py",
+        "tools/blender/km20_cadi.py",
+        "tools/blender/km20_rahip.py"
       ]
     }
   }
