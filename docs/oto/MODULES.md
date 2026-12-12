@@ -450,3 +450,4 @@
 | `x/267_derinlik.js` | DERINLIK267 · V8-08 · Derinlik serisi: "bir kat daha mı, kaleye mi?" kararına gerçek bedel | 2 |
 | `x/268_donum.js` | DONUM268 · V8-09 · 250 katın ritmi: her diyarda (5 kat) bir dönüm katı ve bir güvenli oda | 6 |
 | `x/269_para.js` | PARA269 · V8-10 · Para akışı defteri: altın nereden geliyor, nereye gidiyor? | 5 |
+| `x/270_ilk15.js` | ILK270 · V8-12 · İlk dakikalarda yazı yağmurunu azaltma (ölçüm: tools/ilk15.py) | 1 |

@@ -243,7 +243,7 @@ function bossDefeated(e){shake(1);hitstop(.25);sfx('boss');after(.9,()=>sfx('vo_
  if(Z.floor<MAXFLOOR)addExit(Z,Z.arena.x,Z.arena.z,'bossexit');else addExit(Z,Z.arena.x,Z.arena.z,'town');setAmbience(ACTS[Z.act].amb);save();}
 function gainXp(n){if(P.lvl>=100){ilahXp(n);return;}P.xp+=n;while(P.xp>=xpNeed(P.lvl)&&P.lvl<100){P.xp-=xpNeed(P.lvl);P.lvl++;P.treePts++;calcStats();P.hp=ST.maxHp;P.mp=ST.maxMp;P.es=ST.maxEs;
  sfx('lvl');levelUpFx(true);masteryLevelUp();
- for(const k in SKILLS)if(SKILLS[k].lvl===P.lvl)msg(`Yeni beceri: <span style="color:#ffd890">${SKILLS[k].n}</span>`);for(const k in AURAS)if(AURAS[k].lvl===P.lvl)msg(`Yeni aura: <span style="color:#7fe0ff">${AURAS[k].n}</span>`);}}
+ const myS=(CLASSES[P.cls]&&CLASSES[P.cls].sk)||[];/* V8-12: yalnız kendi sınıfının becerisi duyurulur (önceden tüm sınıflarınki) */for(const k in SKILLS)if(SKILLS[k].lvl===P.lvl&&myS.includes(k))msg(`Yeni beceri: <span style="color:#ffd890">${SKILLS[k].n}</span>`);for(const k in AURAS)if(AURAS[k].lvl===P.lvl)msg(`Yeni aura: <span style="color:#7fe0ff">${AURAS[k].n}</span>`);}}
 /* seviye eğrisi: 20'ye kadar hızlı; 20'den sonra kademeli zorlaşır (80'de ×2,5); 80'den sonra ciddi zorlaşır; 95+ en ağır */
 const xpNeed=l=>Math.floor(45*Math.pow(l,1.62)*(l>20?1+(l-20)*.032:1)*(l>=80?Math.pow(1+(l-79)*.15,2):1)*(l>=95?1.6:1));
 
