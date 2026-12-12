@@ -66,17 +66,11 @@ const FULL268=(()=>{
    if(!p||!r?.hips||!r.head||!r.chest||SET.nf12||KOR182.reduce.matches||P.hurt>0||P.rig!==r||r.vA||CHG10.on)return;
    remember(r);
    const [yaw,push,drop,shoulder,lean,front]=p,dir=side(clip,step);
-   const inAttack=unit180(t/Math.max(.05,contact)),outAttack=unit180((t-contact)/Math.max(.08,1-contact));
-   const prep=t<contact?phase(inAttack,.04,.74)*(1-phase(inAttack,.89,1)) : 0;
-   const snap=t<contact?phase(inAttack,.67,1):1-phase(outAttack,.025,.58);
-   const brake=t>contact?phase(outAttack,.10,.39)*(1-phase(outAttack,.52,.97)):0;
+   const t0=FLUID269.sample(t,contact),lead=FLUID269.hip(t0),
+     upper=FLUID269.shoulder(t0),follow=FLUID269.step(t0),eyes=FLUID269.eyes(t0);
    const fin=step>=2?1:(step===1?.67:.73),amount=(special?.91:fin)*(1-.48*unit180((motion||0)/2.9));
-   // Mismatch between hips and shoulders winds up; aligned follow-through
-   // carries the strike. Bows and crossbows recoil along their own axis.
-   const turn=(-.72*prep+.94*snap+.33*brake)*yaw*dir*amount;
-   const shove=(-.52*prep+.76*snap+.38*brake)*push*front*amount;
-   const load=(.55*prep+.30*snap+.53*brake)*drop*amount;
-   const sway=(-.70*prep+.78*snap+.22*brake)*lean*dir*amount;
+   const turn=lead*yaw*dir*amount,shove=follow*push*front*amount,
+     load=FLUID269.press(t0)*drop*amount,sway=(lead*.64+follow*.49)*lean*dir*amount;
    const U0=r.legL,U1=r.legR,K0=r.kneeL,K1=r.kneeR;
    const planted=!LOW&&(motion||0)<1.2&&U0&&U1&&K0?.parent===U0&&K1?.parent===U1;
    if(planted){
@@ -92,13 +86,18 @@ const FULL268=(()=>{
     r.hips.updateWorldMatrix(false,false);
     pin(U0,K0,before[0],-1);pin(U1,K1,before[1],1);
    }
-   // Light footprint on fallback graphics: no extra leg solve, comparable silhouette.
-   const compensation=planted?.49:.86;
-   r.chest.rotation.y+=compensation*turn+shoulder*dir*amount*(.45*snap-.40*prep-.11*brake);
-   const pitch=(.23*snap+.13*brake-.14*prep)*amount*front;
-   r.chest.rotation.x+=pitch;r.head.rotation.x-=pitch*.64;
-   r.chest.rotation.z+=sway*1.15;
-   r.head.rotation.y-=turn*.31;r.head.rotation.z-=sway*.72;
+   // Upper body sails through instead of stopping at the hip's peak.
+   const chestYaw=shoulder*dir*amount*upper,dx=(upper*.16+follow*.10)*amount*front;
+   r.chest.rotation.y+=chestYaw+(planted?.18:.55)*turn;
+   r.chest.rotation.x+=dx;
+   r.chest.rotation.z+=sway*.83;
+   r.head.rotation.x-=dx*.67-eyes*.08*amount*front;
+   r.head.rotation.y-=chestYaw*.50+turn*.38-eyes*.16*dir*amount;
+   r.head.rotation.z-=sway*.76;
+   // GLB spine distributes a small follow-through across separate vertebrae.
+   // Foot and weapon IK run after this layer; no attachment is reparented.
+   const q=r.full268;q.flex=amount;
+   q.fx=dx*.26;q.fy=(upper-lead*.62)*.162*amount*dir;q.fz=sway*.38;
   }
  };
 })();

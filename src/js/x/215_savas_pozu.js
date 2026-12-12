@@ -493,7 +493,8 @@
    if(m.showStamp!==p.actStamp){m.showStamp=p.actStamp;m.showContact=show.skill==='b_sacma'&&p.actContactStamp07===p.actStamp?clamp((p.actContact07-.1)/p.actDur,.04,.9):impact180(p);}
    const view=m.view,phase=unit180(s.actT/s.actDur);
    view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;view.act=show.id;
-   view.actT=s.actDur*remap180(phase,m.showContact,show.cue);m.w=0;m.flow=0;
+   view.actFeetT=s.actDur*remap180(phase,m.showContact,show.cue);
+   view.actT=s.actDur*FLUID269.remap(phase,m.showContact,show.cue);m.w=0;m.flow=0;
    if(c==='avci'){r.cbS10=p.actStamp;r.cb10=0;}
    const out=draw.call(this,r,dt,view);FULL268.apply(r,c,phase,m.showContact,2,s.spd,view.act,true);bridge263(r,m,s,true,m.showContact);return out;
   }
@@ -509,11 +510,12 @@
     m.edge=m.w;m.stamp=p.actStamp;m.at=T;m.contact=impact180(p);
    }
    const view=m.view,phase=unit180(s.actT/s.actDur);
-   const contact=yarma17(p)?CH17.contact:m.contact;
+   const contact=m.contact;
    view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;
    const variant=namedVariant255(c,p.eq?.weapon,m.i)||alt[c]?.[r.wm10]?.[m.i]||(c==='sovalye'&&r.wm10==='sword'?sword267[m.i]:null);
    view.act=variant?.id||clips[c][m.i];
-   view.actT=s.actDur*remap180(phase,contact,variant?.cue||accents[c]?.[m.i]||.4);
+   const cue=variant?.cue||accents[c]?.[m.i]||.4;
+   view.actFeetT=s.actDur*remap180(phase,contact,cue);view.actT=s.actDur*FLUID269.remap(phase,contact,cue);
    // k_a_ adı GRIP10 çekişini açar; 91'in duvar saatine bağlı ikinci aynalamasını önle.
    if(c==='avci'){r.cbS10=p.actStamp;r.cb10=0;}
    // Gardı tek karede düşürme. Gerçek temas çevresinde %0 katkı;

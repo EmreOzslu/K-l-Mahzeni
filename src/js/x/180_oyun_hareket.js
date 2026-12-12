@@ -125,6 +125,7 @@ function applyBody180(r,K,p=P,stamp=last){
  }
  if(!bank?.data)return false;
  for(const x of S.phaseBones)x.b.b.quaternion.multiply(x.pose);
+ FLUID269.spine(K.bones,r.full268);
  return true;
 }
 /* 2-bone IK: solve length-constrained ankle target, keeping the existing knee bend

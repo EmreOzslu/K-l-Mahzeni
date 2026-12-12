@@ -11906,8 +11906,9 @@ function animRig(r,dt,s){
   else if(s.act==='cast'){const k=Math.sin(t*Math.PI);aL=aR=-1.25-k*.7;aLz=.3;aRz=-.3;chX-=.12*k;}
   else if(s.act==='slam'){if(t<.45){const e=easeOut(t/.45);aL=aR=lerp(0,-3,e);chX=lerp(chX,-.25,e);}else{const k=easeOut((t-.45)/.55);aL=aR=lerp(-3,.5,k);chX=lerp(-.25,.55,k);}}
   else if(s.act==='shoot'){aL=-1.55;aR=-1.45+t*.25;aRz=.35;aLz=-.05;}
-  else if(ANIMS[s.act]){const p=poseAt(ANIMS[s.act],t);if(p.aL!==undefined)aL=p.aL;if(p.aR!==undefined)aR=p.aR;if(p.aLz!==undefined)aLz=.08+p.aLz;if(p.aRz!==undefined)aRz=-.08+p.aRz;
-   chX+=p.chX;chY=p.chY;chZ=p.chZ;bY=p.y;bSp=p.sp;bFw=p.fw;kn=p.lg;kk=p.lk;hdX=p.hd;}
+  else if(ANIMS[s.act]){const keys=ANIMS[s.act],p=poseAt(keys,t),f=Number.isFinite(s.actFeetT)?clamp(s.actFeetT/s.actDur,0,1):t;
+   const lower=Math.abs(t-f)>.0001?poseAt(keys,f):p;if(p.aL!==undefined)aL=p.aL;if(p.aR!==undefined)aR=p.aR;if(p.aLz!==undefined)aLz=.08+p.aLz;if(p.aRz!==undefined)aRz=-.08+p.aRz;
+   chX+=p.chX;chY=p.chY;chZ=p.chZ;bY=lower.y;bSp=lower.sp;bFw=lower.fw;kn=lower.lg;kk=lower.lk;hdX=p.hd;}
  }
  chX-=s.hurt*.55;
  r.armL.rotation.set(aL,0,aLz);r.armR.rotation.set(aR,0,aRz);r.chest.rotation.set(chX,chY,chZ);
@@ -20028,8 +20029,10 @@ function whipElbow10(t){if(t<.22)return 1.05*smooth(t/.22);if(t<.36)return lerp(
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);if(!r||!r.knee10||!dt)return;try{
  /* --- kırbaç --- */
  if(s.act&&ANIMS[s.act]&&s.actDur>0){const t=clamp(s.actT/s.actDur,0,1);const w=t>.88?(1-t)/.12:1;
-  const keys=ANIMS[s.act];const lead=Math.min(1,t+.08/s.actDur);const cy=poseAt(keys,t).chY||0,ly=poseAt(keys,lead).chY||0;
-  const hl=(ly-cy)*.45*w;r.hips.rotation.y+=hl;r.chest.rotation.y-=hl*.75;
+  const keys=ANIMS[s.act],foot=Number.isFinite(s.actFeetT)?clamp(s.actFeetT/s.actDur,0,1):t;
+  const lead=Math.min(1,foot+.08/s.actDur),fw=foot>.88?(1-foot)/.12:1;
+  const cy=poseAt(keys,foot).chY||0,ly=poseAt(keys,lead).chY||0;
+  const hl=(ly-cy)*.45*fw;r.hips.rotation.y+=hl;r.chest.rotation.y-=hl*.75;
   const e=whipElbow10(t);const bR=-r.elbowR.rotation.x;r.elbowR.rotation.x=-(bR+(e-bR)*w);
   if(twoH10(s.act)){const bL=-r.elbowL.rotation.x;r.elbowL.rotation.x=-(bL+(e*.85-bL)*w);}}
  /* --- sınıfa özel takla (yalnız yerel oyuncu; Avcı klasik akrobatik perendeyi korur) --- */
@@ -38920,6 +38923,7 @@ function applyBody180(r,K,p=P,stamp=last){
  }
  if(!bank?.data)return false;
  for(const x of S.phaseBones)x.b.b.quaternion.multiply(x.pose);
+ FLUID269.spine(K.bones,r.full268);
  return true;
 }
 /* 2-bone IK: solve length-constrained ankle target, keeping the existing knee bend
@@ -42962,7 +42966,8 @@ let basicGrip267=()=>{};
    if(m.showStamp!==p.actStamp){m.showStamp=p.actStamp;m.showContact=show.skill==='b_sacma'&&p.actContactStamp07===p.actStamp?clamp((p.actContact07-.1)/p.actDur,.04,.9):impact180(p);}
    const view=m.view,phase=unit180(s.actT/s.actDur);
    view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;view.act=show.id;
-   view.actT=s.actDur*remap180(phase,m.showContact,show.cue);m.w=0;m.flow=0;
+   view.actFeetT=s.actDur*remap180(phase,m.showContact,show.cue);
+   view.actT=s.actDur*FLUID269.remap(phase,m.showContact,show.cue);m.w=0;m.flow=0;
    if(c==='avci'){r.cbS10=p.actStamp;r.cb10=0;}
    const out=draw.call(this,r,dt,view);FULL268.apply(r,c,phase,m.showContact,2,s.spd,view.act,true);bridge263(r,m,s,true,m.showContact);return out;
   }
@@ -42978,11 +42983,12 @@ let basicGrip267=()=>{};
     m.edge=m.w;m.stamp=p.actStamp;m.at=T;m.contact=impact180(p);
    }
    const view=m.view,phase=unit180(s.actT/s.actDur);
-   const contact=yarma17(p)?CH17.contact:m.contact;
+   const contact=m.contact;
    view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;
    const variant=namedVariant255(c,p.eq?.weapon,m.i)||alt[c]?.[r.wm10]?.[m.i]||(c==='sovalye'&&r.wm10==='sword'?sword267[m.i]:null);
    view.act=variant?.id||clips[c][m.i];
-   view.actT=s.actDur*remap180(phase,contact,variant?.cue||accents[c]?.[m.i]||.4);
+   const cue=variant?.cue||accents[c]?.[m.i]||.4;
+   view.actFeetT=s.actDur*remap180(phase,contact,cue);view.actT=s.actDur*FLUID269.remap(phase,contact,cue);
    // k_a_ adı GRIP10 çekişini açar; 91'in duvar saatine bağlı ikinci aynalamasını önle.
    if(c==='avci'){r.cbS10=p.actStamp;r.cb10=0;}
    // Gardı tek karede düşürme. Gerçek temas çevresinde %0 katkı;
@@ -45387,17 +45393,11 @@ const FULL268=(()=>{
    if(!p||!r?.hips||!r.head||!r.chest||SET.nf12||KOR182.reduce.matches||P.hurt>0||P.rig!==r||r.vA||CHG10.on)return;
    remember(r);
    const [yaw,push,drop,shoulder,lean,front]=p,dir=side(clip,step);
-   const inAttack=unit180(t/Math.max(.05,contact)),outAttack=unit180((t-contact)/Math.max(.08,1-contact));
-   const prep=t<contact?phase(inAttack,.04,.74)*(1-phase(inAttack,.89,1)) : 0;
-   const snap=t<contact?phase(inAttack,.67,1):1-phase(outAttack,.025,.58);
-   const brake=t>contact?phase(outAttack,.10,.39)*(1-phase(outAttack,.52,.97)):0;
+   const t0=FLUID269.sample(t,contact),lead=FLUID269.hip(t0),
+     upper=FLUID269.shoulder(t0),follow=FLUID269.step(t0),eyes=FLUID269.eyes(t0);
    const fin=step>=2?1:(step===1?.67:.73),amount=(special?.91:fin)*(1-.48*unit180((motion||0)/2.9));
-   // Mismatch between hips and shoulders winds up; aligned follow-through
-   // carries the strike. Bows and crossbows recoil along their own axis.
-   const turn=(-.72*prep+.94*snap+.33*brake)*yaw*dir*amount;
-   const shove=(-.52*prep+.76*snap+.38*brake)*push*front*amount;
-   const load=(.55*prep+.30*snap+.53*brake)*drop*amount;
-   const sway=(-.70*prep+.78*snap+.22*brake)*lean*dir*amount;
+   const turn=lead*yaw*dir*amount,shove=follow*push*front*amount,
+     load=FLUID269.press(t0)*drop*amount,sway=(lead*.64+follow*.49)*lean*dir*amount;
    const U0=r.legL,U1=r.legR,K0=r.kneeL,K1=r.kneeR;
    const planted=!LOW&&(motion||0)<1.2&&U0&&U1&&K0?.parent===U0&&K1?.parent===U1;
    if(planted){
@@ -45413,15 +45413,70 @@ const FULL268=(()=>{
     r.hips.updateWorldMatrix(false,false);
     pin(U0,K0,before[0],-1);pin(U1,K1,before[1],1);
    }
-   // Light footprint on fallback graphics: no extra leg solve, comparable silhouette.
-   const compensation=planted?.49:.86;
-   r.chest.rotation.y+=compensation*turn+shoulder*dir*amount*(.45*snap-.40*prep-.11*brake);
-   const pitch=(.23*snap+.13*brake-.14*prep)*amount*front;
-   r.chest.rotation.x+=pitch;r.head.rotation.x-=pitch*.64;
-   r.chest.rotation.z+=sway*1.15;
-   r.head.rotation.y-=turn*.31;r.head.rotation.z-=sway*.72;
+   // Upper body sails through instead of stopping at the hip's peak.
+   const chestYaw=shoulder*dir*amount*upper,dx=(upper*.16+follow*.10)*amount*front;
+   r.chest.rotation.y+=chestYaw+(planted?.18:.55)*turn;
+   r.chest.rotation.x+=dx;
+   r.chest.rotation.z+=sway*.83;
+   r.head.rotation.x-=dx*.67-eyes*.08*amount*front;
+   r.head.rotation.y-=chestYaw*.50+turn*.38-eyes*.16*dir*amount;
+   r.head.rotation.z-=sway*.76;
+   // GLB spine distributes a small follow-through across separate vertebrae.
+   // Foot and weapon IK run after this layer; no attachment is reparented.
+   const q=r.full268;q.flex=amount;
+   q.fx=dx*.26;q.fy=(upper-lead*.62)*.162*amount*dir;q.fz=sway*.38;
   }
  };
+})();
+
+/* 256 · Sadece animasyon: kesintisiz tempo ve eklemlere yayılan ağırlık.
+   Diğer oyunlardan iskelet/poz/varlık alınmaz. Temas anı bire bir korunur. */
+const FLUID269=(()=>{
+ function hermite(a,b,da,db,h,t){
+  const w=t*t,k=w*t;
+  return (2*k-3*w+1)*a+(k-2*w+t)*h*da+(-2*k+3*w)*b+(k-w)*h*db;
+ }
+ function tangent(a,b,h0,h1){
+  if(a*b<=0)return 0;
+  const A=2*h1+h0,B=h1+2*h0;
+  return (A+B)/(A/a+B/b);
+ }
+ // Split at the existing strike accent; both sides use the same derivative.
+ function remap(t,c,a){
+  t=unit180(t);c=clamp(c,.04,.95);a=clamp(a,.04,.95);
+  const h=1-c,u=a/c,v=(1-a)/h,d=tangent(u,v,c,h);
+  return t<=c?hermite(0,a,.72*u,d,c,t/c):hermite(a,1,d,.67*v,h,(t-c)/h);
+ }
+ function lane(data){
+  const d=data.map(([t,v],i)=>{
+   if(!i||i===data.length-1)return 0;
+   const [a,x]=data[i-1],[b,y]=data[i+1];
+   return tangent((v-x)/(t-a),(y-v)/(b-t),t-a,b-t);
+  });
+  return t=>{
+   if(t<=data[0][0])return data[0][1];
+   let i=0;while(i<data.length-2&&t>data[i+1][0])i++;
+   const [a,x]=data[i],[b,y]=data[i+1];
+   return hermite(x,y,d[i],d[i+1],b-a,unit180((t-a)/(b-a)));
+  };
+ }
+ // Different peaks at the pelvis, chest and recovery. Let the pelvis
+ // initiate while the blade stays in its authored position at contact.
+ const hip=lane([[-1,0],[-.69,-.44],[-.42,-.61],[-.25,-.18],[-.11,.48],[.03,.82],[.21,.94],[.46,.65],[.72,.25],[1,0]]);
+ const shoulder=lane([[-1,0],[-.73,-.21],[-.46,-.55],[-.20,-.38],[-.04,.26],[.14,.69],[.34,.95],[.56,.67],[.80,.24],[1,0]]);
+ const press=lane([[-1,0],[-.64,.20],[-.36,.43],[-.12,.47],[.08,.54],[.28,.70],[.54,.47],[.80,.12],[1,0]]);
+ const step=lane([[-1,0],[-.61,-.27],[-.36,-.33],[-.12,.08],[.09,.43],[.32,.72],[.55,.51],[.81,.12],[1,0]]);
+ const eyes=lane([[-1,0],[-.65,-.13],[-.43,-.25],[-.16,-.15],[.06,.04],[.32,.34],[.57,.44],[.80,.19],[1,0]]);
+ function sample(t,c){return 2*remap(t,c,.5)-1;}
+ const Q=new THREE.Quaternion(),E=new THREE.Euler(0,0,0,'YXZ');
+ function spine(k,s){
+  if(!s?.on||SET.nf12||KOR182.reduce.matches||!(s.flex>0))return;
+  for(const {b,n} of k){
+   const w=n==='spine_01'?.18:n==='spine_02'?.46:n==='spine_03'?.36:n==='neck_01'?-.21:0;
+   if(w){E.set(s.fx*w,s.fy*w,s.fz*w);b.quaternion.multiply(Q.setFromEuler(E));}
+  }
+ }
+ return {remap,sample,hip,shoulder,press,step,eyes,spine};
 })();
 
 })();

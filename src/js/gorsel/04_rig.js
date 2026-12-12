@@ -106,8 +106,9 @@ function animRig(r,dt,s){
   else if(s.act==='cast'){const k=Math.sin(t*Math.PI);aL=aR=-1.25-k*.7;aLz=.3;aRz=-.3;chX-=.12*k;}
   else if(s.act==='slam'){if(t<.45){const e=easeOut(t/.45);aL=aR=lerp(0,-3,e);chX=lerp(chX,-.25,e);}else{const k=easeOut((t-.45)/.55);aL=aR=lerp(-3,.5,k);chX=lerp(-.25,.55,k);}}
   else if(s.act==='shoot'){aL=-1.55;aR=-1.45+t*.25;aRz=.35;aLz=-.05;}
-  else if(ANIMS[s.act]){const p=poseAt(ANIMS[s.act],t);if(p.aL!==undefined)aL=p.aL;if(p.aR!==undefined)aR=p.aR;if(p.aLz!==undefined)aLz=.08+p.aLz;if(p.aRz!==undefined)aRz=-.08+p.aRz;
-   chX+=p.chX;chY=p.chY;chZ=p.chZ;bY=p.y;bSp=p.sp;bFw=p.fw;kn=p.lg;kk=p.lk;hdX=p.hd;}
+  else if(ANIMS[s.act]){const keys=ANIMS[s.act],p=poseAt(keys,t),f=Number.isFinite(s.actFeetT)?clamp(s.actFeetT/s.actDur,0,1):t;
+   const lower=Math.abs(t-f)>.0001?poseAt(keys,f):p;if(p.aL!==undefined)aL=p.aL;if(p.aR!==undefined)aR=p.aR;if(p.aLz!==undefined)aLz=.08+p.aLz;if(p.aRz!==undefined)aRz=-.08+p.aRz;
+   chX+=p.chX;chY=p.chY;chZ=p.chZ;bY=lower.y;bSp=lower.sp;bFw=lower.fw;kn=lower.lg;kk=lower.lk;hdX=p.hd;}
  }
  chX-=s.hurt*.55;
  r.armL.rotation.set(aL,0,aLz);r.armR.rotation.set(aR,0,aRz);r.chest.rotation.set(chX,chY,chZ);
