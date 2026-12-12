@@ -4,7 +4,7 @@ Her türü aynı katta (aynı bölge çarpanı) doğurur, sabit bir başvuru vur
 oyuncuya saniye başı hasarını (özellik çarpanlarıyla) tahmin eder. Tehdit = öldürme süresi × saniye başı hasar.
 Her EN12 türü kendi taban türüne (tehdit/taban 0,6 altı ya da perde ortancasından güçlüyken 1,8 üstü = aykırı) ve aynı perdedeki eski türlerin ortancasına (0,35 altı = aykırı; ağır tabanlar tasarım gereği ortancanın üstünde olabilir) oranlanır.
 Kullanım: python3 tools/denge.py [--json]   (çıkış kodu: aykırı varsa 1)
-V8-11 · --sim: sınıf × yükseliş build simülasyonu, kat eğrisi boyunca (10/50/100/150/200/250).
+V8-11 · --sim: sınıf × yükseliş build simülasyonu, kat eğrisi boyunca (12/48/98/148/198/248; patron katları hariç).
   Her build: yeni karakter değerleri + o katın seviyesinde seed'li nadir eşya takımı (silah sınıfa uygun) + yükseliş düğümleri
   (patron başına 2 puan: kat 51+ → 2, 101+ → 4). DPS = sayfa DPS'i: skillInst hasar paketi × düşman direnci × kritik beklentisi × hız (attack: aspd, büyü: cspd),
   iki yüklü beceriden iyisi. EHP = (can+KK) / gerçek alınan hasar oranı (enemyHitPlayer, fiziksel+3 element ortalaması, 40 vuruş seed'li).
@@ -84,7 +84,7 @@ SIMF=r"""(f=>{let a=f*7919+13;const R0=Math.random,rnd=()=>{a=a+0x6D2B79F5|0;let
 
 async def sim():
     import math
-    FL=[10,50,100,150,200,250]; res=[]
+    FL=[12,48,98,148,198,248]; res=[]  # perde patron katları (50, 100…) temsil etmez: sıradan katlar
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))[0],args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
         pg=await (await b.new_context(viewport={'width':640,'height':400})).new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200]))
