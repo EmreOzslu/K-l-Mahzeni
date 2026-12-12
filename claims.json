@@ -1,16 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-BEKCI-SILAH-0626": {
-      "agent": "gpt-6.3-astra",
-      "branch": "dot/ultra-bekci-silah-0626",
-      "paths": [
-        "src/js/x/182_yedinci_kor.js",
-        "src/js/x/185_bekci_zincir.js"
-      ],
-      "id": "fab-bekci-silah-0626",
-      "base": "9c48cfc93ad3a0fc55f0e7627e1670bd5742ee73"
-    },
     "FAB-CADI-TAC-0626": {
       "agent": "gpt-6.3-astra",
       "branch": "dot/ultra-cadi-tac-0626",
