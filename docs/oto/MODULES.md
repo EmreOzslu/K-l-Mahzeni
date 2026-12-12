@@ -404,3 +404,4 @@
 | `x/197_kiyamet_disi.js` | 197 · Kıyamet Dişi. Dumanlı camda iki fay, arada asılı ayaz mührü. | 4 |
 | `x/198_falanks_kargisi.js` | 198 · Falanks Kargısı. Kat kat tunç tören arması, iki kül kurdelesi; | 4 |
 | `x/199_hilal_bicaklari.js` | 199 · Hilal Bıçakları: isli talim ayları, çentikli kalay ve hardal sargı. | 3 |
+| `x/200_kul_kilici.js` | 200 · Kül Kılıcı. Ocak isi, kör perçinler ve parçalı kül şeridi. | 3 |
