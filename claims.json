@@ -1,16 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-CADI-ASA-0626": {
-      "agent": "gpt-6.3-astra",
-      "branch": "dot/ultra-cadi-asa-0626",
-      "paths": [
-        "src/js/x/182_yedinci_kor.js",
-        "src/js/x/186_kiyamet_asasi.js"
-      ],
-      "id": "fab-cadi-asa-0626",
-      "base": "5e5206f787aadd26e137a7c7039a250fbbc8c985"
-    },
     "FAB-ARB-PERDE": {
       "agent": "gpt-6.3-astra",
       "id": "fab-arb-perde",
