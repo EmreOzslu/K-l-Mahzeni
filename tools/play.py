@@ -30,6 +30,9 @@ async def main():
         await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
         await pg.wait_for_selector('#cName', state='visible', timeout=120000); await pg.fill('#cName', 'Bot')
         await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
+        # V8-04: yeni karakter gemi açılışıyla (MODE ship176) ve giriş rehberiyle başlar; bot oynanışı dener, sinematiği geçer
+        await ev("(()=>{try{if(MODE==='ship176'&&typeof shipFinish176==='function')shipFinish176();}catch(e){}return 1})()"); await pg.wait_for_timeout(2500); await ev(clean)
+        await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)
         ok(await ev("MODE==='play'&&!!P"), 'oyun başladı')
         await ev("(()=>{enterFloor(1,1);return 1})()"); await pg.wait_for_timeout(5000); await ev(clean)
         ok(await ev("inDungeon()"), 'zindana girildi')
