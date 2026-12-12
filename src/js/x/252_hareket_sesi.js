@@ -94,7 +94,8 @@ const cue262=(()=>{
    if(playing>=cap)return false;
    const source=c.createBufferSource(),g=c.createGain();
    source.buffer=getBuffer(c,q,phase,hard);
-   const gain=phase==='wind'?.17:phase==='rest'?.13:phase==='hit'?(hard?.63:.53):phase==='wave'?.39:.38;
+   const epic=phase==='hit'&&EPIC266.strong(q.s);
+   const gain=epic?.67:phase==='wind'?.17:phase==='rest'?.13:phase==='hit'?(hard?.63:.53):phase==='wave'?.39:.38;
    g.gain.value=gain*(phase==='hit'?Math.min(1,+SET.impact):1)*(VOL10.ok?1:clamp(+SET.sfxVol,0,1));
    source.connect(g);g.connect(AU.m);
    source.onended=()=>{if(ctx===c)playing=Math.max(0,playing-1);source.disconnect();g.disconnect();};

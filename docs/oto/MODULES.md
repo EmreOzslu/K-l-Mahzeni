@@ -432,5 +432,6 @@
 | `x/235_ilk_yukseltme.js` | First-floor equipment coaching follows actual pickup/equip; never selects or equips an item. | 2 |
 | `x/238_ilah_kusagi.js` | 238 · İlahlıkta dövülmüş sırt kuşağı: bir opak ağ, parçacık/ışık yok. Karakterin teçhizatı değişmez. | 4 |
 | `x/251_kumas_esneme.js` | 251 · Legendary cloth by class. The metal and normal cape do not share these morphs. | 6 |
-| `x/252_hareket_sesi.js` | 252 · Gerçek beceri olaylarına bağlı, özgün savaş sesleri. | 7 |
+| `x/252_hareket_sesi.js` | 252 · Gerçek beceri olaylarına bağlı, özgün savaş sesleri. | 8 |
 | `x/253_darbe_yuzeyi.js` | 253 · Malzeme geri bildirimi: zırhlı isabet, rakip kalkanı ve emilim. | 4 |
+| `x/254_agir_bitis.js` | 254 · Ağır tutuş ve doğrulanmış bitiriş. Sadece yerel çizim/ses; | 4 |

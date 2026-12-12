@@ -505,7 +505,7 @@
    const back=(phase-contact)/Math.max(.1,1-contact);
    m.w=m.edge*(1-ease180(phase/Math.max(.025,.62*contact)))+ease180((back-.5)*2);
    const out=draw.call(this,r,dt,view);
-   finish(r,m,c);bridge263(r,m,s,true,contact);return out;
+   finish(r,m,c);EPIC266.weight(r,c,phase,contact,m.i);bridge263(r,m,s,true,contact);return out;
   }
   const result=draw.apply(this,arguments);
   if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;m.bridge=null;return result;}

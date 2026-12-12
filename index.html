@@ -12657,6 +12657,7 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  if(P.buff.hirs&&chance(.25))dropGold(RI(1,4)*(1+Z.alvl*.3),e.x+R(-.5,.5),e.z+R(-.5,.5));
  const kd=o.kb||(s.atk?2.5:1.2);if(!e.boss&&o.fx!=null){const l=Math.hypot(e.x-o.fx,e.z-o.fz)||1;e.kb[0]+=(e.x-o.fx)/l*kd;e.kb[1]+=(e.z-o.fz)/l*kd;}
  if(top==='phys'||s.atk)blood(e.x,.9,e.z,crit?10:5);
+ EPIC266.hit(e,s,o);
  const metalVoice=surface265.armor(e,s,o,top);
  const voiced=cue262.hit(e,s,crit,o,metalVoice)||metalVoice;
  if(crit){if(!voiced)sfx('crit');hitstop(.05);if(melee)shake(.12);}else if(!voiced)sfx(melee?'flesh':'hit');if(!voiced&&melee&&(e.max>60||e.res.phys>0))sfx('clang');
@@ -12828,7 +12829,7 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  const fire=()=>{if(melee){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
  const dl=melee?Math.min(.17,P.actDur*.32):['proj','chain'].includes(sk.a)?Math.min(.1,P.actDur*.27):0;
  P.actContact07=dl+firstSkillImpact07(s);P.actContactStamp07=P.actStamp;
- surface265.accept(s);cue262.begin(s,idx);
+ surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);
  if(dl>0)P.pend={t:dl,fn:fire};else fire();if(P.cls==='arbalet'&&(sk.tags.includes('projectile')||sk.a==='cone'))after(.05,()=>{if(!cue262.released(s))sfx('xb');});netUseSkill(key,t);
  if(idx===0&&s.combo!=null)mOnCombo(s,s.combo);comboCheck(sk,s,t);
  if(sk.gen&&!ST.bloodMagic)P.mp=Math.min(ST.maxMp,P.mp+sk.gen);
@@ -23325,7 +23326,7 @@ function r2Book(r){if(r.book2||LOW||!r.handL)return;if(!R2BK){const cv=new THREE
  try{
   const wm=r.wm10;
   /* Y10: iki elli silahta kalkan yok */
-  if(r.shield)r.shield.visible=!GRIP15.two[wm];
+  if(r.shield)r.shield.visible=!GRIP15.two[wm]&&EPIC266.hand(r)===null;
   const local=typeof P!=='undefined'&&P&&r===P.rig;if(LOW&&!local)return;
   const K=r2Key(r),cw=R2.cr[wm];if(!K&&!cw)return;
   const st=r.r2||(r.r2={cb:0,act:0,on:1});
@@ -42356,7 +42357,7 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   if(!P||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||!P.eq?.weapon||P.dead||P.riding||P.jump||P.roll>0||r.roll10)return result;
   const spear=P.cls==='rahibe'&&r.wm10==='spear',cross=P.cls==='arbalet'&&r.wm10==='xbow';
   const m=r.wm10,knight=P.cls==='sovalye'&&(m==='great'||m==='axe'||m==='hammer');
-  const heavy=knight||(P.cls==='rahip'&&m==='scythe');
+  const named=EPIC266.hand(r),heavy=named!==null||knight||(P.cls==='rahip'&&m==='scythe');
   if(heavy&&(r.shield?.visible||r.book2?.visible||r.weaponL10?.visible))return result;
   const K=r.kg170,W=r.weapon,R=K?.grip?.R,L=K?.grip?.L;
   if(!K?.s?.parent||!K.s.visible||!W?.visible||!R?.[3]?.parent||!L?.[3]?.parent||!R[4]||!L[4]||VK72.cur||VK72.preview)return result;
@@ -42377,7 +42378,7 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   if(!(radius>.2&&span>.2))return result;
   // Kısa balta/çekiç sapının arkası avuçtan kısa. Bu modellerde ikinci
   // eli öne al. Yer Kıran ve tırpanların arka sargısı ise -0.21'e uzanır.
-  const z=spear?.34:cross?.27:m==='great'?-.12:m==='scythe'||W.kor182?.kit===KIT182.get('n_yar')?-.21:.18;
+  const z=named??(spear?.34:cross?.27:m==='great'?-.12:m==='scythe'||W.kor182?.kit===KIT182.get('n_yar')?-.21:.18);
   const grip=pos(V[2],r.handR),guide=V[3].set(0,cross?-.025:0,z).applyMatrix4(W.matrixWorld);
   // En küçük gerekli taşıma: destek erişemezse iki avucu birlikte yaklaştır.
   const offset=V[4].subVectors(guide,left),move=V[5].copy(offset).clampLength(0,span).sub(offset);
@@ -42910,7 +42911,7 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
    const back=(phase-contact)/Math.max(.1,1-contact);
    m.w=m.edge*(1-ease180(phase/Math.max(.025,.62*contact)))+ease180((back-.5)*2);
    const out=draw.call(this,r,dt,view);
-   finish(r,m,c);bridge263(r,m,s,true,contact);return out;
+   finish(r,m,c);EPIC266.weight(r,c,phase,contact,m.i);bridge263(r,m,s,true,contact);return out;
   }
   const result=draw.apply(this,arguments);
   if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;m.bridge=null;return result;}
@@ -44975,7 +44976,8 @@ const cue262=(()=>{
    if(playing>=cap)return false;
    const source=c.createBufferSource(),g=c.createGain();
    source.buffer=getBuffer(c,q,phase,hard);
-   const gain=phase==='wind'?.17:phase==='rest'?.13:phase==='hit'?(hard?.63:.53):phase==='wave'?.39:.38;
+   const epic=phase==='hit'&&EPIC266.strong(q.s);
+   const gain=epic?.67:phase==='wind'?.17:phase==='rest'?.13:phase==='hit'?(hard?.63:.53):phase==='wave'?.39:.38;
    g.gain.value=gain*(phase==='hit'?Math.min(1,+SET.impact):1)*(VOL10.ok?1:clamp(+SET.sfxVol,0,1));
    source.connect(g);g.connect(AU.m);
    source.onended=()=>{if(ctx===c)playing=Math.max(0,playing-1);source.disconnect();g.disconnect();};
@@ -45118,6 +45120,102 @@ const surface265=(()=>{
    const id=broken?'shatter':'absorb',v=play(id);let visible=false;
    try{visible=mark(id,P,src?.x??P.x,src?.z??P.z);}catch(_){}
    return (v?1:0)|(visible?2:0);
+  }
+ };
+})();
+
+/* 254 · Ağır tutuş ve doğrulanmış bitiriş. Sadece yerel çizim/ses;
+   silah sınıfı, isabet anı, menzil, girdi ve hasar değişmez. */
+const EPIC266=(()=>{
+ const styles={
+  blade:{a:1.22,r:1.25,w:.27,h:.29,side:1,size:1.06,col:[0x7d3822,0xd58b57,0xf0bf82],life:.25},
+  axe:{a:1.05,r:1.18,w:.34,h:.53,side:-1,size:1.04,col:[0x77452d,0xbd884f,0xe9bd7f],life:.24},
+  mass:{a:.88,r:1.28,w:.29,h:.09,side:1,size:1.00,col:[0x664736,0xc4905d,0xdcbc89],life:.28},
+  sickle:{a:1.35,r:1.26,w:.235,h:.40,side:-1,size:1.09,col:[0x682432,0xb85e69,0xe5a29b],life:.27},
+  point:{a:.48,r:1.34,w:.185,h:.18,side:1,size:.90,col:[0x6f442b,0xc99a58,0xeac88e],life:.22}
+ };
+ const moves={sovalye:'s_yarma',bekci:'z_savur',rahip:'r_kesik',rahibe:'m_durtus'},hands={
+  sovalye:[-.125,-.127,-.125],bekci:[.193,.208,.225]
+ };
+ const cached={},casts=new WeakMap(),active=new Set();
+ function hand(r){
+  if(!P||r!==P.rig||MODE!=='play'||Z?.kind!=='dungeon'||P.dead||P.riding||P.jump||
+     P.roll>0||P.dashS||P.leap||r.roll10||!r.kg170?.s?.visible||!r.weapon?.visible)return null;
+  const it=P.eq?.weapon,list=hands[P.cls],style=P.cls==='sovalye'?'sword':'flail';
+  if(!it||!list||it.uid||r.wm10!==style||r.weapon.kor182?.kit?.base!==it.base)return null;
+  const n=EXTRA247[P.cls].indexOf(it.base);return n<0?null:list[n];
+ }
+ function type(m){return m==='sword'||m==='great'?'blade':m==='axe'?'axe':m==='hammer'||m==='mace'||m==='flail'?'mass':m==='scythe'?'sickle':m==='spear'?'point':null;}
+ function geometry(key,steps){
+  const id=key+':'+steps;if(cached[id])return cached[id];
+  const f=styles[key],pts=[],rgb=[],cs=f.col.map(c=>new THREE.Color(c));
+  function vertex(t,l){
+   const a=(t-.53)*f.a*2,arch=Math.max(0,Math.sin(t*Math.PI))**.62;
+   const radial=f.r-f.w*arch*l,side=f.side,flat=key==='point'?.34:1;
+   const x=Math.sin(a)*radial*side*flat,z=Math.cos(a)*radial-(key==='point'?.32:.77);
+   const y=key==='mass'?.04+.12*arch*(1-l):.10+f.h*t+.16*arch*(1-l);
+   pts.push(x,y,z);
+   const c=cs[l===0?1:l<.3?2:0],strength=.45+.55*arch;
+   rgb.push(c.r*strength,c.g*strength,c.b*strength);
+  }
+  for(let i=0;i<steps;i++)for(const [a,b] of [[0,.18],[.18,1]]){
+   const t=i/steps,u=(i+1)/steps;
+   vertex(t,a);vertex(t,b);vertex(u,b);vertex(t,a);vertex(u,b);vertex(u,a);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));return cached[id]=g;
+ }
+ function present(e,q,o){
+  for(const m of active)if(!m.parent){active.delete(m);m.material.dispose();}
+  if(SET.nf12||KOR182.reduce.matches||!FX13.on||fxLv110()===0||!(+SET.impact>0)||
+     e.rig?.root?.visible===false||active.size>=(LOW||MID?1:2))return;
+  const f=styles[q.type],dx=e.x-o.fx,dz=e.z-o.fz,k=Math.hypot(dx,dz)||1,ux=dx/k,uz=dz/k;
+  const a=new THREE.Mesh(geometry(q.type,LOW?8:MID?12:20),new THREE.MeshBasicMaterial({
+   vertexColors:true,transparent:true,opacity:.86,side:THREE.DoubleSide,depthWrite:false
+  }));
+  a.name='epic266:'+q.type;a.position.set(e.x-ux*.24,q.type==='mass'?.19:.64,e.z-uz*.24);
+  a.rotation.y=Math.atan2(ux,uz);a.scale.setScalar(f.size*.78);
+  a.renderOrder=5;active.add(a);
+  a.material.addEventListener('dispose',()=>active.delete(a));
+  addFx(a,f.life,(m,t)=>{
+   m.scale.setScalar(f.size*(.78+.44*easeOut(t)));
+   m.rotation.y=Math.atan2(ux,uz)+f.side*.26*easeOut(t);
+   m.material.opacity=.88*(1-t*t)*Math.min(1,(1-t)*5);
+  });
+ }
+ return {
+  hand,
+  accept(s,idx){
+   if(idx!==0||MODE!=='play'||Z?.kind!=='dungeon'||P.dead||NET.cosm||
+      P.act==='rollstrike'||moves[P.cls]!==s.key)return;
+   const w=P.eq?.weapon,m=w?.m,k=type(m),step=s.combo??(P.cls==='rahibe'?cue262.stage(P):0);
+   if(!k||!(step>=2))return;
+   casts.set(s,{w,type:k,p:P,z:Z,stamp:P.actStamp,done:false});
+  },
+  hit(e,s,o){
+   const q=casts.get(s);
+   if(!q||q.done||!o?.cue262||P!==q.p||Z!==q.z||P.eq?.weapon!==q.w||P.dead||
+      P.actStamp!==q.stamp||P.actSk!==s.sk||P.roll>0||e.pvp!=null||
+      !Number.isFinite(o.fx)||!Number.isFinite(o.fz))return;
+   q.done=true;try{present(e,q,o);}catch(_){}
+  },
+  strong:s=>!!casts.get(s)?.done,
+  weight(r,c,phase,contact,step){
+   if(LOW||SET.nf12||KOR182.reduce.matches||!P.eq?.weapon)return;
+   const m=r.wm10,extra=hand(r)!==null;
+   if(!extra&&!(c==='sovalye'&&(m==='great'||m==='axe'||m==='hammer')||
+       c==='rahip'&&m==='scythe'||c==='rahibe'&&m==='spear'))return;
+   const fin=step>=2,late=(phase-contact)/Math.max(.15,1-contact),pre=phase/Math.max(.10,contact);
+   const coil=phase<contact?Math.sin(Math.PI*unit180(pre))**2:0;
+   const drive=phase>=contact?Math.sin(Math.PI*unit180(late/.86))**1.3:0;
+   const w=fin?1:.35;
+   const pitch=w*(drive*(m==='spear'?.10:.22)-coil*.096);
+   r.chest.rotation.x+=pitch;r.head.rotation.x-=pitch*.55;
+   const yaw=r.chest.rotation.y;
+   r.chest.rotation.y+=clamp(yaw,-.65,.65)*w*(coil*.21+drive*.16);
+   r.hips.rotation.y-=clamp(yaw,-.55,.55)*w*coil*.12;
+   r.armR.rotation.x-=w*(coil*.135+drive*.072);
   }
  };
 })();

@@ -26,7 +26,7 @@ function r2Book(r){if(r.book2||LOW||!r.handL)return;if(!R2BK){const cv=new THREE
  try{
   const wm=r.wm10;
   /* Y10: iki elli silahta kalkan yok */
-  if(r.shield)r.shield.visible=!GRIP15.two[wm];
+  if(r.shield)r.shield.visible=!GRIP15.two[wm]&&EPIC266.hand(r)===null;
   const local=typeof P!=='undefined'&&P&&r===P.rig;if(LOW&&!local)return;
   const K=r2Key(r),cw=R2.cr[wm];if(!K&&!cw)return;
   const st=r.r2||(r.r2={cb:0,act:0,on:1});

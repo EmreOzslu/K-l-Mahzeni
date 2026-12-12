@@ -169,7 +169,7 @@
   if(!P||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||!P.eq?.weapon||P.dead||P.riding||P.jump||P.roll>0||r.roll10)return result;
   const spear=P.cls==='rahibe'&&r.wm10==='spear',cross=P.cls==='arbalet'&&r.wm10==='xbow';
   const m=r.wm10,knight=P.cls==='sovalye'&&(m==='great'||m==='axe'||m==='hammer');
-  const heavy=knight||(P.cls==='rahip'&&m==='scythe');
+  const named=EPIC266.hand(r),heavy=named!==null||knight||(P.cls==='rahip'&&m==='scythe');
   if(heavy&&(r.shield?.visible||r.book2?.visible||r.weaponL10?.visible))return result;
   const K=r.kg170,W=r.weapon,R=K?.grip?.R,L=K?.grip?.L;
   if(!K?.s?.parent||!K.s.visible||!W?.visible||!R?.[3]?.parent||!L?.[3]?.parent||!R[4]||!L[4]||VK72.cur||VK72.preview)return result;
@@ -190,7 +190,7 @@
   if(!(radius>.2&&span>.2))return result;
   // Kısa balta/çekiç sapının arkası avuçtan kısa. Bu modellerde ikinci
   // eli öne al. Yer Kıran ve tırpanların arka sargısı ise -0.21'e uzanır.
-  const z=spear?.34:cross?.27:m==='great'?-.12:m==='scythe'||W.kor182?.kit===KIT182.get('n_yar')?-.21:.18;
+  const z=named??(spear?.34:cross?.27:m==='great'?-.12:m==='scythe'||W.kor182?.kit===KIT182.get('n_yar')?-.21:.18);
   const grip=pos(V[2],r.handR),guide=V[3].set(0,cross?-.025:0,z).applyMatrix4(W.matrixWorld);
   // En küçük gerekli taşıma: destek erişemezse iki avucu birlikte yaklaştır.
   const offset=V[4].subVectors(guide,left),move=V[5].copy(offset).clampLength(0,span).sub(offset);
