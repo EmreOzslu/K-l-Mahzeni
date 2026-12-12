@@ -1,14 +1,16 @@
-/* Kül Şövalyesi · tek giydirme kancası. İsim, özellik ve kayıt üretilmez.
+/* Kül Şövalyesi ve Zincir Bekçisi · tek giydirme kancası. İsim, özellik ve kayıt üretilmez.
    Eşyanın sabit taban adı + nadirliği görünümü seçer; karışık çiftler de bağımsızdır. */
 {
- const previous=eq170,armor183=Object.create(null),helm183=Object.create(null);
- function pair183(prefix,url,armor,helm,min,max){
+ const previous=eq170,gear183=Object.create(null);
+ function pair183(prefix,url,armor,helm,min,max,cls='sovalye'){
+  const slots=gear183[cls]||(gear183[cls]={armor:Object.create(null),helm:Object.create(null)});
   const pack={prefix,url,min,max,ready:null,loading:false,retry:0};
-  armor183[armor]=helm183[helm]=pack;
+  slots.armor[armor]=slots.helm[helm]=pack;
  }
  pair183('Kiyamet','assets/hero/kiyamet.glb?v=915ed2db','Kıyamet Plakası','Kıyamet Miğferi',2,Infinity);
  pair183('Pul','assets/hero/pul.glb?v=60d4d4bc','Pul Zırh','Çelik Tolga',0,1);
  pair183('Ejder','assets/hero/ejder.glb?v=18aa87e4','Ejder Pulu Zırh','Ejder Kemiği Miğfer',2,3);
+ pair183('Sarnic','assets/hero/sarnic.glb?v=879f8230','Kül Levha','Kül Dökme Miğfer',2,3,'bekci');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
@@ -36,12 +38,13 @@
  }
  eq170=function(r,K){
   const result=previous(r,K);
-  if(!P||P.rig!==r||r.kgc!=='sovalye')return result;
+  const slots=gear183[r.kgc];
+  if(!P||P.rig!==r||!slots)return result;
   const body=K.parts.kg_armor,head=K.parts.kg_helm;
   if(!body||!head)return result;
-  const on=MODE!=='create'&&P.cls==='sovalye';
-  const armor=on?select183(armor183,P.eq?.armor,body):null;
-  const helm=on?select183(helm183,P.eq?.helm,head):null;
+  const on=MODE!=='create'&&P.cls===r.kgc;
+  const armor=on?select183(slots.armor,P.eq?.armor,body):null;
+  const helm=on?select183(slots.helm,P.eq?.helm,head):null;
   if(!armor&&!helm&&!K.kiyamet183)return result;
   const orig=K.kiyamet183||(K.kiyamet183={body:body.geometry,head:head.geometry,bm:body.material,hm:head.material});
   if(armor)for(const piece of K.kafes)piece.visible=false; // eski göğüs kayışı

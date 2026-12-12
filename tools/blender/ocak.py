@@ -1,4 +1,4 @@
-"""Shared Kül Şövalyesi Blender mesh, rig and deterministic GLB writer."""
+"""Shared Kül Mahzeni Blender mesh, rig and deterministic GLB writer."""
 import json
 import struct
 from math import cos, sin, pi
@@ -10,15 +10,6 @@ from mathutils import Vector as V
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'assets/hero/sovalye.glb'
 bpy.ops.wm.read_factory_settings(use_empty=True)
-raw = SOURCE.read_bytes()
-n = struct.unpack_from('<I', raw, 12)[0]
-hero = json.loads(raw[20:20+n])
-rig = hero['skins'][0]
-joints = rig['joints']
-bone = {hero['nodes'][v]['name']: i for i, v in enumerate(joints)}
-acc = hero['accessors'][rig['inverseBindMatrices']]
-start = 28+n+hero['bufferViews'][acc['bufferView']].get('byteOffset', 0)+acc.get('byteOffset', 0)
-bind = raw[start:start+64*len(joints)]
 # Blender evaluates a welded, smooth surface on each hammered shell; distinct
 # sheets keep hard seams. RGB is painted per vertex, not a second texture atlas.
 coal, iron, blue, silver, gold, lip, red, dark, stone = (
@@ -92,7 +83,7 @@ def finish(name):
     assert not mesh.validate() and len(mesh.vertices)==len(weights)
     ob = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(ob)
-    for k in bone: ob.vertex_groups.new(name=k)
+    for k in sorted({key for ws in weights for key in ws}): ob.vertex_groups.new(name=k)
     for i, ws in enumerate(weights):
         for b, w in ws.items(): ob.vertex_groups[b].add([i], w, 'REPLACE')
     colors = mesh.color_attributes.new(name='Forge', type='BYTE_COLOR', domain='POINT')
@@ -105,13 +96,22 @@ def finish(name):
 pos, faces, paint, weights = [], [], [], []
 
 
-def pack(dest):
+def pack(dest, source=SOURCE, title='Kırık Çan'):
     """Write this pair, leaving an empty work list for the next asset."""
     assert len(meshes) == 2
+    raw = source.read_bytes()
+    n = struct.unpack_from('<I', raw, 12)[0]
+    hero = json.loads(raw[20:20+n])
+    rig = hero['skins'][0]
+    joints = rig['joints']
+    bone = {hero['nodes'][v]['name']: i for i, v in enumerate(joints)}
+    acc = hero['accessors'][rig['inverseBindMatrices']]
+    start = 28+n+hero['bufferViews'][acc['bufferView']].get('byteOffset', 0)+acc.get('byteOffset', 0)
+    bind = raw[start:start+64*len(joints)]
     # Preserve the shipped bind matrices byte-for-byte and deterministic accessor
     # order. No importer re-bake, animation, runtime rig or image duplication.
     raw_out=bytearray()
-    doc={'asset':{'version':'2.0','generator':'Kül Mahzeni / Blender Kırık Çan'},
+    doc={'asset':{'version':'2.0','generator':'Kül Mahzeni / Blender '+title},
          'scenes':[{'nodes':[0,len(joints),len(joints)+1]}],'scene':0,
          'meshes':[],'nodes':[],'bufferViews':[],'accessors':[],
          'materials':[{'name':'Forged','doubleSided':True,'pbrMetallicRoughness':{'metallicFactor':.45,'roughnessFactor':.61}}]}

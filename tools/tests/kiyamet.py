@@ -29,7 +29,7 @@ class Asset:
         return [fmt.unpack_from(self.bin, pos + i*b.get('byteStride', fmt.size)) for i in range(a['count'])]
 
 
-def check(model, prefix):
+def check(model, prefix, caps=(11078, 4150)):
     name = prefix.lower()
     gear = Asset(name)
     skin = gear.doc['skins'][0]
@@ -42,7 +42,7 @@ def check(model, prefix):
     assert f"pair183('{prefix}','assets/hero/{name}.glb?v={digest}'" in loader
     pieces = {m['name']: m['primitives'] for m in gear.doc['meshes']}
     assert sorted(pieces) == [prefix+'_armor', prefix+'_helm']
-    for piece, limit in [(prefix+'_armor', 11078), (prefix+'_helm', 4150)]:
+    for piece, limit in [(prefix+'_armor', caps[0]), (prefix+'_helm', caps[1])]:
         p, = pieces[piece]
         attr = p['attributes']
         vs, ns, cs, js, ws = [gear.rows(attr[k]) for k in ('POSITION', 'NORMAL', 'COLOR_0', 'JOINTS_0', 'WEIGHTS_0')]
@@ -65,6 +65,8 @@ def check(model, prefix):
 def main():
     model = Asset('sovalye')
     originals = {k: check(model, k) for k in ('Kiyamet', 'Pul', 'Ejder')}
+    # Same 53 names as the Knight, but not the same inverse binds.
+    originals['Sarnic'] = check(Asset('bekci'), 'Sarnic', (7000, 1081))
     if '--replay' in sys.argv:
         with TemporaryDirectory() as temp:
             def build(script, out):
@@ -73,9 +75,10 @@ def main():
 
             build('kiyamet.py', Path(temp)/'kiyamet.glb')
             build('pul_ejder.py', temp)
+            build('sarnic.py', Path(temp)/'sarnic.glb')
             for name, raw in originals.items():
                 assert (Path(temp)/(name.lower()+'.glb')).read_bytes()==raw, name
-            print('OK: all three GLBs reproduced byte-for-byte')
+            print('OK: all GLBs reproduced byte-for-byte')
 
 
 if __name__=='__main__':
