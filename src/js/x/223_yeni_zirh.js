@@ -166,7 +166,8 @@ const GEAR223=(()=>{
  function helm(b,r,t){
   const [,,y,z,clz,cloth,hide,iron,edge,pig]=r;
   const small=y<1.7, rx=(small?.091:.108),rz=(small?.098:.116),h=small?.11:.12;
-  const c=t<1?cloth:t<2?hide:iron, trim=t<2?hide:t===2?cloth:edge,H='head';
+  const regent=t===5&&clz===0;
+  const c=regent?0x273034:t<1?cloth:t<2?hide:iron, trim=regent?0x856b49:t<2?hide:t===2?cloth:edge,H='head';
   const defs=[
    [[.32,1.07],[.45,1.04],[.67,1],[.95,.76],[1.09,.25]],
    [[-.04,1.15],[.11,1.18],[.28,1.03],[.70,.89],[1.04,.57],[1.12,.08]],
@@ -205,6 +206,23 @@ const GEAR223=(()=>{
     const u=clz%2?.16:.36;
     b.leaf([[s*rx*.17,y+h*.54,z+rz*1.15,.024,.005,.011],[s*rx*.71,y+h*.87,z+rz*.75,.025,.017,.016],[s*rx*(.92+u),y+h*(1.02+u),z-rz*.78,.008,.009,.003]],iron,trim,H);
    }
+  }
+  if(regent){
+   // The forge regent's stepped crown: a central raised ridge, vented cheek guards and brass pinwork.
+   const steel=0x464f51,soot=0x282d2b,brass=0xb09364,hot=0xcd9250;
+   b.leaf([[0,y+h*.66,z+rz*1.04,.032,.003,.01],[0,y+h*.97,z+rz*.97,.039,.006,.015],
+     [0,y+h*1.45,z+rz*.39,.039,.014,.017],[0,y+h*1.88,z-rz*.04,.023,.008,.011],[0,y+h*1.76,z-rz*.56,.006,.003,.005]],steel,brass,H);
+   for(const sg of [-1,1]){
+    b.leaf([[sg*.019,y+h*.66,z+rz*1.085,.019,.003,.008],[sg*.071,y+h*.73,z+rz*.93,.025,.007,.012],
+      [sg*.117,y+h*.57,z+rz*.50,.017,.012,.007],[sg*.138,y+h*.46,z-rz*.24,.006,.011,.004]],soot,brass,H);
+    b.leaf([[sg*.098,y+h*.59,z+rz*.71,.023,.004,.014],[sg*.124,y+h*.26,z+rz*.64,.023,.011,.016],
+      [sg*.126,y-h*.08,z+rz*.54,.021,.016,.008],[sg*.094,y-h*.47,z+rz*.37,.008,.005,.01]],steel,brass,H);
+    b.leaf([[sg*.129,y+h*.56,z+rz*.37,.018,.012,.008],[sg*.143,y+h*.80,z-rz*.29,.020,.016,.007],
+      [sg*.111,y+h*1.23,z-rz*.70,.008,.020,.004]],iron,soot,H,true);
+    for(let i=0;i<3;i++)b.disk(sg*(.054+i*.019),y+h*(.70-.026*i),z+rz*(1.052-i*.102),.004,.004,.009,hot,H,1,5);
+   }
+   b.disk(0,y+h*.74,z+rz*1.15,.015,.026,.010,hot,H,1,4);
+   return;
   }
   if(t>=4){
    const crest=[
