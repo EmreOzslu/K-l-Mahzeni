@@ -37679,6 +37679,7 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
  pair183('BulutCozgusu','assets/hero/bulutcozgusu.glb?v=f6273e98','Ayin Cübbesi','Ayin Taçlığı',0,1,'cadi');
  pair183('IsciDemiri','assets/hero/iscidemiri.glb?v=50e5811e','Zincir Zırh','Demir Miğfer',0,1,'bekci');
  pair183('KeceMuhur','assets/hero/kecemuhur.glb?v=4b1dc42e','Yırtık Cübbe','Rahip Kukuletası',0,1,'rahip');
+ pair183('CirakDemiri','assets/hero/cirakdemiri.glb?v=62171d09','Zincir Zırh','Demir Miğfer',0,1);
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
@@ -37718,7 +37719,11 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   const helm=on?select183(slots.helm,P.eq?.helm,head):null;
   if(!armor&&!helm&&!K.kiyamet183)return result;
   const orig=K.kiyamet183||(K.kiyamet183={body:body.geometry,head:head.geometry,bm:body.material,hm:head.material});
-  if(armor)for(const piece of K.kafes)piece.visible=false; // eski göğüs kayışı
+  if(armor){
+   // Sv. 1 sıradan zırh hazır olana kadar başlangıç gövdesi görünür.
+   if(K.parts.kg_start_armor?.visible){K.parts.kg_start_armor.visible=false;body.visible=true;}
+   for(const piece of K.kafes)piece.visible=false; // eski göğüs kayışı
+  }
   if((orig.armor||null)!==armor){
    body.geometry=armor?armor.armor:orig.body;body.material=armor?armor.material:orig.bm;orig.armor=armor;
   }
