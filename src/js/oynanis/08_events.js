@@ -51,13 +51,18 @@ function updatePickups(dt){if(!Z)return;if(P.fullWarn>0)P.fullWarn-=dt;
   let d=dist(o.x,o.z,P.x,P.z);if(P.dead)continue;if((o.kind==='gold'||o.kind==='orb'||o.kind==='cur'||o.kind==='mat')&&d<5.5&&o.vy==null&&o.t>.3){const sp=Math.min(d,dt*(6+(5.5-d)*6));o.x+=(P.x-o.x)/d*sp;o.z+=(P.z-o.z)/d*sp;o.g.position.x=o.x;o.g.position.z=o.z;d=dist(o.x,o.z,P.x,P.z);}
   if((o.kind==='mat'&&d<1.3)||(o.kind==='gold'&&d<1.4)||(o.kind==='orb'&&d<1.3)||(o.kind==='cur'&&d<1.2)){pickup(o);continue;}
   if(o.kind==='item'&&d<.95&&o.vy==null&&wantAuto(o.it)&&(o.it.kind==='charm'||invCnt()<INV_MAX)){pickup(o);continue;}}}
-function updateLabels(){if(!Z)return;const used=[];
- for(const o of Z.ground){if(!o.el)continue;const d=dist(o.x,o.z,P.x,P.z);const hide=d>23||(SET.hideNormal&&o.kind==='item'&&o.it.kind==='gear'&&o.it.rar===0)||(SET.pick===3&&o.kind==='item'&&o.it.kind==='gear'&&!o.it.unid&&o.it.rar<3&&isUpgrade(o.it)<=0);
-  if(hide){o.el.style.display='none';continue;}const[sx,sy0,v]=toScreen(o.x,.45+(o.g.position.y||0),o.z);if(!v){o.el.style.display='none';continue;}
-  let sy=sy0;for(const u of used)if(Math.abs(u[0]-sx)<90&&Math.abs(u[1]-sy)<17)sy=u[1]-18;used.push([sx,sy]);
-  o.el.style.display='block';o.el.style.transform=`translate(${sx|0}px,${sy|0}px) translate(-50%,-100%)`;}
+/* Sınır dışındaki etiket çizilmez; görünür olan yalnız pikseli değişince taşınır. */
+const labelXY08=[];
+function labelShow08(el,on){const v=on?'block':'none';if(el.style.display!==v)el.style.display=v;}
+function labelPlace08(el,x,y){x=x|0;y=y|0;if(el._lx08===x&&el._ly08===y)return;el._lx08=x;el._ly08=y;el.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;}
+function updateLabels(){if(!Z)return;const used=labelXY08;used.length=0;
+ for(const o of Z.ground){const el=o.el;if(!el)continue;const d=dist(o.x,o.z,P.x,P.z);const hide=d>23||(SET.hideNormal&&o.kind==='item'&&o.it.kind==='gear'&&o.it.rar===0)||(SET.pick===3&&o.kind==='item'&&o.it.kind==='gear'&&!o.it.unid&&o.it.rar<3&&isUpgrade(o.it)<=0);
+  if(hide){labelShow08(el,false);continue;}const[sx,sy0,v]=toScreen(o.x,.45+(o.g.position.y||0),o.z);if(!v){labelShow08(el,false);continue;}
+  let sy=sy0;for(let i=0;i<used.length;i+=2)if(Math.abs(used[i]-sx)<90&&Math.abs(used[i+1]-sy)<17)sy=used[i+1]-18;used.push(sx,sy);
+  labelShow08(el,true);labelPlace08(el,sx,sy);}
  for(const L of Z.labels){if(!L.el){L.el=document.createElement('div');L.el.className='lbl npc';L.el.innerHTML=esc(L.t)+(L.sub?`<br><span style="font-size:10px;color:#a19380">${esc(L.sub)}</span>`:'');LBL.appendChild(L.el);}
-  const[sx,sy,v]=toScreen(L.x,L.y,L.z);const sh=v&&dist(L.x,L.z,P.x,P.z)<22;if(L._sh!==sh){L._sh=sh;L.el.style.display=sh?'block':'none';}if(v){const t=`translate(${sx|0}px,${sy|0}px) translate(-50%,-100%)`;if(L._tf!==t){L._tf=t;L.el.style.transform=t;}}}}
+  const el=L.el;if(dist(L.x,L.z,P.x,P.z)>=22){labelShow08(el,false);continue;}
+  const[sx,sy,v]=toScreen(L.x,L.y,L.z);labelShow08(el,v);if(v)labelPlace08(el,sx,sy);}}
 function hideZoneLabels(z){if(!z)return;for(const o of z.ground)if(o.el)o.el.style.display='none';for(const L of z.labels)if(L.el)L.el.style.display='none';}
 
 /* ---------- interactables ---------- */

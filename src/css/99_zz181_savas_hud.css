@@ -1,0 +1,120 @@
+/* 181 · Savaş HUD'u: sakin mat zemin, açık öncelik, savaş ve iksir dokunma hedefleri ≥44px.
+   HUD sınıfları ve mevcut kabiliyet, iksir, klavye ve kumanda bağları değişmez. */
+body:is(.hud-pc,.hud-mob) #hud{
+ --hud-ink:#f9eedb;--hud-sub:#cdbda3;--hud-line:#8e7656;--hud-bed:#151210;
+ --hud-vital:#d46152;--hud-vital-deep:#6b2325;--hud-rune:#b196d2;--hud-rune-deep:#4f376c;
+}
+body:is(.hud-pc,.hud-mob) #hud :is(#hpT,#mpT,#mbH span,#mbM span,.ct){
+ font-variant-numeric:tabular-nums;
+ color:var(--hud-ink);
+}
+body:is(.hud-pc,.hud-mob) #hud :is(#oH,#oM,#hgbH,#hgbM,#mbH,#mbM){
+ --fill-ink:var(--hud-vital);--fill-deep:var(--hud-vital-deep);
+}
+body:is(.hud-pc,.hud-mob) #hud :is(#oM,#hgbM,#mbM){
+ --fill-ink:var(--hud-rune);--fill-deep:var(--hud-rune-deep);
+}
+body.hud-pc #hud .hg-orb{
+ background:#110e0c;
+ box-shadow:inset 0 0 0 2px #211b17,0 0 0 1px var(--hud-line),0 0 0 3px #13100e;
+}
+body.hud-pc #hud .hg-orb .hg-liq{
+ background:radial-gradient(ellipse at 42% 18%,var(--fill-ink),var(--fill-deep) 85%);
+}
+body.hud-pc #hud .hg-orb .hg-wv{display:none}
+body.hud-pc #hud .hg-orb::after{
+ background:radial-gradient(ellipse at 50% 76%,transparent 28%,#0d090880 84%);
+}
+body.hud-pc #hud .hg-orb b{
+ font-size:clamp(19px,calc(var(--hg-d)*.246),34px);
+ padding-top:calc(var(--hg-d)*.28);
+}
+body.hud-pc #hud .hg-orb em{
+ margin-top:4px;font-size:clamp(9px,calc(var(--hg-d)*.096),12px);
+ letter-spacing:.105em;color:var(--hud-ink);
+}
+body:is(.hud-pc,.hud-mob) #hud :is(.hg-bar,.hg-row)>i{
+ background:linear-gradient(180deg,var(--fill-ink),var(--fill-deep));
+}
+body.hud-pc #hud .hg-bar{
+ height:8px;background:#0f0c0b;border-color:#65533b;box-shadow:0 1px #0b0908;border-radius:2px;
+}
+body.hud-pc #hud .hg-bar::before,body.hud-pc #hud .hg-bar::after{display:none}
+body.hud-pc #hud #slots{
+ gap:8px;padding:8px 17px 19px;clip-path:none;border:1px solid var(--hud-line);border-radius:5px;
+ background:linear-gradient(#28211b 1px,#151210 35%);
+ box-shadow:0 2px 8px #0706058c,inset 0 0 0 1px #0f0c0b;
+}
+body.hud-pc #hud #slots::after{
+ left:7px;right:7px;bottom:2px;height:13px;background:none;border-color:#64523977;
+}
+body.hud-pc #hud #slots .hs{
+ border:1px solid #796449;border-radius:3px;box-shadow:inset 0 0 0 1px #0d0908;
+ background:#201b17;
+}
+body.hud-pc #hud #slots #s0{
+ border-color:#c9a377;box-shadow:inset 0 0 0 1px #100b09,inset 0 -2px #bc765b;
+}
+body.hud-pc #hud #slots .hs.u{border-color:#5e6463}
+body.hud-pc #hud #slots .hs.empty{opacity:.60;border-color:#5a5146}
+body.hud-pc #hud #slots .hs .k{
+ color:var(--hud-sub)!important;font-size:10px!important;letter-spacing:.02em;bottom:-16px!important;
+}
+body:is(.hud-pc,.hud-mob) #hud #slots .hs:not(.empty) .ic svg{filter:none!important}
+body:is(.hud-pc,.hud-mob) #hud #slots .hs .ct:not(:empty){
+ position:absolute;inset:auto auto 4px 50%;transform:translateX(-50%);
+ min-width:23px;height:19px;padding:0 3px;border:1px solid #bfa1788c;border-radius:3px;
+ background:#17110f;color:#fff4e0;font:800 12px/1 Inter,sans-serif;text-shadow:none;
+}
+body.hud-pc #hud #slots .hs .ct:not(:empty){height:20px;font-size:13px}
+body:is(.hud-pc,.hud-mob) #hud :is(.hs,.hg-fk,.hg-slot,#bSet,#drwb10):focus-visible{
+ outline:2px solid #fff1d4!important;outline-offset:3px;z-index:8;
+}
+@media (hover:hover){
+ body.hud-pc #hud #slots .hs:not(.empty):hover{border-color:#f1cca0}
+}
+@media (max-width:940px){
+ body.hud-pc #hud #slots{gap:5px;padding-inline:9px}
+ html body.hud-pc #hud :is(#bInv,#bSk,#bPas){
+  bottom:calc(var(--t-sb) + var(--t-bm) + max(59px,var(--t-d)*.68 + 18px))!important;
+ }
+}
+html body.hud-mob{--t-f:44px}
+body.hud-mob #hud #f0{left:calc(50% - var(--t-mbw)/2 - var(--t-f) - 6px)!important}
+body.hud-mob #hud #f1{left:calc(50% + var(--t-mbw)/2 + 6px)!important}
+body.hud-mob #hud #hgm.hg-mbar{
+ transform:translateX(-50%);
+ box-sizing:border-box;gap:3px;padding:4px 6px;clip-path:none;border:1px solid var(--hud-line);
+ border-radius:4px;background:#181310;box-shadow:0 1px 4px #070504b0;
+}
+body.hud-mob #hud #hgm.hg-mbar::before{display:none}
+body.hud-mob #hud #hgm .hg-row{
+ height:18px;line-height:18px;background:#100c0b;box-shadow:inset 0 0 0 1px #9378555e;
+ border-radius:2px;
+}
+body.hud-mob #hud #hgm #mbM{height:15px;line-height:15px}
+body.hud-mob #hud #hgm .hg-row>span{
+ font-size:12px;letter-spacing:.02em;text-shadow:0 1px 2px #050302,0 0 2px #050302;
+ white-space:nowrap;
+}
+body.hud-mob #hud #hgm #mbM>span{color:#f7eafa;font-size:11px}
+body.hud-mob #hud #slots .hs{
+ --hg-d:max(44px,calc(var(--t-D)*var(--k)));
+ box-shadow:0 0 0 1px var(--rc,var(--hud-line)),0 0 0 2px #100d0c,inset 0 0 0 1px #0e0b09!important;
+}
+body.hud-mob #hud #slots #s0{
+ box-shadow:0 0 0 2px #b87e69,0 0 0 3px #100d0c,inset 0 0 0 3px #281b16!important;
+}
+body.hud-mob #hud #slots .hs:not(#s0):not(#sR):not(#sT) .ic{
+ background:radial-gradient(circle at 50% 32%,#47382f,#211c19 73%)!important;
+}
+body.hud-mob #hud #s4{--dx:-1.25;--dy:-.27}
+body.hud-mob #hud #s1{--dx:-1.27;--dy:.77}
+body.hud-mob #hud #s2{--dx:-.63;--dy:1.65}
+body.hud-mob #hud #s3{--dx:.41;--dy:1.26}
+body.hud-mob #hud #sR{--dx:-2.29;--dy:-.24}
+body.hud-mob #hud #sT{--dx:-1.73;--dy:1.76}
+@media(prefers-reduced-motion:reduce){
+ body:is(.hud-pc,.hud-mob) #hud :is(.hg-liq,.hg-bar>i,.hg-row>i){transition:none}
+ body.hud-pc #hud .hg-orb.low::before,body.hud-pc #hud .hg-orb.hit{animation:none}
+}
