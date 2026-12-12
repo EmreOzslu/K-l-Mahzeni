@@ -1,7 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const voices=[],clipIds=[];
+const voices=[],clipIds=[],filters=[];
 const ctx={state:'running',currentTime:1,decodeAudioData(a){return Promise.resolve({name:clipIds[a[0]]})},
- createBufferSource(){return{connect(){},disconnect(){},start(t){voices.push([this.buffer.name,t]);this.onended()}}},createGain(){return{gain:{value:1},connect(){},disconnect(){}}}};
+ createBiquadFilter(){const f={frequency:{value:0},Q:{value:0},connect(){},disconnect(){}};filters.push(f);return f},
+ createBufferSource(){return{playbackRate:{value:1},connect(){},disconnect(){},start(t){voices.push([this.buffer.name,t,this.playbackRate.value]);this.onended()}}},createGain(){return{gain:{value:1},connect(){},disconnect(){}}}};
 const world={P:{cls:'avci'},Z:{kind:'dungeon'},MODE:'play',NET:{},SET:{sound:true,sfxVol:1,impact:1},LOW:false,AU:{ctx,m:{}},
  VOL10:{ok:true},ASSET_BASE:'assets/',auInit(){},audible10:()=>true,fetch(k){clipIds.push(k.split('/').pop());const n=clipIds.length-1;return Promise.resolve({ok:true,arrayBuffer:()=>Promise.resolve([n])});},clamp:(x,a,b)=>Math.max(a,Math.min(b,x))};
 const code=fs.readFileSync(path.join(__dirname,'../../src/js/x/265_kayitli_darbe_sesi.js'),'utf8');
@@ -18,6 +19,21 @@ const api=vm.runInNewContext(code+';FOLEY281',world);
  ctx.currentTime=1.4;assert(!api.wall({own:'e',kind:'arrow',s:{}}));assert(api.wall({own:'p',kind:'arrow',s:{}}));assert.equal(voices.at(-1)[0],'hard.mp3');
  world.P.cls='cadi';ctx.currentTime=1.5;
  assert(api.contact({pvp:null},{key:'c_buzhalka',sk:{tags:['spell']}},{cue262:true},true,'cold'));assert.equal(voices.at(-1)[0],'ice.mp3');
- world.SET.sfxVol=0;ctx.currentTime=1.6;assert(!api.contact({},{sk:{tags:['spell']}},{cue262:true},true,'fire'));
- console.log('10 decoded cues; release, flight, hit, guard, wall, magic, duplicate and mute guards passed.');
+ const spell={key:'c_atestopu',sk:{tags:['spell']}};
+ ctx.currentTime=1.65;const start=voices.length;
+ assert(api.blast({own:'p',s:spell},'fire'));
+ assert(api.contact({pvp:null},spell,{cue262:true},false,'fire'));
+ assert.deepEqual(voices.slice(start).map(v=>v[0]),['fire.mp3']);
+ world.P.cls='sovalye';ctx.currentTime=1.8;
+ const slam={key:'s_ezici',sk:{tags:['attack','melee']}},target={pvp:null,res:{phys:30}};
+ assert(!api.contact(target,slam,{kb:7},false,'phys'));
+ assert(api.contact(target,slam,{cue262:true,kb:7},false,'phys'));
+ assert(api.contact(target,slam,{cue262:true,kb:7},false,'phys'));
+ assert.deepEqual(voices.slice(-2).map(v=>v[0]),['metal.mp3','soft.mp3']);
+ assert(voices.at(-1)[1]>voices.at(-2)[1]&&voices.at(-1)[2]<1);
+ assert.equal(filters.at(-1).frequency.value,690);
+ world.SET.sfxVol=0;ctx.currentTime=2;const muted=voices.length;
+ assert(!api.contact(target,{...slam},{cue262:true,kb:7},false,'phys'));
+ assert.equal(voices.length,muted);
+ console.log('10 decoded cues; actual contact, heavy body layer, single explosion, block and mute passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
