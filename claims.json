@@ -9,6 +9,16 @@
       "paths": [
         "src/js/oynanis/08_events.js"
       ]
+    },
+    "KM-FONT-OFFLINE": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-font-offline",
+      "branch": "dot/km-font-offline",
+      "base": "f80a9de43fd1fe32a9008aaa9c502206ce3d3f50",
+      "paths": [
+        "src/template.html",
+        "src/css/226_cinzel_yerel.css"
+      ]
     }
   }
 }
