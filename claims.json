@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-CADI-KURE-0758": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-cadi-kure-0758",
-      "branch": "dot/ultra-cadi-kure-0758",
-      "base": "cbe1177dd00153bb61b97aebf2d59d369d5cf8b4",
-      "paths": [
-        "src/js/x/194_ruh_kuresi.js"
-      ]
-    },
     "FAB-AYNA-PROVA-0802": {
       "agent": "gpt-6.3-astra",
       "id": "fab-ayna-prova-0802",
@@ -20,6 +11,15 @@
         "tools/tests/kiyamet.py",
         "tools/blender/prova_izi.py",
         "assets/hero/provaizi.glb"
+      ]
+    },
+    "FAB-RAHIP-KAN-0804": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-rahip-kan-0804",
+      "branch": "dot/ultra-rahip-kan-0804",
+      "base": "c230f4d47aa16583bde26f956cc57178e03e5534",
+      "paths": [
+        "src/js/x/195_kan_degnegi.js"
       ]
     }
   }
