@@ -6,6 +6,7 @@ import numpy as np
 from mathutils import Vector, Matrix
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mh import mh_build
+from cadi_etek import weights as skirt_weights
 ARG = sys.argv
 TRI = int(ARG[ARG.index('--tri') + 1]) if '--tri' in ARG else 20000
 RES = int(ARG[ARG.index('--res') + 1]) if '--res' in ARG else 2048
@@ -319,7 +320,9 @@ def skirt(m, z0=None, z1=.07, fl=.6, mx=.034, myf=.05, myb=.03, rag=.06, name='S
     L_ = max(1e-3, z0 - .07)
     def skw(c):
         t = max(0, min(1, (z0 - c.z) / L_)); pw = max(0, 1 - 1.15 * t ** .6); rest = 1 - pw; sl = ss(-.55, .55, c.x / max(.05, rx0 * (1 + fl * t)))
-        return {'pelvis': pw, 'thigh_l': rest * sl, 'thigh_r': rest * (1 - sl)}
+        old = {'pelvis': pw, 'thigh_l': rest * sl, 'thigh_r': rest * (1 - sl)}
+        return skirt_weights(c.x, c.z, -c.y, old)
+    for bone in ('calf_l', 'calf_r'): sk.vertex_groups.new(name=bone)
     wset(sk, skw); sk['slot'] = slot; PRE.append(sk); return sk
 def hairtail(m, w=.13, L=.36, bend=.09, slot='base', y0=.095, z0=.0):
     o = cloth((0, hcy + y0, hez + z0), w, L, m, folds=7, depth=.006, flare=1.15, ragged=.05, seg=16, th=.006, bend=bend)
