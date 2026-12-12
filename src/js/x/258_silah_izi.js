@@ -20,6 +20,27 @@ const TRACE271=(()=>{
     v.z*speed+v.x*fan,.21+.022*i,.043+.012*(i%3),color,4,1.8,-1.5);
   }
  }
+ // A broad airborne wake complements the narrow tip trail. All strands
+ // share one indexed mesh, tapered at both ends and reused across casts.
+ let wake;
+ function crescent(){
+  if(wake)return wake;
+  const xyz=[],rgb=[],ix=[];
+  for(const [radius,width,y,color] of [[1,.44,0,1],[1.07,.032,.055,.86],[.78,.056,-.09,.69]]){
+   for(let i=0;i<=40;i++){
+    const u=i/40,a=(u-.5)*3.28,w=Math.sin(Math.PI*u),j=xyz.length/3;
+    for(const [depth,k] of [[1,0],[.24,.35],[.075,1],[0,0]]){
+     const r=radius-width*depth*w,light=k*color*Math.min(1,w*3);
+     xyz.push(Math.sin(a)*r,y*w,Math.cos(a)*r);
+     rgb.push(light,light*(k===1?.88:.4),light*(k===1?.56:.13));
+    }
+    if(i)for(let n=j;n<j+3;n++)ix.push(n-4,n,n+1,n-4,n+1,n-3);
+   }
+  }
+  wake=new THREE.BufferGeometry();wake.setIndex(ix);
+  wake.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));
+  wake.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));return wake;
+ }
  function good(){
   return MODE==='play'&&Z?.kind==='dungeon'&&!SET.nf12&&!KOR182.reduce.matches&&FX13.on&&fxLv110()>0;
  }
@@ -133,6 +154,22 @@ const TRACE271=(()=>{
  }
  function armed(r){return r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
  return {
+  sweep(s,r,h){
+   const q=casts.get(s),side=(s.combo===1||h%2)?1:-1,face=P.face;
+   const mat=fadeMat(0xffffff,1);mat.vertexColors=true;
+   const m=new THREE.Mesh(crescent(),mat);
+   m.name='emberWake271';m.renderOrder=7;m.rotation.order='YXZ';
+   m.position.set(P.x,1.05,P.z);
+   const pose=(o,t)=>{
+    const f=easeOut(t);
+    o.rotation.y=face+side*(f*1.34-.65);
+    o.rotation.z=side*(q.fin?.32:.18)*(1-.55*f);
+    o.position.y=side>0?.74+.67*f:1.05-.25*f;
+    o.scale.setScalar(r*(.71+.33*f));
+    mat.opacity=(q.confirmed?1:.74)*(1-t*t)*Math.min(1,(1-t)*4);
+   };
+   pose(m,0);addFx(m,q.fin?.42:.31,pose);
+  },
   accept(s){
    if(!good()||P.roll>0||P.act==='rollstrike'||P.dashS||P.leap||!armed(P.rig)||
       !s.sk.tags.includes('attack')||s.sk.a!=='arc'&&!(s.sk.a==='line'&&P.rig.wm10==='spear'))return;

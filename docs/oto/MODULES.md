@@ -435,8 +435,8 @@
 | `x/252_hareket_sesi.js` | 252 · Gerçek beceri olaylarına bağlı, özgün savaş sesleri. | 8 |
 | `x/253_darbe_yuzeyi.js` | 253 · Malzeme geri bildirimi: zırhlı isabet, rakip kalkanı ve emilim. | 4 |
 | `x/254_agir_bitis.js` | 254 · Ağır tutuş ve doğrulanmış bitiriş. Sadece yerel çizim/ses; | 6 |
-| `x/255_govde_ivmesi.js` | 255 · Kalça, diz, gövde, omuz ve baş aynı darbeyi taşır. | 5 |
+| `x/255_govde_ivmesi.js` | 255 · Kalça, diz, gövde, omuz ve baş aynı darbeyi taşır. | 6 |
 | `x/256_esnek_darbe.js` | 256 · Sadece animasyon: kesintisiz tempo ve eklemlere yayılan ağırlık. | 2 |
 | `x/257_dusman_darbe_tepkisi.js` | 257 · Ağır darbe omuz/başta devam eder; hafif darbe kısa geri sekme. | 2 |
-| `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 8 |
+| `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 10 |
 | `x/259_temas.js` | Animasyon saati ayrı tutulur. Hasar, yapay zekâ ve bekleme süreleri ilerler. | 2 |

@@ -70,7 +70,8 @@ const FULL268=(()=>{
      upper=FLUID269.shoulder(t0),follow=FLUID269.step(t0),eyes=FLUID269.eyes(t0);
    const fin=step>=2?1:(step===1?.67:.73),amount=(special?.91:fin)*(1-.48*unit180((motion||0)/2.9));
    const melee=c==='sovalye'||c==='bekci'||c==='dansci'||c==='rahip'||c==='rahibe';
-   const sweep=melee?(step>=2?1.46:1.24):1;
+   const knight=c==='sovalye',finish=knight&&step>=2;
+   const sweep=knight?(finish?1.8:1.55):melee?(step>=2?1.46:1.24):1;
    const turn=lead*yaw*dir*amount*sweep,shove=follow*push*front*amount,
      load=(FLUID269.press(t0)+(step>=2?.38:.09)*Math.max(0,1-Math.abs(t0)*3))*drop*amount,sway=(lead*.64+follow*.49)*lean*dir*amount;
    const U0=r.legL,U1=r.legR,K0=r.kneeL,K1=r.kneeR;
@@ -87,14 +88,38 @@ const FULL268=(()=>{
     if(melee){
      const stance=phase(t0,-1,-.22)*(1-phase(t0,.27,1))*amount*anchor;
      const span=V[12].subVectors(before[0],before[1]);span.y=0;
-     span.setLength(stance*(step>=2?.155:.115));
-     before[0].add(span);before[1].sub(span);
+     if(knight){
+      // Aim the feet in the player's frame, independent of chest twist.
+      const width=finish?.34:.29,depth=step===1?-.18:.22;
+      span.set(-width,0,depth).applyMatrix4(r.yaw.matrixWorld);
+      const back=V[11].set(width,0,-depth).applyMatrix4(r.yaw.matrixWorld);
+      span.y=before[0].y;back.y=before[1].y;
+      before[0].lerp(span,stance);before[1].lerp(back,stance);
+      r.hips.position.y-=.054*stance;
+     }else{
+      span.setLength(stance*(step>=2?.155:.115));
+      before[0].add(span);before[1].sub(span);
+     }
      r.hips.position.y-=stance*(step>=2?.078:.048);
     }
     r.hips.position.x+=sway*anchor;r.hips.position.z+=shove*anchor;r.hips.position.y-=load*anchor;
     r.hips.rotation.y+=turn*(c==='dansci'?.46:1);r.hips.rotation.z+=sway*.62*anchor;
     r.hips.updateWorldMatrix(false,false);
     pin(U0,K0,before[0],-1);pin(U1,K1,before[1],1);
+   }
+   // A rising pivot winds into the third cut. Move only the visual skeleton.
+   if(knight){
+    const wind=phase(t0,-1,-.44)*(1-phase(t0,-.44,.04));
+    const drive=phase(t0,-.28,.09)*(1-phase(t0,.24,.95));
+    const lift=finish?Math.sin(Math.PI*phase(t0,-.93,-.055)):0;
+    r.hips.position.y+=lift*.24;
+    r.hips.position.z+=(drive*.18-wind*.085)*amount;
+    r.hips.rotation.z+=dir*(wind*.16-drive*.14)*amount;
+    r.chest.rotation.z+=dir*(wind*.24-drive*.19)*amount;
+    if(finish&&U0&&U1&&K1){
+     U1.rotation.x+=lift*.85;K1.rotation.x+=lift*.71;
+     U0.rotation.x-=lift*.46;
+    }
    }
    // Upper body sails through instead of stopping at the hip's peak.
    const chestYaw=shoulder*dir*amount*upper*sweep,dx=(upper*.16+follow*.10)*amount*front*sweep;

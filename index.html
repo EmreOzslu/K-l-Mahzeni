@@ -12830,7 +12830,7 @@ function useSkill(idx){const key=P.load[idx];if(!key||P.dead||P.roll>0||P.ail.fr
  if(idx===0&&P.rollAtkT>0){P.rollAtkT=0;for(const el of ELS)s.pk[el]*=2;P.act='rollstrike';const[fx,fz]=fwd();moveEnt(P,fx*1.4,fz*1.4,.3);smoke(P.x,.1,P.z,5,null,.6,.8);sfx('swing');}
  else if(idx===0&&sk.a==='arc'){P.combo=(P.comboT>0?(P.combo+1)%(hasM('combo4')?4:3):0);P.comboT=1.1;s.combo=P.combo;if(P.combo===1)P.act='combo1';if(P.combo===3){P.act='combo3';P.actDur*=1.35;for(const el of ELS)s.pk[el]*=2.4;s.stun*=2.5;P.busy*=1.5;}if(P.combo===2){P.act='combo2';P.actDur*=1.2;for(const el of ELS)s.pk[el]*=1.8;s.stun*=2;P.busy*=1.35;}}
  const melee=(['arc','line','cone','circle'].includes(sk.a)&&sk.tags.includes('attack'))||(sk.a==='ground'&&s.p.self);
- const fire=()=>{if(melee&&!TRACE271.will(s)){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
+ const fire=()=>{if(melee&&(!TRACE271.will(s)||sk.a==='arc')){const c=parseInt((ELC[sk.el]||'#ffffff').slice(1),16);const sz=(s.p.r||2.4)*2.1*(P.combo===2||P.combo===3?1.35:1);slashFx(P.x,P.z,P.face,c,sz,P.combo===1);if(P.combo>=2)after(.06,()=>slashFx(P.x,P.z,P.face+.4,0xffd080,sz*1.1,true));}ARCH[sk.a](s,t);if(s.echo)after(.4,()=>{if(P.dead)return;const s2=Object.assign({},s,{pk:{}});for(const el of ELS)s2.pk[el]=s.pk[el]*.7;ARCH[sk.a](s2,aimTarget(s.range||12));});};
  const dl=melee?Math.min(.17,P.actDur*.32):['proj','chain'].includes(sk.a)?Math.min(.1,P.actDur*.27):0;
  P.actContact07=dl+firstSkillImpact07(s);P.actContactStamp07=P.actStamp;
  TEMAS272.begin(s);surface265.accept(s);cue262.begin(s,idx);EPIC266.accept(s,idx);TRACE271.accept(s);TRACE271.focus(s);
@@ -12865,7 +12865,8 @@ function arcFx(x,z,face,r,col,y){const g=new THREE.Group(),m=new THREE.Mesh(FXG.
 const ARCH={
  arc(s){const p=s.p,big=s.combo===2,r=p.r*Math.sqrt(s.area)*(big?1.2:1),hits=p.hits||1;for(let h=0;h<hits;h++)after(firstSkillImpact07(s)+h*.13,()=>{const[fx,fz]=fwd();let n=0;if(h||!cue262.phase(s))sfx(big&&s.sk!==SKILLS[P.load[0]]?'slam':'swing');if(big){elBurst(P.x+fx*1.5,.3,P.z+fz*1.5,s.sk.el,1);}
    for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz);if(d<r+e.r&&Math.acos(clamp((dx*fx+dz*fz)/(d||1),-1,1))<p.arc/2+.2)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:big?7:3.5,noLuck:n++>2,local272:true,cue262:h===0});}
-   breakAt(P.x+fx*1.2,P.z+fz*1.2,1.2);const fc=P.face+((s.combo===1||h%2)?.35:-.15);if(!TRACE271.will(s)){arcFx(P.x,P.z,fc,r,ELFX[s.sk.el]);arcFx(P.x,P.z,fc,r*.82,0xffffff,.8);if(big)arcFx(P.x,P.z,fc+.4,r*1.1,ELFX[s.sk.el],.6);}
+   breakAt(P.x+fx*1.2,P.z+fz*1.2,1.2);const fc=P.face+((s.combo===1||h%2)?.35:-.15);if(TRACE271.will(s))TRACE271.sweep(s,r,h);
+   else{arcFx(P.x,P.z,fc,r,ELFX[s.sk.el]);arcFx(P.x,P.z,fc,r*.82,0xffffff,.8);if(big)arcFx(P.x,P.z,fc+.4,r*1.1,ELFX[s.sk.el],.6);}
    for(let i=0;i<qn(8);i++){const a=P.face+R(-p.arc/2,p.arc/2);PA.emit(P.x+Math.sin(a)*r*.85,.8,P.z+Math.cos(a)*r*.85,Math.sin(a)*2,R(0,1),Math.cos(a)*2,.25,.1,hexArr(ELFX[s.sk.el]),2,2,0);}});},
  line(s){const[fx,fz]=fwd(),len=s.p.len*Math.sqrt(s.area),w=s.p.w*Math.sqrt(s.area);
   after(firstSkillImpact07(s),()=>{if(!cue262.phase(s))sfx(s.sk===SKILLS[P.load[0]]?'swing':'slam');let n=0;
@@ -42756,13 +42757,13 @@ let basicGrip267=()=>{};
  }
  const sword267=[
   [[0,{aR:-.54,aL:-.73}],[.16,{aR:-1.02,aL:-.86,aRz:-.32,chY:.19,lg:.10}],
-   [.30,{aR:-1.72,aL:-1.34,aRz:-.68,aLz:.26,chX:-.10,chY:.72,chZ:.10,lg:.23}],
-   [.44,{aR:-1.22,aL:-1.05,aRz:.51,aLz:-.35,chX:.22,chY:-.64,chZ:-.13,lg:.30,fw:.13}],
-   [.64,{aR:-.79,aL:-.84,aRz:.71,chY:-.79,chX:.19,lg:.16}],[1,{aR:-.54,aL:-.73}]],
+   [.30,{aR:-1.72,aL:-1.34,aRz:-.97,aLz:.31,chX:-.16,chY:.98,chZ:.18,lg:.23}],
+   [.44,{aR:-1.22,aL:-1.05,aRz:.76,aLz:-.39,chX:.24,chY:-.81,chZ:-.13,lg:.30,fw:.13}],
+   [.64,{aR:-.79,aL:-.84,aRz:.95,chY:-1.02,chX:.19,lg:.16}],[1,{aR:-.54,aL:-.73}]],
   [[0,{aR:-.62,aL:-.79}],[.17,{aR:-.91,aL:-1.07,aRz:.34,chY:-.38,chZ:-.09,lg:.10}],
-   [.29,{aR:-1.65,aL:-1.71,aRz:.62,aLz:-.45,chX:-.11,chY:-.78,lg:.28}],
-   [.42,{aR:-1.49,aL:-1.22,aRz:-.44,aLz:.32,chX:.16,chY:.58,chZ:.078,lg:.23,fw:.14}],
-   [.65,{aR:-1.09,aL:-.91,aRz:-.57,chY:.69,chX:.12,lg:.13}],[1,{aR:-.62,aL:-.79}]],
+   [.29,{aR:-1.65,aL:-1.71,aRz:.94,aLz:-.52,chX:.16,chY:-1.02,lg:.28}],
+   [.42,{aR:-1.49,aL:-1.22,aRz:-.68,aLz:.38,chX:.03,chY:.78,chZ:.078,lg:.23,fw:.14}],
+   [.65,{aR:-1.78,aL:-1.28,aRz:-.86,chY:.99,chX:-.11,lg:.13}],[1,{aR:-.62,aL:-.79}]],
   [[0,{aR:-.58,aL:-.8}],[.16,{aR:-1.23,aL:-1.13,aRz:-.36,chY:.28,lg:.17}],
    [.315,{aR:-2.55,aL:-1.97,aRz:-.41,aLz:.25,chX:-.29,chY:.40,chZ:.066,lg:.26}],
    [.435,{aR:-.86,aL:-.95,aRz:.37,aLz:-.22,chX:.43,chY:-.43,chZ:-.075,lg:.37,fw:.19}],
@@ -42778,7 +42779,8 @@ let basicGrip267=()=>{};
    row.push(chains[c]?name:'c17_'+c+'_'+i);
   }
  }
- function active(r){return P&&r===P.rig&&CLS17.on&&Z?.kind==='dungeon'&&(gate180(P,r)||LOW&&P.cls==='sovalye'&&r.wm10==='sword'&&EPIC266.hand(r)!==null&&!P.whirl&&!P.ail?.frozen)&&
+ function active(r){return P&&r===P.rig&&CLS17.on&&Z?.kind==='dungeon'&&(gate180(P,r)||LOW&&P.cls==='sovalye'&&MODE==='play'&&!P.dead&&!P.riding&&
+   !P.jump&&!P.leap&&!P.roll&&!P.dashS&&!r.roll10&&!P.whirl&&!P.ail?.frozen)&&
   P.eq?.weapon&&r.weapon?.visible&&guard[P.cls];}
  function primary(p){return p.actSk&&p.actSk===SKILLS[basic[p.cls]]&&p.load[0]===basic[p.cls]&&p.act!=='rollstrike'&&p.act!=='combo3';}
  // Koşuda öne yük, omuzların karşı dönüşü, yan ağırlık, hareketli gard,
@@ -44536,7 +44538,7 @@ const GEAR223=(()=>{
 {
  const fresh=new WeakSet(),plainMats=new WeakMap(),hemCuts=new WeakMap(),plainSet=new WeakSet();
  const colors={
-  sovalye:[0x59616a,.48,1.15],bekci:[0x6d6657,-.24,1.16],avci:[0x58624d,-.50,1.07],
+  sovalye:[0x744a37,.48,1.15],bekci:[0x6d6657,-.24,1.16],avci:[0x58624d,-.50,1.07],
   arbalet:[0x62584c,.48,1.22],rahibe:[0x706556,-.38,1.08],dansci:[0x665766,.32,1.13],
   cadi:[0x52606b,-.34,1.17],rahip:[0x67514d,.28,1.07]
  };
@@ -44559,26 +44561,27 @@ const GEAR223=(()=>{
   return o;
  };
  eqSig=function(){return sig.apply(this,arguments)+(starter(P)?'|ilk225':'');};
- function capeLess(m){
+ function capeLess(m,key){
   const g=m?.geometry,p=g?.attributes.position;
-  // Exact welded Kış Çırağı cape island. Only indices are copied; skin weights and
+  // Knight: omit the cape, shoulder mantle, fur rolls and clasps. Skin weights and
   // material groups are not altered. No command ever mutates the shared GLB.
   if(hemCuts.has(g))return hemCuts.get(g);
   if(p?.count!==6991||!g.index||Math.abs(p.getX(2866)+.233)+Math.abs(p.getY(2866)-1.53)+Math.abs(p.getZ(2866)+.030)>.001)return null;
+  const end=key==='sovalye'?6651:3503;
   const a=g.index.array,ix=[];
   for(let i=0;i<a.length;i+=3){
-   const n=(a[i]>=2866&&a[i]<3503)+(a[i+1]>=2866&&a[i+1]<3503)+(a[i+2]>=2866&&a[i+2]<3503);
+   const n=(a[i]>=2866&&a[i]<end)+(a[i+1]>=2866&&a[i+1]<end)+(a[i+2]>=2866&&a[i+2]<end);
    if(n===0)ix.push(a[i],a[i+1],a[i+2]);else if(n!==3)return null;
   }
   if(ix.length===a.length)return null;
   const k=new THREE.BufferGeometry();
   for(const n in g.attributes){
    const v=g.attributes[n],d=v.itemSize,src=v.array;
-   const a=new src.constructor(src.length-(3503-2866)*d);
-   a.set(src.subarray(0,2866*d));a.set(src.subarray(3503*d),2866*d);
+   const a=new src.constructor(src.length-(end-2866)*d);
+   a.set(src.subarray(0,2866*d));a.set(src.subarray(end*d),2866*d);
    k.setAttribute(n,new THREE.BufferAttribute(a,d,v.normalized));
   }
-  k.setIndex(ix.map(i=>i<2866?i:i-(3503-2866)));k.boundingSphere=g.boundingSphere;k.boundingBox=g.boundingBox;
+  k.setIndex(ix.map(i=>i<2866?i:i-(end-2866)));k.boundingSphere=g.boundingSphere;k.boundingBox=g.boundingBox;
   hemCuts.set(g,k);hemCuts.set(k,k);return k;
  }
  function cloth(old,key,base){
@@ -44623,7 +44626,7 @@ const GEAR223=(()=>{
   const start=pt.kg_start_armor,mesh=pt.kg_armor,base=pt.kg_base;
   if(!mesh||!base)return;
   if(start){
-   const cut=capeLess(start);
+   const cut=capeLess(start,key);
    if(cut){if(remember)remember.geo??=start.geometry;start.geometry=cut;start.visible=true;}else start.visible=false;
   }
   mesh.visible=false;
@@ -44648,7 +44651,8 @@ const GEAR223=(()=>{
  };
  const equip=eq170;
  eq170=function(r,K){
-  const on=P?.rig===r&&starter(P)&&MODE!=='create',old=K.restore225;
+  const on=P?.rig===r&&MODE!=='create'&&(starter(P)||r.kgc==='sovalye'&&
+   (!P.eq.armor||P.eq.armor.il===1&&P.eq.armor.rar===0&&!P.eq.armor.km222)),old=K.restore225;
   if(old&&!on){
    for(const [m,t] of old.mats)m.material=t;
    if(old.geo)K.parts.kg_start_armor.geometry=old.geo;
@@ -45307,7 +45311,7 @@ const EPIC266=(()=>{
    if(!q||q.done||!o?.cue262||P!==q.p||Z!==q.z||P.eq?.weapon!==q.w||P.dead||
       P.actStamp!==q.stamp||P.actSk!==s.sk||P.roll>0||e.pvp!=null||
       !Number.isFinite(o.fx)||!Number.isFinite(o.fz))return;
-   q.done=true;if(!TRACE271.will(s))try{present(e,q,o);}catch(_){}
+   q.done=true;try{present(e,q,o);}catch(_){}
   },
   strong:s=>{const q=casts.get(s);return !!(q?.done&&q.fin);},
   weighted:s=>!!casts.get(s)?.done,
@@ -45404,7 +45408,8 @@ const FULL268=(()=>{
      upper=FLUID269.shoulder(t0),follow=FLUID269.step(t0),eyes=FLUID269.eyes(t0);
    const fin=step>=2?1:(step===1?.67:.73),amount=(special?.91:fin)*(1-.48*unit180((motion||0)/2.9));
    const melee=c==='sovalye'||c==='bekci'||c==='dansci'||c==='rahip'||c==='rahibe';
-   const sweep=melee?(step>=2?1.46:1.24):1;
+   const knight=c==='sovalye',finish=knight&&step>=2;
+   const sweep=knight?(finish?1.8:1.55):melee?(step>=2?1.46:1.24):1;
    const turn=lead*yaw*dir*amount*sweep,shove=follow*push*front*amount,
      load=(FLUID269.press(t0)+(step>=2?.38:.09)*Math.max(0,1-Math.abs(t0)*3))*drop*amount,sway=(lead*.64+follow*.49)*lean*dir*amount;
    const U0=r.legL,U1=r.legR,K0=r.kneeL,K1=r.kneeR;
@@ -45421,14 +45426,38 @@ const FULL268=(()=>{
     if(melee){
      const stance=phase(t0,-1,-.22)*(1-phase(t0,.27,1))*amount*anchor;
      const span=V[12].subVectors(before[0],before[1]);span.y=0;
-     span.setLength(stance*(step>=2?.155:.115));
-     before[0].add(span);before[1].sub(span);
+     if(knight){
+      // Aim the feet in the player's frame, independent of chest twist.
+      const width=finish?.34:.29,depth=step===1?-.18:.22;
+      span.set(-width,0,depth).applyMatrix4(r.yaw.matrixWorld);
+      const back=V[11].set(width,0,-depth).applyMatrix4(r.yaw.matrixWorld);
+      span.y=before[0].y;back.y=before[1].y;
+      before[0].lerp(span,stance);before[1].lerp(back,stance);
+      r.hips.position.y-=.054*stance;
+     }else{
+      span.setLength(stance*(step>=2?.155:.115));
+      before[0].add(span);before[1].sub(span);
+     }
      r.hips.position.y-=stance*(step>=2?.078:.048);
     }
     r.hips.position.x+=sway*anchor;r.hips.position.z+=shove*anchor;r.hips.position.y-=load*anchor;
     r.hips.rotation.y+=turn*(c==='dansci'?.46:1);r.hips.rotation.z+=sway*.62*anchor;
     r.hips.updateWorldMatrix(false,false);
     pin(U0,K0,before[0],-1);pin(U1,K1,before[1],1);
+   }
+   // A rising pivot winds into the third cut. Move only the visual skeleton.
+   if(knight){
+    const wind=phase(t0,-1,-.44)*(1-phase(t0,-.44,.04));
+    const drive=phase(t0,-.28,.09)*(1-phase(t0,.24,.95));
+    const lift=finish?Math.sin(Math.PI*phase(t0,-.93,-.055)):0;
+    r.hips.position.y+=lift*.24;
+    r.hips.position.z+=(drive*.18-wind*.085)*amount;
+    r.hips.rotation.z+=dir*(wind*.16-drive*.14)*amount;
+    r.chest.rotation.z+=dir*(wind*.24-drive*.19)*amount;
+    if(finish&&U0&&U1&&K1){
+     U1.rotation.x+=lift*.85;K1.rotation.x+=lift*.71;
+     U0.rotation.x-=lift*.46;
+    }
    }
    // Upper body sails through instead of stopping at the hip's peak.
    const chestYaw=shoulder*dir*amount*upper*sweep,dx=(upper*.16+follow*.10)*amount*front*sweep;
@@ -45571,6 +45600,27 @@ const TRACE271=(()=>{
     v.z*speed+v.x*fan,.21+.022*i,.043+.012*(i%3),color,4,1.8,-1.5);
   }
  }
+ // A broad airborne wake complements the narrow tip trail. All strands
+ // share one indexed mesh, tapered at both ends and reused across casts.
+ let wake;
+ function crescent(){
+  if(wake)return wake;
+  const xyz=[],rgb=[],ix=[];
+  for(const [radius,width,y,color] of [[1,.44,0,1],[1.07,.032,.055,.86],[.78,.056,-.09,.69]]){
+   for(let i=0;i<=40;i++){
+    const u=i/40,a=(u-.5)*3.28,w=Math.sin(Math.PI*u),j=xyz.length/3;
+    for(const [depth,k] of [[1,0],[.24,.35],[.075,1],[0,0]]){
+     const r=radius-width*depth*w,light=k*color*Math.min(1,w*3);
+     xyz.push(Math.sin(a)*r,y*w,Math.cos(a)*r);
+     rgb.push(light,light*(k===1?.88:.4),light*(k===1?.56:.13));
+    }
+    if(i)for(let n=j;n<j+3;n++)ix.push(n-4,n,n+1,n-4,n+1,n-3);
+   }
+  }
+  wake=new THREE.BufferGeometry();wake.setIndex(ix);
+  wake.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));
+  wake.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));return wake;
+ }
  function good(){
   return MODE==='play'&&Z?.kind==='dungeon'&&!SET.nf12&&!KOR182.reduce.matches&&FX13.on&&fxLv110()>0;
  }
@@ -45684,6 +45734,22 @@ const TRACE271=(()=>{
  }
  function armed(r){return r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
  return {
+  sweep(s,r,h){
+   const q=casts.get(s),side=(s.combo===1||h%2)?1:-1,face=P.face;
+   const mat=fadeMat(0xffffff,1);mat.vertexColors=true;
+   const m=new THREE.Mesh(crescent(),mat);
+   m.name='emberWake271';m.renderOrder=7;m.rotation.order='YXZ';
+   m.position.set(P.x,1.05,P.z);
+   const pose=(o,t)=>{
+    const f=easeOut(t);
+    o.rotation.y=face+side*(f*1.34-.65);
+    o.rotation.z=side*(q.fin?.32:.18)*(1-.55*f);
+    o.position.y=side>0?.74+.67*f:1.05-.25*f;
+    o.scale.setScalar(r*(.71+.33*f));
+    mat.opacity=(q.confirmed?1:.74)*(1-t*t)*Math.min(1,(1-t)*4);
+   };
+   pose(m,0);addFx(m,q.fin?.42:.31,pose);
+  },
   accept(s){
    if(!good()||P.roll>0||P.act==='rollstrike'||P.dashS||P.leap||!armed(P.rig)||
       !s.sk.tags.includes('attack')||s.sk.a!=='arc'&&!(s.sk.a==='line'&&P.rig.wm10==='spear'))return;

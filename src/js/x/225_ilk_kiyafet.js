@@ -3,7 +3,7 @@
 {
  const fresh=new WeakSet(),plainMats=new WeakMap(),hemCuts=new WeakMap(),plainSet=new WeakSet();
  const colors={
-  sovalye:[0x59616a,.48,1.15],bekci:[0x6d6657,-.24,1.16],avci:[0x58624d,-.50,1.07],
+  sovalye:[0x744a37,.48,1.15],bekci:[0x6d6657,-.24,1.16],avci:[0x58624d,-.50,1.07],
   arbalet:[0x62584c,.48,1.22],rahibe:[0x706556,-.38,1.08],dansci:[0x665766,.32,1.13],
   cadi:[0x52606b,-.34,1.17],rahip:[0x67514d,.28,1.07]
  };
@@ -26,26 +26,27 @@
   return o;
  };
  eqSig=function(){return sig.apply(this,arguments)+(starter(P)?'|ilk225':'');};
- function capeLess(m){
+ function capeLess(m,key){
   const g=m?.geometry,p=g?.attributes.position;
-  // Exact welded Kış Çırağı cape island. Only indices are copied; skin weights and
+  // Knight: omit the cape, shoulder mantle, fur rolls and clasps. Skin weights and
   // material groups are not altered. No command ever mutates the shared GLB.
   if(hemCuts.has(g))return hemCuts.get(g);
   if(p?.count!==6991||!g.index||Math.abs(p.getX(2866)+.233)+Math.abs(p.getY(2866)-1.53)+Math.abs(p.getZ(2866)+.030)>.001)return null;
+  const end=key==='sovalye'?6651:3503;
   const a=g.index.array,ix=[];
   for(let i=0;i<a.length;i+=3){
-   const n=(a[i]>=2866&&a[i]<3503)+(a[i+1]>=2866&&a[i+1]<3503)+(a[i+2]>=2866&&a[i+2]<3503);
+   const n=(a[i]>=2866&&a[i]<end)+(a[i+1]>=2866&&a[i+1]<end)+(a[i+2]>=2866&&a[i+2]<end);
    if(n===0)ix.push(a[i],a[i+1],a[i+2]);else if(n!==3)return null;
   }
   if(ix.length===a.length)return null;
   const k=new THREE.BufferGeometry();
   for(const n in g.attributes){
    const v=g.attributes[n],d=v.itemSize,src=v.array;
-   const a=new src.constructor(src.length-(3503-2866)*d);
-   a.set(src.subarray(0,2866*d));a.set(src.subarray(3503*d),2866*d);
+   const a=new src.constructor(src.length-(end-2866)*d);
+   a.set(src.subarray(0,2866*d));a.set(src.subarray(end*d),2866*d);
    k.setAttribute(n,new THREE.BufferAttribute(a,d,v.normalized));
   }
-  k.setIndex(ix.map(i=>i<2866?i:i-(3503-2866)));k.boundingSphere=g.boundingSphere;k.boundingBox=g.boundingBox;
+  k.setIndex(ix.map(i=>i<2866?i:i-(end-2866)));k.boundingSphere=g.boundingSphere;k.boundingBox=g.boundingBox;
   hemCuts.set(g,k);hemCuts.set(k,k);return k;
  }
  function cloth(old,key,base){
@@ -90,7 +91,7 @@
   const start=pt.kg_start_armor,mesh=pt.kg_armor,base=pt.kg_base;
   if(!mesh||!base)return;
   if(start){
-   const cut=capeLess(start);
+   const cut=capeLess(start,key);
    if(cut){if(remember)remember.geo??=start.geometry;start.geometry=cut;start.visible=true;}else start.visible=false;
   }
   mesh.visible=false;
@@ -115,7 +116,8 @@
  };
  const equip=eq170;
  eq170=function(r,K){
-  const on=P?.rig===r&&starter(P)&&MODE!=='create',old=K.restore225;
+  const on=P?.rig===r&&MODE!=='create'&&(starter(P)||r.kgc==='sovalye'&&
+   (!P.eq.armor||P.eq.armor.il===1&&P.eq.armor.rar===0&&!P.eq.armor.km222)),old=K.restore225;
   if(old&&!on){
    for(const [m,t] of old.mats)m.material=t;
    if(old.geo)K.parts.kg_start_armor.geometry=old.geo;
