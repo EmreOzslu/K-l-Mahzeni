@@ -391,3 +391,4 @@
 | `x/184_mezar_yer.js` | 184 · Mezar Gürzü ve Yer Kıran. Geometri kuşanınca bir kez üretilir. | 5 |
 | `x/185_bekci_zincir.js` | 185 · Zincir Bekçisi. İki ayrı sarkaç: dövme demir damla ve açık kafeste mühür. | 4 |
 | `x/186_kiyamet_asasi.js` | 186 · Kıyamet Asası: iki kanat arasında eğik bir tutulma halkası. | 3 |
+| `x/187_kiyamet_arbaleti.js` | 187 · Kıyamet Arbaleti: parçalı tutulma, iki tunç kanat, kehribar göz. | 4 |
