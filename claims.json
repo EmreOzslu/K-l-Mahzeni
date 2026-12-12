@@ -18,7 +18,7 @@
       "agent": "manual",
       "branch": "dot/ultra-gait-0526",
       "paths": [
-        "src/js/gorsel/99zzz_body12.js"
+        "src/js/x/125_klip.js"
       ],
       "id": "fab-gait-0526",
       "base": "a859e80d8f00265f71f3389f9a459cf8a19f25d3"
