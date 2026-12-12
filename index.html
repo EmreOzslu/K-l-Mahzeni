@@ -35781,7 +35781,7 @@ function applyCreator173(r,K){
    const im=new Image();
    im.alt='';im.decoding='async';
    im.onload=()=>{if(!im.naturalWidth)return;store.set(id,im);show174(id,im);};
-   im.src='assets/intro/class-'+id+'.webp?v=folio1';
+   im.src='assets/intro/class-'+id+'.webp?v='+((id==='arbalet'||id==='dansci')?'folio2':'folio1');
   }
   new MutationObserver(sync174).observe(root,{attributes:true,attributeFilter:['class']});
   new MutationObserver(sync174).observe(cards,{childList:true});
