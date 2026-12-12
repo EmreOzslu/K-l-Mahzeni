@@ -52,6 +52,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `cost` | yolk20 (0, 99zzzzzz_yolk20) |
 | `die` | yolk20 (0, 99zzzzzz_yolk20) → faz5die (0, 80_faz5) |
 | `enemies` | up19 (0, 99zzzzzz_up19) → dyz40 (0, 40_dyz) |
+| `floor` | derin267 (0, 267_derinlik) |
 | `hit` | yolk20 (0, 99zzzzzz_yolk20) → yarma17 (0, 99zzzzzzz_cls17) → an35 (0, 35_anim) → denge36 (0, 36_denge) → akis44 (0, 44_akis) → dovus62 (0, 62_dovus) → ortam82 (0, 82_ortam) → izi82h (0, 82_ortam) → kor182 (-1, 182_yedinci_kor) → imza216 (-2, 216_savas_imzasi) → darbe219 (-3, 219_darbe_sesi) → hasar262 (-100, 262_hasar) |
 | `hurt` | rota260 (1000, 260_rota) → yolk20 (0, 99zzzzzz_yolk20) → faz5hu (0, 80_faz5) |
 | `kill` | fun16-kara (100, 261_kanca) → fun16-cagri (100, 261_kanca) → fun16-patlayan (100, 261_kanca) → fun16-lejyon (100, 261_kanca) → fun16-firtina (100, 261_kanca) → fun16-parali (100, 261_kanca) → fun16-evcil (100, 261_kanca) → fun16-seri (100, 261_kanca) → fun16-taklitci (100, 261_kanca) → bolum43 (5, 43_bolum) → yol18 (0, 99zzzzzz_yol18) → yolk20 (0, 99zzzzzz_yolk20) → kamera34 (0, 34_v1) → denge36 (0, 36_denge) → akis44 (0, 44_akis) |
