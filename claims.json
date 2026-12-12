@@ -13,6 +13,16 @@
       ],
       "id": "fab-sarnic-0556",
       "base": "8bb0480e70727d9a92f6dadb5bc2f8603ab88d49"
+    },
+    "FAB-BEKCI-SILAH-0626": {
+      "agent": "gpt-6.3-astra",
+      "branch": "dot/ultra-bekci-silah-0626",
+      "paths": [
+        "src/js/x/182_yedinci_kor.js",
+        "src/js/x/185_bekci_zincir.js"
+      ],
+      "id": "fab-bekci-silah-0626",
+      "base": "9c48cfc93ad3a0fc55f0e7627e1670bd5742ee73"
     }
   }
 }
