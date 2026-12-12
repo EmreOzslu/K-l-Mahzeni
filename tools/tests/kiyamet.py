@@ -29,8 +29,9 @@ class Asset:
         return [fmt.unpack_from(self.bin, pos + i*b.get('byteStride', fmt.size)) for i in range(a['count'])]
 
 
-def check():
-    model, gear = Asset('sovalye'), Asset('kiyamet')
+def check(model, prefix):
+    name = prefix.lower()
+    gear = Asset(name)
     skin = gear.doc['skins'][0]
     for a, b in zip(model.doc['skins'][0]['joints'], skin['joints'], strict=True):
         assert model.doc['nodes'][a]['name'] == gear.doc['nodes'][b]['name']
@@ -38,10 +39,10 @@ def check():
     assert not gear.doc.get('images') and len(gear.doc['materials']) == 1 and len(gear.raw) < 300_000
     loader = (ROOT / 'src/js/x/183_kiyamet.js').read_text(encoding='utf8')
     digest = sha1(f'blob {len(gear.raw)}\0'.encode()+gear.raw).hexdigest()[:8]
-    assert 'kiyamet.glb?v='+digest in loader
+    assert f"pair183('{prefix}','assets/hero/{name}.glb?v={digest}'" in loader
     pieces = {m['name']: m['primitives'] for m in gear.doc['meshes']}
-    assert sorted(pieces) == ['Kiyamet_armor', 'Kiyamet_helm']
-    for piece, limit in [('Kiyamet_armor', 11078), ('Kiyamet_helm', 4150)]:
+    assert sorted(pieces) == [prefix+'_armor', prefix+'_helm']
+    for piece, limit in [(prefix+'_armor', 11078), (prefix+'_helm', 4150)]:
         p, = pieces[piece]
         attr = p['attributes']
         vs, ns, cs, js, ws = [gear.rows(attr[k]) for k in ('POSITION', 'NORMAL', 'COLOR_0', 'JOINTS_0', 'WEIGHTS_0')]
@@ -57,14 +58,25 @@ def check():
             u,v = ([x-y for x,y in zip(z,a)] for z in (b,c))
             assert math.hypot(*(u[i]*v[i-1]-v[i]*u[i-1] for i in range(3))) > 1e-9
         print(piece,len(vs),'vertices',len(indices)//3,'triangles')
+    print('OK',digest,len(gear.raw),'bytes')
+    return gear.raw
+
+
+def main():
+    model = Asset('sovalye')
+    originals = {k: check(model, k) for k in ('Kiyamet', 'Pul', 'Ejder')}
     if '--replay' in sys.argv:
         with TemporaryDirectory() as temp:
-            path = Path(temp) / 'pair.glb'
-            subprocess.run(['blender','-b','-t','2','--python-exit-code','1','-P',
-                            str(ROOT/'tools/blender/kiyamet.py'),'--',str(path)],check=True)
-            assert path.read_bytes()==gear.raw
-    print('OK',digest,len(gear.raw),'bytes')
+            def build(script, out):
+                subprocess.run(['blender','-b','-t','2','--python-exit-code','1','-P',
+                                str(ROOT/'tools/blender'/script),'--',str(out)],check=True)
+
+            build('kiyamet.py', Path(temp)/'kiyamet.glb')
+            build('pul_ejder.py', temp)
+            for name, raw in originals.items():
+                assert (Path(temp)/(name.lower()+'.glb')).read_bytes()==raw, name
+            print('OK: all three GLBs reproduced byte-for-byte')
 
 
 if __name__=='__main__':
-    check()
+    main()
