@@ -445,3 +445,4 @@
 | `x/262_hasar.js` | HASAR262 · V8-03 · Gerçek hasar dökümü | 4 |
 | `x/263_kayit.js` | KAYIT263 · V8-04 · Üç kuşak kayıt yedeği ve elle geri yükleme | 4 |
 | `x/264_donus.js` | DONUS264 · V8-05 · Gövde öncülüklü dönüş ve kalkış/duruş eğilmesi (yalnız yerel oyuncunun GLB iskeletinde, görsel) | 2 |
+| `x/265_uyari.js` | UYARI265 · V8-06 · Ortak uyarı dili: element rengi + tehlikeli yakın dövüş hazırlık parıltısı | 2 |
