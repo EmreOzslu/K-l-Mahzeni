@@ -449,5 +449,5 @@
 | `x/266_akrobatik_inis.js` | 266 · Geri sıçrama ve yansıma adımı: görünür sıkışma, havada taşıma, iniş. | 1 |
 | `x/267_buyu_silueti.js` | Three distinct readings at the gameplay camera: rising flame, angular ice, | 5 |
 | `x/268_durum_silueti.js` | An effect on the enemy means the status is active, not merely that the attack used | 4 |
-| `x/269_savas_sahnesi.js` | 285 · Scene readability. Lower only stone between the camera and a readable | 4 |
+| `x/269_savas_sahnesi.js` | Let decorative fog and moss recede in combat. Keep all walls and pillars | 1 |
 | `x/270_patron_hamle_silueti.js` | Boss tell artwork. Attack ownership, telegraphs, movement and damage remain | 3 |

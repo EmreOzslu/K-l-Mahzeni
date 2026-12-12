@@ -27,7 +27,7 @@ Bu turda 1–3. maddeler için hareket ve şekil ayrımı yapıldı: alev diller
 
 ## Mahzen odası ve patron paketi
 
-- Kamera ile kahramanın veya yakın tehdidin arasında kalan taşın yalnızca görünen yüksekliği azalır; taşın tabanı ve ızgara çarpışması kalır. Engel açının dışına çıkınca özgün biçim geri gelir. Bütün duvarları saydamlaştıran bir katman değildir.
+- Kamera için taş alçaltma oyuncu geri bildirimi üzerine kaldırıldı. Taşların konumu ve yüksekliği görüş açısına göre değişmez.
 - Biyom sisi ve yosun lekeleri çatışmada geri çekilir. Aktif hasar alanları, patron sınırları, kül ve silah izlerinin kuralları aynı kalır.
 - On üç patron kalıbı için hazırlık pozu var. Mezar Kralı'nda gerçek kesiş, ağır darbe, hücum, yağmur, çağırma ve sıçrama yolları önceki sürümle karşılaştırıldı: şekil, isabet ve hasar değerleri eşleşti. Fark poz ve animasyon örneklemesinde.
 - Görsel kontroller masaüstü ve telefon boyutunda Chromium'da, normal açılış WebKit'te yapıldı; fiziksel iPad/Android ölçümü değil.
