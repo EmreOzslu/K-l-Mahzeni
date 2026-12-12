@@ -91,6 +91,7 @@ def main():
     originals['YildizYarigi'] = check(Asset('cadi'), 'YildizYarigi', (6508, 482))
     originals['KapiMuhru'] = check(Asset('bekci'), 'KapiMuhru', (5458, 894))
     originals['PatikaDerisi'] = check(Asset('avci'), 'PatikaDerisi', (3234, 2219))
+    originals['SiperKusagi'] = check(Asset('arbalet'), 'SiperKusagi', (4644, 628))
     if '--replay' in sys.argv:
         with TemporaryDirectory() as temp:
             def build(script, out):
@@ -109,6 +110,7 @@ def main():
             build('yildiz_yarigi.py', Path(temp)/'yildizyarigi.glb')
             build('kapi_muhru.py', Path(temp)/'kapimuhru.glb')
             build('patika_derisi.py', Path(temp)/'patikaderisi.glb')
+            build('siper_kusagi.py', Path(temp)/'siperkusagi.glb')
             for name, raw in originals.items():
                 assert (Path(temp)/(name.lower()+'.glb')).read_bytes()==raw, name
             print('OK: all GLBs reproduced byte-for-byte')
