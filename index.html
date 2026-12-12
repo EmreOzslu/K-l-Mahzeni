@@ -42821,7 +42821,9 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
  // Gövde, üst harmonik, pürüz, kuyruk, küçük hoparlörde duyulan orta bant ve sönümü.
  const voice={blade:[155,1180,.26,.080,394,60],blunt:[92,430,.43,.105,233,40],chain:[123,1650,.32,.110,318,47],
   pole:[169,725,.30,.070,492,74],bow:[208,945,.29,.063,553,87],bolt:[129,880,.47,.079,337,65],
+  bowWood:[184,792,.33,.064,474,88],bowFrost:[225,1280,.25,.071,622,83],bowMoon:[158,1035,.23,.085,421,65],
   arcane:[252,1385,.16,.150,630,41],reaper:[102,930,.40,.140,264,38]};
+ function bowVoice244(n){return n==='Yel Sürgünü'?'bowWood':n==='Ayaz Dişi'?'bowFrost':n==='Kırık Ayın Yayı'?'bowMoon':'bow';}
  const stamps=new WeakMap(),orig=uCast,bank=new Map(),hz=22050,pi=Math.PI*2;
  let last=-Infinity,owner=null,active=0,pending=null;
  function shape219(c,f,k){
@@ -42839,7 +42841,8 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
    const snap=Math.sin(pi*tail*t)*(.22+k*.055)*Math.exp(-t*(k===0?46:26));
    const rattle=f==='chain'?(.7+.3*Math.cos(pi*74*t)):1;
    const edge=high*grit*Math.exp(-t*87)*rattle+lp*.18*Math.exp(-t*34);
-   const after=f==='arcane'||f==='reaper'?Math.sin(pi*tail*.53*t)*.13*Math.exp(-t*18):0;
+   const after=f==='arcane'||f==='reaper'?Math.sin(pi*tail*.53*t)*.13*Math.exp(-t*18):
+    f==='bowMoon'?Math.sin(pi*tail*.62*t)*.12*Math.exp(-t*29)*Math.min(1,t*170):0;
    const touch=(high*.46+Math.sin(pi*tail*1.94*t)*.20)*Math.max(0,1-t*285);
    const body=weight*Math.sin(bodyHz*t*(1.08-1.6*t))*Math.min(1,t*210)*Math.exp(-v[5]*t);
    a[i]=(bass+snap+edge+after+touch+body)*e*.75;peak=Math.max(peak,Math.abs(a[i]));
@@ -42861,7 +42864,7 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
  uCast=function(s){
   const res=orig.apply(this,arguments);pending=null;
   if(MODE==='play'&&P?.actSk===s?.sk&&s&&['arc','line','cone','proj'].includes(s.sk.a)){
-   const m=P.rig?.wm10||P.eq?.weapon?.m,g=family[m];
+   const m=P.rig?.wm10||P.eq?.weapon?.m,g=m==='bow'?bowVoice244(P.eq?.weapon?.base):family[m];
    if(g){
     pending={g,p:P,z:Z,stamp:P.actStamp,w:P.eq?.weapon,cls:P.cls,step:0,
      rate:m==='blades'||m==='dagger'?1.095:m==='great'?.925:1};
