@@ -15,6 +15,15 @@
       ],
       "id": "fab-ruhban-0526",
       "base": "350df28fac1d1f8096a13b53d7611945165f48cc"
+    },
+    "FAB-STANCE-0526": {
+      "agent": "manual",
+      "branch": "dot/ultra-stance-0526",
+      "paths": [
+        "src/js/x/180_oyun_hareket.js"
+      ],
+      "id": "fab-stance-0526",
+      "base": "350df28fac1d1f8096a13b53d7611945165f48cc"
     }
   }
 }
