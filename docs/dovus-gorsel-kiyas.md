@@ -22,4 +22,4 @@ Kıyas: [Lost Ark'ın Guardian Raid rehberi](https://www.playlostark.com/en-us/g
 | 14 | En iyi sahnelerin kalitesi oyunun tamamında aynı değil. | Bir normal oda, bir kalabalık oda ve bir patron sahnesi için aynı görüntü/ses kontrolleri yapılmalı. |
 | 15 | Yazılım testleri fiziksel telefon doğrulaması değil. | Yatay iOS/Android’de ilk giriş, uzun savaş, geri dönüş ve kare süresi gerçek donanımda ölçülmeli. |
 
-Bu turda ilk üç madde için hareket ve şekil ayrımı yapıldı: alev dilleri, kalıcı alev sırası, ileri süzülen koni, açısal buz kristalleri ve kontak hattından çatallanan şimşek. Düşman uyarısına, saldırı alanına, beceri temas zamanına, hasar hesabına ve oyun kurallarına dokunulmadı. Geri kalan maddeler bitmiş sayılmaz.
+Bu turda 1–3. maddeler için hareket ve şekil ayrımı yapıldı: alev dilleri, kalıcı alev sırası, ileri süzülen koni, açısal buz kristalleri ve kontak hattından çatallanan şimşek. 5. madde için gerçek yanma, donma ve şok süresi boyunca hedefte üç ayrı küçük işaret eklendi. Düşman uyarısına, saldırı alanına, beceri temas zamanına, hasar hesabına ve oyun kurallarına dokunulmadı. Geri kalan maddeler bitmiş sayılmaz.

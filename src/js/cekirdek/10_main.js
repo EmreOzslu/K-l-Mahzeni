@@ -38,7 +38,7 @@ function buildPlayerRig(){
 /* ---------- zones ---------- */
 function applyEnv(z){const A=z.kind==='town'?TOWNPAL:ACTS[z.act];scene.fog.color.setHex(A.fog);scene.background.setHex(A.fog);hemi.color.setHex(A.hemi[0]);hemi.groundColor.setHex(A.hemi[1]);hemi.intensity=A.hemi[2];
  dirL.color.setHex(A.dir[0]);dirL.intensity=A.dir[1];scene.fog.near=(A.outdoor?17:15)+6;scene.fog.far=(A.outdoor?38:31)+11;setAmbience(z.kind==='town'?'town':z.boss&&z.bossOn?'boss':A.amb);}
-function clearTransient(){DUEL279.clear();for(const p of PROJ){scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}PROJ.length=0;TIMERS.length=0;clearDebris();for(const o of P.orbits)if(o.meshes)o.meshes.forEach(m=>scene.remove(m));P.orbits=[];PA.clear();PN.clear();DL.length=0;
+function clearTransient(){DUEL279.clear();AIL283.clear();for(const p of PROJ){scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}PROJ.length=0;TIMERS.length=0;clearDebris();for(const o of P.orbits)if(o.meshes)o.meshes.forEach(m=>scene.remove(m));P.orbits=[];PA.clear();PN.clear();DL.length=0;
  for(let i=fxl.length-1;i>=0;i--){const m=fxl[i].mesh;scene.remove(m);if(m.name.startsWith("spell282-"))m.material.dispose();}fxl.length=0;P.whirl=null;P.leap=null;P.dashS=null;P.busy=0;P.roll=0;}
 function switchZone(z,pos){if(Z)sfx('door');if(Z){scene.remove(Z.group);hideZoneLabels(Z);}clearTransient();Z=z;scene.add(z.group);P.x=pos.x;P.z=pos.z;applyEnv(z);FLOW=null;flowT=0;lightSort=0;calcStats();updateCamera(0,true);
  if(TOWN&&TOWN.back){TOWN.back.hidden=!DZ;TOWN.back.g.visible=!!DZ;}if(P.riding&&P.mRig)P.mRig.root.position.set(P.x,0,P.z);}
@@ -162,12 +162,13 @@ let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.
  if(sideways&&!(MODE==='play'&&NET.on)){last=now;if(typeof SHIP176!=='undefined'&&SHIP176.active)SHIP176.active.prev=now;return;}
  try{if(!sideways)updatePad(raw);}catch(e){if(!window.__pe){window.__pe=1;console.error('PAD',e.stack)}}FPS=lerp(FPS,1000/Math.max(1,now-last),.05);last=now;fpsT-=raw;if(fpsT<=0){fpsT=.5;const f=$('#fps');if(f)f.textContent=Math.round(FPS)+' fps';}
  try{
+ if(MODE!=='play')AIL283.clear();
  if(MODE==='ship176'){render();return;}
  if(MODE==='create')return; // the 2D folio never renders or updates the old class stage
  if(MODE!=='play'){previewTick(raw);updateZoneAnim(raw);updateFx(raw);PA.update(raw);PN.update(raw);if(P)updateLights(raw,T);updateLabels();render();return;}
  let dt=raw;if(!NET.on&&(panelOpen()||P.dead||BOON_OPEN))dt=0;if(MODE==='play')netTick(raw);if(HS>0){HS-=raw;dt*=.08;}else if(SLOW>0){SLOW-=raw;dt*=.3;}if(P.comboT>0)P.comboT-=raw;T+=dt;
  if(dt>0){updatePlayer(dt);updateFlow(dt);updateEnemies(dt);updateAllies(dt);updateOrbits(dt);updateProj(dt);updateTele(dt);updateHaz(dt);updateEvents(dt);updateTimers(dt);updatePickups(dt);updateDebris(dt);updateDecals(dt);ambTick(dt);}
- updateZoneAnim(dt);updateFx(dt);PA.update(dt);PN.update(dt);updateLights(raw,T);cam.zoom=lerp(cam.zoom,cam.zoomT||1,Math.min(1,raw*3));updateCamera(raw);updatePlayerVisual(dt||0);updateLabels();updateDN(raw);hud(raw);
+ updateZoneAnim(dt);updateFx(dt);PA.update(dt);PN.update(dt);updateLights(raw,T);cam.zoom=lerp(cam.zoom,cam.zoomT||1,Math.min(1,raw*3));updateCamera(raw);updatePlayerVisual(dt||0);AIL283.update();updateLabels();updateDN(raw);hud(raw);
  mmT-=raw;if(mmT<=0){mmT=NET.on?.08:.2;drawMap();}try{drsTick(raw);}catch(e){}
  }catch(err){console.error(err);}
  if(!sideways)render();}

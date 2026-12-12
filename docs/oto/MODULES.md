@@ -448,3 +448,4 @@
 | `x/265_kayitli_darbe_sesi.js` | 265 · CC0 recordings at true projectile and contact events. No gameplay state changes. | 4 |
 | `x/266_akrobatik_inis.js` | 266 · Geri sıçrama ve yansıma adımı: görünür sıkışma, havada taşıma, iniş. | 1 |
 | `x/267_buyu_silueti.js` | Three distinct readings at the gameplay camera: rising flame, angular ice, | 5 |
+| `x/268_durum_silueti.js` | An effect on the enemy means the status is active, not merely that the attack used | 4 |
