@@ -116,8 +116,9 @@ function updatePlayer(dt){const K=INP.keys;
   else for(const e of Z.enemies){if(e.dead||d.hit.has(e))continue;if(dist(e.x,e.z,P.x,P.z)<d.w/2+e.r+.3){d.hit.add(e);dealHit(e,d.s,1,{fx:P.x-d.dx,fz:P.z-d.dz,kb:4});}}
   if(d.t<=0)P.dashS=null;}
  else if(P.roll>0){P.roll-=dt;const rk=Math.max(0,Math.min(1,1-P.roll/.34));const rv=rk<.8?1.12:lerp(1.12,.42,(rk-.8)/.2);const rs=13*ST.rollDist*(hasM('ghost')?1.15:1)*rv;moveEnt(P,P.rdx*rs*dt,P.rdz*rs*dt,.3);{const B=P.rig.body,Y=P.rig.yaw;if(P.rig.gm){B.rotation.x=0;Y.position.y=Math.sin(rk*Math.PI)*.12;Y.position.x=0;Y.position.z=0;}
-  // 93_anim10, Avcı dışındaki sınıflara kendi kaçış pozunu verir. Gizli tam turu 77_r2 geçiş belleğine sokma.
-  else if(P.rig.knee10&&P.cls!=='avci'&&P.rig.kg170?.s?.parent===B&&P.rig.kg170.s.visible){B.rotation.x=0;B.scale.set(1,1,1);Y.position.set(0,0,0);}
+  // 93/215: eklemli kahramanın (GLB veya yedek) kaçışı iskeletten gelir.
+  // 16'nın sınırladığı tam dönüşü 77'nin geçiş belleğine sokma.
+  else if(P.rig.knee10){B.rotation.x=0;B.scale.set(1,1,1);Y.position.set(0,0,0);}
   else{const a=rk*Math.PI*2,h=.72,tk=Math.sin(rk*Math.PI);B.rotation.x=a;B.scale.set(1,1-.22*tk,1-.12*tk);const f=-h*Math.sin(a),yr=Y.rotation.y;Y.position.set(Math.sin(yr)*f,0,Math.cos(yr)*f);try{P.rig.root.updateMatrixWorld(true);if(!RLB)RLB=new THREE.Box3();RLB.setFromObject(B);const gy=P.rig.root.position.y||0;Y.position.y=Math.max(0,gy-RLB.min.y+.01)+tk*.06;}catch(e){}}}
   if(ST.asp.alevizi&&chance(.4))hazard({x:P.x,z:P.z,r:.6,t:2.5,s:Object.assign(skillInst(P.load[0]||CLASSES[P.cls].load[0]),{}),mult:ST.asp.alevizi/100,own:'p',kind:'fire'});
   if(P.roll<=0){P.rig.body.rotation.x=0;P.rig.yaw.position.set(0,0,0);P.rig.body.scale.set(1,1,1);if(ST.rollDmg)buff('golge',2,'Gölge Takla','#b090ff');}}

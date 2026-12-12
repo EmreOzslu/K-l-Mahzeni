@@ -90,10 +90,58 @@
    r.armR.rotation.z+=k*g[5];r.armL.rotation.z+=k*g[6];
   }
  }
+ // Kaçış, gövdeyi ayak çevresinde tam tur döndürmek yerine eklemlere
+ // dağılır. Öne eğim, ön omuz, yan yatış, diz, ön adım, iniş eğimi, toparlanma.
+ const evade={
+  sovalye:[.32,-.67,-.085,.72,.24,.155,.17], // sol omuz önde
+  bekci:[.28,.46,.1,.82,-.19,.18,.19],      // çapraz ağırlık
+  avci:[.36,.32,-.13,.94,.34,.19,.14],      // alçak sıçrayış
+  arbalet:[-.16,-.18,.065,.69,-.38,.105,.16],
+  rahibe:[.21,.29,-.05,.54,.32,.11,.145],
+  dansci:[.14,-.55,-.16,.66,-.3,.075,.12],
+  cadi:[-.065,.19,.045,.34,-.13,.04,.16],
+  rahip:[.27,-.32,.085,.48,.14,.115,.18]
+ };
+ // Giriş → itiş → öndeki dizle fren → mevcut koşu/gard pozuna geçiş.
+ // Sadece görünür poz. Saat, yön, kök konumu, dokunulmazlık aynen kalır.
+ function recover(r,dt){
+  const p=P,e=evade[p.cls],d=p.dashS;
+  let q=r.ev215;
+  if(!e||!r.knee10||r.gm||p.dead||p.riding||p.jump||p.leap||p.whirl||
+     p.ail?.frozen>0||MODE!=='play'||(p.act&&p.actSk?.a!=='dash'&&!d)){
+   if(q)q.left=0;return;
+  }
+  if(p.roll>0||d){
+   if(!q)q=r.ev215={};
+   q.back=!!d?.back;q.zone=Z;q.left=e[6];q.t=unit180(1-(d?d.t/.24:p.roll/.34));
+  }else{
+   if(!q||!q.left||q.zone!==Z||p.hurt>0){if(q)q.left=0;return;}
+   q.left=Math.max(0,q.left-dt);q.t=1;
+  }
+  const t=q.t,w=ease180(t/.25)*ease180(q.left/e[6]);if(w<.001)return;
+  // Taklada duran 168, girişten kalan yükseklik yerine 99'un son basışından devam etsin.
+  if(p.roll>0&&t>.6&&r.fp99?.S&&SET.fp99!==false&&Number.isFinite(r.pl168))r.pl168=r.yaw.position.y;
+  const push=1-ease180((t-.52)/.45),plant=ease180((t-.58)/.35);
+  const lead=e[4]*(q.back?-1:1),pitch=lerp(e[5],q.back?-.12:e[0],push);
+  const turn=e[1]*(.33+.67*push),knee=e[3]*(.58+.42*push);
+  const step=lead*(.38+.62*push),side=e[2]*(push-.34*plant);
+  const ch=r.chest.rotation,hd=r.head.rotation,h=r.hips.rotation;
+  ch.x=lerp(ch.x,pitch,w);ch.y=lerp(ch.y,turn,w);ch.z=lerp(ch.z,side,w);
+  hd.x=lerp(hd.x,-pitch*.64,w);hd.y=lerp(hd.y,-turn*.62,w);
+  h.x=lerp(h.x,.045*plant,w);h.y=lerp(h.y,-turn*.28,w);
+  // Karşı ayak açılırken uyluk/diz zıt yönde katlanır. Ayak
+  // sabitleme, omurga retarget ve iki el IK'sı son sözü söyler.
+  r.legL.rotation.x=lerp(r.legL.rotation.x,-knee*.52-step,w);
+  r.legR.rotation.x=lerp(r.legR.rotation.x,-knee*.52+step,w);
+  r.kneeL.rotation.x=lerp(r.kneeL.rotation.x,knee+step*.31,w);
+  r.kneeR.rotation.x=lerp(r.kneeR.rotation.x,knee-step*.31,w);
+  r.hips.position.y-=w*.074*knee*knee;
+ }
  const draw=animRig,original=attack180,sample=klip125.uygula;
  klip125.uygula=function(r,dt,s){
   const result=sample.apply(this,arguments),m=r.m215;
   if(m&&m.pending&&!this.ad){m.pending=false;carry(r,m,P.cls,this.has);}
+  if(!this.ad&&(P.roll>0||P.dashS||r.ev215?.left))recover(r,dt);
   return result;
  };
  function finish(r,m,c){
@@ -105,6 +153,9 @@
   return k&&k!=='heavy'&&m&&m.stamp===p.actStamp&&active(p.rig)&&primary(p)?names[m.i]:k;
  };
  animRig=function(r,dt,s){
+  if(dt&&s&&P&&r===P.rig&&(!klip125.hook||!klip125.ok)&&(P.roll>0||P.dashS||r.ev215?.left)){
+   const result=draw.apply(this,arguments);recover(r,dt);return result;
+  }
   if(!dt||!s||!active(r)){
    if(r?.m215){r.m215.pending=false;r.m215.w=0;r.m215.pace=0;}
    return draw.apply(this,arguments);

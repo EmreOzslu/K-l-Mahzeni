@@ -79,9 +79,9 @@
 | `40_wave4.js` | DALGA 4: hikâye omurgası (4 perde) · sinematik açılış · ilk 10 dakika | 8 |
 | `41_props.js` | ALFA ETİKETİ + 100 YENİ PROP (Poly Haven CC0, GitHub aynası) — temaya göre kümelenmiş yerleşim | 6 |
 | `42_vo.js` | SESLİ ANLATIM (ElevenLabs): bariton anlatıcı + karakterler, hafif yankı, yazı sesle senkron akar | 6 |
-| `43_world2.js` | KONTROL: K/P/Ayar tuşları + Z kaldırıldı · DÜNYA: çatlaklar, moloz, çukurlar, merdivenli platformlar, yüzlerce küçük ayrıntı · ŞEHİR: canlı sokaklar + 5 yeni NPC | 12 |
+| `43_world2.js` | KONTROL: K/P/Ayar tuşları + Z kaldırıldı · DÜNYA: çatlaklar, moloz, çukurlar, merdivenli platformlar, yüzlerce küçük ayrıntı · ŞEHİR: canlı sokaklar + 5 yeni NPC | 11 |
 | `44_icons.js` | İKONLAR: her beceriye benzersiz amblem · emoji yerine özel çizim glifler | 12 |
-| `45_town3.js` | KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Sigrun'un 10 parçalık görev serisi | 21 |
+| `45_town3.js` | KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Sigrun'un 10 parçalık görev serisi | 22 |
 | `46_lords.js` | KAT LORDLARI: her 5 katta bir (25 ve 50 hariç) · 32 lord · 8 mekanik · her biri özel bir yetenek verir · dünya kademesine göre ödül | 18 |
 | `47_fix.js` | Ganimet günlüğü mananın üstünde · kol odağı tıklamadan sonra yerinde kalır | 3 |
 | `48_ui2.js` | FERAH EKRAN: tüm bildirimler sağdaki günlük şeridine · küçük kare etkinlik simgeleri · daha küçük büyük yazılar · katlanır günlük görevler · kare hızı koruması | 3 |
@@ -418,7 +418,7 @@
 | `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |
 | `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 8 |
 | `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 9 |
-| `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 8 |
+| `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 10 |
 | `x/216_savas_imzasi.js` | 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı, | 3 |
 | `x/217_tehlike_isareti.js` | 217 · Düşman yer uyarıları. Sabit sınır = tehlike alanı, dolan bölüm = süre. | 4 |
 | `x/219_darbe_sesi.js` | 219 · Teyitli temasta 8 silah ailesi × 3 ses yüzeyi. | 3 |

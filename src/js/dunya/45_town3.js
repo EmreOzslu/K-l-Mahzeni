@@ -19,21 +19,41 @@ function w6Expand(z){const oW=z.W,oH=z.H,og=z.grid;const W=104,H=92;const g=new 
  for(let x=12;x<32;x+=4)for(let y=66;y<74;y+=3){g[y*W+x]=1;z.pil.add(y*W+x);}
  z.W=W;z.H=H;z.grid=g;z.seen=new Uint8Array(W*H).fill(1);z.rooms.push({x:60,y:2,w:42,h:48,cx:80,cy:27},{x:2,y:52,w:48,h:38,cx:24,cy:69},{x:52,y:52,w:50,h:38,cx:78,cy:71});}
 /* --- 2) mahalleleri giydir --- */
-const DIST3=[
- {n:'Çarşı Mahallesi',x:80,y:27,props:[['wooden_crate_02',.6],['barrel_03',.9],['wicker_basket_02',.3],['CheeseBox_01',.18],['wooden_display_shelves_01',1.7],['dining_table',.75],['brass_vase_02',.35],['ceramic_vase_03',.5],['spinning_wheel_01',.9],['wooden_picnic_table',.75],['brass_diya_lantern',.4],['wine_barrel_01',.9]]},
- {n:'Kül Bahçeleri & Mezarlık',x:24,y:69,props:[['dead_tree_trunk_02',.9],['tree_stump_02',.6],['root_cluster_02',.8],['shrub_03',.9],['gothic_statue',1.6],['marble_bust_01',.6],['planter_pot_clay',.45],['namaqualand_boulder_03',.9],['fern_02',.6],['nettle_plant',.6],['moon_rock_03',.4]]},
- {n:'Kanal Rıhtımı',x:78,y:71,props:[['wooden_barrels_01',.8],['old_military_crate',.5],['propane_tank',1.1],['metal_jerrycan',.45],['fire_hydrant',.8],['modular_industrial_pipes_01',1.6],['wooden_ladder',2.2],['cannon_01',1.1],['oil_tin',.3],['vintage_suitcase',.45],['seadogs_compass',.08],['fishermans_hat',.12]]}];
-function w6Town(z){if(!z||z.w6||z.kind!=='town')return;z.w6=1;const lite=typeof P2L==='function'&&P2L();const fr=(x,y)=>cellAt(z,Math.floor(x),Math.floor(y))===0;
- for(const D of DIST3){z.labels.push({x:D.x,y:3.6,z:D.y,t:D.n,sub:''});
-  let n=0;for(let t=0;t<360&&n<(lite?12:22);t++){const x=D.x+R(-18,18),y=D.y+R(-14,14);if(!fr(x,y)||!fr(x+.5,y)||!fr(x,y+.5))continue;const it=pick(D.props);const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,it[0],{h:it[1],ry:R(0,6.28)});z.group.add(g);n++;}
-  for(let k=0;k<(lite?3:5);k++){const x=D.x+R(-16,16),y=D.y+R(-13,13);if(!fr(x,y))continue;const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,pick(['street_lamp_01','street_lamp_02']),{h:2.8});z.group.add(g);z.lights.push({x,y:2.6,z:y,c:0xffc070,i:1.2,r:6});}}
+const DIST3=[['Çarşı Mahallesi',80,27],['Kül Bahçeleri & Mezarlık',24,69],['Kanal Rıhtımı',78,71]];
+/* Sahne kümeleri: ön cephesi açık raflar, kıyıda yükler, ev yanında gündelik işler.
+   x/z, hedef yükseklik, dönüş, taban çapı tavanı. Yeni ışık/doku/varlık dosyası yok. */
+const YARDS3={
+ demirhane:[[6.3,15.8,'wooden_crate_02',.64,.15,.98],[7.3,15.6,'wine_barrel_01',.82,-.1,.9],[6.6,16.8,'wooden_bucket_01',.37,.35,.52],[5.46,15.7,'wooden_stool_01',.44,.25,.6]],
+ konut:[[65.3,13.35,'painted_wooden_bench',.48,0,1.65],[66.25,13.3,'wooden_bucket_01',.36,.3,.53],[64.4,13.7,'planter_pot_clay',.48,0,.72],[90.9,27.8,'wooden_stool_01',.45,.15,.69],[92.1,27.9,'wicker_basket_02',.34,-.1,.65]],
+ carsi:[[71.4,25.15,'wooden_display_shelves_01',1.51,0,1.5],[72.75,24.3,'wooden_crate_02',.63,.15,1.03],[73.7,24.35,'wicker_basket_02',.34,.45,.64],[84.9,33.3,'wooden_display_shelves_01',1.51,Math.PI,1.5],[83.65,33.4,'planter_pot_clay',.50,.1,.7],[86.12,33.2,'wine_barrel_01',.78,.15,.87]],
+ mezarlik:[[15,67.62,'gothic_statue',1.52,.2,1.17],[16.2,65.1,'planter_pot_clay',.39,.15,.55],[14.05,68.15,'fern_02',.51,-.5,.71],[27.1,74.8,'dead_tree_trunk_02',1.18,-.3,1.53],[28.26,74.75,'fern_02',.53,.7,.75],[29.7,74.7,'fern_02',.45,-.35,.62]],
+ rihtim:[[63.9,80.1,'wooden_crate_02',.66,.08,1.07],[65.15,80.1,'wooden_crate_02',.62,-.05,1.05],[66.4,80.15,'wine_barrel_01',.83,.1,.91],[64.15,81.37,'wooden_bucket_01',.39,.28,.56],[85.9,81,'wine_barrel_01',.82,0,.93],[87,81,'wooden_crate_02',.66,-.12,1.1],[87.85,82.34,'wooden_crate_02',.59,.11,1.02],[89.4,83.35,'wooden_lantern_01',.43,0,.55]]
+};
+function yardProps3(z){
+ if(z.yards3||!z.k21)return;z.yards3=1;
+ for(const [yard,rows] of Object.entries(YARDS3))for(const [x,zz,name,h,ry,width] of rows)loadGLB(name).then(A=>{
+  const {min,max}=A.box,dx=max.x-min.x,dz=max.z-min.z,k=Math.min(h/Math.max(.001,max.y-min.y),width/Math.max(.001,Math.hypot(dx,dz)));
+  const c=Math.abs(Math.cos(ry)),s=Math.abs(Math.sin(ry)),rx=(dx*c+dz*s)*k*.5,rz=(dx*s+dz*c)*k*.5,r=Math.max(rx,rz);
+  // Son kale ızgarasına göre gerçek model ayak izi; giriş/etkileşim payına taşma yok.
+  for(let i=Math.floor(x-rx-.15);i<=Math.floor(x+rx+.15);i++)for(let j=Math.floor(zz-rz-.15);j<=Math.floor(zz+rz+.15);j++)if(cellAt(z,i,j)!==0)return;
+  if(!colOk10(z,x,zz,r)||z.inter.some(it=>!it.hidden&&Math.hypot(it.x-x,it.z-zz)<Math.max(1.3,it.r||0)+r+.25))return;
+  const g=new THREE.Group();g.position.set(x,0,zz);g.userData={yard3:yard,asset3:name,k21:1,noCol149:1};z.group.add(g);
+  placeGLB(g,name,{k,ry});
+  // Katı parçayı model hazırken kaydet; x149'un tek seferlik erken taramasına bağlı kalma.
+  if((max.y-min.y)*k>=.33&&r>=.22){
+   colAdd11(z,x,zz,r*.9);const col=z.col10[z.col10.length-1];col.b11=0;col.owner149=g;
+  }
+ }).catch(()=>{});
+}
+XTICK.push(()=>{if(Z===TOWN&&Z&&!Z.yards3)yardProps3(Z);});
+function w6Town(z){if(!z||z.w6||z.kind!=='town')return;z.w6=1;
+ for(const [t,x,y] of DIST3)z.labels.push({x,y:3.6,z:y,t,sub:''});
  /* mezar taşları */
  const M=propMats();for(let x=13;x<32;x+=4)for(let y=67;y<74;y+=3){if(chance(.25))continue;const m=mesh(RG.box,M.stoneD,z.group,x+.5+R(-.2,.2),.45,y+.5+R(-.1,.1),.55,.9,.18);m.rotation.z=R(-.12,.12);}
  /* kanal: koyu ıslak şerit + rıhtım ışıkları */
  const cw=new THREE.Mesh(new THREE.PlaneGeometry(40,3.8),new THREE.MeshStandardMaterial({color:0x0b1a1e,roughness:.04,metalness:.7,transparent:true,opacity:.88}));cw.rotation.x=-Math.PI/2;cw.position.set(78,.02,84.5);z.group.add(cw);
  for(let x=60;x<98;x+=8)z.lights.push({x,y:1.4,z:82.8,c:0x3fe0cc,i:.8,r:4});
- /* çarşı tezgâhları: kumaş tenteli */
- const cols=[0x6a1a14,0x2a4a3a,0x4a3a12,0x3a1e4e];for(let i=0;i<6;i++){const x=67+i*4.6,y=i%2?23:33;if(!fr(x,y))continue;const g=new THREE.Group();g.position.set(x,0,y);mesh(RG.box,M.wood,g,0,.45,0,1.6,.9,.8);mesh(RG.box,mkMat(cols[i%4]),g,0,1.75,0,1.9,.06,1.1);for(const sx of[-.85,.85])mesh(RG.cyl,M.woodD,g,sx,.9,.45,.05,1.8,.05);z.group.add(g);}}
+}
 /* --- 3) ortam NPC'leri: her mahallede yaşam --- */
 const NPC3={
  nesrin:{n:'Kumaşçı Ilka',col:0x6a2a3a,skin:0xc89a78,x:73,y:28,lines:['Bu ipek Katakomblardan geldi. Islak ama hâlâ parlak. Senin gibi.','Fiyat sorma, hikâye sor. Hikâyesi olan kumaş daha pahalı.','Rahibe Ilse\'nin cübbesini ben dokudum. Bir daha kimseye dokumayacağım.']},
