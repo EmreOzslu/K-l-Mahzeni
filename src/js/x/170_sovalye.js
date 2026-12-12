@@ -6,7 +6,7 @@ const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=kafes-secim-1',bekc
  /* eşlenmeyen ara kemikler: iki eşli kemiğin dönüş farkı arasında pay (göğüs bükülmesi üç omura, baş dönüşü boyunla paylaşılır) */
  BLEND:{spine_01:['pelvis','spine_03',.34],spine_02:['pelvis','spine_03',.67],neck_01:['spine_03','head',.5]},
  LIMB:{upperarm_l:'lowerarm_l',lowerarm_l:'hand_l',upperarm_r:'lowerarm_r',lowerarm_r:'hand_r',thigh_l:'calf_l',calf_l:'foot_l',thigh_r:'calf_r',calf_r:'foot_r'},
- qb:new THREE.Quaternion(),q:new THREE.Quaternion(),q2:new THREE.Quaternion(),v:new THREE.Vector3(),v2:new THREE.Vector3(),down:new THREE.Vector3(0,-1,0)};
+ qb:new THREE.Quaternion(),q:new THREE.Quaternion(),q2:new THREE.Quaternion(),v:new THREE.Vector3(),v2:new THREE.Vector3(),wPos:new THREE.Vector3(),wScale:new THREE.Vector3(),inv:new THREE.Matrix4(),down:new THREE.Vector3(0,-1,0)};
 /* yuva parçaları (GLB düğüm adları): taban gövde+tunik her zaman; zırh parçaları P.eq yuvası doluysa; basit çizme metal çizme yokken; silah-kalkan silah kuşanılınca */
 const EQ170={kg_helm:'helm',kg_armor:'armor',kg_gloves:'gloves',kg_boots:'boots',kg_belt:'belt'};
 function on170(){return !(typeof SET!=='undefined'&&SET.kg170===false)&&!!THREE.GLTFLoader;}
@@ -97,10 +97,12 @@ function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{},pt=K.parts;
  else if(K.wh){if(K.wh&1&&r.weapon)r.weapon.visible=true;if(K.wh&2&&r.shield)r.shield.visible=true;K.wh=0;}}
 function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb,q=T.q,v=T.v,v2=T.v2;
  hide170(r.root,K,r);eq170(r,K);
- r.root.updateMatrixWorld(true);r.body.getWorldQuaternion(qb).invert();
+ // Get the procedural world pose once. World getters would revisit every bone's ancestors.
+ r.root.updateWorldMatrix(true,true);r.body.matrixWorld.decompose(T.wPos,qb,T.wScale);qb.invert();
+ const bodyScale=Math.max(1e-6,T.wScale.y),bm=r.body.matrixWorld.elements;
  K.s.position.set(r.hips.position.x-K.h0.x,K.y0+r.hips.position.y-K.h0.y,r.hips.position.z-K.h0.z);
  const L=K.bones;
- for(let i=0;i<L.length;i++){const e=L[i];if(e.g){e.g.getWorldQuaternion(q);e.m.copy(qb).multiply(q).multiply(e.C);e.D.copy(e.m).multiply(e.Ci);}}
+ for(let i=0;i<L.length;i++){const e=L[i];if(e.g){e.g.matrixWorld.decompose(T.wPos,q,T.wScale);e.m.copy(qb).multiply(q).multiply(e.C);e.D.copy(e.m).multiply(e.Ci);}}
  for(let i=0;i<L.length;i++){const e=L[i],pm=e.p<0?e.pm0:L[e.p].m;
   if(e.g)e.b.quaternion.copy(pm).invert().multiply(e.m);
   else if(e.bl){T.q2.slerpQuaternions(e.bl[0].D,e.bl[1].D,e.bl[2]);e.m.copy(T.q2).multiply(e.qa);e.b.quaternion.copy(pm).invert().multiply(e.m);}
@@ -111,23 +113,38 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
  K.s.updateMatrixWorld(true);
  /* duruşta ayaklar yerde sabit: ağırlık aktarımı (kalça ~5 cm kayma + eğim) prosedürel bacak boyuna göre; daha uzun GLB bacağında ayak kayıyordu.
     boşta iken iki ayağın ortası yaw düzleminde kökün altına çekilir (gövde salınır, ayak kımıldamaz; dönüşte eksen de ayak ortası) */
+ let shiftY=0,shifted=false;
  {const me=typeof P!=='undefined'&&P&&P.rig===r,st=r.st12,idle=me&&st&&st.lsp<.15&&!P.act&&!(P.roll>0)&&!P.jump&&!P.dead&&!P.riding&&!r.roll10;
-  K.pin+=((idle?1:0)-K.pin)*.12;/* ağırlık aktarımı GLB'de yarı genlik: serbest ayağın ileri-geri sürtünmesi 13 → ~7 cm */if(st&&st.w>.55)st.w=.55;else if(st&&st.w<-.55)st.w=-.55;const f0=K.ft[0],f1=K.ft[1];
-  if(K.pin>.01&&f0&&f1){f0.getWorldPosition(v);f1.getWorldPosition(v2);v.add(v2).multiplyScalar(.5);r.yaw.worldToLocal(v);v.y=0;v.multiplyScalar(-K.pin);
-   r.yaw.localToWorld(v);v2.setFromMatrixPosition(r.yaw.matrixWorld);v.sub(v2);/* dünya farkı → GLB ebeveyni (gövde) uzayı */
-   const pq=K.s.parent.getWorldQuaternion(T.q2).invert();v.applyQuaternion(pq).divideScalar(Math.max(1e-6,K.s.parent.getWorldScale(v2).y));K.s.position.x+=v.x;K.s.position.z+=v.z;K.s.updateMatrixWorld(true);}}
- /* ayak tabanı: en alçak prosedürel taban ile en alçak GLB tabanı aynı yükseklikte (çömelme, diz, süzülme, zıplama) */
- if(K.sole.length){let pa=1e9,ga=1e9;for(const o of K.sole){v.copy(o.kl);o.k.localToWorld(v);if(v.y<pa)pa=v.y;v2.copy(o.fl);o.f.localToWorld(v2);if(v2.y<ga)ga=v2.y;}
-  const dy=(pa-ga)/Math.max(1e-6,K.s.parent.getWorldScale(v).y);if(Math.abs(dy)>1e-4&&Math.abs(dy)<.6){K.s.position.y+=dy;K.s.updateMatrixWorld(true);}}
+  K.pin+=((idle?1:0)-K.pin)*.12;/* ağırlık aktarımı GLB'de yarı genlik */
+  if(st&&st.w>.55)st.w=.55;else if(st&&st.w<-.55)st.w=-.55;
+  const f0=K.ft[0],f1=K.ft[1],yaw=r.yaw.matrixWorld;
+  if(K.pin>.01&&f0&&f1){
+   v.setFromMatrixPosition(f0.matrixWorld);v2.setFromMatrixPosition(f1.matrixWorld);v.add(v2).multiplyScalar(.5);
+   v.applyMatrix4(T.inv.copy(yaw).invert());v.y=0;
+   v.multiplyScalar(-K.pin).applyMatrix4(yaw).sub(v2.setFromMatrixPosition(yaw));
+   v.applyQuaternion(qb).divideScalar(bodyScale);
+   K.s.position.x+=v.x;K.s.position.z+=v.z;
+   // The pending local X/Z translation can contribute to world Y under a pitched body.
+   shiftY=bm[1]*v.x+bm[9]*v.z;shifted=true;
+  }}
+ /* Birleşik kök düzeltmesi: önceki X/Z kaymasının Y bileşeni hesaba katılır.
+    Tek bir GLB yayılımı yeter; temas ve tutuş kemikleri yine güncel matrisi okur. */
+ if(K.sole.length){let pa=1e9,ga=1e9;for(const o of K.sole){
+  v.copy(o.kl).applyMatrix4(o.k.matrixWorld);if(v.y<pa)pa=v.y;
+  v2.copy(o.fl).applyMatrix4(o.f.matrixWorld);if(v2.y<ga)ga=v2.y;
+ }
+  const dy=(pa-ga-shiftY)/bodyScale;if(Math.abs(dy)>1e-4&&Math.abs(dy)<.6){K.s.position.y+=dy;shifted=true;}}
+ if(shifted)K.s.updateMatrixWorld(true);
  if(typeof applyStance180==='function')applyStance180(r,K);
  /* silah eli ve kalkan kolu GLB'ye otursun: dirsek grubu GLB dirseğine, el grubu avuç ortasına */
  for(const k in K.grip){const[a,el,hd,lb,hb,mb,index,ring]=K.grip[k];if(!a||!el||!hd||!lb||!hb)continue;
-  lb.getWorldPosition(v);el.position.copy(a.worldToLocal(v));el.updateMatrixWorld(true);
-  hb.getWorldPosition(v);if(mb){mb.getWorldPosition(v2);v.lerp(v2,.55);}
+  v.setFromMatrixPosition(lb.matrixWorld).applyMatrix4(T.inv.copy(a.matrixWorld).invert());
+  el.position.copy(v);el.updateWorldMatrix(false,false);
+  v.setFromMatrixPosition(hb.matrixWorld);if(mb){v2.setFromMatrixPosition(mb.matrixWorld);v.lerp(v2,.55);}
   /* Kapalı elde avuç eksenini parmak kıvrımına yaklaştır. Eksik parmak
      kemiklerinde eski bağlantı kalır. Her iki elde aynı yerel oran. */
-  if(index&&ring){index.getWorldPosition(v2);v.lerp(v2,1/7);ring.getWorldPosition(v2);v.lerp(v2,1/8);}
-  hd.position.copy(el.worldToLocal(v));hd.updateMatrixWorld(true);}}
+  if(index&&ring){v2.setFromMatrixPosition(index.matrixWorld);v.lerp(v2,1/7);v2.setFromMatrixPosition(ring.matrixWorld);v.lerp(v2,1/8);}
+  hd.position.copy(v.applyMatrix4(T.inv.copy(el.matrixWorld).invert()));hd.updateWorldMatrix(false,true);}}
 /* GLB yüklenirken prosedürel gövde bir an görünüp sonra GLB'ye atlamasın: yükleme bitene dek rig gizli (en çok 6 sn, hata olursa hemen geri) */
 function wait170(r){const W=r.kgw;if(!W)return;r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&o.visible){o.visible=false;W.push(o);}});}
 function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)o.visible=true;}
@@ -135,7 +152,11 @@ function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)
  if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();r.kgc=c;wait170(r);}
  load170(c,()=>{unwait170(r);if(P&&P.rig===r&&P.cls===c)att170(r,c);});}}catch(e){console.warn('sovalye170',e);}return out;};}
 {const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
-{const _r=renderer.render;renderer.render=function(sc,cam){try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
+{const _r=renderer.render;renderer.render=function(sc,cam){
+ // Composer bloom/CAS quads and the separate ship scene do not draw this rig.
+ // Keep alternate cameras that explicitly draw the game scene (showroom, capture).
+ if(sc!==scene)return _r.apply(this,arguments);
+ try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
  /* tutuş (dirsek/el grubunu GLB kemiğine taşıma) yalnız çizim süresince: kalıcı kalınca bir sonraki karede IK (grip15 ağır silah, ik10) GLB'nin kol boyuyla
     çözüyordu; vuruşta kol donup kalabiliyordu (ölçüm: kol −0.16'da sabit, dirsek −2.21 bükük; prosedürelde −1.85 → +0.83 savrulur). Çizimden sonra asıl konum */
  try{return _r.apply(this,arguments);}finally{const K=P&&P.rig&&P.rig.kg170;if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}};}

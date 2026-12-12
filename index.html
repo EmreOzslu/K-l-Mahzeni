@@ -10738,12 +10738,42 @@ const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
-const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QL=SET.q==='auto'?'mid'/* 60 FPS şiarı: Otomatik her cihazda Orta. Masaüstü Yüksek (PBR + 7 nokta ışık piksel başı) Orta'dan ~6,5 kat ağır: entegre GPU'da 10 FPS. Yüksek yalnız elle */:SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
-/* kenar yumuşatma (MSAA): mobilde bloom'un bulanıklığı kalkınca kenarlar testere/çatlak gibi görünüyordu → Orta ve Yüksek'te her cihazda açık; Ayarlar'dan kapatılabilir (yeniden açılışta) */
-const TV10=/KulMahzeniTV/.test(navigator.userAgent);/* Android TV: düşük dolgu hızlı GPU → MSAA varsayılan kapalı */
-const AA10=SET.aa10!=null?!!SET.aa10:(!LOW&&!TV10);
-const renderer=new THREE.WebGLRenderer({antialias:AA10,powerPreference:'high-performance',stencil:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?1.75:MID?1.5:1.15));
+const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QREQUEST03=SET.q==='auto'?'mid':SET.q;
+/* MSAA Orta/Yüksek'te açık; sorunlu GPU'da yalnız bu oturum için hafif bağlam. */
+const TV10=/KulMahzeniTV/.test(navigator.userAgent);
+const AA10=SET.aa10!=null?!!SET.aa10:(QREQUEST03!=='low'&&!TV10);
+let renderSafe03=false,renderBoot03=null;
+try{
+ renderBoot03=new THREE.WebGLRenderer({antialias:AA10,powerPreference:'high-performance',stencil:false});
+}catch(first){
+ try{
+  /* Yeni canvas: başarısız bağlam/öznitelikler önceki canvas'a bağlı kalabilir. */
+  renderBoot03=new THREE.WebGLRenderer({antialias:false,powerPreference:'default',alpha:false,stencil:false,failIfMajorPerformanceCaveat:false});
+  renderSafe03=true;
+ }catch(second){
+  console.warn('Kül Mahzeni · WebGL',first,second);
+ }
+}
+if(!renderBoot03){
+ let lang=SET.lang;try{lang=new URL(location.href).searchParams.get('lang')||lang;}catch(_){}
+ if(lang!=='tr'&&lang!=='en'){
+  const list=navigator.languages?.length?navigator.languages:[navigator.language||''];
+  lang=list.map(l=>String(l).toLowerCase().split(/[-_]/)[0]).find(l=>l==='tr'||l==='en')||'en';
+ }
+ const tr=lang==='tr',title=$('#startO'),begin=$('#bNew'),notice=$('#nojs')||document.createElement('div');
+ if(begin){begin.textContent=tr?'WebGL gerekli':'WebGL required';begin.disabled=true;}
+ const slots=$('#bSlots');if(slots)slots.disabled=true;
+ notice.id='webglBoot03';notice.setAttribute('role','alert');notice.lang=lang;
+ notice.style.cssText='max-width:34rem;margin:14px auto 18px;padding:12px 15px;border:1px solid #79634e;border-radius:6px;background:#211b17;color:#ffe2c6;font-size:14px;line-height:1.45';
+ notice.textContent=tr?'Grafik motoru başlatılamadı. Tarayıcıda donanım hızlandırmayı (varsa) aç, diğer sekmeleri kapat ve yeniden dene. Olmazsa güncel bir tarayıcı veya başka bir cihaz kullan.':'The graphics engine could not start. If available, enable hardware acceleration, close other tabs, and try again. If that does not help, use an updated browser or another device.';
+ const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.style.cssText='display:block;margin:10px auto 0';
+ retry.textContent=tr?'Yeniden dene':'Try again';retry.addEventListener('click',()=>location.reload());notice.appendChild(retry);
+ if(!notice.isConnected)(title?.firstElementChild||document.body).appendChild(notice);
+ return;
+}
+const renderer=renderBoot03;
+const QL=renderSafe03?'low':QREQUEST03,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,renderSafe03?1:HIGH?1.75:MID?1.5:1.15));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=MOBILE?1.22:1.3;
 $('#wrap').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07080a);scene.fog=new THREE.Fog(0x07080a,15,31);
@@ -17838,7 +17868,7 @@ setInterval(()=>{try{if(!AU.ctx)return;const c=AU.ctx,on=bossFightOn();
   MU6.bOn=true;BMON=true;MU6.b.currentTime=0;MU6.b.play().catch(()=>{});MU6.bg.gain.setTargetAtTime(.5,c.currentTime,.5);dmusSync();}
  else if(!on&&MU6.bOn){MU6.bOn=false;BMON=false;MU6.bg.gain.setTargetAtTime(0,c.currentTime,1.2);setTimeout(()=>{if(!MU6.bOn)MU6.b.pause();},5000);dmusSync();}}catch(e){}},400);
 /* ---- 5) PWA: GitHub Pages'te çevrimdışı önbellek + ana ekrana ekle (her açılışta önce ağ, yoksa önbellek) ---- */
-if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});});
 /* ---- 6) Ayarlar: pil modu, hazır profiller, bildirim yoğunluğu, ganimet profilleri ---- */
 function setPreset6(k){if(k==='akici'){SET.bat=false;SET.q='mid';SET.shake=true;SET.ntf=1;}else if(k==='guzel'){SET.bat=false;SET.q='high';SET.shake=true;SET.ntf=2;}else if(k==='pil'){SET.bat=true;SET.q='low';SET.ntf=0;}batApply6();}
 function batApply6(){try{if(typeof FGOV!=='undefined'){FGOV.next=0;if(SET.bat&&FGOV.lv<2){FGOV.lv=2;fgApply();}}}catch(e){}}
@@ -35455,7 +35485,7 @@ const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=kafes-secim-1',bekc
  /* eşlenmeyen ara kemikler: iki eşli kemiğin dönüş farkı arasında pay (göğüs bükülmesi üç omura, baş dönüşü boyunla paylaşılır) */
  BLEND:{spine_01:['pelvis','spine_03',.34],spine_02:['pelvis','spine_03',.67],neck_01:['spine_03','head',.5]},
  LIMB:{upperarm_l:'lowerarm_l',lowerarm_l:'hand_l',upperarm_r:'lowerarm_r',lowerarm_r:'hand_r',thigh_l:'calf_l',calf_l:'foot_l',thigh_r:'calf_r',calf_r:'foot_r'},
- qb:new THREE.Quaternion(),q:new THREE.Quaternion(),q2:new THREE.Quaternion(),v:new THREE.Vector3(),v2:new THREE.Vector3(),down:new THREE.Vector3(0,-1,0)};
+ qb:new THREE.Quaternion(),q:new THREE.Quaternion(),q2:new THREE.Quaternion(),v:new THREE.Vector3(),v2:new THREE.Vector3(),wPos:new THREE.Vector3(),wScale:new THREE.Vector3(),inv:new THREE.Matrix4(),down:new THREE.Vector3(0,-1,0)};
 /* yuva parçaları (GLB düğüm adları): taban gövde+tunik her zaman; zırh parçaları P.eq yuvası doluysa; basit çizme metal çizme yokken; silah-kalkan silah kuşanılınca */
 const EQ170={kg_helm:'helm',kg_armor:'armor',kg_gloves:'gloves',kg_boots:'boots',kg_belt:'belt'};
 function on170(){return !(typeof SET!=='undefined'&&SET.kg170===false)&&!!THREE.GLTFLoader;}
@@ -35546,10 +35576,12 @@ function eq170(r,K){const E=(typeof P!=='undefined'&&P&&P.eq)||{},pt=K.parts;
  else if(K.wh){if(K.wh&1&&r.weapon)r.weapon.visible=true;if(K.wh&2&&r.shield)r.shield.visible=true;K.wh=0;}}
 function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb,q=T.q,v=T.v,v2=T.v2;
  hide170(r.root,K,r);eq170(r,K);
- r.root.updateMatrixWorld(true);r.body.getWorldQuaternion(qb).invert();
+ // Get the procedural world pose once. World getters would revisit every bone's ancestors.
+ r.root.updateWorldMatrix(true,true);r.body.matrixWorld.decompose(T.wPos,qb,T.wScale);qb.invert();
+ const bodyScale=Math.max(1e-6,T.wScale.y),bm=r.body.matrixWorld.elements;
  K.s.position.set(r.hips.position.x-K.h0.x,K.y0+r.hips.position.y-K.h0.y,r.hips.position.z-K.h0.z);
  const L=K.bones;
- for(let i=0;i<L.length;i++){const e=L[i];if(e.g){e.g.getWorldQuaternion(q);e.m.copy(qb).multiply(q).multiply(e.C);e.D.copy(e.m).multiply(e.Ci);}}
+ for(let i=0;i<L.length;i++){const e=L[i];if(e.g){e.g.matrixWorld.decompose(T.wPos,q,T.wScale);e.m.copy(qb).multiply(q).multiply(e.C);e.D.copy(e.m).multiply(e.Ci);}}
  for(let i=0;i<L.length;i++){const e=L[i],pm=e.p<0?e.pm0:L[e.p].m;
   if(e.g)e.b.quaternion.copy(pm).invert().multiply(e.m);
   else if(e.bl){T.q2.slerpQuaternions(e.bl[0].D,e.bl[1].D,e.bl[2]);e.m.copy(T.q2).multiply(e.qa);e.b.quaternion.copy(pm).invert().multiply(e.m);}
@@ -35560,23 +35592,38 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
  K.s.updateMatrixWorld(true);
  /* duruşta ayaklar yerde sabit: ağırlık aktarımı (kalça ~5 cm kayma + eğim) prosedürel bacak boyuna göre; daha uzun GLB bacağında ayak kayıyordu.
     boşta iken iki ayağın ortası yaw düzleminde kökün altına çekilir (gövde salınır, ayak kımıldamaz; dönüşte eksen de ayak ortası) */
+ let shiftY=0,shifted=false;
  {const me=typeof P!=='undefined'&&P&&P.rig===r,st=r.st12,idle=me&&st&&st.lsp<.15&&!P.act&&!(P.roll>0)&&!P.jump&&!P.dead&&!P.riding&&!r.roll10;
-  K.pin+=((idle?1:0)-K.pin)*.12;/* ağırlık aktarımı GLB'de yarı genlik: serbest ayağın ileri-geri sürtünmesi 13 → ~7 cm */if(st&&st.w>.55)st.w=.55;else if(st&&st.w<-.55)st.w=-.55;const f0=K.ft[0],f1=K.ft[1];
-  if(K.pin>.01&&f0&&f1){f0.getWorldPosition(v);f1.getWorldPosition(v2);v.add(v2).multiplyScalar(.5);r.yaw.worldToLocal(v);v.y=0;v.multiplyScalar(-K.pin);
-   r.yaw.localToWorld(v);v2.setFromMatrixPosition(r.yaw.matrixWorld);v.sub(v2);/* dünya farkı → GLB ebeveyni (gövde) uzayı */
-   const pq=K.s.parent.getWorldQuaternion(T.q2).invert();v.applyQuaternion(pq).divideScalar(Math.max(1e-6,K.s.parent.getWorldScale(v2).y));K.s.position.x+=v.x;K.s.position.z+=v.z;K.s.updateMatrixWorld(true);}}
- /* ayak tabanı: en alçak prosedürel taban ile en alçak GLB tabanı aynı yükseklikte (çömelme, diz, süzülme, zıplama) */
- if(K.sole.length){let pa=1e9,ga=1e9;for(const o of K.sole){v.copy(o.kl);o.k.localToWorld(v);if(v.y<pa)pa=v.y;v2.copy(o.fl);o.f.localToWorld(v2);if(v2.y<ga)ga=v2.y;}
-  const dy=(pa-ga)/Math.max(1e-6,K.s.parent.getWorldScale(v).y);if(Math.abs(dy)>1e-4&&Math.abs(dy)<.6){K.s.position.y+=dy;K.s.updateMatrixWorld(true);}}
+  K.pin+=((idle?1:0)-K.pin)*.12;/* ağırlık aktarımı GLB'de yarı genlik */
+  if(st&&st.w>.55)st.w=.55;else if(st&&st.w<-.55)st.w=-.55;
+  const f0=K.ft[0],f1=K.ft[1],yaw=r.yaw.matrixWorld;
+  if(K.pin>.01&&f0&&f1){
+   v.setFromMatrixPosition(f0.matrixWorld);v2.setFromMatrixPosition(f1.matrixWorld);v.add(v2).multiplyScalar(.5);
+   v.applyMatrix4(T.inv.copy(yaw).invert());v.y=0;
+   v.multiplyScalar(-K.pin).applyMatrix4(yaw).sub(v2.setFromMatrixPosition(yaw));
+   v.applyQuaternion(qb).divideScalar(bodyScale);
+   K.s.position.x+=v.x;K.s.position.z+=v.z;
+   // The pending local X/Z translation can contribute to world Y under a pitched body.
+   shiftY=bm[1]*v.x+bm[9]*v.z;shifted=true;
+  }}
+ /* Birleşik kök düzeltmesi: önceki X/Z kaymasının Y bileşeni hesaba katılır.
+    Tek bir GLB yayılımı yeter; temas ve tutuş kemikleri yine güncel matrisi okur. */
+ if(K.sole.length){let pa=1e9,ga=1e9;for(const o of K.sole){
+  v.copy(o.kl).applyMatrix4(o.k.matrixWorld);if(v.y<pa)pa=v.y;
+  v2.copy(o.fl).applyMatrix4(o.f.matrixWorld);if(v2.y<ga)ga=v2.y;
+ }
+  const dy=(pa-ga-shiftY)/bodyScale;if(Math.abs(dy)>1e-4&&Math.abs(dy)<.6){K.s.position.y+=dy;shifted=true;}}
+ if(shifted)K.s.updateMatrixWorld(true);
  if(typeof applyStance180==='function')applyStance180(r,K);
  /* silah eli ve kalkan kolu GLB'ye otursun: dirsek grubu GLB dirseğine, el grubu avuç ortasına */
  for(const k in K.grip){const[a,el,hd,lb,hb,mb,index,ring]=K.grip[k];if(!a||!el||!hd||!lb||!hb)continue;
-  lb.getWorldPosition(v);el.position.copy(a.worldToLocal(v));el.updateMatrixWorld(true);
-  hb.getWorldPosition(v);if(mb){mb.getWorldPosition(v2);v.lerp(v2,.55);}
+  v.setFromMatrixPosition(lb.matrixWorld).applyMatrix4(T.inv.copy(a.matrixWorld).invert());
+  el.position.copy(v);el.updateWorldMatrix(false,false);
+  v.setFromMatrixPosition(hb.matrixWorld);if(mb){v2.setFromMatrixPosition(mb.matrixWorld);v.lerp(v2,.55);}
   /* Kapalı elde avuç eksenini parmak kıvrımına yaklaştır. Eksik parmak
      kemiklerinde eski bağlantı kalır. Her iki elde aynı yerel oran. */
-  if(index&&ring){index.getWorldPosition(v2);v.lerp(v2,1/7);ring.getWorldPosition(v2);v.lerp(v2,1/8);}
-  hd.position.copy(el.worldToLocal(v));hd.updateMatrixWorld(true);}}
+  if(index&&ring){v2.setFromMatrixPosition(index.matrixWorld);v.lerp(v2,1/7);v2.setFromMatrixPosition(ring.matrixWorld);v.lerp(v2,1/8);}
+  hd.position.copy(v.applyMatrix4(T.inv.copy(el.matrixWorld).invert()));hd.updateWorldMatrix(false,true);}}
 /* GLB yüklenirken prosedürel gövde bir an görünüp sonra GLB'ye atlamasın: yükleme bitene dek rig gizli (en çok 6 sn, hata olursa hemen geri) */
 function wait170(r){const W=r.kgw;if(!W)return;r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&o.visible){o.visible=false;W.push(o);}});}
 function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)o.visible=true;}
@@ -35584,7 +35631,11 @@ function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)
  if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();r.kgc=c;wait170(r);}
  load170(c,()=>{unwait170(r);if(P&&P.rig===r&&P.cls===c)att170(r,c);});}}catch(e){console.warn('sovalye170',e);}return out;};}
 {const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
-{const _r=renderer.render;renderer.render=function(sc,cam){try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
+{const _r=renderer.render;renderer.render=function(sc,cam){
+ // Composer bloom/CAS quads and the separate ship scene do not draw this rig.
+ // Keep alternate cameras that explicitly draw the game scene (showroom, capture).
+ if(sc!==scene)return _r.apply(this,arguments);
+ try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
  /* tutuş (dirsek/el grubunu GLB kemiğine taşıma) yalnız çizim süresince: kalıcı kalınca bir sonraki karede IK (grip15 ağır silah, ik10) GLB'nin kol boyuyla
     çözüyordu; vuruşta kol donup kalabiliyordu (ölçüm: kol −0.16'da sabit, dirsek −2.21 bükük; prosedürelde −1.85 → +0.83 savrulur). Çizimden sonra asıl konum */
  try{return _r.apply(this,arguments);}finally{const K=P&&P.rig&&P.rig.kg170;if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}};}
@@ -36928,7 +36979,8 @@ const MOTION180={
  profile:{sovalye:[1,.26,.80,1],bekci:[1,.27,.78,1.06],cadi:[.82,.17,.70,.67],rahip:[.89,.18,.74,.84],
   avci:[.92,.24,.83,.80],arbalet:[1,.21,.62,.64],rahibe:[.86,.19,.75,.86],dansci:[.87,.25,.94,.83]},
  axes:['spine_01','spine_02','spine_03','neck_01','head'],
- v:Array.from({length:11},()=>new THREE.Vector3()),q:Array.from({length:9},()=>new THREE.Quaternion())
+ v:Array.from({length:11},()=>new THREE.Vector3()),q:Array.from({length:9},()=>new THREE.Quaternion()),
+ wPos:new THREE.Vector3(),wScale:new THREE.Vector3(),prepAxis:new THREE.Vector3(.90,.40,0).normalize()
 };
 function unit180(v){return Math.min(1,Math.max(0,v));}
 function ease180(v){const t=unit180(v);return t*t*(3-2*t);}
@@ -36940,7 +36992,7 @@ function leg180(K,s){
  const B=n=>K.bones.find(x=>x.n===n+'_'+s)?.b;
  const u=B('thigh'),l=B('calf'),f=B('foot');
  if(!u||!l||!f||!u.parent||!l.parent||!f.parent)return null;
- return {u,l,f,raw:new THREE.Vector3(),anchor:new THREE.Vector3(),rel:new THREE.Vector3(),lag:0,weight:0};
+ return {u,l,f,direct:l.parent===u&&f.parent===l,raw:new THREE.Vector3(),anchor:new THREE.Vector3(),rel:new THREE.Vector3(),lag:0,weight:0};
 }
 function state180(r,K,p){
  if(K.motion180)return K.motion180;
@@ -37018,7 +37070,7 @@ function applyBody180(r,K,p=P,stamp=last){
      const yaw=(follow-prep*.80)*.075*S.profile[3];
      const pitch=(follow*.85-prep*.30)*.061*S.profile[3];
      // Bone-local rotation. Arm/hand and weapon rigs remain in their original animation.
-     Q[6].setFromAxisAngle(MOTION180.v[10].set(.90,.40,0).normalize(),pitch+yaw*.28);
+     Q[6].setFromAxisAngle(MOTION180.prepAxis,pitch+yaw*.28);
      Q[4].multiply(Q[6]);
     }
     Q[0].slerp(Q[4],attackWeight*.61*S.profile[3]);
@@ -37036,9 +37088,14 @@ function applyBody180(r,K,p=P,stamp=last){
 }
 /* 2-bone IK: solve length-constrained ankle target, keeping the existing knee bend
    and shoe orientation. No animation matrices or skeletons are allocated per frame. */
+function readPos180(o,v,direct){return direct?v.setFromMatrixPosition(o.matrixWorld):o.getWorldPosition(v);}
+function readQuat180(o,q,direct){
+ if(!direct)return o.getWorldQuaternion(q);
+ o.matrixWorld.decompose(MOTION180.wPos,q,MOTION180.wScale);return q;
+}
 function solveLeg180(L,T,weight,reachCap){
- const V=MOTION180.v,Q=MOTION180.q;
- const h=L.u.getWorldPosition(V[0]),m=L.l.getWorldPosition(V[1]),f=L.f.getWorldPosition(V[2]);
+ const V=MOTION180.v,Q=MOTION180.q,direct=L.direct;
+ const h=readPos180(L.u,V[0],direct),m=readPos180(L.l,V[1],direct),f=readPos180(L.f,V[2],direct);
  const target=V[3].set(T.x-f.x,0,T.z-f.z);
  const err=target.length();
  if(!Number.isFinite(err)||err<.002||err>.53)return 0;
@@ -37057,15 +37114,18 @@ function solveLeg180(L,T,weight,reachCap){
  // Reject near-inverted pins (outlying skeletons and equipment remain original).
  const old=V[6].subVectors(m,h).normalize(),next=V[7].subVectors(knee,h).normalize();
  if(old.dot(next)<.86)return 0;
- L.f.getWorldQuaternion(Q[0]);L.u.getWorldQuaternion(Q[1]);L.u.parent.getWorldQuaternion(Q[2]).invert();
+ readQuat180(L.f,Q[0],direct);readQuat180(L.u,Q[1],direct);readQuat180(L.u.parent,Q[2],direct).invert();
  Q[3].setFromUnitVectors(old,next);L.u.quaternion.copy(Q[2]).multiply(Q[3]).multiply(Q[1]);
- L.u.updateWorldMatrix(false,true);
- L.l.getWorldPosition(m);L.f.getWorldPosition(f);
+ // The direct skeleton uses the already propagated GLB pose and only updates this chain.
+ // Keep Three's recursive path when a future rig inserts helpers between these bones.
+ L.u.updateWorldMatrix(false,!direct);
+ if(direct){L.l.updateWorldMatrix(false,false);L.f.updateWorldMatrix(false,false);}
+ readPos180(L.l,m,direct);readPos180(L.f,f,direct);
  old.subVectors(f,m).normalize();next.subVectors(target,m).normalize();
- Q[3].setFromUnitVectors(old,next);L.l.getWorldQuaternion(Q[1]);L.l.parent.getWorldQuaternion(Q[2]).invert();
+ Q[3].setFromUnitVectors(old,next);readQuat180(L.l,Q[1],direct);readQuat180(L.l.parent,Q[2],direct).invert();
  L.l.quaternion.copy(Q[2]).multiply(Q[3]).multiply(Q[1]);
- L.l.updateWorldMatrix(false,true);
- L.f.parent.getWorldQuaternion(Q[2]).invert();L.f.quaternion.copy(Q[2]).multiply(Q[0]);L.f.updateWorldMatrix(false,true);
+ L.l.updateWorldMatrix(false,!direct);
+ readQuat180(L.f.parent,Q[2],direct).invert();L.f.quaternion.copy(Q[2]).multiply(Q[0]);L.f.updateWorldMatrix(false,true);
  return err;
 }
 function applyStance180(r,K,p=P,stamp=last){
@@ -37082,7 +37142,7 @@ function applyStance180(r,K,p=P,stamp=last){
   if(!Number.isFinite(dist)||dist>.86||dist<.0014||S.oldZone!==zone){S.oldZone=zone;S.hasFoot=false;S.side=-1;for(const L of S.legs)L.weight=0;return;}
   const vx=dx/dist,vz=dz/dist,turn=S.hasFoot?S.vx*vx+S.vz*vz:1;S.vx=vx;S.vz=vz;
   const legs=S.legs;
-  for(const l of legs)l.f.getWorldPosition(l.raw);
+  for(const l of legs)readPos180(l.f,l.raw,l.direct);
   const low=Math.min(legs[0].raw.y,legs[1].raw.y);
   for(const l of legs){
    const x=l.raw.x-p.x,z=l.raw.z-p.z;
@@ -37116,12 +37176,44 @@ function applyStance180(r,K,p=P,stamp=last){
   if(l.weight<.03)continue;
   const pre=solveLeg180(l,l.anchor,l.weight,S.profile[1]);
   if(MOTION180.debug&&pre>.008){
-   const f=l.f.getWorldPosition(MOTION180.v[9]),post=Math.hypot(f.x-l.anchor.x,f.z-l.anchor.z);
+   const f=readPos180(l.f,MOTION180.v[9],l.direct),post=Math.hypot(f.x-l.anchor.x,f.z-l.anchor.z);
    MOTION180.debug.before+=pre;MOTION180.debug.after+=post;MOTION180.debug.stance++;
    MOTION180.debug.peak=Math.max(MOTION180.debug.peak,post);
   }
  }
 }
+
+/* 181 · Site dosyaları yenilenir; kayıt/ayar/hesap depolarına dokunulmaz. */
+function webText181(tr,en){return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}
+async function webRefresh181(button){
+ button.disabled=true;button.textContent=webText181('Yenileniyor…','Refreshing…');
+ if(MODE==='play')try{save();}catch(_){}
+ try{
+  const scope=await navigator.serviceWorker.getRegistration(location.href);
+  const worker=scope?.active;
+  if(worker){
+   const channel=new MessageChannel();
+   await new Promise(ok=>{
+    const timeout=setTimeout(ok,1600);
+    channel.port1.onmessage=()=>{clearTimeout(timeout);ok();};
+    try{worker.postMessage({type:'KM_REFRESH_WEB'},[channel.port2]);}
+    catch(_){clearTimeout(timeout);ok();}
+   });
+   channel.port1.close();
+  }
+  if(scope)scope.update().catch(()=>{});
+ }catch(_){}
+ const u=new URL(location.href);u.searchParams.set('web',Date.now().toString(36));location.replace(u.href);
+}
+{const _panel=renderPanel;renderPanel=function(){
+ const result=_panel.apply(this,arguments);
+ if(PANEL!=='set'||!('serviceWorker' in navigator)||!location.hostname.endsWith('.github.io'))return result;
+ const p=$('#pBody');if(!p||p.querySelector('[data-web181]'))return result;
+ const b=document.createElement('button');b.type='button';b.dataset.web181='';b.className='btn';
+ b.textContent=webText181('Yayın dosyalarını yenile','Refresh game files');
+ b.title=webText181('Oyun dosyalarını yeniler; kayıt ve ayarlar silinmez.','Refreshes game files without deleting saves or settings.');
+ b.onclick=()=>webRefresh181(b);p.append(b);return result;
+};}
 
 })();
 </script>

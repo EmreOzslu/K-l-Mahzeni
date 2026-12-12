@@ -5,12 +5,42 @@ const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
-const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QL=SET.q==='auto'?'mid'/* 60 FPS şiarı: Otomatik her cihazda Orta. Masaüstü Yüksek (PBR + 7 nokta ışık piksel başı) Orta'dan ~6,5 kat ağır: entegre GPU'da 10 FPS. Yüksek yalnız elle */:SET.q,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
-/* kenar yumuşatma (MSAA): mobilde bloom'un bulanıklığı kalkınca kenarlar testere/çatlak gibi görünüyordu → Orta ve Yüksek'te her cihazda açık; Ayarlar'dan kapatılabilir (yeniden açılışta) */
-const TV10=/KulMahzeniTV/.test(navigator.userAgent);/* Android TV: düşük dolgu hızlı GPU → MSAA varsayılan kapalı */
-const AA10=SET.aa10!=null?!!SET.aa10:(!LOW&&!TV10);
-const renderer=new THREE.WebGLRenderer({antialias:AA10,powerPreference:'high-performance',stencil:false});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,HIGH?1.75:MID?1.5:1.15));
+const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QREQUEST03=SET.q==='auto'?'mid':SET.q;
+/* MSAA Orta/Yüksek'te açık; sorunlu GPU'da yalnız bu oturum için hafif bağlam. */
+const TV10=/KulMahzeniTV/.test(navigator.userAgent);
+const AA10=SET.aa10!=null?!!SET.aa10:(QREQUEST03!=='low'&&!TV10);
+let renderSafe03=false,renderBoot03=null;
+try{
+ renderBoot03=new THREE.WebGLRenderer({antialias:AA10,powerPreference:'high-performance',stencil:false});
+}catch(first){
+ try{
+  /* Yeni canvas: başarısız bağlam/öznitelikler önceki canvas'a bağlı kalabilir. */
+  renderBoot03=new THREE.WebGLRenderer({antialias:false,powerPreference:'default',alpha:false,stencil:false,failIfMajorPerformanceCaveat:false});
+  renderSafe03=true;
+ }catch(second){
+  console.warn('Kül Mahzeni · WebGL',first,second);
+ }
+}
+if(!renderBoot03){
+ let lang=SET.lang;try{lang=new URL(location.href).searchParams.get('lang')||lang;}catch(_){}
+ if(lang!=='tr'&&lang!=='en'){
+  const list=navigator.languages?.length?navigator.languages:[navigator.language||''];
+  lang=list.map(l=>String(l).toLowerCase().split(/[-_]/)[0]).find(l=>l==='tr'||l==='en')||'en';
+ }
+ const tr=lang==='tr',title=$('#startO'),begin=$('#bNew'),notice=$('#nojs')||document.createElement('div');
+ if(begin){begin.textContent=tr?'WebGL gerekli':'WebGL required';begin.disabled=true;}
+ const slots=$('#bSlots');if(slots)slots.disabled=true;
+ notice.id='webglBoot03';notice.setAttribute('role','alert');notice.lang=lang;
+ notice.style.cssText='max-width:34rem;margin:14px auto 18px;padding:12px 15px;border:1px solid #79634e;border-radius:6px;background:#211b17;color:#ffe2c6;font-size:14px;line-height:1.45';
+ notice.textContent=tr?'Grafik motoru başlatılamadı. Tarayıcıda donanım hızlandırmayı (varsa) aç, diğer sekmeleri kapat ve yeniden dene. Olmazsa güncel bir tarayıcı veya başka bir cihaz kullan.':'The graphics engine could not start. If available, enable hardware acceleration, close other tabs, and try again. If that does not help, use an updated browser or another device.';
+ const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.style.cssText='display:block;margin:10px auto 0';
+ retry.textContent=tr?'Yeniden dene':'Try again';retry.addEventListener('click',()=>location.reload());notice.appendChild(retry);
+ if(!notice.isConnected)(title?.firstElementChild||document.body).appendChild(notice);
+ return;
+}
+const renderer=renderBoot03;
+const QL=renderSafe03?'low':QREQUEST03,LOW=QL==='low',MID=QL==='mid',HIGH=QL==='high';
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,renderSafe03?1:HIGH?1.75:MID?1.5:1.15));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=MOBILE?1.22:1.3;
 $('#wrap').appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x07080a);scene.fog=new THREE.Fog(0x07080a,15,31);

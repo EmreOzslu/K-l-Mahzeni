@@ -38,7 +38,7 @@ setInterval(()=>{try{if(!AU.ctx)return;const c=AU.ctx,on=bossFightOn();
   MU6.bOn=true;BMON=true;MU6.b.currentTime=0;MU6.b.play().catch(()=>{});MU6.bg.gain.setTargetAtTime(.5,c.currentTime,.5);dmusSync();}
  else if(!on&&MU6.bOn){MU6.bOn=false;BMON=false;MU6.bg.gain.setTargetAtTime(0,c.currentTime,1.2);setTimeout(()=>{if(!MU6.bOn)MU6.b.pause();},5000);dmusSync();}}catch(e){}},400);
 /* ---- 5) PWA: GitHub Pages'te çevrimdışı önbellek + ana ekrana ekle (her açılışta önce ağ, yoksa önbellek) ---- */
-if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});});
 /* ---- 6) Ayarlar: pil modu, hazır profiller, bildirim yoğunluğu, ganimet profilleri ---- */
 function setPreset6(k){if(k==='akici'){SET.bat=false;SET.q='mid';SET.shake=true;SET.ntf=1;}else if(k==='guzel'){SET.bat=false;SET.q='high';SET.shake=true;SET.ntf=2;}else if(k==='pil'){SET.bat=true;SET.q='low';SET.ntf=0;}batApply6();}
 function batApply6(){try{if(typeof FGOV!=='undefined'){FGOV.next=0;if(SET.bat&&FGOV.lv<2){FGOV.lv=2;fgApply();}}}catch(e){}}

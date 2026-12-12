@@ -5,7 +5,8 @@ const MOTION180={
  profile:{sovalye:[1,.26,.80,1],bekci:[1,.27,.78,1.06],cadi:[.82,.17,.70,.67],rahip:[.89,.18,.74,.84],
   avci:[.92,.24,.83,.80],arbalet:[1,.21,.62,.64],rahibe:[.86,.19,.75,.86],dansci:[.87,.25,.94,.83]},
  axes:['spine_01','spine_02','spine_03','neck_01','head'],
- v:Array.from({length:11},()=>new THREE.Vector3()),q:Array.from({length:9},()=>new THREE.Quaternion())
+ v:Array.from({length:11},()=>new THREE.Vector3()),q:Array.from({length:9},()=>new THREE.Quaternion()),
+ wPos:new THREE.Vector3(),wScale:new THREE.Vector3(),prepAxis:new THREE.Vector3(.90,.40,0).normalize()
 };
 function unit180(v){return Math.min(1,Math.max(0,v));}
 function ease180(v){const t=unit180(v);return t*t*(3-2*t);}
@@ -17,7 +18,7 @@ function leg180(K,s){
  const B=n=>K.bones.find(x=>x.n===n+'_'+s)?.b;
  const u=B('thigh'),l=B('calf'),f=B('foot');
  if(!u||!l||!f||!u.parent||!l.parent||!f.parent)return null;
- return {u,l,f,raw:new THREE.Vector3(),anchor:new THREE.Vector3(),rel:new THREE.Vector3(),lag:0,weight:0};
+ return {u,l,f,direct:l.parent===u&&f.parent===l,raw:new THREE.Vector3(),anchor:new THREE.Vector3(),rel:new THREE.Vector3(),lag:0,weight:0};
 }
 function state180(r,K,p){
  if(K.motion180)return K.motion180;
@@ -95,7 +96,7 @@ function applyBody180(r,K,p=P,stamp=last){
      const yaw=(follow-prep*.80)*.075*S.profile[3];
      const pitch=(follow*.85-prep*.30)*.061*S.profile[3];
      // Bone-local rotation. Arm/hand and weapon rigs remain in their original animation.
-     Q[6].setFromAxisAngle(MOTION180.v[10].set(.90,.40,0).normalize(),pitch+yaw*.28);
+     Q[6].setFromAxisAngle(MOTION180.prepAxis,pitch+yaw*.28);
      Q[4].multiply(Q[6]);
     }
     Q[0].slerp(Q[4],attackWeight*.61*S.profile[3]);
@@ -113,9 +114,14 @@ function applyBody180(r,K,p=P,stamp=last){
 }
 /* 2-bone IK: solve length-constrained ankle target, keeping the existing knee bend
    and shoe orientation. No animation matrices or skeletons are allocated per frame. */
+function readPos180(o,v,direct){return direct?v.setFromMatrixPosition(o.matrixWorld):o.getWorldPosition(v);}
+function readQuat180(o,q,direct){
+ if(!direct)return o.getWorldQuaternion(q);
+ o.matrixWorld.decompose(MOTION180.wPos,q,MOTION180.wScale);return q;
+}
 function solveLeg180(L,T,weight,reachCap){
- const V=MOTION180.v,Q=MOTION180.q;
- const h=L.u.getWorldPosition(V[0]),m=L.l.getWorldPosition(V[1]),f=L.f.getWorldPosition(V[2]);
+ const V=MOTION180.v,Q=MOTION180.q,direct=L.direct;
+ const h=readPos180(L.u,V[0],direct),m=readPos180(L.l,V[1],direct),f=readPos180(L.f,V[2],direct);
  const target=V[3].set(T.x-f.x,0,T.z-f.z);
  const err=target.length();
  if(!Number.isFinite(err)||err<.002||err>.53)return 0;
@@ -134,15 +140,18 @@ function solveLeg180(L,T,weight,reachCap){
  // Reject near-inverted pins (outlying skeletons and equipment remain original).
  const old=V[6].subVectors(m,h).normalize(),next=V[7].subVectors(knee,h).normalize();
  if(old.dot(next)<.86)return 0;
- L.f.getWorldQuaternion(Q[0]);L.u.getWorldQuaternion(Q[1]);L.u.parent.getWorldQuaternion(Q[2]).invert();
+ readQuat180(L.f,Q[0],direct);readQuat180(L.u,Q[1],direct);readQuat180(L.u.parent,Q[2],direct).invert();
  Q[3].setFromUnitVectors(old,next);L.u.quaternion.copy(Q[2]).multiply(Q[3]).multiply(Q[1]);
- L.u.updateWorldMatrix(false,true);
- L.l.getWorldPosition(m);L.f.getWorldPosition(f);
+ // The direct skeleton uses the already propagated GLB pose and only updates this chain.
+ // Keep Three's recursive path when a future rig inserts helpers between these bones.
+ L.u.updateWorldMatrix(false,!direct);
+ if(direct){L.l.updateWorldMatrix(false,false);L.f.updateWorldMatrix(false,false);}
+ readPos180(L.l,m,direct);readPos180(L.f,f,direct);
  old.subVectors(f,m).normalize();next.subVectors(target,m).normalize();
- Q[3].setFromUnitVectors(old,next);L.l.getWorldQuaternion(Q[1]);L.l.parent.getWorldQuaternion(Q[2]).invert();
+ Q[3].setFromUnitVectors(old,next);readQuat180(L.l,Q[1],direct);readQuat180(L.l.parent,Q[2],direct).invert();
  L.l.quaternion.copy(Q[2]).multiply(Q[3]).multiply(Q[1]);
- L.l.updateWorldMatrix(false,true);
- L.f.parent.getWorldQuaternion(Q[2]).invert();L.f.quaternion.copy(Q[2]).multiply(Q[0]);L.f.updateWorldMatrix(false,true);
+ L.l.updateWorldMatrix(false,!direct);
+ readQuat180(L.f.parent,Q[2],direct).invert();L.f.quaternion.copy(Q[2]).multiply(Q[0]);L.f.updateWorldMatrix(false,true);
  return err;
 }
 function applyStance180(r,K,p=P,stamp=last){
@@ -159,7 +168,7 @@ function applyStance180(r,K,p=P,stamp=last){
   if(!Number.isFinite(dist)||dist>.86||dist<.0014||S.oldZone!==zone){S.oldZone=zone;S.hasFoot=false;S.side=-1;for(const L of S.legs)L.weight=0;return;}
   const vx=dx/dist,vz=dz/dist,turn=S.hasFoot?S.vx*vx+S.vz*vz:1;S.vx=vx;S.vz=vz;
   const legs=S.legs;
-  for(const l of legs)l.f.getWorldPosition(l.raw);
+  for(const l of legs)readPos180(l.f,l.raw,l.direct);
   const low=Math.min(legs[0].raw.y,legs[1].raw.y);
   for(const l of legs){
    const x=l.raw.x-p.x,z=l.raw.z-p.z;
@@ -193,7 +202,7 @@ function applyStance180(r,K,p=P,stamp=last){
   if(l.weight<.03)continue;
   const pre=solveLeg180(l,l.anchor,l.weight,S.profile[1]);
   if(MOTION180.debug&&pre>.008){
-   const f=l.f.getWorldPosition(MOTION180.v[9]),post=Math.hypot(f.x-l.anchor.x,f.z-l.anchor.z);
+   const f=readPos180(l.f,MOTION180.v[9],l.direct),post=Math.hypot(f.x-l.anchor.x,f.z-l.anchor.z);
    MOTION180.debug.before+=pre;MOTION180.debug.after+=post;MOTION180.debug.stance++;
    MOTION180.debug.peak=Math.max(MOTION180.debug.peak,post);
   }
