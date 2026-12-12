@@ -20,6 +20,15 @@
       ],
       "id": "fab-mob-0456",
       "base": "b3339f9ab9f9fd15c1af29094fbb3bc095e5d4da"
+    },
+    "FAB-HP-0456": {
+      "agent": "manual",
+      "branch": "dot/ultra-hp-0456",
+      "paths": [
+        "src/js/arayuz/09c_icons.js"
+      ],
+      "id": "fab-hp-0456",
+      "base": "b3339f9ab9f9fd15c1af29094fbb3bc095e5d4da"
     }
   }
 }
