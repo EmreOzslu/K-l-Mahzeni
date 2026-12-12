@@ -32,6 +32,7 @@
  pair183('SessizPusu','assets/hero/sessizpusu.glb?v=bab1c81a','Gölge Derisi','Gölge Maskesi',2,3,'avci');
  pair183('KirikAyna','assets/hero/kirikayna.glb?v=ea9bb8b0','Gölge Derisi','Gölge Maskesi',2,3,'dansci');
  pair183('RuhDugumu','assets/hero/ruhdugumu.glb?v=24745770','Ruh Cübbesi','Mühürlü Başlık',2,3,'rahip');
+ pair183('TahkimMuhru','assets/hero/tahkimmuhru.glb?v=08d08e62','Ejder Pulu Zırh','Ejder Kemiği Miğfer',2,3,'arbalet');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
