@@ -17,6 +17,7 @@
  pair183('KorIzi','assets/hero/korizi.glb?v=a0ea3b32','Kuzgun Zırhı','Kurt Postu Başlık',2,3,'avci');
  pair183('AyKirigi','assets/hero/aykirigi.glb?v=6ee64efe','Kılıç Dansçısı Yeleği','Gece Kapüşonu',2,3,'dansci');
  pair183('OcakSancagi','assets/hero/ocaksancagi.glb?v=1b9d150a','Kral Muhafız Zırhı','Kıyamet Miğferi',2,3,'rahibe');
+ pair183('GeceMuhru','assets/hero/gecemuhru.glb?v=abcfeb34','Mühür Zırhı','Yıldız Hâlesi',2,3,'rahip');
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
