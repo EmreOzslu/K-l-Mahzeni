@@ -472,6 +472,7 @@
   if(!strike&&q.t>=q.len)m.bridge=null;
  }
  animRig=function(r,dt,s){
+  FULL268.clear(r);
   if(dt&&s&&P&&r===P.rig&&(!klip125.hook||!klip125.ok)&&(P.roll>0||P.dashS||r.ev215?.left)){
    if(r.m215)r.m215.bridge=null;
    const result=draw.apply(this,arguments);recover(r,dt);return result;
@@ -494,7 +495,7 @@
    view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;view.act=show.id;
    view.actT=s.actDur*remap180(phase,m.showContact,show.cue);m.w=0;m.flow=0;
    if(c==='avci'){r.cbS10=p.actStamp;r.cb10=0;}
-   const out=draw.call(this,r,dt,view);bridge263(r,m,s,true,m.showContact);return out;
+   const out=draw.call(this,r,dt,view);FULL268.apply(r,c,phase,m.showContact,2,s.spd,view.act,true);bridge263(r,m,s,true,m.showContact);return out;
   }
   if(s.act&&s.act===p.act&&s.actDur>0&&primary(p)){
    // 64_anim bütün sınıflarda temel saldırıyı aynı üç hareketle maskeliyordu.
@@ -520,7 +521,7 @@
    const back=(phase-contact)/Math.max(.1,1-contact);
    m.w=m.edge*(1-ease180(phase/Math.max(.025,.62*contact)))+ease180((back-.5)*2);
    const out=draw.call(this,r,dt,view);
-   finish(r,m,c);EPIC266.weight(r,c,phase,contact,m.i);bridge263(r,m,s,true,contact);return out;
+   finish(r,m,c);EPIC266.weight(r,c,phase,contact,m.i);FULL268.apply(r,c,phase,contact,m.i,s.spd,view.act);bridge263(r,m,s,true,contact);return out;
   }
   const result=draw.apply(this,arguments);
   if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;m.bridge=null;return result;}

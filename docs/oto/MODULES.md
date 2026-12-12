@@ -435,3 +435,4 @@
 | `x/252_hareket_sesi.js` | 252 · Gerçek beceri olaylarına bağlı, özgün savaş sesleri. | 8 |
 | `x/253_darbe_yuzeyi.js` | 253 · Malzeme geri bildirimi: zırhlı isabet, rakip kalkanı ve emilim. | 4 |
 | `x/254_agir_bitis.js` | 254 · Ağır tutuş ve doğrulanmış bitiriş. Sadece yerel çizim/ses; | 6 |
+| `x/255_govde_ivmesi.js` | 255 · Kalça, diz, gövde, omuz ve baş aynı darbeyi taşır. | 5 |
