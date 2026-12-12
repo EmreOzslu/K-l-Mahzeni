@@ -41,10 +41,20 @@ function mSpeed(){return (P.rushT>0?1.25:1)*(P.buff.avatar?1.15:1);}
 function mBusy(){return (P.frenzy?.8:1)*(P.buff.avatar?.85:1);}
 let CFT=0;function critFlash(){const n=performance.now();if(n-CFT<140)return;CFT=n;const el=$('#critfx');if(!el)return;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}
 
-function levelUpFx(){const c=0xffc860;vRune(P.x,P.z,'magic_05',0xffd070,8,1.6,2.5);vSprite(P.x,2.5,P.z,'light_03',0x7a5a28,6,.9);slowmo(.6);hitstop(.08);shake(.55);rumble(1,.8,450);critFlash();
+let levelTimer229=0;
+function levelNotice229(){
+ let el=document.getElementById('levelToast229');
+ if(!el){
+  el=document.createElement('div');el.id='levelToast229';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.body.appendChild(el);
+ }
+ el.textContent=T16('Seviye ','Level ')+P.lvl+T16(' · +1 pasif puanı',' · +1 passive point');
+ el.classList.add('on');clearTimeout(levelTimer229);
+ levelTimer229=setTimeout(()=>el.classList.remove('on'),2250);
+}
+function levelUpFx(quiet=false){if(quiet)levelNotice229();else{const c=0xffc860;vRune(P.x,P.z,'magic_05',0xffd070,8,1.6,2.5);vSprite(P.x,2.5,P.z,'light_03',0x7a5a28,6,.9);slowmo(.6);hitstop(.08);shake(.55);rumble(1,.8,450);critFlash();
  const el=$('#lvlfx');if(el){el.innerHTML=`<b>SEVİYE ${P.lvl}</b><span>güç akıyor</span>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}
  const col=new THREE.Mesh(new THREE.CylinderGeometry(.5,1.1,16,18,1,true),fadeMat(c,.7));col.position.set(P.x,8,P.z);scene.add(col);addFx(col,1.3,(o,k)=>{o.material.opacity=.7*(1-k);o.scale.set(1+k*2,1,1+k*2);if(k>=1)scene.remove(o);});
  flashFx(P.x,1,P.z,0xfff0c0,4.5,.35);for(let i=0;i<3;i++)after(i*.1,()=>ringFx(P.x,P.z,i?0xffa040:0xfff0c0,.3,3+i*2.2,.55));
- sparks(P.x,.6,P.z,[[1,.9,.5],[1,.7,.3]],60,7,1.1,.14,-1);decal(TEX.crack,P.x,P.z,4,0xffe0a0,.7,8);
+ sparks(P.x,.6,P.z,[[1,.9,.5],[1,.7,.3]],60,7,1.1,.14,-1);decal(TEX.crack,P.x,P.z,4,0xffe0a0,.7,8);}
  for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<6.5){const l=dist(e.x,e.z,P.x,P.z)||1;if(!e.boss){e.kb[0]+=(e.x-P.x)/l*9;e.kb[1]+=(e.z-P.z)/l*9;}e.ail.stunB+=.6;const d=Math.round(10+P.lvl*9);e.hp-=d;dmgNum(e.x,e.z,d,'gold',true);if(e.hp<=0)killEnemy(e);}
  P.hp=ST.maxHp;P.mp=ST.rage?P.mp:ST.maxMp;}

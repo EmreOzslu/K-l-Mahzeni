@@ -1,7 +1,13 @@
 /* ================= ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası ================= */
 const INV_MAX=48,CHARM_MAX=48,STASH_MAX=80;
 function msg(h){const d=document.createElement('div');d.className='msg';d.innerHTML=h;$('#msgs').appendChild(d);setTimeout(()=>d.remove(),3500);while($('#msgs').children.length>5)$('#msgs').firstChild.remove();}
-function banner(t,s){const b=$('#banner');b.innerHTML=`<h2>${esc(t)}</h2>${s?`<p>${s}</p>`:''}`;b.classList.remove('show');void b.offsetWidth;b.classList.add('show');}
+function banner(t,s){
+ const b=$('#banner');if(!b)return;
+ if(!b.dataset.note230)b.setAttribute('role','status');
+ b.innerHTML=`<h2>${esc(t)}</h2>${s?`<p>${s}</p>`:''}`;
+ // Two matching opacity-only names restart without forcing synchronous layout.
+ b.dataset.note230=b.dataset.note230==='a'?'b':'a';b.classList.add('show');
+}
 const DNS=[];const DNC={phys:'#f4eee2',fire:'#ffa050',cold:'#8fe0ff',light:'#f0e070',hurt:'#ff4a4a',evade:'#d0d0d0',stun:'#fff0b0',gold:'#f1c15a'};
 /* Each visible label takes a bounded screen-space slot. Critical and player
    feedback are placed first, then older ordinary numbers. No DOM geometry reads. */

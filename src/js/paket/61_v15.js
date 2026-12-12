@@ -89,10 +89,31 @@ setInterval(()=>{const c=document.getElementById('lvC');if(!c||!P)return;let t=c
 setTimeout(()=>{try{}catch(e){}},1000);
 /* ---------- 13) Günlük Mühür ---------- */
 function dayKey(t){const d=new Date(t||Date.now());return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-setTimeout(function dly(){if(MODE!=='play'||!P||document.getElementById('kmnew')||document.getElementById('s1intro')||(typeof busy14==='function'&&busy14())){setTimeout(dly,3000);return;}P.daily=P.daily||{last:'',st:0};const today=dayKey();if(P.daily.last===today)return;
- const yest=dayKey(Date.now()-864e5);P.daily.st=P.daily.last===yest?P.daily.st+1:1;P.daily.last=today;const d=((P.daily.st-1)%7)+1;let rw;
- if(d===7){P.mats.keh=(P.mats.keh||0)+6;try{S1().kr+=40;}catch(_){}rw='6 Kehanet Parçası + 40 Kül Kristali';}else if(d===5){P.inv.push(makeGear(Math.max(2,P.lvl+1),3));rw='Efsanevi eşya';}else if(d===3){P.cur.wis=(P.cur.wis||0)+8;P.gold+=400+P.lvl*20;rw='8 parşömen + altın';}else{const g=300+P.lvl*25*d;P.gold+=g;rw=g+' altın';}
- const o=document.createElement('div');o.id='dly5';o.innerHTML=`<div class="in"><small>GÜNLÜK MÜHÜR</small><h2>${P.daily.st}. gün</h2><div class="dd">${[1,2,3,4,5,6,7].map(i=>`<i class="${i<d?'ok':i===d?'now':''}">${i}</i>`).join('')}</div><p>${esc(rw)}</p><button class="btn pri">Al</button></div>`;document.body.appendChild(o);sfx('chest');o.querySelector('button').onclick=()=>{o.remove();sfx('coins');save();};},5000);
+function dailyReward230(){
+ P.daily=P.daily||{last:'',st:0};const today=dayKey();
+ if(P.daily.last===today)return false;
+ const yest=dayKey(Date.now()-864e5);P.daily.st=P.daily.last===yest?P.daily.st+1:1;
+ P.daily.last=today;const d=((P.daily.st-1)%7)+1;let rw;
+ if(d===7){
+  P.mats.keh=(P.mats.keh||0)+6;try{S1().kr+=40;}catch(_){}
+  rw=T16('6 Kehanet Parçası + 40 Kül Kristali','6 Prophecy Fragments + 40 Ash Crystals');
+ }else if(d===5){
+  P.inv.push(makeGear(Math.max(2,P.lvl+1),3));rw=T16('Efsanevi eşya','Legendary item');
+ }else if(d===3){
+  P.cur.wis=(P.cur.wis||0)+8;P.gold+=400+P.lvl*20;rw=T16('8 parşömen + altın','8 scrolls + gold');
+ }else{
+  const g=300+P.lvl*25*d;P.gold+=g;rw='+'+g+' '+T16('altın','gold');
+ }
+ // The reward is already owned; no dismissal button or focus/input layer is needed.
+ save();banner(T16('Günlük mühür','Daily seal'),T16(P.daily.st+'. gün','Day '+P.daily.st)+' · '+rw);sfx('chest');
+ return true;
+}
+setTimeout(function dly(){
+ if(MODE!=='play'||!P||document.getElementById('kmnew')||document.getElementById('s1intro')||(typeof busy14==='function'&&busy14())){
+  setTimeout(dly,3000);return;
+ }
+ dailyReward230();
+},5000);
 /* ---------- 14) Kat özeti kartı ---------- */
 function floorCard(z){const t=(performance.now()-FST.t0)/1000;if(t<8||FST.kills<3)return;const g=Math.max(0,P.gold-FST.g0);const rk=RKS[STY5.best]||RKS[0];P.rec5=P.rec5||{};const rec=(k,v)=>{const nb=v>(P.rec5[k]||0);if(nb)P.rec5[k]=v;return nb;};
  const rows=[['Süre',`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`,false],['Öldürme',FST.kills,rec('k',FST.kills)],['En yüksek vuruş',Math.round(FST.maxHit),rec('h',Math.round(FST.maxHit))],['Altın',g,rec('g',g)],['Stil',rk[0],false]];

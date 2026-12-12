@@ -1,0 +1,13 @@
+/* 229 · Sıradan seviye duyurusu oyunu durdurmaz ve dokunma almaz. */
+#levelToast229{
+ position:fixed;z-index:45;bottom:calc(max(0px,env(safe-area-inset-bottom)) + 68px);left:50%;
+ transform:translateX(-50%);pointer-events:none;opacity:0;visibility:hidden;
+ max-width:min(70vw,340px);padding:5px 12px;border:1px solid #b4946478;border-radius:3px;
+ background:#181511d9;color:#f0daba;text-align:center;line-height:1.35;
+ font:650 11px/1.35 KMCinzel,Cinzel,serif;letter-spacing:.02em;
+ transition:opacity .16s,visibility .16s;text-shadow:0 1px 2px #000;
+}
+#levelToast229.on{opacity:1;visibility:visible}
+body.shipTake176 #levelToast229,body.km-odak #levelToast229{visibility:hidden}
+@media (max-height:330px){#levelToast229{bottom:calc(max(0px,env(safe-area-inset-bottom)) + 58px);padding:4px 9px}}
+@media (prefers-reduced-motion:reduce){#levelToast229{transition:none}}
