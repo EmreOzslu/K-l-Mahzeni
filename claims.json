@@ -10,15 +10,6 @@
         "src/js/x/215_savas_pozu.js"
       ]
     },
-    "KM-ULTRA-IMPACT": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-ultra-impact",
-      "branch": "dot/km-ultra-impact",
-      "base": "634cb46625e8f1f244690eaaf6548ad6d7849c42",
-      "paths": [
-        "src/js/x/219_darbe_sesi.js"
-      ]
-    },
     "KM-ULTRA-BOW": {
       "agent": "gpt-6.3-astra",
       "id": "km-ultra-bow",
@@ -27,16 +18,6 @@
       "paths": [
         "src/js/x/224_yeni_silahlar.js",
         "tools/tests/km224_bow.cjs"
-      ]
-    },
-    "KM-CLEAN-LOOT": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-clean-loot",
-      "branch": "dot/km-clean-loot",
-      "base": "634cb46625e8f1f244690eaaf6548ad6d7849c42",
-      "paths": [
-        "src/js/oynanis/08_events.js",
-        "src/js/oynanis/07_combat.js"
       ]
     },
     "KM-WELL-ENTRY": {
@@ -51,6 +32,18 @@
         "src/js/arayuz/10b_click.js",
         "src/js/cekirdek/10_main.js",
         "src/js/x/128_ilkadim.js"
+      ]
+    },
+    "KM-ULTRA-IMPACT": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-ultra-impact",
+      "branch": "dot/km-ultra-impact",
+      "base": "967d3e642aacd85c17a5fc9caef74f563e86cb99",
+      "paths": [
+        "src/js/x/219_darbe_sesi.js",
+        "src/js/oynanis/07_combat.js",
+        "src/js/oynanis/07b_skills.js",
+        "tools/tests/km219_contact.cjs"
       ]
     }
   }
