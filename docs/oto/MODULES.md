@@ -384,3 +384,4 @@
 | `x/176_gemi_acilis.js` | GEMI-ACILIS: yeni karakterde 8 sn öneri → ambar → güverte → Kül Limanı. | 12 |
 | `x/177_gemi_oyuncu.js` | 177 · Açılış oyuncuları: seçilen sınıfın önbellekteki KG170 GLB'si + MakeHuman tabanlı Thyra. | 20 |
 | `x/178_yolcu_kaydi.js` | 178 · Yolcu kaydı: kural ve kayıt koduna dokunmadan portreyi ve seçim akışını öne çıkarır. | 4 |
+| `x/180_oyun_hareket.js` | 180 · Oyun hareketi: temas fazı ve ayak tutuşu sadece yerel oyuncunun görsel modelinde. | 10 |

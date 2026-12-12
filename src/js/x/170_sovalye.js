@@ -106,7 +106,8 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
   else if(e.bl){T.q2.slerpQuaternions(e.bl[0].D,e.bl[1].D,e.bl[2]);e.m.copy(T.q2).multiply(e.qa);e.b.quaternion.copy(pm).invert().multiply(e.m);}
   else{e.b.quaternion.copy(e.rest);e.m.copy(pm).multiply(e.rest);}}
  if(typeof applyCreator173==='function'&&applyCreator173(r,K)){K.s.updateMatrixWorld(true);return;}
- if(typeof apply173==='function')apply173(r,K);
+ const body180=typeof applyBody180==='function'&&applyBody180(r,K);
+ if(!body180&&typeof apply173==='function')apply173(r,K);
  K.s.updateMatrixWorld(true);
  /* duruşta ayaklar yerde sabit: ağırlık aktarımı (kalça ~5 cm kayma + eğim) prosedürel bacak boyuna göre; daha uzun GLB bacağında ayak kayıyordu.
     boşta iken iki ayağın ortası yaw düzleminde kökün altına çekilir (gövde salınır, ayak kımıldamaz; dönüşte eksen de ayak ortası) */
@@ -118,6 +119,7 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
  /* ayak tabanı: en alçak prosedürel taban ile en alçak GLB tabanı aynı yükseklikte (çömelme, diz, süzülme, zıplama) */
  if(K.sole.length){let pa=1e9,ga=1e9;for(const o of K.sole){v.copy(o.kl);o.k.localToWorld(v);if(v.y<pa)pa=v.y;v2.copy(o.fl);o.f.localToWorld(v2);if(v2.y<ga)ga=v2.y;}
   const dy=(pa-ga)/Math.max(1e-6,K.s.parent.getWorldScale(v).y);if(Math.abs(dy)>1e-4&&Math.abs(dy)<.6){K.s.position.y+=dy;K.s.updateMatrixWorld(true);}}
+ if(typeof applyStance180==='function')applyStance180(r,K);
  /* silah eli ve kalkan kolu GLB'ye otursun: dirsek grubu GLB dirseğine, el grubu avuç ortasına */
  for(const k in K.grip){const[a,el,hd,lb,hb,mb,index,ring]=K.grip[k];if(!a||!el||!hd||!lb||!hb)continue;
   lb.getWorldPosition(v);el.position.copy(a.worldToLocal(v));el.updateMatrixWorld(true);
