@@ -32,6 +32,15 @@
         "src/js/dunya/45_town3.js",
         "src/js/dunya/43_world2.js"
       ]
+    },
+    "KM-CITY-PERIMETER": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-city-perimeter",
+      "branch": "dot/km-city-perimeter",
+      "base": "d2016c7bb5edaf87703554086e641f6ff071bcac",
+      "paths": [
+        "src/js/dunya/99yk_kasaba148.js"
+      ]
     }
   }
 }
