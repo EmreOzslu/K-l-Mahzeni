@@ -3,6 +3,7 @@ from collections import Counter
 from hashlib import sha1
 import json
 import math
+import re
 from pathlib import Path
 import struct
 import subprocess
@@ -115,6 +116,14 @@ def main():
     originals['KirikAyna'] = check(Asset('dansci'), 'KirikAyna', (3600, 1500))
     originals['RuhDugumu'] = check(Asset('rahip'), 'RuhDugumu', (3900, 1800))
     originals['TahkimMuhru'] = check(Asset('arbalet'), 'TahkimMuhru', (4400, 742))
+    # Bulk packs use the same class-specific inverse binds and checked URL digests.
+    packs = (ROOT / 'src/js/x/183_kiyamet.js').read_text(encoding='utf8')
+    bulk = re.findall(r"pair183\('([^']+)','[^']+','[^']+','[^']+',\d+,\d+,'([^']+)',true\);", packs)
+    seen = set()
+    for name, cls in bulk:
+        assert name not in seen and name.lower().startswith('km20_'+cls+'_')
+        seen.add(name)
+        originals[name] = check(Asset(cls), name, (5001, 4151))
     if '--replay' in sys.argv:
         with TemporaryDirectory() as temp:
             def build(script, out):
@@ -145,6 +154,8 @@ def main():
             build('kirik_ayna.py', Path(temp)/'kirikayna.glb')
             build('ruh_dugumu.py', Path(temp)/'ruhdugumu.glb')
             build('tahkim_muhru.py', Path(temp)/'tahkimmuhru.glb')
+            for cls in sorted({cls for _, cls in bulk}):
+                build(f'km20_{cls}.py', temp)
             for name, raw in originals.items():
                 assert (Path(temp)/(name.lower()+'.glb')).read_bytes()==raw, name
             print('OK: all GLBs reproduced byte-for-byte')

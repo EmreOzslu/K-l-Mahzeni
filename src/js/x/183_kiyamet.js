@@ -2,9 +2,9 @@
    Eşyanın sabit taban adı + nadirliği görünümü seçer; karışık çiftler de bağımsızdır. */
 {
  const previous=eq170,gear183=Object.create(null);
- function pair183(prefix,url,armor,helm,min,max,cls='sovalye'){
+ function pair183(prefix,url,armor,helm,min,max,cls='sovalye',strict=false){
   const slots=gear183[cls]||(gear183[cls]={armor:Object.create(null),helm:Object.create(null)});
-  const pack={prefix,url,armor,helm,min,max,ready:null,loading:false,retry:0};
+  const pack={prefix,url,armor,helm,min,max,strict,ready:null,loading:false,retry:0};
   if(armor)slots.armor[armor]=pack;
   if(helm)slots.helm[helm]=pack;
  }
@@ -33,6 +33,39 @@
  pair183('KirikAyna','assets/hero/kirikayna.glb?v=ea9bb8b0','Gölge Derisi','Gölge Maskesi',2,3,'dansci');
  pair183('RuhDugumu','assets/hero/ruhdugumu.glb?v=24745770','Ruh Cübbesi','Mühürlü Başlık',2,3,'rahip');
  pair183('TahkimMuhru','assets/hero/tahkimmuhru.glb?v=08d08e62','Ejder Pulu Zırh','Ejder Kemiği Miğfer',2,3,'arbalet');
+ pair183('KM20_Sovalye_Yol','assets/hero/km20_sovalye_yol.glb?v=b63e43a2','Deri Yelek','Deri Başlık',0,1,'sovalye',true);
+ pair183('KM20_Sovalye_Kor','assets/hero/km20_sovalye_kor.glb?v=fd9e30e4','Kül Levha','Kül Dökme Miğfer',2,3,'sovalye',true);
+ pair183('KM20_Sovalye_Gun','assets/hero/km20_sovalye_gun.glb?v=87c230b9','Kral Muhafız Zırhı','Yıldız Hâlesi',2,3,'sovalye',true);
+ pair183('km20_rahibe_gecit','assets/hero/km20_rahibe_gecit.glb?v=31b65f6a','Zincir Zırh','Demir Miğfer',0,1,'rahibe',true);
+ pair183('km20_rahibe_oluk','assets/hero/km20_rahibe_oluk.glb?v=ff0a6b4c','Kül Levha','Kül Dökme Miğfer',2,3,'rahibe',true);
+ pair183('km20_rahibe_yemin','assets/hero/km20_rahibe_yemin.glb?v=9101518e','Mühür Zırhı','Yıldız Hâlesi',2,3,'rahibe',true);
+ pair183('km20_rahibe_mabet','assets/hero/km20_rahibe_mabet.glb?v=4b3036fb','Kül Rahibi Cübbesi','Kül Tacı',2,3,'rahibe',true);
+ pair183('km20_cadi_ruzgar','assets/hero/km20_cadi_ruzgar.glb?v=a0476dbd','Yırtık Cübbe','Rahip Kukuletası',0,1,'cadi',true);
+ pair183('km20_cadi_tufan','assets/hero/km20_cadi_tufan.glb?v=3fd5dfb2','Ayin Zırhı','Demir Miğfer',0,1,'cadi',true);
+ pair183('km20_cadi_sarmal','assets/hero/km20_cadi_sarmal.glb?v=8734eb23','Ruh Cübbesi','Mühürlü Başlık',2,3,'cadi',true);
+ pair183('km20_cadi_gece','assets/hero/km20_cadi_gece.glb?v=64eb4f62','Mühür Zırhı','Gece Kapüşonu',2,3,'cadi',true);
+ pair183('km20_cadi_simsek','assets/hero/km20_cadi_simsek.glb?v=31ce6dac','Kül Rahibi Cübbesi','Gölge Maskesi',2,3,'cadi',true);
+ pair183('KM20_Bekci_Sefer','assets/hero/km20_bekci_sefer.glb?v=3821a447','Avcı Yeleği','Gezgin Başlığı',0,1,'bekci',true);
+ pair183('KM20_Bekci_Pul','assets/hero/km20_bekci_pul.glb?v=063d27be','Pul Zırh','Çelik Tolga',0,1,'bekci',true);
+ pair183('KM20_Bekci_Halka','assets/hero/km20_bekci_halka.glb?v=15276951','Mühür Zırhı','Mühürlü Başlık',2,3,'bekci',true);
+ pair183('KM20_Bekci_Sirt','assets/hero/km20_bekci_sirt.glb?v=15d239fa','Ejder Pulu Zırh','Ejder Kemiği Miğfer',2,3,'bekci',true);
+ pair183('Km20_Avci_Yaban','assets/hero/km20_avci_yaban.glb?v=40b01e36','Deri Yelek','Deri Başlık',0,1,'avci',true);
+ pair183('Km20_Avci_Alabalik','assets/hero/km20_avci_alabalik.glb?v=0b87e5a1','Pul Zırh','Çelik Tolga',0,1,'avci',true);
+ pair183('Km20_Avci_Guve','assets/hero/km20_avci_guve.glb?v=dcd89e4b','Kılıç Dansçısı Yeleği','Gece Kapüşonu',2,3,'avci',true);
+ pair183('Km20_Avci_Omurga','assets/hero/km20_avci_omurga.glb?v=f6d83627','Ejder Pulu Zırh','Ejder Kemiği Miğfer',2,3,'avci',true);
+ pair183('Km20_Arbalet_Ulak','assets/hero/km20_arbalet_ulak.glb?v=2d5b54ba','Avcı Yeleği','Gezgin Başlığı',0,1,'arbalet',true);
+ pair183('Km20_Arbalet_Civi','assets/hero/km20_arbalet_civi.glb?v=52f3820a','Zincir Zırh','Demir Miğfer',0,1,'arbalet',true);
+ pair183('Km20_Arbalet_Kuzgun','assets/hero/km20_arbalet_kuzgun.glb?v=6d59f597','Kuzgun Zırhı','Kurt Postu Başlık',2,3,'arbalet',true);
+ pair183('Km20_Arbalet_Burc','assets/hero/km20_arbalet_burc.glb?v=c4240ecb','Kral Muhafız Zırhı','Kıyamet Miğferi',2,3,'arbalet',true);
+ pair183('km20_dansci_ilmek','assets/hero/km20_dansci_ilmek.glb?v=1b6a52d1','Deri Yelek','Deri Başlık',0,1,'dansci',true);
+ pair183('km20_dansci_perde','assets/hero/km20_dansci_perde.glb?v=bc0bad3d','Ayin Cübbesi','Ayin Taçlığı',0,1,'dansci',true);
+ pair183('km20_dansci_tuy','assets/hero/km20_dansci_tuy.glb?v=642fad67','Kuzgun Zırhı','Kurt Postu Başlık',2,3,'dansci',true);
+ pair183('km20_dansci_girdap','assets/hero/km20_dansci_girdap.glb?v=8adaab41','Ruh Cübbesi','Mühürlü Başlık',2,3,'dansci',true);
+ pair183('km20_dansci_raks','assets/hero/km20_dansci_raks.glb?v=e7628c37','Yıldız Örtüsü','Yıldız Hâlesi',2,3,'dansci',true);
+ pair183('km20_rahip_sukut','assets/hero/km20_rahip_sukut.glb?v=6d4c5e61','Ayin Cübbesi','Ayin Taçlığı',0,1,'rahip',true);
+ pair183('km20_rahip_cenaze','assets/hero/km20_rahip_cenaze.glb?v=2b4f19cd','Ayin Zırhı','Demir Miğfer',0,1,'rahip',true);
+ pair183('km20_rahip_yildiz','assets/hero/km20_rahip_yildiz.glb?v=e33f936b','Yıldız Örtüsü','Gece Kapüşonu',2,3,'rahip',true);
+ pair183('km20_rahip_kizil','assets/hero/km20_rahip_kizil.glb?v=73669252','Kül Rahibi Cübbesi','Kül Tacı',2,3,'rahip',true);
  function request183(pack,reference){
   const loader=glbLoader();if(!loader)return;
   pack.loading=true;
@@ -57,7 +90,7 @@
  }
  function select183(table,item,reference){
   const pack=item&&table[item.base];
-  if(!pack||!(item.rar>=pack.min&&item.rar<=pack.max))return null;
+  if(!pack||(pack.strict&&item.uid)||!(item.rar>=pack.min&&item.rar<=pack.max))return null;
   if(!pack.ready&&!pack.loading&&performance.now()>=pack.retry)request183(pack,reference);
   return pack.ready;
  }
