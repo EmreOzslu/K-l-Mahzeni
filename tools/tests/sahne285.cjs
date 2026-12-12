@@ -26,7 +26,7 @@ e.ail.frozen=0;e.actStamp++;P.apply(e,r);assert.deepEqual(joints.map(j=>j.quater
 e.boss=false;ctx.doPattern(e,'slam');P.apply(e,r);assert.deepEqual(joints.map(j=>j.quaternion.toArray()),original);
 const terrain=read('dunya/99j_terrain10.js'),i=terrain.indexOf('function terPass10()');
 const lifted=[],mask={userData:{vm14:1}},pit={userData:{terFixed285:1}},regular={userData:{}};
-ctx.Z={h10:[0],group:{children:[mask,pit,regular]}};ctx.P=null;ctx.NET=null;
+ctx.Z={h10:[0],group:{children:[mask,pit,regular]}};ctx.P=null;ctx.NET={on:false};
 ctx.terLift10=o=>lifted.push(o);
 vm.runInContext(terrain.slice(i,terrain.indexOf('\n{const _rn=render',i))+';terPass10();',ctx);
 assert.deepEqual(lifted,[regular]);
@@ -42,3 +42,4 @@ for(let i=0;i<60;i++)ctx.stage.update(ctx.Z,1/60);
 assert(haze.material.opacity<.09);
 const cur=new THREE.Matrix4();fixed.getMatrixAt(0,cur);assert(cur.equals(m));
 ctx.stage.reset();assert.equal(haze.material.opacity,.16);
+console.log("Combat haze recedes without changing any wall transforms.")
