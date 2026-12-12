@@ -45,6 +45,32 @@
         "src/js/oynanis/07b_skills.js",
         "tools/tests/km219_contact.cjs"
       ]
+    },
+    "KM-HUD-NO-DUP": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-hud-no-dup",
+      "branch": "dot/km-hud-no-dup",
+      "base": "967d3e642aacd85c17a5fc9caef74f563e86cb99",
+      "paths": [
+        "src/template.html",
+        "src/js/arayuz/80_mobile.js"
+      ]
+    },
+    "KM-DIALOG-UNLOCK": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-dialog-unlock",
+      "branch": "dot/km-dialog-unlock",
+      "base": "967d3e642aacd85c17a5fc9caef74f563e86cb99",
+      "paths": [
+        "src/js/x/127_odak.js",
+        "src/js/x/131_odak.js",
+        "src/js/x/146_kuyu.js",
+        "src/js/arayuz/11_pad.js",
+        "src/js/cekirdek/33_android.js",
+        "src/js/ses/42_vo.js",
+        "src/css/136_dlg.css",
+        "src/css/146_kuyu.css"
+      ]
     }
   }
 }
