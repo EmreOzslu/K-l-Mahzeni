@@ -149,7 +149,7 @@ let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.
  try{if(!sideways)updatePad(raw);}catch(e){if(!window.__pe){window.__pe=1;console.error('PAD',e.stack)}}FPS=lerp(FPS,1000/Math.max(1,now-last),.05);last=now;fpsT-=raw;if(fpsT<=0){fpsT=.5;const f=$('#fps');if(f)f.textContent=Math.round(FPS)+' fps';}
  try{
  if(MODE==='ship176'){render();return;}
- if(MODE==='create'&&document.body.classList.contains('creator-art174'))return;
+ if(MODE==='create')return; // the 2D folio never renders or updates the old class stage
  if(MODE!=='play'){previewTick(raw);updateZoneAnim(raw);updateFx(raw);PA.update(raw);PN.update(raw);if(P)updateLights(raw,T);updateLabels();render();return;}
  let dt=raw;if(!NET.on&&(panelOpen()||P.dead||BOON_OPEN))dt=0;if(MODE==='play')netTick(raw);if(HS>0){HS-=raw;dt*=.08;}else if(SLOW>0){SLOW-=raw;dt*=.3;}if(P.comboT>0)P.comboT-=raw;T+=dt;
  if(dt>0){updatePlayer(dt);updateFlow(dt);updateEnemies(dt);updateAllies(dt);updateOrbits(dt);updateProj(dt);updateTele(dt);updateHaz(dt);updateEvents(dt);updateTimers(dt);updatePickups(dt);updateDebris(dt);updateDecals(dt);ambTick(dt);}
@@ -176,11 +176,15 @@ function renderCreate(){const C=CLASSES[SELCLS];
  $('#clsInfo').innerHTML=`<h3 style="color:${C.rc}">${C.n}</h3><p>${C.d}</p><div class="cbars">${[['Hasar',C.stars.dmg,'#ff7a3a'],['Dayanıklılık',C.stars.def,'#c8a878'],['Hız',C.stars.spd,'#7ae07a'],['Zorluk',C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
   <div class="sub">${C.sk.length} beceri · ilk dördü:</div><div class="skr">${C.sk.slice(0,4).map(k=>`<span title="${esc(SKILLS[k].d)}"><svg viewBox="0 0 24 24" style="color:${ELC[SKILLS[k].el]}">${ICON[SKILLS[k].ic]}</svg>${SKILLS[k].n}</span>`).join('')}</div>`;
  $('#cCloak').innerHTML=CLOAKS.map((c,i)=>`<button class="sw${i===SELCLOAK?' on':''}" aria-pressed="${i===SELCLOAK}" data-ck="${i}" style="background:#${(c||C.look.cloak).toString(16).padStart(6,'0')}" aria-label="Pelerin ${i+1}"></button>`).join('');
- $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{SELCLS=b.dataset.cls;previewChar();renderCreate();sfx('buff');if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
+ $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{SELCLS=b.dataset.cls;previewChar();renderCreate();if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
  $$('#cCloak [data-ck]').forEach(b=>b.onclick=e=>{SELCLOAK=+b.dataset.ck;previewChar();renderCreate();if(!e.detail)$('#cCloak .on').focus({preventScroll:true});});}
-function previewChar(){const name=$('#cName').value;if(P&&P.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}P=newPlayer(SELCLS,name,SELCLOAK);buildPlayerRig();P.rig.root.position.set(30,.33,33.4);P.rig.yaw.rotation.y=0;P.act=null;P.actT=0;P.actDur=0;
- sparks(30,1,33.4,[hexArr(parseInt(CLASSES[SELCLS].rc.slice(1),16))],30,3,.8,.12,-1);}
-function showCreate(){MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');if(Z!==TOWN)switchZone(TOWN,{x:30,z:26});previewChar();renderCreate();}
+function previewChar(){const name=$('#cName').value;
+ if(P?.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}
+ // Class selection is data and portrait only; the selected class GLB is loaded by the
+ // cinematic or startGame, never by a second 3D preview underneath.
+ P=newPlayer(SELCLS,name,SELCLOAK);
+}
+function showCreate(){MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');previewChar();renderCreate();}
 function startGame(p,fresh){P=p;buildPlayerRig();calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;
  if(fresh){const C=CLASSES[P.cls];const w=makeGear(1,0,'weapon');const b=BASES.weapon.find(x=>x.n===C.start);w.base=b.n;w.m=b.m;w.cls=b.cls;w.imp={};for(const k in b.imp)w.imp[k]=b.imp[k][0];w.name=b.n;P.eq.weapon=w;
   P.eq.armor=makeGear(1,0,'armor');P.inv.push(makeGear(1,1,'boots'));P.inv[0].unid=false;}

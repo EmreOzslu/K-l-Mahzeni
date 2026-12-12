@@ -2959,7 +2959,7 @@ body.mob.port #dlg *{font-size:11.5px!important}
 
 /* Opening card, captions and edge treatments; 3D uses the main canvas. */
 body.shipTake176 #wrap{visibility:visible!important}
-body.shipTake176 :is(#vig,#lowhp,#critfx,#labels,#lvlfx,#mythfx,#cmbfx,#touch,#joy,#hud,#overlay,#cine,#banner,#lang12,#alfa,.fr5ver){visibility:hidden!important}
+body.shipTake176 :is(#vig,#lowhp,#critfx,#labels,#lvlfx,#mythfx,#cmbfx,#touch,#joy,#hud,#overlay,#cine,#banner,#lang12,#alfa,#kmver,#drwb10,#lootlog,.fr5ver){visibility:hidden!important}
 #shipIntro176{--amber:#d2b88c;--navy:#0c1417;position:fixed;inset:0;z-index:100;background:transparent;color:#e6e0d2;isolation:isolate;overflow:hidden;font-family:Inter,system-ui,sans-serif}
 .shipFrame176,.shipAdvice176,.shipTitle176{position:absolute;inset:0;pointer-events:none}
 .shipFrame176{box-shadow:inset 0 0 min(18vw,150px) #090b0ccc;background:linear-gradient(#090b0c88,transparent 25%,transparent 66%,#090b0ccc)}
@@ -2976,7 +2976,7 @@ body.shipTake176 :is(#vig,#lowhp,#critfx,#labels,#lvlfx,#mythfx,#cmbfx,#touch,#j
 .shipLine176{width:100%;height:2px;background:#92b5be45;transform-origin:left;margin-top:21px}
 .shipLine176::after{content:"";display:block;width:100%;height:100%;transform-origin:left;background:var(--amber);animation:shipProg176 8s linear forwards}
 #shipIntro176.scene176 .shipAdvice176{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
-.shipTitle176{inset:15% 5% auto;text-align:center;font:500 clamp(1.15rem,3vw,2.1rem) KMCinzel,Cinzel,Georgia,serif;letter-spacing:.25em;color:#ecd7af;text-shadow:0 2px 4px #060b0d,0 4px 24px #000}
+.shipTitle176{inset:max(7.4%,calc(env(safe-area-inset-top) + 56px)) 5% auto;text-align:center;font:500 clamp(1.15rem,3vw,2.1rem) KMCinzel,Cinzel,Georgia,serif;letter-spacing:.25em;color:#ecd7af;text-shadow:0 2px 4px #060b0d,0 4px 24px #000}
 .shipCaption176{position:absolute;left:50%;bottom:max(5.5%,calc(env(safe-area-inset-bottom) + 15px));transform:translateX(-50%);max-width:670px;width:calc(100% - 30px);box-sizing:border-box;background:linear-gradient(100deg,#090f13ed,#101b20dd);padding:.64rem .85rem .77rem;border-left:2px solid var(--amber);box-shadow:0 4px 16px #0006}
 .shipCaption176[hidden]{display:none}
 .shipCaption176 b{font-size:.74rem;letter-spacing:.16em;color:var(--amber)}
@@ -2989,6 +2989,9 @@ body.shipTake176 :is(#vig,#lowhp,#critfx,#labels,#lvlfx,#mythfx,#cmbfx,#touch,#j
 @keyframes shipProg176{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){.shipAdvice176,.shipAdvice176>div,.shipLine176::after{animation:none;transition:none}}
 @media (max-height:420px) and (orientation:landscape){.shipAdvice176 h2{margin:.28em 0 .44em}.shipTips176>span{padding:8px 5px}.shipCaption176{bottom:8px}}
+
+/* Metin normal cümle olarak kalır; dünya HUD'u sahne boyunca gizlidir. */
+html body.shipTake176 #shipIntro176 .shipCaption176 p{font:500 clamp(.92rem,2.35vw,1.08rem)/1.45 Inter,system-ui,sans-serif!important;letter-spacing:normal;text-transform:none;text-shadow:none}
 
 /* Telefon/tablet koruması masaüstü dar pencereleri etkilemez. */
 #kmRotate87[hidden]{display:none!important}
@@ -4648,7 +4651,7 @@ html body.mob #panel #pBody .row.bt5>:not(.tab):not(.bar14){padding-left:4px!imp
   background:rgba(16,13,11,.65)!important;padding:1px 5px!important;margin:0 0 1px!important;border-radius:2px;white-space:normal!important}
 }
 
-/* 2D animated folio. The 3D preview remains visible until its replacement really loads. */
+/* 2D animated folio: neutral matte while a portrait loads; no underlying 3D preview. */
 .classArt174{display:none}
 body.creator-art174 #wrap{visibility:hidden}
 html body #createO.art174-on{isolation:isolate}
@@ -13181,7 +13184,7 @@ let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.
  try{if(!sideways)updatePad(raw);}catch(e){if(!window.__pe){window.__pe=1;console.error('PAD',e.stack)}}FPS=lerp(FPS,1000/Math.max(1,now-last),.05);last=now;fpsT-=raw;if(fpsT<=0){fpsT=.5;const f=$('#fps');if(f)f.textContent=Math.round(FPS)+' fps';}
  try{
  if(MODE==='ship176'){render();return;}
- if(MODE==='create'&&document.body.classList.contains('creator-art174'))return;
+ if(MODE==='create')return; // the 2D folio never renders or updates the old class stage
  if(MODE!=='play'){previewTick(raw);updateZoneAnim(raw);updateFx(raw);PA.update(raw);PN.update(raw);if(P)updateLights(raw,T);updateLabels();render();return;}
  let dt=raw;if(!NET.on&&(panelOpen()||P.dead||BOON_OPEN))dt=0;if(MODE==='play')netTick(raw);if(HS>0){HS-=raw;dt*=.08;}else if(SLOW>0){SLOW-=raw;dt*=.3;}if(P.comboT>0)P.comboT-=raw;T+=dt;
  if(dt>0){updatePlayer(dt);updateFlow(dt);updateEnemies(dt);updateAllies(dt);updateOrbits(dt);updateProj(dt);updateTele(dt);updateHaz(dt);updateEvents(dt);updateTimers(dt);updatePickups(dt);updateDebris(dt);updateDecals(dt);ambTick(dt);}
@@ -13208,11 +13211,15 @@ function renderCreate(){const C=CLASSES[SELCLS];
  $('#clsInfo').innerHTML=`<h3 style="color:${C.rc}">${C.n}</h3><p>${C.d}</p><div class="cbars">${[['Hasar',C.stars.dmg,'#ff7a3a'],['Dayanıklılık',C.stars.def,'#c8a878'],['Hız',C.stars.spd,'#7ae07a'],['Zorluk',C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
   <div class="sub">${C.sk.length} beceri · ilk dördü:</div><div class="skr">${C.sk.slice(0,4).map(k=>`<span title="${esc(SKILLS[k].d)}"><svg viewBox="0 0 24 24" style="color:${ELC[SKILLS[k].el]}">${ICON[SKILLS[k].ic]}</svg>${SKILLS[k].n}</span>`).join('')}</div>`;
  $('#cCloak').innerHTML=CLOAKS.map((c,i)=>`<button class="sw${i===SELCLOAK?' on':''}" aria-pressed="${i===SELCLOAK}" data-ck="${i}" style="background:#${(c||C.look.cloak).toString(16).padStart(6,'0')}" aria-label="Pelerin ${i+1}"></button>`).join('');
- $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{SELCLS=b.dataset.cls;previewChar();renderCreate();sfx('buff');if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
+ $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{SELCLS=b.dataset.cls;previewChar();renderCreate();if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
  $$('#cCloak [data-ck]').forEach(b=>b.onclick=e=>{SELCLOAK=+b.dataset.ck;previewChar();renderCreate();if(!e.detail)$('#cCloak .on').focus({preventScroll:true});});}
-function previewChar(){const name=$('#cName').value;if(P&&P.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}P=newPlayer(SELCLS,name,SELCLOAK);buildPlayerRig();P.rig.root.position.set(30,.33,33.4);P.rig.yaw.rotation.y=0;P.act=null;P.actT=0;P.actDur=0;
- sparks(30,1,33.4,[hexArr(parseInt(CLASSES[SELCLS].rc.slice(1),16))],30,3,.8,.12,-1);}
-function showCreate(){MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');if(Z!==TOWN)switchZone(TOWN,{x:30,z:26});previewChar();renderCreate();}
+function previewChar(){const name=$('#cName').value;
+ if(P?.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}
+ // Class selection is data and portrait only; the selected class GLB is loaded by the
+ // cinematic or startGame, never by a second 3D preview underneath.
+ P=newPlayer(SELCLS,name,SELCLOAK);
+}
+function showCreate(){MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');previewChar();renderCreate();}
 function startGame(p,fresh){P=p;buildPlayerRig();calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;
  if(fresh){const C=CLASSES[P.cls];const w=makeGear(1,0,'weapon');const b=BASES.weapon.find(x=>x.n===C.start);w.base=b.n;w.m=b.m;w.cls=b.cls;w.imp={};for(const k in b.imp)w.imp[k]=b.imp[k][0];w.name=b.n;P.eq.weapon=w;
   P.eq.armor=makeGear(1,0,'armor');P.inv.push(makeGear(1,1,'boots'));P.inv[0].unid=false;}
@@ -23140,7 +23147,7 @@ XTICK.push(()=>{if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||!P.act||CH17.f
 
 /* ================= Y6 · Sınıf ses imzaları (SX2 sentezi; dosya yok, ilk çalışta üretilip önbelleğe alınır) =================
    _atk: her saldırı/beceri başında, mevcut sesin üstüne ince katman · _fin: zincirin bitirici vuruşu · soul: ruh kahramana ulaşınca
-   Karakter yaratmada sınıf kartı seçilince o sınıfın imzası çalar. Ses kapalıysa (SET.sound) SX2 hiçbir şey yapmaz. */
+   Yalnız oyun içi. Ses kapalıysa (SET.sound) SX2 hiçbir şey yapmaz. */
 Object.assign(SX2.P,{
  rahip_atk:[{w:2,f:190,r:-1.1,vd:.035,vs:7,a:.03,s:.05,d:.3,v:.13},{w:3,a:.05,s:.05,d:.26,v:.12,lp:.96},{w:2,f:523,a:.02,s:.04,d:.38,v:.04},{w:2,f:554,a:.02,s:.04,d:.38,v:.04}],
  rahip_fin:[{w:2,f:72,r:-.5,a:.002,s:.1,d:.7,v:.42},{w:0,duty:.2,f:55,a:.002,s:.05,d:.5,v:.1,lp:.8},{w:3,a:.002,s:.03,d:.4,v:.16,lp:.95},{w:2,f:880,vd:.006,vs:5,a:.08,s:.1,d:.7,v:.04,del:.05},{w:2,f:932,vd:.006,vs:5.5,a:.08,s:.1,d:.7,v:.035,del:.05}],
@@ -23157,8 +23164,6 @@ Object.assign(SX2.P,{
  bekci_atk:[{w:3,a:.001,s:.01,d:.04,v:.12,lp:.3},{w:3,a:.001,s:.01,d:.04,v:.1,lp:.3,del:.05},{w:3,a:.001,s:.01,d:.05,v:.09,lp:.3,del:.1},{w:0,duty:.3,f:300,r:-2,a:.001,s:.01,d:.1,v:.05,lp:.6}],
  dansci_atk:[{w:2,f:2093,vd:.01,vs:12,a:.002,s:.02,d:.35,v:.05},{w:3,a:.001,s:.005,d:.05,v:.06,lp:.7}]});
 function snd17(k,v){try{if(SX2.P[k])SX2.play(k,v);}catch(e){}}
-/* karakter yaratma: sınıf kartı seçilince imza */
-document.addEventListener('click',ev=>{try{const b=ev.target&&ev.target.closest&&ev.target.closest('#clsCards [data-cls]');if(!b)return;const c=b.dataset.cls;snd17(c+(SX2.P[c+'_fin']?'_fin':'_atk'),.7);}catch(e){}});
 /* ısıtma: ilk çalışta üretim (≤55 ms) savaşta takılma yapmasın; zindan dışındayken 0,7 sn'de bir tek ses önceden üretilir */
 XTICK.push(dt=>{if(!AU.ctx||!P||CLS17.warm===P.cls)return;CLS17.wt=(CLS17.wt||0)-dt;if(CLS17.wt>0)return;CLS17.wt=.7;
  if(typeof inDungeon==='function'&&inDungeon())return;
@@ -25633,7 +25638,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
  const st=document.createElement('div');st.id='st28';st.setAttribute('aria-label','Sınıf seç: sağa ya da sola kaydır');
  st.innerHTML='<button type="button" class="ar28 l" aria-label="Önceki sınıf">‹</button><button type="button" class="ar28 r" aria-label="Sonraki sınıf">›</button><span class="hn28">‹ kaydır ›</span>';
  const c=document.getElementById('createO');if(c)c.appendChild(st);
- function step28(d){const ks=Object.keys(CLASSES);let i=ks.indexOf(SELCLS);i=(i+d+ks.length)%ks.length;SELCLS=ks[i];previewChar();renderCreate();sfx('buff');}
+ function step28(d){const ks=Object.keys(CLASSES);let i=ks.indexOf(SELCLS);i=(i+d+ks.length)%ks.length;SELCLS=ks[i];previewChar();renderCreate();}
  let x0=0,y0=0,t0=0,on=0;
  st.addEventListener('pointerdown',e=>{if(e.target.closest('.ar28'))return;on=1;x0=e.clientX;y0=e.clientY;t0=performance.now();});
  st.addEventListener('pointerup',e=>{if(!on)return;on=0;const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3&&performance.now()-t0<900)step28(dx<0?1:-1);});
@@ -25641,12 +25646,6 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
  st.querySelector('.ar28.l').onclick=()=>step28(-1);st.querySelector('.ar28.r').onclick=()=>step28(1);
  /* seçili kart şeridin ortasına gelsin (şerit her çizimde yeniden kurulur) */
  {const _rc=renderCreate;renderCreate=function(){const r=_rc.apply(this,arguments);try{const el=document.querySelector('#clsCards .clsc.on');const s=document.getElementById('clsCards');if(el&&s&&s.scrollWidth>s.clientWidth+4){const a=el.getBoundingClientRect(),b=s.getBoundingClientRect();s.scrollLeft=Math.max(0,s.scrollLeft+(a.left-b.left)-(b.width-a.width)/2);}}catch(e){}return r;};}
- /* dikeyde kamera penceresi: karakter üstteki şeffaf sahnede dursun (alttaki paneller kapatmasın) */
- let vo=0;
- {const _pt=previewTick;previewTick=function(dt){const r=_pt.apply(this,arguments);try{
-   const want=MODE==='create'&&innerHeight>innerWidth;
-   if(want){const w=innerWidth,h=innerHeight;camera.position.z+=1.3;camera.position.y+=.15;camera.setViewOffset(w,h,0,Math.round(h*.12),w,h);vo=1;}
-   else if(vo){camera.clearViewOffset();vo=0;}}catch(e){}return r;};}
 }
 
 /* ===== x28 · Sakin savaş (mobil): yer halkaları ince ve yarı saydam, ekranı kapatmasın ===== */
@@ -34693,29 +34692,44 @@ XTICK.push(dt=>{
    (2) kasaba NPC'leri katı hücreye (bina/duvar) giremez: kayar, sıkışırsa evine döner; (3) kasabadaki katı dekor (fıçı, sandık, araba, heykel…)
    kurulumda bir kez taranıp çarpışma dairesi olur. Kare başına tahsis yok; yalnız oyuncuya yakın NPC'lere bakılır. */
 const NC149={r:.26,pr:.32,box:new THREE.Box3(),v:new THREE.Vector3()};
-function ncList149(f){try{for(const o of HK29.list)if(o.root&&o.root.visible&&!o.hid)f(o);}catch(e){}try{for(const o of TL10.act)if(o.rig&&o.root&&o.root.visible)f(o);}catch(e){}}
+function ncList149(f){
+ const active=o=>o.root&&o.root.parent===Z.group&&o.root.visible&&!o.hid;
+ try{for(const o of HK29.list)if(active(o))f(o,true);}catch(e){}
+ try{for(const o of TL10.act)if(o.rig&&active(o))f(o,true);}catch(e){}
+ // Kuyu muhafızları kendi devriyesini yönetir; yalnız oyuncu ayırmasına katılır.
+ try{for(const o of SEH145.guards)if(active(o))f(o,false);}catch(e){}
+}
 XTICK.push(dt=>{if(!Z||Z.kind!=='town'||!P||P.dead)return;const r=NC149.r,k=Math.min(1,dt*14);
- ncList149(o=>{
+ ncList149((o,wall)=>{
   /* NPC duvar koruması */
-  if(o.cx149==null){o.cx149=o.x;o.cz149=o.z;}
-  if(blocked(o.x,o.z,r)){if(!blocked(o.x,o.cz149,r))o.z=o.cz149;else if(!blocked(o.cx149,o.z,r))o.x=o.cx149;else{o.x=o.cx149;o.z=o.cz149;}
-   o.st149=(o.st149||0)+dt;if(o.st149>2&&o.hx!=null&&!blocked(o.hx,o.hz,r)){o.x=o.hx;o.z=o.hz;o.st149=0;}
-   o.root.position.x=o.x;o.root.position.z=o.z;}else o.st149=0;
-  o.cx149=o.x;o.cz149=o.z;
+  if(wall){
+   if(o.cx149==null){o.cx149=o.x;o.cz149=o.z;}
+   if(blocked(o.x,o.z,r)){if(!blocked(o.x,o.cz149,r))o.z=o.cz149;else if(!blocked(o.cx149,o.z,r))o.x=o.cx149;else{o.x=o.cx149;o.z=o.cz149;}
+    o.st149=(o.st149||0)+dt;if(o.st149>2&&o.hx!=null&&!blocked(o.hx,o.hz,r)){o.x=o.hx;o.z=o.hz;o.st149=0;}
+    o.root.position.x=o.x;o.root.position.z=o.z;}else o.st149=0;
+   o.cx149=o.x;o.cz149=o.z;
+  }
   /* oyuncu–NPC ayırma (yalnız oyuncu itilir; NPC rotası bozulmaz) */
   const dx=P.x-o.x,dz=P.z-o.z;if(Math.abs(dx)>1.2||Math.abs(dz)>1.2)return;const d=Math.hypot(dx,dz),mn=r+NC149.pr;if(d>=mn||d<.001)return;
   const ov=(mn-d)*k;moveEnt(P,dx/d*ov,dz/d*ov,NC149.pr);});});
 /* kasaba katı dekoru: kurulumda bir kez (zone değişince), Z.group'un doğrudan çocukları içinden boyu ≥ .6 m, taban yarıçapı .2–1.1 m olanlar */
 function propCol149(z){if(!z||z.kind!=='town'||z.pc149||!z.group||!z.grid)return;z.pc149=1;colZ10(z);const B=NC149.box,c=NC149.v;let n=0;
- for(const g of z.group.children){if(n>=160)break;if(!g.visible||g.isLight||g.userData.noCol149)continue;let m=0;g.traverse(o=>{if(o.isMesh)m++;});if(!m||m>60)continue;
+ // Aktörlerin o andaki konumunu kalıcı dekor dairesi sanma.
+ const moving=new Set();
+ const mark=list=>{for(const o of list||[])if(o.root)moving.add(o.root);};
+ if(typeof HK29!=='undefined')mark(HK29.list);
+ if(typeof TL10!=='undefined')mark(TL10.act);
+ if(typeof SEH145!=='undefined')mark(SEH145.guards);
+ for(const g of z.group.children){if(n>=160)break;if(!g.visible||g.isLight||g.userData.noCol149||moving.has(g))continue;let m=0;g.traverse(o=>{if(o.isMesh)m++;});if(!m||m>60)continue;
   B.setFromObject(g);if(B.isEmpty())continue;const h=B.max.y-B.min.y,rx=(B.max.x-B.min.x)/2,rz=(B.max.z-B.min.z)/2,rr=Math.max(rx,rz);
   if(h<.6||B.min.y>.4||rr<.2||rr>1.1||Math.min(rx,rz)<rr*.35)continue;B.getCenter(c);
   if(Math.hypot(c.x-P.x,c.z-P.z)<1.2)continue;if(!colOk10(z,c.x,c.z,rr*.8))continue;
-  const cc={x:c.x,z:c.z,r:rr*.8};z.col10.push(cc);const x0=Math.floor(c.x-cc.r),x1=Math.floor(c.x+cc.r),y0=Math.floor(c.z-cc.r),y1=Math.floor(c.z+cc.r);
+  const cc={x:c.x,z:c.z,r:rr*.8,owner149:g};z.col10.push(cc);const x0=Math.floor(c.x-cc.r),x1=Math.floor(c.x+cc.r),y0=Math.floor(c.z-cc.r),y1=Math.floor(c.z+cc.r);
   for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){const kk=gy*4096+gx;let L=z.colG10.get(kk);if(!L)z.colG10.set(kk,L=[]);L.push(cc);}n++;}}
+function liveCol149(z,c){const g=c.owner149;return !c.off&&(!g||(g.parent===z.group&&g.visible));}
 /* 95_col10 kasabayı atlıyor: kasabada oyuncu için daire itmesini aç (NPC'ler kendi rotalarında) */
 XTICK.push(()=>{if(!Z||Z.kind!=='town'||!P||P.dead)return;if(!Z.pc149){try{propCol149(Z);}catch(e){Z.pc149=1;}}
- if(!Z.colG10)return;const gx=Math.floor(P.x),gy=Math.floor(P.z);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const L=Z.colG10.get((gy+j)*4096+gx+i);if(!L)continue;for(const c of L)if(!c.off)pushOut10(P,NC149.pr,c.x,c.z,c.r,c);}});
+ if(!Z.colG10)return;const gx=Math.floor(P.x),gy=Math.floor(P.z);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const L=Z.colG10.get((gy+j)*4096+gx+i);if(!L)continue;for(const c of L)if(liveCol149(Z,c))pushOut10(P,NC149.pr,c.x,c.z,c.r,c);}});
 /* Emre 2026-12-10: kasaba NPC'leri %6 büyük (hayvanlar hariç), bir kez */
 XTICK.push(()=>{if(!Z||Z.kind!=='town')return;const up=g=>{if(g&&!g.userData.s149){g.userData.s149=1;g.scale.multiplyScalar(1.06);}};
  try{for(const o of HK29.list)if(o.root)up(o.root);}catch(e){}
@@ -35642,7 +35656,7 @@ if(typeof EN12D!=='undefined'){const U169={
 /* 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py).
    Oyuncunun prosedürel rig'i aynen çalışır (koşu, saldırı, pozlar); GLB iskeleti her karede rig gruplarını kemik kemik izler, prosedürel gövde gizlenir,
    silah ve kalkan GLB'nin eline/ön koluna taşınır. Tek çizim çağrısı (eski gövde ~17). Kapatma: SET.kg170=false */
-const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=kafes-secim-1',bekci:'assets/hero/bekci.glb',rahip:'assets/hero/rahip.glb',cadi:'assets/hero/cadi.glb',avci:'assets/hero/avci.glb',arbalet:'assets/hero/arbalet.glb',rahibe:'assets/hero/rahibe.glb',dansci:'assets/hero/dansci.glb'},C:{},
+const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=8d8de3cc',bekci:'assets/hero/bekci.glb',rahip:'assets/hero/rahip.glb',cadi:'assets/hero/cadi.glb',avci:'assets/hero/avci.glb',arbalet:'assets/hero/arbalet.glb',rahibe:'assets/hero/rahibe.glb',dansci:'assets/hero/dansci.glb'},C:{},
  MAP:{pelvis:'hips',spine_03:'chest',head:'head',upperarm_l:'armR',lowerarm_l:'elbowR',hand_l:'handR',upperarm_r:'armL',lowerarm_r:'elbowL',hand_r:'handL',thigh_l:'legR',calf_l:'kneeR',thigh_r:'legL',calf_r:'kneeL'},
  /* eşlenmeyen ara kemikler: iki eşli kemiğin dönüş farkı arasında pay (göğüs bükülmesi üç omura, baş dönüşü boyunla paylaşılır) */
  BLEND:{spine_01:['pelvis','spine_03',.34],spine_02:['pelvis','spine_03',.67],neck_01:['spine_03','head',.5]},
@@ -35786,23 +35800,29 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
      kemiklerinde eski bağlantı kalır. Her iki elde aynı yerel oran. */
   if(index&&ring){v2.setFromMatrixPosition(index.matrixWorld);v.lerp(v2,1/7);v2.setFromMatrixPosition(ring.matrixWorld);v.lerp(v2,1/8);}
   hd.position.copy(v.applyMatrix4(T.inv.copy(el.matrixWorld).invert()));hd.updateWorldMatrix(false,true);}}
-/* GLB yüklenirken prosedürel gövde bir an görünüp sonra GLB'ye atlamasın: yükleme bitene dek rig gizli (en çok 6 sn, hata olursa hemen geri) */
+/* GLB yüklenirken prosedürel gövde bir an görünüp sonra GLB'ye atlamasın: yükleme bitene dek rig gizli (süresi dolarsa ya da hata oluşursa yalnız prosedürel yedek) */
 function wait170(r){const W=r.kgw;if(!W)return;r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&o.visible){o.visible=false;W.push(o);}});}
 function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)o.visible=true;}
-{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{const c=P&&P.cls;if(P&&P.rig&&KG170.URL[c]&&on170()){const r=P.rig,E=KG170.C[c];
- if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();r.kgc=c;wait170(r);}
+{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{const c=P&&P.cls;if(P&&P.rig&&KG170.URL[c]&&on170()){const r=P.rig,E=KG170.C[c];r.kgc=c;
+ if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();wait170(r);}
  load170(c,()=>{unwait170(r);if(P&&P.rig===r&&P.cls===c)att170(r,c);});}}catch(e){console.warn('sovalye170',e);}return out;};}
 {const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
 {const _r=renderer.render;renderer.render=function(sc,cam){
  // Composer bloom/CAS quads and the separate ship scene do not draw this rig.
  // Keep alternate cameras that explicitly draw the game scene (showroom, capture).
  if(sc!==scene)return _r.apply(this,arguments);
- try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
+ try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>14000||!E||E.st===3){
+   unwait170(r);
+   if(MODE==='play'&&!r.kgWaitNote){r.kgWaitNote=true;msg(LANG12==='en'?'The character model is not ready; using the temporary appearance.':'Karakter modeli hazır değil; geçici görünüm kullanılıyor.');}
+  }else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
  /* tutuş (dirsek/el grubunu GLB kemiğine taşıma) yalnız çizim süresince: kalıcı kalınca bir sonraki karede IK (grip15 ağır silah, ik10) GLB'nin kol boyuyla
     çözüyordu; vuruşta kol donup kalabiliyordu (ölçüm: kol −0.16'da sabit, dirsek −2.21 bükük; prosedürelde −1.85 → +0.83 savrulur). Çizimden sonra asıl konum */
  try{return _r.apply(this,arguments);}finally{const K=P&&P.rig&&P.rig.kg170;if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}};}
-/* açılışta kayıtlı (yoksa varsayılan) sınıfın GLB'si erkenden insin: yaratma ekranı ve ilk giriş beklemesin */
-addEventListener('load',()=>{try{if(on170()){const c=(typeof P!=='undefined'&&P&&KG170.URL[P.cls])?P.cls:'sovalye';load170(c);}}catch(e){}});
+/* No default class GLB on the title or class picker: requested only by gameplay,
+   the cinematic or the dedicated workshop. */
+/* A managed hero never attaches the unrelated legacy KayKit player model as
+   an intermediate stage. A failed GLB still has the original procedural rig. */
+{const _gm=gmPlayer;gmPlayer=function(){const r=P?.rig;if(r&&(r.kgc||r.kg170))return;return _gm.apply(this,arguments);};}
 
 /* 171 · Sınıfa özel yürüyüş: aynı adım fazı (r.ph) üstüne sınıfın beden diliyle omuz-kalça burulması, kol açıklığı, salınım ölçeği, öne eğilme, baş sallanması, ağır basış.
    Şövalye/Bekçi: geniş omuz, kollar gövdeden açık, ağır ve burgulu adım. Nekromant: kambur, kollar gövdeye yapışık, kısa salınımlı sürünür adım, baş öne sallanır.
@@ -36128,7 +36148,9 @@ function applyCreator173(r,K){
    if(!id||!Object.hasOwn(palette,id)){visible174(false);folio.replaceChildren();return;}
    const existing=store.get(id);
    if(existing){show174(id,existing);return;}
-   visible174(false);
+   // Clear the old portrait immediately; pending or failed loads use the same matte.
+   visible174(true);
+   folio.style.setProperty('--art-ink',palette[id]);folio.replaceChildren();
    const im=new Image();
    im.alt='';im.decoding='async';
    im.onload=()=>{if(!im.naturalWidth)return;store.set(id,im);show174(id,im);};
@@ -36136,7 +36158,7 @@ function applyCreator173(r,K){
   }
   new MutationObserver(sync174).observe(root,{attributes:true,attributeFilter:['class']});
   new MutationObserver(sync174).observe(cards,{childList:true});
-  /* No WebGL frame is needed behind an opaque loaded folio. Restore on exit or load failure. */
+  /* No WebGL frame behind the folio. A failed portrait load is not a 3D fallback. */
   if(typeof render==='function'){
    const draw=render;
    render=function(){
@@ -36182,7 +36204,8 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  const hwood=lit(0xb99575,{shininess:23}),plank=lit(0xb2a397,{shininess:24,specular:C(0x63717a)});
  const keel=lit(0x594939),trim=lit(0x736652,{shininess:27}),iron=lit(0x3a454d,{shininess:64,specular:C(0x8b9b9c)});
- const hemp=lit(0x9d8359,{shininess:2}),bronze=lit(0xb69a62,{shininess:42}),linen=lit(0x938773,{shininess:3,side:T.DoubleSide});
+ const rib=lit(0x312a20,{shininess:8}),oiled=lit(0x3f322a,{shininess:27}),tile=lit(0x242b2e,{shininess:17});
+ const hemp=lit(0x7c6241,{shininess:2}),bronze=lit(0xb69a62,{shininess:42}),linen=lit(0x938773,{shininess:3,side:T.DoubleSide});
  const quilt=lit(0x755758,{shininess:6,side:T.DoubleSide}),stone=lit(0x686c68,{shininess:4}),lampCore=basic(0xffc27f,{toneMapped:false});
  texture(hwood,'assets/tex/medieval_wood_diff.webp');texture(plank,'assets/tex/old_planks_02_diff.webp');
  texture(hwood,'assets/tex/medieval_wood_nor.webp',1,true);texture(plank,'assets/tex/old_planks_02_nor.webp',1,true);
@@ -36245,10 +36268,34 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  /* Ambar: dalga ile birlikte kayan kavisli omurga, döşeme, kirişler ve yük. */
  const floor=[],cargo=[],holdSide=[];
- for(let ix=-7;ix<=7;ix++)for(let iz=0;iz<4;iz++){
-  const a=(iz-.5)*2.50+(Math.abs(ix)%2)*.43-3.1;
-  floor.push([ix*.42,-.06,a,.413,.12,2.485,0,0,0,stain()]);
+ const roomWidth=3.16,stern=-6.32,aft=4.04;
+ for(let ix=-7;ix<=7;ix++){
+  const cuts=[stern,-4.24,-1.80,.62,2.65,aft];
+  for(let iz=1;iz<cuts.length-1;iz++)cuts[iz]+=(Math.abs(ix)%2)*.47;
+  for(let iz=0;iz<cuts.length-1;iz++){
+   const lo=cuts[iz],hi=cuts[iz+1];floor.push([ix*.42,-.063,(lo+hi)*.5,.413,.12,hi-lo-.018,0,0,0,stain()]);
+  }
  }
+ // The overhead camera sees a real envelope and lower planking, not a room on an infinite black plane.
+ const outline=new T.Shape(),shapePoints=[];
+ for(const n of [-1,1])for(let i=0;i<17;i++){
+  const z=n*(i/16*14.60-7.30),w=(.13+3.39*Math.pow(Math.max(0,1-(z/7.43)**4),.46));
+  shapePoints.push([n*w,z]);
+ }
+ shapePoints.forEach(([x,z],i)=>i?outline.lineTo(x,-z):outline.moveTo(x,-z));outline.closePath();
+ const bilge=G(new T.ExtrudeGeometry(outline,{depth:.33,bevelEnabled:false}));
+ bilge.rotateX(-Math.PI/2);
+ mesh(hold,bilge,rib,0,-.50,-.68);
+ const bulk=[],stringers=[];
+ for(let j=0;j<13;j++){
+  const y=.09+j*.163;
+  bulk.push([0,y,stern-.07,6.35,.157,.19,0,0,0,stain()]);
+  if(j<4)bulk.push([0,y,aft+.06,6.34,.157,.18,0,0,0,stain()]);
+ }
+ for(const n of [-1,1])for(const z of [-5.40,-3.7,-1.5,.71,2.9]){
+  stringers.push([n*roomWidth,.032,z,.18,.13,2.1,0,0,0],[n*3.41,-.08,z,.095,.22,2.1,0,0,0]);
+ }
+ inst(hold,box,hwood,bulk);inst(hold,box,oiled,stringers);
  for(const n of [-1,1]){
   const side=group(hold),slats=[],joints=[];
   holdSide.push(side);
@@ -36257,19 +36304,16 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    slats.push([x,y,-1.12,.16,.208,10.3,0,0,-n*.24,stain()]);
   }
   for(const z of [-5.7,-4.35,-2.68,-.78,1.26,3.1]){
-   pipe(side,[[n*2.00,-.05,z],[n*2.39,.39,z],[n*2.74,1.31,z],[n*2.91,2.36,z],[n*2.62,2.65,z]],.106,trim,10,6);
+   pipe(side,[[n*2.00,-.05,z],[n*2.39,.39,z],[n*2.74,1.31,z],[n*2.91,2.36,z],[n*2.62,2.65,z]],.112,rib,10,6);
    joints.push([n*2.59,2.57,z,.45,.22,.21,0,0,n*.37]);
   }
-  inst(side,box,hwood,slats);inst(side,box,trim,joints);
+  inst(side,box,hwood,slats);inst(side,box,oiled,joints);
  }
  // Tavan çizilmez: oyundaki kesit kamera açısı için kiriş ve döşeme göz hizasını kapatmaz.
  for(const [x,y,z,a] of [[-2.10,0,2.63,.81],[-2.59,0,.18,.91],[-2.28,0,-1.8,.84],[2.65,0,-.35,.95],[2.54,.95,-.32,.64],[-2,0,-5,.82],[2.1,0,-5.2,.85]])panel(cargo,x,y,z,a,a*.94,a*.83);
  inst(hold,box,hwood,floor);inst(hold,box,hwood,cargo);
- const holdBackdrop=basic(0xffffff,{fog:false,toneMapped:false});
- texture(holdBackdrop,'assets/intro/ship2-hold.webp');
- mesh(hold,plate,holdBackdrop,0,1.25,-6.45,3.15,1.62,1);
  const ladder=group(hold,1.14,0,-4.74);ladder.rotation.x=-.19;
- for(const n of [-1,1])bx(ladder,trim,n*.41,1.46,0,.115,3.10,.152);
+ for(const n of [-1,1])bx(ladder,oiled,n*.41,1.46,0,.115,3.10,.152);
  for(let i=0;i<10;i++)bx(ladder,hwood,0,.19+i*.275,.012,.90,.091,.145);
  const bunk=group(hold,-.76,0,1.05);
  bx(bunk,trim,0,.15,0,.85,.23,2.04);bx(bunk,quilt,0,.267,0,.82,.10,1.94);
@@ -36288,7 +36332,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  for(const side of [-1,1]){
   const v=[],uv=[],ix=[],K=40;
   for(let i=0;i<=K;i++){
-   const z=(i/K-.5)*16.32,w=breadth(z),sheer=.19*Math.pow(Math.abs(z/8.16),4);
+   const z=(i/K-.5)*16.64,w=.006+breadth(z)*Math.max(0,1-Math.pow(Math.abs(z)/8.32,19)),sheer=.19*Math.pow(Math.abs(z/8.16),4);
    for(let j=0;j<hullBand.length;j++){
     const [y,k]=hullBand[j];v.push(side*w*k,y+sheer,z);uv.push(i/K*5,j*.21);
    }
@@ -36300,8 +36344,9 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   const g=G(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();
   mesh(ship,g,hwood);
   for(const [y,r,k] of [[.50,.092,.985],[.12,.054,1.006],[-.32,.049,.958]]){
-   const pts=Array.from({length:15},(_,i)=>{const z=i*16.3/14-8.15;return [side*breadth(z)*k,y+.19*Math.pow(Math.abs(z/8.16),4),z];});
-   pipe(ship,pts,r,y>.2?trim:keel,34,6);
+   const pts=Array.from({length:23},(_,i)=>{const z=i*16.64/22-8.32,w=breadth(z)*Math.max(0,1-Math.pow(Math.abs(z)/8.32,18));
+    return [side*w*k,y+.19*Math.pow(Math.abs(z/8.16),4),z];});
+   pipe(ship,pts,r,y>.2?oiled:rib,42,6);
   }
  }
  const deck=[],balusters=[],nails=[],dCargo=[];
@@ -36317,8 +36362,8 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  inst(ship,box,plank,deck);inst(ship,box,trim,balusters);inst(ship,round,iron,nails);
  const mizzen=group(ship,0,0,3.6),mast=group(ship,0,0,.44);
- mesh(mast,taper,trim,0,2.67,0,.156,5.74,.155);tube(mast,iron,0,.29,0,.186,.30);
- bx(mast,trim,0,4.70,0,4.46,.124,.125);tube(mast,iron,0,4.8,0,.197,.105);
+ mesh(mast,taper,oiled,0,2.67,0,.156,5.74,.155);tube(mast,iron,0,.29,0,.186,.30);
+ bx(mast,oiled,0,4.70,0,4.46,.124,.125);tube(mast,iron,0,4.8,0,.197,.105);
  const sail=sheet(mast,linen,0,3.29,-.06,4.12,2.91,.51,true);
  mesh(mizzen,taper,trim,0,1.49,0,.103,3.21,.103);bx(mizzen,trim,0,2.55,0,2.31,.094,.086);
  const aftSail=sheet(mizzen,linen,0,1.94,-.01,2.11,1.21,.21);
@@ -36328,30 +36373,55 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   pipe(ship,[[0,5.42,.46],[n*.67,1.84,-4.66],[n*.47,.64,-7.66]],.015,hemp,10);
   for(let i=0;i<2;i++)pipe(ship,Array.from({length:23},(_,j)=>{const v=j/22*6.25,rr=.24-j*.002;return [n*1.39+rr*Math.cos(v),.026+i*.017,1.17+rr*Math.sin(v)];}),.013,hemp,23);
  }
- bx(ship,trim,0,.10,-6.31,1.5,.19,.94);
- for(const side of [-1,1])bx(ship,trim,side*.62,.24,-6.31,.095,.38,.98,0);
+ // The stem closes both rails. The low forecastle hatch has metal straps and pin handles.
+ pipe(ship,[[0,-.38,-8.08],[0,.47,-8.29],[0,.73,-8.35]],.105,oiled,8,6);
+ bx(ship,oiled,0,.095,-6.28,1.18,.16,.88);
+ for(const n of [-1,1]){bx(ship,iron,n*.44,.187,-6.28,.093,.022,.91);bx(ship,bronze,n*.19,.190,-6.28,.07,.03,.13);}
+ for(const n of [-1,1]){
+  for(const z of [-7.27,-6.53])if(breadth(z)>1.0){
+   bx(ship,oiled,n*.54,.13,z,.36,.16,.30);
+   mesh(ship,round,iron,n*.54,.32,z,.055,.36,.055);
+  }
+ }
  const deckLamp=lantern(ship,-1.64,.59,-3.94,.88);
  lantern(ship,1.12,.54,-5.83,.76);lantern(ship,-1.90,.73,1.95,.82);
  for(const [x,z,a] of [[1.59,1.96,.64],[1.71,2.72,.58],[-1.53,3.33,.62]])panel(dCargo,x,0,z,a,a*.78,a*.98);
  inst(ship,box,hwood,dCargo);
  barrel(ship,-1.81,0,.4,1);barrel(ship,1.83,0,-.41,.92);barrel(ship,-1.62,0,3.5,1.24);
  /* Yakın liman, uzak kasaba mat resmin önünde gerçek 3D iskele. */
- const quay=[],hposts=[],bollards=[],market=[],dockBases=[],dockLights=[];
+ const quay=[],hposts=[],bollards=[],market=[],dockBases=[],dockLights=[],pavers=[];
  for(let i=0;i<42;i++){
   const x=(i-20.5)*.77;
   quay.push([x,-.24,1.7,.754,.17,5.52,0,0,0,stain()]);
   if(i%3===0){hposts.push([x,-.61,4.5,.19,1.45,.21]);
    bollards.push([x,.10,4.38,.13,.56,.11],[x,.33,4.38,.16,.07,.14]);}
   if(i%6===0){dockBases.push([x,.49,3.90,.084,.67,.084]);dockLights.push([x,.88,3.90,.084,.12,.084]);}
-  if(i%5===0)panel(market,x,-.16,-.17,.64+rand()*.2,.63,.62);
+  if(i%5===0){const w=.52+rand()*.40,z=-.42+rand()*.94;
+   panel(market,x+.22*rand(),-.16,z,w,w*(.72+rand()*.29),w*.79);
+   if(i%10===0)panel(market,x-.31,-.16,z-.60,w*.79,w*.61,w*.65);
+  }
  }
- bx(dock,stone,0,-.73,-2.25,31,1.07,3.64);bx(dock,stone,0,-.17,-2.0,31,.30,.62);
+ bx(dock,rib,0,-.73,-2.25,31,1.07,3.64);
+ for(let x=0;x<38;x++)for(let j=0;j<5;j++){
+  const u=(x-18.5)*.82+(j%2)*.23,lum=.83+rand()*.15;
+  pavers.push([u,-.154+rand()*.018,-.42-j*.73,.797,.134,.705,0,0,0,new T.Color(lum,lum,lum).getHex()]);
+ }
+ inst(dock,box,stone,pavers);
  const tower=group(dock,-6.42,-.82,-1.92);tower.name='kmLighthouse175';
  mesh(tower,taper,stone,0,2.16,0,1.1,4.38,1.1);
  tube(tower,keel,0,4.21,0,1.29,.24,1.29);
  for(const n of [-1,1])for(const m of [-1,1])bx(tower,iron,n*.53,4.74,m*.54,.13,1.18,.13);
  const beacon=tube(tower,lampCore,0,4.77,0,.42,.57,.42);
- mesh(tower,G(new T.ConeGeometry(1.24,1.13,8)),trim,0,5.71,0);
+ tube(tower,iron,0,5.28,0,1.03,.14,1.03);
+ const roof=G(new T.ConeGeometry(1.13,.93,8));
+ mesh(tower,roof,tile,0,5.78,0);
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI*.25;
+  pipe(tower,[[Math.cos(a)*1.10,5.33,Math.sin(a)*1.10],[Math.cos(a)*.49,5.83,Math.sin(a)*.49],[0,6.27,0]],.017,iron,5,4);
+ }
+ tube(tower,iron,0,6.32,0,.048,.24);
+ mesh(tower,ball,bronze,0,6.49,0,.092,.09,.092);
+ for(const y of [1.26,2.31,3.32])bx(tower,iron,0,y,1.025,.14,.43,.03);
  if(aura){const signal=new T.Sprite(aura);beacon.add(signal);signal.scale.set(8.3,6.6,1);}
  inst(dock,box,trim,dockBases);inst(dock,round,lampCore,dockLights);
  inst(dock,box,plank,quay);inst(dock,box,trim,hposts);inst(dock,round,iron,bollards);inst(dock,box,hwood,market);
@@ -36375,35 +36445,42 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   }
  }
  const exterior=new T.Group();world.add(exterior);
- const clockUniform={value:0},whiteFoam={value:new T.Vector3(.32,.49,.48)};
- const ocean=M(new T.ShaderMaterial({uniforms:{t:clockUniform,foamInk:whiteFoam},vertexShader:`
+ const clockUniform={value:0},seaMood={value:1};
+ const ocean=M(new T.ShaderMaterial({uniforms:{t:clockUniform,mood:seaMood},vertexShader:`
  uniform float t;varying vec2 P;varying float D;
  void main(){
   P=position.xz;
-  float a=sin(P.y*.79+P.x*.31+t*1.05),b=sin(P.y*1.36-P.x*.59+t*.77);
-  vec3 k=position;k.y+=a*.092+b*.052+sin(P.x*1.77+P.y*.31-t*.57)*.052;
+  float a=sin(P.y*.86+P.x*.31+t*1.12),b=sin(P.y*1.17-P.x*.55+t*.63);
+  vec3 k=position;k.y+=a*.095+b*.045;
   vec4 q=modelViewMatrix*vec4(k,1.0); D=length(q.xyz);gl_Position=projectionMatrix*q;
  }`,
  fragmentShader:`
- uniform float t;uniform vec3 foamInk; varying vec2 P;varying float D;
+ uniform float t;uniform float mood;varying vec2 P;varying float D;
  void main(){
-  vec2 q=P;float a=sin(q.y*.79+q.x*.31+t*1.05),b=sin(q.y*1.36-q.x*.59+t*.77);
-  float c=sin(q.y*6.98+q.x*2.48+t*.81+sin(q.x*.65+q.y*.49)*1.36);
-  float d=sin(q.x*4.42-q.y*5.05-t*.72+sin(q.y*1.91)*1.45);
-  float e=sin(q.y*15.18+q.x*7.2+t*1.62);
-  float ripple=.46*a+.22*b+.14*c+.11*d+.049*e;
-  float horizon=smoothstep(6.,88.,D);
-  float spec=pow(max(.0,.49*a+.28*b+.13*c+.10*d),9.)*(.46+.54*exp(-abs(q.x+q.y*.21+8.)*.048));
-  float surf=smoothstep(.53,.75,ripple)*smoothstep(-.21,.4,d);
-  float width=1.92+max(q.y-5.,.0)*.16;
-  float wake=exp(-abs(abs(q.x)-width)*1.76)*smoothstep(3.5,7.6,q.y)*(1.-smoothstep(12.,27.,q.y));
-  float bow=exp(-abs(length(vec2(q.x*.92,(q.y+5.1)*.63))-2.53)*4.4)*smoothstep(-9.8,-6.2,q.y)*(1.-smoothstep(-3.8,-.4,q.y));
-  float crest=(wake*.66+bow*.36)*smoothstep(-.29,.77,.4*c+.39*d+.21*e)*(.75+.25*a);
-  vec3 low=vec3(.063,.139,.17),high=vec3(.17,.276,.28);
-  vec3 ink=mix(low,high,.44+.41*ripple)+vec3(.29,.39,.41)*spec;
-  ink+=foamInk*(.37*surf+crest);
-  ink=mix(ink,vec3(.167,.248,.287),horizon*.85);
-  gl_FragColor=vec4(ink,1.);
+  vec2 q=P;
+  float skew=sin(q.x*.32-q.y*.19+t*.2);
+  float a=sin(q.y*1.05+q.x*.31+t*1.12+skew*.87);
+  float b=sin(q.y*1.88-q.x*.48+t*.64+sin(q.x*.29+q.y*.48)*.83);
+  float r=sin(q.y*8.31+q.x*.98+t*1.93+sin(q.x*.94-q.y*.23)*1.55);
+  float s=sin(q.y*14.90-q.x*2.51+t*1.52+skew*.99);
+  float distant=smoothstep(25.,81.,D);
+  float shade=.50+.22*a+.13*b+.055*r+.021*s;
+  vec3 ink=mix(vec3(.045,.092,.122),vec3(.14,.234,.249),shade);
+  // A low broad moving reflection, not point highlights arranged in a repeat grid.
+  float sheen=.057*(r*.5+.5)*(.41+.59*smoothstep(-.3,.83,a+b*.44))*(1.-distant);
+  float span=exp(-abs(q.x+q.y*.30+7.)*.15);
+  ink+=vec3(.39,.55,.57)*sheen*(.42+.58*span);
+  float bowZ=clamp(q.y/8.32,-1.,1.);
+  float flared=2.59*pow(max(.003,1.-pow(abs(bowZ),1.70)),.68);
+  float along=1.-smoothstep(6.7,8.4,abs(q.y));
+  float rim=exp(-abs(abs(q.x)-flared-.20-.090*r)*6.9)*along;
+  float fringe=exp(-abs(abs(q.x)-flared-.40-.13*r)*4.1)*along;
+  float wakeWidth=1.42+max(0.,q.y-5.1)*.16;
+  float wake=exp(-abs(abs(q.x)-wakeWidth+.12*r)*3.6)*smoothstep(3.9,8.9,q.y)*(1.-smoothstep(12.,21.,q.y));
+  float lace=smoothstep(-.57,.66,.69*r+.22*s+.27*b);
+  ink+=vec3(.27,.39,.39)*lace*(rim*.55+fringe*.18+wake*.26);
+  ink=mix(ink,vec3(.128,.180,.206),distant*.82);
+  gl_FragColor=vec4(mix(vec3(.048,.061,.071),ink,mood),1.);
  }`}));
  const oceanG=G(new T.PlaneGeometry(185,170,45,40).rotateX(-Math.PI/2).translate(0,0,-32));
  mesh(exterior,oceanG,ocean,0,-.91,0);
@@ -36434,7 +36511,6 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   exterior.userData.rain=rain;
  }
  /* Matlar yüklenene kadar da geometri ve gerçek ışıklarla okunur. */
- holdBackdrop.visible=false;
  const airDots=[];
  for(let i=0;i<70;i++)airDots.push((rand()-.5)*12,rand()*5,(rand()-.53)*19);
  const airG=G(new T.BufferGeometry());
@@ -36477,12 +36553,13 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   const q=shots[take]||shots.hold,tag=take+index;
   if(tag!==last){last=tag;start=time-elapsed;}
   const clock=Math.max(elapsed,time-start),t=reduce?0:time,slide=reduce?.50:ease(clock/q[8]),wind=Math.sin(t*1.36),tilt=Math.sin(t*.89);
-  hold.visible=inside;ship.visible=exterior.visible=!inside;dock.visible=port;
+  hold.visible=inside;ship.visible=!inside;dock.visible=port;
+  seaMood.value=inside?.50:1;
   if(exterior.userData.rain)exterior.userData.rain.visible=!inside;
-  holdBackdrop.visible=!!holdBackdrop.map;skyPlane.visible=!inside&&!!sky.map;
+  skyPlane.visible=!inside&&!!sky.map;
   const matte=take==='mooring'&&seawall.map?seawall:harbor;
   harborPlane.material=matte;harborPlane.visible=port&&!!matte.map;
-  matte.opacity=1;
+  matte.opacity=.76;
   dock.position.z=port?mix(-30,-12,clamp((Math.max(0,index-9)+slide)/4)):-30;
   if(port){const k=reduce?1:.89+.18*(Math.exp(-Math.pow((clock%6-1.2)*3.3,2))+Math.exp(-Math.pow((clock%6-2.75)*3.8,2)));beacon.scale.set(.42*k,.57*k,.42*k);}
   clockUniform.value=t;
@@ -36493,9 +36570,9 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   world.background.setHex(inside?0x19191c:0x324750);
   world.fog.color.setHex(inside?0x211d1b:0x607275);
   /* Fog ranges are reset after calculating the isometric distance. */
-  key.color.setHex(inside?0xfdd2a8:0xc9e1ec);key.intensity=inside?1.15:1.21;
+  key.color.setHex(inside?0xfdd2a8:0xc9e1ec);key.intensity=inside?.93:1.11;
   rim.intensity=inside?.58:1.05;
-  ambient.intensity=inside?.80:.91;
+  ambient.intensity=inside?.69:.80;
   lamp.intensity=(inside?2.25:1.05)*(1+.064*Math.sin(t*6.1)+.061*Math.sin(t*17.4));
   lamp.position.set(inside?-.98:-1.68,inside?1.60:.83,inside?.59:-4.0);
   fill.intensity=inside?(b==='call'?1.25:.74):.64;fill.position.set(1.8,2.30,inside?-2.14:-5.8);

@@ -1,7 +1,7 @@
 /* 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py).
    Oyuncunun prosedürel rig'i aynen çalışır (koşu, saldırı, pozlar); GLB iskeleti her karede rig gruplarını kemik kemik izler, prosedürel gövde gizlenir,
    silah ve kalkan GLB'nin eline/ön koluna taşınır. Tek çizim çağrısı (eski gövde ~17). Kapatma: SET.kg170=false */
-const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=kafes-secim-1',bekci:'assets/hero/bekci.glb',rahip:'assets/hero/rahip.glb',cadi:'assets/hero/cadi.glb',avci:'assets/hero/avci.glb',arbalet:'assets/hero/arbalet.glb',rahibe:'assets/hero/rahibe.glb',dansci:'assets/hero/dansci.glb'},C:{},
+const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=8d8de3cc',bekci:'assets/hero/bekci.glb',rahip:'assets/hero/rahip.glb',cadi:'assets/hero/cadi.glb',avci:'assets/hero/avci.glb',arbalet:'assets/hero/arbalet.glb',rahibe:'assets/hero/rahibe.glb',dansci:'assets/hero/dansci.glb'},C:{},
  MAP:{pelvis:'hips',spine_03:'chest',head:'head',upperarm_l:'armR',lowerarm_l:'elbowR',hand_l:'handR',upperarm_r:'armL',lowerarm_r:'elbowL',hand_r:'handL',thigh_l:'legR',calf_l:'kneeR',thigh_r:'legL',calf_r:'kneeL'},
  /* eşlenmeyen ara kemikler: iki eşli kemiğin dönüş farkı arasında pay (göğüs bükülmesi üç omura, baş dönüşü boyunla paylaşılır) */
  BLEND:{spine_01:['pelvis','spine_03',.34],spine_02:['pelvis','spine_03',.67],neck_01:['spine_03','head',.5]},
@@ -145,20 +145,26 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
      kemiklerinde eski bağlantı kalır. Her iki elde aynı yerel oran. */
   if(index&&ring){v2.setFromMatrixPosition(index.matrixWorld);v.lerp(v2,1/7);v2.setFromMatrixPosition(ring.matrixWorld);v.lerp(v2,1/8);}
   hd.position.copy(v.applyMatrix4(T.inv.copy(el.matrixWorld).invert()));hd.updateWorldMatrix(false,true);}}
-/* GLB yüklenirken prosedürel gövde bir an görünüp sonra GLB'ye atlamasın: yükleme bitene dek rig gizli (en çok 6 sn, hata olursa hemen geri) */
+/* GLB yüklenirken prosedürel gövde bir an görünüp sonra GLB'ye atlamasın: yükleme bitene dek rig gizli (süresi dolarsa ya da hata oluşursa yalnız prosedürel yedek) */
 function wait170(r){const W=r.kgw;if(!W)return;r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&o.visible){o.visible=false;W.push(o);}});}
 function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)o.visible=true;}
-{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{const c=P&&P.cls;if(P&&P.rig&&KG170.URL[c]&&on170()){const r=P.rig,E=KG170.C[c];
- if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();r.kgc=c;wait170(r);}
+{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{const c=P&&P.cls;if(P&&P.rig&&KG170.URL[c]&&on170()){const r=P.rig,E=KG170.C[c];r.kgc=c;
+ if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();wait170(r);}
  load170(c,()=>{unwait170(r);if(P&&P.rig===r&&P.cls===c)att170(r,c);});}}catch(e){console.warn('sovalye170',e);}return out;};}
 {const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
 {const _r=renderer.render;renderer.render=function(sc,cam){
  // Composer bloom/CAS quads and the separate ship scene do not draw this rig.
  // Keep alternate cameras that explicitly draw the game scene (showroom, capture).
  if(sc!==scene)return _r.apply(this,arguments);
- try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>6000||!E||E.st===3)unwait170(r);else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
+ try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>14000||!E||E.st===3){
+   unwait170(r);
+   if(MODE==='play'&&!r.kgWaitNote){r.kgWaitNote=true;msg(LANG12==='en'?'The character model is not ready; using the temporary appearance.':'Karakter modeli hazır değil; geçici görünüm kullanılıyor.');}
+  }else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
  /* tutuş (dirsek/el grubunu GLB kemiğine taşıma) yalnız çizim süresince: kalıcı kalınca bir sonraki karede IK (grip15 ağır silah, ik10) GLB'nin kol boyuyla
     çözüyordu; vuruşta kol donup kalabiliyordu (ölçüm: kol −0.16'da sabit, dirsek −2.21 bükük; prosedürelde −1.85 → +0.83 savrulur). Çizimden sonra asıl konum */
  try{return _r.apply(this,arguments);}finally{const K=P&&P.rig&&P.rig.kg170;if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}};}
-/* açılışta kayıtlı (yoksa varsayılan) sınıfın GLB'si erkenden insin: yaratma ekranı ve ilk giriş beklemesin */
-addEventListener('load',()=>{try{if(on170()){const c=(typeof P!=='undefined'&&P&&KG170.URL[P.cls])?P.cls:'sovalye';load170(c);}}catch(e){}});
+/* No default class GLB on the title or class picker: requested only by gameplay,
+   the cinematic or the dedicated workshop. */
+/* A managed hero never attaches the unrelated legacy KayKit player model as
+   an intermediate stage. A failed GLB still has the original procedural rig. */
+{const _gm=gmPlayer;gmPlayer=function(){const r=P?.rig;if(r&&(r.kgc||r.kg170))return;return _gm.apply(this,arguments);};}

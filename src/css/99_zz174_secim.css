@@ -1,4 +1,4 @@
-/* 2D animated folio. The 3D preview remains visible until its replacement really loads. */
+/* 2D animated folio: neutral matte while a portrait loads; no underlying 3D preview. */
 .classArt174{display:none}
 body.creator-art174 #wrap{visibility:hidden}
 html body #createO.art174-on{isolation:isolate}

@@ -2,29 +2,44 @@
    (2) kasaba NPC'leri katı hücreye (bina/duvar) giremez: kayar, sıkışırsa evine döner; (3) kasabadaki katı dekor (fıçı, sandık, araba, heykel…)
    kurulumda bir kez taranıp çarpışma dairesi olur. Kare başına tahsis yok; yalnız oyuncuya yakın NPC'lere bakılır. */
 const NC149={r:.26,pr:.32,box:new THREE.Box3(),v:new THREE.Vector3()};
-function ncList149(f){try{for(const o of HK29.list)if(o.root&&o.root.visible&&!o.hid)f(o);}catch(e){}try{for(const o of TL10.act)if(o.rig&&o.root&&o.root.visible)f(o);}catch(e){}}
+function ncList149(f){
+ const active=o=>o.root&&o.root.parent===Z.group&&o.root.visible&&!o.hid;
+ try{for(const o of HK29.list)if(active(o))f(o,true);}catch(e){}
+ try{for(const o of TL10.act)if(o.rig&&active(o))f(o,true);}catch(e){}
+ // Kuyu muhafızları kendi devriyesini yönetir; yalnız oyuncu ayırmasına katılır.
+ try{for(const o of SEH145.guards)if(active(o))f(o,false);}catch(e){}
+}
 XTICK.push(dt=>{if(!Z||Z.kind!=='town'||!P||P.dead)return;const r=NC149.r,k=Math.min(1,dt*14);
- ncList149(o=>{
+ ncList149((o,wall)=>{
   /* NPC duvar koruması */
-  if(o.cx149==null){o.cx149=o.x;o.cz149=o.z;}
-  if(blocked(o.x,o.z,r)){if(!blocked(o.x,o.cz149,r))o.z=o.cz149;else if(!blocked(o.cx149,o.z,r))o.x=o.cx149;else{o.x=o.cx149;o.z=o.cz149;}
-   o.st149=(o.st149||0)+dt;if(o.st149>2&&o.hx!=null&&!blocked(o.hx,o.hz,r)){o.x=o.hx;o.z=o.hz;o.st149=0;}
-   o.root.position.x=o.x;o.root.position.z=o.z;}else o.st149=0;
-  o.cx149=o.x;o.cz149=o.z;
+  if(wall){
+   if(o.cx149==null){o.cx149=o.x;o.cz149=o.z;}
+   if(blocked(o.x,o.z,r)){if(!blocked(o.x,o.cz149,r))o.z=o.cz149;else if(!blocked(o.cx149,o.z,r))o.x=o.cx149;else{o.x=o.cx149;o.z=o.cz149;}
+    o.st149=(o.st149||0)+dt;if(o.st149>2&&o.hx!=null&&!blocked(o.hx,o.hz,r)){o.x=o.hx;o.z=o.hz;o.st149=0;}
+    o.root.position.x=o.x;o.root.position.z=o.z;}else o.st149=0;
+   o.cx149=o.x;o.cz149=o.z;
+  }
   /* oyuncu–NPC ayırma (yalnız oyuncu itilir; NPC rotası bozulmaz) */
   const dx=P.x-o.x,dz=P.z-o.z;if(Math.abs(dx)>1.2||Math.abs(dz)>1.2)return;const d=Math.hypot(dx,dz),mn=r+NC149.pr;if(d>=mn||d<.001)return;
   const ov=(mn-d)*k;moveEnt(P,dx/d*ov,dz/d*ov,NC149.pr);});});
 /* kasaba katı dekoru: kurulumda bir kez (zone değişince), Z.group'un doğrudan çocukları içinden boyu ≥ .6 m, taban yarıçapı .2–1.1 m olanlar */
 function propCol149(z){if(!z||z.kind!=='town'||z.pc149||!z.group||!z.grid)return;z.pc149=1;colZ10(z);const B=NC149.box,c=NC149.v;let n=0;
- for(const g of z.group.children){if(n>=160)break;if(!g.visible||g.isLight||g.userData.noCol149)continue;let m=0;g.traverse(o=>{if(o.isMesh)m++;});if(!m||m>60)continue;
+ // Aktörlerin o andaki konumunu kalıcı dekor dairesi sanma.
+ const moving=new Set();
+ const mark=list=>{for(const o of list||[])if(o.root)moving.add(o.root);};
+ if(typeof HK29!=='undefined')mark(HK29.list);
+ if(typeof TL10!=='undefined')mark(TL10.act);
+ if(typeof SEH145!=='undefined')mark(SEH145.guards);
+ for(const g of z.group.children){if(n>=160)break;if(!g.visible||g.isLight||g.userData.noCol149||moving.has(g))continue;let m=0;g.traverse(o=>{if(o.isMesh)m++;});if(!m||m>60)continue;
   B.setFromObject(g);if(B.isEmpty())continue;const h=B.max.y-B.min.y,rx=(B.max.x-B.min.x)/2,rz=(B.max.z-B.min.z)/2,rr=Math.max(rx,rz);
   if(h<.6||B.min.y>.4||rr<.2||rr>1.1||Math.min(rx,rz)<rr*.35)continue;B.getCenter(c);
   if(Math.hypot(c.x-P.x,c.z-P.z)<1.2)continue;if(!colOk10(z,c.x,c.z,rr*.8))continue;
-  const cc={x:c.x,z:c.z,r:rr*.8};z.col10.push(cc);const x0=Math.floor(c.x-cc.r),x1=Math.floor(c.x+cc.r),y0=Math.floor(c.z-cc.r),y1=Math.floor(c.z+cc.r);
+  const cc={x:c.x,z:c.z,r:rr*.8,owner149:g};z.col10.push(cc);const x0=Math.floor(c.x-cc.r),x1=Math.floor(c.x+cc.r),y0=Math.floor(c.z-cc.r),y1=Math.floor(c.z+cc.r);
   for(let gy=y0;gy<=y1;gy++)for(let gx=x0;gx<=x1;gx++){const kk=gy*4096+gx;let L=z.colG10.get(kk);if(!L)z.colG10.set(kk,L=[]);L.push(cc);}n++;}}
+function liveCol149(z,c){const g=c.owner149;return !c.off&&(!g||(g.parent===z.group&&g.visible));}
 /* 95_col10 kasabayı atlıyor: kasabada oyuncu için daire itmesini aç (NPC'ler kendi rotalarında) */
 XTICK.push(()=>{if(!Z||Z.kind!=='town'||!P||P.dead)return;if(!Z.pc149){try{propCol149(Z);}catch(e){Z.pc149=1;}}
- if(!Z.colG10)return;const gx=Math.floor(P.x),gy=Math.floor(P.z);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const L=Z.colG10.get((gy+j)*4096+gx+i);if(!L)continue;for(const c of L)if(!c.off)pushOut10(P,NC149.pr,c.x,c.z,c.r,c);}});
+ if(!Z.colG10)return;const gx=Math.floor(P.x),gy=Math.floor(P.z);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const L=Z.colG10.get((gy+j)*4096+gx+i);if(!L)continue;for(const c of L)if(liveCol149(Z,c))pushOut10(P,NC149.pr,c.x,c.z,c.r,c);}});
 /* Emre 2026-12-10: kasaba NPC'leri %6 büyük (hayvanlar hariç), bir kez */
 XTICK.push(()=>{if(!Z||Z.kind!=='town')return;const up=g=>{if(g&&!g.userData.s149){g.userData.s149=1;g.scale.multiplyScalar(1.06);}};
  try{for(const o of HK29.list)if(o.root)up(o.root);}catch(e){}

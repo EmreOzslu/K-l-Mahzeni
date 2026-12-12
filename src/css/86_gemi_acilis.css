@@ -1,6 +1,6 @@
 /* Opening card, captions and edge treatments; 3D uses the main canvas. */
 body.shipTake176 #wrap{visibility:visible!important}
-body.shipTake176 :is(#vig,#lowhp,#critfx,#labels,#lvlfx,#mythfx,#cmbfx,#touch,#joy,#hud,#overlay,#cine,#banner,#lang12,#alfa,.fr5ver){visibility:hidden!important}
+body.shipTake176 :is(#vig,#lowhp,#critfx,#labels,#lvlfx,#mythfx,#cmbfx,#touch,#joy,#hud,#overlay,#cine,#banner,#lang12,#alfa,#kmver,#drwb10,#lootlog,.fr5ver){visibility:hidden!important}
 #shipIntro176{--amber:#d2b88c;--navy:#0c1417;position:fixed;inset:0;z-index:100;background:transparent;color:#e6e0d2;isolation:isolate;overflow:hidden;font-family:Inter,system-ui,sans-serif}
 .shipFrame176,.shipAdvice176,.shipTitle176{position:absolute;inset:0;pointer-events:none}
 .shipFrame176{box-shadow:inset 0 0 min(18vw,150px) #090b0ccc;background:linear-gradient(#090b0c88,transparent 25%,transparent 66%,#090b0ccc)}
@@ -17,7 +17,7 @@ body.shipTake176 :is(#vig,#lowhp,#critfx,#labels,#lvlfx,#mythfx,#cmbfx,#touch,#j
 .shipLine176{width:100%;height:2px;background:#92b5be45;transform-origin:left;margin-top:21px}
 .shipLine176::after{content:"";display:block;width:100%;height:100%;transform-origin:left;background:var(--amber);animation:shipProg176 8s linear forwards}
 #shipIntro176.scene176 .shipAdvice176{opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
-.shipTitle176{inset:15% 5% auto;text-align:center;font:500 clamp(1.15rem,3vw,2.1rem) KMCinzel,Cinzel,Georgia,serif;letter-spacing:.25em;color:#ecd7af;text-shadow:0 2px 4px #060b0d,0 4px 24px #000}
+.shipTitle176{inset:max(7.4%,calc(env(safe-area-inset-top) + 56px)) 5% auto;text-align:center;font:500 clamp(1.15rem,3vw,2.1rem) KMCinzel,Cinzel,Georgia,serif;letter-spacing:.25em;color:#ecd7af;text-shadow:0 2px 4px #060b0d,0 4px 24px #000}
 .shipCaption176{position:absolute;left:50%;bottom:max(5.5%,calc(env(safe-area-inset-bottom) + 15px));transform:translateX(-50%);max-width:670px;width:calc(100% - 30px);box-sizing:border-box;background:linear-gradient(100deg,#090f13ed,#101b20dd);padding:.64rem .85rem .77rem;border-left:2px solid var(--amber);box-shadow:0 4px 16px #0006}
 .shipCaption176[hidden]{display:none}
 .shipCaption176 b{font-size:.74rem;letter-spacing:.16em;color:var(--amber)}
@@ -30,3 +30,6 @@ body.shipTake176 :is(#vig,#lowhp,#critfx,#labels,#lvlfx,#mythfx,#cmbfx,#touch,#j
 @keyframes shipProg176{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){.shipAdvice176,.shipAdvice176>div,.shipLine176::after{animation:none;transition:none}}
 @media (max-height:420px) and (orientation:landscape){.shipAdvice176 h2{margin:.28em 0 .44em}.shipTips176>span{padding:8px 5px}.shipCaption176{bottom:8px}}
+
+/* Metin normal cümle olarak kalır; dünya HUD'u sahne boyunca gizlidir. */
+html body.shipTake176 #shipIntro176 .shipCaption176 p{font:500 clamp(.92rem,2.35vw,1.08rem)/1.45 Inter,system-ui,sans-serif!important;letter-spacing:normal;text-transform:none;text-shadow:none}

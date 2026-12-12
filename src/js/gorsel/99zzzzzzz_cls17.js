@@ -158,7 +158,7 @@ XTICK.push(()=>{if(!CLS17.on||typeof P==='undefined'||!P||!P.rig||!P.act||CH17.f
 
 /* ================= Y6 · Sınıf ses imzaları (SX2 sentezi; dosya yok, ilk çalışta üretilip önbelleğe alınır) =================
    _atk: her saldırı/beceri başında, mevcut sesin üstüne ince katman · _fin: zincirin bitirici vuruşu · soul: ruh kahramana ulaşınca
-   Karakter yaratmada sınıf kartı seçilince o sınıfın imzası çalar. Ses kapalıysa (SET.sound) SX2 hiçbir şey yapmaz. */
+   Yalnız oyun içi. Ses kapalıysa (SET.sound) SX2 hiçbir şey yapmaz. */
 Object.assign(SX2.P,{
  rahip_atk:[{w:2,f:190,r:-1.1,vd:.035,vs:7,a:.03,s:.05,d:.3,v:.13},{w:3,a:.05,s:.05,d:.26,v:.12,lp:.96},{w:2,f:523,a:.02,s:.04,d:.38,v:.04},{w:2,f:554,a:.02,s:.04,d:.38,v:.04}],
  rahip_fin:[{w:2,f:72,r:-.5,a:.002,s:.1,d:.7,v:.42},{w:0,duty:.2,f:55,a:.002,s:.05,d:.5,v:.1,lp:.8},{w:3,a:.002,s:.03,d:.4,v:.16,lp:.95},{w:2,f:880,vd:.006,vs:5,a:.08,s:.1,d:.7,v:.04,del:.05},{w:2,f:932,vd:.006,vs:5.5,a:.08,s:.1,d:.7,v:.035,del:.05}],
@@ -175,8 +175,6 @@ Object.assign(SX2.P,{
  bekci_atk:[{w:3,a:.001,s:.01,d:.04,v:.12,lp:.3},{w:3,a:.001,s:.01,d:.04,v:.1,lp:.3,del:.05},{w:3,a:.001,s:.01,d:.05,v:.09,lp:.3,del:.1},{w:0,duty:.3,f:300,r:-2,a:.001,s:.01,d:.1,v:.05,lp:.6}],
  dansci_atk:[{w:2,f:2093,vd:.01,vs:12,a:.002,s:.02,d:.35,v:.05},{w:3,a:.001,s:.005,d:.05,v:.06,lp:.7}]});
 function snd17(k,v){try{if(SX2.P[k])SX2.play(k,v);}catch(e){}}
-/* karakter yaratma: sınıf kartı seçilince imza */
-document.addEventListener('click',ev=>{try{const b=ev.target&&ev.target.closest&&ev.target.closest('#clsCards [data-cls]');if(!b)return;const c=b.dataset.cls;snd17(c+(SX2.P[c+'_fin']?'_fin':'_atk'),.7);}catch(e){}});
 /* ısıtma: ilk çalışta üretim (≤55 ms) savaşta takılma yapmasın; zindan dışındayken 0,7 sn'de bir tek ses önceden üretilir */
 XTICK.push(dt=>{if(!AU.ctx||!P||CLS17.warm===P.cls)return;CLS17.wt=(CLS17.wt||0)-dt;if(CLS17.wt>0)return;CLS17.wt=.7;
  if(typeof inDungeon==='function'&&inDungeon())return;

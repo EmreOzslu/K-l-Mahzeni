@@ -28,7 +28,9 @@
    if(!id||!Object.hasOwn(palette,id)){visible174(false);folio.replaceChildren();return;}
    const existing=store.get(id);
    if(existing){show174(id,existing);return;}
-   visible174(false);
+   // Clear the old portrait immediately; pending or failed loads use the same matte.
+   visible174(true);
+   folio.style.setProperty('--art-ink',palette[id]);folio.replaceChildren();
    const im=new Image();
    im.alt='';im.decoding='async';
    im.onload=()=>{if(!im.naturalWidth)return;store.set(id,im);show174(id,im);};
@@ -36,7 +38,7 @@
   }
   new MutationObserver(sync174).observe(root,{attributes:true,attributeFilter:['class']});
   new MutationObserver(sync174).observe(cards,{childList:true});
-  /* No WebGL frame is needed behind an opaque loaded folio. Restore on exit or load failure. */
+  /* No WebGL frame behind the folio. A failed portrait load is not a 3D fallback. */
   if(typeof render==='function'){
    const draw=render;
    render=function(){

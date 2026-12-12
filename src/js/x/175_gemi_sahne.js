@@ -32,7 +32,8 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  const hwood=lit(0xb99575,{shininess:23}),plank=lit(0xb2a397,{shininess:24,specular:C(0x63717a)});
  const keel=lit(0x594939),trim=lit(0x736652,{shininess:27}),iron=lit(0x3a454d,{shininess:64,specular:C(0x8b9b9c)});
- const hemp=lit(0x9d8359,{shininess:2}),bronze=lit(0xb69a62,{shininess:42}),linen=lit(0x938773,{shininess:3,side:T.DoubleSide});
+ const rib=lit(0x312a20,{shininess:8}),oiled=lit(0x3f322a,{shininess:27}),tile=lit(0x242b2e,{shininess:17});
+ const hemp=lit(0x7c6241,{shininess:2}),bronze=lit(0xb69a62,{shininess:42}),linen=lit(0x938773,{shininess:3,side:T.DoubleSide});
  const quilt=lit(0x755758,{shininess:6,side:T.DoubleSide}),stone=lit(0x686c68,{shininess:4}),lampCore=basic(0xffc27f,{toneMapped:false});
  texture(hwood,'assets/tex/medieval_wood_diff.webp');texture(plank,'assets/tex/old_planks_02_diff.webp');
  texture(hwood,'assets/tex/medieval_wood_nor.webp',1,true);texture(plank,'assets/tex/old_planks_02_nor.webp',1,true);
@@ -95,10 +96,34 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  /* Ambar: dalga ile birlikte kayan kavisli omurga, döşeme, kirişler ve yük. */
  const floor=[],cargo=[],holdSide=[];
- for(let ix=-7;ix<=7;ix++)for(let iz=0;iz<4;iz++){
-  const a=(iz-.5)*2.50+(Math.abs(ix)%2)*.43-3.1;
-  floor.push([ix*.42,-.06,a,.413,.12,2.485,0,0,0,stain()]);
+ const roomWidth=3.16,stern=-6.32,aft=4.04;
+ for(let ix=-7;ix<=7;ix++){
+  const cuts=[stern,-4.24,-1.80,.62,2.65,aft];
+  for(let iz=1;iz<cuts.length-1;iz++)cuts[iz]+=(Math.abs(ix)%2)*.47;
+  for(let iz=0;iz<cuts.length-1;iz++){
+   const lo=cuts[iz],hi=cuts[iz+1];floor.push([ix*.42,-.063,(lo+hi)*.5,.413,.12,hi-lo-.018,0,0,0,stain()]);
+  }
  }
+ // The overhead camera sees a real envelope and lower planking, not a room on an infinite black plane.
+ const outline=new T.Shape(),shapePoints=[];
+ for(const n of [-1,1])for(let i=0;i<17;i++){
+  const z=n*(i/16*14.60-7.30),w=(.13+3.39*Math.pow(Math.max(0,1-(z/7.43)**4),.46));
+  shapePoints.push([n*w,z]);
+ }
+ shapePoints.forEach(([x,z],i)=>i?outline.lineTo(x,-z):outline.moveTo(x,-z));outline.closePath();
+ const bilge=G(new T.ExtrudeGeometry(outline,{depth:.33,bevelEnabled:false}));
+ bilge.rotateX(-Math.PI/2);
+ mesh(hold,bilge,rib,0,-.50,-.68);
+ const bulk=[],stringers=[];
+ for(let j=0;j<13;j++){
+  const y=.09+j*.163;
+  bulk.push([0,y,stern-.07,6.35,.157,.19,0,0,0,stain()]);
+  if(j<4)bulk.push([0,y,aft+.06,6.34,.157,.18,0,0,0,stain()]);
+ }
+ for(const n of [-1,1])for(const z of [-5.40,-3.7,-1.5,.71,2.9]){
+  stringers.push([n*roomWidth,.032,z,.18,.13,2.1,0,0,0],[n*3.41,-.08,z,.095,.22,2.1,0,0,0]);
+ }
+ inst(hold,box,hwood,bulk);inst(hold,box,oiled,stringers);
  for(const n of [-1,1]){
   const side=group(hold),slats=[],joints=[];
   holdSide.push(side);
@@ -107,19 +132,16 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    slats.push([x,y,-1.12,.16,.208,10.3,0,0,-n*.24,stain()]);
   }
   for(const z of [-5.7,-4.35,-2.68,-.78,1.26,3.1]){
-   pipe(side,[[n*2.00,-.05,z],[n*2.39,.39,z],[n*2.74,1.31,z],[n*2.91,2.36,z],[n*2.62,2.65,z]],.106,trim,10,6);
+   pipe(side,[[n*2.00,-.05,z],[n*2.39,.39,z],[n*2.74,1.31,z],[n*2.91,2.36,z],[n*2.62,2.65,z]],.112,rib,10,6);
    joints.push([n*2.59,2.57,z,.45,.22,.21,0,0,n*.37]);
   }
-  inst(side,box,hwood,slats);inst(side,box,trim,joints);
+  inst(side,box,hwood,slats);inst(side,box,oiled,joints);
  }
  // Tavan çizilmez: oyundaki kesit kamera açısı için kiriş ve döşeme göz hizasını kapatmaz.
  for(const [x,y,z,a] of [[-2.10,0,2.63,.81],[-2.59,0,.18,.91],[-2.28,0,-1.8,.84],[2.65,0,-.35,.95],[2.54,.95,-.32,.64],[-2,0,-5,.82],[2.1,0,-5.2,.85]])panel(cargo,x,y,z,a,a*.94,a*.83);
  inst(hold,box,hwood,floor);inst(hold,box,hwood,cargo);
- const holdBackdrop=basic(0xffffff,{fog:false,toneMapped:false});
- texture(holdBackdrop,'assets/intro/ship2-hold.webp');
- mesh(hold,plate,holdBackdrop,0,1.25,-6.45,3.15,1.62,1);
  const ladder=group(hold,1.14,0,-4.74);ladder.rotation.x=-.19;
- for(const n of [-1,1])bx(ladder,trim,n*.41,1.46,0,.115,3.10,.152);
+ for(const n of [-1,1])bx(ladder,oiled,n*.41,1.46,0,.115,3.10,.152);
  for(let i=0;i<10;i++)bx(ladder,hwood,0,.19+i*.275,.012,.90,.091,.145);
  const bunk=group(hold,-.76,0,1.05);
  bx(bunk,trim,0,.15,0,.85,.23,2.04);bx(bunk,quilt,0,.267,0,.82,.10,1.94);
@@ -138,7 +160,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  for(const side of [-1,1]){
   const v=[],uv=[],ix=[],K=40;
   for(let i=0;i<=K;i++){
-   const z=(i/K-.5)*16.32,w=breadth(z),sheer=.19*Math.pow(Math.abs(z/8.16),4);
+   const z=(i/K-.5)*16.64,w=.006+breadth(z)*Math.max(0,1-Math.pow(Math.abs(z)/8.32,19)),sheer=.19*Math.pow(Math.abs(z/8.16),4);
    for(let j=0;j<hullBand.length;j++){
     const [y,k]=hullBand[j];v.push(side*w*k,y+sheer,z);uv.push(i/K*5,j*.21);
    }
@@ -150,8 +172,9 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   const g=G(new T.BufferGeometry());g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();
   mesh(ship,g,hwood);
   for(const [y,r,k] of [[.50,.092,.985],[.12,.054,1.006],[-.32,.049,.958]]){
-   const pts=Array.from({length:15},(_,i)=>{const z=i*16.3/14-8.15;return [side*breadth(z)*k,y+.19*Math.pow(Math.abs(z/8.16),4),z];});
-   pipe(ship,pts,r,y>.2?trim:keel,34,6);
+   const pts=Array.from({length:23},(_,i)=>{const z=i*16.64/22-8.32,w=breadth(z)*Math.max(0,1-Math.pow(Math.abs(z)/8.32,18));
+    return [side*w*k,y+.19*Math.pow(Math.abs(z/8.16),4),z];});
+   pipe(ship,pts,r,y>.2?oiled:rib,42,6);
   }
  }
  const deck=[],balusters=[],nails=[],dCargo=[];
@@ -167,8 +190,8 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  inst(ship,box,plank,deck);inst(ship,box,trim,balusters);inst(ship,round,iron,nails);
  const mizzen=group(ship,0,0,3.6),mast=group(ship,0,0,.44);
- mesh(mast,taper,trim,0,2.67,0,.156,5.74,.155);tube(mast,iron,0,.29,0,.186,.30);
- bx(mast,trim,0,4.70,0,4.46,.124,.125);tube(mast,iron,0,4.8,0,.197,.105);
+ mesh(mast,taper,oiled,0,2.67,0,.156,5.74,.155);tube(mast,iron,0,.29,0,.186,.30);
+ bx(mast,oiled,0,4.70,0,4.46,.124,.125);tube(mast,iron,0,4.8,0,.197,.105);
  const sail=sheet(mast,linen,0,3.29,-.06,4.12,2.91,.51,true);
  mesh(mizzen,taper,trim,0,1.49,0,.103,3.21,.103);bx(mizzen,trim,0,2.55,0,2.31,.094,.086);
  const aftSail=sheet(mizzen,linen,0,1.94,-.01,2.11,1.21,.21);
@@ -178,30 +201,55 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   pipe(ship,[[0,5.42,.46],[n*.67,1.84,-4.66],[n*.47,.64,-7.66]],.015,hemp,10);
   for(let i=0;i<2;i++)pipe(ship,Array.from({length:23},(_,j)=>{const v=j/22*6.25,rr=.24-j*.002;return [n*1.39+rr*Math.cos(v),.026+i*.017,1.17+rr*Math.sin(v)];}),.013,hemp,23);
  }
- bx(ship,trim,0,.10,-6.31,1.5,.19,.94);
- for(const side of [-1,1])bx(ship,trim,side*.62,.24,-6.31,.095,.38,.98,0);
+ // The stem closes both rails. The low forecastle hatch has metal straps and pin handles.
+ pipe(ship,[[0,-.38,-8.08],[0,.47,-8.29],[0,.73,-8.35]],.105,oiled,8,6);
+ bx(ship,oiled,0,.095,-6.28,1.18,.16,.88);
+ for(const n of [-1,1]){bx(ship,iron,n*.44,.187,-6.28,.093,.022,.91);bx(ship,bronze,n*.19,.190,-6.28,.07,.03,.13);}
+ for(const n of [-1,1]){
+  for(const z of [-7.27,-6.53])if(breadth(z)>1.0){
+   bx(ship,oiled,n*.54,.13,z,.36,.16,.30);
+   mesh(ship,round,iron,n*.54,.32,z,.055,.36,.055);
+  }
+ }
  const deckLamp=lantern(ship,-1.64,.59,-3.94,.88);
  lantern(ship,1.12,.54,-5.83,.76);lantern(ship,-1.90,.73,1.95,.82);
  for(const [x,z,a] of [[1.59,1.96,.64],[1.71,2.72,.58],[-1.53,3.33,.62]])panel(dCargo,x,0,z,a,a*.78,a*.98);
  inst(ship,box,hwood,dCargo);
  barrel(ship,-1.81,0,.4,1);barrel(ship,1.83,0,-.41,.92);barrel(ship,-1.62,0,3.5,1.24);
  /* Yakın liman, uzak kasaba mat resmin önünde gerçek 3D iskele. */
- const quay=[],hposts=[],bollards=[],market=[],dockBases=[],dockLights=[];
+ const quay=[],hposts=[],bollards=[],market=[],dockBases=[],dockLights=[],pavers=[];
  for(let i=0;i<42;i++){
   const x=(i-20.5)*.77;
   quay.push([x,-.24,1.7,.754,.17,5.52,0,0,0,stain()]);
   if(i%3===0){hposts.push([x,-.61,4.5,.19,1.45,.21]);
    bollards.push([x,.10,4.38,.13,.56,.11],[x,.33,4.38,.16,.07,.14]);}
   if(i%6===0){dockBases.push([x,.49,3.90,.084,.67,.084]);dockLights.push([x,.88,3.90,.084,.12,.084]);}
-  if(i%5===0)panel(market,x,-.16,-.17,.64+rand()*.2,.63,.62);
+  if(i%5===0){const w=.52+rand()*.40,z=-.42+rand()*.94;
+   panel(market,x+.22*rand(),-.16,z,w,w*(.72+rand()*.29),w*.79);
+   if(i%10===0)panel(market,x-.31,-.16,z-.60,w*.79,w*.61,w*.65);
+  }
  }
- bx(dock,stone,0,-.73,-2.25,31,1.07,3.64);bx(dock,stone,0,-.17,-2.0,31,.30,.62);
+ bx(dock,rib,0,-.73,-2.25,31,1.07,3.64);
+ for(let x=0;x<38;x++)for(let j=0;j<5;j++){
+  const u=(x-18.5)*.82+(j%2)*.23,lum=.83+rand()*.15;
+  pavers.push([u,-.154+rand()*.018,-.42-j*.73,.797,.134,.705,0,0,0,new T.Color(lum,lum,lum).getHex()]);
+ }
+ inst(dock,box,stone,pavers);
  const tower=group(dock,-6.42,-.82,-1.92);tower.name='kmLighthouse175';
  mesh(tower,taper,stone,0,2.16,0,1.1,4.38,1.1);
  tube(tower,keel,0,4.21,0,1.29,.24,1.29);
  for(const n of [-1,1])for(const m of [-1,1])bx(tower,iron,n*.53,4.74,m*.54,.13,1.18,.13);
  const beacon=tube(tower,lampCore,0,4.77,0,.42,.57,.42);
- mesh(tower,G(new T.ConeGeometry(1.24,1.13,8)),trim,0,5.71,0);
+ tube(tower,iron,0,5.28,0,1.03,.14,1.03);
+ const roof=G(new T.ConeGeometry(1.13,.93,8));
+ mesh(tower,roof,tile,0,5.78,0);
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI*.25;
+  pipe(tower,[[Math.cos(a)*1.10,5.33,Math.sin(a)*1.10],[Math.cos(a)*.49,5.83,Math.sin(a)*.49],[0,6.27,0]],.017,iron,5,4);
+ }
+ tube(tower,iron,0,6.32,0,.048,.24);
+ mesh(tower,ball,bronze,0,6.49,0,.092,.09,.092);
+ for(const y of [1.26,2.31,3.32])bx(tower,iron,0,y,1.025,.14,.43,.03);
  if(aura){const signal=new T.Sprite(aura);beacon.add(signal);signal.scale.set(8.3,6.6,1);}
  inst(dock,box,trim,dockBases);inst(dock,round,lampCore,dockLights);
  inst(dock,box,plank,quay);inst(dock,box,trim,hposts);inst(dock,round,iron,bollards);inst(dock,box,hwood,market);
@@ -225,35 +273,42 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   }
  }
  const exterior=new T.Group();world.add(exterior);
- const clockUniform={value:0},whiteFoam={value:new T.Vector3(.32,.49,.48)};
- const ocean=M(new T.ShaderMaterial({uniforms:{t:clockUniform,foamInk:whiteFoam},vertexShader:`
+ const clockUniform={value:0},seaMood={value:1};
+ const ocean=M(new T.ShaderMaterial({uniforms:{t:clockUniform,mood:seaMood},vertexShader:`
  uniform float t;varying vec2 P;varying float D;
  void main(){
   P=position.xz;
-  float a=sin(P.y*.79+P.x*.31+t*1.05),b=sin(P.y*1.36-P.x*.59+t*.77);
-  vec3 k=position;k.y+=a*.092+b*.052+sin(P.x*1.77+P.y*.31-t*.57)*.052;
+  float a=sin(P.y*.86+P.x*.31+t*1.12),b=sin(P.y*1.17-P.x*.55+t*.63);
+  vec3 k=position;k.y+=a*.095+b*.045;
   vec4 q=modelViewMatrix*vec4(k,1.0); D=length(q.xyz);gl_Position=projectionMatrix*q;
  }`,
  fragmentShader:`
- uniform float t;uniform vec3 foamInk; varying vec2 P;varying float D;
+ uniform float t;uniform float mood;varying vec2 P;varying float D;
  void main(){
-  vec2 q=P;float a=sin(q.y*.79+q.x*.31+t*1.05),b=sin(q.y*1.36-q.x*.59+t*.77);
-  float c=sin(q.y*6.98+q.x*2.48+t*.81+sin(q.x*.65+q.y*.49)*1.36);
-  float d=sin(q.x*4.42-q.y*5.05-t*.72+sin(q.y*1.91)*1.45);
-  float e=sin(q.y*15.18+q.x*7.2+t*1.62);
-  float ripple=.46*a+.22*b+.14*c+.11*d+.049*e;
-  float horizon=smoothstep(6.,88.,D);
-  float spec=pow(max(.0,.49*a+.28*b+.13*c+.10*d),9.)*(.46+.54*exp(-abs(q.x+q.y*.21+8.)*.048));
-  float surf=smoothstep(.53,.75,ripple)*smoothstep(-.21,.4,d);
-  float width=1.92+max(q.y-5.,.0)*.16;
-  float wake=exp(-abs(abs(q.x)-width)*1.76)*smoothstep(3.5,7.6,q.y)*(1.-smoothstep(12.,27.,q.y));
-  float bow=exp(-abs(length(vec2(q.x*.92,(q.y+5.1)*.63))-2.53)*4.4)*smoothstep(-9.8,-6.2,q.y)*(1.-smoothstep(-3.8,-.4,q.y));
-  float crest=(wake*.66+bow*.36)*smoothstep(-.29,.77,.4*c+.39*d+.21*e)*(.75+.25*a);
-  vec3 low=vec3(.063,.139,.17),high=vec3(.17,.276,.28);
-  vec3 ink=mix(low,high,.44+.41*ripple)+vec3(.29,.39,.41)*spec;
-  ink+=foamInk*(.37*surf+crest);
-  ink=mix(ink,vec3(.167,.248,.287),horizon*.85);
-  gl_FragColor=vec4(ink,1.);
+  vec2 q=P;
+  float skew=sin(q.x*.32-q.y*.19+t*.2);
+  float a=sin(q.y*1.05+q.x*.31+t*1.12+skew*.87);
+  float b=sin(q.y*1.88-q.x*.48+t*.64+sin(q.x*.29+q.y*.48)*.83);
+  float r=sin(q.y*8.31+q.x*.98+t*1.93+sin(q.x*.94-q.y*.23)*1.55);
+  float s=sin(q.y*14.90-q.x*2.51+t*1.52+skew*.99);
+  float distant=smoothstep(25.,81.,D);
+  float shade=.50+.22*a+.13*b+.055*r+.021*s;
+  vec3 ink=mix(vec3(.045,.092,.122),vec3(.14,.234,.249),shade);
+  // A low broad moving reflection, not point highlights arranged in a repeat grid.
+  float sheen=.057*(r*.5+.5)*(.41+.59*smoothstep(-.3,.83,a+b*.44))*(1.-distant);
+  float span=exp(-abs(q.x+q.y*.30+7.)*.15);
+  ink+=vec3(.39,.55,.57)*sheen*(.42+.58*span);
+  float bowZ=clamp(q.y/8.32,-1.,1.);
+  float flared=2.59*pow(max(.003,1.-pow(abs(bowZ),1.70)),.68);
+  float along=1.-smoothstep(6.7,8.4,abs(q.y));
+  float rim=exp(-abs(abs(q.x)-flared-.20-.090*r)*6.9)*along;
+  float fringe=exp(-abs(abs(q.x)-flared-.40-.13*r)*4.1)*along;
+  float wakeWidth=1.42+max(0.,q.y-5.1)*.16;
+  float wake=exp(-abs(abs(q.x)-wakeWidth+.12*r)*3.6)*smoothstep(3.9,8.9,q.y)*(1.-smoothstep(12.,21.,q.y));
+  float lace=smoothstep(-.57,.66,.69*r+.22*s+.27*b);
+  ink+=vec3(.27,.39,.39)*lace*(rim*.55+fringe*.18+wake*.26);
+  ink=mix(ink,vec3(.128,.180,.206),distant*.82);
+  gl_FragColor=vec4(mix(vec3(.048,.061,.071),ink,mood),1.);
  }`}));
  const oceanG=G(new T.PlaneGeometry(185,170,45,40).rotateX(-Math.PI/2).translate(0,0,-32));
  mesh(exterior,oceanG,ocean,0,-.91,0);
@@ -284,7 +339,6 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   exterior.userData.rain=rain;
  }
  /* Matlar yüklenene kadar da geometri ve gerçek ışıklarla okunur. */
- holdBackdrop.visible=false;
  const airDots=[];
  for(let i=0;i<70;i++)airDots.push((rand()-.5)*12,rand()*5,(rand()-.53)*19);
  const airG=G(new T.BufferGeometry());
@@ -327,12 +381,13 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   const q=shots[take]||shots.hold,tag=take+index;
   if(tag!==last){last=tag;start=time-elapsed;}
   const clock=Math.max(elapsed,time-start),t=reduce?0:time,slide=reduce?.50:ease(clock/q[8]),wind=Math.sin(t*1.36),tilt=Math.sin(t*.89);
-  hold.visible=inside;ship.visible=exterior.visible=!inside;dock.visible=port;
+  hold.visible=inside;ship.visible=!inside;dock.visible=port;
+  seaMood.value=inside?.50:1;
   if(exterior.userData.rain)exterior.userData.rain.visible=!inside;
-  holdBackdrop.visible=!!holdBackdrop.map;skyPlane.visible=!inside&&!!sky.map;
+  skyPlane.visible=!inside&&!!sky.map;
   const matte=take==='mooring'&&seawall.map?seawall:harbor;
   harborPlane.material=matte;harborPlane.visible=port&&!!matte.map;
-  matte.opacity=1;
+  matte.opacity=.76;
   dock.position.z=port?mix(-30,-12,clamp((Math.max(0,index-9)+slide)/4)):-30;
   if(port){const k=reduce?1:.89+.18*(Math.exp(-Math.pow((clock%6-1.2)*3.3,2))+Math.exp(-Math.pow((clock%6-2.75)*3.8,2)));beacon.scale.set(.42*k,.57*k,.42*k);}
   clockUniform.value=t;
@@ -343,9 +398,9 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   world.background.setHex(inside?0x19191c:0x324750);
   world.fog.color.setHex(inside?0x211d1b:0x607275);
   /* Fog ranges are reset after calculating the isometric distance. */
-  key.color.setHex(inside?0xfdd2a8:0xc9e1ec);key.intensity=inside?1.15:1.21;
+  key.color.setHex(inside?0xfdd2a8:0xc9e1ec);key.intensity=inside?.93:1.11;
   rim.intensity=inside?.58:1.05;
-  ambient.intensity=inside?.80:.91;
+  ambient.intensity=inside?.69:.80;
   lamp.intensity=(inside?2.25:1.05)*(1+.064*Math.sin(t*6.1)+.061*Math.sin(t*17.4));
   lamp.position.set(inside?-.98:-1.68,inside?1.60:.83,inside?.59:-4.0);
   fill.intensity=inside?(b==='call'?1.25:.74):.64;fill.position.set(1.8,2.30,inside?-2.14:-5.8);
