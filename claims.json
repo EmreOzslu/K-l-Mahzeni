@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-MIZRAK-NOBET-0808": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-mizrak-nobet-0808",
-      "branch": "dot/ultra-mizrak-nobet-0808",
-      "base": "0061fa8190e0316df03d347ce91c1e13eeb2cfab",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/ilk_nobet.py",
-        "assets/hero/ilknobet.glb"
-      ]
-    },
     "FAB-ARB-AGIR-0810": {
       "agent": "gpt-6.3-astra",
       "id": "fab-arb-agir-0810",
@@ -20,6 +8,18 @@
       "base": "538acc22a8201103097cf477d7caba9247823299",
       "paths": [
         "src/js/x/196_agir_arbalet.js"
+      ]
+    },
+    "FAB-CADI-COZGU-0816": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-cadi-cozgu-0816",
+      "branch": "dot/ultra-cadi-cozgu-0816",
+      "base": "3935bf6f1c6f69a0e4ef2ace34a963dae6f889a6",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/bulut_cozgusu.py",
+        "assets/hero/bulutcozgusu.glb"
       ]
     }
   }
