@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-MIZRAK-FALANKS-0824": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-mizrak-falanks-0824",
-      "branch": "dot/ultra-mizrak-falanks-0824",
-      "base": "ff3b684cb308cf5d3e9e7240ae3aa776d6c7c336",
-      "paths": [
-        "src/js/x/198_falanks_kargisi.js"
-      ]
-    },
     "FAB-BEKCI-ISCI-0826": {
       "agent": "gpt-6.3-astra",
       "id": "fab-bekci-isci-0826",
@@ -20,6 +11,15 @@
         "tools/tests/kiyamet.py",
         "tools/blender/isci_demiri.py",
         "assets/hero/iscidemiri.glb"
+      ]
+    },
+    "FAB-AYNA-HILAL-0828": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-ayna-hilal-0828",
+      "branch": "dot/ultra-ayna-hilal-0828",
+      "base": "c81b38d3af04bae277e55864280141e73672c1c6",
+      "paths": [
+        "src/js/x/199_hilal_bicaklari.js"
       ]
     }
   }
