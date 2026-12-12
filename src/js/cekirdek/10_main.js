@@ -204,11 +204,57 @@ $('#cGo').onclick=()=>{try{auInit();const n=$('#cName').value.trim();if(n.length
  try{if(typeof SHIP176!=='undefined'&&SHIP176.active)return;document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}}catch(e){__showErr('Başlat: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};
 $('#cName').addEventListener('input',()=>{if(P)P.name=$('#cName').value;});
 setInterval(save,15000);
-/* ses: sekmeden çıkınca kapanıp geri gelmeme düzeltmesi */
-function auWake(){if(!AU.ctx||(typeof landscapeBlock87==='function'&&landscapeBlock87()&&!NET.on))return;try{if(AU.ctx.state!=='running')AU.ctx.resume().then(()=>{try{if(BGMS&&AU.ctx.state==='running'&&typeof setBgmVol==='function')setBgmVol();}catch(e){}}).catch(()=>{});}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save();try{AU.ctx&&AU.ctx.suspend();}catch(e){}}else{auWake();setTimeout(auWake,300);}});
-addEventListener('pageshow',auWake);addEventListener('focus',auWake);addEventListener('pagehide',()=>save());
-['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,auWake,{capture:true,passive:true}));setInterval(()=>{if(!document.hidden)auWake();},2000);
+/* Web Audio yaşam döngüsü: sekme, Android kabuğu ve yatay ekran aynı
+   çıkışı kilitler. Dönüşte yeni müzik kaynağı veya ikinci bağlam yaratma. */
+const wake10={page:false,native:false,job:null,retry:0,attempts:0};
+function audible10(){
+ return !!SET.sound&&!document.hidden&&!wake10.page&&!wake10.native&&
+  (NET.on||!landscapeBlock87());
+}
+function auWake(gesture){
+ const c=AU.ctx,s=wake10;
+ if(!c||c.state==='closed'||!AU.gate)return;
+ const want=audible10(),run=c.state==='running',gain=AU.gate.gain;
+ const job=s.job,trusted=gesture===true;
+ // Sessize alma anında etkilidir; daha önce verilmiş resume sözü geç
+ // çözülse de gizli sayfada müzik veya efekt çıkamaz.
+ if(!want||!run){if(gain.value!==0)gain.value=0;}
+ if(!want||run||trusted){
+  clearTimeout(s.retry);s.retry=0;s.attempts=0;
+ }
+ if(job){
+  if(job.want===run)s.job=null; // statechange, promise'den önce gelebilir
+  else if(!(trusted&&want&&job.want&&(!job.trusted||performance.now()-job.at>450)))return;
+  // Otomatik resume, tarayıcı güvenilir bir hareket beklerken askıda
+  // kalabilir. İlk gerçek dokunuşta aynı bağlama yeniden izin iste.
+ }
+ if(want===run){
+  if(want&&gain.value!==1){
+   try{dmusSync();}catch(_){}
+   gain.value=1;
+  }
+  return;
+ }
+ if(want&&(s.retry||s.attempts>=2))return;
+ const token=s.job={want,trusted,at:performance.now()};
+ if(want)s.attempts++;
+ function settled(){
+  if(s.job!==token||AU.ctx!==c)return;
+  s.job=null;
+  // Önceki karar değil, o anki sekme/kabuk/ses durumu geçerlidir.
+  if(want!==audible10()||want===(c.state==='running')){auWake();return;}
+  if(want&&s.attempts<2)s.retry=setTimeout(()=>{s.retry=0;auWake();},280);
+ }
+ try{Promise.resolve(want?c.resume():c.suspend()).then(settled,settled);}
+ catch(_){settled();}
+}
+document.addEventListener('visibilitychange',()=>{auWake();if(document.hidden)save();});
+addEventListener('pagehide',()=>{wake10.page=true;auWake();save();});
+addEventListener('pageshow',()=>{wake10.page=false;auWake();});
+addEventListener('focus',()=>auWake());
+for(const name of ['pointerdown','touchend','keydown','click']){
+ addEventListener(name,e=>{if(e.isTrusted&&e.pointerType!=='touch'&&!e.repeat)auWake(true);},{capture:true,passive:true});
+}
 
 /* ---------- boot ---------- */
 try{

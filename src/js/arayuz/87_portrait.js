@@ -22,14 +22,14 @@ function syncLandscape87(){
  if(blocked){
   try{if(typeof relAll9==='function')relAll9('screen orientation');INP.keys={};INP.mv.x=INP.mv.z=0;INP.auto0=false;IN9.ptr.clear();}catch(_){}
   try{if(NET.on&&typeof CLK!=='undefined')CLK.kind=null;
-   if(!NET.on&&AU.ctx?.state==='running'){LAND87.audioHeld=true;AU.ctx.suspend().catch(()=>{});}
+   auWake();
   }catch(_){}
   document.activeElement?.blur?.();
   for(const el of document.body.children)if(el!==panel&&el.tagName!=='SCRIPT'){LAND87.previous.set(el,el.inert);el.inert=true;}
  }else{
   for(const [el,was] of LAND87.previous)if(el.isConnected)el.inert=!!was;
   LAND87.previous.clear();
-  if(LAND87.audioHeld){LAND87.audioHeld=false;try{if(!document.hidden)auWake();}catch(_){}}
+  auWake();
  }
 }
 function orientLandscape87(){syncLandscape87();if(!landscapeBlock87())reflowHud(90);}

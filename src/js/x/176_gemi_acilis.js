@@ -19,7 +19,7 @@ const SHIP_LINES176=[
 function lang176(tr,en){return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}
 function sound176(ctx,url){return fetch(url).then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer();}).then(b=>ctx.decodeAudioData(b)).catch(()=>null);}
 function prepare176(a){
- try{auInit();const ctx=AU.ctx;if(!ctx||!SET.sound)return;ctx.resume().catch(()=>{});
+ try{auInit();const ctx=AU.ctx;if(!ctx||!SET.sound)return;
   a.audio=ctx;a.master=ctx.createGain();a.master.gain.value=1;a.master.connect(AU.m||ctx.destination);
   a.rain=ctx.createGain();a.rain.gain.setValueAtTime(0,ctx.currentTime);a.rain.gain.linearRampToValueAtTime(.72,ctx.currentTime+1.2);a.rain.connect(a.master);
   a.meter=ctx.createAnalyser();a.meter.fftSize=256;a.samples=new Uint8Array(a.meter.fftSize);a.meter.connect(a.master);

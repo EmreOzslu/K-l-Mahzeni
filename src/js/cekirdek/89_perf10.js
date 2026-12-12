@@ -30,8 +30,8 @@ const EMB10={n:0,t:0};{const _ke=killEnemy;killEnemy=function(){const now=perfor
 const TH10={ref:0,acc:0,n:0,t:0,lv:0,last:performance.now()};
 {const _rn=render;render=function(){const now=performance.now(),ft=now-TH10.last;TH10.last=now;if(ft>0&&ft<200&&MODE==='play'&&!document.hidden&&now>(FGOV.grace||0)){TH10.acc+=ft;TH10.n++;TH10.t+=ft;if(TH10.t>30000){const avg=TH10.acc/TH10.n;if(!TH10.ref)TH10.ref=avg;else if(avg>TH10.ref*1.35&&TH10.lv<2){TH10.lv++;if(typeof PBUD!=='undefined')PBUD=Math.max(.4,PBUD*.75);if(LP&&LP.length>3)for(let i=3;i<LP.length;i++)LP[i].visible=false;}
   /* toparlanma: sekme dönüşü takılmaları ya da geçici ısınma kalıcı olmasın */else if(TH10.lv>0&&avg<TH10.ref*1.12){TH10.lv--;if(typeof PBUD!=='undefined')PBUD=Math.min(FGOV.lv>=2?.6:1,PBUD/.75);if(!TH10.lv&&LP)for(let i=3;i<LP.length;i++)LP[i].visible=true;}TH10.acc=0;TH10.n=0;TH10.t=0;}}return _rn.apply(this,arguments);};}
-/* --- arka planda tamamen dur (pil/ısı) --- */
-document.addEventListener('visibilitychange',()=>{try{TH10.acc=0;TH10.n=0;TH10.t=0;TH10.last=performance.now();if(document.hidden){if(AU.ctx&&AU.ctx.state==='running')AU.ctx.suspend().catch(()=>{});}else if(AU.ctx&&AU.ctx.state==='suspended'&&SET.sound)AU.ctx.resume().catch(()=>{});}catch(e){}});
+/* --- sekme değişimi termal ölçümü sıfırlar; sesin tek sahibi 10_main. --- */
+document.addEventListener('visibilitychange',()=>{TH10.acc=0;TH10.n=0;TH10.t=0;TH10.last=performance.now();});
 /* --- performans katmanı: F3 ya da Ayarlar → ortalama FPS, %1 düşük, kare ms, çizim çağrısı, üçgen --- */
 const PF10={on:false,ft:[],el:null,t:0};
 addEventListener('keydown',e=>{if(e.key==='F3'){e.preventDefault();PF10.on=!PF10.on;if(PF10.el)PF10.el.style.display=PF10.on?'block':'none';}});

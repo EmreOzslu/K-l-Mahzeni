@@ -268,7 +268,7 @@ function bindSet(B){B.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{c
  else if(k==='slots'){save();closePanel();MODE='title';$('#hud').classList.add('hide');showTitle();showSlots();return;}
  else if(k==='exp'){save();try{$('#saveTx').value=btoa(unescape(encodeURIComponent(localStorage.getItem(SAVEK)||'')));msg('Kod hazır, kopyala');}catch(e){msg('Dışa aktarılamadı');}return;}
  else if(k==='imp'){try{const s=decodeURIComponent(escape(atob($('#saveTx').value.trim())));JSON.parse(s);localStorage.setItem(SAVEK,s);location.reload();}catch(e){msg('Kod geçersiz');}return;}
- else if(k==='q')SET.q=v;else if(k==='pick')SET.pick=+v;else if(k==='sound'){SET.sound=!SET.sound;setBgmVol();}else if(k==='hideNormal')SET.hideNormal=!SET.hideNormal;
+ else if(k==='q')SET.q=v;else if(k==='pick')SET.pick=+v;else if(k==='sound'){SET.sound=!SET.sound;if(SET.sound)auInit();else auWake();if(!dmusWant())setBgmVol();}else if(k==='hideNormal')SET.hideNormal=!SET.hideNormal;
  else if(k==='reset'){if(!RESET2){RESET2=true;renderPanel();return;}try{localStorage.removeItem(SAVEK);}catch(e){}location.reload();return;}saveSet();renderPanel();});}
 
 /* ---------- NPCs ---------- */

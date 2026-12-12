@@ -10742,10 +10742,11 @@ function fbm(x,y,o,s){let t=0,a=.5,f=1;for(let i=0;i<o;i++){t+=vnoise(x*f,y*f,s+
 
 /* ---------- audio ---------- */
 const AU={ctx:null,last:{}};
-function auInit(){if(AU.ctx){if(AU.ctx.state==='suspended'){try{const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}return;}try{const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();AU.out=AU.ctx.createDynamicsCompressor();AU.out.connect(AU.ctx.destination);AU.m=AU.ctx.createGain();AU.m.gain.value=.34;AU.m.connect(AU.out);
+function auInit(){if(AU.ctx){auWake();return;}if(!audible10())return;try{const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();AU.out=AU.ctx.createDynamicsCompressor();AU.gate=AU.ctx.createGain();AU.gate.gain.value=0;AU.out.connect(AU.gate);AU.gate.connect(AU.ctx.destination);AU.m=AU.ctx.createGain();AU.m.gain.value=.34;AU.m.connect(AU.out);
  {const L=AU.ctx.sampleRate*2.2,ir=AU.ctx.createBuffer(2,L,AU.ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6);}AU.rv=AU.ctx.createConvolver();AU.rv.buffer=ir;AU.rvg=AU.ctx.createGain();AU.rvg.gain.value=.32;AU.rv.connect(AU.rvg);AU.rvg.connect(AU.out);}
  setTimeout(()=>{try{loadBgm();}catch(e){}try{loadSamples();}catch(e){}},0);
- const n=AU.ctx.sampleRate;const b=AU.ctx.createBuffer(1,n,n);const d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;AU.nb=b;}catch(e){AU.ctx=null;}}
+ const n=AU.ctx.sampleRate;const b=AU.ctx.createBuffer(1,n,n);const d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;AU.nb=b;
+ AU.ctx.addEventListener('statechange',auWake);auWake();}catch(e){AU.ctx=null;}}
 function tone(f,d,type,v,f2,delay,rv){const c=AU.ctx,t=c.currentTime+(delay||0);const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.01,d*.2));g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AU.m);if(rv)g.connect(AU.rv);o.start(t);o.stop(t+d+.02);}
 function nz(d,f,v,q,f2,type,delay){const c=AU.ctx,t=c.currentTime+(delay||0);const s=c.createBufferSource();s.buffer=AU.nb;const fl=c.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q||1;
@@ -13590,7 +13591,7 @@ function bindSet(B){B.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{c
  else if(k==='slots'){save();closePanel();MODE='title';$('#hud').classList.add('hide');showTitle();showSlots();return;}
  else if(k==='exp'){save();try{$('#saveTx').value=btoa(unescape(encodeURIComponent(localStorage.getItem(SAVEK)||'')));msg('Kod hazır, kopyala');}catch(e){msg('Dışa aktarılamadı');}return;}
  else if(k==='imp'){try{const s=decodeURIComponent(escape(atob($('#saveTx').value.trim())));JSON.parse(s);localStorage.setItem(SAVEK,s);location.reload();}catch(e){msg('Kod geçersiz');}return;}
- else if(k==='q')SET.q=v;else if(k==='pick')SET.pick=+v;else if(k==='sound'){SET.sound=!SET.sound;setBgmVol();}else if(k==='hideNormal')SET.hideNormal=!SET.hideNormal;
+ else if(k==='q')SET.q=v;else if(k==='pick')SET.pick=+v;else if(k==='sound'){SET.sound=!SET.sound;if(SET.sound)auInit();else auWake();if(!dmusWant())setBgmVol();}else if(k==='hideNormal')SET.hideNormal=!SET.hideNormal;
  else if(k==='reset'){if(!RESET2){RESET2=true;renderPanel();return;}try{localStorage.removeItem(SAVEK);}catch(e){}location.reload();return;}saveSet();renderPanel();});}
 
 /* ---------- NPCs ---------- */
@@ -14029,11 +14030,57 @@ $('#cGo').onclick=()=>{try{auInit();const n=$('#cName').value.trim();if(n.length
  try{if(typeof SHIP176!=='undefined'&&SHIP176.active)return;document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}}catch(e){__showErr('Başlat: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};
 $('#cName').addEventListener('input',()=>{if(P)P.name=$('#cName').value;});
 setInterval(save,15000);
-/* ses: sekmeden çıkınca kapanıp geri gelmeme düzeltmesi */
-function auWake(){if(!AU.ctx||(typeof landscapeBlock87==='function'&&landscapeBlock87()&&!NET.on))return;try{if(AU.ctx.state!=='running')AU.ctx.resume().then(()=>{try{if(BGMS&&AU.ctx.state==='running'&&typeof setBgmVol==='function')setBgmVol();}catch(e){}}).catch(()=>{});}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){save();try{AU.ctx&&AU.ctx.suspend();}catch(e){}}else{auWake();setTimeout(auWake,300);}});
-addEventListener('pageshow',auWake);addEventListener('focus',auWake);addEventListener('pagehide',()=>save());
-['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,auWake,{capture:true,passive:true}));setInterval(()=>{if(!document.hidden)auWake();},2000);
+/* Web Audio yaşam döngüsü: sekme, Android kabuğu ve yatay ekran aynı
+   çıkışı kilitler. Dönüşte yeni müzik kaynağı veya ikinci bağlam yaratma. */
+const wake10={page:false,native:false,job:null,retry:0,attempts:0};
+function audible10(){
+ return !!SET.sound&&!document.hidden&&!wake10.page&&!wake10.native&&
+  (NET.on||!landscapeBlock87());
+}
+function auWake(gesture){
+ const c=AU.ctx,s=wake10;
+ if(!c||c.state==='closed'||!AU.gate)return;
+ const want=audible10(),run=c.state==='running',gain=AU.gate.gain;
+ const job=s.job,trusted=gesture===true;
+ // Sessize alma anında etkilidir; daha önce verilmiş resume sözü geç
+ // çözülse de gizli sayfada müzik veya efekt çıkamaz.
+ if(!want||!run){if(gain.value!==0)gain.value=0;}
+ if(!want||run||trusted){
+  clearTimeout(s.retry);s.retry=0;s.attempts=0;
+ }
+ if(job){
+  if(job.want===run)s.job=null; // statechange, promise'den önce gelebilir
+  else if(!(trusted&&want&&job.want&&(!job.trusted||performance.now()-job.at>450)))return;
+  // Otomatik resume, tarayıcı güvenilir bir hareket beklerken askıda
+  // kalabilir. İlk gerçek dokunuşta aynı bağlama yeniden izin iste.
+ }
+ if(want===run){
+  if(want&&gain.value!==1){
+   try{dmusSync();}catch(_){}
+   gain.value=1;
+  }
+  return;
+ }
+ if(want&&(s.retry||s.attempts>=2))return;
+ const token=s.job={want,trusted,at:performance.now()};
+ if(want)s.attempts++;
+ function settled(){
+  if(s.job!==token||AU.ctx!==c)return;
+  s.job=null;
+  // Önceki karar değil, o anki sekme/kabuk/ses durumu geçerlidir.
+  if(want!==audible10()||want===(c.state==='running')){auWake();return;}
+  if(want&&s.attempts<2)s.retry=setTimeout(()=>{s.retry=0;auWake();},280);
+ }
+ try{Promise.resolve(want?c.resume():c.suspend()).then(settled,settled);}
+ catch(_){settled();}
+}
+document.addEventListener('visibilitychange',()=>{auWake();if(document.hidden)save();});
+addEventListener('pagehide',()=>{wake10.page=true;auWake();save();});
+addEventListener('pageshow',()=>{wake10.page=false;auWake();});
+addEventListener('focus',()=>auWake());
+for(const name of ['pointerdown','touchend','keydown','click']){
+ addEventListener(name,e=>{if(e.isTrusted&&e.pointerType!=='touch'&&!e.repeat)auWake(true);},{capture:true,passive:true});
+}
 
 /* ---------- boot ---------- */
 try{
@@ -16507,8 +16554,8 @@ SYSL.push(['⌨','Kol','Her pencere D-pad/analogla gezilir, ✕ seç, ○ geri. 
 /* ================= ANDROID KABUĞU KÖPRÜSÜ ================= */
 const IS_APK=/KulMahzeniAndroid/.test(navigator.userAgent);
 window.KMBack=function(){try{if(typeof SAR!=='undefined'&&SAR){SAR=null;radial();return true;}const ov=padOverlay();if(ov){padBack();return true;}if(PANEL){closePanel();return true;}if(typeof DLG!=='undefined'&&DLG.on){skip131();return true;}}catch(e){}return false;};
-window.KMPause=function(){try{if(P&&MODE==='play')save();}catch(e){}try{if(AU&&AU.ctx&&AU.ctx.state==='running')AU.ctx.suspend();}catch(e){}};
-window.KMResume=function(){try{if(AU&&AU.ctx&&AU.ctx.state!=='running'){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}}catch(e){}};
+window.KMPause=function(){wake10.native=true;auWake();try{if(P&&MODE==='play')save();}catch(e){}};
+window.KMResume=function(){wake10.native=false;auWake();};
 if(IS_APK){document.documentElement.classList.add('apk');
  /* dokunmatik titreşim: kol yoksa telefonun motoru */const _rb=rumble;rumble=function(s,w,ms){_rb(s,w,ms);if(!padGet()&&window.KMAndroid&&SET.rumble!==false&&Math.max(s||0,w||0)>.35)try{KMAndroid.vibrate(Math.round(ms||60));}catch(e){}};
  /* metin seçimi / uzun basma menüsü kapalı */document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('selectstart',e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault();});}
@@ -19521,14 +19568,14 @@ function syncLandscape87(){
  if(blocked){
   try{if(typeof relAll9==='function')relAll9('screen orientation');INP.keys={};INP.mv.x=INP.mv.z=0;INP.auto0=false;IN9.ptr.clear();}catch(_){}
   try{if(NET.on&&typeof CLK!=='undefined')CLK.kind=null;
-   if(!NET.on&&AU.ctx?.state==='running'){LAND87.audioHeld=true;AU.ctx.suspend().catch(()=>{});}
+   auWake();
   }catch(_){}
   document.activeElement?.blur?.();
   for(const el of document.body.children)if(el!==panel&&el.tagName!=='SCRIPT'){LAND87.previous.set(el,el.inert);el.inert=true;}
  }else{
   for(const [el,was] of LAND87.previous)if(el.isConnected)el.inert=!!was;
   LAND87.previous.clear();
-  if(LAND87.audioHeld){LAND87.audioHeld=false;try{if(!document.hidden)auWake();}catch(_){}}
+  auWake();
  }
 }
 function orientLandscape87(){syncLandscape87();if(!landscapeBlock87())reflowHud(90);}
@@ -19640,8 +19687,8 @@ const EMB10={n:0,t:0};{const _ke=killEnemy;killEnemy=function(){const now=perfor
 const TH10={ref:0,acc:0,n:0,t:0,lv:0,last:performance.now()};
 {const _rn=render;render=function(){const now=performance.now(),ft=now-TH10.last;TH10.last=now;if(ft>0&&ft<200&&MODE==='play'&&!document.hidden&&now>(FGOV.grace||0)){TH10.acc+=ft;TH10.n++;TH10.t+=ft;if(TH10.t>30000){const avg=TH10.acc/TH10.n;if(!TH10.ref)TH10.ref=avg;else if(avg>TH10.ref*1.35&&TH10.lv<2){TH10.lv++;if(typeof PBUD!=='undefined')PBUD=Math.max(.4,PBUD*.75);if(LP&&LP.length>3)for(let i=3;i<LP.length;i++)LP[i].visible=false;}
   /* toparlanma: sekme dönüşü takılmaları ya da geçici ısınma kalıcı olmasın */else if(TH10.lv>0&&avg<TH10.ref*1.12){TH10.lv--;if(typeof PBUD!=='undefined')PBUD=Math.min(FGOV.lv>=2?.6:1,PBUD/.75);if(!TH10.lv&&LP)for(let i=3;i<LP.length;i++)LP[i].visible=true;}TH10.acc=0;TH10.n=0;TH10.t=0;}}return _rn.apply(this,arguments);};}
-/* --- arka planda tamamen dur (pil/ısı) --- */
-document.addEventListener('visibilitychange',()=>{try{TH10.acc=0;TH10.n=0;TH10.t=0;TH10.last=performance.now();if(document.hidden){if(AU.ctx&&AU.ctx.state==='running')AU.ctx.suspend().catch(()=>{});}else if(AU.ctx&&AU.ctx.state==='suspended'&&SET.sound)AU.ctx.resume().catch(()=>{});}catch(e){}});
+/* --- sekme değişimi termal ölçümü sıfırlar; sesin tek sahibi 10_main. --- */
+document.addEventListener('visibilitychange',()=>{TH10.acc=0;TH10.n=0;TH10.t=0;TH10.last=performance.now();});
 /* --- performans katmanı: F3 ya da Ayarlar → ortalama FPS, %1 düşük, kare ms, çizim çağrısı, üçgen --- */
 const PF10={on:false,ft:[],el:null,t:0};
 addEventListener('keydown',e=>{if(e.key==='F3'){e.preventDefault();PF10.on=!PF10.on;if(PF10.el)PF10.el.style.display=PF10.on?'block':'none';}});
@@ -19796,9 +19843,6 @@ function clothStep10(r,dt,a){const far=typeof P!=='undefined'&&P&&r!==P.rig&&r.r
 /* --- panel kilidi: #panel ya da #slotO açıkken body.pnlo10 → mobil aksiyon düğmeleri gizli ve hareketsiz (style.css) --- */
 function pnlSync10(){const p=$('#panel'),s=$('#slotO');const o=!!(p&&!p.classList.contains('hide'))||!!(s&&!s.classList.contains('hide'));if(document.body.classList.contains('pnlo10')!==o)document.body.classList.toggle('pnlo10',o);}
 try{const mo=new MutationObserver(pnlSync10);for(const id of['#panel','#slotO']){const el=$(id);if(el)mo.observe(el,{attributes:true,attributeFilter:['class']});}pnlSync10();}catch(e){}
-
-/* --- iOS arama/kilit/uygulama değişimi sonrası AudioContext 'interrupted' kalır ('suspended' değil): dönüşte ve ilk dokunuşta yeniden başlat --- */
-document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&AU.ctx&&AU.ctx.state!=='running'&&SET.sound){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});setTimeout(()=>{try{dmusSync();}catch(e){}},300);}}catch(e){}});
 
 /* ================= 1.0.6+ · Animasyon: kırbaç zinciri (kalça → göğüs → kol → dirsek faz kayması) ve sınıfa özel takla ================= */
 /* hazırlıkta dirsek kurulur, patlamada açılır (kırbaç), takipte yumuşar; kalça göğüsten ~80 ms önce döner. Hepsi zarflı: başta/sonda sıçrama yok. */
@@ -22939,8 +22983,6 @@ setInterval(()=>{try{if(typeof PAD==='undefined'||!PAD.on)return;if(document.has
  padFocus16();const now=performance.now();if(!PADF16.lost)PADF16.lost=now;
  if(now-PADF16.lost>3000&&!PADF16.hint&&MODE==='play'){PADF16.hint=1;msg(T16('Kumanda yanıt vermiyorsa ekrana bir kez dokun (Safari odağı kaybetti)','If the controller stops responding, tap the screen once (Safari lost focus)'));}}catch(e){}},1000);
 function T16(tr,en){try{return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}catch(e){return tr;}}
-function auWake16(){try{if(typeof AU!=='undefined'&&AU.ctx&&AU.ctx.state!=='running'&&!document.hidden){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
-addEventListener('pointerdown',auWake16,true);addEventListener('keydown',auWake16,true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(auWake16,200);});
 /* tam ekran: oyun sırasında istemeden çıkılırsa küçük "⛶ Tam ekran" düğmesi; iPhone Safari'de tam ekran API yok → bir kez "Ana Ekrana Ekle" ipucu */
 {let fsWant=0;const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
  const btn=()=>{let b=document.getElementById('fs16');if(!b){b=document.createElement('button');b.id='fs16';b.type='button';b.textContent='⛶';b.title=T16('Tam ekrana dön','Back to fullscreen');b.className='hide';
@@ -37825,7 +37867,7 @@ const SHIP_LINES176=[
 function lang176(tr,en){return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}
 function sound176(ctx,url){return fetch(url).then(r=>{if(!r.ok)throw Error('audio');return r.arrayBuffer();}).then(b=>ctx.decodeAudioData(b)).catch(()=>null);}
 function prepare176(a){
- try{auInit();const ctx=AU.ctx;if(!ctx||!SET.sound)return;ctx.resume().catch(()=>{});
+ try{auInit();const ctx=AU.ctx;if(!ctx||!SET.sound)return;
   a.audio=ctx;a.master=ctx.createGain();a.master.gain.value=1;a.master.connect(AU.m||ctx.destination);
   a.rain=ctx.createGain();a.rain.gain.setValueAtTime(0,ctx.currentTime);a.rain.gain.linearRampToValueAtTime(.72,ctx.currentTime+1.2);a.rain.connect(a.master);
   a.meter=ctx.createAnalyser();a.meter.fftSize=256;a.samples=new Uint8Array(a.meter.fftSize);a.meter.connect(a.master);

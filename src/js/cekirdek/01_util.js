@@ -21,10 +21,11 @@ function fbm(x,y,o,s){let t=0,a=.5,f=1;for(let i=0;i<o;i++){t+=vnoise(x*f,y*f,s+
 
 /* ---------- audio ---------- */
 const AU={ctx:null,last:{}};
-function auInit(){if(AU.ctx){if(AU.ctx.state==='suspended'){try{const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}return;}try{const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();AU.out=AU.ctx.createDynamicsCompressor();AU.out.connect(AU.ctx.destination);AU.m=AU.ctx.createGain();AU.m.gain.value=.34;AU.m.connect(AU.out);
+function auInit(){if(AU.ctx){auWake();return;}if(!audible10())return;try{const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();AU.out=AU.ctx.createDynamicsCompressor();AU.gate=AU.ctx.createGain();AU.gate.gain.value=0;AU.out.connect(AU.gate);AU.gate.connect(AU.ctx.destination);AU.m=AU.ctx.createGain();AU.m.gain.value=.34;AU.m.connect(AU.out);
  {const L=AU.ctx.sampleRate*2.2,ir=AU.ctx.createBuffer(2,L,AU.ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6);}AU.rv=AU.ctx.createConvolver();AU.rv.buffer=ir;AU.rvg=AU.ctx.createGain();AU.rvg.gain.value=.32;AU.rv.connect(AU.rvg);AU.rvg.connect(AU.out);}
  setTimeout(()=>{try{loadBgm();}catch(e){}try{loadSamples();}catch(e){}},0);
- const n=AU.ctx.sampleRate;const b=AU.ctx.createBuffer(1,n,n);const d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;AU.nb=b;}catch(e){AU.ctx=null;}}
+ const n=AU.ctx.sampleRate;const b=AU.ctx.createBuffer(1,n,n);const d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;AU.nb=b;
+ AU.ctx.addEventListener('statechange',auWake);auWake();}catch(e){AU.ctx=null;}}
 function tone(f,d,type,v,f2,delay,rv){const c=AU.ctx,t=c.currentTime+(delay||0);const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.01,d*.2));g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AU.m);if(rv)g.connect(AU.rv);o.start(t);o.stop(t+d+.02);}
 function nz(d,f,v,q,f2,type,delay){const c=AU.ctx,t=c.currentTime+(delay||0);const s=c.createBufferSource();s.buffer=AU.nb;const fl=c.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q||1;

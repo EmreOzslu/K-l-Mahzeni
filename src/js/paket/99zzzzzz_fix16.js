@@ -31,8 +31,6 @@ setInterval(()=>{try{if(typeof PAD==='undefined'||!PAD.on)return;if(document.has
  padFocus16();const now=performance.now();if(!PADF16.lost)PADF16.lost=now;
  if(now-PADF16.lost>3000&&!PADF16.hint&&MODE==='play'){PADF16.hint=1;msg(T16('Kumanda yanıt vermiyorsa ekrana bir kez dokun (Safari odağı kaybetti)','If the controller stops responding, tap the screen once (Safari lost focus)'));}}catch(e){}},1000);
 function T16(tr,en){try{return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}catch(e){return tr;}}
-function auWake16(){try{if(typeof AU!=='undefined'&&AU.ctx&&AU.ctx.state!=='running'&&!document.hidden){const p=AU.ctx.resume();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
-addEventListener('pointerdown',auWake16,true);addEventListener('keydown',auWake16,true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(auWake16,200);});
 /* tam ekran: oyun sırasında istemeden çıkılırsa küçük "⛶ Tam ekran" düğmesi; iPhone Safari'de tam ekran API yok → bir kez "Ana Ekrana Ekle" ipucu */
 {let fsWant=0;const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
  const btn=()=>{let b=document.getElementById('fs16');if(!b){b=document.createElement('button');b.id='fs16';b.type='button';b.textContent='⛶';b.title=T16('Tam ekrana dön','Back to fullscreen');b.className='hide';
