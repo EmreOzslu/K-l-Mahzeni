@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-RAHIP-MUHUR-0727": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-rahip-muhur-0727",
-      "branch": "dot/ultra-rahip-muhur-0727",
-      "base": "7954e50038934f7c8f11673ab1c3da0285870692",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/gece_muhru.py",
-        "assets/hero/gecemuhru.glb"
-      ]
-    },
     "FAB-AYNA-IKINCI-0733": {
       "agent": "gpt-6.3-astra",
       "id": "fab-ayna-ikinci-0733",
@@ -20,6 +8,18 @@
       "base": "b45254e81a6ea23a54286bc586a4e01f7c9e62ae",
       "paths": [
         "src/js/x/170_sovalye.js"
+      ]
+    },
+    "FAB-CADI-YILDIZ-0735": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-cadi-yildiz-0735",
+      "branch": "dot/ultra-cadi-yildiz-0735",
+      "base": "445965888f3db81ab1c9a49b9e4c5f329a6adb12",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/yildiz_yarigi.py",
+        "assets/hero/yildizyarigi.glb"
       ]
     }
   }
