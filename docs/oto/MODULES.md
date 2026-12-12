@@ -417,8 +417,8 @@
 | `x/211_ux_baslangic.js` | 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. | 2 |
 | `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |
 | `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 13 |
-| `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 11 |
-| `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 30 |
+| `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 14 |
+| `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 31 |
 | `x/216_savas_imzasi.js` | 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı, | 9 |
 | `x/217_tehlike_isareti.js` | 217 · Düşman yer uyarıları. Sabit sınır = tehlike alanı, dolan bölüm = süre. | 5 |
 | `x/219_darbe_sesi.js` | 219 · Teyitli temasta 8 silah ailesi × 3 ses yüzeyi. | 4 |
@@ -434,4 +434,4 @@
 | `x/251_kumas_esneme.js` | 251 · Legendary cloth by class. The metal and normal cape do not share these morphs. | 6 |
 | `x/252_hareket_sesi.js` | 252 · Gerçek beceri olaylarına bağlı, özgün savaş sesleri. | 8 |
 | `x/253_darbe_yuzeyi.js` | 253 · Malzeme geri bildirimi: zırhlı isabet, rakip kalkanı ve emilim. | 4 |
-| `x/254_agir_bitis.js` | 254 · Ağır tutuş ve doğrulanmış bitiriş. Sadece yerel çizim/ses; | 4 |
+| `x/254_agir_bitis.js` | 254 · Ağır tutuş ve doğrulanmış bitiriş. Sadece yerel çizim/ses; | 6 |

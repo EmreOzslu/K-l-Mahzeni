@@ -51,15 +51,15 @@ const cue262=(()=>{
   }
  }
  let ctx=null,playing=0;
- function getBuffer(c,q,phase,hard){
-  const key=q.id+':'+q.step+':'+phase+':'+Number(hard);
+ function getBuffer(c,q,phase,hard,weighted){
+  const key=q.id+':'+q.step+':'+phase+':'+Number(hard)+':'+Number(weighted);
   if(bank.has(key)){const hit=bank.get(key);bank.delete(key);bank.set(key,hit);return hit;}
   const [body,edge,d,kind,gap]=q.g,[rough,ring,ratio]=model[kind];
   const w=q.step===2?1.22:q.step===1?.83:1;
   const lead=phase==='wind',land=phase==='hit',tail=phase==='rest',wave=phase==='wave';
-  const len=d*(lead?.66:tail?.71:land?1.24:wave?1.76:1.02)*w;
+  const len=d*(lead?.66:tail?.71:land?(weighted?1.48:1.24):wave?1.76:1.02)*w;
   const n=Math.ceil(hz*len),b=c.createBuffer(1,n,hz),a=b.getChannelData(0);
-  const bass=body*(q.step===2?.82:q.step===1?1.19:1)*(hard?1.13:1);
+  const bass=body*(q.step===2?.82:q.step===1?1.19:1)*(hard?1.13:1)*(weighted?.85:1);
   let seed=1789+body*337+edge*7+q.step*403+phase.charCodeAt(1)*53,lp=0,mid=0,peak=0;
   for(let i=0;i<n;i++){
    const t=i/hz,f=t/len;
@@ -70,12 +70,13 @@ const cue262=(()=>{
    const air=(noise-mid)*sweep*.23+mid*.39+lp*.26;
    const dry=rough*air*grain*(lead?(.48+f):tail?.47:1)*(land?Math.exp(-34*t):1);
    const pitch=tau*(t+(lead?1.40:-.75)*t*t),low=Math.sin(bass*pitch)*(land?.55:wave?.44:tail?.09:.19);
+   const thump=weighted?Math.sin(tau*(bass*.54*t-bass*.89*t*t))*.36*Math.exp(-28*t):0;
    const attack=(Math.sin(edge*pitch)+.43*Math.sin(edge*ratio*pitch))*(hard?1.20:1)*ring*(lead?.32:tail?.43:1);
    const second=t-gap*(q.step===1?.69:1);
    const repeat=(q.id==='a_coklu'||q.id==='y_yay')&&!lead&&!land&&!tail&&t>2*gap?.13*Math.sin(tau*edge*1.56*(t-2*gap))*Math.exp(-58*(t-2*gap)):0;
    const echo=second>0?Math.sin(tau*edge*(kind==='bell'?.67:1.24)*second)*Math.exp(-46*second)*(q.cls==='dansci'||kind==='lock'?.22:.09):0;
    const envelope=Math.min(1,i/(lead?110:27),Math.max(0,(n-i-1)/95))*Math.pow(Math.max(0,1-f),lead?.82:1.45);
-   a[i]=(dry+low+attack*Math.exp(-t*(tail?43:land?22:31))+echo+repeat)*envelope;
+   a[i]=(dry+low+thump+attack*Math.exp(-t*(tail?43:land?22:31))+echo+repeat)*envelope;
    peak=Math.max(peak,Math.abs(a[i]));
   }
   const norm=Math.min(2.2,.68/Math.max(.01,peak));
@@ -93,9 +94,10 @@ const cue262=(()=>{
    const cap=LOW?4:7;
    if(playing>=cap)return false;
    const source=c.createBufferSource(),g=c.createGain();
-   source.buffer=getBuffer(c,q,phase,hard);
+   const weighted=phase==='hit'&&EPIC266.weighted(q.s);
+   source.buffer=getBuffer(c,q,phase,hard,weighted);
    const epic=phase==='hit'&&EPIC266.strong(q.s);
-   const gain=epic?.67:phase==='wind'?.17:phase==='rest'?.13:phase==='hit'?(hard?.63:.53):phase==='wave'?.39:.38;
+   const gain=epic?.72:weighted?.61:phase==='wind'?.17:phase==='rest'?.13:phase==='hit'?(hard?.63:.53):phase==='wave'?.39:.38;
    g.gain.value=gain*(phase==='hit'?Math.min(1,+SET.impact):1)*(VOL10.ok?1:clamp(+SET.sfxVol,0,1));
    source.connect(g);g.connect(AU.m);
    source.onended=()=>{if(ctx===c)playing=Math.max(0,playing-1);source.disconnect();g.disconnect();};

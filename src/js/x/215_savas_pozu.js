@@ -274,6 +274,21 @@
   const id=(c==='avci'?'k_a_263_':'scene263_')+c+'_'+skill;keys.cont253=true;ANIMS[id]=keys;
   spell261[c]={skill,id,cue,mask,weapon};
  }
+ const sword267=[
+  [[0,{aR:-.54,aL:-.73}],[.16,{aR:-1.02,aL:-.86,aRz:-.32,chY:.19,lg:.10}],
+   [.30,{aR:-1.72,aL:-1.34,aRz:-.68,aLz:.26,chX:-.10,chY:.72,chZ:.10,lg:.23}],
+   [.44,{aR:-1.22,aL:-1.05,aRz:.51,aLz:-.35,chX:.22,chY:-.64,chZ:-.13,lg:.30,fw:.13}],
+   [.64,{aR:-.79,aL:-.84,aRz:.71,chY:-.79,chX:.19,lg:.16}],[1,{aR:-.54,aL:-.73}]],
+  [[0,{aR:-.62,aL:-.79}],[.17,{aR:-.91,aL:-1.07,aRz:.34,chY:-.38,chZ:-.09,lg:.10}],
+   [.29,{aR:-1.65,aL:-1.71,aRz:.62,aLz:-.45,chX:-.11,chY:-.78,lg:.28}],
+   [.42,{aR:-1.49,aL:-1.22,aRz:-.44,aLz:.32,chX:.16,chY:.58,chZ:.078,lg:.23,fw:.14}],
+   [.65,{aR:-1.09,aL:-.91,aRz:-.57,chY:.69,chX:.12,lg:.13}],[1,{aR:-.62,aL:-.79}]],
+  [[0,{aR:-.58,aL:-.8}],[.16,{aR:-1.23,aL:-1.13,aRz:-.36,chY:.28,lg:.17}],
+   [.315,{aR:-2.55,aL:-1.97,aRz:-.41,aLz:.25,chX:-.29,chY:.40,chZ:.066,lg:.26}],
+   [.435,{aR:-.86,aL:-.95,aRz:.37,aLz:-.22,chX:.43,chY:-.43,chZ:-.075,lg:.37,fw:.19}],
+   [.61,{aR:-.70,aL:-.80,aRz:.66,chX:.39,chY:-.52,lg:.35,fw:.11}],
+   [.80,{aR:-.68,aL:-.82,aRz:.27,chX:.13,chY:-.17,lg:.16}],[1,{aR:-.58,aL:-.80}]]
+ ].map((keys,i)=>{const id='c17_267_sword_'+i;keys.cont253=true;ANIMS[id]=keys;return {id,cue:[.44,.42,.435][i]};});
  const clips={},names=['light_a','light_b','light_c'];
  for(const c in basic){
   const row=clips[c]=[];
@@ -283,7 +298,7 @@
    row.push(chains[c]?name:'c17_'+c+'_'+i);
   }
  }
- function active(r){return P&&r===P.rig&&CLS17.on&&Z?.kind==='dungeon'&&gate180(P,r)&&
+ function active(r){return P&&r===P.rig&&CLS17.on&&Z?.kind==='dungeon'&&(gate180(P,r)||LOW&&P.cls==='sovalye'&&r.wm10==='sword'&&EPIC266.hand(r)!==null&&!P.whirl&&!P.ail?.frozen)&&
   P.eq?.weapon&&r.weapon?.visible&&guard[P.cls];}
  function primary(p){return p.actSk&&p.actSk===SKILLS[basic[p.cls]]&&p.load[0]===basic[p.cls]&&p.act!=='rollstrike'&&p.act!=='combo3';}
  // Koşuda öne yük, omuzların karşı dönüşü, yan ağırlık, hareketli gard,
@@ -495,7 +510,7 @@
    const view=m.view,phase=unit180(s.actT/s.actDur);
    const contact=yarma17(p)?CH17.contact:m.contact;
    view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;
-   const variant=namedVariant255(c,p.eq?.weapon,m.i)||alt[c]?.[r.wm10]?.[m.i];
+   const variant=namedVariant255(c,p.eq?.weapon,m.i)||alt[c]?.[r.wm10]?.[m.i]||(c==='sovalye'&&r.wm10==='sword'?sword267[m.i]:null);
    view.act=variant?.id||clips[c][m.i];
    view.actT=s.actDur*remap180(phase,contact,variant?.cue||accents[c]?.[m.i]||.4);
    // k_a_ adı GRIP10 çekişini açar; 91'in duvar saatine bağlı ikinci aynalamasını önle.

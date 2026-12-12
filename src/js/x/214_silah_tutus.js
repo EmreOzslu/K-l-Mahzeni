@@ -1,5 +1,6 @@
 /* 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları
    kullanılır. Oyun/hasar verisine, silah yönüne ve kemik boyuna dokunmaz. */
+let basicGrip267=()=>{};
 ;(function(){
  const draw=u170, V=Array.from({length:16},()=>new THREE.Vector3()),
        inv=new THREE.Matrix4(), turn=new THREE.Quaternion();
@@ -160,19 +161,81 @@
    s.a.setXYZ(1,c.x,c.y,c.z);s.a.needsUpdate=true;s.drawn=!!hold;
   }
  }
+ // Short imported saber grip ends at -0.080. Let both palms land on solid
+ // material, without replacing the original blade or moving its origin.
+ let gripGeo267=null,pommelGeo267=null;
+ function hilt267(W){
+  if(W.kor182||W.hilt267)return;
+  const part=W.children.find(x=>x.userData.glb);
+  if(part?.children[0]?.children[0]?.name!=='wooden_handle_saber')return;
+  gripGeo267||=new THREE.CylinderGeometry(.024,.033,.099,8);pommelGeo267||=new THREE.CylinderGeometry(.026,.034,.020,8);
+  const sleeve=new THREE.Mesh(gripGeo267,mkMat(0x473128,{r:.88})),pommel=new THREE.Mesh(pommelGeo267,mkMat(0x5f5950,{m:.62,r:.43}));
+  sleeve.rotation.x=pommel.rotation.x=Math.PI/2;
+  sleeve.position.z=-.103;pommel.position.z=-.161;
+  W.add(sleeve,pommel);W.hilt267=true;
+ }
+ const gripV267=Array.from({length:13},()=>new THREE.Vector3()),
+       gripQ267=new THREE.Quaternion(),parentQ267=new THREE.Quaternion();
+ function arm267(r,up,low,H,A,goal,side){
+  const E=pos(V[1],low),H0=pos(V[2],H),D=V[4].subVectors(goal,A),d=D.length();
+  const a=A.distanceTo(E),b=E.distanceTo(H0);
+  if(!(a>.06&&b>.06&&d>.022))return;
+  const len=clamp(d,Math.abs(a-b)+.005,a+b-.005),u=(len*len+a*a-b*b)/(2*len);
+  D.multiplyScalar(1/d);
+  const p=V[5].set(side*.65,-.94,-.35).transformDirection(r.chest.matrixWorld);
+  p.addScaledVector(D,-p.dot(D));
+  if(p.lengthSq()<1e-5)return;
+  p.setLength(Math.sqrt(Math.max(0,a*a-u*u))).addScaledVector(D,u);
+  const from=V[6],to=V[7];
+  aim(up,from.subVectors(E,A),to.copy(p));
+  // Use the measured elbow after the first rotation, not the ideal elbow.
+  aim(low,from.copy(pos(V[8],H)).sub(pos(E,low)),to.copy(goal).sub(E));
+ }
+ function fallback267(r,z){
+  const W=r.weapon,L=r.armL,R=r.armR,EL=r.elbowL,ER=r.elbowR,HL=r.handL,HR=r.handR;
+  if(!L||!R||!EL||!ER||!HL||!HR||W.parent!==HR)return;
+  r.root.updateWorldMatrix(false,true);
+  const v=gripV267,A=pos(v[0],L),B=pos(v[1],R),G=pos(v[2],HR);
+  const reach=(a,e,h)=>a.distanceTo(pos(v[6],e))+v[6].distanceTo(pos(v[7],h))-.012;
+  const ls=reach(A,EL,HL),rs=reach(B,ER,HR);
+  const delta=v[3].set(0,0,z).applyMatrix4(W.matrixWorld).sub(G);
+  if(!(ls>.2&&rs>.2))return;
+  W.getWorldQuaternion(gripQ267);
+  for(let i=0;i<6;i++){
+   const d=v[4].copy(G).add(delta).sub(A);
+   G.add(v[5].copy(d).clampLength(0,ls).sub(d));
+   G.sub(B).clampLength(0,rs).add(B);
+  }
+  arm267(r,R,ER,HR,B,G,1);
+  W.quaternion.copy(HR.getWorldQuaternion(parentQ267).invert().multiply(gripQ267));
+  W.updateWorldMatrix(false,true);
+  const goal=v[8].set(0,0,z).applyMatrix4(W.matrixWorld);
+  arm267(r,L,EL,HL,A,goal,-1);
+ }
+
+ basicGrip267=function(r){
+  if(!r||r.wm10!=='sword'||r.kg170?.s?.visible&&r.kg170.s.parent||VK72.cur||VK72.preview)return;
+  const grip=EPIC266.hand(r);if(grip===null)return;
+  hilt267(r.weapon);fallback267(r,grip);
+ };
  u170=function(r){
   const result=draw.apply(this,arguments);
   const cord=r?.weapon?.string214;
   if(cord?.drawn&&(!P?.act||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||P.dead||P.riding||P.jump||P.roll>0||r.roll10)){
    cord.a.setXYZ(1,cord.x,0,cord.z);cord.a.needsUpdate=true;cord.drawn=false;
   }
-  if(!P||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||!P.eq?.weapon||P.dead||P.riding||P.jump||P.roll>0||r.roll10)return result;
+  if(!P||P.rig!==r||MODE!=='play'||(Z?.kind!=='dungeon'&&Z?.kind!=='town')||!P.eq?.weapon||P.dead||P.riding||P.jump||P.roll>0||r.roll10)return result;
   const spear=P.cls==='rahibe'&&r.wm10==='spear',cross=P.cls==='arbalet'&&r.wm10==='xbow';
   const m=r.wm10,knight=P.cls==='sovalye'&&(m==='great'||m==='axe'||m==='hammer');
   const named=EPIC266.hand(r),heavy=named!==null||knight||(P.cls==='rahip'&&m==='scythe');
   if(heavy&&(r.shield?.visible||r.book2?.visible||r.weaponL10?.visible))return result;
   const K=r.kg170,W=r.weapon,R=K?.grip?.R,L=K?.grip?.L;
-  if(!K?.s?.parent||!K.s.visible||!W?.visible||!R?.[3]?.parent||!L?.[3]?.parent||!R[4]||!L[4]||VK72.cur||VK72.preview)return result;
+  if(!W?.visible||VK72.cur||VK72.preview)return result;
+  if(named!==null&&m==='sword')hilt267(W);
+  if(!K?.s?.parent||!K.s.visible||!R?.[3]?.parent||!L?.[3]?.parent||!R[4]||!L[4]){
+   return result;
+  }
+  if(Z.kind!=='dungeon'&&named===null)return result;
   center(W,m);
   if(P.cls==='rahip')book(r);
   if(m==='orb')return result;
