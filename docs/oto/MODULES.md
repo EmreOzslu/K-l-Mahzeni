@@ -425,5 +425,6 @@
 | `x/220_kuyu_isaret.js` | x220 · Kül Kuyusu / meydan yön bulma. Tek mat atlas; ışık, çarpışma ve kare kancası yok. | 3 |
 | `x/221_mahzen_odagi.js` | x221 · Mahzen odağı: yan bölgelerin yeni seferlerini kapat, kayıtlarına/aktif seferlerine dokunma. | 4 |
 | `x/222_yeni_ganimet.js` | 222 · Yol kıyafetinden mahzen ustalığına: sekiz sınıf için 160 yeni ekipman. | 5 |
+| `x/223_yeni_zirh.js` | 223 · Kül İşliği: eight Blender bind poses, six distinct signed silhouettes per armor and head slot. | 13 |
 | `x/224_yeni_silahlar.js` | 224 · Yeni ocak silahları: sekiz silüet ailesi, 64 ayrı profil. Temas ve donanım 182'yi kullanır. | 13 |
 | `x/225_ilk_kiyafet.js` | 225 · İlk kıyafet: yeni oyunun ödünç göğüslüğü ve gemideki aynı silüet. | 6 |

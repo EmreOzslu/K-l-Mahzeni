@@ -22,7 +22,8 @@ function makeMythic(){return makeGear();}
 function makeChase(){return makeGear();}
 """
 checks = r"""
-assert.deepEqual([...GEAR222Ready],['weapon']);
+assert.deepEqual([...GEAR222Ready],['weapon','armor','helm']);
+GEAR222Ready.delete('armor');GEAR222Ready.delete('helm');
 fixture={slot:'armor',il:30,rar:3};for(let i=0;i<120;i++)assert.equal(makeGear().km222,undefined);
 GEAR222Ready.add('armor');GEAR222Ready.add('helm');
 const seen=new Set(),matrix={};
