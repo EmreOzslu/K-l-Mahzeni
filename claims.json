@@ -9,6 +9,24 @@
       "paths": [
         "src/js/oynanis/08_events.js"
       ]
+    },
+    "KM-ULTRA-MOTION": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-ultra-motion",
+      "branch": "dot/km-ultra-motion",
+      "base": "634cb46625e8f1f244690eaaf6548ad6d7849c42",
+      "paths": [
+        "src/js/x/215_savas_pozu.js"
+      ]
+    },
+    "KM-ULTRA-IMPACT": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-ultra-impact",
+      "branch": "dot/km-ultra-impact",
+      "base": "634cb46625e8f1f244690eaaf6548ad6d7849c42",
+      "paths": [
+        "src/js/x/219_darbe_sesi.js"
+      ]
     }
   }
 }
