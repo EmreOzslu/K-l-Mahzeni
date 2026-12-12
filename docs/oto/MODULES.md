@@ -386,3 +386,4 @@
 | `x/178_yolcu_kaydi.js` | 178 · Yolcu kaydı: kural ve kayıt koduna dokunmadan portreyi ve seçim akışını öne çıkarır. | 4 |
 | `x/180_oyun_hareket.js` | 180 · Oyun hareketi: temas fazı ve ayak tutuşu sadece yerel oyuncunun görsel modelinde. | 11 |
 | `x/181_web_yenile.js` | 181 · Site dosyaları yenilenir; kayıt/ayar/hesap depolarına dokunulmaz. | 1 |
+| `x/182_yedinci_kor.js` | 182 · Yedinci Kor. Eşya kimliği n_kor; Kül Palası'nın sıradan sürümü, ganimet ve yedinci vuruş kuralı değişmez. | 4 |
