@@ -410,3 +410,4 @@
 | `x/203_olum_tirpani.js` | 203 · Ölüm Tırpanı. Yıkanmış ahşap, yarım fosil ve çentikli yas halkası. | 3 |
 | `x/204_kul_mizragi.js` | 204 · Kül Mızrağı. Geçit alayının küt damgası; kül ağacı, yıpranmış tunç | 3 |
 | `x/205_ay_kanatlari.js` | 205 · Ay Kanatları. Biri öbürünün yansıması olan iki mat cam yelpaze; | 4 |
+| `x/206_cifte_arbalet.js` | 206 · Çifte Arbalet. Karşılıklı iki tılsım levhası, pirinç telkâri ve | 3 |
