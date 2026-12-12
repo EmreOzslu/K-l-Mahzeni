@@ -20,20 +20,6 @@
         "tools/tests/km224_bow.cjs"
       ]
     },
-    "KM-WELL-ENTRY": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-well-entry",
-      "branch": "dot/km-well-entry",
-      "base": "967d3e642aacd85c17a5fc9caef74f563e86cb99",
-      "paths": [
-        "src/js/dunya/99zzzzzzzzzzzzz_kale21.js",
-        "src/js/dunya/99y_nav11.js",
-        "src/js/arayuz/09b_hud.js",
-        "src/js/arayuz/10b_click.js",
-        "src/js/cekirdek/10_main.js",
-        "src/js/x/128_ilkadim.js"
-      ]
-    },
     "KM-ULTRA-IMPACT": {
       "agent": "gpt-6.3-astra",
       "id": "km-ultra-impact",
@@ -70,6 +56,21 @@
         "src/js/ses/42_vo.js",
         "src/css/136_dlg.css",
         "src/css/146_kuyu.css"
+      ]
+    },
+    "KM-WELL-ENTRY": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-well-entry",
+      "branch": "dot/km-well-entry",
+      "base": "967d3e642aacd85c17a5fc9caef74f563e86cb99",
+      "paths": [
+        "src/js/dunya/99zzzzzzzzzzzzz_kale21.js",
+        "src/js/dunya/99y_nav11.js",
+        "src/js/arayuz/09b_hud.js",
+        "src/js/arayuz/10b_click.js",
+        "src/js/cekirdek/10_main.js",
+        "src/js/x/128_ilkadim.js",
+        "src/js/arayuz/09_ui.js"
       ]
     }
   }
