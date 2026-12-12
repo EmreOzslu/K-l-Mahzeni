@@ -397,3 +397,4 @@
 | `x/190_golge_yayi.js` | 190 · Gölge Yayı. İki kara yaprak arasında yosun damlaları; nadir örnekte oyuk defne kanatları. | 4 |
 | `x/191_tutulma_ciftesi.js` | 191 · Tutulma Çiftesi. İki gümüş ayın kırık yansımaları; nadirde dışarıda ikinci, açık bir taç. | 3 |
 | `x/192_ejder_kilici.js` | 192 · Ejder Kılıcı. İki kara mine kıvrımı arasında yüzen seladon pullar. | 3 |
+| `x/193_demir_salkim.js` | 193 · Demir Salkım. Üç mühür yaprağı altında asılı arma damlaları; | 3 |
