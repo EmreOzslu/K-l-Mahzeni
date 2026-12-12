@@ -428,3 +428,4 @@
 | `x/223_yeni_zirh.js` | 223 · Kül İşliği: eight Blender bind poses, six distinct signed silhouettes per armor and head slot. | 15 |
 | `x/224_yeni_silahlar.js` | 224 · Yeni ocak silahları: sekiz silüet ailesi, 64 ayrı profil. Temas ve donanım 182'yi kullanır. | 14 |
 | `x/225_ilk_kiyafet.js` | 225 · İlk kıyafet: yeni oyunun ödünç göğüslüğü ve gemideki aynı silüet. | 6 |
+| `x/233_npc_diyalog.js` | 233 · Etkileşim NPC'lerinin küçük kartı. Mevcut diyalog kuyruğu ve tuşlar aynen çalışır. | 1 |
