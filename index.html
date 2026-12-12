@@ -42827,7 +42827,7 @@ let focus216=()=>false;
  },pearl=[1,.9,.74],frost=[.81,.94,1],brass=[.92,.67,.38],steel=[.64,.82,.91],casts=new WeakMap(),cast=uCast,finish=finish17;
  // Local contact profiles: lateral, depth, height, their three velocities,
  // gravity, life, width and pigment. The first three points hold the motif on MID.
- const colors216=[steel,frost,brass,pearl,[.71,.55,.84],[.89,.49,.23]];
+ const colors216=[steel,frost,brass,pearl,[.71,.55,.84],[.89,.49,.23],[.71,.27,.32],[.44,.56,.78],[.87,.56,.61]];
  const links216={
   dansci:[
    // Çırak Adımı: two nearly parallel low cuts; the third point trails the leading cut.
@@ -42844,6 +42844,22 @@ let focus216=()=>false;
    [[-.02,-.045,.035,.15,.78,.14,3,.10,.144,3],[.115,.041,.092,.28,.12,-.36,7,.138,.112,2],[.195,-.023,-.069,.59,-.65,-.68,9,.162,.095,5],[.14,-.158,-.105,.48,-1.12,-.34,9,.14,.088,2]],
    // Yarık Güneş: left and right outward prongs with an off-axis downward core.
    [[-.137,.029,.053,-1.0,.70,.32,2,.126,.116,2],[.137,.029,.053,1.0,.70,.32,2,.126,.116,2],[0,-.02,-.09,0,.91,-.93,10,.144,.147,3],[.014,.136,.144,.04,1.15,.7,3,.11,.087,5]]
+  ],
+  cadi:[
+   // Gök Sürgünü: an ascending serrated zipper in the bolt's plane.
+   [[-.14,-.035,-.135,-.27,.72,.56,0,.103,.112,7],[.045,.012,-.015,.43,.91,.81,0,.108,.135,1],[-.065,.078,.144,-.13,.89,1.24,0,.116,.096,7],[.034,.143,.214,.29,.66,1.46,0,.100,.082,1]],
+   // Dolu Çatalı: descending split prongs frame a brief upward fleck.
+   [[-.148,.02,.082,-1.1,.72,-1.22,11,.14,.119,1],[.148,.02,.082,1.1,.72,-1.22,11,.14,.119,1],[0,-.032,-.035,0,.43,.58,2,.092,.129,7],[0,.11,.137,.05,.89,.77,3,.093,.087,4]],
+   // Göğün Açık Gözü: a shallow triangle folds inward towards the contact.
+   [[-.164,.047,.03,.88,.72,.64,0,.134,.108,7],[.158,.047,.03,-.87,.72,.64,0,.134,.108,4],[0,-.082,.185,0,.88,-.96,0,.142,.119,1],[0,.126,-.102,0,.44,.67,0,.118,.085,7]]
+  ],
+  rahip:[
+   // Kül Orağı: low sweeping return, all fragments slip back along the blade.
+   [[-.17,.092,-.14,1.45,-.78,-.32,4,.128,.107,6],[.005,.044,-.065,1.40,-.77,-.33,4,.123,.134,8],[.145,-.041,-.12,1.22,-.49,-.51,6,.117,.104,5],[.242,-.075,-.169,.93,-.33,-.67,7,.099,.078,6]],
+   // Boş Çanın Orakçısı: a high strike then two offset, heavy falling clappers.
+   [[.032,-.067,.075,.10,.23,-.07,0,.084,.155,2],[-.135,.055,.026,-.38,.35,-.72,16,.174,.126,6],[.125,.098,-.018,.42,.48,-.92,15,.163,.116,8],[.034,.160,-.108,.05,.71,-.79,14,.138,.086,6]],
+   // Son Kandilin Tırpanı: tall wick tapers down and forward through the cut.
+   [[.062,-.095,.264,-.31,.35,-.95,8,.111,.098,5],[.007,-.015,.110,-.28,.61,-1.16,8,.125,.119,8],[-.053,.071,-.041,-.15,.78,-1.32,9,.141,.142,6],[-.098,.135,-.134,-.13,1.04,-1.51,9,.116,.087,6]]
   ]
  };
  function weaponMotif216(c,it){
@@ -42851,6 +42867,8 @@ let focus216=()=>false;
   if(!it||it.uid||k?.cls!==c||k.slot!=='weapon'||!Number.isInteger(i)||i<0||i>2)return null;
   if(c==='dansci'&&it.cls===c&&it.m==='blades'&&it.base===DANCE245[i])return links216.dansci[i];
   if(c==='rahibe'&&it.cls===c&&it.m==='spear'&&it.base===SPEAR241[i])return links216.rahibe[i];
+  if(c==='cadi'&&it.cls===c&&it.m==='wand'&&it.base===STORM246[i])return links216.cadi[i];
+  if(c==='rahip'&&it.cls===c&&it.m==='scythe'&&it.base===EXTRA247.rahip[i])return links216.rahip[i];
   return null;
  }
  let pending=null,active=null;
@@ -42942,8 +42960,8 @@ let focus216=()=>false;
  // Run at the positive-damage visual slot, before the generic flash. The outer
  // hit event still owns cast cleanup and audio (including when impact is off).
  focus216=(e,s,dmg,o)=>{
-  const c=P?.cls;if(!CLS17.on||(c!=='bekci'&&c!=='dansci'&&c!=='rahibe'))return false;
-  const q=contact(e,s,dmg,o);if(!q||q.focusDone||(c==='rahibe'&&!q.motif))return false;
+  const c=P?.cls;if(!CLS17.on||(c!=='bekci'&&c!=='dansci'&&c!=='rahibe'&&c!=='cadi'&&c!=='rahip'))return false;
+  const q=contact(e,s,dmg,o);if(!q||q.focusDone||(!q.motif&&c!=='bekci'&&c!=='dansci'))return false;
   q.focusDone=true;return mark(e,c,q.step,o.fx,o.fz,q.motif);
  };
  ON.add('hit',(e,s,dmg,crit,o)=>{
