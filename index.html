@@ -18333,8 +18333,10 @@ function impSpray(x,z,dx,dz,el,n,spd,big){const cols=IMPC[el]||IMPC.phys;const l
  /* 2) savrulma: hafif düşman zıplayıp geri kayar, ağır düşman sarsılır */const l=Math.hypot(dx,dz)||1;
  if(!heavy&&!e.dead){const kb=(1.5+k*5)*(o&&o.kb?Math.min(2,o.kb/3):1);e.kb=e.kb||[0,0];e.kb[0]+=dx/l*kb;e.kb[1]+=dz/l*kb;if(!o?.local272)e.hop=Math.max(e.hop||0,.12+k*.35);}else if(!e.dead){e.jit=.12;}
  if(!o?.local272)e.tilt=Math.min(.55,(e.tilt||0)+.18+k*.35);e.tdx=dx/l;e.tdz=dz/l;
- /* 3) ağırlıklı duraksama + kamera itişi */if(!o?.local272){const hs=e.dead?(heavy?.1:.055):big?.045:.022;hitstop(hs);camPunch(dx,dz,(big?.32:.12)*SET.impact);if(big)shake(heavy?.28:.16);
- if(big&&now-IMP.big>160){IMP.big=now;if(!o||!cue262.handled(s,o))sfx('slam');document.body.classList.remove('imp');void document.body.offsetWidth;document.body.classList.add('imp');try{cam.zoomT=.95;setTimeout(()=>{cam.zoomT=1;},90);}catch(_){}}
+ /* 3) ağırlıklı duraksama + kamera itişi */const accent=big&&now-IMP.big>160;
+ if(accent){IMP.big=now;if(!o||!cue262.handled(s,o))sfx('slam');}
+ if(!o?.local272){const hs=e.dead?(heavy?.1:.055):big?.045:.022;hitstop(hs);camPunch(dx,dz,(big?.32:.12)*SET.impact);if(big)shake(heavy?.28:.16);
+ if(accent){document.body.classList.remove('imp');void document.body.offsetWidth;document.body.classList.add('imp');try{cam.zoomT=.95;setTimeout(()=>{cam.zoomT=1;},90);}catch(_){}}
  }
  /* 4) ölüm: havaya savrulma, dönerek düşme, kemik/kan patlaması */if(e.dead&&!e.fling&&!heavy){e.fling=1;const f=6+k*7;e.dvx=dx/l*f;e.dvz=dz/l*f;e.fvy=4+k*5;e.fy=0;e.fspin=R(-9,9);impSpray(e.x,e.z,dx,dz,'phys',18,11,true);impactDecal(TEX.crack||null,e.x,e.z,1.6,0x2a0606,.7,6);}
  }catch(x){}return r;};}
@@ -45029,8 +45031,7 @@ const cue262=(()=>{
   const [body,edge,d,kind,gap]=q.g,[rough,ring,ratio]=model[kind];
   const w=q.step===2?1.22:q.step===1?.83:1;
   const lead=phase==='wind',land=phase==='hit',tail=phase==='rest',wave=phase==='wave';
-  const twin=land&&q.cls==='dansci'&&q.s.sk.a==='arc';
-  const len=twin?.156:d*(lead?.66:tail?.71:land?(weighted?1.48:1.24):wave?1.76:1.02)*w;
+  const len=d*(lead?.66:tail?.71:land?(weighted?1.48:1.24):wave?1.76:1.02)*w;
   const n=Math.ceil(hz*len),b=c.createBuffer(1,n,hz),a=b.getChannelData(0);
   const bass=body*(q.step===2?.82:q.step===1?1.19:1)*(hard?1.13:1)*(weighted?.85:1);
   let seed=1789+body*337+edge*7+q.step*403+phase.charCodeAt(1)*53,lp=0,mid=0,peak=0;
@@ -45043,17 +45044,13 @@ const cue262=(()=>{
    const air=(noise-mid)*sweep*.23+mid*.39+lp*.26;
    const dry=rough*air*grain*(lead?(.48+f):tail?.47:1)*(land?Math.exp(-34*t):1);
    const pitch=tau*(t+(lead?1.40:-.75)*t*t),low=Math.sin(bass*pitch)*(land?.55:wave?.44:tail?.09:.19);
-   const lag=t-.018;
-   const thump=land&&lag>0?Math.sin(tau*(105*lag-180*lag*lag))*Math.min(1,lag*250)*Math.exp(-23*lag)*(weighted?.56:.29):0;
+   const thump=weighted?Math.sin(tau*(bass*.54*t-bass*.89*t*t))*.36*Math.exp(-28*t):0;
    const attack=(Math.sin(edge*pitch)+.43*Math.sin(edge*ratio*pitch))*(hard?1.20:1)*ring*(lead?.32:tail?.43:1);
    const second=t-gap*(q.step===1?.69:1);
    const repeat=(q.id==='a_coklu'||q.id==='y_yay')&&!lead&&!land&&!tail&&t>2*gap?.13*Math.sin(tau*edge*1.56*(t-2*gap))*Math.exp(-58*(t-2*gap)):0;
    const echo=second>0?Math.sin(tau*edge*(kind==='bell'?.67:1.24)*second)*Math.exp(-46*second)*(q.cls==='dansci'||kind==='lock'?.22:.09):0;
    const envelope=Math.min(1,i/(lead?110:27),Math.max(0,(n-i-1)/95))*Math.pow(Math.max(0,1-f),lead?.82:1.45);
-   // İkinci bıçağın sesi aynı tampon içindedir. Yeni hasar olayı yok.
-   const off=t-.061;
-   const cross=twin&&off>0?(.56*air+.36*Math.sin(1.24*tau*edge*off))*Math.exp(-65*off):0;
-   a[i]=(dry+low+thump+cross+attack*Math.exp(-t*(tail?43:land?22:31))+echo+repeat)*envelope;
+   a[i]=(dry+low+thump+attack*Math.exp(-t*(tail?43:land?22:31))+echo+repeat)*envelope;
    peak=Math.max(peak,Math.abs(a[i]));
   }
   const norm=Math.min(2.2,.68/Math.max(.01,peak));
@@ -45133,7 +45130,7 @@ XTICK.push(()=>cue262.recover());
 const surface265=(()=>{
  const notes={
   edge:[168,1733,.122,.19,.37,2.01],mass:[96,864,.162,.31,.28,1.43],point:[207,2130,.082,.18,.30,1.63],
-  bone:[246,1830,.106,.63,.065,1.83],ward:[109,520,.136,.15,.05,1.66],absorb:[186,1920,.140,.24,.16,1.82],shatter:[115,2510,.186,.45,.18,1.67]
+  ward:[135,1072,.158,.34,.18,2.49],absorb:[186,1920,.140,.24,.16,1.82],shatter:[115,2510,.186,.45,.18,1.67]
  };
  const colors={armor:[.74,.85,.94],ward:[.98,.81,.45],absorb:[.46,.78,1],shatter:[.69,.91,1]};
  const initialized=new WeakSet(),voiced=new WeakSet(),shown=new WeakMap();
@@ -45152,11 +45149,8 @@ const surface265=(()=>{
    const gritSound=(w-low)*grit*Math.exp(-t*(id==='shatter'?31:95));
    const echo=Math.max(0,t-(id==='mass'?.035:.019));
    const aftermath=echo>0?Math.sin(tau*edge*.73*echo)*Math.exp(-42*echo)*(id==='ward'?.21:.12):0;
-   const lag=t-.018;
-   const bass=lag>0?Math.sin(tau*(102*lag-172*lag*lag))*Math.min(1,lag*280)*Math.exp(-23*lag)*(id==='mass'?.65:.37):0;
-   const crack=id==='bone'&&lag>0?(w-low)*.38*Math.exp(-lag*132):0;
    const body=id==='absorb'||id==='shatter'?Math.sin(tau*(edge*.37*t+edge*.73*t*t))*.27*Math.exp(-16*t):0;
-   v[i]=(head+bass+crack+inharm+gritSound+aftermath+body)*Math.min(1,i/32)*Math.pow(1-j,1.3);
+   v[i]=(head+inharm+gritSound+aftermath+body)*Math.min(1,i/32)*Math.pow(1-j,1.3);
    peak=Math.max(peak,Math.abs(v[i]));
   }
   const a=Math.min(2,.64/Math.max(.02,peak));for(let i=0;i<n;i++)v[i]*=a;
@@ -45203,10 +45197,7 @@ const surface265=(()=>{
   accept(s){if(s&&s.key&&!s.cosm)initialized.add(s);},
   hasVoice(s){return !!s&&voiced.has(s);},
   armor(e,s,o,element){
-   if(element!=='phys'||!valid(s,o,e))return false;
-   const plate=metal(e);
-   if(!plate&&ENEMY[e.t]?.rig!=='skel'||!once(s,1))return false;
-   if(!plate){if(!play('bone'))return false;voiced.add(s);return true;}
+   if(element!=='phys'||!valid(s,o,e)||!metal(e)||!once(s,1))return false;
    try{mark('armor',e,o.fx??P.x,o.fz??P.z);}catch(_){}
    const m=P.eq?.weapon?.m||P.rig?.wm10;
    const id=/mace|flail|hammer|great|axe/.test(m)?'mass':/pierce|bow|spear/.test(m)||s.sk.a==='proj'?'point':'edge';
@@ -45342,7 +45333,7 @@ const EPIC266=(()=>{
 })();
 
 /* 255 · Kalça, diz, gövde, omuz ve baş aynı darbeyi taşır.
-   Mevcut ayak izi / gameplay kökü sabit; hasar veya zaman yazılmaz. */
+   Oyun kökü sabit; hasar veya zaman yazılmaz. */
 const FULL268=(()=>{
  // Yaw (kalça), ileri yığılma, basış basıncı, omuz sargısı, yana yük, aktarma ekseni.
  const shape={
@@ -45412,10 +45403,12 @@ const FULL268=(()=>{
    const t0=FLUID269.sample(t,contact),lead=FLUID269.hip(t0),
      upper=FLUID269.shoulder(t0),follow=FLUID269.step(t0),eyes=FLUID269.eyes(t0);
    const fin=step>=2?1:(step===1?.67:.73),amount=(special?.91:fin)*(1-.48*unit180((motion||0)/2.9));
-   const turn=lead*yaw*dir*amount,shove=follow*push*front*amount,
+   const melee=c==='sovalye'||c==='bekci'||c==='dansci'||c==='rahip'||c==='rahibe';
+   const sweep=melee?(step>=2?1.46:1.24):1;
+   const turn=lead*yaw*dir*amount*sweep,shove=follow*push*front*amount,
      load=(FLUID269.press(t0)+(step>=2?.38:.09)*Math.max(0,1-Math.abs(t0)*3))*drop*amount,sway=(lead*.64+follow*.49)*lean*dir*amount;
    const U0=r.legL,U1=r.legR,K0=r.kneeL,K1=r.kneeR;
-   const planted=(!LOW||step>=2)&&!P.leap&&!P.jump&&!P.roll&&!P.dashS&&(motion||0)<1.2&&U0&&U1&&K0?.parent===U0&&K1?.parent===U1;
+   const planted=(!LOW||step>=2||melee)&&!P.leap&&!P.jump&&!P.roll&&!P.dashS&&(motion||0)<1.2&&U0&&U1&&K0?.parent===U0&&K1?.parent===U1;
    if(planted){
     r.hips.updateWorldMatrix(true,false);
     U0.updateWorldMatrix(false,false);U1.updateWorldMatrix(false,false);
@@ -45424,16 +45417,24 @@ const FULL268=(()=>{
     // The dancer's fast cross-step already opens the stance. Keep the
     // lower-body addition small there; the shoulders still carry the slash.
     const anchor=c==='dansci'?.36:1;
+    // Open before contact, hold through the turn, then recover both ankle targets.
+    if(melee){
+     const stance=phase(t0,-1,-.22)*(1-phase(t0,.27,1))*amount*anchor;
+     const span=V[12].subVectors(before[0],before[1]);span.y=0;
+     span.setLength(stance*(step>=2?.155:.115));
+     before[0].add(span);before[1].sub(span);
+     r.hips.position.y-=stance*(step>=2?.078:.048);
+    }
     r.hips.position.x+=sway*anchor;r.hips.position.z+=shove*anchor;r.hips.position.y-=load*anchor;
     r.hips.rotation.y+=turn*(c==='dansci'?.46:1);r.hips.rotation.z+=sway*.62*anchor;
     r.hips.updateWorldMatrix(false,false);
     pin(U0,K0,before[0],-1);pin(U1,K1,before[1],1);
    }
    // Upper body sails through instead of stopping at the hip's peak.
-   const chestYaw=shoulder*dir*amount*upper,dx=(upper*.16+follow*.10)*amount*front;
+   const chestYaw=shoulder*dir*amount*upper*sweep,dx=(upper*.16+follow*.10)*amount*front*sweep;
    r.chest.rotation.y+=chestYaw+(planted?.18:.55)*turn;
    r.chest.rotation.x+=dx;
-   r.chest.rotation.z+=sway*.83;
+   r.chest.rotation.z+=sway*.83*sweep;
    r.head.rotation.x-=dx*.67-eyes*.08*amount*front;
    r.head.rotation.y-=chestYaw*.50+turn*.38-eyes*.16*dir*amount;
    r.head.rotation.z-=sway*.76;
@@ -45553,10 +45554,23 @@ const FLUID269=(()=>{
 const TRACE271=(()=>{
  const kinds={sword:0,great:0,axe:1,hammer:1,mace:1,flail:1,scythe:2,spear:3,blades:4,dagger:4};
  const pigment=[0xf5b172,0xe7b47d,0xeb8c9c,0xf1c78d,0xc8f0ff];
- const models=new WeakMap(),casts=new WeakMap(),N=16,V=Array.from({length:6},()=>new THREE.Vector3());
+ const models=new WeakMap(),casts=new WeakMap(),N=32,V=Array.from({length:6},()=>new THREE.Vector3());
  const mat=new THREE.Matrix4(),inv=new THREE.Matrix4(),z0=new THREE.Vector3(0,0,0);
  let current=null,frame=-1;
- const rails=[];
+ const rails=[],ember=[1,.56,.21],ice=[.51,.86,1],rose=[1,.35,.49];
+ // Shed one fan along the measured tip tangent, even on a multi-target hit.
+ function scatter(a,q){
+  if(q.shed||a.n<2)return;
+  q.shed=true;
+  const tip=a.data[(a.head+N-1)%N].q,
+   v=V[4].subVectors(tip,a.data[(a.head+N-2)%N].q).normalize(),
+   color=q.kind===4?ice:q.kind===2?rose:ember;
+  for(let i=0;i<(LOW?3:8);i++){
+   const speed=1.6+.32*i,fan=(i%2?1:-1)*(.42+.17*i);
+   PA.emit(tip.x,tip.y,tip.z,v.x*speed-v.z*fan,.65+.32*(i%4)+v.y*.7,
+    v.z*speed+v.x*fan,.21+.022*i,.043+.012*(i%3),color,4,1.8,-1.5);
+  }
+ }
  function good(){
   return MODE==='play'&&Z?.kind==='dungeon'&&!SET.nf12&&!KOR182.reduce.matches&&FX13.on&&fxLv110()>0;
  }
@@ -45599,11 +45613,21 @@ const TRACE271=(()=>{
    uniforms:{tint:{value:new THREE.Color()},punch:{value:0}},
    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:`uniform vec3 tint;uniform float punch;varying vec2 v;
-    void main(){float strip=smoothstep(.015,.25,v.y)*(1.-smoothstep(.91,1.,v.y));
-    float gleam=exp(-42.*abs(v.y-.83));
-    vec3 ink=tint*(.48+.89*gleam)+vec3(.15,.12,.09)*gleam*punch;
-    float a=(.27+.40*punch)*strip*pow(max(v.x,0.),1.35)*(.72+.28*gleam);
-    gl_FragColor=vec4(ink,a);
+    void main(){
+     float age=1.-v.x;
+     float ridge=.89-.10*age*age;
+     float d=abs(v.y-ridge);
+     float hot=1.-smoothstep(.006,.038+.026*punch,d);
+     float glow=exp(-9.*d);
+     // Two cooling filaments separate from the bright edge behind the tip.
+     float echo=abs(v.y-ridge+.09+age*(.29+.048*sin(17.*age)));
+     float thread=abs(v.y-.46+.31*age+.04*sin(22.*age));
+     float lines=(1.-smoothstep(.003,.024,echo))+.65*(1.-smoothstep(.002,.018,thread));
+     float veil=smoothstep(.03,.66,v.y)*(1.-smoothstep(.93,1.,v.y));
+     float fade=smoothstep(0.,.80,v.x);
+     vec3 ink=tint*(.68+.84*glow+.46*lines)+vec3(1.,.86,.68)*hot*(.5+punch);
+     float a=(.17*veil+.34*glow+.58*hot+.39*lines)*fade*(.47+.66*punch);
+     gl_FragColor=vec4(ink,min(.97,a));
     #include <tonemapping_fragment>
     #include <encodings_fragment>
     }`});
@@ -45615,7 +45639,7 @@ const TRACE271=(()=>{
   if(w!==a.w){reset(a);a.w=w;}
   const t=samplingBox(w,k).tip;w.updateWorldMatrix(true,false);
   const q=V[1].copy(t).applyMatrix4(w.matrixWorld),
-   p=V[2].copy(t).lerp(z0,k===3?(wide?.45:.31):wide?.61:.44).applyMatrix4(w.matrixWorld);
+   p=V[2].copy(t).lerp(z0,k===3?(wide?.55:.36):wide?.85:.59).applyMatrix4(w.matrixWorld);
   const last=a.n?a.data[(a.head+N-1)%N]:null;
   if(last){
    const d=q.distanceToSquared(last.q);
@@ -45628,7 +45652,7 @@ const TRACE271=(()=>{
   a.pos.setXYZ(j,d.q.x+sign*side.x,d.q.y,d.q.z+sign*side.z);a.uv.setXY(j,age,sign<0?.18:.84);
  }
  function draw(a,current){
-  const life=current.fin?.215:.142;
+  const life=current.fin?.39:.245;
   while(a.n&&T-a.data[(a.head+N-a.n)%N].t>life)a.n--;
   let j=0;
   for(let k=1;k<a.n;k++){
@@ -45640,7 +45664,7 @@ const TRACE271=(()=>{
     // keeps the forward jab readable without drawing another arc.
     const side=V[3].set(y.q.z-y.p.z,0,y.p.x-y.q.x);
     if(side.lengthSq()<.001)side.set(1,0,0);
-    side.setLength(current.fin?.122:.078);
+    side.setLength(current.fin?.156:.092);
     spearPoint(a,j++,x,fx,-1,side);spearPoint(a,j++,x,fx,1,side);spearPoint(a,j++,y,fy,1,side);
     spearPoint(a,j++,x,fx,-1,side);spearPoint(a,j++,y,fy,1,side);spearPoint(a,j++,y,fy,-1,side);
    }
@@ -45655,7 +45679,7 @@ const TRACE271=(()=>{
   if(j){
    a.pos.needsUpdate=true;a.uv.needsUpdate=true;a.m.geometry.setDrawRange(0,j);
    a.m.material.uniforms.tint.value.setHex(pigment[current.kind]);
-   a.m.material.uniforms.punch.value=current.confirmed?.26+(current.fin?.74:.42)*Math.max(0,1-(T-current.impact)/.103):.14;
+   a.m.material.uniforms.punch.value=current.confirmed?.38+(current.fin?.92:.58)*Math.max(0,1-(T-current.impact)/.16):.12;
   }
  }
  function armed(r){return r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
@@ -45685,8 +45709,9 @@ const TRACE271=(()=>{
    const a=rail(0),dual=(r.wm10==='blades'&&r.weaponL10?.visible),b=dual&&!LOW?rail(1):null;
    const d=P.actDur,ph=d>0?P.actT/d:0,hit=d>0?(P.actContact07||d*.4)/d:.4;
    if(P.act&&P.actStamp===current.stamp&&ph>=Math.max(.08,hit-.30)&&ph<=Math.min(.91,hit+.41)){
-    const wide=current.confirmed&&T-current.impact<.071;
+    const wide=current.confirmed&&T-current.impact<.105;
     sample(a,current.w,current.kind,wide);
+    if(wide&&current.fin)scatter(a,current);
     if(b)sample(b,r.weaponL10,current.kind,current.confirmed&&T-current.impact>=.045&&T-current.impact<.12);
    }
    draw(a,current);if(b)draw(b,current);

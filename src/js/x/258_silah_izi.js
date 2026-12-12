@@ -3,10 +3,23 @@
 const TRACE271=(()=>{
  const kinds={sword:0,great:0,axe:1,hammer:1,mace:1,flail:1,scythe:2,spear:3,blades:4,dagger:4};
  const pigment=[0xf5b172,0xe7b47d,0xeb8c9c,0xf1c78d,0xc8f0ff];
- const models=new WeakMap(),casts=new WeakMap(),N=16,V=Array.from({length:6},()=>new THREE.Vector3());
+ const models=new WeakMap(),casts=new WeakMap(),N=32,V=Array.from({length:6},()=>new THREE.Vector3());
  const mat=new THREE.Matrix4(),inv=new THREE.Matrix4(),z0=new THREE.Vector3(0,0,0);
  let current=null,frame=-1;
- const rails=[];
+ const rails=[],ember=[1,.56,.21],ice=[.51,.86,1],rose=[1,.35,.49];
+ // Shed one fan along the measured tip tangent, even on a multi-target hit.
+ function scatter(a,q){
+  if(q.shed||a.n<2)return;
+  q.shed=true;
+  const tip=a.data[(a.head+N-1)%N].q,
+   v=V[4].subVectors(tip,a.data[(a.head+N-2)%N].q).normalize(),
+   color=q.kind===4?ice:q.kind===2?rose:ember;
+  for(let i=0;i<(LOW?3:8);i++){
+   const speed=1.6+.32*i,fan=(i%2?1:-1)*(.42+.17*i);
+   PA.emit(tip.x,tip.y,tip.z,v.x*speed-v.z*fan,.65+.32*(i%4)+v.y*.7,
+    v.z*speed+v.x*fan,.21+.022*i,.043+.012*(i%3),color,4,1.8,-1.5);
+  }
+ }
  function good(){
   return MODE==='play'&&Z?.kind==='dungeon'&&!SET.nf12&&!KOR182.reduce.matches&&FX13.on&&fxLv110()>0;
  }
@@ -49,11 +62,21 @@ const TRACE271=(()=>{
    uniforms:{tint:{value:new THREE.Color()},punch:{value:0}},
    vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:`uniform vec3 tint;uniform float punch;varying vec2 v;
-    void main(){float strip=smoothstep(.015,.25,v.y)*(1.-smoothstep(.91,1.,v.y));
-    float gleam=exp(-42.*abs(v.y-.83));
-    vec3 ink=tint*(.48+.89*gleam)+vec3(.15,.12,.09)*gleam*punch;
-    float a=(.27+.40*punch)*strip*pow(max(v.x,0.),1.35)*(.72+.28*gleam);
-    gl_FragColor=vec4(ink,a);
+    void main(){
+     float age=1.-v.x;
+     float ridge=.89-.10*age*age;
+     float d=abs(v.y-ridge);
+     float hot=1.-smoothstep(.006,.038+.026*punch,d);
+     float glow=exp(-9.*d);
+     // Two cooling filaments separate from the bright edge behind the tip.
+     float echo=abs(v.y-ridge+.09+age*(.29+.048*sin(17.*age)));
+     float thread=abs(v.y-.46+.31*age+.04*sin(22.*age));
+     float lines=(1.-smoothstep(.003,.024,echo))+.65*(1.-smoothstep(.002,.018,thread));
+     float veil=smoothstep(.03,.66,v.y)*(1.-smoothstep(.93,1.,v.y));
+     float fade=smoothstep(0.,.80,v.x);
+     vec3 ink=tint*(.68+.84*glow+.46*lines)+vec3(1.,.86,.68)*hot*(.5+punch);
+     float a=(.17*veil+.34*glow+.58*hot+.39*lines)*fade*(.47+.66*punch);
+     gl_FragColor=vec4(ink,min(.97,a));
     #include <tonemapping_fragment>
     #include <encodings_fragment>
     }`});
@@ -65,7 +88,7 @@ const TRACE271=(()=>{
   if(w!==a.w){reset(a);a.w=w;}
   const t=samplingBox(w,k).tip;w.updateWorldMatrix(true,false);
   const q=V[1].copy(t).applyMatrix4(w.matrixWorld),
-   p=V[2].copy(t).lerp(z0,k===3?(wide?.45:.31):wide?.61:.44).applyMatrix4(w.matrixWorld);
+   p=V[2].copy(t).lerp(z0,k===3?(wide?.55:.36):wide?.85:.59).applyMatrix4(w.matrixWorld);
   const last=a.n?a.data[(a.head+N-1)%N]:null;
   if(last){
    const d=q.distanceToSquared(last.q);
@@ -78,7 +101,7 @@ const TRACE271=(()=>{
   a.pos.setXYZ(j,d.q.x+sign*side.x,d.q.y,d.q.z+sign*side.z);a.uv.setXY(j,age,sign<0?.18:.84);
  }
  function draw(a,current){
-  const life=current.fin?.215:.142;
+  const life=current.fin?.39:.245;
   while(a.n&&T-a.data[(a.head+N-a.n)%N].t>life)a.n--;
   let j=0;
   for(let k=1;k<a.n;k++){
@@ -90,7 +113,7 @@ const TRACE271=(()=>{
     // keeps the forward jab readable without drawing another arc.
     const side=V[3].set(y.q.z-y.p.z,0,y.p.x-y.q.x);
     if(side.lengthSq()<.001)side.set(1,0,0);
-    side.setLength(current.fin?.122:.078);
+    side.setLength(current.fin?.156:.092);
     spearPoint(a,j++,x,fx,-1,side);spearPoint(a,j++,x,fx,1,side);spearPoint(a,j++,y,fy,1,side);
     spearPoint(a,j++,x,fx,-1,side);spearPoint(a,j++,y,fy,1,side);spearPoint(a,j++,y,fy,-1,side);
    }
@@ -105,7 +128,7 @@ const TRACE271=(()=>{
   if(j){
    a.pos.needsUpdate=true;a.uv.needsUpdate=true;a.m.geometry.setDrawRange(0,j);
    a.m.material.uniforms.tint.value.setHex(pigment[current.kind]);
-   a.m.material.uniforms.punch.value=current.confirmed?.26+(current.fin?.74:.42)*Math.max(0,1-(T-current.impact)/.103):.14;
+   a.m.material.uniforms.punch.value=current.confirmed?.38+(current.fin?.92:.58)*Math.max(0,1-(T-current.impact)/.16):.12;
   }
  }
  function armed(r){return r?.weapon?.visible&&r.weapon.parent===r.handR&&!r.kgw&&!r.roll10&&!P.dead&&!P.riding;}
@@ -135,8 +158,9 @@ const TRACE271=(()=>{
    const a=rail(0),dual=(r.wm10==='blades'&&r.weaponL10?.visible),b=dual&&!LOW?rail(1):null;
    const d=P.actDur,ph=d>0?P.actT/d:0,hit=d>0?(P.actContact07||d*.4)/d:.4;
    if(P.act&&P.actStamp===current.stamp&&ph>=Math.max(.08,hit-.30)&&ph<=Math.min(.91,hit+.41)){
-    const wide=current.confirmed&&T-current.impact<.071;
+    const wide=current.confirmed&&T-current.impact<.105;
     sample(a,current.w,current.kind,wide);
+    if(wide&&current.fin)scatter(a,current);
     if(b)sample(b,r.weaponL10,current.kind,current.confirmed&&T-current.impact>=.045&&T-current.impact<.12);
    }
    draw(a,current);if(b)draw(b,current);

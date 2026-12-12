@@ -1,5 +1,5 @@
 /* 255 · Kalça, diz, gövde, omuz ve baş aynı darbeyi taşır.
-   Mevcut ayak izi / gameplay kökü sabit; hasar veya zaman yazılmaz. */
+   Oyun kökü sabit; hasar veya zaman yazılmaz. */
 const FULL268=(()=>{
  // Yaw (kalça), ileri yığılma, basış basıncı, omuz sargısı, yana yük, aktarma ekseni.
  const shape={
@@ -69,10 +69,12 @@ const FULL268=(()=>{
    const t0=FLUID269.sample(t,contact),lead=FLUID269.hip(t0),
      upper=FLUID269.shoulder(t0),follow=FLUID269.step(t0),eyes=FLUID269.eyes(t0);
    const fin=step>=2?1:(step===1?.67:.73),amount=(special?.91:fin)*(1-.48*unit180((motion||0)/2.9));
-   const turn=lead*yaw*dir*amount,shove=follow*push*front*amount,
+   const melee=c==='sovalye'||c==='bekci'||c==='dansci'||c==='rahip'||c==='rahibe';
+   const sweep=melee?(step>=2?1.46:1.24):1;
+   const turn=lead*yaw*dir*amount*sweep,shove=follow*push*front*amount,
      load=(FLUID269.press(t0)+(step>=2?.38:.09)*Math.max(0,1-Math.abs(t0)*3))*drop*amount,sway=(lead*.64+follow*.49)*lean*dir*amount;
    const U0=r.legL,U1=r.legR,K0=r.kneeL,K1=r.kneeR;
-   const planted=(!LOW||step>=2)&&!P.leap&&!P.jump&&!P.roll&&!P.dashS&&(motion||0)<1.2&&U0&&U1&&K0?.parent===U0&&K1?.parent===U1;
+   const planted=(!LOW||step>=2||melee)&&!P.leap&&!P.jump&&!P.roll&&!P.dashS&&(motion||0)<1.2&&U0&&U1&&K0?.parent===U0&&K1?.parent===U1;
    if(planted){
     r.hips.updateWorldMatrix(true,false);
     U0.updateWorldMatrix(false,false);U1.updateWorldMatrix(false,false);
@@ -81,16 +83,24 @@ const FULL268=(()=>{
     // The dancer's fast cross-step already opens the stance. Keep the
     // lower-body addition small there; the shoulders still carry the slash.
     const anchor=c==='dansci'?.36:1;
+    // Open before contact, hold through the turn, then recover both ankle targets.
+    if(melee){
+     const stance=phase(t0,-1,-.22)*(1-phase(t0,.27,1))*amount*anchor;
+     const span=V[12].subVectors(before[0],before[1]);span.y=0;
+     span.setLength(stance*(step>=2?.155:.115));
+     before[0].add(span);before[1].sub(span);
+     r.hips.position.y-=stance*(step>=2?.078:.048);
+    }
     r.hips.position.x+=sway*anchor;r.hips.position.z+=shove*anchor;r.hips.position.y-=load*anchor;
     r.hips.rotation.y+=turn*(c==='dansci'?.46:1);r.hips.rotation.z+=sway*.62*anchor;
     r.hips.updateWorldMatrix(false,false);
     pin(U0,K0,before[0],-1);pin(U1,K1,before[1],1);
    }
    // Upper body sails through instead of stopping at the hip's peak.
-   const chestYaw=shoulder*dir*amount*upper,dx=(upper*.16+follow*.10)*amount*front;
+   const chestYaw=shoulder*dir*amount*upper*sweep,dx=(upper*.16+follow*.10)*amount*front*sweep;
    r.chest.rotation.y+=chestYaw+(planted?.18:.55)*turn;
    r.chest.rotation.x+=dx;
-   r.chest.rotation.z+=sway*.83;
+   r.chest.rotation.z+=sway*.83*sweep;
    r.head.rotation.x-=dx*.67-eyes*.08*amount*front;
    r.head.rotation.y-=chestYaw*.50+turn*.38-eyes*.16*dir*amount;
    r.head.rotation.z-=sway*.76;
