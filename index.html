@@ -42625,6 +42625,31 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   if(!named255.has(id))named255.set(id,{id,cue});
   return named255.get(id);
  }
+ // Second-slot showcase moves: lines/radii and active effects stay in the
+ // original skill. These keys only improve the on-screen body silhouette.
+ const spell261={
+  sovalye:['s_ezici',[[0,{}],[.155,{aR:-1.25,aL:-.83,aRz:-.29,chY:.24,lg:.10}],
+   [.28,{aR:-2.44,aL:-1.22,aRz:-.34,aLz:.20,chX:-.17,chY:.38,lg:.17,lk:-.085}],
+   [.42,{aR:-.56,aL:-.88,aRz:.11,aLz:.18,chX:.39,chY:-.18,lg:.35,fw:.16,lk:.075}],
+   [.556,{aR:-.33,aL:-.81,aRz:.29,chX:.34,chY:-.32,lg:.29,fw:.11}],
+   [.779,{aR:-.5,aL:-.81,aRz:.12,chX:.14,chY:-.11,lg:.13}],[1,{}]],.42],
+  bekci:['z_cakma',[[0,{}],[.115,{aR:-1.13,aL:-.72,aRz:-.42,chY:-.28,lg:.15}],
+   [.27,{aR:-2.39,aL:-1.06,aRz:-.47,aLz:-.16,chX:-.22,chY:-.39,chZ:.098,lg:.24}],
+   [.43,{aR:-.81,aL:-.68,aRz:.23,aLz:.14,chX:.43,chY:.19,chZ:-.055,lg:.38,fw:.101}],
+   [.58,{aR:-.55,aL:-.54,aRz:.46,chX:.31,chY:.39,lg:.34,lk:.102,fw:.08}],
+   [.813,{aR:-.53,aL:-.67,aRz:.19,chX:.13,chY:.13,lg:.134}],[1,{}]],.43],
+  cadi:['c_buzhalka',[[0,{}],[.135,{aR:-1.17,aL:-1.37,aRz:-.12,aLz:.10,chX:.09,lg:.16}],
+   [.253,{aR:-1.48,aL:-1.68,aRz:.23,aLz:-.26,chX:.18,chY:-.12,chZ:.045,lg:.274}],
+   [.39,{aR:-1.84,aL:-1.82,aRz:-.83,aLz:.79,chX:-.10,chY:.12,chZ:-.04,lg:.106}],
+   [.555,{aR:-1.56,aL:-1.63,aRz:-.74,aLz:.75,chX:-.05,lg:.103}],
+   [.782,{aR:-.92,aL:-.96,aRz:-.22,aLz:.24,lg:.077}],[1,{}]],.39],
+  rahip:['r_mizrak',[[0,{}],[.14,{aR:-.78,aL:-1.19,aLz:.22,aRz:-.3,chY:.29,lg:.081}],
+   [.27,{aR:-1.43,aL:-1.62,aRz:-.52,aLz:.27,chY:.44,chX:-.14,lg:.13}],
+   [.4,{aR:-1.86,aL:-.94,aRz:.139,aLz:.28,chY:-.24,chX:.15,fw:.11,lg:.171}],
+   [.53,{aR:-1.53,aL:-.73,aRz:.33,chY:-.45,chX:.11,lg:.159,fw:.067}],
+   [.76,{aR:-.87,aL:-.74,aRz:.16,chY:-.16,lg:.07}],[1,{}]],.4]
+ };
+ for(const [c,[skill,keys]] of Object.entries(spell261)){keys.cont253=true;ANIMS['scene261_'+c+'_'+skill]=keys;}
  const clips={},names=['light_a','light_b','light_c'];
  for(const c in basic){
   const row=clips[c]=[];
@@ -42783,6 +42808,16 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   const speed=unit180((s.spd||0)/4.2);
   m.pace+=(speed-m.pace)*(1-Math.exp(-dt*(speed>m.pace?14:10)));
   m.start=speed-m.pace;
+  const show=spell261[c];
+  if(show&&s.act&&s.act===p.act&&s.actDur>0&&p.actSk===SKILLS[show[0]]&&p.act!=='rollstrike'&&
+    (!r.vA||r.vA.n===(c==='cadi'?'v_dokuma':c==='rahip'?'v_firlat':'v_balyoz')||r.vA.n==='v_yaryar')){
+   if(r.vA)r.vA=null;
+   if(m.showStamp!==p.actStamp){m.showStamp=p.actStamp;m.showContact=impact180(p);}
+   const view=m.view,phase=unit180(s.actT/s.actDur);
+   view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;view.act='scene261_'+c+'_'+show[0];
+   view.actT=s.actDur*remap180(phase,m.showContact,show[2]);m.w=0;m.flow=0;
+   return draw.call(this,r,dt,view);
+  }
   if(s.act&&s.act===p.act&&s.actDur>0&&primary(p)){
    // 64_anim bütün sınıflarda temel saldırıyı aynı üç hareketle maskeliyordu.
    // Yalnız o geçici pozu bırak; sendeleme, zafer ve diğer beceriler korunur.
