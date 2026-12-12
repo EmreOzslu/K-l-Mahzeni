@@ -4660,6 +4660,63 @@ html body.mob #panel #pBody .row.bt5>:not(.tab):not(.bar14){padding-left:4px!imp
   background:rgba(16,13,11,.65)!important;padding:1px 5px!important;margin:0 0 1px!important;border-radius:2px;white-space:normal!important}
 }
 
+/* Kül Mahzeni · karartılmış demir, pirinç ve kor */
+#hud,#panel{--ink180:#100f10;--gold180:#e2bf86;--edge180:#876641;--font180:Inter,system-ui,sans-serif}
+body:is(.hud-mob,.hud-pc) #hud #plate{
+ opacity:1!important;background:linear-gradient(100deg,#100e0df5 0%,#151214d9 65%,transparent);
+ border-image:linear-gradient(90deg,#ad8150,transparent) 1;border-bottom:1px solid #876641}
+body #hud #plate #pTx :is(b,small){text-shadow:0 1px 2px black;letter-spacing:.03em}
+body #hud #plate #pTx b{color:#ffedcb!important;font-size:14px!important}
+body #hud #plate #pTx small{font:500 11px/1.25 var(--font180)!important;color:#d0bea4!important}
+body #hud #mmw{opacity:.94!important}
+body #hud #mmc{box-shadow:0 0 0 1px #161311,0 0 0 2px #9b764b,0 3px 13px #000a,inset 0 0 14px #000b!important}
+body.hud-mob #hud #hgm.hg-mbar{
+ background:linear-gradient(#30251d,#0c0a0b 30%,#141113)!important;
+ padding:5px 11px!important;border:1px solid #bb925b!important;border-radius:4px!important;
+ box-shadow:0 0 0 2px #110d0b,0 4px 10px #000c!important;gap:3px}
+body.hud-mob #hud #hgm .hg-row{height:18px;line-height:18px;box-shadow:0 0 0 1px #735636,inset 0 2px 5px black}
+body.hud-mob #hud #hgm .hg-row>span{font:750 16px/18px var(--font180);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+body.hud-mob #hud #hgm .hg-row>i{box-shadow:inset 0 1px #ffedb688,inset 0 -4px 5px #10070985}
+body.hud-mob #hud #mbH>i{background:linear-gradient(#e9674d,#aa2724 46%,#761815)!important}
+body.hud-mob #hud :is(#f0,#f1){
+ opacity:1!important;touch-action:manipulation;
+ background:radial-gradient(circle at 42% 34%,#48362c,#100c0c 72%)!important;
+ box-shadow:0 0 0 1px #c79e67,0 0 0 3px #171210,0 3px 9px #000c!important}
+body.hud-mob #hud :is(#f0,#f1)::after{content:"";position:absolute;inset:-5px;border-radius:50%;background:none}
+body.hud-mob #hud #slots .hs:not(.empty){
+ opacity:1!important;border-radius:50%!important;
+ background:radial-gradient(circle at 48% 32%,#4b372b,#161316 66%)!important;
+ box-shadow:inset 0 0 0 2px #17100d,inset 0 0 0 3px #a68555,0 0 0 1px #110d0a,0 4px 9px #0009!important}
+body.hud-mob #hud #slots #s0.hs{
+ background:radial-gradient(ellipse at 50% 35%,#873729,#48191a 57%,#1a0f0d 74%)!important;
+ box-shadow:inset 0 0 0 2px #261915,inset 0 0 0 3px #dcb578,inset 0 0 13px 5px #10080a,0 0 0 2px #201513,0 4px 12px #000b!important}
+body.hud-mob #hud #slots #s0 .hg-skull{color:#ffe6bc;filter:drop-shadow(0 2px 1px #170d08)}
+body.hud-mob #hud #slots .hs.empty{opacity:.8!important;border:1px dashed #a48a66!important;color:#dac6a5!important;background:#100f10bd!important}
+body.hud-mob #hud #slots .hs:active,body.hud-mob #hud :is(#f0,#f1):active{filter:brightness(1.45)!important}
+body.hud-pc #hud #slots .hs{box-shadow:inset 0 0 0 1px #cca366,0 0 0 2px #120f0e,0 3px 10px #0009!important}
+html body #panel{
+ background:radial-gradient(ellipse at 50% 0,#34281e88,transparent 64%),linear-gradient(130deg,#181719fa,#100f12fa)!important;
+ border:1px solid #896a44!important;box-shadow:inset 0 0 0 3px #120f0d,inset 0 0 0 4px #60482f,0 12px 40px #000b!important}
+html body #panel .ph{background:linear-gradient(100deg,#35271e,#191619 52%,#211c1a)!important;border-bottom:1px solid #ae8956!important}
+html body #panel #pTitle{font-size:clamp(15px,2vw,21px)!important;letter-spacing:.07em!important;color:#f1d8ad!important}
+html body #panel #pClose{border:1px solid #997348!important;color:#f4d6a1!important;background:#241d1a!important;min-width:44px;min-height:40px}
+html body #panel #pBody :is(.tip,.cmpStats,.bagw,.st5,.arm15,.tab,.btn,input){
+ font-family:var(--font180)!important;letter-spacing:.01em;text-transform:none}
+html body #panel :is(#pBody,#pTabs) .tab.on{
+ color:#ffebbd!important;background:linear-gradient(#433121,#2a211c)!important;
+ box-shadow:inset 0 -3px #e0b676,inset 0 1px #745532!important}
+html body #panel #pBody .inv5 .ic5.e:not(.sl){background:#141315!important;border:1px solid #3b332b!important;box-shadow:inset 0 2px 4px #0008!important}
+html body #panel #pBody .inv5 .ic5.e:not(.sl)::before,
+html body #panel #pBody .inv5 .ic5.e:not(.sl)::after{display:none!important}
+html body #panel #pBody .inv5 .ic5.sel{outline:2px solid #ffe3a3!important;outline-offset:-2px}
+html body #panel #pBody .inv5 .tip{background:linear-gradient(155deg,#241f1c,#121113 60%)!important;border-color:#715636!important}
+html body #panel #pBody .cmpStats{border:1px solid #55412b;border-radius:3px;overflow:hidden}
+html body #panel #pBody .cmpStats header{background:linear-gradient(90deg,#493421,#281e18)}
+html body #panel :is(button,input):focus-visible{outline:2px solid #ffe1a5!important;outline-offset:-2px}
+html body.mob #panel #pBody .bt5{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#997348 #151211;scroll-snap-type:x proximity}
+html body.mob #panel #pBody .bt5 .tab{scroll-snap-align:start;min-height:calc(36px / var(--pz,1))!important}
+html body.mob #panel #pBody .inv5 .tip :is(.btn,button){min-height:calc(40px / var(--pz,1))!important}
+
 /* 2D animated folio: neutral matte while a portrait loads; no underlying 3D preview. */
 .classArt174{display:none}
 body.creator-art174 #wrap{visibility:hidden}
