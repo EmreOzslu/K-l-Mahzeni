@@ -1,4 +1,15 @@
 {
   "version": 1,
-  "claims": {}
+  "claims": {
+    "FAB-COMBAT-0456": {
+      "agent": "manual",
+      "branch": "dot/ultra-combat-0456",
+      "paths": [
+        "src/js/gorsel/99zzzzzzz_cls17.js",
+        "src/js/x/180_oyun_hareket.js"
+      ],
+      "id": "fab-combat-0456",
+      "base": "2bf9c8b12ea9de5d3008a89bb6ee21cb018ebd2e"
+    }
+  }
 }
