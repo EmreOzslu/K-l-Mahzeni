@@ -55,6 +55,16 @@
       "paths": [
         "src/js/x/125_klip.js"
       ]
+    },
+    "KM-RED-CARRY": {
+      "agent": "gpt-6.3-astra",
+      "id": "km-red-carry",
+      "branch": "dot/km-red-carry",
+      "base": "6fbe6e1d95f8a3cdca7fd930b309999ac1259660",
+      "paths": [
+        "src/js/x/213_pelerin_akisi.js",
+        "src/js/x/214_silah_tutus.js"
+      ]
     }
   }
 }
