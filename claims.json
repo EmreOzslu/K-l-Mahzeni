@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-AYNA-HILAL-0828": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-ayna-hilal-0828",
-      "branch": "dot/ultra-ayna-hilal-0828",
-      "base": "c81b38d3af04bae277e55864280141e73672c1c6",
-      "paths": [
-        "src/js/x/199_hilal_bicaklari.js"
-      ]
-    },
     "FAB-RAHIP-KECE-0831": {
       "agent": "gpt-6.3-astra",
       "id": "fab-rahip-kece-0831",
@@ -20,6 +11,15 @@
         "tools/tests/kiyamet.py",
         "tools/blender/kece_muhur.py",
         "assets/hero/kecemuhur.glb"
+      ]
+    },
+    "FAB-SOVALYE-KUL-0835": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-sovalye-kul-0835",
+      "branch": "dot/ultra-sovalye-kul-0835",
+      "base": "61f62fbbe231a02cdc8b2e0b74f7322fe06f45a1",
+      "paths": [
+        "src/js/x/200_kul_kilici.js"
       ]
     }
   }
