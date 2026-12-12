@@ -4,6 +4,7 @@ const GEAR222Ready=new Set(['weapon','armor','helm']);
 // Stock kalıplarına yeni silüet; nadirlik rulu ve eski seri ayrı kalır.
 const SPEAR241=['Kül Harmanı','Vardek’in Tırnağı','Yarık Güneş'];
 const BOW242=['Yel Sürgünü','Ayaz Dişi','Kırık Ayın Yayı'];
+const CHAIN243={armor:'Çan Dökümcüsünün Göğüslüğü',helm:'Çan Dökümcüsünün Miğferi'};
 const GEAR222={
  sovalye:{m:'sword',armor:['İsli Çırak Yeleği','Kırık Kayış Göğüslüğü','Dövme Ocak Zırhı','Körükçü Muhafazası','Kor Nöbetçisi Plakası','Sönmeyen Ocağın Zırhı'],helm:['Yamalar Başlığı','Yarım Demir Siper','Körükçü Tolgası','Kor Alınlığı','Ocak Muhafızı Miğferi','Kül Hükümdarının Siperliği'],weapon:['Çentikli Demir','Körük Ağzı','Perçin Usturası','Yemin Palası','Ocak Dilimi','Körüğün Yemini','Kara Örsün Dişi','Sönmeyen Ocağın Ağzı']},
  bekci:{m:'flail',armor:['Hamal Omuzluğu','Kapı İşçisi Kuşağı','Sarnıç Göğüslüğü','Düğüm Bekçisi Zırhı','Mühür Kırılmazı','Yedinci Kapının Zırhı'],helm:['İpçi Başlığı','İsli Burunluk','Sarnıç Siperi','Düğüm Miğferi','Kilittaşının Tacı','Yedinci Kapının Miğferi'],weapon:['Kuyu Çekülü','Kırık Kilit','Hamalın Ağırlığı','Sarnıç Çanı','Düğüm Sökücü','Mühür Tokmağı','Yedinci Sürgü','Kapanmayan Kapı']},
@@ -23,6 +24,7 @@ const GEAR222={
  }
  for(const n of SPEAR241)GEARBASE222.set(n,{n,cls:'rahibe',m:'spear'});
  for(const n of BOW242)GEARBASE222.set(n,{n,cls:'avci',m:'bow'});
+ for(const n of Object.values(CHAIN243))GEARBASE222.set(n,{n});
  Object.freeze(GEAR222);
  // Eşsiz/mitik üreticiler içte sıradan kalıp çeker; bu geçici kalıp koleksiyona girmez.
  let named=0;
@@ -40,9 +42,12 @@ const GEAR222={
   let tier,n;
   if(h%100>=55){
    const extra=cls==='rahibe'?SPEAR241:cls==='avci'?BOW242:null;
-   if(!extra||slot!=='weapon'||h%100>=70)return it;
-   const j=it.rar===3&&it.il>=26?2:it.rar>=1&&it.il>=11?1:0;
-   tier=8+j;n=extra[j];
+   if(cls==='bekci'&&CHAIN243[slot]&&it.rar===3&&it.il>=24&&h%100<70){tier=6;n=CHAIN243[slot];}
+   else{
+    if(!extra||slot!=='weapon'||h%100>=70)return it;
+    const j=it.rar===3&&it.il>=26?2:it.rar>=1&&it.il>=11?1:0;
+    tier=8+j;n=extra[j];
+   }
   }else{
    const lv=slot==='weapon'?weaponLv:levels,rr=slot==='weapon'?weaponR:rarities;
    tier=lv.length-1;

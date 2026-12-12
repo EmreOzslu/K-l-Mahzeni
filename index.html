@@ -43067,6 +43067,7 @@ const GEAR222Ready=new Set(['weapon','armor','helm']);
 // Stock kalıplarına yeni silüet; nadirlik rulu ve eski seri ayrı kalır.
 const SPEAR241=['Kül Harmanı','Vardek’in Tırnağı','Yarık Güneş'];
 const BOW242=['Yel Sürgünü','Ayaz Dişi','Kırık Ayın Yayı'];
+const CHAIN243={armor:'Çan Dökümcüsünün Göğüslüğü',helm:'Çan Dökümcüsünün Miğferi'};
 const GEAR222={
  sovalye:{m:'sword',armor:['İsli Çırak Yeleği','Kırık Kayış Göğüslüğü','Dövme Ocak Zırhı','Körükçü Muhafazası','Kor Nöbetçisi Plakası','Sönmeyen Ocağın Zırhı'],helm:['Yamalar Başlığı','Yarım Demir Siper','Körükçü Tolgası','Kor Alınlığı','Ocak Muhafızı Miğferi','Kül Hükümdarının Siperliği'],weapon:['Çentikli Demir','Körük Ağzı','Perçin Usturası','Yemin Palası','Ocak Dilimi','Körüğün Yemini','Kara Örsün Dişi','Sönmeyen Ocağın Ağzı']},
  bekci:{m:'flail',armor:['Hamal Omuzluğu','Kapı İşçisi Kuşağı','Sarnıç Göğüslüğü','Düğüm Bekçisi Zırhı','Mühür Kırılmazı','Yedinci Kapının Zırhı'],helm:['İpçi Başlığı','İsli Burunluk','Sarnıç Siperi','Düğüm Miğferi','Kilittaşının Tacı','Yedinci Kapının Miğferi'],weapon:['Kuyu Çekülü','Kırık Kilit','Hamalın Ağırlığı','Sarnıç Çanı','Düğüm Sökücü','Mühür Tokmağı','Yedinci Sürgü','Kapanmayan Kapı']},
@@ -43086,6 +43087,7 @@ const GEAR222={
  }
  for(const n of SPEAR241)GEARBASE222.set(n,{n,cls:'rahibe',m:'spear'});
  for(const n of BOW242)GEARBASE222.set(n,{n,cls:'avci',m:'bow'});
+ for(const n of Object.values(CHAIN243))GEARBASE222.set(n,{n});
  Object.freeze(GEAR222);
  // Eşsiz/mitik üreticiler içte sıradan kalıp çeker; bu geçici kalıp koleksiyona girmez.
  let named=0;
@@ -43103,9 +43105,12 @@ const GEAR222={
   let tier,n;
   if(h%100>=55){
    const extra=cls==='rahibe'?SPEAR241:cls==='avci'?BOW242:null;
-   if(!extra||slot!=='weapon'||h%100>=70)return it;
-   const j=it.rar===3&&it.il>=26?2:it.rar>=1&&it.il>=11?1:0;
-   tier=8+j;n=extra[j];
+   if(cls==='bekci'&&CHAIN243[slot]&&it.rar===3&&it.il>=24&&h%100<70){tier=6;n=CHAIN243[slot];}
+   else{
+    if(!extra||slot!=='weapon'||h%100>=70)return it;
+    const j=it.rar===3&&it.il>=26?2:it.rar>=1&&it.il>=11?1:0;
+    tier=8+j;n=extra[j];
+   }
   }else{
    const lv=slot==='weapon'?weaponLv:levels,rr=slot==='weapon'?weaponR:rarities;
    tier=lv.length-1;
@@ -43363,18 +43368,44 @@ const GEAR223=(()=>{
    if(t===5) b.disk(0,y+h*.59,z+rz*1.19,.024,.032,.016,pig,H,1,clz===1?8:4);
   }
  }
+ function bell243(b,r,slot){
+  const [wa,sh,y,z]=r,body='spine_03',H='head',coal=0x393e38,iron=0x726b54,brass=0xac8d54;
+  if(slot==='armor'){
+   armor(b,r,5);
+   // Sağdaki döküm çanı silueti, soldaki kısa ve geniş mafsal. Yüzeyde kabartma ve ayrı perçin hattı.
+   b.leaf([[.053,sh-.067,.187,.036,.004,.015],[.145,sh-.025,.149,.062,.018,.038],
+     [.223,sh-.044,.114,.068,.031,.060],[.243,sh-.149,.093,.046,.026,.041],[.224,sh-.193,.073,.027,.016,.018]],coal,brass,[body,'upperarm_l',.4]);
+   b.leaf([[-.065,sh-.073,.176,.028,.011,.015],[-.138,sh-.076,.159,.051,.022,.022],
+     [-.199,sh-.147,.127,.041,.024,.033],[-.190,sh-.178,.115,.02,.004,.012]],iron,brass,[body,'upperarm_r',.39]);
+   b.leaf([[0,wa+.17,.243,.048,.007,.016],[0,wa+.251,.244,.071,.012,.031],[0,wa+.292,.245,.039,.008,.02],
+     [0,wa+.338,.232,.024,.004,.015]],coal,brass,body);
+   for(const side of [-1,1])for(let i=0;i<3;i++)b.disk(side*(.042+i*.03),wa+.285+.018*i,.247-.016*i,.008,.008,.006,brass,body,1,5);
+  }else{
+   helm(b,r,4);
+   b.leaf([[0,y+.072,z+.103,.046,.004,.012],[0,y+.110,z+.10,.069,.005,.021],
+    [0,y+.168,z+.055,.077,.010,.024],[0,y+.195,z-.016,.061,.012,.015],[0,y+.180,z-.072,.034,.003,.006]],coal,brass,H);
+   for(const side of [-1,1]){
+    b.leaf([[side*.071,y+.095,z+.089,.027,.005,.017],[side*.112,y+.072,z+.097,.022,.013,.020],
+     [side*.133,y+.013,z+.071,.022,.014,.017],[side*.129,y-.052,z+.048,.016,.012,.006]],iron,brass,H);
+    b.disk(side*.082,y+.087,z+.098,.011,.011,.010,brass,H,1,6);
+   }
+   b.disk(0,y+.124,z+.121,.014,.027,.011,brass,H,1,6);
+  }
+ }
  function active(cls,slot,t,ref){
-  const row=rows[cls];if(!row||!ref?.isSkinnedMesh||!Number.isInteger(t)||t<0||t>5)return null;
+  const row=rows[cls],bell=cls==='bekci'&&t===6;
+  if(!row||!ref?.isSkinnedMesh||!Number.isInteger(t)||t<0||(t>5&&!bell))return null;
   const id=cls+'/'+slot+'/'+t,have=cache.get(id);if(have)return have;
-  const b=builder(ref);if(slot==='armor')armor(b,row,t);else if(slot==='helm')helm(b,row,t);else return null;
+  const b=builder(ref),m=Math.min(5,t);
+  if(bell)bell243(b,row,slot);else if(slot==='armor')armor(b,row,t);else if(slot==='helm')helm(b,row,t);else return null;
   const geometry=b.finish(), material=new THREE.MeshStandardMaterial({
-   vertexColors:true,metalness:metals[t],roughness:rough[t],side:THREE.DoubleSide,
+   vertexColors:true,metalness:metals[m],roughness:rough[m],side:THREE.DoubleSide,
    envMapIntensity:1.08
   });
   const base=ref.material;
   if(base?.userData?.rim170){material.userData.rim170=base.userData.rim170;material.userData.kafesTint=base.userData.kafesTint;
    material.onBeforeCompile=rim170;material.customProgramCacheKey=()=>'rim170-kafes';}
-  const part={geometry,material,cape:slot==='armor'&&t>=4?mantle(ref,row,t):null};cache.set(id,part);return part;
+  const part={geometry,material,cape:slot==='armor'&&t>=4?mantle(ref,row,m):null};cache.set(id,part);return part;
  }
  // Yün ile metal aynı yansımayı paylaşmasın. Tüm sınıflarda tek mat malzeme.
  const wool=new THREE.MeshStandardMaterial({vertexColors:true,metalness:0,roughness:.98,
