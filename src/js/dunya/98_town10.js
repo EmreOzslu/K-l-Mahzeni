@@ -1,6 +1,6 @@
 /* ================= 1.0.6+ · Yaşayan Kül Kalesi: NPC iş döngüleri + oyuncuya dönme, 3 görev veren (Barlas/İlyas/Mira), 18→30 canlı aktör (muhafız, işçi, sığınmacı, köpek, at, fare, kuzgun), bark balonları, konumsal ses, patron sancakları ================= */
 PERSIST.push('tq10');
-const TL10={on:false,zid:-1,act:[],npc:[],qg:{},raven:[],t:0,bark:null,barkT:0,barkCd:0,snd:{fire:0,lute:0},acts:-1,ped:null};
+const TL10={on:false,zid:-1,act:[],npc:[],qg:{},qgWait:[],actWait:[],raven:[],t:0,bark:null,barkT:0,barkCd:0,snd:{fire:0,lute:0},acts:-1,ped:null};
 const TLV10=new THREE.Vector3();
 function tlDist10(x,z){return Math.abs(x-P.x)+Math.abs(z-P.z);}
 /* Only free-standing background actors use reservation checks; quest stations keep their authored positions. */
@@ -54,12 +54,23 @@ function qIcon10(s){const k=s===0?'n':s===1?'p':'d';if(QIC10[k])return QIC10[k];
  x.lineWidth=7;x.strokeStyle='rgba(0,0,0,.85)';const t=s===0?'!':'?';x.strokeText(t,32,35);x.fillStyle=s===0?'#ffd040':s===1?'#c8c8d0':'#7fe0ff';x.fillText(t,32,35);
  const m=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false});QIC10[k]=m;return m;}
 function qgIcons10(){if(!P)return;const T=tq10();for(const k in TL10.qg){const g=TL10.qg[k];if(g&&g.icon)g.icon.material=qIcon10(T[k].s);}}
-function qgSpawn10(z){for(const k in QG10){if(TL10.qg[k])continue;const Q=QG10[k],fp=tlFree10(Q.x,Q.y);
+/* Etkileşim/işaret ilk karede hazır; pahalı rig bir sonraki bütçeli dilimde eklenir. */
+function qgSpawn10(z,key){
+ if(key!==undefined){const g=TL10.qg[key],Q=QG10[key];if(!g||g.rig||!Q)return;
   const rig=buildRig({rig:'hum',col:Q.col,skin:Q.skin,eye:0x222222,hood:Q.hood||null,cloak:Q.cloak||null,helm:Q.helm||null,pads:Q.pads||null,wpn:Q.wpn||null});
-  rig.root.position.set(fp.x,0,fp.z);rig.yaw.rotation.y=Math.atan2(30-fp.x,26-fp.z);rig.role10=k==='ilyas'?'lute':'qg';rig.ph10=Math.random();rig.lk10=0;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
+  rig.yaw.rotation.y=Math.atan2(30-g.x,26-g.z);rig.role10=key==='ilyas'?'lute':'qg';rig.ph10=Math.random();rig.lk10=0;
+  rig.root.position.set(g.x,0,g.z);z.group.add(rig.root);g.it.g=rig.root;z.anim.push({t:'npc',r:rig});g.rig=rig;
+  return;
+ }
+ for(const k in QG10){if(TL10.qg[k])continue;const Q=QG10[k],fp=tlFree10(Q.x,Q.y);
   const icon=new THREE.Sprite(qIcon10(0));icon.scale.set(.55,.55,1);icon.position.set(fp.x,2.75,fp.z);z.group.add(icon);
-  z.labels.push({x:fp.x,y:2.3,z:fp.z,t:Q.n,sub:Q.sub});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:Q.n+' · konuş',g:rig.root,act(){npcFace144(rig,P.x-fp.x,P.z-fp.z);try{sfx('ui_tab');}catch(e){}qgTalk10(k);}});
-  TL10.qg[k]={rig,icon,x:fp.x,z:fp.z};}qgIcons10();}
+  const g={rig:null,icon,x:fp.x,z:fp.z,it:null};
+  g.it={kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:Q.n+' · konuş',g:icon,act(){if(g.rig)npcFace144(g.rig,P.x-g.it.x,P.z-g.it.z);try{sfx('ui_tab');}catch(e){}qgTalk10(k);}};
+  z.labels.push({x:fp.x,y:2.3,z:fp.z,t:Q.n,sub:Q.sub});z.inter.push(g.it);TL10.qg[k]=g;TL10.qgWait.push(k);
+ }
+ TL10.qgWait.sort((a,b)=>{const x=TL10.qg[a],y=TL10.qg[b];return (x.x-P.x)**2+(x.z-P.z)**2-((y.x-P.x)**2+(y.z-P.z)**2);});
+ qgIcons10();
+}
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);if(!r||Z!==TOWN||!dt)return;try{if(r.role10==='lute'){const T2=(r.ph10+=dt);r.armL.rotation.x=-.9;r.armL.rotation.z=.3;r.armR.rotation.x=-.75+Math.sin(T2*9)*.12;r.head.rotation.x=-.12+Math.sin(T2*.7)*.05;
    if(T2%2.6<dt&&tlDist10(r.root.position.x,r.root.position.z)<9){const b=[196,233,262,294,349][RI(0,4)];for(let i=0;i<3;i++)setTimeout(()=>tlSfx10(b*[1,1.25,1.5][i],.5,'triangle',.035,r.root.position.x,r.root.position.z),i*90);}}
   else if(r.role10==='qg'){r.chest.rotation.x+=-.04;r.head.rotation.y=Math.sin((r.ph10+=dt)*.3)*.3;}
@@ -100,9 +111,11 @@ function tlPick10(o){/* bir sonraki hedef: aynı mahallede, düz yolda (duvar yo
 function tlSync10(z,n){const lim=Math.min(n,ACTDEF10.length),existing=new Set();
  for(let i=TL10.act.length-1;i>=0;i--){const o=TL10.act[i];if(o.h29)continue;if(o.i<lim){existing.add(o.i);continue;}
   z.group.remove(o.root);if(o.inter){const j=z.inter.indexOf(o.inter);if(j>=0)z.inter.splice(j,1);}TL10.act.splice(i,1);}
- for(let i=0;i<lim;i++){if(existing.has(i))continue;try{const o=tlMk10(ACTDEF10[i],i,z);if(o)TL10.act.push(o);}catch(e){console.warn('town98 aktör',e);}}
+ TL10.actWait.length=0;for(let i=0;i<lim;i++)if(!existing.has(i))TL10.actWait.push(i);
  TL10.n=n;}
-function tlBuild10(z){TL10.zid=z.id;TL10.act.length=0;TL10.qg={};TL10.acts=-1;TL10.ped=null;tlSync10(z,tlActorCount10());}
+function tlFill10(z){if(TL10.qgWait.length){const k=TL10.qgWait.shift();try{qgSpawn10(z,k);}catch(e){console.warn('town98 görevli',e);}return;}
+ for(let n=0;n<2&&TL10.actWait.length;n++){const i=TL10.actWait.shift();try{const o=tlMk10(ACTDEF10[i],i,z);if(o)TL10.act.push(o);}catch(e){console.warn('town98 aktör',e);}}}
+function tlBuild10(z){TL10.zid=z.id;TL10.act.length=0;TL10.qg={};TL10.qgWait.length=0;TL10.acts=-1;TL10.ped=null;tlSync10(z,tlActorCount10());}
 function tlPedestals10(z){const n=Math.min(ACTS.length,P.acts||0);if(TL10.acts===n)return;TL10.acts=n;if(TL10.ped){z.group.remove(TL10.ped);}const g=new THREE.Group();const M=propMats();
  for(let a=0;a<n;a++){const sp=tlFree10(17.5,19+a*2.8),x=sp.x,y=sp.z;const p=new THREE.Group();p.position.set(x,0,y);p.rotation.y=Math.PI/2;
   mesh(RG.box,M.stoneD,p,0,.3,0,.7,.6,.7);mesh(RG.cyl,M.woodD,p,0,1.5,0,.04,2.2,.04);const cl=mkMat(parseInt((ACTS[a].ban||'#6a1a14').slice(1),16),{ds:1});mesh(RG.box,cl,p,0,2.0,.03,.45,.75,.02);g.add(p);}
@@ -149,7 +162,7 @@ function tlStep10(o,dt){const k=o.kind;
 XTICK.push(dt=>{if(!P||!TOWN||Z!==TOWN){if(TL10.bark&&TL10.barkT>0){TL10.bark.style.display='none';TL10.barkT=0;}return;}
  if(TL10.zid!==TOWN.id){tlBuild10(TOWN);tlMapNpcs10(TOWN);qgSpawn10(TOWN);}
  else if(TL10.n!==tlActorCount10())tlSync10(TOWN,tlActorCount10());
- tlPedestals10(TOWN);
+ tlFill10(TOWN);tlPedestals10(TOWN);
  /* LOD: 20+ birim gizli ve 5 Hz; 12–20 arası 20 Hz; 12 içi her kare */
  for(const o of TL10.act){const d=Math.abs(o.x-P.x)+Math.abs(o.z-P.z)*.8;const de=Math.hypot(o.x-P.x,o.z-P.z),far=o.kind!=='raven'&&(o.far10?de>25:de>28);/* sis 15–31: 28 m ötesi zaten sisle örtülü; histerezis kıpırtıyı önler */o.far10=far;if(!o.h29)o.root.visible=!far;const hz=far?.2:d>14?.05:0;o.acc+=dt;if(o.acc<hz)continue;const sdt=Math.min(.25,o.acc);o.acc=0;tlStep10(o,sdt);}
  barkTick10(dt);
