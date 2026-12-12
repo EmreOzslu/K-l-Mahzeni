@@ -1,15 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-ARB-CIFTE-1035": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-arb-cifte-1035",
-      "branch": "dot/ultra-arb-cifte-1035",
-      "base": "9f97b4f11f13d69acbfd2cab2a37fbf9aeb0e018",
-      "paths": [
-        "src/js/x/206_cifte_arbalet.js"
-      ]
-    },
     "FAB-ARB-TAHKIM-1057": {
       "agent": "gpt-6.3-astra",
       "id": "fab-arb-tahkim-1057",
@@ -20,6 +11,15 @@
         "tools/tests/kiyamet.py",
         "tools/blender/tahkim_muhru.py",
         "assets/hero/tahkimmuhru.glb"
+      ]
+    },
+    "FAB-MIZRAK-GONDER-1128": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-mizrak-gonder-1128",
+      "branch": "dot/ultra-mizrak-gonder-1128",
+      "base": "8c4397dfb74b1a86f06d594cbff695ee377d8a3c",
+      "paths": [
+        "src/js/x/207_kizil_gonder.js"
       ]
     }
   }
