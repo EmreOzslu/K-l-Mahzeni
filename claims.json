@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-ARB-SIPER-0756": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-arb-siper-0756",
-      "branch": "dot/ultra-arb-siper-0756",
-      "base": "9af2d8633c003cd46199ba1830ebd54599ec0d26",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/siper_kusagi.py",
-        "assets/hero/siperkusagi.glb"
-      ]
-    },
     "FAB-CADI-KURE-0758": {
       "agent": "gpt-6.3-astra",
       "id": "fab-cadi-kure-0758",
@@ -20,6 +8,18 @@
       "base": "cbe1177dd00153bb61b97aebf2d59d369d5cf8b4",
       "paths": [
         "src/js/x/194_ruh_kuresi.js"
+      ]
+    },
+    "FAB-AYNA-PROVA-0802": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-ayna-prova-0802",
+      "branch": "dot/ultra-ayna-prova-0802",
+      "base": "949b419614751ec179b40ae56ac1dbea94ab567b",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/prova_izi.py",
+        "assets/hero/provaizi.glb"
       ]
     }
   }
