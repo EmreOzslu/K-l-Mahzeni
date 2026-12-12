@@ -1,16 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "KM-ULTRA-BOW": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-ultra-bow",
-      "branch": "dot/km-ultra-bow",
-      "base": "634cb46625e8f1f244690eaaf6548ad6d7849c42",
-      "paths": [
-        "src/js/x/224_yeni_silahlar.js",
-        "tools/tests/km224_bow.cjs"
-      ]
-    },
     "KM-TOUCH-TARGETS": {
       "agent": "gpt-6.3-astra",
       "id": "km-touch-targets",
@@ -18,15 +8,6 @@
       "base": "34d9d346294f64505ff2bde0bc2b1340d4840922",
       "paths": [
         "src/css/228_dokunma_hedef.css"
-      ]
-    },
-    "KM-RED-BODY": {
-      "agent": "gpt-6.3-astra",
-      "id": "km-red-body",
-      "branch": "dot/km-red-body",
-      "base": "6fbe6e1d95f8a3cdca7fd930b309999ac1259660",
-      "paths": [
-        "src/js/x/125_klip.js"
       ]
     },
     "KM-RED-CARRY": {
