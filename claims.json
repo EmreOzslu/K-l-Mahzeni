@@ -1,18 +1,6 @@
 {
   "version": 1,
   "claims": {
-    "FAB-MIZRAK-KIZIL-0846": {
-      "agent": "gpt-6.3-astra",
-      "id": "fab-mizrak-kizil-0846",
-      "branch": "dot/ultra-mizrak-kizil-0846",
-      "base": "c89e8c759ccef85f036051dc0d5a852b2d3b7e03",
-      "paths": [
-        "src/js/x/183_kiyamet.js",
-        "tools/tests/kiyamet.py",
-        "tools/blender/kizil_dis.py",
-        "assets/hero/kizildis.glb"
-      ]
-    },
     "FAB-RAHIP-OLUM-0852": {
       "agent": "gpt-6.3-astra",
       "id": "fab-rahip-olum-0852",
@@ -20,6 +8,18 @@
       "base": "c548264923b8a9926ee628fd912af106056f641f",
       "paths": [
         "src/js/x/203_olum_tirpani.js"
+      ]
+    },
+    "FAB-AVCI-PUSU-0854": {
+      "agent": "gpt-6.3-astra",
+      "id": "fab-avci-pusu-0854",
+      "branch": "dot/ultra-avci-pusu-0854",
+      "base": "07ad9d16acd87c49d58cbb538d94c27c54ac520e",
+      "paths": [
+        "src/js/x/183_kiyamet.js",
+        "tools/tests/kiyamet.py",
+        "tools/blender/sessiz_pusu.py",
+        "assets/hero/sessizpusu.glb"
       ]
     }
   }
