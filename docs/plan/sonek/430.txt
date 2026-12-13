@@ -1,0 +1,3 @@
+dal: claude/masaustu-hud
+tarih: 2026-12-13
+modül: src/js/x/430_masaustu_hud.js
