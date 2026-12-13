@@ -546,7 +546,7 @@
 | `x/426_omuz_kusagi.js` | 426 · Omuz kuşağı: GLB kahramanda köprücük kemikleri kolu izler (kürek-kol ritmi). | 3 |
 | `x/427_cadi_durus.js` | 427 · Fırtına Cadısı tam duruşu: atölyedeki gerçek mocap (şövalyenin 375 duruşunun cadı karşılığı). | 27 |
 | `x/428_vurus_agirligi.js` | 428 · Vuruş ağırlığı: Kül Şövalyesi ve Fırtına Cadısı (web sürümündeki iki sınıf). | 5 |
-| `x/429_cadi_yuruyus.js` | 429 · Fırtına Cadısı yürüyüş ve koşusu: atölyedeki gerçek mocap (şövalyenin 377/379 karşılığı). | 24 |
 | `x/429_mobil_online.js` | 429 · Online: diğer oyuncu yerel oyuncuyla aynı güncel kahraman modelini kullanır (Emre, 2026-12-13: "karşı karakter eski tasarımla duruyor"). | 3 |
-| `x/430_fare_kilit.js` | 430 · Fare boştayken en yakın düşmana kilitlenme. | 2 |
 | `x/430_masaustu_hud.js` | 430 · Emre 2026-12-13: masaüstü/iPad HUD'u eğri büğrü. | 1 |
+| `x/432_cadi_yuruyus.js` | 432 · Fırtına Cadısı yürüyüş ve koşusu: atölyedeki gerçek mocap (şövalyenin 377/379 karşılığı). | 24 |
+| `x/433_fare_kilit.js` | 433 · Fare boştayken en yakın düşmana kilitlenme. | 2 |

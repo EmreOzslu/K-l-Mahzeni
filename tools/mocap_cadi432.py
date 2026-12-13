@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fırtına Cadısı yürüyüş ve koşu klipleri (429). Yalnız NumPy (tools/rot427.py).
+"""Fırtına Cadısı yürüyüş ve koşu klipleri (432). Yalnız NumPy (tools/rot427.py).
 
 ACCAD / The Ohio State University Open Motion Project, CC BY 3.0:
 Female1_B03_Walk1 (iki adım döngüsü, kare 58-103) ve Female1_C03_Run (bir döngü, kare 4-18).
@@ -15,7 +15,7 @@ from rot427 import R,gauss1d
 from mocap_cadi427 import BONES,UP,unit,between,axes,skeleton
 
 ROOT=Path(__file__).resolve().parents[1]
-MODULE=ROOT/'src/js/x/429_cadi_yuruyus.js'
+MODULE=ROOT/'src/js/x/432_cadi_yuruyus.js'
 CLIPS={
  'W':dict(id='Female1_B03_Walk1',n=139,s=58,e=103,N=48,seam=6,sha='12db26521ad7b13bf3727ff1ccf9b9eda5d7d7beb00b801b01e5da9a14269bf2'),
  'R':dict(id='Female1_C03_Run',n=22,s=4,e=18,N=44,seam=3,sha='f0bfb1e5cf817c660aa5591922710d69b3404e0c8768ebecdd4eb088f4b71059'),
@@ -140,7 +140,7 @@ if __name__=='__main__':
     o=ap.parse_args()
     res=generate();before=MODULE.read_text();after=before
     for k,v in res.items():
-        after,n=re.subn(r'/\*CLIP429%s\*/.*?/\*END429%s\*/'%(k,k),lambda _:'/*CLIP429%s*/%s/*END429%s*/'%(k,v,k),after,flags=re.S)
+        after,n=re.subn(r'/\*CLIP432%s\*/.*?/\*END432%s\*/'%(k,k),lambda _:'/*CLIP432%s*/%s/*END432%s*/'%(k,v,k),after,flags=re.S)
         assert n==1,k
     if o.write:MODULE.write_text(after)
     else:assert before==after,'Run --write and review'
