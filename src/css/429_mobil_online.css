@@ -1,0 +1,43 @@
+/* 429 · Emre 2026-12-13: mobil (yatay) can/öfke çubukları dikeyde %60 ince; online parti paneli %70, diğer oyuncunun isim kartı %60 küçük.
+   Tuş yerleşimi bilerek değişmez: Emre'nin ekran görüntüsündeki düzen (V7-35f) varsayılan kalır.
+   km218 katmanında !important: önceki katmanlı ve katmansız !important kuralları (395, 218, yazı ölçeği) aşılır, başka dosya düzenlenmez. */
+@layer km218{
+ /* --- Can ve öfke: satır yüksekliği eskinin %40'ı; ortası eski yerinde kalır, iksirler hizalı; XP hemen altında --- */
+ @media (orientation:landscape){
+  html body.hud-mob #hud #hgm.hg-mbar{
+   --row429:calc((var(--cup) - 3px) * .2);
+   --h429:calc(var(--row429) * 2 + 2px);
+   height:auto!important;gap:2px!important;justify-content:flex-start!important;
+   bottom:calc(var(--t-sb) + 11px + (var(--cup) - var(--h429)) / 2)!important;
+  }
+  html body.hud-mob #hud #hgm .hg-row{
+   height:var(--row429)!important;min-height:0!important;padding:0 7px!important;border-radius:3px!important;gap:4px!important;
+   line-height:1!important;align-items:center!important;
+  }
+  html body.hud-mob #hud #hgm .hg-row>span{font-size:9px!important;line-height:1!important;letter-spacing:.02em!important}
+  html body.hud-mob #hud #hgm .hg-row>em{font-size:8px!important;line-height:1!important;letter-spacing:.05em!important}
+  html body.hud-mob #hud #hgm .hg-row::after{inset:auto 0 1px!important;height:2px!important}
+  html body.hud-mob #hud #xpb{
+   --row429:calc((var(--cup) - 3px) * .2);--h429:calc(var(--row429) * 2 + 2px);
+   bottom:calc(var(--t-sb) + 11px + (var(--cup) - var(--h429)) / 2 - 7px)!important;height:3px!important;
+  }
+ }
+
+ /* --- Online parti paneli (sol): her iki boyutta %30–33'e iner (≈218×100 → ≈72×28 px).
+        Okunur kalsın diye amblem küçük, alt satır tek satır ve kısaltılır; DP unvanı ve "En derin" satırı mobilde gizli. --- */
+ html body.hud-mob #pfrm{gap:3px!important}
+ html body.hud-mob #pfrm .pf{width:72px!important;box-sizing:border-box!important;gap:3px!important;padding:2px 4px!important;border-radius:3px!important}
+ html body.hud-mob #pfrm .pf svg{flex:0 0 11px!important;width:11px!important;height:11px!important;filter:none!important}
+ html body.hud-mob #pfrm .pfi b{font-size:8px!important;line-height:1.15!important;opacity:1!important;font-weight:700!important}
+ html body.hud-mob #pfrm .pfh{height:3px!important;margin:1px 0!important;border-radius:1px!important}
+ html body.hud-mob #pfrm .pfi small{display:block!important;font-size:6.5px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html body.hud-mob #pfrm .pfi .d18{display:none!important}
+
+ /* --- Diğer oyuncunun isim kartı: her iki boyutta %40'a iner (≈145×47 → ≈58×18 px).
+        Tek satır ad + ince can çizgisi + bağlantı noktası; seviye ve DP unvanı satırı mobilde gizli. --- */
+ html body.hud-mob #labels .lbl.pl{font-size:8px!important;line-height:1.2!important;padding:1px 4px 2px!important;border-radius:2px!important;max-width:72px!important}
+ html body.hud-mob #labels .lbl.pl :is(small,.rt18){display:none!important}
+ html body.hud-mob #labels .lbl.pl .rb18{margin-right:2px!important;font-size:7px!important}
+ html body.hud-mob #labels .lbl.pl i{bottom:0!important;height:1.5px!important}
+ html body.hud-mob #labels .lbl.pl[data-pq]::after{width:4px!important;height:4px!important;margin-left:3px!important}
+}
