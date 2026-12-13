@@ -8,9 +8,12 @@ const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.m
 const ANDROID296=/Android/i.test(navigator.userAgent);
 if(ANDROID296)document.documentElement.classList.add('android296');
 const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QREQUEST03=SET.q==='auto'?'mid':SET.q;
-/* MSAA Orta/Yüksek'te açık; sorunlu GPU'da yalnız bu oturum için hafif bağlam. */
+/* Mobilde varsayılan Dengeli profil kenarları 138 geçişinde yumuşatır.
+   Son ekran üçgeni için ayrı MSAA arabelleği ayırma. Açık tercih korunur. */
 const TV10=/KulMahzeniTV/.test(navigator.userAgent);
-const AA10=SET.aa10!=null?!!SET.aa10:(QREQUEST03!=='low'&&!TV10);
+const autoMobile03=MOBILE&&!TV10&&QREQUEST03!=='high'&&SET.aa10==null&&
+ (SET.netlik==='dengeli'||(SET.netlik==null&&SET.net31==null));
+const AA10=SET.aa10!=null?!!SET.aa10:(QREQUEST03!=='low'&&!TV10&&!autoMobile03);
 let renderSafe03=false,renderBoot03=null;
 try{
  renderBoot03=new THREE.WebGLRenderer({antialias:AA10,powerPreference:'high-performance',stencil:false});
@@ -62,7 +65,9 @@ function setupComposer(){composer=null;if(LOW||MOBILE||!THREE.EffectComposer||!T
  try{composer=new THREE.EffectComposer(renderer);composer.addPass(new THREE.RenderPass(scene,camera));
   const bp=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.32,.25,.92);if(true){const o=bp.setSize.bind(bp);const dv=(/Android|iPhone|iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1)?3:2;bp.setSize=(w,h)=>o(Math.max(2,w/dv|0),Math.max(2,h/dv|0));}composer.addPass(bp);
   if(THREE.GammaCorrectionShader)composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));}catch(e){composer=null;}}
-function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(composer)composer.setSize(innerWidth,innerHeight);
+/* Oyun içi izdüşümler: HUD yazımlarından sonra pencereyi tekrar ölçme. */
+const VP03={w:innerWidth,h:innerHeight};
+function resize(){VP03.w=innerWidth;VP03.h=innerHeight;renderer.setSize(VP03.w,VP03.h);camera.aspect=VP03.w/VP03.h;camera.updateProjectionMatrix();if(composer)composer.setSize(innerWidth,innerHeight);
  const sc=renderer.getDrawingBufferSize(new THREE.Vector2()).y/(2*Math.tan(camera.fov*Math.PI/360));if(window.PA){PA.mat.uniforms.scale.value=sc;PN.mat.uniforms.scale.value=sc;}}
 addEventListener('resize',resize);
 
@@ -234,9 +239,9 @@ const wide03=lens03(13.8,7.6,.9*1.07*1.06,.9*.94),tall03=lens03(19,9);
 function gameView03(){
  if(MODE!=='play'||!Z||IN27.on||SHIP176.active||(K21.desc&&K21.cage)||
     (REH96.on&&REH96.st===0&&REH96.fly?.[REH96.fi]))return null;
- return innerWidth<innerHeight?tall03:wide03;
+ return VP03.w<VP03.h?tall03:wide03;
 }
-function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.body.classList.contains('mob')?.81:1.35,view=gameView03(),
+function updateCamera(dt,snap){const port=VP03.w<VP03.h,cm=document.body.classList.contains('mob')?.81:1.35,view=gameView03(),
  focus=!snap&&MODE==='play'&&Z?.kind==='dungeon'&&CAM7.zone===Z&&!P.dead&&cam.zoom>.8&&cam.zoom<1.3,
  zoom=cam.zoom*cm*(focus?CAM7.m:1)*(ANDROID296&&view===wide03?1.18:1),
  h=(view?view.h:port?19:13.8)*zoom,back=(view?view.back:port?9:7.6)*zoom;
@@ -247,7 +252,7 @@ function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.bod
  cam.px*=Math.exp(-dt*14);cam.pz*=Math.exp(-dt*14);camera.position.set(cam.x+sx+cam.px,h+s*Math.sin(phase*.9)*.32,cam.z+back+sz+cam.pz);camera.lookAt(cam.x+sx*.5+cam.px*.6,0,cam.z+sz*.5+cam.pz*.6);
  dirL.position.set(cam.x-6,12,cam.z+3);dirL.target.position.set(cam.x,0,cam.z);}
 const _v3=new THREE.Vector3();
-function toScreen(x,y,z){_v3.set(x,y,z).project(camera);return[(_v3.x+1)/2*innerWidth,(1-_v3.y)/2*innerHeight,_v3.z<1&&Math.abs(_v3.x)<1.15&&Math.abs(_v3.y)<1.15];}
+function toScreen(x,y,z){_v3.set(x,y,z).project(camera);return[(_v3.x+1)/2*VP03.w,(1-_v3.y)/2*VP03.h,_v3.z<1&&Math.abs(_v3.x)<1.15&&Math.abs(_v3.y)<1.15];}
 
 /* sis kamera mesafesine bağlı: oyuncu ve yakın çatışma asla sise gömülmez; bölge/hava daha uzak sis istiyorsa o korunur */
 const FOG10={bn:15,bf:31,sn:-1,sf:-1};

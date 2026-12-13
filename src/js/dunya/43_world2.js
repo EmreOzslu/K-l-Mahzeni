@@ -15,9 +15,9 @@ let CRK=null;function crackTex(){if(CRK)return CRK;const c=document.createElemen
  for(let k=0;k<3;k++)br(128,128,R(0,6.28),R(40,70),R(3,4.5),0);CRK=new THREE.CanvasTexture(c);return CRK;}
 /* --- moloz: tek InstancedMesh ile yüzlerce taş --- */
 function w5Rubble(z,pts){if(!pts.length)return;const M=propMats();const geo=new THREE.DodecahedronGeometry(1,0);const im=new THREE.InstancedMesh(geo,M.stoneD||M.stone,pts.length);const o=new THREE.Object3D();
- pts.forEach((p,i)=>{o.position.set(p[0],p[2]*.4,p[1]);o.rotation.set(R(0,3),R(0,3),R(0,3));o.scale.set(p[2]*R(.8,1.3),p[2]*R(.5,.9),p[2]*R(.8,1.3));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.instanceMatrix.needsUpdate=true;z.group.add(im);}
+ pts.forEach((p,i)=>{o.position.set(p[0],p[2]*.4,p[1]);o.rotation.set(R(0,3),R(0,3),R(0,3));o.scale.set(p[2]*R(.8,1.3),p[2]*R(.5,.9),p[2]*R(.8,1.3));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.userData.fine12=1;im.instanceMatrix.needsUpdate=true;z.group.add(im);}
 function w5Bones(z,pts){if(!pts.length)return;const geo=new THREE.CylinderGeometry(.025,.03,.32,5);const im=new THREE.InstancedMesh(geo,mkMat(0xd8ccb0,{nomap:1}),pts.length);const o=new THREE.Object3D();
- pts.forEach((p,i)=>{o.position.set(p[0],.03,p[1]);o.rotation.set(Math.PI/2,0,R(0,6.28));o.scale.setScalar(R(.7,1.4));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.instanceMatrix.needsUpdate=true;z.group.add(im);}
+ pts.forEach((p,i)=>{o.position.set(p[0],.03,p[1]);o.rotation.set(Math.PI/2,0,R(0,6.28));o.scale.setScalar(R(.7,1.4));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.userData.fine12=1;im.instanceMatrix.needsUpdate=true;z.group.add(im);}
 const free=(z,x,y)=>cellAt(z,Math.floor(x),Math.floor(y))===0;
 const nearWall=(z,x,y)=>!free(z,x+.7,y)||!free(z,x-.7,y)||!free(z,x,y+.7)||!free(z,x,y-.7);
 /* --- çukur: kenarı kırık taşlı, içi zifiri; geçilmez --- */
