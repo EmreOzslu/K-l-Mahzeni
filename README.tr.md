@@ -7,7 +7,7 @@
 
 <p align="center"><a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
 
-<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a></p>
+<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/">Dünya vikisi</a></p>
 
 <p align="center"><img src="docs/readme/ozet-tr.png" width="100%" alt="50 diyara yayılan 250 kat · 8 sınıf ve 48 yükseliş yolu · dört kişilik parti ve Kül Arenası · tarayıcı ve Android; dokunmatik ekran, klavye ve kumanda."></p>
 
@@ -66,6 +66,10 @@ Ekipmanın **işçiliği** eşya seviyesiyle birlikte artar; en nadir renkler ya
 | **Performans** | Telefonlar Ultra netlik ayarıyla açılır. 90 Hz ve üstü ekranlarda Oto kare hızı ekranın kendi hızını dener, görüntü kalitesini düşürmeden önce 60’a döner. |
 
 Bu değişikliklerin çoğu yeni ve ince ayarı sürüyor. Yayınlanan her sürüm [sürüm notlarında](docs/oto/CHANGELOG.md) yer alıyor.
+
+## Ostrel dünyası
+
+**[Kül Mahzeni vikisi](https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/)**, oyunun hikâyesine ve dünyasına oyuncu gözüyle bir rehberdir. Batı Kıyı ile Kül Kalesi'nin tıklanabilir haritası, 50 diyarın tamamını gösteren kuyu kesiti, beş bölüm patronu, sekiz sınıf, fraksiyonlar ve ana karakterler burada. Hikâyenin sırları sen açana kadar gizli kalır; oynamadan önce de rahatça okuyabilirsin.
 
 ## Oyuna başla
 
