@@ -544,3 +544,4 @@
 | `x/423_kayit_donemi.js` | 423 · Pause legacy save sync in the new local-only epoch. Existing | 0 |
 | `x/426_omuz_kusagi.js` | 426 · Omuz kuşağı: GLB kahramanda köprücük kemikleri kolu izler (kürek-kol ritmi). | 3 |
 | `x/427_cadi_durus.js` | 427 · Fırtına Cadısı tam duruşu: atölyedeki gerçek mocap (şövalyenin 375 duruşunun cadı karşılığı). | 27 |
+| `x/428_vurus_agirligi.js` | 428 · Vuruş ağırlığı: Kül Şövalyesi ve Fırtına Cadısı (web sürümündeki iki sınıf). | 4 |
