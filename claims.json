@@ -51,6 +51,18 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
+    },
+    "DOT-346": {
+      "agent": "codex",
+      "base": "e1ab0996ff0df4b73d7b00bc196f8b782ab0fbef",
+      "branch": "dot/mocap346",
+      "id": "dot-mocap346",
+      "paths": [
+        "editor/hareket-ortak.js",
+        "editor/README.md",
+        "tools/tests/editor_hareket345.py",
+        "tools/tests/editor_poz344.py"
+      ]
     }
   }
 }
