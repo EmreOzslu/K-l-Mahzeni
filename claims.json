@@ -51,16 +51,6 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
-    },
-    "DOT-367": {
-      "agent": "codex",
-      "base": "ea7d87fd6e66e94de468b90b05de6947cd288a26",
-      "branch": "dot/alev367",
-      "id": "dot-alev367",
-      "paths": [
-        "src/js/x/367_alev_duvari_durus.js",
-        "tools/tests/alev_duvari367.cjs"
-      ]
     }
   }
 }
