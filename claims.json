@@ -74,6 +74,26 @@
         "src/js/x/297_yukleme.js",
         "src/css/297_yukleme.css"
       ]
+    },
+    "DOT-KNIGHT298": {
+      "agent": "codex",
+      "base": "327f4f3c5181063a423c20b5fefbfba3bfdc9d51",
+      "branch": "dot-knight298",
+      "id": "dot-knight298-20261213",
+      "paths": [
+        "src/js/x/170_sovalye.js"
+      ]
+    },
+    "DOT-BOW299": {
+      "agent": "codex",
+      "base": "327f4f3c5181063a423c20b5fefbfba3bfdc9d51",
+      "branch": "dot-bow299",
+      "id": "dot-bow299-20261213",
+      "paths": [
+        "src/js/x/214_silah_tutus.js",
+        "src/js/x/215_savas_pozu.js",
+        "src/js/x/79_faz4.js"
+      ]
     }
   }
 }
