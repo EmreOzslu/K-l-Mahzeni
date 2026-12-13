@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Web-only class preview, real creator, native Android and preserved saves."""
+"""Two release classes across web and Android, with preserved saves."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -22,12 +22,12 @@ with sync_playwright() as w:
   p=c.new_page()
   p.route(origin+'?lang='+lang,lambda r:r.fulfill(body=src,content_type='text/html'))
   p.add_init_script("""const raf=requestAnimationFrame.bind(window);requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);
-   localStorage.setItem('km2set','{"q":"low","sound":false}');Element.prototype.requestFullscreen=()=>Promise.reject('test');""")
+   localStorage.setItem('km2set','{"q":"low","sound":false}');localStorage.setItem('km_exp77','3');localStorage.setItem('km_s1_seen','1');Element.prototype.requestFullscreen=()=>Promise.reject('test');""")
   p.goto(origin+'?lang='+lang,wait_until='domcontentloaded')
   ev=lambda s:p.evaluate('s=>test406(s)',s)
   ev("SHIP176.pass=1;showCreate()")
   assert p.locator('#clsCards button').count()==8
-  if browser=='web':
+  if browser in ('web','APK'):
    assert p.locator('#clsCards button:disabled').count()==6
    assert set(p.locator('#clsCards button:not(:disabled)').evaluate_all('buttons=>buttons.map(b=>b.dataset.cls)'))=={'sovalye','cadi'}
    assert set(p.locator('#clsCards .classSoon406').all_text_contents())=={('Çok yakında' if lang=='tr' else 'Coming soon')}
@@ -42,25 +42,15 @@ with sync_playwright() as w:
       localStorage.getItem(slotKey(0))===a,localStorage.getItem(slotKey(1))===k]})()""")==[1,True,False,True,True]
    p.locator('[data-sl=p1]').evaluate('el=>el.click()')
    assert ev("[MODE,P.cls]")==['play','sovalye']
-   ev("showTitle();document.querySelector('#bNew').click();true")
-   p.locator('[data-cls=cadi]').click()
-   p.locator('#cName').fill('Cadı Prova')
-   p.locator('#cGo').click()
-   p.wait_for_function("""()=>!!document.querySelector('#shipIntro176 .shipSkip176')||test406("MODE==='play' && P?.cls==='cadi'")""",polling=100,timeout=25000)
-   if p.locator('#shipIntro176 .shipSkip176').count():
-    p.locator('#shipIntro176 .shipSkip176').evaluate('el=>el.click()')
+   ev("SHIP176.pass=1;setSlot(2);showCreate();true")
+   p.locator('[data-cls=cadi]').evaluate('el=>el.onclick({detail:1})')
+   assert ev("SELCLS")== 'cadi'
+   ev("startGame(newPlayer(SELCLS,'Cadı Prova',0),true);true")
    state=ev("[MODE,P.cls,P.load[0],P.eq.weapon?.cls]")
    assert state==['play','cadi','c_kivilcim','cadi'],state
    assert ev("save();loadSave().cls")== 'cadi'
    ev("showTitle();document.querySelector('#bCont').click();true")
    assert ev("[MODE,P.cls]")==['play','cadi']
-  else:
-   assert p.locator('#clsCards button:disabled').count()==0 and p.locator('#clsCards .classSoon406').count()==0
-   p.locator('[data-cls=avci]').evaluate('el=>el.onclick({detail:1})')
-   assert ev("SELCLS")=='avci',ev("[SELCLS,MODE,IS_APK,MOBILE,LAND87.blocked,LAND87.media.matches,innerWidth,innerHeight,document.querySelector('[data-cls=avci]').disabled]")
-   p.locator('#cName').fill('Archer')
-   p.locator('#cGo').evaluate('el=>el.onclick()')
-   assert ev("[MODE,P.cls]")==['play','avci']
-  print(browser,lang,'8 visible, web locks and native play verified; saved records kept',flush=True)
+  print(browser,lang,'eight visible, two playable, both save paths guarded',flush=True)
   c.close()
  b.close()

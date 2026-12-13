@@ -176,8 +176,7 @@ let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.
  if(!sideways)render();}
 
 /* ---------- title / creation ---------- */
-const WEB_CLASS_PREVIEW406=!APK10&&!TV10;
-function classPlayable406(cls){return !!CLASSES[cls]&&(!WEB_CLASS_PREVIEW406||cls==='sovalye'||cls==='cadi');}
+function classPlayable406(cls){return !!CLASSES[cls]&&(cls==='sovalye'||cls==='cadi');}
 const classSoon406=()=>T16('Çok yakında','Coming soon');
 function showSlots(note){const O=$('#slotO');O.classList.remove('hide');let h=`<div class="slw"><div class="slh"><h2>Kayıt Slotları</h2><span>${note?esc(note):'16 ayrı karakter · dokun: oyna'}</span><button class="btn" data-sl="x">Kapat</button></div><div class="slg">`;
  for(let i=0;i<NSLOT;i++){const m=slotMeta(i);if(m){const C=CLASSES[m.cls],ok=classPlayable406(m.cls);h+=`<div class="slc on${i===SLOT?' cur':''}" style="--cc:${C.rc}"><button class="slp" data-sl="p${i}"${ok?'':' disabled aria-disabled="true"'}><svg viewBox="0 0 48 48">${EMBLEM[m.cls]||''}</svg><b>${esc(m.name)}</b><small>${C.n} · ${m.ilah?'İlah '+m.ilah:'Sv '+m.lvl}${m.fl?' · '+m.fl+'. kat':''}</small><i>${!ok?classSoon406():m.t?new Date(m.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</i></button><button class="sld" data-sl="d${i}" title="Sil">✕</button><em>${i+1}</em></div>`;}
