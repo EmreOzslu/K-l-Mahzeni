@@ -24,7 +24,7 @@ for(const [cls,bank] of Object.entries(before))for(const [id,old] of Object.entr
  for(const [,p] of keys)for(const y of Object.values(p))a.ok(Number.isFinite(y));
  if(JSON.stringify(cur)!==JSON.stringify(old)){
   a.ok(changeable.has(cls),cls);counts[cls]=(counts[cls]||0)+1;
-  if(cls==='bekci'||cls==='rahip'||cls==='arbalet'){
+  if(cls==='bekci'||cls==='rahip'||cls==='arbalet'||cls==='rahibe'){
    const sameCue=keys.find(x=>x[0]===cur.cue);
    a.deepEqual(sameCue,base.find(x=>x[0]===cur.cue),id);
    for(let i=0;i<keys.length;i++)for(const f of ['aR','aL','aRz','aLz','lg','lk','fw'])a.equal(keys[i][1][f],base[i][1][f],id+':'+f);
@@ -34,6 +34,18 @@ for(const [cls,bank] of Object.entries(before))for(const [id,old] of Object.entr
 a.deepEqual(counts,{bekci:10,rahibe:10,avci:10,arbalet:13,rahip:10,cadi:13});
 a.equal(run('JSON.stringify(SKILLS)'),native);
 a.equal(run("SKILLPOSE279.find('avci',SKILLS.a_geri).mode"),'dash');
+// Longbow, crossbow and spear remain distinct at the preparatory/recovery tags.
+// A complete class registry test guards all unaffected entries and native cue times.
+for(const [owner,id,index,delta] of [
+ ['avci','a_yagmur',1,-.075],['avci','a_delici',1,.016],
+ ['arbalet','b_harpun',3,-.12],['arbalet','b_takla',3,-.06],
+ ['rahibe','m_firlat',2,-.086],['rahibe','m_kasirga',2,-.056]
+]){
+ const old=before[owner][id], cur=after[owner][id];
+ const i=owner==='arbalet'?cur.keys.findIndex(([t])=>Math.abs(t-(id==='b_harpun'?.44:.64))<1e-6):index;
+ a.ok(i>=0,id);
+ a.ok(Math.sign((cur.keys[i][1].chX||0)-(old.keys[i][1].chX||0))===Math.sign(delta),id);
+}
 run(`let P,MODE='play',Z={kind:'dungeon'},SET={},KOR182={reduce:{matches:false}};
  const TEMAS272={phase:p=>p.actT};
  const ACRO281={apply:()=>0};

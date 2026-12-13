@@ -44,4 +44,19 @@
    }
   }
  }
+ // Direct footage pass: Varus E separates the up-cast from the field, Q settles
+ // back toward neutral before the target effect ends. These are chest/head
+ // accents only, not new attack beats or altered grip/stance. Stay off cue.
+ const video303={
+  a_yagmur:[[-.075, .015,-.018,-.032],[.055,-.014, .018, .036]],
+  a_delici:[[ .016,-.046, .024,-.008],[.052,-.073,-.029,-.023]]
+ };
+ for(const [id,[load,settle]] of Object.entries(video303)){
+  const clip=classPoses?.[id];if(clip?.owner!=='avci'||ANIMS[clip.id]!==clip.keys)continue;
+  for(const [t,p] of clip.keys.slice(1,-1)){
+   const d=t<clip.cue?load:t>clip.cue?settle:null;
+   if(!d)continue;
+   for(let i=0;i<4;i++){const k=channels[i];p[k]=(p[k]||0)+d[i];}
+  }
+ }
 }

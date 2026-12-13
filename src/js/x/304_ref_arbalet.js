@@ -1,7 +1,7 @@
 /* Demir Arbaletçi: toparlanma vurgusu. Temas, kurulum ve tutuş aynı. */
 {
  const release304={
-  b_harpun:[[44,-8,-4,7,3],[69,5,3,2,-2]],
+  b_harpun:[[44,-12,-4,8,3],[69,8,3,1,-4]], // Vayne E: short recoil, then return
   b_zincir:[[44,3,-9,-8,-3],[69,2,8,4,-1]],
   b_yildirim:[[44,7,7,1,-5],[69,-2,1,0,1]],
   b_havan:[[44,-10,0,2,6],[69,7,0,-2,-4]],
@@ -13,7 +13,7 @@
   b_taret:[[59,4,-4,1,-3],[76,7,2,-1,-5]],
   b_isaret:[[54,-2,4,-4,2],[78,0,-3,-1,0]],
   b_barut:[[58,5,6,-4,-2],[74,-4,4,4,5]],
-  b_takla:[[64,-3,5,-4,2],[80,5,-2,3,-4]]
+  b_takla:[[64,-6,7,-6,1],[80,7,-3,2,-6]] // Vayne Q/Quinn E: low recovery after the plant
  };
  const bySkill=SKILLPOSE279.get().arbalet;
  for(const [id,beats] of Object.entries(release304)){

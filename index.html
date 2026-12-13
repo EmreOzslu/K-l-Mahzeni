@@ -48168,12 +48168,27 @@ REF800.adjust('bekci',[
    }
   }
  }
+ // Direct footage pass: Varus E separates the up-cast from the field, Q settles
+ // back toward neutral before the target effect ends. These are chest/head
+ // accents only, not new attack beats or altered grip/stance. Stay off cue.
+ const video303={
+  a_yagmur:[[-.075, .015,-.018,-.032],[.055,-.014, .018, .036]],
+  a_delici:[[ .016,-.046, .024,-.008],[.052,-.073,-.029,-.023]]
+ };
+ for(const [id,[load,settle]] of Object.entries(video303)){
+  const clip=classPoses?.[id];if(clip?.owner!=='avci'||ANIMS[clip.id]!==clip.keys)continue;
+  for(const [t,p] of clip.keys.slice(1,-1)){
+   const d=t<clip.cue?load:t>clip.cue?settle:null;
+   if(!d)continue;
+   for(let i=0;i<4;i++){const k=channels[i];p[k]=(p[k]||0)+d[i];}
+  }
+ }
 }
 
 /* Demir Arbaletçi: toparlanma vurgusu. Temas, kurulum ve tutuş aynı. */
 {
  const release304={
-  b_harpun:[[44,-8,-4,7,3],[69,5,3,2,-2]],
+  b_harpun:[[44,-12,-4,8,3],[69,8,3,1,-4]], // Vayne E: short recoil, then return
   b_zincir:[[44,3,-9,-8,-3],[69,2,8,4,-1]],
   b_yildirim:[[44,7,7,1,-5],[69,-2,1,0,1]],
   b_havan:[[44,-10,0,2,6],[69,7,0,-2,-4]],
@@ -48185,7 +48200,7 @@ REF800.adjust('bekci',[
   b_taret:[[59,4,-4,1,-3],[76,7,2,-1,-5]],
   b_isaret:[[54,-2,4,-4,2],[78,0,-3,-1,0]],
   b_barut:[[58,5,6,-4,-2],[74,-4,4,4,5]],
-  b_takla:[[64,-3,5,-4,2],[80,5,-2,3,-4]]
+  b_takla:[[64,-6,7,-6,1],[80,7,-3,2,-6]] // Vayne Q/Quinn E: low recovery after the plant
  };
  const bySkill=SKILLPOSE279.get().arbalet;
  for(const [id,beats] of Object.entries(release304)){
@@ -48207,9 +48222,9 @@ REF800.adjust('bekci',[
  // [key, setup chest pitch/yaw/roll + head, recovery chest pitch/yaw/roll + head]
  // Stock contact key, weapon/hands, feet, root, timing and all gameplay remain intact.
  const refinements305=[
-  ['m_firlat',[-.056,.105,.016,.012],[.068,-.046,-.024,-.031]], // compact sling silhouette, calm return
+  ['m_firlat',[-.086,.124,.022,.015],[.106,-.074,-.028,-.047]], // Pantheon Q: read wind-up and unweighted return
   ['m_sicrama',[.055,.021,-.030,-.018],[.083,-.024,.026,-.014]], // landing compression then chest open
-  ['m_kasirga',[-.034,.161,.020,-.015],[.027,-.126,-.058,.018]], // wider unwind only away from contact
+  ['m_kasirga',[-.056,.194,.015,-.021],[.053,-.164,-.082,.012]], // Xin Zhao R: chest follows after sweep, not before cue
   ['m_hucum',[.082,.033,-.012,-.037],[.039,.081,-.032,-.019]], // shoulder line quiet, braking downstroke
   ['m_yagmur',[-.083,.040,.035,.046],[.052,-.031,-.017,-.046]], // lift posture; let VFX stay behind the release
   ['m_duvar',[.018,-.068,.043,-.024],[.060,.026,.032,-.018]], // stable brace differs from the moving rush

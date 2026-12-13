@@ -4,9 +4,9 @@
  // [key, setup chest pitch/yaw/roll + head, recovery chest pitch/yaw/roll + head]
  // Stock contact key, weapon/hands, feet, root, timing and all gameplay remain intact.
  const refinements305=[
-  ['m_firlat',[-.056,.105,.016,.012],[.068,-.046,-.024,-.031]], // compact sling silhouette, calm return
+  ['m_firlat',[-.086,.124,.022,.015],[.106,-.074,-.028,-.047]], // Pantheon Q: read wind-up and unweighted return
   ['m_sicrama',[.055,.021,-.030,-.018],[.083,-.024,.026,-.014]], // landing compression then chest open
-  ['m_kasirga',[-.034,.161,.020,-.015],[.027,-.126,-.058,.018]], // wider unwind only away from contact
+  ['m_kasirga',[-.056,.194,.015,-.021],[.053,-.164,-.082,.012]], // Xin Zhao R: chest follows after sweep, not before cue
   ['m_hucum',[.082,.033,-.012,-.037],[.039,.081,-.032,-.019]], // shoulder line quiet, braking downstroke
   ['m_yagmur',[-.083,.040,.035,.046],[.052,-.031,-.017,-.046]], // lift posture; let VFX stay behind the release
   ['m_duvar',[.018,-.068,.043,-.024],[.060,.026,.032,-.018]], // stable brace differs from the moving rush
