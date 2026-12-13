@@ -93,6 +93,17 @@
         "editor/mocap.css",
         "tools/tests/editor_mocap351.py"
       ]
+    },
+    "DOT-351": {
+      "agent": "codex",
+      "base": "c566e4279e8581af32b94726d5e57a0b123a7c9b",
+      "branch": "dot/style351",
+      "id": "dot-style351",
+      "paths": [
+        "editor/mocap-style/",
+        "tools/editor_mocap_style351.py",
+        "tools/tests/editor_mocap_900351.py"
+      ]
     }
   }
 }
