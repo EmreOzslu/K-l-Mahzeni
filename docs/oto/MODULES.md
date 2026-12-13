@@ -487,3 +487,4 @@
 | `x/326_avci_inis.js` | 326 · Geri Takla Atışı tamamlanınca omurga sırayla yük alır ve | 1 |
 | `x/327_kan_dalgasi.js` | 327 · Kan Dalgası: çabuk yayılan, alçak ve içi açık bir sırt. | 3 |
 | `x/328_buz_taci.js` | 328 · Buz Halkası alçak ve hızlı; Mutlak Sıfır kırık kristal taç. | 3 |
+| `x/329_supurge_gardi.js` | 329 · Kül Süpürgesi: açık gardda vuruşu omuzlar karşılar, bakış | 1 |
