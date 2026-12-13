@@ -11,6 +11,7 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 |---|---|---|---|
 | `addLight` | 03_engine.js | 89_perf10.js | — |
 | `anis10` | 99o_gfx10.js | 132_netlik.js | — |
+| `applyStance180` | 180_oyun_hareket.js | 426_omuz_kusagi.js | 310_savas_yon_gecisi.js, 314_bekci_zincir_hatti.js, 318_cadi_salim.js, 319_sovalye_durus.js, 323_mizrak_destek.js, 342_avci_basisi.js, 349_avci_mocap_pickup.js, 371_kul_gecis.js, 375_sovalye_tam_durus.js, 377_sovalye_yuruyus_klip.js, 379_sovalye_tam_kosu.js, 380_sovalye_elden_alma.js, 381_sovalye_gecis.js, 382_sovalye_bakin.js, 384_sovalye_yon_gecisi.js, 385_sovalye_omuz_yuruyus.js, 386_sovalye_yurukosu.js, 387_sovalye_kosu_fren.js, 396_sovalye_yarma.js, 398_sovalye_kosudan_yuruyuse.js, 399_sovalye_durustan_kosu.js, 402_sovalye_dikdonus.js, 405_sovalye_yarma_acilis.js, 410_sovalye_ezici.js, 413_kul_hamlesi_inis.js, 414_kul_hamlesi_gard.js, 416_sovalye_talim.js, 417_sovalye_kosu_donus.js, 420_sovalye_nara.js |
 | `bmusLoad` | 59b_bossmusic.js | 76_r1.js | — |
 | `cmbFace23` | 99zzzzzzzzz_cmb23.js | 99zzzzzzzzzzzz_fix26.js | — |
 | `dmusLoad` | 59_music.js | 76_r1.js | — |
