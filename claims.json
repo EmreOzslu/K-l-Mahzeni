@@ -61,7 +61,8 @@
         "editor/hareket-ortak.js",
         "editor/README.md",
         "tools/tests/editor_hareket345.py",
-        "tools/tests/editor_poz344.py"
+        "tools/tests/editor_poz344.py",
+        "editor/poz.html"
       ]
     }
   }
