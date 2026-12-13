@@ -506,3 +506,4 @@
 | `x/354_npc_mocap.js` | 354 · Vardek: sur nöbetinde ayak sabit, görünüşe yönelik asimetrik çevre taraması. | 3 |
 | `x/356_hilal_ritmi.js` | 356 · Hilal Kesiği / Hilal Bıçakları. dovus_y_kesik_cift provasında | 2 |
 | `x/357_npc_myrwen.js` | 357 · Yaralı İzci Myrwen: bir yana hafif göğüs yükü, baş ters yönde dengeler. | 2 |
+| `x/362_npc_devriye.js` | 362 · Haldor: hız/rota/ayak çözümü aynı; yürürken yalnız üst gövde ritmi. | 2 |
