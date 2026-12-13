@@ -41,16 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "REF-CADI318": {
-      "agent": "gpt-6.3-astra",
-      "base": "a3ddb54950070ce2b92cadc3d7464fea11de8b40",
-      "branch": "dot/cadi318",
-      "id": "cadi318",
-      "paths": [
-        "src/js/x/318_cadi_salim.js",
-        "tools/tests/cadi_salim318.cjs"
-      ]
     }
   }
 }
