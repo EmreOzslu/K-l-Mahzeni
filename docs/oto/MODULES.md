@@ -481,3 +481,4 @@
 | `x/320_avci_toparlanma.js` | 320 · Gölge Avcısı: koşu kesildiğinde alt/üst sırt sırayla sakinleşir, | 1 |
 | `x/321_rahip_cagri.js` | 321 · İskelet çağrıları aynı omuz vuruşunu paylaşmaz. Tırpanın iki eli, | 2 |
 | `x/322_arbalet_yuk.js` | 322 · Demir Arbaletçi. Cıvata'nın kısa tepkisi ve Saçma'nın daha ağır | 2 |
+| `x/323_mizrak_destek.js` | 323 · Kül Mızrakçısı. Sabit basışın uygun arka ayağını vuruş çevresinde | 2 |
