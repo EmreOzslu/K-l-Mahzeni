@@ -59,7 +59,9 @@
       "id": "dot-perf338",
       "paths": [
         "src/js/x/338_kare_tampon.js",
-        "tools/tests/kare_tampon338.cjs"
+        "tools/tests/kare_tampon338.cjs",
+        "src/js/x/138_kilit.js",
+        "tools/tests/kenar340.cjs"
       ]
     }
   }
