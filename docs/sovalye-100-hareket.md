@@ -2,9 +2,12 @@
 
 Hedef 100, hazır sayısı değil. Bir kayıt ancak oyuncu normal yoldan o duruma girebiliyor, yeni klip o durumda ana görsel pozu gerçekten sürüyor ve gerçek model, oyun kamerası, temas ve ekipman kontrolden geçiyorsa sayılır. Aynı hareketin hız/rengi, aynalaması, ham kaynak kayıt, yalnız prova, küçük bir kemik katkısı veya kalite seviyesi başka bir hareket değildir. Eski klip çalıştığı yerlerde ve geri dönüş olarak saklanır; yeni klibin sabit, doğrulanmış durumunda iki tam klip üst üste çalışmaz.
 
-## İlk iki ana klip
+## Ana klipler
 - **Kasaba duruşu:** ACCAD Male1_A2_Sway, CC BY 3.0. Başlangıç Kül Kılıcı / kalkan / zırh için 20 yerel kemik kanalı. Ekrandaki ağırlık aktarımı var; oyunun dünya konumu, girdisi ve mekaniği değişmez. Yalnız normal kalite, azaltılmış hareketsiz standart başlangıç koşulu.
 - **İleri yürüyüş:** 100STYLE Neutral_FW, CC BY 4.0. Kayıt yay çiziyor; her karede anlık yön kaldırılıp oyun yönüne taşınır. İki gerçek adım döngüsü 11 ana yürüme parçasını sürer; eldeki kalkanı tutan sol tarafın ekipman pozu yerel olarak korunur. Adım saati, karakter hızını değil, görsel klibin hızını değiştirir. Destek ayağını dünya tabanında kilitleyen mevcut iskelet çözücüsü kaynak basış penceresinde çalışır. Yalnız normal kalite, kasaba, yarım analog adım ve standart başlangıç ekipmanı. Fiziksel cihaz ve farklı zırhlar bu kabulün parçası değildir.
+
+- **İleri koşu:** 100STYLE Neutral_FR, CC BY 4.0. Düz kaynak çevriminden 20 kemik takip eder; başlangıç ekipmanıyla kasabada tam itişte çalışır. Koşu hızı, kamera ve oyun girdisi aynı; ayak basışı ve kalkanın eldeki konumu oyun modelinde kontrol edildi. Duruş, yürüyüş ve koşu klipleri birbirinin tam sahipliğinde üst üste binmez.
+- **Yerden elle eşya alma:** ACCAD Male1_A5_PickUpBox, CC BY 3.0; 26–98. Gerçek eğilme ve toparlanma 1,26 saniyeye uyarlandı. Yakın tek eşya, güvenli boş duruş, başlangıç ekipmanı ve orta/yüksek grafik kademesi. Eşya anında envantere girer; hareket ya da beceri animasyonu hemen devralabilir. Kılıç ve kalkan bağlantıları korunur. Kasabada gerçek fare/dokunma etiketiyle sınandı; zindan ve fiziksel cihaz özelinde doğrulama yok.
 
 Kısmi: 369 duruş/koşu kolu, 370 yürüyüş kolu, 371 Kül Hamlesi iniş geçişi bu tabloda yeni tam klip diye sayılmaz. 353 Ezici Darbe mevcut özgün oyun sahne klibidir; dış mocap sayısı değildir.
 

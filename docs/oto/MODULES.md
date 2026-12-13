@@ -513,3 +513,5 @@
 | `x/371_kul_gecis.js` | 371 · Kül Hamlesi · mevcut "dovus_s_hamle_toparlan" 355 provası. | 2 |
 | `x/375_sovalye_tam_durus.js` | 375 · Kül Şövalyesi, başlangıç takımıyla kasaba duruşu. | 24 |
 | `x/377_sovalye_yuruyus_klip.js` | 377 · Kül Şövalyesi için bütün ana yürüyüş parçalarının mocap kaydı. | 12 |
+| `x/379_sovalye_tam_kosu.js` | 379 · Kül Şövalyesi · 100STYLE Neutral_FR, frame 490:537 at 60 Hz. | 13 |
+| `x/380_sovalye_elden_alma.js` | 380 · Kül Şövalyesi: yerdeki eşyayı elle alırken eğilme ve toparlanma. | 17 |
