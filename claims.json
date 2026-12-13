@@ -41,16 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "REF-AVCI320": {
-      "agent": "codex",
-      "branch": "dot/avci320",
-      "base": "fa1b7a3cccaed20d2fb16d13e38296f091011d75",
-      "id": "avci320-20261213",
-      "paths": [
-        "src/js/x/320_avci_toparlanma.js",
-        "tools/tests/avci_toparlanma320.cjs"
-      ]
     }
   }
 }
