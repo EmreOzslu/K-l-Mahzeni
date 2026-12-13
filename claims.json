@@ -51,19 +51,6 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
-    },
-    "DOT-352": {
-      "agent": "codex",
-      "base": "f06056625c9caced6b2f67b5ca71a6e9b1e02304",
-      "branch": "dot/magic352",
-      "id": "dot-body352",
-      "paths": [
-        "src/js/x/352_ejder_nefesi.js",
-        "tools/tests/ejder_nefesi352.cjs",
-        "src/js/x/353_ezici_darbe.js",
-        "tools/tests/ezici_darbe353.cjs",
-        "src/js/x/354_npc_mocap.js"
-      ]
     }
   }
 }
