@@ -51,24 +51,6 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
-    },
-    "DOT-355": {
-      "agent": "codex",
-      "base": "48ab683be3393d2e18d36e7a456fbf37ecf23d7e",
-      "branch": "dot/prova355",
-      "id": "dot-combat355",
-      "paths": [
-        "editor/poz.js",
-        "editor/poz.html",
-        "editor/poz.css",
-        "editor/dovus-prova355.js",
-        "editor/README.md",
-        "docs/dovus-prova-kalite.md",
-        "tools/tests/editor_combat355.py",
-        "editor/mocap.html",
-        "editor/npc-prova.html",
-        "editor/npc-prova/"
-      ]
     }
   }
 }
