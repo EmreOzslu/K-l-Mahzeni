@@ -1,1 +1,89 @@
-{"version":1,"claims":{"KM-AUDIO-LIFECYCLE":{"agent":"gpt-6.3-astra","base":"d5bb78893ba73fff3beb5b24826481b8e1781be3","branch":"dot/km-audio-lifecycle","id":"km-audio-lifecycle","paths":["src/js/cekirdek/01_util.js","src/js/cekirdek/10_main.js","src/js/cekirdek/33_android.js","src/js/cekirdek/89_perf10.js","src/js/arayuz/87_portrait.js","src/js/paket/92_fix10.js","src/js/paket/99zzzzzz_fix16.js","src/js/arayuz/09_ui.js"]},"KM-AUDIO-LIFECYCLE-EXTRA":{"agent":"gpt-6.3-astra","base":"d5bb78893ba73fff3beb5b24826481b8e1781be3","branch":"dot/km-audio-lifecycle","id":"km-audio-lifecycle","paths":["src/js/x/176_gemi_acilis.js"]},"DOT-291":{"agent":"codex","base":"4a4d3cb573b26eeb537dc34112bc00bbc843cfbc","branch":"dot-first15-291","id":"dot-first15-291-20261213","paths":["src/js/x/96_rehber.js","src/js/x/235_ilk_yukseltme.js","src/js/paket/40_wave4.js","src/js/oynanis/07_combat.js","tools/tests/ilk_mahzen291.py",".github/workflows/check.yml","tools/README.md","tools/tests/release_mobile.py"]},"DOT-339":{"agent":"codex","base":"7515169b84c3c4a7c5f6cc44c8b257c7afe2df2c","branch":"dot/perf339","id":"dot-perf339","paths":["src/js/dunya/06_world.js","tools/tests/grid_visibility339.cjs"]},"DOT-370":{"id":"dot-sovalye370","agent":"dot","base":"e023f885beb60a5bbbca2b35de47d27f37dcf999","branch":"dot/sovalye370","paths":["src/js/x/370_sovalye_yuruyus.js","tools/mocap_sovalye370.py","tools/tests/game_sovalye370.py"]},"KM-371-KUL":{"agent":"codex","base":"e023f885beb60a5bbbca2b35de47d27f37dcf999","branch":"dot/kul371","id":"fde5894e335945219b131c2d2a0e7206","paths":["src/js/x/371_kul_gecis.js","tools/tests/game_kul371.py","tools/tests/kul_gecis371.cjs","docs/kul-gecis371.md"]}}}
+{
+  "version": 1,
+  "claims": {
+    "KM-AUDIO-LIFECYCLE": {
+      "agent": "gpt-6.3-astra",
+      "base": "d5bb78893ba73fff3beb5b24826481b8e1781be3",
+      "branch": "dot/km-audio-lifecycle",
+      "id": "km-audio-lifecycle",
+      "paths": [
+        "src/js/cekirdek/01_util.js",
+        "src/js/cekirdek/10_main.js",
+        "src/js/cekirdek/33_android.js",
+        "src/js/cekirdek/89_perf10.js",
+        "src/js/arayuz/87_portrait.js",
+        "src/js/paket/92_fix10.js",
+        "src/js/paket/99zzzzzz_fix16.js",
+        "src/js/arayuz/09_ui.js"
+      ]
+    },
+    "KM-AUDIO-LIFECYCLE-EXTRA": {
+      "agent": "gpt-6.3-astra",
+      "base": "d5bb78893ba73fff3beb5b24826481b8e1781be3",
+      "branch": "dot/km-audio-lifecycle",
+      "id": "km-audio-lifecycle",
+      "paths": [
+        "src/js/x/176_gemi_acilis.js"
+      ]
+    },
+    "DOT-291": {
+      "agent": "codex",
+      "base": "4a4d3cb573b26eeb537dc34112bc00bbc843cfbc",
+      "branch": "dot-first15-291",
+      "id": "dot-first15-291-20261213",
+      "paths": [
+        "src/js/x/96_rehber.js",
+        "src/js/x/235_ilk_yukseltme.js",
+        "src/js/paket/40_wave4.js",
+        "src/js/oynanis/07_combat.js",
+        "tools/tests/ilk_mahzen291.py",
+        ".github/workflows/check.yml",
+        "tools/README.md",
+        "tools/tests/release_mobile.py"
+      ]
+    },
+    "DOT-339": {
+      "agent": "codex",
+      "base": "7515169b84c3c4a7c5f6cc44c8b257c7afe2df2c",
+      "branch": "dot/perf339",
+      "id": "dot-perf339",
+      "paths": [
+        "src/js/dunya/06_world.js",
+        "tools/tests/grid_visibility339.cjs"
+      ]
+    },
+    "DOT-370": {
+      "id": "dot-sovalye370",
+      "agent": "dot",
+      "base": "e023f885beb60a5bbbca2b35de47d27f37dcf999",
+      "branch": "dot/sovalye370",
+      "paths": [
+        "src/js/x/370_sovalye_yuruyus.js",
+        "tools/mocap_sovalye370.py",
+        "tools/tests/game_sovalye370.py"
+      ]
+    },
+    "KM-371-KUL": {
+      "agent": "codex",
+      "base": "e023f885beb60a5bbbca2b35de47d27f37dcf999",
+      "branch": "dot/kul371",
+      "id": "fde5894e335945219b131c2d2a0e7206",
+      "paths": [
+        "src/js/x/371_kul_gecis.js",
+        "tools/tests/game_kul371.py",
+        "tools/tests/kul_gecis371.cjs",
+        "docs/kul-gecis371.md"
+      ]
+    },
+    "DOT-369": {
+      "id": "dot-sovalye369",
+      "agent": "dot",
+      "base": "e023f885beb60a5bbbca2b35de47d27f37dcf999",
+      "branch": "dot/sovalye369",
+      "paths": [
+        "src/js/x/369_sovalye_durus_kosu.js",
+        "tools/tests/game_sovalye369.py"
+      ]
+    }
+  }
+}
