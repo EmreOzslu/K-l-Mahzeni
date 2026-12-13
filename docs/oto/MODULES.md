@@ -501,3 +501,6 @@
 | `x/348_mocap_kasaba.js` | 348 · Town upper-body accents from Female1 A02/B03/C03 at ACCAD, | 4 |
 | `x/349_avci_mocap_pickup.js` | 349 · Yalnız güvenliyken yerdeki eşyayı elle alma: Avcı'nın görsel çömelmesi. | 8 |
 | `x/350_zipkin_salim.js` | 350 · Zıpkın. Kısa bir toplanış, .30'daki gerçek salım ve tek omuz yankısı. | 1 |
+| `x/352_ejder_nefesi.js` | 352 · Ejder Nefesi, asa. Baş hedefi önce yakalar, omuzlar nefes | 1 |
+| `x/353_ezici_darbe.js` | 353 · Ezici Darbe, kılıç/büyük kılıç. Sahneye özel siluet: ağırlığı topla, | 1 |
+| `x/354_npc_mocap.js` | 354 · Vardek: sur nöbetinde ayak sabit, görünüşe yönelik asimetrik çevre taraması. | 3 |

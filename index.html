@@ -50399,6 +50399,166 @@ const PICK349={
  }
 }
 
+/* 352 · Ejder Nefesi, asa. Baş hedefi önce yakalar, omuzlar nefes
+   toplamaya kapanır; göğüs salımı taşır, bakış açıkken asa geri oturur.
+   Gerçek koni, ses, tutuş zinciri ve alt iskelet oynatılmaz. */
+const NEFES352={
+ W:{spine_01:[.24,.16,.13],spine_02:[.40,.34,.27],spine_03:[.55,.52,.38],
+    neck_01:[-.21,-.35,-.23],head:[-.36,-.53,-.31]},
+ curve(t,a,b,c,d){return ease180((t-a)/(b-a))*(1-ease180((t-c)/(d-c)));},
+ pose(r,K,p){
+  let S=K.nefes352;if(S)S.on=false;
+  if(p?.rig!==r||p.cls!=='cadi'||r.wm10!=='staff'||MODE!=='play'||Z?.kind!=='dungeon'||
+     !p.act||p.act==='rollstrike'||p.actSk!==SKILLS.c_ejder||p.actContactStamp07!==p.actStamp||
+     !CLS17.on||!enabled173()||SET.nf12||SET.motion180===false||KOR182.reduce.matches||CHG10.on||
+     p.dead||p.riding||p.hurt>0||p.roll>0||p.dashS||p.jump||p.leap||p.whirl||r.roll10||r.gm||p.ail?.frozen)return;
+  const at=p.actContact07,t=TEMAS272.phase(p),end=Math.min(p.actDur,at+.35);
+  if(!(at>.04&&t>0&&t<end&&end>at+.10))return;
+  const rel=t-at,post=end-at;
+  const C=this.curve,load=C(t,0,at*.54,at*.73,at+.014),
+   send=C(rel,-at*.29,.052,.105,post*.75),
+   hold=C(rel,.066,post*.49,post*.62,post),
+   look=C(t,0,at*.34,at+.060,at+post*.88);
+  const w=1-.61*ease180(((p.moving||0)-.28)/1.77);
+  const x=(-.235*load+.335*send-.104*hold)*w;
+  const y=(.222*load-.232*send+.062*hold)*w;
+  const z=(-.125*load+.142*send)*w;
+  if(!S)S=K.nefes352={on:false,bones:K.bones.filter(e=>this.W[e.n]).map(e=>[e.b,this.W[e.n],e.n==='head'||e.n==='neck_01'])};
+  S.on=true;
+  for(const [b,k,head] of S.bones){
+   b.rotateX(x*k[0]-(head?.081*look*w:0));b.rotateY(y*k[1]);b.rotateZ(z*k[2]);
+  }
+ }
+};
+{const before352=applyBody180;applyBody180=function(r,K,p=P){
+ const out=before352.apply(this,arguments);
+ if(r&&K?.bones&&p?.cls==='cadi')NEFES352.pose(r,K,p);
+ return out;
+};}
+
+/* 353 · Ezici Darbe, kılıç/büyük kılıç. Sahneye özel siluet: ağırlığı topla,
+   dizlerin üzerine in, omuzları darbeyi takip ettir ve kılıcı gardda karşıla.
+   Oyunun temas saati ve 214'teki iki avuç çözümü değişmez. */
+{
+ const id='scene353_ezici_darbe',original=ANIMS.scene261_sovalye_s_ezici,skill=SKILLS.s_ezici;
+ if(original&&skill){
+  const keys=[
+   [0,{...original[0][1]}],
+   [.155,{aR:-1.30,aL:-1.23,aRz:-.23,aLz:.17,chX:-.10,chY:.28,chZ:.094,lg:.13,lk:-.035,fw:-.045,hd:.048}],
+   [.28,{aR:-2.28,aL:-1.93,aRz:-.30,aLz:.24,chX:-.24,chY:.51,chZ:.143,lg:.27,lk:-.12,fw:-.058,hd:.119}],
+   [.42,{aR:-.73,aL:-1.43,aRz:.13,aLz:.20,chX:.49,chY:-.18,chZ:-.088,lg:.41,lk:.09,fw:.17,hd:-.14}],
+   [.556,{aR:-.42,aL:-1.13,aRz:.26,aLz:.14,chX:.44,chY:-.49,chZ:-.124,lg:.34,lk:.06,fw:.135,hd:-.13}],
+   [.779,{aR:-.53,aL:-.78,aRz:.14,aLz:.05,chX:.15,chY:-.20,chZ:-.036,lg:.15,fw:.038,hd:-.033}],
+   [1,{...original.at(-1)[1]}]
+  ];
+  keys.cont253=true;
+  ANIMS[id]=keys;
+  const pose={id,skill:'s_ezici',cue:.42,mode:'pose',owner:'sovalye',keys};
+  const find=SKILLPOSE279.find;
+  SKILLPOSE279.find=function(c,sk){
+   const p=P,r=p?.rig;
+   if(sk===skill&&c==='sovalye'&&p?.cls===c&&p.actSk===sk&&p.act&&p.act!=='rollstrike'&&
+      p.actContactStamp07===p.actStamp&&p.actContact07>0&&p.actDur>p.actContact07&&
+      MODE==='play'&&Z?.kind==='dungeon'&&(r?.wm10==='sword'||r?.wm10==='great')&&
+      r.weapon?.visible&&r.weapon.parent===r.handR&&!r.shield?.visible&&!r.weaponL10?.visible&&
+      CLS17.on&&!SET.nf12&&SET.motion180!==false&&!KOR182.reduce.matches&&!CHG10.on&&
+      !r.roll10&&!r.gm&&!p.dead&&!p.riding&&!p.hurt&&!p.roll&&!p.leap&&!p.dashS&&!p.jump&&!p.whirl&&!p.ail?.frozen)
+    return pose;
+   return find.apply(this,arguments);
+  };
+ }
+}
+
+/* 354 · Vardek: sur nöbetinde ayak sabit, görünüşe yönelik asimetrik çevre taraması.
+   Contains adapted motion capture data from the Advanced Computing Center for the Arts and Design
+   (ACCAD), The Ohio State University: Male1_A4_LookAround.bvh, frames 15–153 of the 30 Hz capture.
+   CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+   Source: https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data
+   File SHA-256: 0b758b20f06f9fe34e285edfb7f631913e1131941ced51e577e21a1cfc7b2d0f.
+   Changes: FK in anatomical facing coordinates, chest/head relative deltas, damped, bounded,
+   10 Hz sampling and quantization, no original translations, leg channels or actor mesh. */
+{
+ const rows=new Int16Array([
+  0,0,0,0,0,0,
+  2,0,1,2,2,1,
+  3,0,3,8,5,0,
+  5,0,4,40,10,1,
+  6,0,7,140,10,2,
+  13,0,12,261,11,7,
+  23,3,15,353,7,10,
+  42,2,19,408,6,15,
+  59,1,22,419,8,18,
+  78,-2,19,409,8,22,
+  94,-3,18,400,9,21,
+  105,-4,15,391,9,21,
+  108,-6,14,383,11,22,
+  108,-7,13,347,18,19,
+  104,-6,10,270,31,17,
+  94,-7,12,174,40,7,
+  80,-9,9,89,40,-3,
+  68,-8,5,28,31,-5,
+  58,-6,2,-5,24,0,
+  50,-4,-1,-18,19,5,
+  43,-2,-1,-21,14,8,
+  40,0,-2,-21,10,9,
+  38,-1,-3,-21,12,9,
+  35,-1,-2,-23,12,9,
+  31,0,-2,-32,11,13,
+  20,2,-5,-67,11,15,
+  11,1,-6,-162,18,9,
+  -1,2,-11,-262,18,0,
+  -19,5,-14,-334,20,-2,
+  -32,5,-18,-372,22,-5,
+  -43,9,-20,-402,18,-4,
+  -51,10,-22,-436,15,1,
+  -56,11,-25,-440,16,10,
+  -61,8,-24,-440,20,9,
+  -64,8,-25,-440,22,9,
+  -64,7,-24,-440,25,10,
+  -62,8,-21,-433,26,15,
+  -59,5,-23,-407,32,21,
+  -58,1,-19,-343,35,23,
+  -52,2,-19,-263,33,33,
+  -47,0,-18,-186,36,40,
+  -40,-2,-16,-123,37,46,
+  -34,-3,-15,-63,37,50,
+  -29,-3,-15,-24,32,44,
+  -24,-3,-14,-9,28,36,
+  -17,-1,-14,-8,24,33,
+  -14,1,-15,-10,23,32,
+
+ ]),rate=10,length=(rows.length/6-1)/rate;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'),base=animRig;
+ const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ let scan=null;
+ animRig=function(r,dt,s){
+  if(!r||Z!==TOWN||TL10.qg.barlas?.rig!==r)return base.apply(this,arguments);
+  if(!scan||scan.r!==r)scan={r,phase:0,blend:0,ch:new THREE.Quaternion(),hd:new THREE.Quaternion(),applied:false};
+  const a=scan,c=r.chest,h=r.head;
+  // Undo the previous additive layer before the normal pose and talk-facing layers.
+  if(a.applied){c.quaternion.copy(a.ch);h.quaternion.copy(a.hd);a.applied=false;}
+  const out=base.apply(this,arguments);
+  if(!dt||!s||!P||MODE!=='play'||P.dead||!r.root.visible||LOW||SET.bat||SET.motion180===false||SET.nf12||reduce.matches||DLG.on||PANEL){
+   a.phase=a.blend=0;return out;
+  }
+  const x=P.x-r.root.position.x,z=P.z-r.root.position.z,d=x*x+z*z;
+  if(d<15.5||d>136||s.spd>.08){a.phase=a.blend=0;return out;}
+  const step=Math.min(dt,.065);
+  a.phase=(a.phase+step)%(length+3.8);a.blend=Math.min(1,a.blend+step*2.8);
+  if(a.phase>=length)return out;
+  const frame=a.phase*rate,i=Math.floor(frame),f=frame-i,k=i*6,j=k+6;
+  const amp=smooth((d-15.5)/10)*smooth((136-d)/38)*smooth(a.blend)*smooth(a.phase/.52)*smooth((length-a.phase)/.58)*.001;
+  a.ch.copy(c.quaternion);a.hd.copy(h.quaternion);a.applied=true;
+  c.rotation.y+=(rows[k]+(rows[j]-rows[k])*f)*amp;
+  c.rotation.x+=(rows[k+1]+(rows[j+1]-rows[k+1])*f)*amp;
+  c.rotation.z+=(rows[k+2]+(rows[j+2]-rows[k+2])*f)*amp;
+  h.rotation.y+=(rows[k+3]+(rows[j+3]-rows[k+3])*f)*amp;
+  h.rotation.x+=(rows[k+4]+(rows[j+4]-rows[k+4])*f)*amp;
+  h.rotation.z+=(rows[k+5]+(rows[j+5]-rows[k+5])*f)*amp;
+  return out;
+ };
+}
+
 })();
 </script>
 </body>
