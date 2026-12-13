@@ -41,17 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "REF-WHIFF324": {
-      "agent": "codex",
-      "branch": "dot/whiff324",
-      "base": "f05dfa66d79e5273a04b4505224d837bda7863c2",
-      "id": "whiff324-20261213",
-      "paths": [
-        "src/js/x/324_sovalye_iska.js",
-        "src/js/oynanis/07b_skills.js",
-        "tools/tests/sovalye_iska324.cjs"
-      ]
     }
   }
 }
