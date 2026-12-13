@@ -41,17 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-332": {
-      "agent": "codex",
-      "base": "325504db6525e845a507cc642b7bbf915e5c2636",
-      "branch": "dot/aynad332",
-      "id": "dot-aynad332",
-      "paths": [
-        "src/js/x/332_ayna_yansima.js",
-        "src/js/oynanis/07b_skills.js",
-        "tools/tests/ayna_yansima332.cjs"
-      ]
     }
   }
 }
