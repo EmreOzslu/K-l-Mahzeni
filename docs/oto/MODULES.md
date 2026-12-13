@@ -381,7 +381,7 @@
 | `x/174_secim_resim.js` | 174 · 2D creator folios. The form is the source of truth, including keyboard and translated class cards. | 2 |
 | `x/175_gemi_sahne.js` | 175 · Kül Denizi: gezilebilir ölçekte gemi seti, 3D dalga/köpük ve uzak mat resimler. | 29 |
 | `x/176_gemi_acilis.js` | GEMI-ACILIS: yeni karakterde 8 sn öneri → ambar → güverte → Kül Limanı. | 12 |
-| `x/177_gemi_oyuncu.js` | 177 · Açılış oyuncuları: seçilen sınıfın önbellekteki KG170 GLB'si + MakeHuman tabanlı Thyra. | 20 |
+| `x/177_gemi_oyuncu.js` | 177 · Açılış oyuncuları: seçilen sınıfın önbellekteki KG170 GLB'si + MakeHuman tabanlı Thyra. | 21 |
 | `x/178_yolcu_kaydi.js` | 178 · Yolcu kaydı: kural ve kayıt koduna dokunmadan portreyi ve seçim akışını öne çıkarır. | 4 |
 | `x/180_oyun_hareket.js` | 180 · Oyun hareketi: temas fazı ve ayak tutuşu sadece yerel oyuncunun görsel modelinde. | 11 |
 | `x/181_web_yenile.js` | 181 · Site dosyaları yenilenir; kayıt/ayar/hesap depolarına dokunulmaz. | 1 |
@@ -499,3 +499,5 @@
 | `x/341_avci_geris.js` | 341 · Hızlı Ok: yay alçaktan kalkar, gövde karşı açılır ve çekiş | 2 |
 | `x/342_avci_basisi.js` | Hızlı Ok: sabit atışta açık, çapraz iki basış ve alçalan kalça. | 3 |
 | `x/348_mocap_kasaba.js` | 348 · Town upper-body accents from Female1 A02/B03/C03 at ACCAD, | 4 |
+| `x/349_avci_mocap_pickup.js` | 349 · Yalnız güvenliyken yerdeki eşyayı elle alma: Avcı'nın görsel çömelmesi. | 8 |
+| `x/350_zipkin_salim.js` | 350 · Zıpkın. Kısa bir toplanış, .30'daki gerçek salım ve tek omuz yankısı. | 1 |

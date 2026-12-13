@@ -263,15 +263,22 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    case 12: gaze=.25+.64*P(.42,.72,1);weight=.27*P(.21,.45,.84);nod=.059*P(.46,.67,.91);
     lanternLift=.23*P(.37,.65,.88);brow=.27*P(.28,.46,.85);answer=.49*P(.38,.65,.94);break;
   }
+  // “Adım Thyra” (2.24 s): eyes find the listener first, then head and palm
+  // arrive on the name. The hero answers with a delayed, small nod in the pause.
+  // Keep this additive to the authored shot, and zero at both cuts and in reduced motion.
+  const introducing=i===8&&!reducedMotion;
+  const nameEyes=introducing?P(.104,.190,.392):0,nameHead=introducing?P(.145,.224,.418):0;
+  const nameBody=introducing?P(.177,.251,.454):0,namePalm=introducing?P(.164,.231,.416):0;
+  const acknowledge=introducing?P(.261,.323,.481):0;
   if(H){
    const a=H,inMotion=reducedMotion?0:heroStep*(1-.65*Math.abs(hClimb));
    const foilLook=eyeToward(a,thyra),down=i===6?.16:i===11?.075:.035;
    const caution=i===6||i===11?answer:0,breath=reducedMotion?0:.021*Math.sin(time*2.38);
    a.copy.position.x=-.012*answer;
    restTurn(a,'spine_02',.026*inhale+breath+(rise?.20*answer:0)+.11*bracing,-.04*caution,.047*answer);
-   restTurn(a,'spine_03',ocean+.048*caution,.065*answer*foilLook,-.019*answer);
-   restTurn(a,'neck_01',down*.43*answer,.092*answer*foilLook,0);
-   restTurn(a,'head',down*answer-.08*P(.65,.82,1),(.062+.23*answer)*foilLook,.013+.059*caution+.16*bracing);
+   restTurn(a,'spine_03',ocean+.048*caution+.054*acknowledge,.065*answer*foilLook,-.019*answer);
+   restTurn(a,'neck_01',down*.43*answer+.084*acknowledge,.092*answer*foilLook,0);
+   restTurn(a,'head',down*answer-.08*P(.65,.82,1)+.146*acknowledge,(.062+.23*answer)*foilLook,.013+.059*caution+.16*bracing);
    for(const d of ['l','r']){
     const sign=d==='l'?a.armSign:-a.armSign,move=inMotion*sign;
     const lift=Math.max(0,hClimb*(d==='l'?1:-1));
@@ -286,20 +293,20 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   if(W&&!hold){
    const a=W,gait=reducedMotion?0:thyraStep;
    const ey=eyeToward(a,hero),look=gaze>=0?gaze*(Math.abs(ey)<.11?.32:ey):gaze*(i===9?.91:.66);
-   const sway=(.017+ocean)*weight;
+   const sway=(.017+ocean)*weight,eyeSide=Math.abs(ey)<.11?.32:ey;
    a.copy.position.x=sway;
    restTurn(a,'spine_01',.018+.033*inhale+ocean+(call?.27*P(.08,.32,.78):0),.031*gait,-.061*weight);
-   restTurn(a,'spine_03',.021+.038*inhale-.023*release,-.041*gait+.063*look,-.028*weight+.036*gait);
-   restTurn(a,'neck_01',.024*inhale+nod*.36,look*.095,tilt*.41);
-   restTurn(a,'head',-.038+nod+ocean*.38,look*.18,tilt);
+   restTurn(a,'spine_03',.021+.038*inhale-.023*release-.075*nameBody,-.041*gait+.063*look+.15*eyeSide*nameBody,-.028*weight+.036*gait-.046*nameBody);
+   restTurn(a,'neck_01',.024*inhale+nod*.36-.028*nameHead,look*.095+.102*eyeSide*nameHead,tilt*.41);
+   restTurn(a,'head',-.038+nod+ocean*.38-.076*nameHead,look*.18+.188*eyeSide*nameHead,tilt+.052*nameHead);
    for(const d of ['l','r']){
     const left=d==='l',s=left?a.armSign:-a.armSign,swing=gait*s;
     const stepLift=Math.max(0,tClimb*(left?1:-1));
     // Sol el sözün yönünü gösterir; sağ el ışığın ağırlığını taşır.
-    const lift=left?(beckon+point+guard):lanternLift*.72, reach=(left?point:0);
-    aim(a,'upperarm_'+d,'lowerarm_'+d,s*(.12+.31*reach+.10*beckon),-1+lift*.60,.12+.50*lift+.24*swing);
-    aim(a,'lowerarm_'+d,'hand_'+d,s*(.041+.26*reach-.28*(left?guard:0)),-1+lift*1.21,.16+.99*lift+.24*swing);
-    restTurn(a,'hand_'+d,.09-.21*reach+.16*(left?guard:0),left?.23*beckon:0,-s*(.039+.22*reach+.092*beckon));
+    const self=left?namePalm:0,lift=left?(beckon+point+guard+.61*self):lanternLift*.72,reach=left?point:0;
+    aim(a,'upperarm_'+d,'lowerarm_'+d,s*(.12+.31*reach+.10*beckon+.095*self),-1+lift*.60,.12+.50*lift+.24*swing);
+    aim(a,'lowerarm_'+d,'hand_'+d,s*(.041+.26*reach-.28*(left?guard:0)-.68*self),-1+lift*1.21+.43*self,.16+.99*lift+.24*swing);
+    restTurn(a,'hand_'+d,.09-.21*reach+.16*(left?guard:0)-.16*self,left?.23*beckon:0,-s*(.039+.22*reach+.092*beckon+.17*self));
     for(const name of ['middle','index','ring','pinky']){
      const open=left?(beckon*.78+(name==='index'?point*.91:point*.13)):0;
      const grip=left?guard*.34:.12+lanternLift*.22;
@@ -328,7 +335,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
     if(!reducedMotion)for(const at of blinkPlan[i]){
      left=Math.max(left,blinkAt(elapsed,at));right=Math.max(right,blinkAt(elapsed,at+.020+(i%3)*.008)*.93);
     }
-    a.face[3]=left;a.face[4]=right;a.face[5]=look*.76;a.face[6]=amp*.37*crest;
+    a.face[3]=left;a.face[4]=right;a.face[5]=Math.max(-1,Math.min(1,(look+.54*eyeSide*nameEyes)*.76));a.face[6]=amp*.37*crest;
    }
   }
  }
