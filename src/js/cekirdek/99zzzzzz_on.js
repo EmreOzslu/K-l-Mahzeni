@@ -9,6 +9,7 @@
    hurt(dmg,src,el,kind)  oyuncuya hasar gelmeden; yeni dmg döndür (undefined = aynı). 0/negatif → hasar iptal
    roll()                 başarılı takla sonrası
    skill(idx)             başarılı beceri sonrası
+   preSkill(idx)          beceri denemesinden önce (başarısız da olabilir); postSkill(idx,r) her denemenin sonunda, r=sonuç
    kill(e)                düşman bu çağrıda öldüyse (e.owner/summon filtrelemesi dinleyicide)
    cost(c)                beceri bedeli; undefined dışı (true/false) dönen ilk dinleyici sonucu payCost sonucudur
    die()                  oyuncu ölmeden; true dönen ilk dinleyici ölümü iptal eder (iptal etmiyorsan undefined döndür)
@@ -34,7 +35,8 @@ const ON={_:{},err:{},cf:0,
 {const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){if(crit&&typeof v==='number')ON.cf=1;return _dn.apply(this,arguments);};}
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(ON.has('hurt')&&!(NET.tg&&!(src&&src.net))&&!P.dead&&!(P.ifr>0)){dmg=ON.reduce('hurt',dmg,src,el,kind);if(!(dmg>0))return;}return _eh.call(this,src,dmg,el,kind);};}
 {const _dr=doRoll;doRoll=function(){if(!ON.has('roll'))return _dr.apply(this,arguments);const ok=!(P.dead||P.roll>0||P.rollCd>0||(P.ail&&P.ail.frozen>0));const r=_dr.apply(this,arguments);if(ok&&P.roll>0)ON.emit('roll');return r;};}
-{const _us=useSkill;useSkill=function(idx){const r=_us.apply(this,arguments);if(r)ON.emit('skill',idx);return r;};}
+{const _us=useSkill;useSkill=function(idx){const H=ON._.preSkill;if(!(H&&H.length)){const r=_us.apply(this,arguments);if(r)ON.emit('skill',idx);return r;}
+  ON.emit('preSkill',idx);let r;try{r=_us.apply(this,arguments);}finally{ON.emit('postSkill',idx,r);}if(r)ON.emit('skill',idx);return r;};}
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);if(was&&e.dead)ON.emit('kill',e);return r;};}
 {const _pc=payCost;payCost=function(c){if(ON.has('cost')){const r=ON.first('cost',c);if(r!==undefined)return r;}return _pc.apply(this,arguments);};}
 {const _pd=playerDie;playerDie=function(){if(!P.dead&&ON.has('die')&&ON.first('die'))return;return _pd.apply(this,arguments);};}

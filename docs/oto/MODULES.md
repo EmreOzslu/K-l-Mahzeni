@@ -553,4 +553,7 @@
 | `x/433_fare_kilit.js` | 433 · Fare boştayken en yakın düşmana kilitlenme. | 2 |
 | `x/434_akrobatik_vurgu.js` | 434 · Atölyedeki "Akrobatik Dövüş" provaları oyunda (editor/akrobatik361.js, elle işlenmiş özgün vurgular). | 4 |
 | `x/435_guclu_beceri.js` | 435 · Beceri çıkışı: Kül Şövalyesi ve Fırtına Cadısı becerileri ses, ışık ve gövdeyle "güç toplar". | 4 |
-| `x/436_bandai_beceri.js` | 436 · Beceri hareketleri, hibrit: Bandai Namco hareket yakalama + atölyenin mevcut kayıtları. | 6 |
+| `x/436_ofke_zinciri.js` | 436 · Öfke zinciri ve dövüş zevki (Emre, 13 Ara: "temel vuruş 3 kombolu ya onu kesilmeden 8 kere ard arda yapınca | 14 |
+| `x/437_dusman_tepkisi.js` | 437 · Düşman tepkisi ve ses tasarımı (Emre, 13 Ara: "düşman reaksiyonu da çok önemli: uzuvları parçalanıp bedenleri | 13 |
+| `x/438_hareket_canlisi.js` | 438 · Hareket canlılığı (Emre, 13 Ara, animasyon önerileri 6, 8 ve 10). | 4 |
+| `x/439_akici_dovus.js` | 439 · Akıcı dövüş: düşmandan düşmana kısa atılma (Emre, 13 Ara: "Spider-Man ve Batman'deki gibi çoklu düşmanda | 7 |
