@@ -4,13 +4,13 @@ Hedef 100, hazır sayısı değil. Bir kayıt ancak oyuncu normal yoldan o durum
 
 ## Ana klipler
 - **Kasaba duruşu:** ACCAD Male1_A2_Sway, CC BY 3.0. Başlangıç Kül Kılıcı / kalkan / zırh için 20 yerel kemik kanalı. Ekrandaki ağırlık aktarımı var; oyunun dünya konumu, girdisi ve mekaniği değişmez. Yalnız normal kalite, azaltılmış hareketsiz standart başlangıç koşulu.
-- **İleri yürüyüş:** 100STYLE Neutral_FW, CC BY 4.0. Kayıt yay çiziyor; her karede anlık yön kaldırılıp oyun yönüne taşınır. İki gerçek adım döngüsü 11 ana yürüme parçasını sürer; eldeki kalkanı tutan sol tarafın ekipman pozu yerel olarak korunur. Adım saati, karakter hızını değil, görsel klibin hızını değiştirir. Destek ayağını dünya tabanında kilitleyen mevcut iskelet çözücüsü kaynak basış penceresinde çalışır. Yalnız normal kalite, kasaba, yarım analog adım ve standart başlangıç ekipmanı. Fiziksel cihaz ve farklı zırhlar bu kabulün parçası değildir.
-
+- **İleri yürüyüş:** Atölye’deki ACCAD Omuzlu yürüyüş (swagger.bvh, 250–374), CC BY 3.0. Kaynak döngüsü, kasabadaki başlangıç ekipmanlı yürüyüşü tam 20 kemikle sürer. Ayakları daha yakın basar, salınımdaki ayak daha az kalkar. Neutral_FW eski yedektir. Oynanış hızı, kalkan bağlantısı ve ayak-kadansı ayrı test edildi.
 - **İleri koşu:** 100STYLE Heavyset_FR (826–883), CC BY 4.0. Önceki Neutral_FR klibinin yerine geçen ağır koşu aynı slotta 20 kemik sürer; başlangıç ekipmanıyla kasabada tam itişte çalışır. Koşu hızı, kamera ve oyun girdisi aynı; ayak basışı ve kalkanın eldeki konumu oyun modelinde kontrol edildi. Duruş, yürüyüş ve koşu klipleri birbirinin tam sahipliğinde üst üste binmez.
 - **Yerden elle eşya alma:** ACCAD Male1_A5_PickUpBox, CC BY 3.0; 26–98. Gerçek eğilme ve toparlanma 1,26 saniyeye uyarlandı. Yakın tek eşya, güvenli boş duruş, başlangıç ekipmanı ve orta/yüksek grafik kademesi. Eşya anında envantere girer; hareket ya da beceri animasyonu hemen devralabilir. Kılıç ve kalkan bağlantıları korunur. Kasabada gerçek fare/dokunma etiketiyle sınandı; zindan ve fiziksel cihaz özelinde doğrulama yok.
 
 - **Duruştan yürüyüşe ilk adım:** ACCAD Male1_B1_StandToWalk, CC BY 3.0. Kasabada standart başlangıç ekipmanı ve yarım analog itişte. İlk destek ayağının geçişi gerçek kayıttan.
 - **Yürüyüşten duruşa:** ACCAD Male1_B2_WalkToStand, CC BY 3.0. Aynı koşullarda analog bırakılınca adımı toparlar. Çok kısa dokunuşlar özel klibi zorlamaz; konum, oyun hızı, yön ve kamera aynı.
+
 
 Kısmi: 369 duruş/koşu kolu, 370 yürüyüş kolu, 371 Kül Hamlesi iniş geçişi bu tabloda yeni tam klip diye sayılmaz. 353 Ezici Darbe mevcut özgün oyun sahne klibidir; dış mocap sayısı değildir.
 

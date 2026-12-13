@@ -517,3 +517,4 @@
 | `x/380_sovalye_elden_alma.js` | 380 · Kül Şövalyesi: yerdeki eşyayı elle alırken eğilme ve toparlanma. | 17 |
 | `x/381_sovalye_gecis.js` | 381 · Kül Şövalyesi · ACCAD Open Motion Project, The Ohio State University. | 13 |
 | `x/383_sovalye_agir_kosu.js` | 383 · Kül Şövalyesi: daha ağır ileri koşu. | 13 |
+| `x/385_sovalye_omuz_yuruyus.js` | 385 · Omuzlu yürüyüş. swagger.bvh, frame 250–374, original ACCAD. | 15 |
