@@ -66,7 +66,10 @@
         "docs/mocap-900.csv",
         "src/js/x/349_avci_mocap_pickup.js",
         "tools/tests/avci_mocap_pickup349.cjs",
-        "tools/tests/game_pickup349.py"
+        "tools/tests/game_pickup349.py",
+        "src/js/x/350_zipkin_salim.js",
+        "tools/tests/zipkin_salim350.cjs",
+        "tools/tests/game_zipkin350.py"
       ]
     },
     "DOT-349": {
