@@ -562,3 +562,4 @@
 | `x/451_sovalye_ocak.js` | 451 · Kül Şövalyesi / Beş Ocak. Independent of hero level, rolls, saves and | 14 |
 | `x/452_cadi_gok_isligi.js` | 452 · Fırtına Cadısı / gök işliği. Yalnız yeni, adsız 0–3 çekilişleri. | 18 |
 | `x/453_ostrel_kronigi.js` | 453 — Ostrel wiki canon. No hidden truths or story spoilers in the opening chapter. | 4 |
+| `x/454_kivilcim_temasi.js` | 454 · Kıvılcım Oku; kısa ve yönlü şimşek kırığı. Gerçek temas, görsel katman. | 2 |
