@@ -50559,6 +50559,132 @@ const NEFES352={
  };
 }
 
+/* 356 · Hilal Kesiği / Hilal Bıçakları. dovus_y_kesik_cift provasında
+   .43'teki ilk vurguyu ve .81'deki karşı dönüşü üçüncü isabete uyarla.
+   İkinci dirsek ters yönde çözülür; aynı açı canlı modelde iki eli çakıştırır.
+   306/315'in baş, göğüs ve ilk iki ritmi; 170/214'ün avuçları korunur. */
+{
+ const old356=applyBody180;
+ // Atölyedeki beden eksenlerini, 170'in kaydettiği bağ pozuna çevir.
+ // Kollar GLB adlarıyla seçilir; silah yuvalarının sağ/solu terstir.
+ const accents=[
+  ['upperarm_r',20*.85,-15*.90,12*.89],['lowerarm_r',23,0,12*.08],
+  ['upperarm_l',-5*.85,-5*.90,-4*.89],['lowerarm_l',-19,0,-4*.08]
+ ];
+ const tmp=new THREE.Quaternion(),angle=new THREE.Euler(),rad=Math.PI/180;
+ function prepare(K){
+  const parts=[];
+  for(const [name,x,y,z] of accents){
+   const e=K.bones.find(o=>o.n===name);
+   if(!e?.qa||!e.b?.parent)return null;
+   const q=new THREE.Quaternion().setFromEuler(angle.set(x*rad,y*rad,z*rad,'YXZ'));
+   q.premultiply(tmp.copy(e.qa).invert()).multiply(e.qa).normalize();
+   parts.push([e.b,q]);
+  }
+  return parts;
+ }
+ function beat(t,start,peak,end){
+  return ease180((t-start)/(peak-start))*ease180((end-t)/(end-peak));
+ }
+ applyBody180=function(r,K,p=P){
+  const result=old356.apply(this,arguments);
+  if(!p||p.cls!=='dansci'||p!==P||p.rig!==r||p.actSk!==SKILLS.y_kesik||p.act!=='combo2'||p.combo!==2)return result;
+  const q=currentCast271;
+  if(!q?.confirmed||!q.fin||q.cast?.sk!==p.actSk||q.cast.combo!==2||q.stamp!==p.actStamp||
+    p.actContactStamp07!==q.stamp||q.r!==r||q.z!==Z||q.w!==r.weapon||!TRACE271.will(q.cast)||
+    p.eq?.weapon?.base!=='Hilal Bıçakları'||p.eq.weapon.uid||r.wm10!=='blades'||r.arms315?.on||
+    !r.weaponL10?.visible||r.weaponL10.parent!==r.handL||!K?.s?.visible||K!==r.kg170||
+    MODE!=='play'||Z?.kind!=='dungeon'||r.gm||r.roll10||!CLS17.on||!enabled173()||CHG10.on||
+    SET.nf12||SET.motion180===false||KOR182.reduce.matches||p.dead||p.riding||p.hurt>0||p.roll>0||
+    p.leap||p.whirl||p.jump||p.dashS||p.ail?.frozen||r.vA&&!BASIC3.includes(r.vA.n))return result;
+  const at=p.actContact07,span=p.actDur-at,elapsed=TEMAS272.phase(p)-at;
+  if(!(at>0&&span>.14&&elapsed>0&&elapsed<.95*span))return result;
+  // Görsel temas tutuşu çözülmeden başlama. Bırakırken 272'nin hızlı saat
+  // telafisini kollara iki kat hız olarak geçirme.
+  const t=Math.min((p.actT-at)/span,.16+elapsed/span),w=(LOW?.19:.48)*(1-ease180(((p.moving||0)-.45)/1.05));
+  if(w<=0)return result;
+  const a=w*beat(t,.20,.425,.72),b=w*beat(t,.31,.65,.95);
+  if(!a&&!b)return result;
+  if(K.hilal356===undefined)K.hilal356=prepare(K);
+  const parts=K.hilal356;if(!parts)return result;
+  for(let i=0;i<parts.length;i++){
+   const f=i<2?a:b;
+   if(f)parts[i][0].quaternion.multiply(tmp.identity().slerp(parts[i][1],f));
+  }
+  return result;
+ };
+}
+
+/* 357 · Yaralı İzci Myrwen: bir yana hafif göğüs yükü, baş ters yönde dengeler.
+   Contains adapted motion capture from ACCAD, The Ohio State University:
+   Female1_A02_Sway.bvh, capture frames 30–114 at 30 Hz.
+   Source: https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data
+   CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+   SHA-256: 3204542c265fc479993137407deaf0418a46e0d01ac99fc679a7536dd77c991e.
+   Changes: FK facing-space rotation deltas, head relative to chest, scaled and bounded,
+   quantized at 10 Hz. Translation, legs, route and interaction unused. */
+{
+ const curve=new Int16Array([
+  0,0,0,0,0,0,
+  0,2,5,1,-1,-2,
+  1,5,11,4,-2,-8,
+  1,3,24,9,2,-21,
+  0,1,41,15,8,-40,
+  0,-1,61,20,13,-62,
+  -1,-6,86,27,18,-81,
+  -3,-10,105,33,24,-100,
+  -8,-15,124,40,33,-125,
+  -13,-18,132,49,39,-144,
+  -17,-22,142,58,47,-164,
+  -18,-21,137,64,43,-185,
+  -13,-23,114,65,40,-192,
+  -7,-22,92,67,39,-196,
+  -1,-22,70,64,41,-198,
+  2,-23,52,63,50,-199,
+  3,-26,39,60,61,-212,
+  1,-27,40,64,74,-228,
+  -3,-25,41,68,77,-235,
+  -5,-26,39,69,81,-240,
+  -6,-25,47,70,83,-240,
+  -4,-24,53,72,86,-240,
+  1,-23,56,71,90,-240,
+  8,-23,57,69,90,-233,
+  18,-21,59,67,88,-212,
+  27,-17,61,55,84,-181,
+  36,-10,62,39,61,-140,
+  39,3,61,28,31,-82,
+  36,17,56,18,1,-25,
+ ]),length=(curve.length/6-1)/10;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'),draw=animRig;
+ const smooth=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
+ let seen=null;
+ animRig=function(r,dt,s){
+  if(!r||Z!==TOWN||TL10.qg.mira?.rig!==r)return draw.apply(this,arguments);
+  const c=r.chest,h=r.head;
+  if(!seen||seen.r!==r)seen={r,age:0,c:new THREE.Quaternion(),h:new THREE.Quaternion(),applied:false};
+  const a=seen;
+  if(a.applied){c.quaternion.copy(a.c);h.quaternion.copy(a.h);a.applied=false;}
+  const out=draw.apply(this,arguments);
+  if(!dt||!s||!P||P.dead||MODE!=='play'||!r.root.visible||LOW||SET.bat||SET.motion180===false||SET.nf12||reduce.matches||DLG.on||PANEL){
+   a.age=0;return out;
+  }
+  const x=P.x-r.root.position.x,z=P.z-r.root.position.z,d=x*x+z*z;
+  if(d<16||d>121||s.spd>.08){a.age=0;return out;}
+  a.age=(a.age+Math.min(dt,.065))%(length+4.7);
+  if(a.age>=length)return out;
+  const t=a.age*10,i=Math.floor(t),k=i*6,j=k+6,f=t-i;
+  const amp=smooth((d-16)/10)*smooth((121-d)/36)*smooth(a.age/.36)*smooth((length-a.age)/.72)*.001;
+  a.c.copy(c.quaternion);a.h.copy(h.quaternion);a.applied=true;
+  c.rotation.y+=(curve[k]+(curve[j]-curve[k])*f)*amp;
+  c.rotation.x+=(curve[k+1]+(curve[j+1]-curve[k+1])*f)*amp;
+  c.rotation.z+=(curve[k+2]+(curve[j+2]-curve[k+2])*f)*amp;
+  h.rotation.y+=(curve[k+3]+(curve[j+3]-curve[k+3])*f)*amp;
+  h.rotation.x+=(curve[k+4]+(curve[j+4]-curve[k+4])*f)*amp;
+  h.rotation.z+=(curve[k+5]+(curve[j+5]-curve[k+5])*f)*amp;
+  return out;
+ };
+}
+
 })();
 </script>
 </body>

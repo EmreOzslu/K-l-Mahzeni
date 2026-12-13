@@ -504,3 +504,5 @@
 | `x/352_ejder_nefesi.js` | 352 · Ejder Nefesi, asa. Baş hedefi önce yakalar, omuzlar nefes | 1 |
 | `x/353_ezici_darbe.js` | 353 · Ezici Darbe, kılıç/büyük kılıç. Sahneye özel siluet: ağırlığı topla, | 1 |
 | `x/354_npc_mocap.js` | 354 · Vardek: sur nöbetinde ayak sabit, görünüşe yönelik asimetrik çevre taraması. | 3 |
+| `x/356_hilal_ritmi.js` | 356 · Hilal Kesiği / Hilal Bıçakları. dovus_y_kesik_cift provasında | 2 |
+| `x/357_npc_myrwen.js` | 357 · Yaralı İzci Myrwen: bir yana hafif göğüs yükü, baş ters yönde dengeler. | 2 |
