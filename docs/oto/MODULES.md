@@ -498,3 +498,4 @@
 | `x/338_kare_tampon.js` | 338 · Same logical size, exact DPR/drawing buffer and viewport => raw | 2 |
 | `x/341_avci_geris.js` | 341 · Hızlı Ok: yay alçaktan kalkar, gövde karşı açılır ve çekiş | 2 |
 | `x/342_avci_basisi.js` | Hızlı Ok: sabit atışta açık, çapraz iki basış ve alçalan kalça. | 3 |
+| `x/348_mocap_kasaba.js` | 348 · Town upper-body accents from Female1 A02/B03/C03 at ACCAD, | 4 |
