@@ -473,9 +473,9 @@ function tpos(t,d){if(t)return[t.x,t.z];const[f1,f2]=fwd();return[P.x+f1*d,P.z+f
 function hitBreakable(x,z,r){for(const b of Z.brk)if(!b.dead&&dist(b.x,b.z,x,z)<b.r+r){breakProp(b);return true;}return false;}
 function breakAt(x,z,r){for(const b of Z.brk)if(!b.dead&&dist(b.x,b.z,x,z)<b.r+r)breakProp(b);}
 function chainFrom(x,z,y,s,hit,proc,first){let cur=first||null;if(!cur){let bd=6;for(const e of Z.enemies){if(e.dead||hit.has(e))continue;const d=dist(e.x,e.z,x,z);if(d<bd){bd=d;cur=e;}}}if(!cur)return;
- const pts=[[x,y,z]];let n=s.chains+1;while(cur&&n-->0){hit.add(cur);pts.push([cur.x,1,cur.z]);dealHit(cur,s,1,{noLuck:proc||n<s.chains-1});sparks(cur.x,1,cur.z,C_LIT,8,3,.35,.08,2);
+ const pts=[[x,y,z]],imp=[];let n=s.chains+1;while(cur&&n-->0){hit.add(cur);pts.push([cur.x,1,cur.z]);const hp=cur.hp,land=dealHit(cur,s,1,{noLuck:proc||n<s.chains-1});imp.push(land>0&&cur.hp<hp);sparks(cur.x,1,cur.z,C_LIT,8,3,.35,.08,2);
   let nx=null,bd=5.5;for(const e of Z.enemies){if(e.dead||hit.has(e))continue;const d=dist(e.x,e.z,cur.x,cur.z);if(d<bd){bd=d;nx=e;}}cur=nx;}
- boltFx(pts,0xb8a8ff,null,true);addLight(pts[1][0],1.5,pts[1][2],0xa090ff,2,.12);}
+ boltFx(pts,0xb8a8ff,null,true,ZINCIR459.play(s,proc,pts,imp));addLight(pts[1][0],1.5,pts[1][2],0xa090ff,2,.12);}
 function doRoll(){if(P.dead||P.roll>0||P.rollCd>0||P.ail.frozen>0)return;let dx=INP.mv.x,dz=INP.mv.z;if(Math.hypot(dx,dz)<.1){dx=Math.sin(P.face);dz=Math.cos(P.face);}const l=Math.hypot(dx,dz);
  mOnRoll();uRoll();ilahRoll();P.rdx=dx/l;P.rdz=dz/l;P.roll=.34;P.ifr=.3;P.rollCd=.6;P.busy=0;P.act=null;P.face=Math.atan2(P.rdx,P.rdz);sfx('roll');smoke(P.x,.1,P.z,4,[.12,.1,.08],.5,.8);}
 

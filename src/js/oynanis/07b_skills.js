@@ -21,7 +21,7 @@ const ARCH={
  proj(s){const p=s.p,n=s.proj,sp=p.spread||.17;const k=p.kind;const sounds=k.startsWith('arrow')?'arrow':k==='fireball'?'fire':k==='bolt'?'zap':k==='ice'?'ice':'swing';
   const fire=()=>{if(!(cue262.tracked(s)?cue262.phase(s):FOLEY281.release(s,k)))sfx(sounds);for(let i=0;i<n;i++){const a=P.face+(i-(n-1)/2)*sp;spawnProj({kind:k,x:P.x+Math.sin(a)*.6,z:P.z+Math.cos(a)*.6,y:1.1,ang:a,spd:p.spd||14,life:p.life||1.3,own:'p',s,r:k==='arrowbig'?.4:.28,pierce:s.pierce,bounce:s.bounce,expl:p.expl});}};
   if(s.sk.anim==='shoot')after(firstSkillImpact07(s),fire);else fire();if(k==='fireball')addLight(P.x,1.5,P.z,0xff8030,2,.15);},
- chain(s,t){sfx('zap');if(!t||!t.e){const[x,z]=tpos(null,6);boltFx([[P.x,1.2,P.z],[x,.3,z]],ELFX[s.sk.el]);return;}chainFrom(P.x,P.z,1.2,s,new Set(),false,t.e);},
+ chain(s,t){sfx('zap');if(!t||!t.e){const[x,z]=tpos(null,6);boltFx([[P.x,1.2,P.z],[x,.3,z]],ELFX[s.sk.el],null,false,ZINCIR459.air(s,x,z));return;}chainFrom(P.x,P.z,1.2,s,new Set(),false,t.e);},
  ground(s,t){const p=s.p;const[x,z]=p.self?[P.x,P.z]:tpos(t,6),r=p.r*Math.sqrt(s.area);
   if(p.meteor){const m=new THREE.Mesh(FXG.sph,new THREE.MeshBasicMaterial({color:0xffb060}));m.scale.setScalar(.5);
    addFx(m,p.delay,(o,k)=>{o.position.set(lerp(x-4,x,k),lerp(14,0,k*k),lerp(z-2,z,k));PA.emit(o.position.x,o.position.y,o.position.z,R(-.5,.5),R(0,1),R(-.5,.5),.5,.7,pick(C_FIRE),0,2,1);});}

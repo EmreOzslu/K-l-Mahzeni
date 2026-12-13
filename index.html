@@ -12068,7 +12068,7 @@ function ringFx(x,z,col,r0,r1,life,y,op){
  const m=new THREE.Mesh(FXG.ring,fadeMat(floor?0xffffff:col,alpha,!floor));
  m.rotation.x=-Math.PI/2;m.position.set(x,y||.06,z);return addFx(m,life,(o,k)=>{o.scale.setScalar(lerp(r0,r1,easeOut(k)));o.material.opacity=alpha*(1-k);});}
 function flashFx(x,y,z,col,r,life){const m=new THREE.Mesh(FXG.sph,fadeMat(col,.8));m.position.set(x,y,z);return addFx(m,life||.25,(o,k)=>{o.scale.setScalar(r*(.3+k));o.material.opacity=.8*(1-k);});}
-function boltFx(pts,col,w,fork=false){const g=new THREE.BufferGeometry();const arr=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];const n=6;let px=a[0],py=a[1],pz=a[2];for(let j=1;j<=n;j++){const t=j/n,jit=j===n?0:.35;const x=lerp(a[0],b[0],t)+R(-jit,jit),y=lerp(a[1],b[1],t)+R(-jit,jit)*.5,z=lerp(a[2],b[2],t)+R(-jit,jit);arr.push(px,py,pz,x,y,z);px=x;py=y;pz=z;}}
+function boltFx(pts,col,w,fork=false,conceal=false){const g=new THREE.BufferGeometry();const arr=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];const n=6;let px=a[0],py=a[1],pz=a[2];for(let j=1;j<=n;j++){const t=j/n,jit=j===n?0:.35;const x=lerp(a[0],b[0],t)+R(-jit,jit),y=lerp(a[1],b[1],t)+R(-jit,jit)*.5,z=lerp(a[2],b[2],t)+R(-jit,jit);arr.push(px,py,pz,x,y,z);px=x;py=y;pz=z;}}
  if(fork){for(let i=0;i<pts.length-1;i++){
   const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[2]-a[2],d=Math.hypot(dx,dz);
   if(d<.85)continue;
@@ -12077,7 +12077,7 @@ function boltFx(pts,col,w,fork=false){const g=new THREE.BufferGeometry();const a
   const mx=x+(dx*.21+dz*sg*rad*.56)/d,mz=z+(dz*.21-dx*sg*rad*.56)/d;
   arr.push(x,y,z,mx,y+.12,mz,mx,y+.12,mz,x+(dx*.39+dz*sg*rad)/d,y-.1,z+(dz*.39-dx*sg*rad)/d);
  }}
- g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,blending:THREE.AdditiveBlending}));l.userData.own=1;
+ g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,blending:THREE.AdditiveBlending}));l.userData.own=1;l.visible=!conceal;
  addFx(l,.18,(o,k)=>{o.material.opacity=1-k;});const l2=l.clone();l2.material=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,blending:THREE.AdditiveBlending});addFx(l2,.1,(o,k)=>{o.material.opacity=1-k;});}
 
 /* ---------- decals ---------- */
@@ -13374,9 +13374,9 @@ function tpos(t,d){if(t)return[t.x,t.z];const[f1,f2]=fwd();return[P.x+f1*d,P.z+f
 function hitBreakable(x,z,r){for(const b of Z.brk)if(!b.dead&&dist(b.x,b.z,x,z)<b.r+r){breakProp(b);return true;}return false;}
 function breakAt(x,z,r){for(const b of Z.brk)if(!b.dead&&dist(b.x,b.z,x,z)<b.r+r)breakProp(b);}
 function chainFrom(x,z,y,s,hit,proc,first){let cur=first||null;if(!cur){let bd=6;for(const e of Z.enemies){if(e.dead||hit.has(e))continue;const d=dist(e.x,e.z,x,z);if(d<bd){bd=d;cur=e;}}}if(!cur)return;
- const pts=[[x,y,z]];let n=s.chains+1;while(cur&&n-->0){hit.add(cur);pts.push([cur.x,1,cur.z]);dealHit(cur,s,1,{noLuck:proc||n<s.chains-1});sparks(cur.x,1,cur.z,C_LIT,8,3,.35,.08,2);
+ const pts=[[x,y,z]],imp=[];let n=s.chains+1;while(cur&&n-->0){hit.add(cur);pts.push([cur.x,1,cur.z]);const hp=cur.hp,land=dealHit(cur,s,1,{noLuck:proc||n<s.chains-1});imp.push(land>0&&cur.hp<hp);sparks(cur.x,1,cur.z,C_LIT,8,3,.35,.08,2);
   let nx=null,bd=5.5;for(const e of Z.enemies){if(e.dead||hit.has(e))continue;const d=dist(e.x,e.z,cur.x,cur.z);if(d<bd){bd=d;nx=e;}}cur=nx;}
- boltFx(pts,0xb8a8ff,null,true);addLight(pts[1][0],1.5,pts[1][2],0xa090ff,2,.12);}
+ boltFx(pts,0xb8a8ff,null,true,ZINCIR459.play(s,proc,pts,imp));addLight(pts[1][0],1.5,pts[1][2],0xa090ff,2,.12);}
 function doRoll(){if(P.dead||P.roll>0||P.rollCd>0||P.ail.frozen>0)return;let dx=INP.mv.x,dz=INP.mv.z;if(Math.hypot(dx,dz)<.1){dx=Math.sin(P.face);dz=Math.cos(P.face);}const l=Math.hypot(dx,dz);
  mOnRoll();uRoll();ilahRoll();P.rdx=dx/l;P.rdz=dz/l;P.roll=.34;P.ifr=.3;P.rollCd=.6;P.busy=0;P.act=null;P.face=Math.atan2(P.rdx,P.rdz);sfx('roll');smoke(P.x,.1,P.z,4,[.12,.1,.08],.5,.8);}
 
@@ -13409,7 +13409,7 @@ const ARCH={
  proj(s){const p=s.p,n=s.proj,sp=p.spread||.17;const k=p.kind;const sounds=k.startsWith('arrow')?'arrow':k==='fireball'?'fire':k==='bolt'?'zap':k==='ice'?'ice':'swing';
   const fire=()=>{if(!(cue262.tracked(s)?cue262.phase(s):FOLEY281.release(s,k)))sfx(sounds);for(let i=0;i<n;i++){const a=P.face+(i-(n-1)/2)*sp;spawnProj({kind:k,x:P.x+Math.sin(a)*.6,z:P.z+Math.cos(a)*.6,y:1.1,ang:a,spd:p.spd||14,life:p.life||1.3,own:'p',s,r:k==='arrowbig'?.4:.28,pierce:s.pierce,bounce:s.bounce,expl:p.expl});}};
   if(s.sk.anim==='shoot')after(firstSkillImpact07(s),fire);else fire();if(k==='fireball')addLight(P.x,1.5,P.z,0xff8030,2,.15);},
- chain(s,t){sfx('zap');if(!t||!t.e){const[x,z]=tpos(null,6);boltFx([[P.x,1.2,P.z],[x,.3,z]],ELFX[s.sk.el]);return;}chainFrom(P.x,P.z,1.2,s,new Set(),false,t.e);},
+ chain(s,t){sfx('zap');if(!t||!t.e){const[x,z]=tpos(null,6);boltFx([[P.x,1.2,P.z],[x,.3,z]],ELFX[s.sk.el],null,false,ZINCIR459.air(s,x,z));return;}chainFrom(P.x,P.z,1.2,s,new Set(),false,t.e);},
  ground(s,t){const p=s.p;const[x,z]=p.self?[P.x,P.z]:tpos(t,6),r=p.r*Math.sqrt(s.area);
   if(p.meteor){const m=new THREE.Mesh(FXG.sph,new THREE.MeshBasicMaterial({color:0xffb060}));m.scale.setScalar(.5);
    addFx(m,p.delay,(o,k)=>{o.position.set(lerp(x-4,x,k),lerp(14,0,k*k),lerp(z-2,z,k));PA.emit(o.position.x,o.position.y,o.position.z,R(-.5,.5),R(0,1),R(-.5,.5),.5,.7,pick(C_FIRE),0,2,1);});}
@@ -57080,6 +57080,98 @@ const MOCAP455={
   step(m,0);addFx(m,life,step);return r;
  };
 }
+
+/* 459 · Zincir Şimşek, fiili hedef sırası üzerinden ilerleyen tek görsel ağ.
+   Native hasar ve seçim anı/rotası, sesler ve RNG tamamen aynı kalır. */
+const ZINCIR459=(()=>{
+ const limit=8,parts=5,maxV=limit*(parts*12+18);
+ const vtx=`
+ attribute vec3 tempo459;
+ varying vec3 vTone459;
+ varying vec3 vTime459;
+ void main(){
+   vTone459=color;vTime459=tempo459;
+   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+ }`;
+ const frag=`
+ uniform float age459;
+ varying vec3 vTone459;
+ varying vec3 vTime459;
+ void main(){
+  float d=age459-vTime459.x;
+  float a=smoothstep(-.004,.012,d)*(1.-smoothstep(.045,.120,d))*vTime459.z;
+  float px=1.-smoothstep(.18,1.,abs(vTime459.y));
+  if(a*px<.012)discard;
+  gl_FragColor=vec4(vTone459,a*px);
+  #include <tonemapping_fragment>
+  #include <encodings_fragment>
+ }`;
+ const pool=Array.from({length:4},()=>{
+  const g=new THREE.BufferGeometry();
+  for(const a of ['position','color','tempo459'])g.setAttribute(a,new THREE.BufferAttribute(new Float32Array(maxV*3),3).setUsage(THREE.DynamicDrawUsage));
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{age459:{value:0}},
+   vertexShader:vtx,fragmentShader:frag,transparent:true,vertexColors:true,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+  m.name='zincir459-gecis';m.frustumCulled=false;return m;
+ });
+ const core=[.79,.86,1],halo=[.16,.34,.87],tail=[.36,.57,1],tip=[.91,.94,1],barrier=[.30,.46,.70];
+ function active(s,proc){
+  return !proc&&s?.key==='c_zincir'&&!s.cosm&&!s.call&&P?.cls==='cadi'&&
+   !NET.cosm&&FX13.on&&!SET.nf12&&!KOR182.reduce.matches&&fxl.length<(LOW?31:55);
+ }
+ function play(s,proc,pts,imp){
+  const count=pts.length-1;
+  if(!active(s,proc)||!count||count>limit||!pts.every(v=>v.length===3&&v.every(Number.isFinite)))return false;
+  const m=pool.find(q=>!q.parent);if(!m)return false;
+  const g=m.geometry,p=g.attributes.position.array,c=g.attributes.color.array,d=g.attributes.tempo459.array;
+  let n=0;
+  function v(a,clr,t,side,op){p.set(a,n);c.set(clr,n);d[n]=t;d[n+1]=side;d[n+2]=op;n+=3;}
+  const step=LOW?.056:.048;
+  for(let i=0;i<count;i++){
+   const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dz);
+   const sx=len>.001?dz/len:1,sz=len>.001?-dx/len:0;
+   const t0=i*step,t1=t0+step*.87;
+   const at=j=>{
+    const k=j/parts,env=Math.sin(k*Math.PI),wig=env*Math.sin(j*9.47+i*13.87+len)*Math.min(.17,len*.17);
+    return [a[0]+dx*k+sx*wig,a[1]+dy*k+env*(.11+.08*Math.sin(j*5.9+i)),a[2]+dz*k+sz*wig];
+   };
+   const pt=(q,w,h=0)=>[q[0]+sx*w,q[1]+h,q[2]+sz*w];
+   const meshRibbon=(lo,hi,w,cl,op,ta,tb)=>{
+    const L=pt(lo,-w),R=pt(lo,w),A=pt(hi,-w),B=pt(hi,w);
+    v(L,cl,ta,-1,op);v(R,cl,ta,1,op);v(A,cl,tb,-1,op);
+    v(R,cl,ta,1,op);v(B,cl,tb,1,op);v(A,cl,tb,-1,op);
+   };
+   const real=imp[i],w=LOW?.030:.039;
+   for(let j=0;j<parts;j++){
+    const lo=at(j),hi=at(j+1),ta=t0+(t1-t0)*j/parts,tb=t0+(t1-t0)*(j+1)/parts;
+    meshRibbon(lo,hi,w*3.5,halo,real?.74:.32,ta,tb);
+    meshRibbon(pt(lo,0,.008),pt(hi,0,.008),w,real?core:barrier,real?.98:.52,ta,tb);
+   }
+   if(real){
+    // Chest-height impact marker: starts only at a real damage endpoint.
+    const tags=LOW?2:3;
+    for(let j=0;j<tags;j++){
+     const off=(j-(tags-1)/2)*.12,q=pt(b,off,.12);
+     const tip2=pt(q,off*.35,.21+Math.abs(off)*.39);
+     const st=pt(q,-.045,-.12),en=pt(q,.043,-.084);
+     v(st,tail,t1+.004,-1,0);v(en,tail,t1+.004,1,0);v(q,tip,t1+.004,0,.74);
+     v(st,tail,t1+.004,-1,0);v(q,tip,t1+.004,0,.74);v(tip2,tail,t1+.004,1,0);
+    }
+   }
+  }
+  g.setDrawRange(0,n/3);
+  for(const a of Object.values(g.attributes))a.needsUpdate=true;
+  m.material.uniforms.age459.value=0;
+  const life=count*step+.122;
+  addFx(m,life,(o,k)=>{o.material.uniforms.age459.value=k*life;});
+  return true;
+ }
+ function air(s,x,z){
+  if(!active(s,false)||!Number.isFinite(x+z))return false;
+  const a=[P.x,1.2,P.z],b=[P.x+(x-P.x)*.095,1.24,P.z+(z-P.z)*.095];
+  return play(s,false,[a,b],[false]);
+ }
+ return {play,air};
+})();
 
 })();
 </script>
