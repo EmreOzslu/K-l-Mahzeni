@@ -41,6 +41,17 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "DOT-313": {
+      "agent": "codex",
+      "base": "3b514fa544f6e121077b5ffd20a4648a9872064a",
+      "branch": "dot-313-held-casts",
+      "id": "dot-313-held-casts",
+      "paths": [
+        "src/js/paket/60_final.js",
+        "tools/tests/aim311.cjs",
+        "tools/tests/aim311.py"
+      ]
     }
   }
 }
