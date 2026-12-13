@@ -70,7 +70,9 @@
         "src/js/cekirdek/03_engine.js",
         "src/css/296_android_ergonomi.css",
         "tools/tests/android_ergonomi.py",
-        "src/js/dunya/75_biomes.js"
+        "src/js/dunya/75_biomes.js",
+        "src/js/x/297_yukleme.js",
+        "src/css/297_yukleme.css"
       ]
     }
   }
