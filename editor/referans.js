@@ -370,5 +370,21 @@ $('#share').addEventListener('click',async()=>{
  }catch(e){notify(e.message||'Görsel oluşturulamadı.',true);}finally{button.disabled=false;}
 });
 function cachedBlobReady(){return cachedBoard&&cachedStamp===serial;}
-refreshFields();showBoard();
+function readPoseHandoff(){
+ if(new URLSearchParams(location.search).get('poz')!=='1')return;
+ const key='km-pose-handoff-v1';
+ try{
+  const job=JSON.parse(sessionStorage.getItem(key)||'null');
+  if(!job||!imageValid(job.current)||!imageValid(job.reference)){notify('3B poz bulunamadı; atölyeden tekrar aktarabilirsin.',true);return;}
+  const hasDraft=D.subject||D.now||D.want||SLOT.some(k=>D.boards[k].image);
+  if(hasDraft&&!confirm('3B poz mevcut taslağın yerini alacak. Eski taslağını saklamak istiyorsan İptal deyip önce «Taslağı indir»e dokun. Aktarılsın mı?')){notify('Eski taslak korunuyor. 3B pozu tekrar açmak için sayfayı yenileyebilirsin.');return;}
+  D=empty();D.subject=clip(job.subject,110);D.now='3B modelin orijinal pozu.';D.want=clip(job.note,500);
+  D.meta.Animasyon={character:clip(job.cls,120),time:clip(job.time,120)};
+  D.boards.current={...emptyBoard(),image:job.current,label:'Orijinal 3B poz',time:clip(job.time,40)};
+  D.boards.reference={...emptyBoard(),image:job.reference,label:'Önerilen 3B poz',time:clip(job.time,40)};
+  sessionStorage.removeItem(key);history.replaceState(null,'',location.pathname);
+  changed();persist();notify('İki 3B poz aktarıldı. Kareleri işaretleyip paylaşabilirsin.');
+ }catch{notify('3B poz aktarılamadı. Atölyeden görsel olarak alabilirsin.',true);}
+}
+readPoseHandoff();refreshFields();showBoard();
 })();
