@@ -416,7 +416,7 @@
 | `x/210_sunum.js` | Ön yüz ve yolcu kaydı: olayla çalışır, oyun döngüsüne iş eklemez. | 3 |
 | `x/211_ux_baslangic.js` | 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. | 2 |
 | `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |
-| `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 13 |
+| `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 14 |
 | `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 19 |
 | `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 33 |
 | `x/216_savas_imzasi.js` | 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı, | 9 |
@@ -529,3 +529,4 @@
 | `x/398_sovalye_kosudan_yuruyuse.js` | 398 · ACCAD Male1_C04_RunToWalk.bvh (32–61), CC BY 3.0. | 9 |
 | `x/399_sovalye_durustan_kosu.js` | 399 · ACCAD Male1_C01_StandToRun.bvh (41–71), CC BY 3.0. | 10 |
 | `x/405_sovalye_yarma_acilis.js` | 405 · Kül Şövalyesi, Yarma'nın ikinci temas sonrası dönüşü. | 7 |
+| `x/407_sovalye_pelerin.js` |  | 8 |

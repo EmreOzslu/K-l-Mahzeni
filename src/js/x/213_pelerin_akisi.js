@@ -9,6 +9,7 @@
  const panels={
   6991:['sovalye',2866,3503,-.233,1.53,-.030,1.53,.513], // Kış Çırağı
   14097:['sovalye',13634,14097,-.0636,1.4717,-.1751,1.478,.399],
+  3524:['sovalye',1770,2066,-.020,1.507,-.252,1.507,.475], // Ejder: iki ayrı sancak
   3068:['sovalye',1320,1620,-.216,1.51,-.1215,1.51,.55], // Kıyamet
   14589:['bekci',14127,14589,-.0636,1.4717,-.1751,1.478,.38],
   5321:['avci',4620,5321,-.1769,1.4522,-.1502,1.459,.858],
@@ -33,10 +34,13 @@
   if(!row||row[0]!==cls||p.isInterleavedBufferAttribute||!g.index)return null;
   const [,lo,hi,x,y,z,top,bottom]=row,b=p.array,j=lo*3;
   if(Math.abs(b[j]-x)+Math.abs(b[j+1]-y)+Math.abs(b[j+2]-z)>.001)return null;
-  const idx=g.index.array,only=[];
+  const idx=g.index.array,only=[],split=p.count===3524;
+  // İki Ejder sancağının ortasındaki 54 uç, katı kemik mahmuzu.
+  if(split&&Math.abs(b[1945*3]-.02)+Math.abs(b[1945*3+1]-1.507)+Math.abs(b[1945*3+2]+.252)>.001)return null;
+  const inside=i=>i>=lo&&i<hi&&(!split||i<1891||i>=1945);
   for(let i=0;i<idx.length;i+=3){
    const a=idx[i],c=idx[i+1],d=idx[i+2];
-   const n=(a>=lo&&a<hi)+(c>=lo&&c<hi)+(d>=lo&&d<hi);
+   const n=inside(a)+inside(c)+inside(d);
    if(n===3){if(p.count===6991)only.push(a,c,d);}
    else if(n)return null; // hiçbir zırh üçgeni kumaşa bağlı olmamalı
   }
@@ -45,7 +49,7 @@
   for(const k in g.attributes)geom.setAttribute(k,k==='position'?pos:g.attributes[k]);
   geom.setIndex(g.index);
   const {w,length}=weights(b,lo,hi,top,bottom);
-  const f={geom,pos,b,lo,hi,w,length};
+  const f={geom,pos,b,lo,hi,w,length,top};
   if(only.length){
    // Deri Yelek ve Zincir Zırh tüm başlangıç örgüsünü değiştiriyor.
    // Kıyafet geri gelmesin: yalnız pelerinin indekslerini aynı iskelette çiz.
@@ -172,7 +176,7 @@
   const cloth=!!(flow&&((armor?.visible&&armor.geometry===flow.f.geom)||
       (start?.visible&&start.geometry===flow.f.geom)||K.panel213?.visible));
   const forged=K.forged223?.armor?.visible,tail=forged&&P.eq.armor?.km222?.tier>=4;
-  const drag=cloth?clamp(flow.z,0,.33):0,plain=!armor?.visible&&!forged&&!start?.visible;
+  const drag=cloth?clamp(flow.z,0,r.kgc==='sovalye'?.042:.33):0,plain=!armor?.visible&&!forged&&!start?.visible;
   const row=back213[m]||back213.sword,modern=a.kor182?.kit?.km224;
   const y=slot.h-row[0],bow=m==='bow',twin=m==='blades';
   let depth=row[plain?4:cloth||tail?6:5],tilt=row[3]+(plain?.10:cloth||tail?.24:.14)+drag*.66;
@@ -225,6 +229,7 @@
   if(!Number.isFinite(t+yaw+px+pz))return;
   let s=K.flow213;
   if(!s)s=K.flow213={x:0,z:0,vx:0,vz:0,px,pz,yaw,t};
+  if(r.kgc==='sovalye'&&P.cls==='sovalye'&&stage407(K,s,f))return;
   const dt=t-s.t,dx=px-s.px,dz=pz-s.pz,d=yaw-s.yaw;
   if(!dt&&s.f===f)return; // aynı karede ikinci kamera / duraklatma
   s.t=t;s.px=px;s.pz=pz;s.yaw=yaw;s.f=f;
@@ -286,3 +291,4 @@
   return result;
  };
 }
+
