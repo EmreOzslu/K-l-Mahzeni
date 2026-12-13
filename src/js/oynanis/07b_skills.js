@@ -38,9 +38,9 @@ const ARCH={
    else if(p.bell){sfx('bell');shake(.7);frostBurst(x,.5,z,2.5);ringFx(x,z,0x9fdcff,.5,r*1.6,.6);for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,x,z)<r*1.3)e.ail.frz+=1.2;}
    else if(p.cloud){sfx('fire');for(let i=0;i<qn(26);i++)PN.emit(x+R(-r,r)*.7,.3,z+R(-r,r)*.7,R(-.3,.3),R(.1,.5),R(-.3,.3),R(2,3.5),R(1,1.6),[.25,.35,.15],0,.3,1);}
    else if(p.blood){sfx('gib');decal(pick(TEX.blood),x,z,r*2.2,0xffffff,.9,5);blood(x,.3,z,20);}
-   else{if(s.key==='z_cakma')TEMAS272.land(s,x,z);if(!cue262.phase(s))sfx('slam');shake(.45);impactDecal(TEX.crack,x,z,r*1.6,0xffffff,powder?.24:.85,powder?3:14);elBurst(x,.3,z,s.sk.el,1.4);ringFx(x,z,col,.4,powder?r:r*1.2,powder?.28:.35);}
+   else{if(s.key==='z_cakma')TEMAS272.land(s,x,z);if(!cue262.phase(s))sfx('slam');shake(.45);const d=impactDecal(TEX.crack,x,z,r*1.6,0xffffff,powder?.24:.85,powder?3:14);elBurst(x,.3,z,s.sk.el,1.4);const legacy=ringFx(x,z,col,.4,powder?r:r*1.2,powder?.28:.35);if(DEPREM461.show(s,x,z,r,false)){if(d?.m)d.m.visible=false;if(legacy)legacy.visible=false;}}
    if(p.haz)hazard({x,z,r:r*.8,t:p.cloud?4:p.blood?4:3,s,mult:p.cloud||p.blood?1:.35,own:'p',kind:p.cloud?'cloud':p.blood?'blood':'fire'});
-   if(p.after)tele({shape:'ring',x,z,r:r*1.8,r2:r*.9,delay:.7,own:'p',s,mult:.8,col,onRes:()=>{shake(.3);if(!cue262.phase(s,'wave'))sfx('slam');ringFx(x,z,col,r,r*1.9,.3);}});}});
+   if(p.after)tele({shape:'ring',x,z,r:r*1.8,r2:r*.9,delay:.7,own:'p',s,mult:.8,col,onRes:()=>{shake(.3);if(!cue262.phase(s,'wave'))sfx('slam');const legacy=ringFx(x,z,col,r,r*1.9,.3);if(DEPREM461.show(s,x,z,r,true)&&legacy)legacy.visible=false;}});}});
   if(powder)BARUT330.flight(target);},
  wall(s,t){const p=s.p;const n=Math.round(p.n*Math.sqrt(s.area));const el=s.sk.el,kind=el==='fire'?'fire':'spike';const T2=(p.t||3)*s.dur;
   let pts=[];if(p.ring){const[x,z]=tpos(t,5);for(let i=0;i<n;i++){const a=i/n*6.283;pts.push([x+Math.sin(a)*p.ring,z+Math.cos(a)*p.ring]);}}
