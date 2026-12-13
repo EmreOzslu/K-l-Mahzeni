@@ -51,6 +51,17 @@
         "src/js/x/314_bekci_zincir_hatti.js",
         "tools/tests/bekci_zincir314.cjs"
       ]
+    },
+    "DOT-315": {
+      "agent": "codex",
+      "base": "a49bb4af33fe841a761339ae228eaba9b1ae1ae1",
+      "branch": "dot-315-asymmetric-blades",
+      "id": "dot-315-asymmetric-blades",
+      "paths": [
+        "src/js/x/306_ref_dansci.js",
+        "tools/tests/ref800.cjs",
+        "docs/plan/not/REF800.md"
+      ]
     }
   }
 }
