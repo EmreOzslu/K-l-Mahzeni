@@ -51,16 +51,6 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
-    },
-    "DOT-374": {
-      "id": "dot-sovalye374",
-      "agent": "dot",
-      "base": "f9a229fcdd767c43425fcb7a89542b9135936d97",
-      "branch": "dot/sovalye374",
-      "paths": [
-        "src/js/x/374_savas_narasi_bakisi.js",
-        "tools/tests/game_savas_narasi374.py"
-      ]
     }
   }
 }
