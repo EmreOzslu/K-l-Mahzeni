@@ -41,6 +41,19 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "DOT-REF800-II": {
+      "agent": "codex",
+      "base": "6b26413b602220a3fa9b27d292f1a953a08bda75",
+      "branch": "dot-ref800-ii",
+      "id": "dot-ref800-ii",
+      "paths": [
+        "src/js/x/303_ref_avci.js",
+        "src/js/x/304_ref_arbalet.js",
+        "src/js/x/305_ref_mizrak.js",
+        "tools/tests/ref800.cjs",
+        "docs/plan/not/REF800.md"
+      ]
     }
   }
 }
