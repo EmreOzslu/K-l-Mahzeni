@@ -18,3 +18,5 @@ input[type=range]{padding:0 .25rem;accent-color:var(--cyan);cursor:ew-resize}
 @media(max-width:760px){.pose-layout{grid-template-columns:1fr}#view{height:clamp(290px,47vh,470px)}}
 @media(max-width:380px){#view{height:290px}}
 .foot-lock{display:flex;align-items:center;gap:.55rem;font-size:.91rem}.foot-lock input{width:21px;height:21px;min-height:21px;accent-color:var(--cyan)}
+
+#clip-count{display:block;margin:.18rem 0 0;color:#9ee6db}

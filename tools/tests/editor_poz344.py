@@ -30,7 +30,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=root)) as s,
     expect(p.locator('h1')).to_have_text('3B Poz Atölyesi')
     expect(p.locator('#share-pose')).to_be_enabled(timeout=25000)
     expect(p.locator('#hero')).to_have_value('avci')
-    assert p.locator('#clip option').count() == 30
+    assert p.locator('#clip option').count() == 66
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
     def change(selector,val):
         p.locator(selector).evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));}", str(val))
@@ -97,6 +97,6 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=root)) as s,
     assert not errors,errors
     print(b.browser_type.name,'mobile taps, model, timeline, joint rotation, hip offset, repeatable original pose, JPEG and 2-board handoff verified')
     if not os.environ.get('KM_WEBKIT'):
-        print('Eight real classes loaded with 30 clips each')
+        print('Eight real classes loaded with 66 clips each (30 prior + 36 new)')
     c.close()
     b.close()

@@ -7,7 +7,9 @@ const angles=['pitch','yaw','roll'], stage=$('#view'), layer=$('#joint-layer'), 
 const enable='#clip,#bone,#pitch,#yaw,#roll,#play,#prev,#next,#time,#compare,#zero-bone,#zero-all,#hip-height,#share-pose,#copy-pose,#to-reference';
 const opt=(value,text)=>new Option(text,value), select=(el,values)=>el.replaceChildren(...values.map(([k,v])=>opt(k,v)));
 select(heroes,Object.entries(classes));
-const queryHero=new URLSearchParams(location.search).get('sinif');
+const params=new URLSearchParams(location.search),queryHero=params.get('sinif'),common=window.KMCommonMoves;
+let wanted=params.get('klip'), choreography=null, freezeBasis=new Map();
+const desc=name=>data?.klip?.[name]||common?.lookup(name);
 if(Object.hasOwn(classes,queryHero))heroes.value=queryHero;
 let gpu;
 try{
@@ -74,9 +76,10 @@ function tune(g){
  });
 }
 function setClip(name){
- if(!data?.klip?.[name]||!model)return;
+ const m=desc(name);if(!m||!model)return;
+ choreography=m.beats?m:null;
  setPlaying(false);mixer.stopAllAction();mixer.uncacheRoot(model);
- track=bankClip(name,data.klip[name],data);
+ track=choreography?common.make(name,choreography,data,bankClip,rest,current):bankClip(name,m,data);
  action=mixer.clipAction(track);
  action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();action.paused=true;
  phase=0;time.value=0;mark();
@@ -96,8 +99,18 @@ async function load(id){
   model.traverse(o=>{if(o.isBone){bones.set(o.name,o);rest.set(o.name,{p:o.position.clone(),q:o.quaternion.clone()});}});
   mixer=new THREE.AnimationMixer(model);original=false;cmp();setDots();
   select(controls,Object.entries(joints).filter(([k])=>bones.has(k)));choose(bones.has('pelvis')?'pelvis':controls.value);
-  select(clips,Object.entries(bank.klip).map(([k,c])=>[k,c.ad]));
-  clips.value='idle';setClip(clips.value);loading=false;setEnabled(true);mark();
+  clips.replaceChildren();
+  function appendGroup(title,entries){
+   const group=document.createElement('optgroup');group.label=title;
+   group.append(...entries.map(([id,name])=>opt(id,name)));clips.append(group);
+  }
+  appendGroup('Önceki hareketler',Object.entries(bank.klip).map(([k,c])=>[k,c.ad]));
+  for(const [group,keys]of common?.categories||[])appendGroup(group,keys.map(k=>[k,common.lookup(k).ad]));
+  $('#clip-count').textContent=clips.options.length+' hareket · '+(common?.keys.length||0)+' yeni ortak prova';
+  freezeBasis=new Map();rig.updateMatrixWorld(true);
+  for(const [n,b]of bones)freezeBasis.set(n,b.getWorldQuaternion(new THREE.Quaternion()));
+  clips.value=desc(wanted)?wanted:'idle';wanted=undefined;
+  setClip(clips.value);loading=false;setEnabled(true);mark();
  }catch(err){if(token===request){loading=true;status.textContent='Model açılamadı: '+(err?.message||'Ağ hatası')+' Başka sınıfa geçerek yeniden deneyebilirsin.';layer.hidden=true;}}
 }
 // Hold the pre-adjustment ankle target during the optional pelvis-height demo.
@@ -123,10 +136,44 @@ function plant(leg){
  b.getWorldQuaternion(world);b.parent.getWorldQuaternion(inv);b.quaternion.copy(inv.invert().multiply(rot).multiply(world));b.updateWorldMatrix(false,true);
  c.parent.getWorldQuaternion(inv);c.quaternion.copy(inv.invert().multiply(leg.shoe));c.updateWorldMatrix(false,true);
 }
+const tempQ=new THREE.Quaternion();
+function localAccent(n,p=0,y=0,z=0){
+ const b=bones.get(n),basis=freezeBasis.get(n);if(!b||!basis||!(p||y||z))return;
+ q.setFromEuler(euler.set(p*rad,y*rad,z*rad,'YXZ'));
+ q.premultiply(tempQ.copy(basis).invert()).multiply(basis);
+ b.quaternion.multiply(q);
+}
+function footTargets(){
+ for(const leg of legs){const foot=bones.get('foot_'+leg.s);foot?.getWorldPosition(leg.target);foot?.getWorldQuaternion(leg.shoe);}
+}
+function shiftPelvis(x,y,z){
+ const pelvis=bones.get('pelvis');if(!pelvis?.parent)return;
+ const m=iv.copy(pelvis.parent.matrixWorld).invert().elements;
+ pelvis.position.x+=(m[0]*x+m[4]*y+m[8]*z)/100;
+ pelvis.position.y+=(m[1]*x+m[5]*y+m[9]*z)/100;
+ pelvis.position.z+=(m[2]*x+m[6]*y+m[10]*z)/100;
+}
+function actCommon(){
+ const [h,r,l,n]=common.gesture(choreography,phase,current),lock=choreography.feet;
+ model.updateMatrixWorld(true);if(lock)footTargets();
+ shiftPelvis(h[0],h[1],h[2]);
+ localAccent('pelvis',h[3]*.28,h[4]*.38,h[5]*.55);
+ localAccent('spine_01',h[3]*.23,h[4]*.22,h[5]*.17);
+ localAccent('spine_03',h[3]*.49,h[4]*.40,h[5]*.28);
+ localAccent('clavicle_r',r[0]*.09,r[1]*.13,r[2]*.22);
+ localAccent('clavicle_l',l[0]*.09,l[1]*.13,l[2]*.22);
+ localAccent('upperarm_r',r[0],r[1],r[2]);localAccent('upperarm_l',l[0],l[1],l[2]);
+ localAccent('lowerarm_r',r[3],0,r[2]*.11);localAccent('lowerarm_l',l[3],0,l[2]*.11);
+ localAccent('neck_01',n[0]*.38,n[1]*.37,n[2]*.33);
+ localAccent('head',n[0]*.62,n[1]*.63,n[2]*.67);
+ model.updateMatrixWorld(true);
+ if(lock)legs.forEach(plant);
+}
 function apply(useEdits){
  if(!action||!model)return;
  for(const [n,b]of bones){const base=rest.get(n);b.position.copy(base.p);b.quaternion.copy(base.q);}
  action.time=Math.max(0,Math.min(track.duration,phase*track.duration));mixer.update(0);
+ if(choreography)actCommon();
  if(useEdits)for(const [n,a] of edits){
   const b=bones.get(n);if(b)b.quaternion.multiply(q.setFromEuler(euler.set(a[0]*rad,a[1]*rad,a[2]*rad,'YXZ')));
  }
@@ -134,9 +181,8 @@ function apply(useEdits){
  if(useEdits&&hip){
   const pelvis=bones.get('pelvis'),lock=$('#foot-lock').checked;
   if(!pelvis?.parent)return;
-  if(lock)for(const leg of legs){const foot=bones.get('foot_'+leg.s);foot?.getWorldPosition(leg.target);foot?.getWorldQuaternion(leg.shoe);}
-  const m=iv.copy(pelvis.parent.matrixWorld).invert().elements;
-  pelvis.position.x+=m[4]*hip/100;pelvis.position.y+=m[5]*hip/100;pelvis.position.z+=m[6]*hip/100;
+  if(lock)footTargets();
+  shiftPelvis(0,hip,0);
   model.updateMatrixWorld(true);
   if(lock)legs.forEach(plant);
  }
@@ -164,7 +210,7 @@ function draw(useEdits=!original,ui=true){
  if(ui&&model&&!loading){
   if(points)project();
   const delta=(edits.size?' · '+edits.size+' eklem değişti':'')+(hip?' · Kalça '+hip+' cm':'');
-  status.textContent=classes[current]+' · '+(data?.klip?.[clips.value]?.ad||'')+' · '+(phase*(track?.duration||0)).toFixed(2)+' sn'+delta;
+  status.textContent=classes[current]+' · '+(desc(clips.value)?.ad||'')+' · '+(phase*(track?.duration||0)).toFixed(2)+' sn'+delta;
  }
 }
 function setPlaying(v){playing=!!v&&!!action;$('#play').textContent=playing?'Duraklat':'Oynat';trackStart=performance.now();}
@@ -212,7 +258,7 @@ function frame(t){
  if(document.visibilityState!=='hidden'&&model){
   if(playing){
    phase+=Math.max(0,Math.min(.09,(t-trackStart)/1000))/track.duration;trackStart=t;
-   if(phase>=1){if(data.klip[clips.value].loop)phase%=1;else{phase=1;setPlaying(false);}}
+   if(phase>=1){if(desc(clips.value)?.loop)phase%=1;else{phase=1;setPlaying(false);}}
    time.value=phase*1000;dirty=true;
   }
   if(dirty){dirty=false;draw();}
@@ -221,7 +267,7 @@ function frame(t){
 }
 const poseText=()=>[
  'Kül Mahzeni · 3B poz referansı',
- classes[current]+' · '+data.klip[clips.value].ad+' ['+clips.value+'] · '+(phase*track.duration).toFixed(2)+' sn / '+Math.round(phase*100)+'%',
+ classes[current]+' · '+desc(clips.value).ad+' ['+clips.value+'] · '+(phase*track.duration).toFixed(2)+' sn / '+Math.round(phase*100)+'%',
  'Kamera: yatay '+Math.round(heading/rad)+'°, yükseklik '+Math.round(elevation/rad)+'°, yakınlık '+zoom.toFixed(2),
  ...(hip?['Kalça yüksekliği: '+hip+' cm · ayak kilidi '+($('#foot-lock').checked?'açık':'kapalı')]:[]),
  ...[...edits.entries()].map(([k,a])=>joints[k]+' ['+k+']: öne/arkaya '+a[0]+'°, dönüş '+a[1]+'°, yana '+a[2]+'°'),
@@ -271,7 +317,7 @@ $('#to-reference').onclick=()=>{
  try{
   const [a,b]=grabs(), note=$('#pose-note').value.trim();
   sessionStorage.setItem(handoff,JSON.stringify({
-   cls:classes[current],subject:classes[current]+' · '+data.klip[clips.value].ad,
+   cls:classes[current],subject:classes[current]+' · '+desc(clips.value).ad,
    time:(phase*track.duration).toFixed(2)+' sn',current:a.toDataURL('image/jpeg',.84),reference:b.toDataURL('image/jpeg',.84),
    note:(note||'3B Poz Atölyesi’nde hazırladığım pozu incele.')+'\n'+poseText().slice(1).filter(s=>!s.startsWith('İstek:')).join(' · ')}));
   location.href='referans.html?poz=1';
