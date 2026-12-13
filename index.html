@@ -11228,7 +11228,29 @@ const SMPB64={"punchH": ["@assets/snd/78280d798ae044a9.mp3", "@assets/snd/86fc58
 const SMP={};
 function loadSamples(){if(!AU.ctx)return;for(const k in SMPB64){if(SMP[k])continue;SMP[k]=[];SMPB64[k].forEach(s=>{try{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  const p=AU.ctx.decodeAudioData(u.buffer,buf=>{SMP[k].push(buf);},()=>{});if(p&&p.catch)p.catch(()=>{});}catch(e){}});}}
-function playS(k,v,rate){const L=SMP[k];if(!L||!L.length)return false;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=L[Math.floor(Math.random()*L.length)];s.playbackRate.value=(rate||1)*(.93+Math.random()*.14);g.gain.value=v;s.connect(g);g.connect(AU.m);if(v>.55)g.connect(AU.rv);s.start();return true;}
+/* Budget only decorative ground/room sounds. Player combat, speech, UI,
+   boss cues, missing-sample fallback and existing gain settings are untouched. */
+const AMBIENT_SAMPLE_BUDGET={keys:new Set(['stepS','stepG','anvil','chains','scratch','birds','chime']),by:new WeakMap()};
+function playS(k,v,rate){
+ const L=SMP[k];if(!L||!L.length)return false;
+ const c=AU.ctx;if(!c)return false;const low=AMBIENT_SAMPLE_BUDGET.keys.has(k)&&v<=.4;
+ let q=null;
+ if(low){
+  q=AMBIENT_SAMPLE_BUDGET.by.get(c);if(!q){q={n:0};AMBIENT_SAMPLE_BUDGET.by.set(c,q);}
+  // Keep the legacy gameplay RNG draws even when the samples are dropped.
+  if(q.n>=(LOW?2:4)){Math.random();Math.random();return true;}
+ }
+ const s=c.createBufferSource(),g=c.createGain();
+ s.buffer=L[Math.floor(Math.random()*L.length)];s.playbackRate.value=(rate||1)*(.93+Math.random()*.14);
+ g.gain.value=v;s.connect(g);g.connect(AU.m);if(v>.55)g.connect(AU.rv);
+ if(q){
+  let live=true;q.n++;
+  const retire=()=>{if(!live)return;live=false;q.n--;s.disconnect();g.disconnect();};
+  s.onended=retire;
+  try{s.start();}catch(_){retire();return false;}
+ }else s.start();
+ return true;
+}
 const LAYER={lvl:[['lvlFan',.95],['impC',.55,1.1]],p_die:[['loss',.8],['creepI2',.5]],phase:[['snare',.9],['creepI',.6],['impC',.8,.8]],unlock:[['unlock',.8],['unlockK',.5],['coinDrop',.4]],vault:[['drone',.6],['hatchO',.6],['unlock',.8],['gtrUp',.5]],xb:[['mhit',.45,1.2],['shell',.35]],myth:[['organ',.8],['strC',.4],['gtrUp',.7]],smart:[['gtrUp',.6],['lockK',.5]],padnav:[['sw',.35]],reload:[['lever',.7],['shell',.4]],drink:[['slime',.45,1.5],['uiOk',.3,.8]],flesh:[['hit',.7],[['punchH','punchR','kick','kick2'],.55],[['bsq1','bsq2','bsq3'],.25]],hit:[[['punchM','punchR','kick'],.5],['hit',.35,1.15]],crit:[['crit',1],[['skullC','skullC2','crunch'],.55,.8],[['punchX','punchH'],.6,.85]],swing:[[['swing','whM','swoosh','whS'],.55]],slam:[['slam',1],['lowboom',.7],['mining',.5,.7]],
  boom:[[['crunch','exC','exC2'],.85,.8],[['lowboom','lfEx'],.55],['boom2',.5]],fire:[['flame',.6]],ice:[['glassL',.5,1.1]],shatter:[[['glassH','bottleB'],.9],['glassL',.5,1.3],['glass',.4,1.2]],break:[['wood',.8],['chop',.4]],gib:[['softH',.9,.8],[['boneB','boneB2'],.55],[['bsq1','bsq2','bsq3'],.6],['crit',.45,.75],['softM',.6,.6]],
  die:[['softM',.45,.9]],hurt:[[['punchM','punchR'],.6,.75]],clang:[[['metal','mHitS','swrd'],.45],['impm',.3,1.2]],step:[['stepS',.14]],gold:[['coins',.55]],pick:[['cloth',.45],[['leather','bagO'],.35]],chest:[[['creak','creakR','hatchO'],.6],['latch',.6],['unlockK',.4]],
@@ -14270,11 +14292,37 @@ function nextLocked(i){if(!P||!CLASSES[P.cls])return null;const L=CLASSES[P.cls]
 function skillBtnHTML(i){const key=P.load[i];const sk=key&&SKILLS[key];const nl=!sk&&nextLocked(i);const ic=sk?ICON[sk.ic]:nl?ICON[SKILLS[nl].ic]||ICON.empty:ICON.empty;
  return `<div class="ic${nl?' lk':''}"><svg viewBox="0 0 24 24">${ic}</svg></div>${nl?`<span class="lkv">Sv ${SKILLS[nl].lvl}</span>`:''}<div class="cd"></div><span class="ct"></span><span class="k">${padKey(i)}</span>${i?'':'<i class="hg-ico hg-skull"></i><span class="chain277" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'}`;}
 function autoLoad(){if(!P||!P.cls||!CLASSES[P.cls])return false;if(!Array.isArray(P.load))P.load=[];while(P.load.length<5)P.load.push(null);P.load.length=5;const CS=CLASSES[P.cls].sk;for(let i=0;i<5;i++){const k=P.load[i];if(k&&(!SKILLS[k]||!CS.includes(k)||(SKILLS[k].lvl||1)>P.lvl)){P.load[i]=null;}}for(let i=0;i<5;i++)for(let j=0;j<i;j++)if(P.load[i]&&P.load[i]===P.load[j])P.load[i]=null;if(!P.load[0]){const f=CS.find(k=>SKILLS[k]&&(SKILLS[k].lvl||1)<=P.lvl&&!P.load.includes(k));if(f)P.load[0]=f;}if(P.skSeen)P.skSeen=P.skSeen.filter(k=>P.load.includes(k)||CS.includes(k));const L=CLASSES[P.cls].sk.filter(k=>SKILLS[k]&&(SKILLS[k].lvl||1)<=P.lvl).sort((a,b)=>(SKILLS[a].lvl||1)-(SKILLS[b].lvl||1));P.skSeen=P.skSeen||[];let ch=false;for(const k of L){const fresh=!P.skSeen.includes(k);if(fresh)P.skSeen.push(k);if(!fresh&&!P.load.some((x,i)=>i>0&&!x))continue;if(!fresh&&P.skLock)continue;if(P.load.includes(k))continue;const j=P.load.findIndex((x,i)=>i>0&&!x);const j0=P.load[0]?j:0;if(j0>=0){P.load[j0]=k;ch=true;if(MODE==='play')msg('Yeni beceri yerleşti: <b>'+esc(SKILLS[k].n)+'</b>');}}return ch;}
-function refreshSkillBtns(){try{autoLoad();}catch(e){}HUDSIG=(P.load||[]).join(',')+'|'+P.lvl;for(let i=0;i<5;i++){const b=$('#s'+i);if(!b)continue;b.innerHTML=skillBtnHTML(i);b.classList.toggle('empty',!P.load[i]);const c=P.load[i]&&SKILLS[P.load[i]]&&SKILLS[P.load[i]].el;b.style.setProperty('--ec',c?ELC[c]:'#f0d9b0');b.classList.remove('red','vio','grn');if(HMODE==='mob'&&i>0)b.classList.add(c==='cold'?'vio':c==='light'?'grn':'red');HC['#s'+i+' .cdbackground']=null;HC['#s'+i+' .ctt']=null;}
- [['sR',5],['sT',6]].forEach(([id,i])=>{const k=$('#'+id+' .k');if(k)k.textContent=padKey(i);});
- const fk=PAD.glyph?['L1','L2','oto','oto']:(HMODE==='mob'?['','','','']:['Q','E','oto','oto']);for(let i=0;i<4;i++){const k=$('#f'+i+' .k');if(k)k.textContent=fk[i];}
- [['bInv','I'],['bSk','K'],['bPas','P']].forEach(([id,k])=>{const e=$('#'+id+' .k');if(e)e.textContent=PAD.glyph||HMODE==='mob'?'':k;});
- const ic=$('#pIco');if(ic&&P){ic.innerHTML=EMBLEM[P.cls]||'';ic.style.color=CLASSES[P.cls]?CLASSES[P.cls].rc:'#f3c070';}}
+// A layout refresh may repeat with identical slots. Keep the cooldown nodes
+// and SVG in place rather than rebuilding the live controls each time.
+const HUDVIEW09b=new WeakMap(),HUDCOL09b=['red','vio','grn'];
+function hudHTML09b(el,html){
+ let state=HUDVIEW09b.get(el);
+ if(state&&state.html===html&&state.first===el.firstChild&&state.len===el.childNodes.length)return false;
+ if(!state){state={};HUDVIEW09b.set(el,state);}
+ el.innerHTML=html;state.html=html;state.first=el.firstChild;state.len=el.childNodes.length;
+ return true;
+}
+function hudText09b(el,v){if(el&&el.textContent!==v)el.textContent=v;}
+function refreshSkillBtns(){try{autoLoad();}catch(e){}HUDSIG=(P.load||[]).join(',')+'|'+P.lvl;
+ for(let i=0;i<5;i++){const b=$('#s'+i);if(!b)continue;
+  if(hudHTML09b(b,skillBtnHTML(i))){HC['#s'+i+' .cdbackground']=null;HC['#s'+i+' .ctt']=null;}
+  b.classList.toggle('empty',!P.load[i]);
+  const c=P.load[i]&&SKILLS[P.load[i]]&&SKILLS[P.load[i]].el,ec=c?ELC[c]:'#f0d9b0';
+  if(b.style.getPropertyValue('--ec')!==ec)b.style.setProperty('--ec',ec);
+  const color=HMODE==='mob'&&i>0?(c==='cold'?'vio':c==='light'?'grn':'red'):'';
+  for(const k of HUDCOL09b)b.classList.toggle(k,k===color);
+ }
+ hudText09b($('#sR .k'),padKey(5));hudText09b($('#sT .k'),padKey(6));
+ const fk=PAD.glyph?['L1','L2','oto','oto']:(HMODE==='mob'?['','','','']:['Q','E','oto','oto']);for(let i=0;i<4;i++)hudText09b($('#f'+i+' .k'),fk[i]);
+ hudText09b($('#bInv .k'),PAD.glyph||HMODE==='mob'?'':'I');
+ hudText09b($('#bSk .k'),PAD.glyph||HMODE==='mob'?'':'K');
+ hudText09b($('#bPas .k'),PAD.glyph||HMODE==='mob'?'':'P');
+ const ic=$('#pIco');if(ic&&P){
+  hudHTML09b(ic,EMBLEM[P.cls]||'');
+  const v=CLASSES[P.cls]?CLASSES[P.cls].rc:'#f3c070',state=HUDVIEW09b.get(ic);
+  if(state.color!==v||state.inline!==ic.style.color){ic.style.color=v;state.color=v;state.inline=ic.style.color;}
+ }}
+
 
 const HGBAR={'#oH':['#hgbH','#mbH'],'#oM':['#hgbM','#mbM']};
 function orbSet(id,f,prev){const o=$(id);if(!o)return;const v=clamp(f,0,1);const k=id+'f';const old=HC[k];if(old!==undefined&&Math.abs(old-v)<.002)return;HC[k]=v;{const lv=v.toFixed(4);o.style.setProperty('--hg-lv',lv);for(const q of (HGBAR[id]||[])){const e=$(q);if(e)e.style.setProperty('--hg-lv',lv);}}
@@ -47685,6 +47733,11 @@ const FOLEY281=(()=>{
   mass1:'assets/combat-audio/mass1.mp3',mass2:'assets/combat-audio/mass2.mp3',mass3:'assets/combat-audio/mass3.mp3',
   pierce1:'assets/combat-audio/pierce1.mp3',flame1:'assets/combat-audio/flame1.mp3',frost1:'assets/combat-audio/frost1.mp3',
   sliceair:'assets/combat-audio/sliceair.mp3'};
+ // Keep each primary sound and its original family fallback warm. Only
+ // alternate takes are deferred, never a needed first hit or shield cue.
+ const optional={bow2:'bow1',steel2:'steel1',steel3:'steel1',guard2:'guard1',
+  guard3:'guard1',mass2:'mass1',mass3:'mass1'};
+ const primary=Object.keys(url).filter(k=>!Object.prototype.hasOwnProperty.call(optional,k));
  const banks=new WeakMap(),bytes=new Map(),released=new WeakSet(),impacts=new WeakSet(),walls=new WeakSet(),blasts=new WeakSet();
  let serial=0;
  const variants=Object.create(null);
@@ -47697,18 +47750,18 @@ const FOLEY281=(()=>{
   bytes.set(k,get);return get;
  }
  function bank(c){let b=banks.get(c);if(!b){b={m:new Map(),n:0,t:Object.create(null),p:new Set()};banks.set(c,b);}return b;}
- function warm(c){
+ function warm(c,keys=primary){
   if(!c||!c.decodeAudioData||!SET.sound)return;
   const q=bank(c);
-  for(const k of Object.keys(url)){
+  for(const k of keys){
    if(q.p.has(k))continue;q.p.add(k);
    load(k).then(a=>{if(a)return c.decodeAudioData(a.slice(0));}).then(a=>{if(a)q.m.set(k,a);}).catch(()=>{});
   }
  }
  function tone(k,g,group,delay=0,mix=null){
   const c=AU.ctx;if(!c||c.state!=='running'||!AU.m||!enabled())return false;
-  const q=bank(c),wave=q.m.get(k),t=c.currentTime;
-  if(!wave){warm(c);return false;}
+  const q=bank(c),t=c.currentTime;let wave=q.m.get(k);
+  if(!wave){warm(c,[k]);const base=optional[k];if(!base||!(wave=q.m.get(base)))return false;}
   if(q.n>=(LOW?4:7)+(group==='wall'?1:0)||t-(q.t[group]??-Infinity)<(group==='flight'?.065:.039))return true;
   try{
    const a=c.createBufferSource(),v=c.createGain();a.buffer=wave;
@@ -53906,6 +53959,76 @@ const STAGEMOTION421={
   return result;
  };
  return actors;
+};}
+
+/* 422 · Kalkan Hücumu — örtülü çıkış (Atölye 358, özgün elle yazılmış prova).
+   Talim416/p08 dovus358_s_kalkan: 117 örnekten 24 anahtar, 11 yerel eklem.
+   Gerçek hücumun .24 s saatini okur; alt gövde, kök ve temas 10/07'de kalır. */
+const HUCUM422=(()=>{
+ const names=["spine_01","spine_02","spine_03","clavicle_l","upperarm_l","lowerarm_l","clavicle_r","upperarm_r","lowerarm_r","neck_01","head"];
+ const frames=[0,2,5,12,15,18,20,23,27,36,40,43,45,50,55,60,72,81,88,91,94,109,113,116];
+ const packed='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';
+ // Kalkan kolu 170’te grip.L = upperarm_r; dizileri oyuncu gövdesiyle aynı sırada oku.
+ const mix=[.78,.78,.84,.68,.36,.32,.68,.54,.44,.84,.84];
+ const q=new THREE.Quaternion(),q2=new THREE.Quaternion();
+ const inv=new THREE.Matrix4(),l=new THREE.Vector3(),r0=new THREE.Vector3();
+ let table;
+ function decode(){
+  const raw=atob(packed),a=new Int16Array(raw.length/2);
+  for(let i=0;i<a.length;i++)a[i]=raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8);
+  return a;
+ }
+ // Avuç noktalarını 214'ün bitirdiği yerel önkol uzayında tut.
+ // Böylece 214'ün bilek süzgeci hücum bittikten sonra eski akışı aynen izler.
+ function anchor(g,v){
+  return v.setFromMatrixPosition(g[2].matrixWorld).applyMatrix4(inv.copy(g[3].matrixWorld).invert());
+ }
+ function bind(g,v){
+  const [arm,elbow,hand,bone]=g;
+  elbow.position.setFromMatrixPosition(bone.matrixWorld).applyMatrix4(inv.copy(arm.matrixWorld).invert());
+  elbow.updateWorldMatrix(false,false);
+  hand.position.copy(v).applyMatrix4(bone.matrixWorld).applyMatrix4(inv.copy(elbow.matrixWorld).invert());
+  elbow.updateWorldMatrix(false,true);
+ }
+ function draw(r,K,p){
+  const d=p.dashS;
+  if(!d||d.back||d.s?.sk!==p.actSk||!(d.t>0&&d.t<.24)||p!==P||
+     p.cls!=='sovalye'||p.rig!==r||p.act!==p.actSk.anim||p.actContactStamp07!==p.actStamp||
+     MODE!=='play'||Z?.kind!=='dungeon'||LOW||!enabled173()||SET.motion180===false||
+     KOR182.reduce.matches||SET.nf12||!CLS17.on||CHG10.on||VK72.cur||VK72.preview||
+     p.dead||p.riding||p.jump||p.roll>0||p.hurt>0||p.ail?.frozen>0||p.whirl||p.leap||
+     r.roll10||r.gm||r.kg170!==K||!K.s?.visible||r.wm10!=='sword'||p.eq?.weapon?.base!=='Kül Kılıcı'||
+     !r.weapon?.visible||r.weapon.parent!==r.handR||r.weaponL10?.visible||
+     !r.shield?.visible||r.shield.parent!==r.elbowL||!r.shield.children.length)return;
+  const t=1-d.t/.24,w=ease180(t/.25)*(1-ease180((t-.66)/.34));
+  if(w<.001)return;
+  if(K.hucum422===undefined){
+   const bones=names.map(n=>K.bones.find(b=>b.n===n)?.b);
+   K.hucum422=bones.every(b=>b?.parent)?bones:null;
+  }
+  const bones=K.hucum422;if(!bones)return;
+  const L=K.grip?.L,R=K.grip?.R;
+  if(!L?.[3]?.parent||!R?.[3]?.parent||L[1]!==r.elbowL||R[2]!==r.handR||
+     !L[0]||!L[2]||!R[0]||!R[1]||!K.gp0?.length)return;
+  anchor(L,l);anchor(R,r0);
+  table??=decode();
+  const u=t*116,stride=names.length*4;
+  let i=0;while(i+2<frames.length&&u>frames[i+1])i++;
+  const f=(u-frames[i])/(frames[i+1]-frames[i]);
+  for(let j=0;j<bones.length;j++){
+   const k=i*stride+4*j;
+   q.slerpQuaternions(quat173(q,table,k),quat173(q2,table,k+stride),f);
+   bones[j].quaternion.slerp(q,mix[j]*w);
+  }
+  bones[0].updateWorldMatrix(false,true);
+  bind(L,l);bind(R,r0);
+ }
+ return {draw};
+})();
+{const prev422=u170;u170=function(r){
+ const result=prev422.apply(this,arguments);
+ if(r?.kg170?.bones&&P?.dashS&&P.actSk===SKILLS.s_kalkan)HUCUM422.draw(r,r.kg170,P);
+ return result;
 };}
 
 /* 423 · Pause legacy save sync in the new local-only epoch. Existing

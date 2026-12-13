@@ -8,6 +8,11 @@ const FOLEY281=(()=>{
   mass1:'assets/combat-audio/mass1.mp3',mass2:'assets/combat-audio/mass2.mp3',mass3:'assets/combat-audio/mass3.mp3',
   pierce1:'assets/combat-audio/pierce1.mp3',flame1:'assets/combat-audio/flame1.mp3',frost1:'assets/combat-audio/frost1.mp3',
   sliceair:'assets/combat-audio/sliceair.mp3'};
+ // Keep each primary sound and its original family fallback warm. Only
+ // alternate takes are deferred, never a needed first hit or shield cue.
+ const optional={bow2:'bow1',steel2:'steel1',steel3:'steel1',guard2:'guard1',
+  guard3:'guard1',mass2:'mass1',mass3:'mass1'};
+ const primary=Object.keys(url).filter(k=>!Object.prototype.hasOwnProperty.call(optional,k));
  const banks=new WeakMap(),bytes=new Map(),released=new WeakSet(),impacts=new WeakSet(),walls=new WeakSet(),blasts=new WeakSet();
  let serial=0;
  const variants=Object.create(null);
@@ -20,18 +25,18 @@ const FOLEY281=(()=>{
   bytes.set(k,get);return get;
  }
  function bank(c){let b=banks.get(c);if(!b){b={m:new Map(),n:0,t:Object.create(null),p:new Set()};banks.set(c,b);}return b;}
- function warm(c){
+ function warm(c,keys=primary){
   if(!c||!c.decodeAudioData||!SET.sound)return;
   const q=bank(c);
-  for(const k of Object.keys(url)){
+  for(const k of keys){
    if(q.p.has(k))continue;q.p.add(k);
    load(k).then(a=>{if(a)return c.decodeAudioData(a.slice(0));}).then(a=>{if(a)q.m.set(k,a);}).catch(()=>{});
   }
  }
  function tone(k,g,group,delay=0,mix=null){
   const c=AU.ctx;if(!c||c.state!=='running'||!AU.m||!enabled())return false;
-  const q=bank(c),wave=q.m.get(k),t=c.currentTime;
-  if(!wave){warm(c);return false;}
+  const q=bank(c),t=c.currentTime;let wave=q.m.get(k);
+  if(!wave){warm(c,[k]);const base=optional[k];if(!base||!(wave=q.m.get(base)))return false;}
   if(q.n>=(LOW?4:7)+(group==='wall'?1:0)||t-(q.t[group]??-Infinity)<(group==='flight'?.065:.039))return true;
   try{
    const a=c.createBufferSource(),v=c.createGain();a.buffer=wave;

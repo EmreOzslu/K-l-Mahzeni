@@ -3,7 +3,29 @@ const SMPB64={"punchH": ["@assets/snd/78280d798ae044a9.mp3", "@assets/snd/86fc58
 const SMP={};
 function loadSamples(){if(!AU.ctx)return;for(const k in SMPB64){if(SMP[k])continue;SMP[k]=[];SMPB64[k].forEach(s=>{try{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  const p=AU.ctx.decodeAudioData(u.buffer,buf=>{SMP[k].push(buf);},()=>{});if(p&&p.catch)p.catch(()=>{});}catch(e){}});}}
-function playS(k,v,rate){const L=SMP[k];if(!L||!L.length)return false;const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=L[Math.floor(Math.random()*L.length)];s.playbackRate.value=(rate||1)*(.93+Math.random()*.14);g.gain.value=v;s.connect(g);g.connect(AU.m);if(v>.55)g.connect(AU.rv);s.start();return true;}
+/* Budget only decorative ground/room sounds. Player combat, speech, UI,
+   boss cues, missing-sample fallback and existing gain settings are untouched. */
+const AMBIENT_SAMPLE_BUDGET={keys:new Set(['stepS','stepG','anvil','chains','scratch','birds','chime']),by:new WeakMap()};
+function playS(k,v,rate){
+ const L=SMP[k];if(!L||!L.length)return false;
+ const c=AU.ctx;if(!c)return false;const low=AMBIENT_SAMPLE_BUDGET.keys.has(k)&&v<=.4;
+ let q=null;
+ if(low){
+  q=AMBIENT_SAMPLE_BUDGET.by.get(c);if(!q){q={n:0};AMBIENT_SAMPLE_BUDGET.by.set(c,q);}
+  // Keep the legacy gameplay RNG draws even when the samples are dropped.
+  if(q.n>=(LOW?2:4)){Math.random();Math.random();return true;}
+ }
+ const s=c.createBufferSource(),g=c.createGain();
+ s.buffer=L[Math.floor(Math.random()*L.length)];s.playbackRate.value=(rate||1)*(.93+Math.random()*.14);
+ g.gain.value=v;s.connect(g);g.connect(AU.m);if(v>.55)g.connect(AU.rv);
+ if(q){
+  let live=true;q.n++;
+  const retire=()=>{if(!live)return;live=false;q.n--;s.disconnect();g.disconnect();};
+  s.onended=retire;
+  try{s.start();}catch(_){retire();return false;}
+ }else s.start();
+ return true;
+}
 const LAYER={lvl:[['lvlFan',.95],['impC',.55,1.1]],p_die:[['loss',.8],['creepI2',.5]],phase:[['snare',.9],['creepI',.6],['impC',.8,.8]],unlock:[['unlock',.8],['unlockK',.5],['coinDrop',.4]],vault:[['drone',.6],['hatchO',.6],['unlock',.8],['gtrUp',.5]],xb:[['mhit',.45,1.2],['shell',.35]],myth:[['organ',.8],['strC',.4],['gtrUp',.7]],smart:[['gtrUp',.6],['lockK',.5]],padnav:[['sw',.35]],reload:[['lever',.7],['shell',.4]],drink:[['slime',.45,1.5],['uiOk',.3,.8]],flesh:[['hit',.7],[['punchH','punchR','kick','kick2'],.55],[['bsq1','bsq2','bsq3'],.25]],hit:[[['punchM','punchR','kick'],.5],['hit',.35,1.15]],crit:[['crit',1],[['skullC','skullC2','crunch'],.55,.8],[['punchX','punchH'],.6,.85]],swing:[[['swing','whM','swoosh','whS'],.55]],slam:[['slam',1],['lowboom',.7],['mining',.5,.7]],
  boom:[[['crunch','exC','exC2'],.85,.8],[['lowboom','lfEx'],.55],['boom2',.5]],fire:[['flame',.6]],ice:[['glassL',.5,1.1]],shatter:[[['glassH','bottleB'],.9],['glassL',.5,1.3],['glass',.4,1.2]],break:[['wood',.8],['chop',.4]],gib:[['softH',.9,.8],[['boneB','boneB2'],.55],[['bsq1','bsq2','bsq3'],.6],['crit',.45,.75],['softM',.6,.6]],
  die:[['softM',.45,.9]],hurt:[[['punchM','punchR'],.6,.75]],clang:[[['metal','mHitS','swrd'],.45],['impm',.3,1.2]],step:[['stepS',.14]],gold:[['coins',.55]],pick:[['cloth',.45],[['leather','bagO'],.35]],chest:[[['creak','creakR','hatchO'],.6],['latch',.6],['unlockK',.4]],

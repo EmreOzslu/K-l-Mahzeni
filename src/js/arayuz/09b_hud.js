@@ -30,11 +30,37 @@ function nextLocked(i){if(!P||!CLASSES[P.cls])return null;const L=CLASSES[P.cls]
 function skillBtnHTML(i){const key=P.load[i];const sk=key&&SKILLS[key];const nl=!sk&&nextLocked(i);const ic=sk?ICON[sk.ic]:nl?ICON[SKILLS[nl].ic]||ICON.empty:ICON.empty;
  return `<div class="ic${nl?' lk':''}"><svg viewBox="0 0 24 24">${ic}</svg></div>${nl?`<span class="lkv">Sv ${SKILLS[nl].lvl}</span>`:''}<div class="cd"></div><span class="ct"></span><span class="k">${padKey(i)}</span>${i?'':'<i class="hg-ico hg-skull"></i><span class="chain277" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'}`;}
 function autoLoad(){if(!P||!P.cls||!CLASSES[P.cls])return false;if(!Array.isArray(P.load))P.load=[];while(P.load.length<5)P.load.push(null);P.load.length=5;const CS=CLASSES[P.cls].sk;for(let i=0;i<5;i++){const k=P.load[i];if(k&&(!SKILLS[k]||!CS.includes(k)||(SKILLS[k].lvl||1)>P.lvl)){P.load[i]=null;}}for(let i=0;i<5;i++)for(let j=0;j<i;j++)if(P.load[i]&&P.load[i]===P.load[j])P.load[i]=null;if(!P.load[0]){const f=CS.find(k=>SKILLS[k]&&(SKILLS[k].lvl||1)<=P.lvl&&!P.load.includes(k));if(f)P.load[0]=f;}if(P.skSeen)P.skSeen=P.skSeen.filter(k=>P.load.includes(k)||CS.includes(k));const L=CLASSES[P.cls].sk.filter(k=>SKILLS[k]&&(SKILLS[k].lvl||1)<=P.lvl).sort((a,b)=>(SKILLS[a].lvl||1)-(SKILLS[b].lvl||1));P.skSeen=P.skSeen||[];let ch=false;for(const k of L){const fresh=!P.skSeen.includes(k);if(fresh)P.skSeen.push(k);if(!fresh&&!P.load.some((x,i)=>i>0&&!x))continue;if(!fresh&&P.skLock)continue;if(P.load.includes(k))continue;const j=P.load.findIndex((x,i)=>i>0&&!x);const j0=P.load[0]?j:0;if(j0>=0){P.load[j0]=k;ch=true;if(MODE==='play')msg('Yeni beceri yerleşti: <b>'+esc(SKILLS[k].n)+'</b>');}}return ch;}
-function refreshSkillBtns(){try{autoLoad();}catch(e){}HUDSIG=(P.load||[]).join(',')+'|'+P.lvl;for(let i=0;i<5;i++){const b=$('#s'+i);if(!b)continue;b.innerHTML=skillBtnHTML(i);b.classList.toggle('empty',!P.load[i]);const c=P.load[i]&&SKILLS[P.load[i]]&&SKILLS[P.load[i]].el;b.style.setProperty('--ec',c?ELC[c]:'#f0d9b0');b.classList.remove('red','vio','grn');if(HMODE==='mob'&&i>0)b.classList.add(c==='cold'?'vio':c==='light'?'grn':'red');HC['#s'+i+' .cdbackground']=null;HC['#s'+i+' .ctt']=null;}
- [['sR',5],['sT',6]].forEach(([id,i])=>{const k=$('#'+id+' .k');if(k)k.textContent=padKey(i);});
- const fk=PAD.glyph?['L1','L2','oto','oto']:(HMODE==='mob'?['','','','']:['Q','E','oto','oto']);for(let i=0;i<4;i++){const k=$('#f'+i+' .k');if(k)k.textContent=fk[i];}
- [['bInv','I'],['bSk','K'],['bPas','P']].forEach(([id,k])=>{const e=$('#'+id+' .k');if(e)e.textContent=PAD.glyph||HMODE==='mob'?'':k;});
- const ic=$('#pIco');if(ic&&P){ic.innerHTML=EMBLEM[P.cls]||'';ic.style.color=CLASSES[P.cls]?CLASSES[P.cls].rc:'#f3c070';}}
+// A layout refresh may repeat with identical slots. Keep the cooldown nodes
+// and SVG in place rather than rebuilding the live controls each time.
+const HUDVIEW09b=new WeakMap(),HUDCOL09b=['red','vio','grn'];
+function hudHTML09b(el,html){
+ let state=HUDVIEW09b.get(el);
+ if(state&&state.html===html&&state.first===el.firstChild&&state.len===el.childNodes.length)return false;
+ if(!state){state={};HUDVIEW09b.set(el,state);}
+ el.innerHTML=html;state.html=html;state.first=el.firstChild;state.len=el.childNodes.length;
+ return true;
+}
+function hudText09b(el,v){if(el&&el.textContent!==v)el.textContent=v;}
+function refreshSkillBtns(){try{autoLoad();}catch(e){}HUDSIG=(P.load||[]).join(',')+'|'+P.lvl;
+ for(let i=0;i<5;i++){const b=$('#s'+i);if(!b)continue;
+  if(hudHTML09b(b,skillBtnHTML(i))){HC['#s'+i+' .cdbackground']=null;HC['#s'+i+' .ctt']=null;}
+  b.classList.toggle('empty',!P.load[i]);
+  const c=P.load[i]&&SKILLS[P.load[i]]&&SKILLS[P.load[i]].el,ec=c?ELC[c]:'#f0d9b0';
+  if(b.style.getPropertyValue('--ec')!==ec)b.style.setProperty('--ec',ec);
+  const color=HMODE==='mob'&&i>0?(c==='cold'?'vio':c==='light'?'grn':'red'):'';
+  for(const k of HUDCOL09b)b.classList.toggle(k,k===color);
+ }
+ hudText09b($('#sR .k'),padKey(5));hudText09b($('#sT .k'),padKey(6));
+ const fk=PAD.glyph?['L1','L2','oto','oto']:(HMODE==='mob'?['','','','']:['Q','E','oto','oto']);for(let i=0;i<4;i++)hudText09b($('#f'+i+' .k'),fk[i]);
+ hudText09b($('#bInv .k'),PAD.glyph||HMODE==='mob'?'':'I');
+ hudText09b($('#bSk .k'),PAD.glyph||HMODE==='mob'?'':'K');
+ hudText09b($('#bPas .k'),PAD.glyph||HMODE==='mob'?'':'P');
+ const ic=$('#pIco');if(ic&&P){
+  hudHTML09b(ic,EMBLEM[P.cls]||'');
+  const v=CLASSES[P.cls]?CLASSES[P.cls].rc:'#f3c070',state=HUDVIEW09b.get(ic);
+  if(state.color!==v||state.inline!==ic.style.color){ic.style.color=v;state.color=v;state.inline=ic.style.color;}
+ }}
+
 
 const HGBAR={'#oH':['#hgbH','#mbH'],'#oM':['#hgbM','#mbM']};
 function orbSet(id,f,prev){const o=$(id);if(!o)return;const v=clamp(f,0,1);const k=id+'f';const old=HC[k];if(old!==undefined&&Math.abs(old-v)<.002)return;HC[k]=v;{const lv=v.toFixed(4);o.style.setProperty('--hg-lv',lv);for(const q of (HGBAR[id]||[])){const e=$(q);if(e)e.style.setProperty('--hg-lv',lv);}}

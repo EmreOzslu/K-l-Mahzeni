@@ -8,7 +8,7 @@ const world={P:{cls:'avci'},Z:{kind:'dungeon'},MODE:'play',NET:{},SET:{sound:tru
 const code=fs.readFileSync(path.join(__dirname,'../../src/js/x/265_kayitli_darbe_sesi.js'),'utf8');
 const api=vm.runInNewContext(code+';FOLEY281',world);
 (async()=>{
- api.warm(ctx);await new Promise(r=>setImmediate(r));assert.equal(clipIds.length,23);
+ api.warm(ctx);await new Promise(r=>setImmediate(r));assert.equal(clipIds.length,16);assert(!clipIds.includes('bow2.mp3'));
  const shot={key:'a_hizli',p:{kind:'arrow'},sk:{tags:['attack']}},m={cue262:true,arrow281:'arrow'};
  assert(api.release(shot));assert(api.release(shot));assert.deepEqual(voices.map(x=>x[0]),['bow1.mp3','flight.mp3']);assert(voices[1][1]>voices[0][1]);
  ctx.currentTime=1.2;
@@ -35,5 +35,11 @@ const api=vm.runInNewContext(code+';FOLEY281',world);
  world.SET.sfxVol=0;ctx.currentTime=2;const muted=voices.length;
  assert(!api.contact(target,{...slam},{cue262:true,kb:7},false,'phys'));
  assert.equal(voices.length,muted);
- console.log('23 decoded cues; actual contact, heavy body layer, single explosion, block and mute passed.');
+ world.SET.sfxVol=1;world.P.cls='avci';ctx.currentTime=3;
+ assert(api.release({...shot}));assert(clipIds.includes('bow2.mp3'));
+ assert.equal(voices.at(-2)[0],'bow1.mp3','cold alternate keeps original release voice');
+ await new Promise(r=>setImmediate(r));ctx.currentTime=3.2;assert(api.release({...shot}));
+ ctx.currentTime=3.4;assert(api.release({...shot}));assert.equal(voices.at(-2)[0],'bow2.mp3','decoded alternate takes over');
+ assert.equal(clipIds.filter(k=>k==='bow2.mp3').length,1);
+ console.log('16/23 startup requests; optional bow variant fetched once; original first contact/block and mute passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
