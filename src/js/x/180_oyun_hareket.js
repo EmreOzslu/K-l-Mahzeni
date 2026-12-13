@@ -135,12 +135,12 @@ function readQuat180(o,q,direct){
  if(!direct)return o.getWorldQuaternion(q);
  o.matrixWorld.decompose(MOTION180.wPos,q,MOTION180.wScale);return q;
 }
-function solveLeg180(L,T,weight,reachCap){
+function solveLeg180(L,T,weight,reachCap,pole=null){
  const V=MOTION180.v,Q=MOTION180.q,direct=L.direct;
  const h=readPos180(L.u,V[0],direct),m=readPos180(L.l,V[1],direct),f=readPos180(L.f,V[2],direct);
- const target=V[3].set(T.x-f.x,0,T.z-f.z);
+ const target=V[3].set(T.x-f.x,pole?T.y-f.y:0,T.z-f.z);
  const err=target.length();
- if(!Number.isFinite(err)||err<.002||err>.53)return 0;
+ if(!Number.isFinite(err)||err<.002||err>(pole?.86:.53))return 0;
  target.multiplyScalar(Math.min(weight,reachCap/err)).add(f);
  const a=m.distanceTo(h),b=f.distanceTo(m);
  if(!(a>.10&&b>.10&&a<2.4&&b<2.4))return 0;
@@ -149,13 +149,15 @@ function solveLeg180(L,T,weight,reachCap){
  axis.multiplyScalar(1/actual);
  const d=Math.max(Math.abs(a-b)+.012,Math.min(a+b-.015,actual));
  const proj=(a*a-b*b+d*d)/(2*d),bend=Math.sqrt(Math.max(0,a*a-proj*proj));
- const knee=V[5].subVectors(m,h);knee.addScaledVector(axis,-knee.dot(axis));
+ const knee=V[5];
+ if(pole)knee.copy(pole);else knee.subVectors(m,h);
+ knee.addScaledVector(axis,-knee.dot(axis));
  if(knee.lengthSq()<.00004)return 0;
  knee.normalize().multiplyScalar(bend).addScaledVector(axis,proj).add(h);
  target.copy(axis).multiplyScalar(d).add(h);
  // Reject near-inverted pins (outlying skeletons and equipment remain original).
  const old=V[6].subVectors(m,h).normalize(),next=V[7].subVectors(knee,h).normalize();
- if(old.dot(next)<.86)return 0;
+ if(old.dot(next)<(pole?.62:.86))return 0;
  readQuat180(L.f,Q[0],direct);readQuat180(L.u,Q[1],direct);readQuat180(L.u.parent,Q[2],direct).invert();
  Q[3].setFromUnitVectors(old,next);L.u.quaternion.copy(Q[2]).multiply(Q[3]).multiply(Q[1]);
  // The direct skeleton uses the already propagated GLB pose and only updates this chain.

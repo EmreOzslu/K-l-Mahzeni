@@ -497,3 +497,4 @@
 | `x/337_kivilcim_durusu.js` | 337 · Kıvılcım Oku. El savuruşu yerine gövdeden yükselen kısa yük, | 3 |
 | `x/338_kare_tampon.js` | 338 · Same logical size, exact DPR/drawing buffer and viewport => raw | 2 |
 | `x/341_avci_geris.js` | 341 · Hızlı Ok: yay alçaktan kalkar, gövde karşı açılır ve çekiş | 2 |
+| `x/342_avci_basisi.js` | Hızlı Ok: sabit atışta açık, çapraz iki basış ve alçalan kalça. | 3 |
