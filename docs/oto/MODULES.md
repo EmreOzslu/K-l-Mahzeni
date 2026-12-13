@@ -558,4 +558,7 @@
 | `x/438_hareket_canlisi.js` | 438 · Hareket canlılığı (Emre, 13 Ara, animasyon önerileri 6, 8 ve 10). | 4 |
 | `x/439_akici_dovus.js` | 439 · Akıcı dövüş: düşmandan düşmana kısa atılma (Emre, 13 Ara: "Spider-Man ve Batman'deki gibi çoklu düşmanda | 7 |
 | `x/441_ozgun_beceri.js` | 441 · Beceri hareketleri, özgün: Kül Şövalyesi ve Fırtına Cadısı için elle yazılmış üst gövde eğrileri. | 4 |
+| `x/446_sovalye_donus.js` | 446 · Şövalye: Yarma'nın son temasından beklemeye geçerken tabanları | 2 |
+| `x/451_sovalye_ocak.js` | 451 · Kül Şövalyesi / Beş Ocak. Independent of hero level, rolls, saves and | 14 |
+| `x/452_cadi_gok_isligi.js` | 452 · Fırtına Cadısı / gök işliği. Yalnız yeni, adsız 0–3 çekilişleri. | 18 |
 | `x/453_ostrel_kronigi.js` | 453 — Ostrel wiki canon. No hidden truths or story spoilers in the opening chapter. | 4 |

@@ -55981,6 +55981,757 @@ const OZGUN441={
  return out;
 };}
 
+/* 446 · Şövalye: Yarma'nın son temasından beklemeye geçerken tabanları
+   bir karede açma. Son pozun iki basışını yalnız kısa görsel çıkışta bırak. */
+const DONUS446=(()=>{
+ const toe=new THREE.Vector3(),goal=new THREE.Vector3(),inv=new THREE.Matrix4(),q=new THREE.Quaternion();
+ function draw(r,K,p){
+  let m=K.donus446;
+  if(m)m.active=false;
+  if(p!==P||p.cls!=='sovalye'||p.rig!==r||r.kg170!==K||!K.s?.visible||
+     p.combo!==2||p.actSk!==SKILLS.s_yarma||p.actContactStamp07!==p.actStamp||
+     Z?.kind!=='dungeon'||!gate180(p,r)||SET.nf12||KOR182.reduce.matches||
+     p.hurt>0||p.moving>.05||r.gm||r.whiff324?.on||CHG10.on||!CLS17.on||VK72.cur||VK72.preview||
+     r.wm10!=='sword'||p.eq?.weapon?.base!=='Kül Kılıcı'||!r.weapon?.visible||
+     r.weapon.parent!==r.handR||r.weaponL10?.visible||r.book2?.visible||K.sole?.length!==2){
+   if(m)m.ready=false;
+   return;
+  }
+  const legs=K.yarma396?.legs;
+  if(p.act){
+   if(m)m.ready=false;
+   const hit=currentCast271;
+   if(!(p.actDur-p.actT>=0&&p.actDur-p.actT<.085)||!legs||!DUEL279.owns()||
+      r.m215?.stamp!==p.actStamp||r.m215.view?.act!=='c17_267_sword_2'||
+      !hit?.confirmed||!hit.fin||hit.stamp!==p.actStamp||hit.z!==Z||hit.r!==r||
+      hit.cast?.sk!==p.actSk||hit.w!==r.weapon||hit.cast.combo!==2)return;
+   if(!m)m=K.donus446={from:[new THREE.Vector3(),new THREE.Vector3()]};
+   for(let i=0;i<2;i++)m.from[i].copy(K.sole[i].fl).applyMatrix4(legs[i].f.matrixWorld);
+   m.zone=Z;m.stamp=p.actStamp;m.t=T;m.x=p.x;m.z=p.z;m.yaw=r.yaw.rotation.y;m.w=r.weapon;m.ready=true;
+   return;
+  }
+  if(!m?.ready)return;
+  const elapsed=T-m.t;
+  if(!legs||!(elapsed>=0&&elapsed<.166)||p.actT<p.actDur||m.zone!==Z||m.stamp!==p.actStamp||
+     m.w!==r.weapon||Math.abs(p.x-m.x)+Math.abs(p.z-m.z)>.004||
+     Math.abs(angDiff(r.yaw.rotation.y,m.yaw))>.035){m.ready=false;return;}
+  const w=.70*(1-ease180(elapsed/.166));
+  for(let i=0;i<2;i++){
+   const L=legs[i],v=m.from[i];
+   toe.copy(K.sole[i].fl).applyMatrix4(L.f.matrixWorld);
+   // Dizi ikinci kez çözme. Her bacağın mevcut şeklini koruyup kalça
+   // yuvasının yerel uzayında yalnız taban yönünü birkaç derece yumuşat.
+   goal.copy(toe).lerp(v,w);goal.y=toe.y;
+   inv.copy(L.u.parent.matrixWorld).invert();
+   toe.applyMatrix4(inv).sub(L.u.position).normalize();
+   goal.applyMatrix4(inv).sub(L.u.position).normalize();
+   if(toe.dot(goal)<.996)continue;
+   q.setFromUnitVectors(toe,goal);
+   L.u.quaternion.premultiply(q).normalize();
+   L.u.updateWorldMatrix(false,true);
+  }
+  m.active=true;
+ }
+ return {draw};
+})();
+{const before446=applyStance180;applyStance180=function(r,K,p=P){
+ const out=before446.apply(this,arguments);
+ if(r&&K&&p?.cls==='sovalye'&&(K.donus446?.ready||p.actSk===SKILLS.s_yarma&&p.combo===2))
+  DONUS446.draw(r,K,p);
+ return out;
+};}
+
+/* 451 · Kül Şövalyesi / Beş Ocak. Independent of hero level, rolls, saves and
+   the base silhouette. The fitting ledger is shared verbatim with the viewer.
+   [breastplate, weapon, helm]; each row specifies the THREE actual cuts for a set.
+   The redrawn part is only the detachable finish (424), not the original model. */
+const OCAK451=(()=>{
+ const slots=['armor','weapon','helm'];
+ // Cut plans: shoulder cross-section, forged crossguard and head crest.
+ // Each digit is intentional. A cut participates in geometry, not just a seed.
+ const houses=[
+  ['Hisar','Siper','kule dişleri',0x485767,0xcfc4ac,0xf7a449,[
+   ['Gözcü Kayışı','Mazgal Ağzı','Demir Kep','100'],
+   ['Nöbet Koşumu','Kapı Dili','Sınır Siperi','211'],
+   ['Derebeyi Halkaları','Asma Köprü','Çentikli Tolga','322'],
+   ['Mazgallı Göğüslük','Payanda','Sürgü Başlığı','433'],
+   ['Geçit Zırhı','Kuşatma Yemini','Kör Burç','544'],
+   ['Çifte Sur','Taş Yargıç','Şevli Siper','655'],
+   ['Batı Kalesi','Muhasara','Yedi Mazgal','766'],
+   ['Sancak Duvarı','Şehrin Kilidi','Saat Kulesi','877'],
+   ['Taht Muhafızı','Son Kapı','İkiz Kule','988'],
+   ['Yıkılmaz Hisar','Çağların Hükmü','Kale Hükümdarı','A99']]],
+  ['Yaban','Av','dallanan boynuzlar',0x65483a,0xe4c081,0xb6de74,[
+   ['Çalı Örgüsü','Kara Kıymık','Deri Çember','010'],
+   ['Yaban Postu','Kanca Dal','Filiz Başlık','121'],
+   ['Geyik Kemeri','Karaçalı','Eğri Boynuz','232'],
+   ['Yaban Dikeni','Meşe Dişi','Kök Maskesi','343'],
+   ['Av Mevsimi','Kurt Ağzı','Avcı Alnı','454'],
+   ['Kırık Dal Plakası','Dağ Pençesi','Gürgen Boynuzu','565'],
+   ['Yaşlı Kök','Koruluk Yemini','Sürü Önderi','676'],
+   ['Boynuzlu Muhafız','Yürek Deleni','Ayaz Geyiği','787'],
+   ['Kutsal Orman','Yeşil Kıyamet','Taşlaşmış Dallar','898'],
+   ['Orman Devri','Yabanın Hafızası','İlk Geyik','9A9']]],
+  ['Gelgit','Akıntı','oyuk dalga kıvrımları',0x315a64,0xa2d4cd,0x49e2d2,[
+   ['Kıyı Tokası','Çakıl','Tuz Başlığı','001'],
+   ['Dalgakıran Yelek','Sığlık','Deniz Kabuğu','112'],
+   ['Fırtına Pulu','Köpük Dişi','Körfez Siperi','223'],
+   ['İstiridye Göğüslüğü','Geri Çekiliş','İnci Alınlık','334'],
+   ['Sedef Pulları','Tuz Yarası','Kıvrık Mercan','445'],
+   ['Demir Koy','Girdap','Islak Taş','556'],
+   ['Boğaz Muhafızı','Gemi Mezarı','Deniz Feneri','667'],
+   ['Kırgın Okyanus','Derinliğin Çağrısı','Ay Mercanı','778'],
+   ['Gökkıyı Plakası','Fırtına Biçen','Dalgaların Hafızı','889'],
+   ['Denizi Taşıyan','Dipsiz Ufuk','Uçurum İncisi','99A']]],
+  ['Kuzgun','Gölge','katlı uçuş tüyleri',0x343649,0xc3b8db,0xc587fb,[
+   ['Karga Derisi','Kırık Gaga','Kara Tüy','011'],
+   ['Yolcu Kanadı','Gece Kertesi','İsli Peçe','122'],
+   ['Saklı Tüyler','Tüneme','Alaca Siper','233'],
+   ['Sis Örtüsü','Kuzgun Çentiği','Sürü Gözü','344'],
+   ['Gölge Kanat','Çan Kesen','Kederli Maske','455'],
+   ['Kara Haber','Uykusuzluk','Mor İbik','566'],
+   ['Uzun Gece','Gölge Geçidi','Haberci Tacı','677'],
+   ['Cenaze Alayı','Sessiz Yemin','Karanlık Elçi','788'],
+   ['Kayıp Ordunun Tüyleri','Matem Çağrısı','Günbatımı Tacı','899'],
+   ['Yas Kanatları','Gecenin Son Sözü','Kuzgunların Efendisi','9AA']]],
+  ['Şafak','Kor','ışınlı güneş çemberi',0x8f4727,0xf6cc72,0xff642a,[
+   ['Bakır Pul','İlk Işık','Gün Alnı','101'],
+   ['Şafak Sargısı','Çıra','Kıvılcım Siperi','212'],
+   ['Güneş Tokası','Kızıl Ufuk','Kor Halesi','323'],
+   ['Gün Dönümü','Güneş Çentiği','İkindi Maskesi','434'],
+   ['Kıpkızıl Göğüslük','Kör Eden','Beş Işın','545'],
+   ['Çöl Güneşi','Öğle Yemini','Altın Çember','656'],
+   ['Tutulma Zırhı','Güneşin Gölgesi','Yanık Taç','767'],
+   ['Gökteki Mühür','Ateşten Yargı','Çifte Hale','878'],
+   ['Kadim Gündüz','İlk Sabah','Kül Güneşi','989'],
+   ['Güneşin Kalbi','Bitmeyen Şafak','Tan Vaktinin Tacı','A9A']]]
+ ];
+ const alloys=['Kara demir','Çelik','Damarlı çelik','Gümüş kakma','Yaldızlı çelik','Yıldız alaşımı','Ak altın'];
+ const gems=[0xb5b4ab,0x8aaeff,0xffdf68,0xff883d,0xe2b579,0x4cf4d3,0xfff4de];
+ const designs=[];
+ for(const [f,h] of houses.entries())for(const [j,row] of h[6].entries())for(const [a,slot] of slots.entries()){
+  const level=(j+1)*10,id='sovalye-'+slot+'-'+level+'-'+f;
+  designs.push(Object.freeze({id,cls:'sovalye',slot,name:row[a],level,step:j+1,f,house:h[0],
+   mark:h[1],form:h[2],steel:h[3],edge:h[4],core:h[5],cut:parseInt(row[3][a],16)}));
+ }
+ Object.freeze(designs);
+ function at(slot,step,f){
+  const a=slots.indexOf(slot);
+  if(a<0||!Number.isInteger(step)||step<1||step>10||!Number.isInteger(f)||f<0||f>4)return null;
+  return designs[30*f+3*(step-1)+a];
+ }
+ // Same item → same smith without writing any tag into old or new save slots.
+ function choose(it,cls){
+  if(cls!=='sovalye'||!it||it.kind!=='gear'||it.unid||it.il<10||!Number.isFinite(it.il)||
+    !Number.isSafeInteger(it.id)||it.id<=0||!Number.isInteger(it.rar)||it.rar<0||it.rar>6||
+    (it.cls&&it.cls!==cls)||(it.km222?.cls&&it.km222.cls!==cls)||it.set||it.setId||it.uid||it.fate||it.bound||
+    (it.slot==='weapon'&&it.cls!==cls))return null;
+  let n=Math.imul(it.id^0x317472df,0x7feb352d);
+  n=Math.imul(n^(n>>>15),0x846ca68b);
+  return at(it.slot,Math.min(10,Math.floor(it.il/10)),((n^(n>>>16))>>>0)%5);
+ }
+ // Folded plates in the existing bind pose, not world-bound attachments.
+ // A single indexed mesh and a single material per slot. No live tessellation.
+ function build(d,rar,ref,row){
+  const T=THREE,wp=d.slot==='weapon',helm=d.slot==='helm',r=d.step,u=r/10,
+   sharp=d.cut/10,f=d.f,count=1+Math.floor((r-1)/3),lux=rar/6;
+  const [,shoulder,head,face]=row,bones=ref?.skeleton?.bones;
+  const bone=n=>bones?.findIndex(b=>b.name===n)??-1;
+  const root=wp?0:bone(helm?'head':'spine_03');
+  if(root<0)return null;
+  const pos=[],idx=[],rgb=[],joints=[],weights=[],co=new T.Color();
+  let arm=0,mix=0;
+  function bind(i,w){arm=i<0?0:i;mix=i<0?0:w;}
+  function vertex(x,y,z,c,gain){
+   if(wp)pos.push(x,-z,y);else pos.push(x,y,z);
+   co.setHex(c).convertSRGBToLinear();rgb.push(co.r*gain,co.g*gain,co.b*gain);
+   if(!wp){joints.push(root,arm,0,0);weights.push(1-mix,mix,0,0);}
+  }
+  const dark=0x241e21,sheet=d.steel,gem=gems[rar],rim=d.edge,
+   sheen=.65+.36*u+.18*lux;
+  // Convex or star-convex die, bevel to an offset ridge. Consistent winding
+  // under reflection, with a dark underside for the overhead camera.
+  function die(points,z,b,c,edge=rim){
+   const base=pos.length/3,n=points.length/2;
+   let cx=0,cy=0,area=0;
+   for(let i=0;i<n;i++){
+    const x=points[2*i],y=points[2*i+1],j=(i+1)%n;
+    cx+=x/n;cy+=y/n;area+=x*points[2*j+1]-y*points[2*j];
+   }
+   for(let i=0;i<n;i++){
+    const x=points[2*i],y=points[2*i+1];
+    vertex(x,y,z-b,dark,.72);
+    vertex(x,y,z,edge,sheen);
+    vertex(x*.82+cx*.18,y*.82+cy*.18,z+b*.54,c,.78*sheen);
+   }
+   const cap=pos.length/3;vertex(cx,cy,z+b,c,1.53*sheen);vertex(cx,cy,z-b,dark,1);
+   for(let i=0;i<n;i++){
+    let a=base+3*i,h=base+3*((i+1)%n);
+    if(area<0){const v=a;a=h;h=v;}
+    idx.push(a,h,a+1,h,h+1,a+1,a+1,h+1,a+2,h+1,h+2,a+2,a+2,h+2,cap,a,cap+1,h);
+   }
+  }
+  function petal(x,y,ex,ey,w,z,b,c,edge=rim,tip=.34){
+   const dx=ex-x,dy=ey-y,len=Math.hypot(dx,dy);
+   if(len<.0001)return;
+   const sx=-dy*w/len,sy=dx*w/len,mx=x+dx*tip,my=y+dy*tip;
+   die([x,y,mx+sx,my+sy,ex,ey,mx-sx,my-sy],z,b,c,edge);
+  }
+  function stud(x,y,z,w,c){
+   die([x-w,y,x,y+w*1.22,x+w,y,x,y-w*1.22],z,w*.54,c,rim);
+  }
+  // Five different construction families, not a tint pass. Suspended
+  // ornaments never extend the base weapon's authored forward tip.
+  function wing(sign,x,y,z,w,h,thick){
+   const X=s=>sign*(x+s*w),Y=t=>y+h*t;
+   function blade(a,b,c,t,width,d,col,edge){
+    petal(X(a),Y(b),X(c),Y(t),width*Math.min(w,h),z+thick*d,thick*.78,col,edge);
+   }
+   function panel(p,d,col,edge){
+    const v=[];for(let i=0;i<p.length;i+=2)v.push(X(p[i]),Y(p[i+1]));
+    die(v,z+thick*d,thick,col,edge);
+   }
+   const trim=rar>=3?gem:rim;
+   if(f===0){ // A flaring gate lintel with cut merlons.
+    panel([-.07,.12,.72,.06,1,.3,.94,.62,.21,.57],0,sheet);
+    for(let k=0;k<count;k++){
+     const t=(k+.5)/count,a=.14+t*.78,half=.28/count;
+     panel([a-half,.5,a+half,.52,a+half,.83+.15*sharp-.12*t,a-half,.83+.15*sharp-.12*t],.19,sheet,trim);
+    }
+    blade(.04,.24,.98,.44,.066,1.04,rim,sheet);
+   }else if(f===1){ // Main antler, tine fan and returned hook.
+    blade(-.08,.1,.89,.57,.192,0,sheet);
+    blade(.74,.42,.98,.96,.106,.2,rim,sheet);
+    for(let k=0;k<count;k++){
+     const t=(k+.5)/count;
+     blade(.04+t*.59,.17+t*.24,.15+t*.5,.93-.28*t+.07*sharp,.113/(1+.3*k),.26+k*.08,sheet,trim);
+    }
+   }else if(f===2){ // Wave crest, open at the upper right.
+    panel([0,.13,.62,.03,.94,.23,1,.53,.71,.44,.32,.45],0,sheet);
+    blade(.82,.28,.75,.82,.174,.13,sheet,trim);
+    blade(.78,.71,.38,.98,.114,.25,rim,sheet);
+    if(r>=4)blade(.48,.88,.27,.56,.077,.35,d.core,sheet);
+    for(let k=0;k<count;k++)blade(.04+k*.12,.21,.23+k*.15,.5+.07*k,.053,1.1,rim,sheet);
+   }else if(f===3){ // Fanned, backwards-swept overlapping flight feathers.
+    for(let k=count+1;k>=0;k--){
+     const t=k/(count+1);
+     blade(.03+t*.06,.18+t*.07,1-.53*t,.22+t*(.64+.14*sharp),.142,.77-.25*k,k===0?rim:sheet,k===count+1?trim:rim);
+    }
+    blade(.01,.12,.84,.36,.037,1.59,trim,dark);
+   }else{ // Rays sit on a curved hub, with gaps reading at game scale.
+    panel([-.04,.06,.39,.01,.6,.29,.48,.54,.13,.55],0,sheet);
+    for(let k=0;k<=count+1;k++){
+     const t=k/(count+1)*1.46,v=.72+(k%2?.04:.118)+.045*sharp;
+     blade(.13,.17,.12+Math.cos(t)*v,.14+Math.sin(t)*v,.095,.1+k*.04,k%2?rim:sheet,trim);
+    }
+    stud(X(.25),Y(.28),z+thick*1.23,.138*Math.min(w,h),d.core);
+   }
+   if(r>=5&&f!==4)stud(X(.23),Y(.28),z+thick*1.58,.119*Math.min(w,h),d.core);
+   if(r>=8)blade(.08,.08,.66,.025,.048,.2,trim,dark);
+  }
+  for(const s of [-1,1]){
+   if(wp){
+    wing(s,.021,.018,0,.081+.111*u+.013*sharp,.108+.052*u,.018);
+    if(r>=6)petal(s*.025,.09,s*(.104+.041*u),.012,.012,.008,.011,rim,sheet);
+   }else if(helm){
+    wing(s,.076,head+.057,face+.024,.06+.081*u,.085+.121*u,.023);
+    petal(s*.106,head+.092,s*(.092+.021*u),head-.048,.016+.012*u,face+.09,.02,sheet,rim);
+    if(r>=4)petal(0,head+.087,s*.131,head+.026,.013,face+.135,.011,rim,sheet);
+   }else{
+    bind(bone(s>0?'upperarm_l':'upperarm_r'),.35);
+    const x=.145,y=shoulder-.063;
+    die([s*x,y,s*(.19+.092*u),y-.051,s*(.313+.039*u),y-.018,s*(.293+.045*u),y+.067,s*.182,y+.088],.062,.075,sheet);
+    wing(s,x,y+.014,.089,.155+.117*u,.099+.111*u,.034);
+    for(let i=0;i<count;i++){
+     const m=.222+.013*i;
+     petal(s*m,y-.113-.018*i,s*(m+.071+.025*u),y+.038-.017*i,.045,.068-.039*i,.039,i%2?rim:sheet,sheet);
+    }
+    bind(0,0);
+    petal(s*.01,shoulder-.161,s*.201,shoulder-.027,.025+.008*u,.178,.018,sheet,rim);
+    if(r>=4)petal(s*.01,shoulder-.192,s*.152,shoulder-.092,.014,.189,.012,rim,sheet);
+   }
+  }
+  const cy=wp?.081:helm?head+.103:shoulder-.115,
+   z=wp?.02:helm?face+.14:.217,sw=(wp?.021:helm?.028:.037)+u*.011;
+  const top=wp?.158:helm?head+.144+.105*u:shoulder-.043;
+  petal(0,cy-sw*1.66,0,top,sw*1.25,z,sw*.58,sheet,rim);
+  stud(0,cy,z+sw*.56,sw*.65,rar?gem:d.core);
+  if(r>=7&&rar>=2)for(const s of [-1,1])stud(s*sw*.93,cy,z+sw*.38,sw*.237,d.core);
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+  if(!wp){
+   g.setAttribute('skinIndex',new T.Uint16BufferAttribute(joints,4));
+   g.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
+  }
+  g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();g.name=d.id;
+  return g;
+ }
+ return Object.freeze({designs,slots:Object.freeze(slots),alloys:Object.freeze(alloys),at,choose,build});
+})();
+// The workshop reads only the ledger above. No preview-only hooks in the game.
+if(typeof FINISH424!=='undefined'){
+ const forge=OCAK451,oldTip=tip424;
+ tip424=function(it){
+  const before=oldTip.apply(this,arguments),d=forge.choose(it,P?.cls);
+  if(!d)return before;
+  const shade='#'+d.core.toString(16).padStart(6,'0');
+  return before+'<div data-ocak451="'+d.id+'" style="font-size:11px;line-height:1.28;overflow-wrap:anywhere;padding:.1em 0 .2em;color:#e7dac8">'+
+   '<span style="color:'+shade+'">'+d.house+' · '+d.step+'/10</span> &nbsp;'+d.name+'</div>';
+ };
+ const worn=new WeakMap();
+ // Reuse 424's draw call, preserve the bind matrix, never mutate shared
+ // geometries or materials. At most one custom geometry per occupied slot.
+ function clear(mesh,s){
+  if(!s)return;
+  if(mesh.geometry===s.geom)mesh.geometry=s.base;
+  if(mesh.material===s.mat)mesh.material=s.stock;
+  s.geom.dispose();s.mat.dispose();worn.delete(mesh);
+ }
+ function fit(K,slot,it,canGlow){
+  const mesh=K.finish424?.[slot];if(!mesh)return;
+  let s=worn.get(mesh);
+  const d=forge.choose(it,'sovalye');
+  if(!d){clear(mesh,s);return;}
+  if(!s||s.d!==d||s.rar!==it.rar||mesh.geometry!==s.geom||mesh.material!==s.mat){
+   const geom=forge.build(d,it.rar,mesh,GEAR223.rows.sovalye);
+   clear(mesh,s);if(!geom)return;
+   const mat=mesh.material.clone();
+   mat.shininess=12+d.step*2.5+it.rar*3;
+   mat.emissive.setHex(d.core).convertSRGBToLinear();
+   mat.emissiveIntensity=0;
+   s={base:mesh.geometry,stock:mesh.material,geom,mat,d,rar:it.rar,hit:-Infinity};
+   mesh.geometry=geom;mesh.material=mat;worn.set(mesh,s);
+  }
+  // Brief light through the raised relief. No new point lights or particles.
+  const dt=T-s.hit;
+  if(canGlow&&dt>=0&&dt<.24){
+   const t=dt/.24;
+   const k=d.f===0?(1-t)**3:d.f===1?Math.sin(Math.PI*t)*(1-t):
+    d.f===2?(.4+.6*Math.sin(Math.PI*t))*(1-t):d.f===3?(1-t)*(1-t):Math.cos(t*1.57);
+   s.mat.emissiveIntensity=k*(.057+.013*d.step+.011*it.rar);
+  }else if(s.mat.emissiveIntensity)s.mat.emissiveIntensity=0;
+ }
+ function allowed(){
+  return !!P&&!P.dead&&Z?.kind==='dungeon'&&!NET.cosm&&!NET.tg&&!LOW&&FGOV.lv<2&&
+   !SET.nf12&&FX13.on&&+SET.impact>0&&!KOR182.reduce.matches;
+ }
+ const prior=eq170;
+ eq170=function(r,K){
+  const out=prior.apply(this,arguments);
+  if(r.kgc!=='sovalye'||!K.finish424)return out;
+  const E=P?.rig===r&&P.cls==='sovalye'&&MODE==='play'?P.eq:null,glow=E&&allowed();
+  fit(K,'armor',E?.armor,glow);fit(K,'helm',E?.helm,glow);fit(K,'weapon',E?.weapon,glow);
+  return out;
+ };
+ let previous=-Infinity,zone;
+ ON.add('hit',(enemy,skill,damage,crit,o)=>{
+  if(!o?.local272||!(damage>0)||skill?.cosm||enemy?.pvp!=null||P?.cls!=='sovalye'||
+   MODE!=='play'||!allowed()||(zone===Z&&T>=previous&&T-previous<.28))return;
+  const m=P.rig?.kg170?.finish424;if(!m)return;
+  previous=T;zone=Z;
+  for(const slot of forge.slots){
+   const s=worn.get(m[slot]);
+   if(s&&m[slot].visible&&s.d===forge.choose(P.eq[slot],P.cls))s.hit=T;
+  }
+ });
+}
+
+/* 452 · Fırtına Cadısı / gök işliği. Yalnız yeni, adsız 0–3 çekilişleri.
+   Yuva başına 5 ayrı kalıp × 10 kesim. 424'ün mevcut opak çizimini kullanır;
+   tanımlama, eski taban, eşya gücü, temas ve kılıf modeli aynen korunur. */
+const CADI452=(()=>{
+ const slots=['armor','weapon','helm'],schools=[
+  // simge, malzeme, odak türü, astar/gövde/kenar/patina/taş; zırh|odak|başlık
+  ['ulve','Sedef ve kalay','Nacre and pewter','orb',[0x172f36,0x3f6a6d,0xaccbc1,0xece3c0,0x68eee0],[
+   'Ulve Balıkçı Önlüğü|Köpük Çanı|Kıyı Bağı',
+   'Çiy Katları|Sedef Tohumu|Midye Toka',
+   'Mercan Dikişi|Saklı Gelgit|Dalgakıran Başlığı',
+   'Islak Çan Örtüsü|Kalay Çanağı|Fenercinin Tülü',
+   'Haliç Zırhı|Körfezin Hafızası|Yedi İnci Alınlığı',
+   'Boğuk Çanların Örgüsü|Akıntı Gözesi|Mercan Tarak',
+   'Deniz Fenerinin Derisi|Kurşun İnci|Kör Kaptanın Mührü',
+   'İnci Sağanağı|Batığın Kalbi|Dalgaların Kulağı',
+   'Boğulan Sarayın Hırkası|Son Şamandıra|Sular Altındaki Taç',
+   'Ufku Yutan Gelgit|Ulve’nin İç Denizi|Derinlik Hükmü']],
+  ['keld','Kırağı camı ve nikel','Rime glass and nickel','wand',[0x20283b,0x506686,0x92bcd9,0xe6fafa,0x88d9ff],[
+   'Keld Yünlüğü|Ayaz Kıymığı|Kırç Bandı',
+   'Donuk Dikiş|Göl İğnesi|Kuzey Tokası',
+   'Çığcı Postu|Saçak Buzu|Sırça Kaşlık',
+   'Kırık Buzul|Mavi Neşter|Çentikli Kristal',
+   'Buz Yatağı Zırhı|Kışın Oyuğu|Kar Feneri',
+   'Cam Kırığı Kaftanı|Keskin Yankı|Şeffaf Kavis',
+   'Kırağı Omuzluğu|Donan Nefes|Dik Buzun Çatısı',
+   'Kışın Omurgası|Geceyi Delen Sırça|Yıldız Buzu Tacı',
+   'Durgun Çığın Cübbesi|Zaman Kıskacı|Hareketsiz Hale',
+   'Keld’in Son Kışı|Kutup Yarığı|Bin Yılın Ayazı']],
+  ['ymra','Kararmış bakır ve mine','Blackened copper and enamel','staff',[0x281a20,0x71402e,0xc57b45,0xffd6a1,0xff742e],[
+   'Ymra Keçesi|Köz Çubuğu|Bakır Saç Örgüsü',
+   'Kırık Pota Önlüğü|Yanık Damar|Sönük Fitil',
+   'Kav İşlemeli Gömlek|Kül İbriği|Çıra Sepeti',
+   'Kızıl Sır Dökümü|Kor Feneri|Ateşçi Alınlığı',
+   'Yanan Mine|Fırın Gözü|Kıvılcım Tepeliği',
+   'Cüruf Omuzluğu|Ocağın Dili|Kül Şamdanı',
+   'Bakır Kanatlar|Köz Kafesi|Ateş Kemeri',
+   'Yanardağ Yüreği|Uyanık Pota|Alevin Üç Pençesi',
+   'Kızıl Sürgün Zırhı|Güneşin Külü|Kuşatılmış Şafak',
+   'Közlere Hükmeden|Ymra’nın Son Alevi|Erimiş Ufuk']],
+  ['velk','İsli gümüş ve çuha','Smoked silver and broadcloth','staff',[0x282338,0x5e516f,0xb09bb3,0xe4d6b8,0xb996fc],[
+   'Velk Kısa Pelerini|Yel Kargısı|Tüy Bandı',
+   'Yolgeçen Hırkası|Mor Budak|Serçe İğnesi',
+   'Göçmen Tüyü|Rüzgâr Mekiği|Gece Ezgisi',
+   'Çapraz Kanat|Hortum Kamışı|Bakıcı Tülü',
+   'Şahin Astarı|Yitik Yuva|Doğu Tüyleri',
+   'Duman Kanatları|Vadi Islığı|Hava Akımı Tacı',
+   'Sessiz Taçkuşu|Akbabanın Gölgeliği|Süzülen Kavis',
+   'Rüzgârın Sırtı|Alaca Geçit|Kuşların Sözü',
+   'Bin Tüyün Yası|Boşluğun Isırığı|Gökteki İz',
+   'Fırtına Göçü|Velk’in Kopuk Kanadı|Dört Yelin Tacı']],
+  ['orvek','Pirinç ve lacivert taş','Brass and lapis','wand',[0x17253e,0x34466c,0xbc9857,0xf7e1a0,0x87b2ff],[
+   'Orvek Yağmurluğu|Çatal Tel|Pirinç Çengel',
+   'Çivili Kadife|Pusula Dili|Kırık İbre',
+   'Gürültü Kuşağı|Şimşek Anahtarı|Kutup Mıhı',
+   'Eğri Terazi|Lacivert Çatal|Alacakaranlık Yayı',
+   'Yüklü Omuzluk|Çarpan İbre|Yön Tutmayan Taç',
+   'Gök Atlası|Yıldırım Kancası|Kıvılcım Kapısı',
+   'Uğultu Zırhı|Kapanmayan Devre|Kopmuş Yörünge',
+   'Çifte Kutup|Gecenin Pergeli|Göğün İki Ucu',
+   'Fırtına Eşiği|Yukarı Düşen Yıldız|Kırılan Meridyen',
+   'Orvek’in Gök Kafesi|Sessiz Yıldırım|Göğü Bölen Taç']]
+ ];
+ const registry=[],byId=new Map(),types={wand:[1,4],staff:[2,3],orb:[0]};
+ for(let f=0;f<schools.length;f++){
+  const [family,tr,en,m,colors,rows]=schools[f];
+  for(let j=0;j<10;j++)rows[j].split('|').forEach((name,i)=>{
+   const slot=slots[i],il=10*(j+1),id='cadi-'+family+'-'+slot+'-'+il;
+   const q=Object.freeze({id,cls:'cadi',slot,il,name,family,f,m:i===1?m:null,material:tr});
+   registry.push(q);byId.set(id,q);
+  });
+ }
+ Object.freeze(registry);
+ // İlave RNG çağrısı yok. 222, özel havuzlar ve standart kalıpların bir bölümü bütünüyle eski kalır.
+ function eligible(it){
+  return it?.kind==='gear'&&Number.isFinite(it.il)&&it.il>=10&&Number.isInteger(it.rar)&&it.rar>=0&&it.rar<=3&&
+   !it.km222&&!it.uid&&!it.set&&!it.setId&&!it.fate&&!it.bound&&!it.chase&&!it.myth&&!it.shop47&&
+   !it.quest&&(!it.cls||it.cls==='cadi')&&
+   (it.slot==='armor'||it.slot==='helm'||(it.slot==='weapon'&&it.cls==='cadi'&&Object.prototype.hasOwnProperty.call(types,it.m)));
+ }
+ function read(it){
+  if(!it?.cadi452||it.unid||!eligible(it))return;
+  const q=byId.get(it.cadi452);
+  return q&&q.slot===it.slot&&it.il>=q.il&&(!q.m||q.m===it.m)?q:undefined;
+ }
+ const gear=makeGear,chase=makeChase,mythic=makeMythic;
+ let named=0;
+ makeChase=function(){named++;try{return chase.apply(this,arguments);}finally{named--;}};
+ makeMythic=function(){named++;try{return mythic.apply(this,arguments);}finally{named--;}};
+ makeGear=function(){
+  const it=gear.apply(this,arguments);
+  if(named||P?.cls!=='cadi'||!eligible(it)||it.lock||it.cadi452||!Number.isSafeInteger(it.id))return it;
+  let h=Math.imul(it.id^0x58a912d,0x9e3779b1);
+  h=Math.imul(h^(h>>>16),0x7feb352d);h=(h^(h>>>15))>>>0;
+  if((h&3)===0)return it;
+  const j=Math.min(9,Math.floor(it.il/10)-1),i=slots.indexOf(it.slot);
+  const family=i===1?types[it.m][(h>>>8)%types[it.m].length]:(h>>>8)%5;
+  it.cadi452=registry[30*family+3*j+i].id;
+  return it;
+ };
+ // The rolled and crafted names remain on the item. The design has its own readable catalogue line.
+ const oldTip=tip424,icon=iconSVG;
+ tip424=function(it){
+  const html=oldTip.apply(this,arguments),q=read(it);
+  if(!q)return html;
+  const s=schools[q.f];
+  return html+'<div class="bs"><b>'+esc(q.name)+'</b> · '+T16(s[1],s[2])+'</div>';
+ };
+ const signs=['M-5 -1Q0 -8 5 -1Q2 -2 0 5Q-2 -2 -5 -1Z','M0 -6L3 0L0 5L-3 0Z',
+  'M0 5L-4 1L-2 -5L0 -1L3 -4L4 2Z','M-4 4L-1 -3L6 -5L2 -1L5 -1L0 2Z','M3 -6L-1 0H3L-4 6L-1 2H-4Z'];
+ const outlines={armor:'M1 6L8 3L12 6L16 3L23 6L21 12L18 10L17 20L12 22L7 20L6 10L3 12Z',
+  helm:'M3 18L4 8L8 5L12 3L16 5L20 8L21 18L17 21L16 14L12 17L8 14L7 21Z',
+  wand:'M9 17L5 13L9 13L17 3L21 7L11 15L11 19L4 22Z',
+  staff:'M3 22L14 8L11 4L16 6L20 2L22 7L17 10L5 22Z',
+  orb:'M4 12A8 8 0 1 1 20 12A8 8 0 1 1 4 12Z'};
+ iconSVG=function(it){
+  const q=read(it);if(!q)return icon.apply(this,arguments);
+  const c=schools[q.f][4],key=q.m||q.slot,focus=q.m&&q.m!=='orb';
+  const d=focus?'16 8':key==='helm'?'12 10':'12 12';
+  const cuts=q.il/10;let marks='';
+  for(let j=0;j<cuts;j++){
+   const x=j<5?3+j*2:21-(j-5)*2;marks+='M'+x+' 2v1.6';
+  }
+  return '<svg viewBox="0 0 24 24"><path d="'+outlines[key]+'" fill="#'+c[1].toString(16)+'" stroke="#'+c[2].toString(16)+'" />'+
+   '<path transform="translate('+d+')" d="'+signs[q.f]+'" fill="#'+c[4].toString(16)+'" stroke="#'+c[0].toString(16)+'" stroke-width=".7"/>'+
+   '<path d="'+marks+'" stroke="currentColor" stroke-width="1.2"/></svg>';
+ };
+ // Local-space geometry. A line is a continuous four-sided raised seam, not a glow sprite.
+ // Normalized byte colors and two-weight binds keep the cache small on phones.
+ const colors=schools.map(s=>s[4].map(c=>new THREE.Color(c).convertSRGBToLinear()));
+ const dims=[ // wing span, lift, pendant length, number of ribs
+  [.56,.56,.32,1],[.64,.58,.45,1],[.62,.74,.49,2],[.75,.68,.56,2],[.76,.82,.65,3],
+  [.84,.79,.78,3],[.82,.92,.76,4],[.92,.88,.89,4],[.96,1,.93,5],[1,1.12,1,5]
+ ];
+ function make(q,rar,ref){
+  const f=q.f,n=q.il/10,[span,rise,train,ribs]=dims[n-1],metal=rar>1?2:1;
+  const weapon=!!q.m,barrel=weapon&&q.m!=='orb',bone=ref.skeleton?.bones;
+  const index=name=>bone?.findIndex(o=>o.name===name)??-1;
+  const base=index(q.slot==='armor'?'spine_03':'head'),spine=index('spine_01');
+  if(!weapon&&base<0)return null;
+  const pos=[],rgb=[],joints=[],weights=[],ix=[],pal=colors[f];
+  const a=barrel?(q.m==='staff'?.83:.56):0,C=Math.cos(a),S=Math.sin(a);
+  let joint=base,amount=0;
+  function at(x,y,z,t,gain){
+   const v=pos.length/3,c=pal[t];
+   if(barrel)pos.push(C*x-S*z,S*x+C*z,y);else pos.push(x,y,z);
+   const v0=gain*255;
+   rgb.push(Math.min(255,Math.round(c.r*v0)),Math.min(255,Math.round(c.g*v0)),Math.min(255,Math.round(c.b*v0)));
+   if(!weapon){
+    joints.push(base,joint<0?base:joint,0,0);weights.push(255-amount,amount,0,0);
+   }
+   return v;
+  }
+  function pin(x,y,z,dx,dy,w,hue,depth=w*.75){
+   const h=Math.hypot(dx,dy),u=-dy*w/h,v=dx*w/h,X=x+dx*.46,Y=y+dy*.46;
+   const b=at(x,y,z,0,1);at(x+dx,y+dy,z,3,1);
+   at(X+u,Y+v,z,hue,.70);at(X-u,Y-v,z,hue,1);at(X,Y,z+depth,hue,1.28);at(X,Y,z-depth,0,.8);
+   for(let i=0;i<2;i++)for(let j=2;j<4;j++)for(let k=4;k<6;k++){
+    if((i+j+k)&1)ix.push(b+i,b+j,b+k);else ix.push(b+i,b+k,b+j);
+   }
+  }
+  function rail(track,z,w,hue){
+   let b;
+   for(let i=0;i<track.length;i++){
+    const [x,y]=track[i],p=track[Math.max(0,i-1)],t=track[Math.min(track.length-1,i+1)];
+    const dx=t[0]-p[0],dy=t[1]-p[1],h=w/Math.hypot(dx,dy),u=-dy*h,v=dx*h;
+    const c=at(x+u,y+v,z,hue,.74);
+    at(x,y,z+w,hue,1.27);at(x-u,y-v,z,hue,1);at(x,y,z-w,0,.76);
+    if(!i)ix.push(c,c+1,c+2,c,c+2,c+3);
+    else for(let j=0;j<4;j++){
+     const k=(j+1)%4;
+     ix.push(b+j,c+j,c+k,b+j,c+k,b+k);
+    }
+    b=c;
+   }
+   ix.push(b,b+2,b+1,b,b+3,b+2);
+  }
+  // Five schools: tide bell, stepped glacier, brazier with a free coal,
+  // swept feather, open lightning conductor. Different negative spaces in each.
+  function mark(x,y,z,w,h,sign){
+   const X=t=>x+w*sign*t,Y=t=>y+h*t,r=Math.min(w,h)*.087;
+   const leaf=(a,b,c,d,size,col)=>pin(X(a),Y(b),z,w*sign*(c-a),h*(d-b),r*size,col);
+   const line=(p,breadth=1,t=2)=>rail(p.map(([u,v])=>[X(u),Y(v)]),z,r*breadth,t);
+   if(f===0){
+    line([[-.9,.13],[-.64,.31],[-.48,.73],[0,1],[.48,.73],[.64,.31],[.9,.13]],1.12,metal);
+    line([[-.9,.13],[-.47,.21],[0,.26],[.47,.21],[.9,.13]],.83,3);
+    leaf(0,.52,0,-.22,1.85,4);
+    if(n>=4)for(const s of [-1,1])leaf(.44*s,.22,.58*s,-.17,1.1,2);
+    if(n>=8)line([[-.77,.42],[-.52,.86],[0,1.16],[.52,.86],[.77,.42]],.53,3);
+   }else if(f===1){
+    leaf(0,-.08,.09,1.2,2.72,4);
+    for(const s of [-1,1]){
+     leaf(0,.10,.69*s,s>0?.84:.64,2,metal);
+     if(n>=3)leaf(.05*s,.19,.98*s,.33,1.35,3);
+     if(n>=6)line([[s*.36,.02],[s*.36,.26],[s*.72,.26],[s*.72,.6]],.72);
+    }
+   }else if(f===2){
+    line([[-.77,.86],[-.88,.48],[-.59,.1],[0,-.09],[.59,.1],[.88,.48],[.77,.86]],1.5,1);
+    leaf(-.21,.19,.28,.94,2.76,4);
+    leaf(.32,.17,.49,.59,1.38,2);
+    line([[-.76,.29],[0,.10],[.76,.29]],.74,3);
+    if(n>=5)for(const s of [-1,1])leaf(.88*s,.47,1.07*s,1.02,1.45,2);
+    if(n>=9)leaf(.16,.83,-.22,1.3,1.48,3);
+   }else if(f===3){
+    line([[-.78,-.12],[-.17,.34],[.34,.61],[1,1.03]],.93,3);
+    for(let k=0;k<ribs+1;k++){
+     const j=k/(ribs+1);
+     leaf(-.73+1.5*j,-.08+.97*j,.38+.78*j,.06+.84*j,1.43,k%2?2:1);
+    }
+    leaf(-.35,.24,-.37,.89,2.33,4);
+    if(n>=6)leaf(-.64,.14,-.93,.71,1.6,metal);
+   }else{
+    for(const s of [-1,1]){
+     line([[0,.05],[s*.62,.05],[s*.93,.45],[s*.59,1.03],[s*.22,.86]],1.18,metal);
+     if(n>=5)leaf(.83*s,.34,1.13*s,.94,1.33,3);
+    }
+    line([[.22,1],[-.17,.56],[.19,.56],[-.22,-.01]],.82,4);
+    if(n>=8)leaf(0,.98,0,1.33,1.6,4);
+   }
+  }
+  // Rarity is a second construction axis. Socket, bezel, then a raised bridge.
+  function inset(x,y,z,w){
+   pin(x,y-w,z,0,2*w,w*.68,rar?4:2);
+   if(rar>=1)pin(x-w,y,z-w*.22,2*w,0,w*.35,3);
+   if(rar>=2)rail([[x-w,y],[x,y+w*1.4],[x+w,y],[x,y-w*1.4],[x-w,y]],z,w*.19,2);
+   if(rar>=3)for(const s of [-1,1])pin(x+s*w,y,z,.5*s*w,1.74*w,.31*w,3);
+  }
+  if(q.slot==='armor'){
+   // Coordinates measured on kg_armor. Neck, face and raised hands remain clear.
+   const y=GEAR223.rows.cadi[1];
+   for(const s of [-1,1]){
+    joint=index(s<0?'upperarm_r':'upperarm_l');amount=58;
+    const x=.177*s;
+    pin(.075*s,y-.024,.092,s*(.086+.127*span),.09*rise,.052,1,.062);
+    mark(x+s*.037,y+.014,.079,.118*span,.138*rise,s);
+    for(let j=0;j<ribs;j++)pin(x,y-.015-j*.028,.126,.142*s*span,-(.053+.021*j)*train,.024,j%2?metal:1);
+    if(n>=4)rail([[x,y-.064],[x+.067*s,y-.082],[x+.112*s,y-.061]],.14,.009,2);
+    if(n>=7)pin(.143*s,y-.007,-.084,.155*s*span,.169*rise,.031,metal);
+    if(n>=9)pin(.18*s,y+.022,-.089,.081*s,.162*rise,.026,4);
+    joint=base;amount=0;
+    pin(.178*s,y+.009,.153,-.178*s,-.111,.023,metal);
+    if(n>=2)pin(.134*s,y-.038,.168,-.134*s,-.123,.016,2);
+    if(n>=5)rail([[.115*s,y-.15],[.085*s,y-.18],[0,y-.225]],.186,.01,metal);
+    if(n===10)pin(.085*s,y-.19,.19,-.066*s,-.123,.021,3);
+   }
+   inset(0,y-.116,.205,.037+.009*rise);
+   joint=spine;amount=130;
+   pin(0,y-.164,.185,0,-.205*train,.024+.024*span,1);
+   if(n>=3)inset(0,y-.17-.18*train,.175,.018+.008*span);
+   if(n>=6)for(const s of [-1,1])pin(0,1.067,.173,.126*s,.059*span,.021,2);
+   if(n>=8)inset(0,1.07,.18,.025);
+  }else if(q.slot==='helm'){
+   const y=GEAR223.rows.cadi[2]+.057;
+   // Hairline across the brow, crown above it, no plate over the eyes.
+   for(const s of [-1,1]){
+    pin(0,y,.146,.11*s,.022,.015,metal,.014);
+    pin(.086*s,y-.01,.069,.018*s,.078,.021,1,.063);
+    mark(.099*s,y+.017,.067,.068*span,.119*rise,s);
+    if(n>=2)pin(.109*s,y+.008,.071,.015*s,-.081*train,.014,2);
+    if(n>=4)pin(.082*s,y+.018,.051,.052*s,.132*rise,.023,metal);
+    if(n>=6)rail([[.022*s,y+.058],[.081*s,y+.103],[.119*s,y+.091]],.038,.009,2);
+    if(n>=7)pin(.112*s,y-.026,.058,.044*s,-.098*train,.012,4);
+    if(n>=9)pin(.06*s,y+.045,-.04,.148*s,.158*rise,.023,3);
+   }
+   inset(0,y+.008,.157,.018+.012*rise);
+   if(n>=3)pin(0,y+.017,.14,0,.095*rise,.016,metal);
+   if(n>=5)mark(0,y+.058,.107,.055*span,.086*rise,1);
+   if(n>=8)rail([[-.107,y+.071],[0,y+.145*rise],[.107,y+.071]],-.047,.008,2);
+   if(n===10)pin(0,y+.11,.068,0,.123,.026,4);
+  }else if(q.m==='orb'){
+   // The existing orb stays in its own hand. A segmented instrument surrounds it.
+   const x=.16+.054*span,y=.065,z=.16;
+   for(const s of [-1,1]){
+    const arc=[];
+    for(let k=0;k<=8;k++){
+     const t=(k/8-.5)*(2.18+.62*rise);arc.push([s*x*Math.cos(t),y+x*Math.sin(t)]);
+    }
+    rail(arc,z,.009+.005*span,metal);
+    for(let j=0;j<ribs;j++){
+     const a=(j-(ribs-1)*.5)*.34;
+     pin(s*x*Math.cos(a),y+x*Math.sin(a),z,.044*s*span,.034*train,.012,j%2?2:3);
+    }
+    if(n>=4)pin(s*x*.42,y-x*.88,z,-s*x*.35,-.056*train,.015,2);
+    if(n>=6)mark(s*x*.94,y,z,.046*span,.079*rise,s);
+    if(n>=8)pin(s*x*.66,y+x*.69,z,.071*s,.073*rise,.016,4);
+   }
+   mark(0,y+x*.57,z,.129*span,.119*rise,1);
+   inset(0,y-x,z,.018+.016*rise);
+   if(n>=7)inset(0,y+x,z,.021);
+   if(n===10)pin(0,y-x-.024,z,0,-.063,.023,3);
+  }else{
+   // Weapon frames follow local +Z. Keep the original focus, grip, trail and hit probe.
+   const staff=q.m==='staff',y=staff?.715:.253,h=staff?.252:.176,w=staff?.189:.143;
+   pin(0,.083,0,0,y-.068,staff?.039:.029,1);
+   for(let i=0;i<ribs;i++)pin(-.045,.124+i*(y-.142)/5,0,.09,0,.009,i%2?2:metal);
+   mark(0,y,0,w*span,h*rise,1);
+   inset(0,y-.013,.026,staff?.036:.026);
+   for(const s of [-1,1]){
+    pin(0,y-.086,0,s*w*span,.098,.016,metal);
+    if(n>=3)pin(0,y-.07,.018,.075*s,-(staff?.131:.047)*train,.014,2);
+    if(n>=5)pin(s*w*span*.75,y+.032,0,s*.032,.093*rise,.012,3);
+    if(n>=7)mark(s*w*span*.66,y-.078,0,.039,.04,s);
+    if(n>=9)pin(s*w*span*.91,y+.026,0,.052*s,-.106,.013,2);
+   }
+   if(n>=2)inset(0,staff?.34:.154,.033,.017);
+   if(n>=4&&staff)pin(0,-.102,0,0,-.188,.037,metal);
+   if(n>=6)rail([[-w*span,y+.033],[0,y-.064],[w*span,y+.033]],.021,.009,2);
+   if(n>=8)inset(0,y+.086,.033,.025);
+   if(n===10)mark(0,y+h*.67,0,.075,.065,-1);
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.Uint8BufferAttribute(rgb,3,true));
+  if(!weapon){
+   g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(joints,4));
+   g.setAttribute('skinWeight',new THREE.Uint8BufferAttribute(weights,4,true));
+  }
+  g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g;
+ }
+ // One owner, one opaque existing mesh per slot. Original 424 geometry and
+ // material are returned on unequip, identification change or tier change.
+ const cache=new Map(),states=new WeakMap();
+ const metalness=[.27,.28,.54,.33,.59],roughness=[.66,.54,.61,.77,.52];
+ let nextSeed=0x45203a11,pulseItem=null,pulseZone=null,start=-Infinity;
+ function glow(){
+  return !LOW&&FGOV.lv<2&&!SET.nf12&&FX13.on&&+SET.impact>0&&!KOR182.reduce.matches;
+ }
+ ON.add('hit',(e,s,dmg,crit,o)=>{
+  if(!o?.local272||s?.cosm||!(dmg>0)||!P||P.dead||P.cls!=='cadi'||Z?.kind!=='dungeon'||
+   NET.cosm||NET.tg||e.pvp!=null||!glow())return;
+  const it=P.eq?.weapon;
+  if(!read(it)||(it===pulseItem&&pulseZone===Z&&T>=start&&T-start<.19))return;
+  pulseItem=it;pulseZone=Z;start=T;
+ },-3,'cadi452');
+ function pulse(f,t){
+  if(t<0||t>=1)return 0;
+  const s=1-t;
+  if(f===0)return 4*t*s;
+  if(f===1)return s*s;
+  if(f===2)return s*(.77+.23*Math.cos(t*13));
+  if(f===3)return Math.sin(Math.PI*t)*s;
+  return s*Math.max(0,Math.cos(t*10));
+ }
+ function fit(K,slot,it){
+  const m=K.finish424?.[slot];if(!m)return;
+  let st=states.get(m);
+  const q=m.visible&&it?.slot===slot&&read(it),rar=it?.rar;
+  if(!q){
+   if(st?.q){
+    if(m.geometry===st.g)m.geometry=st.stock;
+    m.material=st.plain;st.q=null;st.g=null;
+   }
+   return;
+  }
+  if(!st||st.q!==q||st.rar!==rar||m.geometry!==st.g){
+   const ref=q.m?m.parent:K.parts['kg_'+slot];
+   if(!ref)return;
+   const key=q.id+':'+rar;
+   let g=cache.get(key);
+   // THREE also allocates random UUIDs. Isolate those from the loot stream.
+   if(!g){
+    g=seeded(nextSeed++,()=>make(q,rar,ref));
+    if(!g)return;
+    cache.set(key,g);
+   }
+   if(!st){
+    const mat=seeded(nextSeed++,()=>new THREE.MeshStandardMaterial({
+     vertexColors:true,flatShading:true,side:THREE.DoubleSide,emissiveIntensity:0
+    }));
+    st={mat,plain:m.material};states.set(m,st);
+   }
+   if(m.geometry!==st.g)st.stock=m.geometry;
+   const a=st.mat,f=q.f;
+   a.metalness=metalness[f]+rar*.056;
+   a.roughness=roughness[f]-rar*.049;
+   a.emissive.copy(colors[f][4]);a.emissiveIntensity=0;
+   st.q=q;st.rar=rar;st.g=m.geometry=g;m.material=a;
+  }
+  if(q.m){
+   const u=(T-start)/.19;
+   st.mat.emissiveIntensity=it===pulseItem&&Z===pulseZone&&u>=0&&u<1&&glow()?
+    (.115+.025*rar+.0007*q.il)*pulse(q.f,u):0;
+  }
+ }
+ const prior=eq170;
+ eq170=function(r,K){
+  const v=prior.apply(this,arguments);
+  if(r.kgc==='cadi'&&K.finish424){
+   const E=MODE==='play'&&P?.rig===r&&P.cls==='cadi'?P.eq:null;
+   fit(K,'armor',E?.armor);fit(K,'weapon',E?.weapon);fit(K,'helm',E?.helm);
+  }
+  return v;
+ };
+ return Object.freeze({registry,read});
+})();
+
 /* 453 — Ostrel wiki canon. No hidden truths or story spoilers in the opening chapter. */
 const OSTREL453=(()=>{
  const releaseWiki='https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/';
