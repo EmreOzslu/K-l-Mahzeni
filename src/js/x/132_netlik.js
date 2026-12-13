@@ -2,7 +2,7 @@
  FPS düşünce önce çözünürlük iner (NET31.cap), eski profil tabanına inince FGOV'un bloom/shader/FX kaldıraçları devreye girer. LOW ve APK da dahil. TV kuralı korunur. */
 const NET132={v:1};
 function mode132(){let m=SET.netlik;if(m!=='ultra'&&m!=='dengeli'&&m!=='pil')m=SET.net31===false?'pil':
- (MOBILE&&!HIGH&&SET.net31==null?'dengeli':'ultra');return m;}
+ 'ultra';return m;}/* V8-15: telefonda da varsayılan Ultra; Dengeli/Pil elle */
 function lbl132(m){return {ultra:T16('Ultra (kilitli)','Ultra (locked)'),dengeli:T16('Dengeli','Balanced'),pil:T16('Pil','Battery')}[m];}
 function exp132(m){return {ultra:T16('Her zaman ekranın kendi çözünürlüğü','Always the screen\'s native resolution'),dengeli:T16('En çok 2×, gerekirse kısılır','Up to 2×, lowers if needed'),pil:T16('Eski taban','Legacy baseline')}[m];}
 /* 31_net: LOW dışlamasını kaldır, Pil'de kapat */

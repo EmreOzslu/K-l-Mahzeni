@@ -8,11 +8,11 @@ const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.m
 const ANDROID296=/Android/i.test(navigator.userAgent);
 if(ANDROID296)document.documentElement.classList.add('android296');
 const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QREQUEST03=SET.q==='auto'?'mid':SET.q;
-/* Mobilde varsayılan Dengeli profil kenarları 138 geçişinde yumuşatır.
+/* Mobilde elle seçilen Dengeli profil kenarları 138 geçişinde yumuşatır.
    Son ekran üçgeni için ayrı MSAA arabelleği ayırma. Açık tercih korunur. */
 const TV10=/KulMahzeniTV/.test(navigator.userAgent);
 const autoMobile03=MOBILE&&!TV10&&QREQUEST03!=='high'&&SET.aa10==null&&
- (SET.netlik==='dengeli'||(SET.netlik==null&&SET.net31==null));
+ SET.netlik==='dengeli';/* V8-15: varsayılan Ultra (kalite önce); Dengeli yalnız elle seçilince */
 const AA10=SET.aa10!=null?!!SET.aa10:(QREQUEST03!=='low'&&!TV10&&!autoMobile03);
 let renderSafe03=false,renderBoot03=null;
 try{
