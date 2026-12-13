@@ -482,3 +482,4 @@
 | `x/321_rahip_cagri.js` | 321 · İskelet çağrıları aynı omuz vuruşunu paylaşmaz. Tırpanın iki eli, | 2 |
 | `x/322_arbalet_yuk.js` | 322 · Demir Arbaletçi. Cıvata'nın kısa tepkisi ve Saçma'nın daha ağır | 2 |
 | `x/323_mizrak_destek.js` | 323 · Kül Mızrakçısı. Sabit basışın uygun arka ayağını vuruş çevresinde | 2 |
+| `x/324_sovalye_iska.js` | 324 · Orijinal boş hamle dönüşü: Yarma'nın üçüncü hareketi gerçek bir | 2 |
