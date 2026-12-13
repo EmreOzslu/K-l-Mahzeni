@@ -29,7 +29,7 @@ function saList(){return(SAM[P.cls]||SAM.sovalye).map((a,i)=>({id:i,arch:a[0],n:
 function saCast(i){if(!P||P.dead||!Z||Z.kind==='town'){if(Z&&Z.kind==='town')msg('Süper hareketler kasabada kapalı');return;}const m=saList()[i];if(!m)return;if((SACD[i]||0)>0){sfx('ui_err');return;}const s=uS();if(!s){msg('Önce bir beceri tak');return;}
  if(P.riding)dismount(true);m.s=s;m.k*=1+Math.min(2,(P.lvl||1)/60);SACD[i]=m.cd*(1-Math.min(.4,(ST.cdr||0)/100));
  /* yön: en yakın düşmana dön */let b=null,bd=10;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
- try{SA_ARCH[m.arch](m);}catch(e){console.warn(e);}bigMsg(m.n,'#'+m.c.toString(16).padStart(6,'0'));try{stat('super');}catch(x){}rumble&&rumble(.6,.5,160);}
+ try{SA_ARCH[m.arch](m);ULPOSE280.start(m.arch,i);}catch(e){console.warn(e);}bigMsg(m.n,'#'+m.c.toString(16).padStart(6,'0'));try{stat('super');}catch(x){}rumble&&rumble(.6,.5,160);}
  // Nihai beceriler görünür beceri yuvalarını kullanır; eski #sabar her
  // platformda gizlidir. Yalnız oyun sayacını güncelle, DOM döngüsü/timer yok.
 XTICK.push(dt=>{for(const k in SACD)if(SACD[k]>0)SACD[k]-=dt;});

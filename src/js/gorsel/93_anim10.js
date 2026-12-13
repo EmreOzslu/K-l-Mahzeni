@@ -23,10 +23,10 @@ function whipElbow10(t){if(t<.22)return 1.05*smooth(t/.22);if(t<.36)return lerp(
    to(r.kneeL.rotation,'x',.55);to(r.kneeR.rotation,'x',.4);Y.position.y=.04*tk;}
   else if(cls==='cadi'){/* faz kayması: yerden hafif kalkıp süzülür, kollar geride */
    to(r.chest.rotation,'x',-.12);to(r.armL.rotation,'x',.85);to(r.armR.rotation,'x',.85);to(r.armL.rotation,'z',.55);to(r.armR.rotation,'z',-.55);
-   to(r.legL.rotation,'x',.18);to(r.legR.rotation,'x',.26);to(r.kneeL.rotation,'x',.35);to(r.kneeR.rotation,'x',.45);Y.position.y=.2*tk;B.scale.set(1-.08*tk,1+.06*tk,1+.1*tk);}
+   to(r.legL.rotation,'x',.18);to(r.legR.rotation,'x',.26);to(r.kneeL.rotation,'x',.35);to(r.kneeR.rotation,'x',.45);Y.position.y=.2*tk;to(r.hips.rotation,'x',-.11);to(r.head.rotation,'x',.075);}
   else if(cls==='rahip'){/* gölge süzülmesi: öne eğik, kollar açık geride, gövde basık */
    to(r.chest.rotation,'x',.5);to(r.armL.rotation,'x',.7);to(r.armR.rotation,'x',.7);to(r.armL.rotation,'z',.75);to(r.armR.rotation,'z',-.75);
-   to(r.kneeL.rotation,'x',.5);to(r.kneeR.rotation,'x',.5);B.scale.set(1,1-.12*tk,1+.08*tk);}
+   to(r.kneeL.rotation,'x',.57);to(r.kneeR.rotation,'x',.54);to(r.hips.rotation,'x',.15);to(r.head.rotation,'x',-.26);}
   else if(cls==='arbalet'){/* geri tepmeli kayma: ayaklar önde, gövde geride, arbalet yukarıda */
    to(r.chest.rotation,'x',-.42);to(r.legL.rotation,'x',-1.05);to(r.kneeL.rotation,'x',.12);to(r.legR.rotation,'x',-.35);to(r.kneeR.rotation,'x',1.15);
    to(r.armL.rotation,'x',-1);to(r.armR.rotation,'x',-1.1);Y.position.y=-.2*tk;}

@@ -76,7 +76,10 @@ const cue262=(()=>{
    const repeat=(q.id==='a_coklu'||q.id==='y_yay')&&!lead&&!land&&!tail&&t>2*gap?.13*Math.sin(tau*edge*1.56*(t-2*gap))*Math.exp(-58*(t-2*gap)):0;
    const echo=second>0?Math.sin(tau*edge*(kind==='bell'?.67:1.24)*second)*Math.exp(-46*second)*(q.cls==='dansci'||kind==='lock'?.22:.09):0;
    const envelope=Math.min(1,i/(lead?110:27),Math.max(0,(n-i-1)/95))*Math.pow(Math.max(0,1-f),lead?.82:1.45);
-   a[i]=(dry+low+thump+attack*Math.exp(-t*(tail?43:land?22:31))+echo+repeat)*envelope;
+   const d0=Math.max(0,t-(weighted?.010:.006));
+   const slam=land?(noise-mid)*.132*Math.exp(-t*119)
+    +Math.sin(tau*(bass*.68*d0-bass*.85*d0*d0))*(weighted?.32:.22)*Math.min(1,d0*450)*Math.exp(-33*d0):0;
+   a[i]=(dry+low+thump+slam+attack*Math.exp(-t*(tail?43:land?22:31))+echo+repeat)*envelope;
    peak=Math.max(peak,Math.abs(a[i]));
   }
   const norm=Math.min(2.2,.68/Math.max(.01,peak));
@@ -86,6 +89,21 @@ const cue262=(()=>{
  }
  function live(q){return MODE==='play'&&P===q.p&&Z===q.z&&!P.dead&&P.eq?.weapon===q.w&&!NET.cosm;}
  function current(q){return live(q)&&P.actStamp===q.stamp&&P.actSk===q.s.sk&&P.act&&!(P.roll>0);}
+ // Two damped early reflections. No feedback loop or per-hit delay nodes.
+ let room;
+ function reflect(c,g){
+  if(LOW||!c.createDelay||Z?.kind!=='dungeon')return;
+  if(room?.ctx!==c||room.out!==AU.m){
+   const input=c.createBiquadFilter();input.type='lowpass';input.frequency.value=2400;
+   for(const [seconds,level] of [[.071,.18],[.137,.09]]){
+    const delay=c.createDelay(.2),send=c.createGain();
+    delay.delayTime.value=seconds;send.gain.value=level;
+    input.connect(delay);delay.connect(send);send.connect(AU.m);
+   }
+   room={ctx:c,out:AU.m,input};
+  }
+  g.connect(room.input);
+ }
  function play(q,phase,hard){
   const c=AU.ctx;
   if(!c||c.state!=='running'||!AU.m||!audible10()||!(+SET.sfxVol>0))return false;
@@ -100,6 +118,7 @@ const cue262=(()=>{
    const gain=epic?.72:weighted?.61:phase==='wind'?.17:phase==='rest'?.13:phase==='hit'?(hard?.63:.53):phase==='wave'?.39:.38;
    g.gain.value=gain*(phase==='hit'?Math.min(1,+SET.impact):1)*(VOL10.ok?1:clamp(+SET.sfxVol,0,1));
    source.connect(g);g.connect(AU.m);
+   if(phase==='hit'||phase==='wave')reflect(c,g);
    source.onended=()=>{if(ctx===c)playing=Math.max(0,playing-1);source.disconnect();g.disconnect();};
    source.start();playing++;return true;
   }catch(_){return false;}
@@ -120,13 +139,13 @@ const cue262=(()=>{
    const q={s,p:P,z:Z,w,cls,step,id,g,stamp:P.actStamp,t:T,phases:0,impact:false,ready:false};
    casts.set(s,q);players.set(P,q);
    // Anlık atışta çekişi salım sesine bindirme.
-   if(P.actContact07>=.055)q.ready=play(q,'wind',false);
+   if(P.actContact07>=.055&&!FOLEY281.ready(s))q.ready=play(q,'wind',false);
   },
   phase(s,phase='release'){
    const q=casts.get(s);if(!q||!live(q))return false;
    const bit=phase==='wave'?2:1;
    if(q.phases&bit)return true;
-   if(!play(q,phase,false))return false;
+   if(!(phase==='release'&&FOLEY281.release(s))&&!play(q,phase,false))return false;
    q.phases|=bit;return true;
   },
   hit(e,s,crit,o,metalVoice){
@@ -139,13 +158,13 @@ const cue262=(()=>{
   },
   tracked:s=>casts.has(s),
   released:s=>!!(casts.get(s)?.phases&1),
-  handled:(s,o)=>(!!casts.get(s)?.impact||surface265.hasVoice(s))&&(!o||!!o.cue262),
+  handled:(s,o)=>(!!casts.get(s)?.impact||surface265.hasVoice(s)||FOLEY281.handled(s))&&(!o||!!o.cue262),
   voicing(p){const q=players.get(p);return !!q&&current(q)&&(q.ready||!!q.phases);},
   stage(p){const q=players.get(p);return q&&q.stamp===p.actStamp&&q.id.startsWith('rahibe-')?q.step:null;},
   recover(){
    const q=P&&players.get(P);if(!q||q.done||!current(q)||P.actT<P.actDur*.82)return;
    q.done=true;
-   if(q.ready||q.phases)play(q,'rest',false);
+   if((q.ready||q.phases)&&!FOLEY281.released(q.s))play(q,'rest',false);
   }
  };
 })();

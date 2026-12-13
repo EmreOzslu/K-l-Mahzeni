@@ -8,11 +8,11 @@
 |---|---|---:|
 | `01_util.js` | ÇEKİRDEK YARDIMCILAR: NET durumu, $ seçiciler, matematik, rastgelelik, ses motoru (AU) ve sentez sfx | 18 |
 | `01a_keyg28.js` | KEYG28 · Yazı kutusuna yazarken oyun kısayolları çalışmasın | 1 |
-| `01b_samples.js` | Samples: ElevenLabs (hit,crit,swing,slam) + Kenney CC0 (Impact Sounds, RPG Audio, Sci-Fi Sounds) + Meta Open Sound CC0 + Kenney Voiceover Fighter CC0 | 4679 |
-| `01c_eleven.js` | GÖMÜLÜ SES: ElevenLabs özel efektleri (ELSFX, base64 mp3; web derlemesinde assets/snd/ dosyalarına taşınır) | 1194 |
+| `01b_samples.js` | Samples: ElevenLabs (hit,crit,swing,slam) + Kenney CC0 (Impact Sounds, RPG Audio, Sci-Fi Sounds) + Meta Open Sound CC0 + Kenney Voiceover Fighter CC0 | 21 |
+| `01c_eleven.js` | GÖMÜLÜ SES: ElevenLabs özel efektleri (ELSFX, base64 mp3; web derlemesinde assets/snd/ dosyalarına taşınır) | 8 |
 | `02_data.js` | VERİ 1: elementler, nadirlik, elit/aura/sunak, para birimleri, eşya tabanları (BASES), özellikler (AFF), benzersizler (UNI/BUNI) | 18 |
 | `02b_data.js` | VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç | 49 |
-| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 16 |
+| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 18 |
 | `03b_vfxtex.js` | GÖMÜLÜ GÖRSEL: efekt sprite dokuları (VFXIMG, base64 webp) | 93 |
 | `04_rig.js` | İSKELET: prosedürel rig (buildRig), silah modelleri (setWeapon), temel animasyon (animRig), malzeme yardımcıları (mkMat) | 12 |
 | `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
@@ -25,8 +25,8 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 31 |
-| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 49 |
-| `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 22 |
+| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 53 |
+| `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 23 |
 | `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
 | `07d_extra.js` | combos · unique green effects · chapter boon cards · enemy variants · item variety | 21 |
 | `07e_vfx.js` | Kenney Particle Pack (CC0) sprite VFX | 1 |
@@ -37,7 +37,7 @@
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 15 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
-| `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 35 |
+| `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 36 |
 | `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 6 |
 | `11_pad.js` | GAMEPAD (DualShock 4 / standard mapping) | 11 |
 | `12_net.js` | ONLINE CO-OP (up to 4) — WebRTC P2P, serverless copy-paste invite codes | 22 |
@@ -86,7 +86,7 @@
 | `47_fix.js` | Ganimet günlüğü mananın üstünde · kol odağı tıklamadan sonra yerinde kalır | 3 |
 | `48_ui2.js` | FERAH EKRAN: tüm bildirimler sağdaki günlük şeridine · küçük kare etkinlik simgeleri · daha küçük büyük yazılar · katlanır günlük görevler · kare hızı koruması | 3 |
 | `49_kahya.js` | KÂHYA NEDİM: 1000 altına tüm buildi kurar | 10 |
-| `49z_s1img.js` | GÖMÜLÜ GÖRSEL: Sezon 1 · Kül Yağmurları tanıtım görseli | 266 |
+| `49z_s1img.js` | PAKET GÖRSELİ: Sezon 1 · Kül Yağmurları tanıtım görseli | 0 |
 | `50_season.js` | SEZON 1 · KÜL YAĞMURLARI | 8 |
 | `51_cloud.js` | BULUT KAYIT · GitHub Gist (oyuncunun kendi hesabı) | 5 |
 | `52_sefer.js` | HAFTALIK SEFER · çevrimiçi skor tablosu (GitHub Issues) | 11 |
@@ -95,12 +95,12 @@
 | `55_qol.js` | ÖLÜM KAYDI · DONANIM PROFİLLERİ · PATLATMA KOMBOSU · AV ODAĞI · ARAMA | 7 |
 | `56_flow.js` | AKIŞ: mobil ergonomi, tempo, vuruş hissi, performans katmanı | 10 |
 | `57_bossroom.js` | BOSS MAHZENİ: her lord ve patron ayrı bir odada · giriş kartı · mühürlenen kapı | 4 |
-| `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 191 |
-| `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2171 |
-| `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 2237 |
+| `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 0 |
+| `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
+| `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
 | `60_final.js` | v1.4 · ON YÖNERGE | 9 |
 | `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 23 |
-| `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 4 |
+| `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 5 |
 | `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 8 |
 | `64_anim.js` | v1.6 · 15 OYUNCU + 15 DÜŞMAN ANİMASYONU (anahtar kareli, ANIMS biçiminde) | 7 |
 | `65_combat2.js` | v1.6 · combat derinliği: duvara çarptırma, aşırı öldürme, arkadan vuruş, kritik zinciri, ruh emme, Öfke Kalbi, nefes anı | 10 |
@@ -117,7 +117,7 @@
 | `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
 | `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
-| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 23 |
+| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 25 |
 | `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
 | `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 25 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |
@@ -261,7 +261,7 @@
 | `x/38_suslem.js` | SÜSLEM38 · Eşya süslemeleri ×6: eşya × sınıf × 48 yükseliş yolu, nadirlikle destanlaşır (prosedürel) | 12 |
 | `x/39_arena.js` | ARENA39 · Alfa 1.5 · çok oyunculu kararlılık | 3 |
 | `x/40_dyz.js` | DYZ40 · Düşman yapay zekâsı, vuruş stilleri ve nekromant minyonları | 14 |
-| `x/41_thyra.js` | GÖMÜLÜ SES: Rehber Thyra (ElevenLabs eleven_v4, ses "Kardelen"; giriş sinematiği 99zzz…_intro27). Web derlemesinde assets/snd/ dosyalarına taşınır | 1121 |
+| `x/41_thyra.js` | GÖMÜLÜ SES: Rehber Thyra (ElevenLabs eleven_v4, ses "Kardelen"; giriş sinematiği 99zzz…_intro27). Web derlemesinde assets/snd/ dosyalarına taşınır | 4 |
 | `x/42_yuks.js` | YUKS42 · Yükseliş: tüm güç ilerlemesi tek çatı altında | 10 |
 | `x/43_bolum.js` | BOLUM43 · Bölüm kilidi: sonraki bölüm, bu bölümün 25. kat muhafızı yenilince açılır | 3 |
 | `x/44_akis.js` | AKIŞ44 · Gelişim akışı: dünya kademesi süresi, ganimet ekonomisi, mitik/ilahi, rütbe + itibar | 8 |
@@ -360,7 +360,7 @@
 | `x/151_kuyu2.js` | x151 · Kuyu 2 · derinlik yanılsaması, kuyunun saati, karşı ağırlık + zincir, iniş töreni | 13 |
 | `x/152_decal.js` | x152 · Yer çıkartması ve çevresel hikâye (V1-15) | 5 |
 | `x/153_ipad.js` | IPAD153 · iPad/büyük dokunmatik ekran: piksel bütçesi + arka plandan dönüş onarımı | 4 |
-| `x/154_isik.js` | x154 · Hacimsel ışık ve toz (V1-16) | 7 |
+| `x/154_isik.js` | x154 · Hacimsel ışık ve toz (V1-16) | 8 |
 | `x/155_yuva.js` | x155 · Beceri destek yuvası (V2-04): Sv1-19:2 · 20-39:3 · 40-59:4 · 60+:5; tek kaynak supN155 | 1 |
 | `x/156_mucevher.js` | x156 · Mücevher yuvaları (V2-06): tavan 3, doğal yuva, sök, kayıt göçü | 2 |
 | `x/157_kuyu3.js` | x157 · Kuyu 3 · zindan girişi kalite denemesi: kuyunun taşı ve demiri kendi PBR malzemesine geçer (normal haritalı kesme taş + paslı demir), çevresine CC0 Poly Haven donatısı (sandık, fıçı, kova, alet) | 6 |
@@ -374,7 +374,7 @@
 | `x/165_glif.js` | V2-15 · Glif yuvaları: 6 glif türü, seviye glife ait (P.par25.gl165={tür:{gx}}), panoya takılır, tek panoda. | 2 |
 | `x/168_duru.js` | x168 · Duruş: kukla hissini gidermek (kahraman + kasaba halkı; düşmanlar dokunulmaz) | 13 |
 | `x/169_ceviri3.js` | 169 · İngilizce modda kalan metinler: NPC panelleri ve sekmeleri (demirci, simyacı, okültist, geçit, harita cihazı), Yükseliş özeti, savunma dökümü. Kaynak: tools/i18n_audit.py (NPC + sekme taraması) | 13 |
-| `x/170_sovalye.js` | 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py). | 20 |
+| `x/170_sovalye.js` | 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py). | 21 |
 | `x/171_yuruyus.js` | 171 · Sınıfa özel yürüyüş: aynı adım fazı (r.ph) üstüne sınıfın beden diliyle omuz-kalça burulması, kol açıklığı, salınım ölçeği, öne eğilme, baş sallanması, ağır basış. | 5 |
 | `x/172_boy.js` | 172 · Okunur boy: oyuncu %17, kasaba/şehir NPC'leri %10 büyük (Emre, 2026-12-11: "karakter net belli olmuyor"). | 5 |
 | `x/173_hareket.js` | 173 · Kafes Yemini: 8 sınıf × 30 yerinde klip. Oynanışta yalnız görsel omurga/baş katkısı, | 13 |
@@ -417,8 +417,8 @@
 | `x/211_ux_baslangic.js` | 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. | 2 |
 | `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |
 | `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 13 |
-| `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 14 |
-| `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 32 |
+| `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 19 |
+| `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 33 |
 | `x/216_savas_imzasi.js` | 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı, | 9 |
 | `x/217_tehlike_isareti.js` | 217 · Düşman yer uyarıları. Sabit sınır = tehlike alanı, dolan bölüm = süre. | 5 |
 | `x/219_darbe_sesi.js` | 219 · Teyitli temasta 8 silah ailesi × 3 ses yüzeyi. | 4 |
@@ -432,22 +432,36 @@
 | `x/235_ilk_yukseltme.js` | First-floor equipment coaching follows actual pickup/equip; never selects or equips an item. | 2 |
 | `x/238_ilah_kusagi.js` | 238 · İlahlıkta dövülmüş sırt kuşağı: bir opak ağ, parçacık/ışık yok. Karakterin teçhizatı değişmez. | 4 |
 | `x/251_kumas_esneme.js` | 251 · Legendary cloth by class. The metal and normal cape do not share these morphs. | 6 |
-| `x/252_hareket_sesi.js` | 252 · Gerçek beceri olaylarına bağlı, özgün savaş sesleri. | 8 |
+| `x/252_hareket_sesi.js` | 252 · Gerçek beceri olaylarına bağlı, özgün savaş sesleri. | 9 |
 | `x/253_darbe_yuzeyi.js` | 253 · Malzeme geri bildirimi: zırhlı isabet, rakip kalkanı ve emilim. | 4 |
 | `x/254_agir_bitis.js` | 254 · Ağır tutuş ve doğrulanmış bitiriş. Sadece yerel çizim/ses; | 6 |
-| `x/255_govde_ivmesi.js` | 255 · Kalça, diz, gövde, omuz ve baş aynı darbeyi taşır. | 5 |
+| `x/255_govde_ivmesi.js` | 255 · Kalça, diz, gövde, omuz ve baş aynı darbeyi taşır. | 10 |
 | `x/256_esnek_darbe.js` | 256 · Sadece animasyon: kesintisiz tempo ve eklemlere yayılan ağırlık. | 2 |
 | `x/257_dusman_darbe_tepkisi.js` | 257 · Ağır darbe omuz/başta devam eder; hafif darbe kısa geri sekme. | 2 |
-| `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 8 |
+| `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 10 |
 | `x/259_temas.js` | Animasyon saati ayrı tutulur. Hasar, yapay zekâ ve bekleme süreleri ilerler. | 2 |
+| `x/260_efor_sesi.js` | 260 · Özgün, kısa itiş nefesleri. Karakter gövdesine uygun ses; | 3 |
 | `x/260_rota.js` | ROTA260 · V8-01 · Sabit ölçüm rotası ve kare süresi yüzdelikleri | 5 |
+| `x/261_dogal_postur.js` | 261 · Ağırlık taşıyan kol da yürür. Kök, kemik uzunluğu, oyun saati | 8 |
 | `x/261_kanca.js` | KANCA261 · V8-02 · Kanca göçü ve 'floor' olayı | 2 |
+| `x/262_beceri_poz_baglari.js` | 262 · Ayrı sağ/sol el ve gövde pozları asıl becerilere bağlanır. | 10 |
 | `x/262_hasar.js` | HASAR262 · V8-03 · Gerçek hasar dökümü | 4 |
 | `x/263_kayit.js` | KAYIT263 · V8-04 · Üç kuşak kayıt yedeği ve elle geri yükleme | 4 |
+| `x/263_menzilli_beceri_pozlari.js` | 263 · Dört sınıfın ikincil becerileri. Yalnız yüklenirken poz verisi kurar. | 9 |
 | `x/264_donus.js` | DONUS264 · V8-05 · Gövde öncülüklü dönüş ve kalkış/duruş eğilmesi (yalnız yerel oyuncunun GLB iskeletinde, görsel) | 2 |
+| `x/264_nihai_beden_pozlari.js` | 264 · Nihai / Yol becerisinin gerçekleşen aşamasına takılan görsel poz. | 4 |
+| `x/265_kayitli_darbe_sesi.js` | 265 · CC0 recordings at true projectile and contact events. Recorded impacts have distinct surface and body layers. No gameplay state changes. | 6 |
 | `x/265_uyari.js` | UYARI265 · V8-06 · Ortak uyarı dili: element rengi + tehlikeli yakın dövüş hazırlık parıltısı | 2 |
+| `x/266_akrobatik_inis.js` | 266 · Geri sıçrama ve yansıma adımı: görünür sıkışma, havada taşıma, iniş. | 1 |
 | `x/266_rol.js` | ROL266 · V8-07 · Düşman rolleri ve grup kompozisyonu | 1 |
+| `x/267_buyu_silueti.js` | Three distinct readings at the gameplay camera: rising flame, angular ice, | 5 |
 | `x/267_derinlik.js` | DERINLIK267 · V8-08 · Derinlik serisi: "bir kat daha mı, kaleye mi?" kararına gerçek bedel | 2 |
 | `x/268_donum.js` | DONUM268 · V8-09 · 250 katın ritmi: her diyarda (5 kat) bir dönüm katı ve bir güvenli oda | 6 |
+| `x/268_durum_silueti.js` | An effect on the enemy means the status is active, not merely that the attack used | 4 |
 | `x/269_para.js` | PARA269 · V8-10 · Para akışı defteri: altın nereden geliyor, nereye gidiyor? | 5 |
+| `x/269_savas_sahnesi.js` | Let decorative fog and moss recede in combat. Keep all walls and pillars | 1 |
 | `x/270_ilk15.js` | ILK270 · V8-12 · İlk dakikalarda yazı yağmurunu azaltma (ölçüm: tools/ilk15.py) | 1 |
+| `x/270_patron_hamle_silueti.js` | Boss tell artwork. Attack ownership, telegraphs, movement and damage remain | 3 |
+| `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
+| `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
+| `x/297_yukleme.js` | Ash Well loading: let one frame paint without deferring the floor API itself. | 1 |

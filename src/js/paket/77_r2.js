@@ -108,8 +108,27 @@ const BURN7=[];
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if(e&&e.rig&&e.rig.mats&&!e.boss&&BURN7.length<40&&!(typeof FGOV!=='undefined'&&FGOV.lv>=3))BURN7.push({e,t:0,ms:e.rig.mats.filter(m=>m&&m.emissive)});}catch(x){}return r;};}
 XTICK.push(dt=>{for(let i=BURN7.length-1;i>=0;i--){const b=BURN7[i];b.t+=dt;const k=Math.min(1,b.t/.7);for(const m of b.ms){m.emissive.setRGB(1,.35*(1-k)+.1,.05);m.emissiveIntensity=Math.sin(k*Math.PI)*1.8;}
  if(chance(dt*18)&&b.e.rig)PA.emit(b.e.x+R(-.3,.3),R(.3,1.4),b.e.z+R(-.3,.3),R(-.3,.3),R(.8,1.8),R(-.3,.3),.7,.12,[[1,.6,.2],[1,.3,.05]]);if(k>=1)BURN7.splice(i,1);}});
-const CAM7={m:1};XTICK.push(dt=>{if(!ok7())return;let n=0,boss=false;for(const e of Z.enemies){if(e.dead||e.ally)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<9)n++;if(e.boss&&e.aggro&&d<14)boss=true;}
- const want=boss?.93:n>=12?1.12:n>=7?1.05:1;const zt=cam.zoomT||1;if(zt>.8&&zt<1.3){const base=zt/CAM7.m;CAM7.m+= (want-CAM7.m)*Math.min(1,dt*1.5);cam.zoomT=base*CAM7.m;}});
+// Keep the player's own zoom intact. Follow the closest engaged boss,
+ // with a bounded offset even in portrait and when it teleports.
+const CAM7={m:1,x:0,z:0,zone:null};
+XTICK.push(dt=>{
+ const c=CAM7;
+ if(!ok7()||c.zone!==Z||SET.nf12||KOR182.reduce.matches){
+  c.zone=Z;c.x=c.z=0;c.m=1;return;
+ }
+ let n=0,best=196,dx=0,dz=0;
+ for(const e of Z.enemies){
+  if(e.dead||e.ally)continue;
+  const x=e.x-P.x,z=e.z-P.z,d=x*x+z*z;
+  if(d<81)n++;
+  if(e.boss&&e.aggro&&d<best){best=d;dx=x;dz=z;}
+ }
+ const range=Math.sqrt(best),boss=best<196;
+ const pull=boss?Math.min(.22,(innerWidth<innerHeight?.65:1.15)/Math.max(1,range)):0;
+ const target=Math.max(n>=12?1.12:n>=7?1.05:1,boss?1.025+Math.min(.14,range*.016):1);
+ const k=1-Math.exp(-dt*3.4);
+ c.x+=(dx*pull-c.x)*k;c.z+=(dz*pull-c.z)*k;c.m+=(target-c.m)*(1-Math.exp(-dt*1.9));
+});
 {const _dm=drawMap;drawMap=function(){const r=_dm.apply(this,arguments);try{if(!Z||Z.kind==='town'||!Z.grid)return r;if(!Z.fog7){const c=document.createElement('canvas');c.width=Z.W;c.height=Z.H;Z.fog7=c;Z.fogx7=c.getContext('2d');Z.fogx7.fillStyle='#fff';}
   const fx=Z.fogx7,R7=7;fx.beginPath();fx.arc(P.x,P.z,R7,0,7);fx.fill();const cw=200,s=Math.min(cw/30,4.2)*(cam.zoom>1.1?.8:1),ox=cw/2-P.x*s,oy=cw/2-P.z*s;
   mmc.save();mmc.globalCompositeOperation='destination-in';mmc.imageSmoothingEnabled=true;mmc.drawImage(Z.fog7,ox,oy,Z.W*s,Z.H*s);mmc.restore();mmc.save();mmc.globalCompositeOperation='destination-over';mmc.fillStyle='rgba(10,6,4,.85)';mmc.fillRect(0,0,cw,cw);mmc.restore();}catch(e){}return r;};}

@@ -1,5 +1,5 @@
 /* 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları
-   kullanılır. Oyun/hasar verisine, silah yönüne ve kemik boyuna dokunmaz. */
+   kullanılır. Oyun verisine ve kemik boyuna dokunmaz. */
 let basicGrip267=()=>{};
 ;(function(){
  const draw=u170, V=Array.from({length:16},()=>new THREE.Vector3()),
@@ -25,7 +25,7 @@ let basicGrip267=()=>{};
   j.quaternion.premultiply(turn.setFromUnitVectors(from.transformDirection(inv),to.transformDirection(inv)));
   j.updateWorldMatrix(false,true);
  }
- function solve(r,g,A,goal,side){
+ function solve(r,g,A,goal,side,poleHint=null){
   const low=g[3],up=low.parent,E=pos(V[6],low),palm=pos(V[7],g[2]);
   const a=A.distanceTo(E),b=E.distanceTo(palm),axis=V[8].subVectors(goal,A);
   const d=axis.length();
@@ -33,7 +33,8 @@ let basicGrip267=()=>{};
   axis.multiplyScalar(1/d);
   const len=clamp(d,Math.abs(a-b)+.01,a+b-.01),x=(len*len+a*a-b*b)/(2*len);
   // Göğse göre hafif dışarı ve aşağı: kol düzleşirken dirsek ters dönmesin.
-  const pole=V[9].set(side*.50,-.90,-.50).transformDirection(r.chest.matrixWorld);
+  const pole=V[9];
+  if(poleHint)pole.copy(poleHint);else pole.set(side*.50,-.90,-.50).transformDirection(r.chest.matrixWorld);
   pole.addScaledVector(axis,-pole.dot(axis));
   if(pole.lengthSq()<1e-5)return;
   const bend=pole.setLength(Math.sqrt(Math.max(0,a*a-x*x))).addScaledVector(axis,x);
@@ -127,38 +128,91 @@ let basicGrip267=()=>{};
  // İki uç sanatçı modeline sabit; orta nokta çizimde görülen eli izler.
  const tips={'Kuzgun Yayı':[.54,-.034,.58],'Gölge Yayı':[.625,-.074,.61],
   'Kemik Yay':[.59,-.046,0],'Fırtına Yayı':[.623,-.012,0]};
+ const stockTip298=[.588,0,0,-.588],bowQ298=new THREE.Quaternion(),bowAim298=new THREE.Quaternion(),bowParent298=new THREE.Quaternion(),bowE298=new THREE.Euler(0,0,0,'YXZ');
+ const bowV298=Array.from({length:9},()=>new THREE.Vector3());
+ let arrowMat298;
  function string214(w,d){
-  const x=d[1]*Math.sin(d[2]),z=d[1]*Math.cos(d[2]);
+  const x=d[1]*Math.sin(d[2]),z=d[1]*Math.cos(d[2])+(d[3]||0);
   const geo=new THREE.BufferGeometry(),a=new THREE.Float32BufferAttribute([x,-d[0],z,x,0,z,x,d[0],z],3);
   geo.setAttribute('position',a.setUsage(THREE.DynamicDrawUsage));
-  const mat=new THREE.LineBasicMaterial({color:0xb0a078,transparent:true,opacity:.71,depthWrite:false});
+  const mat=new THREE.LineBasicMaterial({color:0xc4b595,transparent:true,opacity:.82,depthWrite:false});
   mat.addEventListener('dispose',()=>geo.dispose());
   const line=new THREE.Line(geo,mat);line.frustumCulled=false;w.add(line);
-  return w.string214={a,x,z,drawn:false};
+  arrowMat298||=new THREE.MeshBasicMaterial({color:0xd9c5a0});
+  const arrow=new THREE.Mesh(RG.box,arrowMat298.clone());arrow.scale.set(.013,.013,.69);
+  arrow.visible=false;arrow.frustumCulled=false;w.add(arrow);
+  return w.string214={a,x,z,drawn:false,arrow,line};
  }
- function bow214(r,w,R){
-  const d=tips[w.kor182?.kit?.base],s=w.string214||(d&&string214(w,d));
-  const legacy=!s&&BW79.rig===r&&BW79.b?.parent===w&&BW79.arrow?.visible;
-  if(!s&&!legacy)return;
-  const act=P.act&&P.actDur>0&&(shootAct10(P.act)||P.actSk?.a==='proj');
-  const t=act?clamp(P.actT/P.actDur,0,1):0,fire=legacy?.60:act?impact180(P):.27;
-  const grab=clamp(t/Math.max(.04,fire*.62),0,1);
-  const hold=smooth(grab)*(1-smooth(clamp((t-fire)/.13,0,1)));
-  if(hold>0){
-   const p=V[2],goal=V[3],shoulder=V[0];
-   rigid(R);pos(shoulder,R[3].parent);pos(p,r.handR);
-   if(legacy)pos(goal,BW79.arrow);
-   else{
-    goal.copy(p).applyMatrix4(inv.copy(w.matrixWorld).invert());
-    goal.set(clamp(goal.x,-.14,.14),clamp(goal.y,-.055,.055),Math.min(-.24,goal.z));
-    goal.applyMatrix4(w.matrixWorld);
+ function resetBow298(s){
+  if(!s)return;
+  s.arrow.visible=false;
+  if(s.drawn){s.a.setXYZ(1,s.x,0,s.z);s.a.needsUpdate=true;s.drawn=false;}
+ }
+ function bow214(r,w,R,L){
+  if(P.cls!=='avci')return;
+  let s=w.string214;
+  if(!s){
+   const model=tips[w.kor182?.kit?.base];let stock=null;
+   if(!model)for(const o of w.children)if(o.visible&&o.geometry===RG.bow){stock=o;break;}
+   if(!model&&!stock)return;
+   if(stock){
+    // Center the wood, not the cord plane, in the left palm.
+    stock.position.z=-.588;stock.scale.setScalar(1.4);
+    if(BW79.b===stock)BW79.s1.visible=BW79.s2.visible=BW79.arrow.visible=false;
    }
-   goal.lerp(p,1-hold);solve(r,R,shoulder,goal,1);
+   s=string214(w,model||stockTip298);
   }
-  if(s&&(hold||s.drawn)){
-   const c=V[5].set(s.x,0,s.z);
-   if(hold)c.lerp(pos(V[4],r.handR).applyMatrix4(inv.copy(w.matrixWorld).invert()),hold);
-   s.a.setXYZ(1,c.x,c.y,c.z);s.a.needsUpdate=true;s.drawn=!!hold;
+  s.line.visible=true;
+  const tagged=SKILLPOSE279.release(P.cls,P.actSk);
+  const act=P.act&&P.actDur>0&&(tagged??shootAct10(P.act));
+  if(!act||P.hurt>.24||P.ail?.frozen||P.dashS||P.leap||SET.nf12||KOR182.reduce.matches){resetBow298(s);wrist(L,w,true);return;}
+  const t=clamp(P.actT/P.actDur,0,1),fire=impact180(P);
+  const pre=smooth(clamp(t/Math.max(.045,fire*.74),0,1));
+  const after=clamp((t-fire)/Math.max(.09,1-fire),0,1);
+  const keep=1-smooth(clamp((after-.11)/.67,0,1)),weight=pre*keep;
+  if(weight<=.001){resetBow298(s);wrist(L,w,true);return;}
+  const spread=Math.sin(Math.PI*clamp(after/.40,0,1)),rise=P.actSk?.a==='rain'?.19:0;
+  rigid(R);rigid(L);
+  const [ls,rs,left,right,frame,poleL,poleR,head,base]=bowV298;
+  const span=reach(L,ls);reach(R,rs);
+  if(span<.2)return;
+  // Sol el yayı ileri taşır; sağ el okun kökünü çene yanına çeker.
+  // İki kolun el hedefleri ve dirsek düzlemleri birbirinden bağımsız.
+  r.yaw.getWorldQuaternion(bowQ298);
+  left.set(-.28,.14+rise,.95).normalize().multiplyScalar(span*.94).applyQuaternion(bowQ298).add(ls);
+  left.lerp(pos(base,r.handL),1-weight);
+  poleL.set(-.28,-.94,-.18).transformDirection(r.yaw.matrixWorld);
+  solve(r,L,ls,left,-1,poleL);
+  const K=r.kg170;
+  if(!K.drawBlade279){
+   K.original279??=new THREE.Quaternion();
+   K.original279.copy(w.quaternion);K.drawBlade279=w;
+  }
+  bowAim298.setFromEuler(bowE298.set(-rise*.86,-.10,.11+spread*.14)).premultiply(bowQ298).
+   premultiply(w.parent.getWorldQuaternion(bowParent298).invert());
+  w.quaternion.slerp(bowAim298,weight);
+  w.updateWorldMatrix(false,true);wrist(L,w,true);
+  // Placement follows the actual head, including model scale and skeletal masks.
+  K.bowHead298??=K.bones.find(o=>o.n==='head')?.b||r.head;
+  pos(head,K.bowHead298);
+  right.set(.166+spread*.040,-.008+rise*.20,.030-spread*.115).applyQuaternion(bowQ298).add(head);
+  frame.set(s.x,-.025,s.z-.15).applyMatrix4(w.matrixWorld);
+  const pull=smooth(clamp((t/fire-.18)/.73,0,1));
+  frame.lerp(right,pull).lerp(pos(base,r.handR),1-weight);
+  poleR.set(.85,.34,-.67).transformDirection(r.yaw.matrixWorld);
+  solve(r,R,rs,frame,1,poleR);
+  const c=V[5].set(s.x,0,s.z);
+  // Snap the cord at the real launch cue; only the loose hand follows through.
+  const snap=1-smooth(clamp(after/.066,0,1));
+  const strain=pre*snap;
+  if(strain>0)c.lerp(pos(V[4],r.handR).applyMatrix4(inv.copy(w.matrixWorld).invert()),t<fire?1:snap);
+  s.a.setXYZ(1,c.x,c.y,c.z);s.a.needsUpdate=true;s.drawn=strain>0;
+  s.arrow.visible=t<fire&&pre>.76;
+  if(s.arrow.visible){
+   const axis=frame.set(0,.034,.045).sub(c),len=Math.max(.55,axis.length()+.16);
+   axis.normalize();s.arrow.scale.z=len;
+   s.arrow.position.copy(c).addScaledVector(axis,len*.5);
+   s.arrow.quaternion.setFromUnitVectors(base.set(0,0,1),axis);
   }
  }
  // Short imported saber grip ends at -0.080. Let both palms land on solid
@@ -213,6 +267,50 @@ let basicGrip267=()=>{};
   arm267(r,L,EL,HL,A,goal,-1);
  }
 
+ // Paired palms travel along one authored arc in the actor's facing frame.
+ // Rows are relative to shoulder midpoint: x,y,z, yaw, pitch and edge roll.
+ const guard279=[.13,-.29,.34,-.46,-.91,-.26];
+ const cuts279=[
+  [[.38,-.10,.08,1.88,-.33,-1.04],[.04,-.16,.62,.03,.02,-1.36],[-.37,-.34,.19,-1.85,.26,-1.26]],
+  [[-.34,-.39,.15,-1.71,.38,1.06],[-.04,-.20,.62,-.06,-.16,1.23],[.32,.08,.17,1.66,-.77,.83]],
+  [[.13,.38,.01,.58,-1.93,-.24],[.02,-.12,.60,.04,.15,-.14],[-.22,-.45,.28,-.71,.86,-.55]]
+ ];
+ const pose279=new Float32Array(6),angles279=new THREE.Euler(0,0,0,'YXZ'),
+  frame279=new THREE.Quaternion(),delta279=new THREE.Vector3();
+ function blade279(r,W,right,left,grip){
+  if(P.cls!=='sovalye'||(r.wm10!=='sword'&&r.wm10!=='great')||Z.kind!=='dungeon'||
+     P.hurt>0||P.whirl||P.leap||P.dashS||SET.nf12||KOR182.reduce.matches||P.act&&!DUEL279.owns())return;
+  const t=P.act?FLUID269.sample(TEMAS272.phase(P)/P.actDur,impact180(P)):1;
+  const k=r.kg170,path=cuts279[Math.min(2,P.combo||0)];
+  // If the player's attack speed cuts recovery short, the next wind-up
+  // starts at the last rendered grip rather than snapping back to guard.
+  const cache=k.cut279??={last:new Float32Array(guard279),start:new Float32Array(guard279)};
+  if(cache.stamp!==P.actStamp){
+   cache.start.set(cache.stamp+1===P.actStamp&&P.combo>0&&cache.weapon===W?cache.last:guard279);
+   cache.stamp=P.actStamp;cache.weapon=W;
+  }
+  const a=t<-.31?cache.start:t<0?path[0]:t<.32?path[1]:path[2];
+  const b=t<-.31?path[0]:t<0?path[1]:t<.32?path[2]:guard279;
+  const u=t<-.31?ease180((t+1)/.69):t<0?(1+t/.31)**1.6:
+    t<.32?1-(1-t/.32)**1.6:ease180((t-.32)/.68);
+  for(let j=0;j<6;j++)pose279[j]=lerp(a[j],b[j],u);
+  if(!P.act){
+   const gait=clamp((P.moving||0)/3.5,0,1),sway=Math.sin(r.ph||0)*gait;
+   pose279[0]+=.072*sway;pose279[1]+=.028*Math.sin(2.6*T)-.085*gait;
+   pose279[3]+=.16*sway;pose279[4]+=.19*gait;
+  }
+  cache.last.set(pose279);
+  r.yaw.getWorldQuaternion(frame279);
+  delta279.set(pose279[0],pose279[1],pose279[2]).applyQuaternion(frame279);
+  grip.lerpVectors(left,right,.5).add(delta279);
+  if(!k.drawBlade279){
+   k.original279??=new THREE.Quaternion();
+   k.original279.copy(W.quaternion);k.drawBlade279=W;
+  }
+  W.quaternion.setFromEuler(angles279.set(pose279[4],pose279[3],pose279[5],'YXZ'))
+   .premultiply(frame279).premultiply(W.parent.getWorldQuaternion(parentQ267).invert());
+  W.updateWorldMatrix(false,true);
+ }
  basicGrip267=function(r){
   if(!r||r.wm10!=='sword'||r.kg170?.s?.visible&&r.kg170.s.parent||VK72.cur||VK72.preview)return;
   const grip=EPIC266.hand(r);if(grip===null)return;
@@ -221,9 +319,7 @@ let basicGrip267=()=>{};
  u170=function(r){
   const result=draw.apply(this,arguments);
   const cord=r?.weapon?.string214;
-  if(cord?.drawn&&(!P?.act||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||P.dead||P.riding||P.jump||P.roll>0||r.roll10)){
-   cord.a.setXYZ(1,cord.x,0,cord.z);cord.a.needsUpdate=true;cord.drawn=false;
-  }
+  if(cord&&(!P?.act||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||P.dead||P.riding||P.jump||P.roll>0||r.roll10))resetBow298(cord);
   if(!P||P.rig!==r||MODE!=='play'||(Z?.kind!=='dungeon'&&Z?.kind!=='town')||!P.eq?.weapon||P.dead||P.riding||P.jump||P.roll>0||r.roll10)return result;
   const spear=P.cls==='rahibe'&&r.wm10==='spear',cross=P.cls==='arbalet'&&r.wm10==='xbow';
   const m=r.wm10,knight=P.cls==='sovalye'&&(m==='great'||m==='axe'||m==='hammer');
@@ -240,14 +336,14 @@ let basicGrip267=()=>{};
   if(P.cls==='rahip')book(r);
   if(m==='orb')return result;
   const bow=m==='bow';
-  wrist(bow?L:R,W,bow);
-  if(bow){if(W.parent===r.handL)bow214(r,W,R);return result;}
+  if(bow){if(W.parent===r.handL)bow214(r,W,R,L);return result;}
+  wrist(R,W,false);
   if(m==='blades')wrist(L,r.weaponL10,false);
   if(heavy||spear)wrist(L,W,false,true);
   if(!spear&&!cross&&!heavy||W.parent!==r.handR)return result;
   const t=P.act&&P.actDur>0?clamp(P.actT/P.actDur,0,1):0;
   // Atış sonrası kurma ve fırlatma sırasında serbest elin özgün hareketi geri gelir.
-  const release=cross&&t>.60&&t<.95?Math.sin((t-.60)/.35*Math.PI):spear&&P.act==='sp_throw'?Math.sin(t*Math.PI):0;
+  const release=cross&&SKILLPOSE279.release(P.cls,P.actSk)!==false&&t>.60&&t<.95?Math.sin((t-.60)/.35*Math.PI):spear&&P.act==='sp_throw'?Math.sin(t*Math.PI):0;
   rigid(R);rigid(L);
   const right=V[0],left=V[1],radius=reach(R,right),span=reach(L,left);
   if(!(radius>.2&&span>.2))return result;
@@ -256,6 +352,10 @@ let basicGrip267=()=>{};
   const z=named??(spear?.34:cross?.27:m==='great'?-.12:m==='scythe'||W.kor182?.kit===KIT182.get('n_yar')?-.21:.18);
   const grip=pos(V[2],r.handR),guide=V[3].set(0,cross?-.025:0,z).applyMatrix4(W.matrixWorld);
   // En küçük gerekli taşıma: destek erişemezse iki avucu birlikte yaklaştır.
+  if(heavy){
+   blade279(r,W,right,left,grip);
+   guide.set(0,0,z).applyMatrix4(W.matrixWorld).sub(pos(V[15],r.handR)).add(grip);
+  }
   const offset=V[4].subVectors(guide,left),move=V[5].copy(offset).clampLength(0,span).sub(offset);
   if(heavy){
    // Preserve the authored separation, projecting both palms together onto

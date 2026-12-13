@@ -116,3 +116,24 @@ body.hud-mob #hud #sT{--dx:-1.73;--dy:1.76}
  body:is(.hud-pc,.hud-mob) #hud :is(.hg-liq,.hg-bar>i,.hg-row>i){transition:none}
  body.hud-pc #hud .hg-orb.low::before,body.hud-pc #hud .hg-orb.hit{animation:none}
 }
+
+/* Zincir sayacı düğme içinde kalır; dokunma alanı ve tuş etiketi sabit. */
+#hud #slots #s0 .chain277{
+ display:none;position:absolute;pointer-events:none;z-index:8;bottom:9%;left:50%;transform:translateX(-50%);
+ align-items:center;gap:4px;border-radius:8px;padding:3px 5px;background:#100e0bed;box-shadow:0 0 0 1px #ab815c99}
+#hud #slots #s0[data-chain]:not([data-chain=""]) .chain277{display:flex}
+#hud .chain277 i{display:block;width:5px;height:5px;background:#4e4034;transform:rotate(45deg);box-shadow:inset 0 0 0 1px #c195604f}
+#hud [data-chain$="-3"] .chain277 i:last-child{display:none}
+#hud .chain277 i:first-child,
+#hud #s0:not([data-chain^="1"]) .chain277 i:nth-child(2),
+#hud #s0:is([data-chain^="3"],[data-chain^="4"]) .chain277 i:nth-child(3),
+#hud #s0[data-chain^="4"] .chain277 i:last-child{
+ background:#ffe8aa;box-shadow:0 0 4px #ff8839}
+html body:is(.hud-mob,.hud-pc) #hud #slots #s0:is([data-chain="2-3"],[data-chain="3-4"]){
+ box-shadow:0 0 0 1px #351609,0 0 0 3px #ffda89,0 0 12px #f47626ad,inset 0 0 9px #ffb651!important}
+html body:is(.hud-mob,.hud-pc) #hud #slots .hs .ct:not(:empty){
+ color:#fff5d8!important;font:700 clamp(13px,1.9vmin,17px)/1 system-ui,sans-serif!important;
+ font-variant-numeric:tabular-nums!important;text-shadow:0 1px 3px #000,0 0 5px #000!important}
+html body:is(.hud-mob,.hud-pc) #hud #slots .hs:focus-visible{outline:2px solid #ffe7ac;outline-offset:4px}
+html body.hud-mob #hud #hgm #mbH.low,html body.hud-pc #hud #oH.low{
+ box-shadow:0 0 0 2px #4c0c09,0 0 0 3px #ffb192,0 0 12px #f33227ab!important}

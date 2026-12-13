@@ -38,18 +38,24 @@ function lxDress154(z){if(!z||z.lt154||z.kind!=='dungeon'||!z.rooms||!z.rooms.le
   for(let q=0;q<idx.length&&L.length<n;q++){const r=z.rooms[idx[q]];
    for(let t=0;t<10;t++){const x=r.x+1.5+Math.random()*(r.w-3),y=r.y+1.5+Math.random()*(r.h-3);if(lxFree154(z,x,y,1.1)){L.push({x,y,rot:Math.random()*6.283,s:.85+Math.random()*.35,b:.6+Math.random()*.4});break;}}}});
  if(!L.length)return;
+ // Per-depth temperature, with a warm edge light in alternating rooms.
+ const palette=[0xb8d9fa,0xfec08a,0x91dccc,0xc4afff];
+ const tone=palette[Math.abs((z.ff||1)-1)%palette.length];
+ lxMat154('b').color.setHex(tone);lxDust154().color.setHex(tone);
  const gy=typeof gY10==='function'?gY10:()=>0,D=new THREE.Object3D(),C=new THREE.Color(),n=L.length;
  const bm=new THREE.InstancedMesh(lxBeamGeo154(),lxMat154('b'),n);bm.name='lt154b';const pm=new THREE.InstancedMesh(lxFlat154(1),lxMat154('p'),n);
  L.forEach((o,i)=>{const y0=gy(o.x,o.y,z);D.position.set(o.x,y0,o.y);D.rotation.set(0,o.rot,0);D.scale.set(o.s,3.1,o.s);D.updateMatrix();bm.setMatrixAt(i,D.matrix);
   D.position.set(o.x,y0+.03+i*.0004,o.y);D.rotation.set(0,o.rot,0);D.scale.set(2.6*o.s,1,2.6*o.s);D.updateMatrix();pm.setMatrixAt(i,D.matrix);
-  C.setRGB(o.b,o.b,o.b);bm.setColorAt(i,C);pm.setColorAt(i,C);});
+  C.setRGB(o.b,o.b,o.b);pm.setColorAt(i,C);
+  if(i%3===1)C.setRGB(o.b,o.b*.72,o.b*.48);
+  bm.setColorAt(i,C);});
  for(const m of[bm,pm]){m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.renderOrder=3;z.group.add(m);}
  /* toz: huzme gövdesinde, kaymaya göre eğik başlangıç; hareket köşe gölgelendiricisinde */
  const N=n*LT154.dust,pos=new Float32Array(N*3),ad=new Float32Array(N*3);let k=0;
  seeded((z.seed|0)^0x2d154,()=>{L.forEach(o=>{const c=Math.cos(o.rot),s=Math.sin(o.rot);for(let j=0;j<LT154.dust;j++){const h=Math.random(),w=(Math.random()-.5)*1.1*o.s,lx=w-1.5*h*o.s;
    pos[k*3]=o.x+lx*c;pos[k*3+1]=h*2.6;pos[k*3+2]=o.y-lx*s;ad[k*3]=Math.random();ad[k*3+1]=.4+Math.random()*.9;k++;}});});
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('aD',new THREE.BufferAttribute(ad,3));
- const pt=new THREE.Points(g,lxDust154());pt.frustumCulled=false;pt.renderOrder=4;z.group.add(pt);z.lt154n=n;}
+ const pt=new THREE.Points(g,lxDust154());pt.frustumCulled=false;pt.renderOrder=4;z.group.add(pt);z.lt154n=n;z.air154={bm,pm,pt,tone};}
 function lxHalo154(z){if(!z||z.hl154||z.kind!=='town'||LOW||typeof THREE==='undefined')return;z.hl154=1;
  const L=[];
  for(const h of z.houses||[]){if(!h.n3)continue;const cx=h.cx!=null?h.cx:h.x+h.w/2,cz=h.cz!=null?h.cz:h.y+h.h/2,ry=h.ry!=null?h.ry:Math.atan2(30-cx,26-cz),sn=Math.sin(ry),cs=Math.cos(ry),w=h.w,d=h.h;
@@ -61,4 +67,12 @@ const m=new THREE.InstancedMesh(lxFlat154(0),lxMat154('h'),L.length);m.name='hl1
  m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.renderOrder=3;z.group.add(m);z.hl154n=L.length;}
 {const _ef=enterFloor;enterFloor=function(){const b=Z;const r=_ef.apply(this,arguments);try{if(Z!==b&&Z&&Z.kind==='dungeon')lxDress154(Z);}catch(e){console.warn('lt154',e);}return r;};}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{if(z&&z.kind==='town')lxHalo154(z);else if(z&&z.kind==='dungeon')lxDress154(z);}catch(e){console.warn('lt154',e);}return r;};}
-XTICK.push(dt=>{if(LOW||!Z||!Z.lt154n)return;LT154.t+=dt;LT154.uT.value=LT154.t;const s=Math.sin(LT154.t*.5);lxMat154('b').opacity=.15+.03*s;lxMat154('p').opacity=.2+.03*s;});
+XTICK.push(dt=>{if(LOW||!Z||!Z.lt154n)return;const air=Z.air154;if(!air)return;
+ const quiet=SET.nf12||KOR182.reduce.matches;
+ air.pt.visible=!quiet&&FGOV.lv<2&&FX13.on;
+ air.bm.visible=air.pm.visible=FGOV.lv<3&&FX13.on;
+ if(LT154.zone!==Z){LT154.zone=Z;air.bm.material.color.setHex(air.tone);air.pt.material.color.setHex(air.tone);}
+ if(!quiet)LT154.t+=dt;
+ LT154.uT.value=LT154.t;
+ const s=Math.sin(LT154.t*.53)+.28*Math.sin(LT154.t*1.37);
+ air.bm.material.opacity=.235+.038*s;air.pm.material.opacity=.13+.016*s;});

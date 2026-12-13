@@ -5,6 +5,8 @@ const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+const ANDROID296=/Android/i.test(navigator.userAgent);
+if(ANDROID296)document.documentElement.classList.add('android296');
 const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QREQUEST03=SET.q==='auto'?'mid':SET.q;
 /* MSAA Orta/Yüksek'te açık; sorunlu GPU'da yalnız bu oturum için hafif bağlam. */
 const TV10=/KulMahzeniTV/.test(navigator.userAgent);
@@ -66,25 +68,37 @@ addEventListener('resize',resize);
 
 /* ---------- particles ---------- */
 class PSys{
- constructor(n,add){this.n=n;this.p=new Float32Array(n*3);this.v=new Float32Array(n*3);this.c=new Float32Array(n*3);this.s=new Float32Array(n);this.a=new Float32Array(n);
+ constructor(n,add){this.n=n;this.p=new Float32Array(n*3);this.v=new Float32Array(n*3);this.c=new Float32Array(n*3);this.s=new Float32Array(n);this.a=new Float32Array(n);this.baseAlpha=new Float32Array(n);
   this.l=new Float32Array(n);this.ml=new Float32Array(n);this.g=new Float32Array(n);this.d=new Float32Array(n);this.gr=new Float32Array(n);this.s0=new Float32Array(n);this.i=0;
+  this.liveSlots=new Int32Array(n);this.slotIndex=new Int32Array(n);this.slotIndex.fill(-1);this.colorDirty=false;
   for(let k=0;k<n;k++)this.p[k*3+1]=-999;
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(this.p,3));geo.setAttribute('color',new THREE.BufferAttribute(this.c,3));
-  geo.setAttribute('size',new THREE.BufferAttribute(this.s,1));geo.setAttribute('alpha',new THREE.BufferAttribute(this.a,1));
+  const geo=new THREE.BufferGeometry(),dynamic=(a,n)=>new THREE.BufferAttribute(a,n).setUsage(THREE.DynamicDrawUsage);
+  geo.setAttribute('position',dynamic(this.p,3));geo.setAttribute('color',dynamic(this.c,3));
+  geo.setAttribute('size',dynamic(this.s,1));geo.setAttribute('alpha',dynamic(this.a,1));
   this.mat=new THREE.ShaderMaterial({uniforms:{scale:{value:400}},transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,
    vertexShader:'attribute float size;attribute float alpha;attribute vec3 color;varying vec3 vC;varying float vA;uniform float scale;void main(){vC=color;vA=alpha;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=size*scale/-mv.z;gl_Position=projectionMatrix*mv;}',
    fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d)*vA;if(a<.01)discard;gl_FragColor=vec4(vC,a);}'});
   this.pts=new THREE.Points(geo,this.mat);this.pts.frustumCulled=false;this.pts.renderOrder=5;scene.add(this.pts);this.geo=geo;this.alive=0;}
- emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow){const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
+ emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity=1){const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
   this.p[k3]=x;this.p[k3+1]=y;this.p[k3+2]=z;this.v[k3]=vx;this.v[k3+1]=vy;this.v[k3+2]=vz;this.c[k3]=col[0];this.c[k3+1]=col[1];this.c[k3+2]=col[2];
-  this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.a[k]=1;}
- update(dt){this.sparkCount=0;if(dt<=0)return;const p=this.p,v=this.v;for(let k=0;k<this.n;k++){if(this.l[k]<=0)continue;this.l[k]-=dt;const k3=k*3;
-   if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;continue;}
+  this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.baseAlpha[k]=this.a[k]=opacity;this.colorDirty=true;
+  if(life>0&&this.slotIndex[k]<0){this.slotIndex[k]=this.alive;this.liveSlots[this.alive++]=k;}
+  else if(!(life>0)){if(this.slotIndex[k]>=0)this.removeLive(this.slotIndex[k],k);this.p[k3+1]=-999;this.a[k]=0;}}
+ removeLive(j,k){const tail=this.liveSlots[--this.alive];if(j<this.alive){this.liveSlots[j]=tail;this.slotIndex[tail]=j;}this.slotIndex[k]=-1;}
+
+ update(dt){this.sparkCount=0;if(dt<=0||!this.alive&&!this.wasLive&&!this.colorDirty)return;
+  const p=this.p,v=this.v;let j=0;while(j<this.alive){const k=this.liveSlots[j];this.l[k]-=dt;const k3=k*3;
+   if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;this.removeLive(j,k);continue;}
+   j++;
    v[k3+1]-=this.g[k]*dt;const dr=1-this.d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
-   const t=this.l[k]/this.ml[k];this.a[k]=Math.min(1,t*2.2);this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));}
-  let live=0;for(let k=0;k<this.n;k++)if(this.l[k]>0){live=1;break;}if(!live&&!this.wasLive)return;this.wasLive=live;
-  const at=this.geo.attributes;at.position.needsUpdate=at.color.needsUpdate=at.size.needsUpdate=at.alpha.needsUpdate=true;}
- clear(){for(let k=0;k<this.n;k++){this.l[k]=0;this.p[k*3+1]=-999;this.a[k]=0;}}
+   const t=this.l[k]/this.ml[k];this.a[k]=this.baseAlpha[k]*Math.min(1,t*2.2);this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));}
+  this.wasLive=this.alive>0;
+  const at=this.geo.attributes;at.position.needsUpdate=at.size.needsUpdate=at.alpha.needsUpdate=true;
+  if(this.colorDirty){at.color.needsUpdate=true;this.colorDirty=false;}}
+ clear(){
+  while(this.alive){const k=this.liveSlots[--this.alive];this.slotIndex[k]=-1;this.l[k]=0;this.p[k*3+1]=-999;this.a[k]=0;}
+  this.geo.attributes.position.needsUpdate=this.geo.attributes.alpha.needsUpdate=true;this.wasLive=false;
+ }
 }
 const PA=new PSys(LOW?1200:MID?2200:3200,true),PN=new PSys(LOW?450:MID?900:1300,false);window.PA=PA;window.PN=PN;
 const QF=LOW?.45:MID?.7:1,qn=n=>Math.max(1,Math.round(n*QF));
@@ -94,10 +108,13 @@ function sparks(x,y,z,cols,n,spd,life,size,grav){
  const count=qn(n),limit=Math.max(0,Math.min(count,Math.ceil(PA.n*.075-(PA.sparkCount||0))));
  PA.sparkCount=(PA.sparkCount||0)+limit;
  for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
-function smoke(x,y,z,n,col,size,life){for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2);}
+function smoke(x,y,z,n,col,size,life,opacity=1){for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}
-function fireBurst(x,y,z,r){sparks(x,y,z,C_FIRE,20*r,5*r,.6,.3,2);for(let i=0;i<qn(14*r);i++){const a=R(0,6.28),s=R(.5,2.5)*r;PA.emit(x,y,z,Math.cos(a)*s,R(.5,2.5),Math.sin(a)*s,R(.3,.6),R(.5,.9)*r,pick(C_FIRE),-1,3,1.5);}smoke(x,y,z,8*r,null,.9*r,1.2);}
-function frostBurst(x,y,z,r){sparks(x,y,z,C_ICE,22*r,6*r,.6,.18,5);for(let i=0;i<qn(10*r);i++){const a=R(0,6.28),s=R(.5,2)*r;PA.emit(x,y,z,Math.cos(a)*s,R(0,1),Math.sin(a)*s,R(.3,.6),R(.4,.8)*r,[.5,.8,1],0,3,1.5);}}
+function fireBurst(x,y,z,r){const v=Math.min(2.55,r);
+ SPELL282.flare(x,y,z,v);sparks(x,y,z,C_FIRE,9*v,3.8*v,.42,.085,4.8);
+ smoke(x,y,z,4*v,[.09,.062,.044],.63*v,.86,.57);}
+function frostBurst(x,y,z,r){SPELL282.frost(x,Math.max(.04,y*.48),z,Math.min(3.7,r)*1.16);
+ sparks(x,y,z,C_ICE,11*r,4.1*r,.37,.072,7.5);}
 
 /* ---------- fx meshes ---------- */
 const FXG={ring:new THREE.RingGeometry(.86,1,48),disc:new THREE.CircleGeometry(1,40),arc:new THREE.RingGeometry(.4,1,24,1,-1.2,2.4),sph:new THREE.SphereGeometry(1,14,10),plane:new THREE.PlaneGeometry(1,1),cone:new THREE.ConeGeometry(1,1,10)};
@@ -108,15 +125,23 @@ function updateFx(dt){for(let i=fxl.length-1;i>=0;i--){const f=fxl[i];f.life-=dt
  if(f.life<=0){scene.remove(f.mesh);f.mesh.traverse(o=>{if(o.material&&o.material.dispose)o.material.dispose();if(o.geometry&&o.userData.own)o.geometry.dispose();});fxl.splice(i,1);}}}
 function ringFx(x,z,col,r0,r1,life,y,op){const m=new THREE.Mesh(FXG.ring,fadeMat(col,op||.9));m.rotation.x=-Math.PI/2;m.position.set(x,y||.06,z);return addFx(m,life,(o,k)=>{o.scale.setScalar(lerp(r0,r1,easeOut(k)));o.material.opacity=(op||.9)*(1-k);});}
 function flashFx(x,y,z,col,r,life){const m=new THREE.Mesh(FXG.sph,fadeMat(col,.8));m.position.set(x,y,z);return addFx(m,life||.25,(o,k)=>{o.scale.setScalar(r*(.3+k));o.material.opacity=.8*(1-k);});}
-function boltFx(pts,col,w){const g=new THREE.BufferGeometry();const arr=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];const n=6;let px=a[0],py=a[1],pz=a[2];for(let j=1;j<=n;j++){const t=j/n,jit=j===n?0:.35;const x=lerp(a[0],b[0],t)+R(-jit,jit),y=lerp(a[1],b[1],t)+R(-jit,jit)*.5,z=lerp(a[2],b[2],t)+R(-jit,jit);arr.push(px,py,pz,x,y,z);px=x;py=y;pz=z;}}
+function boltFx(pts,col,w,fork=false){const g=new THREE.BufferGeometry();const arr=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];const n=6;let px=a[0],py=a[1],pz=a[2];for(let j=1;j<=n;j++){const t=j/n,jit=j===n?0:.35;const x=lerp(a[0],b[0],t)+R(-jit,jit),y=lerp(a[1],b[1],t)+R(-jit,jit)*.5,z=lerp(a[2],b[2],t)+R(-jit,jit);arr.push(px,py,pz,x,y,z);px=x;py=y;pz=z;}}
+ if(fork){for(let i=0;i<pts.length-1;i++){
+  const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[2]-a[2],d=Math.hypot(dx,dz);
+  if(d<.85)continue;
+  // Start on the actual jittered trunk, then splay off it without implying another hit.
+  const k=i*36+15,x=arr[k],y=arr[k+1],z=arr[k+2],sg=i%2?1:-1,rad=Math.min(.55,d*.23);
+  const mx=x+(dx*.21+dz*sg*rad*.56)/d,mz=z+(dz*.21-dx*sg*rad*.56)/d;
+  arr.push(x,y,z,mx,y+.12,mz,mx,y+.12,mz,x+(dx*.39+dz*sg*rad)/d,y-.1,z+(dz*.39-dx*sg*rad)/d);
+ }}
  g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:true,blending:THREE.AdditiveBlending}));l.userData.own=1;
  addFx(l,.18,(o,k)=>{o.material.opacity=1-k;});const l2=l.clone();l2.material=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,blending:THREE.AdditiveBlending});addFx(l2,.1,(o,k)=>{o.material.opacity=1-k;});}
 
 /* ---------- decals ---------- */
 const decalGeo=new THREE.PlaneGeometry(1,1);
 /* Yalnız darbelerin zeminde bıraktığı görsel katman. */
-const GROUND_IMPACT_OPACITY=.63;
-function impactDecal(tex,x,z,size,col,op,life){return decal(tex,x,z,size,col,op*GROUND_IMPACT_OPACITY,life);}
+const GROUND_IMPACT_OPACITY=.63, SURFACE_HAZE276=.40;
+function impactDecal(tex,x,z,size,col,op,life){return decal(tex,x,z,size,col,op*GROUND_IMPACT_OPACITY*SURFACE_HAZE276,life);}
 const DMP10=[];function decalFree10(m){if(m&&m.material&&DMP10.length<160){m.material.map=null;DMP10.push(m.material);}}
 function decal(tex,x,z,size,col,op,life,blend,zone){const ZZ=zone||Z;if(!ZZ)return;const dm=DMP10.pop()||new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});dm.map=tex;dm.color.set(col||0xffffff);dm.opacity=op||1;const bl=blend?THREE.AdditiveBlending:THREE.NormalBlending;if(dm.blending!==bl){dm.blending=bl;dm.needsUpdate=true;}const m=new THREE.Mesh(decalGeo,dm);
  m.rotation.x=-Math.PI/2;m.rotation.z=R(0,6.28);m.position.set(x,.012+(ZZ.decals.length%40)*.0003,z);m.scale.setScalar(size);ZZ.group.add(m);const d={m,life:life||25,max:life||25,op:op||1};ZZ.decals.push(d);
@@ -124,13 +149,42 @@ function decal(tex,x,z,size,col,op,life,blend,zone){const ZZ=zone||Z;if(!ZZ)retu
 function updateDecals(dt){if(!Z)return;for(let i=Z.decals.length-1;i>=0;i--){const d=Z.decals[i];if(d.life>900)continue;d.life-=dt;if(d.life<4)d.m.material.opacity=d.op*Math.max(0,d.life/4);if(d.life<=0){Z.group.remove(d.m);decalFree10(d.m);Z.decals.splice(i,1);}}}
 
 /* ---------- lights ---------- */
-const DL=[];let lightSort=0,lightCand=[];
+const DL=[];let lightSort=0,lightCand=[],lightZone277=null;
 function addLight(x,y,z,c,i,t){DL.push({x,y,z,c:new THREE.Color(c),i,t,max:t});}
 function updateLights(dt,T){
  for(let i=DL.length-1;i>=0;i--){DL[i].t-=dt;if(DL[i].t<=0)DL.splice(i,1);}
- lightSort-=dt;if(lightSort<=0&&Z){lightSort=.25;lightCand=Z.lights.filter(l=>Math.abs(l.x-P.x)<15&&Math.abs(l.z-P.z)<15).sort((a,b)=>dist(a.x,a.z,P.x,P.z)-dist(b.x,b.z,P.x,P.z));}
- const dyn=DL.slice().sort((a,b)=>b.i-a.i).slice(0,2);let li=0;
- for(const d of dyn){if(li>=LP.length)break;const l=LP[li++];l.position.set(d.x,d.y,d.z);l.color.copy(d.c);l.intensity=d.i*(d.t/d.max);l.distance=9;}
+ rankLights277(dt,T);
+}
+function rankLights277(dt,T){
+ lightSort-=dt;
+ if(Z&&(lightSort<=0||lightZone277!==Z)){
+  lightZone277=Z;lightSort=.25;lightCand.length=0;
+  // Keep only lights that can reach an existing pool slot.
+  for(const l of Z.lights){
+   const x=l.x-P.x,z=l.z-P.z;
+   if(Math.abs(x)>=15||Math.abs(z)>=15)continue;
+   const d=x*x+z*z;let i=lightCand.length;
+   while(i>0){
+    const o=lightCand[i-1],dx=o.x-P.x,dz=o.z-P.z;
+    if(dx*dx+dz*dz<=d)break;
+    i--;
+   }
+   if(i>=LP.length)continue;
+   for(let j=Math.min(LP.length-1,lightCand.length);j>i;j--)lightCand[j]=lightCand[j-1];
+   lightCand[i]=l;
+  }
+ }
+ // Rank by remaining brightness. A fading burst frees its slot naturally.
+ let first=null,second=null,top=0,next=0,li=0;
+ for(const d of DL){
+  const power=d.i*d.t/d.max;
+  if(power>top){second=first;next=top;first=d;top=power;}
+  else if(power>next){second=d;next=power;}
+ }
+ for(;li<2&&li<LP.length;li++){
+  const d=li?second:first;if(!d)break;
+  const l=LP[li];l.position.set(d.x,d.y,d.z);l.color.copy(d.c);l.intensity=li?next:top;l.distance=9;
+ }
  for(const s of lightCand){if(li>=LP.length)break;const l=LP[li++];l.position.set(s.x,s.y,s.z);l.color.setHex(s.c);l.distance=s.r||8.5;
   l.intensity=s.i*(s.fl?(.82+.12*Math.sin(T*9+s.x)+.08*Math.sin(T*23+s.z)):1);}
  for(;li<LP.length;li++)LP[li].intensity=0;
@@ -154,8 +208,10 @@ function gameView03(){
  return innerWidth<innerHeight?tall03:wide03;
 }
 function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.body.classList.contains('mob')?.81:1.35,view=gameView03(),
- h=(view?view.h:port?19:13.8)*cam.zoom*cm,back=(view?view.back:port?9:7.6)*cam.zoom*cm;
- const k=snap?1:1-Math.exp(-dt*7);{const kk=1-Math.exp(-dt*2.6);CLA.x=lerp(CLA.x,(INP.mv.x||0)*CLA.m,kk);CLA.z=lerp(CLA.z,(INP.mv.z||0)*CLA.m*.8,kk);}const lx=CLA.x,lz=CLA.z;cam.x=lerp(cam.x,P.x+lx,k);cam.z=lerp(cam.z,P.z+lz,k);
+ focus=!snap&&MODE==='play'&&Z?.kind==='dungeon'&&CAM7.zone===Z&&!P.dead&&cam.zoom>.8&&cam.zoom<1.3,
+ zoom=cam.zoom*cm*(focus?CAM7.m:1)*(ANDROID296&&view===wide03?1.18:1),
+ h=(view?view.h:port?19:13.8)*zoom,back=(view?view.back:port?9:7.6)*zoom;
+ const k=snap?1:1-Math.exp(-dt*7);{const kk=1-Math.exp(-dt*2.6);CLA.x=lerp(CLA.x,(INP.mv.x||0)*CLA.m,kk);CLA.z=lerp(CLA.z,(INP.mv.z||0)*CLA.m*.8,kk);}const lx=CLA.x+(focus?CAM7.x:0),lz=CLA.z+(focus?CAM7.z:0);cam.x=lerp(cam.x,P.x+lx,k);cam.z=lerp(cam.z,P.z+lz,k);
  const s=cam.shake*cam.shake*.48*(SET.shkM==null?1:SET.shkM);
  const phase=cam.shakePhase=((cam.shakePhase||0)+dt*53)%(20*Math.PI);
  const sx=s*Math.sin(phase)*.5,sz=s*Math.sin(phase*1.3)*.4;cam.shake=Math.max(0,cam.shake-dt*2.2);

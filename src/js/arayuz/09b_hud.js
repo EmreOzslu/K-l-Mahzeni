@@ -28,7 +28,7 @@ addEventListener('resize',()=>reflowHud(60));addEventListener('orientationchange
 function padKey(i){return PAD.glyph?['✕','□','△','R1','R2','○','↓'][i]:(HMODE==='mob'?'':['Spc','1','2','3','4','⇧','T'][i]);}
 function nextLocked(i){if(!P||!CLASSES[P.cls])return null;const L=CLASSES[P.cls].sk.filter(k=>SKILLS[k]&&(SKILLS[k].lvl||1)>P.lvl&&!P.load.includes(k)).sort((x,y)=>SKILLS[x].lvl-SKILLS[y].lvl);let n=0;for(let j=0;j<i;j++)if(!P.load[j])n++;return L[n]||null;}
 function skillBtnHTML(i){const key=P.load[i];const sk=key&&SKILLS[key];const nl=!sk&&nextLocked(i);const ic=sk?ICON[sk.ic]:nl?ICON[SKILLS[nl].ic]||ICON.empty:ICON.empty;
- return `<div class="ic${nl?' lk':''}"><svg viewBox="0 0 24 24">${ic}</svg></div>${nl?`<span class="lkv">Sv ${SKILLS[nl].lvl}</span>`:''}<div class="cd"></div><span class="ct"></span><span class="k">${padKey(i)}</span>${i?'':'<i class="hg-ico hg-skull"></i>'}`;}
+ return `<div class="ic${nl?' lk':''}"><svg viewBox="0 0 24 24">${ic}</svg></div>${nl?`<span class="lkv">Sv ${SKILLS[nl].lvl}</span>`:''}<div class="cd"></div><span class="ct"></span><span class="k">${padKey(i)}</span>${i?'':'<i class="hg-ico hg-skull"></i><span class="chain277" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'}`;}
 function autoLoad(){if(!P||!P.cls||!CLASSES[P.cls])return false;if(!Array.isArray(P.load))P.load=[];while(P.load.length<5)P.load.push(null);P.load.length=5;const CS=CLASSES[P.cls].sk;for(let i=0;i<5;i++){const k=P.load[i];if(k&&(!SKILLS[k]||!CS.includes(k)||(SKILLS[k].lvl||1)>P.lvl)){P.load[i]=null;}}for(let i=0;i<5;i++)for(let j=0;j<i;j++)if(P.load[i]&&P.load[i]===P.load[j])P.load[i]=null;if(!P.load[0]){const f=CS.find(k=>SKILLS[k]&&(SKILLS[k].lvl||1)<=P.lvl&&!P.load.includes(k));if(f)P.load[0]=f;}if(P.skSeen)P.skSeen=P.skSeen.filter(k=>P.load.includes(k)||CS.includes(k));const L=CLASSES[P.cls].sk.filter(k=>SKILLS[k]&&(SKILLS[k].lvl||1)<=P.lvl).sort((a,b)=>(SKILLS[a].lvl||1)-(SKILLS[b].lvl||1));P.skSeen=P.skSeen||[];let ch=false;for(const k of L){const fresh=!P.skSeen.includes(k);if(fresh)P.skSeen.push(k);if(!fresh&&!P.load.some((x,i)=>i>0&&!x))continue;if(!fresh&&P.skLock)continue;if(P.load.includes(k))continue;const j=P.load.findIndex((x,i)=>i>0&&!x);const j0=P.load[0]?j:0;if(j0>=0){P.load[j0]=k;ch=true;if(MODE==='play')msg('Yeni beceri yerleşti: <b>'+esc(SKILLS[k].n)+'</b>');}}return ch;}
 function refreshSkillBtns(){try{autoLoad();}catch(e){}HUDSIG=(P.load||[]).join(',')+'|'+P.lvl;for(let i=0;i<5;i++){const b=$('#s'+i);if(!b)continue;b.innerHTML=skillBtnHTML(i);b.classList.toggle('empty',!P.load[i]);const c=P.load[i]&&SKILLS[P.load[i]]&&SKILLS[P.load[i]].el;b.style.setProperty('--ec',c?ELC[c]:'#f0d9b0');b.classList.remove('red','vio','grn');if(HMODE==='mob'&&i>0)b.classList.add(c==='cold'?'vio':c==='light'?'grn':'red');HC['#s'+i+' .cdbackground']=null;HC['#s'+i+' .ctt']=null;}
  [['sR',5],['sT',6]].forEach(([id,i])=>{const k=$('#'+id+' .k');if(k)k.textContent=padKey(i);});
@@ -55,6 +55,13 @@ function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0'
  setS('#lowhp','opacity',low?(.5+Math.sin(T*6)*.3).toFixed(2):'0');
  if(low){HC.beat=(HC.beat||0)-dt;if(HC.beat<=0){HC.beat=.9;sfx('beat');}}
  for(let i=0;i<5;i++){const key=P.load[i];if(!key)continue;const cd=P.cds[key]||0,mx=P.cdMax[key]||1;const f=cd>0?cd/mx:0;const el=$('#s'+i);
+  if(i===0&&el){
+   const kind=SKILLS[key]?.a,arc=kind==='arc',ranged=kind==='proj';
+   const count=arc&&hasM('combo4')?4:3;
+   const step=P.comboT>0&&!P.dead&&(arc||ranged)?1+(arc?P.combo:P.pc)||0:0;
+   const state=step>0?step+'-'+count:'';
+   if(el.dataset.chain!==state)el.dataset.chain=state;
+  }
   const was=HC['rd'+i];HC['rd'+i]=cd>0;if(was&&cd<=0){el.classList.remove('ready');void el.offsetWidth;el.classList.add('ready');sfx('ready');}
   setS('#s'+i,'--hg-lv',f.toFixed(2));setS('#s'+i+' .cd','background',f>0?`conic-gradient(from 0deg,rgba(255,200,120,.0) 0,rgba(0,0,0,.72) 0 ${(f*360).toFixed(0)}deg,transparent 0)`:'none');setT('#s'+i+' .ct',cd>0?(cd>=3?Math.ceil(cd):(Math.ceil(cd*10)/10).toFixed(1)):'');
   const c=SKILLS[key].cost*ST.costMul;const ok=ST.bloodMagic?P.hp>c*1.2:P.mp>=c;if(el.classList.contains('no')===ok)el.classList.toggle('no',!ok);}
@@ -78,11 +85,17 @@ function flaskFx(i){const e=$('#f'+i);if(!e)return;e.classList.remove('drink');v
  const r1=e.getBoundingClientRect(),r2=o.getBoundingClientRect();for(let k=0;k<7;k++){const d=document.createElement('i');d.className='fsp '+(i?'m':'h');d.style.left=(r1.left+r1.width/2)+'px';d.style.top=(r1.top+r1.height*.35)+'px';
   d.style.setProperty('--dx',(r2.left+r2.width*(.3+Math.random()*.4)-r1.left-r1.width/2)+'px');d.style.setProperty('--dy',(r2.top+r2.height*(.35+Math.random()*.4)-r1.top-r1.height*.35)+'px');d.style.animationDelay=(k*.045)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),900);}}
 /* minimap (circular, inside the thorn ring) */
-const mmc=$('#mm').getContext('2d');let mmT=0;
+const mmc=$('#mm').getContext('2d');let mmT=0,mmBg275=null,mmShade275=null;
 function drawMap(){if(!Z)return;const W=Z.W,H=Z.H,cw=200,s=Math.min(cw/30,4.2)*(cam.zoom>1.1?.8:1),ox=cw/2-P.x*s,oy=cw/2-P.z*s;
- mmc.clearRect(0,0,cw,cw);const g=mmc.createRadialGradient(100,100,10,100,100,100);g.addColorStop(0,'#1a130d');g.addColorStop(1,'#050302');mmc.fillStyle=g;mmc.fillRect(0,0,cw,cw);
+ mmc.clearRect(0,0,cw,cw);if(!mmBg275){mmBg275=mmc.createRadialGradient(100,100,10,100,100,100);mmBg275.addColorStop(0,'#1a130d');mmBg275.addColorStop(1,'#050302');}
+ mmc.fillStyle=mmBg275;mmc.fillRect(0,0,cw,cw);
  const x0=Math.max(0,Math.floor(P.x-cw/2/s)),x1=Math.min(W,Math.ceil(P.x+cw/2/s)),y0=Math.max(0,Math.floor(P.z-cw/2/s)),y1=Math.min(H,Math.ceil(P.z+cw/2/s));
- for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const k=y*W+x;if(!Z.seen[k])continue;const c=Z.grid[k];if(c===0)mmc.fillStyle='rgba(150,132,108,.62)';else if(c===2)mmc.fillStyle=Z.act===2?'rgba(255,90,20,.7)':'rgba(40,160,150,.7)';else continue;mmc.fillRect(ox+x*s,oy+y*s,s+.6,s+.6);}
+ let lastTile=-1;const accent=Z.act===2?'rgba(255,90,20,.7)':'rgba(40,160,150,.7)';
+ for(let y=y0;y<y1;y++){const row=y*W,py=oy+y*s;for(let x=x0;x<x1;x++){
+  const k=row+x;if(!Z.seen[k])continue;const c=Z.grid[k];if(c!==0&&c!==2)continue;
+  if(c!==lastTile){lastTile=c;mmc.fillStyle=c===0?'rgba(150,132,108,.62)':accent;}
+  mmc.fillRect(ox+x*s,py,s+.6,s+.6);
+ }}
  mmc.strokeStyle='rgba(20,12,6,.9)';mmc.lineWidth=1;
  for(const it of Z.inter){if(it.used||it.hidden||it.well21)continue;const k=Math.floor(it.z)*W+Math.floor(it.x);if(!Z.seen[k])continue;const X=ox+it.x*s,Y=oy+it.z*s;mmc.fillStyle=it.kind==='portal'||it.kind==='bossexit'?'#3fe0cc':it.kind==='shrine'?'#ffe080':it.kind==='breach'?'#c060ff':it.kind==='cchest'?'#ff3030':'#f1c15a';
   mmc.save();mmc.translate(X,Y);mmc.rotate(Math.PI/4);mmc.fillRect(-3.5,-3.5,7,7);mmc.strokeRect(-3.5,-3.5,7,7);mmc.restore();}
@@ -90,4 +103,5 @@ function drawMap(){if(!Z)return;const W=Z.W,H=Z.H,cw=200,s=Math.min(cw/30,4.2)*(
  for(const a of (Z.allies||[]))if(!a.dead){mmc.fillStyle='#7fe0a0';mmc.fillRect(ox+a.x*s-1.5,oy+a.z*s-1.5,3,3);}
  try{mmParty(ox,oy,s);}catch(e){}try{mmX(ox,oy,s);}catch(e){}
  mmc.save();mmc.translate(100,100);mmc.rotate(-P.face+Math.PI);mmc.fillStyle='#fff4d8';mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(0,-7);mmc.lineTo(5,6);mmc.lineTo(0,3);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();mmc.restore();
- const v=mmc.createRadialGradient(100,100,70,100,100,100);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.75)');mmc.fillStyle=v;mmc.fillRect(0,0,cw,cw);}
+ if(!mmShade275){mmShade275=mmc.createRadialGradient(100,100,70,100,100,100);mmShade275.addColorStop(0,'rgba(0,0,0,0)');mmShade275.addColorStop(1,'rgba(0,0,0,.75)');}
+ mmc.fillStyle=mmShade275;mmc.fillRect(0,0,cw,cw);}

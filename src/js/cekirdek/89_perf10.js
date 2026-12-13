@@ -12,11 +12,7 @@ loadSamples=function(){if(!AU.ctx)return;if(!SND10.t0){SND10.t0=performance.now(
 const DLP10=[];
 addLight=function(x,y,z,c,i,t){let d=DLP10.pop();if(!d)d={c:new THREE.Color()};d.x=x;d.y=y;d.z=z;d.c.set(c);d.i=i;d.t=t;d.max=t;DL.push(d);if(DL.length>24){const o=DL.shift();DLP10.push(o);}};
 updateLights=function(dt,T){for(let i=DL.length-1;i>=0;i--){const d=DL[i];d.t-=dt;if(d.t<=0){DL[i]=DL[DL.length-1];DL.pop();DLP10.push(d);}}
- lightSort-=dt;if(lightSort<=0&&Z){lightSort=.25;lightCand.length=0;for(const l of Z.lights)if(Math.abs(l.x-P.x)<15&&Math.abs(l.z-P.z)<15)lightCand.push(l);lightCand.sort((a,b)=>dist(a.x,a.z,P.x,P.z)-dist(b.x,b.z,P.x,P.z));}
- let a=null,b=null;for(const d of DL){if(!a||d.i>a.i){b=a;a=d;}else if(!b||d.i>b.i)b=d;}
- let li=0;for(const d of[a,b]){if(!d||li>=LP.length)continue;const l=LP[li++];l.position.set(d.x,d.y,d.z);l.color.copy(d.c);l.intensity=d.i*(d.t/d.max);l.distance=9;}
- for(const s of lightCand){if(li>=LP.length)break;const l=LP[li++];l.position.set(s.x,s.y,s.z);l.color.setHex(s.c);l.distance=s.r||8.5;l.intensity=s.i*(s.fl?(.82+.12*Math.sin(T*9+s.x)+.08*Math.sin(T*23+s.z)):1);}
- for(;li<LP.length;li++)LP[li].intensity=0;};
+ rankLights277(dt,T);};
 /* --- devasa katlar: profil başına eşzamanlı düşman tavanı; fazlası "dalga yedeği" olarak uyur, temizledikçe ileride uyanır --- */
 function cap10(){return LOW?90:(typeof MID!=='undefined'&&MID)?120:150;}
 {const _sz=spawnZone;spawnZone=function(z){const r=_sz.apply(this,arguments);try{if(!z||!z.big9||!z.enemies||(NET.on&&!NET.host))return r;const cap=cap10();const L=z.enemies.filter(e=>!e.dead);if(L.length<=cap)return r;

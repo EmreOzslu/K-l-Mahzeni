@@ -1,5 +1,5 @@
 /* ================= SEZON 1 · KÜL YAĞMURLARI ================= */
-const S1IMG=n=>(typeof S1DATA!=='undefined'&&S1DATA[n])||ASSET_BASE+'season/'+n+'.webp';
+const S1IMG=n=>{const url=typeof S1DATA!=='undefined'&&S1DATA[n];return typeof url==='string'?(url.startsWith('assets/')?ASSET_BASE+url.slice(7):url):ASSET_BASE+'season/'+n+'.webp';};
 PERSIST.push('s1');
 function S1(){P.s1=P.s1||{kr:0,krT:0,rk:0,re:0,cl:[],shop:0};return P.s1;}
 /* 1) Başlık ekranı: sezon logosu */
@@ -12,7 +12,7 @@ function s1fx(){let d=document.getElementById('s1fx');if(!d){d=document.createEl
 XTICK.push(dt=>{if(!P||MODE!=='play')return;const ind=inDungeon()&&!P.dead;
  if(!ind){if(S1F.on){S1F.on=0;document.body.classList.remove('s1storm');}return;}
  if(!S1F.on){S1F.t-=dt;if(S1F.t<=0){S1F.on=22;S1F.e=0;document.body.classList.add('s1storm');s1fx();s1Splash();sfx('s1_storm');banner('Kül Fırtınası','22 saniye · öldürdüğün her şey Kül Kristali bırakır, ganimet bollaşır');}}
- else{S1F.on-=dt;S1F.e-=dt;if(S1F.e<=0){S1F.e=1.3;for(let i=0;i<2;i++){const an=R(0,6.28),d=R(2,7);const x=P.x+Math.cos(an)*d,z=P.z+Math.sin(an)*d;if(!blocked(x,z,.2))after(i*.3,()=>{tele({shape:'circle',x,z,r:1.3,delay:1.15,dmg:ST.maxHp*.045,el:'fire',own:'e',src:null,net:1,col:0xff5a20,onRes:()=>{smoke(x,.1,z,4);}});flashFx(x,6,z,0xff7a30,.7,.5);});}}
+ else{S1F.on-=dt;S1F.e-=dt;if(S1F.e<=0){S1F.e=1.3;for(let i=0;i<2;i++){const an=R(0,6.28),d=R(2,7);const x=P.x+Math.cos(an)*d,z=P.z+Math.sin(an)*d;if(!blocked(x,z,.2))after(i*.3,()=>{tele({shape:'circle',x,z,r:1.3,delay:1.15,dmg:ST.maxHp*.045,el:'fire',own:'e',src:null,net:1,col:0xff5a20,onRes:()=>{smoke(x,.1,z,4,null,.3,.6,SURFACE_HAZE276);}});flashFx(x,6,z,0xff7a30,.7,.5);});}}
   if(S1F.on<=0){S1F.on=0;S1F.t=R(55,85);document.body.classList.remove('s1storm');if(S1F.acc){llPush(`<b style="color:#ff9a50">Fırtına dindi</b> · +${S1F.acc} Kül Kristali`);S1F.acc=0;}save();}}});
 function s1Splash(){const d=document.createElement('div');d.className='s1splash';d.innerHTML=`<img src="${S1IMG('s1_smoke')}">`;document.body.appendChild(d);setTimeout(()=>d.remove(),3200);}
 {const _ke=killEnemy;killEnemy=function(e,s,info){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&S1F.on>0&&!e.summon){const S=S1();const n=e.boss?20:e.rar>=2?5:1;S.kr+=n;S.krT+=n;S.rk++;S1F.acc+=n;sfx('crystal');if(e.rar>=2||e.boss)S.re++;

@@ -276,13 +276,13 @@
  }
  const sword267=[
   [[0,{aR:-.54,aL:-.73}],[.16,{aR:-1.02,aL:-.86,aRz:-.32,chY:.19,lg:.10}],
-   [.30,{aR:-1.72,aL:-1.34,aRz:-.68,aLz:.26,chX:-.10,chY:.72,chZ:.10,lg:.23}],
-   [.44,{aR:-1.22,aL:-1.05,aRz:.51,aLz:-.35,chX:.22,chY:-.64,chZ:-.13,lg:.30,fw:.13}],
-   [.64,{aR:-.79,aL:-.84,aRz:.71,chY:-.79,chX:.19,lg:.16}],[1,{aR:-.54,aL:-.73}]],
+   [.30,{aR:-1.72,aL:-1.34,aRz:-.97,aLz:.31,chX:-.16,chY:.98,chZ:.18,lg:.23}],
+   [.44,{aR:-1.22,aL:-1.05,aRz:.76,aLz:-.39,chX:.24,chY:-.81,chZ:-.13,lg:.30,fw:.13}],
+   [.64,{aR:-.79,aL:-.84,aRz:.95,chY:-1.02,chX:.19,lg:.16}],[1,{aR:-.54,aL:-.73}]],
   [[0,{aR:-.62,aL:-.79}],[.17,{aR:-.91,aL:-1.07,aRz:.34,chY:-.38,chZ:-.09,lg:.10}],
-   [.29,{aR:-1.65,aL:-1.71,aRz:.62,aLz:-.45,chX:-.11,chY:-.78,lg:.28}],
-   [.42,{aR:-1.49,aL:-1.22,aRz:-.44,aLz:.32,chX:.16,chY:.58,chZ:.078,lg:.23,fw:.14}],
-   [.65,{aR:-1.09,aL:-.91,aRz:-.57,chY:.69,chX:.12,lg:.13}],[1,{aR:-.62,aL:-.79}]],
+   [.29,{aR:-1.65,aL:-1.71,aRz:.94,aLz:-.52,chX:.16,chY:-1.02,lg:.28}],
+   [.42,{aR:-1.49,aL:-1.22,aRz:-.68,aLz:.38,chX:.03,chY:.78,chZ:.078,lg:.23,fw:.14}],
+   [.65,{aR:-1.78,aL:-1.28,aRz:-.86,chY:.99,chX:-.11,lg:.13}],[1,{aR:-.62,aL:-.79}]],
   [[0,{aR:-.58,aL:-.8}],[.16,{aR:-1.23,aL:-1.13,aRz:-.36,chY:.28,lg:.17}],
    [.315,{aR:-2.55,aL:-1.97,aRz:-.41,aLz:.25,chX:-.29,chY:.40,chZ:.066,lg:.26}],
    [.435,{aR:-.86,aL:-.95,aRz:.37,aLz:-.22,chX:.43,chY:-.43,chZ:-.075,lg:.37,fw:.19}],
@@ -298,7 +298,8 @@
    row.push(chains[c]?name:'c17_'+c+'_'+i);
   }
  }
- function active(r){return P&&r===P.rig&&CLS17.on&&Z?.kind==='dungeon'&&(gate180(P,r)||LOW&&P.cls==='sovalye'&&r.wm10==='sword'&&EPIC266.hand(r)!==null&&!P.whirl&&!P.ail?.frozen)&&
+ function active(r){return P&&r===P.rig&&CLS17.on&&Z?.kind==='dungeon'&&(gate180(P,r)||LOW&&P.cls==='sovalye'&&MODE==='play'&&!P.dead&&!P.riding&&
+   !P.jump&&!P.leap&&!P.roll&&!P.dashS&&!r.roll10&&!P.whirl&&!P.ail?.frozen)&&
   P.eq?.weapon&&r.weapon?.visible&&guard[P.cls];}
  function primary(p){return p.actSk&&p.actSk===SKILLS[basic[p.cls]]&&p.load[0]===basic[p.cls]&&p.act!=='rollstrike'&&p.act!=='combo3';}
  // Koşuda öne yük, omuzların karşı dönüşü, yan ağırlık, hareketli gard,
@@ -419,6 +420,22 @@
   r.kneeR.rotation.x=lerp(r.kneeR.rotation.x,knee-step*.31,w);
   r.hips.position.y-=w*.074*knee*knee;
  }
+ // The front foot catches the bow lift; pelvis and chest counter-rotate.
+ // Existing marked foot placements are still pinned by FULL268.
+ function bowBody298(r,p,phase,cue){
+  if(r.wm10!=='bow'||p.cls!=='avci'||SKILLPOSE279.release(p.cls,p.actSk)===false||
+     p.hurt>.22||SET.nf12||KOR182.reduce.matches||!r.full268?.on)return;
+  const lift=ease180(phase/Math.max(.06,cue*.79));
+  const u=unit180((phase-cue)/Math.max(.1,1-cue)),tail=1-ease180((u-.16)/.75),w=lift*tail;
+  const loose=Math.sin(Math.PI*unit180(u/.57));
+  const stable=1-unit180((p.moving||0)/3.2)*.68;
+  r.chest.rotation.y+=w*(.42-.16*loose);
+  r.chest.rotation.z+=w*(.075-.043*loose);
+  r.chest.rotation.x-=w*(.028+.08*loose);
+  r.head.rotation.y-=w*(.38-.17*loose);
+  r.head.rotation.z-=w*.062;
+  if(stable>.55){r.hips.rotation.y-=w*.115*stable;r.hips.position.z+=w*.03*stable;r.hips.position.x-=w*.031*stable;}
+ }
  const draw=animRig,original=attack180,sample=klip125.uygula;
  klip125.uygula=function(r,dt,s){
   const result=sample.apply(this,arguments),m=r.m215;
@@ -477,7 +494,10 @@
    if(r.m215)r.m215.bridge=null;
    const result=draw.apply(this,arguments);recover(r,dt);return result;
   }
-  if(!dt||!s||!active(r)){
+  const skill=dt&&s&&P&&r===P.rig&&!SET.nf12&&!KOR182.reduce.matches&&SKILLPOSE279.find(P.cls,P.actSk);
+  const authored=skill?.mode==='pose'&&MODE==='play'&&Z?.kind==='dungeon'&&CLS17.on&&
+   SET.motion180!==false&&!!P.act&&!P.dead&&!P.roll&&!P.leap&&!P.dashS&&!P.whirl&&!P.riding&&!P.jump&&!P.ail?.frozen&&r.chest&&r.armR&&r.armL;
+  if(!dt||!s||!active(r)&&!authored){
    if(r?.m215){r.m215.flow=0;r.m215.pending=false;r.m215.w=0;r.m215.pace=0;r.m215.bridge=null;}
    return draw.apply(this,arguments);
   }
@@ -486,17 +506,17 @@
   const speed=unit180((s.spd||0)/4.2);
   m.pace+=(speed-m.pace)*(1-Math.exp(-dt*(speed>m.pace?14:10)));
   m.start=speed-m.pace;
-  const show=spell261[c];
+  const fresh=skill,show=fresh?.mode==='pose'?fresh:spell261[c];
   if(show&&s.act&&s.act===p.act&&s.actDur>0&&p.actSk===SKILLS[show.skill]&&p.act!=='rollstrike'&&
-    (!show.weapon||r.wm10===show.weapon)&&(!r.vA||r.vA.n===show.mask||(!show.weapon&&r.vA.n==='v_balyoz'))){
+    (!show.weapon||r.wm10===show.weapon)&&(fresh===show||!r.vA||r.vA.n===show.mask||(!show.weapon&&r.vA.n==='v_balyoz'))){
    if(r.vA)r.vA=null;
-   if(m.showStamp!==p.actStamp){m.showStamp=p.actStamp;m.showContact=show.skill==='b_sacma'&&p.actContactStamp07===p.actStamp?clamp((p.actContact07-.1)/p.actDur,.04,.9):impact180(p);}
+   if(m.showStamp!==p.actStamp){m.showStamp=p.actStamp;m.showContact=fresh===show?SKILLPOSE279.contact(p,show):show.skill==='b_sacma'&&p.actContactStamp07===p.actStamp?clamp((p.actContact07-.1)/p.actDur,.04,.9):impact180(p);}
    const view=m.view,phase=unit180(s.actT/s.actDur);
    view.spd=s.spd;view.T=s.T;view.hurt=s.hurt;view.actDur=s.actDur;view.act=show.id;
    view.actFeetT=s.actDur*remap180(phase,m.showContact,show.cue);
    view.actT=s.actDur*FLUID269.remap(phase,m.showContact,show.cue);m.w=0;m.flow=0;
    if(c==='avci'){r.cbS10=p.actStamp;r.cb10=0;}
-   const out=draw.call(this,r,dt,view);FULL268.apply(r,c,phase,m.showContact,2,s.spd,view.act,true);bridge263(r,m,s,true,m.showContact);return out;
+   const out=draw.call(this,r,dt,view);FULL268.apply(r,c,phase,m.showContact,2,s.spd,view.act,true);bowBody298(r,p,phase,m.showContact);bridge263(r,m,s,true,m.showContact);return out;
   }
   if(s.act&&s.act===p.act&&s.actDur>0&&primary(p)){
    // 64_anim bütün sınıflarda temel saldırıyı aynı üç hareketle maskeliyordu.
@@ -523,12 +543,14 @@
    const back=(phase-contact)/Math.max(.1,1-contact);
    m.w=m.edge*(1-ease180(phase/Math.max(.025,.62*contact)))+ease180((back-.5)*2);
    const out=draw.call(this,r,dt,view);
-   finish(r,m,c);EPIC266.weight(r,c,phase,contact,m.i);FULL268.apply(r,c,phase,contact,m.i,s.spd,view.act);bridge263(r,m,s,true,contact);return out;
+   finish(r,m,c);EPIC266.weight(r,c,phase,contact,m.i);FULL268.apply(r,c,phase,contact,m.i,s.spd,view.act);bowBody298(r,p,phase,contact);bridge263(r,m,s,true,contact);return out;
   }
   const result=draw.apply(this,arguments);
   if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;m.bridge=null;return result;}
   m.w+=(1-m.w)*(1-Math.exp(-dt*gait[c][5]));
   finish(r,m,c);bridge263(r,m,s,false,0);
+  if(c==='sovalye'&&(r.wm10==='sword'||r.wm10==='great')&&!p.roll&&!p.jump&&!p.dashS&&!p.leap)
+   FULL268.guard(r,m.w*(1-ease180(m.pace*2.6)));
   return result;
  };
 }

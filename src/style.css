@@ -1096,7 +1096,7 @@ body.mob #xhud2 .xs{width:30px;height:30px}body.mob #xhud2 .xs svg{width:16px;he
 #s1title{display:block;width:min(560px,82vw);margin:0 auto -6px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(255,80,20,.25));animation:s1glow 4s ease-in-out infinite}
 #startO h1.s1h{font-size:clamp(16px,2.6vw,24px)!important;letter-spacing:.35em;opacity:.8;margin:2px 0 8px}
 @keyframes s1glow{50%{filter:drop-shadow(0 6px 18px rgba(0,0,0,.8)) drop-shadow(0 0 34px rgba(255,90,20,.45))}}
-#s1fx{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.5s;background:radial-gradient(ellipse at 50% 120%,rgba(255,70,10,.18),transparent 60%),linear-gradient(180deg,rgba(60,20,8,.25),transparent 40%)}
+#s1fx{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.5s;background:radial-gradient(ellipse at 50% 120%,rgba(255,70,10,.072),transparent 60%),linear-gradient(180deg,rgba(60,20,8,.10),transparent 40%)}
 body.s1storm #s1fx{opacity:1}
 #s1fx i{position:absolute;inset:-50%;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#ffb070,transparent),radial-gradient(1px 1px at 70% 10%,#ff8a40,transparent),radial-gradient(2px 2px at 40% 70%,#ffd0a0,transparent),radial-gradient(1px 1px at 85% 55%,#ff9a50,transparent),radial-gradient(1.5px 1.5px at 10% 85%,#c8c0b8,transparent);background-size:180px 180px;animation:s1fall 6s linear infinite;opacity:.75}
 #s1fx i+i{background-size:260px 260px;animation-duration:9s;opacity:.5}

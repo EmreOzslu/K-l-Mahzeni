@@ -2,8 +2,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const root=path.resolve(__dirname,'../..'),THREE=require(path.join(root,'vendor/three-r147/build/three.min.js'));
 const classes={sovalye:'sword',bekci:'flail',avci:'bow',arbalet:'xbow',rahibe:'spear',dansci:'blades',cadi:'wand',rahip:'scythe'};
 const GEAR222=Object.fromEntries(Object.entries(classes).map(([cls,m])=>[cls,{m,weapon:Array.from({length:8},(_,i)=>cls+i)}]));
-const ctx=vm.createContext({THREE,GEAR222,KIT182:new Map(['Gölge Yayı','Kıyamet Arbaleti','Kızıl Gönder','Ay Kanatları','Kıyamet Asası'].map(n=>[n,{projectile:()=>false}])),
- P:null,MODE:'title',Z:null,u170(){},setWeapon(){},mesh(g,m,p){const o=new THREE.Mesh(g,m);p.add(o);return o;}});
+const ctx=vm.createContext({THREE,GEAR222,KALIP247:Object.fromEntries(Object.keys(classes).map(c=>[c,[]])),KIT182:new Map(['Gölge Yayı','Kıyamet Arbaleti','Kızıl Gönder','Ay Kanatları','Kıyamet Asası'].map(n=>[n,{projectile:()=>false}])),
+ iconSVG(){},P:null,MODE:'title',Z:null,u170(){},setWeapon(){},mesh(g,m,p){const o=new THREE.Mesh(g,m);p.add(o);return o;}});
 for(const f of ['214_silah_tutus','224_yeni_silahlar'])vm.runInContext(fs.readFileSync(path.join(root,'src/js/x',f+'.js'),'utf8'),ctx);
 const v=new THREE.Vector3(),target=new THREE.Vector3(),outer=new Set();
 for(const [cls,{weapon}] of Object.entries(GEAR222))for(const n of weapon){
