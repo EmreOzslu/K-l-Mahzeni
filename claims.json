@@ -81,6 +81,18 @@
         "src/js/x/177_gemi_oyuncu.js",
         "tools/tests/gemi_oyunculuk349.py"
       ]
+    },
+    "DOT-351-VIEW": {
+      "agent": "codex",
+      "base": "c566e42",
+      "branch": "dot/viewer351",
+      "id": "dot-viewer351",
+      "paths": [
+        "editor/mocap.html",
+        "editor/mocap.js",
+        "editor/mocap.css",
+        "tools/tests/editor_mocap351.py"
+      ]
     }
   }
 }
