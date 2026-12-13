@@ -552,3 +552,4 @@
 | `x/432_cadi_yuruyus.js` | 432 · Fırtına Cadısı yürüyüş ve koşusu: atölyedeki gerçek mocap (şövalyenin 377/379 karşılığı). | 24 |
 | `x/433_fare_kilit.js` | 433 · Fare boştayken en yakın düşmana kilitlenme. | 2 |
 | `x/434_akrobatik_vurgu.js` | 434 · Atölyedeki "Akrobatik Dövüş" provaları oyunda (editor/akrobatik361.js, elle işlenmiş özgün vurgular). | 4 |
+| `x/435_guclu_beceri.js` | 435 · Beceri çıkışı: Kül Şövalyesi ve Fırtına Cadısı becerileri ses, ışık ve gövdeyle "güç toplar". | 4 |
