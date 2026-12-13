@@ -15,7 +15,10 @@ const TX12={on:SET.tex12!==false,
 TX12.gao={value:null};TX12.q={value:(LOW||SET.q==='low')?0:(HIGH?1:.5)};TX12.qb=TX12.q.value;/* 60 FPS şiarı: 0 tek örnek · .5 yalnız renk stokastik · 1 tam (leke+detay+stokastik normal); FPS yöneticisi (69_fps) kademeyi düşürür */TX12.gsz={value:new THREE.Vector2(1,1)};
 function gao13(z){if(!z||!z.grid||!z.W)return null;if(z.gao13)return z.gao13;const W=z.W,H=z.H;let a=new Float32Array(W*H);for(let k=0;k<W*H;k++)a[k]=z.grid[k]!==0?1:0;
  for(let it=0;it<3;it++){const b=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=0,n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=W||Y>=H){s+=1;n++;continue;}s+=a[Y*W+X];n++;}b[y*W+x]=s/n;}a=b;}
- const d=new Uint8Array(W*H*4);for(let k=0;k<W*H;k++){const v=z.grid[k]!==0?0:Math.min(255,Math.round(Math.min(1,a[k]*1.35)*255));d[k*4]=d[k*4+1]=d[k*4+2]=v;d[k*4+3]=255;}
+ // Keep wall-side occlusion during bilinear filtering, without shading open pits.
+ const d=new Uint8Array(W*H*4),dungeon=z.kind==='dungeon';
+ for(let k=0;k<W*H;k++){
+  const v=z.grid[k]!==0?(dungeon&&z.grid[k]===1?255:0):Math.min(255,Math.round(Math.min(1,a[k]*1.35)*255));d[k*4]=d[k*4+1]=d[k*4+2]=v;d[k*4+3]=255;}
  const t=new THREE.DataTexture(d,W,H,THREE.RGBAFormat);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;t.userData={W,H};return z.gao13=t;}
 (function(){const d=new Uint8Array([0,0,0,255]);const t=new THREE.DataTexture(d,1,1,THREE.RGBAFormat);t.needsUpdate=true;TX12.gao.value=t;})();
 /* ton eşleme: lekenin ortalama rengi ana dokuya çekilir → cırtlak/karo geçiş olmaz (bilinmeyen doku: nötr) */

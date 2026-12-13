@@ -123,7 +123,7 @@ setTimeout(ph34Mk,1500);
 /* ================= I34 · Yerde tehlike alanı: dolan kırmızı çember, bitince patlar =================
    Tüm düşman telgrafları (tele) bitince patlama efekti verir; dangerZone34() hazır yardımcı: dolan çember + hasar + patlama. */
 {const _t=tele;tele=function(o){if(o&&o.own==='e'&&(o.shape==='circle'||o.shape==='ring')&&!o.burst34){o.burst34=1;const _r=o.onRes;
-   o.onRes=function(){try{if(Z&&Z.kind!=='town'){ringFx(o.x,o.z,0xff5a30,.3,(o.r||2)*1.1,.35,.07,.7);flashFx(o.x,.5,o.z,0xff8a40,Math.min(2.4,(o.r||2)*.55),.2);if(o.r>=2)shake(.12*Math.min(3,o.r/2));}}catch(e){}if(_r)_r.apply(this,arguments);};}
+   o.onRes=function(){try{if(Z&&Z.kind!=='town'){ringFx(o.x,o.z,0xff5a30,.3,(o.r||2)*1.1,.35,.07,.11);flashFx(o.x,.5,o.z,0xff8a40,Math.min(2.4,(o.r||2)*.55),.2);if(o.r>=2)shake(.12*Math.min(3,o.r/2));}}catch(e){}if(_r)_r.apply(this,arguments);};}
   return _t.apply(this,arguments);};}
 function dangerZone34(x,z,r,delay,dmg,src,el){return tele({shape:'circle',x,z,r,delay:delay||1.2,own:'e',src:src||null,dmg:dmg||0,el:el||'fire'});}
 

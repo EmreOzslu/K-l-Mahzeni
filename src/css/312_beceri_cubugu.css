@@ -1,0 +1,9 @@
+/* Passive overlay: the ability button keeps the pointer; the left stick is independent. */
+#skillstick312{position:fixed;z-index:31;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #b1e5dcad;background:radial-gradient(circle,#7dccbb12 23%,#101d268c 72%);box-shadow:inset 0 0 0 3px #121b268c,0 0 0 1px #111b23aa;display:grid;place-items:center}
+#skillstick312[hidden]{display:none}
+#skillstick312>i{display:block;width:32px;height:32px;border:1px solid #d7fff5d0;box-shadow:0 2px 12px #101521cf,inset 0 0 14px #7cc7ba75;border-radius:50%;background:#66b2a8a6;will-change:transform}
+#skillstick312.cancel{border-color:#e18371b9}
+#skillstick312.cancel>i{border-color:#ffac9c;background:#bc6d619c}
+#aimx.aimCancel312{z-index:32;right:auto;width:52px;height:52px;transform:translate(-50%,-50%);pointer-events:none;border:1px solid #dbc1b0a8;background:#281d20d6;color:#ffe4d9;box-shadow:0 2px 12px #120e15ac;font:500 31px/1 system-ui,sans-serif!important;place-items:center;text-shadow:none}
+#aimx.aimCancel312.hot{border-color:#ffb7a6;background:#8e3d39;color:#fff2e8}
+body.pnlo10 #skillstick312,body.tv10 #skillstick312{display:none!important}

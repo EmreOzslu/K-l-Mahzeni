@@ -12,7 +12,7 @@
 | `01c_eleven.js` | GÖMÜLÜ SES: ElevenLabs özel efektleri (ELSFX, base64 mp3; web derlemesinde assets/snd/ dosyalarına taşınır) | 8 |
 | `02_data.js` | VERİ 1: elementler, nadirlik, elit/aura/sunak, para birimleri, eşya tabanları (BASES), özellikler (AFF), benzersizler (UNI/BUNI) | 18 |
 | `02b_data.js` | VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç | 49 |
-| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 18 |
+| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 20 |
 | `03b_vfxtex.js` | GÖMÜLÜ GÖRSEL: efekt sprite dokuları (VFXIMG, base64 webp) | 93 |
 | `04_rig.js` | İSKELET: prosedürel rig (buildRig), silah modelleri (setWeapon), temel animasyon (animRig), malzeme yardımcıları (mkMat) | 12 |
 | `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
@@ -24,9 +24,9 @@
 
 | Dosya | Ne yapar | KB |
 |---|---|---:|
-| `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 31 |
+| `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 32 |
 | `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 53 |
-| `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 23 |
+| `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 24 |
 | `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
 | `07d_extra.js` | combos · unique green effects · chapter boon cards · enemy variants · item variety | 21 |
 | `07e_vfx.js` | Kenney Particle Pack (CC0) sprite VFX | 1 |
@@ -98,7 +98,7 @@
 | `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 0 |
 | `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
 | `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
-| `60_final.js` | v1.4 · ON YÖNERGE | 9 |
+| `60_final.js` | v1.4 · ON YÖNERGE | 15 |
 | `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 23 |
 | `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 5 |
 | `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 8 |
@@ -117,7 +117,7 @@
 | `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
 | `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
-| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 25 |
+| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 27 |
 | `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
 | `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 25 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |
@@ -381,7 +381,7 @@
 | `x/174_secim_resim.js` | 174 · 2D creator folios. The form is the source of truth, including keyboard and translated class cards. | 2 |
 | `x/175_gemi_sahne.js` | 175 · Kül Denizi: gezilebilir ölçekte gemi seti, 3D dalga/köpük ve uzak mat resimler. | 29 |
 | `x/176_gemi_acilis.js` | GEMI-ACILIS: yeni karakterde 8 sn öneri → ambar → güverte → Kül Limanı. | 12 |
-| `x/177_gemi_oyuncu.js` | 177 · Açılış oyuncuları: seçilen sınıfın önbellekteki KG170 GLB'si + MakeHuman tabanlı Thyra. | 20 |
+| `x/177_gemi_oyuncu.js` | 177 · Açılış oyuncuları: seçilen sınıfın önbellekteki KG170 GLB'si + MakeHuman tabanlı Thyra. | 21 |
 | `x/178_yolcu_kaydi.js` | 178 · Yolcu kaydı: kural ve kayıt koduna dokunmadan portreyi ve seçim akışını öne çıkarır. | 4 |
 | `x/180_oyun_hareket.js` | 180 · Oyun hareketi: temas fazı ve ayak tutuşu sadece yerel oyuncunun görsel modelinde. | 11 |
 | `x/181_web_yenile.js` | 181 · Site dosyaları yenilenir; kayıt/ayar/hesap depolarına dokunulmaz. | 1 |
@@ -465,3 +465,61 @@
 | `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
 | `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
 | `x/297_yukleme.js` | Ash Well loading: let one frame paint without deferring the floor API itself. | 1 |
+| `x/300_ref_cekirdek.js` | REF800 · Edit authored posture accents only. Native contact, action clock, | 0 |
+| `x/301_ref_sovalye.js` | 301 · Kül Şövalyesi: on özgün vuruş aksanı. Aktör kökü, kılıç/avuçlar, | 5 |
+| `x/302_ref_bekci.js` | Zincir Bekçisi · Orta nokta gürzün; ağırlık hazırlık ve toparlanışta okunur. | 1 |
+| `x/303_ref_avci.js` | 303 · Gölge Avcısı, on ayrı görsel vurgu. | 3 |
+| `x/304_ref_arbalet.js` | Demir Arbaletçi: toparlanma vurgusu. Temas, kurulum ve tutuş aynı. | 1 |
+| `x/305_ref_mizrak.js` | 305 · Kül Mızrakçısı: hazırlık, bırakış sonrası yük boşaltma ve gard dönüşü. | 1 |
+| `x/306_ref_dansci.js` | Ayna Dansçısı: omuz yükü ve ters takip; temas pozu ve ayak IK değişmez. | 4 |
+| `x/307_ref_cadi.js` | 307 · Cadı. Yalnız kayıtlı üst gövde pozlarını yükleme anında işler. | 2 |
+| `x/308_ref_rahip.js` | Kan Rahibi · Çağrıda bakış sabit; sıçrayan ritim yalnız isteyen büyüde. | 0 |
+| `x/310_savas_yon_gecisi.js` | 310 · Toparlanma adımı: saldırının savaş yönü ile bedenin sonraki adımı ayrı. | 5 |
+| `x/314_bekci_zincir_hatti.js` | 314 · Zincir Bekçisi: üçüncü Zincir Savuruşu, tek bağımsız hareket pilotu. | 7 |
+| `x/318_cadi_salim.js` | 318 · Üç ayrı salım. 307'nin 13 pozu, giriş, hedef, mana ve temas saati korunur. | 8 |
+| `x/319_sovalye_durus.js` | 319 · Şövalyenin duruş geçişi: öndeki uygun ayak ağırlığı kısa süre taşır; | 2 |
+| `x/320_avci_toparlanma.js` | 320 · Gölge Avcısı: koşu kesildiğinde alt/üst sırt sırayla sakinleşir, | 1 |
+| `x/321_rahip_cagri.js` | 321 · İskelet çağrıları aynı omuz vuruşunu paylaşmaz. Tırpanın iki eli, | 2 |
+| `x/322_arbalet_yuk.js` | 322 · Demir Arbaletçi. Cıvata'nın kısa tepkisi ve Saçma'nın daha ağır | 2 |
+| `x/323_mizrak_destek.js` | 323 · Kül Mızrakçısı. Sabit basışın uygun arka ayağını vuruş çevresinde | 2 |
+| `x/324_sovalye_iska.js` | 324 · Orijinal boş hamle dönüşü: Yarma'nın üçüncü hareketi gerçek bir | 2 |
+| `x/325_ayna_yay.js` | 325 · Duran Ayna Dansçısı'nın Ay Yayı dönüşü: önce gövde ve | 2 |
+| `x/326_avci_inis.js` | 326 · Geri Takla Atışı tamamlanınca omurga sırayla yük alır ve | 1 |
+| `x/327_kan_dalgasi.js` | 327 · Kan Dalgası: çabuk yayılan, alçak ve içi açık bir sırt. | 3 |
+| `x/328_buz_taci.js` | 328 · Buz Halkası alçak ve hızlı; Mutlak Sıfır kırık kristal taç. | 3 |
+| `x/329_supurge_gardi.js` | 329 · Kül Süpürgesi: açık gardda vuruşu omuzlar karşılar, bakış | 1 |
+| `x/330_barut_yolu.js` | 330 · Barut Bombası: gerçek hedef göstergesinin saati ve merkezi takip edilir. | 1 |
+| `x/331_zincir_gardi.js` | 331 · Zincir Zırh: sol taraf önce kapanır, gövde ağırlığı alır, | 1 |
+| `x/332_ayna_yansima.js` | 332 · Ayna Adımı: gidilen yeri değil iki gerçek ucu göster. | 1 |
+| `x/333_yorunge_kuresi.js` | 333 · Yörünge Küreleri: kapalı kristal çekirdek ve kısa elektrik damarları. | 2 |
+| `x/335_hud_sure.js` | 335 · Otomatik kartlar 15 saniyeyi aşmaz. Oyuncunun açtığı menü, | 2 |
+| `x/336_ana_darbe_sesi.js` | 336 · Özgün temel darbe gövdesi. Gerçek temas dışında tetiklenmez. | 4 |
+| `x/337_kivilcim_durusu.js` | 337 · Kıvılcım Oku. El savuruşu yerine gövdeden yükselen kısa yük, | 3 |
+| `x/338_kare_tampon.js` | 338 · Same logical size, exact DPR/drawing buffer and viewport => raw | 2 |
+| `x/341_avci_geris.js` | 341 · Hızlı Ok: yay alçaktan kalkar, gövde karşı açılır ve çekiş | 2 |
+| `x/342_avci_basisi.js` | Hızlı Ok: sabit atışta açık, çapraz iki basış ve alçalan kalça. | 3 |
+| `x/348_mocap_kasaba.js` | 348 · Town upper-body accents from Female1 A02/B03/C03 at ACCAD, | 4 |
+| `x/349_avci_mocap_pickup.js` | 349 · Yalnız güvenliyken yerdeki eşyayı elle alma: Avcı'nın görsel çömelmesi. | 8 |
+| `x/350_zipkin_salim.js` | 350 · Zıpkın. Kısa bir toplanış, .30'daki gerçek salım ve tek omuz yankısı. | 1 |
+| `x/352_ejder_nefesi.js` | 352 · Ejder Nefesi, asa. Baş hedefi önce yakalar, omuzlar nefes | 1 |
+| `x/353_ezici_darbe.js` | 353 · Ezici Darbe, kılıç/büyük kılıç. Sahneye özel siluet: ağırlığı topla, | 1 |
+| `x/354_npc_mocap.js` | 354 · Vardek: sur nöbetinde ayak sabit, görünüşe yönelik asimetrik çevre taraması. | 3 |
+| `x/356_hilal_ritmi.js` | 356 · Hilal Kesiği / Hilal Bıçakları. dovus_y_kesik_cift provasında | 2 |
+| `x/357_npc_myrwen.js` | 357 · Yaralı İzci Myrwen: bir yana hafif göğüs yükü, baş ters yönde dengeler. | 2 |
+| `x/362_npc_devriye.js` | 362 · Haldor: hız/rota/ayak çözümü aynı; yürürken yalnız üst gövde ritmi. | 2 |
+| `x/363_oyuncu_ritmi.js` | 363 · Natural, unladen town arms — 100STYLE / Ian Mason, Sebastian Starke, | 6 |
+| `x/369_sovalye_durus_kosu.js` | 369 · Armored knight, unarmed right side only. The default shield and its | 2 |
+| `x/370_sovalye_yuruyus.js` | 370 · Kül Şövalyesi: 100STYLE Neutral_FW, kasabada doğal yürüyüş kol ritmi. | 3 |
+| `x/371_kul_gecis.js` | 371 · Kül Hamlesi · mevcut "dovus_s_hamle_toparlan" 355 provası. | 2 |
+| `x/375_sovalye_tam_durus.js` | 375 · Kül Şövalyesi, başlangıç takımıyla kasaba duruşu. | 24 |
+| `x/377_sovalye_yuruyus_klip.js` | 377 · Kül Şövalyesi için bütün ana yürüyüş parçalarının mocap kaydı. | 12 |
+| `x/379_sovalye_tam_kosu.js` | 379 · Kül Şövalyesi · 100STYLE Neutral_FR, frame 490:537 at 60 Hz. | 13 |
+| `x/380_sovalye_elden_alma.js` | 380 · Kül Şövalyesi: yerdeki eşyayı elle alırken eğilme ve toparlanma. | 17 |
+| `x/381_sovalye_gecis.js` | 381 · Kül Şövalyesi · ACCAD Open Motion Project, The Ohio State University. | 13 |
+| `x/382_sovalye_bakin.js` | 382 · Durağan Kül Şövalyesi çevreye bakış. | 11 |
+| `x/383_sovalye_agir_kosu.js` | 383 · Kül Şövalyesi: daha ağır ileri koşu. | 13 |
+| `x/384_sovalye_yon_gecisi.js` | 384 · Walking corner transitions. ACCAD Open Motion Project, Ohio State. | 27 |
+| `x/385_sovalye_omuz_yuruyus.js` | 385 · Omuzlu yürüyüş. swagger.bvh, frame 250–374, original ACCAD. | 15 |
+| `x/386_sovalye_yurukosu.js` | 386 · Knight walk to run. ACCAD / The Ohio State University. | 20 |
+| `x/388_sovalye_sirt_kalkani.js` | 388 · Şehirde Kül Şövalyesi kalkanını sırtında taşır. | 2 |
+| `x/389_sovalye_uzun_kosu.js` | 389 · Aynı Heavyset_FR (826–883) kaydının adım kalibrasyonu, CC BY 4.0. | 13 |

@@ -89,8 +89,8 @@
   for(const m of [edge.material,fill.material]){
    m.side=THREE.FrontSide;m.blending=THREE.NormalBlending;
   }
-  edge.material.color.lerp(white,.32);edge.material.opacity=.9;
-  fill.material.color.copy(edge.material.color).multiplyScalar(.7);fill.material.opacity=.18;
+  edge.material.color.lerp(white,.32);edge.material.opacity=WARN_GROUND390.edge;
+  fill.material.color.copy(edge.material.color).multiplyScalar(.7);fill.material.opacity=.045;
   o.warn217={edge,steps,ring,limit,n:0};return ret;
  };
  updateTele=function(){
@@ -108,8 +108,8 @@
     o.fill.scale.set(w.limit.w,Math.max(.01,(w.limit.len-w.limit.start)*k),1);
    }else o.fill.scale.setScalar(Math.max(.01,w.limit.r*k));
    // İkinci bir efekt ya da parıltı yok; düşük harekette çizgi sabit.
-   w.edge.material.opacity=calm?.9:.84+.14*k;
-   o.fill.material.opacity=calm?.26:.18+.16*k;
+   w.edge.material.opacity=calm?WARN_GROUND390.edge:.165+.020*k;
+   o.fill.material.opacity=calm?.060:.045+(WARN_GROUND390.fill-.045)*k;
   }
   return ret;
  };

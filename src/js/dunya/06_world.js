@@ -4,11 +4,29 @@ function newZone(kind,o){o=o||{};return{id:++ZID,kind,act:o.act||0,alvl:o.alvl||
  start:{x:0,z:0},group:new THREE.Group(),enemies:[],ground:[],inter:[],lights:[],hazards:[],tele:[],brk:[],decals:[],anim:[],emit:[],seen:null,ev:{},name:'',labels:[],allies:[],corpses:[]};}
 const cellAt=(z,x,y)=>(x<0||y<0||x>=z.W||y>=z.H)?1:z.grid[y*z.W+x];
 const solid=(x,y)=>{const c=cellAt(Z,Math.floor(x),Math.floor(y));return c!==0;};
-const blocked=(x,y,r)=>solid(x-r,y-r)||solid(x+r,y-r)||solid(x-r,y+r)||solid(x+r,y+r);
+/* Corners may occupy the same tile. Read each tile once, in the
+   original top-left/top-right/bottom-left/bottom-right order. */
+const blocked=(x,y,r)=>{
+ const z=Z,x0=Math.floor(x-r),y0=Math.floor(y-r);
+ if(cellAt(z,x0,y0)!==0)return true;
+ const x1=Math.floor(x+r);
+ if(x1!==x0&&cellAt(z,x1,y0)!==0)return true;
+ const y1=Math.floor(y+r);
+ return y1!==y0&&(cellAt(z,x0,y1)!==0||(x1!==x0&&cellAt(z,x1,y1)!==0));
+};
 const projWall=(x,y)=>cellAt(Z,Math.floor(x),Math.floor(y))===1;
 function moveEnt(o,dx,dz,r){const n=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dz))/.25));dx/=n;dz/=n;let hit=false;
  for(let i=0;i<n;i++){if(!blocked(o.x+dx,o.z,r))o.x+=dx;else hit=true;if(!blocked(o.x,o.z+dz,r))o.z+=dz;else hit=true;}return hit;}
-function losClear(ax,az,bx,bz){const d=dist(ax,az,bx,bz),n=Math.ceil(d/.4);for(let i=1;i<n;i++){const t=i/n;if(projWall(lerp(ax,bx,t),lerp(az,bz,t)))return false;}return true;}
+/* Keep the exact 0.4-unit samples (and endpoint exclusions); consecutive
+   samples in one immutable-for-this-call cell give the same wall result. */
+function losClear(ax,az,bx,bz){const n=Math.ceil(dist(ax,az,bx,bz)/.4);if(!(n>1))return true;
+ const {W,H,grid}=Z,dx=bx-ax,dz=bz-az;let px=NaN,pz=NaN;
+ for(let i=1;i<n;i++){const t=i/n,x=Math.floor(ax+dx*t),z=Math.floor(az+dz*t);
+  if(x===px&&z===pz)continue;
+  if(x<0||z<0||x>=W||z>=H||grid[z*W+x]===1)return false;
+  px=x;pz=z;
+ }
+ return true;}
 function randIn(z,r,m){m=m==null?1:m;for(let t=0;t<30;t++){const x=R(r.x+m,r.x+r.w-m),y=R(r.y+m,r.y+r.h-m);if(cellAt(z,Math.floor(x),Math.floor(y))===0&&cellAt(z,Math.floor(x+.4),Math.floor(y))===0&&cellAt(z,Math.floor(x-.4),Math.floor(y))===0&&cellAt(z,Math.floor(x),Math.floor(y+.4))===0&&cellAt(z,Math.floor(x),Math.floor(y-.4))===0)return{x,z:y};}return null;}
 function edgeSpot(z,r){for(let t=0;t<30;t++){const x=RI(r.x,r.x+r.w-1),y=RI(r.y,r.y+r.h-1);if(cellAt(z,x,y)!==0)continue;
  const n=[[0,-1],[1,0],[0,1],[-1,0]].find(([a,b])=>cellAt(z,x+a,y+b)===1);if(n)return{x:x+.5-n[0]*.05,z:y+.5-n[1]*.05,nx:n[0],nz:n[1]};}return null;}

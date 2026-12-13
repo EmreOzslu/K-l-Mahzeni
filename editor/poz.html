@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171920"><title>3B Poz Atölyesi · Kül Mahzeni</title>
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="referans.css"><link rel="stylesheet" href="poz.css?v=355">
+<script defer src="../vendor/three-r147/build/three.min.js"></script>
+<script defer src="../vendor/three-r147/examples/js/loaders/GLTFLoader.min.js"></script>
+<script defer src="hareket-ortak.js?v=346"></script><script defer src="mocap-retarget347.js?v=347"></script><script defer src="dovus-prova355.js?v=355"></script><script defer src="dovus-prova358.js?v=358"></script><script defer src="akrobatik361.js?v=361"></script><script defer src="poz.js?v=361"></script></head>
+<body>
+<header class="top"><div class="wrap nav"><a href="referans.html">‹ Referans Atölyesi</a><span>KÜL MAHZENİ</span><a href="mocap.html">Mocap ↗</a></div></header>
+<main class="wrap">
+ <div class="hero"><p class="kicker">GERÇEK OYUN MODELİ</p><h1>3B Poz Atölyesi</h1><p>Karakteri çevir, animasyonu bir karede durdur, eklemi seçip poz ver. Görseli bana gönderebilirsin.</p></div>
+ <nav class="studio-path" aria-label="Prova türü"><a class="button" href="poz.html">3B Poz</a><a class="button" href="poz.html?prova=dovus">Dövüş Provası</a><a class="button" href="poz.html?prova=akrobatik">Akrobatik Dövüş</a><a class="button" href="akrobatik-kaynak361.html">Kaynaklar</a><a class="button" href="npc-prova.html">NPC Provası</a></nav>
+ <div class="pose-layout">
+  <section class="card pose-view" aria-labelledby="viewer"><h2 id="viewer"><b>1</b> Karakteri aç</h2>
+   <div class="row"><div><label for="hero">Sınıf</label><select id="hero"></select></div><div><label for="clip">Animasyon</label><select id="clip" disabled><option>Yükleniyor…</option></select><small class="hint" id="clip-count">Hareket bankası yükleniyor…</small></div></div>
+   <div id="view" aria-label="Etkileşimli 3B model"><div id="joint-layer" hidden aria-hidden="false"></div></div>
+   <p class="hint combat-brief" id="combat-brief" hidden></p>
+   <a class="button" id="combat-source" hidden href="mocap.html">Hareket referansı</a>
+   <p class="hint" id="viewer-hint">Modeli döndürmek için sürükle. Bir eklemi seçmek için mavi noktaya dokun.</p>
+   <div class="actions angles" aria-label="Kamera">
+    <button type="button" data-angle="front">Ön</button><button type="button" data-angle="side">Yan</button><button type="button" data-angle="back">Arka</button>
+    <button type="button" id="zoom-in" aria-label="Yakınlaştır">＋</button><button type="button" id="zoom-out" aria-label="Uzaklaştır">−</button><button type="button" id="dots" aria-pressed="true">Eklemler</button>
+   </div>
+   <div class="timeline"><button type="button" id="play" disabled>Oynat</button><button type="button" id="prev" aria-label="Önceki kare" disabled>‹</button><input type="range" id="time" min="0" max="1000" value="0" aria-label="Animasyon karesi" disabled><button type="button" id="next" aria-label="Sonraki kare" disabled>›</button></div>
+   <p class="status" id="model-status" role="status">Model hazırlanıyor…</p>
+  </section>
+  <section class="card pose-controls" aria-labelledby="edits"><h2 id="edits"><b>2</b> Pozu değiştir</h2>
+   <div class="row"><div><label for="bone">Eklem</label><select id="bone" disabled></select></div><div><label>Görünüm</label><button type="button" id="compare" aria-pressed="false" disabled>Orijinal pozu göster</button></div></div>
+   <div class="joint-sliders">
+    <label for="pitch">Öne / arkaya <output id="pitch-value">0°</output></label><input type="range" id="pitch" min="-75" max="75" value="0" disabled>
+    <label for="yaw">Sağa / sola dön <output id="yaw-value">0°</output></label><input type="range" id="yaw" min="-75" max="75" value="0" disabled>
+    <label for="roll">Yana eğ <output id="roll-value">0°</output></label><input type="range" id="roll" min="-75" max="75" value="0" disabled>
+   </div>
+   <label for="hip-height">Kalçayı indir / kaldır <output id="hip-height-value">0 cm</output></label><input type="range" id="hip-height" min="-30" max="25" value="0" disabled>
+   <label class="foot-lock"><input type="checkbox" id="foot-lock" checked> Kalçayı oynatırken ayakları sabitle</label>
+   <div class="actions"><button type="button" class="minor" id="zero-bone" disabled>Bu eklemi sıfırla</button><button type="button" class="minor" id="zero-all" disabled>Tüm pozu sıfırla</button></div>
+   <p class="hint">Karşılaştırma düğmesi temel klibi geri getirir. Yaptığın değişiklik yalnızca bu önizlemede görünür; oyuna uygulanmaz.</p>
+  </section>
+  <section class="card pose-export" aria-labelledby="export"><h2 id="export"><b>3</b> ChatGPT’ye gönder</h2>
+   <label for="pose-note">Ne değişsin? <span class="optional">isteğe bağlı</span></label><textarea id="pose-note" rows="2" maxlength="350" placeholder="Örn. Çekiş anında kalça biraz daha alçakta olsun."></textarea>
+   <div class="actions"><button id="share-pose" type="button" class="primary" disabled>Paylaş / Görseli indir</button><button type="button" id="to-reference" disabled>Referans Atölyesi’nde işaretle</button><button type="button" id="copy-pose" disabled>Poz metnini kopyala</button></div>
+   <p class="hint">Görsel iki pozu yan yana ve poz bilgilerini içerir. Paylaş menüsünde ChatGPT yoksa görseli indirip bu konuşmaya ekle.</p>
+   <p id="export-status" class="status" role="status"></p><textarea id="pose-copy-text" readonly hidden aria-label="Kopyalanabilir poz metni"></textarea>
+  </section>
+ </div>
+</main>
+<footer class="wrap">Önizleme oyunda kullanılan 3B karakter ve hareket bankasını kullanır; oynanıştaki ek efektler ve dinamik düzeltmeler burada çalışmaz.</footer></body></html>

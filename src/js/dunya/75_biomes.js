@@ -46,7 +46,7 @@ function decalTex(k){if(BTX[k])return BTX[k];const S=128,c=document.createElemen
   case'bonedust':blob('rgba(220,210,180,A)',10,6,18,'.45');for(let i=0;i<10;i++){x.fillStyle='rgba(235,225,200,.9)';x.save();x.translate(rr(10,118),rr(10,118));x.rotate(rr(0,3));x.fillRect(-7,-1.5,14,3);x.beginPath();x.arc(-7,0,2.4,0,7);x.arc(7,0,2.4,0,7);x.fill();x.restore();}break;
   case'blood':blob('rgba(90,6,6,A)',6,6,20,'.8');blob('rgba(60,0,0,A)',10,2,6,'.7');break;
   case'lava':x.shadowColor='#ff6a10';x.shadowBlur=10;line('rgba(255,120,30,1)',4,4,7);line('rgba(255,210,90,1)',4,1.4,6);break;
-  case'ash':blob('rgba(40,38,36,A)',12,8,24,'.6');blob('rgba(120,116,110,A)',8,3,8,'.45');break;
+  case'ash':blob('rgba(255,255,255,A)',12,8,24,'.6');blob('rgba(255,255,255,A)',8,3,8,'.45');break;
   case'frost':blob('rgba(210,235,255,A)',10,10,26,'.55');line('rgba(240,250,255,.8)',10,1.2,4);break;
   case'sand':blob('rgba(200,160,100,A)',16,10,30,'.45');for(let i=0;i<5;i++){x.strokeStyle='rgba(150,110,60,.35)';x.lineWidth=2;x.beginPath();x.moveTo(0,20+i*22);for(let s=0;s<=8;s++)x.lineTo(s*16,20+i*22+Math.sin(s*1.3+i)*4);x.stroke();}break;
   case'puddle':blob('rgba(20,40,50,A)',3,22,40,'.85');blob('rgba(140,190,210,A)',4,4,12,'.25');break;}
@@ -81,19 +81,70 @@ function prop5(k){if(PROP5[k])return PROP5[k];const H=hg(),L=[];let col=0x8a8078
  const g=mergeParts(L);return PROP5[k]={g,m:mkMat(col,Object.assign({nomap:k==='crystal'||k==='web'},o))};}
 /* ---------- görsel kurulum (zemin, duvar, obje, ortam) ---------- */
 {const _bt=buildTiles;buildTiles=function(z){_bt.apply(this,arguments);try{const B=z.biome5;if(B&&z.kind!=='town')dress5(z,B);}catch(e){console.warn('dress5',e);}};}
+// One shared profile for cut stone. Separate face normals keep the wall
+// UV projection on a single axis per triangle, including at the chamfers.
+function masonry384(){
+ if(dress5.masonry)return dress5.masonry;
+ const pos=[],uv=[];
+ function point(a,y,r){
+  const x=[-.42,.42,.5,.5,.42,-.42,-.5,-.5][a];
+  const z=[-.5,-.5,-.42,.42,.5,.5,.42,-.42][a];
+  return [x*r,y,z*r];
+ }
+ function face(a,b,c,u,v,w){
+  pos.push(...a,...b,...c);uv.push(...u,...v,...w);
+ }
+ // Recessed wall, projecting cornice and worn top edge.
+ const layers=[[-.54,1],[.32,.987],[.375,1.02],[.448,1.02],[.5,.93]];
+ for(let j=1;j<layers.length;j++){
+  const [y,r]=layers[j-1],[h,s]=layers[j];
+  for(let i=0;i<8;i++){
+   const k=(i+1)%8,a=point(i,y,r),b=point(i,h,s),c=point(k,h,s),d=point(k,y,r);
+   const u=i%2?.1:1;
+   face(a,b,c,[0,y+.54],[0,h+.54],[u,h+.54]);
+   face(a,c,d,[0,y+.54],[u,h+.54],[u,y+.54]);
+  }
+ }
+ const top=i=>point(i,.5,.93),tex=p=>[p[0]+.5,p[2]+.5];
+ for(let i=1;i<7;i++){
+  const a=top(0),b=top(i+1),c=top(i);
+  face(a,b,c,tex(a),tex(b),tex(c));
+ }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+ return dress5.masonry=g;
+}
 function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color(),E=new THREE.Euler(),Y=new THREE.Vector3(0,1,0);
  const lite=document.body.classList.contains('mob')||(typeof FGOV!=='undefined'&&FGOV.lv>=2);
  /* 1) duvar biçimi */
  let wim=null,cim=null;z.group.children.forEach(o=>{if(!o.isInstancedMesh||o.geometry!==RG.box||!o.count)return;o.getMatrixAt(0,m);m.decompose(p,q,s);if(s.y<.2)cim=o;else if(!wim||o.count>wim.count)wim=o;});
- if(wim){/* kemik/organik duvarlar silindir (kütük) gibi duruyordu: 1. kattaki kaya biçimi, biyom tonu korunur; geometriler önbellekte (her katta yenisi üretilmez) */const st=B.wall==='bone'||B.wall==='organic'?'rock':B.wall;const GEO=dress5.G||(dress5.G={rock:rock148(),crystal:new THREE.ConeGeometry(.62,1,6),obsidian:new THREE.OctahedronGeometry(.8,0)});
-  if(GEO[st]){wim.geometry=GEO[st];}const tint=new THREE.Color(B.wt[0],B.wt[1],B.wt[2]);
+ if(wim){
+  const st=B.wall==='bone'||B.wall==='organic'?'rock':B.wall;const GEO=dress5.G||(dress5.G={rock:rock148().clone(),crystal:new THREE.ConeGeometry(.62,1,6),obsidian:new THREE.OctahedronGeometry(.8,0)});
+  // The spherical normals were switching the texture projection in the
+  // middle of a triangle. Keep the town's shared rock material untouched.
+  if(!GEO.rock.userData.planar384){
+   GEO.rock.computeVertexNormals();GEO.rock.userData.planar384=true;
+  }
+  const vault=B.wall==='bone'&&!z.world&&z.kind==='dungeon';
+  if(vault)wim.geometry=masonry384();
+  else if(GEO[st])wim.geometry=GEO[st];
+  const tint=new THREE.Color(B.wt[0],B.wt[1],B.wt[2]);
   for(let k=0;k<wim.count;k++){wim.getMatrixAt(k,m);m.decompose(p,q,s);const x=p.x,y=p.z,pl=s.x<.9,n=vnoise(x*.22,y*.22,id+11);let h=s.y,sx=s.x,sz=s.z,py,rot=0,tx=0,tz=0;
    switch(st){case'ruin':h=pl?h:(n<.28?.3+n:.6+n*1.9);break;case'terrace':h=pl?h:[.55,1.05,1.55,2.05][Math.min(3,Math.floor(n*4.4))];break;case'cathedral':h=pl?3.4:2.2+n*1.1;break;
     case'iron':h=pl?h:1.3+((Math.floor(x)+Math.floor(y))%3)*.25;break;case'ice':h=pl?h:.9+n*1.5;break;
     case'rock':h=.9+n*1.8;sx=sz=1.25+R(0,.35);rot=R(0,6);tx=R(-.3,.3);tz=R(-.3,.3);break;case'crystal':h=(.8+n*2.4)*R(.6,1.45);sx=sz=R(.7,1.5);rot=R(0,6);tx=R(-.3,.3);tz=R(-.3,.3);break;
     case'organic':h=(.7+n*1.8)*R(.75,1.3);sx=sz=R(.95,1.25);rot=R(0,6);tx=R(-.2,.2);tz=R(-.2,.2);break;case'bone':h=(.6+n*1.6)*R(.7,1.35);sx=sz=R(.8,1.2);rot=R(0,6);tx=R(-.18,.18);tz=R(-.18,.18);break;case'obsidian':h=1+n*2;sx=sz=R(1,1.3);rot=R(0,6);tx=R(-.15,.15);break;}
-   py=st==='rock'||st==='obsidian'?h*.38:h/2-.05;E.set(tx,rot,tz);q.setFromEuler(E);p.set(x,py,y);s.set(sx,h*(st==='rock'||st==='obsidian'?.62:1),sz);m.compose(p,q,s);wim.setMatrixAt(k,m);
-   if(wim.instanceColor){wim.getColorAt(k,c);c.multiply(tint);if(st==='crystal'||st==='ice')c.offsetHSL(0,0,n*.15);wim.setColorAt(k,c);}
+   // Consume the original rock variations above to keep seeded props intact.
+   if(vault){
+    h=pl?1.86:1.04+Math.round(n*4)*.135;sx=sz=pl?.88:1;
+    p.set(x,h*.5-.035,y);s.set(sx,h,sz);q.identity();
+   }else{
+    const jagged=st==='rock'||st==='obsidian';
+    py=jagged?h*.38:h/2-.05;E.set(tx,rot,tz);q.setFromEuler(E);p.set(x,py,y);s.set(sx,h*(jagged?.62:1),sz);
+   }
+   m.compose(p,q,s);wim.setMatrixAt(k,m);
+   if(wim.instanceColor){wim.getColorAt(k,c);c.multiply(tint);if(vault){c.r*=.68;c.g*=.78;c.b*=.91;}if(st==='crystal'||st==='ice')c.offsetHSL(0,0,n*.15);wim.setColorAt(k,c);}
    if(cim&&k<cim.count){if(GEO[st]){p.set(x,-9,y);s.set(.001,.001,.001);}else{p.set(x,h,y);s.set(sx+.08,.1,sz+.08);}q.identity();m.compose(p,q,s);cim.setMatrixAt(k,m);if(cim.instanceColor){cim.getColorAt(k,c);c.multiply(tint);if(st==='ice')c.setRGB(.95,.98,1.05);cim.setColorAt(k,c);}}}
   wim.instanceMatrix.needsUpdate=true;if(wim.instanceColor)wim.instanceColor.needsUpdate=true;if(cim){cim.instanceMatrix.needsUpdate=true;if(cim.instanceColor)cim.instanceColor.needsUpdate=true;}}
  /* 2) zemin rengi: biyom tonu + gürültü lekeleri */
@@ -103,7 +154,7 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
  const st0=z.start||{x:-99,z:-99};const okSpot=(x,y)=>dist(x,y,st0.x,st0.z)>4;
  /* 3) zemin çıkartmaları */
  B.dec.forEach((dk,di)=>{const L=floor.filter(([x,y])=>hash2(x,y,id+di*31)<(dk==='lava'||dk==='puddle'?.05:.085)&&vnoise(x*.15,y*.15,id+di)>.45);if(!L.length)return;
-  const mat=new THREE.MeshBasicMaterial({map:decalTex(dk),transparent:true,depthWrite:false,blending:dk==='lava'||dk==='sparkle'?THREE.AdditiveBlending:THREE.NormalBlending,opacity:dk==='lava'?.9:dk==='ash'||dk==='bonedust'?.85*SURFACE_HAZE276:.85,polygonOffset:true,polygonOffsetFactor:-2});
+  const mat=new THREE.MeshBasicMaterial({map:decalTex(dk),transparent:true,depthWrite:false,blending:dk==='lava'||dk==='sparkle'?THREE.AdditiveBlending:THREE.NormalBlending,opacity:dk==='lava'?.9:dk==='ash'?.10:dk==='bonedust'?.85*SURFACE_HAZE276:.85,polygonOffset:true,polygonOffsetFactor:-2});
   const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),mat,L.length);im.frustumCulled=false;if(dk==='moss')im.userData.stageHaze285='moss';L.forEach(([x,y],k)=>{E.set(-Math.PI/2,0,R(0,6));q.setFromEuler(E);p.set(x+.5+R(-.2,.2),.012+di*.002,y+.5+R(-.2,.2));const sc=R(1.1,2.2);s.set(sc,sc,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);});
  /* 4) objeler: duvar diplerine, köşelere kümelenmiş */
  const props=B.props.slice(0,lite?3:5);props.forEach((pk,pi)=>{const P5=prop5(pk);const want=Math.round((pk==='sarco'||pk==='statue'||pk==='obelisk'?6:pk==='web'||pk==='banner'?10:16)*(W*H/4900)*(lite?.6:1));
@@ -141,8 +192,8 @@ function ashMat75(base){
     if(ashFade>0.0){
       vec2 s=gl_PointCoord-0.5;
       s*=vAshSettle>0.0?vec2(1.0,2.5):vec2(2.5,1.0);
-      diffuseColor.rgb=vec3(0.87,0.87,0.83);
-      diffuseColor.a*=0.22*ashFade*(1.0-smoothstep(0.17,0.50,length(s)));
+      diffuseColor.rgb=vec3(1.0);
+      diffuseColor.a*=0.10*ashFade*(1.0-smoothstep(0.17,0.50,length(s)));
     }`);
  };
  return m;

@@ -1,0 +1,37 @@
+/* Baseline percentages are relative to each panel's prior safe-area offset. */
+html body :is(#reh96,#tut25,#gate27)[data-expired335]{display:none!important}
+html body:is(.hud-pc,.hud-mob) #bb.boss{top:calc(var(--t-st,0px) + 7.2px)!important}
+@media(max-aspect-ratio:1/1){
+ html body.hud-mob #bb.boss{top:calc(var(--t-st,0px) + (var(--t-mt,0px) + var(--t-mm,0px) + 66px) * .9)!important}
+}
+html body #bb.boss .hb{scale:1 .6;transform-origin:center top}
+html body #cmbfx{top:22.08%!important}
+html body.mob #cmbfx{top:32.2%!important}
+html body #cmbfx :is(b,small){scale:.7;transform-origin:center top}
+html body #cmbfx b{display:inline-block}
+html body.dun60 #dlg.thin146{
+ top:calc(var(--t-st,var(--st,0px)) + 35.7px)!important;
+ transform:translateX(-50%) scale(.4)!important;
+ transform-origin:center top!important;
+ overflow:visible!important;
+}
+html body.dun60 #dlg.thin146.on{opacity:.4!important}
+html body.dun60 #dlg.thin146 .d146-dlg-x{position:relative;overflow:visible}
+html body.dun60 #dlg.thin146 .d146-dlg-x::before{
+ content:"";position:absolute;inset:-33px;pointer-events:auto;
+}
+
+@layer km218 {
+/* Kilitli yuvalarda yalnızca seviye rozeti. Düğme ve açılan beceri aynı yerde kalır. */
+html body.hud-mob #hud #slots .hs.empty:has(.lkv){
+ background:transparent!important;box-shadow:none!important;border-color:transparent!important;
+ opacity:1!important;filter:none!important}
+html body.hud-mob #hud #slots .hs.empty:has(.lkv) :is(.ic,.cd,.ct,.k),
+html body.hud-mob #hud #slots .hs.empty:has(.lkv)::before,
+html body.hud-mob #hud #slots .hs.empty:has(.lkv)::after{visibility:hidden!important}
+html body.hud-mob #hud #slots .hs.empty:has(.lkv) .lkv{
+ position:absolute!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;
+ background:linear-gradient(#201c18e6,#100e0bde)!important;box-shadow:inset 0 1px #f5dda315!important;
+ border:1px solid #97784e9e;border-radius:4px;color:#e0cda9!important;width:max-content!important;
+ height:auto!important;padding:3px 5px;white-space:nowrap;font:600 11px/1.12 system-ui,sans-serif!important}
+}
