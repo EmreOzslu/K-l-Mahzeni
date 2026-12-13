@@ -41,17 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-330": {
-      "agent": "codex",
-      "base": "1ba44172a6ca3afe3a6385ae60265af1d925ce0f",
-      "branch": "dot/arbalet330",
-      "id": "dot-arbalet330",
-      "paths": [
-        "src/js/x/330_barut_yolu.js",
-        "src/js/oynanis/07b_skills.js",
-        "tools/tests/barut_yolu330.cjs"
-      ]
     }
   }
 }
