@@ -1,0 +1,3 @@
+dal: claude/akici-dovus
+tarih: 2026-12-13
+modül: src/js/x/439_akici_dovus.js
