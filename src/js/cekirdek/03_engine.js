@@ -5,6 +5,8 @@ const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+const ANDROID296=/Android/i.test(navigator.userAgent);
+if(ANDROID296)document.documentElement.classList.add('android296');
 const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QREQUEST03=SET.q==='auto'?'mid':SET.q;
 /* MSAA Orta/Yüksek'te açık; sorunlu GPU'da yalnız bu oturum için hafif bağlam. */
 const TV10=/KulMahzeniTV/.test(navigator.userAgent);
@@ -207,7 +209,7 @@ function gameView03(){
 }
 function updateCamera(dt,snap){const port=innerWidth<innerHeight,cm=document.body.classList.contains('mob')?.81:1.35,view=gameView03(),
  focus=!snap&&MODE==='play'&&Z?.kind==='dungeon'&&CAM7.zone===Z&&!P.dead&&cam.zoom>.8&&cam.zoom<1.3,
- zoom=cam.zoom*cm*(focus?CAM7.m:1),
+ zoom=cam.zoom*cm*(focus?CAM7.m:1)*(ANDROID296&&view===wide03?1.18:1),
  h=(view?view.h:port?19:13.8)*zoom,back=(view?view.back:port?9:7.6)*zoom;
  const k=snap?1:1-Math.exp(-dt*7);{const kk=1-Math.exp(-dt*2.6);CLA.x=lerp(CLA.x,(INP.mv.x||0)*CLA.m,kk);CLA.z=lerp(CLA.z,(INP.mv.z||0)*CLA.m*.8,kk);}const lx=CLA.x+(focus?CAM7.x:0),lz=CLA.z+(focus?CAM7.z:0);cam.x=lerp(cam.x,P.x+lx,k);cam.z=lerp(cam.z,P.z+lz,k);
  const s=cam.shake*cam.shake*.48*(SET.shkM==null?1:SET.shkM);

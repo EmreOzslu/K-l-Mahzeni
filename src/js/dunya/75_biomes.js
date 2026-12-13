@@ -129,17 +129,70 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
   L.forEach(([x,y],k)=>{const len=R(1.2,2.4);q.identity();p.set(x+.5,3.1-len/2,y+.5);s.set(1,len,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);}}
 }
 /* ---------- ortam parçacıkları (tek Points, oyuncunun çevresinde) ---------- */
-const AMB75={pts:null,mode:'',z:null,v:null,ph:null};
+const AMB75={pts:null,mode:'',z:null,v:null,ph:null,base:null,ash:null,settled:null};
+const ASH_SETTLE75=.62;
+function ashMat75(base){
+ const m=base.clone();
+ m.customProgramCacheKey=()=>'biome75-ash-contact';
+ m.onBeforeCompile=s=>{
+  s.vertexShader='attribute float ashSettle; varying float vAshSettle;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvAshSettle=ashSettle;');
+  s.fragmentShader='varying float vAshSettle;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    float ashFade=abs(vAshSettle);
+    if(ashFade>0.0){
+      vec2 s=gl_PointCoord-0.5;
+      s*=vAshSettle>0.0?vec2(1.0,2.5):vec2(2.5,1.0);
+      diffuseColor.rgb=vec3(0.87,0.87,0.83);
+      diffuseColor.a*=0.22*ashFade*(1.0-smoothstep(0.17,0.50,length(s)));
+    }`);
+ };
+ return m;
+}
+function ashLand75(z,x,y,zz,nx,ny){
+ if(!z.grid)return 0;
+ const cx=Math.floor(x),cz=Math.floor(zz),next=Math.floor(nx);
+ const old=cellAt(z,cx,cz),wall=next!==cx&&old===0&&cellAt(z,next,cz)===1;
+ if(wall&&ny>.032&&y<=2.15)return -1;
+ if(ny<=.032&&old===0)return 1;
+ return 0;
+}
 const AMBC75={dust:[0xc8b8a0,.07,.55],ember:[0xff7a2a,.09,1],snow:[0xf0f6ff,.09,.9],spore:[0x9ad86a,.08,.85],firefly:[0xfff07a,.11,1],sparkle:[0x8ae0ff,.08,1],ash:[0x8a8680,.07,.7]};
 function ambSet75(mode){const N=document.body.classList.contains('mob')?110:180;if(!AMB75.pts){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));
   AMB75.pts=new THREE.Points(g,new THREE.PointsMaterial({size:.09,map:softTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.8}));AMB75.pts.frustumCulled=false;AMB75.v=new Float32Array(N*3);AMB75.ph=new Float32Array(N);AMB75.N=N;}
- const C=AMBC75[mode];AMB75.mode=mode;const M=AMB75.pts.material;M.color.setHex(C[0]);M.size=C[1];M.opacity=C[2];M.blending=mode==='ash'||mode==='dust'?THREE.NormalBlending:THREE.AdditiveBlending;M.needsUpdate=true;
+ const C=AMBC75[mode];AMB75.mode=mode;
+ if(!AMB75.base)AMB75.base=AMB75.pts.material;
+ if(mode==='ash'){
+  if(!AMB75.ash){
+   const a=new THREE.BufferAttribute(new Float32Array(AMB75.N),1).setUsage(THREE.DynamicDrawUsage);
+   AMB75.pts.geometry.setAttribute('ashSettle',a);AMB75.settled=a;
+   AMB75.ash=ashMat75(AMB75.base);
+  }
+  AMB75.settled.array.fill(0);AMB75.settled.needsUpdate=true;
+ }
+ const M=AMB75.pts.material=mode==='ash'?AMB75.ash:AMB75.base;
+ M.color.setHex(C[0]);M.size=C[1];M.opacity=C[2];M.blending=mode==='ash'||mode==='dust'?THREE.NormalBlending:THREE.AdditiveBlending;M.needsUpdate=true;
  const P3=AMB75.pts.geometry.attributes.position.array;for(let i=0;i<AMB75.N;i++){P3[i*3]=P.x+R(-12,12);P3[i*3+1]=R(0,4);P3[i*3+2]=P.z+R(-12,12);AMB75.ph[i]=R(0,6);}}
 XTICK.push(dt=>{try{if(!Z)return;const B=Z.biome5;if(Z!==AMB75.z){AMB75.z=Z;if(B){ambSet75(B.amb);scene.add(AMB75.pts);AMB75.pts.visible=true;try{if(scene.fog){scene.fog.color.lerp(new THREE.Color(B.fog),.55);}}catch(e){}msg&&msg('◈ '+B.n);}else if(AMB75.pts)AMB75.pts.visible=false;}
  if(!B||!AMB75.pts||!dt)return;const P3=AMB75.pts.geometry.attributes.position.array,md=AMB75.mode,t=performance.now()/1000;
+ const settled=md==='ash'?AMB75.settled.array:null;let ashDirty=false;
  for(let i=0;i<AMB75.N;i++){const j=i*3;let x=P3[j],y=P3[j+1],zz=P3[j+2];const ph=AMB75.ph[i];
-  if(md==='ember'){y+=dt*(.5+(i%5)*.12);x+=Math.sin(t+ph)*dt*.3;}else if(md==='snow'||md==='ash'){y-=dt*(md==='snow'?.45:.25);x+=Math.sin(t*.7+ph)*dt*.25;}
+  if(settled){
+   const old=settled[i];
+   if(old){
+    const fade=Math.abs(old)-dt/ASH_SETTLE75;
+    ashDirty=true;
+    if(fade>0&&Math.abs(x-P.x)<=13&&Math.abs(zz-P.z)<=13){settled[i]=Math.sign(old)*fade;continue;}
+    settled[i]=0;y=-1;
+   }else{
+    const nx=x+Math.sin(t*.7+ph)*dt*.25,ny=y-dt*.25,hit=ashLand75(Z,x,y,zz,nx,ny);
+    if(hit){settled[i]=hit;ashDirty=true;
+     // Stay just outside the wall so the depth test doesn't eat the flake.
+     if(hit<0){const face=nx>x?Math.floor(nx):Math.floor(x);x=face+(nx>x?-.026:.026);y=ny;}
+     else y=.034;
+    }else{x=nx;y=ny;}
+   }
+  }else if(md==='ember'){y+=dt*(.5+(i%5)*.12);x+=Math.sin(t+ph)*dt*.3;}else if(md==='snow'){y-=dt*.45;x+=Math.sin(t*.7+ph)*dt*.25;}
   else if(md==='firefly'||md==='spore'){x+=Math.sin(t*.6+ph)*dt*.5;zz+=Math.cos(t*.5+ph*1.3)*dt*.5;y+=Math.sin(t*.9+ph)*dt*.2;}else{x+=Math.sin(t*.3+ph)*dt*.12;y+=Math.sin(t*.4+ph)*dt*.05;}
   if(y>4.2||y<0||Math.abs(x-P.x)>13||Math.abs(zz-P.z)>13){x=P.x+R(-12,12);zz=P.z+R(-12,12);y=md==='ember'?0:md==='snow'||md==='ash'?4:R(.2,3);}
   P3[j]=x;P3[j+1]=y;P3[j+2]=zz;}
+ if(ashDirty)AMB75.settled.needsUpdate=true;
  AMB75.pts.geometry.attributes.position.needsUpdate=true;if(md==='firefly'||md==='sparkle')AMB75.pts.material.opacity=.6+.4*Math.sin(t*3);}catch(e){}});
