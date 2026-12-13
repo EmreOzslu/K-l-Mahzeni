@@ -5769,6 +5769,29 @@ html body.hud-mob #banner.show[data-note230] p{min-width:0;overflow:hidden;white
 html body.dun60 #dlg.thin146:has(>.npcP233){padding-left:48px!important;min-height:47px!important}
 html body.dun60 #dlg.thin146>.npcP233{display:block;position:absolute;left:6px;top:4px;width:34px;height:41px;object-fit:cover;border:1px solid #665238;border-radius:2px}
 
+/* Baseline percentages are relative to each panel's prior safe-area offset. */
+html body :is(#reh96,#tut25,#gate27)[data-expired335]{display:none!important}
+html body:is(.hud-pc,.hud-mob) #bb.boss{top:calc(var(--t-st,0px) + 7.2px)!important}
+@media(max-aspect-ratio:1/1){
+ html body.hud-mob #bb.boss{top:calc(var(--t-st,0px) + (var(--t-mt,0px) + var(--t-mm,0px) + 66px) * .9)!important}
+}
+html body #bb.boss .hb{scale:1 .6;transform-origin:center top}
+html body #cmbfx{top:22.08%!important}
+html body.mob #cmbfx{top:32.2%!important}
+html body #cmbfx :is(b,small){scale:.7;transform-origin:center top}
+html body #cmbfx b{display:inline-block}
+html body.dun60 #dlg.thin146{
+ top:calc(var(--t-st,var(--st,0px)) + 35.7px)!important;
+ transform:translateX(-50%) scale(.4)!important;
+ transform-origin:center top!important;
+ overflow:visible!important;
+}
+html body.dun60 #dlg.thin146.on{opacity:.4!important}
+html body.dun60 #dlg.thin146 .d146-dlg-x{position:relative;overflow:visible}
+html body.dun60 #dlg.thin146 .d146-dlg-x::before{
+ content:"";position:absolute;inset:-33px;pointer-events:auto;
+}
+
 </style>
 </head>
 <body>
@@ -49778,6 +49801,196 @@ const ORBIT333={
   m.scale.setScalar(k);
  }
 };
+
+/* 335 · Otomatik kartlar 15 saniyeyi aşmaz. Oyuncunun açtığı menü,
+   eşya karşılaştırması, görev verisi, can çubuğu ve saldırı uyarısı ayrı. */
+const AUTO335=(()=>{
+ const tracked=new Map(),limit=15000;
+ const ids=new Set(['xtip','reh96','tut25','gate27','dlg']);
+ const key=e=>e.id==='dlg'?'passive':e.id==='reh96'?(e.querySelector('.line96')?.textContent||''):e.id==='tut25'?(e.querySelector('b')?.textContent||''):e.textContent;
+ function open(e){
+  if(e.hidden||!e.isConnected)return false;
+  if(e.id==='dlg')return e.classList.contains('on')&&e.classList.contains('thin146')&&Z?.kind==='dungeon';
+  if(e.id==='xtip')return e.classList.contains('on');
+  return true;
+ }
+ function expire(e,s){
+  if(s.t){clearTimeout(s.t);s.t=0;}
+  s.expired=true;
+  if(e.id==='dlg'){if(open(e))skip131(true);return;}
+  if(e.id==='xtip'){clearTimeout(e._t);e.classList.remove('on','q60');return;}
+  e.setAttribute('data-expired335','');
+ }
+ function sync(e,s){
+  if(!open(e)){
+   if((e.id==='dlg'||e.id==='xtip')&&s.deadline){clearTimeout(s.t);s.t=0;s.deadline=0;s.expired=false;s.key=null;}
+   return;
+  }
+  const k=key(e),now=Date.now();
+  if(s.key!==k||!s.deadline){
+   clearTimeout(s.t);s.key=k;s.expired=false;s.deadline=now+limit;
+   e.removeAttribute('data-expired335');
+   s.t=setTimeout(()=>expire(e,s),limit);
+  }else if(now>=s.deadline&&!s.expired)expire(e,s);
+ }
+ function observe(e){
+  if(!ids.has(e.id)||tracked.has(e))return;
+  const s={key:null,deadline:0,t:0,expired:false,observer:new MutationObserver(()=>sync(e,s))};
+  tracked.set(e,s);
+  s.observer.observe(e,{attributes:true,attributeFilter:['class','hidden'],childList:true,characterData:true,subtree:true});
+  sync(e,s);
+ }
+ function refresh(){
+  for(const [e,s] of tracked)if(e.isConnected)sync(e,s);else{
+   clearTimeout(s.t);s.observer.disconnect();tracked.delete(e);
+  }
+  for(const id of ids){const e=document.getElementById(id);if(e)observe(e);}
+ }
+ new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>ids.has(n.id))))refresh();}).observe(document.body,{childList:true});
+ window.addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',refresh);
+ refresh();
+ return {limit,refresh};
+})();
+
+/* 336 · Özgün temel darbe gövdesi. Gerçek temas dışında tetiklenmez.
+   Eski kayıtlar silinmez; yalnız Kıvılcım Oku'nun tiz sesi doğrudan değiştirilir. */
+const WEIGHT336=(()=>{
+ const keys={sovalye:'s_yarma',bekci:'z_savur',avci:'a_hizli',arbalet:'b_atis',
+  rahibe:'m_durtus',dansci:'y_kesik',cadi:'c_kivilcim',rahip:'r_kesik'};
+ // Fundamental, timbre, decay: steel, chain, wood, iron, point, twin edges, storm, dry scythe.
+ const PALS={sovalye:[104,.57,.20],bekci:[78,.7,.25],avci:[158,.46,.135],arbalet:[112,.66,.18],
+  rahibe:[146,.54,.148],dansci:[176,.61,.16],cadi:[102,.78,.242],rahip:[93,.52,.225],cast:[127,.8,.218]};
+ const banks=new WeakMap(),released=new WeakSet(),handled=new WeakSet();
+ const gate=()=>MODE==='play'&&(Z?.kind==='dungeon'||Z?.kind==='map')&&P&&!P.dead&&!NET.cosm&&audible10()&&SET.impact>0&&SET.sfxVol>0;
+ const good=s=>!!s&&!s.cosm&&!s.call&&keys[P?.cls]===s.key;
+ function wave(key,rate){
+  const [f,air,dur]=PALS[key],n=Math.ceil(rate*dur),a=new Float32Array(n);
+  let seed=(Math.round(f*173)^0x36ca8d51),slow=0,fast=0,phase=0,max=.0001;
+  const spell=key==='cadi'||key==='cast';
+  const beats=spell?[.027,.061,.108]:key==='bekci'?[.021,.047]:key==='dansci'?[.036,.056]:[];
+  for(let i=0;i<n;i++){
+   const t=i/rate;
+   seed=(Math.imul(1664525,seed)+1013904223)>>>0;const white=seed/2147483648-1;
+   slow+=(white-slow)*.022;fast+=(white-fast)*.29;const grit=fast-slow;
+   phase+=2*Math.PI*f*(.63+1.32*Math.exp(-28*t))/rate;
+   const bent=(Math.sin(phase)+.25*Math.sin(phase*1.97))*.36*Math.exp(-(spell?18:30)*t);
+   let strike=(.76*grit+.2*white)*air*Math.exp(-(spell?21:55)*t);
+   for(let b=0;b<beats.length;b++){const d=t-beats[b];if(d>0)strike+=grit*(.64-b*.12)*Math.min(1,d*540)*Math.exp(-(spell?56:97)*d);}
+   const rust=(key==='cast'?.43:.25)*(fast+.65*slow)*Math.exp(-(spell?12:27)*t);
+   const y=(bent+strike+rust)*Math.min(1,t*780)*Math.min(1,(dur-t)*44);
+   a[i]=y;max=Math.max(max,Math.abs(y));
+  }
+  for(let i=0;i<n;i++)a[i]*=.70/max;
+  return a;
+ }
+ function state(c){let b=banks.get(c);if(!b){b={buf:new Map(),live:0,t:{}};banks.set(c,b);}return b;}
+ function play(id,kind,gain,heavy=false){
+  const c=AU.ctx;if(!c||c.state!=='running'||!AU.m||!gate())return false;
+  const b=state(c),t=c.currentTime;
+  if(b.live>=(LOW?3:5)||t-(b.t[kind]??-1)<(kind==='hit'?.060:.045))return id==='cadi'||id==='cast';
+  try{
+   let clip=b.buf.get(id);if(!clip){const rate=22050,a=wave(id,rate);clip=c.createBuffer(1,a.length,rate);clip.getChannelData(0).set(a);b.buf.set(id,clip);}
+   const source=c.createBufferSource(),v=c.createGain();source.buffer=clip;
+   source.playbackRate.value=heavy?.88:1;
+   v.gain.value=gain*Math.min(1,+SET.impact)*(VOL10.ok?1:Math.min(1,+SET.sfxVol));
+   source.connect(v);v.connect(AU.m);
+   source.onended=()=>{b.live=Math.max(0,b.live-1);source.disconnect();v.disconnect();};
+   b.live++;b.t[kind]=t;source.start(t);return true;
+  }catch(_){return false;}
+ }
+ const old={release:FOLEY281.release,contact:FOLEY281.contact,ready:FOLEY281.ready,
+  released:FOLEY281.released,handled:FOLEY281.handled};
+ const cast=s=>good(s)&&P.cls==='cadi';
+ FOLEY281.release=function(s){
+  if(cast(s)&&gate()){
+   if(released.has(s))return true;
+   if(play('cast','release',.60)){released.add(s);return true;}
+  }
+  return old.release.apply(this,arguments);
+ };
+ FOLEY281.ready=s=>(cast(s)&&gate()&&AU.ctx?.state==='running')||old.ready(s);
+ FOLEY281.released=s=>!!s&&(released.has(s)||old.released(s));
+ FOLEY281.handled=s=>!!s&&(handled.has(s)||old.handled(s));
+ FOLEY281.contact=function(e,s,o,crit){
+  if(!e||e.pvp!=null||!o?.cue262||!good(s)||!gate())return old.contact.apply(this,arguments);
+  if(handled.has(s))return true;
+  const heavy=!!(crit||s.big||s.combo>=2||o.kb>=5);
+  if(P.cls==='cadi'){
+   if(play('cadi','hit',heavy?.8:.68,heavy)){handled.add(s);return true;}
+   return old.contact.apply(this,arguments);
+  }
+  // Keep physical surfaces from the original contact and add a short low body.
+  const original=old.contact.apply(this,arguments);
+  const body=play(P.cls,'hit',original?(heavy?.26:.30):.57,heavy);
+  if(body)handled.add(s);return original||body;
+ };
+ return {wave};
+})();
+
+/* 337 · Kıvılcım Oku. El savuruşu yerine gövdeden yükselen kısa yük,
+   salımda omuzların taşıdığı uzanış ve yumuşak gard dönüşü. */
+const KIV337={
+ w:{spine_01:[.22,.18,.10],spine_02:[.36,.32,.21],spine_03:[.47,.53,.36],
+    neck_01:[-.25,-.28,-.19],head:[-.45,-.59,-.33]},
+ pulse(t,a,b,c,d){return ease180((t-a)/(b-a))*(1-ease180((t-c)/(d-c)));},
+ pose(r,K,p){
+  let S=K.kiv337;if(S)S.on=false;
+  if(p?.rig!==r||p.cls!=='cadi'||!['wand','staff','orb'].includes(r.wm10)||MODE!=='play'||Z?.kind!=='dungeon'||
+   !p.act||p.act==='rollstrike'||p.actSk!==SKILLS.c_kivilcim||p.actContactStamp07!==p.actStamp||
+   !CLS17.on||!enabled173()||SET.nf12||SET.motion180===false||KOR182.reduce.matches||CHG10.on||
+   p.dead||p.riding||p.hurt>0||p.roll>0||p.dashS||p.jump||p.leap||p.whirl||r.roll10||r.gm||p.ail?.frozen)return;
+  const at=p.actContact07,t=TEMAS272.phase(p)-at,end=Math.min(.34,p.actDur-at);
+  if(!(at>.035&&end>.09&&t>-at&&t<end))return;
+  const load=this.pulse(t,-at,-at*.56,-at*.30,0);
+  const send=this.pulse(t,-at*.34,.040,.088,end*.76);
+  const rest=this.pulse(t,.064,end*.56,end*.70,end);
+  const w=1-.59*ease180(((p.moving||0)-.28)/1.58);
+  const x=(.267*send-.135*load-.087*rest)*w,y=(.274*load-.327*send+.062*rest)*w,z=(.143*send-.069*load)*w;
+  if(!S)S=K.kiv337={on:false,bones:K.bones.filter(e=>this.w[e.n]).map(e=>[e.b,this.w[e.n]])};
+  S.on=true;
+  for(const [b,v] of S.bones){b.rotateX(x*v[0]);b.rotateY(y*v[1]);b.rotateZ(z*v[2]);}
+ }
+};
+{const prev337=applyBody180;applyBody180=function(r,K,p=P){
+ const out=prev337.apply(this,arguments);
+ if(r&&K?.bones&&p?.cls==='cadi')KIV337.pose(r,K,p);
+ return out;
+};}
+/* Existing moving hitbox renders a short, branching spark instead of a glowing ball. */
+{
+ let shape=null;
+ function silver337(){
+  if(shape)return shape;
+  const p=[],c=[],white=new THREE.Color(0xf5f1ff),arc=new THREE.Color(0xa6a0ff),edge=new THREE.Color(0x6056bc);
+  const tri=(a,b,d,A,B,C)=>{p.push(...a,...b,...d);for(const x of [A,B,C])c.push(x.r,x.g,x.b);};
+  for(const cross of [false,true]){
+   const v=(s,z)=>cross?[0,s,z]:[s,0,z];
+   const path=[[0,-.43],[.055,-.20],[-.038,-.05],[.044,.11],[0,.29]];
+   for(let i=0;i<path.length-1;i++){
+    const [s,a]=path[i],[u,b]=path[i+1],w=i===0?.012:.026,q=i===3?.014:.026;
+    const l=v(s-w,a),r=v(s+w,a),l2=v(u-q,b),r2=v(u+q,b);
+    tri(l,r,l2,arc,white,arc);tri(r,r2,l2,white,white,arc);
+   }
+   tri(v(.013,-.08),v(.14,-.24),v(.022,-.14),white,edge,arc);
+   tri(v(-.031,.04),v(-.117,-.09),v(-.038,-.003),white,edge,arc);
+  }
+  shape=new THREE.BufferGeometry();
+  shape.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+  shape.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return shape;
+ }
+ const old337=spawnProj;spawnProj=function(o){
+  const result=old337.apply(this,arguments);
+  if(o?.own!=='p'||o.s?.cosm||o.s?.sk!==SKILLS.c_kivilcim||o.kind!=='bolt'||
+     MODE!=='play'||Z?.kind!=='dungeon'||P?.cls!=='cadi'||SET.nf12||KOR182.reduce.matches)return result;
+  const [core,aura]=o.m?.children||[];if(!core?.isMesh||!aura?.isMesh)return result;
+  core.geometry=silver337();core.scale.setScalar(1);core.material.vertexColors=true;
+  core.material.side=THREE.DoubleSide;core.material.needsUpdate=true;core.name='kivilcim-izi337';
+  aura.visible=false;
+  for(const s of o.m.children)if(s.userData.p13)s.visible=false;
+  return result;
+ };
+}
 
 })();
 </script>

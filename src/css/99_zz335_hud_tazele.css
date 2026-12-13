@@ -1,0 +1,22 @@
+/* Baseline percentages are relative to each panel's prior safe-area offset. */
+html body :is(#reh96,#tut25,#gate27)[data-expired335]{display:none!important}
+html body:is(.hud-pc,.hud-mob) #bb.boss{top:calc(var(--t-st,0px) + 7.2px)!important}
+@media(max-aspect-ratio:1/1){
+ html body.hud-mob #bb.boss{top:calc(var(--t-st,0px) + (var(--t-mt,0px) + var(--t-mm,0px) + 66px) * .9)!important}
+}
+html body #bb.boss .hb{scale:1 .6;transform-origin:center top}
+html body #cmbfx{top:22.08%!important}
+html body.mob #cmbfx{top:32.2%!important}
+html body #cmbfx :is(b,small){scale:.7;transform-origin:center top}
+html body #cmbfx b{display:inline-block}
+html body.dun60 #dlg.thin146{
+ top:calc(var(--t-st,var(--st,0px)) + 35.7px)!important;
+ transform:translateX(-50%) scale(.4)!important;
+ transform-origin:center top!important;
+ overflow:visible!important;
+}
+html body.dun60 #dlg.thin146.on{opacity:.4!important}
+html body.dun60 #dlg.thin146 .d146-dlg-x{position:relative;overflow:visible}
+html body.dun60 #dlg.thin146 .d146-dlg-x::before{
+ content:"";position:absolute;inset:-33px;pointer-events:auto;
+}

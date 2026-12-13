@@ -492,3 +492,6 @@
 | `x/331_zincir_gardi.js` | 331 · Zincir Zırh: sol taraf önce kapanır, gövde ağırlığı alır, | 1 |
 | `x/332_ayna_yansima.js` | 332 · Ayna Adımı: gidilen yeri değil iki gerçek ucu göster. | 1 |
 | `x/333_yorunge_kuresi.js` | 333 · Yörünge Küreleri: kapalı kristal çekirdek ve kısa elektrik damarları. | 2 |
+| `x/335_hud_sure.js` | 335 · Otomatik kartlar 15 saniyeyi aşmaz. Oyuncunun açtığı menü, | 2 |
+| `x/336_ana_darbe_sesi.js` | 336 · Özgün temel darbe gövdesi. Gerçek temas dışında tetiklenmez. | 4 |
+| `x/337_kivilcim_durusu.js` | 337 · Kıvılcım Oku. El savuruşu yerine gövdeden yükselen kısa yük, | 3 |
