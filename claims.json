@@ -51,6 +51,16 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
+    },
+    "DOT-338": {
+      "agent": "codex",
+      "base": "7515169b84c3c4a7c5f6cc44c8b257c7afe2df2c",
+      "branch": "dot/perf338",
+      "id": "dot-perf338",
+      "paths": [
+        "src/js/x/338_kare_tampon.js",
+        "tools/tests/kare_tampon338.cjs"
+      ]
     }
   }
 }
