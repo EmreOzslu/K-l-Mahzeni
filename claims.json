@@ -41,6 +41,17 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "DOT-335": {
+      "agent": "codex",
+      "base": "83f18607e76cca041fecf1b6f1b8cbcbc5ca11ee",
+      "branch": "dot/hud335",
+      "id": "dot-hud335",
+      "paths": [
+        "src/js/x/335_hud_sure.js",
+        "src/css/99_zz335_hud_tazele.css",
+        "tools/tests/hud_sure335.cjs"
+      ]
     }
   }
 }
