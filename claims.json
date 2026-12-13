@@ -41,6 +41,16 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "REF-RAHIBE323": {
+      "agent": "codex",
+      "branch": "dot/rahibe323",
+      "base": "0ae497883aec87e51f6868a10b521817359bec04",
+      "id": "rahibe323-20261213",
+      "paths": [
+        "src/js/x/323_mizrak_destek.js",
+        "tools/tests/mizrak_destek323.cjs"
+      ]
     }
   }
 }
