@@ -488,3 +488,4 @@
 | `x/327_kan_dalgasi.js` | 327 · Kan Dalgası: çabuk yayılan, alçak ve içi açık bir sırt. | 3 |
 | `x/328_buz_taci.js` | 328 · Buz Halkası alçak ve hızlı; Mutlak Sıfır kırık kristal taç. | 3 |
 | `x/329_supurge_gardi.js` | 329 · Kül Süpürgesi: açık gardda vuruşu omuzlar karşılar, bakış | 1 |
+| `x/330_barut_yolu.js` | 330 · Barut Bombası: gerçek hedef göstergesinin saati ve merkezi takip edilir. | 1 |
