@@ -17,6 +17,8 @@ function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]}
 /* Sınıf kenarı yalnız öne bakan yüzlerde; teğette kesilmeden söner.
    Ekipmanı belirginleştiren asıl ışık yüzey renginden gelir, tam ekran geçiş yok. */
 const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:0xb0ff80,arbalet:0xffc060,rahibe:0xc8a0ff,dansci:0xbfe8ff},RIMK170=.5,RIM170L=[];/* .55 → %40 kısık (.33) → netlik %50 artırıldı (.5, Emre 2026-12-11); oyunda (sınıf seçildi) ×1.1, ilah ×1.2 daha: rimm170 */
+/* Koyu cüppe/elbise izometrik kamerada tek kara leke gibi okunuyordu (Emre: "tunik koyu"): yalnız kumaşın koyu tonları açılır, ten ve açık tonlar aynı kalır */
+const LIFT170={cadi:.62};
 const KAFES_TINT170={sovalye:0x815042,bekci:0x536451,cadi:0x536278,rahip:0x784e4b,avci:0x546858,arbalet:0x83644c,rahibe:0x806454,dansci:0x666474};
 function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTint=this.userData.kafesTint;
  // Uzun cüppelerde iç kıvrımlar siluet değil. Bel geçişi pozdan önce, sadece tepe başına.
@@ -32,7 +34,8 @@ function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTi
  float kCh=max(max(kC.r,kC.g),kC.b)-min(min(kC.r,kC.g),kC.b);
  bool kSkin=kC.r>kC.g*1.34&&kC.g>kC.b*1.1&&kY>.045&&kY<.64;
  float kBias=kSkin?0.0:clamp((kCh-.055)*.94,0.0,.28);
- diffuseColor.rgb=clamp(mix(vec3(kY),kC,kSkin?.995:.76)*(1.0-kBias*.23)+kafesTint*kBias*.8,0.0,1.0);`}
+ diffuseColor.rgb=clamp(mix(vec3(kY),kC,kSkin?.995:.76)*(1.0-kBias*.23)+kafesTint*kBias*.8,0.0,1.0);${this.userData.lift170?`
+ if(!kSkin){float kD=1.0-smoothstep(.035,.30,kY);diffuseColor.rgb=diffuseColor.rgb*(1.0+${this.userData.lift170.toFixed(2)}*kD)+vec3(.010,.017,.032)*kD;}`:''}`}
  #endif
  `)
  // Uzak izometrik planda dar metal parıltılarını genişlet; yakındaki ayrıntı kalsın.
@@ -63,7 +66,7 @@ function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiply
  const tint=new THREE.Color(KAFES_TINT170[cls]||0x777777);const gray=(tint.r+tint.g+tint.b)/3;tint.r-=gray;tint.g-=gray;tint.b-=gray;
  // GLB'de aynı malzeme çizme ve zırhta da kullanılır. Yalnız tabanı ayır; dokular ortak.
  const robe=(cls==='rahip'||cls==='cadi'||cls==='rahibe')&&s.getObjectByName('kg_base');
- if(robe&&robe.isMesh&&robe.material){robe.material=robe.material.clone();robe.material.userData.robe170=true;}
+ if(robe&&robe.isMesh&&robe.material){robe.material=robe.material.clone();robe.material.userData.robe170=true;if(LIFT170[cls])robe.material.userData.lift170=LIFT170[cls];}
  // Şövalyenin acemi kumaşı: atlas detayını koru, turuncuyu kül-griye çevir.
  // Paylaşılan yüz, metal ve sonradan giyilen zırh malzemelerine uygulanmaz.
  // Yalnız renk atlasında, ilk yüklemede. Pil ve düşük kalite aynı kalır.
@@ -85,7 +88,7 @@ function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiply
   m.envMapIntensity=1.45;if(o.name.startsWith('kg_start_')){m.metalness=0;m.roughness=.94;}
   else if(m.metalnessMap){m.metalness=.86;m.roughness=.88;}
   else{m.metalness=.7;m.roughness=.95;}if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=.65;}
-  if(!m.userData.rim170){m.userData.rim170={value:rc};m.userData.kafesTint={value:tint};m.onBeforeCompile=rim170;m.customProgramCacheKey=m.userData.robe170?()=>'rim170-kafes-robe':()=>'rim170-kafes';}m.needsUpdate=true;});}
+  if(!m.userData.rim170){m.userData.rim170={value:rc};m.userData.kafesTint={value:tint};m.onBeforeCompile=rim170;m.customProgramCacheKey=m.userData.robe170?(m.userData.lift170?()=>'rim170-kafes-robe-l'+m.userData.lift170:()=>'rim170-kafes-robe'):()=>'rim170-kafes';}m.needsUpdate=true;});}
 function clone170(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)by[o.name]=o;});
  c.traverse(o=>{if(o.isMesh){o.userData.ol=1;o.userData.h76=1;}if(o.isSkinnedMesh){const sk=o.skeleton;o.bind(new THREE.Skeleton(sk.bones.map(b=>by[b.name]),sk.boneInverses),o.bindMatrix);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;}});return c;}
 function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.kg170||!E||!E.g)return;

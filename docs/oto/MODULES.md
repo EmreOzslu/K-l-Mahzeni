@@ -522,7 +522,7 @@
 | `x/385_sovalye_omuz_yuruyus.js` | 385 · Omuzlu yürüyüş. swagger.bvh, frame 250–374, original ACCAD. | 15 |
 | `x/386_sovalye_yurukosu.js` | 386 · Knight walk to run. ACCAD / The Ohio State University. | 20 |
 | `x/387_sovalye_kosu_fren.js` | 387 · ACCAD Male1_C02_RunToStand.bvh (59–87), CC BY 3.0. | 9 |
-| `x/388_sovalye_sirt_kalkani.js` | 388 · Şehirde Kül Şövalyesi kalkanını sırtında taşır. | 2 |
+| `x/388_sovalye_sirt_kalkani.js` | 388 · Kül Şövalyesi kalkanını şehirde, mahzende ise kılıcı iki elle tuttuğu sürece sırtında taşır. | 3 |
 | `x/389_sovalye_uzun_kosu.js` | 389 · Aynı Heavyset_FR (826–883) kaydının adım kalibrasyonu, CC BY 4.0. | 13 |
 | `x/393_isabet.js` | 393 · Düşman üzerinde temas: yaşayan hedefte yönlü darbe, ölümde tek | 7 |
 | `x/396_sovalye_yarma.js` | 396 · Kül Şövalyesi, Yarma'nın doğrulanmış son vuruşundan geri dönüş. | 5 |

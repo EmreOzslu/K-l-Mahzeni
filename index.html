@@ -38043,6 +38043,8 @@ function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]}
 /* Sınıf kenarı yalnız öne bakan yüzlerde; teğette kesilmeden söner.
    Ekipmanı belirginleştiren asıl ışık yüzey renginden gelir, tam ekran geçiş yok. */
 const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:0xb0ff80,arbalet:0xffc060,rahibe:0xc8a0ff,dansci:0xbfe8ff},RIMK170=.5,RIM170L=[];/* .55 → %40 kısık (.33) → netlik %50 artırıldı (.5, Emre 2026-12-11); oyunda (sınıf seçildi) ×1.1, ilah ×1.2 daha: rimm170 */
+/* Koyu cüppe/elbise izometrik kamerada tek kara leke gibi okunuyordu (Emre: "tunik koyu"): yalnız kumaşın koyu tonları açılır, ten ve açık tonlar aynı kalır */
+const LIFT170={cadi:.62};
 const KAFES_TINT170={sovalye:0x815042,bekci:0x536451,cadi:0x536278,rahip:0x784e4b,avci:0x546858,arbalet:0x83644c,rahibe:0x806454,dansci:0x666474};
 function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTint=this.userData.kafesTint;
  // Uzun cüppelerde iç kıvrımlar siluet değil. Bel geçişi pozdan önce, sadece tepe başına.
@@ -38058,7 +38060,8 @@ function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTi
  float kCh=max(max(kC.r,kC.g),kC.b)-min(min(kC.r,kC.g),kC.b);
  bool kSkin=kC.r>kC.g*1.34&&kC.g>kC.b*1.1&&kY>.045&&kY<.64;
  float kBias=kSkin?0.0:clamp((kCh-.055)*.94,0.0,.28);
- diffuseColor.rgb=clamp(mix(vec3(kY),kC,kSkin?.995:.76)*(1.0-kBias*.23)+kafesTint*kBias*.8,0.0,1.0);`}
+ diffuseColor.rgb=clamp(mix(vec3(kY),kC,kSkin?.995:.76)*(1.0-kBias*.23)+kafesTint*kBias*.8,0.0,1.0);${this.userData.lift170?`
+ if(!kSkin){float kD=1.0-smoothstep(.035,.30,kY);diffuseColor.rgb=diffuseColor.rgb*(1.0+${this.userData.lift170.toFixed(2)}*kD)+vec3(.010,.017,.032)*kD;}`:''}`}
  #endif
  `)
  // Uzak izometrik planda dar metal parıltılarını genişlet; yakındaki ayrıntı kalsın.
@@ -38089,7 +38092,7 @@ function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiply
  const tint=new THREE.Color(KAFES_TINT170[cls]||0x777777);const gray=(tint.r+tint.g+tint.b)/3;tint.r-=gray;tint.g-=gray;tint.b-=gray;
  // GLB'de aynı malzeme çizme ve zırhta da kullanılır. Yalnız tabanı ayır; dokular ortak.
  const robe=(cls==='rahip'||cls==='cadi'||cls==='rahibe')&&s.getObjectByName('kg_base');
- if(robe&&robe.isMesh&&robe.material){robe.material=robe.material.clone();robe.material.userData.robe170=true;}
+ if(robe&&robe.isMesh&&robe.material){robe.material=robe.material.clone();robe.material.userData.robe170=true;if(LIFT170[cls])robe.material.userData.lift170=LIFT170[cls];}
  // Şövalyenin acemi kumaşı: atlas detayını koru, turuncuyu kül-griye çevir.
  // Paylaşılan yüz, metal ve sonradan giyilen zırh malzemelerine uygulanmaz.
  // Yalnız renk atlasında, ilk yüklemede. Pil ve düşük kalite aynı kalır.
@@ -38111,7 +38114,7 @@ function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiply
   m.envMapIntensity=1.45;if(o.name.startsWith('kg_start_')){m.metalness=0;m.roughness=.94;}
   else if(m.metalnessMap){m.metalness=.86;m.roughness=.88;}
   else{m.metalness=.7;m.roughness=.95;}if(m.emissiveMap){m.emissive.setRGB(1,1,1);m.emissiveIntensity=.65;}
-  if(!m.userData.rim170){m.userData.rim170={value:rc};m.userData.kafesTint={value:tint};m.onBeforeCompile=rim170;m.customProgramCacheKey=m.userData.robe170?()=>'rim170-kafes-robe':()=>'rim170-kafes';}m.needsUpdate=true;});}
+  if(!m.userData.rim170){m.userData.rim170={value:rc};m.userData.kafesTint={value:tint};m.onBeforeCompile=rim170;m.customProgramCacheKey=m.userData.robe170?(m.userData.lift170?()=>'rim170-kafes-robe-l'+m.userData.lift170:()=>'rim170-kafes-robe'):()=>'rim170-kafes';}m.needsUpdate=true;});}
 function clone170(src){const c=src.clone(true),by={};c.traverse(o=>{if(o.isBone)by[o.name]=o;});
  c.traverse(o=>{if(o.isMesh){o.userData.ol=1;o.userData.h76=1;}if(o.isSkinnedMesh){const sk=o.skeleton;o.bind(new THREE.Skeleton(sk.bones.map(b=>by[b.name]),sk.boneInverses),o.bindMatrix);o.frustumCulled=false;o.castShadow=true;o.receiveShadow=true;}});return c;}
 function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.kg170||!E||!E.g)return;
@@ -52378,9 +52381,11 @@ const FREN387={
  return value;
 };}
 
-/* 388 · Şehirde Kül Şövalyesi kalkanını sırtında taşır.
+/* 388 · Kül Şövalyesi kalkanını şehirde, mahzende ise kılıcı iki elle tuttuğu sürece sırtında taşır.
    Yalnız mevcut GLB'nin görsel matrisi değiştirilir. Dirsek bağlantısı ve
-   görünürlük bayrağı animasyon durum seçicileri için korunur. */
+   görünürlük bayrağı animasyon durum seçicileri için korunur. İki elli tutuşun
+   gizlediği kalkan yalnız çizim için açılır, sonraki karede bayrak geri kapanır.
+   Kalkan Hücumu gibi tutuşun bırakıldığı anlarda kalkan kendi dirsek yuvasına döner. */
 const SIRTKALKAN388={
  state:new WeakMap(), inv:new THREE.Matrix4(), world:new THREE.Matrix4(),
  mount:new THREE.Matrix4(), local:new THREE.Matrix4(),
@@ -52391,12 +52396,19 @@ const SIRTKALKAN388={
   if(!s?.active)return;
   g.position.copy(s.p);g.quaternion.copy(s.q);g.scale.copy(s.s);
   g.updateMatrix();
+  if(s.hid){g.visible=false;s.hid=false;}
   s.active=false;
  },
+ /* R2 iki elli tutuşta (ağır tutuş ya da iki elli silah) kalkanı gizler: kaybolmasın, sırtta dursun */
+ grip(r){
+  try{return !!R2.on&&!!r.wm10&&(!!GRIP15.two[r.wm10]||EPIC266.hand(r)!==null);}catch(e){return false;}
+ },
  active(r,K){
-  return MODE==='play'&&Z?.kind==='town'&&P?.rig===r&&P.cls==='sovalye'&&
+  const g=r?.shield,kind=Z?.kind;
+  if(!(MODE==='play'&&(kind==='town'||kind==='dungeon')&&P?.rig===r&&P.cls==='sovalye'&&
     !LOW&&SET.kalkanSirt388!==false&&!VK72.cur&&!VK72.preview&&K?.s?.visible&&
-    r.shield?.visible&&r.shield.parent===r.elbowL&&r.shield.children.length>0;
+    g&&g.parent===r.elbowL&&g.children.length>0&&!(K.wh&2)))return false;
+  return g.visible?kind==='town':this.grip(r);
  },
  pose(r,K){
   if(!this.active(r,K))return;
@@ -52409,13 +52421,15 @@ const SIRTKALKAN388={
    this.state.set(g,s);
   }
   if(s.active)return;
+  if(!g.visible){g.visible=true;s.hid=true;}
   s.p.copy(g.position);s.q.copy(g.quaternion);s.s.copy(g.scale);
   // The sword and cape already follow this actual skin-bind spine. Build the
   // shield's independent back anchor against it, outward from the blade.
   this.mount.copy(s.bone.matrixWorld).multiply(s.bindInv).multiply(s.base.bindMatrix);
   const bulky=K.forged223?.armor?.visible||K.parts?.kg_armor?.visible;
   const cloth=K.forged223?.cape?.visible||K.panel213?.visible||r.cape?.visible;
-  this.p.set(.055,1.30,bulky||cloth?-.435:-.405);
+  // Kılıç elde (iki elli tutuş) ise sırt boş: kalkan gövdeye yaslanır, kın payı bırakılmaz
+  this.p.set(.055,1.30,s.hid?(bulky||cloth?-.315:-.29):(bulky||cloth?-.435:-.405));
   this.q.setFromEuler(this.e.set(.11,Math.PI/2,-.068,'ZYX'));
   this.world.multiplyMatrices(this.mount,this.local.compose(this.p,this.q,s.s));
   this.local.multiplyMatrices(this.inv.copy(g.parent.matrixWorld).invert(),this.world);
