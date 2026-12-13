@@ -41,16 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "REF-GAIT319": {
-      "agent": "codex",
-      "branch": "dot/gait319",
-      "base": "da00f098271c08363beddfd0547628a706a09d86",
-      "id": "gait319-20261213",
-      "paths": [
-        "src/js/x/319_sovalye_durus.js",
-        "tools/tests/sovalye_durus319.cjs"
-      ]
     }
   }
 }
