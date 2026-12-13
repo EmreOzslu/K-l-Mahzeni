@@ -41,16 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-325": {
-      "agent": "codex",
-      "base": "163682acac9f4ea1dbc1706a4e430bfac17694e5",
-      "branch": "dot/dansci325",
-      "id": "dot-dansci325",
-      "paths": [
-        "src/js/x/325_ayna_yay.js",
-        "tools/tests/ayna_yay325.cjs"
-      ]
     }
   }
 }
