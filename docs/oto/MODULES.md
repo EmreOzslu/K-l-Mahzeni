@@ -471,7 +471,7 @@
 | `x/303_ref_avci.js` | 303 · Gölge Avcısı, on ayrı görsel vurgu. | 3 |
 | `x/304_ref_arbalet.js` | Demir Arbaletçi: toparlanma vurgusu. Temas, kurulum ve tutuş aynı. | 1 |
 | `x/305_ref_mizrak.js` | 305 · Kül Mızrakçısı: hazırlık, bırakış sonrası yük boşaltma ve gard dönüşü. | 1 |
-| `x/306_ref_dansci.js` | Ayna Dansçısı: omuz yükü ve ters takip; temas pozu ve ayak IK değişmez. | 3 |
+| `x/306_ref_dansci.js` | Ayna Dansçısı: omuz yükü ve ters takip; temas pozu ve ayak IK değişmez. | 4 |
 | `x/307_ref_cadi.js` | 307 · Cadı. Yalnız kayıtlı üst gövde pozlarını yükleme anında işler. | 2 |
 | `x/308_ref_rahip.js` | Kan Rahibi · Çağrıda bakış sabit; sıçrayan ritim yalnız isteyen büyüde. | 0 |
 | `x/310_savas_yon_gecisi.js` | 310 · Toparlanma adımı: saldırının savaş yönü ile bedenin sonraki adımı ayrı. | 5 |

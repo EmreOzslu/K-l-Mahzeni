@@ -107,9 +107,16 @@ const TRACE271=(()=>{
  function reset(a){a.head=0;a.n=0;a.w=null;a.m.visible=false;}
  function sample(a,w,k,wide){
   if(w!==a.w){reset(a);a.w=w;}
-  const t=samplingBox(w,k).tip;w.updateWorldMatrix(true,false);
-  const q=V[1].copy(t).applyMatrix4(w.matrixWorld),
-   p=V[2].copy(t).lerp(z0,k===3?(wide?.55:.36):wide?.85:.59).applyMatrix4(w.matrixWorld);
+  const q=V[1],p=V[2],width=k===3?(wide?.55:.36):wide?.85:.59;
+  if(k===1&&typeof CHAIN314!=='undefined'&&CHAIN314.traceHead(w,q)){
+   // Root-local caching would pin a chain flail's rail to the handle.
+   // Sample the moving head now, and keep the near strand on the same grip axis.
+   p.copy(q).lerp(V[5].setFromMatrixPosition(w.matrixWorld),width);
+  }else{
+   const t=samplingBox(w,k).tip;w.updateWorldMatrix(true,false);
+   q.copy(t).applyMatrix4(w.matrixWorld);
+   p.copy(t).lerp(z0,width).applyMatrix4(w.matrixWorld);
+  }
   const last=a.n?a.data[(a.head+N-1)%N]:null;
   if(last){
    const d=q.distanceToSquared(last.q);

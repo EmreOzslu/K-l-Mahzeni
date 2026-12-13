@@ -51,11 +51,23 @@
   if(key===SKILLS.y_kesik&&!special){const q=r.return315||(r.return315={});q.ready=true;q.step=step;q.p=p;q.run=run;}
   return result;
  };
+ // Low mode intentionally skips the full-body 215 layer. Retain just the
+ // inexpensive split-arm recovery, using the exact native contact time.
+ function low317(r,p,dt){
+  if(!LOW||!dt||MODE!=='play'||Z?.kind!=='dungeon'||p?.cls!=='dansci'||p.rig!==r||r.wm10!=='blades'||r.gm||!r.weapon?.visible||
+   !CLS17.on||!enabled173()||SET.nf12||SET.motion180===false||KOR182.reduce.matches||
+   !p.act||p.act==='rollstrike'||p.actSk!==SKILLS.y_kesik||p.actContactStamp07!==p.actStamp||
+   !(p.actDur>0)||!(p.actContact07>0)||p.combo!==0&&p.combo!==1||
+   p.dead||p.hurt>0||p.riding||p.roll>0||r.roll10||p.leap||p.jump||p.whirl||p.dashS||p.ail?.frozen)return;
+  const contact=impact180(p),phase=TEMAS272.phase(p)/p.actDur;
+  if(!(phase>contact&&phase<1))return;
+  return315(r,p.combo,(phase-contact)/(1-contact),1-.56*ease306(((p.moving||0)-.7)/2.2));
+ }
  const visual315=updatePlayerVisual;
  updatePlayerVisual=function(){
   const before=P?.rig;clear315(before);if(before?.return315)before.return315.ready=false;
   const result=visual315.apply(this,arguments),r=P?.rig,q=r?.return315;
-  if(q?.ready){q.ready=false;return315(r,q.step,q.p,q.run);}
+  if(q?.ready){q.ready=false;return315(r,q.step,q.p,q.run);}else if(r)low317(r,P,arguments[0]);
   return result;
  };
 }

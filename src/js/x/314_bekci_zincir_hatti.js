@@ -41,6 +41,21 @@ const CHAIN314=(()=>{
   for(const child of o.slice(1)){pivot.add(child);child.position.sub(pivot.position);}
   w.add(pivot);legacy.set(w,pivot);return pivot;
  }
+ // Read only. TRACE271 runs inside draw(), after hand IK and while the
+ // temporary hinge rotation is still active. Leave static and unknown art alone.
+ function traceHead(w,out){
+  if(!w)return false;
+  const art=w.kor182,c=art?.chain,base=art?.kit?.base;
+  if(c?.parent===w&&(base==='Zincirli Gürz'||base==='Kafes Gürzü')){
+   c.updateWorldMatrix(true,false);
+   if(base==='Kafes Gürzü'&&art.core?.parent===c)out.copy(art.core.position);
+   else out.set(0,0,base==='Zincirli Gürz'?.396:.419);
+   out.applyMatrix4(c.matrixWorld);return true;
+  }
+  const pivot=legacy.get(w),head=pivot?.children[5];
+  if(pivot?.parent===w&&head?.isMesh){head.getWorldPosition(out);return true;}
+  return false;
+ }
  function valid(r,p){
   return p?.rig===r&&p.cls==='bekci'&&MODE==='play'&&Z?.kind==='dungeon'&&
    r.wm10==='flail'&&r.weapon?.visible&&
@@ -118,7 +133,7 @@ const CHAIN314=(()=>{
   chain.quaternion.multiply(q.delta.setFromEuler(q.angle.set(q.v[5],q.v[6],0,'YXZ')));
   try{return fn();}finally{chain.quaternion.copy(q.rot);chain.updateMatrix();}
  }
- return {clear,apply,settle,draw,sample,hinge};
+ return {clear,apply,settle,draw,sample,hinge,traceHead};
 })();
 {
  const undo314=ACRO281.undo,acro314=ACRO281.apply,stance314=applyStance180,render314=renderer.render;

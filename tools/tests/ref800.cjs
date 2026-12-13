@@ -46,7 +46,8 @@ for(const [owner,id,index,delta] of [
  a.ok(i>=0,id);
  a.ok(Math.sign((cur.keys[i][1].chX||0)-(old.keys[i][1].chX||0))===Math.sign(delta),id);
 }
-run(`let P,MODE='play',Z={kind:'dungeon'},SET={},KOR182={reduce:{matches:false}};
+run(`let P,MODE='play',Z={kind:'dungeon'},SET={},LOW=false,KOR182={reduce:{matches:false}};
+ const CLS17={on:true};const enabled173=()=>true,impact180=p=>p.actContact07/p.actDur;
  const TEMAS272={phase:p=>p.actT};
  const ACRO281={apply:()=>0};
  let updatePlayerVisual=function(){
@@ -57,7 +58,7 @@ run(`let P,MODE='play',Z={kind:'dungeon'},SET={},KOR182={reduce:{matches:false}}
  const makeRig=()=>{
   const make=()=>{const q={x:0,y:0,z:0,copy(v){this.x=v.x;this.y=v.y;this.z=v.z;return this;},clone(){return Object.assign({},this);}};
    return {rotation:q,quaternion:q};};
-  return {chest:make(),head:make(),armR:make(),armL:make(),elbowR:make(),elbowL:make(),handR:make(),handL:make(),wm10:'blades'};
+  return {chest:make(),head:make(),armR:make(),armL:make(),elbowR:make(),elbowL:make(),handR:make(),handL:make(),weapon:{visible:true},wm10:'blades'};
  };
 `);
 run(js('301_ref_sovalye'));run(js('306_ref_dansci'));
@@ -95,5 +96,17 @@ for(const index of [0,4,5,6])a.deepEqual(Array.from(arms[index]),[0,0,0,0]);
 a.ok(arms[1][0]<-.24&&arms[1][1]<.04&&arms[1][2]>.15);
 a.ok(arms[2][1]>.15&&arms[2][3]<-.17);
 a.ok(arms[3][1]<-.24&&arms[3][0]<.04&&arms[3][3]<-.15);
+const low=run(`(()=>{
+ LOW=true;
+ const r=makeRig();P={cls:'dansci',rig:r,act:'cut',actSk:SKILLS.y_kesik,actT:.25,actDur:.62,actContact07:.25,actStamp:1,actContactStamp07:1,combo:0};
+ updatePlayerVisual(.016);const at=r.handR.rotation.z;
+ P.actT=.25+.37*.30;updatePlayerVisual(.016);const post=r.handR.rotation.z;
+ P.actContactStamp07=0;updatePlayerVisual(.016);const stale=r.handR.rotation.z;
+ P.actContactStamp07=1;P.combo=2;updatePlayerVisual(.016);const third=r.handR.rotation.z;
+ P.combo=0;P.roll=.2;updatePlayerVisual(.016);const roll=r.handR.rotation.z;
+ return [at,post,stale,third,roll];
+})()`);
+a.ok(low[1]>.15);for(const i of [0,2,3,4])a.equal(low[i],0);
+
 
 console.log('Verified native posture recipes:', counts, 'Knight:10, Dancer:10 (3 cleaves, Moon Arc and 6 registered profiles). Timings and skill data unchanged.');
