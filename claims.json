@@ -64,6 +64,22 @@
         "tools/tests/game_oyuncu363.py",
         "docs/oyuncu-ritmi363.md"
       ]
+    },
+    "DOT-365": {
+      "id": "dot-gecis365",
+      "agent": "dot",
+      "base": "c6feac233285b468754fe4d50c833cf6a927aa0b",
+      "branch": "dot/gecis365",
+      "paths": [
+        "editor/mocap.js",
+        "editor/mocap.html",
+        "editor/akrobatik-kaynak361.html",
+        "editor/gecis365",
+        "docs/mocap-gecis365.md",
+        "docs/mocap-gecis365.csv",
+        "tools/editor_mocap_gecis365.py",
+        "tools/tests/editor_gecis365.py"
+      ]
     }
   }
 }
