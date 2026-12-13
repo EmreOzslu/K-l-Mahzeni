@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-390 fonksiyon sarılıyor, toplam 1467 sarmalayıcı.
+390 fonksiyon sarılıyor, toplam 1468 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -114,6 +114,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `say` | 13_content.js | 6 | 42_vo → 42_vo → 42_vo → 99zzzzzz_r3 → 99zzzzzzzzzzzzzz_intro27 → 149_npccol |
 | `tele` | 07_combat.js | 6 | 61_v15 → 99zzz_fx13 → 99zzzzzz_r2 → 99zzzzzz_r2 → 217_tehlike_isareti → 265_uyari |
 | `buildPlayerRig` | 10_main.js | 6 | 37_imza → 37_imza → 79_faz4 → 105_kahraman → 170_sovalye → 172_boy |
+| `eq170` | 170_sovalye.js | 6 | 183_kiyamet → 213_pelerin_akisi → 223_yeni_zirh → 225_ilk_kiyafet → 424_esya_kademesi → 426_esya_gorunum |
 | `rcRecv` | 12c_party.js | 5 | 13_content → 18_km2 → 86_net10 → 99zzzzzz_r5k8 → 99zzzzzz_r5k8 |
 | `eqSig` | 10_main.js | 5 | 13_content → 99zzzzzz_yol18 → 36_zirh → 38_suslem → 225_ilk_kiyafet |
 | `cellHTML` | 09_ui.js | 5 | 14_more → 15_big → 99zzzzzz_r3 → 120_arama → 160_guclendir |
@@ -131,7 +132,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `iconSVG` | 09c_icons.js | 5 | 99zzz_ic12 → 224_yeni_silahlar → 224_yeni_silahlar → 224_yeni_silahlar → 224_yeni_silahlar |
 | `openX` | 13_content.js | 5 | 99zzz_v12 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 → 119_padmenu → 221_mahzen_odagi |
 | `netBuildRemote` | 12_net.js | 5 | 99zzzzzz_yol18 → 99zzzzzzzzzzz_rk18 → 37_imza → 37_imza → 105_kahraman |
-| `eq170` | 170_sovalye.js | 5 | 183_kiyamet → 213_pelerin_akisi → 223_yeni_zirh → 225_ilk_kiyafet → 424_esya_kademesi |
 | `uEffOf` | 07d_extra.js | 4 | 13_content → 15_big → 77_r2 → 99zzzzzzzzzzz_cmb25 |
 | `tipFull` | 09_ui.js | 4 | 13_content → 14_more → 15_big → 54_craft |
 | `respawn` | 10_main.js | 4 | 14_more → 35_sfxhooks → 57_bossroom → 99zzzzzz_fix16 |
