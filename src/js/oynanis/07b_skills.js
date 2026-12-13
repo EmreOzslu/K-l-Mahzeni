@@ -15,8 +15,12 @@ const ARCH={
  line(s){const[fx,fz]=fwd(),len=s.p.len*Math.sqrt(s.area),w=s.p.w*Math.sqrt(s.area);
   after(firstSkillImpact07(s),()=>{if(!cue262.phase(s))sfx(s.sk===SKILLS[P.load[0]]?'swing':'slam');let n=0;
    for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,al=dx*fx+dz*fz,pe=Math.abs(dx*fz-dz*fx);if(al>-.5&&al<len+e.r&&pe<w/2+e.r)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:5,noLuck:n++>3,local272:true,cue262:true});}
-   if(s.key==='s_ezici')TEMAS272.land(s,P.x+fx*Math.min(len,1.7),P.z+fz*Math.min(len,1.7));
-   for(let k=.8;k<len;k+=1.1){const x=P.x+fx*k,z=P.z+fz*k;impactDecal(TEX.crack,x,z,R(1.4,2),0xffffff,.8,10);elBurst(x,.2,z,s.sk.el,.5);breakAt(x,z,1);}});},
+   let yarik=false;
+   if(s.key==='s_ezici'){
+    const contact=Math.min(len,1.7),cx=P.x+fx*contact,cz=P.z+fz*contact;
+    TEMAS272.land(s,cx,cz);yarik=YARIK460.draw(s,cx,cz,fx,fz,len-contact);
+   }
+   for(let k=.8;k<len;k+=1.1){const x=P.x+fx*k,z=P.z+fz*k,d=impactDecal(TEX.crack,x,z,R(1.4,2),0xffffff,.8,10);if(yarik&&d?.m)d.m.visible=false;elBurst(x,.2,z,s.sk.el,.5);breakAt(x,z,1);}});},
  circle(s){after(firstSkillImpact07(s),()=>circleAt(P.x,P.z,s,s.p.r*Math.sqrt(s.area),1,true));},
  proj(s){const p=s.p,n=s.proj,sp=p.spread||.17;const k=p.kind;const sounds=k.startsWith('arrow')?'arrow':k==='fireball'?'fire':k==='bolt'?'zap':k==='ice'?'ice':'swing';
   const fire=()=>{if(!(cue262.tracked(s)?cue262.phase(s):FOLEY281.release(s,k)))sfx(sounds);for(let i=0;i<n;i++){const a=P.face+(i-(n-1)/2)*sp;spawnProj({kind:k,x:P.x+Math.sin(a)*.6,z:P.z+Math.cos(a)*.6,y:1.1,ang:a,spd:p.spd||14,life:p.life||1.3,own:'p',s,r:k==='arrowbig'?.4:.28,pierce:s.pierce,bounce:s.bounce,expl:p.expl});}};
