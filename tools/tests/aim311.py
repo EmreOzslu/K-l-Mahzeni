@@ -97,22 +97,19 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
             print("Native events",pg.evaluate("qaTouch"),flush=True)
             raise
         check=ev("""({grab:AIMO.i,on:AIMO.on,joy:INP.joy?.id,joyX:INP.joy?.vx,aim:AIMO.grab.aim,
-            cast:P.actStamp||0,visible:AIMO.mesh?.parent===Z.group,world:RIM170?.avci>0})""")
-        assert check["on"] and check["visible"] and check["joy"] is not None and check["joyX"]>.2 and check["cast"]==start_stamp, check
+            cast:P.actStamp||0,stick:!!AIMO.stick&&!AIMO.stick.hidden,guide:!!AIMO.mesh?.parent,world:RIM170?.avci>0})""")
+        assert check["on"] and check["stick"] and not check["guide"] and check["joy"] is not None and check["joyX"]>.2 and check["cast"]==start_stamp, check
         if os.getenv("AIM_SCREENSHOT"):
             ev("renderer.render(scene,camera);true")
             pg.screenshot(path=os.environ["AIM_SCREENSHOT"])
         moved=ev("(()=>{const x=P.x,z=P.z;updatePlayer(.02);return Math.hypot(P.x-x,P.z-z)})()")
         assert moved>.001,moved
         direction=ev("""(()=>{
-            const q=AIMO.grab,g=AIMO.mesh,stick=AIMO.stick,k=g.userData.line;
-            g.updateMatrixWorld(true);
-            const tip=k.localToWorld(new THREE.Vector3(0,1,0)),rect=stick.getBoundingClientRect();
-            const offX=tip.x-g.position.x,offZ=tip.z-g.position.z;
-            return {along:(offX*q.aim.dx+offZ*q.aim.dz)/Math.hypot(offX,offZ),diameter:rect.width,
-                    centerX:rect.left+rect.width/2,centerY:rect.top+rect.height/2,pad:q.padR,knob:Math.hypot(q.dx,q.dy)};
+            const q=AIMO.grab,rect=AIMO.stick.getBoundingClientRect();
+            return {diameter:rect.width,centerX:rect.left+rect.width/2,centerY:rect.top+rect.height/2,
+                    pad:q.padR,knob:Math.hypot(q.dx,q.dy)};
         })()""")
-        assert direction["along"]>.999 and abs(direction["centerX"]-x)<2 and abs(direction["centerY"]-y)<2,direction
+        assert abs(direction["centerX"]-x)<2 and abs(direction["centerY"]-y)<2,direction
         assert abs(direction["diameter"]-direction["pad"]*2)<=3 and direction["knob"]<=direction["pad"]+.001,direction
         dx,dz=check["aim"]["dx"],check["aim"]["dz"]
         assert dx<-.2 and abs(dz)>.2,check
@@ -129,7 +126,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         assert result["id"]==-1 and not result["on"] and not result["held"] and result["arrow"],result
         ax,az=result["arrow"]
         assert (ax*dx+az*dz)/math.hypot(ax,az)>.99,result
-        print("Chromium",width,height,"real two-touch hold + anchored stick; visible shaft and arrow match",flush=True)
+        print("Chromium",width,height,"real two-touch hold + anchored stick; directional guide absent; arrow follows thumb",flush=True)
 
         ev("P.busy=0;P.pend=null;P.act=null;P.cds[P.load[0]]=0;true")
         gesture("touchStart",point(2,x,y))
@@ -155,6 +152,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
             print("Area native events",pg.evaluate("qaTouch"),ev("({slot:P.load,grab:AIMO.grab?.key})"),flush=True)
             raise
         area=ev("AIMO.grab.aim")
+        assert ev("AIMO.mesh.parent===Z.group&&AIMO.mesh.userData.ring.visible&&AIMO.mesh.children.length===2")
         assert area["kind"]=="rain" and 2<area["distance"]<12,area
         gesture("touchCancel")
         pg.wait_for_function("()=>__aimQA('AIMO.i===-1')",polling=75,timeout=4000)
@@ -180,4 +178,41 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         assert ev("AIMO.stick.hidden")
         assert not errors,errors
         print("Area cast matches shown range; touchcancel and cancel target both stayed silent",flush=True)
+        # Keep a real touch active across native readiness changes; only the
+        # fixture clocks are stepped manually, not the casts or joystick events.
+        ev("P.busy=0;P.pend=null;P.act=null;P.cds[P.load[0]]=0;true")
+        gesture("touchStart",point(12,x,y))
+        pg.wait_for_function("()=>__aimQA('AIMO.i===0')",polling=75,timeout=4000)
+        pg.wait_for_timeout(155)
+        gesture("touchMove",point(12,x-45,y-24))
+        pg.wait_for_timeout(30)
+        gesture("touchMove",point(12,x-58,y-29))
+        try:
+            pg.wait_for_function("()=>__aimQA('AIMO.on&&performance.now()>=AIMO.grab.holdAt')",polling=75,timeout=4000)
+        except Exception:
+            print("Hold events",pg.evaluate("qaTouch.slice(-20)"),ev("({i:AIMO.i,q:!!AIMO.grab,on:AIMO.on})"),flush=True)
+            raise
+        ev("AIM311.tick();true")
+        assert ev("P.actStamp")==start_stamp+4
+        ev("AIM311.tick();true")
+        assert ev("P.actStamp")==start_stamp+4
+        gesture("touchMove",point(12,x-29,y-64))
+        pg.wait_for_function("()=>__aimQA('AIMO.grab&&AIMO.grab.dy<-AIMO.grab.padR*.8')",polling=75,timeout=4000)
+        new=ev("AIMO.grab.aim")
+        pg.wait_for_timeout(48)
+        count=ev("""(()=>{
+            const stamp=P.actStamp;
+            for(let f=0;f<95&&P.actStamp===stamp;f++){
+                const dt=1/60;T+=dt;last+=1000*dt;updatePlayer(dt);updateTimers(dt);
+            }
+            return P.actStamp;
+        })()""")
+        assert count==start_stamp+5, (count,start_stamp)
+        assert ev(f"Math.cos(P.face-Math.atan2({new['dx']},{new['dz']}))")>.999
+        gesture("touchEnd")
+        pg.wait_for_function("()=>__aimQA('AIMO.i===-1')",polling=75,timeout=4000)
+        ev("for(let f=0;f<95;f++){const dt=1/60;T+=dt;last+=1000*dt;updatePlayer(dt);updateTimers(dt);AIM311.tick();}true")
+        assert ev("P.actStamp")==start_stamp+5 and ev("!AIMO.queue")
+        assert not errors,errors
+        print("Held skill fired twice without lift; native lockout respected; direction updated; lift stopped repeats",flush=True)
         browser.close()

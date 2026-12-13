@@ -60,6 +60,15 @@ ok("down(1);move(650,250);const near=AIMO.grab.aim.distance;move(770,250);const 
 ok("Z.enemies=[{x:5,z:6,dead:false},{x:3,z:8,dead:false}];down(3);move(680,250);up(680,250);casts.at(-1).t.e===Z.enemies[0]");
 ok("down(0,620,250,9,'mouse').stopped==null&&AIMO.i===-1");
 ok("down(0);move(680,250);aimShow(false);casts.length===6&&!AIMO.grab&&!AIMO.queue&&!INP.skillAim311");
-ok("down(0);move(700,250);!AIMO.stick.hidden&&AIMO.stick.style.left==='740px'&&AIMO.grab.dx===AIMO.grab.padR&&AIMO.mesh.userData.line.rotation.x===Math.PI/2");
+ok("down(0);move(700,250);!AIMO.stick.hidden&&AIMO.stick.style.left==='740px'&&AIMO.grab.dx===AIMO.grab.padR&&AIMO.mesh?.parent==null");
 ok("trigger(bus,'pointercancel',ev('pointercancel',700,250));AIMO.stick.hidden");
-console.log('AIM312: tap, delayed drag, two pointers, direction, snap override, queue, cancel, scene and panel, ground range, chain target, mouse guards passed');
+ok("const old=casts.length;down(0);now+=114;AIM311.tick();casts.length===old");
+ok("now+=1;AIM311.tick();casts.length===old+1&&AIMO.grab.repeating");
+ok("P.busy=.3;now+=150;AIM311.tick();casts.length===old+1");
+ok("P.busy=0;P.cds.bow=.1;now+=90;AIM311.tick();casts.length===old+1");
+ok("P.cds.bow=0;move(700,250);AIM311.tick();casts.length===old+2&&casts.at(-1).t.x===17");
+ok("now+=80;move(620,180);AIM311.tick();casts.length===old+3&&casts.at(-1).t.z<-7");
+ok("up(620,180);now+=800;AIM311.tick();casts.length===old+3&&!AIMO.queue");
+ok("down(0);now+=125;move(AIMO.grab.cancelX,AIMO.grab.cancelY);AIM311.tick();casts.length===old+3");
+ok("trigger(bus,'pointercancel',ev('pointercancel',780,100));now+=500;AIM311.tick();casts.length===old+3");
+console.log('AIM313: tap, delayed drag, two pointers, direction, snap override, queue, cancel, scene and panel, ground range, chain target, mouse guards passed');

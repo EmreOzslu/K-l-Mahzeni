@@ -18353,10 +18353,10 @@ setInterval(()=>{try{if(!AU.ctx)return;if(!BMB){bmusLoad();return;}const c=AU.ct
  if(typeof DMG!=='undefined'&&DMG)DMG.gain.setTargetAtTime(BMON?0:(dmusWant()?.4:0),c.currentTime,BMON?.4:1.5);}catch(e){}},400);
 
 /* ================= v1.4 · ON YÖNERGE ================= */
-/* 1) Sağ başparmak: dokun = normal beceri; sürükle = yön/menzil; bırak = tek komut. */
+/* 1) Sağ başparmak: dokun = bir atış; tut = hazır oldukça; sürükle = nişan. */
 const AIMO={on:false,i:-1,id:null,fire:false,mesh:null,el:null,stick:null,grab:null,queue:null};
 const AIM311=(()=>{
- const thresh=10,neutral=7,ttl=450;
+ const thresh=10,neutral=7,ttl=450,holdDelay=115;
  const directional=new Set(['arc','line','cone','proj','chain','dash','leap','ground','rain','wall','trap','totem','curse','corpse']);
  const placed=new Set(['leap','ground','rain','wall','trap','totem','curse','corpse']);
  const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
@@ -18369,10 +18369,8 @@ const AIM311=(()=>{
   const p=sk.p||{},kind=sk.a,grounded=(placed.has(kind)&&!(kind==='wall'&&p.line))||kind==='dash'&&p.blink;
   const range=kind==='leap'&&p.range||kind==='dash'&&p.dist||ARCH_RANGE[kind]||10;
   const length=kind==='line'&&p.len||kind==='arc'&&p.r||kind==='cone'&&p.r||range;
-  const sector=(kind==='arc'||kind==='cone')?p.arc||Math.PI/3:0;
   const a=typeof ST==='undefined'?1:Math.sqrt(ST.area||1);
-  return {kind,grounded,range,length:sector||kind==='line'?length*a:length,
-   sector,r:grounded?(p.r||p.ring||p.nova||.85)*a:.37,width:kind==='line'?Math.min(1.65,(p.w||1)*a):kind==='proj'?.27:.35};
+  return {kind,grounded,range,length:kind==='arc'||kind==='cone'||kind==='line'?length*a:length,r:(p.r||p.ring||p.nova||.85)*a};
  }
  function point(cx,cy,out){
   aimNdc.set(cx/innerWidth*2-1,1-cy/innerHeight*2);
@@ -18390,21 +18388,15 @@ const AIM311=(()=>{
  function mesh311(){
   if(AIMO.mesh)return AIMO.mesh;
   const g=new THREE.Group(),mat=op=>new THREE.MeshBasicMaterial({color:0xbceee8,transparent:true,opacity:op,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide});
-  const line=new THREE.Mesh(new THREE.PlaneGeometry(1,1).translate(0,.5,0),mat(.53));
   const ring=new THREE.Mesh(new THREE.RingGeometry(.91,1,40),mat(.88));
   const range=new THREE.Mesh(new THREE.RingGeometry(.988,1,72),mat(.36));
-  const sector=new THREE.Mesh(new THREE.CircleGeometry(1,28),mat(.22));
-  const rim=new THREE.Mesh(new THREE.RingGeometry(.966,1,28),mat(.82));
-  // Positive local X rotation maps plane +Y to the aim direction (+Z).
-  // The old line was inverted even while the projectile itself was correct.
-  for(const m of [line,ring,range,sector,rim])m.rotation.x=Math.PI/2;
-  ring.position.y=.012;rim.position.y=.014;
-  g.add(line,ring,range,sector,rim);g.userData={line,ring,range,sector,rim,lastAngle:0};AIMO.mesh=g;return g;
+  ring.rotation.x=range.rotation.x=Math.PI/2;ring.position.y=.012;
+  g.add(range,ring);g.userData={ring,range};AIMO.mesh=g;return g;
  }
  function show(on,q){
   const g=AIMO.mesh;
   if(!on){g?.parent?.remove(g);if(AIMO.el)AIMO.el.style.display='none';if(AIMO.stick)AIMO.stick.hidden=true;return;}
-  const m=mesh311();if(m.parent!==Z.group)Z.group.add(m);
+  if(q.model.grounded){const m=mesh311();if(m.parent!==Z.group)Z.group.add(m);}
   if(!AIMO.el){
    AIMO.el=document.createElement('div');AIMO.el.id='aimx';AIMO.el.classList.add('aimCancel312');
    AIMO.el.setAttribute('aria-hidden','true');document.body.appendChild(AIMO.el);
@@ -18431,32 +18423,19 @@ const AIM311=(()=>{
  }
  function draw(q){
   if(!q.preview)return;
-  const g=mesh311(),m=g.userData,a=q.aim,t=q.model,len=a?.distance||0;
-  g.position.set(P.x,.102,P.z);
-  g.rotation.y=a?Math.atan2(a.dx,a.dz):P.face||0;
-  m.line.visible=!!a&&!t.grounded&&!t.sector;
-  m.line.scale.set(t.width,len,1);
-  m.ring.visible=!!a&&!t.sector;
-  m.ring.position.z=len;
-  m.ring.scale.set(t.r,t.r,1);
-  m.range.visible=t.grounded||!a||t.kind==='chain';
-  const rr=t.grounded||t.kind==='chain'?t.range:Math.abs(t.length);
-  m.range.scale.set(rr,rr,1);
-  m.sector.visible=m.rim.visible=!!a&&!!t.sector;
-  if(t.sector&&m.lastAngle!==t.sector){
-   const theta=Math.PI/2-t.sector/2;
-   m.sector.geometry.dispose();m.rim.geometry.dispose();
-   m.sector.geometry=new THREE.CircleGeometry(1,28,theta,t.sector);
-   m.rim.geometry=new THREE.RingGeometry(.966,1,28,1,theta,t.sector);
-   m.lastAngle=t.sector;
-  }
-  if(t.sector){m.sector.scale.set(len,len,1);m.rim.scale.set(len,len,1);}
-  const cancelled=!!q.cancel, col=cancelled?0xff7365:0xbceee8;
+  const a=q.aim,t=q.model,len=a?.distance||0,cancelled=!!q.cancel;
   AIMO.el.classList.toggle('hot',cancelled);
   AIMO.stick.classList.toggle('cancel',cancelled);
-  if(q.shownCancel!==cancelled){
-   q.shownCancel=cancelled;
-   for(const v of [m.line,m.ring,m.sector,m.rim,m.range])v.material.color.setHex(col);
+  if(t.grounded){
+   const g=mesh311(),{ring,range}=g.userData;
+   g.position.set(P.x,.102,P.z);g.rotation.y=a?Math.atan2(a.dx,a.dz):0;
+   ring.visible=!!a;ring.position.z=len;ring.scale.set(t.r,t.r,1);
+   range.scale.set(t.range,t.range,1);
+   if(q.shownCancel!==cancelled){
+    q.shownCancel=cancelled;
+    const col=cancelled?0xff7365:0xbceee8;
+    ring.material.color.setHex(col);range.material.color.setHex(col);
+   }
   }
   const k=AIMO.stick.firstElementChild;
   if(k&&(q.dx!==q.prevX||q.dy!==q.prevY)){
@@ -18482,15 +18461,28 @@ const AIM311=(()=>{
  function ready(q){
   return !(P.busy>0||P.pend||P.roll>0||P.whirl||P.leap||P.dashS||P.ail?.frozen>0||(P.cds[q.key]||0)>0);
  }
- function run(){
+ function cast(q,a){
+  const prevPad=INP.padAim,stamp=P.actStamp;
+  try{
+   if(a){AIMO.fire=a;INP.skillAim311=true;INP.padAim=true;}
+   const used=useSkill(q.i);
+   if(used&&a&&P.actStamp!==stamp)P.skillAimStamp311=P.actStamp;
+   return !!used;
+  }finally{AIMO.fire=false;INP.padAim=prevPad;INP.skillAim311=!!AIMO.grab?.drag;}
+ }
+ function runTap(){
   const q=AIMO.queue;if(!q)return;
   if(!valid(q)||performance.now()>q.until){AIMO.queue=null;return;}
   if(!ready(q))return;
-  AIMO.queue=null;const a=q.aim,prevPad=INP.padAim,stamp=P.actStamp;
-  try{
-   if(a){AIMO.fire=a;INP.skillAim311=true;INP.padAim=true;}
-   if(useSkill(q.i)&&a&&P.actStamp!==stamp)P.skillAimStamp311=P.actStamp;
-  }finally{AIMO.fire=false;INP.padAim=prevPad;INP.skillAim311=!!AIMO.grab?.drag;}
+  AIMO.queue=null;cast(q,q.aim);
+ }
+ function repeat(q,now){
+  if(now<q.holdAt)return;
+  q.repeating=true;
+  if(q.cancel||now<(q.retryAt||0)||!ready(q))return;
+  // Native useSkill still owns resources, cooldowns and active animations.
+  // A refused cast (e.g. insufficient resource) is not retried each frame.
+  q.retryAt=now+(cast(q,q.drag?q.aim:null)?38:145);
  }
  function press(e,i,b){
   if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;
@@ -18503,7 +18495,7 @@ const AIM311=(()=>{
   const r=b.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.5;
   const available=Math.min(cx,innerWidth-cx,cy,innerHeight-cy)-8;
   const padR=Math.max(33,Math.min(64,r.width*.55+22,available));
-  const q={p:P,zone:Z,key:k,i,b,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,
+  const q={p:P,zone:Z,key:k,i,b,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
    cancelX:innerWidth-38,cancelY:Math.max(44,Math.min(cy-padR-26,innerHeight*.38))};
   AIMO.grab=q;
   if(q.model)q.timer=setTimeout(()=>{if(AIMO.grab===q&&valid(q))preview(q);},105);
@@ -18520,7 +18512,7 @@ const AIM311=(()=>{
   e.preventDefault();updateDrag(q,e);
   const cancelled=q.drag&&q.cancel,aim=q.drag?q.aim:null;
   clear();if(cancelled){sfx('ui_close');return;}
-  AIMO.queue={...q,aim,until:performance.now()+ttl};run();
+  if(!q.repeating){AIMO.queue={...q,aim,until:performance.now()+ttl};runTap();}
  }
  function targeted(range){
   const a=AIMO.fire;if(!a)return null;
@@ -18556,13 +18548,17 @@ const AIM311=(()=>{
   const touches=Array.from(e.touches),still=touches.some(t=>q.b===t.target||q.b.contains(t.target));
   if(!still)setTimeout(()=>{if(AIMO.grab===q)cancelAll();},0);
  },{capture:true,passive:true});
- XTICK.push(()=>{
+ function tick(){
   const q=AIMO.grab;
-  if(q){if(!valid(q))cancelAll();else if(q.preview)draw(q);}
-  run();
- });
+  if(q){
+   if(!valid(q))cancelAll();
+   else{if(q.preview)draw(q);repeat(q,performance.now());}
+  }
+  runTap();
+ }
+ XTICK.push(tick);
  renderer.domElement.addEventListener('webglcontextlost',cancelAll);
- return {targeted,cancel:cancelAll};
+ return {targeted,tick,cancel:cancelAll};
 })();
 function aimShow(on){if(!on)AIM311.cancel();}
 {const _at=aimTarget;aimTarget=function(range){
