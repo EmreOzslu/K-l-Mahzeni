@@ -465,3 +465,12 @@
 | `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
 | `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
 | `x/297_yukleme.js` | Ash Well loading: let one frame paint without deferring the floor API itself. | 1 |
+| `x/300_ref_cekirdek.js` | REF800 · Edit authored posture accents only. Native contact, action clock, | 0 |
+| `x/301_ref_sovalye.js` | 301 · Kül Şövalyesi: on özgün vuruş aksanı. Aktör kökü, kılıç/avuçlar, | 5 |
+| `x/302_ref_bekci.js` | Zincir Bekçisi · Orta nokta gürzün; ağırlık hazırlık ve toparlanışta okunur. | 1 |
+| `x/303_ref_avci.js` | 303 · Gölge Avcısı, on ayrı görsel vurgu. | 3 |
+| `x/304_ref_arbalet.js` | Demir Arbaletçi: toparlanma vurgusu. Temas, kurulum ve tutuş aynı. | 1 |
+| `x/305_ref_mizrak.js` | 305 · Kül Mızrakçısı: hazırlık, bırakış sonrası yük boşaltma ve gard dönüşü. | 1 |
+| `x/306_ref_dansci.js` | Ayna Dansçısı: omuz yükü ve ters takip; temas pozu ve ayak IK değişmez. | 1 |
+| `x/307_ref_cadi.js` | 307 · Cadı. Yalnız kayıtlı üst gövde pozlarını yükleme anında işler. | 2 |
+| `x/308_ref_rahip.js` | Kan Rahibi · Çağrıda bakış sabit; sıçrayan ritim yalnız isteyen büyüde. | 0 |

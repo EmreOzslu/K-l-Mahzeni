@@ -1,0 +1,69 @@
+/* Original native registry + visual-only refinement modules. */
+const vm=require('node:vm'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=f=>fs.readFileSync(path.join(__dirname,'../..',f),'utf8');
+const js=name=>read('src/js/x/'+name+'.js'), ctx=vm.createContext({console});
+const run=s=>vm.runInContext(s,ctx);
+const data=read('src/js/oynanis/02b_data.js'), added=read('src/js/oynanis/99w_cls10.js');
+run(data.slice(data.indexOf('const SKILLS='),data.indexOf('const CLASSES='))+
+ added.slice(added.indexOf('function addSk10'),added.indexOf('/* --- sınıflar --- */'))+
+ '\nconst ANIMS={}; const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));\n'+
+ js('262_beceri_poz_baglari')+js('263_menzilli_beceri_pozlari'));
+const snap=()=>JSON.parse(run('JSON.stringify(SKILLPOSE279.get())'));
+const native=run('JSON.stringify(SKILLS)');
+const before=snap();
+const dataModules=['300_ref_cekirdek','302_ref_bekci','303_ref_avci','304_ref_arbalet','305_ref_mizrak','307_ref_cadi','308_ref_rahip'];
+for(const mod of dataModules)run(js(mod));
+const after=snap(), counts={};
+const changeable=new Set(['bekci','avci','arbalet','rahibe','rahip','cadi']);
+for(const [cls,bank] of Object.entries(before))for(const [id,old] of Object.entries(bank)){
+ const cur=after[cls][id];a.ok(cur);
+ const {keys,...meta}=cur,{keys:base,...original}=old;
+ a.deepEqual(meta,original);
+ a.deepEqual(keys.map(x=>x[0]),base.map(x=>x[0]));
+ a.deepEqual(keys[0],base[0]);a.deepEqual(keys.at(-1),base.at(-1));
+ for(const [,p] of keys)for(const y of Object.values(p))a.ok(Number.isFinite(y));
+ if(JSON.stringify(cur)!==JSON.stringify(old)){
+  a.ok(changeable.has(cls),cls);counts[cls]=(counts[cls]||0)+1;
+  if(cls==='bekci'||cls==='rahip'||cls==='arbalet'){
+   const sameCue=keys.find(x=>x[0]===cur.cue);
+   a.deepEqual(sameCue,base.find(x=>x[0]===cur.cue),id);
+   for(let i=0;i<keys.length;i++)for(const f of ['aR','aL','aRz','aLz','lg','lk','fw'])a.equal(keys[i][1][f],base[i][1][f],id+':'+f);
+  }
+ }
+}
+a.deepEqual(counts,{bekci:10,rahibe:10,avci:10,arbalet:13,rahip:10,cadi:13});
+a.equal(run('JSON.stringify(SKILLS)'),native);
+a.equal(run("SKILLPOSE279.find('avci',SKILLS.a_geri).mode"),'dash');
+run(`let P,MODE='play',Z={kind:'dungeon'},SET={},KOR182={reduce:{matches:false}};
+ const TEMAS272={phase:p=>p.actT};
+ const ACRO281={apply:()=>0};
+ let updatePlayerVisual=function(){return ACRO281.apply(P.rig,P);};
+ const FULL268={apply:(r)=>{r.full268={on:true};}};
+ const makeRig=()=>{
+  const make=()=>{const q={x:0,y:0,z:0,copy(v){this.x=v.x;this.y=v.y;this.z=v.z;return this;},clone(){return Object.assign({},this);}};
+   return {rotation:q,quaternion:q};};
+  return {chest:make(),head:make(),wm10:'blades'};
+ };
+`);
+run(js('301_ref_sovalye'));run(js('306_ref_dansci'));
+a.equal(run("REF800.list('dansci').length"),6);
+const dancer=snap().dansci;
+for(const key of Object.keys(dancer)){
+ const old=before.dansci[key],cur=dancer[key];a.equal(old.cue,cur.cue);
+ a.deepEqual(old.keys.map(k=>k[0]),cur.keys.map(k=>k[0]));
+ a.deepEqual(old.keys.find(k=>k[0]===old.cue),cur.keys.find(k=>k[0]===cur.cue));
+ a.deepEqual(old.keys[0],cur.keys[0]);a.deepEqual(old.keys.at(-1),cur.keys.at(-1));
+}
+a.equal(run('JSON.stringify(SKILLS)'),native);
+a.equal(run('REF301.keys.length'),10);
+a.ok(run(`(()=>{P={rig:makeRig(),cls:'sovalye',actSk:{...SKILLS.s_ezici,key:'s_ezici'},act:'sprint',actT:.2,actDur:1};
+ updatePlayerVisual();const x=P.rig.chest.rotation.x;
+ updatePlayerVisual();if(x!==P.rig.chest.rotation.x||!x)return false;
+ P.act=null;updatePlayerVisual();return P.rig.chest.rotation.x===0;})()`));
+const ds=run(`(()=>{
+ const R=step=>{const r=makeRig();P={rig:r,actSk:SKILLS.y_kesik};FULL268.apply(r,'dansci',.21,.42,step,0,'cut');return r.chest.rotation.y;};
+ const r=makeRig();P={rig:r,actSk:SKILLS.y_kesik};FULL268.apply(r,'dansci',.42,.42,2,0,'cut');
+ return [r.chest.rotation.y,R(0),R(1),R(2)];
+})()`);
+a.equal(ds[0],0);a.equal(ds[1],-ds[2]);a.ok(Math.abs(ds[3])>Math.abs(ds[1]));
+console.log('Verified native posture recipes:', counts, 'Knight:10, Dancer:10 (3 cleaves, Moon Arc and 6 registered profiles). Timings and skill data unchanged.');
