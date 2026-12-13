@@ -521,6 +521,7 @@
 | `x/384_sovalye_yon_gecisi.js` | 384 · Walking corner transitions. ACCAD Open Motion Project, Ohio State. | 27 |
 | `x/385_sovalye_omuz_yuruyus.js` | 385 · Omuzlu yürüyüş. swagger.bvh, frame 250–374, original ACCAD. | 15 |
 | `x/386_sovalye_yurukosu.js` | 386 · Knight walk to run. ACCAD / The Ohio State University. | 20 |
+| `x/387_sovalye_kosu_fren.js` | 387 · ACCAD Male1_C02_RunToStand.bvh (59–87), CC BY 3.0. | 9 |
 | `x/388_sovalye_sirt_kalkani.js` | 388 · Şehirde Kül Şövalyesi kalkanını sırtında taşır. | 2 |
 | `x/389_sovalye_uzun_kosu.js` | 389 · Aynı Heavyset_FR (826–883) kaydının adım kalibrasyonu, CC BY 4.0. | 13 |
 | `x/393_isabet.js` | 393 · Düşman üzerinde temas: yaşayan hedefte yönlü darbe, ölümde tek | 7 |
