@@ -41,6 +41,16 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "REF-ARBALET322": {
+      "agent": "codex",
+      "branch": "dot/arbalet322",
+      "base": "93d370ef9a0658ae769e8ee46f4544460037db4e",
+      "id": "arbalet322-20261213",
+      "paths": [
+        "src/js/x/322_arbalet_yuk.js",
+        "tools/tests/arbalet_yuk322.cjs"
+      ]
     }
   }
 }
