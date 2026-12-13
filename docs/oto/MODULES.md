@@ -548,3 +548,4 @@
 | `x/428_vurus_agirligi.js` | 428 · Vuruş ağırlığı: Kül Şövalyesi ve Fırtına Cadısı (web sürümündeki iki sınıf). | 5 |
 | `x/429_mobil_online.js` | 429 · Online: diğer oyuncu yerel oyuncuyla aynı güncel kahraman modelini kullanır (Emre, 2026-12-13: "karşı karakter eski tasarımla duruyor"). | 3 |
 | `x/430_masaustu_hud.js` | 430 · Emre 2026-12-13: masaüstü/iPad HUD'u eğri büğrü. | 1 |
+| `x/431_kadin_sesi.js` | 431 · Kadın sınıfların sesi. Cadı, Rahibe ve Dansçı hasar alınca, ölünce ve savaş naralarında | 4 |
