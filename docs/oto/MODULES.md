@@ -525,4 +525,6 @@
 | `x/388_sovalye_sirt_kalkani.js` | 388 · Şehirde Kül Şövalyesi kalkanını sırtında taşır. | 2 |
 | `x/389_sovalye_uzun_kosu.js` | 389 · Aynı Heavyset_FR (826–883) kaydının adım kalibrasyonu, CC BY 4.0. | 13 |
 | `x/393_isabet.js` | 393 · Düşman üzerinde temas: yaşayan hedefte yönlü darbe, ölümde tek | 7 |
+| `x/396_sovalye_yarma.js` | 396 · Kül Şövalyesi, Yarma'nın doğrulanmış son vuruşundan geri dönüş. | 5 |
 | `x/398_sovalye_kosudan_yuruyuse.js` | 398 · ACCAD Male1_C04_RunToWalk.bvh (32–61), CC BY 3.0. | 9 |
+| `x/399_sovalye_durustan_kosu.js` | 399 · ACCAD Male1_C01_StandToRun.bvh (41–71), CC BY 3.0. | 10 |
