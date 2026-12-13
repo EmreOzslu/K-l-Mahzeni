@@ -8,7 +8,7 @@
  <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">${typeof KMLBL!=='undefined'?KMLBL.toLocaleUpperCase('tr-TR'):''}</div>`;
  if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Kül Mahzeni</h1>';
  const m=wrap.querySelector('.fr5m');const item=(b,ic,sub)=>{b.classList.add('fr5i');b.dataset.ic=ic;if(sub)b.dataset.sub=sub;m.appendChild(b);};
- item(cont,'▶');item(nw,'✦',WEB_CLASS_PREVIEW406?'Kül Şövalyesi veya Fırtına Cadısı ile başla':'Sekiz sınıftan birini seç');item(sl,'❖','Tüm karakterlerin');
+ item(cont,'▶');item(nw,'✦','Kül Şövalyesi veya Fırtına Cadısı ile başla');item(sl,'❖','Tüm karakterlerin');
  const ab=document.createElement('button');ab.className='btn';ab.id='bAcc';ab.textContent='Hesap';item(ab,'☁','Kayıtların her cihazda');ab.onclick=()=>accOpen();
  box.style.display='none';st.appendChild(wrap);
  const acc=document.createElement('div');acc.id='accO';acc.className='hide';document.body.appendChild(acc);
