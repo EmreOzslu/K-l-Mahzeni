@@ -41,17 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-327": {
-      "agent": "codex",
-      "base": "c0abdfb26dae5dc6654564054fe60cfc63768787",
-      "branch": "dot/rahip327",
-      "id": "dot-rahip327",
-      "paths": [
-        "src/js/oynanis/07b_skills.js",
-        "src/js/x/327_kan_dalgasi.js",
-        "tools/tests/kan_dalgasi327.cjs"
-      ]
     }
   }
 }
