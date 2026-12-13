@@ -60,6 +60,18 @@
         "src/js/x/273_esya_imzasi.js",
         "tools/tests/esya_imzasi.py"
       ]
+    },
+    "DOT-ANDROID296": {
+      "agent": "codex",
+      "base": "4a4d3cb573b26eeb537dc34112bc00bbc843cfbc",
+      "branch": "dot-android296",
+      "id": "dot-android296-20261213",
+      "paths": [
+        "src/js/cekirdek/03_engine.js",
+        "src/css/296_android_ergonomi.css",
+        "tools/tests/android_ergonomi.py",
+        "src/js/dunya/75_biomes.js"
+      ]
     }
   }
 }
