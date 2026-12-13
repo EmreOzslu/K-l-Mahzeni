@@ -48,7 +48,9 @@ const ARCH={
   if(blocked(x1,z1,.3)){x1=x0;z1=z0;}P.leap={x0,z0,x1,z1,t:0,dur:.48,s};P.ifr=.5;sfx('leap');},
  dash(s,t){const p=s.p;let[fx,fz]=fwd();
   if(p.blink){let[x,z]=tpos(t,p.dist);const d=dist(P.x,P.z,x,z);if(d>p.dist){x=P.x+(x-P.x)/d*p.dist;z=P.z+(z-P.z)/d*p.dist;}if(blocked(x,z,.3))return;
-   sparks(P.x,1,P.z,C_ICE,20,4,.5,.12,0);P.x=x;P.z=z;sfx('tele');circleAt(x,z,s,p.nova,1);return;}
+   const x0=P.x,z0=P.z;
+   sparks(x0,1,z0,C_ICE,20,4,.5,.12,0);P.x=x;P.z=z;sfx('tele');circleAt(x,z,s,p.nova,1);
+   ADIM332.draw(s,x0,z0,x,z);return;}
   if(p.back){fx=-fx;fz=-fz;}P.dashS={dx:fx,dz:fz,t:.24,spd:p.dist/.24,s,w:p.w||1.4,hit:new Set(),back:p.back,volley:p.volley||0,vt:0};P.ifr=.3;sfx(p.back?'roll':'leap');},
  whirl(s){P.whirl={t:s.p.dur*s.dur,tick:0,s,r:s.p.r*Math.sqrt(s.area)};},
  rain(s,t){const p=s.p;const[x,z]=tpos(t,6),r=p.r*Math.sqrt(s.area);const n=Math.round(p.n);ringFx(x,z,ELFX[s.sk.el],.3,r,.5,.05,.5);

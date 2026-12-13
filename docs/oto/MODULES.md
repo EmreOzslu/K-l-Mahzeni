@@ -26,7 +26,7 @@
 |---|---|---:|
 | `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 31 |
 | `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 53 |
-| `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 23 |
+| `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 24 |
 | `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
 | `07d_extra.js` | combos · unique green effects · chapter boon cards · enemy variants · item variety | 21 |
 | `07e_vfx.js` | Kenney Particle Pack (CC0) sprite VFX | 1 |
@@ -490,3 +490,4 @@
 | `x/329_supurge_gardi.js` | 329 · Kül Süpürgesi: açık gardda vuruşu omuzlar karşılar, bakış | 1 |
 | `x/330_barut_yolu.js` | 330 · Barut Bombası: gerçek hedef göstergesinin saati ve merkezi takip edilir. | 1 |
 | `x/331_zincir_gardi.js` | 331 · Zincir Zırh: sol taraf önce kapanır, gövde ağırlığı alır, | 1 |
+| `x/332_ayna_yansima.js` | 332 · Ayna Adımı: gidilen yeri değil iki gerçek ucu göster. | 1 |
