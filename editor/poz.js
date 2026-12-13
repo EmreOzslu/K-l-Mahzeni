@@ -15,7 +15,7 @@ const battle=originalBattle&&{
 },battleMode=params.get('prova')==='dovus'&&!!battle;
 const acro=window.KMAkrobatik361,acroMode=params.get('prova')==='akrobatik'&&!!acro;
 const studyBank=acroMode?acro:battle;
-let wanted=params.get('klip'), choreography=null, studyBindings=[], freezeBasis=new Map();
+let wanted=params.get('klip'), choreography=null, bindings=[], freezeBasis=new Map();
 if(battleMode){$('h1').textContent='Dövüş Provası';$('.hero p:last-child').textContent='Sınıfı seç; temel pozu ve öneriyi aynı karede karşılaştır. Bu kütüphane bir prova alanı; oyuna alınan hareketler ayrıca doğrulanır.';}
 if(acroMode){
  $('h1').textContent='Akrobatik Dövüş';
@@ -88,6 +88,12 @@ function tune(g){
   if(o.isSkinnedMesh)o.frustumCulled=false;
  });
 }
+function bindTracks(clip){
+ return clip.tracks.map(t=>{
+  const [name,property]=t.name.split('.'),bone=bones.get(name);
+  return {bound:bone?.[property],read:t.createInterpolant()};
+ }).filter(x=>x.bound);
+}
 function setClip(name){
  const m=desc(name);if(!m||!model)return;
  choreography=m.beats?m:null;
@@ -99,16 +105,13 @@ function setClip(name){
  original=false;cmp();
  setPlaying(false);mixer.stopAllAction();mixer.uncacheRoot(model);
  track=m.make?m.make(THREE):choreography?common.make(name,choreography,data,bankClip,rest,current):bankClip(name,m,data);
- studyBindings=m.study?track.tracks.map(t=>{
-  const [name,property]=t.name.split('.'),bone=bones.get(name);
-  return {bound:bone?.[property],read:t.createInterpolant()};
- }).filter(x=>x.bound):[];
+ bindings=bindTracks(track);resetBridge();
  action=mixer.clipAction(track);
  action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();action.paused=true;
  phase=0;time.value=0;mark();
 }
 async function load(id){
- const token=++request;loading=true;setPlaying(false);setEnabled(false);status.textContent=classes[id]+' yükleniyor…';
+ const token=++request;loading=true;resetBridge();setPlaying(false);setEnabled(false);status.textContent=classes[id]+' yükleniyor…';
  try{
   const [g,bank]=await Promise.all([loader.loadAsync('../assets/hero/'+id+'.glb'),fetch('../assets/hareket/'+id+'.json?v=km173').then(r=>{if(!r.ok)throw Error('Hareket bankası bulunamadı.');return r.json();})]);
   if(token!==request){clearScene(g.scene);return;}
@@ -152,7 +155,7 @@ async function load(id){
   for(const [n,b]of bones)freezeBasis.set(n,b.getWorldQuaternion(new THREE.Quaternion()));
   const initial=(battleMode||acroMode)?studyBank.items(current)[0]?.id:'idle';
   clips.value=wanted&&[...clips.options].some(o=>o.value===wanted)?wanted:initial;wanted=undefined;
-  setClip(clips.value);loading=false;setEnabled(true);mark();
+  setClip(clips.value);loading=false;setEnabled(true);resetBridge();restorePose();mark();
  }catch(err){if(token===request){loading=true;status.textContent='Model açılamadı: '+(err?.message||'Ağ hatası')+' Başka sınıfa geçerek yeniden deneyebilirsin.';layer.hidden=true;}}
 }
 // Hold the pre-adjustment ankle target during the optional pelvis-height demo.
@@ -225,15 +228,14 @@ function actStudy(){
  localAccent('lowerarm_r',r[3],0,r[2]*.08);localAccent('lowerarm_l',l[3],0,l[2]*.08);
  localAccent('neck_01',n[0]*.36,n[1]*.36,n[2]*.39);localAccent('head',n[0]*.64,n[1]*.64,n[2]*.61);
 }
-function apply(useEdits){
+function apply(useEdits,packed=null){
  if(!action||!model)return;
  for(const [n,b]of bones){const base=rest.get(n);b.position.copy(base.p);b.quaternion.copy(base.q);}
  const sec=Math.max(0,Math.min(track.duration,phase*track.duration));
- // A mixer can skip an unchanged write, which would leave a manually reset
- // bone in bind pose when toggling A/B twice at the same time. Always sample
- // each bound track in the comparison mode to keep base and proposal identical.
- if(choreography?.study){for(const p of studyBindings)p.bound.fromArray(p.read.evaluate(sec));}
- else{action.time=sec;mixer.update(0);}
+ // After restoring bind pose the mixer can skip an unchanged write. Read
+ // every bound channel explicitly for stable A/B, scrubbing and baking.
+ for(const p of packed||bindings)p.bound.fromArray(p.read.evaluate(sec));
+ if(packed){model.updateMatrixWorld(true);return;}
  if(choreography?.study){if(useEdits)actStudy();}else if(choreography)actCommon();
  if(useEdits)for(const [n,a] of edits){
   const b=bones.get(n);if(b)b.quaternion.multiply(q.setFromEuler(euler.set(a[0]*rad,a[1]*rad,a[2]*rad,'YXZ')));
@@ -267,11 +269,11 @@ function project(){
 }
 function draw(useEdits=!original,ui=true){
  if(!bounds.w)cameraFit();
- apply(useEdits);cameraFit();gpu.render(scene,camera);
+ apply(useEdits,ui?replay:null);cameraFit();gpu.render(scene,camera);
  if(ui&&model&&!loading){
   if(points)project();
   const delta=(edits.size?' · '+edits.size+' eklem değişti':'')+(hip?' · Kalça '+hip+' cm':'');
-  status.textContent=classes[current]+' · '+(desc(clips.value)?.ad||'')+' · '+(phase*(track?.duration||0)).toFixed(2)+' sn'+delta;
+  status.textContent=(replay?'Dönüştürülmüş klip · ':'')+classes[current]+' · '+(desc(clips.value)?.ad||'')+' · '+(phase*(track?.duration||0)).toFixed(2)+' sn'+delta;
  }
 }
 function setPlaying(v){playing=!!v&&!!action;$('#play').textContent=playing?'Duraklat':'Oynat';trackStart=performance.now();}
@@ -384,5 +386,99 @@ $('#to-reference').onclick=()=>{
   location.href='referans.html?poz=1';
  }catch{exp.textContent='Aktarma yapılamadı. Paylaş düğmesinden görseli alabilirsin.';}
 };
+// Portable bridge runs only on an explicit click. The in-game mixer and its
+// caches are not loaded or written. A staged bank always stays a download.
+const bridge=window.KMClipBridge, message=$('#bridge-state'), slot=$('#bridge-slot'), watch=$('#bridge-watch');
+let baked=null, replay=null, restored=false;
+function resetBridge(){
+ baked=null;replay=null;watch.setAttribute('aria-pressed','false');$('#bridge-back').hidden=true;
+ watch.textContent='Dönüştürüleni izle';$('#bridge-url').hidden=true;
+ $('#bridge-link').disabled=$('#bridge-test').disabled=!bridge||loading;
+ for(const key of ['km','three','watch','step','bank','slot'])$('#bridge-'+key).disabled=true;
+ message.textContent=bridge?'Önizleme hazır. Düzenlenmiş klibi dönüştür ve değerlendir.':'Klip Köprüsü yüklenmedi; sayfayı yenile.';
+}
+function restorePose(){
+ if(restored)return;restored=true;
+ if(!params.has('poz1')||params.get('sinif')!==current||params.get('klip')!==clips.value)return;
+ try{
+  const raw=params.get('poz1');if(raw.length>1700)throw Error();
+  const [u,h,e,z,y,lock,a,base,show]=JSON.parse(raw);
+  const inRange=(n,min,max)=>Number.isFinite(n)&&n>=min&&n<=max;
+  if(!inRange(u,0,1)||!inRange(h,-4,4)||!inRange(e,-.79,.88)||!inRange(z,.7,2.9)||!inRange(y,-30,25)||!Number.isInteger(y)||
+    ![lock,base,show].every(k=>typeof k==='boolean')||!Array.isArray(a)||a.length>Object.keys(joints).length||a.some(r=>!Array.isArray(r)||r.length!==2||
+    !Object.hasOwn(joints,r[0])||!bones.has(r[0])||!Array.isArray(r[1])||r[1].length!==3||r[1].some(k=>!Number.isInteger(k)||Math.abs(k)>75)))throw Error();
+  phase=u;time.value=phase*1000;heading=h;elevation=e;zoom=z;setHip(y);$('#foot-lock').checked=lock;
+  edits=new Map(a);choose(a[0]?.[0]||active);original=base;cmp();points=show;layer.hidden=!show;$('#dots').setAttribute('aria-pressed',String(show));mark();
+  message.textContent='Paylaşılan kare ve poz açıldı.';
+ }catch{message.textContent='Geçersiz poz atlandı. Temel animasyon açıldı.';}
+}
+$('#bridge-link').onclick=async()=>{
+ if(!track||loading)return;
+ setPlaying(false);
+ const url=new URL('poz.html',location.href),to=url.searchParams;
+ to.set('sinif',current);if(battleMode||acroMode)to.set('prova',acroMode?'akrobatik':'dovus');
+ to.set('klip',clips.value);
+ const round=x=>+x.toFixed(6);
+ to.set('poz1',JSON.stringify([round(phase),round(Math.atan2(Math.sin(heading),Math.cos(heading))),round(elevation),round(zoom),hip,$('#foot-lock').checked,[...edits],original,points]));
+ url.hash='view';
+ const field=$('#bridge-url');field.value=url.href;field.hidden=false;
+ try{await navigator.clipboard.writeText(url.href);message.textContent='Kare bağlantısı kopyalandı. Notun ve indirdiğin dosyalar paylaşılmadı.';}
+ catch{field.focus();field.select();message.textContent='Bağlantıyı seçip kopyalayabilirsin.';}
+};
+function bakeCurrent(){
+ if(!track||loading||!bridge)return;
+ const u=phase,info=desc(clips.value);
+ const source={kind:info.make?'retargeted-mocap':info.beats?'authored-study':'authored-bank',clip:clips.value,
+  base:info.clip||null,reference:info.reference||null,editCount:edits.size,hipCm:hip,footLock:$('#foot-lock').checked};
+ if(info.make)source.credit='Female1_A07_Crouch · ACCAD / The Ohio State University · https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · 58–114 adapted, edited and resampled';
+ try{
+  return bridge.bake({rig:current,id:clips.value,title:info.ad,loop:info.loop,duration:track.duration,rate:info.beats?120:60,segments:track.tracks[0].times.length-1,rest,source,
+   sample:t=>{phase=t;apply(true);return bones;}});
+ }finally{phase=u;apply(!original);mark();}
+}
+$('#bridge-test').onclick=()=>{
+ if(!track||loading||!bridge)return;
+ setPlaying(false);resetBridge();
+ try{
+  const packet=bakeCurrent(),decoded=THREE.AnimationClip.parse(bridge.three(packet));
+  const bindings=bindTracks(decoded);if(bindings.length!==decoded.tracks.length)throw Error('İskelette eksik eklem var.');
+  baked={packet,bindings};
+  const {clip,metrics:m}=packet;
+  const mText=clip.n+' kare · '+m.sampleHz.toFixed(1)+' Hz · '+clip.t.length+' iz. Örneklerde en büyük yerel dönüşüm hatası: '+m.maxLocalAngleErrorDeg.toFixed(4)+'° / '+(m.maxLocalPositionError*1000).toFixed(3)+' mm. En büyük eklem adımı: '+(m.joint?(joints[m.joint]||m.joint)+' · '+m.frame+'. kare · '+m.maxStepDeg.toFixed(1)+'°':'sabit');
+  message.textContent=mText;
+  $('#bridge-step').disabled=!m.joint;
+  select(slot,[['','Bir yuva seç'],...Object.entries(data.klip).map(([k,c])=>[k,c.ad+' · '+k])]);
+  for(const key of ['km','three','watch','slot'])$('#bridge-'+key).disabled=false;
+ }catch(e){message.textContent='Klip dönüştürülemedi: '+e.message;}
+};
+slot.onchange=()=>{$('#bridge-bank').disabled=!baked||!slot.value;};
+for(const mode of ['km','three','bank'])$('#bridge-'+mode).onclick=()=>{
+ if(!baked||loading)return;
+ try{
+  const p=baked.packet,doc=mode==='km'?p:mode==='three'?bridge.three(p):bridge.stage(data,p,slot.value);
+  if(mode==='bank')doc.bridgeSource={...p.source,slot:slot.value};
+  download(new Blob([JSON.stringify(doc)],{type:'application/json'}),current+'-'+p.id+'-'+(mode==='bank'?slot.value+'.trial':mode)+'.json');
+ }catch(e){message.textContent='İndirme yapılamadı: '+e.message;}
+};
+$('#bridge-step').onclick=()=>{
+ if(!baked||loading)return;
+ const {clip,metrics}=baked.packet;
+ if(!replay){original=false;cmp();}
+ choose(metrics.joint);scrub(metrics.frame/(clip.n-1));stage.scrollIntoView({block:'start'});
+};
+watch.onclick=()=>{
+ if(!baked||loading)return;
+ setPlaying(false);replay=replay?null:baked.bindings;
+ if(replay){original=false;cmp();}
+ watch.setAttribute('aria-pressed',String(!!replay));$('#bridge-back').hidden=!replay;
+ watch.textContent=replay?'Atölye pozuna dön':'Dönüştürüleni izle';
+ stage.scrollIntoView({block:'start'});mark();
+};
+$('#bridge-back').onclick=()=>watch.click();
+for(const id of [...angles,'hip-height','foot-lock','zero-all','zero-bone']){
+ const el=$('#'+id);
+ el.addEventListener(id.startsWith('zero')?'click':id==='foot-lock'?'change':'input',()=>{resetBridge();mark();});
+}
+$('#compare').addEventListener('click',()=>{if(replay)resetBridge();});
 load(heroes.value);requestAnimationFrame(frame);
 })();
