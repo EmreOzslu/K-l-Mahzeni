@@ -52,36 +52,6 @@
         "tools/tests/grid_visibility339.cjs"
       ]
     },
-    "DOT-348": {
-      "agent": "codex",
-      "base": "a8c680bc798916a4f14572e98cfeae7be0938602",
-      "branch": "dot/game348",
-      "id": "dot-game348",
-      "paths": [
-        "src/js/x/348_mocap_kasaba.js",
-        "tools/mocap_kasaba348.py",
-        "tools/tests/mocap_kasaba348.cjs",
-        "tools/tests/mocap_kasaba348.py",
-        "docs/mocap-900.md",
-        "docs/mocap-900.csv",
-        "src/js/x/349_avci_mocap_pickup.js",
-        "tools/tests/avci_mocap_pickup349.cjs",
-        "tools/tests/game_pickup349.py",
-        "src/js/x/350_zipkin_salim.js",
-        "tools/tests/zipkin_salim350.cjs",
-        "tools/tests/game_zipkin350.py"
-      ]
-    },
-    "DOT-349": {
-      "agent": "codex",
-      "base": "a8c680bc",
-      "branch": "dot/ship348",
-      "id": "dot-ship349",
-      "paths": [
-        "src/js/x/177_gemi_oyuncu.js",
-        "tools/tests/gemi_oyunculuk349.py"
-      ]
-    },
     "DOT-351-VIEW": {
       "agent": "codex",
       "base": "c566e42",
@@ -103,6 +73,16 @@
         "editor/mocap-style/",
         "tools/editor_mocap_style351.py",
         "tools/tests/editor_mocap_900351.py"
+      ]
+    },
+    "DOT-352": {
+      "agent": "codex",
+      "base": "f06056625c9caced6b2f67b5ca71a6e9b1e02304",
+      "branch": "dot/magic352",
+      "id": "dot-body352",
+      "paths": [
+        "src/js/x/352_ejder_nefesi.js",
+        "tools/tests/ejder_nefesi352.cjs"
       ]
     }
   }
