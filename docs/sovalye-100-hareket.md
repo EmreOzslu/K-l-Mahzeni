@@ -14,12 +14,14 @@ Hedef 100, hazır sayısı değil. Bir kayıt ancak oyuncu normal yoldan o durum
 
 - **Bekleyişte çevreye bakma:** ACCAD Male1_A4_LookAround (12–71), CC BY 3.0. Normal başlangıç ekipmanıyla kasabada yaklaşık yedi saniye hareketsiz kalınca iki saniyelik bakış oynar. Baş, boyun, gövde ve ağırlık aktarımı gerçek kayıttan; kılıç ve kalkanı taşıyan kollar yerinde kalır. Her beklemede en çok bir kez. İlk adım bakışı keserse yalnız baş ve boyun kısa bir geçişle geri döner; hareket anında başlar. Düşük kalite ve azaltılmış harekette eski davranış korunur.
 
+- **Yürürken sola ve sağa 45° dönüş:** ACCAD Male1_B10_WalkTurnLeft45 ve Male1_B13_WalkTurnRight45, CC BY 3.0. Kasabada başlangıç donanımıyla yarım analog yön değişiminde, birbirinden ayrı iki gerçek kayıt seçilir. Omuzlu yürüyüşün adım ritmi arkada aynı kalır; dönüş ağırlığı devralır, iki tam poz aynı anda yazılmaz. Kamera, yön girdisi, kalkan bağlantısı ve oyun hızı değişmez. Düşük grafik ve azaltılmış harekette önceki dönüş korunur.
+
 Kısmi: 369 duruş/koşu kolu, 370 yürüyüş kolu, 371 Kül Hamlesi iniş geçişi bu tabloda yeni tam klip diye sayılmaz. 353 Ezici Darbe mevcut özgün oyun sahne klibidir; dış mocap sayısı değildir.
 
 ## Hedef dağılımı
 | Grup | Hedef | Bir sonraki kontrol |
 |---|---:|---|
-| Lokomosyon ve geçiş | 16 | Sağ-sol dönüş, bekleme biçimleri, koşu geçişleri |
+| Lokomosyon ve geçiş | 16 | Daha geniş dönüşler, bekleme biçimleri, koşu geçişleri |
 | Oynanabilir beceri ana klipleri | 18 | Gerçek beceri başlatma ve temas |
 | Temel vuruş, zincir ve silah farkları | 16 | Var olan Yarma ve Ezici’yi geriye düşürmeme |
 | Darbe tepkileri ve toparlanma | 12 | Kayma değil, ağırlık ve destek ayağı |

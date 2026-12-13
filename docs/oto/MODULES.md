@@ -518,4 +518,5 @@
 | `x/381_sovalye_gecis.js` | 381 · Kül Şövalyesi · ACCAD Open Motion Project, The Ohio State University. | 13 |
 | `x/382_sovalye_bakin.js` | 382 · Durağan Kül Şövalyesi çevreye bakış. | 11 |
 | `x/383_sovalye_agir_kosu.js` | 383 · Kül Şövalyesi: daha ağır ileri koşu. | 13 |
+| `x/384_sovalye_yon_gecisi.js` | 384 · Walking corner transitions. ACCAD Open Motion Project, Ohio State. | 27 |
 | `x/385_sovalye_omuz_yuruyus.js` | 385 · Omuzlu yürüyüş. swagger.bvh, frame 250–374, original ACCAD. | 15 |
