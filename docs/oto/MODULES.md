@@ -544,3 +544,4 @@
 | `x/423_kayit_donemi.js` | 423 · Pause legacy save sync in the new local-only epoch. Existing | 0 |
 | `x/424_esya_kademesi.js` | İşçilik, mevcut eşya modeli üzerinde ayrı katmandır. Kalıp, iskelet, | 6 |
 | `x/426_esya_gorunum.js` | 426 · Giyilen her zırh ve miğfer görünür. | 1 |
+| `x/427_cadi_mocap.js` | 427 · Fırtına Cadısı: kadın hareket kaydıyla duruş, yürüyüş ve koşu. | 44 |
