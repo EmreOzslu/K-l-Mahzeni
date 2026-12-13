@@ -41,33 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-REF800-CORE": {
-      "agent": "codex",
-      "base": "718adfa992fafc49f5eb9631cf7a937e0a4d2af1",
-      "branch": "dot-ref800-core",
-      "id": "dot-ref800-core-20261213",
-      "paths": [
-        "src/js/x/300_ref_cekirdek.js",
-        "src/js/x/302_ref_bekci.js",
-        "src/js/x/308_ref_rahip.js",
-        "tools/tests/ref800.cjs",
-        "docs/plan/not/REF800.md"
-      ]
-    },
-    "DOT-REF800-CLASSES": {
-      "agent": "codex",
-      "base": "718adfa992fafc49f5eb9631cf7a937e0a4d2af1",
-      "branch": "dot-ref800-classes",
-      "id": "dot-ref800-classes-20261213",
-      "paths": [
-        "src/js/x/301_ref_sovalye.js",
-        "src/js/x/303_ref_avci.js",
-        "src/js/x/304_ref_arbalet.js",
-        "src/js/x/305_ref_mizrak.js",
-        "src/js/x/306_ref_dansci.js",
-        "src/js/x/307_ref_cadi.js"
-      ]
     }
   }
 }
