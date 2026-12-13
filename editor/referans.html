@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171920">
+  <title>Referans Atölyesi · Kül Mahzeni</title>
+  <link rel="icon" href="../icon-192.png">
+  <link rel="stylesheet" href="referans.css">
+  <script src="referans.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><a href="./">‹ Varlık Atölyesi</a><span>KÜL MAHZENİ</span><a href="../" target="_blank" rel="noopener">Oyunu aç ↗</a></div></header>
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">OYUNU GELİŞTİRME NOTU</p>
+    <h1>Referans Atölyesi</h1>
+    <p>Oyunun bir karesini ve örnek aldığın kareyi işaretle. Ne değişeceğini yaz, gönderilecek tek bir görsel çıkar.</p>
+    <button id="demo" type="button" class="minor">Örnek üzerinden başla</button>
+  </div>
+  <div class="layout">
+    <section class="card" aria-labelledby="brief-title">
+      <h2 id="brief-title"><b>1</b> Ne değişecek?</h2>
+      <fieldset class="segments" id="categories"><legend class="sr">İstek alanı</legend></fieldset>
+      <label for="subject">Başlık</label><input id="subject" maxlength="110" autocomplete="off">
+      <div id="extras" class="row fields"></div>
+      <label for="now">Şu an ne oluyor?</label><textarea id="now" rows="2" maxlength="400"></textarea>
+      <label for="want">Nasıl olsun?</label><textarea id="want" rows="3" maxlength="500"></textarea>
+      <label for="source">Kaynak linki <span class="optional">isteğe bağlı</span></label><input id="source" type="url" maxlength="300" inputmode="url" autocomplete="off" placeholder="https://…">
+      <p id="example" class="hint"></p>
+    </section>
+    <section class="card" aria-labelledby="visual-title">
+      <h2 id="visual-title"><b>2</b> Görselde göster</h2>
+      <div class="segments" role="group" aria-label="İşaretlenecek kare">
+        <button type="button" data-board="current" aria-pressed="true">Oyundaki hâli</button>
+        <button type="button" data-board="reference" aria-pressed="false">İstediğim örnek</button>
+      </div>
+      <div class="actions">
+        <label class="button" for="media">Görsel / video ekle</label>
+        <input id="media" class="sr" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/heic,image/heif,image/gif,video/mp4,video/webm,video/quicktime">
+        <button id="guide" type="button">Duruş şablonu</button><button id="clear-board" type="button" class="minor" hidden>Kareyi kaldır</button>
+      </div>
+      <div id="video-area" hidden>
+        <video id="video" controls playsinline preload="metadata"></video>
+        <p class="hint">Videoyu istediğin anda durdur, sonra kareyi al.</p>
+        <button id="capture" type="button">Bu kareyi kullan</button>
+        <button id="close-video" type="button" class="minor">Videoyu kapat</button>
+      </div>
+      <p id="board-help" class="hint">Ekran görüntüsü seç ya da boş bir duruş şablonuyla başla.</p>
+      <div id="toolbox" hidden>
+        <div class="actions">
+          <div class="segments" role="group" aria-label="İşaret türü">
+            <button type="button" data-mode="pin" aria-pressed="true">● Nokta</button>
+            <button type="button" data-mode="arrow" aria-pressed="false">↗ Ok</button>
+          </div>
+          <label class="inline" for="tag">Bölge <select id="tag"></select></label>
+          <button id="undo" type="button" class="minor">Geri al</button>
+        </div>
+        <div id="stage"><img id="photo" alt=""><canvas id="marks" tabindex="0" aria-label="Görsel ve işaretler. Ok tuşlarıyla konumu seç. Enter ile işaretle."></canvas></div>
+        <ol id="mark-list" class="marks" aria-label="Görseldeki numaralı işaretler"></ol>
+      </div>
+    </section>
+  </div>
+  <section class="card export" aria-labelledby="share-title">
+    <h2 id="share-title"><b>3</b> Gönder</h2>
+    <p>Paylaşım görseli iki kareyi, numaralı notlarını ve istediğin değişikliği içerir. Onu konuşmaya fotoğraf olarak ekle. Dosyan otomatik yüklenmez.</p>
+    <div class="actions">
+      <button id="share" type="button" class="primary">Paylaşım görseli</button>
+      <button id="copy" type="button">Metni kopyala</button>
+      <button id="save-json" type="button">Taslağı indir</button>
+      <label class="button minor" for="load-json">Taslak aç</label><input id="load-json" class="sr" type="file" accept="application/json,.json">
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="privacy" class="hint">Taslak bu tarayıcıda saklanır.</p>
+    <textarea id="copy-fallback" readonly hidden aria-label="Kopyalanabilir istek metni"></textarea>
+  </section>
+</main>
+<footer class="wrap">Referans Atölyesi bir not aracıdır; oyun dosyasını veya animasyonu değiştirmez.</footer>
+</body>
+</html>
