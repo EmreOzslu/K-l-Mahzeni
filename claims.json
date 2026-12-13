@@ -51,6 +51,23 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
+    },
+    "DOT-347": {
+      "agent": "codex",
+      "base": "790599f59c9eff9f5ec94b4dad6a2630af3e5697",
+      "branch": "dot/library347",
+      "id": "dot-library347",
+      "paths": [
+        "editor/mocap.html",
+        "editor/mocap.css",
+        "editor/mocap.js",
+        "editor/mocap/index.json",
+        "editor/mocap/",
+        "editor/README.md",
+        "src/editor/template.html",
+        "tools/editor_mocap347.py",
+        "tools/tests/editor_mocap347.py"
+      ]
     }
   }
 }
