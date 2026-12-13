@@ -64,6 +64,18 @@
         "src/js/x/310_savas_yon_gecisi.js",
         "tools/tests/savas_yon310.cjs"
       ]
+    },
+    "DOT-311": {
+      "agent": "codex",
+      "base": "fbec361d2a7704b5b58d79d3576b022e924ae825",
+      "branch": "dot-311-native-touch-aim",
+      "id": "dot-311-native-touch-aim",
+      "paths": [
+        "src/js/paket/60_final.js",
+        "src/js/paket/99zzzzzzzzzzzz_fix26.js",
+        "tools/tests/aim311.cjs",
+        "tools/tests/aim311.py"
+      ]
     }
   }
 }
