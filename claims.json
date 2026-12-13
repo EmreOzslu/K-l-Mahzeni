@@ -41,26 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-KNIGHT298": {
-      "agent": "codex",
-      "base": "327f4f3c5181063a423c20b5fefbfba3bfdc9d51",
-      "branch": "dot-knight298",
-      "id": "dot-knight298-20261213",
-      "paths": [
-        "src/js/x/255_govde_ivmesi.js"
-      ]
-    },
-    "DOT-BOW299": {
-      "agent": "codex",
-      "base": "327f4f3c5181063a423c20b5fefbfba3bfdc9d51",
-      "branch": "dot-bow299",
-      "id": "dot-bow299-20261213",
-      "paths": [
-        "src/js/x/214_silah_tutus.js",
-        "src/js/x/215_savas_pozu.js",
-        "src/js/x/79_faz4.js"
-      ]
     }
   }
 }
