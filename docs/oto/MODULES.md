@@ -438,7 +438,7 @@
 | `x/255_govde_ivmesi.js` | 255 · Kalça, diz, gövde, omuz ve baş aynı darbeyi taşır. | 10 |
 | `x/256_esnek_darbe.js` | 256 · Sadece animasyon: kesintisiz tempo ve eklemlere yayılan ağırlık. | 2 |
 | `x/257_dusman_darbe_tepkisi.js` | 257 · Ağır darbe omuz/başta devam eder; hafif darbe kısa geri sekme. | 2 |
-| `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 10 |
+| `x/258_silah_izi.js` | 258 · Görünen silahın gerçek hareketi: tutuş/IK SONRASI yerel iz. | 11 |
 | `x/259_temas.js` | Animasyon saati ayrı tutulur. Hasar, yapay zekâ ve bekleme süreleri ilerler. | 2 |
 | `x/260_efor_sesi.js` | 260 · Özgün, kısa itiş nefesleri. Karakter gövdesine uygun ses; | 3 |
 | `x/260_rota.js` | ROTA260 · V8-01 · Sabit ölçüm rotası ve kare süresi yüzdelikleri | 5 |
@@ -523,3 +523,4 @@
 | `x/386_sovalye_yurukosu.js` | 386 · Knight walk to run. ACCAD / The Ohio State University. | 20 |
 | `x/388_sovalye_sirt_kalkani.js` | 388 · Şehirde Kül Şövalyesi kalkanını sırtında taşır. | 2 |
 | `x/389_sovalye_uzun_kosu.js` | 389 · Aynı Heavyset_FR (826–883) kaydının adım kalibrasyonu, CC BY 4.0. | 13 |
+| `x/393_isabet.js` | 393 · Düşman üzerinde temas: yaşayan hedefte yönlü darbe, ölümde tek | 7 |

@@ -41,7 +41,12 @@ function orbSet(id,f,prev){const o=$(id);if(!o)return;const v=clamp(f,0,1);const
  if(old!==undefined){if(v<old-.04){o.classList.remove('hit');void o.offsetWidth;o.classList.add('hit');}else if(v>old+.03){o.classList.remove('gain');void o.offsetWidth;o.classList.add('gain');}}}
 function fmtN(n){n=Math.max(0,Math.floor(n));return n>=10000?(n/1000).toFixed(n>=100000?0:1)+'k':''+n;}
 function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0')||{}).firstChild))refreshSkillBtns();
- orbSet('#oH',P.hp/ST.maxHp);setT('#hpT',fmtN(Math.ceil(P.hp)));setT('#mbH span',fmtN(Math.ceil(P.hp)));setT('#mbH em',T16('CAN','LIFE'));
+ const hpFrac=ST.maxHp>0?P.hp/ST.maxHp:0,visibleWarning=hpFrac<.35&&!P.dead;
+ const hpLabel=fmtN(Math.ceil(P.hp)),hpPct=Math.max(hpFrac>0?1:0,Math.round(clamp(hpFrac,0,1)*100));
+ orbSet('#oH',hpFrac);setT('#hpT',hpLabel);
+ setT('#mbH span',visibleWarning?hpPct+'%':hpLabel);
+ setT('#mbH em',visibleWarning?T16('CAN AZ','LOW HP'):T16('CAN','LIFE'));
+ $('#mbH').classList.toggle('uyari395',visibleWarning);
  const low=P.hp<ST.maxHp*.3&&!P.dead;$('#oH').classList.toggle('low',low);$('#mbH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);
  setS('#esR','--e',ST.maxEs?(P.es/ST.maxEs).toFixed(3):'0');setS('#esR','display',ST.maxEs?'block':'none');
  const mf=ST.maxMp?P.mp/ST.maxMp:0;orbSet('#oM',mf);const value=ST.bloodMagic?T16('Kan','Blood'):fmtN(P.mp);

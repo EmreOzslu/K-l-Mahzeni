@@ -223,12 +223,14 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  if(P.buff.hirs&&chance(.25))dropGold(RI(1,4)*(1+Z.alvl*.3),e.x+R(-.5,.5),e.z+R(-.5,.5));
  const kd=o.kb||(s.atk?2.5:1.2);if(!e.boss&&o.fx!=null){const l=Math.hypot(e.x-o.fx,e.z-o.fz)||1;e.kb[0]+=(e.x-o.fx)/l*kd;e.kb[1]+=(e.z-o.fz)/l*kd;}
  if(top==='phys'||s.atk)blood(e.x,.9,e.z,crit?10:5);
- TRACE271.hit(s,o);EPIC266.hit(e,s,o);if(o.local272)TEMAS272.hit(e,s,o);
+ TRACE271.hit(s,o);EPIC266.hit(e,s,o);
+ const part393=e.hp<=0?DARBE393.plan(e,s,o,top):null;
+ DARBE393.hit(e,s,o,top,crit,part393);if(o.local272)TEMAS272.hit(e,s,o);
  const foley=FOLEY281.contact(e,s,o,crit,top),metalVoice=surface265.armor(e,s,o,top,foley);
  const voiced=cue262.hit(e,s,crit,o,foley||metalVoice)||foley||metalVoice;
  if(crit){if(!voiced)sfx('crit');if(!o.local272){hitstop(.05);if(melee)shake(.12);}}else if(!voiced)sfx(melee?'flesh':'hit');if(!voiced&&melee&&(e.max>60||e.res.phys>0))sfx('clang');
  if(e.hp>0&&s.key)mOnHit(e,s,tot,crit,melee);if(e.hp>0&&s.key&&!e.dead)uHit(e,s,tot,crit);
- if(e.hp<=0&&!e.dead){const dx=e.x-(o.fx!=null?o.fx:P.x),dz=e.z-(o.fz!=null?o.fz:P.z);killEnemy(e,s,{dx,dz,crit,over:-e.hp/e.max,el:top,force:(o.kb||2)/3,big:o.kb>=5&&chance(.5)});}return tot;}
+ if(e.hp<=0&&!e.dead){const dx=e.x-(o.fx!=null?o.fx:P.x),dz=e.z-(o.fz!=null?o.fz:P.z);killEnemy(e,s,{dx,dz,crit,over:-e.hp/e.max,el:top,force:(o.kb||2)/3,big:o.kb>=5&&chance(.5),part393});}return tot;}
 function luckyHit(e,s){const c=(s.coef||.5)*(1+ST.luck/100);
  if(ST.luckMana&&chance(ST.luckMana/100*c))P.mp=Math.min(ST.maxMp,P.mp+6);
  if(ST.luckVuln&&chance(ST.luckVuln/100*c))e.ail.vuln=4;

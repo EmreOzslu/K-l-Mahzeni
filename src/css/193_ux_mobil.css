@@ -40,7 +40,7 @@
  html body #createO.cr5.folio178 .cr:has(#cHCw:has(input:checked)) #cName{grid-column:1/-1}
 }
 @media (orientation:landscape) and (max-width:690px){
- html body.hud-mob #hud :is(#hgm,#f0,#f1){translate:clamp(-51px,calc(50vw - 53vh - 167px),0px) 0}
+ html body.hud-mob #hud :is(#hgm,#f0,#f1,#xpb){translate:clamp(-51px,calc(50vw - 53vh - 167px),0px) 0}
 }
 @media (orientation:landscape) and (max-height:330px){
  html body.hud-mob #hud #ctx{

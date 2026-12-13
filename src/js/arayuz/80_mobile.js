@@ -24,17 +24,18 @@ function mobHud9(){try{const on=MOB9()&&HMODE==='mob';document.body.classList.to
 setTimeout(mobHud9,300);setInterval(()=>{if(MOB9()&&!document.body.classList.contains('mh9'))mobHud9();},2000);
 /* ---- B) OTOMATİK KUŞANMA: daha iyi eşya gelince kendiliğinden giyilir ---- */
 let AEQ9=0;
+function autoEquipEnabled9(){return SET.aeq9===true;}
 /* Panelde incelenen eşyanın yeri değişmesin; zamanlayıcılar oyun döngüsünden bağımsızdır. */
 function autoBagReady9(){if(!MOB9()||MODE!=='play'||!P||P.dead||PANEL||landscapeBlock87())return false;
  for(const el of document.querySelectorAll(GSEL+',#slotO,#cmdO,#atl7'))if(!el.classList.contains('hide')&&el.getClientRects().length)return false;
  return true;}
-function autoEq9(){if(SET.aeq9===false||!autoBagReady9())return;const now=performance.now();if(now-AEQ9<1200)return;
+function autoEq9(){if(!autoEquipEnabled9()||!autoBagReady9())return;const now=performance.now();if(now-AEQ9<1200)return;
  const up=P.inv.some(it=>it&&it.kind==='gear'&&!it.unid&&!(it.cls&&it.cls!==P.cls)&&isUpgrade(it)>0);if(!up)return;AEQ9=now;const sig=()=>Object.keys(P.eq).map(k=>P.eq[k]&&P.eq[k].id).join(',');const s0=sig();
  try{smartEquip();}catch(e){return;}if(sig()!==s0){calcStats();llPush('⛨ Daha iyi eşya otomatik kuşanıldı');try{sfx('eq_a');}catch(e){}}}
 setInterval(autoEq9,700);
 /* Eski kayıtlardaki auto9 değeri artık yürütülmez. Kuşanma ayrı ayardır. */
-{const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);if(!MOB9())return h;return h.replace('<div class="list">',`<div class="list"><div class="li"><span>${T16('Daha iyi eşyayı otomatik kuşan','Auto-equip upgrades')}</span><button class="btn sm${SET.aeq9===false?'':' pri'}" data-s9="aeq">${SET.aeq9===false?T16('Kapalı','Off'):T16('Açık','On')}</button></div>`);};}
-document.addEventListener('click',e=>{if(!e.target.closest?.('[data-s9="aeq"]'))return;SET.aeq9=SET.aeq9===false;saveSet();try{renderPanel();}catch(x){}},true);
+{const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);if(!MOB9())return h;return h.replace('<div class="list">',`<div class="list"><div class="li"><span>${T16('Daha iyi eşyayı otomatik kuşan','Auto-equip upgrades')}</span><button class="btn sm${autoEquipEnabled9()?' pri':''}" data-s9="aeq">${autoEquipEnabled9()?T16('Açık','On'):T16('Kapalı','Off')}</button></div>`);};}
+document.addEventListener('click',e=>{if(!e.target.closest?.('[data-s9="aeq"]'))return;SET.aeq9=!autoEquipEnabled9();saveSet();try{renderPanel();}catch(x){}},true);
 
 /* bildirim şeridi: mobilde harita ile savaş tuşları arasındaki boşlukta, sağa yaslı */
 {const _lf=llFit;llFit=function(){if(!document.body.classList.contains('mh9'))return _lf.apply(this,arguments);try{const m=$('#mmw').getBoundingClientRect();let top=1e9;for(const b of document.querySelectorAll('#tsk .hs')){const r=b.getBoundingClientRect();if(r.width&&r.top<top)top=r.top;}

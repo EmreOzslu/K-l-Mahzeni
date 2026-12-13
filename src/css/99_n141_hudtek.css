@@ -51,12 +51,12 @@ body.hud-pc .hg-bar{position:fixed;width:min(22vw,420px);height:10px;bottom:calc
 body.hud-pc #hgbH{left:calc(var(--t-sl) + var(--t-m) + var(--t-d)*.9)}
 body.hud-pc #hgbM{right:calc(var(--t-sr) + var(--t-m) + var(--t-d)*.9);left:auto}
 /* iksir yuvalari (Q, E, oto, oto) + kilit */
-body.hud-pc :is(.hg-fk,#hgLock){position:fixed!important;width:var(--t-f)!important;height:var(--t-f)!important;top:auto!important;right:auto!important;bottom:calc(var(--t-sb) + var(--t-bm) + 8px)!important;z-index:4;--tf:calc(var(--t-sl) + var(--t-m) + var(--t-d) + 12px)}
+body.hud-pc :is(.hg-fk,#hgLock){position:fixed!important;width:var(--t-pot)!important;height:var(--t-pot)!important;top:auto!important;right:auto!important;bottom:calc(var(--t-sb) + var(--t-bm) + 8px)!important;z-index:4;--t-pot:calc(1.15 * var(--t-f));--tf:calc(var(--t-sl) + var(--t-m) + var(--t-d) + 12px)}
 body.hud-pc #f0{left:var(--tf)!important}
-body.hud-pc #f1{left:calc(var(--tf) + var(--t-f) + 10px)!important}
-body.hud-pc #f2{left:calc(var(--tf) + 2*(var(--t-f) + 10px))!important}
-body.hud-pc #f3{left:calc(var(--tf) + 3*(var(--t-f) + 10px))!important}
-body.hud-pc #hgLock{left:calc(var(--tf) + 4*(var(--t-f) + 10px) + 8px)!important;display:grid;place-items:center;color:var(--brs0);pointer-events:none}
+body.hud-pc #f1{left:calc(var(--tf) + var(--t-pot) + 10px)!important}
+body.hud-pc #f2{left:calc(var(--tf) + 2*(var(--t-pot) + 10px))!important}
+body.hud-pc #f3{left:calc(var(--tf) + 3*(var(--t-pot) + 10px))!important}
+body.hud-pc #hgLock{left:calc(var(--tf) + 4*(var(--t-pot) + 10px) + 8px)!important;display:grid;place-items:center;color:var(--brs0);pointer-events:none}
 body.hud-pc #hgLock svg{width:46%;height:46%}
 /* sag alt: canta / kitap / karakter */
 body.hud-pc :is(#bInv,#bSk,#bPas){position:fixed!important;width:var(--t-f)!important;height:var(--t-f)!important;left:auto!important;top:auto!important;bottom:calc(var(--t-sb) + var(--t-bm) + 8px)!important;z-index:4;color:var(--brs2)}

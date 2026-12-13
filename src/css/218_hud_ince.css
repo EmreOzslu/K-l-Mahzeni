@@ -48,7 +48,7 @@
   body.hud-mob{
    --ink218:clamp(.73,calc(.82 * var(--tb12,1)),1);
    --t-mm:calc(1.30 * clamp(72px,calc(clamp(86px,25vmin,114px) * var(--ink218)),114px))!important;
-   --cup:clamp(44px,calc(clamp(52px,13.5vmin,58px) * var(--ink218)),58px)!important
+   --cup:calc(1.15 * clamp(44px,calc(clamp(52px,13.5vmin,58px) * var(--ink218)),58px))!important
   }
   body.hud-mob #plate{zoom:clamp(.74,calc(.75 * var(--tb12,1)),.95)!important}
   body.hud-mob #plate :is(#lvC,#lvS){font-size:13.5px!important;line-height:1.12!important}
@@ -69,7 +69,7 @@
   body.hud-mob #slots .hs .ic{inset:3px!important}
   body.hud-mob #slots .hs .lkv{font-size:clamp(10px,calc(13px * var(--ink218)),13px)!important}
   body.hud-mob :is(#f0,#f1)>b{right:1px!important;bottom:0!important}
-  body.hud-pc{--t-d:clamp(84px,6.35vw,122px)!important;--t-mm:calc(1.30 * clamp(128px,11vw,210px))!important}
+  body.hud-pc{--t-d:calc(1.15 * clamp(84px,6.35vw,122px))!important;--t-mm:calc(1.30 * clamp(128px,11vw,210px))!important}
   body.hud-pc #plate{zoom:.88}
   body.hud-pc #slots{gap:6px!important;padding:5px 12px 18px!important}
  }

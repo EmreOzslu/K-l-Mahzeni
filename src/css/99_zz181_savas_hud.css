@@ -79,7 +79,7 @@ body:is(.hud-pc,.hud-mob) #hud :is(.hs,.hg-fk,.hg-slot,#bSet,#drwb10):focus-visi
   bottom:calc(var(--t-sb) + var(--t-bm) + max(59px,var(--t-d)*.68 + 18px))!important;
  }
 }
-html body.hud-mob{--t-f:44px}
+html body.hud-mob{--t-f:50.6px}
 body.hud-mob #hud #f0{left:calc(50% - var(--t-mbw)/2 - var(--t-f) - 6px)!important}
 body.hud-mob #hud #f1{left:calc(50% + var(--t-mbw)/2 + 6px)!important}
 body.hud-mob #hud #hgm.hg-mbar{

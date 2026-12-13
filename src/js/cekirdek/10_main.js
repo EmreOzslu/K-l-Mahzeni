@@ -7,7 +7,7 @@ const INP={keys:{},hold:[false,false,false,false,false],mv:{x:0,z:0},joy:null,mo
 let MODE='title',SELCLS='sovalye',SELCLOAK=0,last=performance.now();
 function newPlayer(cls,name,cloak){const C=CLASSES[cls];return{cls,name:name||'Adsız',cloak:cloak||0,lvl:1,xp:0,gold:60,hp:1,mp:0,es:0,shield:0,shieldT:0,inv:[],stash:[],eq:{},charms:[null,null,null],charmCh:[1,1,1],
  cur:{wis:4,trans:2},mats:{demir:0,ruh:0,kor:0,sir:0},codex:{},tree:[TREE.findIndex(n=>n.t==='c'&&n.arm===C.tree)],treePts:0,asc:null,ascN:[],ascPts:0,load:C.load.slice(),sup:{},auras:[],
- tier:1,tiersOpen:2,floor:1,maxFloor:1,acts:0,ckpt:{0:1},keys:0,mythic:false,v:5,v6:1,atlas:false,kills:0,mapsDone:0,fl:[3,3],flMax:3,flaskLv:1,flp:[0,0],mounts:[],mount:null,bestStreak:0,
+ tier:0,tiersOpen:2,floor:1,maxFloor:1,acts:0,ckpt:{0:1},keys:0,mythic:false,v:5,v6:1,atlas:false,kills:0,mapsDone:0,fl:[3,3],flMax:3,flaskLv:1,flp:[0,0],mounts:[],mount:null,bestStreak:0,
  x:0,z:0,face:0,busy:0,cds:{},cdMax:{},roll:0,rollCd:0,ifr:0,hot:0,hotA:0,mot:0,motA:0,buff:{},buffN:{},ail:{chill:0,frozen:0,ign:0,ignD:0,shock:0},lastHit:9,noMana:0,dead:false,
  act:null,actT:0,actDur:0,hurt:0,orbits:[],streak:0,streakT:0,riding:false,mountCast:0,stepT:0,topcuT:0};}
 const PERSIST=['skSeen','cls','name','cloak','lvl','xp','gold','inv','stash','eq','charms','cur','mats','codex','tree','treePts','asc','ascN','ascPts','load','sup','auras','tier','tiersOpen','floor','maxFloor','acts','atlas','kills','mapsDone','flMax','flaskLv','mounts','mount','bestStreak','ckpt','keys','mythic','v','v6','ilah','ixp','boons','boonAct','boonF'];

@@ -173,12 +173,17 @@ function killFX(e,info){const dx=info.dx||0,dz=info.dz||0,l=Math.hypot(dx,dz)||1
   return;
  }
  if(info.over>.35||info.crit&&chance(.55)||info.big){sfx('gib');rumble(.5,.8,110);blood(e.x,1,e.z,26,Math.atan2(nx,nz));
-  if(r.head&&r.kind!=='beast'&&chance(.7)){const wp=new THREE.Vector3();r.head.getWorldPosition(wp);r.head.parent.remove(r.head);r.head.position.set(0,0,0);r.head.scale.multiplyScalar(e.d.sc||1);
-   spawnDebris(wp.x,wp.y,wp.z,nx*R(3,7)*F+R(-1,1),R(5,9),nz*R(3,7)*F+R(-1,1),'gore',col,r.head);}
+  if(r.head&&r.kind!=='beast'&&chance(.7)){const wp=new THREE.Vector3();r.head.getWorldPosition(wp);
+   // Keep the old debris slot, particle sequence and RNG, but do not show a
+   // second (random) severed part when there is a confirmed directional cut.
+   const legacy=info.part393?DARBE393.decoy():r.head;
+   if(!info.part393)r.head.parent.remove(r.head);
+   legacy.position.set(0,0,0);legacy.scale.multiplyScalar(e.d.sc||1);
+   spawnDebris(wp.x,wp.y,wp.z,nx*R(3,7)*F+R(-1,1),R(5,9),nz*R(3,7)*F+R(-1,1),'gore',col,legacy);}
   for(let i=0;i<qn(5);i++)spawnDebris(e.x,R(.5,1.2),e.z,nx*R(2,6)*F+R(-3,3),R(3,8),nz*R(2,6)*F+R(-3,3),'gore',i%2?col:0x6a0a0a);
   decal(pick(TEX.blood),e.x+nx*.8,e.z+nz*.8,R(1.4,2.4),0xffffff,.9,30);}
  else if(info.el==='light'){sparks(e.x,1,e.z,C_LIT,16,5,.4,.1,3);r.mats.forEach(m=>m.color&&m.color.multiplyScalar(.35));}
- e.dvx=nx*(4+F*4)*(e.boss?0:1);e.dvz=nz*(4+F*4)*(e.boss?0:1);}
+ if(info.part393)DARBE393.cut(e,info.part393); e.dvx=nx*(4+F*4)*(e.boss?0:1);e.dvz=nz*(4+F*4)*(e.boss?0:1);}
 
 /* ---------- kill streak ---------- */
 const STREAKS=[[10,'Katliam'],[25,'Kıyım'],[50,'Kan Gölü'],[100,'Mezbaha'],[200,'Kıyamet']];

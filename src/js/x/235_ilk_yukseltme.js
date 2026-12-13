@@ -11,7 +11,7 @@ function style235(el,on){
  if(Z?.kind!=='dungeon'||Z.floor!==1||(P.maxFloor||1)>1||P.lvl>3||UP235.done.has(P)||SET.tut25===false){
   style235(el,false);UP235.item=null;return out;
  }
- const auto=MOB9()&&SET.aeq9!==false,dev=dev131();
+ const auto=MOB9()&&autoEquipEnabled9(),dev=dev131();
  const label=tr235('İlk ekipman yükseltmen','Your first gear upgrade');
  const action=auto?tr235('Otomatik kuşanma açık','Auto-equip is on'):dev==='pad'?tr235('Çantayı aç, eşyayı seç','Open the bag and select it'):MOB9()?tr235('Dokun: kuşan','Tap to equip'):tr235('G: kuşan','G: equip');
  style235(el,true);

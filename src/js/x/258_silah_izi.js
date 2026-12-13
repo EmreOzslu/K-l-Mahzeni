@@ -211,6 +211,23 @@ const TRACE271=(()=>{
    if(rails[1]&&!b)reset(rails[1]);
    if(!P.act&&!a.n&&!b?.n)current=null;
   },
+  // Most recent rendered segment near this target, never a gameplay hit test.
+  contact(s,x,z,sc){
+   const c=casts.get(s),a=rails[0];
+   if(!c||c!==current||!this.will(s)||a?.w!==c.w||a.n<2)return null;
+   let hit=null,best=(.47*sc)**2;
+   for(let i=0;i<Math.min(5,a.n-1);i++){
+    const d=a.data[(a.head+N-i-1)%N];
+    if(T-d.t>.15)continue;
+    const dx=d.q.x-d.p.x,dz=d.q.z-d.p.z,den=dx*dx+dz*dz;
+    const k=den>.0001?clamp(((x-d.p.x)*dx+(z-d.p.z)*dz)/den,0,1):.5;
+    const hx=d.p.x+k*dx,hz=d.p.z+k*dz,dd=(hx-x)**2+(hz-z)**2;
+    if(dd>=best)continue;
+    const old=a.data[(a.head+N-i-2)%N],tx=d.q.x-old.q.x,tz=d.q.z-old.q.z,mag=Math.hypot(tx,tz);
+    best=dd;hit={x:hx,y:d.p.y+(d.q.y-d.p.y)*k,z:hz,dx:mag>.03?tx/mag:undefined,dz:mag>.03?tz/mag:undefined};
+   }
+   return hit;
+  },
   focus(s){currentCast271=casts.get(s)||null;}
  };
 })();
