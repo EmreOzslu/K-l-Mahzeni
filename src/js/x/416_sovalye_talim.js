@@ -13,7 +13,7 @@ const TALIM416=(()=>{
     !(P.moving>.18)&&!(Math.hypot(INP.mv.x,INP.mv.z)>.14)&&!guestNet();
  }
  function file(path){
-  return fetch(base+path+'?v=416').then(r=>{if(!r.ok)throw Error('Talim '+r.status);return r.json();});
+  return fetch(base+path+'?v=419').then(r=>{if(!r.ok)throw Error('Talim '+r.status);return r.json();});
  }
  function getCatalog(){
   if(catalog)return Promise.resolve(catalog);
@@ -22,7 +22,7 @@ const TALIM416=(()=>{
    const ids=new Set();
    for(const x of m.items){
     if(!/^[a-z_0-9]{1,82}$/i.test(x.id)||ids.has(x.id)||typeof x.title!=='string'||x.title.length>180||
-      !['temel','dovus','akrobatik'].includes(x.group)||!/^p\d{2}\.json$/.test(x.pack))throw Error('Talim kaydı');
+      !['temel','dovus','akrobatik','mocap'].includes(x.group)||!/^p\d{2}\.json$/.test(x.pack))throw Error('Talim kaydı');
     ids.add(x.id);
    }
    return (catalog=m.items);
@@ -113,12 +113,17 @@ const TALIM416=(()=>{
   try{
    const list=await getCatalog();
    if(!g.isConnected||g.closest('.hide'))return;
-   g.replaceChildren(...[['temel',tr('Temel ve gündelik','Core and everyday')],['dovus',tr('Dövüş','Combat')],['akrobatik',tr('Akrobatik','Acrobatic')]].map(x=>new Option(x[1],x[0])));
+   g.replaceChildren(...[['temel',tr('Temel ve gündelik','Core and everyday')],['dovus',tr('Dövüş','Combat')],['akrobatik',tr('Akrobatik','Acrobatic')],['mocap',tr('Gerçek mocap (ACCAD)','Motion capture (ACCAD)')]].map(x=>new Option(x[1],x[0])));
    const update=()=>{
     const pool=list.filter(x=>x.group===g.value);
     c.replaceChildren(...pool.map(x=>new Option(x.title,x.id)));
     b.disabled=!pool.length;
-    info.textContent=pool.length+' / '+list.length+' '+tr('hareket · görsel talim, gerçek vuruş değil.','motions · visual drill, not a real attack.');
+    const note=()=>{
+     const x=pool.find(row=>row.id===c.value);
+     const hint=x?.group==='mocap'&&x.reference?' · ACCAD: '+x.reference:'';
+     info.textContent=pool.length+' / '+list.length+' '+tr('hareket · görsel talim, gerçek vuruş değil.','motions · visual drill, not a real attack.')+hint;
+    };
+    c.onchange=note;note();
    };
    g.onchange=update;b.onclick=()=>{const entry=list.find(x=>x.id===c.value);if(entry)begin(entry,info);};update();
   }catch{info.textContent=tr('Hareket listesi yüklenemedi.','Motion list unavailable.');}

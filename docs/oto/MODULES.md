@@ -535,6 +535,8 @@
 | `x/413_kul_hamlesi_inis.js` | 413 · Kül Hamlesi. Başlangıç Kül Kılıcı: prova 355 / 371'in iniş yayı. | 2 |
 | `x/414_kul_hamlesi_gard.js` | 414 · Kül Hamlesi normal bitişi. Son çizilen üst gövdeyi ve kılıç | 2 |
 | `x/415_ganimet_orani.js` | 415 · Standart patron/elit paketinde renk başına tek ortak karar. | 1 |
-| `x/416_sovalye_talim.js` | 416 · Kül Şövalyesi Varlık Atölyesi hareketleri, kasabada gerçek oyun | 7 |
+| `x/416_sovalye_talim.js` | 416 · Kül Şövalyesi Varlık Atölyesi hareketleri, kasabada gerçek oyun | 8 |
+| `x/417_sovalye_kosu_donus.js` | 417 · Kül Şövalyesi · Atölyedeki dört ayrı koşu dönüşü. | 14 |
 | `x/418_ganimet_temposu.js` | 418 · Karakter başına etkin oyun süresi. Birikmiş zar yok: süre dolunca | 2 |
 | `x/420_sovalye_nara.js` | 420 · Savaş Narası, Atölye 358 özgün duruş eğrisi. | 5 |
+| `x/421_sovalye_gemi_bakis.js` | 421 · Ship opening, cut 6 / Knight only. ACCAD Open Motion Project | 3 |
