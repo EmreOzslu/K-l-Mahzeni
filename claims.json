@@ -41,6 +41,16 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "DOT-331": {
+      "agent": "codex",
+      "base": "871922617b64e115212969a9dba45e9ac1e11c23",
+      "branch": "dot/bekci331",
+      "id": "dot-bekci331",
+      "paths": [
+        "src/js/x/331_zincir_gardi.js",
+        "tools/tests/zincir_gardi331.cjs"
+      ]
     }
   }
 }
