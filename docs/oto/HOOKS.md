@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-390 fonksiyon sarılıyor, toplam 1474 sarmalayıcı.
+390 fonksiyon sarılıyor, toplam 1475 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -113,6 +113,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `bossDefeated` | 07_combat.js | 6 | 21_fun2 → 99zzz_di15d → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 → 43_bolum |
 | `bigMsg` | 16_fun.js | 6 | 34_mobclean → 34_mobclean → 61_v15 → 66_combat3 → 67_okunur → 76_faz1 |
 | `say` | 13_content.js | 6 | 42_vo → 42_vo → 42_vo → 99zzzzzz_r3 → 99zzzzzzzzzzzzzz_intro27 → 149_npccol |
+| `hudLayout` | 09b_hud.js | 6 | 47_fix → 80_mobile → 80_mobile → 87_portrait → 39_arena → 430_masaustu_hud |
 | `tele` | 07_combat.js | 6 | 61_v15 → 99zzz_fx13 → 99zzzzzz_r2 → 99zzzzzz_r2 → 217_tehlike_isareti → 265_uyari |
 | `netBuildRemote` | 12_net.js | 6 | 99zzzzzz_yol18 → 99zzzzzzzzzzz_rk18 → 37_imza → 37_imza → 105_kahraman → 429_mobil_online |
 | `buildPlayerRig` | 10_main.js | 6 | 37_imza → 37_imza → 79_faz4 → 105_kahraman → 170_sovalye → 172_boy |
@@ -124,7 +125,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `renderCreate` | 10_main.js | 5 | 18_km2 → 73_front → 28_kayd → 173_hareket → 178_yolcu_kaydi |
 | `genDungeon` | 06_world.js | 5 | 24_layouts → 24b_regions → 67_balance → 75_biomes → 46_genis |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
-| `hudLayout` | 09b_hud.js | 5 | 47_fix → 80_mobile → 80_mobile → 87_portrait → 39_arena |
 | `pickup` | 08_events.js | 5 | 47_fix → 63_inis → 121_ozet → 349_avci_mocap_pickup → 380_sovalye_elden_alma |
 | `msg` | 09_ui.js | 5 | 47_fix → 48_ui2 → 49_kahya → 128_ilkadim → 270_ilk15 |
 | `llPush` | 47_fix.js | 5 | 76_r1 → 80_mobile → 99zzz_di15f → 99zzzzzz_r3 → 68_katman |
