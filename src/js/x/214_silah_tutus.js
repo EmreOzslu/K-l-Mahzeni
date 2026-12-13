@@ -358,6 +358,7 @@ let basicGrip267=()=>{};
   // En küçük gerekli taşıma: destek erişemezse iki avucu birlikte yaklaştır.
   if(heavy){
    blade279(r,W,right,left,grip);
+   if(typeof GARD414!=='undefined')GARD414.blade(r,W,grip);
    guide.set(0,0,z).applyMatrix4(W.matrixWorld).sub(pos(V[15],r.handR)).add(grip);
   }
   const offset=V[4].subVectors(guide,left),move=V[5].copy(offset).clampLength(0,span).sub(offset);
