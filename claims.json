@@ -41,15 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-329": {
-      "agent": "codex",
-      "base": "79f5314357f9adefde149f822be729ea6ea367c6",
-      "branch": "dot/rahibe329",
-      "id": "dot-rahibe329",
-      "paths": [
-        "src/js/x/329_supurge_gardi.js"
-      ]
     }
   }
 }
