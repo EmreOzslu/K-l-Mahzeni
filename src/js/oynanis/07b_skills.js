@@ -77,7 +77,11 @@ const ARCH={
    const a=R(0,6.28),x=P.x+Math.sin(a)*1.5,z=P.z+Math.cos(a)*1.5;if(blocked(x,z,.3))continue;ringFx(x,z,0xa03050,.2,1.4,.5);smoke(x,.2,z,6,[.2,.05,.08]);addAlly({kind:'minion',mk:p.kind,x,z,t:1e9,s});}}
 };
 function circleAt(x,z,s,r,mult,voiced){const el=s.sk.el,col=ELFX[el];if(!voiced||!cue262.phase(s))sfx(el==='cold'?'ice':el==='light'?'zap':el==='fire'?'boom':'slam');
- if(el==='cold'){SPELL282.frost(x,.045,z,r);ringFx(x,z,0xa6d2de,.42,r,.36,.105,.33);}
+ if(el==='cold'){
+  const ice=ICE328.pick(s,voiced);
+  if(ice)ICE328.draw(ice,x,z,r);
+  else{SPELL282.frost(x,.045,z,r);ringFx(x,z,0xa6d2de,.42,r,.36,.105,.33);}
+ }
  else if(el==='fire'){fireBurst(x,.18,z,clamp(r*.63,.55,2.45));ringFx(x,z,0xd66b29,.35,r,.24,.06,.22);}
  else if(el==='light'){
   for(let i=0;i<6;i++){const a=i*Math.PI/3+R(-.18,.18),b=a+R(-.25,.25),sr=r*R(.76,1);
