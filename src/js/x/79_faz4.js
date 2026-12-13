@@ -18,7 +18,7 @@ XTICK.push(()=>{const n=performance.now();if(n<GR79.t||!P||!P.rig)return;GR79.t=
  const k=wear79(P.lvl||1);if(k!==GR79.lv||ys!==GR79.yol){GR79.lv=k;GR79.yol=ys;grApply79();}});
 /* ---------- 3) yay bükümü ve ok çekme ---------- */
 const BW79={b:null,rig:null,arrow:null,s1:null,s2:null,mat:null};
-function bowFind79(){const r=P.rig;if(BW79.rig===r&&BW79.b)return BW79.b;BW79.rig=r;BW79.b=null;if(!r||!r.weapon)return null;
+function bowFind79(){const r=P.rig;if(BW79.rig===r&&BW79.b?.parent===r?.weapon)return BW79.b;BW79.rig=r;BW79.b=null;if(!r||!r.weapon)return null;
  r.weapon.traverse(m=>{if(!BW79.b&&m.isMesh&&m.geometry===RG.bow)BW79.b=m;});const b=BW79.b;if(!b)return null;
  if(!BW79.mat)BW79.mat=new THREE.MeshLambertMaterial({color:0xcfc3a8});const box=RG.box;
  BW79.arrow=new THREE.Group();const sh=new THREE.Mesh(box,BW79.mat);sh.scale.set(.014,.72,.014);sh.position.y=.2;BW79.arrow.add(sh);
@@ -26,6 +26,11 @@ function bowFind79(){const r=P.rig;if(BW79.rig===r&&BW79.b)return BW79.b;BW79.ri
  BW79.s1=new THREE.Mesh(box,BW79.mat);BW79.s2=new THREE.Mesh(box,BW79.mat);b.add(BW79.s1);b.add(BW79.s2);b.userData.s79=b.scale.x;return b;}
 function str79(m,x0,y0,x1,y1){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);m.position.set((x0+x1)/2,(y0+y1)/2,0);m.rotation.set(0,0,Math.atan2(dy,dx));m.scale.set(L,.006,.006);}
 XTICK.push(()=>{if(!P||P.cls!=='avci'||!P.rig)return;const b=bowFind79();if(!b)return;let d=0;
+ if(P.rig.weapon?.string214?.line?.visible){
+  const s=b.userData.s79||1.4;b.scale.setScalar(s);
+  BW79.s1.visible=BW79.s2.visible=BW79.arrow.visible=false;return;
+ }
+ BW79.s1.visible=BW79.s2.visible=true;
  if(P.act&&P.actDur>0){const k=Math.min(1,(P.actT||0)/P.actDur);d=k<.6?Math.sin(k/.6*Math.PI/2):Math.max(0,1-(k-.6)/.12);}
  const s=b.userData.s79||1.4;b.scale.set(s*(1-.08*d),s*(1+.3*d),s);const pull=-.2*d;
  str79(BW79.s1,-.42,0,0,pull);str79(BW79.s2,.42,0,0,pull);BW79.arrow.visible=d>.08;BW79.arrow.position.y=pull;});

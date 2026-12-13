@@ -420,6 +420,22 @@
   r.kneeR.rotation.x=lerp(r.kneeR.rotation.x,knee-step*.31,w);
   r.hips.position.y-=w*.074*knee*knee;
  }
+ // The front foot catches the bow lift; pelvis and chest counter-rotate.
+ // Existing marked foot placements are still pinned by FULL268.
+ function bowBody298(r,p,phase,cue){
+  if(r.wm10!=='bow'||p.cls!=='avci'||SKILLPOSE279.release(p.cls,p.actSk)===false||
+     p.hurt>.22||SET.nf12||KOR182.reduce.matches||!r.full268?.on)return;
+  const lift=ease180(phase/Math.max(.06,cue*.79));
+  const u=unit180((phase-cue)/Math.max(.1,1-cue)),tail=1-ease180((u-.16)/.75),w=lift*tail;
+  const loose=Math.sin(Math.PI*unit180(u/.57));
+  const stable=1-unit180((p.moving||0)/3.2)*.68;
+  r.chest.rotation.y+=w*(.42-.16*loose);
+  r.chest.rotation.z+=w*(.075-.043*loose);
+  r.chest.rotation.x-=w*(.028+.08*loose);
+  r.head.rotation.y-=w*(.38-.17*loose);
+  r.head.rotation.z-=w*.062;
+  if(stable>.55){r.hips.rotation.y-=w*.115*stable;r.hips.position.z+=w*.03*stable;r.hips.position.x-=w*.031*stable;}
+ }
  const draw=animRig,original=attack180,sample=klip125.uygula;
  klip125.uygula=function(r,dt,s){
   const result=sample.apply(this,arguments),m=r.m215;
@@ -500,7 +516,7 @@
    view.actFeetT=s.actDur*remap180(phase,m.showContact,show.cue);
    view.actT=s.actDur*FLUID269.remap(phase,m.showContact,show.cue);m.w=0;m.flow=0;
    if(c==='avci'){r.cbS10=p.actStamp;r.cb10=0;}
-   const out=draw.call(this,r,dt,view);FULL268.apply(r,c,phase,m.showContact,2,s.spd,view.act,true);bridge263(r,m,s,true,m.showContact);return out;
+   const out=draw.call(this,r,dt,view);FULL268.apply(r,c,phase,m.showContact,2,s.spd,view.act,true);bowBody298(r,p,phase,m.showContact);bridge263(r,m,s,true,m.showContact);return out;
   }
   if(s.act&&s.act===p.act&&s.actDur>0&&primary(p)){
    // 64_anim bütün sınıflarda temel saldırıyı aynı üç hareketle maskeliyordu.
@@ -527,7 +543,7 @@
    const back=(phase-contact)/Math.max(.1,1-contact);
    m.w=m.edge*(1-ease180(phase/Math.max(.025,.62*contact)))+ease180((back-.5)*2);
    const out=draw.call(this,r,dt,view);
-   finish(r,m,c);EPIC266.weight(r,c,phase,contact,m.i);FULL268.apply(r,c,phase,contact,m.i,s.spd,view.act);bridge263(r,m,s,true,contact);return out;
+   finish(r,m,c);EPIC266.weight(r,c,phase,contact,m.i);FULL268.apply(r,c,phase,contact,m.i,s.spd,view.act);bowBody298(r,p,phase,contact);bridge263(r,m,s,true,contact);return out;
   }
   const result=draw.apply(this,arguments);
   if(s.act||r.vA||s.hurt>0){m.flow=0;m.w=0;m.bridge=null;return result;}
