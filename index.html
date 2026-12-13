@@ -11788,7 +11788,10 @@ function sparks(x,y,z,cols,n,spd,life,size,grav){
  const count=qn(n),limit=Math.max(0,Math.min(count,Math.ceil(PA.n*.075-(PA.sparkCount||0))));
  PA.sparkCount=(PA.sparkCount||0)+limit;
  for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
-function smoke(x,y,z,n,col,size,life,opacity=1){for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
+const GROUND_DUST_WHITE334=[1,1,1];
+function smoke(x,y,z,n,col,size,life,opacity=1){
+ if(Z?.kind==='dungeon'&&y<=.22&&opacity===SURFACE_HAZE276){col=GROUND_DUST_WHITE334;opacity=groundAlpha334(opacity);}
+ for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}
 function fireBurst(x,y,z,r){const v=Math.min(2.55,r);
  SPELL282.flare(x,y,z,v);sparks(x,y,z,C_FIRE,9*v,3.8*v,.42,.085,4.8);
@@ -11803,7 +11806,13 @@ function fadeMat(col,op,blend,tex){return new THREE.MeshBasicMaterial({color:col
 function addFx(mesh,life,upd){scene.add(mesh);fxl.push({mesh,life,max:life,upd});return mesh;}
 function updateFx(dt){for(let i=fxl.length-1;i>=0;i--){const f=fxl[i];f.life-=dt;const k=clamp(1-f.life/f.max,0,1);if(f.upd)f.upd(f.mesh,k,dt);
  if(f.life<=0){scene.remove(f.mesh);f.mesh.traverse(o=>{if(o.material&&o.material.dispose)o.material.dispose();if(o.geometry&&o.userData.own)o.geometry.dispose();});fxl.splice(i,1);}}}
-function ringFx(x,z,col,r0,r1,life,y,op){const m=new THREE.Mesh(FXG.ring,fadeMat(col,op||.9));m.rotation.x=-Math.PI/2;m.position.set(x,y||.06,z);return addFx(m,life,(o,k)=>{o.scale.setScalar(lerp(r0,r1,easeOut(k)));o.material.opacity=(op||.9)*(1-k);});}
+/* Ground overlays only; tele()/tele7() warning geometry does not use these styles. */
+const GROUND_MARK_MAX334=.20;
+function groundAlpha334(op){return Math.min(GROUND_MARK_MAX334,Math.max(0,op));}
+function ringFx(x,z,col,r0,r1,life,y,op){
+ const floor=Z?.kind==='dungeon'&&(y??.06)<=.18,alpha=floor?groundAlpha334(op||.9):(op||.9);
+ const m=new THREE.Mesh(FXG.ring,fadeMat(floor?0xffffff:col,alpha,!floor));
+ m.rotation.x=-Math.PI/2;m.position.set(x,y||.06,z);return addFx(m,life,(o,k)=>{o.scale.setScalar(lerp(r0,r1,easeOut(k)));o.material.opacity=alpha*(1-k);});}
 function flashFx(x,y,z,col,r,life){const m=new THREE.Mesh(FXG.sph,fadeMat(col,.8));m.position.set(x,y,z);return addFx(m,life||.25,(o,k)=>{o.scale.setScalar(r*(.3+k));o.material.opacity=.8*(1-k);});}
 function boltFx(pts,col,w,fork=false){const g=new THREE.BufferGeometry();const arr=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];const n=6;let px=a[0],py=a[1],pz=a[2];for(let j=1;j<=n;j++){const t=j/n,jit=j===n?0:.35;const x=lerp(a[0],b[0],t)+R(-jit,jit),y=lerp(a[1],b[1],t)+R(-jit,jit)*.5,z=lerp(a[2],b[2],t)+R(-jit,jit);arr.push(px,py,pz,x,y,z);px=x;py=y;pz=z;}}
  if(fork){for(let i=0;i<pts.length-1;i++){
@@ -11821,9 +11830,29 @@ function boltFx(pts,col,w,fork=false){const g=new THREE.BufferGeometry();const a
 const decalGeo=new THREE.PlaneGeometry(1,1);
 /* Yalnız darbelerin zeminde bıraktığı görsel katman. */
 const GROUND_IMPACT_OPACITY=.63, SURFACE_HAZE276=.40;
-function impactDecal(tex,x,z,size,col,op,life){return decal(tex,x,z,size,col,op*GROUND_IMPACT_OPACITY*SURFACE_HAZE276,life);}
+const GROUND_MARK_TEX334=new WeakMap();
+function groundWhite334(tex){
+ const img=tex?.image;
+ if(!img?.width||!img?.height)return tex;
+ let result=GROUND_MARK_TEX334.get(tex);if(result)return result;
+ const c=cnv(img.width,img.height),x=c.getContext('2d');
+ if(!x)return tex;
+ x.drawImage(img,0,0);x.globalCompositeOperation='source-in';
+ x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);
+ result=ctex(c);GROUND_MARK_TEX334.set(tex,result);return result;
+}
+function impactDecal(tex,x,z,size,col,op,life){
+ const alpha=op*GROUND_IMPACT_OPACITY*SURFACE_HAZE276;
+ return Z?.kind==='dungeon'?decal(groundWhite334(tex),x,z,size,0xffffff,groundAlpha334(alpha),life):
+  decal(tex,x,z,size,col,alpha,life);
+}
 const DMP10=[];function decalFree10(m){if(m&&m.material&&DMP10.length<160){m.material.map=null;DMP10.push(m.material);}}
-function decal(tex,x,z,size,col,op,life,blend,zone){const ZZ=zone||Z;if(!ZZ)return;const dm=DMP10.pop()||new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});dm.map=tex;dm.color.set(col||0xffffff);dm.opacity=op||1;const bl=blend?THREE.AdditiveBlending:THREE.NormalBlending;if(dm.blending!==bl){dm.blending=bl;dm.needsUpdate=true;}const m=new THREE.Mesh(decalGeo,dm);
+function decal(tex,x,z,size,col,op,life,blend,zone){const ZZ=zone||Z;if(!ZZ)return;
+ // Static and expired scorch marks are cosmetic; preserve the active oil patch marker.
+ if(ZZ.kind==='dungeon'&&tex===TEX.scorch&&!(col===0x2a2018&&life>900)){
+  tex=groundWhite334(tex);col=0xffffff;op=groundAlpha334(op||1);blend=false;
+ }
+ const dm=DMP10.pop()||new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});dm.map=tex;dm.color.set(col||0xffffff);dm.opacity=op||1;const bl=blend?THREE.AdditiveBlending:THREE.NormalBlending;if(dm.blending!==bl){dm.blending=bl;dm.needsUpdate=true;}const m=new THREE.Mesh(decalGeo,dm);
  m.rotation.x=-Math.PI/2;m.rotation.z=R(0,6.28);m.position.set(x,.012+(ZZ.decals.length%40)*.0003,z);m.scale.setScalar(size);ZZ.group.add(m);const d={m,life:life||25,max:life||25,op:op||1};ZZ.decals.push(d);
  if(ZZ.decals.length>90){const i=ZZ.decals.findIndex(o=>o.life<900);if(i>=0){const o=ZZ.decals.splice(i,1)[0];ZZ.group.remove(o.m);decalFree10(o.m);}}return d;}
 function updateDecals(dt){if(!Z)return;for(let i=Z.decals.length-1;i>=0;i--){const d=Z.decals[i];if(d.life>900)continue;d.life-=dt;if(d.life<4)d.m.material.opacity=d.op*Math.max(0,d.life/4);if(d.life<=0){Z.group.remove(d.m);decalFree10(d.m);Z.decals.splice(i,1);}}}
@@ -19436,7 +19465,7 @@ function decalTex(k){if(BTX[k])return BTX[k];const S=128,c=document.createElemen
   case'bonedust':blob('rgba(220,210,180,A)',10,6,18,'.45');for(let i=0;i<10;i++){x.fillStyle='rgba(235,225,200,.9)';x.save();x.translate(rr(10,118),rr(10,118));x.rotate(rr(0,3));x.fillRect(-7,-1.5,14,3);x.beginPath();x.arc(-7,0,2.4,0,7);x.arc(7,0,2.4,0,7);x.fill();x.restore();}break;
   case'blood':blob('rgba(90,6,6,A)',6,6,20,'.8');blob('rgba(60,0,0,A)',10,2,6,'.7');break;
   case'lava':x.shadowColor='#ff6a10';x.shadowBlur=10;line('rgba(255,120,30,1)',4,4,7);line('rgba(255,210,90,1)',4,1.4,6);break;
-  case'ash':blob('rgba(40,38,36,A)',12,8,24,'.6');blob('rgba(120,116,110,A)',8,3,8,'.45');break;
+  case'ash':blob('rgba(255,255,255,A)',12,8,24,'.6');blob('rgba(255,255,255,A)',8,3,8,'.45');break;
   case'frost':blob('rgba(210,235,255,A)',10,10,26,'.55');line('rgba(240,250,255,.8)',10,1.2,4);break;
   case'sand':blob('rgba(200,160,100,A)',16,10,30,'.45');for(let i=0;i<5;i++){x.strokeStyle='rgba(150,110,60,.35)';x.lineWidth=2;x.beginPath();x.moveTo(0,20+i*22);for(let s=0;s<=8;s++)x.lineTo(s*16,20+i*22+Math.sin(s*1.3+i)*4);x.stroke();}break;
   case'puddle':blob('rgba(20,40,50,A)',3,22,40,'.85');blob('rgba(140,190,210,A)',4,4,12,'.25');break;}
@@ -19493,7 +19522,7 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
  const st0=z.start||{x:-99,z:-99};const okSpot=(x,y)=>dist(x,y,st0.x,st0.z)>4;
  /* 3) zemin çıkartmaları */
  B.dec.forEach((dk,di)=>{const L=floor.filter(([x,y])=>hash2(x,y,id+di*31)<(dk==='lava'||dk==='puddle'?.05:.085)&&vnoise(x*.15,y*.15,id+di)>.45);if(!L.length)return;
-  const mat=new THREE.MeshBasicMaterial({map:decalTex(dk),transparent:true,depthWrite:false,blending:dk==='lava'||dk==='sparkle'?THREE.AdditiveBlending:THREE.NormalBlending,opacity:dk==='lava'?.9:dk==='ash'||dk==='bonedust'?.85*SURFACE_HAZE276:.85,polygonOffset:true,polygonOffsetFactor:-2});
+  const mat=new THREE.MeshBasicMaterial({map:decalTex(dk),transparent:true,depthWrite:false,blending:dk==='lava'||dk==='sparkle'?THREE.AdditiveBlending:THREE.NormalBlending,opacity:dk==='lava'?.9:dk==='ash'?GROUND_MARK_MAX334:dk==='bonedust'?.85*SURFACE_HAZE276:.85,polygonOffset:true,polygonOffsetFactor:-2});
   const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),mat,L.length);im.frustumCulled=false;if(dk==='moss')im.userData.stageHaze285='moss';L.forEach(([x,y],k)=>{E.set(-Math.PI/2,0,R(0,6));q.setFromEuler(E);p.set(x+.5+R(-.2,.2),.012+di*.002,y+.5+R(-.2,.2));const sc=R(1.1,2.2);s.set(sc,sc,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);});
  /* 4) objeler: duvar diplerine, köşelere kümelenmiş */
  const props=B.props.slice(0,lite?3:5);props.forEach((pk,pi)=>{const P5=prop5(pk);const want=Math.round((pk==='sarco'||pk==='statue'||pk==='obelisk'?6:pk==='web'||pk==='banner'?10:16)*(W*H/4900)*(lite?.6:1));
@@ -19531,8 +19560,8 @@ function ashMat75(base){
     if(ashFade>0.0){
       vec2 s=gl_PointCoord-0.5;
       s*=vAshSettle>0.0?vec2(1.0,2.5):vec2(2.5,1.0);
-      diffuseColor.rgb=vec3(0.87,0.87,0.83);
-      diffuseColor.a*=0.22*ashFade*(1.0-smoothstep(0.17,0.50,length(s)));
+      diffuseColor.rgb=vec3(1.0);
+      diffuseColor.a*=0.20*ashFade*(1.0-smoothstep(0.17,0.50,length(s)));
     }`);
  };
  return m;
@@ -20900,7 +20929,7 @@ function vfxCols10(cols,k){if(k>=.99||!cols||!cols.length)return cols;const w=.4
  for(let i=0;i<cols.length;i++){const c=cols[i];if(!c||c.length<3){out[i]=c;continue;}const l=c[0]*.3+c[1]*.55+c[2]*.15;out[i]=[lerp(c[0],l*1.05,w),lerp(c[1],l*.88,w),lerp(c[2],l*.7,w)];}return out;}
 {const _sp=sparks;sparks=function(x,y,z,cols,n,spd,life,size,grav){const k=vfxLv10();if(k>=.99)return _sp.apply(this,arguments);
   return _sp.call(this,x,y,z,vfxCols10(cols,k),Math.max(1,Math.round((n||1)*k)),(spd||1)*(.55+.45*k),life,size!=null?size*(.8+.2*k):size,grav);};}
-{const _sm=smoke;smoke=function(x,y,z,n,col,size,life){const k=vfxLv10();if(k>=.99)return _sm.apply(this,arguments);return _sm.call(this,x,y,z,Math.max(1,Math.round((n||1)*(.6+.4*k))),col,size,life);};}
+{const _sm=smoke;smoke=function(x,y,z,n,col,size,life,opacity){const k=vfxLv10();if(k>=.99)return _sm.apply(this,arguments);return _sm.call(this,x,y,z,Math.max(1,Math.round((n||1)*(.6+.4*k))),col,size,life,y<=.22&&opacity===SURFACE_HAZE276?opacity:undefined);};}
 /* büyük beyaz patlama flaşları erken oyunda küçük ve kısa */
 {const _fl=flashFx;flashFx=function(x,y,z,col,r,life){const k=vfxLv10();if(k>=.99)return _fl.apply(this,arguments);return _fl.call(this,x,y,z,col,(r||1)*(.6+.4*k),life);};}
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Efekt yoğunluğu <button class="btn sm${SET.vfx10==='full'?'':' pri'}" data-vfx10="1">${SET.vfx10==='full'?'Tam':'Seviyeye göre'}</button></div><small style="opacity:.7">Seviyeye göre: erken oyunda sade efekt, güç arttıkça görkem.</small></div>`;};}
@@ -22591,7 +22620,15 @@ function spr13(k,x,y,z,sc,life,o){if(!FX13.on||FX13.live>=FX13.max||typeof scene
 setInterval(()=>{try{if(typeof fxl!=='undefined')FX13.live=fxl.filter(f=>f.mesh&&f.mesh.isSprite).length;}catch(e){}},1000);
 /* ---- yere kalıcı leke (kan, kırağı) ---- */
 const DGEO13=new THREE.PlaneGeometry(1,1);DGEO13.rotateX(-Math.PI/2);
-function decal13(k,x,z,sc,life,o){if(!FX13.on||!Z)return;o=o||{};const op=(o.op||.85)*(k==='blood'||k==='frost'?SURFACE_HAZE276:1);const m=new THREE.MeshBasicMaterial({map:fxt13(k,o.i),transparent:true,depthWrite:false,opacity:op,polygonOffset:true,polygonOffsetFactor:-2,color:o.col!=null?o.col:0xffffff,blending:ADD13[k]&&k!=='frost'?THREE.AdditiveBlending:THREE.NormalBlending});
+function decal13(k,x,z,sc,life,o){if(!FX13.on||!Z)return;o=o||{};
+ const white=Z.kind==='dungeon'&&(k==='rune'||k==='frost'),raw=(o.op||.85)*(k==='blood'||k==='frost'?SURFACE_HAZE276:1);
+ const op=white?groundAlpha334(raw):raw;
+ const m=new THREE.MeshBasicMaterial({map:fxt13(k,o.i),transparent:true,depthWrite:false,opacity:op,polygonOffset:true,polygonOffsetFactor:-2,color:white?0xffffff:(o.col??0xffffff),blending:!white&&ADD13[k]&&k!=='frost'?THREE.AdditiveBlending:THREE.NormalBlending});
+ // Keep the texture alpha but ignore its dark RGB. No change to airborne sprites.
+ if(white){
+  m.customProgramCacheKey=()=>'ground-mark-white334';
+  m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb=vec3(1.0);');};
+ }
  const d=new THREE.Mesh(DGEO13,m);const gy=typeof gY10==='function'?gY10(x,z):0;d.position.set(x,gy+.025+FX13.dec.length*.0004,z);d.rotation.y=R(0,6.28);d.scale.set(sc,1,sc*R(.8,1.2));d.renderOrder=2;d.userData.z13=Z;Z.group.add(d);
  FX13.dec.push({d,t:life||22,op,spin:o.spin||0});while(FX13.dec.length>48){const q=FX13.dec.shift();if(q.d.parent)q.d.parent.remove(q.d);q.d.material.dispose();}}
 XTICK.push(dt=>{for(let i=FX13.dec.length-1;i>=0;i--){const q=FX13.dec[i];q.t-=dt;if(q.spin)q.d.rotation.y+=q.spin*dt;if(q.t<3)q.d.material.opacity=q.op*Math.max(0,q.t/3);if(q.t<=0||q.d.userData.z13!==Z){if(q.d.parent)q.d.parent.remove(q.d);q.d.material.dispose();FX13.dec.splice(i,1);}}});

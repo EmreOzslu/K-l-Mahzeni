@@ -46,7 +46,7 @@ function decalTex(k){if(BTX[k])return BTX[k];const S=128,c=document.createElemen
   case'bonedust':blob('rgba(220,210,180,A)',10,6,18,'.45');for(let i=0;i<10;i++){x.fillStyle='rgba(235,225,200,.9)';x.save();x.translate(rr(10,118),rr(10,118));x.rotate(rr(0,3));x.fillRect(-7,-1.5,14,3);x.beginPath();x.arc(-7,0,2.4,0,7);x.arc(7,0,2.4,0,7);x.fill();x.restore();}break;
   case'blood':blob('rgba(90,6,6,A)',6,6,20,'.8');blob('rgba(60,0,0,A)',10,2,6,'.7');break;
   case'lava':x.shadowColor='#ff6a10';x.shadowBlur=10;line('rgba(255,120,30,1)',4,4,7);line('rgba(255,210,90,1)',4,1.4,6);break;
-  case'ash':blob('rgba(40,38,36,A)',12,8,24,'.6');blob('rgba(120,116,110,A)',8,3,8,'.45');break;
+  case'ash':blob('rgba(255,255,255,A)',12,8,24,'.6');blob('rgba(255,255,255,A)',8,3,8,'.45');break;
   case'frost':blob('rgba(210,235,255,A)',10,10,26,'.55');line('rgba(240,250,255,.8)',10,1.2,4);break;
   case'sand':blob('rgba(200,160,100,A)',16,10,30,'.45');for(let i=0;i<5;i++){x.strokeStyle='rgba(150,110,60,.35)';x.lineWidth=2;x.beginPath();x.moveTo(0,20+i*22);for(let s=0;s<=8;s++)x.lineTo(s*16,20+i*22+Math.sin(s*1.3+i)*4);x.stroke();}break;
   case'puddle':blob('rgba(20,40,50,A)',3,22,40,'.85');blob('rgba(140,190,210,A)',4,4,12,'.25');break;}
@@ -103,7 +103,7 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
  const st0=z.start||{x:-99,z:-99};const okSpot=(x,y)=>dist(x,y,st0.x,st0.z)>4;
  /* 3) zemin çıkartmaları */
  B.dec.forEach((dk,di)=>{const L=floor.filter(([x,y])=>hash2(x,y,id+di*31)<(dk==='lava'||dk==='puddle'?.05:.085)&&vnoise(x*.15,y*.15,id+di)>.45);if(!L.length)return;
-  const mat=new THREE.MeshBasicMaterial({map:decalTex(dk),transparent:true,depthWrite:false,blending:dk==='lava'||dk==='sparkle'?THREE.AdditiveBlending:THREE.NormalBlending,opacity:dk==='lava'?.9:dk==='ash'||dk==='bonedust'?.85*SURFACE_HAZE276:.85,polygonOffset:true,polygonOffsetFactor:-2});
+  const mat=new THREE.MeshBasicMaterial({map:decalTex(dk),transparent:true,depthWrite:false,blending:dk==='lava'||dk==='sparkle'?THREE.AdditiveBlending:THREE.NormalBlending,opacity:dk==='lava'?.9:dk==='ash'?GROUND_MARK_MAX334:dk==='bonedust'?.85*SURFACE_HAZE276:.85,polygonOffset:true,polygonOffsetFactor:-2});
   const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),mat,L.length);im.frustumCulled=false;if(dk==='moss')im.userData.stageHaze285='moss';L.forEach(([x,y],k)=>{E.set(-Math.PI/2,0,R(0,6));q.setFromEuler(E);p.set(x+.5+R(-.2,.2),.012+di*.002,y+.5+R(-.2,.2));const sc=R(1.1,2.2);s.set(sc,sc,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);});
  /* 4) objeler: duvar diplerine, köşelere kümelenmiş */
  const props=B.props.slice(0,lite?3:5);props.forEach((pk,pi)=>{const P5=prop5(pk);const want=Math.round((pk==='sarco'||pk==='statue'||pk==='obelisk'?6:pk==='web'||pk==='banner'?10:16)*(W*H/4900)*(lite?.6:1));
@@ -141,8 +141,8 @@ function ashMat75(base){
     if(ashFade>0.0){
       vec2 s=gl_PointCoord-0.5;
       s*=vAshSettle>0.0?vec2(1.0,2.5):vec2(2.5,1.0);
-      diffuseColor.rgb=vec3(0.87,0.87,0.83);
-      diffuseColor.a*=0.22*ashFade*(1.0-smoothstep(0.17,0.50,length(s)));
+      diffuseColor.rgb=vec3(1.0);
+      diffuseColor.a*=0.20*ashFade*(1.0-smoothstep(0.17,0.50,length(s)));
     }`);
  };
  return m;

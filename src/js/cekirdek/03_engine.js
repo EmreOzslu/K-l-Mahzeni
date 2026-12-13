@@ -108,7 +108,10 @@ function sparks(x,y,z,cols,n,spd,life,size,grav){
  const count=qn(n),limit=Math.max(0,Math.min(count,Math.ceil(PA.n*.075-(PA.sparkCount||0))));
  PA.sparkCount=(PA.sparkCount||0)+limit;
  for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
-function smoke(x,y,z,n,col,size,life,opacity=1){for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
+const GROUND_DUST_WHITE334=[1,1,1];
+function smoke(x,y,z,n,col,size,life,opacity=1){
+ if(Z?.kind==='dungeon'&&y<=.22&&opacity===SURFACE_HAZE276){col=GROUND_DUST_WHITE334;opacity=groundAlpha334(opacity);}
+ for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}
 function fireBurst(x,y,z,r){const v=Math.min(2.55,r);
  SPELL282.flare(x,y,z,v);sparks(x,y,z,C_FIRE,9*v,3.8*v,.42,.085,4.8);
@@ -123,7 +126,13 @@ function fadeMat(col,op,blend,tex){return new THREE.MeshBasicMaterial({color:col
 function addFx(mesh,life,upd){scene.add(mesh);fxl.push({mesh,life,max:life,upd});return mesh;}
 function updateFx(dt){for(let i=fxl.length-1;i>=0;i--){const f=fxl[i];f.life-=dt;const k=clamp(1-f.life/f.max,0,1);if(f.upd)f.upd(f.mesh,k,dt);
  if(f.life<=0){scene.remove(f.mesh);f.mesh.traverse(o=>{if(o.material&&o.material.dispose)o.material.dispose();if(o.geometry&&o.userData.own)o.geometry.dispose();});fxl.splice(i,1);}}}
-function ringFx(x,z,col,r0,r1,life,y,op){const m=new THREE.Mesh(FXG.ring,fadeMat(col,op||.9));m.rotation.x=-Math.PI/2;m.position.set(x,y||.06,z);return addFx(m,life,(o,k)=>{o.scale.setScalar(lerp(r0,r1,easeOut(k)));o.material.opacity=(op||.9)*(1-k);});}
+/* Ground overlays only; tele()/tele7() warning geometry does not use these styles. */
+const GROUND_MARK_MAX334=.20;
+function groundAlpha334(op){return Math.min(GROUND_MARK_MAX334,Math.max(0,op));}
+function ringFx(x,z,col,r0,r1,life,y,op){
+ const floor=Z?.kind==='dungeon'&&(y??.06)<=.18,alpha=floor?groundAlpha334(op||.9):(op||.9);
+ const m=new THREE.Mesh(FXG.ring,fadeMat(floor?0xffffff:col,alpha,!floor));
+ m.rotation.x=-Math.PI/2;m.position.set(x,y||.06,z);return addFx(m,life,(o,k)=>{o.scale.setScalar(lerp(r0,r1,easeOut(k)));o.material.opacity=alpha*(1-k);});}
 function flashFx(x,y,z,col,r,life){const m=new THREE.Mesh(FXG.sph,fadeMat(col,.8));m.position.set(x,y,z);return addFx(m,life||.25,(o,k)=>{o.scale.setScalar(r*(.3+k));o.material.opacity=.8*(1-k);});}
 function boltFx(pts,col,w,fork=false){const g=new THREE.BufferGeometry();const arr=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];const n=6;let px=a[0],py=a[1],pz=a[2];for(let j=1;j<=n;j++){const t=j/n,jit=j===n?0:.35;const x=lerp(a[0],b[0],t)+R(-jit,jit),y=lerp(a[1],b[1],t)+R(-jit,jit)*.5,z=lerp(a[2],b[2],t)+R(-jit,jit);arr.push(px,py,pz,x,y,z);px=x;py=y;pz=z;}}
  if(fork){for(let i=0;i<pts.length-1;i++){
@@ -141,9 +150,29 @@ function boltFx(pts,col,w,fork=false){const g=new THREE.BufferGeometry();const a
 const decalGeo=new THREE.PlaneGeometry(1,1);
 /* Yalnız darbelerin zeminde bıraktığı görsel katman. */
 const GROUND_IMPACT_OPACITY=.63, SURFACE_HAZE276=.40;
-function impactDecal(tex,x,z,size,col,op,life){return decal(tex,x,z,size,col,op*GROUND_IMPACT_OPACITY*SURFACE_HAZE276,life);}
+const GROUND_MARK_TEX334=new WeakMap();
+function groundWhite334(tex){
+ const img=tex?.image;
+ if(!img?.width||!img?.height)return tex;
+ let result=GROUND_MARK_TEX334.get(tex);if(result)return result;
+ const c=cnv(img.width,img.height),x=c.getContext('2d');
+ if(!x)return tex;
+ x.drawImage(img,0,0);x.globalCompositeOperation='source-in';
+ x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);
+ result=ctex(c);GROUND_MARK_TEX334.set(tex,result);return result;
+}
+function impactDecal(tex,x,z,size,col,op,life){
+ const alpha=op*GROUND_IMPACT_OPACITY*SURFACE_HAZE276;
+ return Z?.kind==='dungeon'?decal(groundWhite334(tex),x,z,size,0xffffff,groundAlpha334(alpha),life):
+  decal(tex,x,z,size,col,alpha,life);
+}
 const DMP10=[];function decalFree10(m){if(m&&m.material&&DMP10.length<160){m.material.map=null;DMP10.push(m.material);}}
-function decal(tex,x,z,size,col,op,life,blend,zone){const ZZ=zone||Z;if(!ZZ)return;const dm=DMP10.pop()||new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});dm.map=tex;dm.color.set(col||0xffffff);dm.opacity=op||1;const bl=blend?THREE.AdditiveBlending:THREE.NormalBlending;if(dm.blending!==bl){dm.blending=bl;dm.needsUpdate=true;}const m=new THREE.Mesh(decalGeo,dm);
+function decal(tex,x,z,size,col,op,life,blend,zone){const ZZ=zone||Z;if(!ZZ)return;
+ // Static and expired scorch marks are cosmetic; preserve the active oil patch marker.
+ if(ZZ.kind==='dungeon'&&tex===TEX.scorch&&!(col===0x2a2018&&life>900)){
+  tex=groundWhite334(tex);col=0xffffff;op=groundAlpha334(op||1);blend=false;
+ }
+ const dm=DMP10.pop()||new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});dm.map=tex;dm.color.set(col||0xffffff);dm.opacity=op||1;const bl=blend?THREE.AdditiveBlending:THREE.NormalBlending;if(dm.blending!==bl){dm.blending=bl;dm.needsUpdate=true;}const m=new THREE.Mesh(decalGeo,dm);
  m.rotation.x=-Math.PI/2;m.rotation.z=R(0,6.28);m.position.set(x,.012+(ZZ.decals.length%40)*.0003,z);m.scale.setScalar(size);ZZ.group.add(m);const d={m,life:life||25,max:life||25,op:op||1};ZZ.decals.push(d);
  if(ZZ.decals.length>90){const i=ZZ.decals.findIndex(o=>o.life<900);if(i>=0){const o=ZZ.decals.splice(i,1)[0];ZZ.group.remove(o.m);decalFree10(o.m);}}return d;}
 function updateDecals(dt){if(!Z)return;for(let i=Z.decals.length-1;i>=0;i--){const d=Z.decals[i];if(d.life>900)continue;d.life-=dt;if(d.life<4)d.m.material.opacity=d.op*Math.max(0,d.life/4);if(d.life<=0){Z.group.remove(d.m);decalFree10(d.m);Z.decals.splice(i,1);}}}
