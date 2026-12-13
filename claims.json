@@ -64,7 +64,10 @@
         "editor/dovus-prova355.js",
         "editor/README.md",
         "docs/dovus-prova-kalite.md",
-        "tools/tests/editor_combat355.py"
+        "tools/tests/editor_combat355.py",
+        "editor/mocap.html",
+        "editor/npc-prova.html",
+        "editor/npc-prova/"
       ]
     }
   }
