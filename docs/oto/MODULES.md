@@ -18,7 +18,7 @@
 | `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
 | `04c_glb.js` | GLB karakter modeli yuvası (GLB64 şu an boş: prosedürel rig kullanılıyor) | 0 |
 | `04d_models.js` | KayKit (CC0, Kay Lousberg) animated character models | 6 |
-| `05_items.js` | EŞYA: özellik atma, isimlendirme, ekipman/benzersiz/tılsım/destek üretimi, ipucu HTML, para birimi uygulama | 17 |
+| `05_items.js` | EŞYA: özellik atma, isimlendirme, ekipman/benzersiz/tılsım/destek üretimi, ipucu HTML, para birimi uygulama | 18 |
 
 ## 06–12 · Dünya, savaş, olaylar, arayüz, ana döngü, girdi, online
 
@@ -542,3 +542,4 @@
 | `x/421_sovalye_gemi_bakis.js` | 421 · Ship opening, cut 6 / Knight only. ACCAD Open Motion Project | 3 |
 | `x/422_sovalye_kalkan.js` | 422 · Kalkan Hücumu — örtülü çıkış (Atölye 358, özgün elle yazılmış prova). | 6 |
 | `x/423_kayit_donemi.js` | 423 · Pause legacy save sync in the new local-only epoch. Existing | 0 |
+| `x/424_esya_kademesi.js` | İşçilik, mevcut eşya modeli üzerinde ayrı katmandır. Kalıp, iskelet, | 6 |
