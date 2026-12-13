@@ -12,7 +12,7 @@ const ctx={console,Math,Float32Array,Float64Array,Uint8Array,Int16Array,Array,Ob
 ctx.window=ctx;ctx.self=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
 const run=(f,src)=>vm.runInContext(src||fs.readFileSync(path.join(R,f),'utf8'),ctx,{filename:f});
 run('vendor/three-r147/build/three.min.js');
-run('stub',`var SET={sound:true},LOW=false,MODE='play',P=null,Z=null,PANEL=null,SEL=null,PTAB=null,XTICK=[],INP={mv:{x:0,z:0}},RULE={t:0,still:0};
+run('stub',`var SET={sound:true},LOW=false,T=1,MODE='play',P=null,Z=null,PANEL=null,SEL=null,PTAB=null,XTICK=[],INP={mv:{x:0,z:0}},RULE={t:0,still:0};
 var ON={add(){}};var MSG=[];function msg(t){MSG.push(t);}function T16(a){return a;}function sfx(){}function esc(s){return String(s);}
 var AU={ctx:null,m:null};var MEL=0;function mel6(){MEL++;return {output:{connect(){}},play(){},pause(){}};}var DSYNC=0;function dmusWant(){return true;}function dmusSync(){DSYNC++;}
 var AMB75={pts:{visible:true}};
@@ -44,7 +44,7 @@ function rig(THREE,file){
 const THREE=ctx.THREE,D=()=>ctx.DIN457,dt=1/60;
 let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('✘ '+m);}else console.log('✓ '+m);};
 const tick=n=>{for(let i=0;i<n;i++){for(const f of ctx.XTICK)f(dt);ctx.applyStance180(ctx.P.rig,ctx.P.rig.kg,ctx.P);}};
-function zone(){const g=new THREE.Group();return {group:g,inter:[],enemies:[],safe268:{r:{x:0,y:0,w:10,h:10},x:5,y:5,n:0}};}
+function zone(){const g=new THREE.Group();return {kind:'dungeon',group:g,inter:[],labels:[],rooms:[],enemies:[],safe268:{r:{x:0,y:0,w:10,h:10},x:5,y:5,n:0}};}
 const v=new THREE.Vector3();
 
 for(const cls of['sovalye','cadi','okcu']){
@@ -58,7 +58,7 @@ for(const cls of['sovalye','cadi','okcu']){
  ctx.SET.dinlen457=true;D().stop();ctx.MSG.length=0;
  tick(1);
  const st=ctx.Z.inter.find(i=>i.kind==='rest457');
- ok(st&&/Rünlü/.test(st.label)&&Math.hypot(st.x-5,st.z-5)>1.5,'taş ateşin yanında, etiketi rünlü');
+ ok(st&&/Dinlenme Taşı/.test(st.label)&&Math.hypot(st.x-5,st.z-5)>1.5,'taş ateşin yanında, etiketi görünür');
  ok(ctx.Z.group.children.length===1,'taş sahneye eklendi (tek grup)');
  // oda dışında oturulmaz
  ctx.P.x=20;ctx.P.z=20;st.act();ok(D().st===0,'oda dışında oturulmaz');ctx.P.x=3;ctx.P.z=3;

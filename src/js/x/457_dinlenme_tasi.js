@@ -59,14 +59,28 @@ const DIN457={
    this.dv.set(0,yd-yc,0).applyQuaternion(this.qp.invert()).divideScalar(sc);
    K.s.position.add(this.dv);K.s.updateMatrixWorld(true);}
  },
- room(){const s=Z&&Z.safe268;return s&&typeof inRoom268==='function'&&inRoom268(s.r,P.x,P.z,.3)?s:null;},
+ camps(z){
+  if(!z||z.kind!=='dungeon')return [];
+  const main=z.safe268,out=main?[main]:[];
+  for(const r of z.rooms||[]){
+   const f=r.w1fire;
+   if(r===main?.r||r.w1k!=='nefes'||!f)continue;
+   out.push(f.rest457||(f.rest457={r,x:f.x,y:f.z,corner:true}));
+  }
+  return out;
+ },
+ room(){
+  if(!P||typeof inRoom268!=='function')return null;
+  return this.camps(Z).find(s=>inRoom268(s.r,P.x,P.z,s.corner?0:.3)&&
+   (!s.corner||Math.hypot(P.x-s.x,P.z-s.y)<3.2))||null;
+ },
  near(){if(!Z)return 0;for(const e of Z.enemies)if(!e.dead&&!e.ally&&!e.hidden&&Math.abs(e.x-P.x)<7&&Math.abs(e.z-P.z)<7)return 1;return 0;},
  toggle(){if(this.st===1||this.st===2)this.rise(false);else this.sit();},
  sit(){
   if(!this.on()||!P||P.dead||MODE!=='play'||this.st===1||this.st===2)return;
-  if(!this.room())return;
+  const s=this.room();if(!s)return;
   if(this.near()){msg(T16('Yakında düşman var: önce odayı temizle','An enemy is near: clear the room first'));return;}
-  const s=Z.safe268;
+  this.station=s;
   if(this.st===0){this.ph=0;this.lc=0;this.uB=0;}
   this.st=1;this.quick=0;this.ax=P.x;this.az=P.z;
   P.face=this.face=Math.atan2(s.x-P.x,s.y-P.z);P.act=null;P.busy=0;
@@ -81,7 +95,7 @@ const DIN457={
   this.panel(false);document.body.classList.remove('rest457');
   this.music(false);
  },
- stop(){this.st=0;this.ph=0;this.w=0;this.panel(false);document.body.classList.remove('rest457');this.music(false);this.ash(false);},
+ stop(){this.st=0;this.station=null;this.ph=0;this.w=0;this.panel(false);document.body.classList.remove('rest457');this.music(false);this.ash(false);},
  ash(h){try{if(typeof AMB75==='undefined'||!AMB75.pts)return;
   if(h&&!this.ashHid&&AMB75.pts.visible){AMB75.pts.visible=false;this.ashHid=1;}
   else if(!h&&this.ashHid){AMB75.pts.visible=true;this.ashHid=0;}}catch(e){}},
@@ -102,12 +116,24 @@ const DIN457={
  },
  // taş: ateşin yanında, ateşe dönük; ışık yok
  stone(z,s){
-  s.tas457=1;
   let x=null,y=null;
-  for(let k=0;k<12&&x==null;k++){const a=k*.5236+.6,d=1.9;const px=s.x+Math.cos(a)*d,py=s.y+Math.sin(a)*d;
-   if(cellAt(z,Math.floor(px),Math.floor(py))===0&&cellAt(z,Math.floor(px+.35),Math.floor(py))===0&&cellAt(z,Math.floor(px-.35),Math.floor(py))===0&&cellAt(z,Math.floor(px),Math.floor(py+.35))===0&&cellAt(z,Math.floor(px),Math.floor(py-.35))===0){x=px;y=py;}}
-  if(x==null)return;
-  const M=propMats(),g=new THREE.Group();g.position.set(x,0,y);g.rotation.y=Math.atan2(s.x-x,s.y-y);
+  const r=s.r,tile=(x,y)=>cellAt(z,Math.floor(x),Math.floor(y))===0;
+  function ok(px,py,clearance){
+   return px>=r.x+.34&&py>=r.y+.34&&px<=r.x+r.w-.34&&py<=r.y+r.h-.34&&
+    tile(px,py)&&tile(px+clearance,py)&&tile(px-clearance,py)&&tile(px,py+clearance)&&tile(px,py-clearance)&&
+    !z.inter.some(i=>!i.used&&!i.hidden&&Math.hypot(i.x-px,i.z-py)<.62);
+  }
+  for(const radius of [1.89,1.52,2.26,1.12])for(let k=0;k<16&&x==null;k++){
+   const a=k*Math.PI/8+.6,px=s.x+Math.cos(a)*radius,py=s.y+Math.sin(a)*radius;
+   if(ok(px,py,.27)){x=px;y=py;}
+  }
+  if(x==null)for(let k=0;k<16&&x==null;k++){
+   const a=k*Math.PI/8+.6,px=s.x+Math.cos(a)*.86,py=s.y+Math.sin(a)*.86;
+   if(ok(px,py,.10)){x=px;y=py;}
+  }
+  // Never record an installed marker when placement didn't succeed.
+  if(x==null)return false;
+  const M=propMats(),g=new THREE.Group();g.name='dinlenme-tasi457';g.position.set(x,0,y);g.rotation.y=Math.atan2(s.x-x,s.y-y);
   if(!DIN457.rm)DIN457.rm=new THREE.MeshBasicMaterial({color:0x40e0d0});
   const st=mesh(RG.box,M.stoneD,g,0,.82,0,.52,1.64,.3);st.rotation.z=.05;st.rotation.x=-.04;
   mesh(RG.box,M.stoneD,g,0,1.68,0,.4,.14,.26).rotation.z=-.12;
@@ -116,25 +142,31 @@ const DIN457={
   const R=[[0,1.32,.04,.03],[-.09,1.08,.03,.07],[.08,.86,.035,.035],[0,.62,.025,.08],[-.06,.42,.04,.03]];
   for(const side of[1,-1])for(const[rx,ry,w,h]of R){const o=mesh(RG.box,DIN457.rm,g,rx*side,ry,.152*side,w*1.6,h*1.6,.012);o.rotation.z=(rx*7)%0.6;}
   z.group.add(g);
-  z.inter.push({kind:'rest457',x,z:y,r:2.3,label:T16('Rünlü Dikili Taş · dinlen','Runestone · rest'),g,act:()=>DIN457.toggle()});
-  s.tas={x,y};
+  z.inter.push({kind:'rest457',x,z:y,r:2.65,label:T16('Dinlenme Taşı · dinlen','Rest Stone · rest'),g,act:()=>DIN457.toggle()});
+  if(z.labels)z.labels.push({x,y:1.95,z:y,t:T16('Dinlenme Taşı','Rest Stone')});
+  s.tas={x,y};s.tas457=1;return true;
  },
  tick(dt){
   if(!this.on()){if(this.st)this.stop();return;}
   if(!P||MODE!=='play'){if(this.st)this.stop();return;}
-  const z=Z,s=z&&z.safe268;
-  if(s&&!s.tas457&&z.group&&z.inter)try{this.stone(z,s);}catch(e){s.tas457=1;}
-  // hasarsız oda
-  const inR=!!this.room();
-  if(inR&&!P.dead){
+  const z=Z;
+  if(z?.group&&z.inter)for(const camp of this.camps(z))if(!camp.tas457&&T>=(camp.retry457||0)){
+   try{if(!this.stone(z,camp))camp.retry457=T+1.5;}
+   catch(e){camp.retry457=T+2;console.warn('din457-stone',e);}
+  }
+  const s=this.room(),inR=!!s;
+  // Diyar odasının mevcut koruması aynen sürer. Küçük köşede yalnız güvenle dinlenirken koru.
+  const covered=inR&&(!s.corner||this.station===s&&(this.st===1||this.st===2)&&!this.near());
+  if(covered&&!P.dead){
+   if(this.hpCamp!==s||this.hpOwner!==P){this.hp=null;this.hpCamp=s;this.hpOwner=P;}
    P.ifr=Math.max(P.ifr||0,.25);
    if(P.ail){P.ail.ign=0;P.ail.ignD=0;}
    if(typeof RULE!=='undefined'){RULE.t=Math.max(RULE.t,1.5);RULE.still=0;}
    if(this.hp!=null&&P.hp<this.hp)P.hp=this.hp;this.hp=P.hp;
-  }else this.hp=null;
+  }else {this.hp=null;this.hpCamp=null;this.hpOwner=null;}
   // dinlenme makinesi
   if(this.st){
-   if(P.dead||!inR){this.stop();return;}
+   if(P.dead||!inR||this.station!==s){this.stop();return;}
    if(this.st===1||this.st===2){
     P.x=this.ax;P.z=this.az;P.face=this.face;
     const mv=Math.hypot(INP.mv?.x||0,INP.mv?.z||0)>.25;
@@ -172,20 +204,20 @@ body.rest457 #hud{opacity:0;pointer-events:none;transition:opacity .6s}
  box-shadow:0 0 0 1px rgba(64,224,208,.08),0 18px 50px rgba(0,0,0,.6);color:#e8e0d0;font-size:13px;opacity:0;transform:translateX(18px);
  transition:opacity .5s,transform .5s;pointer-events:none}
 #rest457.on{opacity:1;transform:none;pointer-events:auto}
-body.mob #rest457{left:3vw;right:3vw;width:auto;top:auto;bottom:11vh;height:52vh;transform:translateY(18px)}
+body.mob #rest457{left:3vw;right:3vw;width:auto;top:12vh;bottom:12vh;transform:translateY(12px)}
 body.mob #rest457.on{transform:none}
-#rest457 .hd{display:flex;align-items:center;gap:10px;padding:12px 14px 8px;border-bottom:1px solid rgba(184,155,106,.18)}
+#rest457 .hd{flex:none;display:flex;align-items:center;gap:10px;padding:12px 14px 8px;border-bottom:1px solid rgba(184,155,106,.18)}
 #rest457 .hd .gl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#40e0d0;border:1px solid rgba(64,224,208,.45);
  box-shadow:0 0 12px rgba(64,224,208,.25) inset;font-size:16px}
 #rest457 .hd b{font-family:Cinzel,serif;letter-spacing:.06em;color:var(--ember,#B89B6A);font-size:15px}
 #rest457 .hd small{display:block;color:var(--dim,#A7A096);font-size:11px}
-#rest457 .tb{display:flex;gap:4px;padding:8px 10px;flex-wrap:wrap}
-#rest457 .tb button{flex:1 1 auto;min-width:54px;background:rgba(255,255,255,.03);border:1px solid rgba(184,155,106,.22);border-radius:7px;color:#cfc6b4;
+#rest457 .restTabs457{flex:none;display:flex;gap:4px;padding:6px 10px;flex-wrap:wrap}
+#rest457 .restTabs457 button{flex:1 1 auto;min-width:54px;background:rgba(255,255,255,.03);border:1px solid rgba(184,155,106,.22);border-radius:7px;color:#cfc6b4;
  padding:6px 4px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-#rest457 .tb button i{font-style:normal;font-size:15px;color:var(--ember,#B89B6A)}
-#rest457 .tb button.on{border-color:#40e0d0;color:#e8fffb;background:rgba(64,224,208,.08)}
-#rest457 .tb button.on i{color:#40e0d0}
-#rest457 .bd{flex:1;overflow:auto;padding:4px 12px 10px}
+#rest457 .restTabs457 button i{font-style:normal;font-size:15px;color:var(--ember,#B89B6A)}
+#rest457 .restTabs457 button.on{border-color:#40e0d0;color:#e8fffb;background:rgba(64,224,208,.08)}
+#rest457 .restTabs457 button.on i{color:#40e0d0}
+#rest457 .restBody457{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:4px 12px 10px}
 #rest457 .cd{display:flex;gap:10px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.05)}
 #rest457 .cd .ic{flex:0 0 34px;height:34px;border-radius:8px;display:grid;place-items:center;border:1px solid currentColor;background:rgba(0,0,0,.25)}
 #rest457 .cd .ic svg{width:20px;height:20px}
@@ -198,7 +230,7 @@ body.mob #rest457.on{transform:none}
 #rest457 .nt.hot{color:#40e0d0}
 #rest457 .lo{font-style:italic;color:#d8cfbd;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.45}
 #rest457 .lo:before{content:'❦ ';color:var(--ember,#B89B6A);font-style:normal}
-#rest457 .ft{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 10px 10px;border-top:1px solid rgba(184,155,106,.18)}
+#rest457 .ft{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 10px 10px;border-top:1px solid rgba(184,155,106,.18)}
 #rest457 .ft button{background:rgba(184,155,106,.1);border:1px solid rgba(184,155,106,.35);border-radius:7px;color:#efe6d4;padding:7px 2px;font-size:11px;cursor:pointer}
 #rest457 .ft button.up{grid-column:1/-1;background:rgba(64,224,208,.1);border-color:rgba(64,224,208,.45);color:#dffffb}
 `;document.head.appendChild(st);},
@@ -207,14 +239,14 @@ body.mob #rest457.on{transform:none}
   for(const id of['lb457t','lb457b'])if(!document.getElementById(id)){const d=document.createElement('div');d.id=id;d.className='lb457';document.body.appendChild(d);}
   const u=document.createElement('div');u.id='rest457';
   u.innerHTML=`<div class="hd"><span class="gl">ᚱ</span><div><b>${T16('Dinlenme','Rest')}</b><small>${T16('Ateşin başında: burada hasar yok','By the fire: no harm here')}</small></div></div>
-<div class="tb"></div><div class="bd"></div>
+<div class="restTabs457"></div><div class="restBody457"></div>
 <div class="ft"><button data-e="char">${T16('Statlar','Stats')}</button><button data-e="tree">${T16('Pasifler','Passives')}</button><button data-e="skills">${T16('Beceriler','Skills')}</button><button data-e="inv">${T16('Eşyalar','Items')}</button><button class="up" data-e="up">${T16('Kalk','Stand up')}</button></div>`;
   document.body.appendChild(u);
   u.addEventListener('pointerdown',e=>e.stopPropagation());
   u.querySelector('.ft').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.e;
    if(k==='up'){DIN457.rise(false);return;}
    if(k==='char')openPanel('pas','char');else if(k==='tree')openPanel('pas','tree');else{SEL=null;PTAB=null;openPanel(k);}};
-  u.querySelector('.tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;DIN457.tab=b.dataset.t;DIN457.render();};
+  u.querySelector('.restTabs457').onclick=e=>{const b=e.target.closest('button');if(!b)return;DIN457.tab=b.dataset.t;DIN457.render();};
   return this.ui=u;
  },
  panel(on){
@@ -245,10 +277,10 @@ body.mob #rest457.on{transform:none}
  iconSk(s){const c=ELC[s.el]||'#e8e0d0';return `<span class="ic" style="color:${c}"><svg viewBox="0 0 24 24">${(typeof ICON!=='undefined'&&ICON[s.ic])||''}</svg></span>`;},
  render(){
   const u=this.ui;if(!u)return;
-  u.querySelector('.tb').innerHTML=this.TABS.map(([k,g,n])=>`<button data-t="${k}" class="${k===this.tab?'on':''}"><i>${g}</i>${T16(n[0],n[1])}</button>`).join('');
+  u.querySelector('.restTabs457').innerHTML=this.TABS.map(([k,g,n])=>`<button data-t="${k}" class="${k===this.tab?'on':''}"><i>${g}</i>${T16(n[0],n[1])}</button>`).join('');
   let h='';
   try{h=this['h_'+this.tab]();}catch(e){h=`<div class="nt">—</div>`;}
-  u.querySelector('.bd').innerHTML=h;
+  u.querySelector('.restBody457').innerHTML=h;
  },
  load(){return (P.load||[]).filter(k=>k&&SKILLS[k]).map(k=>Object.assign({key:k},SKILLS[k]));},
  h_sk(){const L=this.load();if(!L.length)return`<div class="nt">${T16('Takılı beceri yok.','No skills equipped.')}</div>`;
