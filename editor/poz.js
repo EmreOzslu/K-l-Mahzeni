@@ -9,7 +9,8 @@ const opt=(value,text)=>new Option(text,value), select=(el,values)=>el.replaceCh
 select(heroes,Object.entries(classes));
 const params=new URLSearchParams(location.search),queryHero=params.get('sinif'),common=window.KMCommonMoves;
 let wanted=params.get('klip'), choreography=null, freezeBasis=new Map();
-const desc=name=>data?.klip?.[name]||common?.lookup(name);
+const pilot=()=>current==='avci'?window.KMRetarget347:null;
+const desc=name=>data?.klip?.[name]||common?.lookup(name)||(pilot()?.id===name?pilot():null);
 if(Object.hasOwn(classes,queryHero))heroes.value=queryHero;
 let gpu;
 try{
@@ -79,7 +80,7 @@ function setClip(name){
  const m=desc(name);if(!m||!model)return;
  choreography=m.beats?m:null;
  setPlaying(false);mixer.stopAllAction();mixer.uncacheRoot(model);
- track=choreography?common.make(name,choreography,data,bankClip,rest,current):bankClip(name,m,data);
+ track=m.make?m.make(THREE):choreography?common.make(name,choreography,data,bankClip,rest,current):bankClip(name,m,data);
  action=mixer.clipAction(track);
  action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();action.paused=true;
  phase=0;time.value=0;mark();
@@ -104,9 +105,10 @@ async function load(id){
    const group=document.createElement('optgroup');group.label=title;
    group.append(...entries.map(([id,name])=>opt(id,name)));clips.append(group);
   }
+  if(pilot())appendGroup('Gerçek mocap · uyarlanmış',[[pilot().id,pilot().ad]]);
   appendGroup('Önceki hareketler',Object.entries(bank.klip).map(([k,c])=>[k,c.ad]));
   for(const [group,keys]of common?.categories||[])appendGroup(group,keys.map(k=>[k,common.lookup(k).ad]));
-  $('#clip-count').textContent=clips.options.length+' hareket · '+(common?.keys.length||0)+' yeni ortak prova';
+  $('#clip-count').textContent=clips.options.length+' hareket · '+(common?.keys.length||0)+' ortak prova'+(pilot()?' · 1 uyarlanmış mocap':'');
   freezeBasis=new Map();rig.updateMatrixWorld(true);
   for(const [n,b]of bones)freezeBasis.set(n,b.getWorldQuaternion(new THREE.Quaternion()));
   clips.value=desc(wanted)?wanted:'idle';wanted=undefined;

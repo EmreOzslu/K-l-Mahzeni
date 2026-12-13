@@ -42,16 +42,16 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as s,syn
     c=b.new_context(**w.devices['iPhone 13'],accept_downloads=True,service_workers='block')
     js=(root/'editor/poz.js').read_text()
     end='load(heroes.value);requestAnimationFrame(frame);'
-    c.route('**/editor/poz.js',lambda t:t.fulfill(body=js.replace(end,hook+'\n'+end),content_type='text/javascript'))
+    c.route('**/editor/poz.js*',lambda t:t.fulfill(body=js.replace(end,hook+'\n'+end),content_type='text/javascript'))
     p=c.new_page();errs=[]
     p.on('pageerror',lambda e:errs.append(str(e)))
     p.goto(f'http://127.0.0.1:{s.server_port}/editor/poz.html?sinif=avci&klip=ortak_fren')
     expect(p.locator('#play')).to_be_enabled(timeout=17000)
     expect(p.locator('#clip')).to_have_value('ortak_fren')
-    assert p.locator('#clip optgroup').count()==7
-    assert p.locator('#clip option').count()==65
+    assert p.locator('#clip optgroup').count()==8
+    assert p.locator('#clip option').count()==66
     assert p.locator('#clip option[value=ortak_egil]').count()==0
-    expect(p.locator('#clip-count')).to_contain_text('35 yeni')
+    expect(p.locator('#clip-count')).to_contain_text('35 ortak')
     def snap():return p.locator('#view canvas').evaluate('c=>c.toDataURL()')
     canvas=snap()
     p.locator('#time').evaluate("(e)=>{e.value='470';e.dispatchEvent(new Event('input'));}")
@@ -65,7 +65,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as s,syn
         if cls!='avci':
             p.locator('#hero').select_option(cls)
             expect(p.locator('#play')).to_be_enabled(timeout=20000)
-        assert p.locator('#clip option').count()==65
+        assert p.locator('#clip option').count()==(66 if cls=='avci' else 65)
         rows=p.evaluate('window.test345()')
         assert len(rows)==35 and len({tuple(x[3]) for x in rows})==35
         assert all(.65<x[1]<4 and x[2]>.028 for x in rows),[(x[0],x[2]) for x in rows if x[2]<=.028]
