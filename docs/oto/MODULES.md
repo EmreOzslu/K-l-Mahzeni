@@ -479,3 +479,4 @@
 | `x/318_cadi_salim.js` | 318 · Üç ayrı salım. 307'nin 13 pozu, giriş, hedef, mana ve temas saati korunur. | 8 |
 | `x/319_sovalye_durus.js` | 319 · Şövalyenin duruş geçişi: öndeki uygun ayak ağırlığı kısa süre taşır; | 2 |
 | `x/320_avci_toparlanma.js` | 320 · Gölge Avcısı: koşu kesildiğinde alt/üst sırt sırayla sakinleşir, | 1 |
+| `x/321_rahip_cagri.js` | 321 · İskelet çağrıları aynı omuz vuruşunu paylaşmaz. Tırpanın iki eli, | 2 |
