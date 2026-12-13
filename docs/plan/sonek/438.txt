@@ -1,0 +1,3 @@
+dal: claude/dovus-zevki
+tarih: 2026-12-13
+modül: src/js/x/438_hareket_canlisi.js
