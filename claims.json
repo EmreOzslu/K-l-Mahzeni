@@ -51,17 +51,6 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
-    },
-    "DOT-341": {
-      "agent": "codex",
-      "base": "d9924d5207f008a709f02d78b6737e685d4de82d",
-      "branch": "dot/avci341",
-      "id": "dot-avci341",
-      "paths": [
-        "src/js/x/214_silah_tutus.js",
-        "src/js/x/341_avci_geris.js",
-        "tools/tests/avci_geris341.cjs"
-      ]
     }
   }
 }
