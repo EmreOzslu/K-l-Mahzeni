@@ -508,3 +508,6 @@
 | `x/357_npc_myrwen.js` | 357 · Yaralı İzci Myrwen: bir yana hafif göğüs yükü, baş ters yönde dengeler. | 2 |
 | `x/362_npc_devriye.js` | 362 · Haldor: hız/rota/ayak çözümü aynı; yürürken yalnız üst gövde ritmi. | 2 |
 | `x/363_oyuncu_ritmi.js` | 363 · Natural, unladen town arms — 100STYLE / Ian Mason, Sebastian Starke, | 6 |
+| `x/369_sovalye_durus_kosu.js` | 369 · Armored knight, unarmed right side only. The default shield and its | 2 |
+| `x/370_sovalye_yuruyus.js` | 370 · Kül Şövalyesi: 100STYLE Neutral_FW, kasabada doğal yürüyüş kol ritmi. | 3 |
+| `x/371_kul_gecis.js` | 371 · Kül Hamlesi · mevcut "dovus_s_hamle_toparlan" 355 provası. | 2 |

@@ -50823,6 +50823,161 @@ const TOWNARMS363={
  return active;
 };}
 
+/* 369 · Armored knight, unarmed right side only. The default shield and its
+   left-arm rig stay native. Reuse the captured 363 timing without importing the
+   unarmored runner's close elbows or wrist roll into plate. Never retime legs. */
+const KNIGHTTOWN369={
+ gate(r,K,p){
+  const armor=p.eq?.armor;
+  return p.cls==='sovalye'&&K===r.kg170&&K.s.visible&&WALKMOCAP348.gate(r,K,p)&&
+   !LOW&&!r.gm&&!r.ev215?.left&&!CHG10.on&&!(p.busy>0)&&!r.tool&&!r.holdStaff&&
+   r.wm10==='sword'&&(!armor||(armor.il===1&&armor.rar===0))&&r.shield?.visible&&r.weapon?.visible&&r.weapon.parent===r.chest&&
+   !r.book2?.visible&&!r.weaponL10?.visible&&SET.klip!==false&&
+   klip125.r===r&&klip125.ok&&!klip125.ad&&klip125.G>.01;
+ },
+ apply(r,K,p,stamp){
+  let s=K.knight369;
+  if(!this.gate(r,K,p)){if(s)s.stamp=-1;return;}
+  if(!s){
+   const arm=['upperarm_r','lowerarm_r','upperarm_l'].map(n=>K.bones.find(e=>e.n===n));
+   if(!arm.every(e=>e?.C&&e.Ci&&e.b&&e.g))return;
+   s=K.knight369={arm,stamp:-1,idle:0,run:0,t0:stamp};
+  }
+  if(s.stamp!==stamp){
+   if(s.stamp<0){s.t0=stamp;s.idle=s.run=0;}
+   const dt=s.stamp<0?1/60:clamp((stamp-s.stamp)*.001,0,.05);
+   s.stamp=stamp;
+   const speed=p.moving||0,k=dt/.36;
+   s.idle+=clamp(1-ease180((speed-.08)/.72)-s.idle,-k,k);
+   s.run+=clamp(ease180((speed-2.7)/1.35)-s.run,-k,k);
+  }
+  const mass=s.idle+s.run;
+  if(mass<.001)return;
+  const c=TOWNARMS363,b=s.arm[0],el=s.arm[1],h=s.arm[2].b;
+  b.b.updateWorldMatrix(true,false);h.updateWorldMatrix(true,false);
+  c.right.setFromMatrixPosition(h.matrixWorld).sub(c.pos.setFromMatrixPosition(b.b.matrixWorld));
+  c.base.setFromAxisAngle(c.up,Math.atan2(-c.right.z,c.right.x));
+  const q=ease180(s.run/mass),f=(stamp-s.t0)/3650.1,u=klip125.u-.125;
+  const id=c.table.idle,run=c.table.run;
+  const pitch=(1-q)*c.sample(id,f,0)+q*(.06+.68*c.sample(run,u,0));
+  const open=(1-q)*(.112+.36*c.sample(id,f,1))+q*(.104+.28*c.sample(run,u,1));
+  const bend=(1-q)*(.24+.40*c.sample(id,f,2))+q*(.20+.52*c.sample(run,u,2));
+  const twist=(1-q)*.12*c.sample(id,f,6)+q*.27*c.sample(run,u,6);
+  c.target(b,el,pitch,-open,bend,twist,(.63+.08*q)*ease180(mass)*klip125.G);
+ }
+};
+{const old369=applyBody180;applyBody180=function(r,K,p=P,stamp=last){
+ const active=old369.apply(this,arguments);
+ if(active&&r&&K?.bones&&p&&p.cls==='sovalye')KNIGHTTOWN369.apply(r,K,p,stamp);
+ else if(K?.knight369)K.knight369.stamp=-1;
+ return active;
+};}
+
+/* 370 · Kül Şövalyesi: 100STYLE Neutral_FW, kasabada doğal yürüyüş kol ritmi.
+   Ian Mason, Sebastian Starke, Taku Komura. CC BY 4.0
+   https://www.ianxmason.com/100style/
+   Shoulder-space, stride aligned, averaged and quantized, twist bounded near extension.
+   No authored playback speed, foot/hips, equipment or gameplay changes. */
+const WALK370={
+ data:/*SOURCE370*/[30,36,29,-1,176,171,4,161,28,27,30,0,180,162,9,136,20,19,28,7,178,161,9,140,2,14,28,15,173,159,-1,157,-21,14,31,20,166,151,2,164,-43,18,43,25,159,145,11,178,-59,21,68,29,155,141,-5,182,-73,24,99,32,154,138,-31,152,-93,29,125,39,153,141,-35,116,-115,36,146,46,152,148,-13,97,-132,43,163,51,149,148,26,104,-142,49,178,55,142,143,68,135,-146,57,187,61,139,144,108,145,-144,64,190,67,140,145,137,116,-137,68,181,71,139,143,143,102,-126,71,157,71,135,140,126,106,-115,74,121,69,133,137,85,92,-106,76,81,64,128,134,26,84,-98,82,52,54,123,120,-15,78,-81,86,41,40,123,95,-18,55,-57,89,35,29,124,77,8,37,-34,93,31,23,127,75,40,29,-16,91,36,23,134,87,48,25,-2,85,47,26,144,108,26,24,6,79,53,29,154,131,1,22,12,74,53,29,165,149,-5,9,19,67,50,25,173,162,-8,6,25,60,44,15,174,167,-19,46,30,54,39,2,172,161,-22,101,35,50,36,-5,171,160,-10,136,36,47,31,-4,170,169,3,160,32,43,27,-1,172,176,4,175]/*END370*/,
+ offset:.05,
+ apply(r,K,p,stamp){
+  if(p.cls!=='sovalye'||!WALKMOCAP348.gate(r,K,p)||K!==r.kg170||!K.s.visible||
+     SET.bat||r.gm||r.ev215?.left||CHG10.on||p.busy>0||r.tool||r.holdStaff||
+     r.book2?.visible||r.weapon?.visible&&r.weapon.parent!==r.chest||
+     r.weaponL10?.visible&&r.weaponL10.parent!==r.chest||SET.klip===false||
+     klip125.r!==r||!klip125.ok||klip125.ad||klip125.G<.01){
+   if(K.walk370)K.walk370.stamp=-1;
+   return;
+  }
+  const sp=p.moving||0;
+  const envelope=ease180((sp-.55)/.73)*(1-ease180((sp-2.48)/.90));
+  if(!K.walk370){
+   if(envelope<.01)return;
+   const arm=['upperarm_r','lowerarm_r','upperarm_l','lowerarm_l'].map(n=>K.bones.find(e=>e.n===n));
+   if(!arm.every(e=>e?.C&&e.Ci&&e.b&&e.g))return;
+   K.walk370={arm,stamp:-1,w:0};
+  }
+  const s=K.walk370,a=TOWNARMS363;
+  if(stamp!==s.stamp){
+   if(s.stamp<0)s.w=0;
+   const d=s.stamp<0?1/60:Math.max(0,Math.min(.05,(stamp-s.stamp)*.001));
+   s.stamp=stamp;const k=d/.36;s.w+=clamp(envelope-s.w,-k,k);
+  }
+  if(s.w<.018)return;
+  const w=ease180(s.w)*(LOW?.74:.92)*klip125.G,u=klip125.u-this.offset;
+  const l=s.arm[0].b,h=s.arm[2].b;
+  l.updateWorldMatrix(true,false);h.updateWorldMatrix(true,false);
+  a.right.setFromMatrixPosition(h.matrixWorld).sub(a.pos.setFromMatrixPosition(l.matrixWorld));
+  a.base.setFromAxisAngle(a.up,Math.atan2(-a.right.z,a.right.x));
+  for(let i=0;i<(r.shield?.visible?1:2);i++){
+   const n=i*3;
+   a.target(s.arm[i*2],s.arm[i*2+1],a.sample(this.data,u,n),(i?1:-1)*a.sample(this.data,u,n+1),
+    a.sample(this.data,u,n+2),a.sample(this.data,u,6+i),w);
+  }
+ }
+};
+{const old370=applyBody180;applyBody180=function(r,K,p=P,stamp=last){
+ const out=old370.apply(this,arguments);
+ if((out||LOW)&&r&&K?.bones&&p?.cls==='sovalye')WALK370.apply(r,K,p,stamp);
+ else if(K?.walk370)K.walk370.stamp=-1;
+ return out;
+};}
+
+/* 371 · Kül Hamlesi · mevcut "dovus_s_hamle_toparlan" 355 provası.
+   Göğüs iki kez kapanmasın: son yaklaşım ve toparlanışta yalnız bir
+   gövde yayı. Kök, taban, tutuş, uçuş saati ve hasar eski sahiplerinde. */
+const KUL371={
+ // 355'in gerçek Şövalye GLB'sinde ölçülen pelvis→baş açısı (derece);
+ // faz .24… .84, adım .04. Tepe (.44) gerçek iniş anına hizalı.
+ pitch:[30.76,34.2,38.15,42.03,44.44,45.27,43.99,40.92,37.3,34.46,31.19,26.13,21.67,17.38,14.71,12.01],
+ q:new THREE.Quaternion(),rot:new THREE.Quaternion(),pos:new THREE.Vector3(),scale:new THREE.Vector3(),axis:new THREE.Vector3(),
+ apply(r,K,p){
+  const l=p.leap;
+  if(!p.act||p.act==='rollstrike'||MODE!=='play'||Z?.kind!=='dungeon'||r!==p.rig||K!==r.kg170||
+    !K.s?.visible||!CLS17.on||!enabled173()||SET.nf12||SET.motion180===false||KOR182.reduce.matches||
+    p.hurt||p.roll||p.dead||p.riding||p.jump||p.whirl||p.dashS||p.ail?.frozen||r.roll10||r.gm||CHG10.on||
+    r.wm10!=='sword'||r.vA&&r.vA.n!=='v_sicrama'||!(p.actDur>0&&p.actT>=0))return;
+  let m=K.kul371;
+  if(l){
+   if(l.s?.sk!==p.actSk||p.actDur<l.dur+.125||!(l.dur>0&&l.t>=0))return;
+   if(!m){
+    const get=n=>K.bones.find(b=>b.n===n)?.b;
+    const hip=get('pelvis'),joint=get('spine_01'),head=get('head');
+    if(!hip||!joint?.parent||!head)return;
+    m=K.kul371={hip,joint,head};
+   }
+   m.serial=p.actStamp;m.zone=Z;m.dur=l.dur;
+  }else if(!m||m.serial!==p.actStamp||m.zone!==Z)return;
+  const t=l?l.t-l.dur:p.actT-m.dur;
+  if(!(t>-.16&&t<.125)||!l&&t<0)return;
+  const w=ease180((t+.16)/.07)*(1-ease180((t-.061)/.064));
+  const x=clamp(5+t*(t<0?31.25:75),0,14.99),i=Math.floor(x),a=this.pitch;
+  const target=(a[i]+(a[i+1]-a[i])*(x-i))*Math.PI/180;
+  // Turn the existing pose towards an absolute angle, never add the source
+  // swing a second time. Account for the pivot above the pelvis.
+  const hp=m.hip.matrixWorld.elements,b=m.joint.matrixWorld.elements,h=m.head.matrixWorld.elements;
+  const sn=Math.sin(p.face),cs=Math.cos(p.face);
+  const fore=sn*(h[12]-b[12])+cs*(h[14]-b[14]),rise=h[13]-b[13];
+  const span=Math.hypot(fore,rise);
+  if(!(span>.1&&rise>.01))return;
+  const offset=(b[13]-hp[13])*Math.sin(target)-
+   (sn*(b[12]-hp[12])+cs*(b[14]-hp[14]))*Math.cos(target);
+  const d=target-Math.atan2(fore,rise)+Math.asin(clamp(offset/span,-.8,.8));
+  const angle=clamp(d,-.23,.54)*w;
+  if(!(Math.abs(angle)>.0001))return;
+  m.joint.parent.matrixWorld.decompose(this.pos,this.q,this.scale);
+  this.axis.set(cs,0,-sn).applyQuaternion(this.q.invert());
+  m.joint.quaternion.premultiply(this.rot.setFromAxisAngle(this.axis,angle));
+  m.joint.updateWorldMatrix(false,true);
+ }
+};
+{const stance371=applyStance180;applyStance180=function(r,K,p=P){
+ const result=stance371.apply(this,arguments);
+ if(p?.cls==='sovalye'&&p.actSk===SKILLS.s_hamle&&K?.bones&&r)KUL371.apply(r,K,p);
+ return result;
+};}
+
 })();
 </script>
 </body>
