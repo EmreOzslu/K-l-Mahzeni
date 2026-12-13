@@ -8,9 +8,11 @@ const enable='#clip,#bone,#pitch,#yaw,#roll,#play,#prev,#next,#time,#compare,#ze
 const opt=(value,text)=>new Option(text,value), select=(el,values)=>el.replaceChildren(...values.map(([k,v])=>opt(k,v)));
 select(heroes,Object.entries(classes));
 const params=new URLSearchParams(location.search),queryHero=params.get('sinif'),common=window.KMCommonMoves;
-let wanted=params.get('klip'), choreography=null, freezeBasis=new Map();
+const battle=window.KMBattleStudies355,battleMode=params.get('prova')==='dovus'&&!!battle;
+let wanted=params.get('klip'), choreography=null, studyBindings=[], freezeBasis=new Map();
+if(battleMode){$('h1').textContent='Dövüş Provası';$('.hero p:last-child').textContent='Sınıfı seç; temel pozu ve öneriyi aynı karede karşılaştır. Provalar henüz aktif dövüşe bağlanmadı.';}
 const pilot=()=>current==='avci'?window.KMRetarget347:null;
-const desc=name=>data?.klip?.[name]||common?.lookup(name)||(pilot()?.id===name?pilot():null);
+const desc=name=>(battleMode&&battle.get(name,current))||data?.klip?.[name]||common?.lookup(name)||(pilot()?.id===name?pilot():null);
 if(Object.hasOwn(classes,queryHero))heroes.value=queryHero;
 let gpu;
 try{
@@ -79,8 +81,15 @@ function tune(g){
 function setClip(name){
  const m=desc(name);if(!m||!model)return;
  choreography=m.beats?m:null;
+ const info=$('#combat-brief');info.hidden=!m.study;
+ if(m.study)info.textContent=m.skill+' · '+m.why+' Temas, güç ve silah çizimi bu provada simüle edilmez.';
+ original=false;cmp();
  setPlaying(false);mixer.stopAllAction();mixer.uncacheRoot(model);
  track=m.make?m.make(THREE):choreography?common.make(name,choreography,data,bankClip,rest,current):bankClip(name,m,data);
+ studyBindings=m.study?track.tracks.map(t=>{
+  const [name,property]=t.name.split('.'),bone=bones.get(name);
+  return {bound:bone?.[property],read:t.createInterpolant()};
+ }).filter(x=>x.bound):[];
  action=mixer.clipAction(track);
  action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();action.paused=true;
  phase=0;time.value=0;mark();
@@ -105,13 +114,19 @@ async function load(id){
    const group=document.createElement('optgroup');group.label=title;
    group.append(...entries.map(([id,name])=>opt(id,name)));clips.append(group);
   }
-  if(pilot())appendGroup('Gerçek mocap · uyarlanmış',[[pilot().id,pilot().ad]]);
-  appendGroup('Önceki hareketler',Object.entries(bank.klip).map(([k,c])=>[k,c.ad]));
-  for(const [group,keys]of common?.categories||[])appendGroup(group,keys.map(k=>[k,common.lookup(k).ad]));
-  $('#clip-count').textContent=clips.options.length+' hareket · '+(common?.keys.length||0)+' ortak prova'+(pilot()?' · 1 uyarlanmış mocap':'');
+  if(battleMode){
+   appendGroup('Yeni sınıf provaları',battle.items(current).map(m=>[m.id,m.ad]));
+   $('#clip-count').textContent=clips.options.length+' prova bu sınıfta · 24 prova toplam';
+  }else{
+   if(pilot())appendGroup('Gerçek mocap · uyarlanmış',[[pilot().id,pilot().ad]]);
+   appendGroup('Önceki hareketler',Object.entries(bank.klip).map(([k,c])=>[k,c.ad]));
+   for(const [group,keys]of common?.categories||[])appendGroup(group,keys.map(k=>[k,common.lookup(k).ad]));
+   $('#clip-count').textContent=clips.options.length+' hareket · '+(common?.keys.length||0)+' ortak prova'+(pilot()?' · 1 uyarlanmış mocap':'');
+  }
   freezeBasis=new Map();rig.updateMatrixWorld(true);
   for(const [n,b]of bones)freezeBasis.set(n,b.getWorldQuaternion(new THREE.Quaternion()));
-  clips.value=desc(wanted)?wanted:'idle';wanted=undefined;
+  const initial=battleMode?battle.items(current)[0]?.id:'idle';
+  clips.value=wanted&&[...clips.options].some(o=>o.value===wanted)?wanted:initial;wanted=undefined;
   setClip(clips.value);loading=false;setEnabled(true);mark();
  }catch(err){if(token===request){loading=true;status.textContent='Model açılamadı: '+(err?.message||'Ağ hatası')+' Başka sınıfa geçerek yeniden deneyebilirsin.';layer.hidden=true;}}
 }
@@ -171,11 +186,30 @@ function actCommon(){
  model.updateMatrixWorld(true);
  if(lock)legs.forEach(plant);
 }
+// For the combat audition preserve every base lower-body transform. The
+// editable body layer is a comparison, not a new gameplay/weapon trajectory.
+function actStudy(){
+ const [h,r,l,n]=common.gesture(choreography,phase,current);
+ localAccent('spine_01',h[3]*.19,h[4]*.16,h[5]*.18);
+ localAccent('spine_02',h[3]*.27,h[4]*.23,h[5]*.29);
+ localAccent('spine_03',h[3]*.54,h[4]*.61,h[5]*.53);
+ localAccent('clavicle_r',r[0]*.11,r[1]*.12,r[2]*.16);
+ localAccent('clavicle_l',l[0]*.11,l[1]*.12,l[2]*.16);
+ localAccent('upperarm_r',r[0]*.85,r[1]*.90,r[2]*.89);
+ localAccent('upperarm_l',l[0]*.85,l[1]*.90,l[2]*.89);
+ localAccent('lowerarm_r',r[3],0,r[2]*.08);localAccent('lowerarm_l',l[3],0,l[2]*.08);
+ localAccent('neck_01',n[0]*.36,n[1]*.36,n[2]*.39);localAccent('head',n[0]*.64,n[1]*.64,n[2]*.61);
+}
 function apply(useEdits){
  if(!action||!model)return;
  for(const [n,b]of bones){const base=rest.get(n);b.position.copy(base.p);b.quaternion.copy(base.q);}
- action.time=Math.max(0,Math.min(track.duration,phase*track.duration));mixer.update(0);
- if(choreography)actCommon();
+ const sec=Math.max(0,Math.min(track.duration,phase*track.duration));
+ // A mixer can skip an unchanged write, which would leave a manually reset
+ // bone in bind pose when toggling A/B twice at the same time. Always sample
+ // each bound track in the comparison mode to keep base and proposal identical.
+ if(choreography?.study){for(const p of studyBindings)p.bound.fromArray(p.read.evaluate(sec));}
+ else{action.time=sec;mixer.update(0);}
+ if(choreography?.study){if(useEdits)actStudy();}else if(choreography)actCommon();
  if(useEdits)for(const [n,a] of edits){
   const b=bones.get(n);if(b)b.quaternion.multiply(q.setFromEuler(euler.set(a[0]*rad,a[1]*rad,a[2]*rad,'YXZ')));
  }
@@ -217,7 +251,7 @@ function draw(useEdits=!original,ui=true){
 }
 function setPlaying(v){playing=!!v&&!!action;$('#play').textContent=playing?'Duraklat':'Oynat';trackStart=performance.now();}
 function cmp(){
- $('#compare').setAttribute('aria-pressed',String(original));$('#compare').textContent=original?'Düzenlenen pozu göster':'Orijinal pozu göster';
+ $('#compare').setAttribute('aria-pressed',String(original));$('#compare').textContent=battleMode?(original?'Önerilen pozu göster':'Temel pozu göster'):(original?'Düzenlenen pozu göster':'Orijinal pozu göster');
 }
 function scrub(k){setPlaying(false);phase=Math.min(1,Math.max(0,k));time.value=phase*1000;mark();}
 heroes.onchange=()=>load(heroes.value);
@@ -268,7 +302,7 @@ function frame(t){
  requestAnimationFrame(frame);
 }
 const poseText=()=>[
- 'Kül Mahzeni · 3B poz referansı',
+ battleMode?'Kül Mahzeni · Dövüş provası (oyuna eklenmedi)':'Kül Mahzeni · 3B poz referansı',
  classes[current]+' · '+desc(clips.value).ad+' ['+clips.value+'] · '+(phase*track.duration).toFixed(2)+' sn / '+Math.round(phase*100)+'%',
  'Kamera: yatay '+Math.round(heading/rad)+'°, yükseklik '+Math.round(elevation/rad)+'°, yakınlık '+zoom.toFixed(2),
  ...(hip?['Kalça yüksekliği: '+hip+' cm · ayak kilidi '+($('#foot-lock').checked?'açık':'kapalı')]:[]),
@@ -293,7 +327,7 @@ function buildShare(){
  const imgW=525, imgH=Math.round(Math.min(660,imgW*a.height/a.width)),w=Math.round(Math.min(imgW,imgH*a.width/a.height));
  c.height=150+imgH+lines.length*33+34;
  g.fillStyle='#161a22';g.fillRect(0,0,c.width,c.height);g.fillStyle='#f2cd89';g.font='bold 32px system-ui';g.fillText('KÜL MAHZENİ · 3B POZ KARŞILAŞTIRMASI',32,48);
- g.font='bold 25px system-ui';g.fillStyle='#87e3d3';g.fillText('Orijinal poz',32,93);g.fillText('Önerdiğim poz',586,93);
+ g.font='bold 25px system-ui';g.fillStyle='#87e3d3';g.fillText(battleMode?'Temel prova pozu':'Orijinal poz',32,93);g.fillText('Önerdiğim poz',586,93);
  g.drawImage(a,32+(imgW-w)/2,108,w,imgH);g.drawImage(b,586+(imgW-w)/2,108,w,imgH);
  g.font='24px system-ui';g.fillStyle='#eeefe9';lines.forEach((l,i)=>g.fillText(l,35,155+imgH+i*33));
  return c.toDataURL('image/jpeg',.9);

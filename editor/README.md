@@ -11,3 +11,5 @@
 
 - `mocap.html`: 213 gerçek ACCAD BVH kaydından yeniden örneklenmiş kaynak iskeleti; yalnız seçili küçük veri paketi yüklenir. Ham dosyalar web sürümüne dahil değildir. Üretim: `python tools/editor_mocap347.py /yol/kul-mahzeni-213-gercek-mocap.zip`.
 - `mocap-retarget347.js`: Female1_A07_Crouch kaydının Avcı modeline uyarlanmış 1,87 saniyelik iniş/bekleme provası. Yalnız Poz Atölyesi kullanır. Kaynak: Open Motion Project, ACCAD / The Ohio State University, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Önizleme uyarlandı, ham kayıt değiştirilmedi.
+
+- `poz.html?prova=dovus`: sekiz sınıf başına üç öneri. Aynı temel klip ve zaman çizelgesi üzerinden üst gövde karşılaştırılır; ayak, kalça ve oynanış değişmez. `npc-prova.html`: Vardek’in önceki oyun pozu, doğrulanmış uyarlaması ve ham ACCAD kareleri.
