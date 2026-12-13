@@ -88,7 +88,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=root)) as s,
             name=p.locator('#hero option[value='+k+']').inner_text()
             p.locator('#hero').select_option(k)
             expect(p.locator('#share-pose')).to_be_enabled(timeout=25000)
-            assert p.locator('#clip option').count()==30
+            assert p.locator('#clip option').count()==66
             expect(p.locator('#model-status')).to_contain_text(name+' · Nöbet',timeout=25000)
             p.wait_for_function("a=>document.querySelector('#view canvas').toDataURL()!==a",arg=previous,timeout=8000)
             p.wait_for_timeout(120)
