@@ -41,28 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-316": {
-      "agent": "codex",
-      "base": "f74ed27a566ccfaeb1a8b4b4c8c1f883140f4d22",
-      "branch": "dot-316-chain-tip",
-      "id": "dot-316-chain-tip",
-      "paths": [
-        "src/js/x/258_silah_izi.js",
-        "src/js/x/314_bekci_zincir_hatti.js",
-        "tools/tests/bekci_izi316.cjs"
-      ]
-    },
-    "DOT-317": {
-      "agent": "codex",
-      "base": "f74ed27a566ccfaeb1a8b4b4c8c1f883140f4d22",
-      "branch": "dot-317-dancer-low",
-      "id": "dot-317-dancer-low",
-      "paths": [
-        "src/js/x/306_ref_dansci.js",
-        "tools/tests/ref800.cjs",
-        "docs/plan/not/REF800.md"
-      ]
     }
   }
 }
