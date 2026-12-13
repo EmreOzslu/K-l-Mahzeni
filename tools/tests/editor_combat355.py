@@ -1,4 +1,4 @@
-"""A/B-check 24 authored hero studies in actual 3-D assets. The existing game is not touched."""
+"""A/B-check authored hero studies in actual 3-D assets. The existing game is not touched."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -47,15 +47,15 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root))as s,sync
     expect(p.locator('h1')).to_have_text('Dövüş Provası')
     expect(p.locator('#share-pose')).to_be_enabled(timeout=25000)
     expect(p.locator('#combat-brief')).to_be_visible()
-    expect(p.locator('#clip-count')).to_contain_text('24 prova toplam')
+    expect(p.locator('#clip-count')).to_contain_text('56/1.200 prova toplam')
     passes=[];curves=set()
     for cls in (['avci'] if wk else ['avci','sovalye','bekci','arbalet','rahibe','dansci','cadi','rahip']):
         if cls!='avci':
             p.locator('#hero').select_option(cls)
             expect(p.locator('#share-pose')).to_be_enabled(timeout=22000)
-        assert p.locator('#clip option').count()==3
+        assert p.locator('#clip option').count()==7
         x=p.evaluate('window.audit355()')
-        assert len(x)==3 and all(d>.04 and l==0 for _,d,l,_ in x),x
+        assert len(x)==7 and all(d>.04 and l==0 for _,d,l,_ in x),x
         for k,d,l,curve in x:
             assert tuple(curve)not in curves, (k,curve)
             curves.add(tuple(curve));passes.append(k)
@@ -70,6 +70,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root))as s,sync
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
     p.get_by_role('link',name='NPC Provası',exact=True).tap()
     expect(p.locator('h1')).to_contain_text('Vardek')
+    p.get_by_role('link',name='Myrwen Provası').tap()
+    expect(p.locator('h1')).to_contain_text('Myrwen')
     assert not err,err
     print(len(passes),'distinct visual curves, lower transforms exact, touch A/B, JPEG and NPC proof route verified')
     b.close()

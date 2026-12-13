@@ -7,3 +7,9 @@
 **Oyuna kabul sırası:** her öneri bir sınıf/ekipman/beceri veya NPC/olay ile eşlenir. Önce referans poz ve ayak teması aynı karede incelenir. Sonra normal ve düşük ayarda gerçek oyunda A/B yapılır: temas kareleri, hasar, kök konumu, geçişler ve varsa iki el desteği korunmalıdır. NPC için gezinme, çağrı, konuşma ve yakındaki oyuncuya bakış ayrıca sınanır. Kabul edilen katman doğru olay dışında devreye girmez; mevcut klip silinmez, geri dönüş yolu tutulur.
 
 Bu paket yalnız kütüphaneyi genişletir. Canlı oyundaki daha önce doğrulanmış hareketler ve Android paketi değişmez.
+
+
+## İkinci atölye partisi
+
+Sınıf başına 150, sekiz sınıfta 1.200 farklı hareket hedefi. Yayında ilk üç prova korunur; sınıf başına dört yeni, ayrı poz anahtarlı öneri eklenir (7 × 8 = 56). Grup, klibin oyun anını belirtir. Bir sürenin değiştirilmesi veya aynı pozun aynalanması tek başına ayrı hareket sayılmaz.
+[Myrwen](../editor/myrwen-prova.html) için yaklaşım, çevreye bakış yerine yerinde tek tarafa ağırlık veren kaynaklı üst beden dengesidir. Prova sayfasında aday A/B ile ham kayıt ayrıdır; oyun entegrasyonu kendi paketinde doğrulanır.

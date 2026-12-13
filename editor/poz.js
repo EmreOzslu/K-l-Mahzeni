@@ -8,9 +8,13 @@ const enable='#clip,#bone,#pitch,#yaw,#roll,#play,#prev,#next,#time,#compare,#ze
 const opt=(value,text)=>new Option(text,value), select=(el,values)=>el.replaceChildren(...values.map(([k,v])=>opt(k,v)));
 select(heroes,Object.entries(classes));
 const params=new URLSearchParams(location.search),queryHero=params.get('sinif'),common=window.KMCommonMoves;
-const battle=window.KMBattleStudies355,battleMode=params.get('prova')==='dovus'&&!!battle;
+const originalBattle=window.KMBattleStudies355, moreBattle=window.KMBattleStudies358;
+const battle=originalBattle&&{
+ items:c=>[...originalBattle.items(c),...(moreBattle?.items(c)||[])],
+ get:(id,c)=>originalBattle.get(id,c)||moreBattle?.get(id,c)
+},battleMode=params.get('prova')==='dovus'&&!!battle;
 let wanted=params.get('klip'), choreography=null, studyBindings=[], freezeBasis=new Map();
-if(battleMode){$('h1').textContent='Dövüş Provası';$('.hero p:last-child').textContent='Sınıfı seç; temel pozu ve öneriyi aynı karede karşılaştır. Provalar henüz aktif dövüşe bağlanmadı.';}
+if(battleMode){$('h1').textContent='Dövüş Provası';$('.hero p:last-child').textContent='Sınıfı seç; temel pozu ve öneriyi aynı karede karşılaştır. Bu kütüphane bir prova alanı; oyuna alınan hareketler ayrıca doğrulanır.';}
 const pilot=()=>current==='avci'?window.KMRetarget347:null;
 const desc=name=>(battleMode&&battle.get(name,current))||data?.klip?.[name]||common?.lookup(name)||(pilot()?.id===name?pilot():null);
 if(Object.hasOwn(classes,queryHero))heroes.value=queryHero;
@@ -115,8 +119,15 @@ async function load(id){
    group.append(...entries.map(([id,name])=>opt(id,name)));clips.append(group);
   }
   if(battleMode){
-   appendGroup('Yeni sınıf provaları',battle.items(current).map(m=>[m.id,m.ad]));
-   $('#clip-count').textContent=clips.options.length+' prova bu sınıfta · 24 prova toplam';
+   const groups=new Map();
+   for(const m of battle.items(current)){
+    const key=m.category||'İlk dövüş provaları';
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push([m.id,m.ad]);
+   }
+   for(const [label,moves] of groups)appendGroup(label,moves);
+   const count=Object.keys(classes).reduce((sum,id)=>sum+battle.items(id).length,0);
+   $('#clip-count').textContent=clips.options.length+'/150 bu sınıfta · '+count+'/1.200 prova toplam';
   }else{
    if(pilot())appendGroup('Gerçek mocap · uyarlanmış',[[pilot().id,pilot().ad]]);
    appendGroup('Önceki hareketler',Object.entries(bank.klip).map(([k,c])=>[k,c.ad]));
