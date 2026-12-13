@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const select=$('#moc-id'), search=$('#moc-search'), category=$('#moc-group'), source=$('#moc-set'), style=$('#moc-style'), stage=$('#moc-stage'), canvas=$('#moc-view'), context=canvas.getContext('2d'), info=$('#moc-info'), status=$('#moc-status'), slider=$('#moc-seek'), speed=$('#moc-speed'), play=$('#moc-play'), shareStatus=$('#moc-share-status');
 const groups={A:'Duruş / gündelik',B:'Yürüyüş',C:'Koşu'};
-const packs={original:{dir:'mocap',v:347},extra:{dir:'mocap-style',v:351}};
+const packs={original:{dir:'mocap',v:347},extra:{dir:'mocap-style',v:351},acro:{dir:'akrobatik361',v:361}};
 const credits={
  accad:{name:'ACCAD · The Ohio State University',url:'https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data',printUrl:'accad.ohio-state.edu',license:'CC BY 3.0',terms:'https://creativecommons.org/licenses/by/3.0/'},
  '100style':{name:'100STYLE · Ian Mason, Sebastian Starke, Taku Komura',url:'https://www.ianxmason.com/100style/',printUrl:'ianxmason.com/100style',license:'CC BY 4.0',terms:'https://creativecommons.org/licenses/by/4.0/'}
@@ -208,6 +208,8 @@ function updateLibrary(){
  $('#moc-style-row').hidden=!styles.length;
  $('#moc-summary').textContent=motions.length+' insan hareketi. Kaydı seç, zeminden ve yandan bak, istediğin kareyi referans olarak gönder.';
 }
+const extraSources=query.get('ek')==='361'||initial.startsWith('accad361_');
+const acroJob=extraSources?catalog(packs.acro).catch(()=>null):Promise.resolve(null);
 const extension=catalog(packs.extra).then(value=>({value}),error=>({error}));
 catalog(packs.original).then(async d=>{
  book=d;waitingInitial=!d.motions.some(r=>r.id===initial);
@@ -218,9 +220,13 @@ catalog(packs.original).then(async d=>{
   waitingInitial=false;if(!touched&&record&&path)remember(record);
   $('#moc-catalog-status').textContent='Ek katalog şu an açılamadı. ACCAD kayıtları çalışmaya devam ediyor.';return;
  }
- const ids=new Set(d.motions.map(r=>r.id));
- const newMotions=other.value.motions.filter(x=>!ids.has(x.id));
+ const acro=await acroJob;
+ const matchingAcro=acro&&d.joints.every((n,i)=>n===acro.joints[i]&&d.parents[i]===acro.parents[i])?acro.motions:[];
+ const ids=new Set(d.motions.map(r=>r.id)),additions=[...other.value.motions,...matchingAcro];
+ const newMotions=additions.filter(x=>{if(ids.has(x.id))return false;ids.add(x.id);return true;});
  if(newMotions.length){book={...d,motions:d.motions.concat(newMotions)};updateLibrary();}
+ const requested=book.motions.find(m=>m.id===initial);
+ if(!touched&&requested?.id.startsWith('accad361_'))source.value=requested.set;
  const target=waitingInitial&&!touched?initial:record?.id;waitingInitial=false;
  filter(target);if(!touched&&record&&path)remember(record);
  const accad=book.motions.filter(r=>r.provider==='accad').length,style=book.motions.length-accad;

@@ -13,10 +13,16 @@ const battle=originalBattle&&{
  items:c=>[...originalBattle.items(c),...(moreBattle?.items(c)||[])],
  get:(id,c)=>originalBattle.get(id,c)||moreBattle?.get(id,c)
 },battleMode=params.get('prova')==='dovus'&&!!battle;
+const acro=window.KMAkrobatik361,acroMode=params.get('prova')==='akrobatik'&&!!acro;
+const studyBank=acroMode?acro:battle;
 let wanted=params.get('klip'), choreography=null, studyBindings=[], freezeBasis=new Map();
 if(battleMode){$('h1').textContent='Dövüş Provası';$('.hero p:last-child').textContent='Sınıfı seç; temel pozu ve öneriyi aynı karede karşılaştır. Bu kütüphane bir prova alanı; oyuna alınan hareketler ayrıca doğrulanır.';}
+if(acroMode){
+ $('h1').textContent='Akrobatik Dövüş';
+ $('.hero p:last-child').textContent='Sekiz sınıfın iniş, yön değişimi ve toparlanış provaları. Kaynak kaydı ve oyundaki durum ayrı gösterilir.';
+}
 const pilot=()=>current==='avci'?window.KMRetarget347:null;
-const desc=name=>(battleMode&&battle.get(name,current))||data?.klip?.[name]||common?.lookup(name)||(pilot()?.id===name?pilot():null);
+const desc=name=>((battleMode||acroMode)&&studyBank.get(name,current))||data?.klip?.[name]||common?.lookup(name)||(pilot()?.id===name?pilot():null);
 if(Object.hasOwn(classes,queryHero))heroes.value=queryHero;
 let gpu;
 try{
@@ -86,6 +92,9 @@ function setClip(name){
  const m=desc(name);if(!m||!model)return;
  choreography=m.beats?m:null;
  const info=$('#combat-brief');info.hidden=!m.study;
+ const ref=$('#combat-source');
+ ref.hidden=!m.reference;
+ if(m.reference){ref.href='mocap.html?klip='+encodeURIComponent(m.reference);ref.textContent='Bu provanın hareket referansını aç ↗';}
  if(m.study)info.textContent=m.skill+' · '+m.why+' Temas, güç ve silah çizimi bu provada simüle edilmez.';
  original=false;cmp();
  setPlaying(false);mixer.stopAllAction();mixer.uncacheRoot(model);
@@ -118,7 +127,12 @@ async function load(id){
    const group=document.createElement('optgroup');group.label=title;
    group.append(...entries.map(([id,name])=>opt(id,name)));clips.append(group);
   }
-  if(battleMode){
+  if(acroMode){
+   const list=studyBank.items(current);
+   appendGroup('Hibrit · Akrobatik Dövüş',list.map(m=>[m.id,m.ad]));
+   const total=Object.keys(classes).reduce((sum,id)=>sum+studyBank.items(id).length,0);
+   $('#clip-count').textContent=list.length+' akrobatik prova bu sınıfta · '+total+' toplam';
+  }else if(battleMode){
    const groups=new Map();
    for(const m of battle.items(current)){
     const key=m.category||'İlk dövüş provaları';
@@ -136,7 +150,7 @@ async function load(id){
   }
   freezeBasis=new Map();rig.updateMatrixWorld(true);
   for(const [n,b]of bones)freezeBasis.set(n,b.getWorldQuaternion(new THREE.Quaternion()));
-  const initial=battleMode?battle.items(current)[0]?.id:'idle';
+  const initial=(battleMode||acroMode)?studyBank.items(current)[0]?.id:'idle';
   clips.value=wanted&&[...clips.options].some(o=>o.value===wanted)?wanted:initial;wanted=undefined;
   setClip(clips.value);loading=false;setEnabled(true);mark();
  }catch(err){if(token===request){loading=true;status.textContent='Model açılamadı: '+(err?.message||'Ağ hatası')+' Başka sınıfa geçerek yeniden deneyebilirsin.';layer.hidden=true;}}
@@ -262,7 +276,7 @@ function draw(useEdits=!original,ui=true){
 }
 function setPlaying(v){playing=!!v&&!!action;$('#play').textContent=playing?'Duraklat':'Oynat';trackStart=performance.now();}
 function cmp(){
- $('#compare').setAttribute('aria-pressed',String(original));$('#compare').textContent=battleMode?(original?'Önerilen pozu göster':'Temel pozu göster'):(original?'Düzenlenen pozu göster':'Orijinal pozu göster');
+ $('#compare').setAttribute('aria-pressed',String(original));$('#compare').textContent=(battleMode||acroMode)?(original?'Önerilen pozu göster':'Temel pozu göster'):(original?'Düzenlenen pozu göster':'Orijinal pozu göster');
 }
 function scrub(k){setPlaying(false);phase=Math.min(1,Math.max(0,k));time.value=phase*1000;mark();}
 heroes.onchange=()=>load(heroes.value);
@@ -313,7 +327,7 @@ function frame(t){
  requestAnimationFrame(frame);
 }
 const poseText=()=>[
- battleMode?'Kül Mahzeni · Dövüş provası (oyuna eklenmedi)':'Kül Mahzeni · 3B poz referansı',
+ acroMode?'Kül Mahzeni · Akrobatik Dövüş hibrit provası':battleMode?'Kül Mahzeni · Dövüş provası':'Kül Mahzeni · 3B poz referansı',
  classes[current]+' · '+desc(clips.value).ad+' ['+clips.value+'] · '+(phase*track.duration).toFixed(2)+' sn / '+Math.round(phase*100)+'%',
  'Kamera: yatay '+Math.round(heading/rad)+'°, yükseklik '+Math.round(elevation/rad)+'°, yakınlık '+zoom.toFixed(2),
  ...(hip?['Kalça yüksekliği: '+hip+' cm · ayak kilidi '+($('#foot-lock').checked?'açık':'kapalı')]:[]),
@@ -338,7 +352,7 @@ function buildShare(){
  const imgW=525, imgH=Math.round(Math.min(660,imgW*a.height/a.width)),w=Math.round(Math.min(imgW,imgH*a.width/a.height));
  c.height=150+imgH+lines.length*33+34;
  g.fillStyle='#161a22';g.fillRect(0,0,c.width,c.height);g.fillStyle='#f2cd89';g.font='bold 32px system-ui';g.fillText('KÜL MAHZENİ · 3B POZ KARŞILAŞTIRMASI',32,48);
- g.font='bold 25px system-ui';g.fillStyle='#87e3d3';g.fillText(battleMode?'Temel prova pozu':'Orijinal poz',32,93);g.fillText('Önerdiğim poz',586,93);
+ g.font='bold 25px system-ui';g.fillStyle='#87e3d3';g.fillText((battleMode||acroMode)?'Temel prova pozu':'Orijinal poz',32,93);g.fillText('Önerdiğim poz',586,93);
  g.drawImage(a,32+(imgW-w)/2,108,w,imgH);g.drawImage(b,586+(imgW-w)/2,108,w,imgH);
  g.font='24px system-ui';g.fillStyle='#eeefe9';lines.forEach((l,i)=>g.fillText(l,35,155+imgH+i*33));
  return c.toDataURL('image/jpeg',.9);

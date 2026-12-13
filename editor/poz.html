@@ -5,17 +5,18 @@
 <link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="referans.css"><link rel="stylesheet" href="poz.css?v=355">
 <script defer src="../vendor/three-r147/build/three.min.js"></script>
 <script defer src="../vendor/three-r147/examples/js/loaders/GLTFLoader.min.js"></script>
-<script defer src="hareket-ortak.js?v=346"></script><script defer src="mocap-retarget347.js?v=347"></script><script defer src="dovus-prova355.js?v=355"></script><script defer src="dovus-prova358.js?v=358"></script><script defer src="poz.js?v=358"></script></head>
+<script defer src="hareket-ortak.js?v=346"></script><script defer src="mocap-retarget347.js?v=347"></script><script defer src="dovus-prova355.js?v=355"></script><script defer src="dovus-prova358.js?v=358"></script><script defer src="akrobatik361.js?v=361"></script><script defer src="poz.js?v=361"></script></head>
 <body>
 <header class="top"><div class="wrap nav"><a href="referans.html">‹ Referans Atölyesi</a><span>KÜL MAHZENİ</span><a href="mocap.html">Mocap ↗</a></div></header>
 <main class="wrap">
  <div class="hero"><p class="kicker">GERÇEK OYUN MODELİ</p><h1>3B Poz Atölyesi</h1><p>Karakteri çevir, animasyonu bir karede durdur, eklemi seçip poz ver. Görseli bana gönderebilirsin.</p></div>
- <nav class="studio-path" aria-label="Prova türü"><a class="button" href="poz.html">3B Poz</a><a class="button" href="poz.html?prova=dovus">Dövüş Provası</a><a class="button" href="npc-prova.html">NPC Provası</a></nav>
+ <nav class="studio-path" aria-label="Prova türü"><a class="button" href="poz.html">3B Poz</a><a class="button" href="poz.html?prova=dovus">Dövüş Provası</a><a class="button" href="poz.html?prova=akrobatik">Akrobatik Dövüş</a><a class="button" href="akrobatik-kaynak361.html">Kaynaklar</a><a class="button" href="npc-prova.html">NPC Provası</a></nav>
  <div class="pose-layout">
   <section class="card pose-view" aria-labelledby="viewer"><h2 id="viewer"><b>1</b> Karakteri aç</h2>
    <div class="row"><div><label for="hero">Sınıf</label><select id="hero"></select></div><div><label for="clip">Animasyon</label><select id="clip" disabled><option>Yükleniyor…</option></select><small class="hint" id="clip-count">Hareket bankası yükleniyor…</small></div></div>
    <div id="view" aria-label="Etkileşimli 3B model"><div id="joint-layer" hidden aria-hidden="false"></div></div>
    <p class="hint combat-brief" id="combat-brief" hidden></p>
+   <a class="button" id="combat-source" hidden href="mocap.html">Hareket referansı</a>
    <p class="hint" id="viewer-hint">Modeli döndürmek için sürükle. Bir eklemi seçmek için mavi noktaya dokun.</p>
    <div class="actions angles" aria-label="Kamera">
     <button type="button" data-angle="front">Ön</button><button type="button" data-angle="side">Yan</button><button type="button" data-angle="back">Arka</button>
