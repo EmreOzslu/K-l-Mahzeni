@@ -111,7 +111,7 @@ En az iki aday arasından dinleyerek seç. Tek olayın başındaki boşluğu kı
 
 - `main`, canlı Pages ve `apk-latest` varsayılan olarak ticari sürüme uygun CC0 kayıtları kullanır. Ücretsiz ElevenLabs üretimleri `main` içindeki varlıklara, Git geçmişine veya ticari APK'ya girmez.
 - Ayrı ticari olmayan beta, ElevenLabs atfı görünür olan tek, bütünleşik oyun dosyasıdır. Ham WAV/MP3 veya bağımsız efekt koleksiyonu dağıtılmaz. GitHub'a eklenecekse bir repo dosyası değil, silinebilen ayrı bir ön sürüm eki kullanılır.
-- Etiket: `noncommercial-audio-beta`. Bu etiketi olağan sürümden ayrı tut; son APK'yı veya ana web bağlantısını değiştirme. Kullanım kapsamı kayıtlara yeniden ticari hak vermez.
+- [Ticari Olmayan Ses Betası’nı indir](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/noncommercial-audio-beta) (`noncommercial-audio-beta`). Bu etiketi olağan sürümden ayrı tut; son APK'yı veya ana web bağlantısını değiştirme. Kullanım kapsamı kayıtlara yeniden ticari hak vermez.
 - **Emre “ticari kullanıma açıyorum, lisanssızları kaldır” dediğinde:** önce bu beta ekini/yayınını ve ana daldaki beta bağlantısını kaldır. Oyunun ticari yapılandırmasında ElevenLabs sesleri bulunmadığını ve önceki beta indirme URL'sinin artık çalışmadığını doğrula. Daha önce indirilmiş kopyalar geri çağrılamaz. ElevenLabs kayıtları satılan sürüme ancak o üretimlere geçerli ticari hak verildiyse eklenebilir.
 
 [Sound Effects ürün koşulları](https://elevenlabs.io/creative-terms) · [Ücretsiz ve ücretli kullanım ayrımı](https://elevenlabs.io/docs/overview/administration/billing)
