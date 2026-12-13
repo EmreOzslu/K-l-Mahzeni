@@ -531,3 +531,4 @@
 | `x/402_sovalye_dikdonus.js` | 402 · ACCAD: B9 WalkToTurnLeft90 and B12 WalkTurnRight90. | 20 |
 | `x/405_sovalye_yarma_acilis.js` | 405 · Kül Şövalyesi, Yarma'nın ikinci temas sonrası dönüşü. | 7 |
 | `x/407_sovalye_pelerin.js` |  | 8 |
+| `x/410_sovalye_ezici.js` | 410 · Kül Şövalyesi, yalnız başlangıç Kül Kılıcı + 353 Ezici Darbe. | 10 |
