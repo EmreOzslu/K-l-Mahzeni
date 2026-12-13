@@ -52,37 +52,14 @@
         "tools/tests/grid_visibility339.cjs"
       ]
     },
-    "DOT-370": {
-      "id": "dot-sovalye370",
+    "DOT-374": {
+      "id": "dot-sovalye374",
       "agent": "dot",
-      "base": "e023f885beb60a5bbbca2b35de47d27f37dcf999",
-      "branch": "dot/sovalye370",
+      "base": "f9a229fcdd767c43425fcb7a89542b9135936d97",
+      "branch": "dot/sovalye374",
       "paths": [
-        "src/js/x/370_sovalye_yuruyus.js",
-        "tools/mocap_sovalye370.py",
-        "tools/tests/game_sovalye370.py"
-      ]
-    },
-    "KM-371-KUL": {
-      "agent": "codex",
-      "base": "e023f885beb60a5bbbca2b35de47d27f37dcf999",
-      "branch": "dot/kul371",
-      "id": "fde5894e335945219b131c2d2a0e7206",
-      "paths": [
-        "src/js/x/371_kul_gecis.js",
-        "tools/tests/game_kul371.py",
-        "tools/tests/kul_gecis371.cjs",
-        "docs/kul-gecis371.md"
-      ]
-    },
-    "DOT-369": {
-      "id": "dot-sovalye369",
-      "agent": "dot",
-      "base": "e023f885beb60a5bbbca2b35de47d27f37dcf999",
-      "branch": "dot/sovalye369",
-      "paths": [
-        "src/js/x/369_sovalye_durus_kosu.js",
-        "tools/tests/game_sovalye369.py"
+        "src/js/x/374_savas_narasi_bakisi.js",
+        "tools/tests/game_savas_narasi374.py"
       ]
     }
   }
