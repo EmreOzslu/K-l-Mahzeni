@@ -51,6 +51,20 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
+    },
+    "DOT-348": {
+      "agent": "codex",
+      "base": "a8c680bc798916a4f14572e98cfeae7be0938602",
+      "branch": "dot/game348",
+      "id": "dot-game348",
+      "paths": [
+        "src/js/x/348_mocap_kasaba.js",
+        "tools/mocap_kasaba348.py",
+        "tools/tests/mocap_kasaba348.cjs",
+        "tools/tests/mocap_kasaba348.py",
+        "docs/mocap-900.md",
+        "docs/mocap-900.csv"
+      ]
     }
   }
 }
