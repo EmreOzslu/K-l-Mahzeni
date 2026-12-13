@@ -41,6 +41,16 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "REF-RAHIP321": {
+      "agent": "codex",
+      "branch": "dot/rahip321",
+      "base": "68b2317344b3a41301b6b33ec02e83442d8bc88e",
+      "id": "rahip321-20261213",
+      "paths": [
+        "src/js/x/321_rahip_cagri.js",
+        "tools/tests/rahip_cagri321.cjs"
+      ]
     }
   }
 }
