@@ -41,6 +41,17 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "DOT-333": {
+      "agent": "codex",
+      "base": "4a758d5f3033282b37c8613211889d1c5b79b30a",
+      "branch": "dot/yorunge333",
+      "id": "dot-yorunge333",
+      "paths": [
+        "src/js/x/333_yorunge_kuresi.js",
+        "src/js/oynanis/07b_skills.js",
+        "tools/tests/yorunge_kuresi333.cjs"
+      ]
     }
   }
 }
