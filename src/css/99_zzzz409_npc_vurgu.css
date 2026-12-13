@@ -1,0 +1,6 @@
+/* Kasabada NPC adları ve işlevleri aynı kontrastta kalır.
+   Yalnız ad levhasının dış kenarı ve yakın etkileşim çerçevesi 0,80. */
+body.town60 #labels .lbl.npc:not(.pl){border-color:rgba(128,102,74,.48)}
+body.town60 #labels .lbl.npc.hl126:not(.pl){
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--brs1,#b89b6a) 80%,transparent)!important;
+}

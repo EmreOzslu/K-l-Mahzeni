@@ -528,3 +528,4 @@
 | `x/396_sovalye_yarma.js` | 396 · Kül Şövalyesi, Yarma'nın doğrulanmış son vuruşundan geri dönüş. | 5 |
 | `x/398_sovalye_kosudan_yuruyuse.js` | 398 · ACCAD Male1_C04_RunToWalk.bvh (32–61), CC BY 3.0. | 9 |
 | `x/399_sovalye_durustan_kosu.js` | 399 · ACCAD Male1_C01_StandToRun.bvh (41–71), CC BY 3.0. | 10 |
+| `x/405_sovalye_yarma_acilis.js` | 405 · Kül Şövalyesi, Yarma'nın ikinci temas sonrası dönüşü. | 7 |
