@@ -135,7 +135,7 @@ function readQuat180(o,q,direct){
  if(!direct)return o.getWorldQuaternion(q);
  o.matrixWorld.decompose(MOTION180.wPos,q,MOTION180.wScale);return q;
 }
-function solveLeg180(L,T,weight,reachCap,pole=null){
+function solveLeg180(L,T,weight,reachCap,pole=null,shoe=null){
  const V=MOTION180.v,Q=MOTION180.q,direct=L.direct;
  const h=readPos180(L.u,V[0],direct),m=readPos180(L.l,V[1],direct),f=readPos180(L.f,V[2],direct);
  const target=V[3].set(T.x-f.x,pole?T.y-f.y:0,T.z-f.z);
@@ -158,7 +158,8 @@ function solveLeg180(L,T,weight,reachCap,pole=null){
  // Reject near-inverted pins (outlying skeletons and equipment remain original).
  const old=V[6].subVectors(m,h).normalize(),next=V[7].subVectors(knee,h).normalize();
  if(old.dot(next)<(pole?.62:.86))return 0;
- readQuat180(L.f,Q[0],direct);readQuat180(L.u,Q[1],direct);readQuat180(L.u.parent,Q[2],direct).invert();
+ if(shoe)Q[0].copy(shoe);else readQuat180(L.f,Q[0],direct);
+ readQuat180(L.u,Q[1],direct);readQuat180(L.u.parent,Q[2],direct).invert();
  Q[3].setFromUnitVectors(old,next);L.u.quaternion.copy(Q[2]).multiply(Q[3]).multiply(Q[1]);
  // The direct skeleton uses the already propagated GLB pose and only updates this chain.
  // Keep Three's recursive path when a future rig inserts helpers between these bones.

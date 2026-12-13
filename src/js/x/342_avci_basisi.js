@@ -17,7 +17,10 @@ const BRACE342={
    if(legs.some(l=>!l))return;
    const soles=legs.map(l=>K.sole.find(o=>o.f===l.f));
    if(soles.some(o=>!o))return;
-   S=K.brace342={legs,soles,feet:legs.map(()=>new THREE.Vector3()),toe:legs.map(()=>new THREE.Vector3()),
+   const shoes=legs.map(l=>K.bones.find(o=>o.b===l.f)?.qa);
+   if(shoes.some(q=>!q))return;
+   S=K.brace342={legs,soles,shoes,feet:legs.map(()=>new THREE.Vector3()),toe:legs.map(()=>new THREE.Vector3()),
+    shoe:new THREE.Quaternion(),flat:new THREE.Quaternion(),up:new THREE.Vector3(0,1,0),scale:new THREE.Vector3(),
     goal:new THREE.Vector3(),pole:new THREE.Vector3(),hip:new THREE.Vector3(),shift:new THREE.Vector3(),origin:new THREE.Vector3(),inv:new THREE.Matrix4()};
   }
   for(let i=0;i<2;i++){
@@ -45,15 +48,20 @@ const BRACE342={
    // A brief heel release during placement avoids two soles sweeping across the floor.
    // Once tension reaches the draw, both soles hold their targets through release.
    const progress=ease180((t/Math.max(.04,c)-(i===0?.06:0))/(i===0?.68:.71));
-   const arc=.049*4*progress*(1-progress),y=ground+a.y-S.toe[i].y;
-   S.goal.set(a.x+(x-a.x)*w,a.y+(y-a.y)*w+arc*w,a.z+(z-a.z)*w);
-   const L=S.legs[i];
+   const arc=.049*4*progress*(1-progress),L=S.legs[i];
+   // Recover the flat boot from the model's rest orientation, then splay it with the knee.
+   L.f.matrixWorld.decompose(S.origin,S.shoe,S.scale);
+   S.flat.setFromAxisAngle(S.up,yaw+sign*(i===0?.15:.27)).multiply(S.shoes[i]);
+   S.shoe.slerp(S.flat,w*(1-arc*9));
+   const soleY=S.shift.copy(S.soles[i].fl).multiply(S.scale).applyQuaternion(S.shoe).y;
+   const y=S.toe[i].y+(ground-S.toe[i].y)*w-soleY;
+   S.goal.set(a.x+(x-a.x)*w,y+arc*w,a.z+(z-a.z)*w);
    const kx=dx+sign*dz*.34,kz=dz-sign*dx*.34;
    // Let the knees face diagonally out with the stance rather than collapsing inward.
    // During the step and recovery fade back to the unmodified animation's knee plane.
    const rawK=readPos180(L.l,S.pole,L.direct),rawH=readPos180(L.u,S.origin,L.direct);
    rawK.sub(rawH).normalize().multiplyScalar(1-w).addScaledVector(S.shift.set(kx,0,kz),w*.59);
-   solveLeg180(L,S.goal,1,.69,rawK);
+   solveLeg180(L,S.goal,1,.69,rawK,S.shoe);
   }
  }
 };
