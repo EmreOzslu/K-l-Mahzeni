@@ -21,7 +21,7 @@
   rail.addEventListener('keydown',e=>{
    if(e.altKey||e.ctrlKey||e.metaKey)return;
    const b=e.target.closest('[data-cls]');if(!b)return;
-   const items=Array.from(rail.querySelectorAll('[data-cls]'));let i=items.indexOf(b);
+   const items=Array.from(rail.querySelectorAll('[data-cls]:not(:disabled)'));let i=items.indexOf(b);if(i<0)return;
    const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
    if(dir)i=(i+dir+items.length)%items.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=items.length-1;else return;
    e.preventDefault();e.stopPropagation();items[i].click();const sel=rail.querySelector('[aria-pressed="true"]');sel?.focus({preventScroll:true});reveal(sel);

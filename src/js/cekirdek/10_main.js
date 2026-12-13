@@ -174,41 +174,50 @@ let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.
  if(!sideways)render();}
 
 /* ---------- title / creation ---------- */
+const WEB_KNIGHT_PREVIEW406=!APK10&&!TV10;
+function classPlayable406(cls){return !!CLASSES[cls]&&(!WEB_KNIGHT_PREVIEW406||cls==='sovalye');}
+const classSoon406=()=>T16('Çok yakında','Coming soon');
 function showSlots(note){const O=$('#slotO');O.classList.remove('hide');let h=`<div class="slw"><div class="slh"><h2>Kayıt Slotları</h2><span>${note?esc(note):'16 ayrı karakter · dokun: oyna'}</span><button class="btn" data-sl="x">Kapat</button></div><div class="slg">`;
- for(let i=0;i<NSLOT;i++){const m=slotMeta(i);if(m){const C=CLASSES[m.cls];h+=`<div class="slc on${i===SLOT?' cur':''}" style="--cc:${C.rc}"><button class="slp" data-sl="p${i}"><svg viewBox="0 0 48 48">${EMBLEM[m.cls]||''}</svg><b>${esc(m.name)}</b><small>${C.n} · ${m.ilah?'İlah '+m.ilah:'Sv '+m.lvl}${m.fl?' · '+m.fl+'. kat':''}</small><i>${m.t?new Date(m.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</i></button><button class="sld" data-sl="d${i}" title="Sil">✕</button><em>${i+1}</em></div>`;}
+ for(let i=0;i<NSLOT;i++){const m=slotMeta(i);if(m){const C=CLASSES[m.cls],ok=classPlayable406(m.cls);h+=`<div class="slc on${i===SLOT?' cur':''}" style="--cc:${C.rc}"><button class="slp" data-sl="p${i}"${ok?'':' disabled aria-disabled="true"'}><svg viewBox="0 0 48 48">${EMBLEM[m.cls]||''}</svg><b>${esc(m.name)}</b><small>${C.n} · ${m.ilah?'İlah '+m.ilah:'Sv '+m.lvl}${m.fl?' · '+m.fl+'. kat':''}</small><i>${!ok?classSoon406():m.t?new Date(m.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</i></button><button class="sld" data-sl="d${i}" title="Sil">✕</button><em>${i+1}</em></div>`;}
   else h+=`<div class="slc"><button class="slp" data-sl="n${i}"><span class="slplus">+</span><small>Yeni karakter</small></button><em>${i+1}</em></div>`;}
  O.innerHTML=h+'</div></div>';
  O.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{auInit();const v=b.dataset.sl,i=+v.slice(1);sfx('ui_tab');if(v==='x'){O.classList.add('hide');return;}
-  if(v[0]==='p'){setSlot(i);const p=loadSave();if(p){O.classList.add('hide');if(P&&P.rig){scene.remove(P.rig.root);try{disposeRig(P.rig);}catch(e){}P.rig=null;}startGame(p,false);}return;}
+  if(v[0]==='p'){if(!classPlayable406(slotMeta(i)?.cls))return;setSlot(i);const p=loadSave();if(p){O.classList.add('hide');if(P&&P.rig){scene.remove(P.rig.root);try{disposeRig(P.rig);}catch(e){}P.rig=null;}startGame(p,false);}return;}
   if(v[0]==='n'){setSlot(i);O.classList.add('hide');showCreate();return;}
   if(v[0]==='d'){if(b.dataset.ok){try{localStorage.removeItem(slotKey(i));}catch(e){}sfx('break');showSlots('Slot '+(i+1)+' silindi');showTitle(true);}else{b.dataset.ok=1;b.textContent='Emin misin?';b.classList.add('ok');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='✕';b.classList.remove('ok');}},3000);}}});}
-function showTitle(keep){MODE='title';$('#startO').classList.remove('hide');$('#createO').classList.add('hide');if(!loadSave()){for(let i=0;i<NSLOT;i++)if(slotMeta(i)){setSlot(i);break;}}const has=!!loadSave();let nS=0;for(let i=0;i<NSLOT;i++)if(slotMeta(i))nS++;const sb=$('#bSlots');if(sb)sb.textContent=`Kayıt slotları (${nS}/16)`;$('#bCont').classList.toggle('hide',!has);
- if(has){const d=loadSave();$('#bCont').textContent=`Devam et · ${d.name} (${CLASSES[d.cls].n}, Sv ${d.lvl})`;}}
+function showTitle(keep){MODE='title';$('#startO').classList.remove('hide');$('#createO').classList.add('hide');
+ let d=loadSave();
+ if(!classPlayable406(d?.cls)){for(let i=0;i<NSLOT;i++)if(classPlayable406(slotMeta(i)?.cls)){setSlot(i);d=loadSave();break;}}
+ const has=classPlayable406(d?.cls);let nS=0;for(let i=0;i<NSLOT;i++)if(slotMeta(i))nS++;
+ const sb=$('#bSlots');if(sb)sb.textContent=`Kayıt slotları (${nS}/16)`;
+ $('#bCont').classList.toggle('hide',!has);$('#bCont').disabled=!has;
+ if(has)$('#bCont').textContent=`Devam et · ${d.name} (${CLASSES[d.cls].n}, Sv ${d.lvl})`;
+}
 function stars(n){return'<span><i>'+'◆'.repeat(n)+'</i><u>'+'◆'.repeat(5-n)+'</u></span>';}
-function renderCreate(){const C=CLASSES[SELCLS];
+function renderCreate(){if(!classPlayable406(SELCLS))SELCLS='sovalye';const C=CLASSES[SELCLS];
  $('#createO').style.setProperty('--class-ink',C.rc);
- $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k];return`<button class="clsc${k===SELCLS?' on':''}" aria-pressed="${k===SELCLS}" data-cls="${k}" style="--cc:${c.rc}"><svg class="cem" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg><span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(', ')}</small></span></button>`;}).join('');
+ $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" data-cls="${k}" style="--cc:${c.rc}"${ok?'':' disabled aria-disabled="true"'}><svg class="cem" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(', ')}</small></span></button>`;}).join('');
  $('#clsInfo').innerHTML=`<h3 style="color:${C.rc}">${C.n}</h3><p>${C.d}</p><div class="cbars">${[['Hasar',C.stars.dmg,'#ff7a3a'],['Dayanıklılık',C.stars.def,'#c8a878'],['Hız',C.stars.spd,'#7ae07a'],['Zorluk',C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
   <div class="sub">${C.sk.length} beceri · ilk dördü:</div><div class="skr">${C.sk.slice(0,4).map(k=>`<span title="${esc(SKILLS[k].d)}"><svg viewBox="0 0 24 24" style="color:${ELC[SKILLS[k].el]}">${ICON[SKILLS[k].ic]}</svg>${SKILLS[k].n}</span>`).join('')}</div>`;
  $('#cCloak').innerHTML=CLOAKS.map((c,i)=>`<button class="sw${i===SELCLOAK?' on':''}" aria-pressed="${i===SELCLOAK}" data-ck="${i}" style="background:#${(c||C.look.cloak).toString(16).padStart(6,'0')}" aria-label="Pelerin ${i+1}"></button>`).join('');
- $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{SELCLS=b.dataset.cls;previewChar();renderCreate();if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
+ $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{if(!classPlayable406(b.dataset.cls))return;SELCLS=b.dataset.cls;previewChar();renderCreate();if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
  $$('#cCloak [data-ck]').forEach(b=>b.onclick=e=>{SELCLOAK=+b.dataset.ck;previewChar();renderCreate();if(!e.detail)$('#cCloak .on').focus({preventScroll:true});});}
-function previewChar(){const name=$('#cName').value;
+function previewChar(){if(!classPlayable406(SELCLS))SELCLS='sovalye';const name=$('#cName').value;
  if(P?.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}
  // Class selection is data and portrait only; the selected class GLB is loaded by the
  // cinematic or startGame, never by a second 3D preview underneath.
  P=newPlayer(SELCLS,name,SELCLOAK);
 }
 function showCreate(){MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');previewChar();renderCreate();}
-function startGame(p,fresh){P=p;buildPlayerRig();calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;
+function startGame(p,fresh){if(!classPlayable406(p?.cls))return;P=p;buildPlayerRig();calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;
  if(fresh){const C=CLASSES[P.cls];const w=makeGear(1,0,'weapon');const b=BASES.weapon.find(x=>x.n===C.start);w.base=b.n;w.m=b.m;w.cls=b.cls;w.imp={};for(const k in b.imp)w.imp[k]=b.imp[k][0];w.name=b.n;P.eq.weapon=w;
   P.eq.armor=makeGear(1,0,'armor');P.inv.push(makeGear(1,1,'boots'));P.inv[0].unid=false;}
  calcStats();P.hp=ST.maxHp;MODE='play';$('#startO').classList.add('hide');$('#createO').classList.add('hide');$('#hud').classList.remove('hide');hudLayout();refreshSkillBtns();
  switchZone(TOWN,{x:30,z:32.8});updateCamera(0,true);
  if(fresh){banner('Kül Kalesi',`${esc(P.name)}, ${CLASSES[P.cls].n}`);after(3.8,()=>msg(T16('İlk bölgeye <b>Kül Kuyusu</b> üzerinden in.','Enter the first area through the <b>Ash Well</b>.')));}else banner('Hoş geldin',esc(P.name));save();}
-$('#bNew').onclick=()=>{try{auInit();let e=-1;for(let i=0;i<NSLOT;i++)if(!slotMeta(i)){e=i;break;}if(e<0){showSlots('Tüm slotlar dolu — birini silip yer aç.');return;}setSlot(e);showCreate();}catch(e){__showErr('Yeni karakter: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};$('#bSlots').onclick=()=>{auInit();showSlots();};$('#bCont').onclick=()=>{auInit();const p=loadSave();if(p)startGame(p,false);};
+$('#bNew').onclick=()=>{try{auInit();let e=-1;for(let i=0;i<NSLOT;i++)if(!slotMeta(i)){e=i;break;}if(e<0){showSlots('Tüm slotlar dolu — birini silip yer aç.');return;}setSlot(e);showCreate();}catch(e){__showErr('Yeni karakter: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};$('#bSlots').onclick=()=>{auInit();showSlots();};$('#bCont').onclick=()=>{auInit();const p=loadSave();if(classPlayable406(p?.cls))startGame(p,false);};
 $('#cBack').onclick=()=>showTitle();$('#cName').addEventListener('input',()=>{$('#cName').classList.remove('bad');$('#cErr').textContent='';});$('#cName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#cGo').click();}});
-$('#cGo').onclick=()=>{try{auInit();const n=$('#cName').value.trim();if(n.length<2){const i=$('#cName');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('#cErr').textContent=n.length?'İsim en az 2 harf olmalı':'⚠ Lütfen bir isim giriniz';sfx('ui_err');try{i.focus();}catch(x){}return;}const p=newPlayer(SELCLS,n.slice(0,16),SELCLOAK);if(P&&P.rig){scene.remove(P.rig.root);}startGame(p,true);
+$('#cGo').onclick=()=>{try{if(!classPlayable406(SELCLS)){$('#cErr').textContent=classSoon406();return;}auInit();const n=$('#cName').value.trim();if(n.length<2){const i=$('#cName');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('#cErr').textContent=n.length?'İsim en az 2 harf olmalı':'⚠ Lütfen bir isim giriniz';sfx('ui_err');try{i.focus();}catch(x){}return;}const p=newPlayer(SELCLS,n.slice(0,16),SELCLOAK);if(P&&P.rig){scene.remove(P.rig.root);}startGame(p,true);
  try{if(MOBILE||typeof SHIP176!=='undefined'&&SHIP176.active)return;document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}}catch(e){__showErr('Başlat: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};
 $('#cName').addEventListener('input',()=>{if(P)P.name=$('#cName').value;});
 setInterval(save,15000);

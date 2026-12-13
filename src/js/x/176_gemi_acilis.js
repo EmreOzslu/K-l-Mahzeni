@@ -140,6 +140,7 @@ function shipRender176(a){
  catch(e){console.warn('gemi176 çizim',e);try{a.stage.dispose();}catch(_){}a.stage=null;a.castFailed=true;a.ui.classList.remove('scene176');a.ui.classList.add('noStage176');a.caption.hidden=true;}
 }
 {const _start=startGame;startGame=function(p,fresh){
+ if(!classPlayable406(p?.cls))return;
  if(!fresh||!p||SHIP176.pass||typeof MODE==='undefined'||MODE!=='create')return _start.apply(this,arguments);
  if(SHIP176.active)return;
  const args=arguments,self=this;
