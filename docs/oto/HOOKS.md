@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-390 fonksiyon sarılıyor, toplam 1470 sarmalayıcı.
+390 fonksiyon sarılıyor, toplam 1472 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -125,6 +125,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `hudLayout` | 09b_hud.js | 5 | 47_fix → 80_mobile → 80_mobile → 87_portrait → 39_arena |
 | `pickup` | 08_events.js | 5 | 47_fix → 63_inis → 121_ozet → 349_avci_mocap_pickup → 380_sovalye_elden_alma |
 | `msg` | 09_ui.js | 5 | 47_fix → 48_ui2 → 49_kahya → 128_ilkadim → 270_ilk15 |
+| `aimTarget` | 07_combat.js | 5 | 56_flow → 60_final → 99zzz_di15b → 99zzzzzzzz_rot21 → 430_fare_kilit |
 | `llPush` | 47_fix.js | 5 | 76_r1 → 80_mobile → 99zzz_di15f → 99zzzzzz_r3 → 68_katman |
 | `drawMap` | 09b_hud.js | 5 | 77_r2 → 99y_nav11 → 99zzzzzzz_mmic16 → 99zzzzzzzzzzzzz_kale21 → 30_son |
 | `loadSave` | 10_main.js | 5 | 99i_safe10 → 99w_cls10 → 99zzz_di15f → 99zzzzzzzzzzz_net25 → 263_kayit |
@@ -142,7 +143,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `propMesh` | 06_world.js | 4 | 22_assets → 95_col10 → 72_varlik → 76_faz1 |
 | `w4Intro` | 40_wave4.js | 4 | 42_vo → 99k_prolog10 → 99zzzzzzzzzzzzzz_intro27 → 176_gemi_acilis |
 | `mSpeed` | 07c_mastery.js | 4 | 56_flow → 94_grip10 → 99zzz_di15b → 99zzz_di15e |
-| `aimTarget` | 07_combat.js | 4 | 56_flow → 60_final → 99zzz_di15b → 99zzzzzzzz_rot21 |
 | `hitstop` | 03_engine.js | 4 | 56_flow → 85_feel → 99zzz_v12 → 39_arena |
 | `spawnZone` | 07_combat.js | 4 | 67_balance → 84_regions2 → 89_perf10 → 99x_bal11 |
 | `disposeRig` | 04_rig.js | 4 | 76_r1 → 99zzzzzzz_fps17 → 37_imza → 170_sovalye |
@@ -236,6 +236,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `prfFrame25` | 99zzzzzzzzzzz_prf25.js | 2 | 260_rota → 338_kare_tampon |
 | `prfStart25` | 99zzzzzzzzzzz_prf25.js | 2 | 260_rota → 338_kare_tampon |
 | `prfText25` | 99zzzzzzzzzzz_prf25.js | 2 | 260_rota → 338_kare_tampon |
+| `v` | 223_yeni_zirh.js | 2 | 262_hasar → 430_fare_kilit |
 | `mUpdate` | 07c_mastery.js | 1 | 13_content |
 | `uStats` | 07d_extra.js | 1 | 13_content |
 | `openGuardChest` | 08_events.js | 1 | 13_content |
@@ -447,7 +448,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `show29` | 29_halk.js | 1 | 233_npc_diyalog |
 | `upToast` | 09c_icons.js | 1 | 235_ilk_yukseltme |
 | `gmEnemy` | 04d_models.js | 1 | 257_dusman_darbe_tepkisi |
-| `v` | 223_yeni_zirh.js | 1 | 262_hasar |
 | `auInit` | 01_util.js | 1 | 265_kayitli_darbe_sesi |
 | `primary` | 215_savas_pozu.js | 1 | 265_kayitli_darbe_sesi |
 | `doPattern` | 07_combat.js | 1 | 270_patron_hamle_silueti |

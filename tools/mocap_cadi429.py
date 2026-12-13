@@ -2,7 +2,7 @@
 """Fırtına Cadısı yürüyüş ve koşu klipleri (429). Yalnız NumPy (tools/rot427.py).
 
 ACCAD / The Ohio State University Open Motion Project, CC BY 3.0:
-Female1_B03_Walk1 (iki adım, kare 58-103) ve Female1_C03_Run (bir adım, kare 4-18).
+Female1_B03_Walk1 (iki adım döngüsü, kare 58-103) ve Female1_C03_Run (bir döngü, kare 4-18).
 Kaynak: atölyedeki editor/mocap örnekleri (ham BVH oyuna girmez).
 Yöntem 379'un şövalye koşusu gibi: düz çizgiye çevrilir, yerinde oynatılır, dikiş kapatılır,
 cadi.glb iskeletine bacak boyuyla ölçeklenir; ayaklar dar (elbise), bacaklar IK ile.
