@@ -51,6 +51,17 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
+    },
+    "DOT-342": {
+      "agent": "codex",
+      "base": "a9342c9d68adae18c30e525244e72736c077d080",
+      "branch": "dot/avci342",
+      "id": "dot-avci342",
+      "paths": [
+        "src/js/x/180_oyun_hareket.js",
+        "src/js/x/342_avci_basisi.js",
+        "tools/tests/avci_basisi342.cjs"
+      ]
     }
   }
 }
