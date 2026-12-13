@@ -18,7 +18,7 @@
 | `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
 | `04c_glb.js` | GLB karakter modeli yuvası (GLB64 şu an boş: prosedürel rig kullanılıyor) | 0 |
 | `04d_models.js` | KayKit (CC0, Kay Lousberg) animated character models | 6 |
-| `05_items.js` | EŞYA: özellik atma, isimlendirme, ekipman/benzersiz/tılsım/destek üretimi, ipucu HTML, para birimi uygulama | 17 |
+| `05_items.js` | EŞYA: özellik atma, isimlendirme, ekipman/benzersiz/tılsım/destek üretimi, ipucu HTML, para birimi uygulama | 18 |
 
 ## 06–12 · Dünya, savaş, olaylar, arayüz, ana döngü, girdi, online
 
@@ -35,7 +35,7 @@
 | `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 19 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 53 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
-| `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 16 |
+| `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 17 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
 | `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 36 |
 | `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 6 |
@@ -113,7 +113,7 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `69_fps.js` | 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) | 6 |
-| `70_perf.js` | v1.8.4 Performans çekirdeği: shader ısınması, efekt havuzu, düşman LOD, ekran dışı dondurma | 6 |
+| `70_perf.js` | v1.8.4 Performans çekirdeği: shader ısınması, efekt havuzu, düşman LOD, ekran dışı dondurma | 7 |
 | `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
 | `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
@@ -185,7 +185,7 @@
 | `99zzz_i18n12.js` | Alfa 1.2+ · English / İngilizce (Ayarlar → Dil · başlık ekranında TR/EN) | 39 |
 | `99zzz_ic12.js` | Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları) | 15 |
 | `99zzz_net12.js` | Alfa 1.2 · Çevrimiçi | 5 |
-| `99zzz_perf12.js` | Alfa 1.2 · Performans | 10 |
+| `99zzz_perf12.js` | Alfa 1.2 · Performans | 14 |
 | `99zzz_rk17.js` | RK17 · Derinlik rekabeti + Geçit Taşı sekmeleri + çözünürlük bütçesi | 9 |
 | `99zzz_snd12.js` | Alfa 1.2+ · Açık kaynak ses (CC0, assets/sfx12/CREDITS.md): Kenney kayıtları mevcut ses havuzlarına ek varyant olarak girer | 3 |
 | `99zzz_tex12.js` | Alfa 1.2+ · Emre'nin doku paketleri (assets/tex/em_*: renk + türetilmiş normal + pürüzlülük, döşenebilir) | 21 |
@@ -212,7 +212,7 @@
 | `99zzzzzz_zkdx19.js` | KDX19 · Kodex'te Uyanış (Sv 50 yol) ve İlahi Uyanış (Sv 100 ilahlık) | 2 |
 | `99zzzzzzz_cls17.js` | Sınıf kimliği (CLS17): her sınıf uzaktan, siluetinden tanınsın | 19 |
 | `99zzzzzzz_dus35.js` | V1-06 · Düşman gövdeleri: kutu piyon yerine prosedürel anatomi | 15 |
-| `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 27 |
+| `99zzzzzzz_fps17.js` | FPS17 · 60 FPS: çizim çağrısı ve ilk çizim takılması | 28 |
 | `99zzzzzzz_hud16.js` | V7-35: HUD16 yerleşim iticisi (hudLay16, inline translate) kaldırıldı; HUD tek sabit düzen. Aşağıda yalnız Hata 9 (odak işareti). | 1 |
 | `99zzzzzzz_mmic16.js` | MMIC16 · Tek atlas: Hud, kasaba etiketleri ve mini haritada yazı tipinden bağımsız çizgi simgeleri. | 4 |
 | `99zzzzzzzz_en21.js` | EN21 · İngilizce modda kalan Türkçe metinler (tools/i18n_audit.py, 2026-12-03: 37 metin) | 4 |
@@ -349,7 +349,7 @@
 | `x/131_odak.js` | 131 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 9 |
 | `x/132_netlik.js` | NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır: | 2 |
 | `x/134_kk.js` | V1-08 · KayKit Dungeon Remastered (CC0) modüler duvar kiti. Zindan/harita duvarı: kutu duvar önce kurulur (çarpışma/görüş/LOW yedeği), parçalar yüklüyse kutular gizlenip | 5 |
-| `x/138_kilit.js` | KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast) | 8 |
+| `x/138_kilit.js` | KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast) | 9 |
 | `x/141_hudtek.js` | V7-35 · tek sabit HUD (baglayici). Konum/boyut: src/css/99_n141_hudtek.css (body.hud-pc / body.hud-mob). Burada: eski yerlesim yazicilari etkisiz, | 2 |
 | `x/142_zarif.js` | V7-39 · Merkez-üst bildirim kuyruğu: .tst5 .ph5 .ach5 #w1title aynı anda en çok 1; bekleyen ≤3, aynı anahtar birleşir, taşarsa en az önemli düşer. Kare başına iş yok (yalnız setTimeout). | 1 |
 | `x/144_npcyaw.js` | V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. | 0 |
@@ -542,6 +542,7 @@
 | `x/421_sovalye_gemi_bakis.js` | 421 · Ship opening, cut 6 / Knight only. ACCAD Open Motion Project | 3 |
 | `x/422_sovalye_kalkan.js` | 422 · Kalkan Hücumu — örtülü çıkış (Atölye 358, özgün elle yazılmış prova). | 6 |
 | `x/423_kayit_donemi.js` | 423 · Pause legacy save sync in the new local-only epoch. Existing | 0 |
+| `x/424_esya_kademesi.js` | İşçilik, mevcut eşya modeli üzerinde ayrı katmandır. Kalıp, iskelet, | 6 |
 | `x/426_omuz_kusagi.js` | 426 · Omuz kuşağı: GLB kahramanda köprücük kemikleri kolu izler (kürek-kol ritmi). | 3 |
 | `x/427_cadi_durus.js` | 427 · Fırtına Cadısı tam duruşu: atölyedeki gerçek mocap (şövalyenin 375 duruşunun cadı karşılığı). | 27 |
 | `x/428_vurus_agirligi.js` | 428 · Vuruş ağırlığı: Kül Şövalyesi ve Fırtına Cadısı (web sürümündeki iki sınıf). | 4 |

@@ -9,24 +9,63 @@
 
 <p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a></p>
 
+<p align="center"><img src="docs/readme/ozet-en.png" width="100%" alt="250 floors across 50 realms · 8 classes and 48 ascension paths · parties of four and the Ash Arena · browser and Android, with touch, keyboard and gamepad."></p>
+
 ## The iron cage
 
 In the square of Ash Fortress, an iron cage hangs over the well. Step inside alone or bring a party of up to four. Below you are 250 floors, a new realm every five, and a decision after each haul: take the loot home or risk one more descent.
 
-<p align="center"><img src="assets/intro/class-sovalye.webp" width="12%" alt="Ash Knight" title="Ash Knight"><img src="assets/intro/class-avci.webp" width="12%" alt="Shadow Hunter" title="Shadow Hunter"><img src="assets/intro/class-cadi.webp" width="12%" alt="Storm Witch" title="Storm Witch"><img src="assets/intro/class-bekci.webp" width="12%" alt="Chain Warden" title="Chain Warden"><img src="assets/intro/class-rahip.webp" width="12%" alt="Blood Priest" title="Blood Priest"><img src="assets/intro/class-dansci.webp" width="12%" alt="Mirror Dancer" title="Mirror Dancer"><img src="assets/intro/class-rahibe.webp" width="12%" alt="Ash Lancer" title="Ash Lancer"><img src="assets/intro/class-arbalet.webp" width="12%" alt="Iron Arbalist" title="Iron Arbalist"></p>
+<p align="center"><img src="docs/readme/kasaba.jpg" width="100%" alt="Gameplay view of the cage lift in the centre of Ash Fortress."><br><sub>Ash Fortress &nbsp; / &nbsp; The lift in the square · Earlier beta build</sub></p>
 
-The **Chain Warden** pulls enemies into reach. The **Mirror Dancer** leaves a reflection where she stood. Choose from eight classes and 48 ascension paths. Each class has 20 equipment looks, from the first pieces you find to the rare gear you bring back.
+## Eight classes
 
-<details>
-<summary><strong>Field notes</strong> · Combat, contracts and One Life</summary>
+<p align="center"><img src="docs/readme/siniflar-en.jpg" width="100%" alt="The eight classes: Ash Knight (Rage), Storm Witch (Mana), Shadow Hunter (Focus), Blood Priest (Spirit), Iron Arbalist (Powder), Ash Lancer (Focus), Chain Warden (Tension) and Mirror Dancer (Rhythm). The Ash Knight and the Storm Witch are marked as open in the web preview."></p>
 
-- Watch for a weak point, time a perfect dodge and break an elite enemy’s guard.
-- Take a contract to raise the stakes. In One Life mode, a fallen character becomes a ghost.
+The **Chain Warden** pulls enemies into reach. The **Mirror Dancer** leaves a reflection where she stood. Choose from eight classes and 48 ascension paths: a path at level 50 and a divinity at level 100, each with a rule of its own that changes how the class plays. Each class has 20 equipment looks, from the first pieces you find to the rare gear you bring back.
+
+In the web preview, the **Ash Knight** and the **Storm Witch** are open, and the other six classes are marked *coming soon* there.
+
+## The descent
+
+<p align="center"><img src="docs/readme/inis-en.png" width="100%" alt="Diagram of one realm: from the cage lift in Ash Fortress through floors one to five, with a safe room and a turning point, and a depth streak meter rising from ×1.00 to ×1.60."></p>
+
+Every realm of five floors has a rhythm. One floor holds a **turning point**: a Realm Warden with two guards and a chest behind them. Another holds a **safe room**, where health and mana return while no enemy is near. Both are chosen from the floor number, so everyone in a party meets the same realm.
+
+Going deeper without a trip home builds a **depth streak** that adds 8% loot quantity for each floor, up to 60%. Take a **contract** before you descend to raise the stakes further. In **One Life** mode, a fallen character becomes a ghost.
+
+## Combat
+
+<p align="center"><img src="docs/readme/dovus-en.png" width="100%" alt="Four combat notes: perfect dodge, break, element-coloured warnings and impact."></p>
+
+- Time a **perfect dodge** for a slowed moment and a guaranteed critical counter.
+- Watch for a weak point and **break** an elite enemy’s guard before the next break gets harder.
+- **Read the warning**: ground markers carry their element’s colour, and dangerous swings glow just before they land.
 - Share a room code to form a party, or meet another player in the arena.
 
-</details>
+## Gear and loot
 
-<p align="center"><img src="docs/readme/kasaba.jpg" width="100%" alt="Gameplay view of the cage lift in the centre of Ash Fortress."><br><sub>Ash Fortress &nbsp; / &nbsp; The lift in the square · Earlier beta build</sub></p>
+<p align="center"><img src="docs/readme/iscilik-en.png" width="100%" alt="Chart of the six craftsmanship tiers at item levels 10, 25, 40, 60, 80 and 100, giving +1, +6, +16, +36, +64 and +100."></p>
+
+<p align="center"><img src="docs/readme/ganimet-en.png" width="100%" alt="The seven rarities from Normal to Divine. Legendary follows a two-hour and Unique a ten-hour clock of active play."></p>
+
+Equipment grows in **craftsmanship** as its item level rises, and the rarest colours arrive at a steady pace rather than by luck alone. Standard bosses now aim at set chances for Rare, Legendary and Unique items instead of showering them.
+
+## Recent work
+
+<p align="center"><img src="docs/readme/mahzen-oncesonra-en.jpg" width="100%" alt="The same dungeon room before and after the December 2026 update to walls, fog, contact shadows and mobile combat markers."></p>
+
+| Area | What changed in December 2026 |
+| --- | --- |
+| **Web preview** | The Ash Knight and the Storm Witch are open in the browser. |
+| **Ash Knight** | Walking, running, turns and stops adapted from motion capture; reworked Shield Charge, Ash Charge and Battle Cry; a cloak that settles over the armour. |
+| **Combat** | Impact sparks where the blow lands, directional recoil, element-coloured warnings and a glow before dangerous swings. |
+| **Interface** | A health orb with a low-health warning, a slim experience bar, and manual equipping by default on phones. |
+| **Equipment** | Six craftsmanship tiers by item level, with ornaments that grow on the two web classes. |
+| **Loot** | Set boss loot targets and active-play clocks for Legendary and Unique drops. |
+| **Dungeon** | Turning points and safe rooms in every realm, the depth streak, and new walls, fog and contact shadows. |
+| **Performance** | Phones start on the Ultra clarity preset. On 90 Hz and faster screens, Auto frame rate tries the screen’s own rate and returns to 60 before it lowers image quality. |
+
+Many of these changes are new and still being tuned. The [patch notes](docs/oto/CHANGELOG.md) list each released build.
 
 ## Start playing
 
@@ -39,6 +78,8 @@ The **Chain Warden** pulls enemies into reach. The **Mirror Dancer** leaves a re
 
 Kül Mahzeni runs on vanilla JavaScript and three.js r147. Edit the [source](src/README.md), then regenerate the web entry point with the [build tool](tools/build.py).
 
+The [Asset Workshop](editor/README.md) runs in the browser. It holds a 3D pose studio for the eight heroes, a library of 900 motion-capture previews and a reference board for animation feedback.
+
 [Repository map](docs/README.md) · [Developer guide](docs/AGENT_QUICK.md) · [Roadmap](docs/plan/README.md) · [Design system](docs/tasarim/README.md) · [Report an issue](https://github.com/EmreOzslu/K-l-Mahzeni/issues)
 
 </details>
@@ -47,6 +88,6 @@ Kül Mahzeni runs on vanilla JavaScript and three.js r147. Edit the [source](src
 
 ### Credits and rights
 
-Emre Can Özuslu created Kül Mahzeni with AI assistance on parts of the code, artwork, sound effects and voice-over. The [asset credits](assets/CREDITS.md) list documented sources and terms for third-party material.
+Emre Can Özuslu created Kül Mahzeni with AI assistance on parts of the code, artwork, sound effects and voice-over. The [asset credits](assets/CREDITS.md) list documented sources and terms for third-party material. Some character and workshop motion is adapted from the [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) at The Ohio State University under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 <sub>© 2025–2026 Emre Can Özuslu. All rights reserved. Public access does not grant an open-source license. See the [project license](LICENSE) and the [three.js MIT notice](vendor/three-r147/LICENSE). Third-party materials retain their own terms. No affiliation or endorsement is implied.</sub>

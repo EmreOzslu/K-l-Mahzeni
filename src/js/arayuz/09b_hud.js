@@ -64,8 +64,34 @@ function refreshSkillBtns(){try{autoLoad();}catch(e){}HUDSIG=(P.load||[]).join('
 
 const HGBAR={'#oH':['#hgbH','#mbH'],'#oM':['#hgbM','#mbM']};
 function orbSet(id,f,prev){const o=$(id);if(!o)return;const v=clamp(f,0,1);const k=id+'f';const old=HC[k];if(old!==undefined&&Math.abs(old-v)<.002)return;HC[k]=v;{const lv=v.toFixed(4);o.style.setProperty('--hg-lv',lv);for(const q of (HGBAR[id]||[])){const e=$(q);if(e)e.style.setProperty('--hg-lv',lv);}}
- if(old!==undefined){if(v<old-.04){o.classList.remove('hit');void o.offsetWidth;o.classList.add('hit');}else if(v>old+.03){o.classList.remove('gain');void o.offsetWidth;o.classList.add('gain');}}}
+ if(old!==undefined){
+  const fx=v<old-.04?'hit':v>old+.03?'gain':'';
+  if(fx){
+   if(!o.classList.contains(fx))o.classList.add(fx);
+   else{o.classList.remove(fx);requestAnimationFrame(()=>o.classList.add(fx));}
+  }
+ }}
 function fmtN(n){n=Math.max(0,Math.floor(n));return n>=10000?(n/1000).toFixed(n>=100000?0:1)+'k':''+n;}
+/* Süre ve doluluk değiştiğinde simgeleri ve görselleri yeniden oluşturma. */
+function buffSlot09(row,index,name,col,t,mx){
+ let node=row.children[index];
+ if(!node){
+  node=document.createElement('div');node.className='bf';
+  node.innerHTML='<img alt=""><i></i><u></u><b></b><span></span>';
+  node.firstChild.src=HUDIMG.FB;row.appendChild(node);
+ }
+ if(node._name!==name||node._col!==col){
+  node._name=name;node._col=col;node.style.setProperty('--c',col);
+  node.children[1].textContent=name.slice(0,1);node.lastChild.textContent=name;
+ }
+ const h=mx?Math.round((1-t/mx)*100):0;
+ if(node._h!==h){node._h=h;node.children[2].style.height=h+'%';}
+ const sec=t>=60?Math.floor(t):Math.ceil(t),minutes=t>=60;
+ if(node._sec!==sec||node._minutes!==minutes){
+  node._sec=sec;node._minutes=minutes;
+  node.children[3].textContent=minutes?Math.floor(t/60)+':'+String(sec%60).padStart(2,'0'):'0:'+String(sec).padStart(2,'0');
+ }
+}
 function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0')||{}).firstChild))refreshSkillBtns();
  const hpFrac=ST.maxHp>0?P.hp/ST.maxHp:0,visibleWarning=hpFrac<.35&&!P.dead;
  const hpLabel=fmtN(Math.ceil(P.hp)),hpPct=Math.max(hpFrac>0?1:0,Math.round(clamp(hpFrac,0,1)*100));
@@ -102,10 +128,12 @@ function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0'
  for(let i=0;i<2;i++){const c=P.charms[i],ok=i<ST.charm&&c;setS('#f'+(i+2),'--f',ok?P.charmCh[i].toFixed(3):'0');setT('#f'+(i+2)+' b',ok?c.name.slice(0,2):'');const e=$('#f'+(i+2));{const _t=ok?c.name:(i<ST.charm?'Boş tılsım yuvası':'Kilitli');if(e.title!==_t)e.title=_t;}e.classList.toggle('out',!ok);}
  {const n=partyN();$('#bNet').classList.toggle('on',n>1);setT('#netN',n>1?n:'');}
  $('#bPas').classList.toggle('glow',P.treePts>0||(P.ascPts>0&&P.acts>0));
- let bh='';const bf=(n,c,t,mx)=>{bh+=`<div class="bf" style="--c:${c}"><img src="${HUDIMG.FB}" alt=""><i>${esc(n.slice(0,1))}</i><u style="height:${mx?Math.round((1-t/mx)*100):0}%"></u><b>${t!=null?(t>=60?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:'+String(Math.ceil(t)).padStart(2,'0')):''}</b><span>${esc(n)}</span></div>`;};
- for(const k in P.buff){if(P.buff[k]>0){const n=P.buffN[k]||{n:k,c:'#ddd'};HC['bmx'+k]=Math.max(HC['bmx'+k]||0,P.buff[k]);bf(n.n,n.c,P.buff[k],HC['bmx'+k]);}else HC['bmx'+k]=0;}
- if(P.ail.chill>0)bf('Soğuk','#8fe0ff',P.ail.chill);if(P.ail.frozen>0)bf('Donmuş','#8fe0ff',P.ail.frozen);if(P.ail.ign>0)bf('Tutuşma','#ff9a4a',P.ail.ign);if(P.ail.shock>0)bf('Şok','#f0e070',P.ail.shock);
- setH('#buffs',bh);
+ const buffRow=$('#buffs');let buffN=0;
+ if(buffRow){
+ for(const k in P.buff){if(P.buff[k]>0){const n=P.buffN[k]||{n:k,c:'#ddd'};HC['bmx'+k]=Math.max(HC['bmx'+k]||0,P.buff[k]);buffSlot09(buffRow,buffN++,n.n,n.c,P.buff[k],HC['bmx'+k]);}else HC['bmx'+k]=0;}
+ if(P.ail.chill>0)buffSlot09(buffRow,buffN++,'Soğuk','#8fe0ff',P.ail.chill);if(P.ail.frozen>0)buffSlot09(buffRow,buffN++,'Donmuş','#8fe0ff',P.ail.frozen);if(P.ail.ign>0)buffSlot09(buffRow,buffN++,'Tutuşma','#ff9a4a',P.ail.ign);if(P.ail.shock>0)buffSlot09(buffRow,buffN++,'Şok','#f0e070',P.ail.shock);
+ while(buffRow.childElementCount>buffN)buffRow.lastElementChild.remove();
+ }
  let tg=Z&&Z.bossE&&!Z.bossE.dead?Z.bossE:null;if(!tg&&Z){let bd=9;for(const e of Z.enemies)if(!e.dead&&(e.rar>=2)&&e.aggro){const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;tg=e;}}}
  if(tg){setS('#bb','display','block');$('#bb').classList.toggle('boss',tg.rar===3);setH('#bbN',`<span style="color:${tg.rar===3?'#ff9a4a':'#ffef6a'}">${esc(tg.name)}</span>`);setH('#bbA',tg.aff.map(a=>`<span style="color:${ELITE[a].c}">${ELITE[a].n}</span>`).join(' · ')+(tg.ail.stunned>0?' <b style="color:#fff0b0">SERSEMLEDİ</b>':''));
   const hf=(Math.max(0,tg.hp/tg.max)*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(HC.bbg||100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(Math.min(1,tg.ail.stunB)*100).toFixed(1)+'%');}else setS('#bb','display','none');

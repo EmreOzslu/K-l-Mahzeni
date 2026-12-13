@@ -11,7 +11,11 @@ const KL138={rt:null,qs:null,qc:null,qm:null,ok:null,w:0,h:0,v:null,busy:false,s
 function kv138(){const k=null;return k==null?10:Math.max(0,Math.min(30,+k||0));}
 function cv138(){const k=null;return k==null?40:Math.max(0,Math.min(80,+k||0));}
 function lock138(){try{return !renderSafe03&&mode132()==='ultra'&&!TV10;}catch(e){return false;}}
-function on138(){return !renderSafe03&&(kv138()>0||cv138()>0);}
+function on138(){
+ // Dengeli mobilde süre bütçesi aşılınca ara hedef ve tam ekran geçişi atlanır.
+ if(autoMobile03&&FGOV.lv>=1&&mode132()==='dengeli')return false;
+ return !renderSafe03&&(kv138()>0||cv138()>0);
+}
 /* ---- 1) DPR kilidi ---- */
 {const _db=dprBase10;dprBase10=function(){if(lock138())return Math.min(devicePixelRatio||1,3);return _db.apply(this,arguments);};}
 {const _fa=fgApply;fgApply=function(){if(!lock138())return _fa.apply(this,arguments);const o=FG_PR.slice();for(let i=0;i<FG_PR.length;i++)FG_PR[i]=1;try{return _fa.apply(this,arguments);}finally{for(let i=0;i<o.length;i++)FG_PR[i]=o[i];}};}

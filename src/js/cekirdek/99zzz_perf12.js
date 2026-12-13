@@ -9,7 +9,12 @@ function resOf12(root,S){root.traverse(o=>{if(o.geometry)S.g.add(o.geometry);con
 function freeZone12(z){if(!z||z===TOWN||z===Z)return;try{const keep=resOf12(TOWN.group,{g:new Set(),m:new Set(),t:new Set()});if(Z&&Z.group)resOf12(Z.group,keep);if(P&&P.rig)resOf12(P.rig.root,keep);
   const RGs=new Set(Object.values(typeof RG!=='undefined'?RG:{}));const S=resOf12(z.group,{g:new Set(),m:new Set(),t:new Set()});for(const e of z.enemies||[])if(e&&e.rig&&e.rig.root)resOf12(e.rig.root,S);for(const o of z.ground||[])if(o&&o.g&&o.g.isObject3D)resOf12(o.g,S);let n=0;
   for(const g of S.g)if(!keep.g.has(g)&&!RGs.has(g)){g.dispose();n++;}for(const m of S.m)if(!keep.m.has(m)){m.dispose();n++;}for(const t of S.t)if(!keep.t.has(t)&&!(t.userData&&t.userData.cache12)&&!(t.image&&(t.image.src||t.image instanceof (window.ImageBitmap||Object)))){t.dispose();n++;}PF12.stats.freed=(PF12.stats.freed||0)+n;}catch(e){console.warn('free12',e);}}
-{const _dz=disposeZone;disposeZone=function(z){const r=_dz.apply(this,arguments);if(z&&z!==TOWN)setTimeout(()=>freeZone12(z),1200);return r;};}
+{const _dz=disposeZone;disposeZone=function(z){const r=_dz.apply(this,arguments);if(z&&z!==TOWN){
+ CUL12.L=CUL12.L.filter(im=>im.parent&&im.parent!==z.group);
+ z.group?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});
+ z.fine12=null;
+ setTimeout(()=>freeZone12(z),1200);
+}return r;};}
 /* --- r128'de InstancedMesh sınır küresi yok: örnek konumlarından küre hesapla, kare başına elle kamera elemesi --- */
 const CUL12={L:[],fr:new THREE.Frustum(),pm:new THREE.Matrix4(),s:new THREE.Sphere()};
 /* r128: aynı malzemeyi paylaşan örneklerden biri instanceColor taşıyıp diğeri taşımazsa program paylaşımı yüzünden null özniteliğe takılır
@@ -19,8 +24,99 @@ function icFixAll12(root){if(root)root.traverse(icFix12);}
 function sph12(im){icFix12(im);const m=new THREE.Matrix4(),p=new THREE.Vector3(),b=new THREE.Box3();if(!im.geometry.boundingSphere)im.geometry.computeBoundingSphere();const gr=im.geometry.boundingSphere.radius;
  for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);p.setFromMatrixPosition(m);b.expandByPoint(p);}const c=new THREE.Vector3();b.getCenter(c);let r=0;for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);p.setFromMatrixPosition(m);const sc=m.getMaxScaleOnAxis();r=Math.max(r,p.distanceTo(c)+gr*sc);}
  im.userData.sph12=new THREE.Sphere(c,r);im.frustumCulled=false;CUL12.L.push(im);}
-{const _rn=render;render=function(){try{if(CUL12.L.length){CUL12.pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);CUL12.fr.setFromProjectionMatrix(CUL12.pm);let w=0;
-  for(const im of CUL12.L){if(!im.parent)continue;CUL12.L[w++]=im;const sp=im.userData.sph12;CUL12.s.copy(sp).applyMatrix4(im.parent.matrixWorld);im.visible=CUL12.fr.intersectsSphere(CUL12.s);}CUL12.L.length=w;}}catch(e){}return _rn.apply(this,arguments);};}
+/* Görüşe giren bir hücrenin içindeki örnekler hâlâ bütün katı çizebiliyor.
+   Yalnız statik grupları süz. Tam diziler oyun kodunda kalır, GPU için
+   görünür sıra değişince sadece değişen aralığı yükle. */
+function fineList12(z){
+ const list=[];
+ for(const o of z.group.children){
+  if(!o.isInstancedMesh||!o.instanceColor||o.count<2||o.material.transparent||
+     !(o.userData.fine12||o.userData.ch12)||o.geometry.parameters?.radialSegments===4)continue;
+  const g=o.geometry;
+  if((g.index||g.attributes.position).count*o.count<2400)continue;
+  list.push({o,n:o.count,ids:null,used:0,active:false});
+ }
+ return z.fine12=list;
+}
+function fineInit12(b){
+ const o=b.o,g=o.geometry,n=o.count,m=new THREE.Matrix4(),box=new THREE.Box3(),s=new THREE.Sphere();
+ if(!g.boundingBox)g.computeBoundingBox();
+ b.bounds=new Float32Array(n*4);
+ for(let i=0;i<n;i++){
+  o.getMatrixAt(i,m);
+  box.copy(g.boundingBox).applyMatrix4(m).getBoundingSphere(s);
+  s.center.toArray(b.bounds,i*4);b.bounds[i*4+3]=s.radius+.04;
+ }
+ b.ids=new Int32Array(n).fill(-1);
+ b.matrix=o.instanceMatrix.array;b.color=o.instanceColor.array;
+ b.drawM=new Float32Array(b.matrix.length);b.drawC=new Float32Array(b.color.length);
+ b.mv=o.instanceMatrix.version;b.cv=o.instanceColor.version;b.used=0;
+}
+const FINE12={local:new THREE.Matrix4(),fr:new THREE.Frustum()};
+function fineDraw12(b,pm){
+ const o=b.o;
+ if(!o.visible||!o.parent)return;
+ const M=o.instanceMatrix,C=o.instanceColor;
+ if(o.count!==b.n||(o.castShadow&&renderer.shadowMap.enabled)){
+  // Shadow maps and resized sets need the complete, original GPU buffers.
+  if(b.ids){
+   b.ids=null;
+   M.updateRange.count=C.updateRange.count=-1;
+   M.needsUpdate=C.needsUpdate=true;
+  }
+  return;
+ }
+ if(!b.ids||M.version!==b.mv||C.version!==b.cv)fineInit12(b);
+ const planes=FINE12.fr.setFromProjectionMatrix(FINE12.local.multiplyMatrices(pm,o.matrixWorld)).planes;
+ const A=b.bounds,ids=b.ids;
+ let n=0,lo=b.n,hi=-1;
+ outer:for(let i=0,j=0;i<b.n;i++,j+=4){
+  const x=A[j],y=A[j+1],z=A[j+2],r=-A[j+3];
+  for(let p=0;p<6;p++){
+   const f=planes[p],v=f.normal;
+   if(v.x*x+v.y*y+v.z*z+f.constant<r)continue outer;
+  }
+  if(n>=b.used||ids[n]!==i){
+   ids[n]=i;if(n<lo)lo=n;hi=n;
+   for(let l=0;l<16;l++)b.drawM[16*n+l]=b.matrix[16*i+l];
+   for(let l=0;l<3;l++)b.drawC[3*n+l]=b.color[3*i+l];
+  }
+  n++;
+ }
+ b.used=n;b.active=true;o.count=n;
+ if(!n){o.visible=false;return;}
+ M.array=b.drawM;C.array=b.drawC;
+ if(hi>=lo){
+  M.updateRange.offset=lo*16;M.updateRange.count=(hi-lo+1)*16;M.needsUpdate=true;
+  C.updateRange.offset=lo*3;C.updateRange.count=(hi-lo+1)*3;C.needsUpdate=true;
+  b.mv=M.version;b.cv=C.version;
+ }
+}
+function fineRestore12(b){
+ if(!b.active)return;
+ const o=b.o;o.count=b.n;o.visible=true;
+ o.instanceMatrix.array=b.matrix;o.instanceColor.array=b.color;b.active=false;
+}
+{const _rn=render;render=function(){
+ const list=Z?.kind==='dungeon'?(Z.fine12||fineList12(Z)):null;
+ try{
+  if(CUL12.L.length||list){
+   camera.updateMatrixWorld();
+   CUL12.pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);CUL12.fr.setFromProjectionMatrix(CUL12.pm);
+   let w=0;
+   for(const im of CUL12.L){
+    if(!im.parent)continue;
+    CUL12.L[w++]=im;
+    if(im.parent!==Z?.group)continue;
+    CUL12.s.copy(im.userData.sph12).applyMatrix4(im.parent.matrixWorld);
+    im.visible=CUL12.fr.intersectsSphere(CUL12.s);
+   }
+   CUL12.L.length=w;
+   if(list)for(const b of list)fineDraw12(b,CUL12.pm);
+  }
+  return _rn.apply(this,arguments);
+ }finally{if(list)for(const b of list)fineRestore12(b);}
+};}
 /* --- parçalı InstancedMesh --- */
 function chunkInst12(z){if(!z||!z.group)return;const C=PF12.chunk;const m=new THREE.Matrix4(),p=new THREE.Vector3(),c=new THREE.Color();
  for(const o of z.group.children.slice()){if(!o.isInstancedMesh||o.count<300||o.userData.ch12||o.userData.keep12)continue;const B=new Map();

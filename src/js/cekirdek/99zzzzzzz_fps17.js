@@ -76,7 +76,7 @@ function dyn17(r,s){const m=s.m;if(m.parent!==s.p||m.geometry!==s.g||m.geometry.
  let p=m;while(p&&p!==r.root){if(!p.visible)return true;p=p.parent;}return !p;}
 function heal17(r){let bad=null;for(const s of r.s17)if(dyn17(r,s))(bad||(bad=[])).push(s.m);if(!bad)return;
  const ol=r.ol17c;unsk17(r);if(ol){const old=[];r.root.traverse(o=>{if(o.userData.ol===1&&o.isMesh&&!o.isSkinnedMesh&&o.material&&o.material.side===THREE.BackSide&&o.material.isMeshBasicMaterial)old.push(o);});for(const o of old)o.parent.remove(o);}for(const m of bad)m.userData.dyn17=1;FPS17.st.heal++;sk17(r);if(ol&&r.sk17){r.ol=null;outline(r,ol[0],ol[1]);}}
-XTICK.push(()=>{const A=FPS17.rigs;for(let k=0;k<3&&A.length;k++){FPS17.ri=(FPS17.ri+1)%A.length;const r=A[FPS17.ri];
+XTICK.push(()=>{const A=FPS17.rigs;for(let k=0,limit=Math.min(3,A.length);k<limit&&A.length;k++){FPS17.ri=(FPS17.ri+1)%A.length;const r=A[FPS17.ri];
  if(!r.root.parent&&!(typeof P!=='undefined'&&P.rig===r)){A.splice(FPS17.ri,1);continue;}if(r.sk17)heal17(r);}});
 /* dış hat: birleşmiş iskelette her SkinnedMesh için GPU'da normal boyunca itilmiş tek kabuk (parça başına kabuk yerine) */
 function olSk17(c,th){const k=c+'|'+th;let m=FPS17.olm[k];if(m)return m;m=new THREE.MeshBasicMaterial({color:c,side:THREE.BackSide});
@@ -136,8 +136,25 @@ function bars17(){const A=BAR17.A;for(let i=0;i<A.length;i++)A[i].count=0;if(!Z|
    (bölgenin dizilerinin işaret ettiği her şey), düşman/müttefik iskeletleri, saydam ve çoklu malzemeli parçalar hiç girmez.
    Taramada (kare başına 40 parça) yer/geometri/malzeme/görünürlük değişen parça çıkarılır, hücresi yeniden kurulur. ---- */
 const DEC17={DYN:/^(enemies|allies|brk|inter|tele|hazards|anim|emit|labels|decals|ground|corpses|fx|proj|loot|drops|items|npcs|pets|traps|doors|chests)/i,cell:16,S:[],i:0,st:{parts:0,meshes:0,heal:0},M:new THREE.Matrix4()};
-function decKey17(m){if(Object.prototype.hasOwnProperty.call(m,'onBeforeCompile'))return m.uuid;const h=c=>c?c.getHex():'';
- return [m.type,m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshBasicMaterial?'vc':h(m.color),m.map?m.map.uuid:'',h(m.emissive),m.emissiveIntensity,m.side,m.flatShading,m.shininess,h(m.specular),m.normalMap?m.normalMap.uuid:'',m.bumpMap?m.bumpMap.uuid:'',m.fog,m.opacity,m.alphaTest,m.wireframe,m.depthWrite,m.depthTest,m.toneMapped].join('|');}
+// Aynı taş/ahşap malzemesini kontrol ederken her kare 40 uzun metin üretme.
+const decKeys17=new WeakMap();
+function decKey17(m){
+ if(Object.prototype.hasOwnProperty.call(m,'onBeforeCompile'))return m.uuid;
+ const d=decKeys17.get(m),e=m.emissive,s=m.specular;
+ const c=m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshBasicMaterial?null:m.color;
+ if(d&&d.type===m.type&&d.map===m.map&&d.normalMap===m.normalMap&&d.bumpMap===m.bumpMap&&
+  d.er===e?.r&&d.eg===e?.g&&d.eb===e?.b&&d.sr===s?.r&&d.sg===s?.g&&d.sb===s?.b&&
+  d.r===c?.r&&d.g===c?.g&&d.b===c?.b&&d.emissiveIntensity===m.emissiveIntensity&&d.side===m.side&&
+  d.flatShading===m.flatShading&&d.shininess===m.shininess&&d.fog===m.fog&&d.opacity===m.opacity&&
+  d.alphaTest===m.alphaTest&&d.wireframe===m.wireframe&&d.depthWrite===m.depthWrite&&
+  d.depthTest===m.depthTest&&d.toneMapped===m.toneMapped)return d.key;
+ const h=c=>c?c.getHex():'';
+ const key=[m.type,m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshBasicMaterial?'vc':h(m.color),m.map?m.map.uuid:'',h(m.emissive),m.emissiveIntensity,m.side,m.flatShading,m.shininess,h(m.specular),m.normalMap?m.normalMap.uuid:'',m.bumpMap?m.bumpMap.uuid:'',m.fog,m.opacity,m.alphaTest,m.wireframe,m.depthWrite,m.depthTest,m.toneMapped].join('|');
+ const {type,map,normalMap,bumpMap,emissiveIntensity,side,flatShading,shininess,fog,opacity,alphaTest,wireframe,depthWrite,depthTest,toneMapped}=m;
+ decKeys17.set(m,{key,type,map,normalMap,bumpMap,emissiveIntensity,side,flatShading,shininess,fog,opacity,alphaTest,wireframe,depthWrite,depthTest,toneMapped,
+  er:e?.r,eg:e?.g,eb:e?.b,sr:s?.r,sg:s?.g,sb:s?.b,r:c?.r,g:c?.g,b:c?.b});
+ return key;
+}
 function decOk17(m,root){const t=m.material;if(!m.isMesh||m.isInstancedMesh||m.isSkinnedMesh||!t||Array.isArray(t)||t.transparent||t.vertexColors||t.aoMap||t.lightMap||t.envMap||m.morphTargetInfluences||m.userData.dyn17||m.userData.own)return false;
  const a=m.geometry&&m.geometry.attributes;if(!a||!a.position||!a.normal||a.position.itemSize!==3)return false;let p=m;while(p&&p!==root){if(!p.visible)return false;p=p.parent;}return p===root;}
 function decBuild17(c){/* c: {L:[src], mesh, root} → geometriyi kur */const inv=DEC17.M.copy(c.root.matrixWorld).invert();const M=new THREE.Matrix4();let n=0;
@@ -159,7 +176,7 @@ function dec17(z){if(!z||!z.group||(typeof SET!=='undefined'&&SET.dec17===false)
  }catch(e){console.warn('dec17',e);}}
 function decDyn17(s){const m=s.m;if(m.parent!==s.p||m.geometry!==s.g||m.material!==s.t||m.geometry.attributes.position.version!==s.v)return true;
  const e=m.matrixWorld.elements,b=s.e;for(let i=0;i<16;i++)if(Math.abs(e[i]-b[i])>1e-4)return true;let p=m;while(p&&p!==s.c.root){if(!p.visible)return true;p=p.parent;}if(!p)return true;return (m.material.color?m.material.color.getHex():0)!==s.cl||decKey17(m.material)!==s.k;}
-XTICK.push(()=>{const S=DEC17.S;if(!S.length||!Z)return;for(let k=0;k<40&&S.length;k++){DEC17.i=(DEC17.i+1)%S.length;const s=S[DEC17.i];const c=s.c;
+XTICK.push(()=>{const S=DEC17.S;if(!S.length||!Z)return;for(let k=0,limit=Math.min(40,S.length);k<limit&&S.length;k++){DEC17.i=(DEC17.i+1)%S.length;const s=S[DEC17.i];const c=s.c;
  if(c.z!==Z){continue;}if(!decDyn17(s))continue;
  S.splice(DEC17.i,1);s.m.layers.set(0);s.m.userData.dyn17=1;c.L.splice(c.L.indexOf(s),1);DEC17.st.heal++;
  if(c.L.length<2){for(const r of c.L){r.m.layers.set(0);const j=S.indexOf(r);if(j>=0)S.splice(j,1);}c.L.length=0;if(c.mesh){c.root.remove(c.mesh);c.mesh.geometry.dispose();c.mesh=null;}}else decBuild17(c);}});

@@ -41,7 +41,7 @@ return}
 if(!Z||Z.kind!=='dungeon'){if(EO113.el)eoHide113()
 return}
 eoBuild113()
- const W=innerWidth,H=innerHeight,cx=W/2,cy=H/2
+ const W=VP03.w,H=VP03.h,cx=W/2,cy=H/2
 /* iç çerçeve: üst çubuklar/harita ve alt tuş şeridinin içinde */
  const hx=W*(W<H?.40:.42),hyT=H*(W<H?.30:.30),hyB=H*(W<H?.20:.24),m=6
  const T=eoTargets113()

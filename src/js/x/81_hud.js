@@ -10,7 +10,7 @@ function menuIco81(){for(const id of['drwb10','bMenu26']){const b=document.getEl
 setInterval(menuIco81,1000);
 /* saat hapı: ml17'nin altına */
 const HD81={t:0,pos:''};
-XTICK.push(()=>{const n=performance.now();if(n<HD81.t||MODE!=='play')return;HD81.t=n+1000;const t=document.getElementById('tl77'),m=document.getElementById('mmw');if(!t||!m)return;
+XTICK.push(()=>{const n=performance.now();if(n<HD81.t||MODE!=='play')return;HD81.t=n+1000;if(document.body.classList.contains('hud-pc')||document.body.classList.contains('hud-mob'))return;const t=document.getElementById('tl77'),m=document.getElementById('mmw');if(!t||!m)return;
  const r=m.getBoundingClientRect(),l=document.getElementById('ml17');const lr=l?l.getBoundingClientRect():null;
  const top=Math.round(lr&&lr.height?Math.max(r.top,lr.bottom+3):r.top+2),right=Math.round(innerWidth-r.left+4);
  /* V3-19: dar dikeyde süre etiketi sol üst sayaçlara (#xhud2) ve can satırına (#pst10) biniyordu → onların altına iner */

@@ -159,7 +159,7 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
  /* 4) objeler: duvar diplerine, köşelere kümelenmiş */
  const props=B.props.slice(0,lite?3:5);props.forEach((pk,pi)=>{const P5=prop5(pk);const want=Math.round((pk==='sarco'||pk==='statue'||pk==='obelisk'?6:pk==='web'||pk==='banner'?10:16)*(W*H/4900)*(lite?.6:1));
   const cand=nearW.filter(([x,y,w])=>okSpot(x,y)&&hash2(x,y,id+pi*97)<.5&&(pk==='web'?w>=2:true));shuffle(cand);const L=cand.slice(0,want);if(!L.length)return;
-  const im=new THREE.InstancedMesh(P5.g,P5.m,L.length);im.frustumCulled=false;L.forEach(([x,y],k)=>{let ox=0,oz=0;const wx=z.grid[y*W+x-1]===1?-1:z.grid[y*W+x+1]===1?1:0,wz=z.grid[(y-1)*W+x]===1?-1:z.grid[(y+1)*W+x]===1?1:0;ox=wx*.28;oz=wz*.28;
+  const im=new THREE.InstancedMesh(P5.g,P5.m,L.length);im.userData.fine12=1;im.frustumCulled=false;L.forEach(([x,y],k)=>{let ox=0,oz=0;const wx=z.grid[y*W+x-1]===1?-1:z.grid[y*W+x+1]===1?1:0,wz=z.grid[(y-1)*W+x]===1?-1:z.grid[(y+1)*W+x]===1?1:0;ox=wx*.28;oz=wz*.28;
    const face=Math.atan2(-wx,-wz);E.set(0,pk==='web'||pk==='banner'?face:R(0,6),0);q.setFromEuler(E);const sc=pk==='web'?1:R(.8,1.25);p.set(x+.5+ox,0,y+.5+oz);s.set(sc,sc,sc);m.compose(p,q,s);im.setMatrixAt(k,m);
    if(im.instanceColor!==undefined){c.setRGB(R(.85,1.1),R(.85,1.05),R(.85,1.05));im.setColorAt(k,c);}});z.group.add(im);});
  /* 5) uçurum boşluğu + köprüler */
