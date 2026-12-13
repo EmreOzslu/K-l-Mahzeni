@@ -2909,9 +2909,30 @@ body.pan14 #soz28,body.pnlo10 #soz28,body.cin27 #soz28{display:none!important}
  html.android296 body.hud-mob #hud #ctx{font-size:8.5px!important}
 }
 
-#kmWellLoad297[hidden]{display:none!important}
-#kmWellLoad297{position:fixed;z-index:9000;left:50%;top:50%;transform:translate(-50%,-50%);width:min(22rem,78vw);min-height:5.2rem;box-sizing:border-box;display:flex;align-items:center;gap:.85rem;padding:.85rem 1rem;border:1px solid #735b42;border-radius:7px;background:linear-gradient(90deg,#15100df5,#1c1412c9 68%,#191514b5),url('assets/intro/ship2-hold.webp') center 54% / cover,#17110f;box-shadow:0 10px 28px #050303c4;color:#f6e5c7;font:600 .9rem/1.3 KMCinzel,Georgia,serif;pointer-events:none;text-shadow:0 1px 3px #100906}
-#kmWellLoad297 b{width:1rem;height:1rem;flex:none;transform:rotate(45deg);border:1px solid #e2a061;background:#6f341f;box-shadow:0 0 12px #ea7b396b,inset 0 0 0 3px #331811}
+#kmWellLoad297[hidden],#kmWellLoad297 [hidden]{display:none!important}
+#kmWellLoad297{
+ position:fixed;z-index:9001;inset:0;display:grid;place-items:center;box-sizing:border-box;
+ padding:max(18px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+ overflow:hidden;background:#100d0c;color:#f2e3ca;outline:none;touch-action:none;
+ font-family:KMCinzel,Georgia,serif;
+}
+#kmWellLoad297 .loadArt297{
+ position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#100d0cfa 0%,#100d0ce0 36%,#100d0c80 74%,#100d0ca8 100%),
+  linear-gradient(0deg,#100d0ced,transparent 55%),var(--load-art297, radial-gradient(ellipse at 74% 39%,#463326,#14100d 66%)) center / cover;
+}
+#kmWellLoad297 .loadCopy297{
+ position:relative;width:min(42rem,100%);box-sizing:border-box;
+ padding:clamp(.9rem,3.8vh,2.2rem) clamp(.95rem,3vw,2.3rem);
+ border-inline-start:1px solid #b6855a;text-shadow:0 2px 9px #070504;
+}
+#kmWellLoad297 small{display:block;color:#d8ab7a;font-size:clamp(.63rem,2.6vh,.83rem);font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+#kmWellLoad297 h2{margin:.25em 0 .15em;color:#f3e5cd;font-size:clamp(1.32rem,5.7vh,3.2rem);font-weight:650;line-height:1.12}
+#kmWellLoad297 p{margin:.5em 0 0;max-inline-size:42ch;font:400 clamp(.75rem,3.4vh,1.05rem)/1.44 Georgia,serif;color:#ddd0b9}
+#kmWellLoad297 cite{display:block;margin-top:.55em;color:#bba58a;font:italic .75rem/1.32 Georgia,serif}
+#kmWellLoad297 [role=status]{display:flex;align-items:center;gap:.66em;margin-top:clamp(.75rem,4vh,1.7rem);color:#d0ad88;font-size:clamp(.68rem,2.8vh,.84rem)}
+#kmWellLoad297 [role=status] b{width:.45em;height:.45em;flex:none;border:1px solid #cf9967;background:#76462e;transform:rotate(45deg)}
+#kmWellLoad297 [role=status] em{font-style:normal}
 
 /* x29 · kale halkı konuşma kartı (oyun durmaz; uzaklaşınca kapanır) */
 #halk29{position:fixed;display:none;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;width:min(520px,92vw);max-height:min(58vh,420px);overflow:auto;padding:10px 12px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,16,.95),rgba(18,13,9,.95));border:1px solid rgba(200,168,110,.45);color:#ecdcc0;font:14px/1.42 'Alegreya Sans',sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.55)}
@@ -3038,6 +3059,14 @@ html body #hud #slots #s0 .oz436.p{animation:oz436p .26s ease-out}
  html body #hud #slots #s0 .oz436,html body #hud #slots #s0 .oz436 u i{transition:none}
  html body #hud #slots #s0 .oz436.p{animation:none}
 }
+
+.ostrel453{display:grid;gap:.38rem;margin:.4rem 0 1rem}
+.ostrel453>h3{margin:0;color:#e9cc9e}
+.ostrel453>p{margin:.15rem 0 .42rem}
+.ostrel453 details{padding:.56rem .7rem;border:1px solid #a68c5c45;border-radius:.24rem;background:#241d1d80}
+.ostrel453 summary{cursor:pointer;color:#e0cfb5;line-height:1.3}
+.ostrel453 details p{margin:.55rem 0;line-height:1.45}
+.ostrel453 a{color:#e5c587;text-decoration:underline;text-underline-offset:.2em}
 
 /* DUZ45 · mobil HUD çakışmaları (tools/hud.py: 7 kalıcı → 0)
    1) Konuşma kutusu (#dlg) yerleşimi 81_hud.css'te tek kaynak; dikey bölge satırı (#ml17) 99_n01.css'te.
@@ -48837,54 +48866,140 @@ const ASH274=(()=>{
  return {tick};
 })();
 
-/* Ash Well loading: let one frame paint without deferring the floor API itself. */
-{
- const orig=renderPanel,wired=new WeakSet();
- let card=null,queued=false,pref=null;
- const art='assets/intro/ship2-hold.webp';
- const well=()=>MODE==='play'&&PANEL==='npc'&&NPCK==='wp';
- function open(){
-  if(!card){
-   card=document.createElement('aside');card.id='kmWellLoad297';card.hidden=true;
-   card.setAttribute('role','status');card.innerHTML='<b aria-hidden="true"></b><span></span>';
-   document.body.append(card);
-  }
-  card.lastElementChild.textContent=T16('Mahzen hazırlanıyor…','Preparing the crypt…');
-  card.hidden=false;
+/* 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si.
+   Kart görünürken oyun saati, girdiler, düşmanlar, süreli hasar ve XTICK durur. */
+const LOADCARD297=(()=>{
+ const cards=new Map(),holdMs=3150;
+ const enActs=['Ash Crypt','Muffled Catacombs','Pale Forest','Crimson Foundry','Bone Cathedral'];
+ let card,job=null,resumeFrame=false;
+ const text=(x)=>Array.isArray(x)?T16(x[0]||'',x[1]||x[0]||''):'';
+ function register(id,data){
+  if(!/^(town|dungeon|(?:act|boss|floor)-\d+)$/.test(id)||!data||typeof data!=='object')return false;
+  const {art,lore,credit}=data;
+  if(art&&!/^assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.(?:avif|webp|png|jpg|jpeg)$/i.test(art))return false;
+  cards.set(id,{...(art?{art}:{}),...(Array.isArray(lore)?{lore}:{}),...(Array.isArray(credit)?{credit}:{})});return true;
  }
- function drawThen(work,valid){
-  if(queued)return;
-  if(document.hidden){if(valid())return work();return;}
-  queued=true;open();
+ function destination(kind,f){
+  if(kind==='town')return {id:'town',title:T16('Kül Kalesi','Ash Keep'),caption:T16('Kasabaya dönüş','Returning to town')};
+  f=clamp(Math.trunc(Number(f)||1),1,MAXFLOOR);
+  const act=floorAct(f),ff=floorFF(f),boss=ff===FLOORS_PER_ACT;
+  return {id:'floor-'+f,act,boss,title:T16(ACTS[act].n,enActs[act]||ACTS[act].n),
+   caption:boss?T16('Patron katı · '+ff,'Boss floor · '+ff):T16(ff+'. kat','Floor '+ff)};
+ }
+ function node(){
+  if(card)return card;
+  card=document.createElement('aside');card.id='kmWellLoad297';card.hidden=true;card.tabIndex=-1;
+  card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','loadTitle297');
+  card.innerHTML='<i class="loadArt297" aria-hidden="true"></i><div class="loadCopy297"><small></small><h2 id="loadTitle297"></h2><p hidden></p><cite hidden></cite><span role="status"><b aria-hidden="true"></b><em></em></span></div>';
+  document.body.append(card);return card;
+ }
+ function setCopy(d,q){
+  const n=node(),c=n.lastElementChild,[label,title,lore,credit,status]=c.children;
+  const m=d.id==='town'?cards.get('town')||{}:{...cards.get('dungeon'),...cards.get('act-'+d.act),...(d.boss?cards.get('boss-'+d.act):null),...cards.get(d.id)};
+  n.dataset.destination=d.id;label.textContent=d.caption;title.textContent=d.title;
+  lore.textContent=text(m.lore);lore.hidden=!lore.textContent;
+  credit.textContent=text(m.credit);credit.hidden=!credit.textContent;
+  status.lastElementChild.textContent=T16('Bölge hazırlanıyor…','Preparing the area…');
+  n.style.removeProperty('--load-art297');
+  if(!m.art)return;
+  // Only one destination image, and never leave the player waiting for it.
+  const image=new Image();image.decoding='async';image.fetchPriority='low';
+  image.onload=()=>{if(job===q)n.style.setProperty('--load-art297','url("'+m.art+'")');};
+  image.src=m.art;
+ }
+ function release(){releaseGfx69();if(typeof IBUF!=='undefined')IBUF.i=-1;INP.lockE=null;INP.padAim=false;}
+ const eligible=()=>MODE==='play'&&P&&!P.dead&&Z&&!NET.on&&!Z.pvp&&!GFX69.lost;
+ const visible=()=>!document.hidden&&!(typeof landscapeBlock87==='function'&&landscapeBlock87());
+ function retire(q,keepFocus=true){
+  clearTimeout(q.timer);job=null;node().hidden=true;
+  release();resumeFrame=true;
+  if(keepFocus&&q.focus?.isConnected&&q.focus!==document.body&&!q.focus.closest('[hidden],.hide'))q.focus.focus({preventScroll:true});
+ }
+ function finish(q){
+  if(job!==q)return;
+  if(!eligible()||P!==q.p||Z!==q.z||SLOT!==q.slot){retire(q,false);return;}
+  if(!visible()){schedule(q);return;}
+  // Leave the native synchronous call chain (including rewards and save) intact.
+  // The overlay is hidden before that call, not after it.
+  q.commit=true;node().hidden=true;
+  try{q.work();}
+  catch(e){console.warn('Zone loading',e);msg(T16('Bölge açılamadı. Yeniden dene.','Could not enter the area. Try again.'));}
+  finally{retire(q);}
+ }
+ function schedule(q){
+  clearTimeout(q.timer);q.timer=0;q.seen=visible();const ticket=++q.ticket;
+  if(!q.seen)return;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   try{if(valid())work();}
-   catch(e){console.warn('Well loading',e);msg(T16('Mahzene inilemedi. Kuyudan yeniden dene.','Could not enter the crypt. Try the well again.'));}
-   finally{queued=false;card.hidden=true;}
+   if(job!==q||q.ticket!==ticket||!visible())return;
+   q.timer=setTimeout(()=>finish(q),holdMs);
   }));
  }
- function bind(b){
-  const click=b.onclick;if(wired.has(b)||typeof click!=='function')return;
-  wired.add(b);
-  b.onclick=function(e){
-   if(!well()||NET.on)return click.call(this,e);
-   if(queued||K21.desc)return;
-   const p=P,z=Z,same=()=>P===p&&Z===z&&MODE==='play'&&!P.dead&&!NET.on;
-   const cage=!K21.go&&K21.cinOn&&SET.k21cin!==false&&Z===TOWN&&K21.cage&&Math.hypot(P.x-K21.cx,P.z-K21.cz)<=11;
-   if(!cage)return drawThen(()=>click.call(this,e),()=>same()&&well()&&b.isConnected);
-   const result=click.call(this,e),d=K21.desc;
-   if(d&&typeof d.run==='function'){const run=d.run;d.run=()=>drawThen(run,same);}
-   return result;
-  };
+ function queue(d,work){
+  const q={p:P,z:Z,slot:SLOT,work,focus:document.activeElement,shown:false,commit:false,ticket:0,timer:0};
+  job=q;
+  // Some portal calls arrive midway through an already-running update.
+  // Paint/freeze only at the next task boundary, after its final native tick.
+  queueMicrotask(()=>{
+   if(job!==q)return;
+   if(!eligible()||P!==q.p||Z!==q.z||SLOT!==q.slot){job=null;return;}
+   q.shown=true;release();FGOV.grace=Math.max(FGOV.grace,performance.now()+6500);
+   setCopy(d,q);node().hidden=false;node().focus({preventScroll:true});schedule(q);
+  });
  }
- renderPanel=function(){
-  const result=orig.apply(this,arguments);
-  if(well()){
-   if(!pref){pref=new Image();pref.decoding='async';pref.fetchPriority='low';pref.src=art;}
-   document.querySelectorAll('#pBody [data-wp]').forEach(bind);
+ const paused=()=>!!job?.shown&&!job.commit&&!NET.on;
+ const priorLoop=loop;loop=function(now){
+  if(job&&NET.on){retire(job,false);}
+  if(paused()){
+   if(job.seen!==visible())schedule(job);
+   last=now;requestAnimationFrame(loop);return;
   }
-  return result;
+  // A queued rAF can carry a timestamp older than the expensive scene build.
+  // Rebase on that frame itself, not performance.now() inside the timer.
+  if(resumeFrame){last=now;resumeFrame=false;}
+  return priorLoop.apply(this,arguments);
  };
-}
+ const priorHit=enemyHitPlayer;enemyHitPlayer=function(){if(!paused())return priorHit.apply(this,arguments);};
+ for(const type of ['keydown','keyup','pointerdown','pointerup','touchstart','touchend','click','wheel','contextmenu']){
+  addEventListener(type,e=>{
+   if(!paused())return;
+   if(e.cancelable&&!e.ctrlKey&&!e.metaKey)e.preventDefault();e.stopImmediatePropagation();
+  },{capture:true,passive:false});
+ }
+ document.addEventListener('visibilitychange',()=>{if(job?.shown)schedule(job);});
+ // Town/return already use a timed portal wipe. At the loading handoff,
+ // keep its native protection but don't add a second asynchronous gap.
+ const warp=pwarp;pwarp=function(fn){
+  if(job?.commit&&!NET.on){P.ifr=Math.max(P.ifr||0,1.4);return fn();}
+  return warp.apply(this,arguments);
+ };
+ const floor=enterFloor,town=goTown,back=returnToDungeon;
+ enterFloor=function(f){
+  if(job&&!job.commit&&!NET.on)return;
+  if(job?.commit||!eligible())return floor.apply(this,arguments);
+  if(K21.desc)return;
+  const d=destination('dungeon',f),args=arguments,self=this;
+  const cage=!K21.go&&K21.cinOn&&SET.k21cin!==false&&Z===TOWN&&K21.cage&&Math.hypot(P.x-K21.cx,P.z-K21.cz)<=11;
+  if(cage){
+   const r=floor.apply(self,args),desc=K21.desc;
+   if(desc&&typeof desc.run==='function'){
+    const run=desc.run;desc.run=()=>{if(eligible()&&!job)queue(d,run);};
+   }
+   return r;
+  }
+  queue(d,()=>floor.apply(self,args));
+ };
+ goTown=function(){
+  if(job&&!job.commit&&!NET.on)return;
+  if(job?.commit||!eligible()||Z===TOWN)return town.apply(this,arguments);
+  const args=arguments,self=this;queue(destination('town'),()=>town.apply(self,args));
+ };
+ returnToDungeon=function(){
+  if(job&&!job.commit&&!NET.on)return;
+  if(job?.commit||!eligible()||!DZ||Z===DZ)return back.apply(this,arguments);
+  const args=arguments,self=this;queue(destination('dungeon',DZ.floor),()=>back.apply(self,args));
+ };
+ return {register};
+})();
 
 /* REF800 · Edit authored posture accents only. Native contact, action clock,
    arm slots, and neutral keyframes stay owned by the existing animation rig. */
@@ -55865,6 +55980,53 @@ const OZGUN441={
  }catch(e){}
  return out;
 };}
+
+/* 453 — Ostrel wiki canon. No hidden truths or story spoilers in the opening chapter. */
+const OSTREL453=(()=>{
+ const releaseWiki='https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/';
+ // Keep these pairs in sync with the public wiki headings, not older rumours.
+ const places=[
+  {id:'kale',slot:'g-01',art:'assets/artbook/g-01.webp',
+   label:['Kül Kalesi','Ashen Keep'],time:['Kara Yağış’ın üçüncü günü','Day three of the Blackfall'],
+   lore:['Kül Kalesi, Ostrel’in Batı Kıyısı’nda. Eski haritalarda adı hâlâ Brorest.','Ashen Keep stands on Ostrel’s West Coast. Old maps still call it Brorest.']},
+  {id:'meydan-ve-kuyu',slot:'g-02',art:'assets/artbook/g-02.webp',
+   label:['Meydan ve Kül Kuyusu','The Square and the Ash Well'],time:['Meydan halkası','The Square Ring'],
+   lore:['Meydanın taşları kışın bile ılıktır. Büyük Kapak’tan geriye, kafesin dibinde çatlak parçalar kaldı.','The square’s stones stay warm even in winter. Cracked fragments of the Great Lid remain below the cage.']},
+  {id:'kul-mahzeni-katlar-1-50-kulun-on-muhru',slot:'g-05',art:'assets/artbook/g-05.webp',
+   label:['Kül Mahzeni','Ash Crypt'],time:['İlk iniş','The first descent'],
+   lore:['İlk elli kat, Külün On Mührü diye anılır. Derine inenler duvarlara iz bırakır.','The first fifty floors are known as the Ten Seals of Ash. Those who descend leave marks on the walls.']}
+ ];
+ const entries=[
+  {title:['Dört halka','Four rings'],text:['Merkezde Meydan, ardından Konsey, Kazanç ve Rıhtım. Kafes, kale halkını birbirine bağlayan inişin kapısı.','The Square lies at the center, surrounded by the Council, Fortune, and Harbor rings. The cage is the town’s gateway below.'],id:'dort-halka'},
+  {title:['İki kül','Two kinds of ash'],text:['Kuyudan sıcak kül yükselir; dağlardan yayılan soğuk kül gökten iner. Şimdi ikisi birlikte yağıyor.','Warm ash rises from the well; cold ash from the mountains falls from above. Now both fall together.'],id:'iki-kul'},
+  {title:['Rıhtımdaki ilk adım','First steps at the harbor'],text:['Rehber Thyra gelenleri karşılar. Kaleye çıktığında ilk uğrağın demirci Aldrek olsun.','Thyra greets those who arrive. At the keep, make the smith Aldrek your first stop.'],id:'rehber-thyra'}
+ ];
+ const lang=a=>T16(a[0],a[1]);
+ const link=id=>releaseWiki+'#'+id;
+ const version=()=>'<section class="ostrel453"><h3>'+esc(T16('Batı Kıyı Kroniği','Chronicle of the West Coast'))+'</h3><p class="xnote">'+esc(T16('Kül Kalesi’ne yeni gelenler için. Derin mahzenlerin sırlarını açmaz.','For newcomers to Ashen Keep. No revelations about the deeper floors.'))+'</p>'+[...places.map(x=>({title:x.label,text:x.lore,id:x.id})),...entries].map(x=>'<details><summary>'+esc(lang(x.title))+'</summary><p>'+esc(lang(x.text))+'</p><a href="'+link(x.id)+'" target="_blank" rel="noopener">'+esc(T16('Dünya vikisinde oku','Read in the world wiki'))+'</a></details>').join('')+'</section>';
+ function install(loader){
+  if(!loader?.register)return false;
+  const [town,square,crypt]=places;
+  loader.register('town',{art:town.art,lore:town.lore,credit:town.label});
+  loader.register('dungeon',{art:square.art,lore:square.lore,credit:square.label});
+  loader.register('act-0',{art:crypt.art,lore:crypt.lore,credit:crypt.label});
+  loader.register('floor-1',{art:square.art,lore:square.lore,credit:square.label});
+  const acts=[
+   ['06',['Boğuk Katakomblar','Muffled Catacombs'],['Su basmış manastır mezarlığında suyun altından bir çan duyulur.','A bell can be heard beneath the water in the flooded monastery graveyard.']],
+   ['07',['Solgun Orman','Pale Forest'],['Yeraltındaki renksiz ormanın kökleri tavandan sarkar.','The roots of a colorless underground forest hang from the ceiling.']],
+   ['08',['Kızıl Dökümhane','Crimson Foundry'],['Köz ışığı karanlık geçitlerde eski döküm izlerini gösterir.','Ember light reveals old cast marks along the dark passages.']],
+   ['09',['Kemik Katedrali','Bone Cathedral'],['Derindeki bu katedralde taşın yerini kemik sütunlar alır.','In this cathedral deep below, pillars of bone stand in place of stone.']]
+  ];
+  acts.forEach(([slot,credit,lore],i)=>loader.register('act-'+(i+1),{art:'assets/artbook/g-'+slot+'.webp',credit,lore}));
+  return true;
+ }
+ return {version,install};
+})();
+{
+ const original453=storyHTML;
+ storyHTML=function(){return OSTREL453.version()+original453.apply(this,arguments);};
+ if(typeof LOADCARD297!=='undefined')OSTREL453.install(LOADCARD297);
+}
 
 })();
 </script>
