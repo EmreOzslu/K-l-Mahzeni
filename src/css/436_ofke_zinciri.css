@@ -1,0 +1,21 @@
+/* 436 · Öfke zinciri sayacı: temel saldırı düğmesinin üstünde, kesintisiz 3'lü kombo sayısı (8'de bitiriş).
+   Düğmenin dokunma alanına girmez (pointer-events yok), boşken gizli. Pirinç çerçeve, son iki adımda kor kırmızısı. */
+html body #hud #slots #s0 .oz436{
+ position:absolute;left:50%;bottom:calc(100% + 6px);z-index:9;pointer-events:none;
+ display:flex;flex-direction:column;align-items:center;gap:3px;min-width:42px;padding:3px 6px 4px;border-radius:7px;
+ background:#100e0bed;box-shadow:0 0 0 1px #ab815c99,0 2px 6px #0008;
+ opacity:0;transform:translateX(-50%) translateY(3px);transition:opacity .18s,transform .18s;
+}
+html body #hud #slots #s0 .oz436.on{opacity:1;transform:translateX(-50%) translateY(0)}
+html body #hud #slots #s0 .oz436 b{font:700 11px/1 var(--f-ui,inherit);color:#e8d2a8;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+html body #hud #slots #s0 .oz436 u{display:block;width:34px;height:3px;border-radius:2px;background:#3a2e24;overflow:hidden;text-decoration:none}
+html body #hud #slots #s0 .oz436 u i{display:block;width:100%;height:100%;background:#c99a5c;transform-origin:left center;transform:scaleX(var(--k436,0));transition:transform .15s}
+html body #hud #slots #s0 .oz436.hot{box-shadow:0 0 0 1px #d0603a,0 0 10px #b0341a88}
+html body #hud #slots #s0 .oz436.hot b{color:#ffb27a}
+html body #hud #slots #s0 .oz436.hot u i{background:#e0602e}
+html body #hud #slots #s0 .oz436.p{animation:oz436p .26s ease-out}
+@keyframes oz436p{0%{transform:translateX(-50%) scale(1.22)}100%{transform:translateX(-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ html body #hud #slots #s0 .oz436,html body #hud #slots #s0 .oz436 u i{transition:none}
+ html body #hud #slots #s0 .oz436.p{animation:none}
+}
