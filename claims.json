@@ -41,6 +41,16 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "DOT-326": {
+      "agent": "codex",
+      "base": "d7207a60ced7dfd67a575850d5532c77c1cc22a9",
+      "branch": "dot/avci326",
+      "id": "dot-avci326",
+      "paths": [
+        "src/js/x/326_avci_inis.js",
+        "tools/tests/avci_inis326.cjs"
+      ]
     }
   }
 }
