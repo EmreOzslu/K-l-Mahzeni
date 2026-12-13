@@ -30,7 +30,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=root)) as s,
     expect(p.locator('h1')).to_have_text('3B Poz Atölyesi')
     expect(p.locator('#share-pose')).to_be_enabled(timeout=25000)
     expect(p.locator('#hero')).to_have_value('avci')
-    assert p.locator('#clip option').count() == 66
+    assert p.locator('#clip option').count() == 65
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
     def change(selector,val):
         p.locator(selector).evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));}", str(val))
@@ -88,7 +88,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=root)) as s,
             name=p.locator('#hero option[value='+k+']').inner_text()
             p.locator('#hero').select_option(k)
             expect(p.locator('#share-pose')).to_be_enabled(timeout=25000)
-            assert p.locator('#clip option').count()==66
+            assert p.locator('#clip option').count()==65
             expect(p.locator('#model-status')).to_contain_text(name+' · Nöbet',timeout=25000)
             p.wait_for_function("a=>document.querySelector('#view canvas').toDataURL()!==a",arg=previous,timeout=8000)
             p.wait_for_timeout(120)
@@ -97,6 +97,6 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=root)) as s,
     assert not errors,errors
     print(b.browser_type.name,'mobile taps, model, timeline, joint rotation, hip offset, repeatable original pose, JPEG and 2-board handoff verified')
     if not os.environ.get('KM_WEBKIT'):
-        print('Eight real classes loaded with 66 clips each (30 prior + 36 new)')
+        print('Eight real classes loaded with 65 clips each (30 prior + 35 new)')
     c.close()
     b.close()

@@ -1,4 +1,4 @@
-/* 345 · 36 distinct workshop choreographies. Deliberate pose accents on top of each
+/* 345 · 35 distinct workshop choreographies. Deliberate pose accents on top of each
    class's own proven movement bank; no captured data, no live-game hook. */
 'use strict';
 window.KMCommonMoves=(()=>{
@@ -43,8 +43,6 @@ window.KMCommonMoves=(()=>{
   [0,'alert',.38],[.22,'turn_r',.14,[-2,-5,-1,3,-12,7],[-7,0,6,11],[3,-4,-9,-3],[-3,-15,-3]],[.53,'turn_r',.62,[4,-9,3,5,19,-10],[-15,-8,9,22],[-3,12,-4,15],[2,15,4]],[.78,'turn_r',.91,[2,-3,1,3,10,-5]],[1,'alert',.42]]);
  add(2,'fren_kac','Geri adımla toparlan',1.35,false,false,[
   [0,'idle',.70],[.22,'evade_l',.23,[-3,-5,-4,-8,11,5],[-19,8,-5,22],[-5,-3,12,14],[4,11,1]],[.49,'back',.47,[2,-8,-10,-12,-4,-5],[-10,0,-7,15],[-10,0,7,15],[11,-3,0]],[.76,'recover',.73,[0,-4,0,8,0,0]],[1,'alert',.60]]);
- add(3,'egil','Çömel ve kalk',1.62,false,true,[
-  [0,'idle',.3],[.22,'idle',.33,[0,-9,2,14,0,0],[-12,0,-6,15],[-12,0,6,15],[4,0,0]],[.52,'idle',.5,[0,-28,-4,29,0,0],[-26,0,-9,24],[-26,0,9,24],[13,0,0]],[.69,'idle',.62,[0,-21,-3,24,0,0],[-19,0,-7,24],[-19,0,7,24],[12,0,0]],[1,'idle',.79]]);
  add(3,'kucuk_atla','Küçük sıçra, yumuşak in',1.52,false,false,[
   [0,'idle',.26],[.18,'guard',.34,[0,-10,3,15,0,0],[-16,0,-6,17],[-16,0,6,17],[4,0,0]],[.38,'dash',.49,[0,24,10,-12,4,4],[-28,4,-13,20],[-22,-4,15,22],[-6,0,0]],[.55,'dash',.58,[0,18,12,-5,2,-2],[-16,0,-13,19],[-16,0,13,19]],[.70,'stop',.40,[0,-13,6,17,0,0],[-14,0,-10,22],[-14,0,10,22],[7,0,0]],[1,'idle',.68]]);
  add(3,'sert_inis','Sert inişte yükü karşıla',1.40,false,false,[

@@ -49,8 +49,9 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as s,syn
     expect(p.locator('#play')).to_be_enabled(timeout=17000)
     expect(p.locator('#clip')).to_have_value('ortak_fren')
     assert p.locator('#clip optgroup').count()==7
-    assert p.locator('#clip option').count()==66
-    expect(p.locator('#clip-count')).to_contain_text('36 yeni')
+    assert p.locator('#clip option').count()==65
+    assert p.locator('#clip option[value=ortak_egil]').count()==0
+    expect(p.locator('#clip-count')).to_contain_text('35 yeni')
     def snap():return p.locator('#view canvas').evaluate('c=>c.toDataURL()')
     canvas=snap()
     p.locator('#time').evaluate("(e)=>{e.value='470';e.dispatchEvent(new Event('input'));}")
@@ -64,13 +65,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as s,syn
         if cls!='avci':
             p.locator('#hero').select_option(cls)
             expect(p.locator('#play')).to_be_enabled(timeout=20000)
-        assert p.locator('#clip option').count()==66
+        assert p.locator('#clip option').count()==65
         rows=p.evaluate('window.test345()')
-        assert len(rows)==36 and len({tuple(x[3]) for x in rows})==36
+        assert len(rows)==35 and len({tuple(x[3]) for x in rows})==35
         assert all(.65<x[1]<4 and x[2]>.028 for x in rows),[(x[0],x[2]) for x in rows if x[2]<=.028]
         for n,d,m,angles,loop in rows:
             if loop:assert max(abs(a-b) for a,b in zip(angles[:63],angles[-63:]))<54,(cls,n)
-        print(cls, '36 distinct animated seven-frame sequences, range',round(min(r[2] for r in rows),3),round(max(r[2] for r in rows),3),flush=True)
+        print(cls, '35 distinct animated seven-frame sequences, range',round(min(r[2] for r in rows),3),round(max(r[2] for r in rows),3),flush=True)
     assert not errs,errs
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
     b.close()
