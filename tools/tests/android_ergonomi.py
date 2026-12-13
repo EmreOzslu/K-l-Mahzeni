@@ -51,7 +51,7 @@ def measure(browser, server, page_html, ua, sizes):
     pg = ctx.new_page()
     pg.set_default_timeout(20000)
     errs = []
-    pg.on("pageerror", lambda err: errs.append(str(err)))
+    pg.on("pageerror", lambda err: errs.append(getattr(err,'stack',str(err))))
     pg.add_init_script("""localStorage.setItem('km2set', JSON.stringify({q:'low',sound:false}));
       localStorage.setItem('km_s1_seen','1'); localStorage.setItem('km_ver_seen','qa');""")
     pg.goto(f"{origin}/?lang=tr", wait_until="domcontentloaded")
@@ -60,7 +60,7 @@ def measure(browser, server, page_html, ua, sizes):
     pg.evaluate("""() => androidTest296(`
        loop=()=>{};
        for(const a of document.querySelectorAll('#kmnew,#s1intro,#dly5'))a.remove();
-       P={x:30,z:32.8,dead:false};Z=TOWN;MODE='play';
+       P=newPlayer(Object.keys(CLASSES)[0],'Yayın Botu',0);P.x=30;P.z=32.8;Z=TOWN;MODE='play';
        IN27.on=false;REH96.on=false;K21.desc=null;
        $('#hud').classList.remove('hide');
        document.querySelector('#cmbfx').innerHTML='<small>KOMBO</small><b>MÜKEMMEL</b>';
@@ -75,7 +75,7 @@ def measure(browser, server, page_html, ua, sizes):
           document.body.classList.toggle('hud-mob',mobile);
           document.body.classList.toggle('hud-pc',!mobile);
           const pos = androidTest296(`(()=>{
-            cam.zoom=1; cam.shake=cam.px=cam.pz=CLA.x=CLA.z=0;
+            cam.zoom=1; IN27.on=false; REH96.on=false; K21.desc=null; cam.shake=cam.px=cam.pz=CLA.x=CLA.z=0;
             updateCamera(0,true);
             const h=camera.position.y,b=camera.position.z-cam.z;
             const dist=Math.hypot(h,b), pitch=Math.atan2(h,b); const state=[MODE,!!gameView03(),IN27.on,SHIP176.active!=null,REH96.on,REH96.st,document.documentElement.classList.contains('android296')];

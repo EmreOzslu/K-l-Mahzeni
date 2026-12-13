@@ -451,4 +451,6 @@
 | `x/268_durum_silueti.js` | An effect on the enemy means the status is active, not merely that the attack used | 4 |
 | `x/269_savas_sahnesi.js` | Let decorative fog and moss recede in combat. Keep all walls and pillars | 1 |
 | `x/270_patron_hamle_silueti.js` | Boss tell artwork. Attack ownership, telegraphs, movement and damage remain | 3 |
+| `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
+| `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
 | `x/297_yukleme.js` | Ash Well loading: let one frame paint without deferring the floor API itself. | 1 |
