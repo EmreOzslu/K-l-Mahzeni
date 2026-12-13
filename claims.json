@@ -54,6 +54,16 @@
         "tools/tests/ref800.cjs",
         "docs/plan/not/REF800.md"
       ]
+    },
+    "DOT-310": {
+      "agent": "codex",
+      "base": "6b26413b602220a3fa9b27d292f1a953a08bda75",
+      "branch": "dot-310-recovery-turn",
+      "id": "dot-310-recovery-turn",
+      "paths": [
+        "src/js/x/310_savas_yon_gecisi.js",
+        "tools/tests/savas_yon310.cjs"
+      ]
     }
   }
 }
