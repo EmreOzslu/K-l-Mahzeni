@@ -81,19 +81,70 @@ function prop5(k){if(PROP5[k])return PROP5[k];const H=hg(),L=[];let col=0x8a8078
  const g=mergeParts(L);return PROP5[k]={g,m:mkMat(col,Object.assign({nomap:k==='crystal'||k==='web'},o))};}
 /* ---------- görsel kurulum (zemin, duvar, obje, ortam) ---------- */
 {const _bt=buildTiles;buildTiles=function(z){_bt.apply(this,arguments);try{const B=z.biome5;if(B&&z.kind!=='town')dress5(z,B);}catch(e){console.warn('dress5',e);}};}
+// One shared profile for cut stone. Separate face normals keep the wall
+// UV projection on a single axis per triangle, including at the chamfers.
+function masonry384(){
+ if(dress5.masonry)return dress5.masonry;
+ const pos=[],uv=[];
+ function point(a,y,r){
+  const x=[-.42,.42,.5,.5,.42,-.42,-.5,-.5][a];
+  const z=[-.5,-.5,-.42,.42,.5,.5,.42,-.42][a];
+  return [x*r,y,z*r];
+ }
+ function face(a,b,c,u,v,w){
+  pos.push(...a,...b,...c);uv.push(...u,...v,...w);
+ }
+ // Recessed wall, projecting cornice and worn top edge.
+ const layers=[[-.54,1],[.32,.987],[.375,1.02],[.448,1.02],[.5,.93]];
+ for(let j=1;j<layers.length;j++){
+  const [y,r]=layers[j-1],[h,s]=layers[j];
+  for(let i=0;i<8;i++){
+   const k=(i+1)%8,a=point(i,y,r),b=point(i,h,s),c=point(k,h,s),d=point(k,y,r);
+   const u=i%2?.1:1;
+   face(a,b,c,[0,y+.54],[0,h+.54],[u,h+.54]);
+   face(a,c,d,[0,y+.54],[u,h+.54],[u,y+.54]);
+  }
+ }
+ const top=i=>point(i,.5,.93),tex=p=>[p[0]+.5,p[2]+.5];
+ for(let i=1;i<7;i++){
+  const a=top(0),b=top(i+1),c=top(i);
+  face(a,b,c,tex(a),tex(b),tex(c));
+ }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+ return dress5.masonry=g;
+}
 function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color(),E=new THREE.Euler(),Y=new THREE.Vector3(0,1,0);
  const lite=document.body.classList.contains('mob')||(typeof FGOV!=='undefined'&&FGOV.lv>=2);
  /* 1) duvar biçimi */
  let wim=null,cim=null;z.group.children.forEach(o=>{if(!o.isInstancedMesh||o.geometry!==RG.box||!o.count)return;o.getMatrixAt(0,m);m.decompose(p,q,s);if(s.y<.2)cim=o;else if(!wim||o.count>wim.count)wim=o;});
- if(wim){/* kemik/organik duvarlar silindir (kütük) gibi duruyordu: 1. kattaki kaya biçimi, biyom tonu korunur; geometriler önbellekte (her katta yenisi üretilmez) */const st=B.wall==='bone'||B.wall==='organic'?'rock':B.wall;const GEO=dress5.G||(dress5.G={rock:rock148(),crystal:new THREE.ConeGeometry(.62,1,6),obsidian:new THREE.OctahedronGeometry(.8,0)});
-  if(GEO[st]){wim.geometry=GEO[st];}const tint=new THREE.Color(B.wt[0],B.wt[1],B.wt[2]);
+ if(wim){
+  const st=B.wall==='bone'||B.wall==='organic'?'rock':B.wall;const GEO=dress5.G||(dress5.G={rock:rock148().clone(),crystal:new THREE.ConeGeometry(.62,1,6),obsidian:new THREE.OctahedronGeometry(.8,0)});
+  // The spherical normals were switching the texture projection in the
+  // middle of a triangle. Keep the town's shared rock material untouched.
+  if(!GEO.rock.userData.planar384){
+   GEO.rock.computeVertexNormals();GEO.rock.userData.planar384=true;
+  }
+  const vault=B.wall==='bone'&&!z.world&&z.kind==='dungeon';
+  if(vault)wim.geometry=masonry384();
+  else if(GEO[st])wim.geometry=GEO[st];
+  const tint=new THREE.Color(B.wt[0],B.wt[1],B.wt[2]);
   for(let k=0;k<wim.count;k++){wim.getMatrixAt(k,m);m.decompose(p,q,s);const x=p.x,y=p.z,pl=s.x<.9,n=vnoise(x*.22,y*.22,id+11);let h=s.y,sx=s.x,sz=s.z,py,rot=0,tx=0,tz=0;
    switch(st){case'ruin':h=pl?h:(n<.28?.3+n:.6+n*1.9);break;case'terrace':h=pl?h:[.55,1.05,1.55,2.05][Math.min(3,Math.floor(n*4.4))];break;case'cathedral':h=pl?3.4:2.2+n*1.1;break;
     case'iron':h=pl?h:1.3+((Math.floor(x)+Math.floor(y))%3)*.25;break;case'ice':h=pl?h:.9+n*1.5;break;
     case'rock':h=.9+n*1.8;sx=sz=1.25+R(0,.35);rot=R(0,6);tx=R(-.3,.3);tz=R(-.3,.3);break;case'crystal':h=(.8+n*2.4)*R(.6,1.45);sx=sz=R(.7,1.5);rot=R(0,6);tx=R(-.3,.3);tz=R(-.3,.3);break;
     case'organic':h=(.7+n*1.8)*R(.75,1.3);sx=sz=R(.95,1.25);rot=R(0,6);tx=R(-.2,.2);tz=R(-.2,.2);break;case'bone':h=(.6+n*1.6)*R(.7,1.35);sx=sz=R(.8,1.2);rot=R(0,6);tx=R(-.18,.18);tz=R(-.18,.18);break;case'obsidian':h=1+n*2;sx=sz=R(1,1.3);rot=R(0,6);tx=R(-.15,.15);break;}
-   py=st==='rock'||st==='obsidian'?h*.38:h/2-.05;E.set(tx,rot,tz);q.setFromEuler(E);p.set(x,py,y);s.set(sx,h*(st==='rock'||st==='obsidian'?.62:1),sz);m.compose(p,q,s);wim.setMatrixAt(k,m);
-   if(wim.instanceColor){wim.getColorAt(k,c);c.multiply(tint);if(st==='crystal'||st==='ice')c.offsetHSL(0,0,n*.15);wim.setColorAt(k,c);}
+   // Consume the original rock variations above to keep seeded props intact.
+   if(vault){
+    h=pl?1.86:1.04+Math.round(n*4)*.135;sx=sz=pl?.88:1;
+    p.set(x,h*.5-.035,y);s.set(sx,h,sz);q.identity();
+   }else{
+    const jagged=st==='rock'||st==='obsidian';
+    py=jagged?h*.38:h/2-.05;E.set(tx,rot,tz);q.setFromEuler(E);p.set(x,py,y);s.set(sx,h*(jagged?.62:1),sz);
+   }
+   m.compose(p,q,s);wim.setMatrixAt(k,m);
+   if(wim.instanceColor){wim.getColorAt(k,c);c.multiply(tint);if(vault){c.r*=.68;c.g*=.78;c.b*=.91;}if(st==='crystal'||st==='ice')c.offsetHSL(0,0,n*.15);wim.setColorAt(k,c);}
    if(cim&&k<cim.count){if(GEO[st]){p.set(x,-9,y);s.set(.001,.001,.001);}else{p.set(x,h,y);s.set(sx+.08,.1,sz+.08);}q.identity();m.compose(p,q,s);cim.setMatrixAt(k,m);if(cim.instanceColor){cim.getColorAt(k,c);c.multiply(tint);if(st==='ice')c.setRGB(.95,.98,1.05);cim.setColorAt(k,c);}}}
   wim.instanceMatrix.needsUpdate=true;if(wim.instanceColor)wim.instanceColor.needsUpdate=true;if(cim){cim.instanceMatrix.needsUpdate=true;if(cim.instanceColor)cim.instanceColor.needsUpdate=true;}}
  /* 2) zemin rengi: biyom tonu + gürültü lekeleri */

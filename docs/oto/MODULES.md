@@ -117,7 +117,7 @@
 | `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
 | `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
-| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 25 |
+| `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 27 |
 | `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
 | `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 25 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |

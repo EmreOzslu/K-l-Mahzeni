@@ -5792,6 +5792,21 @@ html body.dun60 #dlg.thin146 .d146-dlg-x::before{
  content:"";position:absolute;inset:-33px;pointer-events:auto;
 }
 
+@layer km218 {
+/* Kilitli yuvalarda yalnızca seviye rozeti. Düğme ve açılan beceri aynı yerde kalır. */
+html body.hud-mob #hud #slots .hs.empty:has(.lkv){
+ background:transparent!important;box-shadow:none!important;border-color:transparent!important;
+ opacity:1!important;filter:none!important}
+html body.hud-mob #hud #slots .hs.empty:has(.lkv) :is(.ic,.cd,.ct,.k),
+html body.hud-mob #hud #slots .hs.empty:has(.lkv)::before,
+html body.hud-mob #hud #slots .hs.empty:has(.lkv)::after{visibility:hidden!important}
+html body.hud-mob #hud #slots .hs.empty:has(.lkv) .lkv{
+ position:absolute!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;
+ background:linear-gradient(#201c18e6,#100e0bde)!important;box-shadow:inset 0 1px #f5dda315!important;
+ border:1px solid #97784e9e;border-radius:4px;color:#e0cda9!important;width:max-content!important;
+ height:auto!important;padding:3px 5px;white-space:nowrap;font:600 11px/1.12 system-ui,sans-serif!important}
+}
+
 </style>
 </head>
 <body>
@@ -17194,12 +17209,18 @@ let W2K=0;
 /* --- 14) Sinematik atmosfer: bölge sisi, süzülen kül, bölgeye göre ton ve yankı --- */
 const W2TINT=[0x3a5a5a,0x5a3a2a,0x3a4a6a,0x5a2a3a,0x4a5a3a,0x3a3a5a];
 let W2F=null;
-function w2Fog(){if(LOW)return;if(!W2F){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');for(let i=0;i<90;i++){const x=Math.random()*256,y=Math.random()*256,r=R(20,60);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;for(const dx of[-256,0,256])for(const dy of[-256,0,256]){g.beginPath();g.arc(x+dx,y+dy,r,0,6.3);g.fill();}}
+function w2Fog(){if(LOW)return;if(!W2F){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');for(let i=0;i<90;i++){const x=Math.random()*256,y=Math.random()*256,r=R(20,60);for(let dx=-256;dx<=256;dx+=256)for(let dy=-256;dy<=256;dy+=256){
+  const cx=x+dx,cy=y+dy;
+  if(cx+r<=0||cy+r<=0||cx-r>=256||cy-r>=256)continue;
+  const gr=g.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(cx-r,cy-r,r*2,r*2);}}
   const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(3,3);const m=new THREE.Mesh(new THREE.PlaneGeometry(70,70),new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:.17,depthWrite:false,fog:true}));m.rotation.x=-Math.PI/2;m.renderOrder=2;W2F=m;}
- if(W2F.parent)W2F.parent.remove(W2F);if(!Z||Z.kind==='town')return;const col=Z.world?0x9a8a70:W2TINT[(Z.act||0)%W2TINT.length];W2F.material.color.setHex(col).multiplyScalar(1.15);W2F.position.y=Z.world?.35:.22;scene.add(W2F);}
+ if(W2F.parent)W2F.parent.remove(W2F);if(!Z||Z.kind==='town')return;const col=Z.world?0x9a8a70:W2TINT[(Z.act||0)%W2TINT.length];W2F.material.color.setHex(col).multiplyScalar(Z.world?1.15:.38);
+ W2F.material.opacity=Z.world?.17:.072;W2F.position.y=Z.world?.35:.22;scene.add(W2F);}
 XTICK.push(dt=>{for(let i=W2FX.length-1;i>=0;i--)if(W2FX[i].f())W2FX.splice(i,1);
  if(Z&&Z.w2bm){Z.w2bm.material.opacity=.16+Math.sin(T*2)*.07;Z.w2bm.rotation.y+=dt*.4;}if(Z&&!Z.w2b&&Z.exitIt&&!Z.exitIt.hidden&&Z.kind==='dungeon')w2Beacon(Z);
- if(W2F&&W2F.parent&&P){W2F.position.x=P.x;W2F.position.z=P.z;const mp=W2F.material.map;mp.offset.x=(T*.012+P.x/70*3)%1;mp.offset.y=(T*.008+P.z/70*3)%1;}
+ if(W2F&&W2F.parent&&P){
+  W2F.visible=Z?.kind!=='town'&&FGOV.lv<2&&FX13.on;
+  W2F.position.x=P.x;W2F.position.z=P.z;const mp=W2F.material.map;mp.offset.x=(T*.012+P.x/70*3)%1;mp.offset.y=(T*.008-P.z/70*3)%1;}
  /* süzülen kül */
  if(P&&Z&&Z.kind!=='town'&&!LOW&&chance(dt*(MID?6:10)))PA.emit(P.x+R(-9,9),R(3,6),P.z+R(-9,9),R(-.3,.3),R(-.5,-.2),R(-.3,.3),R(3,5),R(.035,.07),Z.world?[.55,.5,.45]:(chance(.25)?[.25,.9,.8]:[.6,.55,.5]),0,1,0);
  /* yankı: zindanda uzun, bozkırda kuru */
@@ -18809,9 +18830,24 @@ function floorCard(z){const t=(performance.now()-FST.t0)/1000;if(t<8||FST.kills<
  const d=document.createElement('div');d.id='fcard5';d.className=z.boss||z.lordArena?'boss':'';d.innerHTML=`<small>${esc(z.name||'')}</small><b>KAT ÖZETİ</b>${rows.map(r=>`<div class="${r[2]?'rec':''}"><span>${r[0]}</span><em>${r[1]}${r[2]?' ★':''}</em></div>`).join('')}`;document.body.appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>d.classList.add('out'),2500);setTimeout(()=>d.remove(),3000);}
 {const _dh=dealHit;dealHit=function(e,s,m,o){const h0=e&&e.hp;const r=_dh.apply(this,arguments);try{if(e&&h0>e.hp){const d=h0-Math.max(0,e.hp);if(d>FST.maxHit&&d<1e9)FST.maxHit=d;}}catch(x){}return r;};}
 /* ---------- 15) Seviye aurası ---------- */
+// Four tapered arcs and compass studs, one draw with no additive bloom.
+function marker384(){
+ const v=[];
+ function at(a,r){return [Math.cos(a)*r,Math.sin(a)*r,0];}
+ for(let k=0;k<4;k++){
+  const a=k*Math.PI/2;
+  for(let j=0;j<10;j++){
+   const x=a+.18+j*.121,y=x+.121;
+   const r=.658+.042*Math.sin(j*Math.PI/10),s=.658+.042*Math.sin((j+1)*Math.PI/10);
+   v.push(...at(x,.627),...at(x,r),...at(y,s),...at(x,.627),...at(y,s),...at(y,.627));
+  }
+  v.push(...at(a,.58),...at(a-.075,.66),...at(a,.74),...at(a,.58),...at(a,.74),...at(a+.075,.66));
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));return g;
+}
 let LVA=null,LVL5=0;const LVC=[0x8a7a6a,0xc87a3a,0xd0d8e0,0xffd060,0xff3a3a,0xe0b0ff,0x7ff0ff];
-XTICK.push(dt=>{if(!P||!Z||!P.rig)return;const tier=Math.min(6,Math.floor((P.lvl||1)/10));if(!LVA){LVA=new THREE.Mesh(new THREE.RingGeometry(.55,.72,40,1),new THREE.MeshBasicMaterial({color:LVC[0],transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));LVA.rotation.x=-Math.PI/2;}
- if(LVA.parent!==Z.group)Z.group.add(LVA);LVA.material.color.setHex(LVC[tier]);LVA.position.set(P.x,.05,P.z);LVA.rotation.z+=dt*(.4+tier*.15);LVA.visible=!P.dead;if(tier>=3&&chance(dt*tier*1.5)&&PBUD>.5)sparks(P.x+R(-.5,.5),.1,P.z+R(-.5,.5),[[1,.8,.4]],1,1.2,.5,.05);
+XTICK.push(dt=>{if(!P||!Z||!P.rig)return;const tier=Math.min(6,Math.floor((P.lvl||1)/10));if(!LVA){LVA=new THREE.Mesh(marker384(),new THREE.MeshBasicMaterial({color:LVC[0],transparent:true,opacity:.63,depthWrite:false}));LVA.rotation.x=-Math.PI/2;}
+ if(LVA.parent!==Z.group)Z.group.add(LVA);LVA.material.color.setHex(tier?LVC[tier]:0xe4b980);LVA.position.set(P.x,.05,P.z);LVA.rotation.z=Math.PI/4;LVA.visible=!P.dead;if(tier>=3&&chance(dt*tier*1.5)&&PBUD>.5)sparks(P.x+R(-.5,.5),.1,P.z+R(-.5,.5),[[1,.8,.4]],1,1.2,.5,.05);
  if(LVL5&&P.lvl>LVL5){ringFx(P.x,P.z,LVC[tier],.4,4,.7);flashFx(P.x,1,P.z,LVC[tier],2,.4);}LVL5=P.lvl;});
 /* ---------- 17) Kritik kesik ---------- */
 {let lc=0;const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){const r=_dn.apply(this,arguments);try{const now=performance.now();if(crit&&now-lc>330&&(SET.shkM==null||SET.shkM>0)){lc=now;const big=typeof v==='number'&&v>ST.maxHp*.2*3;const d=document.createElement('div');d.className='slash5'+(big?' big':'');d.style.setProperty('--a',(R(-35,35))+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),180);}}catch(e){}return r;};}
@@ -19541,19 +19577,70 @@ function prop5(k){if(PROP5[k])return PROP5[k];const H=hg(),L=[];let col=0x8a8078
  const g=mergeParts(L);return PROP5[k]={g,m:mkMat(col,Object.assign({nomap:k==='crystal'||k==='web'},o))};}
 /* ---------- görsel kurulum (zemin, duvar, obje, ortam) ---------- */
 {const _bt=buildTiles;buildTiles=function(z){_bt.apply(this,arguments);try{const B=z.biome5;if(B&&z.kind!=='town')dress5(z,B);}catch(e){console.warn('dress5',e);}};}
+// One shared profile for cut stone. Separate face normals keep the wall
+// UV projection on a single axis per triangle, including at the chamfers.
+function masonry384(){
+ if(dress5.masonry)return dress5.masonry;
+ const pos=[],uv=[];
+ function point(a,y,r){
+  const x=[-.42,.42,.5,.5,.42,-.42,-.5,-.5][a];
+  const z=[-.5,-.5,-.42,.42,.5,.5,.42,-.42][a];
+  return [x*r,y,z*r];
+ }
+ function face(a,b,c,u,v,w){
+  pos.push(...a,...b,...c);uv.push(...u,...v,...w);
+ }
+ // Recessed wall, projecting cornice and worn top edge.
+ const layers=[[-.54,1],[.32,.987],[.375,1.02],[.448,1.02],[.5,.93]];
+ for(let j=1;j<layers.length;j++){
+  const [y,r]=layers[j-1],[h,s]=layers[j];
+  for(let i=0;i<8;i++){
+   const k=(i+1)%8,a=point(i,y,r),b=point(i,h,s),c=point(k,h,s),d=point(k,y,r);
+   const u=i%2?.1:1;
+   face(a,b,c,[0,y+.54],[0,h+.54],[u,h+.54]);
+   face(a,c,d,[0,y+.54],[u,h+.54],[u,y+.54]);
+  }
+ }
+ const top=i=>point(i,.5,.93),tex=p=>[p[0]+.5,p[2]+.5];
+ for(let i=1;i<7;i++){
+  const a=top(0),b=top(i+1),c=top(i);
+  face(a,b,c,tex(a),tex(b),tex(c));
+ }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();
+ return dress5.masonry=g;
+}
 function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3(),c=new THREE.Color(),E=new THREE.Euler(),Y=new THREE.Vector3(0,1,0);
  const lite=document.body.classList.contains('mob')||(typeof FGOV!=='undefined'&&FGOV.lv>=2);
  /* 1) duvar biçimi */
  let wim=null,cim=null;z.group.children.forEach(o=>{if(!o.isInstancedMesh||o.geometry!==RG.box||!o.count)return;o.getMatrixAt(0,m);m.decompose(p,q,s);if(s.y<.2)cim=o;else if(!wim||o.count>wim.count)wim=o;});
- if(wim){/* kemik/organik duvarlar silindir (kütük) gibi duruyordu: 1. kattaki kaya biçimi, biyom tonu korunur; geometriler önbellekte (her katta yenisi üretilmez) */const st=B.wall==='bone'||B.wall==='organic'?'rock':B.wall;const GEO=dress5.G||(dress5.G={rock:rock148(),crystal:new THREE.ConeGeometry(.62,1,6),obsidian:new THREE.OctahedronGeometry(.8,0)});
-  if(GEO[st]){wim.geometry=GEO[st];}const tint=new THREE.Color(B.wt[0],B.wt[1],B.wt[2]);
+ if(wim){
+  const st=B.wall==='bone'||B.wall==='organic'?'rock':B.wall;const GEO=dress5.G||(dress5.G={rock:rock148().clone(),crystal:new THREE.ConeGeometry(.62,1,6),obsidian:new THREE.OctahedronGeometry(.8,0)});
+  // The spherical normals were switching the texture projection in the
+  // middle of a triangle. Keep the town's shared rock material untouched.
+  if(!GEO.rock.userData.planar384){
+   GEO.rock.computeVertexNormals();GEO.rock.userData.planar384=true;
+  }
+  const vault=B.wall==='bone'&&!z.world&&z.kind==='dungeon';
+  if(vault)wim.geometry=masonry384();
+  else if(GEO[st])wim.geometry=GEO[st];
+  const tint=new THREE.Color(B.wt[0],B.wt[1],B.wt[2]);
   for(let k=0;k<wim.count;k++){wim.getMatrixAt(k,m);m.decompose(p,q,s);const x=p.x,y=p.z,pl=s.x<.9,n=vnoise(x*.22,y*.22,id+11);let h=s.y,sx=s.x,sz=s.z,py,rot=0,tx=0,tz=0;
    switch(st){case'ruin':h=pl?h:(n<.28?.3+n:.6+n*1.9);break;case'terrace':h=pl?h:[.55,1.05,1.55,2.05][Math.min(3,Math.floor(n*4.4))];break;case'cathedral':h=pl?3.4:2.2+n*1.1;break;
     case'iron':h=pl?h:1.3+((Math.floor(x)+Math.floor(y))%3)*.25;break;case'ice':h=pl?h:.9+n*1.5;break;
     case'rock':h=.9+n*1.8;sx=sz=1.25+R(0,.35);rot=R(0,6);tx=R(-.3,.3);tz=R(-.3,.3);break;case'crystal':h=(.8+n*2.4)*R(.6,1.45);sx=sz=R(.7,1.5);rot=R(0,6);tx=R(-.3,.3);tz=R(-.3,.3);break;
     case'organic':h=(.7+n*1.8)*R(.75,1.3);sx=sz=R(.95,1.25);rot=R(0,6);tx=R(-.2,.2);tz=R(-.2,.2);break;case'bone':h=(.6+n*1.6)*R(.7,1.35);sx=sz=R(.8,1.2);rot=R(0,6);tx=R(-.18,.18);tz=R(-.18,.18);break;case'obsidian':h=1+n*2;sx=sz=R(1,1.3);rot=R(0,6);tx=R(-.15,.15);break;}
-   py=st==='rock'||st==='obsidian'?h*.38:h/2-.05;E.set(tx,rot,tz);q.setFromEuler(E);p.set(x,py,y);s.set(sx,h*(st==='rock'||st==='obsidian'?.62:1),sz);m.compose(p,q,s);wim.setMatrixAt(k,m);
-   if(wim.instanceColor){wim.getColorAt(k,c);c.multiply(tint);if(st==='crystal'||st==='ice')c.offsetHSL(0,0,n*.15);wim.setColorAt(k,c);}
+   // Consume the original rock variations above to keep seeded props intact.
+   if(vault){
+    h=pl?1.86:1.04+Math.round(n*4)*.135;sx=sz=pl?.88:1;
+    p.set(x,h*.5-.035,y);s.set(sx,h,sz);q.identity();
+   }else{
+    const jagged=st==='rock'||st==='obsidian';
+    py=jagged?h*.38:h/2-.05;E.set(tx,rot,tz);q.setFromEuler(E);p.set(x,py,y);s.set(sx,h*(jagged?.62:1),sz);
+   }
+   m.compose(p,q,s);wim.setMatrixAt(k,m);
+   if(wim.instanceColor){wim.getColorAt(k,c);c.multiply(tint);if(vault){c.r*=.68;c.g*=.78;c.b*=.91;}if(st==='crystal'||st==='ice')c.offsetHSL(0,0,n*.15);wim.setColorAt(k,c);}
    if(cim&&k<cim.count){if(GEO[st]){p.set(x,-9,y);s.set(.001,.001,.001);}else{p.set(x,h,y);s.set(sx+.08,.1,sz+.08);}q.identity();m.compose(p,q,s);cim.setMatrixAt(k,m);if(cim.instanceColor){cim.getColorAt(k,c);c.multiply(tint);if(st==='ice')c.setRGB(.95,.98,1.05);cim.setColorAt(k,c);}}}
   wim.instanceMatrix.needsUpdate=true;if(wim.instanceColor)wim.instanceColor.needsUpdate=true;if(cim){cim.instanceMatrix.needsUpdate=true;if(cim.instanceColor)cim.instanceColor.needsUpdate=true;}}
  /* 2) zemin rengi: biyom tonu + gürültü lekeleri */
@@ -23222,7 +23309,10 @@ const TX12={on:SET.tex12!==false,
 TX12.gao={value:null};TX12.q={value:(LOW||SET.q==='low')?0:(HIGH?1:.5)};TX12.qb=TX12.q.value;/* 60 FPS şiarı: 0 tek örnek · .5 yalnız renk stokastik · 1 tam (leke+detay+stokastik normal); FPS yöneticisi (69_fps) kademeyi düşürür */TX12.gsz={value:new THREE.Vector2(1,1)};
 function gao13(z){if(!z||!z.grid||!z.W)return null;if(z.gao13)return z.gao13;const W=z.W,H=z.H;let a=new Float32Array(W*H);for(let k=0;k<W*H;k++)a[k]=z.grid[k]!==0?1:0;
  for(let it=0;it<3;it++){const b=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=0,n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=W||Y>=H){s+=1;n++;continue;}s+=a[Y*W+X];n++;}b[y*W+x]=s/n;}a=b;}
- const d=new Uint8Array(W*H*4);for(let k=0;k<W*H;k++){const v=z.grid[k]!==0?0:Math.min(255,Math.round(Math.min(1,a[k]*1.35)*255));d[k*4]=d[k*4+1]=d[k*4+2]=v;d[k*4+3]=255;}
+ // Keep wall-side occlusion during bilinear filtering, without shading open pits.
+ const d=new Uint8Array(W*H*4),dungeon=z.kind==='dungeon';
+ for(let k=0;k<W*H;k++){
+  const v=z.grid[k]!==0?(dungeon&&z.grid[k]===1?255:0):Math.min(255,Math.round(Math.min(1,a[k]*1.35)*255));d[k*4]=d[k*4+1]=d[k*4+2]=v;d[k*4+3]=255;}
  const t=new THREE.DataTexture(d,W,H,THREE.RGBAFormat);t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;t.userData={W,H};return z.gao13=t;}
 (function(){const d=new Uint8Array([0,0,0,255]);const t=new THREE.DataTexture(d,1,1,THREE.RGBAFormat);t.needsUpdate=true;TX12.gao.value=t;})();
 /* ton eşleme: lekenin ortalama rengi ana dokuya çekilir → cırtlak/karo geçiş olmaz (bilinmeyen doku: nötr) */

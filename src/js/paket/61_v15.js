@@ -120,9 +120,24 @@ function floorCard(z){const t=(performance.now()-FST.t0)/1000;if(t<8||FST.kills<
  const d=document.createElement('div');d.id='fcard5';d.className=z.boss||z.lordArena?'boss':'';d.innerHTML=`<small>${esc(z.name||'')}</small><b>KAT ÖZETİ</b>${rows.map(r=>`<div class="${r[2]?'rec':''}"><span>${r[0]}</span><em>${r[1]}${r[2]?' ★':''}</em></div>`).join('')}`;document.body.appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>d.classList.add('out'),2500);setTimeout(()=>d.remove(),3000);}
 {const _dh=dealHit;dealHit=function(e,s,m,o){const h0=e&&e.hp;const r=_dh.apply(this,arguments);try{if(e&&h0>e.hp){const d=h0-Math.max(0,e.hp);if(d>FST.maxHit&&d<1e9)FST.maxHit=d;}}catch(x){}return r;};}
 /* ---------- 15) Seviye aurası ---------- */
+// Four tapered arcs and compass studs, one draw with no additive bloom.
+function marker384(){
+ const v=[];
+ function at(a,r){return [Math.cos(a)*r,Math.sin(a)*r,0];}
+ for(let k=0;k<4;k++){
+  const a=k*Math.PI/2;
+  for(let j=0;j<10;j++){
+   const x=a+.18+j*.121,y=x+.121;
+   const r=.658+.042*Math.sin(j*Math.PI/10),s=.658+.042*Math.sin((j+1)*Math.PI/10);
+   v.push(...at(x,.627),...at(x,r),...at(y,s),...at(x,.627),...at(y,s),...at(y,.627));
+  }
+  v.push(...at(a,.58),...at(a-.075,.66),...at(a,.74),...at(a,.58),...at(a,.74),...at(a+.075,.66));
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));return g;
+}
 let LVA=null,LVL5=0;const LVC=[0x8a7a6a,0xc87a3a,0xd0d8e0,0xffd060,0xff3a3a,0xe0b0ff,0x7ff0ff];
-XTICK.push(dt=>{if(!P||!Z||!P.rig)return;const tier=Math.min(6,Math.floor((P.lvl||1)/10));if(!LVA){LVA=new THREE.Mesh(new THREE.RingGeometry(.55,.72,40,1),new THREE.MeshBasicMaterial({color:LVC[0],transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));LVA.rotation.x=-Math.PI/2;}
- if(LVA.parent!==Z.group)Z.group.add(LVA);LVA.material.color.setHex(LVC[tier]);LVA.position.set(P.x,.05,P.z);LVA.rotation.z+=dt*(.4+tier*.15);LVA.visible=!P.dead;if(tier>=3&&chance(dt*tier*1.5)&&PBUD>.5)sparks(P.x+R(-.5,.5),.1,P.z+R(-.5,.5),[[1,.8,.4]],1,1.2,.5,.05);
+XTICK.push(dt=>{if(!P||!Z||!P.rig)return;const tier=Math.min(6,Math.floor((P.lvl||1)/10));if(!LVA){LVA=new THREE.Mesh(marker384(),new THREE.MeshBasicMaterial({color:LVC[0],transparent:true,opacity:.63,depthWrite:false}));LVA.rotation.x=-Math.PI/2;}
+ if(LVA.parent!==Z.group)Z.group.add(LVA);LVA.material.color.setHex(tier?LVC[tier]:0xe4b980);LVA.position.set(P.x,.05,P.z);LVA.rotation.z=Math.PI/4;LVA.visible=!P.dead;if(tier>=3&&chance(dt*tier*1.5)&&PBUD>.5)sparks(P.x+R(-.5,.5),.1,P.z+R(-.5,.5),[[1,.8,.4]],1,1.2,.5,.05);
  if(LVL5&&P.lvl>LVL5){ringFx(P.x,P.z,LVC[tier],.4,4,.7);flashFx(P.x,1,P.z,LVC[tier],2,.4);}LVL5=P.lvl;});
 /* ---------- 17) Kritik kesik ---------- */
 {let lc=0;const _dn=dmgNum;dmgNum=function(x,z,v,type,crit){const r=_dn.apply(this,arguments);try{const now=performance.now();if(crit&&now-lc>330&&(SET.shkM==null||SET.shkM>0)){lc=now;const big=typeof v==='number'&&v>ST.maxHp*.2*3;const d=document.createElement('div');d.className='slash5'+(big?' big':'');d.style.setProperty('--a',(R(-35,35))+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),180);}}catch(e){}return r;};}

@@ -17,12 +17,18 @@ let W2K=0;
 /* --- 14) Sinematik atmosfer: bölge sisi, süzülen kül, bölgeye göre ton ve yankı --- */
 const W2TINT=[0x3a5a5a,0x5a3a2a,0x3a4a6a,0x5a2a3a,0x4a5a3a,0x3a3a5a];
 let W2F=null;
-function w2Fog(){if(LOW)return;if(!W2F){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');for(let i=0;i<90;i++){const x=Math.random()*256,y=Math.random()*256,r=R(20,60);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;for(const dx of[-256,0,256])for(const dy of[-256,0,256]){g.beginPath();g.arc(x+dx,y+dy,r,0,6.3);g.fill();}}
+function w2Fog(){if(LOW)return;if(!W2F){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');for(let i=0;i<90;i++){const x=Math.random()*256,y=Math.random()*256,r=R(20,60);for(let dx=-256;dx<=256;dx+=256)for(let dy=-256;dy<=256;dy+=256){
+  const cx=x+dx,cy=y+dy;
+  if(cx+r<=0||cy+r<=0||cx-r>=256||cy-r>=256)continue;
+  const gr=g.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(cx-r,cy-r,r*2,r*2);}}
   const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(3,3);const m=new THREE.Mesh(new THREE.PlaneGeometry(70,70),new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:.17,depthWrite:false,fog:true}));m.rotation.x=-Math.PI/2;m.renderOrder=2;W2F=m;}
- if(W2F.parent)W2F.parent.remove(W2F);if(!Z||Z.kind==='town')return;const col=Z.world?0x9a8a70:W2TINT[(Z.act||0)%W2TINT.length];W2F.material.color.setHex(col).multiplyScalar(1.15);W2F.position.y=Z.world?.35:.22;scene.add(W2F);}
+ if(W2F.parent)W2F.parent.remove(W2F);if(!Z||Z.kind==='town')return;const col=Z.world?0x9a8a70:W2TINT[(Z.act||0)%W2TINT.length];W2F.material.color.setHex(col).multiplyScalar(Z.world?1.15:.38);
+ W2F.material.opacity=Z.world?.17:.072;W2F.position.y=Z.world?.35:.22;scene.add(W2F);}
 XTICK.push(dt=>{for(let i=W2FX.length-1;i>=0;i--)if(W2FX[i].f())W2FX.splice(i,1);
  if(Z&&Z.w2bm){Z.w2bm.material.opacity=.16+Math.sin(T*2)*.07;Z.w2bm.rotation.y+=dt*.4;}if(Z&&!Z.w2b&&Z.exitIt&&!Z.exitIt.hidden&&Z.kind==='dungeon')w2Beacon(Z);
- if(W2F&&W2F.parent&&P){W2F.position.x=P.x;W2F.position.z=P.z;const mp=W2F.material.map;mp.offset.x=(T*.012+P.x/70*3)%1;mp.offset.y=(T*.008+P.z/70*3)%1;}
+ if(W2F&&W2F.parent&&P){
+  W2F.visible=Z?.kind!=='town'&&FGOV.lv<2&&FX13.on;
+  W2F.position.x=P.x;W2F.position.z=P.z;const mp=W2F.material.map;mp.offset.x=(T*.012+P.x/70*3)%1;mp.offset.y=(T*.008-P.z/70*3)%1;}
  /* süzülen kül */
  if(P&&Z&&Z.kind!=='town'&&!LOW&&chance(dt*(MID?6:10)))PA.emit(P.x+R(-9,9),R(3,6),P.z+R(-9,9),R(-.3,.3),R(-.5,-.2),R(-.3,.3),R(3,5),R(.035,.07),Z.world?[.55,.5,.45]:(chance(.25)?[.25,.9,.8]:[.6,.55,.5]),0,1,0);
  /* yankı: zindanda uzun, bozkırda kuru */
