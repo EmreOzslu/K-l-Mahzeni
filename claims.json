@@ -41,6 +41,17 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "DOT-328": {
+      "agent": "codex",
+      "base": "1856ea9d9ee44051180bf2cad105ecec2c18700f",
+      "branch": "dot/cadi328",
+      "id": "dot-cadi328",
+      "paths": [
+        "src/js/oynanis/07b_skills.js",
+        "src/js/x/328_buz_taci.js",
+        "tools/tests/buz_taci328.cjs"
+      ]
     }
   }
 }
