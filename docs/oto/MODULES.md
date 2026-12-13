@@ -478,3 +478,4 @@
 | `x/314_bekci_zincir_hatti.js` | 314 · Zincir Bekçisi: üçüncü Zincir Savuruşu, tek bağımsız hareket pilotu. | 7 |
 | `x/318_cadi_salim.js` | 318 · Üç ayrı salım. 307'nin 13 pozu, giriş, hedef, mana ve temas saati korunur. | 8 |
 | `x/319_sovalye_durus.js` | 319 · Şövalyenin duruş geçişi: öndeki uygun ayak ağırlığı kısa süre taşır; | 2 |
+| `x/320_avci_toparlanma.js` | 320 · Gölge Avcısı: koşu kesildiğinde alt/üst sırt sırayla sakinleşir, | 1 |
