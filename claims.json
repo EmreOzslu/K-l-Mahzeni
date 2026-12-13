@@ -76,6 +76,19 @@
       "paths": [
         "src/js/x/362_npc_devriye.js"
       ]
+    },
+    "KM-363-PLAYER": {
+      "agent": "codex",
+      "base": "ab8fecb02db57fa6dee0693c63a90750be8da069",
+      "branch": "dot/oyuncu363",
+      "id": "272c18b53d9142da9a6fed36a1d56aea",
+      "paths": [
+        "src/js/x/363_oyuncu_ritmi.js",
+        "tools/mocap_oyuncu363.py",
+        "tools/tests/oyuncu_ritmi363.cjs",
+        "tools/tests/game_oyuncu363.py",
+        "docs/oyuncu-ritmi363.md"
+      ]
     }
   }
 }
