@@ -98,7 +98,7 @@
 | `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 0 |
 | `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
 | `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
-| `60_final.js` | v1.4 · ON YÖNERGE | 13 |
+| `60_final.js` | v1.4 · ON YÖNERGE | 16 |
 | `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 23 |
 | `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 5 |
 | `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 8 |

@@ -1,8 +1,8 @@
 /* ================= v1.4 · ON YÖNERGE ================= */
 /* 1) Sağ başparmak: dokun = normal beceri; sürükle = yön/menzil; bırak = tek komut. */
-const AIMO={on:false,i:-1,id:null,fire:false,mesh:null,el:null,grab:null,queue:null};
+const AIMO={on:false,i:-1,id:null,fire:false,mesh:null,el:null,stick:null,grab:null,queue:null};
 const AIM311=(()=>{
- const thresh=12,neutral=7,cap=102,ttl=450;
+ const thresh=10,neutral=7,ttl=450;
  const directional=new Set(['arc','line','cone','proj','chain','dash','leap','ground','rain','wall','trap','totem','curse','corpse']);
  const placed=new Set(['leap','ground','rain','wall','trap','totem','curse','corpse']);
  const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
@@ -15,7 +15,10 @@ const AIM311=(()=>{
   const p=sk.p||{},kind=sk.a,grounded=(placed.has(kind)&&!(kind==='wall'&&p.line))||kind==='dash'&&p.blink;
   const range=kind==='leap'&&p.range||kind==='dash'&&p.dist||ARCH_RANGE[kind]||10;
   const length=kind==='line'&&p.len||kind==='arc'&&p.r||kind==='cone'&&p.r||range;
-  return {kind,grounded,range,length,r:grounded?(p.r||p.ring||p.nova||.85):.35};
+  const sector=(kind==='arc'||kind==='cone')?p.arc||Math.PI/3:0;
+  const a=typeof ST==='undefined'?1:Math.sqrt(ST.area||1);
+  return {kind,grounded,range,length:sector||kind==='line'?length*a:length,
+   sector,r:grounded?(p.r||p.ring||p.nova||.85)*a:.37,width:kind==='line'?Math.min(1.65,(p.w||1)*a):kind==='proj'?.27:.35};
  }
  function point(cx,cy,out){
   aimNdc.set(cx/innerWidth*2-1,1-cy/innerHeight*2);
@@ -32,44 +35,92 @@ const AIM311=(()=>{
  }
  function mesh311(){
   if(AIMO.mesh)return AIMO.mesh;
-  const g=new THREE.Group(),mat=(op)=>new THREE.MeshBasicMaterial({color:0xffe0a1,transparent:true,opacity:op,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide});
-  const line=new THREE.Mesh(new THREE.PlaneGeometry(.14,1).translate(0,.5,0),mat(.8));
-  const ring=new THREE.Mesh(new THREE.RingGeometry(.93,1,36),mat(.86));
-  line.rotation.x=ring.rotation.x=-Math.PI/2;
-  g.add(line,ring);g.userData={line,ring};AIMO.mesh=g;return g;
+  const g=new THREE.Group(),mat=op=>new THREE.MeshBasicMaterial({color:0xbceee8,transparent:true,opacity:op,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide});
+  const line=new THREE.Mesh(new THREE.PlaneGeometry(1,1).translate(0,.5,0),mat(.53));
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.91,1,40),mat(.88));
+  const range=new THREE.Mesh(new THREE.RingGeometry(.988,1,72),mat(.36));
+  const sector=new THREE.Mesh(new THREE.CircleGeometry(1,28),mat(.22));
+  const rim=new THREE.Mesh(new THREE.RingGeometry(.966,1,28),mat(.82));
+  // Positive local X rotation maps plane +Y to the aim direction (+Z).
+  // The old line was inverted even while the projectile itself was correct.
+  for(const m of [line,ring,range,sector,rim])m.rotation.x=Math.PI/2;
+  ring.position.y=.012;rim.position.y=.014;
+  g.add(line,ring,range,sector,rim);g.userData={line,ring,range,sector,rim,lastAngle:0};AIMO.mesh=g;return g;
  }
- function show(on){
+ function show(on,q){
   const g=AIMO.mesh;
-  if(!on){g?.parent?.remove(g);if(AIMO.el)AIMO.el.style.display='none';return;}
+  if(!on){g?.parent?.remove(g);if(AIMO.el)AIMO.el.style.display='none';if(AIMO.stick)AIMO.stick.hidden=true;return;}
   const m=mesh311();if(m.parent!==Z.group)Z.group.add(m);
-  if(!AIMO.el){AIMO.el=document.createElement('div');AIMO.el.id='aimx';AIMO.el.setAttribute('aria-hidden','true');document.body.appendChild(AIMO.el);}
-  AIMO.el.textContent=T16('İptal','Cancel');AIMO.el.style.display='grid';
+  if(!AIMO.el){
+   AIMO.el=document.createElement('div');AIMO.el.id='aimx';AIMO.el.classList.add('aimCancel312');
+   AIMO.el.setAttribute('aria-hidden','true');document.body.appendChild(AIMO.el);
+  }
+  if(!AIMO.stick){
+   const e=document.createElement('div');e.id='skillstick312';e.innerHTML='<i></i>';
+   e.setAttribute('aria-hidden','true');document.body.appendChild(e);AIMO.stick=e;
+  }
+  const cs=AIMO.el.style,ss=AIMO.stick.style;
+  cs.left=q.cancelX+'px';cs.top=q.cancelY+'px';cs.display='grid';
+  AIMO.el.textContent='×';AIMO.el.title=T16('İptal','Cancel');
+  ss.left=q.cx+'px';ss.top=q.cy+'px';ss.width=ss.height=q.padR*2+'px';
+  AIMO.stick.hidden=false;
  }
  function clear(){
   const q=AIMO.grab;
   AIMO.grab=null;AIMO.on=false;AIMO.i=-1;AIMO.id=null;INP.skillAim311=false;
-  show(false);if(q)q.b.classList.remove('on');
+  show(false);if(q){clearTimeout(q.timer);q.b.classList.remove('on');}
  }
  function cancelAll(){clear();AIMO.queue=null;}
+ function preview(q){
+  if(q.preview||!q.model)return;
+  q.preview=true;show(true,q);draw(q);
+ }
  function draw(q){
-  if(!q.drag||!q.aim)return;
-  const g=mesh311(),{line,ring}=g.userData,a=q.aim,len=a.distance,t=q.model;
-  g.position.set(P.x,.084,P.z);g.rotation.y=Math.atan2(a.dx,a.dz);
-  line.scale.y=t.grounded?len:Math.min(len,14);ring.position.z=len;
-  ring.scale.set(t.r,t.r,1);
-  AIMO.el.classList.toggle('hot',q.cancel);
-  const col=q.cancel?0xfb6a5c:0xffe0a1;
-  line.material.color.setHex(col);ring.material.color.setHex(col);
+  if(!q.preview)return;
+  const g=mesh311(),m=g.userData,a=q.aim,t=q.model,len=a?.distance||0;
+  g.position.set(P.x,.102,P.z);
+  g.rotation.y=a?Math.atan2(a.dx,a.dz):P.face||0;
+  m.line.visible=!!a&&!t.grounded&&!t.sector;
+  m.line.scale.set(t.width,len,1);
+  m.ring.visible=!!a&&!t.sector;
+  m.ring.position.z=len;
+  m.ring.scale.set(t.r,t.r,1);
+  m.range.visible=t.grounded||!a||t.kind==='chain';
+  const rr=t.grounded||t.kind==='chain'?t.range:Math.abs(t.length);
+  m.range.scale.set(rr,rr,1);
+  m.sector.visible=m.rim.visible=!!a&&!!t.sector;
+  if(t.sector&&m.lastAngle!==t.sector){
+   const theta=Math.PI/2-t.sector/2;
+   m.sector.geometry.dispose();m.rim.geometry.dispose();
+   m.sector.geometry=new THREE.CircleGeometry(1,28,theta,t.sector);
+   m.rim.geometry=new THREE.RingGeometry(.966,1,28,1,theta,t.sector);
+   m.lastAngle=t.sector;
+  }
+  if(t.sector){m.sector.scale.set(len,len,1);m.rim.scale.set(len,len,1);}
+  const cancelled=!!q.cancel, col=cancelled?0xff7365:0xbceee8;
+  AIMO.el.classList.toggle('hot',cancelled);
+  AIMO.stick.classList.toggle('cancel',cancelled);
+  if(q.shownCancel!==cancelled){
+   q.shownCancel=cancelled;
+   for(const v of [m.line,m.ring,m.sector,m.rim,m.range])v.material.color.setHex(col);
+  }
+  const k=AIMO.stick.firstElementChild;
+  if(k&&(q.dx!==q.prevX||q.dy!==q.prevY)){
+   q.prevX=q.dx;q.prevY=q.dy;
+   k.style.transform='translate('+Math.round(q.dx||0)+'px,'+Math.round(q.dy||0)+'px)';
+  }
  }
  function updateDrag(q,e){
   const dx=e.clientX-q.x,dy=e.clientY-q.y,d=Math.hypot(dx,dy);
   if(!q.model||(!q.drag&&d<thresh))return;
-  if(!q.drag){q.drag=true;AIMO.on=true;INP.skillAim311=true;show(true);}
-  const r=AIMO.el.getBoundingClientRect();
-  q.cancel=d<neutral||(e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6);
+  if(!q.drag){q.drag=true;AIMO.on=true;INP.skillAim311=true;preview(q);}
+  const cancel=Math.hypot(e.clientX-q.cancelX,e.clientY-q.cancelY)<=27;
+  q.cancel=d<neutral||cancel;
+  const cap=Math.min(1,q.padR/(d||1));
+  q.dx=dx*cap;q.dy=dy*cap;
   if(d>=neutral){
    const [x,z]=heading(dx,dy),m=q.model;
-   const scale=.12+.88*clamp01((d-thresh)/(cap-thresh));
+   const scale=clamp01((d-neutral)/(q.padR-neutral));
    q.aim={dx:x,dz:z,distance:m.grounded?m.range*scale:(m.kind==='dash'&&SKILLS[q.key].p.back?-m.length:m.length),kind:m.kind};
   }
   draw(q);
@@ -95,7 +146,13 @@ const AIM311=(()=>{
   const k=P.load[i],sk=SKILLS[k];if(!sk)return;
   auInit();
   AIMO.queue=null;
-  AIMO.grab={p:P,zone:Z,key:k,i,b,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId};
+  const r=b.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.5;
+  const available=Math.min(cx,innerWidth-cx,cy,innerHeight-cy)-8;
+  const padR=Math.max(33,Math.min(64,r.width*.55+22,available));
+  const q={p:P,zone:Z,key:k,i,b,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,
+   cancelX:innerWidth-38,cancelY:Math.max(44,Math.min(cy-padR-26,innerHeight*.38))};
+  AIMO.grab=q;
+  if(q.model)q.timer=setTimeout(()=>{if(AIMO.grab===q&&valid(q))preview(q);},105);
   AIMO.i=i;AIMO.id=e.pointerId;b.classList.add('on');
   try{b.setPointerCapture(e.pointerId);}catch(_){}
  }
@@ -147,7 +204,7 @@ const AIM311=(()=>{
  },{capture:true,passive:true});
  XTICK.push(()=>{
   const q=AIMO.grab;
-  if(q){if(!valid(q))cancelAll();else if(q.drag)draw(q);}
+  if(q){if(!valid(q))cancelAll();else if(q.preview)draw(q);}
   run();
  });
  renderer.domElement.addEventListener('webglcontextlost',cancelAll);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Native two-touch Chromium test for mobile skill aiming (not physical hardware)."""
+"""Native two-touch Chromium test for anchored skill aiming (not physical hardware)."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -99,8 +99,21 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         check=ev("""({grab:AIMO.i,on:AIMO.on,joy:INP.joy?.id,joyX:INP.joy?.vx,aim:AIMO.grab.aim,
             cast:P.actStamp||0,visible:AIMO.mesh?.parent===Z.group,world:RIM170?.avci>0})""")
         assert check["on"] and check["visible"] and check["joy"] is not None and check["joyX"]>.2 and check["cast"]==start_stamp, check
+        if os.getenv("AIM_SCREENSHOT"):
+            ev("renderer.render(scene,camera);true")
+            pg.screenshot(path=os.environ["AIM_SCREENSHOT"])
         moved=ev("(()=>{const x=P.x,z=P.z;updatePlayer(.02);return Math.hypot(P.x-x,P.z-z)})()")
         assert moved>.001,moved
+        direction=ev("""(()=>{
+            const q=AIMO.grab,g=AIMO.mesh,stick=AIMO.stick,k=g.userData.line;
+            g.updateMatrixWorld(true);
+            const tip=k.localToWorld(new THREE.Vector3(0,1,0)),rect=stick.getBoundingClientRect();
+            const offX=tip.x-g.position.x,offZ=tip.z-g.position.z;
+            return {along:(offX*q.aim.dx+offZ*q.aim.dz)/Math.hypot(offX,offZ),diameter:rect.width,
+                    centerX:rect.left+rect.width/2,centerY:rect.top+rect.height/2,pad:q.padR,knob:Math.hypot(q.dx,q.dy)};
+        })()""")
+        assert direction["along"]>.999 and abs(direction["centerX"]-x)<2 and abs(direction["centerY"]-y)<2,direction
+        assert abs(direction["diameter"]-direction["pad"]*2)<=3 and direction["knob"]<=direction["pad"]+.001,direction
         dx,dz=check["aim"]["dx"],check["aim"]["dz"]
         assert dx<-.2 and abs(dz)>.2,check
         # Ending the gesture commits precisely one skill on the measured vector.
@@ -116,7 +129,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         assert result["id"]==-1 and not result["on"] and not result["held"] and result["arrow"],result
         ax,az=result["arrow"]
         assert (ax*dx+az*dz)/math.hypot(ax,az)>.99,result
-        print("Chromium",width,height,"real two-touch hold + right aim; arrow cosine > .99",flush=True)
+        print("Chromium",width,height,"real two-touch hold + anchored stick; visible shaft and arrow match",flush=True)
 
         ev("P.busy=0;P.pend=null;P.act=null;P.cds[P.load[0]]=0;true")
         gesture("touchStart",point(2,x,y))
@@ -136,7 +149,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         gesture("touchStart",point(5,gx,gy))
         try:
             pg.wait_for_function("()=>__aimQA('AIMO.grab?.key===\"a_yagmur\"')",polling=75,timeout=4000)
-            gesture("touchMove",point(5,gx-67,gy-44))
+            gesture("touchMove",point(5,gx-27,gy-19))
             pg.wait_for_function("()=>__aimQA('AIMO.grab?.aim?.kind===\"rain\"')",polling=75,timeout=4000)
         except Exception:
             print("Area native events",pg.evaluate("qaTouch"),ev("({slot:P.load,grab:AIMO.grab?.key})"),flush=True)
@@ -149,12 +162,22 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Local, directory=root)) as se
         ev("window.aimRain311=null;const nativeRain311=ARCH.rain;ARCH.rain=(s,t)=>{aimRain311={d:Math.hypot(t.x-P.x,t.z-P.z),targets:t};return nativeRain311(s,t)};true")
         gesture("touchStart",point(6,gx,gy))
         pg.wait_for_function("()=>__aimQA('AIMO.grab?.key===\"a_yagmur\"')",polling=75,timeout=4000)
-        gesture("touchMove",point(6,gx-67,gy-44))
+        gesture("touchMove",point(6,gx-27,gy-19))
         pg.wait_for_function("()=>__aimQA('AIMO.grab?.aim?.kind===\"rain\"')",polling=75,timeout=4000)
         gesture("touchEnd")
         pg.wait_for_function("()=>__aimQA('P.actStamp&&!!aimRain311')",polling=75,timeout=4000)
         assert ev("P.actStamp")==start_stamp+3
         assert abs(ev("aimRain311.d")-area["distance"])<.01
+        ev("P.busy=0;P.pend=null;P.act=null;true")
+        gesture("touchStart",point(7,x,y))
+        pg.wait_for_function("()=>__aimQA('AIMO.i===0')",polling=75,timeout=4000)
+        pos=ev("({x:AIMO.grab.cancelX,y:AIMO.grab.cancelY})")
+        gesture("touchMove",point(7,pos["x"],pos["y"]))
+        pg.wait_for_function("()=>__aimQA('AIMO.grab?.cancel')",polling=75,timeout=4000)
+        gesture("touchEnd")
+        pg.wait_for_function("()=>__aimQA('AIMO.i===-1')",polling=75,timeout=4000)
+        assert ev("P.actStamp") == start_stamp+3
+        assert ev("AIMO.stick.hidden")
         assert not errors,errors
-        print("Area cast matches shown range; touchcancel did not cast",flush=True)
+        print("Area cast matches shown range; touchcancel and cancel target both stayed silent",flush=True)
         browser.close()

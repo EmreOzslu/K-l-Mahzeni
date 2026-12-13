@@ -5,7 +5,7 @@ const ctx=vm.createContext({console});
 vm.runInContext(`
 const make=(id='')=>{
  const target={id,style:{},handlers:{},_cls:new Set(),contains(n){return n===this;},setAttribute(){},
-  setPointerCapture(i){this.capture=i;},getBoundingClientRect:()=>({left:740,right:820,top:25,bottom:90}),
+  setPointerCapture(i){this.capture=i;},getBoundingClientRect:()=>({left:705,right:775,top:232,bottom:302,width:70,height:70}),
   addEventListener(k,f){(this.handlers[k]??=[]).push(f);}};
  target.classList={add:k=>target._cls.add(k),remove:k=>target._cls.delete(k),toggle(k,v){if(v)target._cls.add(k);else target._cls.delete(k);}};
  return target;
@@ -15,15 +15,15 @@ const fromDoc=make(),bus=make(),doc=make();
 const document=Object.assign(doc,{hidden:false,getElementById:k=>buttons[k],createElement:()=>make(),body:{appendChild(){}}});
 const addEventListener=bus.addEventListener.bind(bus);
 let now=1000;const performance={now:()=>now};
-const setTimeout=f=>f(),XTICK=[],innerWidth=851,innerHeight=393;
+const setTimeout=f=>{f();return 0;},clearTimeout=()=>{},XTICK=[],innerWidth=851,innerHeight=393;
 class Vec {set(x,y,z){this.x=x;this.y=y;this.z=z;return this;}}
 class Obj {constructor(){this.position=new Vec();this.rotation={};this.scale=new Vec();}
  add(...items){for(const it of items)it.parent=this;}
  remove(q){q.parent=null;}}
-class Geom {translate(){return this;}}
+class Geom {translate(){return this;}dispose(){}}
 class Material {color={setHex:c=>{this.hex=c;}}}
 class Mesh extends Obj {constructor(_,m){super();this.material=m;}}
-const THREE={Vector2:Vec,Vector3:Vec,Group:Obj,Mesh,PlaneGeometry:Geom,RingGeometry:Geom,MeshBasicMaterial:Material,Plane:Geom,DoubleSide:0,
+const THREE={Vector2:Vec,Vector3:Vec,Group:Obj,Mesh,PlaneGeometry:Geom,RingGeometry:Geom,CircleGeometry:Geom,MeshBasicMaterial:Material,Plane:Geom,DoubleSide:0,
  Raycaster:class {ray={intersectPlane:(_,v)=>v.set(this.v.x,0,-2*this.v.y)};setFromCamera(v){this.v=v;}}};
 let MODE='play',PANEL=null,P={x:3,z:6,busy:0,dead:false,load:['bow','rain','ward','chain'],cds:{},actStamp:4},Z={kind:'dungeon',group:new Obj(),enemies:[]};
 const INP={padAim:false,joy:{id:8},hold:[0,0,0,0,0]},camera={};
@@ -50,7 +50,7 @@ ok("down(2);move(690,250);up(690,250);casts.length===3&&casts.at(-1).i===2&&!cas
 ok("P.busy=.2;down(0);move(620,175);up(620,175);casts.length===3&&!!AIMO.queue");
 ok("P.busy=0;now+=310;XTICK[0]();casts.length===4&&casts.at(-1).t.z<-7&&casts.at(-1).t.x===3&&!AIMO.queue");
 ok("P.busy=.2;down(0);move(690,250);up(690,250);P.busy=0;now+=451;XTICK[0]();casts.length===4&&!AIMO.queue");
-ok("down(0);move(785,60);up(785,60);casts.length===4&&!AIMO.on");
+ok("down(0);const cx=AIMO.grab.cancelX,cy=AIMO.grab.cancelY;move(cx,cy);up(cx,cy);casts.length===4&&!AIMO.on");
 ok("down(0);move(650,250);move(621,250);up(621,250);casts.length===4&&!AIMO.on");
 ok("down(0);move(680,250);trigger(bus,'pointercancel',ev('pointercancel',680,250));casts.length===4&&!AIMO.on&&!AIMO.queue");
 ok("down(0);move(680,250);trigger(bus,'blur',{});casts.length===4&&!AIMO.on&&!AIMO.queue");
@@ -60,4 +60,6 @@ ok("down(1);move(650,250);const near=AIMO.grab.aim.distance;move(770,250);const 
 ok("Z.enemies=[{x:5,z:6,dead:false},{x:3,z:8,dead:false}];down(3);move(680,250);up(680,250);casts.at(-1).t.e===Z.enemies[0]");
 ok("down(0,620,250,9,'mouse').stopped==null&&AIMO.i===-1");
 ok("down(0);move(680,250);aimShow(false);casts.length===6&&!AIMO.grab&&!AIMO.queue&&!INP.skillAim311");
-console.log('AIM311: tap, delayed drag, two pointers, direction, snap override, queue, cancel, scene and panel, ground range, chain target, mouse guards passed');
+ok("down(0);move(700,250);!AIMO.stick.hidden&&AIMO.stick.style.left==='740px'&&AIMO.grab.dx===AIMO.grab.padR&&AIMO.mesh.userData.line.rotation.x===Math.PI/2");
+ok("trigger(bus,'pointercancel',ev('pointercancel',700,250));AIMO.stick.hidden");
+console.log('AIM312: tap, delayed drag, two pointers, direction, snap override, queue, cancel, scene and panel, ground range, chain target, mouse guards passed');
