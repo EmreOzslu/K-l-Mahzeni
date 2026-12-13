@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Beceri üst gövde vurguları (436): Bandai Namco Research Motiondataset, mevcut kayıtlarla hibrit.
+"""Beceri üst gövde vurguları (440): Bandai Namco Research Motiondataset, mevcut kayıtlarla hibrit.
 
 Bandai Namco Research Inc., Bandai-Namco-Research-Motiondataset 1 ve 2, CC BY-NC 4.0
 https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset
@@ -17,7 +17,7 @@ import numpy as np
 from rot427 import gauss1d
 
 ROOT=Path(__file__).resolve().parents[1]
-MODULE=ROOT/'src/js/x/436_bandai_beceri.js'
+MODULE=ROOT/'src/js/x/440_bandai_beceri.js'
 # ad: dosya, sha256, pencere (başlangıç, bitiş kare), bekleme (kare aralığı), kazanç
 CLIPS={
  'agir':dict(f='1/data/dataset-1_slash_normal_002.bvh',sha='bdf3d00a1f589a909e87b77e98bd43c81aba7f8fe0486d1f9bb8f26fbda901f3',w=(34,86),rest=(26,34)),
@@ -117,8 +117,8 @@ if __name__=='__main__':
             print(k,v['len'],'s, sha',CLIPS[k]['got'][:16]);[print('  ',r) for r in v['rows']]
     if MODULE.exists():
         before=MODULE.read_text()
-        after,n=re.subn(r'/\*ROWS436\*/.*?/\*END436\*/',lambda _:'/*ROWS436*/'+payload+'/*END436*/',before,flags=re.S)
+        after,n=re.subn(r'/\*ROWS440\*/.*?/\*END440\*/',lambda _:'/*ROWS440*/'+payload+'/*END440*/',before,flags=re.S)
         assert n==1
         if o.write:MODULE.write_text(after)
         elif not o.show:assert before==after,'Run --write and review'
-    print('436 satırları',hashlib.sha256(payload.encode()).hexdigest()[:16])
+    print('440 satırları',hashlib.sha256(payload.encode()).hexdigest()[:16])

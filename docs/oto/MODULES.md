@@ -557,3 +557,4 @@
 | `x/437_dusman_tepkisi.js` | 437 · Düşman tepkisi ve ses tasarımı (Emre, 13 Ara: "düşman reaksiyonu da çok önemli: uzuvları parçalanıp bedenleri | 13 |
 | `x/438_hareket_canlisi.js` | 438 · Hareket canlılığı (Emre, 13 Ara, animasyon önerileri 6, 8 ve 10). | 4 |
 | `x/439_akici_dovus.js` | 439 · Akıcı dövüş: düşmandan düşmana kısa atılma (Emre, 13 Ara: "Spider-Man ve Batman'deki gibi çoklu düşmanda | 7 |
+| `x/440_bandai_beceri.js` | 440 · Beceri hareketleri, hibrit: Bandai Namco hareket yakalama + atölyenin mevcut kayıtları. | 6 |
