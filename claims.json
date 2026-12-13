@@ -51,7 +51,8 @@
         "src/js/cekirdek/03_engine.js",
         "src/js/dunya/75_biomes.js",
         "src/js/gorsel/99zzz_fx13.js",
-        "tools/tests/zemin_yansima334.cjs"
+        "tools/tests/zemin_yansima334.cjs",
+        "src/js/gorsel/99_vfx10.js"
       ]
     }
   }
