@@ -41,18 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-312": {
-      "agent": "codex",
-      "base": "91fd97b2895db6d8cce55d781953ae526cc26416",
-      "branch": "dot-312-anchored-cast",
-      "id": "dot-312-anchored-cast",
-      "paths": [
-        "src/js/paket/60_final.js",
-        "src/css/312_beceri_cubugu.css",
-        "tools/tests/aim311.cjs",
-        "tools/tests/aim311.py"
-      ]
     }
   }
 }
