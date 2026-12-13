@@ -42946,7 +42946,7 @@ let basicGrip267=()=>{};
  const tips={'Kuzgun Yayı':[.54,-.034,.58],'Gölge Yayı':[.625,-.074,.61],
   'Kemik Yay':[.59,-.046,0],'Fırtına Yayı':[.623,-.012,0]};
  const stockTip298=[.588,0,0,-.588],bowQ298=new THREE.Quaternion(),bowAim298=new THREE.Quaternion(),bowParent298=new THREE.Quaternion(),bowE298=new THREE.Euler(0,0,0,'YXZ');
- const bowV298=Array.from({length:9},()=>new THREE.Vector3());
+ const bowV298=Array.from({length:9},()=>new THREE.Vector3()),bowPhase341=new Float64Array(6);
  let arrowMat298;
  function string214(w,d){
   const x=d[1]*Math.sin(d[2]),z=d[1]*Math.cos(d[2])+(d[3]||0);
@@ -42980,15 +42980,16 @@ let basicGrip267=()=>{};
    s=string214(w,model||stockTip298);
   }
   s.line.visible=true;
-  const tagged=SKILLPOSE279.release(P.cls,P.actSk);
-  const act=P.act&&P.actDur>0&&(tagged??shootAct10(P.act));
+  const staged=BOW341.ok(r,P),tagged=SKILLPOSE279.release(P.cls,P.actSk);
+  const act=P.act&&P.actDur>0&&(staged||(tagged??shootAct10(P.act)));
   if(!act||P.hurt>.24||P.ail?.frozen||P.dashS||P.leap||SET.nf12||KOR182.reduce.matches){resetBow298(s);wrist(L,w,true);return;}
   const t=clamp(P.actT/P.actDur,0,1),fire=impact180(P);
-  const pre=smooth(clamp(t/Math.max(.045,fire*.74),0,1));
+  if(staged)BOW341.profile(t,fire,bowPhase341);
+  const pre=staged?bowPhase341[0]:smooth(clamp(t/Math.max(.045,fire*.74),0,1));
   const after=clamp((t-fire)/Math.max(.09,1-fire),0,1);
-  const keep=1-smooth(clamp((after-.11)/.67,0,1)),weight=pre*keep;
+  const keep=staged?bowPhase341[4]:1-smooth(clamp((after-.11)/.67,0,1)),weight=pre*keep;
   if(weight<=.001){resetBow298(s);wrist(L,w,true);return;}
-  const spread=Math.sin(Math.PI*clamp(after/.40,0,1)),rise=P.actSk?.a==='rain'?.19:0;
+  const spread=staged?bowPhase341[3]:Math.sin(Math.PI*clamp(after/.40,0,1)),rise=P.actSk?.a==='rain'?.19:0;
   rigid(R);rigid(L);
   const [ls,rs,left,right,frame,poleL,poleR,head,base]=bowV298;
   const span=reach(L,ls);reach(R,rs);
@@ -42996,31 +42997,34 @@ let basicGrip267=()=>{};
   // Sol el yayı ileri taşır; sağ el okun kökünü çene yanına çeker.
   // İki kolun el hedefleri ve dirsek düzlemleri birbirinden bağımsız.
   r.yaw.getWorldQuaternion(bowQ298);
-  left.set(-.28,.14+rise,.95).normalize().multiplyScalar(span*.94).applyQuaternion(bowQ298).add(ls);
+  const extension=staged?bowPhase341[1]:1;
+  left.set(staged?-.36+extension*.105:-.28,(staged?-.39+extension*.53:.14)+rise,.95).normalize()
+   .multiplyScalar(span*(staged?.74+.244*extension:.94)).applyQuaternion(bowQ298).add(ls);
   left.lerp(pos(base,r.handL),1-weight);
-  poleL.set(-.28,-.94,-.18).transformDirection(r.yaw.matrixWorld);
+  poleL.set(staged?-.37:-.28,-.94,-.18).transformDirection(r.yaw.matrixWorld);
   solve(r,L,ls,left,-1,poleL);
   const K=r.kg170;
   if(!K.drawBlade279){
    K.original279??=new THREE.Quaternion();
    K.original279.copy(w.quaternion);K.drawBlade279=w;
   }
-  bowAim298.setFromEuler(bowE298.set(-rise*.86,-.10,.11+spread*.14)).premultiply(bowQ298).
+  bowAim298.setFromEuler(bowE298.set(-rise*.86-(staged?(1-extension)*.26:0),-.10,.11+spread*.14+(staged?(1-extension)*.31:0))).premultiply(bowQ298).
    premultiply(w.parent.getWorldQuaternion(bowParent298).invert());
   w.quaternion.slerp(bowAim298,weight);
   w.updateWorldMatrix(false,true);wrist(L,w,true);
   // Placement follows the actual head, including model scale and skeletal masks.
   K.bowHead298??=K.bones.find(o=>o.n==='head')?.b||r.head;
   pos(head,K.bowHead298);
-  right.set(.166+spread*.040,-.008+rise*.20,.030-spread*.115).applyQuaternion(bowQ298).add(head);
+  right.set(.166+spread*(staged?.083:.040),-.008+rise*.20-(staged?spread*.018:0),
+   staged?.004-spread*.205:.030-spread*.115).applyQuaternion(bowQ298).add(head);
   frame.set(s.x,-.025,s.z-.15).applyMatrix4(w.matrixWorld);
-  const pull=smooth(clamp((t/fire-.18)/.73,0,1));
+  const pull=staged?bowPhase341[2]:smooth(clamp((t/fire-.18)/.73,0,1));
   frame.lerp(right,pull).lerp(pos(base,r.handR),1-weight);
-  poleR.set(.85,.34,-.67).transformDirection(r.yaw.matrixWorld);
+  poleR.set(staged?1.0:.85,staged?.23:.34,staged?-.85:-.67).transformDirection(r.yaw.matrixWorld);
   solve(r,R,rs,frame,1,poleR);
   const c=V[5].set(s.x,0,s.z);
   // Snap the cord at the real launch cue; only the loose hand follows through.
-  const snap=1-smooth(clamp(after/.066,0,1));
+  const snap=staged?bowPhase341[5]:1-smooth(clamp(after/.066,0,1));
   const strain=pre*snap;
   if(strain>0)c.lerp(pos(V[4],r.handR).applyMatrix4(inv.copy(w.matrixWorld).invert()),t<fire?1:snap);
   s.a.setXYZ(1,c.x,c.y,c.z);s.a.needsUpdate=true;s.drawn=strain>0;
@@ -50071,6 +50075,53 @@ const FRAME338=(()=>{
   return o+'\nKare süresi p95: '+x.p95.toFixed(1)+' ms · en yavaş %1: '+x.low.toFixed(1)+' FPS · >33,3 ms: '+x.long+'/'+x.n+'\n';
  };
 }
+
+/* 341 · Hızlı Ok: yay alçaktan kalkar, gövde karşı açılır ve çekiş
+   görülür. Ayak, kamera, atış kuyruğu ve hasar başlı başına aynıdır. */
+const BOW341={
+ ok(r,p){
+  return p?.rig===r&&p.cls==='avci'&&p.actSk===SKILLS.a_hizli&&r.wm10==='bow'&&
+   Z?.kind==='dungeon'&&MODE==='play'&&p.act&&p.act!=='rollstrike'&&p.actContactStamp07===p.actStamp&&p.actContact07>0&&
+   p.actDur>p.actContact07&&!p.dead&&!p.hurt&&!p.roll&&!p.dashS&&!p.leap&&!p.riding&&!p.jump&&!p.whirl&&
+   !p.ail?.frozen&&!SET.nf12&&SET.motion180!==false&&!KOR182.reduce.matches;
+ },
+ profile(t,c,out){
+  const u=t/Math.max(.04,c),v=(t-c)/Math.max(.08,1-c);
+  const lift=ease180(u/.56),span=ease180((u-.12)/.55),pull=ease180((u-.16)/.77);
+  const loose=ease180(v/.10)*(1-ease180((v-.17)/.47));
+  const keep=1-ease180((v-.11)/.70);
+  const cord=t<c?1:1-ease180(v/.035);
+  out[0]=lift;out[1]=span;out[2]=pull;out[3]=loose;out[4]=keep;out[5]=cord;
+ },
+ pose(r,K,p){
+  if(K.bow341)K.bow341.on=false;
+  if(!this.ok(r,p)||!CLS17.on||!enabled173()||CHG10.on)return;
+  const t=TEMAS272.phase(p)/p.actDur,c=impact180(p);
+  if(!(t>0&&t<1))return;
+  const S=K.bow341||(K.bow341={v:new Float64Array(6),on:false,bones:K.bones.filter(o=>
+   ['spine_01','spine_02','spine_03','neck_01','head'].includes(o.n))});
+  this.profile(t,c,S.v);
+  const [lift,span,pull,loose,keep]=S.v,pitch=(.08*lift-.19*pull+.077*loose)*keep;
+  const twist=(.24*pull-.087*loose)*keep,tilt=(.097*span-.043*loose)*keep;
+  const moving=1-.38*ease180(((p.moving||0)-.28)/2.75);
+  S.on=true;
+  for(const {b,n}of S.bones){
+   const w=n==='spine_01'?.18:n==='spine_02'?.31:n==='spine_03'?.54:n==='neck_01'?-.40:-.52;
+   b.rotateX(pitch*w*moving);b.rotateY(twist*w*moving);b.rotateZ(tilt*w*moving);
+  }
+ }
+};
+{const old=applyBody180;applyBody180=function(r,K,p=P){
+ const q=old.apply(this,arguments);
+ if(r&&K?.bones&&p?.cls==='avci')BOW341.pose(r,K,p);
+ return q;
+};}
+
+// The live basic combat mask uses c17_avci_*; let the procedural
+// fallback recognize it as well without making other classes or rolls draw.
+{const base=shootAct10;shootAct10=function(a){
+ return base.apply(this,arguments)||(/^c17_avci_/.test(a||'')&&BOW341.ok(P?.rig,P));
+};}
 
 })();
 </script>

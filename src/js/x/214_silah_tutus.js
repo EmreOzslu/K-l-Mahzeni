@@ -129,7 +129,7 @@ let basicGrip267=()=>{};
  const tips={'Kuzgun Yayı':[.54,-.034,.58],'Gölge Yayı':[.625,-.074,.61],
   'Kemik Yay':[.59,-.046,0],'Fırtına Yayı':[.623,-.012,0]};
  const stockTip298=[.588,0,0,-.588],bowQ298=new THREE.Quaternion(),bowAim298=new THREE.Quaternion(),bowParent298=new THREE.Quaternion(),bowE298=new THREE.Euler(0,0,0,'YXZ');
- const bowV298=Array.from({length:9},()=>new THREE.Vector3());
+ const bowV298=Array.from({length:9},()=>new THREE.Vector3()),bowPhase341=new Float64Array(6);
  let arrowMat298;
  function string214(w,d){
   const x=d[1]*Math.sin(d[2]),z=d[1]*Math.cos(d[2])+(d[3]||0);
@@ -163,15 +163,16 @@ let basicGrip267=()=>{};
    s=string214(w,model||stockTip298);
   }
   s.line.visible=true;
-  const tagged=SKILLPOSE279.release(P.cls,P.actSk);
-  const act=P.act&&P.actDur>0&&(tagged??shootAct10(P.act));
+  const staged=BOW341.ok(r,P),tagged=SKILLPOSE279.release(P.cls,P.actSk);
+  const act=P.act&&P.actDur>0&&(staged||(tagged??shootAct10(P.act)));
   if(!act||P.hurt>.24||P.ail?.frozen||P.dashS||P.leap||SET.nf12||KOR182.reduce.matches){resetBow298(s);wrist(L,w,true);return;}
   const t=clamp(P.actT/P.actDur,0,1),fire=impact180(P);
-  const pre=smooth(clamp(t/Math.max(.045,fire*.74),0,1));
+  if(staged)BOW341.profile(t,fire,bowPhase341);
+  const pre=staged?bowPhase341[0]:smooth(clamp(t/Math.max(.045,fire*.74),0,1));
   const after=clamp((t-fire)/Math.max(.09,1-fire),0,1);
-  const keep=1-smooth(clamp((after-.11)/.67,0,1)),weight=pre*keep;
+  const keep=staged?bowPhase341[4]:1-smooth(clamp((after-.11)/.67,0,1)),weight=pre*keep;
   if(weight<=.001){resetBow298(s);wrist(L,w,true);return;}
-  const spread=Math.sin(Math.PI*clamp(after/.40,0,1)),rise=P.actSk?.a==='rain'?.19:0;
+  const spread=staged?bowPhase341[3]:Math.sin(Math.PI*clamp(after/.40,0,1)),rise=P.actSk?.a==='rain'?.19:0;
   rigid(R);rigid(L);
   const [ls,rs,left,right,frame,poleL,poleR,head,base]=bowV298;
   const span=reach(L,ls);reach(R,rs);
@@ -179,31 +180,34 @@ let basicGrip267=()=>{};
   // Sol el yayı ileri taşır; sağ el okun kökünü çene yanına çeker.
   // İki kolun el hedefleri ve dirsek düzlemleri birbirinden bağımsız.
   r.yaw.getWorldQuaternion(bowQ298);
-  left.set(-.28,.14+rise,.95).normalize().multiplyScalar(span*.94).applyQuaternion(bowQ298).add(ls);
+  const extension=staged?bowPhase341[1]:1;
+  left.set(staged?-.36+extension*.105:-.28,(staged?-.39+extension*.53:.14)+rise,.95).normalize()
+   .multiplyScalar(span*(staged?.74+.244*extension:.94)).applyQuaternion(bowQ298).add(ls);
   left.lerp(pos(base,r.handL),1-weight);
-  poleL.set(-.28,-.94,-.18).transformDirection(r.yaw.matrixWorld);
+  poleL.set(staged?-.37:-.28,-.94,-.18).transformDirection(r.yaw.matrixWorld);
   solve(r,L,ls,left,-1,poleL);
   const K=r.kg170;
   if(!K.drawBlade279){
    K.original279??=new THREE.Quaternion();
    K.original279.copy(w.quaternion);K.drawBlade279=w;
   }
-  bowAim298.setFromEuler(bowE298.set(-rise*.86,-.10,.11+spread*.14)).premultiply(bowQ298).
+  bowAim298.setFromEuler(bowE298.set(-rise*.86-(staged?(1-extension)*.26:0),-.10,.11+spread*.14+(staged?(1-extension)*.31:0))).premultiply(bowQ298).
    premultiply(w.parent.getWorldQuaternion(bowParent298).invert());
   w.quaternion.slerp(bowAim298,weight);
   w.updateWorldMatrix(false,true);wrist(L,w,true);
   // Placement follows the actual head, including model scale and skeletal masks.
   K.bowHead298??=K.bones.find(o=>o.n==='head')?.b||r.head;
   pos(head,K.bowHead298);
-  right.set(.166+spread*.040,-.008+rise*.20,.030-spread*.115).applyQuaternion(bowQ298).add(head);
+  right.set(.166+spread*(staged?.083:.040),-.008+rise*.20-(staged?spread*.018:0),
+   staged?.004-spread*.205:.030-spread*.115).applyQuaternion(bowQ298).add(head);
   frame.set(s.x,-.025,s.z-.15).applyMatrix4(w.matrixWorld);
-  const pull=smooth(clamp((t/fire-.18)/.73,0,1));
+  const pull=staged?bowPhase341[2]:smooth(clamp((t/fire-.18)/.73,0,1));
   frame.lerp(right,pull).lerp(pos(base,r.handR),1-weight);
-  poleR.set(.85,.34,-.67).transformDirection(r.yaw.matrixWorld);
+  poleR.set(staged?1.0:.85,staged?.23:.34,staged?-.85:-.67).transformDirection(r.yaw.matrixWorld);
   solve(r,R,rs,frame,1,poleR);
   const c=V[5].set(s.x,0,s.z);
   // Snap the cord at the real launch cue; only the loose hand follows through.
-  const snap=1-smooth(clamp(after/.066,0,1));
+  const snap=staged?bowPhase341[5]:1-smooth(clamp(after/.066,0,1));
   const strain=pre*snap;
   if(strain>0)c.lerp(pos(V[4],r.handR).applyMatrix4(inv.copy(w.matrixWorld).invert()),t<fire?1:snap);
   s.a.setXYZ(1,c.x,c.y,c.z);s.a.needsUpdate=true;s.drawn=strain>0;
