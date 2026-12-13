@@ -48453,6 +48453,35 @@ REF800.adjust('bekci',[
  const apply306=FULL268.apply;
  const ease306=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
  const arc306=(x,a,b,c)=>ease306((x-a)/(b-a))*(1-ease306((x-b)/(c-b)));
+ // Twin blades do not return to guard as one block. Retain independent
+ // elbow/wrist timing after the contact end; both weapon sockets stay owned by the rig.
+ function clear315(r){
+  const q=r?.arms315;
+  if(q?.on){
+   for(let i=0;i<q.bones.length;i++)q.bones[i].quaternion.copy(q.restore[i]);
+   q.on=false;
+  }
+ }
+ function return315(r,step,p,run){
+  if(p<=.08||p>=.97||step>1||!r.armL||!r.armR||!r.elbowL||!r.elbowR||!r.handL||!r.handR)return;
+  const first=step===1?'L':'R',second=first==='L'?'R':'L';
+  const close=arc306(p,.08,.30,.72)*run,carry=arc306(p,.26,.55,.97)*run;
+  const early=first==='R'?1:-1;
+  const q=r.arms315||(r.arms315=(()=>{
+   const bones=[r.armR,r.armL,r.elbowR,r.elbowL,r.handR,r.handL];
+   return {bones,restore:bones.map(n=>n.quaternion.clone()),on:false};
+  })());
+  for(let i=0;i<q.bones.length;i++)q.restore[i].copy(q.bones[i].quaternion);
+  q.on=true;
+  r['arm'+first].rotation.x+=.123*close;
+  r['arm'+first].rotation.z-=early*.071*close;
+  r['elbow'+first].rotation.x-=.246*close;
+  r['hand'+first].rotation.z+=early*.158*close;
+  r['arm'+second].rotation.x-=.102*carry;
+  r['arm'+second].rotation.z-=early*.091*carry;
+  r['elbow'+second].rotation.x+=.160*carry;
+  r['hand'+second].rotation.z-=early*.175*carry;
+ }
  FULL268.apply=function(r,c,t,contact,step,motion,clip,special=false){
   const result=apply306.apply(this,arguments);
   if(c!=='dansci'||!P||!r.full268?.on||P.rig!==r||r.wm10!=='blades'||SET.nf12||SET.motion180===false||KOR182.reduce.matches||
@@ -48469,6 +48498,14 @@ REF800.adjust('bekci',[
   r.chest.rotation.z+=coil*.62+spill*(fin?-.59:-.40);
   r.head.rotation.y+=coil*.67-spill*.73;
   r.head.rotation.z-=coil*.34-spill*.25;
+  if(key===SKILLS.y_kesik&&!special){const q=r.return315||(r.return315={});q.ready=true;q.step=step;q.p=p;q.run=run;}
+  return result;
+ };
+ const visual315=updatePlayerVisual;
+ updatePlayerVisual=function(){
+  const before=P?.rig;clear315(before);if(before?.return315)before.return315.ready=false;
+  const result=visual315.apply(this,arguments),r=P?.rig,q=r?.return315;
+  if(q?.ready){q.ready=false;return315(r,q.step,q.p,q.run);}
   return result;
  };
 }

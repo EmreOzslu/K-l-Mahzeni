@@ -49,12 +49,15 @@ for(const [owner,id,index,delta] of [
 run(`let P,MODE='play',Z={kind:'dungeon'},SET={},KOR182={reduce:{matches:false}};
  const TEMAS272={phase:p=>p.actT};
  const ACRO281={apply:()=>0};
- let updatePlayerVisual=function(){return ACRO281.apply(P.rig,P);};
- const FULL268={apply:(r)=>{r.full268={on:true};}};
+ let updatePlayerVisual=function(){
+  if(P.qa)FULL268.apply(P.rig,'dansci',P.qa.t,.42,P.qa.step,0,'cut');
+  return ACRO281.apply(P.rig,P);
+ };
+ const FULL268={apply:(r)=>{r.full268={on:true};},clear:()=>{}};
  const makeRig=()=>{
   const make=()=>{const q={x:0,y:0,z:0,copy(v){this.x=v.x;this.y=v.y;this.z=v.z;return this;},clone(){return Object.assign({},this);}};
    return {rotation:q,quaternion:q};};
-  return {chest:make(),head:make(),wm10:'blades'};
+  return {chest:make(),head:make(),armR:make(),armL:make(),elbowR:make(),elbowL:make(),handR:make(),handL:make(),wm10:'blades'};
  };
 `);
 run(js('301_ref_sovalye'));run(js('306_ref_dansci'));
@@ -78,4 +81,19 @@ const ds=run(`(()=>{
  return [r.chest.rotation.y,R(0),R(1),R(2)];
 })()`);
 a.equal(ds[0],0);a.equal(ds[1],-ds[2]);a.ok(Math.abs(ds[3])>Math.abs(ds[1]));
+const arms=run(`(()=>{
+ const measure=(step,p,clear=false)=>{
+  const r=makeRig(),c=.42,t=c+(1-c)*p;P={rig:r,actSk:SKILLS.y_kesik,qa:{t,step}};
+  updatePlayerVisual();
+  const before=[r.elbowR.rotation.x,r.elbowL.rotation.x,r.handR.rotation.z,r.handL.rotation.z];
+  if(clear){P.qa=null;updatePlayerVisual();}
+  return clear?[r.elbowR.rotation.x,r.elbowL.rotation.x,r.handR.rotation.z,r.handL.rotation.z]:before;
+ };
+ return [measure(0,0),measure(0,.30),measure(0,.55),measure(1,.30),measure(2,.30),measure(0,.99),measure(0,.55,true)];
+})()`);
+for(const index of [0,4,5,6])a.deepEqual(Array.from(arms[index]),[0,0,0,0]);
+a.ok(arms[1][0]<-.24&&arms[1][1]<.04&&arms[1][2]>.15);
+a.ok(arms[2][1]>.15&&arms[2][3]<-.17);
+a.ok(arms[3][1]<-.24&&arms[3][0]<.04&&arms[3][3]<-.15);
+
 console.log('Verified native posture recipes:', counts, 'Knight:10, Dancer:10 (3 cleaves, Moon Arc and 6 registered profiles). Timings and skill data unchanged.');
