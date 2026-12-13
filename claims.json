@@ -51,21 +51,6 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
-    },
-    "DOT-345": {
-      "agent": "codex",
-      "base": "d140986c9629876568bb64584773684f5a9d345f",
-      "branch": "dot/motion345",
-      "id": "dot-motion345",
-      "paths": [
-        "editor/poz.html",
-        "editor/poz.css",
-        "editor/poz.js",
-        "editor/hareket-ortak.js",
-        "editor/README.md",
-        "tools/tests/editor_hareket345.py",
-        "tools/tests/editor_poz344.py"
-      ]
     }
   }
 }
