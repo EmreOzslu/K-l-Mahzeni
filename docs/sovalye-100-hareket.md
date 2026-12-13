@@ -9,12 +9,15 @@ Hedef 100, hazır sayısı değil. Bir kayıt ancak oyuncu normal yoldan o durum
 - **İleri koşu:** 100STYLE Heavyset_FR (826–883), CC BY 4.0. Önceki Neutral_FR klibinin yerine geçen ağır koşu aynı slotta 20 kemik sürer; başlangıç ekipmanıyla kasabada tam itişte çalışır. Koşu hızı, kamera ve oyun girdisi aynı; ayak basışı ve kalkanın eldeki konumu oyun modelinde kontrol edildi. Duruş, yürüyüş ve koşu klipleri birbirinin tam sahipliğinde üst üste binmez.
 - **Yerden elle eşya alma:** ACCAD Male1_A5_PickUpBox, CC BY 3.0; 26–98. Gerçek eğilme ve toparlanma 1,26 saniyeye uyarlandı. Yakın tek eşya, güvenli boş duruş, başlangıç ekipmanı ve orta/yüksek grafik kademesi. Eşya anında envantere girer; hareket ya da beceri animasyonu hemen devralabilir. Kılıç ve kalkan bağlantıları korunur. Kasabada gerçek fare/dokunma etiketiyle sınandı; zindan ve fiziksel cihaz özelinde doğrulama yok.
 
+- **Duruştan yürüyüşe ilk adım:** ACCAD Male1_B1_StandToWalk, CC BY 3.0. Kasabada standart başlangıç ekipmanı ve yarım analog itişte. İlk destek ayağının geçişi gerçek kayıttan.
+- **Yürüyüşten duruşa:** ACCAD Male1_B2_WalkToStand, CC BY 3.0. Aynı koşullarda analog bırakılınca adımı toparlar. Çok kısa dokunuşlar özel klibi zorlamaz; konum, oyun hızı, yön ve kamera aynı.
+
 Kısmi: 369 duruş/koşu kolu, 370 yürüyüş kolu, 371 Kül Hamlesi iniş geçişi bu tabloda yeni tam klip diye sayılmaz. 353 Ezici Darbe mevcut özgün oyun sahne klibidir; dış mocap sayısı değildir.
 
 ## Hedef dağılımı
 | Grup | Hedef | Bir sonraki kontrol |
 |---|---:|---|
-| Lokomosyon ve geçiş | 16 | Koşu klibi, koşudan duruşa geçiş, dönüş |
+| Lokomosyon ve geçiş | 16 | Sağ-sol dönüş, bekleme biçimleri, koşu geçişleri |
 | Oynanabilir beceri ana klipleri | 18 | Gerçek beceri başlatma ve temas |
 | Temel vuruş, zincir ve silah farkları | 16 | Var olan Yarma ve Ezici’yi geriye düşürmeme |
 | Darbe tepkileri ve toparlanma | 12 | Kayma değil, ağırlık ve destek ayağı |

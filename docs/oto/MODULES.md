@@ -515,4 +515,5 @@
 | `x/377_sovalye_yuruyus_klip.js` | 377 · Kül Şövalyesi için bütün ana yürüyüş parçalarının mocap kaydı. | 12 |
 | `x/379_sovalye_tam_kosu.js` | 379 · Kül Şövalyesi · 100STYLE Neutral_FR, frame 490:537 at 60 Hz. | 13 |
 | `x/380_sovalye_elden_alma.js` | 380 · Kül Şövalyesi: yerdeki eşyayı elle alırken eğilme ve toparlanma. | 17 |
+| `x/381_sovalye_gecis.js` | 381 · Kül Şövalyesi · ACCAD Open Motion Project, The Ohio State University. | 13 |
 | `x/383_sovalye_agir_kosu.js` | 383 · Kül Şövalyesi: daha ağır ileri koşu. | 13 |
