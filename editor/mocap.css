@@ -9,3 +9,5 @@
 #moc-id{padding-inline:.45rem;max-width:100%}
 #moc-count{white-space:nowrap}
 @media(max-width:760px){.moc-layout{grid-template-columns:1fr}#moc-stage{height:clamp(300px,46vh,450px)}}
+
+#moc-catalog-status{min-height:1.5em}#moc-credit a{text-underline-offset:.17em}#moc-info,#moc-credit{overflow-wrap:anywhere}

@@ -1,12 +1,30 @@
 'use strict';
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const select=$('#moc-id'), search=$('#moc-search'), category=$('#moc-group'), source=$('#moc-set'), stage=$('#moc-stage'), canvas=$('#moc-view'), context=canvas.getContext('2d'), info=$('#moc-info'), status=$('#moc-status'), slider=$('#moc-seek'), speed=$('#moc-speed'), play=$('#moc-play'), shareStatus=$('#moc-share-status');
+const select=$('#moc-id'), search=$('#moc-search'), category=$('#moc-group'), source=$('#moc-set'), style=$('#moc-style'), stage=$('#moc-stage'), canvas=$('#moc-view'), context=canvas.getContext('2d'), info=$('#moc-info'), status=$('#moc-status'), slider=$('#moc-seek'), speed=$('#moc-speed'), play=$('#moc-play'), shareStatus=$('#moc-share-status');
 const groups={A:'Duruş / gündelik',B:'Yürüyüş',C:'Koşu'};
+const packs={original:{dir:'mocap',v:347},extra:{dir:'mocap-style',v:351}};
+const credits={
+ accad:{name:'ACCAD · The Ohio State University',url:'https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data',printUrl:'accad.ohio-state.edu',license:'CC BY 3.0',terms:'https://creativecommons.org/licenses/by/3.0/'},
+ '100style':{name:'100STYLE · Ian Mason, Sebastian Starke, Taku Komura',url:'https://www.ianxmason.com/100style/',printUrl:'ianxmason.com/100style',license:'CC BY 4.0',terms:'https://creativecommons.org/licenses/by/4.0/'}
+};
 let book=null, filtered=[], record=null, path=null, current=0, playing=false, previous=0, dirty=true, version=0, follow=true, yaw=.90, pitch=.12, dims=[0,0,0], drag=null;
 const partCache=new Map();
 const query=new URLSearchParams(location.search);
 const initial=query.get('klip')||'Female1_A07_Crouch';
+let waitingInitial=false,touched=false;
+const styleNames={Neutral:'Nötr',Crouched:'Çömelme',Crouching:'Çömelme',Strutting:'Gösterişli adım',Old:'Yaşlı',Zombie:'Zombi',Heavyset:'Ağır yapılı',Limping:'Aksayarak',Sneaky:'Sinsice',Drunk:'Dengesiz'};
+const styleName=x=>Object.prototype.hasOwnProperty.call(styleNames,x)?styleNames[x]+' ('+x+')':x;
+function anchor(text,href){const a=document.createElement('a');a.href=href;a.textContent=text;return a;}
+function credit(r){
+ const box=$('#moc-credit'),c=r&&credits[r.provider];
+ if(!c){box.textContent='Bir kayıt seçince kaynak ve lisansı burada görünür.';return;}
+ box.replaceChildren(document.createTextNode('Kaynak: '),anchor(c.name,c.url),document.createTextNode(' · '),anchor(c.license,c.terms),document.createTextNode(' · Animasyon önizleme için yeniden örneklendi.'));
+}
+function remember(r){
+ if(waitingInitial&&!touched)return;
+ const here=new URL(location.href);here.searchParams.set('klip',r.id);history.replaceState(null,'',here);
+}
 const key=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
 const fmt=t=>t.toFixed(2).replace('.',',')+' sn';
 const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
@@ -16,29 +34,32 @@ const stop=()=>{playing=false;play.textContent='Oynat';};
 function filter(wanted){
  const tokens=key(search.value.trim()).split(/\s+/).filter(Boolean);
  filtered=book.motions.filter(r=>{
-  const full=key([r.name,r.id,r.set,groups[r.group]].join(' '));
-  return (!category.value||r.group===category.value)&&(!source.value||r.set===source.value)&&tokens.every(t=>full.includes(t));
+  const full=key([r.name,r.id,r.set,r.style,styleName(r.style),r.note,r.original,groups[r.group],credits[r.provider].name].join(' '));
+  return (!category.value||r.group===category.value)&&(!source.value||(source.value==='accad-all'?r.provider==='accad':r.set===source.value))&&(!style.value||r.style===style.value)&&tokens.every(t=>full.includes(t));
  });
  $('#moc-count').textContent=filtered.length+' / '+book.motions.length;
- select.replaceChildren(...filtered.map(r=>new Option(r.name+' · '+r.set+' / '+r.id.split('_')[1],r.id)));
+ select.replaceChildren(...filtered.map(r=>new Option(r.name+' · '+r.set+(r.style?' / '+styleName(r.style):' / '+(r.id.split('_')[1]||r.id)),r.id)));
  select.disabled=!filtered.length;
- if(!filtered.length){$('#moc-prev').disabled=$('#moc-next').disabled=true;stop();flags(false);record=null;path=null;info.textContent='Bu aramayla eşleşen kayıt yok.';status.textContent='Başka bir ad veya kategori dene.';$('#moc-hero').hidden=true;mark();return;}
+ if(!filtered.length){$('#moc-prev').disabled=$('#moc-next').disabled=true;stop();flags(false);version++;record=null;path=null;credit(null);info.textContent='Bu aramayla eşleşen kayıt yok.';status.textContent='Başka bir ad veya kategori dene.';$('#moc-hero').hidden=true;mark();return;}
  const r=filtered.find(a=>a.id===wanted)||filtered[0];select.value=r.id;
  if(r.id!==record?.id)open(r);else sides();
 }
 function sides(){const i=filtered.indexOf(record);$('#moc-prev').disabled=i<=0;$('#moc-next').disabled=i<0||i>=filtered.length-1;}
-async function part(i){
- let job=partCache.get(i);
- if(job){partCache.delete(i);partCache.set(i,job);return job;}
- job=fetch('mocap/part-'+String(i).padStart(2,'0')+'.bin?v=347').then(async r=>{
+const packUrl=(pack,file)=>pack.dir+'/'+file+'?v='+pack.v;
+async function part(item){
+ const i=item.part,cacheKey=item.pack.dir+':'+i;
+ let job=partCache.get(cacheKey);
+ if(job){partCache.delete(cacheKey);partCache.set(cacheKey,job);return job;}
+ job=fetch(packUrl(item.pack,'part-'+String(i).padStart(2,'0')+'.bin')).then(async r=>{
   if(!r.ok||!r.body)throw Error('Bu kayıt dosyasına ulaşılamadı.');
   if(!window.DecompressionStream)throw Error('Kare paketini açmak için daha güncel Safari veya Chrome gerekiyor.');
   return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
- }).catch(e=>{partCache.delete(i);throw e;});
- partCache.set(i,job);if(partCache.size>5)partCache.delete(partCache.keys().next().value);
+ }).catch(e=>{if(partCache.get(cacheKey)===job)partCache.delete(cacheKey);throw e;});
+ partCache.set(cacheKey,job);if(partCache.size>5)partCache.delete(partCache.keys().next().value);
  return job;
 }
 function decode(bytes,r){
+ if(r.a+r.l>bytes.length)throw Error('Kayıt kareleri eksik.');
  const n=book.joints.length*3,v=new Float32Array(n*r.n),y=new Int32Array(n);
  let pos=r.a;
  for(let i=0;i<v.length;i++){
@@ -51,13 +72,13 @@ function decode(bytes,r){
 }
 async function open(r){
  const request=++version;record=r;path=null;current=0;slider.value=0;flags(false);stop();sides();mark();
- info.textContent=r.original+' · '+r.fps+' Hz özgün kayıt · '+fmt(r.duration);
+ info.textContent=[r.original,r.fps+' Hz özgün kayıt',fmt(r.duration)+' önizleme',r.previewStart>0&&'Kaynak: '+fmt(r.previewStart)+' → '+fmt(r.previewStart+r.duration),r.style&&styleName(r.style),r.note].filter(Boolean).join(' · ');credit(r);
  status.textContent='Kaynak kareleri yükleniyor…';$('#moc-hero').hidden=true;
  try{
-  const data=decode(await part(r.part),r);if(request!==version||record!==r)return;
+  const data=decode(await part(r),r);if(request!==version||record!==r)return;
   path=data;flags(true);mark();
-  if(r.id==='Female1_A07_Crouch'){const h=$('#moc-hero');h.hidden=false;h.href='poz.html?sinif=avci&klip=accad_female1_a07_avci';}
-  const here=new URL(location.href);here.searchParams.set('klip',r.id);history.replaceState(null,'',here);
+  if(r.pack===packs.original&&r.id==='Female1_A07_Crouch'){const h=$('#moc-hero');h.hidden=false;h.href='poz.html?sinif=avci&klip=accad_female1_a07_avci';}
+  remember(r);
  }catch(e){if(request===version)status.textContent=e.message;}
 }
 function resize(){
@@ -102,10 +123,15 @@ function draw(g,w,h){
 const scrub=n=>{if(record&&path){stop();current=clamp(n,0,record.duration);slider.value=Math.round(current/record.duration*1000);mark();}};
 play.onclick=()=>{if(!path)return;if(playing)stop();else{if(current>=record.duration)current=0;playing=true;previous=performance.now();play.textContent='Duraklat';mark();}};
 slider.oninput=()=>{if(record)scrub(Number(slider.value)*record.duration/1000);};
-select.onchange=()=>{const r=filtered.find(q=>q.id===select.value);if(r)open(r);};
-function move(k){const i=filtered.indexOf(record),m=filtered[i+k];if(m){select.value=m.id;open(m);}}
+select.onchange=()=>{touched=true;const r=filtered.find(q=>q.id===select.value);if(r)open(r);};
+function move(k){touched=true;const i=filtered.indexOf(record),m=filtered[i+k];if(m){select.value=m.id;open(m);}}
 $('#moc-prev').onclick=()=>move(-1);$('#moc-next').onclick=()=>move(1);
-for(const item of [search,category,source])item.oninput=()=>{if(book)filter(record?.id);};
+for(const item of [search,category,source,style])item.oninput=()=>{
+ touched=true;
+ if(item===source&&source.value&&source.value!=='100STYLE')style.value='';
+ if(item===style&&style.value&&source.value!=='100STYLE')source.value='100STYLE';
+ if(book)filter(record?.id);
+};
 for(const b of $$('[data-cam]'))b.onclick=()=>{yaw={front:0,side:Math.PI/2,quarter:.90}[b.dataset.cam];pitch=.12;mark();};
 $('#moc-follow').onclick=()=>{follow=!follow;$('#moc-follow').setAttribute('aria-pressed',String(follow));mark();};
 canvas.onpointerdown=e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);};
@@ -132,10 +158,14 @@ $('#moc-link').onclick=async()=>{
 function save(file){const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),45000);}
 $('#moc-export').onclick=()=>{
  if(!path||!record)return;
- stop();const c=document.createElement('canvas');c.width=1050;c.height=760;
- const g=c.getContext('2d');draw(g,1050,650);g.fillStyle='#182031';g.fillRect(0,650,1050,110);
+ stop();const c=document.createElement('canvas');c.width=1050;c.height=834;
+ const g=c.getContext('2d');draw(g,1050,650);g.fillStyle='#182031';g.fillRect(0,650,1050,184);
  g.font='bold 28px system-ui';g.fillStyle='#f0d8a4';g.fillText(record.name+' · '+fmt(current),30,688,980);
- g.font='21px system-ui';g.fillStyle='#e4e9ec';g.fillText(record.original+' · ACCAD / The Ohio State University · CC BY 3.0',30,730,980);
+ const lc=credits[record.provider];
+ g.font='22px system-ui';g.fillStyle='#e4e9ec';g.fillText(record.original+' · '+lc.name,30,728,985);
+ g.font='19px system-ui';g.fillText(lc.license+' · '+lc.printUrl+' · Yeniden örneklenmiş iskelet önizlemesi',30,763,985);
+ const srcTime=record.previewStart+current;
+ g.fillText('Özgün kayıttaki konum: '+fmt(srcTime)+' · '+lc.terms,30,797,985);
  try{
   const raw=atob(c.toDataURL('image/jpeg',.91).split(',')[1]),file=new File([Uint8Array.from(raw,c=>c.charCodeAt(0))],record.id+'-referans.jpg',{type:'image/jpeg'});
   const pack={files:[file]};
@@ -143,9 +173,58 @@ $('#moc-export').onclick=()=>{
   else{save(file);shareStatus.textContent='Kare hazırlanıyor. ChatGPT’ye görsel olarak ekleyebilirsin.';}
  }catch{shareStatus.textContent='Görsel alınamadı. Bir kare seçip tekrar dene.';}
 };
-fetch('mocap/index.json?v=347').then(r=>{if(!r.ok)throw Error('Katalog açılamadı.');return r.json();}).then(d=>{
- if(d.v!==1||d.joints.length!==22||d.motions.length!==213)throw Error('Hareket kataloğu eksik.');
- book=d;filter(initial);
-}).catch(e=>{status.textContent=e.message;});
+const positive=(v,max)=>Number.isFinite(v)&&v>0&&v<=max;
+const nonnegative=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
+function tidy(m,pack){
+ if(!m||typeof m.id!=='string'||!/^[a-z0-9_-]{1,140}$/i.test(m.id)||typeof m.set!=='string'||m.set.length>48||!groups[m.group]||
+    !nonnegative(m.part,999)||!nonnegative(m.a,60_000_000)||!positive(m.l,60_000_000)||!Number.isInteger(m.l)||
+    !positive(m.fps,1000)||!positive(m.duration,1200)||!Number.isInteger(m.n)||!positive(m.n,15_000)||
+    !Array.isArray(m.box)||m.box.length!==6||!m.box.every(Number.isFinite))return null;
+ const provider=m.provider||(pack===packs.original?'accad':'');
+ if(!Object.prototype.hasOwnProperty.call(credits,provider))return null;
+ const field=(v,max)=>typeof v==='string'?v.slice(0,max):'';
+ return {...m,provider,pack,previewStart:positive(m.previewStart,86400)?m.previewStart:0,name:field(m.name,120)||m.id,original:field(m.original,180)||m.id,style:field(m.style,75),note:field(m.note,240)};
+}
+async function catalog(pack){
+ const control=new AbortController(),timer=setTimeout(()=>control.abort(),15000);
+ let d;
+ try{
+  const r=await fetch(packUrl(pack,'index.json'),{signal:control.signal});if(!r.ok)throw Error('Katalog açılamadı.');
+  d=await r.json();
+ }finally{clearTimeout(timer);}
+ if(d?.v!==1||!Array.isArray(d.joints)||d.joints.length!==22||!d.joints.every(n=>typeof n==='string')||
+    !Array.isArray(d.parents)||d.parents.length!==22||!d.parents.every((n,i)=>Number.isInteger(n)&&(i===0?n===-1:n>=0&&n<i))||
+    !Array.isArray(d.motions)||!d.motions.length||d.motions.length>5000)throw Error('Hareket kataloğu eksik.');
+ const seen=new Set(),motions=[];
+ for(const m of d.motions){const n=tidy(m,pack);if(n&&!seen.has(n.id)){seen.add(n.id);motions.push(n);}}
+ if(!motions.length)throw Error('Hareket kataloğu eksik.');
+ return {...d,motions};
+}
+function updateLibrary(){
+ const setPrev=source.value,stylePrev=style.value,motions=book.motions;
+ const sets=Array.from(new Set(motions.map(r=>r.set))),styles=Array.from(new Set(motions.map(r=>r.style).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'tr'));
+ source.replaceChildren(new Option('Tümü',''),new Option('ACCAD (tüm setler)','accad-all'),...sets.map(x=>new Option(x,x)));source.value=setPrev==='accad-all'||sets.includes(setPrev)?setPrev:'';
+ style.replaceChildren(new Option('Tümü',''),...styles.map(x=>new Option(styleName(x),x)));style.value=styles.includes(stylePrev)?stylePrev:'';
+ $('#moc-style-row').hidden=!styles.length;
+ $('#moc-summary').textContent=motions.length+' insan hareketi. Kaydı seç, zeminden ve yandan bak, istediğin kareyi referans olarak gönder.';
+}
+const extension=catalog(packs.extra).then(value=>({value}),error=>({error}));
+catalog(packs.original).then(async d=>{
+ book=d;waitingInitial=!d.motions.some(r=>r.id===initial);
+ updateLibrary();filter(initial);
+ $('#moc-catalog-status').textContent='ACCAD açık. Ek hareketler kontrol ediliyor…';
+ const other=await extension;
+ if(!other.value||!d.joints.every((n,i)=>n===other.value.joints[i]&&d.parents[i]===other.value.parents[i])){
+  waitingInitial=false;if(!touched&&record&&path)remember(record);
+  $('#moc-catalog-status').textContent='Ek katalog şu an açılamadı. ACCAD kayıtları çalışmaya devam ediyor.';return;
+ }
+ const ids=new Set(d.motions.map(r=>r.id));
+ const newMotions=other.value.motions.filter(x=>!ids.has(x.id));
+ if(newMotions.length){book={...d,motions:d.motions.concat(newMotions)};updateLibrary();}
+ const target=waitingInitial&&!touched?initial:record?.id;waitingInitial=false;
+ filter(target);if(!touched&&record&&path)remember(record);
+ const accad=book.motions.filter(r=>r.provider==='accad').length,style=book.motions.length-accad;
+ $('#moc-catalog-status').textContent=accad+' ACCAD'+(style?' · '+style+' 100STYLE':'')+' klibi hazır.';
+}).catch(()=>{status.textContent='Hareket kataloğu yüklenemedi.';$('#moc-catalog-status').textContent='Ana kataloğu yeniden denemek için sayfayı yenile.';});
 resize();requestAnimationFrame(frame);
 })();

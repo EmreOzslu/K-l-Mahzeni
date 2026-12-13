@@ -20,13 +20,15 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as s,syn
     hook="""window.mocapTest=async()=>{
        let count=0,total=0;
        for(const row of book.motions){
-         const a=decode(await part(row.part),row);
+         const a=decode(await part(row),row);
          if(a.length!==row.n*66||a.some(x=>!Number.isFinite(x)))throw Error(row.id);
          count++;total+=row.n;
        }
        return [count,total];
     };"""
     c.route('**/editor/mocap.js*',lambda r:r.fulfill(body=js.replace('resize();requestAnimationFrame(frame);',hook+'\nresize();requestAnimationFrame(frame);'),content_type='text/javascript'))
+    # This original-catalog regression deliberately verifies that its 213 still work on their own.
+    c.route('**/editor/mocap-style/index.json*',lambda r:r.fulfill(status=404))
     origin=f'http://127.0.0.1:{s.server_port}/'
     p.goto(origin+'editor/')
     p.get_by_role('link',name='Mocap',exact=True).tap()

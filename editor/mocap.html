@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171920"><title>Mocap Kütüphanesi · Kül Mahzeni</title>
-<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="referans.css"><link rel="stylesheet" href="mocap.css?v=347"><script defer src="mocap.js?v=347"></script></head>
+<link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="referans.css"><link rel="stylesheet" href="mocap.css?v=351"><script defer src="mocap.js?v=351"></script></head>
 <body><header class="top"><div class="wrap nav"><a href="./">‹ Varlık Atölyesi</a><span>KÜL MAHZENİ</span><a href="poz.html">3B Poz ↗</a></div></header>
 <main class="wrap">
- <div class="hero"><p class="kicker">GERÇEK HAREKET YAKALAMA</p><h1>Mocap Kütüphanesi</h1><p>213 insan hareketi. Kaydı seç, zeminden ve yandan bak, istediğin kareyi referans olarak gönder.</p></div>
+ <div class="hero"><p class="kicker">GERÇEK HAREKET YAKALAMA</p><h1>Mocap Kütüphanesi</h1><p id="moc-summary">Kaydı seç, zeminden ve yandan bak, istediğin kareyi referans olarak gönder.</p></div>
  <div class="moc-layout">
   <section class="card" aria-labelledby="pick-title"><h2 id="pick-title"><b>1</b> Kaydı bul</h2>
-   <label for="moc-search">Ara</label><input id="moc-search" placeholder="Örn. çömelme, WalkToCrouch" autocomplete="off" maxlength="70">
+   <label for="moc-search">Ara</label><input id="moc-search" placeholder="Örn. çömelme, WalkToCrouch, Strutting" autocomplete="off" maxlength="70">
    <div class="row"><div><label for="moc-group">Hareket</label><select id="moc-group"><option value="">Tümü</option><option value="A">Duruş / gündelik</option><option value="B">Yürüyüş</option><option value="C">Koşu</option></select></div>
-   <div><label for="moc-set">Kaynak seti</label><select id="moc-set"><option value="">Tümü</option><option>Female1</option><option>Male1</option><option>Male2</option></select></div></div>
+   <div><label for="moc-set">Kaynak seti</label><select id="moc-set"><option value="">Tümü</option></select></div></div>
+   <div id="moc-style-row" hidden><label for="moc-style">100STYLE hareket tarzı</label><select id="moc-style"><option value="">Tümü</option></select></div>
    <label for="moc-id">Kayıt <small id="moc-count" class="optional">Yükleniyor…</small></label><select id="moc-id" disabled></select>
    <div class="actions step"><button id="moc-prev" type="button" disabled>‹ Önceki</button><button id="moc-next" type="button" disabled>Sonraki ›</button></div>
-   <p id="moc-info" class="hint"></p>
-   <p class="hint">Ham BVH dosyaları gönderdiğim arşivde. Burada zemini ve ayak basışını okumak için kaynak iskeletinin hafif bir önizlemesi var.</p>
+   <p id="moc-info" class="hint"></p><p id="moc-catalog-status" class="hint" role="status">Kaynak katalogları aranıyor…</p>
+   <p class="hint">Burada stüdyo kayıtlarının hafif iskelet önizlemeleri var; çerçeveler özgün BVH dosyasının kendisi değildir.</p>
   </section>
   <section class="card" aria-labelledby="see-title"><h2 id="see-title"><b>2</b> Hareketi incele</h2>
    <div id="moc-stage"><canvas id="moc-view" aria-label="Gerçek hareketin döndürülebilir kaynak iskeleti"></canvas><span id="moc-badge">KAYNAK İSKELETİ</span></div>
@@ -24,7 +25,7 @@
   <section class="card moc-export" aria-labelledby="moc-export-title"><h2 id="moc-export-title"><b>3</b> Referansı al</h2>
    <div class="actions"><button id="moc-export" class="primary" type="button" disabled>Kareyi paylaş / indir</button><button id="moc-link" type="button" disabled>Klip bağlantısını kopyala</button><a class="button" id="moc-hero" href="poz.html" hidden>Kül Mahzeni modelinde dene ↗</a></div>
    <p class="hint">Yakalanan insan hareketi ile oyuna aktarılmış bir klip aynı şey değil. Kaynak iskeletini burada kontrol et; varsa doğrulanmış karakter provası ayrı düğmeyle açılır.</p>
-   <p class="hint">Kaynak: <a href="https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data">Open Motion Project · ACCAD, The Ohio State University</a>. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Bu sayfa hafifletilmiş önizleme karelerini kullanır.</p>
+   <p id="moc-credit" class="hint">Bir kayıt seçince kaynak ve lisansı burada görünür.</p>
    <p id="moc-share-status" class="status" role="status"></p><textarea id="moc-copy" readonly hidden aria-label="Kopyalanabilir klip bağlantısı"></textarea>
   </section>
  </div>
