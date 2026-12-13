@@ -521,3 +521,4 @@
 | `x/384_sovalye_yon_gecisi.js` | 384 · Walking corner transitions. ACCAD Open Motion Project, Ohio State. | 27 |
 | `x/385_sovalye_omuz_yuruyus.js` | 385 · Omuzlu yürüyüş. swagger.bvh, frame 250–374, original ACCAD. | 15 |
 | `x/388_sovalye_sirt_kalkani.js` | 388 · Şehirde Kül Şövalyesi kalkanını sırtında taşır. | 2 |
+| `x/389_sovalye_uzun_kosu.js` | 389 · Aynı Heavyset_FR (826–883) kaydının adım kalibrasyonu, CC BY 4.0. | 13 |
