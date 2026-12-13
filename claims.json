@@ -41,6 +41,16 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "DOT-339": {
+      "agent": "codex",
+      "base": "7515169b84c3c4a7c5f6cc44c8b257c7afe2df2c",
+      "branch": "dot/perf339",
+      "id": "dot-perf339",
+      "paths": [
+        "src/js/dunya/06_world.js",
+        "tools/tests/grid_visibility339.cjs"
+      ]
     }
   }
 }
