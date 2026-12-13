@@ -51,23 +51,6 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
-    },
-    "DOT-344": {
-      "agent": "codex",
-      "base": "38433c6c423662d33d77fa81fd79bff6f139ef33",
-      "branch": "dot/pose344",
-      "id": "dot-pose344",
-      "paths": [
-        "editor/poz.html",
-        "editor/poz.css",
-        "editor/poz.js",
-        "editor/referans.js",
-        "editor/referans.html",
-        "editor/README.md",
-        "src/editor/template.html",
-        "tools/tests/editor_poz344.py",
-        "vendor/three-r147/examples/js/loaders/GLTFLoader.min.js"
-      ]
     }
   }
 }
