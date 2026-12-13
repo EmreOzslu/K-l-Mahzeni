@@ -51,21 +51,6 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
-    },
-    "DOT-343": {
-      "agent": "codex",
-      "base": "0304af3a9f12217c37015579e9bfd2d419c76108",
-      "branch": "dot/editor343",
-      "id": "dot-editor343",
-      "paths": [
-        "src/editor/template.html",
-        "editor/index.html",
-        "editor/referans.html",
-        "editor/referans.css",
-        "editor/referans.js",
-        "editor/README.md",
-        "tools/tests/editor_referans343.py"
-      ]
     }
   }
 }
