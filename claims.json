@@ -51,31 +51,6 @@
         "src/js/dunya/06_world.js",
         "tools/tests/grid_visibility339.cjs"
       ]
-    },
-    "KM-375-DURUS": {
-      "agent": "codex",
-      "base": "355cce8e17ca6fbebf70b3197a56e87d21bab61e",
-      "branch": "dot/durus375",
-      "id": "254cbe6c5fed43b5ac5505b2b7a06c3f",
-      "paths": [
-        "src/js/x/375_sovalye_tam_durus.js",
-        "tools/mocap_durus375.py",
-        "tools/tests/game_durus375.py",
-        "tools/tests/durus375.cjs",
-        "docs/fikir/DURUS375.md"
-      ]
-    },
-    "DOT-377": {
-      "id": "dot-sovalye377",
-      "agent": "dot",
-      "base": "355cce8e17ca6fbebf70b3197a56e87d21bab61e",
-      "branch": "dot/sovalye377",
-      "paths": [
-        "src/js/x/377_sovalye_yuruyus_klip.js",
-        "tools/mocap_yuruyus377.py",
-        "tools/tests/game_yuruyus377.py",
-        "docs/sovalye-100-hareket.md"
-      ]
     }
   }
 }
