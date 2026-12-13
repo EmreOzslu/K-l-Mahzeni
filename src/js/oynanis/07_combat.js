@@ -300,8 +300,12 @@ function buff(k,t,n,c){P.buff[k]=t;P.buffN[k]={n,c,max:t};}
 
 /* ---------- telegraphs & hazards ---------- */
 const coneGeoCache={};
+// Even where the fill meets the rim, normal alpha blending stays below .25.
+const WARN_GROUND390={edge:.185,fill:.075};
 function tele(o){netEmitFX('tele',o);if(o.own==='e'&&o.src&&o.src.d)growl(o.src);const g=new THREE.Group();g.position.set(o.x,.045,o.z);const col=o.col||(o.own==='p'?0xff8a30:0xff3020);let fill,out;
- const om=fadeMat(col,.55),fm=fadeMat(col,.28);
+ const enemy=o.own==='e';
+ const om=fadeMat(col,enemy?WARN_GROUND390.edge:.55,enemy?false:undefined),
+       fm=fadeMat(col,enemy?WARN_GROUND390.fill:.28,enemy?false:undefined);
  if(o.shape==='circle'){out=new THREE.Mesh(FXG.ring,om);out.scale.setScalar(o.r);fill=new THREE.Mesh(FXG.disc,fm);fill.scale.setScalar(.01);}
  else if(o.shape==='ring'){out=new THREE.Group();const a=new THREE.Mesh(FXG.ring,om);a.scale.setScalar(o.r);const b=new THREE.Mesh(FXG.ring,om.clone());b.scale.setScalar(o.r2);out.add(a,b);fill=new THREE.Mesh(FXG.ring,fm);fill.scale.setScalar(o.r2);}
  else if(o.shape==='cone'){const key=o.arc.toFixed(2);if(!coneGeoCache[key])coneGeoCache[key]=new THREE.CircleGeometry(1,24,-o.arc/2,o.arc);out=new THREE.Mesh(coneGeoCache[key],om);out.scale.setScalar(o.r);fill=new THREE.Mesh(coneGeoCache[key],fm);fill.scale.setScalar(.01);g.rotation.y=o.ang-Math.PI/2;}

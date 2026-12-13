@@ -11828,7 +11828,7 @@ function sparks(x,y,z,cols,n,spd,life,size,grav){
  for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
 const GROUND_DUST_WHITE334=[1,1,1];
 function smoke(x,y,z,n,col,size,life,opacity=1){
- if(Z?.kind==='dungeon'&&y<=.22&&opacity===SURFACE_HAZE276){col=GROUND_DUST_WHITE334;opacity=groundAlpha334(opacity);}
+ if(Z?.kind==='dungeon'&&y<=.22&&opacity===SURFACE_HAZE276){col=GROUND_DUST_WHITE334;opacity=.11;}
  for(let i=0;i<qn(n);i++)PN.emit(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3),R(-.4,.4),R(.4,1.2),R(-.4,.4),life*R(.7,1.2),size*R(.7,1.2),col||[.08,.07,.07],-.3,1,2.2,opacity);}
 function blood(x,y,z,n,dir){for(let i=0;i<qn(n);i++){const a=(dir==null?R(0,6.28):dir+R(-.8,.8)),s=R(1.5,4.5);PN.emit(x,y,z,Math.cos(a)*s,R(1,3.5),Math.sin(a)*s,R(.35,.7),R(.08,.16),[R(.35,.55),.02,.02],12,1,0);}}
 function fireBurst(x,y,z,r){const v=Math.min(2.55,r);
@@ -12954,8 +12954,12 @@ function buff(k,t,n,c){P.buff[k]=t;P.buffN[k]={n,c,max:t};}
 
 /* ---------- telegraphs & hazards ---------- */
 const coneGeoCache={};
+// Even where the fill meets the rim, normal alpha blending stays below .25.
+const WARN_GROUND390={edge:.185,fill:.075};
 function tele(o){netEmitFX('tele',o);if(o.own==='e'&&o.src&&o.src.d)growl(o.src);const g=new THREE.Group();g.position.set(o.x,.045,o.z);const col=o.col||(o.own==='p'?0xff8a30:0xff3020);let fill,out;
- const om=fadeMat(col,.55),fm=fadeMat(col,.28);
+ const enemy=o.own==='e';
+ const om=fadeMat(col,enemy?WARN_GROUND390.edge:.55,enemy?false:undefined),
+       fm=fadeMat(col,enemy?WARN_GROUND390.fill:.28,enemy?false:undefined);
  if(o.shape==='circle'){out=new THREE.Mesh(FXG.ring,om);out.scale.setScalar(o.r);fill=new THREE.Mesh(FXG.disc,fm);fill.scale.setScalar(.01);}
  else if(o.shape==='ring'){out=new THREE.Group();const a=new THREE.Mesh(FXG.ring,om);a.scale.setScalar(o.r);const b=new THREE.Mesh(FXG.ring,om.clone());b.scale.setScalar(o.r2);out.add(a,b);fill=new THREE.Mesh(FXG.ring,fm);fill.scale.setScalar(o.r2);}
  else if(o.shape==='cone'){const key=o.arc.toFixed(2);if(!coneGeoCache[key])coneGeoCache[key]=new THREE.CircleGeometry(1,24,-o.arc/2,o.arc);out=new THREE.Mesh(coneGeoCache[key],om);out.scale.setScalar(o.r);fill=new THREE.Mesh(coneGeoCache[key],fm);fill.scale.setScalar(.01);g.rotation.y=o.ang-Math.PI/2;}
@@ -19650,7 +19654,7 @@ function dress5(z,B){const W=z.W,H=z.H,id=z.id||1;const m=new THREE.Matrix4(),q=
  const st0=z.start||{x:-99,z:-99};const okSpot=(x,y)=>dist(x,y,st0.x,st0.z)>4;
  /* 3) zemin çıkartmaları */
  B.dec.forEach((dk,di)=>{const L=floor.filter(([x,y])=>hash2(x,y,id+di*31)<(dk==='lava'||dk==='puddle'?.05:.085)&&vnoise(x*.15,y*.15,id+di)>.45);if(!L.length)return;
-  const mat=new THREE.MeshBasicMaterial({map:decalTex(dk),transparent:true,depthWrite:false,blending:dk==='lava'||dk==='sparkle'?THREE.AdditiveBlending:THREE.NormalBlending,opacity:dk==='lava'?.9:dk==='ash'?GROUND_MARK_MAX334:dk==='bonedust'?.85*SURFACE_HAZE276:.85,polygonOffset:true,polygonOffsetFactor:-2});
+  const mat=new THREE.MeshBasicMaterial({map:decalTex(dk),transparent:true,depthWrite:false,blending:dk==='lava'||dk==='sparkle'?THREE.AdditiveBlending:THREE.NormalBlending,opacity:dk==='lava'?.9:dk==='ash'?.10:dk==='bonedust'?.85*SURFACE_HAZE276:.85,polygonOffset:true,polygonOffsetFactor:-2});
   const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),mat,L.length);im.frustumCulled=false;if(dk==='moss')im.userData.stageHaze285='moss';L.forEach(([x,y],k)=>{E.set(-Math.PI/2,0,R(0,6));q.setFromEuler(E);p.set(x+.5+R(-.2,.2),.012+di*.002,y+.5+R(-.2,.2));const sc=R(1.1,2.2);s.set(sc,sc,1);m.compose(p,q,s);im.setMatrixAt(k,m);});z.group.add(im);});
  /* 4) objeler: duvar diplerine, köşelere kümelenmiş */
  const props=B.props.slice(0,lite?3:5);props.forEach((pk,pi)=>{const P5=prop5(pk);const want=Math.round((pk==='sarco'||pk==='statue'||pk==='obelisk'?6:pk==='web'||pk==='banner'?10:16)*(W*H/4900)*(lite?.6:1));
@@ -19689,7 +19693,7 @@ function ashMat75(base){
       vec2 s=gl_PointCoord-0.5;
       s*=vAshSettle>0.0?vec2(1.0,2.5):vec2(2.5,1.0);
       diffuseColor.rgb=vec3(1.0);
-      diffuseColor.a*=0.20*ashFade*(1.0-smoothstep(0.17,0.50,length(s)));
+      diffuseColor.a*=0.10*ashFade*(1.0-smoothstep(0.17,0.50,length(s)));
     }`);
  };
  return m;
@@ -19958,7 +19962,7 @@ function besLv7(t){const n=((P.bk7||{})[t])||0;return n>=1000?15:n>=500?10:n>=10
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if(e&&e.t&&!e.ally&&!e.boss){P.bk7=P.bk7||{};const t=String(e.t).replace(/^v_/,'');const b0=besLv7(t);P.bk7[t]=(P.bk7[t]||0)+1;const b1=besLv7(t);if(b1>b0)llPush(`❧ Araştırma: ${(ENEMY[t]&&ENEMY[t].n)||t} türüne +%${b1} hasar`);}}catch(x){}return r;};}
 {const _dh=dealHit;dealHit=function(e,s,mult,o){try{if(e&&e.t&&P.bk7){const b=besLv7(String(e.t).replace(/^v_/,''));if(b)mult=(mult==null?1:mult)*(1+b/100);}}catch(x){}return _dh.call(this,e,s,mult,o);};}
 /* ---- 6) BOSS AŞAMALARI: %66 ve %33'te öfke + çağrı + işaretli ezme ---- */
-function tele7(x,z,r,t,fn,col){const g=new THREE.Group();const rg=new THREE.Mesh(new THREE.RingGeometry(r*.92,r,48),new THREE.MeshBasicMaterial({color:col||0xff4020,transparent:true,opacity:.85,depthWrite:false}));const fl=new THREE.Mesh(new THREE.CircleGeometry(r,48),new THREE.MeshBasicMaterial({color:col||0xff4020,transparent:true,opacity:.22,depthWrite:false}));
+function tele7(x,z,r,t,fn,col){const g=new THREE.Group();const rg=new THREE.Mesh(new THREE.RingGeometry(r*.92,r,48),new THREE.MeshBasicMaterial({color:col||0xff4020,transparent:true,opacity:WARN_GROUND390.edge,depthWrite:false}));const fl=new THREE.Mesh(new THREE.CircleGeometry(r,48),new THREE.MeshBasicMaterial({color:col||0xff4020,transparent:true,opacity:WARN_GROUND390.fill,depthWrite:false}));
  rg.rotation.x=fl.rotation.x=-Math.PI/2;g.add(rg,fl);g.position.set(x,.06,z);fl.scale.set(.01,.01,.01);Z.group.add(g);const z0=Z;let a=0;const st=()=>{if(Z!==z0){return;}a+=1/30;const k=Math.min(1,a/t);fl.scale.setScalar(Math.max(.01,k));if(k<1)after(1/30,st);else{Z.group.remove(g);fn&&fn();}};st();}
 /* ---- 7) MAHZEN OLAYLARI: rehine · gezgin tüccar · lanetli düello · çöken tavan ---- */
 function evRoom7(){const L=(Z.rooms||[]).filter((r,i)=>i>0&&r!==Z.exitRoom&&dist(r.cx,r.cy,P.x,P.z)>10);return L.length?pick(L):null;}
@@ -24121,7 +24125,7 @@ setTimeout(ph34Mk,1500);
 /* ================= I34 · Yerde tehlike alanı: dolan kırmızı çember, bitince patlar =================
    Tüm düşman telgrafları (tele) bitince patlama efekti verir; dangerZone34() hazır yardımcı: dolan çember + hasar + patlama. */
 {const _t=tele;tele=function(o){if(o&&o.own==='e'&&(o.shape==='circle'||o.shape==='ring')&&!o.burst34){o.burst34=1;const _r=o.onRes;
-   o.onRes=function(){try{if(Z&&Z.kind!=='town'){ringFx(o.x,o.z,0xff5a30,.3,(o.r||2)*1.1,.35,.07,.7);flashFx(o.x,.5,o.z,0xff8a40,Math.min(2.4,(o.r||2)*.55),.2);if(o.r>=2)shake(.12*Math.min(3,o.r/2));}}catch(e){}if(_r)_r.apply(this,arguments);};}
+   o.onRes=function(){try{if(Z&&Z.kind!=='town'){ringFx(o.x,o.z,0xff5a30,.3,(o.r||2)*1.1,.35,.07,.11);flashFx(o.x,.5,o.z,0xff8a40,Math.min(2.4,(o.r||2)*.55),.2);if(o.r>=2)shake(.12*Math.min(3,o.r/2));}}catch(e){}if(_r)_r.apply(this,arguments);};}
   return _t.apply(this,arguments);};}
 function dangerZone34(x,z,r,delay,dmg,src,el){return tele({shape:'circle',x,z,r,delay:delay||1.2,own:'e',src:src||null,dmg:dmg||0,el:el||'fire'});}
 
@@ -44104,8 +44108,8 @@ let focus216=()=>false;
   for(const m of [edge.material,fill.material]){
    m.side=THREE.FrontSide;m.blending=THREE.NormalBlending;
   }
-  edge.material.color.lerp(white,.32);edge.material.opacity=.9;
-  fill.material.color.copy(edge.material.color).multiplyScalar(.7);fill.material.opacity=.18;
+  edge.material.color.lerp(white,.32);edge.material.opacity=WARN_GROUND390.edge;
+  fill.material.color.copy(edge.material.color).multiplyScalar(.7);fill.material.opacity=.045;
   o.warn217={edge,steps,ring,limit,n:0};return ret;
  };
  updateTele=function(){
@@ -44123,8 +44127,8 @@ let focus216=()=>false;
     o.fill.scale.set(w.limit.w,Math.max(.01,(w.limit.len-w.limit.start)*k),1);
    }else o.fill.scale.setScalar(Math.max(.01,w.limit.r*k));
    // İkinci bir efekt ya da parıltı yok; düşük harekette çizgi sabit.
-   w.edge.material.opacity=calm?.9:.84+.14*k;
-   o.fill.material.opacity=calm?.26:.18+.16*k;
+   w.edge.material.opacity=calm?WARN_GROUND390.edge:.165+.020*k;
+   o.fill.material.opacity=calm?.060:.045+(WARN_GROUND390.fill-.045)*k;
   }
   return ret;
  };

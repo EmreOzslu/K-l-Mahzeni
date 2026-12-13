@@ -19,6 +19,6 @@ m.update(m,.5);assert.equal(m.material.opacity,.1);
 m=ctx.ringFx(0,0,0x111111,.3,1,.5,.55,.8);assert.deepEqual(m.material,{color:0x111111,opacity:.8});
 ctx.Z.kind='town';m=ctx.ringFx(0,0,0x111111,.3,1,.5,.06,.8);assert.deepEqual(m.material,{color:0x111111,opacity:.8});
 assert.match(biome,/case'ash':blob\('rgba\(255,255,255,A\)'/);
-assert.match(biome,/diffuseColor\.a\*=0\.20\*ashFade/);
+assert.match(biome,/diffuseColor\.a\*=0\.10\*ashFade/);
 assert.match(fx,/Z\.kind==='dungeon'&&\(k==='rune'\|\|k==='frost'\)/);
 console.log('334: white contact without black pixels, 20% opacity ceiling, no above-floor or town ring change');
