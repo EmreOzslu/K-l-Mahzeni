@@ -12,6 +12,8 @@ Hedef 100, hazır sayısı değil. Bir kayıt ancak oyuncu normal yoldan o durum
 - **Yürüyüşten duruşa:** ACCAD Male1_B2_WalkToStand, CC BY 3.0. Aynı koşullarda analog bırakılınca adımı toparlar. Çok kısa dokunuşlar özel klibi zorlamaz; konum, oyun hızı, yön ve kamera aynı.
 
 
+- **Bekleyişte çevreye bakma:** ACCAD Male1_A4_LookAround (12–71), CC BY 3.0. Normal başlangıç ekipmanıyla kasabada yaklaşık yedi saniye hareketsiz kalınca iki saniyelik bakış oynar. Baş, boyun, gövde ve ağırlık aktarımı gerçek kayıttan; kılıç ve kalkanı taşıyan kollar yerinde kalır. Her beklemede en çok bir kez. İlk adım bakışı keserse yalnız baş ve boyun kısa bir geçişle geri döner; hareket anında başlar. Düşük kalite ve azaltılmış harekette eski davranış korunur.
+
 Kısmi: 369 duruş/koşu kolu, 370 yürüyüş kolu, 371 Kül Hamlesi iniş geçişi bu tabloda yeni tam klip diye sayılmaz. 353 Ezici Darbe mevcut özgün oyun sahne klibidir; dış mocap sayısı değildir.
 
 ## Hedef dağılımı
