@@ -52,33 +52,6 @@
         "tools/tests/grid_visibility339.cjs"
       ]
     },
-    "DOT-361": {
-      "id": "dot-acro361",
-      "agent": "dot",
-      "base": "ab8fecb02db57fa6dee0693c63a90750be8da069",
-      "branch": "dot/dot-acro361",
-      "paths": [
-        "editor/poz.html",
-        "editor/poz.js",
-        "editor/akrobatik361.js",
-        "editor/mocap.html",
-        "editor/akrobatik-kaynak361.html",
-        "editor/akrobatik361",
-        "docs/akrobatik361.md",
-        "tools/tests/editor_akrobatik361.py",
-        "editor/mocap.js",
-        "tools/editor_mocap_acro361.py"
-      ]
-    },
-    "DOT-362": {
-      "id": "dot-npc362",
-      "agent": "dot",
-      "base": "ab8fecb02db57fa6dee0693c63a90750be8da069",
-      "branch": "dot/dot-npc362",
-      "paths": [
-        "src/js/x/362_npc_devriye.js"
-      ]
-    },
     "KM-363-PLAYER": {
       "agent": "codex",
       "base": "ab8fecb02db57fa6dee0693c63a90750be8da069",
