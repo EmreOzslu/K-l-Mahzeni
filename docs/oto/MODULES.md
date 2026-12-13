@@ -532,3 +532,4 @@
 | `x/405_sovalye_yarma_acilis.js` | 405 · Kül Şövalyesi, Yarma'nın ikinci temas sonrası dönüşü. | 7 |
 | `x/407_sovalye_pelerin.js` |  | 8 |
 | `x/410_sovalye_ezici.js` | 410 · Kül Şövalyesi, yalnız başlangıç Kül Kılıcı + 353 Ezici Darbe. | 10 |
+| `x/413_kul_hamlesi_inis.js` | 413 · Kül Hamlesi. Başlangıç Kül Kılıcı: prova 355 / 371'in iniş yayı. | 2 |
