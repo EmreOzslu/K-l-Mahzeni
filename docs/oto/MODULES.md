@@ -511,3 +511,5 @@
 | `x/369_sovalye_durus_kosu.js` | 369 · Armored knight, unarmed right side only. The default shield and its | 2 |
 | `x/370_sovalye_yuruyus.js` | 370 · Kül Şövalyesi: 100STYLE Neutral_FW, kasabada doğal yürüyüş kol ritmi. | 3 |
 | `x/371_kul_gecis.js` | 371 · Kül Hamlesi · mevcut "dovus_s_hamle_toparlan" 355 provası. | 2 |
+| `x/375_sovalye_tam_durus.js` | 375 · Kül Şövalyesi, başlangıç takımıyla kasaba duruşu. | 24 |
+| `x/377_sovalye_yuruyus_klip.js` | 377 · Kül Şövalyesi için bütün ana yürüyüş parçalarının mocap kaydı. | 12 |

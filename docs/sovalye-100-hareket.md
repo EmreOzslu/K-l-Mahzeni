@@ -1,0 +1,22 @@
+# Kül Şövalyesi: 100 ana hareket ikamesi
+
+Hedef 100, hazır sayısı değil. Bir kayıt ancak oyuncu normal yoldan o duruma girebiliyor, yeni klip o durumda ana görsel pozu gerçekten sürüyor ve gerçek model, oyun kamerası, temas ve ekipman kontrolden geçiyorsa sayılır. Aynı hareketin hız/rengi, aynalaması, ham kaynak kayıt, yalnız prova, küçük bir kemik katkısı veya kalite seviyesi başka bir hareket değildir. Eski klip çalıştığı yerlerde ve geri dönüş olarak saklanır; yeni klibin sabit, doğrulanmış durumunda iki tam klip üst üste çalışmaz.
+
+## İlk iki ana klip
+- **Kasaba duruşu:** ACCAD Male1_A2_Sway, CC BY 3.0. Başlangıç Kül Kılıcı / kalkan / zırh için 20 yerel kemik kanalı. Ekrandaki ağırlık aktarımı var; oyunun dünya konumu, girdisi ve mekaniği değişmez. Yalnız normal kalite, azaltılmış hareketsiz standart başlangıç koşulu.
+- **İleri yürüyüş:** 100STYLE Neutral_FW, CC BY 4.0. Kayıt yay çiziyor; her karede anlık yön kaldırılıp oyun yönüne taşınır. İki gerçek adım döngüsü 11 ana yürüme parçasını sürer; eldeki kalkanı tutan sol tarafın ekipman pozu yerel olarak korunur. Adım saati, karakter hızını değil, görsel klibin hızını değiştirir. Destek ayağını dünya tabanında kilitleyen mevcut iskelet çözücüsü kaynak basış penceresinde çalışır. Yalnız normal kalite, kasaba, yarım analog adım ve standart başlangıç ekipmanı. Fiziksel cihaz ve farklı zırhlar bu kabulün parçası değildir.
+
+Kısmi: 369 duruş/koşu kolu, 370 yürüyüş kolu, 371 Kül Hamlesi iniş geçişi bu tabloda yeni tam klip diye sayılmaz. 353 Ezici Darbe mevcut özgün oyun sahne klibidir; dış mocap sayısı değildir.
+
+## Hedef dağılımı
+| Grup | Hedef | Bir sonraki kontrol |
+|---|---:|---|
+| Lokomosyon ve geçiş | 16 | Koşu klibi, koşudan duruşa geçiş, dönüş |
+| Oynanabilir beceri ana klipleri | 18 | Gerçek beceri başlatma ve temas |
+| Temel vuruş, zincir ve silah farkları | 16 | Var olan Yarma ve Ezici’yi geriye düşürmeme |
+| Darbe tepkileri ve toparlanma | 12 | Kayma değil, ağırlık ve destek ayağı |
+| Ekipman / destek / gard | 10 | Avuç, sap, kalkan, sırt yuvası |
+| Etkileşim ve mevcut sinematikler | 12 | Diyalog kesişimi olmadan aynı karakter |
+| Kaçış, iniş ve akrobatik geçiş | 16 | Eski kök, ayak, hasar, tuş zamanı korunacak |
+
+Bu dağılım üretim hedefidir. Kilitli veya oyunda bulunmayan olayları, tekrarları ve henüz doğrulanmayan kayıtları sayıya eklemeyin.
