@@ -65,6 +65,16 @@
         "docs/mocap-900.md",
         "docs/mocap-900.csv"
       ]
+    },
+    "DOT-349": {
+      "agent": "codex",
+      "base": "a8c680bc",
+      "branch": "dot/ship348",
+      "id": "dot-ship349",
+      "paths": [
+        "src/js/x/177_gemi_oyuncu.js",
+        "tools/tests/gemi_oyunculuk349.py"
+      ]
     }
   }
 }
