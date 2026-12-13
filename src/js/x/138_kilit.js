@@ -21,7 +21,7 @@ function on138(){return !renderSafe03&&(kv138()>0||cv138()>0);}
 try{if(lock138())localStorage.removeItem('km_net31');}catch(e){}
 /* ---- 2) geçiş ---- */
 const VS138='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
-const FS138=`uniform sampler2D tDiffuse;uniform vec2 px;uniform float sh;uniform float cl;uniform float rad;varying vec2 vUv;
+const FS138=`uniform sampler2D tDiffuse;uniform vec2 px;uniform float sh;uniform float cl;uniform float rad;uniform float hiAA;varying vec2 vUv;
 vec3 T(vec2 o){vec3 c=texture2D(tDiffuse,vUv+o*px).rgb;
 #ifdef LIN
 c=clamp(c,0.,1.);c=mix(c*12.92,pow(c,vec3(.416667))*1.055-.055,step(.0031308,c));
@@ -31,7 +31,7 @@ void main(){vec3 c=T(vec2(0.)),a=T(vec2(0.,1.)),b=T(vec2(0.,-1.)),d=T(vec2(-1.,0
 vec3 mn=min(c,min(min(a,b),min(d,e))),mx=max(c,max(max(a,b),max(d,e)));vec3 av=(a+b+d+e)*.25,o=c;
 #ifdef AAF
 {vec3 W3=vec3(.299,.587,.114);float lc=dot(c,W3),lN=dot(a,W3),lS=dot(b,W3),lW=dot(d,W3),lE=dot(e,W3);float rg=max(max(lN,lS),max(max(lW,lE),lc))-min(min(lN,lS),min(min(lW,lE),lc));
-if(rad<3.&&rg>max(.06,.16*max(max(lN,lS),max(max(lW,lE),lc)))){float bl=clamp(abs((lN+lS+lW+lE)*.25-lc)/rg,0.,1.);bl=min(bl*1.5,1.)*.6;
+if((rad<3.||(hiAA>.5&&rad<=3.21))&&rg>max(.06,.16*max(max(lN,lS),max(max(lW,lE),lc)))){float bl=clamp(abs((lN+lS+lW+lE)*.25-lc)/rg,0.,1.);bl=min(bl*1.5,1.)*.6;
 bool hz=abs(lN+lS-2.*lc)>=abs(lW+lE-2.*lc);vec2 st=hz?vec2(0.,(abs(lN-lc)>=abs(lS-lc))?1.:-1.):vec2((abs(lW-lc)>=abs(lE-lc))?-1.:1.,0.);
 vec3 n=hz?((abs(lN-lc)>=abs(lS-lc))?a:b):((abs(lW-lc)>=abs(lE-lc))?d:e);o=mix(c,n,bl*.5);c=o;}}
 #endif
@@ -45,7 +45,7 @@ function uni138(u){u.sh.value=kv138()/100;u.cl.value=cv138()/100;}
 function sam138(pr){return 0;}
 function px138(){const v=KL138.v||(KL138.v=new THREE.Vector2());renderer.getDrawingBufferSize(v);const w=v.x,h=v.y;
  if(w!==KL138.w||h!==KL138.h){KL138.w=w;KL138.h=h;const pr=renderer.getPixelRatio();for(const u of KL138.u){u.px.value.set(1/w,1/h);u.rad.value=Math.max(2,1.6*pr);}if(KL138.rt){KL138.rt.setSize(w,h);const sm=sam138(pr);if(KL138.rt.samples!==sm){KL138.rt.dispose();KL138.rt.samples=sm;}}}}
-function mk138(lin){const u={tDiffuse:{value:null},px:{value:new THREE.Vector2(1/1024,1/768)},sh:{value:0},cl:{value:0},rad:{value:2}};KL138.u.push(u);return u;}
+function mk138(lin){const u={tDiffuse:{value:null},px:{value:new THREE.Vector2(1/1024,1/768)},sh:{value:0},cl:{value:0},rad:{value:2},hiAA:{value:AA10?1:0}};KL138.u.push(u);return u;}
 /* masaüstü: composer'ın son geçişi */
 function pass138(c){try{if(!c||c.cas138!==undefined||!THREE.ShaderPass)return;const u=mk138();const p=new THREE.ShaderPass({uniforms:u,vertexShader:VS138,fragmentShader:FS138});KL138.u[KL138.u.length-1]=p.uniforms;p.enabled=on138();c.addPass(p);c.cas138=p;KL138.w=0;}catch(e){c.cas138=null;console.warn('kilit138 pass',e);}}
 {const _sc=setupComposer;setupComposer=function(){const r=_sc.apply(this,arguments);pass138(composer);return r;};}

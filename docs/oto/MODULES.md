@@ -24,7 +24,7 @@
 
 | Dosya | Ne yapar | KB |
 |---|---|---:|
-| `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 31 |
+| `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 32 |
 | `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 53 |
 | `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 24 |
 | `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
@@ -495,3 +495,4 @@
 | `x/335_hud_sure.js` | 335 · Otomatik kartlar 15 saniyeyi aşmaz. Oyuncunun açtığı menü, | 2 |
 | `x/336_ana_darbe_sesi.js` | 336 · Özgün temel darbe gövdesi. Gerçek temas dışında tetiklenmez. | 4 |
 | `x/337_kivilcim_durusu.js` | 337 · Kıvılcım Oku. El savuruşu yerine gövdeden yükselen kısa yük, | 3 |
+| `x/338_kare_tampon.js` | 338 · Same logical size, exact DPR/drawing buffer and viewport => raw | 2 |
