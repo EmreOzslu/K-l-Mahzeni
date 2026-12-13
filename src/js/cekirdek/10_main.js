@@ -1,7 +1,9 @@
 /* ================= ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render ================= */
 {const n=document.getElementById('nojs');if(n)n.remove();}
-const NSLOT=16;function slotKey(i){return i===0?'kulmahzeni_v3':'kulmahzeni_v3_s'+i;}let SLOT=0;try{SLOT=Math.max(0,Math.min(NSLOT-1,+localStorage.getItem('km_slot')||0));}catch(e){}let SAVEK=slotKey(SLOT);
-function setSlot(i){SLOT=i;SAVEK=slotKey(i);try{localStorage.setItem('km_slot',String(i));}catch(e){}}
+const NSLOT=16,SAVE_EPOCH='e20261213',SAVE_SLOT_PICK='km_slot_'+SAVE_EPOCH;
+function slotKey(i){return 'kulmahzeni_'+SAVE_EPOCH+'_s'+i;}
+let SLOT=0;try{SLOT=Math.max(0,Math.min(NSLOT-1,+localStorage.getItem(SAVE_SLOT_PICK)||0));}catch(e){}let SAVEK=slotKey(SLOT);
+function setSlot(i){SLOT=i;SAVEK=slotKey(i);try{localStorage.setItem(SAVE_SLOT_PICK,String(i));}catch(e){}}
 function slotMeta(i){try{const d=JSON.parse(localStorage.getItem(slotKey(i))||'null');if(!d||!CLASSES[d.cls])return null;return{name:d.name,cls:d.cls,lvl:d.lvl,ilah:d.ilah||0,fl:d.maxFloor||d.flMax||0,t:d._t||0,my:d.mythic};}catch(e){return null;}}
 const INP={keys:{},hold:[false,false,false,false,false],mv:{x:0,z:0},joy:null,mouse:false,mAim:false,mw:{x:0,z:0},mDown:false,rDown:false};
 let MODE='title',SELCLS='sovalye',SELCLOAK=0,last=performance.now();
