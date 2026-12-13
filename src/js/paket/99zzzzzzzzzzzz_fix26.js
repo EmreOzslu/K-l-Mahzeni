@@ -1,7 +1,7 @@
 /* ================= FIX26 · Emre'nin bildirdikleri (oynanış hissi) =================
    S1  Beceri basışı kaybolmasın: kısa dokunuş/tık/tuş 450 ms kuyrukta bekler; karakter vuruş animasyonunda,
        takla atarken ya da bekleme bitmek üzereyken basılsa bile hazır olur olmaz çıkar (yarım saniye basılı tutmak gerekmez).
-       Dokunmatikte basılı tutma eşiği 110 → 70 ms. */
+       Dokunmatik sürükleme-bırakma için 60_final tek girdi sahibi. */
 /* ---------- S1 beceri kuyruğu ---------- */
 const TQ26={i:-1,t:0};
 function tq26(i){
@@ -10,12 +10,12 @@ function tq26(i){
 }
 {const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);if(r!==false&&r!=null&&i===TQ26.i){TQ26.i=-1;if(typeof INB10!=='undefined'&&INB10.sk===i)INB10.sk=-1;}return r;};}
 XTICK.push(()=>{if(TQ26.i<0)return;if(!P||P.dead||TQ26.p!==P||TQ26.z!==Z||TQ26.key!==P.load[TQ26.i]||performance.now()-TQ26.t>450){TQ26.i=-1;return;}if(PANEL||Z.kind==='town'){TQ26.i=-1;return;}const i=TQ26.i;try{if(useSkill(i))TQ26.i=-1;}catch(e){TQ26.i=-1;}});
-{const D={};
- addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('#s0,#s1,#s2,#s3,#s4');if(!b)return;const i=+b.id.slice(1);D[e.pointerId]={i,x:e.clientX,y:e.clientY,t:performance.now(),stamp:P?.actStamp||0, key:P?.load?.[i]};
-  if(e.pointerType==='mouse')tq26(i);
-  else if(i>0)setTimeout(()=>{if(D[e.pointerId]&&typeof AIMO!=='undefined'&&AIMO.i===i&&!AIMO.on&&!INP.hold[i]){INP.hold[i]=true;b.classList.add('on');}},70);},true);
- const up=e=>{const d=D[e.pointerId];if(!d)return;delete D[e.pointerId];if(e.type==='pointercancel'||e.pointerType==='mouse'||(d.key&&d.stamp!==(P?.actStamp||0)&&P?.actSk===SKILLS[d.key]))return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<18&&performance.now()-d.t<400)tq26(d.i);};
- addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);}
+// Touch skill gestures are owned by 60_final. No timed hold or second touch queue.
+addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse')return;
+ const b=e.target?.closest?.('#s0,#s1,#s2,#s3,#s4');
+ if(b)tq26(+b.id.slice(1));
+},true);
 addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||PANEL)return;const t=e.target&&e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t)||e.target?.isContentEditable)return;const i={Space:0,Digit1:1,Digit2:2,Digit3:3,Digit4:4}[e.code];if(i!=null)tq26(i);});
 addEventListener('blur',()=>{TQ26.i=-1;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)TQ26.i=-1;});

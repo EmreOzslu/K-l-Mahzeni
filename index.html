@@ -18343,26 +18343,166 @@ setInterval(()=>{try{if(!AU.ctx)return;if(!BMB){bmusLoad();return;}const c=AU.ct
  if(typeof DMG!=='undefined'&&DMG)DMG.gain.setTargetAtTime(BMON?0:(dmusWant()?.4:0),c.currentTime,BMON?.4:1.5);}catch(e){}},400);
 
 /* ================= v1.4 · ON YÖNERGE ================= */
-/* 1) Sürükle-nişan + iptal bölgesi (dokunmatik beceri tuşları 1–4) */
-const AIMO={on:false,i:-1,dx:0,dz:0,cancel:false,mesh:null,el:null,t:null,sx:0,sy:0,id:null};
-function aimMesh(){if(AIMO.mesh)return AIMO.mesh;const g=new THREE.Group();const m=new THREE.Mesh(new THREE.PlaneGeometry(.5,1).translate(0,.5,0),new THREE.MeshBasicMaterial({color:0xffd070,transparent:true,opacity:.55,depthWrite:false}));m.rotation.x=-Math.PI/2;g.add(m);
- const h=new THREE.Mesh(new THREE.RingGeometry(.7,.95,28),new THREE.MeshBasicMaterial({color:0xffd070,transparent:true,opacity:.7,depthWrite:false,side:THREE.DoubleSide}));h.rotation.x=-Math.PI/2;h.position.z=6;g.add(h);g.userData={m,h};AIMO.mesh=g;return g;}
-function aimShow(on){const g=aimMesh();if(on){if(g.parent!==Z.group)Z.group.add(g);g.visible=true;}else if(g.parent)g.parent.remove(g);
- if(!AIMO.el){AIMO.el=document.createElement('div');AIMO.el.id='aimx';AIMO.el.textContent='✕ İptal';document.body.appendChild(AIMO.el);}AIMO.el.style.display=on?'grid':'none';}
-for(let i=1;i<5;i++){const b=document.getElementById('s'+i);if(!b)continue;
- b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;e.stopImmediatePropagation();e.preventDefault();auInit&&auInit();Object.assign(AIMO,{i,sx:e.clientX,sy:e.clientY,id:e.pointerId,on:false,cancel:false});
-  clearTimeout(AIMO.t);AIMO.t=setTimeout(()=>{if(!AIMO.on&&AIMO.i===i){INP.hold[i]=true;b.classList.add('on');}},110);},true);}
-addEventListener('pointermove',e=>{if(AIMO.i<0||e.pointerId!==AIMO.id)return;const dx=e.clientX-AIMO.sx,dy=e.clientY-AIMO.sy;if(!AIMO.on&&Math.hypot(dx,dy)>18&&!INP.hold[AIMO.i]){AIMO.on=true;clearTimeout(AIMO.t);aimShow(true);}
- if(AIMO.on){const l=Math.hypot(dx,dy)||1;AIMO.dx=dx/l;AIMO.dz=dy/l;const g=aimMesh();g.position.set(P.x,.06,P.z);g.rotation.y=Math.atan2(AIMO.dx,AIMO.dz);const r=AIMO.el.getBoundingClientRect();
-  AIMO.cancel=e.clientX>r.left-20&&e.clientY<r.bottom+20;AIMO.el.classList.toggle('hot',AIMO.cancel);g.userData.m.material.color.setHex(AIMO.cancel?0xff4030:0xffd070);g.userData.h.material.color.setHex(AIMO.cancel?0xff4030:0xffd070);}},true);
-const aimEnd=e=>{if(AIMO.i<0||e.pointerId!==AIMO.id)return;const i=AIMO.i;clearTimeout(AIMO.t);const b=document.getElementById('s'+i);
- if(e.type==='pointercancel'){if(AIMO.on)aimShow(false);AIMO.on=false;AIMO.fire=false;AIMO.i=-1;INP.hold[i]=false;b?.classList.remove('on');return;}
- if(AIMO.on){aimShow(false);if(!AIMO.cancel){AIMO.fire=true;setTimeout(()=>{INP.hold[i]=true;setTimeout(()=>{INP.hold[i]=false;AIMO.fire=false;},90);},0);}else{sfx('ui_close');}}
- else if(!INP.hold[i]){setTimeout(()=>{INP.hold[i]=true;setTimeout(()=>{INP.hold[i]=false;},90);},0);}else{INP.hold[i]=false;}
- if(b)b.classList.remove('on');AIMO.on=false;AIMO.i=-1;};
-addEventListener('pointerup',aimEnd,true);addEventListener('pointercancel',aimEnd,true);
-{const _at=aimTarget;aimTarget=function(range){if(AIMO.fire){const R0=range||8;let best=null,bs=1e9;for(const e of Z.enemies){if(e.dead)continue;const vx=e.x-P.x,vz=e.z-P.z,d=Math.hypot(vx,vz);if(d>R0||d<.01)continue;const c=(vx*AIMO.dx+vz*AIMO.dz)/d;if(c<.86)continue;const s=d*(2-c);if(s<bs){bs=s;best=e;}}
- return best?{x:best.x,z:best.z,e:best}:{x:P.x+AIMO.dx*R0*.8,z:P.z+AIMO.dz*R0*.8};}const T=TLOCK;if(T&&!T.dead&&dist(T.x,T.z,P.x,P.z)<(range||8)*1.6)return{x:T.x,z:T.z,e:T};return _at.apply(this,arguments);};}
+/* 1) Sağ başparmak: dokun = normal beceri; sürükle = yön/menzil; bırak = tek komut. */
+const AIMO={on:false,i:-1,id:null,fire:false,mesh:null,el:null,grab:null,queue:null};
+const AIM311=(()=>{
+ const thresh=12,neutral=7,cap=102,ttl=450;
+ const directional=new Set(['arc','line','cone','proj','chain','dash','leap','ground','rain','wall','trap','totem','curse','corpse']);
+ const placed=new Set(['leap','ground','rain','wall','trap','totem','curse','corpse']);
+ const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+ const aimNdc=new THREE.Vector2(),aWorld=new THREE.Vector3(),bWorld=new THREE.Vector3();
+ const clamp01=x=>Math.max(0,Math.min(1,x));
+ const locOK=()=>MODE==='play'&&!PANEL&&P&&!P.dead&&Z&&Z.kind!=='town'&&!document.hidden;
+ const valid=q=>locOK()&&q.p===P&&q.zone===Z&&q.key===P.load[q.i];
+ function shape(sk){
+  if(!sk||!directional.has(sk.a)||sk.a==='ground'&&sk.p?.self)return null;
+  const p=sk.p||{},kind=sk.a,grounded=(placed.has(kind)&&!(kind==='wall'&&p.line))||kind==='dash'&&p.blink;
+  const range=kind==='leap'&&p.range||kind==='dash'&&p.dist||ARCH_RANGE[kind]||10;
+  const length=kind==='line'&&p.len||kind==='arc'&&p.r||kind==='cone'&&p.r||range;
+  return {kind,grounded,range,length,r:grounded?(p.r||p.ring||p.nova||.85):.35};
+ }
+ function point(cx,cy,out){
+  aimNdc.set(cx/innerWidth*2-1,1-cy/innerHeight*2);
+  screenRay.setFromCamera(aimNdc,camera);
+  return screenRay.ray.intersectPlane(ground,out);
+ }
+ function heading(dx,dy){
+  const [cx,cy]=toScreen(P.x,0,P.z),l=Math.hypot(dx,dy),f=Math.min(l,58)/(l||1);
+  if(point(cx,cy,aWorld)&&point(cx+dx*f,cy+dy*f,bWorld)){
+   const x=bWorld.x-aWorld.x,z=bWorld.z-aWorld.z,n=Math.hypot(x,z);
+   if(n>.0001&&Number.isFinite(n))return [x/n,z/n];
+  }
+  return [dx/(l||1),dy/(l||1)];
+ }
+ function mesh311(){
+  if(AIMO.mesh)return AIMO.mesh;
+  const g=new THREE.Group(),mat=(op)=>new THREE.MeshBasicMaterial({color:0xffe0a1,transparent:true,opacity:op,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide});
+  const line=new THREE.Mesh(new THREE.PlaneGeometry(.14,1).translate(0,.5,0),mat(.8));
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.93,1,36),mat(.86));
+  line.rotation.x=ring.rotation.x=-Math.PI/2;
+  g.add(line,ring);g.userData={line,ring};AIMO.mesh=g;return g;
+ }
+ function show(on){
+  const g=AIMO.mesh;
+  if(!on){g?.parent?.remove(g);if(AIMO.el)AIMO.el.style.display='none';return;}
+  const m=mesh311();if(m.parent!==Z.group)Z.group.add(m);
+  if(!AIMO.el){AIMO.el=document.createElement('div');AIMO.el.id='aimx';AIMO.el.setAttribute('aria-hidden','true');document.body.appendChild(AIMO.el);}
+  AIMO.el.textContent=T16('İptal','Cancel');AIMO.el.style.display='grid';
+ }
+ function clear(){
+  const q=AIMO.grab;
+  AIMO.grab=null;AIMO.on=false;AIMO.i=-1;AIMO.id=null;INP.skillAim311=false;
+  show(false);if(q)q.b.classList.remove('on');
+ }
+ function cancelAll(){clear();AIMO.queue=null;}
+ function draw(q){
+  if(!q.drag||!q.aim)return;
+  const g=mesh311(),{line,ring}=g.userData,a=q.aim,len=a.distance,t=q.model;
+  g.position.set(P.x,.084,P.z);g.rotation.y=Math.atan2(a.dx,a.dz);
+  line.scale.y=t.grounded?len:Math.min(len,14);ring.position.z=len;
+  ring.scale.set(t.r,t.r,1);
+  AIMO.el.classList.toggle('hot',q.cancel);
+  const col=q.cancel?0xfb6a5c:0xffe0a1;
+  line.material.color.setHex(col);ring.material.color.setHex(col);
+ }
+ function updateDrag(q,e){
+  const dx=e.clientX-q.x,dy=e.clientY-q.y,d=Math.hypot(dx,dy);
+  if(!q.model||(!q.drag&&d<thresh))return;
+  if(!q.drag){q.drag=true;AIMO.on=true;INP.skillAim311=true;show(true);}
+  const r=AIMO.el.getBoundingClientRect();
+  q.cancel=d<neutral||(e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6);
+  if(d>=neutral){
+   const [x,z]=heading(dx,dy),m=q.model;
+   const scale=.12+.88*clamp01((d-thresh)/(cap-thresh));
+   q.aim={dx:x,dz:z,distance:m.grounded?m.range*scale:(m.kind==='dash'&&SKILLS[q.key].p.back?-m.length:m.length),kind:m.kind};
+  }
+  draw(q);
+ }
+ function ready(q){
+  return !(P.busy>0||P.pend||P.roll>0||P.whirl||P.leap||P.dashS||P.ail?.frozen>0||(P.cds[q.key]||0)>0);
+ }
+ function run(){
+  const q=AIMO.queue;if(!q)return;
+  if(!valid(q)||performance.now()>q.until){AIMO.queue=null;return;}
+  if(!ready(q))return;
+  AIMO.queue=null;const a=q.aim,prevPad=INP.padAim,stamp=P.actStamp;
+  try{
+   if(a){AIMO.fire=a;INP.skillAim311=true;INP.padAim=true;}
+   if(useSkill(q.i)&&a&&P.actStamp!==stamp)P.skillAimStamp311=P.actStamp;
+  }finally{AIMO.fire=false;INP.padAim=prevPad;INP.skillAim311=!!AIMO.grab?.drag;}
+ }
+ function press(e,i,b){
+  if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;
+  if(!locOK())return;
+  e.stopImmediatePropagation();e.preventDefault();
+  if(AIMO.grab)return;
+  const k=P.load[i],sk=SKILLS[k];if(!sk)return;
+  auInit();
+  AIMO.queue=null;
+  AIMO.grab={p:P,zone:Z,key:k,i,b,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId};
+  AIMO.i=i;AIMO.id=e.pointerId;b.classList.add('on');
+  try{b.setPointerCapture(e.pointerId);}catch(_){}
+ }
+ function move(e){
+  const q=AIMO.grab;if(!q||q.id!==e.pointerId)return;
+  e.preventDefault();if(!valid(q)){clear();return;}updateDrag(q,e);
+ }
+ function end(e){
+  const q=AIMO.grab;if(!q||q.id!==e.pointerId)return;
+  if(e.type!=='pointerup'||!valid(q)){cancelAll();return;}
+  e.preventDefault();updateDrag(q,e);
+  const cancelled=q.drag&&q.cancel,aim=q.drag?q.aim:null;
+  clear();if(cancelled){sfx('ui_close');return;}
+  AIMO.queue={...q,aim,until:performance.now()+ttl};run();
+ }
+ function targeted(range){
+  const a=AIMO.fire;if(!a)return null;
+  const d=Math.min(Math.abs(a.distance),range||12);
+  // A backstep's actual displacement is behind its facing direction.
+  const pos={x:P.x+a.dx*d,z:P.z+a.dz*d};
+  if(a.kind==='chain'){
+   let n=Infinity,best=null;
+   for(const e of Z.enemies){
+    if(e.dead||e.ally||e.rig?.root?.visible===false)continue;
+    const x=e.x-P.x,z=e.z-P.z,l=Math.hypot(x,z);
+    if(l<.02||l>(range||12)||!losClear(P.x,P.z,e.x,e.z))continue;
+    const c=(x*a.dx+z*a.dz)/l;
+    if(c<.97)continue;
+    const score=(1-c)*16+l*.06;if(score<n){n=score;best=e;}
+   }
+   if(best)pos.e=best;
+  }
+  return pos;
+ }
+ for(let i=0;i<5;i++){
+  const b=document.getElementById('s'+i);if(!b)continue;
+  b.addEventListener('pointerdown',e=>press(e,i,b),true);
+  b.addEventListener('lostpointercapture',end);
+ }
+ addEventListener('pointermove',move,{capture:true,passive:false});
+ addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);
+ for(const evt of ['blur','pagehide','orientationchange','resize'])addEventListener(evt,cancelAll);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAll();});
+ document.addEventListener('fullscreenchange',cancelAll);
+ for(const evt of ['touchend','touchcancel'])addEventListener(evt,e=>{
+  const q=AIMO.grab;if(!q)return;
+  const touches=Array.from(e.touches),still=touches.some(t=>q.b===t.target||q.b.contains(t.target));
+  if(!still)setTimeout(()=>{if(AIMO.grab===q)cancelAll();},0);
+ },{capture:true,passive:true});
+ XTICK.push(()=>{
+  const q=AIMO.grab;
+  if(q){if(!valid(q))cancelAll();else if(q.drag)draw(q);}
+  run();
+ });
+ renderer.domElement.addEventListener('webglcontextlost',cancelAll);
+ return {targeted,cancel:cancelAll};
+})();
+function aimShow(on){if(!on)AIM311.cancel();}
+{const _at=aimTarget;aimTarget=function(range){
+ if(AIMO.fire)return AIM311.targeted(range);
+ const T=TLOCK;if(T&&!T.dead&&dist(T.x,T.z,P.x,P.z)<(range||8)*1.6)return{x:T.x,z:T.z,e:T};
+ return _at.apply(this,arguments);
+};}
 /* 2) Hedef kilidi: sağ yarıda çift dokunuş en yakın düşmana kilitlenir; kilitli hedefin altında parlak halka */
 {let lt=0;document.getElementById('touch').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.clientX<innerWidth*.58||MODE!=='play')return;const now=performance.now();if(now-lt<300){mouseWorld(e.clientX,e.clientY);let best=null,bd=3;for(const en of Z.enemies){if(en.dead)continue;const d=dist(en.x,en.z,INP.mw.x,INP.mw.z);if(d<bd){bd=d;best=en;}}
  TLOCK=best;if(best){sfx('ui_tab');hap(10);}}lt=now;});}
@@ -25952,7 +26092,7 @@ body.vig25:not(.dark1):not(.pois):not(.apoc) #vig{opacity:.72!important;backgrou
 /* ================= FIX26 · Emre'nin bildirdikleri (oynanış hissi) =================
    S1  Beceri basışı kaybolmasın: kısa dokunuş/tık/tuş 450 ms kuyrukta bekler; karakter vuruş animasyonunda,
        takla atarken ya da bekleme bitmek üzereyken basılsa bile hazır olur olmaz çıkar (yarım saniye basılı tutmak gerekmez).
-       Dokunmatikte basılı tutma eşiği 110 → 70 ms. */
+       Dokunmatik sürükleme-bırakma için 60_final tek girdi sahibi. */
 /* ---------- S1 beceri kuyruğu ---------- */
 const TQ26={i:-1,t:0};
 function tq26(i){
@@ -25961,12 +26101,12 @@ function tq26(i){
 }
 {const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);if(r!==false&&r!=null&&i===TQ26.i){TQ26.i=-1;if(typeof INB10!=='undefined'&&INB10.sk===i)INB10.sk=-1;}return r;};}
 XTICK.push(()=>{if(TQ26.i<0)return;if(!P||P.dead||TQ26.p!==P||TQ26.z!==Z||TQ26.key!==P.load[TQ26.i]||performance.now()-TQ26.t>450){TQ26.i=-1;return;}if(PANEL||Z.kind==='town'){TQ26.i=-1;return;}const i=TQ26.i;try{if(useSkill(i))TQ26.i=-1;}catch(e){TQ26.i=-1;}});
-{const D={};
- addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('#s0,#s1,#s2,#s3,#s4');if(!b)return;const i=+b.id.slice(1);D[e.pointerId]={i,x:e.clientX,y:e.clientY,t:performance.now(),stamp:P?.actStamp||0, key:P?.load?.[i]};
-  if(e.pointerType==='mouse')tq26(i);
-  else if(i>0)setTimeout(()=>{if(D[e.pointerId]&&typeof AIMO!=='undefined'&&AIMO.i===i&&!AIMO.on&&!INP.hold[i]){INP.hold[i]=true;b.classList.add('on');}},70);},true);
- const up=e=>{const d=D[e.pointerId];if(!d)return;delete D[e.pointerId];if(e.type==='pointercancel'||e.pointerType==='mouse'||(d.key&&d.stamp!==(P?.actStamp||0)&&P?.actSk===SKILLS[d.key]))return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<18&&performance.now()-d.t<400)tq26(d.i);};
- addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);}
+// Touch skill gestures are owned by 60_final. No timed hold or second touch queue.
+addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse')return;
+ const b=e.target?.closest?.('#s0,#s1,#s2,#s3,#s4');
+ if(b)tq26(+b.id.slice(1));
+},true);
 addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||PANEL)return;const t=e.target&&e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t)||e.target?.isContentEditable)return;const i={Space:0,Digit1:1,Digit2:2,Digit3:3,Digit4:4}[e.code];if(i!=null)tq26(i);});
 addEventListener('blur',()=>{TQ26.i=-1;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)TQ26.i=-1;});
@@ -48339,6 +48479,122 @@ REF800.adjust('rahip',[
  ['r_ceset',[11,2,-6,-6],[-10,-2,7,6]],
  ['r_kemikzirh',[8,-4,-8,-5],[-6,4,8,6]]
 ]);
+
+/* 310 · Toparlanma adımı: saldırının savaş yönü ile bedenin sonraki adımı ayrı.
+   P.face, hedef, saldırı saati, hasar ve input değişmez. */
+const TURN310=(()=>{
+ const styles={arc:1,line:1,cone:1,circle:1},states=new WeakMap();
+ const cap=18*Math.PI/180, turnRate=125*Math.PI/180, returnRate=165*Math.PI/180;
+ const stop=(p,r,i)=>p.dead||p.riding||p.hurt>0||p.jump||p.leap||p.dashS||p.whirl||
+   p.roll>0||r.roll10||p.ail?.frozen>0||p.act==='rollstrike'||i.padAim||i.lockE||i.skillAim311||
+   (p.skillAimStamp311!=null&&p.actStamp===p.skillAimStamp311)||
+   (i.mouse&&i.mAim&&(i.mDown||i.rDown||i.forceAtk));
+ function aim(p){
+  const s=p.actSk;
+  return !!(p.act&&styles[s?.a]&&s.tags?.includes('attack')&&
+   p.actContactStamp07===p.actStamp&&Number.isFinite(p.actDur)&&p.actDur>.15&&p.actContact07>0);
+ }
+ function canBend(p,t){
+  // Preserve the whole wind-up, queued execution and hit-stop (phase freezes).
+  return !p.pend&&t>=Math.max(p.actDur*.57,p.actContact07+.064+Math.max(0,(p.actSk.p?.hits||1)-1)*.13)&&t<=p.actDur;
+ }
+ function advance(y,w,k){return y+Math.max(-k,Math.min(k,w-y));}
+ function state(r){
+  let q=states.get(r);
+  if(!q){q={z:null,offset:0,pose:false,key:null,t:0,b:null};states.set(r,q);}
+  return q;
+ }
+ function erase(r,q){
+  if(!q)return;
+  if(q.offset)r.yaw.rotation.y-=q.offset;
+  if(q.pose){
+   q.pose=false;
+   for(let k=0;k<q.b.length;k++)q.b[k].quaternion.copy(q.pose0[k]);
+  }
+ }
+ function clean(q){
+  q.offset=0;q.key=null;q.t=0;q.released=false;q.after=false;
+ }
+ function recovery(p,r,dt,z,i,q){
+  if(q.z!==z){q.z=z;clean(q);}
+  if(!dt||MODE!=='play'||z?.kind!=='dungeon'||SET.nf12||SET.motion180===false||
+   SET.donus264===false||KOR182.reduce.matches||stop(p,r,i)){clean(q);return;}
+  dt=Math.min(dt,.05);
+  if(p.act&&p.actStamp!==q.key){
+   q.key=p.actStamp;q.released=false;q.after=false;q.t=0;
+  }
+  const attacking=aim(p);let toContact=Infinity;
+  if(attacking){
+   const t=TEMAS272.phase(p);q.released=canBend(p,t);if(t<=p.actContact07)toContact=p.actContact07-t;
+   if(q.released)q.after=true;
+  }else{
+   q.released=false;
+   if(p.act||!q.after||p.busy<=0||q.t>.11)q.after=false;
+   else q.t+=dt;
+  }
+  const m=i.mv,moving=m&&m.x*m.x+m.z*m.z>.115&&(p.moving||0)>.17;
+  const allowed=moving&&(q.released||(!p.act&&q.after));
+  const wanted=allowed?angDiff(Math.atan2(m.x,m.z),r.yaw.rotation.y):0;
+  const a=Math.max(-cap,Math.min(cap,wanted));
+  // A chained strike can start before the previous visual step settles.
+  // Wind that remainder back before the new blade contact even at high attack speed.
+  const brake=Math.abs(q.offset)*dt/Math.max(dt,toContact);
+  q.offset=advance(q.offset,a,allowed?dt*turnRate:Math.max(dt*returnRate,brake));
+  if(Math.abs(q.offset)<.0001){q.offset=0;return;}
+  r.yaw.rotation.y+=q.offset;
+  if(!r.hips||!r.legL||!r.legR||!r.kneeL||!r.kneeR)return;
+  if(!q.b){
+   q.b=[r.hips,r.legL,r.legR,r.kneeL,r.kneeR];
+   q.pose0=q.b.map(b=>b.quaternion.clone());
+  }
+  q.pose=true;for(let k=0;k<q.b.length;k++)q.pose0[k].copy(q.b[k].quaternion);
+  const v=q.offset/cap,limb=Math.abs(v),side=Math.sign(v),shift=(moving?.83:.53);
+  // Hips start to align into the next direction. A soft knee catch reduces
+  // the mannequin pivot; use the actual GLB support pivot below when available.
+  r.hips.rotation.y+=v*.093*shift;r.hips.rotation.z-=v*.090*shift;
+  r.hips.rotation.x+=limb*.047;
+  const support=side<0?r.kneeR:r.kneeL,free=side<0?r.legL:r.legR;
+  support.rotation.x+=limb*.085*shift;free.rotation.y+=v*.080*shift;
+ }
+ function start(r){const q=r&&states.get(r);if(q)erase(r,q);}
+ function step(p,r,dt,z,i){
+  if(!r?.yaw||!p)return;
+  const live=p.act&&aim(p),old=states.get(r);
+  if(!live&&!old?.offset&&!old?.after)return;
+  recovery(p,r,dt,z,i,old||state(r));
+ }
+ // One planted ankle is brought back towards its unsteered world pivot.
+ // Existing two-bone IK preserves lengths, knee pole and foot orientation.
+ const pivot=[new THREE.Vector3(),new THREE.Vector3()],ankle=new THREE.Vector3(),goal=new THREE.Vector3();
+ function settle(r,K,p){
+  const q=states.get(r);
+  if(!q?.pose||!p||p.rig!==r||!p.act||!q.released||!K?.motion180?.legs)return;
+  const ls=K.motion180.legs,L=ls[0],R=ls[1];if(!L||!R)return;
+  pivot[0].setFromMatrixPosition(L.f.matrixWorld);pivot[1].setFromMatrixPosition(R.f.matrixWorld);
+  // Feet may cross over in character rigs; lower in world space is support.
+  // When equal, keep the same physical foot for the whole turn direction.
+  const dy=pivot[1].y-pivot[0].y,idx=Math.abs(dy)>.055?(dy>0?0:1):q.offset<0?0:1;
+  ankle.copy(pivot[idx]);goal.setFromMatrixPosition(r.yaw.matrixWorld);
+  const dx=ankle.x-goal.x,dz=ankle.z-goal.z,c=Math.cos(q.offset),s=Math.sin(q.offset);
+  goal.x+=dx*c-dz*s;goal.z+=dz*c+dx*s;goal.y=ankle.y;
+  solveLeg180(ls[idx],goal,.73,.095);
+ }
+ return {start,step,settle};
+})();
+{
+ const draw310=updatePlayerVisual,foot310=applyStance180;
+ updatePlayerVisual=function(dt){
+  TURN310.start(P?.rig);
+  const out=draw310.apply(this,arguments);
+  TURN310.step(P,P?.rig,dt,Z,INP);
+  return out;
+ };
+ applyStance180=function(r,K,p=P){
+  const out=foot310.apply(this,arguments);
+  TURN310.settle(r,K,p);
+  return out;
+ };
+}
 
 })();
 </script>
