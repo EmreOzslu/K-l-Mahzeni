@@ -63,9 +63,11 @@
         "editor/akrobatik361.js",
         "editor/mocap.html",
         "editor/akrobatik-kaynak361.html",
-        "editor/akrobatik361/",
+        "editor/akrobatik361",
         "docs/akrobatik361.md",
-        "tools/tests/editor_akrobatik361.py"
+        "tools/tests/editor_akrobatik361.py",
+        "editor/mocap.js",
+        "tools/editor_mocap_acro361.py"
       ]
     },
     "DOT-362": {
