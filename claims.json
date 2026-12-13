@@ -36,7 +36,10 @@
         "src/js/x/235_ilk_yukseltme.js",
         "src/js/paket/40_wave4.js",
         "src/js/oynanis/07_combat.js",
-        "tools/tests/ilk_mahzen291.py"
+        "tools/tests/ilk_mahzen291.py",
+        ".github/workflows/check.yml",
+        "tools/README.md",
+        "tools/tests/release_mobile.py"
       ]
     }
   }
