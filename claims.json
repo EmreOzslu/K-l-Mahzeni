@@ -63,7 +63,10 @@
         "tools/tests/mocap_kasaba348.cjs",
         "tools/tests/mocap_kasaba348.py",
         "docs/mocap-900.md",
-        "docs/mocap-900.csv"
+        "docs/mocap-900.csv",
+        "src/js/x/349_avci_mocap_pickup.js",
+        "tools/tests/avci_mocap_pickup349.cjs",
+        "tools/tests/game_pickup349.py"
       ]
     },
     "DOT-349": {
