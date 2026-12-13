@@ -41,6 +41,25 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
+    },
+    "DOT-ASH274": {
+      "agent": "codex",
+      "base": "4a4d3cb573b26eeb537dc34112bc00bbc843cfbc",
+      "branch": "dot-ash274",
+      "id": "dot-ash274-20261213",
+      "paths": [
+        "src/js/x/274_kul_sapagi.js"
+      ]
+    },
+    "DOT-ITEM273": {
+      "agent": "codex",
+      "base": "4a4d3cb573b26eeb537dc34112bc00bbc843cfbc",
+      "branch": "dot-item273",
+      "id": "dot-item273-20261213",
+      "paths": [
+        "src/js/x/273_esya_imzasi.js",
+        "tools/tests/esya_imzasi.py"
+      ]
     }
   }
 }
