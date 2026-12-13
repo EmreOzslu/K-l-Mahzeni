@@ -476,3 +476,4 @@
 | `x/308_ref_rahip.js` | Kan Rahibi · Çağrıda bakış sabit; sıçrayan ritim yalnız isteyen büyüde. | 0 |
 | `x/310_savas_yon_gecisi.js` | 310 · Toparlanma adımı: saldırının savaş yönü ile bedenin sonraki adımı ayrı. | 5 |
 | `x/314_bekci_zincir_hatti.js` | 314 · Zincir Bekçisi: üçüncü Zincir Savuruşu, tek bağımsız hareket pilotu. | 7 |
+| `x/318_cadi_salim.js` | 318 · Üç ayrı salım. 307'nin 13 pozu, giriş, hedef, mana ve temas saati korunur. | 8 |
