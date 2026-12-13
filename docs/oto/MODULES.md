@@ -553,3 +553,4 @@
 | `x/433_fare_kilit.js` | 433 · Fare boştayken en yakın düşmana kilitlenme. | 2 |
 | `x/434_akrobatik_vurgu.js` | 434 · Atölyedeki "Akrobatik Dövüş" provaları oyunda (editor/akrobatik361.js, elle işlenmiş özgün vurgular). | 4 |
 | `x/435_guclu_beceri.js` | 435 · Beceri çıkışı: Kül Şövalyesi ve Fırtına Cadısı becerileri ses, ışık ve gövdeyle "güç toplar". | 4 |
+| `x/436_bandai_beceri.js` | 436 · Beceri hareketleri, hibrit: Bandai Namco hareket yakalama + atölyenin mevcut kayıtları. | 6 |
