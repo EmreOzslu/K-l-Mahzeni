@@ -13,7 +13,7 @@ function w2Pillar(x,y,col,life){if(!Z)return;const z=Z;const m=new THREE.Mesh(ne
 const W2FX=[];
 {const _di=dropItem;dropItem=function(it,x,z){const r=_di.apply(this,arguments);try{if(it&&it.rar>=3&&Z){const col=(typeof RCOL!=='undefined'&&RCOL[it.rar])||0xffa030;w2Pillar(x,z,col,it.rar>=4?16:10);if(it.rar>=4||it.myth||it.divine){SLOW=Math.max(SLOW||0,.45);shake(.3);sfx('unique');ringFx(x,z,col,.3,3.5,.7);}else sfx('drop3');}}catch(e){}return r;};}
 let W2K=0;
-{const _kw=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kw(e,s,i);if(!e||w||e.summon||!inDungeon())return;W2K++;if(W2K%120===0){const x=e.x,y=e.z;after(.4,()=>{bigMsg('AV GANİMETİ · '+W2K,'#ffc050');banner('Av Ganimeti',W2K+' av — kutsal bir ödül düştü');dropItem(makeGear(Z.alvl+1,chance(.25)?4:3),x,y);dropGold(Math.round(R(40,90)*(1+Z.alvl*.4)),x+.8,y);});}};}
+{const _kw=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kw(e,s,i);if(!e||w||e.summon||!inDungeon())return;W2K++;if(W2K%120===0){const x=e.x,y=e.z;after(.4,()=>{bigMsg('AV GANİMETİ · '+W2K,'#ffc050');banner('Av Ganimeti',W2K+' av · altın ve ekipman şansı');dropItem(makeGear(Z.alvl+1,chance(.25)?4:3),x,y);dropGold(Math.round(R(40,90)*(1+Z.alvl*.4)),x+.8,y);});}};}
 /* --- 14) Sinematik atmosfer: bölge sisi, süzülen kül, bölgeye göre ton ve yankı --- */
 const W2TINT=[0x3a5a5a,0x5a3a2a,0x3a4a6a,0x5a2a3a,0x4a5a3a,0x3a3a5a];
 let W2F=null;

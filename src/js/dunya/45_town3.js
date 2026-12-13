@@ -95,7 +95,7 @@ function K3qProg(q,c){const t=q.t,L=[];const fl=Z&&Z.kind==='dungeon'?Z.floor:0;
  for(const k of['cur','mid','boss','seal'])if(t[k])L.push([c[k]?1:0,1]);return L;}
 function K3qCheck(){const s=K3qS(),q=K3qCur();if(!q)return;const L=K3qProg(q,s.c);if(L.every(([a,b])=>a>=b)&&!s.ready){s.ready=1;bigMsg('GÖREV TAMAM · '+q.n,'#ffc050');banner(q.n,'Kâhin Sigrun\'a dön · ödülün seni bekliyor');sfx('vo_win');save();}}
 function K3qReward(q){const b=P.qb;b.my=+(b.my+1).toFixed(2);b.dv=+(b.dv+.1).toFixed(2);dropGold(Math.round(120*(1+P.lvl*.4)),P.x+1,P.z);
- const idx=K3QS.indexOf(q);if(idx>=5)dropItem(makeGear(Math.max(2,P.lvl+1),chance(.4)?4:3),P.x-1,P.z);if(idx===7&&chance(.5))dropItem(makeMythic(Math.max(3,P.lvl)),P.x,P.z+1);if(idx===9){dropItem(makeMythic(Math.max(3,P.lvl+2)),P.x,P.z+1);if(chance(.25))dropItem(makeDivine(Math.max(3,P.lvl+2)),P.x+1,P.z+1);}
+ const idx=K3QS.indexOf(q);if(idx>=5)CAD418.fixed(makeGear(Math.max(2,P.lvl+1),chance(.4)?4:3),P.x-1,P.z);if(idx===7&&chance(.5))CAD418.fixed(makeMythic(Math.max(3,P.lvl)),P.x,P.z+1);if(idx===9){CAD418.fixed(makeMythic(Math.max(3,P.lvl+2)),P.x,P.z+1);if(chance(.25))CAD418.fixed(makeDivine(Math.max(3,P.lvl+2)),P.x+1,P.z+1);}
  banner('Mühür kırıldı: '+q.n,`Kalıcı: Mitik şansı +%1 (toplam %${b.my}) · İlahi şansı +%0,1 (toplam %${b.dv.toFixed(1)})`);sfx('myth');ringFx(P.x,P.z,0xffc050,.3,5,.8);}
 function K3selviTalk(){const s=K3qS();const q=K3QS[s.i];if(!q){say('Kâhin Sigrun',['Bütün mühürleri kırdın. Artık ben senden öğreneceğim.'],'#d0a0ff');return;}
  if(!s.on){s.on=1;s.c={};s.ready=0;for(const l of q.giver)say('Kâhin Sigrun',[l],'#d0a0ff');if(q.gift)after(.5,()=>q.gift());msg('<b style="color:#ffc050">Yeni görev · '+q.n+'</b>: '+q.goal);save();return;}

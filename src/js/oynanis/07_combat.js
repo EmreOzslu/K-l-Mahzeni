@@ -258,7 +258,7 @@ function bossDefeated(e){shake(1);hitstop(.25);sfx('boss');after(.9,()=>sfx('vo_
  if(e.mapBoss){Z.cleared=true;banner('Harita Tamamlandı',esc(e.name)+' yenildi');const n=RI(1,2);for(let i=0;i<n;i++)dropItem(makeWaystone(Math.min(16,(Z.tier||1)+(chance(.4)?1:0)),RI(0,2)),e.x+R(-1,1),e.z+R(-1,1));
   addExit(Z,e.x,e.z+2.5,'town');P.mapsDone=(P.mapsDone||0)+1;save();return;}
  const act=Z.act;banner(e.name+' yenildi',ACTS[act].n+' temizlendi');
- {const bu=BUNI.find(b=>b.boss===act);if(bu)after(.6,()=>{const u=makeUnique(Z.alvl,null,bu.id);u.bound=1;dropItem(u,e.x,e.z+1.2);banner(bu.name,'Yalnızca '+e.name+' düşürür');});
+ {const bu=BUNI.find(b=>b.boss===act),first=P.acts<act+1;if(bu)after(.6,()=>{const u=makeUnique(Z.alvl,null,bu.id);u.bound=1;const tell=()=>banner(bu.name,'Yalnızca '+e.name+' düşürür');if(first){CAD418.fixed(u,e.x,e.z+1.2);tell();}else CAD418.announce(u,e.x,e.z+1.2,tell);});
   dropGold(Math.round(400*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x-1,e.z);for(let i=0;i<4;i++)after(.2+i*.1,()=>dropCur(rollCurrency(),e.x+R(-1.5,1.5),e.z+R(-1.5,1.5)));}
  if(Z.floor===MAXFLOOR&&P.tier===3&&!P.mythic){P.mythic=true;after(3,()=>{sfx('myth');banner('MİTİK','Kül Mahzeni İşkence zorluğunda fethedildi');sfx('vo_win');shake(.6);msg('<b class="myt">MİTİK</b> rozeti kazanıldı · adın artık parlıyor');});}if(act+1<ACTS.length)after(4,()=>msg(`Sıradaki bölge: <b>${ACTS[act+1].n}</b>`));
  if(P.acts<act+1){P.acts=act+1;P.ascPts+=2;

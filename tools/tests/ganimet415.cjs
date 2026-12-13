@@ -6,6 +6,8 @@ const context=vm.createContext({assert});
 vm.runInContext(`
 let UID=2055,KILL11=0,Z={kind:'dungeon'},P={cls:'sovalye',mats:{}},SET={gn66:'all'};
 let t=100,queue=[],items=[],guest=false,promote=false,rows=[],bonus=false,calls=0;
+// 415 measures the candidate pool before 418's independent delivery clock.
+const CAD418={emit:(fn,...a)=>fn(...a),later:(fn,...a)=>()=>fn(...a)};
 const performance={now:()=>t},guestNet=()=>guest,after=(dt,f)=>queue.push(f);
 Math.random=()=>{throw Error('Unexpected RNG draw')};
 const chance=p=>{calls++;return p===.22&&promote;},RI=()=>1,isUpgrade=()=>0;

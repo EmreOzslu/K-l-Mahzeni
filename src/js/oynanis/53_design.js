@@ -5,7 +5,7 @@
   else if(it.rar===1){if(chance(.5))return;if(chance(.22)){const n=makeGear(it.il,2,it.slot);n._k=1;it=n;}}
   const now=performance.now();if(now-bt<40){burst++;}else burst=0;bt=now;
   if(!lootKeep415(it))return; // terfi, bütçe ve sıra belli; gecikmeli saçılmadan önce.
-  if(burst>0){const k=burst,a=k*2.4,r=1+k*.18,ii=it;ii._k=1;after(k*.12,()=>_di(ii,x+Math.cos(a)*r,z+Math.sin(a)*r));return;}}}catch(e){}return _di.apply(this,[it,x,z]);};}
+  if(burst>0){const k=burst,a=k*2.4,r=1+k*.18,ii=it;ii._k=1;after(k*.12,CAD418.later(_di,ii,x+Math.cos(a)*r,z+Math.sin(a)*r));return;}}}catch(e){}return CAD418.emit(_di,it,x,z);};}
 /* 2) Akıllı zar: büyülü ve üstü eşyalarda her özellik iki kez atılır, iyisi kalır (çöp kademeler düşmez).
       Büyülü (mavi) eşyalar az özelliğine karşılık nadirde çıkmayan yüksek tavanlı değerler alır (×1,3) */
 {const _ar=addRandMod;addRandMod=function(it){if(!it||it.kind!=='gear'||!it.rar)return _ar.apply(this,arguments);const o=rollAff;

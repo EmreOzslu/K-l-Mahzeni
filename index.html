@@ -12994,7 +12994,7 @@ function bossDefeated(e){shake(1);hitstop(.25);sfx('boss');after(.9,()=>sfx('vo_
  if(e.mapBoss){Z.cleared=true;banner('Harita Tamamlandı',esc(e.name)+' yenildi');const n=RI(1,2);for(let i=0;i<n;i++)dropItem(makeWaystone(Math.min(16,(Z.tier||1)+(chance(.4)?1:0)),RI(0,2)),e.x+R(-1,1),e.z+R(-1,1));
   addExit(Z,e.x,e.z+2.5,'town');P.mapsDone=(P.mapsDone||0)+1;save();return;}
  const act=Z.act;banner(e.name+' yenildi',ACTS[act].n+' temizlendi');
- {const bu=BUNI.find(b=>b.boss===act);if(bu)after(.6,()=>{const u=makeUnique(Z.alvl,null,bu.id);u.bound=1;dropItem(u,e.x,e.z+1.2);banner(bu.name,'Yalnızca '+e.name+' düşürür');});
+ {const bu=BUNI.find(b=>b.boss===act),first=P.acts<act+1;if(bu)after(.6,()=>{const u=makeUnique(Z.alvl,null,bu.id);u.bound=1;const tell=()=>banner(bu.name,'Yalnızca '+e.name+' düşürür');if(first){CAD418.fixed(u,e.x,e.z+1.2);tell();}else CAD418.announce(u,e.x,e.z+1.2,tell);});
   dropGold(Math.round(400*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x-1,e.z);for(let i=0;i<4;i++)after(.2+i*.1,()=>dropCur(rollCurrency(),e.x+R(-1.5,1.5),e.z+R(-1.5,1.5)));}
  if(Z.floor===MAXFLOOR&&P.tier===3&&!P.mythic){P.mythic=true;after(3,()=>{sfx('myth');banner('MİTİK','Kül Mahzeni İşkence zorluğunda fethedildi');sfx('vo_win');shake(.6);msg('<b class="myt">MİTİK</b> rozeti kazanıldı · adın artık parlıyor');});}if(act+1<ACTS.length)after(4,()=>msg(`Sıradaki bölge: <b>${ACTS[act+1].n}</b>`));
  if(P.acts<act+1){P.acts=act+1;P.ascPts+=2;
@@ -15396,7 +15396,7 @@ function champKill(e){if(!e.champ||guestNet())return;banner('Şampiyon düştü'
 /* ===== YENİ 4) ŞANS ÇARKI (günde 1 bedava) ===== */
 const WHEEL=[['Altın kesesi','#f1c15a',30],['Para birimi ×3','#e6d6a8',22],['Nadir eşya','#ffe56a',20],['Tecrübe','#9fe07a',14],['Efsanevi eşya','#ff8a24',8],['Eşsiz eşya','#d4a35a',5],['MİTİK','#3dffd0',.6]];
 let WSPIN=null;
-function wheelPrize(i){const x=P.x,z=P.z+1.4;if(i===0)P.gold+=Math.round(300*(1+P.lvl*.8));else if(i===1){for(let k=0;k<3;k++)dropCur(rollCurrency(),x+R(-1,1),z);}else if(i===2)dropItem(makeGear(P.lvl,2),x,z);else if(i===3)gainXp(Math.round(xpNeed(Math.min(99,P.lvl))*.25));else if(i===4)dropItem(makeGear(P.lvl+2,3),x,z);else if(i===5)dropItem(makeGear(P.lvl+2,4),x,z);else dropItem(makeMythic(P.lvl),x,z);}
+function wheelPrize(i){const x=P.x,z=P.z+1.4;if(i===0)P.gold+=Math.round(300*(1+P.lvl*.8));else if(i===1){for(let k=0;k<3;k++)dropCur(rollCurrency(),x+R(-1,1),z);}else if(i===2)dropItem(makeGear(P.lvl,2),x,z);else if(i===3)gainXp(Math.round(xpNeed(Math.min(99,P.lvl))*.25));else if(i===4)CAD418.fixed(makeGear(P.lvl+2,3),x,z);else if(i===5)CAD418.fixed(makeGear(P.lvl+2,4),x,z);else CAD418.fixed(makeMythic(P.lvl),x,z);}
 XP.wheel={t:'Şans Çarkı',html(){X0();const free=P.wheelDay!==today();const cost=Math.round(800*(1+P.lvl*.5));let acc=0;const tot=WHEEL.reduce((a,w)=>a+w[2],0);
  const grad=WHEEL.map(w=>{const a0=acc/tot*360;acc+=w[2];return `${w[1]} ${a0}deg ${acc/tot*360}deg`;}).join(',');
  return `<div class="xwh"><div class="xwhw"><div class="xwhd" id="whd" style="background:conic-gradient(${grad})"></div><div class="xwhp">▼</div></div><div class="xwhr">${WHEEL.map(w=>`<span><em style="background:${w[1]}"></em>${w[0]} <small>%${(w[2]/tot*100).toFixed(w[2]<1?1:0)}</small></span>`).join('')}</div>
@@ -15589,17 +15589,17 @@ XTICK.push(dt=>{if(!P.merc||!inDungeon())return;const a=Z.allies.find(x=>x.merc)
 
 /* ===================== 9) SEZON ===================== */
 function seasonId(){const d=new Date();return d.getFullYear()+'-'+(Math.floor(d.getMonth()/1.5)+1);}
-const STRACK=Array.from({length:40},(_,i)=>{const t=i%5;return t===4?{n:'Sezon sandığı',f:()=>{for(let k=0;k<2;k++)dropItem(makeGear(P.lvl+2,3),P.x+R(-1,1),P.z+1);}}:t===0?{n:'Altın',f:()=>{P.gold+=Math.round(400*(1+P.lvl*.6));}}:t===1?{n:'3 para birimi',f:()=>{for(let k=0;k<3;k++)dropCur(rollCurrency(),P.x,P.z+1);}}:t===2?{n:'50 ruh kırıntısı',f:()=>{P.shards+=50;}}:{n:'Rün taşı',f:()=>{const k=pick(Object.keys(RSTONE));P.rst[k]=(P.rst[k]||0)+1;}};});
+const STRACK=Array.from({length:40},(_,i)=>{const t=i%5;return t===4?{n:'Sezon sandığı',chest418:1,f:()=>{for(let k=0;k<2;k++)dropItem(makeGear(P.lvl+2,3),P.x+R(-1,1),P.z+1);}}:t===0?{n:'Altın',f:()=>{P.gold+=Math.round(400*(1+P.lvl*.6));}}:t===1?{n:'3 para birimi',f:()=>{for(let k=0;k<3;k++)dropCur(rollCurrency(),P.x,P.z+1);}}:t===2?{n:'50 ruh kırıntısı',f:()=>{P.shards+=50;}}:{n:'Rün taşı',f:()=>{const k=pick(Object.keys(RSTONE));P.rst[k]=(P.rst[k]||0)+1;}};});
 STRACK[39]={n:'Sezon unvanı «Kül Sezonu» + mitik parça ×10',f:()=>{P.cos.un['t:Kül Sezonu']=1;P.mparts+=10;}};
 function seasPts(n){X1();if(P.seas.id!==seasonId())P.seas={id:seasonId(),pts:0,cl:{}};P.seas.pts+=n;}
 {const _kS=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kS(e,s,i);if(!e||w)return;seasPts(e.boss?60:e.rar>=2?4:1);if(inDungeon()&&chance(e.rar>=2?.5:.06)){P.shards=(P.shards||0)+(e.rar>=2?3:1);}};}
 {const _qr=qReward;qReward=function(q){_qr(q);seasPts(80);};}
 XP.seas={t:'Sezon',tabs:[['y','Sezon Yolu'],['m','Kırıntı Tüccarı']],html(){X1();seasPts(0);const lv=Math.floor(P.seas.pts/150),pr=P.seas.pts%150;
  if((PTAB||'y')==='y')return `<div class="xsh"><b>Sezon ${esc(P.seas.id)}</b><span>Seviye ${Math.min(40,lv)} / 40</span><div class="xqb"><i style="width:${pr/150*100}%"></i></div><small>Puan: öldürme, elit, patron ve görevlerden. Sezon bitince yol sıfırlanır; kozmetikler kalır.</small></div>
-  <div class="xstr">${STRACK.map((r,i)=>{const ok=lv>i,cl=P.seas.cl[i];return `<button class="xsn${ok?' ok':''}${cl?' cl':''}" data-sc="${i}" ${ok&&!cl?'':'disabled'}><i>${i+1}</i><small>${esc(r.n)}</small></button>`;}).join('')}</div>`;
- return `<div class="xsh"><b>Ruh kırıntısı: ${P.shards}</b><span>Mitik parça: ${P.mparts} / 50</span></div><div class="xmc">${[['Mitik parça ×1',40,()=>{P.mparts++;}],['Rastgele rün taşı',30,()=>{const k=pick(Object.keys(RSTONE));P.rst[k]=(P.rst[k]||0)+1;}],['Efsanevi eşya',120,()=>dropItem(makeGear(P.lvl+1,3),P.x,P.z+1)],['Mücevher',25,()=>gemGive()]].map((o,i)=>`<div class="xmcc"><b>${o[0]}</b><button class="btn${P.shards>=o[1]?' pri':''}" data-shop="${i}" ${P.shards>=o[1]?'':'disabled'}>${o[1]} kırıntı</button></div>`).join('')}</div>`;},
- bind(B){B.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sc;if(P.seas.cl[i])return;P.seas.cl[i]=1;STRACK[i].f();sfx('curr_x');banner('Sezon ödülü',STRACK[i].n);renderPanel();save();});
-  const SH=[[40,()=>{P.mparts++;}],[30,()=>{const k=pick(Object.keys(RSTONE));P.rst[k]=(P.rst[k]||0)+1;}],[120,()=>dropItem(makeGear(P.lvl+1,3),P.x,P.z+1)],[25,()=>gemGive()]];B.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{const o=SH[+b.dataset.shop];if(P.shards<o[0])return;P.shards-=o[0];o[1]();sfx('coins');renderPanel();save();});}};
+  <div class="xstr">${STRACK.map((r,i)=>{const ok=lv>i&&(!r.chest418||CAD418.ready(3)),cl=P.seas.cl[i];return `<button class="xsn${ok?' ok':''}${cl?' cl':''}" data-sc="${i}" ${ok&&!cl?'':'disabled'}><i>${i+1}</i><small>${r.chest418&&lv>i&&!ok&&!cl?'Efsanevi bekleniyor':esc(r.n)}</small></button>`;}).join('')}</div>`;
+ return `<div class="xsh"><b>Ruh kırıntısı: ${P.shards}</b><span>Mitik parça: ${P.mparts} / 50</span></div><div class="xmc">${[['Mitik parça ×1',40,()=>{P.mparts++;}],['Rastgele rün taşı',30,()=>{const k=pick(Object.keys(RSTONE));P.rst[k]=(P.rst[k]||0)+1;}],['Efsanevi eşya',120,()=>CAD418.fixed(makeGear(P.lvl+1,3),P.x,P.z+1)],['Mücevher',25,()=>gemGive()]].map((o,i)=>`<div class="xmcc"><b>${o[0]}</b><button class="btn${P.shards>=o[1]?' pri':''}" data-shop="${i}" ${P.shards>=o[1]?'':'disabled'}>${o[1]} kırıntı</button></div>`).join('')}</div>`;},
+ bind(B){B.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sc;if(P.seas.cl[i]||(STRACK[i].chest418&&!CAD418.ready(3)))return;P.seas.cl[i]=1;STRACK[i].f();sfx('curr_x');banner('Sezon ödülü',STRACK[i].n);renderPanel();save();});
+  const SH=[[40,()=>{P.mparts++;}],[30,()=>{const k=pick(Object.keys(RSTONE));P.rst[k]=(P.rst[k]||0)+1;}],[120,()=>CAD418.fixed(makeGear(P.lvl+1,3),P.x,P.z+1)],[25,()=>gemGive()]];B.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{const o=SH[+b.dataset.shop];if(P.shards<o[0])return;P.shards-=o[0];o[1]();sfx('coins');renderPanel();save();});}};
 
 /* ===================== 10) ZANAAT 2.0 — EFSUN MASASI ===================== */
 const GEMT={yakut:{n:'Yakut',c:'#e0303a',st:'lifeP',v:4,d:'can'},kehribar:{n:'Kehribar',c:'#ff9a2a',st:'allMore',v:3,d:'hasar'},safir:{n:'Safir',c:'#3a7aff',st:'allRes',v:4,d:'direnç'},zumrut:{n:'Zümrüt',c:'#3ad070',st:'crit',v:1.5,d:'kritik'}};
@@ -15646,7 +15646,7 @@ function modalClose(){const o=$('#rcO');if(o)o.classList.add('hide');}
 /* ===== 1) KAPI SEÇİMİ (Hades oda ödülleri) ===== */
 const DOORS={boon:{n:'Ruh Lütfu',ic:'✦',c:'#ffb060',d:'Kat temizlenince bir ruh kartı seç'},gold:{n:'Altın Hazinesi',ic:'⛃',c:'#f1c15a',d:'Büyük altın yığını'},item:{n:'Efsanevi Ganimet',ic:'⚔',c:'#ff8a24',d:'Garantili efsanevi eşya'},heal:{n:'Can Pınarı',ic:'❤',c:'#ff4a4a',d:'Tam can + bu koşu kalıcı +%5 can'},kara:{n:'Karanlık',ic:'☾',c:'#b080ff',d:'+30 Karanlık (Gece Aynası parası)'},gem:{n:'Mücevher Kesesi',ic:'◆',c:'#3ad070',d:'2 mücevher'},stone:{n:'Rün Taşı',ic:'ᚱ',c:'#7fe0ff',d:'Rastgele rün taşı'}};
 let RUNHP=0;
-function doorOffer(){if(!inDungeon()||guestNet()||Z.boss||Z.rift||Z.heart)return;const z=Z;setTimeout(()=>{if(Z!==z||P.dead||MODE!=="play")return;const ks=shuffle(Object.keys(DOORS)).slice(0,2);
+function doorOffer(){if(!inDungeon()||guestNet()||Z.boss||Z.rift||Z.heart)return;const z=Z;setTimeout(()=>{if(Z!==z||P.dead||MODE!=="play")return;const ks=shuffle(Object.keys(DOORS)).filter(k=>k!=='item'||CAD418.ready(3)).slice(0,2);
  modal(`<div class="rcw xdoor"><small>İKİ KAPI</small><h3>Bu katın ödülünü seç</h3><span>Katın %90'ını temizleyince alırsın</span><div class="xdr">${ks.map(k=>{const D=DOORS[k];return `<button class="xdd" data-door="${k}" style="--c:${D.c}"><i>${D.ic}</i><b>${D.n}</b><small>${D.d}</small></button>`;}).join('')}</div></div>`,o=>{BOON_OPEN=true;o.querySelectorAll('[data-door]').forEach(b=>b.onclick=()=>{z.reward=b.dataset.door;BOON_OPEN=false;modalClose();sfx('door');msg(`<b style="color:${DOORS[z.reward].c}">${DOORS[z.reward].ic} ${DOORS[z.reward].n}</b> seni bekliyor`);});});},1100);}
 function doorGive(){const k=Z.reward;if(!k)return;Z.reward=null;const x=P.x,z=P.z;banner(DOORS[k].ic+' '+DOORS[k].n,'Ödül alındı');sfx('vo_win');
  if(k==='boon'){P.boonF=(P.boonF||[]).filter(s=>s!==Z.act+':'+Z.floor);offerBoons();}else if(k==='gold')dropGold(Math.round(R(250,400)*(1+Z.alvl*.6)),x,z);else if(k==='item')dropItem(makeGear(Z.alvl+2,3),x,z+1);else if(k==='heal'){RUNHP+=5;calcStats();P.hp=ST.maxHp;ringFx(x,z,0xff4a4a,.3,3,.6);}else if(k==='kara'){P.kara+=30;}else if(k==='gem'){gemGive();gemGive();}else{const s=pick(Object.keys(RSTONE));P.rst[s]=(P.rst[s]||0)+1;}save();}
@@ -15692,7 +15692,7 @@ BFAM.duo={n:'İkili Ruh',c:'#ffd060'};
 /* ===== 5) GEZGİN KAYIKÇI (Charon dükkanı) ===== */
 EV.charon=function(z,x,y){const fp=freeSpot(z,x,y);const rig=buildRig({rig:'hum',col:0x1a1a2a,skin:0x8a8aa0,eye:0x7fe0ff,hood:0x14142a,cloak:0x14142a,wpn:'staff'});rig.holdStaff=1;rig.root.position.set(fp.x,0,fp.z);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});z.lights.push({x:fp.x,y:2,z:fp.z,c:0x7fe0ff,i:1.3,r:5});
  z.inter.push({kind:'charon',x:fp.x,z:fp.z,r:2,label:'Gezgin Kayıkçı · dükkan',act:function(){charonShop();}});z.labels.push({x:fp.x,y:2.6,z:fp.z,t:'⛴ Gezgin Kayıkçı'});msg('<b style="color:#7fe0ff">⛴ Gezgin Kayıkçı</b> bu katta tezgâh açtı');};
-function charonShop(){const m=1+Z.alvl*.6;const offers=[['✦ Ruh kartı seçimi',Math.round(220*m),()=>{P.boonF=(P.boonF||[]).filter(s=>s!==Z.act+':'+Z.floor);offerBoons();}],['❤ Tam can + %20 kalkan',Math.round(80*m),()=>{P.hp=ST.maxHp;P.es=ST.maxEs;}],['⚔ Nadir+ eşya',Math.round(160*m),()=>dropItem(makeGear(Z.alvl+1,Math.max(2,rollRarity(1))),P.x,P.z+1)],['ᚱ Rün taşı',Math.round(140*m),()=>{const s=pick(Object.keys(RSTONE));P.rst[s]=(P.rst[s]||0)+1;}],['☾ 20 Karanlık',Math.round(260*m),()=>{P.kara+=20;}]];
+function charonShop(){const m=1+Z.alvl*.6;const offers=[['✦ Ruh kartı seçimi',Math.round(220*m),()=>{P.boonF=(P.boonF||[]).filter(s=>s!==Z.act+':'+Z.floor);offerBoons();}],['❤ Tam can + %20 kalkan',Math.round(80*m),()=>{P.hp=ST.maxHp;P.es=ST.maxEs;}],['⚔ Nadir+ eşya',Math.round(160*m),()=>CAD418.fixed(makeGear(Z.alvl+1,Math.max(2,rollRarity(1))),P.x,P.z+1)],['ᚱ Rün taşı',Math.round(140*m),()=>{const s=pick(Object.keys(RSTONE));P.rst[s]=(P.rst[s]||0)+1;}],['☾ 20 Karanlık',Math.round(260*m),()=>{P.kara+=20;}]];
  modal(`<div class="rcw" style="border-color:#7fe0ff88"><small>GEZGİN KAYIKÇI</small><h3>"Altın konuşur, ruh dinler."</h3><span>${P.gold} altın</span><div class="xpc">${offers.map((o,i)=>`<button class="btn" data-ch="${i}" ${P.gold>=o[1]?'':'disabled'}><b>${o[0]}</b><small>${o[1]} altın</small></button>`).join('')}</div><button class="btn sm" data-ch="x">Kapat</button></div>`,o=>o.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{if(b.dataset.ch==='x'){modalClose();return;}const of=offers[+b.dataset.ch];if(P.gold<of[1])return;P.gold-=of[1];modalClose();sfx('coins');of[2]();save();}));}
 
 /* ===== 6) KÜL MIZRAĞI (cast) ===== */
@@ -16214,7 +16214,7 @@ XTICK.push(dt=>{const M2=Z&&Z.mid;if(!M2||M2.dead||guestNet())return;
  if(Math.hypot(P.x-M2.x,P.z-M2.z)>14&&b.aggro&&chance(dt*.5)){const dx=M2.x-P.x,dz=M2.z-P.z,d=Math.hypot(dx,dz);moveEnt(P,dx/d*.4,dz/d*.4,.35);msg('Arenanın zinciri seni geri çekiyor');}});
 {const _km=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_km(e,s,i);if(!e||w||!e.mid||!Z.mid)return;Z.mid.dead=true;X3();P.midDone=P.midDone||{};const key=Z.act+':'+P.tier;const first=!P.midDone[key];P.midDone[key]=1;
  hitstop(.4);shake(1);bigMsg('MUHAFIZ DÜŞTÜ','#ff8a3a');banner('Bölüm Muhafızı yenildi',first?'İlk zafer ödülü: zırh':'Ganimet');sfx('vo_win');for(let k=0;k<2;k++)after(.3*k,()=>dropItem(makeGear(Z.alvl+2,3),e.x+R(-1,1),e.z+R(-1,1)));dropGold(Math.round(R(200,320)*(1+Z.alvl*.6)),e.x,e.z);
- if(first)after(.9,()=>{const r=Math.random();let it;if(r<.02)it=makeDivine(Z.alvl+3,'armor');else if(r<.22)it=makeMythic(Z.alvl+3,'armor');else{it=makeGear(Z.alvl+4,chance(.5)?4:3,'armor');if(it.rar===4&&it.slot!=='armor')it=makeGear(Z.alvl+4,3,'armor');it.q=20;}dropItem(it,e.x,e.z+1);});save();};}
+ if(first)after(.9,()=>{const r=Math.random();let it;if(r<.02)it=makeDivine(Z.alvl+3,'armor');else if(r<.22)it=makeMythic(Z.alvl+3,'armor');else{it=makeGear(Z.alvl+4,chance(.5)?4:3,'armor');if(it.rar===4&&it.slot!=='armor')it=makeGear(Z.alvl+4,3,'armor');it.q=20;}CAD418.fixed(it,e.x,e.z+1);});save();};}
 {const _dm2=descend;descend=function(){if(Z&&Z.mid&&!Z.mid.dead){msg('<b style="color:#ff5a3a">Önce Bölüm Muhafızını yen</b>');sfx('ui_err');return;}_dm2();};}
 /* görünür bilgi */
 {const _xh3=xhud;xhud=function(dt){_xh3(dt);const el=$('#xhud');if(!el||!inDungeon()||!realFloor(Z))return;const k=Z.ff>25?1+.1*(Z.ff-25):1;const t=(Z.mid&&!Z.mid.dead?'☠ Muhafız bekliyor':'')+(k>1?' ⇧ Zorluk ×'+k.toFixed(1):'');const ex=el.querySelector('.xmid');if(!t){if(ex)ex.remove();return;}if(!ex)el.insertAdjacentHTML('beforeend',`<span class="xc x2 xmid" style="color:#ff8a6a">${t}</span>`);else if(ex.textContent!==t)ex.textContent=t;};}
@@ -16260,7 +16260,7 @@ const POOLS=[];XTICK.push(dt=>{for(let i=POOLS.length-1;i>=0;i--){const p=POOLS[
 const FEV={
  /*11*/ altinFici(z){for(let i=0;i<3;i++){const p=rndSpot(z);if(!p)continue;inter(z,p.x,p.z,'gbar','Altın Fıçı · kır',0xffd040,function(){this.used=true;this.g.visible=false;sfx('break');for(let k=0;k<10;k++)after(k*.04,()=>dropGold(Math.round(R(15,30)*(1+z.alvl*.4)),p.x+R(-1.5,1.5),p.z+R(-1.5,1.5)));},g=>{mesh(RG.cyl,mkMat(0xc89020,{e:0x604000,nomap:1}),g,0,.5,0,.45,1,.45);});}},
  /*12*/ kurban(z){const p=rndSpot(z);if(p)inter(z,p.x,p.z,'sac','Kurban Taşı · canının %15\'i',0xc01030,function(){this.used=true;P.hp=Math.max(1,P.hp-ST.maxHp*.15);const B=pick([{n:'Kan Gücü',st:{allMore:60}},{n:'Kan Hızı',st:{aspd:50,cspd:50,move:25}},{n:'Kan Derisi',st:{lifeP:50,allRes:20}}]);BUFF.sac={t:45,st:B.st};calcStats();bigMsg(B.n+' · 45 sn','#ff3a5a');sfx('myth');});},
- /*13*/ zar(z){const p=rndSpot(z);if(p)inter(z,p.x,p.z,'dice','Kader Zarı · at',0xffffff,function(){this.used=true;const r=RI(1,6);bigMsg('ZAR: '+r,'#fff');sfx('craft');after(.6,()=>{if(r===1){for(let k=0;k<5;k++){const fp=freeSpot(Z,P.x+R(-4,4),P.z+R(-4,4));spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,1,{aggro:1});}banner('1 · Pusu!','');}else if(r===2){P.hp=Math.max(1,P.hp*.5);banner('2 · Lanet','Canın yarıya indi');}else if(r===3){dropGold(Math.round(300*(1+Z.alvl*.5)),P.x,P.z+1);banner('3 · Kese','');}else if(r===4){buffOn('red',20);banner('4 · Kızıl güç','20 sn');}else if(r===5){dropItem(makeGear(Z.alvl+1,3),P.x,P.z+1);banner('5 · Efsanevi','');}else{for(let k=0;k<3;k++)dropItem(makeGear(Z.alvl+2,k?3:4),P.x+R(-1,1),P.z+1);banner('6 · JACKPOT!','');sfx('mythdrop');}});});},
+ /*13*/ zar(z){const p=rndSpot(z);if(p)inter(z,p.x,p.z,'dice','Kader Zarı · at',0xffffff,function(){this.used=true;const r=RI(1,6);bigMsg('ZAR: '+r,'#fff');sfx('craft');after(.6,()=>{if(r===1){for(let k=0;k<5;k++){const fp=freeSpot(Z,P.x+R(-4,4),P.z+R(-4,4));spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,1,{aggro:1});}banner('1 · Pusu!','');}else if(r===2){P.hp=Math.max(1,P.hp*.5);banner('2 · Lanet','Canın yarıya indi');}else if(r===3){dropGold(Math.round(300*(1+Z.alvl*.5)),P.x,P.z+1);banner('3 · Kese','');}else if(r===4){buffOn('red',20);banner('4 · Kızıl güç','20 sn');}else if(r===5){dropItem(makeGear(Z.alvl+1,3),P.x,P.z+1);banner('5 · Efsanevi şansı','');}else{for(let k=0;k<3;k++)dropItem(makeGear(Z.alvl+2,k?3:4),P.x+R(-1,1),P.z+1);banner('6 · JACKPOT!','');sfx('mythdrop');}});});},
  /*14*/ ayna(z){after(3,()=>{if(Z!==z)return;const p=rndSpot(z);if(!p)return;const e=spawnEnemy(z,'brute',p.x,p.z,2,{});if(!e)return;e.max*=4;e.hp=e.max;e.dmg*=1.3;e.name='Ayna Yansıman · '+P.name;e.mirror=1;if(e.rig){Z.group.remove(e.rig.root);disposeRig(e.rig);e.rig=buildRig(eqLook());e.rig.root.position.set(p.x,0,p.z);Z.group.add(e.rig.root);e.rig.root.traverse(m=>{if(m.material&&m.material.color&&!m.material.isMeshBasicMaterial){m.material=m.material.clone();m.material.color.multiplyScalar(.35);}});}msg('<b style="color:#c0c0ff">Ayna yansıman</b> bu katta seni bekliyor');});},
  /*15*/ kosanSandik(z){const p=rndSpot(z);if(!p)return;const e=spawnEnemy(z,'goblin',p.x,p.z,2,{});if(!e)return;e.gob=25;e.max*=4;e.hp=e.max;e.name='Koşan Sandık';e.chestRun=1;if(e.rig){const g=chestMesh(false);g.scale.setScalar(1.3);g.position.set(0,1.1,-.35);e.rig.root.add(g);}msg('<b style="color:#ffd040">Koşan Sandık</b> görüldü!');},
  /*16*/ totem(z){const p=rndSpot(z);if(!p)return;const it=inter(z,p.x,p.z,'totem','Öfke Totemi · yakınında kal',0xff6a20,function(){});it.totem=1;},
@@ -17134,8 +17134,8 @@ XTICK.push(dt=>{if(!Z||!Z.enemies)return;for(const e of Z.enemies){if(!e.baff||e
 PERSIST.push('wq');
 const WQ=[{n:'Haydut Belası',d:'Haydut Kampı\'nı temizle',k:'bandit',r:'gold'},{n:'Sessiz Dua',d:'Harabe Şapel\'i temizle',k:'chapel',r:'leg'},{n:'Ulu Kurt',d:'Kurt İni\'ni temizle',k:'wolf',r:'leg'},{n:'Ölü Köyün Laneti',d:'Terk Edilmiş Köy\'ü temizle',k:'village',r:'leg2'},{n:'Kraterin Tiranı',d:'Kül Krateri\'ni temizle',k:'crater',r:'final'}];
 function wqStep(){return P.wq||0;}
-function wqGive(r){const il=Math.max(Z.alvl,P.lvl);if(r==='gold')dropGold(Math.round(300*(1+P.lvl*.8)),P.x,P.z+1);if(r==='leg'){dropItem(makeGear(il+1,4),P.x,P.z+1);}if(r==='leg2'){for(let i=0;i<2;i++)dropItem(makeGear(il+2,4),P.x+R(-1,1),P.z+1);}
- if(r==='final'){for(let i=0;i<3;i++)dropItem(makeGear(il+3,4),P.x+R(-1,1),P.z+1);if(chance(.25))dropItem(makeMythic(il),P.x,P.z+1.5);P.titles=P.titles||{};P.titles.bozkir=1;bigMsg('BOZKIR HÜKÜMDARI','#ffd060');}}
+function wqGive(r){const il=Math.max(Z.alvl,P.lvl);if(r==='gold')dropGold(Math.round(300*(1+P.lvl*.8)),P.x,P.z+1);if(r==='leg'){CAD418.fixed(makeGear(il+1,4),P.x,P.z+1);}if(r==='leg2'){for(let i=0;i<2;i++)CAD418.fixed(makeGear(il+2,4),P.x+R(-1,1),P.z+1);}
+ if(r==='final'){for(let i=0;i<3;i++)CAD418.fixed(makeGear(il+3,4),P.x+R(-1,1),P.z+1);if(chance(.25))dropItem(makeMythic(il),P.x,P.z+1.5);P.titles=P.titles||{};P.titles.bozkir=1;bigMsg('BOZKIR HÜKÜMDARI','#ffd060');}}
 {const _ew=enterWorld;enterWorld=function(){_ew();const z=Z;if(!z||!z.world)return;const g=WPOI[0];const rig=buildRig({hero:1,cls:'avci',rig:'hum',col:0x3a3424,skin:0xc89a78,eye:0x222222,hood:0x2e2a1e,cloak:0x26301e});const x=g.x+3.5,y=g.y-2.5;rig.root.position.set(x,0,y);rig.root.rotation.y=-1.2;z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
   z.inter.push({kind:'npc',x,z:y,r:2.2,label:'Gözcü Aldis',act:()=>{const s=wqStep();if(s>=WQ.length){say('Gözcü Aldis',['Bozkır artık senin, hükümdar. Yine de gözünü açık tut.'],'#9fe07a');return;}const q=WQ[s];
    if(P.wqDone===s){P.wq=s+1;P.wqDone=null;say('Gözcü Aldis',['İşte bu! Ödülünü al.'],'#9fe07a');wqGive(q.r);sfx('vo_win');save();return;}say('Gözcü Aldis',[s===0?'Bozkır kana bulandı. Yardım edersen hem altın hem şan var.':'Bir iş daha var.','Görev: '+q.n+' · '+q.d],'#9fe07a');}});
@@ -17312,7 +17312,7 @@ function w2Pillar(x,y,col,life){if(!Z)return;const z=Z;const m=new THREE.Mesh(ne
 const W2FX=[];
 {const _di=dropItem;dropItem=function(it,x,z){const r=_di.apply(this,arguments);try{if(it&&it.rar>=3&&Z){const col=(typeof RCOL!=='undefined'&&RCOL[it.rar])||0xffa030;w2Pillar(x,z,col,it.rar>=4?16:10);if(it.rar>=4||it.myth||it.divine){SLOW=Math.max(SLOW||0,.45);shake(.3);sfx('unique');ringFx(x,z,col,.3,3.5,.7);}else sfx('drop3');}}catch(e){}return r;};}
 let W2K=0;
-{const _kw=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kw(e,s,i);if(!e||w||e.summon||!inDungeon())return;W2K++;if(W2K%120===0){const x=e.x,y=e.z;after(.4,()=>{bigMsg('AV GANİMETİ · '+W2K,'#ffc050');banner('Av Ganimeti',W2K+' av — kutsal bir ödül düştü');dropItem(makeGear(Z.alvl+1,chance(.25)?4:3),x,y);dropGold(Math.round(R(40,90)*(1+Z.alvl*.4)),x+.8,y);});}};}
+{const _kw=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kw(e,s,i);if(!e||w||e.summon||!inDungeon())return;W2K++;if(W2K%120===0){const x=e.x,y=e.z;after(.4,()=>{bigMsg('AV GANİMETİ · '+W2K,'#ffc050');banner('Av Ganimeti',W2K+' av · altın ve ekipman şansı');dropItem(makeGear(Z.alvl+1,chance(.25)?4:3),x,y);dropGold(Math.round(R(40,90)*(1+Z.alvl*.4)),x+.8,y);});}};}
 /* --- 14) Sinematik atmosfer: bölge sisi, süzülen kül, bölgeye göre ton ve yankı --- */
 const W2TINT=[0x3a5a5a,0x5a3a2a,0x3a4a6a,0x5a2a3a,0x4a5a3a,0x3a3a5a];
 let W2F=null;
@@ -17794,7 +17794,7 @@ function K3qProg(q,c){const t=q.t,L=[];const fl=Z&&Z.kind==='dungeon'?Z.floor:0;
  for(const k of['cur','mid','boss','seal'])if(t[k])L.push([c[k]?1:0,1]);return L;}
 function K3qCheck(){const s=K3qS(),q=K3qCur();if(!q)return;const L=K3qProg(q,s.c);if(L.every(([a,b])=>a>=b)&&!s.ready){s.ready=1;bigMsg('GÖREV TAMAM · '+q.n,'#ffc050');banner(q.n,'Kâhin Sigrun\'a dön · ödülün seni bekliyor');sfx('vo_win');save();}}
 function K3qReward(q){const b=P.qb;b.my=+(b.my+1).toFixed(2);b.dv=+(b.dv+.1).toFixed(2);dropGold(Math.round(120*(1+P.lvl*.4)),P.x+1,P.z);
- const idx=K3QS.indexOf(q);if(idx>=5)dropItem(makeGear(Math.max(2,P.lvl+1),chance(.4)?4:3),P.x-1,P.z);if(idx===7&&chance(.5))dropItem(makeMythic(Math.max(3,P.lvl)),P.x,P.z+1);if(idx===9){dropItem(makeMythic(Math.max(3,P.lvl+2)),P.x,P.z+1);if(chance(.25))dropItem(makeDivine(Math.max(3,P.lvl+2)),P.x+1,P.z+1);}
+ const idx=K3QS.indexOf(q);if(idx>=5)CAD418.fixed(makeGear(Math.max(2,P.lvl+1),chance(.4)?4:3),P.x-1,P.z);if(idx===7&&chance(.5))CAD418.fixed(makeMythic(Math.max(3,P.lvl)),P.x,P.z+1);if(idx===9){CAD418.fixed(makeMythic(Math.max(3,P.lvl+2)),P.x,P.z+1);if(chance(.25))CAD418.fixed(makeDivine(Math.max(3,P.lvl+2)),P.x+1,P.z+1);}
  banner('Mühür kırıldı: '+q.n,`Kalıcı: Mitik şansı +%1 (toplam %${b.my}) · İlahi şansı +%0,1 (toplam %${b.dv.toFixed(1)})`);sfx('myth');ringFx(P.x,P.z,0xffc050,.3,5,.8);}
 function K3selviTalk(){const s=K3qS();const q=K3QS[s.i];if(!q){say('Kâhin Sigrun',['Bütün mühürleri kırdın. Artık ben senden öğreneceğim.'],'#d0a0ff');return;}
  if(!s.on){s.on=1;s.c={};s.ready=0;for(const l of q.giver)say('Kâhin Sigrun',[l],'#d0a0ff');if(q.gift)after(.5,()=>q.gift());msg('<b style="color:#ffc050">Yeni görev · '+q.n+'</b>: '+q.goal);save();return;}
@@ -18257,7 +18257,7 @@ try{if(TOWN)sfSpawn(TOWN);}catch(e){}
   else if(it.rar===1){if(chance(.5))return;if(chance(.22)){const n=makeGear(it.il,2,it.slot);n._k=1;it=n;}}
   const now=performance.now();if(now-bt<40){burst++;}else burst=0;bt=now;
   if(!lootKeep415(it))return; // terfi, bütçe ve sıra belli; gecikmeli saçılmadan önce.
-  if(burst>0){const k=burst,a=k*2.4,r=1+k*.18,ii=it;ii._k=1;after(k*.12,()=>_di(ii,x+Math.cos(a)*r,z+Math.sin(a)*r));return;}}}catch(e){}return _di.apply(this,[it,x,z]);};}
+  if(burst>0){const k=burst,a=k*2.4,r=1+k*.18,ii=it;ii._k=1;after(k*.12,CAD418.later(_di,ii,x+Math.cos(a)*r,z+Math.sin(a)*r));return;}}}catch(e){}return CAD418.emit(_di,it,x,z);};}
 /* 2) Akıllı zar: büyülü ve üstü eşyalarda her özellik iki kez atılır, iyisi kalır (çöp kademeler düşmez).
       Büyülü (mavi) eşyalar az özelliğine karşılık nadirde çıkmayan yüksek tavanlı değerler alır (×1,3) */
 {const _ar=addRandMod;addRandMod=function(it){if(!it||it.kind!=='gear'||!it.rar)return _ar.apply(this,arguments);const o=rollAff;
@@ -18366,7 +18366,7 @@ function chaseOn(k){for(const s of EQS){const it=P.eq[s];if(it&&it.chase===k)ret
  if(chaseOn('kadeh'))P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.025*dt);if(chaseOn('kulk')&&ST.regen)P.hp=Math.max(1,P.hp-0);
  SFXB.still=(Math.abs(INP.mv.x)+Math.abs(INP.mv.z)<.05)?SFXB.still+dt:0;if(ch)calcStats();});}
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&!e.summon){const A=setCounts();if(A.kor>=2){const f=SFXB.kill<=0;SFXB.kill=3;if(f&&A.kor>=3)calcStats();}if(chaseOn('kulk')){SFXB.kk=Math.min(5,SFXB.kk+1);SFXB.kkT=4;}
-  /* kovalamaca ve kehanet */if(Z&&Z.kind!=='town'){const big=e.boss||e.lord;const pc=big?.02:e.rar>=2?.0025:.00025;if(chance(pc)){const it=makeChase(pick(Object.keys(CHASE)),Math.max(5,(Z.alvl||P.lvl)+1));dropItem(it,e.x,e.z);chaseFx(e.x,e.z,it);}
+  /* kovalamaca ve kehanet */if(Z&&Z.kind!=='town'){const big=e.boss||e.lord;const pc=big?.02:e.rar>=2?.0025:.00025;if(chance(pc)){const it=makeChase(pick(Object.keys(CHASE)),Math.max(5,(Z.alvl||P.lvl)+1));CAD418.announce(it,e.x,e.z,()=>chaseFx(e.x,e.z,it));}
    const k=big?RI(4,6):(e.rar>=2&&chance(.06))?1:0;if(k){P.mats.keh=(P.mats.keh||0)+k;llPush(`<b style="color:#d0a0ff">+${k} Kehanet Parçası</b> (${P.mats.keh}/60)`);}}}}catch(x){}return r;};}
 {const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);try{if(r!==false&&i>0){const A=setCounts();if(A.sis>=3){const f=SFXB.cast<=0;SFXB.cast=2;if(f)calcStats();}}}catch(e){}return r;};}
 {const _dh=dealHit;dealHit=function(e,s,mult,o){try{let m=1;const A=setCounts();if(A.kor>=2&&SFXB.kill>0)m*=1.2;if(A.ruh>=3&&ST.maxEs>0&&P.es>=ST.maxEs-1)m*=1.15;if(SFXB.kk)m*=1+.08*SFXB.kk;if(m!==1)mult=(mult||1)*m;}catch(x){}return _dh.call(this,e,s,mult,o);};}
@@ -22824,7 +22824,7 @@ XTICK.push(dt=>{if(P&&P.cur12>0){P.cur12-=dt;if(P.cur12<=0){P.cur12=0;try{calcSt
 
 /* ================= Alfa 1.2 · Oyun sonu döngüsü
    • Uber kademe: 250. katı bir kez geçen, Kül Kalesi'ndeki Uber Sunağı'ndan son patronu ×3 can, ×1,6 hasar ile çağırır; garanti mitik + Uber Nişanı
-   • Haftalık rotasyon: her hafta bir bölge patronu "haftanın patronu"; o hafta ilk yenişte ek ödül (eşsiz + kor + altın)
+   • Haftalık rotasyon: her hafta bir bölge patronu "haftanın patronu"; o hafta ilk yenişte ek ödül (eşsiz şansı + kor + altın)
    • ★T1 yer etiketi 60_final.js'te zaten vardı (burada tekrar eklenmez)
    • Kademe kırpması: 20+ eşya seviyesinde, en yüksek kademenin 2 altındaki tabanlar artık düşmez
    • Üretim tezgâhında seçili etiketin isabet olasılığı tablosu (merhamet: 5 Parıltı → garanti, zaten vardı) ================= */
@@ -22839,12 +22839,12 @@ function enterUber12(){if(!uberOk12()){msg('Uber Sunağı 250. katı geçince a�
 {const _bd=bossDefeated;bossDefeated=function(e){const r=_bd.apply(this,arguments);try{
   if(e&&e.uber12){P.uber12=(P.uber12||0)+1;UB12.on=false;for(let i=0;i<2;i++)after(.8+i*.3,()=>{try{dropItem(makeMythic(Z.alvl+5,null,P.cls),e.x+R(-1,1),e.z+1.5);}catch(x){}});banner('UBER YENİLDİ','Uber Nişanı ×'+P.uber12);try{ntfCrit10('◆ UBER PATRON DÜŞTÜ','#3dffd0','uber');}catch(x){}}
   const wk='w'+weekNo();P.wk12=P.wk12||{};if(e&&!e.mapBoss&&Z&&Z.act===weekBoss12()&&!P.wk12[wk]&&!(typeof NET!=='undefined'&&NET.on&&!NET.host)){P.wk12={[wk]:1};
-   after(1.4,()=>{try{const u=makeUnique(Z.alvl+2);u.unid=false;dropItem(u,e.x+1,e.z+1);P.mats.kor=(P.mats.kor||0)+10;dropGold(Math.round(1200*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x+1,e.z-1);banner('HAFTANIN PATRONU','Haftalık ödül: eşsiz eşya · +10 Kor Özü · altın');}catch(x){}});}
+   after(1.4,()=>{try{const u=makeUnique(Z.alvl+2);u.unid=false;dropItem(u,e.x+1,e.z+1);P.mats.kor=(P.mats.kor||0)+10;dropGold(Math.round(1200*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x+1,e.z-1);banner('HAFTANIN PATRONU','Haftalık ödül: eşsiz şansı · +10 Kor Özü · altın');}catch(x){}});}
   save();}catch(x){console.warn('end12',x);}return r;};}
 try{townStation('uber12',15,27,0xff3a7a,'Uber Sunağı','oyun sonu · haftanın patronu',()=>openUber12());}catch(e){console.warn('uber12 st',e);}
 function openUber12(){const wb=weekBoss12(),done=P.wk12&&P.wk12['w'+weekNo()];const nx=7-((Date.now()/864e5+3)%7);
  modal(`<div class="rcw" style="border-color:#ff3a7a88;max-width:520px"><small>UBER SUNAĞI</small><h3>Oyun sonu</h3>
- <div style="text-align:left;line-height:1.6;font-size:13px"><b>Haftanın patronu:</b> ${esc(ACTS[wb].n)} bölge patronu (${(wb+1)*50}. kat) · ${done?'<span style="color:#7f7">bu hafta alındı</span>':'ilk yenişte eşsiz eşya + 10 Kor + altın'} · yenilenmeye ${Math.ceil(nx)} gün<br>
+ <div style="text-align:left;line-height:1.6;font-size:13px"><b>Haftanın patronu:</b> ${esc(ACTS[wb].n)} bölge patronu (${(wb+1)*50}. kat) · ${done?'<span style="color:#7f7">bu hafta alındı</span>':'ilk yenişte eşsiz şansı + 10 Kor + altın'} · yenilenmeye ${Math.ceil(nx)} gün<br>
  <b>Uber kademe:</b> son patron ×3 can, ×1,6 hasar · 2 garanti mitik · yenilen: ${P.uber12||0}<br>${uberOk12()?'':'<span style="color:#ffb060">Açılması için 250. katı geç.</span>'}</div>
  <div class="row" style="gap:8px;margin-top:12px;justify-content:center"><button class="btn pri" data-u12 ${uberOk12()?'':'disabled'}>Uber'e gir</button><button class="btn" data-u12x>Kapat</button></div></div>`,o=>{o.querySelector('[data-u12]').onclick=()=>{modalClose();enterUber12();};o.querySelector('[data-u12x]').onclick=modalClose;});}
 /* ---- ★T1 ---- */
@@ -24754,7 +24754,7 @@ function yolQ18(god){const Y=yolS18();return god?{L:YOL18.q100,i:Y.qg||0,c:Y.c.g
 function yolQTick18(god,kind){const Y=yolS18();const Q=yolQ18(god);if(Q.i>=Q.L.length)return;const st=Q.L[Q.i];if(st.k!==kind)return;
  const ck=god?'g':'a';Y.c[ck]=(Y.c[ck]||0)+1;if(Y.c[ck]<st.n)return;Y.c[ck]=0;const p=god?yolG18():yolA18();if(god)Y.qg=Q.i+1;else Y.q=Q.i+1;
  const done=(god?Y.qg:Y.q)>=Q.L.length;banner((god?t18('İlahi Görev','Divine Quest'):t18('Yol Görevi','Path Quest'))+t18(' tamam: ',' complete: ')+st.t,p.n+(done?t18(' · zincir tamamlandı!',' · chain complete!'):t18(' · sıradaki: ',' · next: ')+Q.L[Q.i+1].t));sfx('myth');
- if(Q.i===1||done){const it=makeUnique(Math.max(P.lvl,god?100:50),null,'y18_'+p.id);if(it){it.unid=false;dropItem(it,P.x+R(-1,1),P.z+R(-1,1));msg('<span style="color:'+hexC18(p.c)+'">'+t18('Yol eşyası düştü: ','Path item dropped: ')+esc(it.name)+'</span>');}}
+ if(Q.i===1||done){const it=makeUnique(Math.max(P.lvl,god?100:50),null,'y18_'+p.id);if(it){it.unid=false;CAD418.fixed(it,P.x+R(-1,1),P.z+R(-1,1));msg('<span style="color:'+hexC18(p.c)+'">'+t18('Yol eşyası düştü: ','Path item dropped: ')+esc(it.name)+'</span>');}}
  else{P.gold+=Math.round((god?4000:900)*(1+P.lvl/40));}
  if(done){calcStats();vRune(P.x,P.z,'magic_05',p.c,8,1.4,2);yolAura18(1);if(!god&&P.lvl>=100)after(2.5,()=>yolOpen18(1));}save();}
 ON.add('kill',e=>{try{if(P&&!e.summon&&!e.ally&&P.yol18){const Y=P.yol18;const kind=e.boss?'boss':e.rar>=2?'elite':'kill';
@@ -53611,6 +53611,64 @@ const TALIM416=(()=>{
  return out;
 };}
 XTICK.push(TALIM416.check);
+
+/* 418 · Karakter başına etkin oyun süresi. Birikmiş zar yok: süre dolunca
+   yalnız ilk doğal aday teslim edilebilir. İki renk birbirini sıfırlamaz. */
+PERSIST.push('tempo418');
+const CAD418=(()=>{
+ const limit={3:7200,4:36000}, notices=new WeakMap(),minted=new WeakSet();
+ // Yalnız yerel ekipman üreticilerinin verdiği yeni nesneler. Hediye,
+ // yüklenen kayıt veya önceden sahip olunan bir parçayı kimlikten tahmin etme.
+ function mark(it){if(it?.kind==='gear'&&(it.rar===3||it.rar===4))minted.add(it);return it;}
+ const gear=makeGear,unique=makeUnique;
+ makeGear=function(){return mark(gear.apply(this,arguments));};
+ makeUnique=function(){return mark(unique.apply(this,arguments));};
+ let player=null,lastAction=false,gap=0,held=false,contract=0;
+ function clock(){
+  let c=P.tempo418;
+  if(!c||typeof c!=='object'||Array.isArray(c))c=P.tempo418={3:0,4:0};
+  if(!Number.isFinite(c[3])||c[3]<0)c[3]=0;
+  if(!Number.isFinite(c[4])||c[4]<0)c[4]=0;
+  return c;
+ }
+ // Yükleme, doğuş, takvim ve pasif hasar hareket sayılmaz. Kısa aralar ancak
+ // ikinci hareket gerçekten gelirse yazılır; bekleyerek veya yeniden açarak dolmaz.
+ function engage(){if(P&&MODE==='play'&&!P.dead&&!document.hidden&&!PANEL&&!BOON_OPEN){if(player!==P){held=false;gap=0;player=P;}lastAction=true;}}
+ function tick(dt){
+  if(!P||P!==player||MODE!=='play'||document.hidden||P.dead||PANEL||BOON_OPEN||!(dt>0&&dt<=1)){
+   player=P;lastAction=false;held=false;gap=0;return;
+  }
+  if(!lastAction&&!(P.moving>.1)){
+   if(held&&(gap+=dt)>12){held=false;gap=0;}
+   return;
+  }
+  const c=clock(),inc=dt+gap;lastAction=false;held=true;gap=0;
+  c[3]=Math.min(limit[3],c[3]+inc);c[4]=Math.min(limit[4],c[4]+inc);
+ }
+ ON.add('skill',engage,0,'tempo418');ON.add('roll',engage,0,'tempo418');XTICK.push(tick);
+ function ready(r){return !!P&&clock()[r]>=limit[r]-1e-7&&!(r===3&&Z?.reward==='item');}
+ function spend(r){clock()[r]=0;save();}
+ function target(it){return it?.kind==='gear'&&(it.rar===3||it.rar===4)&&minted.has(it)&&!it.quest&&!it.lock&&!it.shop47;}
+ // Satın alma, oyuncu hediyesi ve açıkça belirtilen tek seferlik görev. 'bound'
+ // tek başına yeterli değil: Bekçi ve Mühürlü sandıkları da bu alanı kullanıyor.
+ function fixed(it,x,z){contract++;try{return dropItem(it,x,z);}finally{contract--;}}
+ function announce(it,x,z,fn){notices.set(it,fn);return dropItem(it,x,z);}
+ function emit(fn,it,x,z,paid=contract>0){
+  if(!target(it)||paid)return fn(it,x,z);
+  if(!Z||!ready(it.rar))return;
+  const ground=Z.ground,n=ground.length;
+  const out=fn(it,x,z);
+  if(ground.length>n&&ground[n]?.it===it){
+   spend(it.rar);const notify=notices.get(it);if(notify)notify();
+  }
+  return out;
+ }
+ function later(fn,it,x,z){
+  const paid=contract>0,owner=P,zone=Z;
+  return ()=>{if(!paid&&target(it)&&(P!==owner||Z!==zone))return;return emit(fn,it,x,z,paid);};
+ }
+ return {ready,emit,later,fixed,announce};
+})();
 
 /* 420 · Savaş Narası, Atölye 358 özgün duruş eğrisi.
    Yalnız gerçek beceri üst gövdesi; buff, sersemletme ve taban aynıdır. */

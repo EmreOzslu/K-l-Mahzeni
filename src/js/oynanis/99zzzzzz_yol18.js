@@ -138,7 +138,7 @@ function yolQ18(god){const Y=yolS18();return god?{L:YOL18.q100,i:Y.qg||0,c:Y.c.g
 function yolQTick18(god,kind){const Y=yolS18();const Q=yolQ18(god);if(Q.i>=Q.L.length)return;const st=Q.L[Q.i];if(st.k!==kind)return;
  const ck=god?'g':'a';Y.c[ck]=(Y.c[ck]||0)+1;if(Y.c[ck]<st.n)return;Y.c[ck]=0;const p=god?yolG18():yolA18();if(god)Y.qg=Q.i+1;else Y.q=Q.i+1;
  const done=(god?Y.qg:Y.q)>=Q.L.length;banner((god?t18('İlahi Görev','Divine Quest'):t18('Yol Görevi','Path Quest'))+t18(' tamam: ',' complete: ')+st.t,p.n+(done?t18(' · zincir tamamlandı!',' · chain complete!'):t18(' · sıradaki: ',' · next: ')+Q.L[Q.i+1].t));sfx('myth');
- if(Q.i===1||done){const it=makeUnique(Math.max(P.lvl,god?100:50),null,'y18_'+p.id);if(it){it.unid=false;dropItem(it,P.x+R(-1,1),P.z+R(-1,1));msg('<span style="color:'+hexC18(p.c)+'">'+t18('Yol eşyası düştü: ','Path item dropped: ')+esc(it.name)+'</span>');}}
+ if(Q.i===1||done){const it=makeUnique(Math.max(P.lvl,god?100:50),null,'y18_'+p.id);if(it){it.unid=false;CAD418.fixed(it,P.x+R(-1,1),P.z+R(-1,1));msg('<span style="color:'+hexC18(p.c)+'">'+t18('Yol eşyası düştü: ','Path item dropped: ')+esc(it.name)+'</span>');}}
  else{P.gold+=Math.round((god?4000:900)*(1+P.lvl/40));}
  if(done){calcStats();vRune(P.x,P.z,'magic_05',p.c,8,1.4,2);yolAura18(1);if(!god&&P.lvl>=100)after(2.5,()=>yolOpen18(1));}save();}
 ON.add('kill',e=>{try{if(P&&!e.summon&&!e.ally&&P.yol18){const Y=P.yol18;const kind=e.boss?'boss':e.rar>=2?'elite':'kill';

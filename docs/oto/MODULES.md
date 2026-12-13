@@ -68,7 +68,7 @@
 | `29_godhood.js` | TANRISALLIK: mitik = yarı tanrı, ilahi = tanrı | 7 |
 | `30_tex.js` | DOKU DETAY PAKETİ | 3 |
 | `31_padnav.js` | KOLLA HER ŞEY | 11 |
-| `32_more.js` | PAKET: kol odağı düzeltme · performans · patron huyları · bozkır görevleri · otomatik eritme | 6 |
+| `32_more.js` | PAKET: kol odağı düzeltme · performans · patron huyları · bozkır görevleri · otomatik eritme | 7 |
 | `33_android.js` | ANDROID KABUĞU KÖPRÜSÜ | 1 |
 | `34_mobclean.js` | TELEFON: SADE EKRAN | 3 |
 | `35_sfxhooks.js` | ElevenLabs: süper hareketlere ve olaylara özel tok sesler | 0 |
@@ -536,4 +536,5 @@
 | `x/414_kul_hamlesi_gard.js` | 414 · Kül Hamlesi normal bitişi. Son çizilen üst gövdeyi ve kılıç | 2 |
 | `x/415_ganimet_orani.js` | 415 · Standart patron/elit paketinde renk başına tek ortak karar. | 1 |
 | `x/416_sovalye_talim.js` | 416 · Kül Şövalyesi Varlık Atölyesi hareketleri, kasabada gerçek oyun | 7 |
+| `x/418_ganimet_temposu.js` | 418 · Karakter başına etkin oyun süresi. Birikmiş zar yok: süre dolunca | 2 |
 | `x/420_sovalye_nara.js` | 420 · Savaş Narası, Atölye 358 özgün duruş eğrisi. | 5 |

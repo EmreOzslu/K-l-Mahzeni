@@ -5,10 +5,21 @@ Build index.html first. KM_CHROMIUM can select an installed Chromium binary."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-import os,threading,json
+import os,threading,json,sys
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[2]
 page=(root/'index.html').read_text()
+cadence='--tempo' in sys.argv
+compare='--compare418' in sys.argv
+assert not(cadence and compare)
+# Measure 415 pre-cadence probabilities separately. No shipped switch.
+clock=(root/'src/js/x/418_ganimet_temposu.js').read_text().strip()
+assert page.count(clock)==1
+bypass='const CAD418={emit:(fn,...a)=>fn(...a),later:(fn,...a)=>()=>fn(...a)};'
+if not cadence and not compare:
+ page=page.replace(clock,bypass)
+elif cadence:
+ page=page.replace(clock,clock.replace('XTICK.push(tick);','XTICK.push(tick);window.tick418=tick;'))
 i=page.rfind('})();')
 source=(root/'src/js/x/415_ganimet_orani.js').read_text().strip()
 assert page.count(source)==1
@@ -32,7 +43,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
  if os.environ.get('KM_CHROMIUM'):opts['executable_path']=os.environ['KM_CHROMIUM']
 
  # Control is the exact same build without the per-color thinning module.
- for profile,patched in [('mid',False),('mid',True)]:
+ for profile,patched in ([('mid',True)] if cadence else [('mid',False),('mid',True)]):
   print(profile,'candidate' if patched else 'control',flush=True)
   b=w.chromium.launch(**opts)
   # Keep the actual 415 ownership wrapper; replace its captured death body
@@ -42,6 +53,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
   html=(page.replace('const kill=killEnemy;', 'const kill='+test_body+';',1)
         if patched else page.replace(source,'').replace('if(!lootKeep415(it))return;', ''))
   if not patched:html=html.replace('window.__trace415=s=>eval(s);','killEnemy='+test_body+';window.__trace415=s=>eval(s);')
+  if cadence:html=page
+  if compare:
+   html=page.replace('const kill=killEnemy;', 'const kill='+test_body+';',1)
+   if not patched:html=html.replace(clock,bypass)
   c=b.new_context(viewport={'width':851,'height':393},has_touch=True,is_mobile=True,reduced_motion='reduce' if profile=='reduce' else 'no-preference',service_workers='block')
   c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin) and ('/assets/' not in r.request.url or '/assets/hero/' in r.request.url and '.glb' in r.request.url or r.request.url.endswith(('kite_shield.glb','antique_katana_01.glb','wooden_handle_saber.glb','machete.glb')) or '/assets/hareket/' in r.request.url or '/assets/anim/q_' in r.request.url) else r.abort())
   # Never connect or forward WS. Synchronously calling socket.close() from
@@ -88,6 +103,11 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
   })()""")
   assert setup[0]=='dungeon' and setup[1][1]=='s_hamle' and setup[3]=='sword'
   ready('dungeon')
+  if cadence:
+   from game_ganimet418 import check
+   check(ev)
+   assert not errs,errs
+   b.close();continue
   if not patched:starter=ev('JSON.stringify(P.eq)')
   ev('P.eq='+starter+';calcStats();true')
 
@@ -112,6 +132,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
   })()''');print(json.dumps(result),flush=True)
   assert not errs,errs
   if not patched:baseline=result
+  elif compare:
+   for old,new in zip(baseline['rows'],result['rows']):
+    assert old['uid']==new['uid'] and old['seed']==new['seed']
+    for k in ('rar','rAt'):
+     for r in (0,1,2,5,6):assert old[k][r]==new[k][r]
+     for r in (3,4):assert new[k][r]==0
+   print("PASS 418: all four source rows, UID/random stream and rarities 0/1/2/5/6 identical; clock not earned",flush=True)
   else:
    assert baseline["rows"][:2]==result["rows"][:2]
    for k in (2,3):

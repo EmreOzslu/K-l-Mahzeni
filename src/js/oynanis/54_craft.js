@@ -83,7 +83,7 @@ function chaseOn(k){for(const s of EQS){const it=P.eq[s];if(it&&it.chase===k)ret
  if(chaseOn('kadeh'))P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.025*dt);if(chaseOn('kulk')&&ST.regen)P.hp=Math.max(1,P.hp-0);
  SFXB.still=(Math.abs(INP.mv.x)+Math.abs(INP.mv.z)<.05)?SFXB.still+dt:0;if(ch)calcStats();});}
 {const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was&&!e.summon){const A=setCounts();if(A.kor>=2){const f=SFXB.kill<=0;SFXB.kill=3;if(f&&A.kor>=3)calcStats();}if(chaseOn('kulk')){SFXB.kk=Math.min(5,SFXB.kk+1);SFXB.kkT=4;}
-  /* kovalamaca ve kehanet */if(Z&&Z.kind!=='town'){const big=e.boss||e.lord;const pc=big?.02:e.rar>=2?.0025:.00025;if(chance(pc)){const it=makeChase(pick(Object.keys(CHASE)),Math.max(5,(Z.alvl||P.lvl)+1));dropItem(it,e.x,e.z);chaseFx(e.x,e.z,it);}
+  /* kovalamaca ve kehanet */if(Z&&Z.kind!=='town'){const big=e.boss||e.lord;const pc=big?.02:e.rar>=2?.0025:.00025;if(chance(pc)){const it=makeChase(pick(Object.keys(CHASE)),Math.max(5,(Z.alvl||P.lvl)+1));CAD418.announce(it,e.x,e.z,()=>chaseFx(e.x,e.z,it));}
    const k=big?RI(4,6):(e.rar>=2&&chance(.06))?1:0;if(k){P.mats.keh=(P.mats.keh||0)+k;llPush(`<b style="color:#d0a0ff">+${k} Kehanet Parçası</b> (${P.mats.keh}/60)`);}}}}catch(x){}return r;};}
 {const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);try{if(r!==false&&i>0){const A=setCounts();if(A.sis>=3){const f=SFXB.cast<=0;SFXB.cast=2;if(f)calcStats();}}}catch(e){}return r;};}
 {const _dh=dealHit;dealHit=function(e,s,mult,o){try{let m=1;const A=setCounts();if(A.kor>=2&&SFXB.kill>0)m*=1.2;if(A.ruh>=3&&ST.maxEs>0&&P.es>=ST.maxEs-1)m*=1.15;if(SFXB.kk)m*=1+.08*SFXB.kk;if(m!==1)mult=(mult||1)*m;}catch(x){}return _dh.call(this,e,s,mult,o);};}
