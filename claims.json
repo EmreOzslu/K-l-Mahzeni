@@ -66,7 +66,13 @@
         "editor/README.md",
         "src/editor/template.html",
         "tools/editor_mocap347.py",
-        "tools/tests/editor_mocap347.py"
+        "tools/tests/editor_mocap347.py",
+        "editor/poz.js",
+        "editor/poz.html",
+        "editor/mocap-retarget347.js",
+        "tools/mocap_crouch347.py",
+        "tools/tests/editor_poz344.py",
+        "tools/tests/editor_hareket345.py"
       ]
     }
   }
