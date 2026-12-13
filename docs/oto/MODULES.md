@@ -489,3 +489,4 @@
 | `x/328_buz_taci.js` | 328 · Buz Halkası alçak ve hızlı; Mutlak Sıfır kırık kristal taç. | 3 |
 | `x/329_supurge_gardi.js` | 329 · Kül Süpürgesi: açık gardda vuruşu omuzlar karşılar, bakış | 1 |
 | `x/330_barut_yolu.js` | 330 · Barut Bombası: gerçek hedef göstergesinin saati ve merkezi takip edilir. | 1 |
+| `x/331_zincir_gardi.js` | 331 · Zincir Zırh: sol taraf önce kapanır, gövde ağırlığı alır, | 1 |
