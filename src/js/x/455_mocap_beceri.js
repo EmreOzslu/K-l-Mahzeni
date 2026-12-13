@@ -5,7 +5,7 @@
    yeniden hedefler; yalnız omurga, boyun, baş, köprücük, kol ve el anahtarları gömülü, ham kayıt depoda yok.
    Leğen, bacak, kök, hasar, yön ve hız oyunun kendi hareketinde kalır. Beceri anında 435'in gövde satırı (441'in
    elle yazılmış hareketi) yerine bu klip oynar; klibi olmayan beceri (hamle, kasırga, ışınlanma) 441'e düşer.
-   Giriş ve çıkış yumuşak harmanlanır, takla anında durur. Şövalye klibi gerçek becerinin zamanına ve kimliğine bağlıdır.
+   Giriş ve çıkış yumuşak harmanlanır, takla anında durur. Klip gerçek becerinin zamanına ve kimliğine bağlıdır.
    Yeni ışık yok, kare başına ayırma yok, LOW kalitede kapalı.
    Kapatma: SET.mocap455=false (441 ve 435 olduğu gibi çalışır). */
 // <455-veri> tools/mocap_beceri455.py --write ile üretildi; elle düzenleme
@@ -36,7 +36,7 @@ const MOCAP455_SKILL={"sovalye":{"s_kanli":"kanli","s_ezici":"ezici","s_alev":"a
 // kaynak sha256 (ilk 16): {"attack-ground-pound":"5f5aabf1db73902f","chest-open":"9114a135144c07b8","levitate-entrance":"8ec2c30422e5e672","one-hand-slash-combo":"7de1ffd1a6162b03","power-burst":"0c5d3af50a139d51","shield-dash-rm":"0a5561c3eafe5202","spear-throw":"8f652a5bc896bf9d","spell-simple-enter":"37c5e1d18198c148","spell-simple-shoot":"ec0c8133130d3048","staff-spin":"df4134c71fc488bd","sword-block":"e0509533376ca175","sword-regular-b":"04a0ffcd42f86a1f","sword-regular-c":"968bd1d41923d968","two-hand-blast":"2a6a46ce8580836d","two-handed-horizontal-swing":"72ed27363f552880","two-handed-overhead-slam":"28a3d385cb5f6eff"}
 // </455-veri>
 const MOCAP455={
- cur:null,t0:0,dur:.6,last:null,knight:null,
+ cur:null,last:null,cast:null,
  qa:new THREE.Quaternion(),qb:new THREE.Quaternion(),
  on(){return SET.mocap455!==false&&!LOW&&MODE==='play'&&!!P&&(P.cls==='sovalye'||P.cls==='cadi');},
  move(cls,id){
@@ -55,20 +55,23 @@ const MOCAP455={
  },
  start(cls,id,el){
   const d=this.move(cls,id);if(!d)return false;
-  const e=cls==='cadi'&&OZGUN441.el[el];
-  this.cur=d;this.t0=performance.now();this.dur=d.dur*(e?e[0]:1);this.last=d.k;
-  this.knight=cls==='sovalye'?{player:P,rig:P.rig,zone:Z,stamp:P.actStamp,skill:SKILLS[id]}:null;
+  const e=cls==='cadi'&&OZGUN441.el[el],skill=SKILLS[id];
+  if(!P.act||P.actSk!==skill||P.act==='rollstrike')return false;
+  this.cur=d;this.last=d.k;
+  this.cast={player:P,rig:P.rig,zone:Z,stamp:P.actStamp,skill,tempo:e?(1-e[0])*1.5:0};
   return true;
  },
  phase(){
-  const k=this.knight;
-  if(!k)return (performance.now()-this.t0)/1000/this.dur;
+  const k=this.cast;
+  if(!k)return 1;
   // Same timeline as the base skeleton: obey hit-stop and slow motion.
   if(k.player!==P||k.rig!==P.rig||k.zone!==Z||k.stamp!==P.actStamp||k.skill!==P.actSk||
      !P.act||P.dead||P.act==='rollstrike'||!(P.actDur>0))return 1;
-  return Math.max(0,Math.min(1,TEMAS272.phase(P)/P.actDur));
+  const u=Math.max(0,Math.min(1,TEMAS272.phase(P)/P.actDur));
+  // Lightning leads, ice gathers longer. Both keep the same visual start and end.
+  return u+k.tempo*u*(1-u);
  },
- clear(){this.cur=null;this.knight=null;},
+ clear(){this.cur=null;this.cast=null;},
  draw(K,u){
   const B=this.bones(K),d=this.cur,f=d.f,n=MOCAP455_DATA.keys,m=B.length;if(!m)return;
   const x=u*(n-1),i=Math.min(n-2,x|0),t=x-i,s=v=>v*v*(3-2*v);
