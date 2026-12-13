@@ -491,3 +491,4 @@
 | `x/330_barut_yolu.js` | 330 · Barut Bombası: gerçek hedef göstergesinin saati ve merkezi takip edilir. | 1 |
 | `x/331_zincir_gardi.js` | 331 · Zincir Zırh: sol taraf önce kapanır, gövde ağırlığı alır, | 1 |
 | `x/332_ayna_yansima.js` | 332 · Ayna Adımı: gidilen yeri değil iki gerçek ucu göster. | 1 |
+| `x/333_yorunge_kuresi.js` | 333 · Yörünge Küreleri: kapalı kristal çekirdek ve kısa elektrik damarları. | 2 |

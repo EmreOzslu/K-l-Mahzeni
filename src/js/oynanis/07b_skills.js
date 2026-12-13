@@ -137,9 +137,9 @@ function updateAllies(dt){for(let i=Z.allies.length-1;i>=0;i--){const a=Z.allies
 
 /* ---------- orbits ---------- */
 function updateOrbits(dt){for(let i=P.orbits.length-1;i>=0;i--){const o=P.orbits[i];o.t-=dt;
-  if(!o.meshes){o.meshes=[];for(let k=0;k<o.n;k++){const m=prjMesh(o.kind==='blade'?'blade':o.kind==='bone'?'bone':'bolt');scene.add(m);o.meshes.push(m);}}
+  if(!o.meshes){o.meshes=[];for(let k=0;k<o.n;k++){const m=ORBIT333.mesh(o)||prjMesh(o.kind==='blade'?'blade':o.kind==='bone'?'bone':'bolt');scene.add(m);o.meshes.push(m);}}
   if(o.t<=0){o.meshes.forEach(m=>{scene.remove(m);m.traverse(x=>x.material&&x.material.dispose());});P.orbits.splice(i,1);continue;}
-  o.ang+=dt*(o.kind==='bolt'?3.2:4.5);o.meshes.forEach((m,k)=>{const a=o.ang+k/o.n*6.283;const x=P.x+Math.sin(a)*o.r,z=P.z+Math.cos(a)*o.r;m.position.set(x,1,z);m.rotation.y=a+Math.PI/2;
+  o.ang+=dt*(o.kind==='bolt'?3.2:4.5);o.meshes.forEach((m,k)=>{const a=o.ang+k/o.n*6.283;const x=P.x+Math.sin(a)*o.r,z=P.z+Math.cos(a)*o.r;m.position.set(x,1,z);m.rotation.y=a+Math.PI/2;ORBIT333.tick(m,o,k);
    if(chance(.3*QF))PA.emit(x,1,z,0,0,0,.25,.12,hexArr(ELFX[o.s.sk.el]),0,0,0);
    for(const e of Z.enemies){if(e.dead)continue;if(dist(e.x,e.z,x,z)<e.r+.35){const c=o.cd.get(e)||0;if(T-c>.35){o.cd.set(e,T);dealHit(e,o.s,1,{fx:P.x,fz:P.z,kb:1.5,noLuck:chance(.7)});}}}});}}
 
