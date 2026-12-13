@@ -41,19 +41,6 @@
         "tools/README.md",
         "tools/tests/release_mobile.py"
       ]
-    },
-    "DOT-334": {
-      "agent": "codex",
-      "base": "5fd46fc77078af2500cb942df4ffa64895a8d99e",
-      "branch": "dot/zemin334",
-      "id": "dot-zemin334",
-      "paths": [
-        "src/js/cekirdek/03_engine.js",
-        "src/js/dunya/75_biomes.js",
-        "src/js/gorsel/99zzz_fx13.js",
-        "tools/tests/zemin_yansima334.cjs",
-        "src/js/gorsel/99_vfx10.js"
-      ]
     }
   }
 }
