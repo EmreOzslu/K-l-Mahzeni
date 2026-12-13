@@ -485,3 +485,4 @@
 | `x/324_sovalye_iska.js` | 324 · Orijinal boş hamle dönüşü: Yarma'nın üçüncü hareketi gerçek bir | 2 |
 | `x/325_ayna_yay.js` | 325 · Duran Ayna Dansçısı'nın Ay Yayı dönüşü: önce gövde ve | 2 |
 | `x/326_avci_inis.js` | 326 · Geri Takla Atışı tamamlanınca omurga sırayla yük alır ve | 1 |
+| `x/327_kan_dalgasi.js` | 327 · Kan Dalgası: çabuk yayılan, alçak ve içi açık bir sırt. | 3 |

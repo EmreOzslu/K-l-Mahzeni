@@ -84,8 +84,11 @@ function circleAt(x,z,s,r,mult,voiced){const el=s.sk.el,col=ELFX[el];if(!voiced|
    boltFx([[x,.89,z],[x+Math.sin(b)*sr*.50,.38,z+Math.cos(b)*sr*.50],[x+Math.sin(a)*sr,.1,z+Math.cos(a)*sr]],0xc0b0ff);}
   addLight(x,1.3,z,0xa090ff,1.8,.13);
  }else{
-  ringFx(x,z,col,.4,r,.35);sparks(x,.27,z,[[.64,.49,.36]],20,r*2.2,.32,.10,6);
-  decal(TEX.rune,x,z,r*2,col,.24,1.5,true);
+  const blood=WAVE327.matches(s);
+  if(blood)WAVE327.draw(x,z,r);else ringFx(x,z,col,.4,r,.35);
+  // Keep the native random draws and timing; change only the visible layer.
+  sparks(x,.27,z,blood?[[.67,.18,.32]]:[[.64,.49,.36]],20,r*2.2,.32,.10,6);
+  decal(TEX.rune,x,z,r*2,blood?0x9c264b:col,blood?.055:.24,blood?.34:1.5,true);
  }
  hitArea(x,z,r,s,mult,{kb:2,cue262:voiced});}
 function novaAt(x,z,s,mult){circleAt(x,z,s,3.4*Math.sqrt(s.area),mult);}
