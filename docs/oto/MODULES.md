@@ -534,3 +534,4 @@
 | `x/410_sovalye_ezici.js` | 410 · Kül Şövalyesi, yalnız başlangıç Kül Kılıcı + 353 Ezici Darbe. | 10 |
 | `x/413_kul_hamlesi_inis.js` | 413 · Kül Hamlesi. Başlangıç Kül Kılıcı: prova 355 / 371'in iniş yayı. | 2 |
 | `x/414_kul_hamlesi_gard.js` | 414 · Kül Hamlesi normal bitişi. Son çizilen üst gövdeyi ve kılıç | 2 |
+| `x/415_ganimet_orani.js` | 415 · Standart patron/elit paketinde renk başına tek ortak karar. | 1 |
