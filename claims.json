@@ -42,17 +42,6 @@
         "tools/tests/release_mobile.py"
       ]
     },
-    "DOT-315": {
-      "agent": "codex",
-      "base": "a49bb4af33fe841a761339ae228eaba9b1ae1ae1",
-      "branch": "dot-315-asymmetric-blades",
-      "id": "dot-315-asymmetric-blades",
-      "paths": [
-        "src/js/x/306_ref_dansci.js",
-        "tools/tests/ref800.cjs",
-        "docs/plan/not/REF800.md"
-      ]
-    },
     "DOT-316": {
       "agent": "codex",
       "base": "f74ed27a566ccfaeb1a8b4b4c8c1f883140f4d22",
@@ -62,6 +51,17 @@
         "src/js/x/258_silah_izi.js",
         "src/js/x/314_bekci_zincir_hatti.js",
         "tools/tests/bekci_izi316.cjs"
+      ]
+    },
+    "DOT-317": {
+      "agent": "codex",
+      "base": "f74ed27a566ccfaeb1a8b4b4c8c1f883140f4d22",
+      "branch": "dot-317-dancer-low",
+      "id": "dot-317-dancer-low",
+      "paths": [
+        "src/js/x/306_ref_dansci.js",
+        "tools/tests/ref800.cjs",
+        "docs/plan/not/REF800.md"
       ]
     }
   }
