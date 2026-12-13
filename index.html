@@ -2951,6 +2951,50 @@ body.pnlo10 #skillstick312,body.tv10 #skillstick312{display:none!important}
 #talimDock416{position:fixed;z-index:2500;top:calc(46px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:min(84vw,560px);display:flex;align-items:center;gap:8px;padding:4px 10px;color:#f4e5c2;background:#181513e8;border:1px solid #b49767;border-radius:8px;box-shadow:0 3px 15px #0007}
 #talimDock416 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* 429 · Emre 2026-12-13: mobil (yatay) can/öfke çubukları dikeyde %60 ince; online parti paneli %70, diğer oyuncunun isim kartı %60 küçük.
+   Tuş yerleşimi bilerek değişmez: Emre'nin ekran görüntüsündeki düzen (V7-35f) varsayılan kalır.
+   km218 katmanında !important: önceki katmanlı ve katmansız !important kuralları (395, 218, yazı ölçeği) aşılır, başka dosya düzenlenmez. */
+@layer km218{
+ /* --- Can ve öfke: satır yüksekliği eskinin %40'ı; ortası eski yerinde kalır, iksirler hizalı; XP hemen altında --- */
+ @media (orientation:landscape){
+  html body.hud-mob #hud #hgm.hg-mbar{
+   --row429:calc((var(--cup) - 3px) * .2);
+   --h429:calc(var(--row429) * 2 + 2px);
+   height:auto!important;gap:2px!important;justify-content:flex-start!important;
+   bottom:calc(var(--t-sb) + 11px + (var(--cup) - var(--h429)) / 2)!important;
+  }
+  html body.hud-mob #hud #hgm .hg-row{
+   height:var(--row429)!important;min-height:0!important;padding:0 7px!important;border-radius:3px!important;gap:4px!important;
+   line-height:1!important;align-items:center!important;
+  }
+  html body.hud-mob #hud #hgm .hg-row>span{font-size:9px!important;line-height:1!important;letter-spacing:.02em!important}
+  html body.hud-mob #hud #hgm .hg-row>em{font-size:8px!important;line-height:1!important;letter-spacing:.05em!important}
+  html body.hud-mob #hud #hgm .hg-row::after{inset:auto 0 1px!important;height:2px!important}
+  html body.hud-mob #hud #xpb{
+   --row429:calc((var(--cup) - 3px) * .2);--h429:calc(var(--row429) * 2 + 2px);
+   bottom:calc(var(--t-sb) + 11px + (var(--cup) - var(--h429)) / 2 - 7px)!important;height:3px!important;
+  }
+ }
+
+ /* --- Online parti paneli (sol): her iki boyutta %30–33'e iner (≈218×100 → ≈72×28 px).
+        Okunur kalsın diye amblem küçük, alt satır tek satır ve kısaltılır; DP unvanı ve "En derin" satırı mobilde gizli. --- */
+ html body.hud-mob #pfrm{gap:3px!important}
+ html body.hud-mob #pfrm .pf{width:72px!important;box-sizing:border-box!important;gap:3px!important;padding:2px 4px!important;border-radius:3px!important}
+ html body.hud-mob #pfrm .pf svg{flex:0 0 11px!important;width:11px!important;height:11px!important;filter:none!important}
+ html body.hud-mob #pfrm .pfi b{font-size:8px!important;line-height:1.15!important;opacity:1!important;font-weight:700!important}
+ html body.hud-mob #pfrm .pfh{height:3px!important;margin:1px 0!important;border-radius:1px!important}
+ html body.hud-mob #pfrm .pfi small{display:block!important;font-size:6.5px!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ html body.hud-mob #pfrm .pfi .d18{display:none!important}
+
+ /* --- Diğer oyuncunun isim kartı: her iki boyutta %40'a iner (≈145×47 → ≈58×18 px).
+        Tek satır ad + ince can çizgisi + bağlantı noktası; seviye ve DP unvanı satırı mobilde gizli. --- */
+ html body.hud-mob #labels .lbl.pl{font-size:8px!important;line-height:1.2!important;padding:1px 4px 2px!important;border-radius:2px!important;max-width:72px!important}
+ html body.hud-mob #labels .lbl.pl :is(small,.rt18){display:none!important}
+ html body.hud-mob #labels .lbl.pl .rb18{margin-right:2px!important;font-size:7px!important}
+ html body.hud-mob #labels .lbl.pl i{bottom:0!important;height:1.5px!important}
+ html body.hud-mob #labels .lbl.pl[data-pq]::after{width:4px!important;height:4px!important;margin-left:3px!important}
+}
+
 /* YUKS42 · Yükseliş şeridi ve özet */
 #pTabs .tab.yk42{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 #pTabs .tab.yk42 i{font-style:normal;opacity:.85}
@@ -15063,8 +15107,8 @@ function netOnSpawn(z,e){if(z.nidC==null)z.nidC=0;if(!z.netReady){e.nid=z.nidC++
 function netFX(m){const o=m.o;o.own='e';o.src=null;o.net=1;if(m.t==='tele')tele(o);else if(m.t==='proj')spawnProj(o);}
 function netEmitFX(t,o){if(!NET.on||!NET.host||o.net||o.own!=='e'||NET.cosm)return;const c={};for(const k in o){const v=o[k];if(v==null||typeof v==='function'||typeof v==='object'&&!Array.isArray(v))continue;c[k]=v;}bcast({k:'fx',z:zoneKey(),t,o:c});}
 /* ---- remote skills: cosmetic replay ---- */
-function netSkill(m){if(m.i===NET.pid)return;const r=NET.remote[m.i];if(!r||r.zk!==zoneKey()||!SKILLS[m.key])return;const sk=SKILLS[m.key];if(['dash','leap','whirl','buff'].includes(sk.a)){if(r.rig)ringFx(r.x,r.z,0x7fe0ff,.3,1.6,.35);return;}
- if(!r.v2){r.la=sk.anim||'cast';r.lt=0;r.ld=.45;}if(r.rig)flashFx(r.x,1,r.z,0x7fe0ff,.8,.12);const sv={x:P.x,z:P.z,f:P.face};P.x=r.x;P.z=r.z;P.face=m.f;NET.cosm=true;try{const s=skillInst(m.key);s.cosm=1;ARCH[sk.a](s,{x:m.tx,z:m.tz});}catch(e){}finally{NET.cosm=false;P.x=sv.x;P.z=sv.z;P.face=sv.f;}}
+function netSkill(m){if(m.i===NET.pid)return;const r=NET.remote[m.i];if(!r||r.zk!==zoneKey()||!SKILLS[m.key])return;const sk=SKILLS[m.key];if(['dash','leap','whirl','buff'].includes(sk.a)){if(r.rig)ringFx(r.x,r.z,remCol429(r),.3,1.6,.35);return;}
+ if(!r.v2){r.la=sk.anim||'cast';r.lt=0;r.ld=.45;}if(r.rig)flashFx(r.x,1,r.z,remCol429(r),.8,.12);const sv={x:P.x,z:P.z,f:P.face};P.x=r.x;P.z=r.z;P.face=m.f;NET.cosm=true;try{const s=skillInst(m.key);s.cosm=1;ARCH[sk.a](s,{x:m.tx,z:m.tz});}catch(e){}finally{NET.cosm=false;P.x=sv.x;P.z=sv.z;P.face=sv.f;}}
 function netUseSkill(key,t){if(!NET.on)return;bcast({k:'sk',i:NET.pid,key,f:P.face,tx:t?t.x:P.x+Math.sin(P.face)*4,tz:t?t.z:P.z+Math.cos(P.face)*4});}
 /* ---- per-frame ---- */
 function netTick(dt){partyFrames(dt);if(!NET.on)return;updateRemotes(dt);rcTick(dt);pingTick();const now=performance.now();
@@ -54267,7 +54311,7 @@ const HUCUM422=(()=>{
 })();
 {const prev422=u170;u170=function(r){
  const result=prev422.apply(this,arguments);
- if(r?.kg170?.bones&&P?.dashS&&P.actSk===SKILLS.s_kalkan)HUCUM422.draw(r,r.kg170,P);
+ if(r?.kg170?.bones&&r===P?.rig&&P.dashS&&P.actSk===SKILLS.s_kalkan)HUCUM422.draw(r,r.kg170,P);
  return result;
 };}
 
@@ -54732,6 +54776,47 @@ const WALK429={
  return out;
 };}
 
+/* 429 · Online: diğer oyuncu yerel oyuncuyla aynı güncel kahraman modelini kullanır (Emre, 2026-12-13: "karşı karakter eski tasarımla duruyor").
+   Eskiden uzak oyuncu yalnız prosedürel gövdeyle (12_net netBuildRemote) çiziliyordu; GLB kahraman (170), okunur boy (172) ve
+   ekipmana göre zırh parçaları yalnız yerel oyuncuya bağlıydı. Burada uzak iskelete aynı GLB takılır, aynı boy ölçeği verilir,
+   GLB her çizimde prosedürel pozu izler (u170). Yerel oyuncuya özel hareket katmanları (180 gövde/duruş zinciri) uzak iskelette
+   çalışmaz: onlar yerel oyuncunun durumunu (P) okur, uzakta yanlış poz üretirdi. Zırh görünürlüğü gönderenin kendi ekipmanından
+   (e429 bit maskesi, netLook ile gider); eski istemciden gelmezse başlangıç kıyafeti ve silah görünür. Kare başına yeni nesne yok. */
+const NETRIG429={t:0,list:[]};
+/* gönderen: hangi yuvalar dolu (kask 1, zırh 2, sıradan olmayan zırh 4, eldiven 8, çizme 16, kemer 32, silah 64) */
+function eqBits429(){if(!P||!P.eq)return 0;const E=P.eq,a=E.armor;
+ return (E.helm?1:0)|(a?2:0)|(a&&!(a.il===1&&a.rar===0)?4:0)|(E.gloves?8:0)|(E.boots?16:0)|(E.belt?32:0)|(E.weapon?64:0);}
+{const _nl=netLook;netLook=function(){const o=_nl.apply(this,arguments);try{if(o)o.e429=eqBits429();}catch(e){}return o;};}
+/* alıcı: look170'in beklediği biçimde sahte ekipman (yalnız varlık ve sıradan zırh ayrımı) */
+function eqOf429(rm){const b=rm&&rm.lk&&rm.lk.e429;if(b==null)return{weapon:1};
+ return{helm:b&1?1:0,armor:b&2?(b&4?{il:2,rar:1}:{il:1,rar:0}):null,gloves:b&8?1:0,boots:b&16?1:0,belt:b&32?1:0,weapon:b&64?1:0};}
+function remOf429(rig){for(const k in NET.remote){const r=NET.remote[k];if(r.rig===rig)return r;}return null;}
+{const _nb=netBuildRemote;netBuildRemote=function(r,m){const out=_nb.apply(this,arguments);try{
+ const rig=r&&r.rig,c=m&&m.c;if(!rig||!c)return out;rig.net429=1;
+ if(on172()&&rig.yaw)rig.yaw.scale.setScalar(BOY172.P);
+ if(KG170.URL[c]&&on170()){rig.kgc=c;const E=KG170.C[c];
+  if(!(E&&E.g)&&!(E&&E.st===3)){rig.kgw=[];rig.kgt=performance.now();wait170(rig);}
+  load170(c,()=>{unwait170(rig);if(r.rig===rig&&!rig.kg170)att170(rig,c);});}
+ }catch(e){console.warn('net429',e);}return out;};}
+/* uzak iskelette ekipman görünürlüğü gönderenden; yerel oyuncunun P.eq'ye bakan zincir (223, 213, 183, 424) atlanır */
+{const _eq=eq170;eq170=function(r,K){if(!r||!r.net429)return _eq.apply(this,arguments);
+ const E=eqOf429(remOf429(r));look170(K.parts,K.kafes,E,false);
+ const w=!!E.weapon;for(const[k,f]of[['weapon',1],['shield',2],['weaponL10',4]]){const g=r[k];if(!g)continue;
+  if(!w&&g.visible){g.visible=false;K.wh|=f;}else if(w&&K.wh&f){g.visible=true;K.wh&=~f;}}};}
+{const _b=applyBody180;applyBody180=function(r){if(r&&r.net429)return false;return _b.apply(this,arguments);};}
+{const _s=applyStance180;applyStance180=function(r){if(r&&r.net429)return;return _s.apply(this,arguments);};}
+/* çizimden hemen önce uzak GLB'leri prosedürel poza oturt; tutuş konumları çizimden sonra eski yerine (170 ile aynı) */
+{const _r=renderer.render;renderer.render=function(sc){
+ const L=NETRIG429.list;L.length=0;
+ if(sc===scene&&typeof NET!=='undefined'&&NET.on)try{const now=performance.now();
+  for(const k in NET.remote){const rig=NET.remote[k].rig;if(!rig||!rig.net429)continue;
+   if(rig.kgw){const E=KG170.C[rig.kgc];if(now-rig.kgt>14000||!E||E.st===3)unwait170(rig);else wait170(rig);}
+   if(rig.kg170&&rig.root.visible){u170(rig);L.push(rig.kg170);}}
+ }catch(e){if(!NETRIG429.t++)console.warn('net429',e);}
+ try{return _r.apply(this,arguments);}finally{for(let i=0;i<L.length;i++){const K=L[i];if(K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}L.length=0;}};}
+/* uzak beceri parlaması: eski sabit turkuaz yerine sınıfın kendi kahraman rengi (yerel oyuncunun GLB kenar ışığıyla aynı) */
+function remCol429(r){return (r&&typeof RIM170!=='undefined'&&RIM170[r.cls])||0x7fe0ff;}
+
 /* 430 · Fare boştayken en yakın düşmana kilitlenme.
    Emre: "üç saniyedir mouse etkinliği yoksa karakter combatı en yakındaki düşmana kitleyerek yapsın".
    Fare 3 sn kıpırdamaz ve tuşu basılı değilse nişan imleçten çıkar: saldırı ve beceriler en yakın görünür düşmana
@@ -54760,6 +54845,32 @@ const FARE430={
   if(e){TG15.e=e;TG15.t=performance.now();return{x:e.x,z:e.z,e};}
  }catch(_){}
  return r;};}
+
+/* 430 · Emre 2026-12-13: masaüstü/iPad HUD'u eğri büğrü.
+   Neden: "Tuşları düzenle" (77) ile sürüklenen konumlar tek SET.btn77'de tutuluyordu; ayarlar hesapla eşitlendiği için
+   telefonda mobil halkaya göre kaydırılan tuşlar iPad/masaüstü çubuğuna da aynı kaymayla uygulanıyordu.
+   Şimdi kaymalar HUD moduna göre ayrı: mobil → SET.btn77m, masaüstü → SET.btn77p. Eski SET.btn77 telefonda yapıldığı için mobile taşınır.
+   77'nin kodu değişmez: SET.btn77 artık o anki modun kaydına bakan, JSON'a yazılmayan bir erişimci. */
+const BTN430={m:'btn77m',p:'btn77p',mode:''};
+function mode430(){
+ try{const b=document.body;if(b.classList.contains('hud-mob'))return 'm';if(b.classList.contains('hud-pc'))return 'p';
+  if(typeof hudMode==='function')return hudMode()==='mob'?'m':'p';}catch(e){}
+ return 'p';
+}
+{
+ const own=Object.getOwnPropertyDescriptor(SET,'btn77');
+ if(own&&'value' in own){
+  if(own.value&&typeof own.value==='object'&&Object.keys(own.value).length&&!SET.btn77m)SET.btn77m=own.value;
+  delete SET.btn77;
+ }
+ Object.defineProperty(SET,'btn77',{configurable:true,enumerable:false,
+  get(){return SET[BTN430[mode430()]];},
+  set(v){SET[BTN430[mode430()]]=v&&typeof v==='object'?v:{};}});
+ try{saveSet();}catch(e){}
+}
+/* mod değişince (döndürme, kumanda, pencere boyu) doğru kaymaları yeniden uygula */
+{const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);try{const m=mode430();if(m!==BTN430.mode){BTN430.mode=m;btApply77();}}catch(e){}return r;};}
+setTimeout(()=>{try{BTN430.mode=mode430();btApply77();}catch(e){}},1600);
 
 })();
 </script>

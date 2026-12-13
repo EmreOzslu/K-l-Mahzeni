@@ -1,3 +1,3 @@
-dal: claude/gorsel-yarim
+dal: claude/mobil-hud-online
 tarih: 2026-12-13
-modül: src/js/x/429_ad.js
+modül: src/js/x/429_mobil_online.js

@@ -7,7 +7,7 @@
 
 <p align="center"><a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
 
-<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a></p>
+<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/">World wiki</a></p>
 
 <p align="center"><img src="docs/readme/ozet-en.png" width="100%" alt="250 floors across 50 realms · 8 classes and 48 ascension paths · parties of four and the Ash Arena · browser and Android, with touch, keyboard and gamepad."></p>
 
@@ -66,6 +66,10 @@ Equipment grows in **craftsmanship** as its item level rises, and the rarest col
 | **Performance** | Phones start on the Ultra clarity preset. On 90 Hz and faster screens, Auto frame rate tries the screen’s own rate and returns to 60 before it lowers image quality. |
 
 Many of these changes are new and still being tuned. The [patch notes](docs/oto/CHANGELOG.md) list each released build.
+
+## The world of Ostrel
+
+The **[Kül Mahzeni wiki](https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/)** is a player's guide to the story and the world, written in Turkish. It has a clickable map of the West Coast and Ash Keep, a cross-section of the well with all 50 realms, the five chapter bosses, the eight classes, the factions and the main characters. Story secrets stay hidden until you choose to reveal them, so you can read it before you play.
 
 ## Start playing
 
