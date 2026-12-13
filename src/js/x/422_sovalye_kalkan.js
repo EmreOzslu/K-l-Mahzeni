@@ -64,6 +64,6 @@ const HUCUM422=(()=>{
 })();
 {const prev422=u170;u170=function(r){
  const result=prev422.apply(this,arguments);
- if(r?.kg170?.bones&&P?.dashS&&P.actSk===SKILLS.s_kalkan)HUCUM422.draw(r,r.kg170,P);
+ if(r?.kg170?.bones&&r===P?.rig&&P.dashS&&P.actSk===SKILLS.s_kalkan)HUCUM422.draw(r,r.kg170,P);
  return result;
 };}
