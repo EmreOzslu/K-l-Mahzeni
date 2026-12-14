@@ -24,7 +24,12 @@ addEventListener('orientationchange',()=>resetTransient9('rot'));
 /* düğmelerde pointer capture: parmak kaysa da bırakma olayı aynı düğmeye gelir */
 for(const id of['s0','s1','s2','s3','s4','sR','sT','oH','oM','f0','f1','ctx']){const b=document.getElementById(id);if(!b)continue;b.style.touchAction='none';
  b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;try{b.setPointerCapture(e.pointerId);}catch(x){}},{capture:true});}
-{const t=$('#touch');if(t){t.style.touchAction='none';t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')try{t.setPointerCapture(e.pointerId);}catch(x){}});}}
+{const t=$('#touch');if(t){t.style.touchAction='none';t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&INP.joy?.id===e.pointerId)try{t.setPointerCapture(e.pointerId);}catch(x){}});
+ // Losing the movement finger's capture can precede or replace pointerup/cancel.
+ // Do not release a second finger's skill/interact button, or a newer joystick.
+ t.addEventListener('lostpointercapture',e=>{if(e.target!==t||e.pointerType==='mouse'||INP.joy?.id!==e.pointerId||t.hasPointerCapture(e.pointerId))return;
+  IN9.ptr.delete(e.pointerId);INP.joy=null;joyEl.style.display='none';
+ });}}
 /* bekçi: parmak yokken basılı kalan beceri/joystick bırakılır (klavye ve kumanda hariç) */
 setInterval(()=>{try{if(IN9.ptr.size)return;const kb=Object.values(INP.keys||{}).some(Boolean);if(kb||INP.pad||(typeof padGet==='function'&&padGet())||INP.mouse&&INP.mDown)return;
  const stuck=INP.joy||INP.hold.some(Boolean)||(typeof AIMO!=='undefined'&&AIMO.i>=0);if(stuck&&performance.now()-IN9.last>400)relAll9('watchdog');}catch(e){}},300);

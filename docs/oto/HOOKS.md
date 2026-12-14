@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-415 fonksiyon sarılıyor, toplam 1582 sarmalayıcı.
+416 fonksiyon sarılıyor, toplam 1582 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -116,7 +116,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `updatePlayerVisual` | 10_main.js | 7 | 238_ilah_kusagi → 251_kumas_esneme → 264_donus → 301_ref_sovalye → 306_ref_dansci → 310_savas_yon_gecisi → 417_sovalye_kosu_donus |
 | `updateEnemies` | 07_combat.js | 6 | 13_content → 34_mobclean → 76_r1 → 99zzzzzz_on → 35_anim → 95_studyo |
 | `tipFull` | 09_ui.js | 6 | 13_content → 14_more → 15_big → 54_craft → 497_isci_rotasi → 520_bes_emanet |
-| `renderCreate` | 10_main.js | 6 | 18_km2 → 73_front → 28_kayd → 173_hareket → 178_yolcu_kaydi → 489_slop2 |
 | `shake` | 03_engine.js | 6 | 18_km2 → 56_flow → 99zzz_v12 → 99zzzzzz_yol18 → 39_arena → 67_okunur |
 | `bossDefeated` | 07_combat.js | 6 | 21_fun2 → 99zzz_di15d → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 → 43_bolum |
 | `genDungeon` | 06_world.js | 6 | 24_layouts → 24b_regions → 67_balance → 75_biomes → 46_genis → 499_kat_tasarimi |
@@ -134,6 +133,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `cellHTML` | 09_ui.js | 5 | 14_more → 15_big → 99zzzzzz_r3 → 120_arama → 160_guclendir |
 | `rollRarity` | 05_items.js | 5 | 15_big → 17_gfx → 28_balance → 99zzzzzz_dov16 → 522_slop_gelistirme |
 | `zoneMul` | 07_combat.js | 5 | 15_big → 20_mid → 28_balance → 99x_bal11 → 99zzz_bal12 |
+| `renderCreate` | 10_main.js | 5 | 18_km2 → 73_front → 28_kayd → 173_hareket → 178_yolcu_kaydi |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
 | `pickup` | 08_events.js | 5 | 47_fix → 63_inis → 121_ozet → 349_avci_mocap_pickup → 380_sovalye_elden_alma |
 | `spawnZone` | 07_combat.js | 5 | 67_balance → 84_regions2 → 89_perf10 → 99x_bal11 → 499_kat_tasarimi |
@@ -484,3 +484,4 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `nameItem` | 05_items.js | 1 | 522_slop_gelistirme |
 | `stGam116` | 116_istasyon.js | 1 | 522_slop_gelistirme |
 | `salvageItem` | ? | 1 | 523_item_uretim |
+| `gao13` | 99zzz_tex12.js | 1 | 524_ocak_isigi |

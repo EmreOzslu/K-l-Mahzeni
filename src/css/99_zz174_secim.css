@@ -186,3 +186,25 @@ html body #createO.cr5.folio178 .cgo #cGo:hover{filter:brightness(1.1)}
  .folioPlate178{bottom:calc(var(--rail178) + 10px)}.folioPlate178 div{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){html body #createO.cr5.folio178 #clsCards .clsc::before{transition:none}}
+
+/* 523 · Inspect locked classes in the same folio; keep details reachable at short landscape heights. */
+html body #createO.cr5.folio178 .cr{box-sizing:border-box;min-width:0;overflow-x:hidden!important;overscroll-behavior-y:contain;touch-action:pan-y}
+html body #createO.cr5.folio178 .cr>*{flex-shrink:0}
+html body #createO.cr5.folio178 #clsInfo{min-width:0;overflow-wrap:anywhere}
+html body #createO.cr5.folio178 #clsCards{min-width:0;touch-action:pan-x}
+html body #createO.cr5.folio178 #clsCards .clsc .classSoon406{
+ position:absolute;top:3px;right:3px;left:auto;max-width:calc(100% - 23px);font-size:8px;letter-spacing:.025em;
+}
+html body #createO.cr5.folio178 .classStatus523{margin-bottom:6px;color:#dbc69e;font:600 11px/1.35 system-ui,sans-serif}
+html body #createO.cr5.folio178.lockedCreator523 .cr>:is(.step,#cName,#cErr,#cCloak,#cHCw){display:none!important}
+html body #createO.cr5.folio178 .cgo #cGo:disabled{background:#39362e!important;color:#d8c5a2!important;opacity:1;cursor:default}
+html body #createO.cr5.folio178 .folioDetail178[open] .skillPreview523{display:grid!important;grid-template-columns:minmax(0,1fr);gap:4px}
+html body #createO.cr5.folio178 .skill523{display:grid;grid-template-columns:19px minmax(0,1fr);gap:6px;padding:4px 0;border-bottom:1px solid var(--rule178)}
+html body #createO.cr5.folio178 .skill523 svg{width:17px;height:17px}
+html body #createO.cr5.folio178 .skill523 b,.skill523 small{display:block;white-space:normal;font:600 12px/1.3 system-ui,sans-serif}
+html body #createO.cr5.folio178 .skill523 small{color:#b8bead;font-weight:400}
+@media (orientation:landscape) and (max-height:520px){
+ html body #createO.cr5.folio178 .cr{right:max(6px,env(safe-area-inset-right))!important;top:max(6px,env(safe-area-inset-top))!important;bottom:max(6px,env(safe-area-inset-bottom))!important;height:auto!important;width:min(365px,49vw)!important}
+ html body #createO.cr5.folio178 .cgo{position:static!important;min-width:0;flex-wrap:wrap}
+ html body #createO.cr5.folio178 .cgo .btn{min-height:42px!important;min-width:0;white-space:normal}
+}

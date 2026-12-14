@@ -21,16 +21,3 @@ if(S489.on){
   document.head.appendChild(st);
  }catch(e){console.warn('489 font',e);}
 }
-/* #15 · Gelecek sınıflar çekmecesi */
-function soonDrawer489(){
- const cards=document.getElementById('clsCards');if(!cards)return;
- const soon=[...cards.querySelectorAll('.clsc.soon406')];
- let d=document.getElementById('soon489');
- if(!soon.length){if(d)d.remove();return;}
- if(!d){d=document.createElement('details');d.id='soon489';cards.insertAdjacentElement('afterend',d);}
- const names=soon.map(b=>{const n=b.querySelector('b');return n?n.textContent:'';}).filter(Boolean);
- const open=d.open;
- d.innerHTML=`<summary>${T16('Gelecek sınıflar','Upcoming classes')} · ${names.length}</summary><p>${names.map(n=>`<span>${n}</span>`).join('')}</p>`;
- d.open=open;
-}
-{const _rc489=renderCreate;renderCreate=function(){const r=_rc489.apply(this,arguments);try{if(S489.on)soonDrawer489();}catch(e){console.warn('489',e);}return r;};}
