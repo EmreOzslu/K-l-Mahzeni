@@ -1,10 +1,10 @@
 /* 493 · Yeminli eşsizler · birinci bölüm (ilk 50 mahzen)
  24 eşya bir becerinin nasıl oynandığını değiştirir. Her birinin bedeli var; aynı yeminin iki parçası takılınca Bağ açılır.
- Kapatmak: Ayarlar · Yeminli eşsizler (SET.yemin493=false). Kapalıyken düşmez, dönüşüm olmaz, defter sekmesi gizlenir; eşyalar çantada kalır, düz stat eşsizi gibi çalışır.
+ Varsayılan kapalı; açmak: Ayarlar · Yeminli eşsizler (SET.yemin493=true). Kapalıyken düşmez, dönüşüm olmaz, defter sekmesi gizlenir; eşyalar çantada kalır, düz stat eşsizi gibi çalışır.
  Tasarım: "Kül Mahzeni · Yeminli Eşsizler" belgesi. Kancalar: ARCH sarmalama, ON olayları, killProj/explode/bounceProj/updateOrbits, skillInst, makeUnique, tipHTML, setHTML, DIN457.
  Kural: türetilen vuruşlar s.y493 taşır ve hiçbir yemini yeniden tetiklemez. Kalıcı nesneler tavanlı dizilerde, tek XTICK'te; yeni dinamik ışık yok. Yemin giyili değilse dinleyiciler sökülür. */
 const Y493={
- on(){return SET.yemin493!==false;},
+ on(){return SET.yemin493===true;},
  H:new Set(),B:new Set(),pb:[],any:false,bound:false,sig:'',rt:0,st0:0,sn:0,bm:{},zz:null,err:0,
  cr:[],wh:[],sw:[],bn:null,debt:0,dem:0,df:[],byp:0,dashT:0,inv:0,lb:null,storm:null,sh:0,tr:null,
  n4:0,lastK:null,stk:0,pend:null,flip:false,yarma2:0,lastSk:null,tht:0,kiy:0,rope:null,
@@ -96,9 +96,9 @@ Y493.note=function(it){if(!it||!this.def[it.uid])return it;it.yem493=1;const S=t
 
 /* ---------- ayar ---------- */
 {const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);
- return h+`<div class="li"><span>${T16('Yeminli eşsizler','Oath uniques')}</span><button class="btn sm" data-yem493="1">${SET.yemin493===false?T16('Kapalı','Off'):T16('Açık','On')}</button></div>`;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-yem493]');if(!b)return;SET.yemin493=SET.yemin493===false;try{saveSet();}catch(_){}
- b.textContent=SET.yemin493===false?T16('Kapalı','Off'):T16('Açık','On');Y493.sig='-';try{Y493.refresh();if(!Y493.on())Y493.clear();}catch(_){}});
+ return h+`<div class="li"><span>${T16('Yeminli eşsizler','Oath uniques')}</span><button class="btn sm" data-yem493="1">${SET.yemin493===true?T16('Açık','On'):T16('Kapalı','Off')}</button></div>`;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-yem493]');if(!b)return;SET.yemin493=SET.yemin493!==true;try{saveSet();}catch(_){}
+ b.textContent=SET.yemin493===true?T16('Açık','On'):T16('Kapalı','Off');Y493.sig='-';try{Y493.refresh();if(!Y493.on())Y493.clear();}catch(_){}});
 
 /* ---------- ARCH dönüşümleri ---------- */
 Y493.wrapA=function(k,f){const o=ARCH[k];if(!o)return;const call=(s,t)=>o.call(ARCH,s,t);
