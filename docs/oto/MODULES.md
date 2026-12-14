@@ -627,3 +627,4 @@
 | `x/576_cadi_gecis.js` | 576 · Fırtına Cadısı, harekette yük değişimi. Üç omur, boyun ve baş. | 6 |
 | `x/577_sovalye_gecit.js` | 577 · Kül Şövalyesi: açık sandığa eğil, kutsamayı karşıla, iki portalın | 12 |
 | `x/578_kasaba_kayitlari.js` | 578 · Six independent town motion sources, additive only. | 6 |
+| `x/579_kor_ofkesi.js` | 579 · Köz Öfkesi ve iki sınıfın beceri oyunculuğu. Zaman kaynağı oyun saati. | 16 |
