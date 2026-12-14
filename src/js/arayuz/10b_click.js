@@ -35,18 +35,20 @@ function clickSteer(dt){INP.auto0=false;INP.lockE=null;if(!CLK.kind)return null;
  else if(CLK.goal&&CLK.kind!=='enemy'){tx=CLK.goal.x;tz=CLK.goal.z;if(dist(tx,tz,P.x,P.z)<.3){if(!INP.mDown)CLK.kind=null;return null;}}
  else if(CLK.kind==='enemy'){tx=CLK.tgt.x;tz=CLK.tgt.z;}else return null;
  const dx=tx-P.x,dz=tz-P.z,l=Math.hypot(dx,dz)||1;return[dx/l,dz/l];}
-/* hover pick in screen space */
+/* hover pick in screen space; numeric coordinates are copied before any second projection. */
+const hoverProjection10b=[0,0,false];
 function clearHoverClick(){HOV=null;HOVI=null;if(HOVRING)HOVRING.visible=false;setCur('');}
 function hoverUpdate(){HOV=null;HOVI=null;if(!INP.mouse||INP.cx<0||PANEL||MODE!=='play'||!Z||!P||P.dead){clearHoverClick();return;}
- let bd=1e9;for(const e of Z.enemies){if(e.dead||e.gone||e.ally)continue;if(dist(e.x,e.z,P.x,P.z)>22)continue;const h=(e.d&&e.d.sc||1)*(e.boss?1.4:.9);const[sx,sy,v]=toScreen(e.x,h,e.z);if(!v)continue;
+ let bd=1e9;for(const e of Z.enemies){if(e.dead||e.gone||e.ally)continue;if(dist(e.x,e.z,P.x,P.z)>22)continue;const h=(e.d&&e.d.sc||1)*(e.boss?1.4:.9);toScreen(e.x,h,e.z,hoverProjection10b);const sx=hoverProjection10b[0],sy=hoverProjection10b[1];if(!hoverProjection10b[2])continue;
   const rad=Math.max(26,46*(e.d&&e.d.sc||1)*(e.boss?1.6:1));const d=Math.hypot(sx-INP.cx,(sy-INP.cy)*.8);if(d<rad&&d<bd){bd=d;HOV=e;}}
- if(!HOV){for(const it of Z.inter){if(it.used||it.hidden)continue;if(dist(it.x,it.z,P.x,P.z)>20)continue;const[sx,sy,v]=toScreen(it.well21?K21.cx:it.x,it.well21?.98:.8,it.well21?K21.cz:it.z);if(!v)continue;
+ if(!HOV){for(const it of Z.inter){if(it.used||it.hidden)continue;if(dist(it.x,it.z,P.x,P.z)>20)continue;toScreen(it.well21?K21.cx:it.x,it.well21?.98:.8,it.well21?K21.cz:it.z,hoverProjection10b);const sx=hoverProjection10b[0],sy=hoverProjection10b[1];if(!hoverProjection10b[2])continue;
   const dx=sx-INP.cx,dy=sy-INP.cy;
   if(it.well21){
-   const [ex]=toScreen(K21.cx+3.6,.98,K21.cz),rx=clamp(Math.abs(ex-sx),33,92),d=Math.hypot(dx,dy*1.6);
+   toScreen(K21.cx+3.6,.98,K21.cz,hoverProjection10b);const rx=clamp(Math.abs(hoverProjection10b[0]-sx),33,92),d=Math.hypot(dx,dy*1.6);
    if(d<rx&&d<bd){bd=d;HOVI=it;}
   }else{const d=Math.hypot(dx,dy);if(d<44&&d<bd){bd=d;HOVI=it;}}}}
  setCur(HOV?'atk':HOVI?'use':'');
+ const t=HOV||(CLK.kind==='enemy'&&CLK.tgt&&!CLK.tgt.dead&&!CLK.tgt.gone?CLK.tgt:null);if(!t&&!HOVRING)return;
  if(!HOVRING){HOVRING=new THREE.Mesh(new THREE.RingGeometry(.78,1,40),new THREE.MeshBasicMaterial({color:0xff3a20,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));HOVRING.rotation.x=-Math.PI/2;HOVRING.renderOrder=5;scene.add(HOVRING);}
- const t=HOV||(CLK.kind==='enemy'&&CLK.tgt&&!CLK.tgt.dead&&!CLK.tgt.gone?CLK.tgt:null);HOVRING.visible=!!t;if(t){HOVRING.position.set(t.x,.05,t.z);const r=(t.r||.45)*1.5+.15+Math.sin(T*8)*.04;HOVRING.scale.setScalar(r);HOVRING.material.color.setHex(t.rar===3?0xff7a20:t.rar===2?0xffd040:0xff3a20);}}
+ HOVRING.visible=!!t;if(t){HOVRING.position.set(t.x,.05,t.z);const r=(t.r||.45)*1.5+.15+Math.sin(T*8)*.04;HOVRING.scale.setScalar(r);HOVRING.material.color.setHex(t.rar===3?0xff7a20:t.rar===2?0xffd040:0xff3a20);}}
 let CURK=null;function setCur(k){if(CURK===k)return;CURK=k;document.body.classList.toggle('cur-atk',k==='atk');document.body.classList.toggle('cur-use',k==='use');}
