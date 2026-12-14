@@ -55440,15 +55440,16 @@ const ZINCIR436=(()=>{
  const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),rr=(a,b)=>a+(b-a)*rnd();
  const S={n:0,last:0,pend:0,lastHit:0,prev:-1,fin:2,z:null,el:null,shown:-1,own:0,ownT:0,
   fx:{t:0,x:0,z:0,r:0},ks:0,ksT:0,adr:0,adrMsg:0,lp:null,lpCtx:null,crT:0,mhT:0,lhT:0,brT:0,auraT:0};
+ /* 490 (slop #27): n490 = sınıfa özgü, tekrarsız bitiriş adı; SET.slop490=false eski adları geri getirir. */
  const CL={
-  sovalye:{n:['KÜL YARMASI','ASH CLEAVE'],c:0xff6a2a,css:'#ff9a5a',r:4.4,m:3.6,fw:1.2,kind:'slam',fire:1},
-  cadi:{n:['FIRTINA HÜKMÜ','STORM VERDICT'],c:0xa8c0ff,css:'#c8d6ff',r:5.2,m:3.2,fw:0,kind:'storm'},
+  sovalye:{n:['KÜL YARMASI','ASH CLEAVE'],n490:['YANIK YARMA','SEARING CLEAVE'],c:0xff6a2a,css:'#ff9a5a',r:4.4,m:3.6,fw:1.2,kind:'slam',fire:1},
+  cadi:{n:['FIRTINA HÜKMÜ','STORM VERDICT'],n490:['ŞİMŞEK ÇİVİSİ','THUNDER NAIL'],c:0xa8c0ff,css:'#c8d6ff',r:5.2,m:3.2,fw:0,kind:'storm'},
   avci:{n:['KUZGUN SAĞANAĞI','RAVEN DOWNPOUR'],c:0x9fe07a,css:'#bdf0a0',r:4.4,m:3.0,fw:2.6,kind:'rain'},
-  rahip:{n:['KAN DALGASI','BLOOD TIDE'],c:0xd04a7a,css:'#e888aa',r:4.8,m:3.0,fw:0,kind:'nova'},
-  arbalet:{n:['BARUT KIYAMETİ','POWDER RUIN'],c:0xe0b050,css:'#f2cc78',r:4.0,m:3.6,fw:3,kind:'blast',fire:1},
-  dansci:{n:['AY KASIRGASI','MOON GALE'],c:0xbfe8ff,css:'#dcf4ff',r:4.6,m:3.0,fw:0,kind:'whirl'},
-  rahibe:{n:['RUH FIRTINASI','SOUL STORM'],c:0xc8a0ff,css:'#dcc4ff',r:4.8,m:3.0,fw:0,kind:'nova'},
-  bekci:{n:['ZİNCİR KIYAMETİ','CHAIN RUIN'],c:0xb0bccc,css:'#d0d8e4',r:4.6,m:3.4,fw:.8,kind:'slam'}
+  rahip:{n:['KAN DALGASI','BLOOD TIDE'],n490:['SON AYİN','LAST RITE'],c:0xd04a7a,css:'#e888aa',r:4.8,m:3.0,fw:0,kind:'nova'},
+  arbalet:{n:['BARUT KIYAMETİ','POWDER RUIN'],n490:['BARUT FIÇISI','POWDER KEG'],c:0xe0b050,css:'#f2cc78',r:4.0,m:3.6,fw:3,kind:'blast',fire:1},
+  dansci:{n:['AY KASIRGASI','MOON GALE'],n490:['HİLAL DÖNÜŞÜ','CRESCENT TURN'],c:0xbfe8ff,css:'#dcf4ff',r:4.6,m:3.0,fw:0,kind:'whirl'},
+  rahibe:{n:['RUH FIRTINASI','SOUL STORM'],n490:['SESSİZ İLAHİ','SILENT HYMN'],c:0xc8a0ff,css:'#dcc4ff',r:4.8,m:3.0,fw:0,kind:'nova'},
+  bekci:{n:['ZİNCİR KIYAMETİ','CHAIN RUIN'],n490:['PRANGA DARBESİ','SHACKLE BLOW'],c:0xb0bccc,css:'#d0d8e4',r:4.6,m:3.4,fw:.8,kind:'slam'}
  };
  const on=()=>SET.zincir436!==false&&MODE==='play'&&!!P&&!P.dead;
  const lv=()=>{const v=SET.impact==null?1:+SET.impact;return v<=0?0:v<1?.6:1;};
@@ -55538,7 +55539,7 @@ const ZINCIR436=(()=>{
   if(P.rig&&!P.rig.gm)try{vPlay(P.rig,c.kind==='storm'||c.kind==='nova'?'v_nara':'v_balyoz',.5,true);}catch(_){}
   gather(P.x,P.z,c);
   if(!calm())camPunch(-Math.sin(f),-Math.cos(f),.18*lv());
-  bigMsg(tr(c.n),c.css);
+  bigMsg(tr(SET.slop490!==false&&c.n490||c.n),c.css);
   if(NET?.on)try{bcast({k:'oz436',i:NET.pid,zk:zoneKey(),x:+x.toFixed(2),z:+z.toFixed(2),c:P.cls});}catch(_){}
   after(.2,()=>{if(!P||P.dead)return;impact(c,x,z,false);});
  }
@@ -56913,6 +56914,7 @@ const CADI452=(()=>{
  return Object.freeze({registry,read});
 })();
 
+/* 490 (slop #26): v490 = aynı bilgiler, rıhtımdan birinin yeni gelene anlatışı gibi; SET.slop490=false eski metni gösterir. */
 /* 453 — Ostrel wiki canon. No hidden truths or story spoilers in the opening chapter. */
 const OSTREL453=(()=>{
  const releaseWiki='https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/';
@@ -56920,22 +56922,22 @@ const OSTREL453=(()=>{
  const places=[
   {id:'kale',slot:'g-01',art:'assets/artbook/g-01.webp',
    label:['Kül Kalesi','Ashen Keep'],time:['Kara Yağış’ın üçüncü günü','Day three of the Blackfall'],
-   lore:['Kül Kalesi, Ostrel’in Batı Kıyısı’nda. Eski haritalarda adı hâlâ Brorest.','Ashen Keep stands on Ostrel’s West Coast. Old maps still call it Brorest.']},
+   v490:['Kül Kalesi, Ostrel’in Batı Kıyısı’nda. Rıhtımdaki yaşlılar hâlâ Brorest der, eski haritalar da onlardan yana.','Ashen Keep sits on Ostrel’s West Coast. The old-timers at the harbor still say Brorest, and the old maps side with them.'],lore:['Kül Kalesi, Ostrel’in Batı Kıyısı’nda. Eski haritalarda adı hâlâ Brorest.','Ashen Keep stands on Ostrel’s West Coast. Old maps still call it Brorest.']},
   {id:'meydan-ve-kuyu',slot:'g-02',art:'assets/artbook/g-02.webp',
    label:['Meydan ve Kül Kuyusu','The Square and the Ash Well'],time:['Meydan halkası','The Square Ring'],
-   lore:['Meydanın taşları kışın bile ılıktır. Büyük Kapak’tan geriye, kafesin dibinde çatlak parçalar kaldı.','The square’s stones stay warm even in winter. Cracked fragments of the Great Lid remain below the cage.']},
+   v490:['Meydanın taşları kışın bile ılıktır, gece orada uyuyan çok olur. Büyük Kapak’tan kalan çatlak parçalar hâlâ kafesin dibinde duruyor.','The square’s stones stay warm even in winter, and plenty of people sleep there at night. The cracked pieces of the Great Lid still lie at the bottom of the cage.'],lore:['Meydanın taşları kışın bile ılıktır. Büyük Kapak’tan geriye, kafesin dibinde çatlak parçalar kaldı.','The square’s stones stay warm even in winter. Cracked fragments of the Great Lid remain below the cage.']},
   {id:'kul-mahzeni-katlar-1-50-kulun-on-muhru',slot:'g-05',art:'assets/artbook/g-05.webp',
    label:['Kül Mahzeni','Ash Crypt'],time:['İlk iniş','The first descent'],
-   lore:['İlk elli kat, Külün On Mührü diye anılır. Derine inenler duvarlara iz bırakır.','The first fifty floors are known as the Ten Seals of Ash. Those who descend leave marks on the walls.']}
+   v490:['İlk elli kata Külün On Mührü derler. İnen herkes duvara bir iz kazır; dönerken kendi izini görmek iyiye yorulur.','They call the first fifty floors the Ten Seals of Ash. Everyone who goes down scratches a mark on the wall, and seeing your own mark on the way back is taken as a good sign.'],lore:['İlk elli kat, Külün On Mührü diye anılır. Derine inenler duvarlara iz bırakır.','The first fifty floors are known as the Ten Seals of Ash. Those who descend leave marks on the walls.']}
  ];
  const entries=[
-  {title:['Dört halka','Four rings'],text:['Merkezde Meydan, ardından Konsey, Kazanç ve Rıhtım. Kafes, kale halkını birbirine bağlayan inişin kapısı.','The Square lies at the center, surrounded by the Council, Fortune, and Harbor rings. The cage is the town’s gateway below.'],id:'dort-halka'},
-  {title:['İki kül','Two kinds of ash'],text:['Kuyudan sıcak kül yükselir; dağlardan yayılan soğuk kül gökten iner. Şimdi ikisi birlikte yağıyor.','Warm ash rises from the well; cold ash from the mountains falls from above. Now both fall together.'],id:'iki-kul'},
-  {title:['Rıhtımdaki ilk adım','First steps at the harbor'],text:['Rehber Thyra gelenleri karşılar. Kaleye çıktığında ilk uğrağın demirci Aldrek olsun.','Thyra greets those who arrive. At the keep, make the smith Aldrek your first stop.'],id:'rehber-thyra'}
+  {title:['Dört halka','Four rings'],text:['Merkezde Meydan, ardından Konsey, Kazanç ve Rıhtım. Kafes, kale halkını birbirine bağlayan inişin kapısı.','The Square lies at the center, surrounded by the Council, Fortune, and Harbor rings. The cage is the town’s gateway below.'],v490:['Kaleyi soğan gibi düşün: ortada Meydan, sonra Konsey, Kazanç ve Rıhtım halkaları. Aşağı inen kafes de Meydan’da.','Think of the keep as an onion: the Square at its heart, then the Council, Fortune and Harbor rings. The cage that goes down is in the Square too.'],id:'dort-halka'},
+  {title:['İki kül','Two kinds of ash'],text:['Kuyudan sıcak kül yükselir; dağlardan yayılan soğuk kül gökten iner. Şimdi ikisi birlikte yağıyor.','Warm ash rises from the well; cold ash from the mountains falls from above. Now both fall together.'],v490:['Burada iki türlü kül var. Kuyudan çıkan sıcaktır, dağlardan gelen soğuk. Bu aralar ikisi birden yağıyor; çamaşırı içeride kurut.','There are two kinds of ash here. What rises from the well is warm; what comes from the mountains is cold. Lately both fall at once, so dry your laundry indoors.'],id:'iki-kul'},
+  {title:['Rıhtımdaki ilk adım','First steps at the harbor'],text:['Rehber Thyra gelenleri karşılar. Kaleye çıktığında ilk uğrağın demirci Aldrek olsun.','Thyra greets those who arrive. At the keep, make the smith Aldrek your first stop.'],v490:['Rıhtımda seni Thyra karşılar, ne sorarsan ona sor. Kaleye çıkınca ilk iş demirci Aldrek’e uğra; kılıcının ne durumda olduğunu o söyler.','Thyra meets you at the harbor; ask her anything. Once you are up at the keep, see the smith Aldrek first, who will tell you what shape your blade is in.'],id:'rehber-thyra'}
  ];
  const lang=a=>T16(a[0],a[1]);
  const link=id=>releaseWiki+'#'+id;
- const version=()=>'<section class="ostrel453"><h3>'+esc(T16('Batı Kıyı Kroniği','Chronicle of the West Coast'))+'</h3><p class="xnote">'+esc(T16('Kül Kalesi’ne yeni gelenler için. Derin mahzenlerin sırlarını açmaz.','For newcomers to Ashen Keep. No revelations about the deeper floors.'))+'</p>'+[...places.map(x=>({title:x.label,text:x.lore,id:x.id})),...entries].map(x=>'<details><summary>'+esc(lang(x.title))+'</summary><p>'+esc(lang(x.text))+'</p><a href="'+link(x.id)+'" target="_blank" rel="noopener">'+esc(T16('Dünya vikisinde oku','Read in the world wiki'))+'</a></details>').join('')+'</section>';
+ const version=()=>'<section class="ostrel453"><h3>'+esc(T16('Batı Kıyı Kroniği','Chronicle of the West Coast'))+'</h3><p class="xnote">'+esc(T16('Kül Kalesi’ne yeni gelenler için. Derin mahzenlerin sırlarını açmaz.','For newcomers to Ashen Keep. No revelations about the deeper floors.'))+'</p>'+[...places.map(x=>({title:x.label,text:x.lore,v490:x.v490,id:x.id})),...entries].map(x=>SET.slop490!==false&&x.v490?{...x,text:x.v490}:x).map(x=>'<details><summary>'+esc(lang(x.title))+'</summary><p>'+esc(lang(x.text))+'</p><a href="'+link(x.id)+'" target="_blank" rel="noopener">'+esc(T16('Dünya vikisinde oku','Read in the world wiki'))+'</a></details>').join('')+'</section>';
  function install(loader){
   if(!loader?.register)return false;
   const [town,square,crypt]=places;

@@ -17,15 +17,16 @@ const ZINCIR436=(()=>{
  const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296),rr=(a,b)=>a+(b-a)*rnd();
  const S={n:0,last:0,pend:0,lastHit:0,prev:-1,fin:2,z:null,el:null,shown:-1,own:0,ownT:0,
   fx:{t:0,x:0,z:0,r:0},ks:0,ksT:0,adr:0,adrMsg:0,lp:null,lpCtx:null,crT:0,mhT:0,lhT:0,brT:0,auraT:0};
+ /* 490 (slop #27): n490 = sınıfa özgü, tekrarsız bitiriş adı; SET.slop490=false eski adları geri getirir. */
  const CL={
-  sovalye:{n:['KÜL YARMASI','ASH CLEAVE'],c:0xff6a2a,css:'#ff9a5a',r:4.4,m:3.6,fw:1.2,kind:'slam',fire:1},
-  cadi:{n:['FIRTINA HÜKMÜ','STORM VERDICT'],c:0xa8c0ff,css:'#c8d6ff',r:5.2,m:3.2,fw:0,kind:'storm'},
+  sovalye:{n:['KÜL YARMASI','ASH CLEAVE'],n490:['YANIK YARMA','SEARING CLEAVE'],c:0xff6a2a,css:'#ff9a5a',r:4.4,m:3.6,fw:1.2,kind:'slam',fire:1},
+  cadi:{n:['FIRTINA HÜKMÜ','STORM VERDICT'],n490:['ŞİMŞEK ÇİVİSİ','THUNDER NAIL'],c:0xa8c0ff,css:'#c8d6ff',r:5.2,m:3.2,fw:0,kind:'storm'},
   avci:{n:['KUZGUN SAĞANAĞI','RAVEN DOWNPOUR'],c:0x9fe07a,css:'#bdf0a0',r:4.4,m:3.0,fw:2.6,kind:'rain'},
-  rahip:{n:['KAN DALGASI','BLOOD TIDE'],c:0xd04a7a,css:'#e888aa',r:4.8,m:3.0,fw:0,kind:'nova'},
-  arbalet:{n:['BARUT KIYAMETİ','POWDER RUIN'],c:0xe0b050,css:'#f2cc78',r:4.0,m:3.6,fw:3,kind:'blast',fire:1},
-  dansci:{n:['AY KASIRGASI','MOON GALE'],c:0xbfe8ff,css:'#dcf4ff',r:4.6,m:3.0,fw:0,kind:'whirl'},
-  rahibe:{n:['RUH FIRTINASI','SOUL STORM'],c:0xc8a0ff,css:'#dcc4ff',r:4.8,m:3.0,fw:0,kind:'nova'},
-  bekci:{n:['ZİNCİR KIYAMETİ','CHAIN RUIN'],c:0xb0bccc,css:'#d0d8e4',r:4.6,m:3.4,fw:.8,kind:'slam'}
+  rahip:{n:['KAN DALGASI','BLOOD TIDE'],n490:['SON AYİN','LAST RITE'],c:0xd04a7a,css:'#e888aa',r:4.8,m:3.0,fw:0,kind:'nova'},
+  arbalet:{n:['BARUT KIYAMETİ','POWDER RUIN'],n490:['BARUT FIÇISI','POWDER KEG'],c:0xe0b050,css:'#f2cc78',r:4.0,m:3.6,fw:3,kind:'blast',fire:1},
+  dansci:{n:['AY KASIRGASI','MOON GALE'],n490:['HİLAL DÖNÜŞÜ','CRESCENT TURN'],c:0xbfe8ff,css:'#dcf4ff',r:4.6,m:3.0,fw:0,kind:'whirl'},
+  rahibe:{n:['RUH FIRTINASI','SOUL STORM'],n490:['SESSİZ İLAHİ','SILENT HYMN'],c:0xc8a0ff,css:'#dcc4ff',r:4.8,m:3.0,fw:0,kind:'nova'},
+  bekci:{n:['ZİNCİR KIYAMETİ','CHAIN RUIN'],n490:['PRANGA DARBESİ','SHACKLE BLOW'],c:0xb0bccc,css:'#d0d8e4',r:4.6,m:3.4,fw:.8,kind:'slam'}
  };
  const on=()=>SET.zincir436!==false&&MODE==='play'&&!!P&&!P.dead;
  const lv=()=>{const v=SET.impact==null?1:+SET.impact;return v<=0?0:v<1?.6:1;};
@@ -115,7 +116,7 @@ const ZINCIR436=(()=>{
   if(P.rig&&!P.rig.gm)try{vPlay(P.rig,c.kind==='storm'||c.kind==='nova'?'v_nara':'v_balyoz',.5,true);}catch(_){}
   gather(P.x,P.z,c);
   if(!calm())camPunch(-Math.sin(f),-Math.cos(f),.18*lv());
-  bigMsg(tr(c.n),c.css);
+  bigMsg(tr(SET.slop490!==false&&c.n490||c.n),c.css);
   if(NET?.on)try{bcast({k:'oz436',i:NET.pid,zk:zoneKey(),x:+x.toFixed(2),z:+z.toFixed(2),c:P.cls});}catch(_){}
   after(.2,()=>{if(!P||P.dead)return;impact(c,x,z,false);});
  }
