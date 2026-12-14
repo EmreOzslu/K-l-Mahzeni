@@ -13606,7 +13606,7 @@ function teleHits(o,x,z,r){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz);r=r||.3;
 function updateTele(dt){for(let i=Z.tele.length-1;i>=0;i--){const o=Z.tele[i];o.t+=dt;const k=Math.min(1,o.t/o.delay);
   if(o.shape==='circle'||o.shape==='cone')o.fill.scale.setScalar(Math.max(.01,o.r*k));else if(o.shape==='ring')o.fill.scale.setScalar(lerp(o.r2,o.r,k));else o.fill.scale.set(o.w,Math.max(.01,o.len*k),1);
   if(o.t>=o.delay){Z.tele.splice(i,1);Z.group.remove(o.g);o.g.traverse(m=>{if(m.material)m.material.dispose();if(m.userData.own&&m.geometry)m.geometry.dispose();});
-   if(o.own==='e'){if(!(o.src&&o.src.dead&&o.cancelOnDeath)&&teleHits(o,P.x,P.z))enemyHitPlayer(o.src,o.dmg,o.el,'aoe');}
+   if(o.own==='e'){if(!(o.src&&o.src.dead&&o.cancelOnDeath)&&teleHits(o,P.x,P.z)&&(!o.los545||KMYAR545.clearHit(o,P.x,P.z)))enemyHitPlayer(o.src,o.dmg,o.el,'aoe');}
    else{for(const e of Z.enemies.slice())if(!e.dead&&teleHits(o,e.x,e.z,e.r))dealHit(e,o.s,o.mult||1,{fx:o.x,fz:o.z,kb:4,cue262:o.cue262});breakAt(o.x,o.z,o.r||1);}
    if(o.onRes)o.onRes();}}}
 function hazard(o){o.tick=0;o.age=0;if((o.kind==='fire'||o.kind==='pool')&&Z.hazards.length<60){decal(o.kind==='pool'?TEX.rune:TEX.scorch,o.x,o.z,o.r*2.2,o.kind==='pool'?({cold:0x60c0ff,light:0xc060ff,fire:0xff6020}[o.el]||0x9020c0):0xffffff,.7,o.t+1,o.kind==='pool');}Z.hazards.push(o);return o;}
@@ -63638,6 +63638,285 @@ const KMI541=(()=>{
   return it;
  };
 }
+
+/* 544 – original Kül Mahzeni creature silhouettes; purely visual, stock rig drives every joint. */
+const KMEN544=(()=>{
+ const definitions=[
+  ['kemik_kamburu',[0x2f2626,0x766657,0xada084,0x914338,0xffb76f]],
+  ['ayna_yavrusu',[0x242837,0x5b536a,0xa58191,0x8a4563,0xffa4c1]],
+  ['ters_omur',[0x232824,0x4d6255,0x8c9280,0x56693c,0xd2da78]],
+  ['kul_muhafizi',[0x2a292c,0x52525c,0xa08d72,0x744b3f,0xffa663]],
+  ['mezar_kandili',[0x232933,0x3b494f,0xa18861,0x57756c,0xb0f2dc]],
+  ['muhurcam',[0x222b39,0x506278,0xa4b9c2,0x634968,0xb6ceff]],
+ ];
+ const ids=definitions.map(x=>x[0]);
+ function build(e,i=ids.indexOf(e?.t)){
+  const r=e?.rig;if(i<0||i>=6||!r?.body||r.kmen544)return false;
+  const color=definitions[i][1].map(x=>new THREE.Color(x));
+  const material=typeof LOW!=='undefined'&&LOW?new THREE.MeshLambertMaterial({vertexColors:true}):new THREE.MeshStandardMaterial({vertexColors:true,roughness:.77,metalness:i===3?.31:.07});
+  const soul=new THREE.MeshBasicMaterial({vertexColors:true});
+  if(r.mats){r.mats.push(material);}
+  const drop=[];
+  r.body.traverse(m=>{if(m.isMesh)drop.push(m);});
+  const beast=r.kind==='beast', wall=r.kind==='golem', groups=new Map();
+  function add(node,verts,faces,c){
+   if(!node)return;
+   let bucket=groups.get(node);if(!bucket){bucket=[[],[],[],[]];groups.set(node,bucket);}
+   const v=bucket[c===4?2:0],cl=bucket[c===4?3:1],co=color[c];
+   for(const tri of faces)for(const j of tri){
+    const pt=verts[j];v.push(...pt);
+    const edges=c===4?1:(.85+.1*Math.sin(j*1.43+pt[0]*7+pt[2]*9)+.07*Math.cos(j*2.11+pt[1]*19));
+    cl.push(co.r*edges,co.g*edges,co.b*edges);
+   }
+  }
+  function pod(node,x,y,z,w,h,d,c,rx=0,rz=0,shape=0){
+   if(!node)return;
+   const q=[],face=[],n=10,rings=[[-1,.23],[-.61,.80],[.06,1],[.67,.78],[1,.27]];
+   const sx=Math.sin(rx),cx=Math.cos(rx),sz=Math.sin(rz),cz=Math.cos(rz);
+   for(let j=0;j<5;j++)for(let k=0;k<n;k++){
+    const a=k*Math.PI*2/n+(j%2)*.13,g=rings[j][1]*(1+shape*.10*Math.sin(k*2.01+j*1.7));
+    const X=Math.sin(a)*w*g,Y=h*rings[j][0],Z=Math.cos(a)*d*g;
+    const yy=Y*cx-Z*sx, zz=Y*sx+Z*cx;
+    q.push([x+X*cz-yy*sz,y+X*sz+yy*cz,z+zz]);
+   }
+   for(let j=0;j<4;j++)for(let k=0;k<n;k++){
+    const a=j*n+k,b=j*n+(k+1)%n;
+    face.push([a,b,b+n],[a,b+n,a+n]);
+   }
+   for(let k=1;k<n-1;k++)face.push([0,k+1,k],[4*n,4*n+k,4*n+k+1]);
+   add(node,q,face,c);
+  }
+  function shard(node,a,b,w,d,c,bend=0){
+   const q=[],f=[],vx=b[0]-a[0],vy=b[1]-a[1],vz=b[2]-a[2],l=Math.hypot(vx,vy,vz)||1;
+   const up=new THREE.Vector3(vx/l,vy/l,vz/l), ref=Math.abs(up.z)>.92?new THREE.Vector3(0,1,0):new THREE.Vector3(0,0,1);
+   const X=up.clone().cross(ref).normalize(), Z=up.clone().cross(X).normalize();
+   for(let j=0;j<3;j++) {
+    const t=[0,.44,1][j], k=[.64,1,.04][j];
+    for(let u=0;u<6;u++){
+     const ang=u*Math.PI/3;
+     q.push(a.map((x,n)=>x+(b[n]-x)*t+X.getComponent(n)*(Math.cos(ang)*w*k+bend*Math.sin(t*Math.PI))+Z.getComponent(n)*Math.sin(ang)*d*k));
+    }
+   }
+   for(let j=0;j<2;j++)for(let k=0;k<6;k++){
+    const a=j*6+k,b=j*6+(k+1)%6;f.push([a,b,b+6],[a,b+6,a+6]);
+   }
+   for(let k=1;k<5;k++)f.push([0,k+1,k],[12,k+12,k+13]);
+   add(node,q,f,c);
+  }
+  const h=r.hips,b=r.chest||h,f=r.head||b;
+  const shoulder=beast?.25:wall?.44:.30, ch=beast?.66:.32, head=beast?.20:0;
+  const body=beast?h:b;
+  const eyes=(x,y,z,gap=.071)=>{
+   for(const side of [-1,1]){pod(f,x+side*gap,y,z,.056,.038,.022,0,0,0,.48);
+    pod(f,x+side*gap,y,z+.020,.033,.017,.010,4,0,side*.21,.4);}
+  };
+  const slash=(p,x,y,z,dx,dy,dz,w,c)=>shard(p,[x,y,z],[x+dx,y+dy,z+dz],w,w*.36,c);
+  const limb=(n,len,width,a,cap)=>{
+   if(!n)return;
+   pod(n,0,-len*.22,-.017,width,len*.38,width*.91,a,0,.10,.68);
+   pod(n,0,-len*.70,.045,width*.68,len*.30,width*.82,cap,0,-.13,.62);
+   if(a!==2)pod(n,0,-len*.94,.063,width*.74,len*.12,width*1.14,0,.08,0,.62);
+  };
+  const legs=beast?r.legs4:[r.legL,r.legR];
+  (legs||[]).forEach((n,j)=>{const w=i===1?.053:wall?.13:.087;limb(n,beast?.50:.60,w*(j%2?.88:1.16),0,1);});
+  if(!beast){
+   limb(r.armL,wall?.92:.58,i===0?.18:.102,1,2);
+   limb(r.armR,wall?.92:.58,i===0?.075:i===3?.12:.10,0,1);
+  }
+  if(i===0){
+   pod(body,-.13,ch+.09,-.065,shoulder*1.28,.40,.29,1,.41,-.31,.64);
+   pod(body,.16,ch-.09,.035,.22,.24,.19,0,.2,.28,.67);
+   pod(f,.10,head-.12,.16,.16,.155,.16,2,-.35,.28,.9);eyes(.095,head-.12,.298);
+   pod(body,-shoulder*.82,ch+.23,-.045,.245,.244,.22,0,-.18,.53,.93);
+   pod(body,-shoulder*.67,ch+.21,-.105,.27,.27,.18,3,-.29,.36,.91);
+   for(let j=0;j<5;j++){
+    slash(body,-.25+j*.11,ch+.25+j*.02,-.19,-.11+j*.05,.37-j*.051,-.12,.045,2);
+    slash(body,-.25+j*.102,ch-.14+j*.06,.15,-.12,.045,.13,.05,3);
+   }
+   for(let j=0;j<3;j++)slash(r.handL||f,-.10+j*.095,0,.09,-.15+j*.10,-.19,.10,.04,2);
+  }else if(i===1){
+   pod(body,.05,ch,-.09,.33,.27,beast?.53:.26,0,.06,-.16,.76);
+   pod(body,-.09,ch+.04,-.26,.27,.19,.26,1,-.26,.24,.71);
+   pod(f,-.017,head-.04,.18,.19,.13,.23,2,.25,2.94,.92);eyes(-.022,head-.088,.378,.08);
+   slash(f,-.115,head-.03,.283,.22,.095,.059,.037,3);
+   (legs||[]).forEach((p,j)=>{const sd=j%2?1:-1;
+    pod(p,sd*.044,-.058,0,.072,.094,.076,3,.29,sd*.46,1);
+    slash(p,0,-.08,.01,sd*(j<2?.29:.21),-.13,-.11,.063,1);
+    slash(p,sd*.21,-.18,-.03,sd*.11,-.33,.11,.035,2);
+   });
+   for(let j=0;j<3;j++)slash(body,-.19+j*.16,ch+.12,-.23,-.15+j*.07,.23,-.39,.041,1);
+  }else if(i===2){
+   pod(body,-.07,ch,-.11,.36,.23,beast?.52:.25,0,-.16,.39,.67);
+   pod(body,.26,ch+.10,-.03,.25,.32,.23,1,.43,-.47,1);
+   pod(f,-.24,head-.09,.11,.20,.15,.20,1,.14,-1.24,1);
+   eyes(-.26,head-.06,.302,.066);
+   for(let j=0;j<4;j++) {
+    slash(body,.13+j*.09,ch+.10+j*.085,-.20,.33-j*.044,.11,.10-j*.02,.071,j%2?2:1);
+    slash(body,-.18+j*.08,ch-.02,.14,-.12,.10-j*.031,.10,.033,3);
+   }
+   if(r.tail){slash(r.tail,0,0,0,.18,.17,-.48,.089,1);slash(r.tail,.12,.12,-.21,.22,.23,-.36,.047,2);}
+  }else if(i===3){
+   pod(body,0,ch,0,shoulder*1.09,.33,.235,1,.09,0,.39);
+   pod(f,0,head,.015,.163,.198,.18,1,.02,.06,.62);eyes(.012,head+.015,.184,.078);
+   slash(f,-.07,head-.095,.15,.13,.007,.032,.042,2);
+   for(let j=0;j<3;j++){
+    pod(body,-shoulder*.94,ch+.15+j*.067,.015,.215-j*.04,.12,.227-j*.06,2,.14,.18+j*.17,.71);
+    slash(body,.13+j*.047,ch+.25+j*.038,.10,.22,.11,.036,.041,1);
+   }
+   slash(body,-.15,ch-.17,.215,.34,.26,.018,.052,2);
+   for(let j=0;j<3;j++)pod(body,.025,ch-.22+j*.093,.020,.33-j*.022,.072,.203-j*.018,0,-.08,.11,.51);
+   if(r.handR){slash(r.handR,0,.06,0,.024,-.17,.03,.058,2);slash(r.handR,.02,-.06,.03,.08,.76,.04,.141,1);slash(r.handR,.06,.05,.057,.05,.61,.01,.042,3);}
+  }else if(i===4){
+   pod(body,0,ch-.03,-.035,shoulder*.87,.34,.23,0,.025,0,.51);
+   pod(f,0,head+.045,-.025,.21,.23,.191,1,-.21,.06,.56);
+   pod(body,0,ch+.143,-.064,shoulder*1.21,.171,.158,1,.14,-.13,.8);
+   pod(f,0,head+.005,.145,.121,.16,.051,0,.08,0,.38);
+   eyes(0,head+.035,.197,.056);
+   for(let j=0;j<5;j++){
+    slash(body,-.20+j*.093,ch-.05,.037,-.13+j*.063,-.75+(j%2)*.1,-.23,.105,j%2?1:0);
+    if(j===0||j===4)slash(body,-.20+j*.093,ch+.15,.05,-.19+j*.105,-.67,-.096,.071,3);
+   }
+   const hand=r.handL||body;
+   pod(hand,0,-.091,.055,.134,.22,.125,2,-.09,0,.7);
+   pod(hand,0,-.091,.153,.075,.145,.052,4,.12,0,.79);
+   for(let j=0;j<3;j++)slash(hand,-.086+j*.085,-.208,.177,.022,.29,.024,.021,0);
+  }else{
+   pod(body,-.04,ch,.00,shoulder*1.17,.37,.27,0,-.125,.28,.91);
+   pod(f,.024,head+.015,.064,.19,.17,.18,1,0,-.09,.91);
+   pod(f,.021,head+.031,.225,.073,.058,.034,4,-.07,.29,1);
+   for(let j=0;j<8;j++){
+    const sd=j<5?-1:1,k=j%5;
+    slash(body,sd*(.08+k*.056),ch+.09+(k%3)*.094,-.055+(j%2)*.126,
+       sd*(.11+(.315-.052*k)),.14+.057*k,.06-k*.041,.06+(j%2)*.034,j%3===0?2:1);
+   }
+   slash(body,-.24,ch-.05,.217,.41,.31,.071,.086,2);
+   slash(body,-.068,ch+.041,.284,.23,.18,.064,.035,4);
+  }
+  let draws=0,tri=0;
+  for(const [group,[v,c,a,b]] of groups){
+   for(const [pos,col,mat] of [[v,c,material],[a,b,soul]])if(pos.length){
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+    geo.computeVertexNormals();geo.computeBoundingSphere();geo.userData.own6=true;
+    const o=new THREE.Mesh(geo,mat);o.userData.kmen544=true;o.castShadow=false;
+    group.add(o);draws++;tri+=pos.length/9;
+   }
+  }
+  for(const m of drop){
+   if(m.geometry?.userData?.own6)m.geometry.dispose();
+   m.parent?.remove(m);
+  }
+  r.weapon=null;
+  r.kmen544={id:ids[i],draws,tri};return true;
+ }
+ return {ids,build};
+})();
+{
+ const last544=spawnEnemy;spawnEnemy=function(z,t){
+  const e=last544.apply(this,arguments);
+  if(e&&KMEN544.ids.includes(t))try{KMEN544.build(e);}catch(err){console.warn('KMEN544',err);}
+  return e;
+ };
+ const gm544=gmEnemy;gmEnemy=function(e){return e?.rig?.kmen544?false:gm544.apply(this,arguments);};
+}
+
+/* 545 · Mahzen yaratıkları: regular pack substitutions, never extra spawns.
+   Nadirlik, ganimet, oda ve ilk iki katın Bekçileri bu modülde değişmez. */
+const KMYAR545=(()=>{
+ const data={
+  kemik_kamburu:{rig:'golem',base:'zombie',n:'Kemik Kamburu',hp:38,dmg:7,spd:1.68,sc:1.05,col:0x594b3e,skin:0x8a775c,eye:0xb08050,pose:'hunch',reach:1.15,dmax:2.0,act:'claw',wait:1.42},
+  ayna_yavrusu:{rig:'beast',base:'ghoul',n:'Ayna Yavrusu',hp:27,dmg:7,spd:2.75,sc:.82,col:0x59656b,skin:0x555864,eye:0x7092b2,reach:.90,dmax:5.35,act:'claw',wait:1.92},
+  ters_omur:{rig:'beast',base:'drowned',n:'Ters Omur',hp:41,dmg:8,spd:1.82,sc:1.03,col:0x594d45,skin:0x85725e,eye:0xc28a54,pose:'hunch',reach:1.04,dmax:3.65,act:'slam',wait:2.18},
+  kul_muhafizi:{rig:'hum',base:'knight',n:'Kül Muhafızı',hp:57,dmg:10,spd:1.52,sc:1.09,col:0x514943,eye:0xb96143,reach:1.30,dmax:3.90,act:'swing',wait:2.09},
+  mezar_kandili:{rig:'wraith',base:'caster',n:'Mezar Kandili',hp:30,dmg:8,spd:2.12,sc:.94,col:0x524842,skin:0x88725a,eye:0xd69249,el:'fire',reach:.96,dmax:6.25,act:'cast',wait:2.42},
+  muhurcam:{rig:'golem',base:'shade',n:'Mühürcam',hp:36,dmg:9,spd:1.91,sc:.94,col:0x494751,skin:0x716979,eye:0xa283b0,reach:1.02,dmax:5.70,act:'cast',wait:2.81}
+ };
+ const ids=Object.freeze(Object.keys(data));
+ for(const id of ids){const {base,dmax,act,wait,...props}=data[id],src=ENEMY[base];
+  ENEMY[id]={...src,...props,ai:'crypt545'};}
+ // A coordinate/ordinal hash is not a call to the gameplay RNG.
+ function eligible(z){return z?.kind==='dungeon'&&z.act===0&&!z.boss&&!z.world&&!z.kuyu&&!z.sea&&!z.heart&&!z.pvp&&!z.train&&!z.rift&&z.atlasN==null&&
+   Number.isInteger(z.floor)&&z.floor>=3&&z.floor<=12;}
+ function choose(z,ordinal,placed){
+  if(!eligible(z)||placed>=Math.min(4,2+Math.floor((z.floor-3)/3)))return '';
+  const h=(Math.imul((z.seed|0)^Math.imul(ordinal+11,747796405),1103515245)>>>0);
+  if(ordinal>0&&(h>>>16)%7>1)return '';
+  const lead=(z.floor-3)%ids.length;
+  return ids[(lead+(placed%2)*(1+Math.floor((z.floor-3)/6)))%ids.length];
+ }
+ function spec(id,x,z,px,pz){
+  const d=Math.hypot(px-x,pz-z)||.001,a=Math.atan2(px-x,pz-z);
+  switch(id){
+   case 'kemik_kamburu':return [{shape:'cone',x,z,ang:a,arc:1.67,r:2.17,delay:.64,mul:.87,col:0xd56848}];
+   case 'ayna_yavrusu':return [{shape:'line',x,z,ang:a,len:Math.min(d+.9,6.2),w:.60,delay:.65,mul:.81,col:0x9c9bd0}];
+   case 'ters_omur':return [{shape:'ring',x,z,r:4.05,r2:1.38,delay:.82,mul:.91,col:0xd87852}];
+   case 'kul_muhafizi':return [{shape:'line',x,z,ang:a,len:4.12,w:1.24,delay:.87,mul:.98,col:0xe4784b}];
+   case 'mezar_kandili':return [{shape:'circle',x:px,z:pz,r:1.35,delay:.91,mul:.93,col:0xdd904a}];
+   case 'muhurcam':return [
+    {shape:'line',x,z,ang:a-.13,len:Math.min(d+1.15,6.6),w:.64,delay:.73,mul:.45,col:0xb48bb6},
+    {shape:'line',x,z,ang:a+.13,len:Math.min(d+1.15,6.6),w:.64,delay:.99,mul:.48,col:0xc19bc6}];
+  }return [];
+ }
+ // Opt-in native warning gate. Ordinary hazards and enemy warnings retain original behavior.
+ function clearHit(o,px,pz){
+  if(!losClear(o.x,o.z,px,pz)||o.shape==='circle'&&Number.isFinite(o.sx545)&&!losClear(o.sx545,o.sz545,px,pz))return false;
+  const e=o.src;
+  return !e||(!e.dead&&!e.gone&&!!e.act&&!(e.ail?.frozen>0||e.ail?.stunned>0)&&e.actStamp===o.stamp545);
+ }
+ let context=null;
+ const zone=spawnZone;
+ spawnZone=function(z){const prior=context;if(eligible(z)&&!guestNet())context={z,i:0,placed:0};
+  try{return zone.apply(this,arguments);}finally{context=prior;}};
+ const spawn=spawnEnemy;
+ spawnEnemy=function(z,t,x,y,rar,o){
+  const c=context;
+  if(!c||c.z!==z||rar!==0||!o||!Object.prototype.hasOwnProperty.call(o,'aff')||o.boss||o.summon||o.hpMul||o.aggro)
+   return spawn.apply(this,arguments);
+  // The existing early-floor pass removes even normal/magic ordinals.
+  // Pack spawns precede elites and guards; pick only ordinary slots that survive it.
+  if(z.enemies.length%2===0)return spawn.apply(this,arguments);
+  const id=choose(z,c.i++,c.placed);if(!id)return spawn.apply(this,arguments);
+  const e=spawn.call(this,z,id,x,y,rar,o);if(e)c.placed++;return e;
+ };
+ const inFlight=new WeakMap(),previous=basicAI;
+ function step(e,dt,d,dx,dz,slow){
+  const id=e.t,D=data[id];if(!D)return previous.apply(this,arguments);
+  if(e.lock16>0){e.lock16-=dt;e.act=null;return 0;}
+  if(typeof ALT16!=='undefined'&&ALT16.fast>0)slow*=1.3;
+  const a=Math.atan2(dx,dz);let run=inFlight.get(e);
+  if(e.act&&run&&run.stamp===e.actStamp){
+   e.actT+=dt;
+   if(id==='ayna_yavrusu'&&e.actT>.68&&!run.stepped){
+    run.stepped=true;const turn=(e.tm.lane||1);moveEnt(e,Math.cos(a)*turn*.62,-Math.sin(a)*turn*.62,e.r);e.tm.lane=-turn;
+   }
+   if(e.actT>=e.actDur){e.act=null;e.cd=D.wait;inFlight.delete(e);}
+   return 0;
+  }else if(run){inFlight.delete(e);e.cd=Math.max(e.cd,.35);}
+  e.face=a;const los=d<9&&losClear(e.x,e.z,P.x,P.z);
+  // Safe center is the intended counter: Ters Omur only starts its ring at outer melee range.
+  if(e.cd<=0&&los&&d<=D.dmax&&(id!=='ters_omur'||d>=1.55)){
+   const warnings=spec(id,e.x,e.z,P.x,P.z);enemyAct(e,D.act,warnings[warnings.length-1].delay+.31);
+   run={stamp:e.actStamp,stepped:false};inFlight.set(e,run);
+   for(const w of warnings)tele({...w,el:e.d.el,own:'e',src:e,dmg:e.dmg*w.mul,cancelOnDeath:true,los545:true,sx545:e.x,sz545:e.z,stamp545:e.actStamp});
+   return 0;
+  }
+  const s=e.spd*slow*dt,ux=dx/(d||1),uz=dz/(d||1);
+  if(id==='mezar_kandili'&&los&&d<2.75&&e.cd>0){
+   if(!blocked(e.x-ux*.55,e.z-uz*.55,e.r))moveEnt(e,-ux*s,-uz*s,e.r);
+   else{const l=e.tm.lane||1;moveEnt(e,uz*l*s,-ux*l*s,e.r);}return e.spd;
+  }
+  if(id==='ters_omur'&&los&&d<1.55){
+   if(!blocked(e.x-ux*.55,e.z-uz*.55,e.r)){moveEnt(e,-ux*s,-uz*s,e.r);return e.spd;}
+   const l=e.tm.lane||1;moveEnt(e,uz*l*s,-ux*l*s,e.r);return e.spd;
+  }
+  const station=id==='mezar_kandili'||id==='ayna_yavrusu'||id==='muhurcam';
+  // Stop at viable range, otherwise use the same collision/flow steering as stock enemies.
+  if(!los||d>(station?D.dmax-.25:id==='ters_omur'?2.65:D.dmax-.32)){chase(e,dx,dz,d,s,los);return e.spd;}
+  return 0;
+ }
+ basicAI=step;
+ return Object.freeze({ids,eligible,choose,spec,clearHit,step});
+})();
 
 })();
 </script>

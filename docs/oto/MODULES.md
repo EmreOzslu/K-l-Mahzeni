@@ -611,3 +611,5 @@
 | `x/540_migfer_uyumu.js` | 540 · Koleksiyon başlıkları gerçek baş kemiğine oturur; kuşanılan yuvanın gücüne dokunmaz. | 6 |
 | `x/541_esya_ikonlari.js` | 541: shared equipment iconography, no gameplay state. | 6 |
 | `x/542_kalip_dengesi.js` | 542 · Ortak kalıp dengesi: yalnız yeni, sıradan Şövalye/Cadı tabanları. | 2 |
+| `x/544_mahzen_yaratiklari.js` | 544 – original Kül Mahzeni creature silhouettes; purely visual, stock rig drives every joint. | 8 |
+| `x/545_mahzen_yaratiklari.js` | 545 · Mahzen yaratıkları: regular pack substitutions, never extra spawns. | 6 |
