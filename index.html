@@ -66530,6 +66530,8 @@ const SND580=(()=>{
   w10:["isinlanma","teleport_arrive",[41059,44669,50534,46925,48278]],
   /* END580 */
  };
+ // Recorded impacts: CC0 material/performer textures. Unchanged cue IDs and sprite offsets.
+ const recorded=new Set(['d03','d04','d05','d06','d08','d09','e01','e02','e03','e04','e05','e06','e07']);
  const gains={
   d01:.65,d02:.70,d03:.62,d04:.74,d05:.43,d06:.62,d07:.72,d08:.77,d09:.72,d10:.65,
   d11:.45,d12:.44,d13:.36,d14:.39,e01:.79,e02:.70,e03:.71,e04:.71,e05:.52,e06:.74,
@@ -66564,8 +66566,8 @@ const SND580=(()=>{
   if(cap<=(b.cap??1))g.setValueAtTime(cap,t);else g.setTargetAtTime(cap,t,.024);
   b.cap=cap;
  }
- async function decode(b,id,ext){
-  const row=table[id],url='assets/ash580/'+id+'_'+row[0]+'.'+ext;
+ async function decode(b,id,ext,folder){
+  const row=table[id],url='assets/'+folder+'/'+id+'_'+row[0]+'.'+ext;
   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),9000);
   try{
    const r=await fetch(url,{signal:ac.signal,credentials:'same-origin'});
@@ -66578,9 +66580,15 @@ const SND580=(()=>{
  }
  async function fetchOne(b,id){
   if(!prefer)prefer=document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"')?'ogg':'mp3';
+  const variant=async folder=>{
+   try{return await decode(b,id,prefer,folder);}
+   catch(_){return await decode(b,id,prefer==='ogg'?'mp3':'ogg',folder);}
+  };
   let audio;
-  try{audio=await decode(b,id,prefer);}
-  catch(_){audio=await decode(b,id,prefer==='ogg'?'mp3':'ogg');}
+  if(recorded.has(id)){
+   try{audio=await variant('heavy589');}
+   catch(_){audio=await variant('ash580');}
+  }else audio=await variant('ash580');
   const bytes=audio.length*4,limit=(LOW?16:24)*1048576;
   if(bytes>limit)return;
   while(b.size+bytes>limit&&b.pcm.size){
