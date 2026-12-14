@@ -18,4 +18,3 @@ html body #s0.thyraControl96,html body #ctx.thyraControl96{outline:2px solid #ff
 @media(max-height:430px){html body #reh96{top:calc(32px + env(safe-area-inset-top));max-width:min(70vw,440px);font-size:12px}}
 
 html body #reh96 .line96{font:600 13px/1.28 system-ui,sans-serif!important;letter-spacing:normal;text-transform:none;font-variant:normal}
-html body.dun60:has(#reh96:not([hidden]):not(.q60)) #dlg.thin146{visibility:hidden!important;pointer-events:none!important}

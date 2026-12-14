@@ -1,0 +1,43 @@
+"""Mobile Chromium regression for automatic hints and the actual Rest Stone notebook."""
+from pathlib import Path
+import os
+from playwright.sync_api import sync_playwright
+
+root=Path(__file__).resolve().parents[2]
+page=Path(os.getenv('KM_TIP500_HTML',str(root/'index.html'))).read_text()
+i=page.rfind('})();')
+assert i>0
+page=page[:i]+"window.tipQA500=s=>eval(s);"+page[i:]
+url='http://127.0.0.1:37280/'
+opts={'args':['--no-sandbox','--no-zygote','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
+if os.getenv('KM_CHROMIUM'):opts['executable_path']=os.environ['KM_CHROMIUM']
+with sync_playwright() as w,w.chromium.launch(**opts) as b:
+ for kind in ('web','apk-bridge','apk-no-bridge'):
+  native=kind!='web'
+  ua='Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36'+(' KulMahzeniAndroid/1' if native else '')
+  with b.new_context(viewport={'width':851,'height':393},has_touch=True,is_mobile=True,user_agent=ua,service_workers='block') as c:
+   c.route('**/*',lambda r:r.fulfill(body=page,content_type='text/html; charset=utf-8') if r.request.url==url else r.abort())
+   c.route_web_socket('**/*',lambda _:None)
+   p=c.new_page()
+   if kind=='apk-bridge':p.add_init_script('window.KMAndroid={setOrientation(){},vibrate(){},systemLocales(){return "tr-TR"}}')
+   p.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);")
+   errors=[];p.on('pageerror',lambda e:errors.append(e.stack or str(e)))
+   p.goto(url,wait_until='domcontentloaded',timeout=45000)
+   p.wait_for_function("typeof tipQA500==='function'",timeout=12000)
+   ev=lambda s:p.evaluate('s=>tipQA500(s)',s)
+   shown=ev("""P=newPlayer('sovalye','QA');PANEL=null;Z={kind:'town'};
+    document.body.classList.remove('pnlo10');tip('tip500town','town proof');!!document.querySelector('#xtip.on')""")
+   assert shown is (not native),(kind,errors)
+   v=ev("""Z={kind:'dungeon',floor:1};
+    XTICK.find(f=>f.toString().includes('tipZone472'))();
+    document.body.classList.add('dun60');
+    tip('tip500floor','dungeon probe');rehBox96('tip500','Guide','Probe',null);
+    DIN457.dom();DIN457.ui.classList.add('on');
+    [!!document.getElementById('xtip'),!!P.tips?.tip500floor,getComputedStyle(document.getElementById('reh96')).display]""")
+   assert v==[False,False,'none'],(kind,v)
+   p.locator('#rest457 [data-t="tip"]').count() or ev("DIN457.render();true")
+   p.locator('#rest457 [data-t="tip"]').evaluate('el=>el.click()')
+   assert p.locator('#rest457 .restBody457 .cd').count()>0
+   if os.getenv('KM_TIP500_TACTIC'):assert p.locator('#rest457 .restBody457').get_by_text('İlk temas',exact=True).count() or p.locator('#rest457 .restBody457').get_by_text('First contact',exact=True).count()
+   assert not errors,errors
+   print(kind,': town behavior, no dungeon panels, notebook tips pass',flush=True)

@@ -295,7 +295,10 @@ body.mob #rest457.on{transform:none}
   return`<div class="nt">${T16('İki beceriyi 1,6 saniye içinde art arda kullan. Turkuaz olanları şu anki yükünle yapabilirsin.','Chain two skills within 1.6 s. The turquoise ones work with your current loadout.')}</div>`+list.map(c=>{
    const pairs=[];for(const a of L)for(const b of L){if(a.key===b.key)continue;let ok=false;try{ok=!!c.t(a,b);}catch(e){}if(ok)pairs.push(`${a.n} → ${b.n}`);}
    return`<div class="cd${pairs.length?' ok':''}"><span class="ic" style="color:${'#'+(c.c||0xB89B6A).toString(16).padStart(6,'0')}">⚡</span><div class="tx"><b>${esc(c.n)}</b><p>${esc(this.COMBOD[c.n]||'')}</p>${pairs.length?`<em>${esc(pairs.slice(0,2).join(' · '))}</em>`:''}</div></div>`;}).join('');},
- h_tip(){let h=this.TIPS.map(([g,n,d])=>`<div class="cd"><span class="ic" style="color:#B89B6A">${g}</span><div class="tx"><b>${esc(n)}</b><p>${esc(d)}</p></div></div>`).join('');
+ h_tip(){const first=T16('İlk temas','First contact');
+  const tactic=P.cls==='sovalye'?T16('Kılıç Fırlatma ile uzaktan başla. Düşman yaklaşırsa araya mesafe koyup Kalkan Hücumu’yla tekrar gir.','Open at range with Sword Throw. If enemies close in, make room and re-enter with Shield Charge.'):
+   T16('Ejder Nefesi kısa bir koniye vurur. Düşmanları önünde topla; çevrelendiğinde Buz Halkası’yla alan aç.','Dragon Breath hits a short cone. Gather enemies in front; use Ice Ring to make room when surrounded.');
+  let h=this.TIPS.concat([['✦',first,tactic]]).map(([g,n,d])=>`<div class="cd"><span class="ic" style="color:#B89B6A">${g}</span><div class="tx"><b>${esc(n)}</b><p>${esc(d)}</p></div></div>`).join('');
   if(typeof ACTRULE!=='undefined')h+=`<div class="nt">${T16('Bölge kuralları','Realm rules')}</div>`+ACTRULE.map(r=>`<div class="cd"><span class="ic" style="color:#ff9a4a">!</span><div class="tx"><b>${esc(r.n)}</b><p>${esc(r.d)}</p></div></div>`).join('');
   if(typeof SYSL!=='undefined')h+=`<div class="nt">${T16('Sistemler','Systems')}</div>`+SYSL.map(r=>`<div class="cd"><span class="ic" style="color:#40e0d0">${esc(r[0]||'')}</span><div class="tx"><b>${esc(r[1]||'')}</b><p>${esc(r[2]||'')}</p></div></div>`).join('');
   return h;},

@@ -1,10 +1,21 @@
 /* 472 • Native automatic tips, smaller grave/altar signals, no obsolete floor-resume prompt. */
 {
- const native472=typeof IS_APK!=='undefined'&&IS_APK&&!!window.KMAndroid;
- if(native472){
-  document.documentElement.classList.add('native-apk472');
-  tip=function(){};
- }
+ const native472=typeof IS_APK!=='undefined'&&IS_APK;
+ if(native472)document.documentElement.classList.add('native-apk472');
+ const originalTip472=tip;
+ tip=function(){
+  // Suppress before constructing the toast or consuming the saved "seen" flag.
+  if(native472||(Z&&Z.kind!=='town'))return;
+  return originalTip472.apply(this,arguments);
+ };
+ let tipZone472=null;
+ XTICK.push(()=>{
+  if(Z===tipZone472)return;
+  tipZone472=Z;
+  if(!Z||Z.kind==='town')return;
+  const e=document.getElementById('xtip');
+  if(e){clearTimeout(e._t);e.remove();}
+ });
  res6Offer=function(){};
  const oldResume472=document.getElementById('res6');
  if(oldResume472)oldResume472.remove();

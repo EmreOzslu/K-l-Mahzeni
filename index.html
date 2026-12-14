@@ -3086,7 +3086,8 @@ body.mob #sv16{left:calc(54px + env(safe-area-inset-left))!important;top:calc(84
 #panel .ph #pClose{order:3!important;margin-left:0}
 #panel .ph #pGold{margin-left:auto}
 
-html.native-apk472 body #xtip { display:none!important; }
+html.native-apk472 body #xtip,
+html body.dun60 :is(#xtip,#reh96,#tut25) { display:none!important; }
 #res6 { display:none!important; }
 html body #banner.show[data-note230].compact-marker472 { scale:.6!important; transform-origin:top right; }
 html body #cmbfx > b.compact-marker472 { scale:.42!important; }
@@ -3568,7 +3569,6 @@ html body #s0.thyraControl96,html body #ctx.thyraControl96{outline:2px solid #ff
 @media(max-height:430px){html body #reh96{top:calc(32px + env(safe-area-inset-top));max-width:min(70vw,440px);font-size:12px}}
 
 html body #reh96 .line96{font:600 13px/1.28 system-ui,sans-serif!important;letter-spacing:normal;text-transform:none;font-variant:normal}
-html body.dun60:has(#reh96:not([hidden]):not(.q60)) #dlg.thin146{visibility:hidden!important;pointer-events:none!important}
 
 /* MY98 · Her yerde Cinzel (çevrimdışı gömülü) · mobilde arayüz metni %75 · Konsey senedi yazısı yok (src/js/x/98_mobilyay.js) */
 @font-face{font-family:'KMCinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/cinzel-latin.woff2) format('woff2');
@@ -57696,7 +57696,10 @@ body.mob #rest457.on{transform:none}
   return`<div class="nt">${T16('İki beceriyi 1,6 saniye içinde art arda kullan. Turkuaz olanları şu anki yükünle yapabilirsin.','Chain two skills within 1.6 s. The turquoise ones work with your current loadout.')}</div>`+list.map(c=>{
    const pairs=[];for(const a of L)for(const b of L){if(a.key===b.key)continue;let ok=false;try{ok=!!c.t(a,b);}catch(e){}if(ok)pairs.push(`${a.n} → ${b.n}`);}
    return`<div class="cd${pairs.length?' ok':''}"><span class="ic" style="color:${'#'+(c.c||0xB89B6A).toString(16).padStart(6,'0')}">⚡</span><div class="tx"><b>${esc(c.n)}</b><p>${esc(this.COMBOD[c.n]||'')}</p>${pairs.length?`<em>${esc(pairs.slice(0,2).join(' · '))}</em>`:''}</div></div>`;}).join('');},
- h_tip(){let h=this.TIPS.map(([g,n,d])=>`<div class="cd"><span class="ic" style="color:#B89B6A">${g}</span><div class="tx"><b>${esc(n)}</b><p>${esc(d)}</p></div></div>`).join('');
+ h_tip(){const first=T16('İlk temas','First contact');
+  const tactic=P.cls==='sovalye'?T16('Kılıç Fırlatma ile uzaktan başla. Düşman yaklaşırsa araya mesafe koyup Kalkan Hücumu’yla tekrar gir.','Open at range with Sword Throw. If enemies close in, make room and re-enter with Shield Charge.'):
+   T16('Ejder Nefesi kısa bir koniye vurur. Düşmanları önünde topla; çevrelendiğinde Buz Halkası’yla alan aç.','Dragon Breath hits a short cone. Gather enemies in front; use Ice Ring to make room when surrounded.');
+  let h=this.TIPS.concat([['✦',first,tactic]]).map(([g,n,d])=>`<div class="cd"><span class="ic" style="color:#B89B6A">${g}</span><div class="tx"><b>${esc(n)}</b><p>${esc(d)}</p></div></div>`).join('');
   if(typeof ACTRULE!=='undefined')h+=`<div class="nt">${T16('Bölge kuralları','Realm rules')}</div>`+ACTRULE.map(r=>`<div class="cd"><span class="ic" style="color:#ff9a4a">!</span><div class="tx"><b>${esc(r.n)}</b><p>${esc(r.d)}</p></div></div>`).join('');
   if(typeof SYSL!=='undefined')h+=`<div class="nt">${T16('Sistemler','Systems')}</div>`+SYSL.map(r=>`<div class="cd"><span class="ic" style="color:#40e0d0">${esc(r[0]||'')}</span><div class="tx"><b>${esc(r[1]||'')}</b><p>${esc(r[2]||'')}</p></div></div>`).join('');
   return h;},
@@ -58290,11 +58293,22 @@ const TABAN465=(()=>{
 
 /* 472 • Native automatic tips, smaller grave/altar signals, no obsolete floor-resume prompt. */
 {
- const native472=typeof IS_APK!=='undefined'&&IS_APK&&!!window.KMAndroid;
- if(native472){
-  document.documentElement.classList.add('native-apk472');
-  tip=function(){};
- }
+ const native472=typeof IS_APK!=='undefined'&&IS_APK;
+ if(native472)document.documentElement.classList.add('native-apk472');
+ const originalTip472=tip;
+ tip=function(){
+  // Suppress before constructing the toast or consuming the saved "seen" flag.
+  if(native472||(Z&&Z.kind!=='town'))return;
+  return originalTip472.apply(this,arguments);
+ };
+ let tipZone472=null;
+ XTICK.push(()=>{
+  if(Z===tipZone472)return;
+  tipZone472=Z;
+  if(!Z||Z.kind==='town')return;
+  const e=document.getElementById('xtip');
+  if(e){clearTimeout(e._t);e.remove();}
+ });
  res6Offer=function(){};
  const oldResume472=document.getElementById('res6');
  if(oldResume472)oldResume472.remove();
@@ -58943,26 +58957,29 @@ const KADIN494=(()=>{
  return {F,on,ready};
 })();
 
-/* Konsept işliği — yüksek seviye üç damga. Orijinal taban ve animasyon
+/* Konsept işliği — beş kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
 function finish495(d,rar,ref,row){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
  const crown=d.cls==='cadi'&&d.slot==='helm'&&d.il===100&&d.f===4;
  const staff=d.cls==='cadi'&&d.slot==='weapon'&&d.il===100&&d.f===3&&d.m==='staff';
- if(!knight&&!crown&&!staff)return null;
+ const kiln=d.cls==='sovalye'&&d.slot==='weapon'&&d.level===50&&d.f===0;
+ const coast=d.cls==='cadi'&&d.slot==='helm'&&d.il===10&&d.f===0;
+ const weapon=staff||kiln,iron=knight||kiln;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
- const root=staff?0:find(knight?'spine_03':'head');
+ const root=weapon?0:find(knight?'spine_03':'head');
  if(root<0||!row)return null;
  const pos=[],col=[],ix=[],si=[],sw=[],c=new T.Color();
  let arm=root,blend=0;
- const dark=knight?0x252329:0x252c44,steel=knight?0x5a5150:0x65758e,
-  edge=knight?0xb98059:0xc6d4e8,core=knight?0xff7b32:0xbad8ff;
+ const dark=iron?0x252329:0x252c44,steel=iron?0x5a5150:0x65758e,
+  edge=iron?0xb98059:0xc6d4e8,core=iron?0xff7b32:0xbad8ff;
  const polish=.81+.067*rar;
  function v(q,t,g=1){
   const i=pos.length/3;pos.push(...q);
   c.setHex(t).convertSRGBToLinear();col.push(c.r*g,c.g*g,c.b*g);
-  if(!staff){si.push(root,arm,0,0);sw.push(1-blend,blend,0,0);}
+  if(!weapon){si.push(root,arm,0,0);sw.push(1-blend,blend,0,0);}
   return i;
  }
  // Each sweep has a true four-sided section. Input normals are local
@@ -59027,6 +59044,34 @@ function finish495(d,rar,ref,row){
    beam([[s*.110,a+.025,.058],track[1],track[3]],.0085,.008,steel,edge,[0,0,1]);
   }
   gem(0,a+.137,.112,.029,.047,.023);
+ }else if(kiln){
+  // A forged crossguard from the gate latch: offset square quillons
+  // enclosing two square apertures. No change beyond the existing blade tip.
+  for(const sign of [-1,1]){
+   const side=pts=>pts.map(([x,z])=>[sign*x,0,z]);
+   beam(side([[0,.065],[.067,.064],[.121,.05],[.131,.024]]),.023,.016,dark,steel,[0,1,0]);
+   beam(side([[.055,.055],[.064,.099],[.118,.098],[.132,.055]]),.009,.009,steel,edge,[0,1,0]);
+   beam(side([[.111,.042],[.127,.031],[.149,.035]]),.016,.014,dark,edge,[0,1,0]);
+  }
+  beam([[0,0,.048],[0,0,.095],[0,0,.149]],.023,.014,steel,edge,[0,1,0]);
+ }else if(coast){
+  // Thin asymmetric fisher's brim well above the eyes. One ring and
+  // a crooked peak produce a soft traveling silhouette, not a crown.
+  const h=row[2],rim=0x688289,cloth=0x2d3945,fold=0x4e6570;
+  const outer=[],inner=[],top=[];
+  for(let k=0;k<16;k++){
+   const a=k*Math.PI/8,x=Math.cos(a),z=Math.sin(a),droop=.024*z+.013*x;
+   outer.push(v([x*.174,h+.128+droop,z*.155+.019],rim,.81));
+   inner.push(v([x*.108+.008,h+.153+droop*.51,z*.107+.013],cloth,1));
+   top.push(v([x*.068+.026,h+.199+droop*.2,z*.061-.012],fold,1));
+  }
+  const peak=v([.045,h+.228,-.027],fold,.96);
+  for(let k=0;k<16;k++){
+   const n=(k+1)%16;
+   ix.push(outer[k],inner[k],outer[n],outer[n],inner[k],inner[n],
+    inner[k],top[k],inner[n],inner[n],top[k],top[n],top[k],peak,top[n]);
+  }
+  beam([[-.025,h+.144,.124],[.011,h+.14,.129],[.039,h+.148,.121]],.008,.005,steel,rim);
  }else{
   // Original staff axis +Z. The faceted gem floats in the fork's negative
   // space; all geometry stays inside the production staff finish extent.
@@ -59046,7 +59091,7 @@ function finish495(d,rar,ref,row){
  g.name=d.id;g.userData.konsept495=true;
  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
  g.setAttribute('color',new T.Float32BufferAttribute(col,3));
- if(!staff){g.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));}
+ if(!weapon){g.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));}
  g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();
  return g;
 }
@@ -59121,6 +59166,46 @@ function journeyHTML497(it,equipped){
   const at=out.indexOf('<div class="acts">');
   return at<0?out+h:out.slice(0,at)+h+out.slice(at);
  };
+}
+
+/* Kılıcın çapraz sıçraması, Ejder Nefesi'nin yükselen közü.
+   Yalnız ilk gerçek temas; ışık halkası, yeni çizim çağrısı ve oyun RNG'si yok. */
+{
+ const shown502=new WeakSet();
+ const iron=[.94,.82,.68],blade=[1,.57,.21],coal=[.97,.19,.048],heart=[1,.66,.22];
+ function crossed502(x,y,z,dx,dz){
+  // Two offset rungs form the spinning blade's metallic X, not a radial pop.
+  for(let i=0,n=LOW?4:8;i<n;i++){
+   const a=i&1?1:-1,j=(i>>1)&1?1:-1,v=i<4?1.0:.54,side=.12*v*a;
+   PA.emit(x+dz*side,y+.12*v*j*a,z-dx*side,
+    dx*.64+dz*(a*v*3.9),j*a*v*2.75+.5,dz*.64-dx*(a*v*3.9),
+    .245+.03*v,.081+.034*v,i<4?blade:iron,1.9,1.65,-.4,.71);
+  }
+ }
+ function crown502(x,y,z,dx,dz){
+  // A compact centre and two upward offshoots leave the attack direction clear.
+  for(let i=0,n=LOW?4:7;i<n;i++){
+   const u=2*i/(n-1)-1,a=Math.abs(u),side=u*.17;
+   PA.emit(x+dz*side,y+.15*(1-a),z-dx*side,
+    dx*(1.25+.82*a)+dz*u*1.9,2.35+2.52*(1-a),dz*(1.25+.82*a)-dx*u*1.9,
+    .265+.09*(1-a),.103+.054*(1-a),a<.55?heart:coal,7.2,1.7,-.48,.63);
+  }
+ }
+ ON.add('hit',(e,s,dmg,crit,o)=>{
+  if(!(dmg>0)||MODE!=='play'||!P||P.dead||!e||!s||e.dummy10||e.pvp!=null||s.cosm||s.call||NET.cosm||
+    (Z?.kind!=='dungeon'&&Z?.kind!=='map')||!FX13.on||SET.nf12||KOR182.reduce.matches||shown502.has(s)||
+    !Number.isFinite(e.x)||!Number.isFinite(e.z)||PA.alive>=PA.n*.60||!o?.cue262)return;
+  const sword=P.cls==='sovalye'&&s.key==='s_kilic'&&o.arrow281==='sword'&&o.kb===3;
+  const breath=P.cls==='cadi'&&s.key==='c_ejder'&&o.kb===3&&typeof o.noLuck==='boolean'&&o.arrow281==null;
+  if(!sword&&!breath)return;
+  let dx=e.x-o.fx,dz=e.z-o.fz,len=Math.hypot(dx,dz);
+  if(!Number.isFinite(len)||len<.001){dx=Math.sin(P.face||0);dz=Math.cos(P.face||0);len=1;}
+  dx/=len;dz/=len;
+  const r=Math.min(.40,Math.max(.13,(e.r||.45)*.58));
+  const x=e.x-dx*r,z=e.z-dz*r,y=Math.max(.50,Math.min(1.58,(sword?.875:.67)*(e.d?.sc||1)));
+  shown502.add(s);
+  if(sword)crossed502(x,y,z,dx,dz);else crown502(x,y,z,dx,dz);
+ },-3,'temas502');
 }
 
 })();

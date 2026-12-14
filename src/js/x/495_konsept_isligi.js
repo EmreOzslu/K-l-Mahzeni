@@ -1,23 +1,26 @@
-/* Konsept işliği — yüksek seviye üç damga. Orijinal taban ve animasyon
+/* Konsept işliği — beş kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
 function finish495(d,rar,ref,row){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
  const crown=d.cls==='cadi'&&d.slot==='helm'&&d.il===100&&d.f===4;
  const staff=d.cls==='cadi'&&d.slot==='weapon'&&d.il===100&&d.f===3&&d.m==='staff';
- if(!knight&&!crown&&!staff)return null;
+ const kiln=d.cls==='sovalye'&&d.slot==='weapon'&&d.level===50&&d.f===0;
+ const coast=d.cls==='cadi'&&d.slot==='helm'&&d.il===10&&d.f===0;
+ const weapon=staff||kiln,iron=knight||kiln;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
- const root=staff?0:find(knight?'spine_03':'head');
+ const root=weapon?0:find(knight?'spine_03':'head');
  if(root<0||!row)return null;
  const pos=[],col=[],ix=[],si=[],sw=[],c=new T.Color();
  let arm=root,blend=0;
- const dark=knight?0x252329:0x252c44,steel=knight?0x5a5150:0x65758e,
-  edge=knight?0xb98059:0xc6d4e8,core=knight?0xff7b32:0xbad8ff;
+ const dark=iron?0x252329:0x252c44,steel=iron?0x5a5150:0x65758e,
+  edge=iron?0xb98059:0xc6d4e8,core=iron?0xff7b32:0xbad8ff;
  const polish=.81+.067*rar;
  function v(q,t,g=1){
   const i=pos.length/3;pos.push(...q);
   c.setHex(t).convertSRGBToLinear();col.push(c.r*g,c.g*g,c.b*g);
-  if(!staff){si.push(root,arm,0,0);sw.push(1-blend,blend,0,0);}
+  if(!weapon){si.push(root,arm,0,0);sw.push(1-blend,blend,0,0);}
   return i;
  }
  // Each sweep has a true four-sided section. Input normals are local
@@ -82,6 +85,34 @@ function finish495(d,rar,ref,row){
    beam([[s*.110,a+.025,.058],track[1],track[3]],.0085,.008,steel,edge,[0,0,1]);
   }
   gem(0,a+.137,.112,.029,.047,.023);
+ }else if(kiln){
+  // A forged crossguard from the gate latch: offset square quillons
+  // enclosing two square apertures. No change beyond the existing blade tip.
+  for(const sign of [-1,1]){
+   const side=pts=>pts.map(([x,z])=>[sign*x,0,z]);
+   beam(side([[0,.065],[.067,.064],[.121,.05],[.131,.024]]),.023,.016,dark,steel,[0,1,0]);
+   beam(side([[.055,.055],[.064,.099],[.118,.098],[.132,.055]]),.009,.009,steel,edge,[0,1,0]);
+   beam(side([[.111,.042],[.127,.031],[.149,.035]]),.016,.014,dark,edge,[0,1,0]);
+  }
+  beam([[0,0,.048],[0,0,.095],[0,0,.149]],.023,.014,steel,edge,[0,1,0]);
+ }else if(coast){
+  // Thin asymmetric fisher's brim well above the eyes. One ring and
+  // a crooked peak produce a soft traveling silhouette, not a crown.
+  const h=row[2],rim=0x688289,cloth=0x2d3945,fold=0x4e6570;
+  const outer=[],inner=[],top=[];
+  for(let k=0;k<16;k++){
+   const a=k*Math.PI/8,x=Math.cos(a),z=Math.sin(a),droop=.024*z+.013*x;
+   outer.push(v([x*.174,h+.128+droop,z*.155+.019],rim,.81));
+   inner.push(v([x*.108+.008,h+.153+droop*.51,z*.107+.013],cloth,1));
+   top.push(v([x*.068+.026,h+.199+droop*.2,z*.061-.012],fold,1));
+  }
+  const peak=v([.045,h+.228,-.027],fold,.96);
+  for(let k=0;k<16;k++){
+   const n=(k+1)%16;
+   ix.push(outer[k],inner[k],outer[n],outer[n],inner[k],inner[n],
+    inner[k],top[k],inner[n],inner[n],top[k],top[n],top[k],peak,top[n]);
+  }
+  beam([[-.025,h+.144,.124],[.011,h+.14,.129],[.039,h+.148,.121]],.008,.005,steel,rim);
  }else{
   // Original staff axis +Z. The faceted gem floats in the fork's negative
   // space; all geometry stays inside the production staff finish extent.
@@ -101,7 +132,7 @@ function finish495(d,rar,ref,row){
  g.name=d.id;g.userData.konsept495=true;
  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
  g.setAttribute('color',new T.Float32BufferAttribute(col,3));
- if(!staff){g.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));}
+ if(!weapon){g.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));}
  g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();
  return g;
 }
