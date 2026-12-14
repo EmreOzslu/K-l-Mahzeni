@@ -15,3 +15,7 @@ Yedinci pafta, mevcut özgün 2B sanatından 44 şeffaf hücre taşır. Ortak ta
 ## 552 · Kalan kategori boşlukları
 
 110 mevcut çizim, daha önceki atlaslarda eksik kalan silah, eldiven, kemer, özel ekipman, destek, tılsım ve geçit taşı türlerini kapsar. Çanta ve eşya gösteren esnafta PNG önceliklidir; daha önce eşleşen gerçek model portreleri değişmez. Kimliği gizli eşyanın adı değil, içi görünmeyen bir kese gösterilir. Bu kaynaklar kategori/oyunun mevcut eşleşmeleridir; her eşya kaydı için ayrı 3B model veya ayrı çizim değildir. İki sayfa erişilemezse uygulama mevcut güvenli simgeye döner.
+
+## 554 · Onaylanan resim dilinden portreler
+
+Onaylı tek paftadan 97 şeffaf parça ayrıldı: 60 donanım ve takı resmi, 37 silah/sarf resmi. Çanta, gerçek seçili koleksiyon görünümünü, tanımlanmamış eşyayı ve özel eşsiz portreyi korur. Tanınan normal zırh, başlık, çizme, eldiven, kemer ve uygun silahlar tür, malzeme ve seviyesine göre onaylı resim ailesini kullanır. Bu portreler temsilîdir; örneğin hançere geniş kılıç veya tanımsız iksire renkten etki atanmaz. Nadirlik çerçevesi ayrı kalır. Test: `python tools/tests/painted554_web.py`.

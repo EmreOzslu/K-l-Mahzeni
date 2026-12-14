@@ -144,10 +144,12 @@ const EMANET520=(()=>{
  }
  return Object.freeze({items,build,match});
 })();
+let kmEmanetActive520;
 {
  // The appearance belongs to this exact inventory object only. The WeakMap
  // is deliberately not serialised; no costume can be sold as extra loot.
  const chosen=new WeakMap(),rigs=new WeakMap(),owners=new WeakSet(),cache=new Map();
+ kmEmanetActive520=it=>chosen.has(it);
  const ledger=EMANET520,slots=['weapon','armor','helm'];
  let seed=0x520b710;
  function geometry(d,ref){
