@@ -3,7 +3,7 @@
  'use strict';
  const marker=document.querySelector('meta[name="km-beta-save-scope"]');
  const scope=marker?.content||'';
- const fail=()=>{window.stop();location.replace('/signin.html');throw new Error('Verified save scope unavailable');};
+ const fail=()=>{window.stop();location.replace('/signin.html?session=storage');throw new Error('Verified save scope unavailable');};
  if(!/^[a-f0-9]{64}$/.test(scope))return fail();
  const prefix='km-cf-isolated-v1:'+scope+':';
  let backing, native;

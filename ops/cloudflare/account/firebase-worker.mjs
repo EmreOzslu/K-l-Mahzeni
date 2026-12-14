@@ -62,6 +62,31 @@ async function smallJson(req) {
  const rd=req.body.getReader(),bytes=new Uint8Array(2048);let len=0;
  try{for(;;){const {done,value}=await rd.read();if(done)break;if(len+value.length>2048){await rd.cancel();return;}bytes.set(value,len);len+=value.length;}return JSON.parse(td.decode(bytes.subarray(0,len)));}catch{return;}
 }
+async function readFinishForm(req){
+ if(!/^application\/x-www-form-urlencoded(?:;|$)/i.test(req.headers.get('content-type')||'')||!req.body||Number(req.headers.get('Content-Length')||0)>13000)return;
+ const rd=req.body.getReader(), buf=new Uint8Array(13000);let len=0;
+ try{
+  for(;;){const {done,value}=await rd.read();if(done)break;if(len+value.length>buf.length){await rd.cancel();return;}buf.set(value,len);len+=value.length;}
+  const p=new URLSearchParams(td.decode(buf.subarray(0,len)));
+  if(p.getAll('ticket').length!==1||p.getAll('intent').length!==1||![...p.keys()].every(k=>k==='ticket'||k==='intent'))return;
+  if(!['owner','game'].includes(p.get('intent')))return;
+  return {token:p.get('ticket'),owner:p.get('intent')==='owner'};
+ }catch{return;}
+}
+const toLocation=(path,headers={})=>new Response(null,{status:303,headers:{Location:path,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer',...headers}});
+async function startSession(req,env,id,{ownerOnly=false,navigate=false}={}){
+ const failed=(code,status)=>navigate?toLocation('/signin.html?'+(ownerOnly?'mode=owner&':'')+'problem='+code):j({error:code},status);
+ if(!id)return failed('verification_required',401);
+ if(ownerOnly&&!ownerAllowed(id,env))return failed('owner_account_required',403);
+ if(!await allowed(id,env))return failed('not_approved',403);
+ const key=await signKey(env);if(!key)return failed('unavailable',503);
+ const ttl=Math.min(1800,id.exp-now());if(ttl<=0)return failed('expired',401);
+ const v=to(te.encode(JSON.stringify({v:1,sub:id.sub,email:id.email,origin:new URL(req.url).origin,exp:now()+ttl})));
+ const tag=to(new Uint8Array(await crypto.subtle.sign('HMAC',key,te.encode(v))));
+ const isAdmin=ownerAllowed(id,env),hdr={'Set-Cookie':cookie(v+'.'+tag,ttl)};
+ if(navigate)return toLocation(ownerOnly?'/yonetim':'/?giris=1',hdr);
+ return j({isAdmin,expiresIn:ttl,landing:isAdmin?'/yonetim':'/'},200,hdr);
+}
 export default {async fetch(req,env){
  const url=new URL(req.url),p=url.pathname;
  try {
@@ -82,18 +107,17 @@ export default {async fetch(req,env){
    if(r.meta?.changes===0&&!await env.ASKS.prepare('SELECT 1 FROM access_requests WHERE email=?').bind(id.email).first())return j({error:'request_limit'},429);
    return j({accepted:true},202);
   }
+  if(p==='/api/session/finish'){
+   if(req.method!=='POST')return j({error:'method'},405);
+   if(!sameOrigin(req))return j({error:'origin'},403);
+   const data=await readFinishForm(req);
+   if(!data)return j({error:'invalid'},400);
+   return startSession(req,env,await verifyToken(data.token),{ownerOnly:data.owner,navigate:true});
+  }
   if(p==='/api/session'&&req.method==='POST'){
    if(!sameOrigin(req))return j({error:'origin'},403);
    const a=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(req.headers.get('authorization')||'');
-   const id=a&&await verifyToken(a[1]); if(!id)return j({error:'verification_required'},401);
-   if(req.headers.get('X-KM-Owner-Login')==='1'&&!ownerAllowed(id,env))return j({error:'owner_account_required'},403);
-   if(!await allowed(id,env))return j({error:'not_approved'},403);
-   const key=await signKey(env);if(!key)return j({error:'unavailable'},503);
-   const ttl=Math.min(1800,id.exp-now());if(ttl<=0)return j({error:'expired'},401);
-   const v=to(te.encode(JSON.stringify({v:1,sub:id.sub,email:id.email,origin:url.origin,exp:now()+ttl})));
-   const tag=to(new Uint8Array(await crypto.subtle.sign('HMAC',key,te.encode(v))));
-   const isAdmin=ownerAllowed(id,env);
-   return j({isAdmin,expiresIn:ttl,landing:isAdmin?'/yonetim':'/'},200,{'Set-Cookie':cookie(v+'.'+tag,ttl)});
+   return startSession(req,env,a&&await verifyToken(a[1]),{ownerOnly:req.headers.get('X-KM-Owner-Login')==='1'});
   }
   if(p==='/api/session'&&req.method==='DELETE'){
    if(!sameOrigin(req))return j({error:'origin'},403);

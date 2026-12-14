@@ -47,3 +47,7 @@ Private beta gameplay integration (local candidate)
 Owner-only sign-in: `/signin.html?mode=owner`. This view never creates an account. The owner header only adds a server-side restriction: verified existing owner UID + email are still required before issuing a cookie. The Firebase reset control is explicitly user-triggered and gives the same confirmation for existing and unknown accounts; it never creates a different UID or changes the save tables. Testers use the existing `/signin.html` path.
 
 After a verified sign-in the server issues the HttpOnly cookie and the browser opens a fixed role destination: `/yonetim` (owner) or `/` (approved testers). The owner page checks the same verified UID on the Worker, and cookie failures send users to an explicit recovery screen instead of silently looping. No permissions or save records are migrated.
+
+Browser sign-in finishes with a same-origin top-level form POST to `/api/session/finish` and a 303 plus the secure session cookie in one response. The URL never contains the Firebase token. Normal sign-in opens the game even for the owner (unchanged owner privileges); explicit owner sign-in opens `/yonetim`. Local-storage restrictions report separately from missing authentication.
+
+The packaged beta installs its cloud-save bridge *inside* the game closure (where the title state and slot functions live). The account client returns the verified account ID to that bridge. The game smoke test opens the real packaged menu, opens cloud saves and advances to character selection in desktop and phone-sized Chromium.

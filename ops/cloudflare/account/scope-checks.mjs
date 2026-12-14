@@ -21,5 +21,5 @@ A.localStorage.other='value';assert.equal(A.localStorage.other,'value');assert.e
 A.localStorage.clear();assert.equal(A.localStorage.getItem(slot),null);
 assert.equal(old.getItem(slot),'legacy');assert.equal(B.localStorage.getItem(slot),'b');
 const bad=ctx('bad');assert.throws(()=>vm.runInNewContext(src,bad));
-assert.equal(bad.location.path,'/signin.html');
+assert.equal(bad.location.path,'/signin.html?session=storage');
 console.log('10 isolated storage VM checks passed');

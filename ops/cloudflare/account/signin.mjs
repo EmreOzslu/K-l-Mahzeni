@@ -5,8 +5,11 @@ let busy=false, apiKey, google, pending;
 const params=new URLSearchParams(location.search);
 const applying=params.get('apply')==='google';
 const dashboard=location.pathname==='/yonetim';
+const accountMode=!applying&&params.get('mode')==='account';
 const ownerMode=dashboard||(!applying&&params.get('mode')==='owner');
 const noSession=params.get('session')==='missing';
+const noStorage=params.get('session')==='storage';
+const problem=params.get('problem');
 if(ownerMode){
  document.querySelector('h1').textContent=dashboard?'Sahip paneli':'Oyun sahibi girişi';
  $('intro').textContent='Mevcut oyun sahibi hesabınla giriş yap. Bu ekrandan testçi kaydı veya yeni sahip hesabı oluşturulmaz.';
@@ -23,6 +26,8 @@ if(applying){
  $('register').hidden=true;
 }
 
+if(noStorage)status('Tarayıcı oyun kayıtları için cihaz depolamasına izin vermiyor. Safari’de normal bir sekmede aç.');
+if(problem&&['verification_required','owner_account_required','not_approved','unavailable','expired'].includes(problem))status(explain({code:problem}));
 if(noSession)status('Oturum bu tarayıcıda bulunamadı. Bağlantıyı Safari veya Chrome’da normal bir sekmede açıp tekrar giriş yap.');
 if(dashboard){$('signin').hidden=true;$('intro').textContent='Oturum doğrulanıyor…';}
 const canonicalEmail=value=>typeof value==='string'?value.trim().toLowerCase():'';
@@ -120,7 +125,8 @@ function explain(e){
  if(e.code==='EMAIL_EXISTS')return 'Yeni hesap oluşturulamadı. Daha önce bu adresi kullandıysan giriş yap veya Şifremi unuttum’a dokun.';
  if(/WEAK_PASSWORD|PASSWORD_DOES_NOT_MEET/.test(e.code))return 'Daha güçlü bir şifre seç.';
  if(e.code==='request_limit')return 'Bugünkü başvuru sınırı doldu. Yarın tekrar dene.';
- if(e.http===503)return 'Hesap servisi şu anda hazır değil.';
+ if(e.code==='expired')return 'Girişin süresi doldu. Tekrar giriş yap.';
+ if(e.http===503||e.code==='unavailable')return 'Hesap servisi şu anda hazır değil.';
  return e.message||'İşlem tamamlanamadı.';
 }
 async function lock(work){if(busy)return;busy=true;const buttons=[...document.querySelectorAll('button:not([disabled])')];for(const b of buttons)b.disabled=true;try{await work();}catch(e){status(explain(e));}finally{busy=false;for(const b of buttons)b.disabled=false;}}
@@ -161,15 +167,17 @@ async function start(create){
  await openBeta(token,linkFailed);
 }
 async function openBeta(token,linkFailed=false){
- if(typeof token!=='string')throw new Error('Giriş sunucusu geçerli oturum döndürmedi.');
- const a=await json('/api/session',{method:'POST',headers:{Authorization:'Bearer '+token,...(ownerMode?{'X-KM-Owner-Login':'1'}:{})}});
- if(typeof a.expiresIn!=='number'||a.expiresIn<=0)throw new Error('Beta oturumu açılamadı.');
- if(ownerMode&&!a.isAdmin)throw Object.assign(new Error(),{code:'owner_account_required'});
+ if(typeof token!=='string'||!token)throw new Error('Giriş sunucusu geçerli oturum döndürmedi.');
+ // Top-level, same-site POST: the browser receives the cookie and game redirect
+ // in a single navigation. The Firebase token stays out of URLs/storage.
  status(linkFailed?'Şifre doğrulandı. Google bağlanamadı; sayfan açılıyor…':'Giriş doğrulandı. Sayfan açılıyor…');
- const landing=a.isAdmin===true?'/yonetim':'/';
- if(a.landing&&a.landing!==landing)throw new Error('Hesap yönü doğrulanamadı.');
- location.replace(landing==='/'?'/?giris=1':landing);
+ const form=document.createElement('form');form.method='POST';form.action='/api/session/finish';form.hidden=true;
+ for(const [name,value] of [['ticket',token],['intent',ownerMode?'owner':'game']]){
+  const input=document.createElement('input');input.type='hidden';input.name=name;input.value=value;form.append(input);
+ }
+ document.body.append(form);form.submit();
 }
+
 function row(list,email,label,next){
  const li=document.createElement('li'),txt=document.createElement('span'),b=document.createElement('button');
  txt.textContent=email;b.textContent=label;b.type='button';
@@ -210,8 +218,12 @@ try{
  if(dashboard){
   if(!who.isAdmin)location.replace('/signin.html?mode=owner');
   else await show(who);
+ }else if(accountMode){
+  await show(who);
+ }else if(noStorage){
+  status('Oturumun açık, ancak tarayıcı oyun kayıtları için depolamaya izin vermiyor. Safari’de normal bir sekmede aç.');
  }else if(who.isAdmin||!ownerMode){
-  location.replace(who.isAdmin?'/yonetim':'/?giris=1');
+  location.replace(ownerMode?'/yonetim':'/?giris=1');
  }else status('Bir testçi oturumu açık. Sahip hesabıyla giriş yapabilirsin.');
 }catch(e){
  if(dashboard&&e.http===401)location.replace('/signin.html?mode=owner&session=missing');

@@ -10,7 +10,7 @@ export async function createAccountSaves({fetchFn=fetch,keyForSlot,storage=local
  const pocket=(slot)=>'km-cf-v1:'+encodeURIComponent(user.accountId)+':'+slot;
  async function checkUser(){const now=await request('/api/account');if(now.accountId!==user.accountId)throw new Error('Account changed; switch from the title screen');}
  return Object.freeze({
-  email:user.email, isAdmin:user.isAdmin,
+  email:user.email, isAdmin:user.isAdmin, accountId:user.accountId,
   async load(slot){await checkUser();const r=await request('/api/saves/'+slot);snapshots.set(slot,r);return r;},
   async push(slot,revision,data){await checkUser();const r=await request('/api/saves/'+slot,{method:'PUT',headers:{'Content-Type':'application/json','X-KM-Save-Account':user.accountId},body:JSON.stringify({rev:revision,data})});snapshots.set(slot,{rev:r.rev,data});if(data===null)storage.removeItem(pocket(slot));else storage.setItem(pocket(slot),data);return r;},
   async pullToGame(slot,{overwrite=false}={}){

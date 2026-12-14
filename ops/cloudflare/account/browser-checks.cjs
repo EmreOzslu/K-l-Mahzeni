@@ -6,7 +6,7 @@ const fs=require('node:fs');
  const a='a'.repeat(64),b='b'.repeat(64), src=fs.readFileSync(__dirname+'/save-scope.js');
  const s=createServer((req,res)=>{
   if(req.url==='/save-scope.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end(src);}
-  if(req.url==='/old'||req.url==='/signin.html'){res.writeHead(200,{'Content-Type':'text/html'});return res.end('<title>legacy</title>');}
+  if(req.url==='/old'||req.url.startsWith('/signin.html')){res.writeHead(200,{'Content-Type':'text/html'});return res.end('<title>legacy</title>');}
   const scope=req.url==='/a'?a:req.url==='/b'?b:'bad';
   res.writeHead(200,{'Content-Type':'text/html'});
   res.end('<meta name="km-beta-save-scope" content="'+scope+'"><script src="/save-scope.js"></script><script>window.booted=!!window.__kmVerifiedSaveScope;if(window.booted)window.initial=localStorage.getItem("kulmahzeni_e20261213_s0")</script>');
@@ -27,7 +27,7 @@ const fs=require('node:fs');
   await p.evaluate(()=>localStorage.clear());
   await p.goto(base+'/b');assert.equal(await p.evaluate(()=>window.initial),'account-b');
   await p.goto(base+'/old');assert.equal(await p.evaluate(k=>localStorage.getItem(k),k),'old-record');
-  await p.goto(base+'/bad');await p.waitForURL(base+'/signin.html');assert.equal(await p.evaluate(()=>window.booted),undefined);
+  await p.goto(base+'/bad');await p.waitForURL(base+'/signin.html?session=storage');assert.equal(await p.evaluate(()=>window.booted),undefined);
   console.log('10 real Chromium scope checks passed');
  }finally{await browser.close();s.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

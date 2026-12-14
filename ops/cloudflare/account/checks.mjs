@@ -29,6 +29,7 @@ assert.deepEqual(await (await req('/api/saves/0',admin)).json(),{rev:2,data:null
 const store=new Map([['slot-0','{"lvl":4}']]);const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
 let active=p;
 const api=await createAccountSaves({fetchFn:(url,init)=>req(url,active,init),keyForSlot:i=>'slot-'+i,storage});
+assert.equal(typeof api.accountId,'string','verified account identifier must reach the game bootstrap');
 assert.equal((await api.pullToGame(0)).conflict,true);
 assert.equal((await api.pushFromGame(0)).rev,1);
 active=admin;await assert.rejects(api.pushFromGame(0),/Account changed/);

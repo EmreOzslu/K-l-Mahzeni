@@ -16,7 +16,9 @@ s=s.replace(head[0],head[0]+before);
 const start=once(/<div class="ov" id="startO">\s*<div>/,'main menu');
 s=s.replace(start[0],start[0]+'<p id="kmBrorest" style="margin:0 auto 10px;color:#d5b67a;font:600 12px system-ui,sans-serif;letter-spacing:.13em">SUNUCU / SERVER · BROREST</p>');
 
-s=s.replace(body[0],`<script>
+// slotKey, SLOT and MODE are private to the enclosing game bundle.
+const endGame=once(/\n\}\)\(\);\s*<\/script>\s*<\/body>/i,'final game closure');
+s=s.replace(endGame[0],`
 if (!window.__kmVerifiedSaveScope) throw new Error('Missing verified save scope');
 const brorest=document.getElementById('kmBrorest'),front=document.querySelector('#startO .fr5logo');
 if(brorest&&front)front.before(brorest);
@@ -24,5 +26,6 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-</script><script src="/gameplay-save.mjs" type="module"></script>`+body[0]);
+`+endGame[0]);
+s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,s,{flag:'wx'});

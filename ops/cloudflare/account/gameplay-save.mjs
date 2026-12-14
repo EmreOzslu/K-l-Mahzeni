@@ -40,7 +40,7 @@ if(typeof window!=='undefined')try{
  const select=txt('select',''),label=txt('label','Karakter yuvası');select.id='kmCloudSaveSlot';label.htmlFor=select.id;
  for(let i=0;i<16;i++){const o=txt('option','Yuva '+(i+1));o.value=String(i);select.append(o);}
  const s=txt('p',''), info=txt('p','İndirilen kayıt yalnız bu hesaba ayrılmış cihaz alanına yazılır. Eski hesapların veya misafirlerin kayıtları değiştirilmez.');s.setAttribute('role','status');
- const up=txt('button','Buluta kaydet'), down=txt('button','Buluttan getir'), close=txt('button','Kapat'), account=txt('a','Hesabı yönet');account.href='/signin.html';
+ const up=txt('button','Buluta kaydet'), down=txt('button','Buluttan getir'), close=txt('button','Kapat'), account=txt('a','Hesabı yönet');account.href=cloud.isAdmin?'/yonetim':'/signin.html?mode=account';
  up.type=down.type='button';close.type='submit';
  form.append(txt('h2','Bulut kayıtları'),txt('p',cloud.email),label,select,info,up,down,close,account,s);
  p.append(form);document.body.append(p);
@@ -76,6 +76,17 @@ if(typeof window!=='undefined')try{
   finally{busy=false;up.disabled=down.disabled=false;select.disabled=false;}
  };
  up.onclick=()=>act('up');down.onclick=()=>act('down');
+ const badge=document.getElementById('fr5acc');
+ if(badge){
+  const stamp=()=>{
+   badge.classList.add('on');
+   const title=badge.querySelector('b'),subtitle=badge.querySelector('small');
+   const label=cloud.isAdmin?'Sahip oturumu':'Beta oturumu';
+   if(title&&title.textContent!==label)title.textContent=label;
+   if(subtitle&&subtitle.textContent!=='Bulut kayıtları')subtitle.textContent='Bulut kayıtları';
+  };
+  stamp();new MutationObserver(stamp).observe(badge,{childList:true});
+ }
  const recovered=await restoreEmptySlots({cloud,game,safety:window.__kmRestoreSafety});
  if(recovered.restored){
   const n=txt('p',recovered.restored+' bulut kaydı boş yuvalara getirildi.');
