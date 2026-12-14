@@ -2,17 +2,17 @@
    Yeni metne uymayan eski ses ve kelime zamanlarını oynatma. */
 {
  const script=[
-  [1,'Kül Limanı yolcuları! Uyanın. Varilleri birazdan çözecekler. Hadi, yukarı!','Ash Harbour! On your feet, travellers. They’re about to unlash the casks. Up you come!'],
-  [3,'İlk seferin mi? Direğin bu yanında kal. Vinç o sandıkları kaldırınca altından geçilmez.','First crossing? Stay on this side of the mast. Once the crane lifts those crates, keep clear.'],
-  [4,'Tuz, un, kandil yağı… Kalenin bir aylık erzağı. Bir de siz. Bu sabah beş kişi saydım.','Salt, flour, lamp oil… A month’s supplies for the keep. And you lot. I counted five this morning.'],
-  [5,'Dönüşte de sayarım. Kül Kalesi’nin avlusunda bir kuyu var. Aşağı inenlerin hepsi bu gemiye yetişemiyor.','I count again on the way back. There’s a well in the courtyard of Ash Fortress. Some who go down never make the return crossing.'],
-  [6,'Ağabeyim son seferde şu korkuluğa adını kazıdı. Dönüşte kalkanı buradaydı. Kendi yoktu.','My brother carved his name into this rail last voyage. On the way back his shield was here. He wasn’t.'],
-  [7,'Dün gece aşağıdan seslenmiş. Kuyunun başındaki nöbetçi öyle diyor. Benim çocukluk adımı nereden bilsin ki?','The sentry at the well says my brother called out last night. How else would the sentry know what he used to call me?'],
-  [8,'Bu arada, adım Thyra. Limandan kaleye yolcu götürürüm. İlk inişinde de sana ben yol göstereceğim.','By the way, I’m Thyra. I guide travellers from the harbour to the keep. I’ll guide you on your first descent, too.'],
-  [9,'Bak… Bir. İki. Fenerci yolu açtı. Halatlar gerilene kadar burada bekle.','Look… One. Two. The keeper’s cleared us in. Wait here until the lines are taut.'],
-  [10,'Hamallar çarşıya gider. Sen benimle gel. Avluda sarı oku izle, seni Kül Kuyusu’na götürür.','The porters go to market. Come with me. In the courtyard, follow the yellow arrow to the Ash Well.'],
-  [11,'Kuyuya yaklaşınca giriş işaretini göreceksin. Hazır olduğunda onu seç. İlk inişte iksirini elinin altında tut.','Get close to the well and you’ll see the entrance prompt. Select it when you’re ready. Keep a potion handy on your first descent.'],
-  [12,'Dönüşte de beş kişi sayayım, olur mu?','Let me count five on the way back, will you?']
+  [1,'Kalkın bakalım! Hamallar birazdan şu varilleri yuvarlayacak. Paranızı almadan ezilmeyin.','Up you get! The porters are about to roll those barrels out. Don’t get flattened before payday.'],
+  [3,'İkiniz borç kapatmaya gelmişsiniz. Biri dükkân açacakmış. Sen? … Dur, tahmin edeyim. Bir seferlik altın yeter, öyle mi?','Two of you have debts. One wants a shop. And you? … Let me guess. One good haul and you’re done?'],
+  [4,'Bu sabah beş yolcu, kırk fıçı yağ saydım. Dönüşte fıçılar boş gider. Ambarı sizin çıkardığınız mallarla doldururuz.','Five passengers, forty casks of oil this morning. The casks go back empty. We fill the hold with what you bring up.'],
+  [5,'Çarşıda tüccar ganimete altın verir. Demirciyse eski bir zırhı söker, parçalarıyla üstündekini güçlendirirsin.','The merchants pay gold for loot. The smith can break down old armour. Use the parts to improve what you wear.'],
+  [6,'Ağabeyim ilk kazancıyla anneme bir ev aldı. İkinci inişinden sonra bana bir tek kalkanını getirdiler.','My brother bought our mother a house with his first haul. After his second descent, all they brought me was his shield.'],
+  [7,'O yüzden sana da aynı şeyi söyleyeceğim. Çantan dolduysa dön. Bir sandık daha açacağım diye elindekinden olma.','So I’ll tell you what I told him. When your pack is full, come back. Don’t risk what you have for one more chest.'],
+  [8,'Bu arada, adım Thyra. Sizi ben getirdim, çıkış yolunu da ben göstereceğim. Şu sarı işaretler benim.','By the way, I’m Thyra. I brought you here and I’ll show you the way out. Those yellow markers are mine.'],
+  [9,'Bir… iki. Fenerci bizi gördü. Şimdi küpeşteden çekilin. İlk halat hep buraya düşer.','One… two. The keeper’s spotted us. Step away from the rail now. The first line always lands right here.'],
+  [10,'İskelede her birinize basit bir silah verilecek. Avluya çıkınca sarı oku izle. Gerisi sana kalmış.','You’ll each get a basic weapon on the quay. Follow the yellow arrow in the courtyard. The rest is up to you.'],
+  [11,'İlk bulduğun silahı hemen satma. Önce elindekiyle kıyasla. Daha iyiyse kuşan, eskisini dönüşte satarsın.','Don’t sell the first weapon you find. Compare it with yours. If it’s better, equip it and sell the old one on your return.'],
+  [12,'Hadi, kazancınız bol olsun. Dönüşte de beşinizi birden saymak istiyorum.','Go make your fortune. I want to count all five of you on the way home.']
  ];
  for(const [i,tr,en] of script){
   const line=SHIP_LINES176[i];

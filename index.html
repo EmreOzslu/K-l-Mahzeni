@@ -39695,14 +39695,51 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   }`}));
  const spill=mesh(hold,plate,pool,-.06,.006,-.33,2.05,2.96,1);spill.rotation.x=-Math.PI/2;
  const stools=[],bands=[],staves=[];
- for(const [x,z,yaw] of [[-.76,1.10,2.93],[-1.83,-.45,1.46],[-1.64,1.98,2.38],[.58,1.94,3.45],[1.84,.42,-1.81]]){
-  stools.push([x,.17,z,.57,.34,.52,0,yaw]);
+ const castSeats=[[-1.83,-.45,1.46],[-1.69,1.46,2.38],[.85,1.94,3.45],[1.84,.42,-1.81]];
+ for(const [x,z,yaw] of [[-.76,1.10,2.93],...castSeats]){
+  stools.push([x,.327,z,.572,.046,.504]);
   const X=x-Math.sin(yaw)*.61,Z=z-Math.cos(yaw)*.61;
   staves.push([X,.57,Z,.392,1.14,.392]);
   for(const y of [.065,.24,.89,1.082])bands.push([X,y,Z,.406,.051,.406]);
  }
  inst(hold,box,quilt,stools);inst(hold,round,hwood,staves);inst(hold,round,iron,bands);
- const holdLight=lantern(hold,-1.70,1.37,-.55,1.14);
+ // Yük ambarı. Fıçı başları, ipler ve takozlar tekil çizimler yerine
+ // malzeme başına tek seferde çizilir.
+ const lids=[],hoops=[],timber=[],ties=[],rivets=[];
+ const ropeRing=G(new T.TorusGeometry(1,.044,5,24));
+ for(const [x,,z] of staves){
+  lids.push([x,1.143,z,.365,.016,.365]);
+  for(let i=0;i<10;i++){
+   const angle=i*Math.PI/5;
+   rivets.push([x+.405*Math.sin(angle),.89,z+.405*Math.cos(angle),.016,.016,.016]);
+  }
+  for(let i=0;i<3;i++)hoops.push([x,.53+i*.034,z,.404,.404,.404,Math.PI*.5]);
+ }
+ for(const [x,z] of [[-.76,1.1],...castSeats]){
+  for(const d of [-1,1]){
+   timber.push([x,.17,z+d*.253,.62,.34,.038,0,0,0,stain()]);
+   timber.push([x+d*.29,.17,z,.036,.34,.48,0,0,0,stain()]);
+   ties.push([x+d*.207,.178,z,.033,.355,.552]);
+  }
+ }
+ for(const z of [-4.21,-3.35,-2.55]){
+  const h=z===-3.35?2:1;
+  for(let j=0;j<h;j++){
+   timber.push([-1.42,.38+j*.755,z,.89,.75,.77,0,0,0,0x95785e]);
+   for(const dx of [-.32,.32])ties.push([-1.42+dx,.38+j*.755,z,.05,.768,.785]);
+  }
+ }
+ inst(hold,round,hwood,lids);inst(hold,box,plank,timber);inst(hold,box,iron,ties);
+ inst(hold,ropeRing,hemp,hoops);inst(hold,ball,bronze,rivets);
+ // Arka bölmedeki yük ağı ve üst kotta asılı gemici halatları.
+ const net=[];
+ for(const d of [-1,1])for(let i=-4;i<=4;i++){
+  const x=i*.44;
+  net.push([x,1.81,3.88+d*.012,.022,2.64,.022,0,0,d*.61]);
+ }
+ inst(hold,box,hemp,net);
+ for(const d of [-1,1])pipe(hold,[[d*2.4,3.4,3.5],[d*2.18,2.22,1.6],[d*2.45,3.45,-1.45],[d*2.18,2.34,-3.1],[d*2.4,3.36,-4.7]],.032,hemp,28);
+ const holdLight=lantern(hold,-1.94,1.66,-.98,.92);
  const endLight=lantern(hold,2.29,2.22,-3.98,.74);
  function barrel(p,x,y,z,k){
   mesh(p,taper,hwood,x,y+.23*k,z,.24*k,.45*k,.24*k);tube(p,hwood,x,y+.49*k,z,.23*k,.07*k);
@@ -39735,7 +39772,12 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const deck=[],balusters=[],nails=[],dCargo=[];
  for(let i=0;i<57;i++){
   const z=(i-28)*.285,w=breadth(z)*1.012;
-  deck.push([0,-.053+.095*Math.pow(Math.abs(z/8.1),4),z,w*2,.11,.278,0,0,0,stain()]);
+  for(const offset of [-.095,0,.095]){
+   const across=breadth(z+offset)*1.012;
+   const join=across*(.5+.16*Math.sin(i*2.24+offset*17));
+   for(const n of [-1,1])deck.push([n<0?join-across:join,-.053+.095*Math.pow(Math.abs(z/8.1),4),z+offset,
+    (n<0?join:across-join)*2-.004,.11,.092,0,0,0,stain()]);
+  }
   if(i%3===0)for(const n of [-1,1])nails.push([n*Math.min(w*.8,1.60),.011,z,.022,.021,.022]);
  }
  for(const n of [-1,1])for(let i=0;i<21;i++){
@@ -39745,6 +39787,17 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  inst(ship,box,plank,deck);inst(ship,box,trim,balusters);inst(ship,round,iron,nails);
  ship.name='Kül kalyonu';ship.scale.set(3,1.6,3);ship.position.z=10;
+ const inlays=[],fasteners=[];
+ for(let j=0;j<48;j++){
+  const z=(j-23.5)*.318,w=breadth(z);
+  for(const n of [-1,1]){
+   const y=.19*Math.pow(Math.abs(z/8.16),4);
+   const yaw=Math.atan2(n*(breadth(z+.08)-breadth(z-.08)),.16);
+   inlays.push([n*w*.985,.298+y,z,.035,.037,.329/Math.cos(yaw),0,yaw]);
+   fasteners.push([n*w*.985,.535+y,z,.039,.047,.052]);
+  }
+ }
+ inst(ship,box,trim,inlays);inst(ship,round,bronze,fasteners);
  const mizzen=group(ship,0,0,3.6),mast=group(ship,0,0,.44);
  mesh(mast,taper,oiled,0,2.67,0,.156,5.74,.155);tube(mast,iron,0,.29,0,.186,.30);
  bx(mast,oiled,0,4.70,0,4.46,.124,.125);tube(mast,iron,0,4.8,0,.197,.105);
@@ -39938,7 +39991,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const motes=new T.Points(airG,motesMat);hold.add(motes);
  /* Gerçek rigler 177'de; sahnenin blokajı 175'te. */
  const actors=group(world);
- const cast=typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce}):null;
+ const cast=typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce,seats:castSeats}):null;
  if(cast){
   if(cast.extras)actors.add(cast.extras);
   if(cast.hero)actors.add(cast.hero);
@@ -39951,16 +40004,16 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   [0,-.16,.94,2.93], [14.15,-.16,.94,2.93], [15.83,.56,-2.13,2.89],
   [16.63,.86,-3.16,Math.PI], [19.14,.86,-5.05,Math.PI], [19.72,.87,-5.19,3.46],
   [21.65,.67,-4.92,-1.13+Math.PI*2], [24.30,.70,-3.92,-1.90+Math.PI*2],
-  [66.9,.70,-3.92,-1.90+Math.PI*2], [69.2,.70,-3.92,3.06], [75.2,.68,-5.04,3.06],
-  [78.3,.68,-5.04,-1.88+Math.PI*2], [100,.68,-5.04,-1.88+Math.PI*2],
+  [72.4,.70,-3.92,-1.90+Math.PI*2], [74.7,.70,-3.92,3.06], [77.4,.68,-5.04,3.06],
+  [79.7,.68,-5.04,-1.88+Math.PI*2], [100,.68,-5.04,-1.88+Math.PI*2],
   [107,.47,-5.62,3.39]
  ];
  const thyraPath=[
   [0,.66,-5.87,0], [4.32,.66,-5.87,0], [5.88,.85,-5.05,-.31], [11.45,.85,-5.05,-.31],
   [12.65,.79,-5.06,-2.93], [13.63,.84,-5.28,-Math.PI], [17.62,.86,-5.29,-Math.PI],
   [18.50,.06,-5.30,-1.78], [21.4,-.40,-4.62,1.24-Math.PI*2], [24.30,-.44,-4.31,1.24-Math.PI*2],
-  [66.9,-.44,-4.31,1.24-Math.PI*2], [68.4,-.44,-4.31,-3.02], [73.7,-.55,-5.44,-3.02],
-  [76.15,-.55,-5.44,1.26-Math.PI*2], [100,-.55,-5.44,1.26-Math.PI*2],
+  [72.4,-.44,-4.31,1.24-Math.PI*2], [73.9,-.44,-4.31,-3.02], [76.8,-.55,-5.44,-3.02],
+  [79.15,-.55,-5.44,1.26-Math.PI*2], [100,-.55,-5.44,1.26-Math.PI*2],
   [105.8,-.85,-5.91,-3.23]
  ];
  function stairProgress175(time,guide){
@@ -39993,16 +40046,16 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  // Plan başına göz, bakış, son göz ve bakış, lens. Kesimler oyuncuyu taşımaz.
  const shots={
-  hold:[1.14,-.51,-2.45,-.23,-.87,.95,.31,-.68,-1.07,-.7,-.68,1.1,38],
-  call:[-.91,-.14,.44,.85,.68,-5.26,.29,.68,-2.39,.86,1.2,-5.18,39],
+  hold:[1.04,-.38,-2.45,-.23,-.87,.95,.31,-.68,-1.07,-.7,-.68,1.1,38],
+  call:[-.11,.18,.22,.85,.68,-5.26,.29,.68,-2.39,.86,1.2,-5.18,39],
   reaction:[.18,-.59,-1.74,-.45,-.81,1.1,.03,-.44,-1.29,-.55,-.65,1.13,37],
   rise:[.77,-.78,-.45,-.74,-.82,1.09,1.27,.07,-1.9,-.16,-.44,.94,43],
-  stairs:[-1.42,.21,2.86,.41,-.68,-.68,-.75,1.22,-1.87,.76,.57,-4.87,48],
+  stairs:[-1.04,.25,2.32,.41,-.68,-.68,-.75,1.22,-1.87,.76,.57,-4.87,48],
   deck:[-26,15,-28,0,3,6,-20,6,-21,0,2.1,1,46],
   look:[3.9,2.3,-8.9,0,1,-4.2,2.7,1.75,-7.5,0,1.2,-4.22,39],
   sea:[-8.6,1.04,-15,-3.8,.2,-5.1,-10.7,1.6,-9,-5.1,.61,-1,42],
   lee:[-1.65,1.95,-1.61,-.2,1.11,-5.81,-1.29,1.65,-2.45,.01,1.35,-5.4,39],
-  name:[1.23,1.45,-6.34,-.33,1.26,-4.98,.91,1.58,-6.18,-.48,1.32,-5.37,41],
+  name:[.74,1.48,-6.2,-.12,1.14,-4.22,.44,1.56,-6.78,-.11,1.21,-4.86,39],
   thyra:[1.81,1.61,-6.07,-.34,1.33,-4.24,1.26,1.52,-5.45,-.42,1.35,-4.32,37],
   hero:[-1.44,1.57,-5.73,.59,1.32,-3.95,-1.03,1.66,-5.08,.68,1.45,-3.92,37],
   harbor:[0,4,2,0,1,-5,1,3,1,0,1,-5,40],
@@ -40022,10 +40075,29 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const shadeMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,
   vertexShader:`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`varying vec2 v;void main(){gl_FragColor=vec4(.015,.009,.005,.76*(1.-smoothstep(.04,1.,length(v))));}`}));
- const feet=[];
+ const stainMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,
+  vertexShader:`varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;void main(){gl_FragColor=vec4(.018,.009,.001,.71*(1.-smoothstep(.27,1.,dot(v,v))));}`}));
+ const ambientOcclusion=[];
+ for(const [x,y,z] of staves)ambientOcclusion.push([x,.009,z,.83,.73,1,-Math.PI/2]);
+ for(const [x,y,z,w,h,d] of timber)if(y>.3&&y<.6)ambientOcclusion.push([x,.012,z,w,.86*d,1,-Math.PI/2]);
+ inst(hold,plate,stainMat,ambientOcclusion);
+ // Omuzdan başlayıp başın altında daralan izdüşüm. Aydınlıkla beraber yön değiştirir.
+ const castShadow=M(new T.ShaderMaterial({transparent:true,depthWrite:false,
+  vertexShader:`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;void main(){
+   float u=v.x-.085*sin(v.y*3.);
+   float chest=length(vec2(u/.63,(v.y+.05)/.76));
+   float crown=length(vec2((u+.045)/.38,(v.y+.72)/.24));
+   float legs=length(vec2((abs(u)-.26)/.22,(v.y-.57)/.51));
+   float ink=1.-smoothstep(.47,1.17,min(min(crown,chest),legs));
+   gl_FragColor=vec4(.014,.009,.007,.36*ink);
+  }`}));
+ const feet=[],silhouettes=[];
  if(cast)for(let i=0;i<6;i++){
   const mark=mesh(actors,plate,shadeMat,0,0,0,.46,.65,1);
   mark.rotation.x=-Math.PI/2;feet.push(mark);
+  const body=mesh(actors,plate,castShadow);body.rotation.x=-Math.PI/2;silhouettes.push(body);
  }
  function render({time=0,beat='hold',shot,index=0,elapsed=0,speaking=false,mouth=0,phase,voiced}={}){
   if(dead)return;
@@ -40058,14 +40130,14 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   motes.position.y=Math.sin(t*.24)*.48;motes.position.x=Math.sin(t*.4)*.51;
   world.background.setHex(inside?0x19191c:0x324750);
   world.fog.color.setHex(inside?0x211d1b:0x607275);
-  key.color.setHex(inside?0xabc9fb:0xd3e7ff);key.intensity=inside?.24:.74;
-  rim.color.setHex(inside?0xffebc2:0xffdeb4);rim.intensity=inside?.12+1.64*open:1.51;
-  rim.position.set(-1,3,-5);
-  ambient.intensity=inside?.35:.65;
-  lamp.intensity=(inside?1.87:.93)*(1+.064*Math.sin(t*6.1)+.061*Math.sin(t*17.4));
+  key.color.setHex(inside?0xabc9fb:0xd3e7ff);key.intensity=inside?.22:.67;
+  rim.color.setHex(inside?0xffebc2:0xffdeb4);rim.intensity=inside?.19+1.88*open:1.76;
+  rim.position.set(inside?1:-4,inside?2.6:2,-5);
+  ambient.intensity=inside?.39:.58;
+  lamp.intensity=(inside?2.03:1.12)*(1+.064*Math.sin(t*6.1)+.061*Math.sin(t*17.4));
   lamp.position.set(inside?-1.31:-1.68,inside?-.23:.83,inside?-.27:-4.0);
   fill.color.setHex(inside?0xffedcf:0x99b0b6);
-  fill.intensity=inside?.11+.96*open:.51;fill.position.set(inside?.79:1.8,inside?1.77:2.3,inside?-5.96:-5.8);
+  fill.intensity=inside?.14+1.1*open:.83;fill.position.set(inside?.79:1.8,inside?1.77:2.3,inside?-5.96:-5.8);
   motesMat.opacity=.31+.54*open;
   renderer.getViewport(view);
   const aspect=Math.max(.05,view.z/Math.max(1,view.w)),narrow=ease((1.14-aspect)/.67);
@@ -40075,9 +40147,12 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   // Geniş planlarda düşey açıyı yataya doğru %20 azalt.
   const back=Math.hypot(cam.position.x-look.x,cam.position.z-look.z);
   cam.position.y=look.y+back*Math.tan(Math.atan2(cam.position.y-look.y,back)*.80);
-  cam.position.lerp(look,-.24*narrow);
+  // Optik açıyı koru. Dar ekran telafisinden sonra odağa uzaklığı %40 artır.
+  cam.position.lerp(look,1-1.4*(1+.24*narrow));
+  // Dikey ekranda kıç duvarının arkasına geçme.
+  if(inside)cam.position.z=Math.min(3.64,cam.position.z);
   const distance=cam.position.distanceTo(look);
-  world.fog.near=inside?2.75:Math.max(6,distance*.64);world.fog.far=inside?14:73;
+  world.fog.near=inside?3.72:Math.max(7,distance*.67);world.fog.far=inside?17:Math.max(74,distance+46);
   const fov=q[12]+narrow*18;
   if(cam.aspect!==aspect||cam.fov!==fov){cam.aspect=aspect;cam.fov=fov;cam.updateProjectionMatrix();}
   cam.lookAt(look);
@@ -40099,16 +40174,24 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    if(h)h.rotation.set(0,0,0);
    const heroStep=placeActor175(h,heroPath,time),thyraStep=placeActor175(th,thyraPath,time,true);
    const bracing=wakeActor175(h,time),hStair=stairProgress175(time,false),tStair=stairProgress175(time,true);
+   const stairGait=p=>p>0&&p<1?Math.sin(Math.PI*p*stair175.n)*ease(p*8)*ease((1-p)*8):0;
+   cast.update?.({beat:b,shot,index,time,elapsed,speaking,mouth,phase,voiced,heroStep,thyraStep,bracing,hClimb:stairGait(hStair),tClimb:stairGait(tStair)});
    for(let i=0;i<feet.length;i++){
     const a=i===0?h:i===1?th:cast.extras?.children[i-2],shadow=feet[i];
     shadow.visible=!!a?.visible&&!(inside&&(i===1||i===0&&time>16.63));
+    const body=silhouettes[i];
+    body.visible=shadow.visible&&!low&&(!inside||open>.005);
     if(!shadow.visible)continue;
-    const stretch=inside?open:0;
-    shadow.position.set(a.position.x,inside?floorY175+.013:.019,a.position.z+stretch*.35);
-    shadow.scale.y=.55+stretch*.58;
+    if(body.visible){
+     const reach=inside?open*(i===0&&time>14?.97:.54):.87;
+     const angle=inside?Math.atan2(a.position.x-.86,a.position.z+5.4):.78;
+     body.rotation.z=angle;body.scale.set(.52,reach,1);
+     body.position.set(a.position.x+Math.sin(angle)*reach,inside?floorY175+.012:.028,a.position.z+Math.cos(angle)*reach);
+    }
+    const stretch=inside?open:.57;
+    shadow.position.set(a.position.x+(inside?-.09:.24)*stretch,inside?floorY175+.013:.026,a.position.z+stretch*.35);
+    shadow.scale.y=.47+stretch*.82;shadow.rotation.z=inside?-.16:.62;
    }
-   const stairGait=p=>p>0&&p<1?Math.sin(Math.PI*p*stair175.n)*ease(p*8)*ease((1-p)*8):0;
-   cast.update?.({beat:b,shot,index,time,elapsed,speaking,mouth,phase,voiced,heroStep,thyraStep,bracing,hClimb:stairGait(hStair),tClimb:stairGait(tStair)});
   }
   const exposure=renderer.toneMappingExposure;
   try{renderer.toneMappingExposure=inside?.89:1.05;renderer.render(world,cam);}
@@ -40280,7 +40363,7 @@ addEventListener('keydown',e=>{if(SHIP176.active&&e.key==='Escape'){e.preventDef
 
 /* 177 · Açılış oyuncuları: seçilen sınıfın önbellekteki KG170 GLB'si + MakeHuman tabanlı Thyra.
    Yalnız klon iskeletler/özel malzemeler değişir; oyun ağı, sınıf dokuları ve orijinal rig değişmez. */
-function makeShipActors177({heroClass,player,reducedMotion=false}={}){
+function makeShipActors177({heroClass,player,reducedMotion=false,seats=[]}={}){
  const T=THREE,hero=new T.Group(),thyra=new T.Group();
  hero.name='Ship Hero';thyra.name='Thyra · Harbour Guide';
  const ownedMaterials=new Set(),ownedGeometries=new Set(),skeletons=new Set();
@@ -40432,6 +40515,11 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    const lx=bones.upperarm_l.getWorldPosition(new T.Vector3()).x,rx=bones.upperarm_r.getWorldPosition(new T.Vector3()).x;
    data.armSign=lx>=rx?1:-1;
   }
+  // Bağ pozunda her kemiğin eksenlerini model uzayına taşı.
+  const bind=data.bind={},root=copy.getWorldQuaternion(new T.Quaternion()).invert();
+  for(const n in bones)bind[n]=bones[n].getWorldQuaternion(new T.Quaternion()).premultiply(root);
+  data.axes={};data.reset=[];
+  data.forward=new T.Vector3(0,0,1).applyQuaternion(bind.head.clone().invert());
   return data;
  }
  function aim(a,n,next,x,y,z){
@@ -40538,36 +40626,80 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
  const takes=new Map(),crew=[],extras=new T.Group();
  extras.name='Yolcular';
  const stop=new AbortController();
- if(!reducedMotion&&typeof fetch==='function')fetch('assets/hareket/talim416/p10.json',{signal:stop.signal})
+ if(!reducedMotion&&typeof fetch==='function')for(const packId of ['p10','p11','p12'])fetch('assets/hareket/talim416/'+packId+'.json',{signal:stop.signal})
  .then(r=>r.ok?r.json():null).then(pack=>{
   if(closed||pack?.id!=='sovalye'||pack.v!==1)return;
   for(const {id,kemik,clip:c} of pack.items){
-   if(!/^accad419_(a3|a4|a7|b1|b2)$/.test(id)||!Number.isInteger(c.n)||c.n<2||c.n>256)continue;
+   if(!/^accad419_(a3|a4|a7|b1|b2|b4|b5|b9|b16|b20|b22|b25)$/.test(id)||!Number.isInteger(c.n)||c.n<2||c.n>256)continue;
    const tracks=[];
    for(const [i,w,str] of c.t){
     const name=kemik[i];
-    if(w!==4||!(/^(spine_0[123]|neck_01|head|thigh_[lr]|calf_[lr]|foot_[lr])$/.test(name))||str.length!==4*Math.ceil(c.n*8/3))continue;
+    if(w!==4||!(/^(spine_0[123]|neck_01|head|clavicle_[lr]|upperarm_[lr]|lowerarm_[lr]|thigh_[lr]|calf_[lr]|foot_[lr])$/.test(name))||str.length!==4*Math.ceil(c.n*8/3))continue;
     const raw=atob(str),a=new Int16Array(c.n*4);
     if(raw.length!==a.length*2)continue;
     for(let j=0;j<a.length;j++)a[j]=raw.charCodeAt(2*j)|(raw.charCodeAt(2*j+1)<<8);
-    tracks.push({name,a,leg:/^(thigh|calf|foot)/.test(name),face:name==='neck_01'||name==='head'});
+    tracks.push({name,a,arm:/^(clavicle|upperarm|lowerarm)/.test(name),leg:/^(thigh|calf|foot)/.test(name),face:name==='neck_01'||name==='head'});
    }
    takes.set(id.slice(9),{n:c.n,tracks});
   }
   extras.userData.takes=takes.size;
  }).catch(()=>{}); // Hareket paketi yokken sahnenin kendi pozları sürer.
- const deltaQ=new T.Quaternion();
+ // Aynı iskelet başka sınıfta farklı dinlenme açılarına sahip.
+ // ACCAD kayıtları Şövalye iskeletinde. Dönüş farkını hedef kemiğin
+ // eksenlerine çevir. Her kare ilk pozdan başlar, önceki örneği toplamaz.
+ const performers=[],deltaQ=new T.Quaternion(),turn=new T.Quaternion();
+ function bindMotion(a,base){
+  if(!a)return;
+  for(const n in a.bones){
+   if(!base.bind[n]||!(/^(spine_|neck_|head|clavicle_|upperarm_|lowerarm_|thigh_|calf_|foot_)/.test(n)))continue;
+   const to=a.bind[n].clone().invert().multiply(base.bind[n]);
+   a.axes[n]={to,from:to.clone().invert()};
+   a.reset.push([a.bones[n],a.rest[n]]);
+  }
+  performers.push(a);
+ }
+ function resetPose(a){
+  for(const [b,r] of a.reset)b.quaternion.copy(r);
+  a.copy.position.y=a.baseY;
+ }
+ const lookAtPoint=new T.Vector3(),headAt=new T.Vector3(),front=new T.Vector3();
+ function attend(a,target,amount){
+  if(!a||!target||amount<=0)return;
+  const head=a.bones.head;
+  target.bones.head.getWorldPosition(lookAtPoint);
+  head.getWorldPosition(headAt);
+  lookAtPoint.sub(headAt).normalize();
+  head.getWorldQuaternion(q);
+  front.copy(a.forward).applyQuaternion(q);
+  const angle=Math.acos(Math.min(1,Math.max(-1,front.dot(lookAtPoint))));
+  if(angle<.001||angle>1.86)return;
+  const weight=amount*Math.min(1,.54/angle)*(1-smooth((angle-1.15)/.71));
+  // Dünya yönünü başın yerel dönüşüne çevir. Geriye tam dönme yok.
+  lookAtPoint.applyQuaternion(q.invert());
+  turn.setFromUnitVectors(a.forward,lookAtPoint);
+  head.quaternion.multiply(deltaQ.identity().slerp(turn,weight)).normalize();
+ }
+ function cue(a,id,time,begin,end,strength,lo=0,hi=1){
+  if(time<=begin||time>=end)return;
+  const u=(time-begin)/(end-begin);
+  motion(a,id,lo+(hi-lo)*u,strength*smooth(u*5)*smooth((1-u)*5),true);
+ }
  function motion(a,id,u,mix,walk=false){
   const c=takes.get(id);if(!c||!a||mix<=0)return;
   const f=clamp(u)*(c.n-1),j=Math.min(c.n-2,Math.floor(f));
   for(const tr of c.tracks){
-   const b=a.bones[tr.name];if(!b||tr.leg&&!walk)continue;
+   const b=a.bones[tr.name],axis=a.axes[tr.name];
+   if(!axis||tr.leg&&!walk||tr.arm&&(!walk||a.guide&&tr.name.endsWith('_r')))continue;
    const data=tr.a;
    quat173(q,data,j*4).normalize().slerp(quat173(q2,data,j*4+4).normalize(),f-j);
    // Kayıttaki kalça açısı güverte pozundan farklı. İlk kareye göre
    // göreli dönüş uygula, aksi halde iki diz de geriye katlanır.
    quat173(q2,data,0).normalize().invert().multiply(q);
-   b.quaternion.multiply(deltaQ.identity().slerp(q2,mix*(tr.face?.64:tr.leg?.68:1)));
+   q2.premultiply(axis.to).multiply(axis.from).normalize();
+   const w=mix*(tr.face?.58:tr.leg?.65:tr.arm?.48:1);
+   const limit=tr.face?.34:tr.leg?.57:tr.arm?.48:.17;
+   const angle=2*Math.acos(Math.min(1,Math.abs(q2.w)));
+   b.quaternion.multiply(deltaQ.identity().slerp(q2,Math.min(w,limit/Math.max(.001,angle)))).normalize();
   }
  }
  function bend(a,k,n,x,y,z){
@@ -40610,27 +40742,69 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   }
   a.copy.position.y-=Math.min(.21,Math.max(-.15,floor))*weight;
  }
- const seats=[[-1.83,-.45,1.46],[-1.64,1.98,2.38],[.58,1.94,3.45],[1.84,.42,-1.81]];
- const stations=[[-3.42,-2.65,-1.1],[2.8,-6.85,2.7],[3.9,1.2,1.4],[-2,-8.4,-2.5]];
- function passengers(source,key,first){
-  for(let i=first;i<4;i+=2){
+ // Parçalar bağ pozunda göğse bağlanır; animasyonla birlikte döner.
+ const parcel=G(new T.BoxGeometry(1,1,1)),brooch=G(new T.SphereGeometry(1,12,8));
+ function kit(a,i){
+  const torso=a.bones.spine_03;if(!torso)return;
+  const mount=new T.Group();
+  a.copy.add(mount);a.copy.updateWorldMatrix(true,true);
+  torso.attach(mount);
+  const put=(geo,mat,x,y,z,w,h,d,roll=0)=>{
+   const item=new T.Mesh(geo,mat);
+   item.position.set(x,y,z);item.scale.set(w,h,d);item.rotation.z=roll;
+   mount.add(item);return item;
+  };
+  if(i===0||i===3){
+   const side=i===0?1:-1;
+   const path=new T.CatmullRomCurve3([
+    new T.Vector3(.16*side,1.48,-.12),new T.Vector3(.16*side,1.5,.09),
+    new T.Vector3(.06*side,1.33,.212),new T.Vector3(-.16*side,1.09,.167),
+    new T.Vector3(-.21*side,1.09,-.085),new T.Vector3(.16*side,1.48,-.12)]);
+   mount.add(new T.Mesh(G(new T.TubeGeometry(path,26,.029,6,false)),leather));
+   put(parcel,leather,0,1.27,-.222,.37,.41,.19);
+   put(parcel,cloth,0,1.47,-.243,.41,.11,.21);
+   for(const d of [-1,1])put(parcel,hem,d*.117,1.29,-.245,.034,.48,.223);
+   put(brooch,brass,.06*side,1.33,.239,.037,.037,.014);
+  }else if(i===1){
+   const crate=put(parcel,leather,0,1.136,.352,.45,.31,.29);
+   for(const n of [-1,1]){
+    const band=new T.Mesh(parcel,hem);
+    band.scale.set(.084,1.04,1.05);band.position.x=n*.34;crate.add(band);
+   }
+   a.crate=crate;
+  }else{
+   const wrap=G(new T.TorusGeometry(.144,.042,8,22));
+   const shawl=put(wrap,cloth,0,1.42,.012,1.25,1,1.16);
+   shawl.rotation.x=1.31;
+   put(brooch,brass,-.082,1.385,.172,.035,.039,.012);
+  }
+ }
+ const stations=[[-3.42,-2.65,-1.1],[3.04,-2.17,2.95],[3.9,1.2,1.4],[-2,-8.4,-2.5]];
+ function passenger(source,key,i){
    const node=new T.Group(),a=actor(source,node,'passenger',key);
-   if(!a)continue;
-   node.name='Yolcu '+(i+1);extras.add(node);
-   node.scale.setScalar([.96,1.03,.91,1][i]);
+   if(!a)return;
+   node.name='Yolcu '+(i+1);node.userData.costume=key;extras.add(node);
+   // Farklı silüet ve katmanlar. Yalnız sahne kopyası.
+   const helm=a.copy.getObjectByName('kg_helm');
+   if(helm)helm.visible=i===3;
+   const belt=a.copy.getObjectByName('kg_belt');if(belt)belt.visible=i!==1;
+   node.scale.setScalar([.94,1.06,.96,1.01][i]);
    for(const name of ['kg_armor','kg_start_armor','kg_gloves','kg_boots']){
     const m=a.copy.getObjectByName(name)?.material;
     if(m?.color)m.color.copy(C([0x41524a,0x72372c,0x773e2e,0x413958][i]));
    }
-   crew.push({a,node,i});
-  }
+   kit(a,i);crew.push({a,node,i});
  }
  function ensemble(time){
   const below=time<19.14;
   for(const {a,node,i} of crew){
-   const [x,z,yaw]=(below?seats:stations)[i],s=i%2?1:-1;
+   const [x,z,yaw]=(below&&seats.length===4?seats:stations)[i],s=i%2?1:-1;
    node.position.set(x,below?-1.60-.49*node.scale.x:.032,z);
    node.rotation.y=yaw;
+   if(!below&&!reducedMotion){
+    if(i===1){const carry=smooth((time-25)/5.8);node.position.z-=carry*2.9;node.position.x+=carry*.55;}
+    if(i===3)node.position.x-=smooth((time-39)/2.42)*.89;
+   }
    const t=reducedMotion?0:time+i*1.34,wake=smooth((time-5-i*1.13)/2.5);
    restTurn(a,'spine_01',0,0,0);restTurn(a,'spine_02',.021*Math.sin(t*2),0,.035*s);
    restTurn(a,'spine_03',0,.06*Math.sin(t*.77),0);
@@ -40653,6 +40827,23 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
     }
    }
    const u=(t%9)/9;
+   if(a.crate){
+    // Deniz planında sancaktaki yük teslim edilir. Dönüşte eller serbest.
+    a.crate.visible=!below&&time<34;
+    if(a.crate.visible){
+     cue(a,'b20',time,25,30.8,.62);
+     for(const d of ['l','r']){
+      const side=d==='l'?a.armSign:-a.armSign;
+      aim(a,'upperarm_'+d,'lowerarm_'+d,side*.22,-1,.19);
+      aim(a,'lowerarm_'+d,'hand_'+d,-side*.11,.1,1);
+     }
+    }
+   }
+   if(i===1&&!reducedMotion&&time>=34){
+    node.rotation.y+=1.54*smooth((time-34)/2.6);
+    cue(a,'b16',time,34,36.6,.58,.13,.83);
+   }
+   if(!below&&i===3)cue(a,'b22',time,39,41.42,.71);
    motion(a,i%2?'a4':'a3',u,Math.sin(Math.PI*u)*(below?.45*wake:.94));
   }
  }
@@ -40660,6 +40851,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   if(closed)return;
   const hold=beat==='hold'||shot==='wake',rise=beat==='rise'||shot==='rise',call=beat==='call'&&!rise;
   const deck=beat==='deck'||beat==='look',harbor=beat==='harbor'||beat==='land';
+  for(const a of performers)resetPose(a);
   shown(H,true);shown(W,true);ensemble(time);
   const i=index>=0&&index<13?index:(hold?0:rise?2:call?1:deck?3:12),p=clamp(phase);
   const cut=i!==lastShot,dt=Math.min(.08,Math.max(.004,time-lastTime));
@@ -40752,11 +40944,6 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
     aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-swing)*.48-.82*stepLift);
     aim(a,'foot_'+d,'ball_'+d,0,-.20,1);
    }
-   if(a.lamp){
-    a.bones.hand_r.getWorldQuaternion(q);a.copy.getWorldQuaternion(q2);
-    a.lamp.quaternion.copy(q.invert().multiply(q2));
-    a.lamp.rotateZ(ocean*3.4+gait*.096-lanternLift*.09);
-   }
    if(a.face){
     // Use the audio/caption envelope supplied by 176. No mechanical fallback jaw loop.
     const raw=(i===0||i===2)?0:clamp(mouth),amp=voiced?(speaking?raw:0):raw*.82;
@@ -40777,30 +40964,78 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    const k=1-smooth((time-12.86)/1.29);
    seated(H,k,1-smooth((time-4.45)/2.3),1);
    motion(H,'a7',.62+.38*clamp((time-12.52)/1.63),.35*smooth((time-11.7)/.82)*k);
+   cue(H,'b25',time,12.95,14.76,.44,.15,.51);
+   cue(H,'b16',time,19.14,21.7,.62,.18,.81);
+   cue(H,'b9',time,72.4,75.2,.52,.21,.74);
+   cue(H,'b1',time,74.7,77.4,.54,0,.43);
+   cue(H,'b2',time,100,107,.46);
    const walk=(time-14.15)/2.48;
    if(walk>0&&walk<1)motion(H,'b1',walk*.42,.89*smooth(walk*7)*smooth((1-walk)*7),true);
    const halt=(time-19.14)/5.16;
    if(halt>0&&halt<1)motion(H,'b2',.17+.83*halt,.65*smooth(halt*6)*smooth((1-halt)*5),true);
+   // Konuşma boşluklarında omuzları serbest bırak, ufka bir an bak.
+   cue(H,'a3',time,25.4,29.9,.68);
+   cue(H,'a4',time,30.2,36.4,.79);
+   cue(H,'a3',time,59.1,63.6,.74);
+   cue(H,'a4',time,80.4,86.6,.72);
+   cue(H,'a3',time,92.2,96.7,.54);
    ground(H,(1-k)*(1-Math.abs(hClimb)*.55));
   }
   if(W){
-   ground(W,1);
    const reach=smooth((time-3.6)/.35)*(1-smooth((time-4.66)/.74));
    if(reach){
     aim(W,'upperarm_l','lowerarm_l',-.13,-1+.79*reach,.12+.64*reach);
     aim(W,'lowerarm_l','hand_l',-.97*reach,-1+reach,.17+.42*reach);
    }
+   cue(W,'b4',time,11.6,13.7,.54,0,.34);
+   cue(W,'b22',time,17.65,20.17,.66);
+   cue(W,'b9',time,19.85,21.78,.38,.35,.7);
+   cue(W,'b16',time,72.4,74.65,.52,.15,.77);
+   cue(W,'b1',time,73.9,76.8,.45,0,.46);
+   cue(W,'b5',time,76.55,79.15,.42,.6,1);
+   cue(W,'b2',time,100,105.8,.55);
    const u=(time-18.5)/5.8;
    if(u>0&&u<1)motion(W,'b2',u,.57*Math.sin(Math.PI*u),true);
+   cue(W,'a4',time,27.4,33.6,.59);
+   cue(W,'a3',time,44,48.5,.44);
+   cue(W,'a4',time,60.2,66.4,.56);
+   ground(W,1);
+   const listen=smooth((time-5)/1.8)*(1-smooth((time-11.4)/1.3));
+   const talk=smooth((time-21)/2.6)*(1-smooth((time-100)/2))*(1-smooth((time-72.2)/1.1)+smooth((time-78.4)/1.7));
+   const attention=listen+talk*(i===4||i===7||i===9?.27:.84);
+   attend(W,H,attention);attend(H,W,attention*.86);
+   for(const {a,i} of crew)attend(a,W,listen*smooth((time-5-i*.63)/1.5)*.93);
+   if(W.lamp){
+    W.bones.hand_r.getWorldQuaternion(q);W.copy.getWorldQuaternion(q2);
+    W.lamp.quaternion.copy(q.invert().multiply(q2)).multiply(turn.setFromEuler(eul.set(0,0,ocean*3.4+thyraStep*.096-lanternLift*.09)));
+   }
   }
  }
  const heroReady=obtain(heroClass).then(source=>{
-  if(source&&!closed){H=actor(source,hero,'hero',heroClass);passengers(source,heroClass,0);}
+  if(source&&!closed){H=actor(source,hero,'hero',heroClass);}
  });
  const thyraReady=obtain('cadi').then(guide=>{
-  if(guide&&!closed){W=actor(guide,thyra,'guide','cadi');if(W){props(W);face(W);passengers(guide,'cadi',1);}}
+  if(guide&&!closed){W=actor(guide,thyra,'guide','cadi');if(W){props(W);face(W);}}
  });
- const ready=Promise.allSettled([heroReady,thyraReady]).then(out=>{
+ // Yolcu modellerine kısa bir yükleme payı ver. Zayıf bağlantıda hazır rigler kullanılır.
+ const wardrobe=['avci','bekci','cadi','sovalye'];
+ const stock={};
+ const costumes=Promise.all(wardrobe.map(async key=>{
+  if(key===heroClass||key==='cadi')return;
+  const src=await obtain(key);if(src&&!closed)stock[key]=src;
+ }));
+ const budget=new Promise(done=>setTimeout(done,3500));
+ const ready=Promise.allSettled([heroReady,thyraReady,Promise.race([costumes,budget])]).then(out=>{
+  if(!closed&&H&&W){
+   stock[heroClass]=KG170.C[heroClass].g.scene;stock.cadi=KG170.C.cadi.g.scene;
+   for(let i=0;i<4;i++){
+    const key=stock[wardrobe[i]]?wardrobe[i]:i%2?'cadi':heroClass;
+    passenger(stock[key],key,i);
+   }
+   const base=heroClass==='sovalye'?H:crew.find(c=>c.node.userData.costume==='sovalye')?.a||H;
+   bindMotion(H,base);bindMotion(W,base);
+   for(const c of crew)bindMotion(c.a,base);
+  }
   for(const k of out)if(k.status==='rejected')console.warn('gemi177 oyuncu',k.reason);
   return {hero:!!H,thyra:!!W&&!!W.face};
  });
@@ -61660,17 +61895,17 @@ function ocak524(z,tex){
    Yeni metne uymayan eski ses ve kelime zamanlarını oynatma. */
 {
  const script=[
-  [1,'Kül Limanı yolcuları! Uyanın. Varilleri birazdan çözecekler. Hadi, yukarı!','Ash Harbour! On your feet, travellers. They’re about to unlash the casks. Up you come!'],
-  [3,'İlk seferin mi? Direğin bu yanında kal. Vinç o sandıkları kaldırınca altından geçilmez.','First crossing? Stay on this side of the mast. Once the crane lifts those crates, keep clear.'],
-  [4,'Tuz, un, kandil yağı… Kalenin bir aylık erzağı. Bir de siz. Bu sabah beş kişi saydım.','Salt, flour, lamp oil… A month’s supplies for the keep. And you lot. I counted five this morning.'],
-  [5,'Dönüşte de sayarım. Kül Kalesi’nin avlusunda bir kuyu var. Aşağı inenlerin hepsi bu gemiye yetişemiyor.','I count again on the way back. There’s a well in the courtyard of Ash Fortress. Some who go down never make the return crossing.'],
-  [6,'Ağabeyim son seferde şu korkuluğa adını kazıdı. Dönüşte kalkanı buradaydı. Kendi yoktu.','My brother carved his name into this rail last voyage. On the way back his shield was here. He wasn’t.'],
-  [7,'Dün gece aşağıdan seslenmiş. Kuyunun başındaki nöbetçi öyle diyor. Benim çocukluk adımı nereden bilsin ki?','The sentry at the well says my brother called out last night. How else would the sentry know what he used to call me?'],
-  [8,'Bu arada, adım Thyra. Limandan kaleye yolcu götürürüm. İlk inişinde de sana ben yol göstereceğim.','By the way, I’m Thyra. I guide travellers from the harbour to the keep. I’ll guide you on your first descent, too.'],
-  [9,'Bak… Bir. İki. Fenerci yolu açtı. Halatlar gerilene kadar burada bekle.','Look… One. Two. The keeper’s cleared us in. Wait here until the lines are taut.'],
-  [10,'Hamallar çarşıya gider. Sen benimle gel. Avluda sarı oku izle, seni Kül Kuyusu’na götürür.','The porters go to market. Come with me. In the courtyard, follow the yellow arrow to the Ash Well.'],
-  [11,'Kuyuya yaklaşınca giriş işaretini göreceksin. Hazır olduğunda onu seç. İlk inişte iksirini elinin altında tut.','Get close to the well and you’ll see the entrance prompt. Select it when you’re ready. Keep a potion handy on your first descent.'],
-  [12,'Dönüşte de beş kişi sayayım, olur mu?','Let me count five on the way back, will you?']
+  [1,'Kalkın bakalım! Hamallar birazdan şu varilleri yuvarlayacak. Paranızı almadan ezilmeyin.','Up you get! The porters are about to roll those barrels out. Don’t get flattened before payday.'],
+  [3,'İkiniz borç kapatmaya gelmişsiniz. Biri dükkân açacakmış. Sen? … Dur, tahmin edeyim. Bir seferlik altın yeter, öyle mi?','Two of you have debts. One wants a shop. And you? … Let me guess. One good haul and you’re done?'],
+  [4,'Bu sabah beş yolcu, kırk fıçı yağ saydım. Dönüşte fıçılar boş gider. Ambarı sizin çıkardığınız mallarla doldururuz.','Five passengers, forty casks of oil this morning. The casks go back empty. We fill the hold with what you bring up.'],
+  [5,'Çarşıda tüccar ganimete altın verir. Demirciyse eski bir zırhı söker, parçalarıyla üstündekini güçlendirirsin.','The merchants pay gold for loot. The smith can break down old armour. Use the parts to improve what you wear.'],
+  [6,'Ağabeyim ilk kazancıyla anneme bir ev aldı. İkinci inişinden sonra bana bir tek kalkanını getirdiler.','My brother bought our mother a house with his first haul. After his second descent, all they brought me was his shield.'],
+  [7,'O yüzden sana da aynı şeyi söyleyeceğim. Çantan dolduysa dön. Bir sandık daha açacağım diye elindekinden olma.','So I’ll tell you what I told him. When your pack is full, come back. Don’t risk what you have for one more chest.'],
+  [8,'Bu arada, adım Thyra. Sizi ben getirdim, çıkış yolunu da ben göstereceğim. Şu sarı işaretler benim.','By the way, I’m Thyra. I brought you here and I’ll show you the way out. Those yellow markers are mine.'],
+  [9,'Bir… iki. Fenerci bizi gördü. Şimdi küpeşteden çekilin. İlk halat hep buraya düşer.','One… two. The keeper’s spotted us. Step away from the rail now. The first line always lands right here.'],
+  [10,'İskelede her birinize basit bir silah verilecek. Avluya çıkınca sarı oku izle. Gerisi sana kalmış.','You’ll each get a basic weapon on the quay. Follow the yellow arrow in the courtyard. The rest is up to you.'],
+  [11,'İlk bulduğun silahı hemen satma. Önce elindekiyle kıyasla. Daha iyiyse kuşan, eskisini dönüşte satarsın.','Don’t sell the first weapon you find. Compare it with yours. If it’s better, equip it and sell the old one on your return.'],
+  [12,'Hadi, kazancınız bol olsun. Dönüşte de beşinizi birden saymak istiyorum.','Go make your fortune. I want to count all five of you on the way home.']
  ];
  for(const [i,tr,en] of script){
   const line=SHIP_LINES176[i];
