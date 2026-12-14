@@ -1,13 +1,4 @@
 /* 489 · Slop C2 · yalnız body.s489 (SET.slop489=false kapatır) */
-/* #15 kilitli sınıflar vitrinden çekmeceye */
-html body.s489 #createO #clsCards .clsc.soon406{display:none!important}
-body.s489 #soon489{margin:6px 0 0;border:1px solid #3D3731;border-radius:3px;background:#171412;color:#b8a990;font:600 11px/1.3 system-ui,sans-serif}
-body.s489 #soon489>summary{cursor:pointer;padding:5px 8px;list-style:none;letter-spacing:.04em}
-body.s489 #soon489>summary::-webkit-details-marker{display:none}
-body.s489 #soon489>summary::before{content:'▸ ';color:#8C734B}
-body.s489 #soon489[open]>summary::before{content:'▾ '}
-body.s489 #soon489>p{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0 8px 7px}
-body.s489 #soon489>p>span{padding:1px 6px;border:1px solid #3D3731;border-radius:2px;color:#9d8f78}
 /* #16 kasaba haritasındaki sahte "Çok Yakında" düğmesi */
 body.s489 [data-soon221]{display:none!important}
 /* #14 bulanık cam yerine düz koyu zemin */
