@@ -587,6 +587,7 @@
 | `x/495_konsept_isligi.js` | Konsept işliği — on beş kuşanılabilir damga. Orijinal taban ve animasyon | 13 |
 | `x/496_temasin_iki_izi.js` | İki küçük temas imzası. Yalnız gerçek isabette, eldeki parçacık havuzunda. | 1 |
 | `x/497_isci_rotasi.js` | 497 · Eşyayı inceleyene işçilik eşikleri ve kuşanılan parçayla görünüş kademesi. | 1 |
+| `x/498_silah_tarzi.js` | 498 · Silah türü dövüş tarzını belirler: Kül Şövalyesi ve Fırtına Cadısı için 8'er silah sınıfı. | 20 |
 | `x/502_kilic_ejder_temasi.js` | Kılıcın çapraz sıçraması, Ejder Nefesi'nin yükselen közü. | 1 |
 | `x/508_hamle_yorunge_temasi.js` | Kül Hamlesi ile Yörünge Küreleri'nin birbirinden farklı ilk isabetleri. | 1 |
 | `x/510_yarik_firtina_temasi.js` | İlk hedefe bağlı kısa isabet imzaları; yeni geometri, ses veya RNG yok. | 1 |
