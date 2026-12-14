@@ -106,6 +106,32 @@ const KAT499=(()=>{
  function lever(g){mesh(RG.box,propMats().stoneD,g,0,.35,0,.5,.7,.5);const h=new THREE.Group();h.position.y=.7;g.add(h);mesh(RG.cyl,propMats().metal,h,0,.35,0,.06,.7,.06);mesh(RG.sph,propMats().rune,h,0,.72,0,.11);h.rotation.z=.7;g.userData.h=h;}
  function pullAnim(it){const h=it&&it.g&&it.g.userData.h;if(h)addFx(new THREE.Object3D(),.35,(o,k)=>{h.rotation.z=.7-1.4*k;});}
 
+ /* 14 · havuz lekesi (KM-457-MOBIL). Emre: "mahzene alakasız yeşil doku atmışsın halı gibi o uyumsuz".
+    Eski çizim TEX.water'ı (köşeleri tam opak 128 px kare) yeşile boyuyordu: zeminde kare yeşil halı. Şimdi düzensiz,
+    kenarı yumuşak bir sızıntı: zehir taş çatlağından sızan koyu safra ve kül tozu, buz kırağı ve ince çatlak.
+    Tür başına bir kez çizilen 128 px tuval, oyunda ek nesne ya da kare başı iş yok. */
+ const PT499={};
+ function poolTex(k){if(PT499[k])return PT499[k];const S=128,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
+  const rnd=mulberry(k==='buz'?4991:4992),rr=(a,b)=>a+rnd()*(b-a),ph=[rr(0,6),rr(0,6),rr(0,6)],N=40,rad=[];
+  for(let i=0;i<N;i++){const t=i/N*Math.PI*2;rad.push(1+.13*Math.sin(3*t+ph[0])+.08*Math.sin(5*t+ph[1])+.05*Math.sin(9*t+ph[2])+rr(-.03,.03));}
+  const shape=(sc)=>{x.beginPath();for(let i=0;i<=N;i++){const t=i/N*Math.PI*2,r=38*sc*rad[i%N];i?x.lineTo(64+Math.cos(t)*r,64+Math.sin(t)*r):x.moveTo(64+Math.cos(t)*r,64+Math.sin(t)*r);}x.closePath();};
+  const blob=(col,n,r0,r1,a0,a1,sp)=>{for(let i=0;i<n;i++){const an=rr(0,6.28),d=rr(0,sp),px=64+Math.cos(an)*d,py=64+Math.sin(an)*d,r=rr(r0,r1),g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,col+rr(a0,a1)+')');g.addColorStop(1,col+'0)');x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2);}};
+  /* yumuşak kenar: iç içe yedi saydam katman */
+  x.fillStyle=k==='buz'?'rgb(118,128,134)':'rgb(20,21,14)';x.globalAlpha=.2;for(let i=0;i<7;i++){shape(1.12-i*.04);x.fill();}x.globalAlpha=1;
+  x.globalCompositeOperation='source-atop';
+  if(k==='buz'){
+   blob('rgba(196,210,218,',9,8,22,.35,.6,30);blob('rgba(232,240,244,',6,3,9,.4,.7,34);
+   x.strokeStyle='rgba(60,72,82,.55)';x.lineCap='round';for(let i=0;i<6;i++){x.lineWidth=rr(.6,1.3);x.beginPath();let px=64+rr(-14,14),py=64+rr(-14,14);x.moveTo(px,py);for(let j=0;j<4;j++){px+=rr(-12,12);py+=rr(-12,12);x.lineTo(px,py);}x.stroke();}
+   x.lineWidth=2;x.strokeStyle='rgba(225,235,240,.35)';shape(.93);x.stroke();
+  }else{
+   blob('rgba(44,52,22,',8,10,26,.45,.7,26);blob('rgba(8,8,6,',6,6,16,.5,.8,18);
+   {const g=x.createRadialGradient(64,64,18,64,64,50);g.addColorStop(0,'rgba(88,102,46,0)');g.addColorStop(.72,'rgba(88,102,46,.3)');g.addColorStop(1,'rgba(88,102,46,0)');x.fillStyle=g;x.fillRect(0,0,S,S);}
+   for(let i=0;i<5;i++){const an=rr(0,6.28),d=rr(4,26),r=rr(1.6,3.6);x.strokeStyle='rgba(120,130,84,'+rr(.25,.45)+')';x.lineWidth=.9;x.beginPath();x.arc(64+Math.cos(an)*d,64+Math.sin(an)*d,r,0,7);x.stroke();}
+   for(let i=0;i<22;i++){const an=rr(0,6.28),d=rr(0,32);x.fillStyle='rgba(150,146,134,'+rr(.15,.35)+')';x.fillRect(64+Math.cos(an)*d,64+Math.sin(an)*d,rr(.8,1.8),rr(.8,1.8));}
+  }
+  x.globalCompositeOperation='source-over';
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return PT499[k]=t;}
+
  /* ---------- kurulum (her istemcide, tohumlu) ---------- */
  function build(z){const p=z.p499,M=propMats(),gd=p.gd;
   /* 4 eşik kemerleri + 2 kırık zincir: tek InstancedMesh */
@@ -117,7 +143,7 @@ const KAT499=(()=>{
   for(const q of p.pil){const g=new THREE.Group();g.position.set(q.x,0,q.y);mesh(RG.cyl,M.stone,g,0,1.4,0,.42,2.8,.42);mesh(RG.box,M.stoneD,g,0,2.9,0,1,.25,1);mesh(RG.box,M.stoneD,g,0,.12,0,1,.25,1);z.group.add(g);try{decal(TEX.crack,q.x,q.y,1.6,0xffffff,.55,1e9,false,z);}catch(e){}
    z.brk.push({x:q.x,z:q.y,r:.5,g,kind:'sutun499',i499:q.i});}
   /* 14 buz ve zehir */
-  for(const q of p.pools)try{decal(TEX.water||TEX.dot,q.x,q.y,q.r*2,q.k==='buz'?0x9fd8ff:0x5f9a2a,q.k==='buz'?.6:.62,1e9,false,z);}catch(e){}
+  for(const q of p.pools)try{decal(poolTex(q.k),q.x,q.y,q.r*3.2,0xffffff,q.k==='buz'?.82:.92,1e9,false,z);}catch(e){}
   /* 15 tuzak plakaları */
   for(const t of p.traps){const g=new THREE.Group();g.position.set(t.x,0,t.y);mesh(RG.box,t.k==='izgara'?M.metal:M.stoneD,g,0,.03,0,t.k==='sarkac'?.5:1.4,.06,t.k==='sarkac'?2.6:1.4);if(t.k==='sarkac')g.rotation.y=t.a;z.group.add(g);}
   /* 18+24 kafesler */

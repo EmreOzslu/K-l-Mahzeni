@@ -47,7 +47,7 @@ function restTrainingCard511(cls,load,z){
 }
 const DIN457={
  st:0,        // 0 ayakta · 1 oturuyor · 2 bağdaşta · 3 kalkıyor
- ph:0,lc:0,uB:0,quick:0,cam:0,w:0,hr:1,hp:null,ax:0,az:0,
+ ph:0,lc:0,uB:0,quick:0,cam:0,sx:0,sxs:0,w:0,hr:1,hp:null,ax:0,az:0,
  tab:'sk',ui:null,mus:null,mg:null,ashHid:0,
  qa:new THREE.Quaternion(),qb:new THREE.Quaternion(),qc:new THREE.Quaternion(),qp:new THREE.Quaternion(),v:new THREE.Vector3(),v2:new THREE.Vector3(),dv:new THREE.Vector3(),face:0,
  A:1.05,      // oturuş klibinin oyundaki süresi (veride de var)
@@ -212,6 +212,7 @@ const DIN457={
   }else{this.w=0;this.ash(false);}
   const want=this.st===1||this.st===2?1:0;
   this.cam+=(want-this.cam)*(1-Math.exp(-dt*(want?2.2:3.4)));if(this.cam<.002&&!want)this.cam=0;
+  this.sxs+=(this.sx-this.sxs)*(1-Math.exp(-dt*2.6));if(this.sxs<.002&&!this.sx)this.sxs=0;
  },
  // kamera: oyuncuya %50 yakın, yükseklik açısı %30 düşük
  camFx(){
@@ -222,7 +223,12 @@ const DIN457={
   const ox=C.x-T.x,oy=C.y-T.y,oz=C.z-T.z,dist=Math.hypot(ox,oy,oz),hz=Math.hypot(ox,oz);if(dist<1e-3)return;
   const el=Math.atan2(oy,hz),az=Math.atan2(ox,oz),d=dist*(1-.5*s),e=el*(1-.3*s);
   C.set(T.x+Math.sin(az)*Math.cos(e)*d,T.y+Math.sin(e)*d,T.z+Math.cos(az)*Math.cos(e)*d);
-  camera.lookAt(lx+(T.x-lx)*s,.75*s,lz+(T.z-lz)*s);
+  let ax=lx+(T.x-lx)*s,az2=lz+(T.z-lz)*s;
+  /* KM-457-MOBIL: telefonda panel sağı kaplar; kamera sağa kayar, karakter ekranın sol çeyreğinde kalır (ek nesne yok) */
+  if(this.sxs>0){const fx=ax-C.x,fz=az2-C.z,fh=Math.hypot(fx,fz);if(fh>1e-3){
+   const k=.45*d*Math.tan((camera.fov||50)*Math.PI/360)*(camera.aspect||1)*this.sxs*s,rx=-fz/fh*k,rz=fx/fh*k;
+   C.x+=rx;C.z+=rz;ax+=rx;az2+=rz;}}
+  camera.lookAt(ax,.75*s,az2);
  },
  // ---------------- defter ----------------
  css(){if(document.getElementById('css457'))return;const st=document.createElement('style');st.id='css457';st.textContent=`
@@ -264,6 +270,39 @@ body.mob #rest457.on{transform:none}
 #rest457 .ft{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 10px 10px;border-top:1px solid rgba(184,155,106,.18)}
 #rest457 .ft button{background:rgba(184,155,106,.1);border:1px solid rgba(184,155,106,.35);border-radius:7px;color:#efe6d4;padding:7px 2px;font-size:11px;cursor:pointer}
 #rest457 .ft button.up{grid-column:1/-1;background:rgba(64,224,208,.1);border-color:rgba(64,224,208,.45);color:#dffffb}
+#rest457 .cd .tx{flex:1;min-width:0}
+/* KM-457-MOBIL · Emre: "Dinlenme taşının paneli mobilde iyi açılmıyor ... İpuçları gözükmüyor inanılmaz dar".
+   Telefonda (body.mob) eski kutu 76vh'ye sıkışıp başlık, iki satır sekme ve iki satır alt tuşlarla gövdeye ~110 px bırakıyordu.
+   Yatay: sağda neredeyse tam boy panel, sekmeler solda dikey şerit, alt tuşlar tek satır; karakter kamerayla sola kayar.
+   Dikey: alttan açılan sayfa, sekmeler yatay kaydırılır. */
+body.mob.rest457 .lb457{height:6vh}
+@media (orientation:landscape){
+body.mob #rest457{left:auto;right:max(8px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));bottom:max(6px,env(safe-area-inset-bottom));
+ width:min(540px,54vw);display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;transform:translateX(14px)}
+body.mob #rest457.on{transform:none}
+body.mob #rest457 .hd{grid-column:1/-1;padding:7px 12px 6px;gap:8px}
+body.mob #rest457 .hd .gl{width:24px;height:24px;font-size:13px}
+body.mob #rest457 .hd b{font-size:14px}
+body.mob #rest457 .restTabs457{grid-column:1;grid-row:2;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:6px 0 6px 6px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0}
+body.mob #rest457 .restTabs457 button{flex:0 0 auto;min-width:0;min-height:42px;padding:4px 2px;font-size:10px;line-height:1.1}
+body.mob #rest457 .restTabs457 button i{font-size:14px}
+body.mob #rest457 .restBody457{grid-column:2;grid-row:2;padding:2px 10px 8px 10px}
+body.mob #rest457 .ft{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(4,1fr) 1.25fr;gap:5px;padding:6px 8px 7px}
+body.mob #rest457 .ft button{min-height:36px;padding:4px 2px;font-size:11px}
+body.mob #rest457 .ft button.up{grid-column:auto}
+}
+@media (orientation:portrait){
+body.mob #rest457{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));top:auto;bottom:max(8px,env(safe-area-inset-bottom));height:min(66vh,620px);width:auto}
+body.mob #rest457 .restTabs457{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior:contain;touch-action:pan-x}
+body.mob #rest457 .restTabs457 button{flex:0 0 auto;min-width:68px;min-height:42px}
+body.mob #rest457 .ft button{min-height:38px}
+}
+body.mob #rest457 .cd{gap:9px;padding:8px 4px}
+body.mob #rest457 .cd .ic{flex-basis:28px;height:28px}
+body.mob #rest457 .cd .ic svg{width:17px;height:17px}
+body.mob #rest457 .cd .tx b{font-size:13px}
+body.mob #rest457 .cd .tx p{font-size:12.5px;line-height:1.42}
+body.mob #rest457 .nt{font-size:11.5px}
 `;document.head.appendChild(st);},
  dom(){
   if(this.ui)return this.ui;this.css();
@@ -274,6 +313,7 @@ body.mob #rest457.on{transform:none}
 <div class="ft"><button data-e="char">${T16('Statlar','Stats')}</button><button data-e="tree">${T16('Pasifler','Passives')}</button><button data-e="skills">${T16('Beceriler','Skills')}</button><button data-e="inv">${T16('Eşyalar','Items')}</button><button class="up" data-e="up">${T16('Kalk','Stand up')}</button></div>`;
   document.body.appendChild(u);
   u.addEventListener('pointerdown',e=>e.stopPropagation());
+  addEventListener('resize',()=>{if(u.classList.contains('on'))DIN457.sx=document.body.classList.contains('mob')&&innerWidth>innerHeight?1:0;});
   u.querySelector('.ft').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.e;
    if(k==='up'){DIN457.rise(false);return;}
    if(k==='char')openPanel('pas','char');else if(k==='tree')openPanel('pas','tree');else{SEL=null;PTAB=null;openPanel(k);}};
@@ -283,6 +323,7 @@ body.mob #rest457.on{transform:none}
  },
  panel(on){
   if(this.panelFrame!=null){cancelAnimationFrame(this.panelFrame);this.panelFrame=null;}
+  this.sx=on&&document.body.classList.contains('mob')&&innerWidth>innerHeight?1:0;
   if(on){const u=this.dom();this.render();this.panelFrame=requestAnimationFrame(()=>{this.panelFrame=null;u.classList.add('on');});}
   else if(this.ui)this.ui.classList.remove('on');
  },
