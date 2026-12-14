@@ -30,6 +30,14 @@ for(const name of ['editor/animasyon.html','editor/animasyon.css','editor/animas
  fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(from,dest);
 }
 for(const n of ['signin.html','signin.css','signin.mjs','save-scope.js','gameplay-save.mjs','client.mjs'])fs.copyFileSync(path.join(account,n),path.join(candidate,n));
+// Public login art is a reviewed subset, separate from protected game paths.
+const signInArt=path.join(candidate,'signin-art');fs.mkdirSync(signInArt);
+for(const [from,to] of [['assets/ashbelow-wordmark.svg','wordmark.svg'],
+ ...'arbalet|avci|bekci|cadi|dansci|rahibe|rahip|sovalye'.split('|').map(id=>['assets/intro/class-'+id+'.webp','class-'+id+'.webp'])]){
+ const f=path.join(source,from);
+ if(!fs.realpathSync(f).startsWith(source+path.sep)||!fs.lstatSync(f).isFile()||fs.statSync(f).size>100000)throw Error('Unsafe sign-in art: '+from);
+ fs.copyFileSync(f,path.join(signInArt,to));
+}
 const output=path.join(candidate,'index.html');
 execFileSync(process.execPath,[path.join(account,'patch-game.mjs'),game,output]);
 const html=fs.readFileSync(output,'utf8');

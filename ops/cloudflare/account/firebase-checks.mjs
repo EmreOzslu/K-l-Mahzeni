@@ -163,3 +163,13 @@ globalThis.fetch=async (url, init)=>{
  return lookupBase(url,init);
 };
 assert.equal((await finish(keyRotated,'owner')).headers.has('set-cookie'),false);
+
+for(const id of ['arbalet','avci','bekci','cadi','dansci','rahibe','rahip','sovalye']) {
+ await status(req('/signin-art/class-'+id+'.webp'),200);
+ await status(req('/signin-art/class-'+id+'.webp',{method:'HEAD'}),200);
+}
+await status(req('/signin-art/wordmark.svg'),200);
+await status(req('/signin-art/class-unknown.webp'),401);
+await status(req('/assets/intro/class-sovalye.webp'),401);
+await status(req('/signin-art/class-sovalye.webp',{method:'POST'}),401);
+console.log('Eight reviewed portraits and wordmark public; raw/private paths rejected.');

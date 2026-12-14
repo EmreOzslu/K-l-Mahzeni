@@ -120,6 +120,7 @@ async function startSession(req,env,id,{ownerOnly=false,navigate=false}={}){
  if(navigate)return toLocation(ownerOnly?'/yonetim':'/?giris=1',hdr);
  return j({isAdmin,expiresIn:ttl,landing:isAdmin?'/yonetim':'/'},200,hdr);
 }
+const publicSignInArt=p=>/^\/signin-art\/(wordmark\.svg|class-(arbalet|avci|bekci|cadi|dansci|rahibe|rahip|sovalye)\.webp)$/.test(p);
 export default {async fetch(req,env){
  const url=new URL(req.url),p=url.pathname;
  try {
@@ -202,7 +203,7 @@ export default {async fetch(req,env){
    return new Response(shell.body,{status:shell.status,headers:h});
   }
   // These must be dedicated, reviewed sign-in files. Never put the game here.
-  if((req.method==='GET'||req.method==='HEAD')&&['/signin.html','/signin.mjs','/signin.css','/assets/ashbelow-icon.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png'].includes(p)) return env.ASSETS.fetch(req);
+  if((req.method==='GET'||req.method==='HEAD')&&(['/signin.html','/signin.mjs','/signin.css','/assets/ashbelow-icon.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png'].includes(p)||publicSignInArt(p))) return env.ASSETS.fetch(req);
   if((req.method==='GET'||req.method==='HEAD')&&(p==='/'||p==='/index.html')){
    const id=await session(req,env);
    if(!id)return new Response(null,{status:302,headers:{Location:url.searchParams.get('giris')==='1'?'/signin.html?session=missing':'/signin.html','Cache-Control':'private, no-store'}});
