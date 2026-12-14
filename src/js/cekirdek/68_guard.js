@@ -9,7 +9,11 @@ new MutationObserver(()=>gScan()).observe(document.body,{childList:true,subtree:
 for(const id of['boonO','panel','deadO','rcO'])(function w(){const el=document.getElementById(id);if(el)new MutationObserver(gScan).observe(el,{attributes:true,attributeFilter:['class','style']});else setTimeout(w,1000);})();
 setInterval(gScan,100);
 function gBlocked(t){const el=t&&t.closest&&t.closest(GSEL);if(!el)return false;const s=GSHOW.get(el);if(s==null){gScan();return false;}return performance.now()-s<GUARD_MS;}
-for(const ev of['pointerdown','pointerup','click','touchstart','touchend','mousedown'])addEventListener(ev,e=>{if(gBlocked(e.target)){e.stopImmediatePropagation();if(ev==='click'||ev==='touchend')e.preventDefault();}},true);
+for(const ev of['pointerdown','pointerup','click','touchstart','touchend','mousedown'])addEventListener(ev,e=>{
+ // Trusted keyboard/AT activation of a focused inventory filter is explicit, never a stray tap.
+ const t=e.target;
+ if(ev==='click'&&e.isTrusted&&e.detail===0&&t===document.activeElement&&t.matches('#invFilters14.on button[data-bf],#invFilters14.on button[data-bs]'))return;
+ if(gBlocked(t)){e.stopImmediatePropagation();if(ev==='click'||ev==='touchend')e.preventDefault();}},true);
 /* 2) Kat değiştiren ve geri alınamayan etkileşimler iki adımlı: ilk basışta uyarı, 3 sn içinde ikinci basış onaylar */
 const CONF_KINDS={portal:it=>['exit','bossexit','town','back','next','descend'].includes(it.pk)||!it.pk,bossdoor:()=>true,bet5:()=>true,curse5:()=>true,cchest5:()=>true,stairs:()=>true,exit:()=>true,waystone:()=>true};
 let CONFP=null;

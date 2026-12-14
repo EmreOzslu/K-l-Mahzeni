@@ -14,6 +14,37 @@
 // <457-veri> tools/mocap_dinlen457.py üretir, elle düzenleme · Mesh2Motion CC0 · kneel:2457c3624805 meditate:d9102b6851bc
 const DIN457_DATA={"bones":["pelvis","spine_01","spine_02","spine_03","neck_01","head","clavicle_r","upperarm_r","lowerarm_r","hand_r","clavicle_l","upperarm_l","lowerarm_l","hand_l","thigh_l","calf_l","foot_l","ball_l","thigh_r","calf_r","foot_r","ball_r"],"sovalye":{"otur":{"dur":1.05,"h":[0.95,0.945,0.926,0.879,0.81,0.73,0.646,0.571,0.513,0.484],"q":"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"},"bagdas":{"dur":2.8,"h":[0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05],"q":"9FgAAAAACFwvAwAAAAD1f5IBAAAAAP1/oesAAAAAXX4jGgAAAABMfVXvAAAAAOh+4vcEz7pGbF64F4UIUFkoWLVFkBCjJsdiXQfwHoUG0Hvi9/wwRrlsXh0n9PVqpgRSejaD7c/hSG4vDZ7hmPLoersW/r6itwVQFHWyCtHiWykwzEcGCQmGdHvfUdwzDrB10xLLOV5HJ1fpbpXxpRvDN8T0Y/FT9kt+e9+vI83xsHX0WAAAAAAIXC8DAAAAAPV/kgEAAAAA/X+h6wAAAABdfqoZAAAAAGV9Ve8AAAAA6H6u90bPEEYHX4AXJwjtWZ9XQEWhEGEmMGO4B/Ue9QbDe673ujDwuQhf7yYs9sGlZ1HdNXLtJuKqbpUNmuEd8s96uxb+vqK3BVAUdbIK0eJbKTDMRwYJCYZ0e99R3DMOsHXTEss5XkcnV+lulfGlG8M3xPRj8VP2S357368jzfGwdfRYAAAAAAhcLwMAAAAA9X+SAQAAAAD9f6HrAAAAAF1+tRgAAAAAl31V7wAAAADofj/30M+nREpgDBdlBzZbelZMRMQQ2iUGZHUIBR/iB6R7P/cwMFm7SmCMJpz2Y6QZUJA0UO3f4nVvaA6N4RrxlXq7Fv6+orcFUBR1sgrR4lspMMxHBgkJhnR731HcMw6wddMSyzleRydX6W6V8aUbwzfE9GPxU/ZLfnvfryPN8bB19FgAAAAACFwvAwAAAAD1f5IBAAAAAP1/oesAAAAAXX7QFwAAAADDfVXvAAAAAOh+2/ZS0FtDamGjFrsGW1xrVWND5hBYJc5kIQkVH78IhXvb9q4vpbxqYTMm/fYqo+ROUjMx7Y/jMXAsD37hKfBbersW/r6itwVQFHWyCtHiWykwzEcGCQmGdHvfUdwzDrB10xLLOV5HJ1fpbpXxpRvDN8T0Y/FT9kt+e9+vI83xsHX0WAAAAAAIXC8DAAAAAPV/kgEAAAAA/X+h6wAAAABdfp8XAAAAAMx9Ve8AAAAA6H7G9m7QE0OnYYwWmAaZXDBVMEPtEDwl+WRGCRkf7gh+e8b2ki/tvKdhHyYP9+eioU4MMyrtteNZcFUPe+H07096uxb+vqK3BVAUdbIK0eJbKTDMRwYJCYZ0e99R3DMOsHXTEss5XkcnV+lulfGlG8M3xPRj8VP2S357368jzfGwdfRYAAAAAAhcLwMAAAAA9X+SAQAAAAD9f6HrAAAAAF1+XRgAAAAAqH1V7wAAAADofhr3AdArRLZg5BYlB6VbFFbzQ9EQqCVTZLcICh83CJl7Gvf/L9W7tmBqJsL27KOlTxk0RO0g47xvsw6I4b7wgHq7Fv6+orcFUBR1sgrR4lspMMxHBgkJhnR731HcMw6wddMSyzleRydX6W6V8aUbwzfE9GPxU/ZLfnvfryPN8bB19FgAAAAACFwvAwAAAAD1f5IBAAAAAP1/oesAAAAAXX5uGQAAAAByfVXvAAAAAOh+kvdoz7ZFWF9hF/QHQFpWVwVFqhBAJmRj6Af5HjAHu3uS95gwSrpYX9YmSfZopRRRiDVq7VXi3m7KDZjh3PHBersW/r6itwVQFHWyCtHiWykwzEcGCQmGdHvfUdwzDrB10xLLOV5HJ1fpbpXxpRvDN8T0Y/FT9kt+e9+vI83xsHX0WAAAAAAIXC8DAAAAAPV/kgEAAAAA/X+h6wAAAABdfh0aAAAAAE59Ve8AAAAA6H7f9wjPsEZ1XrQXgAhYWSFYr0WREJ4mzWJiB/AeiwbPe9/3+DBQuXVeGif39WCm+1FyNoLt1OFNbjQNn+GQ8ud6uxb+vqK3BVAUdbIK0eJbKTDMRwYJCYZ0e99R3DMOsHXTEss5XkcnV+lulfGlG8M3xPRj8VP2S357368jzfGwdQ=="}},"cadi":{"otur":{"dur":1.05,"h":[0.95,0.945,0.926,0.879,0.81,0.73,0.646,0.571,0.513,0.484],"q":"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"},"bagdas":{"dur":2.8,"h":[0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05],"q":"9FgAAAAACFwvAwAAAAD1f5IBAAAAAP1/XP0AAAAA+H+ACAAAAAC3fy7tAAAAAJt+Busc2eJMTVzzF6oIQFkkWKREThN/KEdi8AdyIQEICXsG6+QmHrNNXFcn0fWEpgBSpTVz6lvguW03DSLfsvAKelkXrb/Vt5NQt3R8CWnhpinqy/AOTQe7c0HgtxtZ+rp4bxMMOTRHpVeSbjbz+xwpOHP0Bei09tp8QeBJ5KcFunj0WAAAAAAIXC8DAAAAAPV/kgEAAAAA/X9c/QAAAAD4fwQIAAAAAL9/Lu0AAAAAm3686kXZMUzgXLsXTAjeWZtXMURiEzoor2JDCHcheAj6erzquybPs+BcKicK9tulY1ELNWDqtuAbbpQNH98w8O95WRetv9W3k1C3dHwJaeGmKerL8A5NB7tzQeC3G1n6unhvEww5NEelV5JuNvP7HCk4c/QF6LT22nxB4EnkpwW6ePRYAAAAAAhcLwMAAAAA9X+SAQAAAAD9f1z9AAAAAPh/CgcAAAAAzX8u7QAAAACbfiHqm9m4ShBeSBeKByZbdlZBQ4sTrSeEY+0IhiFxCdh6IeplJki1EF7IJnr2fKQVUMIzOOp44eVuUg4S3x/vsXlZF62/1beTULd0fAlp4aYp6svwDk0Hu3NB4LcbWfq6eG8TDDk0R6VXkm428/scKThz9AXotPbafEHgSeSnBbp49FgAAAAACFwvAwAAAAD1f5IBAAAAAP1/XP0AAAAA+H8hBgAAAADZfy7tAAAAAJt+lenu2V5JIF/fFt8GTFxoVVxCshMlJ0xkiQmWIVsKtXqV6RImorYgX3Am2/ZDo+BOiTIU6jDin28DDwXfIO50eVkXrb/Vt5NQt3R8CWnhpinqy/AOTQe7c0HgtxtZ+rp4bxMMOTRHpVeSbjbz+xwpOHP0Bei09tp8QeBJ5KcFunj0WAAAAAAIXC8DAAAAAPV/kgEAAAAA/X9c/QAAAAD4f/AFAAAAANx/Lu0AAAAAm3536f/ZEklZX8kWvAaKXC1VKkK7Ewgnd2SqCZkhjAqtenfpASbutllfXCbu9gCjnU5FMgzqWOLIbygPAt/o7WZ5WRetv9W3k1C3dHwJaeGmKerL8A5NB7tzQeC3G1n6unhvEww5NEelV5JuNvP7HCk4c/QF6LT22nxB4EnkpwW6ePRYAAAAAAhcLwMAAAAA9X+SAQAAAAD9f1z9AAAAAPh/sQYAAAAA0n8u7QAAAACbfuzputk3SnZeIBdJB5ZbEVbqQpoTeCfRYykJiyHLCct67OlGJsm1dl6nJqD2BaShT00zKuq84Stvlg4O373umnlZF62/1beTULd0fAlp4aYp6svwDk0Hu3NB4LcbWfq6eG8TDDk0R6VXkm428/scKThz9AXotPbafEHgSeSnBbp49FgAAAAACFwvAwAAAAD1f5IBAAAAAP1/XP0AAAAA+H/HBwAAAADCfy7tAAAAAJt+lepa2dNLLF2dFxkIMVpTV/hDbBMYKONibwh6IbYI8nqV6qYmLbQsXREnJ/aCpRBRtzRW6ufgT27EDRzf7O/geVkXrb/Vt5NQt3R8CWnhpinqy/AOTQe7c0HgtxtZ+rp4bxMMOTRHpVeSbjbz+xwpOHP0Bei09tp8QeBJ5KcFunj0WAAAAAAIXC8DAAAAAPV/kgEAAAAA/X9c/QAAAAD4f3kIAAAAALd/Lu0AAAAAm34C6x7Z2ExVXO8XpghIWR1YnkRPE3ooTWL1B3MhBwgIewLr4iYos1VcVSfU9Xqm91GdNXLqYOC+bTwNIt+q8Al6WRetv9W3k1C3dHwJaeGmKerL8A5NB7tzQeC3G1n6unhvEww5NEelV5JuNvP7HCk4c/QF6LT22nxB4EnkpwW6eA=="}}};
 // </457-veri>
+// Read-only route forecast for the standard first expedition. No map or save mutation.
+function restRoute507(z){
+ if(!realFloor(z)||z.ff==null||!Number.isInteger(z.floor)||z.floor<1||z.floor>FLOORS_PER_ACT)return null;
+ const next={floor:z.floor,warden:0,refuge:0,gate:z.floor<25?25:z.floor<50?50:0};
+ if(on268())for(let n=z.floor+1;n<=FLOORS_PER_ACT&&(!next.warden||!next.refuge);n++){
+  const f=plan268(n);
+  if(f.donum&&!next.warden)next.warden=n;
+  if(f.safe&&!next.refuge)next.refuge=n;
+ }
+ return next;
+}
+// 511 · Hazır takıma göre isteğe bağlı saha talimi; otomatik beceri, ödül ve kayıt yok.
+const REST_TRAIN511={
+ sovalye:[
+  ['s_kalkan','s_ezici',['Geçidi tut','Hold the passage'],['Dar geçitte Kalkan Hücumu ile sırayı boz. Durduğun yerde, önündeki hatta Ezici Darbe indir.','Break the line with Shield Charge in a narrow passage. Plant your feet, then aim Crushing Blow down the lane.']],
+  ['s_yarma','s_ezici',['İki adımda ağır darbe','A heavy hit in two steps'],['Yakından Yarma ile öfke topla. Düşmanlar önünde dizilince Ezici Darbe kullan.','Build Rage up close with Cleave. Use Crushing Blow when enemies line up in front of you.']]
+ ],
+ cadi:[
+  ['c_buzhalka','c_goktasi',['Dondur, sonra düşür','Freeze, then drop'],['Yaklaşanları Buz Halkası ile yavaşlat veya dondur. Hemen durdukları yere Göktaşı hedefle; düşmesi zaman alır.','Slow or freeze approaching enemies with Ice Ring. Aim Meteor where they stopped; it takes a moment to land.']],
+  ['c_kivilcim','c_atestopu',['Mesafeyi koru','Keep your distance'],['Menzilde kalıp Kıvılcım Oku ile mana topla. Düşmanlar sıkıştığında öndekine Ateş Topu gönder.','Stay at range and build mana with Spark Bolt. When enemies bunch up, send a Fireball at the first one.']]
+ ]
+};
+function restTraining511(cls,load,z){
+ if(!realFloor(z)||!Number.isInteger(z.floor)||z.floor<1||z.floor>FLOORS_PER_ACT||z.ff!==z.floor)return null;
+ return (Object.hasOwn(REST_TRAIN511,cls)?REST_TRAIN511[cls]:null)?.find(p=>load.some(s=>s.key===p[0])&&load.some(s=>s.key===p[1]))||null;
+}
+function restTrainingCard511(cls,load,z){
+ const p=restTraining511(cls,load,z);if(!p)return '';
+ const names=p.slice(0,2).map(k=>esc(load.find(s=>s.key===k).n)).join(' → ');
+ return `<div class="cd" data-training511><span class="ic" style="color:#40e0d0">✦</span><div class="tx"><b>${T16('Saha talimi','Field drill')} · ${esc(T16(...p[2]))}</b><p>${esc(T16(...p[3]))}</p><em>${names}</em></div></div>`;
+}
 const DIN457={
  st:0,        // 0 ayakta · 1 oturuyor · 2 bağdaşta · 3 kalkıyor
  ph:0,lc:0,uB:0,quick:0,cam:0,w:0,hr:1,hp:null,ax:0,az:0,
@@ -246,11 +277,13 @@ body.mob #rest457.on{transform:none}
   u.querySelector('.ft').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.e;
    if(k==='up'){DIN457.rise(false);return;}
    if(k==='char')openPanel('pas','char');else if(k==='tree')openPanel('pas','tree');else{SEL=null;PTAB=null;openPanel(k);}};
-  u.querySelector('.restTabs457').onclick=e=>{const b=e.target.closest('button');if(!b)return;DIN457.tab=b.dataset.t;DIN457.render();};
+  u.querySelector('.restTabs457').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t===DIN457.tab)return;
+   DIN457.tab=b.dataset.t;DIN457.render(true);u.querySelector('.restBody457').scrollTop=0;};
   return this.ui=u;
  },
  panel(on){
-  if(on){const u=this.dom();this.render();requestAnimationFrame(()=>u.classList.add('on'));}
+  if(this.panelFrame!=null){cancelAnimationFrame(this.panelFrame);this.panelFrame=null;}
+  if(on){const u=this.dom();this.render();this.panelFrame=requestAnimationFrame(()=>{this.panelFrame=null;u.classList.add('on');});}
   else if(this.ui)this.ui.classList.remove('on');
  },
  TABS:[['sk','✦',['Beceriler','Skills']],['pas','❖',['Pasifler','Passives']],['eq','⚔',['Eşyalar','Items']],['cb','⚡',['Kombolar','Combos']],['tip','☉',['İpuçları','Tips']],['lore','❦',['Lore','Lore']]],
@@ -275,16 +308,18 @@ body.mob #rest457.on{transform:none}
   ['❖','Pasif ağaç','Büyük düğümler oyun tarzını değiştirir. Harcanmamış puanın varsa Pasifler sekmesi seni uyarır.']
  ],
  iconSk(s){const c=ELC[s.el]||'#e8e0d0';return `<span class="ic" style="color:${c}"><svg viewBox="0 0 24 24">${(typeof ICON!=='undefined'&&ICON[s.ic])||''}</svg></span>`;},
- render(){
+ render(keepTabs=false){
   const u=this.ui;if(!u)return;
-  u.querySelector('.restTabs457').innerHTML=this.TABS.map(([k,g,n])=>`<button data-t="${k}" class="${k===this.tab?'on':''}"><i>${g}</i>${T16(n[0],n[1])}</button>`).join('');
+  const tabs=u.querySelector('.restTabs457');
+  if(keepTabs){for(const b of tabs.children){const active=b.dataset.t===this.tab;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));}}
+  else tabs.innerHTML=this.TABS.map(([k,g,n])=>`<button data-t="${k}" class="${k===this.tab?'on':''}" aria-pressed="${k===this.tab}"><i>${g}</i>${T16(n[0],n[1])}</button>`).join('');
   let h='';
   try{h=this['h_'+this.tab]();}catch(e){h=`<div class="nt">—</div>`;}
   u.querySelector('.restBody457').innerHTML=h;
  },
  load(){return (P.load||[]).filter(k=>k&&SKILLS[k]).map(k=>Object.assign({key:k},SKILLS[k]));},
  h_sk(){const L=this.load();if(!L.length)return`<div class="nt">${T16('Takılı beceri yok.','No skills equipped.')}</div>`;
-  return L.map(s=>`<div class="cd">${this.iconSk(s)}<div class="tx"><b>${esc(s.n||s.key)}</b>${s.cost?` <em>${s.cost} ${T16('mana','mana')}</em>`:''}<p>${esc(s.d||'')}</p>${(s.tags||[]).length?`<em>${esc(s.tags.join(' · '))}</em>`:''}</div></div>`).join('');},
+  return restTrainingCard511(P.cls,L,Z)+L.map(s=>`<div class="cd">${this.iconSk(s)}<div class="tx"><b>${esc(s.n||s.key)}</b>${s.cost?` <em>${s.cost} ${T16('mana','mana')}</em>`:''}<p>${esc(s.d||'')}</p>${(s.tags||[]).length?`<em>${esc(s.tags.join(' · '))}</em>`:''}</div></div>`).join('');},
  h_pas(){const ids=P.tree||[],N=ids.map(i=>TREE[i]).filter(Boolean),big=N.filter(n=>n.t==='k'||n.t==='n'),small=N.filter(n=>n.t==='s').length;
   let h=P.treePts>0?`<div class="nt hot">✦ ${T16(`${P.treePts} pasif puanın harcanmayı bekliyor`,`${P.treePts} passive points unspent`)}</div>`:'';
   h+=big.map(n=>`<div class="cd"><span class="ic" style="color:${n.t==='k'?'#40e0d0':'#B89B6A'}">${n.t==='k'?'◆':'◇'}</span><div class="tx"><b>${esc(n.name||'')}</b><p>${nodeText(n)}</p></div></div>`).join('');
@@ -299,6 +334,12 @@ body.mob #rest457.on{transform:none}
   const tactic=P.cls==='sovalye'?T16('Kılıç Fırlatma ile uzaktan başla. Düşman yaklaşırsa araya mesafe koyup Kalkan Hücumu’yla tekrar gir.','Open at range with Sword Throw. If enemies close in, make room and re-enter with Shield Charge.'):
    T16('Ejder Nefesi kısa bir koniye vurur. Düşmanları önünde topla; çevrelendiğinde Buz Halkası’yla alan aç.','Dragon Breath hits a short cone. Gather enemies in front; use Ice Ring to make room when surrounded.');
   let h=this.TIPS.concat([['✦',first,tactic]]).map(([g,n,d])=>`<div class="cd"><span class="ic" style="color:#B89B6A">${g}</span><div class="tx"><b>${esc(n)}</b><p>${esc(d)}</p></div></div>`).join('');
+  const route=restRoute507(Z);
+  if(route){
+   const row=(name,n)=>n?'<div>• '+esc(name)+': '+n+'</div>':'';
+   const points=row(T16('Güvenli oda','Safe room'),route.refuge)+row(T16('Diyar Bekçisi','Realm Warden'),route.warden)+row(T16('Dönüm hedefi','Milestone'),route.gate);
+   if(points)h=`<div class="cd" data-route507><span class="ic" style="color:#40e0d0">◇</span><div class="tx"><b>${T16('İniş güzergâhı','Descent route')} · ${route.floor}/${FLOORS_PER_ACT}</b>${points}</div></div>`+h;
+  }
   if(typeof ACTRULE!=='undefined')h+=`<div class="nt">${T16('Bölge kuralları','Realm rules')}</div>`+ACTRULE.map(r=>`<div class="cd"><span class="ic" style="color:#ff9a4a">!</span><div class="tx"><b>${esc(r.n)}</b><p>${esc(r.d)}</p></div></div>`).join('');
   if(typeof SYSL!=='undefined')h+=`<div class="nt">${T16('Sistemler','Systems')}</div>`+SYSL.map(r=>`<div class="cd"><span class="ic" style="color:#40e0d0">${esc(r[0]||'')}</span><div class="tx"><b>${esc(r[1]||'')}</b><p>${esc(r[2]||'')}</p></div></div>`).join('');
   return h;},

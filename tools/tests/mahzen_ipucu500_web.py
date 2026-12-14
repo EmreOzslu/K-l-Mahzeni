@@ -39,5 +39,28 @@ with sync_playwright() as w,w.chromium.launch(**opts) as b:
    p.locator('#rest457 [data-t="tip"]').evaluate('el=>el.click()')
    assert p.locator('#rest457 .restBody457 .cd').count()>0
    if os.getenv('KM_TIP500_TACTIC'):assert p.locator('#rest457 .restBody457').get_by_text('İlk temas',exact=True).count() or p.locator('#rest457 .restBody457').get_by_text('First contact',exact=True).count()
+   if os.getenv('KM_ROUTE507'):
+    expected=ev("Z.ff=1;Z.floor=2;DIN457.render(true);restRoute507(Z)")
+    card=p.locator('[data-route507]')
+    assert card.count()==1 and '2/50' in card.inner_text()
+    assert str(expected['warden']) in card.inner_text() and str(expected['refuge']) in card.inner_text()
+    assert '25' in card.inner_text()
+    ev("Z.kuyu=true;DIN457.render(true);true")
+    assert not card.count()
+    ev("Z.kuyu=false;true")
+   if os.getenv('KM_TIP505'):
+    assert p.locator('#rest457 [data-t="tip"]').get_attribute('aria-pressed')=='true'
+    ev("MODE='play';for(const id of OV_IDS)document.querySelector(id)?.classList.add('hide');OVC.t=-1000;true")
+    p.wait_for_function("tipQA500(\"padOverlay()?.id==='rest457'\")",timeout=7000)
+    btn=p.locator('#rest457 [data-t="cb"]')
+    ev("DIN457.ui.querySelector('.restBody457').style.overflow='scroll';true")
+    btn.focus()
+    btn.press('Enter')
+    assert btn.get_attribute('aria-pressed')=='true'
+    assert btn.evaluate('e=>document.activeElement===e')
+    assert p.locator('#rest457 .restBody457').evaluate('e=>e.scrollTop')==0
+    ev("DIN457.panel(true);DIN457.panel(false);true")
+    p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+    assert not p.locator('#rest457.on').count()
    assert not errors,errors
    print(kind,': town behavior, no dungeon panels, notebook tips pass',flush=True)

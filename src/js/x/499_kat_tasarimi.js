@@ -161,7 +161,7 @@ const KAT499=(()=>{
 
  /* ---------- 28+21 dalgalar (lider) ---------- */
  function startWave(o,kind){if(S.wv||!Z||!Z.p499)return;const risk=kind==='risk';S.wv={o,risk,w:0,n:risk?4:3,t:1.2,L:[],tt:0};if(risk&&Z.p499.risk&&Z.p499.risk.it)Z.p499.risk.it.used=true;setSeal(o,1,risk);send({o:'ws',on:1,r:o.i,risk:risk?1:0});}
- function waveTick(dt){const W=S.wv;if(!W)return;if(!Z||!Z.p499){S.wv=null;return;}W.t-=dt;W.tt+=dt;const alive=W.L.filter(e=>!e.dead).length;
+ function waveTick(dt){const W=S.wv;if(!W)return;if(!Z||!Z.p499){S.wv=null;return;}W.t-=dt;W.tt+=dt;if(W.t>0&&W.tt<=240)return;let alive=0;for(let i=0;i<W.L.length;i++)if(!W.L[i].dead)alive++;
   if(W.t<=0&&(alive===0||W.t<-40)){if(W.w>=W.n){endWave(1);return;}W.w++;W.t=1;const fm=fam(Z),r=W.o.r,n=4+Math.round(3*Z.p499.gd)+partyN()+(W.risk?2:0);
    for(let i=0;i<n;i++){const q=randIn(Z,r,1.2);if(!q)continue;const el=W.risk&&chance(.25)?1:0;const e=spawnEnemy(Z,pick(fm),q.x,q.z,el,{aggro:true,hpMul:W.risk?1.35:1});if(e){W.L.push(e);try{smoke(q.x,.3,q.z,4,[.3,.25,.22],.6,.6);}catch(x){}}}
    bigMsg(T(`Dalga ${W.w} / ${W.n}`,`Wave ${W.w} / ${W.n}`),'#ff8a3c');sfx('bell');send({o:'wm',w:W.w,n:W.n});}
