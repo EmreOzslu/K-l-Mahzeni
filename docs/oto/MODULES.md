@@ -48,7 +48,7 @@
 
 | Dosya | Ne yapar | KB |
 |---|---|---:|
-| `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 38 |
+| `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 39 |
 | `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 15 |
 | `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 40 |
 | `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 29 |
@@ -126,7 +126,7 @@
 | `81_online.js` | 0.9.8 ONLINE: kalıcı oda oturumu, otomatik yeniden bağlanma, açık oda listesi, sağlam bulut kaydı | 8 |
 | `84_regions2.js` | ALFA 0.9.9 · Diyarlar (çalışma zamanı): çatılar, patron yolu, kısım geçişleri, Ruh Yoldaşı ödülü | 2 |
 | `85_feel.js` | ALFA 1.0 · Faz 1a: Vuruş tokluğu (PvE+PvP tek boru hattı) ve hasar alma geri bildirimi | 9 |
-| `86_net10.js` | ALFA 1.0 · Faz 1b: Uzak oyuncu görünümü, arena akışı, ağ dayanıklılığı | 6 |
+| `86_net10.js` | ALFA 1.0 · Faz 1b: Uzak oyuncu görünümü, arena akışı, ağ dayanıklılığı | 7 |
 | `87_portrait.js` | 87 · Telefon ve tablet yatay oynanır. Dikeyde yalnız döndürme bildirimi. | 7 |
 | `88_look.js` | ALFA 1.0 · Faz 3: Karakter estetiği — oranlar, sınıf siluetleri, kenar ışığı, duruş; düşman doğuşu | 5 |
 | `89_perf10.js` | ALFA 1.0 · Faz 4: Performans — kademeli ses, harici varlık, sıfır tahsisli ışık, devasa kat dalga yedeği, ısınma koruması | 7 |

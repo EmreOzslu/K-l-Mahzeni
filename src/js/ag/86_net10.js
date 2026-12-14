@@ -21,8 +21,9 @@ function lkMerge10(a,b){const o=Object.assign({},a||{});for(const k in b){const 
 /* uzak modelde PvP sıkış-uza */
 {const _rn=render;render=function(){try{for(const k in NET.remote){const r=NET.remote[k];if(!(r.sqP10>0)||!r.rig)continue;r.sqPT10+=1/60;const k2=Math.max(0,1-r.sqPT10/.12),s=r.sqP10*k2*Math.sin(Math.min(1,r.sqPT10/.12)*Math.PI);r.rig.root.scale.set(1+s,1-s,1+s);if(k2<=0){r.sqP10=0;r.rig.root.scale.set(1,1,1);}}}catch(e){}return _rn.apply(this,arguments);};}
 /* arena şeridi: raunt, skor, rakip can */
-XTICK.push(()=>{let h=$('#arh10');if(!Z||!Z.pvp){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='arh10';document.body.appendChild(h);}const rs=Object.values(NET.remote).filter(r=>r.zk===zoneKey());
- const sc=ARENA.score||{};const html=`<b>Raunt ${ARENA.round||1}/3</b><span>${esc(P.name)} ${sc[P.name]||0}</span>`+rs.map(r=>`<span>${esc(r.name||'?')} ${sc[r.name]||0} <i style="--h:${Math.round((r.hp||0)*100)}%"></i></span>`).join('');if(h._h!==html){h._h=html;h.innerHTML=html;}});
+/* Optimizasyon: arena tablosu her karede (arena dışında da) DOM'da aranıyordu; öğe referansı tutulur, yalnız bağlantısı koptuysa yeniden aranır. */
+{let arh10=null;XTICK.push(()=>{if(!Z||!Z.pvp){if(arh10){arh10.remove();arh10=null;}return;}let h=arh10&&arh10.isConnected?arh10:$('#arh10');if(!h){h=document.createElement('div');h.id='arh10';document.body.appendChild(h);}arh10=h;const rs=Object.values(NET.remote).filter(r=>r.zk===zoneKey());
+ const sc=ARENA.score||{};const html=`<b>Raunt ${ARENA.round||1}/3</b><span>${esc(P.name)} ${sc[P.name]||0}</span>`+rs.map(r=>`<span>${esc(r.name||'?')} ${sc[r.name]||0} <i style="--h:${Math.round((r.hp||0)*100)}%"></i></span>`).join('');if(h._h!==html){h._h=html;h.innerHTML=html;}});}
 /* maç sonu özeti */
 {const _ap=arenaApply;arenaApply=function(m){const r=_ap.apply(this,arguments);try{if(m&&m.done){const S=FEEL10.pvp;setTimeout(()=>{msg(`<b style="color:#ffd890">Arena özeti</b> · verilen hasar ${fmtN(Math.round(S.d))} · isabet ${S.h} · en yüksek vuruş ${fmtN(Math.round(S.mx))} · alınan ${fmtN(Math.round(S.tk))}`);},1200);}}catch(e){}return r;};}
 /* isim yanında bağlantı noktası */
