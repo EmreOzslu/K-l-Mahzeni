@@ -26,7 +26,7 @@ function zoneKey(z){z=z||Z;return z?'f'+z.floor+':'+z.seed:''}
 function partyN(){return 1}
 function bcast(m,un,ex){sent.push(['b',m,ex])}function sendP(p,m){sent.push(['p',m])}
 function T16(a){return a}function msg(){}function bigMsg(){}function sfx(){}function say(){}function save(){}function saveSet(){}function renderPanel(){}function closePanel(){}
-function smoke(){}function sparks(){}function shake(){}function ringFx(){}function decal(){}function after(){}function addFx(){}function brazier(){}
+function smoke(){}function sparks(){}function shake(){}function ringFx(){}function decal(){}function after(t,fn){timers499.push({t,fn,z:Z});}function addFx(){}function brazier(){}
 var TEX={crack:1,water:2,dot:3};var RG={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(1,1,1,6),sph:new THREE.SphereGeometry(1,6,4)};
 function mkMat(){return new THREE.MeshBasicMaterial()}var PM={stone:mkMat(),stoneD:mkMat(),metal:mkMat(),wood:mkMat(),woodD:mkMat(),rune:mkMat()};function propMats(){return PM}
 function mesh(g,m,par,x,y,z,sx,sy,sz){const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);par.add(o);return o}
@@ -39,9 +39,9 @@ function genDungeon(z){/* sahte kat: üç oda yan yana, üçüncüsü kopuk */co
  for(let x=10;x<14;x++)for(let y=7;y<9;y++)z.grid[y*W+x]=0;z.exitRoom=z.rooms[1];}
 function biomeOf(z){return 'eski'}
 function spawnZone(z){for(let i=0;i<20;i++)spawnEnemy(z,pick(ACTS[z.act].mobs),5,5,0)}
-function breakProp(b){b.dead=1}function aggro(e){e.aggro=true}function render(){}function netRecv(p,m){sent.push(['eski',m])}
+function breakProp(b){b.dead=1}function aggro(e){e.aggro=true}function render(){return scene.fog.far;}function netRecv(p,m){sent.push(['eski',m])}
 function npcHTML(){return 'wp'}function setHTML(){return ''}
-function dealHit(){return 0}function dmgNum(){}function enemyHitPlayer(){}function doRoll(){}function killEnemy(){}function payCost(){return true}function playerDie(){}function updateEnemies(){}function useSkill(){}function enterFloor(){}function spawnProj(){}function switchZone(){}function renderPanel2(){}
+function dealHit(){return 0}function dmgNum(){}function enemyHitPlayer(){}function doRoll(){}function killEnemy(){}function payCost(){return true}function playerDie(){}function updateEnemies(){}function useSkill(){}function enterFloor(){}function spawnProj(){}function switchZone(z){timers499.length=0;Z=z;}function renderPanel2(){}
 function newZone(ff,floor,seed){const g=new THREE.Group();return{kind:'dungeon',act:0,ff,floor,seed,group:g,enemies:[],inter:[],brk:[],lights:[],anim:[]}}
 `,ctx);
 for(const f of['src/js/cekirdek/99zzzzzz_on.js','src/js/x/499_kat_tasarimi.js'])vm.runInContext(read(f),ctx,{filename:f});
@@ -99,3 +99,61 @@ SET_reset=V('SET.kat499=true');
 /* 9) kare denetimi hata vermez */
 V(`Z=newZone(13,13,4242);seeded(4242,()=>genDungeon(Z));ON.emit('floor',13,4242);for(let i=0;i<40;i++)for(const f of XTICK)f(.05);`);
 console.log('kat499 · tüm denetimler geçti');
+
+/* 499 zone isolation: use the real receive, reward and timer ordering. */
+V(`var timers499=[],loot499=[],rar499=[];
+ function updateTimers499(dt){for(let i=timers499.length-1;i>=0;i--){const o=timers499[i];o.t-=dt;if(o.t<=0){timers499.splice(i,1);if(o.z===Z)o.fn();}}}
+ function dropGold(n,x,y){loot499.push(['gold',Z.floor,n]);}
+ function dropCur(c,x,y){loot499.push(['cur',Z.floor,c]);}
+ function rollCurrency(){return 'currency';}
+ function rollRarity(l){rar499.push(l);return l;}
+ function makeGear(l,r){return {l,r};}
+ function dropItem(g,x,y){loot499.push(['gear',Z.floor,g.l,g.r]);}
+ var floor499={kind:'dungeon',floor:18,seed:44,alvl:9,group:new THREE.Group(),p499:{L:[{i:7,r:{cx:3,cy:3}}]}};
+ var next499={...floor499,floor:19,alvl:11,group:new THREE.Group()};
+ var home499={kind:'town'};
+ NET.on=true;NET.host=false;
+ switchZone(floor499);
+ function win499(risk){KAT499.recv({}, {z:zoneKey(),o:'ws',w:1,on:0,r:7,won:1,risk});}
+ win499(1);updateTimers499(.21);
+ `);
+assert.deepEqual(JSON.parse(V("JSON.stringify(loot499.filter(x=>x[0]==='gear'))")), [['gear',18,9,.9]]);
+V("switchZone(home499);updateTimers499(1);switchZone(next499);updateTimers499(1);");
+assert.equal(V('rar499.length'),1,'town/new floor do not roll pending gear');
+V("switchZone(floor499);updateTimers499(.41);updateTimers499(1);");
+assert.deepEqual(JSON.parse(V("JSON.stringify(loot499.filter(x=>x[0]==='gear'))")), [['gear',18,9,.9],['gear',18,9,.9]]);
+V("win499(0);updateTimers499(.21);switchZone(home499);switchZone(floor499);updateTimers499(1);");
+assert.deepEqual(JSON.parse(V('JSON.stringify(rar499)')), [.9,.9,.5],'same-zone and normal reward retained once');
+V(`KAT499.S.pz=floor499;KAT499.S.dark=1;KAT499.S.fog=.8;KAT499.S.tc=30;KAT499.S.ft=300;KAT499.S.pt=.5;KAT499.S.zt=1.6;switchZone(next499);`);
+assert.equal(V('render()'),31,'previous dark/fog never applies to another Z');
+V(`ON.emit('floor');`);
+assert.equal(V('[KAT499.S.dark,KAT499.S.fog,KAT499.S.tc,KAT499.S.ft,KAT499.S.pt,KAT499.S.zt].every(t=>t===0)'),true);
+console.log('✓ 499 normal reward / portal resume without town or other-floor rolls, no dark/clock leakage');
+
+/* Column and trap callbacks are safe even if the low-level scheduler fires an old one. */
+V(`var hitZones499=[],warns499=[];
+ function uS(){return {key:'fixture'};}
+ function tele(o){warns499.push(o);}
+ function teleHits(){return true;}
+ dealHit=function(){hitZones499.push(Z.floor);return 1;};
+ var trap499={...floor499,floor:21,group:new THREE.Group(),p499:{gd:0,traps:[{x:2,y:2,k:'diken',t:0}],pools:[],cages:[],amb:[]},enemies:[{x:2,z:3,r:.4}],inter:[]};
+ var oldTrap499,oldColumn499;
+ var trapClock499=XTICK[XTICK.length-1];
+ NET.on=false;switchZone(trap499);KAT499.S.pz=trap499;
+ P.x=2;P.z=2;trapClock499(.1);
+ oldTrap499=warns499.at(-1).onRes;
+ oldTrap499();
+ P.z=1;
+ var pb499={kind:'sutun499',x:2,z:2,i499:0,dead:0};
+ breakProp(pb499);oldColumn499=timers499.at(-1).fn;oldColumn499();
+ switchZone(next499);oldTrap499();oldColumn499();
+`);
+assert.deepEqual(JSON.parse(V('JSON.stringify(hitZones499)')),[21,21],'trap and column only affect their own floor');
+V(`switchZone(trap499);KAT499.S.pz=trap499;P.cls='sovalye';P.x=P.z=2;
+ trap499.p499.dark={o:{r:{x:1,y:1,w:4,h:4}}};
+`);
+assert.equal(V('render()'),5,'inside a dark room actual fog span shrinks');
+V('P.x=9;');
+assert.equal(V('render()'),31,'same-frame light return, before the next XTICK');
+assert.equal(V('scene.fog.far'),31,'temporary lighting does not leak into renderer state');
+console.log('✓ 499 trap/column controls, destination isolation and immediate same-floor light recovery');
