@@ -52,7 +52,20 @@ function setFind26(b,q){q=(q||'').trim().toLocaleLowerCase('tr');b.classList.tog
  for(const r of rows){if(r.classList.contains('tabs15'))continue;if(!q){r.classList.remove('h26');continue;}const m=!r.classList.contains('sub')&&(r.textContent||'').toLocaleLowerCase('tr').includes(q);r.classList.toggle('h26',!m);if(m)n++;}
  b.querySelectorAll('details.adv15').forEach(d=>{if(q){d.open=true;d.querySelectorAll('.li,.clw').forEach(r=>r.classList.toggle('h26',!(r.textContent||'').toLocaleLowerCase('tr').includes(q)));}});
  const z=b.querySelector('.nf26');if(z)z.style.display=q&&!n?'':'none';}
-const SQ26={q:''};
+const SQ26={q:'',body:null,clickTimer:0};
+function settingsClick26(body){
+ if(SQ26.body===body)return;
+ SQ26.body=body;
+ body.addEventListener('click',()=>{
+  if(SQ26.clickTimer)return;
+  SQ26.clickTimer=setTimeout(()=>{
+   SQ26.clickTimer=0;
+   if(PANEL==='set'&&SQ26.body===body){
+    setNorm26(body);if(SQ26.q)setFind26(body,SQ26.q);
+   }
+  },0);
+ });
+}
 if(SET.bat14){SET.bat=true;SET.bat14=false;try{saveSet();}catch(e){}}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{
  const ph=document.querySelector('#panel .ph');if(ph){
@@ -60,18 +73,18 @@ if(SET.bat14){SET.bat=true;SET.bat14=false;try{saveSet();}catch(e){}}
   bk.style.display=NAV26.length?'':'none';const T=$('#pTabs');if(T)T.classList.toggle('e26',!T.querySelector('[data-tab]'));}
  if(PANEL)LT26[navKey26()]=PTAB;
  const body=$('#pBody');
- if(PANEL==='set'&&body){setNorm26(body);const b14=body.querySelector('.bat14');if(b14)b14.remove();
+ if(PANEL==='set'&&body){settingsClick26(body);setNorm26(body);const b14=body.querySelector('.bat14');if(b14)b14.remove();
   if(!body.querySelector('.sq26')){const w=document.createElement('div');w.className='sq26';w.innerHTML='<input placeholder="Ayarlarda ara: ses, titreşim, kalite, kayıt…" autocomplete="off"><span class="nf26" style="display:none">Eşleşen ayar yok</span>';
    const bar=body.querySelector('.tabs15');if(bar)bar.after(w);else body.prepend(w);const i=w.querySelector('input');i.value=SQ26.q;i.oninput=()=>{SQ26.q=i.value;setFind26(body,i.value);};
-   body.addEventListener('click',()=>setTimeout(()=>{if(PANEL==='set'){setNorm26(body);if(SQ26.q)setFind26(body,SQ26.q);}},0));}
+  }
   if(SQ26.q)setFind26(body,SQ26.q);}
  if(body&&PANEL&&!document.body.classList.contains('mob')&&!PAD.glyph&&!body.querySelector('.kb26')){const n=$('#pTabs')?$('#pTabs').querySelectorAll('[data-tab]').length:0;
   body.insertAdjacentHTML('beforeend',`<div class="kb26">${n>1?'<span><b>Q</b>/<b>E</b> sekme</span><span><b>1–9</b> sekme seç</span>':''}${NAV26.length?'<span><b>⌫</b> geri</span>':''}<span><b>B</b> menü</span><span><b>Esc</b> kapat</span></div>`);}
  }catch(e){console.warn('ux26',e);}return r;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tabs15 [data-st]');if(b&&SQ26.q){SQ26.q='';const body=$('#pBody'),i=body&&body.querySelector('.sq26 input');if(i)i.value='';if(body)setFind26(body,'');}});
 /* ---------- U6 klavye ---------- */
-function tabStep26(d,abs){if(PANEL==='set'){const bar=document.querySelector('#pBody .tabs15');if(bar){const T=[...bar.querySelectorAll('[data-st]')];const i=T.findIndex(t=>t.classList.contains('on'));const n=abs!=null?T[abs]:T[(i+d+T.length)%T.length];if(n)n.click();return;}}
- const T=[...document.querySelectorAll('#pTabs [data-tab]')].filter(t=>!t.classList.contains('hide'));if(!T.length)return;const i=T.findIndex(t=>t.classList.contains('on'));const n=abs!=null?T[abs]:T[(i+d+T.length)%T.length];if(n)n.click();}
+function tabStep26(d,abs){if(PANEL==='set'){const bar=document.querySelector('#pBody .tabs15');if(bar){const T=[...bar.querySelectorAll('[data-st]')];const i=T.findIndex(t=>t.classList.contains('on'));const n=abs!=null?T[abs]:T[i<0?(d<0?T.length-1:0):(i+d+T.length)%T.length];if(n)n.click();return;}}
+ const T=[...document.querySelectorAll('#pTabs [data-tab]')].filter(t=>!t.classList.contains('hide'));if(!T.length)return;const i=T.findIndex(t=>t.classList.contains('on'));const n=abs!=null?T[abs]:T[i<0?(d<0?T.length-1:0):(i+d+T.length)%T.length];if(n)n.click();}
 addEventListener('keydown',e=>{if(MODE!=='play')return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;const c=e.code;
  if(c==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!Object.values(SET.kb12||{}).includes('KeyB')){e.preventDefault();e.stopImmediatePropagation();hubToggle26();return;}
  if(!PANEL)return;let hit=true;

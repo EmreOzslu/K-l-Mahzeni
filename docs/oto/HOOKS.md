@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-408 fonksiyon sarılıyor, toplam 1549 sarmalayıcı.
+408 fonksiyon sarılıyor, toplam 1550 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -152,6 +152,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `w4Intro` | 40_wave4.js | 4 | 42_vo → 99k_prolog10 → 99zzzzzzzzzzzzzz_intro27 → 176_gemi_acilis |
 | `mSpeed` | 07c_mastery.js | 4 | 56_flow → 94_grip10 → 99zzz_di15b → 99zzz_di15e |
 | `hitstop` | 03_engine.js | 4 | 56_flow → 85_feel → 99zzz_v12 → 39_arena |
+| `playS` | 01b_samples.js | 4 | 56_flow → 90_flow10 → 431_kadin_sesi → 494_kadin_ses |
 | `goTown` | 10_main.js | 4 | 59_music → 78_r3 → 99zzz_end12 → 297_yukleme |
 | `spawnZone` | 07_combat.js | 4 | 67_balance → 84_regions2 → 89_perf10 → 99x_bal11 |
 | `loop` | 10_main.js | 4 | 69_fps → 99zzzzz_set15 → 64_hz → 297_yukleme |
@@ -166,7 +167,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `padClick` | 11_pad.js | 3 | 31_padnav → 99zzzzzz_fix16 → 99zzzzzz_fix16 |
 | `padMark` | 11_pad.js | 3 | 47_fix → 99zzzzzz_r3 → 131_odak |
 | `moveEnt` | 06_world.js | 3 | 56_flow → 95_col10 → 78_faz3 |
-| `playS` | 01b_samples.js | 3 | 56_flow → 90_flow10 → 431_kadin_sesi |
 | `sparks` | 03_engine.js | 3 | 60_final → 70_perf → 99_vfx10 |
 | `ringFx` | 03_engine.js | 3 | 65_combat2 → 28_sakin → 76_faz1 |
 | `previewTick` | 10_main.js | 3 | 73_front → 99zzzzzz_r3 → 34_v1 |

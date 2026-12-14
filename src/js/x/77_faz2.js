@@ -43,16 +43,42 @@ XTICK.push(dt=>{try{if(typeof K21==='undefined'||!K21.cage||Z!==TOWN||MODE!=='pl
 /* ---------- 4) sürüklenebilir savaş tuşları ---------- */
 const BT77={ids:['s0','s1','s2','s3','s4','sR','sT','mpot','mpot2','bInv'],on:false,drag:null};
 function btApply77(){const M=SET.btn77||{};for(const id of BT77.ids){const e=document.getElementById(id);if(!e)continue;const v=M[id];e.style.translate=v?`${v[0]}px ${v[1]}px`:'';}}
-function btEdit77(on){BT77.on=on;document.body.classList.toggle('drag77',on);let bar=document.getElementById('bt77');
+const BTSEL77=BT77.ids.map(i=>'#'+i).join(',');
+function btCancel77(){
+ if(!BT77.drag)return false;
+ BT77.drag=null;btApply77();return true;
+}
+function btEdit77(on){if(!on)btCancel77();BT77.on=on;document.body.classList.toggle('drag77',on);let bar=document.getElementById('bt77');
  if(on){try{closePanel();}catch(e){}if(!bar){bar=document.createElement('div');bar.id='bt77';bar.innerHTML=`<small>${T76('btnd')}</small><button class="btn sm" data-bt77="reset">${T76('reset')}</button><button class="btn sm pri" data-bt77="done">${T76('done')}</button>`;document.body.appendChild(bar);}bar.style.display='';}
  else if(bar)bar.style.display='none';}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bt77]');if(!b)return;e.stopPropagation();const k=b.dataset.bt77;
- if(k==='edit')btEdit77(true);else if(k==='done'){btEdit77(false);try{saveSet();}catch(x){}}else if(k==='reset'){SET.btn77={};btApply77();try{saveSet();}catch(x){}}},true);
-document.addEventListener('pointerdown',e=>{if(!BT77.on)return;const t=e.target.closest&&e.target.closest(BT77.ids.map(i=>'#'+i).join(','));if(!t)return;e.preventDefault();e.stopPropagation();
- const v=(SET.btn77||{})[t.id]||[0,0];BT77.drag={id:t.id,x:e.clientX,y:e.clientY,v0:v.slice(),el:t};},true);
-document.addEventListener('pointermove',e=>{const D=BT77.drag;if(!D)return;e.preventDefault();const nx=Math.round(D.v0[0]+e.clientX-D.x),ny=Math.round(D.v0[1]+e.clientY-D.y);D.el.style.translate=`${nx}px ${ny}px`;D.cur=[nx,ny];},true);
-document.addEventListener('pointerup',e=>{const D=BT77.drag;if(!D)return;BT77.drag=null;if(D.cur){SET.btn77=SET.btn77||{};SET.btn77[D.id]=D.cur;}e.stopPropagation();},true);
-document.addEventListener('click',e=>{if(BT77.on&&e.target.closest&&e.target.closest(BT77.ids.map(i=>'#'+i).join(','))){e.preventDefault();e.stopPropagation();}},true);
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-bt77]');if(!b)return;e.stopPropagation();const k=b.dataset.bt77;
+ if(k==='edit')btEdit77(true);else if(k==='done'){btEdit77(false);try{saveSet();}catch(x){}}else if(k==='reset'){btCancel77();SET.btn77={};btApply77();try{saveSet();}catch(x){}}},true);
+document.addEventListener('pointerdown',e=>{
+ if(!BT77.on)return;const t=e.target.closest?.(BTSEL77);if(!t)return;
+ e.preventDefault();e.stopPropagation();
+ if(BT77.drag||e.button!==0)return;
+ const v=(SET.btn77||{})[t.id]||[0,0];BT77.drag={pid:e.pointerId,mode:mode430(),id:t.id,x:e.clientX,y:e.clientY,v0:v.slice(),el:t};
+},true);
+document.addEventListener('pointermove',e=>{
+ const D=BT77.drag;if(!D||e.pointerId!==D.pid)return;
+ e.preventDefault();
+ if(D.mode!==mode430()||!D.el.isConnected){btCancel77();return;}
+ const nx=Math.round(D.v0[0]+e.clientX-D.x),ny=Math.round(D.v0[1]+e.clientY-D.y);
+ if(D.cur?.[0]===nx&&D.cur[1]===ny)return;
+ D.el.style.translate=`${nx}px ${ny}px`;D.cur=[nx,ny];
+},true);
+document.addEventListener('pointerup',e=>{
+ const D=BT77.drag;if(!D||e.pointerId!==D.pid)return;
+ if(D.mode!==mode430()||!D.el.isConnected){btCancel77();return;}
+ BT77.drag=null;
+ if(D.cur){SET.btn77=SET.btn77||{};SET.btn77[D.id]=D.cur;btApply77();saveSet();}
+ e.stopPropagation();
+},true);
+document.addEventListener('pointercancel',e=>{if(BT77.drag?.pid===e.pointerId)btCancel77();},true);
+addEventListener('blur',btCancel77);
+addEventListener('resize',btCancel77);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)btCancel77();});
+document.addEventListener('click',e=>{if(BT77.on&&e.target.closest?.(BTSEL77)){e.preventDefault();e.stopPropagation();}},true);
 setTimeout(btApply77,1500);{const _sz=switchZone;switchZone=function(){const r=_sz.apply(this,arguments);setTimeout(btApply77,300);return r;};}
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">${T76('edit')} <button class="btn sm pri" data-bt77="edit">${T76('edit')}</button><button class="btn sm" data-bt77="reset">${T76('reset')}</button></div><small>${T76('btnd')}</small></div>`;};}
 /* ---------- 5) giriş seçimi ---------- */
