@@ -35,7 +35,7 @@
 | `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 19 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 53 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
-| `09b_hud.js` |  | 19 |
+| `09b_hud.js` |  | 20 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
 | `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 40 |
 | `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 6 |
@@ -602,3 +602,6 @@
 | `x/523_item_uretim.js` | 523 · Görev 1 (5 İtem Üretim Geliştirmesi — XP.tezgah / TZA devamı): | 11 |
 | `x/524_ocak_isigi.js` | 524 · Bake only the stone in the main crypt. No surface overlays, lights, | 3 |
 | `x/526_thyra_prolog.js` | 526 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur. | 2 |
+| `x/529_ekipman_koleksiyonu.js` | 529 · Demirci: 200 yeni 3B model ile Şövalye ve Cadının önceki 300 işlik deseninin tembel yüklenen arşivi. | 23 |
+| `x/530_demirci_katalog.js` | 530 · Read-only equipment discovery at the actual town smith. No rolls, equipment or inventory writes. | 10 |
+| `x/531_koleksiyon_kusan.js` | 531 · Koleksiyon görünümleri: yerel oturum, gerçek donanım üstünde, güç ve tutuş değişmez. | 6 |

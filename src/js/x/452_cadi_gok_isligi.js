@@ -391,5 +391,5 @@ const CADI452=(()=>{
   }
   return v;
  };
- return Object.freeze({registry,read});
+ return Object.freeze({registry,read,preview:make});
 })();
