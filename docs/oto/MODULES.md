@@ -622,3 +622,4 @@
 | `x/553_kusanilan_gorunum.js` | 553 · Default equipped gear finish. Only the local playable rig; no item, | 7 |
 | `x/554_boyali_esya.js` | 554 · Approved illustrated equipment families. Exact equipped looks/unique items take precedence. | 6 |
 | `x/556_yeni_esya_resimleri.js` | 556 · Painted item families: stable public base/stage art, independent of exact selected appearances. | 21 |
+| `x/557_el_mahzen.js` | EL557 · Elle yapılmış ilk iki mahzen: 1. kat Kafes Ağzı, 2. kat Çıkrık Kuyusu | 41 |
