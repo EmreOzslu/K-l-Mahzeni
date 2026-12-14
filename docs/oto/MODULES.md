@@ -614,3 +614,4 @@
 | `x/544_mahzen_yaratiklari.js` | 544 – original Kül Mahzeni creature silhouettes; purely visual, stock rig drives every joint. | 8 |
 | `x/545_mahzen_yaratiklari.js` | 545 · Mahzen yaratıkları: regular pack substitutions, never extra spawns. | 7 |
 | `x/546_alt_kusanis.js` | 546 · 538's original lower-equipment families on the stock animated GLB. | 9 |
+| `x/548_esya_portre.js` | 548 · 3D item portraits. The existing SVG stays visible until its local PNG page loads. | 39 |

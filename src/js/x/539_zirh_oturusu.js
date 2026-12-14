@@ -142,5 +142,5 @@ const ARMOR539=(()=>{
   };
   return res;
  };
- return Object.freeze({options,make,select});
+ return Object.freeze({currentId:it=>fitted.get(it)||null,options,make,select});
 })();

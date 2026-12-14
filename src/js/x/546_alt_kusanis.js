@@ -151,5 +151,5 @@ const KMLOWER546=(()=>{
   if(r?.kg170?.parts)for(const [kind,q] of active)if(Object.values(r.kg170.parts).includes(q.ref))release(kind);
   return oldDispose.apply(this,arguments);
  };
- return Object.freeze({options,make,select});
+ return Object.freeze({currentId:(it,kind)=>chosen.get(it)?.[kind]||null,options,make,select});
 })();

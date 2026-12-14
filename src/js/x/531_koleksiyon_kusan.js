@@ -91,5 +91,5 @@ const KMLOOK531=(()=>{
   };
   return result;
  };
- return Object.freeze({options,variant,fit,select});
+ return Object.freeze({currentId:it=>chosen.get(it)||null,options,variant,fit,select});
 })();

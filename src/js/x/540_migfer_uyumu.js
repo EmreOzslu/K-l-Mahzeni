@@ -112,5 +112,5 @@ const KMHELM540=(()=>{
   };
   return out;
  };
- return Object.freeze({options,select,head,fit,dispose});
+ return Object.freeze({currentId:it=>chosen.get(it)||null,options,select,head,fit,dispose});
 })();
