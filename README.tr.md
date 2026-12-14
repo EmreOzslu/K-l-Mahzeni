@@ -1,11 +1,11 @@
 <p align="right"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>Türkçe</strong></p>
 
-<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Kapalı beta kapağı."></a></p>
+<p align="center"><a href="https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Kapalı beta kapağı."></a></p>
 
 <p align="center"><strong>Sezon I &nbsp; / &nbsp; Kül Yağmurları</strong><br>
 <em>Emre Can Özuslu’nun karanlık fantezi dünyasında geçen aksiyon RPG’si</em></p>
 
-<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
+<p align="center"><a href="https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
 
 <p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a> &nbsp;·&nbsp; <a href="docs/wiki/">Dünya vikisi</a></p>
 
@@ -13,8 +13,9 @@
 
 ## Güncel web yayını
 
+- **[Tarayıcıda oyna](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: tam oyunun özel önizlemesi. Test edilen `main` oyun paketleri buraya gelir. Mevcut ChatGPT oturumunu kullanır; ayrı oyun şifresi istemez. Kayıt bu tarayıcıda kalır.
 - **[Herkese açık demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: ilk iki mahzen hesap açmadan oynanır. İkinciyi bitirince oyun içinden e-posta ile erişim istenir.
-- **[Kapalı beta ve yönetici paneli](https://kul-mahzeni-beta.shy-hat-b0af.workers.dev/signin.html)**: üçüncü mahzen ve sonrası manuel onay ister. Oyun sahibi aynı panelde izin ekleyebilir veya kaldırabilir. **Bulut kayıtları** menüsünden kayıt yuvasını yedekleyebilir veya geri yükleyebilirsin; demo ve eski cihaz kayıtları otomatik taşınmaz.
+- **[Testçi girişi ve yönetim (beklemede)](https://kul-mahzeni-beta.shy-hat-b0af.workers.dev/signin.html)**: bu ayrı Cloudflare testçi girişi şimdilik beklemede; Tarayıcıda oyna için gerekmez. Oyun sahibi aynı panelde izin ekleyebilir veya kaldırabilir. **Bulut kayıtları** menüsünden kayıt yuvasını yedekleyebilir veya geri yükleyebilirsin; demo ve eski cihaz kayıtları otomatik taşınmaz.
 - **[Yayın raporu ve ajan devir notu](docs/WEB_RELEASE.md)**: dağıtım, yetkiler, testler ve bilinen sınırlar. Eski GitHub Pages kapalı. Atölye, viki ve Android sürümü bağlantıları gizli depoya gider ve depo erişimi ister.
 
 ## Demir kafes
@@ -79,7 +80,7 @@ Bu değişikliklerin çoğu yeni ve ince ayarı sürüyor. Yayınlanan her sür�
 
 ## Oyuna başla
 
-**[Tarayıcıda oyna](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**. Telefon veya tablet kullanıyorsan cihazı yatay çevir. iPhone ve iPad’de kısayol eklemek için Safari’de **Paylaş → Ana Ekrana Ekle** seçeneğini kullan. Android için [APK sürümünden](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) `KulMahzeni.apk` dosyasını indir. APK ve tarayıcı sürümleri farklı zamanlarda güncellenebilir.
+**[Tarayıcıda oyna](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**. Telefon veya tablet kullanıyorsan cihazı yatay çevir. iPhone ve iPad’de kısayol eklemek için Safari’de **Paylaş → Ana Ekrana Ekle** seçeneğini kullan. Android için [APK sürümünden](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) `KulMahzeni.apk` dosyasını indir. APK ve tarayıcı sürümleri farklı zamanlarda güncellenebilir.
 
 **Klavye** &nbsp; `WASD` hareket · `Shift` kaçış · `Boşluk` ve `1–4` beceriler · `Q` / `E` iksirler. Dokunmatik ekran ve kumanda da desteklenir. Oyunun dilini oyun içindeki dil düğmesinden değiştir.
 
