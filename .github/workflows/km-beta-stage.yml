@@ -1,11 +1,8 @@
-name: Kül Mahzeni scoped beta stage
+name: Kül Mahzeni web release
 on:
   push:
     branches:
-      - web/cloudflare-firebase-hazirlik
-    paths:
-      - 'ops/cloudflare/**'
-      - '.github/workflows/km-beta-stage.yml'
+      - main
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/web/cloudflare-firebase-hazirlik'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     environment: cloudflare-beta
