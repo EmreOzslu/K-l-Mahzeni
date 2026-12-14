@@ -2,6 +2,10 @@
 
 Depo kökünde `python3 -m http.server 8080 --bind 127.0.0.1` çalıştırıp [AshEngine’i aç](http://127.0.0.1:8080/editor/ashengine.html). Sunucu açık kalmalı. Varlık Atölyesi içindeki **AshEngine** bağlantısı da aynı ekrana gider. Bu özel geliştirme aracı demo ve beta paketine dahil değildir.
 
+![AshEngine geçiş stüdyosunda Kül Şövalyesi](../docs/ashengine/knight.png)
+
+[Fırtına Cadısı ile prova](../docs/ashengine/witch.png) · [Telefon görünümü](../docs/ashengine/mobile.png)
+
 ### İlk geçişi hazırla
 
 1. Kül Şövalyesi veya Fırtına Cadısı seç. **Koş → Vur** ile başla. A hareketin kaynağı, B hedefidir.
