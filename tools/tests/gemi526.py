@@ -59,23 +59,73 @@ def run():
      if(!sc.getObjectByName('Ship Hero'))return draw(sc,cam);
      draw(sc,cam);
      const crew=sc.getObjectByName('Yolcular'),hatch=sc.getObjectByName('Güverte kapısı');
+     window.cast526=crew.children.map(o=>o.userData.costume);
      window.set526=[crew.children.length,crew.userData.takes||0,hatch.rotation.y,sc.getObjectByName('Kül kalyonu').scale.z];
 
      window.frame526=renderer.domElement.toDataURL();
      window.metrics526=[renderer.info.render.calls,renderer.info.render.triangles,sc.getObjectByName('Ship Hero').getObjectByName('head').getWorldPosition(new THREE.Vector3()).project(cam).toArray()];
     };
    })()""")
-   if not reduced:pg.wait_for_function("()=>performance.getEntriesByType('resource').some(e=>e.name.endsWith('p10.json'))")
-   assert ev("SHIP_LINES176[10].tr.includes('sarı oku') && SHIP_LINES176[4].tr.includes('beş')")
+   if not reduced:pg.wait_for_function("()=>performance.getEntriesByType('resource').some(e=>e.name.endsWith('p12.json'))")
+   # Walk the entire transition. Isolated stills cannot detect pose accumulation.
+   trace=ev("""(()=>{
+    const draw=renderer.render,a=SHIP176.active,up=new THREE.Vector3(),hip=new THREE.Vector3();
+    let min=2,drift=0,first,repeat;
+    renderer.render=(sc,cam)=>{
+     const w=sc.getObjectByName('Thyra · Harbour Guide');
+     w.getObjectByName('head').getWorldPosition(up);
+     w.getObjectByName('pelvis').getWorldPosition(hip);
+     min=Math.min(min,up.sub(hip).normalize().y);
+     repeat=w.getObjectByName('spine_02').quaternion.clone();
+    };
+    try{
+     const step=t=>a.stage.render({time:t,beat:'deck',shot:'crossing',index:3,elapsed:t-18,phase:(t-18)/9});
+     step(24.4);first=repeat;
+     for(let f=0;f<=360;f++)step(18.5+f/60);
+     step(24.4);drift=first.angleTo(repeat);
+     return {min,drift};
+    }finally{renderer.render=draw}
+   })()""")
+   print('Thyra',trace,flush=True)
+   assert trace['min']>.88 and trace['drift']<1e-5,trace
+   # Derive each eye axis from the unposed rig, independently of the production solver.
+   gaze=ev("""(()=>{
+    const draw=renderer.render,stage=SHIP176.active.stage,V=THREE.Vector3,Q=THREE.Quaternion;
+    const results=[];
+    renderer.render=sc=>{
+     const h=sc.getObjectByName('Ship Hero').getObjectByName('head');
+     const w=sc.getObjectByName('Thyra · Harbour Guide').getObjectByName('head');
+     for(const [a,b] of [[h,w],[w,h]]){
+      const root=a===h?KG170.C.sovalye.g.scene:KG170.C.cadi.g.scene;
+      const bind=root.getObjectByName('head').getWorldQuaternion(new Q());
+      const facing=new V(0,0,1).applyQuaternion(bind.invert()).applyQuaternion(a.getWorldQuaternion(new Q()));
+      const line=b.getWorldPosition(new V()).sub(a.getWorldPosition(new V())).normalize();
+      results.push(+facing.dot(line).toFixed(3));
+     }
+    };
+    try{
+     for(const [t,i] of [[41,5],[51,6],[70,8]]){
+      const l=SHIP_LINES176[i],elapsed=t-SHIP_LINES176.slice(0,i).reduce((n,l)=>n+l.duration,0);
+      stage.render({time:t,beat:l.beat,shot:l.shot,index:i,elapsed,phase:elapsed/l.duration});
+     }
+     return results;
+    }finally{renderer.render=draw}
+   })()""")
+   print('Gaze',gaze,flush=True)
+   assert min(gaze)>.90,gaze
+   assert ev("SHIP_LINES176[10].tr.includes('basit bir silah') && SHIP_LINES176[10].tr.includes('sarı oku') && SHIP_LINES176[4].tr.includes('beş')")
    for t in map(float,os.getenv('TIMES','1 4 6 10 13 15 17 22 31 41 51 62 71 81 91 99 108').split()):
     data,metrics,stage=ev(f"SHIP176.active.t={t+8};SHIP176.active.prev=performance.now();shipRender176(SHIP176.active);[frame526,metrics526,set526]")
     crew,takes,door,scale=stage
-    assert crew==4 and takes==(0 if reduced else 5) and scale==3,stage
+    assert crew==4 and takes==(0 if reduced else 12) and scale==3,stage
     assert (t>3.76 or door==0) and (t<5.4 or door<-1.5),stage
     assert metrics[0]<250 and all(math.isfinite(x) for x in metrics[2]),metrics
     assert not errs,errs
     print(t,metrics,flush=True)
     if os.getenv('KM_SHOTS'):Path(os.environ['KM_SHOTS'],f"shot{int(t):03}.png").write_bytes(base64.b64decode(data.split(',')[1]))
+   roles=ev("cast526")
+   print(roles,flush=True)
+   assert len(set(roles))==4,roles
    if automatic:ev("SHIP176.active.t=121;shipRender176(SHIP176.active);true")
    else:pg.locator('#shipIntro176 .shipSkip176').click()
    pg.wait_for_function("""()=>__cin526("MODE==='play'&&!SHIP176.active")""",timeout=25000)
