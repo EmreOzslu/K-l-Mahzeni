@@ -44,9 +44,12 @@ XTICK.push(dt=>{try{if(typeof K21==='undefined'||!K21.cage||Z!==TOWN||MODE!=='pl
 const BT77={ids:['s0','s1','s2','s3','s4','sR','sT','mpot','mpot2','bInv'],on:false,drag:null};
 function btApply77(){const M=SET.btn77||{};for(const id of BT77.ids){const e=document.getElementById(id);if(!e)continue;const v=M[id];e.style.translate=v?`${v[0]}px ${v[1]}px`:'';}}
 const BTSEL77=BT77.ids.map(i=>'#'+i).join(',');
+function btRelease77(d){
+ try{if(d.el.hasPointerCapture?.(d.pid))d.el.releasePointerCapture(d.pid);}catch(e){}
+}
 function btCancel77(){
- if(!BT77.drag)return false;
- BT77.drag=null;btApply77();return true;
+ const d=BT77.drag;if(!d)return false;
+ BT77.drag=null;btRelease77(d);btApply77();return true;
 }
 function btEdit77(on){if(!on)btCancel77();BT77.on=on;document.body.classList.toggle('drag77',on);let bar=document.getElementById('bt77');
  if(on){try{closePanel();}catch(e){}if(!bar){bar=document.createElement('div');bar.id='bt77';bar.innerHTML=`<small>${T76('btnd')}</small><button class="btn sm" data-bt77="reset">${T76('reset')}</button><button class="btn sm pri" data-bt77="done">${T76('done')}</button>`;document.body.appendChild(bar);}bar.style.display='';}
@@ -58,6 +61,7 @@ document.addEventListener('pointerdown',e=>{
  e.preventDefault();e.stopPropagation();
  if(BT77.drag||e.button!==0)return;
  const v=(SET.btn77||{})[t.id]||[0,0];BT77.drag={pid:e.pointerId,mode:mode430(),id:t.id,x:e.clientX,y:e.clientY,v0:v.slice(),el:t};
+ try{t.setPointerCapture(e.pointerId);}catch(e){}
 },true);
 document.addEventListener('pointermove',e=>{
  const D=BT77.drag;if(!D||e.pointerId!==D.pid)return;
@@ -70,12 +74,15 @@ document.addEventListener('pointermove',e=>{
 document.addEventListener('pointerup',e=>{
  const D=BT77.drag;if(!D||e.pointerId!==D.pid)return;
  if(D.mode!==mode430()||!D.el.isConnected){btCancel77();return;}
- BT77.drag=null;
+ BT77.drag=null;btRelease77(D);
  if(D.cur){SET.btn77=SET.btn77||{};SET.btn77[D.id]=D.cur;btApply77();saveSet();}
  e.stopPropagation();
 },true);
-document.addEventListener('pointercancel',e=>{if(BT77.drag?.pid===e.pointerId)btCancel77();},true);
+const btLost77=e=>{if(BT77.drag?.pid===e.pointerId)btCancel77();};
+document.addEventListener('pointercancel',btLost77,true);
+document.addEventListener('lostpointercapture',btLost77,true);
 addEventListener('blur',btCancel77);
+addEventListener('pagehide',btCancel77);
 addEventListener('resize',btCancel77);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)btCancel77();});
 document.addEventListener('click',e=>{if(BT77.on&&e.target.closest?.(BTSEL77)){e.preventDefault();e.stopPropagation();}},true);

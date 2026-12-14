@@ -15112,15 +15112,18 @@ window.__km={makeMythic,dropItem,padDir,padClick,get PAD(){return PAD},NET,party
 const CLK={kind:null,tgt:null,o:null,path:null,pi:0,goal:null,repath:0,atkT:0};
 let HOV=null,HOVI=null,HOVRING=null;
 INP.cx=-1;INP.cy=-1;
+const ASTAR10b_DIR=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.41],[1,-1,1.41],[-1,1,1.41],[-1,-1,1.41]];
+// A* is synchronous and returns only copied path points. Scratch never escapes.
+let astarScratch10b=null;
 function astar(sx,sz,gx,gz){const W=Z.W,H=Z.H,g=Z.grid;const s0=Math.floor(sz)*W+Math.floor(sx);let goal=Math.floor(gz)*W+Math.floor(gx);
  if(gx<0||gz<0||gx>=W||gz>=H)return null;
  if(g[goal]!==0){let best=-1,bd=99;const cx=Math.floor(gx),cz=Math.floor(gz);for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){const x=cx+dx,z=cz+dz;if(x<0||z<0||x>=W||z>=H)continue;const k=z*W+x;if(g[k]===0){const d=Math.hypot(dx,dz);if(d<bd){bd=d;best=k;}}}if(best<0)return null;goal=best;}
  if(s0===goal)return[{x:gx,z:gz}];
- const N=W*H,gs=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),closed=new Uint8Array(N);const open=[s0];gs[s0]=0;const gxC=goal%W,gzC=(goal/W)|0;
- const hf=k=>{const dx=Math.abs(k%W-gxC),dz=Math.abs(((k/W)|0)-gzC);return Math.max(dx,dz)+.41*Math.min(dx,dz);};const fs=new Float32Array(N);fs[s0]=hf(s0);let it=0;
- const D=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.41],[1,-1,1.41],[-1,1,1.41],[-1,-1,1.41]];
+ const N=W*H;if(!astarScratch10b||astarScratch10b.gs.length!==N)astarScratch10b={gs:new Float32Array(N),from:new Int32Array(N),closed:new Uint8Array(N),fs:new Float32Array(N),open:[]};
+ const {gs,from,closed,fs,open}=astarScratch10b;gs.fill(1e9);from.fill(-1);closed.fill(0);open.length=1;open[0]=s0;gs[s0]=0;const gxC=goal%W,gzC=(goal/W)|0;
+ const hf=k=>{const dx=Math.abs(k%W-gxC),dz=Math.abs(((k/W)|0)-gzC);return Math.max(dx,dz)+.41*Math.min(dx,dz);};fs[s0]=hf(s0);let it=0;
  while(open.length&&it++<6000){let bi=0;for(let i=1;i<open.length;i++)if(fs[open[i]]<fs[open[bi]])bi=i;const c=open[bi];open[bi]=open[open.length-1];open.pop();if(c===goal)break;if(closed[c])continue;closed[c]=1;
-  const cx=c%W,cz=(c/W)|0;for(const[dx,dz,w]of D){const x=cx+dx,z=cz+dz;if(x<0||z<0||x>=W||z>=H)continue;const k=z*W+x;if(g[k]!==0||closed[k])continue;if(dx&&dz&&(g[cz*W+x]!==0||g[z*W+cx]!==0))continue;
+  const cx=c%W,cz=(c/W)|0;for(const[dx,dz,w]of ASTAR10b_DIR){const x=cx+dx,z=cz+dz;if(x<0||z<0||x>=W||z>=H)continue;const k=z*W+x;if(g[k]!==0||closed[k])continue;if(dx&&dz&&(g[cz*W+x]!==0||g[z*W+cx]!==0))continue;
    const ng=gs[c]+w;if(ng<gs[k]){gs[k]=ng;from[k]=c;fs[k]=ng+hf(k);open.push(k);}}}
  if(from[goal]<0)return null;const pts=[];for(let k=goal;k!==s0&&k>=0;k=from[k])pts.push({x:k%W+.5,z:((k/W)|0)+.5});pts.reverse();
  if(g[Math.floor(gz)*W+Math.floor(gx)]===0)pts[pts.length-1]={x:gx,z:gz};
@@ -15194,12 +15197,19 @@ function updatePad(dt){const g=padGet();if(!g){if(PAD.active){PAD.active=false;I
  if(!PAD.active&&(lx||ly||g.buttons.some(b=>b&&b.pressed))){PAD.active=true;if(!PAD.glyph)setPadGlyphs(true);}
  if(vcurStep(g,B,dt,lx,ly,rx,ry)){PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
  if(drwPad32(B,down,lx,ly,dt)){PAD.prev=g.buttons.map(b=>b&&(b.pressed||b.value>.5));return;}
- const menu=MODE!=='play'||PANEL||P.dead||BOON_OPEN||!!padOverlay();
+ const menuState=MODE!=='play'||PANEL||P.dead||BOON_OPEN;
+ const overlay=menuState?null:padOverlay();
+ const menu=menuState||!!overlay;
  if(menu){INP.pad=null;for(let i=0;i<5;i++)INP.hold[i]=false;
   if(!PFE||!document.body.contains(PFE)){const L=focusables();if(L.length)padMark(L[0]);}
   if(down(12))padDir(0,-1);if(down(13))padDir(0,1);if(down(14))padDir(-1,0);if(down(15))padDir(1,0);PAD.nav=(PAD.nav||0)-dt;
   if((Math.abs(lx)>.55||Math.abs(ly)>.55)&&PAD.nav<=0){PAD.nav=.17;if(Math.abs(lx)>Math.abs(ly))padDir(Math.sign(lx),0);else padDir(0,Math.sign(ly));}
-  if(Math.abs(ry)>.2){const pb=$('#pBody');if(pb&&PANEL)pb.scrollTop+=ry*dt*900;}
+  const rest=overlay?.id==='rest457'&&overlay.classList.contains('on')?overlay:null;
+  if(Math.abs(ry)>.2){const pb=PANEL?$('#pBody'):rest?.querySelector('.restBody457');if(pb)pb.scrollTop+=ry*dt*900;}
+  if(rest&&down(4)!==down(5)){
+   const tabs=[...rest.querySelectorAll('.restTabs457 button:not([disabled])')];
+   if(tabs.length>1){const i=tabs.findIndex(b=>b.classList.contains('on')),next=tabs[i<0?0:(i+(down(5)?1:-1)+tabs.length)%tabs.length];next.click();padMark(next);}
+  }
   if(PANEL){const fi=PFE&&PFE.dataset&&PFE.dataset.i!=null?P.inv[+PFE.dataset.i]:null;if(down(2)&&PANEL==='inv'){if(fi)quickAct(fi);else smartEquip();}if(down(3)&&PANEL==='inv'){if(fi&&!fi.lock){P.gold+=itemValue(fi);P.inv.splice(P.inv.indexOf(fi),1);SEL=null;sfx('gold');renderPanel();}else sellJunk();}
    if(down(4)||down(5)){const d=down(5)?1:-1;if(PANEL==='inv'){const ks=ITABS.map(x=>x[0]);ITAB=ks[(ks.indexOf(ITAB)+d+ks.length)%ks.length];}else{const tb=$$('#pTabs [data-tab]');if(tb.length){const i=tb.findIndex(b=>b.classList.contains('on'));PTAB=tb[(i+d+tb.length)%tb.length].dataset.tab;}}SEL=null;sfx('ui_tab');renderPanel();PAD.focus=-1;}
    if((down(6)||down(7))&&PANEL!=='npc'){const L=['inv','skills','pas'];const i=L.indexOf(PANEL);const n=L[(i+(down(7)?1:-1)+L.length)%L.length];SEL=null;PTAB=null;openPanel(n);PAD.focus=-1;}}
@@ -32991,9 +33001,12 @@ XTICK.push(dt=>{try{if(typeof K21==='undefined'||!K21.cage||Z!==TOWN||MODE!=='pl
 const BT77={ids:['s0','s1','s2','s3','s4','sR','sT','mpot','mpot2','bInv'],on:false,drag:null};
 function btApply77(){const M=SET.btn77||{};for(const id of BT77.ids){const e=document.getElementById(id);if(!e)continue;const v=M[id];e.style.translate=v?`${v[0]}px ${v[1]}px`:'';}}
 const BTSEL77=BT77.ids.map(i=>'#'+i).join(',');
+function btRelease77(d){
+ try{if(d.el.hasPointerCapture?.(d.pid))d.el.releasePointerCapture(d.pid);}catch(e){}
+}
 function btCancel77(){
- if(!BT77.drag)return false;
- BT77.drag=null;btApply77();return true;
+ const d=BT77.drag;if(!d)return false;
+ BT77.drag=null;btRelease77(d);btApply77();return true;
 }
 function btEdit77(on){if(!on)btCancel77();BT77.on=on;document.body.classList.toggle('drag77',on);let bar=document.getElementById('bt77');
  if(on){try{closePanel();}catch(e){}if(!bar){bar=document.createElement('div');bar.id='bt77';bar.innerHTML=`<small>${T76('btnd')}</small><button class="btn sm" data-bt77="reset">${T76('reset')}</button><button class="btn sm pri" data-bt77="done">${T76('done')}</button>`;document.body.appendChild(bar);}bar.style.display='';}
@@ -33005,6 +33018,7 @@ document.addEventListener('pointerdown',e=>{
  e.preventDefault();e.stopPropagation();
  if(BT77.drag||e.button!==0)return;
  const v=(SET.btn77||{})[t.id]||[0,0];BT77.drag={pid:e.pointerId,mode:mode430(),id:t.id,x:e.clientX,y:e.clientY,v0:v.slice(),el:t};
+ try{t.setPointerCapture(e.pointerId);}catch(e){}
 },true);
 document.addEventListener('pointermove',e=>{
  const D=BT77.drag;if(!D||e.pointerId!==D.pid)return;
@@ -33017,12 +33031,15 @@ document.addEventListener('pointermove',e=>{
 document.addEventListener('pointerup',e=>{
  const D=BT77.drag;if(!D||e.pointerId!==D.pid)return;
  if(D.mode!==mode430()||!D.el.isConnected){btCancel77();return;}
- BT77.drag=null;
+ BT77.drag=null;btRelease77(D);
  if(D.cur){SET.btn77=SET.btn77||{};SET.btn77[D.id]=D.cur;btApply77();saveSet();}
  e.stopPropagation();
 },true);
-document.addEventListener('pointercancel',e=>{if(BT77.drag?.pid===e.pointerId)btCancel77();},true);
+const btLost77=e=>{if(BT77.drag?.pid===e.pointerId)btCancel77();};
+document.addEventListener('pointercancel',btLost77,true);
+document.addEventListener('lostpointercapture',btLost77,true);
 addEventListener('blur',btCancel77);
+addEventListener('pagehide',btCancel77);
 addEventListener('resize',btCancel77);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)btCancel77();});
 document.addEventListener('click',e=>{if(BT77.on&&e.target.closest?.(BTSEL77)){e.preventDefault();e.stopPropagation();}},true);
