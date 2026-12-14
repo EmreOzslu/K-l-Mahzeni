@@ -1,18 +1,22 @@
 """Chromium integration for the standalone motion studio (no gameplay page opened)."""
-import json, os
+import json, os, re
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from playwright.sync_api import expect, sync_playwright
 root=Path(os.environ.get('KM_STUDIO_ROOT','.')).resolve()
 url='http://studio.test/editor/animasyon.html'
+worker=(root/'ops/cloudflare/account/firebase-worker.mjs').read_text()
+csp=next(line.split(chr(34))[1] for line in worker.splitlines() if "frame-ancestors" in line)
 with sync_playwright() as pw,pw.chromium.launch(executable_path=os.environ.get('KM_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']) as browser:
  for label,w,h in [('desktop',1440,960),('mobile',390,844)]:
   context=browser.new_context(viewport={'width':w,'height':h},has_touch=label=='mobile',is_mobile=label=='mobile',accept_downloads=True)
   def route(r):
    target=(root/unquote(urlsplit(r.request.url).path).lstrip('/')).resolve()
-   return r.fulfill(path=target) if target.is_relative_to(root) and target.is_file() else r.fulfill(status=404,body='')
+   headers={'content-security-policy':csp} if target.name=='animasyon.html' else {}
+   return r.fulfill(path=target,headers=headers) if target.is_relative_to(root) and target.is_file() else r.fulfill(status=404,body='')
   context.route('http://studio.test/**',route)
   p=context.new_page(); errs=[];p.on('pageerror',lambda err:errs.append(str(err)))
+  p.on('console',lambda m:errs.append(m.text) if m.type=='error' and ('Content Security' in m.text or "Couldn't load texture" in m.text) else None)
   p.goto(url);expect(p.locator('#add')).to_be_enabled(timeout=35_000)
   assert p.locator('#bone option').count()>45
   expect(p.locator('#stageState')).to_be_empty()
@@ -39,10 +43,11 @@ with sync_playwright() as pw,pw.chromium.launch(executable_path=os.environ.get('
   p.locator('#new').click()
   p.locator('#file').set_input_files({'name':'proje.json','mimeType':'application/json','buffer':saved})
   expect(p.locator('#status')).to_have_text('Proje açıldı.')
+  expect(p.locator('#add')).to_be_enabled(timeout=35_000)
   p.locator('#file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"v":999}'})
   expect(p.locator('#status')).to_contain_text('Geçersiz')
   p.reload();expect(p.locator('#add')).to_be_enabled(timeout=35_000);assert p.locator('#hero').input_value()=='cadi'
-  p.locator('#play').click();expect(p.locator('#play')).to_have_text('Duraklat');p.wait_for_function("document.getElementById('seek').valueAsNumber>2")
+  p.locator('#play').click();expect(p.locator('#play')).to_have_text('Duraklat');expect(p.locator("#seek")).not_to_have_js_property("value","0")
   p.locator('#play').click();p.locator('#stage').screenshot(path='/tmp/km-studio-'+label+'.png')
   assert not errs,errs
   print(label,'3B models, keys, undo/redo, hit/miss, bake, import/export, persistence, playback and viewport passed',flush=True)

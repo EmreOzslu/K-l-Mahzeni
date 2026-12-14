@@ -130,7 +130,7 @@ export default {async fetch(req,env){
    if(!id.isAdmin)return j({error:'forbidden'},403);
    const r=await env.ASSETS.fetch(req), headers=new Headers(r.headers);
    headers.set('Cache-Control','private, no-store');headers.set('X-Content-Type-Options','nosniff');
-   headers.set('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+   headers.set('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
    return new Response(r.body,{status:r.status,headers});
   }
   // These must be dedicated, reviewed sign-in files. Never put the game here.
