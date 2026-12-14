@@ -628,3 +628,5 @@
 | `x/577_sovalye_gecit.js` | 577 · Kül Şövalyesi: açık sandığa eğil, kutsamayı karşıla, iki portalın | 12 |
 | `x/578_kasaba_kayitlari.js` | 578 · Six independent town motion sources, additive only. | 6 |
 | `x/579_kor_ofkesi.js` | 579 · Köz Öfkesi ve iki sınıfın beceri oyunculuğu. Zaman kaynağı oyun saati. | 16 |
+| `x/580_ashbelow_ses.js` | 580 · Ashbelow. Contact sounds use the already-resolved local combat callbacks. | 16 |
+| `x/581_mobil_olcum.js` | 580 · Device pairs via the existing opt-in profiler. No animation or graphics changes. | 3 |
