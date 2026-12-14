@@ -6,7 +6,7 @@ const pub=await crypto.subtle.exportKey('jwk',key.publicKey);pub.kid='firebase-k
 globalThis.fetch=async(u)=>{assert.equal(u,'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');return Response.json({keys:[pub]});};
 const allow=new Map();
 const env={OWNER_UID:'emre-uid',SESSION_SECRET:'c4'.repeat(32),ASSETS:{fetch:()=>new Response('asset')},SAVES:{prepare:sql=>({bind:(...p)=>({first:async()=>({approved:allow.get(p[0])}),run:async()=>{allow.set(p[0],p[1]);return {success:true};}}),all:async()=>({results:[...allow]})})}};
-async function token(id,email,extra={},kid=pub.kid){const t=Math.floor(Date.now()/1000);const f=o=>Buffer.from(JSON.stringify(o)).toString('base64url');const data=f({kid,alg:'RS256'})+'.'+f({iss:issuer,aud:'kul-mahzeni',sub:id,email,email_verified:true,iat:t,auth_time:t,exp:t+900,...extra});return data+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key.privateKey,Buffer.from(data))).toString('base64url');}
+async function token(id,email,extra={},kid=pub.kid){const t=Math.floor(Date.now()/1000);const f=o=>Buffer.from(JSON.stringify(o)).toString('base64url');const data=f({kid,alg:'RS256'})+'.'+f({iss:issuer,aud:'kul-mahzeni',sub:id,email,email_verified:true,iat:t,auth_time:t,exp:t+900,firebase:{sign_in_provider:'google.com'},...extra});return data+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key.privateKey,Buffer.from(data))).toString('base64url');}
 function req(p,opts={}){return w.fetch(new Request(site+p,{...opts,headers:{origin:site,'content-type':'application/json',...opts.headers}}),env);}
 const login=(t)=>req('/api/session',{method:'POST',headers:{authorization:'Bearer '+t}});
 const status=async(r,n)=>assert.equal((await r).status,n);
@@ -94,7 +94,8 @@ env.KM_GOOGLE_LOGIN='1';
 const google={firebase:{sign_in_provider:'google.com'}};
 const g=await token('p','p@example.com',google);
 const submit=(token,headers={})=>req('/api/request/google',{method:'POST',headers:{authorization:'Bearer '+token,...headers}});
-await status(submit(p),401);
+const legacy=await token('p','p@example.com',{firebase:{sign_in_provider:'password'}});
+await status(submit(legacy),401);
 await status(submit(await token('p','p@example.com',{...google,email_verified:false})),401);
 await status(submit(g,{origin:'https://different.example'}),403);
 assert.equal(submitted.size,0);
@@ -173,3 +174,18 @@ await status(req('/signin-art/class-unknown.webp'),401);
 await status(req('/assets/intro/class-sovalye.webp'),401);
 await status(req('/signin-art/class-sovalye.webp',{method:'POST'}),401);
 console.log('Eight reviewed portraits and wordmark public; raw/private paths rejected.');
+
+// A verified e-mail/password account cannot create either type of beta session.
+for(const who of [legacy,await token('emre-uid',owner,{firebase:{sign_in_provider:'password'}})]){
+ const api=await login(who);
+ assert.equal(api.status,403);
+ assert.equal((await api.json()).error,'google_required');
+ assert.equal(api.headers.has('set-cookie'),false);
+ for(const intent of ['game','owner']){
+  const nav=await finish(who,intent);
+  assert.equal(nav.status,303);
+  assert.match(nav.headers.get('location'),/problem=google_required$/);
+  assert.equal(nav.headers.has('set-cookie'),false);
+ }
+}
+console.log('Google-only gate enforced on both session endpoints; legacy verified credentials blocked.');

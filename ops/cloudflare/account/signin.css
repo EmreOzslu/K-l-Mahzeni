@@ -215,3 +215,10 @@ input:focus{border-color:#a6c6b5}
 }
 @media(max-width:550px) and (orientation:landscape){.client-shell{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.portrait img{transition:none}.wall,.ash-layer,.ash-haze{animation:none!important}}
+
+/* Google-only gate: the only player sign-in action. The owner grant form is separate. */
+#beta-access-note,#owner-note{margin-top:1.4rem;padding-top:.9rem;border-top:1px solid #32403a;line-height:1.75}
+#beta-access-note a{white-space:nowrap;display:inline-block}
+#beta-access-note span{margin-inline:.25rem}
+#google-wait{margin-top:.6rem;color:var(--muted)}
+#signin:has(#google:not([hidden])) .oauth{margin-block:1.3rem 1rem}

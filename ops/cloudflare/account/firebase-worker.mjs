@@ -110,6 +110,7 @@ const toLocation=(path,headers={})=>new Response(null,{status:303,headers:{Locat
 async function startSession(req,env,id,{ownerOnly=false,navigate=false}={}){
  const failed=(code,status)=>navigate?toLocation('/signin.html?'+(ownerOnly?'mode=owner&':'')+'problem='+code):j({error:code},status);
  if(!id||id.error)return failed(id?.error||'verification_required',401);
+ if(id.google!==true)return failed('google_required',403);
  if(ownerOnly&&!ownerAllowed(id,env))return failed('owner_account_required',403);
  if(!await allowed(id,env))return failed('not_approved',403);
  const key=await signKey(env);if(!key)return failed('unavailable',503);
