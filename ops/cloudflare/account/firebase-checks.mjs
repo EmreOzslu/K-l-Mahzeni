@@ -129,7 +129,7 @@ let lookupDown=false;
 globalThis.fetch=async (url,init)=>{
  if(!url.startsWith('https://identitytoolkit.googleapis.com/v1/accounts:lookup?'))return lookupBase(url,init);
  providerLookup++;
- assert.equal(init.method,'POST');assert.equal(init.redirect,'error');
+ assert.equal(init.method,'POST');assert.equal(init.redirect,'manual');
  const {idToken}=JSON.parse(init.body);
  if(lookupDown)return Response.json({}, {status:503});
  if(idToken!==keyRotated)return Response.json({error:'INVALID_ID_TOKEN'}, {status:400});
@@ -153,3 +153,13 @@ assert.equal(providerLookup,9);
 const temporarilyUnavailable=await finish(keyRotated,'owner');
 assert.match(temporarilyUnavailable.headers.get('location'),/verification_service$/);
 console.log('Firebase fallback: original token, identity, provider and failure checks passed');
+
+// Runtime does not follow a redirect from the verifier, even if Google responds with one.
+globalThis.fetch=async (url, init)=>{
+ if(url.startsWith('https://identitytoolkit.googleapis.com/v1/accounts:lookup?')){
+  assert.equal(init.redirect,'manual');
+  return new Response(null,{status:302,headers:{Location:'https://example.invalid/'}});
+ }
+ return lookupBase(url,init);
+};
+assert.equal((await finish(keyRotated,'owner')).headers.has('set-cookie'),false);
