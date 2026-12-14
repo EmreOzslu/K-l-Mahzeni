@@ -1,4 +1,4 @@
-/* Konsept işliği — dokuz kuşanılabilir damga. Orijinal taban ve animasyon
+/* Konsept işliği — on bir kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
 function finish495(d,rar,ref,row){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
@@ -10,8 +10,10 @@ function finish495(d,rar,ref,row){
  const storm=d.cls==='cadi'&&d.slot==='armor'&&d.il===50&&d.f===4;
  const tide=d.cls==='sovalye'&&d.slot==='armor'&&d.level===40&&d.f===2;
  const rime=d.cls==='cadi'&&d.slot==='helm'&&d.il===70&&d.f===1;
- const weapon=staff||kiln,iron=knight||kiln||keep,armor=knight||storm||tide;
- if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime)return null;
+ const cage=d.cls==='cadi'&&d.slot==='weapon'&&d.il===70&&d.f===2&&d.m==='staff';
+ const halo=d.cls==='sovalye'&&d.slot==='helm'&&d.level===80&&d.f===4;
+ const weapon=staff||kiln||cage,iron=knight||kiln||keep,armor=knight||storm||tide;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
  const root=weapon?0:find(armor?'spine_03':'head');
@@ -149,6 +151,33 @@ function finish495(d,rar,ref,row){
     [sign*.027,h+.303,.051]],.017,.015,0x6e9db7,ice);
   }
   gem(0,h+.166,.145,.017,.035,.012,ice);
+ }else if(cage){
+  // Copper cage above the grip. Three separated ribs cradle an ember on +Z.
+  const patina=0x694139,copper=0xba764e;
+  beam([[0,0,.46],[0,0,.58],[0,0,.67]],.028,.025,dark,patina,[0,1,0]);
+  for(let i=0;i<3;i++){
+   const a=i*Math.PI*2/3+.22, x=Math.cos(a),y=Math.sin(a);
+   beam([[x*.025,y*.025,.625],[x*.091,y*.091,.705],[x*.113,y*.113,.793],
+    [x*.095,y*.095,.874],[x*.038,y*.038,.953]],.017,.012,patina,copper,[-y,x,0]);
+  }
+  const before=pos.length;
+  gem(0,.813,0,.048,.076,.045,0xff8742);
+  for(let i=before;i<pos.length;i+=3){const y=pos[i+1];pos[i+1]=pos[i+2];pos[i+2]=y;}
+ }else if(halo){
+  // Two offset half-halos, leaving the visor and ear line completely open.
+  const h=row[2],z=row[3],bronze=0x8f6646,gold=0xd5aa63;
+  for(const f of [-1,1]){
+   for(let j=0;j<2;j++){
+    const rail=[];
+    for(let k=0;k<6;k++){
+     const t=(-.12+(k/5)*1.54)*f;
+     rail.push([Math.sin(t)*(.113+j*.036),h+.106+Math.cos(t)*(.075+j*.044),
+      z+.087-j*.031+Math.sin(Math.abs(t))*.023]);
+    }
+    beam(rail,.013-j*.003,.011,bronze,gold);
+   }
+  }
+  gem(0,h+.177,z+.113,.018,.034,.013,0xffa053);
  }else if(coast){
   // Thin asymmetric fisher's brim well above the eyes. One ring and
   // a crooked peak produce a soft traveling silhouette, not a crown.
