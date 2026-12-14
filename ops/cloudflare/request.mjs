@@ -3,6 +3,11 @@ const json=(result,status=200)=>new Response(JSON.stringify(result),{status,head
 export default {
   async fetch(request,env) {
     const url=new URL(request.url);
+    if(url.pathname==='/request/ready'&&request.method==='GET'){
+      try{await env.ASKS.prepare('SELECT 1 FROM access_requests LIMIT 1').first();
+       return new Response('ready',{headers:{'Cache-Control':'no-store'}});}
+      catch{return new Response('unavailable',{status:503,headers:{'Cache-Control':'no-store'}});}
+    }
     if(url.pathname!=='/request') return env.ASSETS.fetch(request);
     if(request.method!=='POST') return json({accepted:false},405);
     if(request.headers.get('origin')!==url.origin) return json({accepted:false},403);
