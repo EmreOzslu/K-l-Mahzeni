@@ -1,0 +1,57 @@
+import {createAccountSaves} from './client.mjs';
+const txt=(tag,content)=>{const t=document.createElement(tag);t.textContent=content;return t;};
+let cloud;
+try{
+ if(!window.__kmVerifiedSaveScope)throw new Error('Hesap alanı doğrulanamadı.');
+ const game=window.__kmCloudSaveGame;
+ if(!game||typeof game.keyForSlot!=='function')throw new Error('Oyun bağlantısı eksik.');
+ cloud=await createAccountSaves({keyForSlot:game.keyForSlot});
+ // Hash independently from signed /api/account, to reject a stale cached
+ // document for another signed-in member before reading any scoped saves.
+ const who=await fetch('/api/account',{credentials:'same-origin',cache:'no-store',redirect:'error'}).then(r=>r.ok?r.json():null);
+ const actual=who?.accountId && [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(who.accountId)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(actual!==window.__kmVerifiedSaveScope||who.accountId!==cloud.accountId)throw new Error('Hesap oturumu değişti.');
+ addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+ document.addEventListener('visibilitychange',async()=>{if(document.hidden)return;try{const who=await fetch('/api/account',{credentials:'same-origin',cache:'no-store',redirect:'error'});if(who.status===401||(who.ok&&(await who.json()).accountId!==cloud.accountId))location.replace('/signin.html');}catch{}});
+ const p=txt('dialog',''), form=txt('form','');form.method='dialog';
+ p.setAttribute('aria-label','Bulut kayıtları');p.id='kmCloudSaveDialog';
+ const select=txt('select',''),label=txt('label','Karakter yuvası');select.id='kmCloudSaveSlot';label.htmlFor=select.id;
+ for(let i=0;i<16;i++){const o=txt('option','Yuva '+(i+1));o.value=String(i);select.append(o);}
+ const s=txt('p',''), info=txt('p','İndirilen kayıt yalnız bu hesaba ayrılmış cihaz alanına yazılır. Eski hesapların veya misafirlerin kayıtları değiştirilmez.');s.setAttribute('role','status');
+ const up=txt('button','Buluta kaydet'), down=txt('button','Buluttan getir'), close=txt('button','Kapat'), account=txt('a','Hesabı yönet');account.href='/signin.html';
+ up.type=down.type='button';close.type='submit';
+ form.append(txt('h2','Bulut kayıtları'),txt('p',cloud.email),label,select,info,up,down,close,account,s);
+ p.append(form);document.body.append(p);
+ let busy=false;
+ function open(){
+  if(game.inPlay()){s.textContent='Önce ana menüye dön.';if(!p.open)p.showModal();return;}
+  select.value=String(game.selected());s.textContent='';if(!p.open)p.showModal();
+ }
+ for(const el of document.querySelectorAll('#bAcc,#fr5acc')){
+  el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open();},true);
+  if(el.id==='bAcc')el.textContent='Bulut kayıtları';
+ }
+ const act=async(direction)=>{
+  if(busy)return;
+  if(game.inPlay()){s.textContent='Önce ana menüye dön.';return;}
+  busy=true;up.disabled=down.disabled=true;select.disabled=true;
+  s.textContent='Kayıt kontrol ediliyor…';
+  try{
+   const slot=+select.value,r=await cloud.load(slot),local=localStorage.getItem(game.keyForSlot(slot));
+   if(direction==='up'){
+    if(local===null){s.textContent='Bu cihazda seçili yuvaya ait kayıt yok.';return;}
+    if(local===r.data){s.textContent='Cihaz ve bulut kayıtları zaten aynı.';return;}
+    if(r.data!==null&&!window.confirm('Var olan bulut kaydının üzerine bu cihazdaki kayıt yazılsın mı?')){s.textContent='Bulut kaydı değiştirilmedi.';return;}
+    if(await cloud.push(slot,r.rev,local)){s.textContent='Buluta kaydedildi.';}
+   }else{
+    if(r.data===null){s.textContent='Bulutta seçili yuvaya ait kayıt yok. Cihazdaki kayıt silinmedi.';return;}
+    if(local===r.data){s.textContent='Cihaz ve bulut kayıtları zaten aynı.';return;}
+    if(local!==null&&!window.confirm('Bu cihazdaki kayıt buluttaki kayıtla değiştirilsin mi?')){s.textContent='Cihaz kaydı değiştirilmedi.';return;}
+    if((await cloud.pullToGame(slot,{overwrite:local!==null,expectedRevision:r.rev,expectedLocal:local})).applied){game.refresh();s.textContent='Kayıt bu cihaza getirildi.';}
+    else s.textContent='Bu cihazdaki kayıt değişti. Tekrar kontrol et.';
+   }
+  }catch(e){s.textContent=e.status===409?'Kayıt başka bir yerde değişti. Tekrar kontrol et.':e.status===401?'Oturum süresi dolmuş. Hesabı yönet bağlantısından tekrar giriş yap.':'Eşitleme tamamlanamadı. Kayıtlar silinmedi.';}
+  finally{busy=false;up.disabled=down.disabled=false;select.disabled=false;}
+ };
+ up.onclick=()=>act('up');down.onclick=()=>act('down');
+}catch(e){const el=document.querySelector('#bAcc');if(el){el.textContent='Bulut oturumunu kontrol et';el.addEventListener('click',x=>{x.preventDefault();x.stopImmediatePropagation();location.assign('/signin.html');},true);}}

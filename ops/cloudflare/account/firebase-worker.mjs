@@ -111,9 +111,25 @@ export default {async fetch(req,env){
   }
   // These must be dedicated, reviewed sign-in files. Never put the game here.
   if((req.method==='GET'||req.method==='HEAD')&&['/signin.html','/signin.mjs','/signin.css'].includes(p)) return env.ASSETS.fetch(req);
-  if((req.method==='GET'||req.method==='HEAD')&&(p==='/'||p==='/index.html')&&!await session(req,env)){
-   return new Response(null,{status:302,headers:{Location:'/signin.html','Cache-Control':'private, no-store'}});
+  if((req.method==='GET'||req.method==='HEAD')&&(p==='/'||p==='/index.html')){
+   const id=await session(req,env);
+   if(!id)return new Response(null,{status:302,headers:{Location:'/signin.html','Cache-Control':'private, no-store'}});
+   const source=new Request(new URL('/index.html',url),{method:req.method});
+   const r=await env.ASSETS.fetch(source);
+   if(!r.ok||!(r.headers.get('content-type')||'').startsWith('text/html'))return j({error:'game_unavailable'},503);
+   const headers=new Headers(r.headers);headers.set('Cache-Control','private, no-store');headers.delete('Content-Length');headers.delete('ETag');
+   if(req.method==='HEAD')return new Response(null,{status:r.status,headers});
+   const scope=[...new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(id.sub)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+   const sourceResponse=new Response(r.body,{status:r.status,headers});
+   const bootstrap='<meta name="km-beta-save-scope" content="'+scope+'"><script src="/save-scope.js"></script>';
+   if(typeof HTMLRewriter!=='undefined')return new HTMLRewriter().on('head',{element(e){e.prepend(bootstrap,{html:true});}}).transform(sourceResponse);
+   // Plain JS fallback for the local test harness, not the Worker runtime.
+   const html=await sourceResponse.text(), marker='<!--KM_PRIVATE_SAVE_BOOTSTRAP-->';
+   if(html.split(marker).length!==2)return j({error:'game_bootstrap_missing'},503);
+   return new Response(html.replace(marker,bootstrap),{status:r.status,headers});
   }
-  return saves.fetch(req,env);
+  const result=await saves.fetch(req,env);
+  if((result.headers.get("content-type")||"").startsWith("text/html"))return j({error:"not_found"},404);
+  return result;
  }catch{return j({error:'unavailable'},503);}
 }};

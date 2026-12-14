@@ -22,3 +22,24 @@ in those files. Audit that static assets remain protected on preview URLs and
 that demo cannot reach full assets on any alternative host. Firebase Auth's
 authorized domains list must include the Worker hostname where the SDK needs it.
 Run node firebase-checks.mjs and node checks.mjs before integration.
+
+Private beta gameplay integration (local candidate)
+- Generate private beta index with `node patch-game.mjs original-full.html beta-assets/index.html`;
+  do not use the demo source for the real beta. Build script verifies expected existing
+  save functions and the account UI before writing a separate file. Ship
+  save-scope.js, gameplay-save.mjs and client.mjs in protected beta assets.
+- Use Cloudflare assets html_handling="none", run_worker_first=true. Worker injects
+  signed-session-scoped seed at start of head; a synchronous script wraps this
+  account's entire localStorage before any existing game script. Anonymous and
+  previous users' keys are not deleted, read, or uploaded by the adapter. This is
+  isolation for honest browser sessions on shared devices, not encryption at rest
+  against browser owners/devtools.
+- The game menu's Bulut kayıtları dialog uses existing slots and explicitly uploads
+  or restores one slot. Existing fills are not overwritten without confirmation;
+  new lookup plus revision checks prevent overwriting changes during confirmation.
+  Empty cloud slots do not delete game data. First import of preexisting browser data
+  must use the game's existing export/import feature manually. Beta and demo remain
+  separate. Automatic background cloud saves are not enabled.
+- Unit scope verification: `node scope-checks.mjs`. A real-Chromium harness is
+  included (`node browser-checks.cjs`); current environment's executable is missing
+  and managed download is denied, so browser smoke test remains required.

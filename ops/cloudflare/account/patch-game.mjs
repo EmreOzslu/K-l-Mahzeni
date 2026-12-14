@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+const [input,output]=process.argv.slice(2);if(!input||!output||input===output)throw new Error('Usage: node patch-game.mjs original.html candidate.html');
+let s=fs.readFileSync(input,'utf8');
+const once=(re,label)=>{const n=[...s.matchAll(new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g'))];if(n.length!==1)throw new Error(label+' occurred '+n.length+' times');return n[0];};
+const head=once(/<head\s*>/i,'head');const body=once(/<\/body>/i,'body end');
+if(/<script\b/i.test(s.slice(0,head.index+head[0].length)))throw new Error('Game script before save scoping bootstrap');
+for(const [search,label] of [[/\bfunction slotKey\(i\)/,'slotKey'],[/\bfunction showTitle\(/,'showTitle'],[/\bMODE='title'/,'title state'],[/\bid="bCont"/,'continue button']])if(!search.test(s))throw new Error('Missing '+label);
+const before='<!--KM_PRIVATE_SAVE_BOOTSTRAP-->';
+if(s.includes(before))throw new Error('Already integrated');
+// Disable the legacy account subsystem before it can inspect an isolated
+// partition or send data. This modifies only the beta build.
+const cfg=once(/const FB5=\{apiKey:'[^']*',projectId:'[^']*'\};/,'legacy Firebase configuration');
+s=s.replace(cfg[0],"const FB5={apiKey:'',projectId:''};");
+s=s.replace(head[0],head[0]+before);
+s=s.replace(body[0],`<script>
+if (!window.__kmVerifiedSaveScope) throw new Error('Missing verified save scope');
+Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
+ keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
+ refresh:()=>{if(MODE!=='play')showTitle(true);}
+})});
+</script><script src="/gameplay-save.mjs" type="module"></script>`+body[0]);
+fs.writeFileSync(output,s,{flag:'wx'});
