@@ -1,11 +1,11 @@
 <p align="right"><strong>English</strong> &nbsp;·&nbsp; <a href="README.tr.md">Türkçe</a></p>
 
-<p align="center"><a href="https://ashbelow.shy-hat-b0af.workers.dev/#4da6f3485d5ce79dc2ef18319a70c93f0fbc94df796d0871315af8355af2810e"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Closed beta cover."></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Closed beta cover."></a></p>
 
 <p align="center"><strong>Season I &nbsp; / &nbsp; Ashfall</strong><br>
 <em>A dark fantasy action RPG by Emre Can Özuslu</em></p>
 
-<p align="center"><a href="https://ashbelow.shy-hat-b0af.workers.dev/#4da6f3485d5ce79dc2ef18319a70c93f0fbc94df796d0871315af8355af2810e"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
 
 <p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="docs/wiki/">World wiki</a></p>
 
@@ -13,10 +13,10 @@
 
 ## Current web release
 
-- **[Play in browser](https://ashbelow.shy-hat-b0af.workers.dev/#4da6f3485d5ce79dc2ef18319a70c93f0fbc94df796d0871315af8355af2810e)**: the full Ashbelow friends build on Cloudflare. No account or password is required. Progress stays in the browser. Anyone with the full invite link can play.
+- **[Play in browser](https://ashbelow-beta.shy-hat-b0af.workers.dev/)**: Ashbelow’s full closed beta. Use an approved Google account; progress syncs to the Brorest server. No invite code is needed.
 - **[Owner preview](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: separate, private preview for the owner.
 - **[Public demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: the first two dungeons are open without an account. Finish the second dungeon to request access by email in the game.
-- **[Tester login and management (on hold)](https://kul-mahzeni-beta.shy-hat-b0af.workers.dev/signin.html)**: the separate Cloudflare tester login is not needed for Play in browser; the tester flow is on hold. The owner can approve or revoke access in the same panel. Use the game's **Cloud saves** menu to back up or restore a slot; existing demo and local saves are not imported automatically.
+- **[Approval dashboard](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: the owner manages tester access and can revoke it without deleting saves.
 - **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop, wiki and Android releases link to the private repository and require repository access.
 
 ## AshEngine

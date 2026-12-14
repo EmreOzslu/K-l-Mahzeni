@@ -1,11 +1,11 @@
 <p align="right"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>Türkçe</strong></p>
 
-<p align="center"><a href="https://ashbelow.shy-hat-b0af.workers.dev/#4da6f3485d5ce79dc2ef18319a70c93f0fbc94df796d0871315af8355af2810e"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Kapalı beta kapağı."></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Kapalı beta kapağı."></a></p>
 
 <p align="center"><strong>Sezon I &nbsp; / &nbsp; Kül Yağmurları</strong><br>
 <em>Emre Can Özuslu’nun karanlık fantezi dünyasında geçen aksiyon RPG’si</em></p>
 
-<p align="center"><a href="https://ashbelow.shy-hat-b0af.workers.dev/#4da6f3485d5ce79dc2ef18319a70c93f0fbc94df796d0871315af8355af2810e"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
 
 <p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a> &nbsp;·&nbsp; <a href="docs/wiki/">Dünya vikisi</a></p>
 
@@ -13,10 +13,10 @@
 
 ## Güncel web yayını
 
-- **[Tarayıcıda oyna](https://ashbelow.shy-hat-b0af.workers.dev/#4da6f3485d5ce79dc2ef18319a70c93f0fbc94df796d0871315af8355af2810e)**: Cloudflare’daki Ashbelow tam arkadaş sürümü. Hesap veya şifre gerekmez. Kayıtlar tarayıcıda kalır. Tam davet bağlantısı eline geçen herkes oynayabilir.
+- **[Tarayıcıda oyna](https://ashbelow-beta.shy-hat-b0af.workers.dev/)**: Ashbelow’un tam kapalı betası. Onaylı Google hesabınla gir; karakter ilerlemesi Brorest sunucusuna eşitlenir. Davet kodu gerekmez.
 - **[Sahip önizlemesi](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: oyun sahibine özel, ayrı önizleme.
 - **[Herkese açık demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: ilk iki mahzen hesap açmadan oynanır. İkinciyi bitirince oyun içinden e-posta ile erişim istenir.
-- **[Testçi girişi ve yönetim (beklemede)](https://kul-mahzeni-beta.shy-hat-b0af.workers.dev/signin.html)**: bu ayrı Cloudflare testçi girişi şimdilik beklemede; Tarayıcıda oyna için gerekmez. Oyun sahibi aynı panelde izin ekleyebilir veya kaldırabilir. **Bulut kayıtları** menüsünden kayıt yuvasını yedekleyebilir veya geri yükleyebilirsin; demo ve eski cihaz kayıtları otomatik taşınmaz.
+- **[Onay paneli](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: oyun sahibi testçi izinlerini yönetir; erişimi kaldırmak kayıtları silmez.
 - **[Yayın raporu ve ajan devir notu](docs/WEB_RELEASE.md)**: dağıtım, yetkiler, testler ve bilinen sınırlar. Eski GitHub Pages kapalı. Atölye, viki ve Android sürümü bağlantıları gizli depoya gider ve depo erişimi ister.
 
 ## Demir kafes
