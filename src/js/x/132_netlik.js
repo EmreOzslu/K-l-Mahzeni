@@ -1,7 +1,7 @@
 /* NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır:
  FPS düşünce önce çözünürlük iner (NET31.cap), eski profil tabanına inince FGOV'un bloom/shader/FX kaldıraçları devreye girer. LOW ve APK da dahil. TV kuralı korunur. */
 const NET132={v:1};
-function autoAndroid132(){return ANDROID296&&!TV10&&!LOW&&!renderSafe03;}
+function autoAndroid132(){return ANDROID296&&!TV10&&(!LOW||SET.q==='auto')&&!renderSafe03;}
 function mode132(){let m=SET.netlik;
  if(m==='ultra'||m==='dengeli'||m==='pil'||m==='oto'&&autoAndroid132())return m;
  return SET.net31===false?'pil':autoAndroid132()?'oto':'ultra';

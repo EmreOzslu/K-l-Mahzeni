@@ -122,9 +122,9 @@ const EN14S={n:{'Anlatıcı':'Narrator','Batık Amiral Oskar':'Sunken Admiral Os
 function en14(l){if(typeof l!=='string')return l;const D=EN14S.l;if(D[l])return D[l];
  let m=l.match(/^Görev: (\d+) (.+)\.$/);if(m)return`Task: ${m[1]} ${EN14S.g[m[2]]||m[2]}.`;
  m=l.match(/^(.*) \((\d+)\/(\d+)\)$/);if(m&&D[m[1]])return`${D[m[1]]} (${m[2]}/${m[3]})`;return l;}
-{const _s=say;say=function(name,lines,col,vk){if(typeof SET!=='undefined'&&SET.lang==='en'){try{name=EN14S.n[name]||name;lines=(lines||[]).map(en14);}catch(e){}}return _s.call(this,name,lines,col,vk);};}
+{const _s=say;say=function(name,lines,col,vk){if(LANG12==='en'){try{name=EN14S.n[name]||name;lines=(lines||[]).map(en14);}catch(e){}}return _s.call(this,name,lines,col,vk);};}
 /* seslendirme yolu satırı VO[vk].t'den alır: dlgNext'te çevir */
-if(typeof dlgNext==='function'){const _dn=dlgNext;dlgNext=function(){try{if(SET.lang==='en'&&DLG.q.length){const q=DLG.q[0];q.l=en14(q.l);q.n=EN14S.n[q.n]||q.n;}}catch(e){}return _dn.apply(this,arguments);};}
+if(typeof dlgNext==='function'){const _dn=dlgNext;dlgNext=function(){try{if(LANG12==='en'&&DLG.q.length){const q=DLG.q[0];q.l=en14(q.l);q.n=EN14S.n[q.n]||q.n;}}catch(e){}return _dn.apply(this,arguments);};}
 
 /* ---------- I19 · Çöp önerisi: açıkça daha kötü (uygunluk ≤ 30, nadir altı, kilitsiz) eşyada ⌫ ; F15 · sayı önizlemesi ---------- */
 {const _ch=cellHTML;cellHTML=function(it,attr,sel){let h=_ch(it,attr,sel);try{if(it&&it.kind==='gear'&&!it.unid&&!it.lock&&PANEL==='inv'&&(it.rar||0)<=2){const c=CMP.c[it.id];if(c&&c.sc>0&&c.sc<=30)h=h.replace(/<\/button>$/,`<i class="trash14" title="Açıkça daha kötü · satılabilir">⌫</i></button>`);}}catch(e){}return h;};}

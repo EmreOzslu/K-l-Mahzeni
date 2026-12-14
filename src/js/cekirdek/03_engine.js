@@ -3,14 +3,32 @@ let SLOW=0;function slowmo(t){SLOW=Math.max(SLOW,t);}
 let Z=null,TOWN=null,DZ=null,P=null,ST={},T=0;
 const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25,aeq9:false};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
+if(!['auto','low','mid','high'].includes(SET.q))SET.q='auto';
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
+function gameLanguage489(){
+ try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='tr')return q;}catch(_){}
+ if(SET.lang==='en'||SET.lang==='tr')return SET.lang;
+ let os=[];
+ try{if(APK10&&typeof window.KMAndroid?.systemLocales==='function')os=String(window.KMAndroid.systemLocales()||'').split(',');}catch(_){}
+ const pref=navigator.languages?.length?navigator.languages:[navigator.language];
+ for(const l of [...os,...pref]){
+  const b=String(l||'').trim().toLowerCase().split(/[-_]/)[0];
+  if(b==='tr'||b==='en')return b;
+ }
+ return 'en';
+}
+function qualityBoot489(q,android,tv,mem){
+ if(q!=='auto')return q;
+ return android&&!tv&&Number.isFinite(mem)&&mem>0&&mem<=2?'low':'mid';
+}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 const ANDROID296=/Android/i.test(navigator.userAgent);
 if(ANDROID296)document.documentElement.classList.add('android296');
-const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QREQUEST03=SET.q==='auto'?'mid':SET.q;
+const APK10=/KulMahzeniAndroid/.test(navigator.userAgent);
 /* Mobilde elle seçilen Dengeli profil kenarları 138 geçişinde yumuşatır.
    Son ekran üçgeni için ayrı MSAA arabelleği ayırma. Açık tercih korunur. */
 const TV10=/KulMahzeniTV/.test(navigator.userAgent);
+const QREQUEST03=qualityBoot489(SET.q,ANDROID296,TV10,navigator.deviceMemory);
 const autoMobile03=MOBILE&&!TV10&&QREQUEST03!=='high'&&SET.aa10==null&&
  SET.netlik==='dengeli';/* V8-15: varsayılan Ultra (kalite önce); Dengeli yalnız elle seçilince */
 const AA10=SET.aa10!=null?!!SET.aa10:(QREQUEST03!=='low'&&!TV10&&!autoMobile03);
@@ -27,11 +45,7 @@ try{
  }
 }
 if(!renderBoot03){
- let lang=SET.lang;try{lang=new URL(location.href).searchParams.get('lang')||lang;}catch(_){}
- if(lang!=='tr'&&lang!=='en'){
-  const list=navigator.languages?.length?navigator.languages:[navigator.language||''];
-  lang=list.map(l=>String(l).toLowerCase().split(/[-_]/)[0]).find(l=>l==='tr'||l==='en')||'en';
- }
+ const lang=gameLanguage489();
  const tr=lang==='tr',title=$('#startO'),begin=$('#bNew'),notice=$('#nojs')||document.createElement('div');
  if(begin){begin.textContent=tr?'WebGL gerekli':'WebGL required';begin.disabled=true;}
  const slots=$('#bSlots');if(slots)slots.disabled=true;

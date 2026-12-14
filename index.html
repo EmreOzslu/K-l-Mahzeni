@@ -12020,14 +12020,32 @@ let SLOW=0;function slowmo(t){SLOW=Math.max(SLOW,t);}
 let Z=null,TOWN=null,DZ=null,P=null,ST={},T=0;
 const SET={q:'auto',sound:true,klip:true,hideNormal:false,pick:1,pdWin:.25,aeq9:false};
 try{Object.assign(SET,JSON.parse(localStorage.getItem('km2set')||'{}'));}catch(e){}
+if(!['auto','low','mid','high'].includes(SET.q))SET.q='auto';
 function saveSet(){try{localStorage.setItem('km2set',JSON.stringify(SET));}catch(e){}}
+function gameLanguage489(){
+ try{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='tr')return q;}catch(_){}
+ if(SET.lang==='en'||SET.lang==='tr')return SET.lang;
+ let os=[];
+ try{if(APK10&&typeof window.KMAndroid?.systemLocales==='function')os=String(window.KMAndroid.systemLocales()||'').split(',');}catch(_){}
+ const pref=navigator.languages?.length?navigator.languages:[navigator.language];
+ for(const l of [...os,...pref]){
+  const b=String(l||'').trim().toLowerCase().split(/[-_]/)[0];
+  if(b==='tr'||b==='en')return b;
+ }
+ return 'en';
+}
+function qualityBoot489(q,android,tv,mem){
+ if(q!=='auto')return q;
+ return android&&!tv&&Number.isFinite(mem)&&mem>0&&mem<=2?'low':'mid';
+}
 const MOBILE=/iPad|iPhone|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 const ANDROID296=/Android/i.test(navigator.userAgent);
 if(ANDROID296)document.documentElement.classList.add('android296');
-const APK10=/KulMahzeniAndroid/.test(navigator.userAgent),QREQUEST03=SET.q==='auto'?'mid':SET.q;
+const APK10=/KulMahzeniAndroid/.test(navigator.userAgent);
 /* Mobilde elle seçilen Dengeli profil kenarları 138 geçişinde yumuşatır.
    Son ekran üçgeni için ayrı MSAA arabelleği ayırma. Açık tercih korunur. */
 const TV10=/KulMahzeniTV/.test(navigator.userAgent);
+const QREQUEST03=qualityBoot489(SET.q,ANDROID296,TV10,navigator.deviceMemory);
 const autoMobile03=MOBILE&&!TV10&&QREQUEST03!=='high'&&SET.aa10==null&&
  SET.netlik==='dengeli';/* V8-15: varsayılan Ultra (kalite önce); Dengeli yalnız elle seçilince */
 const AA10=SET.aa10!=null?!!SET.aa10:(QREQUEST03!=='low'&&!TV10&&!autoMobile03);
@@ -12044,11 +12062,7 @@ try{
  }
 }
 if(!renderBoot03){
- let lang=SET.lang;try{lang=new URL(location.href).searchParams.get('lang')||lang;}catch(_){}
- if(lang!=='tr'&&lang!=='en'){
-  const list=navigator.languages?.length?navigator.languages:[navigator.language||''];
-  lang=list.map(l=>String(l).toLowerCase().split(/[-_]/)[0]).find(l=>l==='tr'||l==='en')||'en';
- }
+ const lang=gameLanguage489();
  const tr=lang==='tr',title=$('#startO'),begin=$('#bNew'),notice=$('#nojs')||document.createElement('div');
  if(begin){begin.textContent=tr?'WebGL gerekli':'WebGL required';begin.disabled=true;}
  const slots=$('#bSlots');if(slots)slots.disabled=true;
@@ -14403,7 +14417,7 @@ function bindPas(B){const svg=B.querySelector('#treeSvg');
 /* ---------- settings ---------- */
 let RESET2=false;
 function setHTML(){return`<div class="list">
- <div class="li"><span>Grafik kalitesi <small style="color:var(--dim)">(yeniden yüklemede uygulanır)</small></span><div class="row">${[['auto','Otomatik'],['high','Yüksek (güçlü ekran kartı)'],['mid','Orta'],['low','Düşük']].map(([k,n])=>`<button class="btn sm${SET.q===k?' pri':''}" data-set="q:${k}">${n}</button>`).join('')}</div></div>
+ <div class="li"><span>Grafik kalitesi <small style="color:var(--dim)">(yeniden yüklemede uygulanır)</small></span><div class="row">${[['auto',ANDROID296&&!TV10?T16('Otomatik (Android)','Auto (Android)'):T16('Otomatik','Auto')],['high','Yüksek (güçlü ekran kartı)'],['mid','Orta'],['low','Düşük']].map(([k,n])=>`<button class="btn sm${SET.q===k?' pri':''}" data-set="q:${k}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Ses</span><button class="btn sm" data-set="sound">${SET.sound?'Açık':'Kapalı'}</button></div>
  <div class="li"><span>Ganimet filtresi</span><div class="row">${[['0','Hepsi'],['1','Büyülü+'],['2','Nadir+']].map(([k,n])=>`<button class="btn sm${(SET.filt||0)==+k?' pri':''}" data-set="filt:${k}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Kumanda titreşimi</span><button class="btn sm" data-set="rumble">${SET.rumble===false?'Kapalı':'Açık'}</button></div>
@@ -18804,7 +18818,8 @@ function pfoToggle(){PFO.on=!PFO.on;if(!PFO.on&&PFO.el){PFO.el.remove();PFO.el=n
 addEventListener('keydown',e=>{if(e.code==='F3'){e.preventDefault();pfoToggle();}});
 setTimeout(function bench(){try{if(localStorage.getItem('km_bench'))return;if(MODE!=='play'||!Z||Z.kind==='town'){setTimeout(bench,4000);return;}
  PFO.ft=[];setTimeout(()=>{const S=pfoStats();if(!S)return;localStorage.setItem('km_bench',JSON.stringify({fps:Math.round(S.fps),low:Math.round(S.low)}));
-  if((SET.q||'auto')==='auto'&&S.fps<38){SET.q=S.fps<24?'low':'mid';saveSet();msg(`<b style="color:#7fe0ff">Cihaz profili</b> · ortalama ${Math.round(S.fps)} FPS ölçüldü, kalite “${SET.q==='low'?'düşük':'orta'}” yapıldı (sonraki açılışta). Ayarlardan değiştirebilirsin.`);}},8000);}catch(e){}},6000);
+  // Keep the observed sample as diagnostics, never as a saved graphics preference.
+ },8000);}catch(e){}},6000);
 /* 11) Ayarlar: sarsıntı, titreşim, ileri görüş, performans katmanı */
 {const _sh2=setHTML;setHTML=function(){return _sh2.apply(this,arguments)+`<div class="sub">Akış ve his</div><div class="clw"><div class="row">Ekran sarsıntısı ${[0,.5,1].map(v=>`<button class="btn sm${SET.shkM===v?' pri':''}" data-flw="shk:${v}">%${v*100}</button>`).join('')}</div>
  <div class="row"><button class="btn sm${SET.hap?' pri':''}" data-flw="hap">Titreşim: ${SET.hap?'açık':'kapalı'}</button><button class="btn sm${CLA.m>0?' pri':''}" data-flw="la">İleri görüş kamerası: ${CLA.m>0?'açık':'kapalı'}</button><button class="btn sm${PFO.on?' pri':''}" data-flw="pfo">Performans katmanı (F3)</button></div></div>`;};}
@@ -20859,10 +20874,7 @@ const LAND87={blocked:false,armed:false,trying:false,last:0,previous:new Map(),m
 const PT10=LAND87; // older HUD layout hooks read the same timestamp
 function isPort10(){return !MOBILE&&LAND87.media.matches;}
 function landscapeBlock87(){return LAND87.blocked;}
-function landscapeText87(){
- const p=new URLSearchParams(location.search).get('lang');
- const pref=p==='tr'||p==='en'?p:SET.lang;return pref==='tr'||(pref!=='en'&&(navigator.languages||[navigator.language]).some(x=>/^tr\b/i.test(x)));
-}
+function landscapeText87(){return gameLanguage489()==='tr';}
 /* Yatay kilit yalnız gerçek oturum başlatma dokunuşunda istenir. */
 async function requestLandscape87(){
  if(!MOBILE||LAND87.trying||LAND87.blocked)return;
@@ -23294,7 +23306,8 @@ setTimeout(()=>{try{if(FX13.on)for(const k in FX13.n)for(let i=0;i<FX13.n[k];i++
    2) Arayüz: metin düğümleri ve düğme/başlık nitelikleri; tam eşleşme sözlüğü + sayılı kalıplar (oyun ekonomisinin gözlemcisiyle aynı yöntem)
    3) Eşya adları kayıtta Türkçe durur; gösterimde çevrilir (eşsiz eşyaların özel adları Türkçe kalır)
    Dil değişince sayfa yeniden yüklenir (veri tabloları açılışta çevrilir). Kapsam dışı: uzun anlatı diyalogları, kodeks metinleri, sürüm notları. ================= */
-const LANG12=(()=>{try{const u=new URL(location.href).searchParams.get('lang');if(u==='en'||u==='tr')return u;}catch(e){}if(SET.lang==='tr'||SET.lang==='en')return SET.lang;try{const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);for(const l of ls){const b=String(l||'').toLowerCase().split(/[-_]/)[0];if(b==='tr'||b==='en')return b;}}catch(e){}return 'en';})();
+const LANG12=gameLanguage489();
+function langMode489(){return SET.lang==='tr'||SET.lang==='en'?SET.lang:'auto';}
 const EN12D={
  cls:{sovalye:['Ash Knight','Heavy-armored brawler. Fuelled by rage; crushes, burns, staggers.','Rage'],cadi:['Storm Witch','Fragile but devastating. Wipes areas with ice, fire and lightning.','Mana'],
   avci:['Shadow Hunter','Fast, deadly marksman. Rains arrows, sets traps, vanishes into shadow.','Focus'],rahip:['Blood Priest','Raises the dead and casts with blood. Fights behind an army.','Spirit'],
@@ -23447,9 +23460,9 @@ if(LANG12==='en'){document.documentElement.lang='en';const run=()=>{trNode12(doc
  if(document.body)run();else addEventListener('DOMContentLoaded',run);
  /* oyun içi metinlerde eşya adı */{const _lt=labelText;labelText=function(it){return trItemName12(_lt.apply(this,arguments));};}}
 /* --- dil seçimi --- */
-function setLang12(l){SET.lang=l;saveSet();try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);}catch(e){}location.reload();}
-{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Dil / Language <button class="btn sm${LANG12==='tr'?' pri':''}" data-lang12="tr">Türkçe</button><button class="btn sm${LANG12==='en'?' pri':''}" data-lang12="en">English</button></div><small style="opacity:.7">${LANG12==='en'?'Reloads the game. Long story texts stay Turkish for now.':'Oyunu yeniden yükler.'}</small></div>`;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang12]');if(!b)return;if(b.dataset.lang12!==LANG12)setLang12(b.dataset.lang12);});
+function setLang12(l){if(!['auto','en','tr'].includes(l))return;SET.lang=l;saveSet();try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);}catch(e){}location.reload();}
+{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Dil / Language <button class="btn sm${langMode489()==='auto'?' pri':''}" data-lang12="auto">${LANG12==='en'?'System language':'Sistem dili'}</button><button class="btn sm${langMode489()==='tr'?' pri':''}" data-lang12="tr">Türkçe</button><button class="btn sm${langMode489()==='en'?' pri':''}" data-lang12="en">English</button></div><small style="opacity:.7">${LANG12==='en'?'Reloads the game. Long story texts stay Turkish for now.':'Oyunu yeniden yükler.'}</small></div>`;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang12]');if(!b)return;if(b.dataset.lang12!==langMode489()||new URLSearchParams(location.search).has('lang'))setLang12(b.dataset.lang12);});
 /* başlık ekranında küçük TR/EN anahtarı */
 setTimeout(()=>{try{const t=document.createElement('button');t.id='lang12';t.type='button';t.textContent=LANG12==='en'?'TR':'EN';t.title=LANG12==='en'?'Türkçe':'English';t.onclick=()=>setLang12(LANG12==='en'?'tr':'en');document.body.appendChild(t);
  const st=document.createElement('style');st.textContent='#lang12{position:fixed;left:8px;top:8px;z-index:40;background:rgba(20,14,10,.75);border:1px solid #6a4a2a;color:#e8c890;font:600 11px Cinzel,Georgia,serif;border-radius:6px;padding:4px 8px;cursor:pointer}body.playing #lang12{display:none}';document.head.appendChild(st);
@@ -24867,9 +24880,9 @@ const EN14S={n:{'Anlatıcı':'Narrator','Batık Amiral Oskar':'Sunken Admiral Os
 function en14(l){if(typeof l!=='string')return l;const D=EN14S.l;if(D[l])return D[l];
  let m=l.match(/^Görev: (\d+) (.+)\.$/);if(m)return`Task: ${m[1]} ${EN14S.g[m[2]]||m[2]}.`;
  m=l.match(/^(.*) \((\d+)\/(\d+)\)$/);if(m&&D[m[1]])return`${D[m[1]]} (${m[2]}/${m[3]})`;return l;}
-{const _s=say;say=function(name,lines,col,vk){if(typeof SET!=='undefined'&&SET.lang==='en'){try{name=EN14S.n[name]||name;lines=(lines||[]).map(en14);}catch(e){}}return _s.call(this,name,lines,col,vk);};}
+{const _s=say;say=function(name,lines,col,vk){if(LANG12==='en'){try{name=EN14S.n[name]||name;lines=(lines||[]).map(en14);}catch(e){}}return _s.call(this,name,lines,col,vk);};}
 /* seslendirme yolu satırı VO[vk].t'den alır: dlgNext'te çevir */
-if(typeof dlgNext==='function'){const _dn=dlgNext;dlgNext=function(){try{if(SET.lang==='en'&&DLG.q.length){const q=DLG.q[0];q.l=en14(q.l);q.n=EN14S.n[q.n]||q.n;}}catch(e){}return _dn.apply(this,arguments);};}
+if(typeof dlgNext==='function'){const _dn=dlgNext;dlgNext=function(){try{if(LANG12==='en'&&DLG.q.length){const q=DLG.q[0];q.l=en14(q.l);q.n=EN14S.n[q.n]||q.n;}}catch(e){}return _dn.apply(this,arguments);};}
 
 /* ---------- I19 · Çöp önerisi: açıkça daha kötü (uygunluk ≤ 30, nadir altı, kilitsiz) eşyada ⌫ ; F15 · sayı önizlemesi ---------- */
 {const _ch=cellHTML;cellHTML=function(it,attr,sel){let h=_ch(it,attr,sel);try{if(it&&it.kind==='gear'&&!it.unid&&!it.lock&&PANEL==='inv'&&(it.rar||0)<=2){const c=CMP.c[it.id];if(c&&c.sc>0&&c.sc<=30)h=h.replace(/<\/button>$/,`<i class="trash14" title="Açıkça daha kötü · satılabilir">⌫</i></button>`);}}catch(e){}return h;};}
@@ -36662,7 +36675,7 @@ function kartIp131(){const k=kart131();if(!k)return;const b=k.querySelector('[da
 /* NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır:
  FPS düşünce önce çözünürlük iner (NET31.cap), eski profil tabanına inince FGOV'un bloom/shader/FX kaldıraçları devreye girer. LOW ve APK da dahil. TV kuralı korunur. */
 const NET132={v:1};
-function autoAndroid132(){return ANDROID296&&!TV10&&!LOW&&!renderSafe03;}
+function autoAndroid132(){return ANDROID296&&!TV10&&(!LOW||SET.q==='auto')&&!renderSafe03;}
 function mode132(){let m=SET.netlik;
  if(m==='ultra'||m==='dengeli'||m==='pil'||m==='oto'&&autoAndroid132())return m;
  return SET.net31===false?'pil':autoAndroid132()?'oto':'ultra';
