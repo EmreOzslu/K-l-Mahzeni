@@ -1,15 +1,21 @@
 <p align="right"><strong>English</strong> &nbsp;·&nbsp; <a href="README.tr.md">Türkçe</a></p>
 
-<p align="center"><a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="og-beta1.jpg" width="100%" alt="Kül Mahzeni · Beta 1. A lone knight carries a lantern into the flooded vault."></a></p>
+<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Kül Mahzeni · Beta 1. A lone knight carries a lantern into the flooded vault."></a></p>
 
 <p align="center"><strong>Season I &nbsp; / &nbsp; Ashfall</strong><br>
 <em>A dark fantasy action RPG by Emre Can Özuslu</em></p>
 
-<p align="center"><a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
+<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
 
-<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/">World wiki</a></p>
+<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="docs/wiki/">World wiki</a></p>
 
 <p align="center"><img src="docs/readme/ozet-en.png" width="100%" alt="250 floors across 50 realms · 8 classes and 48 ascension paths · parties of four and the Ash Arena · browser and Android, with touch, keyboard and gamepad."></p>
+
+## Current web release
+
+- **[Public demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: the first two dungeons are open without an account. Finish the second dungeon to request access by email in the game.
+- **[Closed beta and owner panel](https://kul-mahzeni-beta.shy-hat-b0af.workers.dev/signin.html)**: the third dungeon and beyond require manual approval. The owner can approve or revoke access in the same panel. Use the game's **Cloud saves** menu to back up or restore a slot; existing demo and local saves are not imported automatically.
+- **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop, wiki and Android releases link to the private repository and require repository access.
 
 ## The iron cage
 
@@ -69,11 +75,11 @@ Many of these changes are new and still being tuned. The [patch notes](docs/oto/
 
 ## The world of Ostrel
 
-The **[Kül Mahzeni wiki](https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/)** is a player's guide to the story and the world, written in Turkish. It has a clickable map of the West Coast and Ash Keep, a cross-section of the well with all 50 realms, the five chapter bosses, the eight classes, the factions and the main characters. Story secrets stay hidden until you choose to reveal them, so you can read it before you play.
+The **[Kül Mahzeni wiki](docs/wiki/)** is a player's guide to the story and the world, written in Turkish. It has a clickable map of the West Coast and Ash Keep, a cross-section of the well with all 50 realms, the five chapter bosses, the eight classes, the factions and the main characters. Story secrets stay hidden until you choose to reveal them, so you can read it before you play.
 
 ## Start playing
 
-**[Open the web game](https://emreozslu.github.io/K-l-Mahzeni/)** on desktop or turn your phone or tablet to landscape. On iPhone or iPad, open Safari and choose **Share → Add to Home Screen** for a shortcut. For Android, the [APK release](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) includes the installer, `KulMahzeni.apk`. The APK and web builds can update at different times.
+**[Open the web game](https://kul-mahzeni.shy-hat-b0af.workers.dev/)** on desktop or turn your phone or tablet to landscape. On iPhone or iPad, open Safari and choose **Share → Add to Home Screen** for a shortcut. For Android, the [APK release](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) includes the installer, `KulMahzeni.apk`. The APK and web builds can update at different times.
 
 **Keyboard** &nbsp; `WASD` move · `Shift` dodge · `Space` and `1–4` skills · `Q` / `E` potions. Touch and gamepad controls are also available. Use the in-game language switch to change the game’s language.
 

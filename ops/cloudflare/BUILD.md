@@ -1,9 +1,9 @@
-# Kapalı beta dağıtımı
-Bu aday `main` veya canlı yayın değildir. Workers Builds üzerinde yalnız EmreOzslu/K-l-Mahzeni deposuna bağlan. Canlı üretim dalına geçmeden önce hazırlık dağıtımını doğrula. GitHub uygulamasına All repositories izni verme.
-- Root directory: repository root.
-- Build command: node ops/cloudflare/assemble.mjs "$PWD" "$PWD/ops/cloudflare/account" "$WORKERS_CI_COMMIT_SHA"
-- Deploy command: npx --yes wrangler@4.173.1 deploy --config ops/cloudflare/beta.wrangler.jsonc
-- Runtime Variable: Firebase Web API key (public client key only), OWNER_UID pinned to the verified owner, and SESSION_SECRET encrypted in Worker Secrets. Never commit these.
-- Before elevating the beta: verify signed-in owner, an explicitly allowed tester, an unapproved user, revoked cookie, direct asset deny, cloud slot separation and version notification. If any gate is not proven, keep the old private beta and the public two-dungeon demo.
-- Demo public intake currently uses a separate approved backend; do not show an empty pending list as authoritative until the same live intake is wired or its records are explicitly migrated. Do not store or test with player emails.
-- Build tooling accepts each specifically reviewed private asset and enforces Worker-first authentication on every request; do not upload the beta artifact using a static-only uploader.
+# Kül Mahzeni · Cloudflare dağıtım kılavuzu
+
+Güncel bağlantılar, yayın durumu ve ajan devri için [web yayın raporuna](../../docs/WEB_RELEASE.md) bak.
+
+- Otomatik yayın `main` üzerinde [.github/workflows/km-beta-stage.yml](../../.github/workflows/km-beta-stage.yml) ile çalışır. Açık ve kapalı derlemeler ayrı varlık listeleri ve ayrı Worker’lar kullanır. Gizli GitHub deposunu açık yapma ve GitHub Pages’ı yeniden açma.
+- GitHub dağıtım ortamı `cloudflare-beta`; yalnız `main` kullanabilir. Cloudflare anahtarları ayrı ayrı yalnız ilgili Worker için Editor rolünde. Hesap veya faturalandırma yetkisi yok. İlk kurulumdaki anahtarların süresi 13 Ocak 2027; yenileme sırasında kapsamı genişletme. Anahtarları sohbete, kaynak dosyaya veya loga koyma.
+- Kapalı beta ayarları [Firebase notunda](account/FIREBASE.md). `SAVES` oyuncu kayıtları ve onay listesidir; `ASKS` açık form ile panelin paylaştığı başvuru kuyruğudur. `OWNER_UID` ve `SESSION_SECRET` yalnız korumalı yayın ortamında tutulur. Statik dosyaları kimlik kapısını atlayacak başka bir adreste dağıtma.
+- Beta derlemesi: `node ops/cloudflare/assemble.mjs "$PWD" "$PWD/ops/cloudflare/account" "$GITHUB_SHA"`. Açık derlemeyi CI’daki `package-release.py` komutuyla üret. Uygun varlık listelerini değiştirmeden editör, ham kaynak, belirsiz lisanslı ses veya oyuncu verisini açık pakete ekleme.
+- Testler: `node ops/cloudflare/account/firebase-checks.mjs`, `node ops/cloudflare/account/checks.mjs`, `node ops/cloudflare/account/scope-checks.mjs` ve `(cd ops/cloudflare && node smoke-version.cjs)`. Canlı sürüm SHA’sını, form sağlığını ve anonim dosya reddini doğrula. Gerçek bir başvuru adresini sentetik test için kullanma.
