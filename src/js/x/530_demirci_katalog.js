@@ -1,6 +1,6 @@
 /* 530 · Read-only equipment discovery at the actual town smith. No rolls, equipment or inventory writes. */
 const SMITH530=(()=>{
- const cls=['sovalye','cadi'],slot=['weapon','armor','helm'],pageSize=15;
+ const cls=['sovalye','cadi'],slot=['weapon','armor','helm','legs','boots'],pageSize=15;
  const ready=new Set([
   'sovalye-armor-100-4','sovalye-weapon-50-0','sovalye-helm-60-0','sovalye-armor-40-2','sovalye-helm-80-4',
   'sovalye-weapon-60-2','sovalye-armor-80-3','sovalye-armor-20-0','sovalye-helm-30-0','sovalye-weapon-70-0',
@@ -8,7 +8,7 @@ const SMITH530=(()=>{
   'cadi-ymra-weapon-70','cadi-velk-armor-80','cadi-ymra-helm-60','cadi-ulve-helm-20','cadi-orvek-armor-40'
  ]);
  const tr=(a,b)=>T16(a,b),heading=()=>tr('Ekipman Kataloğu','Equipment Catalogue');
- const slotName=s=>({weapon:tr('Silah','Weapons'),armor:tr('Zırh','Armor'),helm:tr('Miğfer ve başlık','Helms and headwear')})[s];
+ const slotName=s=>({weapon:tr('Silah','Weapons'),armor:tr('Zırh','Armor'),helm:tr('Miğfer ve başlık','Helms and headwear'),legs:tr('Dizlik ve tozluk','Greaves and leggings'),boots:tr('Çizme','Boots')})[s];
  const name=c=>CLASSES[c].n;
  function models(c){
   if(typeof KMEQUIP200==='undefined'||typeof KMEQUIP200.list!=='function')return [];
@@ -69,6 +69,9 @@ const SMITH530=(()=>{
   const resetPreview=()=>{draw++;try{disposePreview?.();}catch(e){}disposePreview=null;host.replaceChildren();status.textContent='';};
   function paint(){
    resetPreview();
+   if(tab==='live'&&(s==='legs'||s==='boots'))s='armor';
+   const slots=ctl('slot');slots.value=s;
+   for(const op of slots.options)op.disabled=tab==='live'&&(op.value==='legs'||op.value==='boots');
    const rows=items(c,s,tab,desc),pages=Math.max(1,Math.ceil(rows.length/pageSize));
    page=Math.min(page,pages-1);
    box.querySelector('.summary530').textContent=tab==='live'?

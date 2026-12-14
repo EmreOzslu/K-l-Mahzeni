@@ -14,7 +14,7 @@ const KMLOOK531=(()=>{
   const m=type(it);if(!mapping[cls].includes(m))return [];
   return KMEQUIP200.list(cls).filter(d=>variant(d,cls)===m);
  }
- function dispose(g,cls){const mats=new Set();g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)for(const m of [].concat(o.material))mats.add(m);});if(cls==='cadi')mats.forEach(m=>m.dispose());}
+ function dispose(g,cls){const mats=new Set();g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)for(const m of [].concat(o.material))mats.add(m);});if(cls==='cadi'||g.userData.kmTextured538)mats.forEach(m=>m.dispose());}
  function release(){if(!current)return;const {g,hidden,cls}=current;g.parent?.remove(g);for(const [child,mask] of hidden)child.layers.mask=mask;
   dispose(g,cls);current=null;
  }
@@ -53,7 +53,7 @@ const KMLOOK531=(()=>{
     pos.needsUpdate=true;geom.computeVertexNormals();geom.computeBoundingBox();geom.computeBoundingSphere();
     o.removeFromParent();o.position.set(0,0,0);o.rotation.set(0,0,0);o.scale.setScalar(1);root.add(o);
    }
-   root.name='km-look531-'+d.id;return root;
+   root.name='km-look531-'+d.id;root.userData.kmTextured538=g.userData.kmTextured538;return root;
   }
   g.name='km-look531-'+d.id;return g;
  }

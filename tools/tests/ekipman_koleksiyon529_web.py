@@ -1,4 +1,4 @@
-"""All 500 catalogue records map to finite real meshes; preview uses the game renderer."""
+"""All 560 catalogue records map to finite real meshes; preview uses the game renderer."""
 from pathlib import Path
 import os
 from playwright.sync_api import sync_playwright
@@ -21,7 +21,7 @@ with sync_playwright() as w,w.chromium.launch(**opt) as b:
    for(const cls of ['sovalye','cadi']){
     const n=KMEQUIP200.list(cls);
     const l=(cls==='sovalye'?OCAK451.designs:CADI452.registry).map(q=>KMEQUIP200.get('old-'+cls+'-'+q.slot+'-'+(q.level||q.il)+'-'+q.f));
-    if(n.length!==100||l.length!==150||!l.every(Boolean))throw Error(cls);
+    if(n.length!==130||l.length!==150||!l.every(Boolean))throw Error(cls);
     let tris=0;for(const e of [...n,...l]){
      if(ids.has(e.id))throw Error(e.id);ids.add(e.id);const g=e.make();const b=new T.Box3().setFromObject(g);
      if(b.isEmpty()||!Number.isFinite(b.min.x+b.min.y+b.min.z+b.max.x+b.max.y+b.max.z))throw Error(e.id);
@@ -31,7 +31,7 @@ with sync_playwright() as w,w.chromium.launch(**opt) as b:
    }
    const host=document.createElement('div');document.body.appendChild(host);
    const before=renderer.getRenderTarget(),v=renderer.getViewport(new T.Vector4()).toArray().join(','),c=renderer.getScissorTest(),result=[];
-   for(const id of ['knight-armor-0-0','witch-weapon-7-4','old-cadi-helm-100-4','old-sovalye-weapon-70-0']){
+   for(const id of ['knight-armor-0-0','witch-weapon-7-4','sovalye-legs-1-2','cadi-boots-2-4','old-cadi-helm-100-4','old-sovalye-weapon-70-0']){
     let dispose=KMEQUIP200.show(id,host);const canvas=host.querySelector('canvas'); canvas.id='probe529';
     const h=canvas.getContext('2d'),p=h.getImageData(0,0,canvas.width,canvas.height).data,bg=p.slice(0,3);let colored=0,hi=0;
     for(let i=0;i<p.length;i+=4){const d=Math.abs(p[i]-bg[0])+Math.abs(p[i+1]-bg[1])+Math.abs(p[i+2]-bg[2]);if(d>16)colored++;if(d>70)hi++;}
@@ -39,7 +39,7 @@ with sync_playwright() as w,w.chromium.launch(**opt) as b:
    }
    host.remove();return {counts,ids:ids.size,result,restored:renderer.getRenderTarget()===before&&renderer.getViewport(new T.Vector4()).toArray().join(',')===v&&renderer.getScissorTest()===c};
   })()""")
-  assert result['ids']==500 and result['restored'],result
+  assert result['ids']==560 and result['restored'],result
   assert all(k[1]>550 and k[2]>150 and not k[3] for k in result['result']),result
   assert not errors,errors
   print(result,flush=True)

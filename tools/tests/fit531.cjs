@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict'
 const root=path.resolve(__dirname,'../..'),paths=process.argv.slice(2);
 const [knight,witch,fit]=paths.length===3?paths:['529_ekipman_koleksiyonu.js','529_ekipman_koleksiyonu.js','531_koleksiyon_kusan.js'].map(x=>path.join(root,'src/js/x',x));
 const ctx={THREE:T,seeded:(_,fn)=>fn(),setWeapon(){},eq170(){},tipFull(){},bindPanel(){},baseOf:()=>({})};
-const src=[...new Set([knight,witch])].map(p=>fs.readFileSync(p,'utf8')).join('\n');
+const src=[...new Set([knight,witch])].map(p=>fs.readFileSync(p,'utf8')).join('\n')+(paths.length===3?'':'\n'+fs.readFileSync(path.join(root,'src/js/x/538_alt_takim_dokular.js'),'utf8'));
 vm.runInNewContext(src+(src.includes('KMEQUIP200=')?'':"\nconst KMEQUIP200=(()=>{const k=knightSet(THREE),w=witchSet(THREE);return {list:c=>c==='sovalye'?k:w};})();")+"\n"+fs.readFileSync(fit,'utf8')+'\n;globalThis.api=KMLOOK531;',ctx);
 const count={sovalye:0,cadi:0};
 for(const [cls,types] of Object.entries({sovalye:['axe','mace','hammer','spear','sword','great','flail'],cadi:['staff','wand','orb','tome','twand']})){
