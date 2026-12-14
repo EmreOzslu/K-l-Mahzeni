@@ -1,0 +1,47 @@
+name: Kül Mahzeni scoped beta stage
+on:
+  push:
+    branches:
+      - web/cloudflare-firebase-hazirlik
+    paths:
+      - 'ops/cloudflare/**'
+      - '.github/workflows/km-beta-stage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: km-cloudflare-beta-stage
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/web/cloudflare-firebase-hazirlik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: cloudflare-beta
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test protected beta and version notice
+        run: |
+          set -euo pipefail
+          node ops/cloudflare/account/checks.mjs
+          node ops/cloudflare/account/firebase-checks.mjs
+          node ops/cloudflare/account/scope-checks.mjs
+          (cd ops/cloudflare && node smoke-version.cjs)
+          node ops/cloudflare/assemble.mjs "$PWD" "$PWD/ops/cloudflare/account" "$GITHUB_SHA"
+      - name: Stage authenticated game only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.KM_CLOUDFLARE_BETA_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: a2f5f875d455792bb2af089a33589cfe
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          npx --yes wrangler@4.173.1 deploy --config ops/cloudflare/beta.wrangler.jsonc
+          base='https://kul-mahzeni-beta.shy-hat-b0af.workers.dev'
+          login="$(curl -sS --retry 5 --retry-all-errors -o /tmp/km-login -w '%{http_code}' "$base/signin.html")"
+          test "$login" = 200
+          grep -q 'Kül Mahzeni' /tmp/km-login
+          test "$(curl -sS -o /tmp/km-home -w '%{http_code}' "$base/")" = 302
+          test "$(curl -sS -o /tmp/km-denied-asset -w '%{http_code}' "$base/assets/hero/sovalye.glb")" = 401
