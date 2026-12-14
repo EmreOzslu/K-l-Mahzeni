@@ -47,7 +47,7 @@ function switchZone(z,pos){if(Z)sfx('door');if(Z){scene.remove(Z.group);hideZone
 function disposeZone(z){if(!z||z===TOWN)return;hideZoneLabels(z);for(const o of z.ground)if(o.el)o.el.remove();z.group.traverse(o=>{if(o.isInstancedMesh){o.geometry.dispose();}if(o.material&&o.material.map&&o.material.map!==TEX.water&&o.material.map!==TEX.lava&&o.material.map.image&&o.material.map.image.width===64&&o.material.map!==TEX.grime){}});}
 function buildTown(){TOWN=newZone('town',{});genTown(TOWN);decorate(TOWN);buildTiles(TOWN);TOWN.name='Kül Kalesi';TOWN.back=addExit(TOWN,30,33.2,'back');TOWN.back.hidden=true;TOWN.back.g.visible=false;}
 function enterFloor(f,seed){f=clamp(f,1,MAXFLOOR);if(NET.on&&!NET.host&&!NET.lock&&NET.peers.length){sendP(NET.peers[0],{k:'rq2',f,i:NET.pid});msg('Lidere iniş isteği gönderildi · onay bekleniyor');return;}if(NET.on&&NET.host&&!NET.rcGo&&!NET.lock&&NET.peers.some(p=>p.open)){rcStart(f,seed);return;}const act=floorAct(f),ff=floorFF(f),boss=ff===FLOORS_PER_ACT;seed=seed||((Math.random()*1e9)|0);
- const z=newZone('dungeon',{act,alvl:floorAlvl(f),floor:f,boss});z.seed=seed;z.ff=ff;z.depth=Math.pow(1.022,ff-1);seeded(seed,()=>genDungeon(z));seeded(seed+1,()=>decorate(z));buildTiles(z);seeded(seed+2,()=>spawnZone(z));z.netReady=1;z.name=`${ACTS[act].n} · ${boss?'Patron':ff+'. kat'}`;
+ const z=newZone('dungeon',{act,alvl:floorAlvl(f),floor:f,boss});z.seed=seed;z.ff=ff;z.depth=Math.pow(1.022,ff-1);seeded(seed,()=>genDungeon(z));earlyCryptGallery24(z);seeded(seed+1,()=>decorate(z));buildTiles(z);seeded(seed+2,()=>spawnZone(z));z.netReady=1;z.name=`${ACTS[act].n} · ${boss?'Patron':ff+'. kat'}`;
  if(ff%5===0&&!boss){const r=z.rooms[0];const p=seeded(seed+3,()=>randIn(z,r,1.2));if(p)addVault(z,p.x,p.z);}
  if(DZ)disposeZone(DZ);DZ=z;P.floor=f;P.maxFloor=Math.max(P.maxFloor,f);P.ret=null;switchZone(z,z.start);if(ff%5===0&&!boss)after(1.8,()=>offerBoons());
  P.ckpt=P.ckpt||{};if(isCkpt(f)&&!(P.ckpt[act]>=f)){P.ckpt[act]=f;after(1.4,()=>{msg('<b style="color:#7fe0ff">◆ Kontrol noktası</b> · '+ff+'. kat');sfx('bell');});}
@@ -203,21 +203,36 @@ function showTitle(keep){MODE='title';$('#startO').classList.remove('hide');$('#
  if(has)$('#bCont').textContent=`Devam et · ${d.name} (${CLASSES[d.cls].n}, Sv ${d.lvl})`;
 }
 function stars(n){return'<span><i>'+'◆'.repeat(n)+'</i><u>'+'◆'.repeat(5-n)+'</u></span>';}
-function renderCreate(){if(!classPlayable406(SELCLS))SELCLS='sovalye';const C=CLASSES[SELCLS];
+const CLASS_FANTASY523={
+ sovalye:['Ağır zırhla safları yarıp öfkeyi yeri sarsan darbelere çevir. Yakın dövüşte yerini bırakmak istemeyenlere.','Break the line in heavy armor and turn Rage into earthshaking blows. For players who like to stand their ground.'],
+ cadi:['Buzla yaklaşanı durdur, ateşle kümeleri dağıt, şimşekle sıradaki hedefe uzan. Mesafeyi yönetmeyi sevenlere.','Stop enemies with frost, scatter crowds with fire, and reach the next target with lightning. For players who like controlling distance.'],
+ avci:['Tuzakla yolu daralt, gölgede konum değiştir ve açılan aralığa ok yağdır. Önce yerini, sonra hedefini seçmeyi sevenlere.','Narrow the approach with traps, reposition in shadow, and rain arrows through the opening. For players who pick their ground before their target.'],
+ rahip:['İskelet ordun ön safta dövüşürken kan büyüsü ve lanetlerle savaşı yönlendir. Bir orduya komuta etmek isteyenlere.','Let a skeleton army hold the front while blood magic and curses shape the fight. For players who would rather command an army.'],
+ arbalet:['Doğru açıyı bul, ağır arbaletinle sırayı tek atışta del. Az ama etkili atış sevenlere.','Find the right angle and punch through a line with a heavy crossbow. For players who prefer fewer, heavier shots.'],
+ bekci:['Zincirle kaçanı geri çek, savurduğun düşmanı duvara çarp ya da kafese hapset. Dövüşün yerini belirlemek isteyenlere.','Hook runners back, fling them into walls, or trap them in a cage of chains. For players who want to decide where a fight happens.'],
+ rahibe:['Mızrağının ucunda mesafe tut; düşmanlar yan yana dizilince tek hamleyle hattı aç. Menzil ve zamanlama sevenlere.','Keep foes at spearpoint, then open a lane when they line up. For players who like reach and timing.'],
+ dansci:['Çift bıçakla gir, yön değiştirip boşluğa sıyrıl, rakip toparlanmadan yeniden vur. Hareketli kombolar sevenlere.','Slip in with twin blades, change direction through the gap, then strike before foes recover. For players who like mobile combos.']
+};
+function renderCreate(){if(!Object.hasOwn(CLASSES,SELCLS))SELCLS='sovalye';const C=CLASSES[SELCLS],playable=classPlayable406(SELCLS);
+ const root=$('#createO'),go=$('#cGo');
+ root.classList.toggle('lockedCreator523',!playable);go.disabled=!playable;
+ go.textContent=playable?T16('⚔ Maceraya başla','⚔ Begin adventure'):classSoon406();
+ $('#cErr').textContent='';
  $('#createO').style.setProperty('--class-ink',C.rc);
- $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" data-cls="${k}" style="--cc:${c.rc}"${ok?'':' disabled aria-disabled="true"'}><svg class="cem" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(', ')}</small></span></button>`;}).join('');
- $('#clsInfo').innerHTML=`<h3 style="color:${C.rc}">${C.n}</h3><p>${C.d}</p><div class="cbars">${[['Hasar',C.stars.dmg,'#ff7a3a'],['Dayanıklılık',C.stars.def,'#c8a878'],['Hız',C.stars.spd,'#7ae07a'],['Zorluk',C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
-  <div class="sub">${C.sk.length} beceri · ilk dördü:</div><div class="skr">${C.sk.slice(0,4).map(k=>`<span title="${esc(SKILLS[k].d)}"><svg viewBox="0 0 24 24" style="color:${ELC[SKILLS[k].el]}">${ICON[SKILLS[k].ic]}</svg>${SKILLS[k].n}</span>`).join('')}</div>`;
+ $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><svg class="cem" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(', ')}</small></span></button>`;}).join('');
+ const skillRow523=k=>{const sk=SKILLS[k];return `<div class="skill523"><svg aria-hidden="true" viewBox="0 0 24 24" style="color:${ELC[sk.el]}">${ICON[sk.ic]||''}</svg><div><b>${esc(sk.n)}</b><small>${esc(sk.d||'')}</small></div></div>`;};
+ $('#clsInfo').innerHTML=`<h3 style="color:${C.rc}">${C.n}</h3><p class="classFantasy523">${esc(T16(...CLASS_FANTASY523[SELCLS]))}</p>${playable?'':`<div class="classStatus523">${classSoon406()} · ${T16('Yetenekleri inceleyebilirsin.','Preview this class and its skills.')}</div>`}<div class="cbars">${[[T16('Hasar','Damage'),C.stars.dmg,'#ff7a3a'],[T16('Dayanıklılık','Durability'),C.stars.def,'#c8a878'],[T16('Hız','Speed'),C.stars.spd,'#7ae07a'],[T16('Zorluk','Difficulty'),C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
+  <div class="sub">${T16(`${C.sk.length} beceri önizlemesi`,`${C.sk.length} skill previews`)}</div><div class="skr skillPreview523">${C.sk.slice(0,4).map(skillRow523).join('')}${C.sk.length>4?`<details class="moreSkills523"><summary>${T16('Diğer beceriler','More skills')} · ${C.sk.length-4}</summary>${C.sk.slice(4).map(skillRow523).join('')}</details>`:''}</div>`;
  $('#cCloak').innerHTML=CLOAKS.map((c,i)=>`<button class="sw${i===SELCLOAK?' on':''}" aria-pressed="${i===SELCLOAK}" data-ck="${i}" style="background:#${(c||C.look.cloak).toString(16).padStart(6,'0')}" aria-label="Pelerin ${i+1}"></button>`).join('');
- $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{if(!classPlayable406(b.dataset.cls))return;SELCLS=b.dataset.cls;previewChar();renderCreate();if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
+ $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{SELCLS=b.dataset.cls;if(classPlayable406(SELCLS))previewChar();renderCreate();if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
  $$('#cCloak [data-ck]').forEach(b=>b.onclick=e=>{SELCLOAK=+b.dataset.ck;previewChar();renderCreate();if(!e.detail)$('#cCloak .on').focus({preventScroll:true});});}
-function previewChar(){if(!classPlayable406(SELCLS))SELCLS='sovalye';const name=$('#cName').value;
+function previewChar(){if(!classPlayable406(SELCLS))return;const name=$('#cName').value;
  if(P?.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}
  // Class selection is data and portrait only; the selected class GLB is loaded by the
  // cinematic or startGame, never by a second 3D preview underneath.
  P=newPlayer(SELCLS,name,SELCLOAK);
 }
-function showCreate(){MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');previewChar();renderCreate();}
+function showCreate(){if(!classPlayable406(SELCLS))SELCLS='sovalye';MODE='create';$('#startO').classList.add('hide');$('#createO').classList.remove('hide');previewChar();renderCreate();}
 function startGame(p,fresh){if(!classPlayable406(p?.cls))return;P=p;buildPlayerRig();calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;
  if(fresh){const C=CLASSES[P.cls];const w=makeGear(1,0,'weapon');const b=BASES.weapon.find(x=>x.n===C.start);w.base=b.n;w.m=b.m;w.cls=b.cls;w.imp={};for(const k in b.imp)w.imp[k]=b.imp[k][0];w.name=b.n;P.eq.weapon=w;
   P.eq.armor=makeGear(1,0,'armor');P.inv.push(makeGear(1,1,'boots'));P.inv[0].unid=false;}

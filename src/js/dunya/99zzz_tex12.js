@@ -112,7 +112,12 @@ if(uQ12>.75)m12=smoothstep(.5,.85,n12(vW12*.11)*.6+n12(vW12*.37+5.)*.3+n12(vW12*
 if(uQ12>.75){float lm0=dot(sampledDiffuseColor.rgb,vec3(.3,.59,.11));float dl=dot(texture2D(map,mat2(.8,.6,-.6,.8)*vUv*3.3+vec2(.17,.43)).rgb,vec3(.3,.59,.11));sampledDiffuseColor.rgb*=clamp(1.+(dl-lm0)*.38,.75,1.25);}
 #endif
 
-   if(uFl12>.5){float ga=texture2D(uGAO12,vW12/uGS12).r;sampledDiffuseColor.rgb*=mix(1.,.42,ga*ga*(3.-2.*ga));}
+   if(uFl12>.5){
+    vec4 field524=texture2D(uGAO12,vW12/uGS12);
+    float ga=field524.r;sampledDiffuseColor.rgb*=mix(1.,.42,ga*ga*(3.-2.*ga));
+    // Alpha 255 marks a legacy/neutral AO texture. GBA otherwise stores linear RGB gain.
+    if(field524.a<.999)sampledDiffuseColor.rgb*=field524.gba*(255./128.);
+   }
    sampledDiffuseColor.rgb*=mix(.84,1.08,n12(vW12*.09+7.3))*mix(.94,1.04,n12(vW12*.55+3.1));
    sampledDiffuseColor.rgb*=mix(1.,mix(.55,1.,smoothstep(.0,1.3,vY12)),uAO12);
    if(uAO12>0.)sampledDiffuseColor.rgb*=.82;`);

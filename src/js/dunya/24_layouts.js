@@ -16,6 +16,32 @@ function layoutFinish(z,L,rooms,startI,exitR){const{W,g}=L;const s=rooms[startI|
  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)L.set(far.cx+a,far.cy+b,0);
  if(R2.length<2)R2.push(far===s?Object.assign({},s):far);
  z.rooms=R2;z.exitRoom=far;z.start={x:s.cx+.5,z:s.cy+.5};z.seen=new Uint8Array(W*W);}
+/* Only the first two standard crypts get a walkable, encounter-free entry gallery.
+   Preserve room anchors, existing walkable tiles and the seeded random stream. */
+function earlyCryptGallery24(z){
+ if(z.kind!=='dungeon'||(z.floor!==1&&z.floor!==2)||z.boss||z.world||z.pvp||z.noVar||z.reg9?.T?.lg!=='crypt')return;
+ const {W,H,grid:g}=z,from=z.rooms[0],to=z.exitRoom,x0=from?.x;
+ if(!from||!to||(x0!==4&&x0!==5))return;
+ const sx=Math.floor(z.start.x),sy=Math.floor(z.start.z),target=to.cy*W+to.cx;
+ const q=new Int32Array(g.length),steps=new Int16Array(g.length),st=sy*W+sx;
+ const flood=()=>{steps.fill(-1);let head=0,tail=0;q[tail++]=target;steps[target]=0;
+ while(head<tail){const c=q[head++],x=c%W,y=(c/W)|0;
+  for(const n of [x>1?c-1:-1,x<W-2?c+1:-1,y>1?c-W:-1,y<H-2?c+W:-1]){
+   if(n>=0&&g[n]===0&&steps[n]<0){steps[n]=steps[c]+1;q[tail++]=n;}}}};
+ flood();const base=steps[st];if(base<=0)return;
+ const mid=x0-2;let edge=x0;while(edge<sx&&g[sy*W+edge]!==0)edge++;
+ // Entrance distance through a corner can shave one grid step; measure the original west edge directly.
+ let join=Infinity;for(let y=sy-1;y<=sy+1;y++)for(let x=1;x<=edge;x++){
+  const d=steps[y*W+x];if(d>=0)join=Math.min(join,d+Math.abs(x-mid)+sy-y);}
+ if(!Number.isFinite(join))return;
+ const desired=Math.round(base*1.30);let end=Math.min(H-3,Math.max(sy+3,sy+desired-join));
+ for(let y=sy-1;y<=sy+1;y++)for(let x=1;x<edge;x++)g[y*W+x]=0;
+ let built=sy+1;for(let attempt=0;attempt<3;attempt++){
+  for(let y=built+1;y<=end+1;y++)for(let x=1;x<x0;x++)g[y*W+x]=0;built=end+1;
+  flood();const short=desired-steps[end*W+mid];if(short<=0||end>=H-3||attempt===2)break;end=Math.min(H-3,end+short);
+ }
+ z.start={x:x0===5?3.25:2.5,z:end+.5};
+}
 const LGEN={
  cave(z){const L=LG(z,RI(60,68)),{W,g}=L;for(let i=0;i<W*W;i++)g[i]=chance(.45)?1:0;
   for(let it=0;it<5;it++){const n=g.slice();for(let y=1;y<W-1;y++)for(let x=1;x<W-1;x++){let c=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)c+=n[(y+b)*W+x+a]?1:0;g[y*W+x]=c>=5?1:0;}}

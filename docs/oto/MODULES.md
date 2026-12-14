@@ -37,7 +37,7 @@
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` |  | 19 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
-| `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 37 |
+| `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 40 |
 | `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 6 |
 | `11_pad.js` | GAMEPAD (DualShock 4 / standard mapping) | 11 |
 | `12_net.js` | ONLINE CO-OP (up to 4) — WebRTC P2P, serverless copy-paste invite codes | 22 |
@@ -59,7 +59,7 @@
 | `21_fun2.js` | HATA DÜZELTME + 30 EĞLENCELİ MEKANİK | 19 |
 | `22_assets.js` | GERÇEK 3D VARLIKLAR (Poly Haven · CC0) | 10 |
 | `23_hero.js` | DETAYLI KAHRAMAN GÖVDESİ | 19 |
-| `24_layouts.js` | ZİNDAN ÇEŞİTLİLİĞİ: 8 farklı yerleşim + kat havası | 10 |
+| `24_layouts.js` | ZİNDAN ÇEŞİTLİLİĞİ: 8 farklı yerleşim + kat havası | 12 |
 | `24b_regions.js` | ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri | 14 |
 | `25_world.js` | AÇIK DÜNYA: KÜL BOZKIRI | 17 |
 | `26_action.js` | SÜPER AKSİYON HAREKETLERİ: her sınıfa 5 | 9 |
@@ -121,8 +121,8 @@
 | `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
 | `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 25 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |
-| `79_input.js` | KONTROL SAĞLAMLAŞTIRMA: takılı kalan tuş/joystick/beceri yok | 4 |
-| `80_mobile.js` | MOBİL RAHATLIK: sade HUD + bağımsız otomatik kuşanma | 7 |
+| `79_input.js` | KONTROL SAĞLAMLAŞTIRMA: takılı kalan tuş/joystick/beceri yok | 5 |
+| `80_mobile.js` | MOBİL RAHATLIK: sade HUD + bağımsız otomatik kuşanma | 6 |
 | `81_online.js` | 0.9.8 ONLINE: kalıcı oda oturumu, otomatik yeniden bağlanma, açık oda listesi, sağlam bulut kaydı | 8 |
 | `84_regions2.js` | ALFA 0.9.9 · Diyarlar (çalışma zamanı): çatılar, patron yolu, kısım geçişleri, Ruh Yoldaşı ödülü | 2 |
 | `85_feel.js` | ALFA 1.0 · Faz 1a: Vuruş tokluğu (PvE+PvP tek boru hattı) ve hasar alma geri bildirimi | 9 |
@@ -580,7 +580,7 @@
 | `x/486_fps60.js` | FPS486 · Zayıf telefon GPU'su: 474 Android otomatik netliğinin üstüne 60 FPS başlangıcı | 2 |
 | `x/487_hud_odak.js` | Telefon HUD'u: son etkin hareket ve dövüş penceresi, bir tek sınıf. | 0 |
 | `x/488_slop.js` | 488 · Slop temizliği C1: Kat Lordlarına imza silüet | 6 |
-| `x/489_slop2.js` | x489 · Slop temizliği C2: arayüz (slop #11, #14, #15, #16, #17) | 3 |
+| `x/489_slop2.js` | x489 · Slop temizliği C2: arayüz (slop #11, #14, #15, #16, #17) | 2 |
 | `x/491_slop5.js` | x491 · Slop temizliği C5: nişan geri bildirimi (slop #39) | 0 |
 | `x/493_yemin.js` | 493 · Yeminli eşsizler · birinci bölüm (ilk 50 mahzen) | 41 |
 | `x/494_kadin_ses.js` | 494 · Kadın sınıfların kayıtlı sesi. 431 Cadı, Rahibe ve Dansçı için hasar, ölüm ve nara seslerini sentezliyordu; | 1 |
@@ -598,4 +598,7 @@
 | `x/517_ezici_atestopu_temasi.js` | İlk temas: Ezici Darbe'de kırılan demir, Ateş Topu'nda köz çatlağı. | 1 |
 | `x/520_bes_emanet.js` | 520 · Beş Emanet / session cosmetics. They dress the equipped item. | 11 |
 | `x/521_darbe_ritmi.js` | Ayrı hazırlık ve toparlanma siluetleri. Gard, temas anahtarı ve süre sabit. | 1 |
-| `x/522_thyra_prolog.js` | 522 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur. | 2 |
+| `x/522_slop_gelistirme.js` | 522 · Görev 1 (5 Büyük Geliştirme & AI-Slop Temizliği): | 18 |
+| `x/523_item_uretim.js` | 523 · Görev 1 (5 İtem Üretim Geliştirmesi — XP.tezgah / TZA devamı): | 11 |
+| `x/524_ocak_isigi.js` | 524 · Bake only the stone in the main crypt. No surface overlays, lights, | 3 |
+| `x/526_thyra_prolog.js` | 526 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur. | 2 |

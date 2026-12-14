@@ -121,7 +121,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.32,.20,.085),smoothstep(.52,.85,weave)*.66);
         #endif`);
       };
-      m.customProgramCacheKey=()=>'voyage-dyed-wool-522';
+      m.customProgramCacheKey=()=>'voyage-dyed-wool-526';
      }
      if(slot==='kg_start_armor')m.color.multiply(C(0x597998));
      if(slot==='kg_start_gloves'||slot==='kg_shoes')m.color.multiply(C(0x704932));
@@ -129,12 +129,12 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
      if(slot==='kg_base'){
       // Tezgahta boyanmış kumaş, yüz atlasının rengini değiştirme.
       m.onBeforeCompile=sh=>{
-       sh.vertexShader='varying float cloth522;\n'+sh.vertexShader.replace('#include <begin_vertex>',
-        '#include <begin_vertex>\ncloth522=1.-smoothstep(1.38,1.47,position.y);');
-       sh.fragmentShader='varying float cloth522;\n'+sh.fragmentShader.replace('#include <map_fragment>',
-        '#include <map_fragment>\ndiffuseColor.rgb*=mix(vec3(1.),vec3(.19,.26,.34),cloth522);');
+       sh.vertexShader='varying float cloth526;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\ncloth526=1.-smoothstep(1.38,1.47,position.y);');
+       sh.fragmentShader='varying float cloth526;\n'+sh.fragmentShader.replace('#include <map_fragment>',
+        '#include <map_fragment>\ndiffuseColor.rgb*=mix(vec3(1.),vec3(.19,.26,.34),cloth526);');
       };
-      m.customProgramCacheKey=()=>'ship-linen-522';
+      m.customProgramCacheKey=()=>'ship-linen-526';
      }
     }
     return m;

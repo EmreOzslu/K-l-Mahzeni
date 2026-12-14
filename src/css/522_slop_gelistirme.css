@@ -1,0 +1,36 @@
+/* 522–523 · Kül-demir tasarım dili tekilleştirmesi (SaaS cam blur temizliği, --fb76 font hizası,
+   pirinç SVG ikonları, Kül Yükü göstergesi, Ölüm Otopsisi kartı ve Tezgâh 523 şeridi). */
+.ic522{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.16em;flex:0 0 auto;pointer-events:none}
+#qm122 button i .ic522{width:18px;height:18px;vertical-align:middle}
+#qm14 .ic522{width:18px;height:18px;vertical-align:middle;color:#d4ba8a}
+#panel,.kuyu146,.kuyu146-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#panel{background:linear-gradient(180deg,#1c1714 0%,#120f0d 100%)!important;border-color:#3d3731!important}
+html body #createO #clsCards .clsc .classSoon406,.work424,.ostrel453,.ostrel453 .xnote{font-family:var(--fb76),Inter,'Alegreya Sans',sans-serif!important}
+.ostrel453 h3,.ostrel522t{font-family:var(--ft76),'KMCinzel',Cinzel,Georgia,serif;color:#d4ba8a}
+
+#ash522{
+ display:none;position:fixed;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+ z-index:18;pointer-events:none;padding:3px 10px;border-radius:3px;
+ background:#171412e0;border:1px solid #8c734b99;color:#e6c58b;
+ font:600 11px/1.2 var(--fb76),Inter,sans-serif;letter-spacing:.03em;white-space:nowrap
+}
+#ash522.on{display:block}
+
+#auto522{
+ position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);
+ z-index:92;width:min(92vw,360px);padding:10px 12px;border-radius:3px;
+ background:#171412f2;border:1px solid #8c734b;color:#d9d2ca;
+ font:500 12px/1.4 var(--fb76),Inter,sans-serif;box-shadow:0 8px 28px #000b
+}
+#auto522 .a522h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;color:#d4ba8a;font-family:var(--ft76),'KMCinzel',serif;font-size:13px}
+#auto522 .a522x{background:none;border:1px solid #3d3731;color:#d4ba8a;width:24px;height:24px;border-radius:2px;cursor:pointer;font-size:14px;line-height:1}
+#auto522 ul{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:3px}
+#auto522 li{display:flex;justify-content:space-between;padding:2px 6px;background:#201b17;border-radius:2px}
+#auto522 li b{color:#e07a5f;font-variant-numeric:tabular-nums}
+#auto522 p{margin:0;font-size:11px;color:#b8b0a4}
+
+.c523bar{margin:6px 0;padding:7px 9px;background:#1b1613;border:1px solid #3d3731;border-radius:3px;display:flex;flex-direction:column;gap:5px;font-size:11px;color:#d4ba8a}
+.c523rec{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.c523rec small{color:#a7a096;margin-right:2px}
+.c523row{margin-top:4px;padding-top:4px;border-top:1px solid #3d3731;color:#8fb8b8;font-size:11px;font-weight:600}
+.c523cx{margin-top:3px;color:#d4ba8a;font-size:11px}

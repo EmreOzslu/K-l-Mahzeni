@@ -57,7 +57,4 @@ setInterval(()=>{if(!document.body.classList.contains('mh9'))return;let top=1e9,
 /* portal ışınlanması 2,5 sn: hareket, hasar ya da tekrar basma iptal eder; ilerleme halkası */
 XTICK.push(dt=>{try{if(!P)return;if(P.tpBack>0){P.tpBack-=dt;if(INP.mv.x||INP.mv.z||P.dead){P.tpBack=0;msg('Portal bozuldu');}else if(P.tpBack<=0){P.tpBack=0;returnToDungeon();}}
  const t=P.tpCast>0?P.tpCast:P.tpBack>0?P.tpBack:0;let el=$('#tpc9');if(t>0){if(!el){el=document.createElement('div');el.id='tpc9';el.innerHTML='<i></i><b></b><small>hareket edersen iptal</small>';document.body.appendChild(el);}el.querySelector('b').textContent='Portal · '+t.toFixed(1)+' sn';el.querySelector('i').style.width=((1-t/2.5)*100)+'%';}else if(el)el.remove();}catch(e){}});
-/* mobil: Hızlı Mahzen alt-orta yerine haritanın solundaki küçük sütunda (etkileşim düğmesiyle çakışmasın) */
-setInterval(()=>{try{const on=document.body.classList.contains('mh9');let d=$('#qk9');const show=on&&MODE==='play'&&Z&&Z.kind==='town'&&!PANEL&&(P.maxFloor||0)>=2;
- if(show&&!d){d=document.createElement('button');d.className='dia';d.id='qk9';d.setAttribute('aria-label','Hızlı Mahzen');d.innerHTML='<b>ϟ</b>';d.style.cssText='left:-30px;top:145px';d.onclick=()=>{try{quick6();}catch(e){}};$('#mmw').appendChild(d);}
- else if(!show&&d)d.remove();}catch(e){}},600);
+/* Mobile touch HUD has no Quick Delve shortcut beside the interaction target. */

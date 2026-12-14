@@ -26,7 +26,7 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 | 10.0 | 99zzz_di15e.js:19 |  | 0 | 0 | 0 | 2 | 2 | 0 | 907 | `dt=>{if(!P)return;if(ULT15.on>0){ULT15.on-=dt;if(ULT15.on<=0){ULT15.on` |
 | 9.0 | 19_ascend.js:54 |  | 0 | 2 | 1 | 0 | 2 | 0 | 1848 | `dt=>{if(WING&&WING.parent!==(P.rig&&P.rig.yaw))WING=null;
  const wingO` |
-| 9.0 | 60_final.js:218 |  | 3 | 0 | 0 | 0 | 0 | 0 | 486 | `()=>{const e=TLOCK;if(!e¦¦e.dead¦¦!Z.enemies.includes(e)){if(LKR&&LKR.` |
+| 9.0 | 60_final.js:219 |  | 3 | 0 | 0 | 0 | 0 | 0 | 486 | `()=>{const e=TLOCK;if(!e¦¦e.dead¦¦!Z.enemies.includes(e)){if(LKR&&LKR.` |
 | 9.0 | 99zzz_di15b.js:50 |  | 3 | 0 | 0 | 0 | 0 | 0 | 667 | `()=>{const e=TG15.e;const on=e&&!e.dead&&performance.now()-TG15.t<DI15` |
 | 9.0 | 99zzz_di15d.js:30 |  | 0 | 0 | 0 | 0 | 4 | 1 | 1367 | `dt=>{if(!P¦¦!Z¦¦MODE!=='play'){if(AR15.mesh){AR15.mesh.visible=false;A` |
 | 9.0 | 99zzz_rk17.js:35 | ✓ | 0 | 0 | 0 | 2 | 12 | 6 | 1569 | `()=>{const now=performance.now();if(now<ML17.t¦¦!P¦¦MODE!=='play')retu` |
@@ -35,16 +35,16 @@ Puan = 3·new + 2·dizi + 1·kapanış + 3·DOM okuma + 2·DOM yazma + 1·şablo
 | 8.0 | 85_feel.js:53 |  | 0 | 0 | 0 | 2 | 1 | 0 | 600 | `dt=>{if(!P¦¦P.dead¦¦!ST.maxHp)return;const low=P.hp<ST.maxHp*.3;const ` |
 | 8.0 | 99zzzzzzzzzzz_net25.js:58 |  | 0 | 0 | 0 | 2 | 1 | 0 | 377 | `dt=>{if(!P)return;NT25.t-=dt;if(NT25.t>0)return;const st=.5-NT25.t;NT2` |
 | 6.0 | 61_v15.js:139 |  | 2 | 0 | 0 | 0 | 0 | 0 | 615 | `dt=>{if(!P¦¦!Z¦¦!P.rig)return;const tier=Math.min(6,Math.floor((P.lvl¦` |
-| 6.0 | 68_guard.js:17 |  | 0 | 0 | 1 | 1 | 1 | 0 | 447 | `()=>{if(!Z¦¦!Z.inter)return;for(const it of Z.inter){if(it._cw¦¦!it.ac` |
+| 6.0 | 68_guard.js:21 |  | 0 | 0 | 1 | 1 | 1 | 0 | 447 | `()=>{if(!Z¦¦!Z.inter)return;for(const it of Z.inter){if(it._cw¦¦!it.ac` |
 | 5.0 | 48_ui2.js:23 |  | 0 | 0 | 0 | 1 | 1 | 0 | 193 | `()=>{const el=document.getElementById('xqt');if(!el)return;if(first&&P` |
 | 5.0 | 63_innov.js:9 |  | 0 | 0 | 0 | 1 | 1 | 0 | 358 | `dt=>{if(!GHZ5)return;GHZ5.t-=dt;P.hp=Math.max(1,Math.min(P.hp,1));P.if` |
 | 5.0 | 85_feel.js:55 |  | 0 | 0 | 0 | 1 | 1 | 0 | 144 | `dt=>{if(!P¦¦!P.ail)return;const o=$('#oH');if(!o)return;const dot=P.ai` |
-| 5.0 | 87_portrait.js:87 |  | 0 | 0 | 0 | 1 | 1 | 0 | 268 | `()=>{if(!P¦¦!P.load¦¦HMODE!=='mob')return;for(let i=0;i<5;i++){const k` |
+| 5.0 | 87_portrait.js:84 |  | 0 | 0 | 0 | 1 | 1 | 0 | 268 | `()=>{if(!P¦¦!P.load¦¦HMODE!=='mob')return;for(let i=0;i<5;i++){const k` |
 | 4.8 | 25_world.js:113 | ✓ | 6 | 0 | 1 | 0 | 0 | 0 | 1156 | `dt=>{if(!Z¦¦!Z.world)return;const ph=(WT.t%480)/480;const n=clamp((Mat` |
 | 4.8 | 46_lords.js:88 | ✓ | 4 | 3 | 1 | 0 | 0 | 0 | 1250 | `dt=>{if(!inDungeon()¦¦!P¦¦P.dead¦¦MODE!=='play')return;LD_LPT+=dt;cons` |
 | 4.0 | 15_big.js:93 |  | 0 | 1 | 2 | 0 | 0 | 0 | 922 | `dt=>{const R0=Z&&Z.rift;if(!R0¦¦P.dead)return;R0.t-=dt;const alive=Z.e` |
 | 4.0 | 21_fun2.js:34 |  | 0 | 0 | 0 | 0 | 2 | 0 | 280 | `dt=>{LBT-=dt;if(inDungeon()&&!P.dead&&P.hp<ST.maxHp*.15&&LBT<=0){LBT=6` |
-| 4.0 | 60_final.js:223 |  | 0 | 0 | 0 | 0 | 2 | 0 | 260 | `dt=>{if(!P¦¦!ST.maxHp)return;const f=Math.max(0,Math.min(1,P.hp/ST.max` |
+| 4.0 | 60_final.js:224 |  | 0 | 0 | 0 | 0 | 2 | 0 | 260 | `dt=>{if(!P¦¦!ST.maxHp)return;const f=Math.max(0,Math.min(1,P.hp/ST.max` |
 | 4.0 | 99zzz_di15f.js:87 | ✓ | 0 | 0 | 0 | 2 | 5 | 0 | 908 | `()=>{const now=performance.now();if(now<LS15.t¦¦!P¦¦MODE!=='play'¦¦typ` |
 | 3.2 | 76_r1.js:126 | ✓ | 0 | 0 | 0 | 3 | 1 | 2 | 469 | `dt=>{if(!QK6.on)return;if(!Z¦¦Z.kind==='town'){QK6.on=false;$('#qk6')&` |
 | 3.0 | 13_content.js:227 |  | 0 | 0 | 0 | 1 | 0 | 0 | 528 | `dt=>{const c=P.cos;if(!P.rig)return;if(c.glow&&P.rig.wkey&&!String(P.r` |

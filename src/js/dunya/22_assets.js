@@ -29,7 +29,7 @@ const ENVPBR={0:['monastery_stone_floor','cobblestone_floor_04','medieval_blocks
 {const _pm=propMats;let up=false;propMats=function(){const M=_pm();if(!up&&!LOW){up=true;try{const ap=(m,n,c)=>{if(!m)return;m.map=pbr(n,'diff');m.normalMap=pbr(n,'nor');if(c!=null)m.color.setHex(c);m.bumpMap=null;m.needsUpdate=true;};
   ap(M.wood,'medieval_wood',0xb09070);ap(M.woodD,'old_planks_02',0x6a5040);ap(M.stone,'medieval_blocks_05',0xb0a898);ap(M.stoneD,'old_stone_wall',0x7a7068);ap(M.metal,'metal_plate',0x9a9aa4);}catch(e){}}return M;};}
 /* ---------- silahlar ---------- */
-const WGLB={sword:[['antique_katana_01',1.05,.17],['wooden_handle_saber',1.0,.08],['machete',.92,.12]],great:[['antique_estoc',1.55,.1]],dagger:[['ornate_medieval_dagger',.5,.15],['machete',.62,.12]],
+const WGLB={sword:[['wooden_handle_saber',1.0,.08],['antique_estoc',1.08,.1],['machete',.92,.12]],great:[['antique_estoc',1.55,.1]],dagger:[['ornate_medieval_dagger',.5,.15],['machete',.62,.12]],
  mace:[['ornate_medieval_mace',.85,.1],['cross_pein_hammer',.66,.1]],hammer:[['sledgehammer_01',1.3,.08],['ornate_war_hammer',1.1,.1]],axe:[['wooden_axe',.85,.12],['wooden_axe_02',.9,.1],['wooden_axe_03',.85,.12],['hatchet',.62,.12]]};
 let WSEED='';
 function hstr(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
@@ -72,5 +72,5 @@ XTICK.push(dt=>{for(let i=RATS.length-1;i>=0;i--){const a=RATS[i];if(a.z!==Z){if
   if(a.t<=0||dp<2.2){a.t=R(1,4);let tx=a.x,ty=a.y;for(let k=0;k<8;k++){const q=randIn(Z,a.r,1);if(!q)continue;if(dp<2.2&&Math.hypot(q.x-P.x,q.z-P.z)<dp+1)continue;tx=q.x;ty=q.z;break;}a.tx=tx;a.ty=ty;a.run=dp<2.2?1.8:1;}
   const dx=a.tx-a.x,dy=a.ty-a.y,d=Math.hypot(dx,dy);if(d>.05){const s=Math.min(d,a.sp*(a.run||1)*dt);a.x+=dx/d*s;a.y+=dy/d*s;a.g.rotation.y=Math.atan2(dx,dy);a.g.position.y=Math.abs(Math.sin(performance.now()/40))*.015;}else a.g.position.y=0;a.g.position.x=a.x;a.g.position.z=a.y;}});
 /* önceden ısıt: sık kullanılanları arka planda yükle */
-setTimeout(()=>{if(LOW)return;['antique_katana_01','wooden_handle_saber','Barrel_01','antique_ceramic_vase_01','wooden_crate_01','kite_shield','wooden_candlestick','street_rat'].forEach(n=>loadGLB(n));},1500);
+setTimeout(()=>{if(LOW)return;['antique_estoc','wooden_handle_saber','Barrel_01','antique_ceramic_vase_01','wooden_crate_01','kite_shield','wooden_candlestick','street_rat'].forEach(n=>loadGLB(n));},1500);
 window.__as={loadGLB,GLBW,PBRT,RATS};

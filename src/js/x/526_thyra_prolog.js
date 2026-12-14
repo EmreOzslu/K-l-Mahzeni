@@ -1,4 +1,4 @@
-/* 522 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur.
+/* 526 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur.
    Yeni metne uymayan eski ses ve kelime zamanlarını oynatma. */
 {
  const script=[
