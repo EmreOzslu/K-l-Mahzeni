@@ -39,6 +39,15 @@ with sync_playwright() as w,w.chromium.launch(**opts) as b:
    p.locator('#rest457 [data-t="tip"]').evaluate('el=>el.click()')
    assert p.locator('#rest457 .restBody457 .cd').count()>0
    if os.getenv('KM_TIP500_TACTIC'):assert p.locator('#rest457 .restBody457').get_by_text('İlk temas',exact=True).count() or p.locator('#rest457 .restBody457').get_by_text('First contact',exact=True).count()
+   if os.getenv('KM_ROUTE507'):
+    expected=ev("Z.ff=1;Z.floor=2;DIN457.render(true);restRoute507(Z)")
+    card=p.locator('[data-route507]')
+    assert card.count()==1 and '2/50' in card.inner_text()
+    assert str(expected['warden']) in card.inner_text() and str(expected['refuge']) in card.inner_text()
+    assert '25' in card.inner_text()
+    ev("Z.kuyu=true;DIN457.render(true);true")
+    assert not card.count()
+    ev("Z.kuyu=false;true")
    if os.getenv('KM_TIP505'):
     assert p.locator('#rest457 [data-t="tip"]').get_attribute('aria-pressed')=='true'
     ev("MODE='play';for(const id of OV_IDS)document.querySelector(id)?.classList.add('hide');OVC.t=-1000;true")

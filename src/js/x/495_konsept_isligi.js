@@ -1,4 +1,4 @@
-/* Konsept işliği — beş kuşanılabilir damga. Orijinal taban ve animasyon
+/* Konsept işliği — yedi kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
 function finish495(d,rar,ref,row){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
@@ -6,11 +6,13 @@ function finish495(d,rar,ref,row){
  const staff=d.cls==='cadi'&&d.slot==='weapon'&&d.il===100&&d.f===3&&d.m==='staff';
  const kiln=d.cls==='sovalye'&&d.slot==='weapon'&&d.level===50&&d.f===0;
  const coast=d.cls==='cadi'&&d.slot==='helm'&&d.il===10&&d.f===0;
- const weapon=staff||kiln,iron=knight||kiln;
- if(!knight&&!crown&&!staff&&!kiln&&!coast)return null;
+ const keep=d.cls==='sovalye'&&d.slot==='helm'&&d.level===60&&d.f===0;
+ const storm=d.cls==='cadi'&&d.slot==='armor'&&d.il===50&&d.f===4;
+ const weapon=staff||kiln,iron=knight||kiln||keep,armor=knight||storm;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
- const root=weapon?0:find(knight?'spine_03':'head');
+ const root=weapon?0:find(armor?'spine_03':'head');
  if(root<0||!row)return null;
  const pos=[],col=[],ix=[],si=[],sw=[],c=new T.Color();
  let arm=root,blend=0;
@@ -95,6 +97,32 @@ function finish495(d,rar,ref,row){
    beam(side([[.111,.042],[.127,.031],[.149,.035]]),.016,.014,dark,edge,[0,1,0]);
   }
   beam([[0,0,.048],[0,0,.095],[0,0,.149]],.023,.014,steel,edge,[0,1,0]);
+ }else if(keep){
+  // A three-part wedge visor: stepped brow plus paired cheek plates.
+  // The eye aperture between brow and cheeks stays completely open.
+  const h=row[2],z=row[3],trim=0xb6a590;
+  beam([[-.13,h+.107,z+.073],[-.087,h+.127,z+.118],[0,h+.144,z+.125],
+   [.087,h+.127,z+.118],[.13,h+.107,z+.073]],.022,.016,dark,trim);
+  for(const f of [-1,1]){
+   beam([[f*.12,h+.13,z+.068],[f*.127,h+.07,z+.095],[f*.112,h-.029,z+.116],
+    [f*.070,h-.061,z+.132]],.025,.017,steel,trim);
+   beam([[f*.106,h+.135,z+.04],[f*.105,h+.174,z+.022],[f*.064,h+.217,z-.007]],.014,.013,steel,edge);
+  }
+ }else if(storm){
+  // Slanted Orrery gorget and two individual belt condensers. The lower
+  // instruments follow the lower spine, not the upper-body shoulder twist.
+  const h=row[1]-.133,rod=0xa1814e,inset=0x597681;
+  beam([[-.141,h+.071,.157],[-.125,h+.043,.201],[-.056,h+.022,.225],
+   [.024,h+.035,.231],[.102,h+.081,.198],[.163,h+.144,.127]],.017,.016,dark,rod);
+  beam([[-.131,h+.075,.172],[-.067,h+.058,.226],[.021,h+.070,.224],
+   [.105,h+.112,.167]],.008,.008,inset,edge);
+  const low=find('spine_01');if(low<0)return null;arm=low;blend=.77;
+  for(const f of [-1,1]){
+   const x=f*.087,y=h-.162+(f>0?.024:0),z=.19;
+   beam([[x-.02,y+.038,z],[x+.019,y+.038,z],[x+.028,y+.017,z+.012],
+    [x+.022,y-.046,z+.009],[x-.022,y-.046,z+.009],[x-.027,y+.01,z]],.009,.009,steel,rod);
+   gem(x,y-.001,z+.019,.014,.022,.009,0xa0cfff);
+  }
  }else if(coast){
   // Thin asymmetric fisher's brim well above the eyes. One ring and
   // a crooked peak produce a soft traveling silhouette, not a crown.
