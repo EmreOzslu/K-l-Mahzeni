@@ -67148,7 +67148,10 @@ const LIVE583=(()=>{
  };
  pay=function(cost){
   if(!live(true))return payment.apply(this,arguments);
-  return scoped({ui_err:['ui_no_resource','decision']},payment,this,arguments);
+  const r=scoped({ui_err:['ui_no_resource','decision']},payment,this,arguments);
+  // Craft 54's pay() shares this path but reports false without a sound.
+  if(r===false)emit('ui_no_resource','decision');
+  return r;
  };
  const gated=gateMsg27,unlocked=gateShow27;
  gateMsg27=function(){
