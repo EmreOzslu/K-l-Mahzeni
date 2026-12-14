@@ -11,7 +11,36 @@ const ownerAllowed=(id,env)=>id.email===owner&& !!env.OWNER_UID && id.sub===env.
 const isId=x=>typeof x==='string'&&x.length>0&&x.length<=128;
 const cookie=(v,age)=>cname+'='+v+'; Path=/; Max-Age='+age+'; HttpOnly; Secure; SameSite=Lax';
 let keys;
-async function verifyToken(jwt) {
+async function verifySignature(a,h,t){
+ try{
+  if(!keys||keys.expires<=t){
+   const r=await fetch(jwks,{redirect:'error',signal:AbortSignal.timeout(4500)});if(!r.ok)return false;
+   const b=await r.json();if(!Array.isArray(b.keys))return false;
+   const m=/max-age=(\d+)/i.exec(r.headers.get('cache-control')||'');
+   keys={expires:t+Math.max(10,Math.min(+m?.[1]||60,21600)),data:b.keys};
+  }
+  const jwk=keys.data.find(k=>k.kid===h.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256')&&(!k.use||k.use==='sig'));if(!jwk)return false;
+  const k=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  return await crypto.subtle.verify('RSASSA-PKCS1-v1_5',k,from(a[2]),te.encode(a[0]+'.'+a[1]));
+ }catch{return false;}
+}
+async function verifiedByFirebase(jwt,c,email,env){
+ try{
+  const key=env?.FIREBASE_WEB_API_KEY;
+  if(typeof key!=='string'||!/^AIza[A-Za-z0-9_-]{30,50}$/.test(key))return false;
+  // Send the original token to this project's official Firebase authority only.
+  // No redirects, no token logging, and no accept-on-error.
+  const url=new URL('https://identitytoolkit.googleapis.com/v1/accounts:lookup');url.searchParams.set('key',key);
+  const res=await fetch(url.href,{method:'POST',redirect:'error',signal:AbortSignal.timeout(6500),headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:jwt})});
+  if(!res.ok)return false;
+  const body=await res.json(),account=body.users?.length===1?body.users[0]:null;
+  if(!account||account.disabled===true||account.localId!==c.sub||canonical(account.email)!==email||account.emailVerified!==true)return false;
+  if(c.firebase?.sign_in_provider==='google.com'&&!account.providerUserInfo?.some(x=>x?.providerId==='google.com'))return false;
+  if(account.validSince&&Number(account.validSince)>c.auth_time)return false;
+  return c.exp>now();
+ }catch{return false;}
+}
+async function verifyToken(jwt,env) {
  try {
   if(typeof jwt!=='string'||jwt.length>12000)return;
   const a=jwt.split('.');if(a.length!==3||!a.every(x=>/^[A-Za-z0-9_-]+$/.test(x)))return;
@@ -20,15 +49,7 @@ async function verifyToken(jwt) {
   const email=canonical(c.email);
   if(c.iss!=='https://securetoken.google.com/'+project||c.aud!==project||!isId(c.sub)||!email||c.email_verified!==true)return;
   if([c.iat,c.auth_time,c.exp].some(x=>!Number.isSafeInteger(x))||c.iat>t+60||c.auth_time>t+60||c.exp<=t||c.exp>t+3700||c.auth_time>c.iat+60)return;
-  if(!keys||keys.expires<=t){
-   const r=await fetch(jwks,{redirect:'error'});if(!r.ok)return;
-   const b=await r.json();if(!Array.isArray(b.keys))return;
-   const m=/max-age=(\d+)/i.exec(r.headers.get('cache-control')||'');
-   keys={expires:t+Math.max(10,Math.min(+m?.[1]||60,21600)),data:b.keys};
-  }
-  const jwk=keys.data.find(k=>k.kid===h.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256')&&(!k.use||k.use==='sig'));if(!jwk)return;
-  const k=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
-  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',k,from(a[2]),te.encode(a[0]+'.'+a[1])))return;
+  if(!await verifySignature(a,h,t)&&!await verifiedByFirebase(jwt,c,email,env))return;
   return {sub:c.sub,email,exp:c.exp,google:c.firebase?.sign_in_provider==='google.com'};
  }catch{return;}
 }
@@ -99,7 +120,7 @@ export default {async fetch(req,env){
    if(!sameOrigin(req))return j({error:'origin'},403);
    if(env.KM_GOOGLE_LOGIN!=='1'||!env.ASKS||!env.SAVES)return j({error:'unavailable'},503);
    const a=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(req.headers.get('authorization')||'');
-   const id=a&&await verifyToken(a[1]);if(!id?.google)return j({error:'verification_required'},401);
+   const id=a&&await verifyToken(a[1],env);if(!id?.google)return j({error:'verification_required'},401);
    if(await allowed(id,env))return j({alreadyApproved:true});
    if(id.email===owner)return j({error:'not_approved'},403);
    const r=await env.ASKS.prepare('INSERT INTO access_requests(email) SELECT ?1 WHERE (SELECT COUNT(*) FROM access_requests WHERE created_at >= unixepoch()-86400)<300 ON CONFLICT(email) DO NOTHING').bind(id.email).run();
@@ -112,12 +133,12 @@ export default {async fetch(req,env){
    if(!sameOrigin(req))return j({error:'origin'},403);
    const data=await readFinishForm(req);
    if(!data)return j({error:'invalid'},400);
-   return startSession(req,env,await verifyToken(data.token),{ownerOnly:data.owner,navigate:true});
+   return startSession(req,env,await verifyToken(data.token,env),{ownerOnly:data.owner,navigate:true});
   }
   if(p==='/api/session'&&req.method==='POST'){
    if(!sameOrigin(req))return j({error:'origin'},403);
    const a=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(req.headers.get('authorization')||'');
-   return startSession(req,env,a&&await verifyToken(a[1]),{ownerOnly:req.headers.get('X-KM-Owner-Login')==='1'});
+   return startSession(req,env,a&&await verifyToken(a[1],env),{ownerOnly:req.headers.get('X-KM-Owner-Login')==='1'});
   }
   if(p==='/api/session'&&req.method==='DELETE'){
    if(!sameOrigin(req))return j({error:'origin'},403);

@@ -51,3 +51,5 @@ After a verified sign-in the server issues the HttpOnly cookie and the browser o
 Browser sign-in finishes with a same-origin top-level form POST to `/api/session/finish` and a 303 plus the secure session cookie in one response. The URL never contains the Firebase token. Normal sign-in opens the game even for the owner (unchanged owner privileges); explicit owner sign-in opens `/yonetim`. Local-storage restrictions report separately from missing authentication.
 
 The packaged beta installs its cloud-save bridge *inside* the game closure (where the title state and slot functions live). The account client returns the verified account ID to that bridge. The game smoke test opens the real packaged menu, opens cloud saves and advances to character selection in desktop and phone-sized Chromium.
+
+If Google’s public signing-key cache is missing a key or local signature verification is unavailable, the Worker sends the original token to the existing Firebase project’s official accounts:lookup. Firebase must verify it and return the same verified account ID and email; mismatches/errors fail closed. Existing owner UID checks and save isolation are unchanged.

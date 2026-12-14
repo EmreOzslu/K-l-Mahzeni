@@ -6,7 +6,7 @@ const pub=await crypto.subtle.exportKey('jwk',key.publicKey);pub.kid='firebase-k
 globalThis.fetch=async(u)=>{assert.equal(u,'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');return Response.json({keys:[pub]});};
 const allow=new Map();
 const env={OWNER_UID:'emre-uid',SESSION_SECRET:'c4'.repeat(32),ASSETS:{fetch:()=>new Response('asset')},SAVES:{prepare:sql=>({bind:(...p)=>({first:async()=>({approved:allow.get(p[0])}),run:async()=>{allow.set(p[0],p[1]);return {success:true};}}),all:async()=>({results:[...allow]})})}};
-async function token(id,email,extra={}){const t=Math.floor(Date.now()/1000);const f=o=>Buffer.from(JSON.stringify(o)).toString('base64url');const data=f({kid:pub.kid,alg:'RS256'})+'.'+f({iss:issuer,aud:'kul-mahzeni',sub:id,email,email_verified:true,iat:t,auth_time:t,exp:t+900,...extra});return data+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key.privateKey,Buffer.from(data))).toString('base64url');}
+async function token(id,email,extra={},kid=pub.kid){const t=Math.floor(Date.now()/1000);const f=o=>Buffer.from(JSON.stringify(o)).toString('base64url');const data=f({kid,alg:'RS256'})+'.'+f({iss:issuer,aud:'kul-mahzeni',sub:id,email,email_verified:true,iat:t,auth_time:t,exp:t+900,...extra});return data+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key.privateKey,Buffer.from(data))).toString('base64url');}
 function req(p,opts={}){return w.fetch(new Request(site+p,{...opts,headers:{origin:site,'content-type':'application/json',...opts.headers}}),env);}
 const login=(t)=>req('/api/session',{method:'POST',headers:{authorization:'Bearer '+t}});
 const status=async(r,n)=>assert.equal((await r).status,n);
@@ -120,3 +120,32 @@ await status(submit(g),202);
 assert.deepEqual(queries.filter(sql=>/save_slots/i.test(sql)),[]);
 assert.deepEqual([...submitted],['p@example.com']);
 console.log('Google application and approval toggles never access character save rows');
+
+const keyRotated=await token('emre-uid',owner,{firebase:{sign_in_provider:'google.com'}},'rotated-key');
+const lookupBase=globalThis.fetch;
+let providerLookup=0;
+let accountOverride=null;
+let lookupDown=false;
+globalThis.fetch=async (url,init)=>{
+ if(!url.startsWith('https://identitytoolkit.googleapis.com/v1/accounts:lookup?'))return lookupBase(url,init);
+ providerLookup++;
+ assert.equal(init.method,'POST');assert.equal(init.redirect,'error');
+ const {idToken}=JSON.parse(init.body);
+ if(lookupDown)return Response.json({}, {status:503});
+ if(idToken!==keyRotated)return Response.json({error:'INVALID_ID_TOKEN'}, {status:400});
+ return Response.json({users:[{localId:'emre-uid',email:owner,emailVerified:true,providerUserInfo:[{providerId:'google.com'}],...accountOverride}]});
+};
+const fallback=await finish(keyRotated,'owner');
+assert.equal(fallback.status,303);
+assert.equal(fallback.headers.get('location'),'/yonetim');
+assert.ok(fallback.headers.get('set-cookie'));
+const badSig=keyRotated.slice(0,keyRotated.lastIndexOf('.')+1)+'bad';
+assert.equal((await finish(badSig,'owner')).headers.has('set-cookie'),false);
+for(const mismatch of [{localId:'other'},{emailVerified:false},{email:'other@example.com'},{disabled:true},{providerUserInfo:[]},{validSince:String(Math.floor(Date.now()/1000)+5)}]){
+ accountOverride=mismatch;
+ assert.equal((await finish(keyRotated,'owner')).headers.has('set-cookie'),false);
+}
+accountOverride=null;lookupDown=true;
+assert.equal((await finish(keyRotated,'owner')).headers.has('set-cookie'),false);
+assert.equal(providerLookup,9);
+console.log('Firebase fallback: original token, identity, provider and failure checks passed');
