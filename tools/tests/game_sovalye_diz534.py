@@ -212,8 +212,21 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=assets)) as server,
    m=stats(rows)
    show=lambda m:{k:round(v,5) for k,v in m.items()}
    print(id,len(rows),show(stats(before)) if prev else '',show(m),flush=True)
-   if profile in ('mid','high'):
+   if profile in ('mid','high','miss'):
     assert m['cross']==m['back']==m['toe']==m['badPole']==0,(id,m)
     assert .35<m['width']<=m['wide']<.65 and m['reach']<.995 and 0<=m['boot']<.055
-    if prev:assert m['support']<stats(before)['support']*.85
+    if prev:
+     oldm=stats(before)
+     # Base with no brace: require a clear improvement. A later patch may
+     # leave an already grounded action unchanged. Only miss recovery moves.
+     limit=.95 if profile=='miss' else .85
+     if oldm['cross']:assert m['support']<oldm['support']*limit
+     else:assert m['support']<=oldm['support']+.002
+    if id=='s_yarma' and profile=='miss':
+     # End of the missed second and third phases, not a guessed frame index.
+     for stage in (1,2):
+      i=max(j for j,r in enumerate(rows) if r['act'] and r['stage']==stage)
+      assert i+1<len(rows) and rows[i+1]['act'] is None
+      jump=max(math.dist(x,y) for x,y in zip(rows[i]['feet'],rows[i+1]['feet']))
+      assert jump<.14,(stage,jump)
   if profile in ('roll','late'):assert any(r['roll'] for r in cases['s_yarma']['rows'])

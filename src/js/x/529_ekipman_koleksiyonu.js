@@ -104,35 +104,75 @@ function knightSet(T){
  ['Köprü Bekçisi',1.07,1.05,.78],['Taş Koro',.90,1.08,1.14],['Ocak Yargıcı',1.18,1.14,1.24]
  ];
  const grades=['Talas','Korin','Velder','Harn','Eidral'];
+ // Curved pressed shell patches, with an inner return at the exposed edges.
+ function shell(g,n,h,point,m,wall=.026){
+  const p=[],uv=[],id=[],stride=n+1,count=stride*(h+1);
+  for(let layer=0;layer<2;layer++)for(let y=0;y<=h;y++)for(let x=0;x<=n;x++){
+   const q=point(x/n,y/h);p.push(q[0],q[1],q[2]-(layer?(q[2]<0?-wall:wall):0));uv.push(x/n,y/h);
+  }
+  const quad=(a,b,c,d)=>id.push(a,b,c,a,c,d);
+  for(let y=0;y<h;y++)for(let x=0;x<n;x++){
+   const a=y*stride+x,b=a+1,c=b+stride,d=a+stride;
+   quad(a,b,c,d);quad(count+d,count+c,count+b,count+a);
+  }
+  for(let y=0;y<=h;y++)for(let x=0;x<=n;x++){
+   const a=y*stride+x;
+   if(x<n&&(y===0||y===h))quad(a,a+count,a+count+1,a+1);
+   if(y<h&&(x===0||x===n))quad(a,a+stride,a+stride+count,a+count);
+  }
+  const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3)).setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  geo.setIndex(id);geo.computeVertexNormals();
+  const mesh=add(g,geo,m);
+  if(mesh.material.side!==T.DoubleSide){mesh.material=mesh.material.clone();mesh.material.side=T.DoubleSide;}
+  return mesh;
+ }
  function makeArmor(a,j){
-  const g=new T.Group(),[_,sw,h,pa]=armor[a],w=(.49+.025*j)*sw,top=.41*h,lower=-(.38+.035*j)*h,half=(.38+.015*j)*pa;
-  const p=[[-.20,top],[-w,top-.115],[-w*.90,-.08],[-w*.77,lower],[-.13,lower-.04],[.14,lower-.04],[w*.77,lower],[w*.90,-.08],[w,top-.115],[.20,top],[.135,top-.13],[-.133,top-.13]];
-  const back=p.map(([x,y])=>[x*.98,y]);
-  // Separate front and back shells; bridges close the side silhouette.
-  plate(g,p,.125,0,.18);plate(g,back,.105,0,-.14);
-  for(const s of [-1,1]){
-   const m=plate(g,[[s*w*.82,-.29*h],[s*w*.95,-.19*h],[s*w*.88,.05*h],[s*w*.74,.125*h],[s*w*.66,-.20*h]],.25,0,0);
-   const sh=new T.Group();sh.position.set(s*(w+.021),top-.133,.076);sh.rotation.z=-s*.21;g.add(sh);
-   const q=a%3===0?[[-half*.22,.03],[-half*.07,.15],[half*.48,.24],[half*.69,.11],[half*.59,-.14],[.01,-.12]]:a%3===1?[[-.085,.015],[-.045,.133],[half*.25,.19],[half*.61,.11],[half*.83,-.035],[half*.51,-.151]]:[[-.10,.02],[-.03,.15],[half*.24,.23],[half*.65,.22],[half*.64,-.03],[half*.5,-.16]];
-   for(let k=0;k<Math.min(1+j,4);k++){
-    const shrink=1-k*.14;
-    plate(sh,q.map(([x,y])=>[s*x*shrink,y-k*.049]),.14-k*.018,k===0?1:0,-k*.014);
+  const g=new T.Group(),[_,sw,h,pa]=armor[a],width=(.478+.020*j)*sw,top=.43*h,lower=-(.43+.03*j)*h;
+  const tilt=.018*(a-2);
+  const shape=(t,u)=>{const a0=(t-.5)*2,rr=Math.abs(a0),sn=Math.sin(u*Math.PI),upper=width*(.82+.18*sn+.075*u);
+   return [a0*upper+(1-u)*tilt,lower+(top-lower)*u+.073*Math.sin(t*Math.PI)*u-.125*(1-rr)*u**6-.05*Math.cos(a0*Math.PI)*((1-u)**4),
+    .094+.149*Math.pow(Math.max(0,1-rr*rr),.72)+.077*sn*Math.pow(Math.max(0,1-rr),.64)+.018*u];};
+  // Pressed chest dome with a low neckline at centre and closed side returns.
+  shell(g,13,6,shape,j<2?0:1,.027);
+  shell(g,10,5,(x,y)=>{const [u,v,z]=shape(x,y);return [u*.98,v-.011,-z*.77];},0,.022);
+  for(const side of [-1,1]){
+   shell(g,5,3,(t,u)=>{
+    const p=shape(side>0?1:0,u);
+    const curve=Math.sin(t*Math.PI);return [p[0]+side*.039*curve,p[1]-.025,(1-2*t)*p[2]*.94];
+   },j<2?3:0,.023);
+   // Rounded, asymmetrically hinged shoulder cups; each lame opens toward
+   // the arm in crescent shapes rather than repeating a straight horizontal rib.
+   const tall=side===((a+j)%2?-1:1)?1:.78,origin=side*(width+.03);
+   for(let k=0;k<Math.min(1+j,3);k++){
+    const rr=(.243+.026*pa)*tall*(1-.11*k),hh=(.135+.026*pa)*tall;
+    const pauldron=(t,u)=>{
+     const ang=(t-.5)*2.45,lip=Math.sin(u*Math.PI*.5),tip=Math.cos(ang);
+     return [origin+side*(.016+rr*lip*tip+k*.016),top-.095+hh*Math.cos(u*1.66)*tip-k*.056-.035*Math.abs(Math.sin(ang)),.028+rr*.93*Math.sin(ang)*lip];
+    };
+    shell(g,7,3,pauldron,k===0&&j>0?1:0,.019);
+    if(k===0||j>=3)edge(g,Array.from({length:7},(_,i)=>{const p=pauldron(i/6,1);p[2]+=.009;return p;}),.009,k===0&&j>=2?2:1);
    }
-   for(let k=0;k<j;k++)pin(g,s*(w*.64-k*.04),top-.185-k*.055,.26,.016+k*.002,j>=3?2:1);
+   for(let k=0;k<Math.min(2+j,4);k++){const p=shape(.5+side*(.31-.037*k),.61-.064*k);pin(g,p[0],p[1],p[2]+.019,.012+k*.002,j>=3?2:1);}
   }
-  if(a===0||a===3){
-   for(let k=0;k<2+j;k++){
-    const y=top-.20-k*.083;
-    edge(g,[[-w*.77,y,.255],[-w*.24,y-.04,.278],[0,y-.073,.28],[w*.25,y-.041,.276],[w*.77,y,.255]],.020,1);
-   }
-  } else if(a===1||a===4){
-   for(const s of [-1,1])edge(g,[[s*.11,top-.12,.252],[s*w*.42,.037,.28],[s*.07,lower+.10,.258]],.029,2);
-   loop(g,0,.016,.273,.14+j*.012,.024,1,1,.78);
-  }else{
-   for(const s of [-1,1])plate(g,[[s*.035,top-.126],[s*w*.74,top-.221],[s*w*.48,lower+.079],[s*.08,lower-.025]],.038,1,.28);
-   loop(g,0,-.053,.322,.114+j*.013,.022,2,.7,1.2);
+  // Overlapping descending fauld: tapered, oblique lames only at waist.
+  for(let k=0;k<2+Math.min(1,j);k++){
+   const lame=(x,y)=>{
+    const t=.12+x*.76,rr=Math.abs(2*x-1),p=shape(t,.29-.076*k-y*.097);
+    return [p[0]*(1+.032*k),p[1]-.035*Math.sin(x*Math.PI)-.015*Math.cos(x*Math.PI)*tilt*30,p[2]+.013+k*.009+.025*Math.sin(y*Math.PI*.8)*(1-rr*.55)];
+   };
+   shell(g,10,2,lame,k%2?0:1,.016);
+   if(k===0||j>=3)edge(g,Array.from({length:7},(_,i)=>{const p=lame(i/6,1);p[2]+=.006;return p;}),.008,j>=3?2:1);
   }
-  if(j>=3){pin(g,0,.045,.36,.052+j*.008,4);if(j>=4)for(const s of [-1,1])pin(g,s*.104,-.020,.313,.028,4);}
+  // Engraving follows dome; no detached piping. Tier I is deliberately plain.
+  if(j>=1)for(const side of [-1,1]){
+   const inlay=Array.from({length:8},(_,i)=>{const t=i/7,p=shape(.5+side*(.08+.23*t),.81-.29*t+.025*Math.sin(t*Math.PI));p[2]+=.007;return p;});
+   edge(g,inlay,.008+(j>=3?.004:0),j>=3?2:0);
+  }
+  if(j>=3){
+   const p=shape(.5,.67);loop(g,p[0],p[1],p[2]+.012,.074+j*.006,.011,2,.79,1.17);
+   pin(g,p[0],p[1],p[2]+.031,.039+j*.004,4);
+   if(j>=4)for(const side of [-1,1]){const u=shape(.5+side*.167,.68);pin(g,u[0],u[1],u[2]+.021,.022,4);}
+  }
   return g;
  }
  const helm=[
@@ -140,25 +180,56 @@ function knightSet(T){
  ['Nöbet Tokası',1.08,.98],['Kuyu Tacı',1.12,1.03],['Çan Maskesi',.98,1.15]
  ];
  function makeHelm(a,j){
-  const g=new T.Group(),[_,fw,fh]=helm[a],x=(.34+j*.014)*fw,y=(.31+j*.027)*fh,z=.295+j*.014;
-  const skull=add(g,new T.SphereGeometry(1,12,8,0,2*Math.PI,0,2.05),0,0,.015,-.039);skull.scale.set(x,y,z);
-  for(const side of [-1,1]){
-   const base=a%3===0?[[side*.025,.058],[side*x*.9,.067],[side*x*.96,-.065],[side*x*.66,-.26],[side*.043,-.165]]:
-    a%3===1?[[side*.025,.061],[side*x*.96,.101],[side*x*.96,-.013],[side*x*.75,-.22],[side*.071,-.224]]:
-    [[side*.025,.072],[side*x*.93,.08],[side*x*.84,-.069],[side*x*.97,-.22],[side*.10,-.185]];
-   plate(g,base,.083,a%2===0?1:0,z*.72);
-   edge(g,[[side*.03,.128,z*.9],[side*x*.49,.15,z*.85],[side*x*.89,.132,z*.65]],.024+j*.004,2);
-   for(let i=0;i<j;i++)pin(g,side*(.09+.038*i),-.112+(.014*(i%2)),z*.936,.012+i*.002,j>=3?2:1);
-   if(a===4||a===2||j>=3){
-    const end=j%2===0?.27:.13;
-    edge(g,[[side*x*.75,.145,.064],[side*x*.96,y*.89,.031],[side*(x+.06+j*.015),y+end,-.029]],.038,1);
+  const g=new T.Group(),[_,fw,fh]=helm[a],rx=(.34+j*.012)*fw,ry=(.315+j*.017)*fh,rz=.291+j*.012;
+  // Kettle brim, sallet, barbute, nasal helm, bascinet and armet families.
+  const cut=[1.62,1.95,1.79,1.64,1.88,1.96][a],tail=[.015,.12,.062,.028,.085,.052][a];
+  const bell=(t,u)=>{
+   const ang=2*Math.PI*t,front=Math.cos(ang),side=Math.sin(ang);
+   const phi=.04+(cut+(front<0?tail:-tail)*Math.abs(front))*u;
+   const scale=Math.pow(Math.sin(phi),.90),point=a===4?.065:a===2?.040:.015;
+   return [rx*side*scale*(.97+.035*Math.sin(Math.PI*u)),.046+ry*Math.cos(phi)+point*(1-u)**2,
+    rz*front*scale*(front<0?1+tail*u:.94)-.044];
+  };
+  shell(g,18,8,bell,j<2?0:1,.022);
+  const topRim=(t,u)=>{
+   const d=bell(t,1),ang=t*Math.PI*2,front=Math.cos(ang),wide=a===0?.132:a===1?.056:a===3?.090:.041;
+   const base=wide*(.81+.19*Math.abs(front))*(.79+.10*j);
+   return [d[0]+Math.sin(ang)*base*u,d[1]-u*(a===0?.047:.027)+Math.sin(ang*2)*.012*u,d[2]+front*base*u];
+  };
+  shell(g,18,2,topRim,j>=3?2:1,.019);
+  // Face opens in distinct ways: cheek guards don't read as robot mouth grille.
+  if(a!==0||j>=2){
+   for(const side of [-1,1]){
+    const cheek=(t,u)=>{
+     const ang=side*(.27+(1-t)*1.26),lift=(a===1?.15:a===2?.21:a===4?.175:.13)*(1+.055*j);
+     const pinch=1-u*(a===2?.045:.18),xx=side*.024*(1-u);
+     return [Math.sin(ang)*rx*pinch+xx,.084-u*lift-(a===2?.060:.017)*t+Math.sin(t*Math.PI)*.022,
+      Math.cos(ang)*rz*(1-.09*u)-.025+.014*Math.sin(Math.PI*u)];
+    };
+    shell(g,8,4,cheek,j<2?0:1,.022);
+    if(j>=1)edge(g,Array.from({length:8},(_,i)=>{const p=cheek(i/7,.12);p[2]+=.012;return p;}),.009,j>=3?2:1);
    }
   }
-  if(a===3||a===5)loop(g,0,-.07,z*.97,.095+j*.01,.026,2,1.46,.59);
-  else plate(g,[[-.058,.115],[.058,.115],[.051,-.17],[0,-.229],[-.043,-.163]],.071,1,z*.87);
-  if(j%2===0)plate(g,[[-.042,y*.7],[0,y+.052+j*.016],[.043,y*.7]],.217,j<2?1:2,-.059);
-  else edge(g,[[0,y-.049,z*.78],[0,y+.063,.112],[0,y+.036,-z*.63]],.041,2);
-  if(j>=3){pin(g,0,.135,z*1.08,.035+j*.004,4);if(j===4)for(const s of [-1,1])pin(g,s*.126,.165,z*.94,.020,4);}
+  if(a===3||a===4){
+   const nasal=(t,u)=>[(t-.5)*(.078+.013*j)*(1-u*.63),.136-u*.189,rz-.008+.036*Math.sin(u*Math.PI*.7)];
+   shell(g,4,4,nasal,1,.018);
+  }
+  if(a===1||a===5){
+   const visor=(t,u)=>{const ang=(t-.5)*1.60;return [Math.sin(ang)*rx*.99,.046-u*.137+.025*Math.sin(Math.PI*t),rz*Math.cos(ang)+.042*Math.sin(Math.PI*u)-.004];};
+   shell(g,12,4,visor,j<2?0:1,.019);
+   if(j>=2)for(const s of [-1,1])pin(g,s*rx*.69,.015,rz*.76,.021,2);
+  }
+  // Broad low embossed crest on a dome, not antenna spikes.
+  if(j>=2){
+   const band=Array.from({length:11},(_,i)=>{const u=.88-i*.074,q=bell(i<5?0:.5,Math.abs(u-.48)*1.70);q[1]+=.009;return q;});
+   // Split front/back at apex, avoiding a straight unsupported bar.
+   edge(g,band.slice(0,5),.016,j>=3?2:1);edge(g,band.slice(6),.016,j>=3?2:1);
+  }
+  if(j>=3){
+   const jewel=bell(0,.72);jewel[2]+=.018;
+   pin(g,jewel[0],jewel[1],jewel[2],.033+j*.004,4);
+   if(j===4)for(const side of [-1,1]){const q=bell(side*.11,.80);pin(g,q[0],q[1],q[2]+.018,.020,4);}
+  }
   return g;
  }
  const result=[];

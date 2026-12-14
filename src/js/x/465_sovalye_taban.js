@@ -20,11 +20,11 @@ const TABAN465=(()=>{
   }
   return {u:neutral(l.u,l.l),l:neutral(l.l,l.f),f:rest(l.f)};
  }
- function brace(m,p,key,t,w){
+ function brace(m,p,key,t,w,returning){
   if(!(w>.001)||!m.axes[0]||!m.axes[1])return;
   const light=key===3,reverse=light&&p.combo===1,face=light?p.rig.yaw.rotation.y:m.face;
   const sn=Math.sin(face),cs=Math.cos(face);
-  const width=key===2?.31:light?.265:.285;
+  const width=key===2?.31:light?.265-.065*returning:.285;
   const step=light?pulse(t,.03,.18,.23,.40):0,heel=light?pulse(t,.06,.27,.31,.56):0;
   const advance=light?clamp((p.x-m.x)*sn+(p.z-m.z)*cs,0,.90):0;
   for(let i=0;i<2;i++){
@@ -32,8 +32,9 @@ const TABAN465=(()=>{
    H.setFromMatrixPosition(l.u.matrixWorld);J.setFromMatrixPosition(l.l.matrixWorld);F.setFromMatrixPosition(l.f.matrixWorld);
    const A=H.distanceTo(J),B=J.distanceTo(F),scale=A/l.l.position.length();
    if(!(A>.2&&A<1&&B>.2&&B<1&&scale>.2))continue;
-   const span=front?.235+.095*step:-.172-Math.min(.16,advance*.45)*heel-
+   const stepZ=front?.235+.095*step:-.172-Math.min(.16,advance*.45)*heel-
     (light&&p.combo===0?.163:0)*ease180((t-.76)/.212);
+   const span=stepZ+((i?.205:-.41)-stepZ)*returning;
    const lift=(front?.078*step:.045*heel)+(light?Math.max(0,p.rig.root.position.y):0);
    const height=m.soles[i].fl.length()*scale+.023+lift;
    goal.set(p.x+cs*width*side+sn*span,height,p.z-sn*width*side+cs*span);
@@ -111,11 +112,17 @@ const TABAN465=(()=>{
   // beraber taşı. Serbest hareket, kesinti ve havadaki Hamle kuralı değişmez.
   // Ağır çıkışın son açısı 467'ye devredilir. İkinci ve üçüncü Yarma
   // kendi 405/396 kapanışlarını korur; ilk Yarma dar bir garda döner.
-  const light=key===3,exit=light?(p.combo===0?.67:0):.52;
+  const light=key===3,lastCast=light&&currentCast271;
+  // Boşa çıkan ikinci ve üçüncü Yarma'da 405/396 kapanışı çalışmaz.
+  // Yalnız aynı hareketin ıskasında ayaklar garda çapraz dönmesin.
+  const empty=lastCast&&lastCast.z===Z&&lastCast.r===r&&lastCast.stamp===p.actStamp&&
+   lastCast.cast?.sk===sk&&!lastCast.confirmed&&p.actContactStamp07===p.actStamp&&p.actT>p.actContact07;
+  const returning=empty&&p.combo>0?ease180((t-.73)/.24):0;
+  const exit=light?(p.combo===0?.67:empty?.80:0):.52;
   const weight=landing?0:ease180((t-.012)/(light?.133:.098))*(1-(1-exit)*ease180((t-.76)/.212))*
    (light?1-ease180((Math.abs(angDiff(p.face,m.face))-.57)/.5):drift*turn)*
    (1-ease180(((p.moving||0)-.18)/1.25));
-  if(!(w>.008)){brace(m,p,key,t,weight);return;}
+  if(!(w>.008)){brace(m,p,key,t,weight,returning);return;}
   // Wide, staggered stance. The lighter Yarma only reconnects its rear foot on recovery.
   const sn=Math.sin(m.face),cs=Math.cos(m.face),ground=.025;
   const width=key===2?.32:key===3?.21:.27;
@@ -154,7 +161,7 @@ const TABAN465=(()=>{
    b.setFromMatrixScale(K.s.parent.matrixWorld);a.x/=Math.max(.01,b.x);a.y/=Math.max(.01,b.y);a.z/=Math.max(.01,b.z);
    K.s.position.add(a);K.s.updateWorldMatrix(false,true);
   }
-  m.active=true;m.w=w;brace(m,p,key,t,weight);
+  m.active=true;m.w=w;brace(m,p,key,t,weight,returning);
  }
  return {draw};
 })();

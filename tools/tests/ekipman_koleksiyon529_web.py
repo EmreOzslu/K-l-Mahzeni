@@ -22,12 +22,19 @@ with sync_playwright() as w,w.chromium.launch(**opt) as b:
     const n=KMEQUIP200.list(cls);
     const l=(cls==='sovalye'?OCAK451.designs:CADI452.registry).map(q=>KMEQUIP200.get('old-'+cls+'-'+q.slot+'-'+(q.level||q.il)+'-'+q.f));
     if(n.length!==130||l.length!==150||!l.every(Boolean))throw Error(cls);
-    let tris=0;for(const e of [...n,...l]){
+    let tris=0;const maps=new Set();for(const e of [...n,...l]){
      if(ids.has(e.id))throw Error(e.id);ids.add(e.id);const g=e.make();const b=new T.Box3().setFromObject(g);
      if(b.isEmpty()||!Number.isFinite(b.min.x+b.min.y+b.min.z+b.max.x+b.max.y+b.max.z))throw Error(e.id);
-     g.traverse(m=>{if(m.isMesh){const a=m.geometry.attributes.position;if(!a.array.every(Number.isFinite))throw Error(e.id);tris+=(m.geometry.index?.count||a.count)/3;m.geometry.dispose();}});
+     g.traverse(m=>{if(m.isMesh){const a=m.geometry.attributes.position;if(!a.array.every(Number.isFinite))throw Error(e.id);tris+=(m.geometry.index?.count||a.count)/3;
+      if(m.material?.map?.image&&!maps.has(m.material.map)){const tex=m.material.map;maps.add(tex);
+       const im=tex.image.getContext('2d').getImageData(0,0,64,64).data;
+       let min=255,max=0;for(let i=0;i<im.length;i+=4){if(im[i+3]!==255)throw Error('empty texture '+tex.name);min=Math.min(min,im[i]);max=Math.max(max,im[i]);}
+       if(min<60||max-min<8)throw Error('non-varied texture '+tex.name+':'+min+'/'+max);
+      }
+      if(!e.legacy&&e.tier<=2&&m.material?.emissiveIntensity>0)throw Error('low-tier glow '+e.id);
+      m.geometry.dispose();}});
     }
-    counts[cls]=[n.length,l.length,tris];
+    counts[cls]=[n.length,l.length,tris,maps.size];if(maps.size<5)throw Error('missing material textures');
    }
    const host=document.createElement('div');document.body.appendChild(host);
    const before=renderer.getRenderTarget(),v=renderer.getViewport(new T.Vector4()).toArray().join(','),c=renderer.getScissorTest(),result=[];

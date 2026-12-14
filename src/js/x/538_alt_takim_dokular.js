@@ -1,28 +1,47 @@
 /* 538 · Anatomical full-set silhouettes and original reusable procedural surfaces. */
 const KMART538=(()=>{
  const textures=new Map();
- const colors={iron:[105,110,112],brass:[140,122,92],cloth:[119,114,124],leather:[114,97,89],glass:[145,150,151]};
+ const pal={iron:[180,185,187],brass:[197,184,156],cloth:[192,187,189],leather:[187,175,165],glass:[230,233,232]};
  function source(cls,kind,style){
   const key=cls+':'+kind+':'+style;if(textures.has(key))return textures.get(key);
   if(typeof document==='undefined')return null;
-  const size=64,a=document.createElement('canvas'),b=document.createElement('canvas');a.width=a.height=b.width=b.height=size;
-  const ac=a.getContext('2d'),bc=b.getContext('2d'),ad=ac.createImageData(size,size),bd=bc.createImageData(size,size);
-  const color=colors[kind],clamp=v=>Math.min(255,Math.max(0,v));let seed=548273+kind.length*112+(cls==='cadi'?983:0);
-  const noise=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)-.5;
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-   const i=4*(x+y*size),r=noise(),grain=kind==='cloth'?Math.sin(x*1.65)*Math.cos(y*1.77)*.13:
-    kind==='leather'?Math.sin(x*1.29+y*.35)*Math.sin(y*.62-x*.19)*.15:
-    kind==='glass'?Math.sin(x*.18+y*.36)*.07:Math.sin(x*.23+y*.031)*Math.sin(y*.89+x*.029)*.14;
-   const scratch=(kind==='iron'||kind==='brass')&&((x+Math.floor(y/13))%19===0)?(.20+.08*r):0;
-   const patina=(Math.sin(x*.146+y*.13)+Math.cos(y*.21-x*.14))*(kind==='glass'?.025:.069);
-   const light=.92+.55*grain+.45*patina+scratch*.32+r*(style?.065:.095);
-   for(let j=0;j<3;j++){ad.data[i+j]=clamp(color[j]*light+106);bd.data[i+j]=clamp(130+(grain+patina+scratch+r*.16)*230);}
-   ad.data[i+3]=bd.data[i+3]=255;
+  const size=64,a=document.createElement('canvas'),b=document.createElement('canvas'),c=document.createElement('canvas');
+  for(const x of [a,b,c])x.width=x.height=size;
+  const ac=a.getContext('2d'),bc=b.getContext('2d'),cc=c.getContext('2d'),ad=ac.createImageData(size,size),bd=bc.createImageData(size,size),cd=cc.createImageData(size,size);
+  const color=pal[kind],clamp=v=>Math.min(255,Math.max(0,v)),metal=kind==='iron'||kind==='brass';let seed=573581+kind.length*179+(cls==='cadi'?983:0);
+  const noise=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const grids=[4,8,16,32].map(n=>[n,Array.from({length:n*n},noise)]);
+  function field(k,x,y){
+   const [n,v]=grids[k];x=x*n/size;y=y*n/size;
+   const X=Math.floor(x),Y=Math.floor(y);let f=x-X,g=y-Y;f=f*f*(3-2*f);g=g*g*(3-2*g);
+   const p=(x,y)=>v[((y%n+n)%n)*n+(x%n+n)%n];
+   return ((p(X,Y)*(1-f)+p(X+1,Y)*f)*(1-g)+(p(X,Y+1)*(1-f)+p(X+1,Y+1)*f)*g)-.5;
   }
-  ac.putImageData(ad,0,0);bc.putImageData(bd,0,0);
-  const albedo=new THREE.CanvasTexture(a),bump=new THREE.CanvasTexture(b);albedo.encoding=THREE.sRGBEncoding;
-  for(const t of [albedo,bump]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=2;t.name=key;}
-  const v={albedo,bump};textures.set(key,v);return v;
+  const marks=Array.from({length:metal?16:0},()=>[noise()*size,noise()*size,4+noise()*16,noise()*Math.PI,noise()]);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+   const spot=field(0,x,y)*.44+field(1,x,y)*.32+field(2,x,y)*.17+field(3,x,y)*.07,n=noise()-.5;
+   let etch=0;
+   for(const [xx,yy,len,angle,w] of marks){
+    const dx=(x-xx+96)%64-32,dy=(y-yy+96)%64-32,r=Math.cos(angle),s=Math.sin(angle);
+    const l=dx*r+dy*s,h=dx*s-dy*r;
+    if(Math.abs(l)<len*.5&&Math.abs(h)<.72&&Math.abs(h)>.19)etch+=w*(1-Math.abs(l)*2/len)*.35;
+   }
+   const hammer=metal?field(2,x,y)*.68+field(3,x,y)*.29:
+    kind==='cloth'?Math.sin(x*2.1+field(1,x,y)*1.6)*Math.cos(y*2.4)*.10:field(3,x,y)*.34;
+   const soot=Math.max(0,.18-spot)*.35,weather=spot*(style?.38:.54)+hammer*.22+n*.044;
+   const i=4*(x+y*size);
+   for(let j=0;j<3;j++){
+    const stain=metal&&j===0?soot*(kind==='brass'?29:17):0;
+    ad.data[i+j]=clamp(color[j]*(1+weather+etch)-soot*124+stain);
+    bd.data[i+j]=clamp(129+hammer*154+spot*50+etch*55+n*13);
+    cd.data[i+j]=clamp((kind==='glass'?169:229)+spot*56-etch*46);
+   }
+   ad.data[i+3]=bd.data[i+3]=cd.data[i+3]=255;
+  }
+  ac.putImageData(ad,0,0);bc.putImageData(bd,0,0);cc.putImageData(cd,0,0);
+  const albedo=new THREE.CanvasTexture(a),bump=new THREE.CanvasTexture(b),rough=new THREE.CanvasTexture(c);albedo.encoding=THREE.sRGBEncoding;
+  for(const t of [albedo,bump,rough]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=2;t.name=key;}
+  const v={albedo,bump,rough};textures.set(key,v);return v;
  }
  function type(m){
   const c=m.color||{r:0,g:0,b:0};
@@ -40,8 +59,8 @@ const KMART538=(()=>{
     geom.setAttribute('uv',new THREE.BufferAttribute(uv,2));}
    if(!replace.has(old)){
     const m=old.clone(),t=source(cls,tag,tier>=4?1:0);
-    if(t){m.map=t.albedo;if(tag!=='glass'){m.bumpMap=t.bump;m.bumpScale=tag==='cloth'?.003:.005;}}
-    if(tier<=2){m.roughness=Math.max(.7,m.roughness??.7);m.emissiveIntensity=0;}
+    if(t){m.map=t.albedo;if(tag!=='glass'){m.bumpMap=t.bump;m.roughnessMap=t.rough;m.bumpScale=tag==='cloth'?.0025:.0033;}}
+    if(tier<=2){m.roughness=Math.max(.82,m.roughness??.82);m.emissiveIntensity=0;}
     else if(tier===3){m.roughness=Math.max(.5,m.roughness??.5);m.emissiveIntensity*=.5;}
     else if(tag==='glass'){m.roughness=Math.max(.25,m.roughness??.25);m.emissiveIntensity=Math.min(.86,m.emissiveIntensity*1.20);}
     replace.set(old,m);
@@ -52,9 +71,9 @@ const KMART538=(()=>{
  }
  function lower(cls,kind,f,j){
   const T=THREE, g=new T.Group(),witch=cls==='cadi',tier=j+1;
-  const steel=new T.MeshStandardMaterial({color:witch?0x566070:0x45494d,metalness:.67,roughness:.56});
+  const steel=new T.MeshStandardMaterial({color:witch?0x52606a:0x3a4145,metalness:.67,roughness:.56});
   const lining=new T.MeshStandardMaterial({color:witch?[0x252333,0x2c3436,0x3f2936][f]:[0x332929,0x313233,0x34413a][f],roughness:.91});
-  const edge=new T.MeshStandardMaterial({color:tier<3?0x615c58:witch?0x938c9e:0xa68a59,metalness:.62,roughness:.45});
+  const edge=new T.MeshStandardMaterial({color:tier<3?0x615c58:witch?0x827985:0x886d47,metalness:.62,roughness:.45});
   const sig=tier>=4?new T.MeshStandardMaterial({color:witch?0x74a5b6:0xb78a4b,emissive:witch?0x397a98:0x64431f,emissiveIntensity:tier===5?.63:.37,metalness:.42,roughness:.33}):null;
   const add=(geo,m,x=0,y=0,z=0)=>{const q=new T.Mesh(geo,m);q.position.set(x,y,z);g.add(q);return q;};
   const oval=(x,y,z,w,h,d,m)=>{const q=add(new T.SphereGeometry(1,12,8),m,x,y,z);q.scale.set(w,h,d);return q;};
@@ -81,7 +100,7 @@ const KMART538=(()=>{
      plate(x+sign*.048,y+.015,.053,.081+f*.026,h*.84,.021,edge).rotation.y=sign*.46;
     }
     oval(x,y-.28,.089,.086+f*.005,.100+j*.006,.047,steel);
-    for(let q=0;q<Math.min(j+1,4);q++)plate(x,y-.096-q*.068,.104,.123+f*.015,.065,.013,q%2?edge:steel);
+    for(let q=0;q<Math.min(1+(j>>1),3);q++){const k=plate(x+sign*.012*q,y-.102-q*.092,.104,.134+f*.010,.092,.015,q===0?edge:steel);k.rotation.z=sign*(.047+q*.035);}
     if(sig)oval(x+sign*.032,y-.189,.133,tier===5?.020:.013,.030,.014,sig);
    }else{
     const y=witch?.21:.275;
@@ -90,7 +109,7 @@ const KMART538=(()=>{
     oval(x,.256,.008,.082+f*.009,.209,.094,lining);
     plate(x,y,.069,.137+f*.023,.30+f*.026,.027,steel);
     plate(x,y+.08,.084,.153,.031,.016,edge);
-    for(let q=0;q<Math.min(1+j,4);q++)plate(x,.126+q*.051,.098,.127,.036,.015,q%2?edge:steel);
+    for(let q=0;q<Math.min(1+(j>>1),3);q++){const k=plate(x+sign*.008*q,.141+q*.069,.098,.136,.072,.016,q===0?steel:edge);k.rotation.z=sign*(q*.075);}
     if(sig)oval(x+sign*.021,.33,.12,.015,.025,.011,sig);
    }
   }

@@ -59175,11 +59175,11 @@ const TABAN465=(()=>{
   }
   return {u:neutral(l.u,l.l),l:neutral(l.l,l.f),f:rest(l.f)};
  }
- function brace(m,p,key,t,w){
+ function brace(m,p,key,t,w,returning){
   if(!(w>.001)||!m.axes[0]||!m.axes[1])return;
   const light=key===3,reverse=light&&p.combo===1,face=light?p.rig.yaw.rotation.y:m.face;
   const sn=Math.sin(face),cs=Math.cos(face);
-  const width=key===2?.31:light?.265:.285;
+  const width=key===2?.31:light?.265-.065*returning:.285;
   const step=light?pulse(t,.03,.18,.23,.40):0,heel=light?pulse(t,.06,.27,.31,.56):0;
   const advance=light?clamp((p.x-m.x)*sn+(p.z-m.z)*cs,0,.90):0;
   for(let i=0;i<2;i++){
@@ -59187,8 +59187,9 @@ const TABAN465=(()=>{
    H.setFromMatrixPosition(l.u.matrixWorld);J.setFromMatrixPosition(l.l.matrixWorld);F.setFromMatrixPosition(l.f.matrixWorld);
    const A=H.distanceTo(J),B=J.distanceTo(F),scale=A/l.l.position.length();
    if(!(A>.2&&A<1&&B>.2&&B<1&&scale>.2))continue;
-   const span=front?.235+.095*step:-.172-Math.min(.16,advance*.45)*heel-
+   const stepZ=front?.235+.095*step:-.172-Math.min(.16,advance*.45)*heel-
     (light&&p.combo===0?.163:0)*ease180((t-.76)/.212);
+   const span=stepZ+((i?.205:-.41)-stepZ)*returning;
    const lift=(front?.078*step:.045*heel)+(light?Math.max(0,p.rig.root.position.y):0);
    const height=m.soles[i].fl.length()*scale+.023+lift;
    goal.set(p.x+cs*width*side+sn*span,height,p.z-sn*width*side+cs*span);
@@ -59266,11 +59267,17 @@ const TABAN465=(()=>{
   // beraber taşı. Serbest hareket, kesinti ve havadaki Hamle kuralı değişmez.
   // Ağır çıkışın son açısı 467'ye devredilir. İkinci ve üçüncü Yarma
   // kendi 405/396 kapanışlarını korur; ilk Yarma dar bir garda döner.
-  const light=key===3,exit=light?(p.combo===0?.67:0):.52;
+  const light=key===3,lastCast=light&&currentCast271;
+  // Boşa çıkan ikinci ve üçüncü Yarma'da 405/396 kapanışı çalışmaz.
+  // Yalnız aynı hareketin ıskasında ayaklar garda çapraz dönmesin.
+  const empty=lastCast&&lastCast.z===Z&&lastCast.r===r&&lastCast.stamp===p.actStamp&&
+   lastCast.cast?.sk===sk&&!lastCast.confirmed&&p.actContactStamp07===p.actStamp&&p.actT>p.actContact07;
+  const returning=empty&&p.combo>0?ease180((t-.73)/.24):0;
+  const exit=light?(p.combo===0?.67:empty?.80:0):.52;
   const weight=landing?0:ease180((t-.012)/(light?.133:.098))*(1-(1-exit)*ease180((t-.76)/.212))*
    (light?1-ease180((Math.abs(angDiff(p.face,m.face))-.57)/.5):drift*turn)*
    (1-ease180(((p.moving||0)-.18)/1.25));
-  if(!(w>.008)){brace(m,p,key,t,weight);return;}
+  if(!(w>.008)){brace(m,p,key,t,weight,returning);return;}
   // Wide, staggered stance. The lighter Yarma only reconnects its rear foot on recovery.
   const sn=Math.sin(m.face),cs=Math.cos(m.face),ground=.025;
   const width=key===2?.32:key===3?.21:.27;
@@ -59309,7 +59316,7 @@ const TABAN465=(()=>{
    b.setFromMatrixScale(K.s.parent.matrixWorld);a.x/=Math.max(.01,b.x);a.y/=Math.max(.01,b.y);a.z/=Math.max(.01,b.z);
    K.s.position.add(a);K.s.updateWorldMatrix(false,true);
   }
-  m.active=true;m.w=w;brace(m,p,key,t,weight);
+  m.active=true;m.w=w;brace(m,p,key,t,weight,returning);
  }
  return {draw};
 })();
@@ -62412,35 +62419,75 @@ function knightSet(T){
  ['Köprü Bekçisi',1.07,1.05,.78],['Taş Koro',.90,1.08,1.14],['Ocak Yargıcı',1.18,1.14,1.24]
  ];
  const grades=['Talas','Korin','Velder','Harn','Eidral'];
+ // Curved pressed shell patches, with an inner return at the exposed edges.
+ function shell(g,n,h,point,m,wall=.026){
+  const p=[],uv=[],id=[],stride=n+1,count=stride*(h+1);
+  for(let layer=0;layer<2;layer++)for(let y=0;y<=h;y++)for(let x=0;x<=n;x++){
+   const q=point(x/n,y/h);p.push(q[0],q[1],q[2]-(layer?(q[2]<0?-wall:wall):0));uv.push(x/n,y/h);
+  }
+  const quad=(a,b,c,d)=>id.push(a,b,c,a,c,d);
+  for(let y=0;y<h;y++)for(let x=0;x<n;x++){
+   const a=y*stride+x,b=a+1,c=b+stride,d=a+stride;
+   quad(a,b,c,d);quad(count+d,count+c,count+b,count+a);
+  }
+  for(let y=0;y<=h;y++)for(let x=0;x<=n;x++){
+   const a=y*stride+x;
+   if(x<n&&(y===0||y===h))quad(a,a+count,a+count+1,a+1);
+   if(y<h&&(x===0||x===n))quad(a,a+stride,a+stride+count,a+count);
+  }
+  const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3)).setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  geo.setIndex(id);geo.computeVertexNormals();
+  const mesh=add(g,geo,m);
+  if(mesh.material.side!==T.DoubleSide){mesh.material=mesh.material.clone();mesh.material.side=T.DoubleSide;}
+  return mesh;
+ }
  function makeArmor(a,j){
-  const g=new T.Group(),[_,sw,h,pa]=armor[a],w=(.49+.025*j)*sw,top=.41*h,lower=-(.38+.035*j)*h,half=(.38+.015*j)*pa;
-  const p=[[-.20,top],[-w,top-.115],[-w*.90,-.08],[-w*.77,lower],[-.13,lower-.04],[.14,lower-.04],[w*.77,lower],[w*.90,-.08],[w,top-.115],[.20,top],[.135,top-.13],[-.133,top-.13]];
-  const back=p.map(([x,y])=>[x*.98,y]);
-  // Separate front and back shells; bridges close the side silhouette.
-  plate(g,p,.125,0,.18);plate(g,back,.105,0,-.14);
-  for(const s of [-1,1]){
-   const m=plate(g,[[s*w*.82,-.29*h],[s*w*.95,-.19*h],[s*w*.88,.05*h],[s*w*.74,.125*h],[s*w*.66,-.20*h]],.25,0,0);
-   const sh=new T.Group();sh.position.set(s*(w+.021),top-.133,.076);sh.rotation.z=-s*.21;g.add(sh);
-   const q=a%3===0?[[-half*.22,.03],[-half*.07,.15],[half*.48,.24],[half*.69,.11],[half*.59,-.14],[.01,-.12]]:a%3===1?[[-.085,.015],[-.045,.133],[half*.25,.19],[half*.61,.11],[half*.83,-.035],[half*.51,-.151]]:[[-.10,.02],[-.03,.15],[half*.24,.23],[half*.65,.22],[half*.64,-.03],[half*.5,-.16]];
-   for(let k=0;k<Math.min(1+j,4);k++){
-    const shrink=1-k*.14;
-    plate(sh,q.map(([x,y])=>[s*x*shrink,y-k*.049]),.14-k*.018,k===0?1:0,-k*.014);
+  const g=new T.Group(),[_,sw,h,pa]=armor[a],width=(.478+.020*j)*sw,top=.43*h,lower=-(.43+.03*j)*h;
+  const tilt=.018*(a-2);
+  const shape=(t,u)=>{const a0=(t-.5)*2,rr=Math.abs(a0),sn=Math.sin(u*Math.PI),upper=width*(.82+.18*sn+.075*u);
+   return [a0*upper+(1-u)*tilt,lower+(top-lower)*u+.073*Math.sin(t*Math.PI)*u-.125*(1-rr)*u**6-.05*Math.cos(a0*Math.PI)*((1-u)**4),
+    .094+.149*Math.pow(Math.max(0,1-rr*rr),.72)+.077*sn*Math.pow(Math.max(0,1-rr),.64)+.018*u];};
+  // Pressed chest dome with a low neckline at centre and closed side returns.
+  shell(g,13,6,shape,j<2?0:1,.027);
+  shell(g,10,5,(x,y)=>{const [u,v,z]=shape(x,y);return [u*.98,v-.011,-z*.77];},0,.022);
+  for(const side of [-1,1]){
+   shell(g,5,3,(t,u)=>{
+    const p=shape(side>0?1:0,u);
+    const curve=Math.sin(t*Math.PI);return [p[0]+side*.039*curve,p[1]-.025,(1-2*t)*p[2]*.94];
+   },j<2?3:0,.023);
+   // Rounded, asymmetrically hinged shoulder cups; each lame opens toward
+   // the arm in crescent shapes rather than repeating a straight horizontal rib.
+   const tall=side===((a+j)%2?-1:1)?1:.78,origin=side*(width+.03);
+   for(let k=0;k<Math.min(1+j,3);k++){
+    const rr=(.243+.026*pa)*tall*(1-.11*k),hh=(.135+.026*pa)*tall;
+    const pauldron=(t,u)=>{
+     const ang=(t-.5)*2.45,lip=Math.sin(u*Math.PI*.5),tip=Math.cos(ang);
+     return [origin+side*(.016+rr*lip*tip+k*.016),top-.095+hh*Math.cos(u*1.66)*tip-k*.056-.035*Math.abs(Math.sin(ang)),.028+rr*.93*Math.sin(ang)*lip];
+    };
+    shell(g,7,3,pauldron,k===0&&j>0?1:0,.019);
+    if(k===0||j>=3)edge(g,Array.from({length:7},(_,i)=>{const p=pauldron(i/6,1);p[2]+=.009;return p;}),.009,k===0&&j>=2?2:1);
    }
-   for(let k=0;k<j;k++)pin(g,s*(w*.64-k*.04),top-.185-k*.055,.26,.016+k*.002,j>=3?2:1);
+   for(let k=0;k<Math.min(2+j,4);k++){const p=shape(.5+side*(.31-.037*k),.61-.064*k);pin(g,p[0],p[1],p[2]+.019,.012+k*.002,j>=3?2:1);}
   }
-  if(a===0||a===3){
-   for(let k=0;k<2+j;k++){
-    const y=top-.20-k*.083;
-    edge(g,[[-w*.77,y,.255],[-w*.24,y-.04,.278],[0,y-.073,.28],[w*.25,y-.041,.276],[w*.77,y,.255]],.020,1);
-   }
-  } else if(a===1||a===4){
-   for(const s of [-1,1])edge(g,[[s*.11,top-.12,.252],[s*w*.42,.037,.28],[s*.07,lower+.10,.258]],.029,2);
-   loop(g,0,.016,.273,.14+j*.012,.024,1,1,.78);
-  }else{
-   for(const s of [-1,1])plate(g,[[s*.035,top-.126],[s*w*.74,top-.221],[s*w*.48,lower+.079],[s*.08,lower-.025]],.038,1,.28);
-   loop(g,0,-.053,.322,.114+j*.013,.022,2,.7,1.2);
+  // Overlapping descending fauld: tapered, oblique lames only at waist.
+  for(let k=0;k<2+Math.min(1,j);k++){
+   const lame=(x,y)=>{
+    const t=.12+x*.76,rr=Math.abs(2*x-1),p=shape(t,.29-.076*k-y*.097);
+    return [p[0]*(1+.032*k),p[1]-.035*Math.sin(x*Math.PI)-.015*Math.cos(x*Math.PI)*tilt*30,p[2]+.013+k*.009+.025*Math.sin(y*Math.PI*.8)*(1-rr*.55)];
+   };
+   shell(g,10,2,lame,k%2?0:1,.016);
+   if(k===0||j>=3)edge(g,Array.from({length:7},(_,i)=>{const p=lame(i/6,1);p[2]+=.006;return p;}),.008,j>=3?2:1);
   }
-  if(j>=3){pin(g,0,.045,.36,.052+j*.008,4);if(j>=4)for(const s of [-1,1])pin(g,s*.104,-.020,.313,.028,4);}
+  // Engraving follows dome; no detached piping. Tier I is deliberately plain.
+  if(j>=1)for(const side of [-1,1]){
+   const inlay=Array.from({length:8},(_,i)=>{const t=i/7,p=shape(.5+side*(.08+.23*t),.81-.29*t+.025*Math.sin(t*Math.PI));p[2]+=.007;return p;});
+   edge(g,inlay,.008+(j>=3?.004:0),j>=3?2:0);
+  }
+  if(j>=3){
+   const p=shape(.5,.67);loop(g,p[0],p[1],p[2]+.012,.074+j*.006,.011,2,.79,1.17);
+   pin(g,p[0],p[1],p[2]+.031,.039+j*.004,4);
+   if(j>=4)for(const side of [-1,1]){const u=shape(.5+side*.167,.68);pin(g,u[0],u[1],u[2]+.021,.022,4);}
+  }
   return g;
  }
  const helm=[
@@ -62448,25 +62495,56 @@ function knightSet(T){
  ['Nöbet Tokası',1.08,.98],['Kuyu Tacı',1.12,1.03],['Çan Maskesi',.98,1.15]
  ];
  function makeHelm(a,j){
-  const g=new T.Group(),[_,fw,fh]=helm[a],x=(.34+j*.014)*fw,y=(.31+j*.027)*fh,z=.295+j*.014;
-  const skull=add(g,new T.SphereGeometry(1,12,8,0,2*Math.PI,0,2.05),0,0,.015,-.039);skull.scale.set(x,y,z);
-  for(const side of [-1,1]){
-   const base=a%3===0?[[side*.025,.058],[side*x*.9,.067],[side*x*.96,-.065],[side*x*.66,-.26],[side*.043,-.165]]:
-    a%3===1?[[side*.025,.061],[side*x*.96,.101],[side*x*.96,-.013],[side*x*.75,-.22],[side*.071,-.224]]:
-    [[side*.025,.072],[side*x*.93,.08],[side*x*.84,-.069],[side*x*.97,-.22],[side*.10,-.185]];
-   plate(g,base,.083,a%2===0?1:0,z*.72);
-   edge(g,[[side*.03,.128,z*.9],[side*x*.49,.15,z*.85],[side*x*.89,.132,z*.65]],.024+j*.004,2);
-   for(let i=0;i<j;i++)pin(g,side*(.09+.038*i),-.112+(.014*(i%2)),z*.936,.012+i*.002,j>=3?2:1);
-   if(a===4||a===2||j>=3){
-    const end=j%2===0?.27:.13;
-    edge(g,[[side*x*.75,.145,.064],[side*x*.96,y*.89,.031],[side*(x+.06+j*.015),y+end,-.029]],.038,1);
+  const g=new T.Group(),[_,fw,fh]=helm[a],rx=(.34+j*.012)*fw,ry=(.315+j*.017)*fh,rz=.291+j*.012;
+  // Kettle brim, sallet, barbute, nasal helm, bascinet and armet families.
+  const cut=[1.62,1.95,1.79,1.64,1.88,1.96][a],tail=[.015,.12,.062,.028,.085,.052][a];
+  const bell=(t,u)=>{
+   const ang=2*Math.PI*t,front=Math.cos(ang),side=Math.sin(ang);
+   const phi=.04+(cut+(front<0?tail:-tail)*Math.abs(front))*u;
+   const scale=Math.pow(Math.sin(phi),.90),point=a===4?.065:a===2?.040:.015;
+   return [rx*side*scale*(.97+.035*Math.sin(Math.PI*u)),.046+ry*Math.cos(phi)+point*(1-u)**2,
+    rz*front*scale*(front<0?1+tail*u:.94)-.044];
+  };
+  shell(g,18,8,bell,j<2?0:1,.022);
+  const topRim=(t,u)=>{
+   const d=bell(t,1),ang=t*Math.PI*2,front=Math.cos(ang),wide=a===0?.132:a===1?.056:a===3?.090:.041;
+   const base=wide*(.81+.19*Math.abs(front))*(.79+.10*j);
+   return [d[0]+Math.sin(ang)*base*u,d[1]-u*(a===0?.047:.027)+Math.sin(ang*2)*.012*u,d[2]+front*base*u];
+  };
+  shell(g,18,2,topRim,j>=3?2:1,.019);
+  // Face opens in distinct ways: cheek guards don't read as robot mouth grille.
+  if(a!==0||j>=2){
+   for(const side of [-1,1]){
+    const cheek=(t,u)=>{
+     const ang=side*(.27+(1-t)*1.26),lift=(a===1?.15:a===2?.21:a===4?.175:.13)*(1+.055*j);
+     const pinch=1-u*(a===2?.045:.18),xx=side*.024*(1-u);
+     return [Math.sin(ang)*rx*pinch+xx,.084-u*lift-(a===2?.060:.017)*t+Math.sin(t*Math.PI)*.022,
+      Math.cos(ang)*rz*(1-.09*u)-.025+.014*Math.sin(Math.PI*u)];
+    };
+    shell(g,8,4,cheek,j<2?0:1,.022);
+    if(j>=1)edge(g,Array.from({length:8},(_,i)=>{const p=cheek(i/7,.12);p[2]+=.012;return p;}),.009,j>=3?2:1);
    }
   }
-  if(a===3||a===5)loop(g,0,-.07,z*.97,.095+j*.01,.026,2,1.46,.59);
-  else plate(g,[[-.058,.115],[.058,.115],[.051,-.17],[0,-.229],[-.043,-.163]],.071,1,z*.87);
-  if(j%2===0)plate(g,[[-.042,y*.7],[0,y+.052+j*.016],[.043,y*.7]],.217,j<2?1:2,-.059);
-  else edge(g,[[0,y-.049,z*.78],[0,y+.063,.112],[0,y+.036,-z*.63]],.041,2);
-  if(j>=3){pin(g,0,.135,z*1.08,.035+j*.004,4);if(j===4)for(const s of [-1,1])pin(g,s*.126,.165,z*.94,.020,4);}
+  if(a===3||a===4){
+   const nasal=(t,u)=>[(t-.5)*(.078+.013*j)*(1-u*.63),.136-u*.189,rz-.008+.036*Math.sin(u*Math.PI*.7)];
+   shell(g,4,4,nasal,1,.018);
+  }
+  if(a===1||a===5){
+   const visor=(t,u)=>{const ang=(t-.5)*1.60;return [Math.sin(ang)*rx*.99,.046-u*.137+.025*Math.sin(Math.PI*t),rz*Math.cos(ang)+.042*Math.sin(Math.PI*u)-.004];};
+   shell(g,12,4,visor,j<2?0:1,.019);
+   if(j>=2)for(const s of [-1,1])pin(g,s*rx*.69,.015,rz*.76,.021,2);
+  }
+  // Broad low embossed crest on a dome, not antenna spikes.
+  if(j>=2){
+   const band=Array.from({length:11},(_,i)=>{const u=.88-i*.074,q=bell(i<5?0:.5,Math.abs(u-.48)*1.70);q[1]+=.009;return q;});
+   // Split front/back at apex, avoiding a straight unsupported bar.
+   edge(g,band.slice(0,5),.016,j>=3?2:1);edge(g,band.slice(6),.016,j>=3?2:1);
+  }
+  if(j>=3){
+   const jewel=bell(0,.72);jewel[2]+=.018;
+   pin(g,jewel[0],jewel[1],jewel[2],.033+j*.004,4);
+   if(j===4)for(const side of [-1,1]){const q=bell(side*.11,.80);pin(g,q[0],q[1],q[2]+.018,.020,4);}
+  }
   return g;
  }
  const result=[];
@@ -62958,28 +63036,47 @@ const KMLOOK531=(()=>{
 /* 538 · Anatomical full-set silhouettes and original reusable procedural surfaces. */
 const KMART538=(()=>{
  const textures=new Map();
- const colors={iron:[105,110,112],brass:[140,122,92],cloth:[119,114,124],leather:[114,97,89],glass:[145,150,151]};
+ const pal={iron:[180,185,187],brass:[197,184,156],cloth:[192,187,189],leather:[187,175,165],glass:[230,233,232]};
  function source(cls,kind,style){
   const key=cls+':'+kind+':'+style;if(textures.has(key))return textures.get(key);
   if(typeof document==='undefined')return null;
-  const size=64,a=document.createElement('canvas'),b=document.createElement('canvas');a.width=a.height=b.width=b.height=size;
-  const ac=a.getContext('2d'),bc=b.getContext('2d'),ad=ac.createImageData(size,size),bd=bc.createImageData(size,size);
-  const color=colors[kind],clamp=v=>Math.min(255,Math.max(0,v));let seed=548273+kind.length*112+(cls==='cadi'?983:0);
-  const noise=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)-.5;
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-   const i=4*(x+y*size),r=noise(),grain=kind==='cloth'?Math.sin(x*1.65)*Math.cos(y*1.77)*.13:
-    kind==='leather'?Math.sin(x*1.29+y*.35)*Math.sin(y*.62-x*.19)*.15:
-    kind==='glass'?Math.sin(x*.18+y*.36)*.07:Math.sin(x*.23+y*.031)*Math.sin(y*.89+x*.029)*.14;
-   const scratch=(kind==='iron'||kind==='brass')&&((x+Math.floor(y/13))%19===0)?(.20+.08*r):0;
-   const patina=(Math.sin(x*.146+y*.13)+Math.cos(y*.21-x*.14))*(kind==='glass'?.025:.069);
-   const light=.92+.55*grain+.45*patina+scratch*.32+r*(style?.065:.095);
-   for(let j=0;j<3;j++){ad.data[i+j]=clamp(color[j]*light+106);bd.data[i+j]=clamp(130+(grain+patina+scratch+r*.16)*230);}
-   ad.data[i+3]=bd.data[i+3]=255;
+  const size=64,a=document.createElement('canvas'),b=document.createElement('canvas'),c=document.createElement('canvas');
+  for(const x of [a,b,c])x.width=x.height=size;
+  const ac=a.getContext('2d'),bc=b.getContext('2d'),cc=c.getContext('2d'),ad=ac.createImageData(size,size),bd=bc.createImageData(size,size),cd=cc.createImageData(size,size);
+  const color=pal[kind],clamp=v=>Math.min(255,Math.max(0,v)),metal=kind==='iron'||kind==='brass';let seed=573581+kind.length*179+(cls==='cadi'?983:0);
+  const noise=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const grids=[4,8,16,32].map(n=>[n,Array.from({length:n*n},noise)]);
+  function field(k,x,y){
+   const [n,v]=grids[k];x=x*n/size;y=y*n/size;
+   const X=Math.floor(x),Y=Math.floor(y);let f=x-X,g=y-Y;f=f*f*(3-2*f);g=g*g*(3-2*g);
+   const p=(x,y)=>v[((y%n+n)%n)*n+(x%n+n)%n];
+   return ((p(X,Y)*(1-f)+p(X+1,Y)*f)*(1-g)+(p(X,Y+1)*(1-f)+p(X+1,Y+1)*f)*g)-.5;
   }
-  ac.putImageData(ad,0,0);bc.putImageData(bd,0,0);
-  const albedo=new THREE.CanvasTexture(a),bump=new THREE.CanvasTexture(b);albedo.encoding=THREE.sRGBEncoding;
-  for(const t of [albedo,bump]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=2;t.name=key;}
-  const v={albedo,bump};textures.set(key,v);return v;
+  const marks=Array.from({length:metal?16:0},()=>[noise()*size,noise()*size,4+noise()*16,noise()*Math.PI,noise()]);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+   const spot=field(0,x,y)*.44+field(1,x,y)*.32+field(2,x,y)*.17+field(3,x,y)*.07,n=noise()-.5;
+   let etch=0;
+   for(const [xx,yy,len,angle,w] of marks){
+    const dx=(x-xx+96)%64-32,dy=(y-yy+96)%64-32,r=Math.cos(angle),s=Math.sin(angle);
+    const l=dx*r+dy*s,h=dx*s-dy*r;
+    if(Math.abs(l)<len*.5&&Math.abs(h)<.72&&Math.abs(h)>.19)etch+=w*(1-Math.abs(l)*2/len)*.35;
+   }
+   const hammer=metal?field(2,x,y)*.68+field(3,x,y)*.29:
+    kind==='cloth'?Math.sin(x*2.1+field(1,x,y)*1.6)*Math.cos(y*2.4)*.10:field(3,x,y)*.34;
+   const soot=Math.max(0,.18-spot)*.35,weather=spot*(style?.38:.54)+hammer*.22+n*.044;
+   const i=4*(x+y*size);
+   for(let j=0;j<3;j++){
+    const stain=metal&&j===0?soot*(kind==='brass'?29:17):0;
+    ad.data[i+j]=clamp(color[j]*(1+weather+etch)-soot*124+stain);
+    bd.data[i+j]=clamp(129+hammer*154+spot*50+etch*55+n*13);
+    cd.data[i+j]=clamp((kind==='glass'?169:229)+spot*56-etch*46);
+   }
+   ad.data[i+3]=bd.data[i+3]=cd.data[i+3]=255;
+  }
+  ac.putImageData(ad,0,0);bc.putImageData(bd,0,0);cc.putImageData(cd,0,0);
+  const albedo=new THREE.CanvasTexture(a),bump=new THREE.CanvasTexture(b),rough=new THREE.CanvasTexture(c);albedo.encoding=THREE.sRGBEncoding;
+  for(const t of [albedo,bump,rough]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=2;t.name=key;}
+  const v={albedo,bump,rough};textures.set(key,v);return v;
  }
  function type(m){
   const c=m.color||{r:0,g:0,b:0};
@@ -62997,8 +63094,8 @@ const KMART538=(()=>{
     geom.setAttribute('uv',new THREE.BufferAttribute(uv,2));}
    if(!replace.has(old)){
     const m=old.clone(),t=source(cls,tag,tier>=4?1:0);
-    if(t){m.map=t.albedo;if(tag!=='glass'){m.bumpMap=t.bump;m.bumpScale=tag==='cloth'?.003:.005;}}
-    if(tier<=2){m.roughness=Math.max(.7,m.roughness??.7);m.emissiveIntensity=0;}
+    if(t){m.map=t.albedo;if(tag!=='glass'){m.bumpMap=t.bump;m.roughnessMap=t.rough;m.bumpScale=tag==='cloth'?.0025:.0033;}}
+    if(tier<=2){m.roughness=Math.max(.82,m.roughness??.82);m.emissiveIntensity=0;}
     else if(tier===3){m.roughness=Math.max(.5,m.roughness??.5);m.emissiveIntensity*=.5;}
     else if(tag==='glass'){m.roughness=Math.max(.25,m.roughness??.25);m.emissiveIntensity=Math.min(.86,m.emissiveIntensity*1.20);}
     replace.set(old,m);
@@ -63009,9 +63106,9 @@ const KMART538=(()=>{
  }
  function lower(cls,kind,f,j){
   const T=THREE, g=new T.Group(),witch=cls==='cadi',tier=j+1;
-  const steel=new T.MeshStandardMaterial({color:witch?0x566070:0x45494d,metalness:.67,roughness:.56});
+  const steel=new T.MeshStandardMaterial({color:witch?0x52606a:0x3a4145,metalness:.67,roughness:.56});
   const lining=new T.MeshStandardMaterial({color:witch?[0x252333,0x2c3436,0x3f2936][f]:[0x332929,0x313233,0x34413a][f],roughness:.91});
-  const edge=new T.MeshStandardMaterial({color:tier<3?0x615c58:witch?0x938c9e:0xa68a59,metalness:.62,roughness:.45});
+  const edge=new T.MeshStandardMaterial({color:tier<3?0x615c58:witch?0x827985:0x886d47,metalness:.62,roughness:.45});
   const sig=tier>=4?new T.MeshStandardMaterial({color:witch?0x74a5b6:0xb78a4b,emissive:witch?0x397a98:0x64431f,emissiveIntensity:tier===5?.63:.37,metalness:.42,roughness:.33}):null;
   const add=(geo,m,x=0,y=0,z=0)=>{const q=new T.Mesh(geo,m);q.position.set(x,y,z);g.add(q);return q;};
   const oval=(x,y,z,w,h,d,m)=>{const q=add(new T.SphereGeometry(1,12,8),m,x,y,z);q.scale.set(w,h,d);return q;};
@@ -63038,7 +63135,7 @@ const KMART538=(()=>{
      plate(x+sign*.048,y+.015,.053,.081+f*.026,h*.84,.021,edge).rotation.y=sign*.46;
     }
     oval(x,y-.28,.089,.086+f*.005,.100+j*.006,.047,steel);
-    for(let q=0;q<Math.min(j+1,4);q++)plate(x,y-.096-q*.068,.104,.123+f*.015,.065,.013,q%2?edge:steel);
+    for(let q=0;q<Math.min(1+(j>>1),3);q++){const k=plate(x+sign*.012*q,y-.102-q*.092,.104,.134+f*.010,.092,.015,q===0?edge:steel);k.rotation.z=sign*(.047+q*.035);}
     if(sig)oval(x+sign*.032,y-.189,.133,tier===5?.020:.013,.030,.014,sig);
    }else{
     const y=witch?.21:.275;
@@ -63047,7 +63144,7 @@ const KMART538=(()=>{
     oval(x,.256,.008,.082+f*.009,.209,.094,lining);
     plate(x,y,.069,.137+f*.023,.30+f*.026,.027,steel);
     plate(x,y+.08,.084,.153,.031,.016,edge);
-    for(let q=0;q<Math.min(1+j,4);q++)plate(x,.126+q*.051,.098,.127,.036,.015,q%2?edge:steel);
+    for(let q=0;q<Math.min(1+(j>>1),3);q++){const k=plate(x+sign*.008*q,.141+q*.069,.098,.136,.072,.016,q===0?steel:edge);k.rotation.z=sign*(q*.075);}
     if(sig)oval(x+sign*.021,.33,.12,.015,.025,.011,sig);
    }
   }
