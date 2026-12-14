@@ -1,0 +1,3 @@
+dal: claude/slop-c2
+tarih: 2026-12-14
+modül: src/js/x/489_slop2.js

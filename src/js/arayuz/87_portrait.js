@@ -3,10 +3,7 @@ const LAND87={blocked:false,armed:false,trying:false,last:0,previous:new Map(),m
 const PT10=LAND87; // older HUD layout hooks read the same timestamp
 function isPort10(){return !MOBILE&&LAND87.media.matches;}
 function landscapeBlock87(){return LAND87.blocked;}
-function landscapeText87(){
- const p=new URLSearchParams(location.search).get('lang');
- const pref=p==='tr'||p==='en'?p:SET.lang;return pref==='tr'||(pref!=='en'&&(navigator.languages||[navigator.language]).some(x=>/^tr\b/i.test(x)));
-}
+function landscapeText87(){return gameLanguage489()==='tr';}
 /* Yatay kilit yalnız gerçek oturum başlatma dokunuşunda istenir. */
 async function requestLandscape87(){
  if(!MOBILE||LAND87.trying||LAND87.blocked)return;

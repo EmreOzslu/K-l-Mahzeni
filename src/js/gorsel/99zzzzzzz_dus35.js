@@ -7,7 +7,7 @@
     boğulmuş yosun, imp kanat + kuyruk, leş yiyen uzun kol + pençe, şişkin ceset irin kesesi, iskelet kavisli kaburga + pelvis +
     çene, cübbeli kukuleta + geniş yen + ip kemer + katmanlı etek, canavar boyun + burun + kulak + iki eklemli bacak, hayalet yırtık
     şeritler + uzun pençe, golem kor çatlakları.
-  • Her doğuşta ±%6 boy sapması (aynı türden kalabalık klon gibi durmasın).
+  • Her doğuşta boy ±%8, en ±%10, baş ±%7 sapması (aynı türden kalabalık klon gibi durmasın; 488'de genişledi).
  Yeni parçalar rig'in MEVCUT malzemelerini kullanır → fps17 malzeme başına tek SkinnedMesh'e birleştirir (çizim çağrısı artmaz).
  Hareketli parçalar (kanat, kuyruk, şerit) kendi gruplarına bağlı: grup döner, mesh değişmez (heal17 birleştirmeyi bozmaz).
  Kapatma: SET.dus35=false. Kahraman (o.hero), sınıf rig'leri, LOW kalitede uzuv yuvarlama yerine yalnız anatomi. */
@@ -114,8 +114,8 @@ function mesh35(g,m,par,x,y,z,sx,sy,sz){if(g===RG.box){const yy=sy==null?sx:sy;i
   const f=K35.T[t]||(o.rig==='robe'?K35.robe:null);if(f)f(r,o,M,S,D);
   /* kit parçalarını grup+malzeme başına yeniden birleştir (76_r1): çizim çağrısı piyon düzeyinde kalır */
   if(typeof mergeRig6==='function'&&SET.merge6!==false)mergeRig6(r);
-  /* kalabalık klon olmasın: boy sapması (malzemeler paylaşımlı: renk oynatılmaz) */
-  const k=.94+Math.random()*.12;r.body.scale.multiplyScalar(k);
+  /* kalabalık klon olmasın (slop #7): boy ±%8, en/derinlik boydan bağımsız ±%10, baş ±%7 (malzemeler paylaşımlı: renk oynatılmaz) */
+  const k=.92+Math.random()*.16,w=k*(.9+Math.random()*.2);r.body.scale.set(r.body.scale.x*w,r.body.scale.y*k,r.body.scale.z*w);if(r.head)r.head.scale.multiplyScalar(.93+Math.random()*.14);
  }catch(e){console.warn('dus35',e);}return r;};}
 /* ikincil hareket: kanat çırpma, kuyruk, kumaş şeritleri (yalnız grup rotasyonu; mesh sabit → birleştirme bozulmaz) */
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);if(!r.dus35||!dt)return;try{const T=s.T||0,ph=r.ph||0,sp=clamp((s.spd||0)/2.4,0,1);
