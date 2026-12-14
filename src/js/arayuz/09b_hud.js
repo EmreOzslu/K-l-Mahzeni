@@ -163,8 +163,11 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
  const hpLabel=fmtN(Math.ceil(P.hp)),hpPct=Math.max(hpFrac>0?1:0,Math.round(clamp(hpFrac,0,1)*100));
  orbSet('#oH',hpFrac);setT('#hpT',hpLabel);
  setT('#mbH span',visibleWarning?hpPct+'%':hpLabel);
- setT('#mbH em',visibleWarning?T16('CAN AZ','LOW HP'):T16('CAN','LIFE'));
- $('#mbH').classList.toggle('uyari395',visibleWarning);
+ const mobileWarning=visibleWarning&&typeof HMODE!=='undefined'&&HMODE==='mob',critical=mobileWarning&&hpFrac<=.15;
+ setT('#mbH em',critical?T16('KRİTİK','CRITICAL'):visibleWarning?T16('CAN AZ','LOW HP'):T16('CAN','LIFE'));
+ if(mobileWarning||HC['#hpAlert582t'])setT('#hpAlert582',mobileWarning?(critical?T16('Can kritik seviyede.','Health is critical.'):T16('Can az.','Health is low.')):'');
+ const lifeBar=$('#mbH');
+ lifeBar.classList.toggle('uyari395',visibleWarning);lifeBar.classList.toggle('critical582',critical);
  const low=P.hp<ST.maxHp*.3&&!P.dead;$('#oH').classList.toggle('low',low);$('#mbH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);
  setS('#esR','--e',ST.maxEs?(P.es/ST.maxEs).toFixed(3):'0');setS('#esR','display',ST.maxEs?'block':'none');
  const mf=ST.maxMp?P.mp/ST.maxMp:0;orbSet('#oM',mf);const value=ST.bloodMagic?T16('Kan','Blood'):fmtN(P.mp);
