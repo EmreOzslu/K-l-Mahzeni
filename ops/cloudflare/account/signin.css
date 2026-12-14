@@ -134,3 +134,84 @@ body:has(#session:not([hidden])) main{width:min(100%,44rem);margin-top:0}
  .lobby-foot span:first-child{font-size:.54rem}
 }
 @media(prefers-reduced-motion:reduce){.ash-layer,.ash-haze{animation:none!important}.ash-layer{opacity:.28}.ash-haze{opacity:.27}}
+
+/* Foundry edition: recover the rhythm of printed credits and make the duo read at a glance. */
+:root{--panel:#111718;--brass:#e4caa3;--sage:#96c7b5;--line:#35423f}
+.client-shell{grid-template-columns:minmax(0,1.65fr) minmax(348px,1fr)}
+.lobby{background:#0e1313;border-color:#47504a}
+.wall{inset:-1.5% -1.5% 0;grid-template-columns:minmax(0,.92fr) minmax(0,1.66fr) minmax(0,1.66fr) minmax(0,.92fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:1px}
+.p-arbalet{grid-area:1/1}.p-avci{grid-area:2/1}.p-bekci{grid-area:3/1}.p-rahibe{grid-area:1/4}.p-rahip{grid-area:2/4}.p-dansci{grid-area:3/4}
+.p-sovalye{grid-area:1/2/4/3}.p-cadi{grid-area:1/3/4/4}
+.portrait-focus{display:block;position:relative;padding:0;border:0;border-radius:0;width:100%;height:100%;background:none;min-height:0;text-align:left;overflow:hidden}
+.portrait-focus:hover{filter:none}
+.portrait-focus:focus-visible{outline:2px solid #ead1a9;outline-offset:-4px;z-index:2}
+.portrait img{filter:saturate(.58) brightness(.8) contrast(1.05);object-position:50% 28%;transition:filter .35s ease}
+.p-cadi img,.p-sovalye img{object-position:50% 39%;filter:saturate(.87) brightness(.93) contrast(1.04)}
+.portrait-focus[aria-pressed=true] img,.portrait-focus:hover img{filter:saturate(1) brightness(1.02) contrast(1.05)}
+.portrait-focus[aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 0 1px #d9ba8973;pointer-events:none}
+.class-tag{position:absolute;z-index:2;bottom:9%;left:9%;right:5%;letter-spacing:.06em;font-size:clamp(.5rem,.65vw,.7rem);font-weight:650;color:#f4e9d5;text-shadow:0 2px 6px #080b0b,0 2px 3px #080b0b}
+.p-sovalye .class-tag,.p-cadi .class-tag{bottom:17%;letter-spacing:.08em}
+.lobby::after{background:linear-gradient(180deg,#0a0f10d9,transparent 24%,transparent 70%,#080d0ef5),linear-gradient(90deg,#0b101180,transparent 30%,transparent 76%,#0d11126a)}
+.lobby-head{pointer-events:none;align-items:start}
+.edition-id{padding:.58rem 0 .4rem;border-top:1px solid #d7ba8dba}
+.edition-id i,.eyebrow span{display:inline-block;color:#6b8177;margin:0 .35rem}
+.edition-id i{width:4px;height:4px;border-radius:50%;background:#dbba8a;vertical-align:middle}
+.lobby-season{top:46%;left:clamp(1.5rem,4vw,4.1rem);transform:none;padding-left:1.15rem}
+.lobby-season::before{opacity:.87}
+.lobby-season h2{font-size:clamp(2.6rem,6.4vw,6.8rem);line-height:.88}
+.season-deck{margin-top:.95rem;font:.85rem/1.4 system-ui,sans-serif;color:#e5d7bd;text-shadow:0 1px 12px #050706;max-width:18rem}
+.roster-caption{position:absolute;z-index:4;inset:auto clamp(1.4rem,4vw,4.1rem) clamp(1.15rem,3vw,2.5rem);display:flex;align-items:end;justify-content:space-between;gap:1rem;pointer-events:none}
+.roster-card{min-width:0;max-width:22rem}
+.roster-card #spotRole{color:#b3d1be;font-size:.58rem;font-weight:720;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.22rem}
+.roster-card #spotName{font:600 1.1rem/1.2 Georgia,serif;color:#f2e8d3}
+.roster-card p{margin:.33rem 0 0;color:#c1c8bc;font-size:.67rem;text-shadow:0 2px 7px #030606}
+.ambient-toggle{align-self:end;pointer-events:auto;white-space:nowrap;min-height:2.15rem;font-size:.65rem;padding:.34rem .6rem;border-radius:3px;background:#17201dd9;border-color:#516158;color:#dbe5d8}
+body.ambient-paused :is(.wall,.ash-layer,.ash-haze){animation-play-state:paused}
+.client-stage{background:radial-gradient(ellipse at 12% 10%,#25322c85,transparent 48%),linear-gradient(138deg,#181f1e,#101616 52%,#0c1010)}
+.client-stage::before{content:"";position:absolute;inset:0 auto 0 0;width:1px;background:linear-gradient(transparent,#88ab9365 35%,#d4b78c71 61%,transparent);pointer-events:none}
+main{width:min(100%,26rem)}
+.gate-emblem{margin:0 0 1.55rem;max-width:10.7rem}
+.gate-emblem img{display:block;width:100%;height:auto}
+.eyebrow{color:#afc8b8;font-size:.66rem}
+#intro{max-width:26ch;line-height:1.6}
+input{min-height:3.04rem;border-color:#485651;border-radius:5px;background:#0e1514}
+input:focus{border-color:#a6c6b5}
+.password-field{position:relative}
+.password-field input{padding-right:5rem}
+#passView{position:absolute;inset:.28rem .26rem .28rem auto;padding:.3rem .6rem;background:#18231f;border-color:transparent;color:#bfd1c6;font-size:.72rem;min-height:0}
+#google,#enter{min-height:3.05rem;border-radius:5px}
+#google{background:#f0f0e9;border-color:#f0f0e9}
+#enter{background:#b4d2c1;border-color:#aacdbc;color:#14231b}
+#login .secondary{background:#172320}
+#login .secondary:hover{border-color:#8eb39d}
+#status:not(:empty){color:#f4e8d3;border-radius:0 4px 4px 0;background:#c6a67c16}
+#signup-note{border-top:1px solid #32403a;padding-top:.83rem}
+.client-foot{padding-top:.8rem}
+@media(max-width:750px) and (orientation:portrait){
+ .client-shell{grid-template-columns:minmax(0,1fr)}
+ .lobby{height:clamp(14.5rem,38vh,20rem)}
+ .wall{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));inset:-1%}
+ .wall .portrait{grid-area:auto}
+ .portrait img,.p-sovalye img,.p-cadi img{object-position:50% 22%}
+ .class-tag{display:none}
+ .lobby-head .edition-id{font-size:.54rem}
+ .lobby-season{top:39%;left:1.22rem;padding-left:.67rem}
+ .lobby-season h2{font-size:clamp(1.8rem,8.55vw,3.35rem);letter-spacing:-.037em}
+ .season-deck{display:none}
+ .roster-caption{inset:auto 1.22rem .86rem}
+ .roster-card p{display:none}
+ .roster-card #spotName{font-size:.91rem}
+ .ambient-toggle{font-size:.56rem;min-height:1.95rem}
+ .gate-emblem{display:none}main{padding-top:.7rem}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .client-shell{grid-template-columns:minmax(0,1fr) minmax(290px,1fr)}
+ .lobby-season{top:40%;left:1.08rem;padding-left:.73rem}
+ .lobby-season h2{font-size:clamp(1.92rem,7.85vh,4.2rem)}
+ .season-deck{display:none}.gate-emblem{display:none}
+ .roster-caption{inset:auto 1.12rem .82rem}
+ .roster-card #spotName{font-size:.89rem}.roster-card p{display:none}
+ .class-tag{font-size:.48rem}
+}
+@media(max-width:550px) and (orientation:landscape){.client-shell{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.portrait img{transition:none}.wall,.ash-layer,.ash-haze{animation:none!important}}

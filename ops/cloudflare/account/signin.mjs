@@ -234,3 +234,37 @@ try{
 }
 
 if(!$('signin').hidden) void initGoogle().catch(()=>{if(ownerMode)status('Google girişi yüklenemedi. Şifre veya şifre yenileme ile devam edebilirsin.');if(applying)status('Google girişi şu anda açılamadı. E-posta formundan başvurabilirsin.');});
+
+/* Presentation only. Auth routes, permissions and stored character data are untouched. */
+(()=>{
+ const wall=document.querySelector('.wall'), cards=Array.from(document.querySelectorAll('.portrait-focus'));
+ const role=document.getElementById('spotRole'),name=document.getElementById('spotName'),lore=document.getElementById('spotLore');
+ function feature(button){
+  if(!cards.includes(button))return;
+  cards.forEach(c=>c.setAttribute('aria-pressed',String(c===button)));
+  role.textContent=button.dataset.role;name.textContent=button.dataset.title;lore.textContent=button.dataset.lore;
+ }
+ wall?.addEventListener('click',e=>feature(e.target.closest('button[data-archetype]')));
+ const motion=document.getElementById('ambientToggle'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ function syncMotion(){
+  motion.hidden=reduced.matches;
+  const paused=document.body.classList.contains('ambient-paused');
+  motion.setAttribute('aria-pressed',String(paused));
+  motion.textContent=paused?'Hareketi aç':'Hareketi durdur';
+ }
+ if(motion){
+  syncMotion();
+  reduced.addEventListener?.('change',syncMotion);
+  motion.addEventListener('click',()=>{document.body.classList.toggle('ambient-paused');syncMotion();});
+ }
+ const pass=document.getElementById('password'),visibility=document.getElementById('passView');
+ if(pass&&visibility){
+  visibility.hidden=false;
+  visibility.addEventListener('click',()=>{
+   const show=pass.type==='password';pass.type=show?'text':'password';
+   visibility.setAttribute('aria-pressed',String(show));visibility.textContent=show?'Gizle':'Göster';
+   pass.focus({preventScroll:true});
+  });
+  pass.form?.addEventListener('submit',()=>{pass.type='password';visibility.setAttribute('aria-pressed','false');visibility.textContent='Göster';},true);
+ }
+})();
