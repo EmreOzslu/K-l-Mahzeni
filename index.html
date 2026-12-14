@@ -6016,6 +6016,36 @@ body.town60 #labels .lbl.npc.hl126:not(.pl){
  box-shadow:0 0 0 1px color-mix(in srgb,var(--brs1,#b89b6a) 80%,transparent)!important;
 }
 
+/* 474 · Emre'nin telefon yerleşimi. Yüzdeler referans ekranın merkezleri;
+   var olan elle sürükleme düzeltmeleri kendi eski tabanında saklanır. */
+@layer km218 {
+ @media (orientation:landscape){
+  html body.hud-mob #hud #plate #pTx #lvC{font-size:10.8px!important}
+ }
+}
+@media (orientation:landscape) and (min-aspect-ratio:19/10){
+ html body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4,#sR,#sT):not(.custom474){
+  right:clamp(calc(var(--t-sr,0px) + 4px),calc(var(--right474) - var(--hg-d)/2),calc(100% - var(--hg-d) - 4px))!important;
+  bottom:clamp(calc(var(--t-sb,0px) + 4px),calc(var(--bottom474) - var(--hg-d)/2),calc(100% - var(--hg-d) - 4px))!important;
+  --hg-d:clamp(44px,12.3vh,59px);
+ }
+ html body.hud-mob #hud #slots #s0:not(.custom474){--right474:6%;--bottom474:13.5%;--hg-d:clamp(49px,15vh,72px)}
+ html body.hud-mob #hud #slots #s1:not(.custom474){--right474:17.5%;--bottom474:8.8%}
+ html body.hud-mob #hud #slots #s2:not(.custom474){--right474:14.7%;--bottom474:24.3%}
+ html body.hud-mob #hud #slots #s3:not(.custom474){--right474:10.5%;--bottom474:34%}
+ html body.hud-mob #hud #slots #s4:not(.custom474){--right474:3.8%;--bottom474:37%}
+ html body.hud-mob #hud #slots #sR:not(.custom474){--right474:23.65%;--bottom474:20%}
+ html body.hud-mob #hud #slots #sT:not(.custom474){--right474:3.7%;--bottom474:52.5%;--hg-d:clamp(44px,10.3vh,52px)}
+}
+@layer km218 {
+@media (orientation:landscape){
+ html body.hud-mob #hud #ctx.ctx474{
+  top:var(--ctx474-y)!important;left:var(--ctx474-x)!important;
+  right:auto!important;bottom:auto!important;translate:none!important;transform:none!important;
+ }
+}
+}
+
 </style>
 </head>
 <body>
@@ -30452,12 +30482,12 @@ try{for(const c of HUB26)if(c[0]==='mac'){if(!c[2].some(it=>it[0]==='x:sig63'))c
 const HZ64={disp:60,d:[],tgt:60,low:0,fall:0,tryT:0,last:0,meas:0};
 try{if(!navigator.webdriver&&!/[?&]dbg\b/.test(location.search))renderer.debug.checkShaderErrors=false;}catch(e){}
 function hzPick64(){const s=SET.hz64||'oto';let t;
- if(SET.bat||SET.bat14||HZ64.fall>=2)t=60;else if(s==='oto')t=(LOW||HZ64.disp<85)?60:HZ64.disp;else t=+s||60;
+ if(SET.bat||SET.bat14||HZ64.fall>=2)t=60;else if(s==='oto')t=(LOW||HZ64.disp<(typeof auto474==='function'&&auto474()?70:85))?60:HZ64.disp;else t=+s||60;
  if(t!==HZ64.tgt){HZ64.tgt=t;HZ64.low=0;}FGOV.hz=HZ64.tgt;FGOV.next=0;}
 /* ham rAF aralıkları: kare sınırlayıcının dışında, en dış sarmalayıcıda */
 {const _l=loop;loop=function(now){const d=now-HZ64.last;HZ64.last=now;
   if(HZ64.meas<90&&d>4&&d<40){HZ64.d.push(d);if(++HZ64.meas===90){const a=HZ64.d.sort((x,y)=>x-y),m=a[45],hz=1000/m;
-    HZ64.disp=hz>=135?144:hz>=110?120:hz>=85?90:60;HZ64.d=[];hzPick64();}}
+    HZ64.disp=hz>=135?144:hz>=110?120:hz>=85?90:(hz>=70&&typeof auto474==='function'&&auto474()?Math.round(hz):60);HZ64.d=[];hzPick64();}}
   return _l.apply(this,arguments);};}
 /* hedef tutmuyorsa 60'a in (kalite korunur); Oto'da sonra bir kez daha dene */
 setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden)return;const now=performance.now();if(now<FGOV.grace||!FGOV.hz)return;
@@ -30470,7 +30500,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){HZ64.meas
 /* Ayarlar → Oyun: kare hızı hedefi */
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.hz64'))return r;
  const d=document.createElement('div');d.className='clw hz64';d.dataset.t14='oyun';const O=[['oto','Oto'],['60','60'],['90','90'],['120','120']];
- const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef · GPU: ${esc((HZ64.gpu||'?').replace(/ANGLE \(|\)$/g,'').slice(0,60))}. Oto = ekran 90+ Hz ise onun hızını dener; tutturamazsa ya da kalite kademesi inerse görüntüden önce hızı bırakıp 60'a döner (en çok 2 deneme).</small>`;};
+ const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef · GPU: ${esc((HZ64.gpu||'?').replace(/ANGLE \(|\)$/g,'').slice(0,60))}. Oto = desteklenen yüksek yenilemede ekranın hızını dener; tutturamazsa ya da kalite kademesi inerse görüntüden önce hızı bırakıp 60'a döner (en çok 2 deneme).</small>`;};
  d.innerHTML=f();d.onclick=ev=>{const t=ev.target.closest('[data-hz]');if(!t)return;SET.hz64=t.dataset.hz;saveSet();HZ64.fall=0;HZ64.tgt=0;hzPick64();d.innerHTML=f();};
  const p=b.querySelector('.bat14');if(p)p.after(d);else{const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}}catch(e){}return r;};}
 /* ===== tek geçişli çift yüz ·
@@ -36594,10 +36624,13 @@ function kartIp131(){const k=kart131();if(!k)return;const b=k.querySelector('[da
 /* NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır:
  FPS düşünce önce çözünürlük iner (NET31.cap), eski profil tabanına inince FGOV'un bloom/shader/FX kaldıraçları devreye girer. LOW ve APK da dahil. TV kuralı korunur. */
 const NET132={v:1};
-function mode132(){let m=SET.netlik;if(m!=='ultra'&&m!=='dengeli'&&m!=='pil')m=SET.net31===false?'pil':
- 'ultra';return m;}/* V8-15: telefonda da varsayılan Ultra; Dengeli/Pil elle */
-function lbl132(m){return {ultra:T16('Ultra (kilitli)','Ultra (locked)'),dengeli:T16('Dengeli','Balanced'),pil:T16('Pil','Battery')}[m];}
-function exp132(m){return {ultra:T16('Her zaman ekranın kendi çözünürlüğü','Always the screen\'s native resolution'),dengeli:T16('En çok 2×, gerekirse kısılır','Up to 2×, lowers if needed'),pil:T16('Eski taban','Legacy baseline')}[m];}
+function autoAndroid132(){return ANDROID296&&!TV10&&!LOW&&!renderSafe03;}
+function mode132(){let m=SET.netlik;
+ if(m==='ultra'||m==='dengeli'||m==='pil'||m==='oto'&&autoAndroid132())return m;
+ return SET.net31===false?'pil':autoAndroid132()?'oto':'ultra';
+}/* Android varsayılanı uyarlanır; elle seçilen Ultra kilidi korunur. */
+function lbl132(m){return {oto:T16('Otomatik (Android)','Auto (Android)'),ultra:T16('Ultra (kilitli)','Ultra (locked)'),dengeli:T16('Dengeli','Balanced'),pil:T16('Pil','Battery')}[m];}
+function exp132(m){return {oto:T16('Kare hızına göre çözünürlüğü ayarlar','Adjusts resolution to frame performance'),ultra:T16('Her zaman ekranın kendi çözünürlüğü','Always the screen\'s native resolution'),dengeli:T16('En çok 2×, gerekirse kısılır','Up to 2×, lowers if needed'),pil:T16('Eski taban','Legacy baseline')}[m];}
 /* 31_net: LOW dışlamasını kaldır, Pil'de kapat */
 netOn31=function(){return mode132()!=='pil'&&!TV10;};
 /* Dengeli: yerel DPR tavanı 2 */
@@ -36610,7 +36643,7 @@ anis10=function(t){if(!t||!t.isTexture)return;const mode=mode132(),mx=GFX10.an,a
 /* ayar satırı: eski "Tam çözünürlük" satırı yerine 3 seçenek */
 {const _sh=setHTML;setHTML=function(){let h=_sh.apply(this,arguments);h=h.replace(/<div class="li"><span>[^<]*<\/span><button class="btn sm" data-net31="1">[^<]*<\/button><\/div>/,'');
  return h+`<div class="li"><span>${T16('Çözünürlük','Resolution')}</span><button class="btn sm" data-net132="1">${lbl132(mode132())}</button></div><div class="aciklama132" data-net132x="1">${exp132(mode132())}</div>`;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-net132]');if(!b)return;const o=['ultra','dengeli','pil'],m=o[(o.indexOf(mode132())+1)%3];SET.netlik=m;SET.net31=m!=='pil';try{saveSet();}catch(_){}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-net132]');if(!b)return;const o=autoAndroid132()?['oto','ultra','dengeli','pil']:['ultra','dengeli','pil'],m=o[(o.indexOf(mode132())+1)%o.length];SET.netlik=m;SET.net31=m!=='pil';try{saveSet();}catch(_){}
  try{localStorage.removeItem('km_net31');}catch(_){}b.textContent=lbl132(m);try{const x=document.querySelector('[data-net132x]');if(x)x.textContent=exp132(m);}catch(_){}NET31.saved=false;NET31.saveT=0;netInit31();fgApply();},true);
 /* açılışta: SET.netlik okunduktan sonra tavanı yeniden kur */
 try{netInit31();fgApply();}catch(e){}
@@ -37240,6 +37273,26 @@ function placeCtx146(){
   const r=visRect146(KUY146.obs[i],W,H);
   if(r)rects.push(r);
  }
+ // Telefon: referans merkezi (71,8%, 69,6%) → sağ +8 / yukarı +5 ekran puanı.
+ // Küçük ekran veya özel tuş düzeninde önce güvenli dokunma mesafesini koru.
+ if(W>H&&document.body.classList.contains('hud-mob')){
+  for(const id of ['s0','s1','s2','s3','s4','sR','sT','f0','f1','hgm','mmw','drwb10']){
+   const r=visRect146(id,W,H);if(r)rects.push(r);
+  }
+  const L=Math.max(8,parseFloat(cs.getPropertyValue('--sl'))||0), R=W-sr-sz-8;
+  const U=Math.max(8,st), B=H-sb-sz-8;
+  const x0=W*.798-sz/2,y0=H*.646-sz/2;
+  for(let k=0;k<=24;k++){
+   for(let i=0;i<=k;i++)for(const sign of (i?[1,-1]:[1])){
+   const x=Math.round(Math.min(R,Math.max(L,x0+sign*i*6)));
+   const y=Math.round(Math.min(B,Math.max(U,y0-(k-i)*6)));
+   if(rects.some(r=>x+sz+6>r.left&&x-6<r.right&&y+sz+6>r.top&&y-6<r.bottom))continue;
+   el.style.setProperty('--ctx474-x',x+'px');el.style.setProperty('--ctx474-y',y+'px');
+   el.classList.add('ctx474');return;
+   }
+  }
+ }
+ el.classList.remove('ctx474');
  const cols=[sr+(mob?10:14),sr+(mob?10:14)+sz+10,sr+(mob?10:14)+(sz+10)*2];
  const minY=Math.max(st+54,Math.round(H*.14));
  const maxY=Math.min(H-sb-sz-14,Math.round(H*.82));
@@ -58050,6 +58103,78 @@ const TABAN465=(()=>{
   }
   return r;
  };
+}
+
+/* 474 · Android otomatik netlik: tam ekran keskinleştirme yerine doğrudan MSAA ve kare hızına uyarlanan piksel bütçesi. */
+const AND474={step:2,bad:0,good:0,hold:0,wait:12000,up:0,budget:[3.3e6,2.8e6,2.4e6,2.05e6,1.68e6,1.36e6]};
+function auto474(){return autoAndroid132()&&mode132()==='oto'&&!SET.bat&&!SET.bat14;}
+function dpr474(step,w,h,dpr){
+ return Math.min(dpr,3,Math.sqrt(AND474.budget[step]/Math.max(1,w*h)));
+}
+if(autoAndroid132()){
+ // Pil, açık Ultra/Dengeli ve alternatif WebGL bağlamı eski yollarında kalır.
+ {const o=dprBase10;dprBase10=function(){
+  return auto474()?dpr474(AND474.step,innerWidth,innerHeight,devicePixelRatio||1):o.apply(this,arguments);
+ };}
+ {const o=on138;on138=function(){
+  // Mobil CAS'ın ara hedefinde MSAA yok; doğrudan çizim tarayıcının AA tercihini kullanır.
+  return !auto474()&&o.apply(this,arguments);
+ };}
+ {const o=netOn31;netOn31=function(){return mode132()!=='oto'&&o.apply(this,arguments);};}
+ function tick474(now,fps,goal){
+  if(now<AND474.hold)return 0;
+  const step=AND474.step,d=devicePixelRatio||1;
+  // Düşük/kararsız rAF'lerde kaliteyi yükseltme. Tek yavaş örnek düşüş sayılmaz.
+  if(fps<(goal>65?goal*.94:56.5)){
+   AND474.good=0;
+   if(++AND474.bad<2||step===AND474.budget.length-1)return 0;
+   let n=step+1;
+   while(n<AND474.budget.length&&dpr474(n,innerWidth,innerHeight,d)>=dpr474(step,innerWidth,innerHeight,d)-.01)n++;
+   if(n>=AND474.budget.length)return 0;
+   if(AND474.up&&now-AND474.up<20000)AND474.wait=Math.min(60000,AND474.wait*2);
+   AND474.step=n;AND474.bad=0;AND474.hold=now+720;return -1;
+  }
+  AND474.bad=0;
+  if(!step||FGOV.lv>0||fps<(goal>65?goal*.98:59)){AND474.good=0;return 0;}
+  if(++AND474.good*400<AND474.wait)return 0;
+  AND474.step--;AND474.good=0;AND474.up=now;AND474.hold=now+2400;return 1;
+ }
+ setInterval(()=>{
+  if(!auto474()||MODE!=='play'||document.hidden||GFX69.lost||performance.now()<FGOV.grace){
+   AND474.bad=AND474.good=0;return;
+  }
+  const now=performance.now(),hz=FGOV.hz||60,change=tick474(now,1000/FGOV.ema,hz);
+  if(change){
+   if(change<0&&hz>65)HZ64.low=0; // Gerçek bir bütçe adımına kısa ölçüm fırsatı; son kademede 64_hz emniyeti çalışır.
+   fgApply();
+  }
+ },400);
+ try{fgApply();}catch(_){}
+}
+
+/* Eski telefon kayıtlarının piksel kaymaları eski yerleşime aittir.
+   Yeni düzen aynı sürükleme aracını ve aynı geçerli ayarları kullanır. */
+{
+ const ids=['s0','s1','s2','s3','s4','sR','sT'];
+ if(!Array.isArray(SET.btn474legacy)){
+  const old=SET.btn77m||{};
+  SET.btn474legacy=ids.filter(id=>Array.isArray(old[id]));
+  saveSet();
+ }
+ const apply=btApply77;
+ btApply77=function(){
+  const out=apply.apply(this,arguments);
+  for(const id of ids)document.getElementById(id)?.classList.toggle('custom474',SET.btn474legacy.includes(id)&&!!SET.btn77m?.[id]);
+  if(KUY146.shown)placeCtx146();
+  return out;
+ };
+ // Let the existing editor save deltas; only reset the legacy baseline marker.
+ document.addEventListener('click',e=>{
+  if(mode430()==='m'&&e.target.closest?.('[data-bt77="reset"]'))SET.btn474legacy=[];
+ },true);
+ document.addEventListener('pointerup',()=>{
+  if(mode430()==='m'&&BT77.drag)queueMicrotask(btApply77);
+ },true);
 }
 
 })();

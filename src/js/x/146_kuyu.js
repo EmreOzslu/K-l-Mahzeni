@@ -73,6 +73,26 @@ function placeCtx146(){
   const r=visRect146(KUY146.obs[i],W,H);
   if(r)rects.push(r);
  }
+ // Telefon: referans merkezi (71,8%, 69,6%) → sağ +8 / yukarı +5 ekran puanı.
+ // Küçük ekran veya özel tuş düzeninde önce güvenli dokunma mesafesini koru.
+ if(W>H&&document.body.classList.contains('hud-mob')){
+  for(const id of ['s0','s1','s2','s3','s4','sR','sT','f0','f1','hgm','mmw','drwb10']){
+   const r=visRect146(id,W,H);if(r)rects.push(r);
+  }
+  const L=Math.max(8,parseFloat(cs.getPropertyValue('--sl'))||0), R=W-sr-sz-8;
+  const U=Math.max(8,st), B=H-sb-sz-8;
+  const x0=W*.798-sz/2,y0=H*.646-sz/2;
+  for(let k=0;k<=24;k++){
+   for(let i=0;i<=k;i++)for(const sign of (i?[1,-1]:[1])){
+   const x=Math.round(Math.min(R,Math.max(L,x0+sign*i*6)));
+   const y=Math.round(Math.min(B,Math.max(U,y0-(k-i)*6)));
+   if(rects.some(r=>x+sz+6>r.left&&x-6<r.right&&y+sz+6>r.top&&y-6<r.bottom))continue;
+   el.style.setProperty('--ctx474-x',x+'px');el.style.setProperty('--ctx474-y',y+'px');
+   el.classList.add('ctx474');return;
+   }
+  }
+ }
+ el.classList.remove('ctx474');
  const cols=[sr+(mob?10:14),sr+(mob?10:14)+sz+10,sr+(mob?10:14)+(sz+10)*2];
  const minY=Math.max(st+54,Math.round(H*.14));
  const maxY=Math.min(H-sb-sz-14,Math.round(H*.82));

@@ -1,0 +1,29 @@
+/* 474 · Emre'nin telefon yerleşimi. Yüzdeler referans ekranın merkezleri;
+   var olan elle sürükleme düzeltmeleri kendi eski tabanında saklanır. */
+@layer km218 {
+ @media (orientation:landscape){
+  html body.hud-mob #hud #plate #pTx #lvC{font-size:10.8px!important}
+ }
+}
+@media (orientation:landscape) and (min-aspect-ratio:19/10){
+ html body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4,#sR,#sT):not(.custom474){
+  right:clamp(calc(var(--t-sr,0px) + 4px),calc(var(--right474) - var(--hg-d)/2),calc(100% - var(--hg-d) - 4px))!important;
+  bottom:clamp(calc(var(--t-sb,0px) + 4px),calc(var(--bottom474) - var(--hg-d)/2),calc(100% - var(--hg-d) - 4px))!important;
+  --hg-d:clamp(44px,12.3vh,59px);
+ }
+ html body.hud-mob #hud #slots #s0:not(.custom474){--right474:6%;--bottom474:13.5%;--hg-d:clamp(49px,15vh,72px)}
+ html body.hud-mob #hud #slots #s1:not(.custom474){--right474:17.5%;--bottom474:8.8%}
+ html body.hud-mob #hud #slots #s2:not(.custom474){--right474:14.7%;--bottom474:24.3%}
+ html body.hud-mob #hud #slots #s3:not(.custom474){--right474:10.5%;--bottom474:34%}
+ html body.hud-mob #hud #slots #s4:not(.custom474){--right474:3.8%;--bottom474:37%}
+ html body.hud-mob #hud #slots #sR:not(.custom474){--right474:23.65%;--bottom474:20%}
+ html body.hud-mob #hud #slots #sT:not(.custom474){--right474:3.7%;--bottom474:52.5%;--hg-d:clamp(44px,10.3vh,52px)}
+}
+@layer km218 {
+@media (orientation:landscape){
+ html body.hud-mob #hud #ctx.ctx474{
+  top:var(--ctx474-y)!important;left:var(--ctx474-x)!important;
+  right:auto!important;bottom:auto!important;translate:none!important;transform:none!important;
+ }
+}
+}
