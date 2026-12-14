@@ -581,3 +581,4 @@
 | `x/487_hud_odak.js` | Telefon HUD'u: son etkin hareket ve dövüş penceresi, bir tek sınıf. | 0 |
 | `x/488_slop.js` | 488 · Slop temizliği C1: Kat Lordlarına imza silüet | 6 |
 | `x/489_slop2.js` | x489 · Slop temizliği C2: arayüz (slop #11, #14, #15, #16, #17) | 3 |
+| `x/491_slop5.js` | x491 · Slop temizliği C5: nişan geri bildirimi (slop #39) | 0 |
