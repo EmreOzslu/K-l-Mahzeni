@@ -86,6 +86,7 @@ export default {async fetch(req,env){
    if(!sameOrigin(req))return j({error:'origin'},403);
    const a=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(req.headers.get('authorization')||'');
    const id=a&&await verifyToken(a[1]); if(!id)return j({error:'verification_required'},401);
+   if(req.headers.get('X-KM-Owner-Login')==='1'&&!ownerAllowed(id,env))return j({error:'owner_account_required'},403);
    if(!await allowed(id,env))return j({error:'not_approved'},403);
    const key=await signKey(env);if(!key)return j({error:'unavailable'},503);
    const ttl=Math.min(1800,id.exp-now());if(ttl<=0)return j({error:'expired'},401);
@@ -125,7 +126,7 @@ export default {async fetch(req,env){
       '/vendor/three-r147/build/three.min.js','/vendor/three-r147/examples/js/loaders/GLTFLoader.min.js'].includes(p)){
    if(req.method!=='GET'&&req.method!=='HEAD')return j({error:'method'},405);
    const id=await session(req,env);
-   if(!id&&p==='/editor/animasyon.html')return new Response(null,{status:302,headers:{Location:'/signin.html','Cache-Control':'private, no-store'}});
+   if(!id&&p==='/editor/animasyon.html')return new Response(null,{status:302,headers:{Location:'/signin.html?mode=owner','Cache-Control':'private, no-store'}});
    if(!id)return j({error:'unauthenticated'},401);
    if(!id.isAdmin)return j({error:'forbidden'},403);
    const r=await env.ASSETS.fetch(req), headers=new Headers(r.headers);

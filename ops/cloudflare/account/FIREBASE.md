@@ -43,3 +43,5 @@ Private beta gameplay integration (local candidate)
 - Unit scope verification: `node scope-checks.mjs`. A real-Chromium harness is
   included (`node browser-checks.cjs`); current environment's executable is missing
   and managed download is denied, so browser smoke test remains required.
+
+Owner-only sign-in: `/signin.html?mode=owner`. This view never creates an account. The owner header only adds a server-side restriction: verified existing owner UID + email are still required before issuing a cookie. The Firebase reset control is explicitly user-triggered and gives the same confirmation for existing and unknown accounts; it never creates a different UID or changes the save tables. Testers use the existing `/signin.html` path.

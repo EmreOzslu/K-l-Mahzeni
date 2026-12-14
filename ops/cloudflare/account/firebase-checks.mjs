@@ -23,6 +23,18 @@ const ac=extract(a);
 const permission=(approved)=>req('/api/admin/access',{method:'PUT',body:JSON.stringify({email:'p@example.com',approved}),headers:{cookie:ac}});
 await status(permission(true),200);
 const pc=extract(await login(p));
+const ownerLogin=t=>req('/api/session',{method:'POST',headers:{authorization:'Bearer '+t,'X-KM-Owner-Login':'1'}});
+const deniedOwner=await ownerLogin(p);
+assert.equal(deniedOwner.status,403);
+assert.equal(deniedOwner.headers.has('Set-Cookie'),false);
+assert.equal((await deniedOwner.json()).error,'owner_account_required');
+await status(ownerLogin(await token('other-uid',owner)),403);
+await status(ownerLogin(await token('emre-uid',owner,{email_verified:false})),401);
+const ownerResponse=await ownerLogin(admin);
+assert.equal(ownerResponse.status,200);
+assert.equal((await ownerResponse.json()).isAdmin,true);
+assert.match((await req('/editor/animasyon.html')).headers.get('Location'),/mode=owner$/);
+
 await status(req('/api/admin/access',{headers:{cookie:pc}}),403);
 await status(req('/editor/animasyon.html'),302);
 await status(req('/editor/animasyon.js'),401);
