@@ -1,0 +1,4 @@
+dal: claude/yemin
+tarih: 2026-12-14
+modül: src/js/x/487_yemin.js
+not: 486 claude/bolum1-60fps dalında 486_fps60.js olarak kullanılıyor
