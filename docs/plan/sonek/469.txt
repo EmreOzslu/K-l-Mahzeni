@@ -1,0 +1,3 @@
+dal: claude/bolum1-60fps
+tarih: 2026-12-14
+modül: src/js/x/469_fps60.js
