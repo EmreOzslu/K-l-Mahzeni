@@ -64497,6 +64497,16 @@ const EQUIP553=(()=>{
   },cls):null;
   const mat=out?.material||stock.clone(),geo=out?.geometry||null;
   mat.userData={...stock.userData,...mat.userData,defaultEquip553:true};
+  if(slot!=='weapon'&&mat.isMeshStandardMaterial){
+   // Defence family is physical as well as chromatic: leather and padded
+   // cloth must not inherit the stock plate's polished-metal response.
+   if(d.d==='eva'||d.d==='es'){
+    mat.metalness=d.d==='eva'?.07:.12;mat.metalnessMap=null;
+    mat.roughness=d.d==='eva'?.92:.87;mat.envMapIntensity*=.72;
+   }else if(d.d==='arm'||d.d==='armes'){
+    mat.metalness=d.d==='arm'?.57:.36;mat.roughness=d.d==='arm'?.78:.86;
+   }
+  }
   const prior=out?mat.onBeforeCompile:stock.onBeforeCompile,program=out?mat.customProgramCacheKey:stock.customProgramCacheKey;
   const mix=slot==='armor'?.72:slot==='weapon'?.33:.51;
   mat.onBeforeCompile=function(shader){
