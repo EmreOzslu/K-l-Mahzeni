@@ -246,11 +246,13 @@ body.mob #rest457.on{transform:none}
   u.querySelector('.ft').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.e;
    if(k==='up'){DIN457.rise(false);return;}
    if(k==='char')openPanel('pas','char');else if(k==='tree')openPanel('pas','tree');else{SEL=null;PTAB=null;openPanel(k);}};
-  u.querySelector('.restTabs457').onclick=e=>{const b=e.target.closest('button');if(!b)return;DIN457.tab=b.dataset.t;DIN457.render();};
+  u.querySelector('.restTabs457').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t===DIN457.tab)return;
+   DIN457.tab=b.dataset.t;DIN457.render(true);u.querySelector('.restBody457').scrollTop=0;};
   return this.ui=u;
  },
  panel(on){
-  if(on){const u=this.dom();this.render();requestAnimationFrame(()=>u.classList.add('on'));}
+  if(this.panelFrame!=null){cancelAnimationFrame(this.panelFrame);this.panelFrame=null;}
+  if(on){const u=this.dom();this.render();this.panelFrame=requestAnimationFrame(()=>{this.panelFrame=null;u.classList.add('on');});}
   else if(this.ui)this.ui.classList.remove('on');
  },
  TABS:[['sk','✦',['Beceriler','Skills']],['pas','❖',['Pasifler','Passives']],['eq','⚔',['Eşyalar','Items']],['cb','⚡',['Kombolar','Combos']],['tip','☉',['İpuçları','Tips']],['lore','❦',['Lore','Lore']]],
@@ -275,9 +277,11 @@ body.mob #rest457.on{transform:none}
   ['❖','Pasif ağaç','Büyük düğümler oyun tarzını değiştirir. Harcanmamış puanın varsa Pasifler sekmesi seni uyarır.']
  ],
  iconSk(s){const c=ELC[s.el]||'#e8e0d0';return `<span class="ic" style="color:${c}"><svg viewBox="0 0 24 24">${(typeof ICON!=='undefined'&&ICON[s.ic])||''}</svg></span>`;},
- render(){
+ render(keepTabs=false){
   const u=this.ui;if(!u)return;
-  u.querySelector('.restTabs457').innerHTML=this.TABS.map(([k,g,n])=>`<button data-t="${k}" class="${k===this.tab?'on':''}"><i>${g}</i>${T16(n[0],n[1])}</button>`).join('');
+  const tabs=u.querySelector('.restTabs457');
+  if(keepTabs){for(const b of tabs.children){const active=b.dataset.t===this.tab;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));}}
+  else tabs.innerHTML=this.TABS.map(([k,g,n])=>`<button data-t="${k}" class="${k===this.tab?'on':''}" aria-pressed="${k===this.tab}"><i>${g}</i>${T16(n[0],n[1])}</button>`).join('');
   let h='';
   try{h=this['h_'+this.tab]();}catch(e){h=`<div class="nt">—</div>`;}
   u.querySelector('.restBody457').innerHTML=h;

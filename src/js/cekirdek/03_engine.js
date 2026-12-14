@@ -271,7 +271,10 @@ function updateCamera(dt,snap){const port=VP03.w<VP03.h,small=document.body.clas
  cam.px*=Math.exp(-dt*14);cam.pz*=Math.exp(-dt*14);camera.position.set(cam.x+sx+cam.px,h+s*Math.sin(phase*.9)*.32,cam.z+back+sz+cam.pz);camera.lookAt(cam.x+sx*.5+cam.px*.6,0,cam.z+sz*.5+cam.pz*.6);
  dirL.position.set(cam.x-6,12,cam.z+3);dirL.target.position.set(cam.x,0,cam.z);}
 const _v3=new THREE.Vector3();
-function toScreen(x,y,z){_v3.set(x,y,z).project(camera);return[(_v3.x+1)/2*VP03.w,(1-_v3.y)/2*VP03.h,_v3.z<1&&Math.abs(_v3.x)<1.15&&Math.abs(_v3.y)<1.15];}
+function toScreen(x,y,z,out){_v3.set(x,y,z).project(camera);
+ const sx=(_v3.x+1)/2*VP03.w,sy=(1-_v3.y)/2*VP03.h,v=_v3.z<1&&Math.abs(_v3.x)<1.15&&Math.abs(_v3.y)<1.15;
+ if(!out)return[sx,sy,v];
+ out[0]=sx;out[1]=sy;out[2]=v;return out;}
 
 /* sis kamera mesafesine bağlı: oyuncu ve yakın çatışma asla sise gömülmez; bölge/hava daha uzak sis istiyorsa o korunur */
 const FOG10={bn:15,bf:31,sn:-1,sf:-1};
