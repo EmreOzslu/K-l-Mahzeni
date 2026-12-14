@@ -1,0 +1,3 @@
+dal: codex/koz-ofkesi
+tarih: 2026-12-14
+modül: src/js/x/579_kor_ofkesi.js
