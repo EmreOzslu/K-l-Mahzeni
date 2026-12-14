@@ -73,6 +73,7 @@ async def olc():
         await pg.wait_for_selector('#cName', state='visible', timeout=120000)
         await pg.fill('#cName', 'Beden')
         await pg.evaluate("()=>document.querySelector('#cGo').click()")
+        await pg.locator('#shipIntro176 .shipSkip176').click(timeout=60000)
         await pg.wait_for_timeout(6000)
         await ev(clean)
         await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()")  # açılış sineması kahramanı ata/tekneye bindirir
@@ -144,7 +145,9 @@ async def foto(ad):
         await pg.wait_for_selector('#cName', state='visible', timeout=120000); await pg.fill('#cName', 'Beden')
         if dondur:  # dinlenme duruşu: iskeletin İLK canlandırmasından hemen önceki yerel dönüşümler (kurulum sonrası tüm ölçek/ek dahil)
             await ev("(()=>{const _a=animRig;animRig=function(r){if(r&&r.frz6)return;if(r&&r.root&&!r.rest6){const R=[];r.root.traverse(o=>{if(o!==r.root&&o!==r.yaw&&!o.isMesh)R.push([o,o.position.clone(),o.quaternion.clone(),o.scale.clone()]);});r.rest6=R;}return _a.apply(this,arguments);};return 1})()")
-        await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(6000); await ev(clean)
+        await pg.evaluate("()=>document.querySelector('#cGo').click()")
+        await pg.locator('#shipIntro176 .shipSkip176').click(timeout=60000)
+        await pg.wait_for_timeout(6000); await ev(clean)
         await ev(CAMJS)
         if dondur:  # uzak LOD (99_beden) kasaba ustalarını gizler; çekimde hepsi tam beden
             await ev("(()=>{if(typeof LOD99!=='undefined')LOD99.off=true;return 1})()"); await pg.wait_for_timeout(400)
