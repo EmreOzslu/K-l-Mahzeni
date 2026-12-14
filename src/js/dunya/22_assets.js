@@ -1,6 +1,6 @@
 /* ================= GERÇEK 3D VARLIKLAR (Poly Haven · CC0) =================
    silahlar, eşyalar, dekor, kalıntılar + PBR zemin/duvar/karakter dokuları. yüklenemezse prosedürel hali kalır. */
-const ASSET_BASE=/github\.io|localhost|127\.0|appassets/.test(location.hostname)?'assets/':'https://emreozslu.github.io/K-l-Mahzeni/assets/';
+const ASSET_BASE='assets/';
 const GLBC={},GLBW={};let GLTFL=null;
 function glbLoader(){if(GLTFL||!THREE.GLTFLoader)return GLTFL;GLTFL=new THREE.GLTFLoader();if(window.MeshoptDecoder)GLTFL.setMeshoptDecoder(MeshoptDecoder);return GLTFL;}
 const PHMAT=new Map();
