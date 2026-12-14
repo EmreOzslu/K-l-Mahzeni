@@ -17,7 +17,7 @@ assert.match(main,/!NET\.on&&\(panelOpen\(\)\|\|P\.dead\|\|BOON_OPEN\)\)\{dt=0;c
 console.log('PASS targeting ring active, panel closed/open, stale enemy, death, invalid pointer');
 const rest=r(root+'/src/js/x/457_dinlenme_tasi.js','utf8'),pending=new Map();
 let id=-1;
-const domCtx={THREE:{Quaternion:class {},Vector3:class {}},requestAnimationFrame:f=>{pending.set(++id,f);return id;},cancelAnimationFrame:i=>pending.delete(i),T16:x=>x};
+const domCtx={document:{body:{classList:{contains:()=>false}}},innerWidth:1280,innerHeight:720,THREE:{Quaternion:class {},Vector3:class {}},requestAnimationFrame:f=>{pending.set(++id,f);return id;},cancelAnimationFrame:i=>pending.delete(i),T16:x=>x};
 const D=vm.runInNewContext(rest.slice(rest.indexOf('const DIN457={'),rest.indexOf('XTICK.push('))+';DIN457;',domCtx);
 let on=false,regens=0;
 const makeBtn=t=>({dataset:{t},classList:{toggle(k,v){this.on=v;}},setAttribute(k,v){this[k]=v;}});

@@ -45078,9 +45078,16 @@ let basicGrip267=()=>{};
   arrow.visible=false;arrow.frustumCulled=false;w.add(arrow);
   return w.string214={a,x,z,drawn:false,arrow,line};
  }
+ // 224'ün yayları kirişi kendisi kurar (ok ve çizgi alanı yok): eksik ok bir kez eklenir.
+ function fill298(w,s){
+  arrowMat298||=new THREE.MeshBasicMaterial({color:0xd9c5a0});
+  const arrow=new THREE.Mesh(RG.box,arrowMat298.clone());arrow.scale.set(.013,.013,.69);
+  arrow.visible=false;arrow.frustumCulled=false;w.add(arrow);
+  s.arrow=arrow;s.line||=w.getObjectByName('kiris224')||null;return s;
+ }
  function resetBow298(s){
   if(!s)return;
-  s.arrow.visible=false;
+  if(s.arrow)s.arrow.visible=false;
   if(s.drawn){s.a.setXYZ(1,s.x,0,s.z);s.a.needsUpdate=true;s.drawn=false;}
  }
  function bow214(r,w,R,L){
@@ -45096,8 +45103,8 @@ let basicGrip267=()=>{};
     if(BW79.b===stock)BW79.s1.visible=BW79.s2.visible=BW79.arrow.visible=false;
    }
    s=string214(w,model||stockTip298);
-  }
-  s.line.visible=true;
+  }else if(!s.arrow)fill298(w,s);
+  if(s.line)s.line.visible=true;
   const staged=BOW341.ok(r,P),tagged=SKILLPOSE279.release(P.cls,P.actSk);
   const act=P.act&&P.actDur>0&&(staged||(tagged??shootAct10(P.act)));
   if(!act||P.hurt>.24||P.ail?.frozen||P.dashS||P.leap||SET.nf12||KOR182.reduce.matches){resetBow298(s);wrist(L,w,true);return;}

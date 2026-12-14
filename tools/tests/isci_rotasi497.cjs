@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'../..'),src=p=>fs.readFileSync(path.join(root,p),'utf8');
-const game=src('src/js/oynanis/05_items.js'),actual=game.slice(game.indexOf('const finish424='),game.indexOf('function bonus424'));
+const game=src('src/js/oynanis/05_items.js'),actual=game.slice(game.indexOf('const finish424='),game.indexOf('\n}\n',game.indexOf('function trait424('))+3);
 const mk=(il,opt={})=>({kind:'gear',slot:'weapon',il,...opt});
 const ctx={P:{cls:'sovalye',eq:{weapon:mk(25)}},T16:(a,b)=>a,tipFull:()=>'<h3>Deneme</h3><div class="acts"></div>'};
 vm.createContext(ctx);vm.runInContext(actual+src('src/js/x/497_isci_rotasi.js'),ctx);

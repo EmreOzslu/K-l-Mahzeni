@@ -15,7 +15,7 @@ run('vendor/three-r147/build/three.min.js');
 run('stub',`var SET={sound:true},LOW=false,T=1,MODE='play',P=null,Z=null,PANEL=null,SEL=null,PTAB=null,XTICK=[],INP={mv:{x:0,z:0}},RULE={t:0,still:0};
 var ON={add(){}};var MSG=[];function msg(t){MSG.push(t);}function T16(a){return a;}function sfx(){}function esc(s){return String(s);}
 var AU={ctx:null,m:null};var MEL=0;function mel6(){MEL++;return {output:{connect(){}},play(){},pause(){}};}var DSYNC=0;function dmusWant(){return true;}function dmusSync(){DSYNC++;}
-var AMB75={pts:{visible:true}};
+var AMB75={pts:{visible:true}};var FLOORS_PER_ACT=50;function realFloor(z){return !!(z&&z.kind==='dungeon')}
 function inRoom268(r,x,y,m){return x>=r.x-m&&x<=r.x+r.w+m&&y>=r.y-m&&y<=r.y+r.h+m;}
 function cellAt(){return 0;}
 var RG={box:new THREE.BoxGeometry(1,1,1),sph:new THREE.SphereGeometry(1,6,4)};var PM_={stoneD:new THREE.MeshBasicMaterial()};function propMats(){return PM_;}

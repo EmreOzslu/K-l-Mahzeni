@@ -1,4 +1,4 @@
-const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict'),path=require('node:path'),T=require(process.env.KM_THREE||'/tmp/km-381-qa/ship410/vendor/three-r147/build/three.min.js');
+const fs=require('node:fs'),vm=require('node:vm'),a=require('node:assert/strict'),path=require('node:path'),T=require(process.env.KM_THREE||require('node:path').resolve(__dirname,'../../vendor/three-r147/build/three.min.js'));
 const root=path.resolve(__dirname,'../..'),paths=process.argv.slice(2);
 const [knight,witch,fit]=paths.length===3?paths:['529_ekipman_koleksiyonu.js','529_ekipman_koleksiyonu.js','531_koleksiyon_kusan.js'].map(x=>path.join(root,'src/js/x',x));
 const ctx={THREE:T,seeded:(_,fn)=>fn(),setWeapon(){},eq170(){},tipFull(){},bindPanel(){},baseOf:()=>({})};
