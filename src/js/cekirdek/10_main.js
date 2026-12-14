@@ -61,8 +61,16 @@ function returnToDungeon(){if(!DZ)return;switchZone(DZ,P.ret||DZ.start);sfx('por
 function townPortal(){if(P.dead)return;if(Z.kind==='town'){if(P.tpBack>0){P.tpBack=0;msg('Portal iptal edildi');return;}P.tpBack=2.5;ringFx(P.x,P.z,0xffa040,.3,1.5,2.5);sfx('portal');msg('Mahzene portal açılıyor… (hareket edersen iptal)');return;}if(P.tpCast>0){P.tpCast=0;msg('Portal iptal edildi');return;}P.tpCast=2.5;ringFx(P.x,P.z,0x3fe0cc,.3,1.5,2.5);sfx('portal');msg('Portal açılıyor…');}
 function cine(t){const c=$('#cine');c.classList.add('on');cam.zoomT=.78;setTimeout(()=>{c.classList.remove('on');cam.zoomT=1;},t*1000);}
 let RLB=null;
+function deathCheckpoint470(z,p){
+ if(!realFloor(z)||!Number.isInteger(z.floor)||z.floor<1||z.floor>MAXFLOOR)return 0;
+ const act=floorAct(z.floor),start=act*FLOORS_PER_ACT+1,limit=ckptOf(z.floor);
+ const saved=p.ckpt?.[act];
+ // Missing or malformed checkpoint metadata falls back inside the correct region.
+ return Number.isInteger(saved)&&saved>=start&&floorAct(saved)===act&&isCkpt(saved)?Math.min(limit,saved):start;
+}
 function playerDie(){if(P.dead)return;rumble(1,1,600);P.dead=true;P.hp=0;sfx('die');sfx('p_die');after(.8,()=>sfx('vo_lose'));shake(.6);if(P.riding)dismount();const xl=Math.floor(P.xp*.08),gl=Math.floor(P.gold*.1);P.xp-=xl;P.gold-=gl;
- $('#deadT').textContent=`${P.lastKiller?P.lastKiller+' seni öldürdü. ':''}${xl} tecrübe ve ${gl} altın kaybettin.`;P.deathF=Z.kind==='dungeon'?Z.floor:0;{const b=$('#bCk');if(P.deathF){const c=Math.min(ckptOf(P.deathF),P.ckpt[floorAct(P.deathF)]||1);b.dataset.f=c;b.textContent=`Kontrol noktasından devam · ${floorFF(c)}. kat`;b.classList.remove('hide');}else b.classList.add('hide');}$('#deadO').classList.remove('hide');for(let i=0;i<6;i++)spawnDebris(P.x,1,P.z,R(-3,3),R(3,6),R(-3,3),'gore',0x6a0a0a);P.rig.root.visible=false;save();}
+ $('#deadT').textContent=`${P.lastKiller?P.lastKiller+' seni öldürdü. ':''}${xl} tecrübe ve ${gl} altın kaybettin.`;$('#atl7')?.remove();P.deathF=realFloor(Z)?Z.floor:0;{const b=$('#bCk'),c=deathCheckpoint470(Z,P);b.classList.toggle('hide',!c);
+ if(c){b.dataset.f=c;b.textContent=`Kontrol noktasından devam · ${floorFF(c)}. kat`;}else delete b.dataset.f;}$('#deadO').classList.remove('hide');for(let i=0;i<6;i++)spawnDebris(P.x,1,P.z,R(-3,3),R(3,6),R(-3,3),'gore',0x6a0a0a);P.rig.root.visible=false;save();}
 function respawn(){P.dead=false;P.rig.root.visible=true;calcStats();P.hp=ST.maxHp;P.mp=ST.rage?0:ST.maxMp;P.es=ST.maxEs;P.ail={chill:0,frozen:0,ign:0,ignD:0,shock:0};P.ret=null;$('#deadO').classList.add('hide');switchZone(TOWN,{x:30,z:32.8});}
 
 /* ---------- input ---------- */
@@ -87,7 +95,7 @@ $('#ctx').addEventListener('pointerdown',e=>{e.preventDefault();const it=nearest
 $('#bMnt').onclick=()=>{if(P.mount)toggleMount();else msg('Önce ahırdan bir binek al');};
 $('#bInv').onclick=()=>togglePanel('inv');$('#upq').onclick=()=>{smartEquip();$('#upq').classList.remove('on');};$('#pka').onclick=pickAll;$('#bNet').onclick=()=>togglePanel('net');$('#bSk2').onclick=()=>togglePanel('skills');$('#bPas2').onclick=()=>togglePanel('pas');$('#bSk').onclick=()=>togglePanel('skills');$('#bPas').onclick=()=>togglePanel('pas');$('#bSet').onclick=()=>togglePanel('set');$('#pClose').onclick=()=>closePanel();
 $('#bFs').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}};
-$('#bRes').onclick=()=>respawn();$('#bCk').onclick=()=>{const f=+$('#bCk').dataset.f||1;respawn();enterFloor(f);};
+$('#bRes').onclick=()=>respawn();$('#bCk').onclick=()=>{if(!P?.dead)return;const f=deathCheckpoint470(Z,P);if(!f)return;respawn();enterFloor(f);};
 function flask(i){if(P.dead||P.fl[i]<1)return;if(i===0&&P.hp>=ST.maxHp-1&&P.hot<=0)return;P.fl[i]--;sfx('pick');if(i===0){P.hot=1.2;P.hotA=ST.maxHp*flaskHeal()/1.2;P.ail.ign=0;}else{P.mot=1.2;P.motA=(ST.rage?50:ST.maxMp*.6)/1.2;P.ail.chill=0;}
  sparks(P.x,1,P.z,i?[[.4,.6,1]]:[[1,.3,.3]],14,2,.6,.1,-1);flaskFx(i);sfx('drink');uFlask(i);ringFx(P.x,P.z,i?0x4a8aff:0xff3a30,.3,1.6,.5);}
 

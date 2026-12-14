@@ -238,4 +238,4 @@ townStation('ward',34,31,0xb070ff,'Gardırop','Kozmetik · unvan',()=>openX('war
 
 window.__x={enterKuyu,openX,EV,say,makeUnique,BFX,runeSet,achCheck,qEnsure,get Z(){return Z},get P(){return P},spawnEnemy,bossMech,skillInst,PACTS,pactOpen,netRevived};
 
-{const _pd=playerDie;playerDie=function(){_pd();try{const b=$('#bCk');if(b)b.classList.toggle('hide',!!(Z&&Z.kuyu));}catch(e){}};}
+{const _pd=playerDie;playerDie=function(){_pd();try{const b=$('#bCk');if(b&&Z?.kuyu)b.classList.add('hide');}catch(e){}};}
