@@ -32,7 +32,9 @@ async def one(FLOOR):
         clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
         await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
         await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
-        await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
+        await pg.evaluate("()=>document.querySelector('#cGo').click()")
+        if FLOOR!='intro': await pg.locator('#shipIntro176 .shipSkip176').click(timeout=60000)
+        await pg.wait_for_timeout(5000); await ev(clean)
         if FLOOR!='intro': await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)  # kale = gerçek oynanış (giriş sinematiği ayrı senaryo: intro)
         if FLOOR not in('town','intro'):
             await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(6000); await ev(clean)

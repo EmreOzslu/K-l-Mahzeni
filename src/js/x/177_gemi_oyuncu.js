@@ -90,7 +90,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   const allowedGuide=new Set(['kg_base','kg_boots','kg_gloves']);
   // Portre seçimi sırasında rig yok. startGame daha sonra sıradan 1. seviye
   // göğüslük verir. Burada eşya üretmeden, kol ve ayaktaki başlangıç katmanlarını da seç.
-  if(!guide&&!preview){
+  if(!guide&&(!preview||role==='passenger')){
    const pt={},kafes=[];
    copy.traverse(o=>{if(o.isMesh){pt[o.name]=o;if(o.name.startsWith('kafes_'))kafes.push(o);}});
    look170(pt,kafes,{armor:{il:1,rar:0}},false);
@@ -100,13 +100,44 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    if(!o.isMesh)return;
    if(o.skeleton)skeletons.add(o.skeleton);
    if(guide)o.visible=allowedGuide.has(o.name);
-   else if(parts.has(o.name))o.visible=parts.get(o.name);
+   else if(role==='hero'&&parts.has(o.name))o.visible=parts.get(o.name);
 
    if(!o.visible)return;
    const src=o.material,baseGuide=guide&&o.name==='kg_base';
    const assign=z=>{
     let entry=cachedMat.get(z);if(!entry){entry={};cachedMat.set(z,entry);}
-    const slot=baseGuide?'base':'common';return entry[slot]||(entry[slot]=skinCopy(z,guide,baseGuide));
+    const slot=baseGuide?'base':guide?'common':o.name;
+    if(entry[slot])return entry[slot];
+    const m=entry[slot]=skinCopy(z,guide,baseGuide);
+    if(!guide&&m.color){
+     if(slot.startsWith('kg_start_')||slot==='kg_shoes'){
+      m.emissive?.setHex(0);m.metalness=0;
+      m.onBeforeCompile=sh=>{
+       sh.fragmentShader=sh.fragmentShader.replace('#include <map_fragment>',`
+        #ifdef USE_MAP
+         vec3 dye=texture2D(map,vUv).rgb;
+         float weave=dot(dye,vec3(.2126,.7152,.0722));
+         diffuseColor.rgb*=.15+1.7*weave;
+         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.32,.20,.085),smoothstep(.52,.85,weave)*.66);
+        #endif`);
+      };
+      m.customProgramCacheKey=()=>'voyage-dyed-wool-526';
+     }
+     if(slot==='kg_start_armor')m.color.multiply(C(0x597998));
+     if(slot==='kg_start_gloves'||slot==='kg_shoes')m.color.multiply(C(0x704932));
+     if(slot==='kg_start_boots')m.color.multiply(C(0x98866a));
+     if(slot==='kg_base'){
+      // Tezgahta boyanmış kumaş, yüz atlasının rengini değiştirme.
+      m.onBeforeCompile=sh=>{
+       sh.vertexShader='varying float cloth526;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\ncloth526=1.-smoothstep(1.38,1.47,position.y);');
+       sh.fragmentShader='varying float cloth526;\n'+sh.fragmentShader.replace('#include <map_fragment>',
+        '#include <map_fragment>\ndiffuseColor.rgb*=mix(vec3(1.),vec3(.19,.26,.34),cloth526);');
+      };
+      m.customProgramCacheKey=()=>'ship-linen-526';
+     }
+    }
+    return m;
    };
    o.material=Array.isArray(src)?src.map(assign):assign(src);o.castShadow=false;
   });
@@ -115,7 +146,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   if(baseGeo?.boundingBox)bbox.copy(baseGeo.boundingBox);else bbox.setFromObject(copy);
   const size=bbox.max.y-bbox.min.y,k=(presets[key]||1.76)/Math.max(1.2,size);
   copy.scale.multiplyScalar(k);copy.position.y-=bbox.min.y*k;
-  const data={copy,bones,rest,base,guide,armSign:1};
+  const data={copy,baseY:copy.position.y,bones,rest,base,guide,armSign:1};
   copy.updateMatrixWorld(true);
   if(bones.upperarm_l&&bones.upperarm_r){
    const lx=bones.upperarm_l.getWorldPosition(new T.Vector3()).x,rx=bones.upperarm_r.getWorldPosition(new T.Vector3()).x;
@@ -221,11 +252,135 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
   target.getWorldPosition(foil);a.copy.worldToLocal(foil);
   return Math.max(-1,Math.min(1,foil.x/Math.max(.25,Math.hypot(foil.x,foil.z)*.63)));
  }
+ // ACCAD Open Motion Project, The Ohio State University · CC BY 3.0
+ // https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data
+ // https://creativecommons.org/licenses/by/3.0/ · 419 uyarlaması, kök izi alınmaz.
+ const takes=new Map(),crew=[],extras=new T.Group();
+ extras.name='Yolcular';
+ const stop=new AbortController();
+ if(!reducedMotion&&typeof fetch==='function')fetch('assets/hareket/talim416/p10.json',{signal:stop.signal})
+ .then(r=>r.ok?r.json():null).then(pack=>{
+  if(closed||pack?.id!=='sovalye'||pack.v!==1)return;
+  for(const {id,kemik,clip:c} of pack.items){
+   if(!/^accad419_(a3|a4|a7|b1|b2)$/.test(id)||!Number.isInteger(c.n)||c.n<2||c.n>256)continue;
+   const tracks=[];
+   for(const [i,w,str] of c.t){
+    const name=kemik[i];
+    if(w!==4||!(/^(spine_0[123]|neck_01|head|thigh_[lr]|calf_[lr]|foot_[lr])$/.test(name))||str.length!==4*Math.ceil(c.n*8/3))continue;
+    const raw=atob(str),a=new Int16Array(c.n*4);
+    if(raw.length!==a.length*2)continue;
+    for(let j=0;j<a.length;j++)a[j]=raw.charCodeAt(2*j)|(raw.charCodeAt(2*j+1)<<8);
+    tracks.push({name,a,leg:/^(thigh|calf|foot)/.test(name),face:name==='neck_01'||name==='head'});
+   }
+   takes.set(id.slice(9),{n:c.n,tracks});
+  }
+  extras.userData.takes=takes.size;
+ }).catch(()=>{}); // Hareket paketi yokken sahnenin kendi pozları sürer.
+ const deltaQ=new T.Quaternion();
+ function motion(a,id,u,mix,walk=false){
+  const c=takes.get(id);if(!c||!a||mix<=0)return;
+  const f=clamp(u)*(c.n-1),j=Math.min(c.n-2,Math.floor(f));
+  for(const tr of c.tracks){
+   const b=a.bones[tr.name];if(!b||tr.leg&&!walk)continue;
+   const data=tr.a;
+   quat173(q,data,j*4).normalize().slerp(quat173(q2,data,j*4+4).normalize(),f-j);
+   // Kayıttaki kalça açısı güverte pozundan farklı. İlk kareye göre
+   // göreli dönüş uygula, aksi halde iki diz de geriye katlanır.
+   quat173(q2,data,0).normalize().invert().multiply(q);
+   b.quaternion.multiply(deltaQ.identity().slerp(q2,mix*(tr.face?.64:tr.leg?.68:1)));
+  }
+ }
+ function bend(a,k,n,x,y,z){
+  a.bones[n]?.quaternion.multiply(q.setFromEuler(eul.set(x*k,y*k,z*k)));
+ }
+ function pose(a,k,b,c,x,y,z){
+  if(!a.bones[b])return;
+  deltaQ.copy(a.bones[b].quaternion);
+  aim(a,b,c,x,y,z);
+  a.bones[b].quaternion.slerp(deltaQ,1-k);
+  a.bones[b].updateWorldMatrix(false,true);
+ }
+ function seated(a,k,doze,side){
+  // Dizler önde, bir ayak geri çekilmiş. Ayakta duruşa kesintisiz karışır.
+  if(!k)return;
+  bend(a,k,'spine_02',-.14+.15*doze,side*.04,side*.06);
+  bend(a,k,'neck_01',doze*.19,side*.12,0);
+  bend(a,k,'head',.06+doze*.25,side*.08,side*.13*doze);
+  for(const d of ['l','r']){
+   const s=d==='l'?a.armSign:-a.armSign;
+   const pull=s===side;
+   pose(a,k,'thigh_'+d,'calf_'+d,s*.32,pull?.11:-.045,1);
+   pose(a,k,'calf_'+d,'foot_'+d,s*.04,-1,pull?-.11:.42);
+   pose(a,k,'foot_'+d,'ball_'+d,0,-.22,1);
+   pose(a,k,'upperarm_'+d,'lowerarm_'+d,s*.17,-1,.43);
+   pose(a,k,'lowerarm_'+d,'hand_'+d,-s*.45,-.32,.93);
+  }
+ }
+ // Ayağın tabana en yakın noktasını ölç, yalnız rig kopyasının yüksekliğini düzelt.
+ const sole=new T.Vector3(),inv=new T.Matrix4();
+ function ground(a,weight){
+  a.copy.position.y=a.baseY;
+  if(weight<=0||!a.bones.foot_l||!a.bones.foot_r)return;
+  a.copy.updateWorldMatrix(true,true);
+  inv.copy(a.copy.parent.matrixWorld).invert();
+  let floor=Infinity;
+  for(const name of ['foot_l','foot_r','ball_l','ball_r']){
+   const b=a.bones[name];if(!b)continue;
+   floor=Math.min(floor,sole.setFromMatrixPosition(b.matrixWorld).applyMatrix4(inv).y-(name[0]==='f'?.084:.031));
+  }
+  a.copy.position.y-=Math.min(.21,Math.max(-.15,floor))*weight;
+ }
+ const seats=[[-1.83,-.45,1.46],[-1.64,1.98,2.38],[.58,1.94,3.45],[1.84,.42,-1.81]];
+ const stations=[[-3.42,-2.65,-1.1],[2.8,-6.85,2.7],[3.9,1.2,1.4],[-2,-8.4,-2.5]];
+ function passengers(source,key,first){
+  for(let i=first;i<4;i+=2){
+   const node=new T.Group(),a=actor(source,node,'passenger',key);
+   if(!a)continue;
+   node.name='Yolcu '+(i+1);extras.add(node);
+   node.scale.setScalar([.96,1.03,.91,1][i]);
+   for(const name of ['kg_armor','kg_start_armor','kg_gloves','kg_boots']){
+    const m=a.copy.getObjectByName(name)?.material;
+    if(m?.color)m.color.copy(C([0x41524a,0x72372c,0x773e2e,0x413958][i]));
+   }
+   crew.push({a,node,i});
+  }
+ }
+ function ensemble(time){
+  const below=time<19.14;
+  for(const {a,node,i} of crew){
+   const [x,z,yaw]=(below?seats:stations)[i],s=i%2?1:-1;
+   node.position.set(x,below?-1.60-.49*node.scale.x:.032,z);
+   node.rotation.y=yaw;
+   const t=reducedMotion?0:time+i*1.34,wake=smooth((time-5-i*1.13)/2.5);
+   restTurn(a,'spine_01',0,0,0);restTurn(a,'spine_02',.021*Math.sin(t*2),0,.035*s);
+   restTurn(a,'spine_03',0,.06*Math.sin(t*.77),0);
+   restTurn(a,'neck_01',0,0,0);restTurn(a,'head',.10,.18*s*wake,0);
+   for(const d of ['l','r']){
+    const sign=d==='l'?a.armSign:-a.armSign;
+    aim(a,'upperarm_'+d,'lowerarm_'+d,sign*.22,-1,.08);
+    aim(a,'lowerarm_'+d,'hand_'+d,-sign*.22,-1,.31);
+    aim(a,'thigh_'+d,'calf_'+d,sign*.15,-1,.10);
+    aim(a,'calf_'+d,'foot_'+d,0,-1,-.13);
+    aim(a,'foot_'+d,'ball_'+d,0,-.2,1);
+   }
+   if(below)seated(a,1,1-wake*.78,s);
+   else{
+    const bend=.5+.45*Math.sin(t*1.3);
+    restTurn(a,'spine_02',.055+bend*.068,.1*s,.032*s);
+    if(i===1||i===2){
+     aim(a,'upperarm_l','lowerarm_l',.22,-.83,.45);
+     aim(a,'lowerarm_l','hand_l',-.64,-.42+.62*bend,.48);
+    }
+   }
+   const u=(t%9)/9;
+   motion(a,i%2?'a4':'a3',u,Math.sin(Math.PI*u)*(below?.45*wake:.94));
+  }
+ }
  function update({beat,time=0,elapsed=0,mouth=0,phase=0,speaking=false,voiced=false,shot,index=-1,heroStep=0,thyraStep=0,bracing=0,hClimb=0,tClimb=0}={}){
   if(closed)return;
   const hold=beat==='hold'||shot==='wake',rise=beat==='rise'||shot==='rise',call=beat==='call'&&!rise;
   const deck=beat==='deck'||beat==='look',harbor=beat==='harbor'||beat==='land';
-  shown(H,true);shown(W,!hold);
+  shown(H,true);shown(W,true);ensemble(time);
   const i=index>=0&&index<13?index:(hold?0:rise?2:call?1:deck?3:12),p=clamp(phase);
   const cut=i!==lastShot,dt=Math.min(.08,Math.max(.004,time-lastTime));
   if(cut){lastShot=i;jawSmooth=0;roundSmooth=0;voiceLevel=0;if(W?.face)W.face.fill(0);}lastTime=time;
@@ -274,7 +429,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
    const a=H,inMotion=reducedMotion?0:heroStep*(1-.65*Math.abs(hClimb));
    const foilLook=eyeToward(a,thyra),down=i===6?.16:i===11?.075:.035;
    const caution=i===6||i===11?answer:0,breath=reducedMotion?0:.021*Math.sin(time*2.38);
-   a.copy.position.x=-.012*answer;
+   a.copy.position.x=-.012*answer;restTurn(a,'spine_01',0,0,0);
    restTurn(a,'spine_02',.026*inhale+breath+(rise?.20*answer:0)+.11*bracing,-.04*caution,.047*answer);
    restTurn(a,'spine_03',ocean+.048*caution+.054*acknowledge,.065*answer*foilLook,-.019*answer);
    restTurn(a,'neck_01',down*.43*answer+.084*acknowledge,.092*answer*foilLook,0);
@@ -283,14 +438,14 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
     const sign=d==='l'?a.armSign:-a.armSign,move=inMotion*sign;
     const lift=Math.max(0,hClimb*(d==='l'?1:-1));
     const support=Math.min(1,bracing*(d==='l'?.70:.25)),brace=(d==='r'?caution:answer*.20)+support;
-    aim(a,'upperarm_'+d,'lowerarm_'+d,sign*(.17+.11*brace+.38*support),-1,.24*move+.17*brace-.48*support);
-    aim(a,'lowerarm_'+d,'hand_'+d,sign*(.076-.20*brace),-1+.14*brace,.15+.28*move+.29*brace-.43*support);
+    aim(a,'upperarm_'+d,'lowerarm_'+d,sign*(.17+.11*brace+.38*support),-1,-.42*move+.17*brace-.48*support);
+    aim(a,'lowerarm_'+d,'hand_'+d,sign*(.076-.20*brace),-1+.14*brace,.18-.43*move+.29*brace-.43*support);
     aim(a,'thigh_'+d,'calf_'+d,sign*.062,-1,move*.35+.048*answer+.46*bracing+.75*lift);
     aim(a,'calf_'+d,'foot_'+d,0,-1,-Math.max(0,-move)*.50-.61*bracing-.88*lift);
     aim(a,'foot_'+d,'ball_'+d,0,-.20,1);
    }
   }
-  if(W&&!hold){
+  if(W){
    const a=W,gait=reducedMotion?0:thyraStep;
    const ey=eyeToward(a,hero),look=gaze>=0?gaze*(Math.abs(ey)<.11?.32:ey):gaze*(i===9?.91:.66);
    const sway=(.017+ocean)*weight,eyeSide=Math.abs(ey)<.11?.32:ey;
@@ -304,8 +459,8 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
     const stepLift=Math.max(0,tClimb*(left?1:-1));
     // Sol el sözün yönünü gösterir; sağ el ışığın ağırlığını taşır.
     const self=left?namePalm:0,lift=left?(beckon+point+guard+.61*self):lanternLift*.72,reach=left?point:0;
-    aim(a,'upperarm_'+d,'lowerarm_'+d,s*(.12+.31*reach+.10*beckon+.095*self),-1+lift*.60,.12+.50*lift+.24*swing);
-    aim(a,'lowerarm_'+d,'hand_'+d,s*(.041+.26*reach-.28*(left?guard:0)-.68*self),-1+lift*1.21+.43*self,.16+.99*lift+.24*swing);
+    aim(a,'upperarm_'+d,'lowerarm_'+d,s*(.12+.31*reach+.10*beckon+.095*self),-1+lift*.60,.12+.50*lift-.35*swing);
+    aim(a,'lowerarm_'+d,'hand_'+d,s*(.041+.26*reach-.28*(left?guard:0)-.68*self),-1+lift*1.21+.43*self,.16+.99*lift-.33*swing);
     restTurn(a,'hand_'+d,.09-.21*reach+.16*(left?guard:0)-.16*self,left?.23*beckon:0,-s*(.039+.22*reach+.092*beckon+.17*self));
     for(const name of ['middle','index','ring','pinky']){
      const open=left?(beckon*.78+(name==='index'?point*.91:point*.13)):0;
@@ -338,23 +493,43 @@ function makeShipActors177({heroClass,player,reducedMotion=false}={}){
     a.face[3]=left;a.face[4]=right;a.face[5]=Math.max(-1,Math.min(1,(look+.54*eyeSide*nameEyes)*.76));a.face[6]=amp*.37*crest;
    }
   }
+  if(H){
+   const k=1-smooth((time-12.86)/1.29);
+   seated(H,k,1-smooth((time-4.45)/2.3),1);
+   motion(H,'a7',.62+.38*clamp((time-12.52)/1.63),.35*smooth((time-11.7)/.82)*k);
+   const walk=(time-14.15)/2.48;
+   if(walk>0&&walk<1)motion(H,'b1',walk*.42,.89*smooth(walk*7)*smooth((1-walk)*7),true);
+   const halt=(time-19.14)/5.16;
+   if(halt>0&&halt<1)motion(H,'b2',.17+.83*halt,.65*smooth(halt*6)*smooth((1-halt)*5),true);
+   ground(H,(1-k)*(1-Math.abs(hClimb)*.55));
+  }
+  if(W){
+   ground(W,1);
+   const reach=smooth((time-3.6)/.35)*(1-smooth((time-4.66)/.74));
+   if(reach){
+    aim(W,'upperarm_l','lowerarm_l',-.13,-1+.79*reach,.12+.64*reach);
+    aim(W,'lowerarm_l','hand_l',-.97*reach,-1+reach,.17+.42*reach);
+   }
+   const u=(time-18.5)/5.8;
+   if(u>0&&u<1)motion(W,'b2',u,.57*Math.sin(Math.PI*u),true);
+  }
  }
  const heroReady=obtain(heroClass).then(source=>{
-  if(source&&!closed){H=actor(source,hero,'hero',heroClass);}
+  if(source&&!closed){H=actor(source,hero,'hero',heroClass);passengers(source,heroClass,0);}
  });
  const thyraReady=obtain('cadi').then(guide=>{
-  if(guide&&!closed){W=actor(guide,thyra,'guide','cadi');if(W){props(W);face(W);}}
+  if(guide&&!closed){W=actor(guide,thyra,'guide','cadi');if(W){props(W);face(W);passengers(guide,'cadi',1);}}
  });
  const ready=Promise.allSettled([heroReady,thyraReady]).then(out=>{
   for(const k of out)if(k.status==='rejected')console.warn('gemi177 oyuncu',k.reason);
   return {hero:!!H,thyra:!!W&&!!W.face};
  });
  function dispose(){
-  if(closed)return;closed=true;
+  if(closed)return;closed=true;stop.abort();extras.removeFromParent();extras.clear();
   for(const o of [hero,thyra]){o.removeFromParent();o.clear();}
   for(const k of skeletons)k.dispose();
   for(const k of ownedMaterials)k.dispose();
   for(const k of ownedGeometries)k.dispose();
  }
- return {hero,thyra,update,dispose,ready,get heroPelvis(){return (presets[heroClass]||1.76)*.49;}};
+ return {hero,thyra,extras,update,dispose,ready,get heroPelvis(){return (presets[heroClass]||1.76)*.49;}};
 }
