@@ -21339,16 +21339,25 @@ XTICK.push(dt=>{if(!P||P.dead||P.roll>0||P.leap||P.dashS||!Z||Z.kind==='town'||!
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){try{if(src&&src.x!=null&&!src.net&&P&&Z&&Z.grid&&Z.kind!=='town'&&Z.enemies&&Z.enemies.indexOf(src)>=0&&kind==='attack'&&dist(src.x,src.z,P.x,P.z)<4&&!losClear(src.x,src.z,P.x,P.z))return;}catch(x){}return _eh.apply(this,arguments);};}
 /* güvence: kat kurulunca ulaşılabilirlik taraması; bir dekor dairesi herhangi bir alanı (köşe cebi dâhil) kesiyorsa o dairenin çarpışması kaldırılır */
 function colFix10(z){if(!z||!z.col10||!z.col10.length||!z.start||!z.grid)return;const W=z.W,H=z.H,r=.3;
- const hitC=(x,y)=>{const cx=x+.5,cy=y+.5,L=z.colG10.get(y*4096+x);if(L)for(const c of L)if(!c.off&&Math.hypot(c.x-cx,c.z-cy)<c.r+r*.85-.05)return c;return null;};
- const freeG=(x,y)=>{const cx=x+.5,cy=y+.5;return!(solid(cx-r,cy-r)||solid(cx+r,cy-r)||solid(cx-r,cy+r)||solid(cx+r,cy+r));};
- /* bileşen etiketleme: col=false → dekorsuz bağlı bölgeler; col=true → dekorlu parçalar. Başlangıçtan bağımsız (kilitli kısımlar dâhil). */
- const label=col=>{const lab=new Int32Array(W*H).fill(-1),size=[];let id=0;const q=[];
-  for(let s=0;s<W*H;s++){if(lab[s]>=0)continue;const sx=s%W,sy=(s/W)|0;if(!freeG(sx,sy)||(col&&hitC(sx,sy)))continue;lab[s]=id;q.push(s);let n=0;
-   while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;n++;for(let k=0;k<4;k++){const nx=x+(k===0?1:k===1?-1:0),ny=y+(k===2?1:k===3?-1:0);if(nx<0||ny<0||nx>=W||ny>=H)continue;const j=ny*W+nx;if(lab[j]>=0||!freeG(nx,ny)||(col&&hitC(nx,ny)))continue;lab[j]=id;q.push(j);}}size.push(n);id++;}return{lab,size};};
- const prevZ=Z;Z=z;try{const A=label(false);for(let it=0;it<6;it++){const B=label(true);
-  /* her dekorsuz bölgede en büyük dekorlu parça ana parçadır; diğer parçalar dekorla kesilmiş ceplerdir */
-  const best=new Map();for(let i=0;i<W*H;i++){const b=B.lab[i];if(b<0)continue;const a=A.lab[i],cur=best.get(a);if(cur==null||B.size[b]>B.size[cur])best.set(a,b);}
-  let n=0;for(let i=0;i<W*H;i++){const b=B.lab[i];if(b<0||b===best.get(A.lab[i]))continue;const x=i%W,y=(i/W)|0;
+ const hitC=(x,y)=>{const cx=x+.5,cy=y+.5,L=z.colG10.get(y*4096+x);if(L)for(const c of L)if(!c.off&&Math.hypot(c.x-cx,c.z-cy)<c.r+r*.85-.05)return true;return false;};
+ const N=W*H,free=new Uint8Array(N),decor=new Uint8Array(N),q=[];
+ /* .5±.3 lands in the same grid cell with solid(). Sample once per cell,
+    reuse across passes. Decor can change between searches, never inside one. */
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)free[y*W+x]=cellAt(z,x,y)===0;
+ const freePass=(i,x,y,col)=>{
+  if(!free[i])return false;
+  if(!col)return true;
+  let d=decor[i];if(!d)decor[i]=d=hitC(x,y)?2:1;
+  return d===1;
+ };
+ /* Statically free and decor-filtered searches keep their original order. */
+ const label=col=>{if(col)decor.fill(0);const lab=new Int32Array(N).fill(-1),size=[];let id=0;
+  for(let s=0;s<N;s++){if(lab[s]>=0)continue;const sx=s%W,sy=(s/W)|0;if(!freePass(s,sx,sy,col))continue;lab[s]=id;q.push(s);let n=0;
+   while(q.length){const i=q.pop(),x=i%W,y=(i/W)|0;n++;for(let k=0;k<4;k++){const nx=x+(k===0?1:k===1?-1:0),ny=y+(k===2?1:k===3?-1:0);if(nx<0||ny<0||nx>=W||ny>=H)continue;const j=ny*W+nx;if(lab[j]>=0||!freePass(j,nx,ny,col))continue;lab[j]=id;q.push(j);}}size.push(n);id++;}return{lab,size};};
+ const prevZ=Z;Z=z;try{const A=label(false),best=new Int32Array(A.size.length);for(let it=0;it<6;it++){const B=label(true);
+  /* Dense component IDs let us avoid a Map allocation on repeat searches. */
+  best.fill(-1);for(let i=0;i<N;i++){const b=B.lab[i];if(b<0)continue;const a=A.lab[i],cur=best[a];if(cur<0||B.size[b]>B.size[cur])best[a]=b;}
+  let n=0;for(let i=0;i<N;i++){const b=B.lab[i];if(b<0||b===best[A.lab[i]])continue;const x=i%W,y=(i/W)|0;
    for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){const L=z.colG10.get((y+j)*4096+x+k);if(L)for(const c of L)if(!c.off){c.off=1;n++;}}}
   if(!n)break;}}finally{Z=prevZ;}}
 {const _ef=enterFloor;enterFloor=function(){const b=Z;const r=_ef.apply(this,arguments);try{if(Z!==b)colFix10(Z);}catch(e){console.warn('col10',e);}return r;};}
@@ -27141,7 +27150,20 @@ function setFind26(b,q){q=(q||'').trim().toLocaleLowerCase('tr');b.classList.tog
  for(const r of rows){if(r.classList.contains('tabs15'))continue;if(!q){r.classList.remove('h26');continue;}const m=!r.classList.contains('sub')&&(r.textContent||'').toLocaleLowerCase('tr').includes(q);r.classList.toggle('h26',!m);if(m)n++;}
  b.querySelectorAll('details.adv15').forEach(d=>{if(q){d.open=true;d.querySelectorAll('.li,.clw').forEach(r=>r.classList.toggle('h26',!(r.textContent||'').toLocaleLowerCase('tr').includes(q)));}});
  const z=b.querySelector('.nf26');if(z)z.style.display=q&&!n?'':'none';}
-const SQ26={q:''};
+const SQ26={q:'',body:null,clickTimer:0};
+function settingsClick26(body){
+ if(SQ26.body===body)return;
+ SQ26.body=body;
+ body.addEventListener('click',()=>{
+  if(SQ26.clickTimer)return;
+  SQ26.clickTimer=setTimeout(()=>{
+   SQ26.clickTimer=0;
+   if(PANEL==='set'&&SQ26.body===body){
+    setNorm26(body);if(SQ26.q)setFind26(body,SQ26.q);
+   }
+  },0);
+ });
+}
 if(SET.bat14){SET.bat=true;SET.bat14=false;try{saveSet();}catch(e){}}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{
  const ph=document.querySelector('#panel .ph');if(ph){
@@ -27149,18 +27171,18 @@ if(SET.bat14){SET.bat=true;SET.bat14=false;try{saveSet();}catch(e){}}
   bk.style.display=NAV26.length?'':'none';const T=$('#pTabs');if(T)T.classList.toggle('e26',!T.querySelector('[data-tab]'));}
  if(PANEL)LT26[navKey26()]=PTAB;
  const body=$('#pBody');
- if(PANEL==='set'&&body){setNorm26(body);const b14=body.querySelector('.bat14');if(b14)b14.remove();
+ if(PANEL==='set'&&body){settingsClick26(body);setNorm26(body);const b14=body.querySelector('.bat14');if(b14)b14.remove();
   if(!body.querySelector('.sq26')){const w=document.createElement('div');w.className='sq26';w.innerHTML='<input placeholder="Ayarlarda ara: ses, titreşim, kalite, kayıt…" autocomplete="off"><span class="nf26" style="display:none">Eşleşen ayar yok</span>';
    const bar=body.querySelector('.tabs15');if(bar)bar.after(w);else body.prepend(w);const i=w.querySelector('input');i.value=SQ26.q;i.oninput=()=>{SQ26.q=i.value;setFind26(body,i.value);};
-   body.addEventListener('click',()=>setTimeout(()=>{if(PANEL==='set'){setNorm26(body);if(SQ26.q)setFind26(body,SQ26.q);}},0));}
+  }
   if(SQ26.q)setFind26(body,SQ26.q);}
  if(body&&PANEL&&!document.body.classList.contains('mob')&&!PAD.glyph&&!body.querySelector('.kb26')){const n=$('#pTabs')?$('#pTabs').querySelectorAll('[data-tab]').length:0;
   body.insertAdjacentHTML('beforeend',`<div class="kb26">${n>1?'<span><b>Q</b>/<b>E</b> sekme</span><span><b>1–9</b> sekme seç</span>':''}${NAV26.length?'<span><b>⌫</b> geri</span>':''}<span><b>B</b> menü</span><span><b>Esc</b> kapat</span></div>`);}
  }catch(e){console.warn('ux26',e);}return r;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.tabs15 [data-st]');if(b&&SQ26.q){SQ26.q='';const body=$('#pBody'),i=body&&body.querySelector('.sq26 input');if(i)i.value='';if(body)setFind26(body,'');}});
 /* ---------- U6 klavye ---------- */
-function tabStep26(d,abs){if(PANEL==='set'){const bar=document.querySelector('#pBody .tabs15');if(bar){const T=[...bar.querySelectorAll('[data-st]')];const i=T.findIndex(t=>t.classList.contains('on'));const n=abs!=null?T[abs]:T[(i+d+T.length)%T.length];if(n)n.click();return;}}
- const T=[...document.querySelectorAll('#pTabs [data-tab]')].filter(t=>!t.classList.contains('hide'));if(!T.length)return;const i=T.findIndex(t=>t.classList.contains('on'));const n=abs!=null?T[abs]:T[(i+d+T.length)%T.length];if(n)n.click();}
+function tabStep26(d,abs){if(PANEL==='set'){const bar=document.querySelector('#pBody .tabs15');if(bar){const T=[...bar.querySelectorAll('[data-st]')];const i=T.findIndex(t=>t.classList.contains('on'));const n=abs!=null?T[abs]:T[i<0?(d<0?T.length-1:0):(i+d+T.length)%T.length];if(n)n.click();return;}}
+ const T=[...document.querySelectorAll('#pTabs [data-tab]')].filter(t=>!t.classList.contains('hide'));if(!T.length)return;const i=T.findIndex(t=>t.classList.contains('on'));const n=abs!=null?T[abs]:T[i<0?(d<0?T.length-1:0):(i+d+T.length)%T.length];if(n)n.click();}
 addEventListener('keydown',e=>{if(MODE!=='play')return;const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;const c=e.code;
  if(c==='KeyB'&&!e.ctrlKey&&!e.metaKey&&!Object.values(SET.kb12||{}).includes('KeyB')){e.preventDefault();e.stopImmediatePropagation();hubToggle26();return;}
  if(!PANEL)return;let hit=true;
@@ -32833,16 +32855,42 @@ XTICK.push(dt=>{try{if(typeof K21==='undefined'||!K21.cage||Z!==TOWN||MODE!=='pl
 /* ---------- 4) sürüklenebilir savaş tuşları ---------- */
 const BT77={ids:['s0','s1','s2','s3','s4','sR','sT','mpot','mpot2','bInv'],on:false,drag:null};
 function btApply77(){const M=SET.btn77||{};for(const id of BT77.ids){const e=document.getElementById(id);if(!e)continue;const v=M[id];e.style.translate=v?`${v[0]}px ${v[1]}px`:'';}}
-function btEdit77(on){BT77.on=on;document.body.classList.toggle('drag77',on);let bar=document.getElementById('bt77');
+const BTSEL77=BT77.ids.map(i=>'#'+i).join(',');
+function btCancel77(){
+ if(!BT77.drag)return false;
+ BT77.drag=null;btApply77();return true;
+}
+function btEdit77(on){if(!on)btCancel77();BT77.on=on;document.body.classList.toggle('drag77',on);let bar=document.getElementById('bt77');
  if(on){try{closePanel();}catch(e){}if(!bar){bar=document.createElement('div');bar.id='bt77';bar.innerHTML=`<small>${T76('btnd')}</small><button class="btn sm" data-bt77="reset">${T76('reset')}</button><button class="btn sm pri" data-bt77="done">${T76('done')}</button>`;document.body.appendChild(bar);}bar.style.display='';}
  else if(bar)bar.style.display='none';}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bt77]');if(!b)return;e.stopPropagation();const k=b.dataset.bt77;
- if(k==='edit')btEdit77(true);else if(k==='done'){btEdit77(false);try{saveSet();}catch(x){}}else if(k==='reset'){SET.btn77={};btApply77();try{saveSet();}catch(x){}}},true);
-document.addEventListener('pointerdown',e=>{if(!BT77.on)return;const t=e.target.closest&&e.target.closest(BT77.ids.map(i=>'#'+i).join(','));if(!t)return;e.preventDefault();e.stopPropagation();
- const v=(SET.btn77||{})[t.id]||[0,0];BT77.drag={id:t.id,x:e.clientX,y:e.clientY,v0:v.slice(),el:t};},true);
-document.addEventListener('pointermove',e=>{const D=BT77.drag;if(!D)return;e.preventDefault();const nx=Math.round(D.v0[0]+e.clientX-D.x),ny=Math.round(D.v0[1]+e.clientY-D.y);D.el.style.translate=`${nx}px ${ny}px`;D.cur=[nx,ny];},true);
-document.addEventListener('pointerup',e=>{const D=BT77.drag;if(!D)return;BT77.drag=null;if(D.cur){SET.btn77=SET.btn77||{};SET.btn77[D.id]=D.cur;}e.stopPropagation();},true);
-document.addEventListener('click',e=>{if(BT77.on&&e.target.closest&&e.target.closest(BT77.ids.map(i=>'#'+i).join(','))){e.preventDefault();e.stopPropagation();}},true);
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-bt77]');if(!b)return;e.stopPropagation();const k=b.dataset.bt77;
+ if(k==='edit')btEdit77(true);else if(k==='done'){btEdit77(false);try{saveSet();}catch(x){}}else if(k==='reset'){btCancel77();SET.btn77={};btApply77();try{saveSet();}catch(x){}}},true);
+document.addEventListener('pointerdown',e=>{
+ if(!BT77.on)return;const t=e.target.closest?.(BTSEL77);if(!t)return;
+ e.preventDefault();e.stopPropagation();
+ if(BT77.drag||e.button!==0)return;
+ const v=(SET.btn77||{})[t.id]||[0,0];BT77.drag={pid:e.pointerId,mode:mode430(),id:t.id,x:e.clientX,y:e.clientY,v0:v.slice(),el:t};
+},true);
+document.addEventListener('pointermove',e=>{
+ const D=BT77.drag;if(!D||e.pointerId!==D.pid)return;
+ e.preventDefault();
+ if(D.mode!==mode430()||!D.el.isConnected){btCancel77();return;}
+ const nx=Math.round(D.v0[0]+e.clientX-D.x),ny=Math.round(D.v0[1]+e.clientY-D.y);
+ if(D.cur?.[0]===nx&&D.cur[1]===ny)return;
+ D.el.style.translate=`${nx}px ${ny}px`;D.cur=[nx,ny];
+},true);
+document.addEventListener('pointerup',e=>{
+ const D=BT77.drag;if(!D||e.pointerId!==D.pid)return;
+ if(D.mode!==mode430()||!D.el.isConnected){btCancel77();return;}
+ BT77.drag=null;
+ if(D.cur){SET.btn77=SET.btn77||{};SET.btn77[D.id]=D.cur;btApply77();saveSet();}
+ e.stopPropagation();
+},true);
+document.addEventListener('pointercancel',e=>{if(BT77.drag?.pid===e.pointerId)btCancel77();},true);
+addEventListener('blur',btCancel77);
+addEventListener('resize',btCancel77);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)btCancel77();});
+document.addEventListener('click',e=>{if(BT77.on&&e.target.closest?.(BTSEL77)){e.preventDefault();e.stopPropagation();}},true);
 setTimeout(btApply77,1500);{const _sz=switchZone;switchZone=function(){const r=_sz.apply(this,arguments);setTimeout(btApply77,300);return r;};}
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">${T76('edit')} <button class="btn sm pri" data-bt77="edit">${T76('edit')}</button><button class="btn sm" data-bt77="reset">${T76('reset')}</button></div><small>${T76('btnd')}</small></div>`;};}
 /* ---------- 5) giriş seçimi ---------- */
@@ -58243,9 +58291,6 @@ if(autoAndroid132()){
  // Let the existing editor save deltas; only reset the legacy baseline marker.
  document.addEventListener('click',e=>{
   if(mode430()==='m'&&e.target.closest?.('[data-bt77="reset"]'))SET.btn474legacy=[];
- },true);
- document.addEventListener('pointerup',()=>{
-  if(mode430()==='m'&&BT77.drag)queueMicrotask(btApply77);
  },true);
 }
 

@@ -18,7 +18,4 @@
  document.addEventListener('click',e=>{
   if(mode430()==='m'&&e.target.closest?.('[data-bt77="reset"]'))SET.btn474legacy=[];
  },true);
- document.addEventListener('pointerup',()=>{
-  if(mode430()==='m'&&BT77.drag)queueMicrotask(btApply77);
- },true);
 }
