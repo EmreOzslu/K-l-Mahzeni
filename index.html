@@ -13159,7 +13159,13 @@ function bossDefeated(e){shake(1);hitstop(.25);sfx('boss');after(.9,()=>sfx('vo_
  if(e.mapBoss){Z.cleared=true;banner('Harita Tamamlandı',esc(e.name)+' yenildi');const n=RI(1,2);for(let i=0;i<n;i++)dropItem(makeWaystone(Math.min(16,(Z.tier||1)+(chance(.4)?1:0)),RI(0,2)),e.x+R(-1,1),e.z+R(-1,1));
   addExit(Z,e.x,e.z+2.5,'town');P.mapsDone=(P.mapsDone||0)+1;save();return;}
  const act=Z.act;banner(e.name+' yenildi',ACTS[act].n+' temizlendi');
- {const bu=BUNI.find(b=>b.boss===act),first=P.acts<act+1;if(bu)after(.6,()=>{const u=makeUnique(Z.alvl,null,bu.id);u.bound=1;const tell=()=>banner(bu.name,'Yalnızca '+e.name+' düşürür');if(first){CAD418.fixed(u,e.x,e.z+1.2);tell();}else CAD418.announce(u,e.x,e.z+1.2,tell);});
+ {const bu=BUNI.find(b=>b.boss===act),first=P.acts<act+1;
+  if(bu){
+   const reward=()=>{const u=makeUnique(Z.alvl,null,bu.id);u.bound=1;const tell=()=>banner(bu.name,'Yalnızca '+e.name+' düşürür');
+    if(first){CAD418.fixed(u,e.x,e.z+1.2,true);after(.6,tell);}else CAD418.announce(u,e.x,e.z+1.2,tell);};
+   // Place the first guaranteed item before saving victory; changing zone clears timers.
+   if(first)reward();else after(.6,reward);
+  }
   dropGold(Math.round(400*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x-1,e.z);for(let i=0;i<4;i++)after(.2+i*.1,()=>dropCur(rollCurrency(),e.x+R(-1.5,1.5),e.z+R(-1.5,1.5)));}
  if(Z.floor===MAXFLOOR&&P.tier===3&&!P.mythic){P.mythic=true;after(3,()=>{sfx('myth');banner('MİTİK','Kül Mahzeni İşkence zorluğunda fethedildi');sfx('vo_win');shake(.6);msg('<b class="myt">MİTİK</b> rozeti kazanıldı · adın artık parlıyor');});}if(act+1<ACTS.length)after(4,()=>msg(`Sıradaki bölge: <b>${ACTS[act+1].n}</b>`));
  if(P.acts<act+1){P.acts=act+1;P.ascPts+=2;
@@ -13890,6 +13896,8 @@ function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=le
  if(it.kind==='gear'&&it.rar>=3){rumble(.3,.9,160);setTimeout(()=>rumble(.8,.3,220),200);}
  if(it.rar===5&&it.kind==='gear')myDropFx(x,z);else if(it.rar===4&&it.kind==='gear'){msg('<span class="r4">Eşsiz eşya düştü!</span>');shake(.25);flashFx(x,1.5,z,0xd4a35a,2.5,.5);}else if(it.rar===3&&it.kind==='gear'){msg('<span class="r3">Efsanevi eşya düştü!</span>');shake(.2);flashFx(x,1.5,z,0xff8a24,2.5,.5);}
  if(it.kind==='gear'&&it.rar>=3)for(let i=0;i<qn(24);i++)PA.emit(x,.2,z,R(-1,1),R(3,7),R(-1,1),R(.8,1.4),R(.08,.16),hexArr(RCOL[it.rar]),4,1,0);}
+// Direct placement for a guaranteed milestone. Regular loot still uses the full filter chain.
+const dropMilestone469=dropItem;
 function dropCur(k,x,z){if(!Z)return;const g=new THREE.Group();const c=k==='splinter'?0xc060ff:k==='divine'||k==='exalt'?0xffe0a0:0xe6d6a8;sfx(k==='divine'||k==='exalt'?'drop3':'drop1');mesh(RG.oct,mkMat(c,{e:c,ei:.5,m:.6,r:.3,nomap:1}),g,0,.14,0,.1);
  g.position.set(x,0,z);Z.group.add(g);const o={kind:'cur',ck:k,g,x,z,t:0};popIn(o);if(k!=='splinter')groundLabel(o,CURR[k].n,'rc');Z.ground.push(o);}
 function dropGold(n,x,z){if(!Z)return;n=Math.max(1,Math.round(n*(P.buff.hirs?2:1)));const g=new THREE.Group();const gm=mkMat(0xf1c15a,{m:.9,r:.3,e:0x403000,nomap:1});for(let i=0;i<Math.min(5,1+Math.floor(n/6));i++)mesh(RG.cyl,gm,g,R(-.12,.12),.02+i*.02,R(-.12,.12),.07,.02,.07);
@@ -16438,7 +16446,8 @@ XTICK.push(dt=>{const M2=Z&&Z.mid;if(!M2||M2.dead||guestNet())return;
  if(Math.hypot(P.x-M2.x,P.z-M2.z)>14&&b.aggro&&chance(dt*.5)){const dx=M2.x-P.x,dz=M2.z-P.z,d=Math.hypot(dx,dz);moveEnt(P,dx/d*.4,dz/d*.4,.35);msg('Arenanın zinciri seni geri çekiyor');}});
 {const _km=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_km(e,s,i);if(!e||w||!e.mid||!Z.mid)return;Z.mid.dead=true;X3();P.midDone=P.midDone||{};const key=Z.act+':'+P.tier;const first=!P.midDone[key];P.midDone[key]=1;
  hitstop(.4);shake(1);bigMsg('MUHAFIZ DÜŞTÜ','#ff8a3a');banner('Bölüm Muhafızı yenildi',first?'İlk zafer ödülü: zırh':'Ganimet');sfx('vo_win');for(let k=0;k<2;k++)after(.3*k,()=>dropItem(makeGear(Z.alvl+2,3),e.x+R(-1,1),e.z+R(-1,1)));dropGold(Math.round(R(200,320)*(1+Z.alvl*.6)),e.x,e.z);
- if(first)after(.9,()=>{const r=Math.random();let it;if(r<.02)it=makeDivine(Z.alvl+3,'armor');else if(r<.22)it=makeMythic(Z.alvl+3,'armor');else{it=makeGear(Z.alvl+4,chance(.5)?4:3,'armor');if(it.rar===4&&it.slot!=='armor')it=makeGear(Z.alvl+4,3,'armor');it.q=20;}CAD418.fixed(it,e.x,e.z+1);});save();};}
+ // Preserve the first-clear reward even if a town warp clears transient timers.
+ if(first){const r=Math.random();let it;if(r<.02)it=makeDivine(Z.alvl+3,'armor');else if(r<.22)it=makeMythic(Z.alvl+3,'armor');else{it=makeGear(Z.alvl+4,chance(.5)?4:3,'armor');if(it.rar===4&&it.slot!=='armor')it=makeGear(Z.alvl+4,3,'armor');it.q=20;}CAD418.fixed(it,e.x,e.z+1,true);}save();};}
 {const _dm2=descend;descend=function(){if(Z&&Z.mid&&!Z.mid.dead){msg('<b style="color:#ff5a3a">Önce Bölüm Muhafızını yen</b>');sfx('ui_err');return;}_dm2();};}
 /* görünür bilgi */
 {const _xh3=xhud;xhud=function(dt){_xh3(dt);const el=$('#xhud');if(!el||!inDungeon()||!realFloor(Z))return;const k=Z.ff>25?1+.1*(Z.ff-25):1;const t=(Z.mid&&!Z.mid.dead?'☠ Muhafız bekliyor':'')+(k>1?' ⇧ Zorluk ×'+k.toFixed(1):'');const ex=el.querySelector('.xmid');if(!t){if(ex)ex.remove();return;}if(!ex)el.insertAdjacentHTML('beforeend',`<span class="xc x2 xmid" style="color:#ff8a6a">${t}</span>`);else if(ex.textContent!==t)ex.textContent=t;};}
@@ -54278,7 +54287,7 @@ const CAD418=(()=>{
  function target(it){return it?.kind==='gear'&&(it.rar===3||it.rar===4)&&minted.has(it)&&!it.quest&&!it.lock&&!it.shop47;}
  // Satın alma, oyuncu hediyesi ve açıkça belirtilen tek seferlik görev. 'bound'
  // tek başına yeterli değil: Bekçi ve Mühürlü sandıkları da bu alanı kullanıyor.
- function fixed(it,x,z){contract++;try{return dropItem(it,x,z);}finally{contract--;}}
+ function fixed(it,x,z,placeNow=false){contract++;try{return placeNow?dropMilestone469(it,x,z):dropItem(it,x,z);}finally{contract--;}}
  function announce(it,x,z,fn){notices.set(it,fn);return dropItem(it,x,z);}
  function emit(fn,it,x,z,paid=contract>0){
   if(!target(it)||paid)return fn(it,x,z);

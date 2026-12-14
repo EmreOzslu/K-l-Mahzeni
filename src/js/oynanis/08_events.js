@@ -13,6 +13,8 @@ function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=le
  if(it.kind==='gear'&&it.rar>=3){rumble(.3,.9,160);setTimeout(()=>rumble(.8,.3,220),200);}
  if(it.rar===5&&it.kind==='gear')myDropFx(x,z);else if(it.rar===4&&it.kind==='gear'){msg('<span class="r4">Eşsiz eşya düştü!</span>');shake(.25);flashFx(x,1.5,z,0xd4a35a,2.5,.5);}else if(it.rar===3&&it.kind==='gear'){msg('<span class="r3">Efsanevi eşya düştü!</span>');shake(.2);flashFx(x,1.5,z,0xff8a24,2.5,.5);}
  if(it.kind==='gear'&&it.rar>=3)for(let i=0;i<qn(24);i++)PA.emit(x,.2,z,R(-1,1),R(3,7),R(-1,1),R(.8,1.4),R(.08,.16),hexArr(RCOL[it.rar]),4,1,0);}
+// Direct placement for a guaranteed milestone. Regular loot still uses the full filter chain.
+const dropMilestone469=dropItem;
 function dropCur(k,x,z){if(!Z)return;const g=new THREE.Group();const c=k==='splinter'?0xc060ff:k==='divine'||k==='exalt'?0xffe0a0:0xe6d6a8;sfx(k==='divine'||k==='exalt'?'drop3':'drop1');mesh(RG.oct,mkMat(c,{e:c,ei:.5,m:.6,r:.3,nomap:1}),g,0,.14,0,.1);
  g.position.set(x,0,z);Z.group.add(g);const o={kind:'cur',ck:k,g,x,z,t:0};popIn(o);if(k!=='splinter')groundLabel(o,CURR[k].n,'rc');Z.ground.push(o);}
 function dropGold(n,x,z){if(!Z)return;n=Math.max(1,Math.round(n*(P.buff.hirs?2:1)));const g=new THREE.Group();const gm=mkMat(0xf1c15a,{m:.9,r:.3,e:0x403000,nomap:1});for(let i=0;i<Math.min(5,1+Math.floor(n/6));i++)mesh(RG.cyl,gm,g,R(-.12,.12),.02+i*.02,R(-.12,.12),.07,.02,.07);

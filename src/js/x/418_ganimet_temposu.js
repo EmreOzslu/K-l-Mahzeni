@@ -37,7 +37,7 @@ const CAD418=(()=>{
  function target(it){return it?.kind==='gear'&&(it.rar===3||it.rar===4)&&minted.has(it)&&!it.quest&&!it.lock&&!it.shop47;}
  // Satın alma, oyuncu hediyesi ve açıkça belirtilen tek seferlik görev. 'bound'
  // tek başına yeterli değil: Bekçi ve Mühürlü sandıkları da bu alanı kullanıyor.
- function fixed(it,x,z){contract++;try{return dropItem(it,x,z);}finally{contract--;}}
+ function fixed(it,x,z,placeNow=false){contract++;try{return placeNow?dropMilestone469(it,x,z):dropItem(it,x,z);}finally{contract--;}}
  function announce(it,x,z,fn){notices.set(it,fn);return dropItem(it,x,z);}
  function emit(fn,it,x,z,paid=contract>0){
   if(!target(it)||paid)return fn(it,x,z);
