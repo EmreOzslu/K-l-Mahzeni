@@ -15,14 +15,29 @@ function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=le
  if(it.kind==='gear'&&it.rar>=3)for(let i=0;i<qn(24);i++)PA.emit(x,.2,z,R(-1,1),R(3,7),R(-1,1),R(.8,1.4),R(.08,.16),hexArr(RCOL[it.rar]),4,1,0);}
 // Direct placement for a guaranteed milestone. Regular loot still uses the full filter chain.
 const dropMilestone469=dropItem;
-// 535 · Small field consumables only. Keep rare currency glow, labels, audio and magnet rules.
-function dropCur(k,x,z){if(!Z)return;const g=new THREE.Group(),small=k==='wis'||k==='alch'||k==='regal'||k==='chaos';
- const c=k==='splinter'?0xc060ff:k==='divine'||k==='exalt'?0xffe0a0:0xe6d6a8;
+// 562 · Ground currency: quieter at a glance, distinct rare silhouettes.
+// Keep the first child as a group so the existing ground spin rotates the entire token.
+function dropCur(k,x,z){if(!Z)return;const g=new THREE.Group(),token=new THREE.Group();
+ const rare=k==='divine'||k==='exalt'||k==='vaal';
+ const colors={wis:0xb49969,trans:0x9c6e54,aug:0xb98959,alch:0x9aa17a,regal:0x90a2ab,chaos:0x9b84ad,exalt:0xf7bd62,divine:0x7ddbc6,vaal:0xe47d91};
+ const c=colors[k]||(k==='splinter'?0xb080cf:0xb9a881);
  sfx(k==='divine'||k==='exalt'?'drop3':'drop1');
- const mat=mkMat(c,small?{e:c,ei:.5,m:.6,r:.3,nomap:1,t:1,op:.7}:{e:c,ei:.5,m:.6,r:.3,nomap:1});
- if(k==='wis')mesh(RG.box,mat,g,0,.115,0,.15,.06,.21);
- else if(small)mesh(RG.oct,mat,g,0,.14,0,.075,.075,.105);
- else mesh(RG.oct,mat,g,0,.14,0,.1);
+ const mat=mkMat(c,{e:c,ei:rare?.78:.22,m:.48,r:rare?.37:.69,nomap:1,t:!rare,op:rare?1:.7});
+ if(!rare)mat.depthWrite=false;
+ token.position.y=.14;g.add(token);
+ if(k==='wis'){
+  mesh(RG.cyl,mat,token,0,0,0,.058,.15,.058).rotation.z=Math.PI*.5;
+  const tie=mkMat(0x84534b,{nomap:1,r:.85,t:1,op:.7});
+  tie.depthWrite=false;mesh(RG.tor,tie,token,0,0,0,.033,.033,.033).rotation.y=Math.PI*.5;
+ }else{
+  const shape=k==='exalt'?RG.cyl:RG.oct;
+  const core=mesh(shape,mat,token,0,0,0,rare?.074:.075,k==='exalt'?.075:rare?.098:.075,rare?.074:.075);
+  if(k==='exalt')core.rotation.x=Math.PI*.5;
+  if(rare){
+   const ring=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.57,depthWrite:false});
+   mesh(RG.tor,ring,token,0,0,0,.094,.077,.062).rotation.set(k==='divine'?.82:.29,.36,k==='vaal'?.62:0);
+  }
+ }
  g.position.set(x,0,z);Z.group.add(g);const o={kind:'cur',ck:k,g,x,z,t:0};popIn(o);if(k!=='splinter')groundLabel(o,CURR[k].n,'rc');Z.ground.push(o);}
 function dropGold(n,x,z){if(!Z)return;n=Math.max(1,Math.round(n*(P.buff.hirs?2:1)));const g=new THREE.Group();const gm=mkMat(0xf1c15a,{m:.9,r:.3,e:0x403000,nomap:1});for(let i=0;i<Math.min(5,1+Math.floor(n/6));i++)mesh(RG.cyl,gm,g,R(-.12,.12),.02+i*.02,R(-.12,.12),.07,.02,.07);
  g.position.set(x,0,z);Z.group.add(g);const o={kind:'gold',n,g,x,z,t:0};popIn(o);Z.ground.push(o);}
