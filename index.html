@@ -13151,7 +13151,8 @@ function killEnemy(e,s,info){if(e.dead)return;if(NET.on&&!NET.host&&e.nid!=null&
  else if(e.summon&&!e.noDrop12&&chance(.15))dropGold(RI(2,6),e.x,e.z);
  if(e.boss)bossDefeated(e);
  mOnKill(e,info);uKill(e);
- if(e.guard)after(.7,()=>addGuardChest(Z,e.x,e.z));
+ // This chest opens the exit. Place it in the owning floor before a town warp can clear timers.
+ if(e.guard)addGuardChest(Z,e.x,e.z);
 }
 function bossDefeated(e){shake(1);hitstop(.25);sfx('boss');after(.9,()=>sfx('vo_win'));for(let i=0;i<4;i++)after(i*.15,()=>fireBurst(e.x+R(-1,1),1,e.z+R(-1,1),1.2));
  dropLoot(e.x,e.z,3,true);
