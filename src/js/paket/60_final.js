@@ -6,7 +6,7 @@ const AIM311=(()=>{
  const directional=new Set(['arc','line','cone','proj','chain','dash','leap','ground','rain','wall','trap','totem','curse','corpse']);
  const placed=new Set(['leap','ground','rain','wall','trap','totem','curse','corpse']);
  const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
- const aimNdc=new THREE.Vector2(),aWorld=new THREE.Vector3(),bWorld=new THREE.Vector3();
+ const aimNdc=new THREE.Vector2(),aWorld=new THREE.Vector3(),bWorld=new THREE.Vector3(),aimScreen311=[0,0,false];
  const clamp01=x=>Math.max(0,Math.min(1,x));
  const locOK=()=>MODE==='play'&&!PANEL&&P&&!P.dead&&Z&&Z.kind!=='town'&&!document.hidden;
  const valid=q=>locOK()&&q.p===P&&q.zone===Z&&q.key===P.load[q.i];
@@ -24,7 +24,8 @@ const AIM311=(()=>{
   return screenRay.ray.intersectPlane(ground,out);
  }
  function heading(dx,dy){
-  const [cx,cy]=toScreen(P.x,0,P.z),l=Math.hypot(dx,dy),f=Math.min(l,58)/(l||1);
+  toScreen(P.x,0,P.z,aimScreen311);
+  const cx=aimScreen311[0],cy=aimScreen311[1],l=Math.hypot(dx,dy),f=Math.min(l,58)/(l||1);
   if(point(cx,cy,aWorld)&&point(cx+dx*f,cy+dy*f,bWorld)){
    const x=bWorld.x-aWorld.x,z=bWorld.z-aWorld.z,n=Math.hypot(x,z);
    if(n>.0001&&Number.isFinite(n))return [x/n,z/n];

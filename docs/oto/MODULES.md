@@ -35,7 +35,7 @@
 | `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 19 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 53 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
-| `09b_hud.js` |  | 18 |
+| `09b_hud.js` |  | 19 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
 | `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 37 |
 | `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 6 |
@@ -194,7 +194,7 @@
 | `99zzzz_set14.js` | K2 · Ayarlar düzeni: "Görsel" alt başlığı (A7), tek ekran sarsıntısı kontrolü (E5), Kasaba turu + Profiller Ayarlar'da (P5), yeni satırların İngilizcesi (A8). | 5 |
 | `99zzzzz_en15.js` | K6 · B29: banner/bigMsg başlıkları İngilizce (EN12D.ui, anahtar = kırpılmış metin) | 2 |
 | `99zzzzz_grip15.js` | K7 · E3: Silah tutuşu ve duruş 3. tur | 8 |
-| `99zzzzz_inv14.js` | K4a · Envanter sadeleşmesi (E6 P2 P3 P4 I20 I29) | 4 |
+| `99zzzzz_inv14.js` | K4a · Envanter sadeleşmesi (E6 P2 P3 P4 I20 I29) | 5 |
 | `99zzzzz_nav14.js` | K3 · Kalede yön bulma + NPC başlıkları | 4 |
 | `99zzzzz_set15.js` | K4b · Ayarlar sekmeli (E7 P13): Oyun · Görsel · Ses · Kontrol · Erişilebilirlik · Hesap | 3 |
 | `99zzzzzz_dov16.js` | Paket 1 · Dövüş, düşman ve zindan oynanışı (dov16) | 14 |
@@ -278,7 +278,7 @@
 | `x/67_okunur.js` | 67 · Savaş okunabilirliği | 5 |
 | `x/68_katman.js` | 68 · Katmanlar, dokunma alanları, savaşta bildirim kuyruğu | 4 |
 | `x/69_erisim.js` | 69 · Panel sekme belleği + renk körlüğünde ikon işareti | 1 |
-| `x/70_kutu.js` | 70 · FPS kara kutusu | 5 |
+| `x/70_kutu.js` | 70 · FPS kara kutusu | 6 |
 | `x/71_suru.js` | 71 · Sürü çizici (kalabalıkta düşman parçalarını tek çizimde topla) | 4 |
 | `x/72_varlik.js` | VARLIK72 · Atölye varlıkları: oyun içi kayıt defteri (Varlık Atölyesi · 73_atolye ile tasarlanan .kmvarlik.json) | 15 |
 | `x/73_atolye.js` | ATOLYE73 · Varlık Atölyesi: oyunun içinde parça birleştirme + heykel + boya editörü (geliştirici aracı) | 82 |
@@ -301,7 +301,7 @@
 | `x/74_soz_t3.js` | 74 · Kasabanın sesi: meslek sohbetleri (SOZ28_TEK; j:[işA,işB] 75_soz_j süzgeciyle) | 17 |
 | `x/75_soz_j.js` | 75 · TEK meslek süzgeci | 0 |
 | `x/76_faz1.js` | x76 · FAZ 1 · Sanat dili ve temizlik | 9 |
-| `x/77_faz2.js` | x77 · FAZ 2 · HUD, panel, mobil kontroller | 11 |
+| `x/77_faz2.js` | x77 · FAZ 2 · HUD, panel, mobil kontroller | 12 |
 | `x/78_faz3.js` | x78 · FAZ 3 · Kasaba ve dünya | 10 |
 | `x/79_faz4.js` | x79 · FAZ 4 · Karakter ilerlemesi, yay, patron aksesuarları | 7 |
 | `x/80_faz5.js` | x80 · FAZ 5 · Kefaret Kuyusu, 37. Singvar, Kül İvmesi, Kül Kasası, paylaşım kartı | 9 |
@@ -565,7 +565,7 @@
 | `x/454_kivilcim_temasi.js` | 454 · Kıvılcım Oku; kısa ve yönlü şimşek kırığı. Gerçek temas, görsel katman. | 2 |
 | `x/455_mocap_beceri.js` | 455 · Beceri hareketleri, gerçek hareket kaydından: Kül Şövalyesi ve Fırtına Cadısı. | 33 |
 | `x/456_ates_topu.js` | 456 · Ateş Topu: uçuştaki akkor çekirdek ve temastaki yükselen alev. | 4 |
-| `x/457_dinlenme_tasi.js` | 457 · Dinlenme taşı: güvenli odada ateşin yanında rünlü dikili taş, bağdaş kurup dinlenme. | 32 |
+| `x/457_dinlenme_tasi.js` | 457 · Dinlenme taşı: güvenli odada ateşin yanında rünlü dikili taş, bağdaş kurup dinlenme. | 35 |
 | `x/458_buz_halkasi.js` | 458 · Buz Halkası'nın alçak kırağı dalgası ve doğrulanmış donma işareti. | 3 |
 | `x/459_zincir_simsek.js` | 459 · Zincir Şimşek, fiili hedef sırası üzerinden ilerleyen tek görsel ağ. | 3 |
 | `x/460_ezici_yarik.js` | 460 · Ezici Darbe. Kısa bir temas parlaması, ardından ileri yürüyen çatlak. | 3 |
@@ -584,8 +584,14 @@
 | `x/491_slop5.js` | x491 · Slop temizliği C5: nişan geri bildirimi (slop #39) | 0 |
 | `x/493_yemin.js` | 493 · Yeminli eşsizler · birinci bölüm (ilk 50 mahzen) | 41 |
 | `x/494_kadin_ses.js` | 494 · Kadın sınıfların kayıtlı sesi. 431 Cadı, Rahibe ve Dansçı için hasar, ölüm ve nara seslerini sentezliyordu; | 1 |
-| `x/495_konsept_isligi.js` | Konsept işliği — beş kuşanılabilir damga. Orijinal taban ve animasyon | 6 |
+| `x/495_konsept_isligi.js` | Konsept işliği — on beş kuşanılabilir damga. Orijinal taban ve animasyon | 13 |
 | `x/496_temasin_iki_izi.js` | İki küçük temas imzası. Yalnız gerçek isabette, eldeki parçacık havuzunda. | 1 |
 | `x/497_isci_rotasi.js` | 497 · Eşyayı inceleyene işçilik eşikleri ve kuşanılan parçayla görünüş kademesi. | 1 |
 | `x/498_silah_tarzi.js` | 498 · Silah türü dövüş tarzını belirler: Kül Şövalyesi ve Fırtına Cadısı için 8'er silah sınıfı. | 20 |
 | `x/502_kilic_ejder_temasi.js` | Kılıcın çapraz sıçraması, Ejder Nefesi'nin yükselen közü. | 1 |
+| `x/508_hamle_yorunge_temasi.js` | Kül Hamlesi ile Yörünge Küreleri'nin birbirinden farklı ilk isabetleri. | 1 |
+| `x/510_yarik_firtina_temasi.js` | İlk hedefe bağlı kısa isabet imzaları; yeni geometri, ses veya RNG yok. | 1 |
+| `x/513_kasirga_isin_temasi.js` | İlk canlı temas: dönerek sürtünen metal ve soğuk varışın kısa, ayrı izleri. | 1 |
+| `x/514_mahzen_atlasi.js` | Resmî dünya vikisi, Külün On Mührü: ilk dokuz spoiler içermeyen Artbook levhası. | 3 |
+| `x/516_gok_kar_temasi.js` | Gök Gürültüsü / Kar Fırtınası: ilk canlı temasta kısa hedef imzası. | 1 |
+| `x/517_ezici_atestopu_temasi.js` | İlk temas: Ezici Darbe'de kırılan demir, Ateş Topu'nda köz çatlağı. | 1 |

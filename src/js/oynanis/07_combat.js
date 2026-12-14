@@ -5,14 +5,15 @@ function updateTimers(dt){for(let i=TIMERS.length-1;i>=0;i--){const o=TIMERS[i];
 function zoneMul(z){const a=z.alvl-1,Ti=TIERS[P.tier],m=z.mods||{},dp=z.depth||1,pm=typeof partyMul==='function'?partyMul():1;return{hp:(1+.3*a+.02*a*a)*Ti.hp*(1+(m.mlife||0)/100)*dp*pm,dmg:(1+.17*a+.005*a*a)*Ti.dmg*(1+(m.mdmg||0)/100)*Math.pow(dp,.62)*Math.sqrt(pm),spd:1+(m.mspd||0)/100};}
 
 /* ---------- flow field ---------- */
-let FLOW=null,flowT=0;
+let FLOW=null,flowT=0,flowQueue07=null;
+const flowDX07=[1,-1,0,0,1,1,-1,-1],flowDZ07=[0,0,1,-1,1,-1,1,-1];
 function updateFlow(dt){flowT-=dt;if(flowT>0||!Z||Z.kind==='town')return;flowT=.4;const W=Z.W,H=Z.H;if(!FLOW||FLOW.length!==W*H)FLOW=new Int16Array(W*H);FLOW.fill(9999);
- const sx=Math.floor(P.x),sy=Math.floor(P.z);if(cellAt(Z,sx,sy)!==0)return;const q=new Int32Array(W*H);let h=0,t=0;q[t++]=sy*W+sx;FLOW[sy*W+sx]=0;
+ const sx=Math.floor(P.x),sy=Math.floor(P.z);if(cellAt(Z,sx,sy)!==0)return;if(!flowQueue07||flowQueue07.length!==W*H)flowQueue07=new Int32Array(W*H);const q=flowQueue07;let h=0,t=0;q[t++]=sy*W+sx;FLOW[sy*W+sx]=0;
  while(h<t){const c=q[h++],cx=c%W,cy=(c/W)|0,d=FLOW[c];if(d>40)continue;
-  for(let k=0;k<8;k++){const ax=[1,-1,0,0,1,1,-1,-1][k],ay=[0,0,1,-1,1,-1,1,-1][k];const nx=cx+ax,ny=cy+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(Z.grid[n]!==0||FLOW[n]<=d+1)continue;
+  for(let k=0;k<8;k++){const ax=flowDX07[k],ay=flowDZ07[k];const nx=cx+ax,ny=cy+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(Z.grid[n]!==0||FLOW[n]<=d+1)continue;
    if(ax&&ay&&(Z.grid[cy*W+nx]!==0||Z.grid[ny*W+cx]!==0))continue;FLOW[n]=d+1;q[t++]=n;}}}
 function flowDir(e){const W=Z.W,cx=Math.floor(e.x),cy=Math.floor(e.z);let best=FLOW?FLOW[cy*W+cx]:9999,bx=0,by=0;
- for(let k=0;k<8;k++){const ax=[1,-1,0,0,1,1,-1,-1][k],ay=[0,0,1,-1,1,-1,1,-1][k];const n=(cy+ay)*W+cx+ax;if(n<0||n>=FLOW.length)continue;if(FLOW[n]<best){best=FLOW[n];bx=ax;by=ay;}}
+ for(let k=0;k<8;k++){const ax=flowDX07[k],ay=flowDZ07[k];const n=(cy+ay)*W+cx+ax;if(n<0||n>=FLOW.length)continue;if(FLOW[n]<best){best=FLOW[n];bx=ax;by=ay;}}
  if(!bx&&!by)return null;const tx=cx+bx+.5,ty=cy+by+.5,l=Math.hypot(tx-e.x,ty-e.z)||1;return[(tx-e.x)/l,(ty-e.z)/l];}
 
 /* ---------- enemies ---------- */

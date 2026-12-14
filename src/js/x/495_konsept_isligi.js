@@ -1,4 +1,4 @@
-/* Konsept işliği — beş kuşanılabilir damga. Orijinal taban ve animasyon
+/* Konsept işliği — on beş kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
 function finish495(d,rar,ref,row){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
@@ -6,11 +6,21 @@ function finish495(d,rar,ref,row){
  const staff=d.cls==='cadi'&&d.slot==='weapon'&&d.il===100&&d.f===3&&d.m==='staff';
  const kiln=d.cls==='sovalye'&&d.slot==='weapon'&&d.level===50&&d.f===0;
  const coast=d.cls==='cadi'&&d.slot==='helm'&&d.il===10&&d.f===0;
- const weapon=staff||kiln,iron=knight||kiln;
- if(!knight&&!crown&&!staff&&!kiln&&!coast)return null;
+ const keep=d.cls==='sovalye'&&d.slot==='helm'&&d.level===60&&d.f===0;
+ const storm=d.cls==='cadi'&&d.slot==='armor'&&d.il===50&&d.f===4;
+ const tide=d.cls==='sovalye'&&d.slot==='armor'&&d.level===40&&d.f===2;
+ const rime=d.cls==='cadi'&&d.slot==='helm'&&d.il===70&&d.f===1;
+ const cage=d.cls==='cadi'&&d.slot==='weapon'&&d.il===70&&d.f===2&&d.m==='staff';
+ const halo=d.cls==='sovalye'&&d.slot==='helm'&&d.level===80&&d.f===4;
+ const whirl=d.cls==='sovalye'&&d.slot==='weapon'&&d.level===60&&d.f===2;
+ const wind=d.cls==='cadi'&&d.slot==='armor'&&d.il===80&&d.f===3;
+ const march=d.cls==='sovalye'&&d.slot==='armor'&&d.level===80&&d.f===3;
+ const votive=d.cls==='cadi'&&d.slot==='helm'&&d.il===60&&d.f===2;
+ const weapon=staff||kiln||cage||whirl,iron=knight||kiln||keep,armor=knight||storm||tide||wind||march;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo&&!whirl&&!wind&&!march&&!votive)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
- const root=weapon?0:find(knight?'spine_03':'head');
+ const root=weapon?0:find(armor?'spine_03':'head');
  if(root<0||!row)return null;
  const pos=[],col=[],ix=[],si=[],sw=[],c=new T.Color();
  let arm=root,blend=0;
@@ -95,6 +105,135 @@ function finish495(d,rar,ref,row){
    beam(side([[.111,.042],[.127,.031],[.149,.035]]),.016,.014,dark,edge,[0,1,0]);
   }
   beam([[0,0,.048],[0,0,.095],[0,0,.149]],.023,.014,steel,edge,[0,1,0]);
+ }else if(keep){
+  // A three-part wedge visor: stepped brow plus paired cheek plates.
+  // The eye aperture between brow and cheeks stays completely open.
+  const h=row[2],z=row[3],trim=0xb6a590;
+  beam([[-.13,h+.107,z+.073],[-.087,h+.127,z+.118],[0,h+.144,z+.125],
+   [.087,h+.127,z+.118],[.13,h+.107,z+.073]],.022,.016,dark,trim);
+  for(const f of [-1,1]){
+   beam([[f*.12,h+.13,z+.068],[f*.127,h+.07,z+.095],[f*.112,h-.029,z+.116],
+    [f*.070,h-.061,z+.132]],.025,.017,steel,trim);
+   beam([[f*.106,h+.135,z+.04],[f*.105,h+.174,z+.022],[f*.064,h+.217,z-.007]],.014,.013,steel,edge);
+  }
+ }else if(storm){
+  // Slanted Orrery gorget and two individual belt condensers. The lower
+  // instruments follow the lower spine, not the upper-body shoulder twist.
+  const h=row[1]-.133,rod=0xa1814e,inset=0x597681;
+  beam([[-.141,h+.071,.157],[-.125,h+.043,.201],[-.056,h+.022,.225],
+   [.024,h+.035,.231],[.102,h+.081,.198],[.163,h+.144,.127]],.017,.016,dark,rod);
+  beam([[-.131,h+.075,.172],[-.067,h+.058,.226],[.021,h+.070,.224],
+   [.105,h+.112,.167]],.008,.008,inset,edge);
+  const low=find('spine_01');if(low<0)return null;arm=low;blend=.77;
+  for(const f of [-1,1]){
+   const x=f*.087,y=h-.162+(f>0?.024:0),z=.19;
+   beam([[x-.02,y+.038,z],[x+.019,y+.038,z],[x+.028,y+.017,z+.012],
+    [x+.022,y-.046,z+.009],[x-.022,y-.046,z+.009],[x-.027,y+.01,z]],.009,.009,steel,rod);
+   gem(x,y-.001,z+.019,.014,.022,.009,0xa0cfff);
+  }
+ }else if(tide){
+  // Nested open shell plates, with a deep cut along the sternum.
+  const h=row[1]-.151, blue=0x49666b, lip=0xa5beb5;
+  for(const sign of [-1,1]){
+   for(let j=0;j<3;j++){
+    const t=j*.039;
+    beam([[sign*.026,h-.121+t,.208],[sign*.065,h-.073+t,.231],
+     [sign*.099,h-.012+t,.227],[sign*.147,h+.014+t,.203],
+     [sign*.185,h+.025+t,.154]],.017,.015,blue,j===2?lip:0x728f92);
+   }
+  }
+  gem(0,h-.135,.221,.021,.031,.011,0x87c4bb);
+ }else if(rime){
+  // Three interrupted glass fins on a nickel circlet; below the eye line stays open.
+  const h=row[2],nickel=0x819eae,ice=0xb6e9ff;
+  beam([[-.119,h+.104,.045],[-.096,h+.115,.113],[0,h+.113,.137],
+   [.096,h+.115,.113],[.119,h+.104,.045]],.013,.012,nickel,0xd1ebef);
+  for(const sign of [-1,1]){
+   beam([[sign*.104,h+.147,.061],[sign*.111,h+.206,.046],
+    [sign*.077,h+.258,.014]],.017,.012,nickel,ice);
+   beam([[sign*.051,h+.136,.123],[sign*.046,h+.192,.092],
+    [sign*.027,h+.303,.051]],.017,.015,0x6e9db7,ice);
+  }
+  gem(0,h+.166,.145,.017,.035,.012,ice);
+ }else if(cage){
+  // Copper cage above the grip. Three separated ribs cradle an ember on +Z.
+  const patina=0x694139,copper=0xba764e;
+  beam([[0,0,.46],[0,0,.58],[0,0,.67]],.028,.025,dark,patina,[0,1,0]);
+  for(let i=0;i<3;i++){
+   const a=i*Math.PI*2/3+.22, x=Math.cos(a),y=Math.sin(a);
+   beam([[x*.025,y*.025,.625],[x*.091,y*.091,.705],[x*.113,y*.113,.793],
+    [x*.095,y*.095,.874],[x*.038,y*.038,.953]],.017,.012,patina,copper,[-y,x,0]);
+  }
+  const before=pos.length;
+  gem(0,.813,0,.048,.076,.045,0xff8742);
+  for(let i=before;i<pos.length;i+=3){const y=pos[i+1];pos[i+1]=pos[i+2];pos[i+2]=y;}
+ }else if(halo){
+  // Two offset half-halos, leaving the visor and ear line completely open.
+  const h=row[2],z=row[3],bronze=0x8f6646,gold=0xd5aa63;
+  for(const f of [-1,1]){
+   for(let j=0;j<2;j++){
+    const rail=[];
+    for(let k=0;k<6;k++){
+     const t=(-.12+(k/5)*1.54)*f;
+     rail.push([Math.sin(t)*(.113+j*.036),h+.106+Math.cos(t)*(.075+j*.044),
+      z+.087-j*.031+Math.sin(Math.abs(t))*.023]);
+    }
+    beam(rail,.013-j*.003,.011,bronze,gold);
+   }
+  }
+  gem(0,h+.177,z+.113,.018,.034,.013,0xffa053);
+ }else if(whirl){
+  // Split wave quillons curl back toward the hilt rather than widening the blade.
+  const rim=0x91c2bc,blue=0x416970;
+  for(const sign of [-1,1]){
+   const side=pts=>pts.map(([x,z])=>[sign*x,0,z]);
+   beam(side([[0,.062],[.047,.068],[.091,.111],[.132,.117],[.145,.087],[.118,.056]]),
+    .016,.016,blue,rim,[0,1,0]);
+   beam(side([[.023,.045],[.056,.052],[.088,.079],[.112,.079]]),
+    .008,.010,steel,rim,[0,1,0]);
+  }
+  beam([[0,0,.044],[0,0,.10],[0,0,.142]],.018,.014,blue,rim,[0,1,0]);
+ }else if(wind){
+  // Asymmetric shoulder feathers and a diagonal shoulder-to-belt clasp.
+  const h=row[1]-.138,plum=0x655771,silver=0xb2a4b9;
+  for(let j=0;j<4;j++){
+   const t=j*.035;
+   beam([[.034+t*.51,h+.091-t*.51,.183],[.086+t*.51,h+.157-t,.146],
+    [.144+t*.37,h+.142-t,.098],[.164+t*.21,h+.086-t,.143],
+    [.104+t*.34,h+.016-t,.188]],.012,.013,plum,silver);
+  }
+  beam([[.066,h+.092,.201],[.016,h+.036,.224],[-.041,h-.019,.23],
+   [-.094,h-.08,.215],[-.108,h-.122,.195]],.015,.014,plum,silver);
+  gem(-.096,h-.084,.227,.016,.024,.009,0xbda6e9);
+ }else if(march){
+  // Cenaze Alayı: dark mourning sash, sealed at the breast. Layered
+  // raven quills follow the left shoulder rather than the camera.
+  const y=row[1],plume=0x362f44,pewter=0x978da1;
+  beam([[-.161,y+.021,.143],[-.095,y-.052,.223],[.003,y-.113,.245],
+   [.089,y-.199,.224],[.13,y-.256,.186]],.028,.012,plume,pewter);
+  beam([[.008,y-.112,.247],[.091,y-.091,.231],[.143,y-.043,.189],
+   [.182,y+.002,.137]],.016,.013,plume,0xb19a74);
+  gem(.006,y-.113,.254,.028,.037,.014,0x9675ad);
+  const left=find('upperarm_l');if(left<0)return null;
+  arm=left;blend=.31;
+  for(let j=0;j<3;j++){
+   const x=.195+.029*j,t=y+.012-j*.044;
+   beam([[x-.049,t-.033,.156],[x,t+.051,.134],[x+.054,t+.086,.072],
+    [x+.119,t+.074,.003],[x+.145,t+.021,-.074]],.026-j*.003,.020,plume,j===0?pewter:0x69657b);
+  }
+ }else if(votive){
+  // Kül Şamdanı: a low copper circlet carries two curled stems and
+  // a taller central wick. All three amber inlays clear the eye line.
+  const y=row[2]+.105,z=row[3],oxide=0x623931,copper=0xbd7950,fire=0xff9d42;
+  for(const s of [-1,1]){
+   beam([[0,y+.014,z+.13],[s*.064,y+.026,z+.115],
+    [s*.116,y+.008,z+.064],[s*.121,y-.01,z-.012]],.013,.01,oxide,copper);
+   beam([[s*.051,y+.024,z+.116],[s*.106,y+.053,z+.087],
+    [s*.137,y+.095,z+.047],[s*.126,y+.117,z+.041]],.012,.011,oxide,copper);
+   gem(s*.126,y+.137,z+.041,.014,.027,.011,fire);
+  }
+  beam([[0,y+.004,z+.137],[0,y+.071,z+.127],[0,y+.128,z+.094]],.014,.012,oxide,copper);
+  gem(0,y+.148,z+.092,.022,.042,.015,0xffba62);
  }else if(coast){
   // Thin asymmetric fisher's brim well above the eyes. One ring and
   // a crooked peak produce a soft traveling silhouette, not a crown.

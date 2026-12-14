@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const src=fs.readFileSync('src/js/x/453_ostrel_kronigi.js','utf8');
 const wiki=fs.readFileSync('docs/wiki/index.html','utf8'),reg=new Map();
 let english=false;
-const g={T16:(a,b)=>english?b:a,esc:s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;'),storyHTML:()=>'<div id="existing-pages"></div>',LOADCARD297:{register:(k,v)=>reg.set(k,v)}};
+const g={SET:{},T16:(a,b)=>english?b:a,esc:s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;'),storyHTML:()=>'<div id="existing-pages"></div>',LOADCARD297:{register:(k,v)=>reg.set(k,v)}};
 vm.createContext(g);
 vm.runInContext(src,g);
 assert.match(g.storyHTML(),/Batı Kıyı Kroniği/);
