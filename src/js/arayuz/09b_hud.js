@@ -50,8 +50,37 @@ const EMBLEM={
 const SLOTX=i=>79.5+65.7*i-28,SLOTY=235.5-28;
 const SLOTIDS=['s0','s1','s2','s3','s4','sR','sT'];
 let HMODE="",HUDS=1;
-/* V7-35 · tek HUD modu çözücü: yalnız 'pc' (masaüstü, iPad, kumanda) ya da 'mob' (dokunmatik + kısa kenar < 820). Ayar/alternatif yok; body.hud-pc|hud-mob. Yalnız resize/orientationchange'de (hudLayout) güncellenir. */
-function hudMode(){if(PAD&&(PAD.active||PAD.on))return 'pc';if(Math.min(innerWidth,innerHeight)>=820)return 'pc';const touch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches||(MOBILE&&!matchMedia('(pointer:fine)').matches);return touch?'mob':'pc';}
+/* 476 · Android APK: dokunmatik; web: son gerçek oyun girdisi. İlk açılışta
+   işaretçi yeteneklerini kullanır; tabletleri pencere genişliğine göre dışlamaz. */
+let hudInput476='';
+function hudMode(){
+ if(APK10)return 'mob';
+ if(PAD&&(PAD.active||PAD.on))return 'pc';
+ if(hudInput476)return hudInput476;
+ return matchMedia('(pointer:coarse)').matches||(MOBILE&&!matchMedia('(pointer:fine)').matches)?'mob':'pc';
+}
+function hudInputAllowed476(e){
+ return !APK10&&e.isTrusted&&MODE==='play'&&P&&!P.dead&&!PANEL&&
+  !e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])');
+}
+function hudSetInput476(mode){
+ if(hudInput476===mode)return;
+ hudInput476=mode;
+ if(HMODE!==hudMode())hudLayout();
+}
+addEventListener('pointerdown',e=>{
+ if(!hudInputAllowed476(e))return;
+ if(e.pointerType==='touch'||e.pointerType==='pen')hudSetInput476('mob');
+ else if(e.pointerType==='mouse'&&!e.sourceCapabilities?.firesTouchEvents)hudSetInput476('pc');
+},true);
+/* Remapping listens on window capture later and redispatches synthetic events.
+   Detect the original trusted key before that listener, not its replacement. */
+const HUDKEY476=/^(?:Key[WASDQEFTRGJZHIKPVM]|Digit[1-4]|Arrow(?:Up|Down|Left|Right)|Space|Shift(?:Left|Right)|Tab)$/;
+addEventListener('keydown',e=>{
+ if(!hudInputAllowed476(e)||e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||KBCAP12)return;
+ if(KBM12.dead.has(e.code))return;
+ if(HUDKEY476.test(KBM12.fwd[e.code]||e.code))hudSetInput476('pc');
+},true);
 function hudBodyCls(){const m=hudMode(),b=document.body;HMODE=m;if(!b.classList.contains('hud-'+m)){b.classList.remove('hud-pc','hud-mob');b.classList.add('hud-'+m);}return m;}
 /* V7-35 · tek sabit düzen: konum/boyut yalnız src/css/<NN>_hudtek.css'de (body.hud-pc | body.hud-mob). Burada yalnız mod sınıfı ve mobil halka sınıfları. */
 const HGRING={s0:'hg-ring hg-main',s1:'hg-ring',s2:'hg-ring',s3:'hg-ring',s4:'hg-ring',sR:'hg-ring hg-dash',sT:'hg-ring hg-portal'};
