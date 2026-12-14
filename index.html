@@ -62655,13 +62655,15 @@ try{
  }
 }catch(_){}
 
-/* Sökümde (salvageItem) benzersiz/efsanevi gücü Kalıcı Kodekse kaydet */
-if(typeof salvageItem==='function'){
- const _sv523=salvageItem;
- salvageItem=function(it){
-  const u=CRAFT523.unlockFromItem(it);
+/* Sökümde benzersiz/efsanevi gücü Kalıcı Kodekse kaydet. Oyunun söküm fonksiyonu salvage (09_ui); salvageItem adı yoktu,
+   kanca hiç bağlanmıyordu. Kodeks yalnız eşya gerçekten çantadan çıkınca açılır (kilitli eşya sökülmez). */
+if(typeof salvage==='function'){
+ const _sv523=salvage;
+ salvage=function(it){
+  const had=!!(it&&P&&P.inv&&P.inv.includes(it));
   const r=_sv523.apply(this,arguments);
-  if(u)try{msg(T16(`<b>Kodeks Açıldı:</b> ${u.n} (${u.d})`,`<b>Codex Unlocked:</b> ${u.n} (${u.d})`));}catch(_){}
+  if(had&&!P.inv.includes(it)){const u=CRAFT523.unlockFromItem(it);
+   if(u)try{msg(T16(`<b>Kodeks Açıldı:</b> ${u.n} (${u.d})`,`<b>Codex Unlocked:</b> ${u.n} (${u.d})`));}catch(_){}}
   return r;
  };
 }
