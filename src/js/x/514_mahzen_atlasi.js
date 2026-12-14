@@ -16,4 +16,10 @@
   const [credit,lore]=plates[i],art='assets/artbook/muhur-0'+(i+1)+'.webp';
   for(let f=i*5+1;f<=i*5+5;f++)LOADCARD297.register('floor-'+f,{art,lore,credit});
  }
+ // Revisit the surface's two ashes here, not the unrevealed guardian or ending.
+ const last={art:'assets/artbook/g-03.webp',
+  credit:['İki Kül','The Two Ashes'],
+  lore:['Kuyudan çıkan kül sıcaktır; gökten inen soğuk. Kül Kalesi’nde ikisi aynı avuçta birikir.',
+   'Ash from the well is warm; ash from the sky is cold. In Ash Keep, both settle in the same palm.']};
+ for(let f=46;f<=50;f++)LOADCARD297.register('floor-'+f,last);
 }

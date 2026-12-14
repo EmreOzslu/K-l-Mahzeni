@@ -11,7 +11,7 @@ url='http://127.0.0.1:37282/'
 opts={'args':['--no-sandbox','--no-zygote','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 if os.getenv('KM_CHROMIUM'):opts['executable_path']=os.environ['KM_CHROMIUM']
 with sync_playwright() as w,w.chromium.launch(**opts) as b:
- for kind,floor,art in [('web',7,'muhur-02.webp'),('apk',24,'muhur-05.webp'),('web',27,'muhur-06.webp'),('apk',44,'muhur-09.webp')]:
+ for kind,floor,art in [('web',7,'muhur-02.webp'),('apk',24,'muhur-05.webp'),('web',27,'muhur-06.webp'),('apk',44,'muhur-09.webp'),('apk',48,'g-03.webp'),('web',50,'g-03.webp')]:
   ua='Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36'+(' KulMahzeniAndroid/1' if kind=='apk' else '')
   with b.new_context(viewport={'width':851,'height':393},has_touch=True,is_mobile=True,user_agent=ua,service_workers='block') as c:
    def route(r):

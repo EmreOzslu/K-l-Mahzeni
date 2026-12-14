@@ -584,12 +584,13 @@
 | `x/491_slop5.js` | x491 · Slop temizliği C5: nişan geri bildirimi (slop #39) | 0 |
 | `x/493_yemin.js` | 493 · Yeminli eşsizler · birinci bölüm (ilk 50 mahzen) | 41 |
 | `x/494_kadin_ses.js` | 494 · Kadın sınıfların kayıtlı sesi. 431 Cadı, Rahibe ve Dansçı için hasar, ölüm ve nara seslerini sentezliyordu; | 1 |
-| `x/495_konsept_isligi.js` | Konsept işliği — on üç kuşanılabilir damga. Orijinal taban ve animasyon | 11 |
+| `x/495_konsept_isligi.js` | Konsept işliği — on beş kuşanılabilir damga. Orijinal taban ve animasyon | 13 |
 | `x/496_temasin_iki_izi.js` | İki küçük temas imzası. Yalnız gerçek isabette, eldeki parçacık havuzunda. | 1 |
 | `x/497_isci_rotasi.js` | 497 · Eşyayı inceleyene işçilik eşikleri ve kuşanılan parçayla görünüş kademesi. | 1 |
 | `x/502_kilic_ejder_temasi.js` | Kılıcın çapraz sıçraması, Ejder Nefesi'nin yükselen közü. | 1 |
 | `x/508_hamle_yorunge_temasi.js` | Kül Hamlesi ile Yörünge Küreleri'nin birbirinden farklı ilk isabetleri. | 1 |
 | `x/510_yarik_firtina_temasi.js` | İlk hedefe bağlı kısa isabet imzaları; yeni geometri, ses veya RNG yok. | 1 |
 | `x/513_kasirga_isin_temasi.js` | İlk canlı temas: dönerek sürtünen metal ve soğuk varışın kısa, ayrı izleri. | 1 |
-| `x/514_mahzen_atlasi.js` | Resmî dünya vikisi, Külün On Mührü: ilk dokuz spoiler içermeyen Artbook levhası. | 2 |
+| `x/514_mahzen_atlasi.js` | Resmî dünya vikisi, Külün On Mührü: ilk dokuz spoiler içermeyen Artbook levhası. | 3 |
 | `x/516_gok_kar_temasi.js` | Gök Gürültüsü / Kar Fırtınası: ilk canlı temasta kısa hedef imzası. | 1 |
+| `x/517_ezici_atestopu_temasi.js` | İlk temas: Ezici Darbe'de kırılan demir, Ateş Topu'nda köz çatlağı. | 1 |

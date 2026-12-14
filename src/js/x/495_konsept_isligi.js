@@ -1,4 +1,4 @@
-/* Konsept işliği — on üç kuşanılabilir damga. Orijinal taban ve animasyon
+/* Konsept işliği — on beş kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
 function finish495(d,rar,ref,row){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
@@ -14,8 +14,10 @@ function finish495(d,rar,ref,row){
  const halo=d.cls==='sovalye'&&d.slot==='helm'&&d.level===80&&d.f===4;
  const whirl=d.cls==='sovalye'&&d.slot==='weapon'&&d.level===60&&d.f===2;
  const wind=d.cls==='cadi'&&d.slot==='armor'&&d.il===80&&d.f===3;
- const weapon=staff||kiln||cage||whirl,iron=knight||kiln||keep,armor=knight||storm||tide||wind;
- if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo&&!whirl&&!wind)return null;
+ const march=d.cls==='sovalye'&&d.slot==='armor'&&d.level===80&&d.f===3;
+ const votive=d.cls==='cadi'&&d.slot==='helm'&&d.il===60&&d.f===2;
+ const weapon=staff||kiln||cage||whirl,iron=knight||kiln||keep,armor=knight||storm||tide||wind||march;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo&&!whirl&&!wind&&!march&&!votive)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
  const root=weapon?0:find(armor?'spine_03':'head');
@@ -203,6 +205,35 @@ function finish495(d,rar,ref,row){
   beam([[.066,h+.092,.201],[.016,h+.036,.224],[-.041,h-.019,.23],
    [-.094,h-.08,.215],[-.108,h-.122,.195]],.015,.014,plum,silver);
   gem(-.096,h-.084,.227,.016,.024,.009,0xbda6e9);
+ }else if(march){
+  // Cenaze Alayı: dark mourning sash, sealed at the breast. Layered
+  // raven quills follow the left shoulder rather than the camera.
+  const y=row[1],plume=0x362f44,pewter=0x978da1;
+  beam([[-.161,y+.021,.143],[-.095,y-.052,.223],[.003,y-.113,.245],
+   [.089,y-.199,.224],[.13,y-.256,.186]],.028,.012,plume,pewter);
+  beam([[.008,y-.112,.247],[.091,y-.091,.231],[.143,y-.043,.189],
+   [.182,y+.002,.137]],.016,.013,plume,0xb19a74);
+  gem(.006,y-.113,.254,.028,.037,.014,0x9675ad);
+  const left=find('upperarm_l');if(left<0)return null;
+  arm=left;blend=.31;
+  for(let j=0;j<3;j++){
+   const x=.195+.029*j,t=y+.012-j*.044;
+   beam([[x-.049,t-.033,.156],[x,t+.051,.134],[x+.054,t+.086,.072],
+    [x+.119,t+.074,.003],[x+.145,t+.021,-.074]],.026-j*.003,.020,plume,j===0?pewter:0x69657b);
+  }
+ }else if(votive){
+  // Kül Şamdanı: a low copper circlet carries two curled stems and
+  // a taller central wick. All three amber inlays clear the eye line.
+  const y=row[2]+.105,z=row[3],oxide=0x623931,copper=0xbd7950,fire=0xff9d42;
+  for(const s of [-1,1]){
+   beam([[0,y+.014,z+.13],[s*.064,y+.026,z+.115],
+    [s*.116,y+.008,z+.064],[s*.121,y-.01,z-.012]],.013,.01,oxide,copper);
+   beam([[s*.051,y+.024,z+.116],[s*.106,y+.053,z+.087],
+    [s*.137,y+.095,z+.047],[s*.126,y+.117,z+.041]],.012,.011,oxide,copper);
+   gem(s*.126,y+.137,z+.041,.014,.027,.011,fire);
+  }
+  beam([[0,y+.004,z+.137],[0,y+.071,z+.127],[0,y+.128,z+.094]],.014,.012,oxide,copper);
+  gem(0,y+.148,z+.092,.022,.042,.015,0xffba62);
  }else if(coast){
   // Thin asymmetric fisher's brim well above the eyes. One ring and
   // a crooked peak produce a soft traveling silhouette, not a crown.
