@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 const ops=path.dirname(fileURLToPath(import.meta.url));
-const cfg=JSON.parse(fs.readFileSync(path.join(ops,'wrangler.jsonc')));
+const cfg=JSON.parse(fs.readFileSync(path.join(ops,'beta.wrangler.jsonc')));
 if(!cfg.assets.run_worker_first||cfg.preview_urls!==false||cfg.assets.html_handling!=='none')throw Error('Private asset gate misconfigured');
 const source=fs.realpathSync(process.argv[2]??path.join(ops,'..','..'));
 const candidate=path.resolve(ops,'out-beta');
