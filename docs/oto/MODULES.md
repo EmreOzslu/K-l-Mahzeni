@@ -318,7 +318,7 @@
 | `x/99_patron.js` | V6-11 · Patron aksesuar sistemi | 16 |
 | `x/100_deri.js` | DR100 · Emre'nin deri atlaslarından türetilen döşenebilir deri (tools/deri.py, assets/tex/nc_skin_e0..e3) | 2 |
 | `x/101_malzeme.js` | V6-08 · Malzeme seti ve yıpranma (N05 · Anayasa adım 4) | 6 |
-| `x/102_dusman.js` | V6-10 · Düşman morfolojisi: üç arketip beden (Anayasa adım 5) | 12 |
+| `x/102_dusman.js` | V6-10 · Düşman morfolojisi: üç arketip beden (Anayasa adım 5) | 15 |
 | `x/103_dort.js` | V6-12 · Dört ayaklı beden ve yürüyüş (N06 · Anayasa adım 5) | 19 |
 | `x/104_anatomi.js` | V6-13 · Anatomi sekmesi ve beden kontrol listesi (Beden Anayasası adım 6) | 29 |
 | `x/105_kahraman.js` | V6-14 · Kahramana Beden Anayasası: biçim, bağlantı noktası, bakış, birleştirme (8 sınıf) | 11 |
@@ -612,4 +612,5 @@
 | `x/541_esya_ikonlari.js` | 541: shared equipment iconography, no gameplay state. | 6 |
 | `x/542_kalip_dengesi.js` | 542 · Ortak kalıp dengesi: yalnız yeni, sıradan Şövalye/Cadı tabanları. | 2 |
 | `x/544_mahzen_yaratiklari.js` | 544 – original Kül Mahzeni creature silhouettes; purely visual, stock rig drives every joint. | 8 |
-| `x/545_mahzen_yaratiklari.js` | 545 · Mahzen yaratıkları: regular pack substitutions, never extra spawns. | 6 |
+| `x/545_mahzen_yaratiklari.js` | 545 · Mahzen yaratıkları: regular pack substitutions, never extra spawns. | 7 |
+| `x/546_alt_kusanis.js` | 546 · 538's original lower-equipment families on the stock animated GLB. | 9 |
