@@ -561,7 +561,7 @@
 | `x/446_sovalye_donus.js` | 446 · Şövalye: Yarma'nın son temasından beklemeye geçerken tabanları | 2 |
 | `x/451_sovalye_ocak.js` | 451 · Kül Şövalyesi / Beş Ocak. Independent of hero level, rolls, saves and | 14 |
 | `x/452_cadi_gok_isligi.js` | 452 · Fırtına Cadısı / gök işliği. Yalnız yeni, adsız 0–3 çekilişleri. | 18 |
-| `x/453_ostrel_kronigi.js` | 453 — Ostrel wiki canon. No hidden truths or story spoilers in the opening chapter. | 4 |
+| `x/453_ostrel_kronigi.js` | 492 (slop #26): v492 = aynı bilgiler, rıhtımdan birinin yeni gelene anlatışı gibi; SET.slop492=false eski metni gösterir. | 6 |
 | `x/454_kivilcim_temasi.js` | 454 · Kıvılcım Oku; kısa ve yönlü şimşek kırığı. Gerçek temas, görsel katman. | 2 |
 | `x/455_mocap_beceri.js` | 455 · Beceri hareketleri, gerçek hareket kaydından: Kül Şövalyesi ve Fırtına Cadısı. | 33 |
 | `x/456_ates_topu.js` | 456 · Ateş Topu: uçuştaki akkor çekirdek ve temastaki yükselen alev. | 4 |
