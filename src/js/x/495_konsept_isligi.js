@@ -1,0 +1,107 @@
+/* Konsept işliği — yüksek seviye üç damga. Orijinal taban ve animasyon
+   bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
+function finish495(d,rar,ref,row){
+ const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
+ const crown=d.cls==='cadi'&&d.slot==='helm'&&d.il===100&&d.f===4;
+ const staff=d.cls==='cadi'&&d.slot==='weapon'&&d.il===100&&d.f===3&&d.m==='staff';
+ if(!knight&&!crown&&!staff)return null;
+ const T=THREE,bones=ref?.skeleton?.bones;
+ const find=n=>bones?.findIndex(b=>b.name===n)??-1;
+ const root=staff?0:find(knight?'spine_03':'head');
+ if(root<0||!row)return null;
+ const pos=[],col=[],ix=[],si=[],sw=[],c=new T.Color();
+ let arm=root,blend=0;
+ const dark=knight?0x252329:0x252c44,steel=knight?0x5a5150:0x65758e,
+  edge=knight?0xb98059:0xc6d4e8,core=knight?0xff7b32:0xbad8ff;
+ const polish=.81+.067*rar;
+ function v(q,t,g=1){
+  const i=pos.length/3;pos.push(...q);
+  c.setHex(t).convertSRGBToLinear();col.push(c.r*g,c.g*g,c.b*g);
+  if(!staff){si.push(root,arm,0,0);sw.push(1-blend,blend,0,0);}
+  return i;
+ }
+ // Each sweep has a true four-sided section. Input normals are local
+ // references rather than camera-dependent billboarding.
+ function beam(points,width,depth,body,rim,normal=[0,0,1]){
+  let last=-1;
+  for(let k=0;k<points.length;k++){
+   const p=points[k],a=points[Math.max(0,k-1)],b=points[Math.min(points.length-1,k+1)];
+   const [tx,ty,tz]=b.map((e,i)=>e-a[i]),[nx,ny,nz]=normal;
+   const side=[ty*nz-tz*ny,tz*nx-tx*nz,tx*ny-ty*nx],len=Math.hypot(...side);
+   if(len<1e-8)return;
+   const q=(dx,dz)=>p.map((x,i)=>x+side[i]*dx/len+normal[i]*dz);
+   const i=v(q(-width,0),body,polish*.62);v(q(0,depth),rim,polish);v(q(width,0),body,polish);v(q(0,-depth*.65),dark,1);
+   if(last<0)ix.push(i,i+2,i+1,i,i+3,i+2);
+   else for(let j=0;j<4;j++){const n=(j+1)%4;ix.push(last+j,last+n,i+j,last+n,i+n,i+j);}
+   if(k===points.length-1)ix.push(i,i+1,i+2,i,i+2,i+3);
+   last=i;
+  }
+ }
+ function gem(x,y,z,w,h,d,t=core){
+  const i=v([x,y-h,z],steel,.74);
+  for(let k=0;k<6;k++){const a=k*Math.PI/3;v([x+Math.cos(a)*w,y+.015,z+Math.sin(a)*d],k%2?t:edge,polish*(.76+k*.08));}
+  const j=v([x,y+h,z],t,polish*1.35);
+  for(let k=0;k<6;k++){const q=i+1+k,n=i+1+(k+1)%6;ix.push(i,q,n,j,n,q);}
+ }
+ if(knight){
+  const y=row[1]-.145;
+  // Breastplate: four rising ribs meeting the open centre and a dark
+  // lower rim, rather than a solid central spike.
+  for(const s of [-1,1]){
+   for(let j=0;j<4;j++){
+    const delta=j*.035;
+    beam([[s*.013,y-.11+delta,.22],[s*.076,y-.074+delta,.215],
+     [s*.124,y-.016+delta,.201],[s*.162,y+.025+delta*.76,.167]],.0125,.012,dark,j===3?edge:steel);
+   }
+   const i=find(s>0?'upperarm_l':'upperarm_r');arm=i<0?root:i;blend=i<0?0:.32;
+   // The tall arched shoulder outline has three distinct overlaid arches,
+   // set into the front shoulder rather than hovering above its balance.
+   for(let j=0;j<3;j++){
+    const y0=y+.087-j*.044,x0=.171+j*.033;
+    beam([[s*(x0-.02),y0-.019,.111],[s*(x0+.035),y0+.100-j*.01,.118],
+     [s*(x0+.070),y0+.115-j*.013,.082],[s*(x0+.128),y0+.058-j*.013,.028],
+     [s*(x0+.136),y0-.007,-.013]],.034-j*.003,.031,dark,j===0?edge:steel);
+   }
+   arm=root;blend=0;
+  }
+  beam([[0,y-.18,.206],[0,y-.102,.235],[0,y-.008,.234],[0,y+.121,.197]],.018,.012,steel,edge);
+  if(rar>=3)gem(0,y-.009,.242,.01,.024,.009,core);
+ }else if(crown){
+  const h=row[2],a=h+.092;
+  // Two differently inclined silver latitude bands, open where they cross
+  // forehead. Anchors go into the brow ring; the orbital gaps remain visible.
+  for(const s of [-1,1]){
+   beam([[s*.029,a-.022,.132],[s*.084,a-.004,.108],[s*.109,a+.012,.051],
+    [s*.112,a+.038,-.014]],.019,.012,dark,steel);
+   const track=[];
+   for(let k=0;k<=11;k++){
+    const t=(-1.11+k/11*3.24)*s;
+    track.push([Math.sin(t)*(.157+.009*s),a+.070+Math.cos(t)*(.058*s)-Math.sin(t)*.024,Math.cos(t)*.128+.019]);
+   }
+   beam(track,.011,.009,steel,edge,[0,1,0]);
+   beam([[s*.110,a+.025,.058],track[1],track[3]],.0085,.008,steel,edge,[0,0,1]);
+  }
+  gem(0,a+.137,.112,.029,.047,.023);
+ }else{
+  // Original staff axis +Z. The faceted gem floats in the fork's negative
+  // space; all geometry stays inside the production staff finish extent.
+  
+  beam([[0,0,.43],[0,0,.59],[.0,0,.70]],.032,.025,dark,steel,[0,1,0]);
+  for(const s of [-1,1]){
+   beam([[0,0,.62],[s*.102,-.014,.705],[s*.147,.013,.823],
+    [s*.133,.026,.931],[s*.082,.021,.977]],.019,.018,steel,edge,[0,1,0]);
+   beam([[s*.022,.020,.56],[s*.061,.031,.676],[s*.119,.030,.752]],.007,.007,dark,edge,[0,1,0]);
+  }
+  const before=pos.length;
+  gem(0,.840,.022,.064,.113,.038,core);
+  // Gem helper's vertical axis is converted to the weapon's +Z.
+  for(let i=before;i<pos.length;i+=3){const y=pos[i+1];pos[i+1]=pos[i+2];pos[i+2]=y;}
+ }
+ const g=new T.BufferGeometry();
+ g.name=d.id;g.userData.konsept495=true;
+ g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ g.setAttribute('color',new T.Float32BufferAttribute(col,3));
+ if(!staff){g.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));}
+ g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();
+ return g;
+}

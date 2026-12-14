@@ -90,6 +90,7 @@ const OCAK451=(()=>{
  // Folded plates in the existing bind pose, not world-bound attachments.
  // A single indexed mesh and a single material per slot. No live tessellation.
  function build(d,rar,ref,row){
+  const concept=typeof finish495==='function'?finish495(d,rar,ref,row):null;if(concept)return concept;
   const T=THREE,wp=d.slot==='weapon',helm=d.slot==='helm',r=d.step,u=r/10,
    sharp=d.cut/10,f=d.f,count=1+Math.floor((r-1)/3),lux=rar/6;
   const [,shoulder,head,face]=row,bones=ref?.skeleton?.bones;

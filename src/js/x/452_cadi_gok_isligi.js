@@ -132,6 +132,7 @@ const CADI452=(()=>{
   [.84,.79,.78,3],[.82,.92,.76,4],[.92,.88,.89,4],[.96,1,.93,5],[1,1.12,1,5]
  ];
  function make(q,rar,ref){
+  const concept=typeof finish495==='function'?finish495(q,rar,ref,GEAR223.rows.cadi):null;if(concept)return concept;
   const f=q.f,n=q.il/10,[span,rise,train,ribs]=dims[n-1],metal=rar>1?2:1;
   const weapon=!!q.m,barrel=weapon&&q.m!=='orb',bone=ref.skeleton?.bones;
   const index=name=>bone?.findIndex(o=>o.name===name)??-1;

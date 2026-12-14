@@ -1,0 +1,9 @@
+.journey497{margin:5px 0;color:#dcccaa;border-block:1px solid #8069475e;padding:2px 0}
+.journey497 summary{font-size:11px;line-height:1.2;min-height:30px;align-content:center;cursor:pointer}
+.journey497 summary b{color:#c9a66a;margin-inline-start:.35em;font-size:.91em}
+.journey497 .steps497{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:2px 0 5px;text-align:center}
+.journey497 .steps497 span{padding:2px 0;border:1px solid #5f513b;border-radius:3px;color:#b4a68c;font-size:10px}
+.journey497 .steps497 .met{background:#3b2a19;color:#f8d492}
+.journey497 .steps497 [aria-current]{border-color:#edb96e}
+.journey497 small{display:block;font-size:10px;line-height:1.27;margin:0 0 4px}
+body.hud-mob .journey497 summary{min-height:44px}
