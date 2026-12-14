@@ -121,6 +121,18 @@ export default {async fetch(req,env){
    if(!r.success)return j({error:'unavailable'},503);
    return j({email,approved:data.approved});
   }
+  if(['/editor/animasyon.html','/editor/animasyon.css','/editor/animasyon.js',
+      '/vendor/three-r147/build/three.min.js','/vendor/three-r147/examples/js/loaders/GLTFLoader.min.js'].includes(p)){
+   if(req.method!=='GET'&&req.method!=='HEAD')return j({error:'method'},405);
+   const id=await session(req,env);
+   if(!id&&p==='/editor/animasyon.html')return new Response(null,{status:302,headers:{Location:'/signin.html','Cache-Control':'private, no-store'}});
+   if(!id)return j({error:'unauthenticated'},401);
+   if(!id.isAdmin)return j({error:'forbidden'},403);
+   const r=await env.ASSETS.fetch(req), headers=new Headers(r.headers);
+   headers.set('Cache-Control','private, no-store');headers.set('X-Content-Type-Options','nosniff');
+   headers.set('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+   return new Response(r.body,{status:r.status,headers});
+  }
   // These must be dedicated, reviewed sign-in files. Never put the game here.
   if((req.method==='GET'||req.method==='HEAD')&&['/signin.html','/signin.mjs','/signin.css','/assets/ashbelow-icon.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png'].includes(p)) return env.ASSETS.fetch(req);
   if((req.method==='GET'||req.method==='HEAD')&&(p==='/'||p==='/index.html')){

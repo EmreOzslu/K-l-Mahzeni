@@ -13,3 +13,9 @@
 - `mocap-retarget347.js`: Female1_A07_Crouch kaydının Avcı modeline uyarlanmış 1,87 saniyelik iniş/bekleme provası. Yalnız Poz Atölyesi kullanır. Kaynak: Open Motion Project, ACCAD / The Ohio State University, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Önizleme uyarlandı, ham kayıt değiştirilmedi.
 
 - `poz.html?prova=dovus`: sekiz sınıf başına üç öneri. Aynı temel klip ve zaman çizelgesi üzerinden üst gövde karşılaştırılır; ayak, kalça ve oynanış değişmez. `npc-prova.html`: Vardek’in önceki oyun pozu, doğrulanmış uyarlaması ve ham ACCAD kareleri.
+
+## Hareket Atölyesi
+- `animasyon.html`: oyun motorunu veya kayıt slotunu açmadan Şövalye/Cadı modellerine klip ve eklem bazında anahtar yaz, iki karakteri aynı karede incele. Rakip farklı bir oyun karakteriyle temsil edilen prova mankenidir; mesafe, temas, tepki, itiş ve darbe duraklaması oynanış hasarını değiştirmez.
+- Yerel çalışma: depo kökünden bir HTTP sunucusu aç, `/editor/animasyon.html` adresine git. Beta yayını: mevcut sahip oturumuyla, beta girişindeki **Hareket Atölyesi’ni aç** bağlantısı; açık demo ve testçi rolleri dışarıda.
+- Proje JSON’u yeniden düzenlenebilir. Dışarı alınan klip JSON’u iki iskelet için örneklenmiş yerel konum ve quaternion izleri ile ayrı temas notları içerir. PNG kare paylaşmak içindir. Bunlar otomatik oyun yaması değildir.
+- Doğrulama: `KM_CHROMIUM=/path/to/chromium python tools/tests/motion_studio.py` ve `node ops/cloudflare/account/firebase-checks.mjs`.

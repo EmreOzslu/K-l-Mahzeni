@@ -24,6 +24,16 @@ const permission=(approved)=>req('/api/admin/access',{method:'PUT',body:JSON.str
 await status(permission(true),200);
 const pc=extract(await login(p));
 await status(req('/api/admin/access',{headers:{cookie:pc}}),403);
+await status(req('/editor/animasyon.html'),302);
+await status(req('/editor/animasyon.js'),401);
+await status(req('/editor/animasyon.html',{headers:{cookie:pc}}),403);
+await status(req('/editor/animasyon.css',{headers:{cookie:pc}}),403);
+await status(req('/vendor/three-r147/build/three.min.js',{headers:{cookie:pc}}),403);
+const studio=await req('/editor/animasyon.html',{headers:{cookie:ac}});
+assert.equal(studio.status,200);assert.equal(studio.headers.get('cache-control'),'private, no-store');
+await status(req('/editor/animasyon.js',{headers:{cookie:ac}}),200);
+await status(req('/editor/animasyon.js',{method:'POST',headers:{cookie:ac}}),405);
+
 await status(req('/assets/test',{headers:{cookie:pc}}),200);
 await status(req('/assets/test',{headers:{cookie:pc+'invalid'}}),401);
 await status(req('/api/admin/access',{headers:{cookie:ac}}),200);

@@ -22,6 +22,13 @@ for(const name of list){
  if(!fs.realpathSync(p).startsWith(source+path.sep)||!fs.lstatSync(p).isFile()||fs.statSync(p).size>26214400)throw Error('Unsafe asset file: '+name);
  fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(p,dest);
 }
+// The standalone authoring tool is private. The beta Worker also checks owner identity at request time.
+for(const name of ['editor/animasyon.html','editor/animasyon.css','editor/animasyon.js',
+ 'vendor/three-r147/build/three.min.js','vendor/three-r147/examples/js/loaders/GLTFLoader.min.js']){
+ const from=path.join(source,name),dest=path.join(candidate,name);
+ if(!fs.realpathSync(from).startsWith(source+path.sep)||!fs.lstatSync(from).isFile()||fs.statSync(from).size>1048576)throw Error('Unsafe studio asset: '+name);
+ fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(from,dest);
+}
 for(const n of ['signin.html','signin.css','signin.mjs','save-scope.js','gameplay-save.mjs','client.mjs'])fs.copyFileSync(path.join(account,n),path.join(candidate,n));
 const output=path.join(candidate,'index.html');
 execFileSync(process.execPath,[path.join(account,'patch-game.mjs'),game,output]);
