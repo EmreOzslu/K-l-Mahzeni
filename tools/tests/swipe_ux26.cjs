@@ -1,0 +1,23 @@
+const assert=require('assert/strict'),vm=require('vm'),fs=require('fs');
+const path=process.argv[2]||require('path').join(__dirname,'../../src/js/arayuz/99zzzzzzzzzzzz_ux26.js');
+const src=fs.readFileSync(path,'utf8');
+const start=src.indexOf('{let swipe=null;'),end=src.indexOf("addEventListener('pointerdown'",start);
+const ev={},steps=[];
+const ctx={PANEL:'inv',PTAB:null,navKey26:()=>ctx.PANEL,tabStep26:n=>steps.push(n),
+ $:()=>({contains:x=>!!x}),addEventListener:(n,f)=>ev[n]=f};
+vm.runInNewContext(src.slice(start,end),ctx);
+const point=(identifier,clientX,clientY=100)=>({identifier,clientX,clientY});
+const begin=(control=false,ts=[point(6,230)])=>ev.touchstart({target:{closest:()=>control},touches:ts});
+const stop=(id=6,x=100,y=100,still=[])=>ev.touchend({touches:still,changedTouches:[point(id,x,y)]});
+begin();stop();assert.deepEqual(steps,[1]);
+begin();stop(6,350);assert.deepEqual(steps,[1,-1]);
+begin();ev.touchcancel();stop();
+begin();stop(2);
+begin(false,[point(6,230),point(7,60)]);stop();
+begin();stop(6,30,220);
+begin(true);stop();
+begin();ctx.PANEL='skills';stop();
+begin();ctx.PTAB='q';stop();
+begin();stop(6,100,100,[point(7,50)]);
+assert.deepEqual(steps,[1,-1]);
+console.log('PASS single-finger tabs, vertical/interrupted/multi-touch/buttons/panel switch ignored');

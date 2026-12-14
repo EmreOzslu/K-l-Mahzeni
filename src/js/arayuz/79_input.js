@@ -5,14 +5,22 @@ const IN9={ptr:new Set(),last:0};
 function relAll9(why){try{for(let i=0;i<INP.hold.length;i++)INP.hold[i]=false;for(let i=0;i<5;i++){const b=$('#s'+i);if(b)b.classList.remove('on');}
  if(INP.joy){INP.joy=null;const j=$('#joy');if(j)j.style.display='none';}if(typeof AIMO!=='undefined'&&AIMO.i>=0){clearTimeout(AIMO.t);if(AIMO.on)try{aimShow(false);}catch(e){}AIMO.on=false;AIMO.i=-1;AIMO.fire=false;}
  INP.mDown=false;INP.rDown=false;INP.forceAtk=false;}catch(e){}}
+// A context interruption invalidates held input, not the character or casts
+// that were already accepted by the simulation.
+function resetTransient9(reason){
+ relAll9(reason);
+ IN9.ptr.clear();INP.keys={};
+ INP.mv.x=INP.mv.z=0;INP.auto0=false;INP.lockE=null;
+ INP.pad=null;INP.padAim=false;CLK.kind=null;
+}
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')IN9.ptr.add(e.pointerId);IN9.last=performance.now();},true);
 const up9=e=>{IN9.ptr.delete(e.pointerId);};addEventListener('pointerup',up9,true);addEventListener('pointercancel',up9,true);
 addEventListener('touchend',e=>{if(e.touches.length===0){IN9.ptr.clear();setTimeout(()=>{if(IN9.ptr.size===0)relAll9('touchend');},140);}},{capture:true,passive:true});
 addEventListener('touchcancel',e=>{if(e.touches.length===0){IN9.ptr.clear();relAll9('touchcancel');}},{capture:true,passive:true});
-addEventListener('blur',()=>{INP.keys={};relAll9('blur');});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){INP.keys={};IN9.ptr.clear();relAll9('hidden');}});
-document.addEventListener('fullscreenchange',()=>{IN9.ptr.clear();relAll9('fs');});
-addEventListener('orientationchange',()=>{IN9.ptr.clear();relAll9('rot');});
+addEventListener('blur',()=>resetTransient9('blur'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)resetTransient9('hidden');});
+document.addEventListener('fullscreenchange',()=>resetTransient9('fs'));
+addEventListener('orientationchange',()=>resetTransient9('rot'));
 /* düğmelerde pointer capture: parmak kaysa da bırakma olayı aynı düğmeye gelir */
 for(const id of['s0','s1','s2','s3','s4','sR','sT','oH','oM','f0','f1','ctx']){const b=document.getElementById(id);if(!b)continue;b.style.touchAction='none';
  b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;try{b.setPointerCapture(e.pointerId);}catch(x){}},{capture:true});}

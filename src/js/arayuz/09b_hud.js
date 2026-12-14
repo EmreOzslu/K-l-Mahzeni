@@ -1,5 +1,42 @@
 let HSL=null,HTH=null;
-let HUDSIG='';
+// Keep live input comparisons, but only rebuild stable HUD strings on a change.
+const hud09Memo={load:[],lvl:null,ready:false,resource:null,heroName:null,bossName:null,aff:[],affReady:false};
+function hud09SkillsChanged(p){
+ const h=hud09Memo,k=p.load;if(!h.ready||h.lvl!==p.lvl||h.load.length!==k.length)return true;
+ for(let i=0;i<k.length;i++)if(h.load[i]!==k[i])return true;
+ return false;
+}
+function hud09RememberSkills(p){
+ const h=hud09Memo,k=p.load||[];h.lvl=p.lvl;h.ready=true;h.load.length=k.length;
+ for(let i=0;i<k.length;i++)h.load[i]=k[i];
+}
+function hud09Resource(res){
+ const h=hud09Memo;if(h.resource!==res){h.resource=res;h.resourceUpper=res.toLocaleUpperCase('tr');}return h.resourceUpper;
+}
+function hud09Hero(p){
+ const h=hud09Memo,n=p.name||'',m=!!p.mythic,g=!!p.ilah,l=g?ILAHN[p.ilah]:'';
+ if(h.heroName!==n||h.mythic!==m||h.god!==g||h.godLabel!==l){
+  h.heroName=n;h.mythic=m;h.god=g;h.godLabel=l;
+  h.heroHTML=esc(n)+(m?' <span class="myt">MİTİK</span>':'')+(g?` <span class="ilah">${l}</span>`:'');
+ }
+ return h.heroHTML;
+}
+function hud09BossName(t){
+ const h=hud09Memo,n=t.name,b=t.rar===3;
+ if(h.bossName!==n||h.boss!==b){h.bossName=n;h.boss=b;h.bossHTML=`<span style="color:${b?'#ff9a4a':'#ffef6a'}">${esc(n)}</span>`;}
+ return h.bossHTML;
+}
+function hud09BossAff(t){
+ const h=hud09Memo,a=t.aff,k=h.aff,st=t.ail.stunned>0;
+ let dirty=!h.affReady||h.stunned!==st||k.length!==a.length*2;
+ for(let i=0;i<a.length;i++){const d=ELITE[a[i]],j=i*2;if(k[j]!==d.c||k[j+1]!==d.n){k[j]=d.c;k[j+1]=d.n;dirty=true;}}
+ if(dirty){
+  h.affReady=true;h.stunned=st;k.length=a.length*2;
+  let v='';for(let i=0;i<k.length;i+=2)v+=(i?' · ':'')+`<span style="color:${k[i]}">${k[i+1]}</span>`;
+  h.affHTML=v+(st?' <b style="color:#fff0b0">SERSEMLEDİ</b>':'');
+ }
+ return h.affHTML;
+}
 /* ================= HUD v5 — Emre's thorn-iron design ================= */
 $$('[data-img]').forEach(im=>{im.src=HUDIMG[im.dataset.img];im.draggable=false;});document.documentElement.style.setProperty('--fsimg',`url(${HUDIMG.FS})`);
 const EMBLEM={
@@ -41,7 +78,7 @@ function hudHTML09b(el,html){
  return true;
 }
 function hudText09b(el,v){if(el&&el.textContent!==v)el.textContent=v;}
-function refreshSkillBtns(){try{autoLoad();}catch(e){}HUDSIG=(P.load||[]).join(',')+'|'+P.lvl;
+function refreshSkillBtns(){try{autoLoad();}catch(e){}hud09RememberSkills(P);
  for(let i=0;i<5;i++){const b=$('#s'+i);if(!b)continue;
   if(hudHTML09b(b,skillBtnHTML(i))){HC['#s'+i+' .cdbackground']=null;HC['#s'+i+' .ctt']=null;}
   b.classList.toggle('empty',!P.load[i]);
@@ -92,7 +129,7 @@ function buffSlot09(row,index,name,col,t,mx){
   node.children[3].textContent=minutes?Math.floor(t/60)+':'+String(sec%60).padStart(2,'0'):'0:'+String(sec).padStart(2,'0');
  }
 }
-function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0')||{}).firstChild))refreshSkillBtns();
+function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChild))refreshSkillBtns();
  const hpFrac=ST.maxHp>0?P.hp/ST.maxHp:0,visibleWarning=hpFrac<.35&&!P.dead;
  const hpLabel=fmtN(Math.ceil(P.hp)),hpPct=Math.max(hpFrac>0?1:0,Math.round(clamp(hpFrac,0,1)*100));
  orbSet('#oH',hpFrac);setT('#hpT',hpLabel);
@@ -102,13 +139,13 @@ function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0'
  const low=P.hp<ST.maxHp*.3&&!P.dead;$('#oH').classList.toggle('low',low);$('#mbH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);
  setS('#esR','--e',ST.maxEs?(P.es/ST.maxEs).toFixed(3):'0');setS('#esR','display',ST.maxEs?'block':'none');
  const mf=ST.maxMp?P.mp/ST.maxMp:0;orbSet('#oM',mf);const value=ST.bloodMagic?T16('Kan','Blood'):fmtN(P.mp);
- const resource=ST.bloodMagic?T16('BÜYÜ','MAGIC'):(CLASSES[P.cls]?.res||'Mana').toLocaleUpperCase('tr');
+ const resource=ST.bloodMagic?T16('BÜYÜ','MAGIC'):hud09Resource(CLASSES[P.cls]?.res||'Mana');
  setT('#mpT',value);setT('#mbM span',value);setT('#mpL',resource);setT('#mbM em',resource);
  $('#oM').classList.toggle('heal',P.mot>0);
  if(CLASSES[P.cls]&&HC.orbCls!==P.cls){HC.orbCls=P.cls;$('#oM').style.setProperty('--rc',CLASSES[P.cls].rc);}
  if(P.streak>=5){setS('#streak','display','block');setT('#streakN','x'+P.streak);setS('#streakT','width',(P.streakT/3.2*100).toFixed(0)+'%');}else setS('#streak','display','none');
  $('#bMnt').classList.toggle('on',!!P.riding);setS('#bMnt','opacity',P.mount?'1':'.35');
- setT('#lvC',CLASSES[P.cls]?CLASSES[P.cls].n:'');setH('#lvN',esc(P.name||'')+(P.mythic?' <span class="myt">MİTİK</span>':'')+(P.ilah?` <span class="ilah">${ILAHN[P.ilah]}</span>`:''));$('#plate').classList.toggle('god',(P.ilah||0)>0);$('#plate').classList.toggle('mythic',!!P.mythic);const xf=(P.lvl>=100?(P.ilah>=9?100:(P.ixp||0)/ilahNeed()*100):P.xp/xpNeed(P.lvl)*100).toFixed(1)+'%';setS('#xpF','width',xf);setS('#pXp i','width',xf);setT('#lvT',P.lvl);setT('#lvS',Z?Z.name:'');setT('#gold',fmtN(P.gold));setT('#pxy',Math.round(P.x)+','+Math.round(P.z)+'  ');
+ setT('#lvC',CLASSES[P.cls]?CLASSES[P.cls].n:'');setH('#lvN',hud09Hero(P));$('#plate').classList.toggle('god',(P.ilah||0)>0);$('#plate').classList.toggle('mythic',!!P.mythic);const xf=(P.lvl>=100?(P.ilah>=9?100:(P.ixp||0)/ilahNeed()*100):P.xp/xpNeed(P.lvl)*100).toFixed(1)+'%';setS('#xpF','width',xf);setS('#pXp i','width',xf);setT('#lvT',P.lvl);setT('#lvS',Z?Z.name:'');setT('#gold',fmtN(P.gold));setT('#pxy',Math.round(P.x)+','+Math.round(P.z)+'  ');
  setS('#lowhp','opacity',low?(.5+Math.sin(T*6)*.3).toFixed(2):'0');
  if(low){HC.beat=(HC.beat||0)-dt;if(HC.beat<=0){HC.beat=.9;sfx('beat');}}
  for(let i=0;i<5;i++){const key=P.load[i];if(!key)continue;const cd=P.cds[key]||0,mx=P.cdMax[key]||1;const f=cd>0?cd/mx:0;const el=$('#s'+i);
@@ -135,7 +172,7 @@ function hud(dt){if(P&&P.load&&((P.load.join(',')+'|'+P.lvl)!==HUDSIG||!($('#s0'
  while(buffRow.childElementCount>buffN)buffRow.lastElementChild.remove();
  }
  let tg=Z&&Z.bossE&&!Z.bossE.dead?Z.bossE:null;if(!tg&&Z){let bd=9;for(const e of Z.enemies)if(!e.dead&&(e.rar>=2)&&e.aggro){const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;tg=e;}}}
- if(tg){setS('#bb','display','block');$('#bb').classList.toggle('boss',tg.rar===3);setH('#bbN',`<span style="color:${tg.rar===3?'#ff9a4a':'#ffef6a'}">${esc(tg.name)}</span>`);setH('#bbA',tg.aff.map(a=>`<span style="color:${ELITE[a].c}">${ELITE[a].n}</span>`).join(' · ')+(tg.ail.stunned>0?' <b style="color:#fff0b0">SERSEMLEDİ</b>':''));
+ if(tg){setS('#bb','display','block');$('#bb').classList.toggle('boss',tg.rar===3);setH('#bbN',hud09BossName(tg));setH('#bbA',hud09BossAff(tg));
   const hf=(Math.max(0,tg.hp/tg.max)*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(HC.bbg||100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(Math.min(1,tg.ail.stunB)*100).toFixed(1)+'%');}else setS('#bb','display','none');
  const it=nearestInter();if(it&&it.label){setT('#ctx',it.label);setS('#ctx','display','block');}else setS('#ctx','display','none');
 }
