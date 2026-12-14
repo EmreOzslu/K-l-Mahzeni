@@ -609,3 +609,4 @@
 | `x/538_alt_takim_dokular.js` | 538 · Anatomical full-set silhouettes and original reusable procedural surfaces. | 7 |
 | `x/539_zirh_oturusu.js` | 539 · Catalogue cuirass families re-cut on authentic GLB topology. | 8 |
 | `x/540_migfer_uyumu.js` | 540 · Koleksiyon başlıkları gerçek baş kemiğine oturur; kuşanılan yuvanın gücüne dokunmaz. | 6 |
+| `x/541_esya_ikonlari.js` | 541: shared equipment iconography, no gameplay state. | 6 |

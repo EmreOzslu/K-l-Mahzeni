@@ -17,7 +17,7 @@ const SMITH530=(()=>{
  }
  function live(c){return c==='sovalye'?OCAK451.designs:CADI452.registry;}
  function items(c,s,tab,descending){
-  const rows=tab==='live'?live(c).filter(q=>q.slot===s).map(q=>({id:q.id,name:q.name,rank:q.level||q.il,view:`old-${c}-${q.slot}-${q.level||q.il}-${q.f}`,master:ready.has(q.id)})):
+  const rows=tab==='live'?live(c).filter(q=>q.slot===s).map(q=>({id:q.id,name:q.name,rank:q.level||q.il,f:q.f,view:`old-${c}-${q.slot}-${q.level||q.il}-${q.f}`,master:ready.has(q.id)})):
    models(c).filter(q=>q.kind===s).map(q=>({id:q.id,name:q.name,rank:q.tier}));
   const locale=tr('tr','en'),mix=descending?-1:1;
   return rows.sort((a,b)=>mix*(a.rank-b.rank)||a.name.localeCompare(b.name,locale)||a.id.localeCompare(b.id));
@@ -34,6 +34,8 @@ const SMITH530=(()=>{
  #rcO .smith530 select{width:100%;min-height:40px;padding:4px 6px;background:#24201b;color:#efdaba;border:1px solid #82704c;font:500 13px system-ui,sans-serif}
  #rcO .smith530 .rows530{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:5px}
  #rcO .smith530 .tile530{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;min-height:46px;padding:6px 8px;border:1px solid #6f5e41;background:#24201b;color:#ead9be;text-align:left;overflow-wrap:anywhere;font:600 12px/1.3 system-ui,sans-serif}
+ #rcO .smith530 .title541{display:flex;align-items:center;gap:6px;min-width:0}
+ #rcO .smith530 .title541 .gear541{width:21px;height:21px;flex:none}
  #rcO .smith530 .tile530 small,#rcO .smith530 .foot530 output{font:500 11px/1.25 system-ui,sans-serif;color:#ccbb9a}
  #rcO .smith530 button[aria-pressed="true"]{border-color:#64d4bc}
  #rcO .smith530 .preview530{display:block;margin:7px 0 9px;min-height:clamp(115px,31vh,300px);position:relative;overflow:hidden;background:#131617;border:1px solid #6b5b3f}
@@ -79,7 +81,8 @@ const SMITH530=(()=>{
     tr('Kademe, modelin tasarım seviyesidir. Önizleme kuşandırmaz. Uyumlu silah ve başlık görünümleri ile vücuda uyarlanan zırh işçiliği, Çanta’daki kuşanılmış eşya kartından denenir.','Tier ranks the design. Previewing does not equip it. Compatible weapon and headwear appearances and fitted armor finishes are tried from the equipped item card in the Bag.');
    const rank=tab==='live'?tr('Eşya seviyesi','Item level'):tr('Tasarım kademesi','Design tier');
    main.innerHTML=rows.slice(page*pageSize,(page+1)*pageSize).map(r=>{
-    const text=`<span>${esc(r.name)}</span><small>${rank} ${r.rank}${r.master?' · '+tr('Özel 3B işçilik','Signature 3D finish'):''}</small>`;
+    const icon=typeof KMI541==='undefined'?'':KMI541.pick(r,c,'',s);
+    const text=`<span class="title541">${icon}${esc(r.name)}</span><small>${rank} ${r.rank}${r.master?' · '+tr('Özel 3B işçilik','Signature 3D finish'):''}</small>`;
     const view=r.view||r.id;
     const can=typeof KMEQUIP200!=='undefined'&&typeof KMEQUIP200.show==='function'&&
       (tab==='prototype'||KMEQUIP200.canShow?.(view)===true);
