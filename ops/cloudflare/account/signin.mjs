@@ -27,7 +27,7 @@ if(applying){
 }
 
 if(noStorage)status('Tarayıcı oyun kayıtları için cihaz depolamasına izin vermiyor. Safari’de normal bir sekmede aç.');
-if(problem&&['verification_required','owner_account_required','not_approved','unavailable','expired'].includes(problem))status(explain({code:problem}));
+if(problem&&['verification_required','verification_service','verification_provider','verification_identity','owner_account_required','not_approved','unavailable','expired'].includes(problem))status(explain({code:problem}));
 if(noSession)status('Oturum bu tarayıcıda bulunamadı. Bağlantıyı Safari veya Chrome’da normal bir sekmede açıp tekrar giriş yap.');
 if(dashboard){$('signin').hidden=true;$('intro').textContent='Oturum doğrulanıyor…';}
 const canonicalEmail=value=>typeof value==='string'?value.trim().toLowerCase():'';
@@ -114,6 +114,9 @@ async function firebase(action,body){
 function explain(e){
  if(e.code==='google_return_timeout'||e.code==='auth/web-storage-unsupported'||e.code==='auth/operation-not-supported-in-this-environment')
   return 'Google girişi bu pencerede betaya dönemedi. Sayfayı Safari veya Chrome’da aç ya da e-posta ve şifrenle giriş yap.';
+ if(e.code==='verification_service')return 'Betanın Firebase doğrulama servisine erişimi kesildi. Hesabın değişmedi. Sorun kimliği: BETA-DOĞRULAMA.';
+ if(e.code==='verification_provider')return 'Firebase bu giriş oturumunu reddetti. Sorun kimliği: BETA-GOOGLE.';
+ if(e.code==='verification_identity')return 'Firebase mevcut girişin kimlik bilgilerini doğrulayamadı. Sorun kimliği: BETA-KİMLİK.';
  if(e.code==='verification_required')return 'Kimlik doğrulaması tamamlanamadı. Doğru Google hesabını seç veya e-postandaki doğrulamayı açıp tekrar gir.';
  if(e.code==='auth/popup-closed-by-user')return 'Google girişi kapatıldı.';
  if(e.code==='auth/popup-blocked')return 'Tarayıcı Google penceresini engelledi. Açılır pencereye izin ver veya şifrenle giriş yap.';

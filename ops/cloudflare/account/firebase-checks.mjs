@@ -140,7 +140,9 @@ assert.equal(fallback.status,303);
 assert.equal(fallback.headers.get('location'),'/yonetim');
 assert.ok(fallback.headers.get('set-cookie'));
 const badSig=keyRotated.slice(0,keyRotated.lastIndexOf('.')+1)+'bad';
-assert.equal((await finish(badSig,'owner')).headers.has('set-cookie'),false);
+const rejectedTicket=await finish(badSig,'owner');
+assert.equal(rejectedTicket.headers.has('set-cookie'),false);
+assert.match(rejectedTicket.headers.get('location'),/verification_provider$/);
 for(const mismatch of [{localId:'other'},{emailVerified:false},{email:'other@example.com'},{disabled:true},{providerUserInfo:[]},{validSince:String(Math.floor(Date.now()/1000)+5)}]){
  accountOverride=mismatch;
  assert.equal((await finish(keyRotated,'owner')).headers.has('set-cookie'),false);
@@ -148,4 +150,6 @@ for(const mismatch of [{localId:'other'},{emailVerified:false},{email:'other@exa
 accountOverride=null;lookupDown=true;
 assert.equal((await finish(keyRotated,'owner')).headers.has('set-cookie'),false);
 assert.equal(providerLookup,9);
+const temporarilyUnavailable=await finish(keyRotated,'owner');
+assert.match(temporarilyUnavailable.headers.get('location'),/verification_service$/);
 console.log('Firebase fallback: original token, identity, provider and failure checks passed');

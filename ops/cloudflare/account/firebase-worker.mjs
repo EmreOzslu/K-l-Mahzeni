@@ -27,31 +27,43 @@ async function verifySignature(a,h,t){
 async function verifiedByFirebase(jwt,c,email,env){
  try{
   const key=env?.FIREBASE_WEB_API_KEY;
-  if(typeof key!=='string'||!/^AIza[A-Za-z0-9_-]{30,50}$/.test(key))return false;
+  if(typeof key!=='string'||!/^AIza[A-Za-z0-9_-]{30,50}$/.test(key))return {kind:'unavailable'};
   // Send the original token to this project's official Firebase authority only.
   // No redirects, no token logging, and no accept-on-error.
   const url=new URL('https://identitytoolkit.googleapis.com/v1/accounts:lookup');url.searchParams.set('key',key);
   const res=await fetch(url.href,{method:'POST',redirect:'error',signal:AbortSignal.timeout(6500),headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:jwt})});
-  if(!res.ok)return false;
+  if(!res.ok)return {kind:res.status===400||res.status===401?'rejected':'unavailable'};
   const body=await res.json(),account=body.users?.length===1?body.users[0]:null;
-  if(!account||account.disabled===true||account.localId!==c.sub||canonical(account.email)!==email||account.emailVerified!==true)return false;
-  if(c.firebase?.sign_in_provider==='google.com'&&!account.providerUserInfo?.some(x=>x?.providerId==='google.com'))return false;
-  if(account.validSince&&Number(account.validSince)>c.auth_time)return false;
-  return c.exp>now();
- }catch{return false;}
+  if(!account||account.disabled===true||account.localId!==c.sub||canonical(account.email)!==email||account.emailVerified!==true)return {kind:'identity'};
+  if(c.firebase?.sign_in_provider==='google.com'&&!account.providerUserInfo?.some(x=>x?.providerId==='google.com'))return {kind:'identity'};
+  if(account.validSince&&Number(account.validSince)>c.auth_time)return {kind:'rejected'};
+  const dt=Date.parse(res.headers.get('Date')||''),providerNow=Number.isFinite(dt)?Math.floor(dt/1000):now();
+  const ttl=Math.min(1800,c.exp-providerNow);
+  return ttl>0 ? {kind:'verified',ttl} : {kind:'rejected'};
+ }catch{return {kind:'unavailable'};}
 }
-async function verifyToken(jwt,env) {
+async function verifyToken(jwt,env,diagnose=false) {
+ const fail=code=>diagnose?{error:code}:undefined;
  try {
-  if(typeof jwt!=='string'||jwt.length>12000)return;
-  const a=jwt.split('.');if(a.length!==3||!a.every(x=>/^[A-Za-z0-9_-]+$/.test(x)))return;
+  if(typeof jwt!=='string'||jwt.length>12000)return fail('verification_required');
+  const a=jwt.split('.');if(a.length!==3||!a.every(x=>/^[A-Za-z0-9_-]+$/.test(x)))return fail('verification_required');
   const h=JSON.parse(td.decode(from(a[0]))),c=JSON.parse(td.decode(from(a[1]))),t=now();
-  if(h.alg!=='RS256'||typeof h.kid!=='string'||h.kid.length>128)return;
+  if(h.alg!=='RS256'||typeof h.kid!=='string'||h.kid.length>128)return fail('verification_required');
   const email=canonical(c.email);
-  if(c.iss!=='https://securetoken.google.com/'+project||c.aud!==project||!isId(c.sub)||!email||c.email_verified!==true)return;
-  if([c.iat,c.auth_time,c.exp].some(x=>!Number.isSafeInteger(x))||c.iat>t+60||c.auth_time>t+60||c.exp<=t||c.exp>t+3700||c.auth_time>c.iat+60)return;
-  if(!await verifySignature(a,h,t)&&!await verifiedByFirebase(jwt,c,email,env))return;
-  return {sub:c.sub,email,exp:c.exp,google:c.firebase?.sign_in_provider==='google.com'};
- }catch{return;}
+  if(c.iss!=='https://securetoken.google.com/'+project||c.aud!==project||!isId(c.sub)||!email||c.email_verified!==true)return fail('verification_identity');
+  if([c.iat,c.auth_time,c.exp].some(x=>!Number.isSafeInteger(x))||c.auth_time>c.iat+60||c.exp<=c.iat||c.exp-c.iat>3700)return fail('verification_required');
+  let expiry=c.exp;
+  const localTimeOk=c.iat<=t+60&&c.auth_time<=t+60&&c.exp>t&&c.exp<=t+3700;
+  // Prefer the official project lookup for navigational sign-ins, including revocation.
+  // Keep the local verifier as fallback only when the authority is temporarily unreachable.
+  if(diagnose||!localTimeOk||!await verifySignature(a,h,t)){
+   const proof=await verifiedByFirebase(jwt,c,email,env);
+   if(proof.kind==='verified')expiry=t+proof.ttl;
+   else if(proof.kind!=='unavailable')return fail(proof.kind==='identity'?'verification_identity':'verification_provider');
+   else if(!localTimeOk||!await verifySignature(a,h,t))return fail('verification_service');
+  }
+  return {sub:c.sub,email,exp:expiry,google:c.firebase?.sign_in_provider==='google.com'};
+ }catch{return fail('verification_required');}
 }
 async function allowed(id,env){
  if(id.email===owner)return ownerAllowed(id,env);
@@ -97,7 +109,7 @@ async function readFinishForm(req){
 const toLocation=(path,headers={})=>new Response(null,{status:303,headers:{Location:path,'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer',...headers}});
 async function startSession(req,env,id,{ownerOnly=false,navigate=false}={}){
  const failed=(code,status)=>navigate?toLocation('/signin.html?'+(ownerOnly?'mode=owner&':'')+'problem='+code):j({error:code},status);
- if(!id)return failed('verification_required',401);
+ if(!id||id.error)return failed(id?.error||'verification_required',401);
  if(ownerOnly&&!ownerAllowed(id,env))return failed('owner_account_required',403);
  if(!await allowed(id,env))return failed('not_approved',403);
  const key=await signKey(env);if(!key)return failed('unavailable',503);
@@ -133,7 +145,7 @@ export default {async fetch(req,env){
    if(!sameOrigin(req))return j({error:'origin'},403);
    const data=await readFinishForm(req);
    if(!data)return j({error:'invalid'},400);
-   return startSession(req,env,await verifyToken(data.token,env),{ownerOnly:data.owner,navigate:true});
+   return startSession(req,env,await verifyToken(data.token,env,true),{ownerOnly:data.owner,navigate:true});
   }
   if(p==='/api/session'&&req.method==='POST'){
    if(!sameOrigin(req))return j({error:'origin'},403);
