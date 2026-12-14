@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const CLASS='class PSys{';
 const render={
  BufferGeometry:class{constructor(){this.attributes={};this.drawRange={start:0,count:Infinity}}setDrawRange(start,count){Object.assign(this.drawRange,{start,count})}setAttribute(k,v){this.attributes[k]=v}},
- BufferAttribute:class{setUsage(){return this}set needsUpdate(v){if(v)this.uploads=(this.uploads||0)+1}},
+ BufferAttribute:class{updateRange={offset:0,count:-1};onUpload(fn){this.uploaded=fn;return this}setUsage(){return this}set needsUpdate(v){if(v)this.uploads=(this.uploads||0)+1}},
  ShaderMaterial:class{},Points:class{}
 };
 function get(source){

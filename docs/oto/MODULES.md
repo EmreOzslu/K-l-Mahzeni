@@ -12,7 +12,7 @@
 | `01c_eleven.js` | GÖMÜLÜ SES: ElevenLabs özel efektleri (ELSFX, base64 mp3; web derlemesinde assets/snd/ dosyalarına taşınır) | 8 |
 | `02_data.js` | VERİ 1: elementler, nadirlik, elit/aura/sunak, para birimleri, eşya tabanları (BASES), özellikler (AFF), benzersizler (UNI/BUNI) | 18 |
 | `02b_data.js` | VERİ 2: bölümler (ACTS, kat→bölüm), düşman ve patron tanımları, beceriler (SKILLS), sınıflar (CLASSES), pelerinler, binekler, pasif ağaç | 49 |
-| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 21 |
+| `03_engine.js` | MOTOR: ayarlar (SET), kalite profili, renderer/sahne/kamera, ışıklar, bloom, parçacık sistemi (PA/PN), efekt yardımcıları, kamera takibi | 22 |
 | `03b_vfxtex.js` | GÖMÜLÜ GÖRSEL: efekt sprite dokuları (VFXIMG, base64 webp) | 93 |
 | `04_rig.js` | İSKELET: prosedürel rig (buildRig), silah modelleri (setWeapon), temel animasyon (animRig), malzeme yardımcıları (mkMat) | 12 |
 | `04b_anim.js` | BECERİ ANİMASYON KÜTÜPHANESİ: her beceriye anahtar kareli poz eğrileri (ANIMS) | 10 |
@@ -112,7 +112,7 @@
 
 | Dosya | Ne yapar | KB |
 |---|---|---:|
-| `69_fps.js` | 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) | 6 |
+| `69_fps.js` | 60 FPS kilidi: kare sınırlayıcı + uyarlanır kalite yöneticisi (sekme dönüşünde kademeli bozulma yok: sabit DPR tabanı, ısınma koruması, histerezisli geri yükselme) | 7 |
 | `70_perf.js` | v1.8.4 Performans çekirdeği: shader ısınması, efekt havuzu, düşman LOD, ekran dışı dondurma | 7 |
 | `72_account.js` | HESAP · Firebase (Auth + Firestore REST) — tüm cihazlarda aynı kayıt | 9 |
 | `73_front.js` | v1.9 Ön yüz: başlangıç ekranı, hesap paneli, karakter yaratma sahnesi | 9 |
@@ -629,5 +629,6 @@
 | `x/577_sovalye_gecit.js` | 577 · Kül Şövalyesi: açık sandığa eğil, kutsamayı karşıla, iki portalın | 12 |
 | `x/578_kasaba_kayitlari.js` | 578 · Six independent town motion sources, additive only. | 6 |
 | `x/579_kor_ofkesi.js` | 579 · Köz Öfkesi ve iki sınıfın beceri oyunculuğu. Zaman kaynağı oyun saati. | 16 |
-| `x/580_ashbelow_ses.js` | 580 · Ashbelow. Contact sounds use the already-resolved local combat callbacks. | 16 |
+| `x/580_ashbelow_ses.js` | 580 · Ashbelow. Contact sounds use the already-resolved local combat callbacks. | 17 |
 | `x/581_mobil_olcum.js` | 580 · Device pairs via the existing opt-in profiler. No animation or graphics changes. | 3 |
+| `x/583_canli_ses.js` | 583 · Ashbelow: decisions, field Foley and spatial town sounds. | 27 |
