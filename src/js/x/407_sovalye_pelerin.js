@@ -20,6 +20,7 @@
  function cut407(f){
   const {lo,hi,b,w,pos}=f,n=pos.count,top=f.top??f.geom.boundingBox.max.y;
   const cut=f.cut407=new Float32Array((hi-lo)*6);
+  const rise=f.forged||n===6991?null:f.rise532=new Float32Array(hi-lo);
   for(let i=lo,k=0;i<hi;i++,k+=6){
    if(n===3524&&i>=1891&&i<1945){cut[k]=-1;continue;}
    const x=b[i*3],y=b[i*3+1],z=b[i*3+2],ax=Math.abs(x),u=clamp((top-y-.045)/f.length,0,1);
@@ -27,6 +28,7 @@
    // Çırağın pelerini, Ejder sancakları ve Kıyamet farklı yaka eğrilerinde.
    // Üst sırayı astarın altına sok; bir sonraki sıra metalin üstüne döner.
    const d=top-y,pin=f.forged?i<f.geom.userData.seam:d<.016;
+   if(rise&&z<-.04)rise[i-lo]=(n===14097?.031:.019)*(1-smooth407((d-.010)/.115))*(1-smooth407((ax-.11)/.10));
    const collar=f.forged?0:1-smooth407((d-.018)/.089);
    const throat=n===14097?.112+.043*roll:n===3068?.149-.024*roll:n===3524?.118-.009*roll:.11-.04*roll;
    const shoulder=smooth407((y-1.36)/.105),taper=smooth407((y-.74)/.48);
@@ -34,7 +36,9 @@
    const outside=n===3524?.221:n===3068?.212:n===6991?.184:.187;
    const back=outside+Math.max(0,1.33-y)*.135-roll*(.029-.018*shoulder);
    const rest=f.forged?z:Math.min(z,-back)+.68*Math.max(0,-back-z-.024)*taper;
-   cut[k]=x*width*(1-(n===3524?.43:.18)*collar);cut[k+1]=rest*(1-collar)-throat*collar;
+   cut[k]=x*width*(1-(n===3524?.43:.18)*collar);
+   const baseZ=rest*(1-collar)-throat*collar,seat=f.seat532,si=(i-lo)*2;
+   cut[k+1]=baseZ+(seat?Math.min(.036,Math.max(0,seat[si]-baseZ))*seat[si+1]:0);
    cut[k+2]=pin?0:smooth407((d-.04)/.32)*Math.min(1,w[(i-lo)*4]*1.62);
    cut[k+3]=pin?0:smooth407((1.22-y)/.62);
    cut[k+4]=pin?0:smooth407((y-.72)/.45)*smooth407((top-y-.018)/.15)*roll;
@@ -107,7 +111,7 @@
     !(armor?.visible&&armor.geometry===f.geom||start?.visible&&start.geometry===f.geom||K.panel213?.visible))return;
   const t=T,dt=t-s.t;
   if(dt===0&&h.panel===f)return;
-  const {lo,hi,pos,b,w,length}=f,a=pos.array,c=f.cut407||cut407(f);
+  const {lo,hi,pos,b,w,length}=f,a=pos.array,c=f.cut407||cut407(f),rise=f.rise532;
   h.m.copy(h.sk.bones[h.i].matrixWorld).multiply(h.sk.boneInverses[h.i]).multiply(h.base.bindMatrix);
   const m=h.m.elements,yaw=r.yaw.rotation.y,heading=Math.atan2(m[8],m[10]);
   h.inv.copy(h.m).invert();
@@ -151,7 +155,7 @@
    const rear=mix*Math.max(0,.008+h.z+(s.z-h.z)*lower+wave+.39*x*s.x);
    const lift=(.12*rear+(rear*rear+side*side)*w[l+1])*.9;
    a[j]=x*(1-.23*pull)+side;
-   a[j+1]=b[j+1]+lift;
+   a[j+1]=b[j+1]+lift+(rise?rise[i-lo]:0);
    a[j+2]=c[k+1]-rear-.015*pull;
    if(guard)guard407(h,f,i,j,c[k+5],town);
   }

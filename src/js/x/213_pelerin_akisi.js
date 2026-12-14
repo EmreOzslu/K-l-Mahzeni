@@ -5,6 +5,41 @@
  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)');
  // Kaynak GLB'deki kaynaklanmış, bağımsız kumaş adaları. Yeniden dışa
  // aktarılan bilinmeyen geometride zırhı esnetmek yerine hareketsiz bırak.
+ // Seat the upper seam against the actual armor, in bind space. This runs
+ // only when caching a recognized mesh, never during a frame update.
+ function seat532(f,g,cls){
+  if(cls!=='sovalye'&&cls!=='cadi'||g.attributes.position.count===6991)return;
+  const {b,lo,hi,top}=f,idx=g.index.array,span=.138,tri=[];
+  for(let j=0;j<idx.length;j+=3){
+   const q0=idx[j],q1=idx[j+1],q2=idx[j+2];
+   if(q0>=lo&&q0<hi||q1>=lo&&q1<hi||q2>=lo&&q2<hi)continue;
+   const a=q0*3,d=q1*3,c=q2*3,x=b[a],y=b[a+1],z=b[a+2];
+   const X=b[d],Y=b[d+1],Z=b[d+2],U=b[c],V=b[c+1],W=b[c+2];
+   if(Math.max(y,Y,V)<top-span-.016||Math.min(y,Y,V)>top+.016||Math.min(z,Z,W)>-.019)continue;
+   const ex=X-x,ey=Y-y,fx=U-x,fy=V-y,cross=ex*fy-ey*fx;
+   if(Math.abs(cross)<1e-8)continue;
+   tri.push([x,y,z,ex,ey,fx,fy,Z-z,W-z,1/cross]);
+  }
+  if(!tri.length)return;
+  const seat=f.seat532=new Float32Array((hi-lo)*2);
+  for(let j=lo,k=0;j<hi;j++,k+=2){
+   const x=b[j*3],y=b[j*3+1],z=b[j*3+2],d=top-y;
+   if(d>=span||z>-.040||Math.abs(x)>.235||g.attributes.position.count===3524&&j>=1891&&j<1945)continue;
+   let rear=0;
+   for(const [ax,ay,az,ex,ey,fx,fy,ez,fz,inv] of tri){
+    const px=x-ax,py=y-ay,u=(px*fy-py*fx)*inv,v=(ex*py-ey*px)*inv;
+    if(u>=-.025&&v>=-.025&&u+v<=1.025){const hit=az+u*ez+v*fz;if(hit<-.030)rear=Math.min(rear,hit);}
+   }
+   if(!rear)continue;
+   const t=clamp((span-d)/.117,0,1),e=t*t*(3-2*t);
+   seat[k]=rear-.0025;seat[k+1]=e*(cls==='sovalye'?.90:1);
+   if(cls==='cadi')f.pos.array[j*3+2]=z+Math.min(.095,Math.max(0,seat[k]-z))*e;
+  }
+  if(cls==='cadi'){
+   const rest=f.rest532=new Float32Array(hi-lo);
+   for(let i=lo;i<hi;i++)rest[i-lo]=f.pos.array[i*3+2];
+  }
+ }
  // Köşe sayısı: sınıf, ilk, son (hariç), ilk köşe, omuz, etek.
  const panels={
   6991:['sovalye',2866,3503,-.233,1.53,-.030,1.53,.513], // Kış Çırağı
@@ -50,6 +85,7 @@
   geom.setIndex(g.index);
   const {w,length}=weights(b,lo,hi,top,bottom);
   const f={geom,pos,b,lo,hi,w,length,top};
+  seat532(f,g,cls);
   if(only.length){
    // Deri Yelek ve Zincir Zırh tüm başlangıç örgüsünü değiştiriyor.
    // Kıyafet geri gelmesin: yalnız pelerinin indekslerini aynı iskelette çiz.
@@ -248,7 +284,7 @@
    }
   }
   if(f.forged&&K.mount213?.a.visible&&s.z>.082){s.z=.082;s.vz=Math.min(0,s.vz);}
-  const {b,lo,hi,pos,w,length}=f,a=pos.array;
+  const {b,lo,hi,pos,w,length}=f,a=pos.array,rest=f.rest532;
   const quiet=reduced&&reduced.matches,scale=Math.min(1.12,length)*(quiet?.52:1);
   const phase=quiet?0:t*3.9+(r.ph||0)*.54;
   const sn=Math.sin(phase),cs=Math.cos(phase),amp=quiet?0:.012+.063*s.z;
@@ -259,7 +295,7 @@
    const side=bend*(lean+ripple),back=bend*Math.max(0,drag+ripple+lean*b[j]*.63);
    // Tek taraflı sınır: dinlenme yüzeyinden içeri itme. Kısalan düşey
    // izdüşümü geri ver; yan savrulmada etek esnemesin.
-   a[j]=b[j]+side;a[j+1]=b[j+1]+.13*back+(back*back+side*side)*w[k+1];a[j+2]=b[j+2]-back;
+   a[j]=b[j]+side;a[j+1]=b[j+1]+.13*back+(back*back+side*side)*w[k+1];a[j+2]=(rest?rest[k>>2]:b[j+2])-back;
   }
   pos.updateRange.offset=lo*3;pos.updateRange.count=(hi-lo)*3;pos.needsUpdate=true;
   if(f.forged)f.geom.computeVertexNormals();

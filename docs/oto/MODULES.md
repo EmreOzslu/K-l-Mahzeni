@@ -32,7 +32,7 @@
 | `07e_vfx.js` | Kenney Particle Pack (CC0) sprite VFX | 1 |
 | `07f_ilah.js` | Level 100 → İlah I–IX | 3 |
 | `07g_mythic.js` | MİTİK EŞYALAR (rar 5) | 5 |
-| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 19 |
+| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 20 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 53 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` |  | 20 |
@@ -56,7 +56,7 @@
 | `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 47 |
 | `19_ascend.js` | YÜCE USTALIKLAR: 40-100 her 10 seviye + İlah 1-9 her seviye, üstel büyüyen | 10 |
 | `20_mid.js` | BÖLÜM ORTASI MUHAFIZI (25. kat) + 25 sonrası zorluk rampası | 5 |
-| `21_fun2.js` | HATA DÜZELTME + 30 EĞLENCELİ MEKANİK | 19 |
+| `21_fun2.js` | HATA DÜZELTME + 30 EĞLENCELİ MEKANİK | 21 |
 | `22_assets.js` | GERÇEK 3D VARLIKLAR (Poly Haven · CC0) | 10 |
 | `23_hero.js` | DETAYLI KAHRAMAN GÖVDESİ | 19 |
 | `24_layouts.js` | ZİNDAN ÇEŞİTLİLİĞİ: 8 farklı yerleşim + kat havası | 12 |
@@ -416,7 +416,7 @@
 | `x/210_sunum.js` | Ön yüz ve yolcu kaydı: olayla çalışır, oyun döngüsüne iş eklemez. | 3 |
 | `x/211_ux_baslangic.js` | 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. | 2 |
 | `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |
-| `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 14 |
+| `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 15 |
 | `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 19 |
 | `x/215_savas_pozu.js` | 215 · Zindan gardı ve sekiz temel saldırı. Oyun saati / girdi değişmez. | 33 |
 | `x/216_savas_imzasi.js` | 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı, | 9 |
@@ -570,7 +570,7 @@
 | `x/459_zincir_simsek.js` | 459 · Zincir Şimşek, fiili hedef sırası üzerinden ilerleyen tek görsel ağ. | 3 |
 | `x/460_ezici_yarik.js` | 460 · Ezici Darbe. Kısa bir temas parlaması, ardından ileri yürüyen çatlak. | 3 |
 | `x/461_deprem_artci.js` | 461 · Deprem: ilk darbeye dik kaya dişleri, gerçek artçıya alçak kırık çember. | 3 |
-| `x/465_sovalye_taban.js` | 465 · Şövalyenin dört mevcut becerisinde taban, diz ve ağırlık desteği. | 5 |
+| `x/465_sovalye_taban.js` | 465 · Şövalyenin dört mevcut becerisinde taban, diz ve ağırlık desteği. | 9 |
 | `x/466_cadi_agirlik.js` | 466 · Fırtına Cadısı: büyüyü taşıyan bacaklar. | 5 |
 | `x/467_sovalye_garda_gecis.js` | 467 · Ezici Darbe ve Deprem: alt gövdeyi tek karede bekleme pozuna kapatma. | 1 |
 | `x/472_apk_panel.js` | 472 • Native automatic tips, smaller grave/altar signals, no obsolete floor-resume prompt. | 2 |
@@ -605,3 +605,4 @@
 | `x/529_ekipman_koleksiyonu.js` | 529 · Demirci: 200 yeni 3B model ile Şövalye ve Cadının önceki 300 işlik deseninin tembel yüklenen arşivi. | 23 |
 | `x/530_demirci_katalog.js` | 530 · Read-only equipment discovery at the actual town smith. No rolls, equipment or inventory writes. | 10 |
 | `x/531_koleksiyon_kusan.js` | 531 · Koleksiyon görünümleri: yerel oturum, gerçek donanım üstünde, güç ve tutuş değişmez. | 6 |
+| `x/537_ayarlar_paneli.js` | 537: improve the existing settings UI without replacing setting controls or saving code. | 1 |

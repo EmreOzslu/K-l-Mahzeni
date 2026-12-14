@@ -76,7 +76,7 @@ XTICK.push(dt=>{if(ALT16.fast>0)ALT16.fast-=dt;if(ALT16.luck>0)ALT16.luck-=dt;
   if(ALT16.amb<=0){const z=ALT16.z;banner('Pusu bitti','Mühür sandığı açıldı');sfx('unique');try{addGuardChest(z,ALT16.ax,ALT16.az+1);}catch(e){}}}});
 {const _rr=rollRarity;rollRarity=function(b){return _rr.call(this,(b||0)+(ALT16.luck>0&&inDungeon()?1:0));};}
 {const _ev=evRoll;evRoll=function(){const r=_ev.apply(this,arguments);try{if(!inDungeon()||guestNet()||Z.boss)return r;const z=Z;after(1.6,()=>{if(Z!==z||z.alt16||!chance(.4))return;z.alt16=1;const rooms=z.rooms.slice(1);if(!rooms.length)return;const rm=pick(rooms);const p=randIn(z,rm,1.5);if(!p)return;
- inter(z,p.x,p.z,'alt16','Kanlı Sunak · bedel öde, ödül al',0xff3020,function(){this.zn16=z;altarOpen16(this);});});}catch(e){}return r;};}
+ inter(z,p.x,p.z,'alt16','Kanlı Sunak · bedel öde, ödül al',0x8a4936,function(){this.zn16=z;altarOpen16(this);},g=>legacyProp533(g,'altar'));});}catch(e){}return r;};}
 
 /* ---------- F16 · Kafes olayı: kurtarılan bazen gezgin tüccardır (3 eşya, indirimli) ---------- */
 {const _cg=EV.cage;EV.cage=function(z,x,y){const n0=z.inter.length;const r=_cg.apply(this,arguments);try{const it=z.inter.slice(n0).find(o=>o.kind==='cage');if(it&&chance(.5)){const a0=it.act;

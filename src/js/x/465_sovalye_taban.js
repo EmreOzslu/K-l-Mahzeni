@@ -5,11 +5,64 @@ const TABAN465=(()=>{
  const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),axis=new THREE.Vector3(),pole=new THREE.Vector3(),goal=new THREE.Vector3();
  const iq=new THREE.Quaternion(),rot=new THREE.Quaternion();
  const pulse=(t,a,b,c,d)=>ease180((t-a)/(b-a))*(1-ease180((t-c)/(d-c)));
+ // Gerilmiş veya yön değiştiren bacakta o anki diz bir kutup değildir.
+ // GLB'nin kendi dinlenme ekseninden ölç: iki bacak aynı anatomik düzlemde
+ // öne ve kendi dışına katlanır. Uyluk/baldır boyu ve kalça yuvası sabittir.
+ const down=new THREE.Vector3(0,-1,0),up=new THREE.Vector3(0,1,0);
+ const H=new THREE.Vector3(),J=new THREE.Vector3(),F=new THREE.Vector3();
+ const yaw=new THREE.Quaternion(),thigh=new THREE.Quaternion(),shin=new THREE.Quaternion(),sole=new THREE.Quaternion();
+ function basis(K,l){
+  const rest=o=>K.bones.find(x=>x.b===o)?.qa;
+  if(!l.direct||!rest(l.u)||!rest(l.l)||!rest(l.f))return null;
+  function neutral(o,child){
+   const q=rest(o).clone();
+   return q.premultiply(rot.setFromUnitVectors(axis.copy(child.position).normalize().applyQuaternion(q),down));
+  }
+  return {u:neutral(l.u,l.l),l:neutral(l.l,l.f),f:rest(l.f)};
+ }
+ function brace(m,p,key,t,w){
+  if(!(w>.001)||!m.axes[0]||!m.axes[1])return;
+  const light=key===3,reverse=light&&p.combo===1,face=light?p.rig.yaw.rotation.y:m.face;
+  const sn=Math.sin(face),cs=Math.cos(face);
+  const width=key===2?.31:light?.265:.285;
+  const step=light?pulse(t,.03,.18,.23,.40):0,heel=light?pulse(t,.06,.27,.31,.56):0;
+  const advance=light?clamp((p.x-m.x)*sn+(p.z-m.z)*cs,0,.90):0;
+  for(let i=0;i<2;i++){
+   const l=m.legs[i],q=m.axes[i],side=i?-1:1,front=reverse?!i:!!i;
+   H.setFromMatrixPosition(l.u.matrixWorld);J.setFromMatrixPosition(l.l.matrixWorld);F.setFromMatrixPosition(l.f.matrixWorld);
+   const A=H.distanceTo(J),B=J.distanceTo(F),scale=A/l.l.position.length();
+   if(!(A>.2&&A<1&&B>.2&&B<1&&scale>.2))continue;
+   const span=front?.235+.095*step:-.172-Math.min(.16,advance*.45)*heel-
+    (light&&p.combo===0?.163:0)*ease180((t-.76)/.212);
+   const lift=(front?.078*step:.045*heel)+(light?Math.max(0,p.rig.root.position.y):0);
+   const height=m.soles[i].fl.length()*scale+.023+lift;
+   goal.set(p.x+cs*width*side+sn*span,height,p.z-sn*width*side+cs*span);
+   const max=(A+B)*.990,flat=(goal.x-H.x)**2+(goal.z-H.z)**2;
+   goal.y=Math.max(goal.y,H.y-Math.sqrt(Math.max(.01,max*max-flat)));
+   axis.subVectors(goal,H);const d=axis.length();
+   if(!(d>.2&&d<=max+.0001))continue;
+   axis.multiplyScalar(1/d);
+   const along=(A*A-B*B+d*d)/(2*d),radius=Math.sqrt(Math.max(0,A*A-along*along));
+   yaw.setFromAxisAngle(up,face+side*(front?.235:.38));
+   pole.set(0,0,1).applyQuaternion(yaw);
+   pole.addScaledVector(axis,-pole.dot(axis)).normalize();
+   J.copy(H).addScaledVector(axis,along).addScaledVector(pole,radius);
+   thigh.setFromUnitVectors(down,a.subVectors(J,H).normalize()).multiply(yaw).multiply(q.u);
+   shin.setFromUnitVectors(down,b.subVectors(goal,J).normalize()).multiply(yaw).multiply(q.l);
+   sole.copy(yaw).multiply(q.f);
+   l.u.parent.getWorldQuaternion(iq).invert();
+   l.u.quaternion.slerp(iq.multiply(thigh),w);
+   l.l.quaternion.slerp(thigh.invert().multiply(shin),w);
+   l.f.quaternion.slerp(shin.invert().multiply(sole),w);
+   l.u.updateWorldMatrix(false,true);
+  }
+
+ }
  function make(K){
   const legs=[leg180(K,'l'),leg180(K,'r')],hip=K.bones.find(o=>o.n==='pelvis')?.b;
   if(!hip?.parent||!legs[0]||!legs[1]||K.sole?.length!==2)return null;
   const soles=legs.map(l=>K.sole.find(s=>s.f===l.f));if(!soles[0]||!soles[1])return null;
-  return {legs,soles,hip,stamp:-1,zone:null,reference:0,active:false,w:0,
+  return {legs,soles,hip,axes:legs.map(l=>basis(K,l)),stamp:-1,zone:null,reference:0,active:false,w:0,
    start:[new THREE.Vector3(),new THREE.Vector3()],shoe:[new THREE.Quaternion(),new THREE.Quaternion()],
    idle:[new THREE.Quaternion(),new THREE.Quaternion()],idleAt:-Infinity,touch:-1,done:false};
  }
@@ -54,7 +107,15 @@ const TABAN465=(()=>{
   const turn=1-ease180((Math.abs(angDiff(p.face,m.face))-.16)/.44);
   const t=landing?Math.max(0,p.actT-m.touch)/Math.max(.09,p.actDur-m.touch):u;
   const w=(key===3?pulse(t,.62,.78,.82,.98):landing?pulse(t,0,.12,.58,.99):pulse(t,.06,.22,.69,.98))*drift*turn;
-  if(!(w>.008))return;
+  // Yarma'nın ileri adımı oyuncu yürüyüşü değildir: ayak tabanını kökle
+  // beraber taşı. Serbest hareket, kesinti ve havadaki Hamle kuralı değişmez.
+  // Ağır çıkışın son açısı 467'ye devredilir. İkinci ve üçüncü Yarma
+  // kendi 405/396 kapanışlarını korur; ilk Yarma dar bir garda döner.
+  const light=key===3,exit=light?(p.combo===0?.67:0):.52;
+  const weight=landing?0:ease180((t-.012)/(light?.133:.098))*(1-(1-exit)*ease180((t-.76)/.212))*
+   (light?1-ease180((Math.abs(angDiff(p.face,m.face))-.57)/.5):drift*turn)*
+   (1-ease180(((p.moving||0)-.18)/1.25));
+  if(!(w>.008)){brace(m,p,key,t,weight);return;}
   // Wide, staggered stance. The lighter Yarma only reconnects its rear foot on recovery.
   const sn=Math.sin(m.face),cs=Math.cos(m.face),ground=.025;
   const width=key===2?.32:key===3?.21:.27;
@@ -93,7 +154,7 @@ const TABAN465=(()=>{
    b.setFromMatrixScale(K.s.parent.matrixWorld);a.x/=Math.max(.01,b.x);a.y/=Math.max(.01,b.y);a.z/=Math.max(.01,b.z);
    K.s.position.add(a);K.s.updateWorldMatrix(false,true);
   }
-  m.active=true;m.w=w;
+  m.active=true;m.w=w;brace(m,p,key,t,weight);
  }
  return {draw};
 })();

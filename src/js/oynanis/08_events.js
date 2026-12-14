@@ -15,12 +15,19 @@ function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=le
  if(it.kind==='gear'&&it.rar>=3)for(let i=0;i<qn(24);i++)PA.emit(x,.2,z,R(-1,1),R(3,7),R(-1,1),R(.8,1.4),R(.08,.16),hexArr(RCOL[it.rar]),4,1,0);}
 // Direct placement for a guaranteed milestone. Regular loot still uses the full filter chain.
 const dropMilestone469=dropItem;
-function dropCur(k,x,z){if(!Z)return;const g=new THREE.Group();const c=k==='splinter'?0xc060ff:k==='divine'||k==='exalt'?0xffe0a0:0xe6d6a8;sfx(k==='divine'||k==='exalt'?'drop3':'drop1');mesh(RG.oct,mkMat(c,{e:c,ei:.5,m:.6,r:.3,nomap:1}),g,0,.14,0,.1);
+// 535 · Small field consumables only. Keep rare currency glow, labels, audio and magnet rules.
+function dropCur(k,x,z){if(!Z)return;const g=new THREE.Group(),small=k==='wis'||k==='alch'||k==='regal'||k==='chaos';
+ const c=k==='splinter'?0xc060ff:k==='divine'||k==='exalt'?0xffe0a0:0xe6d6a8;
+ sfx(k==='divine'||k==='exalt'?'drop3':'drop1');
+ const mat=mkMat(c,small?{e:c,ei:.5,m:.6,r:.3,nomap:1,t:1,op:.7}:{e:c,ei:.5,m:.6,r:.3,nomap:1});
+ if(k==='wis')mesh(RG.box,mat,g,0,.115,0,.15,.06,.21);
+ else if(small)mesh(RG.oct,mat,g,0,.14,0,.075,.075,.105);
+ else mesh(RG.oct,mat,g,0,.14,0,.1);
  g.position.set(x,0,z);Z.group.add(g);const o={kind:'cur',ck:k,g,x,z,t:0};popIn(o);if(k!=='splinter')groundLabel(o,CURR[k].n,'rc');Z.ground.push(o);}
 function dropGold(n,x,z){if(!Z)return;n=Math.max(1,Math.round(n*(P.buff.hirs?2:1)));const g=new THREE.Group();const gm=mkMat(0xf1c15a,{m:.9,r:.3,e:0x403000,nomap:1});for(let i=0;i<Math.min(5,1+Math.floor(n/6));i++)mesh(RG.cyl,gm,g,R(-.12,.12),.02+i*.02,R(-.12,.12),.07,.02,.07);
  g.position.set(x,0,z);Z.group.add(g);const o={kind:'gold',n,g,x,z,t:0};popIn(o);Z.ground.push(o);}
 function dropMat(k,n,x,z){if(!Z)return;const g=new THREE.Group();const c=parseInt(MATS[k].c.slice(1),16);mesh(RG.box,mkMat(c,{e:c,ei:.4,m:.5,nomap:1}),g,0,.1,0,.14,.14,.14);g.position.set(x,0,z);Z.group.add(g);const o={kind:'mat',mk:k,n,g,x,z,t:0};popIn(o);groundLabel(o,MATS[k].n+(n>1?' x'+n:''),'');o.el.style.color=MATS[k].c;Z.ground.push(o);}
-function dropOrb(x,z,type){if(!Z)return;const g=new THREE.Group();const c=type==='mana'?0x4070ff:0xff2020;mesh(FXG.sph,new THREE.MeshBasicMaterial({color:c}),g,0,.35,0,.13);mesh(FXG.sph,fadeMat(c,.35),g,0,.35,0,.26);
+function dropOrb(x,z,type){if(!Z)return;const g=new THREE.Group();const c=type==='mana'?0x4070ff:0xff2020;mesh(FXG.sph,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.7,depthWrite:false}),g,0,.35,0,.055,.055,.077);mesh(FXG.sph,fadeMat(c,.245),g,0,.35,0,.075,.075,.105);
  g.position.set(x,0,z);Z.group.add(g);const o={kind:'orb',ot:type,g,x,z,t:0};popIn(o);Z.ground.push(o);}
 /* Sıradan ilk kat düşüşünün kaynağı, eşyanın/kaydın üstüne yazılmaz. */
 const plainLoot08=new WeakMap();

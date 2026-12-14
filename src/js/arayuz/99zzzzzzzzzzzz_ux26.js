@@ -57,11 +57,11 @@ function setFind26(b,q){
  const contains=r=>(r?.textContent||'').toLocaleLowerCase('tr').includes(q);
  const rows=b.querySelectorAll('[data-t14]');let n=0;
  for(const r of rows){
-  if(r.classList.contains('tabs15')||r.matches('details.adv15'))continue;
+  if(r.classList.contains('tabs15')||r.matches('details.adv15,details.adv33'))continue;
   const m=!!q&&!r.classList.contains('sub')&&contains(r);
   r.classList.toggle('h26',!!q&&!m);if(m)n++;
  }
- for(const d of b.querySelectorAll('details.adv15')){
+ for(const d of b.querySelectorAll('details.adv15,details.adv33')){
   const children=d.querySelectorAll('.li,.clw');
   if(!q){
    d.classList.remove('h26');for(const r of children)r.classList.remove('h26');
