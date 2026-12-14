@@ -3,6 +3,7 @@
 import json, os, re, shutil, subprocess, sys
 from urllib.parse import urlsplit
 from pathlib import Path, PurePosixPath
+from demo_poster import apply_demo_poster
 root, out, allow, kind, release=map(str,sys.argv[1:])
 root, out, allow=map(Path,(root,out,allow))
 assert kind in {'demo','beta'} and re.fullmatch('[a-f0-9]{40}',release)
@@ -43,7 +44,7 @@ if kind=='demo':
   assert n==1
   page=page.replace(' https://kul-mahzeni-erisim.emreco.chatgpt.site/request;',';')
   page=page.replace("    blocked=el('a',lang('Başvuru formunu aç','Open application form'));","    if(!url)return;\n    blocked=el('a',lang('Başvuru formunu aç','Open application form'));").replace('Bağlantı kurulamadı. Tekrar dene veya formu aç.','Bağlantı kurulamadı. Tekrar dene.').replace('Could not connect. Try again or open the form.','Could not connect. Try again.')
-
+ page=apply_demo_poster(page,out)
 
 assert page.count('</body>')==1
 main.write_text(page.replace('</body>',f'<script defer src="/km-version.js" data-release="{release}"></script>\n</body>'))
