@@ -25,6 +25,23 @@ function restRoute507(z){
  }
  return next;
 }
+// Read the current exit mechanics, not predicted clears or save data.
+function restExitStep(z){
+ if(!realFloor(z)||z.boss||z.mid||z.ff==null||!z.exitIt)return '';
+ if(!z.exitIt.hidden&&!z.exitIt.used)return 'portal';
+ if(!z.exitIt.hidden)return '';
+ if(z.inter?.some(it=>it.kind==='gchest'&&!it.used&&!it.hidden))return 'chest';
+ return z.enemies?.some(e=>e.guard&&!e.dead&&!e.gone)?'warden':'';
+}
+function restExitCard(z){
+ const step=restExitStep(z);if(!step)return '';
+ const copy={
+  warden:['Kat Bekçisi’ni yen. Çıkışı açan sandık, Bekçi düşünce ortaya çıkar.','Defeat the Floor Warden. The chest that unlocks the exit appears when the warden falls.'],
+  chest:['Bekçi Sandığı’nı aç. Taş geçidin mührü kalkacak.','Open the Warden’s Chest to lift the seal on the stone portal.'],
+  portal:['Mühür kalktı. Turkuaz geçitten bir sonraki kata in.','The seal is lifted. Take the turquoise portal to the next floor.']
+ }[step];
+ return `<div class="cd" data-rest-exit-step="${step}"><span class="ic" aria-hidden="true" style="color:#40e0d0">↧</span><div class="tx"><b>${T16('Bu katın çıkışı','Exit this floor')}</b><p>${T16(copy[0],copy[1])}</p></div></div>`;
+}
 // 511 · Hazır takıma göre isteğe bağlı saha talimi; otomatik beceri, ödül ve kayıt yok.
 const REST_TRAIN511={
  sovalye:[
@@ -392,6 +409,7 @@ body.mob #rest457 .nt{font-size:11.5px}
    const safe=!!(this.station&&P&&inRoom268(this.station.r,P.x,P.z,0));
    h=`<div class="cd" data-route507><span class="ic" aria-hidden="true" style="color:#40e0d0">◇</span><div class="tx"><b>${T16('İniş güzergâhı','Descent route')} · ${route.floor}/${FLOORS_PER_ACT}</b>${safe?`<p>${T16('Şu anda güvenli odadasın.','You are in a safe room now.')}</p>`:''}${points?`<ul class="pairs457">${points}</ul>`:`<p>${T16('Bu güzergâhta ileride başka hedef yok.','No further targets remain on this route.')}</p>`}</div></div>`+h;
   }
+  h=restExitCard(Z)+h;
   if(typeof ACTRULE!=='undefined')h+=`<div class="nt">${T16('Bölge kuralları','Realm rules')}</div>`+ACTRULE.map(r=>`<div class="cd"><span class="ic" style="color:#ff9a4a">!</span><div class="tx"><b>${esc(r.n)}</b><p>${esc(r.d)}</p></div></div>`).join('');
   if(typeof SYSL!=='undefined')h+=`<div class="nt">${T16('Sistemler','Systems')}</div>`+SYSL.map(r=>`<div class="cd"><span class="ic" style="color:#40e0d0">${esc(r[0]||'')}</span><div class="tx"><b>${esc(r[1]||'')}</b><p>${esc(r[2]||'')}</p></div></div>`).join('');
   return h;},

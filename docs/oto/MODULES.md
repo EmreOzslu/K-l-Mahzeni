@@ -565,7 +565,7 @@
 | `x/454_kivilcim_temasi.js` | 454 · Kıvılcım Oku; kısa ve yönlü şimşek kırığı. Gerçek temas, görsel katman. | 2 |
 | `x/455_mocap_beceri.js` | 455 · Beceri hareketleri, gerçek hareket kaydından: Kül Şövalyesi ve Fırtına Cadısı. | 33 |
 | `x/456_ates_topu.js` | 456 · Ateş Topu: uçuştaki akkor çekirdek ve temastaki yükselen alev. | 4 |
-| `x/457_dinlenme_tasi.js` | 457 · Dinlenme taşı: güvenli odada ateşin yanında rünlü dikili taş, bağdaş kurup dinlenme. | 41 |
+| `x/457_dinlenme_tasi.js` | 457 · Dinlenme taşı: güvenli odada ateşin yanında rünlü dikili taş, bağdaş kurup dinlenme. | 43 |
 | `x/458_buz_halkasi.js` | 458 · Buz Halkası'nın alçak kırağı dalgası ve doğrulanmış donma işareti. | 3 |
 | `x/459_zincir_simsek.js` | 459 · Zincir Şimşek, fiili hedef sırası üzerinden ilerleyen tek görsel ağ. | 3 |
 | `x/460_ezici_yarik.js` | 460 · Ezici Darbe. Kısa bir temas parlaması, ardından ileri yürüyen çatlak. | 3 |
@@ -584,7 +584,7 @@
 | `x/491_slop5.js` | x491 · Slop temizliği C5: nişan geri bildirimi (slop #39) | 0 |
 | `x/493_yemin.js` | 493 · Yeminli eşsizler · birinci bölüm (ilk 50 mahzen) | 41 |
 | `x/494_kadin_ses.js` | 494 · Kadın sınıfların kayıtlı sesi. 431 Cadı, Rahibe ve Dansçı için hasar, ölüm ve nara seslerini sentezliyordu; | 1 |
-| `x/495_konsept_isligi.js` | Konsept işliği — on beş kuşanılabilir damga. Orijinal taban ve animasyon | 13 |
+| `x/495_konsept_isligi.js` | Konsept işliği — yirmi kuşanılabilir damga. Orijinal taban ve animasyon | 16 |
 | `x/496_temasin_iki_izi.js` | İki küçük temas imzası. Yalnız gerçek isabette, eldeki parçacık havuzunda. | 1 |
 | `x/497_isci_rotasi.js` | 497 · Eşyayı inceleyene işçilik eşikleri ve kuşanılan parçayla görünüş kademesi. | 2 |
 | `x/498_silah_tarzi.js` | 498 · Silah türü dövüş tarzını belirler: Kül Şövalyesi ve Fırtına Cadısı için 8'er silah sınıfı. | 20 |

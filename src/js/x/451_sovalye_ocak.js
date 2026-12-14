@@ -89,8 +89,8 @@ const OCAK451=(()=>{
  }
  // Folded plates in the existing bind pose, not world-bound attachments.
  // A single indexed mesh and a single material per slot. No live tessellation.
- function build(d,rar,ref,row){
-  const concept=typeof finish495==='function'?finish495(d,rar,ref,row):null;if(concept)return concept;
+ function build(d,rar,ref,row,weaponType){
+  const concept=typeof finish495==='function'?finish495(d,rar,ref,row,weaponType):null;if(concept)return concept;
   const T=THREE,wp=d.slot==='weapon',helm=d.slot==='helm',r=d.step,u=r/10,
    sharp=d.cut/10,f=d.f,count=1+Math.floor((r-1)/3),lux=rar/6;
   const [,shoulder,head,face]=row,bones=ref?.skeleton?.bones;
@@ -251,14 +251,15 @@ if(typeof FINISH424!=='undefined'){
   let s=worn.get(mesh);
   const d=forge.choose(it,'sovalye');
   if(!d){clear(mesh,s);return;}
-  if(!s||s.d!==d||s.rar!==it.rar||mesh.geometry!==s.geom||mesh.material!==s.mat){
-   const geom=forge.build(d,it.rar,mesh,GEAR223.rows.sovalye);
+  const weaponType=slot==='weapon'?it.m:null;
+  if(!s||s.d!==d||s.rar!==it.rar||s.weaponType!==weaponType||mesh.geometry!==s.geom||mesh.material!==s.mat){
+   const geom=forge.build(d,it.rar,mesh,GEAR223.rows.sovalye,weaponType);
    clear(mesh,s);if(!geom)return;
    const mat=mesh.material.clone();
    mat.shininess=12+d.step*2.5+it.rar*3;
    mat.emissive.setHex(d.core).convertSRGBToLinear();
    mat.emissiveIntensity=0;
-   s={base:mesh.geometry,stock:mesh.material,geom,mat,d,rar:it.rar,hit:-Infinity};
+   s={base:mesh.geometry,stock:mesh.material,geom,mat,d,weaponType,rar:it.rar,hit:-Infinity};
    mesh.geometry=geom;mesh.material=mat;worn.set(mesh,s);
   }
   // Brief light through the raised relief. No new point lights or particles.

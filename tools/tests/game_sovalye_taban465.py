@@ -57,7 +57,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=assets)) as server,
      for(const id of ['s_yarma','s_ezici','s_deprem','s_hamle']){
       for(const enabled of [false,true]){
        let seed=71;Math.random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
-       SET.taban465=enabled;SET.impact=1;clearTransient();P.x=x;P.z=z;P.face=.8;
+       SET.taban465=enabled;SET.impact=1;clearTransient();
+       Object.assign(CH17,{i:0,t:0,fx:0,cast:null,stamp:-1,contact:0,hit:false});P.x=x;P.z=z;P.face=.8;
        P.roll=0;P.whirl=null;P.dashS=0;P.leap=null;P.busy=0;P.pend=null;P.act=null;P.mp=ST.maxMp;P.hp=ST.maxHp;P.moving=0;P.hurt=0;P.cds[id]=0;P.comboT=0;P.combo=0;
        INP.mv.x=INP.mv.z=0;INP.lockE=null;INP.auto0=INP.mDown=INP.rDown=false;INP.hold.fill(false);HS=SLOW=0;
        buildPlayerRig();const r=P.rig,K=r.kg170;
@@ -85,7 +86,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=assets)) as server,
     from math import hypot
     for name,(a,b) in state.items():
      assert a and all(len(row['feet'])==2 for row in a+b)
-     assert [v['m'] for v in a]==[v['m'] for v in b],name
+     # The independently rotating visual primary combo variant is not a gameplay value.
+     def gameplay(v):
+      m=v['m'][:]
+      if name=='s_yarma' and isinstance(m[4],str) and m[4].startswith('c17_sovalye_'):
+       m[4]='c17_sovalye'
+      return m
+     assert [gameplay(v) for v in a]==[gameplay(v) for v in b],name
      active=[i for i,v in enumerate(b) if v['w']>.035]
      assert len(active)>=4,(name,active)
      if name=='s_hamle':

@@ -1,6 +1,6 @@
-/* Konsept işliği — on beş kuşanılabilir damga. Orijinal taban ve animasyon
+/* Konsept işliği — yirmi kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
-function finish495(d,rar,ref,row){
+function finish495(d,rar,ref,row,weaponType){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
  const crown=d.cls==='cadi'&&d.slot==='helm'&&d.il===100&&d.f===4;
  const staff=d.cls==='cadi'&&d.slot==='weapon'&&d.il===100&&d.f===3&&d.m==='staff';
@@ -16,8 +16,13 @@ function finish495(d,rar,ref,row){
  const wind=d.cls==='cadi'&&d.slot==='armor'&&d.il===80&&d.f===3;
  const march=d.cls==='sovalye'&&d.slot==='armor'&&d.level===80&&d.f===3;
  const votive=d.cls==='cadi'&&d.slot==='helm'&&d.il===60&&d.f===2;
- const weapon=staff||kiln||cage||whirl,iron=knight||kiln||keep,armor=knight||storm||tide||wind||march;
- if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo&&!whirl&&!wind&&!march&&!votive)return null;
+ const watch=d.cls==='sovalye'&&d.slot==='armor'&&d.level===20&&d.f===0;
+ const notch=d.cls==='sovalye'&&d.slot==='helm'&&d.level===30&&d.f===0;
+ const siege=d.cls==='sovalye'&&d.slot==='weapon'&&d.level===70&&d.f===0&&(weaponType==='sword'||weaponType==='great');
+ const clasp=d.cls==='cadi'&&d.slot==='helm'&&d.il===20&&d.f===0;
+ const balance=d.cls==='cadi'&&d.slot==='armor'&&d.il===40&&d.f===4;
+ const weapon=staff||kiln||cage||whirl||siege,iron=knight||kiln||keep||watch||notch||siege,armor=knight||storm||tide||wind||march||watch||balance;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo&&!whirl&&!wind&&!march&&!votive&&!watch&&!notch&&!siege&&!clasp&&!balance)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
  const root=weapon?0:find(armor?'spine_03':'head');
@@ -56,7 +61,56 @@ function finish495(d,rar,ref,row){
   const j=v([x,y+h,z],t,polish*1.35);
   for(let k=0;k<6;k++){const q=i+1+k,n=i+1+(k+1)%6;ix.push(i,q,n,j,n,q);}
  }
- if(knight){
+ if(watch){
+  // Nöbet Koşumu: stitched chest harness, iron hinges and rivets.
+  const y=row[1]-.185;
+  for(const side of [-1,1]){
+   beam([[side*.032,y-.108,.218],[side*.091,y-.068,.214],[side*.139,y+.012,.175],[side*.152,y+.089,.128]],.015,.011,steel,dark);
+   beam([[side*.025,y+.029,.214],[side*.103,y+.025,.203],[side*.14,y+.042,.174]],.012,.01,dark,edge);
+   for(let i=0;i<3;i++)gem(side*(.061+i*.022),y-.057+i*.036,.218-i*.012,.006,.007,.005,0xa88365);
+  }
+  beam([[-.105,y-.105,.184],[0,y-.133,.218],[.105,y-.105,.184]],.022,.013,dark,steel);
+ }else if(notch){
+  // Çentikli Tolga: separate brow chevrons leave a deliberate split.
+  const h=row[2],y=h+.019;
+  for(const side of [-1,1]){
+   beam([[side*.013,y+.109,.138],[side*.066,y+.073,.129],[side*.13,y+.084,.091],[side*.143,y+.061,.013]],.017,.012,dark,steel);
+   beam([[side*.015,y+.102,.147],[side*.069,y+.066,.138],[side*.102,y+.071,.121]],.0065,.006,steel,edge);
+   beam([[side*.12,y+.069,.102],[side*.136,y+.02,.091],[side*.114,y-.031,.083]],.018,.011,dark,steel);
+  }
+ }else if(siege){
+  // Muhasara: a rectangular open forge gate around the guard, recessed bolts.
+  for(const side of [-1,1]){
+   const v2=(x,z)=>[side*x,0,z];
+   beam([v2(.031,.062),v2(.079,.064),v2(.114,.042),v2(.17,.048)],.022,.017,dark,steel,[0,1,0]);
+   beam([v2(.08,.068),v2(.081,.127),v2(.157,.129),v2(.17,.055)],.011,.012,steel,edge,[0,1,0]);
+   beam([v2(.119,.074),v2(.144,.087),v2(.161,.077)],.008,.01,dark,steel,[0,1,0]);
+  }
+  beam([[0,0,.04],[0,0,.104],[0,0,.186]],.027,.025,steel,dark,[0,1,0]);
+ }else if(clasp){
+  // Midye Toka: three folded nacre petals on a modest cloth band.
+  const h=row[2],shell=0xb7c4a4,thread=0x476d73;
+  beam([[-.138,h+.052,.024],[-.102,h+.058,.092],[-.036,h+.054,.127],[.039,h+.064,.132],[.106,h+.059,.093],[.142,h+.051,.017]],.01,.007,thread,shell,[0,1,0]);
+  for(let i=0;i<3;i++){
+   const y=h+.073+i*.018;
+   beam([[.112,y,.095],[.09-i*.013,y+.021,.117],[.054-i*.014,y+.019,.133]],.011,.008,thread,i===2?0xd0d7b8:shell);
+  }
+  gem(.11,h+.085,.102,.012,.016,.008,0x9bd3c3);
+ }else if(balance){
+  // Eğri Terazi: two offset brass shoulder folds and a hanging lapis plumb.
+  const y=row[1]-.137,brass=0xb49665,blue=0x315483;
+  for(const side of [-1,1]){
+   const i=find(side>0?'upperarm_l':'upperarm_r');arm=i<0?root:i;blend=i<0?0:.28;
+   for(let j=0;j<2;j++){
+    const d=j*.027+(side>0?.011:0);
+    beam([[side*.054,y+.105-d,.143],[side*.115,y+.112-d,.128],[side*.185,y+.063-d,.105],
+     [side*.207,y+.011-d,.034]],.016,.013,blue,j?0x6a7e98:brass);
+   }
+   arm=root;blend=0;
+  }
+  beam([[0,y+.083,.192],[.016,y+.042,.207],[.016,y-.015,.201]],.008,.007,brass,0xe2c78c);
+  gem(.016,y-.047,.208,.012,.022,.011,0x648cce);
+ }else if(knight){
   const y=row[1]-.145;
   // Breastplate: four rising ribs meeting the open centre and a dark
   // lower rim, rather than a solid central spike.

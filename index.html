@@ -48778,12 +48778,12 @@ const SKILLPOSE279=(()=>{
  // before and after each clip is shared only inside the same character.
  const rows={
  sovalye:[
- ['s_nara',.33,[-.68,-.94,.37,-.42,-.09,.14,-.04,-.025,.14],[-1.28,-1.16,.58,-.47,-.20,-.11,.07,.055,.18,.01,.12],[-.83,-.77,.25,-.24,.08,-.04,-.07,.075,.09]],
+ ['s_nara',.33,[-.77,-1.13,.42,-.46,-.17,.22,-.025,-.025,.14],[-1.28,-1.16,.58,-.47,-.20,-.11,.07,.055,.18,.01,.12],[-.71,-.87,.38,-.30,.035,-.06,-.055,.075,.09]],
  ['s_hamle',.69,[-1.13,-1.18,.23,-.21,.16,.31,-.05,-.04,.20],[-2.39,-1.86,.31,-.25,-.22,-.31,.047,.05,.27],[-1.09,-1.01,.36,-.27,.34,-.22,-.11,.13,.34]],
  ['s_kasirga',.46,[-.94,-1.02,.62,-.36,-.09,.62,.14,-.08,.08],[-1.56,-1.03,.66,-.41,.18,-.68,-.13,.08,.22,.14],[-.87,-.87,.45,-.23,.12,.21,.07,.08,.22]],
- ['s_alev',.41,[-1.14,-.96,-.44,.28,-.12,.71,.11,-.06,.18],[-1.32,-.79,.74,-.27,.18,-.74,-.10,.14,.22,.14],[-.82,-.85,.56,-.17,.11,-.36,-.07,.055,.21]],
+ ['s_alev',.41,[-1.23,-1.01,-.47,.32,-.15,.79,.115,-.06,.18],[-1.32,-.79,.74,-.27,.18,-.74,-.10,.14,.22,.14],[-.71,-.79,.62,-.19,.116,-.44,-.080,.055,.21]],
  ['s_kalkan',.52,[-.57,-1.46,.19,-.22,.19,-.46,-.045,-.05,.23],[-.59,-1.71,.41,-.19,.37,.16,.076,.22,.29,.09],[-.81,-1.14,.32,-.22,.20,.13,.024,.09,.22]],
- ['s_deprem',.50,[-1.84,-1.66,.28,-.20,-.20,.41,-.04,-.08,.24],[-.65,-.83,.21,-.27,.54,-.27,.04,.22,.39,.09],[-.58,-.73,.38,-.17,.35,-.12,.022,.09,.32]],
+ ['s_deprem',.50,[-2.01,-1.89,.22,-.18,-.22,.48,-.055,-.08,.24],[-.65,-.83,.21,-.27,.54,-.27,.04,.22,.39,.09],[-.46,-.63,.30,-.20,.38,-.19,.036,.09,.32]],
  ['s_kanli',.42,[-1.58,-1.2,.61,-.28,-.11,-.65,.15,-.065,.19],[-1.18,-.85,-.43,.43,.22,.72,-.13,.17,.30,.17],[-.87,-.64,-.34,.36,.15,.47,-.082,.09,.19]],
  ['s_demir',.40,[-.86,-.91,.18,-.17,.11,.22,.035,-.03,.16],[-1.06,-1.25,.26,-.43,.27,-.15,-.035,.045,.24,-.07],[-.77,-.97,.41,-.21,.17,-.1,.04,.035,.16]],
  ['s_kilic',.44,[-1.04,-.89,-.28,-.24,-.12,.51,.12,-.02,.14],[-1.72,-.62,.24,-.31,.19,-.37,-.07,.21,.21],[-1.22,-.79,.42,-.21,.17,-.48,-.055,.14,.16]],
@@ -48982,10 +48982,10 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  // Cadı: asayı taşıyan omuz ile odağı kuran el ayrı eğrilerde.
  add('c_atestopu',39,[22,-108,-126,-31,6,-9,32,8,13,-3],[39,-180,-101,11,17,14,-17,-6,19,11],
   [54,-139,-73,34,23,19,-38,-8,15,9],[75,-89,-66,19,14,5,-9,-5,8]);
- add('c_zincir',34,[18,-126,-93,-51,21,-4,37,12,9],[34,-166,-77,27,23,6,-22,-8,12,7],
-  [47,-123,-94,56,9,9,-43,-11,10,4],[68,-108,-79,14,12,0,-16,-8,6]);
- add('c_buzmizrak',43,[26,-128,-114,-17,23,-4,19,-3,18,-3],[43,-185,-131,2,9,12,-4,-2,23,13],
-  [62,-172,-106,3,15,11,-9,-4,19,12],[78,-91,-85,-6,20,3,2,-4,12,4]);
+ add('c_zincir',34,[18,-142,-69,-54,27,-5,47,16,9],[34,-166,-77,27,23,6,-22,-8,12,7],
+  [47,-118,-78,68,14,10,-49,-14,10,4],[68,-101,-86,18,15,0,-18,-9,6]);
+ add('c_buzmizrak',43,[26,-147,-106,-13,17,-8,25,-3,18,-3],[43,-185,-131,2,9,12,-4,-2,23,13],
+  [62,-181,-92,7,19,14,-13,-6,19,12],[78,-101,-82,-7,17,4,5,-5,12,4]);
  add('c_alevduvar',41,[22,-67,-82,-12,6,21,-34,-11,27,4],[41,-162,-151,-32,26,1,7,2,16,6],
   [57,-191,-138,-53,41,-11,29,9,8,0,-8],[78,-124,-82,-38,20,-5,25,5,4]);
  add('c_isin',35,[18,-105,-111,24,-17,13,22,-6,21],[35,-135,-127,15,-9,6,-16,6,15],
@@ -57264,8 +57264,8 @@ const OCAK451=(()=>{
  }
  // Folded plates in the existing bind pose, not world-bound attachments.
  // A single indexed mesh and a single material per slot. No live tessellation.
- function build(d,rar,ref,row){
-  const concept=typeof finish495==='function'?finish495(d,rar,ref,row):null;if(concept)return concept;
+ function build(d,rar,ref,row,weaponType){
+  const concept=typeof finish495==='function'?finish495(d,rar,ref,row,weaponType):null;if(concept)return concept;
   const T=THREE,wp=d.slot==='weapon',helm=d.slot==='helm',r=d.step,u=r/10,
    sharp=d.cut/10,f=d.f,count=1+Math.floor((r-1)/3),lux=rar/6;
   const [,shoulder,head,face]=row,bones=ref?.skeleton?.bones;
@@ -57426,14 +57426,15 @@ if(typeof FINISH424!=='undefined'){
   let s=worn.get(mesh);
   const d=forge.choose(it,'sovalye');
   if(!d){clear(mesh,s);return;}
-  if(!s||s.d!==d||s.rar!==it.rar||mesh.geometry!==s.geom||mesh.material!==s.mat){
-   const geom=forge.build(d,it.rar,mesh,GEAR223.rows.sovalye);
+  const weaponType=slot==='weapon'?it.m:null;
+  if(!s||s.d!==d||s.rar!==it.rar||s.weaponType!==weaponType||mesh.geometry!==s.geom||mesh.material!==s.mat){
+   const geom=forge.build(d,it.rar,mesh,GEAR223.rows.sovalye,weaponType);
    clear(mesh,s);if(!geom)return;
    const mat=mesh.material.clone();
    mat.shininess=12+d.step*2.5+it.rar*3;
    mat.emissive.setHex(d.core).convertSRGBToLinear();
    mat.emissiveIntensity=0;
-   s={base:mesh.geometry,stock:mesh.material,geom,mat,d,rar:it.rar,hit:-Infinity};
+   s={base:mesh.geometry,stock:mesh.material,geom,mat,d,weaponType,rar:it.rar,hit:-Infinity};
    mesh.geometry=geom;mesh.material=mat;worn.set(mesh,s);
   }
   // Brief light through the raised relief. No new point lights or particles.
@@ -58185,6 +58186,23 @@ function restRoute507(z){
  }
  return next;
 }
+// Read the current exit mechanics, not predicted clears or save data.
+function restExitStep(z){
+ if(!realFloor(z)||z.boss||z.mid||z.ff==null||!z.exitIt)return '';
+ if(!z.exitIt.hidden&&!z.exitIt.used)return 'portal';
+ if(!z.exitIt.hidden)return '';
+ if(z.inter?.some(it=>it.kind==='gchest'&&!it.used&&!it.hidden))return 'chest';
+ return z.enemies?.some(e=>e.guard&&!e.dead&&!e.gone)?'warden':'';
+}
+function restExitCard(z){
+ const step=restExitStep(z);if(!step)return '';
+ const copy={
+  warden:['Kat Bekçisi’ni yen. Çıkışı açan sandık, Bekçi düşünce ortaya çıkar.','Defeat the Floor Warden. The chest that unlocks the exit appears when the warden falls.'],
+  chest:['Bekçi Sandığı’nı aç. Taş geçidin mührü kalkacak.','Open the Warden’s Chest to lift the seal on the stone portal.'],
+  portal:['Mühür kalktı. Turkuaz geçitten bir sonraki kata in.','The seal is lifted. Take the turquoise portal to the next floor.']
+ }[step];
+ return `<div class="cd" data-rest-exit-step="${step}"><span class="ic" aria-hidden="true" style="color:#40e0d0">↧</span><div class="tx"><b>${T16('Bu katın çıkışı','Exit this floor')}</b><p>${T16(copy[0],copy[1])}</p></div></div>`;
+}
 // 511 · Hazır takıma göre isteğe bağlı saha talimi; otomatik beceri, ödül ve kayıt yok.
 const REST_TRAIN511={
  sovalye:[
@@ -58552,6 +58570,7 @@ body.mob #rest457 .nt{font-size:11.5px}
    const safe=!!(this.station&&P&&inRoom268(this.station.r,P.x,P.z,0));
    h=`<div class="cd" data-route507><span class="ic" aria-hidden="true" style="color:#40e0d0">◇</span><div class="tx"><b>${T16('İniş güzergâhı','Descent route')} · ${route.floor}/${FLOORS_PER_ACT}</b>${safe?`<p>${T16('Şu anda güvenli odadasın.','You are in a safe room now.')}</p>`:''}${points?`<ul class="pairs457">${points}</ul>`:`<p>${T16('Bu güzergâhta ileride başka hedef yok.','No further targets remain on this route.')}</p>`}</div></div>`+h;
   }
+  h=restExitCard(Z)+h;
   if(typeof ACTRULE!=='undefined')h+=`<div class="nt">${T16('Bölge kuralları','Realm rules')}</div>`+ACTRULE.map(r=>`<div class="cd"><span class="ic" style="color:#ff9a4a">!</span><div class="tx"><b>${esc(r.n)}</b><p>${esc(r.d)}</p></div></div>`).join('');
   if(typeof SYSL!=='undefined')h+=`<div class="nt">${T16('Sistemler','Systems')}</div>`+SYSL.map(r=>`<div class="cd"><span class="ic" style="color:#40e0d0">${esc(r[0]||'')}</span><div class="tx"><b>${esc(r[1]||'')}</b><p>${esc(r[2]||'')}</p></div></div>`).join('');
   return h;},
@@ -59796,9 +59815,9 @@ const KADIN494=(()=>{
  return {F,on,ready};
 })();
 
-/* Konsept işliği — on beş kuşanılabilir damga. Orijinal taban ve animasyon
+/* Konsept işliği — yirmi kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
-function finish495(d,rar,ref,row){
+function finish495(d,rar,ref,row,weaponType){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
  const crown=d.cls==='cadi'&&d.slot==='helm'&&d.il===100&&d.f===4;
  const staff=d.cls==='cadi'&&d.slot==='weapon'&&d.il===100&&d.f===3&&d.m==='staff';
@@ -59814,8 +59833,13 @@ function finish495(d,rar,ref,row){
  const wind=d.cls==='cadi'&&d.slot==='armor'&&d.il===80&&d.f===3;
  const march=d.cls==='sovalye'&&d.slot==='armor'&&d.level===80&&d.f===3;
  const votive=d.cls==='cadi'&&d.slot==='helm'&&d.il===60&&d.f===2;
- const weapon=staff||kiln||cage||whirl,iron=knight||kiln||keep,armor=knight||storm||tide||wind||march;
- if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo&&!whirl&&!wind&&!march&&!votive)return null;
+ const watch=d.cls==='sovalye'&&d.slot==='armor'&&d.level===20&&d.f===0;
+ const notch=d.cls==='sovalye'&&d.slot==='helm'&&d.level===30&&d.f===0;
+ const siege=d.cls==='sovalye'&&d.slot==='weapon'&&d.level===70&&d.f===0&&(weaponType==='sword'||weaponType==='great');
+ const clasp=d.cls==='cadi'&&d.slot==='helm'&&d.il===20&&d.f===0;
+ const balance=d.cls==='cadi'&&d.slot==='armor'&&d.il===40&&d.f===4;
+ const weapon=staff||kiln||cage||whirl||siege,iron=knight||kiln||keep||watch||notch||siege,armor=knight||storm||tide||wind||march||watch||balance;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo&&!whirl&&!wind&&!march&&!votive&&!watch&&!notch&&!siege&&!clasp&&!balance)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
  const root=weapon?0:find(armor?'spine_03':'head');
@@ -59854,7 +59878,56 @@ function finish495(d,rar,ref,row){
   const j=v([x,y+h,z],t,polish*1.35);
   for(let k=0;k<6;k++){const q=i+1+k,n=i+1+(k+1)%6;ix.push(i,q,n,j,n,q);}
  }
- if(knight){
+ if(watch){
+  // Nöbet Koşumu: stitched chest harness, iron hinges and rivets.
+  const y=row[1]-.185;
+  for(const side of [-1,1]){
+   beam([[side*.032,y-.108,.218],[side*.091,y-.068,.214],[side*.139,y+.012,.175],[side*.152,y+.089,.128]],.015,.011,steel,dark);
+   beam([[side*.025,y+.029,.214],[side*.103,y+.025,.203],[side*.14,y+.042,.174]],.012,.01,dark,edge);
+   for(let i=0;i<3;i++)gem(side*(.061+i*.022),y-.057+i*.036,.218-i*.012,.006,.007,.005,0xa88365);
+  }
+  beam([[-.105,y-.105,.184],[0,y-.133,.218],[.105,y-.105,.184]],.022,.013,dark,steel);
+ }else if(notch){
+  // Çentikli Tolga: separate brow chevrons leave a deliberate split.
+  const h=row[2],y=h+.019;
+  for(const side of [-1,1]){
+   beam([[side*.013,y+.109,.138],[side*.066,y+.073,.129],[side*.13,y+.084,.091],[side*.143,y+.061,.013]],.017,.012,dark,steel);
+   beam([[side*.015,y+.102,.147],[side*.069,y+.066,.138],[side*.102,y+.071,.121]],.0065,.006,steel,edge);
+   beam([[side*.12,y+.069,.102],[side*.136,y+.02,.091],[side*.114,y-.031,.083]],.018,.011,dark,steel);
+  }
+ }else if(siege){
+  // Muhasara: a rectangular open forge gate around the guard, recessed bolts.
+  for(const side of [-1,1]){
+   const v2=(x,z)=>[side*x,0,z];
+   beam([v2(.031,.062),v2(.079,.064),v2(.114,.042),v2(.17,.048)],.022,.017,dark,steel,[0,1,0]);
+   beam([v2(.08,.068),v2(.081,.127),v2(.157,.129),v2(.17,.055)],.011,.012,steel,edge,[0,1,0]);
+   beam([v2(.119,.074),v2(.144,.087),v2(.161,.077)],.008,.01,dark,steel,[0,1,0]);
+  }
+  beam([[0,0,.04],[0,0,.104],[0,0,.186]],.027,.025,steel,dark,[0,1,0]);
+ }else if(clasp){
+  // Midye Toka: three folded nacre petals on a modest cloth band.
+  const h=row[2],shell=0xb7c4a4,thread=0x476d73;
+  beam([[-.138,h+.052,.024],[-.102,h+.058,.092],[-.036,h+.054,.127],[.039,h+.064,.132],[.106,h+.059,.093],[.142,h+.051,.017]],.01,.007,thread,shell,[0,1,0]);
+  for(let i=0;i<3;i++){
+   const y=h+.073+i*.018;
+   beam([[.112,y,.095],[.09-i*.013,y+.021,.117],[.054-i*.014,y+.019,.133]],.011,.008,thread,i===2?0xd0d7b8:shell);
+  }
+  gem(.11,h+.085,.102,.012,.016,.008,0x9bd3c3);
+ }else if(balance){
+  // Eğri Terazi: two offset brass shoulder folds and a hanging lapis plumb.
+  const y=row[1]-.137,brass=0xb49665,blue=0x315483;
+  for(const side of [-1,1]){
+   const i=find(side>0?'upperarm_l':'upperarm_r');arm=i<0?root:i;blend=i<0?0:.28;
+   for(let j=0;j<2;j++){
+    const d=j*.027+(side>0?.011:0);
+    beam([[side*.054,y+.105-d,.143],[side*.115,y+.112-d,.128],[side*.185,y+.063-d,.105],
+     [side*.207,y+.011-d,.034]],.016,.013,blue,j?0x6a7e98:brass);
+   }
+   arm=root;blend=0;
+  }
+  beam([[0,y+.083,.192],[.016,y+.042,.207],[.016,y-.015,.201]],.008,.007,brass,0xe2c78c);
+  gem(.016,y-.047,.208,.012,.022,.011,0x648cce);
+ }else if(knight){
   const y=row[1]-.145;
   // Breastplate: four rising ribs meeting the open centre and a dark
   // lower rim, rather than a solid central spike.
