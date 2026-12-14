@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+const townNeighborhoods=fs.readFileSync(new URL('./town-neighborhoods.js',import.meta.url),'utf8');
 const sync=fs.readFileSync(new URL('./online-sync.js',import.meta.url),'utf8');
 const brorestGame=fs.readFileSync(new URL('./brorest-game.js',import.meta.url),'utf8');
 const [input,output]=process.argv.slice(2);if(!input||!output||input===output)throw new Error('Usage: node patch-game.mjs original.html candidate.html');
@@ -14,7 +15,7 @@ if(s.includes(before))throw new Error('Already integrated');
 const cfg=once(/const FB5=\{apiKey:'[^']*',projectId:'[^']*'\};/,'legacy Firebase configuration');
 s=s.replace(cfg[0],"const FB5={apiKey:'',projectId:''};");
 s=s.replace(head[0],head[0]+before+
- '<style id="kmMobileAutoTip">html body:is(.mob,.hud-mob) #xtip#xtip{display:none!important;pointer-events:none!important}@media (hover:none) and (pointer:coarse){html body #xtip#xtip{display:none!important;pointer-events:none!important}}</style>');
+ '<style id="kmMobileAutoTip">#labels .kmDistrictGuide{background:#18140eed!important;border:1px solid #9c83566b;border-inline-start:3px solid var(--kmDistrictTone,#aa8c5d);padding:4px 7px!important;border-radius:3px;color:#f5e8ca!important;line-height:1.25;text-shadow:0 1px 3px #000}#labels .kmDistrictGuide span{color:#e0c998!important}html body:is(.mob,.hud-mob) #xtip#xtip{display:none!important;pointer-events:none!important}@media (hover:none) and (pointer:coarse){html body #xtip#xtip{display:none!important;pointer-events:none!important}}</style>');
 // Brorest is a display name only: never use it as an account or save key.
 const start=once(/<div class="ov" id="startO">\s*<div>/,'main menu');
 s=s.replace(start[0],start[0]+'<span id="kmBrorest" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:7;margin:0;padding:5px 8px;border:1px solid #ffffff26;border-radius:4px;background:#121514dd;color:#ded6bf;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.09em;pointer-events:none">SUNUCU · BROREST</span>');
@@ -56,6 +57,15 @@ for(const [a,b] of [
  // guided opening sequence, interaction notices or combat warnings.
 const tip=once(/function tip\(k,t\)\{/,'blue first-encounter hint');
 s=s.replace(tip[0],tip[0]+"if(document.body.classList.contains('mob')||document.body.classList.contains('hud-mob')||matchMedia('(hover:none) and (pointer:coarse)').matches)return;");
+for(const [a,b] of [
+ ['function signTex21(){if(SIGN21)return SIGN21;', 'function signTex21(){return kmTownSignAtlas()||unusedSignTex21();}\nfunction unusedSignTex21(){if(SIGN21)return SIGN21;'],
+ ['const hw=.48,hh=.48,y=2.55','const hw=1.06,hh=.39,y=2.55'],
+ ['uv.push(...U[k]);nor.push(sn*face,0,c*face);','uv.push(...U[face>0?k:[1,0,3,2][k]]);nor.push(sn*face,0,c*face);'],
+ ["L.el.className='lbl npc';L.el.innerHTML=esc(L.t)", "L.el.className='lbl npc';if(L.kmGuide){L.el.classList.add('kmDistrictGuide');L.el.style.setProperty('--kmDistrictTone',L.kmTone);}L.el.innerHTML=esc(L.t)"]
+]){
+ if(s.split(a).length!==2)throw new Error('Town signage hook changed: '+a);
+ s=s.replace(a,b);
+}
 // slotKey, SLOT and MODE are private to the enclosing game bundle.
 const endGame=once(/\n\}\)\(\);\s*<\/script>\s*<\/body>/i,'final game closure');
 s=s.replace(endGame[0],`
@@ -67,7 +77,7 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+sync+brorestGame+endGame[0]);
+`+townNeighborhoods+sync+brorestGame+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,s,{flag:'wx'});
 
