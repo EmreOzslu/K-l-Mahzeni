@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const s=fs.readFileSync('src/js/x/499_kat_tasarimi.js','utf8');
+const c=vm.createContext({D4:[[1,0],[-1,0],[0,1],[0,-1]]});
+const fn=vm.runInContext(s.slice(s.indexOf(' function distField'),s.indexOf(' /* ---------- seeded plan'))+'\ndistField',c);
+const W=8,H=5,g=new Uint8Array(W*H).fill(1);
+g[0*W+7]=0;g[1*W]=0;
+assert.equal(fn({W,H,grid:g},7,0)[1*W],-1,'right edge does not become left edge of next row');
+assert.equal(fn({W,H,grid:g},0,1)[7],-1,'left edge does not become prior row');
+assert.ok(fn({W,H,grid:g},-1,1).every(n=>n===-1),'invalid origin cannot alias a valid cell');
+assert.ok(fn({W,H,grid:g},8,0).every(n=>n===-1),'wide origin cannot alias a valid cell');
+assert.ok(fn({W,H,grid:g},NaN,0).every(n=>n===-1));
+g[1*W+7]=0;g[2*W+7]=0;g[2*W+6]=0;
+assert.equal(fn({W,H,grid:g},7,0)[2*W+6],3,'real connected edge path keeps nearest distances');
+console.log('499: border and invalid-start fixtures 6/6');

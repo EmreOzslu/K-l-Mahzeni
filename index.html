@@ -57998,6 +57998,8 @@ const DIN457={
 #lb457t{top:0}#lb457b{bottom:0}
 body.rest457 .lb457{height:11vh}
 body.rest457 #hud{opacity:0;pointer-events:none;transition:opacity .6s}
+/* Invisible HUD children can explicitly opt back in to hit testing. */
+body.rest457 #hud,body.rest457 #hud *{pointer-events:none!important}
 #rest457{position:fixed;z-index:31;right:2.2vw;top:13vh;bottom:13vh;width:min(420px,40vw);display:flex;flex-direction:column;
  background:linear-gradient(180deg,rgba(18,20,24,.93),rgba(12,13,16,.95));border:1px solid rgba(184,155,106,.35);border-radius:10px;
  box-shadow:0 0 0 1px rgba(64,224,208,.08),0 18px 50px rgba(0,0,0,.6);color:#e8e0d0;font-size:13px;opacity:0;transform:translateX(18px);
@@ -60016,9 +60018,9 @@ const KAT499=(()=>{
  const fam=z=>{const m=ACTS[z.act]&&ACTS[z.act].mobs;if(!m||m.length<4)return m||[];const k=Math.max(3,Math.ceil(m.length*.6)),st=(realm(z)*3)%m.length,o=[];for(let i=0;i<k;i++)o.push(m[(st+i)%m.length]);return o;};
 
  /* ---------- 12 · ulaşılabilirlik denetçisi ---------- */
- function fixReach(z){const W=z.W,H=z.H,g=z.grid,R0=z.rooms[0];if(!R0)return 0;const seen=new Uint8Array(W*H);
+ function fixReach(z){const W=z.W,H=z.H,g=z.grid,R0=z.rooms[0];if(!R0)return 0;const seen=new Uint8Array(W*H),queue=[];
   const cellIn=r=>{for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)if(x>0&&y>0&&x<W-1&&y<H-1&&g[y*W+x]===0)return y*W+x;return -1;};
-  const bfs=s=>{seen.fill(0);if(s<0)return;const q=[s];seen[s]=1;while(q.length){const c=q.pop(),x=c%W,y=(c/W)|0;for(const[a,b]of D4){const nx=x+a,ny=y+b;if(nx<1||ny<1||nx>W-2||ny>H-2)continue;const n=ny*W+nx;if(!seen[n]&&g[n]===0){seen[n]=1;q.push(n);}}}};
+  const bfs=s=>{seen.fill(0);if(s<0)return;const q=queue;q.length=0;q.push(s);seen[s]=1;while(q.length){const c=q.pop(),x=c%W,y=(c/W)|0;for(const[a,b]of D4){const nx=x+a,ny=y+b;if(nx<1||ny<1||nx>W-2||ny>H-2)continue;const n=ny*W+nx;if(!seen[n]&&g[n]===0){seen[n]=1;q.push(n);}}}};
   const reach=r=>{for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)if(x>=0&&y>=0&&x<W&&y<H&&seen[y*W+x])return true;return false;};
   const carve=(x,y)=>{for(let a=0;a<2;a++)for(let b=0;b<2;b++){const cx=x+a,cy=y+b;if(cx<1||cy<1||cx>W-2||cy>H-2)continue;const i=cy*W+cx;g[i]=0;if(z.pil&&z.pil.delete)z.pil.delete(i);}};
   const s0=cellIn(R0);let fixed=0;
@@ -60034,10 +60036,20 @@ const KAT499=(()=>{
 
  /* ---------- oda çözümlemesi ---------- */
  function openings(z,r){const W=z.W,H=z.H,g=z.grid,ring=[];for(let x=r.x-1;x<=r.x+r.w;x++)ring.push([x,r.y-1]);for(let y=r.y;y<r.y+r.h;y++)ring.push([r.x+r.w,y]);for(let x=r.x+r.w;x>=r.x-1;x--)ring.push([x,r.y+r.h]);for(let y=r.y+r.h-1;y>=r.y;y--)ring.push([r.x-1,y]);
-  const segs=[];let cur=null;for(const[x,y]of ring){const f=x>0&&y>0&&x<W-1&&y<H-1&&g[y*W+x]===0;if(f){if(!cur){cur={n:0,sx:0,sy:0,c:[]};segs.push(cur);}cur.n++;cur.sx+=x;cur.sy+=y;cur.c.push([x,y]);}else cur=null;}
-  if(segs.length>1){const a=ring[0],b=ring[ring.length-1],fa=g[a[1]*W+a[0]]===0,fb=g[b[1]*W+b[0]]===0;if(fa&&fb){const s=segs.shift(),l=segs[segs.length-1];l.n+=s.n;l.sx+=s.sx;l.sy+=s.sy;l.c=l.c.concat(s.c);}}
+  const segs=[];let cur=null;for(const[x,y]of ring){const f=x>0&&y>0&&x<W-1&&y<H-1&&g[y*W+x]===0;if(f){if(!cur){cur={n:0,sx:0,sy:0};segs.push(cur);}cur.n++;cur.sx+=x;cur.sy+=y;}else cur=null;}
+  if(segs.length>1){const a=ring[0],b=ring[ring.length-1],fa=g[a[1]*W+a[0]]===0,fb=g[b[1]*W+b[0]]===0;if(fa&&fb){const s=segs.shift(),l=segs[segs.length-1];l.n+=s.n;l.sx+=s.sx;l.sy+=s.sy;}}
   return segs.map(s=>{const x=s.sx/s.n+.5,y=s.sy/s.n+.5,cx=r.x+r.w/2,cy=r.y+r.h/2,nx=Math.sign(Math.round(x-cx)),ny=Math.sign(Math.round(y-cy));const hz=Math.abs(x-cx)/r.w>Math.abs(y-cy)/r.h;return{x,y,n:s.n,ox:hz?nx:0,oy:hz?0:ny};});}
- function distField(z,sx,sy){const W=z.W,H=z.H,g=z.grid,d=new Int32Array(W*H).fill(-1),s=Math.floor(sy)*W+Math.floor(sx);if(g[s]!==0)return d;const q=[s];d[s]=0;let h=0;while(h<q.length){const c=q[h++],x=c%W,y=(c/W)|0;for(const[a,b]of D4){const n=(y+b)*W+x+a;if(n>=0&&n<W*H&&d[n]<0&&g[n]===0){d[n]=d[c]+1;q.push(n);}}}return d;}
+ function distField(z,sx,sy){const W=z.W,H=z.H,g=z.grid,d=new Int32Array(W*H).fill(-1),ix=Math.floor(sx),iy=Math.floor(sy);
+  if(!(ix>=0&&ix<W&&iy>=0&&iy<H))return d;
+  const s=iy*W+ix;if(g[s]!==0)return d;
+  const q=[s];d[s]=0;let h=0;
+  while(h<q.length){const c=q[h++],x=c%W,y=(c/W)|0;
+   for(const[a,b]of D4){const nx=x+a,ny=y+b;if(nx<0||nx>=W||ny<0||ny>=H)continue;
+    const n=ny*W+nx;if(d[n]<0&&g[n]===0){d[n]=d[c]+1;q.push(n);}
+   }
+  }
+  return d;
+ }
 
  /* ---------- seeded plan (her istemcide aynı) ---------- */
  function plan(z){const gd=gdep(z),c=kc(z),ex=new Set([z.rooms[0],z.exitRoom,z.safe268&&z.safe268.r,z.donum268&&z.donum268.r].filter(Boolean));
@@ -60060,7 +60072,7 @@ const KAT499=(()=>{
   if(c.kar&&chance(.2+.35*gd)){const o=free(o=>o.a>=40&&o.a<=220)[0];if(o){take(o);const d=o.op[0];p.dark={o,tx:d.x+d.ox*1.6,ty:d.y+d.oy*1.6};}}
   /* 26: uyuyanlar ve devriye (seçim burada, uygulama liderde) */
   for(const o of free())if(chance(.28))p.sleep.push(o);
-  for(const o of free(o=>o.op.length>=2).slice(0,2))if(chance(.5))p.patrol.push(o);
+  let patrolCandidates=0;for(const o of L){if(used.has(o.i)||o.op.length<2)continue;if(chance(.5))p.patrol.push(o);if(++patrolCandidates===2)break;}
   /* 5+28+21: ağır olaylar arka arkaya gelmesin; katta en çok bir tane */
   const heavy=(z.ff||1)%3!==0;
   if(heavy&&chance(.25+.2*gd)){const o=free(o=>o.a>=60)[0];if(o)p.wave=take(o);}
@@ -60159,10 +60171,10 @@ const KAT499=(()=>{
   if(n>=cg.lv.length)openCage(ci,0,0);}
  function openCage(ci,tmo,local){const p=Z&&Z.p499,cg=p&&p.cages[ci];if(!cg||(cg.open&&!tmo))return;cg.open=1;cg.tmo=tmo||0;if(cg.bars)cg.bars.visible=false;sfx('unlock');try{sparks(cg.x,1,cg.y,[[.5,.9,1]],14,3,.5,.1);}catch(e){}if(local)send({o:'g',c:ci,t:tmo||0});}
  function closeCage(cg){cg.open=0;cg.tmo=0;if(cg.bars)cg.bars.visible=true;sfx('slam');}
- function colFall(b,a,dmg){const x=b.x,y=b.z;const g=new THREE.Group();g.position.set(x,0,y);g.rotation.y=a;const c=mesh(RG.cyl,propMats().stone,g,0,1.4,0,.42,2.8,.42);const pv=new THREE.Group();g.add(pv);pv.add(c);c.position.set(0,1.4,0);Z.group.add(g);
+ function colFall(b,a,dmg){const z=Z,x=b.x,y=b.z;const g=new THREE.Group();g.position.set(x,0,y);g.rotation.y=a;const c=mesh(RG.cyl,propMats().stone,g,0,1.4,0,.42,2.8,.42);const pv=new THREE.Group();g.add(pv);pv.add(c);c.position.set(0,1.4,0);Z.group.add(g);
   addFx(new THREE.Object3D(),.5,(o,k)=>{pv.rotation.x=easeOut(k)*Math.PI/2;});
-  after(.5,()=>{try{shake(.35);smoke(x+Math.sin(a)*2.5,.3,y+Math.cos(a)*2.5,10,[.35,.32,.28],1,1.2);sfx('boom');}catch(e){}
-   if(!dmg)return;const s=uS();if(!s)return;for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-x,dz=e.z-y,al=dx*Math.sin(a)+dz*Math.cos(a),pe=Math.abs(dx*Math.cos(a)-dz*Math.sin(a));if(al>-.4&&al<5.2&&pe<.9+e.r)dealHit(e,Object.assign({},s,{call:1}),2.4,{fx:x,fz:y,kb:7});}});}
+  after(.5,()=>{if(Z!==z)return;try{shake(.35);smoke(x+Math.sin(a)*2.5,.3,y+Math.cos(a)*2.5,10,[.35,.32,.28],1,1.2);sfx('boom');}catch(e){}
+   if(!dmg)return;const s=uS();if(!s)return;for(const e of z.enemies.slice()){if(e.dead)continue;const dx=e.x-x,dz=e.z-y,al=dx*Math.sin(a)+dz*Math.cos(a),pe=Math.abs(dx*Math.cos(a)-dz*Math.sin(a));if(al>-.4&&al<5.2&&pe<.9+e.r)dealHit(e,Object.assign({},s,{call:1}),2.4,{fx:x,fz:y,kb:7});}});}
  {const _bp=breakProp;breakProp=function(b){const was=b&&b.dead;const r=_bp.apply(this,arguments);try{if(!was&&b&&b.kind==='sutun499'&&Z){const a=Math.atan2(b.x-P.x,b.z-P.z);colFall(b,a,1);send({o:'col',i:b.i499,a:+a.toFixed(2)});}}catch(e){}return r;};}
 
  /* ---------- 21 arena onayı ---------- */
@@ -60171,20 +60183,39 @@ const KAT499=(()=>{
  document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-ar499]');if(!t)return;try{modalClose();}catch(e){}if(t.dataset.ar499!=='1')return;const p=Z&&Z.p499;if(!p||!p.risk)return;if(guestNet())send({o:'wq',w:'risk'});else startWave(p.risk.o,'risk');});
 
  /* ---------- 28+21 dalgalar (lider) ---------- */
- function startWave(o,kind){if(S.wv||!Z||!Z.p499)return;const risk=kind==='risk';S.wv={o,risk,w:0,n:risk?4:3,t:1.2,L:[],tt:0};if(risk&&Z.p499.risk&&Z.p499.risk.it)Z.p499.risk.it.used=true;setSeal(o,1,risk);send({o:'ws',on:1,r:o.i,risk:risk?1:0});}
- function waveTick(dt){const W=S.wv;if(!W)return;if(!Z||!Z.p499){S.wv=null;return;}W.t-=dt;W.tt+=dt;if(W.t>0&&W.tt<=240)return;let alive=0;for(let i=0;i<W.L.length;i++)if(!W.L[i].dead)alive++;
+ function startWave(o,kind){if(S.wv||!Z||!Z.p499)return;const risk=kind==='risk';S.wv={z:Z,o,risk,w:0,n:risk?4:3,t:1.2,L:[],tt:0};if(risk&&Z.p499.risk&&Z.p499.risk.it)Z.p499.risk.it.used=true;setSeal(o,1,risk);send({o:'ws',on:1,r:o.i,risk:risk?1:0});}
+ function waveTick(dt){const W=S.wv;if(!W)return;if(Z!==W.z||!Z?.p499){S.wv=null;return;}W.t-=dt;W.tt+=dt;if(W.t>0&&W.tt<=240)return;let alive=0;for(let i=0;i<W.L.length;i++)if(!W.L[i].dead)alive++;
   if(W.t<=0&&(alive===0||W.t<-40)){if(W.w>=W.n){endWave(1);return;}W.w++;W.t=1;const fm=fam(Z),r=W.o.r,n=4+Math.round(3*Z.p499.gd)+partyN()+(W.risk?2:0);
    for(let i=0;i<n;i++){const q=randIn(Z,r,1.2);if(!q)continue;const el=W.risk&&chance(.25)?1:0;const e=spawnEnemy(Z,pick(fm),q.x,q.z,el,{aggro:true,hpMul:W.risk?1.35:1});if(e){W.L.push(e);try{smoke(q.x,.3,q.z,4,[.3,.25,.22],.6,.6);}catch(x){}}}
    bigMsg(T(`Dalga ${W.w} / ${W.n}`,`Wave ${W.w} / ${W.n}`),'#ff8a3c');sfx('bell');send({o:'wm',w:W.w,n:W.n});}
   if(W.tt>240)endWave(0);}
- function endWave(won){const W=S.wv;S.wv=null;if(!W)return;setSeal(W.o,0);send({o:'ws',on:0,r:W.o.i,won:won?1:0,risk:W.risk?1:0});if(won)reward(W.o,W.risk);}
- function reward(o,risk){const x=o.r.cx+.5,y=o.r.cy+.5;bigMsg(T('Oda temizlendi','Room cleared'),'#ffd080');sfx('unique');dropGold(R(25,50)*(1+Z.alvl*.4)*(risk?2:1),x,y);const n=risk?2:1;for(let i=0;i<n;i++)after(.2*i+.2,()=>dropItem(makeGear(Z.alvl,rollRarity(risk?.9:.5)),x+R(-1,1),y+R(-1,1)));if(risk&&chance(.5))dropCur(rollCurrency(),x,y+1);}
+ function endWave(won){const W=S.wv;S.wv=null;if(!W||W.z!==Z)return;setSeal(W.o,0);send({o:'ws',on:0,r:W.o.i,won:won?1:0,risk:W.risk?1:0});if(won)reward(W.o,W.risk);}
+ // The normal after() timer keeps original order/RNG, but zone switches clear TIMERS.
+ // Keep only already-earned gear pending on its original floor object; a portal return re-arms it.
+ const pendingGear=new WeakMap();
+ function armGear(z,q,wait){after(wait,()=>{
+  const list=pendingGear.get(z),i=list?.indexOf(q)??-1;
+  if(Z!==z||i<0)return;
+  list.splice(i,1);if(!list.length)pendingGear.delete(z);
+  dropItem(makeGear(z.alvl,rollRarity(q.risk?.9:.5)),q.x+R(-1,1),q.y+R(-1,1));
+ });}
+ {const old=switchZone;switchZone=function(){
+  const result=old.apply(this,arguments),z=Z,list=z&&pendingGear.get(z);
+  if(list)for(const q of list)armGear(z,q,q.wait);
+  return result;
+ };}
+ function reward(o,risk){const z=Z,x=o.r.cx+.5,y=o.r.cy+.5;bigMsg(T('Oda temizlendi','Room cleared'),'#ffd080');sfx('unique');dropGold(R(25,50)*(1+z.alvl*.4)*(risk?2:1),x,y);
+  const n=risk?2:1,list=pendingGear.get(z)||[];pendingGear.set(z,list);
+  for(let i=0;i<n;i++){const q={x,y,risk,wait:.2*i+.2};list.push(q);armGear(z,q,q.wait);}
+  if(risk&&chance(.5))dropCur(rollCurrency(),x,y+1);
+ }
  function setSeal(o,on,risk){if(!Z)return;if(S.seal&&S.seal.g){Z.group.remove(S.seal.g);S.seal=null;}if(!on){msg(T('Kapılar açıldı','The doors open'));sfx('door');return;}
   const g=new THREE.Group(),m=mat('seal',0xff3020,{e:0xff3020,ei:1.4,nomap:1,t:1,op:.45});for(const d of o.op){const w=Math.max(1.4,d.n+.6);mesh(RG.box,m,g,d.x,1.1,d.y,d.ox?.15:w,2.2,d.ox?w:.15);}Z.group.add(g);
   S.seal={o,g,t:0,inside:inR(o.r,P.x,P.z,.2)};sfx('slam');shake(.25);msg(risk?T('<b style="color:#ff5040">Arena mühürlendi</b>','<b style="color:#ff5040">Arena sealed</b>'):T('<b style="color:#ff5040">Kapılar kapandı</b> · dalgaları yen','<b style="color:#ff5040">Doors sealed</b> · beat the waves'));}
 
  /* ---------- 29 · yükselen kül sisi + 30 parti ölçeği + 26 uyuyan/devriye (lider) ---------- */
- function hostFloor(z){const p=z.p499,fm=fam(z),n=partyN(),live=()=>z.enemies.filter(e=>!e.dead).length,cap=LOW?60:90;
+ function aliveCount499(list,fogOnly=false){let count=0;for(const e of list)if(!e.dead&&(!fogOnly||e.fog499))count++;return count;}
+ function hostFloor(z){const p=z.p499,fm=fam(z),n=partyN(),live=()=>aliveCount499(z.enemies),cap=LOW?60:90;
   /* 12b: boş kat denetimi */
   if(live()<8){for(const o of p.L.slice(0,3)){for(let k=0;k<4;k++){const q=randIn(z,o.r);if(q)spawnEnemy(z,pick(fm),q.x,q.z,0);}}}
   /* 30: oyuncu sayısına göre ek düşman */
@@ -60193,7 +60224,7 @@ const KAT499=(()=>{
   const sl=[];for(const o of p.sleep){if(o.r.w1k)continue;for(const e of z.enemies)if(!e.dead&&!e.aggro&&!e.boss&&!e.guard&&inR(o.r,e.x,e.z,0)){e.sl499=1;e.sp499=[e.x,e.z];if(e.nid!=null)sl.push(e.nid);}}
   if(sl.length)send({o:'sl',n:sl});
   /* devriye: iki düşman odadan komşu kapıya gidip gelir */
-  for(const o of p.patrol){const L=z.enemies.filter(e=>!e.dead&&!e.boss&&!e.sl499&&inR(o.r,e.x,e.z,0)).slice(0,2);for(const e of L)e.pt499={a:[o.r.cx+.5,o.r.cy+.5],b:[o.op[0].x+o.op[0].ox*3,o.op[0].y+o.op[0].oy*3],k:0};}
+  for(const o of p.patrol){let assigned=0;for(const e of z.enemies){if(e.dead||e.boss||e.sl499||!inR(o.r,e.x,e.z,0))continue;e.pt499={a:[o.r.cx+.5,o.r.cy+.5],b:[o.op[0].x+o.op[0].ox*3,o.op[0].y+o.op[0].oy*3],k:0};if(++assigned===2)break;}}
   if(n>=2)msg(T(`Parti ölçeği · ${n} kişi · odalarda ek düşman`,`Party scaling · ${n} players · extra enemies per room`));}
  function hostTick(dt){const z=Z,p=z.p499,c=kc(z);
   /* pusu */
@@ -60205,7 +60236,7 @@ const KAT499=(()=>{
   /* devriye ve uyuyanların gezinmesini durdur */
   for(const e of z.enemies){if(e.dead)continue;if(e.aggro){if(e.sl499)e.sl499=0;continue;}if(e.sl499){e.tm.w=9;e.tm.wa=null;continue;}const pt=e.pt499;if(pt){const w=pt.k?pt.b:pt.a;if(dist(e.x,e.z,w[0],w[1])<.8)pt.k^=1;e.tm.w=9;e.tm.wa=Math.atan2(w[0]-e.x,w[1]-e.z);}}
   /* 29 kül sisi: süre aşılınca güçlü düşman */
-  if(c.sis&&S.fog>=.5){S.fsp-=dt;if(S.fsp<=0){S.fsp=35;const n=z.enemies.filter(e=>!e.dead&&e.fog499).length;const pl=players()[0];if(n<6&&pl){for(let t=0;t<8;t++){const a=R(0,6.28),x=pl.x+Math.sin(a)*7,y=pl.z+Math.cos(a)*7;if(cellAt(z,Math.floor(x),Math.floor(y))!==0)continue;const e=spawnEnemy(z,pick(fam(z)),x,y,1,{aggro:true,hpMul:1.5,aff:['ates']});if(e){e.fog499=1;e.name=T('Kül Doğmuş · ','Ash-born · ')+e.name;try{smoke(x,.5,y,8,[.25,.22,.2],1,1);}catch(q){}}break;}}}}
+  if(c.sis&&S.fog>=.5){S.fsp-=dt;if(S.fsp<=0){S.fsp=35;const n=aliveCount499(z.enemies,true);const pl=players()[0];if(n<6&&pl){for(let t=0;t<8;t++){const a=R(0,6.28),x=pl.x+Math.sin(a)*7,y=pl.z+Math.cos(a)*7;if(cellAt(z,Math.floor(x),Math.floor(y))!==0)continue;const e=spawnEnemy(z,pick(fam(z)),x,y,1,{aggro:true,hpMul:1.5,aff:['ates']});if(e){e.fog499=1;e.name=T('Kül Doğmuş · ','Ash-born · ')+e.name;try{smoke(x,.5,y,8,[.25,.22,.2],1,1);}catch(q){}}break;}}}}
  }
  /* 26: uyuyan yalnız çok yakından ya da vurulunca uyanır (yakındaki uyanan sürünün sesi de uyandırır) */
  {const _ag=aggro;aggro=function(e){if(e&&e.sl499&&!guestNet()&&dist(e.x,e.z,P.x,P.z)>3.2&&!(e.hp<e.max))return;if(e&&e.sl499)e.sl499=0;return _ag.apply(this,arguments);};}
@@ -60238,7 +60269,7 @@ const KAT499=(()=>{
 
  /* ---------- kat girişi ---------- */
  ON.add('preFloor',()=>{if(NET.on&&NET.host)try{bcast({k:'lv499',o:'cfg',c:def()});}catch(e){}return undefined;},-50,'kat499cfg');
- ON.add('floor',()=>{const z=Z;S.wv=null;S.seal=null;S.fog=0;S.ft=0;S.fsp=10;S.fmsg=0;S.tc=0;S.smsg=0;S.hmsg=0;S.cl=0;S.pz=z;
+ ON.add('floor',()=>{const z=Z;S.wv=null;S.seal=null;S.dark=0;S.fog=0;S.ft=0;S.flim=0;S.pt=0;S.zt=0;acc=0;S.fsp=10;S.fmsg=0;S.tc=0;S.smsg=0;S.hmsg=0;S.cl=0;S.pz=z;
   if(z&&z.kind==='dungeon'&&realFloor(z))P.ls499={f:z.floor,s:z.seed||0};
   if(!ok(z)||z.p499)return;try{z.p499=seeded((z.seed||1)+4990,()=>{const p=plan(z);z.p499=p;build(z);return p;});}catch(e){console.warn('kat499 plan',e);z.p499=null;return;}
   const p=z.p499;S.flim=Math.max(180,Math.min(420,z.rooms.length*22));if(!guestNet())try{hostFloor(z);}catch(e){console.warn('kat499 lider',e);}},-10,'kat499');
@@ -60260,7 +60291,7 @@ const KAT499=(()=>{
   const host=!guestNet();for(const t of p.traps){t.t-=st;if(t.t>0)continue;t.t=3.4;const me=dist(P.x,P.z,t.x,t.y)<14;if(!me&&!(host&&near(t.x,t.y,14)))continue;const fire=t.k==='izgara';
    const o=t.k==='sarkac'?{shape:'line',x:t.x-Math.sin(t.a+Math.PI/2)*1.6,z:t.y-Math.cos(t.a+Math.PI/2)*1.6,ang:t.a+Math.PI/2,len:3.2,w:.9}:{shape:'circle',x:t.x,z:t.y,r:fire?1.1:.9};
    Object.assign(o,{own:'e',dmg:(ST.maxHp||100)*(.06+.05*p.gd),el:fire?'fire':'phys',delay:.8,col:fire?0xff6020:0xc0c0c0,net:1});
-   if(host)o.onRes=()=>{const s=uS();if(!s||!Z)return;for(const e of Z.enemies.slice())if(!e.dead&&teleHits(o,e.x,e.z,e.r))dealHit(e,Object.assign({},s,{call:1}),.7,{fx:o.x,fz:o.z,kb:3});};
+   if(host)o.onRes=()=>{if(Z!==z)return;const s=uS();if(!s)return;for(const e of z.enemies.slice())if(!e.dead&&teleHits(o,e.x,e.z,e.r))dealHit(e,Object.assign({},s,{call:1}),.7,{fx:o.x,fz:o.z,kb:3});};
    if(!me){if(host)after(.8,o.onRes);continue;}try{tele(o);}catch(e){}}
   /* 14 buz/zehir */
   S.pt=(S.pt||0)-st;if(S.pt<=0){S.pt=.5;for(const q of p.pools){if(q.k==='zehir'&&dist(P.x,P.z,q.x,q.y)<q.r&&!P.dead)try{enemyHitPlayer(null,(ST.maxHp||100)*.015,'phys','aoe');}catch(e){}
@@ -60278,10 +60309,12 @@ const KAT499=(()=>{
   after(1.2,()=>{if(!Z||Z.p499!==p)return;const g=new THREE.Group();mesh(new THREE.CircleGeometry(1.5,20),mat('hole',0x000000,{nomap:1}),g,0,.04,0).rotation.x=-Math.PI/2;q.it=inter(Z,q.x,q.y,'cukur499',T('Çöküntüden aşağı atla','Drop through the hole'),0x7fe0ff,function(){descend();},gg=>{gg.add(g);});bigMsg(T('Zemin çöktü','The floor gave way'),'#7fe0ff');msg(T('Alt kata kestirme açıldı','A shortcut to the floor below opened'));});}
 
  /* ---------- 17 karanlık + 29 sis: yalnız çizim süresince ---------- */
- {const _rd=render;render=function(){const z=Z;if(!z||!z.p499||!scene||!scene.fog||!(S.dark||S.fog>0))return _rd.apply(this,arguments);
+ {const _rd=render;render=function(){const z=Z;if(!z||z!==S.pz||!z.p499||!scene?.fog)return _rd.apply(this,arguments);
+  const dark=z.p499.dark&&kc(z).kar&&inR(z.p499.dark.o.r,P.x,P.z,0);
+  if(!dark&&!(S.fog>0))return _rd.apply(this,arguments);
   const f=scene.fog,n0=f.near,f0=f.far,h0=typeof hemi!=='undefined'&&hemi?hemi.intensity:null,d0=typeof dirL!=='undefined'&&dirL?dirL.intensity:null;
   try{if(S.fog>0){f.far=f0-(f0-Math.max(n0+5,f0*.55))*S.fog;}
-   if(S.dark){const far=5+(S.tc>0?6:0)+(P.cls==='cadi'?4:0);f.near=Math.min(n0,1.5);f.far=Math.min(f.far,far);if(h0!=null)hemi.intensity=h0*.2;if(d0!=null)dirL.intensity=d0*.2;}
+   if(dark){const far=5+(S.tc>0?6:0)+(P.cls==='cadi'?4:0);f.near=Math.min(n0,1.5);f.far=Math.min(f.far,far);if(h0!=null)hemi.intensity=h0*.2;if(d0!=null)dirL.intensity=d0*.2;}
    return _rd.apply(this,arguments);}finally{f.near=n0;f.far=f0;if(h0!=null)hemi.intensity=h0;if(d0!=null)dirL.intensity=d0;}};}
 
  /* ---------- ağ ---------- */
@@ -60701,7 +60734,7 @@ const EMANET520=(()=>{
 {
  // The appearance belongs to this exact inventory object only. The WeakMap
  // is deliberately not serialised; no costume can be sold as extra loot.
- const chosen=new WeakMap(),rigs=new WeakMap(),cache=new Map();
+ const chosen=new WeakMap(),rigs=new WeakMap(),owners=new WeakSet(),cache=new Map();
  const ledger=EMANET520,slots=['weapon','armor','helm'];
  let seed=0x520b710;
  function geometry(d,ref){
@@ -60721,6 +60754,9 @@ const EMANET520=(()=>{
  }
  function sync(r,K){
   let active=rigs.get(K);
+  // An uncustomized hero needs no per-slot work. A mounted rig still
+  // reconciles removals, gear changes and switching characters.
+  if(!active&&(!P||!owners.has(P)))return;
   const E=P?.rig===r&&MODE==='play'&&r.kgc===P.cls?P.eq:null;
   for(const slot of slots){
    const it=E?.[slot],d=it&&chosen.get(it);
@@ -60777,7 +60813,7 @@ const EMANET520=(()=>{
      if(!b||b.inert||b.disabled||PANEL!=='inv'||MODE!=='play'||SEL?.src!=='eq')return;
      const it=SEL.it,d=ledger.match(P?.cls,it);
      if(!d||d.id!==b.dataset.emanet520||P.eq[SEL.slot]!==it)return;
-     if(chosen.get(it)===d)chosen.delete(it);else chosen.set(it,d);
+     if(chosen.get(it)===d)chosen.delete(it);else{chosen.set(it,d);owners.add(P);}
      const r=P.rig;if(r?.kg170)eq170(r,r.kg170);
      renderPanel();
     });

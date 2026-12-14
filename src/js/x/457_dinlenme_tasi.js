@@ -236,6 +236,8 @@ const DIN457={
 #lb457t{top:0}#lb457b{bottom:0}
 body.rest457 .lb457{height:11vh}
 body.rest457 #hud{opacity:0;pointer-events:none;transition:opacity .6s}
+/* Invisible HUD children can explicitly opt back in to hit testing. */
+body.rest457 #hud,body.rest457 #hud *{pointer-events:none!important}
 #rest457{position:fixed;z-index:31;right:2.2vw;top:13vh;bottom:13vh;width:min(420px,40vw);display:flex;flex-direction:column;
  background:linear-gradient(180deg,rgba(18,20,24,.93),rgba(12,13,16,.95));border:1px solid rgba(184,155,106,.35);border-radius:10px;
  box-shadow:0 0 0 1px rgba(64,224,208,.08),0 18px 50px rgba(0,0,0,.6);color:#e8e0d0;font-size:13px;opacity:0;transform:translateX(18px);

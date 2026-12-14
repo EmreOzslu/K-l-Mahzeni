@@ -147,7 +147,7 @@ const EMANET520=(()=>{
 {
  // The appearance belongs to this exact inventory object only. The WeakMap
  // is deliberately not serialised; no costume can be sold as extra loot.
- const chosen=new WeakMap(),rigs=new WeakMap(),cache=new Map();
+ const chosen=new WeakMap(),rigs=new WeakMap(),owners=new WeakSet(),cache=new Map();
  const ledger=EMANET520,slots=['weapon','armor','helm'];
  let seed=0x520b710;
  function geometry(d,ref){
@@ -167,6 +167,9 @@ const EMANET520=(()=>{
  }
  function sync(r,K){
   let active=rigs.get(K);
+  // An uncustomized hero needs no per-slot work. A mounted rig still
+  // reconciles removals, gear changes and switching characters.
+  if(!active&&(!P||!owners.has(P)))return;
   const E=P?.rig===r&&MODE==='play'&&r.kgc===P.cls?P.eq:null;
   for(const slot of slots){
    const it=E?.[slot],d=it&&chosen.get(it);
@@ -223,7 +226,7 @@ const EMANET520=(()=>{
      if(!b||b.inert||b.disabled||PANEL!=='inv'||MODE!=='play'||SEL?.src!=='eq')return;
      const it=SEL.it,d=ledger.match(P?.cls,it);
      if(!d||d.id!==b.dataset.emanet520||P.eq[SEL.slot]!==it)return;
-     if(chosen.get(it)===d)chosen.delete(it);else chosen.set(it,d);
+     if(chosen.get(it)===d)chosen.delete(it);else{chosen.set(it,d);owners.add(P);}
      const r=P.rig;if(r?.kg170)eq170(r,r.kg170);
      renderPanel();
     });
