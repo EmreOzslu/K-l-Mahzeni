@@ -39,7 +39,7 @@ if(autoAndroid132()){
   const now=performance.now(),hz=FGOV.hz||60,change=tick474(now,1000/FGOV.ema,hz);
   if(change){
    if(change<0&&hz>65)HZ64.low=0; // Gerçek bir bütçe adımına kısa ölçüm fırsatı; son kademede 64_hz emniyeti çalışır.
-   fgApply();
+   queueQuality69();
   }
  },400);
  try{fgApply();}catch(_){}
