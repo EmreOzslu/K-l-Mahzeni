@@ -615,3 +615,4 @@
 | `x/545_mahzen_yaratiklari.js` | 545 · Mahzen yaratıkları: regular pack substitutions, never extra spawns. | 7 |
 | `x/546_alt_kusanis.js` | 546 · 538's original lower-equipment families on the stock animated GLB. | 9 |
 | `x/548_esya_portre.js` | 548 · 3D item portraits. The existing SVG stays visible until its local PNG page loads. | 39 |
+| `x/550_mucevher_tuketim.js` | 550 · Exact source crops for stock jewelry and left-over UI icons; no world models or drop changes. | 5 |

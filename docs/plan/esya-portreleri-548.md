@@ -7,3 +7,7 @@ Demirci kataloğunda 260 özgün 3B tasarım ve 300 eski işçilik görünümü 
 Paftaları yeniden üretme: `python tools/gear_atlas.py --root . --out ./atlas-native --catalog native3d --verify` veya `--catalog legacy_finish`. Sonra çalışma ortamındaki manifestlerden 548 tablosu güncellenir. Tarayıcı testi: `KM_ICON_ORDINARY=1 python tools/tests/icon548_web.py`.
 
 Sonraki kapsam: katalog dışında benzersiz kimlikleri doğrudan bağlamak ve tür bazında eksik sarf eşyaları, takılar, eldivenler, arbaletler ve hançer portrelerini aynı sanat dilinde tamamlamak.
+
+## 550 · Takı ve tüketim atlası
+
+Yedinci pafta, mevcut özgün 2B sanatından 44 şeffaf hücre taşır. Ortak takı görselleri, oyunun önceki gerçek taban/özel eşya eşlemesini kullanır; eşsiz takılar kendi özel formunu kaybetmez, kimliği açılmamış takılar eski güvenli durumunu korur. Mevcut simyacı iksirleri, 12 para birimi ve oyunda etkin 6 zanaat malzemesi de yeni PNG'ye bağlanır. Etkin olmayan malzeme arşivden gelmiştir; farklı bir eşyaya atanmaz. Kaynak sanat yoksa eski güvenli simge kalır. `python tools/tests/detail550_web.py` normal ve 404 kullanımları.
