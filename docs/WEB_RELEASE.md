@@ -13,6 +13,7 @@ Son doğrulama: **14 Aralık 2026**. İlk otomatik web yayını `02db8893`, [Git
 ## İşleyiş
 
 1. İkinci mahzen sonrası aynı oyun sitesindeki `/request` formu başvuruyu Cloudflare D1 kuyruğuna bırakır. Başvuru erişim vermez.
+   Afişteki **Google ile erişim iste** bağlantısı, doğrulanmış Google e-postasını aynı onay kuyruğuna kaydeder. Var olan talep yinelenmez; yalnız önceden onaylanan hesap beta oturumu açabilir.
 2. Oyun sahibi kapalı beta girişinden izin panelini açar; onay ve iptal oradan yapılır. **Google ile devam et** ve e-posta/şifre seçenekleri aynı Firebase oturumuna bağlanır. Doğrulanmış e-posta şarttır; Google girişi başvuruyu otomatik onaylamaz. Mevcut e-posta hesabında çakışma olursa oyuncu önce şifresiyle giriş yaparak Google hesabını aynı karakter kaydına bağlar. Hesap olmak, izinli olmak demek değildir. Testçiye GitHub kaynak erişimi verilmez.
 3. Beta oyuncusu ana menüde **Bulut kayıtları → Buluta kaydet** ile bir yuvayı sunucuya kaydeder. Yeni tarayıcıda boş yuvalar aynı doğrulanmış hesaptan otomatik geri gelir; dolu, daha eski yerel veya silinmiş yuvaların üzerine yazılmaz. Mevcut cihazlar için **Buluttan getir** seçeneği korunur. Bulut yuvaları hesaba ayrılır. Eski yerel veya demo kayıtları otomatik taşınmaz; iki sürüm ayrı kayıt alanları kullanır.
 4. `main` değişince [GitHub Actions](../.github/workflows/km-beta-stage.yml) kapalı betayı ve açık demoyu ayrı paketler. Açık oyun aynı adreste kalır; sürüm uyarısı otomatik yeniden yüklemez, oyuncuya ne zaman yenileyeceğini seçtirir.

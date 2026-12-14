@@ -28,6 +28,12 @@ RENDER = r"""
   el('p',endpoint?lang('E-posta adresini bırak. Onaydan sonra üçüncü mahzene inebilirsin.','Leave your email. Once approved, you can descend to the third dungeon.'):
     lang('Demo ilk iki mahzeni kapsıyor. Erişim talepleri henüz açılmadı.','The demo includes the first two dungeons. Access requests are not open yet.'),right).id='kmDemoNote';
   if(endpoint)mountRequest(d,(tag,label,parent=right)=>el(tag,label,parent));
+  if(beta&&endpoint){
+   const google=el('a',lang('Google ile erişim iste','Request access with Google'),right);
+   google.className='kmPosterGoogle';google.id='kmDemoGoogle';
+   const destination=new URL(beta,document.baseURI);destination.searchParams.set('apply','google');
+   google.href=destination.href;google.target='_blank';google.rel='noopener noreferrer';google.referrerPolicy='no-referrer';
+  }
   const row=el('div','',right);row.className='kmPosterActions';
   if(beta){
    const a=el('a',lang('Özel betaya giriş','Sign in to the private beta'),row);

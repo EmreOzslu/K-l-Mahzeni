@@ -77,3 +77,6 @@
 @media(max-height:360px) and (min-width:671px){
  #kmDemo2.kmPoster .kmPosterAccess{justify-content:flex-start}
 }
+
+#kmDemo2.kmPoster .kmPosterGoogle{display:block;flex:none;width:100%;padding:8px;text-align:center;background:#202523;border:1px solid #9ba698;border-radius:5px;text-decoration:none;color:#f4f0df;font:600 13px system-ui,sans-serif}
+#kmDemo2.kmPoster .kmPosterGoogle:hover,#kmDemo2.kmPoster .kmPosterGoogle:focus-visible{background:#303a35;border-color:#e5d1a2}

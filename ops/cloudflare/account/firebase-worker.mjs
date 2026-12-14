@@ -29,7 +29,7 @@ async function verifyToken(jwt) {
   const jwk=keys.data.find(k=>k.kid===h.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256')&&(!k.use||k.use==='sig'));if(!jwk)return;
   const k=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
   if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',k,from(a[2]),te.encode(a[0]+'.'+a[1])))return;
-  return {sub:c.sub,email,exp:c.exp};
+  return {sub:c.sub,email,exp:c.exp,google:c.firebase?.sign_in_provider==='google.com'};
  }catch{return;}
 }
 async function allowed(id,env){
@@ -69,6 +69,18 @@ export default {async fetch(req,env){
    const key=env.FIREBASE_WEB_API_KEY;
    if(typeof key!=='string'||!/^AIza[A-Za-z0-9_-]{30,50}$/.test(key))return j({error:'unavailable'},503);
    return j({apiKey:key,googleEnabled:env.KM_GOOGLE_LOGIN==='1'});
+  }
+  if(p==='/api/request/google'&&req.method==='POST'){
+   if(!sameOrigin(req))return j({error:'origin'},403);
+   if(env.KM_GOOGLE_LOGIN!=='1'||!env.ASKS||!env.SAVES)return j({error:'unavailable'},503);
+   const a=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(req.headers.get('authorization')||'');
+   const id=a&&await verifyToken(a[1]);if(!id?.google)return j({error:'verification_required'},401);
+   if(await allowed(id,env))return j({alreadyApproved:true});
+   if(id.email===owner)return j({error:'not_approved'},403);
+   const r=await env.ASKS.prepare('INSERT INTO access_requests(email) SELECT ?1 WHERE (SELECT COUNT(*) FROM access_requests WHERE created_at >= unixepoch()-86400)<300 ON CONFLICT(email) DO NOTHING').bind(id.email).run();
+   if(!r.success)return j({error:'unavailable'},503);
+   if(r.meta?.changes===0&&!await env.ASKS.prepare('SELECT 1 FROM access_requests WHERE email=?').bind(id.email).first())return j({error:'request_limit'},429);
+   return j({accepted:true},202);
   }
   if(p==='/api/session'&&req.method==='POST'){
    if(!sameOrigin(req))return j({error:'origin'},403);

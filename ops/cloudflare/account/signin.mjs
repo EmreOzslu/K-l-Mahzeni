@@ -2,16 +2,26 @@ const $=id=>document.getElementById(id);
 const status=s=>{$('status').textContent=s;};
 const authBase='https://identitytoolkit.googleapis.com/v1/accounts:';
 let busy=false, apiKey, google, pending;
+const applying=new URLSearchParams(location.search).get('apply')==='google';
+if(applying){
+ document.querySelector('h1').textContent='Beta erişimi iste';
+ $('intro').textContent='İkinci mahzeni geçtin. Devamı için başvurunu gönder.';
+ $('google-apply-info').hidden=false;
+ $('login').hidden=true;
+ $('register').hidden=true;
+}
+
 const canonicalEmail=value=>typeof value==='string'?value.trim().toLowerCase():'';
 const sdkRoot='https://www.gstatic.com/firebasejs/13.5.0/';
 async function initGoogle(){
  const config=await json('/api/auth/config');
  apiKey=config.apiKey;
- if(config.googleEnabled!==true)return;
+ if(config.googleEnabled!==true){if(applying)status('Google başvurusu şu anda açık değil. E-posta formundan başvurabilirsin.');return;}
  const [a,f]=await Promise.all([import(sdkRoot+'firebase-app.js'),import(sdkRoot+'firebase-auth.js')]);
  const app=a.initializeApp({apiKey,authDomain:'kul-mahzeni.firebaseapp.com',projectId:'kul-mahzeni'},'km-google');
  const auth=f.initializeAuth(app,{persistence:f.inMemoryPersistence,popupRedirectResolver:f.browserPopupRedirectResolver});
  google={f,auth};
+ if(applying)$('google').textContent='Google ile erişim iste';
  $('google').hidden=false;
 }
 async function startGoogle(){
@@ -23,12 +33,18 @@ async function startGoogle(){
  try{
   const {user}=await f.signInWithPopup(auth,provider);
   if(!user.emailVerified)throw new Error('Google hesabının e-posta adresi doğrulanmalı.');
-  await openBeta(await user.getIdToken());
+  const token=await user.getIdToken();
+  if(!applying){await openBeta(token);return;}
+  const a=await json('/api/request/google',{method:'POST',headers:{Authorization:'Bearer '+token}});
+  if(a.alreadyApproved===true){await openBeta(token);return;}
+  if(a.accepted!==true)throw new Error('Başvuru kaydedilemedi. Tekrar dene.');
+  status('Başvurun kaydedildi. Oyun sahibi onayladıktan sonra Google hesabınla betaya girebilirsin.');
  }catch(e){
   if(e.code==='auth/account-exists-with-different-credential'){
    const email=canonicalEmail(e.customData?.email),credential=f.GoogleAuthProvider.credentialFromError(e);
    if(email&&credential){
     pending={email,credential};
+    $('login').hidden=false;
     $('email').value=email;
     $('password').focus();
     status('Bu adresle zaten bir hesabın var. Google girişini aynı karakter kaydına bağlamak için mevcut şifrenle giriş yap.');
@@ -72,6 +88,7 @@ function explain(e){
  if(/TOO_MANY/.test(e.code))return 'Çok fazla deneme yapıldı. Biraz bekle.';
  if(e.code==='EMAIL_EXISTS')return 'Hesap zaten var. Giriş yapmayı dene.';
  if(/WEAK_PASSWORD|PASSWORD_DOES_NOT_MEET/.test(e.code))return 'Daha güçlü bir şifre seç.';
+ if(e.code==='request_limit')return 'Bugünkü başvuru sınırı doldu. Yarın tekrar dene.';
  if(e.http===503)return 'Hesap servisi şu anda hazır değil.';
  return e.message||'İşlem tamamlanamadı.';
 }
@@ -94,6 +111,11 @@ async function start(create){
   try{token=await linkIfPending(email,password,f);}
   catch{linkFailed=true;}
   finally{pending=undefined;}
+ }
+ if(applying){
+  $('login').hidden=true;
+  status(linkFailed?'Hesaplar bağlanamadı. E-posta formundan da erişim isteyebilirsin.':'Google hesabın bağlandı. Başvuruyu göndermek için Google ile erişim iste’ye tekrar dokun.');
+  return;
  }
  await openBeta(token,linkFailed);
 }
@@ -140,4 +162,4 @@ $('refresh').addEventListener('click',()=>lock(loadLists));
 $('grant').addEventListener('submit',e=>{e.preventDefault();lock(async()=>{await setGrant($('add-email').value.trim(),true);$('grant').reset();});});
 try{const who=await json('/api/account');await show(who);}catch(e){if(e.http!==401)status(explain(e));}
 
-if(!$('signin').hidden) void initGoogle().catch(()=>{});
+if(!$('signin').hidden) void initGoogle().catch(()=>{if(applying)status('Google girişi şu anda açılamadı. E-posta formundan başvurabilirsin.');});
