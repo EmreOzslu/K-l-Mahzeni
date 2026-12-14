@@ -37,7 +37,7 @@ function w5Dais(z,r){const s=edgeSpot(z,r);if(!s)return;const M=propMats();const
  if(chance(.5))placeGLB(top,pick(['gothic_statue','marble_bust_01','horse_statue_01','brass_vase_03']),{h:chance(.5)?1.3:.6,ry:Math.atan2(-s.nx,-s.nz)});else{brazier(z,fx+.5+s.nx*.15,fy+.5+s.nz*.15,0xff8a3a);top.position.y=0;}
  z.lights.push({x:fx+.5,y:1.6,z:fy+.5,c:0xffa050,i:.9,r:4});}
 /* --- zindan giydirme --- */
-const CLUT=['moon_rock_01','moon_rock_02','moon_rock_03','moon_rock_04','moon_rock_05','stone_01','sand_rocks_small_01','rock_moss_set_02','coast_rocks_01','dry_branches_medium_01','bark_debris_01','can_rusted','old_gas_mask','CheeseBox_01','wooden_bucket_02','brass_candleholders','wicker_basket_02','ceramic_vase_04','brass_vase_04','seadogs_compass','fishermans_hat','rubber_boots','small_oil_can_01','oil_tin','crowbar_01','rusted_hacksaw','wooden_hammer_01'];
+const CLUT=['moon_rock_01','moon_rock_02','moon_rock_03','moon_rock_04','moon_rock_05','stone_01','sand_rocks_small_01','rock_moss_set_02','coast_rocks_01','dry_branches_medium_01','bark_debris_01','wooden_candlestick','brass_diya_lantern','Lantern_01','wooden_bucket_02','brass_candleholders','wicker_basket_01','wicker_basket_02','ceramic_vase_01','ceramic_vase_04','brass_vase_04','seadogs_compass','fishermans_hat','ornate_medieval_dagger','hatchet','antique_ceramic_vase_01','wooden_hammer_01'];
 const CLH={moon_rock_01:.35,moon_rock_02:.3,moon_rock_03:.4,moon_rock_04:.25,moon_rock_05:.3,stone_01:.2,sand_rocks_small_01:.15,rock_moss_set_02:.3,coast_rocks_01:.35,dry_branches_medium_01:.3,bark_debris_01:.1};
 function w5Dress(z){if(!z||z.w5||z.kind!=='dungeon'||!z.rooms)return;z.w5=1;const lite=typeof P2L==='function'&&P2L();const W=z.W,H=z.H;
  /* çatlaklar: zemine ve duvar diplerine onlarca */
