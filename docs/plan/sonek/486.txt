@@ -1,3 +1,3 @@
 dal: claude/bolum1-60fps
 tarih: 2026-12-14
-modül: src/js/x/468_bolum1.js
+modül: src/js/x/486_fps60.js
