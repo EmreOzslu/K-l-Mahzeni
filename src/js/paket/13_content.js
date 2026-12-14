@@ -2,7 +2,11 @@
 PERSIST.push('runes','town','qd','ach','stt','cos','kuyuBest','lbid','seenAct','kuyuMax');
 function X0(){P.runes=P.runes||{};P.town=P.town||{dem:0,sim:0,kis:0,haz:0};P.stt=P.stt||{};P.ach=P.ach||{};P.cos=P.cos||{title:'',glow:0,trail:0,tint:0,un:{}};P.cos.un=P.cos.un||{};P.seenAct=P.seenAct||{};P.kuyuBest=P.kuyuBest||{};if(!P.lbid)P.lbid=Math.random().toString(36).slice(2,8);}
 function stat(k,n){X0();P.stt[k]=(P.stt[k]||0)+(n||1);}
-const XTICK=[];{const _mU=mUpdate;mUpdate=function(dt){_mU(dt);if(MODE!=='play'||!P)return;X0();for(const f of XTICK)try{f(dt);}catch(e){console.error(e);}};}
+const XTICK=[];{const _mU=mUpdate;mUpdate=function(dt){_mU(dt);if(MODE!=='play'||!P)return;X0();for(const f of XTICK)try{f(dt);}catch(e){xtickErr13(f,e);}};}
+/* Optimizasyon: her karede hata atan bir kare işi konsolu saniyede 60 yığın izleriyle dolduruyordu (Android WebView'da kare başına ms'ler).
+   İlk hata aynen yazılır; aynı işin sonraki hataları sayılır ve 10 sn'de bir özet geçilir. Oyun akışı değişmez. */
+function xtickErr13(f,e){const n=(f.err13=(f.err13||0)+1),now=performance.now();if(n===1){f.errT13=now;console.error(e);return;}
+ if(now-f.errT13>=10000){f.errT13=now;console.error('XTICK işi '+n+' kez hata verdi:',e);}}
 const XSTAT=[];{const _uS=uStats;uStats=function(add){_uS(add);if(!P)return;X0();for(const f of XSTAT)try{f(add);}catch(e){}};}
 function guestNet(){return NET.on&&!NET.host;}
 function inDungeon(){return Z&&Z.kind==='dungeon';}

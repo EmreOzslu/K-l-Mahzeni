@@ -48,7 +48,7 @@
 
 | Dosya | Ne yapar | KB |
 |---|---|---:|
-| `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 38 |
+| `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 39 |
 | `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 15 |
 | `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 40 |
 | `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 29 |
@@ -126,7 +126,7 @@
 | `81_online.js` | 0.9.8 ONLINE: kalıcı oda oturumu, otomatik yeniden bağlanma, açık oda listesi, sağlam bulut kaydı | 8 |
 | `84_regions2.js` | ALFA 0.9.9 · Diyarlar (çalışma zamanı): çatılar, patron yolu, kısım geçişleri, Ruh Yoldaşı ödülü | 2 |
 | `85_feel.js` | ALFA 1.0 · Faz 1a: Vuruş tokluğu (PvE+PvP tek boru hattı) ve hasar alma geri bildirimi | 9 |
-| `86_net10.js` | ALFA 1.0 · Faz 1b: Uzak oyuncu görünümü, arena akışı, ağ dayanıklılığı | 6 |
+| `86_net10.js` | ALFA 1.0 · Faz 1b: Uzak oyuncu görünümü, arena akışı, ağ dayanıklılığı | 7 |
 | `87_portrait.js` | 87 · Telefon ve tablet yatay oynanır. Dikeyde yalnız döndürme bildirimi. | 7 |
 | `88_look.js` | ALFA 1.0 · Faz 3: Karakter estetiği — oranlar, sınıf siluetleri, kenar ışığı, duruş; düşman doğuşu | 5 |
 | `89_perf10.js` | ALFA 1.0 · Faz 4: Performans — kademeli ses, harici varlık, sıfır tahsisli ışık, devasa kat dalga yedeği, ısınma koruması | 7 |
@@ -623,3 +623,11 @@
 | `x/554_boyali_esya.js` | 554 · Approved illustrated equipment families. Exact equipped looks/unique items take precedence. | 6 |
 | `x/556_yeni_esya_resimleri.js` | 556 · Painted item families: stable public base/stage art, independent of exact selected appearances. | 21 |
 | `x/557_el_mahzen.js` | EL557 · Elle yapılmış ilk iki mahzen: 1. kat Kafes Ağzı, 2. kat Çıkrık Kuyusu | 41 |
+| `x/566_cadi_bakis.js` | 566 · Fırtına Cadısı / beklerken bakış ve tek eşya alırken eğilme. | 7 |
+| `x/572_sovalye_nobet.js` | 572 · Kül Şövalyesi: açık ve güvenli mahzen bekleyişlerinde çevreyi süzme, | 6 |
+| `x/576_cadi_gecis.js` | 576 · Fırtına Cadısı, harekette yük değişimi. Üç omur, boyun ve baş. | 6 |
+| `x/577_sovalye_gecit.js` | 577 · Kül Şövalyesi: açık sandığa eğil, kutsamayı karşıla, iki portalın | 12 |
+| `x/578_kasaba_kayitlari.js` | 578 · Six independent town motion sources, additive only. | 6 |
+| `x/579_kor_ofkesi.js` | 579 · Köz Öfkesi ve iki sınıfın beceri oyunculuğu. Zaman kaynağı oyun saati. | 16 |
+| `x/580_ashbelow_ses.js` | 580 · Ashbelow. Contact sounds use the already-resolved local combat callbacks. | 16 |
+| `x/581_mobil_olcum.js` | 580 · Device pairs via the existing opt-in profiler. No animation or graphics changes. | 3 |

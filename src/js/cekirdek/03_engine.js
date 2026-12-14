@@ -41,7 +41,7 @@ try{
   renderBoot03=new THREE.WebGLRenderer({antialias:false,powerPreference:'default',alpha:false,stencil:false,failIfMajorPerformanceCaveat:false});
   renderSafe03=true;
  }catch(second){
-  console.warn('Kül Mahzeni · WebGL',first,second);
+  console.warn('Ashbelow · WebGL',first,second);
  }
 }
 if(!renderBoot03){

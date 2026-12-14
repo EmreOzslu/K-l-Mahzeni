@@ -12,7 +12,7 @@
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/tv_banner"
         android:roundIcon="@mipmap/ic_launcher"
-        android:label="Kül Mahzeni"
+        android:label="Ashbelow"
         android:hardwareAccelerated="true"
         android:largeHeap="true"
         android:isGame="true"

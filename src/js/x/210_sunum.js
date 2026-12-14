@@ -2,7 +2,10 @@
 {
  const logo=$('#startO .fr5logo'),rail=$('#clsCards'),creator=$('#createO'),plate=creator?.querySelector('.folioPlate178');
  if(logo?.querySelector('#s1title')&&!logo.querySelector('.kmMark210')){
-  const h=document.createElement('h1');h.className='kmMark210';h.textContent='Kül Mahzeni';logo.prepend(h);
+  const h=document.createElement('h1');h.className='kmMark210';h.textContent='Ashbelow';
+  const wordmark=document.createElement('img');wordmark.src='assets/ashbelow-wordmark.svg';wordmark.alt='Ashbelow';
+  wordmark.style.cssText='width:100%;max-width:100%;animation:none;filter:none';
+  wordmark.addEventListener('load',()=>h.replaceChildren(wordmark),{once:true});logo.prepend(h);
  }
  const name=$('#cName'),err=$('#cErr');
  if(name&&err){

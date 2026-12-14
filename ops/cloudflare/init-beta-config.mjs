@@ -1,0 +1,16 @@
+import {randomBytes} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+const raw=readFileSync(process.argv[2],'utf8').trim();
+const entries=JSON.parse(raw);
+if(!Array.isArray(entries)||entries.some(x=>typeof x.name!=='string'))throw new Error('Unexpected protected runtime secret list');
+const current=new Set(entries.map(x=>x.name));
+const owner=process.env.KM_OWNER_UID;
+if(!/^[A-Za-z0-9_-]{20,128}$/.test(owner??''))throw new Error('Verified owner UID missing');
+const index=readFileSync('index.html','utf8');
+const cfg=/const FB5=\{apiKey:'(AIza[A-Za-z0-9_-]{30,50})',projectId:'kul-mahzeni'\};/.exec(index);
+if(!cfg)throw new Error('Firebase public web configuration not found for the existing project');
+const data={};
+if(!current.has('OWNER_UID'))data.OWNER_UID=owner;
+if(!current.has('FIREBASE_WEB_API_KEY'))data.FIREBASE_WEB_API_KEY=cfg[1];
+if(!current.has('SESSION_SECRET'))data.SESSION_SECRET=randomBytes(32).toString('hex');
+process.stdout.write(JSON.stringify(data));

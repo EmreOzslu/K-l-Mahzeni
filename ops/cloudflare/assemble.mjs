@@ -1,0 +1,33 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+const ops=path.dirname(fileURLToPath(import.meta.url));
+const cfg=JSON.parse(fs.readFileSync(path.join(ops,'beta.wrangler.jsonc')));
+if(!cfg.assets.run_worker_first||cfg.preview_urls!==false||cfg.assets.html_handling!=='none')throw Error('Private asset gate misconfigured');
+const source=fs.realpathSync(process.argv[2]??path.join(ops,'..','..'));
+const candidate=path.resolve(ops,'out-beta');
+const account=fs.realpathSync(process.argv[3]??path.join(ops,'account'));
+const release=process.env.GITHUB_SHA??process.argv[4];
+if(!/^[a-f0-9]{40}$/.test(release??''))throw Error('exact release SHA required');
+const list=fs.readFileSync(path.join(ops,'beta.assets'),'utf8').trim().split('\n');
+if(list.length<100||list.length!==new Set(list).size)throw Error('Invalid beta allowlist');
+const game=path.join(source,'index.html');
+if(!fs.statSync(game).isFile()||fs.lstatSync(game).isSymbolicLink())throw Error('Invalid game file');
+fs.mkdirSync(candidate);
+for(const name of ['manifest.webmanifest','icon-192.png','icon-512.png'])fs.copyFileSync(path.join(source,name),path.join(candidate,name));
+for(const name of list){
+ if(!/^assets\/[a-zA-Z0-9_./+()\- ]+$/u.test(name)||name.split('/').some(n=>n.startsWith('.'))||!/\.(glb|gltf|bin|webp|png|jpg|jpeg|gif|svg|woff2?|mp3|ogg|wav|js|json|wasm|md|txt|webm|mp4)$/i.test(name))throw Error('Bad reviewed path: '+name);
+ const p=path.join(source,name),dest=path.join(candidate,name);
+ if(!fs.realpathSync(p).startsWith(source+path.sep)||!fs.lstatSync(p).isFile()||fs.statSync(p).size>26214400)throw Error('Unsafe asset file: '+name);
+ fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(p,dest);
+}
+for(const n of ['signin.html','signin.css','signin.mjs','save-scope.js','gameplay-save.mjs','client.mjs'])fs.copyFileSync(path.join(account,n),path.join(candidate,n));
+const output=path.join(candidate,'index.html');
+execFileSync(process.execPath,[path.join(account,'patch-game.mjs'),game,output]);
+const html=fs.readFileSync(output,'utf8');
+if(!html.includes('KM_PRIVATE_SAVE_BOOTSTRAP')||html.includes('d2v1:')||!html.includes('</body>'))throw Error('Wrong private game artifact');
+fs.copyFileSync(path.join(ops,'km-version.js'),path.join(candidate,'km-version.js'));
+fs.writeFileSync(output,html.replace('</body>',`<script defer src="/km-version.js" data-release="${release}"></script>\n</body>`));
+fs.writeFileSync(path.join(candidate,'version.json'),JSON.stringify({release})+'\n');
+console.log('Verified private asset set:',list.length);

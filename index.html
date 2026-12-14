@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="Kül Mahzeni · Beta 1. Sekiz sınıflı karanlık bir aksiyon RPG. Tarayıcıda ücretsiz oyna.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Kül Mahzeni"><meta property="og:url" content="https://emreozslu.github.io/K-l-Mahzeni/">
-<meta property="og:title" content="Kül Mahzeni · Beta 1"><meta property="og:description" content="Sekiz sınıf arasından seç, Kül Kalesi’nin altına in. Tarayıcıda ücretsiz oyna.">
-<meta property="og:image" content="https://emreozslu.github.io/K-l-Mahzeni/og-beta1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kül Mahzeni Beta 1 kapağı: Karanlık bir sarnıca inen fenerli şövalye.">
+<meta name="description" content="Ashbelow · Beta 1. Sekiz sınıflı karanlık bir aksiyon RPG. Tarayıcıda ücretsiz oyna.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ashbelow"><meta property="og:url" content="https://kul-mahzeni.shy-hat-b0af.workers.dev/">
+<meta property="og:title" content="Ashbelow · Beta 1"><meta property="og:description" content="Sekiz sınıf arasından seç, Kül Kalesi’nin altına in. Tarayıcıda ücretsiz oyna.">
+<meta property="og:image" content="https://kul-mahzeni.shy-hat-b0af.workers.dev/og-beta1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ashbelow Beta 1 kapağı: Karanlık bir sarnıca inen fenerli şövalye.">
 <meta property="og:image:type" content="image/jpeg">
-<meta name="twitter:image:alt" content="Kül Mahzeni Beta 1 kapağı: Karanlık bir sarnıca inen fenerli şövalye.">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Kül Mahzeni · Beta 1"><meta name="twitter:description" content="Sekiz sınıf arasından seç, Kül Kalesi’nin altına in. Tarayıcıda ücretsiz oyna."><meta name="twitter:image" content="https://emreozslu.github.io/K-l-Mahzeni/og-beta1.jpg">
-<link rel="icon" href="icon-192.png" type="image/png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0805"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Kül Mahzeni · Beta 1</title>
+<meta name="twitter:image:alt" content="Ashbelow Beta 1 kapağı: Karanlık bir sarnıca inen fenerli şövalye.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ashbelow · Beta 1"><meta name="twitter:description" content="Sekiz sınıf arasından seç, Kül Kalesi’nin altına in. Tarayıcıda ücretsiz oyna."><meta name="twitter:image" content="https://kul-mahzeni.shy-hat-b0af.workers.dev/og-beta1.jpg">
+<link rel="icon" href="icon-192.png" type="image/png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0805"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="assets/ashbelow-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Ashbelow · Beta 1</title>
 <link rel="preload" href="assets/fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cinzel-latinext.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -6301,6 +6301,32 @@ body.town60 #labels .lbl.npc.hl126:not(.pl){
  box-shadow:0 0 0 1px color-mix(in srgb,var(--brs1,#b89b6a) 80%,transparent)!important;
 }
 
+/* Diagnostic readability on landscape phones/tablets; gameplay HUD remains untouched. */
+#rcO .prf25{box-sizing:border-box;max-width:min(94vw,760px);max-height:calc(100dvh - 12px);overflow:auto;overscroll-behavior:contain}
+#rcO .prf25 pre{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+
+/* 582 · Critical health is readable without color or motion; HUD stays put. */
+#hpAlert582{
+ position:absolute!important;width:1px!important;height:1px!important;
+ overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;pointer-events:none
+}
+@media (orientation:landscape){
+ @layer km218 {
+ html body.hud-mob #hud #hgm #mbH.critical582{
+  border-style:dashed!important;border-color:#e9cfaa!important;
+  background:repeating-linear-gradient(-50deg,#262020 0 4px,#18151a 4px 9px)!important
+ }
+ }
+ html body.hud-mob #hud #hgm #mbH.critical582>em{
+  display:inline-flex;align-items:center;white-space:nowrap;color:#fff0d7
+ }
+ html body.hud-mob #hud #hgm #mbH.critical582.uyari395 em::before{
+  width:1.3em;height:1.2em;padding-top:.19em;box-sizing:border-box;border:0;border-radius:0;
+  clip-path:polygon(50% 0,100% 100%,0 100%);background:#fff0d7;color:#201a16;
+  text-shadow:none;font-weight:900
+ }
+}
+
 /* 474 · Emre'nin telefon yerleşimi. Yüzdeler referans ekranın merkezleri;
    var olan elle sürükleme düzeltmeleri kendi eski tabanında saklanır. */
 @layer km218 {
@@ -6317,7 +6343,7 @@ body.town60 #labels .lbl.npc.hl126:not(.pl){
  html body.hud-mob #hud #slots #s0:not(.custom474){--right474:6%;--bottom474:13.5%;--hg-d:clamp(49px,15vh,72px)}
  html body.hud-mob #hud #slots #s1:not(.custom474){--right474:17.5%;--bottom474:8.8%}
  html body.hud-mob #hud #slots #s2:not(.custom474){--right474:14.7%;--bottom474:24.3%}
- html body.hud-mob #hud #slots #s3:not(.custom474){--right474:10.5%;--bottom474:34%}
+ html body.hud-mob #hud #slots #s3:not(.custom474){--right474:9.25%;--bottom474:34%}
  html body.hud-mob #hud #slots #s4:not(.custom474){--right474:3.8%;--bottom474:37%}
  html body.hud-mob #hud #slots #sR:not(.custom474){--right474:23.65%;--bottom474:20%}
  html body.hud-mob #hud #slots #sT:not(.custom474){--right474:3.7%;--bottom474:52.5%;--hg-d:clamp(44px,10.3vh,52px)}
@@ -6432,7 +6458,7 @@ body.town60 #labels .lbl.npc.hl126:not(.pl){
 </head>
 <body>
 <section id="kmRotate87" hidden role="status" aria-live="polite">
- <div><svg aria-hidden="true" width="76" height="64" viewBox="0 0 76 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="26" width="44" height="27" rx="5"/><path d="M52 37v5M27 17a17 17 0 0 1 25 1m0-8v8h-8"/></svg><small>KÜL MAHZENİ</small><h1>Yatay çevir</h1><p>Kül Mahzeni yatay oynanır.</p></div>
+ <div><svg aria-hidden="true" width="76" height="64" viewBox="0 0 76 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="26" width="44" height="27" rx="5"/><path d="M52 37v5M27 17a17 17 0 0 1 25 1m0-8v8h-8"/></svg><small>ASHBELOW</small><h1>Yatay çevir</h1><p>Ashbelow yatay oynanır.</p></div>
 </section>
 <div id="wrap"></div>
 <div id="errBox" style="display:none;position:fixed;z-index:99;left:8px;right:8px;bottom:8px;max-height:40vh;overflow:auto;background:#300;color:#fdd;font:12px/1.4 monospace;padding:8px;border:1px solid #f66;border-radius:6px;white-space:pre-wrap"></div>
@@ -6475,7 +6501,7 @@ window.addEventListener('unhandledrejection',function(e){if(window.__benign(e.re
  <div id="hR">
   <div class="hg-orb ruh mp" id="oM"><div class="hg-liq"><i class="hg-wv"></i></div><b id="mpT"></b><em id="mpL">RUH</em></div>
   <button class="sq hg-slot" id="bInv" aria-label="Çanta"><svg viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2h3l1 13H4L5 8zm2 0h4V6a2 2 0 0 0-4 0z" fill="currentColor"/></svg><span class="k">I</span></button><button class="sq hg-slot" id="bSk" aria-label="Beceriler"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg><span class="k">K</span></button><button class="sq hg-slot" id="bPas" aria-label="Gelişim"><svg viewBox="0 0 24 24"><path d="M12 7v5M12 12l-6 4M12 12l6 4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="5" r="2.6" fill="currentColor"/><circle cx="6" cy="18" r="2.6" fill="currentColor"/><circle cx="18" cy="18" r="2.6" fill="currentColor"/></svg><span class="k">P</span></button></div>
- <div class="hg-mbar" id="hgm"><div class="hg-row can" id="mbH"><i></i><span></span><em></em></div><div class="hg-row ruh" id="mbM"><i></i><span></span><em></em></div></div>
+ <div class="hg-mbar" id="hgm"><div class="hg-row can" id="mbH"><i></i><span></span><em></em></div><span id="hpAlert582" role="status" aria-live="polite" aria-atomic="true"></span><div class="hg-row ruh" id="mbM"><i></i><span></span><em></em></div></div>
  <div id="xpb"><i id="xpF"></i></div>
  <div id="slots">
   <button class="hs b" id="s0"></button><button class="hs" id="s1"></button><button class="hs" id="s2"></button><button class="hs" id="s3"></button><button class="hs" id="s4"></button>
@@ -6486,7 +6512,7 @@ window.addEventListener('unhandledrejection',function(e){if(window.__benign(e.re
 <div id="banner"></div>
 <div id="panel" class="panel hide"><div class="ph"><h2 id="pTitle"></h2><div class="tabs" id="pTabs"></div><span class="gold" id="pGold"></span><button class="btn" id="pClose" aria-label="Kapat" title="Kapat (Esc)">✕</button></div><div class="pbody" id="pBody"></div></div>
 <div id="slotO" class="hide"></div><div class="ov" id="startO"><div>
- <div class="tag">BİR İNİŞ HİKÂYESİ</div><h1>Kül Mahzeni</h1>
+ <div class="tag">BİR İNİŞ HİKÂYESİ</div><h1>Ashbelow</h1>
  <p>Kül Kalesi düşmek üzere. Beş bölgeden aşağı in, beş patronu devir, ganimetini topla, karakterini yarat ve geliştir.</p>
  <div id="nojs" style="margin:0 auto 14px;max-width:520px;padding:10px 14px;border:1px solid #ff6a3a;border-radius:8px;background:rgba(60,10,0,.6);color:#ffd8c0;font-size:14px">Bu ekran oyunu çalıştıramıyor (dosya önizleyicisi). Dosyayı <b>Chrome</b> ya da <b>Safari</b> ile aç, ya da oyun linkini kullan.</div>
  <div class="row"><button class="btn pri hide" id="bCont">Devam et</button><button class="btn" id="bNew" disabled>Yükleniyor…</button><button class="btn" id="bSlots">Kayıt slotları</button></div>
@@ -12142,7 +12168,7 @@ const SKILLS={
  // Kül Şövalyesi
  s_yarma:{n:'Yarma',lvl:1,el:'phys',a:'arc',ic:'arc',cost:0,gen:9,mult:1.05,tags:['attack','melee','area'],p:{r:2.4,arc:2.4},anim:'swing',d:'Önündeki yaydaki düşmanları yarar. Öfke üretir.'},
  s_ezici:{n:'Ezici Darbe',lvl:1,el:'phys',a:'line',ic:'line',cost:16,mult:2.0,tags:['attack','melee','area'],p:{len:4.6,w:2.2},stun:2.5,vuln:1,anim:'slam',d:'Yeri döverek önündeki hattı yarar, savunmasız bırakır.'},
- s_nara:{n:'Savaş Narası',lvl:2,el:'phys',a:'buff',ic:'buff',cost:10,cd:14,tags:['warcry'],p:{key:'nara',dur:8,r:4},anim:'cast',d:'8 sn %30 daha fazla hasar ve %25 zırh. Yakındakileri sersemletir.'},
+ s_nara:{n:'Savaş Narası',lvl:2,el:'phys',a:'buff',ic:'buff',cost:10,cd:48,tags:['warcry'],p:{key:'nara',dur:30,r:4},anim:'cast',d:'Köz Öfkesi · 30 sn boyunca saldırı hasarı ateşle 3 katına çıkar, diğer hasar %30, zırh %25 artar. Yakındakileri sersemletir.'},
  s_hamle:{n:'Kül Hamlesi',lvl:3,el:'fire',a:'leap',ic:'leap',cost:18,cd:5,mult:1.7,tags:['attack','melee','area'],p:{range:8,r:2.7},ign:.3,anim:'slam',d:'Havaya sıçrar ve alevle yere çakılır.'},
  s_kasirga:{n:'Kasırga',lvl:4,el:'phys',a:'whirl',ic:'whirl',cost:22,cd:6,mult:.5,tags:['attack','melee','area'],p:{dur:2.4,r:2.5},anim:'swing',d:'Kılıcıyla dönerek ilerler, değdiği her şeyi doğrar.'},
  s_alev:{n:'Alev Yarığı',lvl:6,el:'fire',a:'cone',ic:'cone',cost:16,mult:1.5,tags:['attack','area'],p:{r:4.8,arc:1.3},ign:.35,anim:'swing',d:'Kılıcından önüne yayılan bir alev dalgası savurur.'},
@@ -12402,7 +12428,7 @@ try{
   renderBoot03=new THREE.WebGLRenderer({antialias:false,powerPreference:'default',alpha:false,stencil:false,failIfMajorPerformanceCaveat:false});
   renderSafe03=true;
  }catch(second){
-  console.warn('Kül Mahzeni · WebGL',first,second);
+  console.warn('Ashbelow · WebGL',first,second);
  }
 }
 if(!renderBoot03){
@@ -13930,7 +13956,7 @@ const ARCH={
    for(let k=0;k<5;k++)spawnDebris(c.x,.5,c.z,R(-6,6),R(4,9),R(-6,6),'gore',c.col);
    let n=0;for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,c.x,c.z)<r+e.r){const sc=Object.assign({},s,{pk:{phys:s.pk.phys+c.max*.12,fire:s.pk.fire,cold:s.pk.cold,light:s.pk.light}});dealHit(e,sc,1,{fx:c.x,fz:c.z,kb:5,noLuck:n++>2});}}));},
  buff(s){const k=s.p.key;sfx(k==='nara'?'roar':'buff');
-  if(k==='nara'){buff('nara',8*s.dur,'Savaş Narası','#ff6a3a');ringFx(P.x,P.z,0xff5020,.4,s.p.r,.5);shake(.3);for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<s.p.r){e.ail.stunB+=.7;aggro(e);}}
+  if(k==='nara'){buff('nara',s.p.dur*s.dur,T16('Köz Öfkesi','Ember Rage'),'#ff7935');ringFx(P.x,P.z,0xff5020,.4,s.p.r,.5);shake(.3);for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<s.p.r){e.ail.stunB+=.7;aggro(e);}}
   else if(k==='demir'){buff('demir',6*s.dur,'Demir Deri','#c0c0c8');P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.15);ringFx(P.x,P.z,0xc0c0d0,.3,2,.5);}
   else if(k==='buzk'){P.shield=ST.maxHp*.3;P.shieldT=8*s.dur;P.shieldC=0x8fe0ff;frostBurst(P.x,1,P.z,1.5);for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<s.p.r)e.ail.frz+=1;}
   else if(k==='barut'){sfx('reload');buff('barut',7*s.dur,'Barut Ateşi','#ffb040');fireBurst(P.x,1,P.z,1.2);ringFx(P.x,P.z,0xffa030,.3,s.p.r,.45);shake(.2);}
@@ -15071,8 +15097,11 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
  const hpLabel=fmtN(Math.ceil(P.hp)),hpPct=Math.max(hpFrac>0?1:0,Math.round(clamp(hpFrac,0,1)*100));
  orbSet('#oH',hpFrac);setT('#hpT',hpLabel);
  setT('#mbH span',visibleWarning?hpPct+'%':hpLabel);
- setT('#mbH em',visibleWarning?T16('CAN AZ','LOW HP'):T16('CAN','LIFE'));
- $('#mbH').classList.toggle('uyari395',visibleWarning);
+ const mobileWarning=visibleWarning&&typeof HMODE!=='undefined'&&HMODE==='mob',critical=mobileWarning&&hpFrac<=.15;
+ setT('#mbH em',critical?T16('KRİTİK','CRITICAL'):visibleWarning?T16('CAN AZ','LOW HP'):T16('CAN','LIFE'));
+ if(mobileWarning||HC['#hpAlert582t'])setT('#hpAlert582',mobileWarning?(critical?T16('Can kritik seviyede.','Health is critical.'):T16('Can az.','Health is low.')):'');
+ const lifeBar=$('#mbH');
+ lifeBar.classList.toggle('uyari395',visibleWarning);lifeBar.classList.toggle('critical582',critical);
  const low=P.hp<ST.maxHp*.3&&!P.dead;$('#oH').classList.toggle('low',low);$('#mbH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);
  setS('#esR','--e',ST.maxEs?(P.es/ST.maxEs).toFixed(3):'0');setS('#esR','display',ST.maxEs?'block':'none');
  const mf=ST.maxMp?P.mp/ST.maxMp:0;orbSet('#oM',mf);const value=ST.bloodMagic?T16('Kan','Blood'):fmtN(P.mp);
@@ -15796,7 +15825,7 @@ function bindNet(){$$('[data-net]').forEach(b=>b.onclick=async()=>{const k=b.dat
   else if(k==='share'){const t=$('#nOut').value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{await navigator.clipboard.writeText(t);msg('Kopyalandı');}catch(e){}}}
   else if(k==='rhost'){NETUI.busy=true;renderPanel();await roomHost();sfx('bell');}
   else if(k==='rjoin'){const v=($('#nCode')||{}).value;NETUI.busy=true;renderPanel();await roomJoin(v);}
-  else if(k==='rcopy'||k==='rshare'){const t=NET.code;if(k==='rshare'&&navigator.share)navigator.share({text:'Kül Mahzeni oda kodu: '+t}).catch(()=>{});else{try{await navigator.clipboard.writeText(t);msg('Kopyalandı: '+t);}catch(e){msg('Kod: '+t);}}}
+  else if(k==='rcopy'||k==='rshare'){const t=NET.code;if(k==='rshare'&&navigator.share)navigator.share({text:'Ashbelow oda kodu: '+t}).catch(()=>{});else{try{await navigator.clipboard.writeText(t);msg('Kopyalandı: '+t);}catch(e){msg('Kod: '+t);}}}
   else if(k==='leave'){netLeave();NETUI={code:'',ans:'',err:'',busy:false};}}
  catch(e){NETUI.err=(e.message||String(e));}NETUI.busy=false;renderPanel();});const ci=$('#nCode');if(ci){ci.addEventListener('input',()=>{ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'');});ci.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('[data-net=rjoin]');b&&b.click();}});}}
 
@@ -15919,7 +15948,11 @@ function drsTick(raw){if(!DRS.base){DRS.base=renderer.getPixelRatio();DRS.pr=DRS
 PERSIST.push('runes','town','qd','ach','stt','cos','kuyuBest','lbid','seenAct','kuyuMax');
 function X0(){P.runes=P.runes||{};P.town=P.town||{dem:0,sim:0,kis:0,haz:0};P.stt=P.stt||{};P.ach=P.ach||{};P.cos=P.cos||{title:'',glow:0,trail:0,tint:0,un:{}};P.cos.un=P.cos.un||{};P.seenAct=P.seenAct||{};P.kuyuBest=P.kuyuBest||{};if(!P.lbid)P.lbid=Math.random().toString(36).slice(2,8);}
 function stat(k,n){X0();P.stt[k]=(P.stt[k]||0)+(n||1);}
-const XTICK=[];{const _mU=mUpdate;mUpdate=function(dt){_mU(dt);if(MODE!=='play'||!P)return;X0();for(const f of XTICK)try{f(dt);}catch(e){console.error(e);}};}
+const XTICK=[];{const _mU=mUpdate;mUpdate=function(dt){_mU(dt);if(MODE!=='play'||!P)return;X0();for(const f of XTICK)try{f(dt);}catch(e){xtickErr13(f,e);}};}
+/* Optimizasyon: her karede hata atan bir kare işi konsolu saniyede 60 yığın izleriyle dolduruyordu (Android WebView'da kare başına ms'ler).
+   İlk hata aynen yazılır; aynı işin sonraki hataları sayılır ve 10 sn'de bir özet geçilir. Oyun akışı değişmez. */
+function xtickErr13(f,e){const n=(f.err13=(f.err13||0)+1),now=performance.now();if(n===1){f.errT13=now;console.error(e);return;}
+ if(now-f.errT13>=10000){f.errT13=now;console.error('XTICK işi '+n+' kez hata verdi:',e);}}
 const XSTAT=[];{const _uS=uStats;uStats=function(add){_uS(add);if(!P)return;X0();for(const f of XSTAT)try{f(add);}catch(e){}};}
 function guestNet(){return NET.on&&!NET.host;}
 function inDungeon(){return Z&&Z.kind==='dungeon';}
@@ -16509,7 +16542,7 @@ function godCall(){if(CALL<100||!inDungeon()||P.dead)return;CALL=0;const fams={}
  for(let i=0;i<5;i++)after(i*.12,()=>{ringFx(P.x,P.z,col,.4,3+i*2,.5);vSprite(P.x,1.5,P.z,'flare_01',col,4+i,.4);if(s){const s2=Object.assign({},s,{call:1});hitArea(P.x,P.z,3+i*1.6,s2,1.4,{kb:6});}});
  for(let i=0;i<qn(60);i++)PA.emit(P.x,1,P.z,R(-8,8),R(2,7),R(-8,8),R(.6,1.2),R(.12,.26),hexArr(col),-2,1,0);}
 addEventListener('keydown',e=>{if(MODE!=='play'||e.repeat)return;const k=e.key.toLowerCase();if(k==='y')godCall();else if(k==='v')castSpear();else if(k==='b')reinforce();});
-{let pv=[];XTICK.push(dt=>{try{const g=padGet();if(!g)return;const b=i=>g.buttons[i]&&g.buttons[i].pressed;if(b(4)&&b(5)&&!(pv[4]&&pv[5]))godCall();if(b(8)&&!pv[8]&&b(6))reinforce();pv=g.buttons.map(x=>x&&x.pressed);}catch(e){}});}
+{let pv=[];XTICK.push(dt=>{try{const g=padGet();if(!g)return;const b=i=>g.buttons[i]&&g.buttons[i].pressed;if(b(4)&&b(5)&&!(pv[4]&&pv[5]))godCall();if(b(8)&&!pv[8]&&b(6))reinforce();pv.length=g.buttons.length;for(let i=0;i<g.buttons.length;i++)pv[i]=!!(g.buttons[i]&&g.buttons[i].pressed);}catch(e){}});}
 function actBtns(){let w=$('#xact');if(!w){w=document.createElement('div');w.id='xact';w.innerHTML=`<button id="bCall" title="Tanrı Çağrısı (Y · L1+R1)"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="tr"/><circle cx="18" cy="18" r="15" class="fl"/></svg><b>✦</b><small>Y</small></button><button id="bSpear" title="Kül Mızrağı (V · R3)"><b>➶</b><small>V</small></button><button id="bReinf" title="Takviye (B)"><b>⚑</b><small>B</small></button>`;$('#hud').appendChild(w);$('#bCall').onclick=godCall;$('#bSpear').onclick=castSpear;$('#bReinf').onclick=reinforce;}
  const fl=w.querySelector('.fl');if(fl)fl.style.strokeDashoffset=String(94.2*(1-CALL/100));w.querySelector('#bCall').classList.toggle('rdy',CALL>=100);w.querySelector('#bSpear').classList.toggle('cd',!!SPEAR.out);w.querySelector('#bReinf').classList.toggle('cd',REIN.cd>0||!P.merc);w.classList.toggle('hide',!inDungeon());}
 
@@ -17756,8 +17789,10 @@ XTICK.push(dt=>{if(!Z||!Z.world)return;const z=Z;WT.t+=dt;WT.sp-=dt;
   if(chance(.08+(night?.06:0))){const fp=freeSpot(z,x,y);const e=spawnEnemy(z,main,fp.x,fp.z,2,{});if(e)e.name='Gezgin '+e.name;}break;}});
 /* gece-gündüz (8 dk döngü) + ateşböcekleri + kuşlar */
 const BIRDS=[];
+/* Optimizasyon: gece-gündüz rengi her karede iki yeni THREE.Color kuruyordu; aynı iki renk nesnesi yeniden kullanılır. */
+const WTC25={d:new THREE.Color(),n:new THREE.Color(0x060a18)};
 XTICK.push(dt=>{if(!Z||!Z.world)return;const ph=(WT.t%480)/480;const n=clamp((Math.cos(ph*6.283)+.2)/1.2,0,1);WT.night=n;const A=ACTS[2];
- hemi.intensity=A.hemi[2]*lerp(1.15,.42,n);const day=new THREE.Color(A.fog),nt=new THREE.Color(0x060a18);const c=day.lerp(nt,n*.85);scene.fog.color.copy(c);scene.background.copy(c);
+ hemi.intensity=A.hemi[2]*lerp(1.15,.42,n);const c=WTC25.d.set(A.fog).lerp(WTC25.n,n*.85);scene.fog.color.copy(c);scene.background.copy(c);
  if(n>.5&&chance(dt*8))PA.emit(P.x+R(-9,9),R(.4,1.6),P.z+R(-9,9),R(-.3,.3),R(-.1,.2),R(-.3,.3),2.2,.07,[[.8,1,.3],[1,.9,.4]],0,1,0);
  if(BIRDS.length<3&&chance(dt*.2)&&n<.6){const g=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0x101010,side:THREE.DoubleSide});for(let i=0;i<RI(4,7);i++){const b=new THREE.Mesh(new THREE.PlaneGeometry(.35,.12),m);b.position.set(R(-2,2),R(-.4,.4),R(-2,2));g.add(b);}
   const a=R(0,6.28);g.position.set(P.x-Math.cos(a)*30,R(5,8),P.z-Math.sin(a)*30);Z.group.add(g);BIRDS.push({g,vx:Math.cos(a)*6,vz:Math.sin(a)*6,t:0,z:Z});}
@@ -17828,7 +17863,7 @@ window.__sa={saCast,saList,SAM};
 /* ================= v1.03 · sürüm etiketi + yenilikler ================= */
 const KMVER='b1';const KMLBL='Kapalı Beta 1';
 /* 1.2: yenilikler oyunu bölmez — sağ üstteki sürüm rozeti (yeni sürümde parlar) dokununca açılır */
-function kmNews(){if(document.getElementById('kmnew'))return;(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">KÜL MAHZENİ <span>${KMLBL}</span></div><div class="s">Kapalı Beta 1 · Derinliğin Bedeli</div>
+function kmNews(){if(document.getElementById('kmnew'))return;(()=>{const d=document.createElement('div');d.id='kmnew';d.innerHTML=`<div class="in"><div class="h">ASHBELOW <span>${KMLBL}</span></div><div class="s">Kapalı Beta 1 · Derinliğin Bedeli</div>
  <ul><li><b>İniş sözleşmesi ⛨</b>: kalede menünün yanındaki çipten inişe bir sözleşme bağla. Konsey senedi keseyi ×1,5 büyütür, aşağıyı da sertleştirir; Kapakçı mührü keseyi ×2,2 yapar, ama o inişte ölürsen bulduğun eşyaların yarısı küle döner. Kaleye dönünce sözleşme kapanır.</li><li><b>Sigvald'ın izi ◆</b>: Otuz Yedi Sigvald inerken duvarlara işaret bırakmış. 5. kattan 35. kata yedi taş, 37. katta son kampı. 38. kata inen ilk kişi olursan kale seni konuşur. Menü → Macera → Sigvald'ın izi.</li><li><b>Kusursuz kaçış ϟ</b>: taklanın ilk anında sıyrılırsan zaman bir an yavaşlar, takla beklemesi sıfırlanır ve sonraki vuruşun 1,6× garanti kritik karşı vuruş olur.</li><li><b>Kırılma ✺</b>: elit, patron ve lordlarda vuruşların denge çubuğunu doldurur; dolunca sersemler ve kısa süre fazladan hasar alır. Her kırılmada bir sonraki zorlaşır.</li><li><b>Kale Defteri ❧</b>: menü tek defter. Üstte "Son açtıkların", telefonda kompakt kartlar, aramada açıklamalar.</li><li><b>İlk 15 dakika ♰</b>: açılış pencereleri sıraya girdi (aynı anda tek kart), dövüş sırasında pencere açılmaz; Geç ikinci basışta turu bitirir. Günlük Mühür seçim ve ölüm ekranının üstüne binmez.</li><li><b>Yükseliş merkezi ✦</b>: güç ilerlemesi tek yerde (pasif ağaç, yollar, yeminler, paragon, kodeks, beceri dalları).</li><li><b>Daha geniş mahzenler ♜</b>: dar katlar genişledi, Kemik Labirenti salonlara dönüştü; lord kapısı ve muhafız arenası portalla çakışmıyor.</li><li><b>Daha akıllı düşman ♞</b>: saldırı sırası, çember, kaçınma, vur-çekil, yaralıyken geri çekilme; üç vuruş stili.</li><li><b>Ekonomi ¤</b>: daha cimri ganimet ve satış; kese ve sözleşme daha anlamlı.</li><li><b>Düzeltmeler ⚒</b>: İkinci Nefes süresi dolup ölünce kese yanmıyor, sınav başarısız sayılmıyordu (düzeldi). Bölüm açılma hatası, mobil HUD çakışmaları ve panel ✕ düğmeleri düzeltildi.</li></ul>
  <div class="s">Alfa 1.5 · Sağlam Bağ</div>
  <ul><li><b>Arena düzeltildi ⚔</b>: Kül Arenası'nda bir oyuncunun ekranında üstüne yapışık, durmadan yeniden doğan hayalet "Rakip" düşmanı artık çıkmıyor (oda sahibinin görünmez vuruş vekili ağa gerçek düşman olarak gidiyordu).</li><li><b>Kimin vuruşu kimin ⚔</b>: arkadaşın saldırınca onun kılıç savrulması, sesi ve sarsıntısı artık senin karakterinde oynamıyor; efekt onun yerinde çıkar, uzak vuruş sende oyunu dondurmaz (zindan ve arena).</li><li><b>Ağ akıcılığı ◍</b>: gönderen saatiyle zamanlama, ağa göre uyarlanan gecikme, yumuşak eğrili ara konum ve sönümlü öngörü; düşman konumları santimetre hassasiyetinde. Online parti kafes asansörüyle mahzene birlikte iner.</li><li><b>İtibar ✪</b>: 20 unvan, amblem, renk şeması, rakip, mühür, geçmiş ve parti rozetleri; plakada itibar parıltısı. Dünya patronu partide paylaşılır.</li><li><b>Canlı dünya ✦</b>: karakter yaratma vitrini (sürükle-çevir, sınıf duruşu), yeni kamera dili, efsanevi/mitik düşüş imzası, zindan uçurum tabanı; düşmanlara prosedürel gövde, doğuş/darbe/ölüm animasyonları; kale halkı insan silueti ve iş döngüleri.</li><li><b>Netlik ⌕</b>: çözünürlük ekranın kendi yoğunluğuna kadar çıkar, FPS düşerse önce çözünürlük kısılır; masaüstünde 4× MSAA. Ayarlar → Tam çözünürlük.</li><li><b>Kumanda ve klavye ⌨</b>: Share menü çekmecesi, Start → Ayarlar; yazı kutusuna yazarken harf kısayolları panel açmıyor.</li><li><b>Performans ϟ</b>: mobil HUD yerleşimi artık yarım saniyede bir zorunlu yerleşim hesaplatmıyor (periyodik takılma); uzak oyuncu etiketleri, öfke düğmesi ve beceri çubuğu her kare DOM'a yazmıyor.</li><li><b>Düzeltmeler</b>: kullanılan kalıntı/heykel etiketi ekranda donmuyor; ana menü ve karakter değiştirmede kayıt hemen yazılır; kale görev ünlemleri NPC'yi izler.</li></ul>
@@ -18359,7 +18394,7 @@ function w4Story(a,k){X3();P.story=P.story||{};const id=a+':'+k;if(P.story[id])r
 /* --- 13) Sinematik açılış (yalnızca yeni karakter) --- */
 function w4Intro(done){let o=document.getElementById('w4intro');if(!o){o=document.createElement('div');o.id='w4intro';document.body.appendChild(o);}
  const L=['Kül ilk yağdığında kimse korkmadı.','Sıcaktı. Çocuklar avuçlarına aldı.','Sonra ateş aşağıdan konuşmaya başladı.'];
- o.innerHTML='<div class="rain"></div>'+L.map((t,i)=>`<p style="animation-delay:${.6+i*2.4}s">${t}</p>`).join('')+'<h1 style="animation-delay:8s">KÜL MAHZENİ</h1><button class="sk">Geç ›</button>';o.classList.add('on');
+ o.innerHTML='<div class="rain"></div>'+L.map((t,i)=>`<p style="animation-delay:${.6+i*2.4}s">${t}</p>`).join('')+'<h1 style="animation-delay:8s">ASHBELOW</h1><button class="sk">Geç ›</button>';o.classList.add('on');
  try{sfx('bell');setTimeout(()=>sfx('thunder'),5200);}catch(e){}
  let fin=false;const end=()=>{if(fin)return;fin=true;o.classList.add('out');setTimeout(()=>{o.remove();done&&done();},900);};o.querySelector('.sk').onclick=end;o.onclick=e=>{if(e.target===o)end();};setTimeout(end,11500);}
 {const _sg=startGame;startGame=function(p,fresh){_sg.apply(this,arguments);if(fresh){X3();P.tut={mv:0,k:0,pot:0,sa:0,boss:0,ox:P.x,oz:P.z};w4Intro(()=>{say('Demirci Aldrek',['Uyandın demek. Mahzenin kapısı yine açık. Kasabanın güneyindeki portal seni doğrudan girişe götürür.','Yanına iksir al. Aşağıda kimse sana su vermez.'],'#ffb060');});}};}
@@ -18795,7 +18830,11 @@ const lordOf=(a,ff)=>LD_LORDS.find(L=>L.a===a&&L.ff===ff);
 function lordRec(){X3();P.lords=P.lords||{};return P.lords;}
 /* dünya kademesi → güç çarpanı: %70'e kadar ölçülü (1→1,7), sonrası bereket (→8) */
 function lordMag(t){const f=clamp((t||0)/Math.max(1,TIERS.length-1),0,1);return f<=.7?1+f:1.7+(f-.7)/.3*6.3;}
-function lordActive(){const R0=lordRec();return LD_LORDS.filter(L=>R0[L.id]).map(L=>({L,m:lordMag(R0[L.id].t)}));}
+/* Optimizasyon: lordActive her karede ve her vuruşta (dealHit sarmalayıcısı) çağrılıyordu; her çağrı 32 lordu süzüp yeni dizi kuruyordu.
+   Aynı oyun anı, aynı oyuncu ve aynı lord kaydı için sonuç aynıdır: önbellekten döner. Lord kaydı yalnız lord ölümünde (killEnemy sarmalayıcısı) yazılır, orada sıfırlanır. */
+const LDA={a:null,t:-1,p:null,r:null};
+function lordActive(){if(LDA.a&&LDA.t===T&&LDA.p===P&&P&&LDA.r===P.lords)return LDA.a;const R0=lordRec();
+ LDA.t=T;LDA.p=P;LDA.r=R0;return LDA.a=LD_LORDS.filter(L=>R0[L.id]).map(L=>({L,m:lordMag(R0[L.id].t)}));}
 XSTAT.push(add=>{for(const{L,m}of lordActive())for(const k in L.pw.st)add(k,L.pw.st[k]*m);});
 /* --- lord doğuşu --- */
 function lordSetup(z){if(!realFloor(z)||z.boss||z.mid||z.ff%5!==0||z.ff===25||z.ff===50)return;const L=lordOf(z.act,z.ff);if(!L)return;const r=z.exitRoom;const p=freeSpot(z,r.cx+.5,r.cy+.5);
@@ -18835,7 +18874,7 @@ XTICK.push(dt=>{const l=Z&&Z.lord;if(!l||l.dead||guestNet()||!P||P.dead)return;
  if(e.hp/e.max<.25&&!e.lenr){e.lenr=1;e.spd=(e.spd||1)*1.25;e.dmg*=1.2;bigMsg('LORD ÇILDIRDI','#ff3a1a');}});
 /* --- zafer: güç + kademe bazlı ödül --- */
 {const _kl=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kl(e,s,i);if(!e||w||!e.lord||!Z||!Z.lord||Z.lord.e!==e)return;const L=e.lord;Z.lord.dead=true;
- const R0=lordRec();const t=P.tier||0;const first=!R0[L.id];const prev=R0[L.id]?R0[L.id].t:-1;R0[L.id]={t:Math.max(prev,t),n:(R0[L.id]?R0[L.id].n:0)+1};const m=lordMag(t),f=t/Math.max(1,TIERS.length-1);
+ const R0=lordRec();const t=P.tier||0;const first=!R0[L.id];const prev=R0[L.id]?R0[L.id].t:-1;R0[L.id]={t:Math.max(prev,t),n:(R0[L.id]?R0[L.id].n:0)+1};LDA.a=null;const m=lordMag(t),f=t/Math.max(1,TIERS.length-1);
  SLOW=Math.max(SLOW||0,1);hitstop(.5);shake(1);sfx('elitekill');after(.6,()=>sfx('vo_win'));
  w1Title(L.n+' düştü',(first?'Yeni yetenek: ':t>prev?'Yetenek güçlendi: ':'')+L.pw.n);
  banner(L.pw.n+' · ×'+m.toFixed(1),L.pw.d+(t>prev&&!first?' · daha yüksek kademede yenildi':''));
@@ -19141,7 +19180,7 @@ async function sfGH(path,opt={}){const h={'Accept':'application/vnd.github+json'
  if(!r.ok)throw new Error(r.status===403||r.status===404?'anahtarda "public_repo" izni yok ya da sınır aşıldı':'GitHub '+r.status);return r.json();}
 const SFI={};async function sfIssue(w,create){if(SFI[w])return SFI[w];const L=await sfGH(`/repos/${SF_REPO}/issues?state=all&per_page=100&labels=sefer`,{auth:false}).catch(()=>sfGH(`/repos/${SF_REPO}/issues?state=all&per_page=100&labels=sefer`));
  const t='Haftalık Sefer · Hafta '+w;const f=L.find(i=>i.title===t);if(f)return SFI[w]=f.number;if(!create)return null;
- const n=await sfGH(`/repos/${SF_REPO}/issues`,{method:'POST',body:JSON.stringify({title:t,body:'Kül Mahzeni haftalık sefer skorları. Oyun içinden otomatik yazılır.',labels:['sefer']})});return SFI[w]=n.number;}
+ const n=await sfGH(`/repos/${SF_REPO}/issues`,{method:'POST',body:JSON.stringify({title:t,body:'Ashbelow haftalık sefer skorları. Oyun içinden otomatik yazılır.',labels:['sefer']})});return SFI[w]=n.number;}
 async function sfSubmit(s,run){const n=await sfIssue(run.w,true);const o={v:1,w:run.w,n:P.name,c:P.cls,l:P.lvl,sc:s.sc,t:Math.round(s.t),clr:Math.round(s.clr*100),dps:Math.round(s.dps),d:run.deaths,b:(typeof sfBuild8==='function'?sfBuild8():null)};
  await sfGH(`/repos/${SF_REPO}/issues/${n}/comments`,{method:'POST',body:JSON.stringify({body:'```kmsefer\n'+JSON.stringify(o)+'\n```'})});}
 const SFLB={t:0,w:0,rows:[],err:'',last:null};
@@ -20436,7 +20475,7 @@ setTimeout(()=>{if(accOn()&&accReady())accSync();},1200);
  const wrap=document.createElement('div');wrap.className='fr5w';
  wrap.innerHTML=`<div class="fr5ash">${ash}</div><div class="fr5l"><div class="fr5logo"></div><div class="fr5tag"><span></span>BİR İNİŞ HİKÂYESİ · SEZON 1<span></span></div><div class="fr5m"></div><div class="fr5hint">Dokunmatik: solda joystick, sağda beceriler · Klavye: WASD, Space, 1–4, Shift, Q/E</div></div>
  <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">${typeof KMLBL!=='undefined'?KMLBL.toLocaleUpperCase('tr-TR'):''}</div>`;
- if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Kül Mahzeni</h1>';
+ if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Ashbelow</h1>';
  const m=wrap.querySelector('.fr5m');const item=(b,ic,sub)=>{b.classList.add('fr5i');b.dataset.ic=ic;if(sub)b.dataset.sub=sub;m.appendChild(b);};
  item(cont,'▶');item(nw,'✦','Kül Şövalyesi veya Fırtına Cadısı ile başla');item(sl,'❖','Tüm karakterlerin');
  const ab=document.createElement('button');ab.className='btn';ab.id='bAcc';ab.textContent='Hesap';item(ab,'☁','Kayıtların her cihazda');ab.onclick=()=>accOpen();
@@ -21179,9 +21218,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* Kök neden (0.9.3): Android web'de html/body touch-action:manipulation → tarayıcı kaydırma jesti başlatıp pointercancel atıyordu; joystick ve basılı beceriler kopuyordu. Düzeltildi (none).
    Ek güvenlik: aktif parmak takibi, parmak kalmayınca her şeyi bırak, odak kaybında sıfırla, düğmelerde pointer capture. */
 const IN9={ptr:new Set(),last:0};
-function relAll9(why){try{for(let i=0;i<INP.hold.length;i++)INP.hold[i]=false;for(let i=0;i<5;i++){const b=$('#s'+i);if(b)b.classList.remove('on');}
+const inputHoldKeys9=['Space','Digit1','Digit2','Digit3','Digit4'];
+function relAll9(why,touchOnly=false){try{for(let i=0;i<INP.hold.length;i++){
+ // All-fingers-up must not cancel a live keyboard or gamepad hold.
+ if(!touchOnly||!INP.pad&&!INP.keys?.[inputHoldKeys9[i]])INP.hold[i]=false;
+ }for(let i=0;i<5;i++){const b=$('#s'+i);if(b)b.classList.remove('on');}
  if(INP.joy){INP.joy=null;const j=$('#joy');if(j)j.style.display='none';}if(typeof AIMO!=='undefined'&&AIMO.i>=0){clearTimeout(AIMO.t);if(AIMO.on)try{aimShow(false);}catch(e){}AIMO.on=false;AIMO.i=-1;AIMO.fire=false;}
- INP.mDown=false;INP.rDown=false;INP.forceAtk=false;}catch(e){}}
+ if(!touchOnly){INP.mDown=false;INP.rDown=false;INP.forceAtk=false;}}catch(e){}}
 // A context interruption invalidates held input, not the character or casts
 // that were already accepted by the simulation.
 function resetTransient9(reason){
@@ -21192,9 +21235,10 @@ function resetTransient9(reason){
 }
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')IN9.ptr.add(e.pointerId);IN9.last=performance.now();},true);
 const up9=e=>{IN9.ptr.delete(e.pointerId);};addEventListener('pointerup',up9,true);addEventListener('pointercancel',up9,true);
-addEventListener('touchend',e=>{if(e.touches.length===0){IN9.ptr.clear();setTimeout(()=>{if(IN9.ptr.size===0)relAll9('touchend');},140);}},{capture:true,passive:true});
-addEventListener('touchcancel',e=>{if(e.touches.length===0){IN9.ptr.clear();relAll9('touchcancel');}},{capture:true,passive:true});
+addEventListener('touchend',e=>{if(e.touches.length===0){IN9.ptr.clear();setTimeout(()=>{if(IN9.ptr.size===0)relAll9('touchend',true);},140);}},{capture:true,passive:true});
+addEventListener('touchcancel',e=>{if(e.touches.length===0){IN9.ptr.clear();relAll9('touchcancel',true);}},{capture:true,passive:true});
 addEventListener('blur',()=>resetTransient9('blur'));
+addEventListener('pagehide',()=>resetTransient9('pagehide'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetTransient9('hidden');});
 document.addEventListener('fullscreenchange',()=>resetTransient9('fs'));
 addEventListener('orientationchange',()=>resetTransient9('rot'));
@@ -21442,8 +21486,9 @@ function lkMerge10(a,b){const o=Object.assign({},a||{});for(const k in b){const 
 /* uzak modelde PvP sıkış-uza */
 {const _rn=render;render=function(){try{for(const k in NET.remote){const r=NET.remote[k];if(!(r.sqP10>0)||!r.rig)continue;r.sqPT10+=1/60;const k2=Math.max(0,1-r.sqPT10/.12),s=r.sqP10*k2*Math.sin(Math.min(1,r.sqPT10/.12)*Math.PI);r.rig.root.scale.set(1+s,1-s,1+s);if(k2<=0){r.sqP10=0;r.rig.root.scale.set(1,1,1);}}}catch(e){}return _rn.apply(this,arguments);};}
 /* arena şeridi: raunt, skor, rakip can */
-XTICK.push(()=>{let h=$('#arh10');if(!Z||!Z.pvp){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='arh10';document.body.appendChild(h);}const rs=Object.values(NET.remote).filter(r=>r.zk===zoneKey());
- const sc=ARENA.score||{};const html=`<b>Raunt ${ARENA.round||1}/3</b><span>${esc(P.name)} ${sc[P.name]||0}</span>`+rs.map(r=>`<span>${esc(r.name||'?')} ${sc[r.name]||0} <i style="--h:${Math.round((r.hp||0)*100)}%"></i></span>`).join('');if(h._h!==html){h._h=html;h.innerHTML=html;}});
+/* Optimizasyon: arena tablosu her karede (arena dışında da) DOM'da aranıyordu; öğe referansı tutulur, yalnız bağlantısı koptuysa yeniden aranır. */
+{let arh10=null;XTICK.push(()=>{if(!Z||!Z.pvp){if(arh10){arh10.remove();arh10=null;}return;}let h=arh10&&arh10.isConnected?arh10:$('#arh10');if(!h){h=document.createElement('div');h.id='arh10';document.body.appendChild(h);}arh10=h;const rs=Object.values(NET.remote).filter(r=>r.zk===zoneKey());
+ const sc=ARENA.score||{};const html=`<b>Raunt ${ARENA.round||1}/3</b><span>${esc(P.name)} ${sc[P.name]||0}</span>`+rs.map(r=>`<span>${esc(r.name||'?')} ${sc[r.name]||0} <i style="--h:${Math.round((r.hp||0)*100)}%"></i></span>`).join('');if(h._h!==html){h._h=html;h.innerHTML=html;}});}
 /* maç sonu özeti */
 {const _ap=arenaApply;arenaApply=function(m){const r=_ap.apply(this,arguments);try{if(m&&m.done){const S=FEEL10.pvp;setTimeout(()=>{msg(`<b style="color:#ffd890">Arena özeti</b> · verilen hasar ${fmtN(Math.round(S.d))} · isabet ${S.h} · en yüksek vuruş ${fmtN(Math.round(S.mx))} · alınan ${fmtN(Math.round(S.tk))}`);},1200);}}catch(e){}return r;};}
 /* isim yanında bağlantı noktası */
@@ -21500,7 +21545,7 @@ function syncLandscape87(){
  const panel=$('#kmRotate87');
  if(panel){const tr=landscapeText87();
   panel.querySelector('h1').textContent=tr?'Yatay çevir':'Rotate your device';
-  panel.querySelector('p').textContent=tr?'Kül Mahzeni yatay oynanır. Devam etmek için telefonunu veya tabletini çevir.':'Kül Mahzeni plays in landscape. Turn your phone or tablet to continue.';
+  panel.querySelector('p').textContent=tr?'Ashbelow yatay oynanır. Devam etmek için telefonunu veya tabletini çevir.':'Ashbelow plays in landscape. Turn your phone or tablet to continue.';
   panel.hidden=!blocked;
  }
  if(blocked){
@@ -21635,7 +21680,7 @@ addEventListener('keydown',e=>{if(e.key==='F3'){e.preventDefault();PF10.on=!PF10
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Kenar yumuşatma <button class="btn sm${AA10?' pri':''}" data-aa10="1">${(SET.aa10!=null?SET.aa10:AA10)?'Açık':'Kapalı'}</button><small style="opacity:.7">Testere kenarları ve çatlak görünümünü giderir. Değişiklik oyun yeniden açılınca uygulanır.</small></div><div class="row">Performans katmanı (F3) <button class="btn sm${PF10.on?' pri':''}" data-pf10="1">${PF10.on?'Açık':'Kapalı'}</button></div></div>`;};}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-aa10]');if(a){SET.aa10=!(SET.aa10!=null?SET.aa10:AA10);saveSet();msg('Kenar yumuşatma '+(SET.aa10?'açılacak':'kapanacak')+': oyunu yeniden açınca uygulanır');renderPanel();return;}const b=e.target.closest&&e.target.closest('[data-pf10]');if(b){PF10.on=!PF10.on;if(PF10.el)PF10.el.style.display=PF10.on?'block':'none';renderPanel();}});
 /* --- açılış süresi ölçümü --- */
-const BOOT10=performance.now();{const _st=showTitle;showTitle=function(){const r=_st.apply(this,arguments);if(!window.__boot10){window.__boot10=Math.round(performance.now());try{console.info('Kül Mahzeni açılış: '+window.__boot10+' ms');}catch(e){}}return r;};}
+const BOOT10=performance.now();{const _st=showTitle;showTitle=function(){const r=_st.apply(this,arguments);if(!window.__boot10){window.__boot10=Math.round(performance.now());try{console.info('Ashbelow açılış: '+window.__boot10+' ms');}catch(e){}}return r;};}
 
 /* ================= ALFA 1.0 · Faz 5: Akıcılık, adil ölüm, boss, ses miksajı, geçiş kemerleri ================= */
 /* --- 140 ms girdi tamponu: animasyonun/beklemenin son anında basılan takla/beceri kaybolmaz; takla her zaman önceliklidir --- */
@@ -21658,7 +21703,7 @@ XSTAT.push(add=>{if(FLW10.b)add('move',FLW10.b);});
 const VC10={};{const _ps=playS;playS=function(k,v,rate){const now=performance.now();const L=VC10[k]||(VC10[k]=[]);while(L.length&&now-L[0]>260)L.shift();if(L.length>=3)return true;L.push(now);return _ps.apply(this,arguments);};}
 {const _sf=sfx;sfx=function(k){try{if(/^(crit|unique|mythdrop|myth|drop3|phase|roar|boss)$/.test(k)&&AU.ctx&&typeof DMG!=='undefined'&&DMG&&DMG.gain){const g=DMG.gain,t=AU.ctx.currentTime,v=g.value;if(v>.05){g.cancelScheduledValues(t);g.setValueAtTime(v,t);g.linearRampToValueAtTime(v*.55,t+.04);g.linearRampToValueAtTime(v,t+.3);}}}catch(e){}return _sf.apply(this,arguments);};}
 /* --- ölüm kaydı: panoya kopyala --- */
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dlc10]');if(!b)return;const t=$('#deadO .dlog');if(!t)return;const txt=`Kül Mahzeni ${typeof KMLBL!=='undefined'?KMLBL:KMVER} · ${P.name} Sv${P.lvl} · kat ${Z&&Z.floor||'-'}\n`+t.innerText;try{navigator.clipboard.writeText(txt).then(()=>msg('Ölüm kaydı panoya kopyalandı'),()=>{});}catch(x){}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dlc10]');if(!b)return;const t=$('#deadO .dlog');if(!t)return;const txt=`Ashbelow ${typeof KMLBL!=='undefined'?KMLBL:KMVER} · ${P.name} Sv${P.lvl} · kat ${Z&&Z.floor||'-'}\n`+t.innerText;try{navigator.clipboard.writeText(txt).then(()=>msg('Ölüm kaydı panoya kopyalandı'),()=>{});}catch(x){}});
 setInterval(()=>{const d=$('#deadO .dlog');if(d&&!d.querySelector('[data-dlc10]')){const b=document.createElement('button');b.className='btn sm';b.dataset.dlc10='1';b.textContent='Panoya kopyala';d.appendChild(b);}},700);
 /* --- devasa kat kısım geçişleri: taş kemer --- */
 {const _bt=buildTiles;buildTiles=function(z){_bt.apply(this,arguments);try{if(!z||!z.gates9||!z.gates9.length)return;const st=mkMat(0x5a5048,{r:.9});const pg=new THREE.BoxGeometry(1,1,1);
@@ -22286,7 +22331,7 @@ function errPush10(kind,m){try{const s=String(m&&m.stack||m&&m.message||m).slice
 addEventListener('error',e=>errPush10('hata',e.error||e.message));
 addEventListener('unhandledrejection',e=>errPush10('söz',e.reason));
 {const _w=console.warn,_e=console.error;console.warn=function(){errPush10('uyarı',[...arguments].map(String).join(' '));return _w.apply(console,arguments);};console.error=function(){errPush10('hata',[...arguments].map(x=>x&&x.stack||String(x)).join(' '));return _e.apply(console,arguments);};}
-function errReport10(){return['Kül Mahzeni v'+KMVER+' · '+navigator.userAgent,'profil '+QL+' · FGOV '+(typeof FGOV!=='undefined'?FGOV.lv:'-')+' · DPR '+renderer.getPixelRatio().toFixed(2)+' · ekran '+innerWidth+'×'+innerHeight+' · online '+(NET.on?(NET.host?'ev sahibi':'konuk'):'kapalı'),
+function errReport10(){return['Ashbelow v'+KMVER+' · '+navigator.userAgent,'profil '+QL+' · FGOV '+(typeof FGOV!=='undefined'?FGOV.lv:'-')+' · DPR '+renderer.getPixelRatio().toFixed(2)+' · ekran '+innerWidth+'×'+innerHeight+' · online '+(NET.on?(NET.host?'ev sahibi':'konuk'):'kapalı'),
  ...ERR10.map(e=>`[${e.t}] ${e.k}${e.n>1?' ×'+e.n:''} (${e.z}) ${e.m}`)].join('\n');}
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Hata kaydı <button class="btn sm" data-err10="1">Kopyala (${ERR10.length})</button></div><small style="opacity:.7">Bir sorun yaşarsan bunu kopyalayıp geliştiriciye gönder.</small></div>`;};}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-err10]');if(!a)return;const t=errReport10();const ok=()=>msg('Hata kaydı panoya kopyalandı');
@@ -23914,7 +23959,7 @@ const EN12D={
   avci:['Shadow Hunter','Fast, deadly marksman. Rains arrows, sets traps, vanishes into shadow.','Focus'],rahip:['Blood Priest','Raises the dead and casts with blood. Fights behind an army.','Spirit'],
   arbalet:['Iron Arbalist','Siege soldier reeking of gunpowder. Pierces, blasts, recoils.','Powder'],rahibe:['Ash Lancer','Long-spear war master. Pierces, sweeps, leaps; throws from afar, charges like a phalanx.','Focus'],
   bekci:['Chain Warden','Hooks, swings and slams foes with a giant chain flail; weaves walls and cages of chain.','Tension'],dansci:['Mirror Dancer','Masked dancer with twin crescent blades. Teleports leaving reflections, flows in a blade dance, bends moonlight.','Rhythm']},
- sk:{s_yarma:['Cleave','Cleaves enemies in an arc. Generates Rage.'],s_ezici:['Crushing Blow','Pounds the ground in a line, leaving foes vulnerable.'],s_nara:['War Cry','8 s: 30% more damage and 25% armor. Stuns nearby foes.'],s_hamle:['Ash Leap','Leaps up and crashes down in flame.'],
+ sk:{s_yarma:['Cleave','Cleaves enemies in an arc. Generates Rage.'],s_ezici:['Crushing Blow','Pounds the ground in a line, leaving foes vulnerable.'],s_nara:['War Cry','Ember Rage · For 30 s, fire triples attack damage. Other damage rises by 30% and armor by 25%. Stuns nearby foes.'],s_hamle:['Ash Leap','Leaps up and crashes down in flame.'],
   s_kasirga:['Whirlwind','Spins forward with the sword, shredding everything.'],s_alev:['Flame Rift','Sweeps a wave of fire ahead.'],s_kalkan:['Shield Charge','Dashes forward, crushing and stunning.'],s_deprem:['Earthquake','Splits the ground; an aftershock follows.'],
   s_kanli:['Bloody Rift','A wide rift that leeches part of its damage as life.'],s_demir:['Iron Skin','6 s: 40% physical damage reduction and 15% life instantly.'],s_kilic:['Sword Throw','Throws a spinning flaming sword that pierces all.'],s_yeryarigi:['Fissure','Rends the earth; lava erupts from the rift.'],
   s_totem:['War Totem','Plants a totem that pounds its surroundings.'],s_gok:['Thunderclap','Drives the sword down; a ring of lightning bursts.'],s_zincir:['Hellchain','A chain of fire leaping between foes.'],s_kiyamet:['Ash Apocalypse','Calls down a huge mass of embers.'],
@@ -27351,7 +27396,7 @@ function prfStop25(){if(!PRF25.on)return;PRF25.on=false;clearTimeout(PRF25.to);c
   calls:ri.calls,tris:ri.triangles,dom:+(PRF25.mut/sec).toFixed(1),domTop:Object.entries(PRF25.mutK).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>k+'×'+v).join(' '),
   heap:heap?Math.round(heap/1024)+' KB':'—',zone:(Z&&Z.kind)||'?',en:Z&&Z.enemies?Z.enemies.length:0,zl:PRF25.zl.map(z=>z[0]+' '+z[1]+'ms').join(', '),rows};
  PRF25.lastR=R;prfShow25(R);return R;}
-function prfText25(R){let s=`Kül Mahzeni profil · ${new Date().toISOString().slice(0,16)} · KMVER ${typeof KMVER!=='undefined'?KMVER:'?'}\n${R.ua}\nkalite ${R.q} · FGOV.lv ${R.lv} · DPR ${R.dpr} · TX12.q ${R.tx} · FX13.max ${R.fx}\n`+
+function prfText25(R){let s=`Ashbelow profil · ${new Date().toISOString().slice(0,16)} · KMVER ${typeof KMVER!=='undefined'?KMVER:'?'}\n${R.ua}\nkalite ${R.q} · FGOV.lv ${R.lv} · DPR ${R.dpr} · TX12.q ${R.tx} · FX13.max ${R.fx}\n`+
  `FPS ${R.fps} · >20ms ${R.long20} kare · >33ms ${R.long33} kare · en kötü ${R.worst} ms\nçizim çağrısı ${R.calls} · üçgen ${R.tris} · XTICK ${R.xn} kanca ${R.xtick} ms/kare\n`+
  `DOM değişimi ${R.dom}/sn (${R.domTop}) · yığın artışı ${R.heap} · bölge ${R.zone} · düşman ${R.en}\nbölge yükleme: ${R.zl||'—'}\n`;
  for(const r of R.rows)s+=`${r[1].toFixed(3)} ms/kare  ${r[2].toFixed(3)} ms/çağrı ×${r[3]}  ${r[0]}\n`;return s;}
@@ -27495,7 +27540,7 @@ function remRing18(r){const d=remDp18(r);if(!d||!r.ring18||r.ring18.userData.c==
   rs.forEach((r,i)=>{const d=remDp18(r),k=kids[i];if(!d||!k)return;const b=k.querySelector('.pfi');if(!b)return;
    b.insertAdjacentHTML('beforeend',`<small class="d18" style="color:${d.col}"><i>${d.em}</i> ${esc(d.ti)}<span class="dp18">${d.b} DP</span>${i===who?' · <b style="color:#ffd070">⬇ En Derin</b>':''}</small>`);});}catch(e){}return out;};}
 /* ---- (18) paylaşım ---- */
-function share18(){const D=dpX17();const t=`Kül Mahzeni · ${P.name} · ${myEm18()} ${tiN18(D.all)} · ${rank17(D.all)[1]}\nTüm zamanlar ${D.all} DP (kat ${D.f||'-'}, Kademe ${tierN17()}) · Bu hafta ${D.best} DP\nBeni geçebilir misin?`;
+function share18(){const D=dpX17();const t=`Ashbelow · ${P.name} · ${myEm18()} ${tiN18(D.all)} · ${rank17(D.all)[1]}\nTüm zamanlar ${D.all} DP (kat ${D.f||'-'}, Kademe ${tierN17()}) · Bu hafta ${D.best} DP\nBeni geçebilir misin?`;
  const ok=()=>msg('Derinlik kartı panoya kopyalandı');try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>msg(esc(t).replace(/\n/g,'<br>')));return;}}catch(e){}msg(esc(t).replace(/\n/g,'<br>'));}
 /* ---- (19) son tablo yerelde ---- */
 try{const c=JSON.parse(localStorage.getItem('km_dplb18')||'null');if(c&&c.w===weekNo()&&Array.isArray(c.rows)&&!DPLB17.rows.length){DPLB17.rows=c.rows;DPLB17.t=c.t||0;}}catch(e){}
@@ -31513,7 +31558,7 @@ function kbText70(){const S=KB70.sec,now=performance.now();if(!S.length)return '
  const fs=S.map(s=>s.f).sort((a,b)=>a-b),avg=fs.reduce((a,b)=>a+b,0)/fs.length,lo=fs[Math.floor(fs.length*.01)],tgt=S[S.length-1].hz;
  const bad=S.filter(s=>s.f<tgt-2).length,j=S.reduce((a,s)=>a+s.j33,0),ago=t=>Math.round((now-t)/1000)+' sn önce';
  let gpu='';try{gpu=(HZ64.gpu||'').replace(/ANGLE \(|\)$/g,'').slice(0,70);}catch(e){}
- const L=[`Kül Mahzeni FPS kara kutusu · sürüm ${typeof KMVER!=='undefined'?KMVER:'?'} · ${new Date().toLocaleString('tr-TR')}`,
+ const L=[`Ashbelow FPS kara kutusu · sürüm ${typeof KMVER!=='undefined'?KMVER:'?'} · ${new Date().toLocaleString('tr-TR')}`,
   `Cihaz: ${navigator.userAgent.replace(/^Mozilla\/5\.0 /,'').slice(0,110)}`,`GPU: ${gpu||'?'} · ekran ${innerWidth}×${innerHeight} · DPR ${devicePixelRatio} · kalite ${typeof QL!=='undefined'?QL:'?'} · hedef ${tgt}`,
   `Son ${S.length} sn: ortalama ${avg.toFixed(1)} · en düşük %1 ${lo} · en düşük ${fs[0]} · hedefin altında ${bad} sn · 33 ms üstü kare ${j}`,'',
   'Takılmalar (50 ms üstü, en yeniler):'];
@@ -33829,7 +33874,7 @@ function shareCard80(){try{const D=dpX17(),rk=rank17(D.all);const c=document.cre
  g.fillStyle='#A7A096';g.font='500 26px Inter, sans-serif';g.fillText(`${P.maxFloor||0} · ${P.sv80?(P.sv80.c===1?T76('c1'):T76('c2')):''}`,56,456);
  g.fillStyle='#4A9BA1';g.font='500 22px Inter, sans-serif';g.fillText('emreozslu.github.io/K-l-Mahzeni',56,556);
  c.toBlob(b=>{if(!b)return;const f=new File([b],'kul-mahzeni.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Kül Mahzeni'}).catch(()=>{});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Ashbelow'}).catch(()=>{});
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kul-mahzeni.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}});}catch(e){console.warn(e);}}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='npc'&&NPCK==='wp'&&PTAB==='rk'){const row=$('#pBody .rk17 .row');if(row&&!row.querySelector('[data-sh80]')){const b=document.createElement('button');b.className='btn';b.dataset.sh80='1';b.textContent=T76('share');b.onclick=shareCard80;row.appendChild(b);}}}catch(e){}return r;};}
 
@@ -34241,7 +34286,7 @@ function cmd95(raw){const s=trl95(raw);if(!s)return'';DV95.cmdLog.push(raw);cons
  return'Anlaşılmadı. Çıktı sekmesinde komut listesi var.';}
 /* ---- Claude'a Kopyala: tek temiz istem ---- */
 function prompt95(){const L=[],now=new Date(),ver=typeof KMVER!=='undefined'?KMVER:'?';const v3=s=>s?`(${fmt95(s.x)}, ${fmt95(s.y)}, ${fmt95(s.z)})`:'';
- L.push('# Kül Mahzeni · Geliştirici Stüdyosu çıktısı','',`Tarih: ${now.toLocaleString('tr-TR')} · sürüm ${ver} · bölge: ${zoneTag95()} · ekran ${innerWidth}×${innerHeight} @${devicePixelRatio||1}x · ${/iPad|Macintosh.*Mobile|Mac OS.*Touch/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))?'iPad':/Android/.test(navigator.userAgent)?'Android':'masaüstü'}`,'',
+ L.push('# Ashbelow · Geliştirici Stüdyosu çıktısı','',`Tarih: ${now.toLocaleString('tr-TR')} · sürüm ${ver} · bölge: ${zoneTag95()} · ekran ${innerWidth}×${innerHeight} @${devicePixelRatio||1}x · ${/iPad|Macintosh.*Mobile|Mac OS.*Touch/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))?'iPad':/Android/.test(navigator.userAgent)?'Android':'masaüstü'}`,'',
  '## Korunacak kurallar','- Oyun motoru, fizik/çarpışma kodu, beceri sistemi, ekonomi, ganimet tabloları, anlatı ve oyun içi yardım metinleri DEĞİŞMEZ; yalnız aşağıda istenen yerleşim/görünüş/veri düzeltmeleri yapılır.',
  '- 60 FPS şiarı: tools/perf.py kapısı geçmeli; kare başına yeni iş ve yeni dinamik ışık yok.','- Sarmala, üzerine yazma; yeni global için tools/plan.py sonek; yeni modül src/js/x/, yeni stil src/css/.',
  '- Koordinatlar dünya birimi (1 = 1 m; X doğu, Z güney, Y yukarı). Kasaba ızgarası = dünya X/Z. HUD değerleri CSS pikseli (translate/scale/rotate/opacity).','');
@@ -38396,7 +38441,7 @@ function tpSnd149(kind){try{if(typeof auInit==='function')auInit();if(!AU.ctx||S
   if((P.tpCast>0&&!a)||(P.tpBack>0&&!b)){TP149.col=P.tpBack>0?0xffa040:0x3fe0cc;TP149.t=2.5;TP149.pulse=0;TP149.beam=tpBeam149(P.x,P.z,TP149.col,2.5,1);tpSnd149('cast');}
   else if(!(P.tpCast>0)&&!(P.tpBack>0)&&TP149.beam){TP149.beam.visible=false;TP149.beam=null;TP149.t=0;}return r;};}
 XTICK.push(dt=>{if(!TP149.t)return;const on=P.tpCast>0||P.tpBack>0;if(!on){if(TP149.beam){TP149.beam.visible=false;TP149.beam=null;}TP149.t=0;return;}
- dt=dt||.016;TP149.t=Math.max(0,TP149.t-dt);const k=1-TP149.t/2.5,C=new THREE.Color(TP149.col),c=[C.r,C.g,C.b],w=[1,1,1];
+ dt=dt||.016;TP149.t=Math.max(0,TP149.t-dt);const k=1-TP149.t/2.5,C=TP149.C||(TP149.C=new THREE.Color());C.set(TP149.col);const c=[C.r,C.g,C.b],w=TP149.W||(TP149.W=[1,1,1]);
  if(TP149.beam)TP149.beam.position.set(P.x,3.5,P.z);
  for(let i=0;i<2+(k*3|0);i++){const a=performance.now()*.006+i*2.1,r=.75-k*.35;PA.emit(P.x+Math.cos(a)*r,.15,P.z+Math.sin(a)*r,-Math.sin(a)*.9,2.2+k*2.5,Math.cos(a)*.9,.9,.09+k*.05,Math.random()<.3?w:c,-.5,1.5,0);}
  TP149.pulse-=dt;if(TP149.pulse<=0){TP149.pulse=.5-k*.3;ringFx(P.x,P.z,TP149.col,1.4,.4,.45,.07,.8);}});
@@ -40683,7 +40728,7 @@ function shipFinish176(){
 function shipShow176(player,resume){
  const n=document.createElement('section');n.id='shipIntro176';n.setAttribute('role','dialog');n.setAttribute('aria-modal','true');n.setAttribute('aria-label',lang176('Kül Denizi · Açılış','Ash Sea · Opening'));
  const icon=(p)=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';
- n.innerHTML='<div class="shipFrame176"></div><div class="shipTitle176" aria-hidden="true"></div><div class="shipAdvice176"><div><small>'+lang176('KÜL MAHZENİ · ÖNSÖZ','KÜL MAHZENİ · PROLOGUE')+'</small><h2>'+lang176('En iyi deneyim için','For the best experience')+'</h2><div class="shipTips176"><span>'+icon('M3 14v-3a9 9 0 0 1 18 0v3M3 14h4v6H5a2 2 0 0 1-2-2zm18 0h-4v6h2a2 2 0 0 0 2-2z')+'<b>'+lang176('Kulaklık','Headphones')+'</b><small>'+lang176('Yağmuru ve denizi duy','Hear the rain and sea')+'</small></span><span>'+icon('M7 8h10a4 4 0 0 1 4 4v3a2 2 0 0 1-3.4 1.4L15 14H9l-2.6 2.4A2 2 0 0 1 3 15v-3a4 4 0 0 1 4-4zM6 11h4m-2-2v4m8-2h.1m2 2h.1')+'<b>'+lang176('Kontroller','Controls')+'</b><small>'+lang176('Dokunma · klavye · kumanda','Touch · keyboard · gamepad')+'</small></span><span>'+icon('M4 6h16v12H4zM17 10v4')+'<b>'+lang176('Yatay kullanım','Landscape')+'</b><small>'+lang176('Daha geniş görüş alanı','A wider field of view')+'</small></span></div><div class="shipLine176" aria-hidden="true"></div></div></div><div class="shipCaption176" hidden aria-live="polite"><b>THYRA</b><p></p></div><button class="shipSkip176" type="button">'+lang176('Açılışı geç','Skip opening')+'</button>';
+ n.innerHTML='<div class="shipFrame176"></div><div class="shipTitle176" aria-hidden="true"></div><div class="shipAdvice176"><div><small>'+lang176('ASHBELOW · ÖNSÖZ','ASHBELOW · PROLOGUE')+'</small><h2>'+lang176('En iyi deneyim için','For the best experience')+'</h2><div class="shipTips176"><span>'+icon('M3 14v-3a9 9 0 0 1 18 0v3M3 14h4v6H5a2 2 0 0 1-2-2zm18 0h-4v6h2a2 2 0 0 0 2-2z')+'<b>'+lang176('Kulaklık','Headphones')+'</b><small>'+lang176('Yağmuru ve denizi duy','Hear the rain and sea')+'</small></span><span>'+icon('M7 8h10a4 4 0 0 1 4 4v3a2 2 0 0 1-3.4 1.4L15 14H9l-2.6 2.4A2 2 0 0 1 3 15v-3a4 4 0 0 1 4-4zM6 11h4m-2-2v4m8-2h.1m2 2h.1')+'<b>'+lang176('Kontroller','Controls')+'</b><small>'+lang176('Dokunma · klavye · kumanda','Touch · keyboard · gamepad')+'</small></span><span>'+icon('M4 6h16v12H4zM17 10v4')+'<b>'+lang176('Yatay kullanım','Landscape')+'</b><small>'+lang176('Daha geniş görüş alanı','A wider field of view')+'</small></span></div><div class="shipLine176" aria-hidden="true"></div></div></div><div class="shipCaption176" hidden aria-live="polite"><b>THYRA</b><p></p></div><button class="shipSkip176" type="button">'+lang176('Açılışı geç','Skip opening')+'</button>';
  document.body.appendChild(n);
  const before=$('#createO');if(before){before.inert=true;before.classList.add('hide');}
  const a={ui:n,player,resume,prevCreate:before,prev:performance.now(),t:0,i:-1,start:8,
@@ -41436,7 +41481,7 @@ function makeShipActors177({heroClass,player,reducedMotion=false,seats=[]}={}){
  if(c&&cl&&right&&rail&&info){
   c.classList.add('folio178');
   const head=document.createElement('header');head.className='folioHead178';
-  head.innerHTML='<i aria-hidden="true">◈</i><span>KÜL MAHZENİ</span><b></b>';
+  head.innerHTML='<i aria-hidden="true">◈</i><span>ASHBELOW</span><b></b>';
   const plate=document.createElement('aside');plate.className='folioPlate178';plate.setAttribute('aria-hidden','true');
   plate.innerHTML='<span></span><div></div>';
   const railHeader=document.createElement('div');railHeader.className='folioRailHead178';
@@ -44452,7 +44497,10 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
 {
  const logo=$('#startO .fr5logo'),rail=$('#clsCards'),creator=$('#createO'),plate=creator?.querySelector('.folioPlate178');
  if(logo?.querySelector('#s1title')&&!logo.querySelector('.kmMark210')){
-  const h=document.createElement('h1');h.className='kmMark210';h.textContent='Kül Mahzeni';logo.prepend(h);
+  const h=document.createElement('h1');h.className='kmMark210';h.textContent='Ashbelow';
+  const wordmark=document.createElement('img');wordmark.src='assets/ashbelow-wordmark.svg';wordmark.alt='Ashbelow';
+  wordmark.style.cssText='width:100%;max-width:100%;animation:none;filter:none';
+  wordmark.addEventListener('load',()=>h.replaceChildren(wordmark),{once:true});logo.prepend(h);
  }
  const name=$('#cName'),err=$('#cErr');
  if(name&&err){
@@ -48104,9 +48152,9 @@ const surface265=(()=>{
    if(!quiet)play('ward');
    try{return mark('ward',e,o.fx??P.x,o.fz??P.z);}catch(_){return false;}
   },
-  absorb(src,broken){
+  absorb(src,broken,quiet=false){
    if(MODE!=='play'||Z?.kind!=='dungeon'||!(+SET.impact>0))return 0;
-   const id=broken?'shatter':'absorb',v=play(id);let visible=false;
+   const id=broken?'shatter':'absorb',v=quiet||play(id);let visible=false;
    try{visible=mark(id,P,src?.x??P.x,src?.z??P.z);}catch(_){}
    return (v?1:0)|(visible?2:0);
   }
@@ -48739,6 +48787,8 @@ const TRACE271=(()=>{
   },
   frame(r,stamp){
    if(stamp===frame)return;frame=stamp;
+   // Tutuş ve IK sonrasında aynı uç örneğini alev ve iz birlikte kullanır.
+   if(typeof KOR579!=='undefined')KOR579.blade(r,samplingBox);
    if(!good()||!r||!armed(r)){if(current){current=null;for(const a of rails)reset(a);}return;}
    const q=currentCast271;
    if(q&&q!==current&&q.stamp===P.actStamp&&q.r===r&&q.z===Z){
@@ -48932,7 +48982,7 @@ function rotaNext260(){ROTA260.i++;const s=ROTA260_ST[ROTA260.i];
 ROTA260.cur=s.k;}
 {const _sh2=prfShow25;prfShow25=function(R){if(R&&ROTA260.on&&ROTA260.cur)R.stage=ROTA260.cur;return _sh2.apply(this,arguments);};}
 function rotaText260(){const S=ROTA260.st,ver=typeof KMVER!=='undefined'?KMVER:'?',t=new Date().toISOString();
- let s=`Kül Mahzeni ölçüm rotası · ${t.slice(0,16)} · KMVER ${ver}\n${navigator.userAgent.slice(0,120)}\n`;
+ let s=`Ashbelow ölçüm rotası · ${t.slice(0,16)} · KMVER ${ver}\n${navigator.userAgent.slice(0,120)}\n`;
  for(const R of S)s+=`\n== ${R.stage} ==\n`+prfText25(R);
  for(const R of S)s+='KMJSON '+JSON.stringify(Object.assign({},R,{rows:undefined,ver,w:innerWidth,h:innerHeight,t,rota:1}))+'\n';return s;}
 function rotaShow260(){const S=ROTA260.st;if(!S.length)return;const txt=rotaText260();
@@ -65058,7 +65108,7 @@ const KMART554=(()=>{
 
 /* 556 · Painted item families: stable public base/stage art, independent of exact selected appearances. */
 const KMART556=(()=>{
- const album={"version":1,"pages":[{"src":"assets/equip547/painterly-400-00.png","width":640,"height":640,"bytes":719585},{"src":"assets/equip547/painterly-400-01.png","width":640,"height":640,"bytes":613258},{"src":"assets/equip547/painterly-400-02.png","width":640,"height":640,"bytes":381188},{"src":"assets/equip547/painterly-400-03.png","width":640,"height":640,"bytes":567721}],"groups":{"knight:armor:eva":[{"page":0,"x":0,"y":0,"w":64,"h":64},{"page":0,"x":64,"y":0,"w":64,"h":64},{"page":0,"x":128,"y":0,"w":64,"h":64},{"page":0,"x":192,"y":0,"w":64,"h":64},{"page":0,"x":256,"y":0,"w":64,"h":64},{"page":0,"x":320,"y":0,"w":64,"h":64},{"page":0,"x":384,"y":0,"w":64,"h":64},{"page":0,"x":448,"y":0,"w":64,"h":64},{"page":0,"x":512,"y":0,"w":64,"h":64},{"page":0,"x":576,"y":0,"w":64,"h":64}],"knight:armor:arm:chain":[{"page":0,"x":0,"y":64,"w":64,"h":64},{"page":0,"x":64,"y":64,"w":64,"h":64},{"page":0,"x":128,"y":64,"w":64,"h":64},{"page":0,"x":192,"y":64,"w":64,"h":64},{"page":0,"x":256,"y":64,"w":64,"h":64},{"page":0,"x":320,"y":64,"w":64,"h":64},{"page":0,"x":384,"y":64,"w":64,"h":64},{"page":0,"x":448,"y":64,"w":64,"h":64},{"page":0,"x":512,"y":64,"w":64,"h":64},{"page":0,"x":576,"y":64,"w":64,"h":64}],"knight:armor:arm:plate":[{"page":0,"x":0,"y":128,"w":64,"h":64},{"page":0,"x":64,"y":128,"w":64,"h":64},{"page":0,"x":128,"y":128,"w":64,"h":64},{"page":0,"x":192,"y":128,"w":64,"h":64},{"page":0,"x":256,"y":128,"w":64,"h":64},{"page":0,"x":320,"y":128,"w":64,"h":64},{"page":0,"x":384,"y":128,"w":64,"h":64},{"page":0,"x":448,"y":128,"w":64,"h":64},{"page":0,"x":512,"y":128,"w":64,"h":64},{"page":0,"x":576,"y":128,"w":64,"h":64}],"knight:armor:armes":[{"page":0,"x":0,"y":192,"w":64,"h":64},{"page":0,"x":64,"y":192,"w":64,"h":64},{"page":0,"x":128,"y":192,"w":64,"h":64},{"page":0,"x":192,"y":192,"w":64,"h":64},{"page":0,"x":256,"y":192,"w":64,"h":64},{"page":0,"x":320,"y":192,"w":64,"h":64},{"page":0,"x":384,"y":192,"w":64,"h":64},{"page":0,"x":448,"y":192,"w":64,"h":64},{"page":0,"x":512,"y":192,"w":64,"h":64},{"page":0,"x":576,"y":192,"w":64,"h":64}],"knight:helm:arm":[{"page":0,"x":0,"y":256,"w":64,"h":64},{"page":0,"x":0,"y":320,"w":64,"h":64},{"page":0,"x":64,"y":256,"w":64,"h":64},{"page":0,"x":64,"y":320,"w":64,"h":64},{"page":0,"x":128,"y":256,"w":64,"h":64},{"page":0,"x":128,"y":320,"w":64,"h":64},{"page":0,"x":192,"y":256,"w":64,"h":64},{"page":0,"x":192,"y":320,"w":64,"h":64},{"page":0,"x":256,"y":256,"w":64,"h":64},{"page":0,"x":256,"y":320,"w":64,"h":64},{"page":0,"x":320,"y":256,"w":64,"h":64},{"page":0,"x":320,"y":320,"w":64,"h":64},{"page":0,"x":384,"y":256,"w":64,"h":64},{"page":0,"x":384,"y":320,"w":64,"h":64},{"page":0,"x":448,"y":256,"w":64,"h":64},{"page":0,"x":448,"y":320,"w":64,"h":64},{"page":0,"x":512,"y":256,"w":64,"h":64},{"page":0,"x":512,"y":320,"w":64,"h":64},{"page":0,"x":576,"y":256,"w":64,"h":64},{"page":0,"x":576,"y":320,"w":64,"h":64}],"gloves:arm":[{"page":0,"x":0,"y":384,"w":64,"h":64},{"page":3,"x":0,"y":128,"w":64,"h":64},{"page":0,"x":64,"y":384,"w":64,"h":64},{"page":3,"x":64,"y":128,"w":64,"h":64},{"page":0,"x":128,"y":384,"w":64,"h":64},{"page":3,"x":128,"y":128,"w":64,"h":64},{"page":0,"x":192,"y":384,"w":64,"h":64},{"page":3,"x":192,"y":128,"w":64,"h":64},{"page":0,"x":256,"y":384,"w":64,"h":64},{"page":3,"x":256,"y":128,"w":64,"h":64},{"page":0,"x":320,"y":384,"w":64,"h":64},{"page":3,"x":320,"y":128,"w":64,"h":64},{"page":0,"x":384,"y":384,"w":64,"h":64},{"page":3,"x":384,"y":128,"w":64,"h":64},{"page":0,"x":448,"y":384,"w":64,"h":64},{"page":3,"x":448,"y":128,"w":64,"h":64},{"page":0,"x":512,"y":384,"w":64,"h":64},{"page":3,"x":512,"y":128,"w":64,"h":64},{"page":0,"x":576,"y":384,"w":64,"h":64},{"page":3,"x":576,"y":128,"w":64,"h":64}],"boots:eva":[{"page":0,"x":0,"y":448,"w":64,"h":64},{"page":3,"x":0,"y":256,"w":64,"h":64},{"page":0,"x":64,"y":448,"w":64,"h":64},{"page":3,"x":64,"y":256,"w":64,"h":64},{"page":0,"x":128,"y":448,"w":64,"h":64},{"page":3,"x":128,"y":256,"w":64,"h":64},{"page":1,"x":256,"y":384,"w":64,"h":64},{"page":0,"x":192,"y":448,"w":64,"h":64},{"page":3,"x":192,"y":256,"w":64,"h":64},{"page":1,"x":320,"y":384,"w":64,"h":64},{"page":3,"x":256,"y":256,"w":64,"h":64},{"page":1,"x":384,"y":384,"w":64,"h":64},{"page":3,"x":320,"y":256,"w":64,"h":64},{"page":1,"x":448,"y":384,"w":64,"h":64},{"page":1,"x":512,"y":384,"w":64,"h":64},{"page":1,"x":576,"y":384,"w":64,"h":64},{"page":1,"x":0,"y":448,"w":64,"h":64}],"boots:arm":[{"page":0,"x":256,"y":448,"w":64,"h":64},{"page":0,"x":320,"y":448,"w":64,"h":64},{"page":0,"x":384,"y":448,"w":64,"h":64},{"page":3,"x":384,"y":256,"w":64,"h":64},{"page":0,"x":448,"y":448,"w":64,"h":64},{"page":3,"x":448,"y":256,"w":64,"h":64},{"page":0,"x":512,"y":448,"w":64,"h":64},{"page":3,"x":512,"y":256,"w":64,"h":64},{"page":0,"x":576,"y":448,"w":64,"h":64},{"page":3,"x":576,"y":256,"w":64,"h":64}],"belt:all":[{"page":0,"x":0,"y":512,"w":64,"h":64},{"page":1,"x":64,"y":448,"w":64,"h":64},{"page":0,"x":64,"y":512,"w":64,"h":64},{"page":1,"x":128,"y":448,"w":64,"h":64},{"page":0,"x":128,"y":512,"w":64,"h":64},{"page":1,"x":192,"y":448,"w":64,"h":64},{"page":0,"x":192,"y":512,"w":64,"h":64},{"page":1,"x":256,"y":448,"w":64,"h":64},{"page":0,"x":256,"y":512,"w":64,"h":64},{"page":1,"x":320,"y":448,"w":64,"h":64},{"page":0,"x":320,"y":512,"w":64,"h":64},{"page":1,"x":384,"y":448,"w":64,"h":64},{"page":0,"x":384,"y":512,"w":64,"h":64},{"page":1,"x":448,"y":448,"w":64,"h":64},{"page":0,"x":448,"y":512,"w":64,"h":64},{"page":1,"x":512,"y":448,"w":64,"h":64},{"page":0,"x":512,"y":512,"w":64,"h":64},{"page":0,"x":576,"y":512,"w":64,"h":64},{"page":1,"x":576,"y":448,"w":64,"h":64}],"witch:armor:es":[{"page":0,"x":0,"y":576,"w":64,"h":64},{"page":0,"x":576,"y":576,"w":64,"h":64},{"page":0,"x":64,"y":576,"w":64,"h":64},{"page":1,"x":0,"y":0,"w":64,"h":64},{"page":0,"x":128,"y":576,"w":64,"h":64},{"page":1,"x":64,"y":0,"w":64,"h":64},{"page":0,"x":192,"y":576,"w":64,"h":64},{"page":1,"x":128,"y":0,"w":64,"h":64},{"page":0,"x":256,"y":576,"w":64,"h":64},{"page":1,"x":192,"y":0,"w":64,"h":64},{"page":0,"x":320,"y":576,"w":64,"h":64},{"page":1,"x":256,"y":0,"w":64,"h":64},{"page":0,"x":384,"y":576,"w":64,"h":64},{"page":1,"x":320,"y":0,"w":64,"h":64},{"page":0,"x":448,"y":576,"w":64,"h":64},{"page":1,"x":384,"y":0,"w":64,"h":64},{"page":0,"x":512,"y":576,"w":64,"h":64},{"page":1,"x":448,"y":0,"w":64,"h":64}],"witch:armor:eva":[{"page":1,"x":512,"y":0,"w":64,"h":64},{"page":1,"x":576,"y":0,"w":64,"h":64},{"page":1,"x":0,"y":64,"w":64,"h":64},{"page":1,"x":64,"y":64,"w":64,"h":64},{"page":1,"x":128,"y":64,"w":64,"h":64},{"page":1,"x":192,"y":64,"w":64,"h":64},{"page":1,"x":256,"y":64,"w":64,"h":64},{"page":1,"x":320,"y":64,"w":64,"h":64},{"page":1,"x":384,"y":64,"w":64,"h":64}],"witch:armor:armes":[{"page":1,"x":448,"y":64,"w":64,"h":64},{"page":1,"x":512,"y":64,"w":64,"h":64},{"page":1,"x":576,"y":64,"w":64,"h":64},{"page":1,"x":0,"y":128,"w":64,"h":64},{"page":1,"x":64,"y":128,"w":64,"h":64},{"page":1,"x":128,"y":128,"w":64,"h":64},{"page":1,"x":192,"y":128,"w":64,"h":64},{"page":1,"x":256,"y":128,"w":64,"h":64},{"page":1,"x":320,"y":128,"w":64,"h":64}],"witch:helm:cowl":[{"page":1,"x":384,"y":128,"w":64,"h":64},{"page":1,"x":448,"y":128,"w":64,"h":64},{"page":1,"x":512,"y":128,"w":64,"h":64},{"page":1,"x":576,"y":128,"w":64,"h":64},{"page":1,"x":0,"y":192,"w":64,"h":64},{"page":1,"x":64,"y":192,"w":64,"h":64},{"page":1,"x":128,"y":192,"w":64,"h":64},{"page":1,"x":192,"y":192,"w":64,"h":64},{"page":1,"x":256,"y":192,"w":64,"h":64}],"witch:helm:hood":[{"page":1,"x":320,"y":192,"w":64,"h":64},{"page":1,"x":384,"y":192,"w":64,"h":64},{"page":1,"x":448,"y":192,"w":64,"h":64},{"page":1,"x":512,"y":192,"w":64,"h":64},{"page":1,"x":576,"y":192,"w":64,"h":64},{"page":1,"x":0,"y":256,"w":64,"h":64},{"page":1,"x":64,"y":256,"w":64,"h":64},{"page":1,"x":128,"y":256,"w":64,"h":64},{"page":1,"x":192,"y":256,"w":64,"h":64}],"witch:helm:crown":[{"page":1,"x":256,"y":256,"w":64,"h":64},{"page":1,"x":320,"y":256,"w":64,"h":64},{"page":1,"x":384,"y":256,"w":64,"h":64},{"page":1,"x":448,"y":256,"w":64,"h":64},{"page":1,"x":512,"y":256,"w":64,"h":64},{"page":1,"x":576,"y":256,"w":64,"h":64},{"page":1,"x":0,"y":320,"w":64,"h":64},{"page":1,"x":64,"y":320,"w":64,"h":64},{"page":1,"x":128,"y":320,"w":64,"h":64}],"gloves:es":[{"page":1,"x":192,"y":320,"w":64,"h":64},{"page":1,"x":256,"y":320,"w":64,"h":64}],"gloves:eva":[{"page":3,"x":0,"y":192,"w":64,"h":64},{"page":3,"x":64,"y":192,"w":64,"h":64},{"page":3,"x":128,"y":192,"w":64,"h":64},{"page":1,"x":320,"y":320,"w":64,"h":64},{"page":3,"x":192,"y":192,"w":64,"h":64},{"page":1,"x":384,"y":320,"w":64,"h":64},{"page":3,"x":256,"y":192,"w":64,"h":64},{"page":1,"x":448,"y":320,"w":64,"h":64},{"page":3,"x":320,"y":192,"w":64,"h":64},{"page":1,"x":512,"y":320,"w":64,"h":64},{"page":3,"x":384,"y":192,"w":64,"h":64},{"page":1,"x":576,"y":320,"w":64,"h":64},{"page":3,"x":448,"y":192,"w":64,"h":64},{"page":1,"x":0,"y":384,"w":64,"h":64},{"page":3,"x":512,"y":192,"w":64,"h":64},{"page":1,"x":64,"y":384,"w":64,"h":64},{"page":3,"x":576,"y":192,"w":64,"h":64}],"boots:es":[{"page":1,"x":128,"y":384,"w":64,"h":64},{"page":1,"x":192,"y":384,"w":64,"h":64}],"weapon:sword":[{"page":1,"x":0,"y":512,"w":64,"h":64},{"page":1,"x":64,"y":512,"w":64,"h":64},{"page":1,"x":128,"y":512,"w":64,"h":64},{"page":1,"x":192,"y":512,"w":64,"h":64},{"page":1,"x":256,"y":512,"w":64,"h":64},{"page":1,"x":320,"y":512,"w":64,"h":64},{"page":1,"x":384,"y":512,"w":64,"h":64},{"page":1,"x":448,"y":512,"w":64,"h":64},{"page":1,"x":512,"y":512,"w":64,"h":64},{"page":1,"x":576,"y":512,"w":64,"h":64}],"weapon:great":[{"page":1,"x":0,"y":576,"w":64,"h":64},{"page":1,"x":64,"y":576,"w":64,"h":64},{"page":1,"x":128,"y":576,"w":64,"h":64},{"page":1,"x":192,"y":576,"w":64,"h":64},{"page":1,"x":256,"y":576,"w":64,"h":64},{"page":1,"x":320,"y":576,"w":64,"h":64},{"page":1,"x":384,"y":576,"w":64,"h":64},{"page":1,"x":448,"y":576,"w":64,"h":64},{"page":1,"x":512,"y":576,"w":64,"h":64},{"page":1,"x":576,"y":576,"w":64,"h":64}],"weapon:dagger":[{"page":2,"x":0,"y":0,"w":64,"h":64},{"page":2,"x":0,"y":512,"w":64,"h":64},{"page":2,"x":64,"y":0,"w":64,"h":64},{"page":2,"x":64,"y":512,"w":64,"h":64},{"page":2,"x":128,"y":0,"w":64,"h":64},{"page":2,"x":128,"y":512,"w":64,"h":64},{"page":2,"x":192,"y":0,"w":64,"h":64},{"page":2,"x":192,"y":512,"w":64,"h":64},{"page":2,"x":256,"y":0,"w":64,"h":64},{"page":2,"x":256,"y":512,"w":64,"h":64},{"page":2,"x":320,"y":0,"w":64,"h":64},{"page":2,"x":320,"y":512,"w":64,"h":64},{"page":2,"x":384,"y":0,"w":64,"h":64},{"page":2,"x":384,"y":512,"w":64,"h":64},{"page":2,"x":448,"y":0,"w":64,"h":64},{"page":2,"x":448,"y":512,"w":64,"h":64},{"page":2,"x":512,"y":0,"w":64,"h":64},{"page":2,"x":512,"y":512,"w":64,"h":64},{"page":2,"x":576,"y":0,"w":64,"h":64},{"page":2,"x":576,"y":512,"w":64,"h":64}],"weapon:axe":[{"page":2,"x":0,"y":64,"w":64,"h":64},{"page":2,"x":64,"y":64,"w":64,"h":64},{"page":2,"x":128,"y":64,"w":64,"h":64},{"page":2,"x":192,"y":64,"w":64,"h":64},{"page":2,"x":256,"y":64,"w":64,"h":64},{"page":2,"x":320,"y":64,"w":64,"h":64},{"page":2,"x":384,"y":64,"w":64,"h":64},{"page":2,"x":448,"y":64,"w":64,"h":64},{"page":2,"x":512,"y":64,"w":64,"h":64},{"page":2,"x":576,"y":64,"w":64,"h":64}],"weapon:hammer":[{"page":2,"x":0,"y":128,"w":64,"h":64},{"page":2,"x":64,"y":128,"w":64,"h":64},{"page":2,"x":128,"y":128,"w":64,"h":64},{"page":2,"x":192,"y":128,"w":64,"h":64},{"page":2,"x":256,"y":128,"w":64,"h":64},{"page":2,"x":320,"y":128,"w":64,"h":64},{"page":2,"x":384,"y":128,"w":64,"h":64},{"page":2,"x":448,"y":128,"w":64,"h":64},{"page":2,"x":512,"y":128,"w":64,"h":64},{"page":2,"x":576,"y":128,"w":64,"h":64}],"weapon:mace":[{"page":2,"x":0,"y":192,"w":64,"h":64},{"page":2,"x":64,"y":192,"w":64,"h":64},{"page":2,"x":128,"y":192,"w":64,"h":64},{"page":2,"x":192,"y":192,"w":64,"h":64},{"page":2,"x":256,"y":192,"w":64,"h":64},{"page":2,"x":320,"y":192,"w":64,"h":64},{"page":2,"x":384,"y":192,"w":64,"h":64},{"page":2,"x":448,"y":192,"w":64,"h":64},{"page":2,"x":512,"y":192,"w":64,"h":64},{"page":2,"x":576,"y":192,"w":64,"h":64}],"weapon:bow":[{"page":2,"x":0,"y":256,"w":64,"h":64},{"page":2,"x":64,"y":256,"w":64,"h":64},{"page":2,"x":128,"y":256,"w":64,"h":64},{"page":2,"x":192,"y":256,"w":64,"h":64},{"page":2,"x":256,"y":256,"w":64,"h":64},{"page":2,"x":320,"y":256,"w":64,"h":64},{"page":2,"x":384,"y":256,"w":64,"h":64},{"page":2,"x":448,"y":256,"w":64,"h":64},{"page":2,"x":512,"y":256,"w":64,"h":64},{"page":2,"x":576,"y":256,"w":64,"h":64}],"weapon:xbow":[{"page":2,"x":0,"y":320,"w":64,"h":64},{"page":2,"x":0,"y":576,"w":64,"h":64},{"page":2,"x":64,"y":320,"w":64,"h":64},{"page":2,"x":64,"y":576,"w":64,"h":64},{"page":2,"x":128,"y":320,"w":64,"h":64},{"page":2,"x":128,"y":576,"w":64,"h":64},{"page":2,"x":192,"y":320,"w":64,"h":64},{"page":2,"x":192,"y":576,"w":64,"h":64},{"page":2,"x":256,"y":320,"w":64,"h":64},{"page":2,"x":256,"y":576,"w":64,"h":64},{"page":2,"x":320,"y":320,"w":64,"h":64},{"page":2,"x":320,"y":576,"w":64,"h":64},{"page":2,"x":384,"y":320,"w":64,"h":64},{"page":2,"x":384,"y":576,"w":64,"h":64},{"page":2,"x":448,"y":320,"w":64,"h":64},{"page":2,"x":448,"y":576,"w":64,"h":64},{"page":2,"x":512,"y":320,"w":64,"h":64},{"page":2,"x":512,"y":576,"w":64,"h":64},{"page":2,"x":576,"y":320,"w":64,"h":64},{"page":2,"x":576,"y":576,"w":64,"h":64}],"weapon:staff":[{"page":2,"x":0,"y":384,"w":64,"h":64},{"page":3,"x":0,"y":0,"w":64,"h":64},{"page":2,"x":64,"y":384,"w":64,"h":64},{"page":3,"x":64,"y":0,"w":64,"h":64},{"page":2,"x":128,"y":384,"w":64,"h":64},{"page":3,"x":128,"y":0,"w":64,"h":64},{"page":2,"x":192,"y":384,"w":64,"h":64},{"page":3,"x":192,"y":0,"w":64,"h":64},{"page":2,"x":256,"y":384,"w":64,"h":64},{"page":3,"x":256,"y":0,"w":64,"h":64},{"page":2,"x":320,"y":384,"w":64,"h":64},{"page":3,"x":320,"y":0,"w":64,"h":64},{"page":2,"x":384,"y":384,"w":64,"h":64},{"page":3,"x":384,"y":0,"w":64,"h":64},{"page":2,"x":448,"y":384,"w":64,"h":64},{"page":3,"x":448,"y":0,"w":64,"h":64},{"page":2,"x":512,"y":384,"w":64,"h":64},{"page":3,"x":512,"y":0,"w":64,"h":64},{"page":2,"x":576,"y":384,"w":64,"h":64},{"page":3,"x":576,"y":0,"w":64,"h":64}],"weapon:wand":[{"page":2,"x":0,"y":448,"w":64,"h":64},{"page":3,"x":0,"y":64,"w":64,"h":64},{"page":2,"x":64,"y":448,"w":64,"h":64},{"page":3,"x":64,"y":64,"w":64,"h":64},{"page":2,"x":128,"y":448,"w":64,"h":64},{"page":3,"x":128,"y":64,"w":64,"h":64},{"page":2,"x":192,"y":448,"w":64,"h":64},{"page":3,"x":192,"y":64,"w":64,"h":64},{"page":2,"x":256,"y":448,"w":64,"h":64},{"page":3,"x":256,"y":64,"w":64,"h":64},{"page":2,"x":320,"y":448,"w":64,"h":64},{"page":3,"x":320,"y":64,"w":64,"h":64},{"page":2,"x":384,"y":448,"w":64,"h":64},{"page":3,"x":384,"y":64,"w":64,"h":64},{"page":2,"x":448,"y":448,"w":64,"h":64},{"page":3,"x":448,"y":64,"w":64,"h":64},{"page":2,"x":512,"y":448,"w":64,"h":64},{"page":3,"x":512,"y":64,"w":64,"h":64},{"page":2,"x":576,"y":448,"w":64,"h":64},{"page":3,"x":576,"y":64,"w":64,"h":64}],"ring:ruby":[{"page":3,"x":0,"y":320,"w":64,"h":64},{"page":3,"x":64,"y":320,"w":64,"h":64},{"page":3,"x":128,"y":320,"w":64,"h":64},{"page":3,"x":192,"y":320,"w":64,"h":64},{"page":3,"x":256,"y":320,"w":64,"h":64},{"page":3,"x":320,"y":320,"w":64,"h":64},{"page":3,"x":384,"y":320,"w":64,"h":64},{"page":3,"x":448,"y":320,"w":64,"h":64},{"page":3,"x":512,"y":320,"w":64,"h":64},{"page":3,"x":576,"y":320,"w":64,"h":64}],"ring:sapphire":[{"page":3,"x":0,"y":384,"w":64,"h":64},{"page":3,"x":64,"y":384,"w":64,"h":64},{"page":3,"x":128,"y":384,"w":64,"h":64},{"page":3,"x":192,"y":384,"w":64,"h":64},{"page":3,"x":256,"y":384,"w":64,"h":64},{"page":3,"x":320,"y":384,"w":64,"h":64},{"page":3,"x":384,"y":384,"w":64,"h":64},{"page":3,"x":448,"y":384,"w":64,"h":64},{"page":3,"x":512,"y":384,"w":64,"h":64},{"page":3,"x":576,"y":384,"w":64,"h":64}],"amulet:fang":[{"page":3,"x":0,"y":448,"w":64,"h":64},{"page":3,"x":64,"y":448,"w":64,"h":64},{"page":3,"x":128,"y":448,"w":64,"h":64},{"page":3,"x":192,"y":448,"w":64,"h":64},{"page":3,"x":256,"y":448,"w":64,"h":64},{"page":3,"x":320,"y":448,"w":64,"h":64},{"page":3,"x":384,"y":448,"w":64,"h":64},{"page":3,"x":448,"y":448,"w":64,"h":64},{"page":3,"x":512,"y":448,"w":64,"h":64},{"page":3,"x":576,"y":448,"w":64,"h":64}],"ring:iron":[{"page":3,"x":0,"y":512,"w":64,"h":64},{"page":3,"x":64,"y":512,"w":64,"h":64},{"page":3,"x":128,"y":512,"w":64,"h":64},{"page":3,"x":320,"y":512,"w":64,"h":64}],"ring:gold":[{"page":3,"x":192,"y":512,"w":64,"h":64},{"page":3,"x":256,"y":512,"w":64,"h":64},{"page":3,"x":384,"y":512,"w":64,"h":64},{"page":3,"x":448,"y":512,"w":64,"h":64}],"amulet:star":[{"page":3,"x":512,"y":512,"w":64,"h":64}],"amulet:moon":[{"page":3,"x":576,"y":512,"w":64,"h":64}],"weapon:orb":[{"page":3,"x":0,"y":576,"w":64,"h":64},{"page":3,"x":64,"y":576,"w":64,"h":64},{"page":3,"x":128,"y":576,"w":64,"h":64},{"page":3,"x":192,"y":576,"w":64,"h":64},{"page":3,"x":256,"y":576,"w":64,"h":64},{"page":3,"x":320,"y":576,"w":64,"h":64},{"page":3,"x":384,"y":576,"w":64,"h":64},{"page":3,"x":448,"y":576,"w":64,"h":64},{"page":3,"x":512,"y":576,"w":64,"h":64},{"page":3,"x":576,"y":576,"w":64,"h":64}]}},pending=new Set(),styles=new Map();
+ const album={"version":1,"pages":[{"src":"assets/equip547/painterly-400-00.png","width":640,"height":640,"bytes":564198},{"src":"assets/equip547/painterly-400-01.png","width":640,"height":640,"bytes":485803},{"src":"assets/equip547/painterly-400-02.png","width":640,"height":640,"bytes":317326},{"src":"assets/equip547/painterly-400-03.png","width":640,"height":640,"bytes":457271}],"groups":{"knight:armor:eva":[{"page":0,"x":0,"y":0,"w":64,"h":64},{"page":0,"x":64,"y":0,"w":64,"h":64},{"page":0,"x":128,"y":0,"w":64,"h":64},{"page":0,"x":192,"y":0,"w":64,"h":64},{"page":0,"x":256,"y":0,"w":64,"h":64},{"page":0,"x":320,"y":0,"w":64,"h":64},{"page":0,"x":384,"y":0,"w":64,"h":64},{"page":0,"x":448,"y":0,"w":64,"h":64},{"page":0,"x":512,"y":0,"w":64,"h":64},{"page":0,"x":576,"y":0,"w":64,"h":64}],"knight:armor:arm:chain":[{"page":0,"x":0,"y":64,"w":64,"h":64},{"page":0,"x":64,"y":64,"w":64,"h":64},{"page":0,"x":128,"y":64,"w":64,"h":64},{"page":0,"x":192,"y":64,"w":64,"h":64},{"page":0,"x":256,"y":64,"w":64,"h":64},{"page":0,"x":320,"y":64,"w":64,"h":64},{"page":0,"x":384,"y":64,"w":64,"h":64},{"page":0,"x":448,"y":64,"w":64,"h":64},{"page":0,"x":512,"y":64,"w":64,"h":64},{"page":0,"x":576,"y":64,"w":64,"h":64}],"knight:armor:arm:plate":[{"page":0,"x":0,"y":128,"w":64,"h":64},{"page":0,"x":64,"y":128,"w":64,"h":64},{"page":0,"x":128,"y":128,"w":64,"h":64},{"page":0,"x":192,"y":128,"w":64,"h":64},{"page":0,"x":256,"y":128,"w":64,"h":64},{"page":0,"x":320,"y":128,"w":64,"h":64},{"page":0,"x":384,"y":128,"w":64,"h":64},{"page":0,"x":448,"y":128,"w":64,"h":64},{"page":0,"x":512,"y":128,"w":64,"h":64},{"page":0,"x":576,"y":128,"w":64,"h":64}],"knight:armor:armes":[{"page":0,"x":0,"y":192,"w":64,"h":64},{"page":0,"x":64,"y":192,"w":64,"h":64},{"page":0,"x":128,"y":192,"w":64,"h":64},{"page":0,"x":192,"y":192,"w":64,"h":64},{"page":0,"x":256,"y":192,"w":64,"h":64},{"page":0,"x":320,"y":192,"w":64,"h":64},{"page":0,"x":384,"y":192,"w":64,"h":64},{"page":0,"x":448,"y":192,"w":64,"h":64},{"page":0,"x":512,"y":192,"w":64,"h":64},{"page":0,"x":576,"y":192,"w":64,"h":64}],"knight:helm:arm":[{"page":0,"x":0,"y":256,"w":64,"h":64},{"page":0,"x":0,"y":320,"w":64,"h":64},{"page":0,"x":64,"y":256,"w":64,"h":64},{"page":0,"x":64,"y":320,"w":64,"h":64},{"page":0,"x":128,"y":256,"w":64,"h":64},{"page":0,"x":128,"y":320,"w":64,"h":64},{"page":0,"x":192,"y":256,"w":64,"h":64},{"page":0,"x":192,"y":320,"w":64,"h":64},{"page":0,"x":256,"y":256,"w":64,"h":64},{"page":0,"x":256,"y":320,"w":64,"h":64},{"page":0,"x":320,"y":256,"w":64,"h":64},{"page":0,"x":320,"y":320,"w":64,"h":64},{"page":0,"x":384,"y":256,"w":64,"h":64},{"page":0,"x":384,"y":320,"w":64,"h":64},{"page":0,"x":448,"y":256,"w":64,"h":64},{"page":0,"x":448,"y":320,"w":64,"h":64},{"page":0,"x":512,"y":256,"w":64,"h":64},{"page":0,"x":512,"y":320,"w":64,"h":64},{"page":0,"x":576,"y":256,"w":64,"h":64},{"page":0,"x":576,"y":320,"w":64,"h":64}],"gloves:arm":[{"page":0,"x":0,"y":384,"w":64,"h":64},{"page":3,"x":0,"y":128,"w":64,"h":64},{"page":0,"x":64,"y":384,"w":64,"h":64},{"page":3,"x":64,"y":128,"w":64,"h":64},{"page":0,"x":128,"y":384,"w":64,"h":64},{"page":3,"x":128,"y":128,"w":64,"h":64},{"page":0,"x":192,"y":384,"w":64,"h":64},{"page":3,"x":192,"y":128,"w":64,"h":64},{"page":0,"x":256,"y":384,"w":64,"h":64},{"page":3,"x":256,"y":128,"w":64,"h":64},{"page":0,"x":320,"y":384,"w":64,"h":64},{"page":3,"x":320,"y":128,"w":64,"h":64},{"page":0,"x":384,"y":384,"w":64,"h":64},{"page":3,"x":384,"y":128,"w":64,"h":64},{"page":0,"x":448,"y":384,"w":64,"h":64},{"page":3,"x":448,"y":128,"w":64,"h":64},{"page":0,"x":512,"y":384,"w":64,"h":64},{"page":3,"x":512,"y":128,"w":64,"h":64},{"page":0,"x":576,"y":384,"w":64,"h":64},{"page":3,"x":576,"y":128,"w":64,"h":64}],"boots:eva":[{"page":0,"x":0,"y":448,"w":64,"h":64},{"page":3,"x":0,"y":256,"w":64,"h":64},{"page":0,"x":64,"y":448,"w":64,"h":64},{"page":3,"x":64,"y":256,"w":64,"h":64},{"page":0,"x":128,"y":448,"w":64,"h":64},{"page":3,"x":128,"y":256,"w":64,"h":64},{"page":1,"x":256,"y":384,"w":64,"h":64},{"page":0,"x":192,"y":448,"w":64,"h":64},{"page":3,"x":192,"y":256,"w":64,"h":64},{"page":1,"x":320,"y":384,"w":64,"h":64},{"page":3,"x":256,"y":256,"w":64,"h":64},{"page":1,"x":384,"y":384,"w":64,"h":64},{"page":3,"x":320,"y":256,"w":64,"h":64},{"page":1,"x":448,"y":384,"w":64,"h":64},{"page":1,"x":512,"y":384,"w":64,"h":64},{"page":1,"x":576,"y":384,"w":64,"h":64},{"page":1,"x":0,"y":448,"w":64,"h":64}],"boots:arm":[{"page":0,"x":256,"y":448,"w":64,"h":64},{"page":0,"x":320,"y":448,"w":64,"h":64},{"page":0,"x":384,"y":448,"w":64,"h":64},{"page":3,"x":384,"y":256,"w":64,"h":64},{"page":0,"x":448,"y":448,"w":64,"h":64},{"page":3,"x":448,"y":256,"w":64,"h":64},{"page":0,"x":512,"y":448,"w":64,"h":64},{"page":3,"x":512,"y":256,"w":64,"h":64},{"page":0,"x":576,"y":448,"w":64,"h":64},{"page":3,"x":576,"y":256,"w":64,"h":64}],"belt:all":[{"page":0,"x":0,"y":512,"w":64,"h":64},{"page":1,"x":64,"y":448,"w":64,"h":64},{"page":0,"x":64,"y":512,"w":64,"h":64},{"page":1,"x":128,"y":448,"w":64,"h":64},{"page":0,"x":128,"y":512,"w":64,"h":64},{"page":1,"x":192,"y":448,"w":64,"h":64},{"page":0,"x":192,"y":512,"w":64,"h":64},{"page":1,"x":256,"y":448,"w":64,"h":64},{"page":0,"x":256,"y":512,"w":64,"h":64},{"page":1,"x":320,"y":448,"w":64,"h":64},{"page":0,"x":320,"y":512,"w":64,"h":64},{"page":1,"x":384,"y":448,"w":64,"h":64},{"page":0,"x":384,"y":512,"w":64,"h":64},{"page":1,"x":448,"y":448,"w":64,"h":64},{"page":0,"x":448,"y":512,"w":64,"h":64},{"page":1,"x":512,"y":448,"w":64,"h":64},{"page":0,"x":512,"y":512,"w":64,"h":64},{"page":0,"x":576,"y":512,"w":64,"h":64},{"page":1,"x":576,"y":448,"w":64,"h":64}],"witch:armor:es":[{"page":0,"x":0,"y":576,"w":64,"h":64},{"page":0,"x":576,"y":576,"w":64,"h":64},{"page":0,"x":64,"y":576,"w":64,"h":64},{"page":1,"x":0,"y":0,"w":64,"h":64},{"page":0,"x":128,"y":576,"w":64,"h":64},{"page":1,"x":64,"y":0,"w":64,"h":64},{"page":0,"x":192,"y":576,"w":64,"h":64},{"page":1,"x":128,"y":0,"w":64,"h":64},{"page":0,"x":256,"y":576,"w":64,"h":64},{"page":1,"x":192,"y":0,"w":64,"h":64},{"page":0,"x":320,"y":576,"w":64,"h":64},{"page":1,"x":256,"y":0,"w":64,"h":64},{"page":0,"x":384,"y":576,"w":64,"h":64},{"page":1,"x":320,"y":0,"w":64,"h":64},{"page":0,"x":448,"y":576,"w":64,"h":64},{"page":1,"x":384,"y":0,"w":64,"h":64},{"page":0,"x":512,"y":576,"w":64,"h":64},{"page":1,"x":448,"y":0,"w":64,"h":64}],"witch:armor:eva":[{"page":1,"x":512,"y":0,"w":64,"h":64},{"page":1,"x":576,"y":0,"w":64,"h":64},{"page":1,"x":0,"y":64,"w":64,"h":64},{"page":1,"x":64,"y":64,"w":64,"h":64},{"page":1,"x":128,"y":64,"w":64,"h":64},{"page":1,"x":192,"y":64,"w":64,"h":64},{"page":1,"x":256,"y":64,"w":64,"h":64},{"page":1,"x":320,"y":64,"w":64,"h":64},{"page":1,"x":384,"y":64,"w":64,"h":64}],"witch:armor:armes":[{"page":1,"x":448,"y":64,"w":64,"h":64},{"page":1,"x":512,"y":64,"w":64,"h":64},{"page":1,"x":576,"y":64,"w":64,"h":64},{"page":1,"x":0,"y":128,"w":64,"h":64},{"page":1,"x":64,"y":128,"w":64,"h":64},{"page":1,"x":128,"y":128,"w":64,"h":64},{"page":1,"x":192,"y":128,"w":64,"h":64},{"page":1,"x":256,"y":128,"w":64,"h":64},{"page":1,"x":320,"y":128,"w":64,"h":64}],"witch:helm:cowl":[{"page":1,"x":384,"y":128,"w":64,"h":64},{"page":1,"x":448,"y":128,"w":64,"h":64},{"page":1,"x":512,"y":128,"w":64,"h":64},{"page":1,"x":576,"y":128,"w":64,"h":64},{"page":1,"x":0,"y":192,"w":64,"h":64},{"page":1,"x":64,"y":192,"w":64,"h":64},{"page":1,"x":128,"y":192,"w":64,"h":64},{"page":1,"x":192,"y":192,"w":64,"h":64},{"page":1,"x":256,"y":192,"w":64,"h":64}],"witch:helm:hood":[{"page":1,"x":320,"y":192,"w":64,"h":64},{"page":1,"x":384,"y":192,"w":64,"h":64},{"page":1,"x":448,"y":192,"w":64,"h":64},{"page":1,"x":512,"y":192,"w":64,"h":64},{"page":1,"x":576,"y":192,"w":64,"h":64},{"page":1,"x":0,"y":256,"w":64,"h":64},{"page":1,"x":64,"y":256,"w":64,"h":64},{"page":1,"x":128,"y":256,"w":64,"h":64},{"page":1,"x":192,"y":256,"w":64,"h":64}],"witch:helm:crown":[{"page":1,"x":256,"y":256,"w":64,"h":64},{"page":1,"x":320,"y":256,"w":64,"h":64},{"page":1,"x":384,"y":256,"w":64,"h":64},{"page":1,"x":448,"y":256,"w":64,"h":64},{"page":1,"x":512,"y":256,"w":64,"h":64},{"page":1,"x":576,"y":256,"w":64,"h":64},{"page":1,"x":0,"y":320,"w":64,"h":64},{"page":1,"x":64,"y":320,"w":64,"h":64},{"page":1,"x":128,"y":320,"w":64,"h":64}],"gloves:es":[{"page":1,"x":192,"y":320,"w":64,"h":64},{"page":1,"x":256,"y":320,"w":64,"h":64}],"gloves:eva":[{"page":3,"x":0,"y":192,"w":64,"h":64},{"page":3,"x":64,"y":192,"w":64,"h":64},{"page":3,"x":128,"y":192,"w":64,"h":64},{"page":1,"x":320,"y":320,"w":64,"h":64},{"page":3,"x":192,"y":192,"w":64,"h":64},{"page":1,"x":384,"y":320,"w":64,"h":64},{"page":3,"x":256,"y":192,"w":64,"h":64},{"page":1,"x":448,"y":320,"w":64,"h":64},{"page":3,"x":320,"y":192,"w":64,"h":64},{"page":1,"x":512,"y":320,"w":64,"h":64},{"page":3,"x":384,"y":192,"w":64,"h":64},{"page":1,"x":576,"y":320,"w":64,"h":64},{"page":3,"x":448,"y":192,"w":64,"h":64},{"page":1,"x":0,"y":384,"w":64,"h":64},{"page":3,"x":512,"y":192,"w":64,"h":64},{"page":1,"x":64,"y":384,"w":64,"h":64},{"page":3,"x":576,"y":192,"w":64,"h":64}],"boots:es":[{"page":1,"x":128,"y":384,"w":64,"h":64},{"page":1,"x":192,"y":384,"w":64,"h":64}],"weapon:sword":[{"page":1,"x":0,"y":512,"w":64,"h":64},{"page":1,"x":64,"y":512,"w":64,"h":64},{"page":1,"x":128,"y":512,"w":64,"h":64},{"page":1,"x":192,"y":512,"w":64,"h":64},{"page":1,"x":256,"y":512,"w":64,"h":64},{"page":1,"x":320,"y":512,"w":64,"h":64},{"page":1,"x":384,"y":512,"w":64,"h":64},{"page":1,"x":448,"y":512,"w":64,"h":64},{"page":1,"x":512,"y":512,"w":64,"h":64},{"page":1,"x":576,"y":512,"w":64,"h":64}],"weapon:great":[{"page":1,"x":0,"y":576,"w":64,"h":64},{"page":1,"x":64,"y":576,"w":64,"h":64},{"page":1,"x":128,"y":576,"w":64,"h":64},{"page":1,"x":192,"y":576,"w":64,"h":64},{"page":1,"x":256,"y":576,"w":64,"h":64},{"page":1,"x":320,"y":576,"w":64,"h":64},{"page":1,"x":384,"y":576,"w":64,"h":64},{"page":1,"x":448,"y":576,"w":64,"h":64},{"page":1,"x":512,"y":576,"w":64,"h":64},{"page":1,"x":576,"y":576,"w":64,"h":64}],"weapon:dagger":[{"page":2,"x":0,"y":0,"w":64,"h":64},{"page":2,"x":0,"y":512,"w":64,"h":64},{"page":2,"x":64,"y":0,"w":64,"h":64},{"page":2,"x":64,"y":512,"w":64,"h":64},{"page":2,"x":128,"y":0,"w":64,"h":64},{"page":2,"x":128,"y":512,"w":64,"h":64},{"page":2,"x":192,"y":0,"w":64,"h":64},{"page":2,"x":192,"y":512,"w":64,"h":64},{"page":2,"x":256,"y":0,"w":64,"h":64},{"page":2,"x":256,"y":512,"w":64,"h":64},{"page":2,"x":320,"y":0,"w":64,"h":64},{"page":2,"x":320,"y":512,"w":64,"h":64},{"page":2,"x":384,"y":0,"w":64,"h":64},{"page":2,"x":384,"y":512,"w":64,"h":64},{"page":2,"x":448,"y":0,"w":64,"h":64},{"page":2,"x":448,"y":512,"w":64,"h":64},{"page":2,"x":512,"y":0,"w":64,"h":64},{"page":2,"x":512,"y":512,"w":64,"h":64},{"page":2,"x":576,"y":0,"w":64,"h":64},{"page":2,"x":576,"y":512,"w":64,"h":64}],"weapon:axe":[{"page":2,"x":0,"y":64,"w":64,"h":64},{"page":2,"x":64,"y":64,"w":64,"h":64},{"page":2,"x":128,"y":64,"w":64,"h":64},{"page":2,"x":192,"y":64,"w":64,"h":64},{"page":2,"x":256,"y":64,"w":64,"h":64},{"page":2,"x":320,"y":64,"w":64,"h":64},{"page":2,"x":384,"y":64,"w":64,"h":64},{"page":2,"x":448,"y":64,"w":64,"h":64},{"page":2,"x":512,"y":64,"w":64,"h":64},{"page":2,"x":576,"y":64,"w":64,"h":64}],"weapon:hammer":[{"page":2,"x":0,"y":128,"w":64,"h":64},{"page":2,"x":64,"y":128,"w":64,"h":64},{"page":2,"x":128,"y":128,"w":64,"h":64},{"page":2,"x":192,"y":128,"w":64,"h":64},{"page":2,"x":256,"y":128,"w":64,"h":64},{"page":2,"x":320,"y":128,"w":64,"h":64},{"page":2,"x":384,"y":128,"w":64,"h":64},{"page":2,"x":448,"y":128,"w":64,"h":64},{"page":2,"x":512,"y":128,"w":64,"h":64},{"page":2,"x":576,"y":128,"w":64,"h":64}],"weapon:mace":[{"page":2,"x":0,"y":192,"w":64,"h":64},{"page":2,"x":64,"y":192,"w":64,"h":64},{"page":2,"x":128,"y":192,"w":64,"h":64},{"page":2,"x":192,"y":192,"w":64,"h":64},{"page":2,"x":256,"y":192,"w":64,"h":64},{"page":2,"x":320,"y":192,"w":64,"h":64},{"page":2,"x":384,"y":192,"w":64,"h":64},{"page":2,"x":448,"y":192,"w":64,"h":64},{"page":2,"x":512,"y":192,"w":64,"h":64},{"page":2,"x":576,"y":192,"w":64,"h":64}],"weapon:bow":[{"page":2,"x":0,"y":256,"w":64,"h":64},{"page":2,"x":64,"y":256,"w":64,"h":64},{"page":2,"x":128,"y":256,"w":64,"h":64},{"page":2,"x":192,"y":256,"w":64,"h":64},{"page":2,"x":256,"y":256,"w":64,"h":64},{"page":2,"x":320,"y":256,"w":64,"h":64},{"page":2,"x":384,"y":256,"w":64,"h":64},{"page":2,"x":448,"y":256,"w":64,"h":64},{"page":2,"x":512,"y":256,"w":64,"h":64},{"page":2,"x":576,"y":256,"w":64,"h":64}],"weapon:xbow":[{"page":2,"x":0,"y":320,"w":64,"h":64},{"page":2,"x":0,"y":576,"w":64,"h":64},{"page":2,"x":64,"y":320,"w":64,"h":64},{"page":2,"x":64,"y":576,"w":64,"h":64},{"page":2,"x":128,"y":320,"w":64,"h":64},{"page":2,"x":128,"y":576,"w":64,"h":64},{"page":2,"x":192,"y":320,"w":64,"h":64},{"page":2,"x":192,"y":576,"w":64,"h":64},{"page":2,"x":256,"y":320,"w":64,"h":64},{"page":2,"x":256,"y":576,"w":64,"h":64},{"page":2,"x":320,"y":320,"w":64,"h":64},{"page":2,"x":320,"y":576,"w":64,"h":64},{"page":2,"x":384,"y":320,"w":64,"h":64},{"page":2,"x":384,"y":576,"w":64,"h":64},{"page":2,"x":448,"y":320,"w":64,"h":64},{"page":2,"x":448,"y":576,"w":64,"h":64},{"page":2,"x":512,"y":320,"w":64,"h":64},{"page":2,"x":512,"y":576,"w":64,"h":64},{"page":2,"x":576,"y":320,"w":64,"h":64},{"page":2,"x":576,"y":576,"w":64,"h":64}],"weapon:staff":[{"page":2,"x":0,"y":384,"w":64,"h":64},{"page":3,"x":0,"y":0,"w":64,"h":64},{"page":2,"x":64,"y":384,"w":64,"h":64},{"page":3,"x":64,"y":0,"w":64,"h":64},{"page":2,"x":128,"y":384,"w":64,"h":64},{"page":3,"x":128,"y":0,"w":64,"h":64},{"page":2,"x":192,"y":384,"w":64,"h":64},{"page":3,"x":192,"y":0,"w":64,"h":64},{"page":2,"x":256,"y":384,"w":64,"h":64},{"page":3,"x":256,"y":0,"w":64,"h":64},{"page":2,"x":320,"y":384,"w":64,"h":64},{"page":3,"x":320,"y":0,"w":64,"h":64},{"page":2,"x":384,"y":384,"w":64,"h":64},{"page":3,"x":384,"y":0,"w":64,"h":64},{"page":2,"x":448,"y":384,"w":64,"h":64},{"page":3,"x":448,"y":0,"w":64,"h":64},{"page":2,"x":512,"y":384,"w":64,"h":64},{"page":3,"x":512,"y":0,"w":64,"h":64},{"page":2,"x":576,"y":384,"w":64,"h":64},{"page":3,"x":576,"y":0,"w":64,"h":64}],"weapon:wand":[{"page":2,"x":0,"y":448,"w":64,"h":64},{"page":3,"x":0,"y":64,"w":64,"h":64},{"page":2,"x":64,"y":448,"w":64,"h":64},{"page":3,"x":64,"y":64,"w":64,"h":64},{"page":2,"x":128,"y":448,"w":64,"h":64},{"page":3,"x":128,"y":64,"w":64,"h":64},{"page":2,"x":192,"y":448,"w":64,"h":64},{"page":3,"x":192,"y":64,"w":64,"h":64},{"page":2,"x":256,"y":448,"w":64,"h":64},{"page":3,"x":256,"y":64,"w":64,"h":64},{"page":2,"x":320,"y":448,"w":64,"h":64},{"page":3,"x":320,"y":64,"w":64,"h":64},{"page":2,"x":384,"y":448,"w":64,"h":64},{"page":3,"x":384,"y":64,"w":64,"h":64},{"page":2,"x":448,"y":448,"w":64,"h":64},{"page":3,"x":448,"y":64,"w":64,"h":64},{"page":2,"x":512,"y":448,"w":64,"h":64},{"page":3,"x":512,"y":64,"w":64,"h":64},{"page":2,"x":576,"y":448,"w":64,"h":64},{"page":3,"x":576,"y":64,"w":64,"h":64}],"ring:ruby":[{"page":3,"x":0,"y":320,"w":64,"h":64},{"page":3,"x":64,"y":320,"w":64,"h":64},{"page":3,"x":128,"y":320,"w":64,"h":64},{"page":3,"x":192,"y":320,"w":64,"h":64},{"page":3,"x":256,"y":320,"w":64,"h":64},{"page":3,"x":320,"y":320,"w":64,"h":64},{"page":3,"x":384,"y":320,"w":64,"h":64},{"page":3,"x":448,"y":320,"w":64,"h":64},{"page":3,"x":512,"y":320,"w":64,"h":64},{"page":3,"x":576,"y":320,"w":64,"h":64}],"ring:sapphire":[{"page":3,"x":0,"y":384,"w":64,"h":64},{"page":3,"x":64,"y":384,"w":64,"h":64},{"page":3,"x":128,"y":384,"w":64,"h":64},{"page":3,"x":192,"y":384,"w":64,"h":64},{"page":3,"x":256,"y":384,"w":64,"h":64},{"page":3,"x":320,"y":384,"w":64,"h":64},{"page":3,"x":384,"y":384,"w":64,"h":64},{"page":3,"x":448,"y":384,"w":64,"h":64},{"page":3,"x":512,"y":384,"w":64,"h":64},{"page":3,"x":576,"y":384,"w":64,"h":64}],"amulet:fang":[{"page":3,"x":0,"y":448,"w":64,"h":64},{"page":3,"x":64,"y":448,"w":64,"h":64},{"page":3,"x":128,"y":448,"w":64,"h":64},{"page":3,"x":192,"y":448,"w":64,"h":64},{"page":3,"x":256,"y":448,"w":64,"h":64},{"page":3,"x":320,"y":448,"w":64,"h":64},{"page":3,"x":384,"y":448,"w":64,"h":64},{"page":3,"x":448,"y":448,"w":64,"h":64},{"page":3,"x":512,"y":448,"w":64,"h":64},{"page":3,"x":576,"y":448,"w":64,"h":64}],"ring:iron":[{"page":3,"x":0,"y":512,"w":64,"h":64},{"page":3,"x":64,"y":512,"w":64,"h":64},{"page":3,"x":128,"y":512,"w":64,"h":64},{"page":3,"x":320,"y":512,"w":64,"h":64}],"ring:gold":[{"page":3,"x":192,"y":512,"w":64,"h":64},{"page":3,"x":256,"y":512,"w":64,"h":64},{"page":3,"x":384,"y":512,"w":64,"h":64},{"page":3,"x":448,"y":512,"w":64,"h":64}],"amulet:star":[{"page":3,"x":512,"y":512,"w":64,"h":64}],"amulet:moon":[{"page":3,"x":576,"y":512,"w":64,"h":64}],"weapon:orb":[{"page":3,"x":0,"y":576,"w":64,"h":64},{"page":3,"x":64,"y":576,"w":64,"h":64},{"page":3,"x":128,"y":576,"w":64,"h":64},{"page":3,"x":192,"y":576,"w":64,"h":64},{"page":3,"x":256,"y":576,"w":64,"h":64},{"page":3,"x":320,"y":576,"w":64,"h":64},{"page":3,"x":384,"y":576,"w":64,"h":64},{"page":3,"x":448,"y":576,"w":64,"h":64},{"page":3,"x":512,"y":576,"w":64,"h":64},{"page":3,"x":576,"y":576,"w":64,"h":64}]}},pending=new Set(),styles=new Map();
  const rims=['#c8c8c8','#8f8fff','#ffe56a','#ff8a24','#d4a35a','#3dffd0','#ffffff'];
  const glow=['0','0','0.4','0.8','1.25','1.6','2'];
  const clean=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
@@ -65496,6 +65546,1376 @@ if(typeof w3Ledge==='function'){const _f=w3Ledge;w3Ledge=function(z){if(z&&z.han
 if(typeof w3Crack==='function'){const _f=w3Crack;w3Crack=function(z){if(z&&z.hand557){return;}return _f.apply(this,arguments);};}
 if(typeof w3Secrets==='function'){const _f=w3Secrets;w3Secrets=function(z){if(z&&z.hand557){z.w3s={n:0,f:0};return;}return _f.apply(this,arguments);};}
 if(typeof w3Seal==='function'){const _f=w3Seal;w3Seal=function(z){if(z&&z.hand557){return;}return _f.apply(this,arguments);};}
+
+/* 566 · Fırtına Cadısı / beklerken bakış ve tek eşya alırken eğilme.
+   ACCAD Open Motion Project / The Ohio State University, CC BY 3.0
+   https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data
+   https://creativecommons.org/licenses/by/3.0/
+   Female1_A04_Look.bvh 390–612, Female1_A05_PickUpBox.bvh 30–138 (30 Hz).
+   tools/mocap_cadi566.py: Omurga ve başın göreli dönüşleri, 15 Hz. İkinci kayıt
+   kısaltıldı; dizler, kalça, eller ve eşya toplama kuralı değişmez. SET.bakis566=false. */
+;(function(){
+ const clips=/* begin 566 */["AAAAAAAAAAAAAAAA+P/y/wwAtf/4//z/8P8HAA4Anf/u/wUA+v8OABUAkP/5/w4A/v8HACwAn/8bAAUAAwAFAC8AwP9fAPf///9OAAcARgDLAO//1P9bANb/tQBKAt//vP9MAOz/GQEUBbD/gP8rADUAegHpCHH/dv/6/00AjgEvDTb/df8uAE8AZQHtEAj/gf9WAGoAHgFcFMf+l/+pAHoAjwAyF4r+gv8AAYwAmAB9GWT+XP9qAYEAoQBaGzf+HP8mAosAjACUHBP+6f6VAowAawB9Her90v4jA5kA2f8KHrn9yv6ZA30A9P51Hpz91v70A2QAMP7DHmr9yP5RBEoAff3xHk/9yf6IBHUA4/wqHy397/7oBIYAYPxIHwH91v6XBV0A+ft2H/n8tf79BUEAxfuAH/P8jv4RBkkAuPujH+r8gP4lBmIAhfuvH+T8av45BpcAgfu6H9v8If57BkYAYfunH+n8Ov55Bq4AZ/vAH9X8K/6KBsgAS/v+H8T8Uv6NBvMAM/vqH7b8UP52BtEAJvvfH7z8b/5fBgkBHfvTH7D8ZP5UBuUA+/q+H7n8h/47Bv0ACPu3H678kv4mBv8AJ/uhH6v8lv4JBtEAKPuuH638sP7kBdQANPukH6/8q/75BbgArPuDH8P8oP73BY0AtPyoHvn8l/69BdYAm/5eHVT9nv5oBSsBzQATG5H9qf5ZBSQBfwLxF9P9ov4MBUkBMARjFDT+jv7oBCYBKgWIEJz+pP6XBO4A1AXODNv+0v4ABAMBzAUkCRb/Dv9FA+4AnAWKBWT/T/+gAscASQWHAqr/kv8qArcAywQZAMz/zP+3AfAAcATZ/dD/6P9BAfYALQQ+/Nr/4f+kADYBUAQr+8//0/9qAGEBawSD+tP/uf8/AG8BXAQn+tP/qf8eAG8BcAQ1+tv/pP8WAIYBaQRO+t//pP8MAG0BaQRJ+u//q//5/04BdwRV+vz/lv///zgBjARS+v7/df/i/zsBowQa+gYAdf/B/wsBtwT6+A4AcP94//MA6QRk9jIAiP8d/9MAvAQm8nUAyP+z/rIAqwQf7bEAMAC6/ZAAmATh6PwAlQCN/PoAPQTL5WEBvwAz+1QBXwNG5LcBEQGz+dYBegJN4xUCRQEV+M0BEQKO4nUCBQHc9gUCzwEX4r4CRwEM9uoBQQG64TUDYwE49fwB4QCX4YgDXgGR9BYCoQB74cQDcgHW8xgCbQCD4d0DagGB8xgCdACR4esDhQFU8xECdgCl4foDfgE58yACjQCq4Q0EbwFA8yoCmACz4RYEUAFi80UCnAC94RcERQGN81QCsQCy4RYEQgG5810CzAC14SEETAH580wC2QC34S4ESQEW9FcC6ADe4TIETAFC9F0CBwHg4TYETQFs9HQCCAHc4TMEVgGP9GsCEgHg4TAEUwGx9GUCIgHo4S0EYQHe9IQCCAHp4SoEWgH49JACQgES4hwELwEt9YMCMALA4tID4QAv9VUCvwMV5VIDegBX9TwCDgUp6dECEAC+9RIC9QUd7j0Cw/9g9i4CTgY3874BaP9R90sCbQbS9xgBTv8d+HcCRgbg+4IAXf9B+YcCBAbV/gcAa/86+rYCiwXhAKD/Tf8N+50CIQVZAlT/af/O+0UCZAQkAzX/eP8k/BMCuwOcAxr/hP92/M8BNwObAxz/m/+p/JwBwwKYAxz/kf/L/JEBcQJVAxb/nP/f/DgBOwI3Ayr/pf/b/DYBOwISAy3/sv/k/BYBSgL/Ajj/r/8I/RMBRAL1Aj//p/8k/fkARgLeAkr/","AAAAAAAAAAAAAAAAFQDk/zYAEwAIAPr/LQDq/wgAUADz/xMAUwDR/9L/6wAcAEsAmQDH/+3/NgJTABIABAG4/w4AZATJAOX/wAHA/yEAhwbyAIf/6ALo//X/YQc1AYn/qAQlABQAoAZnAWr/5wZ1AP7//gRQAVD/jAnSANz/qAI/AXX/bgySAev/KADOAKr/Fg9EAkgABv5MAIf/DhK3AjUAbPtFALT/MBRFAwMA3vkhADEAuRWmAxwAt/hAAEgA3RarA6f/p/eyAKgAeBfbA2v/N/f+AMcA9hfvAy//KveTAR4B4xdKBJf/m/egAf4AoReNBG7/3fclAmYBIxdQBDL/FvieAmMBPRYZBK3+hvjlAnEBYBUxBFH+2/jeAocBBxQtBC3+XfnYAnoBZBMHBCr+vvg4AyIBRxPXAy/+h/cWAyEBnxOmAy/+JPbOAjoBAhRyA1L+z/RNAj4BQxQzA2/+n/MHAnEBEhQkA6z+MPOqAZgBZxMEAwD/YPNxAb4BnRIpA/7+ePMUAc8B3hEPAwf/T/PDAOEBlxEjA8f+0PKyAOMB5REeA5v+PPJbAP4BchIlA03+I/I1ACsCERMMAwX+/vErAHoCfBPpAsX9pvF6AHICfxOaAqH9t/FaAFICyRIuApL9wvGsAFwCIhGxAW/9MPIJAZ4Cvw5hAbT9w/PJAJ8C2QsjAQH+TPanAFYCBgmuAFX+tfgtAQACvAayAMf+hvoMAbsBjQSXAB3/wfxSAYUBwwJSAGj/uP7PAUUBgAHW/6L/EABLAgkBkwBV/+f/KgG+AuUA2f8W/z4AGwLDAs4ATf8N/w0A1gKmAucA9v7L/kgAaQMQA6EA2f79/osAkAPRApUA3f4r/0EAPQO6AgsB"]/* end 566 */;
+ const joints=['spine_01','spine_02','spine_03','neck_01','head'];
+ const part=[.20,.38,.42,.42,.58];
+ const lookTime=222/30,bendTime=1.12;
+ let bulk=0,tracks;
+ function bind(K){
+  const bones=joints.map(n=>K.bones.find(e=>e.n===n));
+  if(bones.some(b=>!b?.qa||!b.b))return null;
+  if(!tracks)tracks=clips.map(code=>{
+   const bytes=atob(code);
+   return Int16Array.from({length:bytes.length/2},(_,i)=>bytes.charCodeAt(i*2)|(bytes.charCodeAt(i*2+1)<<8));
+  });
+  return K.bakis566={bones,inv:bones.map(o=>o.qa.clone().invert()),q:new THREE.Quaternion(),
+   value:new Float32Array(6),from:new Float32Array(6),zone:Z,wait:T+2.8,bend:-1,exit:-1,active:0};
+ }
+ function allowed(p,r,K){
+  return p===P&&p?.cls==='cadi'&&r===p.rig&&K?.s?.parent===r.body&&gate180(p,r)&&
+   !SET.bat&&!SET.nf12&&SET.bakis566!==false&&!KOR182.reduce.matches&&!VK72.cur&&!VK72.preview&&
+   !PANEL&&!p.act&&!p.pend&&!r.vA&&!(p.busy>0||p.hurt>0||p.lastHit<3||p.tpCast>0||p.tpBack>0)&&
+   !r.g15?.near&&!(r.g15?.cb>.2)&&!INP.forceAtk&&!INP.hold.some(Boolean);
+ }
+ function still(p,r,K){
+  return K.pin>.90&&(p.moving||0)<.10&&(r.st12?.lsp||0)<.14&&
+   Math.abs(angDiff(p.face,r.yaw.rotation.y))<.16&&Math.hypot(INP.mv.x,INP.mv.z)<.10;
+ }
+ function safe(p,z){
+  for(const e of z.enemies||[])if(!e.dead&&(e.x-p.x)**2+(e.z-p.z)**2<64)return false;
+  for(const q of PROJ)if(q.own!=='p'&&(q.x-p.x)**2+(q.z-p.z)**2<25)return false;
+  return true;
+ }
+ function canBend(o,manual,p,r,z,K){
+  if(bulk||manual!==true||o?.kind!=='item'||o.vy!=null||o.y>.09||!K||K.bakis566?.bend>=0||
+    !(z?.kind==='town'||z?.kind==='dungeon'||z?.kind==='map')||!z.ground.includes(o)||
+    !allowed(p,r,K)||!still(p,r,K)||!safe(p,z))return false;
+  const dx=o.x-p.x,dz=o.z-p.z,d=Math.hypot(dx,dz),yaw=r.yaw.rotation.y;
+  return d<=1.08&&(d<.18||dx*Math.sin(yaw)+dz*Math.cos(yaw)>=d*.68);
+ }
+ const collect=pickup;
+ pickup=function(o,manual){
+  const p=P,r=p?.rig,z=Z,K=r?.kg170;
+  const cue=p?.cls==='cadi'&&canBend(o,manual,p,r,z,K);
+  const result=collect.apply(this,arguments);
+  if(cue&&P===p&&Z===z&&p.rig===r&&r.kg170===K&&!z.ground.includes(o)&&p.inv.includes(o.it)){
+   const s=K.bakis566||bind(K);
+   if(s){
+    if(s.active&&s.zone===z)s.from.set(s.value);else s.from.fill(0);
+    s.zone=z;s.bend=T;s.exit=-1;s.wait=T+bendTime+2.8;
+    s.x=p.x;s.z=p.z;s.yaw=r.yaw.rotation.y;
+   }
+  }
+  return result;
+ };
+ const all=pickAll;
+ pickAll=function(){bulk++;try{return all.apply(this,arguments);}finally{bulk--;}};
+ function reset(s){
+  s.active=0;s.exit=s.bend=-1;s.wait=T+2.8;s.zone=Z;
+ }
+ function pose(s){
+  for(let i=0;i<5;i++){
+   const j=i<3?0:3,x=s.value[j],y=s.value[j+1],z=s.value[j+2];
+   const a=Math.hypot(x,y,z);if(a<1e-7)continue;
+   const half=a*part[i]*.5,k=Math.sin(half)/a,o=s.bones[i];
+   s.q.set(x*k,y*k,z*k,Math.cos(half)).premultiply(s.inv[i]).multiply(o.qa);
+   o.b.quaternion.multiply(s.q).normalize();
+  }
+  // Only descendants of the first spine bone, before 170 updates the live grip.
+  s.bones[0].b.updateWorldMatrix(false,true);
+ }
+ function draw(r,K,p){
+  let s=K.bakis566;
+  if(!Z||!allowed(p,r,K)||(s&&s.zone!==Z)){if(s)reset(s);return;}
+  if(!still(p,r,K)||(s&&s.exit>=0)){
+   // Fade even if movement stops again before the end of the exit.
+   if(!s)return;
+   if(!s.active){reset(s);return;}
+   if(s.exit<0){s.exit=T;s.bend=-1;s.from.set(s.value);}
+   const weight=1-ease180((T-s.exit)/.12);
+   if(weight<=0){reset(s);return;}
+   for(let i=0;i<6;i++)s.value[i]=s.from[i]*weight;
+   s.active=3;pose(s);return;
+  }
+  if(!s){
+   if(Z.kind!=='town')return;
+   s=bind(K);if(!s)return;
+  }
+  const bend=s.bend>=0;
+  if(bend&&(T-s.bend>=bendTime||!safe(p,Z)||Math.hypot(p.x-s.x,p.z-s.z)>.05||Math.abs(angDiff(s.yaw,r.yaw.rotation.y))>.19)){
+   reset(s);return;
+  }
+  const t=bend?T-s.bend:(T-s.wait)%19,d=bend?bendTime:lookTime;
+  if(t<0||t>=d||(!bend&&Z.kind!=='town')){s.active=0;return;}
+  const track=tracks[bend?1:0],n=track.length/6,f=t/d*(n-1),i=Math.min(n-2,Math.floor(f)),u=f-i;
+  const alpha=ease180(t/(bend ? .14 : .32)),gain=alpha*ease180((d-t)/(bend ? .18 : .42))/16384;
+  for(let k=0;k<6;k++){
+   const j=i*6+k;
+   s.value[k]=(track[j]+(track[j+6]-track[j])*u)*gain+(bend?s.from[k]*(1-alpha):0);
+  }
+  s.active=bend?2:1;pose(s);
+ }
+ const before=applyStance180;
+ applyStance180=function(r,K,p=P){
+  const result=before.apply(this,arguments);
+  if(r&&K?.bones&&r===p?.rig&&p.cls==='cadi')draw(r,K,p);
+  return result;
+ };
+})();
+
+/* 572 · Kül Şövalyesi: açık ve güvenli mahzen bekleyişlerinde çevreyi süzme,
+   yükü omuzda bırakıp toplama, az canda yorgun eğilme. Sadece yerel GLB.
+   ACCAD / The Ohio State University, Open Motion Project, CC BY 3.0.
+   https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data
+   https://creativecommons.org/licenses/by/3.0/
+   Male2_A4_LookAround 36–564, Male2_A2_Sway 20–252 (120 Hz);
+   Male1_A1_Stand 142–186 (30 Hz). Original BVH -> guarded spine/neck/head
+   rotations at 15 Hz in tools/mocap_nobet572.py; no raw archives at runtime.
+   Native lower body, grip, movement and action clips remain in charge. */
+const NOBET572=(()=>{
+ const clips=/*NOBET572*/{"look":{"n":67,"raw":"AAAAAAAAAAAAAAAAjgBgAAcA+/8CAOL/ZgBpAQUA5P8mANT/OwCsAQMAAAByAXYAPQCuAQMAyP/eBWwBPQCuAQMAMf9TDbgCPQCuAQMADv/IFVAEPQCuAQMAQf9SHhAGPQCuAQMAmv9fJpsHPQCvAQMA1v99LdsIQgDCAQYABwDiMrcJSABGAq8AAAAzN8oJSQA1A3oCJABMOsYJywBlA1sDPQASPVkJRQF5A2gDZgCiP7kJTwERBGgD7QBnQdAJTgH7BGsD9QDKQsMJUwHrBG0D3QDFQ70JuQEGBHED0gBPRKAJ9AGPA3MDzQBiRIEJwwF0A28DnwA9RH0JdwGAA14DbgAcRIAJSAGEAzADYQDsQ3sJQQF+A7oCYwDsQ3MJQgGBA5kCZQCvQ2gJSAF7A9gBeADAQmMJTAGBA+YAYwDtP7MIRAGBAxYAggAlODwHyQBzAwEAOQEyKnsFQwBdAwMACQE6GNACMAD+AgMApgAmBngAJQD6AQAAQgBU9yL+MgCrAfn/AADX64D8eQDFAPv/jP+14iL7pgArAP7/qP+E2bL6qQAZAP//qf+20vn5pwCF//7/if+GzAb5pACV/vz/pv8xx/z3oAC4/f7/ov92wSb3nADV/AEAwf/qu6/2ngC3/NP/EABctwf2twDJ/NH+VQAMtMf1xABq/F3+VgBgsZz1tgBb/Fn+tABTr5H1mwCs/Ff+CwFSrW31lwDd/FX+NAGBq1/1lwDX/FL+fQEPqmD1lgCV/FH+mQEgqX31kgCR+1H+xAG6qHX1kAA2+1H+tgGHqHb1kAA0+1H+1AGwqGL1kAA0+1H+6gHFqE/1kAA0+1H+0AHXqGn1kAA0+1H+ngEOqZr1kAA0+1H+igFqqa71kAA0+1H+jQElqg72kAA1+1L+tgHerLr2kgCp+1X+CAKysq33lQCG/Gr+LwIkvT/5nADH/On+lQE5yV77qAC1/VT//gAX1C/9hQBm/iUBCgEi3i7+MwBX/6QB5wDp5nX+EgAZAKABCwHr7Qr/EQAnAKABDAHH81b/EQAnAKABrAA++T//EQAnAKABEQAZ/Vb/"},"ease":{"n":30,"raw":"AAAAAAAAAAAAAAAAAwABAKb/OgBiABcA//8jADQAnAA7AIn/AgAlAFQA+wAZAAL/CgAlAFUAQQFXAI/+GAAlAFkAYAGVAAf/KQAlAK4AJQFrALf+PQAnAGQB/ACFANP+UwAlAB0CBAG8AFv+ZQAnAJ0DxAAaAT3/fAAnAJsE3AApAbIAgAAeAIAFqwAPATEBiwCe/xYHtgCFAJUBnwDR/oIIbwAsABgCygAg/rEJWgAXAFgCzADc/VALhwBw/xIDbQDC/QkMgwAH/48ERwBI/f8LsQB4/usFFgBx/PcLrwAj/gYHHQBw+wsMUABC/s4H0/99+uwL4v8b/vQHnf8y+r0Kf/8Y/hYIff/u+YgJLf8B/vIHIv8K+iYILf9g/j0HYv4/+kAGTv/A/gkG6P34+gkFUv+o//0Edv3b+6UDTP/AACkDs/wa/dwBi/8sAXIBBfyC/ioAJgAqAU7/ivuy/4H+jwCtAVj9"},"weary":{"n":23,"raw":"AAAAAAAAAAAAAAAATQACAFj/xv8bAAEArAAAAAX/ov8oAOT/IAERAAH/rv/1//3/uwFtAPH+mv8SANP/aQLPACj+M/99/8QAVANBAJj8wf6V/icChASW/wv6RP4E/sUDkgb9/I/3Uf0x/oUEtQh4+V31u/2G/osEEQp89nD0vgG8/VoF1wqq9Yz0WgnW+qwG9gtu9Y/1yxKO9rMI6A1N9fX3HBtC8hgKmhBI9Un70h8E7isK/xL78+j/2iCb7O0I3hQc8jgFFSKV7WAH2hWE7+II9yOJ7dcH5BVE7dYLeibp7bMIoRTj6i8Ofii/7cAJrxKQ6EwPoilp7oAK3RAx58IPhSoF7jkMyA/A5g8PcysP7R8O"}}/*END572*/;
+ const names=['spine_01','spine_02','spine_03','neck_01','head'],amount=[.32,.35,.33,.39,.61];
+ const d=new THREE.Quaternion(),q=new THREE.Quaternion();
+ function bind(K){
+  const bones=names.map(n=>K.bones.find(o=>o.n===n));
+  if(bones.some(o=>!o?.qa||!o.b))return;
+  return K.nobet572={bones,inv:bones.map(o=>o.qa.clone().invert()),v:new Float32Array(6),
+   from:-1,last:-1,zone:null,kind:'',w:0,tail:-1};
+ }
+ function fields(c){
+  if(!c.a){
+   const raw=atob(c.raw);
+   if(raw.length!==c.n*12)return null;
+   c.a=Float32Array.from({length:c.n*6},(_,i)=>((raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8))<<16>>16)/32767);
+  }
+  return c.a;
+ }
+ function clear(p){
+  // The normal aggro checks are throttled. A freshly entering threat
+  // must win even in the gap between the two checks.
+  const x=p.x,z=p.z;
+  for(let i=0;i<Z.enemies.length;i++){
+   const e=Z.enemies[i];if(e.dead)continue;
+   const a=e.x-x,b=e.z-z;if(a*a+b*b<(e.aggro||e.boss?225:64))return false;
+  }
+  for(let i=0;i<PROJ.length;i++){
+   const e=PROJ[i];if(e.own==='p')continue;
+   const a=e.x-x,b=e.z-z;if(a*a+b*b<144)return false;
+  }
+  for(let i=0;i<Z.tele.length;i++){const e=Z.tele[i];if(e.own==='e'&&teleHits(e,x,z,.85))return false;}
+  for(let i=0;i<Z.hazards.length;i++){
+   const e=Z.hazards[i];if(e.own!=='e')continue;
+   const a=e.x-x,b=e.z-z,k=e.r+.85;if(a*a+b*b<k*k)return false;
+  }
+  return true;
+ }
+ function safe(r,K,p){
+  return p===P&&p.rig===r&&r.kg170===K&&Z?.kind==='dungeon'&&K.s?.visible&&gate180(p,r)&&
+   !SET.nf12&&!SET.bat&&!KOR182.reduce.matches&&SET.nobet572!==false&&!PANEL&&!VK72.cur&&!VK72.preview&&
+   !p.act&&!p.pend&&!(p.busy>0)&&!(p.hurt>0)&&p.lastHit>3&&!(p.ail?.ign>0)&&
+   !(p.mountCast>0)&&!(p.tpCast>0)&&!(p.tpBack>0)&&!(p.hot>0)&&!r.gm&&!r.vA&&!r.kmPickup380&&
+   !r.ev215?.left&&!CHG10.on&&!DIN457.st&&!(DIN457.w>0)&&
+   !INP.lockE&&!INP.auto0&&!INP.forceAtk&&!INP.hold.some(Boolean)&&!INP.rDown&&!INP.mDown&&
+   !r.g15?.near&&!(r.g15?.cb>.2)&&!FLW.near;
+ }
+ function pose(s,w){
+  for(let i=0;i<5;i++){
+   const j=i<3?0:3,v=s.v,a=v[j],b=v[j+1],c=v[j+2],angle=Math.sqrt(a*a+b*b+c*c);
+   if(angle<1e-7)continue;
+   const half=angle*w*amount[i]*.5,k=Math.sin(half)/angle;
+   d.set(a*k,b*k,c*k,Math.cos(half));
+   const bone=s.bones[i];
+   bone.b.quaternion.multiply(q.copy(s.inv[i]).multiply(d).multiply(bone.qa)).normalize();
+  }
+  s.bones[0].b.updateWorldMatrix(false,true);
+ }
+ function play(r,K,p){
+  let s=K.nobet572;
+  const t=T;
+  if(!safe(r,K,p)||!Number.isFinite(t)){
+   if(s){
+    // The original seven-second idle takes precedence. Only borrow
+    // the first safe moment AFTER it, never suppress or replace it.
+    s.release=r.vA?.n==='v_yuklen'&&s.zone===Z?t:-1;
+    s.from=s.tail=-1;s.w=0;s.kind='';
+   }
+   return;
+  }
+  const rest=(p.moving||0)<.07&&(r.st12?.lsp||0)<.14&&K.pin>.94&&
+   Math.abs(angDiff(p.face,r.yaw.rotation.y))<.12&&Math.hypot(INP.mv.x,INP.mv.z)<.10;
+  if(!s){if(!rest)return;s=bind(K);if(!s)return;}
+  if(s.zone!==Z||t<s.last||t-s.last>.25){s.from=s.tail=-1;s.zone=Z;s.w=0;}
+  s.last=t;
+  if(!rest){
+   s.from=-1;
+   // Only an ordinary first step gets a short exit. No tail on danger,
+   // ability, dash, damage, panel, pickup, zone or accessibility changes.
+   if(s.w>0&&s.tail<0){s.tail=t;s.initial=s.w;}
+   if(s.tail>=0&&t-s.tail<.145&&clear(p)){
+    s.w=s.initial*ease180(1-(t-s.tail)/.145);pose(s,s.w);
+   }else{s.tail=-1;s.w=0;s.kind='';}
+   return;
+  }
+  if(!clear(p)){s.from=s.tail=-1;s.w=0;s.kind='';return;}
+  if(s.from<0){
+   s.from=t;s.tail=-1;s.weary=p.hp<.35*ST.maxHp;
+   s.ease=s.release>=0&&t>=s.release&&t-s.release<.10;s.release=-1;
+  }
+  const age=t-s.from;
+  const kind=s.weary?'weary':s.ease?'ease':'look';
+  const elapsed=age-(s.weary?.8:s.ease?.105:1.28);
+  const c=clips[kind],span=(c.n-1)/15,extra=s.weary?.72:0;
+  if(elapsed<=0||elapsed>=span+extra){s.w=0;s.kind='';return;}
+  const a=fields(c);if(!a)return;
+  const f=Math.min(c.n-1,elapsed*15),i=Math.min(c.n-2,Math.floor(f)),u=f-i;
+  s.w=ease180(elapsed/.24)*ease180((span+extra-elapsed)/(s.weary?.65:.30));s.kind=kind;
+  for(let j=0;j<6;j++){const v=i*6+j;s.v[j]=a[v]+(a[v+6]-a[v])*u;}
+  pose(s,s.w);
+ }
+ return {play};
+})();
+{const prev572=applyStance180;applyStance180=function(r,K,p=P){
+ const out=prev572.apply(this,arguments);
+ if(r&&K?.bones&&p?.cls==='sovalye'&&p===P&&r===p.rig)NOBET572.play(r,K,p);
+ return out;
+};}
+
+
+/* 576 · Fırtına Cadısı, harekette yük değişimi. Üç omur, boyun ve baş.
+   ACCAD Open Motion Project / The Ohio State University · CC BY 3.0
+   https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data
+   https://creativecommons.org/licenses/by/3.0/
+   Female1_B01_StandToWalk 26–68, Female1_C02_RunToStand 22–64,
+   Female1_C11_RunTurnLeft90 16–54, Female1_C14_RunTurnRight90 70–106,
+   Female1_C17_RunTurnAround 48–110. BVH 30 Hz → 15 Hz, oyun zamanına uyarlı.
+   tools/mocap_cadi576.py gövde yönünden oyuncunun zaten döndüğü açıyı çıkarır.
+   432'nin mevcut adımı, ayakları ve silah tutuşu korunur. SET.gecis576=false. */
+;(function(){
+ const data=/* begin 576 */["wf8fAM//XwAqAOP/vv87AL3/hQBXALb/t/+mAMH/4ACWAGX/yv9ZAeX/TAHUAPb+MgDQASQAQAENAYD+PAFAAm0AkAAqAUH+gwJhA6oA4/8PAT3+rAMyBboAU//jAEX+xgTlBuEAnP7ZAA7+5QUfCDsB1/0NAXv9kQYFCWkBiP1jAQP9gwajCVQBu/2gAev8IQYMCt4AEf7dART9swUYCvX/ZP5VAnv9gwSjCeD+JP/XAhH++wL8CBL+7f87A6v+fAIVCL79AgD5Awv/6QJuBl/9rv/zBIn/YQO3Ayr9ov+6BVoAcgOxABH93f/cBY4BcQMV/vj81P9dBesChwNW/Cb9pv/UBNQD","FPQK9b/8BAJGDcwBEPVQ9n793QALDLoAKvgb+Ur/iv5cCWP+3fpg/bsAVf3aBYv95PqNAvUAuf38Akv+XfnaBc0AGv6qASL/rPenBiYAkP5fAdr/z/clBmf+bv0yAdAADPlCBfD7HvxOAQ0CB/qqAxf6zft0AsgC1fpPAnX5gPvDA7YCUPuhAZj5dPttBDACjPvCAP35m/uKBMQBxPuQ/6n6zftEBE8BKfzG/qv7Hvz3A6IAIv2r/tX8x/vUA77/pf7F/s39wfqhA+3+IQDQ/mP+7Pk9A2z+XAHv/u3+fvmUAh3+TQIr/5//QPnpAe39sAJ//wwAMPmGAeP9tQLM/zsAP/lJAdH9","wf7ICEL7Q/8p/IcCKf/dBaP5lv4V/+YCAgC4AYf4bP5pA4QC3/8q/Gb5Sv+oB9wAd/7+91H6twAuCZ//+P2Q9vX5tgCeCFL/4v7G9+v4Pv9DCMf+NAEy+6P4E/1KCJn9WgQPAHf5oPphBwj9rQbmBHP50fixBF79zweMBxr4l/dtAYD+ZQhkB7D1X/ZMAI8A4gj7BLnzivWxAVQCNworAdvyffQgA/QD+gu+/PLzjfMwBLYEhAsJ+aP2CvS0BmsEigl890L6GfWyCXID5gcl+G390/XMClECugY4+hf/W/bOCaEAVgZ6/Jz/ifY1CD3/","lAC6+wf/i/wZDOUBF//t+zL/Q/3pC40CO/7W/Lv/O/1ACisDwP6l/h0BJfzZB8MC6v7IAb8BjvuGBLsCvf7lBt4AF/tyAKADDABkClkAN/mM/kgEtwLRCFMAWPZz/+oFEwUTBHsAmPWZAPYH6QUqAL4BV/cjAZYH7AU//ogE2fghArsEPAa2/f0HOfkiAwACVQd9/tcKTfgsAw0AzQksAYULRfYuAv794gtNBdIIC/WX/6v9CAtfCJkEx/We+/H/uwgNCe0Ae/cD+W0C/wZ7BxL/Vfls+UUD7AVtBf392foc+68D","xQGi/nr4pP2bABACAAJe/Xz5c/2vATgAIQLR/Tr6GP6IAA3/NQI8AAv6Hv84/CX/wwIoA+v4JACl9hEB/wNgBNL2jACb88UD5QWXAkT1k/+d9XgFjQiO/wP29Pxg+TwGxQur/XD5TvmJ+9kEZA5p/Yb9h/ZP/TYCwg8g/pwAWPVZ/73/axCP/+gC2fTpAA/97BAvAVAFoPRyAXH6hBHoAqoHnPQbATj4WxIPBKUJ3PT+AAr3ERPQBKsKFvV7Af32XBNNBZgK7/RhAvn2TxNdBbAJhPRjAxj3ERMlBc0Hx/NmBFL3ihJ+BAIF9vKuBf/3dBEsA1gCgPI3B/T59Q8jAdQAffKZCJ38QA5i/rkAAvPNCar+eQws+84B7/ORC9D+ygrf+PsCyfTZDSb9SwnL+I4DuPVRD1f7PwjW+k4DTvb0DpT6ggd4/mgCkvbuC9L6zwbPA7sBuvZ0BND7HgZfCNoAYvb6+5L9qQV4CNT/6vV5+Jb/ggWcBTL/1vU5+TIB"]/* end 576 */;
+ const names=['spine_01','spine_02','spine_03','neck_01','head'];
+ const weights=[.23,.36,.41,.43,.57],duration=[.42,.39,.44,.44,.58];
+ let clips;
+ function bind(K){
+  const bones=names.map(n=>K.bones.find(b=>b.n===n));
+  if(bones.some(b=>!b?.qa||!b.b))return;
+  if(!clips)clips=data.map(code=>{
+   const raw=atob(code);
+   return Int16Array.from({length:raw.length/2},(_,i)=>raw.charCodeAt(i*2)|(raw.charCodeAt(i*2+1)<<8));
+  });
+  return K.gecis576={bones,inv:bones.map(b=>b.qa.clone().invert()),q:new THREE.Quaternion(),
+   from:new Float32Array(6),out:new Float32Array(6),time:-1};
+ }
+ function reset(s,p){
+  s.time=T;s.zone=Z;s.x=p.x;s.z=p.z;
+  s.id=-1;s.run=s.rest=0;s.go=false;s.course=s.entry=0;s.lock=-1;s.at=-1;
+  s.out.fill(0);
+ }
+ function begin(s,id,sign=1){
+  s.from.set(s.out);s.id=id;s.at=T;s.sign=sign;
+ }
+ function step(s,r,p){
+  const dt=T-s.time,dx=p.x-s.x,dz=p.z-s.z;
+  if(s.time<0||s.zone!==Z||dt<0||dt>.16||dx*dx+dz*dz>.81){reset(s,p);return;}
+  if(!dt)return;
+  s.x=p.x;s.z=p.z;s.time=T;
+  const speed=p.moving||0,move=speed>.55&&dx*dx+dz*dz>1e-8;
+  if(move){
+   const angle=Math.atan2(dx,dz);
+   if(!s.go){
+    if(s.rest>.16||s.id===1)begin(s,0);
+    s.course=angle;s.lock=-1;
+   }else if(speed>=2.6&&s.run>=.12&&Math.abs(angDiff(p.face,angle))<.55){
+    // Gerçek hareket doğrultusunu izle. Tek kare 180° ve iki adımda
+    // hızla çevrilen çubuk aynı geri dönüşe ulaşır; kilit yalnız görseldir.
+    const delta=angDiff(angle,s.course),rev=angDiff(angle,s.entry);
+    const follow=(s.id===2||s.id===3)&&T-s.at<.15&&Math.abs(rev)>2.45;
+    if(follow||(T>=s.lock&&Math.abs(delta)>1.14)){
+     s.entry=follow?s.entry:s.course;
+     if(follow||Math.abs(delta)>2.45){
+      const yaw=angDiff(p.face,r.yaw.rotation.y);
+      begin(s,4,(Math.abs(yaw)>.05?yaw:angDiff(angle,s.entry))<0?-1:1);
+     }else begin(s,delta>0?2:3);
+     s.lock=T+.20;s.course=angle;
+    }else s.course+=delta*(1-Math.exp(-4.6*dt));
+   }else s.course=angle;
+   s.rest=0;s.run=speed>=2.6?s.run+dt:0;
+  }else{
+   if(s.go&&s.run>=.16&&Math.hypot(INP.mv.x,INP.mv.z)<.15)begin(s,1);
+   else if(s.go&&s.id!==-1)begin(s,5);
+   s.rest+=dt;s.run=0;
+  }
+  s.go=move;
+  if(s.id<0)return;
+  const t=T-s.at,d=duration[s.id]||.115;
+  if(t>=d){s.id=-1;s.out.fill(0);return;}
+  if(s.id===5){
+   const w=1-ease180(t/d);
+   for(let k=0;k<6;k++)s.out[k]=s.from[k]*w;
+   return;
+  }
+  const track=clips[s.id],n=track.length/6,f=t/d*(n-1),i=Math.min(n-2,Math.floor(f));
+  const a=ease180(t/.105),gain=a*ease180((d-t)/.13)/16384;
+  for(let k=0;k<6;k++){
+   const j=i*6+k;
+   // Only the turnaround can reverse handedness. Left and right corners
+   // have independent captures rather than a mirrored pair.
+   const v=track[j]+(track[j+6]-track[j])*(f-i);
+   s.out[k]=s.from[k]*(1-a)+v*gain*(k%3?s.sign:1);
+  }
+ }
+ function draw(s){
+  for(let i=0;i<5;i++){
+   const j=i<3?0:3,x=s.out[j],y=s.out[j+1],z=s.out[j+2];
+   const a=Math.hypot(x,y,z);if(a<1e-7)continue;
+   const half=a*weights[i]*.5,k=Math.sin(half)/a,e=s.bones[i];
+   s.q.set(x*k,y*k,z*k,Math.cos(half)).premultiply(s.inv[i]).multiply(e.qa);
+   e.b.quaternion.multiply(s.q).normalize();
+  }
+  s.bones[0].b.updateWorldMatrix(false,true);
+ }
+ const original=applyStance180;
+ applyStance180=function(r,K,p=P){
+  const result=original.apply(this,arguments);
+  if(p!==P||p?.cls!=='cadi'||r!==p.rig||!K?.bones)return result;
+  let s=K.gecis576;
+  if(!gate180(p,r)||!WALK432.gate(r,K,p)||SET.gecis576===false||SET.nf12||KOR182.reduce.matches||
+     PANEL||p.pend||r.vA||p.hurt>0||p.tpCast>0||p.tpBack>0||INP.forceAtk||INP.hold.some(Boolean)||
+     K.bakis566?.bend>=0){
+   if(s&&s.time>=0){reset(s,p);s.time=-1;}
+   return result;
+  }
+  if(!s)s=bind(K);
+  if(s){
+   step(s,r,p);
+   if(s.id>=0)draw(s);
+  }
+  return result;
+ };
+})();
+
+/* 577 · Kül Şövalyesi: açık sandığa eğil, kutsamayı karşıla, iki portalın
+   farklı yükünü göster. Yalnız GLB üst gövde; ilk dokunuşa gecikme eklemez.
+   ACCAD / The Ohio State University Open Motion Project, CC BY 3.0.
+   https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data
+   https://creativecommons.org/licenses/by/3.0/
+   Adapted (7-bone mask, compressed time, reduced plate excursions) from
+   Male2_A5_PickUpBox 60–540, Male2_A6_BoxLift 146–386, Male2_A3_SwingArms
+   664–960 at 120 Hz; Male1_A7_Crouch 10–84 at 30 Hz. tools/mocap_gecit577.py */
+const GECIT577=(()=>{
+ const clips=/*GECIT577*/{"chest":{"n":61,"raw":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIwAKALv/0gQqAL3/+v/f/7H/5v8bAOL/pgCv/9b/RwxRALn/+v/d/6r/9/8BANT/XAEn/zv/rBJ3AGj/GAD8/3L/EAD5/zQAVwLY/qn+mRcyAaf+KQAIAEL/HQDu/1EAoAPA/gL+HRyGACT+MgArAIb/KgDH//7/7wTZ/jb9Mh9tANX9OAAnAFn/LADO/ygAIAb1/nD8DiGuANz9OwAxAGv/KQDX/zYAVAfc/vv7liEvATH+QQAzAE//MADT/0wAtAhR/kf7xSAuAqr+PQAuAFb/OADM/14AXwpX/Uj6vx5cAw//LQAYAGH/LADX/0gAMAy7+zj50BscBRz/IQAJAG3/HgDm/zgAxg0a+lX4gRj5BgH/CgDs/4X/CQD8/x8APw9o+ar3DRW3Bzz/2/+p/6D/1f88AAYA9RBs+WP36hGAB2v/s/91/8T/pf9wANL/NROq+eP2Cg/7BgMAhP85//X/c/+iAI3/rxUd+kL2egwvBsEAT/8B/1QANf/ZAB//Wxg5+232uwmMBUIBE/+1/pIA7v4oAdv+2xpK/J32SwdqBPUB3/55/toAsv5gAXz+Eh1y/aH2HQUZA6YCrv46/gkBjP6HAUf++R6T/rv25QLwAVcDkv4i/k0BUf7BAfT9eiB+/y73oADrALwDe/4P/ooBMf7VAZn94yGGAJD3bP7q/1kEOv7t/XEC5v0EAs/85CJOAej3Yfzu/v4ED/7f/SYDwv39Afz73SP/AQj4P/o7/pwF6v3A/YIDkP0bAnP7pCT2AnD4M/hS/fgFv/2b/ekDgP0YAhT7UiUhBEj44fZD/WIGo/2b/X4EVP0dAkr6ySUPBRn4M/aL/MQGjf2W/eMELv0oAq/53CWOBRP4Gfbd+/4Gav1v/R0FHv0tAnH51yUoBuP3IPbJ+zMHVv1i/VkFAP1GAjn5hyXABsT3Q/ZJ+1AHRP1R/X4F5PxjAhT5+SQjB3n3l/bd+nUHR/1P/WoF3/xsAhr5mCQ8B2X33fYS+6AHTf1V/V0F6fxfAhr5JSQ3ByT3T/cv+4gHUf1R/TwF7PxrAlv5sCNgB8f2xfcx+34HRf05/SsF0fyXAm/5KSNLB/32O/g3+44HW/1d/TEF+/xdAnX54SL3BhX3pfge+3AHVf1i/WIF7/xfAjz5QSKmBkX3P/mC+3YHW/1g/TkF8Px3Apn59SF4BrL31vmI+0YHeP2G/RsFCP1bAq759iFHBir4Ofqo+zEHgP2O/Q4FJP0sAov5xyELBmv4xfq3+xYHf/2I/f8EJv0yAqr5fSH5BZP4r/vH+/oGrf3D/dQENv0zAgL6myAOBrL4E/3I+/MG6P0I/oEENf0+Aif6ux+jBev47v6D+9QGEf4k/gUEcv0NAqX6eB4fBdL4dAE++4YGEf4A/owDjv0PAjr70xzfBPH4JATd+ioGLf7z/c0Cz/34AS78RBuqBO74fQYP+7sFX/4H/gYCGv7MAQf9jRl1BCH5EAks+0MFiP4p/p8BN/7DAXz9nRfoA6D5wQty+xEFhv45/t4BPv6xAVn9jBWlA+z5Zg6b++MEjv49/sQBNP65AUP9YBMgAz76EBGQ++8Ek/5C/rgBSf6lAWL9WhGzArn66xKE+78EqP5t/tkBYv5yASX9hQ9bApv7zhSy+6UEvv6N/swBbP54AXD9tw3OAf/7qxb3+9QE3f6n/oABjv5vAf395gtoATP8Lxjq+x0F8f67/lwBr/5FAQT+KgokAXP80hgx/G8FDv/r/mEB0f4DAcD9XgjvAMD8yRlZ/J8FJ/8S/2EB8f7dANT9yQawAD/9sBqP/I4FQv9A/2kBFP/EAC3+cgXCAKP9Ixui/I0FXv9Y/ycBK/+rAD/+NwRaAN79ZRuy/HMFhv+i/00Bc/80APb9dgMxAPb9EhsL/S4Frf/o/2kBo////yP+"},"shrine":{"n":31,"raw":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY//l/9D/d/8dALv/FgAoAPn/IAC8/+H/1v7s/woAk/6WAOn/DgApACkAHwCw/7v/C/4nAAgA8v2SAM//CwBCAH8AHACf/3r/PP3XAKL/Pv2f/xsA/v9EANMAEACQ/xH/MPxuATD/IvxF/40A+P9YAC8BBgB9/6b+tfq9Ad/+TftA/3UA7v9nAJMB8/94/zj+KPk1Ahv+G/j3/nsA6/+PABwC7/9S/7j9+feFAjX9qfIB/gEB5/+1AKAC6f8s/yr9Ive8An38P+xz/QIC6P/fABQD5f8B/5/8O/ZuAiP8OebN/BkD5/8CAXoD3P/e/gj8JfW0AUf7S+B+/NgD2v8VAf0D1P+5/nX76/NHAZv64NtP/BME3/9HAXUE2f+Q/hf7BPMGATv51thj+4IE6P94Ac4E5v9N/p/6VvJrAJP45tbR+rUE5/+hAUoF3f8k/v352vHv/w/44NXc+nIE5v/KAcsF9f/O/YD5JPEs/5f3CdXi+nUE+/8TAiYG9f+v/Sb5hPAg/z/3qtRR+hUFFQBfAm8GCABx/dr4FfA//zH3EtRs+voEKgC9AgkHIQAO/T74tu+j/yD39NLt+sIEQgAiA6IHOQCo/JH34+8eAAT3TtOn+hkFZwCKA/wHYAA//DD3KfDE/6T3p9Od+lwFpwAnBFQIswCU+/P2E/Dw/zf5bdNQ+mEFxwCQBNEI4AAe+4f2ofD9/9j6fNNR+kAF/QAeBTcJFgGS+gv2+vAkAHj8NdQa+qcFJQGQBZsJUQEP+sb1RvHf/yb9wdMr+tEFWgEhBhUKnQFv+YP1T/Gu/7L8kdMg+usEfAGDBmwKuQEL+fP0sPHo/uf7O9PB+rsEpwH8BtQK3gGR+Ff0TPIu/tL6V9M5+2cFtQFCB1ML9QEu+LXzJPNw/bT5MNQ0++QFzQGbB84LFwLB9yfzyPPQ/Ef5eNQr+6wF0gHBByAMGgKh99vy"},"back":{"n":38,"raw":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+vzXAGwAVAR8AqkADAAhAC8AAQDy/9n/1PmtAQYB8QgsBmUB+v8vAJUA6f/q/2v/bff3AT4BZQ3ACmoB7v82ANcA5v+5/87+//UFAmEBWxAyD8EBrf8SAGYB7/+J/1v+LvXAAiwBHhIMEn0CiP8BAL8Bzv+k/zX+5vTwAhUBJBNbFLYCkP8CAKQByf+2/1z+5fQfAtMAbxMeFnECwP82AIQBs//g/4n+HPWAAfUAzxI7F1QC3P85ACEBu//l/7b+x/WlADwBTRFfGGUC+v84AKwA8v/S/0X/rfbI/0ABkQ+IGXQCFgApAB8AGwC8/5b/1fdQ//YAwA2UGmQCGQAXAOP/JQDN/+3/Lvma/lIBNAs6GwACOwAmAIz/VADX/7UAL/sN/lQBhgjtG3gBdQBYADn/nACX//oADv4r/isBNAUPHf4AiwCBAFr/qgBx/7YAxwFn/ugAnwBVHs4ArwDZAML/wQAf/xYA4gWS/hUBO/wLH+wA0wAVAd//6gDg/ur/7wm8/lYAdPikH9QBvwAvAXAAzgDd/nr/qw3u/m3/G/X6H5oCuQBOAdsAxQDC/gz/CBEk/93+q/HRHxwDsQCAAX8BwQDH/gr/xBMk/yn+t+5tH0YDqgB9AZMBvADI/vz+ohUs/xz+POysHkkDowBfAVsBqgDE/q3+uhZc/+j9zOomHgkDmgBSAVkBnwDM/qD+uBaN/939veqmHcMCogBbAVUBkwDF/mH+JhZf/9/9/+tmHaACmQBSAVsBqADI/rX+xRT7/uT9bO2qHXMCjgBFAWIBlwDh/sH+CBO6/lT+3u7hHcABxABkAfAAwgDJ/hL/rRBe/oP/P/GeHPcA6QAwAdb/8gDR/tn/hg1x/VQA/fSyGV8AzQDfAGH/0gAb/0cA6AmL/QYA3/hoFSUAswCRAO7+swBe/6IA9QUC/iUABv08D7AAlwBjANv+oAB//74ADgKX/pYAcwHeCB4BdAA7APH+iwCr//YAOv5d/6IACgabA1sBWwBXAJr/ZgCq/28AqPoCAOgAiApx/0ACSABsABkAOwCp/8//9/eKAAcBkA3z+z8DNgCNALYAMACB/zH/I/a0APIAWg9c+YQDOgCqAPYAOABU/8j+vvRuANsAfRAi94oEMQCwACoBIABV/3D+R/RiAPcA6RAw9gkFXgD9AFABEABj/2L+"},"home":{"n":38,"raw":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAegALADMAzP8DAPT/DAAnAEsAKgDP/zMAVwEoAG4ARf/w/6r/5f/+/6cAUACY/ycA3wJzADkAL/60/y7/vv+l/0QAEgDN/23/3QR8AFgAYfxh/5n+tP+X/08A2P8XAEH/4gcRAWcA3fnh/iT+wv+5/3oA3v/7/8/+9QvfAXMABPdy/t390f/a/5wA///I/7T+iRBDArQASvSI/gP+v/+w/2sABADC/7z+ShVfAqMACvKe/1n+V/8E/2cA1v/W/7/91xmTAtUA8e/QAJn+Df+m/toApf///yj9JB7UAicBLe0YAtH+6P6i/rkBhf8JAF38ryHyAnUBLOrcAhX/qf5Z/i4COP9jAAT8+CMGA3QBp+hQAiD/V/7k/XgC5f6vABz7aiXKAtcAF+inAR//4/03/cACpP7tAIH62SW7ArEAyOjbAOb+y/09/XUDYv4lAbD5biXEAswAtek5AKD+iv0R/WoEkv6rAHj4XCQKAx0BiuoIANv+Uv3z/GIFmv6EANf3zSKbA6MB2uqF/yz/f/2C/XEGZf6HAEH2qSAMBP4BeuqT/jX/Sf1X/ScHVv6FAL/1Wx4wBC8CZ+on/rT/Kv1e/RIIGf7QAID1GhxCBLABneqz/tQAIv1k/VsIEP7BAOj0xRl4BKkBk+vR/lcBEf1Q/XwIMP6MALr0oBe7BGYCEe1N/qEA2fwm/UUJ8f3eAJr0kBUjBc0CT+60/ej/2/yY/fgK9P2pAH3zBRQVBbICYe91/VL/wvyl/c0LXv07ASLy2RJyBIgC2O9V/U7+AP37/ZELc/1FAf7yORLSA3MCl+8b/Sv9VP0l/hEKuP0FAbDzAhLwAlsCZO/0/Cf8Tf3K/dgI4f3yAI305BFiAqACD+8v/ar7qf0T/qIHjv5kAL321xGMAkYCsO6O/dr7sf3u/dsGjP5dAIL2vhFZAlQCje4T/kn8T/1d/R8Htv4xANn22hElAgcDdO5p/mb8Rf15/c4HoP5LAMD2DxIOAiMDP+5Y/lj8T/2R/ekHhv5rAKP2eRIfAgwDAO4W/lP8NP1m/e4HeP5vAE725RIlAgsD4+28/Vn8M/19/VEIfP5bAPv17xKEAlED8O1y/WD8DP03/TcI/P0jAXz2vRKTAn4DAu51/T78E/1U/X0I7v08AZn2oRKHAlMD8e2D/Tn8D/02/SUI7f1CAbX2"}}/*END577*/;
+ const names=['spine_01','spine_02','spine_03','neck_01','head','clavicle_l','clavicle_r'];
+ const part=[0,0,0,3,3,6,9],gain=[.32,.35,.33,.39,.61,1,1];
+ const d=new THREE.Quaternion(),q=new THREE.Quaternion();
+ function bind(K){
+  const bones=names.map(n=>K.bones.find(o=>o.n===n));
+  if(bones.some(o=>!o?.qa||!o.b))return;
+  return K.gecit577={bones,inv:bones.map(o=>o.qa.clone().invert()),
+   base:new THREE.Matrix4(),shown:new THREE.Quaternion(),rot:new THREE.Quaternion(),pos:new THREE.Vector3(),
+   v:new Float32Array(12),tail:new Float32Array(6),kind:'',w:0};
+ }
+ function data(c){
+  if(!c.a){
+   const raw=atob(c.raw);
+   if(raw.length!==c.n*24)return;
+   c.a=Float32Array.from({length:c.n*12},(_,i)=>((raw.charCodeAt(i*2)|raw.charCodeAt(i*2+1)<<8)<<16>>16)/32767);
+  }
+  return c.a;
+ }
+ function clear(p){
+  if(Z===TOWN)return true;
+  if(p.lastHit<2||p.ail?.ign>0||p.hot>0||FLW.near)return false;
+  for(const e of Z.enemies){
+   if(e.dead)continue;
+   const x=p.x-e.x,z=p.z-e.z;if(x*x+z*z<(e.aggro||e.boss?225:64))return false;
+  }
+  for(const e of PROJ){
+   if(e.own==='p')continue;
+   const x=p.x-e.x,z=p.z-e.z;if(x*x+z*z<144)return false;
+  }
+  for(const e of Z.tele)if(e.own==='e'&&teleHits(e,p.x,p.z,.85))return false;
+  for(const e of Z.hazards){
+   if(e.own!=='e')continue;
+   const x=p.x-e.x,z=p.z-e.z,h=e.r+.85;if(x*x+z*z<h*h)return false;
+  }
+  return true;
+ }
+ function eligible(r,K,p){
+  return p===P&&p.cls==='sovalye'&&p.rig===r&&r.kg170===K&&K.s?.visible&&K.pin>.88&&gate180(p,r)&&
+   !IN27.on&&!SHIP176.active&&!SET.nf12&&!SET.bat&&!KOR182.reduce.matches&&SET.gecit577!==false&&!PANEL&&!VK72.cur&&!VK72.preview&&
+   !p.act&&!p.pend&&!(p.busy>0)&&!(p.hurt>0)&&!(p.mountCast>0)&&!r.gm&&!r.vA&&!r.kmPickup380&&
+   !r.ev215?.left&&!CHG10.on&&!DIN457.st&&!(DIN457.w>0)&&!(K.bakin382?.w>0)&&
+   !INP.lockE&&!INP.auto0&&!INP.forceAtk&&!INP.hold.some(Boolean)&&!INP.rDown&&!INP.mDown&&
+   !(p.moving>.09)&&!(r.st12?.lsp>.15)&&Math.hypot(INP.mv.x,INP.mv.z)<.10&&
+   !r.g15?.near&&!(r.g15?.cb>.2)&&clear(p);
+ }
+ function start(s,K,kind){
+  s.kind=kind;s.zone=Z;s.at=T;s.w=0;
+  // Keep the incoming look for a very short handoff only. Do not stack
+  // two independent spine deltas or resurrect a suspended idle afterwards.
+  const a=K.nobet572;
+  for(let i=0;i<6;i++)s.tail[i]=a?.w?a.v[i]*a.w:0;
+  if(a){a.w=0;a.kind='';a.from=a.tail=a.release=-1;}
+ }
+ function event(it,used,kind){
+  if(used||!it?.used||it.kind!==kind||Z?.kind!=='dungeon'||P?.cls!=='sovalye'||P.tpCast>0||P.tpBack>0)return;
+  const r=P.rig,K=r?.kg170;
+  if(!K?.bones||!eligible(r,K,P)||!Z.inter.includes(it)||Math.hypot(P.x-it.x,P.z-it.z)>it.r+.02)return;
+  const s=K.gecit577||bind(K);
+  if(s)start(s,K,kind);
+ }
+ function pose(s){
+  for(let i=0;i<7;i++){
+   const j=part[i],v=s.v,a=v[j],b=v[j+1],c=v[j+2],rad=Math.sqrt(a*a+b*b+c*c);
+   if(rad<1e-7)continue;
+   const half=rad*gain[i]*.5,k=Math.sin(half)/rad;
+   d.set(a*k,b*k,c*k,Math.cos(half));
+   const e=s.bones[i];
+   e.b.quaternion.multiply(q.copy(s.inv[i]).multiply(d).multiply(e.qa)).normalize();
+  }
+  s.bones[0].b.updateWorldMatrix(false,true);
+ }
+ function stop(s){
+  if(s){s.kind='';s.w=0;s.zone=null;}
+  return false;
+ }
+ function play(r,K,p){
+  let s=K.gecit577;
+  const channel=p.tpCast>0&&Z?.kind==='dungeon'?'home':p.tpBack>0&&Z===TOWN?'back':'';
+  if(!channel&&!s?.kind)return false;
+  if(!eligible(r,K,p)||!Number.isFinite(T))return stop(s);
+  if(!s){s=bind(K);if(!s)return false;}
+  if(s.zone!==Z||s.at>T)stop(s);
+  let age,dur;
+  if(channel){
+   // Read native remaining time; do not hook townPortal, zone switches,
+   // loader or cooldown. Do not jump into a channel after an interruption.
+   age=2.5-(channel==='home'?p.tpCast:p.tpBack);dur=2.5;
+   if(s.kind!==channel){
+    if(age>.16)return stop(s);
+    start(s,K,channel);
+   }
+  }else{
+   if(s.kind!=='shrine'&&s.kind!=='chest')return stop(s);
+   age=T-s.at;dur=s.kind==='chest'?1.16:1.43;
+  }
+  if(age<0||age>=dur)return stop(s);
+  const c=clips[s.kind],a=data(c);
+  if(!a)return stop(s);
+  const f=(c.n-1)*age/dur,ix=Math.min(c.n-2,Math.floor(f)),u=f-ix;
+  const carry=1-ease180(age/.15);
+  s.w=ease180(age/.115)*ease180((dur-age)/(channel?.45:.30));
+  for(let j=0;j<12;j++){
+   const k=ix*12+j;
+   s.v[j]=s.w*(a[k]+(a[k+12]-a[k])*u)+(j<6?carry*s.tail[j]:0);
+  }
+  s.base.copy(s.bones[2].b.matrixWorld);s.applied=true;
+  pose(s);
+  return true;
+ }
+ // As in 417, 388's back mount is a render attachment below elbowL.
+ // Save the local transform without this motion for the next native 77
+ // pose limiter. The draw itself keeps the actual captured spine mount.
+ const offset=new THREE.Matrix4(),inv=new THREE.Matrix4(),local=new THREE.Matrix4(),scale=new THREE.Vector3();
+ function retain(r){
+  const s=r?.kg170?.gecit577;
+  if(!s?.applied)return;
+  s.applied=false;
+  const g=r.shield,m=g&&SIRTKALKAN388.state.get(g);
+  if(!m?.active||m.bone!==s.bones[2].b)return;
+  offset.copy(s.base).multiply(inv.copy(m.bone.matrixWorld).invert());
+  local.copy(g.parent.matrixWorld).invert().multiply(offset).multiply(SIRTKALKAN388.world);
+  local.decompose(s.pos,s.rot,scale);s.shown.copy(g.quaternion);s.shield=g;
+ }
+ function restore(r){
+  const s=r?.kg170?.gecit577,g=s?.shield;
+  if(!g)return;
+  s.shield=null;
+  if(g!==r.shield||!SIRTKALKAN388.state.get(g)?.active||!g.quaternion.equals(s.shown))return;
+  g.quaternion.copy(s.rot);g.position.copy(s.pos);g.updateMatrix();
+ }
+ return {play,event,retain,restore};
+})();
+{
+ const chest577=openChest,shrine577=useShrine;
+ openChest=function(it){
+  const used=it?.used,out=chest577.apply(this,arguments);
+  GECIT577.event(it,used,'chest');return out;
+ };
+ useShrine=function(it){
+  const used=it?.used,out=shrine577.apply(this,arguments);
+  GECIT577.event(it,used,'shrine');return out;
+ };
+ // 572 already routes only the local Knight after the foot solver and
+ // before native equipment. Give actual interactions priority over idles.
+ if(typeof NOBET572!=='undefined'){
+  const idle=NOBET572.play,draw=u170,step=updatePlayerVisual;
+  u170=function(r){
+   const value=draw.apply(this,arguments);
+   if(r===P?.rig&&P?.cls==='sovalye')GECIT577.retain(r);
+   return value;
+  };
+  updatePlayerVisual=function(){
+   if(P?.cls==='sovalye')GECIT577.restore(P.rig);
+   return step.apply(this,arguments);
+  };
+  NOBET572.play=function(r,K,p){
+   if(!GECIT577.play(r,K,p))return idle.apply(this,arguments);
+  };
+ }
+}
+
+/* 578 · Six independent town motion sources, additive only.
+   Motion capture: Open Motion Project, ACCAD / The Ohio State University.
+   https://accad.osu.edu/research/motion-lab/mocap-system-and-data
+   CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+   Forward kinematics, projected upper-body vectors, bounded additive milliradians,
+   resampled time; no source root translation, fingers, legs, or route changes. */
+{
+ const clips578=Object.freeze({
+  Bodil:{...{"mode":"stir","id":"Female1_A03_Swing","frames":[0,435],"hz":30.0,"dur":14.5,"sha":"5fe887cd4c60081e9341afd08ef04604aee85b3f56030abf44cb09bb56738895"},q:new Int16Array([6,4,2,-1,-8,6,-5,9,0,3,-29,8,-5,4,-64,-3,-3,55,2,-34,-34,-161,-3,-9,151,53,16,-5,-189,-20,-66,230,170,101,17,-38,-40,-58,203,170,239,76,188,-10,0,-100,121,6,59,220,29,0,-24,111,10,22,206,38,4,93,12,-16,9,63,33,1,205,-170,27,-6,-191,-2,76,230,-170,35,3,-141,28,118,230,-170,-17,134,-168,-7,-34,230,129,105,14,-66,-33,-102,230,170,181,34,157,-15,-15,-67,170,-7,44,220,3,9,-183,131,-3,6,216,6,7,-230,94,-39,-20,20,2,-27,-61,156,0,-19,-21,-18,-24,131,166,63,30,48,-7,-1,66,76,60,21,46,4,10,12,44,18,8,40,7,19,22,11,13,8,24,12,16,21,-15,9,-3,33,-1,18,3,7,6,8,35,4,8,30,-4,3,-5])},
+  Hrefna:{...{"mode":"work","id":"Female1_A06_LiftBox","frames":[0,251],"hz":30.0,"dur":8.367,"sha":"ef02cc12a50dd445d1ffd55661bb28f4fa7d00f0c542d11e0efe2d9fac1fea05"},q:new Int16Array([-8,7,-1,31,-3,13,-12,3,-8,0,-11,-2,1,7,-8,2,-1,20,24,-9,-4,3,3,0,-13,21,8,-9,14,3,1,-2,22,-9,-20,25,11,2,-31,19,-274,-227,14,12,1,-73,34,-380,-380,60,17,5,-230,-19,-380,-380,87,2,3,-230,-49,-380,-380,119,27,-8,-230,-67,-380,-380,122,27,-1,-230,-69,-380,-380,111,28,8,-230,-71,-380,-380,165,23,2,-230,-49,-380,-380,194,37,14,-191,-40,-380,-380,220,14,22,-77,-58,123,206,220,13,4,-100,-27,203,222,220,42,22,-48,43,105,86,220,29,40,54,51,52,37,220,19,36,96,55,46,40,220,16,29,95,61,48,55,220,23,35,89,-10,52,42,220,23,33,48,-7,45,55,220,27,23,-156,-41,80,84,220,14,5,-200,-10,94,119,134,8,-1,14,28,-5,8])},
+  Isolf:{...{"mode":"read","id":"Female1_A02_SwayT2","frames":[0,478],"hz":30.0,"dur":15.933,"sha":"65555d3750f85fd76613143f0c3a6db5e6618b5942b6926bb69ccd191dc822ab"},q:new Int16Array([11,-4,-1,-24,-5,27,9,-3,-3,-3,-12,-3,-11,8,-14,1,-4,-4,-2,1,-4,-22,2,-35,21,49,3,-2,-31,1,-58,53,127,-11,-19,-27,-13,-87,64,170,15,-72,-30,-28,-72,70,170,-1,-35,-46,9,-29,156,-17,-10,-26,-81,9,36,126,-170,-10,-56,-36,22,128,-76,-170,-83,13,-47,21,133,-20,-170,-79,10,-58,10,132,20,-170,-60,9,-43,1,41,157,-170,238,252,-35,19,-79,112,134,380,124,-47,14,-144,100,170,380,14,-73,-8,-180,146,170,380,-44,-74,-33,-113,230,170,380,4,-58,21,-5,230,170,277,180,-57,85,99,230,-170,127,291,-51,95,163,230,-170,39,304,-35,20,140,104,-170,32,120,-36,-14,-18,83,-83,104,8,-13,6,-13,42,35,26,8,-27,5,6,56,-5,0,-5,-15,11,-4,53,1,14,6])},
+  Bram:{...{"mode":"carry","id":"Male1_B20_WalkWithBox","frames":[0,170],"hz":30.0,"dur":5.667,"sha":"4a1374b550f290eec620ed43a0cf2f03a44c6c39f1eb080377edb331e790d2fb"},q:new Int16Array([-17,-7,27,37,-1,-12,-2,8,7,-7,-3,5,15,-5,40,1,-53,-22,25,6,-3,7,32,-78,15,83,13,-36,25,85,-82,-24,110,24,19,4,110,-45,-6,44,-33,-1,-20,124,-51,8,24,-14,2,0,89,-63,7,24,12,3,9,32,-60,0,56,25,-30,13,40,-55,-25,73,38,0,-8,117,-54,9,69,-48,-4,-23,128,-77,13,76,-55,-6,-21,90,-72,42,51,-16,7,1,24,-77,-3,72,3,-50,9,24,-65,-26,78,28,-4,12,77,-50,-21,101,-52,-2,16,113,-77,-7,107,-72,6,-6,113,-63,30,47,11,5,1,34,-77,2,72,29,-37,1,36,-77,12,90,42,-29,6,91,-48,33,83,-35,-24,-11,118,-56,28,67,-64,-9,-6,114,-60,14,39,6,12,-5,71,-83,16,66,19,-41,-6,42,-72,11,103,53,-31])},
+  Corvin:{...{"mode":"move-in","id":"Male2_B1_StandToWalk","frames":[0,434],"hz":120.0,"dur":3.617,"sha":"deb6cf43aa2faaaccd734853dff8567736a49126e1263aee532478d49beea7c6"},q:new Int16Array([-7,0,-3,4,-17,1,8,2,0,-2,-7,6,0,-2,2,0,-2,17,9,0,-1,-8,0,7,22,-24,7,8,3,0,8,-10,-27,0,6,10,0,7,7,-23,16,13,15,-9,5,34,-17,21,36,38,-3,5,39,-8,7,71,47,17,14,39,-21,-25,111,49,45,4,66,-32,-34,137,42,73,13,70,-42,12,131,49,41,1,77,-30,74,82,60,-25,5,73,-7,147,14,63,-76,3,66,39,188,-69,59,-76,10,70,26,151,-51,38,-22,-5,89,21,90,53,38,37,2,92,-4,27,146,18,78,0,111,-28,-24,211,12,66,10,105,-38,21,167,24,0,11,103,-6,83,79,35,-62,12,69,8,151,-43,18,-86,13,68,4,158,-86,30,-17,12,96,12,83,26,44,35,6,87,-14,-16,128,12,80,10,116,-36,-76,196])},
+  Bryn:{...{"mode":"move-out","id":"Female1_B02_WalkToStand","frames":[0,165],"hz":30.0,"dur":5.5,"sha":"9a82df427de32c52034fe2bbfb8a7cd4332efd6b8f37ae9818ed7027bb881a3e"},q:new Int16Array([-40,72,-21,46,88,116,-23,15,-48,-11,-26,15,2,10,32,42,88,-27,-170,-211,55,38,106,133,-34,-170,-275,143,8,115,130,-12,-170,-165,122,54,26,58,-29,-111,9,-47,37,-31,21,-41,-37,50,-134,23,-24,8,-69,-74,-20,-39,22,78,95,-58,-170,-210,85,7,122,127,-65,-170,-282,150,4,94,111,-51,-170,-165,72,37,8,49,-15,-103,36,-99,3,-32,21,-10,-56,49,-95,-5,6,28,18,-75,-145,12,16,88,83,34,-170,-321,107,2,144,92,37,-170,-335,133,1,108,81,32,-155,-132,33,39,50,53,-7,-108,-3,-74,3,48,70,-26,-159,-42,-38,-7,52,73,-30,-170,-131,72,-5,55,91,-21,-170,-134,81,-5,53,91,-42,-170,-69,47,-8,49,83,-17,-170,-53,48,1,49,81,-21,-170,-72,63,-12,63,90,-13,-170,-71,48])},
+ });
+ const stock578=pose29,state578=new WeakMap(),rm578=matchMedia('(prefers-reduced-motion: reduce)');
+ const sample578=(q,p,i)=>{const j=Math.min(23,Math.floor(p)),f=p-j;return (q[j*7+i]+(q[(j+1)*7+i]-q[j*7+i])*f)*.001;};
+ pose29=function(o,dt){
+  const c=clips578[o?.n],r=o?.rig;
+  if(!c||!r||HK29.by[o.n]!==o)return stock578.apply(this,arguments);
+  let w=state578.get(o);
+  if(w?.on){for(let i=0;i<w.b.length;i++)w.b[i].quaternion.copy(w.s[i]);w.on=false;}
+  const result=stock578.apply(this,arguments);
+  if(!dt||Z!==TOWN||MODE!=='play'||!P||P.dead||!o.vis||o.hid||o.talk||o.sz28||DLG.on||PANEL||
+     SET.motion180===false||SET.nf12||SET.bat||rm578.matches||!r.chest||!r.head||!r.armL||!r.armR||
+     (P.x-o.x)**2+(P.z-o.z)**2>121){if(w){w.clock=0;w.prev=null;w.active=false;}return result;}
+  if(!w||w.r!==r){
+   const b=[r.chest,r.head,r.armL,r.armR];w={r,b,s:b.map(b=>b.quaternion.clone()),prev:null,clock:0,active:false};state578.set(o,w);
+  }
+  const move=o.m==='walk'&&(o.mv||0)>.10;
+  const enter=c.mode==='move-in',exit=c.mode==='move-out',carry=c.mode==='carry';
+  const live=enter?move:exit?!move:carry?move&&!!o.carry:!move&&o.a===c.mode;
+  if(!live){w.clock=0;w.active=false;}
+  else if(w.prev!==live){w.clock=0;w.active=!(enter||exit)||w.prev===false;}
+  w.prev=live;
+  if(!w.active)return result;
+  w.clock+=Math.min(dt,.067);
+  const span=enter?1.65:exit?1.9:carry?4.4:c.mode==='read'?9:6.7;
+  const t=(enter||exit)?w.clock/span:(w.clock%span)/span;
+  if(t>=1){w.active=false;return result;}
+  const p=t*24,a=Math.min(1,t*9,(1-t)*8)*.76;
+  const q=i=>sample578(c.q,p,i)*a;
+  for(let i=0;i<w.b.length;i++)w.s[i].copy(w.b[i].quaternion);
+  w.on=true; r.chest.rotation.x+=q(0);r.chest.rotation.y+=q(1);r.chest.rotation.z+=q(2);
+  r.head.rotation.x+=q(3);r.head.rotation.z+=q(4);
+  // Hands continue to hold the crate, jobs keep their existing workspace, legs never change.
+  if(!carry){r.armL.rotation.x-=q(5);r.armR.rotation.x-=q(6);}
+  return result;
+ };
+}
+
+/* 579 · Köz Öfkesi ve iki sınıfın beceri oyunculuğu. Zaman kaynağı oyun saati.
+   Nara'nın kalan süresi tek otorite. Sancak, bekleme ve süre değiştiricileri korunur. */
+const KOR579=(()=>{
+ // Işık rengi, çıkış biçimi, temas perdesi (Hz), gövde yayı, dönüş, darbe itkisi.
+ const book={
+  s_yarma:[0xffba69,'cut',122,.13,.28,1.3],
+  s_ezici:[0xff9133,'split',74,.38,.13,1.9],
+  s_nara:[0xff5717,'rise',87,-.34,.12,0],
+  s_hamle:[0xff7322,'burst',85,.32,-.18,2.1],
+  s_kasirga:[0xffc38c,'coil',143,.12,.37,1.08],
+  s_alev:[0xff4816,'fan',114,.15,-.29,1.65],
+  s_kalkan:[0xf7dba1,'lance',91,.29,.24,2.25],
+  s_deprem:[0xd89056,'fault',61,.42,.09,2.25],
+  s_kanli:[0xff293f,'cut',108,.18,-.33,1.5],
+  s_demir:[0x9fbdce,'shell',185,.13,.05,0],
+  s_kilic:[0xffad32,'lance',208,-.14,.36,1.45],
+  s_yeryarigi:[0xff5225,'split',82,.34,-.15,1.05],
+  s_totem:[0xffca81,'rise',78,.23,.18,1.32],
+  s_gok:[0xb0ceff,'fork',94,.32,.05,1.96],
+  s_zincir:[0xff6814,'fork',165,.08,-.26,1.22],
+  s_kiyamet:[0xff4216,'crown',57,-.32,.16,2.45],
+  c_kivilcim:[0x8bcbff,'fork',362,.09,.19,1.35],
+  c_atestopu:[0xff5c18,'burst',101,.21,-.27,1.85],
+  c_buzhalka:[0x99edff,'crown',283,-.19,.18,1.44],
+  c_zincir:[0xb38dff,'fork',425,.12,-.24,1.28],
+  c_buzmizrak:[0x65dfff,'lance',532,.16,.33,1.65],
+  c_alevduvar:[0xff8326,'rise',138,-.11,.16,1.04],
+  c_isin:[0x86caff,'coil',314,.16,-.32,1.5],
+  c_kar:[0xceeaff,'snow',612,-.23,-.17,1.05],
+  c_yorunge:[0xe2aaff,'coil',479,.04,.38,1.05],
+  c_goktasi:[0xff4512,'fault',66,-.38,-.08,2.45],
+  c_ejder:[0xff992a,'fan',132,.31,.12,1.65],
+  c_buzkalkan:[0x67bddb,'shell',386,-.12,-.15,0],
+  c_tesla:[0x9b84ff,'rise',241,.23,.14,1.22],
+  c_yildirim:[0xe3d6ff,'fork',195,-.29,.27,1.38],
+  c_atesyag:[0xff8133,'snow',93,-.18,-.26,1.16],
+  c_sifir:[0xd0ffff,'crown',648,-.35,.06,1.8]
+ };
+ for(const row of Object.values(book)){
+  const h=row[0];row.push([(h>>16)/255,(h>>8&255)/255,(h&255)/255]);
+ }
+ const active=()=>MODE==='play'&&!!P&&!P.dead&&Z?.kind==='dungeon'&&(P.cls==='sovalye'||P.cls==='cadi');
+ const rage=()=>P?.cls==='sovalye'&&P.buff?.nara>0&&!P.dead;
+ const effects=()=>!SET.nf12&&FX13.on&&fxLv110()>0&&VURUS428.lv()>0;
+ const quiet=()=>KOR182.reduce.matches||SET.shake===false;
+ const sound=()=>SET.sound&&AU.ctx?.state==='running';
+ const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+ // skillInst has already applied the ordinary 1.30 war cry bonus.
+ // Snapshot fire with the cast so projectiles don't gain or lose it in flight.
+ function imbue(s){
+  if(!s?.atk||!s.pk||!book[s.key]||s.cosm||!rage()||s.kor579)return s;
+  const p=s.pk,base=(p.phys||0)+(p.cold||0)+(p.fire||0)+(p.light||0);
+  if(base>0){
+   p.fire=(p.fire||0)+base*(3/1.3-1);
+   s.total=base*3/1.3;
+   s.ign=Math.max(s.ign||0,.72);s.kor579=true;
+  }
+  return s;
+ }
+ const orange=[1,.27,.025],gold=[1,.79,.32],white=[1,.94,.79];
+ let nextSound=-1,nextFire=-1,lastHit=-1,nextFx=-1,nextDebris=-1;
+ function voice(row,el,hot,hit){
+  if(!sound()||hit&&T<nextSound)return;
+  const f=row[2],v=hot?1:hit?.71:.42;
+  if(hit)nextSound=T+(LOW?.115:.079);
+  // Attack, body, and a delayed low tail. No gain tripling on phone speakers.
+  tone(f,.16,'triangle',.105*v,f*.43);
+  if(hot||el==='fire'){
+   nz(.31,920,.16*v,.72,135,'lowpass');
+   nz(.065,3250,.075*v,1.6,880,'bandpass',.033);
+  }else if(el==='cold'){
+   tone(f*3.7,.24,'sine',.052*v,f*2.83,.026);
+   nz(.12,4600,.065*v,2.2,1900,'highpass');
+  }else if(el==='light'){
+   nz(.074,5900,.11*v,1.4,1600,'bandpass');tone(f*2,.092,'sawtooth',.034*v,f,.019);
+  }else nz(.09,2450,.104*v,2.5,520,'bandpass');
+  if(hit||hot)tone(hot?108:86,.32,'sine',.21*v,38,.034);
+ }
+ // One bounded particle pass. At impact the same pattern is anchored on the
+ // actual target, including chained, delayed, and area impacts.
+ function plume(row,x,y,z,face,hot,contact){
+  if(!effects()||quiet())return;
+  const form=row[1],n=LOW?6:hot?21:contact?13:10;
+  const dx=Math.sin(face),dz=Math.cos(face);
+  for(let i=0;i<n;i++){
+   const u=i/(n-1),k=i%3,a=u*6.2832+face;
+   let f=0,l=0,h=0,s=0,v=0,b=0;
+   switch(form){
+    case 'cut':l=(u-.5)*1.7;f=.39-l*l*.46;v=1.6+k;b=(u-.5)*5;break;
+    case 'split':f=u*1.26;l=(i%2?1:-1)*.17*u;v=1+4*u;b=l*11;break;
+    case 'rise':l=(u-.5)*1.1;v=3.4+k;h=k*.14;break;
+    case 'burst':s=5*Math.sin(a);b=5*Math.cos(a);v=k+1;break;
+    case 'coil':l=.68*Math.sin(a);f=.68*Math.cos(a);h=u*.7;s=-l*6;b=f*6;v=1.3;break;
+    case 'fan':s=5*Math.cos(u-.5);b=(u-.5)*7;v=k*.52;break;
+    case 'lance':f=u*.97;l=.085*Math.sin(a*2);s=6;v=.5+k*.4;break;
+    case 'fault':s=3*Math.sin(a);b=3*Math.cos(a);v=3+k*1.6;h=-.34;break;
+    case 'shell':f=.56*Math.sin(a);l=.56*Math.cos(a);v=2.8;h=.26*k;s=-f;b=-l;break;
+    case 'fork':f=u*.78;l=.19*Math.sin(i*4.3);h=.37*u;b=l*12;v=2-4*u;s=2;break;
+    case 'crown':f=.72*Math.sin(a);l=.72*Math.cos(a);s=3*f;b=3*l;v=2.5+2*k;break;
+    case 'snow':l=1.35*Math.sin(a);f=1.35*Math.cos(a);h=1.4+u*.84;v=-4-k;s=-1;break;
+   }
+   PA.emit(x+dx*f+dz*l,y+h,z+dz*f-dx*l,dx*s+dz*b,v,dz*s-dx*b,.22+.056*k,
+    (hot?.123:.086)*(1+.21*k),hot?(k?orange:gold):k?row[6]:white,4,1.9,form==='rise'?-.94:1.1);
+  }
+ }
+ // Add only the extra impulse for this contact. Scaling accumulated velocity
+ // would launch an enemy farther on every hit of a whirl or persistent zone.
+ const prior=new WeakMap();
+ function measure(e,s){
+  if(!e?.kb||!book[s?.key]||s.cosm||s.call||!active())return;
+  let v=prior.get(e);if(!v){v={};prior.set(e,v);}
+  v.s=s;v.x=e.kb[0];v.z=e.kb[1];
+ }
+ function impulse(e,s,o,row,hot){
+  if(!e.kb||e.boss||e.lord||e.pvp!=null||e.gone||isPuppet(e)||e.ail?.frozen>0)return;
+  const dx=e.x-(o?.fx??P.x),dz=e.z-(o?.fz??P.z),len=Math.hypot(dx,dz);
+  const v=prior.get(e);
+  if(!v||v.s!==s)return;
+  const burst=hot&&!s.sk?.tags?.includes('dot')&&!s.sk?.tags?.includes('totem')&&s.sk?.a!=='whirl';
+  const factor=row[5]*(burst?3.6:1);
+  if(!(factor>1))return;
+  const ux=len>.001?dx/len:Math.sin(P.face),uz=len>.001?dz/len:Math.cos(P.face);
+  const projected=(e.kb[0]-v.x)*ux+(e.kb[1]-v.z)*uz;
+  const base=projected>.01?projected:(o?.kb||(s.atk?2.5:1.2));
+  const push=base*(factor-1)*(e.mid?.55:1);
+  const vx=ux*push,vz=uz*push;
+  if(e.dead){
+   if(!quiet()&&e.fling){
+    const extra=Math.min(1,Math.max(0,23-Math.hypot(e.dvx||0,e.dvz||0))/push);
+    e.dvx=(e.dvx||0)+vx*extra;e.dvz=(e.dvz||0)+vz*extra;
+   }
+   return;
+  }
+  const cap=burst?36:13;
+  const old=Math.hypot(e.kb[0],e.kb[1]);
+  const mag=Math.min(1,Math.max(0,cap-old)/Math.max(.01,push));
+  e.kb[0]+=vx*mag;e.kb[1]+=vz*mag;
+ }
+ function scatter(e,face,crit){
+  if(!effects()||quiet()||!GORE437.lv()||e.boss||e.lord||e.pvp!=null||isPuppet(e)||T<nextDebris||DEB.length>90)return;
+  const k=e.d?.rig||e.rig?.kind;
+  if(k==='wraith'||k==='golem'||k==='skel'||e.ail?.frozen>0)return;
+  nextDebris=T+(LOW?.31:.17);
+  const n=GORE437.lv()===1||LOW?2:crit||e.dead?5:4;
+  for(let i=0;i<n;i++){
+   const a=face+(i-(n-1)/2)*.55,speed=3.4+(i%3)*1.15;
+   spawnDebris(e.x,.79,e.z,Math.sin(a)*speed,2.2+i*.66,Math.cos(a)*speed,'gore',0x721917);
+  }
+ }
+ function hit(e,s,dmg,crit,o){
+  const row=book[s?.key];
+  if(!row||!active()||!e||s.cosm||s.call||s.fin436||!(dmg>0)||NET.cosm)return;
+  const hot=!!s.kor579,face=Math.atan2(e.x-P.x,e.z-P.z);
+  impulse(e,s,o,row,hot);
+  if(hot){lastHit=T;scatter(e,face,crit);}
+  voice(row,s.sk?.el,hot,true);
+  if(T>=nextFx){
+   nextFx=T+(LOW?.095:.044);
+   plume(row,e.x,.84,e.z,face,hot,true);
+  }
+ }
+ let cast=null;
+ function start(i){
+  if(!active())return;
+  const id=P.load[i],row=book[id];if(!row)return;
+  cast={row,id,stamp:P.actStamp,player:P,rig:P.rig,zone:Z};
+  const cry=id==='s_nara',hot=cry||rage()&&SKILLS[id].tags.includes('attack');
+  if(cry){
+   lastHit=-1;nextFire=T+.25;
+   if(sound()){playS('el_rage',.84);nz(.67,220,.22,.74,1610,'lowpass');}
+  }
+  voice(row,SKILLS[id].el,hot,false);
+  plume(row,P.x,.77,P.z,P.face,hot,false);
+ }
+ const q=new THREE.Quaternion(),q2=q.clone(),delta=q.clone(),euler=new THREE.Euler();
+ const dir=new THREE.Vector3(),axis=dir.clone(),up=dir.clone(),startPoint=dir.clone(),tip=dir.clone();
+ function aim(b,end,x,y,z,w){
+  if(!b||!end||!w)return;
+  b.getWorldQuaternion(q);
+  dir.set(x,y,z).normalize().applyQuaternion(q.invert());
+  axis.copy(end.position).normalize();
+  delta.setFromUnitVectors(axis,dir);
+  b.quaternion.multiply(q2.identity().slerp(delta,w)).normalize();
+
+ }
+ function phase(){
+  if(!cast||cast.player!==P||cast.zone!==Z||cast.stamp!==P.actStamp||P.actSk!==SKILLS[cast.id]||
+    !P.act||P.roll>0||P.act==='rollstrike'||P.hurt>0||!(P.actDur>0))return -1;
+  return clamp(TEMAS272.phase(P)/P.actDur,0,1);
+ }
+ function pose(r,K,p){
+  if(!cast||p!==P||cast.rig!==r||!active()||!K?.s?.visible||!K.bones||quiet()||r.gm)return;
+  const u=phase();if(u<=0||u>=1)return;
+  const bones=K.kor579||(K.kor579=Object.fromEntries(K.bones.map(o=>[o.n,o.b])));
+  const chest=bones.spine_02;if(!chest)return;
+  const row=cast.row,cry=cast.id==='s_nara';
+  const peak=clamp((p.actContact07||p.actDur*.49)/p.actDur,.29,.74);
+  const prep=Math.sin(Math.PI*clamp(u/peak,0,1));
+  const drive=Math.sin(Math.PI*clamp((u-peak*.72)/(1-peak*.72),0,1));
+  const k=drive-.72*prep,weight=smooth(u/.34)*smooth((1-u)/.23);
+  chest.quaternion.multiply(q.setFromEuler(euler.set(cry?-.22*weight:row[3]*k*.61,row[4]*k*.71,row[4]*prep*.27,'YXZ')));
+
+  const dx=Math.sin(p.face),dz=Math.cos(p.face);
+  if(cry){
+   // KG170 maps the right-hand grip to the GLB's left arm.
+   aim(bones.upperarm_l,bones.lowerarm_l,.31*dz+.17*dx,.93,-.31*dx+.17*dz,weight);
+   aim(bones.lowerarm_l,bones.hand_l,.19*dx,1,.19*dz,weight);
+   aim(bones.upperarm_r,bones.lowerarm_r,-.8*dz+.28*dx,-.48,.8*dx+.28*dz,weight*.73);
+   if(bones.head)bones.head.quaternion.multiply(q.setFromEuler(euler.set(-.24*weight,0,0)));
+  }else if(p.cls==='cadi'){
+   const rise=row[1]==='rise'||row[1]==='snow'||row[1]==='crown'||row[1]==='fault';
+   const side=row[1]==='shell'||row[1]==='coil'?.82:row[4];
+   aim(bones.upperarm_l,bones.lowerarm_l,dx+dz*side,rise?.78:-.22,dz-dx*side,drive*.54);
+   aim(bones.lowerarm_l,bones.hand_l,dx*.85,rise?1.4:.16+prep,dz*.85,drive*.62);
+   aim(bones.lowerarm_r,bones.hand_r,dx*.51-dz*side,.44+prep,dz*.51+dx*side,weight*.46);
+  }
+  chest.updateWorldMatrix(true,true);
+ }
+ // A single reusable camera-facing ribbon. Both ends are sampled after grip IK;
+ // fire rises in world space even when the sword goes horizontal.
+ let flame=null;
+ function makeFlame(){
+  const geo=new THREE.PlaneGeometry(1,1,4,32);
+  const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+   side:THREE.DoubleSide,uniforms:{base:{value:startPoint},endP:{value:tip},clock:{value:0},power:{value:0},front:{value:0}},
+   vertexShader:`uniform vec3 base,endP;uniform float clock,power;
+    varying vec2 v;
+    void main(){
+     v=uv;float u=uv.y;
+     vec3 ray=endP-base;
+     vec3 side=cross(ray,cameraPosition-base);
+     side/=max(.001,length(side));
+     float w=(.23+.15*power)*(.9+.1*sin(u*16.-clock*8.));
+     vec3 p=mix(base,endP,u)+side*(uv.x*2.-1.)*w;
+     p.y+=abs(uv.x-.5)*(.42+.17*sin(27.*u-clock*9.));
+     gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+    }`,
+   fragmentShader:`uniform float clock,power,front;varying vec2 v;
+    void main(){
+     float wave=sin(19.*v.y-clock*9.)*.12+sin(43.*v.y-clock*13.)*.07;
+     float x=abs(v.x*2.-1.+wave);
+     float tongue=.68+.16*sin(29.*v.y-clock*9.+3.*v.x)+.13*cos(18.*v.x+7.*v.y-clock*5.);
+     float edge=1.-smoothstep(.04,tongue,x);
+     float core=1.-smoothstep(.015,.24,x);
+     float a=smoothstep(0.,.07,v.y)*(1.-smoothstep(.9,1.,v.y))*(1.-smoothstep(front,front+.08,v.y));
+     gl_FragColor=vec4(mix(vec3(1.,.135,.012),vec3(1.,.92,.43),core),a*edge*(.87+.35*power));
+    }`});
+  const m=new THREE.Mesh(geo,mat);m.name='Köz Öfkesi';m.frustumCulled=false;m.renderOrder=8;return m;
+ }
+ let tilted=null;
+ const before=q.clone(),afterLift=q.clone();
+ function restore(){
+  if(tilted&&tilted.quaternion.equals(afterLift)){tilted.quaternion.copy(before);tilted.updateWorldMatrix(true,false);}
+  tilted=null;
+ }
+ function hide(){
+  restore();if(flame?.parent)flame.removeFromParent();
+ }
+ // A single moving spell focus on the free palm, even with a staff equipped.
+ let focus=null;
+ function charge(r){
+  const u=cast&&cast.rig===r&&active()&&P.cls==='cadi'?phase():-1;
+  if(!(u>0&&u<.92)||!r.handL||r.kgw||quiet()||!effects()){
+   if(focus?.parent)focus.removeFromParent();
+   return;
+  }
+  if(!focus){
+   const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{hue:{value:new THREE.Vector3()},clock:{value:0},mode:{value:0},energy:{value:0}},
+    vertexShader:`varying vec2 v;void main(){v=2.*uv-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 v;uniform vec3 hue;uniform float clock,mode,energy;
+     void main(){
+      float r=length(v),a=atan(v.y,v.x+.00001),k=clock;
+      float rays=pow(abs(cos(3.*a+k)),14.);
+      float d=r-.44;
+      if(mode<.5)d+=.086*sin(5.*a-5.*k+4.*r)+.06*sin(9.*a+9.*k);
+      else if(mode<1.5)d+=.065*abs(sin(3.*a+k))-.31*rays;
+      else d+=.074*sin(7.*a+k*13.)+.062*cos(17.*a-k*21.)+.029*sin(41.*a);
+      float arc=1.-smoothstep(.012,.072,abs(d));
+      float glow=pow(max(0.,1.-r),2.);
+      float core=1.-smoothstep(.025,.17,r);
+      gl_FragColor=vec4(mix(hue,vec3(1.),core+.28*arc),energy*(arc*.84+glow+core));
+     }`});
+   focus=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);
+   focus.name='Fırtına odağı';focus.renderOrder=8;
+  }
+  if(!focus.parent)scene.add(focus);
+  const f=focus.material.uniforms,el=P.actSk.el;
+  const k=smooth(u/.26)*smooth((.92-u)/.46);
+  f.clock.value=T;f.energy.value=k;f.hue.value.fromArray(cast.row[6]);
+  f.mode.value=el==='fire'?0:el==='cold'?1:2;
+  r.handL.getWorldPosition(focus.position);
+  focus.position.y+=.095;
+  camera.getWorldQuaternion(focus.quaternion);
+  focus.scale.setScalar((.29+.56*k)*(1+.08*Math.sin(T*17)));
+ }
+ function blade(r,sample){
+  if(focus?.parent||cast&&P?.cls==='cadi')charge(r);
+  restore();
+  if(!active()||!rage()||!r||r!==P.rig||!r.weapon?.visible||r.weapon.parent!==r.handR||r.kgw||P.riding){hide();return;}
+  if(!effects()){hide();return;}
+  const w=r.weapon,u=cast?.id==='s_nara'?phase():-1;
+  const lift=u>0&&!quiet()?smooth(u/.34)*smooth((1-u)/.23):0;
+  w.updateWorldMatrix(true,false);
+  const point=sample(w,r.wm10==='spear'?3:0).tip;
+  if(lift>0){
+   tilted=w;before.copy(w.quaternion);
+   w.getWorldQuaternion(q);
+   up.set(.17*Math.sin(P.face),1,.17*Math.cos(P.face)).normalize().applyQuaternion(q.invert());
+   delta.setFromUnitVectors(axis.copy(point).normalize(),up);
+   w.quaternion.multiply(q2.identity().slerp(delta,lift));afterLift.copy(w.quaternion);
+   w.updateWorldMatrix(true,true);
+  }
+  startPoint.copy(point).multiplyScalar(.065).applyMatrix4(w.matrixWorld);
+  tip.copy(point).applyMatrix4(w.matrixWorld);
+  if(!flame)flame=makeFlame();
+  if(!flame.parent)scene.add(flame);
+  const f=flame.material.uniforms,calm=quiet();
+  f.clock.value=calm?0:T;
+  f.power.value=calm?0:Math.max(lift,1-clamp((T-lastHit)/.22,0,1));
+  f.front.value=u>=0?smooth((u-.05)/.54):1;
+  if(lift>.97&&!calm&&!cast.flared){
+   cast.flared=true;
+   plume(cast.row,tip.x,tip.y-.23,tip.z,P.face,true,false);
+  }
+  if(T>=nextFire){
+   nextFire=T+(LOW?.115:.054);
+   if(!calm){
+    for(let j=0;j<(LOW?2:5);j++){
+     const v=(j+.5)/5,a=13*T+j*2.4;
+     dir.lerpVectors(startPoint,tip,((v+T*.62)%1)*f.front.value);
+     PA.emit(dir.x,dir.y,dir.z,.32*Math.sin(a),1.03+v,.32*Math.cos(a),.23+.12*v,.086+.044*v,j%2?gold:orange,-1.8,1,-.94);
+    }
+   }
+  }
+ }
+ let crackle=-1;
+ function tick(){
+  if(cast&&(!active()||cast.zone!==Z||cast.player!==P||cast.rig!==P.rig)){
+   cast=null;nextSound=nextFire=lastHit=nextFx=nextDebris=-1;
+   if(focus?.parent)focus.removeFromParent();
+  }
+  if(!active()||!rage()){
+   if(flame?.parent||tilted)hide();
+   crackle=-1;return;
+  }
+  if(T>=crackle&&sound()){
+   crackle=T+.54+.11*Math.sin(T*7);
+   nz(.73,285,.061,.78,149,'lowpass');nz(.056,2300,.026,1.8,900,'bandpass',.12);
+  }
+ }
+ ON.add('preHit',measure,-90,'kor579');
+ ON.add('skill',start,-3,'kor579');
+ ON.add('hit',hit,-3,'kor579');
+ XTICK.push(tick);
+ return {book,imbue,blade,pose,tick,hide};
+})();
+{const prev579=skillInst;skillInst=function(){return KOR579.imbue(prev579.apply(this,arguments));};}
+{const stance579=applyStance180;applyStance180=function(r,K,p=P){
+ const ret=stance579.apply(this,arguments);KOR579.pose(r,K,p);return ret;
+};}
+
+/* 580 · Ashbelow. Contact sounds use the already-resolved local combat callbacks.
+   A cache miss falls through synchronously: decoding never replays an old action.
+   Configuration and assets: tools/ash580.py and assets/ash580/CREDITS.md. */
+const SND580=(()=>{
+ const table={ /* SPRITES580 */
+  d01:["temas_tok","contact_confirm",[18240,18240,18240]],
+  d02:["kesik_sert","blade_heavy_confirm",[23040,23040,23040]],
+  d03:["kemik_catlama","bone_break",[22080,22080,22080]],
+  d04:["ezme","heavy_crush_confirm",[30240,30240,30240]],
+  d05:["tas_parcalanma","stone_break",[35520,35520,35520]],
+  d06:["zirh_darbe","armor_confirm",[21600,21600,21600]],
+  d07:["kalkan_blok","shield_block",[19200,19200,19200]],
+  d08:["yikim","ground_slam_confirm",[41280,41280,41280]],
+  d09:["patlama","area_heavy_confirm",[42240,42240,42240]],
+  d10:["simsek_temasi","witch_lightning_confirm",[25440,25440,25440]],
+  d11:["insan_kalin","human_low_recoil",[17435,23611,15787]],
+  d12:["insan_kadin","human_female_recoil",[39368,48000,48000]],
+  d13:["yaratik_irkilme","creature_heavy_recoil",[18873,19260,20707]],
+  d14:["yaratik_ofke","creature_rage_on_enter",[52504,49850,37423]],
+  e01:["kilicin_hukmu","knight_combo_heavy",[23923,27418,25805,29030,25267]],
+  e02:["zirh_yarilmasi","armor_break_confirm",[34603,39658,37325,41990,36547]],
+  e03:["kemik_ezilmesi","bone_crush_confirm",[30331,34762,32717,36806,32035]],
+  e04:["kuzgun_kesigi","execution_final_hit",[39302,45043,42394,47693,41510]],
+  e05:["duvar_cokusu","masonry_destroyed",[51264,58752,55296,62208,54144]],
+  e06:["boss_yersarsintisi","boss_ground_impact",[49555,56794,53453,60134,52339]],
+  e07:["kalkan_kirilisi","guard_break",[33749,38678,36403,40954,35645]],
+  e08:["yildirim_yargisi","witch_lightning_finisher",[43147,49450,46541,52358,45571]],
+  e09:["kor_patlamasi","witch_fire_heavy_impact",[46138,52877,49766,55987,48730]],
+  e10:["yaratik_hiddeti","creature_rage_on_enter",[58954,67565,63590,71539,62266]],
+  w01:["kor_atimi","fire_cast",[25334,27562,31181,28954,29789]],
+  w02:["alev_isabeti","fire_direct_confirm",[33197,36115,40858,37939,39034]],
+  w03:["yanma_dongusu","burn_sustain",[105269,114523,129562,120307,123778]],
+  w04:["cehennem_kivilcimi","inferno_finisher",[152006,165370,187085,173722,178733]],
+  w05:["kivilcim_oku","spark_confirm",[22714,24710,27955,25958,26707]],
+  w06:["zincir_simsek","chain_lightning",[36691,39917,45158,41933,43142]],
+  w07:["gok_gurultusu","thunder_ultimate",[181272,197208,223104,207168,213144]],
+  w08:["buz_halkasi","frost_nova",[50669,55123,62362,57907,59578]],
+  w09:["kar_firtinasi","blizzard_cast",[131914,143510,162355,150758,155107]],
+  w10:["isinlanma","teleport_arrive",[41059,44669,50534,46925,48278]],
+  /* END580 */
+ };
+ const gains={
+  d01:.65,d02:.70,d03:.62,d04:.74,d05:.43,d06:.62,d07:.72,d08:.77,d09:.72,d10:.65,
+  d11:.45,d12:.44,d13:.36,d14:.39,e01:.79,e02:.70,e03:.71,e04:.71,e05:.52,e06:.74,
+  e07:.74,e08:.72,e09:.76,e10:.57,w01:.46,w02:.68,w03:.27,w04:.75,w05:.64,w06:.68,
+  w07:.64,w08:.59,w09:.51,w10:.53
+ };
+ const debounce={impact:.075,shield:.12,release:.075,voice:1.14,prop:.24,large:.185,burn:1.8,storm:.44};
+ const common=['d07','e07','d13','d14','d05','e05','e06','e10'];
+ const priority={
+  sovalye:['d01','d02','e01','d04','d03','d06','d11','e04','d08','d09','e02','e03'],
+  cadi:['w05','w01','w02','w03','d12','w08','w06','d10','e08','w10']
+ };
+ const long=id=>id==='w04'||id==='w07'||id==='w09';
+ const state=new WeakMap(),casts=new WeakMap(),deaths=new WeakMap(),burning=new WeakMap();
+ let prefer=null;
+ function live(){return SET.ash580!==false&&SET.sound&&+SET.sfxVol>0&&+SET.impact>0&&
+  AU.m&&AU.ctx?.state==='running'&&MODE==='play'&&P&&!P.dead&&!!priority[P.cls]&&
+  (Z?.kind==='dungeon'||Z?.kind==='map')&&!NET.cosm&&!NET.tg&&audible10();}
+ function bank(c){
+  let b=state.get(c);if(b)return b;
+  const bus=c.createGain();bus.connect(AU.m);
+  b={c,bus,pcm:new Map(),size:0,wait:new Set(),queue:[],workers:0,retry:{},playing:new Set(),
+     last:{},takes:{},count:{},skipped:0,miss:0,peak:0,held:0,candidate:null,stamp:0};
+  state.set(c,b);return b;
+ }
+ function rebalance(b){
+  let sum=0;for(const voice of b.playing)sum+=voice.gain;
+  // Every encoded master is verified below 0.85 peak. Limit the summed bus
+  // BEFORE the normal SFX gain and master compressor; no new output path.
+  const t=b.c.currentTime,g=b.bus.gain,cap=Math.min(1,1.06/Math.max(.01,sum));
+  g.cancelScheduledValues(t);
+  if(cap<=(b.cap??1))g.setValueAtTime(cap,t);else g.setTargetAtTime(cap,t,.024);
+  b.cap=cap;
+ }
+ async function decode(b,id,ext){
+  const row=table[id],url='assets/ash580/'+id+'_'+row[0]+'.'+ext;
+  const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),9000);
+  try{
+   const r=await fetch(url,{signal:ac.signal,credentials:'same-origin'});
+   if(!r.ok)throw Error('audio');
+   const wave=await b.c.decodeAudioData(await r.arrayBuffer());
+   const need=row[2].reduce((a,f)=>a+f+4800,0)/48000;
+   if(wave.numberOfChannels!==1||Math.abs(wave.duration-need)>.045)throw Error('short sprite');
+   return wave;
+  }finally{clearTimeout(timer);}
+ }
+ async function fetchOne(b,id){
+  if(!prefer)prefer=document.createElement('audio').canPlayType('audio/ogg; codecs="vorbis"')?'ogg':'mp3';
+  let audio;
+  try{audio=await decode(b,id,prefer);}
+  catch(_){audio=await decode(b,id,prefer==='ogg'?'mp3':'ogg');}
+  const bytes=audio.length*4,limit=(LOW?16:24)*1048576;
+  if(bytes>limit)return;
+  while(b.size+bytes>limit&&b.pcm.size){
+   // Evict occasional cues before the currently equipped casts, even
+   // if a slow network completed the basic shot long before the others.
+   let first=null;
+   for(const k of b.pcm.keys())if(!b.pinned?.has(k)){first=k;break;}
+   if(!first){if(!b.pinned?.has(id))return;first=b.pcm.keys().next().value;}
+   b.size-=b.pcm.get(first).length*4;b.pcm.delete(first);
+  }
+  b.pcm.set(id,audio);b.size+=bytes;
+ }
+ function pump(b){
+  while(b.workers<2&&b.queue.length){
+   const id=b.queue.shift();b.workers++;
+   fetchOne(b,id).catch(()=>{b.retry[id]=Date.now()+30000;}).finally(()=>{
+    b.workers--;b.wait.delete(id);pump(b);
+   });
+  }
+ }
+ function ask(b,id,front=false){
+  if(!table[id]||b.pcm.has(id)||b.wait.has(id)||b.retry[id]>Date.now())return;
+  b.wait.add(id);if(front)b.queue.unshift(id);else b.queue.push(id);pump(b);
+ }
+ const advanced={c_goktasi:['w04','e09'],c_yildirim:['w07'],c_kar:['w09'],c_ejder:['e09']};
+ function warm(){
+  try{
+   if(!live())return;
+   const b=bank(AU.ctx);
+   b.pinned=new Set(P.cls==='cadi'?['w05','w01','w02','w03','d12','d07','d10','e08']:priority.sovalye);
+   for(const key of P.load){
+    const ids=advanced[key]||({c_buzhalka:['w08'],c_zincir:['w06'],c_isin:['w10']})[key];
+    if(ids)for(const id of ids)b.pinned.add(id);
+   }
+   for(const id of priority[P.cls])ask(b,id);
+   for(const id of common)ask(b,id);
+   for(const key of P.load)if(advanced[key])for(const id of advanced[key])ask(b,id);
+  }catch(_){}
+ }
+ function available(id){
+  if(!id||!live())return false;
+  const b=bank(AU.ctx);
+  if(b.pcm.has(id))return true;
+  b.miss++;ask(b,id,true);return false;
+ }
+ function start(id,group='impact'){
+  try{
+   if(!available(id))return false;
+   const c=AU.ctx,b=bank(c),t=c.currentTime;
+   if(t-(b.last[group]??-20)<debounce[group]||b.playing.size>=(LOW?4:6)||
+      (long(id)&&b.held>=(LOW?1:2))){b.skipped++;return true;}
+   if(group==='voice')for(const v of b.playing)if(v.group==='voice'){b.skipped++;return true;}
+   const pcm=b.pcm.get(id),durations=table[id][2],index=((b.takes[id]??-1)+1)%durations.length;
+   let frame=2400;
+   for(let i=0;i<index;i++)frame+=durations[i]+4800;
+   // Include codec guard samples but never the adjacent take. Burn is a
+   // single 0.64 s excerpt, not an unattended loop or a periodic damage cue.
+   const offset=(frame-240)/48000;
+   const len=Math.min(durations[index]/48000+.041,id==='w03'?.64:Infinity);
+   const amp=gains[id]*Math.min(1,+SET.impact)*(VOL10.ok?1:Math.min(1,+SET.sfxVol));
+   const src=c.createBufferSource(),gain=c.createGain();
+   src.buffer=pcm;src.loop=false;src.connect(gain);gain.connect(b.bus);
+   const level=gain.gain;
+   level.setValueAtTime(amp,t);
+   level.setValueAtTime(amp,t+len-(id==='w03'?.17:.046));
+   level.linearRampToValueAtTime(0,t+len);
+   const v={group,src,gain:amp,retire:null};
+   v.retire=()=>{
+    if(!b.playing.delete(v))return;
+    if(long(id))b.held--;src.onended=null;src.disconnect();gain.disconnect();rebalance(b);
+   };
+   b.playing.add(v);if(long(id))b.held++;
+   src.onended=v.retire;
+   try{rebalance(b);src.start(t,offset,len);}catch(_){v.retire();return false;}
+   b.pcm.delete(id);b.pcm.set(id,pcm);
+   b.last[group]=t;b.takes[id]=index;b.count[id]=(b.count[id]||0)+1;b.peak=Math.max(b.peak,b.playing.size);
+   return true;
+  }catch(_){return false;}
+ }
+ function reset(){
+  const b=AU.ctx&&state.get(AU.ctx);if(!b)return;
+  b.candidate=null;b.last={};b.stamp++;
+  for(const v of b.playing){try{v.src.stop();}catch(_){}v.retire();}
+ }
+ function large(id,x,z){
+  if(!available(id))return false;
+  const b=bank(AU.ctx),d=(P.x-x)**2+(P.z-z)**2;
+  if(b.candidate){if(d<b.candidate.d)b.candidate={id,d};return true;}
+  b.candidate={id,d};const stamp=b.stamp;
+  queueMicrotask(()=>{if(b.stamp!==stamp)return;const pick=b.candidate;b.candidate=null;
+   if(pick&&AU.ctx===b.c)start(pick.id,'large');});
+  return true;
+ }
+ function current(s){
+  const q=s&&casts.get(s);
+  return q&&q.zone===Z&&q.p===P&&q.cls===P.cls&&!s.call&&!s.cosm&&live()?q:null;
+ }
+ const real=e=>e&&!e.dummy10&&!e.ally&&!e.owner&&e.pvp==null;
+ function choose(e,s,o,crit,el){
+  const key=s.key,end=e.hp<=0,heavy=!!(s.big||s.combo>=2||o.landing272||o.kb>=5);
+  if(P.cls==='cadi'){
+   if(key==='c_zincir')return 'w06';
+   if(key==='c_goktasi'&&o.cue262)return end?'w04':'e09';
+   if(key==='c_ejder'&&o.cue262)return 'e09';
+   if(key==='c_atestopu'&&o.cue262&&o.arrow281==='fireball')return 'w02';
+   if(key==='c_kivilcim'&&o.cue262&&o.arrow281==='bolt')return end?'e08':heavy?'d10':'w05';
+   return null;
+  }
+  if(!o.cue262)return null;
+  if(key==='s_deprem'||o.landing272)return 'd08';
+  if(key==='s_gok'||key==='s_kiyamet')return 'd09';
+  if(!s.sk?.tags?.includes('melee'))return null;
+  const bone=e.d?.rig==='skel',metal=e.armorT>0||(e.res?.phys||0)>=17||/knight|smelter|golem|iron/.test(e.t||'');
+  if(metal)return end?'e02':'d06';
+  if(bone)return heavy||end?'e03':'d03';
+  if(end)return 'e04';
+  if(key==='s_yarma')return s.combo>=2?'e01':crit||s.combo===1?'d02':'d01';
+  if(key==='s_ezici'||heavy)return 'd04';
+  return crit||s.combo===1?'d02':'d01';
+ }
+ function ensure(){
+  try{
+   if(!live())return;
+   const b=bank(AU.ctx),key=P.cls+':'+P.load.join(',');
+   if(b.warmed===key&&b.zone===Z)return;
+   b.warmed=key;b.zone=Z;warm();
+  }catch(_){}
+ }
+ const zone=switchZone,init=auInit,refresh=refreshSkillBtns;
+ switchZone=function(){reset();const r=zone.apply(this,arguments);ensure();return r;};
+ auInit=function(){const r=init.apply(this,arguments);ensure();return r;};
+ refreshSkillBtns=function(){const r=refresh.apply(this,arguments);ensure();return r;};
+ // A local cast token is issued by useSkill only after validation/payment.
+ // No aim, dummy, preview, pet, remote replay or reflected damage can claim it.
+ const old={...FOLEY281},begin=cue262.begin;
+ cue262.begin=function(s){
+  if(s&&!s.call&&!s.cosm&&live()){
+   ensure();casts.set(s,{p:P,cls:P.cls,zone:Z});
+  }
+  return begin.apply(this,arguments);
+ };
+ const castSound=s=>s.key==='c_atestopu'?'w01':s.key==='c_buzhalka'?'w08':null;
+ FOLEY281.ready=function(s){
+  return !!(current(s)&&available(castSound(s)))||old.ready.apply(this,arguments);
+ };
+ FOLEY281.release=function(s){
+  const q=current(s),id=q&&castSound(s);
+  if(id&&(q.released||start(id,'release'))){q.released=true;return true;}
+  return old.release.apply(this,arguments);
+ };
+ FOLEY281.released=s=>!!casts.get(s)?.released||old.released(s);
+ FOLEY281.handled=s=>!!casts.get(s)?.hit||old.handled(s);
+ FOLEY281.block=function(s,o){
+  return !!(current(s)&&(o?.cue262||s.key==='c_zincir')&&start('d07','shield'))||old.block.apply(this,arguments);
+ };
+ // At this point dealHit has subtracted a strictly positive total; shields
+ // returned earlier. The chosen contact replaces (doesn't stack with) 281/336.
+ FOLEY281.contact=function(e,s,o,crit,el){
+  const q=real(e)&&current(s),id=q&&choose(e,s,o||{},crit,el);
+  if(id){
+   if(q.hit)return true;
+   if(!q.tried){
+    q.tried=true;
+    if((id==='e04'||id==='e02'||id==='e08'||id==='w04')&&available(id)){
+     deaths.set(e,{id,q,s});q.hit=true;
+    }else if(id==='e09')q.hit=large(id,o.fx??e.x,o.fz??e.z);
+    else q.hit=start(id);
+    if(q.hit)return true;
+   }
+  }
+  return old.contact.apply(this,arguments);
+ };
+ ON.add('kill',e=>{
+  const mark=deaths.get(e);
+  if(!mark)return;
+  deaths.delete(e);
+  if(e.dead&&current(mark.s)===mark.q)start(mark.id);
+ },0,'ash580');
+ // explode() emits a generic burst just before applying direct damage.
+ // Hold it only inside this synchronous call, never pre-fire contact on a miss.
+ const blast=explode;
+ explode=function(p,direct){
+  const q=p?.own==='p'&&p.kind==='fireball'&&p.s?.key==='c_atestopu'&&
+   real(direct)&&!direct.dead&&!(direct.shieldT>0)&&current(p.s);
+  if(!q||q.tried||!available('w02'))return blast.apply(this,arguments);
+  q.defer=p;
+  try{return blast.apply(this,arguments);}
+  finally{
+   q.defer=null;
+   if(q.delayed&&!q.hit&&!old.blast(p,p.s.sk.el))sfx('boom');
+   q.delayed=false;
+  }
+ };
+ FOLEY281.blast=function(p){
+  const q=current(p?.s);
+  if(q&&q.defer===p){q.delayed=true;return true;}
+  return old.blast.apply(this,arguments);
+ };
+ const rain=ARCH.rain,dash=ARCH.dash;
+ ARCH.rain=function(s){
+  const r=rain.apply(this,arguments),q=current(s);
+  if(q&&!q.cloud&&(s.key==='c_kar'||s.key==='c_yildirim')){
+   q.cloud=true;start(s.key==='c_kar'?'w09':'w07','storm');
+  }
+  return r;
+ };
+ ARCH.dash=function(s){
+  const q=s?.key==='c_isin'&&current(s),x=q&&P.x,z=q&&P.z;
+  const r=dash.apply(this,arguments);
+  if(q&&!q.blink&&(P.x!==x||P.z!==z)){q.blink=true;start('w10','release');}
+  return r;
+ };
+ const creature=e=>real(e)&&!!e.d&&!/^(skel|human|construct|knight)$/.test(e.d.rig||'');
+ ON.add('preHit',(e,s)=>{
+  if(s?.sk?.el!=='fire'||!real(e)||!current(s))return;
+  if(e.ail?.ign<=0)burning.set(e,s);else burning.delete(e);
+ },-90,'ash580');
+ ON.add('hit',(e,s,dmg,crit,o)=>{
+  if(!(dmg>0&&e.hp>0)||!real(e))return;
+  const q=current(s);if(!q)return;
+  if(!q.burn&&burning.get(e)===s&&e.ail?.ign>0){
+   burning.delete(e);q.burn=true;start('w03','burn');
+  }
+  if(!q.recoil&&q.hit&&e.hurt>0&&!e.boss&&creature(e)&&(crit||o?.kb>=5)){
+   q.recoil=true;start('d13','voice');
+  }
+ },-90,'ash580');
+ const absorb=surface265.absorb;
+ surface265.absorb=function(src,broken){
+  const quiet=Z?.kind==='dungeon'&&start(broken?'e07':'d07','shield');
+  return absorb.call(this,src,broken,quiet);
+ };
+ const took=enemyHitPlayer,oldPlay=playS,oldFx=sfx;
+ let taking=null,quietVoice=false;
+ enemyHitPlayer=function(){
+  const prior=taking;taking=live()?P.hp:null;
+  try{return took.apply(this,arguments);}finally{taking=prior;}
+ };
+ // Keep the native hurt mix and its random sample decisions; mute just its
+ // previous spoken take if our class-specific recording already owns the voice.
+ playS=function(k,v,rate){
+  if(quietVoice&&k==='el_hurt')return oldPlay.call(this,k,0,rate);
+  return oldPlay.apply(this,arguments);
+ };
+ sfx=function(k){
+  if(k==='hurt'&&taking!==null&&P.hp>0&&P.hp<taking&&start(KADIN431.fem()?'d12':'d11','voice')){
+   const prior=quietVoice;quietVoice=true;
+   try{return oldFx.apply(this,arguments);}finally{quietVoice=prior;}
+  }
+  return oldFx.apply(this,arguments);
+ };
+ const alert=aggro,seen=new WeakSet();
+ aggro=function(e){
+  const was=e.aggro,r=alert.apply(this,arguments);
+  if(!was&&e.aggro&&e.hp>0&&e.rar>=1&&!e.boss&&creature(e)&&live()&&!seen.has(e)&&
+     (P.x-e.x)**2+(P.z-e.z)**2<144){
+   seen.add(e);start('d14','voice');
+  }
+  return r;
+ };
+ const phase=bossPhase,angered=new WeakSet();
+ bossPhase=function(e,n){
+  const r=phase.apply(this,arguments);
+  if(n===2&&real(e)&&e.boss&&!e.dead&&!angered.has(e)&&live()){
+   angered.add(e);start('e10','voice');
+  }
+  return r;
+ };
+ const prop=breakProp;
+ breakProp=function(b){
+  const was=b&&b.dead,r=prop.apply(this,arguments);
+  if(!was&&b?.dead&&(b.kind==='urn'||b.kind==='sutun499'))start(b.kind==='urn'?'d05':'e05','prop');
+  return r;
+ };
+ const warn=tele;
+ tele=function(o){
+  if(o?.own==='e'&&o.src?.boss&&o.shape==='circle'&&o.delay===.95&&
+     (o.r===3.8||o.r===3.2)&&typeof o.onRes==='function'){
+   const resolve=o.onRes,z=Z;
+   o.onRes=function(){
+    const r=resolve.apply(this,arguments);
+    if(Z===z&&!o.src.dead&&live())large('e06',o.x,o.z);
+    return r;
+   };
+  }
+  return warn.apply(this,arguments);
+ };
+ function inspect(){
+  const b=AU.ctx&&state.get(AU.ctx);
+  return {families:Object.keys(table).length,variants:Object.values(table).reduce((a,d)=>a+d[2].length,0),
+   ready:b?[...b.pcm.keys()]:[],pending:b?.wait.size||0,bytes:b?.size||0,active:b?.playing.size||0,
+   peak:b?.peak||0,held:b?.held||0,miss:b?.miss||0,skipped:b?.skipped||0,takes:{...b?.takes},count:{...b?.count}};
+ }
+ return {inspect,warm};
+})();
+
+/* 580 · Device pairs via the existing opt-in profiler. No animation or graphics changes. */
+const MOBPROF580=(()=>{
+ const rnd=x=>Number.isFinite(x)?Math.round(x*100)/100:null;
+ const wh=(w,h)=>[Math.round(w||0),Math.round(h||0)];
+ const target=t=>t&&t.width>0&&t.height>0?wh(t.width,t.height):null;
+ let initial=null,interrupted=false;
+ function device(){
+  const cv=renderer.domElement,gl=renderer.getContext(),rect=cv.getBoundingClientRect(),cfg=gl.getContextAttributes();
+  const preset=SET.q||'auto',net=mode132(),mobile=mode430()==='m';
+  const post=typeof composer!=='undefined'&&composer?target(composer.renderTarget1):null;
+  const sharp=!post&&typeof on138==='function'&&on138()&&typeof KL138!=='undefined'?target(KL138.rt):null;
+  return {device:IP153.big?'tablet-touch':ANDROID296?'android':MOBILE?'phone-touch':'desktop',
+   hud:mobile?'phone':'wide',viewport:wh(innerWidth,innerHeight),screen:wh(screen.width,screen.height),
+   css:wh(rect.width,rect.height),nativeDpr:rnd(devicePixelRatio),rendererDpr:rnd(renderer.getPixelRatio()),
+   buffer:wh(gl.drawingBufferWidth,gl.drawingBufferHeight),scene:post||sharp||wh(gl.drawingBufferWidth,gl.drawingBufferHeight),
+   pass:post?'composer':sharp?'clarity-target':'direct',msaa:cfg?.antialias??null,
+   preset,net,governor:FGOV.lv,targetHz:FGOV.hz||60,androidStep:auto474()?AND474.step:null};
+ }
+ function cadence(buf,n,hz){
+  const used=Math.min(n,buf.length),limit=1000/(hz||60),values=Array.from(buf.subarray(0,used)).filter(x=>Number.isFinite(x)&&x>0).sort((a,b)=>a-b);
+  if(!values.length)return null;
+  const p=f=>rnd(values[Math.ceil(values.length*f)-1]);
+  return {n:values.length,p50:p(.5),p95:p(.95),p99:p(.99),budgetMs:rnd(limit),late:values.filter(x=>x>1.25*limit).length,over2x:values.filter(x=>x>2*limit).length};
+ }
+ const prevStart=prfStart25,prevShow=prfShow25,prevText=prfText25;
+ prfStart25=function(){
+  const out=prevStart.apply(this,arguments);
+  if(out){interrupted=document.hidden;try{initial=device();}catch(e){initial=null;}}
+  return out;
+ };
+ document.addEventListener('visibilitychange',()=>{if(PRF25.on&&document.hidden)interrupted=true;});
+ prfShow25=function(r){
+  if(r&&initial&&!r.device580)try{
+   r.device580={start:initial,end:device(),cadence:cadence(ROTA260.buf,ROTA260.n,initial.targetHz),interrupted};
+   r.device580.targetChanged=initial.targetHz!==r.device580.end.targetHz;
+  }catch(e){}
+  initial=null;return prevShow.apply(this,arguments);
+ };
+ prfText25=function(r){
+  const old=prevText.apply(this,arguments),a=r?.device580;
+  if(!a)return old;
+  const z=a.end,b=a.cadence, pair=x=>x.join('×');
+  const line='\n'+T16('Cihaz karşılaştırması','Device comparison')+': '+z.device+' / '+z.hud+' · viewport '+pair(z.viewport)+' CSS px · canvas CSS '+pair(z.css)+'\n'+
+   'DPR '+z.nativeDpr+' → '+z.rendererDpr+' · '+T16('WebGL tamponu','WebGL buffer')+' '+pair(z.buffer)+' px · '+T16('sahne','scene')+' '+pair(z.scene)+' px ('+z.pass+', MSAA '+(z.msaa??'—')+')\n'+
+   T16('Kalite','Quality')+' '+z.preset+' / '+z.net+' · governor '+a.start.governor+'→'+z.governor+' · hedef/target '+a.start.targetHz+'→'+z.targetHz+' Hz'+
+   (z.androidStep!==null?' · Android '+a.start.androidStep+'→'+z.androidStep:'')+
+   ' · '+T16('başlangıç tamponu','start buffer')+' '+pair(a.start.buffer)+' px\n';
+  const timing=b?'p50/p95/p99 '+b.p50+'/'+b.p95+'/'+b.p99+' ms · '+T16('geç','late')+' '+b.late+'/'+b.n+' (>1.25× '+b.budgetMs+' ms) · >2× '+b.over2x+'\n':'';
+  return old+line+timing+(a.interrupted||a.targetChanged?T16('Not: ölçüm kesildi veya hedef değişti; cihaz kıyası için tekrarla.','Note: sample interrupted or target changed; repeat for comparison.')+'\n':'');
+ };
+ return Object.freeze({device,cadence});
+})();
 
 })();
 </script>

@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-422 fonksiyon sarılıyor, toplam 1642 sarmalayıcı.
+421 fonksiyon sarılıyor, toplam 1642 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -135,6 +135,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `eqSig` | 10_main.js | 5 | 13_content → 99zzzzzz_yol18 → 36_zirh → 38_suslem → 225_ilk_kiyafet |
 | `rollRarity` | 05_items.js | 5 | 15_big → 17_gfx → 28_balance → 99zzzzzz_dov16 → 522_slop_gelistirme |
 | `zoneMul` | 07_combat.js | 5 | 15_big → 20_mid → 28_balance → 99x_bal11 → 99zzz_bal12 |
+| `salvage` | 09_ui.js | 5 | 15_big → 35_sfxhooks → 45_town3 → 99zzzzzzzzzzz_cmb25 → 523_item_uretim |
 | `renderCreate` | 10_main.js | 5 | 18_km2 → 73_front → 28_kayd → 173_hareket → 178_yolcu_kaydi |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
 | `pickup` | 08_events.js | 5 | 47_fix → 63_inis → 121_ozet → 349_avci_mocap_pickup → 380_sovalye_elden_alma |
@@ -148,7 +149,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `uEffOf` | 07d_extra.js | 4 | 13_content → 15_big → 77_r2 → 99zzzzzzzzzzz_cmb25 |
 | `enterKuyu` | 13_content.js | 4 | 14_more → 21_fun2 → 99zzzzzz_r5k8 → 485_bolum1 |
 | `respawn` | 10_main.js | 4 | 14_more → 35_sfxhooks → 57_bossroom → 99zzzzzz_fix16 |
-| `salvage` | 09_ui.js | 4 | 15_big → 35_sfxhooks → 45_town3 → 99zzzzzzzzzzz_cmb25 |
 | `breakProp` | 08_events.js | 4 | 16_fun → 37_wave1 → 99zzzzzz_dov16 → 499_kat_tasarimi |
 | `weaponMesh` | 04_rig.js | 4 | 22_assets → 99w_cls10 → 72_varlik → 182_yedinci_kor |
 | `propMesh` | 06_world.js | 4 | 22_assets → 95_col10 → 72_varlik → 76_faz1 |
@@ -486,7 +486,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `news29` | 29_halk.js | 1 | 519_kasaba_hikaye |
 | `nameItem` | 05_items.js | 1 | 522_slop_gelistirme |
 | `stGam116` | 116_istasyon.js | 1 | 522_slop_gelistirme |
-| `salvageItem` | ? | 1 | 523_item_uretim |
 | `gao13` | 99zzz_tex12.js | 1 | 524_ocak_isigi |
 | `draw` | 60_final.js | 1 | 530_demirci_katalog |
 | `step` | 310_savas_yon_gecisi.js | 1 | 545_mahzen_yaratiklari |

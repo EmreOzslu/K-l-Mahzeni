@@ -1,0 +1,21 @@
+/* 582 · Critical health is readable without color or motion; HUD stays put. */
+#hpAlert582{
+ position:absolute!important;width:1px!important;height:1px!important;
+ overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;pointer-events:none
+}
+@media (orientation:landscape){
+ @layer km218 {
+ html body.hud-mob #hud #hgm #mbH.critical582{
+  border-style:dashed!important;border-color:#e9cfaa!important;
+  background:repeating-linear-gradient(-50deg,#262020 0 4px,#18151a 4px 9px)!important
+ }
+ }
+ html body.hud-mob #hud #hgm #mbH.critical582>em{
+  display:inline-flex;align-items:center;white-space:nowrap;color:#fff0d7
+ }
+ html body.hud-mob #hud #hgm #mbH.critical582.uyari395 em::before{
+  width:1.3em;height:1.2em;padding-top:.19em;box-sizing:border-box;border:0;border-radius:0;
+  clip-path:polygon(50% 0,100% 100%,0 100%);background:#fff0d7;color:#201a16;
+  text-shadow:none;font-weight:900
+ }
+}

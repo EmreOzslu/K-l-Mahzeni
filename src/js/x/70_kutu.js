@@ -21,7 +21,7 @@ function kbText70(){const S=KB70.sec,now=performance.now();if(!S.length)return '
  const fs=S.map(s=>s.f).sort((a,b)=>a-b),avg=fs.reduce((a,b)=>a+b,0)/fs.length,lo=fs[Math.floor(fs.length*.01)],tgt=S[S.length-1].hz;
  const bad=S.filter(s=>s.f<tgt-2).length,j=S.reduce((a,s)=>a+s.j33,0),ago=t=>Math.round((now-t)/1000)+' sn önce';
  let gpu='';try{gpu=(HZ64.gpu||'').replace(/ANGLE \(|\)$/g,'').slice(0,70);}catch(e){}
- const L=[`Kül Mahzeni FPS kara kutusu · sürüm ${typeof KMVER!=='undefined'?KMVER:'?'} · ${new Date().toLocaleString('tr-TR')}`,
+ const L=[`Ashbelow FPS kara kutusu · sürüm ${typeof KMVER!=='undefined'?KMVER:'?'} · ${new Date().toLocaleString('tr-TR')}`,
   `Cihaz: ${navigator.userAgent.replace(/^Mozilla\/5\.0 /,'').slice(0,110)}`,`GPU: ${gpu||'?'} · ekran ${innerWidth}×${innerHeight} · DPR ${devicePixelRatio} · kalite ${typeof QL!=='undefined'?QL:'?'} · hedef ${tgt}`,
   `Son ${S.length} sn: ortalama ${avg.toFixed(1)} · en düşük %1 ${lo} · en düşük ${fs[0]} · hedefin altında ${bad} sn · 33 ms üstü kare ${j}`,'',
   'Takılmalar (50 ms üstü, en yeniler):'];

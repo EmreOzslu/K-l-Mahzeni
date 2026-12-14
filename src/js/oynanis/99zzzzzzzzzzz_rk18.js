@@ -122,7 +122,7 @@ function remRing18(r){const d=remDp18(r);if(!d||!r.ring18||r.ring18.userData.c==
   rs.forEach((r,i)=>{const d=remDp18(r),k=kids[i];if(!d||!k)return;const b=k.querySelector('.pfi');if(!b)return;
    b.insertAdjacentHTML('beforeend',`<small class="d18" style="color:${d.col}"><i>${d.em}</i> ${esc(d.ti)}<span class="dp18">${d.b} DP</span>${i===who?' · <b style="color:#ffd070">⬇ En Derin</b>':''}</small>`);});}catch(e){}return out;};}
 /* ---- (18) paylaşım ---- */
-function share18(){const D=dpX17();const t=`Kül Mahzeni · ${P.name} · ${myEm18()} ${tiN18(D.all)} · ${rank17(D.all)[1]}\nTüm zamanlar ${D.all} DP (kat ${D.f||'-'}, Kademe ${tierN17()}) · Bu hafta ${D.best} DP\nBeni geçebilir misin?`;
+function share18(){const D=dpX17();const t=`Ashbelow · ${P.name} · ${myEm18()} ${tiN18(D.all)} · ${rank17(D.all)[1]}\nTüm zamanlar ${D.all} DP (kat ${D.f||'-'}, Kademe ${tierN17()}) · Bu hafta ${D.best} DP\nBeni geçebilir misin?`;
  const ok=()=>msg('Derinlik kartı panoya kopyalandı');try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>msg(esc(t).replace(/\n/g,'<br>')));return;}}catch(e){}msg(esc(t).replace(/\n/g,'<br>'));}
 /* ---- (19) son tablo yerelde ---- */
 try{const c=JSON.parse(localStorage.getItem('km_dplb18')||'null');if(c&&c.w===weekNo()&&Array.isArray(c.rows)&&!DPLB17.rows.length){DPLB17.rows=c.rows;DPLB17.t=c.t||0;}}catch(e){}

@@ -151,6 +151,6 @@ function bindNet(){$$('[data-net]').forEach(b=>b.onclick=async()=>{const k=b.dat
   else if(k==='share'){const t=$('#nOut').value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{await navigator.clipboard.writeText(t);msg('Kopyalandı');}catch(e){}}}
   else if(k==='rhost'){NETUI.busy=true;renderPanel();await roomHost();sfx('bell');}
   else if(k==='rjoin'){const v=($('#nCode')||{}).value;NETUI.busy=true;renderPanel();await roomJoin(v);}
-  else if(k==='rcopy'||k==='rshare'){const t=NET.code;if(k==='rshare'&&navigator.share)navigator.share({text:'Kül Mahzeni oda kodu: '+t}).catch(()=>{});else{try{await navigator.clipboard.writeText(t);msg('Kopyalandı: '+t);}catch(e){msg('Kod: '+t);}}}
+  else if(k==='rcopy'||k==='rshare'){const t=NET.code;if(k==='rshare'&&navigator.share)navigator.share({text:'Ashbelow oda kodu: '+t}).catch(()=>{});else{try{await navigator.clipboard.writeText(t);msg('Kopyalandı: '+t);}catch(e){msg('Kod: '+t);}}}
   else if(k==='leave'){netLeave();NETUI={code:'',ans:'',err:'',busy:false};}}
  catch(e){NETUI.err=(e.message||String(e));}NETUI.busy=false;renderPanel();});const ci=$('#nCode');if(ci){ci.addEventListener('input',()=>{ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'');});ci.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('[data-net=rjoin]');b&&b.click();}});}}

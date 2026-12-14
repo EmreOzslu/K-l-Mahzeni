@@ -7,6 +7,7 @@ Bu sayfa, aradığın yere yönlendirir. İş listesi, teknik kurallar ve sürü
 | İhtiyaç | Başlangıç noktası |
 | --- | --- |
 | Oyunu açmak veya cihaz kontrollerine bakmak | [Türkçe vitrin ve kontroller](../README.tr.md#oyuna-başla) · [English](../README.md#start-playing) |
+| Güncel oyun linkleri, başvuru ve dağıtım | [Web yayın raporu](WEB_RELEASE.md) |
 | Projeyi devralmak | [Geliştirici ve ajan rehberi](AGENT_QUICK.md) |
 | Sıradaki işi veya geliştirme planını bulmak | [Ana iş listesi ve yol haritası](plan/README.md) · [Plan özeti](PLAN.md) |
 | Arayüz, renk ve tipografi referansı bulmak | [Tasarım sistemi](tasarim/README.md) |
