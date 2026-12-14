@@ -34,7 +34,7 @@ function updateDN(dt){
   const x=n.x+n.vx*t,z=n.z+n.vz*t;
   DNpoint.set(x,n.y+t*3.2-t*t*3.4+(typeof gY10==='function'?gY10(n.x,n.z):0),z).project(camera);
   n.visible=false;n.ndc=DNpoint.z;
-  const fs=n.crit?(tiny?13:18):rank===2?(tiny?11:15):n.size===1?(tiny?9:11):(tiny?10:13);
+  const fs=(n.crit?(tiny?13:18):rank===2?(tiny?11:15):n.size===1?(tiny?9:11):(tiny?10:13))*(tiny?.8:1);
   const sc=quiet?1:n.crit?1+Math.max(0,.26-n.t*2):1+Math.max(0,.16-n.t*2);
   n.fs=fs;n.scale=sc;
   if(n.appliedFS!==fs){n.el.style.setProperty('font-size',fs+'px','important');n.appliedFS=fs;}
