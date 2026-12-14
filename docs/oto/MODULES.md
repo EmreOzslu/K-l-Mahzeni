@@ -464,7 +464,7 @@
 | `x/270_patron_hamle_silueti.js` | Boss tell artwork. Attack ownership, telegraphs, movement and damage remain | 3 |
 | `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
 | `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
-| `x/297_yukleme.js` | 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si. | 6 |
+| `x/297_yukleme.js` | 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si. | 9 |
 | `x/300_ref_cekirdek.js` | REF800 · Edit authored posture accents only. Native contact, action clock, | 0 |
 | `x/301_ref_sovalye.js` | 301 · Kül Şövalyesi: on özgün vuruş aksanı. Aktör kökü, kılıç/avuçlar, | 5 |
 | `x/302_ref_bekci.js` | Zincir Bekçisi · Orta nokta gürzün; ağırlık hazırlık ve toparlanışta okunur. | 1 |
@@ -573,5 +573,6 @@
 | `x/465_sovalye_taban.js` | 465 · Şövalyenin dört mevcut becerisinde taban, diz ve ağırlık desteği. | 5 |
 | `x/466_cadi_agirlik.js` | 466 · Fırtına Cadısı: büyüyü taşıyan bacaklar. | 5 |
 | `x/467_sovalye_garda_gecis.js` | 467 · Ezici Darbe ve Deprem: alt gövdeyi tek karede bekleme pozuna kapatma. | 1 |
+| `x/472_apk_panel.js` | 472 • Native automatic tips, smaller grave/altar signals, no obsolete floor-resume prompt. | 1 |
 | `x/485_bolum1.js` | 485 · 1. Bölüm sürümü: yalnız ilk 50 mahzen oynanır | 4 |
 | `x/486_fps60.js` | FPS486 · Zayıf telefon GPU'su için otomatik 60 FPS kademesi | 3 |

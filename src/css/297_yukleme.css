@@ -22,3 +22,7 @@
 #kmWellLoad297 [role=status]{display:flex;align-items:center;gap:.66em;margin-top:clamp(.75rem,4vh,1.7rem);color:#d0ad88;font-size:clamp(.68rem,2.8vh,.84rem)}
 #kmWellLoad297 [role=status] b{width:.45em;height:.45em;flex:none;border:1px solid #cf9967;background:#76462e;transform:rotate(45deg)}
 #kmWellLoad297 [role=status] em{font-style:normal}
+#kmWellLoad297[data-start="1"] [role=status]::after{
+ content:"";display:block;width:clamp(4rem,18vw,9rem);height:3px;margin-inline-start:.55rem;
+ background:linear-gradient(90deg,#e0b783 var(--start-progress297,0%),#705d4b var(--start-progress297,0%));border-radius:2px;
+}
