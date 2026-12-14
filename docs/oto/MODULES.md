@@ -596,6 +596,8 @@
 | `x/514_mahzen_atlasi.js` | Resmî dünya vikisi, Külün On Mührü: ilk dokuz spoiler içermeyen Artbook levhası. | 3 |
 | `x/516_gok_kar_temasi.js` | Gök Gürültüsü / Kar Fırtınası: ilk canlı temasta kısa hedef imzası. | 1 |
 | `x/517_ezici_atestopu_temasi.js` | İlk temas: Ezici Darbe'de kırılan demir, Ateş Topu'nda köz çatlağı. | 1 |
+| `x/518_buyuk_gelistirme.js` | 518 · Büyük geliştirme: lordların sesi, silahın anısı, adlı seçkinler, intikamcının rütbesi, Kül Günlüğü | 18 |
+| `x/519_kasaba_hikaye.js` | 519 · Kasaba: fener dizileri, Han'da lord kupaları, Ölü Defteri künyeleri, halkın dilinde sen, sakinlerin bakışı | 13 |
 | `x/520_bes_emanet.js` | 520 · Beş Emanet / session cosmetics. They dress the equipped item. | 11 |
 | `x/521_darbe_ritmi.js` | Ayrı hazırlık ve toparlanma siluetleri. Gard, temas anahtarı ve süre sabit. | 1 |
 | `x/522_slop_gelistirme.js` | 522 · Görev 1 (5 Büyük Geliştirme & AI-Slop Temizliği): | 18 |
