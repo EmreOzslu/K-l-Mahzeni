@@ -10,6 +10,8 @@ Son doğrulama: **14 Aralık 2026**. İlk otomatik web yayını `02db8893`, [Git
 | [Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) | Ayrı yayın hattı; gizli repo erişimi gerekir. Bu web geçişi APK’yı güncellemedi. |
 | [Varlık Atölyesi](../editor/README.md) · [Dünya vikisi](wiki/) | Eski Pages adresleri kapalı. Bunlar gizli repodaki kaynak bağlantıları; yeni açık yayına taşınmadılar. |
 
+**Sunucu: Brorest.** Kül Kalesi’nin eski adı. Tek beta sunucusunun görünen adıdır; adresler, hesap kimlikleri ve kayıt anahtarları değişmez. Google erişim başvurusu ve onay değişikliği karakter kayıtlarına yazmaz. Demo kayıtları oyuncunun demo tarayıcısında kalır, betaya otomatik aktarılmaz.
+
 ## İşleyiş
 
 1. İkinci mahzen sonrası aynı oyun sitesindeki `/request` formu başvuruyu Cloudflare D1 kuyruğuna bırakır. Başvuru erişim vermez.

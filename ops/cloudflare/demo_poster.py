@@ -22,7 +22,7 @@ RENDER = r"""
   for(const label of [lang('Derin mahzenler','Deeper dungeons'),lang('Bölge patronları','Realm bosses'),lang('Nadir ganimet','Rare loot')])el('li',label,features);
 
   const right=el('section','',d);right.className='kmPosterAccess';
-  const ribbon=el('p',lang('MAHZEN 03+  /  KAPALI BETA','DUNGEON 03+  /  CLOSED BETA'),right);ribbon.className='kmPosterRibbon';
+  const ribbon=el('p',lang('BROREST  /  MAHZEN 03+','BROREST  /  DUNGEON 03+'),right);ribbon.className='kmPosterRibbon';
   const heading=el('h2',endpoint?lang('Devamı için erişim iste','Request access to continue'):lang('İkinci mahzenin sonu','The end of the second dungeon'),right);
   heading.id='kmDemoTitle';heading.tabIndex=-1;
   el('p',endpoint?lang('E-posta adresini bırak. Onaydan sonra üçüncü mahzene inebilirsin.','Leave your email. Once approved, you can descend to the third dungeon.'):

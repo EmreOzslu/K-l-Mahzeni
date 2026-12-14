@@ -12,6 +12,10 @@ if(s.includes(before))throw new Error('Already integrated');
 const cfg=once(/const FB5=\{apiKey:'[^']*',projectId:'[^']*'\};/,'legacy Firebase configuration');
 s=s.replace(cfg[0],"const FB5={apiKey:'',projectId:''};");
 s=s.replace(head[0],head[0]+before);
+// Brorest is a display name only: never use it as an account or save key.
+const start=once(/<div class="ov" id="startO">\s*<div>/,'main menu');
+s=s.replace(start[0],start[0]+'<p id="kmBrorest" style="margin:0 auto 10px;color:#d5b67a;font:600 12px system-ui,sans-serif;letter-spacing:.13em">SUNUCU / SERVER · BROREST</p>');
+
 s=s.replace(body[0],`<script>
 if (!window.__kmVerifiedSaveScope) throw new Error('Missing verified save scope');
 Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({

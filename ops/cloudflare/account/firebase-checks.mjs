@@ -67,3 +67,14 @@ await status(permission(true),200);
 assert.deepEqual(await (await submit(g)).json(),{alreadyApproved:true});
 await status(login(g),200);
 console.log('10 Google application scenarios/assertion groups passed');
+
+// Access requests may read the allowlist, but must not open or mutate save slots.
+const guardedPrepare=env.SAVES.prepare;
+const queries=[];
+env.SAVES.prepare=(sql)=>{queries.push(sql);return guardedPrepare(sql);};
+await status(submit(g),200);
+await status(permission(false),200);
+await status(submit(g),202);
+assert.deepEqual(queries.filter(sql=>/save_slots/i.test(sql)),[]);
+assert.deepEqual([...submitted],['p@example.com']);
+console.log('Google application and approval toggles never access character save rows');
