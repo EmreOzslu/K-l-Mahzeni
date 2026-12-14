@@ -99,6 +99,26 @@ const inGame=new Map(Object.entries({
  "Female1_A07_Crouch": [
   3,
   "Gölge Avcısı · yerdeki eşyayı alma; çıkışta sınıf seçime kapalı"
+ ],
+ "Male2_A4_LookAround": [
+  2,
+  "Kül Şövalyesi · güvenli mahzen bekleyişinde çevreyi kolaçan etme"
+ ],
+ "Male2_A2_Sway": [
+  2,
+  "Kül Şövalyesi · güvenli mahzen bekleyişinde ağırlık aktarımı"
+ ],
+ "Male1_A1_Stand": [
+  2,
+  "Kül Şövalyesi · güvenli mahzen bekleyişinde düşük canlı yorgunluk"
+ ],
+ "Female1_A04_Look": [
+  2,
+  "Fırtına Cadısı · güvenli kasaba bekleyişinde çevreye bakış"
+ ],
+ "Female1_A05_PickUpBox": [
+  2,
+  "Fırtına Cadısı · yakındaki eşyayı elle alırken eğilme"
  ]
 }));
 const usageKind={1:'Ana hareket',2:'Hareket katkısı',3:'Kilitli sınıf'};
