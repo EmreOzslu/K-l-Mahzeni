@@ -14,7 +14,7 @@ let keys;
 async function verifySignature(a,h,t){
  try{
   if(!keys||keys.expires<=t){
-   const r=await fetch(jwks,{redirect:'error',signal:AbortSignal.timeout(4500)});if(!r.ok)return false;
+   const r=await fetch(jwks,{redirect:'manual',signal:AbortSignal.timeout(4500)});if(!r.ok)return false;
    const b=await r.json();if(!Array.isArray(b.keys))return false;
    const m=/max-age=(\d+)/i.exec(r.headers.get('cache-control')||'');
    keys={expires:t+Math.max(10,Math.min(+m?.[1]||60,21600)),data:b.keys};
@@ -31,7 +31,7 @@ async function verifiedByFirebase(jwt,c,email,env){
   // Send the original token to this project's official Firebase authority only.
   // No redirects, no token logging, and no accept-on-error.
   const url=new URL('https://identitytoolkit.googleapis.com/v1/accounts:lookup');url.searchParams.set('key',key);
-  const res=await fetch(url.href,{method:'POST',redirect:'error',signal:AbortSignal.timeout(6500),headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:jwt})});
+  const res=await fetch(url.href,{method:'POST',redirect:'manual',signal:AbortSignal.timeout(6500),headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:jwt})});
   if(!res.ok)return {kind:res.status===400||res.status===401?'rejected':'unavailable'};
   const body=await res.json(),account=body.users?.length===1?body.users[0]:null;
   if(!account||account.disabled===true||account.localId!==c.sub||canonical(account.email)!==email||account.emailVerified!==true)return {kind:'identity'};
