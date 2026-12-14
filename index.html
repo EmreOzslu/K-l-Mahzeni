@@ -24441,10 +24441,19 @@ const CLOTH12=new Map();{const _ct=clothTex;clothTex=function(col,emb){const k=c
    Repaint the recycled canvas only when its visible content actually changes. */
 const DN12={pool:[],act:[],at:new THREE.Vector3(),font:'KMCinzel, Cinzel, Georgia, serif',fontVersion:0};
 if(document.fonts)document.fonts.load('800 18px KMCinzel','0123456789!İÜŞĞ').then(()=>{DN12.fontVersion++;}).catch(()=>{});
-function dnSprite12(){
- let s=DN12.pool.pop();if(s)return s;
+function dnMatches12(p,text,col,fs){
+ return p.paintText===text&&p.paintColor===col&&p.paintFS===fs&&p.paintFont===DN12.fontVersion;
+}
+function dnSprite12(text,col,fs){
+ // Only idle sprites are eligible. Keep the original pool bound and draw order.
+ const pool=DN12.pool;
+ for(let i=pool.length-1;i>=0;i--){
+  const sprite=pool[i];if(!dnMatches12(sprite.userData,text,col,fs))continue;
+  pool[i]=pool[pool.length-1];pool.pop();return sprite;
+ }
+ let s=pool.pop();if(s)return s;
  const c=document.createElement('canvas');c.width=256;c.height=48;
- const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.encoding=THREE.sRGBEncoding;t.userData={cache12:1};
+ const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.encoding=THREE.sRGBEncoding;t.userData={cache12:1};
  s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));
  s.renderOrder=999;s.userData.c=c;s.userData.ctx=c.getContext('2d');return s;
 }
@@ -24456,20 +24465,21 @@ function drawDn12(w,h){
  }
  if(!gl)return;
  for(const n of DNS){
-  n.el.style.visibility='hidden';
+  if(n.el.style.visibility!=='hidden')n.el.style.visibility='hidden';
   let s=n.sprite;
   if(!n.visible||!n.alpha){if(s)s.visible=false;continue;}
-  if(!s){n.sprite=s=dnSprite12();n.paintText=null;scene.add(s);A.push(n);}
   const text=n.el.textContent,col=n.el.style.color||'#fff',fs=n.fs;
-  if(n.paintText!==text||n.paintColor!==col||n.paintFS!==fs||n.paintFont!==DN12.fontVersion){
-   const ctx=s.userData.ctx;
+  if(!s){n.sprite=s=dnSprite12(text,col,fs);scene.add(s);A.push(n);}
+  const paint=s.userData;
+  if(!dnMatches12(paint,text,col,fs)){
+   const ctx=paint.ctx;
    let fp=Math.round(fs*1.65);ctx.font=`800 ${fp}px ${DN12.font}`;
    const width=ctx.measureText(text).width;
    if(width>246)fp=Math.max(9,Math.floor(246*fp/width));
    ctx.clearRect(0,0,256,48);ctx.font=`800 ${fp}px ${DN12.font}`;
    ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.92)';
    ctx.strokeText(text,128,25);ctx.fillStyle=col;ctx.fillText(text,128,25);
-   s.material.map.needsUpdate=true;n.paintText=text;n.paintColor=col;n.paintFS=fs;n.paintFont=DN12.fontVersion;
+   s.material.map.needsUpdate=true;paint.paintText=text;paint.paintColor=col;paint.paintFS=fs;paint.paintFont=DN12.fontVersion;
   }
   s.position.set(n.sx/w*2-1,1-n.sy/h*2,n.ndc).unproject(camera);
   const depth=-DN12.at.copy(s.position).applyMatrix4(camera.matrixWorldInverse).z;
