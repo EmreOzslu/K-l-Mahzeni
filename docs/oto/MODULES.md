@@ -624,3 +624,4 @@
 | `x/556_yeni_esya_resimleri.js` | 556 · Painted item families: stable public base/stage art, independent of exact selected appearances. | 21 |
 | `x/566_cadi_bakis.js` | 566 · Fırtına Cadısı / beklerken bakış ve tek eşya alırken eğilme. | 7 |
 | `x/572_sovalye_nobet.js` | 572 · Kül Şövalyesi: açık ve güvenli mahzen bekleyişlerinde çevreyi süzme, | 6 |
+| `x/578_kasaba_kayitlari.js` | 578 · Six independent town motion sources, additive only. | 6 |

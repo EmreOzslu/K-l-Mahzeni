@@ -119,6 +119,30 @@ const inGame=new Map(Object.entries({
  "Female1_A05_PickUpBox": [
   2,
   "Fırtına Cadısı · yakındaki eşyayı elle alırken eğilme"
+ ],
+ "Female1_A03_Swing": [
+  2,
+  "Bodil · tezgâhta karıştırırken"
+ ],
+ "Female1_A06_LiftBox": [
+  2,
+  "Hrefna · tezgâhta yük kaldırırken"
+ ],
+ "Female1_A02_SwayT2": [
+  2,
+  "Isolf · okuma sırasında ağırlık değiştirirken"
+ ],
+ "Male1_B20_WalkWithBox": [
+  2,
+  "Bram · yük taşırken"
+ ],
+ "Male2_B1_StandToWalk": [
+  2,
+  "Corvin · yürüyüşe başlarken"
+ ],
+ "Female1_B02_WalkToStand": [
+  2,
+  "Bryn · varışta adımı toplarken"
  ]
 }));
 const usageKind={1:'Ana hareket',2:'Hareket katkısı',3:'Kilitli sınıf'};
