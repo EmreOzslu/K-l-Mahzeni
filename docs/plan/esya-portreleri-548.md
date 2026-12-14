@@ -11,3 +11,7 @@ Sonraki kapsam: katalog dışında benzersiz kimlikleri doğrudan bağlamak ve t
 ## 550 · Takı ve tüketim atlası
 
 Yedinci pafta, mevcut özgün 2B sanatından 44 şeffaf hücre taşır. Ortak takı görselleri, oyunun önceki gerçek taban/özel eşya eşlemesini kullanır; eşsiz takılar kendi özel formunu kaybetmez, kimliği açılmamış takılar eski güvenli durumunu korur. Mevcut simyacı iksirleri, 12 para birimi ve oyunda etkin 6 zanaat malzemesi de yeni PNG'ye bağlanır. Etkin olmayan malzeme arşivden gelmiştir; farklı bir eşyaya atanmaz. Kaynak sanat yoksa eski güvenli simge kalır. `python tools/tests/detail550_web.py` normal ve 404 kullanımları.
+
+## 552 · Kalan kategori boşlukları
+
+110 mevcut çizim, daha önceki atlaslarda eksik kalan silah, eldiven, kemer, özel ekipman, destek, tılsım ve geçit taşı türlerini kapsar. Çanta ve eşya gösteren esnafta PNG önceliklidir; daha önce eşleşen gerçek model portreleri değişmez. Kimliği gizli eşyanın adı değil, içi görünmeyen bir kese gösterilir. Bu kaynaklar kategori/oyunun mevcut eşleşmeleridir; her eşya kaydı için ayrı 3B model veya ayrı çizim değildir. İki sayfa erişilemezse uygulama mevcut güvenli simgeye döner.
