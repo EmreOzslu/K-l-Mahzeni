@@ -25,7 +25,7 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 32 |
-| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 53 |
+| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 54 |
 | `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 24 |
 | `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
 | `07d_extra.js` | combos · unique green effects · chapter boon cards · enemy variants · item variety | 21 |
@@ -37,7 +37,7 @@
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` | HUD v5 — Emre's thorn-iron design | 17 |
 | `09c_icons.js` | item icons (vector, rarity-tinted) | 7 |
-| `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 36 |
+| `10_main.js` | ANA DÖNGÜ: kayıt yuvaları, oyuncu (P) ve kalıcı alanlar (PERSIST), kayıt/yükleme, görünüm (eqLook), bölge geçişleri (enterFloor/goTown), oyun döngüsü ve render | 37 |
 | `10b_click.js` | Diablo-style mouse control: click-to-move / attack / interact | 6 |
 | `11_pad.js` | GAMEPAD (DualShock 4 / standard mapping) | 11 |
 | `12_net.js` | ONLINE CO-OP (up to 4) — WebRTC P2P, serverless copy-paste invite codes | 22 |
@@ -94,7 +94,7 @@
 | `54_craft.js` | ÜRETİM TEZGÂHI · SETLER · KOVALAMACA EŞYALARI · YEMİNLER · GELİŞMİŞ İPUCU | 16 |
 | `55_qol.js` | ÖLÜM KAYDI · DONANIM PROFİLLERİ · PATLATMA KOMBOSU · AV ODAĞI · ARAMA | 7 |
 | `56_flow.js` | AKIŞ: mobil ergonomi, tempo, vuruş hissi, performans katmanı | 10 |
-| `57_bossroom.js` | BOSS MAHZENİ: her lord ve patron ayrı bir odada · giriş kartı · mühürlenen kapı | 4 |
+| `57_bossroom.js` | BOSS MAHZENİ: her lord ve patron ayrı bir odada · giriş kartı · mühürlenen kapı | 5 |
 | `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 0 |
 | `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
 | `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
@@ -272,7 +272,7 @@
 | `x/61_defter.js` | DEFTER61 · Kapalı Beta 1 · Kale Defteri: menü kompakt ve hızlı | 2 |
 | `x/62_dovus.js` | DOVUS62 · Kapalı Beta 1 · Dövüşte beceri ifadesi | 3 |
 | `x/63_inis.js` | INIS63 · Kapalı Beta 1 · İniş sözleşmesi + Sigvald'ın izi | 13 |
-| `x/64_hz.js` | 64 · Yüksek yenileme (90/120 Hz) + derleme takılması önlemi | 7 |
+| `x/64_hz.js` | 64 · Yüksek yenileme (90/120 Hz) + derleme takılması önlemi | 8 |
 | `x/65_arazi.js` | ARAZI65 · Yumuşak engebe: zindan zemini basamaklı teraslar yerine sürekli, yumuşak bir yükseklik alanı | 8 |
 | `x/66_ganimet.js` | 66 · Daha az, daha iyi ganimet | 5 |
 | `x/67_okunur.js` | 67 · Savaş okunabilirliği | 5 |
@@ -347,14 +347,14 @@
 | `x/129_kisa.js` | V7-19 · panel düğmeleri: kısa etiket (≤2 kelime) + tek renk simge + ipucu (title, mobilde uzun basış). Yalnız panel çizilince çalışır, kare başına iş yok. | 5 |
 | `x/130_klipayar.js` | V1-03 · Ayarlar → Oyun: "Hazır animasyon" aç/kapa (SET.klip). 125_klip.js her karede SET.klip===false'a bakar; ek kanca gerekmez. | 1 |
 | `x/131_odak.js` | 131 · Odak gezgini: her pencere klavye (ok/Tab/Enter/Space/Esc) ve kumandayla gezilir; diyalogda saldırı tuşu atlatmaz (A/Enter/Space ileri, B/Esc atla) | 9 |
-| `x/132_netlik.js` | NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır: | 2 |
+| `x/132_netlik.js` | NET132 · Netlik seçeneği: Ultra (yerel DPR, en çok 3) · Dengeli (en çok 2) · Pil (eski profil tavanı). 31_net'in tavan/uyarlanır inişini kullanır: | 3 |
 | `x/134_kk.js` | V1-08 · KayKit Dungeon Remastered (CC0) modüler duvar kiti. Zindan/harita duvarı: kutu duvar önce kurulur (çarpışma/görüş/LOW yedeği), parçalar yüklüyse kutular gizlenip | 5 |
 | `x/138_kilit.js` | KILIT138 · Ultra = çözünürlük kilidi + tek geçişte keskinlik (CAS benzeri) ve netlik (orta ton yerel kontrast) | 9 |
 | `x/141_hudtek.js` | V7-35 · tek sabit HUD (baglayici). Konum/boyut: src/css/99_n141_hudtek.css (body.hud-pc / body.hud-mob). Burada: eski yerlesim yazicilari etkisiz, | 2 |
 | `x/142_zarif.js` | V7-39 · Merkez-üst bildirim kuyruğu: .tst5 .ph5 .ach5 #w1title aynı anda en çok 1; bekleyen ≤3, aynı anahtar birleşir, taşarsa en az önemli düşer. Kare başına iş yok (yalnız setTimeout). | 1 |
 | `x/144_npcyaw.js` | V7-33 · NPC dönüşü: konuşma/etkileşimde anlık yaw atamak yerine hedefe yumuşak dön (açı sarması angDiff ile ±π doğru). Kare başına tahsis yok. | 0 |
 | `x/145_sehir.js` | x145 · Şehir Dengesi, Asker Kafesçi Devriyesi, NPC Çakışma Engeli & FPS Optimizasyonu | 13 |
-| `x/146_kuyu.js` | x146 · Sağ Kenar İkon Etkileşim Düğmesi (#ctx) & Mahzen Savaş-Kesmez İnce Paneller | 11 |
+| `x/146_kuyu.js` | x146 · Sağ Kenar İkon Etkileşim Düğmesi (#ctx) & Mahzen Savaş-Kesmez İnce Paneller | 12 |
 | `x/149_npccol.js` | x149 · Kasabada içinden geçme yok (Emre 2026-12-10): (1) oyuncu kasaba NPC'lerinin içinden geçmez (yumuşak itme); | 13 |
 | `x/150_karakter.js` | x150 · V7-12 karakter yaratma: tek sabit kamera (tam boy, hafif 3/4), serbest alana göre ortalanır; ekran kapanınca önizleme rig'i serbest | 2 |
 | `x/151_kuyu2.js` | x151 · Kuyu 2 · derinlik yanılsaması, kuyunun saati, karşı ağırlık + zincir, iniş töreni | 13 |
@@ -443,7 +443,7 @@
 | `x/260_efor_sesi.js` | 260 · Özgün, kısa itiş nefesleri. Karakter gövdesine uygun ses; | 3 |
 | `x/260_rota.js` | ROTA260 · V8-01 · Sabit ölçüm rotası ve kare süresi yüzdelikleri | 5 |
 | `x/261_dogal_postur.js` | 261 · Ağırlık taşıyan kol da yürür. Kök, kemik uzunluğu, oyun saati | 8 |
-| `x/261_kanca.js` | KANCA261 · V8-02 · Kanca göçü ve 'floor' olayı | 2 |
+| `x/261_kanca.js` | KANCA261 · V8-02 · Kanca göçü ve 'floor' olayı | 3 |
 | `x/262_beceri_poz_baglari.js` | 262 · Ayrı sağ/sol el ve gövde pozları asıl becerilere bağlanır. | 10 |
 | `x/262_hasar.js` | HASAR262 · V8-03 · Gerçek hasar dökümü | 4 |
 | `x/263_kayit.js` | KAYIT263 · V8-04 · Üç kuşak kayıt yedeği ve elle geri yükleme | 4 |
@@ -464,7 +464,7 @@
 | `x/270_patron_hamle_silueti.js` | Boss tell artwork. Attack ownership, telegraphs, movement and damage remain | 3 |
 | `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
 | `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
-| `x/297_yukleme.js` | 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si. | 6 |
+| `x/297_yukleme.js` | 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si. | 9 |
 | `x/300_ref_cekirdek.js` | REF800 · Edit authored posture accents only. Native contact, action clock, | 0 |
 | `x/301_ref_sovalye.js` | 301 · Kül Şövalyesi: on özgün vuruş aksanı. Aktör kökü, kılıç/avuçlar, | 5 |
 | `x/302_ref_bekci.js` | Zincir Bekçisi · Orta nokta gürzün; ağırlık hazırlık ve toparlanışta okunur. | 1 |
@@ -570,3 +570,10 @@
 | `x/459_zincir_simsek.js` | 459 · Zincir Şimşek, fiili hedef sırası üzerinden ilerleyen tek görsel ağ. | 3 |
 | `x/460_ezici_yarik.js` | 460 · Ezici Darbe. Kısa bir temas parlaması, ardından ileri yürüyen çatlak. | 3 |
 | `x/461_deprem_artci.js` | 461 · Deprem: ilk darbeye dik kaya dişleri, gerçek artçıya alçak kırık çember. | 3 |
+| `x/465_sovalye_taban.js` | 465 · Şövalyenin dört mevcut becerisinde taban, diz ve ağırlık desteği. | 5 |
+| `x/466_cadi_agirlik.js` | 466 · Fırtına Cadısı: büyüyü taşıyan bacaklar. | 5 |
+| `x/467_sovalye_garda_gecis.js` | 467 · Ezici Darbe ve Deprem: alt gövdeyi tek karede bekleme pozuna kapatma. | 1 |
+| `x/472_apk_panel.js` | 472 • Native automatic tips, smaller grave/altar signals, no obsolete floor-resume prompt. | 1 |
+| `x/474_android_netlik.js` | 474 · Android otomatik netlik: tam ekran keskinleştirme yerine doğrudan MSAA ve kare hızına uyarlanan piksel bütçesi. | 2 |
+| `x/474_telefon_hud.js` | Eski telefon kayıtlarının piksel kaymaları eski yerleşime aittir. | 0 |
+| `x/485_bolum1.js` | 485 · 1. Bölüm sürümü: yalnız ilk 50 mahzen oynanır | 4 |

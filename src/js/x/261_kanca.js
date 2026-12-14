@@ -3,8 +3,9 @@
      tek fark: dinleyici yalnız düşman bu çağrıda gerçekten öldüyse çalışır (eğitim kuklası gibi canlanan hedefte artık çalışmaz).
      Öncelik 100: eski sarmalayıcılar zincirin içinde olduğu için sonradan eklenen dinleyicilerden önce çalışırlardı; sıra korunur.
  (2) Yeni olay: ON.add('floor',(n,seed)=>…) enterFloor tamamlanınca (online misafirde istek gönderildiğinde de çağrılır; dinleyici guestNet() ile süzer).
+ (3) ON.add('preFloor',(n,seed)=>yeniKat) enterFloor başlamadan; undefined dönmeyen ilk sonuç hedef katın yerine geçer (485: 1. bölüm kapısı).
  Kural: killEnemy/dealHit/enterFloor/useSkill/enemyHitPlayer/renderPanel/switchZone'a yeni sarmalayıcı yazma; tools/kanca_gocu.py --kapi durdurur. */
-{const _ef=enterFloor;enterFloor=function(f,seed){const r=_ef.apply(this,arguments);if(ON.has('floor'))ON.emit('floor',f,seed);return r;};}
+{const _ef=enterFloor;enterFloor=function(f,seed){let a=arguments;if(ON.has('preFloor')){const g=ON.first('preFloor',f,seed);if(g!==undefined&&g!==f){a=[].slice.call(arguments);a[0]=f=g;}}const r=_ef.apply(this,a);if(ON.has('floor'))ON.emit('floor',f,seed);return r;};}
 /* 16_fun.js:26 */ON.add('kill',e=>{X2();if(inDungeon())P.kara+=e.boss?15:e.rar>=2?1:0;},100,'fun16-kara');
 /* 16_fun.js:41 */ON.add('kill',e=>{if(inDungeon())CALL=Math.min(100,CALL+(e.rar>=2?8:2.5)*(1+mir('call')*.15));},100,'fun16-cagri');
 /* 16_fun.js:91 */ON.add('kill',e=>{if(!e.afx||!e.afx.includes('patla'))return;const x=e.x,z=e.z;tele({shape:'circle',x,z,r:2.4,delay:.9,dmg:e.dmg*1.6,el:'fire',own:'e',src:null,net:1,col:0xffb040,onRes:()=>{fireBurst(x,.5,z,1.3);sfx('boom');}});},100,'fun16-patlayan');
