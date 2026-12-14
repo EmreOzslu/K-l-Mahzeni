@@ -87,7 +87,8 @@ const FOLEY281=(()=>{
   const surface=material(e),heavy=!!(s.big||s.combo>=2||o.landing272||o.kb>=5),intensity=clamp(+SET.impact,0,1);
   const typ=arrow?surface:magic&&el!=='phys'?(el==='cold'?'ice':el==='light'?'spark':'fire'):surface;
   const gain=(arrow?(heavy||crit?.87:.72):melee?(heavy?.82:crit?.68:.53):heavy||crit?.78:.61)*intensity;
-  const skin=melee&&!arrow?{rate:heavy?.88:1.06,cut:typ==='metal'?5200:4400}:null;
+  const crush=P.cls==='sovalye'&&s.key==='s_ezici'&&o.local272===true&&o.kb===5;
+  const skin=melee&&!arrow?{rate:crush?.79:heavy?.88:1.06,cut:typ==='metal'?5200:crush?3400:4400}:null;
   const cut=melee&&!arrow&&surface==='metal'?take('steel'):
    melee&&!arrow&&!heavy&&s.sk?.a==='line'?'pierce1':
    magic&&typ==='ice'?'frost1':magic&&typ==='fire'?'flame1':
@@ -115,7 +116,9 @@ const FOLEY281=(()=>{
   if(!p.s||p.s.cosm||p.s.call||!(+SET.impact>0))return false;
   if(blasts.has(p.s))return true;
   const vol=.77*clamp(+SET.impact,0,1),main=el==='cold'?'frost1':el==='light'?'spark':'flame1';
-  if(!(tone(main,vol,'blast')||tone(el==='cold'?'ice':el==='light'?'spark':'fire',vol,'blast')))return false;
+  const fireball=P.cls==='cadi'&&p.kind==='fireball'&&p.s.key==='c_atestopu';
+  const mix=fireball?{rate:.88,cut:3600}:null;
+  if(!(tone(main,vol,'blast',0,mix)||tone(el==='cold'?'ice':el==='light'?'spark':'fire',vol,'blast',0,mix)))return false;
   blasts.add(p.s);return true;
  }
  function ready(s){

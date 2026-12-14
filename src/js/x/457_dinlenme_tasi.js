@@ -262,6 +262,7 @@ body.mob #rest457.on{transform:none}
 #rest457 .cd .tx p{margin:2px 0 0;color:var(--dim,#A7A096);line-height:1.35}
 #rest457 .cd .tx em{font-style:normal;color:#40e0d0;font-size:11px}
 #rest457 .cd.ok .tx b{color:#9ff5ea}
+#rest457 .pairs457{margin:4px 0 0;padding-inline-start:16px;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
 #rest457 .cd .ic5{transform:scale(.85);transform-origin:top left}
 #rest457 .nt{color:var(--dim,#A7A096);font-size:11px;padding:6px 6px 2px}
 #rest457 .nt.hot{color:#40e0d0}
@@ -329,16 +330,16 @@ body.mob #rest457 .nt{font-size:11.5px}
  },
  TABS:[['sk','✦',['Beceriler','Skills']],['pas','❖',['Pasifler','Passives']],['eq','⚔',['Eşyalar','Items']],['cb','⚡',['Kombolar','Combos']],['tip','☉',['İpuçları','Tips']],['lore','❦',['Lore','Lore']]],
  COMBOD:{
-  'Buhar Patlaması':'Ateş ve buz becerisini 1,6 saniye içinde art arda kullan: buhar patlar, yakındakiler sersemler ve geri savrulur.',
-  'Kırılgan Şimşek':'Önce buz, sonra yıldırım: donmuş düşmanlar canının bir kısmını bir anda kaybeder, şimşek zincirlenir.',
-  'Hücum Darbesi':'Atılma ya da sıçramanın hemen ardından saldırı: yeri yaran, geri iten bir şok dalgası.',
-  'Öfke Patlaması':'Güçlendirme becerisinden sonra saldırı: çevrende ateşli bir patlama.',
-  'Lanet Yayılımı':'Lanetin hemen ardından alan becerisi: lanet çevredekilere de bulaşır.',
-  'Yaylım Ateşi':'İki farklı mermi becerisini art arda kullan: ek bir mermi yaylımı.',
-  'Kemik Fırtınası':'Yardımcı çağırdıktan sonra bir büyü ya da ceset becerisi: kemik parçaları savrulur.',
-  'Fırtına Çarpması':'İki farklı yıldırım becerisi art arda: çevreye çarpan bir fırtına.',
-  'Kor Zinciri':'İki farklı ateş becerisi art arda: düşmandan düşmana sıçrayan korlar.',
-  'Demir Yankısı':'İki farklı fiziksel alan becerisi art arda: yankılanan ikinci bir darbe.'
+  'Buhar Patlaması':['Steam Burst','Ateş ve buz, iki sırada da çalışır. Hedef çevresine alan hasarı verir, düşmanları iter ve kısa süre sersemletir.','Fire and frost work in either order. The burst damages and pushes enemies around the target, briefly stunning them.'],
+  'Kırılgan Şimşek':['Brittle Lightning','Önce buz, sonra yıldırım. Hedef yakınındaki donmuş düşmanlar azami canlarının %18’ini kaybeder; yıldırım zincirlenir.','Frost, then lightning. Frozen enemies near the target lose 18% of their maximum health, and lightning chains.'],
+  'Hücum Darbesi':['Charge Impact','Atılma ya da sıçramadan sonra bir saldırı. Hedefin çevresinde düşmanları iten bir şok dalgası oluşur.','Attack after a dash or leap. A shockwave around the target knocks enemies back.'],
+  'Öfke Patlaması':['Rage Burst','Güçlendirmeden sonra bir saldırı. Hedef çevresinde hasar veren ve düşmanları iten bir ateş patlaması oluşur.','Attack after a buff. A fiery burst around the target deals damage and knocks enemies back.'],
+  'Lanet Yayılımı':['Curse Spread','Lanetten sonra bir alan becerisi. Hedef çevresindekiler 6 saniye lanetlenir ve savunmasız kalır.','Use an area skill after a curse. Enemies around the target are cursed and vulnerable for 6 seconds.'],
+  'Yaylım Ateşi':['Barrage','İki farklı mermi becerisi. Karakterden hedef yönüne yelpaze şeklinde yedi delici ok çıkar.','Use two different projectile skills. Fire a fan of seven piercing arrows toward the target.'],
+  'Kemik Fırtınası':['Bone Storm','Yardımcı çağırdıktan sonra büyü veya ceset becerisi. Karakterin çevresine on delici kemik mızrağı saçılır.','After summoning a minion, cast a spell or corpse skill. Ten piercing bone spears spread out from you.'],
+  'Fırtına Çarpması':['Storm Strike','İki farklı yıldırım becerisi. Hedef çevresine art arda beş yıldırım düşer.','Use two different lightning skills. Five lightning strikes land around the target in quick succession.'],
+  'Kor Zinciri':['Ember Chain','İki farklı ateş becerisi. Hedef çevresindeki düşmanlar 4 saniye boyunca yanar.','Use two different fire skills. Enemies around the target burn for 4 seconds.'],
+  'Demir Yankısı':['Iron Echo','İki farklı fiziksel alan becerisi. Hedefin etrafına kısa gecikmeli, düşmanları iten ikinci bir darbe iner.','Use two different physical area skills. A second blow lands around the target after a short delay, knocking enemies back.']
  },
  TIPS:[
   ['⤳','Takla','Takla atarken kısa bir an hasar almazsın. Kırmızı halkadan çıkmanın en hızlı yolu budur.'],
@@ -367,19 +368,27 @@ body.mob #rest457 .nt{font-size:11.5px}
   h+=`<div class="nt">${T16(`${small} küçük düğüm`,`${small} small nodes`)}${big.length?'':T16(' · henüz büyük düğüm yok',' · no notable yet')}</div>`;return h;},
  h_eq(){const E=P.eq||{},ks=Object.keys(E).filter(k=>E[k]);if(!ks.length)return`<div class="nt">${T16('Kuşanılmış eşya yok.','Nothing equipped.')}</div>`;
   return ks.map(k=>{const it=E[k];return`<div class="cd"><div style="flex:0 0 40px">${cellHTML(it,'',false)}</div><div class="tx"><b style="color:${itemCol(it)}">${esc(labelText(it)||'')}</b><p>${esc((RARN&&RARN[it.rar])||'')}${it.il?' · '+T16('seviye','level')+' '+it.il:''}</p></div></div>`;}).join('');},
- h_cb(){const L=this.load(),list=typeof COMBO!=='undefined'?COMBO:[];
-  return`<div class="nt">${T16('İki beceriyi 1,6 saniye içinde art arda kullan. Turkuaz olanları şu anki yükünle yapabilirsin.','Chain two skills within 1.6 s. The turquoise ones work with your current loadout.')}</div>`+list.map(c=>{
-   const pairs=[];for(const a of L)for(const b of L){if(a.key===b.key)continue;let ok=false;try{ok=!!c.t(a,b);}catch(e){}if(ok)pairs.push(`${a.n} → ${b.n}`);}
-   return`<div class="cd${pairs.length?' ok':''}"><span class="ic" style="color:${'#'+(c.c||0xB89B6A).toString(16).padStart(6,'0')}">⚡</span><div class="tx"><b>${esc(c.n)}</b><p>${esc(this.COMBOD[c.n]||'')}</p>${pairs.length?`<em>${esc(pairs.slice(0,2).join(' · '))}</em>`:''}</div></div>`;}).join('');},
+ h_cb(){const L=this.load(),list=typeof COMBO!=='undefined'?COMBO:[],by=new Map();
+  // Combat resolves the first matching effect; a later match is not actually available for this pair.
+  const seen=new Set();
+  for(const a of L)for(const b of L){if(a.key===b.key)continue;const pair=a.key+'|'+b.key;if(seen.has(pair))continue;seen.add(pair);
+   const c=list.find(c=>{try{return c.t(a,b);}catch(e){return false;}});if(!c)continue;
+   if(!by.has(c))by.set(c,[]);by.get(c).push(esc(a.n)+' → '+esc(b.n));
+  }
+  const ordered=[...list.filter(c=>by.has(c)),...list.filter(c=>!by.has(c))];
+  return `<div class="nt">${T16('İki farklı beceriyi 1,6 saniye içinde art arda kullan. Ok, basma sırasını gösterir.','Chain two different skills within 1.6 seconds. Follow the arrow for cast order.')}</div>`+ordered.map(c=>{
+   const pairs=by.get(c),d=this.COMBOD[c.n],n=d?T16(c.n,d[0]):c.n;
+   return `<div class="cd${pairs?' ok':''}" data-combo-ready="${!!pairs}"><span class="ic" aria-hidden="true" style="color:${'#'+(c.c||0xB89B6A).toString(16).padStart(6,'0')}">⚡</span><div class="tx"><b>${esc(n)}</b><p>${esc(d?T16(d[1],d[2]):'')}</p><em>${pairs?T16('Takılı becerilerle hazır','Ready with equipped skills'):T16('Takılı becerilerle kullanılamaz','Unavailable with equipped skills')}</em>${pairs?`<ul class="pairs457">${pairs.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}</div></div>`;}).join('');},
  h_tip(){const first=T16('İlk temas','First contact');
   const tactic=P.cls==='sovalye'?T16('Kılıç Fırlatma ile uzaktan başla. Düşman yaklaşırsa araya mesafe koyup Kalkan Hücumu’yla tekrar gir.','Open at range with Sword Throw. If enemies close in, make room and re-enter with Shield Charge.'):
    T16('Ejder Nefesi kısa bir koniye vurur. Düşmanları önünde topla; çevrelendiğinde Buz Halkası’yla alan aç.','Dragon Breath hits a short cone. Gather enemies in front; use Ice Ring to make room when surrounded.');
   let h=this.TIPS.concat([['✦',first,tactic]]).map(([g,n,d])=>`<div class="cd"><span class="ic" style="color:#B89B6A">${g}</span><div class="tx"><b>${esc(n)}</b><p>${esc(d)}</p></div></div>`).join('');
   const route=restRoute507(Z);
   if(route){
-   const row=(name,n)=>n?'<div>• '+esc(name)+': '+n+'</div>':'';
-   const points=row(T16('Güvenli oda','Safe room'),route.refuge)+row(T16('Diyar Bekçisi','Realm Warden'),route.warden)+row(T16('Dönüm hedefi','Milestone'),route.gate);
-   if(points)h=`<div class="cd" data-route507><span class="ic" style="color:#40e0d0">◇</span><div class="tx"><b>${T16('İniş güzergâhı','Descent route')} · ${route.floor}/${FLOORS_PER_ACT}</b>${points}</div></div>`+h;
+   const points=[[route.refuge,T16('Sonraki güvenli oda','Next safe room')],[route.warden,T16('Sonraki Diyar Bekçisi','Next Realm Warden')],[route.gate,T16('Sonraki dönüm hedefi','Next milestone')]]
+    .filter(p=>p[0]).sort((a,b)=>a[0]-b[0]).map(([n,name])=>`<li>${esc(name)}: <strong>${T16(`${n}. kat`,`Floor ${n}`)}</strong></li>`).join('');
+   const safe=!!(this.station&&P&&inRoom268(this.station.r,P.x,P.z,0));
+   h=`<div class="cd" data-route507><span class="ic" aria-hidden="true" style="color:#40e0d0">◇</span><div class="tx"><b>${T16('İniş güzergâhı','Descent route')} · ${route.floor}/${FLOORS_PER_ACT}</b>${safe?`<p>${T16('Şu anda güvenli odadasın.','You are in a safe room now.')}</p>`:''}${points?`<ul class="pairs457">${points}</ul>`:`<p>${T16('Bu güzergâhta ileride başka hedef yok.','No further targets remain on this route.')}</p>`}</div></div>`+h;
   }
   if(typeof ACTRULE!=='undefined')h+=`<div class="nt">${T16('Bölge kuralları','Realm rules')}</div>`+ACTRULE.map(r=>`<div class="cd"><span class="ic" style="color:#ff9a4a">!</span><div class="tx"><b>${esc(r.n)}</b><p>${esc(r.d)}</p></div></div>`).join('');
   if(typeof SYSL!=='undefined')h+=`<div class="nt">${T16('Sistemler','Systems')}</div>`+SYSL.map(r=>`<div class="cd"><span class="ic" style="color:#40e0d0">${esc(r[0]||'')}</span><div class="tx"><b>${esc(r[1]||'')}</b><p>${esc(r[2]||'')}</p></div></div>`).join('');

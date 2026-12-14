@@ -22,10 +22,10 @@
    const v=2*i/(n-1)-1,a=Math.abs(v);
    if(crush){
     // Two broad falling shoulders and a tighter bright center: impact weight, not a floor ring.
-    PN.emit(x+dz*v*.29,h+.31*a,z-dx*v*.29,-dx*.55+dz*v*1.8,-.68-.55*a,-dz*.55-dx*v*1.8,.21+.06*a,.15+.04*a,a<.5?edge:iron,2.1,2.4,-.36,.75);
+    PN.emit(x+dz*v*.29+dx*(.16-.15*a),h+.31*a,z-dx*v*.29+dz*(.16-.15*a),dx*(.92-.2*a)+dz*v*1.65,-.68-.55*a,dz*(.92-.2*a)-dx*v*1.65,.21+.06*a,.15+.04*a,a<.5?edge:iron,2.1,2.4,-.36,.75);
    }else{
     // An upward, target-local split of warm embers, separate from the larger ground explosion.
-    PA.emit(x+dz*v*.19,h+.24-a*.12,z-dx*v*.19,dx*.23+dz*v*1.18,1.48-.55*a,dz*.23-dx*v*1.18,.13+.06*a,.087+.024*(1-a),a<.5?gold:coal,0,2,-.46,.76);
+    PA.emit(x+dz*v*.19,h+.24-a*.12,z-dx*v*.19,dx*(.18+.14*a)+dz*v*1.18,1.48-.55*a,dz*(.18+.14*a)-dx*v*1.18,.13+.06*a,.087+.024*(1-a),a<.5?gold:coal,0,2,-.46,.76);
    }
   }
  },-3,'temas517');
