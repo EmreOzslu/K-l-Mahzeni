@@ -1,4 +1,4 @@
-/* Konsept işliği — yedi kuşanılabilir damga. Orijinal taban ve animasyon
+/* Konsept işliği — dokuz kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
 function finish495(d,rar,ref,row){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
@@ -8,8 +8,10 @@ function finish495(d,rar,ref,row){
  const coast=d.cls==='cadi'&&d.slot==='helm'&&d.il===10&&d.f===0;
  const keep=d.cls==='sovalye'&&d.slot==='helm'&&d.level===60&&d.f===0;
  const storm=d.cls==='cadi'&&d.slot==='armor'&&d.il===50&&d.f===4;
- const weapon=staff||kiln,iron=knight||kiln||keep,armor=knight||storm;
- if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm)return null;
+ const tide=d.cls==='sovalye'&&d.slot==='armor'&&d.level===40&&d.f===2;
+ const rime=d.cls==='cadi'&&d.slot==='helm'&&d.il===70&&d.f===1;
+ const weapon=staff||kiln,iron=knight||kiln||keep,armor=knight||storm||tide;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
  const root=weapon?0:find(armor?'spine_03':'head');
@@ -123,6 +125,30 @@ function finish495(d,rar,ref,row){
     [x+.022,y-.046,z+.009],[x-.022,y-.046,z+.009],[x-.027,y+.01,z]],.009,.009,steel,rod);
    gem(x,y-.001,z+.019,.014,.022,.009,0xa0cfff);
   }
+ }else if(tide){
+  // Nested open shell plates, with a deep cut along the sternum.
+  const h=row[1]-.151, blue=0x49666b, lip=0xa5beb5;
+  for(const sign of [-1,1]){
+   for(let j=0;j<3;j++){
+    const t=j*.039;
+    beam([[sign*.026,h-.121+t,.208],[sign*.065,h-.073+t,.231],
+     [sign*.099,h-.012+t,.227],[sign*.147,h+.014+t,.203],
+     [sign*.185,h+.025+t,.154]],.017,.015,blue,j===2?lip:0x728f92);
+   }
+  }
+  gem(0,h-.135,.221,.021,.031,.011,0x87c4bb);
+ }else if(rime){
+  // Three interrupted glass fins on a nickel circlet; below the eye line stays open.
+  const h=row[2],nickel=0x819eae,ice=0xb6e9ff;
+  beam([[-.119,h+.104,.045],[-.096,h+.115,.113],[0,h+.113,.137],
+   [.096,h+.115,.113],[.119,h+.104,.045]],.013,.012,nickel,0xd1ebef);
+  for(const sign of [-1,1]){
+   beam([[sign*.104,h+.147,.061],[sign*.111,h+.206,.046],
+    [sign*.077,h+.258,.014]],.017,.012,nickel,ice);
+   beam([[sign*.051,h+.136,.123],[sign*.046,h+.192,.092],
+    [sign*.027,h+.303,.051]],.017,.015,0x6e9db7,ice);
+  }
+  gem(0,h+.166,.145,.017,.035,.012,ice);
  }else if(coast){
   // Thin asymmetric fisher's brim well above the eyes. One ring and
   // a crooked peak produce a soft traveling silhouette, not a crown.

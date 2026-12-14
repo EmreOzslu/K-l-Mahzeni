@@ -62,6 +62,18 @@ with sync_playwright() as w,w.chromium.launch(**opts) as b:
     ev("DIN457.panel(true);DIN457.panel(false);true")
     p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
     assert not p.locator('#rest457.on').count()
+   if os.getenv('KM_TRAIN511'):
+    ev("Z.ff=5;Z.floor=5;P.load=['s_yarma','s_ezici'];true")
+    p.locator('#rest457 [data-t="sk"]').evaluate('el=>el.click()')
+    card=p.locator('[data-training511]')
+    assert card.count()==1 and ev("SKILLS.s_yarma.n+' → '+SKILLS.s_ezici.n") in card.inner_text(),(kind,ev("({cls:P.cls,load:P.load,Z,tab:DIN457.tab,card:restTrainingCard511(P.cls,DIN457.load(),Z)})"))
+    ev("P=newPlayer('cadi','QA');P.load=['c_buzhalka','c_goktasi'];DIN457.render(true);true")
+    assert card.count()==1 and ev("SKILLS.c_buzhalka.n+' → '+SKILLS.c_goktasi.n") in card.inner_text(),(kind,card.count())
+    ev("P.load=['c_goktasi'];DIN457.render(true);true")
+    assert card.count()==0,kind
+    ev("P.load=['c_buzhalka','c_goktasi'];Z.kuyu=true;DIN457.render(true);true")
+    assert card.count()==0,kind
+    ev("Z.kuyu=false;true")
    ev("""MODE='play';for(const id of OV_IDS)document.querySelector(id)?.classList.add('hide');
     DIN457.st=1;DIN457.ui.classList.add('on');document.body.classList.add('rest457');OVC.t=-1000;
     window.qaPad={connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:18},()=>({pressed:false,value:0}))};
@@ -83,4 +95,4 @@ with sync_playwright() as w,w.chromium.launch(**opts) as b:
     if(!window.KMBack()||DIN457.st!==3||document.body.classList.contains('rest457'))throw Error('Android Back did not rise');
     true""")
    assert not errors,errors
-   print(kind,': gamepad Back, nested panel, rest and tips pass',flush=True)
+   print(kind,': gamepad Back, nested panel, rest and optional drill assertions pass',flush=True)

@@ -25,6 +25,26 @@ function restRoute507(z){
  }
  return next;
 }
+// 511 · Hazır takıma göre isteğe bağlı saha talimi; otomatik beceri, ödül ve kayıt yok.
+const REST_TRAIN511={
+ sovalye:[
+  ['s_kalkan','s_ezici',['Geçidi tut','Hold the passage'],['Dar geçitte Kalkan Hücumu ile sırayı boz. Durduğun yerde, önündeki hatta Ezici Darbe indir.','Break the line with Shield Charge in a narrow passage. Plant your feet, then aim Crushing Blow down the lane.']],
+  ['s_yarma','s_ezici',['İki adımda ağır darbe','A heavy hit in two steps'],['Yakından Yarma ile öfke topla. Düşmanlar önünde dizilince Ezici Darbe kullan.','Build Rage up close with Cleave. Use Crushing Blow when enemies line up in front of you.']]
+ ],
+ cadi:[
+  ['c_buzhalka','c_goktasi',['Dondur, sonra düşür','Freeze, then drop'],['Yaklaşanları Buz Halkası ile yavaşlat veya dondur. Hemen durdukları yere Göktaşı hedefle; düşmesi zaman alır.','Slow or freeze approaching enemies with Ice Ring. Aim Meteor where they stopped; it takes a moment to land.']],
+  ['c_kivilcim','c_atestopu',['Mesafeyi koru','Keep your distance'],['Menzilde kalıp Kıvılcım Oku ile mana topla. Düşmanlar sıkıştığında öndekine Ateş Topu gönder.','Stay at range and build mana with Spark Bolt. When enemies bunch up, send a Fireball at the first one.']]
+ ]
+};
+function restTraining511(cls,load,z){
+ if(!realFloor(z)||!Number.isInteger(z.floor)||z.floor<1||z.floor>FLOORS_PER_ACT||z.ff!==z.floor)return null;
+ return (Object.hasOwn(REST_TRAIN511,cls)?REST_TRAIN511[cls]:null)?.find(p=>load.some(s=>s.key===p[0])&&load.some(s=>s.key===p[1]))||null;
+}
+function restTrainingCard511(cls,load,z){
+ const p=restTraining511(cls,load,z);if(!p)return '';
+ const names=p.slice(0,2).map(k=>esc(load.find(s=>s.key===k).n)).join(' → ');
+ return `<div class="cd" data-training511><span class="ic" style="color:#40e0d0">✦</span><div class="tx"><b>${T16('Saha talimi','Field drill')} · ${esc(T16(...p[2]))}</b><p>${esc(T16(...p[3]))}</p><em>${names}</em></div></div>`;
+}
 const DIN457={
  st:0,        // 0 ayakta · 1 oturuyor · 2 bağdaşta · 3 kalkıyor
  ph:0,lc:0,uB:0,quick:0,cam:0,w:0,hr:1,hp:null,ax:0,az:0,
@@ -299,7 +319,7 @@ body.mob #rest457.on{transform:none}
  },
  load(){return (P.load||[]).filter(k=>k&&SKILLS[k]).map(k=>Object.assign({key:k},SKILLS[k]));},
  h_sk(){const L=this.load();if(!L.length)return`<div class="nt">${T16('Takılı beceri yok.','No skills equipped.')}</div>`;
-  return L.map(s=>`<div class="cd">${this.iconSk(s)}<div class="tx"><b>${esc(s.n||s.key)}</b>${s.cost?` <em>${s.cost} ${T16('mana','mana')}</em>`:''}<p>${esc(s.d||'')}</p>${(s.tags||[]).length?`<em>${esc(s.tags.join(' · '))}</em>`:''}</div></div>`).join('');},
+  return restTrainingCard511(P.cls,L,Z)+L.map(s=>`<div class="cd">${this.iconSk(s)}<div class="tx"><b>${esc(s.n||s.key)}</b>${s.cost?` <em>${s.cost} ${T16('mana','mana')}</em>`:''}<p>${esc(s.d||'')}</p>${(s.tags||[]).length?`<em>${esc(s.tags.join(' · '))}</em>`:''}</div></div>`).join('');},
  h_pas(){const ids=P.tree||[],N=ids.map(i=>TREE[i]).filter(Boolean),big=N.filter(n=>n.t==='k'||n.t==='n'),small=N.filter(n=>n.t==='s').length;
   let h=P.treePts>0?`<div class="nt hot">✦ ${T16(`${P.treePts} pasif puanın harcanmayı bekliyor`,`${P.treePts} passive points unspent`)}</div>`:'';
   h+=big.map(n=>`<div class="cd"><span class="ic" style="color:${n.t==='k'?'#40e0d0':'#B89B6A'}">${n.t==='k'?'◆':'◇'}</span><div class="tx"><b>${esc(n.name||'')}</b><p>${nodeText(n)}</p></div></div>`).join('');
