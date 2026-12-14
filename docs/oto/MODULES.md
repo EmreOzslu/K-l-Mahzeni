@@ -59,7 +59,7 @@
 | `21_fun2.js` | HATA DÜZELTME + 30 EĞLENCELİ MEKANİK | 19 |
 | `22_assets.js` | GERÇEK 3D VARLIKLAR (Poly Haven · CC0) | 10 |
 | `23_hero.js` | DETAYLI KAHRAMAN GÖVDESİ | 19 |
-| `24_layouts.js` | ZİNDAN ÇEŞİTLİLİĞİ: 8 farklı yerleşim + kat havası | 10 |
+| `24_layouts.js` | ZİNDAN ÇEŞİTLİLİĞİ: 8 farklı yerleşim + kat havası | 12 |
 | `24b_regions.js` | ALFA 0.9.9 · DİYARLAR: her 5 katta yeni harita, devasa katlar, çok kısımlı patron mahzenleri | 14 |
 | `25_world.js` | AÇIK DÜNYA: KÜL BOZKIRI | 17 |
 | `26_action.js` | SÜPER AKSİYON HAREKETLERİ: her sınıfa 5 | 9 |
@@ -121,8 +121,8 @@
 | `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
 | `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 25 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |
-| `79_input.js` | KONTROL SAĞLAMLAŞTIRMA: takılı kalan tuş/joystick/beceri yok | 4 |
-| `80_mobile.js` | MOBİL RAHATLIK: sade HUD + bağımsız otomatik kuşanma | 7 |
+| `79_input.js` | KONTROL SAĞLAMLAŞTIRMA: takılı kalan tuş/joystick/beceri yok | 5 |
+| `80_mobile.js` | MOBİL RAHATLIK: sade HUD + bağımsız otomatik kuşanma | 6 |
 | `81_online.js` | 0.9.8 ONLINE: kalıcı oda oturumu, otomatik yeniden bağlanma, açık oda listesi, sağlam bulut kaydı | 8 |
 | `84_regions2.js` | ALFA 0.9.9 · Diyarlar (çalışma zamanı): çatılar, patron yolu, kısım geçişleri, Ruh Yoldaşı ödülü | 2 |
 | `85_feel.js` | ALFA 1.0 · Faz 1a: Vuruş tokluğu (PvE+PvP tek boru hattı) ve hasar alma geri bildirimi | 9 |
@@ -588,7 +588,7 @@
 | `x/496_temasin_iki_izi.js` | İki küçük temas imzası. Yalnız gerçek isabette, eldeki parçacık havuzunda. | 1 |
 | `x/497_isci_rotasi.js` | 497 · Eşyayı inceleyene işçilik eşikleri ve kuşanılan parçayla görünüş kademesi. | 2 |
 | `x/498_silah_tarzi.js` | 498 · Silah türü dövüş tarzını belirler: Kül Şövalyesi ve Fırtına Cadısı için 8'er silah sınıfı. | 20 |
-| `x/499_kat_tasarimi.js` | KAT499 · Kat tasarımı: 30 önerinin eksik kalanları | 41 |
+| `x/499_kat_tasarimi.js` | KAT499 · Kat tasarımı: 30 önerinin eksik kalanları | 42 |
 | `x/502_kilic_ejder_temasi.js` | Kılıcın çapraz sıçraması, Ejder Nefesi'nin yükselen közü. | 1 |
 | `x/508_hamle_yorunge_temasi.js` | Kül Hamlesi ile Yörünge Küreleri'nin birbirinden farklı ilk isabetleri. | 1 |
 | `x/510_yarik_firtina_temasi.js` | İlk hedefe bağlı kısa isabet imzaları; yeni geometri, ses veya RNG yok. | 1 |
@@ -596,5 +596,6 @@
 | `x/514_mahzen_atlasi.js` | Resmî dünya vikisi, Külün On Mührü: ilk dokuz spoiler içermeyen Artbook levhası. | 3 |
 | `x/516_gok_kar_temasi.js` | Gök Gürültüsü / Kar Fırtınası: ilk canlı temasta kısa hedef imzası. | 1 |
 | `x/517_ezici_atestopu_temasi.js` | İlk temas: Ezici Darbe'de kırılan demir, Ateş Topu'nda köz çatlağı. | 1 |
-| `x/520_bes_emanet.js` | 520 · Beş Emanet / session cosmetics. They dress the equipped item. | 10 |
+| `x/520_bes_emanet.js` | 520 · Beş Emanet / session cosmetics. They dress the equipped item. | 11 |
 | `x/521_darbe_ritmi.js` | Ayrı hazırlık ve toparlanma siluetleri. Gard, temas anahtarı ve süre sabit. | 1 |
+| `x/524_ocak_isigi.js` | 524 · Bake only the stone in the main crypt. No surface overlays, lights, | 3 |
