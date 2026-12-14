@@ -122,7 +122,7 @@ export default {async fetch(req,env){
    return j({email,approved:data.approved});
   }
   // These must be dedicated, reviewed sign-in files. Never put the game here.
-  if((req.method==='GET'||req.method==='HEAD')&&['/signin.html','/signin.mjs','/signin.css'].includes(p)) return env.ASSETS.fetch(req);
+  if((req.method==='GET'||req.method==='HEAD')&&['/signin.html','/signin.mjs','/signin.css','/assets/ashbelow-icon.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png'].includes(p)) return env.ASSETS.fetch(req);
   if((req.method==='GET'||req.method==='HEAD')&&(p==='/'||p==='/index.html')){
    const id=await session(req,env);
    if(!id)return new Response(null,{status:302,headers:{Location:'/signin.html','Cache-Control':'private, no-store'}});

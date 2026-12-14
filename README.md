@@ -1,6 +1,6 @@
 <p align="right"><strong>English</strong> &nbsp;·&nbsp; <a href="README.tr.md">Türkçe</a></p>
 
-<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Kül Mahzeni · Beta 1. A lone knight carries a lantern into the flooded vault."></a></p>
+<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Closed beta cover."></a></p>
 
 <p align="center"><strong>Season I &nbsp; / &nbsp; Ashfall</strong><br>
 <em>A dark fantasy action RPG by Emre Can Özuslu</em></p>
@@ -75,7 +75,7 @@ Many of these changes are new and still being tuned. The [patch notes](docs/oto/
 
 ## The world of Ostrel
 
-The **[Kül Mahzeni wiki](docs/wiki/)** is a player's guide to the story and the world, written in Turkish. It has a clickable map of the West Coast and Ash Keep, a cross-section of the well with all 50 realms, the five chapter bosses, the eight classes, the factions and the main characters. Story secrets stay hidden until you choose to reveal them, so you can read it before you play.
+The **[Ashbelow wiki](docs/wiki/)** is a player's guide to the story and the world, written in Turkish. It has a clickable map of the West Coast and Ash Keep, a cross-section of the well with all 50 realms, the five chapter bosses, the eight classes, the factions and the main characters. Story secrets stay hidden until you choose to reveal them, so you can read it before you play.
 
 ## Start playing
 
@@ -86,7 +86,7 @@ The **[Kül Mahzeni wiki](docs/wiki/)** is a player's guide to the story and the
 <details>
 <summary><strong>Development</strong> · Source, tools and roadmap</summary>
 
-Kül Mahzeni runs on vanilla JavaScript and three.js r147. Edit the [source](src/README.md), then regenerate the web entry point with the [build tool](tools/build.py).
+Ashbelow runs on vanilla JavaScript and three.js r147. Edit the [source](src/README.md), then regenerate the web entry point with the [build tool](tools/build.py).
 
 The [Asset Workshop](editor/README.md) runs in the browser. It holds a 3D pose studio for the eight heroes, a library of 900 motion-capture previews and a reference board for animation feedback.
 
@@ -98,6 +98,6 @@ The [Asset Workshop](editor/README.md) runs in the browser. It holds a 3D pose s
 
 ### Credits and rights
 
-Emre Can Özuslu created Kül Mahzeni with AI assistance on parts of the code, artwork, sound effects and voice-over. The [asset credits](assets/CREDITS.md) list documented sources and terms for third-party material. Some character and workshop motion is adapted from the [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) at The Ohio State University under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Emre Can Özuslu created Ashbelow with AI assistance on parts of the code, artwork, sound effects and voice-over. The [asset credits](assets/CREDITS.md) list documented sources and terms for third-party material. Some character and workshop motion is adapted from the [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) at The Ohio State University under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 <sub>© 2025–2026 Emre Can Özuslu. All rights reserved. Public access does not grant an open-source license. See the [project license](LICENSE) and the [three.js MIT notice](vendor/three-r147/LICENSE). Third-party materials retain their own terms. No affiliation or endorsement is implied.</sub>

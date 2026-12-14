@@ -15,6 +15,7 @@ if(list.length<100||list.length!==new Set(list).size)throw Error('Invalid beta a
 const game=path.join(source,'index.html');
 if(!fs.statSync(game).isFile()||fs.lstatSync(game).isSymbolicLink())throw Error('Invalid game file');
 fs.mkdirSync(candidate);
+for(const name of ['manifest.webmanifest','icon-192.png','icon-512.png'])fs.copyFileSync(path.join(source,name),path.join(candidate,name));
 for(const name of list){
  if(!/^assets\/[a-zA-Z0-9_./+()\- ]+$/u.test(name)||name.split('/').some(n=>n.startsWith('.'))||!/\.(glb|gltf|bin|webp|png|jpg|jpeg|gif|svg|woff2?|mp3|ogg|wav|js|json|wasm|md|txt|webm|mp4)$/i.test(name))throw Error('Bad reviewed path: '+name);
  const p=path.join(source,name),dest=path.join(candidate,name);

@@ -1,4 +1,4 @@
-# Kül Mahzeni · Web yayını ve ajan devri
+# Ashbelow · Web yayını ve ajan devri
 
 Son doğrulama: **14 Aralık 2026**. İlk otomatik web yayını `02db8893`, [GitHub Actions 49334807864](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/49334807864).
 

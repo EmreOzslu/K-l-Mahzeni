@@ -1,4 +1,4 @@
-# Kül Mahzeni · Cloudflare dağıtım kılavuzu
+# Ashbelow · Cloudflare dağıtım kılavuzu
 
 Güncel bağlantılar, yayın durumu ve ajan devri için [web yayın raporuna](../../docs/WEB_RELEASE.md) bak.
 

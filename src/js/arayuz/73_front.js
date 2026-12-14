@@ -6,7 +6,7 @@
  const wrap=document.createElement('div');wrap.className='fr5w';
  wrap.innerHTML=`<div class="fr5ash">${ash}</div><div class="fr5l"><div class="fr5logo"></div><div class="fr5tag"><span></span>BİR İNİŞ HİKÂYESİ · SEZON 1<span></span></div><div class="fr5m"></div><div class="fr5hint">Dokunmatik: solda joystick, sağda beceriler · Klavye: WASD, Space, 1–4, Shift, Q/E</div></div>
  <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">${typeof KMLBL!=='undefined'?KMLBL.toLocaleUpperCase('tr-TR'):''}</div>`;
- if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Kül Mahzeni</h1>';
+ if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Ashbelow</h1>';
  const m=wrap.querySelector('.fr5m');const item=(b,ic,sub)=>{b.classList.add('fr5i');b.dataset.ic=ic;if(sub)b.dataset.sub=sub;m.appendChild(b);};
  item(cont,'▶');item(nw,'✦','Kül Şövalyesi veya Fırtına Cadısı ile başla');item(sl,'❖','Tüm karakterlerin');
  const ab=document.createElement('button');ab.className='btn';ab.id='bAcc';ab.textContent='Hesap';item(ab,'☁','Kayıtların her cihazda');ab.onclick=()=>accOpen();

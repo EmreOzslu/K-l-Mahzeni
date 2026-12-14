@@ -37,7 +37,7 @@ function syncLandscape87(){
  const panel=$('#kmRotate87');
  if(panel){const tr=landscapeText87();
   panel.querySelector('h1').textContent=tr?'Yatay çevir':'Rotate your device';
-  panel.querySelector('p').textContent=tr?'Kül Mahzeni yatay oynanır. Devam etmek için telefonunu veya tabletini çevir.':'Kül Mahzeni plays in landscape. Turn your phone or tablet to continue.';
+  panel.querySelector('p').textContent=tr?'Ashbelow yatay oynanır. Devam etmek için telefonunu veya tabletini çevir.':'Ashbelow plays in landscape. Turn your phone or tablet to continue.';
   panel.hidden=!blocked;
  }
  if(blocked){

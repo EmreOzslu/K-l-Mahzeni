@@ -50,7 +50,7 @@ jobs:
             root=$(curl -sS --max-time 8 -o "$tmp/root" -w '%{http_code}' "$base/") || root=000
             asset=$(curl -sS --max-time 8 -o "$tmp/asset" -w '%{http_code}' "$base/assets/hero/sovalye.glb") || asset=000
             cfg=$(curl -sS --max-time 8 -o "$tmp/config" -w '%{http_code}' "$base/api/auth/config") || cfg=000
-            if test "$login/$root/$asset/$cfg" = 200/302/401/200 && grep -q 'Kül Mahzeni' "$tmp/login" && jq -e '(.apiKey|test("^AIza"))' "$tmp/config" >/dev/null; then
+            if test "$login/$root/$asset/$cfg" = 200/302/401/200 && grep -q 'Ashbelow' "$tmp/login" && jq -e '(.apiKey|test("^AIza"))' "$tmp/config" >/dev/null; then
               echo 'Protected deployment and authentication configuration verified'
               exit 0
             fi

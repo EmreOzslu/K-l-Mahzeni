@@ -4,7 +4,7 @@
  if(c&&cl&&right&&rail&&info){
   c.classList.add('folio178');
   const head=document.createElement('header');head.className='folioHead178';
-  head.innerHTML='<i aria-hidden="true">◈</i><span>KÜL MAHZENİ</span><b></b>';
+  head.innerHTML='<i aria-hidden="true">◈</i><span>ASHBELOW</span><b></b>';
   const plate=document.createElement('aside');plate.className='folioPlate178';plate.setAttribute('aria-hidden','true');
   plate.innerHTML='<span></span><div></div>';
   const railHeader=document.createElement('div');railHeader.className='folioRailHead178';

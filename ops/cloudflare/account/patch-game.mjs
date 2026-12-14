@@ -18,6 +18,8 @@ s=s.replace(start[0],start[0]+'<p id="kmBrorest" style="margin:0 auto 10px;color
 
 s=s.replace(body[0],`<script>
 if (!window.__kmVerifiedSaveScope) throw new Error('Missing verified save scope');
+const brorest=document.getElementById('kmBrorest'),front=document.querySelector('#startO .fr5logo');
+if(brorest&&front)front.before(brorest);
 Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}

@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>Türkçe</strong></p>
 
-<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Kül Mahzeni · Beta 1. Elinde fenerle su basmış mahzene inen bir şövalye."></a></p>
+<p align="center"><a href="https://kul-mahzeni.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Kapalı beta kapağı."></a></p>
 
 <p align="center"><strong>Sezon I &nbsp; / &nbsp; Kül Yağmurları</strong><br>
 <em>Emre Can Özuslu’nun karanlık fantezi dünyasında geçen aksiyon RPG’si</em></p>
@@ -75,7 +75,7 @@ Bu değişikliklerin çoğu yeni ve ince ayarı sürüyor. Yayınlanan her sür�
 
 ## Ostrel dünyası
 
-**[Kül Mahzeni vikisi](docs/wiki/)**, oyunun hikâyesine ve dünyasına oyuncu gözüyle bir rehberdir. Batı Kıyı ile Kül Kalesi'nin tıklanabilir haritası, 50 diyarın tamamını gösteren kuyu kesiti, beş bölüm patronu, sekiz sınıf, fraksiyonlar ve ana karakterler burada. Hikâyenin sırları sen açana kadar gizli kalır; oynamadan önce de rahatça okuyabilirsin.
+**[Ashbelow vikisi](docs/wiki/)**, oyunun hikâyesine ve dünyasına oyuncu gözüyle bir rehberdir. Batı Kıyı ile Kül Kalesi'nin tıklanabilir haritası, 50 diyarın tamamını gösteren kuyu kesiti, beş bölüm patronu, sekiz sınıf, fraksiyonlar ve ana karakterler burada. Hikâyenin sırları sen açana kadar gizli kalır; oynamadan önce de rahatça okuyabilirsin.
 
 ## Oyuna başla
 
@@ -86,7 +86,7 @@ Bu değişikliklerin çoğu yeni ve ince ayarı sürüyor. Yayınlanan her sür�
 <details>
 <summary><strong>Geliştirme</strong> · Kaynak, araçlar ve yol haritası</summary>
 
-Kül Mahzeni, yalın JavaScript ve three.js r147 kullanır. [Kaynak dosyalarını](src/README.md) düzenledikten sonra web girişini [derleme aracıyla](tools/build.py) yeniden oluştur.
+Ashbelow, yalın JavaScript ve three.js r147 kullanır. [Kaynak dosyalarını](src/README.md) düzenledikten sonra web girişini [derleme aracıyla](tools/build.py) yeniden oluştur.
 
 [Varlık Atölyesi](editor/README.md) tarayıcıda çalışır. Sekiz kahraman için 3B poz stüdyosu, 900 hareket yakalama önizlemesinden oluşan bir kitaplık ve animasyon geri bildirimi için bir referans panosu içerir.
 
@@ -98,6 +98,6 @@ Kül Mahzeni, yalın JavaScript ve three.js r147 kullanır. [Kaynak dosyaların�
 
 ### Emeği geçenler ve haklar
 
-Emre Can Özuslu, Kül Mahzeni’ni geliştirirken kodun, görsellerin, ses efektlerinin ve seslendirmelerin bir bölümünde yapay zekâ araçlarından yararlandı. Üçüncü taraf içeriklerin belgelenmiş kaynakları ve kullanım koşulları [varlık kredilerinde](assets/CREDITS.md) yer alıyor. Karakter ve atölye hareketlerinin bir bölümü, The Ohio State University bünyesindeki [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) kayıtlarından [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) lisansıyla uyarlandı.
+Emre Can Özuslu, Ashbelow’ni geliştirirken kodun, görsellerin, ses efektlerinin ve seslendirmelerin bir bölümünde yapay zekâ araçlarından yararlandı. Üçüncü taraf içeriklerin belgelenmiş kaynakları ve kullanım koşulları [varlık kredilerinde](assets/CREDITS.md) yer alıyor. Karakter ve atölye hareketlerinin bir bölümü, The Ohio State University bünyesindeki [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) kayıtlarından [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) lisansıyla uyarlandı.
 
 <sub>© 2025–2026 Emre Can Özuslu. Tüm hakları saklıdır. Deponun herkese açık olması oyuna açık kaynak lisansı vermez. [Proje lisansı](LICENSE) ve [three.js MIT bildirimi](vendor/three-r147/LICENSE) için ilgili bağlantılara bak. Üçüncü tarafların kendi koşulları geçerlidir. Ortaklık veya onay ima edilmez.</sub>

@@ -39,7 +39,7 @@ function prfStop25(){if(!PRF25.on)return;PRF25.on=false;clearTimeout(PRF25.to);c
   calls:ri.calls,tris:ri.triangles,dom:+(PRF25.mut/sec).toFixed(1),domTop:Object.entries(PRF25.mutK).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>k+'×'+v).join(' '),
   heap:heap?Math.round(heap/1024)+' KB':'—',zone:(Z&&Z.kind)||'?',en:Z&&Z.enemies?Z.enemies.length:0,zl:PRF25.zl.map(z=>z[0]+' '+z[1]+'ms').join(', '),rows};
  PRF25.lastR=R;prfShow25(R);return R;}
-function prfText25(R){let s=`Kül Mahzeni profil · ${new Date().toISOString().slice(0,16)} · KMVER ${typeof KMVER!=='undefined'?KMVER:'?'}\n${R.ua}\nkalite ${R.q} · FGOV.lv ${R.lv} · DPR ${R.dpr} · TX12.q ${R.tx} · FX13.max ${R.fx}\n`+
+function prfText25(R){let s=`Ashbelow profil · ${new Date().toISOString().slice(0,16)} · KMVER ${typeof KMVER!=='undefined'?KMVER:'?'}\n${R.ua}\nkalite ${R.q} · FGOV.lv ${R.lv} · DPR ${R.dpr} · TX12.q ${R.tx} · FX13.max ${R.fx}\n`+
  `FPS ${R.fps} · >20ms ${R.long20} kare · >33ms ${R.long33} kare · en kötü ${R.worst} ms\nçizim çağrısı ${R.calls} · üçgen ${R.tris} · XTICK ${R.xn} kanca ${R.xtick} ms/kare\n`+
  `DOM değişimi ${R.dom}/sn (${R.domTop}) · yığın artışı ${R.heap} · bölge ${R.zone} · düşman ${R.en}\nbölge yükleme: ${R.zl||'—'}\n`;
  for(const r of R.rows)s+=`${r[1].toFixed(3)} ms/kare  ${r[2].toFixed(3)} ms/çağrı ×${r[3]}  ${r[0]}\n`;return s;}

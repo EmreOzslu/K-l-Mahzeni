@@ -51,7 +51,7 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk KulMahzeni.apk
           gh release delete apk-latest -y --cleanup-tag || true
           gh release create apk-latest KulMahzeni.apk --latest \
-            --title "Kül Mahzeni · Android (son sürüm #${GITHUB_RUN_NUMBER})" \
+            --title "Ashbelow · Android (son sürüm #${GITHUB_RUN_NUMBER})" \
             --notes "Telefonda bu sayfayı aç → KulMahzeni.apk → indir → kur. İlk kurulumda 'bilinmeyen kaynaklara izin ver' iste. Güncellemeler aynı imzayla gelir; eskisinin üstüne kurulur, kayıtlar silinmez."
       - uses: actions/upload-artifact@v4
         with: { name: KulMahzeni-apk, path: KulMahzeni.apk }

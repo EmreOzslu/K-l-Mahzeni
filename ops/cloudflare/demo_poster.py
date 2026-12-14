@@ -8,7 +8,7 @@ RENDER = r"""
   const hero=el('section','',d);hero.className='kmPosterHero';
   const sigil=el('p','',hero);sigil.className='kmPosterSigil';
   const diamond=el('span','◆',sigil);diamond.setAttribute('aria-hidden','true');
-  el('span',lang('KÜL MAHZENİ  /  SEZON I','KÜL MAHZENİ  /  SEASON I'),sigil);
+  el('span',lang('ASHBELOW  /  SEZON I','ASHBELOW  /  SEASON I'),sigil);
   const art=el('div','',hero);art.className='kmPosterArt';art.setAttribute('aria-hidden','true');
   for(const [slot,asset] of [['knight','sovalye'],['witch','cadi']]){
    const img=el('img','',art);img.className='kmPosterFig kmPosterFig--'+slot;

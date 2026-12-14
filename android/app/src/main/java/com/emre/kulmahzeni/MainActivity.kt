@@ -32,7 +32,7 @@ import androidx.webkit.WebViewAssetLoader
 import android.webkit.WebViewClient
 
 /**
- * Kül Mahzeni — Android kabuğu.
+ * Ashbelow — Android kabuğu.
  * Oyun APK'nın içindeki assets/ klasöründen, gerçek bir https adresi gibi sunulur
  * (https://appassets.androidplatform.net/index.html) → modeller/dokular internetsiz yüklenir,
  * kayıtlar (localStorage) cihazda kalır. Online oda sistemi için internet kullanılır.
