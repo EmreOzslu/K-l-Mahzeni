@@ -20,7 +20,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
  assert 'Omuzlu' in p.locator('#moc-linked').inner_text()
  p.select_option('#moc-set','')
  counts=[]
- for v,n in [('1',13),('2',15),('3',1),('0',874),('',903)]:
+ for v,n in [('1',13),('2',26),('3',1),('0',863),('',903)]:
   p.select_option('#moc-usage',v)
   counts.append(p.locator('#moc-id option').count())
   assert counts[-1]==n,(v,counts)
@@ -30,7 +30,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
  p.locator('#moc-search').fill('Sway')
  assert p.locator('#moc-id option').count()==2
  p.select_option('#moc-usage','2')
- assert p.locator('#moc-id option').count()==1
+ assert p.locator('#moc-id option').count()==2
  p.locator('#moc-search').fill('inexistent-motion-from-regression-test')
  assert p.locator('#moc-id option').count()==0
  assert p.locator('#moc-linked').inner_text()==''

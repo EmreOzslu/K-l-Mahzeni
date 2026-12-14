@@ -143,6 +143,26 @@ const inGame=new Map(Object.entries({
  "Female1_B02_WalkToStand": [
   2,
   "Bryn · varışta adımı toplarken"
+ ],
+ "Female1_B01_StandToWalk": [
+  2,
+  "Fırtına Cadısı · ilk adımın üst gövde geçişi"
+ ],
+ "Female1_C02_RunToStand": [
+  2,
+  "Fırtına Cadısı · koşu freninin üst gövdesi"
+ ],
+ "Female1_C11_RunTurnLeft90": [
+  2,
+  "Fırtına Cadısı · koşuda sola dönüş"
+ ],
+ "Female1_C14_RunTurnRight90": [
+  2,
+  "Fırtına Cadısı · koşuda sağa dönüş"
+ ],
+ "Female1_C17_RunTurnAround": [
+  2,
+  "Fırtına Cadısı · koşuda geri dönüş"
  ]
 }));
 const usageKind={1:'Ana hareket',2:'Hareket katkısı',3:'Kilitli sınıf'};
