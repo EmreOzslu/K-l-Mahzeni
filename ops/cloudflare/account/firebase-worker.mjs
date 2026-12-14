@@ -68,7 +68,7 @@ export default {async fetch(req,env){
   if(p==='/api/auth/config'&&req.method==='GET'){
    const key=env.FIREBASE_WEB_API_KEY;
    if(typeof key!=='string'||!/^AIza[A-Za-z0-9_-]{30,50}$/.test(key))return j({error:'unavailable'},503);
-   return j({apiKey:key});
+   return j({apiKey:key,googleEnabled:env.KM_GOOGLE_LOGIN==='1'});
   }
   if(p==='/api/session'&&req.method==='POST'){
    if(!sameOrigin(req))return j({error:'origin'},403);
