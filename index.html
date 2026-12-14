@@ -3102,6 +3102,24 @@ html body #hud #ctx.compact-marker472::after {
 }
 html body #hud #ctx.compact-marker472 :is(.ic146,.key146) { scale:.6;z-index:1; }
 
+/* 489 · Slop C2 · yalnız body.s489 (SET.slop489=false kapatır) */
+/* #15 kilitli sınıflar vitrinden çekmeceye */
+html body.s489 #createO #clsCards .clsc.soon406{display:none!important}
+body.s489 #soon489{margin:6px 0 0;border:1px solid #3D3731;border-radius:3px;background:#171412;color:#b8a990;font:600 11px/1.3 system-ui,sans-serif}
+body.s489 #soon489>summary{cursor:pointer;padding:5px 8px;list-style:none;letter-spacing:.04em}
+body.s489 #soon489>summary::-webkit-details-marker{display:none}
+body.s489 #soon489>summary::before{content:'▸ ';color:#8C734B}
+body.s489 #soon489[open]>summary::before{content:'▾ '}
+body.s489 #soon489>p{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0 8px 7px}
+body.s489 #soon489>p>span{padding:1px 6px;border:1px solid #3D3731;border-radius:2px;color:#9d8f78}
+/* #16 kasaba haritasındaki sahte "Çok Yakında" düğmesi */
+body.s489 [data-soon221]{display:none!important}
+/* #14 bulanık cam yerine düz koyu zemin */
+body.s489 #panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(180deg,#1a110af5,#0a0705f7)!important}
+body.s489 #door146{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(16,13,11,.9)!important}
+/* #17 alt mesaj şeridi: aynı anda en çok 2 satır */
+body.s489 #msgs>.msg:not(:nth-last-child(-n+2)){display:none!important}
+
 /* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
 body.mob:has(#dlg.on:not(.thin146)) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 
@@ -35668,7 +35686,7 @@ function stGam116(){const c=gambleCost(),L=GSLOTS.map(s=>({k:s,n:SLN[s],s:c+' '+
  <div class="st116o">${t18('Nadir ve üstü şansı yüksek · seviye','High chance of rare or better · level')} ${P.lvl}</div>
  ${stEq116(cur)}
  <div class="st116k">${stHave116(c,P.gold,t18('Altın','Gold'),'#f1c15a')}<span class="st116c">${t18('Çanta','Bag')} <b>${invCnt()}/${INV_MAX}</b></span></div>`
- const act=`<button type="button" class="btn pri" data-gam="${cur}"${ok?'':' disabled'}>🎲 ${t18('Zar at','Roll')} · ${c} ${t18('altın','gold')}</button>`
+ const act=`<button type="button" class="btn pri" data-gam="${cur}"${ok?'':' disabled'}>⚃ ${t18('Zar at','Roll')} · ${c} ${t18('altın','gold')}</button>`
 return stTpl116('gam',L,cur,prev,act)}
 {const _nh=npcHTML
 npcHTML=function(){try{if(SET.st116!==false&&P){const k=NPCK
@@ -36129,7 +36147,7 @@ try{OV_IDS.unshift('#oz121')}catch(e){}
    Mesaj ağda dizin olarak gider (alıcı kendi dilinde görür); "Buraya" bir de yer işareti bırakır. Gönderim 4 sn'de bir.
    Çevrimiçi değilken de kendi ekranında görünür (deneme için). Kare maliyeti: yalnız çark açıkken; DOM bir kez kurulur. */
 const QM122={el:null,on:false,sel:-1,cd:0,src:'',t0:0,ox:0,oy:0,k:0,pd:0,
- L:[['📍','Buraya','Here'],['✚','Yardım!','Help!'],['⚗','İksirim yok','Out of potions'],['☠','Patron!','Boss!']],
+ L:[['◎','Buraya','Here'],['✚','Yardım!','Help!'],['⚗','İksirim yok','Out of potions'],['☠','Patron!','Boss!']],
  col:['#7fe0ff','#7fe07f','#ff8a8a','#ffb24a']}
 function qmTxt122(i){const m=QM122.L[i]
 return m?(typeof LANG12!=='undefined'&&LANG12==='en'?m[2]:m[1]):''}
@@ -36254,7 +36272,7 @@ try{OV_IDS.unshift('#qm122')}catch(e){}
 {const _sr=saRing
 saRing=function(){if(QM122.on||performance.now()<QM122.cd-3500)return
 return _sr.apply(this,arguments)}}
-try{CMDS.splice(2,0,['💬','Hızlı mesaj','◀ basılı',()=>qmOpen122('cmd')])}catch(e){}
+try{CMDS.splice(2,0,['❝','Hızlı mesaj','◀ basılı',()=>qmOpen122('cmd')])}catch(e){}
 
 /* ================= 123 · Küre ipucu tablosu (V7-05, V2-03) =================
    CU14 ipucu metni "Başlık: %30 a · %30 b" biçimindeyse (Vaal sonuç tablosu) satırlara bölünür: her sonuç ayrı satır,
@@ -58300,6 +58318,43 @@ function hudOdak487(dt){
  if(on!==HUD487.active){HUD487.active=on;b.classList.toggle('focus487',on);}
 }
 XTICK.push(hudOdak487);
+
+/* ===== x489 · Slop temizliği C2: arayüz (slop #11, #14, #15, #16, #17) =====
+   • KMSym: DejaVu Sans'tan alınmış küçük tek renk sembol fontu (assets/fonts/kmsym.woff2, lisans KMSYM_LISANS.txt).
+     Cinzel / KMCinzel / 'Noto Sans Symbols 2' yığınlarında dingbatlar (⚔ ☠ ✦ ⚒ …) her cihazda aynı tek renk çizimle çıkar;
+     simyasal 🜂 🜄 🜁 🜚 (çoğu cihazda kutu) ve renkli işletim sistemi emojileri 📍 💬 🆘 🧪 💀 🎲 bu fontta
+     ◈ ⚔ ❖ ◉ ◎ ❝ ✚ ⚗ ☠ ⚃ çizimlerine eşlenir. Kaynak dosyalara dokunmadan.
+   • #15 Karakter yaratma: oynanabilir iki sınıf (Kül Şövalyesi, Fırtına Cadısı) vitrinde kalır; kilitli sınıflar
+     tek satırlık "Gelecek sınıflar" çekmecesine toplanır.
+   • #16 Kasaba haritasındaki "Çok Yakında" düğmesi gizlenir (221'in kapı korumaları aynen çalışır; 485 bölüm kilidine dokunulmaz).
+   • #14 #panel ve kuyu kapı etiketindeki bulanık cam (backdrop-filter) kalkar, zemin opaklaşır (zayıf GPU'ya da iyi gelir).
+   • #17 Alt mesaj şeridinde aynı anda en çok 2 satır görünür.
+   SET.slop489=false hepsini kapatır (yeniden yüklemede). */
+const S489={on:true};
+try{S489.on=!(typeof SET!=='undefined'&&SET&&SET.slop489===false);}catch(e){}
+if(S489.on){
+ try{document.body.classList.add('s489');}catch(e){}
+ try{
+  const R='U+2190-2194,U+2197,U+21B6-21B7,U+21BB,U+21C4,U+21E3,U+21E7,U+21E9-21EA,U+2205,U+2208,U+220B,U+2212,U+221E,U+2248,U+224B,U+2260,U+2264-2265,U+2282-2283,U+2293,U+2302,U+2318,U+2328,U+232B,U+25A0-25A7,U+25AC,U+25AE,U+25B2-25B3,U+25B6,U+25B8,U+25BC,U+25BE,U+25C0,U+25C2,U+25C6-25C9,U+25CB-25D0,U+25D8,U+25E2,U+25E7,U+25EB,U+25EF,U+2600-2602,U+2604-2606,U+2608-2609,U+2617,U+2620,U+2629,U+262F-2630,U+2638,U+263B-263E,U+2641,U+2646,U+2659,U+265B-265C,U+265E,U+2661-2663,U+2665,U+2668,U+266A,U+2670,U+2683-2684,U+2691-2694,U+2696-2697,U+2699,U+269C,U+26A0-26A1,U+26B2,U+26B7,U+26C3,U+270E,U+2713-2715,U+2718,U+271A-271B,U+271D,U+2726-2727,U+272A,U+2736,U+2739-273A,U+2744,U+2756,U+275D,U+2761-2762,U+2764,U+2766-2767,U+279C,U+27A4,U+27B6,U+27B9,U+27EA-27EB,U+27F3,U+2B07,U+1F198,U+1F3B2,U+1F480,U+1F4AC,U+1F4CD,U+1F701-1F702,U+1F704,U+1F71A,U+1F9EA';
+  const face=f=>`@font-face{font-family:${f};font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/kmsym.woff2) format('woff2');unicode-range:${R}}`;
+  const st=document.createElement('style');st.id='kmsym489';
+  st.textContent=face("'Cinzel'")+face("'KMCinzel'")+`@font-face{font-family:'Noto Sans Symbols 2';font-style:normal;font-weight:400 900;font-display:swap;src:local('Noto Sans Symbols 2'),local('NotoSansSymbols2-Regular'),url(assets/fonts/kmsym.woff2) format('woff2');unicode-range:${R}}`;
+  document.head.appendChild(st);
+ }catch(e){console.warn('489 font',e);}
+}
+/* #15 · Gelecek sınıflar çekmecesi */
+function soonDrawer489(){
+ const cards=document.getElementById('clsCards');if(!cards)return;
+ const soon=[...cards.querySelectorAll('.clsc.soon406')];
+ let d=document.getElementById('soon489');
+ if(!soon.length){if(d)d.remove();return;}
+ if(!d){d=document.createElement('details');d.id='soon489';cards.insertAdjacentElement('afterend',d);}
+ const names=soon.map(b=>{const n=b.querySelector('b');return n?n.textContent:'';}).filter(Boolean);
+ const open=d.open;
+ d.innerHTML=`<summary>${T16('Gelecek sınıflar','Upcoming classes')} · ${names.length}</summary><p>${names.map(n=>`<span>${n}</span>`).join('')}</p>`;
+ d.open=open;
+}
+{const _rc489=renderCreate;renderCreate=function(){const r=_rc489.apply(this,arguments);try{if(S489.on)soonDrawer489();}catch(e){console.warn('489',e);}return r;};}
 
 })();
 </script>
