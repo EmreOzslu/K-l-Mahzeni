@@ -1,7 +1,12 @@
 /* 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si.
    Kart görünürken oyun saati, girdiler, düşmanlar, süreli hasar ve XTICK durur. */
 const LOADCARD297=(()=>{
- const cards=new Map(),holdMs=3150;
+ const cards=new Map(),holdMs=3150,startMs=12000;
+ const startTips=[
+  ['İlk mahzene Kül Kalesi meydanındaki Kül Kuyusu’ndan inersin.','Enter the first crypt from the Ash Well in the keep square.'],
+  ['Kat Bekçisi’nin sandığı çıkışı açar. İpuçlarını dinlenme taşının defterinden de okuyabilirsin.','The Floor Guard’s chest unlocks the exit. Read more tips in the rest stone journal.'],
+  ['Kül Şövalyesi yakın dövüşte, Fırtına Cadısı menzilde güçlü. İlk mahzende ikisinin de ritmini dene.','The Ash Knight excels up close; the Storm Witch at range. Try both styles in the first crypt.']
+ ];
  const enActs=['Ash Crypt','Muffled Catacombs','Pale Forest','Crimson Foundry','Bone Cathedral'];
  let card,job=null,resumeFrame=false;
  const text=(x)=>Array.isArray(x)?T16(x[0]||'',x[1]||x[0]||''):'';
@@ -28,10 +33,11 @@ const LOADCARD297=(()=>{
  function setCopy(d,q){
   const n=node(),c=n.lastElementChild,[label,title,lore,credit,status]=c.children;
   const m=d.id==='town'?cards.get('town')||{}:{...cards.get('dungeon'),...cards.get('act-'+d.act),...(d.boss?cards.get('boss-'+d.act):null),...cards.get(d.id)};
-  n.dataset.destination=d.id;label.textContent=d.caption;title.textContent=d.title;
-  lore.textContent=text(m.lore);lore.hidden=!lore.textContent;
+  n.dataset.destination=d.id;n.dataset.start=q.start?'1':'0';label.textContent=d.caption;title.textContent=d.title;
+  lore.textContent=text(q.start?startTips[0]:m.lore);lore.hidden=!lore.textContent;q.tip=0;
   credit.textContent=text(m.credit);credit.hidden=!credit.textContent;
-  status.lastElementChild.textContent=T16('Bölge hazırlanıyor…','Preparing the area…');
+  status.lastElementChild.textContent=q.start?T16('Kül Kalesi hazırlanıyor…','Preparing Ash Keep…'):T16('Bölge hazırlanıyor…','Preparing the area…');
+  n.style.setProperty('--start-progress297','0%');
   n.style.removeProperty('--load-art297');
   if(!m.art)return;
   // Only one destination image, and never leave the player waiting for it.
@@ -41,6 +47,15 @@ const LOADCARD297=(()=>{
  }
  function release(){releaseGfx69();if(typeof IBUF!=='undefined')IBUF.i=-1;INP.lockE=null;INP.padAim=false;}
  const eligible=()=>MODE==='play'&&P&&!P.dead&&Z&&!NET.on&&!Z.pvp&&!GFX69.lost;
+ const canStart=()=>!NET.on&&!GFX69.lost&&(MODE==='title'||MODE==='create');
+ const valid=q=>(q.start?(canStart()&&MODE===q.mode):eligible())&&P===q.p&&Z===q.z&&SLOT===q.slot;
+ function startProgress(q,now=performance.now()){
+  if(!q.start)return;
+  const ms=Math.min(startMs,q.elapsed+(q.liveAt!=null?Math.max(0,now-q.liveAt):0));
+  const tip=Math.min(startTips.length-1,Math.floor(ms/4000)),pct=Math.floor(ms/startMs*100);
+  if(q.tip!==tip){q.tip=tip;node().lastElementChild.children[2].textContent=text(startTips[tip]);}
+  if(q.pct!==pct){q.pct=pct;node().style.setProperty('--start-progress297',pct+'%');}
+ }
  const visible=()=>!document.hidden&&!(typeof landscapeBlock87==='function'&&landscapeBlock87());
  function retire(q,keepFocus=true){
   clearTimeout(q.timer);job=null;node().hidden=true;
@@ -49,7 +64,7 @@ const LOADCARD297=(()=>{
  }
  function finish(q){
   if(job!==q)return;
-  if(!eligible()||P!==q.p||Z!==q.z||SLOT!==q.slot){retire(q,false);return;}
+  if(!valid(q)){retire(q,false);return;}
   if(!visible()){schedule(q);return;}
   // Leave the native synchronous call chain (including rewards and save) intact.
   // The overlay is hidden before that call, not after it.
@@ -59,22 +74,27 @@ const LOADCARD297=(()=>{
   finally{retire(q);}
  }
  function schedule(q){
-  clearTimeout(q.timer);q.timer=0;q.seen=visible();const ticket=++q.ticket;
+  clearTimeout(q.timer);q.timer=0;
+  if(q.start&&q.liveAt!=null){q.elapsed+=Math.max(0,performance.now()-q.liveAt);q.liveAt=null;}
+  q.seen=visible();const ticket=++q.ticket;
   if(!q.seen)return;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||q.ticket!==ticket||!visible())return;
-   q.timer=setTimeout(()=>finish(q),holdMs);
+   if(q.start)q.liveAt=performance.now();
+   q.timer=setTimeout(()=>finish(q),q.start?Math.max(0,startMs-q.elapsed):holdMs);
   }));
  }
- function queue(d,work){
-  const q={p:P,z:Z,slot:SLOT,work,focus:document.activeElement,shown:false,commit:false,ticket:0,timer:0};
+ function queue(d,work,startPlayer=null){
+  const q={p:P,z:Z,slot:SLOT,work,focus:document.activeElement,shown:false,commit:false,ticket:0,timer:0,
+    start:!!startPlayer,mode:MODE,elapsed:0,liveAt:null};
   job=q;
   // Some portal calls arrive midway through an already-running update.
   // Paint/freeze only at the next task boundary, after its final native tick.
   queueMicrotask(()=>{
    if(job!==q)return;
-   if(!eligible()||P!==q.p||Z!==q.z||SLOT!==q.slot){job=null;return;}
-   q.shown=true;release();FGOV.grace=Math.max(FGOV.grace,performance.now()+6500);
+   if(!valid(q)){job=null;return;}
+   q.shown=true;release();FGOV.grace=Math.max(FGOV.grace,performance.now()+(q.start?startMs+1000:6500));
+   if(q.start)try{if(typeof load170==='function'&&on170())load170(startPlayer.cls);}catch(_){}
    setCopy(d,q);node().hidden=false;node().focus({preventScroll:true});schedule(q);
   });
  }
@@ -83,7 +103,7 @@ const LOADCARD297=(()=>{
   if(job&&NET.on){retire(job,false);}
   if(paused()){
    if(job.seen!==visible())schedule(job);
-   last=now;requestAnimationFrame(loop);return;
+   startProgress(job);last=now;requestAnimationFrame(loop);return;
   }
   // A queued rAF can carry a timestamp older than the expensive scene build.
   // Rebase on that frame itself, not performance.now() inside the timer.
@@ -130,5 +150,17 @@ const LOADCARD297=(()=>{
   if(job?.commit||!eligible()||!DZ||Z===DZ)return back.apply(this,arguments);
   const args=arguments,self=this;queue(destination('dungeon',DZ.floor),()=>back.apply(self,args));
  };
+ // Run only for menu entry. Character selection itself and the ship prologue remain intact.
+ if(typeof startGame==='function'){
+  const setup=startGame;
+  startGame=function(p,fresh){
+   if(job&&!job.commit)return;
+   if(SET.startLoad473===false||!canStart()||!classPlayable406(p?.cls))return setup.apply(this,arguments);
+   const d=destination('town');
+   d.caption=fresh?T16('Yeni oyun','New game'):T16('Kayıttan devam','Continue saved game');
+   const args=arguments,self=this;
+   queue(d,()=>setup.apply(self,args),p);
+  };
+ }
  return {register};
 })();

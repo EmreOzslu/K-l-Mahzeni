@@ -2933,6 +2933,10 @@ body.pan14 #soz28,body.pnlo10 #soz28,body.cin27 #soz28{display:none!important}
 #kmWellLoad297 [role=status]{display:flex;align-items:center;gap:.66em;margin-top:clamp(.75rem,4vh,1.7rem);color:#d0ad88;font-size:clamp(.68rem,2.8vh,.84rem)}
 #kmWellLoad297 [role=status] b{width:.45em;height:.45em;flex:none;border:1px solid #cf9967;background:#76462e;transform:rotate(45deg)}
 #kmWellLoad297 [role=status] em{font-style:normal}
+#kmWellLoad297[data-start="1"] [role=status]::after{
+ content:"";display:block;width:clamp(4rem,18vw,9rem);height:3px;margin-inline-start:.55rem;
+ background:linear-gradient(90deg,#e0b783 var(--start-progress297,0%),#705d4b var(--start-progress297,0%));border-radius:2px;
+}
 
 /* x29 · kale halkı konuşma kartı (oyun durmaz; uzaklaşınca kapanır) */
 #halk29{position:fixed;display:none;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;width:min(520px,92vw);max-height:min(58vh,420px);overflow:auto;padding:10px 12px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,16,.95),rgba(18,13,9,.95));border:1px solid rgba(200,168,110,.45);color:#ecdcc0;font:14px/1.42 'Alegreya Sans',sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.55)}
@@ -3081,6 +3085,22 @@ body.mob #sv16{left:calc(54px + env(safe-area-inset-left))!important;top:calc(84
       (mobil yatayda ~50 px boşa). Başlık satırının sağ ucunda, altının yanında kalır. */
 #panel .ph #pClose{order:3!important;margin-left:0}
 #panel .ph #pGold{margin-left:auto}
+
+html.native-apk472 body #xtip { display:none!important; }
+#res6 { display:none!important; }
+html body #banner.show[data-note230].compact-marker472 { scale:.6!important; transform-origin:top right; }
+html body #cmbfx > b.compact-marker472 { scale:.42!important; }
+html body #hud #ctx.compact-marker472 {
+ background:none!important;border-color:transparent!important;box-shadow:none!important;
+}
+html body #hud #ctx.compact-marker472::after {
+ content:"";position:absolute;inset:19%;margin:0;
+ background:radial-gradient(circle at 38% 30%, #2c2218ef, #100d0bef)!important;
+ border:1px solid var(--brs1,#B89B6A);border-radius:3px;opacity:1!important;
+ animation:none!important;transform:none!important;box-shadow:0 2px 9px #0008;
+ pointer-events:none;z-index:0;
+}
+html body #hud #ctx.compact-marker472 :is(.ic146,.key146) { scale:.6;z-index:1; }
 
 /* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
 body.mob:has(#dlg.on:not(.thin146)) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
@@ -48906,7 +48926,12 @@ const ASH274=(()=>{
 /* 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si.
    Kart görünürken oyun saati, girdiler, düşmanlar, süreli hasar ve XTICK durur. */
 const LOADCARD297=(()=>{
- const cards=new Map(),holdMs=3150;
+ const cards=new Map(),holdMs=3150,startMs=12000;
+ const startTips=[
+  ['İlk mahzene Kül Kalesi meydanındaki Kül Kuyusu’ndan inersin.','Enter the first crypt from the Ash Well in the keep square.'],
+  ['Kat Bekçisi’nin sandığı çıkışı açar. İpuçlarını dinlenme taşının defterinden de okuyabilirsin.','The Floor Guard’s chest unlocks the exit. Read more tips in the rest stone journal.'],
+  ['Kül Şövalyesi yakın dövüşte, Fırtına Cadısı menzilde güçlü. İlk mahzende ikisinin de ritmini dene.','The Ash Knight excels up close; the Storm Witch at range. Try both styles in the first crypt.']
+ ];
  const enActs=['Ash Crypt','Muffled Catacombs','Pale Forest','Crimson Foundry','Bone Cathedral'];
  let card,job=null,resumeFrame=false;
  const text=(x)=>Array.isArray(x)?T16(x[0]||'',x[1]||x[0]||''):'';
@@ -48933,10 +48958,11 @@ const LOADCARD297=(()=>{
  function setCopy(d,q){
   const n=node(),c=n.lastElementChild,[label,title,lore,credit,status]=c.children;
   const m=d.id==='town'?cards.get('town')||{}:{...cards.get('dungeon'),...cards.get('act-'+d.act),...(d.boss?cards.get('boss-'+d.act):null),...cards.get(d.id)};
-  n.dataset.destination=d.id;label.textContent=d.caption;title.textContent=d.title;
-  lore.textContent=text(m.lore);lore.hidden=!lore.textContent;
+  n.dataset.destination=d.id;n.dataset.start=q.start?'1':'0';label.textContent=d.caption;title.textContent=d.title;
+  lore.textContent=text(q.start?startTips[0]:m.lore);lore.hidden=!lore.textContent;q.tip=0;
   credit.textContent=text(m.credit);credit.hidden=!credit.textContent;
-  status.lastElementChild.textContent=T16('Bölge hazırlanıyor…','Preparing the area…');
+  status.lastElementChild.textContent=q.start?T16('Kül Kalesi hazırlanıyor…','Preparing Ash Keep…'):T16('Bölge hazırlanıyor…','Preparing the area…');
+  n.style.setProperty('--start-progress297','0%');
   n.style.removeProperty('--load-art297');
   if(!m.art)return;
   // Only one destination image, and never leave the player waiting for it.
@@ -48946,6 +48972,15 @@ const LOADCARD297=(()=>{
  }
  function release(){releaseGfx69();if(typeof IBUF!=='undefined')IBUF.i=-1;INP.lockE=null;INP.padAim=false;}
  const eligible=()=>MODE==='play'&&P&&!P.dead&&Z&&!NET.on&&!Z.pvp&&!GFX69.lost;
+ const canStart=()=>!NET.on&&!GFX69.lost&&(MODE==='title'||MODE==='create');
+ const valid=q=>(q.start?(canStart()&&MODE===q.mode):eligible())&&P===q.p&&Z===q.z&&SLOT===q.slot;
+ function startProgress(q,now=performance.now()){
+  if(!q.start)return;
+  const ms=Math.min(startMs,q.elapsed+(q.liveAt!=null?Math.max(0,now-q.liveAt):0));
+  const tip=Math.min(startTips.length-1,Math.floor(ms/4000)),pct=Math.floor(ms/startMs*100);
+  if(q.tip!==tip){q.tip=tip;node().lastElementChild.children[2].textContent=text(startTips[tip]);}
+  if(q.pct!==pct){q.pct=pct;node().style.setProperty('--start-progress297',pct+'%');}
+ }
  const visible=()=>!document.hidden&&!(typeof landscapeBlock87==='function'&&landscapeBlock87());
  function retire(q,keepFocus=true){
   clearTimeout(q.timer);job=null;node().hidden=true;
@@ -48954,7 +48989,7 @@ const LOADCARD297=(()=>{
  }
  function finish(q){
   if(job!==q)return;
-  if(!eligible()||P!==q.p||Z!==q.z||SLOT!==q.slot){retire(q,false);return;}
+  if(!valid(q)){retire(q,false);return;}
   if(!visible()){schedule(q);return;}
   // Leave the native synchronous call chain (including rewards and save) intact.
   // The overlay is hidden before that call, not after it.
@@ -48964,22 +48999,27 @@ const LOADCARD297=(()=>{
   finally{retire(q);}
  }
  function schedule(q){
-  clearTimeout(q.timer);q.timer=0;q.seen=visible();const ticket=++q.ticket;
+  clearTimeout(q.timer);q.timer=0;
+  if(q.start&&q.liveAt!=null){q.elapsed+=Math.max(0,performance.now()-q.liveAt);q.liveAt=null;}
+  q.seen=visible();const ticket=++q.ticket;
   if(!q.seen)return;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||q.ticket!==ticket||!visible())return;
-   q.timer=setTimeout(()=>finish(q),holdMs);
+   if(q.start)q.liveAt=performance.now();
+   q.timer=setTimeout(()=>finish(q),q.start?Math.max(0,startMs-q.elapsed):holdMs);
   }));
  }
- function queue(d,work){
-  const q={p:P,z:Z,slot:SLOT,work,focus:document.activeElement,shown:false,commit:false,ticket:0,timer:0};
+ function queue(d,work,startPlayer=null){
+  const q={p:P,z:Z,slot:SLOT,work,focus:document.activeElement,shown:false,commit:false,ticket:0,timer:0,
+    start:!!startPlayer,mode:MODE,elapsed:0,liveAt:null};
   job=q;
   // Some portal calls arrive midway through an already-running update.
   // Paint/freeze only at the next task boundary, after its final native tick.
   queueMicrotask(()=>{
    if(job!==q)return;
-   if(!eligible()||P!==q.p||Z!==q.z||SLOT!==q.slot){job=null;return;}
-   q.shown=true;release();FGOV.grace=Math.max(FGOV.grace,performance.now()+6500);
+   if(!valid(q)){job=null;return;}
+   q.shown=true;release();FGOV.grace=Math.max(FGOV.grace,performance.now()+(q.start?startMs+1000:6500));
+   if(q.start)try{if(typeof load170==='function'&&on170())load170(startPlayer.cls);}catch(_){}
    setCopy(d,q);node().hidden=false;node().focus({preventScroll:true});schedule(q);
   });
  }
@@ -48988,7 +49028,7 @@ const LOADCARD297=(()=>{
   if(job&&NET.on){retire(job,false);}
   if(paused()){
    if(job.seen!==visible())schedule(job);
-   last=now;requestAnimationFrame(loop);return;
+   startProgress(job);last=now;requestAnimationFrame(loop);return;
   }
   // A queued rAF can carry a timestamp older than the expensive scene build.
   // Rebase on that frame itself, not performance.now() inside the timer.
@@ -49035,6 +49075,18 @@ const LOADCARD297=(()=>{
   if(job?.commit||!eligible()||!DZ||Z===DZ)return back.apply(this,arguments);
   const args=arguments,self=this;queue(destination('dungeon',DZ.floor),()=>back.apply(self,args));
  };
+ // Run only for menu entry. Character selection itself and the ship prologue remain intact.
+ if(typeof startGame==='function'){
+  const setup=startGame;
+  startGame=function(p,fresh){
+   if(job&&!job.commit)return;
+   if(SET.startLoad473===false||!canStart()||!classPlayable406(p?.cls))return setup.apply(this,arguments);
+   const d=destination('town');
+   d.caption=fresh?T16('Yeni oyun','New game'):T16('Kayıttan devam','Continue saved game');
+   const args=arguments,self=this;
+   queue(d,()=>setup.apply(self,args),p);
+  };
+ }
  return {register};
 })();
 
@@ -57946,6 +57998,57 @@ const TABAN465=(()=>{
   const out=pre467.apply(this,arguments);
   if(r&&K?.bones&&p?.cls==='sovalye')carry467(r,K,p);
   return out;
+ };
+}
+
+/* 472 • Native automatic tips, smaller grave/altar signals, no obsolete floor-resume prompt. */
+{
+ const native472=typeof IS_APK!=='undefined'&&IS_APK&&!!window.KMAndroid;
+ if(native472){
+  document.documentElement.classList.add('native-apk472');
+  tip=function(){};
+ }
+ res6Offer=function(){};
+ const oldResume472=document.getElementById('res6');
+ if(oldResume472)oldResume472.remove();
+
+ // These are the projected scenery labels, not chest/loot labels or hit geometry.
+ const label472=/^(?:✝\s*)?(?:Mezarın|Meydan Sunağı|Your Grave|Challenge Altar)$/;
+ const place472=labelPlace08;
+ labelPlace08=function(el,x,y){
+  if(el._compact472==null){
+   el._compact472=label472.test(el.textContent.trim());
+   if(el._compact472)el.style.transformOrigin='50% 100%';
+  }
+  if(!el._compact472)return place472.apply(this,arguments);
+  x=x|0;y=y|0;
+  if(el._lx08===x&&el._ly08===y&&el._scaled472)return;
+  el._scaled472=true;el._lx08=x;el._ly08=y;
+  el.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%) scale(.6)';
+ };
+
+ const banner472=banner;
+ banner=function(t,s){
+  const el=document.getElementById('banner');
+  if(el)el.classList.toggle('compact-marker472',t==='Mezarını buldun'||t==='Meydan Okuma'||t==='Meydan Sunağı');
+  return banner472.apply(this,arguments);
+ };
+ const big472=bigMsg;
+ bigMsg=function(t,c){
+  const r=big472.apply(this,arguments);
+  if(t==='SUNAK ÖDÜLÜ')document.querySelector('#cmbfx > b')?.classList.add('compact-marker472');
+  return r;
+ };
+ const ctx472=syncCtx146;
+ const markerAction472=/^(?:Mezarın|Meydan Sunağı|Your Grave|Challenge Altar)(?:\s*·|$)/;
+ const button472=document.getElementById('ctx');
+ syncCtx146=function(){
+  const r=ctx472.apply(this,arguments);
+  if(button472){
+   const compact=KUY146.shown&&markerAction472.test(button472.title);
+   if(button472.classList.contains('compact-marker472')!==compact)button472.classList.toggle('compact-marker472',compact);
+  }
+  return r;
  };
 }
 
