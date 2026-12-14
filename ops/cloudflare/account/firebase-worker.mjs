@@ -1,3 +1,4 @@
+export { BrorestPresence } from './brorest.mjs';
 import { createSavesWorker } from './saves.mjs';
 const project='kul-mahzeni', owner='emrecanozuslu@gmail.com';
 const jwks='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
@@ -85,7 +86,7 @@ async function session(req,env){
   const key=await signKey(env);if(!key||!await crypto.subtle.verify('HMAC',key,from(tag),te.encode(payload)))return;
   const c=JSON.parse(td.decode(from(payload)));
   if(c.v!==1||c.origin!==new URL(req.url).origin||!isId(c.sub)||!canonical(c.email)||!Number.isSafeInteger(c.exp)||c.exp<=now()||!await allowed(c,env))return;
-  return {sub:c.sub,email:c.email,isAdmin:ownerAllowed(c,env)};
+  return {sub:c.sub,email:c.email,isAdmin:ownerAllowed(c,env),exp:c.exp};
  }catch{return;}
 }
 const saves=createSavesWorker(session);
@@ -125,6 +126,17 @@ const publicSignInArt=p=>/^\/signin-art\/(wordmark\.svg|class-(arbalet|avci|bekc
 export default {async fetch(req,env){
  const url=new URL(req.url),p=url.pathname;
  try {
+  if(p==='/api/brorest'){
+   if(req.method!=='GET'||req.headers.get('Upgrade')?.toLowerCase()!=='websocket')return j({error:'upgrade_required'},426);
+   if(!sameOrigin(req))return j({error:'origin'},403);
+   const id=await session(req,env);
+   if(!id)return j({error:'unauthenticated'},401);
+   if(!env.BROREST)return j({error:'unavailable'},503);
+   const key=to(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(id.sub))));
+   return env.BROREST.get(env.BROREST.idFromName('brorest-v1')).fetch(new Request('https://brorest.internal/',{headers:{
+    'Upgrade':'websocket','x-brorest-private-id':key,'x-brorest-lease':String(Math.min(id.exp*1000,Date.now()+300000))
+   }}));
+  }
   if(p==='/api/auth/config'&&req.method==='GET'){
    const key=env.FIREBASE_WEB_API_KEY;
    if(typeof key!=='string'||!/^AIza[A-Za-z0-9_-]{30,50}$/.test(key))return j({error:'unavailable'},503);
@@ -227,3 +239,4 @@ export default {async fetch(req,env){
   return result;
  }catch{return j({error:'unavailable'},503);}
 }};
+

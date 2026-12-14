@@ -26,5 +26,21 @@
   "keep_vars": true,
   "vars": {
     "KM_GOOGLE_LOGIN": "1"
-  }
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BROREST",
+        "class_name": "BrorestPresence"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "brorest-v1",
+      "new_sqlite_classes": [
+        "BrorestPresence"
+      ]
+    }
+  ]
 }

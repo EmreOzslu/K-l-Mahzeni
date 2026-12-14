@@ -43,6 +43,7 @@ execFileSync(process.execPath,[path.join(account,'patch-game.mjs'),game,output])
 const html=fs.readFileSync(output,'utf8');
 if(!html.includes('KM_PRIVATE_SAVE_BOOTSTRAP')||html.includes('d2v1:')||!html.includes('</body>'))throw Error('Wrong private game artifact');
 fs.copyFileSync(path.join(ops,'km-version.js'),path.join(candidate,'km-version.js'));
-fs.writeFileSync(output,html.replace('</body>',`<script defer src="/km-version.js" data-release="${release}"></script>\n</body>`));
+fs.writeFileSync(output,html.replace('<!--KM_PRIVATE_SAVE_BOOTSTRAP-->',`<meta name="km-release" content="${release}"><!--KM_PRIVATE_SAVE_BOOTSTRAP-->`).replace('</body>',`<script defer src="/km-version.js" data-release="${release}"></script>\n</body>`));
 fs.writeFileSync(path.join(candidate,'version.json'),JSON.stringify({release})+'\n');
 console.log('Verified private asset set:',list.length);
+
