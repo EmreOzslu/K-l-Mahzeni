@@ -577,3 +577,4 @@
 | `x/474_android_netlik.js` | 474 · Android otomatik netlik: tam ekran keskinleştirme yerine doğrudan MSAA ve kare hızına uyarlanan piksel bütçesi. | 2 |
 | `x/474_telefon_hud.js` | Eski telefon kayıtlarının piksel kaymaları eski yerleşime aittir. | 0 |
 | `x/485_bolum1.js` | 485 · 1. Bölüm sürümü: yalnız ilk 50 mahzen oynanır | 4 |
+| `x/487_yemin.js` | 487 · Yeminli eşsizler · birinci bölüm (ilk 50 mahzen) | 41 |
