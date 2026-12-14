@@ -13,7 +13,8 @@ if(s.includes(before))throw new Error('Already integrated');
 // partition or send data. This modifies only the beta build.
 const cfg=once(/const FB5=\{apiKey:'[^']*',projectId:'[^']*'\};/,'legacy Firebase configuration');
 s=s.replace(cfg[0],"const FB5={apiKey:'',projectId:''};");
-s=s.replace(head[0],head[0]+before);
+s=s.replace(head[0],head[0]+before+
+ '<style id="kmMobileAutoTip">html body:is(.mob,.hud-mob) #xtip#xtip{display:none!important;pointer-events:none!important}@media (hover:none) and (pointer:coarse){html body #xtip#xtip{display:none!important;pointer-events:none!important}}</style>');
 // Brorest is a display name only: never use it as an account or save key.
 const start=once(/<div class="ov" id="startO">\s*<div>/,'main menu');
 s=s.replace(start[0],start[0]+'<span id="kmBrorest" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:7;margin:0;padding:5px 8px;border:1px solid #ffffff26;border-radius:4px;background:#121514dd;color:#ded6bf;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.09em;pointer-events:none">SUNUCU · BROREST</span>');
@@ -51,6 +52,10 @@ for(const [a,b] of [
  if(s.split(a).length!==2)throw new Error('AshSync game hook changed: '+a);
  s=s.replace(a,b);
 }
+// The blue first-encounter card is disabled on touch layouts, not the codex,
+ // guided opening sequence, interaction notices or combat warnings.
+const tip=once(/function tip\(k,t\)\{/,'blue first-encounter hint');
+s=s.replace(tip[0],tip[0]+"if(document.body.classList.contains('mob')||document.body.classList.contains('hud-mob')||matchMedia('(hover:none) and (pointer:coarse)').matches)return;");
 // slotKey, SLOT and MODE are private to the enclosing game bundle.
 const endGame=once(/\n\}\)\(\);\s*<\/script>\s*<\/body>/i,'final game closure');
 s=s.replace(endGame[0],`

@@ -11,14 +11,32 @@
  const partyHas=i=>Object.values(NET.remote).some(r=>r.brorestId===i&&r.zk==='town'&&r.rig?.root.parent&&performance.now()-r.t<2000);
  const ident=s=>typeof s==='string'&&/^[a-f0-9-]{36}$/.test(s);
  const ui=document.createElement('section');ui.id='kmBrorestRoster';
- ui.style.cssText='position:fixed;top:max(8px,env(safe-area-inset-top));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px));z-index:94;display:block;pointer-events:auto;max-width:min(270px,49vw);color:#e9dfca;background:#161916e8;border:1px solid #9c83556b;border-radius:6px;font:600 11px/1.35 system-ui,sans-serif;box-shadow:0 3px 16px #0005;';
- const summary=document.createElement('button');summary.type='button';summary.setAttribute('aria-expanded','false');summary.setAttribute('aria-controls','kmBrorestPlayers');summary.style.cssText='display:block;min-height:34px;padding:5px 9px;cursor:pointer;user-select:none;pointer-events:auto;color:inherit;background:none;border:0;font:inherit;white-space:nowrap;';ui.append(summary);
- const list=document.createElement('div');list.id='kmBrorestPlayers';list.hidden=true;list.style.cssText='padding:0 8px 7px;max-height:min(37vh,225px);overflow:auto;overscroll-behavior:contain';ui.append(list);
- document.body.append(ui);
+ ui.style.cssText='position:fixed;top:max(3px,calc(env(safe-area-inset-top) - 2px));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px));z-index:94;pointer-events:none;width:86px;color:#e9dfca;font:600 11px/1.35 system-ui,sans-serif;';
+ const summary=document.createElement('button');summary.id='kmBrorestToggle';summary.type='button';
+ summary.setAttribute('aria-expanded','false');summary.setAttribute('aria-controls','kmBrorestPlayers');
+ summary.style.cssText='display:grid;place-items:center;width:86px;height:44px;padding:0;cursor:pointer;user-select:none;pointer-events:auto;color:inherit;background:transparent;border:0;font:inherit;';
+ const badge=document.createElement('span');badge.id='kmBrorestBadge';
+ badge.style.cssText='box-sizing:border-box;width:86px;height:22px;border:1px solid #9c83556b;border-radius:6px;background:#161916ee;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;box-shadow:0 2px 9px #0006;pointer-events:none;';
+ const dot=document.createElement('i');dot.id='kmBrorestDot';dot.setAttribute('aria-hidden','true');
+ dot.style.cssText='width:6px;height:6px;border-radius:50%;background:#a69c88;flex:none;';
+ const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24',width:'14',height:'14',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','aria-hidden':'true'}))icon.setAttribute(k,v);
+ const strokes=document.createElementNS('http://www.w3.org/2000/svg','path');
+ strokes.setAttribute('d','M14.3 19.5v-1.4c0-2-1.8-3.4-4-3.4H7c-2.2 0-4 1.4-4 3.4v1.4M10.5 8.4a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm9.1 11.1v-1.4c0-1.7-1.3-2.8-2.9-3.1m.1-9.1a2.5 2.5 0 1 1 0 5');
+ icon.append(strokes);
+ const word=document.createElement('span');word.textContent='Sosyal';
+ badge.append(dot,icon,word);summary.append(badge);ui.append(summary);
+ const list=document.createElement('div');list.id='kmBrorestPlayers';list.hidden=true;
+ list.style.cssText='position:absolute;top:41px;right:0;box-sizing:border-box;width:min(162px,48vw);padding:7px 9px;max-height:min(37vh,188px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;background:#161916f5;border:1px solid #9c835580;border-radius:6px;box-shadow:0 5px 16px #0008;';
+ ui.append(list);document.body.append(ui);
  function redraw(){
-  summary.textContent=connected?'Brorest · '+(roster.size+1)+' çevrimiçi':'Brorest · Bağlanıyor';
+  const status=connected?(roster.size+1)+' çevrimiçi':'Bağlanıyor';
+  summary.setAttribute('aria-label','Sosyal · Brorest · '+status);summary.title='Brorest · '+status;
+  dot.style.backgroundColor=connected?'#6ed58b':'#a69c88';
+  dot.style.boxShadow=connected?'0 0 6px #6ed58b66':'none';dot.dataset.online=connected?'1':'0';
   if(list.hidden)return;list.replaceChildren();
-  if(!connected){list.textContent='Çevrimiçi durum henüz doğrulanmadı.';return;}
+  const heading=document.createElement('b');heading.textContent='Brorest · '+status;list.append(heading);
+  if(!connected){const note=document.createElement('div');note.textContent='Çevrimiçi durum henüz doğrulanmadı.';list.append(note);return;}
   const me=document.createElement('div');me.textContent='Sen';list.append(me);
   for(const r of [...roster.values()].sort((a,b)=>(a.zone!=='town')-(b.zone!=='town')||(a.n||'').localeCompare(b.n||'','tr'))){
    const row=document.createElement('div');row.style.cssText='padding:4px 0;border-top:1px solid #a5916235;overflow-wrap:anywhere';
@@ -26,7 +44,11 @@
    const info=document.createElement('div');info.style.opacity='.78';info.textContent=[names[r.c]||CLASSES[r.c]?.n,zones[r.zone]||zones.menu].filter(Boolean).join(' · ');row.append(info);list.append(row);
   }
  }
- summary.addEventListener('click',()=>{list.hidden=!list.hidden;summary.setAttribute('aria-expanded',String(!list.hidden));redraw();});redraw();
+ function openSocial(open){list.hidden=!open;summary.setAttribute('aria-expanded',String(open));redraw();}
+ summary.addEventListener('click',()=>openSocial(list.hidden));
+ document.addEventListener('pointerdown',e=>{if(!list.hidden&&!ui.contains(e.target))openSocial(false);});
+ ui.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();openSocial(false);summary.focus();}});
+ redraw();
  function remove(i){brorestDrop(i,avatars);}
  function setRow(q){
   if(!q||!ident(q.i)||q.i===myId||!Object.hasOwn(zones,q.zone))return false;
