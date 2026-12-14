@@ -3,14 +3,14 @@ const f=process.argv[2]||path.resolve(__dirname,'../../src/js/x/545_mahzen_yarat
 const core=fs.readFileSync(combat,'utf8'),chunk=core.slice(core.indexOf('function teleHits('),core.indexOf('function hazard('));
 const ctx={};
 const code=`
- const ENEMY=Object.fromEntries(['zombie','ghoul','drowned','knight','caster','shade'].map(k=>[k,{ai:'stock',hp:50}]));
- let Z,stockCalls=0,rndCalls=0,hit=[],warn=[],side=[],wall=false;const P={x:0,z:0};
+ const ENEMY=Object.fromEntries(['zombie','ghoul','drowned','knight','caster','shade'].map(k=>[k,{ai:'stock',hp:50,dmg:10,xp:4,spd:1}]));
+ const buildNativeRig545=()=>({root:{position:{copy(){}}}}),KMEN544={build:()=>true}; const NET={on:false};const seeded=(_s,f)=>f();let Z,stockCalls=0,rndCalls=0,hit=[],warn=[],side=[],wall=false;const P={x:0,z:0};
  const angDiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),lerp=(a,b,t)=>a+(b-a)*t;
  const losClear=()=>!wall,blocked=()=>wall,guestNet=()=>false;
  function tele(o){o.fill={scale:{set(){},setScalar(){}}};o.g={traverse(){}};o.t=0;Z.tele.push(o);warn.push(o);}
  function enemyHitPlayer(src,dmg,el){hit.push([src?.t,dmg,el]);}
  function enemyAct(e,n,d){e.act=n;e.actDur=d;e.actStamp=(e.actStamp||0)+1;e.actT=0;}
- function spawnEnemy(z,t,x,y,rar,o){z.enemies.push({t,rar,x,y,o});return z.enemies.at(-1);}
+ function spawnEnemy(z,t,x,y,rar,o){z.enemies.push({t,rar,x,y,o,nid:z.enemies.length,rig:buildNativeRig545(),spd:1,d:ENEMY[t],max:30,hp:30,dmg:10,tm:{lane:1},xpm:1});return z.enemies.at(-1);}
  function spawnZone(z){if(z.boss)return;for(let i=0;i<35;i++)spawnEnemy(z,'zombie',i,0,0,{aff:null});spawnEnemy(z,'zombie',0,0,2,{aff:null});spawnEnemy(z,'brute',1,0,0,{hpMul:2});}
  function basicAI(){stockCalls++;return 77;}
  function chase(){side.push('chase')}
@@ -24,7 +24,7 @@ const code=`
   const added=a.enemies.filter(e=>KMYAR545.ids.includes(e.t));
   if(n<3||n>12){if(added.length)throw Error('outside scope');}
   else if(added.length<1||added.length>Math.min(4,2+Math.floor((n-3)/3)))throw Error('cap');
-  for(const e of added){counts[e.t]=(counts[e.t]||0)+1;if(e.rar!==0||e.x%2===0)throw Error('rarity or pre-thinned slot');}
+  for(const e of added){counts[e.t]=(counts[e.t]||0)+1;if(e.rar!==0||e.x!==e.nid)throw Error('rarity or original slot');}
   if(a.enemies[35].t!=='zombie'||a.enemies[36].t!=='brute')throw Error('guard or spec modified');
  }
  if(basicAI({t:'zombie'},.2,2,1,1,1)!==77||ENEMY.zombie!==base)throw Error('stock AI');

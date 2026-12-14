@@ -1,6 +1,6 @@
 # Mahzen yaratıkları 544–545
 
-Tek oyuncu ve oturum sahibi için Mahzen 3–12'nin sıradan sürü yuvalarında görünür. İlk iki kat, elitler, kat bekçileri, bosslar ve özel haritalar dışarıda kalır. Erken katların mevcut seyreltmesi korunur. Yeni ek düşman yuvası veya ganimet olasılığı yoktur.
+Tek oyuncu için Mahzen 3–12'nin sıradan sürü yuvalarında görünür. İlk iki kat, elitler, kat bekçileri, bosslar ve özel haritalar dışarıda kalır. Erken katların mevcut seyreltmesi, tohum dizisi, düşman konumları ve deneyim ödülleri korunur. Eşli oyunda eski kadro devam eder. Yeni ek düşman yuvası veya ganimet olasılığı yoktur.
 
 | Yaratık | Ayırt edici saldırı |
 | --- | --- |

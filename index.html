@@ -12661,6 +12661,7 @@ function buildRig(o){
  body.scale.setScalar(sc);r.sc=sc;
  return r;
 }
+const buildNativeRig545=buildRig; // isolated creature paint must not warm the stock spawn caches
 function setWeapon(r,m,col){if(r.weapon){r.weapon.parent&&r.weapon.parent.remove(r.weapon);r.weapon.traverse(o=>o.material&&o.material.dispose());}r.weapon=weaponMesh(m,col);(m==='bow'||m==='orb'?r.handL:r.handR).add(r.weapon);r.bowHand=m==='bow';r.xbow=m==='xbow';}
 function animRig(r,dt,s){
  r.ph+=dt*Math.max(s.spd,0)*2.5;const a=clamp(s.spd/2.4,0,1),sw=Math.sin(r.ph),cw=Math.cos(r.ph);
@@ -63863,20 +63864,46 @@ const KMYAR545=(()=>{
   const e=o.src;
   return !e||(!e.dead&&!e.gone&&!!e.act&&!(e.ail?.frozen>0||e.ail?.stunned>0)&&e.actStamp===o.stamp545);
  }
+ // Preserve the complete stock generation pass, including both early thinning and
+ // all its RNG draws. Three UUID allocation for new rigs runs in an isolated stream.
  let context=null;
- const zone=spawnZone;
- spawnZone=function(z){const prior=context;if(eligible(z)&&!guestNet())context={z,i:0,placed:0};
-  try{return zone.apply(this,arguments);}finally{context=prior;}};
- const spawn=spawnEnemy;
+ const zone=spawnZone,spawn=spawnEnemy;
+ function repaint(z,st){
+  if(!st.ordinary.size)return;
+  let i=0,placed=0;
+  for(let j=0,n=z.enemies.length;j<n;j++){
+   const old=z.enemies[j];
+   if(!st.ordinary.has(old)||old.dead||old.guard||old.boss||old.rar!==0)continue;
+   const id=choose(z,i++,placed);if(!id)continue;
+   const d=ENEMY[id],prev=old.d,oldRig=old.rig;
+   let r=null;
+   try{
+    r=seeded((z.seed|0)^Math.imul((old.nid??j)+1,0x1b873593),()=>{
+     const rig=buildNativeRig545({rig:d.rig,col:d.col,skin:d.skin,eye:d.eye,sc:d.sc,pose:d.pose});
+     return KMEN544.build({t:id,rig})?rig:null;
+    });
+   }catch(err){console.warn('KMYAR545 görünüm',err);}
+   if(!r)continue;
+   // Same host object, order, identity and rewards; do not call spawn or its caches again.
+   r.root.position.copy(oldRig.root.position);
+   if(old.bar){old.bar.position.y=(d.rig==='golem'?2.2:1.8)*(d.sc||1)+.15;r.root.add(old.bar);}
+   const group=oldRig.root.parent;if(group){group.add(r.root);group.remove(oldRig.root);}
+   old.rig=r;old.t=id;old.name=d.n;old.r=.32*(d.sc||1);
+   old.max=old.hp=old.max*d.hp/prev.hp;old.dmg=old.dmg*d.dmg/prev.dmg;old.spd=old.spd*d.spd/prev.spd;
+   old.d={...d,xp:prev.xp};placed++;
+  }
+ }
+ spawnZone=function(z){
+  const prior=context;
+  if(!eligible(z)||z.netReady||NET.on)return zone.apply(this,arguments);
+  const st={z,ordinary:new Set()};context=st;
+  try{const r=zone.apply(this,arguments);context=prior;repaint(z,st);return r;}finally{context=prior;}
+ };
  spawnEnemy=function(z,t,x,y,rar,o){
-  const c=context;
-  if(!c||c.z!==z||rar!==0||!o||!Object.prototype.hasOwnProperty.call(o,'aff')||o.boss||o.summon||o.hpMul||o.aggro)
-   return spawn.apply(this,arguments);
-  // The existing early-floor pass removes even normal/magic ordinals.
-  // Pack spawns precede elites and guards; pick only ordinary slots that survive it.
-  if(z.enemies.length%2===0)return spawn.apply(this,arguments);
-  const id=choose(z,c.i++,c.placed);if(!id)return spawn.apply(this,arguments);
-  const e=spawn.call(this,z,id,x,y,rar,o);if(e)c.placed++;return e;
+  const e=spawn.apply(this,arguments),st=context;
+  if(e&&st?.z===z&&rar===0&&o&&Object.prototype.hasOwnProperty.call(o,'aff')&&!o.boss&&!o.summon&&!o.hpMul&&!o.aggro)
+   st.ordinary.add(e);
+  return e;
  };
  const inFlight=new WeakMap(),previous=basicAI;
  function step(e,dt,d,dx,dz,slow){

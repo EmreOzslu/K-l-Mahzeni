@@ -91,6 +91,7 @@ function buildRig(o){
  body.scale.setScalar(sc);r.sc=sc;
  return r;
 }
+const buildNativeRig545=buildRig; // isolated creature paint must not warm the stock spawn caches
 function setWeapon(r,m,col){if(r.weapon){r.weapon.parent&&r.weapon.parent.remove(r.weapon);r.weapon.traverse(o=>o.material&&o.material.dispose());}r.weapon=weaponMesh(m,col);(m==='bow'||m==='orb'?r.handL:r.handR).add(r.weapon);r.bowHand=m==='bow';r.xbow=m==='xbow';}
 function animRig(r,dt,s){
  r.ph+=dt*Math.max(s.spd,0)*2.5;const a=clamp(s.spd/2.4,0,1),sw=Math.sin(r.ph),cw=Math.cos(r.ph);
