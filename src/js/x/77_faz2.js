@@ -20,20 +20,25 @@ Object.assign(T76D,{
  ex3:['Daha önce oynadım','I have played before'],ex3d:['Doğrudan kaleye.','Straight to the keep.'],
  coll:['Koleksiyon','Collection']});
 /* ---------- 1) telemetri hapı ---------- */
-const TL77={el:null,t:0,s:'',pos:'',bat:null};
+const TL77={el:null,t:0,h:-1,m:-1,w:-1,charging:false,low:false,bat:null};
 try{if(navigator.getBattery)navigator.getBattery().then(b=>{TL77.bat=b;}).catch(()=>{});}catch(e){}
-function batSvg77(l,ch){const w=Math.max(1,Math.round(10*l));const c=l<.2&&!ch?'#A8382F':'#A7A096';return `<svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><rect x=".5" y=".5" width="14" height="9" rx="1.5" fill="none" stroke="${c}"/><rect x="15" y="3" width="2" height="4" fill="${c}"/><rect x="2" y="2" width="${w}" height="6" fill="${c}"/>${ch?'<path d="M8 1L5 5.5h3L7 9l4-5H8z" fill="#D4BA8A"/>':''}</svg>`;}
+function batSvg77(w,ch,low){const c=low?'#A8382F':'#A7A096';return `<svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><rect x=".5" y=".5" width="14" height="9" rx="1.5" fill="none" stroke="${c}"/><rect x="15" y="3" width="2" height="4" fill="${c}"/><rect x="2" y="2" width="${w}" height="6" fill="${c}"/>${ch?'<path d="M8 1L5 5.5h3L7 9l4-5H8z" fill="#D4BA8A"/>':''}</svg>`;}
 function daySvg77(h){const day=h>=6&&h<19;return day?'<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.6" fill="#B89B6A"/><g stroke="#8C734B" stroke-width="1"><path d="M6 .5v1.6M6 9.9v1.6M.5 6h1.6M9.9 6h1.6M2.1 2.1l1.1 1.1M8.8 8.8l1.1 1.1M2.1 9.9l1.1-1.1M8.8 3.2l1.1-1.1"/></g></svg>'
  :'<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.5 9.6A4.6 4.6 0 0 1 4.2 1.4a4.6 4.6 0 1 0 4.3 8.2z" fill="#4A9BA1"/></svg>';}
 XTICK.push(()=>{const now=performance.now();if(now<TL77.t||MODE!=='play')return;TL77.t=now+1000;
  if(!TL77.el){TL77.el=document.createElement('div');TL77.el.id='tl77';document.body.appendChild(TL77.el);}
- const d=new Date(),h=d.getHours(),hm=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');const B=TL77.bat;
- const s=(B?batSvg77(B.level,B.charging):'')+`<span>${hm}</span>`+daySvg77(h);if(s!==TL77.s){TL77.s=s;TL77.el.innerHTML=s;}
+ const d=new Date(),h=d.getHours(),m=d.getMinutes(),B=TL77.bat,l=B?B.level:0,ch=!!B?.charging;
+ const w=B?Math.max(1,Math.round(10*l)):-1,low=!!B&&l<.2&&!ch;
+ if(h===TL77.h&&m===TL77.m&&Object.is(w,TL77.w)&&ch===TL77.charging&&low===TL77.low)return;
+ TL77.h=h;TL77.m=m;TL77.w=w;TL77.charging=ch;TL77.low=low;
+ const hm=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+ TL77.el.innerHTML=(B?batSvg77(w,ch,low):'')+`<span>${hm}</span>`+daySvg77(h);
 });
 /* ---------- 2) parti: tek kişilik oda ve yeniden bağlanma ---------- */
 const PT77={solo:0,t:0};
+const peerOpen77=p=>p&&p.open;
 XTICK.push(()=>{const now=performance.now();if(now<PT77.t)return;PT77.t=now+2000;
- try{if(!NET||!NET.on){PT77.solo=0;return;}const live=(NET.peers||[]).filter(p=>p&&p.open).length;if(live>0){PT77.solo=0;return;}
+ try{if(!NET||!NET.on){PT77.solo=0;return;}if(NET.peers?.some(peerOpen77)){PT77.solo=0;return;}
   if(!PT77.solo){PT77.solo=now;return;}if(now-PT77.solo>300000){PT77.solo=0;try{RM9.userLeave=true;rm9Clear();rm9Unpub();}catch(e){}try{netLeave();}catch(e){}try{msg(T76('solo'));renderPanelIf&&renderPanelIf('net');}catch(e){}}}catch(e){}});
 if(typeof rm9Reconnect==='function'){const _rc=rm9Reconnect;rm9Reconnect=async function(){try{if(RM9.retry>=3){RM9.userLeave=true;try{rm9Clear();}catch(e){}clearTimeout(RM9.timer);llPush('⏚ '+T76('rcfail'));return;}}catch(e){}return _rc.apply(this,arguments);};}
 /* ---------- 3) kafes sıkışması ---------- */
