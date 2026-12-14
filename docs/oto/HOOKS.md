@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-405 fonksiyon sarılıyor, toplam 1538 sarmalayıcı.
+405 fonksiyon sarılıyor, toplam 1540 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -116,6 +116,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `showTitle` | 10_main.js | 7 | 73_front → 89_perf10 → 96_rehber → 121_ozet → 150_karakter → 211_ux_baslangic → 235_ilk_yukseltme |
 | `updatePlayerVisual` | 10_main.js | 7 | 238_ilah_kusagi → 251_kumas_esneme → 264_donus → 301_ref_sovalye → 306_ref_dansci → 310_savas_yon_gecisi → 417_sovalye_kosu_donus |
 | `updateEnemies` | 07_combat.js | 6 | 13_content → 34_mobclean → 76_r1 → 99zzzzzz_on → 35_anim → 95_studyo |
+| `renderCreate` | 10_main.js | 6 | 18_km2 → 73_front → 28_kayd → 173_hareket → 178_yolcu_kaydi → 489_slop2 |
 | `shake` | 03_engine.js | 6 | 18_km2 → 56_flow → 99zzz_v12 → 99zzzzzz_yol18 → 39_arena → 67_okunur |
 | `bossDefeated` | 07_combat.js | 6 | 21_fun2 → 99zzz_di15d → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 → 43_bolum |
 | `say` | 13_content.js | 6 | 42_vo → 42_vo → 42_vo → 99zzzzzz_r3 → 99zzzzzzzzzzzzzz_intro27 → 149_npccol |
@@ -130,7 +131,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `eqSig` | 10_main.js | 5 | 13_content → 99zzzzzz_yol18 → 36_zirh → 38_suslem → 225_ilk_kiyafet |
 | `cellHTML` | 09_ui.js | 5 | 14_more → 15_big → 99zzzzzz_r3 → 120_arama → 160_guclendir |
 | `zoneMul` | 07_combat.js | 5 | 15_big → 20_mid → 28_balance → 99x_bal11 → 99zzz_bal12 |
-| `renderCreate` | 10_main.js | 5 | 18_km2 → 73_front → 28_kayd → 173_hareket → 178_yolcu_kaydi |
 | `genDungeon` | 06_world.js | 5 | 24_layouts → 24b_regions → 67_balance → 75_biomes → 46_genis |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
 | `pickup` | 08_events.js | 5 | 47_fix → 63_inis → 121_ozet → 349_avci_mocap_pickup → 380_sovalye_elden_alma |
@@ -202,6 +202,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `rumble` | 11_pad.js | 2 | 33_android → 74_alpha |
 | `flask` | 10_main.js | 2 | 40_wave4 → 56_flow |
 | `saCast` | 26_action.js | 2 | 40_wave4 → 99q_netfx10 |
+| `lordSpawn` | 46_lords.js | 2 | 57_bossroom → 488_slop |
 | `returnToDungeon` | 10_main.js | 2 | 59_music → 297_yukleme |
 | `smoke` | 03_engine.js | 2 | 60_final → 99_vfx10 |
 | `labelText` | 08_events.js | 2 | 60_final → 99zzz_i18n12 |
@@ -271,7 +272,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `w6Npcs` | 45_town3.js | 1 | 49_kahya |
 | `addRandMod` | 05_items.js | 1 | 53_design |
 | `rollAff` | 05_items.js | 1 | 53_design |
-| `lordSpawn` | 46_lords.js | 1 | 57_bossroom |
 | `portalAct` | 08_events.js | 1 | 59_music |
 | `fadeMat` | 03_engine.js | 1 | 70_perf |
 | `setSlot` | 10_main.js | 1 | 70_perf |
