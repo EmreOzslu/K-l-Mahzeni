@@ -166,6 +166,10 @@ class MainActivity : AppCompatActivity() {
     private fun KeyEvent.isGamepadButton() = KeyEvent.isGamepadButton(keyCode)
 
     inner class Bridge {
+        /** App/system locale order, not the WebView's potentially different Accept-Language. */
+        @JavascriptInterface
+        fun systemLocales(): String = resources.configuration.locales.toLanguageTags()
+
         @JavascriptInterface
         fun vibrate(ms: Long) {
             val v = if (Build.VERSION.SDK_INT >= 31)

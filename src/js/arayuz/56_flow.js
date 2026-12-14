@@ -48,7 +48,8 @@ function pfoToggle(){PFO.on=!PFO.on;if(!PFO.on&&PFO.el){PFO.el.remove();PFO.el=n
 addEventListener('keydown',e=>{if(e.code==='F3'){e.preventDefault();pfoToggle();}});
 setTimeout(function bench(){try{if(localStorage.getItem('km_bench'))return;if(MODE!=='play'||!Z||Z.kind==='town'){setTimeout(bench,4000);return;}
  PFO.ft=[];setTimeout(()=>{const S=pfoStats();if(!S)return;localStorage.setItem('km_bench',JSON.stringify({fps:Math.round(S.fps),low:Math.round(S.low)}));
-  if((SET.q||'auto')==='auto'&&S.fps<38){SET.q=S.fps<24?'low':'mid';saveSet();msg(`<b style="color:#7fe0ff">Cihaz profili</b> · ortalama ${Math.round(S.fps)} FPS ölçüldü, kalite “${SET.q==='low'?'düşük':'orta'}” yapıldı (sonraki açılışta). Ayarlardan değiştirebilirsin.`);}},8000);}catch(e){}},6000);
+  // Keep the observed sample as diagnostics, never as a saved graphics preference.
+ },8000);}catch(e){}},6000);
 /* 11) Ayarlar: sarsıntı, titreşim, ileri görüş, performans katmanı */
 {const _sh2=setHTML;setHTML=function(){return _sh2.apply(this,arguments)+`<div class="sub">Akış ve his</div><div class="clw"><div class="row">Ekran sarsıntısı ${[0,.5,1].map(v=>`<button class="btn sm${SET.shkM===v?' pri':''}" data-flw="shk:${v}">%${v*100}</button>`).join('')}</div>
  <div class="row"><button class="btn sm${SET.hap?' pri':''}" data-flw="hap">Titreşim: ${SET.hap?'açık':'kapalı'}</button><button class="btn sm${CLA.m>0?' pri':''}" data-flw="la">İleri görüş kamerası: ${CLA.m>0?'açık':'kapalı'}</button><button class="btn sm${PFO.on?' pri':''}" data-flw="pfo">Performans katmanı (F3)</button></div></div>`;};}

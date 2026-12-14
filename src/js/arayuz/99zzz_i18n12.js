@@ -3,7 +3,8 @@
    2) Arayüz: metin düğümleri ve düğme/başlık nitelikleri; tam eşleşme sözlüğü + sayılı kalıplar (oyun ekonomisinin gözlemcisiyle aynı yöntem)
    3) Eşya adları kayıtta Türkçe durur; gösterimde çevrilir (eşsiz eşyaların özel adları Türkçe kalır)
    Dil değişince sayfa yeniden yüklenir (veri tabloları açılışta çevrilir). Kapsam dışı: uzun anlatı diyalogları, kodeks metinleri, sürüm notları. ================= */
-const LANG12=(()=>{try{const u=new URL(location.href).searchParams.get('lang');if(u==='en'||u==='tr')return u;}catch(e){}if(SET.lang==='tr'||SET.lang==='en')return SET.lang;try{const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);for(const l of ls){const b=String(l||'').toLowerCase().split(/[-_]/)[0];if(b==='tr'||b==='en')return b;}}catch(e){}return 'en';})();
+const LANG12=gameLanguage489();
+function langMode489(){return SET.lang==='tr'||SET.lang==='en'?SET.lang:'auto';}
 const EN12D={
  cls:{sovalye:['Ash Knight','Heavy-armored brawler. Fuelled by rage; crushes, burns, staggers.','Rage'],cadi:['Storm Witch','Fragile but devastating. Wipes areas with ice, fire and lightning.','Mana'],
   avci:['Shadow Hunter','Fast, deadly marksman. Rains arrows, sets traps, vanishes into shadow.','Focus'],rahip:['Blood Priest','Raises the dead and casts with blood. Fights behind an army.','Spirit'],
@@ -156,9 +157,9 @@ if(LANG12==='en'){document.documentElement.lang='en';const run=()=>{trNode12(doc
  if(document.body)run();else addEventListener('DOMContentLoaded',run);
  /* oyun içi metinlerde eşya adı */{const _lt=labelText;labelText=function(it){return trItemName12(_lt.apply(this,arguments));};}}
 /* --- dil seçimi --- */
-function setLang12(l){SET.lang=l;saveSet();try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);}catch(e){}location.reload();}
-{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Dil / Language <button class="btn sm${LANG12==='tr'?' pri':''}" data-lang12="tr">Türkçe</button><button class="btn sm${LANG12==='en'?' pri':''}" data-lang12="en">English</button></div><small style="opacity:.7">${LANG12==='en'?'Reloads the game. Long story texts stay Turkish for now.':'Oyunu yeniden yükler.'}</small></div>`;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang12]');if(!b)return;if(b.dataset.lang12!==LANG12)setLang12(b.dataset.lang12);});
+function setLang12(l){if(!['auto','en','tr'].includes(l))return;SET.lang=l;saveSet();try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);}catch(e){}location.reload();}
+{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Dil / Language <button class="btn sm${langMode489()==='auto'?' pri':''}" data-lang12="auto">${LANG12==='en'?'System language':'Sistem dili'}</button><button class="btn sm${langMode489()==='tr'?' pri':''}" data-lang12="tr">Türkçe</button><button class="btn sm${langMode489()==='en'?' pri':''}" data-lang12="en">English</button></div><small style="opacity:.7">${LANG12==='en'?'Reloads the game. Long story texts stay Turkish for now.':'Oyunu yeniden yükler.'}</small></div>`;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang12]');if(!b)return;if(b.dataset.lang12!==langMode489()||new URLSearchParams(location.search).has('lang'))setLang12(b.dataset.lang12);});
 /* başlık ekranında küçük TR/EN anahtarı */
 setTimeout(()=>{try{const t=document.createElement('button');t.id='lang12';t.type='button';t.textContent=LANG12==='en'?'TR':'EN';t.title=LANG12==='en'?'Türkçe':'English';t.onclick=()=>setLang12(LANG12==='en'?'tr':'en');document.body.appendChild(t);
  const st=document.createElement('style');st.textContent='#lang12{position:fixed;left:8px;top:8px;z-index:40;background:rgba(20,14,10,.75);border:1px solid #6a4a2a;color:#e8c890;font:600 11px Cinzel,Georgia,serif;border-radius:6px;padding:4px 8px;cursor:pointer}body.playing #lang12{display:none}';document.head.appendChild(st);
