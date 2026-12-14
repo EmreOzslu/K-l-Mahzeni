@@ -44575,6 +44575,10 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
 
 /* 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce
    bük; omuz dikişi iskelette, etek yayda. Gizli prosedürel rige dokunma. */
+// 539/553 wrap the visible skin for chest relief, but keep its live cape positions.
+function capeSurface213(mesh,flow){
+ return !!(mesh?.visible&&flow&&(mesh.geometry===flow.geom||mesh.geometry?.attributes.position===flow.pos));
+}
 {
  const equip=eq170,cache=new WeakMap();
  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)');
@@ -44784,8 +44788,7 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
    .multiply(sk.boneInverses[slot.i]).multiply(base.bindMatrix);
   basis213.setFromRotationMatrix(turn213.extractRotation(mount213)).normalize();
   const armor=K.parts.kg_armor,start=K.parts.kg_start_armor,flow=K.flow213;
-  const cloth=!!(flow&&((armor?.visible&&armor.geometry===flow.f.geom)||
-      (start?.visible&&start.geometry===flow.f.geom)||K.panel213?.visible));
+  const cloth=!!(flow&&(capeSurface213(armor,flow.f)||capeSurface213(start,flow.f)||K.panel213?.visible));
   const forged=K.forged223?.armor?.visible,tail=forged&&P.eq.armor?.km222?.tier>=4;
   const drag=cloth?clamp(flow.z,0,r.kgc==='sovalye'?.042:.33):0,plain=!armor?.visible&&!forged&&!start?.visible;
   const row=back213[m]||back213.sword,modern=a.kor182?.kit?.km224;
@@ -55110,7 +55113,7 @@ const YARMA405=(()=>{
   if(!f||!K.s.visible||MODE!=='play')return;
   const armor=K.parts.kg_armor,start=K.parts.kg_start_armor;
   if(f.forged?!K.forged223?.cape?.visible:
-    !(armor?.visible&&armor.geometry===f.geom||start?.visible&&start.geometry===f.geom||K.panel213?.visible))return;
+    !(capeSurface213(armor,f)||capeSurface213(start,f)||K.panel213?.visible))return;
   const t=T,dt=t-s.t;
   if(dt===0&&h.panel===f)return;
   const {lo,hi,pos,b,w,length}=f,a=pos.array,c=f.cut407||cut407(f),rise=f.rise532;
@@ -64531,13 +64534,18 @@ const EQUIP553=(()=>{
   }
   const prior=out?mat.onBeforeCompile:stock.onBeforeCompile,program=out?mat.customProgramCacheKey:stock.customProgramCacheKey;
   const mix=slot==='armor'?.72:slot==='weapon'?.33:.51;
+  const wornBuckle=cls==='sovalye'&&slot==='belt';
   mat.onBeforeCompile=function(shader){
    prior.call(stock,shader);
+   // The Knight's stock strap is tucked under the apron. Keep it on the
+   // same pelvis weights, bringing only its front arc through the cloth.
+   if(wornBuckle)shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\ntransformed.z += .047*smoothstep(.045,.182,position.z);\ntransformed.x *= 1.0+.047*smoothstep(.04,.20,abs(position.x));');
    shader.uniforms.equipPigment553={value:d.pigment};shader.uniforms.equipMix553={value:mix};
    shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 equipPigment553;\nuniform float equipMix553;')
     .replace('#include <map_fragment>','#include <map_fragment>\nfloat eg553=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));\ndiffuseColor.rgb=mix(diffuseColor.rgb,equipPigment553*(.26+.78*eg553),equipMix553);');
   };
-  mat.customProgramCacheKey=()=>program.call(stock)+':equip553';
+  mat.customProgramCacheKey=()=>program.call(stock)+':equip553'+(wornBuckle?':belt560':'');
   states.set(k,{ref,it,key:d.key,mat,geo,stock,stockGeo});
   if(geo)ref.geometry=geo;ref.material=mat;
  }

@@ -62,13 +62,18 @@ const EQUIP553=(()=>{
   }
   const prior=out?mat.onBeforeCompile:stock.onBeforeCompile,program=out?mat.customProgramCacheKey:stock.customProgramCacheKey;
   const mix=slot==='armor'?.72:slot==='weapon'?.33:.51;
+  const wornBuckle=cls==='sovalye'&&slot==='belt';
   mat.onBeforeCompile=function(shader){
    prior.call(stock,shader);
+   // The Knight's stock strap is tucked under the apron. Keep it on the
+   // same pelvis weights, bringing only its front arc through the cloth.
+   if(wornBuckle)shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\ntransformed.z += .047*smoothstep(.045,.182,position.z);\ntransformed.x *= 1.0+.047*smoothstep(.04,.20,abs(position.x));');
    shader.uniforms.equipPigment553={value:d.pigment};shader.uniforms.equipMix553={value:mix};
    shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 equipPigment553;\nuniform float equipMix553;')
     .replace('#include <map_fragment>','#include <map_fragment>\nfloat eg553=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));\ndiffuseColor.rgb=mix(diffuseColor.rgb,equipPigment553*(.26+.78*eg553),equipMix553);');
   };
-  mat.customProgramCacheKey=()=>program.call(stock)+':equip553';
+  mat.customProgramCacheKey=()=>program.call(stock)+':equip553'+(wornBuckle?':belt560':'');
   states.set(k,{ref,it,key:d.key,mat,geo,stock,stockGeo});
   if(geo)ref.geometry=geo;ref.material=mat;
  }

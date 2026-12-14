@@ -1,5 +1,9 @@
 /* 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce
    bük; omuz dikişi iskelette, etek yayda. Gizli prosedürel rige dokunma. */
+// 539/553 wrap the visible skin for chest relief, but keep its live cape positions.
+function capeSurface213(mesh,flow){
+ return !!(mesh?.visible&&flow&&(mesh.geometry===flow.geom||mesh.geometry?.attributes.position===flow.pos));
+}
 {
  const equip=eq170,cache=new WeakMap();
  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)');
@@ -209,8 +213,7 @@
    .multiply(sk.boneInverses[slot.i]).multiply(base.bindMatrix);
   basis213.setFromRotationMatrix(turn213.extractRotation(mount213)).normalize();
   const armor=K.parts.kg_armor,start=K.parts.kg_start_armor,flow=K.flow213;
-  const cloth=!!(flow&&((armor?.visible&&armor.geometry===flow.f.geom)||
-      (start?.visible&&start.geometry===flow.f.geom)||K.panel213?.visible));
+  const cloth=!!(flow&&(capeSurface213(armor,flow.f)||capeSurface213(start,flow.f)||K.panel213?.visible));
   const forged=K.forged223?.armor?.visible,tail=forged&&P.eq.armor?.km222?.tier>=4;
   const drag=cloth?clamp(flow.z,0,r.kgc==='sovalye'?.042:.33):0,plain=!armor?.visible&&!forged&&!start?.visible;
   const row=back213[m]||back213.sword,modern=a.kor182?.kit?.km224;

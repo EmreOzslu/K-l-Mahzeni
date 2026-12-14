@@ -108,7 +108,7 @@
   if(!f||!K.s.visible||MODE!=='play')return;
   const armor=K.parts.kg_armor,start=K.parts.kg_start_armor;
   if(f.forged?!K.forged223?.cape?.visible:
-    !(armor?.visible&&armor.geometry===f.geom||start?.visible&&start.geometry===f.geom||K.panel213?.visible))return;
+    !(capeSurface213(armor,f)||capeSurface213(start,f)||K.panel213?.visible))return;
   const t=T,dt=t-s.t;
   if(dt===0&&h.panel===f)return;
   const {lo,hi,pos,b,w,length}=f,a=pos.array,c=f.cut407||cut407(f),rise=f.rise532;
