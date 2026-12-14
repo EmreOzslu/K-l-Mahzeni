@@ -53,14 +53,14 @@ jobs:
           gh release create apk-latest KulMahzeni.apk --latest \
             --title "Ashbelow · Android (son sürüm #${GITHUB_RUN_NUMBER})" \
             --notes "Telefonda bu sayfayı aç → KulMahzeni.apk → indir → kur. İlk kurulumda 'bilinmeyen kaynaklara izin ver' iste. Güncellemeler aynı imzayla gelir; eskisinin üstüne kurulur, kayıtlar silinmez."
-      - uses: actions/upload-artifact@v4
-        with: { name: KulMahzeni-apk, path: KulMahzeni.apk }
       # Google Play yalnız AAB kabul eder: aynı imzayla paket üret (APK yayınını bozmasın diye hata durdurmaz)
       - name: Play paketi (AAB)
         continue-on-error: true
         run: |
           gradle -p android bundleRelease --no-daemon --stacktrace
           cp android/app/build/outputs/bundle/release/app-release.aab KulMahzeni.aab
-      - uses: actions/upload-artifact@v4
+      # Actions dosya kotası dolmasın diye APK ve AAB artifact olarak değil, sürüme (apk-latest) eklenir.
+      - name: Play paketini sürüme ekle
         if: ${{ hashFiles('KulMahzeni.aab') != '' }}
-        with: { name: KulMahzeni-aab, path: KulMahzeni.aab }
+        continue-on-error: true
+        run: gh release upload apk-latest KulMahzeni.aab --clobber
