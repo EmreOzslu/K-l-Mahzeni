@@ -2,6 +2,111 @@
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const select=$('#moc-id'), search=$('#moc-search'), category=$('#moc-group'), source=$('#moc-set'), style=$('#moc-style'), stage=$('#moc-stage'), canvas=$('#moc-view'), context=canvas.getContext('2d'), info=$('#moc-info'), status=$('#moc-status'), slider=$('#moc-seek'), speed=$('#moc-speed'), play=$('#moc-play'), shareStatus=$('#moc-share-status');
+// Audit of exact source IDs tied to gameplay, not a count of preview recipes.
+const inGame=new Map(Object.entries({
+ "Male1_A2_Sway": [
+  1,
+  "Kül Şövalyesi · kasabada duruş"
+ ],
+ "accad361_swagger": [
+  1,
+  "Kül Şövalyesi · kasabada Omuzlu yürüyüş"
+ ],
+ "style_Heavyset_FR": [
+  1,
+  "Kül Şövalyesi · kasabada ağır ileri koşu"
+ ],
+ "Male1_A5_PickUpBox": [
+  1,
+  "Kül Şövalyesi · güvenliyken elden ganimet alma"
+ ],
+ "Male1_B1_StandToWalk": [
+  1,
+  "Kül Şövalyesi · kasabada ilk adım"
+ ],
+ "Male1_B2_WalkToStand": [
+  1,
+  "Kül Şövalyesi · kasabada yürüyüşten duruşa"
+ ],
+ "Male1_A4_LookAround": [
+  1,
+  "Kül Şövalyesi · beklerken çevreye bakış; gemide ve Vardek’te ayrıca kısmi"
+ ],
+ "Male1_B10_WalkTurnLeft45": [
+  1,
+  "Kül Şövalyesi · yürürken sola dönüş"
+ ],
+ "Male1_B13_WalkTurnRight45": [
+  1,
+  "Kül Şövalyesi · yürürken sağa dönüş"
+ ],
+ "Male1_C05_WalkToRun": [
+  1,
+  "Kül Şövalyesi · yürüyüşten koşuya geçiş"
+ ],
+ "Female1_A02_Sway": [
+  1,
+  "Fırtına Cadısı · duruş; Myrwen’de ayrıca üst gövde"
+ ],
+ "Female1_B03_Walk1": [
+  1,
+  "Fırtına Cadısı · yürüyüş"
+ ],
+ "Female1_C03_Run": [
+  1,
+  "Fırtına Cadısı · koşu"
+ ],
+ "Male1_B3_Walk": [
+  2,
+  "Haldor · devriyede üst gövde ritmi"
+ ],
+ "Male1_C02_RunToStand": [
+  2,
+  "Kül Şövalyesi · koşu freninin üst gövdesi"
+ ],
+ "Male1_C04_RunToWalk": [
+  2,
+  "Kül Şövalyesi · koşudan yürüyüşe üst gövde"
+ ],
+ "Male1_C01_StandToRun": [
+  2,
+  "Kül Şövalyesi · duruştan koşuya üst gövde"
+ ],
+ "Male1_B9_WalkToTurnLeft90": [
+  2,
+  "Kül Şövalyesi · yürüyüşte sola 90° üst gövde"
+ ],
+ "Male1_B12_WalkTurnRight90": [
+  2,
+  "Kül Şövalyesi · yürüyüşte sağa 90° üst gövde"
+ ],
+ "Male1_C11_RunTurnLeft90": [
+  2,
+  "Kül Şövalyesi · koşuda sola 90° üst gövde"
+ ],
+ "Male1_C12_RunTurnLeft45": [
+  2,
+  "Kül Şövalyesi · koşuda sola 45° üst gövde"
+ ],
+ "Male1_C14_RunTurnRight90": [
+  2,
+  "Kül Şövalyesi · koşuda sağa 90° üst gövde"
+ ],
+ "Male1_C15_RunTurnRight45": [
+  2,
+  "Kül Şövalyesi · koşuda sağa 45° üst gövde"
+ ],
+ "Female1_A07_Crouch": [
+  3,
+  "Gölge Avcısı · yerdeki eşyayı alma; çıkışta sınıf seçime kapalı"
+ ]
+}));
+const usageKind={1:'Ana hareket',2:'Hareket katkısı',3:'Kilitli sınıf'};
+const usage=$('#moc-usage'),linked=$('#moc-linked');
+function showUsage(r){
+ const entry=r&&inGame.get(r.id);
+ linked.textContent=!r?'':entry?usageKind[entry[0]]+' · '+entry[1]:'Kaynak önizlemesi · Bu kayıt için doğrulanmış oyun bağlantısı listelenmiyor.';
+}
 const groups={A:'Duruş / gündelik',B:'Yürüyüş',C:'Koşu'};
 const packs={original:{dir:'mocap',v:347},extra:{dir:'mocap-style',v:351},acro:{dir:'akrobatik361',v:361}};
 const credits={
@@ -34,13 +139,13 @@ const stop=()=>{playing=false;play.textContent='Oynat';};
 function filter(wanted){
  const tokens=key(search.value.trim()).split(/\s+/).filter(Boolean);
  filtered=book.motions.filter(r=>{
-  const full=key([r.name,r.id,r.set,r.style,styleName(r.style),r.note,r.original,groups[r.group],credits[r.provider].name].join(' '));
-  return (!category.value||r.group===category.value)&&(!source.value||(source.value==='accad-all'?r.provider==='accad':r.set===source.value))&&(!style.value||r.style===style.value)&&tokens.every(t=>full.includes(t));
+  const full=key([r.name,r.id,r.set,r.style,styleName(r.style),r.note,r.original,groups[r.group],credits[r.provider].name,inGame.get(r.id)?.[1]].join(' '));
+  return (!usage.value||String(inGame.get(r.id)?.[0]||0)===usage.value)&&(!category.value||r.group===category.value)&&(!source.value||(source.value==='accad-all'?r.provider==='accad':r.set===source.value))&&(!style.value||r.style===style.value)&&tokens.every(t=>full.includes(t));
  });
  $('#moc-count').textContent=filtered.length+' / '+book.motions.length;
  select.replaceChildren(...filtered.map(r=>new Option(r.name+' · '+r.set+(r.style?' / '+styleName(r.style):' / '+(r.id.split('_')[1]||r.id)),r.id)));
  select.disabled=!filtered.length;
- if(!filtered.length){$('#moc-prev').disabled=$('#moc-next').disabled=true;stop();flags(false);version++;record=null;path=null;credit(null);info.textContent='Bu aramayla eşleşen kayıt yok.';status.textContent='Başka bir ad veya kategori dene.';$('#moc-hero').hidden=true;mark();return;}
+ if(!filtered.length){$('#moc-prev').disabled=$('#moc-next').disabled=true;stop();flags(false);version++;record=null;path=null;credit(null);showUsage(null);info.textContent='Bu aramayla eşleşen kayıt yok.';status.textContent='Başka bir ad veya kategori dene.';$('#moc-hero').hidden=true;mark();return;}
  const r=filtered.find(a=>a.id===wanted)||filtered[0];select.value=r.id;
  if(r.id!==record?.id)open(r);else sides();
 }
@@ -72,7 +177,7 @@ function decode(bytes,r){
 }
 async function open(r){
  const request=++version;record=r;path=null;current=0;slider.value=0;flags(false);stop();sides();mark();
- info.textContent=[r.original,r.fps+' Hz özgün kayıt',fmt(r.duration)+' önizleme',r.previewStart>0&&'Kaynak: '+fmt(r.previewStart)+' → '+fmt(r.previewStart+r.duration),r.style&&styleName(r.style),r.note].filter(Boolean).join(' · ');credit(r);
+ showUsage(r);info.textContent=[r.original,r.fps+' Hz özgün kayıt',fmt(r.duration)+' önizleme',r.previewStart>0&&'Kaynak: '+fmt(r.previewStart)+' → '+fmt(r.previewStart+r.duration),r.style&&styleName(r.style),r.note].filter(Boolean).join(' · ');credit(r);
  status.textContent='Kaynak kareleri yükleniyor…';$('#moc-hero').hidden=true;
  try{
   const data=decode(await part(r),r);if(request!==version||record!==r)return;
@@ -200,13 +305,15 @@ async function catalog(pack){
  if(!motions.length)throw Error('Hareket kataloğu eksik.');
  return {...d,motions};
 }
+usage.addEventListener('change',()=>{touched=true;if(book)filter(record?.id);});
 function updateLibrary(){
  const setPrev=source.value,stylePrev=style.value,motions=book.motions;
  const sets=Array.from(new Set(motions.map(r=>r.set))),styles=Array.from(new Set(motions.map(r=>r.style).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'tr'));
  source.replaceChildren(new Option('Tümü',''),new Option('ACCAD (tüm setler)','accad-all'),...sets.map(x=>new Option(x,x)));source.value=setPrev==='accad-all'||sets.includes(setPrev)?setPrev:'';
  style.replaceChildren(new Option('Tümü',''),...styles.map(x=>new Option(styleName(x),x)));style.value=styles.includes(stylePrev)?stylePrev:'';
  $('#moc-style-row').hidden=!styles.length;
- $('#moc-summary').textContent=motions.length+' insan hareketi. Kaydı seç, zeminden ve yandan bak, istediğin kareyi referans olarak gönder.';
+ const known=motions.reduce((a,r)=>{const v=inGame.get(r.id)?.[0];if(v)a[v]++;return a;},[0,0,0,0]);
+ $('#moc-summary').textContent=motions.length+' kaynak önizlemesi · '+known[1]+' ana hareket · '+known[2]+' hareket katkısı · '+known[3]+' kilitli sınıf bağlantısı. Bu sayım yalnız listelenen eşleşmeleri kapsar.';
 }
 const extraSources=query.get('ek')==='361'||initial.startsWith('accad361_');
 const acroJob=extraSources?catalog(packs.acro).catch(()=>null):Promise.resolve(null);
