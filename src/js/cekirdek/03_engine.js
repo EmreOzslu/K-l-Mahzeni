@@ -93,7 +93,7 @@ class PSys{
   for(let k=0;k<n;k++)this.p[k*3+1]=-999;
   const geo=new THREE.BufferGeometry(),dynamic=(a,n)=>new THREE.BufferAttribute(a,n).setUsage(THREE.DynamicDrawUsage);
   geo.setAttribute('position',dynamic(this.p,3));geo.setAttribute('color',dynamic(this.c,3));
-  geo.setAttribute('size',dynamic(this.s,1));geo.setAttribute('alpha',dynamic(this.a,1));
+  geo.setAttribute('size',dynamic(this.s,1));geo.setAttribute('alpha',dynamic(this.a,1));geo.setDrawRange(0,0);
   this.mat=new THREE.ShaderMaterial({uniforms:{scale:{value:400}},transparent:true,depthWrite:false,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,
    vertexShader:'attribute float size;attribute float alpha;attribute vec3 color;varying vec3 vC;varying float vA;uniform float scale;void main(){vC=color;vA=alpha;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=size*scale/-mv.z;gl_Position=projectionMatrix*mv;}',
    fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d)*vA;if(a<.01)discard;gl_FragColor=vec4(vC,a);}'});
@@ -101,22 +101,27 @@ class PSys{
  emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity=1){const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
   this.p[k3]=x;this.p[k3+1]=y;this.p[k3+2]=z;this.v[k3]=vx;this.v[k3+1]=vy;this.v[k3+2]=vz;this.c[k3]=col[0];this.c[k3+1]=col[1];this.c[k3+2]=col[2];
   this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.baseAlpha[k]=this.a[k]=opacity;this.colorDirty=true;
-  if(life>0&&this.slotIndex[k]<0){this.slotIndex[k]=this.alive;this.liveSlots[this.alive++]=k;}
-  else if(!(life>0)){if(this.slotIndex[k]>=0)this.removeLive(this.slotIndex[k],k);this.p[k3+1]=-999;this.a[k]=0;}}
+  if(life>0){
+   if(this.slotIndex[k]<0){this.slotIndex[k]=this.alive;this.liveSlots[this.alive++]=k;}
+   // Some emitters run after update(); never wait a frame to extend visibility.
+   const range=this.geo.drawRange;if(!range.count)this.geo.setDrawRange(k,1);
+   else if(k<range.start||k>=range.start+range.count){const lo=Math.min(k,range.start),hi=Math.max(k+1,range.start+range.count);this.geo.setDrawRange(lo,hi-lo);}
+  }
+  else{if(this.slotIndex[k]>=0)this.removeLive(this.slotIndex[k],k);this.p[k3+1]=-999;this.a[k]=0;}}
  removeLive(j,k){const tail=this.liveSlots[--this.alive];if(j<this.alive){this.liveSlots[j]=tail;this.slotIndex[tail]=j;}this.slotIndex[k]=-1;}
 
  update(dt){this.sparkCount=0;if(dt<=0||!this.alive&&!this.wasLive&&!this.colorDirty)return;
-  const p=this.p,v=this.v;let j=0;while(j<this.alive){const k=this.liveSlots[j];this.l[k]-=dt;const k3=k*3;
+  const p=this.p,v=this.v;let j=0,lo=this.n,hi=-1;while(j<this.alive){const k=this.liveSlots[j];this.l[k]-=dt;const k3=k*3;
    if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;this.removeLive(j,k);continue;}
-   j++;
+   j++;if(k<lo)lo=k;if(k>hi)hi=k;
    v[k3+1]-=this.g[k]*dt;const dr=1-this.d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
    const t=this.l[k]/this.ml[k];this.a[k]=this.baseAlpha[k]*Math.min(1,t*2.2);this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));}
-  this.wasLive=this.alive>0;
+  this.wasLive=this.alive>0;this.geo.setDrawRange(this.wasLive?lo:0,this.wasLive?hi-lo+1:0);
   const at=this.geo.attributes;at.position.needsUpdate=at.size.needsUpdate=at.alpha.needsUpdate=true;
   if(this.colorDirty){at.color.needsUpdate=true;this.colorDirty=false;}}
  clear(){
   while(this.alive){const k=this.liveSlots[--this.alive];this.slotIndex[k]=-1;this.l[k]=0;this.p[k*3+1]=-999;this.a[k]=0;}
-  this.geo.attributes.position.needsUpdate=this.geo.attributes.alpha.needsUpdate=true;this.wasLive=false;
+  this.geo.attributes.position.needsUpdate=this.geo.attributes.alpha.needsUpdate=true;this.geo.setDrawRange(0,0);this.wasLive=false;
  }
 }
 const PA=new PSys(LOW?1200:MID?2200:3200,true),PN=new PSys(LOW?450:MID?900:1300,false);window.PA=PA;window.PN=PN;

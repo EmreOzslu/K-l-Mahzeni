@@ -77,7 +77,7 @@ function respawn(){P.dead=false;P.rig.root.visible=true;calcStats();P.hp=ST.maxH
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.repeat)return;INP.keys[e.code]=true;auInit();if(MODE!=='play')return;const c=e.code;
  if(c==='Space'){INP.hold[0]=true;e.preventDefault();}const dg={Digit1:1,Digit2:2,Digit3:3,Digit4:4}[c];if(dg){INP.hold[dg]=true;}
  if(c==='ShiftLeft'||c==='ShiftRight')doRoll();if(c==='KeyQ')flask(0);if(c==='KeyE')flask(1);if(c==='KeyF'){const it=nearestInter();if(it)it.act();}
- if(c==='KeyT')townPortal();if(c==='KeyG'){smartEquip();$('#upq').classList.remove('on');}if(c==='KeyJ')sellJunk();if(c==='KeyZ')pickAll();if(c==='Tab'){e.preventDefault();const L=['inv','skills','pas'];const i=L.indexOf(PANEL);SEL=null;PTAB=null;openPanel(L[(i+1)%L.length]);}if(c==='KeyH')toggleMount();if(c==='KeyI')togglePanel('inv');if(c==='KeyK')togglePanel('skills');if(c==='KeyP')togglePanel('pas');if(c==='Escape'&&PANEL)closePanel();});
+ if(c==='KeyT')townPortal();if(c==='KeyG'){smartEquip();$('#upq').classList.remove('on');}if(c==='KeyJ')sellJunk();if(c==='KeyZ')pickAll();if(c==='Tab'){e.preventDefault();const L=['inv','skills','pas'];const i=L.indexOf(PANEL);SEL=null;PTAB=null;openPanel(L[(i+1)%L.length]);}if(c==='KeyH')toggleMount();if(c==='KeyI')togglePanel('inv');if(c==='KeyK')togglePanel('skills');if(c==='KeyP')togglePanel('pas');if(c==='Escape'&&PANEL&&!e.defaultPrevented){e.preventDefault();closePanel();}});
 addEventListener('keyup',e=>{INP.keys[e.code]=false;if(e.code==='Space')INP.hold[0]=false;const dg={Digit1:1,Digit2:2,Digit3:3,Digit4:4}[e.code];if(dg)INP.hold[dg]=false;});
 const touchEl=$('#touch'),joyEl=$('#joy'),knob=joyEl.querySelector('i');const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),ndc=new THREE.Vector2(),hitV=new THREE.Vector3();
 function mouseWorld(cx,cy){ndc.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(ndc,camera);if(ray.ray.intersectPlane(plane,hitV)){INP.mw.x=hitV.x;INP.mw.z=hitV.z;}}
@@ -186,17 +186,19 @@ let FPS=60,fpsT=0;function loop(now){requestAnimationFrame(loop);const raw=Math.
 /* ---------- title / creation ---------- */
 function classPlayable406(cls){return !!CLASSES[cls]&&(cls==='sovalye'||cls==='cadi');}
 const classSoon406=()=>T16('Çok yakında','Coming soon');
-function showSlots(note){const O=$('#slotO');O.classList.remove('hide');let h=`<div class="slw"><div class="slh"><h2>Kayıt Slotları</h2><span>${note?esc(note):'16 ayrı karakter · dokun: oyna'}</span><button class="btn" data-sl="x">Kapat</button></div><div class="slg">`;
+// Önce kaydı oku; başarısız okuma aktif yuvayı değiştirmesin.
+function readPlayableSlot(i){const k=SAVEK;SAVEK=slotKey(i);try{const p=loadSave();return classPlayable406(p?.cls)?p:null;}finally{SAVEK=k;}}
+function showSlots(note){const O=$('#slotO');O.classList.remove('hide');let h=`<div class="slw"><div class="slh"><h2>Kayıt Slotları</h2><span role="status">${note?esc(note):'16 ayrı karakter · dokun: oyna'}</span><button class="btn" data-sl="x">Kapat</button></div><div class="slg">`;
  for(let i=0;i<NSLOT;i++){const m=slotMeta(i);if(m){const C=CLASSES[m.cls],ok=classPlayable406(m.cls);h+=`<div class="slc on${i===SLOT?' cur':''}" style="--cc:${C.rc}"><button class="slp" data-sl="p${i}"${ok?'':' disabled aria-disabled="true"'}><svg viewBox="0 0 48 48">${EMBLEM[m.cls]||''}</svg><b>${esc(m.name)}</b><small>${C.n} · ${m.ilah?'İlah '+m.ilah:'Sv '+m.lvl}${m.fl?' · '+m.fl+'. kat':''}</small><i>${!ok?classSoon406():m.t?new Date(m.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</i></button><button class="sld" data-sl="d${i}" title="Sil">✕</button><em>${i+1}</em></div>`;}
   else h+=`<div class="slc"><button class="slp" data-sl="n${i}"><span class="slplus">+</span><small>Yeni karakter</small></button><em>${i+1}</em></div>`;}
  O.innerHTML=h+'</div></div>';
  O.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{auInit();const v=b.dataset.sl,i=+v.slice(1);sfx('ui_tab');if(v==='x'){O.classList.add('hide');return;}
-  if(v[0]==='p'){if(!classPlayable406(slotMeta(i)?.cls))return;setSlot(i);const p=loadSave();if(p){O.classList.add('hide');if(P&&P.rig){scene.remove(P.rig.root);try{disposeRig(P.rig);}catch(e){}P.rig=null;}startGame(p,false);}return;}
+  if(v[0]==='p'){if(!classPlayable406(slotMeta(i)?.cls))return;const p=readPlayableSlot(i);if(!p){O.querySelector('[role=status]').textContent=T16('Bu kayıt okunamadı. Başka bir karakter seçebilirsin.','This save could not be opened. You can select another character.');return;}setSlot(i);O.classList.add('hide');if(P&&P.rig){scene.remove(P.rig.root);try{disposeRig(P.rig);}catch(e){}P.rig=null;}startGame(p,false);return;}
   if(v[0]==='n'){setSlot(i);O.classList.add('hide');showCreate();return;}
-  if(v[0]==='d'){if(b.dataset.ok){try{localStorage.removeItem(slotKey(i));}catch(e){}sfx('break');showSlots('Slot '+(i+1)+' silindi');showTitle(true);}else{b.dataset.ok=1;b.textContent='Emin misin?';b.classList.add('ok');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='✕';b.classList.remove('ok');}},3000);}}});}
+  if(v[0]==='d'){if(b.dataset.ok){try{localStorage.removeItem(slotKey(i));}catch(e){}sfx('break');showTitle(true);showSlots('Slot '+(i+1)+' silindi');}else{b.dataset.ok=1;b.textContent='Emin misin?';b.classList.add('ok');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='✕';b.classList.remove('ok');}},3000);}}});}
 function showTitle(keep){MODE='title';$('#startO').classList.remove('hide');$('#createO').classList.add('hide');
  let d=loadSave();
- if(!classPlayable406(d?.cls)){for(let i=0;i<NSLOT;i++)if(classPlayable406(slotMeta(i)?.cls)){setSlot(i);d=loadSave();break;}}
+ if(!classPlayable406(d?.cls)){for(let i=0;i<NSLOT;i++)if(i!==SLOT&&classPlayable406(slotMeta(i)?.cls)){const p=readPlayableSlot(i);if(p){setSlot(i);d=p;break;}}}
  const has=classPlayable406(d?.cls);let nS=0;for(let i=0;i<NSLOT;i++)if(slotMeta(i))nS++;
  const sb=$('#bSlots');if(sb)sb.textContent=`Kayıt slotları (${nS}/16)`;
  $('#bCont').classList.toggle('hide',!has);$('#bCont').disabled=!has;
@@ -224,7 +226,7 @@ function renderCreate(){if(!Object.hasOwn(CLASSES,SELCLS))SELCLS='sovalye';const
  $('#clsInfo').innerHTML=`<h3 style="color:${C.rc}">${C.n}</h3><p class="classFantasy523">${esc(T16(...CLASS_FANTASY523[SELCLS]))}</p>${playable?'':`<div class="classStatus523">${classSoon406()} · ${T16('Yetenekleri inceleyebilirsin.','Preview this class and its skills.')}</div>`}<div class="cbars">${[[T16('Hasar','Damage'),C.stars.dmg,'#ff7a3a'],[T16('Dayanıklılık','Durability'),C.stars.def,'#c8a878'],[T16('Hız','Speed'),C.stars.spd,'#7ae07a'],[T16('Zorluk','Difficulty'),C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
   <div class="sub">${T16(`${C.sk.length} beceri önizlemesi`,`${C.sk.length} skill previews`)}</div><div class="skr skillPreview523">${C.sk.slice(0,4).map(skillRow523).join('')}${C.sk.length>4?`<details class="moreSkills523"><summary>${T16('Diğer beceriler','More skills')} · ${C.sk.length-4}</summary>${C.sk.slice(4).map(skillRow523).join('')}</details>`:''}</div>`;
  $('#cCloak').innerHTML=CLOAKS.map((c,i)=>`<button class="sw${i===SELCLOAK?' on':''}" aria-pressed="${i===SELCLOAK}" data-ck="${i}" style="background:#${(c||C.look.cloak).toString(16).padStart(6,'0')}" aria-label="Pelerin ${i+1}"></button>`).join('');
- $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{SELCLS=b.dataset.cls;if(classPlayable406(SELCLS))previewChar();renderCreate();if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
+ $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{const moved=SELCLS!==b.dataset.cls;SELCLS=b.dataset.cls;if(classPlayable406(SELCLS))previewChar();renderCreate();if(moved)$('#createO .cr').scrollTop=0;if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
  $$('#cCloak [data-ck]').forEach(b=>b.onclick=e=>{SELCLOAK=+b.dataset.ck;previewChar();renderCreate();if(!e.detail)$('#cCloak .on').focus({preventScroll:true});});}
 function previewChar(){if(!classPlayable406(SELCLS))return;const name=$('#cName').value;
  if(P?.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}

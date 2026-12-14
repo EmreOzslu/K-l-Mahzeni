@@ -95,7 +95,7 @@ function updatePickups(dt){if(!Z)return;if(P.fullWarn>0)P.fullWarn-=dt;
   if(o.kind==='orb')o.g.position.y=(o.y||0)+Math.sin(o.t*3)*.08;
   if(o.kind==='cur'||o.kind==='mat'){o.g.children[0].rotation.y+=dt*2;}
   if(o.g.userData.bm)o.g.userData.bm.material.opacity=(o.it.rar>=3?.6:.35)+Math.sin(o.t*3)*.12;if(o.it&&o.it.rar===5&&chance(.7))PA.emit(o.x+R(-.3,.3),R(.1,.6),o.z+R(-.3,.3),R(-.2,.2),R(1,2.6),R(-.2,.2),R(.4,.9),R(.08,.2),C_MY,-.4,1,0);
-  let d=dist(o.x,o.z,P.x,P.z);if(P.dead)continue;if((o.kind==='gold'||o.kind==='orb'||o.kind==='cur'||o.kind==='mat')&&d<5.5&&o.vy==null&&o.t>.3){const sp=Math.min(d,dt*(6+(5.5-d)*6));o.x+=(P.x-o.x)/d*sp;o.z+=(P.z-o.z)/d*sp;o.g.position.x=o.x;o.g.position.z=o.z;d=dist(o.x,o.z,P.x,P.z);}
+  if(P.dead||Math.abs(o.x-P.x)>=5.5||Math.abs(o.z-P.z)>=5.5)continue;let d=dist(o.x,o.z,P.x,P.z);if((o.kind==='gold'||o.kind==='orb'||o.kind==='cur'||o.kind==='mat')&&d>0&&d<5.5&&o.vy==null&&o.t>.3){const sp=Math.min(d,dt*(6+(5.5-d)*6));o.x+=(P.x-o.x)/d*sp;o.z+=(P.z-o.z)/d*sp;o.g.position.x=o.x;o.g.position.z=o.z;d=dist(o.x,o.z,P.x,P.z);}
   if((o.kind==='mat'&&d<1.3)||(o.kind==='gold'&&d<1.4)||(o.kind==='orb'&&d<1.3)||(o.kind==='cur'&&d<1.2)){pickup(o);continue;}
   if(o.kind==='item'&&d<.95&&o.vy==null&&wantAuto(o.it)&&(o.it.kind==='charm'||invCnt()<INV_MAX)){pickup(o);continue;}}}
 /* Sınır dışındaki etiket çizilmez; görünür olan yalnız pikseli değişince taşınır. */
@@ -103,12 +103,12 @@ const labelXY08=[],labelProjection08=[0,0,false];
 function labelShow08(el,on){const v=on?'block':'none';if(el.style.display!==v)el.style.display=v;}
 function labelPlace08(el,x,y){x=x|0;y=y|0;if(el._lx08===x&&el._ly08===y)return;el._lx08=x;el._ly08=y;el.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;}
 function updateLabels(){if(!Z)return;const used=labelXY08;used.length=0;
- for(const o of Z.ground){const el=o.el;if(!el)continue;const d=dist(o.x,o.z,P.x,P.z);const hide=d>23||(SET.hideNormal&&o.kind==='item'&&o.it.kind==='gear'&&o.it.rar===0)||(SET.pick===3&&o.kind==='item'&&o.it.kind==='gear'&&!o.it.unid&&o.it.rar<3&&isUpgrade(o.it)<=0);
+ for(const o of Z.ground){const el=o.el;if(!el)continue;const hide=Math.abs(o.x-P.x)>23||Math.abs(o.z-P.z)>23||dist(o.x,o.z,P.x,P.z)>23||(SET.hideNormal&&o.kind==='item'&&o.it.kind==='gear'&&o.it.rar===0)||(SET.pick===3&&o.kind==='item'&&o.it.kind==='gear'&&!o.it.unid&&o.it.rar<3&&isUpgrade(o.it)<=0);
   if(hide){labelShow08(el,false);continue;}toScreen(o.x,.45+(o.g.position.y||0),o.z,labelProjection08);const sx=labelProjection08[0],sy0=labelProjection08[1],v=labelProjection08[2];if(!v){labelShow08(el,false);continue;}
   let sy=sy0;for(let i=0;i<used.length;i+=2)if(Math.abs(used[i]-sx)<90&&Math.abs(used[i+1]-sy)<17)sy=used[i+1]-18;used.push(sx,sy);
   labelShow08(el,true);labelPlace08(el,sx,sy);}
  for(const L of Z.labels){if(!L.el){L.el=document.createElement('div');L.el.className='lbl npc';L.el.innerHTML=esc(L.t)+(L.sub?`<br><span style="font-size:10px;color:#a19380">${esc(L.sub)}</span>`:'');LBL.appendChild(L.el);}
-  const el=L.el;if(dist(L.x,L.z,P.x,P.z)>=22){labelShow08(el,false);continue;}
+  const el=L.el;if(Math.abs(L.x-P.x)>=22||Math.abs(L.z-P.z)>=22||dist(L.x,L.z,P.x,P.z)>=22){labelShow08(el,false);continue;}
   toScreen(L.x,L.y,L.z,labelProjection08);const sx=labelProjection08[0],sy0=labelProjection08[1],v=labelProjection08[2];
   if(!v){labelShow08(el,false);continue;}
   // Reserve loot first; spread city titles only. Fixed passes, no DOM reads.
@@ -158,7 +158,7 @@ function updateEvents(dt){for(let i=Z.corpses.length-1;i>=0;i--){Z.corpses[i].t-
   if(br.t>=br.dur){Z.ev.br=null;Z.group.remove(br.ring,br.disc);for(const e of Z.enemies)if(e.breach&&!e.dead){e.dead=.001;e.hp=0;if(e.bar)e.bar.visible=false;}msg('Yarık kapandı');}}
  if(Z.boss&&!Z.bossOn&&Z.arena&&!(NET.on&&!NET.host&&NET.peers.length)&&dist(P.x,P.z,Z.arena.x,Z.arena.z)<Z.arena.r-2){Z.bossOn=1;const bk=ACTS[Z.act].boss;const b=spawnEnemy(Z,bk,Z.arena.x,Z.arena.z+3,3,{boss:true,aggro:1});Z.bossE=b;
   banner(BOSS[bk].n,'Patron');sfx('boss');after(1.2,()=>sfx('vo_boss'));shake(.6);cine(2.4);setAmbience('boss');ringFx(b.x,b.z,0xff4020,.5,6,.8);smoke(b.x,.3,b.z,20,null,1.5,2);}}
-function nearestInter(){if(!Z||P.dead)return null;let best=null,bd=99;for(const it of Z.inter){if(it.used||it.hidden)continue;const d=dist(it.x,it.z,P.x,P.z);if(d<it.r&&d<bd){bd=d;best=it;}}return best;}
+function nearestInter(){if(!Z||P.dead)return null;let best=null,bd=99;for(const it of Z.inter){if(it.used||it.hidden)continue;const r=Math.min(it.r,bd);if(Math.abs(it.x-P.x)>=r||Math.abs(it.z-P.z)>=r)continue;const d=dist(it.x,it.z,P.x,P.z);if(d<it.r&&d<bd){bd=d;best=it;}}return best;}
 function portalAct(kind){if((kind==='exit'||kind==='bossexit')&&NET.on&&!NET.host&&NET.peers.length){sendP(NET.peers[0],{k:'rq'});msg('Lidere inme isteği gönderildi');return;}if(kind==='exit'||kind==='bossexit')descend();else if(kind==='town')goTown();else if(kind==='back')returnToDungeon();}
 /* ---------- floor guardian chest, sealed vault, keys ---------- */
 function lidOpen(it){const lid=it.g.userData.lid;addFx(new THREE.Object3D(),.45,(o,k)=>{lid.rotation.x=-easeOut(k)*1.9;});}
