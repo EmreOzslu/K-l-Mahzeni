@@ -14,6 +14,7 @@ ONRE = re.compile(r"\bON\.add\(\s*'(\w+)'(?:[\s\S]{0,4000}?),\s*(-?[\d.]+)\s*,\s
 DEF = re.compile(r'(?:^|[;}\s])(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(')
 WRAP = re.compile(r'(?:const|let|var)\s+([\w$]+)\s*=\s*([A-Za-z_$][\w$]*)\s*[;,](?:(?!\bfunction\b)[\s\S]){0,500}?\b\2\s*=\s*(?:async\s+)?function')
 ALIAS = re.compile(r'(?<![\w$.])([\w$]+)\s*=\s*([A-Za-z_$][\w$]*)\s*(?=[;,)\n])')  # V7-26: const _x=fn … (ayrı satırda / araya function girse de) sarmalama sayılır
+TALIAS = re.compile(r"(?<![\w$.])([\w$]+)\s*=\s*typeof\s+([A-Za-z_$][\w$]*)\s*===?\s*['\"]function['\"]\s*\?\s*\2\s*:")  # const _x=typeof fn==='function'?fn:null da sarmalamadır
 KAST = 'hooks:kasıtlı'  # V7-26: bilerek yapılan üzerine yazma; aynı ya da önceki satıra yaz
 kast = collections.defaultdict(list)
 ASSIGN = re.compile(r'(?:^|[;{}\s])([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?function\b')
@@ -24,7 +25,7 @@ for f in files:
     wrapped_here = set()
     for m in WRAP.finditer(s):
         wraps[m.group(2)].append(f.name); wrapped_here.add(m.group(2))
-    for m in ALIAS.finditer(s):
+    for m in [*ALIAS.finditer(s), *TALIAS.finditer(s)]:
         if m.group(2) in defs and m.group(2) not in wrapped_here and m.group(1) != m.group(2):
             wraps[m.group(2)].append(f.name); wrapped_here.add(m.group(2))
     for m in ONRE.finditer(s):

@@ -1,7 +1,7 @@
 /* V7-35 · tek sabit HUD (baglayici). Konum/boyut: src/css/99_n141_hudtek.css (body.hud-pc | body.hud-mob). Burada: eski yerlesim yazicilari etkisiz,
    bildirim rozeti 99zzzzzzzzzzzz_ux26.js'de (1 sn aralikla, yalnizca deger degisince), Ayarlar penceresine kaldirilan duğmelerin kisayolu. */
 {
- /* eski duzenlerin satir ici konum yazicilari: artik hicbir sey yazmaz (CSS tek kaynak) */
+ /* eski duzenlerin satir ici konum yazicilari: artik hicbir sey yazmaz (CSS tek kaynak) · hooks:kasıtlı */
  layoutMobileHud10=function(){};mobHud9=function(){};layMob98=function(){};sT9=function(){};llFit=function(){};pos135=function(){};
  try{if(typeof LLOG!=='undefined'&&LLOG)LLOG.style.display='flex';}catch(e){}
  /* kaldirilan simge duğmeleri (binek, tam ekran, parti, tum paneller) Ayarlar penceresinin basindan erisilir */
