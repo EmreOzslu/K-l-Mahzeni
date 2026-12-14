@@ -31,8 +31,8 @@ with sync_playwright() as pw,pw.chromium.launch(executable_path=os.environ.get('
   expect(p.locator('#fr5acc')).to_contain_text('Sahip oturumu',timeout=25000)
   expect(p.locator('#kmCloudSaveDialog')).to_have_count(1,timeout=10000)
   p.locator('#fr5acc').click();expect(p.locator('#kmCloudSaveDialog')).to_be_visible()
-  p.get_by_role('button',name='Kapat',exact=True).click()
-  p.get_by_role('button',name='New character',exact=False).first.click()
+  p.locator('#kmCloudSaveDialog button[type=submit]').click()
+  p.locator('#bNew').click()
   expect(p.locator('#createO')).to_be_visible();assert not e,e
   print(label,'url',p.url, 'scope',p.evaluate('Boolean(window.__kmVerifiedSaveScope)'), 'title',p.title(),'errors',e,'play',p.locator('#startO button:visible').all_text_contents()[:18],flush=True)
   context.close()
