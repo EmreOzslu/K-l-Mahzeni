@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import w from './firebase-worker.mjs';
+const issuer='https://securetoken.google.com/kul-mahzeni',site='https://beta.workers.dev',owner='emrecanozuslu@gmail.com';
+const key=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+const pub=await crypto.subtle.exportKey('jwk',key.publicKey);pub.kid='firebase-key';
+globalThis.fetch=async(u)=>{assert.equal(u,'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');return Response.json({keys:[pub]});};
+const allow=new Map();
+const env={OWNER_UID:'emre-uid',SESSION_SECRET:'c4'.repeat(32),ASSETS:{fetch:()=>new Response('asset')},SAVES:{prepare:sql=>({bind:(...p)=>({first:async()=>({approved:allow.get(p[0])}),run:async()=>{allow.set(p[0],p[1]);return {success:true};}}),all:async()=>({results:[...allow]})})}};
+async function token(id,email,extra={}){const t=Math.floor(Date.now()/1000);const f=o=>Buffer.from(JSON.stringify(o)).toString('base64url');const data=f({kid:pub.kid,alg:'RS256'})+'.'+f({iss:issuer,aud:'kul-mahzeni',sub:id,email,email_verified:true,iat:t,auth_time:t,exp:t+900,...extra});return data+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key.privateKey,Buffer.from(data))).toString('base64url');}
+function req(p,opts={}){return w.fetch(new Request(site+p,{...opts,headers:{origin:site,'content-type':'application/json',...opts.headers}}),env);}
+const login=(t)=>req('/api/session',{method:'POST',headers:{authorization:'Bearer '+t}});
+const status=async(r,n)=>assert.equal((await r).status,n);
+const extract=r=>r.headers.get('set-cookie').split(';')[0];
+const admin=await token('emre-uid',owner), p=await token('p','p@example.com');
+await status(req('/'),302);await status(req('/assets/test'),401);await status(req('/signin.mjs'),200);
+await status(login(await token('emre-uid',owner,{email_verified:false})),401);
+await status(login(await token('emre-uid',owner,{aud:'bad-project'})),401);
+await status(login(await token('other-uid',owner)),403);
+await status(login(p),403);
+const a=await login(admin);
+assert.match(a.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Lax/);
+const ac=extract(a);
+const permission=(approved)=>req('/api/admin/access',{method:'PUT',body:JSON.stringify({email:'p@example.com',approved}),headers:{cookie:ac}});
+await status(permission(true),200);
+const pc=extract(await login(p));
+await status(req('/api/admin/access',{headers:{cookie:pc}}),403);
+await status(req('/assets/test',{headers:{cookie:pc}}),200);
+await status(req('/assets/test',{headers:{cookie:pc+'invalid'}}),401);
+await status(req('/api/admin/access',{headers:{cookie:ac}}),200);
+await status(permission(false),200);
+await status(req('/assets/test',{headers:{cookie:pc}}),401);
+await status(req('/api/account',{headers:{cookie:ac}}),200);
+assert.equal((await(await req('/api/account',{headers:{cookie:ac}})).json()).isAdmin,true);
+await status(req('/api/session',{method:'DELETE',headers:{cookie:ac,origin:'https://different.example'}}),403);
+console.log('18 Firebase candidate checks passed');

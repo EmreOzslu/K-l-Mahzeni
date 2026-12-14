@@ -1,0 +1,105 @@
+import { createSavesWorker } from './saves.mjs';
+const project='kul-mahzeni', owner='emrecanozuslu@gmail.com';
+const jwks='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+const cname='__Host-kmbeta', te=new TextEncoder(), td=new TextDecoder();
+const from=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const to=x=>btoa(String.fromCharCode(...x)).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const canonical=x=>{if(typeof x!=='string')return '';const s=x.trim().toLowerCase();return s.length<=254 && /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(s)?s:'';};
+const j=(body,status=200,extra={})=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...extra}});
+const now=()=>Math.floor(Date.now()/1000);
+const ownerAllowed=(id,env)=>id.email===owner&& !!env.OWNER_UID && id.sub===env.OWNER_UID;
+const isId=x=>typeof x==='string'&&x.length>0&&x.length<=128;
+const cookie=(v,age)=>cname+'='+v+'; Path=/; Max-Age='+age+'; HttpOnly; Secure; SameSite=Lax';
+let keys;
+async function verifyToken(jwt) {
+ try {
+  if(typeof jwt!=='string'||jwt.length>12000)return;
+  const a=jwt.split('.');if(a.length!==3||!a.every(x=>/^[A-Za-z0-9_-]+$/.test(x)))return;
+  const h=JSON.parse(td.decode(from(a[0]))),c=JSON.parse(td.decode(from(a[1]))),t=now();
+  if(h.alg!=='RS256'||typeof h.kid!=='string'||h.kid.length>128)return;
+  const email=canonical(c.email);
+  if(c.iss!=='https://securetoken.google.com/'+project||c.aud!==project||!isId(c.sub)||!email||c.email_verified!==true)return;
+  if([c.iat,c.auth_time,c.exp].some(x=>!Number.isSafeInteger(x))||c.iat>t+60||c.auth_time>t+60||c.exp<=t||c.exp>t+3700||c.auth_time>c.iat+60)return;
+  if(!keys||keys.expires<=t){
+   const r=await fetch(jwks,{redirect:'error'});if(!r.ok)return;
+   const b=await r.json();if(!Array.isArray(b.keys))return;
+   const m=/max-age=(\d+)/i.exec(r.headers.get('cache-control')||'');
+   keys={expires:t+Math.max(10,Math.min(+m?.[1]||60,21600)),data:b.keys};
+  }
+  const jwk=keys.data.find(k=>k.kid===h.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256')&&(!k.use||k.use==='sig'));if(!jwk)return;
+  const k=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',k,from(a[2]),te.encode(a[0]+'.'+a[1])))return;
+  return {sub:c.sub,email,exp:c.exp};
+ }catch{return;}
+}
+async function allowed(id,env){
+ if(id.email===owner)return ownerAllowed(id,env);
+ if(!env.SAVES)return false;
+ const row=await env.SAVES.prepare('SELECT approved FROM beta_allowlist WHERE email=?').bind(id.email).first();
+ return row?.approved===1;
+}
+async function signKey(env){
+ if(typeof env.SESSION_SECRET!=='string'||!/^([a-f0-9]{64})$/.test(env.SESSION_SECRET))return;
+ const secret=Uint8Array.from(env.SESSION_SECRET.match(/../g),x=>parseInt(x,16));
+ return crypto.subtle.importKey('raw',secret,{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
+}
+async function session(req,env){
+ try{
+  const all=(req.headers.get('cookie')||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith(cname+'='));
+  if(all.length!==1||all[0].length>1500)return;
+  const [payload,tag,...tail]=all[0].slice(cname.length+1).split('.');
+  if(tail.length||!payload||!tag||![payload,tag].every(x=>/^[A-Za-z0-9_-]+$/.test(x)))return;
+  const key=await signKey(env);if(!key||!await crypto.subtle.verify('HMAC',key,from(tag),te.encode(payload)))return;
+  const c=JSON.parse(td.decode(from(payload)));
+  if(c.v!==1||c.origin!==new URL(req.url).origin||!isId(c.sub)||!canonical(c.email)||!Number.isSafeInteger(c.exp)||c.exp<=now()||!await allowed(c,env))return;
+  return {sub:c.sub,email:c.email,isAdmin:ownerAllowed(c,env)};
+ }catch{return;}
+}
+const saves=createSavesWorker(session);
+const sameOrigin=req=>req.headers.get('origin')===new URL(req.url).origin;
+async function smallJson(req) {
+ if(!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||'')||!req.body||Number(req.headers.get('Content-Length')||0)>2048)return;
+ const rd=req.body.getReader(),bytes=new Uint8Array(2048);let len=0;
+ try{for(;;){const {done,value}=await rd.read();if(done)break;if(len+value.length>2048){await rd.cancel();return;}bytes.set(value,len);len+=value.length;}return JSON.parse(td.decode(bytes.subarray(0,len)));}catch{return;}
+}
+export default {async fetch(req,env){
+ const url=new URL(req.url),p=url.pathname;
+ try {
+  if(p==='/api/session'&&req.method==='POST'){
+   if(!sameOrigin(req))return j({error:'origin'},403);
+   const a=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(req.headers.get('authorization')||'');
+   const id=a&&await verifyToken(a[1]); if(!id)return j({error:'verification_required'},401);
+   if(!await allowed(id,env))return j({error:'not_approved'},403);
+   const key=await signKey(env);if(!key)return j({error:'unavailable'},503);
+   const ttl=Math.min(1800,id.exp-now());if(ttl<=0)return j({error:'expired'},401);
+   const v=to(te.encode(JSON.stringify({v:1,sub:id.sub,email:id.email,origin:url.origin,exp:now()+ttl})));
+   const tag=to(new Uint8Array(await crypto.subtle.sign('HMAC',key,te.encode(v))));
+   return j({isAdmin:ownerAllowed(id,env),expiresIn:ttl},200,{'Set-Cookie':cookie(v+'.'+tag,ttl)});
+  }
+  if(p==='/api/session'&&req.method==='DELETE'){
+   if(!sameOrigin(req))return j({error:'origin'},403);
+   return j({ok:true},200,{'Set-Cookie':cookie('',0)});
+  }
+  if(p==='/api/admin/access'){
+   const id=await session(req,env);if(!id)return j({error:'unauthenticated'},401);
+   if(!id.isAdmin)return j({error:'forbidden'},403);
+   if(req.method==='GET'){
+    const list=await env.SAVES.prepare('SELECT email,approved,updated_at FROM beta_allowlist ORDER BY email LIMIT 500').all();
+    return j({owner,items:list.results});
+   }
+   if(req.method!=='PUT')return j({error:'method'},405);
+   if(!sameOrigin(req))return j({error:'origin'},403);
+   const data=await smallJson(req);const email=canonical(data?.email);
+   if(!email||email===owner||typeof data.approved!=='boolean')return j({error:'invalid'},400);
+   const r=await env.SAVES.prepare('INSERT INTO beta_allowlist(email,approved) VALUES(?,?) ON CONFLICT(email) DO UPDATE SET approved=excluded.approved,updated_at=unixepoch()').bind(email,Number(data.approved)).run();
+   if(!r.success)return j({error:'unavailable'},503);
+   return j({email,approved:data.approved});
+  }
+  // These must be dedicated, reviewed sign-in files. Never put the game here.
+  if((req.method==='GET'||req.method==='HEAD')&&['/signin.html','/signin.mjs','/signin.css'].includes(p)) return env.ASSETS.fetch(req);
+  if((req.method==='GET'||req.method==='HEAD')&&(p==='/'||p==='/index.html')&&!await session(req,env)){
+   return new Response(null,{status:302,headers:{Location:'/signin.html','Cache-Control':'private, no-store'}});
+  }
+  return saves.fetch(req,env);
+ }catch{return j({error:'unavailable'},503);}
+}};

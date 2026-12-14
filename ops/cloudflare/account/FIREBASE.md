@@ -1,0 +1,25 @@
+Use existing Firebase Auth project kul-mahzeni (no Admin SDK credentials in the
+Worker, no paid Zero Trust plan). Worker entry firebase-worker.mjs, with
+assets.run_worker_first=true for every route and preview. Bind SAVES to a private
+D1 DB with both migration.sql and firebase-migration.sql applied. Set OWNER_UID
+to the verified existing Firebase user UID of emrecanozuslu@gmail.com. The owner
+is both pinned by that UID and email; other users cannot list or edit access.
+Set SESSION_SECRET to 32 random bytes as 64 lowercase hex characters in Worker
+Secrets, not plaintext vars or source. Use unique secret per environment.
+
+The Firebase client sign-in page should exchange getIdToken() using POST
+/api/session (Authorization: Bearer); Worker returns a maximum 30-minute,
+HTTPS-only HttpOnly session. Email must be verified and token issuer/audience
+must be the exact project. Refresh via the Firebase client before session expiry.
+The worker uses Google's Secure Token public JWKS. Token revocation at Firebase
+itself is not checked by this implementation; beta allowlist removal is
+enforced on every protected request, including assets and active sessions.
+Use exact account UID as the Cloud Save key; old save slots remain separate until
+the owner selects a migration workflow. The owner-only allowlist backend is ready,
+but an authenticated management UI and login page still need to be wired.
+GET /api/admin/access lists up to 500 entries; PUT takes {email, approved}.
+Only /signin.html, /signin.mjs, /signin.css are public; do not place game content
+in those files. Audit that static assets remain protected on preview URLs and
+that demo cannot reach full assets on any alternative host. Firebase Auth's
+authorized domains list must include the Worker hostname where the SDK needs it.
+Run node firebase-checks.mjs and node checks.mjs before integration.
