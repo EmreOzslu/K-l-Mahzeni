@@ -625,4 +625,5 @@
 | `x/566_cadi_bakis.js` | 566 · Fırtına Cadısı / beklerken bakış ve tek eşya alırken eğilme. | 7 |
 | `x/572_sovalye_nobet.js` | 572 · Kül Şövalyesi: açık ve güvenli mahzen bekleyişlerinde çevreyi süzme, | 6 |
 | `x/576_cadi_gecis.js` | 576 · Fırtına Cadısı, harekette yük değişimi. Üç omur, boyun ve baş. | 6 |
+| `x/577_sovalye_gecit.js` | 577 · Kül Şövalyesi: açık sandığa eğil, kutsamayı karşıla, iki portalın | 12 |
 | `x/578_kasaba_kayitlari.js` | 578 · Six independent town motion sources, additive only. | 6 |

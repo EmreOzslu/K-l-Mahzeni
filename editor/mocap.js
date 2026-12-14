@@ -163,6 +163,22 @@ const inGame=new Map(Object.entries({
  "Female1_C17_RunTurnAround": [
   2,
   "Fırtına Cadısı · koşuda geri dönüş"
+ ],
+ "Male2_A5_PickUpBox": [
+  2,
+  "Kül Şövalyesi · sandığı açarken üst gövde"
+ ],
+ "Male2_A6_BoxLift": [
+  2,
+  "Kül Şövalyesi · mabette kutsama sırasında üst gövde"
+ ],
+ "Male2_A3_SwingArms": [
+  2,
+  "Kül Şövalyesi · kasabadan geri dönüş geçidi açılırken üst gövde"
+ ],
+ "Male1_A7_Crouch": [
+  2,
+  "Kül Şövalyesi · mahzenden yukarı geçit açılırken üst gövde"
  ]
 }));
 const usageKind={1:'Ana hareket',2:'Hareket katkısı',3:'Kilitli sınıf'};

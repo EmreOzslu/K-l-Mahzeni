@@ -20,7 +20,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=root)) as server,sy
  assert 'Omuzlu' in p.locator('#moc-linked').inner_text()
  p.select_option('#moc-set','')
  counts=[]
- for v,n in [('1',13),('2',26),('3',1),('0',863),('',903)]:
+ for v,n in [('1',13),('2',30),('3',1),('0',859),('',903)]:
   p.select_option('#moc-usage',v)
   counts.append(p.locator('#moc-id option').count())
   assert counts[-1]==n,(v,counts)
