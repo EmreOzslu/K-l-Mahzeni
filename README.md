@@ -17,6 +17,16 @@
 - **[Closed beta and owner panel](https://kul-mahzeni-beta.shy-hat-b0af.workers.dev/signin.html)**: the third dungeon and beyond require manual approval. The owner can approve or revoke access in the same panel. Use the game's **Cloud saves** menu to back up or restore a slot; existing demo and local saves are not imported automatically.
 - **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop, wiki and Android releases link to the private repository and require repository access.
 
+## AshEngine
+
+[Open AshEngine locally](http://127.0.0.1:8080/editor/ashengine.html) · [Workshop guide and screenshots](editor/README.md)
+
+AshEngine brings the 3D animation studio and ten workshops together. To open it, run the following command from the repository root and keep the server running while you use the link above.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
 ## The iron cage
 
 In the square of Ash Fortress, an iron cage hangs over the well. Step inside alone or bring a party of up to four. Below you are 250 floors, a new realm every five, and a decision after each haul: take the loot home or risk one more descent.
