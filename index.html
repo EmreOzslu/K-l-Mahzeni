@@ -56683,6 +56683,117 @@ const ACRO434={
  }catch(e){}
  return out;};}
 
+/* 561 · Dash · sR/Shift kaçışı. 434 omuz ve kollarını korur; tek adımın
+   alt gövdesini GLB'de kurar. Zaman, yön, gerçek kök ve girdilere yazmaz. */
+const ADIM561=(()=>{
+ // Evre, kalça yüksekliği ve öne kayışı, göğüs eğimi (derece),
+ // arka/ön bileğin ilerisi, taban açıklığı (yükseklik), yarı genişlik, yanal yük.
+ const knight=[
+  [0,1.35,-.02,-3,-.21,.18,0,0,.18,0],
+  [.15,1.135,-.055,12,-.39,.07,0,.09,.23,.038],
+  [.32,1.245,.035,21,-.66,.29,.16,.28,.195,.015],
+  [.49,1.38,.08,19,-.73,.49,.46,.34,.17,-.01],
+  [.64,1.30,.09,14,-.64,.64,.375,.205,.19,-.035],
+  [.79,1.145,.04,10,-.54,.55,.17,.02,.21,-.06],
+  [.93,1.09,.085,16,-.41,.145,.044,0,.245,-.05],
+  [1,1.135,.052,14,-.34,-.018,0,0,.235,-.035],
+  [1.38,1.34,.02,-2,-.16,.13,0,0,.19,0]
+ ];
+ const storm=[
+  [0,1.31,.02,-2,.11,-.09,0,0,.15,0],
+  [.14,1.165,-.045,8,-.18,.125,0,.07,.175,-.02],
+  [.31,1.36,.03,12,-.46,.26,.26,.28,.148,.005],
+  [.52,1.535,.09,7,-.59,.37,.595,.405,.14,.035],
+  [.66,1.415,.07,4,-.48,.485,.45,.25,.16,.045],
+  [.82,1.195,.035,7,-.39,.475,.19,.01,.175,.04],
+  [.94,1.135,.075,13,-.275,.13,.05,0,.20,.024],
+  [1,1.18,.06,9,-.21,-.045,.025,0,.175,.022],
+  [1.38,1.31,.02,-2,.125,-.11,0,0,.17,0]
+ ];
+ const H=new THREE.Vector3(),J=new THREE.Vector3(),F=new THREE.Vector3(),axis=new THREE.Vector3(),side=new THREE.Vector3(),goal=new THREE.Vector3(),pole=new THREE.Vector3(),a=new THREE.Vector3();
+ const down=new THREE.Vector3(0,-1,0),up=new THREE.Vector3(0,1,0);
+ const iq=new THREE.Quaternion(),rot=new THREE.Quaternion(),yaw=new THREE.Quaternion(),thigh=new THREE.Quaternion(),shin=new THREE.Quaternion(),foot=new THREE.Quaternion();
+ const curve=new Float64Array(10),inv=new THREE.Matrix4();
+ function sample(rows,t){
+  let i=0;while(i+2<rows.length&&t>rows[i+1][0])i++;
+  const l=rows[i],r=rows[i+1],pre=rows[i-1]||l,post=rows[i+2]||r;
+  const h=r[0]-l[0],u=unit180((t-l[0])/h),v=1-u;
+  for(let k=1;k<curve.length;k++){
+   const d=(r[k]-l[k])/h,dl=(l[k]-pre[k])/(l[0]-pre[0]||1),dr=(post[k]-r[k])/(post[0]-r[0]||1);
+   const m=d*dl>0?2*d*dl/(d+dl):0,n=d*dr>0?2*d*dr/(d+dr):0;
+   curve[k]=l[k]+(r[k]-l[k])*u*u*(1+2*v)+u*v*h*(v*m-u*n);
+  }
+ }
+ function cache(K){
+  const bone=n=>K.bones.find(e=>e.n===n)?.b,rest=o=>K.bones.find(e=>e.b===o)?.qa;
+  const hip=bone('pelvis'),back=bone('spine_01'),chest=bone('spine_03'),legs=[leg180(K,'l'),leg180(K,'r')];
+  if(!hip||!back?.parent||!chest||legs.some(l=>!l?.direct||!rest(l.u)||!rest(l.l)||!rest(l.f)))return null;
+  const neutral=(o,c)=>rest(o).clone().premultiply(rot.setFromUnitVectors(axis.copy(c.position).normalize().applyQuaternion(rest(o)),down));
+  for(const l of legs){
+   const s=K.sole?.find(f=>f.f===l.f);if(!s)return null;
+   l.U=neutral(l.u,l.l);l.L=neutral(l.l,l.f);l.F=rest(l.f);l.fl=s.fl.length();
+  }
+  return {hip,back,chest,legs,w:0};
+ }
+ function draw(r,K,p){
+  let s=K.step561;if(s)s.w=0;
+  if(!p||p!==P||p.rig!==r||K!==r.kg170||!K.s?.visible||!r.knee10||r.gm||
+     (p.cls!=='sovalye'&&p.cls!=='cadi')||!ACRO434.on()||SET.motion180===false||SET.nf12||
+     KOR182.reduce.matches||p.act||p.dashS||p.leap||p.whirl||p.riding||p.jump||p.dead||p.hurt>0||p.ail?.frozen>0){
+   if(s)s.open=false;return;
+  }
+  const heavy=p.cls==='sovalye',roll=p.roll>0;
+  if(!roll&&!(s?.open&&s.z===Z&&r.ev215?.left>0&&r.ev215.zone===Z)){if(s)s.open=false;return;}
+  if(s===undefined)s=K.step561=cache(K);if(!s)return;
+  if(roll){s.open=true;s.z=Z;}
+  const t=roll?unit180(1-p.roll/.34):1+.38*unit180(1-r.ev215.left/(heavy?.17:.16));
+  const w=s.w=ease180(t/.19)*(1-ease180((t-1)/.36));if(w<.001)return;
+  sample(heavy?knight:storm,t);
+  // Keep the toe clear during the short blend back to the native ankle
+  // pitch; the inset is zero at either endpoint.
+  const pad=(1-w)*(heavy?.152:.058);
+  const y=r.yaw.rotation.y,sn=Math.sin(y),cs=Math.cos(y);
+  // Translate only the skinned child. Parent transform can include tilt and scale.
+  H.setFromMatrixPosition(s.hip.matrixWorld);inv.copy(K.s.parent.matrixWorld).invert();
+  goal.set(p.x+cs*curve[9]+sn*curve[2],curve[1]+pad,p.z-sn*curve[9]+cs*curve[2]);
+  goal.applyMatrix4(inv).sub(H.applyMatrix4(inv));K.s.position.addScaledVector(goal,w);
+  side.set(cs,0,-sn);
+  H.setFromMatrixPosition(s.hip.matrixWorld);J.setFromMatrixPosition(s.chest.matrixWorld).sub(H);
+  const lean=Math.atan2(J.x*sn+J.z*cs,J.y);
+  s.back.parent.getWorldQuaternion(iq).invert();
+  s.back.quaternion.premultiply(rot.setFromAxisAngle(axis.copy(side).applyQuaternion(iq),clamp(curve[3]*Math.PI/180-lean,-.4,.48)*w));
+  K.s.updateMatrixWorld(true);
+  for(let i=0;i<2;i++){
+   const l=s.legs[i],sign=i?-1:1,front=heavy?i:1-i,span=curve[4+front],lift=curve[6+front];
+   H.setFromMatrixPosition(l.u.matrixWorld);J.setFromMatrixPosition(l.l.matrixWorld);F.setFromMatrixPosition(l.f.matrixWorld);
+   const A=H.distanceTo(J),B=J.distanceTo(F),reach=(A+B)*.989,scale=A/l.l.position.length();
+   if(!(A>.2&&B>.2&&scale>.25&&scale<3))continue;
+   goal.set(p.x+cs*curve[8]*sign+sn*span,l.fl*scale+.024+lift+pad,p.z-sn*curve[8]*sign+cs*span);
+   const planar=(goal.x-H.x)**2+(goal.z-H.z)**2;
+   goal.y=Math.max(goal.y,H.y-Math.sqrt(Math.max(.001,reach*reach-planar)));
+   axis.subVectors(goal,H);const d=axis.length();if(!(d>.2&&d<reach+.001))continue;
+   axis.multiplyScalar(1/d);
+   const along=(A*A-B*B+d*d)/(2*d),r0=Math.sqrt(Math.max(0,A*A-along*along));
+   yaw.setFromAxisAngle(up,y+sign*(front?.13:.24));
+   pole.set(0,0,1).applyQuaternion(yaw);pole.addScaledVector(axis,-pole.dot(axis)).normalize();
+   J.copy(H).addScaledVector(axis,along).addScaledVector(pole,r0);
+   thigh.setFromUnitVectors(down,a.subVectors(J,H).normalize()).multiply(yaw).multiply(l.U);
+   shin.setFromUnitVectors(down,a.subVectors(goal,J).normalize()).multiply(yaw).multiply(l.L);
+   foot.copy(yaw).multiply(l.F).premultiply(rot.setFromAxisAngle(side,(front?-.09:.57)*ease180(lift/.27)));
+   l.u.parent.getWorldQuaternion(iq).invert();
+   l.u.quaternion.slerp(iq.multiply(thigh),w);
+   l.l.quaternion.slerp(thigh.invert().multiply(shin),w);
+   l.f.quaternion.slerp(shin.invert().multiply(foot),w);l.u.updateWorldMatrix(false,true);
+  }
+ }
+ return {draw};
+})();
+{const before561=applyStance180;applyStance180=function(r,K,p=P){
+ const out=before561.apply(this,arguments);
+ if(K?.bones&&r&&p===P&&p?.rig===r&&(p.roll>0||K.step561?.open))ADIM561.draw(r,K,p);
+ return out;
+};}
+
 /* 435 · Beceri çıkışı: Kül Şövalyesi ve Fırtına Cadısı becerileri ses, ışık ve gövdeyle "güç toplar".
    Emre: "Skiller alalade hareketler değil, sesiyle etkisiyle hareketiyle görünürde çok güçlü olmalı".
    Vuruş anı 428'de; burada kullanım anı: ayak altında elementine göre halka, yükselen kıvılcım, el ucunda parlama,
