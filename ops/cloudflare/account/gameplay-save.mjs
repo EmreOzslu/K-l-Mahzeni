@@ -1,7 +1,29 @@
 import {createAccountSaves} from './client.mjs';
+export async function restoreEmptySlots({cloud,game,safety}){
+ let restored=0,unavailable=0;
+ if(!safety||game.inPlay())return {restored,unavailable};
+ // Two reads at a time; never send a PUT or DELETE.
+ const pending=[];
+ for(let i=0;i<16;i++){const k=game.keyForSlot(i);if(safety.mayRestore(k))pending.push([i,k]);}
+ for(let i=0;i<pending.length&&!game.inPlay();i+=2){
+  await Promise.all(pending.slice(i,i+2).map(async([slot,key])=>{
+   try{
+    const r=await cloud.load(slot);
+    if(game.inPlay()||!safety.mayRestore(key)||!Number.isSafeInteger(r.rev)||r.rev<=0)return;
+    if(r.data===null){safety.recordDeletion(key);return;}
+    if(typeof r.data!=='string')return;
+    const d=JSON.parse(r.data);
+    if(!d||typeof d.cls!=='string'||!Number.isFinite(d.lvl)||d.lvl<1)return;
+    if(safety.restore(key,r.data))restored++;
+   }catch{unavailable++;}
+  }));
+ }
+ if(restored&&!game.inPlay())game.refresh();
+ return {restored,unavailable};
+}
 const txt=(tag,content)=>{const t=document.createElement(tag);t.textContent=content;return t;};
 let cloud;
-try{
+if(typeof window!=='undefined')try{
  if(!window.__kmVerifiedSaveScope)throw new Error('Hesap alanı doğrulanamadı.');
  const game=window.__kmCloudSaveGame;
  if(!game||typeof game.keyForSlot!=='function')throw new Error('Oyun bağlantısı eksik.');
@@ -54,4 +76,10 @@ try{
   finally{busy=false;up.disabled=down.disabled=false;select.disabled=false;}
  };
  up.onclick=()=>act('up');down.onclick=()=>act('down');
+ const recovered=await restoreEmptySlots({cloud,game,safety:window.__kmRestoreSafety});
+ if(recovered.restored){
+  const n=txt('p',recovered.restored+' bulut kaydı boş yuvalara getirildi.');
+  n.setAttribute('role','status');document.getElementById('bAcc')?.insertAdjacentElement('afterend',n);
+ }
+ if(recovered.unavailable)s.textContent='Bazı yuvalar kontrol edilemedi; Buluttan getir seçeneğini kullanabilirsin.';
 }catch(e){const el=document.querySelector('#bAcc');if(el){el.textContent='Bulut oturumunu kontrol et';el.addEventListener('click',x=>{x.preventDefault();x.stopImmediatePropagation();location.assign('/signin.html');},true);}}
