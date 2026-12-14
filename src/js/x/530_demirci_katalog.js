@@ -76,7 +76,7 @@ const SMITH530=(()=>{
    page=Math.min(page,pages-1);
    box.querySelector('.summary530').textContent=tab==='live'?
     tr('İşçilik ayrı bir ganimet değildir: uygun eşya kuşanıldığında görünür. Gerçek nadirliği, Beş Emanet’i ve uyumlu silah görünümlerini Çanta’daki ilgili eşyanın kartından incele.','A finish is not extra loot: it appears on compatible equipped gear. Check the item card in Inventory for actual rarity, the Five Relics, and compatible weapon appearances.'):
-    tr('Kademe, modelin tasarım seviyesidir; ganimet nadirliği veya eşya seviyesi değildir. Önizleme kuşandırmaz.','Tier ranks the model’s design. It is not loot rarity or item level. Previewing does not equip the model.');
+    tr('Kademe, modelin tasarım seviyesidir. Önizleme kuşandırmaz. Uyumlu silah ve başlık görünümleri ile vücuda uyarlanan zırh işçiliği, Çanta’daki kuşanılmış eşya kartından denenir.','Tier ranks the design. Previewing does not equip it. Compatible weapon and headwear appearances and fitted armor finishes are tried from the equipped item card in the Bag.');
    const rank=tab==='live'?tr('Eşya seviyesi','Item level'):tr('Tasarım kademesi','Design tier');
    main.innerHTML=rows.slice(page*pageSize,(page+1)*pageSize).map(r=>{
     const text=`<span>${esc(r.name)}</span><small>${rank} ${r.rank}${r.master?' · '+tr('Özel 3B işçilik','Signature 3D finish'):''}</small>`;

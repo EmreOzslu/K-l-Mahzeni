@@ -602,8 +602,10 @@
 | `x/523_item_uretim.js` | 523 · Görev 1 (5 İtem Üretim Geliştirmesi — XP.tezgah / TZA devamı): | 11 |
 | `x/524_ocak_isigi.js` | 524 · Bake only the stone in the main crypt. No surface overlays, lights, | 3 |
 | `x/526_thyra_prolog.js` | 526 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur. | 2 |
-| `x/529_ekipman_koleksiyonu.js` | 529 · Demirci: 260 yeni 3B model ile Şövalye ve Cadının önceki 300 işlik deseninin tembel yüklenen arşivi. | 32 |
+| `x/529_ekipman_koleksiyonu.js` | 529 · Demirci: 260 yeni 3B model ile Şövalye ve Cadının önceki 300 işlik deseninin tembel yüklenen arşivi. | 36 |
 | `x/530_demirci_katalog.js` | 530 · Read-only equipment discovery at the actual town smith. No rolls, equipment or inventory writes. | 10 |
 | `x/531_koleksiyon_kusan.js` | 531 · Koleksiyon görünümleri: yerel oturum, gerçek donanım üstünde, güç ve tutuş değişmez. | 6 |
 | `x/537_ayarlar_paneli.js` | 537: improve the existing settings UI without replacing setting controls or saving code. | 1 |
 | `x/538_alt_takim_dokular.js` | 538 · Anatomical full-set silhouettes and original reusable procedural surfaces. | 7 |
+| `x/539_zirh_oturusu.js` | 539 · Catalogue cuirass families re-cut on authentic GLB topology. | 8 |
+| `x/540_migfer_uyumu.js` | 540 · Koleksiyon başlıkları gerçek baş kemiğine oturur; kuşanılan yuvanın gücüne dokunmaz. | 6 |

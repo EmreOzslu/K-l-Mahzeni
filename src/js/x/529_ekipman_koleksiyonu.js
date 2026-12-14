@@ -9,7 +9,7 @@ function knightSet(T){
  const spark=new T.MeshStandardMaterial({color:0x9e623f,emissive:0x692c18,emissiveIntensity:.24,metalness:.48,roughness:.43});
  const mat=[hull,steel,trim,ash,spark];
  function add(g,geo,c,x=0,y=0,z=0){
-  const m=new T.Mesh(geo,mat[c]);m.position.set(x,y,z);g.add(m);return m;
+  const m=new T.Mesh(geo,mat[c]||c);m.position.set(x,y,z);g.add(m);return m;
  }
  // Tumbled edges retain dents and a physical face instead of a hard, rectangular profile.
  function plate(g,p,d,c,z=0){
@@ -126,31 +126,44 @@ function knightSet(T){
   if(mesh.material.side!==T.DoubleSide){mesh.material=mesh.material.clone();mesh.material.side=T.DoubleSide;}
   return mesh;
  }
+ const knightArmorMat541=[
+  [0x4f6d67,0x324a46,0x8e9271,0x274539,0x446957],
+  [0x6a4638,0x514134,0xa57c58,0x552e25,0x8a583d],
+  [0x7e6642,0x505344,0xbaa27a,0x342f28,0x8e5739],
+  [0x455759,0x394b4d,0x9c9b80,0x42291f,0x4a7280],
+  [0x5c5265,0x454052,0x9a8f83,0x352b43,0x6f5a78],
+  [0x784b3e,0x513c37,0xb39664,0x3c4a41,0x914e38]
+ ].map((row,i)=>row.map((color,k)=>{
+  const m=new T.MeshStandardMaterial({color,metalness:k===3?.04:k===0&&i===1?.20:.61,roughness:k===3?.92:k===0&&i===1?.83:.57});
+  m.userData={role:k===3?'cloth':k===0&&i===1?'leather':'metal',family:i};return m;
+ }));
  function makeArmor(a,j){
-  const g=new T.Group(),[_,sw,h,pa]=armor[a],width=(.478+.020*j)*sw,top=.43*h,lower=-(.43+.03*j)*h;
+  const g=new T.Group(),[_,sw,h,pa]=armor[a],width=(.472+.013*j)*sw,top=.445*h,lower=-(.43+.03*j)*h;
+  const [base,dark,rim,lining,enamel]=knightArmorMat541[a];g.userData.kmFamily541=a;
+  g.userData.kmTorsoWrap541=true;
   const tilt=.018*(a-2);
-  const shape=(t,u)=>{const a0=(t-.5)*2,rr=Math.abs(a0),sn=Math.sin(u*Math.PI),upper=width*(.82+.18*sn+.075*u);
+  const shape=(t,u)=>{const a0=(t-.5)*2,rr=Math.abs(a0),sn=Math.sin(u*Math.PI),upper=width*(.79+.16*sn+.122*u-.136*Math.exp(-(((u-.25)/.19)**2)));
    return [a0*upper+(1-u)*tilt,lower+(top-lower)*u+.073*Math.sin(t*Math.PI)*u-.125*(1-rr)*u**6-.05*Math.cos(a0*Math.PI)*((1-u)**4),
-    .094+.149*Math.pow(Math.max(0,1-rr*rr),.72)+.077*sn*Math.pow(Math.max(0,1-rr),.64)+.018*u];};
+    .091+.181*Math.pow(Math.max(0,1-rr*rr),.72)+.063*sn*Math.pow(Math.max(0,1-rr),.64)+.019*u];};
   // Pressed chest dome with a low neckline at centre and closed side returns.
-  shell(g,13,6,shape,j<2?0:1,.027);
-  shell(g,10,5,(x,y)=>{const [u,v,z]=shape(x,y);return [u*.98,v-.011,-z*.77];},0,.022);
+  shell(g,13,6,shape,base,.025);
+  shell(g,10,5,(x,y)=>{const [u,v,z]=shape(x,y);return [u*.99,v-.011,-z*.94];},dark,.022);
   for(const side of [-1,1]){
    shell(g,5,3,(t,u)=>{
     const p=shape(side>0?1:0,u);
-    const curve=Math.sin(t*Math.PI);return [p[0]+side*.039*curve,p[1]-.025,(1-2*t)*p[2]*.94];
-   },j<2?3:0,.023);
+    const curve=Math.sin(t*Math.PI);return [p[0]+side*.039*curve,p[1]-.025,(1-1.94*t)*p[2]];
+   },lining,.021);
    // Rounded, asymmetrically hinged shoulder cups; each lame opens toward
    // the arm in crescent shapes rather than repeating a straight horizontal rib.
-   const tall=side===((a+j)%2?-1:1)?1:.78,origin=side*(width+.03);
+   const tall=side===((a+j)%2?-1:1)?1:.78,origin=side*(width*.88+.013);
    for(let k=0;k<Math.min(1+j,3);k++){
-    const rr=(.243+.026*pa)*tall*(1-.11*k),hh=(.135+.026*pa)*tall;
+    const rr=(.187+.019*pa)*tall*(1-.11*k),hh=(.135+.026*pa)*tall;
     const pauldron=(t,u)=>{
      const ang=(t-.5)*2.45,lip=Math.sin(u*Math.PI*.5),tip=Math.cos(ang);
      return [origin+side*(.016+rr*lip*tip+k*.016),top-.095+hh*Math.cos(u*1.66)*tip-k*.056-.035*Math.abs(Math.sin(ang)),.028+rr*.93*Math.sin(ang)*lip];
     };
-    shell(g,7,3,pauldron,k===0&&j>0?1:0,.019);
-    if(k===0||j>=3)edge(g,Array.from({length:7},(_,i)=>{const p=pauldron(i/6,1);p[2]+=.009;return p;}),.009,k===0&&j>=2?2:1);
+    shell(g,7,3,pauldron,k===0?(j<2?dark:base):(k===1?lining:dark),.019);
+    if(k===0||j>=3)edge(g,Array.from({length:7},(_,i)=>{const p=pauldron(i/6,1);p[2]+=.009;return p;}),.009,k===0&&j>=2?rim:dark);
    }
    for(let k=0;k<Math.min(2+j,4);k++){const p=shape(.5+side*(.31-.037*k),.61-.064*k);pin(g,p[0],p[1],p[2]+.019,.012+k*.002,j>=3?2:1);}
   }
@@ -160,16 +173,24 @@ function knightSet(T){
     const t=.12+x*.76,rr=Math.abs(2*x-1),p=shape(t,.29-.076*k-y*.097);
     return [p[0]*(1+.032*k),p[1]-.035*Math.sin(x*Math.PI)-.015*Math.cos(x*Math.PI)*tilt*30,p[2]+.013+k*.009+.025*Math.sin(y*Math.PI*.8)*(1-rr*.55)];
    };
-   shell(g,10,2,lame,k%2?0:1,.016);
-   if(k===0||j>=3)edge(g,Array.from({length:7},(_,i)=>{const p=lame(i/6,1);p[2]+=.006;return p;}),.008,j>=3?2:1);
+   shell(g,10,2,lame,k%2?lining:dark,.016);
+   if(k===0||j>=3)edge(g,Array.from({length:7},(_,i)=>{const p=lame(i/6,1);p[2]+=.006;return p;}),.008,j>=3?rim:dark);
   }
-  // Engraving follows dome; no detached piping. Tier I is deliberately plain.
-  if(j>=1)for(const side of [-1,1]){
-   const inlay=Array.from({length:8},(_,i)=>{const t=i/7,p=shape(.5+side*(.08+.23*t),.81-.29*t+.025*Math.sin(t*Math.PI));p[2]+=.007;return p;});
-   edge(g,inlay,.008+(j>=3?.004:0),j>=3?2:0);
+  // Family marks are chased into the chest plane, not clipped-on trophies.
+  const trails=[
+   [[[.22,.62],[.35,.51],[.48,.62],[.61,.51],[.76,.64]]], // Sarnıç: lockstep water mark
+   [[[.24,.78],[.40,.61],[.54,.58],[.70,.40]],[[.31,.48],[.49,.55],[.59,.72]]], // Kül: split seam
+   [[[.23,.53],[.35,.68],[.50,.77],[.65,.68],[.78,.53]],[[.38,.45],[.50,.42],[.62,.45]]], // Çan: lip
+   [[[.23,.47],[.30,.66],[.44,.71]],[[.56,.71],[.70,.66],[.77,.47]]], // Köprü: twin arches
+   [[[.34,.45],[.39,.70],[.48,.51],[.56,.73],[.66,.47]]], // Koro: rhythm
+   [[[.25,.55],[.41,.58],[.53,.74],[.56,.53],[.75,.47]],[[.36,.48],[.50,.38],[.65,.46]]] // Ocak: coal tongues
+  ][a];
+  for(const [i,q] of trails.entries()){
+   if(i&&j<2)continue;
+   edge(g,q.map(([u,v])=>{const w=shape(u,v);w[2]+=.007;return w;}),j<2?.006:.011,j>=3?rim:enamel);
   }
   if(j>=3){
-   const p=shape(.5,.67);loop(g,p[0],p[1],p[2]+.012,.074+j*.006,.011,2,.79,1.17);
+   const p=shape(.5,.67);loop(g,p[0],p[1],p[2]+.012,.074+j*.006,.011,rim,.79,1.17);
    pin(g,p[0],p[1],p[2]+.031,.039+j*.004,4);
    if(j>=4)for(const side of [-1,1]){const u=shape(.5+side*.167,.68);pin(g,u[0],u[1],u[2]+.021,.022,4);}
   }
@@ -312,25 +333,92 @@ function weapon(a,v){const g=new T.Group(),m=palette([0,1,3,4][v]),y=.62+v*.07,w
   else if(a===9){for(const x of [-.16,.16])gem(g,c,x,.33,.25,.041,.071,.036);}
  }
  return g;}
-function armor(a,v){const g=new T.Group(),m=palette(v),w=.45+a*.021,h=.59+v*.044;const f=m.cloth.clone();f.side=T.DoubleSide;
- plate(g,m.leather,[[-w,-.50],[-w*.68,.11],[-w,.45],[-w*.71,h],[w*.71,h],[w,.45],[w*.68,.11],[w,-.50]],-.19,.33);
- fabric(g,f,0,-.25,-.09,w+.12,.6+v*.11,v);
- switch(a){
- case 0:for(let j=0;j<3+v;j++){const y=.37-j*.11,x=(j%2?-.07:.07);plate(g,m.metal,[[x-w*.75,y],[x+w*.75,y],[x+w*.63,y-.07],[x,y-.17],[x-w*.63,y-.07]],.17,.047);}break;
- case 1:for(const s of [-1,1]){for(let j=0;j<v+2;j++)slash(g,m.edge,s*(w*.84+j*.08),.27-j*.08,.19,.39+j*.05,.13-j*.022);fabric(g,f,s*w*.71,.42,-.13,.22+.045*v,.70+v*.06,v); }gem(g,m.glass,0,.34,.29,.12,.22,.10);break;
- case 2:for(let j=0;j<v+3;j++){const x=(j-(v+2)/2)*.128;rod(g,m.edge,x,.48,.25,x*.58,-.36,.22,.029,.021,6);gem(g,m.glass,x,.25-((j+v)%3)*.12,.26,.064,.13,.07);}break;
- case 3:for(const s of [-1,1]){plate(g,m.metal,[[s*w*.09,.38],[s*w*.77,.55],[s*(w+.21+.055*v),.63],[s*(w+.23),.23],[s*w*.74,.13],[s*w*.5,.02]],.19,.11);for(let j=0;j<=v;j++)gem(g,m.glass,s*(w*.56+j*.093),.31+j*.034,.33,.082,.13,.062);}
- gem(g,m.glass,0,.02,.22,.13,.24,.10);break;
- case 4:for(let j=0;j<=v;j++)ring(g,j%2?m.edge:m.metal,0,.05,.255+j*.02,.20+j*.049,.027,8+v,j*.26,j*.41);gem(g,m.glass,0,.05,.39,.14,.21,.10,1);for(const s of [-1,1])fabric(g,f,s*.26,.27,-.17,.27+v*.02,.93,v);break;
- case 5:for(const s of [-1,1]){for(let j=0;j<v+3;j++){const x=s*(.13+.067*j),y=.49-j*.12;const q=box(g,m.metal,x,y,.19,.21,.16,.11);q.rotation.z=s*(.28+j*.04);gem(g,m.glass,s*(w*.68+j*.05),y,.14,.061,.11,.063);}fabric(g,f,s*w*.65,.23,-.11,.19,.8+v*.10,v);}
+// Dyed cloth and weathered metals share the same ash-dark values; each
+// atelier gets its own stitching, clasp and construction motifs.
+const cloth541=[
+ [0x3d5b53,0x557b72,0x789787,0x9a896d], [0x4b455f,0x685c78,0x85829a,0xac9076],
+ [0x544434,0x6c5944,0x88917a,0xa98356], [0x354d62,0x4d6680,0x7d8fa1,0x887180],
+ [0x543845,0x715164,0x9a7a89,0x9c8264], [0x425645,0x60705d,0x889685,0xb19a6c]
+];
+function armor(a,v){
+ const g=new T.Group(),origin=palette(v),row=cloth541[a];
+ const tone=(color,metalness,roughness,role)=>{const m=new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide});m.userData={role,tier:v+1,family:a};return m;};
+ const soft=tone(row[0],.035,.91,'cloth'),ribbon=tone(row[1],.035,.87,'cloth'),
+   scale=tone(row[2],a===0||a===4?.22:.53,.64,'oxidized-metal'),clasp=tone(row[3],.55,.51,'weathered-silver');
+ g.userData.kmFamily541=a;g.userData.kmTorsoWrap541=true;
+ function fitted(nx,ny,point,m,lining=0){
+  const p=[],uv=[],ix=[],w=nx+1,N=w*(ny+1);
+  for(let layer=0;layer<(lining?2:1);layer++)for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
+   const [x,y,z]=point(i/nx,j/ny),back=layer?lining:0;
+   p.push(x*(1-back),y,z*(1-back));uv.push(i/nx,j/ny);
+  }
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+   const A=j*w+i,B=A+1,C=B+w,D=A+w;
+   ix.push(A,B,C,A,C,D);if(lining)ix.push(A+N,D+N,C+N,A+N,C+N,B+N);
+  }
+  if(lining)for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
+   const A=j*w+i;
+   if(i<nx&&(!j||j===ny))ix.push(A,A+N,A+1+N,A,A+1+N,A+1);
+   if(j<ny&&(!i||i===nx))ix.push(A,A+w,A+w+N,A,A+w+N,A+N);
+  }
+  const geo=new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(p,3)).setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  geo.setIndex(ix);geo.computeVertexNormals();return part(g,geo,m);
  }
- if(v>=3){const n=v===4?4:2;
-  for(let j=0;j<n;j++){const x=(j-(n-1)*.5)*.09;
-   plate(g,m.edge,[[x-.028,.18],[x,.23],[x+.028,.18],[x,.09]],.34,.03);
-   gem(g,m.glass,x,.163,.394,.024,.039,.022);
+ const radius=.427+a*.013+v*.006,depth=.265+a*.007,high=.565+v*.029,low=-.495-v*.024;
+ // Continuous darted tunic: full depth, fitted waist, open neckline.
+ function body(t,u,proud=0){
+  const ang=2*Math.PI*t,front=Math.cos(ang),side=Math.sin(ang),fold=.012*Math.cos(ang*6+u*7+a*.32);
+  const waist=Math.exp(-(((u-.315)/.185)**2));
+  const xr=radius*(.89+.16*u-.225*waist),zr=depth*(.90+.17*u-.17*waist);
+  const topline=-(front>0?.133:.064)*Math.pow(Math.abs(front),4)*Math.pow(u,8);
+  return [side*(xr+proud+fold),low+(high-low)*u+topline,front*(zr+proud+fold)+(front>0?.035:0)*Math.sin(Math.PI*u)**2];
+ }
+ fitted(22,10,body,soft,.065);
+ // Wrap seam, shoulder gussets and a placket keep every visual firmly sewn.
+ const hem=(x,y)=>body(x,.071+.056*y+.022*Math.sin(x*Math.PI*2),.022);
+ fitted(18,2,hem,ribbon,.048);
+ const neckline=(x,y)=>body(x,.894+.081*y,.026);
+ fitted(18,2,neckline,a%2?scale:ribbon,.04);
+ const rearYoke=(x,y)=>body(.28+x*.44,.80+.10*y+.028*Math.sin(Math.PI*x),.024);
+ fitted(9,2,rearYoke,scale,.04);
+ for(const s of [-1,1]){
+  const side=s*.245;
+  const cup=(x,y)=>{
+   const u=.70+.258*y,arm=(x-.5)*.184;const p=body(side+arm,u,.018);
+   p[0]+=s*(.049+.015*v)*Math.sin(Math.PI*y)*Math.sin(Math.PI*x);p[1]+=.029*Math.sin(Math.PI*x)*y;
+   return p;
+  };
+  fitted(8,4,cup,a===0||a===4?ribbon:scale,.045);
+  if(v>=2){
+   const bind=(x,y)=>body(side+(x-.5)*.192,.757+.038*y+.033*Math.sin(x*Math.PI),.044);
+   fitted(8,2,bind,clasp,.05);
   }
  }
- return g;}
+ const shapes=[
+  [[[.02,.706],[.072,.66],[.10,.55]], [[-.025,.69],[-.066,.64],[-.088,.54]]], // cloud pleats
+  [[[-.10,.80],[-.02,.66],[.078,.62]],[[.09,.56],[.025,.48],[-.052,.39]]], // crossed draft
+  [[[-.07,.79],[-.017,.72],[-.037,.59],[.025,.59],[-.005,.44]],[[.058,.75],[.083,.657],[.050,.54]]], // conductor
+  [[[-.088,.56],[-.075,.70],[-.034,.76],[-.012,.64]], [[.087,.56],[.074,.70],[.03,.76],[.01,.64]]], // twin cells
+  [[[-.083,.60],[-.050,.72],[0,.76],[.050,.72],[.083,.60]], [[.082,.60],[.050,.53],[0,.50],[-.050,.53],[-.083,.60]]], // eye
+  [[[-.10,.73],[-.03,.68],[.018,.59],[.08,.55]], [[-.067,.54],[-.034,.44],[.054,.41]]], // split plate
+ ][a];
+ for(const [k,trail] of shapes.entries()){
+  if(k&&v===0&&a!==3)continue;
+  const patch=(x,y)=>{
+   const n=trail.length-1,t=x*n,i=Math.min(n-1,Math.floor(t)),f=t-i,[p0,q0]=trail[i],[p1,q1]=trail[i+1],sine=Math.sin(Math.PI*x);
+   return body(p0+(p1-p0)*f+(y-.5)*(.020+.011*sine),q0+(q1-q0)*f+(y-.5)*.033,.039+.008*v);
+  };
+  fitted(5+v,2,patch,k||v<2?ribbon:clasp,.055);
+ }
+ // Rank of the piece dictates its inlaid focus, never hovering in space.
+ const focus=body(a===1?.036:a===5?-.025:0,a===4?.62:.65,.054);
+ gem(g,v>=3?origin.glass:clasp,focus[0],focus[1],focus[2],.030+.007*v,.034+.014*v,.014+.004*v,v>=3?1:0);
+ if(v>=3)for(const q of [-1,1]){
+  const p=body(q*(.058+.012*(a%2)),.655-.028*(a%3),.063);
+  gem(g,origin.glass,p[0],p[1],p[2],.021+.004*v,.030+.006*v,.017);
+ }
+ return g;
+}
 function helm(a,v){const g=new T.Group(),m=palette(v),w=.32+v*.014,h=.26+v*.06,f=m.cloth.clone();f.side=T.DoubleSide;
  const c=part(g,new T.SphereGeometry(1,10,6,0,Math.PI*2,0,Math.PI*.75),a===0||a===4?m.cloth:m.metal,0,.02,0);c.scale.set(w,.32,.26);
  switch(a){
