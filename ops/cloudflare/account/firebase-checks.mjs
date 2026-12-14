@@ -32,7 +32,11 @@ await status(ownerLogin(await token('other-uid',owner)),403);
 await status(ownerLogin(await token('emre-uid',owner,{email_verified:false})),401);
 const ownerResponse=await ownerLogin(admin);
 assert.equal(ownerResponse.status,200);
-assert.equal((await ownerResponse.json()).isAdmin,true);
+assert.deepEqual(Object.fromEntries(Object.entries(await ownerResponse.json()).filter(([k])=>k!=='expiresIn')),{isAdmin:true,landing:'/yonetim'});
+await status(req('/yonetim'),302);
+await status(req('/yonetim',{headers:{cookie:pc}}),403);
+await status(req('/yonetim',{headers:{cookie:ac}}),200);
+assert.equal((await (await login(p)).json()).landing,'/');
 assert.match((await req('/editor/animasyon.html')).headers.get('Location'),/mode=owner$/);
 
 await status(req('/api/admin/access',{headers:{cookie:pc}}),403);

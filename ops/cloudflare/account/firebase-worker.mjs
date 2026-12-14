@@ -92,7 +92,8 @@ export default {async fetch(req,env){
    const ttl=Math.min(1800,id.exp-now());if(ttl<=0)return j({error:'expired'},401);
    const v=to(te.encode(JSON.stringify({v:1,sub:id.sub,email:id.email,origin:url.origin,exp:now()+ttl})));
    const tag=to(new Uint8Array(await crypto.subtle.sign('HMAC',key,te.encode(v))));
-   return j({isAdmin:ownerAllowed(id,env),expiresIn:ttl},200,{'Set-Cookie':cookie(v+'.'+tag,ttl)});
+   const isAdmin=ownerAllowed(id,env);
+   return j({isAdmin,expiresIn:ttl,landing:isAdmin?'/yonetim':'/'},200,{'Set-Cookie':cookie(v+'.'+tag,ttl)});
   }
   if(p==='/api/session'&&req.method==='DELETE'){
    if(!sameOrigin(req))return j({error:'origin'},403);
@@ -134,11 +135,20 @@ export default {async fetch(req,env){
    headers.set('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
    return new Response(r.body,{status:r.status,headers});
   }
+  if(p==='/yonetim'&&(req.method==='GET'||req.method==='HEAD')){
+   const id=await session(req,env);
+   if(!id)return new Response(null,{status:302,headers:{Location:'/signin.html?mode=owner&session=missing','Cache-Control':'private, no-store'}});
+   if(!id.isAdmin)return j({error:'forbidden'},403);
+   const shell=await env.ASSETS.fetch(new Request(new URL('/signin.html',url),{method:req.method}));
+   if(!shell.ok)return j({error:'dashboard_unavailable'},503);
+   const h=new Headers(shell.headers);h.set('Cache-Control','private, no-store');
+   return new Response(shell.body,{status:shell.status,headers:h});
+  }
   // These must be dedicated, reviewed sign-in files. Never put the game here.
   if((req.method==='GET'||req.method==='HEAD')&&['/signin.html','/signin.mjs','/signin.css','/assets/ashbelow-icon.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png'].includes(p)) return env.ASSETS.fetch(req);
   if((req.method==='GET'||req.method==='HEAD')&&(p==='/'||p==='/index.html')){
    const id=await session(req,env);
-   if(!id)return new Response(null,{status:302,headers:{Location:'/signin.html','Cache-Control':'private, no-store'}});
+   if(!id)return new Response(null,{status:302,headers:{Location:url.searchParams.get('giris')==='1'?'/signin.html?session=missing':'/signin.html','Cache-Control':'private, no-store'}});
    const source=new Request(new URL('/index.html',url),{method:req.method});
    const r=await env.ASSETS.fetch(source);
    if(!r.ok||!(r.headers.get('content-type')||'').startsWith('text/html'))return j({error:'game_unavailable'},503);

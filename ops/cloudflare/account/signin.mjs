@@ -4,9 +4,11 @@ const authBase='https://identitytoolkit.googleapis.com/v1/accounts:';
 let busy=false, apiKey, google, pending;
 const params=new URLSearchParams(location.search);
 const applying=params.get('apply')==='google';
-const ownerMode=!applying&&params.get('mode')==='owner';
+const dashboard=location.pathname==='/yonetim';
+const ownerMode=dashboard||(!applying&&params.get('mode')==='owner');
+const noSession=params.get('session')==='missing';
 if(ownerMode){
- document.querySelector('h1').textContent='Oyun sahibi girişi';
+ document.querySelector('h1').textContent=dashboard?'Sahip paneli':'Oyun sahibi girişi';
  $('intro').textContent='Mevcut oyun sahibi hesabınla giriş yap. Bu ekrandan testçi kaydı veya yeni sahip hesabı oluşturulmaz.';
  $('register').hidden=true;
  $('signup-note').hidden=true;
@@ -21,6 +23,8 @@ if(applying){
  $('register').hidden=true;
 }
 
+if(noSession)status('Oturum bu tarayıcıda bulunamadı. Bağlantıyı Safari veya Chrome’da normal bir sekmede açıp tekrar giriş yap.');
+if(dashboard){$('signin').hidden=true;$('intro').textContent='Oturum doğrulanıyor…';}
 const canonicalEmail=value=>typeof value==='string'?value.trim().toLowerCase():'';
 const sdkRoot='https://www.gstatic.com/firebasejs/13.5.0/';
 async function initGoogle(){
@@ -35,6 +39,14 @@ async function initGoogle(){
  else if(ownerMode)$('google').textContent='Google ile sahip girişi';
  $('google').hidden=false;
 }
+// Close/dismiss is reported by the provider; a bounded wait also keeps the form usable
+// in embedded mobile browsers that don't deliver the popup return event.
+async function googlePopup(f,auth,provider){
+ let timer;
+ try{return await Promise.race([f.signInWithPopup(auth,provider),new Promise((_,reject)=>{
+   timer=setTimeout(()=>reject(Object.assign(new Error(),{code:'google_return_timeout'})),60000);
+ })]);}finally{clearTimeout(timer);}
+}
 async function startGoogle(){
  if(!google)return;
  const {f,auth}=google,provider=new f.GoogleAuthProvider();
@@ -43,7 +55,7 @@ async function startGoogle(){
  pending=undefined;
  status('Google hesabını seç…');
  try{
-  const {user}=await f.signInWithPopup(auth,provider);
+  const {user}=await googlePopup(f,auth,provider);
   if(!user.emailVerified)throw new Error('Google hesabının e-posta adresi doğrulanmalı.');
   const token=await user.getIdToken();
   if(!applying){await openBeta(token);return;}
@@ -81,7 +93,10 @@ async function linkIfPending(email,password,firebaseResult){
 }
 
 async function json(url,init={}){
- let r; try{r=await fetch(url,{cache:'no-store',redirect:'error',...init});}catch{throw new Error('Sunucuya bağlanılamadı. Tekrar dene.');}
+ let r;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ try{r=await fetch(url,{cache:'no-store',credentials:'same-origin',redirect:'error',...init,signal:controller.signal});}
+ catch{throw new Error('Sunucuya bağlanılamadı veya yanıt gecikti. Tekrar dene.');}
+ finally{clearTimeout(timer);}
  const b=await r.json().catch(()=>({}));
  if(!r.ok)throw Object.assign(new Error('İşlem tamamlanamadı.'),{http:r.status,code:b.error?.message||b.error});
  return b;
@@ -92,6 +107,9 @@ async function firebase(action,body){
  return json(authBase+action+'?key='+encodeURIComponent(apiKey),{...post('POST',body),credentials:'omit',referrerPolicy:'no-referrer'});
 }
 function explain(e){
+ if(e.code==='google_return_timeout'||e.code==='auth/web-storage-unsupported'||e.code==='auth/operation-not-supported-in-this-environment')
+  return 'Google girişi bu pencerede betaya dönemedi. Sayfayı Safari veya Chrome’da aç ya da e-posta ve şifrenle giriş yap.';
+ if(e.code==='verification_required')return 'Kimlik doğrulaması tamamlanamadı. Doğru Google hesabını seç veya e-postandaki doğrulamayı açıp tekrar gir.';
  if(e.code==='auth/popup-closed-by-user')return 'Google girişi kapatıldı.';
  if(e.code==='auth/popup-blocked')return 'Tarayıcı Google penceresini engelledi. Açılır pencereye izin ver veya şifrenle giriş yap.';
  if(e.code==='auth/operation-not-allowed'||e.code==='auth/unauthorized-domain')return 'Google girişi şu anda kullanılamıyor. E-posta ve şifrenle girebilirsin.';
@@ -146,10 +164,11 @@ async function openBeta(token,linkFailed=false){
  if(typeof token!=='string')throw new Error('Giriş sunucusu geçerli oturum döndürmedi.');
  const a=await json('/api/session',{method:'POST',headers:{Authorization:'Bearer '+token,...(ownerMode?{'X-KM-Owner-Login':'1'}:{})}});
  if(typeof a.expiresIn!=='number'||a.expiresIn<=0)throw new Error('Beta oturumu açılamadı.');
- const who=await json('/api/account');
- if(ownerMode&&!who.isAdmin)throw Object.assign(new Error(),{code:'owner_account_required'});
- status(linkFailed?'Şifrenle giriş yapıldı. Google hesabı bağlanamadı.':'Giriş doğrulandı.');await show(who);
- if(!who.isAdmin)location.assign('/');
+ if(ownerMode&&!a.isAdmin)throw Object.assign(new Error(),{code:'owner_account_required'});
+ status(linkFailed?'Şifre doğrulandı. Google bağlanamadı; sayfan açılıyor…':'Giriş doğrulandı. Sayfan açılıyor…');
+ const landing=a.isAdmin===true?'/yonetim':'/';
+ if(a.landing&&a.landing!==landing)throw new Error('Hesap yönü doğrulanamadı.');
+ location.replace(landing==='/'?'/?giris=1':landing);
 }
 function row(list,email,label,next){
  const li=document.createElement('li'),txt=document.createElement('span'),b=document.createElement('button');
@@ -176,15 +195,27 @@ async function loadLists(){
 }
 async function show(who){
  $('signin').hidden=true;$('session').hidden=false;$('account').textContent=who.email;
+ if(dashboard){$('intro').textContent='Oyuna, Hareket Atölyesi’ne ve testçi izinlerine buradan ulaş.';status('');}
  $('admin').hidden=!who.isAdmin;if(who.isAdmin)try{await loadLists();}catch(e){status(explain(e));}
 }
 $('login').addEventListener('submit',e=>{e.preventDefault();lock(()=>start(false));});
 $('google').addEventListener('click',()=>lock(startGoogle));
 $('register').addEventListener('click',()=>{if(!ownerMode&&!applying&&$('login').reportValidity())lock(()=>start(true));});
 $('reset').addEventListener('click',()=>lock(sendReset));
-$('logout').addEventListener('click',()=>lock(async()=>{const r=await json('/api/session',{method:'DELETE'});if(r.ok!==true)throw new Error('Çıkış doğrulanamadı.');location.reload();}));
+$('logout').addEventListener('click',()=>lock(async()=>{const r=await json('/api/session',{method:'DELETE'});if(r.ok!==true)throw new Error('Çıkış doğrulanamadı.');location.replace(ownerMode?'/signin.html?mode=owner':'/signin.html');}));
 $('refresh').addEventListener('click',()=>lock(loadLists));
 $('grant').addEventListener('submit',e=>{e.preventDefault();lock(async()=>{await setGrant($('add-email').value.trim(),true);$('grant').reset();});});
-try{const who=await json('/api/account');if(!ownerMode||who.isAdmin)await show(who);else status('Bir testçi oturumu açık. Sahip hesabıyla giriş yapabilirsin.');}catch(e){if(e.http!==401)status(explain(e));}
+try{
+ const who=await json('/api/account');
+ if(dashboard){
+  if(!who.isAdmin)location.replace('/signin.html?mode=owner');
+  else await show(who);
+ }else if(who.isAdmin||!ownerMode){
+  location.replace(who.isAdmin?'/yonetim':'/?giris=1');
+ }else status('Bir testçi oturumu açık. Sahip hesabıyla giriş yapabilirsin.');
+}catch(e){
+ if(dashboard&&e.http===401)location.replace('/signin.html?mode=owner&session=missing');
+ else if(e.http!==401)status(explain(e));
+}
 
 if(!$('signin').hidden) void initGoogle().catch(()=>{if(ownerMode)status('Google girişi yüklenemedi. Şifre veya şifre yenileme ile devam edebilirsin.');if(applying)status('Google girişi şu anda açılamadı. E-posta formundan başvurabilirsin.');});

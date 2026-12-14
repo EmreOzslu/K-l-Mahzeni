@@ -45,3 +45,5 @@ Private beta gameplay integration (local candidate)
   and managed download is denied, so browser smoke test remains required.
 
 Owner-only sign-in: `/signin.html?mode=owner`. This view never creates an account. The owner header only adds a server-side restriction: verified existing owner UID + email are still required before issuing a cookie. The Firebase reset control is explicitly user-triggered and gives the same confirmation for existing and unknown accounts; it never creates a different UID or changes the save tables. Testers use the existing `/signin.html` path.
+
+After a verified sign-in the server issues the HttpOnly cookie and the browser opens a fixed role destination: `/yonetim` (owner) or `/` (approved testers). The owner page checks the same verified UID on the Worker, and cookie failures send users to an explicit recovery screen instead of silently looping. No permissions or save records are migrated.
