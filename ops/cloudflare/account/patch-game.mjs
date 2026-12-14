@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+const sync=fs.readFileSync(new URL('./online-sync.js',import.meta.url),'utf8');
 const brorestGame=fs.readFileSync(new URL('./brorest-game.js',import.meta.url),'utf8');
 const [input,output]=process.argv.slice(2);if(!input||!output||input===output)throw new Error('Usage: node patch-game.mjs original.html candidate.html');
 let s=fs.readFileSync(input,'utf8');
@@ -31,6 +32,25 @@ for(const [a,b] of [
  if(s.split(a).length!==2)throw new Error('Brorest game hook changed: '+a);
  s=s.replace(a,b);
 }
+
+// Hooks are exact by design: a moved game path fails packaging rather than
+// deploying a mixed party/presence protocol silently.
+for(const [a,b] of [
+ ["r.via=p;snapPush(r,m);", "if(r.zk&&r.zk!==m.zk){r.buf=[];r.ts18=null;r.off18=null;r.jit18=null;r.la=null;r.va0='';r.ashMT=null;r.ashPose=null;r.ashFxId=null;remReset(r);}\n r.via=p;snapPush(r,m);"],
+ ["if(m.ro>0&&!(r.rl>0)&&!r.rlDone){r.rl=.34*(1-m.ro);}if(!(m.ro>0))r.rlDone=0;", "AshSync.accept(r,m);r.rl=0;"],
+ ["const sig=r.lkS||(m.c+'|'+m.q);", "const sig=m.c+'|'+(r.lkS||m.q);"],
+ ["if(!r.rig||now-(r.rb||0)>700){r.sig=sig;r.rb=now;netBuildRemote(r,m);}","if(!r.rig||now-(r.rb||0)>700){r.rb=now;netBuildRemote(r,m);if(r.rig)r.sig=sig;}"],
+ ["const far=here&&P&&Math.hypot(r.x-P.x,r.z-P.z)>30;", "const far=here&&P&&!AshSync.within(Math.hypot(r.tx-P.x,r.tz-P.z),!!r.rig?.root.visible,rs===NET.remote);"],
+ ["else if(B.rotation.x&&!(r.ty>.05)){B.rotation.x=0;}", "else if(B.rotation.x&&!(r.ty>.05)){B.rotation.x=0;}AshSync.motion(r,dt);"],
+ ["const[sx,sy,v]=toScreen(r.x,2.3+(r.y||0),r.z);", "if(!far&&here)AshSync.render(r,dt);\n  const[sx,sy,v]=toScreen(r.x,2.3+(r.y||0),r.z);if(!v&&r.el)r.el.style.display='none';"],
+ ["d:P.act?(P.actDur||.45):0,zk:zoneKey(),n:P.name,l:P.lvl,c:P.cls,q:eqSig(),my:P.mythic?1:0,dead:P.dead?1:0};bcast(pm,true);","d:P.act?(P.actDur||.45):0,zk:zoneKey(),n:P.name,l:P.lvl,c:P.cls,q:eqSig(),my:P.mythic?1:0,dead:P.dead?1:0};\n  const pair=NET.peers.some(p=>p.open),ph=AshSync.source(P,pm.zk,pair);if(pair)Object.assign(pm,ph);\n  const edge=pair&&(NET.ashMotion!==ph.mt[0]||NET.ashZone!==pm.zk||NET.ashAct!==pm.as);\n  NET.ashMotion=ph.mt[0];NET.ashZone=pm.zk;NET.ashAct=pm.as;if(edge){pm.ashKey=1;if(!pm.lk)pm.lk=netLook();}bcast(pm,!edge);"],
+ ["bcast(m,m.k==='ps',p);", "bcast(m,m.k==='ps'&&!m.ashKey,p);"],
+ ["now-NET.remote[k].t>8000","now-NET.remote[k].t>14000"],
+ ["if(c&&c.readyState==='open')try{c.send(typeof m==='string'?m:JSON.stringify(m));}","if(c&&c.readyState==='open'&&(!un||c.bufferedAmount<24576))try{c.send(typeof m==='string'?m:JSON.stringify(m));}"]
+]){
+ if(s.split(a).length!==2)throw new Error('AshSync game hook changed: '+a);
+ s=s.replace(a,b);
+}
 // slotKey, SLOT and MODE are private to the enclosing game bundle.
 const endGame=once(/\n\}\)\(\);\s*<\/script>\s*<\/body>/i,'final game closure');
 s=s.replace(endGame[0],`
@@ -42,7 +62,7 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+brorestGame+endGame[0]);
+`+sync+brorestGame+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,s,{flag:'wx'});
 

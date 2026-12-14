@@ -191,3 +191,5 @@ for(const who of [legacy,await token('emre-uid',owner,{firebase:{sign_in_provide
 console.log('Google-only gate enforced on both session endpoints; legacy verified credentials blocked.');
 
 await import('./brorest-checks.mjs');
+
+await import("./online-sync-checks.mjs");

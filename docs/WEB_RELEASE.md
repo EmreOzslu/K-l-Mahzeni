@@ -41,3 +41,28 @@ Son doğrulama: **14 Aralık 2026**. İlk otomatik web yayını `02db8893`, [Git
 - Açık paketin varlık listesini değiştirdiğinde [beklenen dağıtım listesi](../ops/cloudflare/demo.assets) ve lisansı birlikte denetle. Kapalı içerik, ham kaynaklar ve test kayıtları açık pakete eklenmez.
 - Yayından sonra GitHub Actions sonucunu ve açık `version.json` SHA’sını eşleştir; `/request/ready` hazır olmalı. Oturumsuz beta anasayfası girişe yönlenmeli, doğrudan oyun dosyası reddedilmeli. Gerçek yönetici, yeni testçi ve kayıt geri yükleme akışları canlıda elle doğrulanmadı; fiziksel cihaz FPS testi yapılmadı.
 
+
+## Ağ görüntüsü: Dash ve ortak alan eşitlemesi
+
+Bu paket Google girişli web betasına uygulanır. Android, herkese açık demo, tek oyuncu
+hareketi, hasar, ganimet, kayıtlar ve özel mahzen kuralı değişmez. Partili mahzende var
+olan parti taşıyıcısı ve düşman otoritesi korunur; Brorest yalnız kasaba görüntüsünü paylaşır.
+
+| # | Eşitleme tekniği | Temizlik / dayanıklılık önlemi |
+|---|---|---|
+| 1 | Gönderenin monoton zaman damgasını Brorest'e taşıma | Eski ve tekrar eden konum paketlerini uygulamama |
+| 2 | Mevcut saat farkı ve uyarlanır oynatma tamponunu Brorest'e bağlama | Ağ gecikmesi uzadığında tahmini sınırlama |
+| 3 | Hareket, dönüş ve animasyon evresini taşıma | Normal atılmada hiçbir paketi tam taklaya çevirmeme |
+| 4 | Dash, beceri hamlesi, gerçek geri takla, sıçrayış ve zıplama için ayrı kod | Bilinmeyen hareket / evre verisini reddetme |
+| 5 | Parti hareket ve saldırı geçişlerinde güvenilir ana paket; aralarda anlık paket | Tıkanan kanalda eski, güvenilmez paketleri yığmama |
+| 6 | Sınıf GLB kemiklerinin sıkıştırılmış poz akışını partide de kullanma | Kemik sayısı ve değerler uyuşmadığında yerel poz yedeğine geçme |
+| 7 | Model içi kök ofsetini ve silah / zırh yuvalarını pozdan ayrı eşitleme | Pose süresi dolduğunda bozuk pozda donmama |
+| 8 | Hamle numarası başına sınıf renkli tek hareket efekti | Aynı efekti paket tekrarıyla yeniden oynatmama |
+| 9 | Alan ve mesafeye göre model dağıtımı, yakın oyunculara öncelik | Sınırda farklı giriş/çıkış mesafesiyle model yanıp sönmesini önleme |
+| 10 | Kimlik ve son durum korunarak paralel bağlantı yenileme | Kopma için kısa tolerans; çıkış/alan değişiminde temizleme, parti avatarını çift çizmemek |
+
+Hareket tamponu ve ağ görsellerini oyun kurallarından ayırma yaklaşımı için
+[Valve Source Multiplayer Networking](https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking)
+ve [Epic Networked Movement Abilities](https://dev.epicgames.com/community/learning/tutorials/ywD1/unreal-engine-best-practices-for-networked-movement-abilities).
+Bu oyun Source veya Unreal motoruna geçirilmedi. Ayrı muharebe hasarı veya düşman yapay
+zekâsı taşınmadı. Gerçek cihazlar arası internet gecikmesi ve 100 kişilik yük ayrıca ölçülmelidir.
