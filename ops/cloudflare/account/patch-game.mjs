@@ -14,12 +14,15 @@ s=s.replace(cfg[0],"const FB5={apiKey:'',projectId:''};");
 s=s.replace(head[0],head[0]+before);
 // Brorest is a display name only: never use it as an account or save key.
 const start=once(/<div class="ov" id="startO">\s*<div>/,'main menu');
-s=s.replace(start[0],start[0].replace(/<div>$/,'<span id="kmBrorest" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:4;margin:0;padding:5px 8px;border:1px solid #ffffff26;border-radius:4px;background:#121514dd;color:#ded6bf;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.09em;pointer-events:none">SUNUCU · BROREST</span><div>'));
+s=s.replace(start[0],start[0]+'<span id="kmBrorest" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:7;margin:0;padding:5px 8px;border:1px solid #ffffff26;border-radius:4px;background:#121514dd;color:#ded6bf;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.09em;pointer-events:none">SUNUCU · BROREST</span>');
 
 // slotKey, SLOT and MODE are private to the enclosing game bundle.
 const endGame=once(/\n\}\)\(\);\s*<\/script>\s*<\/body>/i,'final game closure');
 s=s.replace(endGame[0],`
 if (!window.__kmVerifiedSaveScope) throw new Error('Missing verified save scope');
+// Move only after 73_front has established its menu wrapper.
+const roomLabel=document.getElementById('kmBrorest');
+if(roomLabel)document.getElementById('startO').appendChild(roomLabel);
 Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
