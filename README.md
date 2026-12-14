@@ -1,11 +1,11 @@
 <p align="right"><strong>English</strong> &nbsp;·&nbsp; <a href="README.tr.md">Türkçe</a></p>
 
-<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Closed beta cover."></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Closed beta cover."></a></p>
 
 <p align="center"><strong>Season I &nbsp; / &nbsp; Ashfall</strong><br>
 <em>A dark fantasy action RPG by Emre Can Özuslu</em></p>
 
-<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
 
 <p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="docs/wiki/">World wiki</a></p>
 
@@ -13,7 +13,7 @@
 
 ## Current web release
 
-- **[Play in browser](https://ashbelow-beta.shy-hat-b0af.workers.dev/)**: Ashbelow’s full closed beta. Use an approved Google account; progress syncs to the Brorest server. No invite code is needed.
+- **[Play in browser](https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html)**: Ashbelow’s full closed beta. Use an approved Google account; progress syncs to the Brorest server. No invite code is needed.
 - **[Owner preview](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: separate, private preview for the owner.
 - **[Public demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: the first two dungeons are open without an account. Finish the second dungeon to request access by email in the game.
 - **[Approval dashboard](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: the owner manages tester access and can revoke it without deleting saves.

@@ -1,11 +1,11 @@
 <p align="right"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>Türkçe</strong></p>
 
-<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Kapalı beta kapağı."></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Kapalı beta kapağı."></a></p>
 
 <p align="center"><strong>Sezon I &nbsp; / &nbsp; Kül Yağmurları</strong><br>
 <em>Emre Can Özuslu’nun karanlık fantezi dünyasında geçen aksiyon RPG’si</em></p>
 
-<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
 
 <p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a> &nbsp;·&nbsp; <a href="docs/wiki/">Dünya vikisi</a></p>
 
@@ -13,7 +13,7 @@
 
 ## Güncel web yayını
 
-- **[Tarayıcıda oyna](https://ashbelow-beta.shy-hat-b0af.workers.dev/)**: Ashbelow’un tam kapalı betası. Onaylı Google hesabınla gir; karakter ilerlemesi Brorest sunucusuna eşitlenir. Davet kodu gerekmez.
+- **[Tarayıcıda oyna](https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html)**: Ashbelow’un tam kapalı betası. Onaylı Google hesabınla gir; karakter ilerlemesi Brorest sunucusuna eşitlenir. Davet kodu gerekmez.
 - **[Sahip önizlemesi](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: oyun sahibine özel, ayrı önizleme.
 - **[Herkese açık demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: ilk iki mahzen hesap açmadan oynanır. İkinciyi bitirince oyun içinden e-posta ile erişim istenir.
 - **[Onay paneli](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: oyun sahibi testçi izinlerini yönetir; erişimi kaldırmak kayıtları silmez.

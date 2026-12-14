@@ -74,3 +74,63 @@ body:has(#session:not([hidden])) main{width:min(100%,44rem);margin-top:0}
  .client-shell,body:has(#session:not([hidden])) .client-shell{grid-template-columns:minmax(0,1fr)}.lobby{display:none}
 }
 @media(prefers-reduced-motion:reduce){.wall{animation:none}}
+
+/* Calm-cinematic login atmosphere; each layer moves as one texture, with no JS or video. */
+.lobby-weather{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ash-layer,.ash-haze{position:absolute;inset:-38% -24%;pointer-events:none}
+.ash-far{opacity:.77;background-size:390px 338px;background-image:radial-gradient(1px 1.9px at 8% 13%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 17% 72%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 19% 31%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 27% 52%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 32% 10%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 37% 86%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 42% 22%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 46% 58%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 51% 35%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 55% 68%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 61% 9%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 65% 91%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 70% 39%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 74% 63%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 80% 25%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 84% 79%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 91% 53%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 96% 13%,#ded7c17a 23%,transparent 100%),
+ radial-gradient(1px 1.9px at 97% 94%,#ded7c17a 23%,transparent 100%);animation:ash-far-fall 22s linear infinite}
+.ash-near{opacity:.83;background-size:470px 360px;background-image:radial-gradient(1.8px 3.8px at 8% 40%,#e0ae87b3 23%,transparent 100%),
+ radial-gradient(1.25px 2.7px at 15% 19%,#eee5d1a6 23%,transparent 100%),
+ radial-gradient(1.25px 2.7px at 29% 79%,#eee5d1a6 23%,transparent 100%),
+ radial-gradient(1.8px 3.8px at 37% 36%,#e0ae87b3 23%,transparent 100%),
+ radial-gradient(1.25px 2.7px at 48% 12%,#eee5d1a6 23%,transparent 100%),
+ radial-gradient(1.25px 2.7px at 53% 57%,#eee5d1a6 23%,transparent 100%),
+ radial-gradient(1.8px 3.8px at 62% 86%,#e0ae87b3 23%,transparent 100%),
+ radial-gradient(1.25px 2.7px at 69% 27%,#eee5d1a6 23%,transparent 100%),
+ radial-gradient(1.25px 2.7px at 73% 63%,#eee5d1a6 23%,transparent 100%),
+ radial-gradient(1.8px 3.8px at 86% 47%,#e0ae87b3 23%,transparent 100%),
+ radial-gradient(1.25px 2.7px at 92% 10%,#eee5d1a6 23%,transparent 100%),
+ radial-gradient(1.25px 2.7px at 95% 83%,#eee5d1a6 23%,transparent 100%);animation:ash-near-fall 12.5s linear infinite}
+.ash-haze{inset:14% -25% 5%;opacity:.44;background:radial-gradient(ellipse at 34% 53%,#a3a38e34,transparent 49%),radial-gradient(ellipse at 12% 79%,#a96b3a28,transparent 48%);animation:ash-haze-drift 12s ease-in-out infinite alternate}
+@keyframes ash-far-fall{0%{transform:translate3d(-20px,-172px,0)}50%{transform:translate3d(20px,-3px,0)}100%{transform:translate3d(-20px,166px,0)}}
+@keyframes ash-near-fall{0%{transform:translate3d(16px,-180px,0)}50%{transform:translate3d(-45px,0,0)}100%{transform:translate3d(16px,180px,0)}}
+@keyframes ash-haze-drift{from{transform:translate3d(-4%,.7%,0);opacity:.29}to{transform:translate3d(4%,-.7%,0);opacity:.52}}
+.lobby-head,.lobby-foot{z-index:4}
+.lobby-foot span:first-child{font:680 .61rem/1 system-ui,sans-serif;letter-spacing:.21em;color:#a8b3ac}
+.lobby-season{position:absolute;z-index:3;top:45%;left:clamp(1.4rem,4vw,4rem);right:1rem;transform:translateY(-25%);padding:.15rem 0 .5rem 1.05rem;isolation:isolate;border-inline-start:1px solid #dac3a4af;pointer-events:none}
+.lobby-season::before{content:"";position:absolute;inset:-4.4rem -1.5rem -4.6rem -4.4rem;z-index:-1;background:radial-gradient(ellipse at 22% 52%,#0b1011ed 4%,#0b1011d4 22%,#0b101187 35%,transparent 68%);pointer-events:none}
+.lobby-season p{display:flex;align-items:center;gap:.53rem;margin:0 0 .65rem;color:#e0be93;font-size:.64rem;font-weight:750;letter-spacing:.28em}
+.lobby-season p span{width:16px;height:1px;background:#d5a874;display:inline-block}
+.lobby-season h2{font:600 clamp(2.55rem,6.6vw,7rem)/.94 Georgia,serif;letter-spacing:-.064em;margin:0;color:#f5eee1;text-shadow:0 4px 27px #090b0d;text-wrap:balance}
+.lobby-season h2 span{display:block;color:#e8d4bc}
+@media(max-width:750px) and (orientation:portrait){
+ .lobby-season{left:1.25rem;top:45%;padding-inline-start:.7rem;transform:translateY(-20%)}
+ .lobby-season h2{font-size:clamp(1.75rem,8.1vw,3rem)}.lobby-season h2 span{display:inline}
+ .lobby-season p{margin-bottom:.33rem;font-size:.53rem}.lobby-season::before{inset:-2.2rem -1.1rem -2rem -2.2rem}
+ .lobby-foot span:first-child{font-size:.52rem}
+ .ash-near{opacity:.69}.ash-far{opacity:.62}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .lobby-season{top:45%;left:1.15rem;padding-inline-start:.67rem}
+ .lobby-season h2{font-size:clamp(1.95rem,7.2vw,4rem)}.lobby-season p{margin-bottom:.35rem}
+ .lobby-foot span:first-child{font-size:.54rem}
+}
+@media(prefers-reduced-motion:reduce){.ash-layer,.ash-haze{animation:none!important}.ash-layer{opacity:.28}.ash-haze{opacity:.27}}
