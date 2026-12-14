@@ -13882,6 +13882,8 @@ function bossPhase(e,n){e.phT=1.3;cine(1.4);sfx('phase');vRune(e.x,e.z,'magic_02
 
 /* ================= SKILL ARCHETYPES / ALLIES / GORE / MOUNTS ================= */
 const ELFX={phys:0xffd0a0,fire:0xff8030,cold:0x8fe0ff,light:0xc0b0ff};
+/* Kıyamet Çanı geometrisi paylaşılır: updateFx yalnız malzemeyi atar, her vuruşta yeni geometri GPU'da kalıyordu. */
+const BELLGEO07b={};
 function elBurst(x,y,z,el,r){if(el==='fire')fireBurst(x,y,z,r);else if(el==='cold')frostBurst(x,y,z,r);else if(el==='light'){sparks(x,y,z,C_LIT,18*r,6*r,.4,.12,2);addLight(x,y+.5,z,0xa090ff,2,.12);}
  else{sparks(x,y,z,[[.8,.7,.6]],10*r,4*r,.4,.08,9);smoke(x,.1,z,4*r,[.12,.1,.08],.7*r,1);}}
 function hitArea(x,z,r,s,mult,o){let n=0;for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,x,z)<r+e.r)dealHit(e,s,mult,Object.assign({fx:x,fz:z,kb:2.5,noLuck:n++>3},o||{}));breakAt(x,z,r);return n;}
@@ -13911,7 +13913,7 @@ const ARCH={
  ground(s,t){const p=s.p;const[x,z]=p.self?[P.x,P.z]:tpos(t,6),r=p.r*Math.sqrt(s.area);
   if(p.meteor){const m=new THREE.Mesh(FXG.sph,new THREE.MeshBasicMaterial({color:0xffb060}));m.scale.setScalar(.5);
    addFx(m,p.delay,(o,k)=>{o.position.set(lerp(x-4,x,k),lerp(14,0,k*k),lerp(z-2,z,k));PA.emit(o.position.x,o.position.y,o.position.z,R(-.5,.5),R(0,1),R(-.5,.5),.5,.7,pick(C_FIRE),0,2,1);});}
-  if(p.bell){const b=new THREE.Group();mesh(new THREE.CylinderGeometry(.5,1.3,1.8,16,1,true),mkMat(0x8a7a5a,{m:.8,r:.35,ds:1}),b,0,.9,0);b.position.set(x,12,z);
+  if(p.bell){const b=new THREE.Group();mesh(BELLGEO07b.g||(BELLGEO07b.g=new THREE.CylinderGeometry(.5,1.3,1.8,16,1,true)),mkMat(0x8a7a5a,{m:.8,r:.35,ds:1}),b,0,.9,0);b.position.set(x,12,z);
    addFx(b,p.delay+1.2,(o,k)=>{const tt=k*(p.delay+1.2);o.position.y=tt<p.delay?lerp(12,0,easeIn(tt/p.delay)):0;o.scale.setScalar(tt<p.delay?1:1+(tt-p.delay)*.1);o.traverse(m=>{if(m.material)m.material.opacity=1;});});}
   const col=p.cloud?0x9fe07a:p.blood?0xc02020:p.bell?0x8fe0ff:s.sk.el==='fire'?0xff8a30:0xffd090;
   const powder=BARUT330.is(s);
