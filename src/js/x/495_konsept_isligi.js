@@ -1,4 +1,4 @@
-/* Konsept işliği — on bir kuşanılabilir damga. Orijinal taban ve animasyon
+/* Konsept işliği — on üç kuşanılabilir damga. Orijinal taban ve animasyon
    bağları durur; yalnız 424'ün tek çizimlik sökülebilir finişi değişir. */
 function finish495(d,rar,ref,row){
  const knight=d.cls==='sovalye'&&d.slot==='armor'&&d.level===100&&d.f===4;
@@ -12,8 +12,10 @@ function finish495(d,rar,ref,row){
  const rime=d.cls==='cadi'&&d.slot==='helm'&&d.il===70&&d.f===1;
  const cage=d.cls==='cadi'&&d.slot==='weapon'&&d.il===70&&d.f===2&&d.m==='staff';
  const halo=d.cls==='sovalye'&&d.slot==='helm'&&d.level===80&&d.f===4;
- const weapon=staff||kiln||cage,iron=knight||kiln||keep,armor=knight||storm||tide;
- if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo)return null;
+ const whirl=d.cls==='sovalye'&&d.slot==='weapon'&&d.level===60&&d.f===2;
+ const wind=d.cls==='cadi'&&d.slot==='armor'&&d.il===80&&d.f===3;
+ const weapon=staff||kiln||cage||whirl,iron=knight||kiln||keep,armor=knight||storm||tide||wind;
+ if(!knight&&!crown&&!staff&&!kiln&&!coast&&!keep&&!storm&&!tide&&!rime&&!cage&&!halo&&!whirl&&!wind)return null;
  const T=THREE,bones=ref?.skeleton?.bones;
  const find=n=>bones?.findIndex(b=>b.name===n)??-1;
  const root=weapon?0:find(armor?'spine_03':'head');
@@ -178,6 +180,29 @@ function finish495(d,rar,ref,row){
    }
   }
   gem(0,h+.177,z+.113,.018,.034,.013,0xffa053);
+ }else if(whirl){
+  // Split wave quillons curl back toward the hilt rather than widening the blade.
+  const rim=0x91c2bc,blue=0x416970;
+  for(const sign of [-1,1]){
+   const side=pts=>pts.map(([x,z])=>[sign*x,0,z]);
+   beam(side([[0,.062],[.047,.068],[.091,.111],[.132,.117],[.145,.087],[.118,.056]]),
+    .016,.016,blue,rim,[0,1,0]);
+   beam(side([[.023,.045],[.056,.052],[.088,.079],[.112,.079]]),
+    .008,.010,steel,rim,[0,1,0]);
+  }
+  beam([[0,0,.044],[0,0,.10],[0,0,.142]],.018,.014,blue,rim,[0,1,0]);
+ }else if(wind){
+  // Asymmetric shoulder feathers and a diagonal shoulder-to-belt clasp.
+  const h=row[1]-.138,plum=0x655771,silver=0xb2a4b9;
+  for(let j=0;j<4;j++){
+   const t=j*.035;
+   beam([[.034+t*.51,h+.091-t*.51,.183],[.086+t*.51,h+.157-t,.146],
+    [.144+t*.37,h+.142-t,.098],[.164+t*.21,h+.086-t,.143],
+    [.104+t*.34,h+.016-t,.188]],.012,.013,plum,silver);
+  }
+  beam([[.066,h+.092,.201],[.016,h+.036,.224],[-.041,h-.019,.23],
+   [-.094,h-.08,.215],[-.108,h-.122,.195]],.015,.014,plum,silver);
+  gem(-.096,h-.084,.227,.016,.024,.009,0xbda6e9);
  }else if(coast){
   // Thin asymmetric fisher's brim well above the eyes. One ring and
   // a crooked peak produce a soft traveling silhouette, not a crown.
