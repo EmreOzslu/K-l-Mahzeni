@@ -15,8 +15,7 @@ The worker uses Google's Secure Token public JWKS. Token revocation at Firebase
 itself is not checked by this implementation; beta allowlist removal is
 enforced on every protected request, including assets and active sessions.
 Use exact account UID as the Cloud Save key; old save slots remain separate until
-the owner selects a migration workflow. The owner-only allowlist backend is ready,
-but an authenticated management UI and login page still need to be wired.
+the owner selects a migration workflow. The owner management and login UI live at /signin.html. Include signin.html, signin.mjs and signin.css in private beta asset deployment. Set FIREBASE_WEB_API_KEY to the Firebase Web API key (public client identifier); do not use an admin secret. Bind ASKS to the public demo's D1 request DB in this same Cloudflare account so the owner can see pending requests. Only owner can access /api/admin/requests. Missing binding is shown as a real error in the panel.
 GET /api/admin/access lists up to 500 entries; PUT takes {email, approved}.
 Only /signin.html, /signin.mjs, /signin.css are public; do not place game content
 in those files. Audit that static assets remain protected on preview URLs and

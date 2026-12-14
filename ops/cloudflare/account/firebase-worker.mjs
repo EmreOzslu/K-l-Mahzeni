@@ -65,6 +65,11 @@ async function smallJson(req) {
 export default {async fetch(req,env){
  const url=new URL(req.url),p=url.pathname;
  try {
+  if(p==='/api/auth/config'&&req.method==='GET'){
+   const key=env.FIREBASE_WEB_API_KEY;
+   if(typeof key!=='string'||!/^AIza[A-Za-z0-9_-]{30,50}$/.test(key))return j({error:'unavailable'},503);
+   return j({apiKey:key});
+  }
   if(p==='/api/session'&&req.method==='POST'){
    if(!sameOrigin(req))return j({error:'origin'},403);
    const a=/^Bearer ([A-Za-z0-9_.-]+)$/.exec(req.headers.get('authorization')||'');
@@ -79,6 +84,15 @@ export default {async fetch(req,env){
   if(p==='/api/session'&&req.method==='DELETE'){
    if(!sameOrigin(req))return j({error:'origin'},403);
    return j({ok:true},200,{'Set-Cookie':cookie('',0)});
+  }
+  if(p==='/api/admin/requests'&&req.method==='GET'){
+   const id=await session(req,env);if(!id)return j({error:'unauthenticated'},401);
+   if(!id.isAdmin)return j({error:'forbidden'},403);
+   if(!env.ASKS)return j({error:'requests_unbound'},503);
+   const rs=await env.ASKS.prepare('SELECT email,created_at FROM access_requests ORDER BY created_at DESC LIMIT 500').all();
+   const grants=await env.SAVES.prepare('SELECT email FROM beta_allowlist WHERE approved=1').all();
+   const approved=new Set(grants.results.map(x=>x.email));
+   return j({items:rs.results.filter(x=>x.email!==owner&&!approved.has(x.email))});
   }
   if(p==='/api/admin/access'){
    const id=await session(req,env);if(!id)return j({error:'unauthenticated'},401);
