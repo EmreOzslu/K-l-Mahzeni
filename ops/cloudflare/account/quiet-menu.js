@@ -9,10 +9,27 @@
  style.textContent=`
  body.ashQuiet #hud :is(#bInv,#bSk,#bPas,#bSet,#pxy,#lvS){display:none!important}
  body.ashQuiet #kmver{display:none!important}
- html body.ashQuiet #drwb10#drwb10{width:48px!important;height:44px!important;min-width:48px!important;min-height:44px!important;align-content:center;gap:2px;border-radius:7px!important}
- html body.ashQuiet #drwb10#drwb10 svg{width:17px!important;height:17px!important}
+ html body.ashQuiet:is(.hud-mob,.hud-pc) #drwb10#drwb10{
+  --ash-drawer:44px;top:calc(var(--t-st) + var(--t-mt) + var(--t-mm)/2 - var(--ash-drawer)/2)!important;
+  width:var(--ash-drawer)!important;height:var(--ash-drawer)!important;min-width:var(--ash-drawer)!important;min-height:var(--ash-drawer)!important;
+  box-sizing:border-box!important;display:grid!important;grid-template:17px 10px / 1fr;place-content:center;place-items:center;row-gap:2px;border-radius:7px!important;
+  text-align:center;padding:0!important;line-height:1!important;
+ }
+ html body.ashQuiet #drwb10#drwb10::before{position:absolute;inset:0!important;transform:none!important;border-radius:7px!important;pointer-events:none}
+ html body.ashQuiet #drwb10#drwb10 svg{display:block;width:17px!important;height:17px!important;margin:0!important;transform:none!important;position:relative}
  #drwb10 .ashDrawerLabel{display:none}
- body.ashQuiet #drwb10 .ashDrawerLabel{display:block;font:650 9px/1 system-ui,sans-serif;color:#eedcb7;pointer-events:none}
+ body.ashQuiet #drwb10 .ashDrawerLabel{display:block;font:650 9px/10px system-ui,sans-serif;text-align:center;color:#eedcb7;pointer-events:none;margin:0;position:relative}
+ #panel .ashGearIcon{display:block;width:19px;height:19px}
+ html body #panel #pHome149.ashMenuHome.on{
+  display:inline-flex!important;align-items:center;justify-content:center;gap:5px;order:3;
+  min-width:44px!important;min-height:38px!important;padding:0 7px!important;margin:0 0 0 auto!important;
+  line-height:1!important;white-space:nowrap;box-sizing:border-box;border-color:#b8975f;color:#f6dfb5;
+  background:linear-gradient(#433422,#272016);touch-action:manipulation;
+ }
+ html body #panel #pHome149.ashMenuHome.on+#pClose{order:4;margin:0 0 0 5px!important}
+ #panel #pHome149.ashMenuHome svg{flex:none;width:18px;height:18px}
+ #panel #pHome149.ashMenuHome span{font-size:10px;line-height:1;font-weight:700}
+ @media(max-width:390px){#panel #pHome149.ashMenuHome span{display:none}}
  .ashQuietMenu .ashMenuHeading{font-size:12px;color:#d0bb91;margin:2px 0 0}
  .ashQuietMenu .ashMenuPref{margin-top:3px}
  .ashQuietMenu{display:grid;gap:10px;margin:0 auto;padding:4px 2px 14px;width:min(100%,780px);box-sizing:border-box}
@@ -34,9 +51,10 @@
  document.head.append(style);
  const apply=()=>document.body.classList.toggle('ashQuiet',simple());
  apply();
+ const gear='<svg class="ashGearIcon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9.5 3h5l.5 2.7 1.4.8L19 5.6l2.5 4.3-2.1 1.8v.6l2.1 1.8-2.5 4.3-2.6-.9-1.4.8-.5 2.7h-5L9 18.3l-1.4-.8-2.6.9-2.5-4.3 2.1-1.8v-.6L2.5 9.9 5 5.6l2.6.9 1.4-.8z"/><circle cx="12" cy="12" r="3"/></svg>';
  function row(item,badges){
   const [id,ic,n,d]=item,lock=id.startsWith('s:')&&Z!==TOWN,locked=typeof gateLocked27==='function'&&gateLocked27(id);
-  return `<button type="button" class="hk26${lock||locked?' lk':''}" data-hub26="${esc(id)}"><i aria-hidden="true">${ic}</i><b>${n}${badges[id]?`<em>${badges[id]}</em>`:''}</b><small>${d}${lock?' · <u>Kalede</u>':''}</small></button>`;
+  return `<button type="button" class="hk26${lock||locked?' lk':''}" data-hub26="${esc(id)}"><i aria-hidden="true">${id==='set'?gear:ic}</i><b>${n}${badges[id]?`<em>${badges[id]}</em>`:''}</b><small>${d}${lock?' · <u>Kalede</u>':''}</small></button>`;
  }
  const choice=()=>`<label class="ashQuietChoice"><input type="checkbox" data-ash-hud ${simple()?'':'checked'}> ${T16('Ayrıntılı HUD ve eski menü','Detailed HUD and original menu')}</label>`;
  const extras=[
@@ -106,11 +124,26 @@
   r.before(d);d.append(title,r);
   d.ontoggle=()=>{if(d.open)openedActions.add(key);else openedActions.delete(key);};
  }
- const renderMenu=renderPanel;
+ const home=$('#pHome149');
+ if(home){
+  home.classList.add('ashMenuHome');home.type='button';
+  const icon=home.querySelector('svg');icon?.setAttribute('aria-hidden','true');
+  const label=document.createElement('span');home.append(label);
+  home.onclick=()=>{if(MODE==='play')home33(false);else closePanel();};
+ }
+ function matchHome(){
+  if(!home)return;
+  const show=PANEL==='set'||(PANEL==='x'&&XK==='hub26');
+  const label=T16('Ana Menü','Main Menu');
+  home.classList.toggle('on',show);
+  if(show){home.querySelector('span').textContent=label;home.setAttribute('aria-label',label);home.title=label;}
+ }
+ const renderMenu=renderPanel,closeMenu=closePanel;
  renderPanel=function(){
   const v=renderMenu.apply(this,arguments),b=$('#pBody');
   if(simple()&&b&&PANEL==='npc'&&NPCK==='smith')
    groupActions(b,'[data-salvr]',T16('Nadirliğe göre toplu söküm','Bulk salvage by rarity'),'salvage');
-  return v;
+  matchHome();return v;
  };
+ closePanel=function(){const out=closeMenu.apply(this,arguments);matchHome();return out;};
 }

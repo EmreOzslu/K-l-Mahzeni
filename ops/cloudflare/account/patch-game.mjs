@@ -84,7 +84,9 @@ for(const [a,b] of [
 }
 const oldDrawer="b.setAttribute('aria-label','Menü');b.textContent='☰';\n  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();drwToggle10();});";
 if(s.split(oldDrawer).length!==2)throw new Error('HUD drawer entry changed');
-s=s.replace(oldDrawer,()=>"b.setAttribute('aria-label',T16('Menü','Menu'));b.type='button';b.textContent='☰';\n  const label=document.createElement('span');label.className='ashDrawerLabel';label.setAttribute('aria-hidden','true');label.textContent=T16('Menü','Menu');b.append(label);\n  b.addEventListener('pointerdown',e=>e.stopPropagation());\n  b.addEventListener('click',e=>{e.stopPropagation();drwToggle10();});");
+s=s.replace(oldDrawer,()=>"b.setAttribute('aria-label',T16('Menü','Menu'));b.type='button';b.innerHTML='<svg class=\"m81\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>';\n  const label=document.createElement('span');label.className='ashDrawerLabel';label.setAttribute('aria-hidden','true');label.textContent=T16('Menü','Menu');b.append(label);\n  b.addEventListener('pointerdown',e=>e.stopPropagation());\n  b.addEventListener('click',e=>{e.stopPropagation();drwToggle10();});");
+const oldHome=once(/const up=\(\)=>b\.classList\.toggle\('on',PANEL==='set'\);/,'panel home visibility');
+s=s.replace(oldHome[0],"const up=()=>b.classList.toggle('on',PANEL==='set'||(PANEL==='x'&&XK==='hub26'));");
 const labelMove=once(/function labelPlace08\(el,x,y\)\{[^\n]+?\s*;\}/,'stable nameplate positioning');
 s=s.replace(labelMove[0],labelMove[0].replace('translate(-50%,-100%)`','translate(-50%,-100%)`+(el.classList.contains("kmNpcName")?" scale(.8)":"")'));
 // Replace only the legacy obstruction aura; combat auras and rings are untouched.
