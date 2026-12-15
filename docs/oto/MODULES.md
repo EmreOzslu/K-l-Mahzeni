@@ -673,3 +673,4 @@
 | `x/623_yz_algi.js` | 623 · Düşman algısı, pusu ve ortam | 6 |
 | `x/624_yz_uyum.js` | 624 · Oyuncuya uyum: alışkanlık, sahte hamle, savunma, sinerji | 8 |
 | `x/625_yz_patron.js` | 625 · Öğrenen patron, faz kuralları, zekâ bütçesi | 6 |
+| `x/626_panel_sade.js` | 626 · Panel sadeliği: sekme şeridi taşmaz, telefonda okunur yazı, düzgün ayar satırları, | 5 |

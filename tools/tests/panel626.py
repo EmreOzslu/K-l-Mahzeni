@@ -120,46 +120,52 @@ def run_view(b, name, wd, ht, ua, rep):
         ev(BOOT); p.wait_for_timeout(500)
         n = 1
         for sname, code in screens(ev):
-            try:
-                if not p.evaluate("typeof qa626==='function'"):
-                    rep[name].setdefault('_yeniden', []).append(sname)
-                    p.wait_for_function("typeof qa626==='function'", timeout=90000); ev(BOOT); p.wait_for_timeout(400)
-                ev(code); p.wait_for_timeout(450)
-                if sname == 'hud':
-                    m = p.evaluate(HUDPROBE)
-                else:
-                    if ev("document.querySelector('#panel')?.classList.contains('hide')"):
-                        rep[name][f'{n:02d}_{sname}'] = {'acilmadi': 1}; n += 1; continue
-                    m = p.evaluate(PROBE, '#panel')
-                key = f'{n:02d}_{sname}'; shot(p, name, out / fn(key + '.png'))
-                tabs = [] if sname in ('hud',) else ev("JSON.stringify([...document.querySelectorAll('#pTabs [data-tab]')].filter(e=>e.offsetParent).map(e=>e.dataset.tab))")
-                tabs = json.loads(tabs) if tabs else []
-                m['tabs'] = tabs; rep[name][key] = m
-                if name in ('iphone-yatay', 'masaustu') and sname in DUMPS: print('DOM626', name, key, json.dumps(p.evaluate(DOM), ensure_ascii=False), flush=True)
-                # Uzun gövde: aşağı kaydırılmış hali
-                if m.get('scrollH', 0) > m.get('clientH', 0) * 1.4 and m.get('clientH', 0) > 0:
-                    ev("const b=document.querySelector('#pBody');b.scrollTop=b.scrollHeight;true"); p.wait_for_timeout(150)
-                    shot(p, name, out / fn(key + '_alt.png'))
-                # Ayarlar: her kategori
-                if sname == 'set':
-                    cats = json.loads(ev("JSON.stringify([...document.querySelectorAll('#pBody [data-st]')].map(e=>e.dataset.st))") or '[]')
-                    for ct in cats:
-                        ev(f"document.querySelector('#pBody [data-st=\"{ct}\"]')?.click();document.querySelectorAll('#pBody details[data-section616]').forEach(d=>{{if(!d.hidden)d.open=true}});true"); p.wait_for_timeout(300)
-                        k2 = f'{key}-{ct}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); shot(p, name, out / fn(k2 + '.png'))
-                        if name == 'iphone-yatay': print('DOM626', name, k2, json.dumps(p.evaluate(DOM), ensure_ascii=False), flush=True)
-                        ev("document.querySelector('#pBody .ashSettingsNav>button')?.click();true"); p.wait_for_timeout(150)
-                # Sekmeler (ilk sekme zaten çekildi)
-                for t in tabs[1:]:
-                    ev(f"document.querySelector('#pTabs [data-tab=\"{t}\"]')?.click();true"); p.wait_for_timeout(350)
-                    k2 = f'{key}-{t}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); shot(p, name, out / fn(k2 + '.png'))
-                n += 1
-            except Exception as e:
-                rep[name][f'{n:02d}_{sname}'] = {'hata': str(e)[:200]}; n += 1
-                if 'qa626' in str(e) or 'Target' in str(e):
-                    try:
-                        p.goto(URL, wait_until='domcontentloaded', timeout=90000); p.wait_for_function("typeof qa626==='function'", timeout=90000); ev(BOOT)
-                    except Exception:
-                        break
+            for deneme in range(2):
+                try:
+                    if not p.evaluate("typeof qa626==='function'"):
+                        rep[name].setdefault('_yeniden', []).append(sname)
+                        p.wait_for_function("typeof qa626==='function'", timeout=90000); ev(BOOT); p.wait_for_timeout(400)
+                    ev(code); p.wait_for_timeout(450)
+                    if sname == 'hud':
+                        m = p.evaluate(HUDPROBE)
+                    else:
+                        if ev("document.querySelector('#panel')?.classList.contains('hide')"):
+                            rep[name][f'{n:02d}_{sname}'] = {'acilmadi': 1}; n += 1; break
+                        m = p.evaluate(PROBE, '#panel')
+                    key = f'{n:02d}_{sname}'; shot(p, name, out / fn(key + '.png'))
+                    tabs = [] if sname in ('hud',) else ev("JSON.stringify([...document.querySelectorAll('#pTabs [data-tab]')].filter(e=>e.offsetParent).map(e=>e.dataset.tab))")
+                    tabs = json.loads(tabs) if tabs else []
+                    m['tabs'] = tabs; rep[name][key] = m
+                    if name in ('iphone-yatay', 'masaustu') and sname in DUMPS: print('DOM626', name, key, json.dumps(p.evaluate(DOM), ensure_ascii=False), flush=True)
+                    # Uzun gövde: aşağı kaydırılmış hali
+                    if m.get('scrollH', 0) > m.get('clientH', 0) * 1.4 and m.get('clientH', 0) > 0:
+                        ev("const b=document.querySelector('#pBody');b.scrollTop=b.scrollHeight;true"); p.wait_for_timeout(150)
+                        shot(p, name, out / fn(key + '_alt.png'))
+                    # Ayarlar: her kategori
+                    if sname == 'set':
+                        cats = json.loads(ev("JSON.stringify([...document.querySelectorAll('#pBody [data-st]')].map(e=>e.dataset.st))") or '[]')
+                        for ct in cats:
+                            ev(f"document.querySelector('#pBody [data-st=\"{ct}\"]')?.click();document.querySelectorAll('#pBody details[data-section616]').forEach(d=>{{if(!d.hidden)d.open=true}});true"); p.wait_for_timeout(300)
+                            k2 = f'{key}-{ct}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); shot(p, name, out / fn(k2 + '.png'))
+                            if name == 'iphone-yatay': print('DOM626', name, k2, json.dumps(p.evaluate(DOM), ensure_ascii=False), flush=True)
+                            ev("document.querySelector('#pBody .ashSettingsNav>button')?.click();true"); p.wait_for_timeout(150)
+                    # Sekmeler (ilk sekme zaten çekildi)
+                    for t in tabs[1:]:
+                        ev(f"document.querySelector('#pTabs [data-tab=\"{t}\"]')?.click();true"); p.wait_for_timeout(350)
+                        k2 = f'{key}-{t}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); shot(p, name, out / fn(k2 + '.png'))
+                    n += 1; break
+                except Exception as e:
+                    tekrar = 'qa626' in str(e) or 'Target' in str(e) or 'context was destroyed' in str(e)
+                    if not tekrar or deneme:
+                        rep[name][f'{n:02d}_{sname}'] = {'hata': str(e)[:200]}; n += 1
+                    if tekrar:
+                        try:
+                            p.wait_for_function("typeof qa626==='function'", timeout=30000)
+                        except Exception:
+                            p.goto(URL, wait_until='domcontentloaded', timeout=90000); p.wait_for_function("typeof qa626==='function'", timeout=90000)
+                        ev(BOOT); p.wait_for_timeout(400)
+                        if not deneme: continue
+                    break
         rep[name]['_pageerror'] = err[:8]; rep[name]['_gezinme'] = len(nav); rep[name]['_gezinme_ilk'] = nav[:6]
 
 def main():
