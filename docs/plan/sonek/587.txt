@@ -1,0 +1,3 @@
+dal: codex/ash-momentum
+tarih: 2026-12-15
+modül: src/js/x/587_momentum.js
