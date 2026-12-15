@@ -14,7 +14,12 @@ window.readyAsh=()=>Z.kind==='dungeon'&&!!P.rig.kg170&&MOCAP588.st===2;
 window.attackAsh=()=>{
  const room=Z.rooms.slice().sort((a,b)=>b.w*b.h-a.w*a.h)[0];
  P.x=room.cx+.5;P.z=room.cy+.5;P.face=.85;P.hp=ST.maxHp;P.mp=ST.maxMp;
- const e=spawnEnemy(Z,'zombie',P.x+1.3,P.z+1.3,0,{hpMul:1000});
+ // Isolate the lane so auto-targeting cannot select a different monster.
+ for(const old of Z.enemies)old.rig.root.visible=false;
+ Z.enemies.length=0;Z.brk.length=0;TIMERS.length=0;PROJ.length=0;
+ INP.mouse=INP.auto0=INP.mDown=INP.forceAtk=false;
+ P.rig.yaw.rotation.y=P.face;
+ const e=spawnEnemy(Z,'zombie',P.x+1.05,P.z+1.05,0,{hpMul:1000});
  INP.lockE=e;PANEL=null;
  const hp=e.hp,d=1/60;
  let motion=false,impact=false;
@@ -48,7 +53,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Server,directory=package)) as s
   p=c.new_page(); errs=[]
   p.on('pageerror',lambda e:errs.append(str(e)))
   p.route(origin+'?lang=tr',lambda r:r.fulfill(body=html,content_type='text/html; charset=utf-8'))
-  p.add_init_script("""localStorage.setItem('d2v1:km2set',JSON.stringify({q:'mid',sound:false,sfxVol:.8}));localStorage.setItem('d2v1:km_s1_seen','1');localStorage.setItem('d2v1:km_exp77','3');const raf=requestAnimationFrame.bind(window);requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);Element.prototype.requestFullscreen=()=>Promise.reject('test');""")
+  p.add_init_script("""let seed=7;Math.random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);localStorage.setItem('d2v1:km2set',JSON.stringify({q:'mid',sound:false,sfxVol:.8}));localStorage.setItem('d2v1:km_s1_seen','1');localStorage.setItem('d2v1:km_exp77','3');const raf=requestAnimationFrame.bind(window);requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);Element.prototype.requestFullscreen=()=>Promise.reject('test');""")
   def wait(js,seconds):
    until=time.monotonic()+seconds
    while time.monotonic()<until:
