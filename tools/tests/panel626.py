@@ -48,6 +48,15 @@ const words=(root.innerText||'').split(/\s+/).filter(Boolean).length;
 return {W,H,btn:uniq.length,words,panel:[pr.left|0,pr.top|0,pr.width|0,pr.height|0],panelOff:pr.right>W+1||pr.bottom>H+1||pr.left<-1||pr.top<-1,
  hscroll:pb?Math.max(0,pb.scrollWidth-pb.clientWidth):0,scrollH:pb?pb.scrollHeight:0,clientH:pb?pb.clientHeight:0,
  off:off.slice(0,25),nOff:off.length,small:small.slice(0,25),nSmall:small.length,over:over.slice(0,25),nOver:over.length,cut:cut.slice(0,25),nCut:cut.length}}"""
+DOM = r"""()=>{const root=document.querySelector('#panel');if(!root)return [];const L=[];
+const vis=e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&!e.hidden};
+const walk=(e,d)=>{if(L.length>160||!vis(e))return;const r=e.getBoundingClientRect();if(r.width*r.height<60&&d>1)return;const s=getComputedStyle(e);
+ const c=typeof e.className==='string'&&e.className.trim()?'.'+e.className.trim().split(/\s+/).slice(0,3).join('.'):'';
+ const ds=Object.keys(e.dataset||{}).slice(0,2).map(k=>'['+k+']').join('');
+ const t=e.children.length?'':(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,30);
+ L.push(' '.repeat(d)+e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+c+ds+` [${r.x|0},${r.y|0},${r.width|0}x${r.height|0}] ${s.display}/${s.position} fs${parseFloat(s.fontSize)|0}`+(t?' "'+t+'"':''));
+ if(d<6)for(const k of e.children)walk(k,d+1)};walk(root,0);return L}"""
+DUMPS = ('pas', 'x-yk42', 'menu-tum', 'npc-smith', 'inv', 'set', 'skills', 'x-codex', 'npc-wp')
 HUDPROBE = r"""()=>{const W=innerWidth,H=innerHeight;const vis=e=>{for(let p=e;p&&p!==document.documentElement;p=p.parentElement){const s=getComputedStyle(p);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<0.05)return false}return true};
 const els=[...document.querySelectorAll('#hud button,#hud [role=button],body>button,body>div>button')].filter(e=>vis(e)&&e.getBoundingClientRect().width>6);
 const over=[],off=[];for(let i=0;i<els.length;i++){const a=els[i].getBoundingClientRect();if(a.right>W+1||a.bottom>H+1||a.left<-1||a.top<-1)off.push(els[i].id||els[i].className);
@@ -80,15 +89,27 @@ def shot(p, view, path):
     if view in IMGV:
         print('IMG626', view, path.stem, base64.b64encode(p.screenshot(type='jpeg', quality=55)).decode(), flush=True)
 
+MIME = {'.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.css': 'text/css'}
+def serve(r):
+    # Yazı tipleri ve görseller depodan gelsin (gerçek görünüş); başka her istek kapalı.
+    u = r.request.url
+    if u == URL: return r.fulfill(body=html, content_type='text/html; charset=utf-8')
+    if u.startswith('http://127.0.0.1:37626/'):
+        f = (ROOT / u.split('?')[0][len('http://127.0.0.1:37626/'):]).resolve()
+        if str(f).startswith(str(ROOT)) and f.is_file() and f.suffix in MIME:
+            return r.fulfill(body=f.read_bytes(), content_type=MIME[f.suffix])
+    return r.abort()
+
 def fn(k): return re.sub(r'[^A-Za-z0-9_.-]', '_', k)
 
 def run_view(b, name, wd, ht, ua, rep):
     phone = ua != UAD
     out = OUT / name; out.mkdir(parents=True, exist_ok=True)
     with b.new_context(viewport={'width': wd, 'height': ht}, has_touch=phone, is_mobile=phone, user_agent=ua, service_workers='block') as c:
-        c.route('**/*', lambda r: r.fulfill(body=html, content_type='text/html; charset=utf-8') if r.request.url == URL else r.abort())
+        c.route('**/*', serve)
         c.route_web_socket('**/*', lambda _: None)
         p = c.new_page(); err = []; nav = []; p.on('pageerror', lambda e: err.append(str(e)[:200]) if 'localStorage' not in str(e) else None)
+        p.on('crash', lambda *_: err.append('SAYFA ÇÖKTÜ'))
         p.on('framenavigated', lambda f: nav.append(f.url[:60]) if f == p.main_frame else None)
         p.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({q:'low',sound:false}));const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);")
         if 'Android' in ua: p.add_init_script('window.KMAndroid={setOrientation(){},vibrate(){},systemLocales(){return "tr-TR"}}')
@@ -114,6 +135,7 @@ def run_view(b, name, wd, ht, ua, rep):
                 tabs = [] if sname in ('hud',) else ev("JSON.stringify([...document.querySelectorAll('#pTabs [data-tab]')].filter(e=>e.offsetParent).map(e=>e.dataset.tab))")
                 tabs = json.loads(tabs) if tabs else []
                 m['tabs'] = tabs; rep[name][key] = m
+                if name in ('iphone-yatay', 'masaustu') and sname in DUMPS: print('DOM626', name, key, json.dumps(p.evaluate(DOM), ensure_ascii=False), flush=True)
                 # Uzun gövde: aşağı kaydırılmış hali
                 if m.get('scrollH', 0) > m.get('clientH', 0) * 1.4 and m.get('clientH', 0) > 0:
                     ev("const b=document.querySelector('#pBody');b.scrollTop=b.scrollHeight;true"); p.wait_for_timeout(150)
@@ -124,6 +146,7 @@ def run_view(b, name, wd, ht, ua, rep):
                     for ct in cats:
                         ev(f"document.querySelector('#pBody [data-st=\"{ct}\"]')?.click();document.querySelectorAll('#pBody details[data-section616]').forEach(d=>{{if(!d.hidden)d.open=true}});true"); p.wait_for_timeout(300)
                         k2 = f'{key}-{ct}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); shot(p, name, out / fn(k2 + '.png'))
+                        if name == 'iphone-yatay': print('DOM626', name, k2, json.dumps(p.evaluate(DOM), ensure_ascii=False), flush=True)
                         ev("document.querySelector('#pBody .ashSettingsNav>button')?.click();true"); p.wait_for_timeout(150)
                 # Sekmeler (ilk sekme zaten çekildi)
                 for t in tabs[1:]:
