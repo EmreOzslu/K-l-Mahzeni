@@ -144,7 +144,7 @@ class PSys{
   // Include newly expired slots so a later wrap cannot reveal stale pixels.
   if(range.count)this.syncSlots(range.start,range.start+range.count,false);
   if(!this.alive){if(range.count)this.geo.setDrawRange(0,0);return;}
-  const fade=this===PA&&activeContrast610(),cx=fade?camera.position.x:0,cy=fade?camera.position.y:0,cz=fade?camera.position.z:0;
+  const fade=typeof PA!=='undefined'&&this===PA&&activeContrast610(),cx=fade?camera.position.x:0,cy=fade?camera.position.y:0,cz=fade?camera.position.z:0;
   const vx=fade?P.x-cx:0,vy=fade?.94-cy:0,vz=fade?P.z-cz:0;
   const inv=fade?1/Math.max(.01,vx*vx+vy*vy+vz*vz):0;
   const p=this.p,v=this.v;let j=0,lo=this.n,hi=-1;while(j<this.alive){const k=this.liveSlots[j];this.l[k]-=dt;const k3=k*3;
