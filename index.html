@@ -3087,7 +3087,8 @@ body.mob #sv16{left:calc(54px + env(safe-area-inset-left))!important;top:calc(84
 #panel .ph #pGold{margin-left:auto}
 
 html.native-apk472 body #xtip,
-html body.dun60 :is(#xtip,#reh96,#tut25) { display:none!important; }
+/* 591: #reh96 burada değil; ilk kattaki rehber adımları (saldır, bekçi, sandık, portal) mahzende görünür kalır */
+html body.dun60 :is(#xtip,#tut25) { display:none!important; }
 #res6 { display:none!important; }
 html body #banner.show[data-note230].compact-marker472 { scale:.6!important; transform-origin:top right; }
 html body #cmbfx > b.compact-marker472 { scale:.42!important; }
@@ -3365,6 +3366,19 @@ html.km556-ready-2 .km556-p2>.km556-portrait{display:inline-block}
 html.km556-ready-2 .km556-p2>.km556-fallback{display:none}
 html.km556-ready-3 .km556-p3>.km556-portrait{display:inline-block}
 html.km556-ready-3 .km556-p3>.km556-fallback{display:none}
+
+/* 591 · İlk üç dakika rehberi ve mobil panel üst şeridi. Bu dosya 96_/99_ dosyalarından önce yüklenir: seçiciler çift kimlikle güçlü. */
+/* Telefonda rehber yazısı okunur boyda: genel zoom .75 ve 9 px ölçeği rehberi ~9 px'e indiriyordu */
+html body.mob #reh96#reh96{zoom:1;font-size:13px;max-width:min(78vw,460px)}
+html body.mob #reh96#reh96 .line96{font:600 14px/1.3 system-ui,sans-serif!important}
+html body.mob #reh96#reh96 b{font-size:13px}
+/* Mahzende rehber ince bir üst şerit: yüz küçük, savaş alanını kapatmaz */
+html body.mob.dun60 #reh96#reh96{top:calc(40px + env(safe-area-inset-top));padding:2px 4px 2px 6px;gap:6px;background:rgba(24,19,15,.86)}
+html body.mob.dun60 #reh96#reh96 img{display:none}
+/* Panel açıkken üstte kalan sürüm, pil/saat ve büyük duyuru şeritleri panel başlığının (✕ dahil) üstüne binmesin */
+html body.mob.pnlo10 :is(#upd124#upd124,#bt77#bt77,#banner#banner){visibility:hidden!important;pointer-events:none!important}
+/* ✕ başlık satırında, altın sayacının üstüne yarım kaymadan, sağda sabit */
+html body.mob #panel#panel #pClose{translate:none;margin-left:4px;flex:none;align-self:center}
 
 /* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
 body.mob:has(#dlg.on:not(.thin146)) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
@@ -52194,11 +52208,12 @@ const ORBIT333={
 };
 
 /* 335 · Otomatik kartlar 15 saniyeyi aşmaz. Oyuncunun açtığı menü,
-   eşya karşılaştırması, görev verisi, can çubuğu ve saldırı uyarısı ayrı. */
+   eşya karşılaştırması, görev verisi, can çubuğu ve saldırı uyarısı ayrı.
+   591: Thyra rehberi (#reh96) ilk üç dakikanın hedefidir, Geç düğmesi ve ayarı var; süreyle kaybolmaz. */
 const AUTO335=(()=>{
  const tracked=new Map(),limit=15000;
- const ids=new Set(['xtip','reh96','tut25','gate27','dlg']);
- const key=e=>e.id==='dlg'?'passive':e.id==='reh96'?(e.querySelector('.line96')?.textContent||''):e.id==='tut25'?(e.querySelector('b')?.textContent||''):e.textContent;
+ const ids=new Set(['xtip','tut25','gate27','dlg']);
+ const key=e=>e.id==='dlg'?'passive':e.id==='tut25'?(e.querySelector('b')?.textContent||''):e.textContent;
  function open(e){
   if(e.hidden||!e.isConnected)return false;
   if(e.id==='dlg')return e.classList.contains('on')&&e.classList.contains('thin146')&&Z?.kind==='dungeon';
@@ -68898,6 +68913,43 @@ html.m590 #sT.hold590{scale:.9;filter:brightness(1.4)}
  init();
  return {DEF,LV,OP,PAT,CAT,C,on,gain,play,classify,fromRumble,rowHTML,onSetClick,cdTick,hpTick,telTick,S};
 })();
+
+/* 591 · İlk üç dakika: Thyra rehberi (96) numaralı tek adım gösterir: "Adım 3/6 · Düşmana yaklaş." Can yarının altına düşünce
+   araya "İksir iç" adımı girer. Ayarlar'da rehber anahtarı (SET.tut25) ve "baştan başlat". 96'ya dokunulmaz, yalnız sarmalanır.
+   Mobil panel: açık panelin üst şeridini kapatan sürüm/pil/duyuru şeritleri panel açıkken gizlenir; ✕ başlık satırında kalır (591_ilk3.css). */
+const ILK591={steps:['walk','well','attack','guard','chest','portal'],potAt:.5};
+function L591(tr,en){return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}
+function step591(key){const i=ILK591.steps.indexOf(String(key||'').split(':')[0]);return i<0?0:i+1;}
+function potHint591(dev,touch){return touch?L591('Sağdaki iksir şişesine dokun.','Tap the potion flask on the right.'):dev==='pad'?L591('LB / L1’e bas.','Press LB / L1.'):L591('Q’ya bas.','Press Q.');}
+{const old=rehBox96;rehBox96=function(key,label,line,control,action,actionFn){
+ const n=step591(key);
+ if(n)label=L591('Adım ','Step ')+n+'/'+ILK591.steps.length+' · '+label;
+ return old.call(this,key,label,line,control,action,actionFn);
+};}
+{const old=rehTick96;rehTick96=function(){
+ const r=old.apply(this,arguments);
+ try{
+  if(REH96.on&&REH96.el&&!REH96.el.hidden&&P&&!P.dead&&inDungeon()&&Z.floor===1&&P.fl&&P.fl[0]>0&&P.hp<ST.maxHp*ILK591.potAt){
+   const dev=dev131(),touch=dev==='ptr'&&tch131();
+   rehBox96('pot:'+dev,L591('Canın azaldı, iksir iç.','Low health, drink a potion.'),potHint591(dev,touch),touch?'f0':null);
+  }
+ }catch(_){}
+ return r;
+};}
+/* Ayarlar: rehberi aç/kapat, baştan başlat */
+function setRow591(){
+ const on=SET.tut25!==false,b=(v,t,a)=>`<button type="button" class="btn${a?' on':''}" data-r591="${v}">${t}</button>`;
+ return `<div class="sub">${L591('Rehber','Guide')}</div><div class="row">${L591('İlk adımlar rehberi (Thyra)','First steps guide (Thyra)')} ${b('on',L591('Açık','On'),on)}${b('off',L591('Kapalı','Off'),!on)}${b('reset',L591('Baştan başlat','Restart'),0)}</div>`;
+}
+if(typeof setHTML==='function'){const old=setHTML;setHTML=function(){const h=old.apply(this,arguments);return typeof h==='string'?h+setRow591():h;};}
+function setClick591(v){
+ if(v==='off')SET.tut25=false;
+ else{SET.tut25=true;if(v==='reset'&&P){P.reh96=0;try{save();}catch(_){}}}
+ try{saveSet();}catch(_){}
+ try{if(typeof rehClear96==='function')rehClear96();}catch(_){}
+ try{renderPanel();}catch(_){}
+}
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',ev=>{const t=ev.target&&ev.target.closest&&ev.target.closest('[data-r591]');if(t)setClick591(t.dataset.r591);});
 
 })();
 </script>
