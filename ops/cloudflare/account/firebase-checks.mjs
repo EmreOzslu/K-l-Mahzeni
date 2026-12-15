@@ -193,3 +193,5 @@ console.log('Google-only gate enforced on both session endpoints; legacy verifie
 await import('./brorest-checks.mjs');
 
 await import("./online-sync-checks.mjs");
+
+await import('./social-ui-checks.mjs');

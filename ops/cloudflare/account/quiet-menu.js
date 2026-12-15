@@ -9,8 +9,6 @@
  style.textContent=`
  body.ashQuiet #hud :is(#bInv,#bSk,#bPas,#bSet,#pxy,#lvS){display:none!important}
  body.ashQuiet #kmver{display:none!important}
- body.ashQuiet #hud:not(.hide)~#kmBrorestRoster{display:none!important}
- body.ashQuiet :is(#panel.hide #kmBrorestRoster, #pBody:not(:has(.ashQuietSocial)) #kmBrorestRoster){display:none!important}
  html body.ashQuiet #drwb10#drwb10{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
  .ashQuietMenu{display:grid;gap:10px;margin:0 auto;padding:4px 2px 14px;width:min(100%,780px);box-sizing:border-box}
  .ashQuietMenu input,.ashQuietMenu button,.ashQuietMenu summary{touch-action:manipulation}
@@ -26,9 +24,6 @@
  #panel .ashQuietActions summary{min-height:40px;box-sizing:border-box;padding:10px 3px;cursor:pointer;color:#e5d4b3;touch-action:manipulation}
  #panel .ashQuietActions .row{margin:0 0 6px!important}
  .ashQuietMenu .ashQuietChoice{font-size:12px;display:flex;align-items:center;gap:8px;color:#d9c7a9;min-height:44px;cursor:pointer}
- #ashQuietRoster #kmBrorestRoster{display:block!important;position:static!important;width:auto!important;margin:0 0 8px;z-index:auto!important}
- #ashQuietRoster #kmBrorestPlayers{position:static!important;width:min(100%,320px)!important;margin:0 0 6px}
- #ashQuietRoster #kmBrorestToggle{width:110px!important}
  @media(max-width:620px){.ashQuietGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
  `;
  document.head.append(style);
@@ -102,24 +97,11 @@
   r.before(d);d.append(title,r);
   d.ontoggle=()=>{if(d.open)openedActions.add(key);else openedActions.delete(key);};
  }
- const renderMenu=renderPanel,closeMenu=closePanel;
- const roster=()=>$('#kmBrorestRoster');
+ const renderMenu=renderPanel;
  renderPanel=function(){
-  const social=roster();
-  // Preserve the same roster, connection and state when a subpanel refreshes.
-  if(social?.parentElement?.id==='ashQuietRoster')document.body.append(social);
   const v=renderMenu.apply(this,arguments),b=$('#pBody');
-  if(simple()&&b){
-   if(PANEL==='npc'&&NPCK==='smith')groupActions(b,'[data-salvr]',T16('Nadirliğe göre toplu söküm','Bulk salvage by rarity'),'salvage');
-  }
-  if(simple()&&PANEL==='net'&&social&&b){
-   const holder=document.createElement('div');holder.id='ashQuietRoster';holder.className='ashQuietSocial';
-   b.prepend(holder);holder.append(social);
-  }
+  if(simple()&&b&&PANEL==='npc'&&NPCK==='smith')
+   groupActions(b,'[data-salvr]',T16('Nadirliğe göre toplu söküm','Bulk salvage by rarity'),'salvage');
   return v;
- };
- closePanel=function(){
-  const s=roster();if(s?.parentElement?.id==='ashQuietRoster')document.body.append(s);
-  return closeMenu.apply(this,arguments);
  };
 }

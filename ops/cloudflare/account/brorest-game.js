@@ -1,9 +1,13 @@
 // Private web beta only. Roster and avatars never enter NET.remote or party mechanics.
 {
  const avatars=Object.create(null), roster=new Map(), names={sovalye:'Kül Şövalyesi',cadi:'Fırtına Cadısı'};
- let socket=null, myId='', connected=false, last=0, next=0, delay=800, opened=0, pending=null, timer=0, prev='', renew=0, heard=0;
+ let socket=null, myId='', connected=false, last=0, next=0, delay=800, pending=null, pendingAt=0, timer=0, prev='', renew=0, heard=0, sentZone='';
+ const tr=(a,b)=>T16(a,b), life=()=>navigator.onLine===false?'offline':connected?'live':last||myId?'retry':'initial';
  const release=document.querySelector('meta[name=km-release]')?.content||'';
- const zones={menu:'Menüde',town:'Kül Kalesi',instance:'Mahzende / ayrı oturum'};
+ const zones={town:['Kül Kalesi','Ash Keep'],instance:['Özel mahzen','Private dungeon'],menu:['Menüde','In menu']};
+ const validZone=z=>typeof z==='string'&&Object.hasOwn(zones,z);
+ const rank={town:0,instance:1,menu:2};
+ const fold=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
  const face=n=>Number.isFinite(n)?Math.atan2(Math.sin(n),Math.cos(n)):0;
  const round=n=>Math.round((Number.isFinite(n)?n:0)*100)/100;
  const cinematic=()=>document.body.classList.contains('cin27')||document.body.classList.contains('shipTake176');
@@ -11,12 +15,12 @@
  const partyHas=i=>Object.values(NET.remote).some(r=>r.brorestId===i&&r.zk==='town'&&r.rig?.root.parent&&performance.now()-r.t<2000);
  const ident=s=>typeof s==='string'&&/^[a-f0-9-]{36}$/.test(s);
  const ui=document.createElement('section');ui.id='kmBrorestRoster';
- ui.style.cssText='position:fixed;top:max(0px,calc(env(safe-area-inset-top) - 5.5px));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px) + 12.9px);z-index:94;pointer-events:none;width:86px;color:#e9dfca;font:600 11px/1.35 system-ui,sans-serif;';
+ ui.style.cssText='position:fixed;top:max(0px,calc(env(safe-area-inset-top) - 16.5px));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px) + 38.7px);z-index:94;pointer-events:none;width:86px;color:#e9dfca;font:600 11px/1.35 system-ui,sans-serif;';
  const summary=document.createElement('button');summary.id='kmBrorestToggle';summary.type='button';
  summary.setAttribute('aria-expanded','false');summary.setAttribute('aria-controls','kmBrorestPlayers');
  summary.style.cssText='display:grid;place-items:center;width:86px;height:44px;padding:0;cursor:pointer;user-select:none;pointer-events:auto;color:inherit;background:transparent;border:0;font:inherit;';
  const badge=document.createElement('span');badge.id='kmBrorestBadge';
- badge.style.cssText='opacity:.85;box-sizing:border-box;width:86px;height:22px;border:1px solid #9c83556b;border-radius:6px;background:#161916ee;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;box-shadow:0 2px 9px #0006;pointer-events:none;';
+ badge.style.cssText='opacity:.85;transform:translateY(-11px);box-sizing:border-box;width:86px;height:22px;border:1px solid #9c83556b;border-radius:6px;background:#161916ee;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;box-shadow:0 2px 9px #0006;pointer-events:none;';
  const dot=document.createElement('i');dot.id='kmBrorestDot';dot.setAttribute('aria-hidden','true');
  dot.style.cssText='width:6px;height:6px;border-radius:50%;background:#a69c88;flex:none;';
  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -27,37 +31,80 @@
  const word=document.createElement('span');word.textContent='Sosyal';
  badge.append(dot,icon,word);summary.append(badge);ui.append(summary);
  const list=document.createElement('div');list.id='kmBrorestPlayers';list.hidden=true;
- list.style.cssText='position:absolute;top:41px;right:0;box-sizing:border-box;width:min(162px,48vw);padding:7px 9px;max-height:min(37vh,188px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;background:#161916f5;border:1px solid #9c835580;border-radius:6px;box-shadow:0 5px 16px #0008;';
- ui.append(list);document.body.append(ui);
+ list.style.cssText='position:absolute;top:35px;right:0;box-sizing:border-box;width:min(244px,62vw);padding:9px;max-height:min(65vh,330px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;background:#161916f5;border:1px solid #9c835580;border-radius:6px;box-shadow:0 5px 16px #0008;';
+ const make=(tag,style='')=>{const e=document.createElement(tag);e.style.cssText=style;return e;};
+ const header=make('b','display:block;font-size:13px;color:#f7ead2;margin-bottom:4px');
+ const desc=make('p','margin:4px 0 7px;color:#d6c6a9;font-weight:400');
+ const controls=make('div','display:grid;gap:5px;grid-template-columns:1fr 1fr;margin-bottom:5px');
+ const query=make('input','grid-column:1/-1;min-width:0;width:100%;height:32px;box-sizing:border-box;background:#201d17;color:#f2e3c6;border:1px solid #9c83556b;border-radius:4px;padding:0 5px');
+ query.type='search';query.autocomplete='off';
+ const scope=make('select','min-width:0;height:32px;color:#f2e3c6;border:1px solid #9c83556b;border-radius:4px;background:#201d17');
+ const any=make('option');any.value='all';scope.append(any);
+ for(const z of Object.keys(zones)){const o=make('option');o.value=z;scope.append(o);}scope.value='all';
+ const party=make('button','min-height:32px;color:#f2e3c6;border:1px solid #9c83556b;border-radius:4px;background:#28221a;cursor:pointer');
+ party.type='button'; controls.append(query,scope,party);
+ const statusLine=make('div','min-height:16px;color:#d6c6a9'),results=make('div');
+ statusLine.setAttribute('role','status');statusLine.setAttribute('aria-live','polite');
+ list.append(header,desc,controls,statusLine,results);ui.append(list);document.body.append(ui);
+ let drawn='',uiFrame=0;
  function redraw(){
-  const status=connected?(roster.size+1)+' çevrimiçi':'Bağlanıyor';
-  summary.setAttribute('aria-label','Sosyal · Brorest · '+status);summary.title='Brorest · '+status;
-  dot.style.backgroundColor=connected?'#6ed58b':'#a69c88';
-  dot.style.boxShadow=connected?'0 0 6px #6ed58b66':'none';dot.dataset.online=connected?'1':'0';
-  if(list.hidden)return;list.replaceChildren();
-  const heading=document.createElement('b');heading.textContent='Brorest · '+status;list.append(heading);
-  if(!connected){const note=document.createElement('div');note.textContent='Çevrimiçi durum henüz doğrulanmadı.';list.append(note);return;}
-  const me=document.createElement('div');me.textContent='Sen';list.append(me);
-  for(const r of [...roster.values()].sort((a,b)=>(a.zone!=='town')-(b.zone!=='town')||(a.n||'').localeCompare(b.n||'','tr'))){
-   const row=document.createElement('div');row.style.cssText='padding:4px 0;border-top:1px solid #a5916235;overflow-wrap:anywhere';
-   const name=document.createElement('b');name.textContent=r.n||'Gezgin';row.append(name);
-   const info=document.createElement('div');info.style.opacity='.78';info.textContent=[names[r.c]||CLASSES[r.c]?.n,zones[r.zone]||zones.menu].filter(Boolean).join(' · ');row.append(info);list.append(row);
+  const state=life(),live=state==='live', counts={town:0,instance:0,menu:0};
+  const self=MODE==='play'&&P?(town()?'town':'instance'):'menu';
+  counts[self]++;
+  for(const r of roster.values())counts[r.zone]++;
+  const total=roster.size+1;
+  const status=live?total+tr(' çevrimiçi',' online'):state==='offline'?tr('İnternet yok','Offline'):state==='retry'?tr('Yeniden bağlanıyor','Reconnecting'):tr('Bağlanıyor','Connecting');
+  const buttonText=live?tr('Sosyal ','Social ')+total:tr('Sosyal','Social');
+  if(word.textContent!==buttonText)word.textContent=buttonText;
+  summary.setAttribute('aria-label',tr('Sosyal','Social')+' · Brorest · '+status);summary.title='Brorest · '+status;
+  dot.style.backgroundColor=live?'#6ed58b':state==='offline'?'#cb8870':'#a69c88';
+  dot.style.boxShadow=live?'0 0 6px #6ed58b66':'none';dot.dataset.online=live?'1':'0';
+  if(list.hidden)return;
+  header.textContent='Brorest · '+status;
+  desc.textContent=tr('Kasaba ortak. Mahzenler parti kurana kadar özeldir.','Town is shared. Dungeons stay private until you join a party.');
+  query.placeholder=tr('Oyuncu veya sınıf ara','Find a player or class');query.setAttribute('aria-label',query.placeholder);
+  scope.setAttribute('aria-label',tr('Bölgeye göre filtrele','Filter by area'));any.textContent=tr('Tüm bölgeler','All areas');
+  for(const o of scope.options)if(o!==any)o.textContent=tr(...zones[o.value])+(live?' · '+counts[o.value]:'');
+  party.textContent=tr('Parti','Party');party.disabled=MODE!=='play';
+  const q=fold(query.value.trim()), choice=scope.value;
+  const myName=self==='menu'?'':P?.name||'';
+  const rows=live?[{n:myName,c:P?.cls,l:P?.lvl,zone:self,me:true},...roster.values()]
+   .filter(r=>(choice==='all'||choice===r.zone)&&(!q||fold((r.n||'')+' '+(names[r.c]||'')+' '+(r.me?tr('Sen','You'):'')).includes(q)))
+   .sort((a,b)=>rank[a.zone]-rank[b.zone]||Number(!!b.me)-Number(!!a.me)||(a.n||'').localeCompare(b.n||'','tr')):[];
+  const note=!live?tr('Durum doğrulanana kadar oyuncu listesi gösterilmez.','Roster appears after the connection is verified.'):
+   rows.length?rows.length+tr(' oyuncu gösteriliyor',' players shown'):tr('Bu aramada oyuncu yok.','No players match.');
+  if(statusLine.textContent!==note)statusLine.textContent=note;
+  const sig=JSON.stringify([live,rows.map(r=>[r.zone,r.n||'',r.c||'',r.l||0,!!r.me]),tr('tr','en')]);
+  if(sig===drawn)return;drawn=sig;
+  const frag=document.createDocumentFragment();let zone='';
+  for(const r of rows){
+   if(r.zone!==zone){zone=r.zone;const h=make('b','display:block;padding:6px 0 3px;border-top:1px solid #a591624b;color:#e4cca0');h.textContent=tr(...zones[zone]);frag.append(h);}
+   const row=make('div','padding:3px 0;overflow-wrap:anywhere'),n=make('b');
+   n.textContent=r.me?(r.n?r.n+' · ':'')+tr('Sen','You'):r.n||tr('Gezgin','Traveler');row.append(n);
+   const info=make('div','opacity:.78');
+   info.textContent=[names[r.c]||CLASSES[r.c]?.n,Number.isInteger(r.l)?tr('Sv ','Lv ')+r.l:''].filter(Boolean).join(' · ');
+   if(info.textContent)row.append(info);frag.append(row);
   }
+  results.replaceChildren(frag);
  }
+ function queueDraw(){if(!uiFrame)uiFrame=requestAnimationFrame(()=>{uiFrame=0;redraw();});}
  function openSocial(open){list.hidden=!open;summary.setAttribute('aria-expanded',String(open));redraw();}
  summary.addEventListener('click',()=>openSocial(list.hidden));
+ query.addEventListener('input',queueDraw);scope.addEventListener('change',queueDraw);
+ party.addEventListener('click',()=>{if(MODE==='play'){openSocial(false);hubOpen26('net');}});
  document.addEventListener('pointerdown',e=>{if(!list.hidden&&!ui.contains(e.target))openSocial(false);});
  ui.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();openSocial(false);summary.focus();}});
  redraw();
  function remove(i){brorestDrop(i,avatars);}
  function setRow(q){
-  if(!q||!ident(q.i)||q.i===myId||!Object.hasOwn(zones,q.zone))return false;
+  if(!q||!ident(q.i)||q.i===myId||!validZone(q.zone))return false;
   const prior=roster.get(q.i);if(prior&&['n','c','l','zone'].every(k=>prior[k]===q[k]))return false;
-  roster.set(q.i,{i:q.i,n:q.n,c:q.c,l:q.l,zone:q.zone});
+  roster.set(q.i,{i:q.i,n:typeof q.n==='string'?q.n.slice(0,64):'',c:typeof q.c==='string'&&Object.hasOwn(CLASSES,q.c)?q.c:'',l:Number.isInteger(q.l)&&q.l>=1&&q.l<=999?q.l:null,zone:q.zone});
   if(q.zone!=='town')remove(q.i);return true;
  }
  function usePose(q){
-  if(!q||!ident(q.i)||q.i===myId||!CLASSES[q.c]||q.release!==release||!town())return;
+  if(!q||!ident(q.i)||q.i===myId||!Object.hasOwn(CLASSES,q.c)||q.zone!=='town'||q.release!==release||!town())return;
+  if(!Number.isFinite(q.x)||!Number.isFinite(q.z)||!Number.isSafeInteger(q.s))return;
   if(partyHas(q.i)){remove(q.i);return;}
   if(!AshSync.within(Math.hypot(q.x-P.x,q.z-P.z),!!avatars[q.i])){remove(q.i);return;}
   if(!avatars[q.i]&&Object.keys(avatars).length>=18){
@@ -70,44 +117,50 @@
 
  }
  function receive(e){
-  if(e.currentTarget!==socket)return;
+  const source=e.currentTarget;
+  if(source!==socket&&source!==pending||typeof e.data!=='string'||e.data.length>150000)return;
   let m;try{m=JSON.parse(e.data);}catch{return;}
-  heard=performance.now();
-  if(m.k==='snapshot'&&ident(m.i)){
-   myId=m.i;connected=true;delay=800;const keep=new Set(m.rows.map(q=>q.i));
-   let change=false;for(const k of roster.keys())if(!keep.has(k)){roster.delete(k);change=true;}
-   for(const q of m.rows)change=setRow(q)||change;
-   for(const q of m.poses)usePose(q);
-   if(change||!opened)redraw();opened=1;
-  }else if(m.k==='pose'){if(setRow(m.q))redraw();usePose(m.q);}
-  else if(m.k==='person'){if(setRow(m.q))redraw();}
-  else if(m.k==='gone'){if(roster.delete(m.i)){remove(m.i);redraw();}}
+  if(!m||typeof m!=='object')return;
+  if(m.k==='snapshot'&&ident(m.i)&&Array.isArray(m.rows)&&m.rows.length<=100&&Array.isArray(m.poses)&&m.poses.length<=20){
+   if(source===pending){const old=socket;socket=source;pending=null;pendingAt=0;prev='';sentZone='';last=0;renew=performance.now()+270000;
+    if(old&&old!==source&&old.readyState===1)old.close(1000,'renew');
+   }
+   heard=performance.now();myId=m.i;connected=true;delay=800;next=0;
+   const keep=new Set(m.rows.filter(q=>q&&ident(q.i)&&validZone(q.zone)).map(q=>q.i));
+   for(const k of roster.keys())if(!keep.has(k)){roster.delete(k);remove(k);}
+   for(const q of m.rows)setRow(q);
+   for(const q of m.poses)if(q&&roster.get(q.i)?.zone==='town')usePose(q);
+   queueDraw();
+  }else if(source===socket&&(m.k==='pose'||m.k==='person')&&m.q&&ident(m.q.i)&&validZone(m.q.zone)){
+   heard=performance.now();if(setRow(m.q))queueDraw();if(m.k==='pose')usePose(m.q);
+  }else if(source===socket&&m.k==='gone'&&ident(m.i)){
+   heard=performance.now();if(roster.delete(m.i)){remove(m.i);queueDraw();}
+  }
  }
  function clear(){
-  connected=false;myId='';opened=0;roster.clear();prev='';last=0;for(const i in avatars)remove(i);redraw();
+  connected=false;myId='';roster.clear();prev='';sentZone='';last=0;for(const i in avatars)remove(i);queueDraw();
+ }
+ function fail(){
+  next=performance.now()+delay+Math.floor(Math.random()*250);delay=Math.min(16000,delay*2);
  }
  function connect(replace=false){
-  if(pending||socket&&!replace||document.hidden)return;
+  if(pending||socket&&!replace||document.hidden||navigator.onLine===false)return;
   const u=new URL('/api/brorest',location.href);u.protocol=u.protocol==='https:'?'wss:':'ws:';
   try{
-   const s=new WebSocket(u);pending=s;
-   s.addEventListener('open',()=>{
-    if(pending!==s)return;const old=socket;pending=null;socket=s;prev='';last=0;
-    next=0;renew=performance.now()+270000;heard=performance.now();
-    if(old&&old!==s&&old.readyState===1)old.close(1000,'renew');
-   });
+   const s=new WebSocket(u);pending=s;pendingAt=performance.now();
    s.addEventListener('message',receive);
-   s.addEventListener('close',()=>{
-    if(pending===s)pending=null;
-    else if(s===socket){socket=null;connected=false;opened=0;redraw();}
+   s.addEventListener('close',e=>{
+    if(pending===s){pending=null;pendingAt=0;renew=performance.now()+16000;if(!socket){connected=false;for(const i in avatars)remove(i);}}
+    else if(s===socket){socket=null;if(!(pending&&e.reason==='replaced')){connected=false;for(const i in avatars)remove(i);}}
     else return;
-    next=performance.now()+delay+Math.floor(Math.random()*250);delay=Math.min(16000,delay*2);
+    fail();queueDraw();
    });
-  }catch{next=performance.now()+Math.min(16000,delay*=2);}
+  }catch{fail();}
  }
 
  function send(){
-  const now=performance.now();if(document.hidden)return;
+  const now=performance.now();if(document.hidden||navigator.onLine===false)return;
+  if(pending&&pendingAt&&now-pendingAt>10000){const old=pending;pending=null;pendingAt=0;if(!socket){connected=false;for(const i in avatars)remove(i);queueDraw();}try{old.close();}catch{}fail();renew=now+16000;}
   if(!socket&&now>=next)connect();
   if(socket?.readyState!==1)return;
   if(connected&&heard&&now-heard>9000){socket.close(1000,'stale');return;}
@@ -124,10 +177,12 @@
   }
   if(state.zone==='town'){state.mt=AshSync.source(P,'town',false).mt;}
   const sig=JSON.stringify(state), others=state.zone==='town'&&[...roster.values()].some(r=>r.zone==='town');
-  if(now-last<(state.zone==='town'?120:350)||sig===prev&&!others&&now-last<(state.zone==='town'?850:2600))return;
-  if(socket.bufferedAmount>18000)return;
+  const zoneChanged=state.zone!==sentZone;
+  if(!zoneChanged&&(now-last<(state.zone==='town'?120:350)||sig===prev&&now-last<(others?420:state.zone==='town'?850:2600)))return;
+  if(socket.bufferedAmount>(zoneChanged?48000:18000)){if(zoneChanged&&now-last>1600)try{socket.close(1000,'stale');}catch{}return;}
   if(state.zone==='town'){Object.assign(state,AshSync.source(P,'town'));state.ts=Math.round(now*10)/10;}
-  socket.send(JSON.stringify(state));prev=sig;last=now;
+  try{socket.send(JSON.stringify(state));}catch{try{socket.close(1000,'stale');}catch{}return;}
+  prev=sig;last=now;sentZone=state.zone;if(zoneChanged)queueDraw();
  }
  function paint(dt){
   if(!town()){for(const i in avatars)remove(i);return;}
@@ -144,7 +199,9 @@
  netPS=function(p,m){const result=oldPS(p,m);if(ident(m?.bri)&&NET.remote[m.i])NET.remote[m.i].brorestId=m.bri;return result;};
  XTICK.push(dt=>{if(P&&(NET.peers.some(p=>p.open)||town()&&connected&&Object.keys(avatars).length))AshSync.localFx(P,zoneKey());});
  XTICK.push(paint);timer=setInterval(send,120);send();
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){next=0;send();}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){next=0;send();queueDraw();}});
+ window.addEventListener('offline',()=>{connected=false;for(const i in avatars)remove(i);try{socket?.close(1000,'stale');pending?.close();}catch{}queueDraw();});
+ window.addEventListener('online',()=>{next=0;delay=800;send();queueDraw();});
  window.addEventListener('pagehide',()=>{clearInterval(timer);pending?.close(1000,'left');socket?.close(1000,'left');clear();});
  window.addEventListener('pageshow',e=>{if(e.persisted){timer=setInterval(send,120);next=0;send();}});
 }

@@ -4,6 +4,7 @@ const quietMenu=fs.readFileSync(new URL('./quiet-menu.js',import.meta.url),'utf8
 const occlusionCutout=fs.readFileSync(new URL('./occlusion-cutout.js',import.meta.url),'utf8');
 const townNeighborhoods=fs.readFileSync(new URL('./town-neighborhoods.js',import.meta.url),'utf8');
 const sync=fs.readFileSync(new URL('./online-sync.js',import.meta.url),'utf8');
+const partyQuality=fs.readFileSync(new URL('./party-quality.js',import.meta.url),'utf8');
 const brorestGame=fs.readFileSync(new URL('./brorest-game.js',import.meta.url),'utf8');
 const [input,output]=process.argv.slice(2);if(!input||!output||input===output)throw new Error('Usage: node patch-game.mjs original.html candidate.html');
 let s=fs.readFileSync(input,'utf8');
@@ -101,6 +102,6 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+endGame[0]);
+`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+partyQuality+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,s,{flag:'wx'});
