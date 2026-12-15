@@ -33,6 +33,12 @@ Sentetik karşılaştırma: 2.000 karede keşif maskesi her karede aynı (kenarl
 
 720 tam yol alanı aynı çıktı; temizlenen hücre sayısı 4.123.920 → 264.814. 1.500 × 60 düşmanlı hedef ve sıçrama provasında sonuçlar aynı, kök hesabı 151.580 → 3.242. Yol yenileme sıklığı, hasar ve düşman miktarı değişmedi. Bunlar işlem sayaçları, gerçek cihaz FPS ölçümü değil.
 
+25a. Görünen düşman can çubuğu örnekleri kadar matris gönder; boş havuz kapasitesini gönderme.
+25b. Karakter ve NPC temas gölgelerinin matrislerini havuz başına tek sefer işaretle, görünümü koru.
+25c. Düşman grubu örneklerinde yalnız çizilen matris bölümünü gönder.
+
+WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi 81.920 → 19.008 bayt (−%76,8). Bu işlem ölçümü, oyunun toplam kare hızı değil. Ayrı bir teşhis düzeltmesi: F3 paneli görünür oyundaki 500 ms üzeri takılmaları artık düşürmüyor, sekme arka planını ve yükleme kartını ölçüme katmıyor.
+
 ## Sırada · önce ölç, sonra uygula
 
 14. Aynı seed ile 60 düşmanlı cihaz profili ve kare-süresi p95/p99 tabanı.
