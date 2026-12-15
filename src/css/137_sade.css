@@ -65,3 +65,8 @@ body:is(.mob,.tch68) #dlg#dlg p,body:is(.mob,.tch68) #dlg#dlg *:not(b):not(i):no
 body:is(.mob,.tch68) #dlg#dlg>b,body:is(.mob,.tch68) #dlg#dlg b{font-size:12.5px!important}
 /* V7-30 · mobil: bildirim ve ipucu yazıları ~%10 küçülür (zoom .75 -> .68), oyun alanı rahatlar */
 body:is(.mob,.tch68) :is(#gl14,#msgs,#ntm10,#ntc10,#reh96,#xtip,#lootlog){zoom:.68}
+/* Düzeltme: dikey mobilde Atla düğmesi diyalog kutusunun içinde akışta durur (#touch altında kalmaz) */
+body:is(.mob,.tch68):not(.land) #dlg#dlg .og131:has(.og131s){position:static;display:flex;justify-content:flex-end;margin:4px 0 0}
+body:is(.mob,.tch68):not(.land) #dlg#dlg .og131 .og131s{position:static;min-height:44px!important}
+/* Düzeltme: menü levhası açıkken bildirim kartları gizlenir (menünün altında kalmaz) */
+body:has(#mns135.on) :is(#ntm10,#ntc10,#xtip,#upq,#lootlog,#banner){opacity:0!important;pointer-events:none!important}
