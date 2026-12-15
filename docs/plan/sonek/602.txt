@@ -1,0 +1,3 @@
+dal: claude/bes-ustun
+tarih: 2026-12-15
+modül: src/js/x/602_tepkili_patron.js
