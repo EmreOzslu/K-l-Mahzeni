@@ -20,8 +20,10 @@ for k in ('KM_CHROMIUM', 'KM_CHROME'):
 UAA = 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36'
 UAI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
 UAD = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36'
-VIEWS = [('iphone-yatay', 844, 390, UAI), ('iphone-dikey', 390, 844, UAI), ('kucuk-android', 740, 360, UAA),
-         ('dikey-kucuk', 360, 740, UAA), ('masaustu', 1366, 768, UAD)]
+UAP = 'Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+# Telefonlar yalnız yatay oynanır (87_portrait dikeyde döndürme bildirimi gösterir).
+VIEWS = [('iphone-yatay', 844, 390, UAI), ('iphone-se', 667, 375, UAI), ('kucuk-android', 740, 360, UAA),
+         ('ipad', 1180, 820, UAP), ('masaustu', 1366, 768, UAD)]
 # Ölçüm: panel kökü içinde görünür etkileşimli öğeler ve yazılar.
 PROBE = r"""(sel)=>{const W=innerWidth,H=innerHeight,root=document.querySelector(sel);if(!root)return {yok:1};
 const vis=e=>{for(let p=e;p&&p!==document.documentElement;p=p.parentElement){const s=getComputedStyle(p);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<0.05)return false;if(p.hidden)return false}return true};
@@ -71,13 +73,16 @@ def screens(ev):
         if k: s.append(('x-' + k, f"closePanel();openX('{k}');true"))
     return s
 
+def fn(k): return re.sub(r'[^A-Za-z0-9_.-]', '_', k)
+
 def run_view(b, name, wd, ht, ua, rep):
     phone = ua != UAD
     out = OUT / name; out.mkdir(parents=True, exist_ok=True)
     with b.new_context(viewport={'width': wd, 'height': ht}, has_touch=phone, is_mobile=phone, user_agent=ua, service_workers='block') as c:
         c.route('**/*', lambda r: r.fulfill(body=html, content_type='text/html; charset=utf-8') if r.request.url == URL else r.abort())
         c.route_web_socket('**/*', lambda _: None)
-        p = c.new_page(); err = []; p.on('pageerror', lambda e: err.append(str(e)[:200]))
+        p = c.new_page(); err = []; nav = []; p.on('pageerror', lambda e: err.append(str(e)[:200]) if 'localStorage' not in str(e) else None)
+        p.on('framenavigated', lambda f: nav.append(f.url[:60]) if f == p.main_frame else None)
         p.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({q:'low',sound:false}));const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);")
         if 'Android' in ua: p.add_init_script('window.KMAndroid={setOrientation(){},vibrate(){},systemLocales(){return "tr-TR"}}')
         ev = lambda s: p.evaluate('s=>qa626(s)', s)
@@ -95,25 +100,25 @@ def run_view(b, name, wd, ht, ua, rep):
                     if ev("document.querySelector('#panel')?.classList.contains('hide')"):
                         rep[name][f'{n:02d}_{sname}'] = {'acilmadi': 1}; n += 1; continue
                     m = p.evaluate(PROBE, '#panel')
-                key = f'{n:02d}_{sname}'; p.screenshot(path=str(out / (key + '.png')))
+                key = f'{n:02d}_{sname}'; p.screenshot(path=str(out / fn(key + '.png')))
                 tabs = [] if sname in ('hud',) else ev("JSON.stringify([...document.querySelectorAll('#pTabs [data-tab]')].filter(e=>e.offsetParent).map(e=>e.dataset.tab))")
                 tabs = json.loads(tabs) if tabs else []
                 m['tabs'] = tabs; rep[name][key] = m
                 # Uzun gövde: aşağı kaydırılmış hali
                 if m.get('scrollH', 0) > m.get('clientH', 0) * 1.4 and m.get('clientH', 0) > 0:
                     ev("const b=document.querySelector('#pBody');b.scrollTop=b.scrollHeight;true"); p.wait_for_timeout(150)
-                    p.screenshot(path=str(out / (key + '_alt.png')))
+                    p.screenshot(path=str(out / fn(key + '_alt.png')))
                 # Ayarlar: her kategori
                 if sname == 'set':
                     cats = json.loads(ev("JSON.stringify([...document.querySelectorAll('#pBody [data-st]')].map(e=>e.dataset.st))") or '[]')
                     for ct in cats:
                         ev(f"document.querySelector('#pBody [data-st=\"{ct}\"]')?.click();document.querySelectorAll('#pBody details[data-section616]').forEach(d=>{{if(!d.hidden)d.open=true}});true"); p.wait_for_timeout(300)
-                        k2 = f'{key}-{ct}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); p.screenshot(path=str(out / (k2 + '.png')))
+                        k2 = f'{key}-{ct}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); p.screenshot(path=str(out / fn(k2 + '.png')))
                         ev("document.querySelector('#pBody .ashSettingsNav>button')?.click();true"); p.wait_for_timeout(150)
                 # Sekmeler (ilk sekme zaten çekildi)
                 for t in tabs[1:]:
                     ev(f"document.querySelector('#pTabs [data-tab=\"{t}\"]')?.click();true"); p.wait_for_timeout(350)
-                    k2 = f'{key}-{t}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); p.screenshot(path=str(out / (k2 + '.png')))
+                    k2 = f'{key}-{t}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); p.screenshot(path=str(out / fn(k2 + '.png')))
                 n += 1
             except Exception as e:
                 rep[name][f'{n:02d}_{sname}'] = {'hata': str(e)[:200]}; n += 1
@@ -122,7 +127,7 @@ def run_view(b, name, wd, ht, ua, rep):
                         p.goto(URL, wait_until='domcontentloaded', timeout=90000); p.wait_for_function("typeof qa626==='function'", timeout=90000); ev(BOOT)
                     except Exception:
                         break
-        rep[name]['_pageerror'] = err[:8]
+        rep[name]['_pageerror'] = err[:8]; rep[name]['_gezinme'] = len(nav)
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True); rep = {}
