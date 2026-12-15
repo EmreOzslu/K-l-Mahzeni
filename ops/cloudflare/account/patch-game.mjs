@@ -17,13 +17,19 @@ s=s.replace(oldWake[0],()=>audioWake+'\n');
 const head=once(/<head\s*>/i,'head');const body=once(/<\/body>/i,'body end');
 if(/<script\b/i.test(s.slice(0,head.index+head[0].length)))throw new Error('Game script before save scoping bootstrap');
 for(const [search,label] of [[/\bfunction slotKey\(i\)/,'slotKey'],[/\bfunction showTitle\(/,'showTitle'],[/\bMODE='title'/,'title state'],[/\bid="bCont"/,'continue button']])if(!search.test(s))throw new Error('Missing '+label);
+
+const xpPlaque=once(/<b id="lvN"><\/b><small id="lvC"><\/small><small id="lvS"><\/small><div id="pXp"><i><\/i><\/div>/,'character EXP rail');
+s=s.replace(xpPlaque[0],'<b id="lvN"></b><div id="pXp" role="progressbar" aria-label="EXP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><small id="lvC"></small><small id="lvS"></small>');
+const xpFill=once(/setS\('#pXp i','width',xf\);/,'existing EXP percentage');
+s=s.replace(xpFill[0],()=>xpFill[0]+"const xpPlaque=$('#pXp'),xpShown=String(Math.max(0,Math.min(100,Number.parseFloat(xf)||0)));if(xpPlaque&&xpPlaque.getAttribute('aria-valuenow')!==xpShown)xpPlaque.setAttribute('aria-valuenow',xpShown);");
+const xpStyles='<style id="ashXpPlaque">html body #hud #plate #pTx #pXp{display:block!important;position:relative!important;inset:auto!important;flex:none!important;align-self:flex-start!important;box-sizing:border-box!important;width:clamp(56px,8vw,96px)!important;max-width:100%!important;height:2px!important;min-height:0!important;margin:2px 0 3px!important;border:0!important;border-radius:2px!important;overflow:hidden!important;background:#a88c5c52!important;box-shadow:none!important;pointer-events:none}html body #hud #plate #pXp i{display:block!important;height:100%!important;max-width:100%!important;border-radius:inherit;background:linear-gradient(90deg,#8e6536,#e3c78f)!important;box-shadow:none!important}html body #hud #plate.god #pXp i{background:linear-gradient(90deg,#6a967e,#d0e1b5)!important}</style>';
 const before='<!--KM_PRIVATE_SAVE_BOOTSTRAP-->';
 if(s.includes(before))throw new Error('Already integrated');
 // Disable the legacy account subsystem before it can inspect an isolated
 // partition or send data. This modifies only the beta build.
 const cfg=once(/const FB5=\{apiKey:'[^']*',projectId:'[^']*'\};/,'legacy Firebase configuration');
 s=s.replace(cfg[0],"const FB5={apiKey:'',projectId:''};");
-s=s.replace(head[0],head[0]+before+
+s=s.replace(head[0],head[0]+before+xpStyles+
  '<style id="kmMobileAutoTip">#labels .kmNpcName:not(.pl){filter:opacity(.8);transform-origin:50% 100%;}#labels .kmDistrictGuide{background:#18140eed!important;border:1px solid #9c83566b;border-inline-start:3px solid var(--kmDistrictTone,#aa8c5d);padding:4px 7px!important;border-radius:3px;color:#f5e8ca!important;line-height:1.25;text-shadow:0 1px 3px #000}#labels .kmDistrictGuide span{color:#e0c998!important}html body:is(.mob,.hud-mob) #xtip#xtip{display:none!important;pointer-events:none!important}@media (hover:none) and (pointer:coarse){html body #xtip#xtip{display:none!important;pointer-events:none!important}}</style>');
 // Brorest is a display name only: never use it as an account or save key.
 const start=once(/<div class="ov" id="startO">\s*<div>/,'main menu');
