@@ -3575,6 +3575,35 @@ body:is(.pan14,.pnlo10,.cin27,.shipTake176,.km-landscape-blocked) #hask-payoff59
 }
 @media(prefers-reduced-motion:reduce){#hask-payoff597[data-phase]{animation:none!important}}
 
+/* 599–603 · Beş büyük gelişim: Kül İnfazı çipi, Hatıralı ipucu, unutan arayüz, patron altyazısı. Hepsi tıklanmaz. */
+#inf599{position:fixed;left:50%;top:60%;transform:translateX(-50%);z-index:7;pointer-events:none;display:none;text-align:center;padding:6px 16px;border:1px solid rgba(255,176,64,.6);border-radius:3px;background:rgba(20,10,4,.78);box-shadow:0 0 18px rgba(255,120,30,.35);font-family:var(--ft76),Georgia,serif;letter-spacing:.12em}
+#inf599.on{display:block;animation:inf599 .9s ease-in-out infinite alternate}
+#inf599 b{display:block;color:#ffb040;font-size:15px}
+#inf599 span{display:block;color:#e8d2b0;font-size:10px;letter-spacing:.08em;opacity:.85}
+@keyframes inf599{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.06)}}
+body.mob #inf599{top:52%}
+
+.ka600{margin:4px 0 2px;padding:4px 6px;border-left:2px solid #ffcf6a;background:rgba(255,190,90,.07)}
+.ka600 .fit{display:inline-block;margin-bottom:2px;padding:0 5px;border:1px solid rgba(150,220,130,.55);border-radius:2px;color:#a6e08e;font-size:10px;letter-spacing:.06em}
+.ka600 .g{color:#ffcf6a;font-size:12px}
+
+body.unut601a #mmw{filter:opacity(.6) sepia(.55)}
+body.unut601b #mmw{filter:opacity(.4) sepia(.75)}
+body.unut601c #mmw{filter:opacity(.25) sepia(.9)}
+body.unut601b #labels .lbl.npc:not(.pl):not(.h128){opacity:.3!important;color:#8a7f72!important}
+#unut601{position:fixed;inset:0;z-index:2;pointer-events:none;display:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 52%,rgba(40,32,26,.38) 82%,rgba(22,18,15,.62) 100%)}
+body.unut601c #unut601{display:block}
+#fis601{position:fixed;left:50%;top:33%;transform:translateX(-50%);z-index:6;pointer-events:none;opacity:0;max-width:min(80vw,520px);text-align:center;color:#c9b8a0;font-family:var(--ft76),Georgia,serif;font-style:italic;font-size:14px;text-shadow:0 1px 3px #000}
+#fis601.on{animation:fis601 5.5s ease-in-out forwards}
+@keyframes fis601{0%{opacity:0}18%{opacity:.85}75%{opacity:.85}100%{opacity:0}}
+
+#bark602{position:fixed;left:50%;top:calc(var(--st,0px) + 66px);transform:translateX(-50%);z-index:6;pointer-events:none;opacity:0;transition:opacity .35s;max-width:min(84vw,560px);padding:5px 14px;text-align:center;background:rgba(10,6,4,.74);border:1px solid rgba(200,160,100,.32);border-radius:3px}
+#bark602.on{opacity:1}
+#bark602 b{display:block;color:#e0a060;font-family:var(--ft76),Georgia,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+#bark602 span{display:block;color:#efe2cc;font-family:Georgia,serif;font-style:italic;font-size:14px}
+body.mob #bark602{top:calc(var(--st,0px) + 56px)}
+body.mob #bark602 span{font-size:12px}
+
 /* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
 body.mob:has(#dlg.on:not(.thin146)) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 
@@ -70979,6 +71008,471 @@ const KAFES598=(()=>{
  }
  XTICK.push(tick);
  return {tick};
+})();
+
+/* 599 · Karşı Duruş + Kül İnfazı (Opus · 5 büyük gelişim, 1/5)
+ Neden: PoE2/D4 dövüşü "takla at, vur" üstüne kurulu; bizde de öyleydi. Burada her yakın saldırı
+ vuruştan hemen önce pirinç bir parıltıyla haber verir. O anda (vuruşa ~0,22 sn kala; dokunmatikte 0,28)
+ saldırı ya da beceri tuşuna YENİ basarsan darbe savuşur: hasar yok, kısa durma, karşı vuruş (sonraki
+ darbe ×2 ve kritik, 17_gfx P.pdBuff), mana iadesi ve düşmana denge hasarı. Basılı tutmak ve tuşa
+ ezmek sayılmaz (iki basış arası en az 0,35 sn). Patron/seçkin dengesi kırılınca "Kül İnfazı" açılır:
+ süre bitmeden yakına gelip vurduğun ilk darbe patrona ×4, seçkine ×6 ve kritik.
+ Kancalar: ON 'hurt' (prio 120, yalnız kind==='attack'), ON 'preHit' (infaz), XTICK (parıltı + kırılma izleme).
+ Çok oyunculuda misafir (guestNet) düşman durumuna dokunmaz: orada kapalı.
+ Ayar: SET.kd599 (false = kapalı). 602 (tepkili patronlar) KD599.on(...) ile karşı duruş / kırılma olayını dinler. */
+const KD599=(()=>{
+ const S={t:0,press:-9,prevP:-9,edge:[0,0,0,0,0,0],glintT:0,stamp:new WeakMap(),seen:new WeakMap(),cnt:0,ls:{}};
+ const CFG={win:.22,winTouch:.28,gap:.35,tele:.32,reach:4.2,face:1.4,faceTouch:1.75,bossStag:22,stag:34,infT:3.2,infR:3.4,infBoss:4,infElite:6};
+ const fn=f=>typeof f==='function';
+ const on=()=>!(typeof SET!=='undefined'&&SET&&SET.kd599===false);
+ const live=()=>typeof MODE!=='undefined'&&MODE==='play'&&typeof P!=='undefined'&&P&&!P.dead&&typeof Z!=='undefined'&&Z&&Z.kind!=='town';
+ const guest=()=>fn(typeof guestNet!=='undefined'?guestNet:null)&&guestNet();
+ const touch=()=>typeof document!=='undefined'&&document.body&&document.body.classList&&document.body.classList.contains('mob');
+ const big=e=>!!(e&&(e.boss||e.lord||e.rar>=2));
+ const emit=(k,a,b)=>{const L=S.ls[k];if(L)for(const f of L)try{f(a,b);}catch(x){}};
+ function listen(k,f){(S.ls[k]||(S.ls[k]=[])).push(f);}
+ /* ---- girdi: yalnız yükselen kenar (basılı tutmak/otomatik saldırı sayılmaz) ---- */
+ function input(){
+  if(typeof INP==='undefined'||!INP)return;
+  const h=INP.hold||[],w=[h[0]||(INP.mDown&&INP.forceAtk),h[1]||INP.rDown,h[2],h[3],h[4],INP.pad599];
+  for(let i=0;i<w.length;i++){const v=w[i]?1:0;if(v&&!S.edge[i]){if(S.t-S.prevP>=CFG.gap)S.press=S.t;S.prevP=S.t;}S.edge[i]=v;}
+ }
+ function angOk(e){
+  if(typeof P.face!=='number')return true;
+  let d=Math.atan2(e.x-P.x,e.z-P.z)-P.face;d=Math.atan2(Math.sin(d),Math.cos(d));
+  return Math.abs(d)<=(touch()?CFG.faceTouch:CFG.face);
+ }
+ /* ---- parıltı: vuruşa CFG.tele kala, saldırı başına bir kez ---- */
+ function hitIn(e){const hz=e.aff&&e.aff.includes&&e.aff.includes('hiz')?1.35:1;return (e.actDur*(e.hitAt||.55)-e.actT)/hz;}
+ function meleeAct(e){
+  if(!e||e.dead||e.ally||!e.act||e.hitDone||!(e.actDur>0)||!e.d)return false;
+  const ai=e.d.ai;if(ai==='ranged'||ai==='summoner'||ai==='exploder')return false;
+  if((ai==='slammer'||ai==='leaper'||ai==='charger')&&!(e.act==='claw'||e.act==='swing'||e.act==='bite'))return false;
+  return true;
+ }
+ function glint(e){
+  const sc=(e.d&&e.d.sc)||1;
+  if(fn(typeof flashFx!=='undefined'?flashFx:null))flashFx(e.x,1.45*sc,e.z,0xffd27a,.42+.12*sc,.2);
+  if(!P.kd599tip&&fn(typeof msg!=='undefined'?msg:null)){P.kd599tip=1;msg(T16('<b>Parıltı gördün mü?</b> Darbe inmeden hemen önce saldırı tuşuna bas: <b>Karşı Duruş</b>. Basılı tutmak sayılmaz.','<b>See the glint?</b> Press attack just before the blow lands: <b>Counter Stance</b>. Holding does not count.'));}
+ }
+ function scan(){
+  if(!Z.enemies)return;const r2=(CFG.reach+1.2)*(CFG.reach+1.2);
+  for(const e of Z.enemies){
+   if(!e||e.dead||e.ally)continue;const dx=e.x-P.x,dz=e.z-P.z,d2=dx*dx+dz*dz;
+   if(d2<=r2&&meleeAct(e)){const st=e.actStamp||0,left=hitIn(e);
+    if(left<=CFG.tele&&left>0&&S.stamp.get(e)!==st){S.stamp.set(e,st);if(S.t>=S.glintT){S.glintT=S.t+.1;glint(e);}}}
+   if(big(e)&&d2<400){/* 17_gfx denge kırılmasını yakala: stag ≥50 → 0 ve ağır sersemlik */
+    const pv=S.seen.get(e)||0,sg=e.stag||0;
+    if(pv>=50&&sg<1&&e.ail&&(e.ail.stunned||0)>=2)openInfaz(e,'stag');
+    S.seen.set(e,sg);
+   }
+  }
+ }
+ /* ---- Kül İnfazı ---- */
+ let chip=null,chipOn=false;
+ function chipShow(v){
+  if(v===chipOn||typeof document==='undefined'||!document.body)return;chipOn=v;
+  if(!chip&&v){chip=document.createElement('div');chip.id='inf599';chip.setAttribute('aria-hidden','true');chip.innerHTML=`<b>${T16('KÜL İNFAZI','ASH EXECUTION')}</b><span>${T16('yaklaş ve vur','close in and strike')}</span>`;document.body.appendChild(chip);}
+  if(chip)chip.classList.toggle('on',v);
+ }
+ function openInfaz(e,why){
+  if(!e||e.dead||!big(e)||e.inf599>S.t)return;
+  e.inf599=S.t+CFG.infT;emit('break',e,why);
+  if(fn(typeof sfx!=='undefined'?sfx:null))sfx('break');
+ }
+ function infazTarget(){
+  if(!Z||!Z.enemies)return null;let best=null,bd=1e9;
+  for(const e of Z.enemies){if(!e||e.dead||!(e.inf599>S.t))continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<bd){bd=d;best=e;}}
+  return best;
+ }
+ function preHit(e,s,C){
+  if(!on()||!e||e.dead||!s||s.cosm||s.call||s.proc522||!(e.inf599>S.t)||!P||P.dead)return;
+  if(Math.hypot(e.x-P.x,e.z-P.z)>CFG.infR)return;
+  e.inf599=0;e.infazd599=1;C.m*=e.boss||e.lord?CFG.infBoss:CFG.infElite;C.crit=1;
+  try{
+   hitstop(.17);shake(.42);
+   if(fn(typeof camPunch!=='undefined'?camPunch:null))camPunch(Math.sin(P.face||0),Math.cos(P.face||0),.22);
+   flashFx(e.x,1.2,e.z,0xffb040,2.6,.3);ringFx(e.x,e.z,0xff8a20,.4,3.4,.55);
+   sparks(e.x,1.2,e.z,[[1,.75,.3],[1,.45,.12],[.4,.35,.3]],26,5,.7,.14,-3);
+   bigMsg(T16('KÜL İNFAZI','ASH EXECUTION'),'#ffb040');sfx('crit');sfx('slam');
+   if(fn(typeof styAdd!=='undefined'?styAdd:null))styAdd(80);
+  }catch(x){}
+  emit('infaz',e);
+ }
+ /* ---- Karşı Duruş: hasarı iptal et ---- */
+ function hurt(dmg,src,el,kind){
+  if(kind!=='attack'||!on()||guest()||!live())return;
+  if(!src||src===P||src.dead||src.ally||typeof src.x!=='number')return;
+  const win=touch()?CFG.winTouch:CFG.win;if(S.t-S.press>win)return;
+  if(Math.hypot(src.x-P.x,src.z-P.z)>CFG.reach||!angOk(src))return;
+  S.press=-9;S.cnt++;P.kd599n=(P.kd599n|0)+1;
+  try{
+   hitstop(.09);shake(.12);
+   flashFx((P.x+src.x)/2,1.15,(P.z+src.z)/2,0xffe2a0,1.1,.16);
+   sparks((P.x+src.x)/2,1.15,(P.z+src.z)/2,[[1,.9,.55],[1,.7,.3]],16,4.5,.4,.09,-2);
+   sfx('clang');bigMsg(T16('KARŞI DURUŞ','COUNTER STANCE'),'#ffd27a');
+   if(fn(typeof styAdd!=='undefined'?styAdd:null))styAdd(30);
+  }catch(x){}
+  P.pdBuff=Math.max(P.pdBuff||0,2.2);
+  if(typeof ST!=='undefined'&&ST&&ST.maxMp>0)P.mp=Math.min(ST.maxMp,(P.mp||0)+ST.maxMp*.06);
+  if(big(src)){
+   src.stag=(src.stag||0)+(src.boss||src.lord?CFG.bossStag:CFG.stag);
+   if(src.stag>=100){src.stag=0;src.stun=3;src.ail=src.ail||{};src.ail.stunned=Math.max(src.ail.stunned||0,3);S.seen.set(src,0);
+    try{bigMsg(T16('DENGESİ KIRILDI','GUARD BROKEN'),'#ffb030');sfx('slam');ringFx(src.x,src.z,0xffb030,.4,2.5,.5);}catch(x){}
+    openInfaz(src,'parry');}
+  }else{src.ail=src.ail||{};src.ail.stunned=Math.max(src.ail.stunned||0,.8);}
+  emit('parry',src);
+  return 0;
+ }
+ /* ---- kayıt ---- */
+ if(typeof ON!=='undefined'){ON.add('hurt',hurt,120,'kd599');ON.add('preHit',preHit,40,'kd599');}
+ if(typeof PERSIST!=='undefined'&&PERSIST.push){PERSIST.push('kd599tip');PERSIST.push('kd599n');}
+ if(typeof XTICK!=='undefined')XTICK.push(dt=>{
+  S.t+=dt;if(!on()||!live()){chipShow(false);return;}
+  input();if(!guest())scan();
+  const t=infazTarget();chipShow(!!t);
+ });
+ /* ---- ayar satırı ---- */
+ if(typeof setHTML==='function'){const _sh=setHTML;setHTML=function(){
+  const v=on(),b=(x,t,o)=>`<button class="btn sm${o?' pri':''}" data-kd599="${x}">${t}</button>`;
+  return _sh.apply(this,arguments)+`<div class="clw"><div class="row">${T16('Karşı Duruş','Counter Stance')} ${b(1,T16('açık','on'),v)}${b(0,T16('kapalı','off'),!v)}</div></div>`;};}
+ if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',ev=>{
+  const t=ev.target&&ev.target.closest&&ev.target.closest('[data-kd599]');if(!t)return;
+  SET.kd599=t.dataset.kd599==='1';saveSet();if(typeof renderPanel==='function')renderPanel();
+ });
+ return {CFG,S,hurt,preHit,openInfaz,scan,input,on:listen,infazTarget};
+})();
+
+/* 600 · Kadim ganimet: yapıya bakan düşüş + Hatıralı özellik (Opus · 5 büyük gelişim, 2/5)
+ Neden: D4'ün "Greater Affix"i ve PoE2'nin yapıya göre değer biçen ganimeti, yerdeki eşyayı "bakmaya değer"
+ yapıyor. Bizde nadirler bütün özellik havuzundan eşit çekiliyordu: ateş büyücüsüne fiziksel saldırı hızı.
+ 1) Yapıya bakan çekiliş: yalnız düşmandan düşen eşyada (dropLoot içinde), yuvalı becerilerin elementi ve
+    etiketleri kullanım sıklığıyla tartılır; yapına uyan hasar özellikleri ×2, hiç uymayanlar ×0,45 ağırlık.
+    Savunma ve direnç özellikleri değişmez. Satıcı, zanaat ve sandık dışı yollar etkilenmez.
+ 2) Hatıralı (◆) özellik: değer ×1,5. Şans eşya seviyesiyle artar (il 25 altı yok, en çok %18), Kül Yükü
+    (522) ve Kül İnfazıyla (599) biraz daha. İpucunda üstte ◆ satırı ve "Yapına uygun" etiketi görünür.
+ 3) Patron/lord ölünce bir hedefli nadir: en zayıf (ya da boş) yuvan için, yapına uyan en az bir özellikle.
+    İnfazla düşen seçkinde %35 ihtimal. Kozmetik/misafir yollarına dokunmaz (guestNet).
+ Not: mod nesnesine yalnız ka600:1 eklenir; kayıt biçimi aynı kalır. */
+const KG600=(()=>{
+ const DMG=new Set(['physFlat','fireFlat','coldFlat','lightFlat','physP','fireP','coldP','lightP','spellP','aspd','cspd','leech','stunP','freezeP','ignite','shock','crit','critM','areaP','luck','luckMana','luckVuln']);
+ const EL={phys:['physFlat','physP','leech','stunP'],fire:['fireFlat','fireP','ignite'],cold:['coldFlat','coldP','freezeP'],light:['lightFlat','lightP','shock']};
+ const TAG={attack:['aspd','crit','critM','luck','luckVuln'],melee:['leech','stunP'],projectile:['aspd','crit'],spell:['spellP','cspd','crit','critM','manaRegen'],area:['areaP'],chain:['shock','lightP'],minion:['spirit','cdr'],warcry:['cdr','spirit'],curse:['cdr','areaP'],trap:['cdr','crit']};
+ const S={uses:{},drop:0,hold:0};
+ const fn=f=>typeof f==='function';
+ const guest=()=>typeof guestNet==='function'&&guestNet();
+ /* ---- yapı profili: anahtar → 0..1 ---- */
+ function profile(){
+  const sc={};if(typeof P==='undefined'||!P||!P.load||typeof SKILLS==='undefined')return sc;
+  const ids=P.load.filter(id=>id&&SKILLS[id]);if(!ids.length)return sc;
+  let tot=0;const w=ids.map(id=>{const v=1+Math.min(40,S.uses[id]||0)/4;tot+=v;return v;});
+  ids.forEach((id,i)=>{const sk=SKILLS[id],share=w[i]/tot,keys=new Set(EL[sk.el||'phys']||[]);
+   for(const t of sk.tags||[])for(const k of TAG[t]||[])keys.add(k);
+   for(const k of keys)sc[k]=(sc[k]||0)+share;});
+  return sc;
+ }
+ function weightOf(a,sc){
+  const base=a.w||5,s=sc[a.k]||0;
+  if(s>=.2)return base*2;
+  if(DMG.has(a.k)&&s<=0)return base*.45;
+  return base;
+ }
+ function relevant(it,sc){sc=sc||profile();let n=0;for(const m of it.mods||[])if((sc[m.k]||0)>=.2)n++;return n;}
+ function greaterChance(il){
+  let c=Math.max(0,Math.min(.18,((il||0)-25)*.006));if(!c)return 0;
+  const ash=typeof P!=='undefined'&&P?Math.min(10,P.ash522|0):0;c+=ash*.004;
+  if(S.boost)c+=.06;return Math.min(.26,c);
+ }
+ function greaterVal(a,v){const g=v*1.5;return a.f?Math.round(g*10)/10:Math.max(1,Math.round(g));}
+ /* ---- addRandMod: yalnız düşüş içinde ---- */
+ if(typeof addRandMod==='function'){const _ar=addRandMod;addRandMod=function(it){
+  if(!S.drop||!it||it.kind!=='gear'||it.rar===4||typeof affPool!=='function')return _ar.apply(this,arguments);
+  const pool=affPool(it);if(!pool.length)return false;const sc=S.sc||(S.sc=profile());
+  const a=wpick(pool,x=>weightOf(x,sc));let v=rollAff(a,it.il);const m={k:a.k,v};
+  if(Math.random()<greaterChance(it.il)){m.v=greaterVal(a,v);m.ka600=1;}
+  it.mods.push(m);return true;};}
+ function inDrop(f){return function(){S.drop++;if(S.drop===1)S.sc=null;try{return f.apply(this,arguments);}finally{S.drop--;if(!S.drop)S.sc=null;}};}
+ if(typeof dropLoot==='function')dropLoot=inDrop(dropLoot);
+ /* ---- hedefli nadir ---- */
+ function weakestSlot(){
+  const order=typeof EQS!=='undefined'?EQS:['weapon','helm','armor','gloves','boots','belt','amulet','ring1','ring2'];
+  let best=null,bs=1e9;
+  for(const s of order){const it=P.eq&&P.eq[s];const v=it?(it.il||0)+(it.rar||0)*6:-1;if(v<bs){bs=v;best=s;}}
+  return best==='ring1'||best==='ring2'?'ring':best;
+ }
+ function targetedRare(il){
+  if(typeof makeGear!=='function')return null;const slot=weakestSlot()||undefined;
+  S.drop++;S.boost=1;S.sc=null;let it;
+  try{it=makeGear(il,2,slot);
+   const sc=S.sc||profile();
+   if(it&&it.kind==='gear'&&!relevant(it,sc)){const pool=affPool(it).filter(a=>(sc[a.k]||0)>=.2);
+    if(pool.length&&it.mods.length){const a=wpick(pool,x=>x.w||5);it.mods[it.mods.length-1]={k:a.k,v:rollAff(a,it.il)};if(fn(typeof nameItem!=='undefined'?nameItem:null)){it.rname=null;nameItem(it);}}}
+   if(it)it.ka600t=1;
+  }finally{S.drop--;S.boost=0;S.sc=null;}
+  return it;
+ }
+ function onKill(e){
+  if(!e||e.ally||e.owner||e.summon||guest()||typeof Z==='undefined'||!Z||Z.kind==='town'||typeof dropItem!=='function')return;
+  if(typeof NET!=='undefined'&&NET&&NET.cosm)return;
+  const boss=e.boss||e.lord,inf=e.infazd599&&e.rar>=2;
+  if(!boss&&!(inf&&Math.random()<.35))return;
+  const il=(Z.alvl||e.lvl||1)+(boss?1:0);
+  const it=targetedRare(il);if(it)dropItem(it,e.x+(Math.random()-.5)*1.6,e.z+(Math.random()-.5)*1.6);
+ }
+ /* ---- ipucu ---- */
+ function tipExtra(it){
+  if(!it||it.kind!=='gear'||it.unid||!it.mods)return '';
+  const gs=it.mods.filter(m=>m.ka600);const sc=profile();const rel=it.rar>=1&&it.rar<4?relevant(it,sc):0;
+  if(!gs.length&&rel<2)return '';
+  let h='<div class="ka600">';
+  if(rel>=2)h+=`<span class="fit">${T16('Yapına uygun','Fits your build')}</span>`;
+  for(const m of gs)h+=`<div class="g">◆ ${T16('Hatıralı','Remembered')}: ${modText(m.k,m.v)}</div>`;
+  return h+'</div>';
+ }
+ if(typeof tipHTML==='function'){const _t=tipHTML;tipHTML=function(it){const h=_t.apply(this,arguments);try{const x=tipExtra(it);if(!x)return h;const i=h.indexOf('</h3></div>');return i<0?h+x:h.slice(0,i+11)+x+h.slice(i+11);}catch(e){return h;}};}
+ if(typeof ON!=='undefined'){
+  ON.add('skill',i=>{try{const id=P.load[i];if(id){S.uses[id]=(S.uses[id]||0)+1;if(S.uses[id]>60)for(const k in S.uses)S.uses[k]*=.5;}}catch(e){}},-50,'kg600');
+  ON.add('kill',onKill,-40,'kg600');
+ }
+ return {S,profile,weightOf,relevant,greaterChance,greaterVal,targetedRare,weakestSlot,tipExtra,onKill};
+})();
+
+/* 601 · Kül Yükü: unutan arayüz (Opus · 5 büyük gelişim, 3/5)
+ Neden: Emre'nin 100 fikir listesinde 1 numara. 522'nin Kül Yükü (0..10) şimdiye kadar yalnız ganimet
+ yüzdesiydi; artık derinliği hissettiriyor. Kasabaya dönmeden indikçe arayüz "unutur":
+   3+  harita küle bulanır (#mmw/#mm soluk ve sepya),
+   6+  düşman adları silikleşir (yalnız zindanda, .lbl.npc; oyuncu ve eşya etiketleri dokunulmaz),
+   9+  kenarlarda kül perdesi ve ara sıra fısıltı satırı.
+ Asla gizlenmez: can/mana, beceriler, uyarı parıltıları (599), patron çubuğu, eşya etiketleri.
+ Dinlenme taşında (457) ya da kasabada hepsi geri gelir. 600, Kül Yükü arttıkça Hatıralı şansını artırır.
+ Ayar: SET.unut601 'acik' (varsayılan) | 'hafif' (yalnız harita) | 'kapali'. Sınıflar yalnız değişince yazılır. */
+const UN601=(()=>{
+ const S={tier:-1,t:0,next:0,el:null,fis:null,fisT:0,last:-1};
+ const LINES=[
+  ['Bu koridoru daha önce yürüdün mü?','Have you walked this hall before?'],
+  ['Kül, adları ilk önce alır.','Ash takes the names first.'],
+  ['Haritan seni değil, seni hatırlayanı gösterir.','Your map shows who remembers you, not you.'],
+  ['Geri dön, ya da unutmaya razı ol.','Turn back, or agree to forget.'],
+  ['Sesler kendi adını sayıyor.','The voices count their own names.'],
+  ['Ocak uzakta. Kül yakında.','The hearth is far. The ash is near.']
+ ];
+ const mode=()=>{const v=typeof SET!=='undefined'&&SET?SET.unut601:null;return v==='kapali'||v==='hafif'?v:'acik';};
+ function resting(){return typeof DIN457!=='undefined'&&DIN457&&(DIN457.st===1||DIN457.st===2);}
+ function tierOf(){
+  if(typeof MODE==='undefined'||MODE!=='play'||typeof P==='undefined'||!P||P.dead||typeof Z==='undefined'||!Z||Z.kind!=='dungeon'||resting())return 0;
+  const m=mode();if(m==='kapali')return 0;
+  const a=Math.min(10,P.ash522|0);let t=a>=9?3:a>=6?2:a>=3?1:0;
+  if(m==='hafif')t=Math.min(1,t);return t;
+ }
+ function body(){return typeof document!=='undefined'&&document.body&&document.body.classList?document.body:null;}
+ function apply(t){
+  const b=body();if(!b)return;
+  b.classList.toggle('unut601a',t>=1);b.classList.toggle('unut601b',t>=2);b.classList.toggle('unut601c',t>=3);
+  if(t>=3&&!S.el){S.el=document.createElement('div');S.el.id='unut601';S.el.setAttribute('aria-hidden','true');b.appendChild(S.el);}
+  if(S.tier>=1&&t<S.tier&&S.tier>0&&typeof msg==='function'&&resting())msg(T16('Ateşin yanında adlar geri geliyor.','By the fire, the names return.'));
+  S.tier=t;
+ }
+ function whisper(){
+  const b=body();if(!b)return;
+  if(!S.fis){S.fis=document.createElement('div');S.fis.id='fis601';S.fis.setAttribute('aria-hidden','true');b.appendChild(S.fis);}
+  let i=Math.floor(Math.random()*LINES.length);if(i===S.last)i=(i+1)%LINES.length;S.last=i;
+  S.fis.textContent=T16(LINES[i][0],LINES[i][1]);
+  S.fis.classList.remove('on');void S.fis.offsetWidth;S.fis.classList.add('on');
+ }
+ if(typeof XTICK!=='undefined')XTICK.push(dt=>{
+  S.t+=dt;if(S.t<S.next)return;S.next=S.t+.5;
+  const t=tierOf();if(t!==S.tier)apply(t);
+  if(t>=3){S.fisT-=.5;if(S.fisT<=0){S.fisT=38+Math.random()*30;whisper();}}else S.fisT=12;
+ });
+ /* ---- ayar satırı ---- */
+ if(typeof setHTML==='function'){const _sh=setHTML;setHTML=function(){
+  const v=mode(),b=(x,t)=>`<button class="btn sm${v===x?' pri':''}" data-unut601="${x}">${t}</button>`;
+  return _sh.apply(this,arguments)+`<div class="clw"><div class="row">${T16('Kül Yükü arayüzü unutsun','Ash Load fades the UI')} ${b('acik',T16('açık','on'))}${b('hafif',T16('hafif','light'))}${b('kapali',T16('kapalı','off'))}</div></div>`;};}
+ if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',ev=>{
+  const t=ev.target&&ev.target.closest&&ev.target.closest('[data-unut601]');if(!t)return;
+  SET.unut601=t.dataset.unut601;saveSet();S.next=0;if(typeof renderPanel==='function')renderPanel();
+ });
+ return {S,tierOf,apply,mode,LINES};
+})();
+
+/* 602 · Tepkili patronlar: dövüşte konuşan ve seni hatırlayan patronlar (Opus · 5 büyük gelişim, 4/5)
+ Neden: D4 patronları ve PoE2 lordları dövüş sırasında oyuncuya karşılık verir; bizimkiler sessizdi.
+ Burada patron/lord (e.boss||e.lord) dövüş boyunca ne yaptığına tepki verir: ilk karşılaşma, rövanş
+ (seni daha önce öldürdüyse ya da sen onu yendiysen), karşı duruşun (599), dengesinin kırılması, infaz,
+ iksir içmen, canın azalınca, kendi canı yarıya ve dörtte bire inince, ölümün ve kendi ölümü.
+ Gösterim: patron çubuğunun altında, tıklanmayan tek satır altyazı (#bark602). En sık 5,5 sn'de bir.
+ Hafıza: P.bark602 = {ad:{m:karşılaşma,d:seni öldürme,w:yenilme}} (en çok 40 ad, kayıtla taşınır).
+ Söylenenler isim, yer ve kanon olayı içermez: K-01..K-34 kararlarına dokunmaz.
+ Ayar: SET.bark602 (false = kapalı). */
+const BK602=(()=>{
+ const L={
+  intro:[['Bir nefes daha. Kül hepsini sayar.','One more breath. The ash counts them all.'],['Kapıyı sen açtın. Kapatmak bana düşer.','You opened the door. Closing it falls to me.'],['Burada adlar unutulur. Seninki de.','Names are forgotten here. Yours too.']],
+  again:[['Yine sen. Külün bile senden çok direniyor.','You again. Even the ash resists more than you.'],['Geçen sefer düştüğün yer hâlâ sıcak.','Where you fell last time is still warm.'],['Döndün. Ölüm sana yakışmadı demek.','You came back. Death did not suit you.']],
+  revenge:[['Beni bir kez yıktın. Kül unutmaz.','You broke me once. Ash does not forget.'],['Yeniden doğmak acıtır. Sana da öğreteceğim.','Rising again hurts. I will teach you that too.']],
+  parry:[['Demirin öğrenmiş.','Your steel has learned.'],['Hah! Bir daha dene.','Hah! Try that again.'],['Gözlerin çabuk. Ya dizlerin?','Quick eyes. And your knees?']],
+  broken:[['Dizlerim… hayır!','My knees… no!'],['Bu taş beni taşımaz oldu.','This stone no longer carries me.']],
+  infaz:[['Kül… benim külüm…','Ash… my ash…'],['Bu darbe hatırlanacak.','This blow will be remembered.']],
+  potion:[['İç bakalım. Şişe sonsuz değil.','Drink up. The flask is not endless.'],['Kanını şişeden mi alıyorsun?','You borrow blood from a bottle?']],
+  lowP:[['Nefesin kısaldı.','Your breath grows short.'],['Diz çök. Daha kolay.','Kneel. It is easier.'],['Ocak çok uzakta, değil mi?','The hearth is far away, is it not?']],
+  half:[['Şimdi uyandım.','Now I am awake.'],['Isınma bitti.','The warm-up is over.']],
+  lowB:[['Daha bitmedi!','It is not over!'],['Son nefesim bile seni yakar.','Even my last breath will burn you.']],
+  pdie:[['Kül seni de aldı.','The ash took you too.'],['Bir dahaki sefere, belki.','Next time, perhaps.'],['Adını yazmaya gerek yok.','No need to write your name.']],
+  win:[['Ocağına… dön…','Return… to your… hearth…'],['Kül… yine kalkar…','Ash… rises again…']]
+ };
+ const S={t:0,next:0,el:null,hideT:0,cur:null,st:new WeakMap(),lowP:false,lastK:{},scanT:0};
+ const on=()=>!(typeof SET!=='undefined'&&SET&&SET.bark602===false);
+ const boss=e=>!!(e&&!e.dead&&!e.ally&&(e.boss||e.lord));
+ function mem(){if(typeof P==='undefined'||!P)return null;const m=P.bark602&&typeof P.bark602==='object'?P.bark602:(P.bark602={});return m;}
+ function rec(e){const m=mem();if(!m||!e||!e.name)return null;const k=String(e.name).slice(0,40);
+  if(!m[k]){const ks=Object.keys(m);if(ks.length>=40)delete m[ks[0]];m[k]={m:0,d:0,w:0};}return m[k];}
+ function pick(k){const a=L[k];if(!a)return null;let i=Math.floor(Math.random()*a.length);if(a.length>1&&i===S.lastK[k])i=(i+1)%a.length;S.lastK[k]=i;return a[i];}
+ function show(e,k,force){
+  if(!on()||!e)return false;if(!force&&S.t<S.next)return false;
+  const ln=pick(k);if(!ln||typeof document==='undefined'||!document.body)return false;
+  if(!S.el){S.el=document.createElement('div');S.el.id='bark602';S.el.setAttribute('aria-hidden','true');S.el.innerHTML='<b></b><span></span>';document.body.appendChild(S.el);}
+  S.el.firstChild.textContent=e.name||'';S.el.lastChild.textContent=T16(ln[0],ln[1]);
+  S.el.classList.remove('on');void S.el.offsetWidth;S.el.classList.add('on');
+  S.next=S.t+5.5;S.hideT=S.t+4.2;return true;
+ }
+ function state(e){let s=S.st.get(e);if(!s){s={intro:0,half:0,low:0};S.st.set(e,s);}return s;}
+ function scan(){
+  if(typeof Z==='undefined'||!Z||!Z.enemies||typeof P==='undefined'||!P||P.dead)return;
+  let best=null,bd=1e9;
+  for(const e of Z.enemies){if(!boss(e)||!e.aggro)continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<18&&d<bd){bd=d;best=e;}}
+  S.cur=best;if(!best)return;const s=state(best);
+  if(!s.intro){s.intro=1;const r=rec(best);let k='intro';if(r){if(r.d>0)k='again';else if(r.w>0)k='revenge';r.m++;}show(best,k,true);return;}
+  const f=best.max>0?best.hp/best.max:1;
+  if(!s.half&&f<=.5){s.half=1;show(best,'half',true);return;}
+  if(!s.low&&f<=.22){s.low=1;show(best,'lowB',true);return;}
+  if(typeof ST!=='undefined'&&ST&&ST.maxHp>0){const lp=P.hp/ST.maxHp<.25;if(lp&&!S.lowP)show(best,'lowP');S.lowP=lp;}
+ }
+ function near(e){return e&&S.cur===e;}
+ if(typeof XTICK!=='undefined')XTICK.push(dt=>{
+  S.t+=dt;if(S.el&&S.hideT&&S.t>=S.hideT){S.hideT=0;S.el.classList.remove('on');}
+  S.scanT-=dt;if(S.scanT>0)return;S.scanT=.3;
+  if(typeof MODE==='undefined'||MODE!=='play'||typeof Z==='undefined'||!Z||Z.kind==='town'){S.cur=null;return;}
+  scan();
+ });
+ if(typeof KD599!=='undefined'&&KD599.on){
+  KD599.on('parry',e=>{if(near(e)||boss(e))show(e,'parry');});
+  KD599.on('break',e=>{if(boss(e))show(e,'broken',true);});
+  KD599.on('infaz',e=>{if(e&&(e.boss||e.lord))show(e,'infaz',true);});
+ }
+ if(typeof flask==='function'){const _f=flask;flask=function(i){const b=typeof P!=='undefined'&&P&&P.fl?P.fl[i]:0;const r=_f.apply(this,arguments);try{if(S.cur&&P.fl&&P.fl[i]<b)show(S.cur,'potion');}catch(x){}return r;};}
+ if(typeof ON!=='undefined'){
+  ON.add('die',()=>{try{const e=S.cur;if(e&&!e.dead){const r=rec(e);if(r)r.d++;show(e,'pdie',true);}}catch(x){}return undefined;},-90,'bk602');
+  ON.add('kill',e=>{try{if(e&&(e.boss||e.lord)&&!e.ally){const r=rec(e);if(r)r.w++;if(S.st.get(e))show(e,'win',true);if(S.cur===e)S.cur=null;}}catch(x){}},-60,'bk602');
+ }
+ if(typeof PERSIST!=='undefined'&&PERSIST.push)PERSIST.push('bark602');
+ if(typeof setHTML==='function'){const _sh=setHTML;setHTML=function(){
+  const v=on(),b=(x,t,o)=>`<button class="btn sm${o?' pri':''}" data-bark602="${x}">${t}</button>`;
+  return _sh.apply(this,arguments)+`<div class="clw"><div class="row">${T16('Patron konuşmaları','Boss taunts')} ${b(1,T16('açık','on'),v)}${b(0,T16('kapalı','off'),!v)}</div></div>`;};}
+ if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',ev=>{
+  const t=ev.target&&ev.target.closest&&ev.target.closest('[data-bark602]');if(!t)return;
+  SET.bark602=t.dataset.bark602==='1';saveSet();if(typeof renderPanel==='function')renderPanel();
+ });
+ return {L,S,show,scan,rec,state};
+})();
+
+/* 603 · Katmanlı dinamik zindan müziği (Opus · 5 büyük gelişim, 5/5)
+ Neden: D4/PoE2'de müzik dövüşe göre kabarır; bizde zindanda tek döngü, patronda ayrı parça vardı.
+ Dört katman (assets/muzik/kat603_0..3.mp3, tools/katmanli_muzik603.py ile özgün prosedürel, dış örnek yok):
+   0 keşif · 1 gerilim · 2 dövüş · 3 patron. Hepsi aynı anda, aynı saatte başlar; yalnız sesleri açılıp kısılır,
+ bu yüzden geçişler ritimden kopmaz. Durum her 0,15 sn'de bir okunur:
+   patron  : bossFightOn() (59b) doğru
+   dövüş   : 12 m içinde saldırgan 3+ düşman ya da seçkin, son 3 sn'de vurdun/vuruldun
+   gerilim : 18 m içinde saldırgan düşman ya da dövüş yeni bitti
+   keşif   : geri kalan; kasaba, açık dünya (Z.world) ve dinlenme taşı (457) kendi müziğinde kalır.
+ Yukarı anında, aşağı gecikmeli (dövüş→gerilim 5 sn, gerilim→keşif 7 sn).
+ Hazır olana dek ve "klasik" seçilince eski müzik (59/59b/76_r1) aynen çalar. Düşük kalitede (LOW) klasik.
+ Dosyalar gelmezse (tek dosya dışa aktarımı, ağ hatası) sessizce klasikte kalır.
+ Ayar: SET.mus603 'katmanli' (varsayılan) | 'klasik'. Gürlük: AU.mus10 üzerinden müzik kaydırıcısına bağlı. */
+const KM603=(()=>{
+ const PAD=.5,LEN=24,FILES=[0,1,2,3].map(i=>'@assets/muzik/kat603_'+i+'.mp3');
+ const MIX={off:[0,0,0,0],explore:[1.4,0,0,0],tension:[1,1,0,0],combat:[.8,1,.9,0],boss:[.5,.7,1,1]};
+ const MASTER=.5,HOLD={combat:5,tension:7};
+ const S={t:0,tick:0,bufs:null,loading:0,fail:0,src:null,g:null,mg:null,state:'off',want:'off',down:0,lastAct:-99,offT:0,started:0};
+ const fn=f=>typeof f==='function';
+ const mode=()=>typeof SET!=='undefined'&&SET&&SET.mus603==='klasik'?'klasik':'katmanli';
+ const low=()=>typeof LOW!=='undefined'&&!!LOW;
+ function active(){return mode()==='katmanli'&&!!S.bufs&&!low()&&!S.fail;}
+ function resting(){return typeof DIN457!=='undefined'&&DIN457&&(DIN457.st===1||DIN457.st===2);}
+ function place(){return typeof MODE!=='undefined'&&MODE==='play'&&typeof Z!=='undefined'&&Z&&Z.kind!=='town'&&!Z.world&&typeof SET!=='undefined'&&SET.sound&&!resting();}
+ /* ---- durum ---- */
+ const RANK={off:0,explore:1,tension:2,combat:3,boss:4};
+ function raw(){
+  if(!place())return 'off';
+  if(fn(typeof bossFightOn!=='undefined'?bossFightOn:null)&&bossFightOn())return 'boss';
+  if(typeof P==='undefined'||!P)return 'explore';
+  let n=0,elite=0,near=0;
+  if(Z.enemies)for(const e of Z.enemies){if(!e||e.dead||e.ally||!e.aggro)continue;const dx=e.x-P.x,dz=e.z-P.z,d2=dx*dx+dz*dz;
+   if(d2<324)near=1;if(d2<144){n++;if(e.rar>=2)elite=1;}}
+  if(n>=3||elite||S.t-S.lastAct<3)return 'combat';
+  if(near)return 'tension';
+  return 'explore';
+ }
+ function decide(dt){
+  const r=raw();
+  if(r==='off'||RANK[r]>=RANK[S.want]){S.want=r;S.down=0;return r;}
+  S.down+=dt;const h=HOLD[S.want]||1.5;
+  if(S.down>=h){S.want=RANK[r]<RANK[S.want]-1&&S.want!=='boss'?(S.want==='combat'?'tension':'explore'):r;S.down=0;}
+  return S.want;
+ }
+ /* ---- ses grafiği ---- */
+ function load(){
+  if(S.bufs||S.loading||S.fail||typeof AU==='undefined'||!AU||!AU.ctx||typeof fetch!=='function')return;
+  S.loading=1;const c=AU.ctx;
+  Promise.all(FILES.map(p=>fetch(p.slice(1)).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer();}).then(b=>new Promise((ok,no)=>{const q=c.decodeAudioData(b,ok,no);if(q&&q.then)q.then(ok,no);}))))
+   .then(bs=>{if(bs.some(b=>!b||b.duration<PAD+LEN))throw Error('kısa');S.bufs=bs;})
+   .catch(()=>{S.fail=1;})
+   .finally(()=>{S.loading=0;});
+ }
+ function out(){return typeof AU!=='undefined'&&AU?(AU.mus10||AU.m):null;}
+ function start(){
+  const c=AU.ctx;if(S.src||!S.bufs)return;
+  if(!S.mg){S.mg=c.createGain();S.mg.gain.value=MASTER;S.mg.connect(out());S.g=S.bufs.map(()=>{const g=c.createGain();g.gain.value=0;g.connect(S.mg);return g;});}
+  const when=c.currentTime+.06;
+  S.src=S.bufs.map((b,i)=>{const s=c.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=PAD;s.loopEnd=PAD+LEN;s.connect(S.g[i]);s.start(when,PAD);return s;});
+  S.started=1;
+ }
+ function stop(){if(!S.src)return;for(const s of S.src){try{s.stop();s.disconnect();}catch(e){}}S.src=null;}
+ function mix(st){
+  const c=AU.ctx,v=MIX[st]||MIX.off,now=c.currentTime;
+  for(let i=0;i<4;i++){const g=S.g[i].gain,up=v[i]>g.value;g.setTargetAtTime(v[i],now,up?(st==='boss'?.35:.6):1.4);}
+ }
+ function classicBoss(on){
+  try{if(typeof MU6==='undefined'||!MU6||!MU6.b||!MU6.bOn)return;const c=AU.ctx;
+   if(on){if(MU6.b.paused){MU6.b.play().catch(()=>{});}if(MU6.bg)MU6.bg.gain.setTargetAtTime(.5,c.currentTime,.5);}
+   else{if(MU6.bg)MU6.bg.gain.setTargetAtTime(0,c.currentTime,.3);if(!MU6.b.paused&&!MU6.k603)MU6.k603=setTimeout(()=>{MU6.k603=0;if(active())MU6.b.pause();},900);}
+  }catch(e){}
+ }
+ function step(dt){
+  if(typeof AU==='undefined'||!AU||!AU.ctx)return;
+  if(mode()==='katmanli'&&!low())load();
+  const act=active();
+  if(!act){if(S.src){mix('off');S.offT+=dt;if(S.offT>2.5)stop();}classicBoss(true);S.state='off';return;}
+  if(S.mg&&fn(typeof volRoute10!=='undefined'?volRoute10:null))volRoute10(S.mg);
+  const st=decide(dt);
+  if(st==='off'){if(S.src){if(S.state!=='off')mix('off');S.offT+=dt;if(S.offT>4)stop();}S.state='off';return;}
+  S.offT=0;if(!S.src)start();
+  if(st!==S.state){S.state=st;mix(st);}
+  classicBoss(false);
+ }
+ if(typeof dmusWant==='function'){const _w=dmusWant;dmusWant=function(){return _w.apply(this,arguments)&&!active();};}
+ if(typeof ON!=='undefined'){
+  ON.add('hit',()=>{S.lastAct=S.t;},-120,'km603');
+  ON.add('hurt',()=>{S.lastAct=S.t;return undefined;},-999,'km603');
+ }
+ if(typeof XTICK!=='undefined')XTICK.push(dt=>{S.t+=dt;S.tick+=dt;if(S.tick<.15)return;const d=S.tick;S.tick=0;try{step(d);}catch(e){}});
+ /* ---- ayar satırı ---- */
+ if(typeof setHTML==='function'){const _sh=setHTML;setHTML=function(){
+  const v=mode(),b=(x,t)=>`<button class="btn sm${v===x?' pri':''}" data-mus603="${x}">${t}</button>`;
+  return _sh.apply(this,arguments)+`<div class="clw"><div class="row">${T16('Zindan müziği','Dungeon music')} ${b('katmanli',T16('katmanlı','layered'))}${b('klasik',T16('klasik','classic'))}</div></div>`;};}
+ if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',ev=>{
+  const t=ev.target&&ev.target.closest&&ev.target.closest('[data-mus603]');if(!t)return;
+  SET.mus603=t.dataset.mus603;saveSet();try{if(fn(typeof dmusSync!=='undefined'?dmusSync:null))dmusSync();}catch(e){}if(typeof renderPanel==='function')renderPanel();
+ });
+ return {S,MIX,PAD,LEN,raw,decide,step,active,mode};
 })();
 
 })();
