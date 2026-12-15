@@ -9,7 +9,12 @@
  style.textContent=`
  body.ashQuiet #hud :is(#bInv,#bSk,#bPas,#bSet,#pxy,#lvS){display:none!important}
  body.ashQuiet #kmver{display:none!important}
- html body.ashQuiet #drwb10#drwb10{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+ html body.ashQuiet #drwb10#drwb10{width:48px!important;height:44px!important;min-width:48px!important;min-height:44px!important;align-content:center;gap:2px;border-radius:7px!important}
+ html body.ashQuiet #drwb10#drwb10 svg{width:17px!important;height:17px!important}
+ #drwb10 .ashDrawerLabel{display:none}
+ body.ashQuiet #drwb10 .ashDrawerLabel{display:block;font:650 9px/1 system-ui,sans-serif;color:#eedcb7;pointer-events:none}
+ .ashQuietMenu .ashMenuHeading{font-size:12px;color:#d0bb91;margin:2px 0 0}
+ .ashQuietMenu .ashMenuPref{margin-top:3px}
  .ashQuietMenu{display:grid;gap:10px;margin:0 auto;padding:4px 2px 14px;width:min(100%,780px);box-sizing:border-box}
  .ashQuietMenu input,.ashQuietMenu button,.ashQuietMenu summary{touch-action:manipulation}
  .ashQuietMenu .hq26{margin:0;box-sizing:border-box;min-height:42px}
@@ -48,14 +53,18 @@
   let h=`<div class="ashQuietMenu"><input id="hq26" class="hq26" type="text" aria-label="${T16('Menüde ara','Search the menu')}" placeholder="${T16('Bir şey ara: eşya, görev, ses…','Find gear, quests or sound…')}" value="${esc(HB26.q)}" autocomplete="off">`;
   if(q){const results=unique([...all,...extras]).filter(x=>fold(x[2]+' '+x[3]).includes(q));h+=results.length?grid(results):'<p>'+T16('Sonuç yok. Başka bir kelime dene.','No results. Try another word.')+'</p>';}
   else{
-   h+=grid(quick.map(id=>all.find(x=>x[0]===id)).filter(Boolean));
+   h+='<p class="ashMenuHeading">'+T16('Hızlı erişim','Quick access')+'</p>';
+   const shortcuts=quick.map(id=>all.find(x=>x[0]===id)).filter(Boolean);
+   if(Z?.kind==='dungeon')shortcuts.push(extras.find(x=>x[0]==='ash:portal'));
+   h+=grid(shortcuts);
+   h+='<p class="ashMenuHeading">'+T16('Diğer menüler','More menus')+'</p>';
    for(const [key,name,items] of HUB26){
     const rest=unique(items.filter(([id])=>!quick.includes(id)&&hubOk26(id)));
     if(rest.length)h+=`<details data-ash-section="${key}"${expanded.has(key)?' open':''}><summary>${name}</summary>${grid(rest)}</details>`;
    }
-   h+=`<details data-ash-section="tools"${expanded.has('tools')?' open':''}><summary>${T16('Diğer işlemler','Other actions')}</summary>${grid(extras)}</details>`;
+   h+=`<details data-ash-section="tools"${expanded.has('tools')?' open':''}><summary>${T16('Kısayollar ve sürüm','Shortcuts & version')}</summary>${grid(extras.filter(x=>Z?.kind!=='dungeon'||x[0]!=='ash:portal'))}</details>`;
   }
-  return h+choice()+'</div>';
+  return h+'<details class="ashMenuPref"><summary>'+T16('HUD görünümü','HUD appearance')+'</summary>'+choice()+'</details></div>';
  };
  const open=hubOpen26;
  hubOpen26=function(id){

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 const audioWake=fs.readFileSync(new URL('./audio-wake.js',import.meta.url),'utf8');
+const settingsHome=fs.readFileSync(new URL('./settings-home.js',import.meta.url),'utf8');
 const quietTown=fs.readFileSync(new URL('./quiet-town.js',import.meta.url),'utf8');
 const quietMenu=fs.readFileSync(new URL('./quiet-menu.js',import.meta.url),'utf8');
 const occlusionCutout=fs.readFileSync(new URL('./occlusion-cutout.js',import.meta.url),'utf8');
@@ -81,6 +82,9 @@ for(const [a,b] of [
  if(s.split(a).length!==2)throw new Error('Local town labels hook changed: '+a);
  s=s.replace(a,b);
 }
+const oldDrawer="b.setAttribute('aria-label','Menü');b.textContent='☰';\n  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();drwToggle10();});";
+if(s.split(oldDrawer).length!==2)throw new Error('HUD drawer entry changed');
+s=s.replace(oldDrawer,()=>"b.setAttribute('aria-label',T16('Menü','Menu'));b.type='button';b.textContent='☰';\n  const label=document.createElement('span');label.className='ashDrawerLabel';label.setAttribute('aria-hidden','true');label.textContent=T16('Menü','Menu');b.append(label);\n  b.addEventListener('pointerdown',e=>e.stopPropagation());\n  b.addEventListener('click',e=>{e.stopPropagation();drwToggle10();});");
 const labelMove=once(/function labelPlace08\(el,x,y\)\{[^\n]+?\s*;\}/,'stable nameplate positioning');
 s=s.replace(labelMove[0],labelMove[0].replace('translate(-50%,-100%)`','translate(-50%,-100%)`+(el.classList.contains("kmNpcName")?" scale(.8)":"")'));
 // Replace only the legacy obstruction aura; combat auras and rings are untouched.
@@ -106,6 +110,6 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+partyQuality+endGame[0]);
+`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,s,{flag:'wx'});
