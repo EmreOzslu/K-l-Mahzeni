@@ -1,0 +1,68 @@
+# Ashbelow · 50 büyük iyileştirme
+
+15 Aralık, 04:48–12:48 TRT. 05:00–12:30 arası 16 yarım saatlik çalışma başlangıcı. Bu belge 50 maddelik iş sırasıdır, 50 işin tamamlandığına dair rapor değildir. Oyun kapsamı: Kül Şövalyesi ve Fırtına Cadısı oynanabilir; diğer altı sınıf korunur. Açık demo Mahzen 2'de biter. Kapalı beta girişi, kayıtlar, co-op kuralları, APK ve Play yayını değişmez. Öncelik: görünür ve test edilebilir iyileştirme. Durumlar: sırada, deneniyor, test geçti, yayında, bloklu. Eski FPS listesi [burada](performans-40.md); aynı düzeltmeyi iki kez sayma.
+
+## 1–10 · Performans ve oyunun açılması
+01. [ ] Sabit seed ve aynı kamera rotasında 60 düşmanlık önce/sonra kıyasını tekrarlanabilir yap; p95, p99 ve en uzun görünür kareyi ayrı raporla.
+02. [ ] GLB indirme, ayrıştırma, doku çözme ve ilk GPU yüklemesini ayrı zamanla; hangi evrenin takılmaya yol açtığını göster.
+03. [ ] Kasaba → mahzen → kasaba turunu on kez tekrarla; biriken geometri, doku ve olay dinleyicilerini sahipliğine göre ayır ve sızıntıyı düzelt.
+04. [ ] Aynı malzeme ve programın ön ısınma tekrarlarını temizle; ilk beceride oluşan uzun kare artarsa adayı tut.
+05. [ ] Gölgeler/efektler için GPU yükü ile oyun mantığı CPU yükünü ayrı ölç; aynı görünümü koruyan çizim isteği tekrarlarını azalt.
+06. [ ] Ekran çözünürlük yöneticisinin hızlı ileri-geri salınımını sınırlı ve simüle edilebilir bırak; manuel kaliteyi ve görünür uyarıları koru.
+07. [ ] Görünmeyen ekipman ikonlarını açılışta çözme; çanta açılışında ilk görünür satırın gecikmesini ayrıca test et.
+08. [ ] Alt sekmeden dönünce bütün kaynakları bir kareye yığmadan toparla; F3, ses ve kontrollerin dönmesini test et.
+09. [ ] Düşük bellek ve yavaş bağlantıda bölge açılışı sırasında en fazla bir aktif yük zinciri olsun; yeni istek eski bölgeye yazamasın.
+10. [ ] Düşük seviye Android, Safari ve masaüstü için ölçüm kılavuzu ve gerileme kapısı kur; fiziksel cihaz sonuçları yoksa bunu açık yaz.
+
+## 11–20 · Dövüş ve animasyon
+11. [ ] Şövalye temel kombosu için taban ayağın sabitliği, kalça-omuz sırası, iki elli temas ve toparlanış için yan yana ölçüm ekle.
+12. [ ] Şövalyenin duruş → koşu → fren → duruş geçişlerini ön/yan/arka kamerada düzelt; ayak kayması ve diz terslenmesini işaretle.
+13. [ ] Ağır kılıç hamlesini yüklenme, temas ve boşalma olarak ayır; silah izi gerçek oyun kılıcının ucunu takip etsin.
+14. [ ] Cadı temel atışında raket gibi savurma yerine ayak desteği ve gövdeden başlayan kontrollü bir hareket kullan; reaksiyon noktasını eşle.
+15. [ ] Cadının ateş, buz ve şimşeğini yalnız renkle değil animasyon silueti, hareket ritmi ve düşman tepkisiyle ayrıştır.
+16. [ ] Dash çıkışında yere oturma ve yönü yumuşak devralma; mesafe, dokunma başlangıcı ve dokunulmazlık süresi aynı.
+17. [ ] Yüksek darbede malzeme bazlı ses, kısa animasyon tepkisi ve görsel temas tek olaya bağlı olsun; sahte çift darbe olmasın.
+18. [ ] Duvar arkası veya vurulmayan hedeflerde isabet efekti çıkmasın; ıskalama ile gerçek teması iki sınıfta test et.
+19. [ ] Atölyede klibi değil, gerçek oyundaki iskelete işlenmiş kareyi aç ve referans ile yan yana göster.
+20. [ ] Çevrimiçi dash, takla, sınıf ve beceri geçişlerini iki ayrı istemcide aynı olay kimliğiyle eşle; kayıp paket ve yeniden bağlanmayı dene.
+
+## 21–30 · İlk beş mahzen ve tekrar oynanış
+21. [ ] Mahzen 1'de Thyra'nın tek eylemli yönlendirmesi; kuyu, ilk düşman ve çıkış hedefleri sırayla belirginleşsin.
+22. [ ] Mahzen 1'de iki sınıfın aynı odada farklı çözdüğü dövüş provası; boş ekran metni yerine iz ve ortam ipucu kullan.
+23. [ ] Erken sandık sonunda gerçekten giyilebilen başlangıç eşyası ve temiz karşılaştırma; ögeyi zorla giydirme.
+24. [ ] Mahzen 2 ters kül ve siper seçimini ayır; zemin gürültüsünü azaltırken gerçek tehlike kenarını koru.
+25. [ ] Mahzen 2 sonundaki erişim panelinin yeni klasikte de yalnız kat tamamlanınca geldiğini test et; izin veya kayıt değiştirme.
+26. [ ] Mahzen 3 Tartıhane’de kısa zorlu yol veya muhafızlı yük rotası; tekrarda gerekçe değişsin, ödül şişmesin.
+27. [ ] Mahzen 4 Çatlak Kapak’ta zararsız öğretici tuzak ve okunur ikinci kullanım; ışık bir karar olsun, zorunlu ceza olmasın.
+28. [ ] Mahzen 5 patronuna aynı davranışın renk değişimi değil ayrı hazırlık, karşılık ve soluklanma ritimleri ver.
+29. [ ] Aynı katta oynanışa yeni karar getiren iki karşılaşma varyantı; gereksiz düşman yoğunluğu ekleme.
+30. [ ] Dinlenme Taşı defterine, karakterin takılı becerilerinden doğan iki gerçek taktik ve bir spoiler’sız bölge ipucu bağla.
+
+## 31–40 · Eşya, görünüm, ses ve kimlik
+31. [ ] Seviye 10/50/100 full setleri iki sınıf için siluet, malzeme ve ek parça farklarıyla aynı pozda karşılaştır.
+32. [ ] Şövalyede yumuşak dövme plakalar ve deriyi, Cadıda fırtına dokusu ve işlemeyi ayrı tut; aynı metalik griyi tekrar etme.
+33. [ ] Boyun-pelerin bağlantısını gövdeye al; koşu, dönüş ve dash boyunca boşluk/kesişim kontrolü.
+34. [ ] Alt takım ve botu ana zırhla eşle; diz kırılımı koşu ve eğilmede zırh siluetini bozmasın.
+35. [ ] Yeni el boyaması PNG’nin doğru eşya ile çanta, düşüş ve karşılaştırmada aynı envanter kimliğini kullandığını kontrol et.
+36. [ ] Turuncu ve bronz düşüşte rengi kapatsak da ses ve çerçeveden sınıfı okunur kıl; oranları değiştirme.
+37. [ ] Kılıç-çelik, kılıç-taş, ağır darbe ve büyü teması için kısa, tok, ayrı ses aileleri; yalnız lisansı doğrulanan varlıklar.
+38. [ ] Cadı ateş ve uzun yankıyı katmanla; konuşma ve kritik düşman işareti üstünü örterse sönümle.
+39. [ ] Oyuncunun eylemini reddetme, yetersiz mana ve başarılmış etkileşim için birbirine karışmayan kısa sesler.
+40. [ ] Şehir ambiyansını mahalleye göre dağıt; kısık ses ve sessiz modda ana işaretler doğru çalışsın.
+
+## 41–50 · Mobil kullanım, şehir ve çevrimiçi güven
+41. [ ] Envanterde mobil başparmak mesafesinde giy-karşılaştır, nadirlik ve sırala akışını tek panelde kullan; mevcut filtre ve ayarları silme.
+42. [ ] Etkileşim, dash ve sosyal düğmenin kısa yatay ekranlarda yalnız görünümde değil temas alanında da çakışmadığını doğrula.
+43. [ ] Düşük canı HUD’ı büyütmeden bar kenarı, kısa darbe ve renk dışı simgeyle okunur kıl; azaltılmış hareket ayarı korunmalı.
+44. [ ] Bölge işlevlerini kuyu çevresine yığmak yerine mevcut tabela ve mahalle landmark’larıyla göster; isim kalabalığını artırma.
+45. [ ] Şehirdeki kullanıcı çekmecesini ilk beş işle sınırlı başlat ama her eski yolu arama veya alt kategoriden erişilebilir tut.
+46. [ ] Dokunma → klavye geçişinde hayalet basış, yarım kalan hareket ve kayıp odak testleri; tek fiziksel giriş çift komut üretmesin.
+47. [ ] Çevrimiçi listede mahzendeki oyuncu görünür ama davetsiz konumu/odasına erişilmez; liste ve geçiş durumunu iki istemcide izle.
+48. [ ] Geçici ağ kesintisinden sonra aynı bölge ve ekipman görünümü; eski dash, efekt ve kişi simgesi yeniden tetiklenmesin.
+49. [ ] Sürüm bildirimi geldiğinde henüz kaydedilmemiş seansın üstüne yeniden yükleme yapma; güvenli devam/yükleme seçeneğini göster.
+50. [ ] Son turda mahzen geçişi, sandık, eşya giyme, sekme-ses, Google giriş ve iki istemcili şehir akışını kanıtlarıyla ayır; APK ve gerçek cihaz doğrulaması olmayanı açık bırak.
+
+## Yayın günlüğü
+
+- Başlangıç: 21/40 ayrı FPS iyileştirmesi kapalı web betasında doğrulandı; 60 ek düşmanla yazılım çizici provası var. Bu yeni 50 maddenin başarı sayacı sıfırdan başlar.
+- Yeni kayıt biçimi: saat · iş numarası · durum · test ve ölçüm · commit/CI · kalan risk.
