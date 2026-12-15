@@ -454,7 +454,7 @@ function start557(z,G){const e=G.e,B=G.B;G.st=1;G.t=0;G.cd=2.2;e.aggro=true;try{
  else try{bossCard(B.n,B.sub,B.col);}catch(_){}
  say(B.n,[B.say],'#'+B.col.toString(16).padStart(6,'0'));}
 function reset557(z,G){const e=G.e;clearHask557(z,G);G.st=0;G.ph=0;G.cd=2.5;G.cw=0;G.rg=0;G.rain=0;
- if(z.sealed){for(const i of z.sealed)z.grid[i]=0;for(const m of z.sealM||[])z.group.remove(m);z.sealed=null;z.sealM=null;document.body.classList.remove('bossroom');}
+ if(z.sealed)clearBossSeal57(z);z.sealRecover57=0;z.sealRetry57=0;
  if(z.bossE===e)z.bossE=null;e.hp=e.max;e.aggro=false;e.x=G.x0;e.z=G.z0;e.spd=G.spd0;}
 /* Hask: yer yarığı ve şok halkası; %65'te çan çalar, lahitler açılır; %35'te kül yağar */
 function toll557(z,G,staged=false){const e=G.e;sfx('bell');G.bellA=1;
@@ -510,6 +510,8 @@ function fight557(z,G,dt){const e=G.e,A=z.arena;
  if(z.floor===1&&!dt&&haskSolo557(z))return;
  if(G.hask557&&!haskSolo557(z)){clearHask557(z,G);G.legacy557=1;}
  if(!G.st){const dp=dist(P.x,P.z,A.x,A.z);if(dp<A.r-2||e.hp<e.max||(e.aggro&&dp<A.r+3))start557(z,G);return;}
+ // A ranged pull can start the fight before the player steps inside.
+ if(!NET.on&&!z.sealed&&!z.sealRecover57&&dist(P.x,P.z,A.x,A.z)<A.r-1)bossSeal(z);
  G.t+=dt;const f=e.hp/e.max;
  if(z.floor===1){if(haskSolo557(z)&&!G.legacy557)playHask557(z,G,dt);else hask557(z,G,e,f,dt);}
  else gisli557(z,G,e,f,dt);}

@@ -19818,32 +19818,130 @@ function bossRoomEnter(pz){if(!pz||pz!==Z||!pz.lord||pz.lord.dead||pz.lordEnter5
 /* 2) Ortak boss odası akışı: arenaya adım atınca kapı mühürlenir, kart gelir, boss doğar */
 let _sealDom57=null;
 function syncSealDom57(on){if(on!==_sealDom57){_sealDom57=on;document.body.classList.toggle('bossroom',on);}}
-XTICK.push(()=>{syncSealDom57(!!(Z&&Z.sealed));if(!Z||!Z.arena||!P||P.dead||MODE!=='play')return;const inA=dist(P.x,P.z,Z.arena.x,Z.arena.z)<Z.arena.r-2.2;
- if(Z.lordArena&&Z.lordWait&&inA){Z.lordWait=0;bossSeal(Z);const L=Z.lord.L;bossCard(L.n,'Kat Lordu · '+(LD_ARCH[L.k]?LD_ARCH[L.k].n:''),L.c);Z.lordAt57=performance.now()+1600;}
- if(Z.boss&&!Z.lordArena&&Z.bossOn&&!Z.sealed&&Z.bossE&&!Z.bossE.dead){bossSeal(Z);const b=BOSS[ACTS[Z.act].boss];bossCard(b?b.n:T16('Patron','Boss'),T16('Bölge Patronu','Region boss')+' · '+ACTS[Z.act].n,0xff4020,Z.bossE);}
- if(Z.lordArena){
-  // Keep both deadlines on the arena. A town visit must not discard a pending spawn or exit.
-  const now=performance.now(),l=Z.lord;
-  if(Z.lordAt57&&now>=Z.lordAt57&&inA){Z.lordAt57=0;if(l&&!l.e&&!l.dead)lordSpawn(Z);}
-  if(Z.lordExitAt57&&now>=Z.lordExitAt57&&l?.dead&&!Z.sealed&&!Z.exitDone){
-   const kind=Z.floor<MAXFLOOR?'bossexit':'town';
-   const it=addExit(Z,Z.arena.x,Z.arena.z,kind);
+XTICK.push(()=>{
+ const z=Z,p=P;syncSealDom57(!!z?.sealed);
+ if(!z?.arena||!p||MODE!=='play')return;
+ if(p.dead){if(z.sealed){clearBossSeal57(z);z.sealRecover57=1;}return;}
+ const now=performance.now(),a=z.arena,inA=dist(p.x,p.z,a.x,a.z)<a.r-2.2;
+ if(z.lordArena&&z.lordWait&&inA){
+  z.lordWait=0;bossSeal(z);const L=z.lord.L;
+  bossCard(L.n,'Kat Lordu · '+(LD_ARCH[L.k]?LD_ARCH[L.k].n:''),L.c);z.lordAt57=now+1600;
+ }
+ if(z.boss&&!z.lordArena&&z.bossOn&&z.bossE&&!z.bossE.dead&&inA){
+  if(!z.sealed)bossSeal(z);
+  if(!z.bossCard57){z.bossCard57=1;const b=BOSS[ACTS[z.act].boss];
+   bossCard(b?b.n:T16('Patron','Boss'),T16('Bölge Patronu','Region boss')+' · '+ACTS[z.act].n,0xff4020,z.bossE);}
+ }
+ if(z.lordArena){
+  const l=z.lord;
+  if(z.lordAt57&&now>=z.lordAt57&&inA){z.lordAt57=0;if(l&&!l.e&&!l.dead){lordSpawn(z);if(!l.e)z.lordAt57=now+500;}}
+  if(inA&&l?.e&&!l.dead&&!z.sealed)bossSeal(z);
+  if(l?.dead&&!z.sealed&&!z.exitDone&&!z.lordExitAt57)z.lordExitAt57=now+2500;
+  if(z.lordExitAt57&&now>=z.lordExitAt57&&l?.dead&&!z.sealed&&!z.exitDone){
+   const kind=z.floor<MAXFLOOR?'bossexit':'town',it=addExit(z,a.x,a.z,kind);
    it.label=kind==='town'?T16('Kasabaya dön','Return to town'):T16('Alt kata in','Descend');
-   Z.exitDone=1;Z.lordExitAt57=0;
+   z.exitDone=1;z.lordExitAt57=0;
    msg(T16('<b>Portal açıldı</b> · '+(kind==='town'?'kasabaya dön':'bir sonraki kata'),'<b>Portal opened</b> · '+(kind==='town'?'return to town':'next floor')));
   }
  }
- if(Z.sealed){const e=Z.lordArena?Z.lord&&Z.lord.e:Z.bossE;if((Z.lordArena&&Z.lord&&Z.lord.dead)||(e&&e.dead&&!Z.lordArena)){bossUnseal(Z);}
-  /* mühür içinde kal: dışarı çıkış yok */if(!inA&&dist(P.x,P.z,Z.arena.x,Z.arena.z)>Z.arena.r+.5){const a=Math.atan2(P.z-Z.arena.z,P.x-Z.arena.x);P.x=Z.arena.x+Math.cos(a)*(Z.arena.r-1);P.z=Z.arena.z+Math.sin(a)*(Z.arena.r-1);}}});
-function bossSeal(z){if(z.sealed)return;z.sealed=[];const W=z.W,A=z.arena,cx=Math.floor(A.x),cy=Math.floor(A.z);
- const RR=Math.ceil(A.r+3);for(let y=cy-RR;y<=cy+RR;y++)for(let x=cx-RR;x<=cx+RR;x++){if(x<0||y<0||x>=W||y>=z.H)continue;const d=Math.hypot(x+.5-A.x,y+.5-A.z);if(d>A.r-.2&&d<A.r+2.2&&z.grid[y*W+x]===0){z.grid[y*W+x]=1;z.sealed.push(y*W+x);
-  const m=new THREE.Mesh(RG.box,new THREE.MeshStandardMaterial({color:0x200806,emissive:0xff3010,emissiveIntensity:.9,transparent:true,opacity:.85}));m.position.set(x+.5,1.2,y+.5);m.scale.set(.95,2.4,.95);z.group.add(m);(z.sealM=z.sealM||[]).push(m);}}
- sfx('b_seal');sfx('boom');shake(.7);hitstop(.12);flashFx(P.x,2,P.z,0xff3010,2.5,.4);try{ringFx(A.x,A.z,0xff3010,.4,A.r,1);}catch(e){}syncSealDom57(true);}
-function bossUnseal(z){if(!z.sealed)return;for(const i of z.sealed)z.grid[i]=0;for(const m of z.sealM||[])z.group.remove(m);z.sealed=null;z.sealM=null;syncSealDom57(false);
- sfx('door');banner('Mühür kırıldı','Mahzen açıldı');if(z.lordArena&&!z.exitDone&&!z.lordExitAt57)z.lordExitAt57=performance.now()+2500;}
+ if(z.sealed){
+  const e=z.lordArena?z.lord?.e:z.bossE;
+  if((z.lordArena&&z.lord?.dead)||(!z.lordArena&&e?.dead)){bossUnseal(z);return;}
+  if(sealParty57()||now>=(z.sealWatch57||0)){
+   z.sealWatch57=now+300;
+   if(!sealSafe57(z,null)){
+    clearBossSeal57(z);z.sealRecover57=1;
+    msg(T16('Arena geçidi açık kaldı. Karşılaşma sürüyor.','The arena passage stays open. The encounter continues.'));
+   }
+  }
+ }
+});
+/* Boss seals are temporary geometry, never a substitute for a valid arena. */
+const sealStep57=.25;
+function sealParty57(){return !!(NET.on&&(NET.peers?.length||!NET.host));}
+function sealCell57(z,b,cx,cy){
+ return cx>=0&&cy>=0&&cx<z.W&&cy<z.H&&z.grid[cy*z.W+cx]===0&&!b?.has(cy*z.W+cx);
+}
+function sealFits57(z,b,x,y,r){
+ if(!Number.isFinite(x)||!Number.isFinite(y))return false;
+ const x0=Math.floor(x-r),x1=Math.floor(x+r),y0=Math.floor(y-r),y1=Math.floor(y+r);
+ return sealCell57(z,b,x0,y0)&&sealCell57(z,b,x1,y0)&&sealCell57(z,b,x0,y1)&&sealCell57(z,b,x1,y1);
+}
+function sealLine57(z,b,x,y,xx,yy,r){
+ const n=Math.max(1,Math.ceil(Math.max(Math.abs(xx-x),Math.abs(yy-y))/sealStep57));
+ for(let i=0;i<=n;i++){
+  const t=i/n;if(!sealFits57(z,b,x+(xx-x)*t,y+(yy-y)*t,r))return false;
+ }
+ return true;
+}
+function sealRoute57(z,b,x,y,tx,ty,r){
+ if(!sealFits57(z,b,x,y,r)||!sealFits57(z,b,tx,ty,r))return false;
+ const W=z.W,H=z.H,i0=Math.floor(y)*W+Math.floor(x),i1=Math.floor(ty)*W+Math.floor(tx);
+ if(i0===i1)return sealLine57(z,b,x,y,tx,ty,r);
+ const cx=Math.floor(x)+.5,cy=Math.floor(y)+.5,ex=Math.floor(tx)+.5,ey=Math.floor(ty)+.5;
+ if(!sealLine57(z,b,x,y,cx,cy,r)||!sealLine57(z,b,ex,ey,tx,ty,r))return false;
+ let mem=z.sealRoute57;
+ if(!mem||mem.seen.length!==W*H)mem=z.sealRoute57={seen:new Uint8Array(W*H),q:new Int32Array(W*H)};
+ const seen=mem.seen,q=mem.q;seen.fill(0);let read=0,write=0;seen[i0]=1;q[write++]=i0;
+ while(read<write){
+  const i=q[read++],a=i%W,c=(i/W)|0;
+  for(let dir=0;dir<4;dir++){
+   const nx=a+(dir===0?1:dir===1?-1:0),ny=c+(dir===2?1:dir===3?-1:0),k=ny*W+nx;
+   if(nx<0||ny<0||nx>=W||ny>=H||seen[k]||!sealLine57(z,b,a+.5,c+.5,nx+.5,ny+.5,r))continue;
+   if(k===i1)return true;
+   seen[k]=1;q[write++]=k;
+  }
+ }
+ return false;
+}
+function sealSafe57(z,b){
+ const A=z.arena,l=z.lordArena?z.lord:null,e=l?.e||z.bossE||z.g557?.e;
+ if(!A||P.dead||sealParty57())return false;
+ if(b&&Math.hypot(P.x-A.x,P.z-A.z)>=A.r-.65)return false;
+ if(!e&&!l)return false;
+ // Check the actual player-to-target path after applying the proposed walls,
+ // not just distance to the room's center. Keep protected phase totems in reach.
+ const q=e||l;
+ if(q.dead||!sealRoute57(z,b,P.x,P.z,q.x,q.z,.32))return false;
+ for(const t of e?.ltot||[])if(!t.dead&&!sealRoute57(z,b,P.x,P.z,t.x,t.z,.32))return false;
+ return true;
+}
+function bossSeal(z){
+ if(z!==Z||!P||!z?.arena||!z.grid||z.sealed||z.sealRecover57||sealParty57())return false;
+ const now=performance.now();if(now<(z.sealRetry57||0))return false;
+ z.sealRetry57=now+250;
+ const {W,H,arena:A}=z,cx=Math.floor(A.x),cy=Math.floor(A.z),RR=Math.ceil(A.r+3),cells=[];
+ for(let y=Math.max(0,cy-RR);y<=Math.min(H-1,cy+RR);y++)for(let x=Math.max(0,cx-RR);x<=Math.min(W-1,cx+RR);x++){
+  const d=Math.hypot(x+.5-A.x,y+.5-A.z),i=y*W+x;
+  if(d>A.r-.2&&d<A.r+2.2&&z.grid[i]===0)cells.push(i);
+ }
+ if(!cells.length||!sealSafe57(z,new Set(cells)))return false;
+ z.sealed=cells;z.sealM=[];z.sealWatch57=now+250;
+ const mat=new THREE.MeshStandardMaterial({color:0x200806,emissive:0xff3010,emissiveIntensity:.9,transparent:true,opacity:.85});
+ for(const i of cells){
+  z.grid[i]=1;const m=new THREE.Mesh(RG.box,mat);
+  m.position.set(i%W+.5,1.2,Math.floor(i/W)+.5);m.scale.set(.95,2.4,.95);z.group.add(m);z.sealM.push(m);
+ }
+ z.sealMat57=mat;
+ sfx('b_seal');sfx('boom');shake(.7);hitstop(.12);flashFx(P.x,2,P.z,0xff3010,2.5,.4);
+ try{ringFx(A.x,A.z,0xff3010,.4,A.r,1);}catch(e){}
+ syncSealDom57(true);return true;
+}
+function clearBossSeal57(z){
+ if(!z.sealed)return false;
+ for(const i of z.sealed)if(z.grid[i]===1)z.grid[i]=0;
+ for(const m of z.sealM||[])z.group.remove(m);
+ z.sealMat57?.dispose();z.sealMat57=null;z.sealed=null;z.sealM=null;
+ if(z===Z)syncSealDom57(false);return true;
+}
+function bossUnseal(z){
+ if(!clearBossSeal57(z))return;
+ sfx('door');banner('Mühür kırıldı','Mahzen açıldı');
+ if(z.lordArena&&z.lord?.dead&&!z.exitDone&&!z.lordExitAt57)z.lordExitAt57=performance.now()+2500;
+}
 /* 3) Giriş kartı: sinematik şerit, isim, unvan, “BOSS ODASI” */
 function bossCard(n,sub,col){const c='#'+(col||0xff4020).toString(16).padStart(6,'0');let d=document.getElementById('bossin');if(d)d.remove();d=document.createElement('div');d.id='bossin';d.style.setProperty('--bc',c);
- d.innerHTML=`<div class="bar t"></div><div class="bar b"></div><div class="mid"><small>${T16('BOSS ODASI · KAPILAR MÜHÜRLENDİ','BOSS ROOM · DOORS SEALED')}</small><h1>${esc(n)}</h1><p>${esc(sub)}</p></div>`;document.body.appendChild(d);
+ d.innerHTML=`<div class="bar t"></div><div class="bar b"></div><div class="mid"><small>${Z?.sealed?T16('BOSS ODASI · KAPILAR MÜHÜRLENDİ','BOSS ROOM · DOORS SEALED'):T16('BOSS ODASI','BOSS ROOM')}</small><h1>${esc(n)}</h1><p>${esc(sub)}</p></div>`;document.body.appendChild(d);
  try{cine(2.6);}catch(e){}sfx('b_in');sfx('roar');setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3400);}
 function bossWipe(fn){const w=document.createElement('div');w.id='bwipe';document.body.appendChild(w);sfx('b_wipe');setTimeout(()=>{try{fn();}catch(e){console.error(e);}w.classList.add('out');},260);setTimeout(()=>w.remove(),700);}
 /* ölünce mühür kalkar */
@@ -21911,8 +22009,6 @@ function lkMerge10(a,b){const o=Object.assign({},a||{});for(const k in b){const 
 {const _ap=arenaApply;arenaApply=function(m){const r=_ap.apply(this,arguments);try{if(m&&m.done){const S=FEEL10.pvp;setTimeout(()=>{msg(`<b style="color:#ffd890">Arena özeti</b> · verilen hasar ${fmtN(Math.round(S.d))} · isabet ${S.h} · en yüksek vuruş ${fmtN(Math.round(S.mx))} · alınan ${fmtN(Math.round(S.tk))}`);},1200);}}catch(e){}return r;};}
 /* isim yanında bağlantı noktası */
 XTICK.push(()=>{if(!NET.on)return;for(const k in NET.remote){const r=NET.remote[k];if(!r.el)continue;const ping=NET.host?((NET.peers.find(p=>p.pid===r.i)||{}).ping):(NET.pings&&NET.pings[r.i]!=null?NET.pings[r.i]:(r.i===0?NET.ping:null));const c=ping==null?'':ping<90?'g':ping<180?'y':'r';if(r.el.dataset.pq!==c){r.el.dataset.pq=c;}}});
-/* geç gelen misafir: mühürlü patron arenasının dışında kalmasın */
-XTICK.push(dt=>{if(!NET.on||!Z||!Z.boss||!Z.arena||!Z.bossOn||P.dead)return;FEEL10.bt=(FEEL10.bt||0)-dt;if(FEEL10.bt>0)return;FEEL10.bt=1;const A=Z.arena;if(dist(P.x,P.z,A.x,A.z)>A.r+1.5&&Z.sealed&&Z.sealed.length){const a=Math.atan2(P.z-A.z,P.x-A.x);const fp=freeSpot(Z,A.x+Math.cos(a)*(A.r-2.5),A.z+Math.sin(a)*(A.r-2.5));if(fp){P.x=fp.x;P.z=fp.z;msg('Patron arenasına alındın');}}});
 /* ağ hataları oyunu durduran kutu yerine rozet */
 function netBadge10(t){let b=$('#nb10');if(!b){b=document.createElement('div');b.id='nb10';document.body.appendChild(b);}b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');}
 window.addEventListener('error',e=>{const m=String(e.message||'');if(NET&&NET.on&&/RTC|ICE|DataChannel|WebSocket|mqtt|SDP|peer/i.test(m)){e.preventDefault&&e.preventDefault();e.stopImmediatePropagation&&e.stopImmediatePropagation();netBadge10('Bağlantı dalgalandı · onarılıyor');}},true);
@@ -61881,13 +61977,55 @@ const KAT499=(()=>{
  document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-ar499]');if(!t)return;try{modalClose();}catch(e){}if(t.dataset.ar499!=='1')return;const p=Z&&Z.p499;if(!p||!p.risk)return;if(guestNet())send({o:'wq',w:'risk'});else startWave(p.risk.o,'risk');});
 
  /* ---------- 28+21 dalgalar (lider) ---------- */
- function startWave(o,kind){if(S.wv||!Z||!Z.p499)return;const risk=kind==='risk';S.wv={z:Z,o,risk,w:0,n:risk?4:3,t:1.2,L:[],tt:0};if(risk&&Z.p499.risk&&Z.p499.risk.it)Z.p499.risk.it.used=true;setSeal(o,1,risk);send({o:'ws',on:1,r:o.i,risk:risk?1:0});}
- function waveTick(dt){const W=S.wv;if(!W)return;if(Z!==W.z||!Z?.p499){S.wv=null;return;}W.t-=dt;W.tt+=dt;if(W.t>0&&W.tt<=240)return;let alive=0;for(let i=0;i<W.L.length;i++)if(!W.L[i].dead)alive++;
-  if(W.t<=0&&(alive===0||W.t<-40)){if(W.w>=W.n){endWave(1);return;}W.w++;W.t=1;const fm=fam(Z),r=W.o.r,n=4+Math.round(3*Z.p499.gd)+partyN()+(W.risk?2:0);
-   for(let i=0;i<n;i++){const q=randIn(Z,r,1.2);if(!q)continue;const el=W.risk&&chance(.25)?1:0;const e=spawnEnemy(Z,pick(fm),q.x,q.z,el,{aggro:true,hpMul:W.risk?1.35:1});if(e){W.L.push(e);try{smoke(q.x,.3,q.z,4,[.3,.25,.22],.6,.6);}catch(x){}}}
-   bigMsg(T(`Dalga ${W.w} / ${W.n}`,`Wave ${W.w} / ${W.n}`),'#ff8a3c');sfx('bell');send({o:'wm',w:W.w,n:W.n});}
-  if(W.tt>240)endWave(0);}
- function endWave(won){const W=S.wv;S.wv=null;if(!W||W.z!==Z)return;setSeal(W.o,0);send({o:'ws',on:0,r:W.o.i,won:won?1:0,risk:W.risk?1:0});if(won)reward(W.o,W.risk);}
+ function waveCanSeal499(o){
+  return !sealParty57()&&o.op.length>0&&!P.dead&&inR(o.r,P.x,P.z,.52)&&!blocked(P.x,P.z,.32);
+ }
+ function startWave(o,kind){
+  if(S.wv||!Z||!Z.p499)return;
+  const risk=kind==='risk',closed=waveCanSeal499(o);
+  S.wv={z:Z,o,risk,w:0,n:risk?4:3,t:1.2,L:[],tt:0,closed,check:0};
+  if(risk&&Z.p499.risk&&Z.p499.risk.it)Z.p499.risk.it.used=true;
+  if(closed)setSeal(o,1,risk);
+  else msg(T('Geçit açık · dalgaları yen','Passage open · beat the waves'));
+  send({o:'ws',on:1,open:closed?0:1,r:o.i,risk:risk?1:0});
+ }
+ function releaseWave499(){
+  const W=S.wv;if(W)W.closed=false;
+  if(!S.seal)return;
+  if(W&&!guestNet())send({o:'ws',on:0,r:W.o.i,won:0,risk:W.risk?1:0});
+  setSeal(S.seal.o,0);
+ }
+ function waveTick(dt){
+  const W=S.wv;if(!W)return;
+  if(Z!==W.z||!Z?.p499){S.wv=null;return;}
+  W.t-=dt;W.tt+=dt;
+  if(W.tt>240){endWave(0);return;}
+  W.check-=dt;
+  if(W.check<=0){
+   W.check=.30;
+   if(W.L.some(e=>!e.dead&&!Z.enemies.includes(e))){endWave(0);return;}
+   if(W.closed&&(sealParty57()||W.L.some(e=>!e.dead&&(
+    !inR(W.o.r,e.x,e.z,0)||!sealRoute57(Z,null,P.x,P.z,e.x,e.z,.32)))))releaseWave499();
+  }
+  if(W.t>0||W.L.some(e=>!e.dead))return;
+  if(W.w>=W.n){endWave(1);return;}
+  W.w++;W.t=1;W.L.length=0;const fm=fam(Z),r=W.o.r,n=4+Math.round(3*Z.p499.gd)+partyN()+(W.risk?2:0);
+  for(let i=0;i<n;i++){
+   const q=randIn(Z,r,1.2);if(!q)continue;
+   const el=W.risk&&chance(.25)?1:0;
+   const e=spawnEnemy(Z,pick(fm),q.x,q.z,el,{aggro:true,hpMul:W.risk?1.35:1});
+   if(e){W.L.push(e);try{smoke(q.x,.3,q.z,4,[.3,.25,.22],.6,.6);}catch(x){}}
+  }
+  // A wave that failed to spawn grants no victory or loot.
+  if(!W.L.length){endWave(0);return;}
+  bigMsg(T(`Dalga ${W.w} / ${W.n}`,`Wave ${W.w} / ${W.n}`),'#ff8a3c');sfx('bell');send({o:'wm',w:W.w,n:W.n});
+ }
+ function endWave(won){
+  const W=S.wv;S.wv=null;if(!W||W.z!==Z)return;
+  if(S.seal)setSeal(W.o,0);
+  send({o:'ws',on:0,r:W.o.i,won:won?1:0,risk:W.risk?1:0});
+  if(won)reward(W.o,W.risk);
+ }
  // The normal after() timer keeps original order/RNG, but zone switches clear TIMERS.
  // Keep only already-earned gear pending on its original floor object; a portal return re-arms it.
  const pendingGear=new WeakMap();
@@ -61975,8 +62113,18 @@ const KAT499=(()=>{
  /* ---------- kare denetimi (0,1 sn) ---------- */
  let acc=0;
  XTICK.push(dt=>{const z=Z;if(!z||!z.p499||z!==S.pz||MODE!=='play')return;const p=z.p499,c=kc(z);
-  /* mühür: içerideki oyuncu çıkamaz */
-  if(S.seal){const r=S.seal.o.r;S.seal.t+=dt;if(!S.seal.inside&&inR(r,P.x,P.z,.6))S.seal.inside=1;if(S.seal.inside){P.x=Math.min(r.x+r.w-.45,Math.max(r.x+.45,P.x));P.z=Math.min(r.y+r.h-.45,Math.max(r.y+.45,P.z));}if(S.seal.t>260)setSeal(S.seal.o,0);}
+  /* Clamp normal steps against the seal, never into solid terrain or across a room. */
+  if(S.seal){
+   const r=S.seal.o.r;S.seal.t+=dt;
+   if(P.dead||sealParty57()||!inR(r,P.x,P.z,-.9)||S.seal.t>260)releaseWave499();
+   else if(S.seal.inside){
+    const x=Math.min(r.x+r.w-.45,Math.max(r.x+.45,P.x)),y=Math.min(r.y+r.h-.45,Math.max(r.y+.45,P.z));
+    if(x!==P.x||y!==P.z){
+     if(blocked(x,y,.32))releaseWave499();
+     else{P.x=x;P.z=y;}
+    }
+   }
+  }
   if(S.tc>0)S.tc-=dt;
   /* 29 sis zamanlayıcı (yerel görsel; lider düşmanı çıkarır) */
   if(c.sis&&!z.safe268){S.ft+=dt;const lim=S.flim||300;if(S.ft>lim-60&&!S.fmsg){S.fmsg=1;msg(T('<b style="color:#c0a080">Kül sisi yükselmeye başladı</b> · katta fazla oyalanma','<b style="color:#c0a080">Ash fog is rising</b> · do not linger on this floor'));}if(S.ft>lim)S.fog=Math.min(1,(S.ft-lim)/60);}
@@ -62027,7 +62175,7 @@ const KAT499=(()=>{
    case'col':{const b=Z.brk.find(o=>o.kind==='sutun499'&&o.i499===m.i);if(b&&!b.dead){b.dead=1;Z.group.remove(b.g);colFall(b,m.a,0);}break;}
    case'ck':collapse(0);break;
    case'wq':if(NET.host&&m.w==='risk'&&P4.risk)startWave(P4.risk.o,'risk');break;
-   case'ws':if(!NET.host){const o=P4.L.find(q=>q.i===m.r);if(!o)break;if(m.on){setSeal(o,1,m.risk);if(m.risk&&P4.risk&&P4.risk.it)P4.risk.it.used=true;}else{setSeal(o,0);if(m.won)reward(o,m.risk);}}break;
+   case'ws':if(!NET.host){const o=P4.L.find(q=>q.i===m.r);if(!o)break;if(m.on){if(!m.open&&!sealParty57()&&waveCanSeal499(o))setSeal(o,1,m.risk);if(m.risk&&P4.risk&&P4.risk.it)P4.risk.it.used=true;}else{if(S.seal)setSeal(o,0);if(m.won)reward(o,m.risk);}}break;
    case'wm':if(!NET.host)bigMsg(T(`Dalga ${m.w} / ${m.n}`,`Wave ${m.w} / ${m.n}`),'#ff8a3c');break;
    case'am':if(!NET.host)ambushFx();break;
    case'sl':if(!NET.host){const S2=new Set(m.n);for(const e of Z.enemies)if(S2.has(e.nid)){e.sl499=1;e.sp499=[e.x,e.z];}}break;
@@ -66315,7 +66463,7 @@ function start557(z,G){const e=G.e,B=G.B;G.st=1;G.t=0;G.cd=2.2;e.aggro=true;try{
  else try{bossCard(B.n,B.sub,B.col);}catch(_){}
  say(B.n,[B.say],'#'+B.col.toString(16).padStart(6,'0'));}
 function reset557(z,G){const e=G.e;clearHask557(z,G);G.st=0;G.ph=0;G.cd=2.5;G.cw=0;G.rg=0;G.rain=0;
- if(z.sealed){for(const i of z.sealed)z.grid[i]=0;for(const m of z.sealM||[])z.group.remove(m);z.sealed=null;z.sealM=null;document.body.classList.remove('bossroom');}
+ if(z.sealed)clearBossSeal57(z);z.sealRecover57=0;z.sealRetry57=0;
  if(z.bossE===e)z.bossE=null;e.hp=e.max;e.aggro=false;e.x=G.x0;e.z=G.z0;e.spd=G.spd0;}
 /* Hask: yer yarığı ve şok halkası; %65'te çan çalar, lahitler açılır; %35'te kül yağar */
 function toll557(z,G,staged=false){const e=G.e;sfx('bell');G.bellA=1;
@@ -66371,6 +66519,8 @@ function fight557(z,G,dt){const e=G.e,A=z.arena;
  if(z.floor===1&&!dt&&haskSolo557(z))return;
  if(G.hask557&&!haskSolo557(z)){clearHask557(z,G);G.legacy557=1;}
  if(!G.st){const dp=dist(P.x,P.z,A.x,A.z);if(dp<A.r-2||e.hp<e.max||(e.aggro&&dp<A.r+3))start557(z,G);return;}
+ // A ranged pull can start the fight before the player steps inside.
+ if(!NET.on&&!z.sealed&&!z.sealRecover57&&dist(P.x,P.z,A.x,A.z)<A.r-1)bossSeal(z);
  G.t+=dt;const f=e.hp/e.max;
  if(z.floor===1){if(haskSolo557(z)&&!G.legacy557)playHask557(z,G,dt);else hask557(z,G,e,f,dt);}
  else gisli557(z,G,e,f,dt);}

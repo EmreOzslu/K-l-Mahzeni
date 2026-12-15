@@ -196,13 +196,55 @@ const KAT499=(()=>{
  document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-ar499]');if(!t)return;try{modalClose();}catch(e){}if(t.dataset.ar499!=='1')return;const p=Z&&Z.p499;if(!p||!p.risk)return;if(guestNet())send({o:'wq',w:'risk'});else startWave(p.risk.o,'risk');});
 
  /* ---------- 28+21 dalgalar (lider) ---------- */
- function startWave(o,kind){if(S.wv||!Z||!Z.p499)return;const risk=kind==='risk';S.wv={z:Z,o,risk,w:0,n:risk?4:3,t:1.2,L:[],tt:0};if(risk&&Z.p499.risk&&Z.p499.risk.it)Z.p499.risk.it.used=true;setSeal(o,1,risk);send({o:'ws',on:1,r:o.i,risk:risk?1:0});}
- function waveTick(dt){const W=S.wv;if(!W)return;if(Z!==W.z||!Z?.p499){S.wv=null;return;}W.t-=dt;W.tt+=dt;if(W.t>0&&W.tt<=240)return;let alive=0;for(let i=0;i<W.L.length;i++)if(!W.L[i].dead)alive++;
-  if(W.t<=0&&(alive===0||W.t<-40)){if(W.w>=W.n){endWave(1);return;}W.w++;W.t=1;const fm=fam(Z),r=W.o.r,n=4+Math.round(3*Z.p499.gd)+partyN()+(W.risk?2:0);
-   for(let i=0;i<n;i++){const q=randIn(Z,r,1.2);if(!q)continue;const el=W.risk&&chance(.25)?1:0;const e=spawnEnemy(Z,pick(fm),q.x,q.z,el,{aggro:true,hpMul:W.risk?1.35:1});if(e){W.L.push(e);try{smoke(q.x,.3,q.z,4,[.3,.25,.22],.6,.6);}catch(x){}}}
-   bigMsg(T(`Dalga ${W.w} / ${W.n}`,`Wave ${W.w} / ${W.n}`),'#ff8a3c');sfx('bell');send({o:'wm',w:W.w,n:W.n});}
-  if(W.tt>240)endWave(0);}
- function endWave(won){const W=S.wv;S.wv=null;if(!W||W.z!==Z)return;setSeal(W.o,0);send({o:'ws',on:0,r:W.o.i,won:won?1:0,risk:W.risk?1:0});if(won)reward(W.o,W.risk);}
+ function waveCanSeal499(o){
+  return !sealParty57()&&o.op.length>0&&!P.dead&&inR(o.r,P.x,P.z,.52)&&!blocked(P.x,P.z,.32);
+ }
+ function startWave(o,kind){
+  if(S.wv||!Z||!Z.p499)return;
+  const risk=kind==='risk',closed=waveCanSeal499(o);
+  S.wv={z:Z,o,risk,w:0,n:risk?4:3,t:1.2,L:[],tt:0,closed,check:0};
+  if(risk&&Z.p499.risk&&Z.p499.risk.it)Z.p499.risk.it.used=true;
+  if(closed)setSeal(o,1,risk);
+  else msg(T('Geçit açık · dalgaları yen','Passage open · beat the waves'));
+  send({o:'ws',on:1,open:closed?0:1,r:o.i,risk:risk?1:0});
+ }
+ function releaseWave499(){
+  const W=S.wv;if(W)W.closed=false;
+  if(!S.seal)return;
+  if(W&&!guestNet())send({o:'ws',on:0,r:W.o.i,won:0,risk:W.risk?1:0});
+  setSeal(S.seal.o,0);
+ }
+ function waveTick(dt){
+  const W=S.wv;if(!W)return;
+  if(Z!==W.z||!Z?.p499){S.wv=null;return;}
+  W.t-=dt;W.tt+=dt;
+  if(W.tt>240){endWave(0);return;}
+  W.check-=dt;
+  if(W.check<=0){
+   W.check=.30;
+   if(W.L.some(e=>!e.dead&&!Z.enemies.includes(e))){endWave(0);return;}
+   if(W.closed&&(sealParty57()||W.L.some(e=>!e.dead&&(
+    !inR(W.o.r,e.x,e.z,0)||!sealRoute57(Z,null,P.x,P.z,e.x,e.z,.32)))))releaseWave499();
+  }
+  if(W.t>0||W.L.some(e=>!e.dead))return;
+  if(W.w>=W.n){endWave(1);return;}
+  W.w++;W.t=1;W.L.length=0;const fm=fam(Z),r=W.o.r,n=4+Math.round(3*Z.p499.gd)+partyN()+(W.risk?2:0);
+  for(let i=0;i<n;i++){
+   const q=randIn(Z,r,1.2);if(!q)continue;
+   const el=W.risk&&chance(.25)?1:0;
+   const e=spawnEnemy(Z,pick(fm),q.x,q.z,el,{aggro:true,hpMul:W.risk?1.35:1});
+   if(e){W.L.push(e);try{smoke(q.x,.3,q.z,4,[.3,.25,.22],.6,.6);}catch(x){}}
+  }
+  // A wave that failed to spawn grants no victory or loot.
+  if(!W.L.length){endWave(0);return;}
+  bigMsg(T(`Dalga ${W.w} / ${W.n}`,`Wave ${W.w} / ${W.n}`),'#ff8a3c');sfx('bell');send({o:'wm',w:W.w,n:W.n});
+ }
+ function endWave(won){
+  const W=S.wv;S.wv=null;if(!W||W.z!==Z)return;
+  if(S.seal)setSeal(W.o,0);
+  send({o:'ws',on:0,r:W.o.i,won:won?1:0,risk:W.risk?1:0});
+  if(won)reward(W.o,W.risk);
+ }
  // The normal after() timer keeps original order/RNG, but zone switches clear TIMERS.
  // Keep only already-earned gear pending on its original floor object; a portal return re-arms it.
  const pendingGear=new WeakMap();
@@ -290,8 +332,18 @@ const KAT499=(()=>{
  /* ---------- kare denetimi (0,1 sn) ---------- */
  let acc=0;
  XTICK.push(dt=>{const z=Z;if(!z||!z.p499||z!==S.pz||MODE!=='play')return;const p=z.p499,c=kc(z);
-  /* mühür: içerideki oyuncu çıkamaz */
-  if(S.seal){const r=S.seal.o.r;S.seal.t+=dt;if(!S.seal.inside&&inR(r,P.x,P.z,.6))S.seal.inside=1;if(S.seal.inside){P.x=Math.min(r.x+r.w-.45,Math.max(r.x+.45,P.x));P.z=Math.min(r.y+r.h-.45,Math.max(r.y+.45,P.z));}if(S.seal.t>260)setSeal(S.seal.o,0);}
+  /* Clamp normal steps against the seal, never into solid terrain or across a room. */
+  if(S.seal){
+   const r=S.seal.o.r;S.seal.t+=dt;
+   if(P.dead||sealParty57()||!inR(r,P.x,P.z,-.9)||S.seal.t>260)releaseWave499();
+   else if(S.seal.inside){
+    const x=Math.min(r.x+r.w-.45,Math.max(r.x+.45,P.x)),y=Math.min(r.y+r.h-.45,Math.max(r.y+.45,P.z));
+    if(x!==P.x||y!==P.z){
+     if(blocked(x,y,.32))releaseWave499();
+     else{P.x=x;P.z=y;}
+    }
+   }
+  }
   if(S.tc>0)S.tc-=dt;
   /* 29 sis zamanlayıcı (yerel görsel; lider düşmanı çıkarır) */
   if(c.sis&&!z.safe268){S.ft+=dt;const lim=S.flim||300;if(S.ft>lim-60&&!S.fmsg){S.fmsg=1;msg(T('<b style="color:#c0a080">Kül sisi yükselmeye başladı</b> · katta fazla oyalanma','<b style="color:#c0a080">Ash fog is rising</b> · do not linger on this floor'));}if(S.ft>lim)S.fog=Math.min(1,(S.ft-lim)/60);}
@@ -342,7 +394,7 @@ const KAT499=(()=>{
    case'col':{const b=Z.brk.find(o=>o.kind==='sutun499'&&o.i499===m.i);if(b&&!b.dead){b.dead=1;Z.group.remove(b.g);colFall(b,m.a,0);}break;}
    case'ck':collapse(0);break;
    case'wq':if(NET.host&&m.w==='risk'&&P4.risk)startWave(P4.risk.o,'risk');break;
-   case'ws':if(!NET.host){const o=P4.L.find(q=>q.i===m.r);if(!o)break;if(m.on){setSeal(o,1,m.risk);if(m.risk&&P4.risk&&P4.risk.it)P4.risk.it.used=true;}else{setSeal(o,0);if(m.won)reward(o,m.risk);}}break;
+   case'ws':if(!NET.host){const o=P4.L.find(q=>q.i===m.r);if(!o)break;if(m.on){if(!m.open&&!sealParty57()&&waveCanSeal499(o))setSeal(o,1,m.risk);if(m.risk&&P4.risk&&P4.risk.it)P4.risk.it.used=true;}else{if(S.seal)setSeal(o,0);if(m.won)reward(o,m.risk);}}break;
    case'wm':if(!NET.host)bigMsg(T(`Dalga ${m.w} / ${m.n}`,`Wave ${m.w} / ${m.n}`),'#ff8a3c');break;
    case'am':if(!NET.host)ambushFx();break;
    case'sl':if(!NET.host){const S2=new Set(m.n);for(const e of Z.enemies)if(S2.has(e.nid)){e.sl499=1;e.sp499=[e.x,e.z];}}break;
