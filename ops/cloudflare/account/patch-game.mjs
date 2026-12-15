@@ -5,6 +5,7 @@ import {patchHealthNotice} from './health-notice.mjs';
 import fs from 'node:fs';
 import {patchTextureScan} from './texture-scan.mjs';
 import {patchGlbBounds} from './glb-bounds.mjs';
+import {patchZoneResources} from './zone-resources.mjs';
 const audioWake=fs.readFileSync(new URL('./audio-wake.js',import.meta.url),'utf8');
 const settingsHome=fs.readFileSync(new URL('./settings-home.js',import.meta.url),'utf8');
 const frameBudget=fs.readFileSync(new URL('./frame-budget.js',import.meta.url),'utf8');
@@ -24,7 +25,7 @@ const sync=fs.readFileSync(new URL('./online-sync.js',import.meta.url),'utf8');
 const partyQuality=fs.readFileSync(new URL('./party-quality.js',import.meta.url),'utf8');
 const brorestGame=fs.readFileSync(new URL('./brorest-game.js',import.meta.url),'utf8');
 const [input,output]=process.argv.slice(2);if(!input||!output||input===output)throw new Error('Usage: node patch-game.mjs original.html candidate.html');
-let s=patchGlbBounds(patchTextureScan(fs.readFileSync(input,'utf8')));
+let s=patchZoneResources(patchGlbBounds(patchTextureScan(fs.readFileSync(input,'utf8'))));
 const once=(re,label)=>{const n=[...s.matchAll(new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g'))];if(n.length!==1)throw new Error(label+' occurred '+n.length+' times');return n[0];};
 // Replace only the WebAudio lifecycle. Keep the game's graph, volume and track state.
 const oldWake=once(/const wake10=\{page:false,native:false,job:null,retry:0,attempts:0\};[\s\S]*?(?=\/\* ---------- boot ---------- \*\/)/,'WebAudio lifecycle');

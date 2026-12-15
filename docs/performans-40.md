@@ -93,3 +93,8 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 
 - Three r147'nin standart model yolunda kutu hesaplanırken aynı dünya dönüşümü iki kez yazılmıyor. SkinnedMesh, kamera ve özel dönüşüm kodu eski hesap yolunda kalır.
 - 180 model ağacında kutular, dönüşümler ve merkez/ölçek birebir aynı; gerçek GLTFLoader ile iki yerel GLB çeşidi ve model önbelleği de doğrulandı. 2.401 nesneli sentetik ölçümde matris çarpımları 4.800 → 2.400. Bu, toplam yükleme süresi veya fiziksel cihaz FPS ölçümü değildir.
+
+
+### Mahzen geçişinde kaynak taraması
+
+Aynı temizlik turunda aynı malzeme için doku alanları bir kez taranır. Kasaba, yeni mahzen, karakter ve ortak geometrileri koruma kuralları değişmez. Üç 1.600 nesneli gruptan oluşan laboratuvar provasında 9.604 → 7 alan okuması; aynı sekiz kaynak aynı sırayla bırakıldı. Bu, toplam bellek veya FPS ölçümü değildir.
