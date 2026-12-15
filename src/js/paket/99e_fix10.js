@@ -5,8 +5,18 @@ function pvpProxyHide10(){if(!Z||!Z.pvp||!Z.enemies)return;for(const e of Z.enem
 XTICK.push(pvpProxyHide10);
 {const _rn=render;render=function(){try{pvpProxyHide10();}catch(e){}return _rn.apply(this,arguments);};}
 /* "İki Kapı"/ruh kartı oyunu BOON_OPEN ile durdurur; penceresi başka bir şeyle kapanır ya da üstüne başka pencere gelirse bayrak açık kalıp oyun donuyordu */
-setInterval(()=>{try{if(!BOON_OPEN||MODE!=='play')return;const b=$('#boonO');const boonVis=b&&!b.classList.contains('hide')&&getComputedStyle(b).display!=='none';const door=document.querySelector('[data-door]');
- if(!boonVis&&!door){BOON_OPEN=false;}}catch(e){}},1000);
+function boonChoiceVisible10(node){
+ if(!node||node.hidden||node.classList.contains('hide')||!node.getClientRects().length)return false;
+ const css=getComputedStyle(node);
+ return css.display!=='none'&&css.visibility!=='hidden'&&css.visibility!=='collapse';
+}
+setInterval(()=>{try{
+ if(!BOON_OPEN||MODE!=='play'||document.hidden)return;
+ const boon=$('#boonO'),door=$('#rcO');
+ if(boonChoiceVisible10(boon))return;
+ if(boonChoiceVisible10(door)&&Array.from(door.querySelectorAll('[data-door]')).some(boonChoiceVisible10))return;
+ BOON_OPEN=false;
+}catch(e){}},1000);
 /* menü ve kale müziği: web derlemesinde BGM64 dosya yoludur ("@assets/snd/…"); eski loadBgm onu base64 sanıp atob'da sessizce düşüyordu → hiç çalmıyordu */
 let BGML10=0;
 loadBgm=function(){if(!AU.ctx||BGM||BGML10)return;BGML10=1;sndBytes10(BGM64).then(ab=>new Promise((res,rej)=>{try{const p=AU.ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);}catch(e){rej(e);}}))

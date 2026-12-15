@@ -14855,10 +14855,18 @@ function nearestInter(){
 function portalAct(kind){if((kind==='exit'||kind==='bossexit')&&NET.on&&!NET.host&&NET.peers.length){sendP(NET.peers[0],{k:'rq'});msg('Lidere inme isteği gönderildi');return;}if(kind==='exit'||kind==='bossexit')descend();else if(kind==='town')goTown();else if(kind==='back')returnToDungeon();}
 /* ---------- floor guardian chest, sealed vault, keys ---------- */
 function lidOpen(it){const lid=it.g.userData.lid;addFx(new THREE.Object3D(),.45,(o,k)=>{lid.rotation.x=-easeOut(k)*1.9;});}
-function addGuardChest(z,x,y){if(!z||z!==Z)return;if(blocked(x,y,.4)){x=lerp(x,P.x,.4);y=lerp(y,P.z,.4);}const g=chestMesh(false);g.scale.setScalar(1.25);g.position.set(x,0,y);z.group.add(g);
+function addGuardChest(z,x,y){if(!z||z!==Z)return;if(blocked(x,y,.4)){
+ const ox=x,oy=y;let p=null;
+ for(let radius=.25;radius<=2&&!p;radius+=.25)for(let i=0;i<8&&!p;i++){
+  const a=i*Math.PI/4,nx=ox+Math.cos(a)*radius,ny=oy+Math.sin(a)*radius;
+  if(!blocked(nx,ny,.4)&&sealRoute57(z,null,P.x,P.z,nx,ny,.32))p={x:nx,z:ny};
+ }
+ if(!p&&!P.dead&&!blocked(P.x,P.z,.4))p={x:P.x,z:P.z};
+ if(p){x=p.x;y=p.z;}
+ }const g=chestMesh(false);g.scale.setScalar(1.25);g.position.set(x,0,y);z.group.add(g);
  const L={x,y:1,z:y,c:0xffc050,i:2.2,r:6};z.lights.push(L);if(typeof addZoneLight==='function')addZoneLight(L);ringFx(x,y,0xffc050,.3,2.4,.6);flashFx(x,.8,y,0xffd080,3,.3);sfx('drop3');
  z.inter.push({kind:'gchest',x,z:y,r:1.7,label:'Bekçi Sandığı',g,act:function(){openGuardChest(this);}});}
-function openGuardChest(it){const wasSealed=Z.exitIt?.hidden===true&&!it.used,src=wasSealed&&Z.hand557===1&&Z.floor===1?{z:Z,p:P,ch:it}:null;it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
+function openGuardChest(it){if(!it||it.used||!Z?.inter?.includes(it))return;const wasSealed=Z.exitIt?.hidden===true&&!it.used,src=wasSealed&&Z.hand557===1&&Z.floor===1?{z:Z,p:P,ch:it}:null;it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
  const ex=Z.exitIt;if(ex){ex.hidden=false;ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0x3fe0cc,.3,3,.8);}
  P.keys=(P.keys||0)+1;
  if(lordStopsDescent46(Z))banner(T16('Kat Anahtarı','Floor Key')+' · +1',lordGateStep46(Z));
@@ -15595,7 +15603,21 @@ function openMap(ws){const tier=ws.tier,act=RI(0,ACTS.length-1),mods={};for(cons
  if(DZ)disposeZone(DZ);DZ=z;P.ret=null;switchZone(z,z.start);banner('Kademe '+tier+' Haritası',ACTS[act].n);sfx('portal');}
 function descend(){if(Z.kind==='map'){goTown();return;}if(Z.floor>=MAXFLOOR){goTown();return;}enterFloor(Z.floor+1);}
 function goTown(){if(Z===TOWN)return;P.ret=Z.kind!=='town'?{x:P.x,z:P.z}:null;switchZone(TOWN,{x:30,z:32.8});banner('Kül Kalesi','Güvendesin');sfx('portal');save();}
-function returnToDungeon(){if(!DZ)return;switchZone(DZ,P.ret||DZ.start);sfx('portal');}
+function backPoint10(z,p){
+ if(!z?.grid||!p)return false;
+ const x=p.x,y=p.z,r=.32;
+ if(!Number.isFinite(x)||!Number.isFinite(y))return false;
+ return cellAt(z,Math.floor(x-r),Math.floor(y-r))===0&&cellAt(z,Math.floor(x+r),Math.floor(y-r))===0&&
+   cellAt(z,Math.floor(x-r),Math.floor(y+r))===0&&cellAt(z,Math.floor(x+r),Math.floor(y+r))===0;
+}
+function returnToDungeon(){
+ const z=DZ;if(!z)return;
+ const pos=P.ret||z.start;
+ if(backPoint10(z,pos)){switchZone(z,pos);sfx('portal');return;}
+ // Use only this dungeon's original entrance when the old spot is blocked.
+ if(!backPoint10(z,z.start)){msg(T16('Dönüş yolu kapalı. Şimdilik kasabada kaldın.','Return path is blocked. You stayed in town.'));return;}
+ switchZone(z,z.start);sfx('portal');
+}
 function townPortal(){if(P.dead)return;if(Z.kind==='town'){if(P.tpBack>0){P.tpBack=0;msg('Portal iptal edildi');return;}P.tpBack=2.5;ringFx(P.x,P.z,0xffa040,.3,1.5,2.5);sfx('portal');msg('Mahzene portal açılıyor… (hareket edersen iptal)');return;}if(P.tpCast>0){P.tpCast=0;msg('Portal iptal edildi');return;}P.tpCast=2.5;ringFx(P.x,P.z,0x3fe0cc,.3,1.5,2.5);sfx('portal');msg('Portal açılıyor…');}
 function cine(t){const c=$('#cine');c.classList.add('on');cam.zoomT=.78;setTimeout(()=>{c.classList.remove('on');cam.zoomT=1;},t*1000);}
 let RLB=null;
@@ -19967,9 +19989,31 @@ function dmusSync(force){if(!AU.ctx)return;if(!DMB){dmusLoad();return;}const c=A
 setInterval(()=>{try{dmusSync();}catch(e){}},700);
 /* ================= PORTAL GEÇİŞİ: anında atlamak yok · girdap + kısa gecikme ================= */
 let PWARP=0;
-function pwarp(fn,col){if(PWARP){return;}PWARP=1;const d=document.createElement('div');d.id='pwarp';if(col)d.style.setProperty('--pc',col);d.innerHTML='<i></i>';document.body.appendChild(d);
- try{sfx('portal');sfx('b_wipe');ringFx(P.x,P.z,0x3fe0cc,.3,2.2,.6);flashFx(P.x,1.2,P.z,0x7fffe0,1.6,.5);}catch(e){}if(P)P.ifr=Math.max(P.ifr||0,1.4);
- setTimeout(()=>{try{fn();}catch(e){console.error(e);}d.classList.add('out');PWARP=0;},520);setTimeout(()=>d.remove(),1100);}
+function pwarp(fn,col){
+ if(PWARP)return;
+ const owner={p:P,z:Z,mode:MODE};PWARP=owner;let d;
+ const finish=()=>{
+  if(PWARP!==owner)return;
+  try{
+   // An expired wipe must not act on another zone, save slot or life.
+   if(P===owner.p&&Z===owner.z&&MODE===owner.mode&&!P?.dead)fn();
+  }catch(e){console.error(e);}
+  finally{
+   if(PWARP===owner)PWARP=0;
+   d?.classList.add('out');
+  }
+ };
+ try{
+  d=document.createElement('div');d.id='pwarp';if(col)d.style.setProperty('--pc',col);d.innerHTML='<i></i>';document.body.appendChild(d);
+  try{sfx('portal');sfx('b_wipe');ringFx(P.x,P.z,0x3fe0cc,.3,2.2,.6);flashFx(P.x,1.2,P.z,0x7fffe0,1.6,.5);}catch(e){}
+  if(P)P.ifr=Math.max(P.ifr||0,1.4);
+  setTimeout(finish,520);setTimeout(()=>d.remove(),1100);
+ }catch(e){
+  // Cosmetic wipe failure must release its lease, not block every future portal.
+  try{d?.remove();}catch(_){}
+  finish();
+ }
+}
 {const _pa=portalAct;portalAct=function(kind){const a=arguments,t=this;if(MODE!=='play'||P.dead)return _pa.apply(t,a);pwarp(()=>_pa.apply(t,a),kind==='town'||kind==='back'?'#ffa040':'#3fe0cc');};}
 {const _gt=goTown;goTown=function(){const a=arguments,t=this;if(MODE!=='play'||!P||P.dead||!Z||Z===TOWN)return _gt.apply(t,a);pwarp(()=>_gt.apply(t,a),'#ffa040');};}
 {const _rd=returnToDungeon;returnToDungeon=function(){const a=arguments,t=this;if(MODE!=='play'||!P||P.dead)return _rd.apply(t,a);pwarp(()=>_rd.apply(t,a));};}
@@ -21753,6 +21797,17 @@ addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')IN9.ptr.add(e.poin
 const up9=e=>{IN9.ptr.delete(e.pointerId);};addEventListener('pointerup',up9,true);addEventListener('pointercancel',up9,true);
 addEventListener('touchend',e=>{if(e.touches.length===0){IN9.ptr.clear();setTimeout(()=>{if(IN9.ptr.size===0)relAll9('touchend',true);},140);}},{capture:true,passive:true});
 addEventListener('touchcancel',e=>{if(e.touches.length===0){IN9.ptr.clear();relAll9('touchcancel',true);}},{capture:true,passive:true});
+/* Mouse releases sent outside the page can be lost. Verify the actual
+   buttons from the next trusted mouse event; don't touch other input devices. */
+function reconcileMouse9(e){
+ if(!e.isTrusted||e.pointerType!=='mouse')return;
+ const buttons=e.type==='pointercancel'?0:e.buttons;
+ if(!Number.isInteger(buttons))return;
+ if(INP.mDown&&!(buttons&1)){INP.mDown=false;INP.forceAtk=false;}
+ if(INP.rDown&&!(buttons&2))INP.rDown=false;
+}
+addEventListener('pointermove',reconcileMouse9,{capture:true,passive:true});
+addEventListener('pointercancel',reconcileMouse9,true);
 addEventListener('blur',()=>resetTransient9('blur'));
 addEventListener('pagehide',()=>resetTransient9('pagehide'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetTransient9('hidden');});
@@ -22767,8 +22822,18 @@ function pvpProxyHide10(){if(!Z||!Z.pvp||!Z.enemies)return;for(const e of Z.enem
 XTICK.push(pvpProxyHide10);
 {const _rn=render;render=function(){try{pvpProxyHide10();}catch(e){}return _rn.apply(this,arguments);};}
 /* "İki Kapı"/ruh kartı oyunu BOON_OPEN ile durdurur; penceresi başka bir şeyle kapanır ya da üstüne başka pencere gelirse bayrak açık kalıp oyun donuyordu */
-setInterval(()=>{try{if(!BOON_OPEN||MODE!=='play')return;const b=$('#boonO');const boonVis=b&&!b.classList.contains('hide')&&getComputedStyle(b).display!=='none';const door=document.querySelector('[data-door]');
- if(!boonVis&&!door){BOON_OPEN=false;}}catch(e){}},1000);
+function boonChoiceVisible10(node){
+ if(!node||node.hidden||node.classList.contains('hide')||!node.getClientRects().length)return false;
+ const css=getComputedStyle(node);
+ return css.display!=='none'&&css.visibility!=='hidden'&&css.visibility!=='collapse';
+}
+setInterval(()=>{try{
+ if(!BOON_OPEN||MODE!=='play'||document.hidden)return;
+ const boon=$('#boonO'),door=$('#rcO');
+ if(boonChoiceVisible10(boon))return;
+ if(boonChoiceVisible10(door)&&Array.from(door.querySelectorAll('[data-door]')).some(boonChoiceVisible10))return;
+ BOON_OPEN=false;
+}catch(e){}},1000);
 /* menü ve kale müziği: web derlemesinde BGM64 dosya yoludur ("@assets/snd/…"); eski loadBgm onu base64 sanıp atob'da sessizce düşüyordu → hiç çalmıyordu */
 let BGML10=0;
 loadBgm=function(){if(!AU.ctx||BGM||BGML10)return;BGML10=1;sndBytes10(BGM64).then(ab=>new Promise((res,rej)=>{try{const p=AU.ctx.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);}catch(e){rej(e);}}))
@@ -51139,7 +51204,7 @@ const LOADCARD297=(()=>{
  }
  const visible=()=>!document.hidden&&!(typeof landscapeBlock87==='function'&&landscapeBlock87());
  function retire(q,keepFocus=true){
-  clearTimeout(q.timer);job=null;node().hidden=true;
+  clearTimeout(q.timer);clearTimeout(q.watch);job=null;if(card)card.hidden=true;
   release();resumeFrame=true;
   if(keepFocus&&q.focus?.isConnected&&q.focus!==document.body&&!q.focus.closest('[hidden],.hide'))q.focus.focus({preventScroll:true});
  }
@@ -51155,10 +51220,18 @@ const LOADCARD297=(()=>{
   finally{retire(q);}
  }
  function schedule(q){
-  clearTimeout(q.timer);q.timer=0;
+  clearTimeout(q.timer);clearTimeout(q.watch);q.timer=0;
   if(q.start&&q.liveAt!=null){q.elapsed+=Math.max(0,performance.now()-q.liveAt);q.liveAt=null;}
   q.seen=visible();const ticket=++q.ticket;
   if(!q.seen)return;
+  // Retire a visible card if the paint/timer handoff stalled; never run the
+  // native transition from this watchdog or refund/generate anything.
+  q.watch=setTimeout(()=>{
+   if(job!==q||q.ticket!==ticket||q.commit)return;
+   if(!visible()){schedule(q);return;}
+   retire(q);
+   msg(T16('Yükleme zaman aşımına uğradı. Yeniden dene.','Loading timed out. Try again.'));
+  },q.start?startMs+3600:holdMs+3600);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||q.ticket!==ticket||!visible())return;
    if(q.start)q.liveAt=performance.now();
@@ -51167,7 +51240,7 @@ const LOADCARD297=(()=>{
  }
  function queue(d,work,startPlayer=null){
   const q={p:P,z:Z,slot:SLOT,work,focus:document.activeElement,shown:false,commit:false,ticket:0,timer:0,
-    start:!!startPlayer,mode:MODE,elapsed:0,liveAt:null};
+    start:!!startPlayer,mode:MODE,elapsed:0,liveAt:null,watch:0};
   job=q;
   // Some portal calls arrive midway through an already-running update.
   // Paint/freeze only at the next task boundary, after its final native tick.
@@ -51176,12 +51249,13 @@ const LOADCARD297=(()=>{
    if(!valid(q)){job=null;return;}
    q.shown=true;release();FGOV.grace=Math.max(FGOV.grace,performance.now()+(q.start?startMs+1000:6500));
    if(q.start)try{if(typeof load170==='function'&&on170())load170(startPlayer.cls);}catch(_){}
-   setCopy(d,q);node().hidden=false;node().focus({preventScroll:true});schedule(q);
+   try{setCopy(d,q);node().hidden=false;node().focus({preventScroll:true});schedule(q);}
+   catch(e){retire(q,false);console.warn('Zone loading card',e);msg(T16('Yükleme ekranı açılamadı. Yeniden dene.','Loading screen failed. Try again.'));}
   });
  }
  const paused=()=>!!job?.shown&&!job.commit&&!NET.on;
  const priorLoop=loop;loop=function(now){
-  if(job&&NET.on){retire(job,false);}
+  if(job&&!job.commit&&(NET.on||!valid(job))){retire(job,false);}
   if(paused()){
    if(job.seen!==visible())schedule(job);
    startProgress(job);last=now;requestAnimationFrame(loop);return;

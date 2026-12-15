@@ -58,7 +58,7 @@ const LOADCARD297=(()=>{
  }
  const visible=()=>!document.hidden&&!(typeof landscapeBlock87==='function'&&landscapeBlock87());
  function retire(q,keepFocus=true){
-  clearTimeout(q.timer);job=null;node().hidden=true;
+  clearTimeout(q.timer);clearTimeout(q.watch);job=null;if(card)card.hidden=true;
   release();resumeFrame=true;
   if(keepFocus&&q.focus?.isConnected&&q.focus!==document.body&&!q.focus.closest('[hidden],.hide'))q.focus.focus({preventScroll:true});
  }
@@ -74,10 +74,18 @@ const LOADCARD297=(()=>{
   finally{retire(q);}
  }
  function schedule(q){
-  clearTimeout(q.timer);q.timer=0;
+  clearTimeout(q.timer);clearTimeout(q.watch);q.timer=0;
   if(q.start&&q.liveAt!=null){q.elapsed+=Math.max(0,performance.now()-q.liveAt);q.liveAt=null;}
   q.seen=visible();const ticket=++q.ticket;
   if(!q.seen)return;
+  // Retire a visible card if the paint/timer handoff stalled; never run the
+  // native transition from this watchdog or refund/generate anything.
+  q.watch=setTimeout(()=>{
+   if(job!==q||q.ticket!==ticket||q.commit)return;
+   if(!visible()){schedule(q);return;}
+   retire(q);
+   msg(T16('Yükleme zaman aşımına uğradı. Yeniden dene.','Loading timed out. Try again.'));
+  },q.start?startMs+3600:holdMs+3600);
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||q.ticket!==ticket||!visible())return;
    if(q.start)q.liveAt=performance.now();
@@ -86,7 +94,7 @@ const LOADCARD297=(()=>{
  }
  function queue(d,work,startPlayer=null){
   const q={p:P,z:Z,slot:SLOT,work,focus:document.activeElement,shown:false,commit:false,ticket:0,timer:0,
-    start:!!startPlayer,mode:MODE,elapsed:0,liveAt:null};
+    start:!!startPlayer,mode:MODE,elapsed:0,liveAt:null,watch:0};
   job=q;
   // Some portal calls arrive midway through an already-running update.
   // Paint/freeze only at the next task boundary, after its final native tick.
@@ -95,12 +103,13 @@ const LOADCARD297=(()=>{
    if(!valid(q)){job=null;return;}
    q.shown=true;release();FGOV.grace=Math.max(FGOV.grace,performance.now()+(q.start?startMs+1000:6500));
    if(q.start)try{if(typeof load170==='function'&&on170())load170(startPlayer.cls);}catch(_){}
-   setCopy(d,q);node().hidden=false;node().focus({preventScroll:true});schedule(q);
+   try{setCopy(d,q);node().hidden=false;node().focus({preventScroll:true});schedule(q);}
+   catch(e){retire(q,false);console.warn('Zone loading card',e);msg(T16('Yükleme ekranı açılamadı. Yeniden dene.','Loading screen failed. Try again.'));}
   });
  }
  const paused=()=>!!job?.shown&&!job.commit&&!NET.on;
  const priorLoop=loop;loop=function(now){
-  if(job&&NET.on){retire(job,false);}
+  if(job&&!job.commit&&(NET.on||!valid(job))){retire(job,false);}
   if(paused()){
    if(job.seen!==visible())schedule(job);
    startProgress(job);last=now;requestAnimationFrame(loop);return;

@@ -21,6 +21,17 @@ addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')IN9.ptr.add(e.poin
 const up9=e=>{IN9.ptr.delete(e.pointerId);};addEventListener('pointerup',up9,true);addEventListener('pointercancel',up9,true);
 addEventListener('touchend',e=>{if(e.touches.length===0){IN9.ptr.clear();setTimeout(()=>{if(IN9.ptr.size===0)relAll9('touchend',true);},140);}},{capture:true,passive:true});
 addEventListener('touchcancel',e=>{if(e.touches.length===0){IN9.ptr.clear();relAll9('touchcancel',true);}},{capture:true,passive:true});
+/* Mouse releases sent outside the page can be lost. Verify the actual
+   buttons from the next trusted mouse event; don't touch other input devices. */
+function reconcileMouse9(e){
+ if(!e.isTrusted||e.pointerType!=='mouse')return;
+ const buttons=e.type==='pointercancel'?0:e.buttons;
+ if(!Number.isInteger(buttons))return;
+ if(INP.mDown&&!(buttons&1)){INP.mDown=false;INP.forceAtk=false;}
+ if(INP.rDown&&!(buttons&2))INP.rDown=false;
+}
+addEventListener('pointermove',reconcileMouse9,{capture:true,passive:true});
+addEventListener('pointercancel',reconcileMouse9,true);
 addEventListener('blur',()=>resetTransient9('blur'));
 addEventListener('pagehide',()=>resetTransient9('pagehide'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetTransient9('hidden');});

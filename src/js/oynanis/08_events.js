@@ -204,10 +204,18 @@ function nearestInter(){
 function portalAct(kind){if((kind==='exit'||kind==='bossexit')&&NET.on&&!NET.host&&NET.peers.length){sendP(NET.peers[0],{k:'rq'});msg('Lidere inme isteği gönderildi');return;}if(kind==='exit'||kind==='bossexit')descend();else if(kind==='town')goTown();else if(kind==='back')returnToDungeon();}
 /* ---------- floor guardian chest, sealed vault, keys ---------- */
 function lidOpen(it){const lid=it.g.userData.lid;addFx(new THREE.Object3D(),.45,(o,k)=>{lid.rotation.x=-easeOut(k)*1.9;});}
-function addGuardChest(z,x,y){if(!z||z!==Z)return;if(blocked(x,y,.4)){x=lerp(x,P.x,.4);y=lerp(y,P.z,.4);}const g=chestMesh(false);g.scale.setScalar(1.25);g.position.set(x,0,y);z.group.add(g);
+function addGuardChest(z,x,y){if(!z||z!==Z)return;if(blocked(x,y,.4)){
+ const ox=x,oy=y;let p=null;
+ for(let radius=.25;radius<=2&&!p;radius+=.25)for(let i=0;i<8&&!p;i++){
+  const a=i*Math.PI/4,nx=ox+Math.cos(a)*radius,ny=oy+Math.sin(a)*radius;
+  if(!blocked(nx,ny,.4)&&sealRoute57(z,null,P.x,P.z,nx,ny,.32))p={x:nx,z:ny};
+ }
+ if(!p&&!P.dead&&!blocked(P.x,P.z,.4))p={x:P.x,z:P.z};
+ if(p){x=p.x;y=p.z;}
+ }const g=chestMesh(false);g.scale.setScalar(1.25);g.position.set(x,0,y);z.group.add(g);
  const L={x,y:1,z:y,c:0xffc050,i:2.2,r:6};z.lights.push(L);if(typeof addZoneLight==='function')addZoneLight(L);ringFx(x,y,0xffc050,.3,2.4,.6);flashFx(x,.8,y,0xffd080,3,.3);sfx('drop3');
  z.inter.push({kind:'gchest',x,z:y,r:1.7,label:'Bekçi Sandığı',g,act:function(){openGuardChest(this);}});}
-function openGuardChest(it){const wasSealed=Z.exitIt?.hidden===true&&!it.used,src=wasSealed&&Z.hand557===1&&Z.floor===1?{z:Z,p:P,ch:it}:null;it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
+function openGuardChest(it){if(!it||it.used||!Z?.inter?.includes(it))return;const wasSealed=Z.exitIt?.hidden===true&&!it.used,src=wasSealed&&Z.hand557===1&&Z.floor===1?{z:Z,p:P,ch:it}:null;it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
  const ex=Z.exitIt;if(ex){ex.hidden=false;ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0x3fe0cc,.3,3,.8);}
  P.keys=(P.keys||0)+1;
  if(lordStopsDescent46(Z))banner(T16('Kat Anahtarı','Floor Key')+' · +1',lordGateStep46(Z));

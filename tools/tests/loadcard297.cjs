@@ -34,3 +34,13 @@ ctx.MODE='title';ctx.startGame({cls:'sovalye'},false);after();assert.equal(ctx.c
 step();step();advance(11999);assert.equal(ctx.MODE,'title');advance(1);
 assert.deepEqual(trans.at(-1),['sovalye',false]);assert.equal(ctx.card.hidden,true);
 console.log('PASS new and saved starts: 12 visible seconds, rotating tips, duplicate suppression and pause/resume');
+
+const count=trans.length;
+ctx.enterFloor(6);after();assert.equal(ctx.card.hidden,false);
+advance(6751); // renderer never paints / requestAnimationFrame is not delivered
+assert.equal(ctx.card.hidden,true);assert.equal(trans.length,count);
+step();step();assert.equal(trans.length,count); // late callbacks cannot commit
+ctx.enterFloor(6);after();step();step();advance(3150);assert.equal(trans.at(-1),6);
+ctx.enterFloor(7);after();ctx.SLOT=1;ctx.loop(now);
+assert.equal(ctx.card.hidden,true);assert.equal(trans.at(-1),6);step();step();advance(7000);assert.equal(trans.at(-1),6);
+console.log('PASS lost paint retires the card without changing zones; late callbacks stale; retry succeeds; changed slot releases controls');

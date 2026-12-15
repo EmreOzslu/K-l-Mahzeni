@@ -57,7 +57,21 @@ function openMap(ws){const tier=ws.tier,act=RI(0,ACTS.length-1),mods={};for(cons
  if(DZ)disposeZone(DZ);DZ=z;P.ret=null;switchZone(z,z.start);banner('Kademe '+tier+' Haritası',ACTS[act].n);sfx('portal');}
 function descend(){if(Z.kind==='map'){goTown();return;}if(Z.floor>=MAXFLOOR){goTown();return;}enterFloor(Z.floor+1);}
 function goTown(){if(Z===TOWN)return;P.ret=Z.kind!=='town'?{x:P.x,z:P.z}:null;switchZone(TOWN,{x:30,z:32.8});banner('Kül Kalesi','Güvendesin');sfx('portal');save();}
-function returnToDungeon(){if(!DZ)return;switchZone(DZ,P.ret||DZ.start);sfx('portal');}
+function backPoint10(z,p){
+ if(!z?.grid||!p)return false;
+ const x=p.x,y=p.z,r=.32;
+ if(!Number.isFinite(x)||!Number.isFinite(y))return false;
+ return cellAt(z,Math.floor(x-r),Math.floor(y-r))===0&&cellAt(z,Math.floor(x+r),Math.floor(y-r))===0&&
+   cellAt(z,Math.floor(x-r),Math.floor(y+r))===0&&cellAt(z,Math.floor(x+r),Math.floor(y+r))===0;
+}
+function returnToDungeon(){
+ const z=DZ;if(!z)return;
+ const pos=P.ret||z.start;
+ if(backPoint10(z,pos)){switchZone(z,pos);sfx('portal');return;}
+ // Use only this dungeon's original entrance when the old spot is blocked.
+ if(!backPoint10(z,z.start)){msg(T16('Dönüş yolu kapalı. Şimdilik kasabada kaldın.','Return path is blocked. You stayed in town.'));return;}
+ switchZone(z,z.start);sfx('portal');
+}
 function townPortal(){if(P.dead)return;if(Z.kind==='town'){if(P.tpBack>0){P.tpBack=0;msg('Portal iptal edildi');return;}P.tpBack=2.5;ringFx(P.x,P.z,0xffa040,.3,1.5,2.5);sfx('portal');msg('Mahzene portal açılıyor… (hareket edersen iptal)');return;}if(P.tpCast>0){P.tpCast=0;msg('Portal iptal edildi');return;}P.tpCast=2.5;ringFx(P.x,P.z,0x3fe0cc,.3,1.5,2.5);sfx('portal');msg('Portal açılıyor…');}
 function cine(t){const c=$('#cine');c.classList.add('on');cam.zoomT=.78;setTimeout(()=>{c.classList.remove('on');cam.zoomT=1;},t*1000);}
 let RLB=null;
