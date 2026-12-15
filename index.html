@@ -3590,7 +3590,8 @@ body.mob #inf599{top:52%}
 body.unut601a #mmw{filter:opacity(.6) sepia(.55)}
 body.unut601b #mmw{filter:opacity(.4) sepia(.75)}
 body.unut601c #mmw{filter:opacity(.25) sepia(.9)}
-body.unut601b #labels .lbl.npc:not(.pl):not(.h128){opacity:.3!important;color:#8a7f72!important}
+body.unut601b #bbN{filter:blur(1.4px);opacity:.75}
+body.unut601b #msgs{opacity:.55}
 #unut601{position:fixed;inset:0;z-index:2;pointer-events:none;display:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 52%,rgba(40,32,26,.38) 82%,rgba(22,18,15,.62) 100%)}
 body.unut601c #unut601{display:block}
 #fis601{position:fixed;left:50%;top:33%;transform:translateX(-50%);z-index:6;pointer-events:none;opacity:0;max-width:min(80vw,520px);text-align:center;color:#c9b8a0;font-family:var(--ft76),Georgia,serif;font-style:italic;font-size:14px;text-shadow:0 1px 3px #000}
@@ -71148,7 +71149,7 @@ const KD599=(()=>{
  yapıyor. Bizde nadirler bütün özellik havuzundan eşit çekiliyordu: ateş büyücüsüne fiziksel saldırı hızı.
  1) Yapıya bakan çekiliş: yalnız düşmandan düşen eşyada (dropLoot içinde), yuvalı becerilerin elementi ve
     etiketleri kullanım sıklığıyla tartılır; yapına uyan hasar özellikleri ×2, hiç uymayanlar ×0,45 ağırlık.
-    Savunma ve direnç özellikleri değişmez. Satıcı, zanaat ve sandık dışı yollar etkilenmez.
+    Savunma ve direnç özellikleri değişmez. Satıcı ve zanaat etkilenmez (dropLoot dışı).
  2) Hatıralı (◆) özellik: değer ×1,5. Şans eşya seviyesiyle artar (il 25 altı yok, en çok %18), Kül Yükü
     (522) ve Kül İnfazıyla (599) biraz daha. İpucunda üstte ◆ satırı ve "Yapına uygun" etiketi görünür.
  3) Patron/lord ölünce bir hedefli nadir: en zayıf (ya da boş) yuvan için, yapına uyan en az bir özellikle.
@@ -71241,9 +71242,9 @@ const KG600=(()=>{
  Neden: Emre'nin 100 fikir listesinde 1 numara. 522'nin Kül Yükü (0..10) şimdiye kadar yalnız ganimet
  yüzdesiydi; artık derinliği hissettiriyor. Kasabaya dönmeden indikçe arayüz "unutur":
    3+  harita küle bulanır (#mmw/#mm soluk ve sepya),
-   6+  düşman adları silikleşir (yalnız zindanda, .lbl.npc; oyuncu ve eşya etiketleri dokunulmaz),
+   6+  adlar silikleşir: patron/hedef çubuğundaki ad (#bbN) bulanır, mesaj akışı (#msgs) solar,
    9+  kenarlarda kül perdesi ve ara sıra fısıltı satırı.
- Asla gizlenmez: can/mana, beceriler, uyarı parıltıları (599), patron çubuğu, eşya etiketleri.
+ Asla gizlenmez: can/mana, beceriler, uyarı parıltıları (599), patron can çubuğu, eşya ve kapı/portal etiketleri.
  Dinlenme taşında (457) ya da kasabada hepsi geri gelir. 600, Kül Yükü arttıkça Hatıralı şansını artırır.
  Ayar: SET.unut601 'acik' (varsayılan) | 'hafif' (yalnız harita) | 'kapali'. Sınıflar yalnız değişince yazılır. */
 const UN601=(()=>{

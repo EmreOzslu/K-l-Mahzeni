@@ -2,9 +2,9 @@
  Neden: Emre'nin 100 fikir listesinde 1 numara. 522'nin Kül Yükü (0..10) şimdiye kadar yalnız ganimet
  yüzdesiydi; artık derinliği hissettiriyor. Kasabaya dönmeden indikçe arayüz "unutur":
    3+  harita küle bulanır (#mmw/#mm soluk ve sepya),
-   6+  düşman adları silikleşir (yalnız zindanda, .lbl.npc; oyuncu ve eşya etiketleri dokunulmaz),
+   6+  adlar silikleşir: patron/hedef çubuğundaki ad (#bbN) bulanır, mesaj akışı (#msgs) solar,
    9+  kenarlarda kül perdesi ve ara sıra fısıltı satırı.
- Asla gizlenmez: can/mana, beceriler, uyarı parıltıları (599), patron çubuğu, eşya etiketleri.
+ Asla gizlenmez: can/mana, beceriler, uyarı parıltıları (599), patron can çubuğu, eşya ve kapı/portal etiketleri.
  Dinlenme taşında (457) ya da kasabada hepsi geri gelir. 600, Kül Yükü arttıkça Hatıralı şansını artırır.
  Ayar: SET.unut601 'acik' (varsayılan) | 'hafif' (yalnız harita) | 'kapali'. Sınıflar yalnız değişince yazılır. */
 const UN601=(()=>{
