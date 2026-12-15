@@ -666,3 +666,4 @@
 | `x/616_settings_quick_start.js` | 616 · Ayarlar: three direct actions, six destinations and a searchable index. | 20 |
 | `x/617_clear_game_home.js` | 617 · Oyun menüsü: bir sonraki hedef ve dört doğrudan iş, tam katalog ikinci görünümde. | 6 |
 | `x/618_skill_panel_layers.js` | 618 · Önce takılı beceriler, destekler ve açılmamış seçenekler gerektiğinde. | 3 |
+| `x/619_mobile_prop_focus.js` | 619 · Identify unopened loot by the lid and its catch, not a floating glow. | 4 |

@@ -6,11 +6,16 @@
  #panel #pBody .inv615 .bag5>.ic5.e:not(button){display:none!important}
  #panel #pBody .inv615 .bagEmpty615{padding:12px 8px;color:#c9b89e;line-height:1.3}
  #panel #pBody .inv615 .bagw>.actions615{display:flex;flex-wrap:wrap;justify-content:flex-start!important;gap:6px}
- #panel #pBody .inv615 .more615{margin:7px 0 0;border:1px solid #79604277;border-radius:5px;padding:0 7px;min-width:0}
- #panel #pBody .inv615 .more615 summary{cursor:pointer;color:#e1c69d;min-height:38px;align-content:center;font-size:12px}
- #panel #pBody .inv615 .more615 summary:focus-visible{outline:2px solid #e1c69d;outline-offset:2px}
- #panel #pBody .inv615 .more615>.row{justify-content:flex-start;gap:6px;padding-bottom:7px}
+ #panel #pBody .more615{margin:7px 0 0;border:1px solid #79604277;border-radius:5px;padding:0 7px;min-width:0}
+ #panel #pBody .more615 summary{cursor:pointer;color:#e1c69d;min-height:38px;align-content:center;font-size:12px}
+ #panel #pBody .more615 summary:focus-visible{outline:2px solid #e1c69d;outline-offset:2px}
+ #panel #pBody .more615>.row{justify-content:flex-start;gap:6px;padding-bottom:7px}
  #panel #pBody .inv615 .tip .ashGearCmp{margin-top:3px}
+ #panel #pBody>.bar14.compact615{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+ #panel #pBody>.bar14.compact615>.more615{margin:0}
+ #panel #pBody>.bar14.compact615 .sort615{min-height:42px}
+ #panel #pBody>.bar14.compact615>.more615 .row .ib14{flex:0 0 auto}
+ #panel #pBody>.bar14.compact615>.more615 .cur5{justify-content:flex-start;flex-wrap:wrap}
  @media(pointer:coarse){#panel #pBody .inv615 .more615 summary{min-height:44px}}
  `;
  document.head.append(style);
@@ -26,15 +31,19 @@
   root.classList.add('inv615');
   heading(doll,'Kuşanılanlar','Equipped');heading(bag,'Çanta','Bag');heading(tip,'Eşya ayrıntısı','Item details');
   if(!list.querySelector('button[data-i]')){const note=document.createElement('small');note.className='bagEmpty615';note.textContent=T16('Bu kategoride eşya yok.','No items in this category.');list.append(note);}
-  const row=bag.querySelector('[data-bulk="smart"]')?.parentElement;if(!row)return;
-  row.classList.add('actions615');
-  const more=document.createElement('details'),sum=document.createElement('summary'),actions=document.createElement('div');
-  more.className='more615';more.open=expanded;sum.textContent=T16('Satış, malzemeler ve kısayollar','Selling, materials and shortcuts');
-  sum.addEventListener('click',()=>{expanded=!more.open;});actions.className='row';
-  more.append(sum,actions);
-  for(const node of row.querySelectorAll('[data-bulk]'))if(!['smart','sort'].includes(node.dataset.bulk))actions.append(node);
-  const cur=bag.querySelector(':scope>.cur5'),hint=bag.querySelector(':scope>.ihint');
-  if(cur)more.append(cur);if(hint)more.append(hint);row.after(more);
+  const bar=document.querySelector('#pBody>.bar14'),menu=bag.querySelector('.menu14');
+  const sort=menu?.querySelector('[data-bulk="sort"]');
+  if(bar&&sort){
+   bar.classList.add('compact615','actions615');sort.className='btn sm sort615';
+   bar.insertBefore(sort,bar.querySelector('.g14'));
+   const d=document.createElement('details'),head=document.createElement('summary'),actions=document.createElement('div');
+   d.className='more615';d.open=expanded;head.textContent=T16('Diğer işlemler','More actions');actions.className='row';
+   head.addEventListener('click',()=>{expanded=!d.open;});
+   d.append(head,actions);bar.append(d);
+   for(const node of bar.querySelectorAll(':scope > :is([data-bulk="junk"],[data-bulk="id"],[data-bx="salv"])'))actions.append(node);
+   const cur=bag.querySelector(':scope>.cur5'),hint=bag.querySelector(':scope>.ihint');
+   if(cur)d.append(cur);if(hint)d.append(hint);
+  }
   const pick=tip.querySelector('#tip');const compare=pick?.querySelector(':scope>.ashGearCmp'),acts=pick?.querySelector(':scope>.acts');
   if(compare&&acts)acts.after(compare);
  }
