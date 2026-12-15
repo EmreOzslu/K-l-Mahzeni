@@ -1,0 +1,15 @@
+# Ashbelow: beş adımlı sade oynanış
+
+Hedef: hiçbir oyun sistemini kaldırmadan oyuncuya bulunduğu yerde bir sonraki anlamlı eylemi göstermek. Temel prova: şehir → ilk mahzen → düşen eşyayı kuşanma. Fiziksel cihaz ve yeni oyuncu oturumları henüz yapılmadı.
+
+## 1. Şehir
+- İlk inişten önce ekranda görünen Kül Kuyusu, yakındaki diğer yön tabelalarının önüne geçer. Kuyu görünmüyorsa yerel tabelaya geri dönülür; kuyuya varınca yakın NPC etiketi yine seçilebilir.
+- Demirhane ve Çarşı tabelaları işlevi fiille anlatır. Oyuncu yine gerçek kapı/NPC ile mevcut sistemi açar; ışınlama, hasar ve ilerleme kuralları değişmez. Ayrıntılı HUD ve mahzen ekranı bu kurallardan etkilenmez.
+- Kalan kabul: yeni oyuncu şehirden mahzene yön bulur; Demirhane ve Çarşı'yı NPC adını bilmeden bulup doğru ekranı açar. Mobil ve masaüstünde gözle prova.
+- Doğrulama: `node ops/cloudflare/account/town-route-checks.mjs`. Kuyu görünür/görünmez, mesafe, eski kayıt, yakın NPC, ayrıntılı HUD, mahzen ve İngilizce tabela durumları kapsanır.
+
+## Sıradaki
+2. Savaş HUD: can, beceri, tehlike ve sosyal erişim korunur; ikincil bildirimler güvenli ana ertelenir.
+3. Eşya: eski/yeni yan yana, gerçek özellik farkları ve mevcut tak/kilitle/parçala.
+4. Thyra: ilk beş dakika tek görev, atlama yolu, ayrıntılar taş ve defterde.
+5. Menü: Karakter, Sefer, Sosyal, Ayarlar; her iş tek ortak yüzey, ayrıntılı ayarlar kayıpsız.

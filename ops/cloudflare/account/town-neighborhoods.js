@@ -1,5 +1,5 @@
 function kmTownSignAtlas(){
- const services={han:["Görevler · Sandık","Quests · Stash"],demir:["Üretim · Efsun","Craft · Enchant"],simya:["İksir · Küre takası","Potions · Orb trade"],muhur:["Rünler · Atlas","Runes · Atlas"],carsi:["Takas · Gardırop","Trade · Wardrobe"],talim:["Antrenman · Binek","Training · Mounts"]};
+ const services={han:["Görevler · Sandık","Quests · Stash"],demir:["Eşya üret · Efsunla","Craft · Enchant gear"],simya:["İksir · Küre takası","Potions · Orb trade"],muhur:["Rünler · Atlas","Runes · Atlas"],carsi:["Eşya takas et · Görünüm","Trade gear · Appearance"],talim:["Antrenman · Binek","Training · Mounts"]};
   if(SIGN21)return SIGN21;
   const c=document.createElement('canvas'), width=384,height=144;c.width=width*KB21.length;c.height=height;
   const ctx=c.getContext('2d');if(!ctx)return null;
@@ -22,10 +22,10 @@ function kmTownSignAtlas(){
 const AshDistricts=(()=>{
  const service={
   han:['Görevler · Sandık','Quests · Stash'],
-  demir:['Üretim · Efsun','Craft · Enchant'],
+  demir:['Eşya üret · Efsunla','Craft · Enchant gear'],
   simya:['İksir · Küre takası','Potions · Orb trade'],
   muhur:['Rünler · Atlas','Runes · Atlas'],
-  carsi:['Takas · Gardırop','Trade · Wardrobe'],
+  carsi:['Eşya takas et · Görünüm','Trade gear · Appearance'],
   talim:['Antrenman · Binek','Training · Mounts']
  };
  const districts=[
@@ -99,13 +99,22 @@ const AshDistricts=(()=>{
   return rest(s.t==='chat'?'talk':'idle');
  }
  function labelCopy(z){
+  const well=z.wellEntry21;
+  const entry=well&&z.labels.find(l=>Math.abs(l.x-well.x)<1.6&&Math.abs(l.z-well.z)<1.6&&
+    (l.kmRoute==='crypt'||l.t==='Kül Kuyusu'||l.t==='Ash Well'));
   for(const l of z.labels){
+   if(l===entry&&!l.kmRoute){
+    l.kmRoute='crypt';l.kmGuide=true;l.kmTone='#b89456';
+    l.t=tk21('Kül Kuyusu','Ash Well');l.sub=tk21('Mahzene in','Enter the Crypt');
+    if(l.el){l.el.remove();l.el=null;}
+    continue;
+   }
    if(l.kmGuide)continue;
    const b=KB21.find(b=>l.k21&&l.t===b.ic+' '+tk21(b.n,b.en));
    const other=districts.find(d=>l.t===d[0]||l.t===d[1]);
    if(!b&&!other)continue;
    l.kmGuide=true;
-   if(b){l.sub=tk21(...service[b.id]);l.kmTone='#'+b.col.toString(16).padStart(6,'0');}
+   if(b){if(b.id==='demir'||b.id==='carsi')l.kmRoute=b.id;l.sub=tk21(...service[b.id]);l.kmTone='#'+b.col.toString(16).padStart(6,'0');}
    else {l.t=tk21(other[0],other[1]);l.sub=tk21(other[2],other[3]);l.kmTone='#876d4e';}
    if(l.el){l.el.remove();l.el=null;}
   }

@@ -10,17 +10,24 @@ const quietTown=(()=>{
  function select(z,p){
   const beforeNpc=npc,beforeGuide=guide;npc=null;guide=null;town=z;
   if(SET.detailedHUDAsh===true||z?.kind!=='town'||!p||p.dead)return;
-  let npcScore=Infinity,guideScore=Infinity;
+  // New characters get one route in sight, not a wall of competing names.
+  const isFirst=(p.stt?.floors??0)===0&&(p.maxFloor??1)<=1&&!p.tut?.boss;
+  let npcScore=Infinity,guideScore=Infinity,priority=-1;
   for(const l of z.labels){
    const dx=l.x-p.x,dz=l.z-p.z,d=dx*dx+dz*dz;
-   if(d>100)continue;
-   const k=type(z,l);if(!k||d>(k===1?20.25:100))continue;
+   if(d>(isFirst&&l.kmRoute==='crypt'?400:100))continue;
+   const k=type(z,l);const first=isFirst&&l.kmRoute==='crypt';
+   if(!k||d>(k===1?20.25:first?400:100))continue;
    toScreen(l.x,l.y,l.z,screen);
    if(!screen[2]||screen[1]<28)continue;
-   const score=d-(l===(k===1?beforeNpc:beforeGuide)?1.4:0);
+   const score=d-(l===(k===1?beforeNpc:beforeGuide)?1.4:0)-(l.kmRoute?9:0);
    if(k===1&&score<npcScore){npc=l;npcScore=score;}
-   if(k===2&&score<guideScore){guide=l;guideScore=score;}
+   if(k===2){
+    const rank=first?1:0;
+    if(rank>priority||(rank===priority&&score<guideScore)){priority=rank;guide=l;guideScore=score;}
+   }
   }
+  if(isFirst&&guide?.kmRoute==='crypt'&&Math.hypot(guide.x-p.x,guide.z-p.z)>3)npc=null;
  }
  function show(z,l){
   if(SET.detailedHUDAsh===true||z!==town||z.kind!=='town')return true;
