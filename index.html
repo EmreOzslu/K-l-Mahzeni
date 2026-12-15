@@ -5632,8 +5632,23 @@ html body #createO.cr5.folio178 #clsInfo p{font:400 clamp(12px,1.22vw,14px)/1.5 
 html body #createO.cr5.folio178 .folioDetail178[open] .cbars{display:grid!important}
 html body #createO.cr5.folio178 .folioDetail178[open] .skr{display:flex!important}
 html body #createO.cr5.folio178 .folioDetail178[open] .sub{display:block!important}
-html body #createO.cr5.folio178 .cr>.step{color:#cad0b8!important;letter-spacing:.1em!important;font-size:10px!important}
-html body #createO.cr5.folio178 .cr>.step em{display:none!important}
+/* Scroll the optional preview, not the required field or the buttons. */
+html body #createO.cr5.folio178 .cr:has(#classReview178){
+ display:flex!important;flex-direction:column;align-self:stretch!important;min-height:0;scroll-padding-block:4px
+}
+html body #createO.cr5.folio178 .cr #classReview178{
+ flex:1 1 0;min-height:60px;min-width:0;overflow:auto;scrollbar-width:thin;
+ scrollbar-color:#818a78 transparent;overscroll-behavior:contain;touch-action:pan-y;
+ padding-inline-end:4px;border-bottom:1px solid var(--rule178)
+}
+html body #createO.cr5.folio178 #classReview178:focus-visible{outline:1px solid var(--folio-accent);outline-offset:-1px}
+html body #createO.cr5.folio178 .cr .step{color:#cad0b8!important;letter-spacing:.1em!important;font-size:10px!important}
+html body #createO.cr5.folio178 .cr .step em{display:none!important}
+html body #createO.cr5.folio178 .cr #kmNameLen210{margin-inline-start:auto}
+html body #createO.cr5.folio178 .cr #cName::placeholder{color:#abae9f!important}
+html body #createO.cr5.folio178.art174-on .cr:has(#classReview178) .row.cgo{
+ position:static!important;margin:0!important;min-height:44px;padding:0!important;flex-wrap:nowrap
+}
 html body #createO.cr5.folio178 #cName{background:#101612!important;color:#f1e9d7!important;border:1px solid #6571628a!important;border-radius:0!important;min-height:46px!important;padding:10px 12px!important;box-shadow:none!important}
 html body #createO.cr5.folio178 #cName:focus{outline:2px solid var(--folio-accent)!important;outline-offset:-2px}
 html body #createO.cr5.folio178 #cCloak{gap:3px!important;padding:3px 0!important}
@@ -5690,7 +5705,7 @@ html body #createO.cr5.folio178 #clsCards .clsc .classSoon406{
  position:absolute;top:3px;right:3px;left:auto;max-width:calc(100% - 23px);font-size:8px;letter-spacing:.025em;
 }
 html body #createO.cr5.folio178 .classStatus523{margin-bottom:6px;color:#dbc69e;font:600 11px/1.35 system-ui,sans-serif}
-html body #createO.cr5.folio178.lockedCreator523 .cr>:is(.step,#cName,#cErr,#cCloak,#cHCw){display:none!important}
+html body #createO.cr5.folio178.lockedCreator523 .cr :is(.step,#cName,#cErr,#cCloak,#cHCw){display:none!important}
 html body #createO.cr5.folio178 .cgo #cGo:disabled{background:#39362e!important;color:#d8c5a2!important;opacity:1;cursor:default}
 html body #createO.cr5.folio178 .folioDetail178[open] .skillPreview523{display:grid!important;grid-template-columns:minmax(0,1fr);gap:4px}
 html body #createO.cr5.folio178 .skill523{display:grid;grid-template-columns:19px minmax(0,1fr);gap:6px;padding:4px 0;border-bottom:1px solid var(--rule178)}
@@ -6620,7 +6635,8 @@ window.addEventListener('unhandledrejection',function(e){if(window.__benign(e.re
  <div class="row"><button class="btn pri hide" id="bCont">Devam et</button><button class="btn" id="bNew" disabled>Yükleniyor…</button><button class="btn" id="bSlots">Kayıt slotları</button></div>
  <p style="font-size:12px;margin-top:14px">Dokunmatik: sol taraf joystick, sağda beceriler · Klavye: WASD, Space, 1–4, Shift, Q/E, F, T, H, I/K/P</p></div></div>
 <div id="createO" class="hide"><div class="cl"><h1>Karakterini Yarat</h1><div class="step"><em>1</em>Sınıfını seç</div><div id="clsCards"></div></div>
- <div class="cr"><div id="clsInfo"></div><div class="step"><em>2</em>Karakterinin adı</div><input id="cName" maxlength="16" placeholder="Bir isim yaz…" autocomplete="off" enterkeyhint="go"><div id="cErr"></div><div class="step"><em>3</em>Pelerin rengi</div><div id="cCloak"></div>
+ <div class="cr"><div id="classReview178" tabindex="0" role="region" aria-labelledby="classTitle178"><div id="clsInfo"></div><div class="step"><em>3</em>Pelerin rengi</div><div id="cCloak"></div></div>
+  <div class="step"><em>2</em>Karakterinin adı</div><input id="cName" maxlength="16" placeholder="Bir isim yaz…" autocomplete="off" enterkeyhint="go"><div id="cErr"></div>
   <div class="row cgo"><button class="btn" id="cBack">‹ Geri</button><button class="btn pri" id="cGo">⚔ Maceraya başla</button></div></div></div>
 <div class="ov hide" id="deadO"><div><h1>Öldün</h1><p id="deadT"></p><div class="row"><button class="btn pri hide" id="bCk">Kontrol noktası</button><button class="btn" id="bRes">Kül Kalesi'nde diril</button></div></div></div>
 <script>/**
@@ -15563,18 +15579,24 @@ const CLASS_FANTASY523={
  rahibe:['Mızrağının ucunda mesafe tut; düşmanlar yan yana dizilince tek hamleyle hattı aç. Menzil ve zamanlama sevenlere.','Keep foes at spearpoint, then open a lane when they line up. For players who like reach and timing.'],
  dansci:['Çift bıçakla gir, yön değiştirip boşluğa sıyrıl, rakip toparlanmadan yeniden vur. Hareketli kombolar sevenlere.','Slip in with twin blades, change direction through the gap, then strike before foes recover. For players who like mobile combos.']
 };
+function creatorWeapon178(w){
+ const names={sword:['kılıç','sword'],axe:['balta','axe'],mace:['gürz','mace'],great:['çift el','two-handed'],
+  staff:['asa','staff'],wand:['değnek','wand'],orb:['küre','orb'],bow:['yay','bow'],dagger:['hançer','dagger'],
+  scythe:['tırpan','scythe'],xbow:['arbalet','crossbow'],spear:['mızrak','spear'],flail:['zincirli gürz','chain flail'],blades:['çift bıçak','twin blades']};
+ return Object.hasOwn(names,w)?T16(...names[w]):T16('silah','weapon');
+}
 function renderCreate(){if(!Object.hasOwn(CLASSES,SELCLS))SELCLS='sovalye';const C=CLASSES[SELCLS],playable=classPlayable406(SELCLS);
  const root=$('#createO'),go=$('#cGo');
  root.classList.toggle('lockedCreator523',!playable);go.disabled=!playable;
  go.textContent=playable?T16('⚔ Maceraya başla','⚔ Begin adventure'):classSoon406();
  $('#cErr').textContent='';
  $('#createO').style.setProperty('--class-ink',C.rc);
- $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><svg class="cem" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(', ')}</small></span></button>`;}).join('');
+ $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><svg class="cem" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
  const skillRow523=k=>{const sk=SKILLS[k];return `<div class="skill523"><svg aria-hidden="true" viewBox="0 0 24 24" style="color:${ELC[sk.el]}">${ICON[sk.ic]||''}</svg><div><b>${esc(sk.n)}</b><small>${esc(sk.d||'')}</small></div></div>`;};
- $('#clsInfo').innerHTML=`<h3 style="color:${C.rc}">${C.n}</h3><p class="classFantasy523">${esc(T16(...CLASS_FANTASY523[SELCLS]))}</p>${playable?'':`<div class="classStatus523">${classSoon406()} · ${T16('Yetenekleri inceleyebilirsin.','Preview this class and its skills.')}</div>`}<div class="cbars">${[[T16('Hasar','Damage'),C.stars.dmg,'#ff7a3a'],[T16('Dayanıklılık','Durability'),C.stars.def,'#c8a878'],[T16('Hız','Speed'),C.stars.spd,'#7ae07a'],[T16('Zorluk','Difficulty'),C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
+ $('#clsInfo').innerHTML=`<h3 id="classTitle178" style="color:${C.rc}">${C.n}</h3><p class="classFantasy523">${esc(T16(...CLASS_FANTASY523[SELCLS]))}</p>${playable?'':`<div class="classStatus523">${classSoon406()} · ${T16('Yetenekleri inceleyebilirsin.','Preview this class and its skills.')}</div>`}<div class="cbars">${[[T16('Hasar','Damage'),C.stars.dmg,'#ff7a3a'],[T16('Dayanıklılık','Durability'),C.stars.def,'#c8a878'],[T16('Hız','Speed'),C.stars.spd,'#7ae07a'],[T16('Zorluk','Difficulty'),C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
   <div class="sub">${T16(`${C.sk.length} beceri önizlemesi`,`${C.sk.length} skill previews`)}</div><div class="skr skillPreview523">${C.sk.slice(0,4).map(skillRow523).join('')}${C.sk.length>4?`<details class="moreSkills523"><summary>${T16('Diğer beceriler','More skills')} · ${C.sk.length-4}</summary>${C.sk.slice(4).map(skillRow523).join('')}</details>`:''}</div>`;
  $('#cCloak').innerHTML=CLOAKS.map((c,i)=>`<button class="sw${i===SELCLOAK?' on':''}" aria-pressed="${i===SELCLOAK}" data-ck="${i}" style="background:#${(c||C.look.cloak).toString(16).padStart(6,'0')}" aria-label="Pelerin ${i+1}"></button>`).join('');
- $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{const moved=SELCLS!==b.dataset.cls;SELCLS=b.dataset.cls;if(classPlayable406(SELCLS))previewChar();renderCreate();if(moved)$('#createO .cr').scrollTop=0;if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
+ $$('#clsCards [data-cls]').forEach(b=>b.onclick=e=>{const moved=SELCLS!==b.dataset.cls;SELCLS=b.dataset.cls;if(classPlayable406(SELCLS))previewChar();renderCreate();if(moved)$('#classReview178').scrollTop=0;if(!e.detail)$('#clsCards .on').focus({preventScroll:true});});
  $$('#cCloak [data-ck]').forEach(b=>b.onclick=e=>{SELCLOAK=+b.dataset.ck;previewChar();renderCreate();if(!e.detail)$('#cCloak .on').focus({preventScroll:true});});}
 function previewChar(){if(!classPlayable406(SELCLS))return;const name=$('#cName').value;
  if(P?.rig){scene.remove(P.rig.root);disposeRig(P.rig);P.rig=null;}
@@ -15591,7 +15613,7 @@ function startGame(p,fresh){if(!classPlayable406(p?.cls))return;P=p;buildPlayerR
  if(fresh){banner('Kül Kalesi',`${esc(P.name)}, ${CLASSES[P.cls].n}`);after(3.8,()=>msg(T16('İlk bölgeye <b>Kül Kuyusu</b> üzerinden in.','Enter the first area through the <b>Ash Well</b>.')));}else banner('Hoş geldin',esc(P.name));save();}
 $('#bNew').onclick=()=>{try{auInit();let e=-1;for(let i=0;i<NSLOT;i++)if(!slotMeta(i)){e=i;break;}if(e<0){showSlots('Tüm slotlar dolu — birini silip yer aç.');return;}setSlot(e);showCreate();}catch(e){__showErr('Yeni karakter: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};$('#bSlots').onclick=()=>{auInit();showSlots();};$('#bCont').onclick=()=>{auInit();const p=loadSave();if(classPlayable406(p?.cls))startGame(p,false);};
 $('#cBack').onclick=()=>showTitle();$('#cName').addEventListener('input',()=>{$('#cName').classList.remove('bad');$('#cErr').textContent='';});$('#cName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#cGo').click();}});
-$('#cGo').onclick=()=>{try{if(!classPlayable406(SELCLS)){$('#cErr').textContent=classSoon406();return;}auInit();const n=$('#cName').value.trim();if(n.length<2){const i=$('#cName');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('#cErr').textContent=n.length?'İsim en az 2 harf olmalı':'⚠ Lütfen bir isim giriniz';sfx('ui_err');try{i.focus();}catch(x){}return;}const p=newPlayer(SELCLS,n.slice(0,16),SELCLOAK);if(P&&P.rig){scene.remove(P.rig.root);}startGame(p,true);
+$('#cGo').onclick=()=>{try{if(!classPlayable406(SELCLS)){$('#cErr').textContent=classSoon406();return;}auInit();const n=$('#cName').value.trim();if(n.length<2){const i=$('#cName');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('#cErr').textContent=n.length?T16('İsim en az 2 karakter olmalı','Use at least 2 characters'):T16('Lütfen bir isim gir','Enter a name');sfx('ui_err');try{i.focus();}catch(x){}return;}const p=newPlayer(SELCLS,n.slice(0,16),SELCLOAK);if(P&&P.rig){scene.remove(P.rig.root);}startGame(p,true);
  try{if(MOBILE||typeof SHIP176!=='undefined'&&SHIP176.active)return;document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}}catch(e){__showErr('Başlat: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};
 $('#cName').addEventListener('input',()=>{if(P)P.name=$('#cName').value;});
 setInterval(save,15000);
@@ -20657,7 +20679,7 @@ function accPanelRender(){const o=$('#accO');let h=`<div class="acc5"><button cl
  const n=$('#cName');if(n)n.addEventListener('input',()=>crSteps());})();
 function crSteps(){const s=$$('.cr5h i');if(!s.length)return;const nm=(($('#cName')||{}).value||'').trim().length>=2;s[1].classList.toggle('on',nm);s[2].classList.toggle('on',nm&&SELCLOAK>0);}
 {const _rc=renderCreate;renderCreate=function(){const r=_rc.apply(this,arguments);try{const C=CLASSES[SELCLS];const c=$('#createO');c.style.setProperty('--cc5',C.rc);
- const dif=C.stars&&C.stars.diff||1;$('#cr5p').innerHTML=`<small>${esc(C.res||'')} · ${C.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(' · ')}</small><b>${C.n}</b><em>Zorluk ${'◆'.repeat(dif)}<u>${'◆'.repeat(5-dif)}</u></em>`;
+ const dif=C.stars&&C.stars.diff||1;$('#cr5p').innerHTML=`<small>${esc(C.res||'')} · ${C.wpn.map(creatorWeapon178).join(' · ')}</small><b>${C.n}</b><em>Zorluk ${'◆'.repeat(dif)}<u>${'◆'.repeat(5-dif)}</u></em>`;
  const p=$('#cr5p');p.classList.remove('in');void p.offsetWidth;p.classList.add('in');crSteps();}catch(e){}return r;};}
 {const _pt=previewTick;previewTick=function(dt){const r=_pt.apply(this,arguments);try{if(MODE==='create'&&P&&P.rig){const ph=innerHeight<500;camera.position.set(30.2,ph?1.95:2.1,33.4+(ph?5.0:5.4));camera.lookAt(30.2,ph?1.1:1.2,33.4);torch.intensity=1.25;}}catch(e){}return r;};}
 /* açılış: wrapper'lar kurulmadan önce çizilen başlığı yenile; başlık/yaratma ekranında dünya etiketlerini gizle */
@@ -44740,7 +44762,7 @@ XTICK.push(dt=>{const k=P?.rig?.weapon?.kor182;if(!k?.t)return;k.t=Math.max(0,k.
   }
   const out=create.apply(this,arguments);
   if(fresh){
-   const pane=$('#createO .cr');if(pane)pane.scrollTop=0;
+   const pane=$('#classReview178');if(pane)pane.scrollTop=0;
    if(!matchMedia('(pointer:coarse)').matches)$('#clsCards .on')?.focus({preventScroll:true});
   }
   return out;

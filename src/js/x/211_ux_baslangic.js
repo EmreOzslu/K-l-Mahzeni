@@ -35,7 +35,7 @@
   }
   const out=create.apply(this,arguments);
   if(fresh){
-   const pane=$('#createO .cr');if(pane)pane.scrollTop=0;
+   const pane=$('#classReview178');if(pane)pane.scrollTop=0;
    if(!matchMedia('(pointer:coarse)').matches)$('#clsCards .on')?.focus({preventScroll:true});
   }
   return out;
