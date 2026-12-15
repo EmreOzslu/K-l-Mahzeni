@@ -36,7 +36,7 @@
 27. [ ] Mahzen 4 Çatlak Kapak’ta zararsız öğretici tuzak ve okunur ikinci kullanım; ışık bir karar olsun, zorunlu ceza olmasın.
 28. [ ] Mahzen 5 patronuna aynı davranışın renk değişimi değil ayrı hazırlık, karşılık ve soluklanma ritimleri ver.
 29. [ ] Aynı katta oynanışa yeni karar getiren iki karşılaşma varyantı; gereksiz düşman yoğunluğu ekleme.
-30. [ ] Dinlenme Taşı defterine, karakterin takılı becerilerinden doğan iki gerçek taktik ve bir spoiler’sız bölge ipucu bağla.
+30. [~] Dinlenme Taşı defterine, karakterin takılı becerilerinden doğan iki gerçek taktik ve bir spoiler’sız bölge ipucu bağla.
 
 ## 31–40 · Eşya, görünüm, ses ve kimlik
 31. [ ] Seviye 10/50/100 full setleri iki sınıf için siluet, malzeme ve ek parça farklarıyla aynı pozda karşılaştır.
@@ -59,7 +59,7 @@
 46. [ ] Dokunma → klavye geçişinde hayalet basış, yarım kalan hareket ve kayıp odak testleri; tek fiziksel giriş çift komut üretmesin.
 47. [ ] Çevrimiçi listede mahzendeki oyuncu görünür ama davetsiz konumu/odasına erişilmez; liste ve geçiş durumunu iki istemcide izle.
 48. [ ] Geçici ağ kesintisinden sonra aynı bölge ve ekipman görünümü; eski dash, efekt ve kişi simgesi yeniden tetiklenmesin.
-49. [~] Sürüm bildirimi geldiğinde henüz kaydedilmemiş seansın üstüne yeniden yükleme yapma; güvenli devam/yükleme seçeneğini göster.
+49. [x] Sürüm bildirimi geldiğinde henüz kaydedilmemiş seansın üstüne yeniden yükleme yapma; güvenli devam/yükleme seçeneğini göster.
 50. [ ] Son turda mahzen geçişi, sandık, eşya giyme, sekme-ses, Google giriş ve iki istemcili şehir akışını kanıtlarıyla ayır; APK ve gerçek cihaz doğrulaması olmayanı açık bırak.
 
 ## Yayın günlüğü
@@ -73,3 +73,6 @@
 - 05:00 · #06 · test geçti: Android Otomatik profilinde aynı piksel oranına yapılan üç sahte yükseltme sıfırlandı; gerçek iniş/çıkış, küresel yük ve 90 Hz eşikleri eşdeğer. Fiziksel cihaz ölçümü yok. `63062f6`, web CI #49443651809 başarılı, demo SHA eşleşti.
 
 - 05:30 · #49 · test geçti: sürüm bildirimi oynanırken devam etmeye izin veriyor; yükleme, karakter seçimi, açık sistem diyaloğu ve bekleyen cihaz kaydında yenileme engellendi. Görünür ana menü ve oyuncunun açık onayı birlikte gerekiyor; önce yerel 12 durum doğrulandı. Kayıt mantığı ve erişim düzeni değişmedi. #16 mevcut ADIM561 zaten iniş geçişi içeriyor; hareketi yeniden değiştirmeden önce gerçek iskelette karşılaştırma gerekli, bu turda yeni animasyon diye sayılmadı.
+
+- 05:30 · #49 · kapalı beta ve demo yayınlandı: `f1f234e`, CI #49447820604. 568×255 Chromium’da aktif ve kirli kayıtlı oturum yüklenmedi; iptal sayfayı tuttu, onaylı temiz ana menü bir kez yenilendi.
+- 06:00 · #30 · yerel test geçti: Dinlenme Taşı, iki uyumlu taktik varsa ikisini de, yalnız bir uyumlu taktik varsa sadece onu gösteriyor. İlk beş mahzenin spoiler’sız bölge notu eşleşen beceri yokken de görünür; oynanışa, düşüşe ve kayıt akışına dokunulmadı. Yayın bekleniyor.
