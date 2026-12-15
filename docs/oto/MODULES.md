@@ -374,7 +374,7 @@
 | `x/165_glif.js` | V2-15 · Glif yuvaları: 6 glif türü, seviye glife ait (P.par25.gl165={tür:{gx}}), panoya takılır, tek panoda. | 2 |
 | `x/168_duru.js` | x168 · Duruş: kukla hissini gidermek (kahraman + kasaba halkı; düşmanlar dokunulmaz) | 13 |
 | `x/169_ceviri3.js` | 169 · İngilizce modda kalan metinler: NPC panelleri ve sekmeleri (demirci, simyacı, okültist, geçit, harita cihazı), Yükseliş özeti, savunma dökümü. Kaynak: tools/i18n_audit.py (NPC + sekme taraması) | 13 |
-| `x/170_sovalye.js` | 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py). | 22 |
+| `x/170_sovalye.js` | 170 · Blender kahramanları (Kül Şövalyesi, Zincir Bekçisi) GLB: Blender'da kurulan zırhlı model (assets/hero/sovalye.glb · MakeHuman CC0 gövde + elde modellenen zırh, tools/blender/sovalye.py). | 23 |
 | `x/171_yuruyus.js` | 171 · Sınıfa özel yürüyüş: aynı adım fazı (r.ph) üstüne sınıfın beden diliyle omuz-kalça burulması, kol açıklığı, salınım ölçeği, öne eğilme, baş sallanması, ağır basış. | 5 |
 | `x/172_boy.js` | 172 · Okunur boy: oyuncu %17, kasaba/şehir NPC'leri %10 büyük (Emre, 2026-12-11: "karakter net belli olmuyor"). | 5 |
 | `x/173_hareket.js` | 173 · Kafes Yemini: 8 sınıf × 30 yerinde klip. Oynanışta yalnız görsel omurga/baş katkısı, | 13 |
@@ -657,7 +657,7 @@
 | `x/606_fener_hud.js` | 606 · Sağ başparmak yayı; gerçek dokunma alanları ve kişisel düzen korunur. | 6 |
 | `x/607_su_rotasi.js` | 607 · Su rotası: noktalı mini harita ve tek uçlu şeffaf yön halkası. | 4 |
 | `x/608_touch_sprint.js` | 608 · Mobil Takla: kısa dokunma eski kaçış, tutunca joystick ile koşu. | 2 |
-| `x/609_social_top.js` | 609 · Üst şeritte küçük Sosyal; yazısız Menü ve görülmemiş bildirim noktası. | 5 |
+| `x/609_social_top.js` | 609 · Üst şeritte küçük Sosyal; yazısız Menü ve görülmemiş bildirim noktası. | 6 |
 | `x/611_mobile_combat_read.js` | Mobile only: visual combat grammar. No changes to target selection or hit geometry. | 5 |
 | `x/612_mobile_selection.js` | 612 · Dokunmatik oyun alanında ganimet ve dünya isimleri. Savaş ve toplama kuralları değişmez. | 4 |
 | `x/613_mobile_skill_shades.js` | 613 · Mobile skill states and optional in-scene stone-shadow comparison. | 5 |

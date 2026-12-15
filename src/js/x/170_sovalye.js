@@ -20,12 +20,13 @@ const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:
 /* Koyu cüppe/elbise izometrik kamerada tek kara leke gibi okunuyordu (Emre: "tunik koyu"): yalnız kumaşın koyu tonları açılır, ten ve açık tonlar aynı kalır */
 const LIFT170={cadi:.62};
 const KAFES_TINT170={sovalye:0x815042,bekci:0x536451,cadi:0x536278,rahip:0x784e4b,avci:0x546858,arbalet:0x83644c,rahibe:0x806454,dansci:0x666474};
-function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTint=this.userData.kafesTint;if(MOBILE){sh.uniforms.contrastRim610=contrastMobile610;sh.uniforms.contrastCloth610={value:/deri|acemi|kumaş|cloth|leather/i.test(this.name||"")?1:0};}
+const STARTREAD170={value:0};
+function rim170(sh){if(MOBILE&&this.userData.ashChest170)sh.uniforms.starterRead170=STARTREAD170;sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTint=this.userData.kafesTint;if(MOBILE){sh.uniforms.contrastRim610=contrastMobile610;sh.uniforms.contrastCloth610={value:/deri|acemi|kumaş|cloth|leather/i.test(this.name||"")?1:0};}
  // Uzun cüppelerde iç kıvrımlar siluet değil. Bel geçişi pozdan önce, sadece tepe başına.
  const hem=this.userData.robe170?'varying float vRobe170;':'';
  if(hem)sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+hem)
   .replace('#include <begin_vertex>','#include <begin_vertex>\nvRobe170=smoothstep(1.08,1.20,position.y);');
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 kafesTint;'+hem+(MOBILE?'uniform float contrastRim610; uniform float contrastCloth610;':''))
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 kafesTint;'+hem+(MOBILE?'uniform float contrastRim610; uniform float contrastCloth610;':'')+(MOBILE&&this.userData.ashChest170?'uniform float starterRead170;':''))
  .replace('#include <map_fragment>',`#include <map_fragment>
  #ifdef USE_MAP
  vec3 kC=diffuseColor.rgb;
@@ -66,6 +67,11 @@ function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTi
   // Cloth/skin stay matte; only a short upper edge on metal catches a warm neutral highlight.
   float rimMetal610=smoothstep(.32,.76,metalnessFactor);
   if(gl_FrontFacing)totalEmissiveRadiance+=vec3(.095,.084,.067)*contrastRim610*rimMetal610*edge170*(.26+.74*key170);
+  `:''}${MOBILE&&this.userData.ashChest170?`
+  float crease170=1.-smoothstep(.045,.27,dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)));
+  float fold170=.22+.78*smoothstep(.05,.75,key170);
+  reflectedLight.indirectDiffuse+=vec3(.036,.043,.052)*crease170*fold170*starterRead170;
+  if(gl_FrontFacing)totalEmissiveRadiance+=vec3(.055,.061,.071)*starterRead170*edge170*(.25+.75*key170);
   `:''}
  }
  `);}
@@ -78,17 +84,17 @@ function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiply
  // Paylaşılan yüz, metal ve sonradan giyilen zırh malzemelerine uygulanmaz.
  // Yalnız renk atlasında, ilk yüklemede. Pil ve düşük kalite aynı kalır.
  const an=LOW||mode132()==='pil'?1:Math.min(2,GFX10.an);
- const ash=new Map();
+ const ash=new Map(),ashChest=MOBILE?new Map():ash;
  s.traverse(o=>{if(!o.isMesh||!o.material)return;
   if(cls==='sovalye'&&o.name.startsWith('kg_start_')){
-   const src=o.material;
-   if(!ash.has(src)){
+   const src=o.material,chest=MOBILE&&o.name==='kg_start_armor',pool=chest?ashChest:ash;
+   if(!pool.has(src)){
     const m=src.clone(),h=0x59636e,c=new THREE.Color(h).multiplyScalar(RIMK170*(KG170.rm||1));
-    m.userData.ashStart170=true;m.userData.rim170={value:c};m.userData.kafesTint={value:tint};
-    m.onBeforeCompile=rim170;m.customProgramCacheKey=()=>'rim170-ash-starter';
-    RIM170L.push({c,h});ash.set(src,m);
+    m.userData.ashStart170=true;if(chest)m.userData.ashChest170=true;m.userData.rim170={value:c};m.userData.kafesTint={value:tint};
+    m.onBeforeCompile=rim170;m.customProgramCacheKey=()=>chest?'rim170-ash-starter-chest':'rim170-ash-starter';
+    RIM170L.push({c,h});pool.set(src,m);
    }
-   o.material=ash.get(src);
+   o.material=pool.get(src);
   }
   const m=o.material;
   if(m.map&&m.map.anisotropy<an)m.map.anisotropy=an;
@@ -136,7 +142,9 @@ function att170(r,cls){const E=KG170.C[cls];if(!r||!r.root||!r.body||!r.hips||r.
  r.kg170.gp0=[r.elbowR,r.handR,r.elbowL,r.handL].filter(Boolean).map(o=>[o,o.position.clone()]);
  u170(r);}
 /* prosedürel gövdeyi gizle (sonradan eklenen pelerin/tabard/imza parçaları dahil); silah, kalkan, GLB ve efektler kalır; sk17 kaynakları (katman 31) zaten çizilmez */
-function rimm170(){const m=(typeof MODE!=='undefined'&&MODE!=='create'?1.1:1)*(typeof P!=='undefined'&&P&&P.ilah>0?1.2:1);if(m===KG170.rm)return;KG170.rm=m;for(const o of RIM170L)o.c.setHex(o.h).multiplyScalar(RIMK170*m);}
+function rimm170(){
+ if(MOBILE)STARTREAD170.value=typeof MODE!=='undefined'&&MODE==='play'&&typeof P!=='undefined'&&P?.cls==='sovalye'&&!P.dead&&!IN27.on&&!PRO10.on&&(Z?.kind==='town'||Z?.kind==='dungeon'&&!Z.world&&!Z.pvp&&!Z.rift)?1:0;
+ const m=(typeof MODE!=='undefined'&&MODE!=='create'?1.1:1)*(typeof P!=='undefined'&&P&&P.ilah>0?1.2:1);if(m===KG170.rm)return;KG170.rm=m;for(const o of RIM170L)o.c.setHex(o.h).multiplyScalar(RIMK170*m);}
 function hide170(o,K,r){const c=o.children;for(let i=0;i<c.length;i++){const x=c[i];if(x===K.s||x===r.weapon||x===r.shield||x===r.weaponL10||x===r.book2)continue;if((x.isMesh||x.isSkinnedMesh)&&x.visible&&(x.layers.mask&1))x.visible=false;/* sk17 kaynağı da: DEC17 değişen parçayı (168 diz/dirsek kapağı) katman 0'a geri alıyordu → GLB dizinde beyaz top */if(x.children.length)hide170(x,K,r);}}
 // Karakter yaratma mankenini değil oyuna girerken görünen parçaları gemi de kullanır.
 function look170(pt,kafes,E,display){
