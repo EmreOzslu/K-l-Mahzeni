@@ -26,23 +26,34 @@ window.__ashCompare60 = async (spec)=>{
  for(let i=0;i<240&&MODE!=='play';i++)await pause(125);
  if(MODE!=='play')throw Error('Town did not load');
  if(spec.floor!==1||!KM2D.permit(spec.floor))throw Error('Demo floor not available');
- window.__ashSeededFloor=fn=>seeded(spec.seed+107,fn);
- enterFloor(1,spec.seed);
- for(let i=0;i<240&&Z.kind!=='dungeon';i++)await pause(125);
- delete window.__ashSeededFloor;
- if(Z.kind!=='dungeon'||Z.floor!==1)throw Error('Floor 1 did not load');
- FGOV.grace=Infinity;
- const cx=P.x,cz=P.z,types=Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).slice(0,6),before=Z.enemies.length;
- let cellHash=2166136261;for(const v of Z.grid)cellHash=Math.imul(cellHash^v,16777619);
- const layout=[Z.W,Z.H,cellHash>>>0,Z.seed??null];
- const renderConfig={dpr:renderer.getPixelRatio(),shadow:renderer.shadowMap.enabled,bloom:!!composer};
- const tSpawn=performance.now();
- seeded(spec.seed+223,()=>{
-  for(let i=0;i<60;i++){
-   const a=i*2.4,r=4+(i%6);
-   if(!spawnEnemy(Z,types[i%types.length],cx+Math.cos(a)*r,cz+Math.sin(a)*r,i%9===0?2:0))throw Error('Spawn incomplete');
-  }
- });
+ let fixture=null,buildPath=null;
+ const setupFight=()=>{
+  if(fixture||Z.kind!=='dungeon'||Z.floor!==1)return;
+  FGOV.grace=Infinity;
+  const cx=P.x,cz=P.z,types=Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).slice(0,6),before=Z.enemies.length;
+  let cellHash=2166136261;for(const v of Z.grid)cellHash=Math.imul(cellHash^v,16777619);
+  const layout=[Z.W,Z.H,cellHash>>>0,Z.seed??null];
+  const renderConfig={dpr:renderer.getPixelRatio(),shadow:renderer.shadowMap.enabled,bloom:!!composer};
+  const tSpawn=performance.now();
+  seeded(spec.seed+223,()=>{
+   for(let i=0;i<60;i++){
+    const a=i*2.4,r=4+(i%6);
+    if(!spawnEnemy(Z,types[i%types.length],cx+Math.cos(a)*r,cz+Math.sin(a)*r,i%9===0?2:0))throw Error('Spawn incomplete');
+   }
+  });
+  fixture={before,layout,renderConfig,tSpawn};
+ };
+ window.__ashSeededFloor=fn=>{
+  const result=seeded(spec.seed+107,fn);
+  buildPath='queued';setupFight();return result;
+ };
+ try{
+  seeded(spec.seed+107,()=>enterFloor(1,spec.seed));
+  if(!fixture&&Z.kind==='dungeon'){buildPath='sync';setupFight();}
+  for(let i=0;i<240&&!fixture;i++)await pause(125);
+ }finally{delete window.__ashSeededFloor;}
+ if(!fixture)throw Error('Floor 1 did not load via a seeded transition');
+ const {before,layout,renderConfig,tSpawn}=fixture;
  const spawned=Z.enemies.length-before,spawnMs=performance.now()-tSpawn;
  if(spawned!==60)throw Error('Expected 60 extra enemies, got '+spawned);
  const raw=[],submitted=[],renderCpu=[],enemiesCpu=[],drawCalls=[],triangles=[];
@@ -71,7 +82,7 @@ window.__ashCompare60 = async (spec)=>{
  try{
  const meta=await new Promise((resolve,reject)=>{
   let start=null,last=null;
-  const guard=setTimeout(()=>reject(Error("No frame samples before timeout")),60000);
+  const guard=setTimeout(()=>reject(Error("No frame samples before timeout")),spec.duration+30000);
   function f(t){
    if(!can()){clearTimeout(guard);return reject(Error('Tab hidden during benchmark'));}
    if(start===null){start=t;last=t;}
@@ -81,8 +92,27 @@ window.__ashCompare60 = async (spec)=>{
   }
   requestAnimationFrame(f);
  });
- return {spawned,spawnMs,nativeAtStart:before,layout,renderConfig,spawnState,raw,submitted,renderCpu,enemiesCpu,drawCalls,triangles,meta};
+ return {spawned,spawnMs,buildPath,nativeAtStart:before,layout,renderConfig,spawnState,raw,submitted,renderCpu,enemiesCpu,drawCalls,triangles,meta};
  }finally{renderer.render=rr;render=r0;updateEnemies=e0;info.autoReset=resetInfo;info.reset();}
+};
+window.__ashMeasureWarm = async (spec)=>{
+ const samples={compile:{town:[],mahzen:[]},initTexture:{town:[],mahzen:[]}};
+ const restore=[];
+ try{
+  for(const k of Object.keys(samples)){
+   const obj=renderer,old=obj[k];if(typeof old!=='function')continue;
+   const own=Object.getOwnPropertyDescriptor(obj,k);
+   obj[k]=function(...args){
+    const bucket=samples[k][Z?.kind==='dungeon'?'mahzen':'town'];
+    const start=performance.now();
+    try{return old.apply(this,args);}finally{bucket.push(performance.now()-start);}
+   };
+   restore.push(()=>{if(own)Object.defineProperty(obj,k,own);else delete obj[k];});
+  }
+  const s=await window.__ashCompare60(spec);
+  s.warm=samples;
+  return s;
+ }finally{for(const f of restore.reverse())f();}
 };
 """
 
@@ -129,7 +159,7 @@ def summary(values):
     return {"n":len(a),"p50":q(.5),"p95":q(.95),"p99":q(.99),"max":q(1)}
 
 
-def trial(browser, root, config, name, marker=None):
+def trial(browser, root, config, name, marker=None, missing_log=None):
     entry, sha = prepared(root, marker)
     assets_sha = asset_digest(root)
     ctx = browser.new_context(viewport={"width":851,"height":393},device_scale_factor=1,service_workers="block")
@@ -156,36 +186,52 @@ def trial(browser, root, config, name, marker=None):
         page.goto(HOST+"/",wait_until="domcontentloaded",timeout=60_000)
         if not page.evaluate("()=>typeof window.__ashCompare60==='function'"):
             raise RuntimeError("The local demo did not initialize: "+str(errors[:8]))
-        outcome=page.evaluate("spec=>window.__ashCompare60(spec).then(value=>({value}),e=>({error:String(e)}))",config)
+        outcome=page.evaluate("spec=>(spec.profileWarmup?window.__ashMeasureWarm:window.__ashCompare60)(spec).then(value=>({value}),e=>({error:String(e)}))",config)
         if outcome.get("error") or errors:
             raise RuntimeError(str(outcome.get("error") or errors[:8]))
         s=outcome["value"]
         return dict(name=name,sha256=sha,assets_sha256=assets_sha,missing_assets=len(missing_assets),
-                    seed=config["seed"],floor=1,class_id=config["classId"],
+                    seed=config["seed"],floor=1,class_id=config["classId"],planned_ms=config["duration"],
                     engine=browser.version,spawned=s["spawned"],spawn_ms=round(s["spawnMs"],2),
-                    native_at_start=s["nativeAtStart"],layout=s["layout"],render_config=s["renderConfig"],
+                    warm_cpu_ms={k:{phase:{**summary(v),"sum":round(sum(v),3)}
+                                    for phase,v in phases.items()}
+                                 for k,phases in s.get("warm",{}).items()},
+                    build_path=s["buildPath"],native_at_start=s["nativeAtStart"],layout=s["layout"],render_config=s["renderConfig"],
                     spawn_state=hashlib.sha256(s["spawnState"].encode()).hexdigest(),
                     callback_ms=summary(s["raw"]),submitted_ms=summary(s["submitted"]),
                     submitted_over_50ms=sum(x>50 for x in s["submitted"]),render_cpu_ms=summary(s["renderCpu"]),
                     enemies_cpu_ms=summary(s["enemiesCpu"]),draw_calls=summary(s["drawCalls"]),triangles=summary(s["triangles"]),**s["meta"])
     finally:
+        if missing_log is not None and missing_assets:
+            with missing_log.open("a", encoding="utf-8") as stream:
+                for missing in sorted(missing_assets):
+                    stream.write(json.dumps(missing)+"\n")
         ctx.close()
+
+
+def duration_ms(value):
+    parsed = int(value)
+    if not 3000 <= parsed <= 120000:
+        raise argparse.ArgumentTypeError("duration must be between 3000 and 120000 ms")
+    return parsed
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("before",type=Path);p.add_argument("after",type=Path)
     p.add_argument("--pairs",type=int,default=3,choices=range(1,6))
-    p.add_argument("--duration-ms",type=int,default=8000,choices=range(3000,15001),metavar="3000..15000")
+    p.add_argument("--duration-ms",type=duration_ms,default=8000,metavar="3000..120000")
     p.add_argument("--class-id",choices=["sovalye","cadi"],default="sovalye")
     p.add_argument("--seed",type=int,default=55)
     p.add_argument("--output",type=Path)
+    p.add_argument("--profile-warmup",action="store_true",help="Diagnostic CPU cost of explicit compile/texture preparation; not eligible for pass/fail")
+    p.add_argument("--missing-assets-log",type=Path,help="Append paths of missing offline assets for fixture repair (no network requests)")
     p.add_argument("--expected-after-function", help="Refuse a local candidate missing this function")
     args=p.parse_args()
     roots={"before":args.before.resolve(),"after":args.after.resolve()}
     markers={"before":None,"after":args.expected_after_function}
     for name,path in roots.items(): prepared(path, markers[name])
-    config={"seed":args.seed,"floor":1,"classId":args.class_id,"duration":args.duration_ms}
+    config={"seed":args.seed,"floor":1,"classId":args.class_id,"duration":args.duration_ms,"profileWarmup":args.profile_warmup}
     flags=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--no-sandbox","--disable-dev-shm-usage"]
     all_trials=[]
     from playwright.sync_api import sync_playwright
@@ -193,7 +239,7 @@ def main():
         browser=driver.chromium.launch(executable_path=os.environ.get("KM_CHROME"),args=flags)
         for pair in range(args.pairs):
             for name in (("before","after") if pair%2==0 else ("after","before")):
-                row=trial(browser,roots[name],config,name,markers[name])
+                row=trial(browser,roots[name],config,name,markers[name],args.missing_assets_log)
                 row["pair"]=pair+1;all_trials.append(row)
                 print(json.dumps(row,ensure_ascii=False),flush=True)
         browser.close()
@@ -204,7 +250,7 @@ def main():
         check={"pair":x["pair"],"same_fixture":same,"min_frame_samples":n,"p99_has_100_samples":n>=100}
         comparability.append(check);print(json.dumps(check),flush=True)
     if args.output:
-        args.output.write_text(json.dumps({"renderer":"Chromium SwiftShader (host only; not a device FPS test)","sample_basis":"renderer-submissions/v2","comparability":comparability,"trials":all_trials},indent=2)+"\n",encoding="utf-8")
+        args.output.write_text(json.dumps({"renderer":"Chromium SwiftShader (host only; not a device FPS test)","sample_basis":"renderer-submissions/v3","warmup_diagnostic":args.profile_warmup,"comparability":comparability,"trials":all_trials},indent=2)+"\n",encoding="utf-8")
 
 
 if __name__=="__main__":
