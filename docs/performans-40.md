@@ -107,3 +107,7 @@ Temas sınırının açıkça dışındaki düşman çiftleri için uzunluk hesa
 ### Boss ve elit can göstergesinin sayı biçimlemesi
 
 Kapalı web betada can, gecikmeli can ve sendeleme çubuğu, değeri değişmedikçe aynı yazıyı yeniden kullanır. Can yuvarlama, gecikmeli çubuğun akışı, hedef değişimi, görünüm ve savaş kuralları aynıdır. Chromium’da 1.800 senaryolu ve 120 sınır karesinde çubuk yazıları, DOM genişlikleri ve gecikmeli çubuk değerleri birebir aynı. 1.800 senaryolu karede sayı biçimleme 5.400 → 300; ondalık ayrıştırma 1.817 → 15. Bunlar HUD işlem sayılarıdır, FPS ölçümü değildir.
+
+### 30c. Durum simgelerinin yeniden kullanımı
+
+Kapalı web betada süresi dolan durum simgesi anında ekrandan çıkar; aynı satır en fazla 12 ayrılmış simgeyi tekrar kullanır. Simge sırası, renkler, kalan süre, doluluk ve süre eşiği değişmez. 2.400 başlama/bitme, renk değişimi, dakika eşiği ve yoğun efekt karesinde Chromium DOM çıktısı birebir aynı; yeni düğüm kuruluşu 448 → 103. Bunlar arayüz işlem sayılarıdır, telefon FPS ölçümü değildir.
