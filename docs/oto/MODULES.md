@@ -601,7 +601,7 @@
 | `x/519_kasaba_hikaye.js` | 519 · Kasaba: fener dizileri, Han'da lord kupaları, Ölü Defteri künyeleri, halkın dilinde sen, sakinlerin bakışı | 13 |
 | `x/520_bes_emanet.js` | 520 · Beş Emanet / session cosmetics. They dress the equipped item. | 11 |
 | `x/521_darbe_ritmi.js` | Ayrı hazırlık ve toparlanma siluetleri. Gard, temas anahtarı ve süre sabit. | 1 |
-| `x/522_slop_gelistirme.js` | 522 · Görev 1 (5 Büyük Geliştirme & AI-Slop Temizliği): | 18 |
+| `x/522_slop_gelistirme.js` | 522 · Görev 1 (5 Büyük Geliştirme & AI-Slop Temizliği): | 19 |
 | `x/523_item_uretim.js` | 523 · Görev 1 (5 İtem Üretim Geliştirmesi — XP.tezgah / TZA devamı): | 12 |
 | `x/524_ocak_isigi.js` | 524 · Bake only the stone in the main crypt. No surface overlays, lights, | 3 |
 | `x/526_thyra_prolog.js` | 526 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur. | 2 |

@@ -16,18 +16,40 @@ html body #createO #clsCards .clsc .classSoon406,.work424,.ostrel453,.ostrel453 
 }
 #ash522.on{display:block}
 
-#auto522{
- position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);
- z-index:92;width:min(92vw,360px);padding:10px 12px;border-radius:3px;
- background:#171412f2;border:1px solid #8c734b;color:#d9d2ca;
- font:500 12px/1.4 var(--fb76),Inter,sans-serif;box-shadow:0 8px 28px #000b
+/* Karar düğmeleri raporun dışında kalır. İçeriği uzayan kayıt kendi içinde kayar. */
+body:has(#deadO:not(.hide)) :is(#lootlog,#msgs,#ntm10,#ntc10,#sv14){visibility:hidden!important;pointer-events:none!important}
+#deadO{
+ grid-template: minmax(0,1fr) / minmax(0,1fr);
+ padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))
 }
-#auto522 .a522h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;color:#d4ba8a;font-family:var(--ft76),'KMCinzel',serif;font-size:13px}
-#auto522 .a522x{background:none;border:1px solid #3d3731;color:#d4ba8a;width:24px;height:24px;border-radius:2px;cursor:pointer;font-size:14px;line-height:1}
+#deadO>div{
+ width:min(100%,560px);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+ padding:12px;background:linear-gradient(175deg,#221912f5,#100d0bfa);
+ border:1px solid #695233;border-radius:5px;box-shadow:0 12px 40px #000b
+}
+#deadO #deadT{overflow-wrap:anywhere}
+#deadO .row{gap:8px}
+#deadO .row button{min-height:44px;max-width:100%;white-space:normal}
+#deadO button:focus-visible{outline:2px solid #f2d093;outline-offset:2px}
+#auto522{margin-top:8px;border-top:1px solid #54412f;color:#d9d2ca;text-align:left;font:500 12px/1.4 var(--fb76),Inter,sans-serif}
+#recapToggle522{width:100%;min-height:40px;background:none;color:#d4ba8a;font-weight:600;border:0;cursor:pointer}
+#recapToggle522::after{content:' ＋'}
+#recapToggle522[aria-expanded=true]::after{content:' −'}
+#recapBody522{max-height:clamp(82px,100vh - 265px,340px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#deadO #auto522 .dlog{margin:0;max-height:none;max-width:none;overflow:visible;font-size:12px}
+#deadO #auto522 .dlog table{table-layout:auto;overflow-wrap:anywhere}
 #auto522 ul{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:3px}
 #auto522 li{display:flex;justify-content:space-between;padding:2px 6px;background:#201b17;border-radius:2px}
 #auto522 li b{color:#e07a5f;font-variant-numeric:tabular-nums}
 #auto522 p{margin:0;font-size:11px;color:#b8b0a4}
+@media(max-height:470px){
+ #deadO>div{padding:8px 12px 4px}
+ #deadO h1{font-size:26px}
+ #deadO #deadT{font-size:13px;line-height:1.3;margin:5px auto 8px}
+ #deadO #dth15{margin:4px auto 8px;font-size:11px}
+ #deadO .row button{font-size:12px;padding:0 8px}
+ #recapBody522{max-height:clamp(72px,100vh - 242px,224px)}
+}
 
 .c523bar{margin:6px 0;padding:7px 9px;background:#1b1613;border:1px solid #3d3731;border-radius:3px;display:flex;flex-direction:column;gap:5px;font-size:11px;color:#d4ba8a}
 .c523rec{display:flex;flex-wrap:wrap;align-items:center;gap:4px}

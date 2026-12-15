@@ -160,7 +160,7 @@ const SLOP522=(()=>{
 
  /* ---- 5) Canlı Savaş Otopsisi: 12 yuvalı sıfır tahsisli halka tampon ---- */
  const RING=Array.from({length:12},()=>({t:0,dmg:0,el:'phys',src:''}));
- let rHead=0,deathShown=0;
+ let rHead=0;
  function recHurt(dmg,src,el){
   const slot=RING[rHead];rHead=(rHead+1)%RING.length;
   slot.t=performance.now();slot.dmg=Math.round(dmg||0);slot.el=el||'phys';
@@ -185,17 +185,52 @@ const SLOP522=(()=>{
   };
   return {tot,top,maxEl,hint:hintMap[maxEl]||hintMap.phys};
  }
+ /* Tek ölüm kartı: 55'in gecikmeli isabet tablosunu kopyalamadan taşı.
+    Hasar sinyali İkinci Nefes'i de tetikler; kararı yalnız gerçek ekrana bağla. */
  function showAutopsy(){
-  if(typeof document==='undefined'||!document.body)return;
-  const s=autopsySummary();if(!s.tot)return;
-  let el=document.getElementById('auto522');if(el)el.remove();
-  el=document.createElement('div');el.id='auto522';
-  const rows=s.top.map(([n,v])=>`<li><span>${typeof esc==='function'?esc(n):n}</span><b>-${v} (${Math.round(v/s.tot*100)}%)</b></li>`).join('');
-  el.innerHTML=`<div class="a522h"><strong>${T16('Son 5 Saniye — Hasar Dökümü','Last 5 Seconds — Damage Recap')}</strong><button type="button" class="a522x" aria-label="Kapat">×</button></div><ul>${rows}</ul><p>${s.hint}</p>`;
-  el.querySelector('.a522x').onclick=()=>el.remove();
-  document.body.appendChild(el);
+  const card=document.querySelector('#deadO:not(.hide)>div');
+  if(!card)return;
+  const log=card.querySelector(':scope > .dlog'),s=autopsySummary();
+  if(!log&&!s.tot)return;
+  let section=card.querySelector('#auto522');
+  if(!section){
+   section=document.createElement('section');section.id='auto522';
+   const btn=document.createElement('button'),body=document.createElement('div');
+   btn.id='recapToggle522';btn.type='button';body.id='recapBody522';
+   btn.setAttribute('aria-controls',body.id);
+   btn.textContent=T16('Hasar dökümü · Son 5 saniye','Damage recap · Last 5 seconds');
+   const expand=open=>{body.hidden=!open;btn.setAttribute('aria-expanded',String(open));};
+   expand(typeof SET!=='undefined'&&SET.detailedHUDAsh===true);
+   btn.onclick=()=>expand(body.hidden);
+   section.append(btn,body);card.appendChild(section);
+  }
+  const body=section.querySelector('#recapBody522');
+  if(log){
+   // Gerçek net hasar, kaynak payları, kopyalama ve olay zaman çizelgesi birlikte kalır.
+   body.replaceChildren(log);
+  }else if(!body.firstChild){
+   const rows=s.top.map(([n,v])=>`<li><span>${esc(n)}</span><b>−${v} (${Math.round(v/s.tot*100)}%)</b></li>`).join('');
+   body.innerHTML=`<ul>${rows}</ul><p>${s.hint}</p>`;
+  }
  }
-
+ if(typeof document!=='undefined'&&typeof MutationObserver!=='undefined'){
+  const modal=document.getElementById('deadO'),card=modal?.firstElementChild;
+  if(card){
+   let visible=false;
+   const watch=new MutationObserver(changes=>{
+    const open=!modal.classList.contains('hide');
+    if(!open){if(visible)card.querySelector('#auto522')?.remove();}
+    else if(!visible||changes.some(c=>[...c.addedNodes].some(n=>n.classList?.contains('dlog')))){
+     const b=card.querySelector('#bCk');
+     if(!visible&&b?.dataset.f&&T16(false,true))b.textContent='Resume from checkpoint · Floor '+floorFF(+b.dataset.f);
+     showAutopsy();
+    }
+    visible=open;
+   });
+   watch.observe(modal,{attributes:true,attributeFilter:['class']});
+   watch.observe(card,{childList:true});
+  }
+ }
  return {IC,REMAP,rareName,isOldGeneric,EN_CUR,cleanStory,ASH,ashCount,ashCashOut,ashHud,onHitElem,recHurt,autopsySummary,showAutopsy};
 })();
 
@@ -299,7 +334,6 @@ if(typeof ON!=='undefined'&&ON.add){
 
  ON.add('die',()=>{
   if(P&&P.ash522>0)P.ash522=0;
-  setTimeout(()=>{try{SLOP522.showAutopsy();}catch(_){}},350);
  },-50,'autopsy522');
 }
 
