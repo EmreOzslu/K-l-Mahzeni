@@ -1,9 +1,10 @@
 /* 335 · Otomatik kartlar 15 saniyeyi aşmaz. Oyuncunun açtığı menü,
-   eşya karşılaştırması, görev verisi, can çubuğu ve saldırı uyarısı ayrı. */
+   eşya karşılaştırması, görev verisi, can çubuğu ve saldırı uyarısı ayrı.
+   591: Thyra rehberi (#reh96) ilk üç dakikanın hedefidir, Geç düğmesi ve ayarı var; süreyle kaybolmaz. */
 const AUTO335=(()=>{
  const tracked=new Map(),limit=15000;
- const ids=new Set(['xtip','reh96','tut25','gate27','dlg']);
- const key=e=>e.id==='dlg'?'passive':e.id==='reh96'?(e.querySelector('.line96')?.textContent||''):e.id==='tut25'?(e.querySelector('b')?.textContent||''):e.textContent;
+ const ids=new Set(['xtip','tut25','gate27','dlg']);
+ const key=e=>e.id==='dlg'?'passive':e.id==='tut25'?(e.querySelector('b')?.textContent||''):e.textContent;
  function open(e){
   if(e.hidden||!e.isConnected)return false;
   if(e.id==='dlg')return e.classList.contains('on')&&e.classList.contains('thin146')&&Z?.kind==='dungeon';

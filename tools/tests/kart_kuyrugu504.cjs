@@ -2,7 +2,8 @@ const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('nod
 const root=process.env.KM_A3_ROOT||path.join(__dirname,'../..');
 const after=fs.readFileSync(process.argv[2]||path.join(root,'src/js/x/60_ilk.js'),'utf8');
 const before=process.argv[3]?fs.readFileSync(process.argv[3],'utf8'):null;
-assert.match(fs.readFileSync(path.join(root,'src/css/472_apk_panel.css'),'utf8'),/\.dun60\s+:is\(#xtip,#reh96,#tut25\)\s*\{\s*display:none!important/);
+/* 591: Thyra rehberi (#reh96) ilk katta mahzende görünür; kuyruk onu yine mahzende sorgulamaz (kendi panel/diyalog kapısı 96'da) */
+assert.match(fs.readFileSync(path.join(root,'src/css/472_apk_panel.css'),'utf8'),/\.dun60\s+:is\(#xtip,#tut25\)\s*\{\s*display:none!important/);
 const subset=s=>s.slice(s.indexOf('const Q60='));
 const cards=['dlg','gate27','achT','ach5','xtip','tut25','reh96'],hidden=cards.slice(-3);
 const run=s=>{
