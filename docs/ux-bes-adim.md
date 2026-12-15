@@ -21,3 +21,6 @@ Normal görev tamamlandı ve haftalık ödül afişleri, hareketli çatışmada 
 
 ### 2b. Mahzende tek sosyal düğme ve tek hedef
 Mahzen HUD’unda sosyal düğme simge ve çevrimiçi sayısına iner; tıklama alanı, erişilebilir etiket, arama, filtre ve parti yolu korunur. Kasabadan açık gelen liste mahzene girerken kapanır, elle yine açılır. Ayrıntılı HUD normal görünümü korur. Savaşın mevcut tek boss/elit çubuğu değiştirilmedi; ayrı hedef paneli eklenmedi. Fiziksel telefon provası henüz yok.
+
+### 3a. Çantada takılı ve seçilen eşya
+Yüzük dışındaki tanımlanmış ve sınıfa uygun ekipmanlar için iki eşyanın adı ile değişen karakter değerleri tek tabloda: şu an, takınca ve fark. Karşılaştırma oyunun mevcut hesaplayıcısını kullanır, puan tahminini bu görünümde tekrar göstermez. Takılı eşyanın eski ayrıntıları açılabilir; eşyayı kuşanma ve diğer işlemler aynı kalır. Ayrıntılı HUD, yüzük yuvası seçimi ve NPC ekranları mevcut yolu kullanır. Yüzükler ve yeni oyuncu provası bu alt paketin kapsamı dışındadır.

@@ -220,3 +220,4 @@ await import('./minimap-clip-checks.cjs');
 await import('./heavy-combat-checks.cjs');
 await import('./draw-budget-checks.cjs');
 await import('./android-quality-motion-checks.cjs');
+await import('./gear-compare-checks.mjs');
