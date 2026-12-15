@@ -69141,7 +69141,8 @@ const DUZ593={
   const x=document.createElement('button');x.type='button';x.className='x593';x.textContent='×';x.setAttribute('aria-label',T16('Ayrıntıyı kapat','Close details'));
   tw.prepend(x);}
 };
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{DUZ593.post();}catch(e){}return r;};}
+/* renderPanel sıcak: sarmalamak yerine #pBody içeriği değişince bir kez (kanca_gocu kapısı). */
+{const pb=document.getElementById('pBody');if(pb)new MutationObserver(()=>{try{DUZ593.post();}catch(e){}}).observe(pb,{childList:true});}
 {const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);try{DUZ593.later();}catch(e){}return r;};}
 /* ---------- ayar ---------- */
 {const _sh=setHTML;setHTML=function(){const h=_sh.apply(this,arguments);
