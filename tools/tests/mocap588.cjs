@@ -53,6 +53,38 @@ for(const cls of['sovalye','cadi']){
  for(const id in ctx.SKILLS)if(id.startsWith(cls==='sovalye'?'s_':'c_'))ok(has('s:'+id),`${cls}: ${id} becerisine klip yok`);
  for(const y of['h:hafif','h:agir','h:arka','h:bas','h:seri','r:toparlan','k:bitir','k:kritik','c:hazir','c:meydan','c:yorgun','c:cek','i:kasaba','i:zindan','o:iksir','o:sandik','o:npc','o:seviye','o:zafer','o:giris'])ok(has(y),`${cls}: ${y} yuvası boş`);
 }
+// ---- duruş ve silah eli (15 Ara): göğüs geriye kıvrılmasın, vuruşu silahın durduğu hand_l yapsın ----
+{const E=new THREE.Euler(),q=new THREE.Quaternion(),d=new THREE.Quaternion(),a=new THREE.Vector3(),b=new THREE.Vector3();
+ for(const cls of['sovalye','cadi']){
+  const {root,bones}=rig(THREE,path.join(R,`assets/hero/${cls}.glb`)),N=ctx.MOCAP455_DATA.bones,B=N.map(n=>bones.find(x=>x.name===n));
+  const bind=B.map(x=>x.quaternion.clone()),chest=B[N.indexOf('spine_03')],head=B[N.indexOf('head')];
+  const tip=s=>bones.find(x=>x.name==='middle_01_'+s);
+  const c0=chest.getWorldQuaternion(new THREE.Quaternion()).invert(),h0=head.getWorldQuaternion(new THREE.Quaternion()).invert();
+  let lo=0,hi=0,hl=0,share=0,na=0;
+  const pose=(r,k)=>{for(let j=0;j<N.length;j++){const o=(r[5]+(k*N.length+j)*4)*2;B[j].quaternion.set(bin.readInt16LE(o)/32767,bin.readInt16LE(o+2)/32767,bin.readInt16LE(o+4)/32767,bin.readInt16LE(o+6)/32767).normalize();}root.updateMatrixWorld(true);};
+  for(const r of IDX[cls]){
+   let L=0,Rr=0,pl=null,pr=null;
+   for(let k=0;k<r[4];k++){
+    pose(r,k);
+    E.setFromQuaternion(d.copy(chest.getWorldQuaternion(q)).multiply(c0),'YXZ');lo=Math.min(lo,E.x);hi=Math.max(hi,E.x);
+    E.setFromQuaternion(d.copy(head.getWorldQuaternion(q)).multiply(h0),'YXZ');hl=Math.max(hl,Math.abs(E.x));
+    tip('l').getWorldPosition(a);tip('r').getWorldPosition(b);if(pl){L+=a.distanceTo(pl);Rr+=b.distanceTo(pr);}pl=a.clone();pr=b.clone();
+   }
+   if(r[1].startsWith('a:')){share+=L/(L+Rr+1e-9);na++;}
+  }
+  // 455'in kendi klipleri de aynı yöntemle üretildi: aynı sınırlar
+  let lo5=0,hi5=0;
+  for(const k in ctx.MOCAP455_DATA[cls]){const D=ctx.MOCAP455_DATA[cls][k],raw=Buffer.from(D.q,'base64'),n=ctx.MOCAP455_DATA.keys;
+   for(let i=0;i<n;i++){for(let j=0;j<N.length;j++){const o=(i*N.length+j)*8;B[j].quaternion.set(raw.readInt16LE(o)/32767,raw.readInt16LE(o+2)/32767,raw.readInt16LE(o+4)/32767,raw.readInt16LE(o+6)/32767).normalize();}
+    root.updateMatrixWorld(true);E.setFromQuaternion(d.copy(chest.getWorldQuaternion(q)).multiply(c0),'YXZ');lo5=Math.min(lo5,E.x);hi5=Math.max(hi5,E.x);}}
+  ok(lo5>-.18&&hi5<.63,`${cls}: 455 kliplerinde göğüs ${Math.round(lo5*57.3)}°..${Math.round(hi5*57.3)}°`);
+  B.forEach((x,j)=>x.quaternion.copy(bind[j]));
+  const deg=x=>Math.round(x*180/Math.PI);
+  ok(lo>-.18,`${cls}: göğüs ${deg(lo)}° geriye kıvrılıyor (en çok -10°)`);ok(hi<.63,`${cls}: göğüs ${deg(hi)}° öne eğiliyor (en çok 36°)`);
+  ok(hl<.55,`${cls}: baş ${deg(hl)}° eğiliyor (en çok 30°)`);
+  ok(share/na>.55,`${cls}: vuruşlarda iş silah elinde değil (%${Math.round(100*share/na)})`);
+  console.log(`  ${cls}: göğüs ${deg(lo)}°..${deg(hi)}°, baş en çok ${deg(hl)}°, vuruşta silah eli payı %${Math.round(100*share/na)}`);
+ }}
 // ---- yükleme ----
 ctx.P={cls:'sovalye',x:0,z:0,face:0,roll:0,dead:false,hp:100,fl:[2,2],lvl:1,load:['s_yarma'],moving:0};
 X.load();await new Promise(r=>setTimeout(r,20));ok(X.st===2,'bin yüklenmedi');

@@ -332,7 +332,8 @@ let basicGrip267=()=>{};
   const cord=r?.weapon?.string214;
   if(cord&&(!P?.act||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||P.dead||P.riding||P.jump||P.roll>0||r.roll10))resetBow298(cord);
   if(!P||P.rig!==r||MODE!=='play'||(Z?.kind!=='dungeon'&&Z?.kind!=='town')||!P.eq?.weapon||P.dead||P.riding||P.jump||P.roll>0||r.roll10)return result;
-  const spear=P.cls==='rahibe'&&r.wm10==='spear',cross=P.cls==='arbalet'&&r.wm10==='xbow';
+  // Şövalye mızrağı da iki elle (kalkan takılı değilse), rahibe mızrağıyla aynı destek noktası.
+  const spear=(P.cls==='rahibe'||P.cls==='sovalye'&&!r.shield?.visible)&&r.wm10==='spear',cross=P.cls==='arbalet'&&r.wm10==='xbow';
   const m=r.wm10,knight=P.cls==='sovalye'&&(m==='great'||m==='axe'||m==='hammer');
   const named=EPIC266.hand(r),heavy=named!==null||knight||(P.cls==='rahip'&&m==='scythe');
   if(heavy&&(r.shield?.visible||r.book2?.visible||r.weaponL10?.visible))return result;
@@ -350,6 +351,8 @@ let basicGrip267=()=>{};
   if(bow){if(W.parent===r.handL)bow214(r,W,R,L);return result;}
   wrist(R,W,false);
   if(m==='blades')wrist(L,r.weaponL10,false);
+  // Cadının çifte değneğinde ikinci değnek de avuç eksenine otursun.
+  if(r.weaponL498?.visible&&r.weaponL498.parent===r.handL)wrist(L,r.weaponL498,false);
   if(heavy||spear)wrist(L,W,false,true);
   if(!spear&&!cross&&!heavy||W.parent!==r.handR)return result;
   const t=P.act&&P.actDur>0?clamp(P.actT/P.actDur,0,1):0;

@@ -8,7 +8,8 @@ buradaki yeniden hedefleme sonucu olan üst gövde anahtarları 455'e gömülür
 Yöntem: kaynak karede omurga, boyun, baş, köprücük, kol, ön kol ve elin dünya dönüşü alınır. Kaynak dinlenme
 duruşu her kemikte oyunun bağlama duruşuna doğrultuyla hizalanır; böylece oyundaki kemik kaynaktaki yönü tutar.
 Sonuç leğene göre yerel dönüşlere çevrilir: leğen, bacaklar ve kök oyunun kendi hareketinde kalır.
-Silah ve büyü sağ elde: kaynak sol elle vuruyorsa sağ-sol aynalanır.
+Silah ve büyü oyunda iskeletin hand_l kemiğinde: kaynak sağ elle vuruyorsa sağ-sol aynalanır (15 Ara düzeltmesi;
+eskiden ters yöne aynalanıyor, vuruş boş elde kalıyordu). Kalça eğimi omurgaya aktarılır, açılar doğal sınırda tutulur.
 
   python3 tools/mocap_beceri455.py --kaynak DIZIN            rapor
   python3 tools/mocap_beceri455.py --kaynak DIZIN --write    455'in veri bloğunu yeniden yazar
@@ -211,6 +212,106 @@ class Retarget:
         return {b: mquat(W[PARENT[b]].T @ W[b]) for b in OUT}
 
 
+# ---------- düzgün duruş ve silah eli (588 ile ortak, 15 Ara) ----------
+# Oyunda silah her iki sınıfta da iskeletin hand_l kemiğinde (170: rig.handR → GLB hand_l; karakter +z'ye bakar,
+# +x anatomik sol). Kaynakta iş gören el bu kemiğe gelmeli: sağ el belirgin biçimde çok çalışıyorsa aynala.
+def weapon_mirror(clip, t0, t1, n=24):
+    ts = np.linspace(t0, t1, n); P = [clip.pose(t) for t in ts]
+    def path(h):
+        x = [frame_of(p).T @ (p[h][0]-p['pelvis'][0]) for p in P]
+        return sum(np.linalg.norm(x[i]-x[i-1]) for i in range(1, n))
+    l, r = path('hand_l'), path('hand_r')
+    if max(l, r) < .05:
+        p = P[n//2]; f = lambda h: (frame_of(p).T @ (p[h][0]-p['pelvis'][0])) @ np.array([0, 1, 1.])
+        return f('hand_r') > f('hand_l')+.05
+    return r > 1.15*l
+
+
+def rot_axis(ax, a):
+    c, s = np.cos(a), np.sin(a); x, y, z = ax
+    return np.array([[c+x*x*(1-c), x*y*(1-c)-z*s, x*z*(1-c)+y*s], [y*x*(1-c)+z*s, c+y*y*(1-c), y*z*(1-c)-x*s],
+                     [z*x*(1-c)-y*s, z*y*(1-c)+x*s, c+z*z*(1-c)]])
+
+
+def rpow(R, t):
+    """dönüşün t kesri (aynı eksen)"""
+    q = mquat(R); q = q if q[3] >= 0 else -q; a = 2*np.arccos(min(1, q[3]))
+    if a < 1e-9: return np.eye(3)
+    return rot_axis(unit(q[:3]), a*t)
+
+
+def cap(R, deg):
+    """dönüş açısını en çok deg dereceye indir"""
+    q = mquat(R); q = q if q[3] >= 0 else -q; a = 2*np.arccos(min(1, q[3])); m = np.radians(deg)
+    return R if a <= m else rot_axis(unit(q[:3]), m)
+
+
+# sınırlar (derece; karakter ekseni x sol, y yukarı, z ileri; eğim + öne)
+LIM = dict(chest_pitch=(-8, 34), chest_roll=22, chest_yaw=50, head_pitch=(-22, 28), head_roll=20,
+           clavicle=20, elbow=150, wrist=55)
+
+
+def yxz(R):
+    """karakter ekseninde YXZ açıları (sapma, eğim, yan yatma)"""
+    pitch = np.arcsin(np.clip(-R[1, 2], -1, 1)); yaw = np.arctan2(R[0, 2], R[2, 2]); roll = np.arctan2(R[1, 0], R[1, 1])
+    return yaw, pitch, roll
+
+
+def from_yxz(y, p, r): return rot_axis([0, 1, 0], y) @ rot_axis([1, 0, 0], p) @ rot_axis([0, 0, 1], r)
+
+
+class Upright(Retarget):
+    """Retarget + üç düzeltme: (1) kaynağın kalça eğimi omurgaya aktarılır (oyunda leğen dik kalır; eskiden göğüs
+    geriye kıvrılıyordu), (2) göğüs/baş/köprücük/dirsek/bilek açıları doğal sınırda tutulur, (3) dinlenmeye göre yerel."""
+    def __init__(s, rig, rest, mirror):
+        super().__init__(rig, rest, mirror); s.rig = rig
+        s.R0 = {b: rig.F.T @ qmat(rig.q[b]) for b in ['pelvis']+OUT}     # bağlama dünya dönüşü, karakter ekseninde
+    def local(s, P):
+        if s.mir: P = mirrored(P, s.H)
+        F = s.rig.F
+        W = {b: F.T @ s.M @ qmat(P[b][1]) @ s.O[b] for b in ['pelvis']+OUT}
+        # (1) leğenin yalnız yönü (sapma) kalsın
+        f = (W['pelvis'] @ s.R0['pelvis'].T) @ np.array([0, 0, 1.]); yaw = np.arctan2(f[0], f[2])
+        Y = rot_axis([0, 1, 0], yaw); Wp = Y @ s.R0['pelvis']
+        def fix(R, chain, extra=()):
+            """R: istenen düzeltme (dünya); zincire kesirle dağıt, altındakilere tam uygula"""
+            k = len(chain)
+            for i, b in enumerate(chain): W[b] = rpow(R, (i+1)/k) @ W[b]
+            for b in extra: W[b] = R @ W[b]
+        # (2a) göğüs: yöne göre eğim / yan / dönme sınırı
+        C = Y.T @ W['spine_03'] @ s.R0['spine_03'].T
+        y_, p_, r_ = yxz(C); L = LIM
+        y2 = np.clip(y_, *np.radians([-L['chest_yaw'], L['chest_yaw']]))
+        p2 = np.clip(p_, *np.radians(L['chest_pitch'])); r2 = np.clip(r_, *np.radians([-L['chest_roll'], L['chest_roll']]))
+        if (y2, p2, r2) != (y_, p_, r_):
+            D = Y @ from_yxz(y2, p2, r2) @ C.T @ Y.T
+            fix(D, ['spine_01', 'spine_02', 'spine_03'], ['neck_01', 'head', 'clavicle_r', 'upperarm_r', 'lowerarm_r', 'hand_r',
+                                                         'clavicle_l', 'upperarm_l', 'lowerarm_l', 'hand_l'])
+        # (2b) baş: ufka yakın bakış
+        Hh = Y.T @ W['head'] @ s.R0['head'].T; y_, p_, r_ = yxz(Hh)
+        p2 = np.clip(p_, *np.radians(L['head_pitch'])); r2 = np.clip(r_, *np.radians([-L['head_roll'], L['head_roll']]))
+        if (p2, r2) != (p_, r_):
+            fix(Y @ from_yxz(y_, p2, r2) @ Hh.T @ Y.T, ['neck_01', 'head'])
+        out = {}
+        par = lambda b: Wp if PARENT[b] == 'pelvis' else W[PARENT[b]]
+        for b in OUT:
+            Lb = par(b).T @ W[b]
+            rest = s.R0[PARENT[b]].T @ s.R0[b]
+            lim = L['clavicle'] if b.startswith('clavicle') else L['wrist'] if b.startswith('hand') else None
+            if lim is not None:
+                Lb = rest @ cap(rest.T @ Lb, lim); W[b] = par(b) @ Lb
+            if b.startswith('lowerarm'):
+                # dirsek: kol ile ön kol arasındaki açı en çok LIM['elbow']
+                c = CHILD[b]; ua = W[PARENT[b]] @ s.R0[PARENT[b]].T @ (F.T @ (s.rig.p[b]-s.rig.p[PARENT[b]]))
+                fa = W[b] @ s.R0[b].T @ (F.T @ (s.rig.p[c]-s.rig.p[b]))
+                ang = np.degrees(np.arccos(np.clip(unit(ua) @ unit(fa), -1, 1)))
+                if ang > L['elbow']:
+                    t = (ang-L['elbow'])/ang; Lb = rest @ rpow(rest.T @ Lb, 1-t)
+                    W[b] = par(b) @ Lb
+            out[b] = mquat(Lb)   # yerel dönüş eksen seçiminden bağımsız
+        return out
+
+
 def window(clip, n=60):
     """hareketin etkin penceresi: kol ve göğüs açısal hızı tepe değerinin %10'unun üstü"""
     ts = np.linspace(0, clip.dur, n); P = [clip.pose(t) for t in ts]; e = np.zeros(n)
@@ -243,8 +344,8 @@ def build(src):
         for k in NEED[c]:
             f, dur, wt = CLIPS[k]; path = Path(src)/'animations'/(f+'.glb')
             SHA[f] = hashlib.sha256(path.read_bytes()).hexdigest()
-            clip = Clip(path); t0, t1 = window(clip); mir = dominant(clip, t0, t1)
-            R = Retarget(rig, clip.pose(0, rest=True), mir)
+            clip = Clip(path); t0, t1 = window(clip); mir = weapon_mirror(clip, t0, t1)
+            R = Upright(rig, clip.pose(0, rest=True), mir)
             keys = [R.local(clip.pose(t0+(t1-t0)*i/(KEYS-1))) for i in range(KEYS)]
             q = np.array([[keys[i][b] for b in OUT] for i in range(KEYS)])          # KEYS×13×4
             for b in range(len(OUT)):                                                 # komşu anahtarlar aynı yarıkürede

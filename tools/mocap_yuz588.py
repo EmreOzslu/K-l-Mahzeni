@@ -143,8 +143,8 @@ def fark(a, b):
 
 # ---------------- yeniden hedefleme ----------------
 def bake(rig, clip, t0, t1, mirror=None):
-    if mirror is None: mirror = M.dominant(clip, t0, t1)
-    R = M.Retarget(rig, clip.pose(0, rest=True), mirror)
+    if mirror is None: mirror = M.weapon_mirror(clip, t0, t1)   # iş gören el → silahın durduğu hand_l
+    R = M.Upright(rig, clip.pose(0, rest=True), mirror)          # kalça eğimi omurgaya, açılar doğal sınırda
     n = int(np.clip(round((t1-t0)*HZ)+1, KMIN, KMAX))
     keys = [R.local(clip.pose(t0+(t1-t0)*i/(n-1))) for i in range(n)]
     q = np.array([[keys[i][b] for b in OUT] for i in range(n)])
