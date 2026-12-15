@@ -8,7 +8,7 @@
 03. [ ] Kasaba → mahzen → kasaba turunu on kez tekrarla; biriken geometri, doku ve olay dinleyicilerini sahipliğine göre ayır ve sızıntıyı düzelt.
 04. [ ] Aynı malzeme ve programın ön ısınma tekrarlarını temizle; ilk beceride oluşan uzun kare artarsa adayı tut.
 05. [ ] Gölgeler/efektler için GPU yükü ile oyun mantığı CPU yükünü ayrı ölç; aynı görünümü koruyan çizim isteği tekrarlarını azalt.
-06. [ ] Ekran çözünürlük yöneticisinin hızlı ileri-geri salınımını sınırlı ve simüle edilebilir bırak; manuel kaliteyi ve görünür uyarıları koru.
+06. [~] Ekran çözünürlük yöneticisinin hızlı ileri-geri salınımını sınırlı ve simüle edilebilir bırak; manuel kaliteyi ve görünür uyarıları koru.
 07. [ ] Görünmeyen ekipman ikonlarını açılışta çözme; çanta açılışında ilk görünür satırın gecikmesini ayrıca test et.
 08. [ ] Alt sekmeden dönünce bütün kaynakları bir kareye yığmadan toparla; F3, ses ve kontrollerin dönmesini test et.
 09. [ ] Düşük bellek ve yavaş bağlantıda bölge açılışı sırasında en fazla bir aktif yük zinciri olsun; yeni istek eski bölgeye yazamasın.
@@ -68,3 +68,6 @@
 - Yeni kayıt biçimi: saat · iş numarası · durum · test ve ölçüm · commit/CI · kalan risk.
 
 - 04:52 · #01 · deneniyor · [tools/perf_compare60.py](../tools/perf_compare60.py) yerel demo çiftinde eklendi. İlk çift Mahzen 1’e girdi ve iki tarafta 60 ek düşman açtı; kısa SwiftShader örnekleri p99 karşılaştırması için yetersiz. Düzen, başlangıç düşman sayısı ve çizim ayarları eşit değilse sonuç kıyas sayılmaz. Üç sıralaması dengeli tam tekrar henüz açık; canlı sürüm değişikliği değildir.
+
+- 05:00 · #01 · bloklu: aynı seed 55 ile harita karması ve başlangıç düşman sayısı farklı çıktı; kısa p99 provası geçersiz. Sırayı durdurmadan #06 ele alındı.
+- 05:00 · #06 · test geçti: Android Otomatik profilinde aynı piksel oranına yapılan üç sahte yükseltme sıfırlandı; gerçek iniş/çıkış, küresel yük ve 90 Hz eşikleri eşdeğer. Fiziksel cihaz ölçümü yok; yalnız kapalı beta yayın doğrulaması bekleniyor.

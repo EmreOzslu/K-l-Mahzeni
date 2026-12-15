@@ -209,3 +209,4 @@ await import('./particle-range-checks.cjs');
 await import('./map-budget-checks.cjs');
 await import('./heavy-combat-checks.cjs');
 await import('./draw-budget-checks.cjs');
+await import('./android-quality-motion-checks.cjs');
