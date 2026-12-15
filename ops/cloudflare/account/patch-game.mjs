@@ -1,3 +1,4 @@
+import {patchDropRarity} from './drop-rarity.mjs';
 import {patchActionCues} from './action-cues.mjs';
 import {patchHealthNotice} from './health-notice.mjs';
 import fs from 'node:fs';
@@ -187,4 +188,4 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
 })});
 `+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+'\n'+frameBudget+mapBudget+drawBudget+'\n'+firstFive+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
-fs.writeFileSync(output,patchActionCues(patchHealthNotice(s)),{flag:'wx'});
+fs.writeFileSync(output,patchDropRarity(patchActionCues(patchHealthNotice(s))),{flag:'wx'});

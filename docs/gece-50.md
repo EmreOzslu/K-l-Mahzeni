@@ -47,7 +47,7 @@
 36. [ ] Turuncu ve bronz düşüşte rengi kapatsak da ses ve çerçeveden sınıfı okunur kıl; oranları değiştirme.
 37. [ ] Kılıç-çelik, kılıç-taş, ağır darbe ve büyü teması için kısa, tok, ayrı ses aileleri; yalnız lisansı doğrulanan varlıklar.
 38. [ ] Cadı ateş ve uzun yankıyı katmanla; konuşma ve kritik düşman işareti üstünü örterse sönümle.
-39. [ ] Oyuncunun eylemini reddetme, yetersiz mana ve başarılmış etkileşim için birbirine karışmayan kısa sesler.
+39. [x] Oyuncunun eylemini reddetme, yetersiz mana ve başarılmış etkileşim için birbirine karışmayan kısa sesler.
 40. [ ] Şehir ambiyansını mahalleye göre dağıt; kısık ses ve sessiz modda ana işaretler doğru çalışsın.
 
 ## 41–50 · Mobil kullanım, şehir ve çevrimiçi güven
@@ -86,3 +86,6 @@
 
 - 07:30 · #43 · kapalı beta ve demo yayında: `1443204`, web CI #49459815480, demo SHA ve beta erişim koruması doğrulandı. APK bu turda değişmedi.
 - 07:30 · #39 · yerel test geçti: kilitli menü/istasyon için kısa tok ret, üç yetersiz kaynak yolunda ayrı iki ton ve mevcut sandık başarı sesi. Ücretsiz/harici kayıt eklenmedi; mana/Can harcaması, mesaj aralığı ve ses kapalıyken sessizlik korundu. Dinleme ve web yayını ayrı kontrollerdir.
+
+- 08:00 · #39 · kapalı beta ve demo yayında: `79d1553`, CI #49463836780; demo SHA ve beta erişim koruması eşleşti. Dinleme provası açık.
+- 08:00 · #36 · yerel test geçti: efsanevi ganimet elmas, eşsiz ganimet taç ve çift kenarla ayırt ediliyor. 568×255 ve 1280×720 Chromium gri ton testlerinde beş eşya türü ve aynı alma tıklaması geçti. Mevcut ayrı düşüş sesleri ve oranlar değişmedi. Web yayını bekleniyor.
