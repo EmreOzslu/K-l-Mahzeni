@@ -50,7 +50,7 @@
 |---|---|---:|
 | `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 39 |
 | `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 16 |
-| `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 40 |
+| `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 39 |
 | `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 29 |
 | `17_gfx.js` | GRAFİK 5 + MEKANİK 5 | 14 |
 | `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 47 |
@@ -655,3 +655,6 @@
 | `x/604_darbe_yarasi.js` | 604 · Enemy reaction direction, material and wound recovery. Presentation only. | 9 |
 | `x/605_koz_arsivi.js` | 605 · Köz Arşivi: group optional mechanics without changing saved preferences. | 1 |
 | `x/606_fener_hud.js` | 606 · Sağ başparmak yayı; gerçek dokunma alanları ve kişisel düzen korunur. | 6 |
+| `x/607_su_rotasi.js` | 607 · Su rotası: noktalı mini harita ve tek uçlu şeffaf yön halkası. | 4 |
+| `x/608_touch_sprint.js` | 608 · Mobil Takla: kısa dokunma eski kaçış, tutunca joystick ile koşu. | 2 |
+| `x/609_social_top.js` | 609 · Üst şeritte küçük Sosyal; yazısız Menü ve görülmemiş bildirim noktası. | 5 |

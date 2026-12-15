@@ -53,13 +53,13 @@ function wellMark11(x,y){
  mmc.save();
  if(town){
   const edge=d>71,dx=X-100,dy=Y-100,x=edge?100+dx/d*71:X,y=edge?100+dy/d*71:Y;
-  if(edge){mmc.save();mmc.translate(x,y);mmc.rotate(Math.atan2(dy,dx));mmc.fillStyle=col;mmc.beginPath();mmc.moveTo(18,0);mmc.lineTo(13,-3.5);mmc.lineTo(13,3.5);mmc.closePath();mmc.fill();mmc.restore();}
+
   wellMark11(x,y);
   // Bilerek kısa: 75 px mini haritada da simgeye yapışmayan Cinzel etiketi.
   if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17;mmc.font='700 13px KMCinzel, Cinzel, serif';mmc.textAlign='center';mmc.textBaseline='middle';
    mmc.strokeStyle='#241a13';mmc.lineWidth=3.3;mmc.strokeText(label,x,ty);mmc.fillStyle=col;mmc.fillText(label,x,ty);}
  }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,g.marker||'down',X,Y,11,col);}
- else{mmc.translate(100+(X-100)*84/d,100+(Y-100)*84/d);mmc.rotate(Math.atan2(Y-100,X-100));mmc.fillStyle=col;mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-5,-6);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();}
+
  mmc.restore();}catch(e){}return out;};}
 /* yeni oyuncuya kalede yön: ilk inişe kadar üst ipucu */
 setInterval(()=>{try{if(MODE!=='play'||!P||Z!==TOWN||(P.maxFloor||1)>1||panelOpen())return;if((NAV11.hn||0)<2&&(!NAV11.hint||performance.now()-NAV11.hint>40000)){NAV11.hint=performance.now();NAV11.hn=(NAV11.hn||0)+1;/* V7-35: üst ortada Geçit Taşı mesajı gösterilmez */}}catch(e){}},5000);

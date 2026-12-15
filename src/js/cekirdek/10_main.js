@@ -102,7 +102,7 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){INP.mouse=true;IN
 const endP=e=>{if(e.pointerType==='mouse'){if(e.button===0){INP.mDown=false;INP.forceAtk=false;}if(e.button===2)INP.rDown=false;}if(INP.joy&&e.pointerId===INP.joy.id){INP.joy=null;joyEl.style.display='none';}};
 addEventListener('pointerup',endP);addEventListener('pointercancel',endP);
 for(let i=0;i<5;i++){const b=$('#s'+i);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();INP.hold[i]=true;b.classList.add('on');});const up=()=>{INP.hold[i]=false;b.classList.remove('on');};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);}
-$('#sR').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();doRoll();});$('#sT').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();townPortal();});
+$('#sR').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const owned=SPR608.press(e);if(owned!==false)doRoll();});$('#sT').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();townPortal();});
 for(let i=0;i<4;i++)$('#f'+i).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(i<2)flask(i);else{const c=P.charms[i-2];msg(c?`<b>${esc(c.name)}</b> · kendiliğinden tetiklenir`:'Tılsım yuvası boş');}});
 $('#oH').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(0);});$('#oM').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(1);});
 $('#ctx').addEventListener('pointerdown',e=>{e.preventDefault();const it=nearestInter();if(it)it.act();});
@@ -138,6 +138,7 @@ function updatePlayer(dt){const K=INP.keys;
  if(P.buff.topcu){P.topcuT-=dt;if(P.topcuT<=0){P.topcuT=.55;const e=nearestEnemy(P.x,P.z,11);if(e){const s=skillInst('c_atestopu');const a=Math.atan2(e.x-P.x,e.z-P.z);spawnProj({kind:'fireball',x:P.x,z:P.z,y:1.6,ang:a,spd:14,life:1.2,own:'p',s,r:.3,pierce:0,bounce:0,expl:1.4});}}}
  let spd=mSpeed()*ST.move*(P.riding?1+MOUNTS[P.mount].spd/100:1)*(P.busy>0?.45:1)*(A.chill>0?.7:1)*(P.whirl?.8:1)*(P.mountCast>0||P.tpCast>0?0:1);
  if(A.frozen>0){spd=0;}
+ if(SPR608.run(spd))spd*=1.25;
  // special movement states
  if(P.leap){const l=P.leap;l.t+=dt;const k=Math.min(1,l.t/l.dur);P.x=lerp(l.x0,l.x1,k);P.z=lerp(l.z0,l.z1,k);P.rig.root.position.y=Math.sin(k*Math.PI)*2.2;P.face=Math.atan2(l.x1-l.x0,l.z1-l.z0);
   if(k>=1){P.leap=null;P.rig.root.position.y=0;const s=l.s,r=s.p.r*Math.sqrt(s.area);TEMAS272.land(s,P.x,P.z);sfx('slam');elBurst(P.x,.2,P.z,s.sk.el,1.4);ringFx(P.x,P.z,ELFX[s.sk.el],.4,r,.35);impactDecal(TEX.crack,P.x,P.z,r*1.6,0xffffff,.85,14);hitArea(P.x,P.z,r,s,1,{kb:5,local272:true,landing272:true,cue262:true});}}

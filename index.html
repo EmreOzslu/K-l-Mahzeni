@@ -15834,7 +15834,7 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){INP.mouse=true;IN
 const endP=e=>{if(e.pointerType==='mouse'){if(e.button===0){INP.mDown=false;INP.forceAtk=false;}if(e.button===2)INP.rDown=false;}if(INP.joy&&e.pointerId===INP.joy.id){INP.joy=null;joyEl.style.display='none';}};
 addEventListener('pointerup',endP);addEventListener('pointercancel',endP);
 for(let i=0;i<5;i++){const b=$('#s'+i);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();auInit();INP.hold[i]=true;b.classList.add('on');});const up=()=>{INP.hold[i]=false;b.classList.remove('on');};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);}
-$('#sR').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();doRoll();});$('#sT').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();townPortal();});
+$('#sR').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const owned=SPR608.press(e);if(owned!==false)doRoll();});$('#sT').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();townPortal();});
 for(let i=0;i<4;i++)$('#f'+i).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(i<2)flask(i);else{const c=P.charms[i-2];msg(c?`<b>${esc(c.name)}</b> · kendiliğinden tetiklenir`:'Tılsım yuvası boş');}});
 $('#oH').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(0);});$('#oM').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();flask(1);});
 $('#ctx').addEventListener('pointerdown',e=>{e.preventDefault();const it=nearestInter();if(it)it.act();});
@@ -15870,6 +15870,7 @@ function updatePlayer(dt){const K=INP.keys;
  if(P.buff.topcu){P.topcuT-=dt;if(P.topcuT<=0){P.topcuT=.55;const e=nearestEnemy(P.x,P.z,11);if(e){const s=skillInst('c_atestopu');const a=Math.atan2(e.x-P.x,e.z-P.z);spawnProj({kind:'fireball',x:P.x,z:P.z,y:1.6,ang:a,spd:14,life:1.2,own:'p',s,r:.3,pierce:0,bounce:0,expl:1.4});}}}
  let spd=mSpeed()*ST.move*(P.riding?1+MOUNTS[P.mount].spd/100:1)*(P.busy>0?.45:1)*(A.chill>0?.7:1)*(P.whirl?.8:1)*(P.mountCast>0||P.tpCast>0?0:1);
  if(A.frozen>0){spd=0;}
+ if(SPR608.run(spd))spd*=1.25;
  // special movement states
  if(P.leap){const l=P.leap;l.t+=dt;const k=Math.min(1,l.t/l.dur);P.x=lerp(l.x0,l.x1,k);P.z=lerp(l.z0,l.z1,k);P.rig.root.position.y=Math.sin(k*Math.PI)*2.2;P.face=Math.atan2(l.x1-l.x0,l.z1-l.z0);
   if(k>=1){P.leap=null;P.rig.root.position.y=0;const s=l.s,r=s.p.r*Math.sqrt(s.area);TEMAS272.land(s,P.x,P.z);sfx('slam');elBurst(P.x,.2,P.z,s.sk.el,1.4);ringFx(P.x,P.z,ELFX[s.sk.el],.4,r,.35);impactDecal(TEX.crack,P.x,P.z,r*1.6,0xffffff,.85,14);hitArea(P.x,P.z,r,s,1,{kb:5,local272:true,landing272:true,cue262:true});}}
@@ -16966,8 +16967,8 @@ XP.codex={t:'Kodeks',tabs:[['c','Karakter'],['p','Yol'],['s','Sistemler'],['b','
  if(t==='s')return `<div class="xsys">${SYSL.map(s=>`<div><i>${s[0]}</i><b>${esc(s[1])}</b><small>${esc(s[2])}</small>${s[3]?`<button class="btn sm" data-guide="${s[3]}">Yol göster</button>`:''}</div>`).join('')}</div>`;
  if(t==='b'){const ks=Object.keys(P.bk).sort((a,b)=>P.bk[b]-P.bk[a]);return ks.length?`<div class="xbst">${ks.map(k=>{const d=ENEMY[k]||BOSS[k]||{};return `<div><b>${esc(d.n||k)}</b><small>${P.bk[k]} öldürüldü · ${({fire:'Ateş',cold:'Buz',light:'Şimşek',phys:'Fiziksel'})[d.el]||'—'} saldırı${d.res?' · direnç: '+Object.keys(d.res).map(r=>r+' %'+d.res[r]).join(', '):''}</small></div>`;}).join('')}</div>`:'<p class="xnote">Henüz kayıt yok.</p>';}
  return storyHTML();},
- bind(B){B.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{const it=TOWN.inter.find(i=>i.kind===b.dataset.guide);if(!it)return;GUIDE={x:it.x,z:it.z};closePanel();msg('Haritada ok gösteriliyor'+(Z!==TOWN?' · kasabaya dön':''));});bindPath(B);}};
-{const _mx=mmX;mmX=function(ox,oy,s){_mx(ox,oy,s);if(GUIDE&&Z===TOWN){const X=ox+GUIDE.x*s,Y=oy+GUIDE.z*s,dx=X-100,dy=Y-100,d=Math.hypot(dx,dy);if(d<3){GUIDE=null;return;}const k=Math.min(1,80/d);mmc.save();mmc.translate(100+dx*k,100+dy*k);mmc.rotate(Math.atan2(dy,dx));mmc.fillStyle='#ffd060';mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-6,-6);mmc.lineTo(-6,6);mmc.closePath();mmc.fill();mmc.stroke();mmc.restore();}};}
+ bind(B){B.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{const it=TOWN.inter.find(i=>i.kind===b.dataset.guide);if(!it)return;GUIDE={x:it.x,z:it.z};closePanel();msg(T16('Mini haritada noktalı rota','Dotted route on the minimap')+(Z!==TOWN?T16(' · kasabaya dön',' · return to town'):''));});bindPath(B);}};
+
 addEventListener('keydown',e=>{if(MODE!=='play'||e.repeat)return;const t=e.target;if(t&&/INPUT|TEXTAREA/.test(t.tagName))return;if(e.key==='c'||e.key==='C'){if(PANEL==='x'&&XK==='codex')closePanel();else openX('codex','c');}});
 (function(){const b=document.createElement('button');b.id='bCodex';b.className='xdia';b.innerHTML='❧';b.title='Kodeks (C)';b.onclick=()=>openX('codex','c');$('#hud').appendChild(b);})();
 {let hold=0;XTICK.push(dt=>{try{const g=padGet();if(!g)return;const b=g.buttons[9]&&g.buttons[9].pressed;hold=b?hold+dt:0;if(hold>.6&&hold<.6+dt*1.5){openX('codex','c');}}catch(e){}});}
@@ -23661,13 +23662,13 @@ function wellMark11(x,y){
  mmc.save();
  if(town){
   const edge=d>71,dx=X-100,dy=Y-100,x=edge?100+dx/d*71:X,y=edge?100+dy/d*71:Y;
-  if(edge){mmc.save();mmc.translate(x,y);mmc.rotate(Math.atan2(dy,dx));mmc.fillStyle=col;mmc.beginPath();mmc.moveTo(18,0);mmc.lineTo(13,-3.5);mmc.lineTo(13,3.5);mmc.closePath();mmc.fill();mmc.restore();}
+
   wellMark11(x,y);
   // Bilerek kısa: 75 px mini haritada da simgeye yapışmayan Cinzel etiketi.
   if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17;mmc.font='700 13px KMCinzel, Cinzel, serif';mmc.textAlign='center';mmc.textBaseline='middle';
    mmc.strokeStyle='#241a13';mmc.lineWidth=3.3;mmc.strokeText(label,x,ty);mmc.fillStyle=col;mmc.fillText(label,x,ty);}
  }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,g.marker||'down',X,Y,11,col);}
- else{mmc.translate(100+(X-100)*84/d,100+(Y-100)*84/d);mmc.rotate(Math.atan2(Y-100,X-100));mmc.fillStyle=col;mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-5,-6);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();}
+
  mmc.restore();}catch(e){}return out;};}
 /* yeni oyuncuya kalede yön: ilk inişe kadar üst ipucu */
 setInterval(()=>{try{if(MODE!=='play'||!P||Z!==TOWN||(P.maxFloor||1)>1||panelOpen())return;if((NAV11.hn||0)<2&&(!NAV11.hint||performance.now()-NAV11.hint>40000)){NAV11.hint=performance.now();NAV11.hn=(NAV11.hn||0)+1;/* V7-35: üst ortada Geçit Taşı mesajı gösterilmez */}}catch(e){}},5000);
@@ -72370,6 +72371,218 @@ const BTN606=(()=>{
  addEventListener('orientationchange',later,{passive:true});
  later();
  return {solve,apply,parentScale};
+})();
+
+/* 607 · Su rotası: noktalı mini harita ve tek uçlu şeffaf yön halkası. */
+const WATER607=(()=>{
+ let zone=null,goal=null,owner=null,last=0,px=0,pz=0,points=[],halo=null;
+ const gold=0xffdc91,teal=0x87e9dc;
+ function active(){
+  return MODE==='play'&&!!Z&&!!P&&!P.dead&&!PANEL&&!BOON_OPEN&&!document.hidden&&
+   !PRO10.on&&!PRO10.intro&&!IN27.on&&!(DLG.on&&!dlgPassive146())&&
+   !document.querySelector('#rcO:not(.hide),#rcV:not(.hide),#map114.on,#rest457.on,#cin27,#shipIntro176,.modal,dialog[open]');
+ }
+ function objective(){
+  if(Z!==TOWN)return navGoal11(Z);
+  if(GUIDE){if(Math.hypot(GUIDE.x-P.x,GUIDE.z-P.z)>.72)return GUIDE;GUIDE=null;}
+  if(REH96.on&&REH96.goal?.zn===Z&&!REH96.el?.hidden)return REH96.goal;
+  return Z.wellEntry21?{x:K21.cx,z:K21.cz}:null;
+ }
+ function route(now){
+  if(!active())return [];
+  const g=objective();if(!g||!Number.isFinite(g.x+g.z))return [];
+  const changed=zone!==Z||owner!==P||goal?.x!==g.x||goal?.z!==g.z;
+  if(!changed&&now<last&&Math.hypot(P.x-px,P.z-pz)<.75)return points;
+  zone=Z;owner=P;goal=g;px=P.x;pz=P.z;last=now+700;
+  const target=g.way||g;
+  const path=walkLine(px,pz,target.x,target.z)?[target]:(astar(px,pz,target.x,target.z)||[]);
+  points=[];let x=px,z=pz;
+  for(const q of path.slice(0,8)){
+   if(!Number.isFinite(q.x+q.z)||!walkLine(x,z,q.x,q.z))break;
+   if(Math.hypot(q.x-x,q.z-z)<.45)continue;
+   points.push(q);x=q.x;z=q.z;
+  }
+  return points;
+ }
+ function dotMap(ox,oy,s){
+  const list=route(performance.now());if(!list.length)return;
+  mmc.save();mmc.fillStyle=Z===TOWN?'#ffdc91':'#87e9dc';
+  let x=100,y=100,next=9,n=0;
+  for(const q of list){
+   const u=ox+q.x*s,v=oy+q.z*s,dx=u-x,dy=v-y,len=Math.hypot(dx,dy);
+   if(len<=.01)continue;
+   for(;next<=len&&n<20;next+=6.4){
+    const a=x+dx*next/len,b=y+dy*next/len;
+    if(Math.hypot(a-100,b-100)>80){mmc.restore();return;}
+    mmc.globalAlpha=Math.min(.9,.42+n*.065);
+    mmc.beginPath();mmc.arc(a,b,n<3?1.35:1.7,0,Math.PI*2);mmc.fill();n++;
+   }
+   next-=len;x=u;y=v;if(n>=20)break;
+  }
+  mmc.restore();
+ }
+ function make(){
+  const g=new THREE.RingGeometry(.54,.61,64),a=g.attributes.position;
+  for(let i=0;i<a.count;i++){
+   const x=a.getX(i),y=a.getY(i),r=Math.hypot(x,y),direction=Math.max(0,y/r);
+   const tip=direction**19,shoulder=direction**5;
+   a.setXYZ(i,x*(1+.12*shoulder),y+(r/.61)*(.30*shoulder+.28*tip),0);
+  }
+  g.computeBoundingSphere();
+  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:gold,transparent:true,opacity:.32,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
+  m.rotation.order='YXZ';m.rotation.x=-Math.PI/2;m.visible=false;scene.add(m);return m;
+ }
+ let nextCheck=0,turn=0,following=null,visualZone=null,visualOwner=null;
+ function paint(dt){
+  // Modal lookup/path refresh is throttled; direct gameplay guards still hide immediately.
+  if(MODE!=='play'||!Z||!P||P.dead||PANEL||document.hidden||P.leap||P.roll>0||P.dashS){if(halo)halo.visible=false;following=null;nextCheck=0;return;}
+  const now=performance.now();
+  if(now>=nextCheck||visualZone!==Z||visualOwner!==P){visualZone=Z;visualOwner=P;nextCheck=now+100;following=route(now)[0]||null;}
+  const q=following,d=q?Math.hypot(q.x-P.x,q.z-P.z):0;
+  if(d<.65){if(halo)halo.visible=false;return;}
+  if(!halo)halo=make();
+  const a=Math.atan2(P.x-q.x,P.z-q.z);
+  turn=halo.visible?turn+Math.atan2(Math.sin(a-turn),Math.cos(a-turn))*Math.min(1,dt*13):a;
+  halo.position.set(P.x,.072+(typeof gY10==='function'?gY10(P.x,P.z,Z):0),P.z);halo.rotation.y=turn;
+  halo.material.color.setHex(Z===TOWN?gold:teal);halo.visible=true;
+ }
+ const visual=updatePlayerVisual;
+ updatePlayerVisual=function(dt){const out=visual.apply(this,arguments);paint(dt);return out;};
+ const old=mmX;mmX=function(ox,oy,s){const out=old.apply(this,arguments);dotMap(ox,oy,s);return out;};
+ const draw=render;
+ render=function(){if(halo&&(MODE!=='play'||document.hidden))halo.visible=false;return draw.apply(this,arguments);};
+ const style=document.createElement('style');
+ style.textContent='#thyraPin96 i{display:none}#thyraPin96:not(.edge) span{bottom:4px}';
+ document.head.append(style);
+ return {route,dotMap};
+})();
+
+/* 608 · Mobil Takla: kısa dokunma eski kaçış, tutunca joystick ile koşu. */
+const SPR608=(()=>{
+ const button=$('#sR'), delay=260;
+ let held=null,lit=false;
+ function paint(on){
+  if(on===lit)return;
+  lit=on;button?.classList.toggle('sprint608',on);
+ }
+ function reset(){held=null;paint(false);}
+ function hardBlocked(){
+  return MODE!=='play'||!P||P.dead||!Z||Z.pvp||document.hidden||PANEL||BOON_OPEN||
+    IN27.on||PRO10.on||PRO10.intro||(DLG.on&&!dlgPassive146())||BT77.on;
+ }
+ function press(e){
+  // Non-touch controls keep their exact existing button path.
+  if(!document.body.classList.contains('hud-mob')||(e.pointerType!=='touch'&&e.pointerType!=='pen'))return;
+  if(Z?.pvp)return; // Arena keeps the old dodge, never sprint.
+  if(held||hardBlocked())return false;
+  held={id:e.pointerId,p:P,z:Z,at:performance.now()};
+  try{button?.setPointerCapture(e.pointerId);}catch(_){}
+  return true;
+ }
+ function end(e){if(held?.id===e.pointerId)reset();}
+ function run(spd){
+  if(!held)return false;
+  if(held.p!==P||held.z!==Z||hardBlocked()||!document.body.classList.contains('hud-mob')){reset();return false;}
+  const moving=INP.joy&&!INP.pad&&(INP.mv.x!==0||INP.mv.z!==0);
+  const ok=!!(performance.now()-held.at>=delay&&moving&&spd>0&&!P.riding&&
+    !(P.roll>0)&&!P.dashS&&!P.leap&&!P.whirl&&!P.pend&&!(P.busy>0)&&!P.act&&
+    !(P.ail.stunned>0)&&!(P.ail.frozen>0)&&!(P.rushT>0)&&!INP.hold.some(Boolean)&&
+    !(P.mountCast>0)&&!(P.tpCast>0)&&!(P.tpBack>0));
+  paint(ok);return ok;
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])addEventListener(type,end,true);
+ for(const type of ['blur','pagehide','orientationchange'])addEventListener(type,reset,true);
+ for(const type of ['touchend','touchcancel'])addEventListener(type,e=>{if(e.touches.length===0)reset();},{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
+ const release=resetTransient9;resetTransient9=function(){reset();return release.apply(this,arguments);};
+ const open=openPanel;openPanel=function(){reset();return open.apply(this,arguments);};
+ const zone=switchZone;switchZone=function(){reset();return zone.apply(this,arguments);};
+ if(button){
+  const tip=T16('Dokun: Takla · Basılı tut ve yönlendir: Koş','Tap: Dodge · Hold and steer: Sprint');
+  button.title=tip;button.setAttribute('aria-label',tip);
+ }
+ const style=document.createElement('style');
+ style.textContent='html body.hud-mob #hud #slots #sR.sprint608 {outline:1px solid #a7e6d7;outline-offset:3px;}';
+ document.head.appendChild(style);
+ return {press,run};
+})();
+
+/* 609 · Üst şeritte küçük Sosyal; yazısız Menü ve görülmemiş bildirim noktası. */
+(()=>{
+ const style=document.createElement('style');
+ style.textContent=`
+ html body:is(.hud-pc,.hud-mob) #ml17.social609 .z17{padding-inline-start:44px}
+ html body.hud-mob #ml17.social609 .z17{padding-inline-start:63px}
+ html body #social609,html body #kmBrorestRoster.social609{position:fixed!important;left:var(--soc609-x)!important;top:var(--soc609-y)!important;right:auto!important;width:44px!important;z-index:94}
+ html body #social609,html body #kmBrorestRoster.social609 #kmBrorestToggle{display:grid;place-items:start center!important;width:44px!important;height:44px!important;padding:0;border:0;background:none;color:#eedfc5;cursor:pointer;touch-action:manipulation}
+ html body #social609[hidden]{display:none!important}
+ html body #kmBrorestRoster.social609Blocked{display:none!important}
+ #social609 span,html body #kmBrorestRoster.social609 #kmBrorestBadge{box-sizing:border-box;width:31px!important;height:18px!important;margin:3px 0 0!important;transform:none!important;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #9c83556b;border-radius:5px;background:#161916ee;pointer-events:none}
+ #social609 i{width:5px;height:5px;border-radius:50%;background:#a69c88}
+ #social609.on i{background:#6ed58b}
+ html body #kmBrorestRoster.social609 #kmBrorestBadge>span{display:none}
+ html body #kmBrorestRoster.social609 #kmBrorestPlayers{top:45px!important;right:auto!important;left:0!important}
+ html body:is(.hud-pc,.hud-mob) #drwb10#drwb10{grid-template:1fr / 1fr!important;place-items:center!important;gap:0!important}
+ html body #drwb10#drwb10 .ashDrawerLabel{display:none!important}
+ #drwb10 .unread609{position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:#f49a43;box-shadow:0 0 0 1px #17100c;pointer-events:none;z-index:2}
+ #drwb10 .unread609[hidden]{display:none!important}
+ `;
+ document.head.append(style);
+ const tr=(a,b)=>T16(a,b);
+ const native=document.createElement('button');native.id='social609';native.type='button';native.hidden=true;
+ native.innerHTML='<span aria-hidden="true"><i></i><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m1 2a4 4 0 0 1 4 4v2"/></svg></span>';
+ native.setAttribute('aria-label',tr('Sosyal · Parti','Social · Party'));
+ native.title=tr('Sosyal · Parti','Social · Party');
+ native.onclick=()=>{if(MODE==='play')togglePanel('net');};
+ document.body.append(native);
+ let bound=null,dot=null,seen='',lastTitle=null,lastArea=null;
+ function notice(){
+  const btn=$('#drwb10');if(!btn)return;
+  if(btn!==bound){
+   bound=btn;dot=null;
+   const clear=()=>{seen=key();if(dot)dot.hidden=true;};
+   btn.addEventListener('pointerdown',clear,true);btn.addEventListener('click',clear,true);
+  }
+  if(!dot?.isConnected){dot=document.createElement('i');dot.className='unread609';dot.setAttribute('aria-hidden','true');dot.hidden=true;btn.append(dot);}
+  const k=key();if(!k||PANEL==='x'&&XK==='hub26'||btn.classList.contains('on'))seen=k;
+  const unread=!!k&&k!==seen;dot.hidden=!unread;
+  const label=unread?tr('Menü · yeni bildirim','Menu · new notifications'):tr('Menü','Menu');
+  if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label);
+  if(btn.title!==label)btn.title=label;
+ }
+ function key(){
+  if(MODE!=='play'||!P)return '';
+  const badges=badges26();return Object.keys(badges).sort().filter(k=>badges[k]>0).map(k=>k+':'+badges[k]).join('|');
+ }
+ let ro=null;
+ if(typeof ResizeObserver==='function')ro=new ResizeObserver(()=>position());
+ function position(){
+  const roster=$('#kmBrorestRoster'),title=$('#ml17'),area=title?.querySelector('.z17');
+  const live=MODE==='play'&&P&&!P.dead&&title&&!document.body.classList.contains('pan14')&&
+   !document.body.classList.contains('pnlo10')&&!document.body.classList.contains('shipTake176')&&!document.body.classList.contains('cin27');
+  native.hidden=!!roster||!live;
+  roster?.classList.toggle('social609Blocked',MODE==='play'&&(!live||!area));
+  if(title)title.classList.toggle('social609',!!live&&!!area);
+  if(!live||!area){if(roster?.classList.contains('social609')){roster.classList.remove('social609');if(typeof DUZ593!=='undefined')DUZ593.later();}return;}
+  if(title!==lastTitle||area!==lastArea){ro?.disconnect();ro?.observe(title);ro?.observe(area);lastTitle=title;lastArea=area;}
+  const a=area.getBoundingClientRect(),t=title.getBoundingClientRect();
+  if(!t.width||!a.width){native.hidden=true;roster?.classList.add('social609Blocked');return;}
+  const padding=parseFloat(getComputedStyle(area).paddingInlineStart)||44;
+  const zoom=parseFloat(getComputedStyle(title).zoom)||1;
+  const x=Math.round(Math.max(0,a.left+(padding*zoom-44)/2)),y=Math.max(0,Math.round(t.top-1));
+  const dst=roster||native;
+  if(!dst.classList.contains('social609')){
+   dst.classList.add('social609');
+   if(roster)for(const k of ['top','left','right'])dst.style.removeProperty(k);
+  }
+  if(dst.style.getPropertyValue('--soc609-x')!==x+'px')dst.style.setProperty('--soc609-x',x+'px');
+  if(dst.style.getPropertyValue('--soc609-y')!==y+'px')dst.style.setProperty('--soc609-y',y+'px');
+  native.classList.toggle('on',!!NET.on&&NET.peers.length>0);
+ }
+ if(typeof DUZ593!=='undefined'){const place=DUZ593.place;DUZ593.place=function(){if(!$('#kmBrorestRoster')?.classList.contains('social609'))return place.apply(this,arguments);};}
+ addEventListener('resize',position,{passive:true});
+ setInterval(position,600);
+ setInterval(notice,1000);
 })();
 
 })();
