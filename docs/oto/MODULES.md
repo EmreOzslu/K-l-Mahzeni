@@ -634,3 +634,4 @@
 | `x/583_canli_ses.js` | 583 · Ashbelow: decisions, field Foley and spatial town sounds. | 27 |
 | `x/584_mobil_rahat.js` | 584 · Dokunmatik rahatlık: telefonda 50 küçük iyileştirme (Emre, 14 Ara: "mobil oyun deneyimini ekran açısından geliştirecek, rahatlatacak 50 öneri"). | 21 |
 | `x/585_ashengine.js` | AshEngine · oyun ve 3B prova aynı yerel eklem geçişini kullanır. | 2 |
+| `x/586_duello.js` | 586 · Düello. Yalnız yerel, tek oyunculu mahzen. Kayıt ve düşman şeması değişmez. | 7 |
