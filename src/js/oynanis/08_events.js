@@ -180,7 +180,22 @@ function updateEvents(dt){for(let i=Z.corpses.length-1;i>=0;i--){Z.corpses[i].t-
   if(br.t>=br.dur){Z.ev.br=null;Z.group.remove(br.ring,br.disc);for(const e of Z.enemies)if(e.breach&&!e.dead){e.dead=.001;e.hp=0;if(e.bar)e.bar.visible=false;}msg('Yarık kapandı');}}
  if(Z.boss&&!Z.bossOn&&Z.arena&&!(NET.on&&!NET.host&&NET.peers.length)&&dist(P.x,P.z,Z.arena.x,Z.arena.z)<Z.arena.r-2){Z.bossOn=1;const bk=ACTS[Z.act].boss;const b=spawnEnemy(Z,bk,Z.arena.x,Z.arena.z+3,3,{boss:true,aggro:1});Z.bossE=b;
   banner(BOSS[bk].n,'Patron');sfx('boss');after(1.2,()=>sfx('vo_boss'));shake(.6);cine(2.4);setAmbience('boss');ringFx(b.x,b.z,0xff4020,.5,6,.8);smoke(b.x,.3,b.z,20,null,1.5,2);}}
-function nearestInter(){if(!Z||P.dead)return null;let best=null,bd=99;for(const it of Z.inter){if(it.used||it.hidden)continue;const r=Math.min(it.r,bd);if(Math.abs(it.x-P.x)>=r||Math.abs(it.z-P.z)>=r)continue;const d=dist(it.x,it.z,P.x,P.z);if(d<it.r&&d<bd){bd=d;best=it;}}return best;}
+function nearestInter(){
+ if(!Z||P.dead)return null;let best=null,bd=99;
+ for(const it of Z.inter){if(it.used||it.hidden)continue;const r=Math.min(it.r,bd);if(Math.abs(it.x-P.x)>=r||Math.abs(it.z-P.z)>=r)continue;const d=dist(it.x,it.z,P.x,P.z);if(d<it.r&&d<bd){bd=d;best=it;}}
+ if(!best?.pactAltar13)return best;
+ // The guided exit wins a near tie with an optional pact altar, not a clear approach to the altar.
+ const ex=Z.exitIt;
+ if(ex?.kind!=='portal'||ex.pk!=='exit'||ex.hidden||ex.used||lordExitBlocked46(Z,ex))return best;
+ const dx=ex.x-P.x,dz=ex.z-P.z,ed=Math.hypot(dx,dz);
+ if(ed>=ex.r||ed>bd+.25)return best;
+ if(bd>0&&ed>0){
+  const fx=Math.sin(P.face),fz=Math.cos(P.face);
+  const altarFacing=((best.x-P.x)*fx+(best.z-P.z)*fz)/bd,exitFacing=(dx*fx+dz*fz)/ed;
+  if(altarFacing>.82&&exitFacing<.45)return best;
+ }
+ return walkLine(P.x,P.z,ex.x,ex.z)?ex:best;
+}
 function portalAct(kind){if((kind==='exit'||kind==='bossexit')&&NET.on&&!NET.host&&NET.peers.length){sendP(NET.peers[0],{k:'rq'});msg('Lidere inme isteği gönderildi');return;}if(kind==='exit'||kind==='bossexit')descend();else if(kind==='town')goTown();else if(kind==='back')returnToDungeon();}
 /* ---------- floor guardian chest, sealed vault, keys ---------- */
 function lidOpen(it){const lid=it.g.userData.lid;addFx(new THREE.Object3D(),.45,(o,k)=>{lid.rotation.x=-easeOut(k)*1.9;});}

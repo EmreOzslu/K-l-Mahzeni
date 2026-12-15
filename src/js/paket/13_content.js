@@ -145,14 +145,16 @@ const EV={
    say('Kayıp Maceracı',[pick(['Sağ ol, yabancı. Aşağıda daha kötüleri var.','Kurtardın beni! Al, bunu bulmuştum.','Kül her şeyi yutar... ama seni değil, belli.'])],'#9fe07a');sfx('unlock');stat('rescues');qProg('rescue',1);
    gainXp(Math.round(40*(1+Z.alvl*1.2)));dropGold(Math.round(R(40,80)*(1+Z.alvl*.5)),x,y+1);after(.3,()=>dropItem(makeGear(Z.alvl+1,Math.max(2,rollRarity(1.2))),x+.8,y+.8));if(chance(.4))after(.5,()=>dropCur(rollCurrency(),x-.8,y+.8));save();}});},
  pact(z,x,y){const g=new THREE.Group();g.position.set(x,0,y);mesh(RG.box,propMats().stoneD,g,0,.5,0,1.2,1,.8);const f=mesh(RG.sph,mkMat(0x8a0a2a,{e:0xff1040,ei:1.6,nomap:1}),g,0,1.3,0,.25,.25,.25);z.anim.push({t:'spin',o:f});z.group.add(g);z.lights.push({x,y:1.4,z:y,c:0xff1040,i:1.4,r:5});
-  z.inter.push({kind:'shrine',x,z:y,r:1.8,label:'Şeytan Sunağı',g,act:function(){pactOpen(this);}});}};
+  z.inter.push({kind:'shrine',pactAltar13:true,x,z:y,r:1.8,label:'Şeytan Sunağı',g,act:function(){pactOpen(this);}});}};
 XTICK.push(dt=>{if(!inDungeon()||guestNet())return;for(const e of Z.enemies){if(!e.gob||e.dead)continue;e.gob-=dt;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz)||1;
   if(d<11){const sp=(d<5?5.2:3.6)*dt;moveEnt(e,dx/d*sp,dz/d*sp,e.r||.4);e.face=Math.atan2(dx,dz);if(chance(dt*6))dropGold(2,e.x,e.z);}
   if(e.gob<=0){flashFx(e.x,1,e.z,0xffd040,2,.3);sfx('portal');msg('Goblin kaçtı!');e.dead=3.9;e.hp=0;if(e.rig)e.rig.root.visible=false;}}});
 function xOnKill(e){if(e.gobLoot&&inDungeon()){for(let i=0;i<10;i++)after(i*.05,()=>dropGold(Math.round(R(15,35)*(1+Z.alvl*.4)),e.x+R(-1.2,1.2),e.z+R(-1.2,1.2)));for(let i=0;i<3;i++)after(.2+i*.15,()=>dropItem(makeGear(Z.alvl+1,Math.max(2,rollRarity(1.5))),e.x+R(-1,1),e.z+R(-1,1)));after(.6,()=>dropCur(rollCurrency(),e.x,e.z));sfx('coins');banner('Goblin yakalandı','Ganimet yağmuru!');stat('goblins');}}
 const PACTS=[{n:'Kan Anlaşması',d:'Bu katta %60 daha fazla hasar; canın %30 daha az.',st:{allMore:60,lifeP:-30}},{n:'Açgözlü Anlaşma',d:'Bu katta 2 kat ganimet; düşmanlar %60 daha güçlü.',loot:2,emul:1.6},{n:'Hız Anlaşması',d:'Bu katta %40 hız ve saldırı hızı; dirençlerin -%30.',st:{move:40,aspd:40,cspd:40,allRes:-30}},{n:'Kader Anlaşması',d:'Bu katta kritik şansı +%15; her darbe sana %50 fazla vurur.',st:{crit:15},hurt:1.5}];
 let PACT=null;
-function pactOpen(it){const opts=[...PACTS].sort(()=>Math.random()-.5).slice(0,2);let o=$('#rcO');if(!o){o=document.createElement('div');o.id='rcO';document.body.appendChild(o);}o.classList.remove('hide');
+function pactOpen(it){if(it.used)return;
+// Read the same offer again after declining; roll only for a new altar.
+ const opts=it.pactOffers13??=([...PACTS].sort(()=>Math.random()-.5).slice(0,2));let o=$('#rcO');if(!o){o=document.createElement('div');o.id='rcO';document.body.appendChild(o);}o.classList.remove('hide');
  o.innerHTML=`<div class="rcw" style="border-color:#ff1040aa;box-shadow:0 0 30px #ff104044"><small style="color:#ff5a7a">ŞEYTAN SUNAĞI</small><h3>Bir anlaşma seç — ya da yürü git</h3><div class="xpc">${opts.map((p,i)=>`<button class="btn" data-pc="${i}"><b>${p.n}</b><small>${p.d}</small></button>`).join('')}</div><button class="btn sm" data-pc="x">Reddet</button></div>`;
  o.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{o.classList.add('hide');if(b.dataset.pc==='x')return;const p=opts[+b.dataset.pc];it.used=true;PACT={z:Z,...p};if(p.emul)for(const e of Z.enemies)if(!e.dead){e.dmg*=p.emul;e.max*=p.emul;e.hp*=p.emul;}calcStats();sfx('myth');flashFx(P.x,1,P.z,0xff1040,3,.4);banner(p.n,'Anlaşma bu kat boyunca geçerli');stat('pacts');});}
 XSTAT.push(add=>{if(PACT&&PACT.z===Z&&PACT.st)for(const k in PACT.st)add(k,PACT.st[k]);});
