@@ -51,6 +51,10 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 
 120 gerçek Chromium Canvas2D deneme karesinde bütün pikseller aynı; elmas çizimi 15.183 → 6.098. 96 yoğun benzetim karesinde 12.576 → 3.830; dönüştürülmüş tuval, gölge ve filtre gibi yedi durumda eski yol korunuyor. Bunlar mini harita çizim sayıları, toplam oyun FPS’i değil.
 
+30b. Beceri ve sıyrılma sayaçlarının değişmeyen sayılarını ve açı yazısını tekrar biçimlendirme. Aynı süre metni ve aynı gradyan korunur; beceri süresi, kontrol ve animasyon saati değişmez.
+
+1.200 deneme karesinde 7.200 sayaç örneği birebir aynı; sayı biçimlendirme çağrısı 11.270 → 30. Sınırlar da dahil 9.385 sonuç eşdeğer. Bu, işlem sayısıdır; FPS ölçümü değildir.
+
 ## Sırada · önce ölç, sonra uygula
 
 14. Aynı seed ile 60 düşmanlı cihaz profili ve kare-süresi p95/p99 tabanı.
@@ -68,7 +72,7 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 26. Mahzen geçişinde biriken doku/geometry kaynaklarını say ve sızıntıları ayır.
 27. İskelet kopyalarında salt görsel hesapları gerçek oyun zamanından ayır.
 28. Uzaktaki NPC çalışma sıklığını konum ve animasyon anlamı değişmeden ayarla.
-30b. Durum ikonunun değişmeyen yazı ve efekt güncellemelerini ayır.
+30c. Durum ikonunun kalan efekt güncellemelerini ayır.
 32. Karakter çarpışmasına dokunmadan görüş ve arama için paylaşılan mekânsal indeks.
 33. Aynı yerden yapılan varsayımsız görüş sorgularını güvenli ömürle yeniden kullan.
 35b. Yoğun ganimette etiket yerleşimindeki karşılaştırmaları, sıralama değişmeden azalt.

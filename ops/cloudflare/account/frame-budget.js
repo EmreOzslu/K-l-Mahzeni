@@ -13,12 +13,22 @@ function ashHudXp(p){
  }
  return c.s;
 }
+const ashHudTenths=[];
+function ashHudCooldown(cd){
+ if(!(cd>0))return '';
+ if(cd>=3)return Math.ceil(cd);
+ const t=Math.ceil(cd*10);
+ return ashHudTenths[t]||(ashHudTenths[t]=(t/10).toFixed(1));
+}
 function ashHudMask(f,dash){
  if(!(f>0))return 'none';
- const str=(f*360).toFixed(0),a=Number(str),q=ashHudAngles[dash?1:0];
- const make=()=>dash?'conic-gradient(rgba(0,0,0,.66) '+str+'deg,transparent 0)':
+ const deg=f*360,normal=deg<=360,a=normal?Math.round(deg):-1,q=ashHudAngles[dash?1:0];
+ if(normal&&q[a])return q[a];
+ const str=normal?String(a):deg.toFixed(0);
+ const out=dash?'conic-gradient(rgba(0,0,0,.66) '+str+'deg,transparent 0)':
   'conic-gradient(from 0deg,rgba(255,200,120,.0) 0,rgba(0,0,0,.72) 0 '+str+'deg,transparent 0)';
- return a>=0&&a<=360?q[a]||(q[a]=make()):make();
+ if(normal)q[a]=out;
+ return out;
 }
 function ashHudDistCheck(dx,dz,r){
  const v=dx*dx+dz*dz,t=r*r;
