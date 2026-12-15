@@ -111,3 +111,6 @@
 
 - 12:00 · #22 · Zemin işareti beta ve demoda yayınlandı: `cc7ca74`, CI #49498353224; canlı WebGL görüntü provası henüz yok.
 - 12:00 · #08 kısmi · Safari/WebAudio görünürlük olayı gelmeden sesi kesip geri verdiğinde oyun ses durumunu dinleyerek toparlanır. Aynı ses bağlamına tek dinleyici; değiştirilince eski dinleyici ve zamanlayıcı temizlenir. Sessiz ve arka plan sesi açılmaz. Dört yerel yaşam döngüsü testi geçti; fiziksel Safari ve diğer kaynakların dönüşü açık. Web yayını bekleniyor.
+
+- 12:08 · #08 kısmi · WebAudio toparlanması beta dağıtımında ve açık demo sürümünde doğrulandı: `b530496`, CI #49502947486. Fiziksel Safari, F3 ve kontrol dönüşü maddeleri açık.
+- 12:08 · #26 kısmi · Tartıhane’de mevcut isteğe bağlı muhafız artık duvarın arkasında veya erişilemez noktada başlamıyor. Yer yoksa yalnız mevcut güvenli sandık yolu sunuluyor. Çıkış, ödül ve co-op akışı değişmedi; üç yerel test geçti. Web yayını bekleniyor.
