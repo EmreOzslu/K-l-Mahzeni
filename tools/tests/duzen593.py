@@ -36,10 +36,12 @@ def run(flag):
     p=c.new_page();err=[];p.on('pageerror',lambda e:err.append(str(e)[:200]))
     p.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km2set',JSON.stringify({q:'low',sound:false,shake:true,duzen593:%s}));const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);"%('true' if flag else 'false'))
     if phone:p.add_init_script('window.KMAndroid={setOrientation(){},vibrate(){},systemLocales(){return "tr-TR"}}')
-    p.goto(url,wait_until='domcontentloaded',timeout=60000);p.wait_for_function("typeof qa593==='function'",timeout=60000)
     ev=lambda s:p.evaluate('s=>qa593(s)',s)
-    ev("""for(const e of document.querySelectorAll(GSEL+',#startO,#slotO,#cmdO,#atl7'))if(e.id!=='panel')e.style.setProperty('display','none','important');
+    def boot():
+     p.goto(url,wait_until='domcontentloaded',timeout=60000);p.wait_for_function("typeof qa593==='function'",timeout=60000)
+     ev("""for(const e of document.querySelectorAll(GSEL+',#startO,#slotO,#cmdO,#atl7'))if(e.id!=='panel')e.style.setProperty('display','none','important');
       MODE='play';P=newPlayer('sovalye','QA');for(let i=0;i<14;i++){try{P.bag.push(makeGear(5,i%4))}catch(e){}}Z=TOWN;{const u=document.createElement('div');u.id='kmBrorestRoster';u.style.cssText='position:fixed;z-index:50;top:max(0px,calc(env(safe-area-inset-top) - 16.5px));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px) + 38.7px)';u.innerHTML='<button id=kmBrorestToggle style=width:44px;height:44px>B</button><span id=kmBrorestBadge>3</span>';document.body.append(u)};document.querySelector('#hud').classList.remove('hide');hudLayout();true""")
+    boot()
     p.wait_for_timeout(400)
     print(f'\n##### {name} {wd}x{ht} duzen593={flag} body={ev("document.body.className")[:160]}')
     hud=p.evaluate(SKEL,'#hud');print('--- HUD (ust kume) small=',hud.get('nSmall'),hud.get('small')[:12],'over=',hud.get('over'))
@@ -51,10 +53,15 @@ def run(flag):
       ev(f"closePanel();openPanel('{kind}'{','+repr(tab) if tab else ''});true");p.wait_for_timeout(350)
       if kind=='inv':ev("try{const it=P.bag[2];if(it){SEL={from:'bag',i:2};renderPanel()}}catch(e){};true");p.wait_for_timeout(200)
       s=p.evaluate(SKEL,'#panel')
+      print('kutular:',ev("JSON.stringify([...document.querySelectorAll('#pBody>*,#pBody .inv5>*,#panel>.ph>*')].filter(e=>e.offsetParent||getComputedStyle(e).position==='fixed').map(e=>{const r=e.getBoundingClientRect();return (e.id||e.className||e.tagName).toString().slice(0,18)+':'+[r.x,r.y,r.width,r.height].map(Math.round)+(e.scrollHeight>e.clientHeight+2?'/k'+e.scrollHeight:'')}))"))
       print('attr:',ev("(()=>{const a=document.querySelector('#panel');return a?[a.dataset.k02,a.dataset.d593,a.className].join('|'):'-'})()"))
       print(f'--- PANEL {kind}/{tab} small={s.get("nSmall")} {s.get("small")[:15]} over={s.get("over")}')
       for l in s.get('lines',[]):print(l)
-     except Exception as e:print('PANEL HATA',kind,str(e)[:200])
+     except Exception as e:
+      print('PANEL HATA',kind,str(e)[:200])
+      if 'qa593' in str(e):
+       try:boot();p.wait_for_timeout(300);print('  sayfa yeniden kuruldu')
+       except Exception as e2:print('  kurulamadi',str(e2)[:120])
     print('pageerror:',err[:5])
 if 'duzen593' not in html:MODE_ARG='kapa'
 if MODE_ARG in('kapa','ikisi'):run(False)

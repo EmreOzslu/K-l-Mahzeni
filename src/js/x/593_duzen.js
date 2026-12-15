@@ -7,7 +7,7 @@ const DUZ593={
  place(){const r=document.getElementById('kmBrorestRoster'),m=document.getElementById('mmw');if(!r)return;
   if(r.dataset.o593===undefined)r.dataset.o593=r.style.cssText;
   if(!DUZ593.on()||!m){r.style.cssText=r.dataset.o593;return;}
-  const b=m.getBoundingClientRect();if(b.width<20||b.height<20){r.style.cssText=r.dataset.o593;return;}
+  const b=m.getBoundingClientRect();if(b.width<20||b.height<20){r.style.cssText=r.dataset.o593;if((DUZ593.n=(DUZ593.n||0)+1)<20)setTimeout(DUZ593.later,500);return;}DUZ593.n=0;
   const W=innerWidth,w=86,h=44,g=6;
   const busy=[...document.querySelectorAll('#hud button,#hud #info,#hud #plate,#drwb10,#pka,#upq,#ctx,#hud .gold')].map(e=>{const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden')return null;const q=e.getBoundingClientRect();return q.width>4&&q.height>4?q:null}).filter(Boolean);
   const hit=(x,y)=>busy.some(q=>x<q.right&&x+w>q.left&&y<q.bottom&&y+h>q.top);
@@ -18,7 +18,7 @@ const DUZ593={
  q:0,
  later(){if(DUZ593.q)return;DUZ593.q=requestAnimationFrame(()=>{DUZ593.q=0;DUZ593.place();});},
  /* Panel çizildikten sonra: tür işareti ve dar ekranda ayrıntı katmanına kapat. */
- post(){const pn=document.getElementById('panel');if(!pn)return;pn.dataset.d593=PANEL||'';
+ post(){DUZ593.later();const pn=document.getElementById('panel');if(!pn)return;pn.dataset.d593=PANEL||'';
   if(!DUZ593.on()||PANEL!=='inv')return;const tw=document.querySelector('#pBody .inv5>.tipw');
   if(!tw||tw.querySelector('.tip0')||tw.querySelector('.x593'))return;
   const x=document.createElement('button');x.type='button';x.className='x593';x.textContent='×';x.setAttribute('aria-label',T16('Ayrıntıyı kapat','Close details'));
