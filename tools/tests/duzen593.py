@@ -12,7 +12,7 @@ for k in ('KM_CHROMIUM','KM_CHROME'):
  if os.getenv(k):opt['executable_path']=os.environ[k]
 UA='Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36'
 VIEWS=[('yatay',851,393,True),('kucuk',740,360,True),('dikey',393,851,True),('masa',1366,768,False)]
-PANELS=[('inv',None),('set',None),('skills',None),('pas','tree'),('pas','char'),('net',None)]
+PANELS=[('inv',None),('set',None),('pas','tree'),('pas','char'),('net',None),('skills',None)]
 SKEL=r"""(sel)=>{const root=document.querySelector(sel);if(!root)return {yok:1};const W=innerWidth,H=innerHeight,lines=[];let small=[],over=[];
 const vis=e=>{const s=getComputedStyle(e);return s.display!=='none'&&s.visibility!=='hidden'&&+s.opacity>0.05};
 const walk=(e,d)=>{if(lines.length>140||!vis(e))return;const r=e.getBoundingClientRect();if(r.width*r.height<120&&d>1)return;
@@ -39,17 +39,19 @@ def run(flag):
     p.goto(url,wait_until='domcontentloaded',timeout=60000);p.wait_for_function("typeof qa593==='function'",timeout=60000)
     ev=lambda s:p.evaluate('s=>qa593(s)',s)
     ev("""for(const e of document.querySelectorAll(GSEL+',#startO,#slotO,#cmdO,#atl7'))if(e.id!=='panel')e.style.setProperty('display','none','important');
-      MODE='play';P=newPlayer('sovalye','QA');for(let i=0;i<14;i++){try{P.bag.push(makeItem(5,null,['common','magic','rare','unique'][i%4]))}catch(e){}}Z=TOWN;document.querySelector('#hud').classList.remove('hide');hudLayout();true""")
+      MODE='play';P=newPlayer('sovalye','QA');for(let i=0;i<14;i++){try{P.bag.push(makeGear(5,i%4))}catch(e){}}Z=TOWN;{const u=document.createElement('div');u.id='kmBrorestRoster';u.style.cssText='position:fixed;z-index:50;top:max(0px,calc(env(safe-area-inset-top) - 16.5px));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px) + 38.7px)';u.innerHTML='<button id=kmBrorestToggle style=width:44px;height:44px>B</button><span id=kmBrorestBadge>3</span>';document.body.append(u)};document.querySelector('#hud').classList.remove('hide');hudLayout();true""")
     p.wait_for_timeout(400)
     print(f'\n##### {name} {wd}x{ht} duzen593={flag} body={ev("document.body.className")[:160]}')
     hud=p.evaluate(SKEL,'#hud');print('--- HUD (ust kume) small=',hud.get('nSmall'),hud.get('small')[:12],'over=',hud.get('over'))
     for l in hud.get('lines',[])[:70]:print(l)
+    print('body-ek:',ev("JSON.stringify([...document.querySelectorAll('#kmBrorestRoster,#drwb10,#mmw')].map(e=>{const r=e.getBoundingClientRect();return e.id+':'+[r.x,r.y,r.width,r.height].map(Math.round)}))"))
     rr=p.evaluate("""()=>{const r=document.querySelector('#kmRotate87');return r?getComputedStyle(r).display:'-'}""");print('rotate87:',rr)
     for kind,tab in PANELS:
      try:
       ev(f"closePanel();openPanel('{kind}'{','+repr(tab) if tab else ''});true");p.wait_for_timeout(350)
       if kind=='inv':ev("try{const it=P.bag[2];if(it){SEL={from:'bag',i:2};renderPanel()}}catch(e){};true");p.wait_for_timeout(200)
       s=p.evaluate(SKEL,'#panel')
+      print('attr:',ev("(()=>{const a=document.querySelector('#panel');return a?[a.dataset.k02,a.dataset.d593,a.className].join('|'):'-'})()"))
       print(f'--- PANEL {kind}/{tab} small={s.get("nSmall")} {s.get("small")[:15]} over={s.get("over")}')
       for l in s.get('lines',[]):print(l)
      except Exception as e:print('PANEL HATA',kind,str(e)[:200])
