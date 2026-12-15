@@ -4,7 +4,7 @@ let time=0,frames=0,submits=0;const stats={render:{calls:0,triangles:0},autoRese
 const engine={render(){submits++;stats.render.calls++;stats.render.triangles+=7;},info:stats,getPixelRatio:()=>1,shadowMap:{enabled:false}};
 const original=engine.render;
 const Z={kind:'dungeon',floor:1,grid:[0,1,0],W:3,H:1,enemies:[],seed:55};
-const c={window:{},Z,P:{x:4,z:5},MODE:'play',performance:{now:()=>time},document:{hidden:false},newPlayer:()=>({}),startGame(){},KM2D:{permit:()=>true},enterFloor(){},FGOV:{},ENEMY:{a:{}},spawnEnemy(z,t,x,q,rar){z.enemies.push({t,x,z:q,rar});return true;},seeded(_,f){f();},renderer:engine,composer:null,render(){engine.render();engine.render();},updateEnemies(){},setTimeout,clearTimeout,
+const c={window:{},SET:{},Z,P:{x:4,z:5},MODE:'play',performance:{now:()=>time},document:{hidden:false},newPlayer:()=>({}),startGame(){},KM2D:{permit:()=>true},enterFloor(){},FGOV:{},ENEMY:{a:{}},spawnEnemy(z,t,x,q,rar){z.enemies.push({t,x,z:q,rar});return true;},seeded(_,f){f();},renderer:engine,composer:null,render(){engine.render();engine.render();},updateEnemies(){},setTimeout,clearTimeout,
  requestAnimationFrame(fn){setImmediate(()=>{time+=1000/120;frames++;if(frames%2===0)c.render();fn(time);});}
 };
 vm.createContext(c);vm.runInContext(src,c);

@@ -30,7 +30,12 @@ def assess(report):
             digest = row["sha256"]
             if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
                 raise ValueError("Invalid build hash")
-            builds[name].add(digest)
+            asset = row["assets_sha256"]
+            if len(asset) != 64 or any(c not in "0123456789abcdef" for c in asset):
+                raise ValueError("Invalid asset hash")
+            if row["missing_assets"] != 0:
+                raise ValueError("Offline fixture omitted requested assets")
+            builds[name].add((digest, asset))
             block[name] = row
         if len(pairs) < 3 or any(len(ids) != 1 for ids in builds.values()):
             raise ValueError("Need three matched pairs and one fixed build per side")
@@ -72,8 +77,8 @@ def assess(report):
 def require_baseline(report, baseline):
     """Require an A/A run of the exact A/B baseline; never infer it from A/B."""
     try:
-        primary = {x["sha256"] for x in report["trials"] if x["name"] == "before"}
-        repeated = {x["sha256"] for x in baseline["trials"]}
+        primary = {(x["sha256"], x["assets_sha256"]) for x in report["trials"] if x["name"] == "before"}
+        repeated = {(x["sha256"], x["assets_sha256"]) for x in baseline["trials"]}
         if len(primary) != 1 or repeated != primary:
             raise ValueError("A/A must repeat the exact A/B baseline")
         r0, a0 = report["trials"][0], baseline["trials"][0]

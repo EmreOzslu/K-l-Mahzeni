@@ -5,7 +5,7 @@ from perf_gate import assess, require_baseline
 def sample():
     base = dict(engine="1", seed=55, floor=1, class_id="cadi", layout=[1,2,"hash",55],
                 native_at_start=28, render_config={"dpr":1}, spawn_state="spawn-plan", spawned=60, remains=78,
-                playerDead=False, duration=8010, submitted_over_50ms=0,
+                playerDead=False, assets_sha256="e"*64, missing_assets=0, duration=8010, submitted_over_50ms=0,
                 submitted_ms=dict(n=480,p50=16.7,p95=18,p99=22,max=31))
     return {"sample_basis":"renderer-submissions/v2","renderer":"SwiftShader (host only; not a device FPS test)",
         "trials":[dict(deepcopy(base), pair=i, name=name, sha256=h*64)
@@ -24,6 +24,9 @@ class GateTests(unittest.TestCase):
         self.assertEqual(require_baseline(report,aa)[0],"PASS")
         aa["trials"][1]["spawn_state"]="other"
         self.assertEqual(require_baseline(report,aa)[0],"INCONCLUSIVE")
+    def test_incomplete_assets_are_not_a_pass(self):
+        report=sample();report["trials"][1]["missing_assets"]=1
+        self.assertEqual(assess(report)[0],"INCONCLUSIVE")
     def test_pair_guard(self):
         for prop, val in [("remains",77),("layout",[3]),("sha256","c"*64),("playerDead",True)]:
             report=sample();report["trials"][3][prop]=val

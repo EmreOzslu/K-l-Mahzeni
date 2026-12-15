@@ -20,13 +20,16 @@ BOOT = r"""
 window.__ashCompare60 = async (spec)=>{
  const pause=ms=>new Promise(r=>setTimeout(r,ms));
  const can=()=>!document.hidden;
+ SET.startLoad473=false;SET.k21cin=false;
  const p=newPlayer(spec.classId,'Local perf fixture',0);
- startGame(p,true);
+ seeded(spec.seed+13,()=>startGame(p,true));
  for(let i=0;i<240&&MODE!=='play';i++)await pause(125);
  if(MODE!=='play')throw Error('Town did not load');
  if(spec.floor!==1||!KM2D.permit(spec.floor))throw Error('Demo floor not available');
+ window.__ashSeededFloor=fn=>seeded(spec.seed+107,fn);
  enterFloor(1,spec.seed);
  for(let i=0;i<240&&Z.kind!=='dungeon';i++)await pause(125);
+ delete window.__ashSeededFloor;
  if(Z.kind!=='dungeon'||Z.floor!==1)throw Error('Floor 1 did not load');
  FGOV.grace=Infinity;
  const cx=P.x,cz=P.z,types=Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).slice(0,6),before=Z.enemies.length;
@@ -92,8 +95,30 @@ def prepared(root, marker=None):
     tail = list(re.finditer(r"\n\}\)\(\);\s*</script>(?=\s*(?:<script[^>]*km-version|</body>))", source))
     if len(tail) != 1:
         raise ValueError("Unrecognized public game closure; refuse ambiguous injection")
+    marker = "queue(d,()=>floor.apply(self,args));"
+    if source.count(marker) != 1:
+        raise ValueError("Expected one local floor transition anchor")
     i = tail[0].start()
-    return source[:i] + "\n" + BOOT + source[i:], hashlib.sha256(source.encode()).hexdigest()
+    entry = source[:i] + "\n" + BOOT + source[i:]
+    # The engine executes floor construction after a loading timer. Seed
+    # that callback, not the earlier enqueue, for identical geometry.
+    wrapped = ("queue(d,()=>window.__ashSeededFloor?"
+               "window.__ashSeededFloor(()=>floor.apply(self,args)):floor.apply(self,args));")
+    return entry.replace(marker, wrapped), hashlib.sha256(source.encode()).hexdigest()
+
+
+def asset_digest(root):
+    h = hashlib.sha256()
+    for p in sorted((root / "assets").rglob("*")):
+        if p.is_symlink():
+            raise ValueError("Local fixture assets cannot use symlinks")
+        if p.is_file():
+            h.update(p.relative_to(root).as_posix().encode() + b"\0")
+            with p.open("rb") as f:
+                for block in iter(lambda: f.read(128 * 1024), b""):
+                    h.update(block)
+            h.update(b"\0")
+    return h.hexdigest()
 
 
 def summary(values):
@@ -106,9 +131,11 @@ def summary(values):
 
 def trial(browser, root, config, name, marker=None):
     entry, sha = prepared(root, marker)
+    assets_sha = asset_digest(root)
     ctx = browser.new_context(viewport={"width":851,"height":393},device_scale_factor=1,service_workers="block")
     page = ctx.new_page()
     errors = []
+    missing_assets = set()
     page.on("pageerror",lambda e: errors.append(str(e).splitlines()[0]))
 
     def local(route):
@@ -119,6 +146,8 @@ def trial(browser, root, config, name, marker=None):
             return route.fulfill(status=200, content_type="text/html; charset=utf-8", body=entry)
         target = (root / unquote(url.path.lstrip("/"))).resolve()
         if not target.is_relative_to(root) or not target.is_file():
+            if url.path.startswith("/assets/"):
+                missing_assets.add(url.path)
             return route.fulfill(status=404, body="")
         return route.fulfill(path=str(target),content_type=mimetypes.guess_type(target)[0] or "application/octet-stream")
 
@@ -131,7 +160,8 @@ def trial(browser, root, config, name, marker=None):
         if outcome.get("error") or errors:
             raise RuntimeError(str(outcome.get("error") or errors[:8]))
         s=outcome["value"]
-        return dict(name=name,sha256=sha,seed=config["seed"],floor=1,class_id=config["classId"],
+        return dict(name=name,sha256=sha,assets_sha256=assets_sha,missing_assets=len(missing_assets),
+                    seed=config["seed"],floor=1,class_id=config["classId"],
                     engine=browser.version,spawned=s["spawned"],spawn_ms=round(s["spawnMs"],2),
                     native_at_start=s["nativeAtStart"],layout=s["layout"],render_config=s["renderConfig"],
                     spawn_state=hashlib.sha256(s["spawnState"].encode()).hexdigest(),
