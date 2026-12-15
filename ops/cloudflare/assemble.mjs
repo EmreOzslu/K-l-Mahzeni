@@ -1,3 +1,4 @@
+import {brorestTitle} from './account/brorest-title.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,6 +12,7 @@ const account=fs.realpathSync(process.argv[3]??path.join(ops,'account'));
 const release=process.env.GITHUB_SHA??process.argv[4];
 if(!/^[a-f0-9]{40}$/.test(release??''))throw Error('exact release SHA required');
 const list=fs.readFileSync(path.join(ops,'beta.assets'),'utf8').trim().split('\n');
+list.push('assets/ui/brorest-fener.webp');
 if(list.length<100||list.length!==new Set(list).size)throw Error('Invalid beta allowlist');
 const game=path.join(source,'index.html');
 if(!fs.statSync(game).isFile()||fs.lstatSync(game).isSymbolicLink())throw Error('Invalid game file');
@@ -40,7 +42,7 @@ for(const [from,to] of [['assets/ashbelow-wordmark.svg','wordmark.svg'],
 }
 const output=path.join(candidate,'index.html');
 execFileSync(process.execPath,[path.join(account,'patch-game.mjs'),game,output]);
-const html=fs.readFileSync(output,'utf8');
+const html=brorestTitle(fs.readFileSync(output,'utf8'));
 if(!html.includes('KM_PRIVATE_SAVE_BOOTSTRAP')||html.includes('d2v1:')||!html.includes('</body>'))throw Error('Wrong private game artifact');
 fs.copyFileSync(path.join(ops,'km-version.js'),path.join(candidate,'km-version.js'));
 fs.writeFileSync(output,html.replace('<!--KM_PRIVATE_SAVE_BOOTSTRAP-->',`<meta name="km-release" content="${release}"><!--KM_PRIVATE_SAVE_BOOTSTRAP-->`).replace('</body>',`<script defer src="/km-version.js" data-release="${release}"></script>\n</body>`));
