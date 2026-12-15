@@ -75,6 +75,10 @@ const STORM589=(()=>{
    lean=f.x*charge+f.returnX*snap;
    spread=f.arm*(charge-(f.element===2?1.15:.63)*snap);
   }
+  // Rare endgame focus: a wider wind-up, never stretch the release clock.
+  if(ASH594.active()&&ASH594.pinnacle()){
+   twist*=1.23;lean*=1.15;spread*=1.22;
+  }
   turn(m.spine,c*lean*.45,twist*.42,-s*lean*.45);
   turn(m.chest,c*lean*.55,twist*.58,-s*lean*.55);
   turn(m.head,-c*lean*.65,-twist*.75,s*lean*.65);
@@ -107,6 +111,8 @@ const STORM589=(()=>{
   m.angle=Math.atan2(e.x-P.x,e.z-P.z);
   m.power=(heavy?.32:f?.element===1?.245:.155)*(crit?1.14:1);
   m.life=heavy?.34:m.kind===0?.195:.27;
+  m.fall=ASH594.active()&&heavy&&!e.act&&!e.charging&&e.rar<2&&(e.d.sc||1)<1.14;
+  if(m.fall)m.life=.52;
   until=Math.max(until,T+m.life);
  },-21,'storm589');
  function before(){
@@ -119,8 +125,9 @@ const STORM589=(()=>{
    m.base.copy(node.rotation);m.node=node;
    const w=m.power*(1-ease180(age))*ease180(age/.12);
    const shock=m.kind===0?Math.sin(age*17)*.82:0;
-   node.rotateX(Math.cos(angle)*w);
-   node.rotateZ((-Math.sin(angle)+shock)*w);
+   const fold=m.fall?(ASH594.rebounded(e)?.49:.85)*ease180(age/.36)*(1-ease180((age-.43)/.57)):0;
+   node.rotateX(Math.cos(angle)*(w+fold));
+   node.rotateZ(-Math.sin(angle)*(w+fold)+shock*w);
    node.rotateY((m.side*1.35+shock)*w);
   }
  }
@@ -143,7 +150,10 @@ const STORM589=(()=>{
  const prev589=applyStance180;
  applyStance180=function(r,K,p=P){
   const out=prev589.apply(this,arguments);
-  if(p===P&&p?.rig===r&&K?.bones)STORM589.pose(r,K,p);
+  if(p===P&&p?.rig===r&&K?.bones){
+   STORM589.pose(r,K,p);
+   ASH594.dress(r,K,p);
+  }
   return out;
  };
 }
