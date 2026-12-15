@@ -36,7 +36,7 @@
 27. [ ] Mahzen 4 Çatlak Kapak’ta zararsız öğretici tuzak ve okunur ikinci kullanım; ışık bir karar olsun, zorunlu ceza olmasın.
 28. [ ] Mahzen 5 patronuna aynı davranışın renk değişimi değil ayrı hazırlık, karşılık ve soluklanma ritimleri ver.
 29. [ ] Aynı katta oynanışa yeni karar getiren iki karşılaşma varyantı; gereksiz düşman yoğunluğu ekleme.
-30. [~] Dinlenme Taşı defterine, karakterin takılı becerilerinden doğan iki gerçek taktik ve bir spoiler’sız bölge ipucu bağla.
+30. [x] Dinlenme Taşı defterine, karakterin takılı becerilerinden doğan iki gerçek taktik ve bir spoiler’sız bölge ipucu bağla.
 
 ## 31–40 · Eşya, görünüm, ses ve kimlik
 31. [ ] Seviye 10/50/100 full setleri iki sınıf için siluet, malzeme ve ek parça farklarıyla aynı pozda karşılaştır.
@@ -76,3 +76,7 @@
 
 - 05:30 · #49 · kapalı beta ve demo yayınlandı: `f1f234e`, CI #49447820604. 568×255 Chromium’da aktif ve kirli kayıtlı oturum yüklenmedi; iptal sayfayı tuttu, onaylı temiz ana menü bir kez yenilendi.
 - 06:00 · #30 · yerel test geçti: Dinlenme Taşı, iki uyumlu taktik varsa ikisini de, yalnız bir uyumlu taktik varsa sadece onu gösteriyor. İlk beş mahzenin spoiler’sız bölge notu eşleşen beceri yokken de görünür; oynanışa, düşüşe ve kayıt akışına dokunulmadı. Yayın bekleniyor.
+
+- 06:00 · #30 · kapalı beta ve demo yayında: `b6bd90c`, web CI #49451884600. 568×255 Chromium kart provasında iki/bir/sıfır uyumlu taktik doğru; bölge notu ayrı. Ayrı derleme kontrolü #49451884759 statik index.html'in eski olduğunu gösterdi.
+- 06:00 · #01 · aynı sürüm A/A: seed 55, giriş ızgarası, 28 yerel düşman ve doğuş noktası birebir eşleşti. Giriş sonrasında doğal düşmanlar 37/36 ve ızgara ayrıştı; 96/93 kareyle p99 da geçersiz. İyileşme iddiası yok.
+- 06:30 · #30 takip: yalnız statik derleme çıktısındaki Dinlenme Taşı modülü kaynakla eşlendi; önce/sonra UTF-8 boyutları derleme günlüğündeki 7513952 → 7515155 baytla birebir aynı. Yeni bir oyun maddesi olarak sayılmadı; tam derleme kontrolü bekleniyor.

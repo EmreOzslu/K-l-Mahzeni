@@ -58849,14 +58849,31 @@ const REST_TRAIN511={
   ['c_kivilcim','c_atestopu',['Mesafeyi koru','Keep your distance'],['Menzilde kalıp Kıvılcım Oku ile mana topla. Düşmanlar sıkıştığında öndekine Ateş Topu gönder.','Stay at range and build mana with Spark Bolt. When enemies bunch up, send a Fireball at the first one.']]
  ]
 };
+const REST_HINTS06=[
+ [1,['Dar bir ağız gördüğünde bir adım geri çekil; kalabalığın aynı anda etrafını sarmasını önle.','When a passage narrows, step back so the whole pack cannot surround you at once.']],
+ [2,['Kül yoğunlaşınca açık zeminde bekleme. Siperin ardından sakinleşen aralığı kullan.','When the ash thickens, do not wait in the open. Use the lull after taking cover.']],
+ [5,['Yeni odaya girerken önce açık geri dönüş hattını gör; ilk saldırıyı bütün becerilerini harcamadan oku.','Find a clear way back when entering a room. Read the first attack before spending every skill.']]
+];
+function restTrainingScope511(cls,z){
+ return realFloor(z)&&Number.isInteger(z.floor)&&z.floor>=1&&z.floor<=FLOORS_PER_ACT&&z.ff===z.floor&&Object.hasOwn(REST_TRAIN511,cls);
+}
+function restTrainingChoices511(cls,load,z){
+ if(!restTrainingScope511(cls,z)||!Array.isArray(load))return [];
+ const keys=new Set(load.map(s=>s?.key));
+ return REST_TRAIN511[cls].filter(p=>keys.has(p[0])&&keys.has(p[1])).slice(0,2);
+}
 function restTraining511(cls,load,z){
- if(!realFloor(z)||!Number.isInteger(z.floor)||z.floor<1||z.floor>FLOORS_PER_ACT||z.ff!==z.floor)return null;
- return (Object.hasOwn(REST_TRAIN511,cls)?REST_TRAIN511[cls]:null)?.find(p=>load.some(s=>s.key===p[0])&&load.some(s=>s.key===p[1]))||null;
+ return restTrainingChoices511(cls,load,z)[0]||null;
 }
 function restTrainingCard511(cls,load,z){
- const p=restTraining511(cls,load,z);if(!p)return '';
- const names=p.slice(0,2).map(k=>esc(load.find(s=>s.key===k).n)).join(' → ');
- return `<div class="cd" data-training511><span class="ic" style="color:#40e0d0">✦</span><div class="tx"><b>${T16('Saha talimi','Field drill')} · ${esc(T16(...p[2]))}</b><p>${esc(T16(...p[3]))}</p><em>${names}</em></div></div>`;
+ if(!restTrainingScope511(cls,z))return '';
+ const cards=restTrainingChoices511(cls,load,z);
+ const visible=cards.map(p=>{
+  const names=p.slice(0,2).map(k=>esc(load.find(s=>s?.key===k).n)).join(' → ');
+  return `<div class="cd" data-training511><span class="ic" style="color:#40e0d0">✦</span><div class="tx"><b>${T16('Saha talimi','Field drill')} · ${esc(T16(...p[2]))}</b><p>${esc(T16(...p[3]))}</p><em>${names}</em></div></div>`;
+ }).join('');
+ const hint=REST_HINTS06.find(([last])=>z.floor<=last)?.[1];
+ return visible+(hint?`<div class="cd" data-rest-hint06><span class="ic" aria-hidden="true">◈</span><div class="tx"><b>${T16('Bölge notu','Area note')}</b><p>${esc(T16(...hint))}</p></div></div>`:'');
 }
 const DIN457={
  st:0,        // 0 ayakta · 1 oturuyor · 2 bağdaşta · 3 kalkıyor
