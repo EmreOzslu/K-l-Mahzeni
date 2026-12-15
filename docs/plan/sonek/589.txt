@@ -1,0 +1,3 @@
+dal: codex/ash-storm
+tarih: 2026-12-15
+modül: src/js/x/589_storm.js
