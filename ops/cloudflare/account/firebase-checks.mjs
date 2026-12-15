@@ -199,3 +199,5 @@ await import('./social-ui-checks.mjs');
 await import('./audio-wake-checks.mjs');
 
 await import('./first-five/check5.cjs');
+
+await import('./first-five/check23.cjs');

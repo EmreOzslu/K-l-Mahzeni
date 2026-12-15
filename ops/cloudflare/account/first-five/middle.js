@@ -39,3 +39,45 @@
  }
  XTICK.push(()=>{if(MODE==='play'&&Z?.p499)install(Z);});
 }
+
+/* Floor 3's already-optional shipment can be collected safely or challenged. */
+{
+ const tr=(a,b)=>T16(a,b),wired=new WeakSet();
+ let offer=null;
+ const ok=x=>x&&MODE==='play'&&Z===x.zone&&P===x.player&&!P.dead&&!NET.on&&!x.chest.used&&x.cage.open;
+ const close=()=>{offer=null;closePanel();};
+ XP.ashShipment={t:tr('Tartıhane Sevkiyatı','Weighhouse Shipment'),html:()=>{
+  if(!ok(offer))return '<p>'+tr('Sevkiyat artık burada değil.','The shipment is no longer available.')+'</p>';
+  return '<p>'+tr('Sandığı şimdi alabilir veya bir depo muhafızıyla dövüşüp 3 demir daha kazanabilirsin. İniş kapısı bundan etkilenmez.','Take the chest now, or fight a store guard for 3 extra iron. This does not affect the exit.')+'</p>'+
+   '<div class="row"><button class="btn" data-ash-shipment="safe">'+tr('Sandığı al','Take the chest')+'</button>'+
+   '<button class="btn" data-ash-shipment="risk">'+tr('Muhafızı çağır','Challenge the guard')+'</button></div>';
+ },bind:b=>{
+  for(const button of b.querySelectorAll('[data-ash-shipment]'))button.onclick=()=>{
+   const x=offer;if(!ok(x))return;
+   if(button.dataset.ashShipment==='safe'){x.decided=true;close();return x.original.call(x.chest);}
+   const a=ACTS[x.zone.act],kind=a?.mobs.find(id=>Object.hasOwn(ENEMY,id));
+   const candidates=[[2.2,0],[-2.2,0],[0,2.2],[0,-2.2]];
+   const spot=candidates.map(([dx,dz])=>[x.chest.x+dx,x.chest.z+dz]).find(([a,b])=>!blocked(a,b,.55));
+   if(!kind||!spot||!Number.isFinite(spot[0])||!Number.isFinite(spot[1])){close();return msg(tr('Muhafız için boş yer yok. Sandığı alabilirsin.','No room for the guard. You can still take the chest.'));}
+   const e=spawnEnemy(x.zone,kind,spot[0],spot[1],1,{aggro:1,xpm:.6});
+   if(!e){close();return;}
+   x.guard=e;x.decided=true;close();sfx('clang');
+  };
+ }};
+ XTICK.push(()=>{
+  if(MODE!=='play'||!Z?.p499||Z.kind!=='dungeon'||Z.floor!==3||Z.boss||!realFloor(Z)||NET.on||!P||P.dead||wired.has(Z))return;
+  const zone=Z,player=P,cage=zone.p499.cages?.find(c=>c.it&&!c.it.used);
+  if(!cage)return;
+  const chest=cage.it,original=chest.act,x={zone,player,cage,chest,original,guard:null,decided:false,paid:false};wired.add(Z);
+  chest.act=function(){
+   if(P!==player||Z!==zone||NET.on||chest.used||!cage.open)return original.apply(this,arguments);
+   if(x.guard&&!x.guard.dead)return msg(tr('Sevkiyatın muhafızı hâlâ ayakta.','The shipment guard is still standing.'));
+   if(x.decided){
+    const r=original.apply(this,arguments);
+    if(chest.used&&x.guard?.dead&&!x.paid){x.paid=true;dropMat('demir',3,chest.x+.4,chest.z+.4);}
+    return r;
+   }
+   offer=x;openX('ashShipment');
+  };
+ });
+}
