@@ -44,9 +44,14 @@
    msg(P.cls==='cadi'?tr('Thyra: Kül izini takip et. Düşmanları birbirine yaklaştır, sonra şimşeği sal.','Thyra: Follow the ash tracks. Draw them together, then loose the lightning.'):
     tr('Thyra: Kül izini takip et. Ağır vuruşu rakibin açığına sakla.','Thyra: Follow the ash tracks. Save your heavy strike for an opening.'));
   }
-  if(!s.guardCue){
-   const e=Z.enemies.find(e=>e.guard&&!e.dead&&e.act&&Math.hypot(e.x-P.x,e.z-P.z)<5.5);
-   if(e&&e.hitDone&&e.actT<e.actDur){s.guardCue=true;msg(tr('Bekçi toparlanıyor. Şimdi karşılık ver.','The guard is recovering. Strike now.'));}
+  if(!s.guardCue&&!NET.on&&typeof losClear==='function'){
+   const e=Z.enemies?.find(e=>e.guard&&!e.dead&&e.act&&e.hitDone&&
+    e.actDur-e.actT>=.18&&Math.hypot(e.x-P.x,e.z-P.z)<5.5&&losClear(P.x,P.z,e.x,e.z));
+   if(e){
+    s.guardCue=true;
+    msg(P.cls==='cadi'?tr('Bekçi toparlanıyor. Menzilini koru, şimşeği sal.','The guard is recovering. Keep your distance and loose your lightning.'):
+     tr('Bekçi toparlanıyor. Ağır vuruş için açığın var.','The guard is recovering. There is an opening for a heavy strike.'));
+   }
   }
   if(s.chest&&!s.equip&&s.time>=5&&Z.ground?.some(g=>g.it?.kind==='gear'&&Math.hypot(g.x-P.x,g.z-P.z)<4)){
    s.equip=true;msg(tr('Eşyayı kuşan: yeni görünümü karakterinde kontrol et.','Equip the item and see how it looks on your character.'));

@@ -29,7 +29,7 @@
 ## 21–30 · İlk beş mahzen ve tekrar oynanış
 21. [ ] Mahzen 1'de Thyra'nın tek eylemli yönlendirmesi; kuyu, ilk düşman ve çıkış hedefleri sırayla belirginleşsin.
 22. [ ] Mahzen 1'de iki sınıfın aynı odada farklı çözdüğü dövüş provası; boş ekran metni yerine iz ve ortam ipucu kullan.
-23. [ ] Erken sandık sonunda gerçekten giyilebilen başlangıç eşyası ve temiz karşılaştırma; ögeyi zorla giydirme.
+23. [x] Erken sandık sonunda gerçekten giyilebilen başlangıç eşyası ve temiz karşılaştırma; ögeyi zorla giydirme.
 24. [x] Mahzen 2 ters kül ve siper seçimini ayır; zemin gürültüsünü azaltırken gerçek tehlike kenarını koru.
 25. [ ] Mahzen 2 sonundaki erişim panelinin yeni klasikte de yalnız kat tamamlanınca geldiğini test et; izin veya kayıt değiştirme.
 26. [ ] Mahzen 3 Tartıhane’de kısa zorlu yol veya muhafızlı yük rotası; tekrarda gerekçe değişsin, ödül şişmesin.
@@ -100,3 +100,6 @@
 - 09:30 · #23 · 7 yerel davranış testi geçti: ilk mahzen sandığından sonra alınacak Şövalye zırhı veya Cadı başlığı daha alınmadan adıyla görünür; alındıktan sonra çanta, takılı parçayla kıyaslamaya veya boş yuvaya yönlendirir. Çanta doluyken bekler, aynı eşya ikinci kez verilmez. RNG, eşya değeri, kuşanma kontrolü ve mevcut kayıt akışı değişmedi. Web yayını bekleniyor.
 
 - 10:00 · #23 · İlk yayın, CI #49480082802 içindeki sentetik testin `esc` yardımcı işlevini görmemesi nedeniyle dağıtılmadı. İsim kaçışını modül içine aldım; oyun yardımcısı olmadan, HTML karakterli ekipman adları dahil 7 kontrol ve mevcut ilk mahzen CI provası tekrar geçti. Sonraki adaylar bu ortak provayı da çalıştırmalı. Önceki web sürümü `a758b22` çalışmaya devam etti. Yeni CI bekleniyor.
+
+- 10:30 · #23 · Beta ve demo yayında: `e873b3c`, CI #49484288508. Demo SHA eşleşti, kapalı beta anonim erişim koruması doğrulandı.
+- 10:30 · #22 kısmi · İlk bekçinin toparlanma ipucu artık sıradaki saldırıyı değil, erişilebilir gerçek açığı seçiyor; duvar arkasından, süresi bitmek üzereyken veya çevrimiçi oturumda tetiklenmiyor. Şövalye ve Cadı farklı tavsiye alıyor. Ortam işaretleri ve canlı oynanış provası henüz tamamlanmadı.

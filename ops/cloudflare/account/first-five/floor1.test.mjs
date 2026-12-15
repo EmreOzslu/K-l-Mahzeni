@@ -7,7 +7,7 @@ function setup({cls='sovalye',lang='tr',worn='',full=false,online=false,floor=1}
  const logs=[],calls=[],slot=cls==='cadi'?'helm':'armor';
  const p={cls,inv:full?[{}]:[],eq:worn?{[slot]:{name:worn}}:{}};
  const z={kind:'dungeon',floor,seed:23,alvl:9,inter:[]},chest={kind:'gchest',used:false,x:5,z:6};
- const c={P:p,Z:z,MODE:'play',NET:{on:online},XTICK:[],PERSIST:[],INV_MAX:1,realFloor:()=>true,guestNet:()=>online,enemyAct(){},
+ const c={P:p,Z:z,MODE:'play',PANEL:false,NET:{on:online},XTICK:[],PERSIST:[],INV_MAX:1,realFloor:()=>true,guestNet:()=>online,enemyAct(){},
   T16:(a,b)=>lang==='tr'?a:b,openGuardChest:i=>{i.used=true;return 17;},window:{__saveNow:()=>calls.push('now')},save:()=>calls.push('save'),
   invCnt:()=>p.inv.length,seeded:(seed,f)=>{calls.push(seed);return f();},makeGear:(il,rar,s)=>{calls.push([il,rar,s]);return {kind:'gear',slot:s,il,rar};},
   sfx:s=>calls.push(s),msg:s=>logs.push(s)};
@@ -36,4 +36,26 @@ test('online or other floors do not add fittings',()=>{
 });
 test('changing player or zone after opening cannot claim',()=>{
  const x=setup();x.c.P={};x.fitting.act();assert.equal(x.p.inv.length,0);x.c.P=x.p;x.c.Z={};x.fitting.act();assert.equal(x.calls.length,0);
+});
+
+test('recovery cue skips winding-up and occluded guards, then shows once',()=>{
+ const x=setup();
+ x.p.x=0;x.p.z=0;
+ const guard=(x,extra)=>({guard:true,act:'strike',x,z:0,actT:.5,actDur:1,hitDone:true,...extra});
+ x.z.enemies=[guard(1,{hitDone:false}),guard(2),guard(3,{actT:.97}),guard(6)];
+ x.c.losClear=(_x,_z,ex)=>ex!==2;
+ const tick=x.c.XTICK[0];
+ tick(.13);assert.equal(x.logs.length,0);
+ x.z.enemies.push(guard(4));x.c.PANEL=true;tick(.13);assert.equal(x.logs.length,0);
+ x.c.PANEL=false;tick(.13);tick(.13);
+ assert.equal(x.logs.length,1);assert.match(x.logs[0],/Ağır vuruş/);
+});
+test('recovery advice fits Witch and never appears in shared play',()=>{
+ for(const online of [true,false]){
+  const x=setup({cls:'cadi',lang:'en',online});
+  Object.assign(x.p,{x:0,z:0});x.z.enemies=[{guard:true,act:'strike',x:2,z:1,actT:.5,actDur:1,hitDone:true}];
+  x.c.XTICK[0](.13);assert.equal(x.logs.length,0);
+  x.c.losClear=()=>true;x.c.XTICK[0](.13);
+  assert.deepEqual(x.logs,online?[]:['The guard is recovering. Keep your distance and loose your lightning.']);
+ }
 });
