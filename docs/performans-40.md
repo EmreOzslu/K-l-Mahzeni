@@ -81,3 +81,9 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 38. Bellek baskısı ve sıcaklıkla 20+ dakikalık, gerçek telefon üzerinde seans ölç.
 39. iOS Safari, Android tarayıcı ve Android APK sonuçlarını ayrı raporla.
 40. En zor anların video/ölçüm eşliğinde gerileme kapısına alınması; sayısal ve görsel farkı ayrı doğrula.
+
+
+### Shader hazırlığındaki doku taraması
+
+- Aynı sahne turunda paylaşılan malzemenin doku alanları yalnız bir kez okunur. Gizli mesh ve çoklu malzemeler hâlâ taranır. İlk görülme ve yükleme sırası, shader derleme ve doku yükleme çağrıları korunur. Sonraki tur yeni ekipmanı ve yüklenmiş dokuları yeniden okur.
+- Depodaki Three r147 ile kurulan 2.701 nesnelik yerel sahnede paylaşımlı malzeme alanı okumaları 4.050 → 24; aynı 37 doku nesnesi aynı sırada. Ekipman değişimi, geç gelen doku, malzeme dizisi ve gizli mesh sınandı. Bu, yalıtılmış CPU taramasıdır; oyunun FPS’i veya shader derleme süresi iddiası değildir.
