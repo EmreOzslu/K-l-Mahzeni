@@ -43,6 +43,10 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 
 26.322 sınır/aday kararı eşdeğer; uzaklık kökü 26.222 → 6.787. Ayrıca 120 ganimet ve 60 dünya etiketiyle, 240 karışık kasaba/mahzen karesinde görünen etiketler, piksel konumları ve DOM işlem sayıları aynı; uzaklık kökü 31.600 → 13.600. Bu, yerel eşdeğerlik/işlem ölçümüdür, fiziksel telefonda FPS ölçümü değildir.
 
+30a. Can ve mana göstergesinde aynı kare içinde aynı ekran düğümlerini tekrar arama. Sonraki kare düğümleri yeniden bulur; uyarı eşiği, kritik can, iyileşme animasyonu, ses ve dil değişmez.
+
+1.200 karşılaştırma karesinde görünen durum ve geri bildirimler aynı; üç HUD düğümü için tarayıcı seçicisi çağrısı 8.584 → 3.772. Fiziksel cihaz FPS ölçümü değildir.
+
 ## Sırada · önce ölç, sonra uygula
 
 14. Aynı seed ile 60 düşmanlı cihaz profili ve kare-süresi p95/p99 tabanı.
@@ -60,7 +64,7 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 26. Mahzen geçişinde biriken doku/geometry kaynaklarını say ve sızıntıları ayır.
 27. İskelet kopyalarında salt görsel hesapları gerçek oyun zamanından ayır.
 28. Uzaktaki NPC çalışma sıklığını konum ve animasyon anlamı değişmeden ayarla.
-30. Durum ikonunun değişmeyen yazı ve efekt güncellemelerini ayır.
+30b. Durum ikonunun değişmeyen yazı ve efekt güncellemelerini ayır.
 32. Karakter çarpışmasına dokunmadan görüş ve arama için paylaşılan mekânsal indeks.
 33. Aynı yerden yapılan varsayımsız görüş sorgularını güvenli ömürle yeniden kullan.
 35b. Yoğun ganimette etiket yerleşimindeki karşılaştırmaları, sıralama değişmeden azalt.

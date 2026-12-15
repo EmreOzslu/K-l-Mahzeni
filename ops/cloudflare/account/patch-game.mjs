@@ -115,6 +115,9 @@ if(s.split(particleRange[0]).length!==2)throw new Error('Particle update hook ch
 s=s.replace(particleRange[0],()=>particleRange[1]);
 if(s.split(particleEmit[0]).length!==2)throw new Error('Particle emitter hook changed');
 s=s.replace(particleEmit[0],()=>particleEmit[1]);
+// Keep HUD nodes local to this draw; layout replacement on a later frame still works.
+const ashOrbRules=[["function orbSet(id,f,prev){const o=$(id);","function orbSet(id,f,o=$(id)){"],[" orbSet('#oH',hpFrac);"," const ashLifeOrb=$('#oH');orbSet('#oH',hpFrac,ashLifeOrb);"],["$('#oH').classList.toggle('low',low);$('#mbH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);","ashLifeOrb.classList.toggle('low',low);lifeBar.classList.toggle('low',low);ashLifeOrb.classList.toggle('heal',P.hot>0);"],["orbSet('#oM',mf);","const ashManaOrb=$('#oM');orbSet('#oM',mf,ashManaOrb);"],[" $('#oM').classList.toggle('heal',P.mot>0);"," ashManaOrb.classList.toggle('heal',P.mot>0);"],["HC.orbCls=P.cls;$('#oM').style.setProperty","HC.orbCls=P.cls;ashManaOrb.style.setProperty"]];
+for(const [before,after] of ashOrbRules){if(s.split(before).length!==2)throw Error('HUD node reuse anchor changed: '+before);s=s.replace(before,()=>after);}
 const mapReveal=once(/const cx=Math\.floor\(P\.x\),cz=Math\.floor\(P\.z\);if\(Z\.seen\)for\(let a=-8;a<=8;a\+\+\)for\(let b=-8;b<=8;b\+\+\)\{[^\n]+?Z\.seen\[j\*Z\.W\+i\]=1;\}/,'map visibility stencil');
 s=s.replace(mapReveal[0],()=> 'ashRevealMap(Z,P.x,P.z);');
 const lootRadius=once(/Math\.abs\(o\.x-P\.x\)>23\|\|Math\.abs\(o\.z-P\.z\)>23\|\|dist\(o\.x,o\.z,P\.x,P\.z\)>23/,'loot label radius');
