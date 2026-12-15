@@ -10,7 +10,7 @@
 05. [ ] Gölgeler/efektler için GPU yükü ile oyun mantığı CPU yükünü ayrı ölç; aynı görünümü koruyan çizim isteği tekrarlarını azalt.
 06. [x] Ekran çözünürlük yöneticisinin hızlı ileri-geri salınımını sınırlı ve simüle edilebilir bırak; manuel kaliteyi ve görünür uyarıları koru.
 07. [ ] Görünmeyen ekipman ikonlarını açılışta çözme; çanta açılışında ilk görünür satırın gecikmesini ayrıca test et.
-08. [ ] Alt sekmeden dönünce bütün kaynakları bir kareye yığmadan toparla; F3, ses ve kontrollerin dönmesini test et.
+08. [~] Alt sekmeden dönünce bütün kaynakları bir kareye yığmadan toparla; F3, ses ve kontrollerin dönmesini test et.
 09. [ ] Düşük bellek ve yavaş bağlantıda bölge açılışı sırasında en fazla bir aktif yük zinciri olsun; yeni istek eski bölgeye yazamasın.
 10. [~] Düşük seviye Android, Safari ve masaüstü için ölçüm kılavuzu ve gerileme kapısı kur; fiziksel cihaz sonuçları yoksa bunu açık yaz.
 
@@ -32,7 +32,7 @@
 23. [x] Erken sandık sonunda gerçekten giyilebilen başlangıç eşyası ve temiz karşılaştırma; ögeyi zorla giydirme.
 24. [x] Mahzen 2 ters kül ve siper seçimini ayır; zemin gürültüsünü azaltırken gerçek tehlike kenarını koru.
 25. [ ] Mahzen 2 sonundaki erişim panelinin yeni klasikte de yalnız kat tamamlanınca geldiğini test et; izin veya kayıt değiştirme.
-26. [ ] Mahzen 3 Tartıhane’de kısa zorlu yol veya muhafızlı yük rotası; tekrarda gerekçe değişsin, ödül şişmesin.
+26. [~] Mahzen 3 Tartıhane’de kısa zorlu yol veya muhafızlı yük rotası; tekrarda gerekçe değişsin, ödül şişmesin.
 27. [ ] Mahzen 4 Çatlak Kapak’ta zararsız öğretici tuzak ve okunur ikinci kullanım; ışık bir karar olsun, zorunlu ceza olmasın.
 28. [ ] Mahzen 5 patronuna aynı davranışın renk değişimi değil ayrı hazırlık, karşılık ve soluklanma ritimleri ver.
 29. [ ] Aynı katta oynanışa yeni karar getiren iki karşılaşma varyantı; gereksiz düşman yoğunluğu ekleme.
@@ -56,13 +56,15 @@
 43. [x] Düşük canı HUD’ı büyütmeden bar kenarı, kısa darbe ve renk dışı simgeyle okunur kıl; azaltılmış hareket ayarı korunmalı.
 44. [ ] Bölge işlevlerini kuyu çevresine yığmak yerine mevcut tabela ve mahalle landmark’larıyla göster; isim kalabalığını artırma.
 45. [ ] Şehirdeki kullanıcı çekmecesini ilk beş işle sınırlı başlat ama her eski yolu arama veya alt kategoriden erişilebilir tut.
-46. [ ] Dokunma → klavye geçişinde hayalet basış, yarım kalan hareket ve kayıp odak testleri; tek fiziksel giriş çift komut üretmesin.
+46. [~] Dokunma → klavye geçişinde hayalet basış, yarım kalan hareket ve kayıp odak testleri; tek fiziksel giriş çift komut üretmesin.
 47. [ ] Çevrimiçi listede mahzendeki oyuncu görünür ama davetsiz konumu/odasına erişilmez; liste ve geçiş durumunu iki istemcide izle.
 48. [ ] Geçici ağ kesintisinden sonra aynı bölge ve ekipman görünümü; eski dash, efekt ve kişi simgesi yeniden tetiklenmesin.
 49. [x] Sürüm bildirimi geldiğinde henüz kaydedilmemiş seansın üstüne yeniden yükleme yapma; güvenli devam/yükleme seçeneğini göster.
-50. [ ] Son turda mahzen geçişi, sandık, eşya giyme, sekme-ses, Google giriş ve iki istemcili şehir akışını kanıtlarıyla ayır; APK ve gerçek cihaz doğrulaması olmayanı açık bırak.
+50. [~] Son turda mahzen geçişi, sandık, eşya giyme, sekme-ses, Google giriş ve iki istemcili şehir akışını kanıtlarıyla ayır; APK ve gerçek cihaz doğrulaması olmayanı açık bırak.
 
 ## Yayın günlüğü
+
+**Paket ayrımı:** Açık demo, `demo/index.html` üzerinden hazırlanır; kapalı beta, `account/patch-game.mjs` katmanlarını ayrıca yükler. Demo sürüm numarası tek başına bir beta özelliğinin demoda bulunduğunu kanıtlamaz. Önceki “beta ve demo” notları iki dağıtımın başarı durumunu gösterir; özellik kapsamı aşağıdaki somut paket kontrolüne göre okunmalıdır.
 
 - Başlangıç: 21/40 ayrı FPS iyileştirmesi kapalı web betasında doğrulandı; 60 ek düşmanla yazılım çizici provası var. Bu yeni 50 maddenin başarı sayacı sıfırdan başlar.
 - Yeni kayıt biçimi: saat · iş numarası · durum · test ve ölçüm · commit/CI · kalan risk.
@@ -109,8 +111,16 @@
 
 - 11:30 · #22 · Bekçi açığı için zeminde düşük opaklıklı ayrı şekiller: Şövalye elmas, Cadı üçgen. İşaret düşmanın konumunu takip eder, uyarı alanı gibi parlamaz ve görüş/oda değiştiğinde temizlenir. Yerel davranış/geometri testleri ve eski sandık provası geçti. Web yayını bekleniyor; canlı görsel prova henüz yapılmadı.
 
-- 12:00 · #22 · Zemin işareti beta ve demoda yayınlandı: `cc7ca74`, CI #49498353224; canlı WebGL görüntü provası henüz yok.
+- 12:00 · #22 · Zemin işareti kapalı betada yayınlandı: `cc7ca74`; açık demo bu katmanı içermiyor, CI #49498353224; canlı WebGL görüntü provası henüz yok.
 - 12:00 · #08 kısmi · Safari/WebAudio görünürlük olayı gelmeden sesi kesip geri verdiğinde oyun ses durumunu dinleyerek toparlanır. Aynı ses bağlamına tek dinleyici; değiştirilince eski dinleyici ve zamanlayıcı temizlenir. Sessiz ve arka plan sesi açılmaz. Dört yerel yaşam döngüsü testi geçti; fiziksel Safari ve diğer kaynakların dönüşü açık. Web yayını bekleniyor.
 
-- 12:08 · #08 kısmi · WebAudio toparlanması beta dağıtımında ve açık demo sürümünde doğrulandı: `b530496`, CI #49502947486. Fiziksel Safari, F3 ve kontrol dönüşü maddeleri açık.
+- 12:08 · #08 kısmi · WebAudio toparlanması beta dağıtımında doğrulandı; demodaki SHA eşleşmesi bu ses kodunu içermiyordu: `b530496`, CI #49502947486. Fiziksel Safari, F3 ve kontrol dönüşü maddeleri açık.
 - 12:08 · #26 kısmi · Tartıhane’de mevcut isteğe bağlı muhafız artık duvarın arkasında veya erişilemez noktada başlamıyor. Yer yoksa yalnız mevcut güvenli sandık yolu sunuluyor. Çıkış, ödül ve co-op akışı değişmedi; üç yerel test geçti. Web yayını bekleniyor.
+
+- 12:30 · #26 kısmi · `4f4c9409` ile mevcut görüş kontrolü kapalı web betasının dağıtımında doğrulandı (Mahzen 3 açık demoda yok). Çıkış, ödül ve co-op değiştirilmedi. Takip düzeltmesi, uygun muhafız türü ve nokta yokken gerçekleşemeyecek mücadeleyi veya bonusu göstermez; Türkçe/İngilizce ve gecikmiş tıklama dahil beş yerel vaka ve mevcut birleşik Mahzen 2/3 provası geçti. Bu takip düzeltmesinin yayını bekleniyor. Tekrar oynanış varyantları açık.
+- 12:30 · #50 kısmi doğrulama · Açık demo sürümü `4f4c9409`, anonim beta akışı 302 → giriş 200, korunan oyun kaynağı 401. Bu, hesapla oturum açma, iki gerçek istemci, APK veya fiziksel telefon testi değildir.
+
+- 12:35 · #08 kısmi · Açık demoda canlı HTML doğrudan incelendi: eski WebAudio kodu hâlâ kullanılıyordu. Yalnız ortak ses toparlama bloğu demo paketlemesine bağlandı; ilk iki kat, izinler, ses varlıkları ve kayıt anahtarları değiştirilmedi. Yerel yapı/gerileme testleri yapıldı; yayın ve gerçek Safari davranışı ayrı kontrollerdir.
+
+- Son tur · #08/#26 · Açık demo `dc2c3a83` HTML’sinde ortak ses toparlama kodu birebir ve tek kez bulunuyor. Mahzen 2 kapısı korunuyor, beta içeriği açık demoya taşınmadı. Mahzen 3 Tartıhane’nin son düzeltmesi kapalı beta dağıtımında doğrulandı (`a753c96b`, CI #49508605356).
+- Son tur · #46/#50 kısmi · `node tools/check_ashbelow_web.cjs` ile 30 Node sonucu ve 3 Python testi yeşil; 5 yeni girdi provası dokunma, klavye, kumanda, joystick ve arka plan temizliğini kapsıyor. Açık HTML’deki girdi ile ses modülleri ayrıca birebir eşleşti. Gerçek telefon, iOS ses dinleme, Google ile oturum ve gerçek iki kişili akış bu provanın dışında.

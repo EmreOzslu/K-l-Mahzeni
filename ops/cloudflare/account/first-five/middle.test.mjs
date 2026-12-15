@@ -3,11 +3,11 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {test} from 'node:test';
 const src=readFileSync(new URL('middle.js',import.meta.url),'utf8');
-function ready({los=()=>true,blocked=()=>false,online=false}={}){
+function ready({los=()=>true,blocked=()=>false,online=false,mobs=['guard'],turkish=false}={}){
  const calls=[],guard={dead:false},chest={x:0,z:0,used:false,act(){if(!this.used){this.used=true;calls.push('chest');}}};
  const Z={floor:3,kind:'dungeon',act:1,p499:{cages:[{it:chest,open:true}]}};
- const c={Z,P:{},NET:{on:online},MODE:'play',XP:{},XTICK:[],T16:(_,b)=>b,realFloor:()=>true,
-  ACTS:{1:{mobs:['guard']}},ENEMY:{guard:{}},blocked,losClear:los,openX:()=>calls.push('open'),closePanel:()=>{},
+ const c={Z,P:{},NET:{on:online},MODE:'play',XP:{},XTICK:[],T16:(a,b)=>turkish?a:b,realFloor:()=>true,
+  ACTS:{1:{mobs}},ENEMY:{guard:{}},blocked,losClear:los,openX:()=>calls.push('open'),closePanel:()=>{},
   msg:s=>calls.push(s),spawnEnemy:(_z,_k,x,z)=>{calls.push([x,z]);return guard;},sfx:()=>{},dropMat:(k,n)=>calls.push([k,n])};
  runInNewContext(src,c);c.XTICK[1]();chest.act();
  const drawer=c.XP.ashShipment,safe={dataset:{ashShipment:'safe'}},risk={dataset:{ashShipment:'risk'}};
@@ -28,4 +28,22 @@ test('reject wall and blocked midpoint; valid guard opens reward once',()=>{
 test('ordinary and online pickups unchanged, no bonus',()=>{
  const a=ready();a.safe.onclick();assert.deepEqual(a.calls,['open','chest']);
  const b=ready({online:true});assert.deepEqual(b.calls,['chest']);
+});
+
+test('unavailable challenge never advertises bonus or risk in either language',()=>{
+ for(const turkish of [false,true]){
+  const noGuard=ready({mobs:['missing'],turkish});const noSpace=ready({blocked:()=>true,turkish});
+  for(const x of [noGuard,noSpace]){
+   assert.match(x.drawer.html(),/data-ash-shipment="safe"/);
+   assert.doesNotMatch(x.drawer.html(),/data-ash-shipment="risk"|3 extra iron|3 demir/);
+   x.safe.onclick();assert.deepEqual(x.calls,['open','chest']);
+  }
+  assert.match(ready({turkish}).drawer.html(),turkish?/3 demir/:/3 extra iron/);
+ }
+});
+test('a challenge which becomes unavailable does not spawn or consume the chest',()=>{
+ let covered=false;const x=ready({blocked:()=>covered});
+ assert.match(x.drawer.html(),/data-ash-shipment="risk"/);covered=true;x.risk.onclick();
+ assert.equal(x.chest.used,false);assert.equal(x.calls.filter(Array.isArray).length,0);
+ x.chest.act();assert.doesNotMatch(x.drawer.html(),/data-ash-shipment="risk"/);x.safe.onclick();assert.equal(x.chest.used,true);
 });

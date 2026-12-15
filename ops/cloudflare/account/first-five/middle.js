@@ -46,6 +46,7 @@
  let offer=null;
  const ok=x=>x&&MODE==='play'&&Z===x.zone&&P===x.player&&!P.dead&&!NET.on&&!x.chest.used&&x.cage.open;
  const close=()=>{offer=null;closePanel();};
+ const guardKind=zone=>ACTS[zone.act]?.mobs?.find(id=>Object.hasOwn(ENEMY,id));
  function challengeSpot(chest){
   if(!Number.isFinite(chest.x)||!Number.isFinite(chest.z)||typeof losClear!=='function')return null;
   for(const [dx,dz] of [[2.2,0],[-2.2,0],[0,2.2],[0,-2.2]]){
@@ -56,16 +57,18 @@
  }
  XP.ashShipment={t:tr('Tartıhane Sevkiyatı','Weighhouse Shipment'),html:()=>{
   if(!ok(offer))return '<p>'+tr('Sevkiyat artık burada değil.','The shipment is no longer available.')+'</p>';
-  const available=!!challengeSpot(offer.chest);
-  return '<p>'+tr('Sandığı şimdi alabilir veya bir depo muhafızıyla dövüşüp 3 demir daha kazanabilirsin. İniş kapısı bundan etkilenmez.','Take the chest now, or fight a store guard for 3 extra iron. This does not affect the exit.')+'</p>'+
+  const available=!!guardKind(offer.zone)&&!!challengeSpot(offer.chest);
+  const intro=available
+   ?tr('Sandığı şimdi alabilir veya bir depo muhafızıyla dövüşüp 3 demir daha kazanabilirsin. İniş kapısı bundan etkilenmez.','Take the chest now, or fight a store guard for 3 extra iron. This does not affect the exit.')
+   :tr('Sandığı şimdi alabilirsin. İniş kapısı bundan etkilenmez.','You can take the chest now. This does not affect the exit.');
+  return '<p>'+intro+'</p>'+
    '<div class="row"><button class="btn" data-ash-shipment="safe">'+tr('Sandığı al','Take the chest')+'</button>'+
-   (available?'<button class="btn" data-ash-shipment="risk">'+tr('Muhafızı çağır','Challenge the guard')+'</button>':'')+'</div>'+
-   (available?'':'<p>'+tr('Burada muhafıza yer yok. Sandığı hemen alabilirsin.','No open space for the guard. You can take the chest now.')+'</p>');
+   (available?'<button class="btn" data-ash-shipment="risk">'+tr('Muhafızı çağır','Challenge the guard')+'</button>':'')+'</div>';
  },bind:b=>{
   for(const button of b.querySelectorAll('[data-ash-shipment]'))button.onclick=()=>{
    const x=offer;if(!ok(x))return;
    if(button.dataset.ashShipment==='safe'){x.decided=true;close();return x.original.call(x.chest);}
-   const a=ACTS[x.zone.act],kind=a?.mobs.find(id=>Object.hasOwn(ENEMY,id));
+   const kind=guardKind(x.zone);
    const spot=challengeSpot(x.chest);
    if(!kind||!spot||!Number.isFinite(spot[0])||!Number.isFinite(spot[1])){close();return msg(tr('Muhafız için boş yer yok. Sandığı alabilirsin.','No room for the guard. You can still take the chest.'));}
    const e=spawnEnemy(x.zone,kind,spot[0],spot[1],1,{aggro:1,xpm:.6});

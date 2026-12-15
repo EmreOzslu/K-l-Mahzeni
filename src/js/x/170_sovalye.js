@@ -139,7 +139,6 @@ function look170(pt,kafes,E,display){
   const a=E.armor,basic=!a||(a.il===1&&a.rar===0);
   pt.kg_start_armor.visible=!display&&basic;
   if(pt.kg_armor)pt.kg_armor.visible=display||!basic;}
- if(pt.kg_start_armor && pt.kg_helm)pt.kg_helm.visible=true;
  if(pt.kg_start_gloves)pt.kg_start_gloves.visible=!display&&!E.gloves;
  if(pt.kg_start_boots)pt.kg_start_boots.visible=!display&&!E.boots;
  if(pt.kg_shoes)pt.kg_shoes.visible=!display&&!E.boots;/* kg_start_boots yalnız baldır sargısı */

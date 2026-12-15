@@ -16,7 +16,7 @@ run2(assert);
 const run3=new Function('assert',`
 const XTICK=[],XP={},ACTS=[{mobs:['g']}],ENEMY={g:{}},NET={on:false};
 let P={dead:false},MODE='play',Z,opened='',material=0,spawns=0,baseCalls=0;const btn={dataset:{ashShipment:'risk'}};
-const T16=a=>a,closePanel=()=>opened='',openX=k=>opened=k,msg=()=>{},sfx=()=>{},blocked=()=>false,realFloor=()=>true;
+const T16=a=>a,closePanel=()=>opened='',openX=k=>opened=k,msg=()=>{},sfx=()=>{},blocked=()=>false,realFloor=()=>true,losClear=()=>true;
 const guard={dead:false},spawnEnemy=()=>{spawns++;return guard},dropMat=(k,n)=>{material+=n};
 const make=()=>{const it={x:3,z:5,used:false,act(){baseCalls++;if(this.cage.open)this.used=true;}};
 const cage={open:false,it};it.cage=cage;
