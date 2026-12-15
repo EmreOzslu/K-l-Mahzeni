@@ -27,6 +27,12 @@ Karşılaştırma: 100.120 sentetik hasar geometrisi aynı sonuç; hypot 100.120
 
 Sentetik karşılaştırma: 2.000 karede keşif maskesi her karede aynı (kenarlar, zon ve tampon değişimleri dahil); eski 578.000 hücre adayı yerine 8.348 satır dolgusu. 60 etiket ve 11 kamera konumunda görünen etiket ve konum eşdeğer, DOM düğümü 60→30. Bunlar gerçek cihaz veya 60 düşmanlı oyun FPS ölçümü değil.
 
+34a. Düşman yol alanını her yenilemede baştan silme; seyrek zeminde yalnız önceki aramada yazılan hücreleri temizle.
+34b. Sekmeli atışta uzak adayların kök hesabını atla; eşit uzaklıkta seçilen ilk hedef değişmez.
+34c. İkincil darbe alanında önce koordinat eşiğini kontrol et, sınırda eski yarıçap hesabını koru.
+
+720 tam yol alanı aynı çıktı; temizlenen hücre sayısı 4.123.920 → 264.814. 1.500 × 60 düşmanlı hedef ve sıçrama provasında sonuçlar aynı, kök hesabı 151.580 → 3.242. Yol yenileme sıklığı, hasar ve düşman miktarı değişmedi. Bunlar işlem sayaçları, gerçek cihaz FPS ölçümü değil.
+
 ## Sırada · önce ölç, sonra uygula
 
 14. Aynı seed ile 60 düşmanlı cihaz profili ve kare-süresi p95/p99 tabanı.
@@ -47,7 +53,6 @@ Sentetik karşılaştırma: 2.000 karede keşif maskesi her karede aynı (kenarl
 30. Durum ikonunun değişmeyen yazı ve efekt güncellemelerini ayır.
 32. Karakter çarpışmasına dokunmadan görüş ve arama için paylaşılan mekânsal indeks.
 33. Aynı yerden yapılan varsayımsız görüş sorgularını güvenli ömürle yeniden kullan.
-34. Yoğun düşman AI işlerini ölç; zamanlamayı değiştirmeyen tekrarları çıkar.
 35. Ganimet etiketi sıralama ve aday taramasındaki geçici dizileri azalt.
 36. Ağ hareket paketlerinde eşleşen görünüm değişikliklerini tekrar göndermeme.
 37. Sekmeden geri dönüşte ses ve GPU yeniden ısınmasını ayrı ayrı ölç.

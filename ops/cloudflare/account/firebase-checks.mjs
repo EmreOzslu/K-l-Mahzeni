@@ -207,3 +207,4 @@ await import('./frame-budget-checks.cjs');
 
 await import('./particle-range-checks.cjs');
 await import('./map-budget-checks.cjs');
+await import('./heavy-combat-checks.cjs');

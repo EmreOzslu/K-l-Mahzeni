@@ -123,6 +123,17 @@ s=s.replace(oldLabelBlock,()=>labelHead+`
   toScreen(L.x,L.y,L.z,labelProjection08);const sx=labelProjection08[0],sy0=labelProjection08[1],v=labelProjection08[2];
   if(!v){if(L.el)labelShow08(L.el,false);continue;}
   ${labelCreate}const el=L.el;`);
+const heavyRules=[
+ ["let FLOW=null,flowT=0,flowQueue07=null;","let FLOW=null,flowT=0,flowQueue07=null,ashFlowUsed=0;"],
+ ["if(!FLOW||FLOW.length!==W*H)FLOW=new Int16Array(W*H);FLOW.fill(9999);","if(!FLOW||FLOW.length!==W*H){FLOW=new Int16Array(W*H);FLOW.fill(9999);}else if(ashFlowUsed>FLOW.length/4){FLOW.fill(9999);}else{for(let i=0;i<ashFlowUsed;i++)FLOW[flowQueue07[i]]=9999;}ashFlowUsed=0;"],
+ ["FLOW[n]=d+1;q[t++]=n;}}}", "FLOW[n]=d+1;q[t++]=n;}}ashFlowUsed=t;}"],
+ ["const d=dist(e.x,e.z,from.x,from.z);if(d<bd){bd=d;best=e;}","if(Math.abs(e.x-from.x)>=bd||Math.abs(e.z-from.z)>=bd)continue;const d=dist(e.x,e.z,from.x,from.z);if(d<bd){bd=d;best=e;}"],
+ ["if(!o.dead&&o!==hitE&&dist(o.x,o.z,p.x,p.z)<1.6)","if(!o.dead&&o!==hitE&&Math.abs(o.x-p.x)<1.6&&Math.abs(o.z-p.z)<1.6&&dist(o.x,o.z,p.x,p.z)<1.6)"]
+];
+for(const [prior,next] of heavyRules){
+ if(s.split(prior).length!==2)throw new Error('Heavy combat hook changed: '+prior.slice(0,72));
+ s=s.replace(prior,()=>next);
+}
 const oldDrawer="b.setAttribute('aria-label','Menü');b.textContent='☰';\n  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();drwToggle10();});";
 if(s.split(oldDrawer).length!==2)throw new Error('HUD drawer entry changed');
 s=s.replace(oldDrawer,()=>"b.setAttribute('aria-label',T16('Menü','Menu'));b.type='button';b.innerHTML='<svg class=\"m81\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>';\n  const label=document.createElement('span');label.className='ashDrawerLabel';label.setAttribute('aria-hidden','true');label.textContent=T16('Menü','Menu');b.append(label);\n  b.addEventListener('pointerdown',e=>e.stopPropagation());\n  b.addEventListener('click',e=>{e.stopPropagation();drwToggle10();});");
