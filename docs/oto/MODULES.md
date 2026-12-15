@@ -464,7 +464,7 @@
 | `x/270_patron_hamle_silueti.js` | Boss tell artwork. Attack ownership, telegraphs, movement and damage remain | 3 |
 | `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
 | `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
-| `x/297_yukleme.js` | 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si. | 9 |
+| `x/297_yukleme.js` | 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz. | 11 |
 | `x/300_ref_cekirdek.js` | REF800 · Edit authored posture accents only. Native contact, action clock, | 0 |
 | `x/301_ref_sovalye.js` | 301 · Kül Şövalyesi: on özgün vuruş aksanı. Aktör kökü, kılıç/avuçlar, | 5 |
 | `x/302_ref_bekci.js` | Zincir Bekçisi · Orta nokta gürzün; ağırlık hazırlık ve toparlanışta okunur. | 1 |
@@ -673,4 +673,4 @@
 | `x/623_yz_algi.js` | 623 · Düşman algısı, pusu ve ortam | 6 |
 | `x/624_yz_uyum.js` | 624 · Oyuncuya uyum: alışkanlık, sahte hamle, savunma, sinerji | 8 |
 | `x/625_yz_patron.js` | 625 · Öğrenen patron, faz kuralları, zekâ bütçesi | 6 |
-| `x/626_ash_well_route.js` | 626 · Kül Kuyusu: taş mühürlerle iniş, dünya kademesi ve haftalık Rekabet. | 51 |
+| `x/626_ash_well_route.js` | 626 · Kül Kuyusu: taş mühürlerle iniş, dünya kademesi ve haftalık Rekabet. | 60 |

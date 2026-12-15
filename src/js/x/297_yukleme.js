@@ -1,4 +1,4 @@
-/* 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si.
+/* 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz.
    Kart görünürken oyun saati, girdiler, düşmanlar, süreli hasar ve XTICK durur. */
 const LOADCARD297=(()=>{
  const cards=new Map(),holdMs=3150,startMs=12000;
@@ -52,7 +52,7 @@ const LOADCARD297=(()=>{
  function startProgress(q,now=performance.now()){
   if(!q.start)return;
   const ms=Math.min(startMs,q.elapsed+(q.liveAt!=null?Math.max(0,now-q.liveAt):0));
-  const tip=Math.min(startTips.length-1,Math.floor(ms/4000)),pct=Math.floor(ms/startMs*100);
+  const tip=Math.min(startTips.length-1,Math.floor(ms/4000)),pct=Math.min(q.ready?100:95,Math.floor(ms/startMs*100));
   if(q.tip!==tip){q.tip=tip;node().lastElementChild.children[2].textContent=text(startTips[tip]);}
   if(q.pct!==pct){q.pct=pct;node().style.setProperty('--start-progress297',pct+'%');}
  }
@@ -62,34 +62,60 @@ const LOADCARD297=(()=>{
   release();resumeFrame=true;
   if(keepFocus&&q.focus?.isConnected&&q.focus!==document.body&&!q.focus.closest('[hidden],.hide'))q.focus.focus({preventScroll:true});
  }
+ function duration(q){return q.cut?0:q.start?startMs:holdMs;}
+ function status(q,tr,en){
+  if(job===q)node().querySelector('[role="status"] em').textContent=T16(tr,en);
+ }
+ function uncover(q,ticket){
+  if(job!==q||q.ticket!==ticket||!visible())return;
+  // Pick up resources that decoded during the existing display interval.
+  // A normal render binds those textures; no waiting on optional downloads.
+  if(!q.cut&&!GFX69.lost&&MODE==='play'){
+   try{render();}catch(e){console.warn('Zone final covered frame',e);}
+  }
+  requestAnimationFrame(()=>{if(job===q&&q.ticket===ticket&&visible())retire(q);});
+ }
+ function waitVisible(q,ticket){
+  const remain=duration(q)-(q.elapsed+(q.liveAt==null?0:performance.now()-q.liveAt));
+  q.timer=setTimeout(()=>uncover(q,ticket),Math.max(0,remain));
+ }
  function finish(q){
-  if(job!==q)return;
-  if(!valid(q)){retire(q,false);return;}
-  if(!visible()){schedule(q);return;}
-  // Leave the native synchronous call chain (including rewards and save) intact.
-  // The overlay is hidden before that call, not after it.
-  q.commit=true;node().hidden=true;
-  try{q.work();}
-  catch(e){console.warn('Zone loading',e);msg(T16('Bölge açılamadı. Yeniden dene.','Could not enter the area. Try again.'));}
-  finally{retire(q);}
+  if(job!==q||!visible()){if(job===q)schedule(q);return;}
+  if(!q.commit){
+   if(!valid(q)){retire(q,false);return;}
+   q.commit=true;
+   try{q.work();}
+   catch(e){console.warn('Zone loading',e);retire(q);msg(T16('Bölge açılamadı. Yeniden dene.','Could not enter the area. Try again.'));return;}
+   // Do not keep a fixed-duration card over a cinematic that has begun.
+   q.cut=!!(IN27.on||PRO10.on||SHIP176.active||K21.desc||document.querySelector('#w4intro.on'));
+  }
+  const ticket=q.ticket;
+  if(q.ready){waitVisible(q,ticket);return;}
+  status(q,'İlk kare hazırlanıyor…','Preparing the first frame…');
+  // Native switchZone already queues shader/texture warmup after two RAFs.
+  // Draw the actual scene/composer under the card, before accepting controls.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(job!==q||ticket!==q.ticket||!visible())return;
+   if(GFX69.lost){retire(q,false);return;}
+   try{if(MODE==='play'||MODE==='ship176')render();}catch(e){console.warn('Zone first covered frame',e);}
+   q.ready=true;status(q,'Bölge hazır','Area ready');waitVisible(q,ticket);
+  })));
  }
  function schedule(q){
   clearTimeout(q.timer);clearTimeout(q.watch);q.timer=0;
-  if(q.start&&q.liveAt!=null){q.elapsed+=Math.max(0,performance.now()-q.liveAt);q.liveAt=null;}
-  q.seen=visible();const ticket=++q.ticket;
-  if(!q.seen)return;
-  // Retire a visible card if the paint/timer handoff stalled; never run the
-  // native transition from this watchdog or refund/generate anything.
-  q.watch=setTimeout(()=>{
-   if(job!==q||q.ticket!==ticket||q.commit)return;
+  if(q.liveAt!=null){q.elapsed+=Math.max(0,performance.now()-q.liveAt);q.liveAt=null;}
+  q.seen=visible();const ticket=++q.ticket;if(!q.seen)return;
+  const watch=()=> {
+   if(job!==q||q.ticket!==ticket)return;
    if(!visible()){schedule(q);return;}
-   retire(q);
-   msg(T16('Yükleme zaman aşımına uğradı. Yeniden dene.','Loading timed out. Try again.'));
-  },q.start?startMs+3600:holdMs+3600);
+   retire(q);msg(T16('Yükleme zaman aşımına uğradı.','Loading timed out.'));
+  };
+  // Do not spend the scene budget while waiting for the first card paint.
+  q.watch=setTimeout(watch,15000);
+  // Two painted frames keep the overlay visible even on a slow first build.
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||q.ticket!==ticket||!visible())return;
-   if(q.start)q.liveAt=performance.now();
-   q.timer=setTimeout(()=>finish(q),q.start?Math.max(0,startMs-q.elapsed):holdMs);
+   q.liveAt=performance.now();clearTimeout(q.watch);q.watch=setTimeout(watch,Math.max(0,duration(q)-q.elapsed)+8500);finish(q);
   }));
  }
  function queue(d,work,startPlayer=null){
@@ -107,9 +133,9 @@ const LOADCARD297=(()=>{
    catch(e){retire(q,false);console.warn('Zone loading card',e);msg(T16('Yükleme ekranı açılamadı. Yeniden dene.','Loading screen failed. Try again.'));}
   });
  }
- const paused=()=>!!job?.shown&&!job.commit&&!NET.on;
+ const paused=()=>!!job?.shown&&(!NET.on||job.commit)&&!GFX69.lost;
  const priorLoop=loop;loop=function(now){
-  if(job&&!job.commit&&(NET.on||!valid(job))){retire(job,false);}
+  if(job&&(GFX69.lost||(!job.commit&&(NET.on||!valid(job))))){retire(job,false);}
   if(paused()){
    if(job.seen!==visible())schedule(job);
    startProgress(job);last=now;requestAnimationFrame(loop);return;

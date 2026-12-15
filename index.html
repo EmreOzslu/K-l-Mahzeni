@@ -51502,7 +51502,7 @@ const ASH274=(()=>{
  return {tick};
 })();
 
-/* 297 · Solo bölge geçişi: önce okunabilir kart, sonra var olan sahne API'si.
+/* 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz.
    Kart görünürken oyun saati, girdiler, düşmanlar, süreli hasar ve XTICK durur. */
 const LOADCARD297=(()=>{
  const cards=new Map(),holdMs=3150,startMs=12000;
@@ -51556,7 +51556,7 @@ const LOADCARD297=(()=>{
  function startProgress(q,now=performance.now()){
   if(!q.start)return;
   const ms=Math.min(startMs,q.elapsed+(q.liveAt!=null?Math.max(0,now-q.liveAt):0));
-  const tip=Math.min(startTips.length-1,Math.floor(ms/4000)),pct=Math.floor(ms/startMs*100);
+  const tip=Math.min(startTips.length-1,Math.floor(ms/4000)),pct=Math.min(q.ready?100:95,Math.floor(ms/startMs*100));
   if(q.tip!==tip){q.tip=tip;node().lastElementChild.children[2].textContent=text(startTips[tip]);}
   if(q.pct!==pct){q.pct=pct;node().style.setProperty('--start-progress297',pct+'%');}
  }
@@ -51566,34 +51566,60 @@ const LOADCARD297=(()=>{
   release();resumeFrame=true;
   if(keepFocus&&q.focus?.isConnected&&q.focus!==document.body&&!q.focus.closest('[hidden],.hide'))q.focus.focus({preventScroll:true});
  }
+ function duration(q){return q.cut?0:q.start?startMs:holdMs;}
+ function status(q,tr,en){
+  if(job===q)node().querySelector('[role="status"] em').textContent=T16(tr,en);
+ }
+ function uncover(q,ticket){
+  if(job!==q||q.ticket!==ticket||!visible())return;
+  // Pick up resources that decoded during the existing display interval.
+  // A normal render binds those textures; no waiting on optional downloads.
+  if(!q.cut&&!GFX69.lost&&MODE==='play'){
+   try{render();}catch(e){console.warn('Zone final covered frame',e);}
+  }
+  requestAnimationFrame(()=>{if(job===q&&q.ticket===ticket&&visible())retire(q);});
+ }
+ function waitVisible(q,ticket){
+  const remain=duration(q)-(q.elapsed+(q.liveAt==null?0:performance.now()-q.liveAt));
+  q.timer=setTimeout(()=>uncover(q,ticket),Math.max(0,remain));
+ }
  function finish(q){
-  if(job!==q)return;
-  if(!valid(q)){retire(q,false);return;}
-  if(!visible()){schedule(q);return;}
-  // Leave the native synchronous call chain (including rewards and save) intact.
-  // The overlay is hidden before that call, not after it.
-  q.commit=true;node().hidden=true;
-  try{q.work();}
-  catch(e){console.warn('Zone loading',e);msg(T16('Bölge açılamadı. Yeniden dene.','Could not enter the area. Try again.'));}
-  finally{retire(q);}
+  if(job!==q||!visible()){if(job===q)schedule(q);return;}
+  if(!q.commit){
+   if(!valid(q)){retire(q,false);return;}
+   q.commit=true;
+   try{q.work();}
+   catch(e){console.warn('Zone loading',e);retire(q);msg(T16('Bölge açılamadı. Yeniden dene.','Could not enter the area. Try again.'));return;}
+   // Do not keep a fixed-duration card over a cinematic that has begun.
+   q.cut=!!(IN27.on||PRO10.on||SHIP176.active||K21.desc||document.querySelector('#w4intro.on'));
+  }
+  const ticket=q.ticket;
+  if(q.ready){waitVisible(q,ticket);return;}
+  status(q,'İlk kare hazırlanıyor…','Preparing the first frame…');
+  // Native switchZone already queues shader/texture warmup after two RAFs.
+  // Draw the actual scene/composer under the card, before accepting controls.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(job!==q||ticket!==q.ticket||!visible())return;
+   if(GFX69.lost){retire(q,false);return;}
+   try{if(MODE==='play'||MODE==='ship176')render();}catch(e){console.warn('Zone first covered frame',e);}
+   q.ready=true;status(q,'Bölge hazır','Area ready');waitVisible(q,ticket);
+  })));
  }
  function schedule(q){
   clearTimeout(q.timer);clearTimeout(q.watch);q.timer=0;
-  if(q.start&&q.liveAt!=null){q.elapsed+=Math.max(0,performance.now()-q.liveAt);q.liveAt=null;}
-  q.seen=visible();const ticket=++q.ticket;
-  if(!q.seen)return;
-  // Retire a visible card if the paint/timer handoff stalled; never run the
-  // native transition from this watchdog or refund/generate anything.
-  q.watch=setTimeout(()=>{
-   if(job!==q||q.ticket!==ticket||q.commit)return;
+  if(q.liveAt!=null){q.elapsed+=Math.max(0,performance.now()-q.liveAt);q.liveAt=null;}
+  q.seen=visible();const ticket=++q.ticket;if(!q.seen)return;
+  const watch=()=> {
+   if(job!==q||q.ticket!==ticket)return;
    if(!visible()){schedule(q);return;}
-   retire(q);
-   msg(T16('Yükleme zaman aşımına uğradı. Yeniden dene.','Loading timed out. Try again.'));
-  },q.start?startMs+3600:holdMs+3600);
+   retire(q);msg(T16('Yükleme zaman aşımına uğradı.','Loading timed out.'));
+  };
+  // Do not spend the scene budget while waiting for the first card paint.
+  q.watch=setTimeout(watch,15000);
+  // Two painted frames keep the overlay visible even on a slow first build.
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||q.ticket!==ticket||!visible())return;
-   if(q.start)q.liveAt=performance.now();
-   q.timer=setTimeout(()=>finish(q),q.start?Math.max(0,startMs-q.elapsed):holdMs);
+   q.liveAt=performance.now();clearTimeout(q.watch);q.watch=setTimeout(watch,Math.max(0,duration(q)-q.elapsed)+8500);finish(q);
   }));
  }
  function queue(d,work,startPlayer=null){
@@ -51611,9 +51637,9 @@ const LOADCARD297=(()=>{
    catch(e){retire(q,false);console.warn('Zone loading card',e);msg(T16('Yükleme ekranı açılamadı. Yeniden dene.','Loading screen failed. Try again.'));}
   });
  }
- const paused=()=>!!job?.shown&&!job.commit&&!NET.on;
+ const paused=()=>!!job?.shown&&(!NET.on||job.commit)&&!GFX69.lost;
  const priorLoop=loop;loop=function(now){
-  if(job&&!job.commit&&(NET.on||!valid(job))){retire(job,false);}
+  if(job&&(GFX69.lost||(!job.commit&&(NET.on||!valid(job))))){retire(job,false);}
   if(paused()){
    if(job.seen!==visible())schedule(job);
    startProgress(job);last=now;requestAnimationFrame(loop);return;
@@ -74222,6 +74248,125 @@ const WELL626=(()=>{
   #panel .w626art{min-height:64px;flex-direction:row;align-items:flex-end;background-position:center 58%;border-right:0;border-bottom:1px solid #7a593c}#panel .w626art strong{font-size:23px}#panel .w626art small{display:none}
   #panel .w626tier .w626pile{grid-template-columns:repeat(3,minmax(0,1fr))}
  }
+ /* Kor Cephesi: the well is the game scene, not an illustration in a card. */
+ html body #panel.well626{
+  position:fixed!important;left:5vw!important;top:5dvh!important;right:auto!important;bottom:auto!important;transform:none!important;
+  width:90vw!important;height:90dvh!important;max-width:none!important;max-height:none!important;min-height:0!important;zoom:1!important;
+  display:flex!important;flex-direction:column!important;border:1px solid #634a45!important;border-radius:0!important;background:#1b1419!important;
+  box-shadow:0 18px 65px #000b!important
+ }
+ html body #panel.well626.hide{display:none!important}
+ html body #panel.well626:before,html body #panel.well626:after,
+ html body #panel.well626 #pBody:before,html body #panel.well626 #pBody:after{display:none!important}
+ html body #panel.well626>.ph{
+  flex:none;min-height:42px!important;padding:0 10px!important;margin:0!important;background:#131017!important;border:none!important;border-bottom:1px solid #654940!important;box-shadow:none!important
+ }
+ html body #panel.well626 #pTitle{color:#f5e0da!important}
+ html body #panel.well626 #pBody{
+  flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;min-width:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;background:#1b1419!important;padding:0!important;margin:0!important
+ }
+ #panel.well626 .w626{min-height:100%;--kor:#ffad86;--korpale:#ffd8c4;--korink:#22131a;--korline:#7a554c}
+ #panel.well626 .w626core{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(265px,1fr);grid-template-rows:minmax(160px,1fr) auto;
+  grid-template-areas:'hero race' 'route tier';gap:12px 18px;min-height:100%;align-items:stretch;position:relative;
+  padding:24px 24px 18px;background:linear-gradient(0deg,#21161e 2%,#21161e12 68%),linear-gradient(90deg,#171119e8 0%,#17111977 30%,#1711190b 70%,#19111995 100%),var(--well-art) center 48%/cover no-repeat
+ }
+ #panel.well626 .w626deck{display:contents!important}
+ #panel.well626 .w626art{
+  grid-area:hero;min-height:0!important;padding:14px 9px!important;justify-content:flex-start!important;gap:15px;
+  background:none!important;border:0!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important
+ }
+ #panel.well626 .w626art .w626loc{
+  font:750 11px/1.2 system-ui,sans-serif!important;letter-spacing:.17em;text-transform:uppercase;color:var(--kor)!important
+ }
+ #panel.well626 .w626art strong{color:#fff4ed!important;font-size:clamp(32px,5vw,82px)!important;letter-spacing:-.045em}
+ #panel.well626 .w626art small{color:#eed0bf!important;letter-spacing:.11em;font-size:11px!important}
+ #panel.well626 .w627route{
+  min-width:0;grid-area:route;border-top:1px solid var(--korline);padding:12px 12px 8px;background:#21161eee
+ }
+ #panel.well626 .w626tier{
+  min-width:0;grid-area:tier;margin:0!important;border:0!important;border-top:1px solid var(--korline)!important;
+  padding:12px 12px 8px!important;background:#21161eee
+ }
+ #panel.well626 .w626race{
+  min-width:0;grid-area:race;align-self:start;justify-self:end;width:min(100%,410px);margin:0!important;max-height:none;
+  border:0!important;border-top:1px solid var(--kor)!important;padding:12px 13px!important;background:#21171de9
+ }
+ #panel.well626 .w626 h3{color:#ffede1!important;font-size:clamp(15px,1.4vw,21px)!important}
+ #panel.well626 .w626crumb{color:#e5c6b9!important;font-size:12px!important}
+ #panel.well626 .w626 select{
+  background:#301f29!important;color:#ffede1!important;border:1px solid var(--korline)!important;max-width:55%!important;
+  min-height:32px!important;height:32px!important;line-height:1.1!important;padding:2px 6px!important;font:600 12px/1.1 system-ui,sans-serif!important
+ }
+ #panel.well626 .w626path:before{background:linear-gradient(90deg,#cf8865 0%,#9a614e 24%,#59404a 74%,#493440)!important}
+ #panel.well626 .w626step i{background:linear-gradient(145deg,#a06a58,#69443d 48%,#573640)!important}
+ #panel.well626 .w626step[disabled] i{background:linear-gradient(145deg,#58424b,#322630 60%,#44343b)!important}
+ #panel.well626 .w626step[aria-pressed=true] i{color:#2c1816!important;background:#ffad86!important;text-shadow:none!important;filter:drop-shadow(0 0 7px #ea917c90)}
+ #panel.well626 .w626go{background:#ffad86!important;color:#291711!important;border-color:#ffc2a0!important;font-family:system-ui,sans-serif!important;font-size:14px!important;font-weight:800!important}
+ #panel.well626 .w626tier .w626crest{color:#ffd6c5!important}
+ #panel.well626 .w626tiers summary{
+  list-style:none;display:flex;min-height:36px;align-items:center;justify-content:space-between;gap:4px;border-left:2px solid var(--kor);
+  padding:5px 8px!important;background:#432a35!important;color:#ffe3d6!important;font:650 12px/1.14 system-ui,sans-serif!important
+ }
+ #panel.well626 .w626tiers summary::-webkit-details-marker{display:none}
+ #panel.well626 .w626tiers summary>small{color:#ffb99c!important;white-space:nowrap}
+ #panel.well626 .w626stats>div{border-color:#6e4c49!important}
+ #panel.well626 .w626stats small{color:#e5c4b5!important}
+ #panel.well626 .w626race .w626row{border-color:#614449!important;font:550 12px/1.15 system-ui,sans-serif!important;color:#efd8ce!important}
+ #panel.well626 .w626race .w626row.w626legend{font-size:10px!important;color:#e0bdb0!important}
+ #panel.well626 .w626race .w626row>:last-child{color:#ffbd9b!important;white-space:nowrap}
+ #panel.well626 .w626race .w626row.w626me{background:#a65a4c44!important}
+ #panel.well626 .w626refresh{background:#3c2835!important;border-color:#774f4d!important;color:#ffd7c1!important}
+ #panel.well626 .w626journal summary,#panel.well626 .w626old summary{color:#f2ba9f!important}
+ #panel.well626 .w626bossCard .wpc10{position:relative}
+ @media(max-height:510px) and (orientation:landscape){
+  html body #panel.well626>.ph{min-height:34px!important}
+  #panel.well626 .w626core{padding:7px 9px;gap:5px 9px;grid-template-columns:minmax(0,1.6fr) minmax(190px,1fr);grid-template-rows:minmax(118px,1fr) auto}
+  #panel.well626 .w626art{padding:5px!important;gap:6px}
+  #panel.well626 .w626art strong{font-size:clamp(27px,5.45vw,48px)!important}
+  #panel.well626 .w626art small{font-size:8px!important}
+  #panel.well626 .w626race{padding:5px 6px!important}
+  #panel.well626 .w626race .w626row{min-height:17px;grid-template-columns:18px minmax(0,1fr) 32px 34px 43px;font-size:9px!important;padding:2px 0!important}
+  #panel.well626 .w626race .w626row.w626legend{font-size:8px!important}
+  #panel.well626 .w626race .w626row svg{display:none!important}
+  #panel.well626 .w626race .w626header{margin-bottom:3px}
+  #panel.well626 .w626race .w626foot,.w626journal{margin:3px 0 0}
+  #panel.well626 .w626refresh{min-height:21px!important;padding:2px 4px!important}
+  #panel.well626 .w627route,#panel.well626 .w626tier{padding:5px 6px!important}
+  #panel.well626 .w626core .w626header{margin-bottom:3px}
+  #panel.well626 .w626crumb{font-size:9px!important;margin-bottom:3px}
+  #panel.well626 .w626path{padding:1px 0}
+  #panel.well626 .w626step{min-height:35px}
+  #panel.well626 .w626step i{width:min(100%,29px);height:26px}
+  #panel.well626 .w626step small{font-size:7px}
+  #panel.well626 .w626go{min-height:30px!important;font-size:11px!important;padding:4px 8px}
+  #panel.well626 .w626tiers summary{min-height:32px;font-size:10px!important}
+  #panel.well626 .w626stats small{font-size:8px}
+  #panel.well626 .w626stats b{font-size:11px}
+ }
+ @media(max-width:650px){
+  #panel.well626 .w626core{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(95px,auto) auto auto auto;grid-template-areas:'hero' 'route' 'tier' 'race';padding:8px;gap:6px;background-position:center top}
+  #panel.well626 .w626race{width:100%}
+ }
+ html body.hud-pc #panel.panel#panel.well626:not(.hide){
+  inset:5dvh auto auto 5vw!important;width:90vw!important;height:90dvh!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important
+ }
+ html body.hud-pc #panel.panel#panel.well626:not(.hide)>#pBody{
+  flex:1 1 0!important;padding:0!important;max-height:none!important;scrollbar-gutter:auto!important;overflow-y:auto!important;overflow-x:hidden!important
+ }
+ #panel.well626 .w626core>.w626deck:not(:has(details[open],.w626bossCard .wpc10))>.w627route{grid-area:route!important}
+ #panel.well626 .w626core>.w626deck:not(:has(details[open],.w626bossCard .wpc10))>.w626tier{grid-area:tier!important}
+ #panel.well626 .w626core>.w626deck:not(:has(details[open],.w626bossCard .wpc10))>.w626race{grid-area:race!important}
+ #panel.well626 .w626{display:flex;flex-direction:column}
+ #panel.well626 .w626core{flex:1}
+ @media(max-height:510px) and (orientation:landscape){
+  html body.duz593 #panel.well626>.ph>:is(#pClose,#pHome149){
+   width:44px!important;height:36px!important;min-width:44px!important;min-height:36px!important
+  }
+  #panel.well626 .w626step small{overflow:hidden;text-overflow:clip}
+ }
  `;
  document.head.appendChild(st);
  const btn=(s)=>s?'disabled':'',N=v=>{const n=Number(v);return Number.isFinite(n)?n:0;},good=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max,
@@ -74256,7 +74401,7 @@ const WELL626=(()=>{
  function tierBlock(){
   const i=good(P.tier,0,TIERS.length-1)?P.tier:0;
   return '<section class="w626tier"><div class="w626header"><h3>'+T('Dünya Kademesi','World Tier')+'</h3><span class="w626crest">'+glyph(i)+esc(label(i))+'</span></div>'+stats(TIERS[i])+
-   '<details class="w626tiers" '+(ui.tiers?'open':'')+'><summary>'+T('Tüm '+TIERS.length+' kademe · etkiler ve kilitler','All '+TIERS.length+' tiers · effects and unlocks')+'</summary><div class="w626pile"></div></details></section>';
+   '<details class="w626tiers" '+(ui.tiers?'open':'')+'><summary><b>'+T('Dünya Kademesi Seç','Choose World Tier')+'</b><small>'+TIERS.length+' '+T('kademe ▾','tiers ▾')+'</small></summary><div class="w626pile"></div></details></section>';
  }
  function tiers(pile){
   if(pile.childElementCount)return;
@@ -74289,7 +74434,7 @@ const WELL626=(()=>{
   const choose='<select aria-label="'+T('Bölge','Region')+'" data-w626-act>'+parts.map((p,i)=>'<option value="'+i+'" '+(ui.act===i?'selected':'')+'>'+esc(aName(i))+(p.classList.contains('lk')?' · '+T('Kilitli','Locked'):'')+'</option>').join('')+'</select>';
   const path=stops.map(({b,f})=>{const ff=floorFF(f),bos=ff===25||ff===50,never=b.disabled||!(b.dataset.wp||b.dataset.wpc10);
    return '<button type="button" class="w626step '+(bos?'w626boss':'')+'" data-w626-f="'+f+'" '+btn(never)+' aria-pressed="'+(ui.f===f)+'" aria-label="'+T('Mahzen ','Floor ')+pad(ff)+(bos?' · '+T('Patron','Boss'):'')+'"><i>'+pad(ff)+'</i><small>'+(bos?T('Patron','Boss'):ff===1?T('Giriş','Entry'):never?'·':'◆')+'</small></button>';}).join('');
-  wrap.innerHTML='<div class="w626core"><aside class="w626art"><b class="w626loc">◇ · '+esc(loc)+'</b><div><strong>'+T('Kül Kuyusu','Ash Well')+'</strong><small>'+T('Kül Yağmurları · İniş Mühürleri','Ashfall · Descent Seals')+'</small></div></aside><div class="w626deck"><div class="w626header"><h3>'+T('İniş Mühürleri','Descent Seals')+'</h3>'+choose+'</div><div class="w626crumb">'+T('Ulaşılan son mahzen','Deepest floor reached')+': <b>'+pad(floorFF(Math.max(1,N(P.maxFloor)||1)))+'</b> · '+esc(aName(floorAct(Math.max(1,Math.min(MAXFLOOR,N(P.maxFloor)||1)))) )+'</div><div class="w626path">'+path+'</div><div class="w626foot"><small>'+(open.length?T('Her 5 mahzende bir kontrol noktası','Checkpoint every 5 floors'):T('Önceki bölge patronunu yen','Defeat the previous region boss'))+'</small><button type="button" class="w626go" '+btn(!ui.f)+' data-w626-go>↓ '+T('Mahzen '+(ui.f?pad(floorFF(ui.f)):'')+' · İn','Floor '+(ui.f?pad(floorFF(ui.f)):'')+' · Descend')+'</button></div><div class="w626bossCard"></div>'+tierBlock()+scores()+'<details class="w626old" '+(ui.old?'open':'')+'><summary>'+T('Kestirmeler, kat kodu ve geçit ayrıntıları','Shortcuts, floor code and portal details')+'</summary></details></div></div>';
+  wrap.innerHTML='<div class="w626core"><aside class="w626art"><b class="w626loc">◇ · '+esc(loc)+'</b><div><strong>'+T('Kül Kuyusu','Ash Well')+'</strong><small>'+T('Kül Yağmurları · İniş Mühürleri','Ashfall · Descent Seals')+'</small></div></aside><div class="w626deck"><section class="w627route"><div class="w626header"><h3>'+T('İniş Mühürleri','Descent Seals')+'</h3>'+choose+'</div><div class="w626crumb">'+T('Ulaşılan son mahzen','Deepest floor reached')+': <b>'+pad(floorFF(Math.max(1,N(P.maxFloor)||1)))+'</b> · '+esc(aName(floorAct(Math.max(1,Math.min(MAXFLOOR,N(P.maxFloor)||1)))) )+'</div><div class="w626path">'+path+'</div><div class="w626foot"><small>'+(open.length?T('Her 5 mahzende bir kontrol noktası','Checkpoint every 5 floors'):T('Önceki bölge patronunu yen','Defeat the previous region boss'))+'</small><button type="button" class="w626go" '+btn(!ui.f)+' data-w626-go>↓ '+T('Mahzen '+(ui.f?pad(floorFF(ui.f)):'')+' · İn','Floor '+(ui.f?pad(floorFF(ui.f)):'')+' · Descend')+'</button></div><div class="w626bossCard"></div><details class="w626old" '+(ui.old?'open':'')+'><summary>'+T('Kestirmeler, kat kodu ve geçit ayrıntıları','Shortcuts, floor code and portal details')+'</summary></details></section>'+tierBlock()+scores()+'</div></div>';
   const nativeCard=origin.querySelector('.wpc10'),old=wrap.querySelector('.w626old'),confirmBox=wrap.querySelector('.w626bossCard');
   if(nativeCard)confirmBox.appendChild(nativeCard);
   else if(WPC10&&open.some(x=>x.f===WPC10&&x.b.dataset.wpc10)){
