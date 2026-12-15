@@ -34637,11 +34637,11 @@ addEventListener('keydown',e=>{if(e.key==='F8'){e.preventDefault();toggle95();}e
  if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();})();
 
 /* Thyra: one live objective at a time. No camera takeover, control lock, or mandatory town errands. */
-PERSIST.push('reh96');
+PERSIST.push('reh96','rehContact96');
 OV_SKIP.add('reh96');
 Q60[Q60.indexOf('#dlg.on')]='#dlg.on:not(.thin146)';
 Q60.push('#reh96');
-const REH96={on:false,owner:null,el:null,pin:null,next:0,key:'',goal:null,cast:false,voice:null,voiced:new Set(),control:null,tour:-1};
+const REH96={on:false,owner:null,el:null,pin:null,next:0,key:'',goal:null,voice:null,voiced:new Set(),control:null,tour:-1};
 function L96(tr,en){return typeof LANG12!=='undefined'&&LANG12==='en'?en:tr;}
 const TOUR96=[
  ['talim','Burada kuklaya vurarak alıştırma yaparsın.','Practise your attacks on the dummies here.',5.6],
@@ -34724,9 +34724,16 @@ function rehMark96(){
  const name=e.lastElementChild;const label=waypoint?L96('Bu yönden','This way'):g.name;if(name.textContent!==label)name.textContent=label;
  e.hidden=false;
 }
-{const old=useSkill;useSkill=function(){
- const hit=old.apply(this,arguments);if(hit!==false&&REH96.on&&P===REH96.owner&&inDungeon())REH96.cast=true;return hit;
-};}
+function rehFirstFloor96(z){return z?.floor===1&&realFloor(z);}
+function rehHostile96(e){return e&&!e.hidden&&!e.gone&&!e.ally&&!e.dummy&&!e.dummy10&&e.pvp==null;}
+function rehLive96(e){return rehHostile96(e)&&!e.dead&&e.hp>0;}
+// Lesson credit comes from resolved damage, not a cast or a smashed prop.
+// The hit event also follows lethal hits, so its target may now be dead.
+ON.add('hit',(e,s,dmg)=>{
+ if(!P||P.rehContact96||P.reh96||P.dead||MODE!=='play'||NET.on||SET.tut25===false||!rehFirstFloor96(Z))return;
+ if(!(dmg>0)||!s?.key||s.cosm||s.call||!rehHostile96(e)||!Z.enemies.includes(e))return;
+ P.rehContact96=1;REH96.next=0;
+},0,'reh96-contact');
 // Point the minimap at the same next dungeon objective without leaving permanent beams on enemies.
 {const old=navGoal11;navGoal11=function(z){
  if(REH96.on&&P===REH96.owner&&z===Z&&z.kind==='dungeon'&&REH96.goal&&REH96.goal.zn===z)return REH96.goal;
@@ -34748,11 +34755,11 @@ function rehGoal96(it,name,h=1.5){
  }
 }
 function rehTick96(){
- if(REH96.owner!==P){rehClear96();REH96.owner=P;REH96.cast=false;REH96.voiced.clear();REH96.tour=-1;}
+ if(REH96.owner!==P){rehClear96();REH96.owner=P;REH96.voiced.clear();REH96.tour=-1;}
  if(!P||MODE!=='play'||P.dead||document.hidden||NET.on||SET.tut25===false||P.reh96){rehClear96();return;}
  if((P.maxFloor||1)>1){if(REH96.on)rehEnd96();return;}
  if(P.lvl>2&&!REH96.on&&(P.kills||0)>0)return;
- if(Z!==TOWN&&!(inDungeon()&&Z.floor===1)){rehShow96(false);return;}
+ if(Z!==TOWN&&!rehFirstFloor96(Z)){rehShow96(false);return;}
  if(PRO10.on||PRO10.intro||IN27.on||document.querySelector('#shipIntro176,#cin27,.modal,#gate27,#kmnew,#s1intro,#dly5,#w4intro')||PANEL||(DLG.on&&!dlgPassive146())||BOON_OPEN){
   rehShow96(false);return;
  }
@@ -34782,7 +34789,7 @@ function rehTick96(){
   rehBox96((near?'well:':'walk:')+dev,name+'.',near?interact:move+' '+L96('Sarı oku takip et.','Follow the yellow arrow.'),near&&touch?'ctx':null,L96('Kale turu','Keep tour'),()=>{REH96.tour=0;REH96.next=0;});
   if(near)rehVoice96('kuyu');
  }else{
-  const en=Z.enemies,guard=en.find(e=>e.guard&&!e.dead&&!e.hidden);
+  const en=Z.enemies,guard=en.find(e=>e.guard&&rehLive96(e));
   const chest=Z.inter.find(i=>i.kind==='gchest'&&!i.used&&!i.hidden);
   const door=Z.exitIt&&!Z.exitIt.hidden?Z.exitIt:null;
   if(door){
@@ -34794,14 +34801,22 @@ function rehTick96(){
   }else if(chest){
    const name=L96('Bekçi Sandığı','Guard Chest');rehGoal96(chest,name,1.3);
    rehBox96('chest:'+dev,L96('Sandığı aç.','Open the chest.'),interact,nearestInter()===chest&&touch?'ctx':null);
-  }else if(!REH96.cast&&!(P.kills>0)){
-   let best=null,d0=Infinity;for(const e of en){if(e.dead||e.hidden||e.ally||e.hp<=0)continue;const d=(e.x-P.x)**2+(e.z-P.z)**2;if(d<d0){d0=d;best=e;}}
-   const act=touch?L96('Sağ alttaki ana saldırıya dokun.','Tap the main attack at bottom right.'):dev==='pad'?L96('A / × ile saldır.','Attack with A / ×.'):L96('Boşluk tuşuyla saldır.','Attack with Space.');
-   rehGoal96(best,L96('İlk düşman','First enemy'),2.4);
-   rehBox96('attack:'+dev,L96('Düşmana yaklaş.','Get close to the enemy.'),act,touch?'s0':null);
   }else{
-   rehGoal96(guard,L96('Kat Bekçisi','Floor Guard'),2.8);
-   rehBox96('guard:'+dev,L96('Kat Bekçisi’ni yen.','Defeat the Floor Guard.'),L96('Sarı oku izle. Bekçinin sandığı çıkışı açar.','Follow the yellow arrow. The guard’s chest opens the exit.'));
+   let first=null,d0=Infinity;
+   // Keep existing saves with credited kills; a newly chosen target needn't be the one hit.
+   if(!P.rehContact96&&!(P.kills>0))for(const e of en){
+    if(!rehLive96(e))continue;const d=(e.x-P.x)**2+(e.z-P.z)**2;if(d<d0){d0=d;first=e;}
+   }
+   if(first){
+    const act=touch?L96('Sağ alttaki ana saldırıya dokun.','Tap the main attack at bottom right.'):dev==='pad'?L96('A / × ile saldır.','Attack with A / ×.'):L96('Boşluk tuşuyla saldır.','Attack with Space.');
+    rehGoal96(first,L96('İlk düşman','First enemy'),2.4);
+    rehBox96('attack:'+dev,L96('Bir düşmana vur.','Hit an enemy.'),act,touch?'s0':null);
+   }else if(guard){
+    rehGoal96(guard,L96('Kat Bekçisi','Floor Guard'),2.8);
+    rehBox96('guard:'+dev,L96('Kat Bekçisi’ni yen.','Defeat the Floor Guard.'),L96('Sarı oku izle. Bekçinin sandığı çıkışı açar.','Follow the yellow arrow. The guard’s chest opens the exit.'));
+   }else{
+    rehGoal96(null);rehShow96(false);
+   }
   }
  }
 }
