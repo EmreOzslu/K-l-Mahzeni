@@ -30,7 +30,9 @@ jobs:
       - name: Gece sondası (bilgi, engellemez)
         if: always()
         continue-on-error: true
-        run: timeout 900 python3 tools/tests/gece_sonda.py
+        run: timeout 1500 python3 -u tools/tests/gece_sonda.py
+        env:
+          SONDA_KAPSAM: sovalye:yatay,cadi:yatay
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: qa_out, path: qa_out/, retention-days: 3 }
