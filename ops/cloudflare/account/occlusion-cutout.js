@@ -1,6 +1,8 @@
 /* Local occluder cutout: solid scene geometry only. No extra pass, light, or texture. */
 const ashCut=(()=>{
  const windowUV={value:new THREE.Vector4()},depth={value:-1};
+ // Horizontal plane through the hero. Projected depth alone lets a high rear wall cut through.
+ const front={value:new THREE.Vector3()};
  const foot=new THREE.Vector3(),head=new THREE.Vector3(),ndc=new THREE.Vector3();
  const patched=new WeakMap(),clones=new WeakSet(),known=new WeakMap();
  function material(m){
@@ -11,19 +13,20 @@ const ashCut=(()=>{
   n.onBeforeCompile=function(s,r){
    prev.call(this,s,r);
    if(!s.vertexShader.includes('#include <project_vertex>')||!s.fragmentShader.includes('#include <clipping_planes_fragment>'))return;
-   s.uniforms.ashCutUV=windowUV;s.uniforms.ashCutDepth=depth;
-   s.vertexShader='varying vec4 ashCutClip; varying vec2 ashCutZY;\n'+s.vertexShader.replace('#include <project_vertex>',`
+   s.uniforms.ashCutUV=windowUV;s.uniforms.ashCutDepth=depth;s.uniforms.ashCutFront=front;
+   s.vertexShader='uniform vec3 ashCutFront; varying vec4 ashCutClip; varying vec3 ashCutZY;\n'+s.vertexShader.replace('#include <project_vertex>',`
 #include <project_vertex>
 ashCutClip=gl_Position;
 vec4 ashCutWorld=vec4(transformed,1.0);
 #ifdef USE_INSTANCING
  ashCutWorld=instanceMatrix*ashCutWorld;
 #endif
-ashCutZY=vec2(-mvPosition.z,(modelMatrix*ashCutWorld).y);`);
-   s.fragmentShader='uniform vec4 ashCutUV; uniform float ashCutDepth; varying vec4 ashCutClip; varying vec2 ashCutZY;\n'+
+ashCutWorld=modelMatrix*ashCutWorld;
+ashCutZY=vec3(-mvPosition.z,ashCutWorld.y,dot(ashCutWorld.xz,ashCutFront.xy)-ashCutFront.z);`);
+   s.fragmentShader='uniform vec4 ashCutUV; uniform float ashCutDepth; varying vec4 ashCutClip; varying vec3 ashCutZY;\n'+
     s.fragmentShader.replace('#include <clipping_planes_fragment>',`
 #include <clipping_planes_fragment>
-if(ashCutZY.y>0.10 && ashCutZY.x<ashCutDepth){
+if(ashCutZY.y>0.10 && ashCutZY.z>0.18 && ashCutZY.x<ashCutDepth){
  vec2 ashD=(ashCutClip.xy/ashCutClip.w-ashCutUV.xy)*ashCutUV.zw;
  float ashR=dot(ashD,ashD);
  if(ashR<1.0){
@@ -32,7 +35,7 @@ if(ashCutZY.y>0.10 && ashCutZY.x<ashCutDepth){
  }
 }`);
   };
-  n.customProgramCacheKey=()=>key+'|ash-cut-v1';
+  n.customProgramCacheKey=()=>key+'|ash-cut-v2';
   patched.set(m,n);clones.add(n);return n;
  }
  function prepare(z){
@@ -61,6 +64,10 @@ if(ashCutZY.y>0.10 && ashCutZY.x<ashCutDepth){
    prepare(Z);group=g;size=g.children.length;scan=0;
   }
   const root=P.rig.root.position;
+  const dx=cam.matrixWorld.elements[12]-root.x,dz=cam.matrixWorld.elements[14]-root.z;
+  const len=Math.hypot(dx,dz);
+  if(len<.25)return; // No front side for a camera directly above the hero.
+  front.value.set(dx/len,dz/len,(root.x*dx+root.z*dz)/len);
   foot.set(root.x,root.y+.10,root.z).applyMatrix4(cam.matrixWorldInverse);
   head.set(root.x,root.y+1.86,root.z).applyMatrix4(cam.matrixWorldInverse);
   depth.value=-Math.min(foot.z,head.z)-.06;
