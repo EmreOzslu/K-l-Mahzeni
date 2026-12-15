@@ -12,7 +12,7 @@ function newPlayer(cls,name,cloak){const C=CLASSES[cls];return{cls,name:name||'A
  tier:0,tiersOpen:2,floor:1,maxFloor:1,acts:0,ckpt:{0:1},keys:0,mythic:false,v:5,v6:1,atlas:false,kills:0,mapsDone:0,fl:[3,3],flMax:3,flaskLv:1,flp:[0,0],mounts:[],mount:null,bestStreak:0,
  x:0,z:0,face:0,busy:0,cds:{},cdMax:{},roll:0,rollCd:0,ifr:0,hot:0,hotA:0,mot:0,motA:0,buff:{},buffN:{},ail:{chill:0,frozen:0,ign:0,ignD:0,shock:0},lastHit:9,noMana:0,dead:false,
  act:null,actT:0,actDur:0,hurt:0,orbits:[],streak:0,streakT:0,riding:false,mountCast:0,stepT:0,topcuT:0};}
-const PERSIST=['skSeen','cls','name','cloak','lvl','xp','gold','inv','stash','eq','charms','cur','mats','codex','tree','treePts','asc','ascN','ascPts','load','sup','auras','tier','tiersOpen','floor','maxFloor','acts','atlas','kills','mapsDone','flMax','flaskLv','mounts','mount','bestStreak','ckpt','keys','mythic','v','v6','ilah','ixp','boons','boonAct','boonF'];
+const PERSIST=['createdAt','createdSeason','skSeen','cls','name','cloak','lvl','xp','gold','inv','stash','eq','charms','cur','mats','codex','tree','treePts','asc','ascN','ascPts','load','sup','auras','tier','tiersOpen','floor','maxFloor','acts','atlas','kills','mapsDone','flMax','flaskLv','mounts','mount','bestStreak','ckpt','keys','mythic','v','v6','ilah','ixp','boons','boonAct','boonF'];
 function save(){if(MODE!=='play')return;try{const o={};for(const k of PERSIST)o[k]=P[k];o._t=Date.now();localStorage.setItem(SAVEK,JSON.stringify(o));}catch(e){}}
 function loadSave(){try{const d=JSON.parse(localStorage.getItem(SAVEK)||'null');if(!d||!CLASSES[d.cls])return null;const p=newPlayer(d.cls,d.name,d.cloak);for(const k of PERSIST)if(d[k]!==undefined)p[k]=d[k];p.charms=(p.charms||[]).concat([null,null,null]).slice(0,3);p.charmCh=[1,1,1];p.fl=[p.flMax,p.flMax];p.mats=Object.assign({demir:0,ruh:0,kor:0,sir:0},p.mats);if(!d.v||d.v<5){p.v=5;p.ckpt={};for(let a=0;a<=Math.min(ACTS.length-1,p.acts||0);a++)p.ckpt[a]=a*FLOORS_PER_ACT+1;p.maxFloor=Math.min(MAXFLOOR,(Math.min(ACTS.length-1,p.acts||0))*FLOORS_PER_ACT+1);p.floor=p.maxFloor;}p.ckpt=p.ckpt||{0:1};if(!d.v6){const st=TREE.findIndex(n=>n.t==='c'&&n.arm===CLASSES[p.cls].tree);if(p.tree&&p.tree.length>1){p.treePts=(p.treePts||0)+p.tree.length-1;}p.tree=[st];p.v6=1;}return p;}catch(e){return null;}}
 const RMET=[0x8a8a92,0x6a7ab4,0xb8964a,0xc0602a,0xd0a868,0x2ad8b0];
@@ -202,14 +202,119 @@ function classPlayable406(cls){return !!CLASSES[cls]&&(cls==='sovalye'||cls==='c
 const classSoon406=()=>T16('Çok yakında','Coming soon');
 // Önce kaydı oku; başarısız okuma aktif yuvayı değiştirmesin.
 function readPlayableSlot(i){const k=SAVEK;SAVEK=slotKey(i);try{const p=loadSave();return classPlayable406(p?.cls)?p:null;}finally{SAVEK=k;}}
-function showSlots(note){const O=$('#slotO');O.classList.remove('hide');let h=`<div class="slw"><div class="slh"><h2>Kayıt Slotları</h2><span role="status">${note?esc(note):'16 ayrı karakter · dokun: oyna'}</span><button class="btn" data-sl="x">Kapat</button></div><div class="slg">`;
- for(let i=0;i<NSLOT;i++){const m=slotMeta(i);if(m){const C=CLASSES[m.cls],ok=classPlayable406(m.cls);h+=`<div class="slc on${i===SLOT?' cur':''}" style="--cc:${C.rc}"><button class="slp" data-sl="p${i}"${ok?'':' disabled aria-disabled="true"'}><svg viewBox="0 0 48 48">${EMBLEM[m.cls]||''}</svg><b>${esc(m.name)}</b><small>${C.n} · ${m.ilah?'İlah '+m.ilah:'Sv '+m.lvl}${m.fl?' · '+m.fl+'. kat':''}</small><i>${!ok?classSoon406():m.t?new Date(m.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</i></button><button class="sld" data-sl="d${i}" title="Sil">✕</button><em>${i+1}</em></div>`;}
-  else h+=`<div class="slc"><button class="slp" data-sl="n${i}"><span class="slplus">+</span><small>Yeni karakter</small></button><em>${i+1}</em></div>`;}
- O.innerHTML=h+'</div></div>';
- O.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{auInit();const v=b.dataset.sl,i=+v.slice(1);sfx('ui_tab');if(v==='x'){O.classList.add('hide');return;}
-  if(v[0]==='p'){if(!classPlayable406(slotMeta(i)?.cls))return;const p=readPlayableSlot(i);if(!p){O.querySelector('[role=status]').textContent=T16('Bu kayıt okunamadı. Başka bir karakter seçebilirsin.','This save could not be opened. You can select another character.');return;}setSlot(i);O.classList.add('hide');if(P&&P.rig){scene.remove(P.rig.root);try{disposeRig(P.rig);}catch(e){}P.rig=null;}startGame(p,false);return;}
-  if(v[0]==='n'){setSlot(i);O.classList.add('hide');showCreate();return;}
-  if(v[0]==='d'){if(b.dataset.ok){try{localStorage.removeItem(slotKey(i));}catch(e){}sfx('break');showTitle(true);showSlots('Slot '+(i+1)+' silindi');}else{b.dataset.ok=1;b.textContent='Emin misin?';b.classList.add('ok');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='✕';b.classList.remove('ok');}},3000);}}});}
+function showSlots(note){
+ const O=$('#slotO'),tr=(a,b)=>T16(a,b),cards=[];
+ let occupied=0,firstEmpty=-1,selected=-1;
+ for(let i=0;i<NSLOT;i++){
+  const m=slotMeta(i),C=m&&Object.hasOwn(CLASSES,m.cls)?CLASSES[m.cls]:null;
+  if(!C){cards.push(null);if(firstEmpty<0)firstEmpty=i;continue;}
+  let raw;
+  try{raw=JSON.parse(localStorage.getItem(slotKey(i))||'null');}catch(_){}
+  const asc=raw&&typeof raw.asc==='string'&&Object.hasOwn(ASC,raw.asc)?ASC[raw.asc].n:'';
+  const paths=typeof PATHS==='object'&&Object.hasOwn(PATHS,m.cls)?PATHS[m.cls]:null;
+  const path=paths&&typeof raw?.path==='string'&&Object.hasOwn(paths,raw.path)?paths[raw.path].n:'';
+  const ok=classPlayable406(m.cls);
+  if(ok&&(selected<0||SLOT===i))selected=i;
+  cards.push({m,C,asc,path,ok,reached:raw?.maxFloor,createdAt:raw?.createdAt,createdSeason:raw?.createdSeason});
+  occupied++;
+ }
+ const label=(key,n)=>key+' '+String(n).padStart(2,'0');
+ const lang=tr('tr-TR','en-US'),dateStyle={day:'numeric',month:'short',year:'numeric'};
+ const inner=cards.map((entry,i)=>{
+  const num=String(i+1).padStart(2,'0');
+  if(!entry)return `<div class="slc slotArchiveCard empty"><span class="mark" aria-hidden="true">${num}</span><button type="button" class="slp" data-sl="n${i}" aria-label="${label(tr('Yeni karakter, yuva','New character, slot'),i+1)}"><span class="slplus plus" aria-hidden="true">+</span><small>${tr('Boş yuva','Empty slot')}</small></button></div>`;
+  const {m,C,asc,path,ok,reached,createdAt,createdSeason}=entry;
+  const rank=Number.isSafeInteger(m.ilah)&&m.ilah>0?m.ilah:0;
+  const title=typeof m.name==='string'&&m.name?esc(m.name):tr('Adsız','Unnamed');
+  const level=Number.isSafeInteger(m.lvl)&&m.lvl>0?m.lvl:null;
+  const floor=Number.isSafeInteger(reached)&&reached>0?reached:null;
+  const dateText=ms=>{
+   const date=typeof ms==='number'&&ms>0?new Date(ms):null;
+   return date&&Number.isFinite(date.getTime())?date.toLocaleDateString(lang,dateStyle):'';
+  };
+  const stamp=dateText(m.t), opened=dateText(createdAt), season=createdSeason==='s1'?tr('Sezon 1','Season 1'):'';
+  const specialization=path||asc;
+  const crest=`<svg class="slotArchiveEmblem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[m.cls]||''}</svg>`;
+  const artwork=/^(sovalye|bekci|cadi|rahip|avci|arbalet|rahibe|dansci)$/.test(m.cls);
+  const bronze=rank||specialization;
+  return `<div class="slc on slotArchiveCard${bronze?' asc':''}${selected===i?' cur pick':''}" style="--cc:${esc(C.rc)}">
+   <span class="mark" aria-hidden="true">${num}</span>
+   ${rank?`<span class="rank">${tr('İlah','Divine')} ${rank}</span>`:specialization?`<span class="rank">${tr('Yükseliş','Ascended')}</span>`:''}
+   <button type="button" class="slp" data-sl="s${i}" aria-pressed="${selected===i}"${ok?'':' disabled'}>
+    <span class="medal${m.cls==='cadi'?' witch':''}">${artwork?`<img class="slotPortrait" src="assets/intro/class-${m.cls}.webp?v=${/^(arbalet|dansci)$/.test(m.cls)?'folio2':'folio1'}" alt="" decoding="async" loading="lazy"><span class="slotPortraitFallback" hidden>${crest}</span>`:crest}</span>
+    <b class="slotName">${specialization?esc(specialization):title}</b>
+    <small class="slotClass">${specialization?title+' · ':''}${esc(C.n)}${path&&asc&&path!==asc?' · '+esc(asc):''}</small>
+    <span class="record"><b>${tr('Seviye','Level')} ${level??'—'} · ${tr('Mahzen','Crypt')} ${floor??'—'}</b>
+     <span>${stamp?tr('Son kayıt: ','Last saved: ')+esc(stamp):tr('Son kayıt tarihi yok','No last-save date')}</span>
+     <span>${tr('Açılış: ','Created: ')}${opened?esc(opened):tr('kayıtlı değil','not recorded')} · ${season||tr('Sezon kayıtlı değil','Season not recorded')}</span>
+     ${ok?'':`<span>${classSoon406()}</span>`}
+    </span>
+   </button>
+   <button type="button" class="sld" data-sl="d${i}" title="${tr('Sil','Delete')}" aria-label="${label(tr('Kaydı sil, yuva','Delete save, slot'),i+1)}">×</button>
+  </div>`;
+ }).join('');
+ O.classList.remove('hide');
+ O.innerHTML=`<div class="slw slotArchive" role="group" aria-labelledby="slotArchiveTitle">
+  <div class="ornaments" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="slh slotArchiveHead bar"><small class="slotGlobalSeason">${tr('Sezon 1 · Kül Yağmurları','Season 1 · Ash Rains')}</small><h2 id="slotArchiveTitle">${tr('Köz Arşivi','Ember Archive')}</h2><button type="button" class="btn close" aria-label="${tr('Kapat','Close')}" data-sl="x">×</button></div>
+  <div class="slg slotArchiveDeck deck">${inner}</div>
+  <div class="slotArchiveFoot footbar">
+   <span class="note" role="status">${note?esc(note):tr(`${occupied} / ${NSLOT} yuva dolu`,`${occupied} / ${NSLOT} slots used`)}</span>
+   <button type="button" class="btn low" data-sl="${firstEmpty>=0?'n'+firstEmpty:'n'}"${firstEmpty<0?' disabled':''}>${tr('Yeni karakter','New character')}</button>
+   <button type="button" class="btn hot slotArchivePlay" data-sl="${selected>=0?'p'+selected:'p'}"${selected<0?' disabled':''}>${tr('Seçili karakterle oyna','Play selected character')}</button>
+  </div>
+ </div>`;
+ O.querySelectorAll('.slotPortrait').forEach(img=>{
+  const fallback=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};
+  img.addEventListener('error',fallback,{once:true});
+  if(img.complete&&!img.naturalWidth)fallback();
+ });
+ const play=O.querySelector('.slotArchivePlay');
+ O.querySelectorAll('[data-sl]').forEach(b=>{
+  b.onkeydown=e=>{if(e.repeat&&b.classList.contains('sld')&&(e.key==='Enter'||e.key===' '))e.preventDefault();};
+  b.onclick=()=>{
+   auInit();
+   const v=b.dataset.sl,i=+v.slice(1);
+   sfx('ui_tab');
+   if(v==='x'){O.classList.add('hide');return;}
+   if(v[0]==='s'){
+    if(!cards[i]?.ok)return;
+    selected=i;
+    O.querySelectorAll('.slp[aria-pressed]').forEach(btn=>{
+     const active=btn===b,card=btn.closest('.slc');
+     btn.setAttribute('aria-pressed',String(active));
+     card.classList.toggle('cur',active);card.classList.toggle('pick',active);
+    });
+    play.dataset.sl='p'+i;
+    play.disabled=false;
+    return;
+   }
+   if(v[0]==='p'){
+    if(i!==selected||!classPlayable406(slotMeta(i)?.cls))return;
+    const p=readPlayableSlot(i);
+    if(!p){O.querySelector('[role=status]').textContent=tr('Bu kayıt okunamadı. Başka bir karakter seçebilirsin.','This save could not be opened. You can select another character.');return;}
+    setSlot(i);O.classList.add('hide');
+    if(P&&P.rig){scene.remove(P.rig.root);try{disposeRig(P.rig);}catch(_){}P.rig=null;}
+    startGame(p,false);return;
+   }
+   if(v[0]==='n'){
+    if(!/^n\d+$/.test(v)||i<0||i>=NSLOT||slotMeta(i))return;
+    setSlot(i);O.classList.add('hide');showCreate();return;
+   }
+   if(v[0]==='d'){
+    const remove=label(tr('Kaydı sil, yuva','Delete save, slot'),i+1);
+    if(b.dataset.ok){
+     try{localStorage.removeItem(slotKey(i));}
+     catch(_){O.querySelector('[role=status]').textContent=tr('Kayıt silinemedi.','The save could not be deleted.');return;}
+     sfx('break');showTitle(true);showSlots(tr(`Yuva ${i+1} silindi`,`Slot ${i+1} deleted`));
+    }else{
+     b.dataset.ok='1';b.textContent=tr('Emin misin?','Are you sure?');b.setAttribute('aria-label',label(tr('Silmeyi onayla, yuva','Confirm deletion, slot'),i+1));b.classList.add('ok');
+     setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='×';b.setAttribute('aria-label',remove);b.classList.remove('ok');}},3000);
+    }
+   }
+  };
+ });
+}
 function showTitle(keep){MODE='title';$('#startO').classList.remove('hide');$('#createO').classList.add('hide');
  let d=loadSave();
  if(!classPlayable406(d?.cls)){for(let i=0;i<NSLOT;i++)if(i!==SLOT&&classPlayable406(slotMeta(i)?.cls)){const p=readPlayableSlot(i);if(p){setSlot(i);d=p;break;}}}
@@ -235,13 +340,16 @@ function creatorWeapon178(w){
   scythe:['tırpan','scythe'],xbow:['arbalet','crossbow'],spear:['mızrak','spear'],flail:['zincirli gürz','chain flail'],blades:['çift bıçak','twin blades']};
  return Object.hasOwn(names,w)?T16(...names[w]):T16('silah','weapon');
 }
+// Creation season follows the shipped season campaign, not the rotating bonus track.
+const ARCHIVE_SEASON='s1';
 function renderCreate(){if(!Object.hasOwn(CLASSES,SELCLS))SELCLS='sovalye';const C=CLASSES[SELCLS],playable=classPlayable406(SELCLS);
  const root=$('#createO'),go=$('#cGo');
  root.classList.toggle('lockedCreator523',!playable);go.disabled=!playable;
  go.textContent=playable?T16('⚔ Maceraya başla','⚔ Begin adventure'):classSoon406();
  $('#cErr').textContent='';
  $('#createO').style.setProperty('--class-ink',C.rc);
- $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><svg class="cem" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
+ $('#clsCards').innerHTML=Object.keys(CLASSES).map(k=>{const c=CLASSES[k],ok=classPlayable406(k);return`<button class="clsc${k===SELCLS?' on':''}${ok?'':' soon406'}" aria-pressed="${k===SELCLS}" type="button" data-cls="${k}" style="--cc:${c.rc}"><img class="cem kaPortrait" src="assets/intro/class-${k}.webp?v=${k==='arbalet'||k==='dansci'?'folio2':'folio1'}" alt="" decoding="async"><svg hidden class="cem" aria-hidden="true" viewBox="0 0 48 48">${EMBLEM[k]||''}</svg>${ok?'':`<em class="classSoon406">${classSoon406()}</em>`}<span><b>${c.n}</b><small>${c.res} · ${c.wpn.map(creatorWeapon178).join(', ')}</small></span></button>`;}).join('');
+ root.querySelectorAll('.kaPortrait').forEach(img=>{const fail=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth)fail();});
  const skillRow523=k=>{const sk=SKILLS[k];return `<div class="skill523"><svg aria-hidden="true" viewBox="0 0 24 24" style="color:${ELC[sk.el]}">${ICON[sk.ic]||''}</svg><div><b>${esc(sk.n)}</b><small>${esc(sk.d||'')}</small></div></div>`;};
  $('#clsInfo').innerHTML=`<h3 id="classTitle178" style="color:${C.rc}">${C.n}</h3><p class="classFantasy523">${esc(T16(...CLASS_FANTASY523[SELCLS]))}</p>${playable?'':`<div class="classStatus523">${classSoon406()} · ${T16('Yetenekleri inceleyebilirsin.','Preview this class and its skills.')}</div>`}<div class="cbars">${[[T16('Hasar','Damage'),C.stars.dmg,'#ff7a3a'],[T16('Dayanıklılık','Durability'),C.stars.def,'#c8a878'],[T16('Hız','Speed'),C.stars.spd,'#7ae07a'],[T16('Zorluk','Difficulty'),C.stars.diff,'#ff5a7a']].map(([n,v,c])=>`<span>${n}</span><div class="cb" role="meter" aria-label="${n}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}" title="${v}/5"><i style="width:${v*20}%;background:${c}"></i></div>`).join('')}</div>
   <div class="sub">${T16(`${C.sk.length} beceri önizlemesi`,`${C.sk.length} skill previews`)}</div><div class="skr skillPreview523">${C.sk.slice(0,4).map(skillRow523).join('')}${C.sk.length>4?`<details class="moreSkills523"><summary>${T16('Diğer beceriler','More skills')} · ${C.sk.length-4}</summary>${C.sk.slice(4).map(skillRow523).join('')}</details>`:''}</div>`;
@@ -263,7 +371,7 @@ function startGame(p,fresh){if(!classPlayable406(p?.cls))return;P=p;buildPlayerR
  if(fresh){banner('Kül Kalesi',`${esc(P.name)}, ${CLASSES[P.cls].n}`);after(3.8,()=>msg(T16('İlk bölgeye <b>Kül Kuyusu</b> üzerinden in.','Enter the first area through the <b>Ash Well</b>.')));}else banner('Hoş geldin',esc(P.name));save();}
 $('#bNew').onclick=()=>{try{auInit();let e=-1;for(let i=0;i<NSLOT;i++)if(!slotMeta(i)){e=i;break;}if(e<0){showSlots('Tüm slotlar dolu — birini silip yer aç.');return;}setSlot(e);showCreate();}catch(e){__showErr('Yeni karakter: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};$('#bSlots').onclick=()=>{auInit();showSlots();};$('#bCont').onclick=()=>{auInit();const p=loadSave();if(classPlayable406(p?.cls))startGame(p,false);};
 $('#cBack').onclick=()=>showTitle();$('#cName').addEventListener('input',()=>{$('#cName').classList.remove('bad');$('#cErr').textContent='';});$('#cName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#cGo').click();}});
-$('#cGo').onclick=()=>{try{if(!classPlayable406(SELCLS)){$('#cErr').textContent=classSoon406();return;}auInit();const n=$('#cName').value.trim();if(n.length<2){const i=$('#cName');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('#cErr').textContent=n.length?T16('İsim en az 2 karakter olmalı','Use at least 2 characters'):T16('Lütfen bir isim gir','Enter a name');sfx('ui_err');try{i.focus();}catch(x){}return;}const p=newPlayer(SELCLS,n.slice(0,16),SELCLOAK);if(P&&P.rig){scene.remove(P.rig.root);}startGame(p,true);
+$('#cGo').onclick=()=>{try{if(!classPlayable406(SELCLS)){$('#cErr').textContent=classSoon406();return;}auInit();const n=$('#cName').value.trim();if(n.length<2){const i=$('#cName');i.classList.remove('bad');void i.offsetWidth;i.classList.add('bad');$('#cErr').textContent=n.length?T16('İsim en az 2 karakter olmalı','Use at least 2 characters'):T16('Lütfen bir isim gir','Enter a name');sfx('ui_err');try{i.focus();}catch(x){}return;}const p=newPlayer(SELCLS,n.slice(0,16),SELCLOAK);p.createdAt=Date.now();p.createdSeason=ARCHIVE_SEASON;if(P&&P.rig){scene.remove(P.rig.root);}startGame(p,true);
  try{if(MOBILE||typeof SHIP176!=='undefined'&&SHIP176.active)return;document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{});}catch(e){}}catch(e){__showErr('Başlat: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n'));}};
 $('#cName').addEventListener('input',()=>{if(P)P.name=$('#cName').value;});
 setInterval(save,15000);
