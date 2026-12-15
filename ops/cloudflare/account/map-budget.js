@@ -11,3 +11,12 @@ function ashRevealMap(z,x,y){
   if(left<=right){const row=(cz+dy)*w;seen.fill(1,row+left,row+right+1);}
  }
 }
+
+// The inscribed square is safely inside both circles; edges keep the old hypot test.
+function ashLabelBeyond(dx,dz,r,inclusive){
+ const x=Math.abs(dx),z=Math.abs(dz);
+ if(inclusive?(x>=r||z>=r):(x>r||z>r))return true;
+ const inner=r*.68;
+ if(x<=inner&&z<=inner)return false;
+ const d=Math.hypot(dx,dz);return inclusive?d>=r:d>r;
+}

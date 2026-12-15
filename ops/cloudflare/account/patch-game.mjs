@@ -117,6 +117,8 @@ if(s.split(particleEmit[0]).length!==2)throw new Error('Particle emitter hook ch
 s=s.replace(particleEmit[0],()=>particleEmit[1]);
 const mapReveal=once(/const cx=Math\.floor\(P\.x\),cz=Math\.floor\(P\.z\);if\(Z\.seen\)for\(let a=-8;a<=8;a\+\+\)for\(let b=-8;b<=8;b\+\+\)\{[^\n]+?Z\.seen\[j\*Z\.W\+i\]=1;\}/,'map visibility stencil');
 s=s.replace(mapReveal[0],()=> 'ashRevealMap(Z,P.x,P.z);');
+const lootRadius=once(/Math\.abs\(o\.x-P\.x\)>23\|\|Math\.abs\(o\.z-P\.z\)>23\|\|dist\(o\.x,o\.z,P\.x,P\.z\)>23/,'loot label radius');
+s=s.replace(lootRadius[0],'ashLabelBeyond(o.x-P.x,o.z-P.z,23,false)');
 const labelLoop=once(/for\(const L of Z\.labels\)\{if\(!quietTown\.show\(Z,L\)\)\{[^\n]+\n[^\n]+\n[^\n]+\n[^\n]+/, 'dungeon labels visibility order');
 const oldLabelBlock=labelLoop[0];
 const firstLine=oldLabelBlock.split('\n')[0];
@@ -124,7 +126,7 @@ const labelCreate=firstLine.slice(firstLine.indexOf('if(!L.el){'));
 const labelHead=firstLine.slice(0,firstLine.indexOf('if(!L.el){'));
 if(!labelCreate.startsWith('if(!L.el){')||!labelCreate.endsWith('LBL.appendChild(L.el);}'))throw new Error('Unexpected label creation');
 s=s.replace(oldLabelBlock,()=>labelHead+`
-  if(Math.abs(L.x-P.x)>=22||Math.abs(L.z-P.z)>=22||dist(L.x,L.z,P.x,P.z)>=22){if(L.el)labelShow08(L.el,false);continue;}
+  if(ashLabelBeyond(L.x-P.x,L.z-P.z,22,true)){if(L.el)labelShow08(L.el,false);continue;}
   toScreen(L.x,L.y,L.z,labelProjection08);const sx=labelProjection08[0],sy0=labelProjection08[1],v=labelProjection08[2];
   if(!v){if(L.el)labelShow08(L.el,false);continue;}
   ${labelCreate}const el=L.el;`);

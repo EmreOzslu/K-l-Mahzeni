@@ -39,6 +39,10 @@ Sentetik karşılaştırma: 2.000 karede keşif maskesi her karede aynı (kenarl
 
 WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi 81.920 → 19.008 bayt (−%76,8). Bu işlem ölçümü, oyunun toplam kare hızı değil. Ayrı bir teşhis düzeltmesi: F3 paneli görünür oyundaki 500 ms üzeri takılmaları artık düşürmüyor, sekme arka planını ve yükleme kartını ölçüme katmıyor.
 
+35a. Ganimet ve dünya etiketi adaylarını kontrol ederken kesin yakın alanda uzaklık kökünü atla. Daire sınırındaki açık/kapalı eşitsizlik, ikon filtresi ve etiket dizilimi değişmez.
+
+26.322 sınır/aday kararı eşdeğer; uzaklık kökü 26.222 → 6.787. Ayrıca 120 ganimet ve 60 dünya etiketiyle, 240 karışık kasaba/mahzen karesinde görünen etiketler, piksel konumları ve DOM işlem sayıları aynı; uzaklık kökü 31.600 → 13.600. Bu, yerel eşdeğerlik/işlem ölçümüdür, fiziksel telefonda FPS ölçümü değildir.
+
 ## Sırada · önce ölç, sonra uygula
 
 14. Aynı seed ile 60 düşmanlı cihaz profili ve kare-süresi p95/p99 tabanı.
@@ -59,7 +63,7 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 30. Durum ikonunun değişmeyen yazı ve efekt güncellemelerini ayır.
 32. Karakter çarpışmasına dokunmadan görüş ve arama için paylaşılan mekânsal indeks.
 33. Aynı yerden yapılan varsayımsız görüş sorgularını güvenli ömürle yeniden kullan.
-35. Ganimet etiketi sıralama ve aday taramasındaki geçici dizileri azalt.
+35b. Yoğun ganimette etiket yerleşimindeki karşılaştırmaları, sıralama değişmeden azalt.
 36. Ağ hareket paketlerinde eşleşen görünüm değişikliklerini tekrar göndermeme.
 37. Sekmeden geri dönüşte ses ve GPU yeniden ısınmasını ayrı ayrı ölç.
 38. Bellek baskısı ve sıcaklıkla 20+ dakikalık, gerçek telefon üzerinde seans ölç.
