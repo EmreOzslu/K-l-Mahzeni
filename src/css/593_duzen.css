@@ -55,7 +55,7 @@ html body.duz593 #panel[data-k02="inv"] .x593{display:none}
  html body.duz593 #panel[data-k02="inv"] #pBody{display:block!important;overflow:auto!important}
  html body.duz593 #panel[data-k02="inv"] #pBody>:is(.sr120,.arm15,.bar14){margin-bottom:var(--g593)!important}
  html body.duz593 #panel[data-k02="inv"] #pBody>.inv5{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important;gap:var(--g593)}
- html body.duz593 #panel[data-k02="inv"] #pBody .inv5>*{grid-area:auto!important;grid-column:1!important;max-height:none!important;overflow:visible!important}
+ html body.duz593 #panel[data-k02="inv"] #pBody .inv5>:is(.dollw,.bagw,.tipw,*){grid-area:auto!important;grid-column:1!important;max-height:none!important;overflow:visible!important}
  html body.duz593 #panel[data-k02="inv"] #pBody .inv5>.tipw{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;max-height:56dvh!important;overflow:auto!important;z-index:30;
   background:#14110fF5;border-top:1px solid #6a573f;border-radius:10px 10px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -12px 30px #000c;animation:up593 .18s ease-out}
  html body.duz593 #panel[data-k02="inv"] #pBody .inv5>.tipw:has(.tip0){display:none!important}
