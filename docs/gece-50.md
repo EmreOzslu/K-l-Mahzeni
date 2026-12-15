@@ -3,7 +3,7 @@
 15 Aralık, 04:48–12:48 TRT. 05:00–12:30 arası 16 yarım saatlik çalışma başlangıcı. Bu belge 50 maddelik iş sırasıdır, 50 işin tamamlandığına dair rapor değildir. Oyun kapsamı: Kül Şövalyesi ve Fırtına Cadısı oynanabilir; diğer altı sınıf korunur. Açık demo Mahzen 2'de biter. Kapalı beta girişi, kayıtlar, co-op kuralları, APK ve Play yayını değişmez. Öncelik: görünür ve test edilebilir iyileştirme. Durumlar: sırada, deneniyor, test geçti, yayında, bloklu. Eski FPS listesi [burada](performans-40.md); aynı düzeltmeyi iki kez sayma.
 
 ## 1–10 · Performans ve oyunun açılması
-01. [ ] Sabit seed ve aynı kamera rotasında 60 düşmanlık önce/sonra kıyasını tekrarlanabilir yap; p95, p99 ve en uzun görünür kareyi ayrı raporla.
+01. [~] Sabit seed ve aynı kamera rotasında 60 düşmanlık önce/sonra kıyasını tekrarlanabilir yap; p95, p99 ve en uzun görünür kareyi ayrı raporla.
 02. [ ] GLB indirme, ayrıştırma, doku çözme ve ilk GPU yüklemesini ayrı zamanla; hangi evrenin takılmaya yol açtığını göster.
 03. [ ] Kasaba → mahzen → kasaba turunu on kez tekrarla; biriken geometri, doku ve olay dinleyicilerini sahipliğine göre ayır ve sızıntıyı düzelt.
 04. [ ] Aynı malzeme ve programın ön ısınma tekrarlarını temizle; ilk beceride oluşan uzun kare artarsa adayı tut.
@@ -66,3 +66,5 @@
 
 - Başlangıç: 21/40 ayrı FPS iyileştirmesi kapalı web betasında doğrulandı; 60 ek düşmanla yazılım çizici provası var. Bu yeni 50 maddenin başarı sayacı sıfırdan başlar.
 - Yeni kayıt biçimi: saat · iş numarası · durum · test ve ölçüm · commit/CI · kalan risk.
+
+- 04:52 · #01 · deneniyor · [tools/perf_compare60.py](../tools/perf_compare60.py) yerel demo çiftinde eklendi. İlk çift Mahzen 1’e girdi ve iki tarafta 60 ek düşman açtı; kısa SwiftShader örnekleri p99 karşılaştırması için yetersiz. Düzen, başlangıç düşman sayısı ve çizim ayarları eşit değilse sonuç kıyas sayılmaz. Üç sıralaması dengeli tam tekrar henüz açık; canlı sürüm değişikliği değildir.
