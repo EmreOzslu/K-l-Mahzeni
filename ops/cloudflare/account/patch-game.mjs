@@ -1,3 +1,4 @@
+import {patchHealthNotice} from './health-notice.mjs';
 import fs from 'node:fs';
 const audioWake=fs.readFileSync(new URL('./audio-wake.js',import.meta.url),'utf8');
 const settingsHome=fs.readFileSync(new URL('./settings-home.js',import.meta.url),'utf8');
@@ -185,4 +186,4 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
 })});
 `+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+'\n'+frameBudget+mapBudget+drawBudget+'\n'+firstFive+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
-fs.writeFileSync(output,s,{flag:'wx'});
+fs.writeFileSync(output,patchHealthNotice(s),{flag:'wx'});

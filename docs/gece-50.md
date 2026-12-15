@@ -80,3 +80,6 @@
 - 06:00 · #30 · kapalı beta ve demo yayında: `b6bd90c`, web CI #49451884600. 568×255 Chromium kart provasında iki/bir/sıfır uyumlu taktik doğru; bölge notu ayrı. Ayrı derleme kontrolü #49451884759 statik index.html'in eski olduğunu gösterdi.
 - 06:00 · #01 · aynı sürüm A/A: seed 55, giriş ızgarası, 28 yerel düşman ve doğuş noktası birebir eşleşti. Giriş sonrasında doğal düşmanlar 37/36 ve ızgara ayrıştı; 96/93 kareyle p99 da geçersiz. İyileşme iddiası yok.
 - 06:30 · #30 takip: yalnız statik derleme çıktısındaki Dinlenme Taşı modülü kaynakla eşlendi; önce/sonra UTF-8 boyutları derleme günlüğündeki 7513952 → 7515155 baytla birebir aynı. Yeni bir oyun maddesi olarak sayılmadı; tam derleme kontrolü bekleniyor.
+
+- 07:00 · #30 takip: statik derleme ve iki web işi başarılı; açık demo SHA eşleşti. Mevcut Android kuralı statik onarımla kendiliğinden çalıştı; GitHub apk-latest etiketi `96536ab` ile eşleşti, Google Play yayını yapılmadı.
+- 07:00 · #43 · yerel test geçti: masaüstü can göstergesinde düşük/kritik durum etiketi ve kritik sınırda kesikli kenar. Azaltılmış harekette ekran nabzı gizli, işaret kalıcı. 32 eşik/dil/HUD durumu ve 568×255 Chromium görünümünde iki hareket tercihi geçti; fiziksel cihaz, tam oyun ve web yayını ayrı kontrollerdir. Yalnız web paketine uygulanır.
