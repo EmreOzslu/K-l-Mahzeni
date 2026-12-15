@@ -1,8 +1,15 @@
 /* Mahzen 2 · ters kül. Tek görsel geçiş; hasar, panel, kapı ve kayıt akışına dokunmaz. */
+function ashFloor2GustRoom(z){
+ const rooms=z.rooms||[];
+ return rooms.filter(q=>q!==rooms[0]&&q!==z.exitRoom&&q!==z.safe268?.r&&q.w>=7&&q.h>=7&&Number.isFinite(q.cx)&&Number.isFinite(q.cy))
+  .sort((a,b)=>b.w*b.h-a.w*a.h||a.cx-b.cx||a.cy-b.cy)[0];
+}
 {
- const f2={zone:null,points:null,uniforms:null};
+ const f2={zone:null,points:null,uniforms:null,net:false};
  function floor2Place(z){
   if(z.kind!=='dungeon'||z.floor!==2||z.boss||z.train||z.pvp||!realFloor(z)||!z.rooms?.length)return null;
+  // Keep the tell and gust in the same chamber in solo. Ambient-only rooms remain valid online.
+  if(!NET.on){const hazard=ashFloor2GustRoom(z);if(hazard)return hazard;}
   const first=z.rooms[0],last=z.exitRoom||z.rooms.at(-1),safe=z.safe268?.r;
   return z.rooms.filter(r=>r!==first&&r!==last&&r!==safe&&r.w>=6&&r.h>=6&&Number.isFinite(r.cx)&&Number.isFinite(r.cy))
    .sort((a,b)=>b.w*b.h-a.w*a.h||a.cx-b.cx||a.cy-b.cy)[0]||null;
@@ -23,14 +30,14 @@
     a=smoothstep(0.,.24,y)*(1.-smoothstep(.65,1.,y));
     gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);gl_PointSize=clamp(38./gl_Position.w,1.2,3.8);
    }`,
-   fragmentShader:`varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.89,.85,.77,a*(1.-smoothstep(.04,.5,d))*.23);}`});
+   fragmentShader:`varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(.89,.85,.77,a*(1.-smoothstep(.04,.5,d))*.18);}`});
   const o=new THREE.Points(geo,mat);o.frustumCulled=false;o.visible=false;scene.add(o);
   f2.points=o;f2.uniforms=u;
  }
  XTICK.push(dt=>{
   if(MODE!=='play'||!P||!Z||P.dead){if(f2.points)f2.points.visible=false;return;}
-  if(f2.zone!==Z){
-   f2.zone=Z;f2.room=floor2Place(Z);
+  if(f2.zone!==Z||f2.net!==!!NET.on){
+   f2.zone=Z;f2.net=!!NET.on;f2.room=floor2Place(Z);
    if(f2.room){
     if(!f2.points)floor2Build();
     const r=f2.room;
@@ -39,7 +46,8 @@
    }
   }
   if(!f2.points)return;
-  const r=f2.room,show=!!r&&Math.abs(P.x-r.cx)<17&&Math.abs(P.z-r.cy)<17;
+  const r=f2.room,safe=Z.safe268?.r,inSafe=!!safe&&P.x>=safe.x&&P.x<=safe.x+safe.w&&P.z>=safe.y&&P.z<=safe.y+safe.h;
+  const show=!!r&&!inSafe&&Math.abs(P.x-r.cx)<17&&Math.abs(P.z-r.cy)<17;
   f2.points.visible=show;
   if(show)f2.uniforms.at.value=(f2.uniforms.at.value+Math.max(0,dt))%1200;
  });
@@ -51,8 +59,7 @@
  const f2z=z=>z?.kind==='dungeon'&&z.floor===2&&!z.train&&!z.pvp&&!z.boss&&realFloor(z);
  const inside=(r,x,z,m=.55)=>x>=r.x+m&&z>=r.y+m&&x<=r.x+r.w-m&&z<=r.y+r.h-m;
  function prepare(z){
-  const rooms=z.rooms||[],r=rooms.filter(q=>q!==rooms[0]&&q!==z.exitRoom&&q!==z.safe268?.r&&q.w>=7&&q.h>=7&&Number.isFinite(q.cx)&&Number.isFinite(q.cy))
-   .sort((a,b)=>b.w*b.h-a.w*a.h||a.cx-b.cx||a.cy-b.cy)[0];
+  const r=ashFloor2GustRoom(z);
   const s={r,t:0,said:false,won:false};state.set(z,s);return s;
  }
  function gust(z,s){

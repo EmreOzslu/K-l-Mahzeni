@@ -44,7 +44,7 @@
 33. [ ] Boyun-pelerin bağlantısını gövdeye al; koşu, dönüş ve dash boyunca boşluk/kesişim kontrolü.
 34. [ ] Alt takım ve botu ana zırhla eşle; diz kırılımı koşu ve eğilmede zırh siluetini bozmasın.
 35. [ ] Yeni el boyaması PNG’nin doğru eşya ile çanta, düşüş ve karşılaştırmada aynı envanter kimliğini kullandığını kontrol et.
-36. [ ] Turuncu ve bronz düşüşte rengi kapatsak da ses ve çerçeveden sınıfı okunur kıl; oranları değiştirme.
+36. [x] Turuncu ve bronz düşüşte rengi kapatsak da ses ve çerçeveden sınıfı okunur kıl; oranları değiştirme.
 37. [ ] Kılıç-çelik, kılıç-taş, ağır darbe ve büyü teması için kısa, tok, ayrı ses aileleri; yalnız lisansı doğrulanan varlıklar.
 38. [ ] Cadı ateş ve uzun yankıyı katmanla; konuşma ve kritik düşman işareti üstünü örterse sönümle.
 39. [x] Oyuncunun eylemini reddetme, yetersiz mana ve başarılmış etkileşim için birbirine karışmayan kısa sesler.
@@ -89,3 +89,6 @@
 
 - 08:00 · #39 · kapalı beta ve demo yayında: `79d1553`, CI #49463836780; demo SHA ve beta erişim koruması eşleşti. Dinleme provası açık.
 - 08:00 · #36 · yerel test geçti: efsanevi ganimet elmas, eşsiz ganimet taç ve çift kenarla ayırt ediliyor. 568×255 ve 1280×720 Chromium gri ton testlerinde beş eşya türü ve aynı alma tıklaması geçti. Mevcut ayrı düşüş sesleri ve oranlar değişmedi. Web yayını bekleniyor.
+
+- 08:30 · #36 · kapalı beta ve demo yayında: `12894f2`, web CI #49467632144; demo SHA ve anonim beta koruması doğrulandı.
+- 08:30 · #24 · yerel davranış testi geçti: solo ikinci mahzende görsel ters kül ile uyarılı akım aynı odayı seçiyor; dinlenme odasında dekoratif partikül görünmüyor ve diğer yerlerde daha sönük. Siper, hasar, uyarı gecikmesi ve çevrimiçi savaş akışı aynı kaldı. Yedi kontrol geçti; gerçek oyun WebGL provası ve yayın ayrı.
