@@ -197,3 +197,5 @@ await import("./online-sync-checks.mjs");
 await import('./social-ui-checks.mjs');
 
 await import('./audio-wake-checks.mjs');
+
+await import('./first-five/check5.cjs');

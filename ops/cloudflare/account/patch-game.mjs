@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 const audioWake=fs.readFileSync(new URL('./audio-wake.js',import.meta.url),'utf8');
 const settingsHome=fs.readFileSync(new URL('./settings-home.js',import.meta.url),'utf8');
+const firstFive=['floor1','floor2','middle','floor5'].map(name=>fs.readFileSync(new URL('./first-five/'+name+'.js',import.meta.url),'utf8')).join('\n');
+// Authored early-floor beats reuse the existing seeded, host-authoritative plan.
+const curatedFloors=[["if(chance(.75)){take(o);const kind=pick(['iki','uzak','zaman']);","if(z.floor===3||chance(.75)){take(o);const kind=pick(['iki','uzak','zaman']);"],["if(c.kar&&chance(.2+.35*gd)){","if(c.kar&&(z.floor===4||chance(.2+.35*gd))){"],["if(heavy&&chance(.25+.2*gd)){","if(z.floor!==4&&heavy&&chance(.25+.2*gd)){"],["else if(chance(.2+.15*gd)){const o=free(o=>o.a>=60)[0];","else if(z.floor===4||chance(.2+.15*gd)){const o=free(o=>o.a>=60)[0];"],["if(chance(.45)){const o=pick(L);const q=o&&edgeSpot(z,o.r);","if(z.floor===3||z.floor===4||chance(.45)){const o=pick(L);const q=o&&edgeSpot(z,o.r);"]];
 const quietTown=fs.readFileSync(new URL('./quiet-town.js',import.meta.url),'utf8');
 const quietMenu=fs.readFileSync(new URL('./quiet-menu.js',import.meta.url),'utf8');
 const occlusionCutout=fs.readFileSync(new URL('./occlusion-cutout.js',import.meta.url),'utf8');
@@ -88,6 +91,12 @@ for(const [a,b] of [
  if(s.split(a).length!==2)throw new Error('Local town labels hook changed: '+a);
  s=s.replace(a,b);
 }
+for(const [draft,authored] of curatedFloors){
+ if(s.split(draft).length!==2)throw new Error('First-five planner hook changed: '+draft);
+ s=s.replace(draft,authored);
+}
+const safeFour=once(/if\(p\.safe\)safe268\(z\);if\(p\.donum\)donum268\(z\);/,'fourth-floor safe room');
+s=s.replace(safeFour[0],'if(p.safe||n===4)safe268(z);if(p.donum)donum268(z);');
 const oldDrawer="b.setAttribute('aria-label','Menü');b.textContent='☰';\n  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();drwToggle10();});";
 if(s.split(oldDrawer).length!==2)throw new Error('HUD drawer entry changed');
 s=s.replace(oldDrawer,()=>"b.setAttribute('aria-label',T16('Menü','Menu'));b.type='button';b.innerHTML='<svg class=\"m81\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M2.5 4h11M2.5 8h11M2.5 12h11\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>';\n  const label=document.createElement('span');label.className='ashDrawerLabel';label.setAttribute('aria-hidden','true');label.textContent=T16('Menü','Menu');b.append(label);\n  b.addEventListener('pointerdown',e=>e.stopPropagation());\n  b.addEventListener('click',e=>{e.stopPropagation();drwToggle10();});");
@@ -118,6 +127,6 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+endGame[0]);
+`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+'\n'+firstFive+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,s,{flag:'wx'});

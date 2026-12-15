@@ -1,0 +1,55 @@
+/* Kafesin Altı: opt-in discovery and first-floor combat cues. Existing loot, locks and saves are untouched. */
+{
+ const visits=new WeakMap();
+ const floor=z=>z?.kind==='dungeon'&&z.floor===1&&!z.boss&&!z.train&&!z.pvp&&!z.prolog10&&realFloor(z);
+ const tr=(a,b)=>T16(a,b);
+ const origAct=enemyAct;
+ enemyAct=function(e,action,duration){
+  if(floor(Z)&&e?.guard&&!guestNet()&&typeof duration==='number'&&duration>0&&duration<.84)duration=.84;
+  return origAct.call(this,e,action,duration);
+ };
+ function groundClue(z,s){
+  const c=z.inter.find(it=>it.kind==='chest'&&!it.used&&!it.hidden&&Math.hypot(it.x-s.x,it.z-s.z)>4);
+  if(!c||!c.g)return;
+  // No pointer through walls; mark only a measured, walkable short side approach.
+  for(const [dx,dz] of [[0,-1],[1,0],[0,1],[-1,0]]){
+   const x=c.x+dx*2.4,y=c.z+dz*2.4;
+   if(blocked(x,y,.48)||blocked(c.x+dx*1.6,c.z+dz*1.6,.35))continue;
+   const group=new THREE.Group();group.name='First-depth ash footprints';
+   const mat=new THREE.MeshBasicMaterial({color:0x76624b,transparent:true,opacity:.41,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+   const geo=new THREE.PlaneGeometry(.095,.23);
+   for(let i=0;i<4;i++){
+    const foot=new THREE.Mesh(geo,mat),d=2.35-i*.46,w=i%2?.1:-.1;
+    foot.rotation.x=-Math.PI/2;foot.rotation.z=-Math.atan2(dx,dz);
+    foot.position.set(c.x+dx*d-dz*w,.025,c.z+dz*d+dx*w);group.add(foot);
+   }
+   z.group.add(group);s.clue=true;return;
+  }
+ }
+ const oldChest=openGuardChest;
+ openGuardChest=function(it){
+  const active=floor(Z)&&!it?.used&&!guestNet();
+  const result=oldChest.apply(this,arguments);
+  if(active&&it.used){const s=visits.get(Z);if(s)s.chest=true;}
+  return result;
+ };
+ XTICK.push(dt=>{
+  if(MODE!=='play'||!P||P.dead||!floor(Z))return;
+  let s=visits.get(Z);
+  if(!s){s={time:0,x:P.x,z:P.z,weight:0};visits.set(Z,s);try{groundClue(Z,s);}catch(_){}}
+  if(PANEL||!dt)return;
+  s.time+=dt;s.weight+=dt;if(s.weight<.12)return;s.weight=0;
+  if(!s.intro&&s.time>=1.2){
+   s.intro=true;
+   msg(P.cls==='cadi'?tr('Thyra: Kül izini takip et. Düşmanları birbirine yaklaştır, sonra şimşeği sal.','Thyra: Follow the ash tracks. Draw them together, then loose the lightning.'):
+    tr('Thyra: Kül izini takip et. Ağır vuruşu rakibin açığına sakla.','Thyra: Follow the ash tracks. Save your heavy strike for an opening.'));
+  }
+  if(!s.guardCue){
+   const e=Z.enemies.find(e=>e.guard&&!e.dead&&e.act&&Math.hypot(e.x-P.x,e.z-P.z)<5.5);
+   if(e&&e.hitDone&&e.actT<e.actDur){s.guardCue=true;msg(tr('Bekçi toparlanıyor. Şimdi karşılık ver.','The guard is recovering. Strike now.'));}
+  }
+  if(s.chest&&!s.equip&&s.time>=5&&Z.ground?.some(g=>g.it?.kind==='gear'&&Math.hypot(g.x-P.x,g.z-P.z)<4)){
+   s.equip=true;msg(tr('Eşyayı kuşan: yeni görünümü karakterinde kontrol et.','Equip the item and see how it looks on your character.'));
+  }
+ });
+}
