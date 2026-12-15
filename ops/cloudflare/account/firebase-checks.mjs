@@ -204,3 +204,5 @@ await import('./first-five/check23.cjs');
 
 await import('./first-five/check1.cjs');
 await import('./frame-budget-checks.cjs');
+
+await import('./particle-range-checks.cjs');
