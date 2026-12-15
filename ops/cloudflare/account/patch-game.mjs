@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+const quietTown=fs.readFileSync(new URL('./quiet-town.js',import.meta.url),'utf8');
+const quietMenu=fs.readFileSync(new URL('./quiet-menu.js',import.meta.url),'utf8');
 const occlusionCutout=fs.readFileSync(new URL('./occlusion-cutout.js',import.meta.url),'utf8');
 const townNeighborhoods=fs.readFileSync(new URL('./town-neighborhoods.js',import.meta.url),'utf8');
 const sync=fs.readFileSync(new URL('./online-sync.js',import.meta.url),'utf8');
@@ -67,6 +69,13 @@ for(const [a,b] of [
  if(s.split(a).length!==2)throw new Error('Town signage hook changed: '+a);
  s=s.replace(a,b);
 }
+for(const [a,b] of [
+ ['function updateLabels(){if(!Z)return;const used=labelXY08;', 'function updateLabels(){if(!Z)return;quietTown.select(Z,P);const used=labelXY08;'],
+ ['for(const L of Z.labels){if(!L.el){', 'for(const L of Z.labels){if(!quietTown.show(Z,L)){if(L.el)labelShow08(L.el,false);continue;}if(!L.el){']
+]){
+ if(s.split(a).length!==2)throw new Error('Local town labels hook changed: '+a);
+ s=s.replace(a,b);
+}
 const labelMove=once(/function labelPlace08\(el,x,y\)\{[^\n]+?\s*;\}/,'stable nameplate positioning');
 s=s.replace(labelMove[0],labelMove[0].replace('translate(-50%,-100%)`','translate(-50%,-100%)`+(el.classList.contains("kmNpcName")?" scale(.8)":"")'));
 // Replace only the legacy obstruction aura; combat auras and rings are untouched.
@@ -92,6 +101,6 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+townNeighborhoods+sync+brorestGame+occlusionCutout+endGame[0]);
+`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,s,{flag:'wx'});
