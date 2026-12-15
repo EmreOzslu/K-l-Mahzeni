@@ -1,0 +1,3 @@
+dal: claude/mobil-his
+tarih: 2026-12-15
+modül: src/js/x/590_mobil_his.js
