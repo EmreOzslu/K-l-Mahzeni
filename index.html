@@ -20225,7 +20225,7 @@ XTICK.push(()=>{for(const p of PAIRS){if(p.z!==Z)continue;const{a,b,ln}=p;if(a.d
 XTICK.push(dt=>{if(!Z||!Z.enemies)return;for(const e of Z.enemies){if(e.dead||!e.aggro||!e.rig||e.rig.gm||e.boss)continue;if(chance(dt*.06)&&dist(e.x,e.z,P.x,P.z)<7&&!e.rig.vA){vPlay(e.rig,'e_gogus',1);e.act=null;e.cd=Math.max(e.cd||0,1);}}});
 /* 10) SİLAH ÇARPIŞMASI: düşman saldırısının hazırlığında vurursan kılıçlar çarpışır */
 {const _ea=enemyAct;enemyAct=function(e,act,dur){const r=_ea.apply(this,arguments);try{if(e&&!/cast|shoot/.test(act||''))e.clashT=performance.now()+Math.min(450,(dur||.6)*1000*.45);}catch(x){}return r;};}
-{const _dh=dealHit;dealHit=function(e,s,m,o){try{if(e&&!e.dead&&e.clashT>performance.now()&&s&&s.key&&dist(e.x,e.z,P.x,P.z)<3.2){e.clashT=0;e.act=null;e.ail.stunned=Math.max(e.ail.stunned||0,e.boss?.4:.9);P.ifr=Math.max(P.ifr||0,.4);m=(m||1)*1.3;
+{const _dh=dealHit;dealHit=function(e,s,m,o){try{if(e&&!e.dead&&!(e.shieldT>0)&&e.clashT>performance.now()&&s&&s.key&&dist(e.x,e.z,P.x,P.z)<3.2){e.clashT=0;e.act=null;e.ail.stunned=Math.max(e.ail.stunned||0,e.boss?.4:.9);P.ifr=Math.max(P.ifr||0,.4);m=(m||1)*1.3;
  const mx=(e.x+P.x)/2,mz=(e.z+P.z)/2;sparks(mx,1.3,mz,[[1,1,.9],[1,.8,.4]],30,9,.35,.07);flashFx(mx,1.3,mz,0xffffff,1.4,.12);sfx('clang');hitstop(.1);shake(.35);v5Float(mx,mz,'ÇARPIŞMA!','#ffffff');STY5&&STY5.add(30);}}catch(x){}return _dh.call(this,e,s,m,o);};}
 
 /* ================= DENGE: 50. seviyeye kadar %40 daha az ama %40 daha güçlü düşman; sonrasında yavaşça normale ================= */
@@ -68109,6 +68109,25 @@ const DUEL586=(()=>{
  XTICK.push(draw);
  return {remaining,current,draw};
 })();
+// The guide lives in the skills panel, never over the battlefield.
+if(typeof skillsHTML==='function'){
+ const skills586=skillsHTML;
+ skillsHTML=function(){
+  const html=skills586.apply(this,arguments);
+  if(!P||NET.on||SET.duel586===false||P.cls!=='sovalye'&&P.cls!=='cadi')return html;
+  const knight=P.cls==='sovalye';
+  const tip=knight?T16(
+   'Aynı hedefe iki Yarma isabet ettir. İki çizgi görünürken üçüncü kombo vuruşu veya Ezici Darbe %32 ek hasar verir ve hedefi savunmasız bırakır.',
+   'Land two Cleaves on one foe. With both notches lit, finish with the third combo swing or Crushing Blow for 32% extra damage and Vulnerability.'):
+   T16('Üç saniye içinde aynı hedefte iki farklı element birleştir. Buz ve ateş yavaşlatır, buz ve yıldırım şok verir, ateş ve yıldırım %28 ek hasar verir.',
+   'Combine two elements on one foe within three seconds. Ice and fire slow, ice and lightning shock, fire and lightning deal 28% extra damage.');
+  const stop=knight?T16('Ezici Darbe, Kalkan Hücumu veya Kül Hamlesi','Crushing Blow, Shield Charge or Ash Leap'):T16('Ateş Topu veya Buz Mızrağı','Fireball or Ice Spear');
+  return html+'<details class="duel586" style="margin:10px 0;padding:9px 12px;border:1px solid #a28a6055;border-radius:6px;line-height:1.45">'+
+   '<summary style="color:#f1cc87;cursor:pointer">'+T16('Tek oyunculu · Kombo ve saldırı kesme','Solo · Combos and interrupts')+'</summary><p>'+tip+'</p>'+
+   T16('Halka altın rengine döndüğünde sıradan saldırıları kesmek için şu becerilerden biriyle isabet ettir. ','When the ring turns gold, interrupt ordinary attacks by landing one of these skills. ')+
+   '<b>'+stop+'</b>.</details>';
+ };
+}
 
 })();
 </script>
