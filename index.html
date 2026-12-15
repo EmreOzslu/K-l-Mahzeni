@@ -72246,6 +72246,9 @@ const YARA604=(()=>{
 const BTN606=(()=>{
  const ids=['s0','s1','s2','s3','s4','sR','sT'],other=['f0','f1','mmw','drwb10','oH','oM'];
  const fan=[[-1.92,.12],[-1.83,-1.11],[-.91,-2.29],[.40,-2.54]];
+ // Centers measured from the approved 2048 × 945 landscape HUD.
+ const preset={s0:[1907,823],s1:[1668,871],s2:[1719,726],s3:[1838,622],s4:[1986,582],sR:[1507,796],sT:[1986,418]};
+ const priority=['s0','s4','s1','s2','s3','sR','sT'];
  const gap=8;
  const overlap=(a,b)=>a.l<b.r+gap&&a.r+gap>b.l&&a.t<b.b+gap&&a.b+gap>b.t;
  const box=(r,x=0,y=0)=>({l:r.left+x,r:r.right+x,t:r.top+y,b:r.bottom+y});
@@ -72278,6 +72281,7 @@ const BTN606=(()=>{
    e.classList.remove('btnMove607');
    e.classList.toggle('btnInk607',b.classList.contains('hud-mob')&&e.id!=='sR'&&e.id!=='sT');
    e.style.removeProperty('--sz607');
+   e.style.removeProperty('--hg-d');
   }
   if(!b.classList.contains('hud-mob')||!nodes.length){b.style.removeProperty('--lootRight606');return;}
   const W=innerWidth,H=innerHeight,root=getComputedStyle(document.documentElement);
@@ -72292,7 +72296,7 @@ const BTN606=(()=>{
   // Respect custom saved translations: reserve their original location and hit box together.
   const fixed=other.map(id=>get(document.getElementById(id))).filter(r=>r&&r.width<W*.46&&r.height<H*.62).map(r=>box(r));
   for(const e of nodes)if(isManual(e.id)){const r=get(e);if(r)fixed.push(box(r));}
-  const landscape=W>H;
+  const landscape=W>H, reference=landscape&&W>=680&&H>=356;
   const scale=parentScale();
   function arc(all){
    const center=p=>[(p.rect.left+p.rect.right)/2,(p.rect.top+p.rect.bottom)/2];
@@ -72302,7 +72306,8 @@ const BTN606=(()=>{
    const D=Math.max(44,...all.filter(p=>/^s[1-4]$/.test(p.id)).map(p=>Math.max(p.rect.width,p.rect.height)));
    for(const p of all){
     const n=center(p);let dest;
-    if(p.id==='s0')dest=C;
+    if(reference){const [x,y]=preset[p.id];dest=[safe('sl')+x/2048*(W-safe('sl')-safe('sr')),safe('st')+y/945*(H-safe('st')-safe('sb'))];}
+    else if(p.id==='s0')dest=C;
     else if(p.id==='sR')dest=[C[0]-D*(H<=355?1.20:3.03),C[1]+D*(H<=355?.45:.08)];
     else if(p.id==='sT')dest=[bounds.r-p.rect.width/2-13,C[1]-D*3.66];
     else {const i=Number(p.id[1])-1,d=H<=355?[[-1.78,-.61],[-2.63,-1.77],[-1.44,-1.85],[.48,-1.54]][i]:fan[i];dest=[C[0]+d[0]*D,C[1]+d[1]*D];}
@@ -72311,8 +72316,19 @@ const BTN606=(()=>{
   }
   let moves=null;
   for(const strength of [1,.9,.75,.5,0]){
-   for(const e of nodes)if(!isManual(e.id))e.style.setProperty('--sz607',String(1+strength*(e.id==='s0'?.30:.20)));
+   for(const e of nodes)if(!isManual(e.id)){
+    const primary=e.id==='s0',utility=e.id==='sR'||e.id==='sT';
+    const zoom=utility?1:1+strength*(primary?.30:.20);
+    e.style.setProperty('--sz607',String(zoom));
+    // Match the screenshot's ring proportions and keep small targets tappable.
+    if(reference){
+     const ratio=primary?.156:e.id==='sR'?.122:e.id==='sT'?.109:.111;
+     const final=bounded(H*ratio,44,primary?86:utility?66:64);
+     e.style.setProperty('--hg-d',final/zoom+'px');
+    }
+   }
    const all=nodes.filter(e=>!isManual(e.id)).map(e=>({id:e.id,rect:get(e)})).filter(o=>o.rect);
+   if(reference)all.sort((a,b)=>priority.indexOf(a.id)-priority.indexOf(b.id));
    if(landscape)arc(all);
    moves=solve(all,fixed,bounds);if(moves)break;
   }
