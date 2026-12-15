@@ -64,6 +64,8 @@
 
 ## Yayın günlüğü
 
+**Paket ayrımı:** Açık demo, `demo/index.html` üzerinden hazırlanır; kapalı beta, `account/patch-game.mjs` katmanlarını ayrıca yükler. Demo sürüm numarası tek başına bir beta özelliğinin demoda bulunduğunu kanıtlamaz. Önceki “beta ve demo” notları iki dağıtımın başarı durumunu gösterir; özellik kapsamı aşağıdaki somut paket kontrolüne göre okunmalıdır.
+
 - Başlangıç: 21/40 ayrı FPS iyileştirmesi kapalı web betasında doğrulandı; 60 ek düşmanla yazılım çizici provası var. Bu yeni 50 maddenin başarı sayacı sıfırdan başlar.
 - Yeni kayıt biçimi: saat · iş numarası · durum · test ve ölçüm · commit/CI · kalan risk.
 
@@ -112,8 +114,10 @@
 - 12:00 · #22 · Zemin işareti beta ve demoda yayınlandı: `cc7ca74`, CI #49498353224; canlı WebGL görüntü provası henüz yok.
 - 12:00 · #08 kısmi · Safari/WebAudio görünürlük olayı gelmeden sesi kesip geri verdiğinde oyun ses durumunu dinleyerek toparlanır. Aynı ses bağlamına tek dinleyici; değiştirilince eski dinleyici ve zamanlayıcı temizlenir. Sessiz ve arka plan sesi açılmaz. Dört yerel yaşam döngüsü testi geçti; fiziksel Safari ve diğer kaynakların dönüşü açık. Web yayını bekleniyor.
 
-- 12:08 · #08 kısmi · WebAudio toparlanması beta dağıtımında ve açık demo sürümünde doğrulandı: `b530496`, CI #49502947486. Fiziksel Safari, F3 ve kontrol dönüşü maddeleri açık.
+- 12:08 · #08 kısmi · WebAudio toparlanması beta dağıtımında doğrulandı; demodaki SHA eşleşmesi bu ses kodunu içermiyordu: `b530496`, CI #49502947486. Fiziksel Safari, F3 ve kontrol dönüşü maddeleri açık.
 - 12:08 · #26 kısmi · Tartıhane’de mevcut isteğe bağlı muhafız artık duvarın arkasında veya erişilemez noktada başlamıyor. Yer yoksa yalnız mevcut güvenli sandık yolu sunuluyor. Çıkış, ödül ve co-op akışı değişmedi; üç yerel test geçti. Web yayını bekleniyor.
 
-- 12:30 · #26 kısmi · `4f4c9409` ile mevcut görüş kontrolü web betasında ve açık demo dağıtımında doğrulandı. Çıkış, ödül ve co-op değiştirilmedi. Takip düzeltmesi, uygun muhafız türü ve nokta yokken gerçekleşemeyecek mücadeleyi veya bonusu göstermez; Türkçe/İngilizce ve gecikmiş tıklama dahil beş yerel vaka ve mevcut birleşik Mahzen 2/3 provası geçti. Bu takip düzeltmesinin yayını bekleniyor. Tekrar oynanış varyantları açık.
+- 12:30 · #26 kısmi · `4f4c9409` ile mevcut görüş kontrolü kapalı web betasının dağıtımında doğrulandı (Mahzen 3 açık demoda yok). Çıkış, ödül ve co-op değiştirilmedi. Takip düzeltmesi, uygun muhafız türü ve nokta yokken gerçekleşemeyecek mücadeleyi veya bonusu göstermez; Türkçe/İngilizce ve gecikmiş tıklama dahil beş yerel vaka ve mevcut birleşik Mahzen 2/3 provası geçti. Bu takip düzeltmesinin yayını bekleniyor. Tekrar oynanış varyantları açık.
 - 12:30 · #50 kısmi doğrulama · Açık demo sürümü `4f4c9409`, anonim beta akışı 302 → giriş 200, korunan oyun kaynağı 401. Bu, hesapla oturum açma, iki gerçek istemci, APK veya fiziksel telefon testi değildir.
+
+- 12:35 · #08 kısmi · Açık demoda canlı HTML doğrudan incelendi: eski WebAudio kodu hâlâ kullanılıyordu. Yalnız ortak ses toparlama bloğu demo paketlemesine bağlandı; ilk iki kat, izinler, ses varlıkları ve kayıt anahtarları değiştirilmedi. Yerel yapı/gerileme testleri yapıldı; yayın ve gerçek Safari davranışı ayrı kontrollerdir.
