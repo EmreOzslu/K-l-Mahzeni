@@ -1,0 +1,3 @@
+dal: claude/dusman-yz
+tarih: 2026-12-15
+modül: src/js/x/624_yz_uyum.js
