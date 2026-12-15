@@ -98,3 +98,8 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 ### Mahzen geçişinde kaynak taraması
 
 Aynı temizlik turunda aynı malzeme için doku alanları bir kez taranır. Kasaba, yeni mahzen, karakter ve ortak geometrileri koruma kuralları değişmez. Üç 1.600 nesneli gruptan oluşan laboratuvar provasında 9.604 → 7 alan okuması; aynı sekiz kaynak aynı sırayla bırakıldı. Bu, toplam bellek veya FPS ölçümü değildir.
+
+
+### Kalabalıkta düşmanların birbirini itmesi
+
+Temas sınırının açıkça dışındaki düşman çiftleri için uzunluk hesabı atlanır. Temas ve sınırda eski hesap ve sıra korunur. 100 aktörlü, iki arama yolunu kapsayan 1.152 sentetik karede 25.828 itme adımı ve son konumlar birebir aynı. Uzunluk hesapları 193.536 → 64.706. Bu, cihaz FPS ölçümü değildir.

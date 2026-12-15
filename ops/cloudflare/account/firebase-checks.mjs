@@ -207,6 +207,7 @@ await import('./frame-budget-checks.cjs');
 await import('./texture-scan-checks.mjs');
 await import('./glb-bounds-checks.mjs');
 await import('./zone-resources-checks.mjs');
+await import('./crowd-contact-checks.mjs');
 await import('./town-route-checks.mjs');
 await import('./side-notices-checks.mjs');
 await import('./cooldown-hud-checks.cjs');
