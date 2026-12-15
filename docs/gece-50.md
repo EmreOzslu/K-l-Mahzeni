@@ -106,3 +106,5 @@
 
 - 11:00 · #22 kısmi · Sınıfa özel, yalnız görünür gerçek bekçi açığında çıkan ipucu beta ve demoda yayında: `c9ef49b`, CI #49488720185. Ortam işareti ve canlı oynanış provası açık.
 - 11:00 · #10 · Yerel kıyas kapısı eklendi: `python3 tools/perf_gate.py report.json`. En az üç aynı sahne çifti ve koşu başına 300 kare ister; sahne, ayarlar ve bitişteki canlı düşman sayısı farklıysa sonuç geçersizdir. Kare süresi p95/p99/en uzun ve 50 ms üstü kare oranını ayrı değerlendirir. Sekiz sentetik test geçti; önceki #01 ölçümü hâlâ sonuçsuz. Bu bir oyun performans artışı veya yayın değildir.
+
+- 11:30 · #22 · Bekçi açığı için zeminde düşük opaklıklı ayrı şekiller: Şövalye elmas, Cadı üçgen. İşaret düşmanın konumunu takip eder, uyarı alanı gibi parlamaz ve görüş/oda değiştiğinde temizlenir. Yerel davranış/geometri testleri ve eski sandık provası geçti. Web yayını bekleniyor; canlı görsel prova henüz yapılmadı.

@@ -1,6 +1,6 @@
 /* Kafesin Altı: opt-in discovery and first-floor combat cues. Existing loot, locks and saves are untouched. */
 {
- const visits=new WeakMap();
+ const visits=new WeakMap();let opening=null;
  const floor=z=>z?.kind==='dungeon'&&z.floor===1&&!z.boss&&!z.train&&!z.pvp&&!z.prolog10&&realFloor(z);
  const tr=(a,b)=>T16(a,b);
  const origAct=enemyAct;
@@ -26,6 +26,28 @@
    z.group.add(group);s.clue=true;return;
   }
  }
+ function clearOpening(){
+  if(!opening)return;
+  const {mesh}=opening;opening=null;
+  mesh.parent?.remove(mesh);mesh.geometry.dispose();mesh.material.dispose();
+ }
+ function showOpening(z,e,witch){
+  if(typeof THREE==='undefined'||!z.group)return;
+  // Broken floor inlay, not a ring or a warning telegraph. Static in reduced motion too.
+  const shape=new THREE.Shape();
+  if(witch){shape.moveTo(-.32,-.12);shape.lineTo(.32,-.12);shape.lineTo(0,.19);}
+  else{shape.moveTo(-.36,0);shape.lineTo(0,-.19);shape.lineTo(.36,0);shape.lineTo(0,.19);}
+  shape.closePath();
+  const cut=new THREE.Path();
+  if(witch){cut.moveTo(-.15,-.066);cut.lineTo(0,.085);cut.lineTo(.15,-.066);}
+  else{cut.moveTo(-.20,0);cut.lineTo(0,.10);cut.lineTo(.20,0);cut.lineTo(0,-.10);}
+  cut.closePath();shape.holes.push(cut);
+  const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),
+   new THREE.MeshBasicMaterial({color:witch?0xacc2bd:0xc6ab87,transparent:true,opacity:.18,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));
+  mesh.name='First-depth recovery inlay';mesh.rotation.x=-Math.PI/2;
+  mesh.position.set(e.x,.038,e.z);z.group.add(mesh);
+  opening={z,e,mesh};
+ }
  const oldChest=openGuardChest;
  openGuardChest=function(it){
   const active=floor(Z)&&!it?.used&&!guestNet();
@@ -34,6 +56,12 @@
   return result;
  };
  XTICK.push(dt=>{
+  if(opening){
+   const {z,e,mesh}=opening;
+   if(z!==Z||MODE!=='play'||!P||P.dead||PANEL||NET.on||e.dead||!e.act||!e.hitDone||
+    e.actT>=e.actDur||Math.hypot(e.x-P.x,e.z-P.z)>=5.5)clearOpening();
+   else mesh.position.set(e.x,.038,e.z);
+  }
   if(MODE!=='play'||!P||P.dead||!floor(Z))return;
   let s=visits.get(Z);
   if(!s){s={time:0,x:P.x,z:P.z,weight:0};visits.set(Z,s);try{groundClue(Z,s);}catch(_){}}
@@ -44,11 +72,13 @@
    msg(P.cls==='cadi'?tr('Thyra: Kül izini takip et. Düşmanları birbirine yaklaştır, sonra şimşeği sal.','Thyra: Follow the ash tracks. Draw them together, then loose the lightning.'):
     tr('Thyra: Kül izini takip et. Ağır vuruşu rakibin açığına sakla.','Thyra: Follow the ash tracks. Save your heavy strike for an opening.'));
   }
+  if(opening&&!losClear(P.x,P.z,opening.e.x,opening.e.z))clearOpening();
   if(!s.guardCue&&!NET.on&&typeof losClear==='function'){
    const e=Z.enemies?.find(e=>e.guard&&!e.dead&&e.act&&e.hitDone&&
     e.actDur-e.actT>=.18&&Math.hypot(e.x-P.x,e.z-P.z)<5.5&&losClear(P.x,P.z,e.x,e.z));
    if(e){
     s.guardCue=true;
+    showOpening(Z,e,P.cls==='cadi');
     msg(P.cls==='cadi'?tr('Bekçi toparlanıyor. Menzilini koru, şimşeği sal.','The guard is recovering. Keep your distance and loose your lightning.'):
      tr('Bekçi toparlanıyor. Ağır vuruş için açığın var.','The guard is recovering. There is an opening for a heavy strike.'));
    }

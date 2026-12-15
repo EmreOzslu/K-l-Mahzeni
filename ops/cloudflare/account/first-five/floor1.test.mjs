@@ -59,3 +59,25 @@ test('recovery advice fits Witch and never appears in shared play',()=>{
   assert.deepEqual(x.logs,online?[]:['The guard is recovering. Keep your distance and loose your lightning.']);
  }
 });
+
+test('in-world inlay has class silhouette, soft opacity and one-shot disposal',()=>{
+ for(const cls of ['sovalye','cadi']){
+  const x=setup({cls});const made=[],disposed=[];
+  class Shape {constructor(){this.ops=[];this.holes=[];}moveTo(...p){this.ops.push(p);}lineTo(...p){this.ops.push(p);}closePath(){}}
+  class Geo {constructor(shape){this.shape=shape;}dispose(){disposed.push('geo');}}
+  class Mat {constructor(opts){Object.assign(this,opts);}dispose(){disposed.push('mat');}}
+  class Mesh {constructor(geometry,material){Object.assign(this,{geometry,material,rotation:{},position:{set(...p){this.at=p;}}});made.push(this);}}
+  x.c.THREE={Shape,Path:Shape,ShapeGeometry:Geo,MeshBasicMaterial:Mat,Mesh};
+  x.z.group={add(m){m.parent=this;},remove(m){m.parent=null;}};
+  Object.assign(x.p,{x:0,z:0});x.c.losClear=()=>true;
+  const guard={guard:true,act:'strike',x:2,z:1,actT:.5,actDur:1,hitDone:true};
+  x.z.enemies=[guard];const tick=x.c.XTICK[0];tick(.13);
+  assert.equal(made.length,1);assert.equal(made[0].geometry.shape.ops.length,cls==='cadi'?3:4);
+  assert.equal(made[0].material.opacity,.18);assert.equal(made[0].material.depthWrite,false);
+  guard.z=2;tick(.01);assert.deepEqual(made[0].position.at,[2,.038,2]);
+  if(cls==='cadi')x.c.PANEL=true;else x.c.losClear=()=>false;
+  tick(.13);tick(.13);
+  assert.deepEqual(disposed,['geo','mat']);assert.equal(made[0].parent,null);
+  assert.equal(made.length,1);
+ }
+});
