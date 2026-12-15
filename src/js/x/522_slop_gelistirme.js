@@ -44,6 +44,16 @@ const SLOP522=(()=>{
   armor:['Zırhı','Göğüslüğü','Plakası','Örtüsü','Yeleği','Siperi','Cübbesi'],
   belt:['Kuşağı','Kemeri','Tokası','Sargısı','Bağı','Kayışı','Çemberi']
  };
+ // Büyü kitabı adı silah ailesinden seçilir; Türkçe kanonik ad kayda yazılır.
+ const TOME_NOUNS={Yazması:'Manuscript',Mecmuası:'Compendium',Cildi:'Volume',Kodeksi:'Codex',Külliyatı:'Anthology',Kitabı:'Tome'};
+ const TOME_PREFIX={Kuzgun:'Raven',Demir:'Iron',Kuzey:'Northern',Bozkır:'Steppe',Fırtına:'Storm',Gece:'Night',
+  Ayaz:'Frost',Köz:'Ember',Sürgün:'Exile',Mühür:'Seal',Kaya:'Stone',Şafak:'Dawn',Girdap:'Maelstrom',
+  Kemik:'Bone',Derin:'Deep',Kasvet:'Gloom',Alaca:'Dusk',Zindan:'Crypt',Nöbet:'Vigil',Ocak:'Hearth'};
+ if(LANG12==='en'){
+  // Exact tome labels, without changing translations of unrelated item families.
+  EN12D.tomeName=Object.create(null);
+  for(const p of PRE)for(const n in TOME_NOUNS)EN12D.tomeName[p+' '+n]=TOME_PREFIX[p]+' '+TOME_NOUNS[n];
+ }
  const WEAPN={
   sword:['Kılıcı','Keskisi','Ağzı','Yaranı','Namlusu','Hükmü'],
   great:['Kılıcı','Yaranı','Hükmü','Ağzı','Biçicisi','Namlusu'],
@@ -53,6 +63,7 @@ const SLOP522=(()=>{
   hammer:['Balyozu','Çekici','Ezicisi','Darbesi','Örsü','Hükmü'],
   staff:['Asası','Sütunu','Kandili','Odağı','Gönderi','Nöbeti'],
   wand:['Değneği','Odağı','Kıvılcımı','İğnesi','Kandili','Sırçası'],
+  tome:Object.keys(TOME_NOUNS),
   bow:['Yayı','Kirişi','Menzili','Pençesi','Kanadı','Çengeli'],
   xbow:['Arbaleti','Makarası','Menzili','Sürgüsü','Tetikçisi','Atışı'],
   spear:['Mızrağı','Kargısı','Gönderi','Ucu','Saplaması','Nöbeti'],

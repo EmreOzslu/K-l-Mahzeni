@@ -124,6 +124,7 @@ const EN12D={
 /* --- çeviri motoru --- */
 const ADJV12=new Set(Object.values(EN12D.adj));
 function trItemName12(n){if(LANG12!=='en'||!n)return n;const D=EN12D;let s=String(n);const star=s.startsWith('★ ')?'★ ':'';if(star)s=s.slice(2);
+ const tome=D.tomeName?.[s];if(tome)return star+tome;
  const sp=s.split(' ');if(sp.length===2&&D.rn1[sp[0]]&&D.rn2[sp[1]])return star+D.rn1[sp[0]]+' '+D.rn2[sp[1]];
  let adj='';if(sp.length>=2&&(D.adj[sp[0]]||ADJV12.has(sp[0]))&&!D.itW[sp[0]]||(sp.length>2&&D.adj[sp[0]])){adj=(D.adj[sp[0]]||sp[0])+' ';sp.shift();}
  const num=/^\d+$/.test(sp[sp.length-1])?' '+sp.pop():'';const w=sp.map(x=>D.itW[x]);if(w.some(x=>x==null))return star+(adj?adj+sp.join(' '):s);

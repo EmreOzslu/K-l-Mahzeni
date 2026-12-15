@@ -15303,8 +15303,18 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
  while(buffRow.childElementCount>buffN)buffRow.lastElementChild.remove();
  }
  const lord=!P.dead&&Z?.lordArena?Z.lord?.e:null,columns=lord?lordPillars46(lord):0;
- // Aktif mühür hedefi: isim ve can çubuğu yerinde; satır, kısa üst bildirimlerin altında.
- setS('#bbA','transform',columns?'translateY(34px)':'');
+ // Boss HUD'u paint-containment kullanır. Metni dışarı kaydırma; aktif fazda
+ // mevcut satırı göstergelerin altına al ve boşalan 14 px'i isim altında tut.
+ const dock=columns>0;
+ if(dock!==!!HC.lordPillarDock46){
+  const aff=$('#bbA'),head=$('#bbN');
+  if(aff&&head&&aff.parentNode===head.parentNode){
+   HC.lordPillarDock46=dock;
+   if(dock)head.parentNode.appendChild(aff);else head.after(aff);
+   setS('#bbN','paddingBottom',dock?'14px':'');
+   setS('#bbA','marginTop',dock?'4px':'');
+  }
+ }
  let tg=columns?lord:Z&&Z.bossE&&!Z.bossE.dead?Z.bossE:null;if(!tg&&Z){let bd=9;for(const e of Z.enemies)if(!e.dead&&(e.rar>=2)&&e.aggro){const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;tg=e;}}}
  if(tg){setS('#bb','display','block');$('#bb').classList.toggle('boss',tg.rar===3);setH('#bbN',hud09BossName(tg));setH('#bbA',columns?'<span style="display:inline-block;padding:0 5px;border-radius:2px;background:#171412ed;color:#f6e6c7;font:700 11px/14px var(--fb76),sans-serif">'+T16('Mühür sütunlarını yık','Break the seal pillars')+' · '+(lord.bm.pil.length-columns)+'/'+lord.bm.pil.length+'</span>':hud09BossAff(tg));
   const hf=(Math.max(0,tg.hp/tg.max)*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(HC.bbg||100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(Math.min(1,tg.ail.stunB)*100).toFixed(1)+'%');}else setS('#bb','display','none');
@@ -24343,6 +24353,7 @@ const EN12D={
 /* --- çeviri motoru --- */
 const ADJV12=new Set(Object.values(EN12D.adj));
 function trItemName12(n){if(LANG12!=='en'||!n)return n;const D=EN12D;let s=String(n);const star=s.startsWith('★ ')?'★ ':'';if(star)s=s.slice(2);
+ const tome=D.tomeName?.[s];if(tome)return star+tome;
  const sp=s.split(' ');if(sp.length===2&&D.rn1[sp[0]]&&D.rn2[sp[1]])return star+D.rn1[sp[0]]+' '+D.rn2[sp[1]];
  let adj='';if(sp.length>=2&&(D.adj[sp[0]]||ADJV12.has(sp[0]))&&!D.itW[sp[0]]||(sp.length>2&&D.adj[sp[0]])){adj=(D.adj[sp[0]]||sp[0])+' ';sp.shift();}
  const num=/^\d+$/.test(sp[sp.length-1])?' '+sp.pop():'';const w=sp.map(x=>D.itW[x]);if(w.some(x=>x==null))return star+(adj?adj+sp.join(' '):s);
@@ -62565,6 +62576,16 @@ const SLOP522=(()=>{
   armor:['Zırhı','Göğüslüğü','Plakası','Örtüsü','Yeleği','Siperi','Cübbesi'],
   belt:['Kuşağı','Kemeri','Tokası','Sargısı','Bağı','Kayışı','Çemberi']
  };
+ // Büyü kitabı adı silah ailesinden seçilir; Türkçe kanonik ad kayda yazılır.
+ const TOME_NOUNS={Yazması:'Manuscript',Mecmuası:'Compendium',Cildi:'Volume',Kodeksi:'Codex',Külliyatı:'Anthology',Kitabı:'Tome'};
+ const TOME_PREFIX={Kuzgun:'Raven',Demir:'Iron',Kuzey:'Northern',Bozkır:'Steppe',Fırtına:'Storm',Gece:'Night',
+  Ayaz:'Frost',Köz:'Ember',Sürgün:'Exile',Mühür:'Seal',Kaya:'Stone',Şafak:'Dawn',Girdap:'Maelstrom',
+  Kemik:'Bone',Derin:'Deep',Kasvet:'Gloom',Alaca:'Dusk',Zindan:'Crypt',Nöbet:'Vigil',Ocak:'Hearth'};
+ if(LANG12==='en'){
+  // Exact tome labels, without changing translations of unrelated item families.
+  EN12D.tomeName=Object.create(null);
+  for(const p of PRE)for(const n in TOME_NOUNS)EN12D.tomeName[p+' '+n]=TOME_PREFIX[p]+' '+TOME_NOUNS[n];
+ }
  const WEAPN={
   sword:['Kılıcı','Keskisi','Ağzı','Yaranı','Namlusu','Hükmü'],
   great:['Kılıcı','Yaranı','Hükmü','Ağzı','Biçicisi','Namlusu'],
@@ -62574,6 +62595,7 @@ const SLOP522=(()=>{
   hammer:['Balyozu','Çekici','Ezicisi','Darbesi','Örsü','Hükmü'],
   staff:['Asası','Sütunu','Kandili','Odağı','Gönderi','Nöbeti'],
   wand:['Değneği','Odağı','Kıvılcımı','İğnesi','Kandili','Sırçası'],
+  tome:Object.keys(TOME_NOUNS),
   bow:['Yayı','Kirişi','Menzili','Pençesi','Kanadı','Çengeli'],
   xbow:['Arbaleti','Makarası','Menzili','Sürgüsü','Tetikçisi','Atışı'],
   spear:['Mızrağı','Kargısı','Gönderi','Ucu','Saplaması','Nöbeti'],
