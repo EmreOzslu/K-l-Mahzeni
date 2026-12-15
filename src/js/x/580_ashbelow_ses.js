@@ -391,5 +391,10 @@ const SND580=(()=>{
    ready:b?[...b.pcm.keys()]:[],pending:b?.wait.size||0,bytes:b?.size||0,active:b?.playing.size||0,
    peak:b?.peak||0,held:b?.held||0,miss:b?.miss||0,skipped:b?.skipped||0,takes:{...b?.takes},count:{...b?.count}};
  }
- return {inspect,warm};
+ // Wounded survivors reuse the short, budgeted recoil and anger takes.
+ function wound(e,anger){
+  if(!real(e)||e.dead||e.hp<=0||!live()||(e.x-P.x)**2+(e.z-P.z)**2>169)return false;
+  return start(anger?'d14':'d13','voice');
+ }
+ return {inspect,warm,wound};
 })();

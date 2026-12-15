@@ -652,3 +652,4 @@
 | `x/601_kul_unutus.js` | 601 · Kül Yükü: unutan arayüz (Opus · 5 büyük gelişim, 3/5) | 3 |
 | `x/602_tepkili_patron.js` | 602 · Tepkili patronlar: dövüşte konuşan ve seni hatırlayan patronlar (Opus · 5 büyük gelişim, 4/5) | 6 |
 | `x/603_katmanli_muzik.js` | 603 · Katmanlı dinamik zindan müziği (Opus · 5 büyük gelişim, 5/5) | 6 |
+| `x/604_darbe_yarasi.js` | 604 · Enemy reaction direction, material and wound recovery. Presentation only. | 9 |
