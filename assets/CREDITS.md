@@ -6,6 +6,8 @@ Animasyon klipleri (assets/anim/*.json): Quaternius "adventurer" modelinin Walk/
 
 Beceri hareketleri (src/js/x/455_mocap_beceri.js): Mesh2Motion "human" klip kütüphanesinden (CC0, github.com/Mesh2Motion/mesh2motion-app) 17 klip tools/mocap_beceri455.py ile Kül Şövalyesi ve Fırtına Cadısı iskeletlerine aktarıldı, üst gövde yalnız. Kaynak GLB depoda yok, veri modülün içinde gömülü. Lisanslı veya ticari olmayan mocap verisi kullanılmadı. meshopt çözücü: three.js r147 örnekleri (MIT).
 
+Yüz hareket kaydı (src/js/x/588_mocap_yuz.js, assets/hareket/mocap588.bin): Kül Şövalyesi ve Fırtına Cadısı için 100'er klip tools/mocap_yuz588.py ile oyunun iskeletlerine aktarıldı, üst gövde yalnız; ham kayıt depoda yok. 134 klip CMU Graphics Lab Motion Capture Database'ten (mocap.cs.cmu.edu; veritabanının şartı: "This data is free for use in research and commercial projects worldwide." The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. BVH dönüşümü B. Hahne, cgspeed). 66 klip Mesh2Motion "human" kütüphanesinden (CC0, github.com/Mesh2Motion/mesh2motion-app). Kayıt listesi ve kaynak dosya özetleri: tools/mocap_yuz588.json ve docs/telif/mocap-yuz588.md.
+
 Dinlenme taşında oturma ve bağdaş (src/js/x/457_dinlenme_tasi.js): Mesh2Motion "human" kütüphanesinden "kneel" ve "meditate" klipleri (CC0, github.com/Mesh2Motion/mesh2motion-app) tools/mocap_dinlen457.py ile Kül Şövalyesi ve Fırtına Cadısı iskeletlerine tüm gövdeyle aktarıldı. Kaynak GLB depoda yok. Lisanslı veya ticari olmayan mocap verisi kullanılmadı.
 
 Dinlenme taşı müziği (assets/muzik/han457.mp3): proje için özgün, tools/han_muzik457.py ile prosedürel üretildi (G majör, 3/4 taverna ezgisi); dış örnek veya kayıt yok, serbestçe kullanılabilir.
@@ -71,6 +73,7 @@ Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir
 - `tex/rusty_metal_04_*.webp` · Poly Haven, CC0
 - `tex/velour_velvet_*.webp` · Poly Haven, CC0
 - `tex/wool_boucle_*.webp` · Poly Haven, CC0
+- `hareket/mocap588.bin` · CMU Graphics Lab Motion Capture Database (ticari kullanım serbest, kaynak gösterilir) ve Mesh2Motion (CC0) kayıtlarından tools/mocap_yuz588.py ile türetildi
 - `hero/*.glb` · MakeHuman/MPFB2 CC0 gövde + Blender'da üretilen zırh (tools/blender/sovalye.py, bekci.py, rahip.py, cadi.py, avci.py, arbalet.py, rahibe.py, dansci.py)
 
 Hareket Atölyesi (assets/hareket/*.json): Kafes Yemini sınıf paketinde mevcut rigler için hazırlanan proje içi prosedürel animasyon eğrileri. Mesh, ses veya yeni harici varlık içermez.

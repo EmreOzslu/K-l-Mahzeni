@@ -73,7 +73,7 @@ const MOCAP455={
  },
  clear(){this.cur=null;this.cast=null;},
  draw(K,u){
-  const B=this.bones(K),d=this.cur,f=d.f,n=MOCAP455_DATA.keys,m=B.length;if(!m)return;
+  const B=this.bones(K),d=this.cur,f=d.f,n=d.n||MOCAP455_DATA.keys,m=B.length;/* 588 klibinin anahtar sayısı kendinde */if(!m)return;
   const x=u*(n-1),i=Math.min(n-2,x|0),t=x-i,s=v=>v*v*(3-2*v);
   const w=d.w*s(Math.min(1,u/.16))*s(Math.min(1,(1-u)/.22));
   for(let j=0;j<m;j++){

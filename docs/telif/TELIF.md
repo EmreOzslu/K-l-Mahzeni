@@ -22,6 +22,12 @@ Risk: **yüksek** = yayın öncesi lisans şartı doğrulanmalı · **orta** = k
 | `assets/season/*.webp`, `assets/season/packed/*.webp` | 8 | 50_season, 49z_s1img | Sezon 1 tanıtım görseli, packed olanlar aynı görselin kopyası. | orta | Aynı. |
 | `assets/ui/esik.webp`, `assets/ui/kuzgun.webp` | 2 | 99_zz213_esik.css, 99_zz190_kuzgun.css | Giriş ekranı ve kuzgun bezemesi, kaynak yazılı değil. | orta | Aynı. |
 
+## Hareket kayıtları
+
+| Dosya | Adet | Kullanan | Kaynak ve lisans | Risk | Gereken |
+|---|---|---|---|---|---|
+| `assets/hareket/mocap588.bin` | 200 klip | 588_mocap_yuz (455 ve 498 üzerinden) | 134 klip CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu): "free for use in research and commercial projects worldwide"; yeniden satış yalnız ham veri için yasak, oyuna gömülü türetilmiş hareket serbest. Gösterilecek satır: "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217." 66 klip Mesh2Motion human kütüphanesi, CC0. Lisansı belirsiz veya ticari olmayan kayıt yok. | düşük | Oyunun künye ekranına CMU satırı eklenebilir (şart değil, veritabanı rica ediyor). |
+
 Meta veri: ses dışındaki 227 dosyanın hiçbirinde EXIF/XMP, araç adı veya telif satırı yok (temizlenmiş), bu yüzden kaynak yalnız proje sahibinden doğrulanabilir.
 
 ## Oyun metinleri
