@@ -205,6 +205,7 @@ await import('./first-five/check23.cjs');
 await import('./first-five/check1.cjs');
 await import('./frame-budget-checks.cjs');
 await import('./texture-scan-checks.mjs');
+await import('./glb-bounds-checks.mjs');
 await import('./cooldown-hud-checks.cjs');
 await import('./hud-orb-checks.cjs');
 

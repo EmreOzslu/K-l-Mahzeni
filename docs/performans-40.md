@@ -87,3 +87,9 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 
 - Aynı sahne turunda paylaşılan malzemenin doku alanları yalnız bir kez okunur. Gizli mesh ve çoklu malzemeler hâlâ taranır. İlk görülme ve yükleme sırası, shader derleme ve doku yükleme çağrıları korunur. Sonraki tur yeni ekipmanı ve yüklenmiş dokuları yeniden okur.
 - Depodaki Three r147 ile kurulan 2.701 nesnelik yerel sahnede paylaşımlı malzeme alanı okumaları 4.050 → 24; aynı 37 doku nesnesi aynı sırada. Ekipman değişimi, geç gelen doku, malzeme dizisi ve gizli mesh sınandı. Bu, yalıtılmış CPU taramasıdır; oyunun FPS’i veya shader derleme süresi iddiası değildir.
+
+
+### GLB modelinin yerleşim kutusu
+
+- Three r147'nin standart model yolunda kutu hesaplanırken aynı dünya dönüşümü iki kez yazılmıyor. SkinnedMesh, kamera ve özel dönüşüm kodu eski hesap yolunda kalır.
+- 180 model ağacında kutular, dönüşümler ve merkez/ölçek birebir aynı; gerçek GLTFLoader ile iki yerel GLB çeşidi ve model önbelleği de doğrulandı. 2.401 nesneli sentetik ölçümde matris çarpımları 4.800 → 2.400. Bu, toplam yükleme süresi veya fiziksel cihaz FPS ölçümü değildir.
