@@ -1,0 +1,35 @@
+name: Panel 626 sonda
+on:
+  push:
+    branches: ['claude/panel-626']
+  workflow_dispatch:
+concurrency:
+  group: panel626-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sonda:
+    strategy:
+      fail-fast: false
+      matrix:
+        surum: [onc, sonra]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROMIUM=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Sürüm seç
+        run: |
+          if [ "${{ matrix.surum }}" = onc ]; then git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/sonda.html
+          else python3 tools/build.py --check && git diff --exit-code --stat index.html && cp index.html /tmp/sonda.html; fi
+      - name: Panel sondası
+        run: timeout 2400 python3 -u tools/tests/panel626.py /tmp/sonda.html qa_out/panel626-${{ matrix.surum }} "${{ vars.PANEL626 }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with: { name: 'panel626-${{ matrix.surum }}', path: 'qa_out/', retention-days: 3 }
