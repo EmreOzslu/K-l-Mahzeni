@@ -53,7 +53,7 @@
 ## 41–50 · Mobil kullanım, şehir ve çevrimiçi güven
 41. [ ] Envanterde mobil başparmak mesafesinde giy-karşılaştır, nadirlik ve sırala akışını tek panelde kullan; mevcut filtre ve ayarları silme.
 42. [ ] Etkileşim, dash ve sosyal düğmenin kısa yatay ekranlarda yalnız görünümde değil temas alanında da çakışmadığını doğrula.
-43. [ ] Düşük canı HUD’ı büyütmeden bar kenarı, kısa darbe ve renk dışı simgeyle okunur kıl; azaltılmış hareket ayarı korunmalı.
+43. [x] Düşük canı HUD’ı büyütmeden bar kenarı, kısa darbe ve renk dışı simgeyle okunur kıl; azaltılmış hareket ayarı korunmalı.
 44. [ ] Bölge işlevlerini kuyu çevresine yığmak yerine mevcut tabela ve mahalle landmark’larıyla göster; isim kalabalığını artırma.
 45. [ ] Şehirdeki kullanıcı çekmecesini ilk beş işle sınırlı başlat ama her eski yolu arama veya alt kategoriden erişilebilir tut.
 46. [ ] Dokunma → klavye geçişinde hayalet basış, yarım kalan hareket ve kayıp odak testleri; tek fiziksel giriş çift komut üretmesin.
@@ -83,3 +83,6 @@
 
 - 07:00 · #30 takip: statik derleme ve iki web işi başarılı; açık demo SHA eşleşti. Mevcut Android kuralı statik onarımla kendiliğinden çalıştı; GitHub apk-latest etiketi `96536ab` ile eşleşti, Google Play yayını yapılmadı.
 - 07:00 · #43 · yerel test geçti: masaüstü can göstergesinde düşük/kritik durum etiketi ve kritik sınırda kesikli kenar. Azaltılmış harekette ekran nabzı gizli, işaret kalıcı. 32 eşik/dil/HUD durumu ve 568×255 Chromium görünümünde iki hareket tercihi geçti; fiziksel cihaz, tam oyun ve web yayını ayrı kontrollerdir. Yalnız web paketine uygulanır.
+
+- 07:30 · #43 · kapalı beta ve demo yayında: `1443204`, web CI #49459815480, demo SHA ve beta erişim koruması doğrulandı. APK bu turda değişmedi.
+- 07:30 · #39 · yerel test geçti: kilitli menü/istasyon için kısa tok ret, üç yetersiz kaynak yolunda ayrı iki ton ve mevcut sandık başarı sesi. Ücretsiz/harici kayıt eklenmedi; mana/Can harcaması, mesaj aralığı ve ses kapalıyken sessizlik korundu. Dinleme ve web yayını ayrı kontrollerdir.
