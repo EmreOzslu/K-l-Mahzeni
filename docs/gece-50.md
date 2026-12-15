@@ -28,7 +28,7 @@
 
 ## 21–30 · İlk beş mahzen ve tekrar oynanış
 21. [ ] Mahzen 1'de Thyra'nın tek eylemli yönlendirmesi; kuyu, ilk düşman ve çıkış hedefleri sırayla belirginleşsin.
-22. [ ] Mahzen 1'de iki sınıfın aynı odada farklı çözdüğü dövüş provası; boş ekran metni yerine iz ve ortam ipucu kullan.
+22. [x] Mahzen 1'de iki sınıfın aynı odada farklı çözdüğü dövüş provası; boş ekran metni yerine iz ve ortam ipucu kullan.
 23. [x] Erken sandık sonunda gerçekten giyilebilen başlangıç eşyası ve temiz karşılaştırma; ögeyi zorla giydirme.
 24. [x] Mahzen 2 ters kül ve siper seçimini ayır; zemin gürültüsünü azaltırken gerçek tehlike kenarını koru.
 25. [ ] Mahzen 2 sonundaki erişim panelinin yeni klasikte de yalnız kat tamamlanınca geldiğini test et; izin veya kayıt değiştirme.
@@ -108,3 +108,6 @@
 - 11:00 · #10 · Yerel kıyas kapısı eklendi: `python3 tools/perf_gate.py report.json`. En az üç aynı sahne çifti ve koşu başına 300 kare ister; sahne, ayarlar ve bitişteki canlı düşman sayısı farklıysa sonuç geçersizdir. Kare süresi p95/p99/en uzun ve 50 ms üstü kare oranını ayrı değerlendirir. Sekiz sentetik test geçti; önceki #01 ölçümü hâlâ sonuçsuz. Bu bir oyun performans artışı veya yayın değildir.
 
 - 11:30 · #22 · Bekçi açığı için zeminde düşük opaklıklı ayrı şekiller: Şövalye elmas, Cadı üçgen. İşaret düşmanın konumunu takip eder, uyarı alanı gibi parlamaz ve görüş/oda değiştiğinde temizlenir. Yerel davranış/geometri testleri ve eski sandık provası geçti. Web yayını bekleniyor; canlı görsel prova henüz yapılmadı.
+
+- 12:00 · #22 · Zemin işareti beta ve demoda yayınlandı: `cc7ca74`, CI #49498353224; canlı WebGL görüntü provası henüz yok.
+- 12:00 · #08 kısmi · Safari/WebAudio görünürlük olayı gelmeden sesi kesip geri verdiğinde oyun ses durumunu dinleyerek toparlanır. Aynı ses bağlamına tek dinleyici; değiştirilince eski dinleyici ve zamanlayıcı temizlenir. Sessiz ve arka plan sesi açılmaz. Dört yerel yaşam döngüsü testi geçti; fiziksel Safari ve diğer kaynakların dönüşü açık. Web yayını bekleniyor.
