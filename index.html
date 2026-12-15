@@ -40449,9 +40449,11 @@ function rim170(sh){if(MOBILE&&this.userData.ashChest170)sh.uniforms.starterRead
   if(gl_FrontFacing)totalEmissiveRadiance+=vec3(.095,.084,.067)*contrastRim610*rimMetal610*edge170*(.26+.74*key170);
   `:''}${MOBILE&&this.userData.ashChest170?`
   float crease170=1.-smoothstep(.045,.27,dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)));
-  float fold170=.22+.78*smoothstep(.05,.75,key170);
-  reflectedLight.indirectDiffuse+=vec3(.036,.043,.052)*crease170*fold170*starterRead170;
-  if(gl_FrontFacing)totalEmissiveRadiance+=vec3(.055,.061,.071)*starterRead170*edge170*(.25+.75*key170);
+  float fold170=.12+.88*smoothstep(.23,.82,key170);
+  // Slate-enamel light on the cloth's raised planes, not metalness or the stage exposure.
+  reflectedLight.directDiffuse*=mix(vec3(1.),vec3(.72,.91,1.07)*mix(.84,1.17,fold170),starterRead170);
+  reflectedLight.indirectDiffuse+=vec3(.023,.043,.066)*crease170*fold170*starterRead170;
+  if(gl_FrontFacing)totalEmissiveRadiance+=vec3(.063,.075,.092)*starterRead170*edge170*(.16+.84*key170);
   `:''}
  }
  `);}
