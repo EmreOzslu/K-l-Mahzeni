@@ -51,7 +51,7 @@
 | `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 39 |
 | `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 16 |
 | `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 39 |
-| `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 29 |
+| `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 28 |
 | `17_gfx.js` | GRAFİK 5 + MEKANİK 5 | 14 |
 | `18_km2.js` | KÜL MAHZENİ 2 · "Külden Doğan" dev yaması | 47 |
 | `19_ascend.js` | YÜCE USTALIKLAR: 40-100 her 10 seviye + İlah 1-9 her seviye, üstel büyüyen | 10 |
@@ -176,7 +176,7 @@
 | `99zzz_di15.js` | DI · Diablo Immortal esinli özellikler (docs/arsiv/fikir/DI50.md) | 5 |
 | `99zzz_di15b.js` | DI2 · savaş akışı (docs/arsiv/fikir/DI50.md) | 5 |
 | `99zzz_di15c.js` | DI3 · eşya ve build derinliği (docs/arsiv/fikir/DI50.md) | 10 |
-| `99zzz_di15d.js` | DI4 · zindan/etkinlik akışı (docs/arsiv/fikir/DI50.md) | 8 |
+| `99zzz_di15d.js` | DI4 · zindan/etkinlik akışı (docs/arsiv/fikir/DI50.md) | 7 |
 | `99zzz_di15e.js` | DI5 · beceri ve build gücü (docs/arsiv/fikir/DI50.md) | 10 |
 | `99zzz_di15f.js` | DI6 · uzun ömür (docs/arsiv/fikir/DI50.md) | 14 |
 | `99zzz_en12.js` | Alfa 1.2 · 20 yeni düşman türü — her biri kendi portresiyle (assets/ic12/en.webp), mevcut iskelet/YZ üstüne | 5 |
@@ -645,7 +645,7 @@
 | `x/593_duzen.js` | 593 · Panel düzeni: body.duz593 sınıfı (CSS 593_duzen.css), çanta ayrıntısına kapat düğmesi, sosyal rozeti minimap'e çakışmasız bağlama. | 3 |
 | `x/594_ashfive.js` | AshEngine III. Presentation is disposable. Conditions use the current dungeon | 16 |
 | `x/596_kafes_isciligi.js` | 596 · Kafes Ağzı: soğuk demir inişi ve Bekçi'nin sıcak fırın eşiği. | 15 |
-| `x/597_hask_odulu.js` | 597 · Kafes Ağzı'nın ilk zaferi: Hask → gerçek ganimet → açık iniş. Sunum dışında durum değiştirmez. | 8 |
+| `x/597_hask_odulu.js` | 597 · Kafes Ağzı: sandık ipucu ve açık iniş izi. Sunum dışında durum değiştirmez. | 4 |
 | `x/598_kafes_ritmi.js` | Kafes Ağzı · önce yürü, sonra karşılaş: ilk inişte rastgele pusu yok. | 1 |
 | `x/599_karsi_durus.js` | 599 · Karşı Duruş + Kül İnfazı (Opus · 5 büyük gelişim, 1/5) | 8 |
 | `x/600_kadim_ganimet.js` | 600 · Kadim ganimet: yapıya bakan düşüş + Hatıralı özellik (Opus · 5 büyük gelişim, 2/5) | 6 |
@@ -674,4 +674,5 @@
 | `x/624_yz_uyum.js` | 624 · Oyuncuya uyum: alışkanlık, sahte hamle, savunma, sinerji | 8 |
 | `x/625_yz_patron.js` | 625 · Öğrenen patron, faz kuralları, zekâ bütçesi | 6 |
 | `x/626_ash_well_route.js` | 626 · Kül Kuyusu: taş mühürlerle iniş, dünya kademesi ve haftalık Rekabet. | 60 |
+| `x/626_panel_sade.js` | 626 · Panel sadeliği: sekme şeridi taşmaz, telefonda okunur yazı, düzgün ayar satırları, | 5 |
 | `x/627_fps_kokten.js` | 627 · FPS kökten: yerinden oynamayan nesnenin matrisi her kare yeniden kurulmaz. | 1 |
