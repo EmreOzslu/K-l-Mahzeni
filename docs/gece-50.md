@@ -56,11 +56,11 @@
 43. [x] Düşük canı HUD’ı büyütmeden bar kenarı, kısa darbe ve renk dışı simgeyle okunur kıl; azaltılmış hareket ayarı korunmalı.
 44. [ ] Bölge işlevlerini kuyu çevresine yığmak yerine mevcut tabela ve mahalle landmark’larıyla göster; isim kalabalığını artırma.
 45. [ ] Şehirdeki kullanıcı çekmecesini ilk beş işle sınırlı başlat ama her eski yolu arama veya alt kategoriden erişilebilir tut.
-46. [ ] Dokunma → klavye geçişinde hayalet basış, yarım kalan hareket ve kayıp odak testleri; tek fiziksel giriş çift komut üretmesin.
+46. [~] Dokunma → klavye geçişinde hayalet basış, yarım kalan hareket ve kayıp odak testleri; tek fiziksel giriş çift komut üretmesin.
 47. [ ] Çevrimiçi listede mahzendeki oyuncu görünür ama davetsiz konumu/odasına erişilmez; liste ve geçiş durumunu iki istemcide izle.
 48. [ ] Geçici ağ kesintisinden sonra aynı bölge ve ekipman görünümü; eski dash, efekt ve kişi simgesi yeniden tetiklenmesin.
 49. [x] Sürüm bildirimi geldiğinde henüz kaydedilmemiş seansın üstüne yeniden yükleme yapma; güvenli devam/yükleme seçeneğini göster.
-50. [ ] Son turda mahzen geçişi, sandık, eşya giyme, sekme-ses, Google giriş ve iki istemcili şehir akışını kanıtlarıyla ayır; APK ve gerçek cihaz doğrulaması olmayanı açık bırak.
+50. [~] Son turda mahzen geçişi, sandık, eşya giyme, sekme-ses, Google giriş ve iki istemcili şehir akışını kanıtlarıyla ayır; APK ve gerçek cihaz doğrulaması olmayanı açık bırak.
 
 ## Yayın günlüğü
 
@@ -111,7 +111,7 @@
 
 - 11:30 · #22 · Bekçi açığı için zeminde düşük opaklıklı ayrı şekiller: Şövalye elmas, Cadı üçgen. İşaret düşmanın konumunu takip eder, uyarı alanı gibi parlamaz ve görüş/oda değiştiğinde temizlenir. Yerel davranış/geometri testleri ve eski sandık provası geçti. Web yayını bekleniyor; canlı görsel prova henüz yapılmadı.
 
-- 12:00 · #22 · Zemin işareti beta ve demoda yayınlandı: `cc7ca74`, CI #49498353224; canlı WebGL görüntü provası henüz yok.
+- 12:00 · #22 · Zemin işareti kapalı betada yayınlandı: `cc7ca74`; açık demo bu katmanı içermiyor, CI #49498353224; canlı WebGL görüntü provası henüz yok.
 - 12:00 · #08 kısmi · Safari/WebAudio görünürlük olayı gelmeden sesi kesip geri verdiğinde oyun ses durumunu dinleyerek toparlanır. Aynı ses bağlamına tek dinleyici; değiştirilince eski dinleyici ve zamanlayıcı temizlenir. Sessiz ve arka plan sesi açılmaz. Dört yerel yaşam döngüsü testi geçti; fiziksel Safari ve diğer kaynakların dönüşü açık. Web yayını bekleniyor.
 
 - 12:08 · #08 kısmi · WebAudio toparlanması beta dağıtımında doğrulandı; demodaki SHA eşleşmesi bu ses kodunu içermiyordu: `b530496`, CI #49502947486. Fiziksel Safari, F3 ve kontrol dönüşü maddeleri açık.
@@ -121,3 +121,6 @@
 - 12:30 · #50 kısmi doğrulama · Açık demo sürümü `4f4c9409`, anonim beta akışı 302 → giriş 200, korunan oyun kaynağı 401. Bu, hesapla oturum açma, iki gerçek istemci, APK veya fiziksel telefon testi değildir.
 
 - 12:35 · #08 kısmi · Açık demoda canlı HTML doğrudan incelendi: eski WebAudio kodu hâlâ kullanılıyordu. Yalnız ortak ses toparlama bloğu demo paketlemesine bağlandı; ilk iki kat, izinler, ses varlıkları ve kayıt anahtarları değiştirilmedi. Yerel yapı/gerileme testleri yapıldı; yayın ve gerçek Safari davranışı ayrı kontrollerdir.
+
+- Son tur · #08/#26 · Açık demo `dc2c3a83` HTML’sinde ortak ses toparlama kodu birebir ve tek kez bulunuyor. Mahzen 2 kapısı korunuyor, beta içeriği açık demoya taşınmadı. Mahzen 3 Tartıhane’nin son düzeltmesi kapalı beta dağıtımında doğrulandı (`a753c96b`, CI #49508605356).
+- Son tur · #46/#50 kısmi · `node tools/check_ashbelow_web.cjs` ile 30 Node sonucu ve 3 Python testi yeşil; 5 yeni girdi provası dokunma, klavye, kumanda, joystick ve arka plan temizliğini kapsıyor. Açık HTML’deki girdi ile ses modülleri ayrıca birebir eşleşti. Gerçek telefon, iOS ses dinleme, Google ile oturum ve gerçek iki kişili akış bu provanın dışında.
