@@ -673,3 +673,4 @@
 | `x/623_yz_algi.js` | 623 · Düşman algısı, pusu ve ortam | 6 |
 | `x/624_yz_uyum.js` | 624 · Oyuncuya uyum: alışkanlık, sahte hamle, savunma, sinerji | 8 |
 | `x/625_yz_patron.js` | 625 · Öğrenen patron, faz kuralları, zekâ bütçesi | 6 |
+| `x/626_ash_well_route.js` | 626 · Kül Kuyusu: taş mühürlerle iniş, dünya kademesi ve haftalık Rekabet. | 51 |

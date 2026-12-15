@@ -101,7 +101,7 @@ function seal18(z){if(!z||z.kind!=='dungeon'||z.kuyu||!z.floor)return;const H=h1
    if(NET&&NET.on&&!NET.host)setTimeout(()=>dpClient18(z),1250);}
   else if(z&&z.kind==='town'&&H.run&&prev&&prev.kind==='dungeon'){const R=H.run;H.run=null;setTimeout(()=>runSum18(R),900);}}catch(e){}return r;};}
 /* oda sahibi olmayan parti üyesi: dpCheck17 onları atlıyor; aynı kuralla puanı burada yaz */
-function dpClient18(z){try{if(!z||z.kind!=='dungeon'||z.kuyu||Z!==z)return;const D=dpX17(),s=dpOf17(z);if(s<=D.best)return;D.best=s;
+function dpClient18(z){try{if(!z||z.kind!=='dungeon'||z.kuyu||Z!==z)return;const D=dpX17(),s=dpOf17(z);if(s<=D.best)return;D.best=s;D.wf=z.floor;D.wt=P.tier||0;
  if(s>D.all){D.all=s;D.f=z.floor;D.t=P.tier||0;banner('Yeni Derinlik Rekoru',`${s} DP · ${mahzen17(z)} · parti ile`);try{sfx('streak');}catch(e){}}
  else msg(`<b style="color:#ffd070">Haftalık rekor</b> · ${s} DP`);try{save();}catch(e){}}catch(e){}}
 function runSum18(R){const D=dpX17();const da=D.all-R.a0,db=D.best-R.b0,min=Math.max(1,Math.round((Date.now()-R.t0)/60000));
