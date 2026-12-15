@@ -13,3 +13,7 @@ Hedef: hiçbir oyun sistemini kaldırmadan oyuncuya bulunduğu yerde bir sonraki
 3. Eşya: eski/yeni yan yana, gerçek özellik farkları ve mevcut tak/kilitle/parçala.
 4. Thyra: ilk beş dakika tek görev, atlama yolu, ayrıntılar taş ve defterde.
 5. Menü: Karakter, Sefer, Sosyal, Ayarlar; her iş tek ortak yüzey, ayrıntılı ayarlar kayıpsız.
+
+
+### 2a. Savaş sırasında ikincil bildirimler
+Normal görev tamamlandı ve haftalık ödül afişleri, hareketli çatışmada değil ortam sakinleşince sırayla gösterilir. Ödül, ses, can/mana, tehlike, beceri ve boss uyarıları değişmez. Ayrıntılı HUD doğrudan yolu korur. Sosyal panel bağımsızdır. Bu alt paket savaş HUD bölümünü tek başına kapatmaz.

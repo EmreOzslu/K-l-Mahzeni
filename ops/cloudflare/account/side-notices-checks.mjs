@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const src=fs.readFileSync(new URL('./side-notices.js',import.meta.url),'utf8');
+const make=vm.runInNewContext(src.split('\nconst ashSideNotices=')[0]+'\ncreateSideNotices');
+let t=0, log=[];
+const fake={mode:'play',player:{x:0,z:0},zone:{kind:'dungeon',enemies:[]}};
+const q=make({read:()=>fake,now:()=>t,emit:(a,b)=>log.push([a,b])});
+fake.zone.enemies=[{aggro:true,x:4,z:2}];q.action(fake.player);
+q.post('quest','reward');q.post('quest','reward');assert.deepEqual(log,[]);
+t=10000;q.tick();assert.deepEqual(log,[]);
+fake.zone.enemies[0].dead=true;q.shown();
+t=11400;q.tick();assert.deepEqual(log,[]);
+fake.panel=true;t=13000;q.tick();assert.deepEqual(log,[]);
+fake.panel=false;t=13300;q.tick();assert.deepEqual(log,[['quest','reward']]);
+fake.detailed=true;q.action(fake.player);q.post('manual','hud');assert.equal(log.at(-1)[0],'manual');
+fake.detailed=false;fake.hidden=true;q.post('late','old');fake.player={x:0,z:0};
+fake.hidden=false;t=20000;q.tick();assert.equal(log.length,2);
+q.action(fake.player);
+for(let i=0;i<8;i++)q.post('Q'+i,'text');
+fake.lang=false;
+for(let i=0;i<7;i++){t=24000+i*3000;q.tick();}
+assert.deepEqual(log.slice(2,8).map(x=>x[0]),['Q0','Q1','Q2','Q3','Q4','Q5']);
+assert.deepEqual(log.at(-1),['Quest updates','2 more updates · Check your quest log']);
+console.log('Side notices: live aggro, safety cooldown, open panel, detailed mode, character switch and queue cap passed.');

@@ -17,6 +17,7 @@ const mapBudget=fs.readFileSync(new URL('./map-budget.js',import.meta.url),'utf8
 const firstFive=['floor1','floor2','middle','floor5'].map(name=>fs.readFileSync(new URL('./first-five/'+name+'.js',import.meta.url),'utf8')).join('\n');
 // Authored early-floor beats reuse the existing seeded, host-authoritative plan.
 const curatedFloors=[["if(chance(.75)){take(o);const kind=pick(['iki','uzak','zaman']);","if(z.floor===3||chance(.75)){take(o);const kind=pick(['iki','uzak','zaman']);"],["if(c.kar&&chance(.2+.35*gd)){","if(c.kar&&(z.floor===4||chance(.2+.35*gd))){"],["if(heavy&&chance(.25+.2*gd)){","if(z.floor!==4&&heavy&&chance(.25+.2*gd)){"],["else if(chance(.2+.15*gd)){const o=free(o=>o.a>=60)[0];","else if(z.floor===4||chance(.2+.15*gd)){const o=free(o=>o.a>=60)[0];"],["if(chance(.45)){const o=pick(L);const q=o&&edgeSpot(z,o.r);","if(z.floor===3||z.floor===4||chance(.45)){const o=pick(L);const q=o&&edgeSpot(z,o.r);"]];
+const sideNotices=fs.readFileSync(new URL('./side-notices.js',import.meta.url),'utf8');
 const quietTown=fs.readFileSync(new URL('./quiet-town.js',import.meta.url),'utf8');
 const quietMenu=fs.readFileSync(new URL('./quiet-menu.js',import.meta.url),'utf8');
 const occlusionCutout=fs.readFileSync(new URL('./occlusion-cutout.js',import.meta.url),'utf8');
@@ -30,6 +31,10 @@ const once=(re,label)=>{const n=[...s.matchAll(new RegExp(re.source,re.flags.inc
 // Replace only the WebAudio lifecycle. Keep the game's graph, volume and track state.
 const oldWake=once(/const wake10=\{page:false,native:false,job:null,retry:0,attempts:0\};[\s\S]*?(?=\/\* ---------- boot ---------- \*\/)/,'WebAudio lifecycle');
 s=s.replace(oldWake[0],()=>audioWake+'\n');
+for(const needle of ["banner('Görev tamamlandı',esc(q.n.replace('{x}',q.x))+` · +${g} altın`);","banner('Haftalık görevler tamam','+30 Kül Kristali');"]){
+ if(s.split(needle).length!==2)throw new Error('Expected one secondary quest notice');
+ s=s.replace(needle,()=>needle.replace('banner(', 'ashSideNotices.post('));
+}
 const head=once(/<head\s*>/i,'head');const body=once(/<\/body>/i,'body end');
 if(/<script\b/i.test(s.slice(0,head.index+head[0].length)))throw new Error('Game script before save scoping bootstrap');
 for(const [search,label] of [[/\bfunction slotKey\(i\)/,'slotKey'],[/\bfunction showTitle\(/,'showTitle'],[/\bMODE='title'/,'title state'],[/\bid="bCont"/,'continue button']])if(!search.test(s))throw new Error('Missing '+label);
@@ -199,6 +204,6 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+'\n'+frameBudget+mapBudget+drawBudget+'\n'+firstFive+endGame[0]);
+`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+'\n'+frameBudget+mapBudget+drawBudget+'\n'+firstFive+'\n'+sideNotices+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))),{flag:'wx'});
