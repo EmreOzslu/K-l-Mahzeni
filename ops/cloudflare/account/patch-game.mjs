@@ -15,7 +15,7 @@ if(s.includes(before))throw new Error('Already integrated');
 const cfg=once(/const FB5=\{apiKey:'[^']*',projectId:'[^']*'\};/,'legacy Firebase configuration');
 s=s.replace(cfg[0],"const FB5={apiKey:'',projectId:''};");
 s=s.replace(head[0],head[0]+before+
- '<style id="kmMobileAutoTip">#labels .kmDistrictGuide{background:#18140eed!important;border:1px solid #9c83566b;border-inline-start:3px solid var(--kmDistrictTone,#aa8c5d);padding:4px 7px!important;border-radius:3px;color:#f5e8ca!important;line-height:1.25;text-shadow:0 1px 3px #000}#labels .kmDistrictGuide span{color:#e0c998!important}html body:is(.mob,.hud-mob) #xtip#xtip{display:none!important;pointer-events:none!important}@media (hover:none) and (pointer:coarse){html body #xtip#xtip{display:none!important;pointer-events:none!important}}</style>');
+ '<style id="kmMobileAutoTip">#labels .kmNpcName:not(.pl){filter:opacity(.8);transform-origin:50% 100%;}#labels .kmDistrictGuide{background:#18140eed!important;border:1px solid #9c83566b;border-inline-start:3px solid var(--kmDistrictTone,#aa8c5d);padding:4px 7px!important;border-radius:3px;color:#f5e8ca!important;line-height:1.25;text-shadow:0 1px 3px #000}#labels .kmDistrictGuide span{color:#e0c998!important}html body:is(.mob,.hud-mob) #xtip#xtip{display:none!important;pointer-events:none!important}@media (hover:none) and (pointer:coarse){html body #xtip#xtip{display:none!important;pointer-events:none!important}}</style>');
 // Brorest is a display name only: never use it as an account or save key.
 const start=once(/<div class="ov" id="startO">\s*<div>/,'main menu');
 s=s.replace(start[0],start[0]+'<span id="kmBrorest" style="position:fixed;top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));z-index:7;margin:0;padding:5px 8px;border:1px solid #ffffff26;border-radius:4px;background:#121514dd;color:#ded6bf;font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.09em;pointer-events:none">SUNUCU · BROREST</span>');
@@ -61,14 +61,25 @@ for(const [a,b] of [
  ['function signTex21(){if(SIGN21)return SIGN21;', 'function signTex21(){return kmTownSignAtlas()||unusedSignTex21();}\nfunction unusedSignTex21(){if(SIGN21)return SIGN21;'],
  ['const hw=.48,hh=.48,y=2.55','const hw=1.06,hh=.39,y=2.55'],
  ['uv.push(...U[k]);nor.push(sn*face,0,c*face);','uv.push(...U[face>0?k:[1,0,3,2][k]]);nor.push(sn*face,0,c*face);'],
- ["L.el.className='lbl npc';L.el.innerHTML=esc(L.t)", "L.el.className='lbl npc';if(L.kmGuide){L.el.classList.add('kmDistrictGuide');L.el.style.setProperty('--kmDistrictTone',L.kmTone);}L.el.innerHTML=esc(L.t)"]
+ ["L.el.className='lbl npc';L.el.innerHTML=esc(L.t)", "L.el.className='lbl npc';if(L.kmGuide){L.el.classList.add('kmDistrictGuide');L.el.style.setProperty('--kmDistrictTone',L.kmTone);}else if(kmIsNpcName(Z,L)){L.el.classList.add('kmNpcName');}L.el.innerHTML=esc(L.t)"]
 ]){
  if(s.split(a).length!==2)throw new Error('Town signage hook changed: '+a);
  s=s.replace(a,b);
 }
+const labelMove=once(/function labelPlace08\(el,x,y\)\{[^\n]+?\s*;\}/,'stable nameplate positioning');
+s=s.replace(labelMove[0],labelMove[0].replace('translate(-50%,-100%)`','translate(-50%,-100%)`+(el.classList.contains("kmNpcName")?" scale(.8)":"")'));
 // slotKey, SLOT and MODE are private to the enclosing game bundle.
 const endGame=once(/\n\}\)\(\);\s*<\/script>\s*<\/body>/i,'final game closure');
 s=s.replace(endGame[0],`
+function kmIsNpcName(z,l){
+ const name=String(l.t||'').trim();
+ if(!name||l.kmGuide||name.startsWith('Işınlanma Taşı')||name.startsWith('Teleport Stone'))return false;
+ return z.inter.some(it=>{
+  if(!['npc','npc2','npc3','selvi'].includes(it.kind)||Math.abs(it.x-l.x)>.9||Math.abs(it.z-l.z)>.9)return false;
+  const key=String(it.label||'').split(' · ')[0].trim();
+  return key.length>=3&&(name===key||name.includes(key)||key.includes(name));
+ });
+}
 if (!window.__kmVerifiedSaveScope) throw new Error('Missing verified save scope');
 // Move only after 73_front has established its menu wrapper.
 const roomLabel=document.getElementById('kmBrorest');
@@ -80,4 +91,3 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
 `+townNeighborhoods+sync+brorestGame+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,s,{flag:'wx'});
-

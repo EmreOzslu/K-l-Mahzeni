@@ -11,12 +11,12 @@
  const partyHas=i=>Object.values(NET.remote).some(r=>r.brorestId===i&&r.zk==='town'&&r.rig?.root.parent&&performance.now()-r.t<2000);
  const ident=s=>typeof s==='string'&&/^[a-f0-9-]{36}$/.test(s);
  const ui=document.createElement('section');ui.id='kmBrorestRoster';
- ui.style.cssText='position:fixed;top:max(3px,calc(env(safe-area-inset-top) - 2px));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px));z-index:94;pointer-events:none;width:86px;color:#e9dfca;font:600 11px/1.35 system-ui,sans-serif;';
+ ui.style.cssText='position:fixed;top:max(0px,calc(env(safe-area-inset-top) - 5.5px));right:calc(max(8px,env(safe-area-inset-right)) + clamp(68px,17vmin,116px) + 12.9px);z-index:94;pointer-events:none;width:86px;color:#e9dfca;font:600 11px/1.35 system-ui,sans-serif;';
  const summary=document.createElement('button');summary.id='kmBrorestToggle';summary.type='button';
  summary.setAttribute('aria-expanded','false');summary.setAttribute('aria-controls','kmBrorestPlayers');
  summary.style.cssText='display:grid;place-items:center;width:86px;height:44px;padding:0;cursor:pointer;user-select:none;pointer-events:auto;color:inherit;background:transparent;border:0;font:inherit;';
  const badge=document.createElement('span');badge.id='kmBrorestBadge';
- badge.style.cssText='box-sizing:border-box;width:86px;height:22px;border:1px solid #9c83556b;border-radius:6px;background:#161916ee;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;box-shadow:0 2px 9px #0006;pointer-events:none;';
+ badge.style.cssText='opacity:.85;box-sizing:border-box;width:86px;height:22px;border:1px solid #9c83556b;border-radius:6px;background:#161916ee;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;box-shadow:0 2px 9px #0006;pointer-events:none;';
  const dot=document.createElement('i');dot.id='kmBrorestDot';dot.setAttribute('aria-hidden','true');
  dot.style.cssText='width:6px;height:6px;border-radius:50%;background:#a69c88;flex:none;';
  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
