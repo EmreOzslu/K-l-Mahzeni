@@ -668,3 +668,8 @@
 | `x/618_skill_panel_layers.js` | 618 · Önce takılı beceriler, destekler ve açılmamış seçenekler gerektiğinde. | 3 |
 | `x/619_mobile_prop_focus.js` | 619 · Identify unopened loot by the lid and its catch, not a floating glow. | 4 |
 | `x/620_mobile_scene_grade.js` | 620 · All-device scene grade. Work in post-ACES linear light before sRGB | 3 |
+| `x/621_yz_temel.js` | 621 · Düşman YZ temeli (Emre, 15 Ara: "düşman yapay zekasını 20 büyük gelişmede uçur") | 8 |
+| `x/622_yz_taktik.js` | 622 · Düşman YZ taktikleri (621 Grup Beyni üstüne) | 11 |
+| `x/623_yz_algi.js` | 623 · Düşman algısı, pusu ve ortam | 6 |
+| `x/624_yz_uyum.js` | 624 · Oyuncuya uyum: alışkanlık, sahte hamle, savunma, sinerji | 8 |
+| `x/625_yz_patron.js` | 625 · Öğrenen patron, faz kuralları, zekâ bütçesi | 6 |
