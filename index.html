@@ -3490,6 +3490,38 @@ html body.duz593 #panel #pBody[data-settings537] .sub{margin-top:calc(16px / var
 html body.duz593 #hud #info::after{content:"";position:absolute;inset:calc(-12px / var(--pz,1))}
 html body.duz593 #kmBrorestBadge{transform:none!important}
 
+/* Cephanelik: tek giriş; açılan yuvalar aramadan ve toplu işlemlerden ayrı. */
+html body #panel[data-k02="inv"] #pBody>.arm15{
+ --a15:calc(1px / var(--pz,1));position:relative;min-width:0;overflow:visible!important;touch-action:manipulation!important}
+html body #panel[data-k02="inv"] #pBody>.arm15.armOpen15{z-index:12}
+html body #panel #pBody .arm15 #arm15toggle{
+ width:min(100%,calc(132 * var(--a15)));min-width:0!important;display:flex;justify-content:space-between;align-items:center;gap:calc(5 * var(--a15));white-space:nowrap}
+#panel #arm15toggle>span:first-child{overflow:hidden;text-overflow:ellipsis}
+#panel #arm15toggle[aria-expanded="true"]{border-color:#d7aa67;background:#35291c}
+#panel #arm15toggle[aria-expanded="true"]>span:last-child{transform:rotate(180deg)}
+html body #panel #pBody .arm15 #arm15pop{
+ display:grid;gap:calc(8 * var(--a15));position:absolute;top:calc(100% + 6 * var(--a15));left:0;
+ width:min(calc(284 * var(--a15)),calc((100vw - 24px) / var(--pz,1)));box-sizing:border-box;
+ max-height:calc((100vh - 108px) / var(--pz,1));max-height:calc((100dvh - 108px) / var(--pz,1));overflow:auto;
+ padding:calc(9 * var(--a15));border:1px solid #8d6d47;border-radius:7px;
+ background:linear-gradient(#29211a,#161310);color:#efd9b5;box-shadow:0 8px 24px #000b;overscroll-behavior:contain;z-index:2}
+html body #panel #pBody .arm15 #arm15pop[hidden]{display:none!important}
+#panel #arm15hint{margin:0;font:600 calc(12 * var(--a15))/1.3 system-ui,sans-serif;color:#e3cba1}
+#panel #arm15pop :is(.arm15slots,.arm15actions){display:grid;gap:calc(4 * var(--a15))}
+#panel #arm15pop .arm15slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+#panel #arm15pop .arm15actions{grid-template-columns:1fr 1fr}
+html body #panel #pBody .arm15 :is(#arm15toggle,#arm15pop .btn){
+ min-height:calc(44 * var(--a15))!important;min-width:0!important;
+ padding:calc(4 * var(--a15)) calc(7 * var(--a15))!important;font:650 calc(12 * var(--a15))/1.16 system-ui,sans-serif!important}
+html body #panel #pBody #arm15pop .arm15slots .btn{padding-inline:calc(2 * var(--a15))!important}
+#panel #arm15pop .arm15slots .btn :is(b,small){display:block}
+#panel #arm15pop .arm15slots small{font:500 calc(10 * var(--a15))/1.2 system-ui,sans-serif;color:#c5b59a}
+#panel #arm15pop .arm15slots .on small{color:#c6e9cb}
+html body #panel #pBody .arm15 .btn.dot15::after{
+ inset:calc(3 * var(--a15)) calc(3 * var(--a15)) auto auto!important;
+ width:calc(6 * var(--a15));height:calc(6 * var(--a15))}
+#panel .arm15 .btn:focus-visible{outline:2px solid #ffda96;outline-offset:-2px}
+
 /* ILK60 · konuşma kutusu açıkken üst şerit sadeleşir (telefon); sürüm düğmesi yalnız kalede */
 body.mob:has(#dlg.on:not(.thin146)) :is(#tut25,#lootlog,#mmw){opacity:0!important;pointer-events:none!important;transition:opacity .2s}
 
@@ -23894,7 +23926,7 @@ XTICK.push(()=>{const now=performance.now();if(now<XF15.t||!P||!P.eq||MODE!=='pl
  const cur={};for(const s in P.eq)cur[s]=P.eq[s];if(!XF15.m){XF15.m=cur;return;}
  for(const s in cur){const nu=cur[s],old=XF15.m[s];if(nu&&old&&nu!==old&&nu.kind==='gear'&&(old.q||0)>(nu.q||0)&&!old.cor&&!nu.cor&&(P.inv.includes(old)||(P.stash||[]).includes(old))&&!ARM15.busy){xfShow15(old,nu);break;}}XF15.m=cur;});
 /* --- #16 · Cephanelik: 4 yuva (kuşanım kimlikleri + beceri dizilimi); çanta ve (kasabada) zuladan kuşanır --- */
-const ARM15={save:false,busy:0};
+const ARM15={save:false,busy:0,open:false,shown:false};
 function armSave15(i){if(!P.arm15)P.arm15=[null,null,null,null];const eq={};for(const s in P.eq)if(P.eq[s])eq[s]=P.eq[s].id;P.arm15[i]={eq,load:(P.load||[]).slice(),t:Date.now()};msg(`Cephanelik ${i+1} kaydedildi`);try{save();}catch(e){}}
 function armLoad15(i){const a=P.arm15&&P.arm15[i];if(!a){msg(`Cephanelik ${i+1} boş · önce “Kaydet” seç`);return;}ARM15.busy=1;let miss=0,n=0;
  const src=()=>P.inv.concat(Z&&Z.kind==='town'&&P.stash?P.stash:[]);
@@ -23903,11 +23935,82 @@ function armLoad15(i){const a=P.arm15&&P.arm15[i];if(!a){msg(`Cephanelik ${i+1} 
  if(Array.isArray(a.load)&&a.load.every(k=>!k||SKILLS[k]))P.load=a.load.slice();
  calcStats();UPC.sig='';P.hp=Math.min(P.hp,ST.maxHp);XF15.m=null;ARM15.busy=0;try{eqLook();}catch(e){}try{save();}catch(e){}
  sfx('ui_tab');msg(`Cephanelik ${i+1} yüklendi · ${n} parça${miss?` · <b style="color:#ffb060">${miss} parça bulunamadı</b>`:''}`);renderPanel();}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-arm15]');if(!b||!P)return;e.stopPropagation();const v=b.dataset.arm15;
- if(v==='s'){ARM15.save=!ARM15.save;renderPanel();return;}const i=+v;if(ARM15.save){ARM15.save=false;armSave15(i);renderPanel();}else armLoad15(i);},true);
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='inv'){const pb=document.getElementById('pBody');if(pb&&!pb.querySelector('.arm15')){const d=document.createElement('div');d.className='arm15';
-  let h=`<span>Cephanelik</span>`;for(let i=0;i<4;i++){const a=P.arm15&&P.arm15[i];h+=`<button class="btn${a?' on':''}" data-arm15="${i}">${i+1}${a?'':' ·'}</button>`;}
-  h+=`<button class="btn${ARM15.save?' sv':''}" data-arm15="s">${ARM15.save?'Yuva seç…':'Kaydet'}</button>`;d.innerHTML=h;pb.prepend(d);}}}catch(e){}return r;};}
+function armMode15(d){
+ const b=d.querySelector('#arm15save');
+ b.classList.toggle('sv',ARM15.save);b.setAttribute('aria-pressed',String(ARM15.save));
+ b.textContent=ARM15.save?T16('Vazgeç','Cancel'):T16('Kaydet','Save');
+ d.querySelector('#arm15hint').textContent=ARM15.save?T16('Kaydetmek için bir yuva seç.','Choose a slot to save to.'):T16('Ekipman ve beceri dizilimleri','Equipment and skill presets');
+ for(const b of d.querySelectorAll('.arm15slots [data-arm15]')){
+  const i=+b.dataset.arm15+1,filled=b.classList.contains('on');
+  b.setAttribute('aria-label',ARM15.save?T16(i+'. yuvaya kaydet','Save to slot '+i):
+   T16('Yuva '+i+' · '+(filled?'Kayıtlı':'Boş'),'Slot '+i+' · '+(filled?'Saved':'Empty')));
+ }
+}
+function armOpen15(d,on){
+ ARM15.open=on;
+ if(!on)ARM15.save=false;
+ if(!d)return;
+ d.classList.toggle('armOpen15',on);d.querySelector('#arm15toggle').setAttribute('aria-expanded',String(on));
+ d.querySelector('#arm15pop').hidden=!on;armMode15(d);
+}
+function armClose15(restore=false){
+ if(!ARM15.open)return false;
+ const b=$('#arm15toggle');armOpen15(b?.parentElement,false);
+ if(restore&&PANEL==='inv')b?.focus({preventScroll:true});
+ return true;
+}
+const armFocused15=()=>!!document.activeElement?.closest('.arm15');
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('#arm15pop [data-arm15]');
+ if(!b||PANEL!=='inv'||!P||!ARM15.open)return;
+ e.stopPropagation();const v=b.dataset.arm15;
+ if(v==='s'){ARM15.save=!ARM15.save;armMode15(b.closest('.arm15'));return;}
+ const i=+v;if(!(i>=0&&i<4&&Number.isInteger(i)))return;
+ if(ARM15.save){ARM15.save=false;armSave15(i);renderPanel();}else armLoad15(i);
+},true);
+document.addEventListener('pointerdown',e=>{
+ if(ARM15.open&&!e.target.closest?.('.arm15'))armClose15(armFocused15());
+},true);
+function armScroll15(e){
+ if(ARM15.open&&e.target.closest?.('#panel')&&!e.target.closest('#arm15pop'))armClose15(armFocused15());
+}
+document.addEventListener('scroll',armScroll15,{capture:true,passive:true});
+document.addEventListener('wheel',armScroll15,{capture:true,passive:true});
+addEventListener('resize',()=>armClose15(armFocused15()),{passive:true});
+addEventListener('keydown',e=>{
+ if(PANEL!=='inv')return;
+ if(e.key==='Escape'&&armClose15(true)){e.preventDefault();e.stopImmediatePropagation();}
+ // Preserve focus traversal instead of the game's Tab-to-swap-panels binding.
+ else if(e.key==='Tab'&&e.target.closest?.('.arm15'))e.stopImmediatePropagation();
+},true);
+{const _cp=closePanel;closePanel=function(){
+ armClose15();ARM15.shown=false;return _cp.apply(this,arguments);
+};}
+{const _rp=renderPanel;renderPanel=function(){
+ const a=document.activeElement,keep=a?.closest('.arm15')?a.id:null,first=!ARM15.shown;
+ const r=_rp.apply(this,arguments);
+ if(PANEL!=='inv'){ARM15.open=ARM15.save=ARM15.shown=false;return r;}
+ const pb=$('#pBody');if(!pb||pb.querySelector('.arm15'))return r;
+ const d=document.createElement('div');d.className='arm15';
+ const title=T16('Cephanelik','Armory'),dot=kdxDot15()?' dot15':'';
+ let h=`<button type="button" class="btn${dot}" id="arm15toggle" aria-expanded="false" aria-controls="arm15pop"><span>${title}</span><span aria-hidden="true">▾</span></button>
+  <div id="arm15pop" role="group" aria-labelledby="arm15toggle" hidden><p id="arm15hint" role="status"></p><div class="arm15slots">`;
+ for(let i=0;i<4;i++){
+  const a=P.arm15?.[i],status=a?T16('Kayıtlı','Saved'):T16('Boş','Empty');
+  h+=`<button type="button" class="btn${a?' on':''}" id="arm15slot${i}" data-arm15="${i}"><b>${i+1}</b><small>${status}</small></button>`;
+ }
+ h+=`</div><div class="arm15actions"><button type="button" class="btn" id="arm15save" data-arm15="s">${T16('Kaydet','Save')}</button>
+   <button type="button" class="btn${dot}" id="arm15codex" data-kdxo15="1">${T16('Kodex','Codex')}</button></div></div>`;
+ d.innerHTML=h;pb.prepend(d);ARM15.shown=true;
+ const trigger=d.querySelector('#arm15toggle');
+ trigger.onclick=()=>armOpen15(d,!ARM15.open);
+ d.addEventListener('focusout',e=>{if(e.relatedTarget instanceof Node&&!d.contains(e.relatedTarget))armClose15();});
+ armOpen15(d,ARM15.open);
+ const old=keep&&document.getElementById(keep);
+ if(old&&(ARM15.open||old===trigger))old.focus({preventScroll:true});
+ else if(first&&document.activeElement===document.body&&typeof dev131==='function'&&dev131()==='kb')trigger.focus({preventScroll:true});
+ return r;
+};}
 
 /* ================= DI4 · zindan/etkinlik akışı (docs/arsiv/fikir/DI50.md) =================
    #25 günlük pano: mevcut 3 günlük görev (P.qd) bitince tek tıkla pano ödülü · #28 Lanetli Sandık (61_v15) kademesi Bronz/Gümüş/Altın + Altın bonusu
@@ -23970,8 +24073,7 @@ function kdxOpen15(){let e=document.getElementById('kdx15');if(!e){e=document.cr
    if(v==='x'){e.classList.remove('on');return;}if(v==='claim')brdClaim15();else if(v==='pas'){e.classList.remove('on');openPanel('pas');return;}else if(v==='season'&&typeof SEA15!=='undefined')SEA15.claim();kdxOpen15();});}
  e.innerHTML=`<div class="kh">KODEX · ilerleme<button class="btn" data-kdx15="x">✕</button></div>`+kdxRows15().map(r=>`<div class="kr"><div><b>${r[0]}</b> <span>${r[1]}</span><small>${r[2]}</small></div>${r[3]?`<button class="btn on" data-kdx15="${r[3]}">${r[3]==='claim'||r[3]==='season'?'Ödülü Al':r[3]==='climb'?'Başlat':'Git'}</button>`:''}</div>`).join('');e.classList.add('on');}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kdxo15]');if(!b)return;e.stopPropagation();closePanel&&closePanel();kdxOpen15();},true);
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='inv'){const a=document.querySelector('#pBody .arm15');if(a&&!a.querySelector('[data-kdxo15]')){const b=document.createElement('button');b.className='btn'+(kdxDot15()?' dot15':'');b.dataset.kdxo15='1';b.textContent='Kodex';a.appendChild(b);}}}catch(e){}return r;};}
-const BRD15={t:0,n:0};XTICK.push(()=>{const now=performance.now();if(now<BRD15.t||!P)return;BRD15.t=now+2000;if(brdReady15()&&!BRD15.n){BRD15.n=1;msg('<b style="color:#ffd070">Günlük görevler tamam</b> · Çanta → Kodex → Ödülü Al');}else if(!brdReady15())BRD15.n=0;});
+const BRD15={t:0,n:0};XTICK.push(()=>{const now=performance.now();if(now<BRD15.t||!P)return;BRD15.t=now+2000;if(brdReady15()&&!BRD15.n){BRD15.n=1;msg('<b style="color:#ffd070">Günlük görevler tamam</b> · Çanta → Cephanelik → Kodex → Ödülü Al');}else if(!brdReady15())BRD15.n=0;});
 
 /* ================= DI5 · beceri ve build gücü (docs/arsiv/fikir/DI50.md) =================
    #1 Nihai şarj (ULT15): temel saldırı vuruşlarıyla dolar, %100'de temel saldırı düğmesi parlar; sonraki temel saldırı 8 sn süper formu açar (+%20 hasar, +%20 saldırı hızı, havuzlu aura halkası)
