@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+const occlusionCutout=fs.readFileSync(new URL('./occlusion-cutout.js',import.meta.url),'utf8');
 const townNeighborhoods=fs.readFileSync(new URL('./town-neighborhoods.js',import.meta.url),'utf8');
 const sync=fs.readFileSync(new URL('./online-sync.js',import.meta.url),'utf8');
 const brorestGame=fs.readFileSync(new URL('./brorest-game.js',import.meta.url),'utf8');
@@ -68,6 +69,9 @@ for(const [a,b] of [
 }
 const labelMove=once(/function labelPlace08\(el,x,y\)\{[^\n]+?\s*;\}/,'stable nameplate positioning');
 s=s.replace(labelMove[0],labelMove[0].replace('translate(-50%,-100%)`','translate(-50%,-100%)`+(el.classList.contains("kmNpcName")?" scale(.8)":"")'));
+// Replace only the legacy obstruction aura; combat auras and rings are untouched.
+const oldAura=once(/\/\* Emre 2026-12-10: karakter bir nesnenin arkasında kalınca aura[\s\S]*?s\.position\.set\(P\.x\+v\.x,1\.05\+v\.y,P\.z\+v\.z\);\}catch\(e\)\{\}\}\);/,'legacy obstruction aura');
+s=s.replace(oldAura[0],'');
 // slotKey, SLOT and MODE are private to the enclosing game bundle.
 const endGame=once(/\n\}\)\(\);\s*<\/script>\s*<\/body>/i,'final game closure');
 s=s.replace(endGame[0],`
@@ -88,6 +92,6 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+townNeighborhoods+sync+brorestGame+endGame[0]);
+`+townNeighborhoods+sync+brorestGame+occlusionCutout+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,s,{flag:'wx'});
