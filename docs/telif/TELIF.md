@@ -40,6 +40,12 @@ Meta veri: ses dışındaki 227 dosyanın hiçbirinde EXIF/XMP, araç adı veya 
 
 Taranan diğer adlar (Tolkien, Warcraft, Witcher, Zelda, Souls, Star Wars, Pokémon vb.) oyun metinlerinde ve vikide geçmiyor.
 
+## Yeni eklenen, temiz
+
+| Dosya | Kaynak | Risk |
+|---|---|---|
+| `assets/muzik/kat603_0..3.mp3` | 603 katmanlı zindan müziği: `tools/katmanli_muzik603.py` ile NumPy + ffmpeg prosedürel, dış örnek veya kayıt yok. CREDITS Eşleme'de kayıtlı. Varsayılan "katmanlı" ayarında zindanda Suno parçalarının yerine çalar; "klasik" seçilirse eski parçalar döner. | yok |
+
 ## Sonraki adım
 
 Kaynağı bilinenler `assets/CREDITS.md` "## Eşleme" bölümüne yazılınca `tools/lisans.py` bu klasörleri kayıtlı sayar. Suno müzikleri için plan doğrulanmadan ticari yayın önerilmez.

@@ -12,6 +12,8 @@ Dinlenme taşında oturma ve bağdaş (src/js/x/457_dinlenme_tasi.js): Mesh2Moti
 
 Dinlenme taşı müziği (assets/muzik/han457.mp3): proje için özgün, tools/han_muzik457.py ile prosedürel üretildi (G majör, 3/4 taverna ezgisi); dış örnek veya kayıt yok, serbestçe kullanılabilir.
 
+Katmanlı zindan müziği (assets/muzik/kat603_0..3.mp3: keşif, gerilim, dövüş, patron): proje için özgün, tools/katmanli_muzik603.py ile prosedürel üretildi (re minör, 80 vuruş, 24 sn döngü); dış örnek veya kayıt yok, serbestçe kullanılabilir.
+
 105 ek prop (2026-11-30): Poly Haven CC0 modellerinin GitHub aynası (github.com/zuujis-cc0/polyhaven-models-*), gltf-transform ile sadeleştirildi (meshopt + webp).
 
 Kül Şövalyesi kahraman modeli (assets/hero/sovalye.glb, 2026-12-11): gövde MakeHuman/MPFB2 veri dosyalarından (makehuman-assets, CC0: base.obj, hedefler, game_engine iskeleti ve ağırlıkları); zırh, pelerin ve dokular Blender'da tools/blender/sovalye.py ile prosedürel olarak üretilip pişirildi (proje içi, CC0 gibi serbest).
@@ -29,6 +31,7 @@ Yazı tipi:
 - `intro/class-*.webp` · Proje için özgün, yapay zekâ destekli 2D sınıf resimleri
 - `intro/sea-rain-loop.mp3` · Proje içi prosedürel yağmur ve deniz; dış örnek yok
 - `muzik/han457.mp3` · Proje için özgün, tools/han_muzik457.py ile prosedürel; dış örnek yok
+- `muzik/kat603_*.mp3` · Proje için özgün, tools/katmanli_muzik603.py ile prosedürel (4 katmanlı zindan müziği); dış örnek yok
 - `intro/ship2-*.webp` · Kül Denizi için özgün, yapay zekâ destekli çevre resimleri
 Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir; yeni varlık eklerken buraya satır ekle.
 - `*.glb` · Poly Haven, CC0
