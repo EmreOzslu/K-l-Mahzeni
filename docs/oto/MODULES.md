@@ -637,3 +637,4 @@
 | `x/586_duello.js` | 586 · Düello. Yalnız yerel, tek oyunculu mahzen. Kayıt ve düşman şeması değişmez. | 9 |
 | `x/587_momentum.js` | AshEngine · yük aktarımı. Son GLB pozu ile el/iz örneklemesi arasında. | 5 |
 | `x/588_mocap_yuz.js` | 588 · Kül Şövalyesi ve Fırtına Cadısı için 100'er hareket kaydı: 70 dövüş, 30 diğer. | 27 |
+| `x/589_storm.js` | 589 · Fırtına Cadısı. Mocap üstüne hazırlık ve karşı ağırlık. | 6 |
