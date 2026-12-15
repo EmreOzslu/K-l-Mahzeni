@@ -8,7 +8,7 @@
 03. [ ] Kasaba → mahzen → kasaba turunu on kez tekrarla; biriken geometri, doku ve olay dinleyicilerini sahipliğine göre ayır ve sızıntıyı düzelt.
 04. [ ] Aynı malzeme ve programın ön ısınma tekrarlarını temizle; ilk beceride oluşan uzun kare artarsa adayı tut.
 05. [ ] Gölgeler/efektler için GPU yükü ile oyun mantığı CPU yükünü ayrı ölç; aynı görünümü koruyan çizim isteği tekrarlarını azalt.
-06. [~] Ekran çözünürlük yöneticisinin hızlı ileri-geri salınımını sınırlı ve simüle edilebilir bırak; manuel kaliteyi ve görünür uyarıları koru.
+06. [x] Ekran çözünürlük yöneticisinin hızlı ileri-geri salınımını sınırlı ve simüle edilebilir bırak; manuel kaliteyi ve görünür uyarıları koru.
 07. [ ] Görünmeyen ekipman ikonlarını açılışta çözme; çanta açılışında ilk görünür satırın gecikmesini ayrıca test et.
 08. [ ] Alt sekmeden dönünce bütün kaynakları bir kareye yığmadan toparla; F3, ses ve kontrollerin dönmesini test et.
 09. [ ] Düşük bellek ve yavaş bağlantıda bölge açılışı sırasında en fazla bir aktif yük zinciri olsun; yeni istek eski bölgeye yazamasın.
@@ -59,7 +59,7 @@
 46. [ ] Dokunma → klavye geçişinde hayalet basış, yarım kalan hareket ve kayıp odak testleri; tek fiziksel giriş çift komut üretmesin.
 47. [ ] Çevrimiçi listede mahzendeki oyuncu görünür ama davetsiz konumu/odasına erişilmez; liste ve geçiş durumunu iki istemcide izle.
 48. [ ] Geçici ağ kesintisinden sonra aynı bölge ve ekipman görünümü; eski dash, efekt ve kişi simgesi yeniden tetiklenmesin.
-49. [ ] Sürüm bildirimi geldiğinde henüz kaydedilmemiş seansın üstüne yeniden yükleme yapma; güvenli devam/yükleme seçeneğini göster.
+49. [~] Sürüm bildirimi geldiğinde henüz kaydedilmemiş seansın üstüne yeniden yükleme yapma; güvenli devam/yükleme seçeneğini göster.
 50. [ ] Son turda mahzen geçişi, sandık, eşya giyme, sekme-ses, Google giriş ve iki istemcili şehir akışını kanıtlarıyla ayır; APK ve gerçek cihaz doğrulaması olmayanı açık bırak.
 
 ## Yayın günlüğü
@@ -70,4 +70,6 @@
 - 04:52 · #01 · deneniyor · [tools/perf_compare60.py](../tools/perf_compare60.py) yerel demo çiftinde eklendi. İlk çift Mahzen 1’e girdi ve iki tarafta 60 ek düşman açtı; kısa SwiftShader örnekleri p99 karşılaştırması için yetersiz. Düzen, başlangıç düşman sayısı ve çizim ayarları eşit değilse sonuç kıyas sayılmaz. Üç sıralaması dengeli tam tekrar henüz açık; canlı sürüm değişikliği değildir.
 
 - 05:00 · #01 · bloklu: aynı seed 55 ile harita karması ve başlangıç düşman sayısı farklı çıktı; kısa p99 provası geçersiz. Sırayı durdurmadan #06 ele alındı.
-- 05:00 · #06 · test geçti: Android Otomatik profilinde aynı piksel oranına yapılan üç sahte yükseltme sıfırlandı; gerçek iniş/çıkış, küresel yük ve 90 Hz eşikleri eşdeğer. Fiziksel cihaz ölçümü yok; yalnız kapalı beta yayın doğrulaması bekleniyor.
+- 05:00 · #06 · test geçti: Android Otomatik profilinde aynı piksel oranına yapılan üç sahte yükseltme sıfırlandı; gerçek iniş/çıkış, küresel yük ve 90 Hz eşikleri eşdeğer. Fiziksel cihaz ölçümü yok. `63062f6`, web CI #49443651809 başarılı, demo SHA eşleşti.
+
+- 05:30 · #49 · test geçti: sürüm bildirimi oynanırken devam etmeye izin veriyor; yükleme, karakter seçimi, açık sistem diyaloğu ve bekleyen cihaz kaydında yenileme engellendi. Görünür ana menü ve oyuncunun açık onayı birlikte gerekiyor; önce yerel 12 durum doğrulandı. Kayıt mantığı ve erişim düzeni değişmedi. #16 mevcut ADIM561 zaten iniş geçişi içeriyor; hareketi yeniden değiştirmeden önce gerçek iskelette karşılaştırma gerekli, bu turda yeni animasyon diye sayılmadı.
