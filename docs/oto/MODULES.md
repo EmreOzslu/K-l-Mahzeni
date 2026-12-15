@@ -667,4 +667,4 @@
 | `x/617_clear_game_home.js` | 617 · Oyun menüsü: bir sonraki hedef ve dört doğrudan iş, tam katalog ikinci görünümde. | 6 |
 | `x/618_skill_panel_layers.js` | 618 · Önce takılı beceriler, destekler ve açılmamış seçenekler gerektiğinde. | 3 |
 | `x/619_mobile_prop_focus.js` | 619 · Identify unopened loot by the lid and its catch, not a floating glow. | 4 |
-| `x/620_mobile_scene_grade.js` | 620 · Small-screen scene grade. Work in post-ACES linear light before sRGB | 3 |
+| `x/620_mobile_scene_grade.js` | 620 · All-device scene grade. Work in post-ACES linear light before sRGB | 3 |

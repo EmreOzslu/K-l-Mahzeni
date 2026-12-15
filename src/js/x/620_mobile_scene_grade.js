@@ -1,4 +1,4 @@
-/* 620 · Small-screen scene grade. Work in post-ACES linear light before sRGB
+/* 620 · All-device scene grade. Work in post-ACES linear light before sRGB
    encoding and fog, equally for direct Android, the existing 138 pass and
    desktop composer. No extra target, texture lookup, sharpening pass or CSS. */
 const READ620=(()=>{
@@ -28,7 +28,7 @@ const READ620=(()=>{
   lib.uniforms.ashGrade620={value:gain};
   lib.fragmentShader='uniform vec2 ashGrade620;\n'+lib.fragmentShader.replace(anchor,anchor+tweak);
  }
- const enabled=()=>SET.read620==null?MOBILE&&!TV10:SET.read620===true;
+ const enabled=()=>SET.read620==null||SET.read620===true;
  let active=false;
  const original=renderer.render;
  renderer.render=function(sc,cam){
