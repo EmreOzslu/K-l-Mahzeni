@@ -5,6 +5,9 @@ function labelText(it){if(it.kind==='gear'&&it.unid)return it.rar===4?'Eşsiz '+
 function groundLabel(o,text,cls){const el=document.createElement('div');el.className='lbl '+cls;el.textContent=text;
  el.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(dist(o.x,o.z,P.x,P.z)<1.6)pickup(o,true);else if(ev.pointerType==='mouse'||dist(o.x,o.z,P.x,P.z)<14)walkToGround(o);else msg('Çok uzak');});LBL.appendChild(el);o.el=el;}
 function popIn(o,h){o.vy=R(3,4.5);o.y=.6;o.h=h||0;}
+/* Ganimet kaynağı yalnız eşya gerçekten zemine konurken okunur; kayda yazılmaz. */
+let wardenDropOrigin08=null;
+function withWardenDropOrigin08(origin,fn){const previous=wardenDropOrigin08;wardenDropOrigin08=origin;try{return fn();}finally{wardenDropOrigin08=previous;}}
 function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=lerp(z,P.z,.5);}const g=new THREE.Group();const col=it.kind==='support'?0x5fe0c8:it.kind==='charm'?0x9fe8ff:it.kind==='waystone'?0xb0c8d8:RCOL[it.rar];
  const b=mesh(RG.box,mkMat(col,{e:col,ei:.35,nomap:1}),g,0,.08,0,it.kind==='gear'?.3:.22,.1,it.kind==='gear'?.42:.22);b.rotation.y=R(0,3);
  if(it.kind!=='gear'||it.rar>0){const my=it.rar===5;const op=it.rar>=3?.75:.42;const bm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,my?9:it.rar>=3?3:1.6,6,1,true),fadeMat(my?0x0e7a60:col,my?.32:op));bm.userData.own=1;bm.position.y=my?4.5:it.rar>=3?1.5:.8;bm.scale.set(my?3:it.rar>=3?2.4:1.2,1,my?3:it.rar>=3?2.4:1.2);g.add(bm);g.userData.bm=bm;}
@@ -12,7 +15,9 @@ function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=le
  const dr=it.kind==='gear'?it.rar:it.kind==='waystone'?2:1;sfx('drop'+dr);
  if(it.kind==='gear'&&it.rar>=3){rumble(.3,.9,160);setTimeout(()=>rumble(.8,.3,220),200);}
  if(it.rar===5&&it.kind==='gear')myDropFx(x,z);else if(it.rar===4&&it.kind==='gear'){msg('<span class="r4">Eşsiz eşya düştü!</span>');shake(.25);flashFx(x,1.5,z,0xd4a35a,2.5,.5);}else if(it.rar===3&&it.kind==='gear'){msg('<span class="r3">Efsanevi eşya düştü!</span>');shake(.2);flashFx(x,1.5,z,0xff8a24,2.5,.5);}
- if(it.kind==='gear'&&it.rar>=3)for(let i=0;i<qn(24);i++)PA.emit(x,.2,z,R(-1,1),R(3,7),R(-1,1),R(.8,1.4),R(.08,.16),hexArr(RCOL[it.rar]),4,1,0);}
+ if(it.kind==='gear'&&it.rar>=3)for(let i=0;i<qn(24);i++)PA.emit(x,.2,z,R(-1,1),R(3,7),R(-1,1),R(.8,1.4),R(.08,.16),hexArr(RCOL[it.rar]),4,1,0);
+ const src=wardenDropOrigin08;
+ if(src?.z===Z&&src.p===P&&it.kind==='gear')ON.emit('wardenChestLoot',Z,src.ch,it);}
 // Direct placement for a guaranteed milestone. Regular loot still uses the full filter chain.
 const dropMilestone469=dropItem;
 // 562 · Ground currency: quieter at a glance, distinct rare silhouettes.
@@ -202,13 +207,15 @@ function lidOpen(it){const lid=it.g.userData.lid;addFx(new THREE.Object3D(),.45,
 function addGuardChest(z,x,y){if(!z||z!==Z)return;if(blocked(x,y,.4)){x=lerp(x,P.x,.4);y=lerp(y,P.z,.4);}const g=chestMesh(false);g.scale.setScalar(1.25);g.position.set(x,0,y);z.group.add(g);
  const L={x,y:1,z:y,c:0xffc050,i:2.2,r:6};z.lights.push(L);if(typeof addZoneLight==='function')addZoneLight(L);ringFx(x,y,0xffc050,.3,2.4,.6);flashFx(x,.8,y,0xffd080,3,.3);sfx('drop3');
  z.inter.push({kind:'gchest',x,z:y,r:1.7,label:'Bekçi Sandığı',g,act:function(){openGuardChest(this);}});}
-function openGuardChest(it){it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
+function openGuardChest(it){const wasSealed=Z.exitIt?.hidden===true&&!it.used,src=wasSealed&&Z.hand557===1&&Z.floor===1?{z:Z,p:P,ch:it}:null;it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
  const ex=Z.exitIt;if(ex){ex.hidden=false;ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0x3fe0cc,.3,3,.8);}
  P.keys=(P.keys||0)+1;
  if(lordStopsDescent46(Z))banner(T16('Kat Anahtarı','Floor Key')+' · +1',lordGateStep46(Z));
  else banner('Kat Anahtarı','Alt katın mührü kırıldı · +1 Mühür Anahtarı ('+P.keys+')');
- const n=chance(.35)?2:1;for(let i=0;i<n;i++)after(.2+i*.18,()=>{const it2=makeGear(Z.alvl,Math.max(1,rollRarity(.9)));it2.bound=1;dropItem(it2,it.x+R(-1,1),it.z+R(.4,1.3));});
- dropGold(Math.round(R(25,45)*(1+Z.alvl*.5)),it.x+R(-.6,.6),it.z+.9);if(chance(.7))dropCur(rollCurrency(),it.x,it.z+1);save();}
+ const n=chance(.35)?2:1;for(let i=0;i<n;i++)after(.2+i*.18,()=>{const it2=makeGear(Z.alvl,Math.max(1,rollRarity(.9)));it2.bound=1;
+  const x=it.x+R(-1,1),z=it.z+R(.4,1.3);if(src)withWardenDropOrigin08(src,()=>dropItem(it2,x,z));else dropItem(it2,x,z);});
+ dropGold(Math.round(R(25,45)*(1+Z.alvl*.5)),it.x+R(-.6,.6),it.z+.9);if(chance(.7))dropCur(rollCurrency(),it.x,it.z+1);save();
+ if(src&&ex&&!ex.hidden)ON.emit('wardenChestOpen',Z,it);}
 function addVault(z,x,y){const g=chestMesh(false);g.scale.setScalar(1.55);g.position.set(x,0,y);z.group.add(g);
  const rn=new THREE.Mesh(FXG.plane,propMats().rune.clone());rn.material.color.setHex(0x3fe0ff);rn.material.opacity=.55;rn.rotation.x=-Math.PI/2;rn.position.set(x,.03,y);rn.scale.setScalar(3.4);z.group.add(rn);z.anim.push({t:'rot',o:rn});
  z.lights.push({x,y:1,z:y,c:0x3fc0ff,i:1.8,r:6});

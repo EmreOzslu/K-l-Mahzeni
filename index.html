@@ -6625,6 +6625,59 @@ body.town60 #labels .lbl.npc.hl126:not(.pl){
  #slotO .slh button{grid-column:2;grid-row:1/span 2}
 }
 
+/* 597 · Quiet bronze wayfinding: one status, no hit targets or panel. */
+#hask-payoff597{
+ position:fixed;z-index:7;pointer-events:none;left:50%;top:max(14vh,calc(env(safe-area-inset-top) + 34px));
+ transform:translateX(-50%);width:min(365px,62vw);box-sizing:border-box;padding:11px 16px 11px 48px;
+ border:1px solid #876747;border-block-color:#a67c4e #624729;border-radius:2px;
+ background:linear-gradient(100deg,#251910f7,#141113f9 62%,#20170ff5);
+ box-shadow:0 5px 18px #090504a0,inset 0 0 0 2px #21160e;
+ color:#f2dfbf;text-align:left;
+}
+#hask-payoff597[hidden],#hask-payoff597 [hidden]{display:none!important}
+#hask-payoff597::after{
+ content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;
+ background:linear-gradient(transparent,#e5a568,transparent);
+}
+#hask-payoff597 .hp597Seal{
+ position:absolute;top:12px;left:10px;width:29px;height:29px;color:#c79362;
+}
+#hask-payoff597 .hp597Seal svg{display:block;width:100%;height:100%}
+#hask-payoff597 .hp597Copy{min-width:0}
+#hask-payoff597 .hp597Eyebrow{
+ display:block;font:700 9px/1.2 var(--fb76,system-ui),sans-serif;letter-spacing:.17em;color:#d5af82;
+}
+#hask-payoff597 b{
+ display:block;margin-top:3px;color:#ffe3b6;font:700 clamp(17px,2vw,23px)/1.15 var(--ft76,Georgia),serif;
+}
+#hask-payoff597 .hp597Hint{
+ display:block;margin-top:3px;font:500 12px/1.25 var(--fb76,system-ui),sans-serif;color:#efd8bb;
+}
+#hask-payoff597 .hp597Loot{
+ display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;column-gap:8px;
+ margin-top:7px;padding-top:6px;border-top:1px solid #a77948a0;
+}
+#hask-payoff597 .hp597Loot i{
+ display:grid;place-items:center;width:28px;height:28px;border-radius:2px;
+ border:1px solid var(--hp597Rarity,#d5af82);color:var(--hp597Rarity,#d5af82);background:#100d0c;
+}
+#hask-payoff597 .hp597Loot i :is(svg,img){display:block;width:24px;height:24px;object-fit:contain}
+#hask-payoff597 :is(strong,small){display:block;font:600 12px/1.2 var(--fb76,system-ui),sans-serif;overflow-wrap:anywhere}
+#hask-payoff597 strong{color:#fff1da}
+#hask-payoff597 small{margin-top:2px;font-size:10px;font-weight:500;color:#e3c5a1}
+#hask-payoff597[data-phase][data-quiet="0"]{animation:hp597In .26s ease-out both}
+@keyframes hp597In{from{opacity:.12;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+body:is(.pan14,.pnlo10,.cin27,.shipTake176,.km-landscape-blocked) #hask-payoff597{visibility:hidden}
+@media(max-height:450px),(max-width:760px){
+ #hask-payoff597{width:min(272px,56vw);top:max(12vh,calc(env(safe-area-inset-top) + 26px));padding:7px 10px 7px 36px}
+ #hask-payoff597 .hp597Seal{top:8px;left:7px;width:22px;height:22px}
+ #hask-payoff597 b{font-size:15px}
+ #hask-payoff597 .hp597Eyebrow{font-size:8px}
+ #hask-payoff597 .hp597Hint,#hask-payoff597 strong{font-size:11px}
+ #hask-payoff597 .hp597Loot{margin-top:5px;padding-top:4px}
+}
+@media(prefers-reduced-motion:reduce){#hask-payoff597[data-phase]{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -14573,6 +14626,9 @@ function labelText(it){if(it.kind==='gear'&&it.unid)return it.rar===4?'Eşsiz '+
 function groundLabel(o,text,cls){const el=document.createElement('div');el.className='lbl '+cls;el.textContent=text;
  el.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(dist(o.x,o.z,P.x,P.z)<1.6)pickup(o,true);else if(ev.pointerType==='mouse'||dist(o.x,o.z,P.x,P.z)<14)walkToGround(o);else msg('Çok uzak');});LBL.appendChild(el);o.el=el;}
 function popIn(o,h){o.vy=R(3,4.5);o.y=.6;o.h=h||0;}
+/* Ganimet kaynağı yalnız eşya gerçekten zemine konurken okunur; kayda yazılmaz. */
+let wardenDropOrigin08=null;
+function withWardenDropOrigin08(origin,fn){const previous=wardenDropOrigin08;wardenDropOrigin08=origin;try{return fn();}finally{wardenDropOrigin08=previous;}}
 function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=lerp(z,P.z,.5);}const g=new THREE.Group();const col=it.kind==='support'?0x5fe0c8:it.kind==='charm'?0x9fe8ff:it.kind==='waystone'?0xb0c8d8:RCOL[it.rar];
  const b=mesh(RG.box,mkMat(col,{e:col,ei:.35,nomap:1}),g,0,.08,0,it.kind==='gear'?.3:.22,.1,it.kind==='gear'?.42:.22);b.rotation.y=R(0,3);
  if(it.kind!=='gear'||it.rar>0){const my=it.rar===5;const op=it.rar>=3?.75:.42;const bm=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,my?9:it.rar>=3?3:1.6,6,1,true),fadeMat(my?0x0e7a60:col,my?.32:op));bm.userData.own=1;bm.position.y=my?4.5:it.rar>=3?1.5:.8;bm.scale.set(my?3:it.rar>=3?2.4:1.2,1,my?3:it.rar>=3?2.4:1.2);g.add(bm);g.userData.bm=bm;}
@@ -14580,7 +14636,9 @@ function dropItem(it,x,z){if(!Z)return;if(blocked(x,z,.2)){x=lerp(x,P.x,.5);z=le
  const dr=it.kind==='gear'?it.rar:it.kind==='waystone'?2:1;sfx('drop'+dr);
  if(it.kind==='gear'&&it.rar>=3){rumble(.3,.9,160);setTimeout(()=>rumble(.8,.3,220),200);}
  if(it.rar===5&&it.kind==='gear')myDropFx(x,z);else if(it.rar===4&&it.kind==='gear'){msg('<span class="r4">Eşsiz eşya düştü!</span>');shake(.25);flashFx(x,1.5,z,0xd4a35a,2.5,.5);}else if(it.rar===3&&it.kind==='gear'){msg('<span class="r3">Efsanevi eşya düştü!</span>');shake(.2);flashFx(x,1.5,z,0xff8a24,2.5,.5);}
- if(it.kind==='gear'&&it.rar>=3)for(let i=0;i<qn(24);i++)PA.emit(x,.2,z,R(-1,1),R(3,7),R(-1,1),R(.8,1.4),R(.08,.16),hexArr(RCOL[it.rar]),4,1,0);}
+ if(it.kind==='gear'&&it.rar>=3)for(let i=0;i<qn(24);i++)PA.emit(x,.2,z,R(-1,1),R(3,7),R(-1,1),R(.8,1.4),R(.08,.16),hexArr(RCOL[it.rar]),4,1,0);
+ const src=wardenDropOrigin08;
+ if(src?.z===Z&&src.p===P&&it.kind==='gear')ON.emit('wardenChestLoot',Z,src.ch,it);}
 // Direct placement for a guaranteed milestone. Regular loot still uses the full filter chain.
 const dropMilestone469=dropItem;
 // 562 · Ground currency: quieter at a glance, distinct rare silhouettes.
@@ -14770,13 +14828,15 @@ function lidOpen(it){const lid=it.g.userData.lid;addFx(new THREE.Object3D(),.45,
 function addGuardChest(z,x,y){if(!z||z!==Z)return;if(blocked(x,y,.4)){x=lerp(x,P.x,.4);y=lerp(y,P.z,.4);}const g=chestMesh(false);g.scale.setScalar(1.25);g.position.set(x,0,y);z.group.add(g);
  const L={x,y:1,z:y,c:0xffc050,i:2.2,r:6};z.lights.push(L);if(typeof addZoneLight==='function')addZoneLight(L);ringFx(x,y,0xffc050,.3,2.4,.6);flashFx(x,.8,y,0xffd080,3,.3);sfx('drop3');
  z.inter.push({kind:'gchest',x,z:y,r:1.7,label:'Bekçi Sandığı',g,act:function(){openGuardChest(this);}});}
-function openGuardChest(it){it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
+function openGuardChest(it){const wasSealed=Z.exitIt?.hidden===true&&!it.used,src=wasSealed&&Z.hand557===1&&Z.floor===1?{z:Z,p:P,ch:it}:null;it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
  const ex=Z.exitIt;if(ex){ex.hidden=false;ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0x3fe0cc,.3,3,.8);}
  P.keys=(P.keys||0)+1;
  if(lordStopsDescent46(Z))banner(T16('Kat Anahtarı','Floor Key')+' · +1',lordGateStep46(Z));
  else banner('Kat Anahtarı','Alt katın mührü kırıldı · +1 Mühür Anahtarı ('+P.keys+')');
- const n=chance(.35)?2:1;for(let i=0;i<n;i++)after(.2+i*.18,()=>{const it2=makeGear(Z.alvl,Math.max(1,rollRarity(.9)));it2.bound=1;dropItem(it2,it.x+R(-1,1),it.z+R(.4,1.3));});
- dropGold(Math.round(R(25,45)*(1+Z.alvl*.5)),it.x+R(-.6,.6),it.z+.9);if(chance(.7))dropCur(rollCurrency(),it.x,it.z+1);save();}
+ const n=chance(.35)?2:1;for(let i=0;i<n;i++)after(.2+i*.18,()=>{const it2=makeGear(Z.alvl,Math.max(1,rollRarity(.9)));it2.bound=1;
+  const x=it.x+R(-1,1),z=it.z+R(.4,1.3);if(src)withWardenDropOrigin08(src,()=>dropItem(it2,x,z));else dropItem(it2,x,z);});
+ dropGold(Math.round(R(25,45)*(1+Z.alvl*.5)),it.x+R(-.6,.6),it.z+.9);if(chance(.7))dropCur(rollCurrency(),it.x,it.z+1);save();
+ if(src&&ex&&!ex.hidden)ON.emit('wardenChestOpen',Z,it);}
 function addVault(z,x,y){const g=chestMesh(false);g.scale.setScalar(1.55);g.position.set(x,0,y);z.group.add(g);
  const rn=new THREE.Mesh(FXG.plane,propMats().rune.clone());rn.material.color.setHex(0x3fe0ff);rn.material.opacity=.55;rn.rotation.x=-Math.PI/2;rn.position.set(x,.03,y);rn.scale.setScalar(3.4);z.group.add(rn);z.anim.push({t:'rot',o:rn});
  z.lights.push({x,y:1,z:y,c:0x3fc0ff,i:1.8,r:6});
@@ -18470,7 +18530,7 @@ XTICK.push(dt=>{if(!Z||!Z.w1||!P||P.dead||guestNet())return;W1T+=dt;
  if(W1T<.25)return;const step=W1T;W1T=0;
  for(const e of Z.enemies){if(e.dead||!e.aggro||e.ally)continue;const d=dist(e.x,e.z,P.x,P.z);
   /* ağır gövde: okunabilir yer sarsıntısı */
-  if(!e.boss&&((e.d.sc||1)>=1.25||e.d.ai==='slammer'||e.rar>=2)&&d<4.5){e.w1s=(e.w1s==null?R(2,4):e.w1s)-step;if(e.w1s<=0&&!(e.ail&&(e.ail.frozen>0||e.ail.stunned>0))){e.w1s=R(6,8);const tx=e.x+(P.x-e.x)*.55,tz=e.z+(P.z-e.z)*.55;tele({shape:'circle',x:tx,z:tz,r:2.2,delay:.95,dmg:e.dmg*1.7,el:e.d.el||'phys',own:'e',src:e,col:0xff6a20,cancelOnDeath:1,onRes:()=>{shake(.25);smoke(tx,.2,tz,10,[.25,.2,.15],1,.8);sfx('slam');}});}}
+  if(!haskOwns557(Z,e)&&!e.boss&&((e.d.sc||1)>=1.25||e.d.ai==='slammer'||e.rar>=2)&&d<4.5){e.w1s=(e.w1s==null?R(2,4):e.w1s)-step;if(e.w1s<=0&&!(e.ail&&(e.ail.frozen>0||e.ail.stunned>0))){e.w1s=R(6,8);const tx=e.x+(P.x-e.x)*.55,tz=e.z+(P.z-e.z)*.55;tele({shape:'circle',x:tx,z:tz,r:2.2,delay:.95,dmg:e.dmg*1.7,el:e.d.el||'phys',own:'e',src:e,col:0xff6a20,cancelOnDeath:1,onRes:()=>{shake(.25);smoke(tx,.2,tz,10,[.25,.2,.15],1,.8);sfx('slam');}});}}
   /* şaman: yakındakileri iyileştirir, önce onu öldür */
   if(e.role==='saman'){e.w1h=(e.w1h==null?3:e.w1h)-step;if(e.w1h<=0){e.w1h=5;ringFx(e.x,e.z,0x6aff8a,.3,6,.6);let k=0;for(const o of Z.enemies)if(!o.dead&&o!==e&&dist(o.x,o.z,e.x,e.z)<6&&o.hp<o.max){o.hp=Math.min(o.max,o.hp+o.max*.1);k++;sparks(o.x,1.4,o.z,[[.4,1,.5]],5,2,.4,.1);}if(k&&chance(.4))msg('<b style="color:#6aff8a">Şaman</b> sürüyü iyileştiriyor — önce onu indir');}}}
  /* patron sahnesi */
@@ -56337,8 +56397,9 @@ const CAD418=(()=>{
   return out;
  }
  function later(fn,it,x,z){
-  const paid=contract>0,owner=P,zone=Z;
-  return ()=>{if(!paid&&target(it)&&(P!==owner||Z!==zone))return;return emit(fn,it,x,z,paid);};
+  const paid=contract>0,owner=P,zone=Z,source=wardenDropOrigin08;
+  return ()=>{if(!paid&&target(it)&&(P!==owner||Z!==zone))return;
+   return source?withWardenDropOrigin08(source,()=>emit(fn,it,x,z,paid)):emit(fn,it,x,z,paid);};
  }
  return {ready,emit,later,fixed,announce};
 })();
@@ -66037,19 +66098,215 @@ function guard557(z,B){const e=spawnEnemy(z,B.t,B.x,B.z,2,{hpMul:B.hp});if(!e)re
  /* rastgele seçkin ekleri yok: dövüş elle yazıldı */
  if(e.aff.includes('hiz'))e.spd/=1.45;if(e.aff.includes('dirc'))for(const k in e.res)e.res[k]-=35;e.aff=[];
  e.guard=1;e.k557=z.floor;e.name=B.n;e.champ=B.n;if(e.rig)e.rig.root.scale.setScalar(1.35);e.r*=1.3;e.dmg*=1.15;e.xpm=(e.xpm||1)*3;e.face=0;
+ if(haskSolo557(z))e.tm.w=Infinity;
  z.g557={e,B,ph:0,cd:2.5,st:0,x0:e.x,z0:e.z,spd0:e.spd,t:0,alt:0,cw:0,rg:0,rain:0,bellA:0,spin:0};
  z.labels.push({x:B.x,y:3.4,z:B.z,t:'☠ '+B.n,sub:B.sub});return e;}
+/* Hask's first-floor solo encounter: one fixed warning, a readable release, then a punish.
+   Keep the established party patterns and guard identity, stat/XP table and chest contract. */
+const HASK557={
+ rift:{act:'haskRift557',wind:1.12,open:1.56,m:1.17,col:0xff5d37},
+ sweep:{act:'haskSweep557',wind:1.02,open:1.44,m:1.04,col:0xff7648},
+ bell:{act:'haskBell557',wind:1.28,open:2.16,m:1.10,col:0xff8550},
+ ash:{act:'haskAsh557',wind:1.16,open:1.52,m:.87,col:0xff6944}
+};
+ANIMS.haskRift557=[
+ [0,{}],[.24,{aL:-1.22,aR:-1.6,chX:-.09,lg:.07,hd:-.10,e:'out'}],
+ [.61,{aL:-2.62,aR:-2.86,chX:-.15,chY:.12,lg:.13,hd:-.13}],
+ [.68,{aL:.52,aR:.62,chX:.57,chY:-.09,lg:.29,hd:.20,e:'snap'}],
+ [1,{aL:.35,aR:.46,chX:.39,lg:.23,hd:.17}]
+];
+ANIMS.haskSweep557=[
+ [0,{}],[.23,{aR:-1.75,aRz:-.63,aL:-.84,aLz:.42,chY:.54,sp:.20,lg:.13,e:'out'}],
+ [.61,{aR:-2.18,aRz:-.88,aL:-.62,chX:.10,chY:.68,sp:.23,lg:.15}],
+ [.68,{aR:.62,aRz:.56,aL:-1.21,chX:.27,chY:-.60,sp:-.20,lg:.23,e:'snap'}],
+ [1,{aR:.38,aRz:.26,aL:-.72,chX:.25,chY:-.30,lg:.19}]
+];
+ANIMS.haskBell557=[
+ [0,{}],[.30,{aL:-1.68,aR:-.80,aLz:.72,chY:.21,lg:.12,e:'out'}],
+ [.61,{aL:-2.48,aR:-.62,aLz:.75,chX:-.12,chY:.38,lg:.14,hd:-.20}],
+ [.68,{aL:.52,aR:.18,aLz:.50,chX:.46,chY:-.22,lg:.26,hd:.18,e:'snap'}],
+ [1,{aL:.30,aR:.18,chX:.34,lg:.20}]
+];
+ANIMS.haskAsh557=[
+ [0,{}],[.28,{aL:-1.58,aR:-1.44,aLz:.49,aRz:-.46,chX:-.10,e:'out'}],
+ [.61,{aL:-1.92,aR:-2.02,aLz:.64,aRz:-.60,chX:-.11,hd:-.15}],
+ [.68,{aL:-.74,aR:-.56,aLz:.39,aRz:-.33,chX:.30,lg:.18,e:'snap'}],
+ [1,{aL:-.44,aR:-.37,chX:.31,lg:.17}]
+];
+ANIMS.haskOpen557=[
+ [0,{aL:.31,aR:.40,chX:.42,lg:.22,hd:.18}],
+ [.24,{aL:-.56,aR:.37,chX:.40,chY:.11,lg:.25,hd:.22,e:'out'}],
+ [.72,{aL:-.49,aR:.33,chX:.36,chY:.10,lg:.22,hd:.16}],
+ [1,{aL:.08,aR:.10,chX:.06,lg:.05,e:'in'}]
+];
+function haskSolo557(z){return !!(z?.hand557&&z.floor===1&&!NET.on&&SET.hask557!==false);}
+function haskOwns557(z,e){return !!e&&haskSolo557(z)&&z.g557?.e===e&&!z.g557.legacy557;}
+function clearHaskWarn557(z,H){
+ const o=H.warn;if(!o)return;H.warn=null;
+ const i=z.tele.indexOf(o);if(i<0)return;
+ z.tele.splice(i,1);o.g?.parent?.remove(o.g);
+ o.g?.traverse(m=>{if(m.material)m.material.dispose();if(m.userData.own&&m.geometry)m.geometry.dispose();});
+}
+function clearHask557(z,G){
+ const H=G.hask557;if(!H)return;
+ clearHaskWarn557(z,H);
+ if(H.mark){H.mark.parent?.remove(H.mark);H.mark.children[0]?.material?.dispose();}
+ G.hask557=null;G.e.act=null;G.e.onAct=null;G.e.hitAt=null;
+}
+function haskMarker557(e){
+ // A broken brass latch close to Hask, never a screen overlay or a floor hazard.
+ const mark=new THREE.Group();
+ mark.name='Hask · açık muhafaza';mark.position.set(0,2.23,.26);
+ const metal=new THREE.MeshBasicMaterial({color:0xffe1a5,transparent:true,opacity:.86});
+ for(const side of[-1,1]){
+  const p=new THREE.Mesh(RG.box,metal);p.position.set(side*.16,-side*.045,0);
+  p.rotation.z=side*.46;p.scale.set(.21,.062,.10);mark.add(p);
+ }
+ e.rig.root.add(mark);return mark;
+}
+function haskReady557(){return{mode:'ready',left:1.48,seen:0,warn:null,mark:null,countered:false,stamp:0};}
+function haskOpen557(G,interrupted){
+ const H=G.hask557,e=G.e;if(!H||e.dead||P.dead)return;
+ H.mode='open';H.left=interrupted ? .92 : HASK557[H.kind].open;H.countered=false;
+ enemyAct(e,'haskOpen557',H.left);e.hitAt=2;e.onAct=null;
+ if(!H.mark)H.mark=haskMarker557(e);
+ H.mark.visible=true;
+}
+function haskLane557(z,x,y,a){
+ const dx=Math.sin(a),dz=Math.cos(a),max=9.2;
+ for(let d=.55;d<max;d+=.44){
+  if(cellAt(z,Math.floor(x+dx*d),Math.floor(y+dz*d))!==0)return Math.max(0,d-.28);
+ }
+ return max;
+}
+function haskChoose557(G,d){
+ const f=G.e.hp/G.e.max,H=G.hask557;
+ if(G.ph===0&&f<=.65)return'bell';
+ if(G.ph===1&&f<=.35)return'ash';
+ if(H.seen===0)return'rift';
+ if(G.ph===2&&H.seen%3===2)return'ash';
+ return d<=4.15&&H.seen%2===1?'sweep':'rift';
+}
+function haskCast557(z,G,kind){
+ const H=G.hask557,e=G.e,D=HASK557[kind],A=z.arena;
+ const x=e.x,y=e.z,a=Math.atan2(P.x-x,P.z-y),sx=Math.sin(a),sz=Math.cos(a);
+ let w;
+ if(kind==='rift'){
+  const len=haskLane557(z,x,y,a);if(len<1.25)return false;
+  w={shape:'line',x,z:y,ang:a,len,w:1.42};
+ }else if(kind==='sweep'){
+  w={shape:'cone',x,z:y,ang:a,arc:1.96,r:4.2};
+ }else if(kind==='bell'){
+  w={shape:'ring',x,z:y,r:5.55,r2:1.88};
+ }else{
+  // A real ground mark: stationary from the first frame, with space to step off it.
+  const dx=P.x-A.x,dz=P.z-A.z,d=Math.hypot(dx,dz),max=A.r-1.4,k=d>max?max/d:1;
+  w={shape:'circle',x:A.x+dx*k,z:A.z+dz*k,r:1.45};
+ }
+ H.mode='wind';H.kind=kind;H.seen++;
+ e.face=a;enemyAct(e,D.act,D.wind/.67);e.onAct=null;e.hitAt=2;
+ H.stamp=e.actStamp;
+ if(kind==='bell'){G.bellA=.24;sfx('chain');}
+ H.warn=tele({...w,delay:D.wind,dmg:e.dmg*D.m,el:kind==='ash'?'fire':'phys',own:'e',src:e,col:D.col,
+  cancelOnDeath:true,los545:true,sx545:x,sz545:y,stamp545:H.stamp,onRes:()=>{
+   H.warn=null;
+   if(Z!==z||G.hask557!==H||e.dead||P.dead)return;
+   if(e.actStamp!==H.stamp||!e.act||e.ail.frozen>0||e.ail.stunned>0){haskOpen557(G,true);return;}
+   if(kind==='bell'){
+    G.ph=1;toll557(z,G,true);
+   }else if(kind==='ash'){
+    G.ph=2;fireBurst(w.x,.14,w.z,.62);sfx('fire');
+   }else{
+    sfx('slam');shake(kind==='rift'?.24:.15);
+    const reach=kind==='rift'?Math.min(w.len,4.5):2.35;
+    for(let i=1;i<=3;i++){
+     const k=i*reach/3,px=x+sx*k,pz=y+sz*k;
+     if(!blocked(px,pz,.18))smoke(px,.10,pz,LOW?2:3,null,.26,.55,.28);
+    }
+   }
+   haskOpen557(G,false);
+  }});
+ return true;
+}
+{
+ const old=basicAI;
+ basicAI=function(e,dt,d,dx,dz,slow){
+  const z=Z,G=z?.g557;if(!haskOwns557(z,e))return old.apply(this,arguments);
+  const H=G.hask557;if(!G.st||!H)return 0;
+  if(H.mode==='wind'){
+   // Keep torso/weapon over the announced footprint; hard control still interrupts.
+   e.kb[0]=0;e.kb[1]=0;
+  }
+  if(e.act&&H.mode!=='ready')e.actT=Math.min(e.actDur,e.actT+dt);
+  if(H.mode!=='ready')return 0;
+  e.face=Math.atan2(dx,dz);const vis=d<12&&losClear(e.x,e.z,P.x,P.z);
+  if(d>2.75&&d>0.001){
+   const speed=e.spd*slow*(G.ph===2?1.10:1);
+   chase(e,dx,dz,d,Math.min(d-2.7,speed*dt),vis);return speed;
+  }
+  return 0;
+ };
+}
+function playHask557(z,G,dt){
+ const e=G.e,H=G.hask557||(G.hask557=haskReady557());
+ if(H.mode==='wind'){
+  if(!H.warn||e.actStamp!==H.stamp||!e.act||e.ail.frozen>0||e.ail.stunned>0){
+   clearHaskWarn557(z,H);haskOpen557(G,true);
+  }return;
+ }
+ H.left-=dt;
+ if(H.mode==='open'){
+  if(H.left>0)return;
+  H.mode='ready';H.left=G.ph===2?.55:.69;if(H.mark)H.mark.visible=false;e.act=null;e.hitAt=null;return;
+ }
+ if(H.left>0||e.ail.frozen>0||e.ail.stunned>0)return;
+ const d=dist(e.x,e.z,P.x,P.z);if(d>9.0||!losClear(e.x,e.z,P.x,P.z))return;
+ if(!haskCast557(z,G,haskChoose557(G,d)))H.left=.28;
+}
+{
+ const old=dealHit;
+ dealHit=function(e,s,m,o){
+  const z=Z,G=z?.g557,H=G?.hask557;
+  if(!e||G?.e!==e||!haskSolo557(z)||H?.mode!=='open'||H.left<=0||!s?.key||s.cosm||s.call||e.dead||P.dead)
+   return old.apply(this,arguments);
+  const r=old.call(this,e,s,(m||1)*1.22,o);
+  if(r>0&&!H.countered){
+   H.countered=true;sfx('clang');
+   sparks(e.x,1.34,e.z,[[1,.82,.48]],LOW?5:9,2.85,.27,.075);
+  }
+  return r;
+ };
+}
+
 const free557=e=>(!e.act||e.actT>=e.actDur)&&!(e.ail&&(e.ail.frozen>0||e.ail.stunned>0));
 function start557(z,G){const e=G.e,B=G.B;G.st=1;G.t=0;G.cd=2.2;e.aggro=true;try{aggro(e);}catch(_){}z.bossE=e;
  if(!NET.on&&!z.sealed&&dist(P.x,P.z,z.arena.x,z.arena.z)<z.arena.r-1)try{bossSeal(z);}catch(_){}
- try{bossCard(B.n,B.sub,B.col);}catch(_){}say(B.n,[B.say],'#'+B.col.toString(16).padStart(6,'0'));}
-function reset557(z,G){const e=G.e;G.st=0;G.ph=0;G.cd=2.5;G.cw=0;G.rg=0;G.rain=0;
+ if(haskSolo557(z)){G.hask557=haskReady557();sfx('chain');}
+ else try{bossCard(B.n,B.sub,B.col);}catch(_){}
+ say(B.n,[B.say],'#'+B.col.toString(16).padStart(6,'0'));}
+function reset557(z,G){const e=G.e;clearHask557(z,G);G.st=0;G.ph=0;G.cd=2.5;G.cw=0;G.rg=0;G.rain=0;
  if(z.sealed){for(const i of z.sealed)z.grid[i]=0;for(const m of z.sealM||[])z.group.remove(m);z.sealed=null;z.sealM=null;document.body.classList.remove('bossroom');}
  if(z.bossE===e)z.bossE=null;e.hp=e.max;e.aggro=false;e.x=G.x0;e.z=G.z0;e.spd=G.spd0;}
 /* Hask: yer yarığı ve şok halkası; %65'te çan çalar, lahitler açılır; %35'te kül yağar */
-function toll557(z,G){const e=G.e;sfx('bell');G.bellA=1;try{ringFx(35.5,12.4,0xffc070,.5,9,1.2);}catch(_){}shake(.5);bigMsg('ÇAN ÇALDI','#ffc070');say(G.B.n,['Kalkın! Kapıyı tutun!'],'#ff6a4a');
+function toll557(z,G,staged=false){const e=G.e;sfx('bell');G.bellA=1;
+ if(!staged){try{ringFx(35.5,12.4,0xffc070,.5,9,1.2);}catch(_){}shake(.5);bigMsg('ÇAN ÇALDI','#ffc070');say(G.B.n,['Kalkın! Kapıyı tutun!'],'#ff6a4a');}
  for(const L of z.lid557||[]){if(L.open)continue;L.open=1;let t=0;const g=L.g,x0=g.position.x;z.an557.push(dt=>{t=Math.min(1,t+dt/.8);g.position.x=x0+L.d*.85*t;g.rotation.y=L.d*.35*t;g.position.y=.76-.1*t;if(t>=1)return false;});smoke(L.x,.6,20.5,8,0x8a8070,.8,1,.5);}
- after(.8,()=>{if(Z!==z||e.dead)return;for(const L of z.lid557||[])for(const[t,dz]of[['zombie',-.8],[L.d<0?'zombie':'gravedog',.8]]){const p=freeSpot(z,L.x-L.d*1.3,20.5+dz);const m=spawnEnemy(z,t,p.x,p.z,0,{summon:1,aggro:1});if(m)sparks(p.x,.4,p.z,[[.8,.7,.5]],10,2,.5,.08);}sfx('summon');});}
+ const H=G.hask557;
+ function rise(wave){
+  if(Z!==z||e.dead||(staged&&(G.hask557!==H||P.dead||(G.bellWave557&(1<<wave)))))return;
+  if(staged)G.bellWave557=(G.bellWave557||0)|(1<<wave);
+  let raised=0;
+  for(const L of z.lid557||[]){
+   const rows=[['zombie',-.8],[L.d<0?'zombie':'gravedog',.8]];
+   for(const[t,dz]of wave<0?rows:[rows[wave]]){
+    const p=freeSpot(z,L.x-L.d*1.3,20.5+dz);const m=spawnEnemy(z,t,p.x,p.z,0,{summon:1,aggro:1});
+    if(m){raised++;sparks(p.x,.4,p.z,[[.8,.7,.5]],staged?5:10,2,.5,.08);}
+   }
+  }
+  if(raised)sfx('summon');
+ }
+ if(staged){after(.72,()=>rise(0));after(1.7,()=>rise(1));}
+ else after(.8,()=>rise(-1));}
 function hask557(z,G,e,f,dt){const A=z.arena;
  if(G.ph<1&&f<.65){G.ph=1;toll557(z,G);}
  if(G.ph<2&&f<.35){G.ph=2;e.spd=G.spd0*1.2;bigMsg('KÜL YAĞIYOR','#ff8040');say(G.B.n,['Çan sustu. Şimdi kül konuşsun.'],'#ff6a4a');G.rain=1;}
@@ -66081,8 +66338,12 @@ function gisli557(z,G,e,f,dt){const C=[z.arena.x,z.arena.z];
  else if(d<10){e.face=ang;enemyAct(e,'slam',.9);G.spin=1;const x0=e.x,z0=e.z;const T=tele({x:x0,z:z0,ang,w:1.2,len:10,delay:.7,dmg:e.dmg*.9,el:'phys',own:'e',src:e,col:0xd0a060,onRes:()=>{if(!P.dead&&!e.dead&&T&&teleHits(T,P.x,P.z))pull557(z,e);}});G.cd=G.ph>=2?3.4:4.8;}}
 function fight557(z,G,dt){const e=G.e,A=z.arena;
  if(P.dead){if(G.st)reset557(z,G);return;}
+ if(z.floor===1&&!dt&&haskSolo557(z))return;
+ if(G.hask557&&!haskSolo557(z)){clearHask557(z,G);G.legacy557=1;}
  if(!G.st){const dp=dist(P.x,P.z,A.x,A.z);if(dp<A.r-2||e.hp<e.max||(e.aggro&&dp<A.r+3))start557(z,G);return;}
- G.t+=dt;const f=e.hp/e.max;if(z.floor===1)hask557(z,G,e,f,dt);else gisli557(z,G,e,f,dt);}
+ G.t+=dt;const f=e.hp/e.max;
+ if(z.floor===1){if(haskSolo557(z)&&!G.legacy557)playHask557(z,G,dt);else hask557(z,G,e,f,dt);}
+ else gisli557(z,G,e,f,dt);}
 /* ---------- kare kare: odaya giriş, ortam, parmaklık, bekçi ---------- */
 function openGate557(z){z.gateShut557=0;for(const i of z.gate557||[])z.grid[i]=0;const g=z.pc557;sfx('door');sfx('chain');shake(.35);
  if(g){let k=0;const y0=g.position.y;z.an557.push(dt=>{k=Math.min(1,k+dt/1.6);g.position.y=y0+k*k*(3-2*k)*2.5;if(k>=1)return false;});smoke(g.position.x,.3,g.position.z,10,0x8a7a6a,1,1.2,.5);}
@@ -66091,13 +66352,16 @@ function room557(z){const x=Math.floor(P.x),y=Math.floor(P.z);for(const r of z.r
  msg((r.k557==='a'?`<b>${z.fl557.n}</b> · `:'')+`<b>${r.n557}</b> · ${r.l557}`);}}}
 function amb557(z,dt){if(LOW)return;z.ac557=(z.ac557||0)+dt;if(z.ac557<.12)return;z.ac557=0;
  for(const s of z.sh557||[]){if(Math.abs(s.x-P.x)>14||Math.abs(s.z-P.z)>12)continue;PA.emit(s.x+R(-1.4,1.4),R(4,6.5),s.z+R(-1.4,1.4),R(-.08,.08),-R(.35,.6),R(-.08,.08),5,.05,hexArr(0xd8ccb8),0,0,0);}}
-function tick557(dt){const z=Z;if(!z||!z.hand557||!P)return;dt=Math.min(dt||.016,.1);z.t557=(z.t557||0)+dt;const t=z.t557,L=z.an557||(z.an557=[]);
+function tick557(dt){const z=Z;if(!z||!z.hand557||!P)return;const activeTime=dt||0;dt=Math.min(dt||.016,.1);z.t557=(z.t557||0)+dt;const t=z.t557,L=z.an557||(z.an557=[]);
  for(let i=L.length-1;i>=0;i--){let r;try{r=L[i](dt,t);}catch(e){r=false;warn557('anim',e);}if(r===false)L.splice(i,1);}
  const G=z.g557;try{room557(z);amb557(z,dt);}catch(e){warn557('amb',e);}
  if(G){if(z.bell557&&G.bellA>0){G.bellA=Math.max(0,G.bellA-dt*.3);z.bell557.rotation.z=Math.sin(t*5)*.5*G.bellA;}
   if(z.wl557&&G.spin>0){G.spin-=dt;z.wl557.rotation.x-=dt*5;}if(z.cw557&&z.cw557.visible&&!G.snap)z.cw557.rotation.z=Math.sin(t*.8)*.04;}
  if(z.gateShut557){if(!G||G.e.dead){z.gw557=(z.gw557||0)+dt;if(z.gw557>1.1||!G)openGate557(z);}else if(z.exitIt&&!z.exitIt.hidden)openGate557(z);}
- if(!G||G.e.dead||guestNet())return;fight557(z,G,dt);}
+ if(!G)return;
+ if(G.e.dead){clearHask557(z,G);return;}
+ if(guestNet())return;
+ fight557(z,G,haskSolo557(z)?Math.max(0,Math.min(activeTime,.1)):dt);}
 XTICK.push(dt=>{try{tick557(dt);}catch(e){warn557('tick',e);}});
 /* ---------- bağlantılar: yalnız gerçek kat inişi (ON preFloor işareti) elle kurulur ---------- */
 ON.add('preFloor',()=>{EL557.want=1;},1e6,'el557-isaret');
@@ -67514,7 +67778,7 @@ const LIVE583=(()=>{
  const lookup=Object.create(null);
  for(const k in groups)for(const id of groups[k].split(' '))lookup[id]=k;
  const bankEnd={decision:45,interface:56,dungeon:81};
- const uiSfx={ui_open:['ui_panel_open','panel'],ui_close:['ui_panel_close','panel'],ui_tab:['ui_tab','panel'],ui_err:['ui_error','decision'],ui_ok:['ui_accept','decision']};
+ const uiSfx={ui_open:['ui_panel_open','panel'],ui_close:['ui_panel_close','panel'],ui_tab:['ui_tab','panel'],ui_err:['ui_error','decision'],ui_ok:['ui_accept','decision'],warden_release597:['dg_checkpoint','field',.86]};
  const values=new WeakMap(),pin=new Set(['decision','interface']);
  const delay={decision:.31,notice:.85,panel:.125,loot:.13,steps:.23,field:.25,trap:.65,trade:.30,ambient:1.85,voice:3.5};
  const volumes={decision:.46,notice:.49,panel:.30,loot:.42,steps:.24,field:.57,trap:.53,trade:.39,ambient:.43,voice:.57};
@@ -70170,6 +70434,551 @@ const ASH594=(()=>{
  }
  XTICK.push(entrance);
  return {dress,tier,stats,world,wall,impact,conduct,active,pinnacle,rebounded:e=>rebounds.get(e)>T};
+})();
+
+/* 596 · Kafes Ağzı: soğuk demir inişi ve Bekçi'nin sıcak fırın eşiği.
+   Sadece elle yapılmış gerçek kat 1. Dekor/silah teması, ızgara, ganimet,
+   bekçi, geçiş ve öğretici aynı kalır. Yeni ışık nesnesi/texture/pass yok. */
+const KAFES596=(()=>{
+ const ON596=z=>SET.kafes596!==false&&z?.hand557===1&&z===building;
+ let building=null,solidMat=null,bakeMat=null,G=null;
+ const assets=new Map(),C=new THREE.Color(),EPS=.00001;
+ const pos=new THREE.Vector3(),normal=new THREE.Vector3(),sample=new THREE.Vector3(),
+  shift=new THREE.Vector3(),scale=new THREE.Vector3(),rot=new THREE.Quaternion(),euler=new THREE.Euler(),
+  matrix=new THREE.Matrix4(),normMatrix=new THREE.Matrix3();
+ const palette={
+  slate:[0x41505b,0x4a5662,0x364651,0x4b5056,0x506069],
+  iron:[0x31404c,0x414a50,0x454f58,0x485765,0x354450],
+  ash:[0x6e7780,0x5a6570,0x75828b,0x626e74],
+  wood:[0x514239,0x594738,0x413730,0x494038,0x5c4b3c],
+  kiln:[0x434043,0x554949,0x5e514a,0x4b4548,0x62554e],
+  rust:[0x624338,0x765142,0x58463b,0x6e493b],
+  bronze:[0x74593e,0x7d674a,0x98764e,0x6d563f,0x796044]
+ };
+ function color(k,i=0){const a=palette[k];return a[i%a.length];}
+ function chamfer(){
+  // 44 triangles: six panel faces, twelve hand-beveled edges, eight corners.
+  // A one-step extrusion of an octagon would spend over twice as many faces.
+  const p=[],A=.50,B=.426;
+  function face(a,b,c,d){
+   const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],
+    out=(u[1]*v[2]-u[2]*v[1])*a[0]+(u[2]*v[0]-u[0]*v[2])*a[1]+(u[0]*v[1]-u[1]*v[0])*a[2];
+   if(out>=0){p.push(...a,...b,...c);if(d)p.push(...a,...c,...d);}
+   else{p.push(...a,...c,...b);if(d)p.push(...a,...d,...c);}
+  }
+  function v(i,j,k,a,b,c){const t=[0,0,0];t[i]=a;t[j]=b;t[k]=c;return t;}
+  for(let i=0;i<3;i++){
+   const j=(i+1)%3,k=(i+2)%3;
+   for(const s of[-1,1])face(v(i,j,k,s*A,-B,-B),v(i,j,k,s*A,B,-B),v(i,j,k,s*A,B,B),v(i,j,k,s*A,-B,B));
+   for(const s of[-1,1])for(const t of[-1,1])
+    face(v(i,j,k,s*A,t*B,-B),v(i,j,k,s*B,t*A,-B),v(i,j,k,s*B,t*A,B),v(i,j,k,s*A,t*B,B));
+  }
+  for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])
+   face([x*A,y*B,z*B],[x*B,y*A,z*B],[x*B,y*B,z*A]);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.computeVertexNormals();return g;
+ }
+ function geo(){
+  if(G)return G;
+  const cut=chamfer();
+  const hoop=new THREE.TorusGeometry(1,.105,4,LOW?12:18);
+  const profile=p=>new THREE.LatheGeometry(p.map(([r,y])=>new THREE.Vector2(r,y)),LOW?16:24);
+  const bell=profile([
+   [.19,.08],[.25,.02],[.32,-.13],[.36,-.30],[.39,-.59],[.46,-.79],
+   [.62,-.94],[.79,-1.03],[.81,-1.11],[.74,-1.16],[.65,-1.13],
+   [.64,-1.07],[.53,-.88],[.43,-.67],[.30,-.31],[.24,-.11],[.19,.02]
+  ]);
+  const bowl=profile([[.26,-.19],[.41,-.12],[.57,.02],[.62,.10],[.62,.16],[.55,.18],[.48,.08],[.42,.03],[.28,-.04],[.26,-.19]]);
+  return G={cut,hoop,bell,bowl,rod:new THREE.CylinderGeometry(.5,.5,1,6,1)};
+ }
+ function mash(){
+  const verts=[],nors=[],inks=[];
+  function add(g,c,x,y,z,sx,sy,sz,ry=0,rx=0,rz=0){
+   if(Math.min(sx,sy,sz)<EPS)return;
+   rot.setFromEuler(euler.set(rx,ry,rz,'YXZ'));
+   matrix.compose(shift.set(x,y,z),rot,scale.set(sx,sy,sz));normMatrix.getNormalMatrix(matrix);
+   const p=g.attributes.position,n=g.attributes.normal,I=g.index;
+   // The renderer's Lambert colors are linear. Feed true pigment rather
+   // than raw byte values so cool iron and warm stone don't both turn chalk.
+   C.setHex(c).convertSRGBToLinear();
+   for(let j=0,l=I?I.count:p.count;j<l;j++){
+    const i=I?I.getX(j):j;
+    normal.fromBufferAttribute(n,i).applyMatrix3(normMatrix).normalize();
+    sample.fromBufferAttribute(p,i);
+    pos.copy(sample).applyMatrix4(matrix);
+    const y=pos.y,noise=Math.sin(9.37*(pos.x+pos.z)+5.12*y)*Math.sin(18.91*pos.x-12.71*pos.z);
+    const d=.92+normal.y*.06+noise*.055;
+    verts.push(pos.x,y,pos.z);nors.push(normal.x,normal.y,normal.z);inks.push(C.r*d,C.g*d,C.b*d);
+   }
+  }
+  const stone=(c,x,y,z,w,h,d,ry=0,rx=0,rz=0)=>add(Math.min(w,h,d)<.078?RG.box:geo().cut,c,x,y,z,w,h,d,ry,rx,rz);
+  function bar(c,ax,ay,az,bx,by,bz,w,depth=w){
+   const dx=bx-ax,dy=by-ay,dz=bz-az,l=Math.hypot(dx,dy,dz);if(l<EPS)return;
+   stone(c,(ax+bx)*.5,(ay+by)*.5,(az+bz)*.5,w,l,depth,Math.atan2(dx,dz),Math.acos(Math.max(-1,Math.min(1,dy/l))));
+  }
+  const hoop=(c,x,y,z,r,ry=0,rx=0,rz=0,size=1)=>add(geo().hoop,c,x,y,z,r,r*size,r,ry,rx,rz);
+  const tube=(c,x,y,z,w,h,d,ry=0,rx=0,rz=0)=>add(geo().rod,c,x,y,z,w,h,d,ry,rx,rz);
+  function bake(){
+   const g=new THREE.BufferGeometry();
+   g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nors,3));g.setAttribute('color',new THREE.Float32BufferAttribute(inks,3));
+   g.computeBoundingSphere();
+   return g;
+  }
+  return {add,stone,bar,hoop,tube,bake};
+ }
+ function material(){
+  if(!solidMat)solidMat=new THREE.MeshLambertMaterial({vertexColors:true,emissive:0x080a0d,emissiveIntensity:.45});
+  return solidMat;
+ }
+ function model(parent,key,tri,x=0,y=0,z=0){
+  if(!assets.has(key)){const w=mash();tri(w);assets.set(key,w.bake());}
+  const s=new THREE.Mesh(assets.get(key),material());s.name='Kafes596 '+key;
+  s.userData.keep12=1;s.position.set(x,y,z);parent.add(s);return s;
+ }
+ function oval(x,z,rx,rz,hex,a,arr,ink,angle=0,kind=0){
+  const N=LOW?12:MOBILE?16:22,rr=[0,.32,.67,1],fade=[1,.86,.36,0],cs=Math.cos(angle),sn=Math.sin(angle);
+  const col=C.setHex(hex).convertSRGBToLinear(),r=col.r,g=col.g,b=col.b;
+  const p=(i,j)=>{
+   const u=i/N*6.2831853,w=rr[j],x0=Math.cos(u)*w*rx,z0=Math.sin(u)*w*rz;
+   arr.push(x+x0*cs-z0*sn,.019+kind*.0003,z+x0*sn+z0*cs);
+   ink.push(r,g,b,fade[j]*a*(.94+.06*Math.sin(u*5)));
+  };
+  for(let j=0;j<3;j++)for(let i=0;i<N;i++){
+   // Upward winding: transparent DoubleSide would submit both faces.
+   p(i,j);p(i+1,j+1);p(i,j+1);
+   if(j){p(i,j);p(i+1,j);p(i+1,j+1);}
+  }
+ }
+ function baked(z,key,list){
+  if(!bakeMat)bakeMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.FrontSide,
+   polygonOffset:true,polygonOffsetFactor:-3,fog:true,
+   uniforms:THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
+   vertexShader:`attribute vec4 tint596;varying vec4 vTint596;
+    #include <fog_pars_vertex>
+    void main(){vTint596=tint596;vec4 mvPosition=modelViewMatrix*vec4(position,1.);
+    gl_Position=projectionMatrix*mvPosition;
+    #include <fog_vertex>
+    }`,
+   fragmentShader:`varying vec4 vTint596;
+    #include <fog_pars_fragment>
+    void main(){if(vTint596.a<.006)discard;gl_FragColor=vTint596;
+    #include <tonemapping_fragment>
+    #include <encodings_fragment>
+    #include <fog_fragment>
+    }`});
+  if(!assets.has(key)){
+   const v=[],t=[];for(let i=0;i<list.length;i++){const a=list[i];oval(...a.slice(0,6),v,t,a[6]||0,i);}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('tint596',new THREE.Float32BufferAttribute(t,4));g.computeBoundingSphere();assets.set(key,g);
+  }
+  const m=new THREE.Mesh(assets.get(key),bakeMat);m.name='Kafes596 '+key;m.userData.keep12=1;m.renderOrder=-4;z.group.add(m); // Below hostile cues for every camera yaw.
+ }
+ function cage(w){
+  const {stone,bar,hoop,tube,add}=w;
+  // Iron ash-pan; uneven, individually scarred wooden slats show transport wear.
+  stone(0x27313a,0,.031,0,3.32,.064,3.29);
+  for(let i=0;i<8;i++){
+   const x=-1.33+i*.38;
+   stone(color('wood',i),x,.078,.065,.349,.086,3.08+(i%3)*.018,Math.sin(i*4.1)*.015);
+   stone(color('iron',i),x,.124,.56-.16*i,.25,.014,.044,.08);
+   if(!LOW)stone(0x716253,x+.06,.127,-.76+(i%2)*.51,.027,.013,.45,.008);
+  }
+  for(const side of[-1,1]){
+   const cx=side*1.50;
+   for(const z of[-1.45,1.45]){
+    stone(color('iron',z<0?2:3),cx,1.43,z,.14,2.84,.14);
+    stone(color('rust',1),cx,.12,z,.23,.21,.24);
+    stone(color('ash',2),cx,2.74,z,.21,.20,.21);
+    for(let u=0;u<2;u++)tube(0x7c6859,cx+side*.075,.27+u*.17,z,.064,.045,.064,0,0,Math.PI*.5);
+   }
+   for(const y of[.24,1.18,2.72])
+    stone(color(y===1.18?'rust':'iron',side>0?3:1),cx,y,0,.095,.105,3.03);
+   for(let i=0;i<6;i++){
+    const z=-1.2+i*.47,b=side*.028*Math.sin(i*1.3),cut=i===3&&side===1;
+    bar(color('iron',i),cx,.17,z,cx+b,.93,z-.026,.065);
+    bar(color(cut?'rust':'iron',i+1),cx+b,.93,z-.026,cx+side*(cut?.26:.048),cut?1.79:2.72,z+.036,.061);
+   }
+   bar(0x6e655b,cx,.23,-1.45,cx,1.18,-.72,.054);
+   // Broken front doors folded outward; central ~two meters read as a clear exit.
+   for(let j=0;j<2;j++){
+    const x=cx+side*(.11+j*.105),q=1.28+j*.06;
+    bar(color('iron',j),x,.15,q,x+side*.14,.82+j*.24,q-.36,.07);
+   }
+   // The original hanging chain remains; no coincident duplicate links.
+  }
+  for(const z of[-1.46,1.49]){
+   stone(0x3c484f,0,.18,z,3.06,.12,.14);
+   for(const x of[-1.12,-.78,.78,1.12])tube(0x736d63,x,.244,z,.068,.029,.068);
+  }
+  // Two side suspension ribs, no X lattice across the playable silhouette.
+  for(const side of[-1,1])
+   bar(0x4a555c,side*1.49,2.83,-1.42,side*1.49,2.80,1.42,.095);
+  // Faded enamel foundry plate photographed by the cold shaft.
+  const x=-1.52,y=1.62,q=.22;
+  stone(0x5d686e,x,y,q,.053,.37,.60);
+  stone(0x3b484d,x-.028,y,q,.018,.26,.46);
+  for(const s of[-1,1])bar(0x829090,x-.046,y-.081,q,x-.046,y+.075,q+s*.126,.016);
+  bar(0x829090,x-.047,y-.084,q-.13,x-.047,y-.084,q+.13,.017);
+ }
+ function lidTrack(w){
+  const {stone,bar,tube}=w;
+  // Set into the flagstone, not a floating waypoint; old stone drainage reaches the corridor.
+  for(const s of[-1,1]){
+   for(let i=0;i<6;i++){
+    const z=76.9-i*.51,x=35.1+s*.95;
+    stone(color('slate',i),x,.025,z,.31,.043,.49,Math.sin(i*7)*.022);
+    if(i%3===0)tube(0x8b8272,x+s*.056,.063,z,.037,.019,.031);
+   }
+  }
+  for(let i=0;i<10;i++){
+   const x=35+i*.10,z=74.9+.63*Math.sin(i*.25);
+   bar(color('ash',i),x,.024,z,x-.019,.028,z-.074,.013);
+  }
+ }
+ function threshold(w){
+  const {stone,bar,tube,hoop,add}=w;
+  for(const s of[-1,1]){
+   const x=35+s*2.02,z=31.37+(s>0?.20:0); // merged with existing corridor edge.
+   stone(color('kiln',1),x,.16,z,1.07,.31,1.28);
+   stone(color('kiln',4),x,.37,z,1.01,.14,1.03);
+   for(let i=0;i<5;i++){
+    const y=.56+i*.43,span=.92-i*.035;
+    stone(color('kiln',i),x+(i%2)*s*.041,y,z+(i%3-1)*.031,span,.413,.92,.07*s*(i%2),0,.028*s);
+    if(i===0||i===3)baseScratch(w,x,y,z+.466,s,i);
+   }
+   stone(color('slate',4),x,2.64,z,.94,.19,1.05);
+   stone(color('rust',2),x+s*.1,2.84,z,.65,.23,.82,0,0,-s*.17);
+   // Broken archivolt turns inwards, leaving an open crown and sightline.
+   for(let i=1;i<=3;i++){const m=i/3;
+    stone(color('kiln',i+1),x-s*m*.80,2.8+i*.15,z,.47,.28,.87,0,.012,s*(.14+m*.76));
+    if(i===3)stone(color('ash',i),x-s*.79,3.34,z+.405,.21,.18,.08,0,0,-s*.39);
+   }
+   const lx=x-s*.39,lz=z+.46;
+   stone(0x302d2d,lx,.82,lz,.34,.38,.25);
+   add(geo().bowl,0x5b4334,lx,1.09,lz,.44,.53,.44);
+   tube(0x301e1d,lx,1.13,lz,.48,.044,.48);
+   for(let j=0;j<5;j++){
+    const angle=j*1.23,cx=lx+Math.cos(angle)*.138,cz=lz+Math.sin(angle)*.118;
+    stone(j%2?0xbf6d3e:0xa34925,cx,1.18+.04*(j%2),cz,.136,.089,.142,angle,0,.21);
+   }
+   // Soot-black ribs catch a narrow rim of warm bounce.
+   for(let i=0;i<3;i++)
+    bar(color('iron',i),lx-.15+i*.14,.88,lz+.12,lx-.15+i*.14,1.37,lz+.12,.042);
+  }
+  // Wagon lip and split pin scars only: red enemy attacks own the aisle.
+  for(let ix=0;ix<7;ix++){
+   const x=33.42+ix*.52;
+   stone(color('slate',ix),x,.037,32.04,.48,.051,.42,Math.sin(ix*3.7)*.045);
+   if(ix%2)bar(color('ash',ix),x-.13,.068,32.16,x+.09,.065,32.13,.014);
+  }
+ }
+ function baseScratch(w,x,y,z,s,i){
+  for(let j=0;j<3;j++)w.bar(color('ash',i+j),x+s*(.22+j*.055),y-.08,z,x+s*(.15+j*.051),y+.071,z+.007,.014);
+ }
+ function gallows(w){
+  for(const s of[-1,1]){
+   const x=s*1.91;
+   w.stone(color('kiln',2+s),x,.18,0,.76,.33,.80);
+   w.stone(color('kiln',4),x,.38,0,.64,.12,.72);
+   w.stone(color('wood',3),x,1.78,0,.40,2.91,.44,.03*s);
+   w.stone(color('iron',1),x,.74,0,.47,.14,.5);
+   w.stone(color('iron',0),x,2.82,0,.48,.14,.50);
+   w.bar(0x4a3e3a,x,2.38,.31,x-s*.82,3.32,.27,.20,.18);
+   w.bar(0x494138,x,2.38,-.31,x-s*.82,3.32,-.27,.20,.18);
+  }
+  w.stone(color('wood',1),0,3.29,0,4.43,.38,.42);
+  w.stone(color('iron',2),0,3.21,0,.55,.27,.57);
+  for(const s of[-1,1]){
+   w.tube(color('rust',2),s*1.83,3.25,.264,.114,.042,.114,0,Math.PI/2);
+   w.stone(color('rust',3),s*1.33,.039,1.02,.23,.045,.69,s*.11);
+  }
+ }
+ function tollBell(w){
+  const {add,hoop,stone,tube}=w;
+  add(geo().bell,color('bronze',0),0,-.025,0,1.05,1.03,1.05);
+  for(const [y,r,k]of[[-.33,.379,1],[-.65,.418,2],[-.92,.531,0],[-1.098,.79,3]])
+   hoop(color('bronze',k),0,y,0,r,0,Math.PI/2,0);
+  for(let i=0;i<9;i++){
+   const a=i/9*6.2832,x=Math.sin(a)*.465,z=Math.cos(a)*.465;
+   tube(color('bronze',i),x,-.75,z,.057,.064,.057,a,Math.PI/2);
+  }
+  tube(0x2e2c2c,0,-.52,0,.071,.98,.071);tube(0x51413a,0,-1.155,0,.185,.20,.185);
+  stone(0x473f3a,0,.017,0,.38,.16,.33);
+  // Incised maker's mark, readable as a chevron rather than a hazard circle.
+  for(const s of[-1,1])w.bar(0xa8845e,0,-.51,.414,s*.124,-.65,.433,.027);
+ }
+ function paint(z){
+  model(z.group,'cold track',lidTrack);
+  model(z.group,'warm threshold',threshold);
+  baked(z,'cold contact and reflected light',[
+   [35.03,79.62,1.93,2.09,0x101820,.63,.12],
+   [34.50,77.21,2.44,2.66,0x466e8a,.31,-.23],
+   [36.15,74.73,1.95,1.17,0x596c7b,.26,.08],
+   [33.82,79.44,.38,1.67,0x11191e,.52,.12],
+   [37.17,79.43,.41,1.59,0x11191e,.49,.12]
+  ]);
+  baked(z,'kiln contact and reflected light',[
+   [32.93,31.48,.92,.90,0x17171b,.68,.10],
+   [37.16,31.53,.87,.86,0x16171b,.64,-.10],
+   [33.85,30.50,1.52,2.30,0xb47e4b,.38,-.52],
+   [36.10,30.60,1.50,1.82,0x865b43,.31,.61],
+   [34.03,12.49,1.25,1.05,0x181514,.56,0],
+   [37.13,12.62,1.35,1.05,0x170f10,.63,0],
+   [34.70,14.42,3.62,2.84,0x73543d,.24,-.26]
+  ]);
+  // The fixed, existing light pool samples these positions; no allocation to LP.
+  z.lights.push({x:33.58,y:1.28,z:31.72,c:0xffae6d,i:2.2,r:6.9},
+    {x:36.37,y:1.40,z:31.84,c:0xe68e53,i:1.45,r:5.2});
+  z.art596={solid:5,baked:2,newLP:0};
+ }
+ // Three consumes Math.random for object UUIDs. The native calls must each
+ // consume the same seeded sequence even when we replace their drawn mesh.
+ const visualRandom=mulberry(0x5965a83f); // Separate UUID stream, never the live RNG.
+ function artOnly(fn){
+  const rng=Math.random;Math.random=visualRandom;
+  try{return fn();}finally{Math.random=rng;}
+ }
+ const oldCage=cage557;cage557=function(z,x,q){
+  const g=oldCage.apply(this,arguments);
+  if(!ON596(z)||x!==35.5||q!==79.6||!g)return g;
+  artOnly(()=>{g.clear();model(g,'forged descent cage',cage);});return g;
+ };
+ const oldShaft=shaft557;shaft557=function(z,x,q){
+  const children=z.group.children.length,n=z.lights.length;
+  const out=oldShaft.apply(this,arguments);
+  if(!ON596(z)||x!==35.5||q!==79.6)return out;
+  // Preserve the exact native ash emitter and RNG; replace only this draw.
+  for(let i=z.group.children.length-1;i>=children;i--){
+   const o=z.group.children[i];
+   if(o.geometry===G557.shaft&&o.position.x===x&&o.position.z===q)z.group.remove(o);
+  }
+  const light=z.lights[n];
+  if(light)Object.assign(light,{x:x-1.02,y:4.1,z:q-1.12,c:0x91c0dd,i:2.28,r:9.4});
+  return out;
+ };
+ const oldBell=bell557;bell557=function(k,z,x,q){
+  const g=oldBell.apply(this,arguments);
+  if(!ON596(z)||x!==35.5||q!==12.4||!g)return g;
+  // Keep the native support batches and their random stream. The new
+  // hammered casings fit over them; only the existing pivot's bell changes.
+  artOnly(()=>{g.clear();model(z.group,'bell gallows',gallows,x,0,q);model(g,'cast bronze bell',tollBell);});
+  return g;
+ };
+ const oldStage=d1_557;d1_557=function(k,z){
+  if(SET.kafes596===false||z?.hand557!==1)return oldStage.apply(this,arguments);
+  const old=decal;
+  building=z;
+  decal=function(t,x,q,s,c,o,life,b,zone){
+   const mark=old.apply(this,arguments);
+   // Maintain original allocation and seeded draw, but don't paint the
+   // huge red ring under Hask, or the dark opaque stain over the cage.
+   if(zone===z&&mark?.m&&((x===35.5&&q===20.5&&s===15)||(x===35.5&&q===79.6&&s===4.4)))mark.m.visible=false;
+   return mark;
+  };
+  try{const out=oldStage.apply(this,arguments);artOnly(()=>paint(z));return out;}
+  finally{decal=old;building=null;}
+ };
+ return Object.freeze({});
+})();
+
+/* 597 · Kafes Ağzı'nın ilk zaferi: Hask → gerçek ganimet → açık iniş. Sunum dışında durum değiştirmez. */
+;(()=>{
+ const seen=new WeakMap(),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const L=T16,tag='hask-payoff597',mark='HaskEmberTrail597';
+ let live=null,ui=null;
+ const calm=()=>motion.matches||!!(SET.nf12||SET.bat||LOW||SET.q==='low');
+ const first=z=>z===Z&&MODE==='play'&&!!P&&!P.dead&&SET.haskPayoff597!==false&&
+  z?.act===0&&z.floor===1&&z.hand557===1&&z.g557?.e?.k557===1&&
+  !z.prolog10&&realFloor(z)&&!guestNet();
+ const open=z=>z.exitIt?.kind==='portal'&&z.exitIt.pk==='exit'&&!z.exitIt.hidden&&!z.exitIt.used;
+ const shelf=[
+  ['Normal','Normal'],['Büyülü','Magic'],['Nadir','Rare'],['Efsanevi','Legendary'],['Eşsiz','Unique'],['Mitik','Mythic']
+ ];
+ const slot={
+  weapon:['Silah','Weapon'],armor:['Zırh','Armour'],helm:['Başlık','Headgear'],gloves:['Eldiven','Gloves'],
+  boots:['Çizme','Boots'],belt:['Kemer','Belt'],amulet:['Kolye','Amulet'],ring:['Yüzük','Ring']
+ };
+ function use(it){
+  if(it.cls&&it.cls!==P.cls){
+   const c=CLASSES[it.cls]?.n;
+   if(c)return L(c+' için','For a different class');
+   return L('Farklı sınıf için','Different class');
+  }
+  if(it.unid)return L('Topla, çantada incele','Collect and inspect in the bag');
+  for(const [k,tr,en] of [['armor','zırh','armour'],['es','enerji kalkanı','energy shield'],['eva','kaçınma','evasion']]){
+   const n=it.def?.[k];
+   if(Number.isFinite(n)&&n>0)return L(n+' '+tr,n+' '+en);
+  }
+  return slot[it.slot]?L(...slot[it.slot]):L('Çantada karşılaştır','Compare in the bag');
+ }
+ function getUI(){
+  if(ui)return ui;
+  const e=document.createElement('section');e.id=tag;e.hidden=true;e.setAttribute('role','status');e.setAttribute('aria-atomic','true');
+  e.innerHTML='<i class="hp597Seal" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 2l14 8v16l-14 8-14-8V10zM18 6l10 6v12l-10 6-10-6V12z" stroke="currentColor"/><path d="M16 8v8l-3 4 5 2 2 6 2-8-4-3 3-9M10 15h3m10 8h3" stroke="currentColor" stroke-width="1.25"/></svg></i><div class="hp597Copy"><span class="hp597Eyebrow"></span><b></b><span class="hp597Hint"></span><div class="hp597Loot" hidden><i aria-hidden="true"></i><div><strong></strong><small></small></div></div></div>';
+  document.body.appendChild(e);
+  return ui={e,top:e.querySelector('.hp597Eyebrow'),title:e.querySelector('b'),hint:e.querySelector('.hp597Hint'),
+   loot:e.querySelector('.hp597Loot'),icon:e.querySelector('.hp597Loot i'),name:e.querySelector('strong'),kind:e.querySelector('small')};
+ }
+ function card(a,phase,it){
+  const v=getUI(),e=v.e;
+  v.top.textContent=L('KAFES AĞZI · MAHZEN I','CAGE MOUTH · CRYPT I');
+  v.title.textContent=phase==='victory'?L('Hask düştü','Hask has fallen'):L('Mahzen II açıldı','Crypt II is open');
+  v.hint.textContent=phase==='victory'?L('İniş anahtarı Bekçi Sandığı’nda.','The Warden’s Chest holds the key.'):
+   (a.route?L('Köz izleri açık geçidi gösterir.','The embers lead to the open passage.'):
+    L('Açık geçitten ikinci kata in.','Take the open passage to the next floor.'));
+  v.loot.hidden=phase==='victory';
+  if(it){
+   v.loot.style.setProperty('--hp597Rarity',itemCol(it)||'#e1bc81');
+   v.icon.innerHTML=iconSVG(it);v.name.textContent=labelText(it);
+   v.kind.textContent=L(...(shelf[it.rar]||shelf[0]))+' · '+use(it);
+  }else if(phase==='descent'){
+   v.loot.style.setProperty('--hp597Rarity','#e1bc81');
+   v.icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 4a4.5 4.5 0 1 1-3.4 7.45L5 17.1V20H2.2v-4l6.4-6.4A4.5 4.5 0 0 1 14 4Z"/><circle cx="14.5" cy="8.5" r="1.2"/></svg>';
+   v.name.textContent=L('+1 Mühür Anahtarı','+1 Seal Key');
+   v.kind.textContent=L('Bekçi Sandığı açıldı','Warden’s Chest opened');
+  }
+  if(e.dataset.phase!==phase||e.hidden)e.dataset.phase=phase;
+  e.dataset.quiet=calm()?'1':'0';e.hidden=false;
+  a.cardUntil=performance.now()+(phase==='victory'?4250:5700);
+ }
+ function geometry(z,ch,ex){
+  const [x,y,w,h]=z.fl557.gate;
+  const tip={x:x+w/2,z:y+h+2.2};
+  // Actual path uses the opened collision grid. No arrow can lead across a solid tile.
+  const from=Math.hypot(ch.x-tip.x,ch.z-tip.z)<21&&!blocked(ch.x,ch.z,.3)?ch:tip;
+  const points=walkLine(from.x,from.z,ex.x,ex.z)?[ex]:astar(from.x,from.z,ex.x,ex.z);
+  if(!points?.length)return null;
+  const positions=[],colors=[];
+  const dull=new THREE.Color(0xa65b28),mid=new THREE.Color(0xe79650),bright=new THREE.Color(0xffd49b);
+  function stamp(px,pz,dx,dz,s){
+   const py=.075+gY10(px,pz,z);
+   function at(a,b,c){positions.push(px+dx*a*s-dz*b*s,py,pz+dz*a*s+dx*b*s);colors.push(c.r,c.g,c.b);}
+   // Uneven cut tips and tiny cinders sit against the stone, rather than a bright arrow decal.
+   for(const side of [-1,1]){
+    at(.31,0,bright);at(-.24,.35*side,dull);at(-.09,.10*side,mid);
+    at(.31,0,bright);at(-.09,.10*side,mid);at(.06,.025*side,bright);
+    at(-.22,.47*side,mid);at(-.34,.39*side,dull);at(-.37,.44*side,dull);
+   }
+  }
+  let ax=from.x,az=from.z,gap=1.05,n=0;
+  for(const p of points){
+   const d=Math.hypot(p.x-ax,p.z-az);
+   if(d<.01)continue;
+   const dx=(p.x-ax)/d,dz=(p.z-az)/d;
+   while(gap<d&&n<14){
+    const px=ax+dx*gap,pz=az+dz*gap;
+    if(!blocked(px,pz,.31))stamp(px,pz,dx,dz,.85+(n++%3)*.075);
+    gap+=1.32;
+   }
+   if(n>=14)break;
+   gap-=d;ax=p.x;az=p.z;
+  }
+  if(!positions.length)return null;
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  const mat=new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true,side:THREE.DoubleSide,transparent:true,
+   opacity:.52,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  const m=new THREE.Mesh(geo,mat);m.name=mark;m.userData.dyn=1;z.group.add(m);
+  return {m,geo,mat,n,start:performance.now(),shown:-1};
+ }
+ function retire(a){
+  if(a?.route){
+   const {m,geo,mat}=a.route;m.parent?.remove(m);geo.dispose();mat.dispose();a.route=null;
+  }
+  if(ui)ui.e.hidden=true;
+  live=null;
+ }
+ // Player update stops at death; leaving a panel/death overlay must not replay a beat.
+ const die=playerDie,changeZone=switchZone,home=showTitle;
+ playerDie=function(){
+  const r=die.apply(this,arguments);
+  if(live&&P?.dead)retire(live);
+  return r;
+ };
+ switchZone=function(z){
+  if(live&&z!==live.z)retire(live);
+  return changeZone.apply(this,arguments);
+ };
+ showTitle=function(){
+  if(live)retire(live);
+  return home.apply(this,arguments);
+ };
+ ON.add('kill',e=>{
+  const z=Z;
+  if(!first(z)||!e?.dead||e!==z.g557.e||!e.guard||seen.has(z)||z.exitIt?.hidden!==true)return;
+  const ch=z.inter.find(i=>i?.kind==='gchest'&&!i.used&&!i.hidden);
+  if(!ch)return;
+  const a={z,p:P,ch,opened:false,item:null};
+  seen.set(z,a);live=a;card(a,'victory');
+ },-68,'haskVictory597');
+ ON.add('wardenChestOpen',(z,ch)=>{
+  const a=seen.get(z);
+  if(!a||live!==a||a.p!==P||a.opened||ch!==a.ch||!ch.used||!first(z)||!open(z))return;
+  a.opened=true;card(a,'descent');
+  // Audio is an existing short stone-and-brass asset, under the 583 mixer budget.
+  // Delay separates the seal tone from the original chest latch and coin falls.
+  after(.49,()=>{if(live===a&&a.p===P&&first(z)&&open(z))sfx('warden_release597');});
+ },0,'haskDescent597');
+ ON.add('wardenChestLoot',(z,ch,it)=>{
+  const a=seen.get(z);
+  if(!a||live!==a||a.p!==P||!a.opened||a.item||ch!==a.ch||!first(z)||!open(z)||
+   it?.kind!=='gear'||!(z.ground.some(o=>o.it===it)||P.inv.includes(it)))return;
+  a.item=it;card(a,'descent',it);
+ },0,'haskLoot597');
+ XTICK.push(()=>{
+  const a=live;if(!a)return;
+  const z=a.z;
+  if(!first(z)||a.p!==P||(a.opened&&!open(z))){retire(a);return;}
+  const now=performance.now(),q=calm();
+  if(ui&&!ui.e.hidden){
+   const quiet=q?'1':'0';if(ui.e.dataset.quiet!==quiet)ui.e.dataset.quiet=quiet;
+   if(now>=a.cardUntil)ui.e.hidden=true;
+  }
+  if(!a.opened||z.gateShut557)return;
+  if(!a.routeReady){
+   a.routeReady=true;a.route=geometry(z,a.ch,z.exitIt);
+   if(a.route&&ui&&!ui.e.hidden)ui.hint.textContent=L('Köz izleri açık geçidi gösterir.','The embers lead to the open passage.');
+  }
+  const r=a.route;if(!r)return;
+  const age=(now-r.start)/1000,k=q?r.n:Math.min(r.n,1+Math.floor(age*10));
+  if(k!==r.shown){r.shown=k;r.geo.setDrawRange(0,k*18);}
+  const alpha=q?.4:.44+.15*Math.max(0,1-age/1.4);
+  if(r.mat.opacity!==alpha)r.mat.opacity=alpha;
+ });
+})();
+
+/* Kafes Ağzı · önce yürü, sonra karşılaş: ilk inişte rastgele pusu yok. */
+const KAFES598=(()=>{
+ const visits=new WeakMap(),safe=new Set(['altinFici','ozan','kristal']);
+ const roll=fevRoll;
+ function opening(z,p){
+  return SET.kafesRitmi598!==false&&z?.kind==='dungeon'&&z.floor===1&&z.hand557&&
+   !z.boss&&!z.pvp&&!z.train&&!z.kuyu&&!z.prolog10&&!NET.on&&p&&(p.maxFloor||1)<=1;
+ }
+ fevRoll=function(){
+  const z=Z,p=P;
+  if(!opening(z,p))return roll.apply(this,arguments);
+  if(visits.has(z))return;
+  F();document.body.classList.remove('redmoon');
+  // First visit is curator-led: pick at most one optional, non-hostile discovery
+  // from the original roll. Other floors and return visits use the complete pool.
+  const keys=shuffle(Object.keys(FEV)),n=1+(chance(.5)?1:0)+(chance(.2)?1:0);
+  const key=keys.slice(0,n).find(k=>safe.has(k));
+  if(key)visits.set(z,{p,kills:p.kills||0,key,done:false});
+  else visits.set(z,{done:true});
+ };
+ function tick(){
+  const z=Z,q=z&&visits.get(z),p=P;
+  if(!q||q.done||!p||p!==q.p||MODE!=='play'||p.dead||document.hidden)return;
+  if(NET.on||z.g557?.st||z.g557?.e?.dead){q.done=true;q.p=null;return;}
+  // Don't introduce a second task before the two corridor scouts are gone;
+  // wait for calm, then enable the encounter without locking movement.
+  if((p.kills||0)<q.kills+2||p.z>64||p.z<36||p.busy>0||p.pend||p.roll>0||p.dashS||
+     p.lastHit<1.1||panelOpen()||(DLG.on&&!dlgPassive146()))return;
+  q.done=true;q.p=null;
+  try{FEV[q.key](z);}catch(e){console.warn('Kafes Ağzı yan karşılaşması',e);}
+ }
+ XTICK.push(tick);
+ return {tick};
 })();
 
 })();

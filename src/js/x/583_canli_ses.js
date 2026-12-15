@@ -17,7 +17,7 @@ const LIVE583=(()=>{
  const lookup=Object.create(null);
  for(const k in groups)for(const id of groups[k].split(' '))lookup[id]=k;
  const bankEnd={decision:45,interface:56,dungeon:81};
- const uiSfx={ui_open:['ui_panel_open','panel'],ui_close:['ui_panel_close','panel'],ui_tab:['ui_tab','panel'],ui_err:['ui_error','decision'],ui_ok:['ui_accept','decision']};
+ const uiSfx={ui_open:['ui_panel_open','panel'],ui_close:['ui_panel_close','panel'],ui_tab:['ui_tab','panel'],ui_err:['ui_error','decision'],ui_ok:['ui_accept','decision'],warden_release597:['dg_checkpoint','field',.86]};
  const values=new WeakMap(),pin=new Set(['decision','interface']);
  const delay={decision:.31,notice:.85,panel:.125,loot:.13,steps:.23,field:.25,trap:.65,trade:.30,ambient:1.85,voice:3.5};
  const volumes={decision:.46,notice:.49,panel:.30,loot:.42,steps:.24,field:.57,trap:.53,trade:.39,ambient:.43,voice:.57};

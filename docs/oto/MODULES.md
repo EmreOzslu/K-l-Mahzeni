@@ -35,7 +35,7 @@ Total output lines: 646
 | `07e_vfx.js` | Kenney Particle Pack (CC0) sprite VFX | 1 |
 | `07f_ilah.js` | Level 100 → İlah I–IX | 3 |
 | `07g_mythic.js` | MİTİK EŞYALAR (rar 5) | 5 |
-| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 21 |
+| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 22 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 53 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` |  | 20 |
@@ -476,7 +476,7 @@ Total output lines: 646
 | `x/553_kusanilan_gorunum.js` | 553 · Default equipped gear finish. Only the local playable rig; no item, | 7 |
 | `x/554_boyali_esya.js` | 554 · Approved illustrated equipment families. Exact equipped looks/unique items take precedence. | 6 |
 | `x/556_yeni_esya_resimleri.js` | 556 · Painted item families: stable public base/stage art, independent of exact selected appearances. | 23 |
-| `x/557_el_mahzen.js` | EL557 · Elle yapılmış ilk iki mahzen: 1. kat Kafes Ağzı, 2. kat Çıkrık Kuyusu | 41 |
+| `x/557_el_mahzen.js` | EL557 · Elle yapılmış ilk iki mahzen: 1. kat Kafes Ağzı, 2. kat Çıkrık Kuyusu | 49 |
 | `x/566_cadi_bakis.js` | 566 · Fırtına Cadısı / beklerken bakış ve tek eşya alırken eğilme. | 7 |
 | `x/572_sovalye_nobet.js` | 572 · Kül Şövalyesi: açık ve güvenli mahzen bekleyişlerinde çevreyi süzme, | 6 |
 | `x/576_cadi_gecis.js` | 576 · Fırtına Cadısı, harekette yük değişimi. Üç omur, boyun ve baş. | 6 |
@@ -497,3 +497,6 @@ Total output lines: 646
 | `x/592_ses_miks.js` | 592 · Ses miksi (V8-18): eşzamanlı ses bütçesi + önem sırası, konuşmada müzik/efekt kısma. | 5 |
 | `x/593_duzen.js` | 593 · Panel düzeni: body.duz593 sınıfı (CSS 593_duzen.css), çanta ayrıntısına kapat düğmesi, sosyal rozeti minimap'e çakışmasız bağlama. | 3 |
 | `x/594_ashfive.js` | AshEngine III. Presentation is disposable. Conditions use the current dungeon | 16 |
+| `x/596_kafes_isciligi.js` | 596 · Kafes Ağzı: soğuk demir inişi ve Bekçi'nin sıcak fırın eşiği. | 15 |
+| `x/597_hask_odulu.js` | 597 · Kafes Ağzı'nın ilk zaferi: Hask → gerçek ganimet → açık iniş. Sunum dışında durum değiştirmez. | 8 |
+| `x/598_kafes_ritmi.js` | Kafes Ağzı · önce yürü, sonra karşılaş: ilk inişte rastgele pusu yok. | 1 |

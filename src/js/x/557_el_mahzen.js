@@ -267,19 +267,215 @@ function guard557(z,B){const e=spawnEnemy(z,B.t,B.x,B.z,2,{hpMul:B.hp});if(!e)re
  /* rastgele seçkin ekleri yok: dövüş elle yazıldı */
  if(e.aff.includes('hiz'))e.spd/=1.45;if(e.aff.includes('dirc'))for(const k in e.res)e.res[k]-=35;e.aff=[];
  e.guard=1;e.k557=z.floor;e.name=B.n;e.champ=B.n;if(e.rig)e.rig.root.scale.setScalar(1.35);e.r*=1.3;e.dmg*=1.15;e.xpm=(e.xpm||1)*3;e.face=0;
+ if(haskSolo557(z))e.tm.w=Infinity;
  z.g557={e,B,ph:0,cd:2.5,st:0,x0:e.x,z0:e.z,spd0:e.spd,t:0,alt:0,cw:0,rg:0,rain:0,bellA:0,spin:0};
  z.labels.push({x:B.x,y:3.4,z:B.z,t:'☠ '+B.n,sub:B.sub});return e;}
+/* Hask's first-floor solo encounter: one fixed warning, a readable release, then a punish.
+   Keep the established party patterns and guard identity, stat/XP table and chest contract. */
+const HASK557={
+ rift:{act:'haskRift557',wind:1.12,open:1.56,m:1.17,col:0xff5d37},
+ sweep:{act:'haskSweep557',wind:1.02,open:1.44,m:1.04,col:0xff7648},
+ bell:{act:'haskBell557',wind:1.28,open:2.16,m:1.10,col:0xff8550},
+ ash:{act:'haskAsh557',wind:1.16,open:1.52,m:.87,col:0xff6944}
+};
+ANIMS.haskRift557=[
+ [0,{}],[.24,{aL:-1.22,aR:-1.6,chX:-.09,lg:.07,hd:-.10,e:'out'}],
+ [.61,{aL:-2.62,aR:-2.86,chX:-.15,chY:.12,lg:.13,hd:-.13}],
+ [.68,{aL:.52,aR:.62,chX:.57,chY:-.09,lg:.29,hd:.20,e:'snap'}],
+ [1,{aL:.35,aR:.46,chX:.39,lg:.23,hd:.17}]
+];
+ANIMS.haskSweep557=[
+ [0,{}],[.23,{aR:-1.75,aRz:-.63,aL:-.84,aLz:.42,chY:.54,sp:.20,lg:.13,e:'out'}],
+ [.61,{aR:-2.18,aRz:-.88,aL:-.62,chX:.10,chY:.68,sp:.23,lg:.15}],
+ [.68,{aR:.62,aRz:.56,aL:-1.21,chX:.27,chY:-.60,sp:-.20,lg:.23,e:'snap'}],
+ [1,{aR:.38,aRz:.26,aL:-.72,chX:.25,chY:-.30,lg:.19}]
+];
+ANIMS.haskBell557=[
+ [0,{}],[.30,{aL:-1.68,aR:-.80,aLz:.72,chY:.21,lg:.12,e:'out'}],
+ [.61,{aL:-2.48,aR:-.62,aLz:.75,chX:-.12,chY:.38,lg:.14,hd:-.20}],
+ [.68,{aL:.52,aR:.18,aLz:.50,chX:.46,chY:-.22,lg:.26,hd:.18,e:'snap'}],
+ [1,{aL:.30,aR:.18,chX:.34,lg:.20}]
+];
+ANIMS.haskAsh557=[
+ [0,{}],[.28,{aL:-1.58,aR:-1.44,aLz:.49,aRz:-.46,chX:-.10,e:'out'}],
+ [.61,{aL:-1.92,aR:-2.02,aLz:.64,aRz:-.60,chX:-.11,hd:-.15}],
+ [.68,{aL:-.74,aR:-.56,aLz:.39,aRz:-.33,chX:.30,lg:.18,e:'snap'}],
+ [1,{aL:-.44,aR:-.37,chX:.31,lg:.17}]
+];
+ANIMS.haskOpen557=[
+ [0,{aL:.31,aR:.40,chX:.42,lg:.22,hd:.18}],
+ [.24,{aL:-.56,aR:.37,chX:.40,chY:.11,lg:.25,hd:.22,e:'out'}],
+ [.72,{aL:-.49,aR:.33,chX:.36,chY:.10,lg:.22,hd:.16}],
+ [1,{aL:.08,aR:.10,chX:.06,lg:.05,e:'in'}]
+];
+function haskSolo557(z){return !!(z?.hand557&&z.floor===1&&!NET.on&&SET.hask557!==false);}
+function haskOwns557(z,e){return !!e&&haskSolo557(z)&&z.g557?.e===e&&!z.g557.legacy557;}
+function clearHaskWarn557(z,H){
+ const o=H.warn;if(!o)return;H.warn=null;
+ const i=z.tele.indexOf(o);if(i<0)return;
+ z.tele.splice(i,1);o.g?.parent?.remove(o.g);
+ o.g?.traverse(m=>{if(m.material)m.material.dispose();if(m.userData.own&&m.geometry)m.geometry.dispose();});
+}
+function clearHask557(z,G){
+ const H=G.hask557;if(!H)return;
+ clearHaskWarn557(z,H);
+ if(H.mark){H.mark.parent?.remove(H.mark);H.mark.children[0]?.material?.dispose();}
+ G.hask557=null;G.e.act=null;G.e.onAct=null;G.e.hitAt=null;
+}
+function haskMarker557(e){
+ // A broken brass latch close to Hask, never a screen overlay or a floor hazard.
+ const mark=new THREE.Group();
+ mark.name='Hask · açık muhafaza';mark.position.set(0,2.23,.26);
+ const metal=new THREE.MeshBasicMaterial({color:0xffe1a5,transparent:true,opacity:.86});
+ for(const side of[-1,1]){
+  const p=new THREE.Mesh(RG.box,metal);p.position.set(side*.16,-side*.045,0);
+  p.rotation.z=side*.46;p.scale.set(.21,.062,.10);mark.add(p);
+ }
+ e.rig.root.add(mark);return mark;
+}
+function haskReady557(){return{mode:'ready',left:1.48,seen:0,warn:null,mark:null,countered:false,stamp:0};}
+function haskOpen557(G,interrupted){
+ const H=G.hask557,e=G.e;if(!H||e.dead||P.dead)return;
+ H.mode='open';H.left=interrupted ? .92 : HASK557[H.kind].open;H.countered=false;
+ enemyAct(e,'haskOpen557',H.left);e.hitAt=2;e.onAct=null;
+ if(!H.mark)H.mark=haskMarker557(e);
+ H.mark.visible=true;
+}
+function haskLane557(z,x,y,a){
+ const dx=Math.sin(a),dz=Math.cos(a),max=9.2;
+ for(let d=.55;d<max;d+=.44){
+  if(cellAt(z,Math.floor(x+dx*d),Math.floor(y+dz*d))!==0)return Math.max(0,d-.28);
+ }
+ return max;
+}
+function haskChoose557(G,d){
+ const f=G.e.hp/G.e.max,H=G.hask557;
+ if(G.ph===0&&f<=.65)return'bell';
+ if(G.ph===1&&f<=.35)return'ash';
+ if(H.seen===0)return'rift';
+ if(G.ph===2&&H.seen%3===2)return'ash';
+ return d<=4.15&&H.seen%2===1?'sweep':'rift';
+}
+function haskCast557(z,G,kind){
+ const H=G.hask557,e=G.e,D=HASK557[kind],A=z.arena;
+ const x=e.x,y=e.z,a=Math.atan2(P.x-x,P.z-y),sx=Math.sin(a),sz=Math.cos(a);
+ let w;
+ if(kind==='rift'){
+  const len=haskLane557(z,x,y,a);if(len<1.25)return false;
+  w={shape:'line',x,z:y,ang:a,len,w:1.42};
+ }else if(kind==='sweep'){
+  w={shape:'cone',x,z:y,ang:a,arc:1.96,r:4.2};
+ }else if(kind==='bell'){
+  w={shape:'ring',x,z:y,r:5.55,r2:1.88};
+ }else{
+  // A real ground mark: stationary from the first frame, with space to step off it.
+  const dx=P.x-A.x,dz=P.z-A.z,d=Math.hypot(dx,dz),max=A.r-1.4,k=d>max?max/d:1;
+  w={shape:'circle',x:A.x+dx*k,z:A.z+dz*k,r:1.45};
+ }
+ H.mode='wind';H.kind=kind;H.seen++;
+ e.face=a;enemyAct(e,D.act,D.wind/.67);e.onAct=null;e.hitAt=2;
+ H.stamp=e.actStamp;
+ if(kind==='bell'){G.bellA=.24;sfx('chain');}
+ H.warn=tele({...w,delay:D.wind,dmg:e.dmg*D.m,el:kind==='ash'?'fire':'phys',own:'e',src:e,col:D.col,
+  cancelOnDeath:true,los545:true,sx545:x,sz545:y,stamp545:H.stamp,onRes:()=>{
+   H.warn=null;
+   if(Z!==z||G.hask557!==H||e.dead||P.dead)return;
+   if(e.actStamp!==H.stamp||!e.act||e.ail.frozen>0||e.ail.stunned>0){haskOpen557(G,true);return;}
+   if(kind==='bell'){
+    G.ph=1;toll557(z,G,true);
+   }else if(kind==='ash'){
+    G.ph=2;fireBurst(w.x,.14,w.z,.62);sfx('fire');
+   }else{
+    sfx('slam');shake(kind==='rift'?.24:.15);
+    const reach=kind==='rift'?Math.min(w.len,4.5):2.35;
+    for(let i=1;i<=3;i++){
+     const k=i*reach/3,px=x+sx*k,pz=y+sz*k;
+     if(!blocked(px,pz,.18))smoke(px,.10,pz,LOW?2:3,null,.26,.55,.28);
+    }
+   }
+   haskOpen557(G,false);
+  }});
+ return true;
+}
+{
+ const old=basicAI;
+ basicAI=function(e,dt,d,dx,dz,slow){
+  const z=Z,G=z?.g557;if(!haskOwns557(z,e))return old.apply(this,arguments);
+  const H=G.hask557;if(!G.st||!H)return 0;
+  if(H.mode==='wind'){
+   // Keep torso/weapon over the announced footprint; hard control still interrupts.
+   e.kb[0]=0;e.kb[1]=0;
+  }
+  if(e.act&&H.mode!=='ready')e.actT=Math.min(e.actDur,e.actT+dt);
+  if(H.mode!=='ready')return 0;
+  e.face=Math.atan2(dx,dz);const vis=d<12&&losClear(e.x,e.z,P.x,P.z);
+  if(d>2.75&&d>0.001){
+   const speed=e.spd*slow*(G.ph===2?1.10:1);
+   chase(e,dx,dz,d,Math.min(d-2.7,speed*dt),vis);return speed;
+  }
+  return 0;
+ };
+}
+function playHask557(z,G,dt){
+ const e=G.e,H=G.hask557||(G.hask557=haskReady557());
+ if(H.mode==='wind'){
+  if(!H.warn||e.actStamp!==H.stamp||!e.act||e.ail.frozen>0||e.ail.stunned>0){
+   clearHaskWarn557(z,H);haskOpen557(G,true);
+  }return;
+ }
+ H.left-=dt;
+ if(H.mode==='open'){
+  if(H.left>0)return;
+  H.mode='ready';H.left=G.ph===2?.55:.69;if(H.mark)H.mark.visible=false;e.act=null;e.hitAt=null;return;
+ }
+ if(H.left>0||e.ail.frozen>0||e.ail.stunned>0)return;
+ const d=dist(e.x,e.z,P.x,P.z);if(d>9.0||!losClear(e.x,e.z,P.x,P.z))return;
+ if(!haskCast557(z,G,haskChoose557(G,d)))H.left=.28;
+}
+{
+ const old=dealHit;
+ dealHit=function(e,s,m,o){
+  const z=Z,G=z?.g557,H=G?.hask557;
+  if(!e||G?.e!==e||!haskSolo557(z)||H?.mode!=='open'||H.left<=0||!s?.key||s.cosm||s.call||e.dead||P.dead)
+   return old.apply(this,arguments);
+  const r=old.call(this,e,s,(m||1)*1.22,o);
+  if(r>0&&!H.countered){
+   H.countered=true;sfx('clang');
+   sparks(e.x,1.34,e.z,[[1,.82,.48]],LOW?5:9,2.85,.27,.075);
+  }
+  return r;
+ };
+}
+
 const free557=e=>(!e.act||e.actT>=e.actDur)&&!(e.ail&&(e.ail.frozen>0||e.ail.stunned>0));
 function start557(z,G){const e=G.e,B=G.B;G.st=1;G.t=0;G.cd=2.2;e.aggro=true;try{aggro(e);}catch(_){}z.bossE=e;
  if(!NET.on&&!z.sealed&&dist(P.x,P.z,z.arena.x,z.arena.z)<z.arena.r-1)try{bossSeal(z);}catch(_){}
- try{bossCard(B.n,B.sub,B.col);}catch(_){}say(B.n,[B.say],'#'+B.col.toString(16).padStart(6,'0'));}
-function reset557(z,G){const e=G.e;G.st=0;G.ph=0;G.cd=2.5;G.cw=0;G.rg=0;G.rain=0;
+ if(haskSolo557(z)){G.hask557=haskReady557();sfx('chain');}
+ else try{bossCard(B.n,B.sub,B.col);}catch(_){}
+ say(B.n,[B.say],'#'+B.col.toString(16).padStart(6,'0'));}
+function reset557(z,G){const e=G.e;clearHask557(z,G);G.st=0;G.ph=0;G.cd=2.5;G.cw=0;G.rg=0;G.rain=0;
  if(z.sealed){for(const i of z.sealed)z.grid[i]=0;for(const m of z.sealM||[])z.group.remove(m);z.sealed=null;z.sealM=null;document.body.classList.remove('bossroom');}
  if(z.bossE===e)z.bossE=null;e.hp=e.max;e.aggro=false;e.x=G.x0;e.z=G.z0;e.spd=G.spd0;}
 /* Hask: yer yarığı ve şok halkası; %65'te çan çalar, lahitler açılır; %35'te kül yağar */
-function toll557(z,G){const e=G.e;sfx('bell');G.bellA=1;try{ringFx(35.5,12.4,0xffc070,.5,9,1.2);}catch(_){}shake(.5);bigMsg('ÇAN ÇALDI','#ffc070');say(G.B.n,['Kalkın! Kapıyı tutun!'],'#ff6a4a');
+function toll557(z,G,staged=false){const e=G.e;sfx('bell');G.bellA=1;
+ if(!staged){try{ringFx(35.5,12.4,0xffc070,.5,9,1.2);}catch(_){}shake(.5);bigMsg('ÇAN ÇALDI','#ffc070');say(G.B.n,['Kalkın! Kapıyı tutun!'],'#ff6a4a');}
  for(const L of z.lid557||[]){if(L.open)continue;L.open=1;let t=0;const g=L.g,x0=g.position.x;z.an557.push(dt=>{t=Math.min(1,t+dt/.8);g.position.x=x0+L.d*.85*t;g.rotation.y=L.d*.35*t;g.position.y=.76-.1*t;if(t>=1)return false;});smoke(L.x,.6,20.5,8,0x8a8070,.8,1,.5);}
- after(.8,()=>{if(Z!==z||e.dead)return;for(const L of z.lid557||[])for(const[t,dz]of[['zombie',-.8],[L.d<0?'zombie':'gravedog',.8]]){const p=freeSpot(z,L.x-L.d*1.3,20.5+dz);const m=spawnEnemy(z,t,p.x,p.z,0,{summon:1,aggro:1});if(m)sparks(p.x,.4,p.z,[[.8,.7,.5]],10,2,.5,.08);}sfx('summon');});}
+ const H=G.hask557;
+ function rise(wave){
+  if(Z!==z||e.dead||(staged&&(G.hask557!==H||P.dead||(G.bellWave557&(1<<wave)))))return;
+  if(staged)G.bellWave557=(G.bellWave557||0)|(1<<wave);
+  let raised=0;
+  for(const L of z.lid557||[]){
+   const rows=[['zombie',-.8],[L.d<0?'zombie':'gravedog',.8]];
+   for(const[t,dz]of wave<0?rows:[rows[wave]]){
+    const p=freeSpot(z,L.x-L.d*1.3,20.5+dz);const m=spawnEnemy(z,t,p.x,p.z,0,{summon:1,aggro:1});
+    if(m){raised++;sparks(p.x,.4,p.z,[[.8,.7,.5]],staged?5:10,2,.5,.08);}
+   }
+  }
+  if(raised)sfx('summon');
+ }
+ if(staged){after(.72,()=>rise(0));after(1.7,()=>rise(1));}
+ else after(.8,()=>rise(-1));}
 function hask557(z,G,e,f,dt){const A=z.arena;
  if(G.ph<1&&f<.65){G.ph=1;toll557(z,G);}
  if(G.ph<2&&f<.35){G.ph=2;e.spd=G.spd0*1.2;bigMsg('KÜL YAĞIYOR','#ff8040');say(G.B.n,['Çan sustu. Şimdi kül konuşsun.'],'#ff6a4a');G.rain=1;}
@@ -311,8 +507,12 @@ function gisli557(z,G,e,f,dt){const C=[z.arena.x,z.arena.z];
  else if(d<10){e.face=ang;enemyAct(e,'slam',.9);G.spin=1;const x0=e.x,z0=e.z;const T=tele({x:x0,z:z0,ang,w:1.2,len:10,delay:.7,dmg:e.dmg*.9,el:'phys',own:'e',src:e,col:0xd0a060,onRes:()=>{if(!P.dead&&!e.dead&&T&&teleHits(T,P.x,P.z))pull557(z,e);}});G.cd=G.ph>=2?3.4:4.8;}}
 function fight557(z,G,dt){const e=G.e,A=z.arena;
  if(P.dead){if(G.st)reset557(z,G);return;}
+ if(z.floor===1&&!dt&&haskSolo557(z))return;
+ if(G.hask557&&!haskSolo557(z)){clearHask557(z,G);G.legacy557=1;}
  if(!G.st){const dp=dist(P.x,P.z,A.x,A.z);if(dp<A.r-2||e.hp<e.max||(e.aggro&&dp<A.r+3))start557(z,G);return;}
- G.t+=dt;const f=e.hp/e.max;if(z.floor===1)hask557(z,G,e,f,dt);else gisli557(z,G,e,f,dt);}
+ G.t+=dt;const f=e.hp/e.max;
+ if(z.floor===1){if(haskSolo557(z)&&!G.legacy557)playHask557(z,G,dt);else hask557(z,G,e,f,dt);}
+ else gisli557(z,G,e,f,dt);}
 /* ---------- kare kare: odaya giriş, ortam, parmaklık, bekçi ---------- */
 function openGate557(z){z.gateShut557=0;for(const i of z.gate557||[])z.grid[i]=0;const g=z.pc557;sfx('door');sfx('chain');shake(.35);
  if(g){let k=0;const y0=g.position.y;z.an557.push(dt=>{k=Math.min(1,k+dt/1.6);g.position.y=y0+k*k*(3-2*k)*2.5;if(k>=1)return false;});smoke(g.position.x,.3,g.position.z,10,0x8a7a6a,1,1.2,.5);}
@@ -321,13 +521,16 @@ function room557(z){const x=Math.floor(P.x),y=Math.floor(P.z);for(const r of z.r
  msg((r.k557==='a'?`<b>${z.fl557.n}</b> · `:'')+`<b>${r.n557}</b> · ${r.l557}`);}}}
 function amb557(z,dt){if(LOW)return;z.ac557=(z.ac557||0)+dt;if(z.ac557<.12)return;z.ac557=0;
  for(const s of z.sh557||[]){if(Math.abs(s.x-P.x)>14||Math.abs(s.z-P.z)>12)continue;PA.emit(s.x+R(-1.4,1.4),R(4,6.5),s.z+R(-1.4,1.4),R(-.08,.08),-R(.35,.6),R(-.08,.08),5,.05,hexArr(0xd8ccb8),0,0,0);}}
-function tick557(dt){const z=Z;if(!z||!z.hand557||!P)return;dt=Math.min(dt||.016,.1);z.t557=(z.t557||0)+dt;const t=z.t557,L=z.an557||(z.an557=[]);
+function tick557(dt){const z=Z;if(!z||!z.hand557||!P)return;const activeTime=dt||0;dt=Math.min(dt||.016,.1);z.t557=(z.t557||0)+dt;const t=z.t557,L=z.an557||(z.an557=[]);
  for(let i=L.length-1;i>=0;i--){let r;try{r=L[i](dt,t);}catch(e){r=false;warn557('anim',e);}if(r===false)L.splice(i,1);}
  const G=z.g557;try{room557(z);amb557(z,dt);}catch(e){warn557('amb',e);}
  if(G){if(z.bell557&&G.bellA>0){G.bellA=Math.max(0,G.bellA-dt*.3);z.bell557.rotation.z=Math.sin(t*5)*.5*G.bellA;}
   if(z.wl557&&G.spin>0){G.spin-=dt;z.wl557.rotation.x-=dt*5;}if(z.cw557&&z.cw557.visible&&!G.snap)z.cw557.rotation.z=Math.sin(t*.8)*.04;}
  if(z.gateShut557){if(!G||G.e.dead){z.gw557=(z.gw557||0)+dt;if(z.gw557>1.1||!G)openGate557(z);}else if(z.exitIt&&!z.exitIt.hidden)openGate557(z);}
- if(!G||G.e.dead||guestNet())return;fight557(z,G,dt);}
+ if(!G)return;
+ if(G.e.dead){clearHask557(z,G);return;}
+ if(guestNet())return;
+ fight557(z,G,haskSolo557(z)?Math.max(0,Math.min(activeTime,.1)):dt);}
 XTICK.push(dt=>{try{tick557(dt);}catch(e){warn557('tick',e);}});
 /* ---------- bağlantılar: yalnız gerçek kat inişi (ON preFloor işareti) elle kurulur ---------- */
 ON.add('preFloor',()=>{EL557.want=1;},1e6,'el557-isaret');
