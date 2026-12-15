@@ -1,0 +1,12 @@
+/* 591 · İlk üç dakika rehberi ve mobil panel üst şeridi. Bu dosya 96_/99_ dosyalarından önce yüklenir: seçiciler çift kimlikle güçlü. */
+/* Telefonda rehber yazısı okunur boyda: genel zoom .75 ve 9 px ölçeği rehberi ~9 px'e indiriyordu */
+html body.mob #reh96#reh96{zoom:1;font-size:13px;max-width:min(78vw,460px)}
+html body.mob #reh96#reh96 .line96{font:600 14px/1.3 system-ui,sans-serif!important}
+html body.mob #reh96#reh96 b{font-size:13px}
+/* Mahzende rehber ince bir üst şerit: yüz küçük, savaş alanını kapatmaz */
+html body.mob.dun60 #reh96#reh96{top:calc(40px + env(safe-area-inset-top));padding:2px 4px 2px 6px;gap:6px;background:rgba(24,19,15,.86)}
+html body.mob.dun60 #reh96#reh96 img{display:none}
+/* Panel açıkken üstte kalan sürüm, pil/saat ve büyük duyuru şeritleri panel başlığının (✕ dahil) üstüne binmesin */
+html body.mob.pnlo10 :is(#upd124#upd124,#bt77#bt77,#banner#banner){visibility:hidden!important;pointer-events:none!important}
+/* ✕ başlık satırında, altın sayacının üstüne yarım kaymadan, sağda sabit */
+html body.mob #panel#panel #pClose{translate:none;margin-left:4px;flex:none;align-self:center}
