@@ -140,11 +140,14 @@ async def main():
                 await tani(p, port, 393, 851, True)
             except Exception as e:
                 print('  tanı hata', str(e)[:300])
+        KAP = os.environ.get('SONDA_KAPSAM', '')  # ör. 'sovalye:yatay,cadi:yatay'; boşsa hepsi
         for cls in ('sovalye', 'cadi'):
             for vname, w, h, mob in (('yatay', 851, 393, True), ('masa', 1280, 720, False)):
+                if KAP and f'{cls}:{vname}' not in KAP.split(','):
+                    continue
                 errs, res, fps = await run(p, port, cls, w, h, mob)
                 bad += bool(errs)
-                print(f"{'✔' if not errs else '✘'} {cls}/{vname} hata {len(errs)} · fps~{fps}")
+                print(f"{'✔' if not errs else '✘'} {cls}/{vname} hata {len(errs)} · fps~{fps}", flush=True)
                 print('  adımlar:', json.dumps(res, ensure_ascii=False)[:1500])
                 seen = set()
                 for e in errs:
