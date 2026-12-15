@@ -1,3 +1,222 @@
+
+/* 589 · Asa salımı: yükü elde değil odak ucunda göster. Görsel salım konumu
+   mevcut çarpışma/hasar/pakete yazılmaz; eldeki modeli veya soketi değiştirmez. */
+const ASA589=(()=>{
+ const cache=new WeakMap(),arms=new WeakMap(),shots=new WeakMap();
+ const v=Array.from({length:13},()=>new THREE.Vector3()),q=Array.from({length:5},()=>new THREE.Quaternion());
+ const matrix=new THREE.Matrix4(),inv=new THREE.Matrix4(),bounds=new THREE.Box3();
+ const tip=v[11],origin=v[12],bind={w:null,r:null,z:null,t:0,dx:0,dz:0,p:new THREE.Vector3()};
+ let glow=null,drawing=false,weapon=null,lastFire=-Infinity,hot=0,flashRig=null,flashZone=null,fireKey='';
+ let key='',load=0,present=0,kick=0,weight=0;
+ const S='c_kivilcim',F='c_atestopu';
+ const sat=k=>Math.max(0,Math.min(1,k));
+ const smooth=k=>{const t=sat(k);return t*t*(3-2*t);};
+ const isKey=k=>k===S||k===F;
+ function item(r){
+  if(SET.asa589===false||SET.nf12||KOR182.reduce.matches||!r||
+    MODE!=='play'||Z?.kind!=='dungeon'||P?.rig!==r||P.cls!=='cadi'||!P.eq?.weapon||
+    P.dead||P.riding||P.hurt>0||P.roll>0||P.dashS||P.jump||P.leap||P.whirl||P.ail?.frozen||
+    r.gm||r.roll10||r.kgw||VK72.cur||VK72.preview||!r.root.visible||!r.weapon?.visible)return null;
+  return r.wm10==='staff'||r.wm10==='wand'||r.wm10==='orb'?r.weapon:null;
+ }
+ function focus(r){
+  if(!item(r)||CHG10.on)return false; // Keep desktop's native held-fireball charge.
+  const cast=P.act&&P.act!=='rollstrike'&&(P.actSk===SKILLS[S]?S:P.actSk===SKILLS[F]?F:'');
+  const held=typeof AIM311!=='undefined'&&AIM311.staffCast?.();
+  key=cast||(isKey(held?.key)?held.key:'');if(!key)return false;
+  load=held?.key===key?sat(held.charge):0;
+  let push=0,recoil=0;
+  if(cast){
+   const t=TEMAS272.phase(P),point=Math.min(.1,P.actDur*.27);
+   // A short forward presentation meets the real release, then the elbow yields.
+   push=smooth(t/Math.max(.035,point*.77))*(1-smooth((t-point-.05)/(cast===F?.18:.12)));
+   recoil=smooth((t-point)/.055)*(1-smooth((t-point-.065)/(cast===F?.18:.115)));
+  }
+  present=.36*load+.64*push;kick=recoil*(key===F?.94:.66);
+  weight=Math.max(smooth(load*2)*.72,push,recoil);
+  return weight>.001||!!cast;
+ }
+ function tipOf(w,m){
+  const model=w.children.find(o=>o.visible&&o.name.startsWith('km-look531-'))||
+              w.children.find(o=>o.visible&&o.userData.glb)||
+              w.children.find(o=>o.visible&&o.userData.silah72)||
+              w.children.find(o=>o.visible&&o.layers.isEnabled(0)&&!o.userData.sk17);
+  let c=cache.get(w);
+  if(c&&c.model===model&&c.m===m)return c.p;
+  // Only measure when equipping/changing a mesh. Keep the focus on the
+  // shaft centreline, just past its visible crown, not on a stray prong.
+  w.updateWorldMatrix(true,true);inv.copy(w.matrixWorld).invert();bounds.makeEmpty();
+  const read=o=>{
+   if(!o.isMesh||!o.geometry?.attributes?.position||o.userData.sk17||!o.layers.isEnabled(0))return;
+   if(o.material?.transparent&&o.material.opacity<.62)return;
+   const a=o.geometry.attributes.position,step=Math.max(1,Math.floor(a.count/360));
+   matrix.multiplyMatrices(inv,o.matrixWorld);
+   for(let i=0;i<a.count;i+=step)bounds.expandByPoint(v[10].fromBufferAttribute(a,i).applyMatrix4(matrix));
+  };
+  if(model&&!model.isMesh)model.traverseVisible(read);
+  else w.traverseVisible(read);
+  const p=new THREE.Vector3(0,m==='orb'?.05:0,m==='staff'?1.18:m==='wand'?.55:.12);
+  if(!bounds.isEmpty()&&bounds.max.z>.095&&bounds.max.z<2.65){
+   if(m==='orb')bounds.getCenter(p);
+   else p.z=bounds.max.z+.018;
+  }
+  cache.set(w,{model,m,p});
+  return p;
+ }
+ function aimBone(node,from,to,a){
+  if(!node?.parent)return;
+  node.parent.getWorldQuaternion(q[1]).invert();
+  from.normalize().applyQuaternion(q[1]);to.normalize().applyQuaternion(q[1]);
+  q[2].setFromUnitVectors(from,to).multiply(node.quaternion);
+  node.quaternion.slerp(q[2],a);node.updateWorldMatrix(false,true);
+ }
+ function arm(up,el,hand,sign,main){
+  if(!up||!el||!hand)return;
+  const root=v[0].setFromMatrixPosition(up.matrixWorld),mid=v[1].setFromMatrixPosition(el.matrixWorld),end=v[2].setFromMatrixPosition(hand.matrixWorld);
+  const a=root.distanceTo(mid),b=mid.distanceTo(end),l=a+b;if(l<.15)return;
+  const d=v[3].set(sign*(main?.10:.12),main?-.38+.23*present-.024*kick:-.41+.16*present,main?.37+.43*present-.15*kick:.30+.17*present).applyQuaternion(q[0]);
+  const n=Math.min(l*.925,Math.max(Math.abs(a-b)+.006,d.length()*l));
+  d.normalize();
+  const bend=v[4].set(sign*.57,-.78,-.29).applyQuaternion(q[0]);bend.addScaledVector(d,-bend.dot(d)).normalize();
+  const along=(a*a-b*b+n*n)/(2*n);
+  const elbow=v[5].copy(root).addScaledVector(d,along).addScaledVector(bend,Math.sqrt(Math.max(0,a*a-along*along)));
+  const target=v[6].copy(root).addScaledVector(d,n);
+  const mixing=weight*(main?.94:.46);
+  aimBone(up,v[7].subVectors(mid,root),v[8].subVectors(elbow,root),mixing);
+  mid.setFromMatrixPosition(el.matrixWorld);end.setFromMatrixPosition(hand.matrixWorld);
+  aimBone(el,v[7].subVectors(end,mid),v[8].subVectors(target,mid),mixing);
+ }
+ function bonePose(r,K){
+  if(!drawing||!focus(r)||!K.s.visible||SET.motion180===false)return;
+  let b=arms.get(K);
+  if(!b){
+   const find=n=>K.bones.find(e=>e.n===n)?.b;
+   b={upperR:find('upperarm_l'),upperL:find('upperarm_r'),chest:find('spine_03'),head:find('head')};arms.set(K,b);
+  }
+  const R=K.grip?.R,L=K.grip?.L,orb=r.wm10==='orb',sign=orb?-1:1,amp=weight;
+  // Shoulders initiate the cast, not the wrist. No spine root/hip/leg edits.
+  if(b.chest){
+   b.chest.rotateX((.13*present-.115*kick)*amp);
+   b.chest.rotateY(sign*(-.11*present+.075*kick)*amp);
+   if(b.head)b.head.rotateY(sign*(.077*present-.05*kick)*amp);
+   b.chest.updateWorldMatrix(false,true);
+  }
+  r.yaw.getWorldQuaternion(q[0]);
+  if(R)arm(b.upperR,R[3],R[4],1,!orb);
+  if(L)arm(b.upperL,L[3],L[4],-1,orb);
+ }
+ function fallback(r){
+  if(!r||r.kg170||!focus(r)||SET.motion180===false)return;
+  const orb=r.wm10==='orb',a=orb?r.armL:r.armR,e=orb?r.elbowL:r.elbowR;
+  if(!a||!e)return;
+  a.rotation.x+=( -.57-.49*present+.25*kick-a.rotation.x)*weight;
+  a.rotation.z+=( (orb?-.12:.12)-a.rotation.z)*weight;
+  e.rotation.x+=( -.72+.17*present-.30*kick-e.rotation.x)*weight;
+ }
+ function source(r){
+  const w=item(r);if(!w)return null;
+  const m=r.wm10,f=focus(r),age=T-lastFire;
+  const flash=flashRig===r&&flashZone===Z&&age>=0?sat(1-age/(fireKey===F?.25:.18)):0;
+  if(!f&&!flash)return null; // No matrix/mesh work at idle.
+  w.updateWorldMatrix(true,false);
+  if(f&&weight>.001&&!CHG10.on&&SET.motion180!==false&&w.parent&&m!=='orb'){
+   r.yaw.getWorldQuaternion(q[0]);w.parent.getWorldQuaternion(q[1]);
+   q[2].copy(q[1]).multiply(w.quaternion);
+   v[0].set(0,0,1).applyQuaternion(q[2]);
+   v[1].set(.062*(1-present),m==='staff'?.81-.47*present+.13*kick:.24+.14*kick,.69+.34*present).normalize().applyQuaternion(q[0]);
+   q[3].setFromUnitVectors(v[0],v[1]).multiply(q[2]).premultiply(q[1].invert());
+   q[4].copy(w.quaternion);weapon=w;w.quaternion.slerp(q[3],weight*.98);
+   w.updateWorldMatrix(false,false);
+  }
+  tip.copy(tipOf(w,m)).applyMatrix4(w.matrixWorld);
+  origin.setFromMatrixPosition(w.matrixWorld);
+  if(!Number.isFinite(tip.lengthSq())||tip.distanceToSquared(origin)>8||
+     Math.hypot(tip.x-P.x,tip.z-P.z)>2.5)return null;
+  bind.w=w;bind.r=r;bind.z=Z;bind.t=T;bind.dx=P.x;bind.dz=P.z;bind.p.copy(tip);
+  if(!FX13.on||fxLv110()===0||CHG10.on)return w;
+  const heat=(f?load:0),value=Math.max(heat*.66,flash*(.40+.55*hot));
+  if(value<.015)return w;
+  if(!glow){
+   const canvas=document.createElement('canvas');canvas.width=canvas.height=64;
+   const ctx=canvas.getContext('2d'),data=ctx.createImageData(64,64);
+   for(let i=0;i<64*64;i++){
+    const x=(i%64-31.5)/31.5,y=(Math.floor(i/64)-31.5)/31.5,d=Math.hypot(x,y),a=Math.atan2(y,x);
+    const ripple=.72+.28*Math.sin(a*3+d*19),crack=.76+.24*Math.cos(a*7-d*21);
+    const core=Math.exp(-27*d*d)*.96,soft=Math.exp(-9*d*d)*.35;
+    const ring=Math.max(0,1-Math.abs(d-.47-.076*Math.sin(a*3)-.041*Math.cos(a*5))*14)*.34*ripple*crack;
+    data.data[i*4]=data.data[i*4+1]=data.data[i*4+2]=255;
+    data.data[i*4+3]=Math.round(255*sat((core+soft+ring)*smooth((1-d)/.24)));
+   }
+   ctx.putImageData(data,0,0);
+   const mat=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+   glow=new THREE.Sprite(mat);glow.name='staff-focus589';scene.add(glow);
+  }
+  const heatKey=flash>heat*.5?fireKey:key,fire=heatKey===F;
+  glow.material.color.setHex(fire?0xff9e57:0xa9d2ff);
+  glow.material.opacity=Math.min(.93,value+.12*Math.max(heat,flash));
+  glow.material.rotation=fire?-.22+heat*.42:.34+heat*.8;
+  const size=(fire?.35:.31)+value*(fire?.73:.56);
+  glow.scale.set(size,size*(fire?1.29:1),1);
+  glow.position.copy(tip);
+  glow.visible=true;
+  return w;
+ }
+ function released(o){
+  if(o?.own!=='p'||o.s?.cosm||o.s?.call||!o.m||CHG10.fire||!FX13.on||fxLv110()===0||
+    !(o.kind==='bolt'&&o.s?.sk===SKILLS[S]||o.kind==='fireball'&&o.s?.sk===SKILLS[F]))return;
+  const r=P?.rig,w=item(r);if(!w)return;
+  const k=o.kind==='fireball'?F:S;
+  const stage=typeof AIM311!=='undefined'?sat(AIM311.staffShotStage?.(k)||0):0;
+  if(bind.w!==w||bind.r!==r||bind.z!==Z||T-bind.t>.18)return;
+  const x=bind.p.x+P.x-bind.dx-o.x,y=bind.p.y-(o.y||1),z=bind.p.z+P.z-bind.dz-o.z;
+  if(x*x+y*y+z*z>7||x*x+y*y+z*z<.00002)return;
+  const sx=o.x+x,sy=(o.y||1)+y,sz=o.z+z;
+  shots.set(o,{x,y,z,sx,sy,sz,age:0,life:k===F?.132:.105});
+  o.m.position.set(sx,sy,sz);
+  if(stage>0)o.m.scale.multiplyScalar(1+stage*(k===F?.26:.23));
+  lastFire=T;hot=stage;flashZone=Z;flashRig=r;fireKey=k;
+ }
+ function track(o,dt){
+  const s=shots.get(o);if(!s)return;
+  const first=s.age===0;s.age+=dt;
+  // Stock updates movement in the same tick as spawn; actually draw launch
+  // at the crown once before converging to the unchanged simulation path.
+  if(first){o.m.position.set(s.sx,s.sy,s.sz);return;}
+  if(s.age>=s.life){shots.delete(o);return;}
+  const f=1-smooth(s.age/s.life);
+  o.m.position.set(o.x+s.x*f,(o.y||1)+s.y*f,o.z+s.z*f);
+ }
+ const stockRig=animRig;animRig=function(r){
+  const out=stockRig.apply(this,arguments);
+  if(P?.rig===r&&P?.cls==='cadi')fallback(r);
+  return out;
+ };
+ const draw=renderer.render;
+ renderer.render=function(sc){
+  if(sc!==scene)return draw.apply(this,arguments);
+  if(glow)glow.visible=false;
+  const r=P?.rig;
+  drawing=true;
+  try{
+   // Procedural and GLB-failure render fallback. GLB source below is sampled
+   // after the native render retarget has applied its exact hand mounting.
+   if(r&&!r.kg170)source(r);
+   return draw.apply(this,arguments);
+  }finally{
+   if(weapon){weapon.quaternion.copy(q[4]);weapon=null;}
+   if(glow)glow.visible=false;
+   drawing=false;
+  }
+ };
+ const native170=u170;u170=function(r){
+  const result=native170.apply(this,arguments);
+  if(drawing&&r?.kg170&&r===P?.rig&&P.cls==='cadi')source(r);
+  return result;
+ };
+ const shot=spawnProj;spawnProj=function(o){const out=shot.apply(this,arguments);released(o);return out;};
+ const tracer=SPELL282.track;SPELL282.track=function(o,dt){track(o,dt);return tracer.apply(this,arguments);};
+ return {bonePose,uses(r){return drawing&&SET.motion180!==false&&focus(r);}};
+})();
 /* 589 · Fırtına Cadısı. Mocap üstüne hazırlık ve karşı ağırlık.
    Hareketi salım karesinde klibe geri ver, gerçek mermi çıkışı sabit kalsın. */
 const STORM589=(()=>{
@@ -151,8 +370,9 @@ const STORM589=(()=>{
  applyStance180=function(r,K,p=P){
   const out=prev589.apply(this,arguments);
   if(p===P&&p?.rig===r&&K?.bones){
-   STORM589.pose(r,K,p);
+   if(!ASA589.uses(r))STORM589.pose(r,K,p);
    ASH594.dress(r,K,p);
+   ASA589.bonePose(r,K);
   }
   return out;
  };

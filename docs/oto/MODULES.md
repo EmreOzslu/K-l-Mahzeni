@@ -98,7 +98,7 @@
 | `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 0 |
 | `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
 | `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
-| `60_final.js` | v1.4 · ON YÖNERGE | 15 |
+| `60_final.js` | v1.4 · ON YÖNERGE | 17 |
 | `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 23 |
 | `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 5 |
 | `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 8 |
@@ -638,7 +638,7 @@
 | `x/586_duello.js` | 586 · Düello. Yalnız yerel, tek oyunculu mahzen. Kayıt ve düşman şeması değişmez. | 9 |
 | `x/587_momentum.js` | AshEngine · yük aktarımı. Son GLB pozu ile el/iz örneklemesi arasında. | 5 |
 | `x/588_mocap_yuz.js` | 588 · Kül Şövalyesi ve Fırtına Cadısı için 100'er hareket kaydı: 70 dövüş, 30 diğer. | 27 |
-| `x/589_storm.js` | 589 · Fırtına Cadısı. Mocap üstüne hazırlık ve karşı ağırlık. | 6 |
+| `x/589_storm.js` | 589 · Asa salımı: yükü elde değil odak ucunda göster. Görsel salım konumu | 17 |
 | `x/590_mobil_his.js` | 590 · Mobil his: titreşim, tuş geri bildirimi ve HUD rahatlığı (40 madde, yalnız dokunmatik). | 20 |
 | `x/591_ilk3.js` | 591 · İlk üç dakika: Thyra rehberi (96) numaralı tek adım gösterir: "Adım 3/6 · Düşmana yaklaş." Can yarının altına düşünce | 2 |
 | `x/592_ses_miks.js` | 592 · Ses miksi (V8-18): eşzamanlı ses bütçesi + önem sırası, konuşmada müzik/efekt kısma. | 5 |
