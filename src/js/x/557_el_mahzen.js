@@ -264,6 +264,8 @@ function spawn557(z){const F=z.fl557;
  for(const[t,x,y,rar,aff]of F.mobs){const p=cellAt(z,Math.floor(x),Math.floor(y))===0?{x,z:y}:freeSpot(z,x,y);spawnEnemy(z,t,p.x,p.z,rar||0,aff?{aff}:{});}
  const e=guard557(z,F.boss);if(!e)return 0;for(const i of z.gate557)z.grid[i]=1;z.gateShut557=1;return 1;}
 function guard557(z,B){const e=spawnEnemy(z,B.t,B.x,B.z,2,{hpMul:B.hp});if(!e)return null;
+ const pace=paceLife07(z,2,{},'handGuard');
+ if(pace!==1){e.paceLife07=pace;e.max*=pace;e.hp=e.max;}
  /* rastgele seçkin ekleri yok: dövüş elle yazıldı */
  if(e.aff.includes('hiz'))e.spd/=1.45;if(e.aff.includes('dirc'))for(const k in e.res)e.res[k]-=35;e.aff=[];
  e.guard=1;e.k557=z.floor;e.name=B.n;e.champ=B.n;if(e.rig)e.rig.root.scale.setScalar(1.35);e.r*=1.3;e.dmg*=1.15;e.xpm=(e.xpm||1)*3;e.face=0;

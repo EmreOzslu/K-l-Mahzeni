@@ -19,6 +19,16 @@ function flowDir(e){const W=Z.W,cx=Math.floor(e.x),cy=Math.floor(e.z);let best=F
 /* ---------- enemies ---------- */
 const barGeo=new THREE.PlaneGeometry(1,.08).translate(.5,0,0),barBg=new THREE.MeshBasicMaterial({color:0x140000,depthTest:false,transparent:true,opacity:.85});
 const barMats={0:new THREE.MeshBasicMaterial({color:0xc82020,depthTest:false,transparent:true}),1:new THREE.MeshBasicMaterial({color:0x5a6aff,depthTest:false,transparent:true}),2:new THREE.MeshBasicMaterial({color:0xe8c020,depthTest:false,transparent:true}),3:new THREE.MeshBasicMaterial({color:0xff6020,depthTest:false,transparent:true}),stun:new THREE.MeshBasicMaterial({color:0xf0e8c0,depthTest:false,transparent:true})};
+// Solo story encounters: length comes from life, not more damage or shorter tells.
+function paceLife07(z,rar,o={},role=''){
+ if(NET.on||!realFloor(z)||!Number.isInteger(z.floor)||z.floor<1||z.prolog10||
+    o.summon||o.ally||o.breach||o.ev||z.drill416||z.trial||z.wave)return 1;
+ if(role==='handGuard')return z.hand557&&(P.tier||0)>0?(z.floor===1?1.20:z.floor===2?1.23:1):1;
+ if(z.hand557||(!o.boss&&rar!==2))return 1;
+ if(o.boss)return z.floor<=5?1.42:1.50;
+ return role==='guard'?1.35:(z.floor<=5?1.22:1.30);
+}
+function controlLife07(e){return e.paceLife07?e.max/e.paceLife07:e.max;}
 function spawnEnemy(z,t,x,y,rar,o){o=o||{};const d=o.boss?BOSS[t]:ENEMY[t];if(!d)return null;const zm=zoneMul(z);const sz=rar===2?1.15:rar===1?1.06:1;
  const rig=buildRig({rig:d.rig,col:d.col,skin:d.skin,eye:d.eye,sc:(d.sc||1)*sz,pose:d.pose,horns:d.horns,bow:d.bow,crown:d.crown,bloat:d.bloat,tusks:d.tusks,antlers:d.antlers,wpn:d.wpn==='sword'?'great':d.wpn||(t==='caster'||t==='shade'?'staff':(t==='brute'?'mace':null)),wcol:d.eye});
  if(d.wpn==='staff'||t==='caster'||t==='shade')rig.holdStaff=1;rig.root.position.set(x,0,y);z.group.add(rig.root);
@@ -26,6 +36,8 @@ function spawnEnemy(z,t,x,y,rar,o){o=o||{};const d=o.boss?BOSS[t]:ENEMY[t];if(!d
  const e={t,d,rig,x,z:y,r:.32*(d.sc||1)*sz,hp:d.hp*zm.hp*hpm*(o.hpMul||1),dmg:d.dmg*zm.dmg*(rar===2?1.35:rar===1?1.12:1),spd:d.spd*zm.spd*R(.92,1.08),rar,aff:[],name:d.n,
   res:Object.assign({phys:0,fire:0,cold:0,light:0},d.res||{}),ail:{ign:0,ignD:0,frz:0,frozen:0,shock:0,stunB:0,stunned:0,vuln:0},aggro:!!o.aggro,cd:R(.5,1.5),act:null,actT:0,actDur:0,
   face:R(0,6),flash:0,hurt:0,dead:0,boss:!!o.boss,breach:!!o.breach,ev:!!o.ev,summon:!!o.summon,xpm:o.xpm==null?1:o.xpm,tm:{sk:R(2,5),lane:z.enemies.length%2?1:-1},kb:[0,0]};
+ const pace=t==='pvpd'?1:paceLife07(z,rar,o,o.paceGuard07?'guard':'');
+ if(pace!==1){e.hp*=pace;e.paceLife07=pace;}
  e.max=e.hp;
  if(rar===1&&o.aff)e.aff=o.aff.slice();
  if(rar===2){e.aff=shuffle(Object.keys(ELITE)).slice(0,RI(2,3));e.name=pick(RN1)+' '+pick(RN2);}
@@ -45,7 +57,7 @@ function spawnZone(z){if(z.kind==='town'||z.boss)return;const A=ACTS[z.act],m=z.
  const nr=RI(1,2)+(m.rares||0)+(z.alvl>10?1:0);
  for(let i=0;i<nr;i++){const r=pick(z.rooms.slice(1)),p=randIn(z,r);if(!p)continue;const t=pick(A.mobs);spawnEnemy(z,t,p.x,p.z,2);for(let k=0;k<2;k++){const q=randIn(z,r);if(q)spawnEnemy(z,t,q.x,q.z,1,{aff:['hiz']});}}
  if(z.kind==='dungeon'){const er=z.exitRoom;const p=randIn(z,er,1.5)||{x:er.cx+.5,z:er.cy+.5};const big=A.mobs.filter(m=>ENEMY[m]&&(ENEMY[m].sc||1)>=1.1);const t=pick(big.length?big:A.mobs);
-  const g=spawnEnemy(z,t,p.x,p.z,2,{hpMul:2.2+(z.ff||1)*.04});if(g){g.guard=1;g.name='Kat Bekçisi · '+g.name;g.rig.root.scale.setScalar(1.3);g.r*=1.3;g.dmg*=1.15;g.xpm=(g.xpm||1)*3;}
+  const g=spawnEnemy(z,t,p.x,p.z,2,{hpMul:2.2+(z.ff||1)*.04,paceGuard07:true});if(g){g.guard=1;g.name='Kat Bekçisi · '+g.name;g.rig.root.scale.setScalar(1.3);g.r*=1.3;g.dmg*=1.15;g.xpm=(g.xpm||1)*3;}
   for(let k=0;k<3;k++){const q=randIn(z,er);if(q)spawnEnemy(z,t,q.x,q.z,1);}}
  if(z.kind==='map'){const er=z.exitRoom,bk=ACTS[z.act].boss;const p=randIn(z,er,2)||{x:er.cx+.5,z:er.cy+.5};const b=spawnEnemy(z,bk,p.x,p.z,3,{boss:true,hpMul:.55});b.mapBoss=1;}
 }
@@ -215,9 +227,9 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  {const fx0=o.fx!=null?o.fx:P.x,fz0=o.fz!=null?o.fz:P.z,l0=Math.hypot(e.x-fx0,e.z-fz0)||1;dmgNum(e.x,e.z,tot,top,crit,0,(e.x-fx0)/l0,(e.z-fz0)/l0);}
  e.sq=1;const melee=s.sk&&s.sk.tags&&s.sk.tags.includes('melee');if(!o.local272&&s.key&&(melee||crit))camPunch(e.x-P.x,e.z-P.z,(crit?.16:.06)*feel());if(crit&&s.key){critFlash();vSprite(e.x,1.2,e.z,'star_06',0xfff0b0,2.2,.25,1.5);}if(melee){if(!o.local272)hitstop(Math.min(.075,(crit?.065:.04)*feel()));rumble(crit?.7:.15,crit?.5:.35,crit?120:45);if(navigator.vibrate&&MOBILE)try{navigator.vibrate(crit?25:10);}catch(_){}}
  if(p.fire>0&&chance(s.ign+(crit?.25:0))){const dps=p.fire*.28,dur=4*(1+ST.igniteDur/100);if(dps*dur>A.ignD*A.ign){A.ignD=dps;A.ign=dur;}}
- if(p.cold>0)A.frz+=p.cold/(e.max*(e.boss?1.3:.4))*s.frz;
+ if(p.cold>0)A.frz+=p.cold/(controlLife07(e)*(e.boss?1.3:.4))*s.frz;
  if(p.light>0&&chance(s.shk+(crit?.2:0)))A.shock=4;
- if(p.phys>0)A.stunB+=p.phys/(e.max*(e.boss?1.4:.55))*s.stun;
+ if(p.phys>0)A.stunB+=p.phys/(controlLife07(e)*(e.boss?1.4:.55))*s.stun;
  if(s.vuln)A.vuln=4;
  const lc=(s.leech||0)+(P.buff.vamp||0);if(lc&&p.phys)P.hp=Math.min(ST.maxHp,P.hp+p.phys*lc);
  if(!o.noLuck)luckyHit(e,s);
