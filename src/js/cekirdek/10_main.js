@@ -178,7 +178,7 @@ function updatePlayerVisual(dt){let r=P.rig;if(!r)return;if(r.eqSig!==eqSig()&&!
  torch.position.set(P.x-.38,2.7,P.z+.68);torch.intensity=(Z===TOWN?1.08:1.28)+Math.sin(T*7)*.035+Math.sin(T*11)*.018;}
 
 /* ---------- loop ---------- */
-function render(){if(composer){try{composer.render();return;}catch(e){composer=null;console.warn('bloom kapatıldı',e);}}renderer.render(scene,camera);}
+function render(){contrastMobile610.value=activeContrast610()?1:0;if(composer){try{composer.render();return;}catch(e){composer=null;console.warn('bloom kapatıldı',e);}}renderer.render(scene,camera);}
 function previewTick(dt){T+=dt;if(MODE==='title'){const a=T*.08;camera.position.set(30+Math.sin(a)*18,12,26+Math.cos(a)*18);camera.lookAt(30,1,26);}
  else if(MODE==='create'&&P&&P.rig){P.rig.yaw.rotation.y+=dt*.6;camera.position.set(30.2,2.4,20.5+5.6);camera.lookAt(30.2,1.1,20.5);torch.position.set(30.5,2.8,22.6);torch.intensity=2.2;
   animRig(P.rig,dt,{spd:0,act:P.act,actT:P.actT,actDur:P.actDur,hurt:0,T});if(P.act){P.actT+=dt;if(P.actT>P.actDur)P.act=null;}if(!P.rig.gm)gmPlayer(0);if(P.rig.gm){if(!P.rig.gmCheer){P.rig.gmCheer=1;gmPlay(P.rig,'Spellcast_Raise',{once:true});setTimeout(()=>{if(P.rig&&P.rig.gm)gmPlay(P.rig,'Idle');},1600);}P.rig.gm.mixer.update(dt);}}}

@@ -20,12 +20,12 @@ const RIM170={sovalye:0xff8a3a,bekci:0x5fd8c8,rahip:0x7dffb0,cadi:0x7fb8ff,avci:
 /* Koyu cüppe/elbise izometrik kamerada tek kara leke gibi okunuyordu (Emre: "tunik koyu"): yalnız kumaşın koyu tonları açılır, ten ve açık tonlar aynı kalır */
 const LIFT170={cadi:.62};
 const KAFES_TINT170={sovalye:0x815042,bekci:0x536451,cadi:0x536278,rahip:0x784e4b,avci:0x546858,arbalet:0x83644c,rahibe:0x806454,dansci:0x666474};
-function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTint=this.userData.kafesTint;
+function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTint=this.userData.kafesTint;if(MOBILE){sh.uniforms.contrastRim610=contrastMobile610;sh.uniforms.contrastCloth610={value:/deri|acemi|kumaş|cloth|leather/i.test(this.name||"")?1:0};}
  // Uzun cüppelerde iç kıvrımlar siluet değil. Bel geçişi pozdan önce, sadece tepe başına.
  const hem=this.userData.robe170?'varying float vRobe170;':'';
  if(hem)sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\n'+hem)
   .replace('#include <begin_vertex>','#include <begin_vertex>\nvRobe170=smoothstep(1.08,1.20,position.y);');
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 kafesTint;'+hem)
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 kafesTint;'+hem+(MOBILE?'uniform float contrastRim610; uniform float contrastCloth610;':''))
  .replace('#include <map_fragment>',`#include <map_fragment>
  #ifdef USE_MAP
  vec3 kC=diffuseColor.rgb;
@@ -44,6 +44,7 @@ function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTi
  roughnessFactor=max(roughnessFactor,.19+.19*distance170);
  `)
  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+ ${MOBILE?'metalnessFactor=mix(metalnessFactor,min(metalnessFactor,.16),contrastRim610*contrastCloth610); roughnessFactor=mix(roughnessFactor,max(roughnessFactor,.91),contrastRim610*(1.0-smoothstep(.04,.43,metalnessFactor)));':''}
  #ifdef USE_NORMALMAP
  normal=normalize(mix(normal,geometryNormal,.32*distance170));
  #endif
@@ -60,6 +61,12 @@ function rim170(sh){sh.uniforms.rimC170=this.userData.rim170;sh.uniforms.kafesTi
   float nv170=dot(normalize(vNormal),normalize(vViewPosition));
   float edge170=smoothstep(0.,.08,nv170)*(1.-smoothstep(.08,.33,nv170));
   if(gl_FrontFacing)totalEmissiveRadiance+=rimC170*${hem?'vRobe170*':''}(.19*edge170);
+  ${MOBILE?`
+  // Metalness comes from the original material AND its metalness texture.
+  // Cloth/skin stay matte; only a short upper edge on metal catches a warm neutral highlight.
+  float rimMetal610=smoothstep(.32,.76,metalnessFactor);
+  if(gl_FrontFacing)totalEmissiveRadiance+=vec3(.095,.084,.067)*contrastRim610*rimMetal610*edge170*(.26+.74*key170);
+  `:''}
  }
  `);}
 function tune170(s,cls){const rc=new THREE.Color(RIM170[cls]||0xffffff).multiplyScalar(RIMK170*(KG170.rm||1));RIM170L.push({c:rc,h:RIM170[cls]||0xffffff});

@@ -86,6 +86,19 @@ function resize(){VP03.w=innerWidth;VP03.h=innerHeight;renderer.setSize(VP03.w,V
 addEventListener('resize',resize);
 
 /* ---------- particles ---------- */
+// Mobile scene readability: FX silhouettes, not gameplay telegraphs or scene exposure.
+const contrastMobile610={value:0};
+function activeContrast610(){return MOBILE&&MODE==='play'&&Z?.kind==='dungeon'&&!Z.world&&!Z.pvp&&!Z.rift&&!IN27.on&&!PRO10.on;}
+function obscuringSpark610(px,py,pz,sz,ax,ay,az,vx,vy,vz,inv){
+ const dx=px-ax,dy=py-ay,dz=pz-az;
+ const t=(dx*vx+dy*vy+dz*vz)*inv;
+ if(t<.025||t>.86)return 1;
+ const rx=dx-vx*t,ry=dy-vy*t,rz=dz-vz*t;
+ const rad=.12+sz*.55+.25*(1-t),q=(rx*rx+ry*ry+rz*rz)/(rad*rad);
+ if(q>=1)return 1;
+ const k=Math.max(0,q);
+ return .36+.64*k*k*(3-2*k);
+}
 class PSys{
  constructor(n,add){this.n=n;this.p=new Float32Array(n*3);this.v=new Float32Array(n*3);this.c=new Float32Array(n*3);this.s=new Float32Array(n);this.a=new Float32Array(n);this.baseAlpha=new Float32Array(n);
   this.l=new Float32Array(n);this.ml=new Float32Array(n);this.g=new Float32Array(n);this.d=new Float32Array(n);this.gr=new Float32Array(n);this.s0=new Float32Array(n);this.i=0;
@@ -114,9 +127,9 @@ class PSys{
   PSys.dirty(a.size,start,end);
   if(color)PSys.dirty(a.color,start*3,end*3);
  }
- emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity=1){const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
+ emit(x,y,z,vx,vy,vz,life,size,col,grav,drag,grow,opacity=1,readabilitySpark=false){const k=this.i;this.i=(this.i+1)%this.n;const k3=k*3;
   this.p[k3]=x;this.p[k3+1]=y;this.p[k3+2]=z;this.v[k3]=vx;this.v[k3+1]=vy;this.v[k3+2]=vz;this.c[k3]=col[0];this.c[k3+1]=col[1];this.c[k3+2]=col[2];
-  this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.baseAlpha[k]=this.a[k]=opacity;this.syncSlots(k,k+1,true);
+  this.l[k]=this.ml[k]=life;this.s0[k]=this.s[k]=size;this.g[k]=grav||0;this.d[k]=drag||0;this.gr[k]=grow||0;this.baseAlpha[k]=readabilitySpark?-opacity:opacity;this.a[k]=opacity;this.syncSlots(k,k+1,true);
   if(life>0){
    if(this.slotIndex[k]<0){this.slotIndex[k]=this.alive;this.liveSlots[this.alive++]=k;}
    // Some emitters run after update(); never wait a frame to extend visibility.
@@ -131,11 +144,15 @@ class PSys{
   // Include newly expired slots so a later wrap cannot reveal stale pixels.
   if(range.count)this.syncSlots(range.start,range.start+range.count,false);
   if(!this.alive){if(range.count)this.geo.setDrawRange(0,0);return;}
+  const fade=this===PA&&activeContrast610(),cx=fade?camera.position.x:0,cy=fade?camera.position.y:0,cz=fade?camera.position.z:0;
+  const vx=fade?P.x-cx:0,vy=fade?.94-cy:0,vz=fade?P.z-cz:0;
+  const inv=fade?1/Math.max(.01,vx*vx+vy*vy+vz*vz):0;
   const p=this.p,v=this.v;let j=0,lo=this.n,hi=-1;while(j<this.alive){const k=this.liveSlots[j];this.l[k]-=dt;const k3=k*3;
    if(this.l[k]<=0){p[k3+1]=-999;this.a[k]=0;this.removeLive(j,k);continue;}
    j++;if(k<lo)lo=k;if(k>hi)hi=k;
    v[k3+1]-=this.g[k]*dt;const dr=1-this.d[k]*dt;v[k3]*=dr;v[k3+1]*=dr;v[k3+2]*=dr;p[k3]+=v[k3]*dt;p[k3+1]+=v[k3+1]*dt;p[k3+2]+=v[k3+2]*dt;
-   const t=this.l[k]/this.ml[k];this.a[k]=this.baseAlpha[k]*Math.min(1,t*2.2);this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));}
+   const t=this.l[k]/this.ml[k];const a=this.baseAlpha[k];this.s[k]=this.s0[k]*(1+this.gr[k]*(1-t));
+   this.a[k]=Math.abs(a)*Math.min(1,t*2.2)*(fade&&a<0?obscuringSpark610(p[k3],p[k3+1],p[k3+2],this.s[k],cx,cy,cz,vx,vy,vz,inv):1);}
   this.geo.setDrawRange(this.alive?lo:0,this.alive?hi-lo+1:0);
  }
  clear(){
@@ -152,7 +169,7 @@ function sparks(x,y,z,cols,n,spd,life,size,grav){
  // Yoğun karelerde yalnız dekoratif kıvılcımları azalt.
  const count=qn(n),limit=Math.max(0,Math.min(count,Math.ceil(PA.n*.075-(PA.sparkCount||0))));
  PA.sparkCount=(PA.sparkCount||0)+limit;
- for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0);}}
+ for(let i=0;i<limit;i++){const a=R(0,6.283),u=R(-.1,1),s=spd*R(.3,1);PA.emit(x,y,z,Math.cos(a)*s,u*s,Math.sin(a)*s,life*R(.6,1.2),size*R(.7,1.3),Array.isArray(cols[0])?pick(cols):cols,grav==null?7:grav,1.5,0,1,!!MOBILE);}}
 const GROUND_DUST_WHITE334=[1,1,1];
 function smoke(x,y,z,n,col,size,life,opacity=1){
  if(Z?.kind==='dungeon'&&y<=.22&&opacity===SURFACE_HAZE276){col=GROUND_DUST_WHITE334;opacity=.11;}

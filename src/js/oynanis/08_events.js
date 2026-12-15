@@ -130,7 +130,7 @@ const labelXY08=[],labelProjection08=[0,0,false];
 function labelShow08(el,on){const v=on?'block':'none';if(el.style.display!==v)el.style.display=v;}
 function labelPlace08(el,x,y){x=x|0;y=y|0;if(el._lx08===x&&el._ly08===y)return;el._lx08=x;el._ly08=y;el.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;}
 function updateLabels(){if(!Z)return;const used=labelXY08;used.length=0;
- for(const o of Z.ground){const el=o.el;if(!el)continue;const hide=Math.abs(o.x-P.x)>23||Math.abs(o.z-P.z)>23||dist(o.x,o.z,P.x,P.z)>23||(SET.hideNormal&&o.kind==='item'&&o.it.kind==='gear'&&o.it.rar===0)||(SET.pick===3&&o.kind==='item'&&o.it.kind==='gear'&&!o.it.unid&&o.it.rar<3&&isUpgrade(o.it)<=0);
+ if(typeof MOB612==='undefined'||!MOB612.ground(used))for(const o of Z.ground){const el=o.el;if(!el)continue;const hide=Math.abs(o.x-P.x)>23||Math.abs(o.z-P.z)>23||dist(o.x,o.z,P.x,P.z)>23||(SET.hideNormal&&o.kind==='item'&&o.it.kind==='gear'&&o.it.rar===0)||(SET.pick===3&&o.kind==='item'&&o.it.kind==='gear'&&!o.it.unid&&o.it.rar<3&&isUpgrade(o.it)<=0);
   if(hide){labelShow08(el,false);continue;}toScreen(o.x,.45+(o.g.position.y||0),o.z,labelProjection08);const sx=labelProjection08[0],sy0=labelProjection08[1],v=labelProjection08[2];if(!v){labelShow08(el,false);continue;}
   let sy=sy0;for(let i=0;i<used.length;i+=2)if(Math.abs(used[i]-sx)<90&&Math.abs(used[i+1]-sy)<17)sy=used[i+1]-18;used.push(sx,sy);
   labelShow08(el,true);labelPlace08(el,sx,sy);}
@@ -147,7 +147,7 @@ function updateLabels(){if(!Z)return;const used=labelXY08;used.length=0;
    if(clear&&sy>=28){placed=true;break;}sy=sy0-(row+1)*22;
   }
   labelShow08(el,placed);
-  if(placed){used.push(sx,sy);labelPlace08(el,sx,sy);}}}
+  if(placed){used.push(sx,sy);labelPlace08(el,sx,sy);}}if(typeof MOB612!=='undefined')MOB612.namesOnly();}
 function hideZoneLabels(z){if(!z)return;for(const o of z.ground)if(o.el)o.el.style.display='none';for(const L of z.labels)if(L.el)L.el.style.display='none';}
 
 /* ---------- interactables ---------- */

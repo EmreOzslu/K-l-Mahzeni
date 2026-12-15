@@ -21,7 +21,18 @@ function w2Fog(){if(LOW)return;if(!W2F){const c=document.createElement('canvas')
   const cx=x+dx,cy=y+dy;
   if(cx+r<=0||cy+r<=0||cx-r>=256||cy-r>=256)continue;
   const gr=g.createRadialGradient(cx,cy,0,cx,cy,r);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(cx-r,cy-r,r*2,r*2);}}
-  const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(3,3);const m=new THREE.Mesh(new THREE.PlaneGeometry(70,70),new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:.17,depthWrite:false,fog:true}));m.rotation.x=-Math.PI/2;m.renderOrder=2;W2F=m;}
+  const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(3,3);const m=new THREE.Mesh(new THREE.PlaneGeometry(70,70),new THREE.MeshBasicMaterial({map:tx,transparent:true,opacity:.17,depthWrite:false,fog:true}));m.rotation.x=-Math.PI/2;m.renderOrder=2;
+  if(MOBILE){
+   m.material.onBeforeCompile=sh=>{
+    sh.uniforms.contrastFog610=contrastMobile610;
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 fogLocal610;')
+     .replace('#include <begin_vertex>','#include <begin_vertex>\nfogLocal610=position.xy;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float contrastFog610; varying vec2 fogLocal610;')
+     .replace('#include <alphatest_fragment>','diffuseColor.a *= 1.0-.60*contrastFog610*(1.0-smoothstep(.55,1.75,length(fogLocal610)));\n#include <alphatest_fragment>');
+   };
+   m.material.customProgramCacheKey=()=> 'mobile-local-fog610';
+  }
+  W2F=m;}
  if(W2F.parent)W2F.parent.remove(W2F);if(!Z||Z.kind==='town')return;const col=Z.world?0x9a8a70:W2TINT[(Z.act||0)%W2TINT.length];W2F.material.color.setHex(col).multiplyScalar(Z.world?1.15:.38);
  W2F.material.opacity=Z.world?.17:.072;W2F.position.y=Z.world?.35:.22;scene.add(W2F);}
 XTICK.push(dt=>{for(let i=W2FX.length-1;i>=0;i--)if(W2FX[i].f())W2FX.splice(i,1);
