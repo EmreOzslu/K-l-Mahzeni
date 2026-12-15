@@ -22,6 +22,11 @@ Karşılaştırma: 100.120 sentetik hasar geometrisi aynı sonuç; hypot 100.120
 
 900 karelik parçacık karşılaştırması (konum, alfa, boyut dizileri birebir aynı): alfa tamponunda 904.136→743.660 değer, boyutta 904.136→873.835 değer. Duman ve darbe renklerinin ayrı dizi sayısı 5.761→3; tüm yazılan renk değerleri aynı.
 
+29. Kamera dışında veya görünürlük çemberi dışında kalan dünya etiketleri için DOM düğümünü ancak görünür olunca kur.
+31. Aynı hücrede kalırken keşif maskesini tekrar yazma; hücre değişince tam aynı daireyi satır aralıklarıyla aç.
+
+Sentetik karşılaştırma: 2.000 karede keşif maskesi her karede aynı (kenarlar, zon ve tampon değişimleri dahil); eski 578.000 hücre adayı yerine 8.348 satır dolgusu. 60 etiket ve 11 kamera konumunda görünen etiket ve konum eşdeğer, DOM düğümü 60→30. Bunlar gerçek cihaz veya 60 düşmanlı oyun FPS ölçümü değil.
+
 ## Sırada · önce ölç, sonra uygula
 
 14. Aynı seed ile 60 düşmanlı cihaz profili ve kare-süresi p95/p99 tabanı.
@@ -39,9 +44,7 @@ Karşılaştırma: 100.120 sentetik hasar geometrisi aynı sonuç; hypot 100.120
 26. Mahzen geçişinde biriken doku/geometry kaynaklarını say ve sızıntıları ayır.
 27. İskelet kopyalarında salt görsel hesapları gerçek oyun zamanından ayır.
 28. Uzaktaki NPC çalışma sıklığını konum ve animasyon anlamı değişmeden ayarla.
-29. Etiket yerleşiminde görünmez öğeler için DOM ölçümünü atla.
 30. Durum ikonunun değişmeyen yazı ve efekt güncellemelerini ayır.
-31. Minimap zemin çizimlerini değişen görünürlük bölgelerine göre önbellekle.
 32. Karakter çarpışmasına dokunmadan görüş ve arama için paylaşılan mekânsal indeks.
 33. Aynı yerden yapılan varsayımsız görüş sorgularını güvenli ömürle yeniden kullan.
 34. Yoğun düşman AI işlerini ölç; zamanlamayı değiştirmeyen tekrarları çıkar.

@@ -1,0 +1,13 @@
+// Floor exploration only grows during play. Zone, buffer and size changes invalidate the one-cell cache.
+const ashExplore={zone:null,seen:null,w:0,h:0,cx:null,cz:null};
+const ashRevealWidths=Array.from({length:15},(_,i)=>Math.ceil(Math.sqrt(64-(i-7)**2))-1);
+function ashRevealMap(z,x,y){
+ const seen=z.seen;if(!seen)return;
+ const w=z.W,h=z.H,cx=Math.floor(x),cz=Math.floor(y),c=ashExplore;
+ if(c.zone===z&&c.seen===seen&&c.w===w&&c.h===h&&c.cx===cx&&c.cz===cz)return;
+ c.zone=z;c.seen=seen;c.w=w;c.h=h;c.cx=cx;c.cz=cz;
+ for(let dy=Math.max(-7,-cz),end=Math.min(7,h-1-cz);dy<=end;dy++){
+  const r=ashRevealWidths[dy+7],left=Math.max(0,cx-r),right=Math.min(w-1,cx+r);
+  if(left<=right){const row=(cz+dy)*w;seen.fill(1,row+left,row+right+1);}
+ }
+}
