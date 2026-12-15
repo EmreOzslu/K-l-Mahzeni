@@ -47,6 +47,10 @@ WebGL/Three r147 piksel provası: 13 kare birebir aynı; güncellenen GPU verisi
 
 1.200 karşılaştırma karesinde görünen durum ve geri bildirimler aynı; üç HUD düğümü için tarayıcı seçicisi çağrısı 8.584 → 3.772. Fiziksel cihaz FPS ölçümü değildir.
 
+9b. Mini haritada tamamen çizim alanının dışında kalan etkileşim işaretlerinin elmas çizimini atla. Kenara taşan işaretler, renkleri ve oyun etkileşimi değişmez.
+
+120 gerçek Chromium Canvas2D deneme karesinde bütün pikseller aynı; elmas çizimi 15.183 → 6.098. 96 yoğun benzetim karesinde 12.576 → 3.830; dönüştürülmüş tuval, gölge ve filtre gibi yedi durumda eski yol korunuyor. Bunlar mini harita çizim sayıları, toplam oyun FPS’i değil.
+
 ## Sırada · önce ölç, sonra uygula
 
 14. Aynı seed ile 60 düşmanlı cihaz profili ve kare-süresi p95/p99 tabanı.

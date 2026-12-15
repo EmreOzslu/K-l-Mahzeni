@@ -20,3 +20,11 @@ function ashLabelBeyond(dx,dz,r,inclusive){
  if(x<=inner&&z<=inner)return false;
  const d=Math.hypot(dx,dz);return inclusive?d>=r:d>r;
 }
+
+/* Only the ordinary 7x7 marker path with a 1px outline; its rotated extent
+   is under 6px. Keep 8px to preserve clipped edges and antialiasing. */
+function ashMiniClipMarkers(ctx,inter){
+ return inter.length>=12&&ctx.globalCompositeOperation==='source-over'&&
+  !ctx.shadowBlur&&!ctx.shadowOffsetX&&!ctx.shadowOffsetY&&
+  (ctx.filter==='none'||ctx.filter===undefined)&&typeof ctx.getTransform==='function'&&ctx.getTransform().isIdentity;
+}
