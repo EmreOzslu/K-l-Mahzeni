@@ -92,3 +92,6 @@
 
 - 08:30 · #36 · kapalı beta ve demo yayında: `12894f2`, web CI #49467632144; demo SHA ve anonim beta koruması doğrulandı.
 - 08:30 · #24 · yerel davranış testi geçti: solo ikinci mahzende görsel ters kül ile uyarılı akım aynı odayı seçiyor; dinlenme odasında dekoratif partikül görünmüyor ve diğer yerlerde daha sönük. Siper, hasar, uyarı gecikmesi ve çevrimiçi savaş akışı aynı kaldı. Yedi kontrol geçti; gerçek oyun WebGL provası ve yayın ayrı.
+
+- 09:00 · #24 · açık demo yayında: `3582c59`, CI #49471762977. Bu CI beta paketini sınadı fakat beta dağıtım işi çalışmadı; kapalı beta için son doğrulanmış dağıtım `12894f2`. APK değişmedi.
+- 09:00 · #42 · yerel dokunma provası geçti: 568×255, 640×280, 844×390 ve 1024×768 Chromium fixture; varsayılan düzen ile üç sentetik yakınlaşma (özel dash yakın/kenar ve Sosyal). Gerçek HUD CSS ve yerleştirme işleviyle 16 düzende çakışma 6→0; 48 merkez dokunuşu doğru butona gitti. 11px koruma payı görünmez dokunma taşmalarını da kapsıyor. Sadece bağlamsal butonun konumu değişir; oyun girdisi mantığı ve cihaz kayıtları aynı. Canlı oyun ve fiziksel cihaz ayrı.
