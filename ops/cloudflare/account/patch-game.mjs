@@ -132,6 +132,9 @@ const ashMiniRules=[[" mmc.strokeStyle='rgba(20,12,6,.9)';mmc.lineWidth=1;"," mm
 for(const [before,after] of ashMiniRules){if(s.split(before).length!==2)throw Error('Minimap marker clip anchor changed: '+before);s=s.replace(before,()=>after);}
 const ashOrbRules=[["function orbSet(id,f,prev){const o=$(id);","function orbSet(id,f,o=$(id)){"],[" orbSet('#oH',hpFrac);"," const ashLifeOrb=$('#oH');orbSet('#oH',hpFrac,ashLifeOrb);"],["$('#oH').classList.toggle('low',low);$('#mbH').classList.toggle('low',low);$('#oH').classList.toggle('heal',P.hot>0);","ashLifeOrb.classList.toggle('low',low);lifeBar.classList.toggle('low',low);ashLifeOrb.classList.toggle('heal',P.hot>0);"],["orbSet('#oM',mf);","const ashManaOrb=$('#oM');orbSet('#oM',mf,ashManaOrb);"],[" $('#oM').classList.toggle('heal',P.mot>0);"," ashManaOrb.classList.toggle('heal',P.mot>0);"],["HC.orbCls=P.cls;$('#oM').style.setProperty","HC.orbCls=P.cls;ashManaOrb.style.setProperty"]];
 for(const [before,after] of ashOrbRules){if(s.split(before).length!==2)throw Error('HUD node reuse anchor changed: '+before);s=s.replace(before,()=>after);}
+const bossBarsOriginal="const hf=(Math.max(0,tg.hp/tg.max)*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(HC.bbg||100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(Math.min(1,tg.ail.stunB)*100).toFixed(1)+'%');";
+if(s.split(bossBarsOriginal).length!==2)throw new Error('Boss bars hook changed');
+s=s.replace(bossBarsOriginal,()=>"ashBossBars(HC,tg,dt,setS);");
 const mapReveal=once(/const cx=Math\.floor\(P\.x\),cz=Math\.floor\(P\.z\);if\(Z\.seen\)for\(let a=-8;a<=8;a\+\+\)for\(let b=-8;b<=8;b\+\+\)\{[^\n]+?Z\.seen\[j\*Z\.W\+i\]=1;\}/,'map visibility stencil');
 s=s.replace(mapReveal[0],()=> 'ashRevealMap(Z,P.x,P.z);');
 const lootRadius=once(/Math\.abs\(o\.x-P\.x\)>23\|\|Math\.abs\(o\.z-P\.z\)>23\|\|dist\(o\.x,o\.z,P\.x,P\.z\)>23/,'loot label radius');
@@ -206,6 +209,6 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+'\n'+frameBudget+mapBudget+drawBudget+'\n'+firstFive+'\n'+sideNotices+'\n'+fs.readFileSync(new URL('./thyra-focus.js',import.meta.url),'utf8')+endGame[0]);
+`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+'\n'+frameBudget+mapBudget+drawBudget+'\n'+fs.readFileSync(new URL('./boss-bars.js',import.meta.url),'utf8')+'\n'+firstFive+'\n'+sideNotices+'\n'+fs.readFileSync(new URL('./thyra-focus.js',import.meta.url),'utf8')+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
 fs.writeFileSync(output,patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))),{flag:'wx'});

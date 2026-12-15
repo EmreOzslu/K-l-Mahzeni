@@ -103,3 +103,7 @@ Aynı temizlik turunda aynı malzeme için doku alanları bir kez taranır. Kasa
 ### Kalabalıkta düşmanların birbirini itmesi
 
 Temas sınırının açıkça dışındaki düşman çiftleri için uzunluk hesabı atlanır. Temas ve sınırda eski hesap ve sıra korunur. 100 aktörlü, iki arama yolunu kapsayan 1.152 sentetik karede 25.828 itme adımı ve son konumlar birebir aynı. Uzunluk hesapları 193.536 → 64.706. Bu, cihaz FPS ölçümü değildir.
+
+### Boss ve elit can göstergesinin sayı biçimlemesi
+
+Kapalı web betada can, gecikmeli can ve sendeleme çubuğu, değeri değişmedikçe aynı yazıyı yeniden kullanır. Can yuvarlama, gecikmeli çubuğun akışı, hedef değişimi, görünüm ve savaş kuralları aynıdır. Chromium’da 1.800 senaryolu ve 120 sınır karesinde çubuk yazıları, DOM genişlikleri ve gecikmeli çubuk değerleri birebir aynı. 1.800 senaryolu karede sayı biçimleme 5.400 → 300; ondalık ayrıştırma 1.817 → 15. Bunlar HUD işlem sayılarıdır, FPS ölçümü değildir.
