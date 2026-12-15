@@ -4,7 +4,7 @@ taşma, üst üste binme, ekran dışı düğme, kesilen yazı, küçük dokunma
 Kullanım: python3 tools/tests/panel626.py [index.html] [çıktı-klasörü] [görünüm,…]
 Varsayılan: index.html → qa_out/panel626. KM_CHROMIUM/KM_CHROME tarayıcı yolu. Yalnız ölçer, oyunu değiştirmez.
 Çıktı: <görünüm>/<NN>_<ekran>.png, rapor.json, rapor.txt. Çıkış kodu: her zaman 0 (bilgi sondası)."""
-import os, sys, json, re
+import os, sys, json, re, base64
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
@@ -73,6 +73,13 @@ def screens(ev):
         if k: s.append(('x-' + k, f"closePanel();openX('{k}');true"))
     return s
 
+IMGV = set((os.getenv('IMG626') or 'iphone-yatay,iphone-se,masaustu').split(','))
+# Artifact kotası dolduğunda da görüntü alınabilsin: seçili görünümlerde JPEG günlüğe base64 basılır.
+def shot(p, view, path):
+    p.screenshot(path=str(path))
+    if view in IMGV:
+        print('IMG626', view, path.stem, base64.b64encode(p.screenshot(type='jpeg', quality=55)).decode(), flush=True)
+
 def fn(k): return re.sub(r'[^A-Za-z0-9_.-]', '_', k)
 
 def run_view(b, name, wd, ht, ua, rep):
@@ -87,12 +94,15 @@ def run_view(b, name, wd, ht, ua, rep):
         if 'Android' in ua: p.add_init_script('window.KMAndroid={setOrientation(){},vibrate(){},systemLocales(){return "tr-TR"}}')
         ev = lambda s: p.evaluate('s=>qa626(s)', s)
         p.goto(URL, wait_until='domcontentloaded', timeout=90000); p.wait_for_function("typeof qa626==='function'", timeout=90000)
-        p.wait_for_timeout(1500); p.screenshot(path=str(out / '00_baslangic.png'))
+        p.wait_for_timeout(1500); shot(p, name, out / '00_baslangic.png')
         rep[name] = {'00_baslangic': {'start': p.evaluate(PROBE, 'body')}}
         ev(BOOT); p.wait_for_timeout(500)
         n = 1
         for sname, code in screens(ev):
             try:
+                if not p.evaluate("typeof qa626==='function'"):
+                    rep[name].setdefault('_yeniden', []).append(sname)
+                    p.wait_for_function("typeof qa626==='function'", timeout=90000); ev(BOOT); p.wait_for_timeout(400)
                 ev(code); p.wait_for_timeout(450)
                 if sname == 'hud':
                     m = p.evaluate(HUDPROBE)
@@ -100,25 +110,25 @@ def run_view(b, name, wd, ht, ua, rep):
                     if ev("document.querySelector('#panel')?.classList.contains('hide')"):
                         rep[name][f'{n:02d}_{sname}'] = {'acilmadi': 1}; n += 1; continue
                     m = p.evaluate(PROBE, '#panel')
-                key = f'{n:02d}_{sname}'; p.screenshot(path=str(out / fn(key + '.png')))
+                key = f'{n:02d}_{sname}'; shot(p, name, out / fn(key + '.png'))
                 tabs = [] if sname in ('hud',) else ev("JSON.stringify([...document.querySelectorAll('#pTabs [data-tab]')].filter(e=>e.offsetParent).map(e=>e.dataset.tab))")
                 tabs = json.loads(tabs) if tabs else []
                 m['tabs'] = tabs; rep[name][key] = m
                 # Uzun gövde: aşağı kaydırılmış hali
                 if m.get('scrollH', 0) > m.get('clientH', 0) * 1.4 and m.get('clientH', 0) > 0:
                     ev("const b=document.querySelector('#pBody');b.scrollTop=b.scrollHeight;true"); p.wait_for_timeout(150)
-                    p.screenshot(path=str(out / fn(key + '_alt.png')))
+                    shot(p, name, out / fn(key + '_alt.png'))
                 # Ayarlar: her kategori
                 if sname == 'set':
                     cats = json.loads(ev("JSON.stringify([...document.querySelectorAll('#pBody [data-st]')].map(e=>e.dataset.st))") or '[]')
                     for ct in cats:
                         ev(f"document.querySelector('#pBody [data-st=\"{ct}\"]')?.click();document.querySelectorAll('#pBody details[data-section616]').forEach(d=>{{if(!d.hidden)d.open=true}});true"); p.wait_for_timeout(300)
-                        k2 = f'{key}-{ct}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); p.screenshot(path=str(out / fn(k2 + '.png')))
+                        k2 = f'{key}-{ct}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); shot(p, name, out / fn(k2 + '.png'))
                         ev("document.querySelector('#pBody .ashSettingsNav>button')?.click();true"); p.wait_for_timeout(150)
                 # Sekmeler (ilk sekme zaten çekildi)
                 for t in tabs[1:]:
                     ev(f"document.querySelector('#pTabs [data-tab=\"{t}\"]')?.click();true"); p.wait_for_timeout(350)
-                    k2 = f'{key}-{t}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); p.screenshot(path=str(out / fn(k2 + '.png')))
+                    k2 = f'{key}-{t}'; rep[name][k2] = p.evaluate(PROBE, '#panel'); shot(p, name, out / fn(k2 + '.png'))
                 n += 1
             except Exception as e:
                 rep[name][f'{n:02d}_{sname}'] = {'hata': str(e)[:200]}; n += 1
@@ -127,7 +137,7 @@ def run_view(b, name, wd, ht, ua, rep):
                         p.goto(URL, wait_until='domcontentloaded', timeout=90000); p.wait_for_function("typeof qa626==='function'", timeout=90000); ev(BOOT)
                     except Exception:
                         break
-        rep[name]['_pageerror'] = err[:8]; rep[name]['_gezinme'] = len(nav)
+        rep[name]['_pageerror'] = err[:8]; rep[name]['_gezinme'] = len(nav); rep[name]['_gezinme_ilk'] = nav[:6]
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True); rep = {}
