@@ -639,7 +639,7 @@
 | `x/587_momentum.js` | AshEngine · yük aktarımı. Son GLB pozu ile el/iz örneklemesi arasında. | 5 |
 | `x/588_mocap_yuz.js` | 588 · Kül Şövalyesi ve Fırtına Cadısı için 100'er hareket kaydı: 70 dövüş, 30 diğer. | 27 |
 | `x/589_storm.js` | 589 · Asa salımı: yükü elde değil odak ucunda göster. Görsel salım konumu | 17 |
-| `x/590_mobil_his.js` | 590 · Mobil his: titreşim, tuş geri bildirimi ve HUD rahatlığı (40 madde, yalnız dokunmatik). | 20 |
+| `x/590_mobil_his.js` | 590 · Mobil his: titreşim, tuş geri bildirimi ve HUD rahatlığı (40 madde, yalnız dokunmatik). | 21 |
 | `x/591_ilk3.js` | 591 · İlk üç dakika: Thyra rehberi (96) numaralı tek adım gösterir: "Adım 3/6 · Düşmana yaklaş." Can yarının altına düşünce | 2 |
 | `x/592_ses_miks.js` | 592 · Ses miksi (V8-18): eşzamanlı ses bütçesi + önem sırası, konuşmada müzik/efekt kısma. | 5 |
 | `x/593_duzen.js` | 593 · Panel düzeni: body.duz593 sınıfı (CSS 593_duzen.css), çanta ayrıntısına kapat düğmesi, sosyal rozeti minimap'e çakışmasız bağlama. | 3 |
@@ -654,3 +654,4 @@
 | `x/603_katmanli_muzik.js` | 603 · Katmanlı dinamik zindan müziği (Opus · 5 büyük gelişim, 5/5) | 6 |
 | `x/604_darbe_yarasi.js` | 604 · Enemy reaction direction, material and wound recovery. Presentation only. | 9 |
 | `x/605_koz_arsivi.js` | 605 · Köz Arşivi: group optional mechanics without changing saved preferences. | 1 |
+| `x/606_fener_hud.js` | 606 · Combat buttons keep their hit boxes aligned to the larger visual. pack only on layout events. | 4 |

@@ -6846,6 +6846,42 @@ html body :is(#kdx15,#drw10,#kmBrorestPlayers){--ka-size:28px;--ka-inset:3px}
  html body #map114>.m114 .m114f{margin-top:4px}
 }
 
+/* Bakır fener: no hit geometry or animation-speed change for context buttons. */
+@keyframes ctxBakir607{0%,100%{opacity:.312}50%{opacity:.884}}
+@layer km218{
+ @media (orientation:landscape) and (prefers-reduced-motion:no-preference){
+  html body.hud-mob #hud #ctx:not(.compact-marker472)::after{animation-name:ctxBakir607;border-color:#e5c080}
+ }
+ @media (orientation:landscape) and (prefers-reduced-motion:reduce){
+  html body.hud-mob #hud #ctx:not(.compact-marker472)::after{animation:none;opacity:.5}
+ }
+ html body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607{opacity:.6!important}
+}
+html body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607{opacity:.6;scale:var(--sz607,1)!important}
+html body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnMove607{translate:var(--x607,0px) var(--y607,0px)!important}
+html body.hud-mob #hud #slots .btnInk607 :is(.cd590,.lkv){color:#fff7e7;text-shadow:0 0 2px #000,0 0 5px #000,0 1px 3px #000}
+/* Only secondary information: never affect hit/damage, phase, health, quest prompts or confirmations. */
+html body:is(.hud-pc,.hud-mob) :is(.tst5:not(.tst5k),.ach5){
+ border-color:#9d704e70!important;background:linear-gradient(125deg,#2a1d14bb,#0f0c0aa0)!important;
+ box-shadow:0 2px 9px #0005!important;padding:4px 8px!important;font-family:var(--ka-font,Cinzel,Georgia,serif)!important
+}
+html body:is(.hud-pc,.hud-mob) :is(.tst5:not(.tst5k),.ach5) :is(b,small){line-height:1.18}
+html body.dun60 :is(#bark10:not(.hid126),#pst10:not(.danger)) {
+ border-color:#9e704e75;background-color:#16100c91;box-shadow:0 2px 8px #0005
+}
+html body.dun60 #dlg.thin146{background:linear-gradient(120deg,#241910b3,#110d0b80)!important;border-color:#9d704e80!important;box-shadow:0 2px 8px #0005!important}
+html:root body.hud-mob #lootlog#lootlog :is(.ll,.ll9){background:#1a120f80;border-color:#95684261;padding:1px 4px!important}
+html:root body.hud-pc #lootlog :is(.ll,.ll9){background:#19110e88;border-radius:2px;padding:1px 6px}
+@media(max-height:430px){
+ html body.hud-mob :is(.tst5:not(.tst5k),.ach5){max-width:min(190px,30vw)!important;padding:3px 6px!important}
+}
+/* Passive loot text clears the larger combat arc without covering central warnings. */
+@media (orientation:landscape) and (max-height:520px){
+ html:root body.hud-mob #lootlog#lootlog{
+  right:max(calc(var(--t-cx) + var(--t-D)*2.3),var(--lootRight606,0px))!important
+ }
+}
+
 </style>
 </head>
 <body>
@@ -34420,7 +34456,7 @@ function glObj76(it,z){if(it._g76!==undefined)return it._g76;let o=it.g||null;
  it._g76=H;return H;}
 function glSet76(H,v){for(const h of H)h.visible=v;}
 XTICK.push(()=>{if(!P||!Z||MODE!=='play')return;const now=performance.now();
- if(GL76.mat)GL76.mat.uniforms.op.value=.22+.2*(.5+.5*Math.sin(now*.0028));
+ if(GL76.mat)GL76.mat.uniforms.op.value=1.2*(.22+.2*(.5+.5*Math.sin(now*.0028)));
  if(now<GL76.t)return;GL76.t=now+250;const L=Z.inter||[];const near=[];
  for(const it of L){if(!it||it.used||it.hidden)continue;const d=(it.x-P.x)*(it.x-P.x)+(it.z-P.z)*(it.z-P.z);if(d<36)near.push([d,it]);}
  near.sort((a,b)=>a[0]-b[0]);const want=near.slice(0,2).map(n=>n[1]);
@@ -39115,22 +39151,23 @@ function placeCtx146(){
  const sb=parseFloat(cs.getPropertyValue('--sb'))||0;
  const rects=[];
  for(let i=0;i<KUY146.obs.length;i++){
-  const r=visRect146(KUY146.obs[i],W,H);
+  const id=KUY146.obs[i];if(W>H&&document.body.classList.contains('hud-mob')&&(id==='slots'||id==='hgm'))continue;
+  const r=visRect146(id,W,H);
   if(r)rects.push(r);
  }
  // Telefon: referans merkezi (71,8%, 69,6%) → sağ +8 / yukarı +5 ekran puanı.
  // Küçük ekran veya özel tuş düzeninde önce güvenli dokunma mesafesini koru.
  if(W>H&&document.body.classList.contains('hud-mob')){
-  for(const id of ['s0','s1','s2','s3','s4','sR','sT','f0','f1','hgm','mmw','drwb10']){
+  for(const id of ['s0','s1','s2','s3','s4','sR','sT','f0','f1','oH','oM','mmw','drwb10']){
    const r=visRect146(id,W,H);if(r)rects.push(r);
   }
   const L=Math.max(8,parseFloat(cs.getPropertyValue('--sl'))||0), R=W-sr-sz-8;
   const U=Math.max(8,st), B=H-sb-sz-8;
   const x0=W*.798-sz/2,y0=H*.646-sz/2;
-  for(let k=0;k<=24;k++){
-   for(let i=0;i<=k;i++)for(const sign of (i?[1,-1]:[1])){
+  for(let k=0;k<=Math.ceil(Math.max(W,H)/6);k++){
+   for(let i=0;i<=k;i++)for(const sign of (i?[1,-1]:[1]))for(const sy of(k===i?[-1]:[-1,1])){
    const x=Math.round(Math.min(R,Math.max(L,x0+sign*i*6)));
-   const y=Math.round(Math.min(B,Math.max(U,y0-(k-i)*6)));
+   const y=Math.round(Math.min(B,Math.max(U,y0+sy*(k-i)*6)));
    if(rects.some(r=>x+sz+6>r.left&&x-6<r.right&&y+sz+6>r.top&&y-6<r.bottom))continue;
    el.style.setProperty('--ctx474-x',x+'px');el.style.setProperty('--ctx474-y',y+'px');
    el.classList.add('ctx474');return;
@@ -70129,13 +70166,14 @@ const HIS590=(()=>{
  const LV=[0,.25,.5,.75,1,1.25],OP=[1,.85,.7,.55],BASE={t:9,c:15,h:26};
  /* desen: p = önem, s = adımlar [tür, güç, sonraki adıma kadar ms]. Toplam en çok ~260 ms (madde 2, 3) */
  const PAT={
+  cast607:{p:1,s:[['t',.72]]},ability607:{p:1,s:[['c',.86]]},
   tik:{p:0,s:[['t',.45]]},menu:{p:0,s:[['t',.3]]},tus:{p:1,s:[['c',.5]]},onay:{p:1,s:[['c',.55,70],['t',.35]]},
   ret:{p:1,s:[['t',.5,60],['t',.5]]},hafif:{p:1,s:[['c',.45]]},orta:{p:2,s:[['c',.8]]},agir:{p:3,s:[['h',.9]]},
   agir2:{p:3,s:[['h',1,90],['c',.6,80],['t',.35]]},uyari:{p:4,s:[['h',.85,110],['h',.85]]},kalp:{p:3,s:[['c',.7,120],['t',.45]]},
   kacis:{p:3,s:[['t',.6,40],['c',.9]]},odul:{p:2,s:[['c',.5,70],['c',.7]]},basari:{p:3,s:[['c',.55,80],['c',.75,80],['h',.9]]},
   olum:{p:5,s:[['h',1,140],['c',.6,160],['t',.35]]},nisan:{p:1,s:[['t',.55]]}};
  const CAT={tik:'tus',menu:'menu',tus:'tus',onay:'tus',ret:'tus',nisan:'tus',hafif:'cbt',orta:'cbt',agir:'cbt',agir2:'cbt',kacis:'cbt',uyari:'alrt',kalp:'alrt',olum:'alrt',odul:'odul',basari:'odul'};
- const S={raw:null,prev:null,sup:0,supT:0,inHit:false,hitT:0,ptrT:0,busyT:0,busyP:-1,sec:0,secN:0,hitPlayT:-1e9,critT:-1e9,bat:null,aimP:false,aimC:false,port:null,tel:-1e9,hurtT:-1e9,cdv:[-1,-1,-1,-1,-1],cde:[],plays:0,last:'',caps:null};
+ const S={raw:null,prev:null,sup:0,supT:0,inHit:false,hitT:0,ptrT:0,busyT:0,busyP:-1,sec:0,secN:0,hitPlayT:-1e9,critT:-1e9,bat:null,aimP:false,aimC:false,port:null,tel:-1e9,hurtT:-1e9,cdv:[-1,-1,-1,-1,-1],cde:[],plays:0,slot607:[null,null,null,null,null],last:'',caps:null};
  const touch=()=>{try{return !!((typeof TOUCH68!=='undefined'&&TOUCH68)||(typeof MOBILE!=='undefined'&&MOBILE));}catch(e){return false;}};
  const on=()=>{try{return typeof MR584!=='undefined'?MR584.on():(typeof SET!=='undefined'&&SET.mr584!==false&&touch());}catch(e){return false;}};
  const C=()=>{if(typeof SET==='undefined')return Object.assign({},DEF,{nm:{}});let c=SET.m590;if(!c||typeof c!=='object'){c=SET.m590={};/* 584'ün eski 3 kademesini taşı */const h=SET.m584&&SET.m584.hs;if(h===0)c.lv=2;else if(h===2)c.lv=5;}
@@ -70245,7 +70283,7 @@ const HIS590=(()=>{
     const cd=(P.cds&&P.cds[k])||0;
     if(i>0&&cd>0){wiggle(b);play('ret','tus');return;}
     if(manaShort(k)||b.classList.contains('nomana')){wiggle(b);blink('mbM');blink('oM');play('ret','tus');return;}
-    showName(b,k);play('tus','tus');return;
+    showName(b,k);if(ev.pointerType==='touch'||ev.pointerType==='pen')S.slot607[i]={id:ev.pointerId,until:Infinity};return;
    }
    if(id==='sR'){if(typeof P!=='undefined'&&P&&(P.rollCd>0||P.roll>0)){wiggle(b);play('ret','tus');}return;}
    if(id==='sT'){
@@ -70259,6 +70297,7 @@ const HIS590=(()=>{
  }
  /* 30 · portal: savaşta bırakınca açılır, tuşun dışına kaydırınca iptal */
  function onUp(ev){
+  for(const s of S.slot607)if(s&&s.id===ev.pointerId)s.until=ev.type==='pointercancel'?0:now()+220;
   if(S.port&&ev.pointerId===S.port.id){const b=S.port.b;S.port=null;b.classList.remove('hold590');
    let over=false;try{const e=document.elementFromPoint(ev.clientX,ev.clientY);over=!!(e&&e.closest&&e.closest('#sT'));}catch(x){}
    if(over&&ev.type==='pointerup'){try{townPortal();}catch(x){}play('onay','tus');}else play('ret','tus');}
@@ -70381,6 +70420,10 @@ html.m590 #sT.hold590{scale:.9;filter:brightness(1.4)}
     let held=t-S.ptrT<1500;try{if(!held&&typeof INP!=='undefined'&&INP.hold)for(const h of INP.hold)if(h){held=true;break;}}catch(x){}
     if(held&&t-S.hitPlayT>350){S.hitPlayT=t;play('hafif','cbt');}},-50,'his590b');
    ON.add('roll',()=>{if(on())play('hafif','cbt');},-50,'his590c');
+   ON.add('skill',i=>{
+    const touch=S.slot607[i];if(touch&&touch.until>=now()&&playing()&&!panel())play(i===0?'cast607':'ability607','tus');
+   },-50,'his607');
+   addEventListener('blur',()=>S.slot607.fill(null));
    ON.add('hurt',(v)=>{try{if(on()&&typeof ST!=='undefined'&&v>=.12*(ST.maxHp||1e9)){const t=now();if(t-S.hurtT>300){S.hurtT=t;bump('mbH');bump('oH');}}}catch(e){}return undefined;},-200,'his590d');
    ON.add('die',()=>{setTimeout(()=>{try{if(on()&&P&&P.dead)play('olum','alrt');}catch(e){}},60);return undefined;},-200,'his590e');
   }}catch(e){}
@@ -72195,6 +72238,95 @@ const YARA604=(()=>{
   return out;
  };
 }
+
+/* 606 · Combat buttons keep their hit boxes aligned to the larger visual. pack only on layout events. */
+const BTN606=(()=>{
+ const ids=['s0','s1','s2','s3','s4'],other=['sR','sT','f0','f1','mmw','drwb10','oH','oM'];
+ const gap=8;
+ const overlap=(a,b)=>a.l<b.r+gap&&a.r+gap>b.l&&a.t<b.b+gap&&a.b+gap>b.t;
+ const box=(r,x=0,y=0)=>({l:r.left+x,r:r.right+x,t:r.top+y,b:r.bottom+y});
+ const bounded=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+ let req=0;
+ function solve(all,fixed,bounds){
+  const placed=[...fixed],moves=new Map();
+  for(const p of all){
+   const r=p.rect;
+   if(p.manual){placed.push(box(r));moves.set(p.id,[0,0]);continue;}
+   const fromX=bounded(0,bounds.l-r.left,bounds.r-r.right),fromY=bounded(0,bounds.t-r.top,bounds.b-r.bottom);
+   let chosen=null;
+   for(let ring=0;ring<=37&&!chosen;ring++){
+    for(let i=-ring;i<=ring&&!chosen;i++)for(const dn of ring===Math.abs(i)?[0]:[-1,1]){
+     const x=Math.round(bounded(fromX+i*7,bounds.l-r.left,bounds.r-r.right));
+     const y=Math.round(bounded(fromY+dn*(ring-Math.abs(i))*7,bounds.t-r.top,bounds.b-r.bottom));
+     const v=box(r,x,y);
+     if(v.l>=bounds.l-1&&v.r<=bounds.r+1&&v.t>=bounds.t-1&&v.b<=bounds.b+1&&!placed.some(t=>overlap(v,t))){chosen=[x,y];placed.push(v);break;}
+    }
+   }
+   if(!chosen)return null;
+   moves.set(p.id,chosen);
+  }
+  return moves;
+ }
+ function apply(){
+  const b=document.body, nodes=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  for(const e of nodes){
+   e.classList.remove('btnMove607');
+   e.classList.toggle('btnInk607',b.classList.contains('hud-mob'));
+   e.style.removeProperty('--sz607');
+  }
+  if(!b.classList.contains('hud-mob')||!nodes.length){b.style.removeProperty('--lootRight606');return;}
+  const W=innerWidth,H=innerHeight,root=getComputedStyle(document.documentElement);
+  const safe=k=>parseFloat(root.getPropertyValue('--'+k))||0;
+  const bounds={l:Math.max(safe('sl')+3,W*.39),t:safe('st')+3,r:W-safe('sr')-3,b:H-safe('sb')-3};
+  const get=e=>{
+   if(!e)return null;
+   const cs=getComputedStyle(e),r=e.getBoundingClientRect();
+   return cs.display==='none'||cs.visibility==='hidden'||r.width<5||r.height<5?null:r;
+  };
+  const isManual=id=>Array.isArray(SET.btn77m?.[id]);
+  // Respect custom saved translations: reserve their original location and hit box together.
+  const fixed=other.map(id=>get(document.getElementById(id))).filter(r=>r&&r.width<W*.46&&r.height<H*.62).map(r=>box(r));
+  for(const e of nodes)if(isManual(e.id)){const r=get(e);if(r)fixed.push(box(r));}
+  let moves=null;
+  for(const strength of [1,.9,.75,.5,0]){
+   for(const e of nodes)if(!isManual(e.id))e.style.setProperty('--sz607',String(1+strength*(e.id==='s0'?.30:.20)));
+   const all=nodes.filter(e=>!isManual(e.id)).map(e=>({id:e.id,rect:get(e)})).filter(o=>o.rect);
+   moves=solve(all,fixed,bounds);if(moves)break;
+  }
+  if(moves){
+   const neighbors=fixed.slice(0,fixed.length-nodes.filter(e=>isManual(e.id)&&get(e)).length);
+   for(const e of nodes){
+    const p=moves.get(e.id),r=get(e);
+    if(r&&p)neighbors.push(box(r,p[0],p[1]));
+   }
+   for(const e of nodes.filter(e=>isManual(e.id))){
+    const orig=get(e);if(!orig)continue;
+    e.style.setProperty('--sz607',e.id==='s0'?'1.30':'1.20');
+    const r=get(e);
+    const others=nodes.filter(x=>x!==e&&isManual(x.id)).map(get).filter(Boolean).map(x=>box(x));
+    if(!r||r.left<bounds.l||r.right>bounds.r||r.top<bounds.t||r.bottom>bounds.b||[...neighbors,...others].some(a=>overlap(box(r),a)))e.style.removeProperty('--sz607');
+   }
+  }
+  if(moves)for(const e of nodes){
+   const p=moves.get(e.id);if(!p)continue;
+   e.style.setProperty('--x607',p[0]+'px');e.style.setProperty('--y607',p[1]+'px');e.classList.add('btnMove607');
+  }
+  if(W>H){
+   const left=[...nodes,document.getElementById('sR')].map(get).filter(Boolean).map(r=>r.left);
+   if(left.length)b.style.setProperty('--lootRight606',Math.round(Math.min(W*.43,W-Math.min(...left)+10))+'px');
+  }else b.style.removeProperty('--lootRight606');
+  if(typeof KUY146!=='undefined'&&KUY146.shown)placeCtx146();
+ }
+ function later(){if(!req)req=requestAnimationFrame(()=>{req=0;apply();});}
+ const before=hudLayout;
+ hudLayout=function(){const r=before.apply(this,arguments);later();return r;};
+ const beforeLayout=btApply77;
+ btApply77=function(){const r=beforeLayout.apply(this,arguments);later();return r;};
+ addEventListener('resize',later,{passive:true});
+ addEventListener('orientationchange',later,{passive:true});
+ later();
+ return {solve,apply};
+})();
 
 })();
 </script>

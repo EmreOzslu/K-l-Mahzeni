@@ -1,0 +1,88 @@
+/* 606 · Combat buttons keep their hit boxes aligned to the larger visual. pack only on layout events. */
+const BTN606=(()=>{
+ const ids=['s0','s1','s2','s3','s4'],other=['sR','sT','f0','f1','mmw','drwb10','oH','oM'];
+ const gap=8;
+ const overlap=(a,b)=>a.l<b.r+gap&&a.r+gap>b.l&&a.t<b.b+gap&&a.b+gap>b.t;
+ const box=(r,x=0,y=0)=>({l:r.left+x,r:r.right+x,t:r.top+y,b:r.bottom+y});
+ const bounded=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+ let req=0;
+ function solve(all,fixed,bounds){
+  const placed=[...fixed],moves=new Map();
+  for(const p of all){
+   const r=p.rect;
+   if(p.manual){placed.push(box(r));moves.set(p.id,[0,0]);continue;}
+   const fromX=bounded(0,bounds.l-r.left,bounds.r-r.right),fromY=bounded(0,bounds.t-r.top,bounds.b-r.bottom);
+   let chosen=null;
+   for(let ring=0;ring<=37&&!chosen;ring++){
+    for(let i=-ring;i<=ring&&!chosen;i++)for(const dn of ring===Math.abs(i)?[0]:[-1,1]){
+     const x=Math.round(bounded(fromX+i*7,bounds.l-r.left,bounds.r-r.right));
+     const y=Math.round(bounded(fromY+dn*(ring-Math.abs(i))*7,bounds.t-r.top,bounds.b-r.bottom));
+     const v=box(r,x,y);
+     if(v.l>=bounds.l-1&&v.r<=bounds.r+1&&v.t>=bounds.t-1&&v.b<=bounds.b+1&&!placed.some(t=>overlap(v,t))){chosen=[x,y];placed.push(v);break;}
+    }
+   }
+   if(!chosen)return null;
+   moves.set(p.id,chosen);
+  }
+  return moves;
+ }
+ function apply(){
+  const b=document.body, nodes=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  for(const e of nodes){
+   e.classList.remove('btnMove607');
+   e.classList.toggle('btnInk607',b.classList.contains('hud-mob'));
+   e.style.removeProperty('--sz607');
+  }
+  if(!b.classList.contains('hud-mob')||!nodes.length){b.style.removeProperty('--lootRight606');return;}
+  const W=innerWidth,H=innerHeight,root=getComputedStyle(document.documentElement);
+  const safe=k=>parseFloat(root.getPropertyValue('--'+k))||0;
+  const bounds={l:Math.max(safe('sl')+3,W*.39),t:safe('st')+3,r:W-safe('sr')-3,b:H-safe('sb')-3};
+  const get=e=>{
+   if(!e)return null;
+   const cs=getComputedStyle(e),r=e.getBoundingClientRect();
+   return cs.display==='none'||cs.visibility==='hidden'||r.width<5||r.height<5?null:r;
+  };
+  const isManual=id=>Array.isArray(SET.btn77m?.[id]);
+  // Respect custom saved translations: reserve their original location and hit box together.
+  const fixed=other.map(id=>get(document.getElementById(id))).filter(r=>r&&r.width<W*.46&&r.height<H*.62).map(r=>box(r));
+  for(const e of nodes)if(isManual(e.id)){const r=get(e);if(r)fixed.push(box(r));}
+  let moves=null;
+  for(const strength of [1,.9,.75,.5,0]){
+   for(const e of nodes)if(!isManual(e.id))e.style.setProperty('--sz607',String(1+strength*(e.id==='s0'?.30:.20)));
+   const all=nodes.filter(e=>!isManual(e.id)).map(e=>({id:e.id,rect:get(e)})).filter(o=>o.rect);
+   moves=solve(all,fixed,bounds);if(moves)break;
+  }
+  if(moves){
+   const neighbors=fixed.slice(0,fixed.length-nodes.filter(e=>isManual(e.id)&&get(e)).length);
+   for(const e of nodes){
+    const p=moves.get(e.id),r=get(e);
+    if(r&&p)neighbors.push(box(r,p[0],p[1]));
+   }
+   for(const e of nodes.filter(e=>isManual(e.id))){
+    const orig=get(e);if(!orig)continue;
+    e.style.setProperty('--sz607',e.id==='s0'?'1.30':'1.20');
+    const r=get(e);
+    const others=nodes.filter(x=>x!==e&&isManual(x.id)).map(get).filter(Boolean).map(x=>box(x));
+    if(!r||r.left<bounds.l||r.right>bounds.r||r.top<bounds.t||r.bottom>bounds.b||[...neighbors,...others].some(a=>overlap(box(r),a)))e.style.removeProperty('--sz607');
+   }
+  }
+  if(moves)for(const e of nodes){
+   const p=moves.get(e.id);if(!p)continue;
+   e.style.setProperty('--x607',p[0]+'px');e.style.setProperty('--y607',p[1]+'px');e.classList.add('btnMove607');
+  }
+  if(W>H){
+   const left=[...nodes,document.getElementById('sR')].map(get).filter(Boolean).map(r=>r.left);
+   if(left.length)b.style.setProperty('--lootRight606',Math.round(Math.min(W*.43,W-Math.min(...left)+10))+'px');
+  }else b.style.removeProperty('--lootRight606');
+  if(typeof KUY146!=='undefined'&&KUY146.shown)placeCtx146();
+ }
+ function later(){if(!req)req=requestAnimationFrame(()=>{req=0;apply();});}
+ const before=hudLayout;
+ hudLayout=function(){const r=before.apply(this,arguments);later();return r;};
+ const beforeLayout=btApply77;
+ btApply77=function(){const r=beforeLayout.apply(this,arguments);later();return r;};
+ addEventListener('resize',later,{passive:true});
+ addEventListener('orientationchange',later,{passive:true});
+ later();
+ return {solve,apply};
+})();

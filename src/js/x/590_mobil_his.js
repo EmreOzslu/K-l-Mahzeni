@@ -8,13 +8,14 @@ const HIS590=(()=>{
  const LV=[0,.25,.5,.75,1,1.25],OP=[1,.85,.7,.55],BASE={t:9,c:15,h:26};
  /* desen: p = önem, s = adımlar [tür, güç, sonraki adıma kadar ms]. Toplam en çok ~260 ms (madde 2, 3) */
  const PAT={
+  cast607:{p:1,s:[['t',.72]]},ability607:{p:1,s:[['c',.86]]},
   tik:{p:0,s:[['t',.45]]},menu:{p:0,s:[['t',.3]]},tus:{p:1,s:[['c',.5]]},onay:{p:1,s:[['c',.55,70],['t',.35]]},
   ret:{p:1,s:[['t',.5,60],['t',.5]]},hafif:{p:1,s:[['c',.45]]},orta:{p:2,s:[['c',.8]]},agir:{p:3,s:[['h',.9]]},
   agir2:{p:3,s:[['h',1,90],['c',.6,80],['t',.35]]},uyari:{p:4,s:[['h',.85,110],['h',.85]]},kalp:{p:3,s:[['c',.7,120],['t',.45]]},
   kacis:{p:3,s:[['t',.6,40],['c',.9]]},odul:{p:2,s:[['c',.5,70],['c',.7]]},basari:{p:3,s:[['c',.55,80],['c',.75,80],['h',.9]]},
   olum:{p:5,s:[['h',1,140],['c',.6,160],['t',.35]]},nisan:{p:1,s:[['t',.55]]}};
  const CAT={tik:'tus',menu:'menu',tus:'tus',onay:'tus',ret:'tus',nisan:'tus',hafif:'cbt',orta:'cbt',agir:'cbt',agir2:'cbt',kacis:'cbt',uyari:'alrt',kalp:'alrt',olum:'alrt',odul:'odul',basari:'odul'};
- const S={raw:null,prev:null,sup:0,supT:0,inHit:false,hitT:0,ptrT:0,busyT:0,busyP:-1,sec:0,secN:0,hitPlayT:-1e9,critT:-1e9,bat:null,aimP:false,aimC:false,port:null,tel:-1e9,hurtT:-1e9,cdv:[-1,-1,-1,-1,-1],cde:[],plays:0,last:'',caps:null};
+ const S={raw:null,prev:null,sup:0,supT:0,inHit:false,hitT:0,ptrT:0,busyT:0,busyP:-1,sec:0,secN:0,hitPlayT:-1e9,critT:-1e9,bat:null,aimP:false,aimC:false,port:null,tel:-1e9,hurtT:-1e9,cdv:[-1,-1,-1,-1,-1],cde:[],plays:0,slot607:[null,null,null,null,null],last:'',caps:null};
  const touch=()=>{try{return !!((typeof TOUCH68!=='undefined'&&TOUCH68)||(typeof MOBILE!=='undefined'&&MOBILE));}catch(e){return false;}};
  const on=()=>{try{return typeof MR584!=='undefined'?MR584.on():(typeof SET!=='undefined'&&SET.mr584!==false&&touch());}catch(e){return false;}};
  const C=()=>{if(typeof SET==='undefined')return Object.assign({},DEF,{nm:{}});let c=SET.m590;if(!c||typeof c!=='object'){c=SET.m590={};/* 584'ün eski 3 kademesini taşı */const h=SET.m584&&SET.m584.hs;if(h===0)c.lv=2;else if(h===2)c.lv=5;}
@@ -124,7 +125,7 @@ const HIS590=(()=>{
     const cd=(P.cds&&P.cds[k])||0;
     if(i>0&&cd>0){wiggle(b);play('ret','tus');return;}
     if(manaShort(k)||b.classList.contains('nomana')){wiggle(b);blink('mbM');blink('oM');play('ret','tus');return;}
-    showName(b,k);play('tus','tus');return;
+    showName(b,k);if(ev.pointerType==='touch'||ev.pointerType==='pen')S.slot607[i]={id:ev.pointerId,until:Infinity};return;
    }
    if(id==='sR'){if(typeof P!=='undefined'&&P&&(P.rollCd>0||P.roll>0)){wiggle(b);play('ret','tus');}return;}
    if(id==='sT'){
@@ -138,6 +139,7 @@ const HIS590=(()=>{
  }
  /* 30 · portal: savaşta bırakınca açılır, tuşun dışına kaydırınca iptal */
  function onUp(ev){
+  for(const s of S.slot607)if(s&&s.id===ev.pointerId)s.until=ev.type==='pointercancel'?0:now()+220;
   if(S.port&&ev.pointerId===S.port.id){const b=S.port.b;S.port=null;b.classList.remove('hold590');
    let over=false;try{const e=document.elementFromPoint(ev.clientX,ev.clientY);over=!!(e&&e.closest&&e.closest('#sT'));}catch(x){}
    if(over&&ev.type==='pointerup'){try{townPortal();}catch(x){}play('onay','tus');}else play('ret','tus');}
@@ -260,6 +262,10 @@ html.m590 #sT.hold590{scale:.9;filter:brightness(1.4)}
     let held=t-S.ptrT<1500;try{if(!held&&typeof INP!=='undefined'&&INP.hold)for(const h of INP.hold)if(h){held=true;break;}}catch(x){}
     if(held&&t-S.hitPlayT>350){S.hitPlayT=t;play('hafif','cbt');}},-50,'his590b');
    ON.add('roll',()=>{if(on())play('hafif','cbt');},-50,'his590c');
+   ON.add('skill',i=>{
+    const touch=S.slot607[i];if(touch&&touch.until>=now()&&playing()&&!panel())play(i===0?'cast607':'ability607','tus');
+   },-50,'his607');
+   addEventListener('blur',()=>S.slot607.fill(null));
    ON.add('hurt',(v)=>{try{if(on()&&typeof ST!=='undefined'&&v>=.12*(ST.maxHp||1e9)){const t=now();if(t-S.hurtT>300){S.hurtT=t;bump('mbH');bump('oH');}}}catch(e){}return undefined;},-200,'his590d');
    ON.add('die',()=>{setTimeout(()=>{try{if(on()&&P&&P.dead)play('olum','alrt');}catch(e){}},60);return undefined;},-200,'his590e');
   }}catch(e){}
