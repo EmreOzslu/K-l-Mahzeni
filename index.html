@@ -19641,7 +19641,7 @@ let _sealDom57=null;
 function syncSealDom57(on){if(on!==_sealDom57){_sealDom57=on;document.body.classList.toggle('bossroom',on);}}
 XTICK.push(()=>{syncSealDom57(!!(Z&&Z.sealed));if(!Z||!Z.arena||!P||P.dead||MODE!=='play')return;const inA=dist(P.x,P.z,Z.arena.x,Z.arena.z)<Z.arena.r-2.2;
  if(Z.lordArena&&Z.lordWait&&inA){Z.lordWait=0;bossSeal(Z);const L=Z.lord.L;bossCard(L.n,'Kat Lordu · '+(LD_ARCH[L.k]?LD_ARCH[L.k].n:''),L.c);Z.lordAt57=performance.now()+1600;}
- if(Z.boss&&!Z.lordArena&&Z.bossOn&&!Z.sealed&&Z.bossE&&!Z.bossE.dead){bossSeal(Z);const b=BOSS[ACTS[Z.act].boss];bossCard(b?b.n:'Patron','Bölge Patronu · '+ACTS[Z.act].n,0xff4020);}
+ if(Z.boss&&!Z.lordArena&&Z.bossOn&&!Z.sealed&&Z.bossE&&!Z.bossE.dead){bossSeal(Z);const b=BOSS[ACTS[Z.act].boss];bossCard(b?b.n:T16('Patron','Boss'),T16('Bölge Patronu','Region boss')+' · '+ACTS[Z.act].n,0xff4020,Z.bossE);}
  if(Z.lordArena){
   // Keep both deadlines on the arena. A town visit must not discard a pending spawn or exit.
   const now=performance.now(),l=Z.lord;
@@ -19662,7 +19662,7 @@ function bossUnseal(z){if(!z.sealed)return;for(const i of z.sealed)z.grid[i]=0;f
  sfx('door');banner('Mühür kırıldı','Mahzen açıldı');if(z.lordArena&&!z.exitDone&&!z.lordExitAt57)z.lordExitAt57=performance.now()+2500;}
 /* 3) Giriş kartı: sinematik şerit, isim, unvan, “BOSS ODASI” */
 function bossCard(n,sub,col){const c='#'+(col||0xff4020).toString(16).padStart(6,'0');let d=document.getElementById('bossin');if(d)d.remove();d=document.createElement('div');d.id='bossin';d.style.setProperty('--bc',c);
- d.innerHTML=`<div class="bar t"></div><div class="bar b"></div><div class="mid"><small>BOSS ODASI · KAPILAR MÜHÜRLENDİ</small><h1>${esc(n)}</h1><p>${esc(sub)}</p></div>`;document.body.appendChild(d);
+ d.innerHTML=`<div class="bar t"></div><div class="bar b"></div><div class="mid"><small>${T16('BOSS ODASI · KAPILAR MÜHÜRLENDİ','BOSS ROOM · DOORS SEALED')}</small><h1>${esc(n)}</h1><p>${esc(sub)}</p></div>`;document.body.appendChild(d);
  try{cine(2.6);}catch(e){}sfx('b_in');sfx('roar');setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3400);}
 function bossWipe(fn){const w=document.createElement('div');w.id='bwipe';document.body.appendChild(w);sfx('b_wipe');setTimeout(()=>{try{fn();}catch(e){console.error(e);}w.classList.add('out');},260);setTimeout(()=>w.remove(),700);}
 /* ölünce mühür kalkar */
@@ -19984,14 +19984,19 @@ function realDun(){return Z&&Z.kind==='dungeon'&&!Z.boss&&!Z.sefer&&!Z.kuyu;}
   if(false&&!e.dead&&e.hp>0&&e.hp<e.max*.12&&e.rar<2&&!e.boss&&!e.lord&&!e.gob&&h0>e.hp){killEnemy(e,s,{dx:e.x-P.x,dz:e.z-P.z,big:1,over:1,el:el||'phys'});v5c('exec');STY5.add(25);hitstop(.04);shake(.18);
    sparks(e.x,1.1,e.z,[[1,.95,.8],[1,.6,.3]],12,6,.3,.07);v5Float(e.x,e.z,'İNFAZ','#ffd070');if(chance(.25))dropOrb(e.x,e.z,'life');}}catch(x){}return r;};}
 /* ---------- 5) Stil sayacı ---------- */
-const STY5={p:0,idle:0,best:0,rk:-1,el:null,add(n){this.p=Math.min(700,this.p+n);this.idle=0;}};
+const STY5={p:0,idle:0,best:0,rk:-1,el:null,add(n){
+ this.p=Math.min(700,this.p+n);this.idle=0;
+ // The recap measures the peak even if the meter is hidden or the player
+ // leaves the floor before another frame has had a chance to draw.
+ this.best=Math.max(this.best,styRank());
+}};
 const RKS=[['D',0,'#8a8a8a'],['C',60,'#7fe0ff'],['B',150,'#5fef6a'],['A',300,'#ffb040'],['S',500,'#ff4a6a']];
 function styRank(){let r=0;for(let i=0;i<RKS.length;i++)if(STY5.p>=RKS[i][1])r=i;return r;}
-XTICK.push(dt=>{if(!P||MODE!=='play')return;STY5.idle+=dt;if(STY5.idle>2)STY5.p=Math.max(0,STY5.p-dt*(18+STY5.p*.05));const r=styRank();
+XTICK.push(dt=>{if(!P||MODE!=='play')return;STY5.idle+=dt;if(STY5.idle>2)STY5.p=Math.max(0,STY5.p-dt*(18+STY5.p*.05));
  if(!STY5.el){STY5.el=document.createElement('div');STY5.el.id='sty5';STY5.el.innerHTML='<b></b><i><u></u></i><small></small>';document.body.appendChild(STY5.el);}
  const show=false,dv=show?'flex':'none';if(STY5.el.style.display!==dv)STY5.el.style.display=dv;/* her kare aynı değeri yazmasın */if(!show){STY5.rk=-1;return;}
- const R0=RKS[r],nx=RKS[r+1];STY5.el.style.setProperty('--c',R0[2]);STY5.el.querySelector('b').textContent=R0[0];STY5.el.querySelector('u').style.width=(nx?(STY5.p-R0[1])/(nx[1]-R0[1])*100:100)+'%';STY5.el.querySelector('small').textContent='ganimet +%'+Math.round(r*6.25);
- if(r>STY5.rk&&STY5.rk>=0){STY5.el.classList.remove('up');void STY5.el.offsetWidth;STY5.el.classList.add('up');if(r===4){sfx('streak');document.body.classList.add('srank');setTimeout(()=>document.body.classList.remove('srank'),600);}}STY5.rk=r;STY5.best=Math.max(STY5.best,r);});
+ const r=styRank(),R0=RKS[r],nx=RKS[r+1];STY5.el.style.setProperty('--c',R0[2]);STY5.el.querySelector('b').textContent=R0[0];STY5.el.querySelector('u').style.width=(nx?(STY5.p-R0[1])/(nx[1]-R0[1])*100:100)+'%';STY5.el.querySelector('small').textContent='ganimet +%'+Math.round(r*6.25);
+ if(r>STY5.rk&&STY5.rk>=0){STY5.el.classList.remove('up');void STY5.el.offsetWidth;STY5.el.classList.add('up');if(r===4){sfx('streak');document.body.classList.add('srank');setTimeout(()=>document.body.classList.remove('srank'),600);}}STY5.rk=r;});
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,d,el,k){const h0=P.hp;const r=_eh.apply(this,arguments);try{if(P.hp<h0)STY5.p*=.6;if(src&&src.t)P.lastKT={t:src.t,n:src.name||''};}catch(e){}return r;};}
 {const _bm=bigMsg;bigMsg=function(t){try{if(/KUSURSUZ/.test(t))STY5.add(40);}catch(e){}return _bm.apply(this,arguments);};}
 /* ---------- ortak öldürme kancası: stil, ganimet bonusu, hırsız, intikam, ödül, son vuruş ---------- */
@@ -20005,7 +20010,7 @@ const FST={t0:performance.now(),kills:0,maxHit:0,g0:0,best:null,f:0};
  }catch(x){}return r;};}
 /* ---------- 3) Kül Hırsızı · 4) İntikamcı · 6) Lanet Sunağı · 7) Lanetli Sandık · 16) Kan Avı ---------- */
 function nearFree(d0,d1){for(let i=0;i<20;i++){const a=R(0,6.28),d=R(d0,d1);const x=P.x+Math.cos(a)*d,z=P.z+Math.sin(a)*d;if(!blocked(x,z,.4))return{x,z};}return null;}
-function v5Floor(z){if(!realDun())return;FST.t0=performance.now();FST.kills=0;FST.maxHit=0;FST.g0=P.gold;FST.best=null;FST.f=z.floor;STY5.best=0;AMB5.n=0;AMB5.calm=0;
+function v5Floor(z){if(!realDun())return;FST.t0=performance.now();FST.kills=0;FST.maxHit=0;FST.g0=P.gold;FST.best=null;FST.f=z.floor;STY5.p=STY5.idle=STY5.best=0;STY5.rk=-1;AMB5.n=0;AMB5.calm=0;
  setTimeout(()=>{if(Z!==z)return;
   if(false){const r=pick(z.rooms.slice(2))||z.rooms[1];const p=r&&randIn(z,r);if(p){const e=spawnEnemy(z,pick(mobs()),p.x,p.z,1,{});if(e){e.gob=performance.now();e.dmg=0;e.name='Kül Hırsızı';e.max*=2.2;e.hp=e.max;e.spd*=1.5;try{e.rig.root.traverse(m=>{if(m.material&&m.material.emissive){m.material=m.material.clone();m.material.emissive.setHex(0xffc040);m.material.emissiveIntensity=.6;}});}catch(_){}
    const sp=v5Spr('$','#ffd040',.9);sp.position.y=2.4;e.rig.root.add(sp);banner('Kül Hırsızı!','Altın torbalı bir hırsız katta · kaçmadan yakala');sfx('cackle');}}}
@@ -20080,8 +20085,10 @@ setTimeout(function dly(){
 },5000);
 /* ---------- 14) Kat özeti kartı ---------- */
 function floorCard(z){const t=(performance.now()-FST.t0)/1000;if(t<8||FST.kills<3)return;const g=Math.max(0,P.gold-FST.g0);const rk=RKS[STY5.best]||RKS[0];P.rec5=P.rec5||{};const rec=(k,v)=>{const nb=v>(P.rec5[k]||0);if(nb)P.rec5[k]=v;return nb;};
- const rows=[['Süre',`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`,false],['Öldürme',FST.kills,rec('k',FST.kills)],['En yüksek vuruş',Math.round(FST.maxHit),rec('h',Math.round(FST.maxHit))],['Altın',g,rec('g',g)],['Stil',rk[0],false]];
- const d=document.createElement('div');d.id='fcard5';d.className=z.boss||z.lordArena?'boss':'';d.innerHTML=`<small>${esc(z.name||'')}</small><b>KAT ÖZETİ</b>${rows.map(r=>`<div class="${r[2]?'rec':''}"><span>${r[0]}</span><em>${r[1]}${r[2]?' ★':''}</em></div>`).join('')}`;document.body.appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>d.classList.add('out'),2500);setTimeout(()=>d.remove(),3000);}
+ const rows=[[T16('Süre','Time'),`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`,false],
+  [T16('Öldürme','Kills'),FST.kills,rec('k',FST.kills)],[T16('En yüksek vuruş','Highest hit'),Math.round(FST.maxHit),rec('h',Math.round(FST.maxHit))],
+  [T16('Altın','Gold'),g,rec('g',g)],[T16('En iyi stil','Best style'),rk[0],false]];
+ const d=document.createElement('div');d.id='fcard5';d.className=z.boss||z.lordArena?'boss':'';d.innerHTML=`<small>${esc(z.name||'')}</small><b>${T16('KAT ÖZETİ','FLOOR SUMMARY')}</b>${rows.map(r=>`<div class="${r[2]?'rec':''}"><span>${r[0]}</span><em>${r[1]}${r[2]?' ★':''}</em></div>`).join('')}`;document.body.appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>d.classList.add('out'),2500);setTimeout(()=>d.remove(),3000);}
 {const _dh=dealHit;dealHit=function(e,s,m,o){const h0=e&&e.hp;const r=_dh.apply(this,arguments);try{if(e&&h0>e.hp){const d=h0-Math.max(0,e.hp);if(d>FST.maxHit&&d<1e9)FST.maxHit=d;}}catch(x){}return r;};}
 /* ---------- 15) Seviye aurası ---------- */
 // Four tapered arcs and compass studs, one draw with no additive bloom.
@@ -21341,7 +21348,21 @@ const EL8=['Burası benim mezarım; seninki değil.','Kaçanları sayarım. Sen 
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&rar>=1&&!e.boss&&!e.nem&&!e.ally&&!e.duel7){const nm=pick(EN8a)+pick(EN8b);e.title8=pick(ET8);e.name=nm+', '+e.title8;if(rar>=2)e.line8=pick(EL8);}}catch(x){}return e;};}
 {const _ag=aggro;aggro=function(e){const was=e&&e.aggro;const r=_ag.apply(this,arguments);try{if(e&&!was&&e.line8&&!e.said8){e.said8=1;llPush(`☠ <b>${esc(e.name)}</b>: “${esc(e.line8)}”`);}}catch(x){}return r;};}
 /* ---- 3) BOSS GANİMETİ ÖNİZLEMESİ: boss kartında yalnızca o boss'un düşürdüğü eşsiz ---- */
-{const _bc=bossCard;bossCard=function(n,sub,col){const r=_bc.apply(this,arguments);try{const bu=Z&&BUNI.find(b=>b.boss===Z.act);if(bu){const d=$('#bossin');if(d){const x=document.createElement('div');x.className='bl8';const fx=bu.fx&&UEFF[bu.fx]?UEFF[bu.fx].d:'';x.innerHTML=`<small>YALNIZCA BU BOSS DÜŞÜRÜR</small><b>${esc(bu.name)}</b>${fx?`<em>${esc(fx)}</em>`:''}`;d.appendChild(x);}}}catch(e){}return r;};}
+{const _bc=bossCard;bossCard=function(n,sub,col,e){
+ const r=_bc.apply(this,arguments),z=Z,a=ACTS[z?.act];
+ // Wardens also fill bossE for the health bar. Only the story arena passes
+ // its actual enemy here; require the area boss definition, not the card text.
+ if(!z?.boss||z.lordArena||!realFloor(z)||!a||!e?.boss||e!==z.bossE||e.t!==a.boss||
+    e.guard||e.lord||e.mid||e.mapBoss||e.practice10||e.heart||e.wboss||e.sea)return r;
+ const bu=BUNI.find(b=>b.boss===z.act),d=$('#bossin');
+ if(bu&&d){
+  const x=document.createElement('div');x.className='bl8';
+  const fx=bu.fx&&UEFF[bu.fx]?UEFF[bu.fx].d:'';
+  x.innerHTML=`<small>${T16('YALNIZCA BU BOSS DÜŞÜRÜR','ONLY THIS BOSS DROPS IT')}</small><b>${esc(trItemName12(bu.name))}</b>${fx?`<em>${esc(fx)}</em>`:''}`;
+  d.appendChild(x);
+ }
+ return r;
+};}
 /* ---- 4) YANKI RUHLARI: hesabı olan oyuncuların öldüğü kat, diğer oyuncularda ruh olarak görünür ---- */
 const ECH8={cache:{},busy:0};
 async function echoPost8(msg){if(!accOn()||!accReady()||SET.echo7===false)return;try{const t=await accTok();const f={uid:{stringValue:ACC.uid},u:{stringValue:String(ACC.user||'?').slice(0,20)},c:{stringValue:P.cls},l:{integerValue:String(P.lvl)},f:{integerValue:String(Z.floor||1)},m:{stringValue:String(msg).slice(0,80)},t:{integerValue:String(Date.now())}};

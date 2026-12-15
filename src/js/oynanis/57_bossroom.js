@@ -16,7 +16,7 @@ let _sealDom57=null;
 function syncSealDom57(on){if(on!==_sealDom57){_sealDom57=on;document.body.classList.toggle('bossroom',on);}}
 XTICK.push(()=>{syncSealDom57(!!(Z&&Z.sealed));if(!Z||!Z.arena||!P||P.dead||MODE!=='play')return;const inA=dist(P.x,P.z,Z.arena.x,Z.arena.z)<Z.arena.r-2.2;
  if(Z.lordArena&&Z.lordWait&&inA){Z.lordWait=0;bossSeal(Z);const L=Z.lord.L;bossCard(L.n,'Kat Lordu · '+(LD_ARCH[L.k]?LD_ARCH[L.k].n:''),L.c);Z.lordAt57=performance.now()+1600;}
- if(Z.boss&&!Z.lordArena&&Z.bossOn&&!Z.sealed&&Z.bossE&&!Z.bossE.dead){bossSeal(Z);const b=BOSS[ACTS[Z.act].boss];bossCard(b?b.n:'Patron','Bölge Patronu · '+ACTS[Z.act].n,0xff4020);}
+ if(Z.boss&&!Z.lordArena&&Z.bossOn&&!Z.sealed&&Z.bossE&&!Z.bossE.dead){bossSeal(Z);const b=BOSS[ACTS[Z.act].boss];bossCard(b?b.n:T16('Patron','Boss'),T16('Bölge Patronu','Region boss')+' · '+ACTS[Z.act].n,0xff4020,Z.bossE);}
  if(Z.lordArena){
   // Keep both deadlines on the arena. A town visit must not discard a pending spawn or exit.
   const now=performance.now(),l=Z.lord;
@@ -37,7 +37,7 @@ function bossUnseal(z){if(!z.sealed)return;for(const i of z.sealed)z.grid[i]=0;f
  sfx('door');banner('Mühür kırıldı','Mahzen açıldı');if(z.lordArena&&!z.exitDone&&!z.lordExitAt57)z.lordExitAt57=performance.now()+2500;}
 /* 3) Giriş kartı: sinematik şerit, isim, unvan, “BOSS ODASI” */
 function bossCard(n,sub,col){const c='#'+(col||0xff4020).toString(16).padStart(6,'0');let d=document.getElementById('bossin');if(d)d.remove();d=document.createElement('div');d.id='bossin';d.style.setProperty('--bc',c);
- d.innerHTML=`<div class="bar t"></div><div class="bar b"></div><div class="mid"><small>BOSS ODASI · KAPILAR MÜHÜRLENDİ</small><h1>${esc(n)}</h1><p>${esc(sub)}</p></div>`;document.body.appendChild(d);
+ d.innerHTML=`<div class="bar t"></div><div class="bar b"></div><div class="mid"><small>${T16('BOSS ODASI · KAPILAR MÜHÜRLENDİ','BOSS ROOM · DOORS SEALED')}</small><h1>${esc(n)}</h1><p>${esc(sub)}</p></div>`;document.body.appendChild(d);
  try{cine(2.6);}catch(e){}sfx('b_in');sfx('roar');setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3400);}
 function bossWipe(fn){const w=document.createElement('div');w.id='bwipe';document.body.appendChild(w);sfx('b_wipe');setTimeout(()=>{try{fn();}catch(e){console.error(e);}w.classList.add('out');},260);setTimeout(()=>w.remove(),700);}
 /* ölünce mühür kalkar */
