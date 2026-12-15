@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+const audioWake=fs.readFileSync(new URL('./audio-wake.js',import.meta.url),'utf8');
 const quietTown=fs.readFileSync(new URL('./quiet-town.js',import.meta.url),'utf8');
 const quietMenu=fs.readFileSync(new URL('./quiet-menu.js',import.meta.url),'utf8');
 const occlusionCutout=fs.readFileSync(new URL('./occlusion-cutout.js',import.meta.url),'utf8');
@@ -9,6 +10,9 @@ const brorestGame=fs.readFileSync(new URL('./brorest-game.js',import.meta.url),'
 const [input,output]=process.argv.slice(2);if(!input||!output||input===output)throw new Error('Usage: node patch-game.mjs original.html candidate.html');
 let s=fs.readFileSync(input,'utf8');
 const once=(re,label)=>{const n=[...s.matchAll(new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g'))];if(n.length!==1)throw new Error(label+' occurred '+n.length+' times');return n[0];};
+// Replace only the WebAudio lifecycle. Keep the game's graph, volume and track state.
+const oldWake=once(/const wake10=\{page:false,native:false,job:null,retry:0,attempts:0\};[\s\S]*?(?=\/\* ---------- boot ---------- \*\/)/,'WebAudio lifecycle');
+s=s.replace(oldWake[0],()=>audioWake+'\n');
 const head=once(/<head\s*>/i,'head');const body=once(/<\/body>/i,'body end');
 if(/<script\b/i.test(s.slice(0,head.index+head[0].length)))throw new Error('Game script before save scoping bootstrap');
 for(const [search,label] of [[/\bfunction slotKey\(i\)/,'slotKey'],[/\bfunction showTitle\(/,'showTitle'],[/\bMODE='title'/,'title state'],[/\bid="bCont"/,'continue button']])if(!search.test(s))throw new Error('Missing '+label);
