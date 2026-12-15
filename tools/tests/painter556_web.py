@@ -73,9 +73,9 @@ with sync_playwright() as w,w.chromium.launch(**cfg) as b:
   assert loc(14).locator('.km548-model').count()==1
   assert loc(11).get_attribute('data-km556-rarity') is None
   assert [loc(i).get_attribute('data-km556-rarity') for i in (12,15,16)]==['4','5','6']
-  for i,r,c in [(12,'1.25px','#d4a35a'),(15,'1.6px','#3dffd0'),(16,'2px','#ffffff')]:
+  for i,r,edge in [(12,'1.25px','#d4a35a'),(15,'1.6px','#3dffd0'),(16,'2px','#ffffff')]:
    assert loc(i).evaluate("e=>getComputedStyle(e).getPropertyValue('--km556-halo')")==r
-   assert loc(i).evaluate("e=>getComputedStyle(e).getPropertyValue('--km556-edge')")==c
+   assert loc(i).evaluate("e=>getComputedStyle(e).getPropertyValue('--km556-edge')")==edge
    assert loc(i).locator('.km556-portrait').count()==0
   for i,k in enumerate(keys):
    if not k:continue

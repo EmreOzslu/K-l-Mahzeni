@@ -136,7 +136,9 @@ function look170(pt,kafes,E,display){
  for(const n in EQ170)if(pt[n])pt[n].visible=display||!!E[EQ170[n]];
  /* Önizleme boş, yeni oyun ise 1. seviye sıradan göğüslükle başlar. */
  if(pt.kg_start_armor){
-  const a=E.armor,basic=!a||(a.il===1&&a.rar===0);
+  // Only 225's loaned chest and the ship's synthetic preview are starter clothes.
+  // A real level-one drop can have a different fitted mesh.
+  const a=E.armor,basic=!a||a.kmStarter225===1||(!a.kind&&!a.id&&a.il===1&&a.rar===0);
   pt.kg_start_armor.visible=!display&&basic;
   if(pt.kg_armor)pt.kg_armor.visible=display||!basic;}
  if(pt.kg_start_gloves)pt.kg_start_gloves.visible=!display&&!E.gloves;

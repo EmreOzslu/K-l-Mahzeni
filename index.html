@@ -39621,7 +39621,9 @@ function look170(pt,kafes,E,display){
  for(const n in EQ170)if(pt[n])pt[n].visible=display||!!E[EQ170[n]];
  /* Önizleme boş, yeni oyun ise 1. seviye sıradan göğüslükle başlar. */
  if(pt.kg_start_armor){
-  const a=E.armor,basic=!a||(a.il===1&&a.rar===0);
+  // Only 225's loaned chest and the ship's synthetic preview are starter clothes.
+  // A real level-one drop can have a different fitted mesh.
+  const a=E.armor,basic=!a||a.kmStarter225===1||(!a.kind&&!a.id&&a.il===1&&a.rar===0);
   pt.kg_start_armor.visible=!display&&basic;
   if(pt.kg_armor)pt.kg_armor.visible=display||!basic;}
  if(pt.kg_start_gloves)pt.kg_start_gloves.visible=!display&&!E.gloves;
@@ -47717,8 +47719,7 @@ const GEAR223=(()=>{
  };
  const equip=eq170;
  eq170=function(r,K){
-  const on=P?.rig===r&&MODE!=='create'&&(starter(P)||r.kgc==='sovalye'&&
-   (!P.eq.armor||P.eq.armor.il===1&&P.eq.armor.rar===0&&!P.eq.armor.km222)),old=K.restore225;
+  const on=P?.rig===r&&MODE!=='create'&&(starter(P)||r.kgc==='sovalye'&&!P.eq.armor),old=K.restore225;
   if(old&&!on){
    for(const [m,t] of old.mats)m.material=t;
    if(old.geo)K.parts.kg_start_armor.geometry=old.geo;
@@ -64118,7 +64119,7 @@ const ARMOR539=(()=>{
   const id=it&&fitted.get(it);
   if(!id||!shape[p.cls]||r.kgc!==p.cls||MODE!=='play'){if(active)release();owner=p;return res;}
   const normal=K.parts.kg_armor,basic=K.parts.kg_start_armor;
-  const ref=basic&&(it.il===1&&it.rar===0)?basic:normal;
+  const ref=basic&&it.kmStarter225===1?basic:normal;
   if(!ref?.isSkinnedMesh)return res;
   if(!active||active.ref!==ref||active.it!==it||active.id!==id||owner!==p||ref.geometry!==active.source||ref.material!==active.material){
    release();owner=p;
@@ -64130,6 +64131,8 @@ const ARMOR539=(()=>{
   ref.geometry=active.geometry;ref.visible=true;
   if(basic&&normal) (ref===basic?normal:basic).visible=false;
   if(K.forged223?.armor)K.forged223.armor.visible=false;
+  // The 223 mantle belongs to its old cuirass. 223 restores it when the fit is cleared.
+  if(K.forged223?.cape)K.forged223.cape.visible=false;
   if(K.finish424?.armor)K.finish424.armor.visible=false;
   if(p.cls==='sovalye'&&!active.emanet&&ref.parent){
    const overlay=ref.parent.children.find(o=>o.name==='emanet520_sov-naos');
@@ -65309,6 +65312,18 @@ const KMART556=(()=>{
   const slot=it.slot==='ring1'||it.slot==='ring2'?'ring':it.slot,t=it.m||base?.m;
   if(slot==='weapon')return archetypes.has(t)&&(!base?.m||!it.m||base.m===it.m)?['weapon:'+t]:[];
   if(!base)return [];
+  // Forged names intentionally lack a defence tag. Select the family's
+  // art by the validated authored silhouette, not the hidden stat donor.
+  if(cls&&(slot==='armor'||slot==='helm')){
+   if(slot==='armor'&&it.kmStarter225===1)return [cls==='knight'?'knight:armor:eva':'witch:armor:es'];
+   const f=it.km222;
+   if(f&&f.cls===c&&f.slot===slot&&Number.isInteger(f.tier)&&f.tier>=0&&f.tier<=6&&
+     (f.tier===6?ARMOR248[c]?.[slot]:GEAR222[c]?.[slot]?.[f.tier])===it.base){
+    if(cls==='witch')return [slot==='armor'?'witch:armor:es':f.tier<3?'witch:helm:hood':'witch:helm:crown'];
+    if(slot==='helm')return ['knight:helm:arm'];
+    return [f.tier<2?'knight:armor:eva':'knight:armor:arm:plate'];
+   }
+  }
   const d=base.d,name=clean(it.base);
   if(slot==='armor'){
    if(!cls||!['arm','armes','eva','es'].includes(d))return [];
@@ -65368,7 +65383,12 @@ const KMART556=(()=>{
  const before=iconSVG;
  iconSVG=function(it){
   const old=before.apply(this,arguments);
-  if((PANEL!=='inv'&&PANEL!=='npc'&&PANEL!=='x')||it?.kind!=='gear'||it.unid||it.uid||it.rar>=4||
+  // A picked-up upgrade is drawn outside a panel. Preserve chosen skins,
+  // unrevealed identities and exact portraits there as in the inventory.
+  if((PANEL!=null&&PANEL!=='inv'&&PANEL!=='npc'&&PANEL!=='x')||it?.kind!=='gear'||it.unid||it.uid||it.rar>=4||
+   (it.slot==='weapon'&&KMLOOK531.currentId(it))||
+   (it.slot==='armor'&&ARMOR539.currentId(it))||
+   (it.slot==='helm'&&KMHELM540.currentId(it))||
    (old.includes('km548-model')&&!old.includes('data-km548-role="family"'))||
    (typeof kmEmanetActive520==='function'&&kmEmanetActive520(it))||
    (typeof KMLOWER546!=='undefined'&&KMLOWER546.currentId?.(it,it.slot)))return old;

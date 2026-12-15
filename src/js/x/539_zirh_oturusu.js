@@ -102,7 +102,7 @@ const ARMOR539=(()=>{
   const id=it&&fitted.get(it);
   if(!id||!shape[p.cls]||r.kgc!==p.cls||MODE!=='play'){if(active)release();owner=p;return res;}
   const normal=K.parts.kg_armor,basic=K.parts.kg_start_armor;
-  const ref=basic&&(it.il===1&&it.rar===0)?basic:normal;
+  const ref=basic&&it.kmStarter225===1?basic:normal;
   if(!ref?.isSkinnedMesh)return res;
   if(!active||active.ref!==ref||active.it!==it||active.id!==id||owner!==p||ref.geometry!==active.source||ref.material!==active.material){
    release();owner=p;
@@ -114,6 +114,8 @@ const ARMOR539=(()=>{
   ref.geometry=active.geometry;ref.visible=true;
   if(basic&&normal) (ref===basic?normal:basic).visible=false;
   if(K.forged223?.armor)K.forged223.armor.visible=false;
+  // The 223 mantle belongs to its old cuirass. 223 restores it when the fit is cleared.
+  if(K.forged223?.cape)K.forged223.cape.visible=false;
   if(K.finish424?.armor)K.finish424.armor.visible=false;
   if(p.cls==='sovalye'&&!active.emanet&&ref.parent){
    const overlay=ref.parent.children.find(o=>o.name==='emanet520_sov-naos');

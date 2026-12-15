@@ -116,8 +116,7 @@
  };
  const equip=eq170;
  eq170=function(r,K){
-  const on=P?.rig===r&&MODE!=='create'&&(starter(P)||r.kgc==='sovalye'&&
-   (!P.eq.armor||P.eq.armor.il===1&&P.eq.armor.rar===0&&!P.eq.armor.km222)),old=K.restore225;
+  const on=P?.rig===r&&MODE!=='create'&&(starter(P)||r.kgc==='sovalye'&&!P.eq.armor),old=K.restore225;
   if(old&&!on){
    for(const [m,t] of old.mats)m.material=t;
    if(old.geo)K.parts.kg_start_armor.geometry=old.geo;

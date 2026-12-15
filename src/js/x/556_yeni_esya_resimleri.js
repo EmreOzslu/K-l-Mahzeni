@@ -10,6 +10,18 @@ const KMART556=(()=>{
   const slot=it.slot==='ring1'||it.slot==='ring2'?'ring':it.slot,t=it.m||base?.m;
   if(slot==='weapon')return archetypes.has(t)&&(!base?.m||!it.m||base.m===it.m)?['weapon:'+t]:[];
   if(!base)return [];
+  // Forged names intentionally lack a defence tag. Select the family's
+  // art by the validated authored silhouette, not the hidden stat donor.
+  if(cls&&(slot==='armor'||slot==='helm')){
+   if(slot==='armor'&&it.kmStarter225===1)return [cls==='knight'?'knight:armor:eva':'witch:armor:es'];
+   const f=it.km222;
+   if(f&&f.cls===c&&f.slot===slot&&Number.isInteger(f.tier)&&f.tier>=0&&f.tier<=6&&
+     (f.tier===6?ARMOR248[c]?.[slot]:GEAR222[c]?.[slot]?.[f.tier])===it.base){
+    if(cls==='witch')return [slot==='armor'?'witch:armor:es':f.tier<3?'witch:helm:hood':'witch:helm:crown'];
+    if(slot==='helm')return ['knight:helm:arm'];
+    return [f.tier<2?'knight:armor:eva':'knight:armor:arm:plate'];
+   }
+  }
   const d=base.d,name=clean(it.base);
   if(slot==='armor'){
    if(!cls||!['arm','armes','eva','es'].includes(d))return [];
@@ -69,7 +81,12 @@ const KMART556=(()=>{
  const before=iconSVG;
  iconSVG=function(it){
   const old=before.apply(this,arguments);
-  if((PANEL!=='inv'&&PANEL!=='npc'&&PANEL!=='x')||it?.kind!=='gear'||it.unid||it.uid||it.rar>=4||
+  // A picked-up upgrade is drawn outside a panel. Preserve chosen skins,
+  // unrevealed identities and exact portraits there as in the inventory.
+  if((PANEL!=null&&PANEL!=='inv'&&PANEL!=='npc'&&PANEL!=='x')||it?.kind!=='gear'||it.unid||it.uid||it.rar>=4||
+   (it.slot==='weapon'&&KMLOOK531.currentId(it))||
+   (it.slot==='armor'&&ARMOR539.currentId(it))||
+   (it.slot==='helm'&&KMHELM540.currentId(it))||
    (old.includes('km548-model')&&!old.includes('data-km548-role="family"'))||
    (typeof kmEmanetActive520==='function'&&kmEmanetActive520(it))||
    (typeof KMLOWER546!=='undefined'&&KMLOWER546.currentId?.(it,it.slot)))return old;
