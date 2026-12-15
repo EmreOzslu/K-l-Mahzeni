@@ -10,7 +10,7 @@
 05. [ ] Gölgeler/efektler için GPU yükü ile oyun mantığı CPU yükünü ayrı ölç; aynı görünümü koruyan çizim isteği tekrarlarını azalt.
 06. [x] Ekran çözünürlük yöneticisinin hızlı ileri-geri salınımını sınırlı ve simüle edilebilir bırak; manuel kaliteyi ve görünür uyarıları koru.
 07. [ ] Görünmeyen ekipman ikonlarını açılışta çözme; çanta açılışında ilk görünür satırın gecikmesini ayrıca test et.
-08. [ ] Alt sekmeden dönünce bütün kaynakları bir kareye yığmadan toparla; F3, ses ve kontrollerin dönmesini test et.
+08. [~] Alt sekmeden dönünce bütün kaynakları bir kareye yığmadan toparla; F3, ses ve kontrollerin dönmesini test et.
 09. [ ] Düşük bellek ve yavaş bağlantıda bölge açılışı sırasında en fazla bir aktif yük zinciri olsun; yeni istek eski bölgeye yazamasın.
 10. [~] Düşük seviye Android, Safari ve masaüstü için ölçüm kılavuzu ve gerileme kapısı kur; fiziksel cihaz sonuçları yoksa bunu açık yaz.
 
@@ -32,7 +32,7 @@
 23. [x] Erken sandık sonunda gerçekten giyilebilen başlangıç eşyası ve temiz karşılaştırma; ögeyi zorla giydirme.
 24. [x] Mahzen 2 ters kül ve siper seçimini ayır; zemin gürültüsünü azaltırken gerçek tehlike kenarını koru.
 25. [ ] Mahzen 2 sonundaki erişim panelinin yeni klasikte de yalnız kat tamamlanınca geldiğini test et; izin veya kayıt değiştirme.
-26. [ ] Mahzen 3 Tartıhane’de kısa zorlu yol veya muhafızlı yük rotası; tekrarda gerekçe değişsin, ödül şişmesin.
+26. [~] Mahzen 3 Tartıhane’de kısa zorlu yol veya muhafızlı yük rotası; tekrarda gerekçe değişsin, ödül şişmesin.
 27. [ ] Mahzen 4 Çatlak Kapak’ta zararsız öğretici tuzak ve okunur ikinci kullanım; ışık bir karar olsun, zorunlu ceza olmasın.
 28. [ ] Mahzen 5 patronuna aynı davranışın renk değişimi değil ayrı hazırlık, karşılık ve soluklanma ritimleri ver.
 29. [ ] Aynı katta oynanışa yeni karar getiren iki karşılaşma varyantı; gereksiz düşman yoğunluğu ekleme.
@@ -114,3 +114,6 @@
 
 - 12:08 · #08 kısmi · WebAudio toparlanması beta dağıtımında ve açık demo sürümünde doğrulandı: `b530496`, CI #49502947486. Fiziksel Safari, F3 ve kontrol dönüşü maddeleri açık.
 - 12:08 · #26 kısmi · Tartıhane’de mevcut isteğe bağlı muhafız artık duvarın arkasında veya erişilemez noktada başlamıyor. Yer yoksa yalnız mevcut güvenli sandık yolu sunuluyor. Çıkış, ödül ve co-op akışı değişmedi; üç yerel test geçti. Web yayını bekleniyor.
+
+- 12:30 · #26 kısmi · `4f4c9409` ile mevcut görüş kontrolü web betasında ve açık demo dağıtımında doğrulandı. Çıkış, ödül ve co-op değiştirilmedi. Takip düzeltmesi, uygun muhafız türü ve nokta yokken gerçekleşemeyecek mücadeleyi veya bonusu göstermez; Türkçe/İngilizce ve gecikmiş tıklama dahil beş yerel vaka ve mevcut birleşik Mahzen 2/3 provası geçti. Bu takip düzeltmesinin yayını bekleniyor. Tekrar oynanış varyantları açık.
+- 12:30 · #50 kısmi doğrulama · Açık demo sürümü `4f4c9409`, anonim beta akışı 302 → giriş 200, korunan oyun kaynağı 401. Bu, hesapla oturum açma, iki gerçek istemci, APK veya fiziksel telefon testi değildir.
