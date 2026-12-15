@@ -17,5 +17,8 @@ assert.equal(sync({...state,compact:false,wasCompact:true}),false);assert.equal(
 assert.ok(src.includes("summary.addEventListener('click',()=>openSocial(list.hidden));"));
 assert.ok(src.includes("summary.setAttribute('aria-label',tr('Sosyal','Social')+' · Brorest · '+status)"));
 assert.ok(src.includes("compactSocial?(live?String(total):'')"));
-assert.ok(src.includes("Z?.kind==='dungeon'&&SET.detailedHUDAsh!==true"));
+const evalCompact=vm.runInNewContext(src.match(/const shouldCompact=([^\n]+);/)[1],{MODE:'play',P:{},Z:{kind:'dungeon'},cinematic:()=>false});
+assert.equal(evalCompact(),true);
+const detailed=vm.runInNewContext(src.match(/const shouldCompact=([^\n]+);/)[1],{MODE:'play',P:{},Z:{kind:'dungeon'},cinematic:()=>false,SET:{detailedHUDAsh:true}});
+assert.equal(detailed(),false);
 console.log('One social button: scoped compact mode, unchanged touch target, accessible count, focus recovery, manual reopen and legacy restoration passed.');

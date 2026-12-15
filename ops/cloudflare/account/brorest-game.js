@@ -57,7 +57,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  statusLine.setAttribute('role','status');statusLine.setAttribute('aria-live','polite');
  list.append(header,desc,controls,statusLine,results);ui.append(list);document.body.append(ui);
  let drawn='',uiFrame=0,compactSocial=null;
- const shouldCompact=()=>MODE==='play'&&!!P&&Z?.kind==='dungeon'&&SET.detailedHUDAsh!==true&&!cinematic();
+ const shouldCompact=()=>MODE==='play'&&!!P&&Z?.kind==='dungeon'&&(typeof SET==='undefined'||SET.detailedHUDAsh!==true)&&!cinematic();
  function updateSocialShape(){
   const compact=shouldCompact();if(compact===compactSocial)return false;
   compactSocial=syncAshSocialMode({compact,wasCompact:compactSocial,summary,badge,list,hasFocus:list.contains(document.activeElement)});return true;
