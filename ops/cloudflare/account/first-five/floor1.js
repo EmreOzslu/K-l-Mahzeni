@@ -53,3 +53,31 @@
   }
  });
 }
+
+
+/* First guard chest lesson: one visible equipment upgrade, never auto-equips. */
+{
+ const key='ashFirstChestReward',tr=(a,b)=>T16(a,b);
+ if(!PERSIST.includes(key))PERSIST.push(key);
+ const before=openGuardChest;
+ openGuardChest=function(chest){
+  const z=Z,p=P,ready=z?.kind==='dungeon'&&z.floor===1&&!z.train&&!z.pvp&&!z.boss&&realFloor(z)&&!NET.on&&
+   (p?.cls==='sovalye'||p?.cls==='cadi')&&!p[key]&&chest&&!chest.used;
+  const value=before.apply(this,arguments);
+  if(!ready||Z!==z||P!==p||!chest.used||z.ashFirstFitting)return value;
+  const witch=p.cls==='cadi',name=witch?tr('Köz Dikişi Başlığı','Cinderstitch Hood'):tr('Ocak Nöbeti Zırhı','Hearthwatch Armor');
+  const fitting={kind:'ashFirstFitting',x:chest.x,z:chest.z,r:1.65,used:false,label:tr('Başlangıç ekipmanını al','Claim your field equipment'),
+   act(){
+    if(Z!==z||P!==p||NET.on||p.dead||p[key]||this.used)return;
+    if(invCnt()>=INV_MAX){msg(tr('Çantada bir yer aç. Ekipman burada bekliyor.','Make room in your bag. The equipment will wait here.'));return;}
+    const it=seeded(((z.seed||1)^125213)|0,()=>makeGear(Math.max(2,Math.min(5,z.alvl||2)),1,witch?'helm':'armor'));
+    if(!it||it.kind!=='gear')return;
+    it.name=name;it.unid=false;it.nw=1;it.bound=1;
+    p.inv.push(it);p[key]=true;this.used=true;
+    try{window.__saveNow?.();}catch(_){}save();
+    sfx('pick');msg(tr('Çantada: '+name+'. Kuşanınca karakterinde değişimi göreceksin.',name+' is in your bag. Equip it to see the change.'));
+   }};
+  z.ashFirstFitting=fitting;z.inter.push(fitting);
+  return value;
+ };
+}

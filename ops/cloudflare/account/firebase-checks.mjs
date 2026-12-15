@@ -201,3 +201,6 @@ await import('./audio-wake-checks.mjs');
 await import('./first-five/check5.cjs');
 
 await import('./first-five/check23.cjs');
+
+await import('./first-five/check1.cjs');
+await import('./frame-budget-checks.cjs');

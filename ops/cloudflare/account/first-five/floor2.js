@@ -60,7 +60,7 @@
   const x=along?r.x+1:r.cx+.5,w=along?r.cy+.5:r.y+1,ang=along?Math.PI/2:0;
   const len=Math.min(9,(along?r.w:r.h)-2),width=1.65;
   if(blocked(x,w,.45))return;
-  if(!s.said){s.said=true;msg(tr('Kül akımı · Çizgiden çık. Taş siper rüzgârı keser.','Ash gust · Step clear. Stone cover breaks the wind.'));}
+  if(!s.said){s.said=true;const edge=width*.5+.55,stem=Math.max(0,Math.min(len,along?P.x-x:P.z-w));const ux=along?x+stem:x,uz=along?w:w+stem;function clear(side){const ex=ux+(along?0:side)*edge,ez=uz+(along?side:0)*edge;if(!inside(r,ex,ez))return false;for(let i=0;i<=4;i++){const t=i/4;if(blocked(P.x+(ex-P.x)*t,P.z+(ez-P.z)*t,.38))return false;}return true;}msg(clear(-1)&&clear(1)?tr('Kül akımı · İki yan açık. Çizgiden dışarı çık.','Ash gust · Both flanks are clear. Step out of the line.'):tr('Kül akımı · Çizgiden çık. Taş siper rüzgârı keser.','Ash gust · Step clear. Stone cover breaks the wind.'));}
   sfx('clang');
   tele({shape:'line',x,z:w,ang,len,w:width,delay:1.18,own:'e',src:null,el:'phys',dmg:ST.maxHp*.065,col:0xd5a765,los545:true,onRes:()=>{
    if(Z!==z||NET.on||P.dead)return;
@@ -76,6 +76,7 @@
  XTICK.push(dt=>{
   if(!dt||MODE!=='play'||!f2z(Z)||!P||P.dead||PANEL||NET.on)return;
   const z=Z,s=state.get(z)||prepare(z),r=s.r;
+  if(r&&s.said&&!s.rest&&z.safe268?.r&&inside(z.safe268.r,P.x,P.z)){s.rest=true;msg(tr('Güvenli oda · Kül burada diner.','Safe room · The ash settles here.'));}
   if(!r||!inside(r,P.x,P.z)||!z.enemies.some(e=>!e.dead&&e.aggro&&inside(r,e.x,e.z))){s.t=0;return;}
   s.t+=dt;if(s.t>=(s.said?10:2.2)){s.t=0;gust(z,s);}
  });
