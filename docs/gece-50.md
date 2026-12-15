@@ -12,7 +12,7 @@
 07. [ ] Görünmeyen ekipman ikonlarını açılışta çözme; çanta açılışında ilk görünür satırın gecikmesini ayrıca test et.
 08. [ ] Alt sekmeden dönünce bütün kaynakları bir kareye yığmadan toparla; F3, ses ve kontrollerin dönmesini test et.
 09. [ ] Düşük bellek ve yavaş bağlantıda bölge açılışı sırasında en fazla bir aktif yük zinciri olsun; yeni istek eski bölgeye yazamasın.
-10. [ ] Düşük seviye Android, Safari ve masaüstü için ölçüm kılavuzu ve gerileme kapısı kur; fiziksel cihaz sonuçları yoksa bunu açık yaz.
+10. [~] Düşük seviye Android, Safari ve masaüstü için ölçüm kılavuzu ve gerileme kapısı kur; fiziksel cihaz sonuçları yoksa bunu açık yaz.
 
 ## 11–20 · Dövüş ve animasyon
 11. [ ] Şövalye temel kombosu için taban ayağın sabitliği, kalça-omuz sırası, iki elli temas ve toparlanış için yan yana ölçüm ekle.
@@ -103,3 +103,6 @@
 
 - 10:30 · #23 · Beta ve demo yayında: `e873b3c`, CI #49484288508. Demo SHA eşleşti, kapalı beta anonim erişim koruması doğrulandı.
 - 10:30 · #22 kısmi · İlk bekçinin toparlanma ipucu artık sıradaki saldırıyı değil, erişilebilir gerçek açığı seçiyor; duvar arkasından, süresi bitmek üzereyken veya çevrimiçi oturumda tetiklenmiyor. Şövalye ve Cadı farklı tavsiye alıyor. Ortam işaretleri ve canlı oynanış provası henüz tamamlanmadı.
+
+- 11:00 · #22 kısmi · Sınıfa özel, yalnız görünür gerçek bekçi açığında çıkan ipucu beta ve demoda yayında: `c9ef49b`, CI #49488720185. Ortam işareti ve canlı oynanış provası açık.
+- 11:00 · #10 · Yerel kıyas kapısı eklendi: `python3 tools/perf_gate.py report.json`. En az üç aynı sahne çifti ve koşu başına 300 kare ister; sahne, ayarlar ve bitişteki canlı düşman sayısı farklıysa sonuç geçersizdir. Kare süresi p95/p99/en uzun ve 50 ms üstü kare oranını ayrı değerlendirir. Sekiz sentetik test geçti; önceki #01 ölçümü hâlâ sonuçsuz. Bu bir oyun performans artışı veya yayın değildir.
