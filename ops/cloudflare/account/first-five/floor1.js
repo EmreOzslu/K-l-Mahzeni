@@ -58,6 +58,8 @@
 /* First guard chest lesson: one visible equipment upgrade, never auto-equips. */
 {
  const key='ashFirstChestReward',tr=(a,b)=>T16(a,b);
+ // msg accepts styled markup; comparison names must remain plain text.
+ const escapeName=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
  if(!PERSIST.includes(key))PERSIST.push(key);
  const before=openGuardChest;
  openGuardChest=function(chest){
@@ -75,8 +77,8 @@
     it.name=name;it.unid=false;it.nw=1;it.bound=1;
     p.inv.push(it);p[key]=true;this.used=true;
     try{window.__saveNow?.();}catch(_){}save();
-    const worn=p.eq?.[slot],safeName=esc(name);
-    const next=worn?.name?tr(' Çantada '+esc(worn.name)+' ile karşılaştır.', ' Compare it with '+esc(worn.name)+' in the bag.'):
+    const worn=p.eq?.[slot],safeName=escapeName(name);
+    const next=worn?.name?tr(' Çantada '+escapeName(worn.name)+' ile karşılaştır.', ' Compare it with '+escapeName(worn.name)+' in the bag.'):
      tr(' Çantadan boş yuvaya kuşanabilirsin.', ' You can equip it in the empty slot from the bag.');
     sfx('pick');msg(tr('Çantada: '+safeName+'.','In your bag: '+safeName+'.')+next);
    }};

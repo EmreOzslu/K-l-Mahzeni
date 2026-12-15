@@ -3,21 +3,21 @@ import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('./floor1.js',import.meta.url),'utf8');
-function setup({cls='sovalye',lang='tr',worn='',full=false,online=false,floor=1,variance=false}={}){
+function setup({cls='sovalye',lang='tr',worn='',full=false,online=false,floor=1}={}){
  const logs=[],calls=[],slot=cls==='cadi'?'helm':'armor';
  const p={cls,inv:full?[{}]:[],eq:worn?{[slot]:{name:worn}}:{}};
  const z={kind:'dungeon',floor,seed:23,alvl:9,inter:[]},chest={kind:'gchest',used:false,x:5,z:6};
  const c={P:p,Z:z,MODE:'play',NET:{on:online},XTICK:[],PERSIST:[],INV_MAX:1,realFloor:()=>true,guestNet:()=>online,enemyAct(){},
   T16:(a,b)=>lang==='tr'?a:b,openGuardChest:i=>{i.used=true;return 17;},window:{__saveNow:()=>calls.push('now')},save:()=>calls.push('save'),
   invCnt:()=>p.inv.length,seeded:(seed,f)=>{calls.push(seed);return f();},makeGear:(il,rar,s)=>{calls.push([il,rar,s]);return {kind:'gear',slot:s,il,rar};},
-  esc:s=>s.replaceAll('<','&lt;').replaceAll('>','&gt;'),sfx:s=>calls.push(s),msg:s=>logs.push(s)};
+  sfx:s=>calls.push(s),msg:s=>logs.push(s)};
  runInNewContext(source,c);
  assert.equal(c.openGuardChest(chest),17);
  return {p,z,c,chest,logs,calls,slot,fitting:z.inter[0]};
 }
 for(const [cls,lang,worn,exp] of [
  ['sovalye','tr','<Başlık>','&lt;Başlık&gt; ile karşılaştır'],
- ['cadi','en','Old Hood','Compare it with Old Hood'],
+ ['cadi','en','Old & "Hood" ','Compare it with Old &amp; &quot;Hood&quot;'],
  ['sovalye','en','','empty slot'],
  ['cadi','tr','','boş yuvaya']
 ])test([cls,lang,!!worn].join(' '),()=>{

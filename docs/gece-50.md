@@ -98,3 +98,5 @@
 
 - 09:30 · #42 · kapalı beta ve açık demo yayında: `a758b22`, web CI #49476043046. Beta dağıtımı ve oturum koruması `build` işi #152307752022 içinde doğrulandı, demo SHA eşleşti.
 - 09:30 · #23 · 7 yerel davranış testi geçti: ilk mahzen sandığından sonra alınacak Şövalye zırhı veya Cadı başlığı daha alınmadan adıyla görünür; alındıktan sonra çanta, takılı parçayla kıyaslamaya veya boş yuvaya yönlendirir. Çanta doluyken bekler, aynı eşya ikinci kez verilmez. RNG, eşya değeri, kuşanma kontrolü ve mevcut kayıt akışı değişmedi. Web yayını bekleniyor.
+
+- 10:00 · #23 · İlk yayın, CI #49480082802 içindeki sentetik testin `esc` yardımcı işlevini görmemesi nedeniyle dağıtılmadı. İsim kaçışını modül içine aldım; oyun yardımcısı olmadan, HTML karakterli ekipman adları dahil 7 kontrol ve mevcut ilk mahzen CI provası tekrar geçti. Sonraki adaylar bu ortak provayı da çalıştırmalı. Önceki web sürümü `a758b22` çalışmaya devam etti. Yeni CI bekleniyor.
