@@ -80,3 +80,17 @@
 
 #kmDemo2.kmPoster .kmPosterGoogle{display:block;flex:none;width:100%;padding:8px;text-align:center;background:#202523;border:1px solid #9ba698;border-radius:5px;text-decoration:none;color:#f4f0df;font:600 13px system-ui,sans-serif}
 #kmDemo2.kmPoster .kmPosterGoogle:hover,#kmDemo2.kmPoster .kmPosterGoogle:focus-visible{background:#303a35;border-color:#e5d1a2}
+
+/* Same ornamental system as the game; hero art, dialog behavior and Google button remain unchanged. */
+#kmDemo2.kmPoster{
+ border-color:var(--ka-line,#a37248);border-radius:2px;
+ background-color:#180f0c;
+ box-shadow:inset 0 0 0 3px #110b08,inset 0 0 0 4px #6c482a,0 25px 80px #000b;
+}
+#kmDemo2.kmPoster .kmPosterAccess{
+ background-image:var(--ka-corner),var(--ka-tr),var(--ka-bl),var(--ka-br),var(--ka-surface);
+ background-repeat:no-repeat;
+ background-size:42px auto,42px auto,42px auto,42px auto,100% 100%;
+ background-position:left 5px top 5px,right 5px top 5px,left 5px bottom 5px,right 5px bottom 5px,center;
+}
+#kmDemo2.kmPoster :is(h1,h2,h3,p,label,input,small,.kmPosterSigil,.kmPosterKicker){font-family:var(--ka-font,Cinzel,Georgia,serif)}
