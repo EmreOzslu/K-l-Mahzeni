@@ -1,4 +1,14 @@
 // Private web beta only. Roster and avatars never enter NET.remote or party mechanics.
+function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
+ if(compact===wasCompact)return wasCompact;
+ if(compact&&!list.hidden){
+  list.hidden=true;summary.setAttribute('aria-expanded','false');
+  if(hasFocus)summary.focus({preventScroll:true});
+ }
+ summary.style.justifyItems=compact?'start':'center';
+ badge.style.width=compact?'58px':'86px';
+ return compact;
+}
 {
  const avatars=Object.create(null), roster=new Map(), names={sovalye:'Kül Şövalyesi',cadi:'Fırtına Cadısı'};
  let socket=null, myId='', connected=false, last=0, next=0, delay=800, pending=null, pendingAt=0, timer=0, prev='', renew=0, heard=0, sentZone='';
@@ -46,15 +56,21 @@
  const statusLine=make('div','min-height:16px;color:#d6c6a9'),results=make('div');
  statusLine.setAttribute('role','status');statusLine.setAttribute('aria-live','polite');
  list.append(header,desc,controls,statusLine,results);ui.append(list);document.body.append(ui);
- let drawn='',uiFrame=0;
+ let drawn='',uiFrame=0,compactSocial=null;
+ const shouldCompact=()=>MODE==='play'&&!!P&&Z?.kind==='dungeon'&&SET.detailedHUDAsh!==true&&!cinematic();
+ function updateSocialShape(){
+  const compact=shouldCompact();if(compact===compactSocial)return false;
+  compactSocial=syncAshSocialMode({compact,wasCompact:compactSocial,summary,badge,list,hasFocus:list.contains(document.activeElement)});return true;
+ }
  function redraw(){
+  updateSocialShape();
   const state=life(),live=state==='live', counts={town:0,instance:0,menu:0};
   const self=MODE==='play'&&P?(town()?'town':'instance'):'menu';
   counts[self]++;
   for(const r of roster.values())counts[r.zone]++;
   const total=roster.size+1;
   const status=live?total+tr(' çevrimiçi',' online'):state==='offline'?tr('İnternet yok','Offline'):state==='retry'?tr('Yeniden bağlanıyor','Reconnecting'):tr('Bağlanıyor','Connecting');
-  const buttonText=live?tr('Sosyal ','Social ')+total:tr('Sosyal','Social');
+  const buttonText=compactSocial?(live?String(total):''):live?tr('Sosyal ','Social ')+total:tr('Sosyal','Social');
   if(word.textContent!==buttonText)word.textContent=buttonText;
   summary.setAttribute('aria-label',tr('Sosyal','Social')+' · Brorest · '+status);summary.title='Brorest · '+status;
   dot.style.backgroundColor=live?'#6ed58b':state==='offline'?'#cb8870':'#a69c88';
@@ -185,6 +201,7 @@
   prev=sig;last=now;sentZone=state.zone;if(zoneChanged)queueDraw();
  }
  function paint(dt){
+  if(updateSocialShape())queueDraw();
   if(!town()){for(const i in avatars)remove(i);return;}
   const now=performance.now();
   for(const a of Object.values(avatars)){

@@ -17,3 +17,7 @@ Hedef: hiçbir oyun sistemini kaldırmadan oyuncuya bulunduğu yerde bir sonraki
 
 ### 2a. Savaş sırasında ikincil bildirimler
 Normal görev tamamlandı ve haftalık ödül afişleri, hareketli çatışmada değil ortam sakinleşince sırayla gösterilir. Ödül, ses, can/mana, tehlike, beceri ve boss uyarıları değişmez. Ayrıntılı HUD doğrudan yolu korur. Sosyal panel bağımsızdır. Bu alt paket savaş HUD bölümünü tek başına kapatmaz.
+
+
+### 2b. Mahzende tek sosyal düğme ve tek hedef
+Mahzen HUD’unda sosyal düğme simge ve çevrimiçi sayısına iner; tıklama alanı, erişilebilir etiket, arama, filtre ve parti yolu korunur. Kasabadan açık gelen liste mahzene girerken kapanır, elle yine açılır. Ayrıntılı HUD normal görünümü korur. Savaşın mevcut tek boss/elit çubuğu değiştirilmedi; ayrı hedef paneli eklenmedi. Fiziksel telefon provası henüz yok.
