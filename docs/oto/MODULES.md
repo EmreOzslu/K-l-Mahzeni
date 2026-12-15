@@ -661,3 +661,8 @@
 | `x/611_mobile_combat_read.js` | Mobile only: visual combat grammar. No changes to target selection or hit geometry. | 5 |
 | `x/612_mobile_selection.js` | 612 · Dokunmatik oyun alanında ganimet ve dünya isimleri. Savaş ve toplama kuralları değişmez. | 4 |
 | `x/613_mobile_skill_shades.js` | 613 · Mobile skill states and optional in-scene stone-shadow comparison. | 5 |
+| `x/614_desktop_workspace.js` | 614 · Masaüstü çalışma alanı: sabit başlık, görünür sekmeler, tek ana kaydırma. | 3 |
+| `x/615_inventory_clarity.js` | 615 · Envanter: kuşanılanlar, çanta ve karşılaştırma; seyrek işlemler tek açılır bölümde. | 3 |
+| `x/616_settings_quick_start.js` | 616 · Ayarlar: three direct actions, six destinations and a searchable index. | 20 |
+| `x/617_clear_game_home.js` | 617 · Oyun menüsü: bir sonraki hedef ve dört doğrudan iş, tam katalog ikinci görünümde. | 6 |
+| `x/618_skill_panel_layers.js` | 618 · Önce takılı beceriler, destekler ve açılmamış seçenekler gerektiğinde. | 3 |

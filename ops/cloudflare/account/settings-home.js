@@ -1,5 +1,5 @@
 /* A short settings landing page without cloning controls or changing save code. */
-{
+if(typeof SETTINGS616==="undefined"){
  const names={oyun:['Oynanış','Gameplay','Ganimet ve oyun davranışı','Loot and game behavior'],
   gorsel:['Görüntü','Display','Kalite ve efektler','Quality and effects'],
   ses:['Ses','Audio','Müzik ve ses efektleri','Music and effects'],
