@@ -6,7 +6,9 @@
    - Tek kapı: playS, tone, nz buradan geçer. Çalan ses sayısı ses saatine göre (AU.ctx.currentTime) izlenir.
    - Önem: 3 arayüz/patron/seviye/ölüm (hep çalar) · 2 kritik/darbe/patlama · 1 sıradan vuruş · 0 adım/ortam/para.
      Sınır dolarken önce 0, sonra 1 düşer; 2 yalnız tam doluyken, 3 hiç düşmez.
-   - Konuşma (DLG.on, seslendirme, konuşan sentez) açıkken müzik %45'e, yeni efektler %70'e iner; bitince geri gelir.
+   - Konuşma kısması 99v_vol10'un müzik (AU.mus10) ve efekt (AU.sfx10) kanallarında: yazılı konuşma ya da sentez sesinde
+     müzik %45, efekt %70; ElevenLabs repliğinde efekti 42_vo zaten kısıyor, yalnız müzik %45. Bitince ayardaki düzeye döner.
+     Seslendirme AU.out'a gittiği için kısılmaz.
      Açılış sinematiği (cin27) kendi kısmasını yaptığı için ona dokunulmaz.
    - Ayar: SET.mix592===false tümünü kapatır. Kare başına yalnız 150 ms'de bir durum bakışı, yeni nesne yok.
    Fonksiyonlar sarmalanır, üzerine yazılmaz. 01_util.js'e dokunulmaz (KM-AUDIO-LIFECYCLE sahipli). */
@@ -16,7 +18,7 @@ const MIX592=(()=>{
  const P3=/^(ui_|vo_|lvl|boss|phase|p_die|unique|myth|mythdrop|curr|unlock|vault|key|door|warn|err|level|bell|drink)/;
  const P2=/^(crit|hurt|slam|boom|shatter|elitekill|dc_big|roar|bgrowl|gib|shield|tele|portal|summon|leap|chest|streak|parry|block|el_)/;
  const P0=/^(step|gallop|coin|gold|drop0|drop1|growl|dc_|whinny|amb)/;
- let cur=null,sfxMul=1,bgmMul=1,acc=0;
+ let cur=null;
  const on=()=>{try{return SET.mix592!==false;}catch(e){return true;}};
  const low=()=>{try{return typeof LOW!=='undefined'&&!!LOW;}catch(e){return false;}};
  const cap=()=>low()?10:18;
@@ -40,23 +42,26 @@ const MIX592=(()=>{
  try{const _s=sfx;sfx=function(k){const o=cur;cur=k;try{return _s.apply(this,arguments);}finally{cur=o;}};}catch(e){}
  try{const _p=playS;playS=function(k,v,rate){if(!on())return _p.apply(this,arguments);
   if(!gate(k,durOf(k,rate)))return true;/* yutuldu: çağıran sentez yedeğine düşmesin */
-  if(sfxMul!==1&&typeof v==='number'){const a=Array.prototype.slice.call(arguments);a[1]=v*sfxMul;return _p.apply(this,a);}
   return _p.apply(this,arguments);};}catch(e){}
- try{const _t=tone;tone=function(f,d,type,v){if(!on())return _t.apply(this,arguments);if(!gate(null,(d||.2)+(arguments[5]||0)))return;
-  if(sfxMul!==1&&typeof v==='number'){const a=Array.prototype.slice.call(arguments);a[3]=v*sfxMul;return _t.apply(this,a);}return _t.apply(this,arguments);};}catch(e){}
- try{const _n=nz;nz=function(d,f,v){if(!on())return _n.apply(this,arguments);if(!gate(null,(d||.2)+(arguments[6]||0)))return;
-  if(sfxMul!==1&&typeof v==='number'){const a=Array.prototype.slice.call(arguments);a[2]=v*sfxMul;return _n.apply(this,a);}return _n.apply(this,arguments);};}catch(e){}
- /* konuşma kısması */
+ try{const _t=tone;tone=function(f,d,type,v){if(!on())return _t.apply(this,arguments);if(!gate(null,(d||.2)+(arguments[5]||0)))return;return _t.apply(this,arguments);};}catch(e){}
+ try{const _n=nz;nz=function(d,f,v){if(!on())return _n.apply(this,arguments);if(!gate(null,(d||.2)+(arguments[6]||0)))return;return _n.apply(this,arguments);};}catch(e){}
+ /* konuşma kısması: 99v_vol10 müziği (AU.mus10) ve efekti (AU.sfx10) ayrı kanala alıyor; tek yazıcısı volApply10.
+    Kısma bu iki kanalda, volApply10 sarmalanarak yapılır: ayar kaydırıcısı değişse de kısma korunur. Seslendirme AU.out'a gider, kısılmaz. */
+ let acc=0,km=1,ks=1;
  function talking(){try{
-  if(typeof DLG!=='undefined'&&DLG.on)return true;
-  if(typeof VOCUR!=='undefined'&&VOCUR)return true;
-  if(typeof speechSynthesis!=='undefined'&&speechSynthesis.speaking)return true;}catch(e){}return false;}
+  if(typeof VOCUR!=='undefined'&&VOCUR)return 2;
+  if(typeof DLG!=='undefined'&&DLG.on)return 1;
+  if(typeof speechSynthesis!=='undefined'&&speechSynthesis.speaking)return 1;}catch(e){}return 0;}
  function cin(){try{return document.body.classList.contains('cin27');}catch(e){return false;}}
- function bgm(){try{if(typeof BGMG==='undefined'||!BGMG||!AU.ctx||cin())return;
-  BGMG.gain.setTargetAtTime(SET.sound?.3*bgmMul:0,AU.ctx.currentTime,bgmMul<1?.35:.8);}catch(e){}}
- function apply(d){st.duck=d;sfxMul=d?.7:1;bgmMul=d?.45:1;bgm();}
- try{const _v=setBgmVol;setBgmVol=function(){const r=_v.apply(this,arguments);if(bgmMul!==1)bgm();return r;};}catch(e){}
- function tick(dt){acc+=dt||0;if(acc<.15)return;acc=0;const d=on()&&!!(SET&&SET.sound)&&talking();if(d!==st.duck)apply(d);}
+ function busOk(){try{return typeof VOL10!=='undefined'&&VOL10.ok&&AU.ctx&&AU.sfx10&&AU.mus10;}catch(e){return false;}}
+ function cl(v){v=+v;return v>=0&&v<=1?v:v>1?1:0;}
+ function write(){if(!busOk())return;try{const t=AU.ctx.currentTime,tc=km<1?.25:.6;
+  AU.mus10.gain.setTargetAtTime(.34*cl(SET.musVol)*km,t,tc);AU.sfx10.gain.setTargetAtTime(cl(SET.sfxVol)*ks,t,tc);}catch(e){}}
+ try{const _va=volApply10;volApply10=function(){const r=_va.apply(this,arguments);if(km!==1||ks!==1)write();return r;};}catch(e){}
+ /* yazılı/sentez konuşma: müzik %45, efekt %70 · ElevenLabs repliği efekti (AU.m) zaten kısıyor: yalnız müzik %45 */
+ function target(){if(!on()||cin())return [1,1];const t=talking();return t===2?[.45,1]:t===1?[.45,.7]:[1,1];}
+ function tick(dt){acc+=dt||0;if(acc<.15)return;acc=0;if(!busOk())return;const[m,f]=target();if(m===km&&f===ks)return;
+  km=m;ks=f;st.duck=m<1||f<1;write();}
  try{XTICK.push(dt=>{try{tick(dt);}catch(e){}});}catch(e){}
- return {st,pri,room,gate,tick,cap,live:()=>live(now()),reset(){top=0;st.pass=st.drop=st.peak=0;},get mul(){return {sfx:sfxMul,bgm:bgmMul};}};
+ return {st,pri,room,gate,tick,cap,live:()=>live(now()),get lvl(){return {mus:km,sfx:ks};},reset(){top=0;st.pass=st.drop=st.peak=0;}};
 })();
