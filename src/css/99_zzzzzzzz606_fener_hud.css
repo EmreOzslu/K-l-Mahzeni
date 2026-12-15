@@ -10,7 +10,7 @@
  html body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607{opacity:.6!important}
 }
 html body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnInk607{opacity:.6;scale:var(--sz607,1)!important}
-html body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4).btnMove607{translate:var(--x607,0px) var(--y607,0px)!important}
+html body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4,#sR,#sT).btnMove607{translate:var(--x607,0px) var(--y607,0px)!important}
 html body.hud-mob #hud #slots .btnInk607 :is(.cd590,.lkv){color:#fff7e7;text-shadow:0 0 2px #000,0 0 5px #000,0 1px 3px #000}
 /* Only secondary information: never affect hit/damage, phase, health, quest prompts or confirmations. */
 html body:is(.hud-pc,.hud-mob) :is(.tst5:not(.tst5k),.ach5){

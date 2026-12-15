@@ -65,15 +65,18 @@ document.addEventListener('pointerdown',e=>{
  if(!BT77.on)return;const t=e.target.closest?.(BTSEL77);if(!t)return;
  e.preventDefault();e.stopPropagation();
  if(BT77.drag||e.button!==0)return;
- const v=(SET.btn77||{})[t.id]||[0,0];BT77.drag={pid:e.pointerId,mode:mode430(),id:t.id,x:e.clientX,y:e.clientY,v0:v.slice(),el:t};
+ const m=mode430(), preset=m==='m'&&t.classList.contains('btnMove607');
+ const v=(SET.btn77||{})[t.id]||(preset?[parseFloat(t.style.getPropertyValue('--x607'))||0,parseFloat(t.style.getPropertyValue('--y607'))||0]:[0,0]);
+ BT77.drag={pid:e.pointerId,mode:m,id:t.id,x:e.clientX,y:e.clientY,v0:v.slice(),el:t,scale:preset?BTN606.parentScale():1};
  try{t.setPointerCapture(e.pointerId);}catch(e){}
 },true);
 document.addEventListener('pointermove',e=>{
  const D=BT77.drag;if(!D||e.pointerId!==D.pid)return;
  e.preventDefault();
  if(D.mode!==mode430()||!D.el.isConnected){btCancel77();return;}
- const nx=Math.round(D.v0[0]+e.clientX-D.x),ny=Math.round(D.v0[1]+e.clientY-D.y);
+ const nx=Math.round(D.v0[0]+(e.clientX-D.x)/D.scale),ny=Math.round(D.v0[1]+(e.clientY-D.y)/D.scale);
  if(D.cur?.[0]===nx&&D.cur[1]===ny)return;
+ D.el.classList.remove('btnMove607');
  D.el.style.translate=`${nx}px ${ny}px`;D.cur=[nx,ny];
 },true);
 document.addEventListener('pointerup',e=>{
