@@ -30,7 +30,7 @@
 21. [ ] Mahzen 1'de Thyra'nın tek eylemli yönlendirmesi; kuyu, ilk düşman ve çıkış hedefleri sırayla belirginleşsin.
 22. [ ] Mahzen 1'de iki sınıfın aynı odada farklı çözdüğü dövüş provası; boş ekran metni yerine iz ve ortam ipucu kullan.
 23. [ ] Erken sandık sonunda gerçekten giyilebilen başlangıç eşyası ve temiz karşılaştırma; ögeyi zorla giydirme.
-24. [ ] Mahzen 2 ters kül ve siper seçimini ayır; zemin gürültüsünü azaltırken gerçek tehlike kenarını koru.
+24. [x] Mahzen 2 ters kül ve siper seçimini ayır; zemin gürültüsünü azaltırken gerçek tehlike kenarını koru.
 25. [ ] Mahzen 2 sonundaki erişim panelinin yeni klasikte de yalnız kat tamamlanınca geldiğini test et; izin veya kayıt değiştirme.
 26. [ ] Mahzen 3 Tartıhane’de kısa zorlu yol veya muhafızlı yük rotası; tekrarda gerekçe değişsin, ödül şişmesin.
 27. [ ] Mahzen 4 Çatlak Kapak’ta zararsız öğretici tuzak ve okunur ikinci kullanım; ışık bir karar olsun, zorunlu ceza olmasın.
@@ -52,7 +52,7 @@
 
 ## 41–50 · Mobil kullanım, şehir ve çevrimiçi güven
 41. [ ] Envanterde mobil başparmak mesafesinde giy-karşılaştır, nadirlik ve sırala akışını tek panelde kullan; mevcut filtre ve ayarları silme.
-42. [ ] Etkileşim, dash ve sosyal düğmenin kısa yatay ekranlarda yalnız görünümde değil temas alanında da çakışmadığını doğrula.
+42. [x] Etkileşim, dash ve sosyal düğmenin kısa yatay ekranlarda yalnız görünümde değil temas alanında da çakışmadığını doğrula.
 43. [x] Düşük canı HUD’ı büyütmeden bar kenarı, kısa darbe ve renk dışı simgeyle okunur kıl; azaltılmış hareket ayarı korunmalı.
 44. [ ] Bölge işlevlerini kuyu çevresine yığmak yerine mevcut tabela ve mahalle landmark’larıyla göster; isim kalabalığını artırma.
 45. [ ] Şehirdeki kullanıcı çekmecesini ilk beş işle sınırlı başlat ama her eski yolu arama veya alt kategoriden erişilebilir tut.
@@ -93,5 +93,8 @@
 - 08:30 · #36 · kapalı beta ve demo yayında: `12894f2`, web CI #49467632144; demo SHA ve anonim beta koruması doğrulandı.
 - 08:30 · #24 · yerel davranış testi geçti: solo ikinci mahzende görsel ters kül ile uyarılı akım aynı odayı seçiyor; dinlenme odasında dekoratif partikül görünmüyor ve diğer yerlerde daha sönük. Siper, hasar, uyarı gecikmesi ve çevrimiçi savaş akışı aynı kaldı. Yedi kontrol geçti; gerçek oyun WebGL provası ve yayın ayrı.
 
-- 09:00 · #24 · açık demo yayında: `3582c59`, CI #49471762977. Bu CI beta paketini sınadı fakat beta dağıtım işi çalışmadı; kapalı beta için son doğrulanmış dağıtım `12894f2`. APK değişmedi.
+- 09:00 · #24 · kapalı beta ve açık demo yayında: `3582c59`, CI #49471762977. Kapalı beta da aynı CI ile yayımlandı: beta dağıtım ve koruma doğrulaması `build` işinin (#152293603884) içinde. APK değişmedi.
 - 09:00 · #42 · yerel dokunma provası geçti: 568×255, 640×280, 844×390 ve 1024×768 Chromium fixture; varsayılan düzen ile üç sentetik yakınlaşma (özel dash yakın/kenar ve Sosyal). Gerçek HUD CSS ve yerleştirme işleviyle 16 düzende çakışma 6→0; 48 merkez dokunuşu doğru butona gitti. 11px koruma payı görünmez dokunma taşmalarını da kapsıyor. Sadece bağlamsal butonun konumu değişir; oyun girdisi mantığı ve cihaz kayıtları aynı. Canlı oyun ve fiziksel cihaz ayrı.
+
+- 09:30 · #42 · kapalı beta ve açık demo yayında: `a758b22`, web CI #49476043046. Beta dağıtımı ve oturum koruması `build` işi #152307752022 içinde doğrulandı, demo SHA eşleşti.
+- 09:30 · #23 · 7 yerel davranış testi geçti: ilk mahzen sandığından sonra alınacak Şövalye zırhı veya Cadı başlığı daha alınmadan adıyla görünür; alındıktan sonra çanta, takılı parçayla kıyaslamaya veya boş yuvaya yönlendirir. Çanta doluyken bekler, aynı eşya ikinci kez verilmez. RNG, eşya değeri, kuşanma kontrolü ve mevcut kayıt akışı değişmedi. Web yayını bekleniyor.

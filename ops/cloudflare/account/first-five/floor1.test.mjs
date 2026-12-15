@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {runInNewContext} from 'node:vm';
+import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('./floor1.js',import.meta.url),'utf8');
+function setup({cls='sovalye',lang='tr',worn='',full=false,online=false,floor=1,variance=false}={}){
+ const logs=[],calls=[],slot=cls==='cadi'?'helm':'armor';
+ const p={cls,inv:full?[{}]:[],eq:worn?{[slot]:{name:worn}}:{}};
+ const z={kind:'dungeon',floor,seed:23,alvl:9,inter:[]},chest={kind:'gchest',used:false,x:5,z:6};
+ const c={P:p,Z:z,MODE:'play',NET:{on:online},XTICK:[],PERSIST:[],INV_MAX:1,realFloor:()=>true,guestNet:()=>online,enemyAct(){},
+  T16:(a,b)=>lang==='tr'?a:b,openGuardChest:i=>{i.used=true;return 17;},window:{__saveNow:()=>calls.push('now')},save:()=>calls.push('save'),
+  invCnt:()=>p.inv.length,seeded:(seed,f)=>{calls.push(seed);return f();},makeGear:(il,rar,s)=>{calls.push([il,rar,s]);return {kind:'gear',slot:s,il,rar};},
+  esc:s=>s.replaceAll('<','&lt;').replaceAll('>','&gt;'),sfx:s=>calls.push(s),msg:s=>logs.push(s)};
+ runInNewContext(source,c);
+ assert.equal(c.openGuardChest(chest),17);
+ return {p,z,c,chest,logs,calls,slot,fitting:z.inter[0]};
+}
+for(const [cls,lang,worn,exp] of [
+ ['sovalye','tr','<Başlık>','&lt;Başlık&gt; ile karşılaştır'],
+ ['cadi','en','Old Hood','Compare it with Old Hood'],
+ ['sovalye','en','','empty slot'],
+ ['cadi','tr','','boş yuvaya']
+])test([cls,lang,!!worn].join(' '),()=>{
+ const x=setup({cls,lang,worn}),eq=JSON.stringify(x.p.eq);
+ assert.match(x.fitting.label,cls==='cadi'?/Köz Dikişi|Cinderstitch/:/Ocak Nöbeti|Hearthwatch/);
+ x.fitting.act();x.fitting.act();x.c.openGuardChest(x.chest);
+ assert.equal(x.z.inter.length,1);assert.equal(x.p.inv.length,1);assert.equal(JSON.stringify(x.p.eq),eq);
+ assert.equal(x.p.inv[0].slot,x.slot);assert.ok(x.logs[0].includes(exp));assert.deepEqual(x.calls.slice(1),[[5,1,x.slot],'now','save','pick']);
+});
+test('bag full keeps reward available and does not save',()=>{
+ const x=setup({full:true});x.fitting.act();assert.equal(x.fitting.used,false);assert.equal(x.calls.length,0);
+ x.p.inv.pop();x.fitting.act();assert.equal(x.p.inv.length,1);
+});
+test('online or other floors do not add fittings',()=>{
+ for(const opts of [{online:true},{floor:2},{cls:'avci'}])assert.equal(setup(opts).fitting,undefined);
+});
+test('changing player or zone after opening cannot claim',()=>{
+ const x=setup();x.c.P={};x.fitting.act();assert.equal(x.p.inv.length,0);x.c.P=x.p;x.c.Z={};x.fitting.act();assert.equal(x.calls.length,0);
+});
