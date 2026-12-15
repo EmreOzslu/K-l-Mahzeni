@@ -248,6 +248,6 @@ setInterval(()=>{let n=0;try{if(MODE==='play'&&Z&&Z.kind!=='town'&&P&&!P.dead&&!
  const alive=Z.enemies.filter(e=>!e.dead&&!e.summon).length;const clr=EDG.tot?1-alive/EDG.tot:0;const W2=VP03.w/2,H2=VP03.h/2;
  const put=(x,z,cls,txt)=>{const vx=x-P.x,vz=z-P.z;if(Math.abs(vx)<11&&Math.abs(vz)<6.5)return;const a=Math.atan2(vz,vx);const r=Math.min(W2,H2)-34;const el=edgeEl(n++);el.className='edg '+cls;el.style.display='block';
   el.style.left=(W2+Math.cos(a)*(W2-40))+'px';el.style.top=(H2+Math.sin(a)*(H2-40))+'px';el.style.transform=`translate(-50%,-50%) rotate(${a}rad)`;el.dataset.t=txt||'';};
- if(clr>=.7){const ex=Z.inter.find(i=>(i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit'))||i.kind==='bossdoor');if(ex)put(ex.x,ex.z,'ex','');}
+ if(clr>=.7&&!lordStopsDescent46(Z)){const ex=Z.inter.find(i=>(i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit'))||i.kind==='bossdoor');if(ex)put(ex.x,ex.z,'ex','');}
  let k=0;for(const e of Z.enemies){if(k>=4)break;if(e.dead||!(e.boss||e.lord||e.rar>=2)||!e.aggro)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>26)continue;put(e.x,e.z,'th','');k++;}}}catch(e){}
  for(let i=n;i<EDG.pool.length;i++)EDG.pool[i].style.display='none';},120);

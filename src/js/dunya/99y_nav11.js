@@ -4,7 +4,38 @@ const BEAMG11=new THREE.CylinderGeometry(.32,.5,14,14,1,true);
 function beamAt11(z,x,y,col){const m=new THREE.Mesh(BEAMG11,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.2,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.set(x,7,y);z.group.add(m);
  const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.1,40),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(x,.08,y);z.group.add(ring);
  NAV11.beams.push({z,m,ring,ph:Math.random()*6});}
-function navGoal11(z){if(!z||!z.inter||z.kind==='town')return null;return z.inter.find(i=>i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit')&&!i.hidden)||null;}
+/* Kat lordlarında çizgi duvara saplanmasın: var olan yol bulucudan yalnız ilk açık ayağı göster.
+   Kullanılmamış hedefi yanlış inişle değiştirme; rota çizim ve kayıt verisine dokunmaz. */
+function lordNav11(z){
+ if(z!==Z||z.lordArena||!P||P.dead)return null;
+ const l=z.lord,now=performance.now(),guarding=!!z.exitIt?.hidden,door=l.doorIt;
+ const old=l.nav11route;
+ if(old&&old.guarding===guarding&&old.door===door&&now<old.at&&
+    !(old.target?.used||old.target?.hidden||old.target?.dead||old.target?.gone))return old.pin;
+ let target=null,marker='gate',name=T16('Mühürlü Kapı','Sealed Door');
+ if(guarding){
+  target=z.inter.find(i=>i.kind==='gchest'&&!i.used&&!i.hidden);
+  if(target){marker='chest';name=T16('Bekçi Sandığı','Guard Chest');}
+  else{
+   target=z.enemies.find(e=>e.guard&&!e.dead&&!e.hidden&&!e.gone);
+   marker='sword';name=T16('Kat Bekçisi','Floor Guard');
+  }
+ }else target=door&&!door.used&&!door.hidden?door:l;
+ let point=target;
+ if(point&&!walkLine(P.x,P.z,point.x,point.z)){
+  const path=astar(P.x,P.z,point.x,point.z);
+  point=path?.[0]||null;
+  if(point&&!walkLine(P.x,P.z,point.x,point.z))point=null;
+ }
+ const pin=point?{x:point.x,z:point.z,target,name,marker,lordRoute11:true,guide96:1}:null;
+ l.nav11route={at:now+520,guarding,door,target,pin};
+ return pin;
+}
+function navGoal11(z){
+ if(!z||!z.inter||z.kind==='town')return null;
+ if(lordStopsDescent46(z))return lordNav11(z);
+ return z.inter.find(i=>i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit')&&!i.hidden)||null;
+}
 XTICK.push(dt=>{for(const b of NAV11.beams){if(b.z!==Z)continue;b.ph+=dt;b.m.material.opacity=.14+.08*Math.sin(b.ph*2);b.ring.scale.setScalar(1+.15*Math.sin(b.ph*3));b.m.rotation.y+=dt*.4;}
  /* çıkış portalı bölgeye geçişten sonra eklenir (ya da patron ölünce görünür): bulunca sütun */if(Z&&Z.kind==='dungeon'){const g=navGoal11(Z);if(g&&!g.guide96&&Z.nav11g!==g){Z.nav11g=g;beamAt11(Z,g.x,g.z,0x3fe0cc);}}});
 /* Tanınır taş ağız + iniş çentiği; portal rengi ve darbeli halka yok. */
@@ -27,7 +58,7 @@ function wellMark11(x,y){
   // Bilerek kısa: 75 px mini haritada da simgeye yapışmayan Cinzel etiketi.
   if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17;mmc.font='700 13px KMCinzel, Cinzel, serif';mmc.textAlign='center';mmc.textBaseline='middle';
    mmc.strokeStyle='#241a13';mmc.lineWidth=3.3;mmc.strokeText(label,x,ty);mmc.fillStyle=col;mmc.fillText(label,x,ty);}
- }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,'down',X,Y,11,col);}
+ }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,g.marker||'down',X,Y,11,col);}
  else{mmc.translate(100+(X-100)*84/d,100+(Y-100)*84/d);mmc.rotate(Math.atan2(Y-100,X-100));mmc.fillStyle=col;mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-5,-6);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();}
  mmc.restore();}catch(e){}return out;};}
 /* yeni oyuncuya kalede yön: ilk inişe kadar üst ipucu */

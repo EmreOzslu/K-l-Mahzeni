@@ -49,7 +49,7 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 39 |
-| `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 15 |
+| `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 16 |
 | `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 40 |
 | `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 29 |
 | `17_gfx.js` | GRAFİK 5 + MEKANİK 5 | 14 |
@@ -82,7 +82,7 @@
 | `43_world2.js` | KONTROL: K/P/Ayar tuşları + Z kaldırıldı · DÜNYA: çatlaklar, moloz, çukurlar, merdivenli platformlar, yüzlerce küçük ayrıntı · ŞEHİR: canlı sokaklar + 5 yeni NPC | 11 |
 | `44_icons.js` | İKONLAR: her beceriye benzersiz amblem · emoji yerine özel çizim glifler | 12 |
 | `45_town3.js` | KÜL KALESİ ×3: Çarşı Mahallesi · Kül Bahçeleri & Mezarlık · Kanal Rıhtımı · Kâhin Sigrun'un 10 parçalık görev serisi | 22 |
-| `46_lords.js` | KAT LORDLARI: her 5 katta bir (25 ve 50 hariç) · 32 lord · 8 mekanik · her biri özel bir yetenek verir · dünya kademesine göre ödül | 18 |
+| `46_lords.js` | KAT LORDLARI: her 5 katta bir (25 ve 50 hariç) · 32 lord · 8 mekanik · her biri özel bir yetenek verir · dünya kademesine göre ödül | 19 |
 | `47_fix.js` | Ganimet günlüğü mananın üstünde · kol odağı tıklamadan sonra yerinde kalır | 3 |
 | `48_ui2.js` | FERAH EKRAN: tüm bildirimler sağdaki günlük şeridine · küçük kare etkinlik simgeleri · daha küçük büyük yazılar · katlanır günlük görevler · kare hızı koruması | 3 |
 | `49_kahya.js` | KÂHYA NEDİM: 1000 altına tüm buildi kurar | 10 |
@@ -162,7 +162,7 @@
 | `99v_vol10.js` | 1.0.7+ · Ses ayarı: müzik ve efekt kanalları ayrı; varsayılan müzik %60, efekt %80 (Ayarlar'dan değişir, kalıcı) | 1 |
 | `99w_cls10.js` | Alfa 1.1 · Sınıflar: Kül Rahibesi → Kül Mızrakçısı (mızrak), Zincir Bekçisi'ne özgü zincirli gürz seti, yeni sınıf Ayna Dansçısı (çift hilal bıçak). | 12 |
 | `99x_bal11.js` | Alfa 1.1 · Denge: ilk 30 seviyede yetersizlik hissi; 15. kata kadar mahzen temposu yarı; 25. kata kadar eşya düşüşü yarı; | 4 |
-| `99y_nav11.js` | Ana mahzen yönü: kalede Kül Kuyusu simgesi; yalnız mahzende çıkışa ışık sütunu. | 3 |
+| `99y_nav11.js` | Ana mahzen yönü: kalede Kül Kuyusu simgesi; yalnız mahzende çıkışa ışık sütunu. | 4 |
 | `99yk_kasaba148.js` | KASABA148 · Kül Kalesi malzeme çeşitliliği: (1) 17 dış ev: tohumlu 6 duvar + 4 çatı + üst kat (cumba) + taş taban/köşe taşı, (2) 6 ana bina: koyu taş taban, köşe taşları, üst kat kaplaması, iç zemin dokusu, (3) zemin: meydan arnavut kaldırımı, kuyu döşemesi, bina önleri/avlular, dış mahalle toprak-kül, kenarlarda ağır kenar geçişi. | 21 |
 | `99z_boss11.js` | Alfa 1.1 · Destansı patron savaşları: sinematik giriş (sinema bantları, ağır çekim, isim kartı), 3–4 faz, faz geçişinde şok halkaları, | 2 |
 | `99zz_econ11.js` | Alfa 1.1 · Para deflasyonu %99: iç ekonomi (gelir/gider oranları, denge) aynen korunur, oyuncunun gördüğü her altın miktarı 100'e bölünür. | 2 |

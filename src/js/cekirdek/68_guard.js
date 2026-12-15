@@ -17,8 +17,14 @@ for(const ev of['pointerdown','pointerup','click','touchstart','touchend','mouse
 /* 2) Kat değiştiren ve geri alınamayan etkileşimler iki adımlı: ilk basışta uyarı, 3 sn içinde ikinci basış onaylar */
 const CONF_KINDS={portal:it=>['exit','bossexit','town','back','next','descend'].includes(it.pk)||!it.pk,bossdoor:()=>true,bet5:()=>true,curse5:()=>true,cchest5:()=>true,stairs:()=>true,exit:()=>true,waystone:()=>true};
 let CONFP=null;
-function confNote(it){let d=document.getElementById('conf5');if(!d){d=document.createElement('div');d.id='conf5';document.body.appendChild(d);}d.innerHTML=`<b>${esc(it.label||'Onayla')}</b><small>Onaylamak için tekrar bas</small>`;d.classList.remove('out');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('on');},2800);}
-XTICK.push(()=>{if(!Z||!Z.inter)return;for(const it of Z.inter){if(it._cw||!it.act)continue;const f=CONF_KINDS[it.kind];if(!f||!f(it))continue;it._cw=1;const orig=it.act;it.act=function(){const now=performance.now();if(CONFP&&CONFP.it===it&&now-CONFP.t<3000&&now-CONFP.t>250){CONFP=null;const d=document.getElementById('conf5');if(d)d.classList.remove('on');return orig.apply(this,arguments);}
+function confNote(it,reason){let d=document.getElementById('conf5');if(!d){d=document.createElement('div');d.id='conf5';document.body.appendChild(d);}d.innerHTML=`<b>${esc(reason?T16('İniş mühürlü','Descent sealed'):it.label||T16('Onayla','Confirm'))}</b><small>${esc(reason||T16('Onaylamak için tekrar bas','Press again to confirm'))}</small>`;d.classList.remove('out');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('on');},2800);}
+XTICK.push(()=>{if(!Z||!Z.inter)return;for(const it of Z.inter){if(it._cw||!it.act)continue;const f=CONF_KINDS[it.kind];if(!f||!f(it))continue;it._cw=1;const orig=it.act;it.act=function(){
+ if(lordExitBlocked46(Z,it)){
+  // Kullanıcı bildirimleri kısılmış olsa da nedenini mevcut etkileşim alanında söyle.
+  CONFP=null;confNote(it,lordGateStep46(Z));try{sfx('ui_err');}catch(e){}return;
+ }
+ if(it.kind==='bossdoor'&&(!lordStopsDescent46(Z)||Z.lordEnter57))return;
+ const now=performance.now();if(CONFP&&CONFP.it===it&&now-CONFP.t<3000&&now-CONFP.t>250){CONFP=null;const d=document.getElementById('conf5');if(d)d.classList.remove('on');return orig.apply(this,arguments);}
  CONFP={it,t:now};confNote(it);try{sfx('ui_tab');}catch(e){}};}});
 /* yürüyerek portala değince otomatik geçiş varsa onu da durdur: portalAct doğrudan çağrılırsa (etkileşimsiz) ikinci adım iste */
 /* Dünya kademeleri: ilk 4 kademe baştan açık */

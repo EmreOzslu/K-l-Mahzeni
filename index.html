@@ -14725,7 +14725,9 @@ function addGuardChest(z,x,y){if(!z||z!==Z)return;if(blocked(x,y,.4)){x=lerp(x,P
  z.inter.push({kind:'gchest',x,z:y,r:1.7,label:'Bekçi Sandığı',g,act:function(){openGuardChest(this);}});}
 function openGuardChest(it){it.used=true;lidOpen(it);sfx('chest');sfx('unlock');sfx('curr_x');sfx('key');sparks(it.x,.7,it.z,[[1,.85,.4]],26,4,.8,.12);rumble(.6,.4,200);
  const ex=Z.exitIt;if(ex){ex.hidden=false;ex.g.visible=true;if(Z.seal)Z.seal.visible=false;ringFx(ex.x,ex.z,0x3fe0cc,.3,3,.8);}
- P.keys=(P.keys||0)+1;banner('Kat Anahtarı','Alt katın mührü kırıldı · +1 Mühür Anahtarı ('+P.keys+')');
+ P.keys=(P.keys||0)+1;
+ if(lordStopsDescent46(Z))banner(T16('Kat Anahtarı','Floor Key')+' · +1',lordGateStep46(Z));
+ else banner('Kat Anahtarı','Alt katın mührü kırıldı · +1 Mühür Anahtarı ('+P.keys+')');
  const n=chance(.35)?2:1;for(let i=0;i<n;i++)after(.2+i*.18,()=>{const it2=makeGear(Z.alvl,Math.max(1,rollRarity(.9)));it2.bound=1;dropItem(it2,it.x+R(-1,1),it.z+R(.4,1.3));});
  dropGold(Math.round(R(25,45)*(1+Z.alvl*.5)),it.x+R(-.6,.6),it.z+.9);if(chance(.7))dropCur(rollCurrency(),it.x,it.z+1);save();}
 function addVault(z,x,y){const g=chestMesh(false);g.scale.setScalar(1.55);g.position.set(x,0,y);z.group.add(g);
@@ -15300,8 +15302,11 @@ function hud(dt){if(P&&P.load&&(hud09SkillsChanged(P)||!($('#s0')||{}).firstChil
  if(P.ail.chill>0)buffSlot09(buffRow,buffN++,'Soğuk','#8fe0ff',P.ail.chill);if(P.ail.frozen>0)buffSlot09(buffRow,buffN++,'Donmuş','#8fe0ff',P.ail.frozen);if(P.ail.ign>0)buffSlot09(buffRow,buffN++,'Tutuşma','#ff9a4a',P.ail.ign);if(P.ail.shock>0)buffSlot09(buffRow,buffN++,'Şok','#f0e070',P.ail.shock);
  while(buffRow.childElementCount>buffN)buffRow.lastElementChild.remove();
  }
- let tg=Z&&Z.bossE&&!Z.bossE.dead?Z.bossE:null;if(!tg&&Z){let bd=9;for(const e of Z.enemies)if(!e.dead&&(e.rar>=2)&&e.aggro){const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;tg=e;}}}
- if(tg){setS('#bb','display','block');$('#bb').classList.toggle('boss',tg.rar===3);setH('#bbN',hud09BossName(tg));setH('#bbA',hud09BossAff(tg));
+ const lord=!P.dead&&Z?.lordArena?Z.lord?.e:null,columns=lordPillars46(lord);
+ // Aktif mühür hedefi: isim ve can çubuğu yerinde; satır, kısa üst bildirimlerin altında.
+ setS('#bbA','transform',columns?'translateY(34px)':'');
+ let tg=columns?lord:Z&&Z.bossE&&!Z.bossE.dead?Z.bossE:null;if(!tg&&Z){let bd=9;for(const e of Z.enemies)if(!e.dead&&(e.rar>=2)&&e.aggro){const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;tg=e;}}}
+ if(tg){setS('#bb','display','block');$('#bb').classList.toggle('boss',tg.rar===3);setH('#bbN',hud09BossName(tg));setH('#bbA',columns?'<span style="display:inline-block;padding:0 5px;border-radius:2px;background:#171412ed;color:#f6e6c7;font:700 11px/14px var(--fb76),sans-serif">'+T16('Mühür sütunlarını yık','Break the seal pillars')+' · '+(lord.bm.pil.length-columns)+'/'+lord.bm.pil.length+'</span>':hud09BossAff(tg));
   const hf=(Math.max(0,tg.hp/tg.max)*100).toFixed(1)+'%';setS('#bbH','width',hf);HC.bbg=Math.max(parseFloat(hf),(HC.bbg||100)-dt*18);if(HC.bbt!==tg){HC.bbt=tg;HC.bbg=parseFloat(hf);}setS('#bbG','width',HC.bbg.toFixed(1)+'%');setS('#bbS','width',(Math.min(1,tg.ail.stunB)*100).toFixed(1)+'%');}else setS('#bb','display','none');
  const it=nearestInter();if(it&&it.label){setT('#ctx',it.label);setS('#ctx','display','block');}else setS('#ctx','display','none');
 }
@@ -15322,7 +15327,7 @@ function drawMap(){if(!Z)return;const W=Z.W,H=Z.H,cw=200,s=Math.min(cw/30,4.2)*(
   mmc.fillRect(ox+x*s,py,s+.6,s+.6);
  }}
  mmc.strokeStyle='rgba(20,12,6,.9)';mmc.lineWidth=1;
- for(const it of Z.inter){if(it.used||it.hidden||it.well21)continue;const k=Math.floor(it.z)*W+Math.floor(it.x);if(!Z.seen[k])continue;const X=ox+it.x*s,Y=oy+it.z*s;mmc.fillStyle=it.kind==='portal'||it.kind==='bossexit'?'#3fe0cc':it.kind==='shrine'?'#ffe080':it.kind==='breach'?'#c060ff':it.kind==='cchest'?'#ff3030':'#f1c15a';
+ for(const it of Z.inter){if(it.used||it.hidden||it.well21)continue;const k=Math.floor(it.z)*W+Math.floor(it.x);if(!Z.seen[k])continue;const X=ox+it.x*s,Y=oy+it.z*s;mmc.fillStyle=lordExitBlocked46(Z,it)?'#8d7166':it.kind==='portal'||it.kind==='bossexit'?'#3fe0cc':it.kind==='shrine'?'#ffe080':it.kind==='breach'?'#c060ff':it.kind==='cchest'?'#ff3030':'#f1c15a';
   mmc.save();mmc.translate(X,Y);mmc.rotate(Math.PI/4);mmc.fillRect(-3.5,-3.5,7,7);mmc.strokeRect(-3.5,-3.5,7,7);mmc.restore();}
  // Reject the distant square first, retain the exact circular cutoff for nearby dots.
  for(const e of Z.enemies)if(!e.dead&&Math.abs(e.x-P.x)<18&&Math.abs(e.z-P.z)<18&&dist(e.x,e.z,P.x,P.z)<18){mmc.fillStyle=e.rar===3?'#ff8a24':e.rar===2?'#ffef6a':e.rar===1?'#8f8fff':'#d04030';const r=e.rar>=2?3.2:2;mmc.beginPath();mmc.arc(ox+e.x*s,oy+e.z*s,r,0,7);mmc.fill();}
@@ -16371,7 +16376,7 @@ function xhud(dt){XH_T-=dt;if(XH_T>0)return;XH_T=.2;let el=$('#xhud');if(!el){el
   if(a===4){extra=RULE.bell>0?`<small style="color:#c070ff">ÇILGIN ${Math.ceil(RULE.bell)}</small>`:`<small>${Math.max(0,Math.ceil(15+RULE.bell))} sn</small>`;}
   c.push(`<span class="xc r${a}" title="${esc(ACTRULE[a].d)}">${markSVG16(RULEIC[a])} ${ACTRULE[a].n}${extra}</span>`);
   if(PACT&&PACT.z===Z)c.push(`<span class="xc pc" title="${esc(PACT.d)}">${markSVG16('rune')} ${esc(PACT.n)}</span>`);
-  const b=Z.enemies.find(e=>e.boss&&!e.dead&&e.bm&&e.bm.pil&&e.shieldT>0);if(b){const al=b.bm.pil.filter(p=>!p.dead).length;c.push(`<span class="xc bs">${markSVG16('cache')} Sütunlar ${3-al}/3</span>`);}
+  const b=Z.enemies.find(e=>e.boss&&!e.dead&&e.bm&&e.bm.pil&&e.shieldT>0&&!(Z.lordArena&&Z.lord?.e===e));if(b){const al=b.bm.pil.filter(p=>!p.dead).length;c.push(`<span class="xc bs">${markSVG16('cache')} Sütunlar ${3-al}/3</span>`);}
   const g=Z.enemies.find(e=>e.gob&&!e.dead);if(g)c.push(`<span class="xc gb">${markSVG16('coin')} Goblin ${Math.ceil(g.gob)} sn</span>`);
   if(Z.clrN&&!Z.clrDone&&!Z.boss)c.push(`<span class="xc cl" title="Katın %90'ını temizle → ödül">${markSVG16('banner')} Temizlik %${Math.floor(Z.clr*100)}<i class="xm" style="width:${Math.min(100,Z.clr/.9*100)}%"></i></span>`);
   if(Z.ft!=null){const best=(P.ftime||{})[Z.kuyu?'k'+Z.kuyu:Z.floor];c.push(`<span class="xc ti">${markSVG16('clock')} ${fmtT(Z.ft)}${best?`<small>en iyi ${fmtT(best)}</small>`:''}</span>`);}
@@ -19005,13 +19010,36 @@ const LDA={a:null,t:-1,p:null,r:null};
 function lordActive(){if(LDA.a&&LDA.t===T&&LDA.p===P&&P&&LDA.r===P.lords)return LDA.a;const R0=lordRec();
  LDA.t=T;LDA.p=P;LDA.r=R0;return LDA.a=LD_LORDS.filter(L=>R0[L.id]).map(L=>({L,m:lordMag(R0[L.id].t)}));}
 XSTAT.push(add=>{for(const{L,m}of lordActive())for(const k in L.pw.st)add(k,L.pw.st[k]*m);});
+/* Kapı yazısı, yön işareti ve gerçek iniş engeli aynı durumu okur. */
+function lordStopsDescent46(z){return !!(z?.lord&&!z.lord.dead);}
+function lordExitBlocked46(z,it){return it?.kind==='portal'&&it.pk==='exit'&&lordStopsDescent46(z);}
+function lordGateStep46(z){const n=z.lord.L.n;return T16('Mühürlü Kapı’ya git · '+n,'Go to the Sealed Door · '+n);}
+function lordExitNotice46(z){
+ const l=z.lord,now=performance.now();
+ if(now<(l.noticeAt46||0))return;
+ l.noticeAt46=now+1900;
+ const text=z.lordArena?T16('Önce Kat Lordu’nu yen: ','Defeat the Floor Lord first: ')+l.L.n:lordGateStep46(z);
+ msg('<b style="color:#e6b791">'+esc(text)+'</b>');sfx('ui_err');
+}
+function lordPillars46(e){
+ if(!e||e.dead||!(e.shieldT>0)||!e.bm?.pil)return 0;
+ let alive=0;for(const p of e.bm.pil)if(!p.dead)alive++;
+ return alive;
+}
 /* --- lord doğuşu --- */
 function lordSetup(z){if(!realFloor(z)||z.boss||z.mid||z.ff%5!==0||z.ff===25||z.ff===50)return;const L=lordOf(z.act,z.ff);if(!L)return;const r=z.exitRoom;const p=freeSpot(z,r.cx+.5,r.cy+.5);
- z.lord={L,x:p.x,z:p.z,started:false,dead:false};const M=propMats();const rn=new THREE.Mesh(FXG.plane,M.rune.clone());rn.material.color.setHex(L.c);rn.material.opacity=.5;rn.rotation.x=-Math.PI/2;rn.position.set(p.x,.04,p.z);rn.scale.setScalar(8);z.group.add(rn);z.anim.push({t:'rot',o:rn});
+ z.lord={L,x:p.x,z:p.z,started:false,dead:false};
+ if(z.exitIt){
+  const it=z.exitIt;let label=it.label;
+  Object.defineProperty(it,'label',{enumerable:true,configurable:true,
+   get(){return lordExitBlocked46(z,it)?T16('İniş mühürlü · Önce Mühürlü Kapı','Descent sealed · Use the Sealed Door first'):label==='Alt kata in'?T16(label,'Descend'):label;},
+   set(v){label=v;}});
+ }
+ const M=propMats();const rn=new THREE.Mesh(FXG.plane,M.rune.clone());rn.material.color.setHex(L.c);rn.material.opacity=.5;rn.rotation.x=-Math.PI/2;rn.position.set(p.x,.04,p.z);rn.scale.setScalar(8);z.group.add(rn);z.anim.push({t:'rot',o:rn});
  for(let i=0;i<6;i++){const a=i/6*6.283;z.lights.push({x:p.x+Math.cos(a)*5,y:2.4,z:p.z+Math.sin(a)*5,c:L.c,i:1,r:4});}
  const R0=lordRec();z.labels.push({x:p.x,y:3.6,z:p.z,t:'Kat Lordu · '+L.n,sub:R0[L.id]?'yenildi · kademe '+(R0[L.id].t+1):LD_ARCH[L.k].n});}
 {const _efl=enterFloor;enterFloor=function(f,s){const b=Z;_efl(f,s);if(Z!==b&&Z&&!guestNet())try{lordSetup(Z);}catch(e){console.warn('lord',e);}};}
-{const _dl3=descend;descend=function(){const l=Z&&Z.lord;if(l&&!l.dead){msg('<b style="color:#ff6a3a">Önce Kat Lordu\'nu yen</b>');sfx('ui_err');return;}_dl3.apply(this,arguments);};}
+{const _dl3=descend;descend=function(){if(lordStopsDescent46(Z)){lordExitNotice46(Z);return;}_dl3.apply(this,arguments);};}
 const LD_LBOSS=['king','nun','kok','smith','bishop'];
 function lordSpawn(z){const l=z.lord;const L=l.L;const t=LD_LBOSS[(L.a+LD_LFL.indexOf(L.ff))%LD_LBOSS.length];const e=spawnEnemy(z,t,l.x,l.z,3,{boss:1,aggro:1,mid:1});if(!e)return;
  e.lord=L;e.mid=0;e.ph2=1;e.ph3=1;e.name=L.n;e.champ=L.n;const tk=1+.12*(z.ff/5);e.max*=2.6*tk;e.hp=e.max;e.dmg*=1.05;e.aggro=true;l.e=e;
@@ -19627,8 +19655,10 @@ XTICK.push(()=>{try{if(P&&P.rig&&!(P.roll>0)){const Y=P.rig.yaw;if(Y.position.x|
 /* 1) Kat Lordları artık katın içinde değil: çıkış odasındaki mühürlü kapıdan ayrı mahzene girilir */
 {const _ls=lordSpawn;lordSpawn=function(z){if(z&&z.lordArena)return _ls.apply(this,arguments);if(!z||!z.lord)return;z.lord.started=false;if(z.lord.door)return;z.lord.door=1;
  const l=z.lord;const g=makePortal(l.L.c||0xff4020,true);g.position.set(l.x,0,l.z);g.scale.setScalar(1.25);z.group.add(g);
- z.inter.push({kind:'bossdoor',x:l.x,z:l.z,r:2.2,label:'Mühürlü Kapı · '+l.L.n+' · içeri gir',g,act(){bossRoomEnter(z);}});
- z.labels.push({x:l.x,y:3.2,z:l.z,t:'MÜHÜRLÜ MAHZEN',sub:l.L.n});sfx('door');banner('Mühürlü Kapı','Kat Lordu '+l.L.n+' içeride bekliyor · hazır olunca gir');};}
+ l.doorIt={kind:'bossdoor',x:l.x,z:l.z,r:2.2,get label(){return T16('Mühürlü Kapı','Sealed Door')+' · '+l.L.n;},g,act(){bossRoomEnter(z);}};
+ z.inter.push(l.doorIt);
+ z.labels.push({x:l.x,y:3.2,z:l.z,t:T16('MÜHÜRLÜ KAPI','SEALED DOOR'),sub:l.L.n});sfx('door');
+ banner(T16('Mühürlü Kapı','Sealed Door'),T16('Kat Lordu '+l.L.n+' içeride bekliyor','Floor Lord '+l.L.n+' awaits inside'));};}
 /* XTICK'teki yakınlık tetiği kapıyı bir kez açar; sonra tekrar tetiklenmesin */
 function bossRoomEnter(pz){if(!pz||pz!==Z||!pz.lord||pz.lord.dead||pz.lordEnter57||!P||P.dead)return;const l=pz.lord,p=P;
  pz.lordEnter57=true;bossWipe(()=>{
@@ -19648,7 +19678,9 @@ XTICK.push(()=>{syncSealDom57(!!(Z&&Z.sealed));if(!Z||!Z.arena||!P||P.dead||MODE
   if(Z.lordAt57&&now>=Z.lordAt57&&inA){Z.lordAt57=0;if(l&&!l.e&&!l.dead)lordSpawn(Z);}
   if(Z.lordExitAt57&&now>=Z.lordExitAt57&&l?.dead&&!Z.sealed&&!Z.exitDone){
    const kind=Z.floor<MAXFLOOR?'bossexit':'town';
-   addExit(Z,Z.arena.x,Z.arena.z,kind);Z.exitDone=1;Z.lordExitAt57=0;
+   const it=addExit(Z,Z.arena.x,Z.arena.z,kind);
+   it.label=kind==='town'?T16('Kasabaya dön','Return to town'):T16('Alt kata in','Descend');
+   Z.exitDone=1;Z.lordExitAt57=0;
    msg(T16('<b>Portal açıldı</b> · '+(kind==='town'?'kasabaya dön':'bir sonraki kata'),'<b>Portal opened</b> · '+(kind==='town'?'return to town':'next floor')));
   }
  }
@@ -19958,7 +19990,7 @@ setInterval(()=>{let n=0;try{if(MODE==='play'&&Z&&Z.kind!=='town'&&P&&!P.dead&&!
  const alive=Z.enemies.filter(e=>!e.dead&&!e.summon).length;const clr=EDG.tot?1-alive/EDG.tot:0;const W2=VP03.w/2,H2=VP03.h/2;
  const put=(x,z,cls,txt)=>{const vx=x-P.x,vz=z-P.z;if(Math.abs(vx)<11&&Math.abs(vz)<6.5)return;const a=Math.atan2(vz,vx);const r=Math.min(W2,H2)-34;const el=edgeEl(n++);el.className='edg '+cls;el.style.display='block';
   el.style.left=(W2+Math.cos(a)*(W2-40))+'px';el.style.top=(H2+Math.sin(a)*(H2-40))+'px';el.style.transform=`translate(-50%,-50%) rotate(${a}rad)`;el.dataset.t=txt||'';};
- if(clr>=.7){const ex=Z.inter.find(i=>(i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit'))||i.kind==='bossdoor');if(ex)put(ex.x,ex.z,'ex','');}
+ if(clr>=.7&&!lordStopsDescent46(Z)){const ex=Z.inter.find(i=>(i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit'))||i.kind==='bossdoor');if(ex)put(ex.x,ex.z,'ex','');}
  let k=0;for(const e of Z.enemies){if(k>=4)break;if(e.dead||!(e.boss||e.lord||e.rar>=2)||!e.aggro)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>26)continue;put(e.x,e.z,'th','');k++;}}}catch(e){}
  for(let i=n;i<EDG.pool.length;i++)EDG.pool[i].style.display='none';},120);
 
@@ -20422,8 +20454,14 @@ for(const ev of['pointerdown','pointerup','click','touchstart','touchend','mouse
 /* 2) Kat değiştiren ve geri alınamayan etkileşimler iki adımlı: ilk basışta uyarı, 3 sn içinde ikinci basış onaylar */
 const CONF_KINDS={portal:it=>['exit','bossexit','town','back','next','descend'].includes(it.pk)||!it.pk,bossdoor:()=>true,bet5:()=>true,curse5:()=>true,cchest5:()=>true,stairs:()=>true,exit:()=>true,waystone:()=>true};
 let CONFP=null;
-function confNote(it){let d=document.getElementById('conf5');if(!d){d=document.createElement('div');d.id='conf5';document.body.appendChild(d);}d.innerHTML=`<b>${esc(it.label||'Onayla')}</b><small>Onaylamak için tekrar bas</small>`;d.classList.remove('out');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('on');},2800);}
-XTICK.push(()=>{if(!Z||!Z.inter)return;for(const it of Z.inter){if(it._cw||!it.act)continue;const f=CONF_KINDS[it.kind];if(!f||!f(it))continue;it._cw=1;const orig=it.act;it.act=function(){const now=performance.now();if(CONFP&&CONFP.it===it&&now-CONFP.t<3000&&now-CONFP.t>250){CONFP=null;const d=document.getElementById('conf5');if(d)d.classList.remove('on');return orig.apply(this,arguments);}
+function confNote(it,reason){let d=document.getElementById('conf5');if(!d){d=document.createElement('div');d.id='conf5';document.body.appendChild(d);}d.innerHTML=`<b>${esc(reason?T16('İniş mühürlü','Descent sealed'):it.label||T16('Onayla','Confirm'))}</b><small>${esc(reason||T16('Onaylamak için tekrar bas','Press again to confirm'))}</small>`;d.classList.remove('out');void d.offsetWidth;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(()=>{d.classList.remove('on');},2800);}
+XTICK.push(()=>{if(!Z||!Z.inter)return;for(const it of Z.inter){if(it._cw||!it.act)continue;const f=CONF_KINDS[it.kind];if(!f||!f(it))continue;it._cw=1;const orig=it.act;it.act=function(){
+ if(lordExitBlocked46(Z,it)){
+  // Kullanıcı bildirimleri kısılmış olsa da nedenini mevcut etkileşim alanında söyle.
+  CONFP=null;confNote(it,lordGateStep46(Z));try{sfx('ui_err');}catch(e){}return;
+ }
+ if(it.kind==='bossdoor'&&(!lordStopsDescent46(Z)||Z.lordEnter57))return;
+ const now=performance.now();if(CONFP&&CONFP.it===it&&now-CONFP.t<3000&&now-CONFP.t>250){CONFP=null;const d=document.getElementById('conf5');if(d)d.classList.remove('on');return orig.apply(this,arguments);}
  CONFP={it,t:now};confNote(it);try{sfx('ui_tab');}catch(e){}};}});
 /* yürüyerek portala değince otomatik geçiş varsa onu da durdur: portalAct doğrudan çağrılırsa (etkileşimsiz) ikinci adım iste */
 /* Dünya kademeleri: ilk 4 kademe baştan açık */
@@ -22940,7 +22978,38 @@ const BEAMG11=new THREE.CylinderGeometry(.32,.5,14,14,1,true);
 function beamAt11(z,x,y,col){const m=new THREE.Mesh(BEAMG11,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.2,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));m.position.set(x,7,y);z.group.add(m);
  const ring=new THREE.Mesh(new THREE.RingGeometry(.9,1.1,40),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(x,.08,y);z.group.add(ring);
  NAV11.beams.push({z,m,ring,ph:Math.random()*6});}
-function navGoal11(z){if(!z||!z.inter||z.kind==='town')return null;return z.inter.find(i=>i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit')&&!i.hidden)||null;}
+/* Kat lordlarında çizgi duvara saplanmasın: var olan yol bulucudan yalnız ilk açık ayağı göster.
+   Kullanılmamış hedefi yanlış inişle değiştirme; rota çizim ve kayıt verisine dokunmaz. */
+function lordNav11(z){
+ if(z!==Z||z.lordArena||!P||P.dead)return null;
+ const l=z.lord,now=performance.now(),guarding=!!z.exitIt?.hidden,door=l.doorIt;
+ const old=l.nav11route;
+ if(old&&old.guarding===guarding&&old.door===door&&now<old.at&&
+    !(old.target?.used||old.target?.hidden||old.target?.dead||old.target?.gone))return old.pin;
+ let target=null,marker='gate',name=T16('Mühürlü Kapı','Sealed Door');
+ if(guarding){
+  target=z.inter.find(i=>i.kind==='gchest'&&!i.used&&!i.hidden);
+  if(target){marker='chest';name=T16('Bekçi Sandığı','Guard Chest');}
+  else{
+   target=z.enemies.find(e=>e.guard&&!e.dead&&!e.hidden&&!e.gone);
+   marker='sword';name=T16('Kat Bekçisi','Floor Guard');
+  }
+ }else target=door&&!door.used&&!door.hidden?door:l;
+ let point=target;
+ if(point&&!walkLine(P.x,P.z,point.x,point.z)){
+  const path=astar(P.x,P.z,point.x,point.z);
+  point=path?.[0]||null;
+  if(point&&!walkLine(P.x,P.z,point.x,point.z))point=null;
+ }
+ const pin=point?{x:point.x,z:point.z,target,name,marker,lordRoute11:true,guide96:1}:null;
+ l.nav11route={at:now+520,guarding,door,target,pin};
+ return pin;
+}
+function navGoal11(z){
+ if(!z||!z.inter||z.kind==='town')return null;
+ if(lordStopsDescent46(z))return lordNav11(z);
+ return z.inter.find(i=>i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit')&&!i.hidden)||null;
+}
 XTICK.push(dt=>{for(const b of NAV11.beams){if(b.z!==Z)continue;b.ph+=dt;b.m.material.opacity=.14+.08*Math.sin(b.ph*2);b.ring.scale.setScalar(1+.15*Math.sin(b.ph*3));b.m.rotation.y+=dt*.4;}
  /* çıkış portalı bölgeye geçişten sonra eklenir (ya da patron ölünce görünür): bulunca sütun */if(Z&&Z.kind==='dungeon'){const g=navGoal11(Z);if(g&&!g.guide96&&Z.nav11g!==g){Z.nav11g=g;beamAt11(Z,g.x,g.z,0x3fe0cc);}}});
 /* Tanınır taş ağız + iniş çentiği; portal rengi ve darbeli halka yok. */
@@ -22963,7 +23032,7 @@ function wellMark11(x,y){
   // Bilerek kısa: 75 px mini haritada da simgeye yapışmayan Cinzel etiketi.
   if(!edge){const label=tk21('Kuyu','Well'),ty=y>145?y-17:y+17;mmc.font='700 13px KMCinzel, Cinzel, serif';mmc.textAlign='center';mmc.textBaseline='middle';
    mmc.strokeStyle='#241a13';mmc.lineWidth=3.3;mmc.strokeText(label,x,ty);mmc.fillStyle=col;mmc.fillText(label,x,ty);}
- }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,'down',X,Y,11,col);}
+ }else if(d<84){mmc.strokeStyle=col;mmc.lineWidth=2;mmc.beginPath();mmc.arc(X,Y,6+2*Math.sin(performance.now()/250),0,7);mmc.stroke();markCanvas16(mmc,g.marker||'down',X,Y,11,col);}
  else{mmc.translate(100+(X-100)*84/d,100+(Y-100)*84/d);mmc.rotate(Math.atan2(Y-100,X-100));mmc.fillStyle=col;mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-5,-6);mmc.lineTo(-5,6);mmc.closePath();mmc.fill();mmc.stroke();}
  mmc.restore();}catch(e){}return out;};}
 /* yeni oyuncuya kalede yön: ilk inişe kadar üst ipucu */

@@ -2,8 +2,10 @@
 /* 1) Kat Lordları artık katın içinde değil: çıkış odasındaki mühürlü kapıdan ayrı mahzene girilir */
 {const _ls=lordSpawn;lordSpawn=function(z){if(z&&z.lordArena)return _ls.apply(this,arguments);if(!z||!z.lord)return;z.lord.started=false;if(z.lord.door)return;z.lord.door=1;
  const l=z.lord;const g=makePortal(l.L.c||0xff4020,true);g.position.set(l.x,0,l.z);g.scale.setScalar(1.25);z.group.add(g);
- z.inter.push({kind:'bossdoor',x:l.x,z:l.z,r:2.2,label:'Mühürlü Kapı · '+l.L.n+' · içeri gir',g,act(){bossRoomEnter(z);}});
- z.labels.push({x:l.x,y:3.2,z:l.z,t:'MÜHÜRLÜ MAHZEN',sub:l.L.n});sfx('door');banner('Mühürlü Kapı','Kat Lordu '+l.L.n+' içeride bekliyor · hazır olunca gir');};}
+ l.doorIt={kind:'bossdoor',x:l.x,z:l.z,r:2.2,get label(){return T16('Mühürlü Kapı','Sealed Door')+' · '+l.L.n;},g,act(){bossRoomEnter(z);}};
+ z.inter.push(l.doorIt);
+ z.labels.push({x:l.x,y:3.2,z:l.z,t:T16('MÜHÜRLÜ KAPI','SEALED DOOR'),sub:l.L.n});sfx('door');
+ banner(T16('Mühürlü Kapı','Sealed Door'),T16('Kat Lordu '+l.L.n+' içeride bekliyor','Floor Lord '+l.L.n+' awaits inside'));};}
 /* XTICK'teki yakınlık tetiği kapıyı bir kez açar; sonra tekrar tetiklenmesin */
 function bossRoomEnter(pz){if(!pz||pz!==Z||!pz.lord||pz.lord.dead||pz.lordEnter57||!P||P.dead)return;const l=pz.lord,p=P;
  pz.lordEnter57=true;bossWipe(()=>{
@@ -23,7 +25,9 @@ XTICK.push(()=>{syncSealDom57(!!(Z&&Z.sealed));if(!Z||!Z.arena||!P||P.dead||MODE
   if(Z.lordAt57&&now>=Z.lordAt57&&inA){Z.lordAt57=0;if(l&&!l.e&&!l.dead)lordSpawn(Z);}
   if(Z.lordExitAt57&&now>=Z.lordExitAt57&&l?.dead&&!Z.sealed&&!Z.exitDone){
    const kind=Z.floor<MAXFLOOR?'bossexit':'town';
-   addExit(Z,Z.arena.x,Z.arena.z,kind);Z.exitDone=1;Z.lordExitAt57=0;
+   const it=addExit(Z,Z.arena.x,Z.arena.z,kind);
+   it.label=kind==='town'?T16('Kasabaya dön','Return to town'):T16('Alt kata in','Descend');
+   Z.exitDone=1;Z.lordExitAt57=0;
    msg(T16('<b>Portal açıldı</b> · '+(kind==='town'?'kasabaya dön':'bir sonraki kata'),'<b>Portal opened</b> · '+(kind==='town'?'return to town':'next floor')));
   }
  }
