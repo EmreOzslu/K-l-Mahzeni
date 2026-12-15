@@ -215,7 +215,8 @@ const ASA589=(()=>{
  };
  const shot=spawnProj;spawnProj=function(o){const out=shot.apply(this,arguments);released(o);return out;};
  const tracer=SPELL282.track;SPELL282.track=function(o,dt){track(o,dt);return tracer.apply(this,arguments);};
- return {bonePose,uses(r){return drawing&&SET.motion180!==false&&focus(r);}};
+ return {bonePose,uses(r){return drawing&&SET.motion180!==false&&focus(r);},
+  ownsFocus(r){return drawing&&FX13.on&&fxLv110()>0&&focus(r);}};
 })();
 /* 589 · Fırtına Cadısı. Mocap üstüne hazırlık ve karşı ağırlık.
    Hareketi salım karesinde klibe geri ver, gerçek mermi çıkışı sabit kalsın. */
@@ -371,8 +372,8 @@ const STORM589=(()=>{
   const out=prev589.apply(this,arguments);
   if(p===P&&p?.rig===r&&K?.bones){
    if(!ASA589.uses(r))STORM589.pose(r,K,p);
-   ASH594.dress(r,K,p);
    ASA589.bonePose(r,K);
+   ASH594.dress(r,K,p);
   }
   return out;
  };

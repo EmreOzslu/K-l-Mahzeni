@@ -5,3 +5,5 @@
 - Atışın görüntüsü eldeki silahın ucundan çıkar ve oyun fiziğinin izine katılır. Hasar, menzil, gerçek çarpışma, mana ve bekleme süresi değişmedi. Masaüstü Ateş Topu’nun mevcut şarjı korunur.
 
 Doğrulama: 844×390 Chromium dokunmatik girdide iki büyüyle ilk dokunuş, tekrarlama ve bırakma, ayrıca 640×360 görüntü ve silah ucu testi. Bunlar fiziksel telefon testleri değildir. `node tools/tests/staff_hold_smoke.cjs src/js/paket/60_final.js` ile girdi durum makinesinin sekiz senaryosu yeniden çalıştırılabilir.
+
+Takip kontrolü: Ateş Topu’nun eski avuç parıltısı çift görünüyordu; asa ucu etkin olduğunda kaldırıldı. Yerel 640×360 GLB A/B testinde eski avuç efekti 27 kareden sıfıra indi; Buz Halkası’nın mevcut parıltısı korundu.

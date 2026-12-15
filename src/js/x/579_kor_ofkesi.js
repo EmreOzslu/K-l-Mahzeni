@@ -260,7 +260,9 @@ const KOR579=(()=>{
  let focus=null;
  function charge(r){
   const u=cast&&cast.rig===r&&active()&&P.cls==='cadi'?phase():-1;
-  if(!(u>0&&u<.92)||!r.handL||r.kgw||quiet()||!effects()){
+  // For targeted staff casts the new visible focus is at the fitted crown, not in both places.
+  if(!(u>0&&u<.92)||!r.handL||r.kgw||quiet()||!effects()||
+    typeof ASA589!=='undefined'&&ASA589.ownsFocus(r)){
    if(focus?.parent)focus.removeFromParent();
    return;
   }
