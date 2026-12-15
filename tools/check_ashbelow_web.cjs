@@ -18,7 +18,7 @@ if(args.length!==0&&(args.length!==3||args[0]!=='--demo'||!/^[a-f0-9]{40}$/.test
  console.error('Usage: node tools/check_ashbelow_web.cjs [--demo LOCAL_PUBLIC_HTML RELEASE_SHA]');
  process.exit(2);
 }
-run(process.execPath,['--test','tools/test_input_lifecycle.cjs',...[
+run(process.execPath,['--test','tools/test_input_lifecycle.cjs','tools/test_item_atlas_retry.cjs','tools/test_knight_helmet_slot.cjs',...[
  'first-five/check1.cjs','first-five/floor1.test.mjs','first-five/floor2.test.mjs',
  'first-five/check23.cjs','first-five/middle.test.mjs','first-five/check5.cjs',
  'audio-wake.test.mjs','health-notice.test.mjs','drop-rarity.test.mjs',
