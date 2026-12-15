@@ -67,10 +67,13 @@ const EQUIP553=(()=>{
    prior.call(stock,shader);
    // The Knight's stock strap is tucked under the apron. Keep it on the
    // same pelvis weights, bringing only its front arc through the cloth.
-   if(wornBuckle)shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
+   // A tinted material can come back as another tint's stock (e.g. after the
+   // revive fade swaps materials); its hook already injected these lines.
+   const had=shader.fragmentShader.includes('uniform vec3 equipPigment553');
+   if(wornBuckle&&!shader.vertexShader.includes('smoothstep(.045,.182,position.z)'))shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
     '#include <begin_vertex>\ntransformed.z += .047*smoothstep(.045,.182,position.z);\ntransformed.x *= 1.0+.047*smoothstep(.04,.20,abs(position.x));');
    shader.uniforms.equipPigment553={value:d.pigment};shader.uniforms.equipMix553={value:mix};
-   shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 equipPigment553;\nuniform float equipMix553;')
+   if(!had)shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 equipPigment553;\nuniform float equipMix553;')
     .replace('#include <map_fragment>','#include <map_fragment>\nfloat eg553=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));\ndiffuseColor.rgb=mix(diffuseColor.rgb,equipPigment553*(.26+.78*eg553),equipMix553);');
   };
   mat.customProgramCacheKey=()=>program.call(stock)+':equip553'+(wornBuckle?':belt560':'');
