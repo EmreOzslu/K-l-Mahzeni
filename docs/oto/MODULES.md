@@ -581,6 +581,7 @@
 | `x/487_hud_odak.js` | Telefon HUD'u: son etkin hareket ve dövüş penceresi, bir tek sınıf. | 0 |
 | `x/488_slop.js` | 488 · Slop temizliği C1: Kat Lordlarına imza silüet | 6 |
 | `x/489_slop2.js` | x489 · Slop temizliği C2: arayüz (slop #11, #14, #15, #16, #17) | 2 |
+| `x/490_gece.js` | 490 · Gece turu 1: iyileştirme, hata temizliği, kolaylık | 1 |
 | `x/491_slop5.js` | x491 · Slop temizliği C5: nişan geri bildirimi (slop #39) | 0 |
 | `x/493_yemin.js` | 493 · Yeminli eşsizler · birinci bölüm (ilk 50 mahzen) | 41 |
 | `x/494_kadin_ses.js` | 494 · Kadın sınıfların kayıtlı sesi. 431 Cadı, Rahibe ve Dansçı için hasar, ölüm ve nara seslerini sentezliyordu; | 1 |
