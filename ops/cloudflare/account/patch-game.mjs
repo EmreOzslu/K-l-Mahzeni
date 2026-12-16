@@ -1,3 +1,4 @@
+import {patchDeathRecap020} from './death-recap.mjs';
 import {patchRestSafety019} from './rest-safety.mjs';
 import {patchBossGate018} from './boss-gate.mjs';
 import {patchBossPhase017} from './boss-phase.mjs';
@@ -404,5 +405,6 @@ s=patchHaskRhythm016(s);
 s=patchBossPhase017(s);
 s=patchBossGate018(s);
 s=patchRestSafety019(s);
+s=patchDeathRecap020(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
