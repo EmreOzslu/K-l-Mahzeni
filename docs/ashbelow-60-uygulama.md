@@ -47,3 +47,5 @@
 
 - **21, mevcut becerileri ayırt etme:** Cadı’nın seçili beceri kartında Kıvılcım Oku nişanlı ve mana üreten atış, Zincir Şimşek grup vuruşu olarak ayrılır. Yeni bir beceri ağacı veya hasar değişikliği yok. Türkçe masaüstü ve İngilizce dokunmatik Chromium’da iki mevcut kart ve başka becerilerde işaret çıkmaması doğrulandı.
 - **7, Kıvılcım Yağmuru açıklaması:** Cadı’nın çantasındaki tanımlı turuncu imza eşyası, mevcut Ateş Topu etkisinin yanında Ateş Topu’nun dizilimde olup olmadığını söyler. Oran, hasar veya imza özelliği değiştirilmedi; diğer eşyalar hariç. İki dilde yerel Chromium ile denendi, fiziksel cihaz denenmedi.
+
+- **23, mevcut zırh rolleri:** Gövde zırhının bilgi kutusu, gerçekten taşıdığı ağır fiziksel savunma, hafif kaçınma, enerji kalkanı veya karma savunmayı tek satırda açıklar. Takılı istatistikler, hareket ve sendeleme kuralları değişmedi. Türkçe masaüstü ve İngilizce mobil Chromium’da gerçek eşya seçimi ve eski eylem/sayılar karşılaştırıldı; mobilde iki dışlama testi, var olan bilgi kutusu çakışması nedeniyle doğrudan DOM seçimiyle sınandı. Fiziksel cihaz denenmedi.
