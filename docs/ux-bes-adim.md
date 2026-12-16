@@ -39,3 +39,6 @@ Thyra, can yarının altına düşünce ve elde iksir varsa mevcut hedef kartın
 
 ### 5a. Ortak menü araması
 Kompakt ortak menüde açılabilen sonuçlar önce, tam eşleşen başlıklar bunların başında gelir; mevcut tetikleyiciler ve kilitler aynı kalır. Arama yalnız bir tuşla temizlenir. Geri dönüldüğünde sonuç görünümü korunur; Ayrıntılı HUD eski menüyü kullanır. Türkçe masaüstü ve İngilizce dokunmatik Chromium’da şehir ve mahzen sonuçları, Ayarlar’a gerçek giriş ve Geri ile dönüş doğrulandı.
+
+### Kül Kuyusu: Mahzen seç
+Kor Cephesi’nin görsel dili korunur. Kat numarası 18 px, tıklama/dokunma kartı en az 44 px, açık/kilitli/seçili ayrımı metin ve kontrastla birlikte gösterilir. Dar ekranda kartlar yatay sıkıştırılmak yerine satıra döner. 640×360 ve 851×393 Android Chromium emülasyonu ile 1180×680 masaüstünde gerçek kademe seçimi ve Mahzen 5 inişi, kilitli bölge, 24 kademe ve yerli kontrol noktaları doğrulandı. Fiziksel cihaz ölçümü değildir.

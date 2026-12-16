@@ -1,5 +1,6 @@
 import {patchSteadyRender} from './steady-render.mjs';
 import {patchHitLabelWrites1440} from './hit-label-writes.mjs';
+import {patchReadableWellFloors1452} from './readable-well-floors.mjs';
 import {patchEarlyBalance} from './early-balance.mjs';
 import {patchPickupDistance35} from './pickup-distance.mjs';
 import {patchLightRank33} from './light-rank.mjs';
@@ -358,4 +359,5 @@ s=patchSilhouette25(s);
 s=patchEarlyBalance(s);
 s=patchSteadyRender(s);
 s=patchHitLabelWrites1440(s);
+s=patchReadableWellFloors1452(s);
 fs.writeFileSync(output,s,{flag:'wx'});
