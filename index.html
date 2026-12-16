@@ -74550,15 +74550,16 @@ XTICK.push(dt=>{
   if(r<4&&r>0){E.hum=1;try{if(AU.ctx&&SET.sound){nz(1.1,140,.07,.7,60,'lowpass');tone(49,1.2,'sine',.05,41);}}catch(e){}}}
 });
 
-/* ================= P056 · savaş kanı tehlike kırmızısıyla yarışmasın (anahtar: SET.s628kan) =================
- Mahzende vuruş/ölüm kanı (TEX.blood, ömrü kısa olanlar) koyu kırmızı ve .85-.9 opaklıkla düşüyordu; düşman
- ateş havuzları ve tehlike uyarıları da kırmızı-turuncu. Savaş kanı koyulaştırılır (doku zaten koyu kırmızı; çarpımla
- yalnız kararır, ton kayması yok) ve opaklığı ~%55'e iner, yani kurumuş kan gibi okunur;
- tehlike alanları, yarıçapları ve zamanlamaları aynen kalır. Yalnız beyaz tonlu (renk verilmemiş) kısa ömürlü kan değişir:
- 21_fun2'nin iyileştiren kan gölü (kendi rengi 0x8a0a0a) ve el yapımı katların kalıcı anlatı kanı dokunulmaz. */
+/* ================= P056 · zemindeki kan tehlike kırmızısıyla yarışmasın (anahtar: SET.s628kan) =================
+ Mahzende TEX.blood lekeleri (oda süsü olarak 06_world'ün kalıcı .75 opak lekeleri ve vuruş/ölüm kanı .85-.9) zemin
+ karesinde parlak kırmızı noktalar olarak okunuyor; düşman ateş havuzları ve tehlike uyarıları da kırmızı-turuncu.
+ Bu lekelerin opaklığı yarıya iner; renk, boyut, yer ve tehlike alanlarının hiçbir değeri değişmez. Renk değişikliği
+ denendi: malzeme rengi sonradan beyaza dönüyordu (CI ölçümü), dokunun kendisi koyu kırmızı olduğu için çarpım zaten
+ ton kaydırmıyordu; bırakıldı. Dokunulmayanlar: renk verilmiş kan (21_fun2'nin iyileştiren kan gölü 0x8a0a0a),
+ el yapımı katlar (hand557) ve şehir. */
 {const base=decal;decal=function(tex,x,z,size,col,op,life){
- try{const ZZ=arguments[8]||Z;if(on628('kan')&&ZZ&&ZZ.kind==='dungeon'&&TEX.blood&&TEX.blood.includes(tex)&&col===0xffffff&&life>0&&life<=60){
-  const a=Array.from(arguments);a[4]=0x9a8070;a[5]=(op||1)*.55;return base.apply(this,a);}}catch(e){}
+ try{const ZZ=arguments[8]||Z;if(on628('kan')&&ZZ&&ZZ.kind==='dungeon'&&ZZ.hand557!==1&&TEX.blood&&TEX.blood.includes(tex)&&col===0xffffff){
+  const a=Array.from(arguments);a[5]=(op||1)*.5;return base.apply(this,a);}}catch(e){}
  return base.apply(this,arguments);};}
 
 })();

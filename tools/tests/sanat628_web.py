@@ -110,16 +110,17 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
                 if rm: spot(f'm{f}_orta', *rm)
                 if info['exit']: spot(f'm{f}_cikis', info['exit'][0], info['exit'][1] + 2.5)
-                if f == 4:  # P056: aynı noktaya 3 savaş kanı + 1 düşman ateş havuzu; 628 kan kapalı/açık (main'de ikisi de taban)
-                    sx, sz = info['start']
+                if f == 4:  # P056: aynı tohumla kat yeniden kurulur, 628 kan kapalı/açık; yanına bir düşman ateş havuzu (main'de ikisi de taban)
                     for mod in (False, True):
-                        ev(f"SET.s628kan={'true' if mod else 'false'};(window.K628||[]).forEach(d=>{{Z.group.remove(d.m);const i=Z.decals.indexOf(d);if(i>=0)Z.decals.splice(i,1)}});"
-                           f"window.K628=[[-1.8,.2],[1.6,.6],[.2,-1.6]].map(([a,b],i)=>decal(TEX.blood[i%TEX.blood.length],{sx}+a,{sz}+b,2.4,0xffffff,.88,40));"
-                           f"(window.H628||[]).forEach(h=>{{h.t=0}});window.H628=[hazard({{x:{sx}+.4,z:{sz}-3.6,r:1.3,t:40,s:0,mult:0,own:'e',kind:'fire'}})];true")
+                        ev(f"SET.s628kan={'true' if mod else 'false'};enterFloor(4,{SEED + 4});true")
+                        ready("Z.kind==='dungeon'&&Z.floor===4", 40000)
+                        ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(1500)
+                        sx, sz = ev("[Z.start.x,Z.start.z]")
+                        ev(f"hazard({{x:{sx}+.4,z:{sz}-3.6,r:1.3,t:40,s:0,mult:0,own:'e',kind:'fire'}});true")
+                        print('@@KAN', cls, mod, json.dumps(ev("(()=>{const L=Z.decals.filter(d=>TEX.blood.includes(d.m.material.map));return {n:L.length,op:[...new Set(L.map(d=>+d.m.material.opacity.toFixed(3)))].slice(0,6)}})()")), flush=True)
                         spot('m4_kan_' + ('acik' if mod else 'kapali'), sx, sz)
                         vs = p.viewport_size or {'width': 1280, 'height': 720}
                         emit(f"{cls}_m4_kan_yakin_{'acik' if mod else 'kapali'}", p.screenshot(type='png', clip={'x': vs['width'] * .25, 'y': vs['height'] * .2, 'width': vs['width'] * .5, 'height': vs['height'] * .5}))
-                        print('@@KAN', cls, mod, json.dumps(ev("K628.map(d=>[d.m.material.color.getHexString(),+d.op.toFixed(3)])")), flush=True)
                 if f == 5:  # P057: Kat Lordu mahzeni; mühür çizgisinin dışında kalınır (mühür/boss tetiklenmez)
                     if ev("!!(Z.lord&&!Z.lord.dead)"):
                         ev("bossRoomEnter(Z);true")
