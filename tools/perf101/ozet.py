@@ -26,12 +26,18 @@ if c: print('\nP113 20 çevrim: '+', '.join(f"{k} artış {v['artis']} ({v['5-10
 b=oku('baglam.json')
 if b: print(f"\nP114 bağlam: uzantı {b['uzanti']}, geçti {b['gecti']} · "+'; '.join(f"{s['durum']}: sonra kayıp={s['sonra']['lost']}, çizim {s['sonra']['calls']}, döngü/kare {s['dongu_kare_orani']}, kip {s['sonra']['mode']}" for s in b['adimlar'])+f" · hata {b['hata'][:2]}")
 g=oku('rng.json')
-if g and 'denetim_farki' in g:
-    print(f"\nP127 tohum: denetim (düşük/düşük) oyun alanları aynı: {g['denetim_oyun_ayni']} · yalnız kaliteye bağlı oyun farkı yok: {g['kalite_oyun_ayni']}")
+if g and 'oturum_farki' in g:
+    print(f"\nP127 tohum (2 düşük + 2 yüksek oturum): aynı kalitede oyun alanları aynı: {g['oturum_oyun_ayni']} · kaliteye bağlı oyun farkı yok: {g['kalite_oyun_ayni']}")
     for n in map(str,range(1,6)):
-        print(f"- kat {n}: denetim farkı {','.join(g['denetim_farki'][n]) or 'yok'} · yalnız kalite farkı {','.join(g['yalniz_kaliteye_bagli'][n]) or 'yok'}")
+        print(f"- kat {n}: oturuma bağlı {','.join(g['oturum_farki'][n]) or 'yok'} · yalnız kaliteye bağlı {','.join(g['yalniz_kaliteye_bagli'][n]) or 'yok'}")
 i=oku('girdi.json')
 if i:
     for x in i:
         G=x['girdi'] or {}; k=G.get('kabul') or {}; s=G.get('sunum') or {}
         print(f"\nP119 {x['sinif']}: kabul {k.get('n',0)}, reddedilen {G.get('reddedilen')} · tuş→kabul p50 {f(k,'p50')} p95 {f(k,'p95')} ms · tuş→ilk çizim p50 {f(s,'p50')} p95 {f(s,'p95')} ms")
+z=oku('sizinti.json')
+if z:
+    print("\nP113 dispose edilmeden sahneden çıkanlar (2. çevrimden sonra doğan, 8 çevrim):")
+    for k,n in z['geo'][:12]: print(f"- geo ×{n}: {k}")
+    for k,n in z['tex'][:8]: print(f"- doku ×{n}: {k}")
+

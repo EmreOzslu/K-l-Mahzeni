@@ -131,23 +131,24 @@ IMZA="""(()=>{const h=s=>{let x=2166136261>>>0;for(let i=0;i<s.length;i++){x^=s.
   const a=v.filter(q=>q&&typeof q==='object'&&typeof q.x==='number'&&typeof q.z==='number');if(!a.length)continue;o['n:'+k]=a.length;o['h:'+k]=h(JSON.stringify(a.map(q=>[r(q.x),r(q.z)])));}
  o.start=Z.start?[r(Z.start.x||Z.start[0]||0),r(Z.start.z||Z.start[1]||0)]:null;return JSON.stringify(o);})()"""
 async def rng(pw,html,out):
-    """P127: aynı tohumla iki ayrı düşük kalite oturumu (denetim) ve bir yüksek kalite oturumu.
-    Denetim çiftinde de farklı çıkan alan kaliteye bağlanamaz: oturum/zaman/ilerleme etkisidir."""
+    """P127: aynı tohumla iki düşük ve iki yüksek kalite oturumu. Kaliteye bağlı sayılan fark: her iki düşük/yüksek
+    çiftinde çıkan ve aynı kalitenin iki oturumu arasında çıkmayan alan. Aynı kalitede de değişen alan oturuma bağlıdır."""
     imz={}
-    for ad,q in (('low_a','low'),('low_b','low'),('high','high')):
+    for ad,q in (('low_a','low'),('high_a','high'),('low_b','low'),('high_b','high')):
         async with Oyun(pw,html,ayar={'q':q}) as g:
             imz[ad]={'QL':await g.ev("typeof QL!=='undefined'?QL:null"),'katlar':{}}
             for n in range(1,6):
                 await g.ev(f"(()=>{{enterFloor({n},{9100+n});return 1}})()"); await g.bekle(2000)
                 imz[ad]['katlar'][n]=json.loads(await g.ev(IMZA))
     def fark(x,y):
-        return {n:sorted(k for k in set(imz[x]['katlar'][n])|set(imz[y]['katlar'][n]) if imz[x]['katlar'][n].get(k)!=imz[y]['katlar'][n].get(k)) for n in range(1,6)}
-    den,kal=fark('low_a','low_b'),fark('low_a','high')
+        return {n:set(k for k in set(imz[x]['katlar'][n])|set(imz[y]['katlar'][n]) if imz[x]['katlar'][n].get(k)!=imz[y]['katlar'][n].get(k)) for n in range(1,6)}
+    dl,dh,k1,k2=fark('low_a','low_b'),fark('high_a','high_b'),fark('low_a','high_a'),fark('low_b','high_b')
     oyun=('grid','rooms','enemies','enemyN','start')
-    yalniz_kalite={n:[k for k in kal[n] if k not in den[n]] for n in range(1,6)}
-    rapor={'imza':imz,'denetim_farki':den,'kalite_farki':kal,'yalniz_kaliteye_bagli':yalniz_kalite,
-           'denetim_oyun_ayni':all(not any(k in oyun for k in v) for v in den.values()),
-           'kalite_oyun_ayni':all(not any(k in oyun for k in v) for v in yalniz_kalite.values())}
+    oturum={n:sorted(dl[n]|dh[n]) for n in range(1,6)}
+    kalite={n:sorted((k1[n]&k2[n])-dl[n]-dh[n]) for n in range(1,6)}
+    rapor={'imza':imz,'oturum_farki':oturum,'yalniz_kaliteye_bagli':kalite,
+           'oturum_oyun_ayni':all(not any(k in oyun for k in v) for v in oturum.values()),
+           'kalite_oyun_ayni':all(not any(k in oyun for k in v) for v in kalite.values())}
     yaz(out,'rng.json',rapor); return rapor
 
 async def girdi(pw,html,out):
@@ -168,6 +169,27 @@ async def girdi(pw,html,out):
             R=json.loads(await g.ev("JSON.stringify(window.KO632.stop())"))
             sonuc.append({'sinif':g.sinif,'girdi':R.get('girdi'),'hata':g.errs[:5]})
     yaz(out,'girdi.json',sonuc); return sonuc
+
+IZ="""(()=>{if(window.__iz101)return 1;const Z0={g:new Map(),t:new Map(),dg:new WeakSet(),dt:new WeakSet(),cyc:0};window.__iz101=Z0;
+ const _gd=THREE.BufferGeometry.prototype.dispose;THREE.BufferGeometry.prototype.dispose=function(){Z0.dg.add(this);return _gd.apply(this,arguments)};
+ const _td=THREE.Texture.prototype.dispose;THREE.Texture.prototype.dispose=function(){Z0.dt.add(this);return _td.apply(this,arguments)};
+ const yol=o=>{const a=[];let p=o;for(let i=0;p&&i<4;i++){a.push(p.name||p.type);p=p.parent;}return a.join('<')};
+ (function c(){try{scene.traverse(o=>{if(o.geometry&&!Z0.g.has(o.geometry))Z0.g.set(o.geometry,{k:o.type+'|'+o.geometry.type+'|'+yol(o),c:Z0.cyc});
+  const m=o.material;(Array.isArray(m)?m:m?[m]:[]).forEach(q=>{for(const k in q){const v=q[k];if(v&&v.isTexture&&!Z0.t.has(v))Z0.t.set(v,{k:k+'|'+(v.isCanvasTexture?'canvas':v.isDataTexture?'data':v.image&&v.image.src?'img':'diger')+'|'+(v.image?v.image.width+'x'+v.image.height:'-')+'|'+yol(o),c:Z0.cyc});}});});}catch(e){}
+  requestAnimationFrame(c);})();return 1})()"""
+IZRAP="""JSON.stringify((()=>{const Z0=window.__iz101,cur=new Set(),ct=new Set();scene.traverse(o=>{if(o.geometry)cur.add(o.geometry);const m=o.material;(Array.isArray(m)?m:m?[m]:[]).forEach(q=>{for(const k in q){const v=q[k];if(v&&v.isTexture)ct.add(v);}});});
+ const grp=(M,D,C)=>{const r={};for(const [x,v] of M){if(D.has(x)||C.has(x)||v.c<2||v.c>=Z0.cyc)continue;r[v.k]=(r[v.k]||0)+1;}return Object.entries(r).sort((a,b)=>b[1]-a[1]).slice(0,25);};
+ return{cevrim:Z0.cyc,geo:grp(Z0.g,Z0.dg,cur),tex:grp(Z0.t,Z0.dt,ct)};})())"""
+async def sizinti(pw,html,out):
+    """P113 kaynağı: kale↔zindan çevrimlerinde sahneden çıkıp dispose edilmeyen geometri/doku gruplarını sayar (yalnız tanı)."""
+    async with Oyun(pw,html) as g:
+        await g.ev(IZ)
+        for i in range(8):
+            await g.ev(f"(()=>{{window.__iz101.cyc={i};enterFloor({1+i%5},{700+i});return 1}})()"); await g.bekle(3000)
+            await g.ev("(()=>{goTown();return 1})()"); await g.bekle(3000)
+        await g.bekle(2000)
+        r=json.loads(await g.ev(IZRAP)); r['bilgi']=await g.info(); r['hata']=g.errs[:5]
+    yaz(out,'sizinti.json',r); return r
 
 async def main():
     html_src,out=sys.argv[1],sys.argv[2]; os.makedirs(out,exist_ok=True)
