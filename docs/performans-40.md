@@ -137,3 +137,6 @@ Görüş sınırının açıkça dışında kalan sıradan düşmanların uzakl�
 
 ### Bölge yüklemede iki hazırlık taraması birleşti
 Yükleme kartına ait shader hazırlığı, gizlilik ve kamera sınırı bayraklarını aynı sahne geçişinde geçici olarak değiştirir. Doku taraması, derleme ve ilk çizim sırası aynıdır; hata olursa bayraklar geri gelir. Yerel Chromium’da aynı sahne üzerinde, iki sınıf × Kale/Mahzen 1 × normal/derleme hatası olmak üzere 8 karşılaştırma geçti. Mahzen 1’de normal hazırlık ve doku taramasındaki nesne ziyaretleri 8.637 → 5.758, Şövalye’nin Kale’sinde 5.007 → 3.338. Sayaçlar kontrollü derleyici/çizici ile alındı; yükleme saniyesi, GPU veya FPS ölçümü değildir.
+
+### Totem ve yoldaşlar: açıkça menzil dışı hedeflerde kök yok
+İki hedef seçicisinde yalnız eksenlerden biri mevcut menzili aşıyorsa pahalı uzaklık kökü atlanır. Yakın adayda özgün uzaklık, eşitlik sırası, görünürlük, oyuncu hedefi, boss ve takım dizilimi ağırlıkları değişmez. Yerel Mahzen 1’de 139 düşmanlı, çoğu menzil dışında olan stres sahnesinde iki sınıfta 150’şer gerçek totem/yoldaş güncellemesi: hedef aramalarındaki kökler toplam 8.256 → 72, seçilen düşman nesneleri birebir aynı. Ayrıca 1.332 doğrudan seçim ve 36.000 sayısal sınır senaryosunda eşdeğerlik doğrulandı. Bu seçiciye özel CPU işlem sayısı; fiziksel FPS ölçümü değil.
