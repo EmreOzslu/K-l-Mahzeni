@@ -134,3 +134,6 @@ Grafik yöneticisi hem boyutu hem DPR’yi aynı uygulamada değiştirirken r147
 
 ### Uzak sıradan düşmanlar: görünürlük çevresinin dışında kök hesabı yok
 Görüş sınırının açıkça dışında kalan sıradan düşmanların uzaklık kökü hesaplanmıyor. Eşik çevresi, mevcut eksen reddi ve boss yolu aynen korunur. Mahzen 1’in yerel Chromium yük testinde 139 düşmanla 192 kare boyunca, iki sınıfta gözlenen uzaklık kökü çağrısı 18.720 → 8.807 oldu; görünürlük, konumlar, can, etkileşim ve yapay zekâ örnek izi eşleşti. 45.056 sayısal sınır ve boss denemesinde karar farkı yok. 3B çizim kapalı kontrollü testtir; gerçek FPS ölçümü değildir.
+
+### Bölge yüklemede iki hazırlık taraması birleşti
+Yükleme kartına ait shader hazırlığı, gizlilik ve kamera sınırı bayraklarını aynı sahne geçişinde geçici olarak değiştirir. Doku taraması, derleme ve ilk çizim sırası aynıdır; hata olursa bayraklar geri gelir. Yerel Chromium’da aynı sahne üzerinde, iki sınıf × Kale/Mahzen 1 × normal/derleme hatası olmak üzere 8 karşılaştırma geçti. Mahzen 1’de normal hazırlık ve doku taramasındaki nesne ziyaretleri 8.637 → 5.758, Şövalye’nin Kale’sinde 5.007 → 3.338. Sayaçlar kontrollü derleyici/çizici ile alındı; yükleme saniyesi, GPU veya FPS ölçümü değildir.
