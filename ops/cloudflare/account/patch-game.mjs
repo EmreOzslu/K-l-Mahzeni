@@ -1,3 +1,4 @@
+import {patchTruthfulLoot6050} from './loot-copy.mjs';
 import {patchNoticePriority046} from './notice-priority.mjs';
 import {patchGamepadNeutral045} from './gamepad-neutral.mjs';
 import {patchWellLockHelp044} from './well-lock-help.mjs';
@@ -442,5 +443,6 @@ s=patchCoveredFirstFrame043(s);
 s=patchWellLockHelp044(s);
 s=patchGamepadNeutral045(s);
 s=patchNoticePriority046(s);
+s=patchTruthfulLoot6050(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
