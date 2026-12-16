@@ -1,3 +1,4 @@
+import {patchPackRoles011} from './pack-roles.mjs';
 import {patchStarterRhythm010} from './starter-rhythm.mjs';
 import {patchTargetResistance009} from './target-resistance.mjs';
 import {patchInputIntent008} from './input-intent.mjs';
@@ -386,5 +387,6 @@ s=patchSkillEconomy007(s);
 s=patchInputIntent008(s);
 s=patchTargetResistance009(s);
 s=patchStarterRhythm010(s);
+s=patchPackRoles011(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 

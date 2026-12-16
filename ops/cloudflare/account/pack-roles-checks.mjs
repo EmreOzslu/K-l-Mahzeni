@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {ashEnemyRole011 as role,ashPackDecision011 as admit} from './pack-roles.mjs';
+assert.deepEqual(['melee','flank','leaper','blink','slammer','charger','summoner','exploder'].map(ai=>role({ai})),[0,0,0,0,2,2,3,-1]);
+assert.equal(role({ai:'ranged',bow:1}),1);
+assert.equal(role({ai:'ranged'}),3);
+assert.equal(admit(1,null,1,.32),false);
+assert.equal(admit(1,null,1.33,.32),true);
+assert.equal(admit(1,.45,1.1,.46),false);
+assert.equal(admit(1,.45,1.19,.46),true);
+console.log('PASS role classification and bounded attack admission spacing');
