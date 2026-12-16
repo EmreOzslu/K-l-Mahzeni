@@ -1,3 +1,4 @@
+import {patchTargetResistance009} from './target-resistance.mjs';
 import {patchInputIntent008} from './input-intent.mjs';
 import {patchSkillEconomy007} from './skill-economy.mjs';
 import {patchShieldLane006} from './shield-lane.mjs';
@@ -382,5 +383,6 @@ s=patchChainTarget005(s);
 s=patchShieldLane006(s);
 s=patchSkillEconomy007(s);
 s=patchInputIntent008(s);
+s=patchTargetResistance009(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
