@@ -1,3 +1,4 @@
+import {patchFloor2Routes022} from './floor2-routes.mjs';
 import {patchThyraContact021} from './thyra-contact.mjs';
 import {patchDeathRecap020} from './death-recap.mjs';
 import {patchRestSafety019} from './rest-safety.mjs';
@@ -408,5 +409,6 @@ s=patchBossGate018(s);
 s=patchRestSafety019(s);
 s=patchDeathRecap020(s);
 s=patchThyraContact021(s);
+s=patchFloor2Routes022(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
