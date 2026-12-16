@@ -134,3 +134,6 @@ Mahzen 4’te mevcut güvenli oda sofrası yerleştirilebildiyse, iki tasın yan
 
 ### UX ek adımı: Köz Arşivi’nde kayıtlı karakterler önde
 Kayıtlı karakterler özgün yuva numaralarıyla önce görünür. Boş yuvaların tamamı, sayısını gösteren açılır başlık altında; hızlı Yeni Karakter mevcut ilk boş yuvaya gider. Kilitli sınıfın kaydı silinmez veya oynanabilir olmaz. 0/3/16 dolu yuvayla Türkçe 640×360 Android Chromium emülasyonu ve İngilizce masaüstü karşılaştırıldı. Üç dolu yuvada görünür kart 16→3, mobil listenin içerik yüksekliği 875→432 CSS px. Yuva 9 özel olarak seçilebildi, mevcut karakter seçimi/oyna hedefi doğru kaldı ve yerel kayıt dosyaları değişmedi. Fiziksel cihaz doğrulanmadı.
+
+### 4a. Mahzen 2: Yarık Köprüsü’nü okumak
+Mahzen 2’de mevcut iki yarık durgun koyu su olarak ayrışır, ortadaki kuru tahta şerit görünür kalır. İki mevcut yüzeyde aynı 64×32 statik doku; ışık, yeni çizim geçişi, animasyon, harita veya çarpışma eklenmez. Aynı tohumlu Türkçe Cadı Android Chromium (740×390) ve Şövalye masaüstünde (1120×680), iki yönde gerçek hareket yolu ve iki yan yarığın çarpışması, harita A* rotası, Gisli, sandık ve çıkış karşılaştırıldı; kasabada ve Mahzen 1’de yeni görsel yok. Fiziksel cihaz veya uzak parti testi değil. Bu yalnızca Mahzen 2 görsel okuma pilotudur; beş mahzenin tamamı ve yeni hareket kuralları açık.
