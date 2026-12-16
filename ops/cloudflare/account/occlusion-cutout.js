@@ -50,6 +50,7 @@ if(ashCutZY.y>0.10 && ashCutZY.z>0.18 && ashCutZY.x<ashCutDepth){
    root.traverse(o=>{
     if(!o.isMesh||o.isSkinnedMesh||o.userData.noAshCut||!o.geometry||
        (o.geometry.parameters?.height===.6&&o.geometry.parameters?.width===1))return;
+    if(ashMerged.has(o)){o.userData.ashCutDeferred=true;return;}
     if(Array.isArray(o.material))o.material=o.material.map(material);else o.material=material(o.material);
    });
   }
@@ -77,7 +78,7 @@ if(ashCutZY.y>0.10 && ashCutZY.z>0.18 && ashCutZY.x<ashCutDepth){
   // Radius relative to viewport height, not width: same physical shape in landscape.
   windowUV.value.set(ndc.x,ndc.y,aspect/(ry*.88),1/ry);
  }
- return {tick};
+ return {tick,material};
 })();
 {
  const before=scene.onBeforeRender;
