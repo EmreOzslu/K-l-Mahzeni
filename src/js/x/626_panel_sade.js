@@ -19,8 +19,8 @@ queueMicrotask(()=>{
  ${sc} .row>button:first-of-type,${sc} .row>.btn:first-of-type{margin-left:auto}
  ${sc} .row.gp25>.row>button:first-of-type{margin-left:0}
  ${sc} :is(.clw,.li)>.sub{flex-basis:100%}
- body.kh626 ${S} #pBody:not(:has(#hq26:not(:placeholder-shown))) .hk26.g27{display:none}
- body.kh626 ${S} #pBody:not(:has(#hq26:not(:placeholder-shown))) .hc26:not(:has(.hk26:not(.g27))){display:none}
+ html body.kh626 #panel#panel:not(#x626) #pBody:not(:has(#hq26:not(:placeholder-shown))) .hk26.g27{display:none}
+ html body.kh626 #panel#panel:not(#x626) #pBody:not(:has(#hq26:not(:placeholder-shown))) .hc26:not(:has(.hk26:not(.g27))){display:none}
  ${S} #pBody:has(#hq26:not(:placeholder-shown)) .kt626{display:none}
  ${S} #pBody .kt626{display:block;width:100%;margin:8px 0 4px;min-height:40px;text-align:center;opacity:.85}
  `;
