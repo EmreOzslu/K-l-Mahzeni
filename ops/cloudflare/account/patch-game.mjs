@@ -1,3 +1,4 @@
+import {patchCorridorFinisher13} from './corridor-finisher-6013.mjs';
 import {patchTruthfulLoot6050} from './loot-copy-6050a.mjs';
 import {patchNoticePriority046} from './notice-priority.mjs';
 import {patchGamepadNeutral045} from './gamepad-neutral.mjs';
@@ -444,5 +445,6 @@ s=patchWellLockHelp044(s);
 s=patchGamepadNeutral045(s);
 s=patchNoticePriority046(s);
 s=patchTruthfulLoot6050(s);
+s=patchCorridorFinisher13(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
