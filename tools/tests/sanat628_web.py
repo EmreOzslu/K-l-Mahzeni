@@ -125,6 +125,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                            const a=acc[k]||(acc[k]={n:0,y:0});a.n++;a.y+=h.point.y;}
                           return Object.entries(acc).sort((a,b)=>b[1].n-a[1].n).slice(0,8).map(([k,a])=>k+' n='+a.n+' y='+(a.y/a.n).toFixed(2));}catch(e){return 'hata '+e}})()'''
                         print('@@RAY', f, json.dumps(ev(RAY), ensure_ascii=False), flush=True)
+                        GIZ = "(v=>{const c=ACTMAT[Z.act]&&ACTMAT[Z.act].cap;let n=0;scene.traverse(o=>{if(o.material===c){o.visible=v;n++;}});return n;})"
+                        print('@@GIZLI', f, ev(GIZ + "(false)"), flush=True)  # tanı: üst taşlar tamamen gizli
+                        spot(f'd{f}_duvar_gizli', *info['start']); ev(GIZ + "(true)")
                     if f in (8, 20, 27, 41):  # P059 duvar üstü: aynı sahnede yalnız üst taş örnek rengi
                         for mod in (False, True):
                             dv = ev(f"(SET.s628duvar={'true' if mod else 'false'},window.__s628&&__s628.duvar?__s628.duvar({'true' if mod else 'false'}):null)")

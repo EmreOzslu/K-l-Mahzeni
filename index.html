@@ -74584,21 +74584,18 @@ window.__s628={derinMood:(f,seed,ac)=>{const L=(ac&&derinSet628(f))||MOODS;retur
 
 /* ================= P059 (kısmi) · duvar üstü taşları koyulaşır (anahtar: SET.s628duvar) =================
  Taban (CI 49836309058): mahzenlerde duvar üstleri karanlık zeminde en parlak yüzey, krem görünüyor. Kaynak 06_world: üst
- taşlar ayrı bir InstancedMesh (ACTMAT[act].cap), açık renk doku + sıcak öz ışık 0x1a1410 + tepeden gelen ışığa bakan düz
- yüzey. 524 aynı örnek renklerine kendi çarpanını uygular; burada da yalnız örnek rengi çarpılır (sıra fark etmez),
- paylaşılan malzemeye, dokuya, ışığa, duvar gövdesine dokunulmaz. Kapatınca çarpan geri bölünür. Kasaba, açık hava ve dünya hariç. */
-const DV628={k:.6};
-function duvarMesh628(z){const M=typeof ACTMAT!=='undefined'&&ACTMAT[z.act];if(!M||!M.cap||!z.group)return [];
- return z.group.children.filter(o=>o.isInstancedMesh&&o.instanceColor&&o.material===M.cap);}
-function duvar628(z,ac){const hedef=ac?DV628.k:1,eski=z.s628dk||1;if(hedef===eski)return 0;const r=hedef/eski;let n=0;
- for(const o of duvarMesh628(z)){const a=o.instanceColor.array;for(let i=0;i<o.count*3;i++)a[i]*=r;o.instanceColor.needsUpdate=true;n+=o.count;}
- z.s628dk=hedef;return n;}
-XTICK.push(()=>{const z=Z;if(!z||z.kind!=='dungeon'||z.world||(ACTS[z.act]&&ACTS[z.act].outdoor))return;
- const ac=on628('duvar');if((z.s628dk||1)!==(ac?DV628.k:1))try{duvar628(z,ac);}catch(e){z.s628dk=ac?DV628.k:1;}});
-window.__s628.duvar=(ac)=>{const z=Z;if(!z)return null;const n=duvar628(z,ac);const m=duvarMesh628(z);const M=ACTMAT[z.act];
- return {n,mesh:m.length,adet:m.reduce((s,o)=>s+o.count,0),k:z.s628dk||1,renk:M&&M.cap?M.cap.color.getHexString():null,
-  oz:M&&M.cap&&M.cap.emissive?M.cap.emissive.getHexString():null,doku:!!(M&&M.cap&&M.cap.map),kk:!!z.kk134,
-  ornek:m[0]?Array.from(m[0].instanceColor.array.slice(0,3)).map(v=>+v.toFixed(2)):null};};
+ taşlar ayrı katman (ACTMAT[act].cap; 99zzz_perf12 bunları parçalara böler), açık renk doku + sıcak öz ışık 0x1a1410 +
+ tepeden gelen ışığa bakan düz yüzey. İlk deneme (7371c19) örnek rengini çarptı, sayı değişti ama karede fark çıkmadı;
+ burada üst taş malzemesinin rengi ve öz ışığı çarpılır. Malzeme bölüme (act) özgü ve yalnız mahzenlerde kullanılıyor;
+ kasaba, açık hava ve dünya hariç. Kapatınca kayıtlı taban renge döner. Doku, ışık, duvar gövdesi değişmez. */
+const DV628={k:.55};
+function duvar628(z,ac){const M=typeof ACTMAT!=='undefined'&&ACTMAT[z.act];const m=M&&M.cap;if(!m||!m.color)return null;const u=m.userData;
+ const k=ac?DV628.k:1;if(u.s628k===k&&m.color.getHex()===u.s628c)return m;
+ if(u.s628c==null||m.color.getHex()!==u.s628c){u.s628b=m.color.getHex();u.s628e=m.emissive?m.emissive.getHex():0;}
+ m.color.setHex(u.s628b).multiplyScalar(k);if(m.emissive)m.emissive.setHex(u.s628e).multiplyScalar(k);u.s628k=k;u.s628c=m.color.getHex();return m;}
+XTICK.push(()=>{const z=Z;if(!z||z.kind!=='dungeon'||z.world||(ACTS[z.act]&&ACTS[z.act].outdoor))return;try{duvar628(z,on628('duvar'));}catch(e){}});
+window.__s628.duvar=(ac)=>{const z=Z;if(!z)return null;const m=duvar628(z,ac);
+ return m?{k:m.userData.s628k,renk:m.color.getHexString(),taban:(m.userData.s628b||0).toString(16),oz:m.emissive?m.emissive.getHexString():null,tip:m.type}:null;};
 
 /* ===== 632 · Kare süresi tezgâhı (P101, P103, P108, P113, P119, P123, P124, P144) =====
  Varsayılan KAPALI: kapalıyken kare başına iş yok, sarmalayıcı yok, dinleyici yok. Açmak: adres ?kare (oyuna girince 15 sn ölçer, CSV indirir)
