@@ -105,12 +105,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         ev(f"{'' if mod is None else 'SET.s628derin=' + ('true' if mod else 'false') + ';'}enterFloor({f},{SEED + f});true")
                         ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
                         ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2200)
+                        ev("applyEnv(Z);if(typeof LB10!=='undefined'){LB10.t=1;LB10.old=null};true")  # render boşta olduğu için 99f_light10 geçişi bir önceki katta asılı kalıyordu
                         info = ev("({tema:Z.reg9&&Z.reg9.T?Z.reg9.T.n:null,biyom:(typeof biomeOf==='function'&&biomeOf(Z))?biomeOf(Z).n:null,lay:Z.layout||null,big:!!Z.big9,mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),hemi:hemi.color.getHexString(),hi:+hemi.intensity.toFixed(2),start:[+Z.start.x.toFixed(1),+Z.start.z.toFixed(1)],mobs:(Z.enemies||[]).length})")
                         info['derin628'] = mod
                         print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
-                        spot(f'd{f}_giris{ek}', *info['start'])
                         rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
-                        if rm: spot(f'd{f}_orta{ek}', *rm)
+                        if rm: spot(f'd{f}_orta{ek}', *rm)  # ilk kare kat geçiş karartmasına denk geliyordu; orta önce
+                        spot(f'd{f}_giris{ek}', *info['start'])
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
                 ev(f"enterFloor({f},{SEED + f});true")
