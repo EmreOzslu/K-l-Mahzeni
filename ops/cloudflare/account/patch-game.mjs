@@ -1,3 +1,4 @@
+import {patchYarmaOpening001} from './yarma-opening.mjs';
 import {patchCloudCanonical} from './canonical-game.mjs';
 import {patchCombatBalance642} from './combat-balance.mjs';
 import {patchSteadyRender} from './steady-render.mjs';
@@ -366,5 +367,6 @@ s=patchReadableWellFloors1452(s);
 s=patchLoadingArtCss1452(patchLoadingArt1452(s));
 s=patchCombatBalance642(s);
 s=patchCloudCanonical(s);
+s=patchYarmaOpening001(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
