@@ -99,7 +99,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
                 if rm: spot('m3_sisli', *rm)
             if cls == 'sovalye' and (not ONLY or 'd' in ONLY.split(',')):  # P058-060 taban: derin katların sessiz kareleri
-                for f in (8, 12, 20, 27, 34, 41, 49):
+                for f in (8, 12, 20, 27, 34, 37, 41, 45, 49):
                     ev(f"SET.s628derin=true;enterFloor({f},{SEED + f});true")
                     ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
                     ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2200)
@@ -110,7 +110,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     if rm: spot(f'd{f}_orta', *rm)  # kat geçişinden sonraki ilk kare kararıyor; bu kare atılabilir
                     for mod in ((False, True) if f > 30 else (None,)):  # 31+ : aynı sahnede 628 derin kapalı/açık, yalnız ortam yeniden uygulanır
                         ek = '' if mod is None else ('_acik' if mod else '_kapali')
-                        if mod is not None: ev(f"SET.s628derin={'true' if mod else 'false'};" + ENV)
+                        if mod is not None: ev(f"if(window.__s628)Z.mood=__s628.derinMood(Z.floor,Z.seed,{'true' if mod else 'false'});" + ENV)  # aynı sahne, yalnız ruh hali seçimi
                         info = ev(INF); info['derin628'] = mod
                         print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
                         spot(f'd{f}_giris{ek}', *info['start'])
