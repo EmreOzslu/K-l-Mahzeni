@@ -1,3 +1,4 @@
+import {patchLoadoutConfirmation033} from './loadout-confirmation.mjs';
 import {patchForgeQuote032} from './forge-quote.mjs';
 import {patchGearSlotVisuals031} from './gear-slot-visuals.mjs';
 import {patchGearArchetypes030} from './gear-archetypes.mjs';
@@ -426,5 +427,6 @@ s=patchBossIdentity028(s);
 s=patchGearArchetypes030(s);
 s=patchGearSlotVisuals031(s);
 s=patchForgeQuote032(s);
+s=patchLoadoutConfirmation033(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
