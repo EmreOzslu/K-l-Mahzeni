@@ -119,3 +119,6 @@ Demirci ve çantadaki toplu söküm ile Tezgâh’ta kopya eşsiz eritme, iki me
 
 ### 50b. Kül Yükü: nadirlik ve dönüş ödülü ayrı
 Kül Yükü’nün HUD metni artık eşya adedine yüzdesel artış vaat etmiyor. Mevcut mekanik daha nadir düşüş olasılığını etkiliyor. Gerçek Mahzen 4 Dinlenme Taşı’nın zaten açık olan “Bir kat daha?” kararında, yeterli yük varsa kasabada alınacak Ocak ödülü (altın ve malzemeler) tam miktarıyla görünür; dönüş yükü sıfırlar. Önizleme ve ödeme aynı formülü kullanır. Ekipman istatistikleri, düşüş hesabı ve ödül bedeli değişmez; yarım kalan portal hiçbir şey ödemiyor. Şövalye ve Cadı’da kontrollü yerel tarayıcı provasında mevcut çıkış, hareketle iptal ve gerçek dönüş karşılaştırıldı.
+
+### 20a. Kazıcı İni’nin biten rayları
+Mahzen 2’nin zaten yürünebilen isteğe bağlı kuzeybatı kör köşesinde, iki yıpranmış ray ve kırık tahkimat taş duvarın dibinde biter. Gerçek bir yeni koridor, oda, ödül veya etkileşim değildir. Karo, çarpışma, görüş, Gisli, ana çıkış ve sandık kuralları değişmedi; yeni/eskide aynı harita kullanılır. Yerel Şövalye ve Android emülasyonlu Cadı’da girip geri yürümek, görünüm ve mevcut çıkış karşılaştırıldı. Ayrı bir yeni geçidin karoları, farklı sürümlerin aynı parti odasına girebilmesi nedeniyle yayımlanmadı.
