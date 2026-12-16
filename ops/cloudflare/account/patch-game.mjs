@@ -1,4 +1,4 @@
-import {patchTruthfulLoot6050} from './loot-copy.mjs';
+import {patchTruthfulLoot6050} from './loot-copy-6050a.mjs';
 import {patchNoticePriority046} from './notice-priority.mjs';
 import {patchGamepadNeutral045} from './gamepad-neutral.mjs';
 import {patchWellLockHelp044} from './well-lock-help.mjs';
