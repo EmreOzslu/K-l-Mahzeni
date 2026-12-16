@@ -1,3 +1,4 @@
+import {patchSkillEconomy007} from './skill-economy.mjs';
 import {patchShieldLane006} from './shield-lane.mjs';
 import {patchChainTarget005} from './chain-target.mjs';
 import {patchFrostExit004} from './frost-exit.mjs';
@@ -378,5 +379,6 @@ s=patchFireballCenter003(s);
 s=patchFrostExit004(s);
 s=patchChainTarget005(s);
 s=patchShieldLane006(s);
+s=patchSkillEconomy007(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
