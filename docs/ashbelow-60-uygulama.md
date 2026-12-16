@@ -125,3 +125,6 @@ Mahzen 2’nin zaten yürünebilen isteğe bağlı kuzeybatı kör köşesinde, 
 
 ### 47b. Dinlenme Taşı’nda mevcut iki profile geç
 Mahzen 4’te gerçek güvenli odada, otururken Eşyalar sekmesinden iki mevcut kasaba profili incelenip ayrı onayla uygulanır. Eşya, beceri ve izinli pasif değişimi tek işlem olarak yapılır. Yakın kavga, eksik eşya, dolu çanta, değişmiş puan bütçesi veya kayıt hatasında uygulanmaz; ücretli pasif sıfırlama sınırı aşılmaz, aura ve yeminler değiştirilmez. Kayıt şeması veya iki profilin içeriği değişmedi. Şövalye masaüstü ve Cadı dokunmatik Chromium’da gerçek taş etkileşimi, ekipman görünümü, beceri ve istatistik, zorlanan kayıt/HUD hataları ve kayıp olmadan yerel kayıt doğrulandı. Canlı hesap, fiziksel telefon ve APK test edilmedi.
+
+### UX ek adımı: Kül Kuyusu’nun yürünebilen girişi
+Kasabada kuyunun asıl simgesi merkezde kalır. Noktalı rota ve yön halkası kapalı kuyu ağzına değil mevcut güney sahanlığına götürür. Etkileşim menziline girilince iz kapanır; hızlı menü, kuyuyla etkileşip Dünya Kademesi seçmeyi söyler. Yerel masaüstü ve Android Chromium emülasyonunda iki sınıf, dışarıda beş yaklaşım ve menzilde iki konum karşılaştırıldı; mevcut kuyu etkileşimi, harita karoları ve mahzen kuralları korunur.
