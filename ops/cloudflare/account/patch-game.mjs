@@ -1,3 +1,4 @@
+import {patchHaskFlank} from "./hask-flank.mjs";
 import {patchGuardBreach} from "./guard-breach.mjs";
 import {patchCastRelease44} from "./cast-release.mjs";
 import {patchSkillBuffer631} from "./skill-buffer.mjs";
@@ -223,4 +224,5 @@ const earlyStaffGesture631='if(staff&&ready(q)){';
 if(s.split(earlyStaffGesture631).length!==2)throw new Error('Staff aim gesture hook changed');
 s=s.replace(earlyStaffGesture631,'if(staff&&i===0&&ready(q)){');
 s=patchGuardBreach(s);
+s=patchHaskFlank(s);
 fs.writeFileSync(output,patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))))),{flag:'wx'});
