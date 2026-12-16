@@ -128,3 +128,6 @@ Mahzen 4’te gerçek güvenli odada, otururken Eşyalar sekmesinden iki mevcut 
 
 ### UX ek adımı: Kül Kuyusu’nun yürünebilen girişi
 Kasabada kuyunun asıl simgesi merkezde kalır. Noktalı rota ve yön halkası kapalı kuyu ağzına değil mevcut güney sahanlığına götürür. Etkileşim menziline girilince iz kapanır; hızlı menü, kuyuyla etkileşip Dünya Kademesi seçmeyi söyler. Yerel masaüstü ve Android Chromium emülasyonunda iki sınıf, dışarıda beş yaklaşım ve menzilde iki konum karşılaştırıldı; mevcut kuyu etkileşimi, harita karoları ve mahzen kuralları korunur.
+
+### 19b. Sessiz sofrada sıradaki yolcuya not
+Mahzen 4’te mevcut güvenli oda sofrası yerleştirilebildiyse, iki tasın yanına kısa bir mektup eklenir. Tam metin yalnız Dinlenme Taşı defterinin mevcut Lore sekmesinde görünür. Yeni panel, görev, tıklama, geçiş, ışık veya kayıt yok. Farklı duvar yüzeylerinde güvenilir biçimde görünmeyen deneme yayınlanmadı; mektup sofranın üstünde. Mobil emülasyonda iki doğal kamera açısı, Türkçe Cadı ve İngilizce Şövalye’de dinlenme, tab değiştirme, kalkma ve düşman yakınlığı reddi karşılaştırıldı. Fiziksel cihaz ve damlama sesi bu adımın dışında.
