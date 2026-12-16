@@ -1,6 +1,12 @@
+import {readFileSync} from 'node:fs';
 export function patchLandscapeBag(s) {
  const end='</head>';
  if(s.split(end).length!==2||s.includes('ashTouchBagGrid')||!s.includes('grid-template-areas:"srch arm bar" "doll bag bag"'))throw Error('Expected native landscape bag layout');
+ const read=name=>readFileSync(new URL(name,import.meta.url),"utf8");
+ const insert=(key,code)=>{const i=s.indexOf(key);if(i<0||s.indexOf(key,i+1)>=0)throw Error("inventory stage anchor: "+key);s=s.slice(0,i+key.length)+code+s.slice(i+key.length);};
+ insert("const renderer=renderBoot03;", "\n"+read("./inventory-stage.js")+"\n");
+ insert("if(compare&&acts)acts.after(compare);","\n  ashWardrobe.mount(doll);");
+ insert("TRACE271.frame(r,last);","if(PANEL==='inv'&&cam===camera)ashWardrobe.frame(r);");
  return s.replace(end,`<style id="ashTouchBagGrid">
 @media (pointer:coarse) and (orientation:landscape) and (max-height:540px){
  html body.duz593:not(.hud-pc) #panel[data-k02="inv"]>#pBody{
@@ -24,5 +30,6 @@ export function patchLandscapeBag(s) {
   clear:both;
  }
 }
+${read("./inventory-stage.css")}
 </style>`+end);
 }
