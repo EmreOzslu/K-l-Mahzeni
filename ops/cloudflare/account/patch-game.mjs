@@ -1,3 +1,5 @@
+import {patchMineTide} from "./mine-tide.mjs";
+import {patchForkSign5} from "./fork-sign.mjs";
 import {patchChapelBrazier14} from "./chapel-brazier.mjs";
 import {patchGatehouseCover} from "./gatehouse-cover.mjs";
 import {patchOffscreenDanger} from "./offscreen-danger.mjs";
@@ -236,4 +238,6 @@ s=patchExitRoute55(s);
 s=patchOffscreenDanger(s);
 s=patchGatehouseCover(s);
 s=patchChapelBrazier14(s);
+s=patchForkSign5(s);
+s=patchMineTide(s);
 fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))))))),{flag:'wx'});
