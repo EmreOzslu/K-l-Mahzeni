@@ -1,237 +1,82 @@
-/* Brorest • Kalenin sabah ışığı. Only paint and type, never geometry.
-   A named layer gives theme declarations priority over legacy unlayered
-   !important paint, including panel styles mounted after boot. */
-@layer brorestPanels {
- :where(#panel,#rest457,#rcO,#rcV,#cmdO,#map114,#kmnew,#s1intro,#sfres,
- #dly5,#ex77,#atl7,#kdx15,#accO,#drw10,#kmBrorestPlayers,#kmCloudSaveDialog,
- #slotO,#createO,#deadO,#boonO,#oz121,#rm119,#qm122,#at73,#dlg,#halk29,
- #conf5,#revB,.modal,.mdl){
-  --br-paper:#fff2d7;--br-quiet:#d1dedb;--br-gold:#f3d198;--br-mint:#abefe0;
-  --br-edge:#b8a27b;--br-fine:#738788;--br-low:#192c34;
-  --br-copy:system-ui,-apple-system,"Segoe UI",sans-serif;
-  --br-head:Cinzel,KMCinzel,Georgia,serif;
-  --br-fill:radial-gradient(ellipse at 10% 0%,#54828555,transparent 62%),linear-gradient(135deg,#263f49,#1b303b 69%,#26353c);
-  --br-tile:linear-gradient(115deg,#3c565e,#2b424d 74%,#2b3e48);
-  --br-inlay:inset 0 1px #ffffeb24,inset 0 -1px #12222999;
-  --br-seal:linear-gradient(110deg,#356662,#265451 72%,#2d5352);
-  --br-band:linear-gradient(95deg,#24434a 1%,#23414be8 43%,#243947b8 80%,#233741ed),url(assets/ui/esik.webp) 65% 38%/cover;
-  --br-rule:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 12' fill='none' stroke='%23e7c790' stroke-width='.85'%3E%3Cpath d='M0 6H59L65 1L70 6L75 1L81 6H140M59 6L65 11L70 6L75 11L81 6M40 6L53 3L58 6L53 9Z M100 6L87 3L82 6L87 9Z'/%3E%3Cpath d='M70 1L74 6L70 11L66 6Z' fill='%2394d9c4'/%3E%3C/svg%3E");
-  --br-cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' fill='none' stroke='%23e0c18a' stroke-width='1'%3E%3Cpath d='M1 70V17L17 1H70M1 31L8 24V8H24L31 1M5 18L18 5M1 41L4 37L1 33M41 1L37 4L33 1'/%3E%3Cpath d='M1 1H8L1 8Z' fill='%238dd8c6'/%3E%3C/svg%3E");
-  --dim:var(--br-quiet);--ink:var(--br-paper);--line:var(--br-fine);
-  --brs0:var(--br-edge);--brs1:#debd89;--brs2:var(--br-gold);--tq2:var(--br-mint);
-  --ka-ivory:var(--br-paper);--ka-dim:var(--br-quiet);--ka-line:var(--br-edge);
-  --br-corner:clamp(32px,6vmin,68px);
-  scrollbar-color:#c7b38e #1e343d;accent-color:#91d8c8
+/* Keep the original Köz Arşivi palette, painted surfaces and class art.
+   Use only the existing copper and brass tokens for ornamental details. */
+@layer brorestDetail {
+ /* One fine inner rule instead of stacked bevels. Scale down the original engravings. */
+ :is(#panel:not(.well626),#rest457,#slotO>.slotArchive,#createO>.cl,#createO>.cr,
+ #deadO>div,#boonO>.bo-t,#rcO>:is(.rcw,.rcCard,.rcbox,.panel,.y18m,.ct63,.sv80,.kb70),
+ #rcV>.rcw,#cmdO>.cw,#map114>.m114,#kmnew>.in,#s1intro>.in,#sfres>.in,
+ #dly5>.in,#ex77>.in,#atl7>div,#accO>div,#oz121>.oz121c,#kmCloudSaveDialog[open]>form){
+  --ka-size:clamp(26px,4.6vmin,48px)!important;
+  --ka-inset:4px!important;
+  box-shadow:inset 0 0 0 3px #120c09,inset 0 0 0 4px #68452b,0 10px 26px #0006!important
  }
- /* The same brass mounting on every window. No overlays above the controls. */
- :is(#panel,#rest457,#rcO>div,#rcV>.rcw,#cmdO>.cw,#map114>.m114,
- #kmnew>.in,#s1intro>.in,#sfres>.in,#dly5>.in,#ex77>.in,#atl7>div,#kdx15,
- #accO>div,#drw10,#kmBrorestPlayers,#kmCloudSaveDialog[open]>form,#slotO>.slotArchive,
- #createO>.cl,#createO>.cr,#deadO>div,#boonO>.bo-t,#oz121>.oz121c,
- .modal>.in,.mdl>.in,#at73 .at-left,#at73 .at-right){
-  background:var(--br-cap) 5px 5px/var(--br-corner) auto no-repeat,
-   var(--br-rule) center bottom 3px/clamp(78px,14vmin,150px) auto no-repeat,
-   var(--br-fill)!important;
-  border-color:var(--br-edge)!important;border-radius:3px!important;
-  box-shadow:inset 0 0 0 3px #10242c,inset 0 0 0 4px #d8ba8063,0 12px 32px #09131b70!important;
-  color:var(--br-paper)!important
+ :is(#kdx15,#drw10,#kmBrorestPlayers){
+  --ka-size:23px!important;
+  box-shadow:inset 0 0 0 1px var(--ka-copper),0 6px 16px #0005!important
  }
- #rcO>div[style*="border-color"]{border-color:revert-layer!important}
- #panel,#rcO>div,.modal>.in,.mdl>.in{
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important
- }
- :is(#panel>.ph,#rest457 .hd,#rcO .bar530,#at73 .at-top,#panel .guide617,
- #panel .ashSettingsNav,#panel .cmpStats header,#slotO .slotArchiveHead){
-  background:var(--br-band)!important;border-color:var(--br-edge)!important;
-  box-shadow:inset 0 1px #e9f2dd33,inset 0 -1px #d6b88191!important
- }
- :is(#pTitle,#slotArchiveTitle,#rest457 .hd b,#kdx15 .kh,#cmdO .ch,
- #rcO h3:not([style]),#rcV h3,#panel .home617 h3,#map114 .m114h b,
- #kmnew .h,#boonO .bo-t h2,#oz121 h3,#deadO h1){
-  font-family:var(--br-head)!important;color:var(--br-paper)!important;
-  text-shadow:0 1px 3px #10252b!important
- }
- #panel #pGold{background:#212f35!important;color:var(--br-gold)!important;border-color:#be9e6d!important}
- :is(#panel,#rest457,#rcO,#rcV,#oz121,#kmnew,#map114,#dly5,#createO,
- #slotO,#kmCloudSaveDialog,#accO,#halk29,#dlg,#s1intro,#cmdO,#boonO)
- :is(p,small,li,.sub,.mut,.xnote,.record,.detail,.aciklama132,.nt,label,input,select,textarea){
-  font-family:var(--br-copy)!important
- }
- :is(#panel,#rest457,#rcO,#rcV,#slotO,#accO,#cmdO,#kmCloudSaveDialog,#map114,#oz121)
- :is(.mut,.xnote,.detail,.aciklama132,.sub,.nnote,.nt:not(.hot),.slotClass,.record,.m114h small,
- .summary530,.pane616 small,.ashSettingsCards small,.ashSettingsQuick small,.links617 small,
- .guide617 p,.hk26 small,.skt small,.hd small,.tx p,.tile530 small):not([style*=color]){
-  color:var(--br-quiet)!important
- }
- :is(#panel,#rest457,#rcO,#cmdO,#slotO,#kmCloudSaveDialog,#accO,#kmBrorestPlayers,
- #at73,#createO,#oz121) :is(input:not([type]),input[type=text],input[type=search],
- input[type=number],input[type=password],input[type=email],textarea,select){
-  background:#192f38!important;color:#f6f3e8!important;border-color:#95aea9!important;
-  box-shadow:inset 0 2px 3px #0d242a55!important;caret-color:var(--br-mint)
- }
- :is(#panel,#rcO,#cmdO,#accO,#createO) :is(input,textarea)::placeholder{color:#bdcecb!important;opacity:1!important}
+ /* The panel already paints its four engraved corners. Retire the second set. */
+ #panel:not(.well626)::after{background-image:none!important}
 
- /* Catalogue, merchants, quests, abilities, crafting and settings. */
- #panel :is(.clw,.card:not([style*=background]),.ashQuietMenu details,.ashQuietActions,
- .pane616 details,.skillPart618,.ashGearCmp,.xrg>div,.skg .skt,.sg>div),
- #rcO :is(.tile530,.xrg>div,.sg>div,.xpc,.xmc),#atl7 .card,#map114 .m114t>div{
-  background:linear-gradient(120deg,#304a54,#243b46)!important;
-  border-color:#637f80!important;border-radius:3px!important
+ /* Engraved arch and three steps on the existing non-interactive header divider.
+    Leave the well's own full-bleed artwork and medals alone. */
+ #panel:not(.well626)>.ph::after,#slotO .slotArchiveHead::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 172 20' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23a37248' stop-opacity='0'/%3E%3Cstop offset='.46' stop-color='%23d4ba8a'/%3E%3Cstop offset='.54' stop-color='%23d4ba8a'/%3E%3Cstop offset='1' stop-color='%23a37248' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath stroke='url(%23g)' d='M0 10H54L62 7L70 10L62 13L54 10M70 10H76L86 1L96 10H102L110 7L118 10L110 13L102 10M118 10H172'/%3E%3Cpath fill='%23120c09' stroke='%23b89b6a' d='M76 10L86 1L96 10L86 19Z'/%3E%3Cpath stroke='%23d4ba8a' stroke-width='1.2' d='M82 12V9Q82 7 86 5Q90 7 90 9V12M85 9H87M84 11H88M83 13H89'/%3E%3C/svg%3E")!important;
+  width:clamp(80px,15vw,146px)!important;height:clamp(10px,1.8vw,17px)!important;
+  bottom:0!important;transform:translate(-50%,50%)!important;pointer-events:none!important
  }
- #panel :is(.li,.clw,.lb26,.grup138,.pane616 .row,.pane616 .bg26,.pane616 .sub),
- #rest457 :is(.cd,.lo,.ft),#kmnew li,#kdx15 .kr,#kmBrorestPlayers>div{
-  border-color:#80979270!important
+
+ /* Keep Cinzel for headings. Short descriptions use a quieter reading face. */
+ :is(#pTitle,#slotArchiveTitle,#rest457 .hd b,#rcO h3,#rcV h3,#cmdO .ch,
+ #panel .home617 h3,#kmCloudSaveDialog h2,#map114 .m114h b,#kdx15 .kh){
+  font-family:var(--ka-font)!important;font-weight:600!important;
+  letter-spacing:.035em!important;font-kerning:normal!important
  }
- #panel :is(.pane616 .li,[data-settings537] .li,[data-mechanics18],.pane616 .clw){
-  background:#2b444e!important;color:#f5f0df!important
+ #pTitle[data-sub]::before,.ashMenuHeading,.ashSetHeading,#slotO .slotGlobalSeason{
+  font-family:system-ui,sans-serif!important;letter-spacing:.095em!important;font-weight:600!important
  }
- #panel :is(.tabs15,#pTabs:not(:empty),.bg26,.li>.row,.bar14,.sr120,.sq26),
- #rest457 .ft,#slotO .slotArchiveFoot{background:#1e343e!important;border-color:#678083!important}
- #panel :is(.ashMenuHeading,.ashSetHeading,.guide617 small,.w626stats b,
- .ashSettingsCards i,.links617 i,.hk26>i,.xh4,summary,.skg .skt b),
- #kmnew li b,#rest457 .lo:before,#kdx15 .k19h{color:var(--br-gold)!important}
- #panel :is(.ashSettingsCards button,.ashSettingsQuick label,.ashSettingsQuick button,.links617 button,
- .hk26,.pane616 details[open] summary),#cmdO .cg button,#drw10 button:not([style*=background]){
-  background:var(--br-tile)!important;color:var(--br-paper)!important;border-color:#849996!important;
-  border-radius:3px!important;box-shadow:var(--br-inlay)!important
+ :is(#panel,#rest457,#rcO,#rcV,#slotO,#cmdO,#oz121,#kmnew,#kmCloudSaveDialog,
+ #halk29,#dlg,#accO,#s1intro,#map114,#createO,#deadO,#kmBrorestPlayers)
+ :is(p,.xnote,.aciklama132,.detail,.record,.slotClass,.summary530,.w626sub,
+ .hk26 small,.links617 small,.ashSettingsCards small,.ashSettingsQuick small,
+ .pane616 small,.skt small,.xmcc small,.s1q small,.tx p,.tip .sub,.w626crumb){
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  letter-spacing:normal!important;font-kerning:normal!important
  }
- #panel :is(.hk26,.links617 button,.ashSettingsCards button) b{color:var(--br-paper)!important}
- #panel .hk26:not(.lk) small{opacity:1!important}
- #panel .ashSettingsQuick :is(label,button[aria-pressed=true]){
-  background:var(--br-seal)!important;border-color:#8bcebb!important
+ :is(#panel,#rest457,#slotO,#rcO) :is(.w626row,.w626stats,.record,.cmpStats,#pGold,.xrc){
+  font-variant-numeric:tabular-nums!important
  }
- #panel .ashSettingsQuick :is(label,button[aria-pressed=true]) output,
- #rest457 .cd.ok .tx b,#rest457 .nt.hot,#rest457 .hd .gl{color:var(--br-mint)!important}
- /* Use the registered rarity colors on occupied slots and item names. */
- #panel .inv5 .doll5{
-  background:radial-gradient(ellipse at 50% 40%,#56777a,#29434c 66%,#20343f)!important;
-  border-color:#a19373!important
+
+ /* Selection stays legible without a second frame or a different fill. */
+ :is(#panel #pTabs,#panel .tabs15,#panel .bt5,#rest457 .restTabs457) .tab,
+ #rest457 .restTabs457 button{
+  border-radius:2px!important;font-weight:500!important
  }
- #panel .doll5 .sil{color:#efddb429!important}
- #panel :is(.bag5,.ashGearPair>div,.cmpStats,.inv5 .bs){
-  background:var(--br-low)!important;border-color:#738b89!important;box-shadow:var(--br-inlay)!important
+ :is(#panel #pTabs,#panel .tabs15,#panel .bt5,#rest457 .restTabs457) .tab.on,
+ #rest457 .restTabs457 button.on,#panel .pane616 .bg26 .btn.pri{
+  box-shadow:inset 0 -2px var(--brs2,#d4ba8a)!important;font-weight:600!important
  }
- #panel .ic5.e:not(.lock){
-  background:linear-gradient(145deg,#304751,#243944)!important;border-color:#61777a!important;
-  color:#a2b9b6!important;box-shadow:inset 0 0 0 1px #6e858455!important
+ #panel :is(.links617 button,.ashSettingsCards button,.ashSettingsQuick label,.ashSettingsQuick button,
+ .guide617,.ashQuietMenu details,.hk26,.pane616 details,.skillPart618,.ashGearCmp,.ashGearPair>div),
+ #cmdO .cg button,#rcO .tile530,#halk29 nav button{
+  border-radius:3px!important
  }
- #panel .ic5.sel{outline-color:#ffe2a5!important}
- :is(#panel,#rcO) .tip:not(:has(h3.r6)){
-  background:linear-gradient(145deg,#304751,#1a2b34 68%)!important;border-color:#bea478!important
+ #panel :is(.hk26,.links617 button,.ashSettingsCards button) b{
+  font-weight:600!important;letter-spacing:.015em!important
  }
- #panel :is(.skt.on,.skt:hover):not(.lk){background:linear-gradient(135deg,#375b60,#293e4c)!important}
- #panel .ashGearPair>div:first-child{border-color:#8ccab9!important}
- #slotO .slotArchiveCard:not(.cur,.pick){background:var(--br-tile)!important;border-color:#7b9491!important}
- #slotO .slotArchiveCard.empty:not(:hover,:focus-within){background:#243a44!important;border-color:#607c80!important}
- #slotO .mark,#slotO .record b,#slotO .slotGlobalSeason{color:var(--br-gold)!important}
- #createO #clsCards .clsc{background-color:#30464f!important;border-color:#829996!important}
- #createO #clsCards .clsc.on{border-color:#ecd19a!important;box-shadow:inset 0 0 0 2px #96d5c6!important}
- #createO #clsCards .clsc:before{
-  background:linear-gradient(0deg,#112730 0%,#1d374486 35%,transparent 80%),var(--folioThumb,none) center 23%/cover no-repeat!important
+ :is(#panel,#rest457,#slotO,#rcO,#rcV,#cmdO,#drw10,#map114,#createO,#deadO,
+ #kmCloudSaveDialog,#kmBrorestPlayers,#accO,#oz121,#kdx15,#halk29)
+ :is(button,summary,select,input,a):is(:focus-visible,.pfoc){
+  outline:2px solid var(--brs2,#d4ba8a)!important;outline-offset:-2px!important
  }
- /* Town, season, journal, codex, progression and service subviews. */
- :is(#panel,#rcO) :is(.xmcc,.xsys>div,.xbst>div,.xst>div,.xqi,.xtc,.xai,.xgem>div,
- .xrst,.xrso:not(.on),.xen,.s1q,.khf,.y18root,.xrc,.xcard,.xpc2):not([style*=background]){
-  background:var(--br-tile)!important;border-radius:3px!important
- }
- :is(#panel,#rcO) :is(.xmcc,.xbst,.xsys,.xst,.xqi,.xtc,.xai,.xrst,.xsh,.s1q,.khf,.xcard,.xpc2,[data-ch]) small:not([style*=color]),
- #rcO .rcw:has([data-ch])>span:not([style*=color]),#panel .xqi>span:not([style*=color]){color:var(--br-quiet)!important}
- #panel #treeWrap{background:radial-gradient(ellipse at center,#365660,#192c38 83%)!important}
- #panel #treeInfo{background:#223944f7!important;border-color:var(--br-edge)!important}
- #panel .y18ln line:not(.on){stroke:#809a9a!important}
- #panel :is(.xqi.done,.s1q.ok,.khf.on,.xmcc.on){border-color:#9dd9c7!important;box-shadow:inset 0 0 0 1px #9dd9c7!important}
- #panel :is(.s1bar,.xqb,.xap){background:#172d36!important}
- #panel :is(.xheart,.xarena){background:linear-gradient(115deg,#643742,#382e3a)!important}
- /* Preserve the well painting, boss markers, route lock states and medals. */
- #panel.well626 #pBody{background:#1f343e!important}
- #panel.well626 .w626core{
-  background:linear-gradient(0deg,#20343e 0%,#20343e0d 66%),linear-gradient(90deg,#102a36c9,transparent 65%,#162e3799),var(--well-art) center 48%/cover no-repeat!important
- }
- #panel.well626 .w626{--kor:#f3ce93;--korline:#78928e;--korpale:#e4efe7;--korink:#19313a}
- #panel .w626 :is(.w627route,.w626tier,.w626race,.w626journal,.w626old){
-  background:linear-gradient(120deg,#324e58f5,#213740f5)!important;border-color:#c6ac7e!important
- }
- #panel .w626 :is(.w626stats>div,.w626row){border-color:#7d928a88!important}
- #panel .w626 :is(.w626row,.w626crumb,.w626stats small,.w626foot small,.w626sub,.w626step small){color:var(--br-quiet)!important}
- #panel .w626 :is(.w626row>:last-child,.w626crest,summary,summary>small,.w626art small){color:var(--br-gold)!important}
- #panel .w626 .w626row.w626me{background:#2c645e!important;color:#e7fff4!important}
- #panel .w626path:before{background:linear-gradient(90deg,#95d6c3,#dcbc84,#738387)!important}
- #panel .w626step:not(.w626boss,:disabled) i{background:linear-gradient(150deg,#527770,#274249)!important}
- #panel .w626step:not(:disabled)[aria-pressed=true] i{
-  color:#182e31!important;background:#f7d79e!important;filter:none!important;text-shadow:none!important
- }
- #panel .w626go:not(:disabled){
-  background:linear-gradient(120deg,#ffe4ab,#d7b47b)!important;color:#18292d!important;
-  border-color:#ffe5ae!important;box-shadow:inset 0 0 0 2px #775e3677!important
- }
- /* Dialogues retain translucency so the battlefield stays visible. */
- :is(#dlg.on,#halk29,#conf5,#revB){
-  background:linear-gradient(120deg,#2d4b53f2,#1a303be8)!important;
-  color:var(--br-paper)!important;border-color:#ceaf7eaa!important;
-  box-shadow:inset 0 1px #f6dfb341,0 5px 14px #0f171d40!important
- }
- #dlg.on.thin146{background:linear-gradient(110deg,#223f48d9,#182d37bc)!important}
- #dlg.on>b,#halk29 header b,#conf5 b{color:var(--br-gold)!important}
- #dlg.on p,#halk29 p{color:#fbf6e9!important}
- #halk29 header small,#dlg.on i{color:var(--br-quiet)!important}
- :is(#boonO,#deadO,#cmdO,#rcO,#kmnew,#oz121,#s1intro,#accO,#map114,.modal,.mdl),
- #kmCloudSaveDialog::backdrop{background:radial-gradient(ellipse at 50% 26%,#21445345,#091b27ac)!important}
- #boonO .bcard{
-  background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 23%,#2e4853),#20333e 75%)!important;
-  border-radius:4px!important
- }
- #kmCloudSaveDialog[open]{color:var(--br-paper)!important;background:#223842!important;border-color:var(--br-edge)!important}
- #kmCloudSaveDialog a{color:var(--br-mint)!important}
- #kmCloudSaveDialog p,#kmBrorestPlayers p,#kmnew li{color:var(--br-quiet)!important}
- :is(#kmBrorestPlayers,#kmCloudSaveDialog) :is(input,select,button){color-scheme:dark}
- /* Buttons and tabs. Never reskin skill icons, portraits, item artwork,
-    color swatches or the destructive second press on a save slot. */
- :where(#panel,#rest457,#rcO,#rcV,#cmdO,#map114,#kmnew,#s1intro,#sfres,
- #dly5,#ex77,#atl7,#kdx15,#accO,#drw10,#kmBrorestPlayers,#kmCloudSaveDialog,
- #slotO,#createO,#deadO,#boonO,#oz121,#at73,#halk29,.modal,.mdl)
- :is(.btn,.rcb,.tab:not([data-ash-settings-category]),.w626refresh,.w626pile [data-tier],
- .restTabs457 button,.ft button,.ib14,.xwo,.ashSettingsNav button,
- #kmnewok,#s1intro button,#kmBrorestPlayers button,#kmCloudSaveDialog button,
- #halk29 nav button,#at73 button,#oz121 button,.m114f button):not(.at-red,.danger,.red,[style*=background],[style*=color]){
-  color:#f7efde!important;background:var(--br-tile)!important;border-color:#8d9d94!important;
-  box-shadow:var(--br-inlay)!important;border-radius:3px!important;text-shadow:none!important
- }
- :is(#rm119 [data-rm119],#qm122 [data-qm122]){
-  color:var(--br-paper)!important;background:var(--br-tile)!important;border-color:var(--br-edge)!important
- }
- :is(#panel,#rcO,#rcV,#rest457,#cmdO,#map114,#kmnew,#s1intro,#sfres,
- #dly5,#ex77,#atl7,#kdx15,#accO,#drw10,#kmBrorestPlayers,#kmCloudSaveDialog,
- #slotO,#createO,#deadO,#boonO,#oz121,#at73,#rm119,#qm122,.modal,.mdl)
- :is(.btn.pri,.btn.hot,.btn.on,.tab.on,.ib14.on,.xwo.on,.restTabs457 button.on,
- .ft button.up,.slotArchiveCard.pick,.slotArchiveCard.cur,.tile530[aria-pressed=true],
- .w626pile [data-tier].w626choice,.at-pri,.at-row.on,#at73 button.on,
- [data-rm119].sel,[data-qm122].sel,#kmnewok,#kmCloudSaveDialog button:first-of-type):not(:disabled,.at-red,.danger,.red,[style*=background],[style*=color]){
-  background:var(--br-seal)!important;border-color:#e5c489!important;color:#fff6df!important;
-  box-shadow:inset 0 -2px #9fe2cf,inset 0 1px #e5cc9773!important
- }
- :is(#panel,#rcO,#rcV,#rest457,#cmdO,#map114,#kmnew,#s1intro,#sfres,#dly5,
- #ex77,#atl7,#kdx15,#accO,#drw10,#kmBrorestPlayers,#kmCloudSaveDialog,#slotO,
- #createO,#deadO,#boonO,#oz121,#at73,#rm119,#qm122,#halk29,.modal,.mdl)
- :is(button,input,select,summary,a,textarea,[tabindex]):is(:focus-visible,.pfoc){
-  outline:2px solid #ffdf9f!important;outline-offset:-2px!important
- }
- :is(#panel,#rest457,#rcO,#rcV,#slotO,#createO,#kmCloudSaveDialog,#map114,#cmdO)
- :is(.btn,.tab,.hk26,.w626refresh,.w626go,.tile530):is(:disabled,[aria-disabled=true]){
-  color:#bdcacb!important;background:#253740!important;border-color:#53686e!important;box-shadow:none!important
- }
- @media(hover:hover){
-  :is(#panel,#rcO,#rcV,#rest457,#cmdO,#map114,#kmnew,#s1intro,#sfres,#dly5,
-  #ex77,#atl7,#kdx15,#accO,#drw10,#kmBrorestPlayers,#kmCloudSaveDialog,#slotO,
-  #createO,#deadO,#boonO,#oz121,#at73,#rm119,#qm122,#halk29,.modal,.mdl)
-  :is(.btn,.tab,.hk26,.tile530,.links617 button,.ashSettingsQuick button,
-  .restTabs457 button,.ft button,.w626pile button,.slotArchiveCard,.cg button,
-  [data-rm119],[data-qm122],summary):hover:not(:disabled,.lk,[aria-disabled=true]){
-   border-color:#f5d79f!important;outline:1px solid #f6db9c!important;outline-offset:-2px!important
+ @media(hover:hover) and (pointer:fine){
+  #panel :is(.hk26,.links617 button,.ashSettingsCards button,.ashSettingsQuick button,
+  .tab,.w626pile button):hover:not(:disabled,.lk,[aria-disabled=true]),
+  #rest457 .restTabs457 button:hover:not(:disabled),#cmdO .cg button:hover:not(:disabled){
+   border-color:var(--brs1,#b89b6a)!important
   }
  }
  @media(max-height:460px),(max-width:640px){
-  :is(#panel>.ph,#rest457 .hd,#at73 .at-top,#panel .ashSettingsNav,#slotO .slotArchiveHead){
-   background:linear-gradient(104deg,#365b60,#263e49)!important
-  }
+  #pTitle,#slotArchiveTitle,#rest457 .hd b,#pTitle[data-sub]::before{letter-spacing:normal!important}
+  #panel:not(.well626)>.ph::after,#slotO .slotArchiveHead::after{width:86px!important;height:10px!important}
  }
 }
