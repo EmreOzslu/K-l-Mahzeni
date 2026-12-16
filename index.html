@@ -74488,8 +74488,8 @@ if(typeof mode132==='function'){const _m=mode132;mode132=function(){const m=_m.a
   return m==='ultra'&&SET.netlik!=='ultra'&&!autoAndroid132()?'dengeli':m;};
  try{netInit31();fgApply();}catch(e){}}
 
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056) =================
+ Kapatma: SET.s628adim / s628esik / s628kan = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -74561,21 +74561,6 @@ XTICK.push(dt=>{
  try{const ZZ=arguments[8]||Z;if(on628('kan')&&ZZ&&ZZ.kind==='dungeon'&&ZZ.hand557!==1&&TEX.blood&&TEX.blood.includes(tex)&&col===0xffffff){
   const a=Array.from(arguments);a[5]=(op||1)*.5;return base.apply(this,a);}}catch(e){}
  return base.apply(this,arguments);};}
-
-/* ================= P060 · derin katlar (31–50) okunaklı biçimde yabancılaşır (anahtar: SET.s628derin) =================
- Taban (CI 49824882727): ruh hali tohuma bağlı ve derinlikten bağımsız; 41 ve 49 ikisi de "Kan Işığı" (sis ve gök
- ışığı kırmızıya), yani en kalabalık katlar düşman ateşi ve tehlike uyarısıyla aynı renge boyanıyor. Burada yalnız
- sis/gök rengi ve gök ışığının tonu değişir: 31'den 50'ye derinlikle soğuk mor-kül bir sise kayar, kırmızı ışıklı
- ruh halinde gök ışığındaki kırmızı yarıya kadar geri çekilir. Işık şiddeti, düşman/ganimet/portal/tehlike renkleri,
- doku, oda ve zorluk değişmez. 250 katlık sırada her 50'lik bölümün 31–50'si için aynı kural geçer. */
-const D628={sis:new THREE.Color(0x1b1526),gok:new THREE.Color(0xa8a2c0),c:new THREE.Color()};
-function derin628(z){const f=((((z&&z.floor)||1)-1)%50)+1;return f<=30?0:Math.min(1,(f-30)/20);}
-{const base=applyEnv;applyEnv=function(z){const r=base.apply(this,arguments);try{
- if(on628('derin')&&z&&z.kind==='dungeon'&&!z.boss&&!z.world){const t=derin628(z);if(t>0){
-  scene.fog.color.lerp(D628.sis,.45*t);if(scene.background&&scene.background.isColor)scene.background.lerp(D628.sis,.45*t);
-  const m=z.mood;if(m&&m.lt){D628.c.setHex(m.lt);if(D628.c.r>D628.c.g*1.6&&D628.c.r>D628.c.b*1.6)hemi.color.lerp(D628.gok,.5*t);}
-  /* 99f_light10 geçiş hedefini kendi değerlerimizle güncelle, yoksa 1,5 sn harmanlama eski hedefe döner */
-  if(typeof LB10!=='undefined'&&LB10.old&&LB10.t<1&&typeof lbGet10==='function')LB10.tgt=lbGet10();}}}catch(e){}return r;};}
 
 })();
 </script>
