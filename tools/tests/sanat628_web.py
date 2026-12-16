@@ -81,7 +81,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 except Exception: ev("(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true;return true})()"); print('yukleme karti zorla gizlendi', name, flush=True)
                 ev(f"P.x={x};P.z={z};{'P.face='+str(face)+';' if face is not None else ''}true")
                 p.wait_for_timeout(700)
-                ev("Z&&(Z.vq80=1);typeof modalClose==='function'&&modalClose();const b=document.getElementById('boonO');if(b&&!b.classList.contains('hide')){b.classList.add('hide');BOON_OPEN=false};true")  # yalnız kanıt: ruh seçimi atlanır  # 80_faz5 Kül Kasası sorusu kareyi örtmesin
+                ev("Z&&(Z.vq80=1);typeof modalClose==='function'&&modalClose();document.getElementById('atl7')?.remove();const b=document.getElementById('boonO');if(b&&!b.classList.contains('hide')){b.classList.add('hide');BOON_OPEN=false};true")  # yalnız kanıt: ruh seçimi atlanır  # 80_faz5 Kül Kasası sorusu kareyi örtmesin
                 m = ev(SHOT + "(16)"); m.update(name=f'{cls}_{name}', cls=cls, at=[round(x, 2), round(z, 2)])
                 metrics.append(m); print('@@M', json.dumps(m, ensure_ascii=False), flush=True)
                 emit(f'{cls}_{name}', p.screenshot(type='png', timeout=90000, animations='disabled'))
@@ -100,14 +100,17 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 if rm: spot('m3_sisli', *rm)
             if cls == 'sovalye' and (not ONLY or 'd' in ONLY.split(',')):  # P058-060 taban: derin katların sessiz kareleri
                 for f in (8, 12, 20, 27, 34, 41, 49):
-                    ev(f"enterFloor({f},{SEED + f});true")
-                    ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
-                    ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(1800)
-                    info = ev("({tema:Z.reg9&&Z.reg9.T?Z.reg9.T.n:null,biyom:(typeof biomeOf==='function'&&biomeOf(Z))?biomeOf(Z).n:null,lay:Z.layout||null,big:!!Z.big9,mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),hemi:+hemi.intensity.toFixed(2),start:[+Z.start.x.toFixed(1),+Z.start.z.toFixed(1)],mobs:(Z.enemies||[]).length})")
-                    print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
-                    spot(f'd{f}_giris', *info['start'])
-                    rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
-                    if rm: spot(f'd{f}_orta', *rm)
+                    for mod in ((False, True) if f > 30 else (None,)):  # 31+ : 628 derin kapalı/açık, aynı tohum
+                        ek = '' if mod is None else ('_acik' if mod else '_kapali')
+                        ev(f"{'' if mod is None else 'SET.s628derin=' + ('true' if mod else 'false') + ';'}enterFloor({f},{SEED + f});true")
+                        ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
+                        ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2200)
+                        info = ev("({tema:Z.reg9&&Z.reg9.T?Z.reg9.T.n:null,biyom:(typeof biomeOf==='function'&&biomeOf(Z))?biomeOf(Z).n:null,lay:Z.layout||null,big:!!Z.big9,mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),hemi:hemi.color.getHexString(),hi:+hemi.intensity.toFixed(2),start:[+Z.start.x.toFixed(1),+Z.start.z.toFixed(1)],mobs:(Z.enemies||[]).length})")
+                        info['derin628'] = mod
+                        print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
+                        spot(f'd{f}_giris{ek}', *info['start'])
+                        rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                        if rm: spot(f'd{f}_orta{ek}', *rm)
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
                 ev(f"enterFloor({f},{SEED + f});true")
