@@ -114,10 +114,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                        "for(const C of [AudioBufferSourceNode,OscillatorNode]){const pr=C.prototype;if(pr.s628)continue;const o=pr.start;pr.s628=1;"
                        "pr.start=function(){A628.n++;return o.apply(this,arguments)}};"
                        "typeof S628!=='undefined'&&(S628.n={step:0,adim:0,katman:0});window.X628=[P.x,P.z];true")
-                    p.wait_for_timeout(300); ev("A628.n=0;true")
-                    p.keyboard.down('KeyW'); p.wait_for_timeout(4000); p.keyboard.up('KeyW')
-                    r = ev("({ctx:AU.ctx?AU.ctx.state:null,kaynak:A628.n,yol:+Math.hypot(P.x-X628[0],P.z-X628[1]).toFixed(2),s628:typeof S628!=='undefined'?S628.n:null})")
-                    print('@@SES', cls, json.dumps(r), flush=True)
+                    for mod in (False, True):  # aynı sayfada 628 adim kapalı/açık; main'de ikisi de taban
+                        ev(f"P.x={info['start'][0]};P.z={info['start'][1]};SET.s628adim={'true' if mod else 'false'};window.X628=[P.x,P.z];typeof S628!=='undefined'&&(S628.n={{step:0,adim:0,katman:0}});true")
+                        p.wait_for_timeout(500); ev("A628.n=0;true")
+                        p.keyboard.down('KeyW'); p.wait_for_timeout(4000); p.keyboard.up('KeyW')
+                        r = ev("({ctx:AU.ctx?AU.ctx.state:null,kaynak:A628.n,yol:+Math.hypot(P.x-X628[0],P.z-X628[1]).toFixed(2),s628:typeof S628!=='undefined'?S628.n:null})")
+                        r['adim628'] = mod
+                        print('@@SES', cls, json.dumps(r), flush=True)
             if errors: print('@@ERR', cls, errors[:5], flush=True)
             ctx.close()
 (out / 'metrics.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=1))
