@@ -136,15 +136,6 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                             dv = ev(f"(SET.s628duvar={'true' if mod else 'false'},window.__s628&&__s628.duvar?__s628.duvar({'true' if mod else 'false'}):null)")
                             print('@@DUVAR', f, mod, json.dumps(dv, ensure_ascii=False), flush=True)
                             spot(f"d{f}_duvar_{'acik' if mod else 'kapali'}", *info['start'])
-                        if f == 20:  # tanı: katsayı taraması ve parlama payı (yalnız kanıt, oyuna girmez)
-                            print('@@SPEC', f, json.dumps(ev("(()=>{const m=ACTMAT[Z.act].cap;return {sp:m.specular&&m.specular.getHexString(),sh:m.shininess,ei:m.emissiveIntensity,tm:renderer.toneMapping,te:renderer.toneMappingExposure};})()"), ensure_ascii=False), flush=True)
-                            ev("(__s628.duvar(false),__s628.dv.tani=1,true)")
-                            for kk in (.25, .08):
-                                ev(f"(()=>{{const m=ACTMAT[Z.act].cap;m.color.setHex(m.userData.s628b).multiplyScalar({kk});return true;}})()")
-                                spot(f'd{f}_duvar_k{int(kk*100)}', *info['start'])
-                            ev("(()=>{const m=ACTMAT[Z.act].cap;m.userData.sp628=m.specular.getHex();m.specular.setHex(0);m.color.setHex(m.userData.s628b);m.emissive.setHex(0);return true;})()")
-                            spot(f'd{f}_duvar_spec0', *info['start'])
-                            ev("(()=>{const m=ACTMAT[Z.act].cap;m.specular.setHex(m.userData.sp628);m.emissive.setHex(m.userData.s628e);m.userData.s628k=null;__s628.dv.tani=0;return true;})()")
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
                 ev(f"enterFloor({f},{SEED + f});true")
