@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {ashHeavyConflict014 as blocks} from './heavy-lanes.mjs';
+const a={own:'e',dmg:8,t:.2,delay:.6,shape:'circle',x:1,z:2,r:1.5,src:{d:{ai:'slammer'}}},e={},p={x:0,z:0};
+assert.equal(blocks(a,e,p),true);
+assert.equal(blocks({...a,t:.6},e,p),false);
+assert.equal(blocks({...a,x:12},e,p),false);
+assert.equal(blocks({...a,dmg:0},e,p),false);
+assert.equal(blocks({...a,src:e},e,p),false);
+assert.equal(blocks({...a,src:{dead:true,d:{ai:'slammer'}},cancelOnDeath:1},e,p),false);
+assert.equal(blocks({...a,shape:'line',x:0,z:-6,ang:0,len:7,w:1},e,p),true);
+assert.equal(blocks({...a,shape:'line',x:0,z:6,ang:0,len:7,w:1},e,p),false);
+assert.equal(blocks({...a,shape:'line',x:4,z:-6,ang:0,len:7,w:1},e,p),false);
+console.log('PASS overlapping, separate, and cancelled heavy warning policy');

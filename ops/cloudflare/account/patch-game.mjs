@@ -1,3 +1,4 @@
+import {patchHeavyLanes014} from './heavy-lanes.mjs';
 import {patchEliteGuard013} from './elite-guard.mjs';
 import {patchDangerFootprint012} from './danger-footprint.mjs';
 import {patchPackRoles011} from './pack-roles.mjs';
@@ -392,5 +393,6 @@ s=patchStarterRhythm010(s);
 s=patchPackRoles011(s);
 s=patchDangerFootprint012(s);
 s=patchEliteGuard013(s);
+s=patchHeavyLanes014(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
