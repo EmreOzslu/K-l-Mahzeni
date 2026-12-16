@@ -116,3 +116,6 @@ Kademe I Mahzen 2’de iki sınıfta, aynı tohumlu 1.800 nadirlik çekimi ve 42
 
 ### 47a. Toplu sökümde kayıtlı dizilim eşyası
 Demirci ve çantadaki toplu söküm ile Tezgâh’ta kopya eşsiz eritme, iki mevcut Donanım Profili’nden birine kayıtlı eşya kimliklerini atlar. Kilitli, karaktere bağlı ve görev eşyaları da bu yollarda korunur. Korumalı olmayan uygun eşyaların malzemesi, tekli söküm ve profil kayıt biçimi değişmez. Bu, Dinlenme Taşı’nda dizilim değiştirme değil; ileride o geçiş için gerekli bir güvenlik adımıdır. Şövalye masaüstü ve Cadı dokunmatik Chromium’da kontrollü eski/yeni karşılaştırması yapıldı.
+
+### 50b. Kül Yükü: nadirlik ve dönüş ödülü ayrı
+Kül Yükü’nün HUD metni artık eşya adedine yüzdesel artış vaat etmiyor. Mevcut mekanik daha nadir düşüş olasılığını etkiliyor. Gerçek Mahzen 4 Dinlenme Taşı’nın zaten açık olan “Bir kat daha?” kararında, yeterli yük varsa kasabada alınacak Ocak ödülü (altın ve malzemeler) tam miktarıyla görünür; dönüş yükü sıfırlar. Önizleme ve ödeme aynı formülü kullanır. Ekipman istatistikleri, düşüş hesabı ve ödül bedeli değişmez; yarım kalan portal hiçbir şey ödemiyor. Şövalye ve Cadı’da kontrollü yerel tarayıcı provasında mevcut çıkış, hareketle iptal ve gerçek dönüş karşılaştırıldı.
