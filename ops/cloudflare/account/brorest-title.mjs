@@ -8,7 +8,7 @@ export function brorestTitle(html){
  if([...html.matchAll(server)].length!==1||html.split(ready).length!==2||html.includes('id="ashEntry"')){
   throw Error('Brorest title hooks changed');
  }
- return html.replace('</head>',()=>'<link rel="preload" as="image" href="assets/ui/brorest-fener.webp"><style id="ashTitleStyle">'+read('title.css')+'</style></head>')
+ return html.replace('</head>',()=>'<link rel="preload" as="image" href="assets/ui/brorest-fener.webp"><style id="ashTitleStyle">'+read('title.css')+'</style><style id="ashPanelStyle">'+read('panels.css')+'</style></head>')
   .replace(server,()=>read('entry.html')+'<span id="kmBrorest">SUNUCU · BROREST</span>')
   .replace(ready,()=>ready+'\n'+read('title.js'));
 }
