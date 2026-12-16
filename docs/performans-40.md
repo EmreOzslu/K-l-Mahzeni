@@ -111,3 +111,11 @@ Kapalı web betada can, gecikmeli can ve sendeleme çubuğu, değeri değişmedi
 ### 30c. Durum simgelerinin yeniden kullanımı
 
 Kapalı web betada süresi dolan durum simgesi anında ekrandan çıkar; aynı satır en fazla 12 ayrılmış simgeyi tekrar kullanır. Simge sırası, renkler, kalan süre, doluluk ve süre eşiği değişmez. 2.400 başlama/bitme, renk değişimi, dakika eşiği ve yoğun efekt karesinde Chromium DOM çıktısı birebir aynı; yeni düğüm kuruluşu 448 → 103. Bunlar arayüz işlem sayılarıdır, telefon FPS ölçümü değildir.
+
+### 28a. Şehir aktörlerinde görünürlük ve yol verme hesabı
+
+Görüş mesafesinin açıkça içinde/dışında kalanlarda uzaklık kökü atlanır; 25/28 eşikleri arasındaki mevcut davranış, güncelleme aralığı ve görünürlük aynıdır. Hayvanların gerçek uzaklık ve yön hesabı korunur. Yol verme sınırında eski hesap yapılır. İki sınıfta gerçek şehir işlevi, 1.800 karelik kontrollü yürüyüş örneği ve yaklaşma/uzaklaşma sınırlarıyla karşılaştırıldı: her sınıfın provasında uzaklık hesabı yaklaşık 134 bin → 55 bin, hiçbir karar farklı çıkmadı. Bu, 3B çizim kapalı yerel çalışma sayacıdır; cihaz FPS’i değildir.
+
+### 35b. Yoğun mobil ganimet etiketi yerleşimi
+
+24 ve üstü görünür etiket olduğunda çakışma kontrolü yalnız yakın ekran satırlarını tarar. Öncelik, sıralama, yerleşim, dokunma boyutu, korunan eşya, filtre ve NPC etiketi örtüşmesi aynıdır. 100 deterministik karşılaştırma ve gerçek Chromium DOM yolunda 115 deneme ganimeti + 8 NPC etiketiyle doğrulandı: Tümü / Sınıfıma uygun / Değerli filtrelerinde iki sürüm de 104 / 94 / 90 etiketi gösterdi. Yoğun 851×393 Node provasında mutlak fark kontrolleri 536.525 → 222.431; bu toplam FPS ölçümü değildir. Az etikette mevcut yerleşim taraması kullanılır.

@@ -1,3 +1,5 @@
+import {patchTownDistance28} from './town-distance.mjs';
+import {patchMobileLootRows35} from './mobile-loot-rows.mjs';
 import {patchCageReturn} from './cage-return.mjs';
 import {patchTierPatrol8} from './tier-patrol.mjs';
 import {patchAllyDust58} from './ally-dust.mjs';
@@ -290,4 +292,6 @@ s=patchTierPatrol8(s);
 s=patchAllyDust58(s);
 s=patchEdrunVerse(s);
 s=patchCageReturn(s);
+s=patchTownDistance28(s);
+s=patchMobileLootRows35(s);
 fs.writeFileSync(output,s,{flag:'wx'});
