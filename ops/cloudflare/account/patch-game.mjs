@@ -1,3 +1,4 @@
+import {patchExitRoute55} from "./exit-route.mjs";
 import {patchSparkChain} from "./spark-chain.mjs";
 import {patchChargeFoley15} from "./charge-foley.mjs";
 import {patchHaskFlank} from "./hask-flank.mjs";
@@ -228,4 +229,5 @@ s=s.replace(earlyStaffGesture631,'if(staff&&i===0&&ready(q)){');
 s=patchGuardBreach(s);
 s=patchHaskFlank(s);
 s=patchChargeFoley15(s);
+s=patchExitRoute55(s);
 fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))))))),{flag:'wx'});

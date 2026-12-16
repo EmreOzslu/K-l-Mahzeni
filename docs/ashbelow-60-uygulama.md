@@ -17,3 +17,7 @@
 - **15, Kalkan Hücumu:** Sıradan bir düşmana gerçekten temas ettiği anda mevcut tok darbe sesini çalar. Kullanım anında ve engellenen vuruşta yeni ses yok; elit kalkan kırılınca yalnız eski kırılma sesi kalır. Ezici Darbe, Ateş Topu ve Zincir Şimşek'in var olan ses ve temas zamanları korundu. Yerel Chromium'da dört ayrı temas ve kırılma senaryosunda ses yönlendirmesi doğrulandı. Gerçek ses dosyalarıyla kulak/cihaz testi yapılmadı.
 
 - **1 ve 36, Cadı’nın ilk mahzen hamlesi:** İlk mahzende tek başına oynarken mobilde basılı tutulan Kıvılcım Oku aynı hızda atılır. Mevcut dolum tamamlanınca beceri üzerinde küçük bir yıldırım işareti görünür. Dolu ok gerçekten isabet ederse yakındaki açık görüşlü ikinci düşmana en fazla bir kez sıçrar. Iska, duvar, kalkan, masaüstü ve grup akışı değişmedi. Yerel Chromium’da 13 karşılaştırma ve hareket azaltma denemesi geçti; fiziksel cihaz denenmedi. `node ops/cloudflare/account/spark-chain-checks.mjs <zincir-öncesi-kapalı-beta-html>`.
+
+## Faz 2
+
+- **55:** İlk beş mahzenin normal tek oyunculu rotasında, mevcut pusula geçişi açacak canlı Bekçi’yi, Bekçi Sandığı’nı veya gerçekten erişilebilir çıkışı gösterir. Gizli ve ulaşılamayan hedeflere işaret koymaz; manuel harita hedefi önceliklidir. Sıradan düşmanlar geçiş şartı değildir. Boss, Lord ve parti rotası aynıdır. Şövalye/Cadı ve Mahzen 1/2 olmak üzere dört yerel Chromium mobil-emülasyon provası; doğal sandık, tek anahtar ve kapı açılışı doğrulandı. Fiziksel cihaz denenmedi.
