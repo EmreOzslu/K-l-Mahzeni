@@ -1,4 +1,3 @@
-import {patchHudEconomyPerf30d} from './economy-cache-perf30d.mjs';
 import {patchOffscreenAudio6043} from './offscreen-audio-6043b.mjs';
 import {patchCorridorFinisher13} from './corridor-finisher-6013.mjs';
 import {patchTruthfulLoot6050} from './loot-copy-6050a.mjs';
@@ -449,6 +448,5 @@ s=patchNoticePriority046(s);
 s=patchTruthfulLoot6050(s);
 s=patchCorridorFinisher13(s);
 s=patchOffscreenAudio6043(s);
-s=patchHudEconomyPerf30d(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
