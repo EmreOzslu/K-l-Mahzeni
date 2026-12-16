@@ -1,3 +1,4 @@
+import {patchChargeFoley15} from "./charge-foley.mjs";
 import {patchHaskFlank} from "./hask-flank.mjs";
 import {patchGuardBreach} from "./guard-breach.mjs";
 import {patchCastRelease44} from "./cast-release.mjs";
@@ -225,4 +226,5 @@ if(s.split(earlyStaffGesture631).length!==2)throw new Error('Staff aim gesture h
 s=s.replace(earlyStaffGesture631,'if(staff&&i===0&&ready(q)){');
 s=patchGuardBreach(s);
 s=patchHaskFlank(s);
+s=patchChargeFoley15(s);
 fs.writeFileSync(output,patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))))),{flag:'wx'});
