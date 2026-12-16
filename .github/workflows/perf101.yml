@@ -39,7 +39,7 @@ jobs:
       - name: Tezgâh
         run: |
           mkdir -p qa_out/perf101-${{ matrix.surum }} && cp /tmp/sha qa_out/perf101-${{ matrix.surum }}/sha.txt
-          timeout 2700 python3 -u tools/perf101/tezgah.py /tmp/oyun.html qa_out/perf101-${{ matrix.surum }} "${{ github.event.inputs.senaryo }}"
+          timeout 2700 python3 -u tools/perf101/tezgah.py /tmp/oyun.html qa_out/perf101-${{ matrix.surum }} "${{ github.event.inputs.senaryo || 'cevrim,baglam,rng,girdi' }}"
           python3 tools/perf101/ozet.py qa_out/perf101-${{ matrix.surum }} | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
         if: always()

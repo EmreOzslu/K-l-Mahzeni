@@ -26,7 +26,10 @@ if c: print('\nP113 20 çevrim: '+', '.join(f"{k} artış {v['artis']} ({v['5-10
 b=oku('baglam.json')
 if b: print(f"\nP114 bağlam: uzantı {b['uzanti']}, geçti {b['gecti']} · "+'; '.join(f"{s['durum']}: sonra kayıp={s['sonra']['lost']}, çizim {s['sonra']['calls']}, döngü/kare {s['dongu_kare_orani']}, kip {s['sonra']['mode']}" for s in b['adimlar'])+f" · hata {b['hata'][:2]}")
 g=oku('rng.json')
-if g: print(f"\nP127 kalite düşük/yüksek: QL {g['imza']['low']['QL']}/{g['imza']['high']['QL']} · oyun alanları aynı: {g['oyun_alanlari_ayni']} · farklı alanlar: "+'; '.join(f"kat {k}: {','.join(v) or 'yok'}" for k,v in g['farkli_alanlar'].items()))
+if g and 'denetim_farki' in g:
+    print(f"\nP127 tohum: denetim (düşük/düşük) oyun alanları aynı: {g['denetim_oyun_ayni']} · yalnız kaliteye bağlı oyun farkı yok: {g['kalite_oyun_ayni']}")
+    for n in map(str,range(1,6)):
+        print(f"- kat {n}: denetim farkı {','.join(g['denetim_farki'][n]) or 'yok'} · yalnız kalite farkı {','.join(g['yalniz_kaliteye_bagli'][n]) or 'yok'}")
 i=oku('girdi.json')
 if i:
     for x in i:

@@ -15,7 +15,8 @@ class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
     def end_headers(self):
         self.send_header('Cache-Control','no-store'); super().end_headers()
-SV=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=SV.serve_forever,daemon=True).start()
+socketserver.ThreadingTCPServer.daemon_threads=True
+SV=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); threading.Thread(target=SV.serve_forever,daemon=True).start()
 W,H=851,393
 UA='Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36'
 CLEAN="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
@@ -24,6 +25,7 @@ GOD="(()=>{if(!window.__god101)window.__god101=setInterval(()=>{try{if(P&&ST){P.
 SPAWN="(n=>{const ks=Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).slice(0,6);for(let i=0;i<n;i++){const a=i*2.4,r=4+(i%6);try{spawnEnemy(Z,ks[i%ks.length],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r,i%9===0?2:0);}catch(e){}}return Z.enemies.length})"
 INFO="JSON.stringify({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures,prog:renderer.info.programs?renderer.info.programs.length:0,heap:performance.memory?performance.memory.usedJSHeapSize:0,mode:MODE,zone:Z?Z.kind+':'+(Z.floor||0):'-',en:Z&&Z.enemies?Z.enemies.length:0,lost:(()=>{try{return renderer.getContext().isContextLost()}catch(e){return null}})(),q:typeof QL!=='undefined'?QL:null,pr:renderer.getPixelRatio()})"
 
+SAHNE="""JSON.stringify((()=>{const G=new Set(),X=new Set();scene.traverse(o=>{if(o.geometry)G.add(o.geometry.uuid);const m=o.material;(Array.isArray(m)?m:m?[m]:[]).forEach(q=>{for(const k in q){const v=q[k];if(v&&v.isTexture)X.add(v.uuid);}});});return{sahneGeo:G.size,sahneTex:X.size};})())"""
 def chrome():
     p=os.environ.get('KM_CHROMIUM') or os.environ.get('KM_CHROME')
     if p: return p
@@ -40,7 +42,7 @@ class Oyun:
         pre="localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');"
         if s.ayar: pre+="localStorage.setItem('km2set',"+json.dumps(json.dumps(s.ayar))+");"
         await s.pg.add_init_script(pre)
-        await s.pg.goto(f'http://127.0.0.1:{SV.server_address[1]}/{s.html}'); await s.pg.wait_for_timeout(4000)
+        await s.pg.goto(f'http://127.0.0.1:{SV.server_address[1]}/{s.html}',wait_until='domcontentloaded',timeout=180000); await s.pg.wait_for_timeout(6000)
         await s.ev(CLEAN); await s.pg.evaluate("()=>document.querySelector('#bNew').click()"); await s.pg.wait_for_timeout(1500)
         await s.pg.wait_for_selector('#cName',state='visible',timeout=120000); await s.pg.fill('#cName','QA')
         await s.ev(f"(()=>{{SELCLS={json.dumps(s.cls)};return 1}})()")
@@ -88,11 +90,12 @@ async def cevrim(pw,html,out):
             d=await g.info()
             await g.ev("(()=>{goTown();return 1})()"); await g.bekle(2500)
             await g.ev("(()=>{try{if(window.gc)gc()}catch(e){}return 1})()")
-            k=await g.info(); rows.append({'cevrim':i+1,'zindan_cizim':d['calls'],'kale':k})
+            k=await g.info(); k.update(json.loads(await g.ev(SAHNE))); rows.append({'cevrim':i+1,'zindan_cizim':d['calls'],'kale':k})
+        sg=[r['kale']['sahneGeo'] for r in rows]; st=[r['kale']['sahneTex'] for r in rows]
         geo=[r['kale']['geo'] for r in rows]; tex=[r['kale']['tex'] for r in rows]; prog=[r['kale']['prog'] for r in rows]
         orta=lambda a,b,x: max(x[a:b])
         rapor={'cevrimler':rows,'hata':g.errs[:5],
-               'duzluk':{k:{'5-10 tepe':orta(4,10,v),'15-20 tepe':orta(14,20,v),'artis':orta(14,20,v)-orta(4,10,v)} for k,v in (('geo',geo),('tex',tex),('prog',prog))},
+               'duzluk':{k:{'5-10 tepe':orta(4,10,v),'15-20 tepe':orta(14,20,v),'artis':orta(14,20,v)-orta(4,10,v)} for k,v in (('geo',geo),('tex',tex),('prog',prog),('sahneGeo',sg),('sahneTex',st))},
                'kare_cizildi':all(r['zindan_cizim']>0 and r['kale']['calls']>0 for r in rows)}
     yaz(out,'cevrim.json',rapor); return rapor
 
@@ -128,20 +131,23 @@ IMZA="""(()=>{const h=s=>{let x=2166136261>>>0;for(let i=0;i<s.length;i++){x^=s.
   const a=v.filter(q=>q&&typeof q==='object'&&typeof q.x==='number'&&typeof q.z==='number');if(!a.length)continue;o['n:'+k]=a.length;o['h:'+k]=h(JSON.stringify(a.map(q=>[r(q.x),r(q.z)])));}
  o.start=Z.start?[r(Z.start.x||Z.start[0]||0),r(Z.start.z||Z.start[1]||0)]:null;return JSON.stringify(o);})()"""
 async def rng(pw,html,out):
-    """P127: aynı tohum, düşük ve yüksek kalite: kat ızgarası, odalar, düşmanlar ve diğer konumlu listeler aynı mı?"""
+    """P127: aynı tohumla iki ayrı düşük kalite oturumu (denetim) ve bir yüksek kalite oturumu.
+    Denetim çiftinde de farklı çıkan alan kaliteye bağlanamaz: oturum/zaman/ilerleme etkisidir."""
     imz={}
-    for q in ('low','high'):
+    for ad,q in (('low_a','low'),('low_b','low'),('high','high')):
         async with Oyun(pw,html,ayar={'q':q}) as g:
-            imz[q]={'QL':await g.ev("typeof QL!=='undefined'?QL:null"),'katlar':{}}
+            imz[ad]={'QL':await g.ev("typeof QL!=='undefined'?QL:null"),'katlar':{}}
             for n in range(1,6):
                 await g.ev(f"(()=>{{enterFloor({n},{9100+n});return 1}})()"); await g.bekle(2000)
-                imz[q]['katlar'][n]=json.loads(await g.ev(IMZA))
-    fark={}
-    for n in range(1,6):
-        a,b=imz['low']['katlar'][n],imz['high']['katlar'][n]
-        fark[n]=sorted(k for k in set(a)|set(b) if a.get(k)!=b.get(k))
+                imz[ad]['katlar'][n]=json.loads(await g.ev(IMZA))
+    def fark(x,y):
+        return {n:sorted(k for k in set(imz[x]['katlar'][n])|set(imz[y]['katlar'][n]) if imz[x]['katlar'][n].get(k)!=imz[y]['katlar'][n].get(k)) for n in range(1,6)}
+    den,kal=fark('low_a','low_b'),fark('low_a','high')
     oyun=('grid','rooms','enemies','enemyN','start')
-    rapor={'imza':imz,'farkli_alanlar':fark,'oyun_alanlari_ayni':all(not any(k in oyun for k in v) for v in fark.values())}
+    yalniz_kalite={n:[k for k in kal[n] if k not in den[n]] for n in range(1,6)}
+    rapor={'imza':imz,'denetim_farki':den,'kalite_farki':kal,'yalniz_kaliteye_bagli':yalniz_kalite,
+           'denetim_oyun_ayni':all(not any(k in oyun for k in v) for v in den.values()),
+           'kalite_oyun_ayni':all(not any(k in oyun for k in v) for v in yalniz_kalite.values())}
     yaz(out,'rng.json',rapor); return rapor
 
 async def girdi(pw,html,out):
@@ -153,7 +159,12 @@ async def girdi(pw,html,out):
             await g.ev(f"(()=>{{window.KO632.start({{stage:'girdi',tag:'{cls}'}});return 1}})()"); await g.bekle(500)
             for i in range(30):
                 k='Digit1' if i%2==0 else 'Digit2'
-                await g.pg.keyboard.down(k); await g.bekle(90); await g.pg.keyboard.up(k); await g.bekle(900)
+                n0=await g.ev("window.KO632.report().girdi.kabul.n||0")
+                await g.pg.keyboard.down(k)
+                for _ in range(25):
+                    await g.bekle(100)
+                    if (await g.ev("window.KO632.report().girdi.kabul.n||0"))>n0: break
+                await g.pg.keyboard.up(k); await g.bekle(1200)
             R=json.loads(await g.ev("JSON.stringify(window.KO632.stop())"))
             sonuc.append({'sinif':g.sinif,'girdi':R.get('girdi'),'hata':g.errs[:5]})
     yaz(out,'girdi.json',sonuc); return sonuc
