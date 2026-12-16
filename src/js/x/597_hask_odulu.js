@@ -1,63 +1,13 @@
-/* 597 · Kafes Ağzı'nın ilk zaferi: Hask → gerçek ganimet → açık iniş. Sunum dışında durum değiştirmez. */
+/* 597 · Kafes Ağzı: sandık ipucu ve açık iniş izi. Sunum dışında durum değiştirmez. */
 ;(()=>{
  const seen=new WeakMap(),motion=matchMedia('(prefers-reduced-motion: reduce)');
- const L=T16,tag='hask-payoff597',mark='HaskEmberTrail597';
- let live=null,ui=null;
+ const L=T16,mark='HaskEmberTrail597';
+ let live=null;
  const calm=()=>motion.matches||!!(SET.nf12||SET.bat||LOW||SET.q==='low');
  const first=z=>z===Z&&MODE==='play'&&!!P&&!P.dead&&SET.haskPayoff597!==false&&
   z?.act===0&&z.floor===1&&z.hand557===1&&z.g557?.e?.k557===1&&
   !z.prolog10&&realFloor(z)&&!guestNet();
  const open=z=>z.exitIt?.kind==='portal'&&z.exitIt.pk==='exit'&&!z.exitIt.hidden&&!z.exitIt.used;
- const shelf=[
-  ['Normal','Normal'],['Büyülü','Magic'],['Nadir','Rare'],['Efsanevi','Legendary'],['Eşsiz','Unique'],['Mitik','Mythic']
- ];
- const slot={
-  weapon:['Silah','Weapon'],armor:['Zırh','Armour'],helm:['Başlık','Headgear'],gloves:['Eldiven','Gloves'],
-  boots:['Çizme','Boots'],belt:['Kemer','Belt'],amulet:['Kolye','Amulet'],ring:['Yüzük','Ring']
- };
- function use(it){
-  if(it.cls&&it.cls!==P.cls){
-   const c=CLASSES[it.cls]?.n;
-   if(c)return L(c+' için','For a different class');
-   return L('Farklı sınıf için','Different class');
-  }
-  if(it.unid)return L('Topla, çantada incele','Collect and inspect in the bag');
-  for(const [k,tr,en] of [['armor','zırh','armour'],['es','enerji kalkanı','energy shield'],['eva','kaçınma','evasion']]){
-   const n=it.def?.[k];
-   if(Number.isFinite(n)&&n>0)return L(n+' '+tr,n+' '+en);
-  }
-  return slot[it.slot]?L(...slot[it.slot]):L('Çantada karşılaştır','Compare in the bag');
- }
- function getUI(){
-  if(ui)return ui;
-  const e=document.createElement('section');e.id=tag;e.hidden=true;e.setAttribute('role','status');e.setAttribute('aria-atomic','true');
-  e.innerHTML='<i class="hp597Seal" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 2l14 8v16l-14 8-14-8V10zM18 6l10 6v12l-10 6-10-6V12z" stroke="currentColor"/><path d="M16 8v8l-3 4 5 2 2 6 2-8-4-3 3-9M10 15h3m10 8h3" stroke="currentColor" stroke-width="1.25"/></svg></i><div class="hp597Copy"><span class="hp597Eyebrow"></span><b></b><span class="hp597Hint"></span><div class="hp597Loot" hidden><i aria-hidden="true"></i><div><strong></strong><small></small></div></div></div>';
-  document.body.appendChild(e);
-  return ui={e,top:e.querySelector('.hp597Eyebrow'),title:e.querySelector('b'),hint:e.querySelector('.hp597Hint'),
-   loot:e.querySelector('.hp597Loot'),icon:e.querySelector('.hp597Loot i'),name:e.querySelector('strong'),kind:e.querySelector('small')};
- }
- function card(a,phase,it){
-  const v=getUI(),e=v.e;
-  v.top.textContent=L('KAFES AĞZI · MAHZEN I','CAGE MOUTH · CRYPT I');
-  v.title.textContent=phase==='victory'?L('Hask düştü','Hask has fallen'):L('Mahzen II açıldı','Crypt II is open');
-  v.hint.textContent=phase==='victory'?L('İniş anahtarı Bekçi Sandığı’nda.','The Warden’s Chest holds the key.'):
-   (a.route?L('Köz izleri açık geçidi gösterir.','The embers lead to the open passage.'):
-    L('Açık geçitten ikinci kata in.','Take the open passage to the next floor.'));
-  v.loot.hidden=phase==='victory';
-  if(it){
-   v.loot.style.setProperty('--hp597Rarity',itemCol(it)||'#e1bc81');
-   v.icon.innerHTML=iconSVG(it);v.name.textContent=labelText(it);
-   v.kind.textContent=L(...(shelf[it.rar]||shelf[0]))+' · '+use(it);
-  }else if(phase==='descent'){
-   v.loot.style.setProperty('--hp597Rarity','#e1bc81');
-   v.icon.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 4a4.5 4.5 0 1 1-3.4 7.45L5 17.1V20H2.2v-4l6.4-6.4A4.5 4.5 0 0 1 14 4Z"/><circle cx="14.5" cy="8.5" r="1.2"/></svg>';
-   v.name.textContent=L('+1 Mühür Anahtarı','+1 Seal Key');
-   v.kind.textContent=L('Bekçi Sandığı açıldı','Warden’s Chest opened');
-  }
-  if(e.dataset.phase!==phase||e.hidden)e.dataset.phase=phase;
-  e.dataset.quiet=calm()?'1':'0';e.hidden=false;
-  a.cardUntil=performance.now()+(phase==='victory'?4250:5700);
- }
  function geometry(z,ch,ex){
   const [x,y,w,h]=z.fl557.gate;
   const tip={x:x+w/2,z:y+h+2.2};
@@ -103,7 +53,6 @@
   if(a?.route){
    const {m,geo,mat}=a.route;m.parent?.remove(m);geo.dispose();mat.dispose();a.route=null;
   }
-  if(ui)ui.e.hidden=true;
   live=null;
  }
  // Player update stops at death; leaving a panel/death overlay must not replay a beat.
@@ -126,36 +75,26 @@
   if(!first(z)||!e?.dead||e!==z.g557.e||!e.guard||seen.has(z)||z.exitIt?.hidden!==true)return;
   const ch=z.inter.find(i=>i?.kind==='gchest'&&!i.used&&!i.hidden);
   if(!ch)return;
-  const a={z,p:P,ch,opened:false,item:null};
-  seen.set(z,a);live=a;card(a,'victory');
+  const a={z,p:P,ch,opened:false};
+  seen.set(z,a);live=a;
+  msg(L('İniş anahtarı Bekçi Sandığı’nda.','The Warden’s Chest holds the key.'));
  },-68,'haskVictory597');
  ON.add('wardenChestOpen',(z,ch)=>{
   const a=seen.get(z);
   if(!a||live!==a||a.p!==P||a.opened||ch!==a.ch||!ch.used||!first(z)||!open(z))return;
-  a.opened=true;card(a,'descent');
+  a.opened=true;
   // Audio is an existing short stone-and-brass asset, under the 583 mixer budget.
   // Delay separates the seal tone from the original chest latch and coin falls.
   after(.49,()=>{if(live===a&&a.p===P&&first(z)&&open(z))sfx('warden_release597');});
  },0,'haskDescent597');
- ON.add('wardenChestLoot',(z,ch,it)=>{
-  const a=seen.get(z);
-  if(!a||live!==a||a.p!==P||!a.opened||a.item||ch!==a.ch||!first(z)||!open(z)||
-   it?.kind!=='gear'||!(z.ground.some(o=>o.it===it)||P.inv.includes(it)))return;
-  a.item=it;card(a,'descent',it);
- },0,'haskLoot597');
  XTICK.push(()=>{
   const a=live;if(!a)return;
   const z=a.z;
   if(!first(z)||a.p!==P||(a.opened&&!open(z))){retire(a);return;}
   const now=performance.now(),q=calm();
-  if(ui&&!ui.e.hidden){
-   const quiet=q?'1':'0';if(ui.e.dataset.quiet!==quiet)ui.e.dataset.quiet=quiet;
-   if(now>=a.cardUntil)ui.e.hidden=true;
-  }
   if(!a.opened||z.gateShut557)return;
   if(!a.routeReady){
    a.routeReady=true;a.route=geometry(z,a.ch,z.exitIt);
-   if(a.route&&ui&&!ui.e.hidden)ui.hint.textContent=L('Köz izleri açık geçidi gösterir.','The embers lead to the open passage.');
   }
   const r=a.route;if(!r)return;
   const age=(now-r.start)/1000,k=q?r.n:Math.min(r.n,1+Math.floor(age*10));

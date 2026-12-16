@@ -269,9 +269,9 @@ function killEnemy(e,s,info){if(e.dead)return;if(NET.on&&!NET.host&&e.nid!=null&
 function bossDefeated(e){shake(1);hitstop(.25);sfx('boss');after(.9,()=>sfx('vo_win'));for(let i=0;i<4;i++)after(i*.15,()=>fireBurst(e.x+R(-1,1),1,e.z+R(-1,1),1.2));
  dropLoot(e.x,e.z,3,true);
  for(const o of Z.enemies)if(o.summon&&!o.dead)killEnemy(o);
- if(e.mapBoss){Z.cleared=true;banner('Harita Tamamlandı',esc(e.name)+' yenildi');const n=RI(1,2);for(let i=0;i<n;i++)dropItem(makeWaystone(Math.min(16,(Z.tier||1)+(chance(.4)?1:0)),RI(0,2)),e.x+R(-1,1),e.z+R(-1,1));
+ if(e.mapBoss){Z.cleared=true;msg(t18('Harita tamamlandı.','Map cleared.'));const n=RI(1,2);for(let i=0;i<n;i++)dropItem(makeWaystone(Math.min(16,(Z.tier||1)+(chance(.4)?1:0)),RI(0,2)),e.x+R(-1,1),e.z+R(-1,1));
   addExit(Z,e.x,e.z+2.5,'town');P.mapsDone=(P.mapsDone||0)+1;save();return;}
- const act=Z.act;banner(e.name+' yenildi',ACTS[act].n+' temizlendi');
+ const act=Z.act;
  {const bu=BUNI.find(b=>b.boss===act),first=P.acts<act+1;
   if(bu){
    const reward=()=>{const u=makeUnique(Z.alvl,null,bu.id);u.bound=1;const tell=()=>banner(bu.name,'Yalnızca '+e.name+' düşürür');

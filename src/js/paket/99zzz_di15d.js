@@ -4,7 +4,7 @@
    #41 Kodex: tek ilerleme paneli (Çanta → Kodex) · #43 hedef uzaktayken ayak çevresinde ok + metre; 6 m kala söner.
    60 FPS: yeni ışık yok; ok 1 mesh, iz 1 Points; DOM yalnız metre değişince yazılır; taramalar 200 ms. */
 const DI15D={chest:[[0,'Bronz','#c88a50'],[8,'Gümüş','#d8dce8'],[16,'Altın','#ffd070']],chestGold:1.5,
- board:{gold:150,xp:.06,mats:{demir:6,ruh:3}},arrowMin:6,arrowMax:90,trailS:15,trailN:16,repHide:14000};
+ board:{gold:150,xp:.06,mats:{demir:6,ruh:3}},arrowMin:6,arrowMax:90,trailS:15,trailN:16};
 /* --- #25 günlük pano ödülü --- */
 function brdDone15(){return !!(P&&P.qd&&P.qd.day===today()&&P.qd.L&&P.qd.L.length&&P.qd.L.every(q=>q.done));}
 function brdReady15(){return brdDone15()&&!P.qd.b15;}
@@ -37,14 +37,6 @@ XTICK.push(dt=>{if(!P||!Z||MODE!=='play'){if(AR15.mesh){AR15.mesh.visible=false;
  if(tv){AR15.ph+=dt;const ux=(g.x-P.x)/d,uz=(g.z-P.z)/d,L=Math.min(d-1,26),p=AR15.pos,N=DI15D.trailN,t0=AR15.ph*.3;
   for(let i=0;i<N;i++){const f=((i/N)+t0)%1,mm=f*L;const bend=Math.sin(f*Math.PI)*.8;p[i*3]=P.x+ux*mm-uz*bend;p[i*3+1]=.15+.08*Math.sin(AR15.ph*4+i);p[i*3+2]=P.z+uz*mm+ux*bend;}
   AR15.pts.geometry.attributes.position.needsUpdate=true;}});
-/* --- #30 patron sonrası hızlı tekrar (tek oyunculu) --- */
-function repShow15(){if(NET&&NET.on)return;if(!Z||Z.kind!=='dungeon')return;const f=Z.floor;let e=document.getElementById('rp15');
- if(!e){e=document.createElement('div');e.id='rp15';document.body.appendChild(e);e.addEventListener('click',ev=>{const b=ev.target.closest('[data-rp15]');if(!b)return;ev.stopPropagation();e.classList.remove('on');
-  const v=b.dataset.rp15;if(v==='t')goTown();else if(v==='r'){const fl=+e.dataset.f||1;enterFloor(fl,(Date.now()&0x7fffffff));}});}
- e.dataset.f=f;e.innerHTML=`<b>Patron düştü</b><button class="btn" data-rp15="t">Kasabaya Dön</button><button class="btn" data-rp15="r">Katı Tekrarla</button><button class="btn" data-rp15="x">✕</button>`;e.classList.add('on');
- clearTimeout(AR15.rpT);AR15.rpT=setTimeout(()=>e.classList.remove('on'),DI15D.repHide);}
-{const _bd=bossDefeated;bossDefeated=function(){const r=_bd.apply(this,arguments);try{setTimeout(repShow15,2600);}catch(e){}return r;};}
-{const _sz=switchZone;switchZone=function(){const e=document.getElementById('rp15');if(e)e.classList.remove('on');return _sz.apply(this,arguments);};}
 /* --- #41 Kodex --- */
 function kdxRows15(){const R=[];try{qEnsure();}catch(e){}
  if(P.qd&&P.qd.L){const d=P.qd.L.filter(q=>q.done).length;R.push(['Günlük görevler',`${d}/${P.qd.L.length}`,P.qd.L.map(q=>`${q.done?'✔':'·'} ${esc(String(q.n).replace('{x}',q.x))} (${Math.min(q.p,q.x)}/${q.x})`).join('<br>'),brdReady15()?'claim':null,'~10 dk']);}
