@@ -33,3 +33,6 @@ Normal, büyülü ve tanımlı nadir satışları artık yalnız uygun, korumas�
 
 ### 4a. İlk Mahzen: tek Thyra yönlendirmesi
 Thyra, can yarının altına düşünce ve elde iksir varsa mevcut hedef kartını bir kere iksir çağrısına çevirir. O sırada Thyra'nın düşman yön oku ve rehberin minimap hedefi gösterilmez; bağımsız navigasyon ve tehlike işaretleri kalır. Can toparlanınca veya iksir bitince aynı görev geri gelir. Geç düğmesi, gerçek vuruş şartı, sağlık eşiği, iksir kullanımı ve diğer panellerin önceliği korunur. Ölçüm, yerel masaüstü Şövalye ve dokunmatik Cadı Türkçe/İngilizce tarayıcı senaryolarıdır; fiziksel cihaz ölçümü değildir.
+
+### 4b. Dinlenme defterinde ayrıntılar isteğe bağlı
+İpuçları sekmesinde güvenli oda ve iniş güzergâhı, mevcut dönüş eylemi ve temel ipuçları yerinde kalır. Uzun Bölge kuralları ve Sistemler listeleri ayrı açılır başlıklarla okunur, hiçbir satır silinmez. Açılan başlık aynı sekme yeniden çizildiğinde açık kalır; Ayrıntılı HUD eski düz listeyi korur. Mahzen 4’te gerçek Dinlenme Taşı’ndan masaüstü Şövalye ve dokunmatik Cadı ile menü, metinler ve Kalk düğmesi karşılaştırıldı.
