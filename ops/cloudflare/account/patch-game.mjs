@@ -1,3 +1,4 @@
+import {patchGamepadNeutral045} from './gamepad-neutral.mjs';
 import {patchWellLockHelp044} from './well-lock-help.mjs';
 import {patchCoveredFirstFrame043} from './loading-first-frame.mjs';
 import {patchRemoteSkillIdentity041} from './remote-skill-identity.mjs';
@@ -438,5 +439,6 @@ s=patchPartyReadiness040(s);
 s=patchRemoteSkillIdentity041(s);
 s=patchCoveredFirstFrame043(s);
 s=patchWellLockHelp044(s);
+s=patchGamepadNeutral045(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
