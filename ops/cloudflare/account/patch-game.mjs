@@ -1,3 +1,4 @@
+import {patchSkillAffix49} from "./skill-affix.mjs";
 import {patchAshBed} from "./ashbed.mjs";
 import {patchChestBreath} from "./chest-breath.mjs";
 import {patchMineTide} from "./mine-tide.mjs";
@@ -244,4 +245,4 @@ s=patchForkSign5(s);
 s=patchMineTide(s);
 s=patchChestBreath(s);
 s=patchAshBed(s);
-fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))))))),{flag:'wx'});
+fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchSkillAffix49(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))))))),{flag:'wx'});

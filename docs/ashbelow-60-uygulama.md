@@ -34,3 +34,7 @@
 - **54, Lanetli Sandık pilotu:** Kazıcı İni’nin isteğe bağlı sandığında iki en az ikişer kişilik dalga temizlenince, sonraki dalgadan önce bir defa 1,2 saniye mola verilir. Düşman görünür, kuru zeminde önceden işaretlenir. Odadan çıkmak yalnız bu sandığın zamanını durdurur, dönünce sıra yeniden uyarı ile sürer. Uyarıyı görüp kamerayı çevirmek dalgayı silmez. İki sınıfın yerel Chromium provasındaki iki sürümde de 38 doğuş ve aynı ödül doğrulandı. Gisli ve çıkış değişmedi; test kontrollü dalga temizliği kullandı, fiziksel cihaz denenmedi.
 
 - **11, görsel zemin pilotu:** Tek oyunculu Hazine Mahzeni’nde çatışma sürerken bir bölgede kül birikir. Ezici Darbe’nin gerçek isabeti külü dağıtır; Kıvılcım Oku’nun gerçek isabeti zeminde kısa bir elektrik izi bırakır. Iska ve kalkan bloğu külü değiştirmez. İki sınıfta karşılaştırmalı Chromium denemelerinde eş beceri hasarı, 43 düşman, harita, Hask işareti ve mühürlü çıkış aynı. Bu görsel etkileşim ek hasar vermez; tehlikeli kül sistemi ve fiziksel cihaz testi kapsam dışı.
+
+## Faz 3
+
+- **49, ilk eşya açıklaması:** Çantadaki tanımlı ve takılabilir bir eşya, gerçekten değiştirilecek yuvada ateş/soğuk/yıldırım katkısını artırıyorsa, mevcut karşılaştırma doğrudan etkilenen kuşanılmış becerileri adlandırır. Yüzük yuvaları ayrı hesaplanır. Direnç, tanımsız eşya ve başka sınıfa ait eşya için not çıkmaz; dönüşüm/koşullu etkiler veya düşmana verilen hasar tahmin edilmez. Masaüstü Türkçe ve mobil İngilizce Chromium’da gerçek çanta seçimi, düğme sırası ve istatistiklerin geri dönmesi doğrulandı; fiziksel cihaz denenmedi.
