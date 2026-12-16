@@ -1,3 +1,6 @@
+import {patchRestRetreat18} from './rest-retreat.mjs';
+import {patchWellEcho26} from './well-echo.mjs';
+import {patchAncestralAnvil30} from './ancestral-anvil.mjs';
 import {patchRestNext28} from './rest-next-floor.mjs';
 import {patchChapelReading29} from './chapel-reading.mjs';
 import {patchCageLandmark16} from './cage-landmark.mjs';
@@ -268,6 +271,9 @@ s=patchArmorStyle(s);
 s=patchLandscapeBag(s);
 s=patchDepremContact45(s);
 s=patchVorhPreview(s);
+s=patchRestRetreat18(s);
+s=patchWellEcho26(s);
+s=patchAncestralAnvil30(s);
 s=patchRestNext28(s);
 s=patchChapelReading29(s);
 s=patchCageLandmark16(s);

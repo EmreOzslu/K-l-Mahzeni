@@ -69,3 +69,13 @@
 - **34, ilk Vorh’tan Brorest’e küçük iz:** Mahzen 50’deki gerçek ilk Vorh zaferiyle, aynı karakterin aynı oturumdaki şehir dönüşünde Kül Kuyusu’na küçük kırık taç oturur. Normal takip kamerasında okunurluğu ve iki sınıfta gerçek öldürme olayının kimliği test edildi. Eski kayıtlar/kopya düşmanlar sayılmaz; kalıcı kayıt alanı, panel, ışık, hizmet veya ödül yok.
 
 **Faz 4 bekleyenler:** 18 güvenli dönüşe bağlı gerçek ek iniş/ödül, 20 gizli isteğe bağlı miniboss (mevcut sırlar bunu sağlamıyor), 26 kuyudan gelip sonra mahzende çözülen sesli hikâye, 27 gerçek kurtarma sonucu ve 30 mahalleyi değiştiren yan görev seçimi bu paketle bitmedi.
+
+- **18, güvenli dönüş pilotu:** Mahzen 4’ün gerçek güvenli odasında, bekçinin sandığı açıldıktan sonra İpuçları, Mahzen 5’in mevcut ilk-zafer üretim ödülünü ve normal Kaleye Dön seçeneğini anlatır. Dönüş yerinden ışınlamaz: oyun mevcut 2,5 saniyelik, hareketle kesilen portalı kullanır. İniş serisi varsa kaybı belirtilir; alınmış eşyalar kalır. İki sınıfta gereken gerçek bekçi/sandık, iptal, aynı oturumda kasaba ve aynı Mahzen 4’e dönüş masaüstü ve dokunmatik Chromium’da yürütüldü; yeni ödül veya kayıt alanı yok.
+
+- **26, kuyudan gelen yazılı yankı:** İlk Mahzen 1 Bekçi Sandığı gerçekten açılmış ve Mahzen 2’ye henüz inilmemişse, aynı oturumda Brorest Kül Kuyusu’nda “Zincire bir halka daha lazım” yazılı bir yankı olarak görülür. Gerçek Mahzen 2 girişinde Gisli aynı sözü söyler; İngilizce karşılığı da eşleşir. İki dilde mevcut kuyu ve yerli Gisli repliği doğrulandı. Yeni ses, otomatik panel veya erişim/kayıt değişikliği yok.
+
+
+
+- **30, Demirhane’de kararın izi:** Garrod’un Paslı Örs görevi, ayrılmış eski örsün durumunu değiştirir: onarımda tek parça, hurdaya satışta boş sehpa. Eski belirsiz kayıtlar hakkında satış iddiası yok. Mevcut çalışan örs, demirci hizmeti, zırh +%4 ve 400 altın seçimleri korunur; yeni kayıt alanı yok. 740×390 Chromium’da gerçek dokunmatik görev düğmeleri, üç görünüm ve aynı şehir grid/ışık/etkileşim sayıları doğrulandı.
+
+**Açık kalanlar:** 20 için kapıya/ana rotaya taşmayan gizli karşılaşma kanıtı eksik. 27’de gerçek Kafes Tüccarı kurtarışı ve mevcut satış işlevi doğrulandı ancak iki konumda normal oyun kamerasında dönüşü yeterince seçilmiyor; yayınlanmadı. 26’da yazılı yankı tamam, yeni bir seslendirme eklenmedi.
