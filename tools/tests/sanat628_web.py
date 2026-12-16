@@ -100,17 +100,19 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 if rm: spot('m3_sisli', *rm)
             if cls == 'sovalye' and (not ONLY or 'd' in ONLY.split(',')):  # P058-060 taban: derin katların sessiz kareleri
                 for f in (8, 12, 20, 27, 34, 41, 49):
-                    for mod in ((False, True) if f > 30 else (None,)):  # 31+ : 628 derin kapalı/açık, aynı tohum
+                    ev(f"SET.s628derin=true;enterFloor({f},{SEED + f});true")
+                    ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
+                    ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2200)
+                    INF = "({tema:Z.reg9&&Z.reg9.T?Z.reg9.T.n:null,biyom:(typeof biomeOf==='function'&&biomeOf(Z))?biomeOf(Z).n:null,lay:Z.layout||null,big:!!Z.big9,mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),hemi:hemi.color.getHexString(),hi:+hemi.intensity.toFixed(2),start:[+Z.start.x.toFixed(1),+Z.start.z.toFixed(1)],mobs:(Z.enemies||[]).length})"
+                    ENV = "applyEnv(Z);if(typeof LB10!=='undefined'){LB10.t=1;LB10.old=null};true"  # render boşta: 99f_light10 geçişi önceki katta asılı kalmasın
+                    ev(ENV); info = ev(INF)
+                    rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                    if rm: spot(f'd{f}_orta', *rm)  # kat geçişinden sonraki ilk kare kararıyor; bu kare atılabilir
+                    for mod in ((False, True) if f > 30 else (None,)):  # 31+ : aynı sahnede 628 derin kapalı/açık, yalnız ortam yeniden uygulanır
                         ek = '' if mod is None else ('_acik' if mod else '_kapali')
-                        ev(f"{'' if mod is None else 'SET.s628derin=' + ('true' if mod else 'false') + ';'}enterFloor({f},{SEED + f});true")
-                        ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
-                        ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2200)
-                        ev("applyEnv(Z);if(typeof LB10!=='undefined'){LB10.t=1;LB10.old=null};true")  # render boşta olduğu için 99f_light10 geçişi bir önceki katta asılı kalıyordu
-                        info = ev("({tema:Z.reg9&&Z.reg9.T?Z.reg9.T.n:null,biyom:(typeof biomeOf==='function'&&biomeOf(Z))?biomeOf(Z).n:null,lay:Z.layout||null,big:!!Z.big9,mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),hemi:hemi.color.getHexString(),hi:+hemi.intensity.toFixed(2),start:[+Z.start.x.toFixed(1),+Z.start.z.toFixed(1)],mobs:(Z.enemies||[]).length})")
-                        info['derin628'] = mod
+                        if mod is not None: ev(f"SET.s628derin={'true' if mod else 'false'};" + ENV)
+                        info = ev(INF); info['derin628'] = mod
                         print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
-                        rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
-                        if rm: spot(f'd{f}_orta{ek}', *rm)  # ilk kare kat geçiş karartmasına denk geliyordu; orta önce
                         spot(f'd{f}_giris{ek}', *info['start'])
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
