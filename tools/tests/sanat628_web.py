@@ -99,7 +99,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
                 if rm: spot('m3_sisli', *rm)
             if cls == 'sovalye' and (not ONLY or 'd' in ONLY.split(',')):  # P058-060 taban: derin katların sessiz kareleri
-                for f in (8, 12, 20, 27, 34, 37, 41, 45, 49):
+                for f in ((20,) if ONLY == 'd' else (8, 12, 20, 27, 34, 37, 41, 45, 49)):
                     ev(f"SET.s628derin=true;enterFloor({f},{SEED + f});true")
                     ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
                     ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2200)
@@ -114,6 +114,17 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         info = ev(INF); info['derin628'] = mod
                         print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
                         spot(f'd{f}_giris{ek}', *info['start'])
+                    if f == 20:  # P059 tanı: duvar üstü kremi hangi çizimden geliyor (aynı sahne, yalnız üst taş malzemesi)
+                        print('@@REN', json.dumps(ev("""(()=>{const c=ACTMAT[Z.act].cap,ms=new Map();let n=0;scene.traverse(o=>{if(!o.isMesh)return;const a=Array.isArray(o.material)?o.material:[o.material];
+                          for(const m of a){if(!m)continue;if(m===c)n++;else if(c.map&&m.map===c.map){const k=m.uuid;const e=ms.get(k)||{t:m.type,c:m.color&&m.color.getHexString(),n:0,inst:o.isInstancedMesh,vis:o.visible};e.n++;ms.set(k,e);}}});
+                          return {comp:!!composer,pas:composer?composer.passes.map(p=>p.constructor.name+(p.enabled?'':'-')):null,low:typeof LOW!=='undefined'?LOW:null,mob:typeof MOBILE!=='undefined'?MOBILE:null,q:SET.q,capKul:n,ayniDoku:[...ms.values()].slice(0,8)};})()"""), ensure_ascii=False), flush=True)
+                        T = {'tvis': "c.visible=false", 'tsiyah': "c.userData.t628=[c.color.getHex(),c.emissive.getHex(),c.specular.getHex()];c.color.setHex(0);c.emissive.setHex(0);c.specular.setHex(0)", 'tcw': "c.colorWrite=false"}
+                        U = {'tvis': "c.visible=true", 'tsiyah': "const v=c.userData.t628;c.color.setHex(v[0]);c.emissive.setHex(v[1]);c.specular.setHex(v[2])", 'tcw': "c.colorWrite=true"}
+                        spot('d20_t0', *info['start'])
+                        for k in ('tvis', 'tsiyah', 'tcw'):
+                            ev("(()=>{const c=ACTMAT[Z.act].cap;" + T[k] + ";return true})()")
+                            spot(f'd20_{k}', *info['start'])
+                            ev("(()=>{const c=ACTMAT[Z.act].cap;" + U[k] + ";return true})()")
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
                 ev(f"enterFloor({f},{SEED + f});true")
