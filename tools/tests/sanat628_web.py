@@ -114,6 +114,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         info = ev(INF); info['derin628'] = mod
                         print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
                         spot(f'd{f}_giris{ek}', *info['start'])
+                    if f in (8, 20, 27, 41):  # P059 duvar üstü: aynı sahnede yalnız üst taş örnek rengi
+                        for mod in (False, True):
+                            dv = ev(f"(SET.s628duvar={'true' if mod else 'false'},window.__s628&&__s628.duvar?__s628.duvar({'true' if mod else 'false'}):null)")
+                            print('@@DUVAR', f, mod, json.dumps(dv, ensure_ascii=False), flush=True)
+                            spot(f"d{f}_duvar_{'acik' if mod else 'kapali'}", *info['start'])
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
                 ev(f"enterFloor({f},{SEED + f});true")
