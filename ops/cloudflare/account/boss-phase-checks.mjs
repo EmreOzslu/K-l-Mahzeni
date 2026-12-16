@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {ashBossStage017 as choose} from './boss-phase.mjs';
+assert.equal(choose(50,100,false,false),0);
+assert.equal(choose(49,100,false,false),2);
+assert.equal(choose(19,100,false,false),2);
+assert.equal(choose(19,100,true,false),3);
+assert.equal(choose(22,100,true,false),0);
+assert.equal(choose(19,100,true,true),0);
+assert.equal(choose(0,100,false,false),0);
+console.log('PASS exact thresholds, overrun phase ordering, and dead target policy');

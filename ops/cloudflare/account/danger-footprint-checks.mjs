@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {ashPlayerWarning012 as footprint} from './danger-footprint.mjs';
+assert.equal(footprint({shape:'circle',r:2}).r,2.3);
+const ring=footprint({shape:'ring',r:4,r2:2});
+assert.equal(ring.r,4.3);
+assert.equal(ring.r2,1.7);
+assert.equal(footprint({shape:'ring',r:1,r2:.2}).r2,0);
+const beam=footprint({shape:'line',w:1.4,len:4,warnKind264:'rush'});
+assert.equal(beam.start,-.3);assert.equal(beam.w,2);assert.equal(beam.len,4.3);assert.equal(beam.sign264,'rush');
+assert.equal(footprint({shape:'cone',r:4,arc:1}).arc,1.2);
+console.log('PASS shared circle, ring, line and cone player-center footprints');

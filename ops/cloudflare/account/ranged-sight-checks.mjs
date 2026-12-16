@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {ashNearestLine015 as find} from './ranged-sight.mjs';
+const key=(x,z)=>x+','+z;
+const wall=new Set(['1,0','2,0','3,0','1,-1','2,-1','3,-1']);
+const get=()=>find(0,0,(x,z,nx,nz)=>!wall.has(key(nx,nz)),(x,z)=>x===2&&z===0||x===2&&z===1);
+const a=get();
+assert.deepEqual(a.steps.slice(0,2),[2,1]);
+assert.deepEqual(a.steps.slice(-2),[0,1]);
+assert.deepEqual(get(),a);
+wall.add('0,1');assert.notDeepEqual(get(),a);
+assert.equal(find(0,0,()=>false,()=>true),null);
+let visits=0;
+assert.equal(find(0,0,()=>true,()=>{visits++;return false;}),null);
+assert.ok(visits<=56);
+console.log('PASS shortest bounded cardinal route, blocked path, determinism and bounded visits');
