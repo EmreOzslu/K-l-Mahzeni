@@ -1,3 +1,4 @@
+import {patchGroundLabels46} from "./ground-labels.mjs";
 import {patchBenchReview} from "./bench-review.mjs";
 import {patchSkillAffix49} from "./skill-affix.mjs";
 import {patchAshBed} from "./ashbed.mjs";
@@ -247,4 +248,5 @@ s=patchMineTide(s);
 s=patchChestBreath(s);
 s=patchAshBed(s);
 s=patchBenchReview(s);
+s=patchGroundLabels46(s);
 fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchSkillAffix49(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))))))),{flag:'wx'});
