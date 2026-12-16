@@ -214,6 +214,9 @@ Object.defineProperty(window, '__kmCloudSaveGame', {value:Object.freeze({
  keyForSlot:i=>slotKey(i), selected:()=>SLOT, inPlay:()=>MODE==='play',
  refresh:()=>{if(MODE!=='play')showTitle(true);}
 })});
-`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+'\n'+frameBudget+mapBudget+drawBudget+'\n'+fs.readFileSync(new URL('./boss-bars.js',import.meta.url),'utf8')+'\n'+firstFive+'\n'+sideNotices+'\n'+fs.readFileSync(new URL('./thyra-focus.js',import.meta.url),'utf8')+endGame[0]);
+`+townNeighborhoods+sync+brorestGame+occlusionCutout+quietTown+quietMenu+settingsHome+partyQuality+'\n'+frameBudget+mapBudget+drawBudget+'\n'+fs.readFileSync(new URL('./boss-bars.js',import.meta.url),'utf8')+'\n'+firstFive+'\n'+sideNotices+'\n'+fs.readFileSync(new URL('./thyra-focus.js',import.meta.url),'utf8')+ '\n'+fs.readFileSync(new URL('./631_hedef_kilidi.js',import.meta.url),'utf8')+endGame[0]);
 s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+body[0]);
+const earlyStaffGesture631='if(staff&&ready(q)){';
+if(s.split(earlyStaffGesture631).length!==2)throw new Error('Staff aim gesture hook changed');
+s=s.replace(earlyStaffGesture631,'if(staff&&i===0&&ready(q)){');
 fs.writeFileSync(output,patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))),{flag:'wx'});
