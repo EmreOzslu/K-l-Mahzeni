@@ -1,3 +1,4 @@
+import {patchNoticePriority046} from './notice-priority.mjs';
 import {patchGamepadNeutral045} from './gamepad-neutral.mjs';
 import {patchWellLockHelp044} from './well-lock-help.mjs';
 import {patchCoveredFirstFrame043} from './loading-first-frame.mjs';
@@ -440,5 +441,6 @@ s=patchRemoteSkillIdentity041(s);
 s=patchCoveredFirstFrame043(s);
 s=patchWellLockHelp044(s);
 s=patchGamepadNeutral045(s);
+s=patchNoticePriority046(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 

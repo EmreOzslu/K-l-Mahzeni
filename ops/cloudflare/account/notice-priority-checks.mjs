@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {ashQueueNotice046,ashNoticePriority046,patchNoticePriority046} from './notice-priority.mjs';
+const q=[];
+for(const h of ['+8 altın','Partiye biri katıldı','Çanta dolu','Arena mühürlendi','+9 altın','Eşya','Kapılar açıldı','+10 altın','Kapılar açıldı'])ashQueueNotice046(q,h);
+assert.deepEqual(q.map(e=>e.p),[3,3,2,1,0,0]);
+assert.equal(q[0].h,'Arena mühürlendi');assert.equal(q[1].h,'Kapılar açıldı');assert.equal(q[1].n,2);
+assert.equal(ashNoticePriority046('<b>Seal Key</b> required'),2);assert.equal(ashNoticePriority046('The doors open'),3);
+const dense=Array.from({length:6},(_,i)=>({h:'critical'+i,n:1,p:3}));ashQueueNotice046(dense,'Loot');assert.equal(dense.at(-1).h,'critical5');
+if(process.argv[2])assert.match(patchNoticePriority046(fs.readFileSync(process.argv[2],'utf8')),/ashQueueNotice046\(KT68.q,h\)/);
+console.log('PASS bounded eight-event notice priority, bilingual cases, duplicate merge and no low-priority eviction of critical queue');
