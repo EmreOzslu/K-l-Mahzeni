@@ -103,6 +103,6 @@ function duvar628(z,ac){const M=typeof ACTMAT!=='undefined'&&ACTMAT[z.act];const
  const k=ac?DV628.k:1;if(u.s628k===k&&m.color.getHex()===u.s628c)return m;
  if(u.s628c==null||m.color.getHex()!==u.s628c){u.s628b=m.color.getHex();u.s628e=m.emissive?m.emissive.getHex():0;}
  m.color.setHex(u.s628b).multiplyScalar(k);if(m.emissive)m.emissive.setHex(u.s628e).multiplyScalar(k);u.s628k=k;u.s628c=m.color.getHex();return m;}
-XTICK.push(()=>{const z=Z;if(!z||z.kind!=='dungeon'||z.world||(ACTS[z.act]&&ACTS[z.act].outdoor))return;try{duvar628(z,on628('duvar'));}catch(e){}});
-window.__s628.duvar=(ac)=>{const z=Z;if(!z)return null;const m=duvar628(z,ac);
+XTICK.push(()=>{const z=Z;if(DV628.tani||!z||z.kind!=='dungeon'||z.world||(ACTS[z.act]&&ACTS[z.act].outdoor))return;try{duvar628(z,on628('duvar'));}catch(e){}});
+window.__s628.dv=DV628;window.__s628.duvar=(ac)=>{const z=Z;if(!z)return null;const m=duvar628(z,ac);
  return m?{k:m.userData.s628k,renk:m.color.getHexString(),taban:(m.userData.s628b||0).toString(16),oz:m.emissive?m.emissive.getHexString():null,tip:m.type}:null;};
