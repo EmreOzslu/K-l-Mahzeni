@@ -1,3 +1,4 @@
+import {patchCoveredFirstFrame043} from './loading-first-frame.mjs';
 import {patchRemoteSkillIdentity041} from './remote-skill-identity.mjs';
 import {patchPartyReadiness040} from './party-readiness.mjs';
 import {patchForgeLesson035} from './forge-lesson.mjs';
@@ -434,5 +435,6 @@ s=patchLoadoutConfirmation033(s);
 s=patchForgeLesson035(s);
 s=patchPartyReadiness040(s);
 s=patchRemoteSkillIdentity041(s);
+s=patchCoveredFirstFrame043(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
