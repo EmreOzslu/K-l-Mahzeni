@@ -36,3 +36,6 @@ Thyra, can yarının altına düşünce ve elde iksir varsa mevcut hedef kartın
 
 ### 4b. Dinlenme defterinde ayrıntılar isteğe bağlı
 İpuçları sekmesinde güvenli oda ve iniş güzergâhı, mevcut dönüş eylemi ve temel ipuçları yerinde kalır. Uzun Bölge kuralları ve Sistemler listeleri ayrı açılır başlıklarla okunur, hiçbir satır silinmez. Açılan başlık aynı sekme yeniden çizildiğinde açık kalır; Ayrıntılı HUD eski düz listeyi korur. Mahzen 4’te gerçek Dinlenme Taşı’ndan masaüstü Şövalye ve dokunmatik Cadı ile menü, metinler ve Kalk düğmesi karşılaştırıldı.
+
+### 5a. Ortak menü araması
+Kompakt ortak menüde açılabilen sonuçlar önce, tam eşleşen başlıklar bunların başında gelir; mevcut tetikleyiciler ve kilitler aynı kalır. Arama yalnız bir tuşla temizlenir. Geri dönüldüğünde sonuç görünümü korunur; Ayrıntılı HUD eski menüyü kullanır. Türkçe masaüstü ve İngilizce dokunmatik Chromium’da şehir ve mahzen sonuçları, Ayarlar’a gerçek giriş ve Geri ile dönüş doğrulandı.
