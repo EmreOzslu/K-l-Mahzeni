@@ -1,3 +1,5 @@
+import {patchChapelBrazier14} from "./chapel-brazier.mjs";
+import {patchGatehouseCover} from "./gatehouse-cover.mjs";
 import {patchOffscreenDanger} from "./offscreen-danger.mjs";
 import {patchExitRoute55} from "./exit-route.mjs";
 import {patchSparkChain} from "./spark-chain.mjs";
@@ -232,4 +234,6 @@ s=patchHaskFlank(s);
 s=patchChargeFoley15(s);
 s=patchExitRoute55(s);
 s=patchOffscreenDanger(s);
+s=patchGatehouseCover(s);
+s=patchChapelBrazier14(s);
 fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))))))),{flag:'wx'});
