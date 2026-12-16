@@ -55,3 +55,17 @@
 - **45, Deprem temas pilotu:** Kül Şövalyesi’nin yalnız standart botlu Deprem hareketinde gösterilen tabanlar zemine yaklaştırıldı. Oyun konumu, silah ve üst gövdenin ölçülen dünya matrisleri, vuruş zamanı ve hasar değişmedi. Aynı oyun karesinde 30/60 Hz adımlama ve doğal efekt sönüşüyle karşılaştırıldı. Örnek temas merkezinde taban gömülmesi yaklaşık 9 cm’den 1,6 cm’ye indi; diğer hamleler ve özel ayakkabılar değiştirilmedi. Bu fiziksel telefon FPS ölçümü veya bütün mocap sisteminin bitişi değildir.
 
 - **24, Vorh ödül önizlemesi:** Kül Kuyusu’nun mevcut Mahzen 50 onayında, yalnız ilk Vorh zaferi henüz alınmadıysa ve gerçek geçiş açıksa, sabit Vorh ödülü ve mevcut ekipmana göre hedeflenen nadir yuva tahmini gösterilir. Ödül seçimi, yeni eşya atışı veya kayıt yok. Hask, Gisli, ara boss, kilitli kat, önceki zafer ve eski seçim hariç. Türkçe masaüstü ve İngilizce dokunmatik Chromium’da gerçek onay ve iptal yolu doğrulandı; fiziksel cihaz denenmedi.
+
+## Faz 4 · Çevresel hikâye pilotları
+
+- **28, Dinlenme Taşı’nda sonraki kat:** Mahzen 4’teki gerçek güvenli odada, oyuncu taşın yanında oturup mevcut İpuçları sekmesini açarsa, Mahzen 5’in mührüne dair kısa bir cümle görür. Yeni pencere, ses veya ilerleme koşulu yok. Eski bekçi/sandık/geçit yönlendirmesi kalır; parti ve başka katlar aynı. Türkçe masaüstünde ve İngilizce dokunmatik Chromium’da gerçek taş ve sekme çalıştı.
+
+- **29, aynı Sunak iki bakış:** Kül Şapeli’nin mevcut incelemesinde iki sınıf da aynı yazıyı okur; Şövalye miğferleri, Cadı sunağın rününü yorumlar. Otomatik panel, ek diyalog adımı, ödül, görev veya harita değişikliği yok. Diğer sınıflar ve çevrimiçi akış mevcut metinde kalır. Gerçek masaüstü etkileşimi ve iki dilde 92 derlenmiş kaynak kapsam kontrolü; fiziksel cihaz denenmedi.
+
+- **16, iki katta tanıdık kafes:** Kafes Ağzı’ndaki zincirli kafes ile Çıkrık Kuyusu girişindeki eğilmiş kafeste aynı üç dişli dökümcü damgası var. İki doğal oyun kamerasında görsel karşılaştırıldı; işaret etkileşim, ışık ve geçiş eklemez. Bu köprü/geri dönüş rotası değil, mevcut mimaride görsel bağ pilotu.
+
+- **19, Mahzen 4’te sessiz sofra:** Gerçek güvenli odada geçişi kapatmayan temiz zemin bulunursa, ateşin yanında iki ters yönlü tas ve katlanmış keten görünür. Android dokunmatik emülasyonunda iki açı, aynı tohumda karo ve A* eşdeğeri, taş/defter açma, kapatma ve yakındaki düşmanda dinlenmeme doğrulandı. Yeni ışık, panel veya etkileşim yok. Duvar notu ve damlama eklenmedi.
+
+- **34, ilk Vorh’tan Brorest’e küçük iz:** Mahzen 50’deki gerçek ilk Vorh zaferiyle, aynı karakterin aynı oturumdaki şehir dönüşünde Kül Kuyusu’na küçük kırık taç oturur. Normal takip kamerasında okunurluğu ve iki sınıfta gerçek öldürme olayının kimliği test edildi. Eski kayıtlar/kopya düşmanlar sayılmaz; kalıcı kayıt alanı, panel, ışık, hizmet veya ödül yok.
+
+**Faz 4 bekleyenler:** 18 güvenli dönüşe bağlı gerçek ek iniş/ödül, 20 gizli isteğe bağlı miniboss (mevcut sırlar bunu sağlamıyor), 26 kuyudan gelip sonra mahzende çözülen sesli hikâye, 27 gerçek kurtarma sonucu ve 30 mahalleyi değiştiren yan görev seçimi bu paketle bitmedi.

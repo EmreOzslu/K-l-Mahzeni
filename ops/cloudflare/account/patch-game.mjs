@@ -1,3 +1,8 @@
+import {patchRestNext28} from './rest-next-floor.mjs';
+import {patchChapelReading29} from './chapel-reading.mjs';
+import {patchCageLandmark16} from './cage-landmark.mjs';
+import {patchCampStory19} from './rest-camp-story.mjs';
+import {patchVorhKeepsake} from './vorh-keepsake.mjs';
 import {patchVorhPreview} from "./boss-preview.mjs";
 import {patchDepremContact45} from "./deprem-contact.mjs";
 import {patchLandscapeBag} from "./bag-layout.mjs";
@@ -263,4 +268,9 @@ s=patchArmorStyle(s);
 s=patchLandscapeBag(s);
 s=patchDepremContact45(s);
 s=patchVorhPreview(s);
+s=patchRestNext28(s);
+s=patchChapelReading29(s);
+s=patchCageLandmark16(s);
+s=patchCampStory19(s);
+s=patchVorhKeepsake(s);
 fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchSkillAffix49(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))))))),{flag:'wx'});
