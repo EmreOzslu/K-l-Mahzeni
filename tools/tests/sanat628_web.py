@@ -1,0 +1,103 @@
+"""628 · Görsel kabul hattı (P100 ilk dilim): şehir + Mahzen 1-5, iki sınıf, sabit tohum/açı.
+Kullanım: python3 tools/tests/sanat628_web.py OYUN.html CIKTI_KLASORU [--b64]
+Her nokta için: JPEG (aynı görüntünün 640x360 gri tonu ayrıca), çizim çağrısı, üçgen, render() süresi p50/p95/p99 (ms).
+Yazılım çizici (swiftshader): süreler yalnız aynı makinedeki önce/sonra için göreli; cihaz ölçümü DEĞİL.
+--b64: görüntüleri log'a '@@IMG ad base64' satırı olarak da yazar (artifact kotası dolu olduğunda kanıt yolu)."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import base64, io, json, os, sys, threading
+from playwright.sync_api import sync_playwright
+from PIL import Image
+
+root = Path(__file__).resolve().parents[2]
+game = Path(sys.argv[1]).read_text()
+out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+B64 = '--b64' in sys.argv
+ONLY = os.getenv('KM628_ONLY', '')  # ör. "t,1,5"
+SEED = 4242
+W, H = 851, 393
+
+class Hd(SimpleHTTPRequestHandler):
+    def log_message(self, *_): pass
+    def copyfile(self, *a):
+        try: super().copyfile(*a)
+        except (BrokenPipeError, ConnectionResetError): pass
+
+args = ['--no-sandbox', '--no-zygote', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+opt = {'args': args}
+if os.getenv('KM_CHROMIUM'): opt['executable_path'] = os.environ['KM_CHROMIUM']
+end = game.rfind('})();'); page_html = game[:end] + "window.Q628=s=>eval(s);" + game[end:]
+metrics = []
+
+def emit(name, png):
+    im = Image.open(io.BytesIO(png)).convert('RGB')
+    im.save(out / f'{name}.jpg', quality=72)
+    g = im.resize((640, int(640 * im.height / im.width))).convert('L')
+    g.save(out / f'{name}_gri640.jpg', quality=70)
+    if B64:
+        buf = io.BytesIO(); im.resize((640, int(640 * im.height / im.width))).save(buf, 'JPEG', quality=60)
+        print('@@IMG', name, base64.b64encode(buf.getvalue()).decode(), flush=True)
+
+SHOT = """(n=>{updateCamera(0,true);camera.updateMatrixWorld();const t=[];let calls=0,tri=0;
+ for(let i=0;i<n;i++){const a=performance.now();drawRest628();t.push(performance.now()-a);calls=renderer.info.render.calls;tri=renderer.info.render.triangles;}
+ t.sort((a,b)=>a-b);const q=p=>+t[Math.min(t.length-1,Math.floor(p*t.length))].toFixed(2);
+ return {p50:q(.5),p95:q(.95),p99:q(.99),max:+t[t.length-1].toFixed(2),calls,tri,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures};})"""
+
+with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as server, sync_playwright() as pw:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{server.server_port}/'
+    with pw.chromium.launch(**opt) as browser:
+        for cls in ['sovalye', 'cadi']:
+            ctx = browser.new_context(viewport={'width': W, 'height': H}, has_touch=True, is_mobile=True, service_workers='block')
+            ctx.route_web_socket('**/*', lambda _: None)
+            ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) else r.abort())
+            p = ctx.new_page(); errors = []; p.on('pageerror', lambda e: errors.append(str(e)))
+            p.route(url + '?lang=tr', lambda r: r.fulfill(body=page_html, content_type='text/html; charset=utf-8'))
+            p.add_init_script("""Math.random=(()=>{let s=628;return()=>(s=(s*16807)%2147483647)/2147483647})();
+             localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');
+             Element.prototype.requestFullscreen=()=>Promise.reject('test');""")
+            p.goto(url + '?lang=tr', wait_until='domcontentloaded', timeout=60000)
+            p.wait_for_function("()=>typeof Q628==='function'", timeout=60000)
+            ev = lambda s: p.evaluate('s=>Q628(s)', s)
+            ready = lambda e, t=30000: p.wait_for_function("s=>Q628(s)", arg=e, polling=100, timeout=t)
+            ev("window.drawRest628=render;true")
+            p.locator('#bNew').click(timeout=20000)
+            try: p.locator(f'#clsCards [data-cls="{cls}"]').evaluate('el=>el.click()', timeout=8000)
+            except Exception as e: print('sinif secimi:', e, flush=True)
+            p.locator('#cName').fill('Kanit ' + cls)
+            ev("SHIP176&&(SHIP176.pass=1);true")
+            p.locator('#cGo').evaluate('el=>el.onclick()')
+            ready("MODE==='play'&&Z===TOWN", 40000)
+            ev("SET.k21cin=false;P.ifr=1e9;P.hp=P.mhp||P.hp;true")
+            print('sinif', cls, '=', ev("P.cls||P.klass||(P.c&&P.c.id)||'?'"), flush=True)
+            p.wait_for_timeout(2500)
+            def spot(name, x, z, face=None):
+                ev(f"P.x={x};P.z={z};{'P.face='+str(face)+';' if face is not None else ''}true")
+                p.wait_for_timeout(700)
+                m = ev(SHOT + "(24)"); m.update(name=f'{cls}_{name}', cls=cls, at=[round(x, 2), round(z, 2)])
+                metrics.append(m); print('@@M', json.dumps(m, ensure_ascii=False), flush=True)
+                emit(f'{cls}_{name}', p.screenshot(type='png'))
+            if not ONLY or 't' in ONLY.split(','):
+                if cls == 'sovalye':
+                    print('@@TOWN', json.dumps(ev("TOWN.inter.map(i=>[i.kind,i.id||i.npc||i.n||'',+i.x.toFixed(1),+i.z.toFixed(1)])"), ensure_ascii=False), flush=True)
+                spot('sehir_giris', 30, 32.8)
+                for k in ['smith', 'merchant', 'well', 'waystone']:
+                    xz = ev(f"(()=>{{const i=TOWN.inter.find(i=>i.kind==='{k}'||i.id==='{k}'||i.npc==='{k}');return i?[i.x,i.z+2.2]:null}})()")
+                    if xz: spot('sehir_' + k, *xz)
+            for f in range(1, 6):
+                if ONLY and str(f) not in ONLY.split(','): continue
+                ev(f"enterFloor({f},{SEED});true")
+                ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
+                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true")
+                p.wait_for_timeout(2000)
+                info = ev("({W:Z.W,H:Z.H,rooms:(Z.rooms||[]).length,boss:!!Z.boss,hand:!!(window.isHand557&&isHand557(Z)),start:[+Z.start.x.toFixed(1),+Z.start.z.toFixed(1)],exit:Z.exitIt?[+Z.exitIt.x.toFixed(1),+Z.exitIt.z.toFixed(1)]:null,mobs:(Z.enemies||[]).length})")
+                print('@@FLOOR', f, json.dumps(info), flush=True)
+                spot(f'm{f}_giris', info['start'][0], info['start'][1])
+                rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                if rm: spot(f'm{f}_orta', *rm)
+                if info['exit']: spot(f'm{f}_cikis', info['exit'][0], info['exit'][1] + 2.5)
+            if errors: print('@@ERR', cls, errors[:5], flush=True)
+            ctx.close()
+(out / 'metrics.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=1))
+print('bitti', len(metrics), 'nokta', flush=True)
