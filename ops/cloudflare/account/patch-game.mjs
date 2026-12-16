@@ -1,3 +1,4 @@
+import {patchAshBed} from "./ashbed.mjs";
 import {patchChestBreath} from "./chest-breath.mjs";
 import {patchMineTide} from "./mine-tide.mjs";
 import {patchForkSign5} from "./fork-sign.mjs";
@@ -242,4 +243,5 @@ s=patchChapelBrazier14(s);
 s=patchForkSign5(s);
 s=patchMineTide(s);
 s=patchChestBreath(s);
+s=patchAshBed(s);
 fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))))))),{flag:'wx'});
