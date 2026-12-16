@@ -1,3 +1,4 @@
+import {patchOffscreenDanger} from "./offscreen-danger.mjs";
 import {patchExitRoute55} from "./exit-route.mjs";
 import {patchSparkChain} from "./spark-chain.mjs";
 import {patchChargeFoley15} from "./charge-foley.mjs";
@@ -230,4 +231,5 @@ s=patchGuardBreach(s);
 s=patchHaskFlank(s);
 s=patchChargeFoley15(s);
 s=patchExitRoute55(s);
+s=patchOffscreenDanger(s);
 fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))))))),{flag:'wx'});

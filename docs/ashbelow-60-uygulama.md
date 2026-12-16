@@ -21,3 +21,5 @@
 ## Faz 2
 
 - **55:** İlk beş mahzenin normal tek oyunculu rotasında, mevcut pusula geçişi açacak canlı Bekçi’yi, Bekçi Sandığı’nı veya gerçekten erişilebilir çıkışı gösterir. Gizli ve ulaşılamayan hedeflere işaret koymaz; manuel harita hedefi önceliklidir. Sıradan düşmanlar geçiş şartı değildir. Boss, Lord ve parti rotası aynıdır. Şövalye/Cadı ve Mahzen 1/2 olmak üzere dört yerel Chromium mobil-emülasyon provası; doğal sandık, tek anahtar ve kapı açılışı doğrulandı. Fiziksel cihaz denenmedi.
+
+- **43, görsel uyarı:** İlk beş mahzenin solo kapalı betasında, ekran dışında başlayan ve gerçekten temas edebilecek etkin saldırı için ekranda tek sabit yön işareti gösterilir. Görünür veya gizli düşman, duvar, iptal ve sona eren uyarı işaret üretmez. Uyarı varken yalnız otomatik çıkış kenar oku yerini ona bırakır. Sessiz mod, azaltılmış hareket, ekran çentiği ve önceki pusula dahil 13 yerel Chromium kontrolü geçti. Yeni ses miksajı veya fiziksel telefon testi yok.
