@@ -39,8 +39,9 @@ def emit(name, png):
         buf = io.BytesIO(); im.resize((640, int(640 * im.height / im.width))).save(buf, 'JPEG', quality=60)
         print('@@IMG', name, base64.b64encode(buf.getvalue()).decode(), flush=True)
 
-SHOT = """(n=>{updateCamera(0,true);camera.updateMatrixWorld();const t=[];let calls=0,tri=0;
- for(let i=0;i<n;i++){const a=performance.now();drawRest628();t.push(performance.now()-a);calls=renderer.info.render.calls;tri=renderer.info.render.triangles;}
+SHOT = """(n=>{updateCamera(0,true);camera.updateMatrixWorld();const t=[];let calls=0,tri=0;renderer.info.autoReset=false;
+ for(let i=0;i<4;i++)drawRest628();
+ for(let i=0;i<n;i++){renderer.info.reset();const a=performance.now();drawRest628();t.push(performance.now()-a);calls=renderer.info.render.calls;tri=renderer.info.render.triangles;}
  t.sort((a,b)=>a-b);const q=p=>+t[Math.min(t.length-1,Math.floor(p*t.length))].toFixed(2);
  return {p50:q(.5),p95:q(.95),p99:q(.99),max:+t[t.length-1].toFixed(2),calls,tri,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures};})"""
 
@@ -61,7 +62,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
             p.wait_for_function("()=>typeof Q628==='function'", timeout=60000)
             ev = lambda s: p.evaluate('s=>Q628(s)', s)
             ready = lambda e, t=30000: p.wait_for_function("s=>Q628(s)", arg=e, polling=100, timeout=t)
-            ev("window.drawRest628=render;true")
+            ev("window.drawRest628=render;render=()=>{};true")
             p.locator('#bNew').click(timeout=20000)
             try: p.locator(f'#clsCards [data-cls="{cls}"]').evaluate('el=>el.click()', timeout=8000)
             except Exception as e: print('sinif secimi:', e, flush=True)
@@ -75,9 +76,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
             def spot(name, x, z, face=None):
                 ev(f"P.x={x};P.z={z};{'P.face='+str(face)+';' if face is not None else ''}true")
                 p.wait_for_timeout(700)
-                m = ev(SHOT + "(24)"); m.update(name=f'{cls}_{name}', cls=cls, at=[round(x, 2), round(z, 2)])
+                m = ev(SHOT + "(16)"); m.update(name=f'{cls}_{name}', cls=cls, at=[round(x, 2), round(z, 2)])
                 metrics.append(m); print('@@M', json.dumps(m, ensure_ascii=False), flush=True)
-                emit(f'{cls}_{name}', p.screenshot(type='png'))
+                emit(f'{cls}_{name}', p.screenshot(type='png', timeout=90000, animations='disabled'))
             if not ONLY or 't' in ONLY.split(','):
                 if cls == 'sovalye':
                     print('@@TOWN', json.dumps(ev("TOWN.inter.map(i=>[i.kind,i.id||i.npc||i.n||'',+i.x.toFixed(1),+i.z.toFixed(1)])"), ensure_ascii=False), flush=True)
