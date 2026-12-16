@@ -1,3 +1,4 @@
+import {patchGearArchetypes030} from './gear-archetypes.mjs';
 import {patchBossIdentity028} from './boss-identity.mjs';
 import {patchTierTactics026} from './tier-tactics.mjs';
 import {patchCheckpointFive025} from './checkpoint-five.mjs';
@@ -420,5 +421,6 @@ s=patchVerticalLink024(s);
 s=patchCheckpointFive025(s);
 s=patchTierTactics026(s);
 s=patchBossIdentity028(s);
+s=patchGearArchetypes030(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
