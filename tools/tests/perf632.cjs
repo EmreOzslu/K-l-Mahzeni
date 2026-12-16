@@ -14,7 +14,7 @@ function scope(extra){
  let work=1;function updatePlayer(){T+=work*.5;}function updateEnemies(){T+=work*1;}function updateFx(){T+=.25;}function hud(){T+=.2;}function updateLabels(){T+=.1;}
  let draw=1;function render(){T+=draw?2:0;}let last=0;
  function loop(now){requestAnimationFrame(loop);if(!draw)return;updatePlayer();updateEnemies();updateFx();hud();updateLabels();render();}
- function enterFloor(n){T+=40;Z={kind:'dungeon',floor:n};}function goTown(){T+=30;Z={kind:'town'};}function switchZone(){}
+ function enterFloor(n){T+=40;Z={kind:'dungeon',floor:n};}function goTown(){T+=30;Z={kind:'town'};}function switchZone(){}function disposeZone(){}
  function step(ms){T+=ms;const q=rafQ;rafQ=[];for(const f of q)f(T);}
  ${extra||''}`;
  return head;
@@ -82,5 +82,31 @@ function scope(extra){
   assert.strictEqual(r.donus,1,'tek dönüş sayıldı');
  }
  L.push('633 tamam');
+}
+/* --- 633 P113: fps17 süpürmesi --- */
+{
+ const code=scope()+`
+ const disp=[];const THREE={BufferGeometry:{prototype:{dispose(){disp.push(this.id);}}}};
+ const node=(name,parent)=>{const o={name,parent:null,children:[]};if(parent){o.parent=parent;parent.children.push(o);}return o;};
+ const scene=node('scene');scene.isScene=true;const TOWN={group:node('town')};let DZ=null;const other=node('preview');other.isScene=true;
+ let gid=0;function geo17(){return {id:++gid,dispose(){}};}
+ const FPS17={G:new Map(),rigs:[]};function unsk17(r){r.sk17=null;const i=FPS17.rigs.indexOf(r);if(i>=0)FPS17.rigs.splice(i,1);}
+ const rig=(parent,cache)=>{const root=node('rig',parent);const G=geo17();if(cache)FPS17.G.set('s'+G.id,G);const r={root,sk17:[{geometry:G}]};FPS17.rigs.push(r);return r;};
+ `+src('633_motor_dayanim.js')+`
+ const z1={group:node('z1',scene)};const a=rig(z1.group,false),b=rig(z1.group,true);   /* eski zindan: biri önbellekte */
+ const dead=rig(null,false);                                                              /* ölüp sökülmüş, listede kalmış */
+ const town=rig(TOWN.group,false),prev=rig(other,false);P={rig:rig(scene,false)};
+ const z2={group:node('z2',scene)};DZ=z2;const live=rig(z2.group,false);
+ /* eski bölge sahneden çıkar ve söküm */
+ scene.children=scene.children.filter(c=>c!==z1.group);z1.group.parent=null;
+ disposeZone(z1);mdSupur633();
+ return {disp:disp.slice().sort((x,y)=>x-y),rigs:FPS17.rigs.length,keep:[town,prev,P.rig,live].map(r=>FPS17.rigs.includes(r)),gone:[a,b,dead].map(r=>FPS17.rigs.includes(r)),cached:[...FPS17.G.values()].map(g=>g.id),S:MD633.supurme};`;
+ const r=new Function(code)();
+ assert.deepStrictEqual(r.gone,[false,false,false],'kapanan bölge ve sökülmüş iskeletler listeden çıktı');
+ assert.deepStrictEqual(r.keep,[true,true,true,true],'kale, başka sahne, oyuncu ve açık zindan iskeletleri kaldı');
+ assert.deepStrictEqual(r.disp,[1,3],'yalnız önbellekte ve canlı iskelette olmayan geometriler bırakıldı (önbellekteki 2 kaldı)');
+ assert.deepStrictEqual(r.cached,[2],'önbellek değişmedi');
+ assert.strictEqual(r.S.iskelet,3);
+ L.push('633 süpürme tamam');
 }
 console.log('perf632: '+L.join(', '));

@@ -74603,6 +74603,23 @@ function mdAdim633(){const h=(typeof HZ64!=='undefined'&&HZ64&&HZ64.disp)||60;re
 {const _lp=loop;loop=function(now){
   try{if(MD633.gizli&&!document.hidden){MD633.gizli=0;const s=mdAdim633();if(typeof now==='number'&&now-last>s*2){last=now-s;MD633.donus++;MD633.son=now;}}}catch(e){}
   return _lp.apply(this,arguments);};}
+/* 633 · P113 GPU sahipliği: birleştirilmiş iskelet geometrileri (fps17) bölge kapanınca serbest kalır.
+   Önce: kapanan bölgedeki canlı düşmanların iskeletleri FPS17.rigs listesinde kalıyor, önbellekten düşen (own17) geometrinin
+   son sahibi önceden söküldüyse hiç bırakılmıyordu; 20 kale↔zindan çevriminde GPU geometri sayısı ~+50/çevrim artıyordu (benzetim ölçümü).
+   Sonra: bölge söküldükten sonra (freeZone12'den sonra) sahnede, kalede, açık zindanda ya da başka bir sahnede olmayan iskeletler
+   birleştirmeden ayrılır; önbellekte de canlı bir iskelette de olmayan birleşik geometri bırakılır. Önbellek sınırı (400) değişmedi.
+   Bırakılan geometri yanlışlıkla yeniden kullanılırsa three onu yeniden yükler (bozulmaz, yalnız bir kez yükleme maliyeti). */
+MD633.g17=new Set();MD633.supurme={iskelet:0,geo:0,tur:0};
+if(typeof geo17==='function'){const _g17=geo17;geo17=function(){const G=_g17.apply(this,arguments);try{if(G)MD633.g17.add(G);}catch(e){}return G;};}
+function mdTepe633(o){let p=o,n=0;while(p&&p.parent&&n<200){p=p.parent;n++;}return p;}
+function mdSupur633(){if(typeof FPS17==='undefined'||!FPS17||!FPS17.rigs)return;const S=MD633.supurme;S.tur++;
+ const tut=new Set();try{if(typeof scene!=='undefined'&&scene)tut.add(scene);if(typeof TOWN!=='undefined'&&TOWN&&TOWN.group)tut.add(TOWN.group);if(typeof DZ!=='undefined'&&DZ&&DZ.group)tut.add(DZ.group);if(typeof Z!=='undefined'&&Z&&Z.group)tut.add(Z.group);}catch(e){}
+ const oyuncu=(typeof P!=='undefined'&&P&&P.rig)?P.rig:null;
+ for(const r of FPS17.rigs.slice()){try{if(!r||!r.root||r===oyuncu)continue;const t=mdTepe633(r.root);if(tut.has(t)||t.isScene)continue;if(typeof unsk17==='function'){unsk17(r);S.iskelet++;}}catch(e){}}
+ const canli=new Set();for(const r of FPS17.rigs)if(r&&r.sk17)for(const sm of r.sk17)if(sm&&sm.geometry)canli.add(sm.geometry);
+ const onbellek=new Set(FPS17.G?FPS17.G.values():[]);
+ for(const G of MD633.g17){if(onbellek.has(G)||canli.has(G))continue;try{THREE.BufferGeometry.prototype.dispose.call(G);S.geo++;}catch(e){}MD633.g17.delete(G);}}
+{const _dz=disposeZone;disposeZone=function(z){const r=_dz.apply(this,arguments);try{if(z&&(typeof TOWN==='undefined'||z!==TOWN))setTimeout(mdSupur633,1600);}catch(e){}return r;};}
 
 })();
 </script>
