@@ -1,0 +1,5 @@
+# Ashbelow · 60 geliştirme / Faz 1
+
+- **41, takla kısmı:** Kapalı web betada Şövalye ve Cadı. Takla veya şarjın son 120 ms'ine girildiğinde yalnız son talebi tut. Bölge değişimi, oturum arka planı, ölüm, panel ve ilgili durum geçişlerinde kuyruk düşer. Zaman aşımı odadan odaya komut taşımaz; yeni bir takla şarjı eklenmez. Arena, kasaba ve diğer sınıfların yolu değiştirilmez. Beceri tamponlarının birleştirilmesi henüz yapılmadı.
+- Doğrulama: `node ops/cloudflare/account/dodge-buffer-checks.mjs`. Yerel Chromium'da Kül Şövalyesi için klavye, Fırtına Cadısı için dokunma olayı ve beş kontrollü oyun adımı kullanıldı. İki sınıfta önceki takla sonuna ulaşınca tam bir şarj harcandı, ikinci bir atılma ve sayfa hatası yok. Fiziksel cihaz ve değişken kare hızı ölçümü değildir.
+- **52:** Önceki gerçek-isabet düzeltmesi güncel main'de yeniden doğrulandı. Boş/engellenen/isabetsiz vuruş adımı geçirmez; gerçek ilk isabet ve öldüren ilk isabet geçer. Bkz. [Thyra ilk isabet testi](qa/thyra-ilk-isabet.md).
