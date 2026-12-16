@@ -1,3 +1,7 @@
+import {patchCageReturn} from './cage-return.mjs';
+import {patchTierPatrol8} from './tier-patrol.mjs';
+import {patchAllyDust58} from './ally-dust.mjs';
+import {patchEdrunVerse} from './edrun-verse.mjs';
 import {patchPartyProgress} from './party-progress.mjs';
 import {patchRestRetreat18} from './rest-retreat.mjs';
 import {patchWellEcho26} from './well-echo.mjs';
@@ -282,4 +286,8 @@ s=patchCampStory19(s);
 s=patchVorhKeepsake(s);
 s=patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchSkillAffix49(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))))))));
 s=patchPartyProgress(s);
+s=patchTierPatrol8(s);
+s=patchAllyDust58(s);
+s=patchEdrunVerse(s);
+s=patchCageReturn(s);
 fs.writeFileSync(output,s,{flag:'wx'});
