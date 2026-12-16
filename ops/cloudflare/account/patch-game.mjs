@@ -1,3 +1,4 @@
+import {patchRemoteSkillIdentity041} from './remote-skill-identity.mjs';
 import {patchPartyReadiness040} from './party-readiness.mjs';
 import {patchForgeLesson035} from './forge-lesson.mjs';
 import {patchLoadoutConfirmation033} from './loadout-confirmation.mjs';
@@ -432,5 +433,6 @@ s=patchForgeQuote032(s);
 s=patchLoadoutConfirmation033(s);
 s=patchForgeLesson035(s);
 s=patchPartyReadiness040(s);
+s=patchRemoteSkillIdentity041(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
