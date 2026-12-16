@@ -1,3 +1,4 @@
+import {patchCastRelease44} from "./cast-release.mjs";
 import {patchSkillBuffer631} from "./skill-buffer.mjs";
 import {patchDodgeBuffer} from "./dodge-buffer.mjs";
 import {patchFramePacing} from "./frame-pacing.mjs";
@@ -220,4 +221,4 @@ s=s.replace(body[0],'<script src="/gameplay-save.mjs" type="module"></script>'+b
 const earlyStaffGesture631='if(staff&&ready(q)){';
 if(s.split(earlyStaffGesture631).length!==2)throw new Error('Staff aim gesture hook changed');
 s=s.replace(earlyStaffGesture631,'if(staff&&i===0&&ready(q)){');
-fs.writeFileSync(output,patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))))),{flag:'wx'});
+fs.writeFileSync(output,patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))))),{flag:'wx'});
