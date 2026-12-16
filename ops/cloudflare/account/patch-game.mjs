@@ -1,3 +1,4 @@
+import {patchThyraContact021} from './thyra-contact.mjs';
 import {patchDeathRecap020} from './death-recap.mjs';
 import {patchRestSafety019} from './rest-safety.mjs';
 import {patchBossGate018} from './boss-gate.mjs';
@@ -406,5 +407,6 @@ s=patchBossPhase017(s);
 s=patchBossGate018(s);
 s=patchRestSafety019(s);
 s=patchDeathRecap020(s);
+s=patchThyraContact021(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
