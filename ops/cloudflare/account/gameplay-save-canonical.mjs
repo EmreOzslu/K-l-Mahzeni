@@ -52,16 +52,30 @@ async function catalog(){
 }
 async function flush(){
  if(!own()||!playing||!playing.touched||busy||pending||playing.conflict)return;
- const p=playing,data=game.working();
- if(!data||game.playingId()!==p.i||rawComparable(data)===p.base)return;
- // Pending working data stays in a private, per-tab recovery key; never a second playable title record.
- try{recovery?.put(scratch(p.i),data);}catch{}
+ const p=playing,working=game.working();
+ if(!working||game.playingId()!==p.i||(!p.awaiting&&rawComparable(working)===p.base))return;
+ // Keep the latest draft while resolving the exact previous write.
+ try{recovery?.put(scratch(p.i),working);}catch{}
  pending=true;
+ const prior=p.awaiting,rev=prior?.rev??p.rev,data=prior?.data??working;
  try{
-  const r=await cloud.push(p.i,p.rev,data);
+  let r,reconciled=false;
+  try{r=await cloud.push(p.i,rev,data);}
+  catch(e){
+   if(!own()||playing!==p)return;
+   if(e.status!==409){p.awaiting={rev,data};throw e;}
+   if(!prior)throw e;
+   // Require the expected immediate successor and exact bytes from the sent write.
+   try{r=await cloud.load(p.i);}
+   catch{throw Error('Cloud acknowledgement could not be verified');}
+   if(!safe(r)||r.rev!==rev+1||r.data!==data)throw e;
+   reconciled=true;
+  }
   if(!own()||playing!==p)return;
-  if(r.rev!==p.rev+1)throw Error('bad revision');p.rev=r.rev;p.base=rawComparable(data);entries.set(p.i,{rev:r.rev,data});
+  if(r.rev!==rev+1)throw Error('bad revision');
+  p.awaiting=null;p.rev=r.rev;p.base=rawComparable(data);entries.set(p.i,{rev:r.rev,data});
   if(game.working()===data){recovery?.remove(scratch(p.i));}
+  if(reconciled)notice('Bulut kaydı doğrulandı.');
  }catch(e){
   if(e.status===409){p.conflict=true;notice('Bulut kaydı başka bir yerde değişti. Bu oturumun taslağı cihazda korunuyor.');}
   else notice('Bulut bağlantısı kesildi. Bu oturumun taslağı korunuyor.');
