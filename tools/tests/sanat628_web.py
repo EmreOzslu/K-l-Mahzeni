@@ -24,7 +24,7 @@ class Hd(SimpleHTTPRequestHandler):
         try: super().copyfile(*a)
         except (BrokenPipeError, ConnectionResetError): pass
 
-args = ['--no-sandbox', '--no-zygote', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+args = ['--autoplay-policy=no-user-gesture-required', '--no-sandbox', '--no-zygote', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
 opt = {'args': args}
 if os.getenv('KM_CHROMIUM'): opt['executable_path'] = os.environ['KM_CHROMIUM']
 end = game.rfind('})();'); page_html = game[:end] + "window.Q628=s=>eval(s);" + game[end:]
@@ -64,13 +64,15 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
             ready = lambda e, t=30000: p.wait_for_function("s=>Q628(s)", arg=e, polling=100, timeout=t)
             ev("window.drawRest628=render;render=()=>{};true")
             p.locator('#bNew').click(timeout=20000)
-            try: p.locator(f'#clsCards [data-cls="{cls}"]').evaluate('el=>el.click()', timeout=8000)
-            except Exception as e: print('sinif secimi:', e, flush=True)
+            ev(f"SELCLS='{cls}';renderCreate();true")
             p.locator('#cName').fill('Kanit ' + cls)
             ev("SHIP176&&(SHIP176.pass=1);true")
             p.locator('#cGo').evaluate('el=>el.onclick()')
             ready("MODE==='play'&&Z===TOWN", 40000)
             ev("SET.k21cin=false;P.ifr=1e9;P.hp=P.mhp||P.hp;true")
+            for _ in range(8):  # gemi/liman girişi (intro27) atlanır; kanıt aynı sabit şehir karesinden alınır
+                if not ev("typeof IN27!=='undefined'&&IN27.on"): break
+                ev("try{IN27.legend&&document.querySelector('.lg27 button')?.click();end27()}catch(e){};true"); p.wait_for_timeout(600)
             print('sinif', cls, '=', ev("P.cls||P.klass||(P.c&&P.c.id)||'?'"), flush=True)
             p.wait_for_timeout(2500)
             def spot(name, x, z, face=None):
@@ -83,21 +85,30 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 if cls == 'sovalye':
                     print('@@TOWN', json.dumps(ev("TOWN.inter.map(i=>[i.kind,i.id||i.npc||i.n||'',+i.x.toFixed(1),+i.z.toFixed(1)])"), ensure_ascii=False), flush=True)
                 spot('sehir_giris', 30, 32.8)
-                for k in ['smith', 'merchant', 'well', 'waystone']:
-                    xz = ev(f"(()=>{{const i=TOWN.inter.find(i=>i.kind==='{k}'||i.id==='{k}'||i.npc==='{k}');return i?[i.x,i.z+2.2]:null}})()")
-                    if xz: spot('sehir_' + k, *xz)
+                for ad, k in [('kuyu', 'xs_kuyu'), ('demirci', 'smith'), ('simya', 'alch'), ('ahir', 'stab'), ('portal', 'portal')]:
+                    xz = ev(f"(()=>{{const i=TOWN.inter.find(i=>i.kind==='{k}'||i.id==='{k}');return i?[i.x,i.z+3]:null}})()")
+                    if xz: spot('sehir_' + ad, *xz)
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
-                ev(f"enterFloor({f},{SEED});true")
+                ev(f"enterFloor({f},{SEED + f});true")
                 ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true")
                 p.wait_for_timeout(2000)
-                info = ev("({W:Z.W,H:Z.H,rooms:(Z.rooms||[]).length,boss:!!Z.boss,hand:!!(window.isHand557&&isHand557(Z)),start:[+Z.start.x.toFixed(1),+Z.start.z.toFixed(1)],exit:Z.exitIt?[+Z.exitIt.x.toFixed(1),+Z.exitIt.z.toFixed(1)]:null,mobs:(Z.enemies||[]).length})")
+                info = ev("({W:Z.W,H:Z.H,rooms:(Z.rooms||[]).length,boss:!!Z.boss,hand:!!(window.isHand557&&isHand557(Z)),start:[+Z.start.x.toFixed(1),+Z.start.z.toFixed(1)],exit:Z.exitIt?[+Z.exitIt.x.toFixed(1),+Z.exitIt.z.toFixed(1)]:null,mobs:(Z.enemies||[]).length,mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),bg:scene.background.getHexString()})")
                 print('@@FLOOR', f, json.dumps(info), flush=True)
                 spot(f'm{f}_giris', info['start'][0], info['start'][1])
                 rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
                 if rm: spot(f'm{f}_orta', *rm)
                 if info['exit']: spot(f'm{f}_cikis', info['exit'][0], info['exit'][1] + 2.5)
+                if f == 1:  # ses yoklaması: 4 sn yürüyüş, başlayan ses kaynağı ve adım çağrısı sayımı (ses cihazı ölçümü DEĞİL)
+                    ev(f"P.x={info['start'][0]};P.z={info['start'][1]};SET.sound=true;try{{auInit()}}catch(e){{}};window.A628={{n:0}};"
+                       "if(!AudioScheduledSourceNode.prototype.s628){const o=AudioScheduledSourceNode.prototype.start;AudioScheduledSourceNode.prototype.s628=1;"
+                       "AudioScheduledSourceNode.prototype.start=function(){A628.n++;return o.apply(this,arguments)}};"
+                       "window.S628&&(S628.n={step:0,adim:0,katman:0});window.X628=[P.x,P.z];true")
+                    p.wait_for_timeout(300); ev("A628.n=0;true")
+                    p.keyboard.down('KeyW'); p.wait_for_timeout(4000); p.keyboard.up('KeyW')
+                    r = ev("({ctx:AU.ctx?AU.ctx.state:null,kaynak:A628.n,yol:+Math.hypot(P.x-X628[0],P.z-X628[1]).toFixed(2),s628:window.S628?S628.n:null})")
+                    print('@@SES', cls, json.dumps(r), flush=True)
             if errors: print('@@ERR', cls, errors[:5], flush=True)
             ctx.close()
 (out / 'metrics.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=1))
