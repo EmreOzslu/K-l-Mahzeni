@@ -1,3 +1,4 @@
+import {patchCombatBalance642} from './combat-balance.mjs';
 import {patchSteadyRender} from './steady-render.mjs';
 import {patchHitLabelWrites1440} from './hit-label-writes.mjs';
 import {patchReadableWellFloors1452} from './readable-well-floors.mjs';
@@ -362,4 +363,5 @@ s=patchSteadyRender(s);
 s=patchHitLabelWrites1440(s);
 s=patchReadableWellFloors1452(s);
 s=patchLoadingArtCss1452(patchLoadingArt1452(s));
+s=patchCombatBalance642(s);
 fs.writeFileSync(output,s,{flag:'wx'});
