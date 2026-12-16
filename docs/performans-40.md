@@ -127,3 +127,7 @@ Düşen nesne her zamanki gibi önce hareket eder. Nesne toplanma alanının aç
 ### Işık seçiminde aynı uzaklığın yeniden kullanılmaması
 
 Her sıralamada statik ışığın uzaklığı yalnız bir kez hesaplanır. Eşit uzaklık önceliği, canlı ışık sırası, konumlar, RGB, titreşim, şiddet, mesafe ve geçici ışıkların süresi korunur. Aynı Chromium sahnesinde 114'er karelik ölçüm: şehirde 1.896 → 1.646, Mahzen 1’de 2.068 → 1.822 koordinat okuması. 6.000 tohumlu işlev denemesi 2/3/5 ışık yuvalarıyla eşdeğer. Bunlar CPU işlem sayılarıdır; gölge, GPU, fiziksel cihaz veya FPS iddiası değildir.
+
+### Pencere ve piksel oranı birlikte değiştiğinde tek WebGL tampon kurulumu
+
+Grafik yöneticisi hem boyutu hem DPR’yi aynı uygulamada değiştirirken r147 artık ana çizim tamponunu iki yerine bir kez boyutlandırır. Tek değişkenli, değişmeyen, XR, ara hedef ve WebGL bağlamı kurtarma yolları mevcut davranışı korur. Masaüstü ve dokunmatik Chromium’da pencere boyutu, DPI, CSS, kamera, viewport, bloom tampon boyutları ve örnek çizim pikselleri eşleşti; aynı geçişte ana tampon/viewport yazımı 2 → 1. Bu yalnız geçiş maliyetidir; FPS veya fiziksel cihaz ölçümü değildir.
