@@ -1,3 +1,4 @@
+import {patchFireballCenter003} from './fireball-center.mjs';
 import {patchStaffCharge002} from './staff-charge.mjs';
 import {patchYarmaOpening001} from './yarma-opening.mjs';
 import {patchCloudCanonical} from './canonical-game.mjs';
@@ -370,5 +371,6 @@ s=patchCombatBalance642(s);
 s=patchCloudCanonical(s);
 s=patchYarmaOpening001(s);
 s=patchStaffCharge002(s);
+s=patchFireballCenter003(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
