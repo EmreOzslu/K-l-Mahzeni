@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {ashFrostPace004 as pace,ashFrostPosture004 as posture} from './frost-exit.mjs';
+const mark={z:1,at:2,until:2.72};
+assert.equal(pace(mark,1,2),1.15);
+assert.equal(pace(mark,1,2.719),1.15);
+assert.equal(pace(mark,1,2.72),1);
+assert.equal(pace(mark,2,2.2),1);
+assert.equal(pace(mark,1,1.9),1);
+assert.equal(posture(.8),.82);
+assert.equal(posture(.84),.84);
+assert.equal(posture(0),.085);
+console.log('PASS P004 bounded movement and non-triggering boss stagger contribution');
