@@ -76,15 +76,16 @@ XTICK.push(dt=>{
  Taban (CI 49824882727, 49836309058): 24_layouts ruh halini tohumdan seçiyor, derinlikten bağımsız; 41 ve 49 ikisi de
  "Kan Işığı", yani en kalabalık katlar düşman ateşi ve tehlike uyarısıyla aynı kırmızıya boyanıyor. Sis rengini hafifçe
  kaydırmak karede görünmedi (geri alındı). Burada seçim listesi değişir: 31–40'ta kırmızı çıkar, bildik soğuk ruh halleri
- yanına bir mor-kül eklenir; 41–50'de yeni derin set (mor kül, kükürt buğusu, kemik ayazı) baskın olur. Liste uzunluğu
- aynı kalır, seçim yine aynı tohum karmasıyla yapılır; yalnız sis/ışık rengi ve ışık çarpanı. Oda, doku, düşman,
+ yanına bir mor-kül eklenir; 41–50'de yeni derin set (mor kül, kükürt buğusu, kemik ayazı) baskın olur, Zifiri yok.
+ Liste uzunluğu aynı kalır, seçim aynı tohum karmasıyla, liste kat/4 kadar döndürülerek yapılır (sabit eşleme 41 ve 49'u
+ aynı ruh haline düşürüyordu); yalnız sis/ışık rengi ve ışık çarpanı. Oda, doku, düşman,
  ganimet, portal, tehlike rengi ve zorluk değişmez. 250 katlık sırada her 50'lik bölümün 31–50'si için geçer. */
 const D628=(()=>{const M={};for(const m of MOODS)if(m)M[m.n]=m;
  const mor={n:'Mor Kül',fog:0x2a2038,fm:.45,h:.95,lt:0xb49cff},kuk={n:'Kükürt Buğusu',fog:0x0f3532,fm:.45,h:.95,lt:0x5fe0c8},
   kem={n:'Kemik Ayazı',fog:0x34363f,fm:.5,h:.9,lt:0xd6dcff};
  return {a:[null,M['Sisli'],M['Buz Nefesi'],M['Zifiri'],mor,M['Altın Toz'],M['Buz Nefesi'],mor],
-  b:[mor,kuk,kem,M['Zifiri'],mor,kuk,kem,M['Buz Nefesi']]};})();
-function derinSet628(f){const d=((((f|0)||1)-1)%50)+1;return d<=30?null:d<=40?D628.a:D628.b;}
+  b:[mor,kuk,kem,M['Buz Nefesi'],mor,kuk,kem,M['Sisli']]};})();
+function derinSet628(f){const d=((((f|0)||1)-1)%50)+1;if(d<=30)return null;const L=d<=40?D628.a:D628.b,k=d>>2;return L.map((_,i)=>L[(i+k)%L.length]);}
 {const base=enterFloor;enterFloor=function(f,s){const L=on628('derin')?derinSet628(f):null;let eski=null;
  if(L&&L.length===MOODS.length){eski=MOODS.slice();for(let i=0;i<L.length;i++)MOODS[i]=L[i];}
  try{return base.apply(this,arguments);}finally{if(eski)for(let i=0;i<eski.length;i++)MOODS[i]=eski[i];}};}
