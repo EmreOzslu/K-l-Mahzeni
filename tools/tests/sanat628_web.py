@@ -77,6 +77,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
             p.wait_for_timeout(2500)
             def spot(name, x, z, face=None):
                 ev("typeof IN27!=='undefined'&&IN27.on&&end27();true")
+                try: p.wait_for_function("()=>{const c=document.getElementById('kmWellLoad297');return !c||c.hidden}", timeout=15000)
+                except Exception: ev("(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true;return true})()"); print('yukleme karti zorla gizlendi', name, flush=True)
                 ev(f"P.x={x};P.z={z};{'P.face='+str(face)+';' if face is not None else ''}true")
                 p.wait_for_timeout(700)
                 m = ev(SHOT + "(16)"); m.update(name=f'{cls}_{name}', cls=cls, at=[round(x, 2), round(z, 2)])
@@ -89,6 +91,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 for ad, k in [('kuyu', 'xs_kuyu'), ('demirci', 'smith'), ('simya', 'alch'), ('ahir', 'stab'), ('portal', 'portal')]:
                     xz = ev(f"(()=>{{const i=TOWN.inter.find(i=>i.kind==='{k}'||i.id==='{k}'||i.npc==='{k}'||i.n==='{k}');return i?[i.x,i.z+3]:null}})()")
                     if xz: spot('sehir_' + ad, *xz)
+            if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
+                print('@@FLOOR', 'sisli', json.dumps(ev("({mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),bg:scene.background.getHexString(),kind:Z.kind,x628:typeof S628==='undefined'?null:[on628('bos'),dun628(),XTICK.some(f=>String(f).includes('cap628')),+(.2126*scene.fog.color.r+.7152*scene.fog.color.g+.0722*scene.fog.color.b).toFixed(3)]})")), flush=True)
+                rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                if rm: spot('m3_sisli', *rm)
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
                 ev(f"enterFloor({f},{SEED + f});true")
@@ -110,12 +118,6 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     p.keyboard.down('KeyW'); p.wait_for_timeout(4000); p.keyboard.up('KeyW')
                     r = ev("({ctx:AU.ctx?AU.ctx.state:null,kaynak:A628.n,yol:+Math.hypot(P.x-X628[0],P.z-X628[1]).toFixed(2),s628:typeof S628!=='undefined'?S628.n:null})")
                     print('@@SES', cls, json.dumps(r), flush=True)
-            if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
-                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
-                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
-                print('@@FLOOR', 'sisli', json.dumps(ev("({mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),bg:scene.background.getHexString()})")), flush=True)
-                rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
-                if rm: spot('m3_sisli', *rm)
             if errors: print('@@ERR', cls, errors[:5], flush=True)
             ctx.close()
 (out / 'metrics.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=1))
