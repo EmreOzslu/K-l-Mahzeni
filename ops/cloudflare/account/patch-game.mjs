@@ -1,3 +1,4 @@
+import {patchBulkSaleGuard} from './bulk-sale-guard.mjs';
 import {patchVisualPriority37} from './visual-priority.mjs';
 import {patchMaterialImpact} from './material-impact.mjs';
 import {patchDecorationBudget39} from './decor-budget.mjs';
@@ -306,4 +307,5 @@ s=patchDecorationBudget39(s);
 s=patchFairRetry(s);
 s=patchDeathCause53(s);
 s=patchSeasonStorm(s);
+s=patchBulkSaleGuard(s);
 fs.writeFileSync(output,s,{flag:'wx'});

@@ -24,3 +24,9 @@ Mahzen HUD’unda sosyal düğme simge ve çevrimiçi sayısına iner; tıklama 
 
 ### 3a. Çantada takılı ve seçilen eşya
 Yüzük dışındaki tanımlanmış ve sınıfa uygun ekipmanlar için iki eşyanın adı ile değişen karakter değerleri tek tabloda: şu an, takınca ve fark. Karşılaştırma oyunun mevcut hesaplayıcısını kullanır, puan tahminini bu görünümde tekrar göstermez. Takılı eşyanın eski ayrıntıları açılabilir; eşyayı kuşanma ve diğer işlemler aynı kalır. Ayrıntılı HUD, yüzük yuvası seçimi ve NPC ekranları mevcut yolu kullanır. Yüzükler ve yeni oyuncu provası bu alt paketin kapsamı dışındadır.
+
+### 2c. Tehlike geldiğinde öncelik
+İlk iki mahzende yaklaşan saldırının işareti yayındayken ikincil parıltı ve sıradan eşya yazısı kısılır. Etkileşim alanı, saldırının şekli ve önemli ganimet korunur; sunak, kapı ve sandık mevcut düğmede ayrı şekillerle okunur. Bu alt paket 9cd68f6 ile kapalı web betada yayımlandı.
+
+### 3b. Demircide güvenli toplu satış
+Normal, büyülü ve tanımlı nadir satışları artık yalnız uygun, korumasız eşyayı satar. Kilitli, karaktere bağlı veya görev eşyası atlanır; kalanları özetler. Tekli satış/parçalama, fiyat, ayarlar ve otomatik kuşanma değişmez. Masaüstü Şövalye ve dokunmatik Cadı yerel senaryolarında eski kayıp yeniden üretildi; koruma, altın tutarı ve tekrar satış karşılaştırıldı.
