@@ -1,5 +1,6 @@
 import {patchPickupDistance35} from './pickup-distance.mjs';
 import {patchLightRank33} from './light-rank.mjs';
+import {patchTutorialFocus} from './tutorial-focus.mjs';
 import {patchBulkSaleGuard} from './bulk-sale-guard.mjs';
 import {patchVisualPriority37} from './visual-priority.mjs';
 import {patchMaterialImpact} from './material-impact.mjs';
@@ -312,4 +313,5 @@ s=patchSeasonStorm(s);
 s=patchBulkSaleGuard(s);
 s=patchPickupDistance35(s);
 s=patchLightRank33(s);
+s=patchTutorialFocus(s);
 fs.writeFileSync(output,s,{flag:'wx'});

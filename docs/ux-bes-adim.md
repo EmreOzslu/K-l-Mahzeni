@@ -30,3 +30,6 @@ Yüzük dışındaki tanımlanmış ve sınıfa uygun ekipmanlar için iki eşya
 
 ### 3b. Demircide güvenli toplu satış
 Normal, büyülü ve tanımlı nadir satışları artık yalnız uygun, korumasız eşyayı satar. Kilitli, karaktere bağlı veya görev eşyası atlanır; kalanları özetler. Tekli satış/parçalama, fiyat, ayarlar ve otomatik kuşanma değişmez. Masaüstü Şövalye ve dokunmatik Cadı yerel senaryolarında eski kayıp yeniden üretildi; koruma, altın tutarı ve tekrar satış karşılaştırıldı.
+
+### 4a. İlk Mahzen: tek Thyra yönlendirmesi
+Thyra, can yarının altına düşünce ve elde iksir varsa mevcut hedef kartını bir kere iksir çağrısına çevirir. O sırada Thyra'nın düşman yön oku ve rehberin minimap hedefi gösterilmez; bağımsız navigasyon ve tehlike işaretleri kalır. Can toparlanınca veya iksir bitince aynı görev geri gelir. Geç düğmesi, gerçek vuruş şartı, sağlık eşiği, iksir kullanımı ve diğer panellerin önceliği korunur. Ölçüm, yerel masaüstü Şövalye ve dokunmatik Cadı Türkçe/İngilizce tarayıcı senaryolarıdır; fiziksel cihaz ölçümü değildir.
