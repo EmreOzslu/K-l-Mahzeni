@@ -1,3 +1,4 @@
+import {patchChainTarget005} from './chain-target.mjs';
 import {patchFrostExit004} from './frost-exit.mjs';
 import {patchFireballCenter003} from './fireball-center.mjs';
 import {patchStaffCharge002} from './staff-charge.mjs';
@@ -374,5 +375,6 @@ s=patchYarmaOpening001(s);
 s=patchStaffCharge002(s);
 s=patchFireballCenter003(s);
 s=patchFrostExit004(s);
+s=patchChainTarget005(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
