@@ -1,3 +1,4 @@
+import {patchLandscapeBag} from "./bag-layout.mjs";
 import {patchArmorStyle} from "./armor-style.mjs";
 import {patchSkillRole21} from "./skill-role.mjs";
 import {patchAspectLoadout7} from "./aspect-loadout.mjs";
@@ -257,4 +258,5 @@ s=patchRankForecast(s);
 s=patchSkillRole21(s);
 s=patchAspectLoadout7(s);
 s=patchArmorStyle(s);
+s=patchLandscapeBag(s);
 fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchSkillAffix49(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))))))),{flag:'wx'});
