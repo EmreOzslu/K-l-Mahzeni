@@ -69,13 +69,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
             ev("SHIP176&&(SHIP176.pass=1);true")
             p.locator('#cGo').evaluate('el=>el.onclick()')
             ready("MODE==='play'&&Z===TOWN", 40000)
-            ev("SET.k21cin=false;P.ifr=1e9;P.hp=P.mhp||P.hp;true")
+            ev("SET.k21cin=false;P.ifr=1e9;P.hp=P.mhp||P.hp;P.intro27=1;P.prolog10=1;true")
             for _ in range(8):  # gemi/liman girişi (intro27) atlanır; kanıt aynı sabit şehir karesinden alınır
                 if not ev("typeof IN27!=='undefined'&&IN27.on"): break
                 ev("try{IN27.legend&&document.querySelector('.lg27 button')?.click();end27()}catch(e){};true"); p.wait_for_timeout(600)
             print('sinif', cls, '=', ev("P.cls||P.klass||(P.c&&P.c.id)||'?'"), flush=True)
             p.wait_for_timeout(2500)
             def spot(name, x, z, face=None):
+                ev("typeof IN27!=='undefined'&&IN27.on&&end27();true")
                 ev(f"P.x={x};P.z={z};{'P.face='+str(face)+';' if face is not None else ''}true")
                 p.wait_for_timeout(700)
                 m = ev(SHOT + "(16)"); m.update(name=f'{cls}_{name}', cls=cls, at=[round(x, 2), round(z, 2)])
@@ -86,7 +87,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     print('@@TOWN', json.dumps(ev("TOWN.inter.map(i=>[i.kind,i.id||i.npc||i.n||'',+i.x.toFixed(1),+i.z.toFixed(1)])"), ensure_ascii=False), flush=True)
                 spot('sehir_giris', 30, 32.8)
                 for ad, k in [('kuyu', 'xs_kuyu'), ('demirci', 'smith'), ('simya', 'alch'), ('ahir', 'stab'), ('portal', 'portal')]:
-                    xz = ev(f"(()=>{{const i=TOWN.inter.find(i=>i.kind==='{k}'||i.id==='{k}');return i?[i.x,i.z+3]:null}})()")
+                    xz = ev(f"(()=>{{const i=TOWN.inter.find(i=>i.kind==='{k}'||i.id==='{k}'||i.npc==='{k}'||i.n==='{k}');return i?[i.x,i.z+3]:null}})()")
                     if xz: spot('sehir_' + ad, *xz)
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
@@ -102,13 +103,19 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 if info['exit']: spot(f'm{f}_cikis', info['exit'][0], info['exit'][1] + 2.5)
                 if f == 1:  # ses yoklaması: 4 sn yürüyüş, başlayan ses kaynağı ve adım çağrısı sayımı (ses cihazı ölçümü DEĞİL)
                     ev(f"P.x={info['start'][0]};P.z={info['start'][1]};SET.sound=true;try{{auInit()}}catch(e){{}};window.A628={{n:0}};"
-                       "if(!AudioScheduledSourceNode.prototype.s628){const o=AudioScheduledSourceNode.prototype.start;AudioScheduledSourceNode.prototype.s628=1;"
-                       "AudioScheduledSourceNode.prototype.start=function(){A628.n++;return o.apply(this,arguments)}};"
-                       "window.S628&&(S628.n={step:0,adim:0,katman:0});window.X628=[P.x,P.z];true")
+                       "for(const C of [AudioBufferSourceNode,OscillatorNode]){const pr=C.prototype;if(pr.s628)continue;const o=pr.start;pr.s628=1;"
+                       "pr.start=function(){A628.n++;return o.apply(this,arguments)}};"
+                       "typeof S628!=='undefined'&&(S628.n={step:0,adim:0,katman:0});window.X628=[P.x,P.z];true")
                     p.wait_for_timeout(300); ev("A628.n=0;true")
                     p.keyboard.down('KeyW'); p.wait_for_timeout(4000); p.keyboard.up('KeyW')
-                    r = ev("({ctx:AU.ctx?AU.ctx.state:null,kaynak:A628.n,yol:+Math.hypot(P.x-X628[0],P.z-X628[1]).toFixed(2),s628:window.S628?S628.n:null})")
+                    r = ev("({ctx:AU.ctx?AU.ctx.state:null,kaynak:A628.n,yol:+Math.hypot(P.x-X628[0],P.z-X628[1]).toFixed(2),s628:typeof S628!=='undefined'?S628.n:null})")
                     print('@@SES', cls, json.dumps(r), flush=True)
+            if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
+                print('@@FLOOR', 'sisli', json.dumps(ev("({mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),bg:scene.background.getHexString()})")), flush=True)
+                rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                if rm: spot('m3_sisli', *rm)
             if errors: print('@@ERR', cls, errors[:5], flush=True)
             ctx.close()
 (out / 'metrics.json').write_text(json.dumps(metrics, ensure_ascii=False, indent=1))
