@@ -1,3 +1,4 @@
+import {patchDangerFootprint012} from './danger-footprint.mjs';
 import {patchPackRoles011} from './pack-roles.mjs';
 import {patchStarterRhythm010} from './starter-rhythm.mjs';
 import {patchTargetResistance009} from './target-resistance.mjs';
@@ -388,5 +389,6 @@ s=patchInputIntent008(s);
 s=patchTargetResistance009(s);
 s=patchStarterRhythm010(s);
 s=patchPackRoles011(s);
+s=patchDangerFootprint012(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
