@@ -143,3 +143,6 @@ Yükleme kartına ait shader hazırlığı, gizlilik ve kamera sınırı bayrakl
 
 ### Mahzen 1: düşmanın müttefik hedefi araması
 Düşman, müttefik listesi boşsa hemen eski oyuncu hedefini döndürür. Adayın tek ekseni bile eski 6 birimlik veya mevcut hedefi geçme eşiğinin dışındaysa karekök alınmaz. Tuzakların atlanması, seçilen hedef, eşitlik sırası ve kabul edilen tam uzaklık korunur. Sekiz yerli yardımcı/tuzak ve 43 sıradan düşmanla, beş konumdan 215 yerel Chromium karşılaştırmasında aynı hedef ve uzaklık çıktı; bu yoğun örnekte 1.505→120 `hypot` çağrısı. Ek 9.000 sınır/eşitlik senaryosu geçti. Bu, fiziksel cihaz ya da kare hızı ölçümü değildir.
+
+### Dövüş yazıları: yalnız değişen stil yazılır
+Mahzen 1’de Kül Şövalyesi ve Fırtına Cadısı, sekiz gerçek hasar yazısı ve 80 kontrollü kareyle yeni kare ritmi paketi üzerinde karşılaştırıldı. Görünürlük, konum, saydamlık, ekranda çözülmüş yazı, sıralama, renk, ömür ve 3B yazı konumu aynı; dışarıdan değiştirilen stil gerektiğinde aynen düzeltilir. Açık DOM yazısı modunda gereksiz stil yazımı 1.491→481; azaltılmış hareketle 1.491→254. Varsayılan WebGL yolunda yalnız ilgili aralık hesabı 526→496; bu ölçüm bütün oyunun ya da cihazın FPS’i değildir.
