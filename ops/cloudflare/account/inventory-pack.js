@@ -1,6 +1,7 @@
 // Preserve the game's original nodes and handlers, including ring choice, bulk undo and armory slots.
 const ashPack=(()=>{
  const paths={
+  tools:'M3 6H21V20H3ZM8 6V3H16V6M3 11H10V14H14V11H21',
   all:'M7 7V5Q12 1 17 5V7M5 7H19L21 12V21H3V12ZM3 11L12 15L21 11M10 14V17H14V14',
   gear:'M8 3L3 6L1 11L6 13L7 10V20L12 22L17 20V10L18 13L23 11L21 6L16 3Q12 10 8 3ZM7 10L12 14L17 10M12 14V21',
   jew:'M6 6L9 2H15L18 6L12 11ZM6 6H18M8 9A7 7 0 1 0 16 9M9 12A4 4 0 1 0 15 12',
@@ -51,15 +52,56 @@ const ashPack=(()=>{
   top.append(heading,search,cap);tabs.remove();
   label(sort,'sort',T16('Sırala','Sort'));label(gear,'filter',T16('Filtre','Filters'));
   label(smart,'quick',T16('Akıllı kuşan','Auto-equip'));
-  const summary=more.querySelector('summary');summary.textContent='•••';
-  summary.setAttribute('aria-label',T16('Toplu işlemler ve malzemeler','Bulk actions and materials'));
+  // Keep the original action nodes in bar14 for its capture/undo handlers.
+  // An explicit button replaces details so no saved expanded flag can reopen it.
+  const summary=more.querySelector('summary'),tools=el('button','apTools');
+  tools.type='button';label(tools,'tools',T16('İşlem','Tools'));
+  tools.setAttribute('aria-controls','ashBulkSheet');
+  tools.setAttribute('aria-label',T16('Toplu işlemler ve malzemeler','Bulk actions and materials'));
+  const drawer=el('section','apDrawer'),shade=el('button','apShade');
+  drawer.id='ashBulkSheet';drawer.hidden=true;
+  shade.type='button';shade.hidden=true;shade.tabIndex=-1;
+  shade.setAttribute('aria-label',T16('Alt menüyü kapat','Dismiss menu'));
   for(const b of more.querySelectorAll('.ib14'))b.textContent=b.title||b.dataset.caption;
-  const drawer=el('div','apDrawer');
   while(summary.nextSibling)drawer.append(summary.nextSibling);
-  more.append(drawer);
-  more.addEventListener('toggle',()=>{if(more.open&&menu.classList.contains('on'))gear.click();});
-  gear.addEventListener('click',()=>{more.open=false;});
-  bar.append(sort,gear,more,smart);
+  more.remove();
+  // Keep sales separate from filtering, with the existing handlers and safeguards.
+  const sales=menu.querySelector(':scope > .bgxs');
+  if(sales)drawer.append(sales);
+  function sync(){
+   tools.setAttribute('aria-expanded',String(!drawer.hidden));
+   shade.hidden=drawer.hidden&&!menu.classList.contains('on');
+  }
+  function dismiss(){
+   if(!drawer.hidden){drawer.hidden=true;tools.focus({preventScroll:true});}
+   else if(menu.classList.contains('on')){gear.click();gear.focus({preventScroll:true});}
+   sync();
+  }
+  function header(sheet,text){
+   const h=el('div','apSheetHead'),x=el('button','apSheetClose','×');
+   x.type='button';x.setAttribute('aria-label',T16('Kapat','Close'));
+   x.onclick=dismiss;h.append(el('strong','',text),x);sheet.prepend(h);
+  }
+  header(drawer,T16('Toplu işlemler','Bulk actions'));
+  header(menu,T16('Filtre ve sıralama','Filter and sort'));
+  shade.onclick=dismiss;
+  tools.onclick=()=>{
+   if(menu.classList.contains('on'))gear.click();
+   drawer.hidden=!drawer.hidden;
+   if(!drawer.hidden)drawer.scrollTop=0;
+   sync();
+  };
+  const nativeFilter=gear.onclick;
+  gear.onclick=()=>{
+   drawer.hidden=true;nativeFilter.call(gear);
+   if(menu.classList.contains('on'))menu.scrollTop=0;
+   sync();
+  };
+  drawer.addEventListener('click',ev=>{
+   if(ev.target.closest('[data-bulk],[data-bx]')){drawer.hidden=true;sync();}
+  });
+  bar.append(sort,gear,tools,smart,drawer);
+  root.append(shade);sync();
   bag.append(top,list,rail,bar,menu);
   if(SEL&&!tip.querySelector('.tip0')){
    tip.classList.add('apPicked');
@@ -74,5 +116,10 @@ const ashPack=(()=>{
   list.scrollTop=scroll;
   list.addEventListener('scroll',()=>{if(list.isConnected)scroll=list.scrollTop;},{passive:true});
  }
- return {mount};
+ function dismiss(){
+  const shade=document.querySelector('#pBody .ashPack .apShade:not([hidden])');
+  if(!shade)return false;
+  shade.click();return true;
+ }
+ return {mount,dismiss};
 })();

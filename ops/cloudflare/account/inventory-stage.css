@@ -127,20 +127,18 @@
  box-shadow:inset 3px 0 #eac079,inset 0 1px #bf935977,inset 0 -1px #bf935977!important}
 @PACK@ .apRail svg{width:clamp(23px,3.1vw,35px);height:auto}
 @PACK@ .apText{font:500 12px/1.15 var(--fb76),sans-serif;color:inherit;white-space:nowrap}
-@PACK@ #pBody .ashPack .bar14{grid-area:tools;align-self:stretch!important;flex-wrap:nowrap!important;position:static;overflow:visible!important}
-@PACK@ #pBody .ashPack :is(.bar14>button,.apStats,.more615>summary){
+@PACK@ #pBody .ashPack .bar14{grid-area:tools;display:grid!important;grid-template-columns:repeat(3,minmax(44px,1fr)) minmax(50px,1.4fr);align-self:stretch!important;position:static;overflow:visible!important;gap:4px!important;padding:0 4px}
+@PACK@ #pBody .ashPack :is(.bar14>button,.apStats){
  box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;gap:5px;cursor:pointer;
  width:auto!important;min-width:44px!important;height:var(--ap-hit)!important;padding:0 6px!important;
  margin:0!important;background:none!important;color:#e7ce9f!important;border:none!important;box-shadow:none!important;border-radius:0!important}
-@PACK@ #pBody .ashPack .bar14 :is(.ib14,.btn)::after,@PACK@ summary::-webkit-details-marker{display:none!important}
+@PACK@ #pBody .ashPack .bar14 :is(.ib14,.btn)::after{display:none!important}
 @PACK@ #pBody .ashPack .bar14 .g14.on,@PACK@ #pBody .ashPack .apStats[aria-expanded=true]{color:#fff1c6!important;background:#5a4227!important}
 @PACK@ #pBody .ashPack .bar14>[data-bulk=smart]{background:linear-gradient(#624527,#352417)!important;box-shadow:inset 0 0 0 1px #bb935d!important}
 @PACK@ .bar14>button svg,@PACK@ .apStats svg{width:21px!important;height:21px!important;flex:none}
-@PACK@ #pBody .ashPack .more615{margin:0;border:0;padding:0;position:static}
-@PACK@ #pBody .ashPack .more615 summary{letter-spacing:2px;font-size:16px}
 @PACK@ #pBody .ashPack :is(.apDrawer,.menu14){
- position:absolute!important;z-index:8;left:3px;right:calc(var(--ap-side) + 3px);bottom:var(--ap-hit);max-height:calc(100% - var(--ap-hit) - 6px);
- margin:0!important;padding:9px!important;box-sizing:border-box;overflow:auto;background:#211d1b;border:1px solid #ad8b5d;box-shadow:0 -8px 24px #060606aa}
+ position:absolute!important;z-index:22;left:4px;right:4px;bottom:calc(var(--ap-hit) + 4px);max-height:calc(100% - var(--ap-hit) - 10px);
+ margin:0!important;padding:0 10px 10px!important;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;background:#211d1b;border:1px solid #ad8b5d;box-shadow:0 -8px 24px #060606aa}
 @PACK@ #pBody .ashPack :is(.bgxs,.bgxf,.bagx,.apDrawer>.row,.apDrawer .cur5){display:flex!important;gap:5px;flex-wrap:wrap!important;overflow:visible!important}
 @PACK@ #pBody .ashPack :is(.apDrawer .ib14,.menu14 .tg){width:auto!important;height:auto!important;min-height:44px!important;padding:5px 9px!important;font-size:13px!important}
 @PACK@ #pBody#pBody .ashPack>.tipw{
@@ -163,11 +161,11 @@
 @PACK@ #pBody #tip :is(.acts button,.ashGearCmp button){min-height:44px!important;flex:1;font-size:14px!important}
 @PACK@ #pBody #tip .acts .pri{background:linear-gradient(#77502a,#48301b)!important;color:#ffe9c4!important}
 @media(max-width:1000px){
- @PACK@ .bar14>button:not([data-bulk=smart]) .apText,@PACK@ .apStats .apText{display:none}
+ @PACK@ .apStats .apText{display:none}
  @PACK@ .apRail .apText{font-size:11px}
 }
 @media(max-width:755px){
- @PACK@ .apRail .apText,@PACK@ .apTop h3,@PACK@ .apName small,@PACK@ .bar14>button .apText{display:none!important}
+ @PACK@ .apRail .apText,@PACK@ .apTop h3,@PACK@ .apName small{display:none!important}
  @PACK@ #pBody .apFeet #arm15toggle{max-width:82px}
 }
 @media(orientation:portrait) and (max-width:760px){
@@ -186,12 +184,47 @@
 @PACK@ #pBody .ashPack .apDrawer .cur5 .z{display:none!important}
 @PACK@ #pBody .ashPack .apDrawer .cur5 span{font-size:13px!important}
 @PACK@ #pBody .ashPack .apDrawer .cur5 i{font-size:10px!important}
-@PACK@ #pBody .ashPack .bar14 .more615:not([open]) .apDrawer{display:none!important}
-@PACK@ #pBody .ashPack .bar14 .more615[open] summary{background:#533a26!important}
 @media(max-width:640px) and (orientation:landscape){
  @PACK@ #pBody .apFeet .arm15 #arm15toggle{width:48px!important;padding:0!important;justify-content:center}
  @PACK@ #pBody .apFeet #arm15toggle span{display:none}
  @PACK@ #pBody .apFeet #arm15toggle::before{content:"Ⅰ–Ⅳ";font-size:13px;position:static}
  @PACK@ #pBody .apFeet .chr{gap:0}
  @PACK@ .ph .apMoney:last-child{display:none}
+}
+/* Separate hit areas. The first tap outside a sheet only dismisses it. */
+@PACK@ #pBody .ashPack .apShade{
+ position:absolute!important;inset:0!important;z-index:20;width:100%!important;height:100%!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#09080c70!important;
+ box-shadow:none!important;touch-action:manipulation}
+@PACK@ #pBody .ashPack :is(.apShade,.apDrawer)[hidden]{display:none!important}
+@PACK@ #pBody .ashPack .bar14>button{
+ width:100%!important;min-width:0!important;padding:0 2px!important;flex-direction:column;gap:2px!important;
+ border-radius:4px!important;touch-action:manipulation;background:linear-gradient(#352c24,#211c19)!important;
+ box-shadow:inset 0 0 0 1px #886d494f!important}
+@PACK@ #pBody .ashPack .bar14>button .apText{font-size:11px;line-height:1.1}
+@PACK@ #pBody .ashPack .bar14>button:is(.apTools,.g14){position:relative;z-index:21}
+@PACK@ #pBody .ashPack .bar14>button:is([aria-expanded=true],:active){
+ color:#ffebbb!important;background:#503722!important;box-shadow:inset 0 0 0 1px #c49c61!important}
+@PACK@ #pBody .ashPack .apSheetHead{
+ display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:3;
+ margin:0 -10px 9px;padding:3px 5px 3px 12px;background:linear-gradient(110deg,#382c21,#211d1b);
+ color:#f0d8ae;font:500 15px/1.2 var(--ft76),serif;border-bottom:1px solid var(--ap-rule)}
+@PACK@ #pBody .ashPack .apSheetClose{
+ width:44px!important;height:44px!important;padding:0!important;border:1px solid #9c825c88;border-radius:4px;
+ background:#171412;color:#f6deb2;font:24px/1 system-ui;touch-action:manipulation}
+@PACK@ #pBody .ashPack .apDrawer :is(.row,.bgxs){
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr));gap:8px!important;margin:0 0 10px}
+@PACK@ #pBody .ashPack .apDrawer .bgxs small{grid-column:1/-1}
+@PACK@ #pBody .ashPack .apDrawer :is(.ib14,.tg){
+ white-space:normal!important;line-height:1.25!important;box-sizing:border-box;width:100%!important;
+ min-height:48px!important;min-width:0;border-radius:4px;border:1px solid #8f7350;background:#31271e;color:#f6dfb8}
+@PACK@ #pBody .ashPack .apDrawer :is([data-bulk=junk],[data-bx=salv],.tg.act){
+ background:#36211d!important;color:#f6c7ae!important;border-color:#97634e!important}
+@PACK@ #pBody .ashPack .apDrawer .cur5{padding:8px 0;gap:8px!important;border-block:1px solid var(--ap-rule)}
+@PACK@ #pBody .ashPack .menu14 .bgxs small{width:100%}
+@PACK@ #pBody .ashPack .apTop .sr120 :is(input,.sr120x){height:44px!important}
+@media(max-width:690px){
+ @PACK@ #pBody .ashPack .bar14>button .apText{font-size:10px}
+ @PACK@ #pBody .ashPack .bar14>[data-bulk=smart] .apText{white-space:normal}
+ @PACK@ #pBody .ashPack .bar14>[data-bulk=smart] svg{height:17px!important}
 }
