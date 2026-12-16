@@ -1,3 +1,4 @@
+import {patchDepremContact45} from "./deprem-contact.mjs";
 import {patchLandscapeBag} from "./bag-layout.mjs";
 import {patchArmorStyle} from "./armor-style.mjs";
 import {patchSkillRole21} from "./skill-role.mjs";
@@ -259,4 +260,5 @@ s=patchSkillRole21(s);
 s=patchAspectLoadout7(s);
 s=patchArmorStyle(s);
 s=patchLandscapeBag(s);
+s=patchDepremContact45(s);
 fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchSkillAffix49(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))))))),{flag:'wx'});
