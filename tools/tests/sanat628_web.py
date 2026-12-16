@@ -98,6 +98,16 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 print('@@FLOOR', 'sisli', json.dumps(ev("({mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),bg:scene.background.getHexString(),kind:Z.kind,x628:typeof S628==='undefined'?null:[on628('bos'),dun628(),XTICK.some(f=>String(f).includes('cap628')),+(.2126*scene.fog.color.r+.7152*scene.fog.color.g+.0722*scene.fog.color.b).toFixed(3)]})")), flush=True)
                 rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
                 if rm: spot('m3_sisli', *rm)
+            if cls == 'sovalye' and (not ONLY or 'd' in ONLY.split(',')):  # P058-060 taban: derin katların sessiz kareleri
+                for f in (8, 12, 20, 27, 34, 41, 49):
+                    ev(f"enterFloor({f},{SEED + f});true")
+                    ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
+                    ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(1800)
+                    info = ev("({tema:Z.reg9&&Z.reg9.T?Z.reg9.T.n:null,biyom:(typeof biomeOf==='function'&&biomeOf(Z))?biomeOf(Z).n:null,lay:Z.layout||null,big:!!Z.big9,mood:Z.mood?Z.mood.n:null,fog:scene.fog.color.getHexString(),hemi:+hemi.intensity.toFixed(2),start:[+Z.start.x.toFixed(1),+Z.start.z.toFixed(1)],mobs:(Z.enemies||[]).length})")
+                    print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
+                    spot(f'd{f}_giris', *info['start'])
+                    rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                    if rm: spot(f'd{f}_orta', *rm)
             for f in range(1, 6):
                 if ONLY and str(f) not in ONLY.split(','): continue
                 ev(f"enterFloor({f},{SEED + f});true")
