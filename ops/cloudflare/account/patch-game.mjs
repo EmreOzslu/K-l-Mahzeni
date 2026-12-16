@@ -1,3 +1,4 @@
+import {patchVerticalLink024} from './vertical-link.mjs';
 import {patchTrapLesson023} from './trap-lesson.mjs';
 import {patchFloor2Routes022} from './floor2-routes.mjs';
 import {patchThyraContact021} from './thyra-contact.mjs';
@@ -412,5 +413,6 @@ s=patchDeathRecap020(s);
 s=patchThyraContact021(s);
 s=patchFloor2Routes022(s);
 s=patchTrapLesson023(s);
+s=patchVerticalLink024(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
