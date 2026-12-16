@@ -1,0 +1,47 @@
+name: Perf 101 tezgah
+# P101–P150: başsız Chromium + SwiftShader ölçümü (ana makine benzetimi, fiziksel cihaz değil).
+# onc = main'in index.html'i, sonra = bu dalın index.html'i. Sonuçlar 3 gün saklanır.
+on:
+  push:
+    branches: ['claude/perf-p101-p150']
+    paths: ['src/js/x/632_kare_olcum.js','src/js/x/633_motor_dayanim.js','tools/perf101/**','.github/workflows/perf101.yml']
+  workflow_dispatch:
+    inputs:
+      senaryo: { description: 'rota,cevrim,baglam,rng,girdi', required: false, default: '' }
+concurrency:
+  group: perf101-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  tezgah:
+    strategy:
+      fail-fast: false
+      matrix:
+        surum: [onc, sonra]
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROMIUM=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Sürüm seç
+        run: |
+          if [ "${{ matrix.surum }}" = onc ]; then git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/oyun.html && git rev-parse FETCH_HEAD > /tmp/sha
+          else cp index.html /tmp/oyun.html && git rev-parse HEAD > /tmp/sha; fi
+          echo "SHA $(cat /tmp/sha)"
+      - name: Birim (tarayıcısız)
+        if: matrix.surum == 'sonra'
+        run: node tools/tests/perf632.cjs
+      - name: Tezgâh
+        run: |
+          mkdir -p qa_out/perf101-${{ matrix.surum }} && cp /tmp/sha qa_out/perf101-${{ matrix.surum }}/sha.txt
+          timeout 2700 python3 -u tools/perf101/tezgah.py /tmp/oyun.html qa_out/perf101-${{ matrix.surum }} "${{ github.event.inputs.senaryo }}"
+          python3 tools/perf101/ozet.py qa_out/perf101-${{ matrix.surum }} | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with: { name: 'perf101-${{ matrix.surum }}', path: 'qa_out/', retention-days: 3 }
