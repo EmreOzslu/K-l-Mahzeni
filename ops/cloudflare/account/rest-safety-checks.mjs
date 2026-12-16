@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {ashInsideRest019 as inside} from './rest-safety.mjs';
+const r={x:4,y:7,w:8,h:6};
+assert.equal(inside(r,4,7),true);
+assert.equal(inside(r,11.99,12.99),true);
+assert.equal(inside(r,12,12),false);
+assert.equal(inside(r,11,13),false);
+assert.equal(inside(r,3.99,7),false);
+assert.equal(inside(r,1,NaN),false);
+console.log('PASS rest-room protection boundary');

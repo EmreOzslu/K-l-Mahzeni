@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {ashChainNext005 as next,ashChainSight005 as sight} from './chain-target.mjs';
+const all=[{x:1,z:1},{x:-1,z:1},{x:0,z:1,dead:true},{x:0,z:1,ally:true}];
+assert.equal(next(all,0,0,6,new Set(),()=>true),all[1]);
+assert.equal(next([...all].reverse(),0,0,6,new Set(),()=>true),all[1]);
+assert.equal(next(all,0,0,6,new Set([all[1]]),()=>true),all[0]);
+assert.equal(next(all,0,0,6,new Set(),()=>false),null);
+const g={W:20,H:20,grid:new Uint8Array(400)};
+g.grid[15*g.W+16]=1;
+assert(!sight(g,15.2,15.5,16.16,15.5));
+assert(!sight(g,15.2,15.5,17.16,15.5));
+assert(sight(g,15.2,15.5,14.4,14.9));
+assert(sight(g,15,15.5,14,16));
+assert(sight(g,14,16,15,15.5));
+assert(!sight(g,0,0,-.1,1));
+console.log('PASS P005 target order, memory, wall endpoint, solid traversal and tile boundary');

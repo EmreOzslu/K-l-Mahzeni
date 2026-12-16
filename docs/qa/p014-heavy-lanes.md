@@ -1,0 +1,6 @@
+# P014 — Don't double-book a local heavy warning
+During solo ordinary encounters in the first five Mahzens, a ready heavy slam, charge or leap waits while an already-armed heavy zone can affect that player's area. Other attacks, movement and approach remain available; the closest action need not remain heavy when the actor reaches melee range. The original boss and guard startup rules and all online/party targeting remain unchanged. The gate does not alter damage numbers, enemies, collider sizes or telegraph duration.
+ 
+Controlled native Chromium A/B, Mahzen 1 and 3, 12 real actors with the same initial population: three simultaneous heavy warnings became one. Worst same-step area damage was 42.929→28.619 and 63.18→42.12 in these two fixtures; last first action started 1.467→1.933 s and 1.417→1.883 s. All 12 acted. The exact timing and damage are from this setup, not a game-wide percentage. Two online-flag runs matched, not a live two-client test. No physical FPS benchmark. Policy: `node ops/cloudflare/account/heavy-lanes-checks.mjs`.
+ 
+[Elden Ring's publisher site](https://www.bandainamcoent.com/games/elden-ring) is a pacing reference, not a source of scheduler details. The existing warning objects and no-overlap rule belong to Ashbelow. Revert just this overlay to remove the local gate.

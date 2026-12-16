@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';import vm from 'node:vm';
+import {ashPadNeutral045,ashInstallPadNeutral045} from './gamepad-neutral.mjs';
+const ev={},inp={hold:[false,false,false,false,false],keys:{Digit3:true},pad:null,padAim:false};
+const buttons=(...n)=>Array.from({length:20},(_,i)=>({pressed:n.includes(i),value:n.includes(i)?1:0}));
+const make=(index,...n)=>({id:'QA pad',index,axes:[0,0,0,0],buttons:buttons(...n)});
+let g=make(0,0),calls=0;
+const c=vm.createContext({INP:inp,document:{getElementById:()=>null},PAD:{prev:[],active:false},PST:{h:0,done:0},VC:{h:{}},IN9:{ptr:new Set()},AIMO:{},inputHoldKeys9:['Space','Digit1','Digit2','Digit3','Digit4'],addEventListener:(n,f)=>ev[n]=f,padGet:()=>g,updatePad:()=>{if(g)calls++;}});
+vm.runInContext(ashPadNeutral045.toString()+'\n'+ashInstallPadNeutral045.toString()+'\nashInstallPadNeutral045();',c);
+c.updatePad();assert.equal(calls,0);
+g.buttons=buttons();c.updatePad();assert.equal(calls,1);
+for(const n of [0,1,2,3,4,5,6,7,9,12]){g.buttons=buttons(n);c.updatePad();}
+assert.equal(calls,11);
+c.PAD.active=c.PAD.cross=true;c.PST.h=25;inp.hold=[true,true,true,true,true];inp.pad={x:1,z:0};inp.padAim=true;
+ev.gamepaddisconnected({gamepad:g});assert.equal(inp.pad,null);assert.equal(inp.padAim,false);assert.equal(c.PST.h,0);assert.deepEqual([...inp.hold],[false,false,false,true,false]);
+g=make(0,1);c.updatePad();assert.equal(calls,11);
+g.buttons=buttons();g.axes=[.18];c.updatePad();assert.equal(calls,11);
+g.axes=[.1];c.updatePad();assert.equal(calls,12);
+g=make(1,6);c.updatePad();assert.equal(calls,12);
+g.buttons=buttons();c.updatePad();assert.equal(calls,13);
+g.buttons=buttons(6);c.updatePad();assert.equal(calls,14);
+console.log('PASS first connect, ten forwarded actions, detach clears pad-only input, retains keyboard, reattach and device-switch need neutral');
