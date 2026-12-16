@@ -140,3 +140,6 @@ Yükleme kartına ait shader hazırlığı, gizlilik ve kamera sınırı bayrakl
 
 ### Totem ve yoldaşlar: açıkça menzil dışı hedeflerde kök yok
 İki hedef seçicisinde yalnız eksenlerden biri mevcut menzili aşıyorsa pahalı uzaklık kökü atlanır. Yakın adayda özgün uzaklık, eşitlik sırası, görünürlük, oyuncu hedefi, boss ve takım dizilimi ağırlıkları değişmez. Yerel Mahzen 1’de 139 düşmanlı, çoğu menzil dışında olan stres sahnesinde iki sınıfta 150’şer gerçek totem/yoldaş güncellemesi: hedef aramalarındaki kökler toplam 8.256 → 72, seçilen düşman nesneleri birebir aynı. Ayrıca 1.332 doğrudan seçim ve 36.000 sayısal sınır senaryosunda eşdeğerlik doğrulandı. Bu seçiciye özel CPU işlem sayısı; fiziksel FPS ölçümü değil.
+
+### Mahzen 1: düşmanın müttefik hedefi araması
+Düşman, müttefik listesi boşsa hemen eski oyuncu hedefini döndürür. Adayın tek ekseni bile eski 6 birimlik veya mevcut hedefi geçme eşiğinin dışındaysa karekök alınmaz. Tuzakların atlanması, seçilen hedef, eşitlik sırası ve kabul edilen tam uzaklık korunur. Sekiz yerli yardımcı/tuzak ve 43 sıradan düşmanla, beş konumdan 215 yerel Chromium karşılaştırmasında aynı hedef ve uzaklık çıktı; bu yoğun örnekte 1.505→120 `hypot` çağrısı. Ek 9.000 sınır/eşitlik senaryosu geçti. Bu, fiziksel cihaz ya da kare hızı ölçümü değildir.
