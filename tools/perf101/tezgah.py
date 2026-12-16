@@ -158,12 +158,12 @@ async def girdi(pw,html,out):
         async with Oyun(pw,html,cls) as g:
             await g.ev("(()=>{enterFloor(1,301);return 1})()"); await g.bekle(3000); await g.ev(SPAWN+"(6)")
             await g.ev(f"(()=>{{window.KO632.start({{stage:'girdi',tag:'{cls}'}});return 1}})()"); await g.bekle(500)
-            for i in range(30):
+            for i in range(int(os.environ.get('KM_GIRDI','30'))):
                 k='Digit1' if i%2==0 else 'Digit2'
                 n0=await g.ev("window.KO632.report().girdi.kabul.n||0")
                 await g.pg.keyboard.down(k)
-                for _ in range(25):
-                    await g.bekle(100)
+                for _ in range(10):
+                    await g.bekle(250)
                     if (await g.ev("window.KO632.report().girdi.kabul.n||0"))>n0: break
                 await g.pg.keyboard.up(k); await g.bekle(1200)
             R=json.loads(await g.ev("JSON.stringify(window.KO632.stop())"))

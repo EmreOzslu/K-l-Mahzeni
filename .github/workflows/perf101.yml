@@ -30,7 +30,8 @@ jobs:
           echo "KM_CHROMIUM=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Sürüm seç
         run: |
-          if [ "${{ matrix.surum }}" = onc ]; then git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/oyun.html && git rev-parse FETCH_HEAD > /tmp/sha
+          # onc = bu dalın main'den ayrıldığı commit (aynı tabanla adil önce/sonra; main ucu başka FPS işleri de taşır)
+          if [ "${{ matrix.surum }}" = onc ]; then git fetch -q --deepen=200 origin && git fetch -q --depth=400 origin main && B=$(git merge-base HEAD FETCH_HEAD) && git show $B:index.html > /tmp/oyun.html && echo $B > /tmp/sha
           else cp index.html /tmp/oyun.html && git rev-parse HEAD > /tmp/sha; fi
           echo "SHA $(cat /tmp/sha)"
       - name: Birim (tarayıcısız)
@@ -39,8 +40,10 @@ jobs:
       - name: Tezgâh
         run: |
           mkdir -p qa_out/perf101-${{ matrix.surum }} && cp /tmp/sha qa_out/perf101-${{ matrix.surum }}/sha.txt
-          timeout 2700 python3 -u tools/perf101/tezgah.py /tmp/oyun.html qa_out/perf101-${{ matrix.surum }} "${{ github.event.inputs.senaryo || 'cevrim,baglam,rng,girdi' }}"
-          python3 tools/perf101/ozet.py qa_out/perf101-${{ matrix.surum }} | tee -a $GITHUB_STEP_SUMMARY
+          timeout 2700 python3 -u tools/perf101/tezgah.py /tmp/oyun.html qa_out/perf101-${{ matrix.surum }} "${{ github.event.inputs.senaryo || 'sizinti,rng,cevrim,baglam' }}"
+      - name: Özet
+        if: always()
+        run: python3 tools/perf101/ozet.py qa_out/perf101-${{ matrix.surum }} | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true
