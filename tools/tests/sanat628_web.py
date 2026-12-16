@@ -99,7 +99,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
                 if rm: spot('m3_sisli', *rm)
             if cls == 'sovalye' and (not ONLY or 'd' in ONLY.split(',')):  # P058-060 taban: derin katların sessiz kareleri
-                for f in (8, 12, 20, 27, 34, 37, 41, 45, 49):
+                for f in ((20, 41) if ONLY == 'd' else (8, 12, 20, 27, 34, 37, 41, 45, 49)):
                     ev(f"SET.s628derin=true;enterFloor({f},{SEED + f});true")
                     ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
                     ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2200)
@@ -114,7 +114,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         info = ev(INF); info['derin628'] = mod
                         print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
                         spot(f'd{f}_giris{ek}', *info['start'])
-                    if f in (20, 27):  # P059: karede üstten görünen yüksek düz yüzeyler hangi katmana ait
+                    if f == 20:  # P059: karede üstten görünen yüksek düz yüzeyler hangi katmana ait
                         RAY = r'''(()=>{try{const rc=new THREE.Raycaster(),v=new THREE.Vector2(),acc={};camera.updateMatrixWorld();
                           for(let i=0;i<48;i++)for(let j=0;j<28;j++){v.set(-1+(i+.5)/24,-1+(j+.5)/14);rc.setFromCamera(v,camera);
                            const h=rc.intersectObjects(scene.children,true)[0];if(!h||!h.face)continue;
@@ -125,9 +125,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                            const a=acc[k]||(acc[k]={n:0,y:0});a.n++;a.y+=h.point.y;}
                           return Object.entries(acc).sort((a,b)=>b[1].n-a[1].n).slice(0,8).map(([k,a])=>k+' n='+a.n+' y='+(a.y/a.n).toFixed(2));}catch(e){return 'hata '+e}})()'''
                         print('@@RAY', f, json.dumps(ev(RAY), ensure_ascii=False), flush=True)
-                        GIZ = "(v=>{const c=ACTMAT[Z.act]&&ACTMAT[Z.act].cap;let n=0;scene.traverse(o=>{if(o.material===c){o.visible=v;n++;}});return n;})"
-                        print('@@GIZLI', f, ev(GIZ + "(false)"), flush=True)  # tanı: üst taşlar tamamen gizli
-                        spot(f'd{f}_duvar_gizli', *info['start']); ev(GIZ + "(true)")
+                        # tanı: malzemeyi çizdirmeden (colorWrite) kare; görünürlük bayrağını 99zzz_perf12 her karede yeniden yazıyor
+                        print('@@MAT', f, json.dumps(ev("(()=>{const M=ACTMAT[Z.act];const d=m=>m?{t:m.type,c:m.color.getHexString(),obc:m.onBeforeCompile?String(m.onBeforeCompile).slice(0,240):null,vc:m.vertexColors,map:m.map&&m.map.name,ver:m.version}:null;return {cap:d(M.cap),wall:d(M.wall),fl:d(M.floor&&M.floor[0])};})()"), ensure_ascii=False), flush=True)
+                        for nm in ('cap', 'wall'):
+                            ev(f"(ACTMAT[Z.act].{nm}.colorWrite=false,ACTMAT[Z.act].{nm}.depthWrite=false,true)")
+                            spot(f'd{f}_yok_{nm}', *info['start'])
+                            ev(f"(ACTMAT[Z.act].{nm}.colorWrite=true,ACTMAT[Z.act].{nm}.depthWrite=true,true)")
                     if f in (8, 20, 27, 41):  # P059 duvar üstü: aynı sahnede yalnız üst taş örnek rengi
                         for mod in (False, True):
                             dv = ev(f"(SET.s628duvar={'true' if mod else 'false'},window.__s628&&__s628.duvar?__s628.duvar({'true' if mod else 'false'}):null)")
