@@ -1,3 +1,4 @@
+import {patchBestiaryPortraits} from './bestiary-portfolio.mjs';
 import {patchAscensionArt} from './ascension-art-portfolio.mjs';
 import {patchOffscreenAudio6043} from './offscreen-audio-6043b.mjs';
 import {patchCorridorFinisher13} from './corridor-finisher-6013.mjs';
@@ -450,5 +451,6 @@ s=patchTruthfulLoot6050(s);
 s=patchCorridorFinisher13(s);
 s=patchOffscreenAudio6043(s);
 s=patchAscensionArt(s);
+s=patchBestiaryPortraits(s,JSON.parse(fs.readFileSync(new URL('./bestiary-portfolio.json',import.meta.url),'utf8')));
 fs.writeFileSync(output,s,{flag:'wx'});
 

@@ -24,6 +24,11 @@ for(const name of list){
  if(!fs.realpathSync(p).startsWith(source+path.sep)||!fs.lstatSync(p).isFile()||fs.statSync(p).size>26214400)throw Error('Unsafe asset file: '+name);
  fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(p,dest);
 }
+// Bestiary art is packed only in the authenticated beta, not in demo or Android.
+const bestiaryArt=path.join(candidate,'assets/ui/bestiary');fs.mkdirSync(bestiaryArt,{recursive:true});
+for(let i=1;i<=10;i++){const fn='folio-'+i+'.webp',f=path.join(account,'bestiary-art',fn);
+ if(!fs.realpathSync(f).startsWith(account+path.sep)||!fs.lstatSync(f).isFile()||fs.lstatSync(f).size>600000)throw Error('Invalid bestiary folio: '+fn);
+ fs.copyFileSync(f,path.join(bestiaryArt,fn));}
 // The standalone authoring tool is private. The beta Worker also checks owner identity at request time.
 for(const name of ['editor/animasyon.html','editor/animasyon.css','editor/animasyon.js',
  'vendor/three-r147/build/three.min.js','vendor/three-r147/examples/js/loaders/GLTFLoader.min.js']){
