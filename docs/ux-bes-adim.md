@@ -42,3 +42,6 @@ Kompakt ortak menüde açılabilen sonuçlar önce, tam eşleşen başlıklar bu
 
 ### Kül Kuyusu: Mahzen seç
 Kor Cephesi’nin görsel dili korunur. Kat numarası 18 px, tıklama/dokunma kartı en az 44 px, açık/kilitli/seçili ayrımı metin ve kontrastla birlikte gösterilir. Dar ekranda kartlar yatay sıkıştırılmak yerine satıra döner. 640×360 ve 851×393 Android Chromium emülasyonu ile 1180×680 masaüstünde gerçek kademe seçimi ve Mahzen 5 inişi, kilitli bölge, 24 kademe ve yerli kontrol noktaları doğrulandı. Fiziksel cihaz ölçümü değildir.
+
+### Yükleme: 50 artbook/viki kartı
+Kapalı web betada 30 mevcut artbook ve 20 arşiv viki görseli, bölge/ilerleme/sürpriz sınırlarına göre seçilir. Kart başına en çok bir isteğe çıkılır; kronik ve güvenli gerçek ipucu dönüşümlü. Hafif ölçek animasyonu düşük grafik ve azaltılmış hareket ayarında yok. Görsel gelmezse arka degrade ve yazı kalır, oyun bekletilmez. Kart var olan garantiyle bölge kurulumu, hazırlık ve ilk gerçek çizimin üstünü örter; süreler, hasar ve girdi koruması değişmez. Mobil Chromium’da dört gerçek giriş/dönüş, 404 ve düşük ayar denendi. Açık demo veya fiziksel FPS ölçümü değildir.
