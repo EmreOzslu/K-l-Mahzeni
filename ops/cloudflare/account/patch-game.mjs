@@ -1,3 +1,4 @@
+import {patchSteadyRender} from './steady-render.mjs';
 import {patchEarlyBalance} from './early-balance.mjs';
 import {patchPickupDistance35} from './pickup-distance.mjs';
 import {patchLightRank33} from './light-rank.mjs';
@@ -354,4 +355,5 @@ s=patchWitchWeapon6(s);
 s=patchAllyTarget1410(s);
 s=patchSilhouette25(s);
 s=patchEarlyBalance(s);
+s=patchSteadyRender(s);
 fs.writeFileSync(output,s,{flag:'wx'});
