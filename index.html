@@ -74488,8 +74488,8 @@ if(typeof mode132==='function'){const _m=mode132;mode132=function(){const m=_m.a
   return m==='ultra'&&SET.netlik!=='ultra'&&!autoAndroid132()?'dengeli':m;};
  try{netInit31();fgApply();}catch(e){}}
 
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -74581,6 +74581,20 @@ function derinSet628(f){const d=((((f|0)||1)-1)%50)+1;if(d<=30)return null;const
  try{return base.apply(this,arguments);}finally{if(eski)for(let i=0;i<eski.length;i++)MOODS[i]=eski[i];}};}
 /* kanıt hattı için: aynı sahnede iki seçimi karşılaştırmak (oyun akışı kullanmaz) */
 window.__s628={derinMood:(f,seed,ac)=>{const L=(ac&&derinSet628(f))||MOODS;return L[(Math.imul(seed||1,2654435761)>>>0)%L.length];}};
+
+/* ================= P059 (kısmi) · duvar üstündeki krem rengi söner (anahtar: SET.s628duvar) =================
+ Kaynak: 06_world üst taşları (ACTMAT[act].cap, MeshPhong). Krem, malzemenin rengi değil parlama (specular 0x111111, shininess 6)
+ ve öz ışık (0x1a1410) payı: aynı sahnede renk ×.08 krem kalıyor, parlama ve öz ışık 0 olunca üstler koyu taşa dönüyor
+ (CI 49871047455 ve 49877365393, kat 20). Bu yüzden açıkken yalnız bu ikisi sıfırlanır, renk ve doku aynen kalır.
+ Malzeme bölüme özgü ve yalnız mahzenlerde kullanılıyor; kasaba, açık hava ve dünya hariç. Kapatınca kayıtlı değerlere döner;
+ başka modül değerleri değiştirirse yeni değer taban kabul edilir. */
+function duvar628(z,ac){const M=typeof ACTMAT!=='undefined'&&ACTMAT[z.act];const m=M&&M.cap;if(!m||!m.specular||!m.emissive)return null;const u=m.userData;
+ const s=m.specular.getHex(),e=m.emissive.getHex();
+ if(u.s628on===ac&&s===u.s628ss&&e===u.s628es)return m;
+ if(u.s628ss==null||s!==u.s628ss||e!==u.s628es){u.s628s=s;u.s628e=e;}
+ m.specular.setHex(ac?0:u.s628s);m.emissive.setHex(ac?0:u.s628e);u.s628on=ac;u.s628ss=m.specular.getHex();u.s628es=m.emissive.getHex();return m;}
+XTICK.push(()=>{const z=Z;if(!z||z.kind!=='dungeon'||z.world||(ACTS[z.act]&&ACTS[z.act].outdoor))return;try{duvar628(z,on628('duvar'));}catch(e){}});
+window.__s628.duvar=(ac)=>{const z=Z;if(!z)return null;const m=duvar628(z,ac);return m?{acik:m.userData.s628on,par:m.specular.getHexString(),oz:m.emissive.getHexString(),renk:m.color.getHexString()}:null;};
 
 /* ===== 632 · Kare süresi tezgâhı (P101, P103, P108, P113, P119, P123, P124, P144) =====
  Varsayılan KAPALI: kapalıyken kare başına iş yok, sarmalayıcı yok, dinleyici yok. Açmak: adres ?kare (oyuna girince 15 sn ölçer, CSV indirir)
