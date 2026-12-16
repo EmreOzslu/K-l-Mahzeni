@@ -31,7 +31,7 @@ for(const name of ['editor/animasyon.html','editor/animasyon.css','editor/animas
  if(!fs.realpathSync(from).startsWith(source+path.sep)||!fs.lstatSync(from).isFile()||fs.statSync(from).size>1048576)throw Error('Unsafe studio asset: '+name);
  fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(from,dest);
 }
-for(const n of ['signin.html','signin.css','signin.mjs','save-scope.js','gameplay-save.mjs','client.mjs'])fs.copyFileSync(path.join(account,n),path.join(candidate,n));
+for(const n of ['signin.html','signin.css','signin.mjs','save-scope.js','gameplay-save.mjs','gameplay-save-canonical.mjs','client.mjs'])fs.copyFileSync(path.join(account,n),path.join(candidate,n));
 // Public login art is a reviewed subset, separate from protected game paths.
 const signInArt=path.join(candidate,'signin-art');fs.mkdirSync(signInArt);
 for(const [from,to] of [['assets/ashbelow-wordmark.svg','wordmark.svg'],
@@ -48,4 +48,5 @@ fs.copyFileSync(path.join(ops,'km-version.js'),path.join(candidate,'km-version.j
 fs.writeFileSync(output,html.replace('<!--KM_PRIVATE_SAVE_BOOTSTRAP-->',`<meta name="km-release" content="${release}"><!--KM_PRIVATE_SAVE_BOOTSTRAP-->`).replace('</body>',`<script defer src="/km-version.js" data-release="${release}"></script>\n</body>`));
 fs.writeFileSync(path.join(candidate,'version.json'),JSON.stringify({release})+'\n');
 console.log('Verified private asset set:',list.length);
+
 

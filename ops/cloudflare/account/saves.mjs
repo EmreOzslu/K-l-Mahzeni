@@ -1,7 +1,7 @@
 const dec=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const td=new TextDecoder(), enc=new TextEncoder();
 const unpack=s=>JSON.parse(td.decode(dec(s)));
-const response=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+const response=(body,status=200,extra={})=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...extra}});
 const limit=256*1024;
 let keyCache;
 export async function identity(req,env) {
@@ -45,8 +45,10 @@ export function createSavesWorker(identify=identity){return {async fetch(req,env
  if(!db)return response({error:'unavailable'},503);
  try{
   if(req.method==='GET'){
+   const expected=req.headers.get('x-km-save-account');
+   if(expected!==null&&expected!==user.sub)return response({error:'account_changed'},409);
    const r=await db.prepare('SELECT rev,data FROM save_slots WHERE account_id=? AND slot=?').bind(user.sub,slot).first();
-   return response({rev:r?.rev||0,data:r?.data??null});
+   return response({rev:r?.rev||0,data:r?.data??null},200,expected===null?{}:{'X-KM-Save-Account':user.sub});
   }
   if(req.method!=='PUT')return response({error:'method'},405);
   if(req.headers.get('origin')!==url.origin)return response({error:'origin'},403);
@@ -62,3 +64,4 @@ export function createSavesWorker(identify=identity){return {async fetch(req,env
  }catch{return response({error:'unavailable'},503);}
 }};;}
 export default createSavesWorker();
+

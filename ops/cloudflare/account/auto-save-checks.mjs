@@ -15,7 +15,7 @@ remote={rev:3,data:slot(4)};storage.setItem('slot0',slot(3));assert.equal(await 
 assert.equal(writes,2);assert.equal(await auto.tick(),'conflict');assert.equal(remote.data,slot(4));
 auto.align(0,remote);storage.setItem('slot0',slot(5));assert.equal(await auto.tick(),'saved');
 let s=createAutoSave({cloud,storage,game});remote={rev:5,data:null};assert.equal(await s.tick(),'conflict');assert.equal(remote.data,null);
-const account=await createAccountSaves({keyForSlot,storage,fetchFn:async path=>Response.json(path==='/api/account'?{accountId:'test1'}:{rev:2,data:slot(12)})});
+const account=await createAccountSaves({keyForSlot,storage,fetchFn:async path=>Response.json(path==='/api/account'?{accountId:'test1'}:{rev:2,data:slot(12)},{headers:path==='/api/account'?{}:{'X-KM-Save-Account':'test1'}})});
 assert.equal((await account.pullToGame(0,{overwrite:true,expectedRevision:1,expectedLocal:slot(5)})).applied,false);
 assert.equal((await account.pullToGame(0,{overwrite:true,expectedRevision:2,expectedLocal:slot(4)})).applied,false);
 assert.equal((await account.pullToGame(0,{overwrite:true,expectedRevision:2,expectedLocal:slot(5)})).applied,true);

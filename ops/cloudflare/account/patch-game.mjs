@@ -1,3 +1,4 @@
+import {patchCloudCanonical} from './canonical-game.mjs';
 import {patchCombatBalance642} from './combat-balance.mjs';
 import {patchSteadyRender} from './steady-render.mjs';
 import {patchHitLabelWrites1440} from './hit-label-writes.mjs';
@@ -364,4 +365,6 @@ s=patchHitLabelWrites1440(s);
 s=patchReadableWellFloors1452(s);
 s=patchLoadingArtCss1452(patchLoadingArt1452(s));
 s=patchCombatBalance642(s);
+s=patchCloudCanonical(s);
 fs.writeFileSync(output,s,{flag:'wx'});
+

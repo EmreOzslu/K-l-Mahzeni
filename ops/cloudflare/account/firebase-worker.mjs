@@ -227,7 +227,7 @@ export default {async fetch(req,env){
    if(req.method==='HEAD')return new Response(null,{status:r.status,headers});
    const scope=[...new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(id.sub)))].map(x=>x.toString(16).padStart(2,'0')).join('');
    const sourceResponse=new Response(r.body,{status:r.status,headers});
-   const bootstrap='<meta name="km-beta-save-scope" content="'+scope+'"><script src="/save-scope.js"></script>';
+   const bootstrap='<meta name="km-beta-save-scope" content="'+scope+'"><meta name="km-beta-save-mode" content="cloud"><script src="/save-scope.js"></script>';
    if(typeof HTMLRewriter!=='undefined')return new HTMLRewriter().on('head',{element(e){e.prepend(bootstrap,{html:true});}}).transform(sourceResponse);
    // Plain JS fallback for the local test harness, not the Worker runtime.
    const html=await sourceResponse.text(), marker='<!--KM_PRIVATE_SAVE_BOOTSTRAP-->';
@@ -239,4 +239,5 @@ export default {async fetch(req,env){
   return result;
  }catch{return j({error:'unavailable'},503);}
 }};
+
 
