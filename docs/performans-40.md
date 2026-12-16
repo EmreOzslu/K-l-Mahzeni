@@ -119,3 +119,11 @@ Görüş mesafesinin açıkça içinde/dışında kalanlarda uzaklık kökü atl
 ### 35b. Yoğun mobil ganimet etiketi yerleşimi
 
 24 ve üstü görünür etiket olduğunda çakışma kontrolü yalnız yakın ekran satırlarını tarar. Öncelik, sıralama, yerleşim, dokunma boyutu, korunan eşya, filtre ve NPC etiketi örtüşmesi aynıdır. 100 deterministik karşılaştırma ve gerçek Chromium DOM yolunda 115 deneme ganimeti + 8 NPC etiketiyle doğrulandı: Tümü / Sınıfıma uygun / Değerli filtrelerinde iki sürüm de 104 / 94 / 90 etiketi gösterdi. Yoğun 851×393 Node provasında mutlak fark kontrolleri 536.525 → 222.431; bu toplam FPS ölçümü değildir. Az etikette mevcut yerleşim taraması kullanılır.
+
+### 35c. Yerdeki ganimette kesin uzaklık sınırları
+
+Düşen nesne her zamanki gibi önce hareket eder. Nesne toplanma alanının açıkça dışındaysa veya hâlâ havada olan bir eşyaysa uzaklık kökü hesaplanmaz. Çember sınırlarında özgün hesap, toplama sırası, filtre, çanta kontrolü, kaynakların çekilmesi ve sesler korunur. İki sınıfta Mahzen 1'in doğal yüklemesinde aynı ganimet kopyalarıyla yapılandırılan 720’şer karelik üç kontrollü karşılaştırma geçti: otomatik eşya toplama kapalıyken uzaklık hesabı 1.115 → 387; iki açık yapılandırmada 410 → 362. Toplanan eşyalar ve kaynaklar, birim konumları ve görünür hareket aynı. 12.320 sayısal eşik provası yanı sıra yürütüldü. Bunlar oyun FPS’i veya telefon ölçümü değildir.
+
+### Işık seçiminde aynı uzaklığın yeniden kullanılmaması
+
+Her sıralamada statik ışığın uzaklığı yalnız bir kez hesaplanır. Eşit uzaklık önceliği, canlı ışık sırası, konumlar, RGB, titreşim, şiddet, mesafe ve geçici ışıkların süresi korunur. Aynı Chromium sahnesinde 114'er karelik ölçüm: şehirde 1.896 → 1.646, Mahzen 1’de 2.068 → 1.822 koordinat okuması. 6.000 tohumlu işlev denemesi 2/3/5 ışık yuvalarıyla eşdeğer. Bunlar CPU işlem sayılarıdır; gölge, GPU, fiziksel cihaz veya FPS iddiası değildir.
