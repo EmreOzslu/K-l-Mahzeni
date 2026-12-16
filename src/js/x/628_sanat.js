@@ -97,17 +97,17 @@ window.__s628={derinMood:(f,seed,ac)=>{const L=(ac&&derinSet628(f))||MOODS;retur
  taşlar ayrı katman (ACTMAT[act].cap; 99zzz_perf12 bunları parçalara böler), açık renk doku + sıcak öz ışık 0x1a1410 +
  tepeden gelen ışığa bakan düz yüzey. Malzeme girdileriyle denemeler karede görünmedi: örnek rengi ×.6 (7371c19), malzeme
  rengi ×.55 (96ccba0), tarama ile renk ×.08 (CI 49871047455), parlama payı ×.3 (7c5365b). Yüzey o kadar çok ışık alıyor ki ACES
- ton eşlemesi (pozlama 1.3) farkı yutuyor. Bu yüzden yalnız üst taş malzemesinin gölgelendiricisine, ton eşlemeden sonra tek
- bir çarpan eklenir (uDv628): açıkken .45, kapalıyken 1. Önceki onBeforeCompile zincirlenir, program anahtarı ayrılır ki duvar
+ ton eşlemesi (pozlama 1.3) farkı yutuyor. Bu yüzden yalnız üst taş malzemesinin gölgelendiricisine, en sonda tek bir çarpan
+ eklenir (uDv628, ana gövdenin son satırı; ton eşleme parçasının arkasına koyma denemesi 391426b karede görünmedi): açıkken .45, kapalıyken 1. Önceki onBeforeCompile zincirlenir, program anahtarı ayrılır ki duvar
  gövdesi aynı programı paylaşmasın. Malzeme bölüme (act) özgü ve yalnız mahzenlerde kullanılıyor; kasaba, açık hava ve dünya
  hariç. Doku, ışık, renkler değişmez. */
 const DV628={k:.45,u:{value:1}};
 function duvar628(z,ac){const M=typeof ACTMAT!=='undefined'&&ACTMAT[z.act];const m=M&&M.cap;if(!m||!m.color)return null;const u=m.userData;
  if(u.s628obc!==m.onBeforeCompile||m.onBeforeCompile==null){const prev=m.onBeforeCompile,key=m.customProgramCacheKey;
   m.onBeforeCompile=function(sh,r){if(typeof prev==='function')prev.call(this,sh,r);sh.uniforms.uDv628=DV628.u;
-   sh.fragmentShader='uniform float uDv628;\n'+sh.fragmentShader.replace('#include <tonemapping_fragment>','#include <tonemapping_fragment>\n gl_FragColor.rgb*=uDv628;');};
+   const f=sh.fragmentShader,i=f.lastIndexOf('}');sh.fragmentShader='uniform float uDv628;\n'+f.slice(0,i)+' gl_FragColor.rgb*=uDv628;\n'+f.slice(i);u.s628ok=i>0;};
   m.customProgramCacheKey=function(){return (key?key.call(this):'')+'|dv628';};u.s628obc=m.onBeforeCompile;m.needsUpdate=true;}
  DV628.u.value=ac?DV628.k:1;u.s628k=DV628.u.value;return m;}
 XTICK.push(()=>{const z=Z;if(DV628.tani||!z||z.kind!=='dungeon'||z.world||(ACTS[z.act]&&ACTS[z.act].outdoor))return;try{duvar628(z,on628('duvar'));}catch(e){}});
 window.__s628.dv=DV628;window.__s628.duvar=(ac)=>{const z=Z;if(!z)return null;const m=duvar628(z,ac);
- return m?{k:m.userData.s628k,renk:m.color.getHexString(),zincir:m.userData.s628obc===m.onBeforeCompile,anahtar:m.customProgramCacheKey().slice(-12),tip:m.type}:null;};
+ return m?{k:m.userData.s628k,renk:m.color.getHexString(),zincir:m.userData.s628obc===m.onBeforeCompile,derlendi:!!m.userData.s628ok,anahtar:m.customProgramCacheKey().slice(-12),tip:m.type}:null;};
