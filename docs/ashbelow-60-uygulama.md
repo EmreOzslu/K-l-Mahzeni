@@ -79,3 +79,9 @@
 - **30, Demirhane’de kararın izi:** Garrod’un Paslı Örs görevi, ayrılmış eski örsün durumunu değiştirir: onarımda tek parça, hurdaya satışta boş sehpa. Eski belirsiz kayıtlar hakkında satış iddiası yok. Mevcut çalışan örs, demirci hizmeti, zırh +%4 ve 400 altın seçimleri korunur; yeni kayıt alanı yok. 740×390 Chromium’da gerçek dokunmatik görev düğmeleri, üç görünüm ve aynı şehir grid/ışık/etkileşim sayıları doğrulandı.
 
 **Açık kalanlar:** 20 için kapıya/ana rotaya taşmayan gizli karşılaşma kanıtı eksik. 27’de gerçek Kafes Tüccarı kurtarışı ve mevcut satış işlevi doğrulandı ancak iki konumda normal oyun kamerasında dönüşü yeterince seçilmiyor; yayınlanmadı. 26’da yazılı yankı tamam, yeni bir seslendirme eklenmedi.
+
+## Faz 5 · Üst kademeler, Brorest ve parti
+
+- **56, parti oylamasında kendi ilerlemeni gör:** Gerçek mahzen inişi oylamasında mevcut kart, liderin hedefini ve senin ulaştığın en derin mahzeni ayrı gösterir; henüz ulaşmadığın hedef işaretlenir. Onay, özel ödül veya görev hakkı vaadi değildir. Türkçe masaüstü Şövalye ev sahibi ve İngilizce 851×393 dokunmatik Cadı misafir, mevcut Kabul düğmesi ve aynı yerel ağ mesajı üzerinden sınandı. Arena ve şehre dönüş kartları değişmedi. Hesap, kayıt ve erişim kuralları değişmedi; gerçek uzak oyuncu oturumu ve fiziki cihaz sınanmadı.
+
+- **31, haftalık ortak rota deneniyor; yayımlanmadı.** Mevcut kapalı Sonsuz İniş açılmadan, çevrimdışı test yerli bölge üretim işlevlerini kullandı. Aynı hafta ve derinlikte aynı kural ve harita tohumu geldi fakat ilk derinlikte iki aynı başlangıç girdisinde bile 65 ve 62 düşman görüldü; ikinci derinlikte örnek karo özeti de ayrıştı. Aynı tohumu vermek tek başına adil koşu garantisi değil. Mevcut rekabet tablosu bu yeni mod sayılmıyor.

@@ -1,3 +1,4 @@
+import {patchPartyProgress} from './party-progress.mjs';
 import {patchRestRetreat18} from './rest-retreat.mjs';
 import {patchWellEcho26} from './well-echo.mjs';
 import {patchAncestralAnvil30} from './ancestral-anvil.mjs';
@@ -279,4 +280,6 @@ s=patchChapelReading29(s);
 s=patchCageLandmark16(s);
 s=patchCampStory19(s);
 s=patchVorhKeepsake(s);
-fs.writeFileSync(output,patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchSkillAffix49(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s)))))))))),{flag:'wx'});
+s=patchSparkChain(patchCastRelease44(patchSkillBuffer631(patchDodgeBuffer(patchSkillAffix49(patchGearCompare(patchTouchTargets(patchDropRarity(patchActionCues(patchHealthNotice(s))))))))));
+s=patchPartyProgress(s);
+fs.writeFileSync(output,s,{flag:'wx'});
