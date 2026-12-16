@@ -131,3 +131,6 @@ Kasabada kuyunun asıl simgesi merkezde kalır. Noktalı rota ve yön halkası k
 
 ### 19b. Sessiz sofrada sıradaki yolcuya not
 Mahzen 4’te mevcut güvenli oda sofrası yerleştirilebildiyse, iki tasın yanına kısa bir mektup eklenir. Tam metin yalnız Dinlenme Taşı defterinin mevcut Lore sekmesinde görünür. Yeni panel, görev, tıklama, geçiş, ışık veya kayıt yok. Farklı duvar yüzeylerinde güvenilir biçimde görünmeyen deneme yayınlanmadı; mektup sofranın üstünde. Mobil emülasyonda iki doğal kamera açısı, Türkçe Cadı ve İngilizce Şövalye’de dinlenme, tab değiştirme, kalkma ve düşman yakınlığı reddi karşılaştırıldı. Fiziksel cihaz ve damlama sesi bu adımın dışında.
+
+### UX ek adımı: Köz Arşivi’nde kayıtlı karakterler önde
+Kayıtlı karakterler özgün yuva numaralarıyla önce görünür. Boş yuvaların tamamı, sayısını gösteren açılır başlık altında; hızlı Yeni Karakter mevcut ilk boş yuvaya gider. Kilitli sınıfın kaydı silinmez veya oynanabilir olmaz. 0/3/16 dolu yuvayla Türkçe 640×360 Android Chromium emülasyonu ve İngilizce masaüstü karşılaştırıldı. Üç dolu yuvada görünür kart 16→3, mobil listenin içerik yüksekliği 875→432 CSS px. Yuva 9 özel olarak seçilebildi, mevcut karakter seçimi/oyna hedefi doğru kaldı ve yerel kayıt dosyaları değişmedi. Fiziksel cihaz doğrulanmadı.
