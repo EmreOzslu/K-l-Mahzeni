@@ -114,6 +114,17 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         info = ev(INF); info['derin628'] = mod
                         print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
                         spot(f'd{f}_giris{ek}', *info['start'])
+                    if f in (20, 27):  # P059: karede üstten görünen yüksek düz yüzeyler hangi katmana ait
+                        RAY = r'''(()=>{try{const rc=new THREE.Raycaster(),v=new THREE.Vector2(),acc={};camera.updateMatrixWorld();
+                          for(let i=0;i<48;i++)for(let j=0;j<28;j++){v.set(-1+(i+.5)/24,-1+(j+.5)/14);rc.setFromCamera(v,camera);
+                           const h=rc.intersectObjects(scene.children,true)[0];if(!h||!h.face)continue;
+                           const nm=h.face.normal.clone().transformDirection(h.object.matrixWorld);if(nm.y<.85||h.point.y<.4)continue;
+                           let o=h.object,yol=[];for(let q=o;q&&q!==scene&&yol.length<4;q=q.parent)yol.push(q.name||q.type);
+                           const m=Array.isArray(o.material)?o.material[0]:o.material;const ACT=ACTMAT[Z.act]||{};
+                           const k=[o.type,o.geometry&&o.geometry.type,m&&m.type,m&&m.color?m.color.getHexString():'-',m&&m.emissive?m.emissive.getHexString():'-',!!(m&&m.map),m===ACT.cap?'CAP':m===ACT.wall?'WALL':'',o.userData&&Object.keys(o.userData).join('+'),yol.join('<')].join('|');
+                           const a=acc[k]||(acc[k]={n:0,y:0});a.n++;a.y+=h.point.y;}
+                          return Object.entries(acc).sort((a,b)=>b[1].n-a[1].n).slice(0,8).map(([k,a])=>k+' n='+a.n+' y='+(a.y/a.n).toFixed(2));}catch(e){return 'hata '+e}})()'''
+                        print('@@RAY', f, json.dumps(ev(RAY), ensure_ascii=False), flush=True)
                     if f in (8, 20, 27, 41):  # P059 duvar üstü: aynı sahnede yalnız üst taş örnek rengi
                         for mod in (False, True):
                             dv = ev(f"(SET.s628duvar={'true' if mod else 'false'},window.__s628&&__s628.duvar?__s628.duvar({'true' if mod else 'false'}):null)")
