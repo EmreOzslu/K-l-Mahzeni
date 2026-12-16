@@ -1,3 +1,4 @@
+import {patchBossPhase017} from './boss-phase.mjs';
 import {patchHaskRhythm016} from './hask-rhythm.mjs';
 import {patchRangedSight015} from './ranged-sight.mjs';
 import {patchHeavyLanes014} from './heavy-lanes.mjs';
@@ -398,5 +399,6 @@ s=patchEliteGuard013(s);
 s=patchHeavyLanes014(s);
 s=patchRangedSight015(s);
 s=patchHaskRhythm016(s);
+s=patchBossPhase017(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
