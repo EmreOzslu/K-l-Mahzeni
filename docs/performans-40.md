@@ -131,3 +131,6 @@ Her sıralamada statik ışığın uzaklığı yalnız bir kez hesaplanır. Eşi
 ### Pencere ve piksel oranı birlikte değiştiğinde tek WebGL tampon kurulumu
 
 Grafik yöneticisi hem boyutu hem DPR’yi aynı uygulamada değiştirirken r147 artık ana çizim tamponunu iki yerine bir kez boyutlandırır. Tek değişkenli, değişmeyen, XR, ara hedef ve WebGL bağlamı kurtarma yolları mevcut davranışı korur. Masaüstü ve dokunmatik Chromium’da pencere boyutu, DPI, CSS, kamera, viewport, bloom tampon boyutları ve örnek çizim pikselleri eşleşti; aynı geçişte ana tampon/viewport yazımı 2 → 1. Bu yalnız geçiş maliyetidir; FPS veya fiziksel cihaz ölçümü değildir.
+
+### Uzak sıradan düşmanlar: görünürlük çevresinin dışında kök hesabı yok
+Görüş sınırının açıkça dışında kalan sıradan düşmanların uzaklık kökü hesaplanmıyor. Eşik çevresi, mevcut eksen reddi ve boss yolu aynen korunur. Mahzen 1’in yerel Chromium yük testinde 139 düşmanla 192 kare boyunca, iki sınıfta gözlenen uzaklık kökü çağrısı 18.720 → 8.807 oldu; görünürlük, konumlar, can, etkileşim ve yapay zekâ örnek izi eşleşti. 45.056 sayısal sınır ve boss denemesinde karar farkı yok. 3B çizim kapalı kontrollü testtir; gerçek FPS ölçümü değildir.
