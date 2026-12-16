@@ -1,3 +1,4 @@
+import {patchRangedSight015} from './ranged-sight.mjs';
 import {patchHeavyLanes014} from './heavy-lanes.mjs';
 import {patchEliteGuard013} from './elite-guard.mjs';
 import {patchDangerFootprint012} from './danger-footprint.mjs';
@@ -394,5 +395,6 @@ s=patchPackRoles011(s);
 s=patchDangerFootprint012(s);
 s=patchEliteGuard013(s);
 s=patchHeavyLanes014(s);
+s=patchRangedSight015(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
