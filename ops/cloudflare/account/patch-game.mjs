@@ -1,3 +1,4 @@
+import {patchEliteGuard013} from './elite-guard.mjs';
 import {patchDangerFootprint012} from './danger-footprint.mjs';
 import {patchPackRoles011} from './pack-roles.mjs';
 import {patchStarterRhythm010} from './starter-rhythm.mjs';
@@ -390,5 +391,6 @@ s=patchTargetResistance009(s);
 s=patchStarterRhythm010(s);
 s=patchPackRoles011(s);
 s=patchDangerFootprint012(s);
+s=patchEliteGuard013(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 

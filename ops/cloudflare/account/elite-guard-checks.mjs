@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {ashGuardDirection013 as open} from './elite-guard.mjs';
+const closed=Array.from({length:8},(_,i)=>open(0,Math.sin(i*Math.PI/4)*2,Math.cos(i*Math.PI/4)*2,false,true));
+assert.deepEqual(closed,[false,false,false,true,true,true,false,false]);
+assert.equal(open(0,0,2,true,false),false);
+assert.equal(open(0,0,2,true,true),true);
+assert.equal(open(0,0,0,true,true),false);
+assert.equal(open(Math.PI/2,-2,0,false,false),true);
+assert.equal(open(Math.PI/2,2,0,false,false),false);
+console.log('PASS eight-direction rear cone and heavy recovery policy');
