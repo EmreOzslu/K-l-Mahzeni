@@ -97,3 +97,16 @@
 ## Faz 4’e dönüş · 27 Kafes Tüccarı
 
 İlk bakışta yalnız başı görünen kopya tutulmadı; aynı kıyafetli bağımsız iskelet ve sıcak kumaş yansıması kullanılıyor. Native Kafes Tüccarı gerçekten kurtarılmışsa, aynı karakter ve oturumda Brorest’in doğu çarşısında görünür. Sıradan kafes ve henüz korunmakta olan tüccar sayılmaz. Mahzendeki mevcut satış değişmez; Brorest’te yeni satış veya ödül yok. 740×390 Chromium emülasyonunda iki normal takip açısı, kurtarma/yerli teklif, aynı şehir zemini, ışık ve etkileşim listesi, karakter değişiminde doğru temizlenme doğrulandı. Kayıtlar ve geçmiş kurtarmalar değişmez.
+
+## Faz 6 · Okunabilirlik, yeniden deneme ve sezon
+
+Bu paket sadece hesapla açılan web beta oyununa uygulanır. İki sınıfın da yerel Chromium oturumları kullanıldı; gerçek hesap, kayıt, izin, APK ve fiziksel cihaz FPS ölçümü kapsam dışı.
+
+- **37 · Tehlikeye öncelik, ilk iki mahzen pilotu.** Sunak, iniş kapısı ve sandık mevcut etkileşim tuşunda şekilden ayrılıyor; renk şart değil. Yakında karakteri kapsayan düşman vuruş uyarısı son 0,85 saniyeye girerse sıradan ganimet yazısı ve dekoratif etkileşim nabzı geri çekiliyor. Etkileşim alanı, uyarının geometrisi/opaklığı, önemli ganimet ve öteki uyarılar korunuyor.
+- **38 · Taş temas pilotu.** Gerçek Mühür Sütunu ve Taş Gargoyl temasında mevcut kayıtlı taş sesi; zırh veya kalkan varsa eski öncelik. Boş salınım ek temas sesi üretmiyor. Yeni ses kaynağı yok; mevcut CC0 kayıt ve ses bütçesi kullanılıyor.
+- **39 · Otomatik mobil kalite pilotu.** Uzun süreli yükte yalnız uzak ve eski dekoratif kan izlerinin bir kısmı geçici olarak çizilmiyor. İzole WebGL prova geçişinde 40 çizim çağrısı 22’ye düştü, yük geçince geri geldi. Karakterler, yakın/yeni iz, uyarı ve temas aynı. Bu sayı genel oyun veya telefon FPS ölçümü değil.
+- **40 · Adil bölümden dönüş.** Aynı karakterin aynı mahzendeki ulaşılabilir bölüm noktasına yerleşeceği doğrulanmadan ve ek altın bedeli gösterilmeden tahsilat yok. Ana kontrol noktası ve Kasabaya Dön aynı kalır.
+- **53 · Ölümün gerçek nedeni.** Mevcut kapalı ayrıntı alanı son gerçek darbe, yanma, süren tehlike ve İkinci Nefes’in tükenmesini ayırıyor; bilinmeyen saldırganı tahmin etmiyor. Eski veya başka karakter/mahzenin kayıtları yeni ölümle birleştirilmiyor.
+- **59 · Kesilen Kül Fırtınası.** Gerçek ölüm veya kasabaya çıkış fırtınayı durdurur. Sonraki mahzende 70 saniyelik normal aralık düzeyinde yeniden kurulur; birikmiş gerçek kristal kalır, önceki fırtınanın geçici özeti tekrarlanmaz. Kesilmeden bitiş, ödül ve haftalık kurallar değişmedi.
+
+Açık: **47** iki kayıpsız Dinlenme Taşı dizilimi (eşya/beceri/pasif geçişi atomik olmalı); **50** iki sınıfla efsanevi/eşsiz eşya olmadan tam ilerleme ölçümü (dengeye dokunulmadı); **51** ilerleme ve ganimetten gerçekten yalıtılmış Brorest talimi; **60** fiziksel mobil/PC baştan sona kabul, insan oyuncu gözlemi ve cihaz kare süreleri. Önceki fazlardan kalan pilot genişletmeleri ve sunucuya bağlı çalışmalar açık kalır.
