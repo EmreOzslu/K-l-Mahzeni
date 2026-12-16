@@ -113,3 +113,6 @@ Açık: **47** iki kayıpsız Dinlenme Taşı dizilimi (eşya/beceri/pasif geçi
 
 ### 50a. Ebedi Mühür doğru etkiyi söyler
 Kademe I Mahzen 2’de iki sınıfta, aynı tohumlu 1.800 nadirlik çekimi ve 420 düşüş çağrısı ek +0, +80 ve +300 ham nadirlik ile aynı sonucu verdi. Aktif Ebedi Mühür’ün kritik bonusları ve hayalet vuruş tetiklemesi çalışıyor. Türkçe ve İngilizce eşya kartı artık bu vuruşu söyler, doğrulanmayan “+%80 eşya bulma” vaadini göstermez. Eşyanın iç verisi, dövüş etkisi, düşüş hesabı ve kayıtlar değişmedi. Bu test diğer bonuslu kaynakların özel ödüllerini veya ilk beş mahzen dengesini doğrulamaz.
+
+### 47a. Toplu sökümde kayıtlı dizilim eşyası
+Demirci ve çantadaki toplu söküm ile Tezgâh’ta kopya eşsiz eritme, iki mevcut Donanım Profili’nden birine kayıtlı eşya kimliklerini atlar. Kilitli, karaktere bağlı ve görev eşyaları da bu yollarda korunur. Korumalı olmayan uygun eşyaların malzemesi, tekli söküm ve profil kayıt biçimi değişmez. Bu, Dinlenme Taşı’nda dizilim değiştirme değil; ileride o geçiş için gerekli bir güvenlik adımıdır. Şövalye masaüstü ve Cadı dokunmatik Chromium’da kontrollü eski/yeni karşılaştırması yapıldı.
