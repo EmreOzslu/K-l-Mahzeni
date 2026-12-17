@@ -7,13 +7,16 @@ const {test}=require('node:test');
 const files=['554_boyali_esya.js','556_yeni_esya_resimleri.js'];
 const gear={kind:'gear',slot:'weapon',m:'sword',base:'fixture-sword',cls:'sovalye',il:10,bt:0,rar:0};
 function setup(file){
- const attempts=[],classes=new Set();let now=0;
+ const attempts=[],classes=new Set(), selected=new Set();let now=0;
  const c={PANEL:'start',P:{cls:'sovalye'},h12:()=>0,baseOf:()=>({m:'sword',cls:'sovalye',t:0}),
+  KMLOOK531:{currentId:()=>selected.has('weapon')?'chosen-weapon':null},
+  ARMOR539:{currentId:()=>selected.has('armor')?'chosen-armor':null},
+  KMHELM540:{currentId:()=>selected.has('helm')?'chosen-helm':null},
   performance:{now:()=>now},document:{documentElement:{classList:{add:n=>classes.add(n)}}},
   iconSVG:()=>'<svg data-older></svg>',cellHTML:()=>'<button class="ic5 item"></button>',
   Image:class{set src(v){this.url=v;attempts.push(this);}}};
  runInNewContext(readFileSync(join(__dirname,'../src/js/x',file),'utf8'),c);
- return {attempts,classes,c,tick:t=>{now=t;}};
+ return {attempts,classes,selected,c,tick:t=>{now=t;}};
 }
 for(const file of files){
  test(file+' retry is lazy, capped and recovery retains exact icon',()=>{
@@ -38,3 +41,18 @@ for(const file of files){
   assert.equal(x.attempts.length,2);assert.equal(x.classes.size,0);
  });
 }
+
+test('556 preserves explicitly chosen armor, helm and weapon without requesting family art',()=>{
+ const x=setup(files[1]);x.c.PANEL='inv';
+ x.c.baseOf=()=>({m:'sword',cls:'sovalye',t:0,d:'arm'});
+ for(const [slot,base] of [['armor','fixture-plaka'],['helm','fixture-helm'],['weapon','fixture-sword']]){
+  const item={...gear,slot,base};
+  x.selected.add(slot);
+  assert.equal(x.c.iconSVG(item),'<svg data-older></svg>');
+  assert.equal(x.attempts.length,0);
+  x.selected.delete(slot);
+ }
+ for(const [slot,base] of [['armor','fixture-plaka'],['helm','fixture-helm'],['weapon','fixture-sword']])
+  assert.match(x.c.iconSVG({...gear,slot,base}),/km556-portrait/);
+ assert.ok(x.attempts.length>0);
+});
