@@ -14,6 +14,7 @@ export function patchCoveredFirstFrame043(s){
     return;
    }
    q.ready=true;status(q,'Bölge hazır','Area ready');waitVisible(q,ticket);`;
+ if(s.split(next).length===2&&!s.includes(old))return s;
  if(s.split(old).length!==2)throw Error('P043 covered-frame hook changed');
  return s.replace(old,next);
 }

@@ -18,6 +18,10 @@ function ashEliteScope013(e){
 function ashEliteOpen013(e){
  return !!(e.act&&e.hitDone&&e.actT<e.actDur&&!e.onAct&&!(e.hitAt>1));
 }
+function ashShieldRule013(e,tr){
+ if(!e||e.dead||PANEL||LOADCARD297.paused()||P?.cls!=='sovalye'||!ashEliteScope013(e))return '';
+ return ashEliteOpen013(e)?(tr?'Açık · ağır beceri':'Open · heavy skill'):(tr?'Kalkan · arkaya geç':'Shield · flank');
+}
 function ashGuardImpact013(e,s,o){
  if(!ashEliteScope013(e)||!s||s.call||s.cosm||s.fin436||
     (s.key!=='s_yarma'&&s.key!=='c_kivilcim'&&s.key!=='s_ezici'&&s.key!=='c_atestopu')||
@@ -43,5 +47,16 @@ const ashGuardBreach=(()=>{`);
       "if(e.shieldT>0&&e.ashEliteShield&&!ashGuardBreach(e,s,o))ashGuardImpact013(e,s,o);");
  once("e.rig.root.add(e.shieldM);}e.shieldM.visible=true;","e.rig.root.add(e.shieldM);}ashShieldPose013(e);e.shieldM.visible=true;");
  once("arrow281:e===direct?p.kind:null});","arrow281:e===direct?p.kind:null,ashFromX013:e===direct?p.x-p.vx:undefined,ashFromZ013:e===direct?p.z-p.vz:undefined});");
+
+ // Support both the existing context readout and the independent top target strip.
+ const combined="shown009=it?.label?null:resistanceTarget009(),mark009=!!(shown009&&(shown009!==tg||shown009.dummy||shown009.dummy10));";
+ const separated="drawTargetReadout009(shown009&&(shown009!==tg||shown009.dummy||shown009.dummy10)?shown009:null,!!tg);";
+ if(s.includes(separated)){
+  once(separated,"drawTargetReadout009(shown009&&(shown009!==tg||shown009.dummy||shown009.dummy10||ashShieldRule013(shown009,SET.lang!=='en'))?shown009:null,!!tg);");
+  once("res=ashResistanceCopy009(ashBasicRes642(Z,e,P.tier),SET.lang!=='en');","res=ashShieldRule013(e,SET.lang!=='en')||ashResistanceCopy009(ashBasicRes642(Z,e,P.tier),SET.lang!=='en');");
+ }else{
+  once(combined,"shown009=it?.label?null:resistanceTarget009(),hint013=it?.label?'':ashShieldRule013(shown009||tg,SET.lang!=='en'),mark009=!!(hint013||shown009&&(shown009!==tg||shown009.dummy||shown009.dummy10));");
+  once("else if(mark009){setT('#ctx',(shown009.name||T16('Hedef','Target'))+' · '+ashResistanceCopy009(ashBasicRes642(Z,shown009,P.tier),SET.lang!=='en'));","else if(mark009){setT('#ctx',hint013||((shown009.name||T16('Hedef','Target'))+' · '+ashResistanceCopy009(ashBasicRes642(Z,shown009,P.tier),SET.lang!=='en')));");
+ }
  return s;
 }

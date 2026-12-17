@@ -2,7 +2,6 @@
 {
  const visits=new WeakMap();let opening=null;
  const floor=z=>z?.kind==='dungeon'&&z.floor===1&&!z.boss&&!z.train&&!z.pvp&&!z.prolog10&&realFloor(z);
- const tr=(a,b)=>T16(a,b);
  const origAct=enemyAct;
  enemyAct=function(e,action,duration){
   if(floor(Z)&&e?.guard&&!guestNet()&&typeof duration==='number'&&duration>0&&duration<.84)duration=.84;
@@ -48,13 +47,6 @@
   mesh.position.set(e.x,.038,e.z);z.group.add(mesh);
   opening={z,e,mesh};
  }
- const oldChest=openGuardChest;
- openGuardChest=function(it){
-  const active=floor(Z)&&!it?.used&&!guestNet();
-  const result=oldChest.apply(this,arguments);
-  if(active&&it.used){const s=visits.get(Z);if(s)s.chest=true;}
-  return result;
- };
  XTICK.push(dt=>{
   if(opening){
    const {z,e,mesh}=opening;
@@ -64,14 +56,11 @@
   }
   if(MODE!=='play'||!P||P.dead||!floor(Z))return;
   let s=visits.get(Z);
-  if(!s){s={time:0,x:P.x,z:P.z,weight:0};visits.set(Z,s);try{groundClue(Z,s);}catch(_){}}
+  if(!s){s={x:P.x,z:P.z,weight:0};visits.set(Z,s);try{groundClue(Z,s);}catch(_){}}
   if(PANEL||!dt)return;
-  s.time+=dt;s.weight+=dt;if(s.weight<.12)return;s.weight=0;
-  if(!s.intro&&s.time>=1.2){
-   s.intro=true;
-   msg(P.cls==='cadi'?tr('Thyra: Kül izini takip et. Düşmanları birbirine yaklaştır, sonra şimşeği sal.','Thyra: Follow the ash tracks. Draw them together, then loose the lightning.'):
-    tr('Thyra: Kül izini takip et. Ağır vuruşu rakibin açığına sakla.','Thyra: Follow the ash tracks. Save your heavy strike for an opening.'));
-  }
+  s.weight+=dt;if(s.weight<.12)return;s.weight=0;
+  // Thyra owns the visible objective. The footprints and recovery inlay are
+  // world cues, not separate unsolicited text; the explicit fitting still speaks.
   if(opening&&!losClear(P.x,P.z,opening.e.x,opening.e.z))clearOpening();
   if(!s.guardCue&&!NET.on&&typeof losClear==='function'){
    const e=Z.enemies?.find(e=>e.guard&&!e.dead&&e.act&&e.hitDone&&
@@ -79,13 +68,10 @@
    if(e){
     s.guardCue=true;
     showOpening(Z,e,P.cls==='cadi');
-    msg(P.cls==='cadi'?tr('Bekçi toparlanıyor. Menzilini koru, şimşeği sal.','The guard is recovering. Keep your distance and loose your lightning.'):
-     tr('Bekçi toparlanıyor. Ağır vuruş için açığın var.','The guard is recovering. There is an opening for a heavy strike.'));
+
    }
   }
-  if(s.chest&&!s.equip&&s.time>=5&&Z.ground?.some(g=>g.it?.kind==='gear'&&Math.hypot(g.x-P.x,g.z-P.z)<4)){
-   s.equip=true;msg(tr('Eşyayı kuşan: yeni görünümü karakterinde kontrol et.','Equip the item and see how it looks on your character.'));
-  }
+
  });
 }
 
@@ -119,5 +105,81 @@
    }};
   z.ashFirstFitting=fitting;z.inter.push(fitting);
   return value;
+ };
+}
+
+/* First five: one existing Thyra slot; advancement requires real actions. */
+if(typeof rehBox96==='function'&&typeof ON!=='undefined'){
+ const firstLesson=new WeakMap();
+ const ordinary=e=>e&&!e.guard&&!e.boss&&!e.lord&&!e.hidden&&!e.gone&&!e.ally&&!e.dummy&&!e.dummy10&&e.pvp==null;
+ const active=()=>P&&!P.dead&&!P.reh96&&MODE==='play'&&!PANEL&&!NET.on&&SET.tut25!==false&&
+  Z?.floor===1&&Z.kind==='dungeon'&&!Z.boss&&!Z.train&&!Z.prolog10&&!Z.pvp&&realFloor(Z)&&
+  (P.maxFloor||1)<=1&&(P.kills||0)<3;
+ const nearby=(threat=false)=>{
+  let closest=null,dist=threat?16:Infinity;
+  for(const e of Z.enemies){
+   if(!ordinary(e)||e.dead||!(e.hp>0)||threat&&(!e.act||e.hitDone||e.actT>=e.actDur))continue;
+   const d=(e.x-P.x)**2+(e.z-P.z)**2;
+   if(d<dist&&(!threat||losClear(P.x,P.z,e.x,e.z))){closest=e;dist=d;}
+  }
+  return closest;
+ };
+ const next=(s,phase)=>{s.phase=phase;REH96.next=0;};
+ const accepted=new WeakMap();
+ let request=null;
+ const nativeCast=useSkill,nativeInstance=skillInst;
+ skillInst=function(key){
+  const instance=nativeInstance.apply(this,arguments);
+  if(request&&request.key===key&&request.p===P&&request.zone===Z&&!request.instance){
+   request.instance=instance;accepted.set(instance,request);
+  }
+  return instance;
+ };
+ useSkill=function(idx){
+  const s=P&&firstLesson.get(P);
+  if(!s||s.zone!==Z||!active()||(s.phase!==0&&s.phase!==2))return nativeCast.apply(this,arguments);
+  const prior=request;
+  const cast={key:P.load[idx],p:P,zone:Z};
+  request=cast;
+  let ok;
+  try{return ok=nativeCast.apply(this,arguments);}
+  finally{
+   request=prior;
+   if(!ok&&cast.instance)accepted.delete(cast.instance);
+  }
+ };
+ ON.add('hit',(e,skill,dmg)=>{
+  const s=P&&firstLesson.get(P);
+  if(!s||s.zone!==Z||!active()||!(dmg>0)||!skill?.key||skill.cosm||skill.call||!ordinary(e)||!Z.enemies.includes(e))return;
+  const cast=accepted.get(skill);if(cast?.p!==P||cast.zone!==Z)return;
+  if(s.phase===0&&skill.key===P.load[0])next(s,1);
+  else if(s.phase===2&&P.load.slice(1).includes(skill.key))next(s,3);
+ },0,'jack-first-five-hit');
+ ON.add('roll',()=>{
+  const s=P&&firstLesson.get(P);
+  if(s?.zone===Z&&s.phase===1&&active()&&nearby(true))next(s,2);
+ },0,'jack-first-five-roll');
+ const original=rehBox96;
+ rehBox96=function(key,label,line,ctl,action,fn){
+  if(!active()||!(/^(attack|guard):/.test(key)))return original.apply(this,arguments);
+  let s=firstLesson.get(P);
+  if(!s){
+   if(!key.startsWith('attack:')||P.rehContact96||P.kills>0||!P.load[0]||!P.load.slice(1).some(Boolean))return original.apply(this,arguments);
+   firstLesson.set(P,s={zone:Z,phase:0});
+  }
+  if(s.zone!==Z||s.phase===3)return original.apply(this,arguments);
+  const e=nearby();
+  if(!e)return original.apply(this,arguments);
+  const dev=dev131(),touch=dev==='ptr'&&tch131();
+  if(s.phase===0){
+   if(key.startsWith('attack:'))return original.apply(this,arguments);
+   rehGoal96(e,L96('İlk düşman','First enemy'),2.4);
+   return original('jackBasic:'+dev,L96('Bir düşmana temel saldırıyla vur.','Land a basic attack.'),touch?L96('Sağ alttaki ana saldırıya dokun.','Tap the bottom-right attack.'):dev==='pad'?L96('Ana saldırını kullan.','Use your main attack.'):L96('Boşluk tuşuyla saldır.','Attack with Space.'),touch?'s0':null);
+  }
+  rehGoal96(e,L96('Yakındaki düşman','Nearby enemy'),2.4);
+  if(s.phase===1)return original('jackDodge:'+dev,L96('Saldırı gelirken kaçın.','Dodge an incoming attack.'),touch?L96('Yakındaki düşman hazırlanırken kaçınma tuşuna dokun.','Tap dodge while the nearby enemy is winding up.'):dev==='pad'?L96('Düşman hazırlanırken kaçınmayı kullan.','Use dodge while the enemy is winding up.'):L96('Düşman hazırlanırken Shift’e bas.','Press Shift during the enemy’s wind-up.'),null);
+  const slot=P.load.slice(1).findIndex(Boolean)+1;
+  if(!slot)return original.apply(this,arguments);
+  return original('jackSkill:'+dev+':'+slot,L96('Aktif bir beceriyle isabet ettir.','Land a hit with an active skill.'),touch?L96('Ana saldırının yanındaki becerilerden birini kullan.','Use a skill beside the main attack.'):dev==='pad'?L96('Ana saldırı yerine takılı bir beceri kullan.','Use an equipped skill instead of the main attack.'):L96('Takılı becerilerden birini kullan ('+slot+').','Use an equipped skill ('+slot+').'),touch?'s'+slot:null);
  };
 }

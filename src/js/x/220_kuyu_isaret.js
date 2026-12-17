@@ -18,6 +18,17 @@
    line([0,-11,6,-5],'#ded2b6',3);
    g.restore();
   };
+  // Stylized broken rim of the Great Cap; readable by shape, not glow.
+  function brokenCap(){
+    g.fillStyle='#302b24';g.beginPath();g.ellipse(184,62,104,37,0,0,Math.PI*2);g.fill();
+    g.fillStyle='#716454';g.beginPath();g.ellipse(184,60,96,31,0,0,Math.PI*2);g.fill();
+    g.strokeStyle='#a49374';g.lineWidth=5;g.beginPath();g.ellipse(184,60,90,27,0,0,Math.PI*2);g.stroke();
+    for(const [x,y] of [[114,58],[153,42],[217,42],[253,58],[152,77],[211,77]]){
+     g.fillStyle='#332b22';g.beginPath();g.ellipse(x,y,7,4,0,0,Math.PI*2);g.fill();
+    }
+    const split=[165,19,176,35,205,42,175,57,199,64,181,77,192,101];
+    line(split,'#2c251f',15);line(split,'#d5a26d',5);
+  }
   const routes=[
    [['Kül Kuyusu','Ash Well',0],['Çarşı','Bazaar',-1],['Talimhane','Barracks',1],['Mühürhane','Sealhouse',-1]],
    [['Han','Inn',0],['Demirhane','Smithy',-1],['Simyahane','Alchemist',1]]
@@ -33,22 +44,35 @@
     g.fillStyle='#483d31';g.fill();g.strokeStyle='#827361';g.lineWidth=4;g.stroke();
     line([119,104,399,104],'#6e604c',2);
     arrow(80,61,d);
-    g.font='750 53px KMCinzel, Cinzel, Georgia, serif';
-    g.fillStyle='#e3d5b9';g.fillText(tk21(tr,en),285,64,346);g.restore();
+    const lore=i===0&&j===0&&SET.wellLoreJack20!==false;
+    g.font=(lore?'750 47px':'750 53px')+' KMCinzel, Cinzel, Georgia, serif';
+    g.fillStyle='#e3d5b9';g.fillText(tk21(tr,en),lore?242:285,64,lore?254:346);
+    if(lore){
+     // Reuse the sign's existing world-space quad, keeping its route arrow.
+     g.save();g.translate(320,2);g.scale(.56,.88);brokenCap();g.restore();
+    }
+    g.restore();
    }));
-   // Fırçalanmış teneke değil: kül dolmuş taş oyuğu, kırık halka ve el çiziği.
+   // Onaylı kuyu kronolojisi, yıl VII: taş-demir Büyük Kapak içeriden çatladı.
+   // Aynı atlas hücresi, aynı dört basamak, yalnız kül tutmuş kapak rölyefi.
    g.save();g.translate(512,384);
    g.fillStyle='#49443b';g.fillRect(8,8,496,112);
    g.strokeStyle='#6c6454';g.lineWidth=3;g.strokeRect(14,14,484,100);
+   const m=SET.wellLoreJack20!==false;
    for(let k=0;k<3;k++){
     const x=99+k*156;
-    for(const [a,b] of [[-.84,.55],[.78,2.65],[2.84,4.97]]){
-     g.strokeStyle='#292722';g.lineWidth=5;g.beginPath();g.ellipse(x,64,31,26,0,a,b);g.stroke();
+    if(!m){
+     for(const [a,b] of [[-.84,.55],[.78,2.65],[2.84,4.97]]){
+      g.strokeStyle='#292722';g.lineWidth=5;g.beginPath();g.ellipse(x,64,31,26,0,a,b);g.stroke();
+     }
+     line([x-9,76,x,57,x+9,76],'#918775',4);line([x,55,x,39],'#302b23',5);
+     line([x-40,87,x-34,81],'#675f50',3);line([x+40,87,x+34,81],'#675f50',3);
     }
-    line([x-9,76,x,57,x+9,76],'#918775',4);
-    line([x,55,x,39],'#302b23',5);
-    line([x-40,87,x-34,81],'#675f50',3);
-    line([x+40,87,x+34,81],'#675f50',3);
+   }
+   if(m){
+    brokenCap();
+    g.font='700 64px Georgia, serif';g.fillStyle='#baa27b';g.fillText('VII',394,65,136);
+    line([321,92,467,92],'#908269',3);
    }
    g.restore();
    tex.needsUpdate=true;

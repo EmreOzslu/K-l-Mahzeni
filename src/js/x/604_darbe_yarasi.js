@@ -26,8 +26,14 @@ const YARA604=(()=>{
   const el=s.sk?.el||'phys',ratio=dmg/Math.max(1,e.max);
   const heavy=!!(s.big||s.fin436||s.combo>=2||o?.landing272||o?.kb>=5||crit&&ratio>=.16||ratio>=.34);
   const hard=e.d?.rig==='golem'||e.rig.kind==='golem'||(e.res?.phys||0)>=17;
-  const mode=el==='fire'?'fire':el==='cold'?'frost':el==='light'?'light':hard?'brace':heavy?'fold':'tap';
-  return {mode,heavy,ratio};
+  // Only these native Knight contacts opt in. Keep the damage-based
+  // weight for the wound gate; screen weight should express the move.
+  const knight=P?.cls==='sovalye'&&o?.cue262&&el==='phys'&&!s.fin436;
+  const beat=knight&&(s.key==='s_ezici'||s.key==='s_yarma'&&s.combo>=2)?2:
+    knight&&s.key==='s_yarma'?1:0;
+  const feel=beat?beat===2:heavy;
+  const mode=el==='fire'?'fire':el==='cold'?'frost':el==='light'?'light':hard?'brace':feel?'fold':'tap';
+  return {mode,heavy,ratio,beat};
  }
  function cuttable(e,s,o,p){
   const r=e.rig,weapon=P.rig?.wm10;
@@ -91,12 +97,12 @@ const YARA604=(()=>{
   const ax=Number.isFinite(o?.fx)?o.fx:P.x,az=Number.isFinite(o?.fz)?o.fz:P.z;
   const dx=e.x-ax,dz=e.z-az,d=Math.hypot(dx,dz);
   b.dx=d>.035?dx/d:Math.sin(P.face||0);b.dz=d>.035?dz/d:Math.cos(P.face||0);
-  b.at=T;b.mode=p.mode;b.heavy=p.heavy;
-  b.span=p.mode==='frost'?.33:p.heavy?.41:.18;
+  b.at=T;b.mode=p.mode;b.heavy=p.heavy;b.beat=p.beat;
+  b.span=p.beat===1?.14:p.beat===2?.46:p.mode==='frost'?.33:p.heavy?.41:.18;
   if(!b.wound&&T-lastCut>.32&&cuttable(e,s,o,p)&&live.filter(x=>x.wound).length<wounds()){
    const yaw=r.yaw.rotation.y,impactSide=b.dx*Math.cos(yaw)-b.dz*Math.sin(yaw);
    const part=Math.abs(impactSide)<.085?(s.combo===1?r.armR:r.armL):(impactSide>0?r.armL:r.armR);
-   if(detach(b,part)){b.mode='fold';b.span=.58;}
+   if(detach(b,part)){b.mode='fold';b.span=.58;b.beat=0;}
   }
  }
  function pose(b){
@@ -110,8 +116,15 @@ const YARA604=(()=>{
   let pitch=0,roll=0,turn=0,head=0,shoulder=0;
   if(u<1)switch(b.mode){
    case 'tap':pitch=-.20*f*kick;roll=-.23*side*kick;head=-.13*kick;break;
-   case 'brace':pitch=.23*kick-.12*f*tail;roll=-.18*side*kick;shoulder=.22*kick;head=.15*kick;break;
-   case 'fold':pitch=-.32*f*kick+.27*Math.sin(Math.PI*u);roll=-.42*side*kick;turn=.23*side*kick;shoulder=.25*kick;head=.24*Math.sin(Math.PI*u);break;
+   case 'brace':{
+    const mass=b.beat===2?1.28:b.beat===1?.56:1;
+    pitch=(.23*kick-.12*f*tail)*mass;roll=-.18*side*kick*mass;shoulder=.22*kick*mass;head=.15*kick*mass;break;
+   }
+   case 'fold':{
+    const mass=b.beat===2?1.22:1,settle=Math.sin(Math.PI*u);
+    pitch=(-.32*f*kick+.27*settle)*mass;roll=-.42*side*kick*mass;turn=.23*side*kick;
+    shoulder=.25*kick*mass;head=.24*settle;break;
+   }
    case 'fire':pitch=-.19*kick;turn=.26*side*Math.sin(Math.PI*u);roll=-.19*side*tail;shoulder=.32*tail;head=-.19*tail;break;
    case 'frost':pitch=.13*tail;roll=-.20*side*tail;shoulder=.15*tail;head=.18*tail;break;
    case 'light':{const t=Math.sin(age*60)*tail;pitch=.18*t;roll=-.27*side*t;head=.15*t;shoulder=.23*t;break;}

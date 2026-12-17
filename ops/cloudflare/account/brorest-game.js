@@ -112,6 +112,9 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  ui.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();openSocial(false);summary.focus();}});
  redraw();
  function remove(i){brorestDrop(i,avatars);}
+ let ghostUntil=0;
+ function holdRemote(){if(connected)ghostUntil=performance.now()+1600;connected=false;}
+ function expireRemote(now){if(ghostUntil&&now>=ghostUntil){ghostUntil=0;if(!connected)for(const i in avatars)remove(i);}}
  function setRow(q){
   if(!q||!ident(q.i)||q.i===myId||!validZone(q.zone))return false;
   const prior=roster.get(q.i);if(prior&&['n','c','l','zone'].every(k=>prior[k]===q[k]))return false;
@@ -141,7 +144,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
    if(source===pending){const old=socket;socket=source;pending=null;pendingAt=0;prev='';sentZone='';last=0;renew=performance.now()+270000;
     if(old&&old!==source&&old.readyState===1)old.close(1000,'renew');
    }
-   heard=performance.now();myId=m.i;connected=true;delay=800;next=0;
+   heard=performance.now();myId=m.i;connected=true;ghostUntil=0;delay=800;next=0;
    const keep=new Set(m.rows.filter(q=>q&&ident(q.i)&&validZone(q.zone)).map(q=>q.i));
    for(const k of roster.keys())if(!keep.has(k)){roster.delete(k);remove(k);}
    for(const q of m.rows)setRow(q);
@@ -154,7 +157,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
   }
  }
  function clear(){
-  connected=false;myId='';roster.clear();prev='';sentZone='';last=0;for(const i in avatars)remove(i);queueDraw();
+  connected=false;ghostUntil=0;myId='';roster.clear();prev='';sentZone='';last=0;for(const i in avatars)remove(i);queueDraw();
  }
  function fail(){
   next=performance.now()+delay+Math.floor(Math.random()*250);delay=Math.min(16000,delay*2);
@@ -166,8 +169,8 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
    const s=new WebSocket(u);pending=s;pendingAt=performance.now();
    s.addEventListener('message',receive);
    s.addEventListener('close',e=>{
-    if(pending===s){pending=null;pendingAt=0;renew=performance.now()+16000;if(!socket){connected=false;for(const i in avatars)remove(i);}}
-    else if(s===socket){socket=null;if(!(pending&&e.reason==='replaced')){connected=false;for(const i in avatars)remove(i);}}
+    if(pending===s){pending=null;pendingAt=0;renew=performance.now()+16000;if(!socket)holdRemote();}
+    else if(s===socket){socket=null;if(!(pending&&e.reason==='replaced'))holdRemote();}
     else return;
     fail();queueDraw();
    });
@@ -176,7 +179,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
 
  function send(){
   const now=performance.now();if(document.hidden||navigator.onLine===false)return;
-  if(pending&&pendingAt&&now-pendingAt>10000){const old=pending;pending=null;pendingAt=0;if(!socket){connected=false;for(const i in avatars)remove(i);queueDraw();}try{old.close();}catch{}fail();renew=now+16000;}
+  if(pending&&pendingAt&&now-pendingAt>10000){const old=pending;pending=null;pendingAt=0;if(!socket){holdRemote();queueDraw();}try{old.close();}catch{}fail();renew=now+16000;}
   if(!socket&&now>=next)connect();
   if(socket?.readyState!==1)return;
   if(connected&&heard&&now-heard>9000){socket.close(1000,'stale');return;}
@@ -203,11 +206,11 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  function paint(dt){
   if(updateSocialShape())queueDraw();
   if(!town()){for(const i in avatars)remove(i);return;}
-  const now=performance.now();
+  const now=performance.now();expireRemote(now);
   for(const a of Object.values(avatars)){
    if(now-a.t>8000||!AshSync.within(Math.hypot(a.tx-P.x,a.tz-P.z),true)||partyHas(a.i))remove(a.i);
   }
-  brorestRender(dt,avatars);
+  if(connected)brorestRender(dt,avatars);
   for(const p of Object.values(NET.remote))if(p.brorestId&&avatars[p.brorestId]?.rig?.root.visible&&p.rig){p.rig.root.visible=false;if(p.el)p.el.style.display='none';}
  }
  // Private party members keep their normal co-op avatar; suppress duplicate town avatar by the same connection ID, never by nickname.
@@ -217,7 +220,7 @@ function syncAshSocialMode({compact,wasCompact,summary,badge,list,hasFocus}){
  XTICK.push(dt=>{if(P&&(NET.peers.some(p=>p.open)||town()&&connected&&Object.keys(avatars).length))AshSync.localFx(P,zoneKey());});
  XTICK.push(paint);timer=setInterval(send,120);send();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){next=0;send();queueDraw();}});
- window.addEventListener('offline',()=>{connected=false;for(const i in avatars)remove(i);try{socket?.close(1000,'stale');pending?.close();}catch{}queueDraw();});
+ window.addEventListener('offline',()=>{holdRemote();try{socket?.close(1000,'stale');pending?.close();}catch{}queueDraw();});
  window.addEventListener('online',()=>{next=0;delay=800;send();queueDraw();});
  window.addEventListener('pagehide',()=>{clearInterval(timer);pending?.close(1000,'left');socket?.close(1000,'left');clear();});
  window.addEventListener('pageshow',e=>{if(e.persisted){timer=setInterval(send,120);next=0;send();}});

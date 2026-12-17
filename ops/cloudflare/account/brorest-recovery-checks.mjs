@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const src=fs.readFileSync(new URL('./brorest-game.js',import.meta.url),'utf8');
+const slice=(a,b)=>{const i=src.indexOf(a), j=src.indexOf(b,i+1);assert.ok(i>=0&&j>i,a);return src.slice(i,j);};
+const initial={id1:{i:'id1'},id2:{i:'id2'}};
+const ctxt={avatars:{...initial},clock:1000,connected:true,myId:'me',roster:new Map(),prev:'',sentZone:'',last:0,
+ performance:{now:()=>ctxt.clock},brorestDrop:(i,all)=>delete all[i],queueDraw(){}};
+vm.createContext(ctxt);
+vm.runInContext(slice('function remove(i){',' function setRow(q){')+slice('function clear(){',' function fail(){'),ctxt);
+const run=body=>vm.runInContext(body,ctxt);
+run('holdRemote()');assert.equal(ctxt.connected,false);
+run('expireRemote(2599)');assert.deepEqual(ctxt.avatars,initial);
+ctxt.clock=1800;run('holdRemote()');run('expireRemote(2600)');assert.equal(Object.keys(ctxt.avatars).length,0);
+ctxt.avatars={...initial};ctxt.connected=true;ctxt.clock=3000;
+run('holdRemote(); remove("id1")');assert.equal(ctxt.avatars.id1,undefined);assert.ok(ctxt.avatars.id2);
+run('connected=true;ghostUntil=0;expireRemote(4800);');assert.ok(ctxt.avatars.id2);
+run('clear()');assert.equal(Object.keys(ctxt.avatars).length,0);
+assert.ok(src.includes("if(q.zone!=='town')remove(q.i)"));
+assert.ok(src.includes("if(partyHas(q.i)){remove(q.i);return;}"));
+assert.ok(src.includes("if(!town()){for(const i in avatars)remove(i);return;}"));
+assert.ok(src.includes("const status=live?total"));
+console.log('Brorest: transient reconnect, no repeatedly extended hold, explicit departure and snapshot, no private-zone sharing; local deterministic fixture.');

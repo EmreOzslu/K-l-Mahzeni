@@ -23,7 +23,8 @@ const toast=el('p','Bulut karakterleri yükleniyor…');toast.setAttribute('role
 document.querySelector('#bSlots')?.insertAdjacentElement('afterend',toast);
 for(const b of document.querySelectorAll('#bSlots,#bNew'))b.disabled=true;
 const recovery=window.__kmCloudRecovery145;
-const notice=t=>{toast.textContent=t;const status=document.querySelector('#slotO:not(.hide) [role=status],#cErr');if(status)status.textContent=t;};
+const notice=t=>{if(toast.textContent!==t)toast.textContent=t;const status=document.querySelector('#slotO:not(.hide) [role=status],#cErr');if(status&&status.textContent!==t)status.textContent=t;};
+const progressNotice=()=>notice(playing?.conflict?'Bulut kaydı başka bir yerde değişti. Bu oturumun taslağı cihazda korunuyor.':navigator.onLine===false?'İnternet yok. İlerleme cihaz taslağında korunuyor.':'Bulut kaydı bekliyor.');
 const own=()=>alive&&!!cloud&&!!game;
 const scratchId=crypto.randomUUID();
 const scratch=(i)=>'km-cloud145-recovery:'+i+':'+scratchId;
@@ -56,10 +57,11 @@ async function flush(){
  if(!working||game.playingId()!==p.i||(!p.awaiting&&rawComparable(working)===p.base))return;
  // Keep the latest draft while resolving the exact previous write.
  try{recovery?.put(scratch(p.i),working);}catch{}
+ if(navigator.onLine===false){progressNotice();return;}
  pending=true;
  const prior=p.awaiting,rev=prior?.rev??p.rev,data=prior?.data??working;
  try{
-  let r,reconciled=false;
+  let r;
   try{r=await cloud.push(p.i,rev,data);}
   catch(e){
    if(!own()||playing!==p)return;
@@ -69,13 +71,14 @@ async function flush(){
    try{r=await cloud.load(p.i);}
    catch{throw Error('Cloud acknowledgement could not be verified');}
    if(!safe(r)||r.rev!==rev+1||r.data!==data)throw e;
-   reconciled=true;
   }
   if(!own()||playing!==p)return;
   if(r.rev!==rev+1)throw Error('bad revision');
   p.awaiting=null;p.rev=r.rev;p.base=rawComparable(data);entries.set(p.i,{rev:r.rev,data});
-  if(game.working()===data){recovery?.remove(scratch(p.i));}
-  if(reconciled)notice('Bulut kaydı doğrulandı.');
+  if(rawComparable(game.working())===p.base){
+   try{recovery?.remove(scratch(p.i));}catch{}
+   notice('İlerleme Brorest’e kaydedildi.');
+  }else progressNotice();
  }catch(e){
   if(e.status===409){p.conflict=true;notice('Bulut kaydı başka bir yerde değişti. Bu oturumun taslağı cihazda korunuyor.');}
   else notice('Bulut bağlantısı kesildi. Bu oturumun taslağı korunuyor.');
@@ -88,6 +91,7 @@ document.addEventListener('ash-cloud-working145',()=>{
  if(rawComparable(local)===playing.base)return;
  // Synchronous checkpoint for fast navigation. It is not auto-imported into another browser or into another server revision.
  try{recovery?.put(scratch(playing.i),local);}catch{}
+ progressNotice();
  if(!game.inPlay())void flush();
 });
 async function act({id,kind}={}){
@@ -150,6 +154,7 @@ try{
    if(game.inPlay())void flush();else void catalog();
   }catch{notice('Oturum doğrulanamadı. Bulut bağlantısı bekleniyor.');}
  }
+ addEventListener('offline',()=>{if(canPlay()&&playing.touched&&(playing.awaiting||rawComparable(game.working())!==playing.base))progressNotice();});
  addEventListener('online',verifyResume);
  document.addEventListener('visibilitychange',verifyResume);
  await catalog();

@@ -4,6 +4,17 @@ export function ashInsideSeal018(a,x,z,margin){
  return dx*dx+dz*dz<r*r;
 }
 export function patchBossGate018(s){
+ // Native builds now carry this policy. Never run the legacy beta transform twice,
+ // and fail packaging if only one native hook made it into the generated artifact.
+ const helper='function ashInsideSeal018(a,x,z,margin){';
+ const live='const A=z.arena,e=z.lordArena?z.lord?.e:(z.bossE||z.g557?.e);';
+ const early='z.lordWait=0;const L=z.lord.L;';
+ const oldEarly='z.lordWait=0;bossSeal(z);const L=z.lord.L;';
+ const count=x=>s.split(x).length-1;
+ if(count(helper)||count(live)||count(early)){
+  if(count(helper)!==1||count(live)!==1||count(early)!==1||count(oldEarly))throw Error('P018 partial native gate');
+  return s;
+ }
  function once(a,b){const i=s.indexOf(a);if(i<0||s.indexOf(a,i+1)>=0)throw Error('P018 gate anchor '+a.slice(0,100));s=s.slice(0,i)+b+s.slice(i+a.length);}
  once("z.lordWait=0;bossSeal(z);const L=z.lord.L;","z.lordWait=0;const L=z.lord.L;");
  once(`function sealSafe57(z,b){

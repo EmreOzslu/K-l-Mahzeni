@@ -6,12 +6,21 @@ const ASA589=(()=>{
  const v=Array.from({length:13},()=>new THREE.Vector3()),q=Array.from({length:5},()=>new THREE.Quaternion());
  const matrix=new THREE.Matrix4(),inv=new THREE.Matrix4(),bounds=new THREE.Box3();
  const tip=v[11],origin=v[12],bind={w:null,r:null,z:null,t:0,dx:0,dz:0,p:new THREE.Vector3()};
- let glow=null,drawing=false,weapon=null,lastFire=-Infinity,hot=0,flashRig=null,flashZone=null,fireKey='';
+ let glow=null,drawing=false,weapon=null,lastFire=-Infinity,hot=0,flashRig=null,flashZone=null,fireKey='',fireAngle=0,fingerFlash=false,cell=-1;
+ let castP=null,castZ=null,castStamp=-1,castKey='';
  let key='',load=0,present=0,kick=0,weight=0;
  const S='c_kivilcim',F='c_atestopu';
  const sat=k=>Math.max(0,Math.min(1,k));
  const smooth=k=>{const t=sat(k);return t*t*(3-2*t);};
  const isKey=k=>k===S||k===F;
+ // ON.skill follows a successful useSkill, before the delayed shot. A
+ // discarded hold, keyboard charge or unrelated cast cannot claim it.
+ ON.add('skill',i=>{
+  const q=AIMO.grab;
+  if(!q?.staff||q.i!==i||q.p!==P||q.zone!==Z||q.cancel||CHG10.fire||
+     !isKey(q.key)||P.actSk!==SKILLS[q.key])return;
+  castP=P;castZ=Z;castStamp=P.actStamp;castKey=q.key;
+ },-42,'focusRelease589');
  function item(r){
   if(SET.asa589===false||SET.nf12||KOR182.reduce.matches||!r||
     MODE!=='play'||Z?.kind!=='dungeon'||P?.rig!==r||P.cls!=='cadi'||!P.eq?.weapon||
@@ -137,26 +146,48 @@ const ASA589=(()=>{
   const heat=(f?load:0),value=Math.max(heat*.66,flash*(.40+.55*hot));
   if(value<.015)return w;
   if(!glow){
-   const canvas=document.createElement('canvas');canvas.width=canvas.height=64;
-   const ctx=canvas.getContext('2d'),data=ctx.createImageData(64,64);
-   for(let i=0;i<64*64;i++){
-    const x=(i%64-31.5)/31.5,y=(Math.floor(i/64)-31.5)/31.5,d=Math.hypot(x,y),a=Math.atan2(y,x);
-    const ripple=.72+.28*Math.sin(a*3+d*19),crack=.76+.24*Math.cos(a*7-d*21);
-    const core=Math.exp(-27*d*d)*.96,soft=Math.exp(-9*d*d)*.35;
-    const ring=Math.max(0,1-Math.abs(d-.47-.076*Math.sin(a*3)-.041*Math.cos(a*5))*14)*.34*ripple*crack;
-    data.data[i*4]=data.data[i*4+1]=data.data[i*4+2]=255;
-    data.data[i*4+3]=Math.round(255*sat((core+soft+ring)*smooth((1-d)/.24)));
+   // One atlas, one existing focus sprite. Build keeps its quiet coal;
+   // a real quick release is a needle, a late held release a split seal.
+   const canvas=document.createElement('canvas');canvas.width=256;canvas.height=64;
+   const ctx=canvas.getContext('2d'),data=ctx.createImageData(256,64);
+   for(let j=0;j<64;j++)for(let i=0;i<192;i++){
+    const type=i>>6,x=((i&63)-31.5)/31.5,y=(j-31.5)/31.5,d=Math.hypot(x,y),a=Math.atan2(y,x);
+    let alpha=0;
+    if(type===0){
+     const ring=Math.max(0,1-Math.abs(d-.47-.076*Math.sin(a*3)-.041*Math.cos(a*5))*14)*.34;
+     alpha=Math.exp(-27*d*d)*.96+Math.exp(-9*d*d)*.35+
+      ring*(.72+.28*Math.sin(a*3+d*19))*(.76+.24*Math.cos(a*7-d*21));
+    }else if(type===1){
+     const taper=Math.max(.16,.62-.48*Math.abs(x)),s=(y-.07*x)/taper;
+     alpha=Math.exp(-x*x*5.6-s*s*27)*.90+Math.exp(-x*x*3.7-s*s*11)*.22;
+    }else{
+     const r=Math.hypot(x*.90,y*1.04),edge=r-.53-.023*Math.sin(4*a);
+     const gap=smooth((Math.abs(Math.cos(a-.20))-.34)/.22);
+     const shell=Math.exp(-edge*edge*730)*gap;
+     const core=Math.exp(-x*x*27-y*y*59)*.89;
+     const inner=Math.exp(-((r-.40)**2)*390)*gap*.24;
+     alpha=core+shell*.86+inner+Math.exp(-d*d*7)*.11;
+    }
+    const k=(j*256+i)*4;data.data[k]=data.data[k+1]=data.data[k+2]=255;
+    data.data[k+3]=Math.round(255*sat(alpha*smooth((1-d)/.22)));
    }
    ctx.putImageData(data,0,0);
-   const mat=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
+   const atlas=new THREE.CanvasTexture(canvas);atlas.repeat.x=.25;
+   atlas.generateMipmaps=false;atlas.minFilter=THREE.LinearFilter;
+   const mat=new THREE.SpriteMaterial({map:atlas,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});
    glow=new THREE.Sprite(mat);glow.name='staff-focus589';scene.add(glow);
   }
-  const heatKey=flash>heat*.5?fireKey:key,fire=heatKey===F;
+  const beat=fingerFlash&&flash>.06&&flash*(.40+.55*hot)>=heat*.47;
+  const seal=beat&&hot>=.88,look=seal?2:beat?1:0;
+  const fire=(beat||flash>heat*.5?fireKey:key)===F;
+  if(cell!==look){cell=look;glow.material.map.offset.x=cell*.25;}
   glow.material.color.setHex(fire?0xff9e57:0xa9d2ff);
   glow.material.opacity=Math.min(.93,value+.12*Math.max(heat,flash));
-  glow.material.rotation=fire?-.22+heat*.42:.34+heat*.8;
+  glow.material.rotation=beat?fireAngle+(seal?.18:0):fire?-.22+heat*.42:.34+heat*.8;
   const size=(fire?.35:.31)+value*(fire?.73:.56);
-  glow.scale.set(size,size*(fire?1.29:1),1);
+  if(seal)glow.scale.set(size*1.12,size*1.02,1);
+  else if(beat)glow.scale.set(size*1.56,size*.74,1);
+  else glow.scale.set(size,size*(fire?1.29:1),1);
   glow.position.copy(tip);
   glow.visible=true;
   return w;
@@ -174,6 +205,15 @@ const ASA589=(()=>{
   shots.set(o,{x,y,z,sx,sy,sz,age:0,life:k===F?.132:.105});
   o.m.position.set(sx,sy,sz);
   if(stage>0)o.m.scale.multiplyScalar(1+stage*(k===F?.26:.23));
+  // A visual angle only: match the real shot on screen without
+  // writing aim, damage, P.actStamp, o.ang or the held-shot cadence.
+  fingerFlash=castP===P&&castZ===Z&&castStamp===P.actStamp&&castKey===k;
+  if(fingerFlash){
+   const a=v[9].set(sx,sy,sz).project(camera);
+   const b=v[10].set(sx+Math.sin(o.ang),sy,sz+Math.cos(o.ang)).project(camera);
+   const ang=Math.atan2((b.y-a.y)*VP03.h,(b.x-a.x)*VP03.w);
+   fireAngle=Number.isFinite(ang)?ang:0;
+  }
   lastFire=T;hot=stage;flashZone=Z;flashRig=r;fireKey=k;
  }
  function track(o,dt){

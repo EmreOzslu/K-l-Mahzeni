@@ -97,7 +97,18 @@ const LOADCARD297=(()=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||ticket!==q.ticket||!visible())return;
    if(GFX69.lost){retire(q,false);return;}
-   try{if(MODE==='play'||MODE==='ship176')render();}catch(e){console.warn('Zone first covered frame',e);}
+   try{if(MODE==='play'||MODE==='ship176')render();}
+   catch(e){
+    q.drawRetry043=(q.drawRetry043||0)+1;
+    if(q.drawRetry043<3){
+     status(q,'İlk kare yeniden hazırlanıyor…','Retrying the first frame…');
+     requestAnimationFrame(()=>{if(job===q&&ticket===q.ticket&&visible())finish(q);});
+    }else{
+     console.warn('Zone first covered frame failed after retries',e);retire(q,false);
+     msg(T16('Bölge çizilemedi. Görüntü ayarını düşürüp tekrar dene.','Could not draw the area. Try lowering your graphics settings.'));
+    }
+    return;
+   }
    q.ready=true;status(q,'Bölge hazır','Area ready');waitVisible(q,ticket);
   })));
  }
