@@ -48,15 +48,15 @@ test('recovery cue skips winding-up and occluded guards, then shows once',()=>{
  tick(.13);assert.equal(x.logs.length,0);
  x.z.enemies.push(guard(4));x.c.PANEL=true;tick(.13);assert.equal(x.logs.length,0);
  x.c.PANEL=false;tick(.13);tick(.13);
- assert.equal(x.logs.length,1);assert.match(x.logs[0],/Ağır vuruş/);
+ assert.equal(x.logs.length,0);
 });
-test('recovery advice fits Witch and never appears in shared play',()=>{
+test('recovery does not raise an unsolicited toast in solo or shared play',()=>{
  for(const online of [true,false]){
   const x=setup({cls:'cadi',lang:'en',online});
   Object.assign(x.p,{x:0,z:0});x.z.enemies=[{guard:true,act:'strike',x:2,z:1,actT:.5,actDur:1,hitDone:true}];
   x.c.XTICK[0](.13);assert.equal(x.logs.length,0);
   x.c.losClear=()=>true;x.c.XTICK[0](.13);
-  assert.deepEqual(x.logs,online?[]:['The guard is recovering. Keep your distance and loose your lightning.']);
+  assert.deepEqual(x.logs,[]);
  }
 });
 
@@ -80,4 +80,14 @@ test('in-world inlay has class silhouette, soft opacity and one-shot disposal',(
   assert.deepEqual(disposed,['geo','mat']);assert.equal(made[0].parent,null);
   assert.equal(made.length,1);
  }
+});
+
+test('arrival and nearby equipment remain quiet; explicit fitting is the only message',()=>{
+ const x=setup();
+ Object.assign(x.p,{x:0,z:0});
+ x.z.enemies=[];x.z.ground=[{x:1,z:1,it:{kind:'gear'}}];
+ for(let i=0;i<70;i++)x.c.XTICK[0](.13);
+ assert.deepEqual(x.logs,[]);
+ x.fitting.act();assert.equal(x.logs.length,1);
+ assert.match(x.logs[0],/boş yuvaya/);
 });

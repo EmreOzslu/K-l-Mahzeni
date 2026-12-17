@@ -2,7 +2,6 @@
 {
  const visits=new WeakMap();let opening=null;
  const floor=z=>z?.kind==='dungeon'&&z.floor===1&&!z.boss&&!z.train&&!z.pvp&&!z.prolog10&&realFloor(z);
- const tr=(a,b)=>T16(a,b);
  const origAct=enemyAct;
  enemyAct=function(e,action,duration){
   if(floor(Z)&&e?.guard&&!guestNet()&&typeof duration==='number'&&duration>0&&duration<.84)duration=.84;
@@ -48,13 +47,6 @@
   mesh.position.set(e.x,.038,e.z);z.group.add(mesh);
   opening={z,e,mesh};
  }
- const oldChest=openGuardChest;
- openGuardChest=function(it){
-  const active=floor(Z)&&!it?.used&&!guestNet();
-  const result=oldChest.apply(this,arguments);
-  if(active&&it.used){const s=visits.get(Z);if(s)s.chest=true;}
-  return result;
- };
  XTICK.push(dt=>{
   if(opening){
    const {z,e,mesh}=opening;
@@ -64,14 +56,11 @@
   }
   if(MODE!=='play'||!P||P.dead||!floor(Z))return;
   let s=visits.get(Z);
-  if(!s){s={time:0,x:P.x,z:P.z,weight:0};visits.set(Z,s);try{groundClue(Z,s);}catch(_){}}
+  if(!s){s={x:P.x,z:P.z,weight:0};visits.set(Z,s);try{groundClue(Z,s);}catch(_){}}
   if(PANEL||!dt)return;
-  s.time+=dt;s.weight+=dt;if(s.weight<.12)return;s.weight=0;
-  if(!s.intro&&s.time>=1.2){
-   s.intro=true;
-   msg(P.cls==='cadi'?tr('Thyra: Kül izini takip et. Düşmanları birbirine yaklaştır, sonra şimşeği sal.','Thyra: Follow the ash tracks. Draw them together, then loose the lightning.'):
-    tr('Thyra: Kül izini takip et. Ağır vuruşu rakibin açığına sakla.','Thyra: Follow the ash tracks. Save your heavy strike for an opening.'));
-  }
+  s.weight+=dt;if(s.weight<.12)return;s.weight=0;
+  // Thyra owns the visible objective. The footprints and recovery inlay are
+  // world cues, not separate unsolicited text; the explicit fitting still speaks.
   if(opening&&!losClear(P.x,P.z,opening.e.x,opening.e.z))clearOpening();
   if(!s.guardCue&&!NET.on&&typeof losClear==='function'){
    const e=Z.enemies?.find(e=>e.guard&&!e.dead&&e.act&&e.hitDone&&
@@ -79,13 +68,10 @@
    if(e){
     s.guardCue=true;
     showOpening(Z,e,P.cls==='cadi');
-    msg(P.cls==='cadi'?tr('Bekçi toparlanıyor. Menzilini koru, şimşeği sal.','The guard is recovering. Keep your distance and loose your lightning.'):
-     tr('Bekçi toparlanıyor. Ağır vuruş için açığın var.','The guard is recovering. There is an opening for a heavy strike.'));
+
    }
   }
-  if(s.chest&&!s.equip&&s.time>=5&&Z.ground?.some(g=>g.it?.kind==='gear'&&Math.hypot(g.x-P.x,g.z-P.z)<4)){
-   s.equip=true;msg(tr('Eşyayı kuşan: yeni görünümü karakterinde kontrol et.','Equip the item and see how it looks on your character.'));
-  }
+
  });
 }
 
