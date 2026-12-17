@@ -113,3 +113,11 @@ Sentetik başlangıç konumları geçersiz karar üreten örneklerden seçildi (
 **Açık demo farkı:** `111d556` paketleyicisi `demo/index.html` kullanıyor. Kaynak `index.html` ve APK’daki 556 `retryAt.set(row.page,…)` satırı ayrı demo HTML’inde ve canlı açık web yanıtında yok; aynı `painterly-400-00.png` yolu üçünde de var. Bu, eski demo yükleyicisinin farkıdır; PNG’nin eksik olduğunu göstermez. Önce aynı geçici ağ hatasını açık demo ve tam sürümde yan yana çalıştırarak oynanış etkisini ölç. Eski VM fikstürlerinde `KMLOOK531`, `ARMOR539`, `KMHELM540` yerel stub ile sağlanınca dört atlas retry testi geçti; oyun kodu değiştirilmedi.
 
 **Ek kabul bulgusu:** Pillow ile çözülen ham RGBA baytları eşit olsa da Chromium 151 Canvas kompozit piksel karşılaştırması birebir eşleşmedi. WebP bu nedenle görsel eşdeğerlik kapısını geçmedi; oyuna bağlanmadı. Tarayıcı farkının alfa/renk dağılımı, gerçek çanta görünümü ve hedef cihaz ayrıca ölçülecek.
+
+## 18 Aralık 00.15 · Ses kaynakları ve paket ayrımı
+
+`111d556` kaynak ağacında `python3 tools/lisans.py --kati`: 1.338 varlıktan 1.088 eşleşme, 250 eksik eşleme (çıkış 1). Bu bir belge eşleme testi, hukuki hüküm değil: 23 eski savaş sesi örneğin ayrı kaynak sayfasında kayıtlı. Toplu lisans etiketi eklenmedi.
+
+Aynı kaynakla yerelde hazırlanmış açık demo ve kapalı beta paketlerinin ikisinde de ash580, heavy589 ve live583 dosyaları var, bu alt paketlerin CREDITS.md dosyaları yok. Kaynak depoda bu notlar mevcut; sfx12 notu iki pakette de taşınıyor. Var olan notlar paket listesine eklenmeden önce bu fark dar bir paket testiyle izlenebilir. Yeni üçüncü taraf kayıt alınmadı.
+
+[Mevcut telif envanterindeki](telif/TELIF.md) iki eski Suno parçası, boss_music.mp3 ve dungeon_music.mp3, **açık demo paketinde yok, kapalı beta paketinde var**. Üretim hesabının plan kaydı bu denetimde doğrulanmadı. Varsayılan katmanlı müzik ayrı bir prosedürel pakettir. Ticari yayın öncesi eski iki parçanın kullanım belgesi bulunmalı veya dosyalar ticari paketten çıkarılmalı. Bu kontrol canlı dağıtım veya hangi ayarda neyin çaldığına ilişkin yeni bir iddia değildir.
