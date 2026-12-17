@@ -233,6 +233,36 @@
       "paths": [
         "ops/cloudflare/account/inventory-stage.js"
       ]
+    },
+    "DOT-JACK-ONBOARD": {
+      "branch": "ash/DOT-JACK-ONBOARD",
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "id": "jack-20261218-dot-jack-onboard",
+      "paths": [
+        "ops/cloudflare/account/first-five/floor1.js",
+        "ops/cloudflare/account/first-five/floor1.test.mjs"
+      ]
+    },
+    "DOT-JACK-COMBAT": {
+      "branch": "ash/DOT-JACK-COMBAT",
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "id": "jack-20261218-dot-jack-combat",
+      "paths": [
+        "src/js/x/589_storm.js"
+      ]
+    },
+    "DOT-JACK-GATE": {
+      "branch": "ash/DOT-JACK-GATE",
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "id": "jack-20261218-dot-jack-gate",
+      "paths": [
+        "src/js/oynanis/57_bossroom.js",
+        "ops/cloudflare/account/boss-gate.mjs",
+        "ops/cloudflare/account/boss-gate-checks.mjs"
+      ]
     }
   },
   "version": 1
