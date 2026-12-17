@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Ash Engine · Görev Atölyesi</title>
+<style>
+:root{color-scheme:dark;--paper:#e9ddc8;--mute:#b8a991;--bg:#171612;--tile:#24211b;--edge:#514938;--gold:#e3b778}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% -25%,#393328,var(--bg) 58%);color:var(--paper);font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:38px clamp(14px,5vw,54px)}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font-size:.72rem}h1{font:clamp(2rem,5vw,3.5rem)/1.1 Georgia,serif;margin:7px 0 12px}p{margin:.45rem 0;color:var(--mute)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}section{padding:18px;border:1px solid var(--edge);background:var(--tile);border-radius:6px;min-width:0}label{display:block;font-weight:650;margin:0 0 10px}textarea,pre{border:1px solid #665b49;background:#171611;color:var(--paper);font:inherit;width:100%;border-radius:4px;padding:12px;resize:vertical;min-height:204px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}pre{max-height:520px;overflow:auto}.actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}button{background:#352d20;color:var(--paper);border:1px solid #927a52;border-radius:4px;min-height:44px;padding:8px 12px;font:inherit;cursor:pointer}button.primary{background:var(--gold);color:#17120c;font-weight:700}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}summary{cursor:pointer;padding:9px;color:var(--gold)}ol{padding-left:24px}li{margin:6px 0}.hint{font-size:.84rem}#state{min-height:2ch;color:var(--gold)}@media(max-width:730px){.grid{grid-template-columns:1fr}main{padding-top:22px}}
+</style>
+<main>
+<header><div class="eyebrow">ASH ENGINE / GELİŞTİRİCİ ARAÇLARI</div><h1>Görev Atölyesi</h1><p>Türkçe isteği, kapsamı ve testleri kısa bir görev fişine dönüştür. Yerel çalışır; ağ isteği veya otomatik işlem yok.</p></header>
+<div class="grid">
+<section><label for="prompt">Ham istek</label><textarea id="prompt" placeholder="Örn. Mahzende eski ayak sesini geri getir. Yavaş yürüyünce seyrekleşsin. Kasaba ve binek seslerine dokunma." maxlength="12000"></textarea>
+<div class="actions"><button id="run" class="primary">Görev fişi hazırla</button><button id="example">Örnek doldur</button></div><p class="hint">Ham istek değiştirilmez. Önerilen dosya yolları, bu çevrimdışı sürümde adaydır.</p></section>
+<section><label for="out">ChatGPT’ye verilecek görev fişi</label><textarea id="out" readonly placeholder="Sonuç burada görünecek."></textarea>
+<div class="actions"><button id="copy">Fişi kopyala</button><button id="download">JSON indir</button></div><p id="state" role="status" aria-live="polite"></p></section>
+</div>
+<details><summary>100 modülü gör</summary><ol id="catalog"></ol></details>
+</main>
+<script>/* ASH_BRIEF_ENGINE */</script>
+<script>/* ASH_BRIEF_UI */</script>
+</html>

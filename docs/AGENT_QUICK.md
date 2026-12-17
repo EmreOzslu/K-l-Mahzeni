@@ -7,6 +7,7 @@ Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (m
 | İş | Oku |
 | --- | --- |
 | Görev seçme, düzenleme ve test | §2–3 |
+| Uzun istek → kısa görev fişi | [Ash Engine Görev Atölyesi](../tools/ash-brief/README.md); çıktı adaydır, ham istek ve bu rehber geçerlidir |
 | Kare başı kod, model, ışık, efekt veya doku | §1–3 |
 | HUD, panel, mobil görünüm | §2–4 |
 | Açıkça istenen fabrika veya uzman akışı | §5 |

@@ -17,13 +17,15 @@
 - **[Owner preview](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: separate, private preview for the owner.
 - **[Public demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: the first two dungeons are open without an account. Finish the second dungeon to request access by email in the game.
 - **[Approval dashboard](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: the owner manages tester access and can revoke it without deleting saves.
-- **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop, wiki and Android releases link to the private repository and require repository access.
+- **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop, wiki and Android builds are linked above.
 
 ## AshEngine
 
-[Open AshEngine locally](http://127.0.0.1:8080/editor/ashengine.html) · [Workshop guide and screenshots](editor/README.md)
+[3D workshop](editor/README.md) · [Prompt workbench](tools/ash-brief/README.md) · [Developer guide](docs/AGENT_QUICK.md)
 
-AshEngine brings the 3D animation studio and ten workshops together. To open it, run the following command from the repository root and keep the server running while you use the link above.
+The workshop edits animations and assets. The workbench turns long requests into short task briefs; it does not modify the game.
+
+AshEngine brings the 3D animation studio and ten workshops together. To open it, run this command from the repository root, then [open the local editor](http://127.0.0.1:8080/editor/ashengine.html).
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1

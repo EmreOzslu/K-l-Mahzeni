@@ -1,0 +1,176 @@
+const assert=require('node:assert/strict');
+const { readFileSync,writeFileSync,mkdtempSync }=require('node:fs');
+const { execFileSync }=require('node:child_process');
+const {join}=require('node:path');
+const {tmpdir}=require('node:os');
+const {performance}=require('node:perf_hooks');
+const core=require('./core.cjs');
+const e=core.create(readFileSync(join(__dirname,'modules.txt'),'utf8'));
+const has=(r,id)=>r.matched.some(x=>x.id===id);
+const examples=[
+ ['Mobilden değil. Mobilde ayak sesi yavaşlasın. Kasaba ve binek seslerine dokunma.', ['11','20','48']],
+ ['Kademe; minimapı bozma, ayarları sadeleştir.', ['20','23','24','40']],
+ ['Boss kapısı kitleniyor. Elit direnç ekle.', ['34','36','40']],
+ ['Cadıda mana ve cooldown düzelt.', ['31','35']],
+ ['Parti üyesi kopma yaşıyor, senkron düzelt.', ['39','69']],
+ ['Kare süresi p95 ölç, WebGL çizim maliyeti çıkar.', ['52','76']],
+ ['APK ile PC karşılaştır, iPad Safari kontrol et.', ['07','12','13','14']],
+ ['Kül şövalyesi dash atılım animasyonu geliştir.', ['32','33','42']],
+ ['Mocap retarget dene, lisans CC0 olsun.', ['41','95']],
+ ['Canlıya yayınlama. Bulut kayıt ve eski sekme test et.', ['20','61','62','71']],
+ ['Önce görsel göster, sonra PNG atlası uygula.', ['45','85']],
+ ['Test rapor hazırla, README devir notu ekle.', ['84','87']],
+ ['Haftalık rekabet skor tablosu ve kademe birlikte.', ['40','67']],
+ ['Bulut kayıt 5 FPS değil; 60 fps hedef.', ['51','61','91'].filter(x=>x!=='91')],
+ ['Hafıza değil vram, doku belleği ve KTX2.', ['53','56']],
+ ['Erişim isteği Google giriş ve admin.', ['63','64','65']],
+ ['Şövalyede zırh, miğfer ve pelerin test et.', ['32','44','71']],
+ ['GitHub pushla ve ana dala al, web yayını yayınla.', ['81','82','83']],
+ ['Shader warmup ve yükleme ilk kare testi.', ['27','60']],
+ ['Oyun ipucu: Canva değil, sadece 20 saniye mp4.', ['16','88','92']],
+ ['Kasaba güvenli olsun, karakter seçimi ve kumanda.', ['15','29']],
+ ['Battle testi: seed, tekrarlanabilir ve Playwright.', ['74','75']],
+ ['Kademe 2: zorluk artışı %30, önce karşılaştır.', ['07','40','91']],
+ ['Ash Engine hızlı, ayrı modül uygula; docs/AGENT_QUICK.md', ['01','89']],
+];
+for(const [prompt,ids] of examples){
+ const r=e.route(prompt);
+ for(const id of ids)assert.ok(has(r,id),JSON.stringify({prompt,id,actual:r.matched.map(x=>x.id)}));
+}
+assert.deepEqual(e.modules().map(x=>x.id),Array.from({length:100},(_,k)=>String(k+1).padStart(2,'0')));
+for(const m of e.modules())assert.ok(has(e.route(m.id==='100'?'dur':m.terms[0]),m.id),m.id);
+let r=e.route('Mobilde %30 küçült; 65 FPS koru. Minimapı bozma. Canlıya yayınlama.');
+assert.deepEqual(r.numeric,['%30','65 FPS']);
+assert.equal(r.flags.publishRequested,false);assert.ok(r.guards.some(x=>x.includes('Minimap')));
+r=e.route('Önce görsel göster, sonra maine al ve yayınla.');
+assert.equal(r.mode,'önce inceleme');assert.equal(r.flags.mainRequested,false);assert.equal(r.flags.publishRequested,false);
+r=e.route('Ayak sesi düzelt. Mina haritası istemiyorum.',{paths:['src/js/x/629_mahzen_adim.js']});
+assert.deepEqual(r.files,['src/js/x/629_mahzen_adim.js']);assert.equal(r.stats.pathsVerified,true);
+assert.equal(e.route('Mobil ayak sesi yavaşlasın.').mode,'uygulama');
+assert.equal(e.route('Durma, devam et.').flags.stop,false);
+assert.equal(e.route('Bunu iptal et.').flags.stop,true);
+assert.equal(e.route('Dur. Canlıya yayınla.').flags.stop,true);
+assert.equal(e.route('Dur. Canlıya yayınla.').flags.publishRequested,false);
+assert.deepEqual(e.route('src/js/../../gizli').files,[]);
+assert.throws(()=>e.route('x'.repeat(12001)),RangeError);
+const out=join(mkdtempSync(join(tmpdir(),'ash-brief-build-')),'ash.html');
+execFileSync(process.execPath,[join(__dirname,'build.cjs'),out]);
+const html=readFileSync(out,'utf8');assert.match(html,/default-src 'none'/);assert.ok(!html.includes('/* ASH_BRIEF_UI */'));assert.ok(!/\b(?:src|href)="https?:/i.test(html));
+const compound=[
+["Canlıya yayınla. Ama bu tur canlıya yayınlama.","p0m0c1u1"],
+["Main'e pushla. Ana dala dokunma.","p0m0c1u1"],
+["Ana dala al. Main'e alma.","p0m0u1"],
+["Oyunu canlıya al. Prod deploy etme.","p0m0u1"],
+["Önce test raporunu göster, sonra main'e pushla ve canlıya al.","p0m0r1"],
+["Önce iki seçenek için bana sor. Web sürümünü yayınla.","p0m0r1"],
+["Minimapı bozma ve paneli düzelt.","c1u0","Minimapı bozma"],
+["Sosyal butona dokunma ve ayarları sadeleştir; tema değiştir.","c1u0","Sosyal butona dokunma"],
+["Main'e pushlama ve deney dalına pushla. Canlıya yayınlama.","m0p0c1u0","Main'e pushlama"],
+["Main'e pushlama. Onaylı paketi canlıya yayınla.","m0p1"],
+["Canlıya yayınlama. Ayrı dalda düzelt.","m0p0c1"],
+["Canlıya yayınlama. Ana dala al.","m1p0"],
+["Minimapı bozma. Web sürümünü açıkça yayınla.","m0p1"],
+["GitHub'a pushla ve ana dala al; web sürümünü canlıya yayınla.","m1p1"],
+["Canlıya yayınla! Dur.","m0p0s1"],
+["Durma; sadece görsel göster, sonra canlıya yayınla.","m0p0r1s0"],
+["Prod deploy etme.","m0p0u0","Prod deploy etme"],
+["Canlıya almayın lütfen.","m0p0u0","Canlıya almayın lütfen"],
+["Önce düzenle sonra göster, paneli düzelt.","p0m0c1r0"]];
+function checkCompound(r,wants,guard){
+ const values={p:r.flags.publishRequested,m:r.flags.mainRequested,c:r.flags.changeRequested,r:r.flags.reviewFirst,s:r.flags.stop,u:r.unresolved.some(x=>x.includes('yasak önceliklidir'))};
+ return [...wants.matchAll(/([a-z])([01])/g)].every(([,key,want])=>values[key]===(want==='1'))&&(!guard||r.guards.includes(guard));
+}
+for(const [prompt,wants,guard] of compound)assert.ok(checkCompound(e.route(prompt),wants,guard),prompt);
+console.log('PASS: '+compound.length+' compound permission and routing prompts.');
+
+const heldOut=[
+['Açık repo örneklerini ara. Ash Engine modüllerine bak. Bakım rehberini ayrı dalda toparla.',['Ash Engine modüllerine bak','Bakım rehberini ayrı dalda toparla']],
+['Önce beş madde çıkar; ardından kusurları düzelt; son olarak test sonucunu README’ye ekle.',['ardından kusurları düzelt','son olarak test sonucunu README’ye ekle']],
+['Boss kapılarını ayrı test et. Cadı ve şövalye ile ilk beş mahzeni dene. Raporu iki sınıf için ayrı yaz.',['Cadı ve şövalye ile ilk beş mahzeni dene','Raporu iki sınıf için ayrı yaz']],
+['Doku boyutunu ölç. Normal haritasını ayrı karşılaştır. Telefon FPS’ini ölçmediysen öyle belirt.',['Normal haritasını ayrı karşılaştır','Telefon FPS’ini ölçmediysen öyle belirt']],
+['Önce bir görsel göster. Karakter siluetini koru. Onaydan sonra pelerini kısalt.',['Onaydan sonra pelerini kısalt'],'Karakter siluetini koru'],
+['Cadının asası daha kuvvetli olsun. Mana kullanımını ayrı yaz. Sonra şövalyenin gürzünü test et.',['Mana kullanımını ayrı yaz','Sonra şövalyenin gürzünü test et']],
+['İlk iki mahzeni otomatik test et. Bulut kaydını yerelde ayrı doğrula. Gerçek hesapları değiştirme.',['Bulut kaydını yerelde ayrı doğrula'],'Gerçek hesapları değiştirme'],
+['Kare süresini p95 olarak raporla. Saydam çizimlere ayrı bak. Çıktıyı üç satıra indir.',['Saydam çizimlere ayrı bak','Çıktıyı üç satıra indir']],
+['Repo ağacını sadeleştir. Dosya yollarını önce doğrula. Git geçmişini değiştirme.',['Dosya yollarını önce doğrula'],'Git geçmişini değiştirme'],
+['İsteği modüllere ayır. Uygulama çevrimdışı kalsın. Bu tur sadece benchmark sonuçlarını göster.',['Uygulama çevrimdışı kalsın','Bu tur sadece benchmark sonuçlarını göster']],
+['README’yi kısalt. Düzenlenen araçları iki sütunda listele. Sonuna elle doğrulama komutunu koy.',['Düzenlenen araçları iki sütunda listele','Sonuna elle doğrulama komutunu koy']],
+['Kare testine bak.\nGölgeyi de ayrı ölç.\nSıradaki adımı tek cümlede söyle.',['Gölgeyi de ayrı ölç','Sıradaki adımı tek cümlede söyle']],
+['Mobilden ayarları düzelt.',[]],
+['Dur. Pelerin testi yap. Sonra raporu yeniden yaz.',[],null,['Pelerin testi yap','Sonra raporu yeniden yaz']]
+];
+for(const [raw,expected,guard,forbidden] of heldOut){
+  const result=e.route(raw),markdown=core.brief(result);
+  assert.deepEqual(result.followUps,expected,raw);
+  for(const piece of expected)assert.ok(markdown.includes(piece),raw);
+  if(guard)assert.ok(result.guards.includes(guard)&&!result.followUps.includes(guard),raw);
+  for(const piece of forbidden||[])assert.ok(!markdown.includes(piece),raw);
+}
+const longFollowUps=e.route('Raporu yaz. '+Array.from({length:12},(_,i)=>i+' ayrı maddeyi incele '+(i===0?'x'.repeat(250):'')+'.').join(' '));
+assert.equal(longFollowUps.followUps.length,8);
+assert.equal(longFollowUps.followUps[0].length,225);
+assert.ok(longFollowUps.followUps[0].endsWith('…'));
+assert.ok(longFollowUps.unresolved.some(x=>x.includes('kısaltıldı')));
+assert.equal(e.route('!!!').summary,'!!!');
+console.log('PASS: '+heldOut.length+' held-out Turkish follow-up requests.');
+
+const deliveryCases=[
+['Testler geçerse ana dala al ve canlıya al.',0,0,1],['Onay verirsem web sürümünü yayınla.',0,0,1],["Raporu yaz, CI yeşilse main'e pushla.",0,0,1],['Ana dala al ama sadece cihaz testi başarılı olursa.',0,0,1],['Kota yenilenince canlıya al.',0,0,1],['Önce test et; sonra web sürümünü yayınla.',0,0,1],["Önce doğrula, sonra main'e pushla.",0,0,1],['Smoke test başarılı. Ana dala al ve canlıya al.',1,1,0],['Onayı verdim. Web sürümünü yayınla.',1,0,0],['Testler geçmedi. Ana dala al ve canlıya yayınla.',0,0,1],['Panel düzelt, testler geçerse canlıya çık.',0,0,1],['Pelerin performansını test et; yalnız deney dalına pushla.',0,0,0],['Testler geçerse yerel raporu güncelle; canlıya yayınlama.',0,0,0],['Testler geçti, canlıya çık.',1,0,0],['Önce test et; dur. Ana dala al.',0,0,0],['Önce görsel göster; onaydan sonra canlıya al.',0,0,0],["Ayrı dalda paneli düzelt; main'e pushlama.",0,0,0]];
+const actualDelivery=(e,raw)=>{const r=e.route(raw);return [r.flags.publishRequested,r.flags.mainRequested,r.unresolved.some(x=>x.includes('bir önkoşula bağlı'))];};
+for(const [raw,p,m,d] of deliveryCases)assert.deepEqual(actualDelivery(e,raw),[!!p,!!m,!!d],raw);
+console.log('PASS: '+deliveryCases.length+' conditional release requests.');
+
+const quoting=[
+ ["README’ye “main'e pushla” yaz.",0,0,0,0],
+ ["‘Sürüm notları’ bölümüne “canlıya al” ifadesini ekle.",0,0,1,0],
+ ['"canlıya al" ne demek?',0,0,0,0],
+ ['CI deploy neden takılıyor?',0,0,0,0],
+ ['Paneli düzelt. Deploy notlarını ayrı listele.',0,0,1,0],
+ ['Mainle ilgili bir rapor hazırla.',0,0,1,0],
+ ["`main'e pushla` ve `yayımla` örneklerini karşılaştır.",0,0,0,0],
+ ["Bunu örnek diye göster:\n```txt\nmain'e pushla\ncanlıya al\n```",0,0,0,0],
+ ['Canlıya al ne demek?',0,0,0,0],
+ ['“Dur” kelimesi burada ne anlatıyor? Düzeni iyileştir.',0,0,1,0],
+ ['“Sadece görsel göster” yazısını kaldır. Oyunu canlıya al.',1,0,null,0],
+ ['“Canlıya yayınlama” cümlesini örnekten çıkar; onaylı oyunu canlıya al.',1,0,null,0],
+ ["“Main'e pushlama” notunu açıklamaya al; sonra main'e pushla.",0,1,1,0],
+ ["Main'e pushla lütfen; tanıtımı canlıya al.",1,1,1,0],
+ ['Canlıya çık. Mainle.',1,1,null,0],
+ ['Deploy et lütfen.',1,0,null,0],
+ ['Deployment planını yap.',0,0,1,0],
+ ['Ana dala al ama yalnızca testler geçerse.',0,0,0,0],
+ ['Canlıya al. Dur.',0,0,0,1],
+ ['“Dur”; raporu hazırla.',0,0,1,0],
+ ['Adım listesine «önce test et» ekle. Onaylı sürümü canlıya al.',1,0,1,0],
+ ["Onaydan sonra main'e pushla. “onayı verdim” sadece örnek.",0,0,1,0],
+ ["Main'e pushla denince hangi dal etkilenir?",0,0,null,0]
+];
+for(const [raw,...wanted] of quoting){
+ const f=e.route(raw).flags;
+ [f.publishRequested,f.mainRequested,f.changeRequested,f.stop].forEach((v,i)=>{if(wanted[i]!=null)assert.equal(v,!!wanted[i],raw+' flag '+i);});
+}
+console.log('PASS: '+quoting.length+' quoted and discussed command cases.');
+
+const start=performance.now();for(let i=0;i<6000;i++)e.route(examples[i%examples.length][0]);
+console.log('PASS: 100 module triggers, '+examples.length+' regression prompts and bounded local output.');
+console.log('Local router benchmark: '+((performance.now()-start)/6000).toFixed(3)+' ms/prompt (not ChatGPT response time).');
+const sharedProtection=[
+ ['Minimap, ayarlar ve FPS raporuna dokunma. Cadıda mana düzelt.', ['23','51'], 'Cadıda mana düzelt'],
+ ['Cadıda mana düzelt, minimap, ayarlar ve FPS raporuna dokunma.', ['23','51'], 'Cadıda mana düzelt'],
+ ['Minimap, FPS, ayarlar ve HUD’a dokunma. Cadıda mana düzelt.', ['23','21','51'], 'Cadıda mana düzelt'],
+ ['Ayarlar, minimap ve FPS raporunu koru; Cadıda mana düzelt.', ['23','51'], 'Cadıda mana düzelt'],
+ ['Cadıda mana düzelt; minimap, FPS ve ayarlara dokunma.', ['23','51'], 'Cadıda mana düzelt'],
+];
+for(const [raw,ids,edit] of sharedProtection){
+ const r=e.route(raw);
+ for(const id of ids)assert.equal(r.matched.find(m=>m.id===id)?.protectedOnly,true,raw+' '+id);
+ assert(r.flags.changeRequested&&[r.summary,...r.followUps].includes(edit),raw);
+ assert.equal(r.guards.length,1,raw);
+ assert(r.guards[0].includes('minimap')||r.guards[0].includes('Minimap'),raw);
+}
+{
+ const r=e.route('Önce görsel göster, minimap ve FPS raporuna dokunma.');
+ assert.equal(r.summary,'Önce görsel göster');
+ assert.equal(r.flags.reviewFirst,true);
+}
+console.log('PASS: '+(sharedProtection.length+1)+' shared-protection list prompts.');

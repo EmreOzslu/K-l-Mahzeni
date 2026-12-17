@@ -1,0 +1,110 @@
+INTENT
+01|uygula,gerçekleştir,hayata geçir|İstek doğrudan uygulama içeriyorsa bir değişiklik ve doğrulama sonucu üret.
+02|öneri,fikir,listele|Önce seçenekleri ve somut ödünleşimleri göster; fikir talebini otomatik değişikliğe çevirme.
+03|neden,sebep,kök neden|Belirtiyi ve olası nedeni ayır; varsayımı kanıt gibi sunma.
+04|devam et,kaldığın yer,kaldığımız yerde|Yapılmış işi tekrar başlatma; son doğrulanmış adım ve açık engeli tespit et.
+05|geri al,eski haline,geri dön|Hedef davranışı geri getir; bağımsız yeni değişiklikleri koru.
+06|incele,denetle,gözden geçir|Önce bulguları etki sırasıyla kaydet; değişiklik yetkisini varsayma.
+07|karşılaştır,önce sonra,a b|Aynı giriş ve ayarla önce/sonra kaydı al; değişkenleri belirt.
+08|örnek,prototip,önizleme|Dar, geri alınabilir bir prova yap; bunu canlı sürüm diye sunma.
+09|sırayla,önce,sonra|Bağımlılıklar için verilen sırayı koru.
+10|paralel,eşzamanlı,ajanlara|Sadece dosya sahiplikleri çakışmayan işleri ayır.
+SCOPE
+11|mobil,telefon,dokunmatik|Küçük ekranı ve dokunmayı doğrula. Fiziksel cihaz ile emülasyonu ayır.
+12|pc,masaüstü,klavye|Klavye ve masaüstü yerleşimini ayrıca doğrula.
+13|ipad,tablet,safari|Dokunma, ekran genişliği ve Safari uyumunu ayrı kaydet.
+14|apk,android,webview|Android köprüsü ve APK hattını web yayınından ayrı düşün.
+15|kumanda,gamepad,kontrolcü|Odak, bağlantı kaybı ve yeniden bağlanmayı doğrula.
+16|sadece,yalnız,tek bir|Yalnız belirtilen değişikliği yap; komşu sistemleri kapsam sayma.
+17|ikisi de,her platform,genel için|Koşulları tek platforma indirme; en az iki ilgili profili dene.
+18|erken oyun,ilk mahzen,ilk iki|Belirtilen katları dar senaryo olarak kaydet; ileri katlara taşırma.
+19|ilk beş,5 mahzen,beşinci mahzen|Her ilgili sınıf için ilk beş kat kapsamını ayrı doğrula.
+20|dokunma,bozma,koru,degistirme,kaldirma,silme,pushlama,yayinlama,ekleme,gonderme|Korunan davranışları kabul testi yap; kapsam ile yasağı ayrı kaydet.
+FRONTEND
+21|hud,üst bar,ekran kalabalığı|Örtüşme ve okunurluğu ölç; HUD düzenini farkında olmadan oynatma.|src/js/arayuz|tools/hud.py
+22|sosyal,brorest,online butonu|Liste etkileşimi ve tıklama alanını koru.|ops/cloudflare/account/brorest.mjs|tools/tests/mobile_touch_qa.py
+23|minimap,harita ikonu,işaretleyici|Harita işaretleri ile dünya işaretini ayrı doğrula.|src/js/arayuz|tools/tests/minimap_qa.cjs
+24|ayarlar,ayar paneli,grafik ayarı|Mevcut ayar anahtarları ve saklanan değerler değişmesin.|src/js/arayuz/09_ui.js|tools/tests/settings_ux26.cjs
+25|çanta,envanter,kuşan|Boş, dolu ve seçili çantayı dene; eşya kimliğini koru.|src/js/arayuz/99zzzzz_inv14.js|tools/tests/inv_a7_web.py
+26|demirci,tavlama,söküm|Mobil sekmeler ve malzeme/para doğruluğunu birlikte kontrol et.|src/js/arayuz/09_ui.js|tools/tests/smith_catalog530_web.py
+27|yükleme,loading,ilk çizim|Bekleme kartının gerçek bölge hazırlığıyla birlikte kapanmasını dene.|src/js/cekirdek/10_main.js|tools/tests/loadcard297.cjs
+28|buton,etkileşim,dash butonu|Görünür ikonla gerçek dokunma alanını ayır; joystick’i bozma.|src/js/arayuz/79_input.js|tools/tests/mobile_touch_qa.py
+29|karakter seçimi,sınıf seçimi,kayıt slotu|Sınıf seçimi ve eski kayıtları iki ekran boyutunda dene.|src/js/arayuz|tools/tests/class_entry_web.mjs
+30|erişilebilirlik,kontrast,okunabilirlik|Renk dışında metin, simge veya şekil ipucu da sun.|src/css|tools/hud.py
+COMBAT
+31|cadı,büyücü,asa|Cadı kontrolü ve asa davranışı için sınıf özel testi ekle.|src/js/oynanis|tools/tests/staff_hold_smoke.cjs
+32|şövalye,kül şövalyesi,şovalyenin|Şövalyenin ağır duruşu ve geçişleri için ayrı kontrol ekle.|src/js/x/585_ashengine.js|tools/tests/ashengine.cjs
+33|dash,atılım,takla|Dash ve takla yönünü, eylem ayrımını ve kesilmeyi dene.|src/js/oynanis|tools/tests/game_dash561.py
+34|temel saldırı,space,direnç|Temel saldırıyı beceriden ayır; zayıf, elit ve boss vakaları seç.|src/js/oynanis|tools/denge.py
+35|cooldown,mana,beceri|Kaynak eşiği ve bekleme süresini doğrula; görseli değerlerden ayır.|src/js/oynanis|tools/tests/beceri279.cjs
+36|boss kapısı,arena,kilitlenme|Oyuncu dışarıda, canlı düşman dışarıda ve parti kesilmesini doğrula.|src/js/oynanis/57_bossroom.js|tools/tests/arena_kapisi.cjs
+37|ganimet,drop,nadirlik|Hak kazanma eşiğini düşüş garantisiyle karıştırma.|ops/cloudflare/account/drop-rarity.test.mjs|tools/qa/loot-waiting-checks.mjs
+38|darbe,hitstop,stagger|Görsel/ses darbe hissini gerçek hasar ve çarpışmadan ayır.|src/js/oynanis|tools/tests/darbe_ritmi521.cjs
+39|parti,çok oyuncu,senkron|Aynı animasyonun iki tarafta doğru kimlikle görünmesini doğrula.|ops/cloudflare/account/brorest.mjs|tools/tests/clock_party_qa.cjs
+40|kademe,zorluk,elit|Zorluğu can şişirmeden önce davranış ve kararlarla ölç.|src/js/x/626_ash_well_route.js|tools/tests/early_crypt_qa.cjs
+MEDIA
+41|mocap,motion capture,retarget|Kaynak lisansını ve iskelet eklem eşlemesini dene.|src/js/x/585_ashengine.js|tools/tests/mocap_usage_web.py
+42|animasyon,iskelet,rig|Hareket ağırlıkları ve temas anında diğer sınıfı bozma.|src/js/x/585_ashengine.js|tools/tests/ashengine.cjs
+43|glb,model,three js|Aynı sahnede malzeme, kemik ve yükleyici uyumunu A/B dene.|src/js/dunya/22_assets.js|tools/gorsel.py
+44|zırh,miğfer,pelerin|Her slot tek başına görünmeli; çıkarınca eski görünüm geri gelmeli.|src/js|tools/tests/gear_binding_web.py
+45|png,ikonografi,atlas|Gerçek eşya kimliğinin doğru sprite’ı açtığını doğrula.|tools/gear_atlas.py|tools/test_item_atlas_retry.cjs
+46|zemin,doku,texture|Malzeme/doku yükleme hatasını ışık farkından ayır.|src/js/dunya|tools/texpack.py
+47|bestiyar,canavar,silüet|Küçük ekranda düşman silüetini oyun içi ışıkta karşılaştır.|ops/cloudflare/account/bestiary-portfolio.json|tools/enemy_audit.py
+48|ayak sesi,adım sesi,yürüme sesi|Adım ritmini hız ve gerçek mesafe ile ölç; duvar/şehir/binek ayrı.|src/js/x/629_mahzen_adim.js|tools/tests/mahzen_adim629.cjs
+49|müzik,ses,sfx|Uzun seslerin devamını ve ses katmanlarının ayarlarını test et.|ops/cloudflare/account/audio-wake.js|tools/tests/ses_miks592.cjs
+50|lorebook,hikaye,viki|Mevcut kanonu ve kullanılan görselin kaynağını koru.|docs/fikir/HIKAYE_KUYU.md
+PERF
+51|fps,kasma,takılma|Cihaz, kalite, senaryo, p95/p99 ve >33 ms kareleri beraber raporla.|tools/perf.py|tools/test_perf_gate.py
+52|draw call,çizim maliyeti,webgl|Sahne başına çizim ve GPU işini ayır.|tools/perf101/tezgah.py|tools/tests/perf632.cjs
+53|bellek,vram,ram|Tepe ve topoloji değişimini ölç; dosya küçülmesini bellek sanma.|tools/perf.py
+54|önbellek,cache,versiyon farkı|Soğuk ve sıcak tekrar ayrı; eski sürüm önbellekten gelmesin.|sw.js|tools/tests/web-update-safe.cjs
+55|meshopt,geometri,sıkıştırma|İskelet ve net yükleme kazancı ölçülmeden model değiştirme.|tools/meshopt_ac.js|tools/tests/gear_binding_web.py
+56|ktx2,basis,doku belleği|Yükleyici, cihaz ve geri dönüş biçimini ayrı doğrula.|vendor/three-r147|tools/texpack.py
+57|gölge,ışık,aydınlatma|Mobil gölge bütçesi ve render görünümünü birlikte A/B dene.|src/js/cekirdek/03_engine.js|tools/perf.py
+58|mobil kalite,dinamik çözünürlük,otomatik kalite|Cihaz profili ve kullanıcı tercihi birbirini ezmesin.|src/js|tools/tests/cihaz_ayari489.py
+59|profil,perfetto,spector|Ölçümleri cihaz ve render profiliyle etiketle.|tools/perf101
+60|ilk kare,shader warmup,isınma|İlk bölüm hazırlığı ile oyun içi kare süresini ayrı ölç.|src/js/cekirdek/10_main.js|tools/test_perf_gate.py
+BACKEND
+61|bulut kayıt,cloud save,sunucu kayıt|Bulut tek referans; tarayıcı taslağı eski kaydı ezmesin.|ops/cloudflare/account/saves.mjs|ops/cloudflare/account/checks.mjs
+62|eski sekme,kayıt çakışması,eşzamanlı yazma|Sürüm kontrollü yazma, yarış ve silme sonrası tekrarı sına.|ops/cloudflare/account/checks.mjs
+63|google giriş,oturum,giriş döngüsü|Yalnız doğrulanmış oturumu kullan; testte gerçek hesap yazma.|ops/cloudflare/account/firebase-worker.mjs|ops/cloudflare/account/firebase-checks.mjs
+64|başvuru,erişim isteği,davet|Demo talebi erişime veya karakter kaydı yazımına dönüşmesin.|ops/cloudflare/account/firebase-worker.mjs|ops/cloudflare/account/scope-checks.mjs
+65|admin,yönetim paneli,sahip|Sahip/testçi ekranını ayır; en az ayrıcalık.|ops/cloudflare/account/firebase-worker.mjs|ops/cloudflare/account/firebase-checks.mjs
+66|iki mahzen,açık demo,kapalı beta|Demo ve beta paketini, varlıkları ve kayıt alanlarını ayrı doğrula.|ops/cloudflare/package-release.py|ops/cloudflare/account/scope-checks.mjs
+67|liderlik,puan tablosu,rekabet|Yetkili kayıt ve skor kaynağını belirle; gizli alanları gösterme.|ops/cloudflare/account
+68|d1,workers,cloudflare|Yerel ve canlı testi ayır; migration kapsamını yaz.|ops/cloudflare|ops/cloudflare/account/firebase-checks.mjs
+69|kopma,reconnect,bağlantı|Son onay, yeniden bağlanma ve çoklu sekmeyi ölç.|ops/cloudflare/account/brorest.mjs|tools/tests/clock_party_qa.cjs
+70|gizlilik,secret,özel veri|Gizli alanları dışa aktarma; defansif inceleme, kapsam ve güvenli varsayılanlar.|docs/WEB_RELEASE.md
+QA
+71|test et,doğrula,qa|Giriş noktasından beklenen sonucu kontrol et; hangi ortam olduğunu yaz.
+72|regresyon,gate,kapı testi|Hedefli test ve etkilenen komşu davranış için karşılaştırma ekle.
+73|fiziksel cihaz,gerçek telefon,cihaz testi|Emülasyon sonuçlarını fiziksel performans iddiası olarak kullanma.
+74|playwright,chromium,tarayıcı testi|Yerel test profiliyle gerçek HTML etkileşimi; üretim hesap veya sunucusu yok.|tools/tests/early_crypt_web.py
+75|seed,tekrarlanabilir,deterministik|Tohum, giriş ve sürüm sabit; kapsam dışı rastgelelik görüldüyse not et.|tools/tests/arena_kapisi.cjs
+76|kaç fps,kare süresi,p95|Ortalama FPS ile uzun kareleri ayrı ve aynı koşulda ölç.|tools/perf101/tezgah.py
+77|gerçek ses,dinleyerek,ses testi|Sesin tetiklenmesi ile kaydın kulakta doğru duyulmasını ayrı test et.
+78|sınıflar,iki sınıf,iki karakter|Şövalye ve Cadı sonuçlarını tek sonuca sıkıştırma.
+79|uçtan uca,baştan sona,doğal oynanış|Kurulum enjeksiyonunu gerçek giriş akışı diye raporlama.
+80|hata,p0,gamebroker,game breaker|Oyunu kilitleyen sorunu önceliklendir; açma işlemi zafer sayılmasın.
+DELIVER
+81|pushla,push,commit|İstenen kapsamı tek görev dalına al; commit kimliğini doğrula.
+82|main,ana dal,ana dala,mainle|Ana dal niyetini ayrı sinyal olarak kaydet; araç kendisi birleştirme yapmaz.
+83|yayınla,canlıya,deploy|Ana dal, web, APK ve fiziksel test durumları ayrı raporlanır.|docs/WEB_RELEASE.md
+84|pdf,rapor,belge|İstenen dosya veya not biçimini teslim kalemi olarak yaz.
+85|görsel,ekran görüntüsü,önce göster|Önce istenen görsel kanıtı paylaş; tasarım onayı bekleniyorsa uygulama yapma.
+86|link,oyna linki,adres|Bağlantının beklenen yayına ve doğru sürüme gittiğini doğrula.|docs/WEB_RELEASE.md
+87|readme,devir,ajan notu|Değişen, sınanan ve açık noktayı kaynak bağlantılarıyla kaydet.|docs/AGENT_QUICK.md
+88|sesli,mp4,html|İstenen formatı değiştirme; desteklenmiyorsa açıkla.
+89|şimdi,hızlı,jet|Kısa rapor ver ama kapsam veya testleri sırf hız için düşürme.
+90|arka plan,otomatik,her yarım saatte|Arka plan isteğini ön plandaki işten ayrı ele al; gerçek zamanlayıcı durumunu doğrula.
+SPECS
+91|yüzde,%|Yüzdesel ölçüyü, nesneyi ve yönü olduğu gibi koru; piksel uydurma.
+92|saniye,dakika,saat|Süre ve zamanlamayı çıktı özelliklerinde açıkça tut.
+93|8 kat,sekiz kat,performans hedefi|Ölçülebilir hedef yaz; model süresi ile araç çalışma süresi ayrı.
+94|korumalı hud,minimapı bozma,tuş düzenini bozma|Minimap, sosyal, kademe ve kombat kontrol geometrisini değiştirme.
+95|lisans,telif,cc0|Kayda göre lisansı kontrol et; public erişim yayın izni değildir.
+96|gerçek veri,gerçek oyuncu,canlı kayıt|Gerçek veriye yazma yetkisini varsayma; sentetik senaryo kullan.
+97|ücretsiz,kart istemiyorum,bedava|Kart veya ödeme gerektiren adımları otomatik yapma.
+98|kota,limit,kredim|Güncel sınırı doğrula; süre/adet tahminiyle garanti verme.
+99|tasarım dili,cinzel,ai slop|Mevcut sanat dilini ve yazı karakterini koru; simge tutarlılığını dene.
+100|dur,iptal,bekle|Duruş isteğini başlatma isteğiyle karıştırma; mevcut aşamayı kaydet.
