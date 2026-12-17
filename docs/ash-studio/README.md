@@ -12,6 +12,8 @@
 | AshLog / AshProof | Katalog, işe yarayan ve reddedilen pilotları kanıta bağlar. Fiziksel cihaz, tarayıcı ve canlı sürüm ayrı kayıttır. |
 | AshIntegration / AshShip | Ajan dosya sahipliği, güncel dal ve birleştirme ön kontrolü. Yayın ayrı karardır. |
 
+**Hazır indirme:** [AshIntegration çalışmaları](https://github.com/EmreOzslu/K-l-Mahzeni/actions/workflows/ash-integration.yml) sayfasında son başarılı ana dal çalışmasının **Artifacts** bölümünden tek HTML ve kataloğu indir. Bu iş oyunu yayımlamaz. Özel GDD ve sahne dosyalarını pakete katmaz.
+
 ## Ortak iş kartı
 
 `project · taskId · sourceRef · protected · assetIds · acceptance · evidence · decision`

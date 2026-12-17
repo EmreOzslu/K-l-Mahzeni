@@ -3,15 +3,18 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+    paths: ['docs/ash-studio/**', 'tools/ash-integration/**', '.github/workflows/ash-integration.yml']
 permissions:
   contents: read
 concurrency:
-  group: ash-integration-${{ github.event.pull_request.number }}
+  group: ash-integration-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 jobs:
   preflight:
     name: Ash branch preflight
-    if: ${{ startsWith(github.head_ref, 'ash/') && github.event.pull_request.head.repo.full_name == github.repository }}
+    if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'ash/') && github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     env:
@@ -37,3 +40,32 @@ jobs:
           locks="$(git rev-parse --verify refs/remotes/origin/ops/ajan-kilitleri)"
           test "$(git rev-parse HEAD)" = "$CANDIDATE"
           python3 tools/ash-integration/gate.py --branch "$BRANCH" --main "$main" --head "$CANDIDATE" --lock "$locks"
+
+  studio-bundle:
+    name: Build the AshHub download
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and build the public catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd tools/ash-integration
+          python3 -m unittest -v
+          cd ../..
+          python3 docs/ash-studio/build.py --game-root .
+          python3 docs/ash-studio/build.py --standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AshHub-${{ github.sha }}
+          path: |
+            docs/ash-studio/AshHub-Tek-Dosya.html
+            docs/ash-studio/registry.json
+          if-no-files-found: error
+          retention-days: 30
