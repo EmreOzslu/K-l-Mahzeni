@@ -63,3 +63,9 @@ fast-check@4.3.0: boss kapısında 1.200 sabit tohumlu vaka ve 16 mevcut senaryo
 - İki 53 eklemli gerçek model, 27 beceri eşlemesi ve 17 sınıfa özgü klip kaydı (16 ayrı kaynak hareket), 119 poz. Kök ve dokuz alt gövde kemiği matrisi ile klip başlangıç/bitiş pozları birebir korundu.
 - 11.173 bot tepe noktası ve 2.169 örnek gövde noktası ölçüldü. Cadı bot sapması sıfır; Şövalye’de en çok 0,000829 sahne birimi (bir manşet noktasında %0,732 omurga ağırlığı).
 - **Kabul:** Saf regresyon testi. Oyun içi tetik, görsel tarayıcı kabulü, çarpışma ve fiziksel FPS bu testin kapsamı değil. Yeni mocap kaynağı üretime eklenmedi.
+
+## Kare ölçümü 632 · çizim sayacı izolasyonu
+
+111d556 ile aynı kaynakta, yükleme örtüsü altında döngü dışı bir çizim + çizimsiz iki RAF, ilk oyun karesine sayılabiliyordu. İzole 2 çizim senaryosunda eski ölçüm 3 çizim ve p95 32 ms, yeni ölçüm 2 çizim ve p95 16 ms kaydetti. **Bu yalnız ölçüm doğruluğudur, FPS artışı değildir.** Her döngü CPU ve çizildi sayaçlarını sıfırdan başlatır; GPU zamanlayıcısı, kalite ayarları ve oyun kuralları değişmedi.
+
+`node tools/perf101/kare632_isolation.cjs` · Fiziksel cihaz: Ayarlar → Ölçüm rotası → Koş → Kopyala. Bu mevcut sabit beklemeli rota kale/Mahzen 2/kalabalık savaş örneği verir; soğuk bölge girişi ayrı ve hazır olma koşuluyla ölçülmelidir.
