@@ -17,7 +17,13 @@
 - **[Sahip önizlemesi](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: oyun sahibine özel, ayrı önizleme.
 - **[Herkese açık demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: ilk iki mahzen hesap açmadan oynanır. İkinciyi bitirince oyun içinden e-posta ile erişim istenir.
 - **[Onay paneli](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: oyun sahibi testçi izinlerini yönetir; erişimi kaldırmak kayıtları silmez.
-- **[Yayın raporu ve ajan devir notu](docs/WEB_RELEASE.md)**: dağıtım, yetkiler, testler ve bilinen sınırlar. Eski GitHub Pages kapalı. Atölye, viki ve Android sürümü bağlantıları gizli depoya gider ve depo erişimi ister.
+- **[Yayın raporu ve ajan devir notu](docs/WEB_RELEASE.md)**: dağıtım, yetkiler, testler ve bilinen sınırlar. Eski GitHub Pages kapalı. Atölye, viki ve Android bağlantıları yukarıda.
+
+## Ash Engine
+
+[3B Varlık Atölyesi](editor/README.md) · [Görev Atölyesi](tools/ash-brief/README.md) · [Geliştirici rehberi](docs/AGENT_QUICK.md)
+
+Varlık Atölyesi animasyon ve varlık düzenlemek içindir. Görev Atölyesi uzun istekleri kısa görev fişlerine çevirir; oyun kodunu değiştirmez.
 
 ## Demir kafes
 

@@ -1,20 +1,41 @@
 # Ash Engine · Görev Atölyesi
 
-Ash Engine animasyon çalışma alanının kardeş aracıdır. Oyun ve `editor/ashengine.html` çalıştırma koduna dokunmaz. İstemi **iş türü, kapsam, korunan davranışlar, sayılar, dar başlangıç yolları, test adayları ve teslim durumu** olarak düzenler. 100 ayrı kural modülü, 10 ailede ayrıdır; yüz model veya birbirinin kopyası yüz uygulama değildir.
+Uzun bir isteği, ChatGPT’ye veya başka bir ajana verebileceğin kısa bir **görev fişine** çevirir. Oyun motoru ya da [3B animasyon atölyesi](../../editor/README.md) değildir. Çevrimdışı çalışır; kurulum paketi veya API anahtarı istemez.
 
-## Kullanım
+## Başla
 
-- Komut satırı: `node tools/ash-brief/cli.cjs "Mobilde mahzen ayak sesi yavaşlasın. Kasaba ve binek seslerine dokunma."`
-- JSON: `node tools/ash-brief/cli.cjs --json "Boss kapısı dışarıdan kapanıyor. Önce test et."`
-- Katalog: `node tools/ash-brief/cli.cjs --catalog`
-- Çevrimdışı uygulama: `node tools/ash-brief/build.cjs Ash-Engine-Gorev-Atolyesi.html`. Dosyayı tarayıcıda aç; çıktı doğrudan ChatGPT'ye kopyalanabilir. İndirme ve kopyalama kullanıcı tıklamasıyla olur. Otomatik saklama, telemetri, ağ isteği ve public yayın yok.
+Komutları depo kökünde çalıştır. Node.js gerekir.
 
-CLI yalnız Git tarafından takip edilen **yol adlarını** listeler. İçerik taraması, yazma, istemdeki komutları çalıştırma, merge, push, dış API veya gizli dosya okuma yok. Git erişimi yoksa yollar “aday” olarak kalır. Web uygulaması yerel dosya yetkisi istemez. Ham istek her zaman doğruluk kaynağıdır. Özellikle olumsuzlama ve belirsiz ifadelerde fişi gözden geçir; eşleşme yetki veya karar değildir.
+```sh
+node tools/ash-brief/cli.cjs "Mahzende yavaş yürüyünce adım aralığı uzasın. Kasaba ve binek seslerine dokunma."
+```
 
-## Sözleşme
+- **Tarayıcı:** `node tools/ash-brief/build.cjs /tmp/Ash-Engine-Gorev-Atolyesi.html` ile HTML’i oluşturup aç. Çıktıyı kopyalayabilir veya indirebilirsin. Yeni bir çıktı yolu kullan; komut mevcut dosyanın üzerine yazmaz.
+- **JSON:** Aynı CLI komutunda istemden önce `--json` ekle.
+- **Katalog:** `node tools/ash-brief/cli.cjs --catalog`.
 
-`modules.txt`: sabit ID | Türkçe eşleşme | uygulama notu | ilk okuma yolu | test adayı. Core indeksleme yapar; ilgisiz alanı sırf listede olduğu için açmaz. Açık dosya yolları önce gelir. En fazla altı ilk okuma ve altı test önerilir. Koruma cümleleri ve değişiklik cümleleri ayrı saklanır. Kullanıcı “önce görsel” veya “dur” dediyse yayın sinyali bastırılır. Çelişen/eksik kısıtlarda orijinal isteği tekrar okunur.
+## Hangi dosyayı açmalı?
 
-Hız hedefi: aynı görev setinde ilk doğru dosyaya ulaşma süresi, açılan dosya sayısı, yanlış yönlendirme, düzeltme turu ve kabul testleriyle ölç. Gömülü 24 regresyon istemi ve 100 kural tetik testi, uçtan uca ChatGPT yanıtının sekiz kat hızlandığını göstermez.
+| Aradığın | Dosya |
+| --- | --- |
+| 10 ailedeki 100 kural ve kural kimlikleri | [modules.txt](modules.txt) |
+| Eşleştirme ve fiş üretimi | [core.cjs](core.cjs) |
+| Terminal girişi | [cli.cjs](cli.cjs) |
+| Arayüz ve çevrimdışı paketleme | [app.html](app.html), [ui.js](ui.js), [build.cjs](build.cjs) |
+| Kural ve regresyon testleri | [test.cjs](test.cjs) |
 
-`node tools/ash-brief/test.cjs`: kural, örnek istem, koruma, yerel HTML ve yönlendirme kıyası.
+Bir kuralın kaydı: **sabit kimlik · Türkçe eşleşme · uygulama notu · ilk okuma yolu · test adayı**. Yeni kuralı mevcut aileye ekle; var olan kimlikleri yeniden numaralandırma. Kullanıcı ifadesi ve beklenen sonuç değişirse regresyon örneğini de güncelle.
+
+## Fişi nasıl kullanmalı?
+
+Fiş iş türünü, kapsamı, korunan davranışları, sayıları, ilgili okuma yollarını, test adaylarını ve teslim sinyalini ayırır. En çok altı okuma yolu ve altı test önerir. Kullanıcının verdiği dosya yolu öne gelir. “Önce görsel” ve “dur” gibi ifadeler yayın sinyalini bastırır.
+
+**Ham istek geçerlidir.** Adayları ve özellikle olumsuzlamaları gözden geçir. CLI yalnız Git’in takip ettiği yol adlarını doğrular; Git erişimi yoksa yollar aday kalır. Araç istemdeki komutları çalıştırmaz, internete veri göndermez, geçmiş tutmaz ve Git dalını değiştirmez. Uygulama için [ajan rehberini](../../docs/AGENT_QUICK.md) izle.
+
+## Doğrula
+
+```sh
+node tools/ash-brief/test.cjs
+```
+
+Testler 100 kural tetiklemesini, 24 örnek istemi ve çevrimdışı HTML derlemesini kapsar. **8× bir hedef, doğrulanmış sonuç değil.** Uçtan uca kıyas için aynı görevleri fişli ve fişsiz çöz: ilk doğru dosyaya kadar geçen süreyi, açılan dosya sayısını, yanlış yönlendirmeyi, düzeltme turlarını ve kabul testlerinin sonucunu ayrı kaydet.
