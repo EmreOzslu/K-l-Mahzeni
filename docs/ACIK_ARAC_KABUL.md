@@ -80,3 +80,9 @@ fast-check@4.3.0: boss kapısında 1.200 sabit tohumlu vaka ve 16 mevcut senaryo
 | Cadı · Ateş Topu | 588:s_c_atestopu_0 / firlat / yok | 9 mana, 0,483 s, 66,124 kalan |
 
 6/6 senaryoda tek kabul edilen beceri, vaka başına 21 WebGL çizimi (126 toplam). Aktif animasyonda 13 eklem ve sıfırdan büyük poz değişimi; kapalı kontrolde mocap çizimi yok. Klip sonlandı, JavaScript veya shader hatası yok. Beceri maliyeti, süre, cooldown ve kalan kaynak animasyon profilini değiştirmekle değişmedi. Fiziksel mobil performans ve canlı yayın teyidi kapsam dışı.
+
+## 17 Aralık 21.45 · Dokunmatik kabul ve Yuka yol denemesi
+
+- **Mocap:** Mevcut tarayıcı testine `--touch-only` ve `--keyboard-only` seçenekleri eklendi. 851×393 mobil Chromium emülasyonunda gerçek HUD Ateş Topu düğmesine dokunma, tek beceri ve 7 mocap örneği üretti; maliyet 9 mana, süre 0,483 s. Bağımsız klavye ve dokunma koşuları toplam **7/7**, 147 WebGL çizimi. Fiziksel cihaz ve tam kullanıcı yolu değil.
+- **Yuka (reddedilen bağımlılık):** [AStar uygulaması](https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/graph/search/AStar.js) · [MIT](https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/LICENSE). 41×37 sentetik harita, 1.119 yürünebilir düğüm, 1.048 başlangıç, eşit rota maliyeti. 60 düşmanda mevcut paylaşılan alanın p50’si 0,031 ms, Yuka ile düşman başına aramanın p50’si 4,38 ms; yerel Node denemesi, FPS veya tüm algoritmalar için genelleme değil. İki yöntem aynı en kısa uzunlukları üretti.
+- **Somut iyileştirme adayı:** Mevcut yön seçici 1.048 başlangıcın 76’sında engelli köşeye çapraz adım önerdi. Yerel sınır/köşe kontrolü prototipi 1.048/1.048 geçerli en kısa adım verdi. Çarpışma bugün duvardan geçirmiyor; gerçek mahzende takılma etkisi ve yama ayrı doğrulanacak. Kilitli oyun kaynağına, canlıya ve yeni bağımlılıklara dokunulmadı.
