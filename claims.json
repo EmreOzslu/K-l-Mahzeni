@@ -272,6 +272,16 @@
       "paths": [
         "src/js/x/217_tehlike_isareti.js"
       ]
+    },
+    "DOT-JACK-HASK": {
+      "agent": "codex",
+      "branch": "ash/DOT-JACK-HASK",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "id": "jack-20261218-dot-jack-hask",
+      "paths": [
+        "ops/cloudflare/account/hask-rhythm.mjs",
+        "ops/cloudflare/account/hask-rhythm-checks.mjs"
+      ]
     }
   },
   "version": 1
