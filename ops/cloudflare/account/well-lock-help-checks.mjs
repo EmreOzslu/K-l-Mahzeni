@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {ashPendingFloor5044 as pending} from './well-lock-help.mjs';
+const stop=(disabled,attrs={})=>({f:5,b:{disabled,dataset:attrs}});
+assert.ok(pending(0,false,false,5,1,[stop(true)]));
+assert.ok(pending(0,false,false,9,1,[stop(false)]));
+assert.ok(pending(0,false,false,5,undefined,[stop(true)]));
+assert.ok(!pending(0,false,false,4,1,[stop(true)]));
+assert.ok(!pending(0,false,false,5,5,[stop(true)]));
+assert.ok(!pending(1,false,false,60,1,[stop(true)]));
+assert.ok(!pending(0,true,false,5,1,[stop(true)]));
+assert.ok(!pending(0,false,true,5,1,[stop(true)]));
+assert.ok(!pending(0,false,false,5,1,[stop(false,{wpc10:'5'})]));
+assert.ok(!pending(0,false,false,5,1,[]));
+console.log('PASS ten cases: checkpoint copy is contextual; no progression writes');
