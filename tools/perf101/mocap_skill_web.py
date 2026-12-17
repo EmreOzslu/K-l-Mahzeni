@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Exercise real keyboard casts against compiled Ashbelow, with player-only WebGL frames.
+"""Exercise real keyboard and touch casts against compiled Ashbelow, with player-only WebGL frames.
 Fresh isolated profiles, local assets only, no socket forwarding. The test starts a
 floor-1 fixture using production factories; it is not a complete gameplay replay."""
-import json, os, sys
+import argparse, json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
 
-root = Path(sys.argv[1]).resolve()
-chrome = sys.argv[2]
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('game',type=Path)
+parser.add_argument('chrome')
+modes=parser.add_mutually_exclusive_group()
+modes.add_argument('--keyboard-only',action='store_true')
+modes.add_argument('--touch-only',action='store_true')
+args=parser.parse_args()
+root=args.game.resolve()
+chrome=args.chrome
 html = (root / 'index.html').read_text(encoding='utf-8')
 i = html.rfind('})();')
 assert i >= 0
@@ -56,7 +63,7 @@ TRACE = """(() => {
  return window.__qaMocap455={trace, render(){renderer.render(scene,qaCam);return renderer.info.render.calls;}},true;
 })()"""
 
-def test(browser, origin, cls, skill, mode):
+def test(browser, origin, cls, skill, mode, input_kind='keyboard'):
     mobile=cls=='cadi'
     context=browser.new_context(viewport={'width':851,'height':393},is_mobile=mobile,has_touch=mobile,service_workers='block')
     errors=[]
@@ -89,14 +96,21 @@ def test(browser, origin, cls, skill, mode):
     assert state=={'m588':2,'attached':True},(cls,state,errors)
     ev('SET.mocap588='+('true' if mode=='full' else 'false')+';SET.mocap455='+('false' if mode=='off' else 'true')+';MOCAP588.stop();true')
     ev(TRACE)
-    page.keyboard.press('Digit1')
-    assert ev('!INP.hold[1] && TQ26.i===1'),(cls,mode,'one-shot key was not queued')
-    cast=ev("""(()=>{const mp=P.mp;T+=1/60;last+=1000/60;
-        const drain=XTICK.find(f=>f.toString().includes('TQ26.i<0'));if(!drain)throw Error('keyboard queue missing');
-        drain(1/60);return {
-        held:INP.hold[1],id:P.load[1],act:P.act, stamp:P.actStamp,skill:P.actSk===SKILLS[P.load[1]],cost:mp-P.mp,dur:P.actDur,
-        cd:P.cds[P.load[1]]||0,pending:!!P.pend};})()""")
-    assert ev('!INP.hold[1] && TQ26.i<0'),(cls,mode,'keyboard queue not consumed')
+    if input_kind=='touch':
+        ev("""(()=>{for(const q of ['#startO','#s1intro','#dly5','#w4intro','#kmnew','#createO','#mainMenu'])document.querySelector(q)?.classList.add('hide');
+           document.querySelector('#hud')?.classList.remove('hide');hud(0);window.__touchMP=P.mp;return true;})()""")
+        page.locator('#s1').tap(timeout=10000)
+        cast=ev("""(()=>({id:P.load[1],act:P.act,stamp:P.actStamp,skill:P.actSk===SKILLS[P.load[1]],
+          cost:window.__touchMP-P.mp,dur:P.actDur,cd:P.cds[P.load[1]]||0,pending:!!P.pend}))()""")
+    else:
+        page.keyboard.press('Digit1')
+        assert ev('!INP.hold[1] && TQ26.i===1'),(cls,mode,'one-shot key was not queued')
+        cast=ev("""(()=>{const mp=P.mp;T+=1/60;last+=1000/60;
+            const drain=XTICK.find(f=>f.toString().includes('TQ26.i<0'));if(!drain)throw Error('keyboard queue missing');
+            drain(1/60);return {
+            held:INP.hold[1],id:P.load[1],act:P.act, stamp:P.actStamp,skill:P.actSk===SKILLS[P.load[1]],cost:mp-P.mp,dur:P.actDur,
+            cd:P.cds[P.load[1]]||0,pending:!!P.pend};})()""")
+        assert ev('!INP.hold[1] && TQ26.i<0'),(cls,mode,'keyboard queue not consumed')
     assert cast['skill'] and cast['cost']>0 and cast['stamp']>=1 and cast['dur']>0,(cls,mode,cast,errors)
     out=ev("""(()=>{const dt=1/60, drawCalls=[];
         for(let f=0;f<84;f++){
@@ -115,7 +129,7 @@ def test(browser, origin, cls, skill, mode):
     else:
         assert t['draws'] and all(r['bones']==13 for r in t['draws']) and max_angle>0.01,t
         assert all(r['key'].startswith('588:')==(mode=='full') for r in t['draws']),t
-    result=dict(cls=cls,skill=skill,mode=mode,cost=cast['cost'],duration=cast['dur'],cooldown=cast['cd'],
+    result=dict(cls=cls,skill=skill,mode=mode,input=input_kind,cost=cast['cost'],duration=cast['dur'],cooldown=cast['cd'],
         mp_at_end=out['mp'],rendered_frames=len(out['drawCalls']),draw_delta=max_angle,
         motion_samples=len(t['draws']),clip=t['hits'][0]['clip'],gl_calls=max(out['drawCalls']))
     print(json.dumps(result),flush=True)
@@ -126,8 +140,12 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as srv,s
     Thread(target=srv.serve_forever,daemon=True).start()
     origin=f'http://127.0.0.1:{srv.server_port}/'
     b=w.chromium.launch(executable_path=chrome,args=['--no-sandbox','--disable-crash-reporter','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-    for cls,skill in [('sovalye','s_ezici'),('cadi','c_atestopu')]:
-        outcomes=[test(b,origin,cls,skill,mode) for mode in ['full','fallback','off']]
-        for key in ['cost','duration','cooldown','mp_at_end']:
-            assert max(r[key] for r in outcomes)-min(r[key] for r in outcomes)<1e-6,(cls,key,outcomes)
+    if not args.touch_only:
+        for cls,skill in [('sovalye','s_ezici'),('cadi','c_atestopu')]:
+            outcomes=[test(b,origin,cls,skill,mode) for mode in ['full','fallback','off']]
+            for key in ['cost','duration','cooldown','mp_at_end']:
+                assert max(r[key] for r in outcomes)-min(r[key] for r in outcomes)<1e-6,(cls,key,outcomes)
+    if not args.keyboard_only:
+        row=test(b,origin,'cadi','c_atestopu','full',input_kind='touch')
+        assert row['cost']==9 and abs(row['duration']-.483)<1e-6,row
     b.close()
