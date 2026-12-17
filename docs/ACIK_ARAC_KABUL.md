@@ -55,3 +55,11 @@ Tekrar: `python3 tools/perf101/ktx_pilot.py --toktx /yol/toktx --ktx /yol/ktx --
 
 ## 7. Sonraki kabul kapıları
 fast-check@4.3.0: boss kapısında 1.200 sabit tohumlu vaka ve 16 mevcut senaryo geçti (09e8f4a). Kapı açılması, yerinden oynatmama, mükâfat/portal üretmeme ve tekrar kapanmama denetlendi. Kayıt sıralaması: iki yerel sekme simülasyonunda 128 eşzamanlı yazma/eski tekrar ve 32 silme sonrası yeniden yazma vakası geçti; canlı hesaba yazma yok. KTX2 toplu değişim adayı reddedildi; sırada mocap/rig. Rig aktarımı ve Yuka: mevcut hareket/AI davranışı korunarak küçük deney. Recast, BVH ve Rapier: mevcut araçların yetmediği ölçülürse prototip. İkon/atlas, materyal ve ses: mevcut sanat dili ve dosya lisansı doğrulanır, kısıtlı ham ses public repoya eklenmez. Cloudflare yerel testleri önce gelir; Colyseus/Nakama, mevcut Brorest altyapısının eşdeğeri olmadan onun yerine konmaz.
+
+## Mocap 455 · gerçek karakter ağıyla yerel regresyon
+
+`node tools/perf101/mocap_skin455.cjs` · Three.js r147, mevcut GLB'ler ve mevcut beceri katmanı; yeni varlık veya bağımlılık yok. [Three.js r147 deri ağı](https://github.com/mrdoob/three.js/blob/r147/src/objects/SkinnedMesh.js) ve [Mesh2Motion CC0 varlık lisansı](https://github.com/Mesh2Motion/mesh2motion-app/blob/main/LICENSE-CC0.MD).
+
+- İki 53 eklemli gerçek model, 27 beceri eşlemesi ve 17 sınıfa özgü klip kaydı (16 ayrı kaynak hareket), 119 poz. Kök ve dokuz alt gövde kemiği matrisi ile klip başlangıç/bitiş pozları birebir korundu.
+- 11.173 bot tepe noktası ve 2.169 örnek gövde noktası ölçüldü. Cadı bot sapması sıfır; Şövalye’de en çok 0,000829 sahne birimi (bir manşet noktasında %0,732 omurga ağırlığı).
+- **Kabul:** Saf regresyon testi. Oyun içi tetik, görsel tarayıcı kabulü, çarpışma ve fiziksel FPS bu testin kapsamı değil. Yeni mocap kaynağı üretime eklenmedi.
