@@ -121,3 +121,9 @@ Sentetik başlangıç konumları geçersiz karar üreten örneklerden seçildi (
 Aynı kaynakla yerelde hazırlanmış açık demo ve kapalı beta paketlerinin ikisinde de ash580, heavy589 ve live583 dosyaları var, bu alt paketlerin CREDITS.md dosyaları yok. Kaynak depoda bu notlar mevcut; sfx12 notu iki pakette de taşınıyor. Var olan notlar paket listesine eklenmeden önce bu fark dar bir paket testiyle izlenebilir. Yeni üçüncü taraf kayıt alınmadı.
 
 [Mevcut telif envanterindeki](telif/TELIF.md) iki eski Suno parçası, boss_music.mp3 ve dungeon_music.mp3, **açık demo paketinde yok, kapalı beta paketinde var**. Üretim hesabının plan kaydı bu denetimde doğrulanmadı. Varsayılan katmanlı müzik ayrı bir prosedürel pakettir. Ticari yayın öncesi eski iki parçanın kullanım belgesi bulunmalı veya dosyalar ticari paketten çıkarılmalı. Bu kontrol canlı dağıtım veya hangi ayarda neyin çaldığına ilişkin yeni bir iddia değildir.
+
+## 18 Aralık 01.15 · Brorest yerel kabulü
+
+`111d556` kaynak ve mevcut yerel beta paketiyle 15 Brorest çevrimiçi durum, 18 çevrimiçi eşleme, 10 kayıt izolasyonu, 8 geri yükleme testi geçti; otomatik kaydın çakışma ve silme koruması ile yerel parti oylaması da geçti. Kaynak HTML parti testine açık yol olarak verildi; geçici /tmp varsayılan girdisi kullanılmadı.
+
+P041 testinde yerel paket zaten yama taşıdığı için önceki geliştirme betiğinin yamayı yeniden uygulaması doğru girdi değildi. Betiğin sadece yeniden yama adımı yerel kopyada kaldırılıp paket içindeki fonksiyonlar doğrudan çalıştırıldı: Şövalye → Cadı ve Cadı → Şövalye yönleri, 120 ms sıra değişimi/tekrar/kayıp, normal dash ile geri taklanın ayrımı **2/2** geçti. Bunlar sentetik taşıma ve yerel testtir; canlı iki oyuncu testi, fiziksel FPS veya gerçek gecikme ölçümü değil. Colyseus/Nakama eklenmedi.
