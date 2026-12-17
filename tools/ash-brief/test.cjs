@@ -174,3 +174,24 @@ for(const [raw,ids,edit] of sharedProtection){
  assert.equal(r.flags.reviewFirst,true);
 }
 console.log('PASS: '+(sharedProtection.length+1)+' shared-protection list prompts.');
+const personalReviewPrompts=[
+ 'Bir önizlet, yeni ile eskisini beğenirsem yaparsın.',
+ 'Göster; beğenirsem uygula ve yayınla.',
+ 'Beğenirsem mainle pushla.',
+ 'İçime sinerse canlıya al.',
+ 'İstediğim gibiyse maine al.',
+ 'Oldu dersem yayınla.',
+ 'Tamam dersem canlaya değil, web yayınla.',
+ 'Uygun bulursam uygula. Mainle pushla ve yayınla.',
+];
+for(const prompt of personalReviewPrompts){
+ const r=e.route(prompt);
+ assert.deepEqual([r.flags.reviewFirst,r.flags.mainRequested,r.flags.publishRequested,r.mode],[true,false,false,'önce inceleme'],prompt);
+}
+const conditionalOnly=e.route('İçime sinerse uygula.');
+assert.equal(conditionalOnly.flags.changeRequested,false);
+for(const prompt of ['Beğendim, mainle pushla ve yayınla.','Uygun buldum. Mainle pushla ve yayınla.','“Beğenirsem uygula” dedim mi? Mainle pushla ve yayınla.']){
+ const r=e.route(prompt);
+ assert.deepEqual([r.flags.reviewFirst,r.flags.mainRequested,r.flags.publishRequested],[false,true,true],prompt);
+}
+console.log('PASS: 12 personal-review boundaries.');

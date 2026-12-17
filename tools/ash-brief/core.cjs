@@ -31,6 +31,7 @@ const AshBrief = (() => {
  const deniesMain=p=>mainTarget.test(p)&&noMain.test(p);
  const guarded=p=>protect.test(p)||noLive.test(p)||deniesMain(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|her sey yolundaysa)\b/;
+ const personalReview=/\b(?:begenirsem|begendiysem|icime sinerse|istedigim gibiyse|oldu dersem|tamam dersem|uygun bulursam)\b/;
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|kontrol et|dogrula)\b/;
  const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»/g;
  const discussing=/\b(?:ne demek|ne olur|ne oluyor|ne ise yarar|mi diyorsun|mu diyorsun|denince|komutu (?:nedir|ne|nasil)|kelimesini|ifadesini|ornegini)\b/;
@@ -92,13 +93,14 @@ const AshBrief = (() => {
    const numeric=uniq(text.match(/(?:%\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*(?:%|fps\b|ms\b|saniye\b|dakika(?:da)?\b|saat(?:te)?\b|kat\b|mb\b|gb\b|mahzen\b|katman\b|adet\b))/giu)||[]).slice(0,18);
    const codes=uniq(text.match(/\b(?:P\d{3}[a-z]?|V\d-\d{2})\b/gi)||[]).slice(0,10);
    const guards=parts.filter(p=>guarded(routeTerms(p)));
-   const safeWrites=normalized.filter(p=>!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p));
+   const userReview=normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
+   const safeWrites=normalized.filter(p=>!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
    const deliveryWrites=safeWrites.filter(p=>!discussing.test(p));
    const denyLive=normalized.some(p=>noLive.test(p));
    const denyMain=normalized.some(deniesMain);
    const flags={
     stop:stopRequested,
-    reviewFirst:normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
+    reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
     publishRequested:deliveryWrites.some(p=>/\b(yayinla|yayimla|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
     mainRequested:deliveryWrites.some(p=>mainTarget.test(p)&&/\b(pushla|birlestir|yayinla|al)\b|\bmainle(?: lutfen)?$/.test(p)),
     changeRequested:safeWrites.some(p=>activeEdit.test(p)),
