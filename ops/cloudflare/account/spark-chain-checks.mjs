@@ -1,5 +1,5 @@
-import fs from 'node:fs';import vm from 'node:vm';import a from 'node:assert/strict';import {patchSparkChain} from './spark-chain.mjs';
-const src=fs.readFileSync(process.argv[2]||'index-protected-before-spark.html','utf8'),patched=patchSparkChain(src);
+import fs from 'node:fs';import vm from 'node:vm';import a from 'node:assert/strict';import {patchSparkChain} from './spark-chain.mjs';import {patchCastRelease44} from './cast-release.mjs';import {patchActionCues} from './action-cues.mjs';
+const src=process.argv[2]?fs.readFileSync(process.argv[2],'utf8'):patchCastRelease44(patchActionCues(fs.readFileSync('index.html','utf8'))),patched=patchSparkChain(src);
 a.throws(()=>patchSparkChain(patched),/anchor mismatch/);a.equal(patched.split('id="ashSparkFull633"').length,2);
 const runtime=patched.slice(patched.indexOf('const ashSparkChain='),patched.indexOf('function spawnProj'));
 let stage=1,casts=0,deal=[],sounds=0,beams=0,vis=true;const mods={};
