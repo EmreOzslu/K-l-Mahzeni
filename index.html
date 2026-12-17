@@ -74596,6 +74596,41 @@ function duvar628(z,ac){const M=typeof ACTMAT!=='undefined'&&ACTMAT[z.act];const
 XTICK.push(()=>{const z=Z;if(!z||z.kind!=='dungeon'||z.world||(ACTS[z.act]&&ACTS[z.act].outdoor))return;try{duvar628(z,on628('duvar'));}catch(e){}});
 window.__s628.duvar=(ac)=>{const z=Z;if(!z)return null;const m=duvar628(z,ac);return m?{acik:m.userData.s628on,par:m.specular.getHexString(),oz:m.emissive.getHexString(),renk:m.color.getHexString()}:null;};
 
+/* Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. */
+(()=>{
+ const rawTerrain=stepSnd7,rawUpdate=updatePlayer;
+ let player=null,zone=null,due=0;
+ const walking=()=>P&&Z&&Z.kind==='dungeon'&&!P.riding;
+ // 77'nin ayrı mesafe sayacı mahzende ikinci bir ayak sesi başlatmasın.
+ stepSnd7=function(){if(!walking())return rawTerrain.apply(this,arguments);};
+ updatePlayer=function(dt){
+  if(!walking()||P.dead){player=null;zone=null;due=0;return rawUpdate.apply(this,arguments);}
+  const p=P,z=Z,x=p.x,w=p.z,ground=!p.roll&&!p.leap&&!p.dashS;
+  const play=sfx;
+  // Sadece yerel yürüyüşün eski zamanlayıcısını sustur; öteki sesler aynen geçer.
+  sfx=function(k){if(k!=='step')return play.apply(this,arguments);};
+  let result;
+  try{result=rawUpdate.apply(this,arguments);}finally{sfx=play;}
+  if(P!==p||Z!==z||p.dead||p.riding){
+   player=null;zone=null;due=0;return result;
+  }
+  if(player!==p||zone!==z){player=p;zone=z;due=0;}
+  if(!ground||dt<=0||!p.moving||(!INP.mv.x&&!INP.mv.z))return result;
+  const distance=Math.hypot(p.x-x,p.z-w);
+  // Duvara yaslanma, donma, sıçrama ve büyük konum sıçramaları adım değildir.
+  if(!(distance>0.0001&&distance<=Math.min(1.5,p.moving*dt+.01)))return result;
+  due-=distance;
+  if(due<=1e-6){
+   due+=1.5;
+   const had=Object.prototype.hasOwnProperty.call(SET,'s628adim'),previous=SET.s628adim;
+   // 628'in yeni metal/kumaş katmanını bu iki eşzamanlı ses için devre dışı bırak.
+   SET.s628adim=false;
+   try{play('step');rawTerrain();}finally{if(had)SET.s628adim=previous;else delete SET.s628adim;}
+  }
+  return result;
+ };
+})();
+
 /* ===== 632 · Kare süresi tezgâhı (P101, P103, P108, P113, P119, P123, P124, P144) =====
  Varsayılan KAPALI: kapalıyken kare başına iş yok, sarmalayıcı yok, dinleyici yok. Açmak: adres ?kare (oyuna girince 15 sn ölçer, CSV indirir)
  ya da tools/perf101/tezgah.py (CI/yerel Chromium). Ölçüm yalnız bu sekmede kalır: ağ yok, kayıt yok, kişi verisi yok (P124/P144).
