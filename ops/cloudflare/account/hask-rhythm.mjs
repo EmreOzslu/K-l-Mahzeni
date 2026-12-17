@@ -1,5 +1,11 @@
-export function ashHaskPhase016(mode,tr){
- if(mode==='wind')return tr?'Darbeye hazırlanıyor':'Winding up';
+export function ashHaskPhase016(mode,tr,kind){
+ if(mode==='wind'){
+  if(kind==='rift')return tr?'Düz darbe · yana kaç':'Line strike · dodge sideways';
+  if(kind==='sweep')return tr?'Süpürme · önünden çekil':'Sweep · clear the front';
+  if(kind==='bell')return tr?'Halka · çizgiden ayrıl':'Ring · leave the band';
+  if(kind==='ash')return tr?'Kül damgası · bölgeden çık':'Ash mark · leave the circle';
+  return tr?'Darbeye hazırlanıyor':'Winding up';
+ }
  if(mode==='open')return tr?'Açık verdi':'Open to punish';
  return tr?'Yaklaşıyor':'Closing in';
 }
@@ -16,8 +22,8 @@ function haskVoiceGain016(){
 }
 function haskAff016(t){
  if(!haskOwns557(Z,t)||!Z.g557.st||!Z.g557.hask557)return '';
- const mode=Z.g557.hask557.mode,color=mode==='wind'?'#ffd19b':mode==='open'?'#b8ead6':'#ddceb0';
- return '<b style="color:'+color+'">'+ashHaskPhase016(mode,SET.lang!=='en')+'</b>';
+ const H=Z.g557.hask557,mode=H.mode,color=mode==='wind'?'#ffd19b':mode==='open'?'#b8ead6':'#ddceb0';
+ return '<b style="color:'+color+'">'+ashHaskPhase016(mode,SET.lang!=='en',H.warn?H.kind:null)+'</b>';
 }
 function haskAffLine016(t){
  const phase=haskAff016(t),aff=hud09BossAff(t);
