@@ -8,37 +8,40 @@ permissions:
   contents: write
 concurrency:
   group: apk
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - name: İmza anahtarı (gizli taslak sürümde saklanır, her sürümde aynı)
+      - name: Mevcut imza anahtarını doğrula
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
-          RID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]|select(.name=="km-signing")|.id' | head -1)
-          if [ -n "$RID" ]; then
-            for n in km.keystore ks.txt; do
-              AID=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets" --jq ".[]|select(.name==\"$n\")|.id")
-              gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$AID" > "android/$n"
-            done
-            echo "anahtar bulundu"
-          else
-            P=$(openssl rand -hex 16)
-            keytool -genkeypair -keystore android/km.keystore -alias km -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$P" -keypass "$P" -dname "CN=Emre, O=Kul Mahzeni, C=TR"
-            printf '%s' "$P" > android/ks.txt
-            gh release create km-signing-key --draft --title km-signing --notes "APK imza anahtarı — silme, yoksa güncellemeler eski sürümün üstüne kurulamaz." android/km.keystore android/ks.txt
-            echo "yeni anahtar üretildi"
+          set -euo pipefail
+          RID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate --jq '.[]|select(.draft and .tag_name=="km-signing-key" and .name=="km-signing")|.id')
+          if [[ ! "$RID" =~ ^[0-9]+$ ]]; then
+            echo "::error::Mevcut Android imza taslağı bulunamadı; yeni anahtar otomatik üretilmez."
+            exit 1
           fi
-          echo "KM_KS_PASS=$(cat android/ks.txt)" >> "$GITHUB_ENV"
+          for n in km.keystore ks.txt; do
+            AID=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets" --paginate --jq ".[]|select(.name=="$n")|.id")
+            [[ "$AID" =~ ^[0-9]+$ ]]
+            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$AID" > "android/$n"
+            test -s "android/$n"
+          done
+          P=$(cat android/ks.txt)
+          [[ -n "$P" && "$P" != *$'\n'* && "$P" != *$'\r'* ]]
+          echo "::add-mask::$P"
+          KM_KS_PASS="$P" keytool -list -keystore android/km.keystore -alias km -storepass:env KM_KS_PASS >/dev/null
+          echo "KM_KS_PASS=$P" >> "$GITHUB_ENV"
       - name: Oyun dosyalarını APK'ya koy
         run: |
           mkdir -p android/app/src/main/assets
@@ -47,6 +50,8 @@ jobs:
       - name: Derle
         run: gradle -p android assembleRelease --no-daemon --stacktrace
       - name: Yayınla
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp android/app/build/outputs/apk/release/app-release.apk KulMahzeni.apk
           gh release delete apk-latest -y --cleanup-tag || true
@@ -61,6 +66,8 @@ jobs:
           cp android/app/build/outputs/bundle/release/app-release.aab KulMahzeni.aab
       # Actions dosya kotası dolmasın diye APK ve AAB artifact olarak değil, sürüme (apk-latest) eklenir.
       - name: Play paketini sürüme ekle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         if: ${{ hashFiles('KulMahzeni.aab') != '' }}
         continue-on-error: true
         run: gh release upload apk-latest KulMahzeni.aab --clobber

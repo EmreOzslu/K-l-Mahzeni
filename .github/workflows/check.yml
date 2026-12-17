@@ -2,17 +2,25 @@ name: Derleme kontrolü
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'tools/**', 'vendor/**', 'index.html', '.github/workflows/check.yml']
+    paths: ['src/**', 'tools/**', 'vendor/**', 'assets/snd/**', 'assets/boss_music.mp3', 'assets/dungeon_music.mp3', 'index.html', '.github/workflows/check.yml']
   pull_request:
   workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: derleme-kontrolu-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - name: Sözdizimi
-        run: python3 tools/build.py --check
-      - name: index.html kaynakla aynı mı
-        run: git diff --exit-code --stat index.html || (echo "::error::index.html güncel değil — python3 tools/build.py çalıştırıp commit et" && exit 1)
+      - name: Oyun ve editör sözdizimi, güncel HTML ve ses dosyaları
+        run: python3 tools/build.py --verify --check
+      - name: Derleme doğrulamasının regresyon testleri
+        run: python3 tools/tests/build_verify_test.py

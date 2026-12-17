@@ -12,6 +12,7 @@ Kül Mahzeni: vanilla JS + three.js **r147**, Türkçe karanlık fantezi ARPG (m
 | Açıkça istenen fabrika veya uzman akışı | §5 |
 | Bir kanca veya belgenin adresi | §6–7 |
 | Canlı web linkleri, başvuru, beta ve dağıtım | [Web yayın raporu ve ajan devri](WEB_RELEASE.md) |
+| GitHub düzeni, yerel kontrol ve yayın tetikleri | [Depo bakımı](studyo/GITHUB_BAKIM.md) |
 | Codex, Opus ve Gemini paralel | §8 |
 
 Terminalde önce `rg -n '^## ' docs/AGENT_QUICK.md` ile sınırları bul; yalnız seçtiğin bölümü aç.
