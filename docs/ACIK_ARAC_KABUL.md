@@ -69,3 +69,14 @@ fast-check@4.3.0: boss kapısında 1.200 sabit tohumlu vaka ve 16 mevcut senaryo
 111d556 ile aynı kaynakta, yükleme örtüsü altında döngü dışı bir çizim + çizimsiz iki RAF, ilk oyun karesine sayılabiliyordu. İzole 2 çizim senaryosunda eski ölçüm 3 çizim ve p95 32 ms, yeni ölçüm 2 çizim ve p95 16 ms kaydetti. **Bu yalnız ölçüm doğruluğudur, FPS artışı değildir.** Her döngü CPU ve çizildi sayaçlarını sıfırdan başlatır; GPU zamanlayıcısı, kalite ayarları ve oyun kuralları değişmedi.
 
 `node tools/perf101/kare632_isolation.cjs` · Fiziksel cihaz: Ayarlar → Ölçüm rotası → Koş → Kopyala. Bu mevcut sabit beklemeli rota kale/Mahzen 2/kalabalık savaş örneği verir; soğuk bölge girişi ayrı ve hazır olma koşuluyla ölçülmelidir.
+
+## Oyun içinde mocap · iki sınıf, üç mod
+
+`python3 tools/perf101/mocap_skill_web.py <derlenmiş oyun dizini> <Chrome headless shell>` · Python Playwright 1.62.0, Chromium/SwiftShader. Test tabanı: `111d556` ana dal derlemesi. Ağ ve web soketleri izolasyonda; yerel Mahzen 1 test durumu ve gerçek oyun klavye/beceri/çizim yolu. Oyun döngüsünün zaman filtrelemesi test tarafından yönetilir; doğal tam oynanış veya telefon testi değildir.
+
+| Beceri | 588 / 455 / kapalı | Eşit kalan oyun sonuçları |
+| --- | --- | --- |
+| Şövalye · Ezici Darbe | 588:s_s_ezici_0 / ezici / yok | 16 Öfke, 0,62 s, 84 kalan |
+| Cadı · Ateş Topu | 588:s_c_atestopu_0 / firlat / yok | 9 mana, 0,483 s, 66,124 kalan |
+
+6/6 senaryoda tek kabul edilen beceri, vaka başına 21 WebGL çizimi (126 toplam). Aktif animasyonda 13 eklem ve sıfırdan büyük poz değişimi; kapalı kontrolde mocap çizimi yok. Klip sonlandı, JavaScript veya shader hatası yok. Beceri maliyeti, süre, cooldown ve kalan kaynak animasyon profilini değiştirmekle değişmedi. Fiziksel mobil performans ve canlı yayın teyidi kapsam dışı.
