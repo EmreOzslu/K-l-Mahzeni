@@ -36,6 +36,28 @@ const AshBrief = (() => {
  const discussing=/\b(?:ne demek|ne olur|ne oluyor|ne ise yarar|mi diyorsun|mu diyorsun|denince|komutu (?:nedir|ne|nasil)|kelimesini|ifadesini|ornegini)\b/;
  const stopCommand=/^(?:lutfen )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$)/;
  const clauses=s=>s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).map(x=>x.trim()).filter(Boolean);
+ // Commas in a shared-object protection list are not separate change requests.
+ // Keep the real command boundaries and do not modify delivery authorization parsing.
+ const protectedListTail=/\b(?:dokunma|bozma|koru|degistirme|kaldirma|silme|ekleme|gonderme)(?: lutfen)?$/;
+ const separateCommand=/\b(?:tasarla|yenile|ac|kapat|incele|denetle|bak|sil|kaldir|goster|oner|listele|aktar|baslat|bitir|duzelsin|degissin|artir|azalt|olsun|kalmasin|kalacak|mi|mu|nasil|neden|lutfen|canliya|main|deploy|dur|bekle|iptal|sonra|once)\b/;
+ function targetClauses(s){
+  return s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
+   const fragments=sentence.split(/,\s+/).map(x=>x.trim()).filter(Boolean),result=[];
+   for(const fragment of fragments){
+    const p=routeTerms(fragment);
+    if(protectedListTail.test(p)&&!activeEdit.test(p)){
+     const list=[fragment];
+     while(result.length){
+      const previous=routeTerms(result.at(-1));
+      if(previous.split(' ').length>4||activeEdit.test(previous)||guarded(previous)||separateCommand.test(previous))break;
+      list.unshift(result.pop());
+     }
+     result.push(list.join(', '));
+    }else result.push(fragment);
+   }
+   return result;
+  });
+ }
  const query=/\b(neden|nasil|mi|mu|nedir|kac|nerede)\b/;
  function buildLookup(rules){
   const index=new Map();
@@ -52,7 +74,7 @@ const AshBrief = (() => {
    if(raw.length>MAX)throw new RangeError('İstek en fazla '+MAX+' karakter olabilir');
    const text=raw.trim();if(!text)throw new Error('Önce bir istek yaz');
    const direct=text.replace(literalSpan,' ');
-   const clean=norm(text), parts=clauses(text), normalized=clauses(direct).map(routeTerms);
+   const clean=norm(text), parts=targetClauses(text), normalized=clauses(direct).map(routeTerms);
    const stopRequested=normalized.some(p=>stopCommand.test(p));
    const candidates=new Map();
    for(const part of parts){

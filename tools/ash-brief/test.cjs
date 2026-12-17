@@ -154,3 +154,23 @@ console.log('PASS: '+quoting.length+' quoted and discussed command cases.');
 const start=performance.now();for(let i=0;i<6000;i++)e.route(examples[i%examples.length][0]);
 console.log('PASS: 100 module triggers, '+examples.length+' regression prompts and bounded local output.');
 console.log('Local router benchmark: '+((performance.now()-start)/6000).toFixed(3)+' ms/prompt (not ChatGPT response time).');
+const sharedProtection=[
+ ['Minimap, ayarlar ve FPS raporuna dokunma. Cadıda mana düzelt.', ['23','51'], 'Cadıda mana düzelt'],
+ ['Cadıda mana düzelt, minimap, ayarlar ve FPS raporuna dokunma.', ['23','51'], 'Cadıda mana düzelt'],
+ ['Minimap, FPS, ayarlar ve HUD’a dokunma. Cadıda mana düzelt.', ['23','21','51'], 'Cadıda mana düzelt'],
+ ['Ayarlar, minimap ve FPS raporunu koru; Cadıda mana düzelt.', ['23','51'], 'Cadıda mana düzelt'],
+ ['Cadıda mana düzelt; minimap, FPS ve ayarlara dokunma.', ['23','51'], 'Cadıda mana düzelt'],
+];
+for(const [raw,ids,edit] of sharedProtection){
+ const r=e.route(raw);
+ for(const id of ids)assert.equal(r.matched.find(m=>m.id===id)?.protectedOnly,true,raw+' '+id);
+ assert(r.flags.changeRequested&&[r.summary,...r.followUps].includes(edit),raw);
+ assert.equal(r.guards.length,1,raw);
+ assert(r.guards[0].includes('minimap')||r.guards[0].includes('Minimap'),raw);
+}
+{
+ const r=e.route('Önce görsel göster, minimap ve FPS raporuna dokunma.');
+ assert.equal(r.summary,'Önce görsel göster');
+ assert.equal(r.flags.reviewFirst,true);
+}
+console.log('PASS: '+(sharedProtection.length+1)+' shared-protection list prompts.');

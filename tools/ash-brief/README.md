@@ -43,3 +43,5 @@ node tools/ash-brief/test.cjs
 ```
 
 Testler 100 kural tetiklemesini, 24 mevcut örnek istemi, 19 karma izin ve kapsam, 14 devam maddesi, 17 koşullu teslim, 23 alıntı/açıklama örneği ve çevrimdışı HTML derlemesini kapsar. **8× bir hedef, doğrulanmış sonuç değil.** Uçtan uca kıyas için aynı görevleri fişli ve fişsiz çöz: ilk doğru dosyaya kadar geçen süreyi, açılan dosya sayısını, yanlış yönlendirmeyi, düzeltme turlarını ve kabul testlerinin sonucunu ayrı kaydet.
+
+“Minimap, ayarlar ve FPS raporuna dokunma” gibi ortak fiilli, kısa virgül listelerinde koruma fiili önceki alanlara da uygulanır. Ayrı düzeltme cümleleri korunur. Altı yeni örnekle doğrulandı; serbest Türkçe için kapsam garantisi değildir.
