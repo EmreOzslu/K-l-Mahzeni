@@ -110,11 +110,11 @@
     o.fill.scale.set(w.limit.w,Math.max(.01,(w.limit.len-w.limit.start)*k),1);
    }else o.fill.scale.setScalar(Math.max(.01,w.limit.r*k));
    // İkinci bir efekt ya da parıltı yok; düşük harekette çizgi sabit.
-   const normal=calm?WARN_GROUND390.edge:.165+.020*k;
    // Maintain an early readable edge without increasing the floor wash.
    const src=o.src,early=mobileEarly&&!calm&&o.shape==='circle'&&o.own==='e'&&src?.rar===0&&
     !src.boss&&!src.elite&&!src.guard&&!src.mid&&!src.lord&&!src.summon&&!src.pvp&&!src.dummy10;
-   w.edge.material.opacity=early?Math.max(normal,.225):normal;
+   w.edge.material.opacity=calm?WARN_GROUND390.edge:.165+.020*k;
+   if(early)w.edge.material.opacity=Math.max(w.edge.material.opacity,.225);
    o.fill.material.opacity=calm?.060:.045+(WARN_GROUND390.fill-.045)*k;
   }
   return ret;
