@@ -263,6 +263,15 @@
         "ops/cloudflare/account/boss-gate.mjs",
         "ops/cloudflare/account/boss-gate-checks.mjs"
       ]
+    },
+    "DOT-JACK-CONTRAST": {
+      "agent": "codex",
+      "branch": "ash/DOT-JACK-CONTRAST",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "id": "jack-20261218-dot-jack-contrast",
+      "paths": [
+        "src/js/x/217_tehlike_isareti.js"
+      ]
     }
   },
   "version": 1
