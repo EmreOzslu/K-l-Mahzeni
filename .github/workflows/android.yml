@@ -21,6 +21,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
+      - name: İmza dosyası seçimi regresyonu (çevrimdışı)
+        run: python3 tools/tests/android_signing_lookup_test.py
       - name: Mevcut imza anahtarını doğrula
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
