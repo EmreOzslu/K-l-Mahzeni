@@ -173,6 +173,36 @@
         "tools/tests/bildirim638_web.py",
         "src/js/x/142_zarif.js"
       ]
+    },
+    "DOT-ASH-BRIEF-FOLLOWUPS": {
+      "agent": "codex",
+      "branch": "codex/ash-engine-gorev-atolyesi",
+      "base": "68c27a0c6db0dada9d861f4b7f39a9b36184af3b",
+      "id": "b52690ee8122c202041614d4337e7f7b",
+      "paths": [
+        "tools/ash-brief/core.cjs",
+        "tools/ash-brief/test.cjs",
+        "tools/ash-brief/README.md"
+      ]
+    },
+    "DOT-ASH-RIG-455": {
+      "agent": "codex",
+      "branch": "codex/acik-repolar-mobil-qa",
+      "base": "2df2bbe806c50a11f4c778fe690eb97ecc340bc9",
+      "id": "8e8569287ad9a4bc4909bea8d354673d",
+      "paths": [
+        "tools/perf101/mocap_skin455.cjs",
+        "docs/ACIK_ARAC_KABUL.md"
+      ]
+    },
+    "DOT-ASH-RELEASE-AUDIT": {
+      "agent": "codex",
+      "branch": "codex/github-depo-bakimi",
+      "base": "99d240a0fa6de043df829670c8224bab024edc33",
+      "id": "55680897c34ef9e967031e030dd87ce3",
+      "paths": [
+        "docs/studyo/GITHUB_UC_HAT.md"
+      ]
     }
   },
   "version": 1
