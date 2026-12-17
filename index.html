@@ -75100,10 +75100,10 @@ const BESTIARY_REGULAR_A=(()=>{
   caster:[0x54424e,0xbaa784,0x372d38,0x739385],brute:[0x5d5448,0x8f7d69,0x443a2c,0xa49370],
   archer:[0x594d42,0xb4a78b,0x46372b,0x788054],drowned:[0x46524a,0x738279,0x313f36,0x85918a],
   wraith:[0xa4b7bb,0xd0d4ca,0x627a80,0xa0babc],golem:[0x61544b,0x887968,0x442e28,0xac5d39],
-  hound:[0x49423d,0x665652,0x38312e,0x8b5d4b],imp:[0x6b493d,0xa86f4c,0x463330,0xe0944e],
+  hound:[0x65453a,0xa67b5d,0x47342e,0xe8a661],imp:[0x6b493d,0xa86f4c,0x463330,0xe0944e],
   shade:[0x443843,0x988578,0x302731,0xa78f61],ghoul:[0x5d574e,0x948476,0x3b332b,0x969079],
   bomber:[0x665d44,0x887d60,0x443b29,0x9a8e57],charger:[0x694032,0x83523f,0x392b27,0xae916f],
-  wolf:[0x626369,0x9a9993,0x383b3e,0xa6a19c],treant:[0x655346,0x95816e,0x392f26,0x728450],
+  wolf:[0x646a71,0xa9a89f,0x43484e,0xc6b59c],treant:[0x655346,0x95816e,0x392f26,0x728450],
   necro:[0x5a4b40,0xa79277,0x3d3529,0x918358],cultist:[0x683a33,0xaa8975,0x432827,0xb87340]};
  const ids=Object.freeze(Object.keys(colors).flatMap(k=>k==='caster'||k==='wraith'||k==='golem'?['v_'+k]:[k,'v_'+k]));
  const geoCache=new Map(),materials=new Map(), V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -75198,27 +75198,27 @@ const BESTIARY_REGULAR_A=(()=>{
    hem(t,i%4?col:p,x,ay+.017*Math.cos(2*i),z,.048+(i%3)*.014,l*(.66+.14*(i%4)),i%2?.046:-.03,i+4);}
   }
   if(beast){
-   const boar=k==='charger',wolf=k==='wolf',old=elite&&!boar;
+   const boar=k==='charger',wolf=k==='wolf',hound=k==='hound',old=elite&&!boar;
    ell('hips',m,0,.623,0,boar?.32:.205,boar?.39:.29,boar?.63:.57,boar?.13:0);
-   ell('hips',p,0,boar?.823:.73,.245,boar?.298:.25,boar?.25:.199,boar?.37:.315);
+   ell('hips',p,0,boar?.823:.73,.245,boar?.298:hound?.274:.25,boar?.25:hound?.23:.199,boar?.37:.315);
    ell('hips',d,0,.55,-.327,boar?.246:.179,.216,.313);
    for(let i=0;i<(rich?15:10);i++)fur('hips',1+(i%2),((i%3)-1)*.13,.78+(i%4)*.017,.51-i*.062,boar?.22:.13,boar?.26:wolf?.29:.195,(boar&&i%3===0)?0x9b5e40:m);
    if(elite&&boar){for(let i=0;i<5;i++){plate('hips',-.25,.825-i*.008,.362-i*.147,.138,.117,.093,.55);hem('hips',0x66372f,.25,.84-i*.025,.38-i*.152,.087,.33,.045,i+2);}}
    if(elite&&wolf){for(let i=0;i<7;i++)shard('hips',0xa49e95,(i%3-1)*.08,.93,.388-i*.12,.061,.12,.13,-.55,0,.17);}
    ell('head',m,0,.013,.107,boar?.194:.151,.151,.202);
-   ell('head',p,0,-.038,.268,boar?.107:.078,.077,boar?.204:.141);
+   ell('head',p,0,-.038,.268,boar?.107:hound?.104:.085,hound?.091:.077,boar?.204:hound?.172:.141);
    ell('head',d,.003,-.044,boar?.406:.347,boar?.084:.065,.051,.04);
    ell('head',d,0,-.105,.218,boar?.124:.09,.043,.12);
    for(const s of [-1,1]){
-    sweep('head',d,[[s*.084,.105,.022],[s*.122,.203,-.019],[s*.143,.273,-.029]],boar?.046:.040,.004);
-    shard('head',old?0xbca088:a,s*.09,.036,.175,.017,.014,.015);
+    sweep('head',hound?p:d,[[s*.084,.105,.022],[s*.122,.203,-.019],[s*(hound?.165:.143),hound?.306:.273,-.029]],boar?.046:hound?.051:.040,.004);
+    shard('head',old?0xd3b184:a,s*.098,.037,.193,hound?.031:.023,.019,.019);
     if(boar)sweep('head',bone,[[s*.092,-.08,.286],[s*.158,-.071,.357],[s*.18,-.018,.392],[s*.182,.062,.355]],.037,.005);
     else {sweep('head',bone,[[s*.057,-.062,.246],[s*.065,-.108,.253]],.011,.002);hem('head',p,s*.115,.033,.117,.047,.152,s*.08,5+s);}
    }
    for(let i=0;i<4;i++){
     const t='leg'+i;const s=(i%2)?1:-1,front=i<2;
-    sweep(t,front?p:m,[[0,.021,0],[s*.018,-.173,front?.026:-.052],[s*.005,-.30,front?.006:-.078],[s*.015,-.448,.024]],boar?.082:wolf?.057:.047,boar?.047:.030);
-    ell(t,d,s*.012,-.472,.044,boar?.082:.055,.037,boar?.098:.066);
+    sweep(t,front?p:m,[[0,.021,0],[s*.018,-.173,front?.026:-.052],[s*.005,-.30,front?.006:-.078],[s*.015,-.448,.024]],boar?.082:wolf||hound?.064:.047,boar?.047:hound?.042:.030);
+    ell(t,hound?p:d,s*.012,-.472,.044,boar?.082:hound?.070:.063,.037,boar?.098:hound?.088:.077);
     if(wolf||old)hem(t,p,s*.019,-.07,-.017,.053,.21,s*.028,48+i);
    }
    if(!boar){sweep('tail',m,[[0,.019,-.006],[.025,-.066,-.288],[.028,-.17,-.452],[.078,-.179,-.517]],wolf?.103:.071,.015);fur('tail',4,0,-.07,-.252,.052,.16,p);}
@@ -75443,16 +75443,20 @@ const BESTIARY_REGULAR_B=(()=>{
     for(let j=0;j<8;j++){
      const z=zoff-.42+j*.108, x=.14+.043*Math.sin(j*.5);
      for(const s of [-1,1]){
-      if(!deer)line(trunk,bone,[[0,.81,z],[s*x,.75,z+.024],[s*(x+.041),.565,z+.06],[s*.064,.465,z+.07]],dog?.017:.024);
+      if(!deer)line(trunk,bone,[[0,.81,z],[s*x,.75,z+.024],[s*(x+.041),.565,z+.06],[s*.064,.465,z+.07]],dog?.024:.024);
       if(deer&&j%2===0||v&&j%2!==0)rag(trunk,deer?(j%3===0&&v?0x674035:moss):iron,s*.17,.80,z,.27+(j%3)*.078,.064,s*.09,j);
      }
-     if(!deer){nub(trunk,bone,0,.843,z,.053,dog?.062:.135,.039,0,-.34);if(v&&j>1)lump(trunk,iron,0,.86,z,.146,.055,.07,0,-.35);}
+     if(!deer){nub(trunk,bone,0,.843,z,.053,dog?.081:.135,.039,0,-.34);if(v&&j>1)lump(trunk,iron,0,.86,z,.146,.055,.07,0,-.35);}
     }
     lump(hd,deer?bark:bone,0,.016,.14,deer?.098:.133,.124,.224);
     lump(hd,deer?moss:bone,0,-.074,.274,.088,.052,.164);
     for(const s of [-1,1]){
      nub(hd,0x261c19,s*.086,.025,.21,.039,.024,.04);
-     nub(hd,deer?0x81905f:0x5a9a87,s*.102,.026,.226,.012,.009,.022);
+     nub(hd,deer?0x81905f:dog?0xe3a568:0x5a9a87,s*.102,.026,.236,dog?.024:.012,dog?.016:.009,.022);
+     if(dog){
+      line(hd,0xb59d7c,[[s*.081,.089,.055],[s*.136,.16,.021],[s*.164,.224,-.038]],.027);
+      line(hd,bone,[[s*.115,.010,.17],[s*.133,-.051,.217],[s*.092,-.066,.30]],.020);
+     }
      if(deer){
       line(hd,bone,[[s*.074,.059,.02],[s*.139,.191,-.012],[s*.31,.33,-.044],[s*.51,.44,-.10]],.019);
       for(let j=0;j<4;j++){let x=s*(.16+j*.086),y=.23+j*.043;line(hd,bone,[[x,y,-.05],[x+s*.014,y+.098,-.07],[x+s*.065,y+.163,-.05]],.008);if(v)rag(hd,0x6f382b,x,y,-.069,.20,.031,s*.07,j);}
@@ -75625,7 +75629,7 @@ const BESTIARY_REGULAR_C=(()=>{
     o('p',c,0,.61,-.015,.255,.235,.50,-.06);o('p',accent,0,.742,.17,.249,.165,.319,-.03);o('p',c,0,.70,-.32,.202,.184,.25);
     for(let i=0;i<4;i++){const k='q'+i;o(k,c,0,-.183,0,.072,.215,.08,.11);o(k,accent,0,-.397,.027,.059,.125,.064,-.16);o(k,c,0,-.477,.086,.081,.049,.111);}
     o('h',c,0,.019,.08,.183,.148,.201);o('h',accent,0,-.037,.310,.127,.089,.163);
-    for(const s of [-1,1]){o('h',c,s*.132,.155,.031,.054,.116,.043,-.31,0,-s*.27,'facet');o('h',mode==='lava'?fire:black,s*.095,.055,.229,.04,.023,.019);}
+    for(const s of [-1,1]){o('h',c,s*.132,.155,.031,.054,.116,.043,-.31,0,-s*.27,'facet');o('h',mode==='lava'?fire:mode==='shadow'?0xaeafb9:black,s*.098,.055,.244,.036,.023,.024);}
     cord('t',c,[[0,0,0],[0,-.033,-.20],[.055,-.13,-.32],[.09,-.14,-.42]],.052,10);
     for(let i=0;i<6;i++){const z=.38-i*.14,y=.817+Math.sin(i/5*Math.PI)*.088;
       if(mode==='bones'){for(const s of [-1,1])cord('p',accent,[[0,y,z],[s*.184,y-.035,z],[s*.226,y-.151,z-.014],[s*.13,y-.28,z-.054]],.021,8);}
@@ -75648,10 +75652,10 @@ const BESTIARY_REGULAR_C=(()=>{
  recipes.serpent12=({o,cord,groups})=>{const k=groups.q0?'p':'c';o(k,0x534337,0,.42,.015,.183,.12,.245,.2);for(let i=0;i<7;i++){const a=i*.79,x=Math.sin(a)*.21,z=Math.cos(a)*.16-i*.045;o(k,i%2?bark:ash,x,.49+i*.019,z,.125,.105,.138,0,-a,.12,'facet');}const h='h';o(h,ash,0,.092,.095,.138,.089,.198,-.29);o(h,coal,0,.009,.29,.117,.040,.121,.2);cord(h,bone,[[-.068,.011,.232],[-.064,-.048,.304],[-.055,-.012,.33]],.009,5);};
  recipes.glass12=({face,cloak,sheet})=>{face(0xa5b9b6,frost);cloak([0xb7cccd,0x789a9d,0xc5d3ce],1.12,.39,true);for(const s of [-1,1])sheet('h',0xc3d7d7,[s*.05,.173,-.01],[s*.139,.132,.09],[s*.24,-.50,-.24],[s*.12,-.57,-.14],.044,true,2);};
  recipes.helmskel12=({face,limbs,ribs,armor,o,cord})=>{limbs(bone);face(bone,iron);ribs();armor(bark,rust,2);o('h',ash,0,.116,-.015,.164,.093,.157);cord('l',bark,[[0,-.35,.03],[.15,-.22,.06],[.20,.02,.0],[.135,.26,-.03],[0,.39,.06]],.025,14);cord('l',bone,[[0,-.35,.03],[.005,.0,.045],[0,.39,.06]],.006,6);};
- recipes.lavahound12=({beast})=>beast(coal,0x633727,'lava');
+ recipes.lavahound12=({beast})=>beast(0x513731,0x98603d,'lava');
  recipes.horned12=({face,cloak,ribs,staff,cord})=>{face(ash,coal);cloak([0x452622,0x743b30,bark],1.13,.41);ribs(bone);for(const s of [-1,1])cord('h',bone,[[s*.077,.093,0],[s*.165,.183,.025],[s*.229,.128,.081],[s*.228,.02,.091]],.026,11);staff(coal,0x764131);};
  recipes.bonebeast12=({beast})=>beast(0x6a5b4c,bone,'bones');
- recipes.shadowolf12=({beast})=>beast(0x252322,0x403a37,'shadow');
+ recipes.shadowolf12=({beast})=>beast(0x414451,0x82818a,'shadow');
  recipes.rustknight12=({face,armor,cloak,o,cord})=>{armor(0x5a4437,0x936546,6);face(ashes631(),iron);cloak([coal,bark,0x5d3b35],.78,.34);o('h',rust,0,.088,.134,.129,.115,.063,0,0,0,'facet');cord('j',ash,[[0,-.14,.04],[.024,.22,.039],[.061,.52,.045],[.095,.87,.056]],.034,8);cord('j',bark,[[-.118,.145,.02],[0,.122,.037],[.14,.148,.052]],.032,6);};
  function ashes631(){return 0x76665a;}
  recipes.plague12=({beast})=>beast(0x4b4638,0x6e6746,'plague');
@@ -76009,6 +76013,40 @@ const BESTIARY635=(()=>{
  const routes=new Map();
  for(const a of modules)for(const id of a.ids)routes.set(id,a);
  const ids=Object.freeze([...routes.keys()]);
+ // Put size between body and the beast rig, not on the combat root or yaw.
+ const dogs=Object.freeze({hound:1.24,gravedog:1.24,wolf:1.19,lavahound12:1.22,shadowolf12:1.22});
+ const dark=new Set(['shade','ghoul','fiend','imp','goblin','drowned','wraith','caster','crawler','eel','slag','huntress','forgeghost','gargoyle','necro','glass12','horned12','ters_omur','ayna_yavrusu']);
+ function family(id){return id.replace(/^v_/,'');}
+ function shape(r,k){
+  const gain=dogs[k],hip=r.hips;
+  if(!gain||r.kind!=='beast'||!hip)return;
+  if(!r.dogVisual635){
+   if(hip.parent!==r.body)return;
+   const pivot=new THREE.Group();r.body.add(pivot);pivot.add(hip);r.dogVisual635=pivot;
+  }
+  r.dogVisual635.scale.set(gain-.03,gain,gain-.03);
+ }
+ function readability(m,tag){
+  // The same grade uniform gates the lift on the actual game camera only.
+  if(!tag||!THREE.ShaderLib.standard.uniforms.ashGrade620)return;
+  const gain=tag==='canine'?'1.0':'0.65';
+  m.customProgramCacheKey=()=> 'ash-foe-read-'+tag;
+  m.onBeforeCompile=shader=>{
+   const anchor='#include <tonemapping_fragment>';
+   if(!shader.fragmentShader.includes('uniform vec2 ashGrade620;'))return;
+   shader.fragmentShader=shader.fragmentShader.replace(anchor,anchor+`
+    #ifdef TONE_MAPPING
+     if(ashGrade620.x>0.0){
+      vec3 c635=gl_FragColor.rgb;
+      float y635=dot(c635,vec3(.2126,.7152,.0722));
+      float edge635=1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0);
+      float form635=.44+.34*max(0.0,normal.y)+.22*edge635*edge635;
+      float low635=1.0-smoothstep(.06,.38,y635);
+      gl_FragColor.rgb=c635+low635*form635*${gain}*(.021+.16*c635);
+     }
+    #endif`);
+  };
+ }
  function artId(e,t=e?.t){
   if(e?.k557===1)return 'ash_hask';
   if(e?.k557===2)return 'ash_gisli';
@@ -76039,15 +76077,17 @@ const BESTIARY635=(()=>{
    if(model===modules[0]||prior||model===BESTIARY_BOSS_A){
     for(const [o] of old)o.visible=false;
    }
-   const existing=new Set(old.map(([o])=>o)), hitMats=new Map();
+   const existing=new Set(old.map(([o])=>o)), hitMats=new Map(),k=family(id);
+   const tag=dogs[k]?'canine':dark.has(k)?'shadow':'';
    r.body.traverseVisible(o=>{
     if(!o.isMesh||existing.has(o)||Array.isArray(o.material)||!o.material?.emissive)return;
     const initial=o.material;
     if(initial.emissive.getHex()!==0&&initial.emissiveIntensity>0)return; // Do not extinguish ember/ward geometry.
     let m=hitMats.get(initial);
-    if(!m){m=initial.clone();m.emissiveIntensity=.22;hitMats.set(initial,m);(r.mats||(r.mats=[])).push(m);}
+    if(!m){m=initial.clone();m.emissiveIntensity=.22;if(initial.isMeshStandardMaterial&&!initial.transparent)readability(m,tag);hitMats.set(initial,m);(r.mats||(r.mats=[])).push(m);}
     o.material=m;
    });
+   if(dogs[k])isolated(id,()=>shape(r,k));
    r.bestiary635=id;
    // Never hand over to an unrelated GLB, or merge vertex-painted art through the old non-color batch.
    if(r.kind==='skel')e.gmTry=1;
