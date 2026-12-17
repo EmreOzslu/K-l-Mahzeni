@@ -208,6 +208,21 @@
         "src/js/x/220_kuyu_isaret.js"
       ]
     },
+    "DOT-JACK-YAYIN": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-JACK-YAYIN",
+      "id": "jack-20261218-yayin",
+      "paths": [
+        "ops/cloudflare/account/brorest-game.js",
+        "ops/cloudflare/account/brorest-recovery-checks.mjs",
+        "ops/cloudflare/account/canonical-status-checks.mjs",
+        "ops/cloudflare/account/elite-guard.mjs",
+        "ops/cloudflare/account/gameplay-save-canonical.mjs",
+        "ops/cloudflare/account/warm-walk.mjs",
+        "src/js/cekirdek/99zzzzzzz_fps17.js"
+      ]
+    },
     "DOT-TARGET-HUD": {
       "agent": "codex",
       "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
