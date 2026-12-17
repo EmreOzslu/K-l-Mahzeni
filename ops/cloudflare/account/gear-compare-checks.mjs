@@ -78,3 +78,13 @@ assert.match(legacy,/data-act="eq:ring1"/);assert.match(legacy,/data-act="eq:rin
 const mystery=render({slot:'ring',occupied:[],item:{...mods,unid:true}});
 assert.doesNotMatch(mystery.html,/ashRingCmp|data-act="eq:ring/);assert.deepEqual(mystery.calls,[]);
 console.log('Ash gear comparison: existing non-ring paths, both ring deltas and targets, native fallback and stale-item protection.');
+const summary=s=>s.match(/<div class="ashGearDecision">(.+?)<\/ul><\/div>/)?.[1]||'';
+const mixed=summary(html);
+assert.match(mixed,/Artış ve kayıp/);
+assert.match(mixed,/Can<\/span> <b class="up">\+20/);
+assert.match(mixed,/Zırh<\/span> <b class="dn2">-8/);
+assert.equal([...mixed.matchAll(/<li>/g)].length,3);
+assert.match(summary(render({en:true,item:{preview:{armor:16}}}).html),/<strong>Loss<\/strong>/);
+assert.match(summary(render({en:true,item:{preview:{armor:26}}}).html),/<strong>Gain<\/strong>/);
+assert.equal(summary(empty),'');
+assert.equal(summary(render({slot:'ring',item:mods}).html),'');

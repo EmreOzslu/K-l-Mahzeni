@@ -24,6 +24,9 @@
   due-=distance;
   if(due<=1e-6){
    due+=1.5;
+   // Web Audio freezes currentTime while suspended; never queue an old footfall.
+   // Distance has already been consumed, so waking preserves the next cadence.
+   if(!AU.ctx||AU.ctx.state!=='running'||!audible10()||AU.gate?.gain.value===0)return result;
    const had=Object.prototype.hasOwnProperty.call(SET,'s628adim'),previous=SET.s628adim;
    // 628'in yeni metal/kumaş katmanını bu iki eşzamanlı ses için devre dışı bırak.
    SET.s628adim=false;

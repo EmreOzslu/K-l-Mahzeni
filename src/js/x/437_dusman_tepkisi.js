@@ -153,6 +153,36 @@ const GORE437=(()=>{
   const v=vol(e.x,e.z);if(v)SND.kneel(v);
  },0,'gore437');
 
+ /* Sıradan okçunun yayı, hazırlıkta oyuncuyu izler. Ok gerçekten çıkınca
+    mevcut okun görsel yönüne oturur. YZ yönü (e.face), hedef, mermi ve
+    süreler dokunulmaz; fıçı atışı ve çevrimiçi yönlendirme kendi yolunda. */
+ const bowCue=new WeakMap();
+ function bowCast(e){
+  return e?.t==='archer'&&e.act==='shoot'&&e.rar===0&&!e.guard&&!e.boss&&!e.lord&&
+   !e.summon&&!e.breach&&e.rig?.yaw&&Z?.kind==='dungeon'&&!NET.on;
+ }
+ function bowState(e){
+  let s=bowCue.get(e);
+  if(!s){s={stamp:-1,draw:0,arc:null};bowCue.set(e,s);}
+  if(s.stamp!==e.actStamp){s.stamp=e.actStamp;s.draw=e.rig.yaw.rotation.y;s.arc=null;}
+  return s;
+ }
+ {const base=spawnProj;spawnProj=function(o){
+  const out=base.apply(this,arguments);
+  if(o?.own==='e'&&o.kind==='arrow'&&o.m&&Number.isFinite(o.ang)&&bowCast(o.src))bowState(o.src).arc=o.ang;
+  return out;
+ };}
+ function bowPose(e,dt){
+  if(!(dt>0)||e.rise||e.rise35>0||e.ail?.frozen>0||e.ail?.stunned>0||!e.rig.root.visible||P.dead)return;
+  const s=bowState(e);
+  // The barrel shot sets hitDone without spawning an arrow. Leave its fixed target as-is.
+  const aim=e.hitDone?s.arc:Math.atan2(P.x-e.x,P.z-e.z);
+  if(aim===null)return;
+  s.draw+=angDiff(aim,s.draw)*(1-Math.exp(-dt*(e.hitDone?36:22)));
+  e.rig.yaw.rotation.y=s.draw;
+ }
+
+
  /* ---- kare: yanma, diz, uçuş taklası, yere çarpma, küle dönüş ---- */
  ON.add('enemies',dt=>{
   if(!Z?.enemies||!P)return;
@@ -162,6 +192,7 @@ const GORE437=(()=>{
    const r=e.rig;if(!r||!r.root)continue;
    const R0=r.root;
    if(!e.dead){
+    if(bowCast(e))bowPose(e,dt);
     /* diz çökme */
     if(e.kn437>0){
      e.kn437-=dt;const u=1-Math.max(0,e.kn437)/.42,w=Math.sin(Math.min(1,u)*Math.PI),sc=r.sc||e.d?.sc||1;
