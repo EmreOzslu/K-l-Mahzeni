@@ -93,7 +93,7 @@
 | `53_design.js` | TASARIM YÖNERGELERİ: ganimet, eşya, build derinliği, akış | 4 |
 | `54_craft.js` | ÜRETİM TEZGÂHI · SETLER · KOVALAMACA EŞYALARI · YEMİNLER · GELİŞMİŞ İPUCU | 16 |
 | `55_qol.js` | ÖLÜM KAYDI · DONANIM PROFİLLERİ · PATLATMA KOMBOSU · AV ODAĞI · ARAMA | 7 |
-| `56_flow.js` | AKIŞ: mobil ergonomi, tempo, vuruş hissi, performans katmanı | 9 |
+| `56_flow.js` | AKIŞ: mobil ergonomi, tempo, vuruş hissi, performans katmanı | 10 |
 | `57_bossroom.js` | BOSS MAHZENİ: her lord ve patron ayrı bir odada · giriş kartı · mühürlenen kapı | 8 |
 | `58_sfx2.js` | GÖMÜLÜ SES: ek darbe ve arayüz efektleri (base64 mp3; web derlemesinde assets/snd/) | 0 |
 | `59_music.js` | GÖMÜLÜ MÜZİK: zindan teması (DMUS64; web derlemesinde assets/dungeon_music.mp3) | 2 |
@@ -605,6 +605,7 @@
 | `x/523_item_uretim.js` | 523 · Görev 1 (5 İtem Üretim Geliştirmesi — XP.tezgah / TZA devamı): | 12 |
 | `x/524_ocak_isigi.js` | 524 · Bake only the stone in the main crypt. No surface overlays, lights, | 3 |
 | `x/526_thyra_prolog.js` | 526 · İki çakar. 176'nın süreleri, atlama ve giriş akışı korunur. | 2 |
+| `x/527_bugfix_opt.js` | 527 · Görev 2 (5 Detaylı Bugfix + 5 Büyük Optimizasyon): | 8 |
 | `x/529_ekipman_koleksiyonu.js` | 529 · Demirci: 260 yeni 3B model ile Şövalye ve Cadının önceki 300 işlik deseninin tembel yüklenen arşivi. | 36 |
 | `x/530_demirci_katalog.js` | 530 · Read-only equipment discovery at the actual town smith. No rolls, equipment or inventory writes. | 10 |
 | `x/531_koleksiyon_kusan.js` | 531 · Koleksiyon görünümleri: yerel oturum, gerçek donanım üstünde, güç ve tutuş değişmez. | 6 |
