@@ -1,0 +1,20 @@
+# Ashbelow · GitHub çalışmaları
+
+Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
+
+| Hat | Doğrulanan son durum | Sıradaki karar |
+| --- | --- | --- |
+| Açık kaynak pilotları | [Kabul defteri](https://github.com/EmreOzslu/K-l-Mahzeni/blob/codex/acik-repolar-mobil-qa/docs/ACIK_ARAC_KABUL.md): mobil QA, GLB, kapı/kayıt sırası, WebGL ve KTX2. Beş dokuda toplu KTX2 dönüşümü reddedildi. | Küçük mocap/rig aktarımı; lisans, eklem eşlemesi ve oyun içi duruş doğrulanmadan entegrasyon yok. |
+| Ash Engine | [Görev Atölyesi](https://github.com/EmreOzslu/K-l-Mahzeni/blob/codex/ash-engine-gorev-atolyesi/tools/ash-brief/README.md): 100 kural, çevrimdışı arayüz ve CLI. [Karma Türkçe görev testi](https://github.com/EmreOzslu/K-l-Mahzeni/commit/68c27a0c6db0dada9d861f4b7f39a9b36184af3b): 8/19 → 19/19; eski 24 örnek ve 100 tetik testi geçti. | Üzerinde hiç çalışılmamış isteklerden kör değerlendirme; 8× hız iddiası yok. |
+| Depo bakımı | [Bakım rehberi](GITHUB_BAKIM.md): salt okunur derleme, yayın tetikleri, APK imzası koruması ve belge bağlantı kapısı: 8 belge, 120 hedef, sıfır hata ve 7 regresyon testi. | Yayımdan bağımsız doğrulama kapıları; gerçek Android güncellemesi ve imza taşıması ayrı. |
+
+## Açık repo örnekleri ve alınacak fikir
+
+| Kaynak | Ashbelow’a uyarlama ve kabul koşulu | Almıyoruz |
+| --- | --- | --- |
+| [dorny/paths-filter](https://github.com/dorny/paths-filter#outputs) · MIT | Değişikliğin alanına göre ağır PR işlerini seç. Belge, HUD, Android, web, karma değişiklik, silme ve yeniden adlandırma test edilir. Belirsiz farkta geniş kontrol çalışır. | Hızlı zorunlu işin bütünüyle atlanması, gereksiz üçüncü taraf action veya ek yetki. |
+| [lycheeverse/lychee](https://github.com/lycheeverse/lychee#license) · MIT/Apache-2.0 | Göreli belge bağlantısını yerelde kontrol et. Türkçe yol, kodlanmış boşluk, yanlış harf, silinen görsel ve Markdown başlığı için test. **Bu dalda, üçüncü taraf eklenti olmadan uygulandı.** | Dış sitenin 429/403 hatasını PR engeline çevirmek, beta bağlantılarını başka servise göndermek. |
+| [GoogleChrome/web-vitals](https://github.com/GoogleChrome/web-vitals/blob/main/src/types/inp.ts) · Apache-2.0 | Ayar, çanta ve harita girişlerinde bekleme, işleme ve sonraki çizime kadar geçen süreyi yerel QA’da ayrı ölç. Yerel 100 ms yük testinde doğru aşamayı gösterebilmeli; destek yoksa bunu söylemeli. | Üretim telemetrisi veya giriş tepkisini fiziksel FPS saymak. |
+| [KhronosGroup/glTF-Blender-IO](https://github.com/KhronosGroup/glTF-Blender-IO#continuous-integration-tests) · Apache-2.0 | Örnek aksesuarı dışa aktar, glTF’i doğrula, kemik/yuva, ölçek, bind matrisi, malzeme ve üç r147 referans karesini karşılaştır. Kasıtlı pelvis ya da bind bozulması testi düşürmeli. | Blender eklentisini fork etme, yeni formatları topluca oyuna alma veya mevcut animasyonu/kollizyonu değiştirerek testi geçme. |
+
+Dallar birbirinden bağımsızdır. Raporda **aday**, **doğrulandı**, **reddedildi** ve **yayında** farklı durumlar olarak kaydedilir. Bu turda ana dal veya canlı sürüm değişmedi.

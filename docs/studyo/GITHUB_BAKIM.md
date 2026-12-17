@@ -1,17 +1,20 @@
 # Ashbelow · GitHub bakım rehberi
 
+[Açık repo örnekleri, Ash Engine ve bakım raporu](GITHUB_UC_HAT.md).
+
 | Yapmak istediğin | Başlangıç |
 | --- | --- |
 | Oyunu düzenlemek | [Ajan rehberi](../AGENT_QUICK.md), sonra ilgili kaynak ve test |
 | Yerelde hızlı kontrol | `python3 tools/build.py --verify --check` |
 | Kaynaktan güncel oyun ve atölye çıktılarını üretmek | `python3 tools/build.py --check` |
 | Beta, demo ve Android yayın durumunu anlamak | [Yayın rehberi](../WEB_RELEASE.md) |
+| Başlangıç ve yayın belgelerinin yerel bağlantılarını kontrol etmek | `python3 tools/repo_links.py` |
 | Aracın doğrulama kurallarını test etmek | `python3 tools/tests/build_verify_test.py` |
 
 ## Doğrulama ve yayın
 
 - **Doğrulama dosya yazmaz.** Oyun ve editör JavaScript sözdizimini, oyun CSS kurallarını, izlenen oyun HTML’inin kaynakla eşleşmesini ve HTML’deki 399 harici sesin mevcut ve boş olmamasını kontrol eder. Ses sayısı sürümle değişir. Eksik bir ses sessizce üretilip hata gizlenmez. Cihazda oynanış, ses lisansı, ses kalitesi ve fiziksel FPS bu kontrole dahil değildir.
-- **Gereksiz web dağıtımını önle.** Yalnız `README.md`, `README.tr.md`, `AGENTS.md`, `docs/AGENT_QUICK.md` veya bu rehber değişirse web yayın işi açılmaz. Bu belgeler açık ve kapalı oyun paketine girmiyor. `docs/**` topluca hariç tutulmaz: paketlenebilen sanat ve hikâye içeriği var. Oyun ve dağıtım dosyaları hâlâ mevcut yayın hattına girer; elle çalıştırma korunur.
+- **Gereksiz web dağıtımını önle.** Yalnız `README.md`, `README.tr.md`, `AGENTS.md`, `docs/AGENT_QUICK.md` veya bu bakım/üç hat rehberi değişirse web yayın işi açılmaz. Bu belgeler açık ve kapalı oyun paketine girmiyor. `docs/**` topluca hariç tutulmaz: paketlenebilen sanat ve hikâye içeriği var. Oyun ve dağıtım dosyaları hâlâ mevcut yayın hattına girer; elle çalıştırma korunur.
 - **Hızlı otomatik kontrol yazma yetkisi istemez.** Aynı dal ya da PR’da eski derleme kontrolü yeni koşu geldiğinde iptal edilebilir. APK yayın koşusu yarıda kesilmez ve yayın yalnız `main` üzerinden çalışır.
 - **APK imzası değişmez.** Mevcut imza okunamazsa yayın durur; aynı uygulama kimliğine yeni bir anahtar üretilmez. İmza dosyasını ve parolayı sohbet, issue, PR, log veya Git geçmişine koyma. Uzun vadede mevcut anahtarı ve parolayı korumalı Actions ortam sırlarına taşı; anahtarın parmak izini doğrula, taşıma tamamlanmadan eski kaynağı kaldırma. Bu bakım sır taşımaz ve gerçek APK yayını yapmaz.
 

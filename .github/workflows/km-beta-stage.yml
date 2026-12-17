@@ -9,6 +9,7 @@ on:
       - 'AGENTS.md'
       - 'docs/AGENT_QUICK.md'
       - 'docs/studyo/GITHUB_BAKIM.md'
+      - 'docs/studyo/GITHUB_UC_HAT.md'
   workflow_dispatch:
 permissions:
   contents: read
