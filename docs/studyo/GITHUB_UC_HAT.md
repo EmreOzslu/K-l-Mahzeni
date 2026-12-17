@@ -6,7 +6,7 @@ Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutlar�
 | --- | --- | --- |
 | Açık kaynak pilotları | [Kabul defteri](https://github.com/EmreOzslu/K-l-Mahzeni/blob/codex/acik-repolar-mobil-qa/docs/ACIK_ARAC_KABUL.md): mobil QA, GLB, kapı/kayıt sırası, WebGL ve KTX2. Beş dokuda toplu KTX2 dönüşümü reddedildi. | Küçük mocap/rig aktarımı; lisans, eklem eşlemesi ve oyun içi duruş doğrulanmadan entegrasyon yok. |
 | Ash Engine | [Görev Atölyesi](https://github.com/EmreOzslu/K-l-Mahzeni/blob/codex/ash-engine-gorev-atolyesi/tools/ash-brief/README.md): 100 kural, çevrimdışı arayüz ve CLI. [Karma Türkçe görev testi](https://github.com/EmreOzslu/K-l-Mahzeni/commit/68c27a0c6db0dada9d861f4b7f39a9b36184af3b): 8/19 → 19/19; eski 24 örnek ve 100 tetik testi geçti. | Üzerinde hiç çalışılmamış isteklerden kör değerlendirme; 8× hız iddiası yok. |
-| Depo bakımı | [Bakım rehberi](GITHUB_BAKIM.md): salt okunur derleme, yayın tetikleri, APK imzası koruması ve belge bağlantı kapısı: 8 belge, 120 hedef, sıfır hata ve 7 regresyon testi. | Yayımdan bağımsız doğrulama kapıları; gerçek Android güncellemesi ve imza taşıması ayrı. |
+| Depo bakımı | [Bakım rehberi](GITHUB_BAKIM.md): salt okunur derleme, yayın tetikleri, APK imzası koruması ve belge bağlantı kapısı: 8 belgede 76 yerel hedef doğrulandı, 45 dış hedefe istekte bulunulmadı; 7 regresyon testi geçti. | Yayımdan bağımsız doğrulama kapıları; gerçek Android güncellemesi ve imza taşıması ayrı. |
 
 ## Açık repo örnekleri ve alınacak fikir
 
