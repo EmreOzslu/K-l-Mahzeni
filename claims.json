@@ -170,7 +170,8 @@
       "paths": [
         "src/js/x/638_mobil_bildirim.js",
         "src/js/x/261_kanca.js",
-        "tools/tests/bildirim638_web.py"
+        "tools/tests/bildirim638_web.py",
+        "src/js/x/142_zarif.js"
       ]
     }
   },
