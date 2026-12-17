@@ -209,7 +209,11 @@
         "docs/studyo/GITHUB_UC_HAT.md",
         ".github/workflows/android.yml",
         "tools/tests/android_signing_lookup_test.py",
-        "tools/tests/android_apk_assets.py"
+        "tools/tests/android_apk_assets.py",
+        "ops/cloudflare/package-release.py",
+        "ops/cloudflare/demo_atlas.py",
+        "ops/cloudflare/test_demo_atlas.py",
+        "tools/test_item_atlas_retry.cjs"
       ]
     }
   },
