@@ -28,3 +28,7 @@ Dallar birbirinden bağımsızdır. Raporda **aday**, **doğrulandı**, **redded
 | APK | Yerel sahte GitHub CLI ile dört senaryo: yeni yükleme başarısızsa mevcut akış önceki paketi kaldırmış olabiliyor; benzersiz sürüm etiketi eskiyi korudu ve yayın etiketini derlenen commit’e bağladı. [GitHub CLI](https://cli.github.com/manual/gh_release_create). | Sabit apk-latest bağlantısını bozmayan geçiş, APK/AAB eşleşmesi ve gerçek cihaz yükseltmesi doğrulanmadan workflow değiştirilmez. |
 
 Bu teslim yalnız görev/test dallarına ve bakım raporuna aittir. Ana dal veya canlı yayın değiştirilmedi.
+
+## Android bakım düzeltmesi · 17 Aralık 21.32
+
+İmza aramasının önceki Bash satırı tırnakları yutarak gerçek jq’da derleme hatası veriyordu; sahte CLI önceki testi yanlış geçirmişti. Yeni ad araması `jq --arg` kullanır, tüm sayfaları eşler ve iki dosya da benzersiz doğrulanmadan indirmez. Yok, çift, geçersiz kimlik, ağ/komut ve parola hataları güvenli şekilde durur; **9 yerel regresyon**, YAML ve Bash sözdizimi geçti. `python3 tools/tests/android_signing_lookup_test.py`. Gerçek imza bilgisi, donanım veya canlı yayın kullanılmadı. Sabit APK bağlantısının güncellenmesi hâlâ üretim dışı doğrulama gerektirir; mevcut dağıtım adımları değiştirilmedi.

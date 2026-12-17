@@ -26,17 +26,26 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          RID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate --jq '.[]|select(.draft and .tag_name=="km-signing-key" and .name=="km-signing")|.id')
+          RID=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate |
+            jq -rs '[.[][] | select(.draft and .tag_name == "km-signing-key" and .name == "km-signing") | .id] | if length == 1 then .[0] else empty end')
           if [[ ! "$RID" =~ ^[0-9]+$ ]]; then
             echo "::error::Mevcut Android imza taslağı bulunamadı; yeni anahtar otomatik üretilmez."
             exit 1
           fi
-          for n in km.keystore ks.txt; do
-            AID=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets" --paginate --jq ".[]|select(.name=="$n")|.id")
-            [[ "$AID" =~ ^[0-9]+$ ]]
-            gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$AID" > "android/$n"
-            test -s "android/$n"
-          done
+          ASSETS=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID/assets?per_page=100" --paginate)
+          lookup_signing_asset() {
+            jq -rs --arg name "$1" '[.[][] | select(.name == $name) | .id] | if length == 1 then .[0] else empty end' <<<"$ASSETS"
+          }
+          KEY_ID=$(lookup_signing_asset km.keystore)
+          PASS_ID=$(lookup_signing_asset ks.txt)
+          if [[ ! "$KEY_ID" =~ ^[0-9]+$ || ! "$PASS_ID" =~ ^[0-9]+$ || "$KEY_ID" == "$PASS_ID" ]]; then
+            echo "::error::Mevcut Android imza dosyaları eksik veya belirsiz."
+            exit 1
+          fi
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$KEY_ID" > android/km.keystore
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$PASS_ID" > android/ks.txt
+          test -s android/km.keystore
+          test -s android/ks.txt
           P=$(cat android/ks.txt)
           [[ -n "$P" && "$P" != *$'\n'* && "$P" != *$'\r'* ]]
           echo "::add-mask::$P"
