@@ -35,6 +35,31 @@ async function boundedJson(request){
  try{for(;;){const {done,value}=await rdr.read();if(done)break;total+=value.length;if(total>limit){await rdr.cancel();return;}data.set(value,total-value.length);}
  return JSON.parse(td.decode(data.subarray(0,total)));}catch{return;}
 }
+// Same authenticated slot, same immediate successor, byte-identical snapshot.
+// Never turn an old tab, a delete or a different inventory into an ACK.
+export function sameReceipt(row,body){
+ return body.data!==null&&row?.rev===body.rev+1&&row.data===body.data;
+}
+export function validSeals(old,next){
+ const keys=next.nineSeals??[];
+ if(!Array.isArray(keys)||keys.length>250||keys.length&&(!Number.isSafeInteger(next.maxFloor)||next.maxFloor<2)||new Set(keys).size!==keys.length||
+    keys.some(k=>typeof k!=='string'||!/^[1-9]\d{0,2}$/.test(k)||+k<2||+k>250||+k>Number(next.maxFloor||0)))return false;
+ const prior=old?.nineSeals||[];
+ if(!Array.isArray(prior)||prior.some(k=>!keys.includes(k)))return false;
+ // One inventory object can only represent one reward in a snapshot.
+ if(!keys.length)return true;
+ if(!Array.isArray(next.inv)||!Array.isArray(next.stash))return false;
+ const seen=new Set();
+ for(const item of [...next.inv,...next.stash,...Object.values(next.eq||{})]){
+  if(!item?.nineGrant)continue;
+  const id=item.nineGrant;
+  if(typeof id!=='string'||id.length>64||seen.has(id))return false;
+  const prefix=String(next.createdAt||0)+'/';
+  if(id.startsWith(prefix)&&!keys.includes(id.slice(prefix.length)))return false;
+  seen.add(id);
+ }
+ return true;
+}
 export function createSavesWorker(identify=identity){return {async fetch(req,env){
  const url=new URL(req.url);
  const user=await identify(req,env);if(!user)return response({error:'unauthenticated'},401);
@@ -56,10 +81,21 @@ export function createSavesWorker(identify=identity){return {async fetch(req,env
   if(!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||''))return response({error:'type'},415);
   const data=await boundedJson(req);
   if(!data||!Number.isSafeInteger(data.rev)||data.rev<0||!(data.data===null||typeof data.data==='string'))return response({error:'invalid_save'},400);
-  if(data.data!==null){const save=JSON.parse(data.data);if(!save||Array.isArray(save)||typeof save!=='object')return response({error:'invalid_save'},400);}
+  if(data.data!==null){
+   let save;try{save=JSON.parse(data.data);}catch{return response({error:'invalid_save'},400);}
+   if(!save||Array.isArray(save)||typeof save!=='object')return response({error:'invalid_save'},400);
+   const old=await db.prepare('SELECT rev,data FROM save_slots WHERE account_id=? AND slot=?').bind(user.sub,slot).first();
+   if(sameReceipt(old,data))return response({rev:old.rev});
+   if((old?.rev||0)!==data.rev)return response({error:'conflict'},409);
+   if(!validSeals(old?.data?JSON.parse(old.data):null,save))return response({error:'invalid_seals'},409);
+  }
   const r=data.rev===0?await db.prepare('INSERT INTO save_slots(account_id,slot,rev,data) VALUES(?,?,1,?) ON CONFLICT DO NOTHING').bind(user.sub,slot,data.data).run():await db.prepare('UPDATE save_slots SET rev=rev+1,data=?,updated_at=unixepoch() WHERE account_id=? AND slot=? AND rev=?').bind(data.data,user.sub,slot,data.rev).run();
   if(!r.success)return response({error:'unavailable'},503);
-  if(r.meta.changes!==1)return response({error:'conflict'},409);
+  if(r.meta.changes!==1){
+   const winner=await db.prepare('SELECT rev,data FROM save_slots WHERE account_id=? AND slot=?').bind(user.sub,slot).first();
+   if(sameReceipt(winner,data))return response({rev:winner.rev});
+   return response({error:'conflict'},409);
+  }
   return response({rev:data.rev+1});
  }catch{return response({error:'unavailable'},503);}
 }};;}
