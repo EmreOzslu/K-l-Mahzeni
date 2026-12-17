@@ -74,3 +74,9 @@ Sabit sürüm sayfası 200 ve eski indirme URL’si 302 döndürdü; CDN bağlan
 - Ana dal ve canlı web/APK bu turda değiştirilmedi.
 
 [Açık demo ve tarayıcı ek doğrulaması](https://github.com/EmreOzslu/K-l-Mahzeni/commit/722d9d6351087f4ffb24efb1684ba56973830a5b): 15 atlasın ham RGBA’sı eşit, fakat Chromium 151 Canvas kompozit piksel eşitliği geçmedi. **WebP oyuna alınmadı.** Aynı PNG yolu açık webde bulunsa da 556 tekrar-deneme satırı açık demo HTML’inde yok; doğal oyuncu etkisi henüz doğrulanmadı.
+
+## 17 Aralık 23.06 · Açık demo ikon toparlanması
+
+Canlı demo HTML’inin yerel kopyası ve tam oyun derlemesi (`111d556`), 851×393/DPR2 Chromium: Çanta açıkken Zincir Zırh atlasına tek geçici 404 uygulandı. İlk açılışta iki sürümde de yedek çizim kaldı. 1,5 saniyeyi aştıktan sonra çantayı yeniden açınca mevcut demo **1 toplam istekle** yedekte kaldı, tam oyun ve [paket adayı](https://github.com/EmreOzslu/K-l-Mahzeni/commit/4852ff05e964fac967d9c02e5f3327e1f5f6cde2) **2 toplam istekle** doğru 556 kesitini geri getirdi. Kapalı çantada ve erken açılışta ek istek yok. Yanındaki kılıç ve eşya kayıtları aynı. Adayın 556 modülü test edilen HTML ile paketleyicinin çıktısında birebir eşleşti.
+
+Paketleyici sadece 556’nın yükleme bloğunu kamu derlemesinde eşliyor. Üretilmiş `demo/index.html` dosyasına, form/erişim akışına, PNG setine veya beta derleyicisine dokunulmadı. 5 paketleme ve 5 Node regresyonu geçti. Gerçek demo allowlist paketleme ve ayrı beta assemble yerelde çalıştı. Ana dal/canlı değişmedi; fiziksel telefon testi yok. İki gerçek önizleme sahnesi ayrıca giriş gerektirmeyen yerel HTML olarak Emre’ye teslim edildi.
