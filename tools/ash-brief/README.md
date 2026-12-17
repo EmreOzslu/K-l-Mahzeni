@@ -26,6 +26,8 @@ node tools/ash-brief/cli.cjs "Mahzende yavaş yürüyünce adım aralığı uzas
 
 Uzun isteklerde sonraki açık iş adımları, özgün metin ve sıra korunarak fişe eklenir. Koruma maddeleri ayrı kalır. En fazla sekiz devam maddesi gösterilir; kısaltma varsa fiş ham metni kontrol etmeni ister.
 
+Test, kota veya onaya bağlanan ana dal ve yayın istekleri hemen yapılacak iş gibi işaretlenmez. Görev fişi önkoşulu hatırlatır; sonucu kendi doğrulamaz.
+
 Bir kuralın kaydı: **sabit kimlik · Türkçe eşleşme · uygulama notu · ilk okuma yolu · test adayı**. Yeni kuralı mevcut aileye ekle; var olan kimlikleri yeniden numaralandırma. Kullanıcı ifadesi ve beklenen sonuç değişirse regresyon örneğini de güncelle.
 
 ## Fişi nasıl kullanmalı?
