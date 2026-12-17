@@ -194,7 +194,8 @@
         "tools/perf101/mocap_skin455.cjs",
         "docs/ACIK_ARAC_KABUL.md",
         "src/js/x/632_kare_olcum.js",
-        "tools/perf101/kare632_isolation.cjs"
+        "tools/perf101/kare632_isolation.cjs",
+        "tools/perf101/mocap_skill_web.py"
       ]
     },
     "DOT-ASH-RELEASE-AUDIT": {
