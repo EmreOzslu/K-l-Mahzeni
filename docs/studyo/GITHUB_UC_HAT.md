@@ -18,3 +18,13 @@ Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutlar�
 | [KhronosGroup/glTF-Blender-IO](https://github.com/KhronosGroup/glTF-Blender-IO#continuous-integration-tests) · Apache-2.0 | Örnek aksesuarı dışa aktar, glTF’i doğrula, kemik/yuva, ölçek, bind matrisi, malzeme ve üç r147 referans karesini karşılaştır. Kasıtlı pelvis ya da bind bozulması testi düşürmeli. | Blender eklentisini fork etme, yeni formatları topluca oyuna alma veya mevcut animasyonu/kollizyonu değiştirerek testi geçme. |
 
 Dallar birbirinden bağımsızdır. Raporda **aday**, **doğrulandı**, **reddedildi** ve **yayında** farklı durumlar olarak kaydedilir. Bu turda ana dal veya canlı sürüm değişmedi.
+
+## 17 Aralık · İkinci tur doğrulama
+
+| Hat | Kanıt | Sonraki adım |
+| --- | --- | --- |
+| Ash Engine | [f42d110](https://github.com/EmreOzslu/K-l-Mahzeni/commit/f42d11057955e2109e634ff0e46d025c713500d5): Devam maddelerinin görev fişinde korunması 2/14 → 14/14. 100 tetik, 24 temel ve 19 karma örnek ile çevrimdışı derleme geçti. | Bu ölçüm model hızını veya genel doğruluğu temsil etmez. Yeni örnekler korunur. |
+| Mocap/rig | [5b22c7b](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5b22c7b7b532488f756185212bb4668ee75beee6): 2 gerçek GLB, 17 sınıfa özgü klip kaydı (16 kaynak hareket), 119 poz. Kök ve dokuz alt gövde kemiği sabit; Şövalye bot manşetinde en çok 0,000829 sahne birimi sapma, Cadı’da sıfır. | Görsel oyun içi kabul, gerçek beceri tetikleri ve fiziksel performans ayrı. |
+| APK | Yerel sahte GitHub CLI ile dört senaryo: yeni yükleme başarısızsa mevcut akış önceki paketi kaldırmış olabiliyor; benzersiz sürüm etiketi eskiyi korudu ve yayın etiketini derlenen commit’e bağladı. [GitHub CLI](https://cli.github.com/manual/gh_release_create). | Sabit apk-latest bağlantısını bozmayan geçiş, APK/AAB eşleşmesi ve gerçek cihaz yükseltmesi doğrulanmadan workflow değiştirilmez. |
+
+Bu teslim yalnız görev/test dallarına ve bakım raporuna aittir. Ana dal veya canlı yayın değiştirilmedi.
