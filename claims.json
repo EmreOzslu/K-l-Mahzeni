@@ -224,7 +224,9 @@
       "paths": [
         "docs/ash-studio",
         "tools/ash-integration",
-        ".github/workflows/ash-integration.yml"
+        ".github/workflows/ash-integration.yml",
+        "README.md",
+        "README.tr.md"
       ]
     }
   },
