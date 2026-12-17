@@ -1,6 +1,6 @@
 // Ash Engine Brief: static, local routing. No shell/network/storage side effects.
 const AshBrief = (() => {
- const MAX=12000;
+ const MAX=12000, MAX_CLAUSE=225, MAX_FOLLOW_UPS=8;
  const F={INTENT:"İş türü",SCOPE:"Kapsam",FRONTEND:"Arayüz",COMBAT:"Oynanış",MEDIA:"Sanat ve ses",PERF:"Performans",BACKEND:"Sunucu",QA:"Doğrulama",DELIVER:"Teslim",SPECS:"Kısıtlar"};
  const norm=s=>s.toLocaleLowerCase('tr-TR').normalize('NFKD').replace(/\p{M}/gu,'').replace(/ı/g,'i').replace(/[^a-z0-9%]+/g,' ').trim().replace(/\s+/g,' ');
  const uniq=x=>[...new Set(x)];
@@ -85,21 +85,24 @@ const AshBrief = (() => {
    const priorities=[...files,...routes.map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
    const tests=uniq(routes.map(m=>m.test).filter(Boolean)).filter(exists).slice(0,6);
-   const unresolved=[];
+   const continuations=flags.stop?[]:uniq(parts.slice(1).filter(p=>!guarded(routeTerms(p))));
+    const followUps=continuations.slice(0,MAX_FOLLOW_UPS).map(p=>p.length>MAX_CLAUSE?p.slice(0,MAX_CLAUSE-1)+'…':p);
+    const unresolved=[];
+    if(continuations.length>MAX_FOLLOW_UPS||continuations.slice(0,MAX_FOLLOW_UPS).some(p=>p.length>MAX_CLAUSE))unresolved.push('İsteğin bazı devam maddeleri kısaltıldı; ham metni kontrol et.');
    if(!selected.length&&!flags.stop)unresolved.push('Dosya eşleşmesi yok. İlk adım: kx ile dar simge/desen araması veya konuşmadaki son işi bulma.');
    if(matched.some(m=>m.guard&&!m.positive&&m.path))unresolved.push('Korunan alan tek başına aktif değişiklik rotası değildir.');
    if(contradictory)unresolved.push('Aynı teslim hedefi için hem izin hem yasak var; yasak önceliklidir.');
    if(codes.length)unresolved.push('İş kodlarını önce plan.py bak ile doğrula.');
    if(flags.stop)unresolved.push('Uygulama önerilerini durdur; mevcut adımın durumunu doğrula.');
    const visible=matched.map(m=>({id:m.id,group:F[m.group],evidence:[...m.hits],note:m.note,protectedOnly:m.guard&&!m.positive}));
-   return {schemaVersion:1,mode,summary:parts[0].slice(0,225),flags,guards:uniq(guards).slice(0,12),numeric,codes,files:flags.stop?[]:selected,tests:flags.stop?[]:tests,unresolved,matched:visible,stats:{modules:rules.length,matched:visible.length,pathsVerified:verified!==null}};
+   return {schemaVersion:1,mode,summary:(parts[0]||text).slice(0,MAX_CLAUSE),followUps,flags,guards:uniq(guards).slice(0,12),numeric,codes,files:flags.stop?[]:selected,tests:flags.stop?[]:tests,unresolved,matched:visible,stats:{modules:rules.length,matched:visible.length,pathsVerified:verified!==null}};
   }
   return {route,modules:()=>rules.map(m=>({...m,terms:[...m.terms]}))};
  }
  function brief(o){
   const list=(label,items)=>items.length?label+'\n'+items.map(v=>'- '+v).join('\n')+'\n\n':'';
   return '# Ash Engine · Görev fişi\n\nİş: '+o.summary+'\nMod: '+o.mode+'\n\n'+
-    list('Korunacak / yapılmayacak',o.guards)+list('Ölçüler ve süreler',o.numeric)+list('İş kodları',o.codes)+
+    list('İsteğin devamı (ham metinden, sırayla)',o.followUps||[])+list('Korunacak / yapılmayacak',o.guards)+list('Ölçüler ve süreler',o.numeric)+list('İş kodları',o.codes)+
     list(o.stats.pathsVerified?'Doğrulanmış ilk okuma yolları':'Aday ilk okuma yolları',o.files)+list('Test adayları',o.tests)+
     list('İşe bağlı kurallar',o.matched.filter(m=>!m.protectedOnly).slice(0,12).map(m=>m.id+' · '+m.note))+
     list('Önce çözülmesi gerekenler',o.unresolved)+

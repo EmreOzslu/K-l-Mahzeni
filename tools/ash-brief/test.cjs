@@ -83,6 +83,37 @@ function checkCompound(r,wants,guard){
 for(const [prompt,wants,guard] of compound)assert.ok(checkCompound(e.route(prompt),wants,guard),prompt);
 console.log('PASS: '+compound.length+' compound permission and routing prompts.');
 
+const heldOut=[
+['Açık repo örneklerini ara. Ash Engine modüllerine bak. Bakım rehberini ayrı dalda toparla.',['Ash Engine modüllerine bak','Bakım rehberini ayrı dalda toparla']],
+['Önce beş madde çıkar; ardından kusurları düzelt; son olarak test sonucunu README’ye ekle.',['ardından kusurları düzelt','son olarak test sonucunu README’ye ekle']],
+['Boss kapılarını ayrı test et. Cadı ve şövalye ile ilk beş mahzeni dene. Raporu iki sınıf için ayrı yaz.',['Cadı ve şövalye ile ilk beş mahzeni dene','Raporu iki sınıf için ayrı yaz']],
+['Doku boyutunu ölç. Normal haritasını ayrı karşılaştır. Telefon FPS’ini ölçmediysen öyle belirt.',['Normal haritasını ayrı karşılaştır','Telefon FPS’ini ölçmediysen öyle belirt']],
+['Önce bir görsel göster. Karakter siluetini koru. Onaydan sonra pelerini kısalt.',['Onaydan sonra pelerini kısalt'],'Karakter siluetini koru'],
+['Cadının asası daha kuvvetli olsun. Mana kullanımını ayrı yaz. Sonra şövalyenin gürzünü test et.',['Mana kullanımını ayrı yaz','Sonra şövalyenin gürzünü test et']],
+['İlk iki mahzeni otomatik test et. Bulut kaydını yerelde ayrı doğrula. Gerçek hesapları değiştirme.',['Bulut kaydını yerelde ayrı doğrula'],'Gerçek hesapları değiştirme'],
+['Kare süresini p95 olarak raporla. Saydam çizimlere ayrı bak. Çıktıyı üç satıra indir.',['Saydam çizimlere ayrı bak','Çıktıyı üç satıra indir']],
+['Repo ağacını sadeleştir. Dosya yollarını önce doğrula. Git geçmişini değiştirme.',['Dosya yollarını önce doğrula'],'Git geçmişini değiştirme'],
+['İsteği modüllere ayır. Uygulama çevrimdışı kalsın. Bu tur sadece benchmark sonuçlarını göster.',['Uygulama çevrimdışı kalsın','Bu tur sadece benchmark sonuçlarını göster']],
+['README’yi kısalt. Düzenlenen araçları iki sütunda listele. Sonuna elle doğrulama komutunu koy.',['Düzenlenen araçları iki sütunda listele','Sonuna elle doğrulama komutunu koy']],
+['Kare testine bak.\nGölgeyi de ayrı ölç.\nSıradaki adımı tek cümlede söyle.',['Gölgeyi de ayrı ölç','Sıradaki adımı tek cümlede söyle']],
+['Mobilden ayarları düzelt.',[]],
+['Dur. Pelerin testi yap. Sonra raporu yeniden yaz.',[],null,['Pelerin testi yap','Sonra raporu yeniden yaz']]
+];
+for(const [raw,expected,guard,forbidden] of heldOut){
+  const result=e.route(raw),markdown=core.brief(result);
+  assert.deepEqual(result.followUps,expected,raw);
+  for(const piece of expected)assert.ok(markdown.includes(piece),raw);
+  if(guard)assert.ok(result.guards.includes(guard)&&!result.followUps.includes(guard),raw);
+  for(const piece of forbidden||[])assert.ok(!markdown.includes(piece),raw);
+}
+const longFollowUps=e.route('Raporu yaz. '+Array.from({length:12},(_,i)=>i+' ayrı maddeyi incele '+(i===0?'x'.repeat(250):'')+'.').join(' '));
+assert.equal(longFollowUps.followUps.length,8);
+assert.equal(longFollowUps.followUps[0].length,225);
+assert.ok(longFollowUps.followUps[0].endsWith('…'));
+assert.ok(longFollowUps.unresolved.some(x=>x.includes('kısaltıldı')));
+assert.equal(e.route('!!!').summary,'!!!');
+console.log('PASS: '+heldOut.length+' held-out Turkish follow-up requests.');
+
 const start=performance.now();for(let i=0;i<6000;i++)e.route(examples[i%examples.length][0]);
 console.log('PASS: 100 module triggers, '+examples.length+' regression prompts and bounded local output.');
 console.log('Local router benchmark: '+((performance.now()-start)/6000).toFixed(3)+' ms/prompt (not ChatGPT response time).');

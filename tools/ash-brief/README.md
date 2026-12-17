@@ -24,6 +24,8 @@ node tools/ash-brief/cli.cjs "Mahzende yavaş yürüyünce adım aralığı uzas
 | Arayüz ve çevrimdışı paketleme | [app.html](app.html), [ui.js](ui.js), [build.cjs](build.cjs) |
 | Kural ve regresyon testleri | [test.cjs](test.cjs) |
 
+Uzun isteklerde sonraki açık iş adımları, özgün metin ve sıra korunarak fişe eklenir. Koruma maddeleri ayrı kalır. En fazla sekiz devam maddesi gösterilir; kısaltma varsa fiş ham metni kontrol etmeni ister.
+
 Bir kuralın kaydı: **sabit kimlik · Türkçe eşleşme · uygulama notu · ilk okuma yolu · test adayı**. Yeni kuralı mevcut aileye ekle; var olan kimlikleri yeniden numaralandırma. Kullanıcı ifadesi ve beklenen sonuç değişirse regresyon örneğini de güncelle.
 
 ## Fişi nasıl kullanmalı?
