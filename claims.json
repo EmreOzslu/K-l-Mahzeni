@@ -128,6 +128,16 @@
       ],
       "id": "6291712a75ab4c459efc1a28320be9f",
       "base": "852240fe243e435f32e9f0a9b0cba8cde90e5814"
+    },
+    "DOT-BESTIYAR-636": {
+      "agent": "codex",
+      "base": "0b9b2d7d3d854a7a3d6b6b7b081dc073872e425d",
+      "branch": "codex/bestiyar-kontrast636",
+      "id": "dot-bestiyar-kontrast636-20261217",
+      "paths": [
+        "src/js/x/635_bestiyar_modelleri.js",
+        "tools/tests/bestiyar635.cjs"
+      ]
     }
   },
   "version": 1
