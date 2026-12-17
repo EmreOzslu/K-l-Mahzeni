@@ -138,6 +138,18 @@
         "src/js/x/635_bestiyar_modelleri.js",
         "tools/tests/bestiyar635.cjs"
       ]
+    },
+    "DOT-HUD-636": {
+      "agent": "codex",
+      "base": "0b9b2d7d3d854a7a3d6b6b7b081dc073872e425d",
+      "branch": "codex/mobil-panel-hud636",
+      "id": "dot-hud-panel-636-20261217",
+      "paths": [
+        "src/js/x/636_hud_panel_atolye.js",
+        "src/css/636_hud_panel_atolye.css",
+        "tools/tests/hud_panel636_web.py",
+        "docs/qa/mobil-hud-arastirma636.md"
+      ]
     }
   },
   "version": 1
