@@ -90,3 +90,9 @@ Paketleyici sadece 556’nın yükleme bloğunu kamu derlemesinde eşliyor. Üre
 | Depo bakımı | Ash Studio ana dal c0119a4 için [AshIntegration](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50148805509), [derleme](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50148805630) ve [web](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50148805560) sonuçları başarılı. | Açık demo ikon düzeltmesi ve Android yayın denetimi ayrı bakım dalında; Studio yayını bunları içermez. Yeni APK çalıştırılmadı. |
 
 Bu turda ana dal, canlı ayarlar ve varlık dosyaları değişmedi.
+
+## 18 Aralık 00.45 · Üç hat
+
+- **Açık araç:** Ash580, Heavy589 ve Live583 için depodaki kaynak notlarıyla iki yerel paket yeniden kuruldu. Paket başına yalnız üç CREDITS.md farkı (toplam 5.370 B); mevcut HTML, erişim akışı, varlıklar ve sesler bayt düzeyinde aynı. Bu, yalnız üç metin dosyasının taşıma adayı; eski müziklerin kullanım hakkı denetlenmiş sayılmaz.
+- **Ash Engine:** [“Sadece planı hazırla” ve “ana dala geçme” regresyonları](https://github.com/EmreOzslu/K-l-Mahzeni/commit/d876cbc58679b538ede2356fd64786d428e8649f) için yedi yeni test ve mevcut testler geçti. Olumlu “planı hazırla ve pushla” ile “ana dala al ve yayınla” korunuyor. Bu karar özeti herhangi bir Git yetkisi vermez.
+- **Bakım:** Gerçek açık demo paketleyicisi ve gerçek kapalı beta assemble yolu ayrı A/B denendi. Beta listesi 1.377 → 1.380; iki kalıcı manifest mevcut sekiz dosyalık bakım iddiasının kapsamına girmediği için bu turda yazılmadı. Sonraki adım iki manifest için ayrı kapsam ve paket kontrolleri. Ana dal ve canlı dağıtım değişmedi.
