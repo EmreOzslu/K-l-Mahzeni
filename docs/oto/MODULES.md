@@ -682,3 +682,4 @@
 | `x/634_darbe_boyut.js` | Düşman tepkisinde root/body ölçeği dövüşe ait kalır; yalnız eski sıkışma zamanlayıcısı atlanır. | 0 |
 | `x/635_bestiyar_modelleri.js` | Bestiyar prototipi: yalnız üç normal türün görünümü. Mevcut iskelet/animasyon korunur. | 94 |
 | `x/636_hud_panel_atolye.js` | 636 · Mobile surface polish only. Protected HUD and touch inputs are not queried or mutated. | 1 |
+| `x/637_canta_karar.js` | 637 · Mobil çantada karar özeti ve kuşanma şeridi; mevcut stat/işlem motorunu kullanır. | 3 |

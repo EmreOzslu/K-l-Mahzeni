@@ -3706,6 +3706,71 @@ body:has(#boonO:not(.hide)) #dly5,body:has(#rcO:not(.hide)) #dly5,body:has(#dead
  }
 }
 
+/* 637 · Decision panel only; no HUD, graphics, account or combat controls. */
+@media(pointer:coarse){
+ html body #panel#panel[data-ui636="inv"] #pBody .item637 #tip:has(>.read637){
+  --px637:calc(1px / var(--pz,1));min-width:0;
+ }
+ html body #panel#panel[data-ui636="inv"] #pBody .item637 :is(.delta637,.rule637){
+  margin:calc(6 * var(--px637)) 0;padding:calc(6 * var(--px637)) calc(8 * var(--px637));
+  border:1px solid #81674a;background:#292016;color:#f8e6c9;border-radius:3px;
+ }
+ html body #panel#panel[data-ui636="inv"] .delta637 h4{
+  font:650 calc(13 * var(--px637))/1.2 var(--ft76,Cinzel),serif!important;
+  letter-spacing:.01em;margin:0 0 4px;color:#f4d4a1;
+ }
+ html body #panel#panel[data-ui636="inv"] .deltaList637{margin:0;padding:0;list-style:none}
+ html body #panel#panel[data-ui636="inv"] .deltaList637>li{
+  display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:2px 0;
+  color:#f1e2cd;font:550 calc(12 * var(--px637))/1.3 system-ui,sans-serif!important;
+ }
+ html body #panel#panel[data-ui636="inv"] .deltaList637 strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+ html body #panel#panel[data-ui636="inv"] .deltaList637 .gain637 strong{color:#b1e4c1}
+ html body #panel#panel[data-ui636="inv"] .deltaList637 .loss637 strong{color:#ffc1ac}
+ html body #panel#panel[data-ui636="inv"] .fold637>summary{
+  min-height:calc(45 * var(--px637));align-content:center;color:#efd2a3;cursor:pointer;
+ }
+ html body #panel#panel[data-ui636="inv"] #tip>.act637{
+  display:flex;flex-wrap:wrap;gap:4px;justify-content:stretch;
+  background:#231910;border-top:1px solid #98764f;padding:calc(5 * var(--px637)) 0 0;
+ }
+ html body #panel#panel[data-ui636="inv"] #tip>.act637>button{
+  flex:1;min-height:calc(45 * var(--px637))!important;min-width:calc(45 * var(--px637))!important;
+  padding-inline:calc(6 * var(--px637));font-size:calc(13 * var(--px637))!important;
+ }
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:540px){
+ html body.duz593 #panel#panel[data-ui636="inv"] #pBody .inv5>.tipw.item637:has(#tip>.read637){
+  --px637:calc(1px / var(--pz,1));display:grid!important;grid-template-rows:auto minmax(0,1fr);
+  overflow:hidden!important;align-items:stretch;padding:calc(5 * var(--px637))!important;
+  position:fixed!important;top:calc((max(10px,env(safe-area-inset-top)) + 45px) / var(--pz,1))!important;
+  right:calc((max(10px,env(safe-area-inset-right)) + 9px) / var(--pz,1))!important;
+  bottom:calc((max(10px,env(safe-area-inset-bottom)) + 4px) / var(--pz,1))!important;
+  max-height:none!important;height:auto!important;z-index:8;
+ }
+ html body.duz593 #panel#panel[data-ui636="inv"] .item637:has(#tip>.read637)>.x593{
+  position:absolute!important;top:0;right:0;z-index:3;background:#21160f;border:1px solid #70573c;
+ }
+ html body.duz593 #panel#panel[data-ui636="inv"] #pBody .inv5>.tipw.item637:has(#tip>.read637)>.invHead615{
+  margin:0;min-height:calc(37 * var(--px637));padding:calc(7 * var(--px637)) calc(44 * var(--px637)) calc(3 * var(--px637)) calc(3 * var(--px637));
+ }
+ html body.duz593 #panel#panel[data-ui636="inv"] #pBody .inv5>.tipw.item637 #tip:has(>.read637){
+  margin:0;display:grid!important;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:hidden;
+ }
+ html body.duz593 #panel#panel[data-ui636="inv"] #tip>.read637{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+}
+
+@media(pointer:coarse) and (orientation:landscape) and (min-height:541px){
+ html body.duz593 #panel#panel[data-ui636="inv"] #pBody .inv5>.tipw.item637:has(#tip>.read637){
+  display:grid!important;grid-template-rows:auto minmax(0,1fr);
+  min-height:0;overflow:hidden!important;align-items:stretch;
+ }
+ html body.duz593 #panel#panel[data-ui636="inv"] #pBody .inv5>.tipw.item637 #tip:has(>.read637){
+  margin:0;display:grid!important;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:hidden;
+ }
+ html body.duz593 #panel#panel[data-ui636="inv"] #tip>.read637{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+}
+
 /* INIS63 · sözleşme düğmesi (yalnız kale), sözleşme penceresi, Sigvald paneli */
 #ct63{position:fixed;left:12px;top:150px;z-index:12;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 9px;border-radius:10px;border:1px solid #6a5034;background:linear-gradient(180deg,#24180e,#120c07);color:#e8d2ac;font:700 13px inherit;letter-spacing:.02em;box-shadow:0 2px 8px #0008;cursor:pointer}
 #ct63 i{font-style:normal;font-size:16px}
@@ -76192,6 +76257,81 @@ queueMicrotask(()=>{
    panel.removeAttribute('role');panel.removeAttribute('aria-labelledby');
    tabs.removeAttribute('role');tabs.removeAttribute('aria-label');
   }
+  return result;
+ };
+});
+
+/* 637 · Mobil çantada karar özeti ve kuşanma şeridi; mevcut stat/işlem motorunu kullanır. */
+queueMicrotask(()=>{
+ const body=document.getElementById('pBody'),touch=matchMedia('(pointer:coarse)');
+ if(!body)return;
+ const prev=renderPanel, tr=T16;let previousItem=null;
+ const make=(name,cls,text)=>{const n=document.createElement(name);n.className=cls;if(text)n.textContent=text;return n;};
+ const bagMode=()=>PANEL==='inv'&&touch.matches&&SET.duzen593!==false&&!!P;
+ function summary(tip){
+  const cmp=tip.querySelector(':scope>.cmpStats');
+  if(!cmp||cmp.querySelector('table'))return;
+  const rows=Array.from(cmp.children).map((row,i)=>{
+   const [label,values,diff]=row.children;
+   if(!label||!values||!diff||diff.tagName!=='B')return null;
+   const text=diff.textContent.trim(),delta=parseFloat(text.replace('−','-').replace(',','.'));
+   const start=parseFloat(values.textContent.replace(',','.'));
+   if(!Number.isFinite(delta)||!delta)return null;
+   return {label:label.textContent,diff:text,score:Math.abs(delta)/Math.max(10,Math.abs(start)||0),loss:delta<0,i};
+  }).filter(Boolean).sort((a,b)=>b.score-a.score||a.i-b.i);
+  if(!rows.length)return;
+  let top=rows.slice(0,3);const loss=rows.find(r=>r.loss);
+  if(loss&&!top.some(r=>r.loss))top=[...top.slice(0,2),loss];
+  const block=make('section','delta637'),list=make('ul','deltaList637');
+  block.append(make('h4','',tr('Kuşanırsan','If equipped')),list);
+  for(const r of top){
+   const entry=make('li',r.loss?'loss637':'gain637');
+   entry.append(make('span','',r.label),make('strong','',r.diff));list.append(entry);
+  }
+  tip.querySelector(':scope>.tih')?.after(block);
+  const fold=make('details','fold637');
+  fold.append(make('summary','',tr('Tüm farklar','All differences')+' ('+rows.length+')'));
+  cmp.before(fold);fold.append(cmp);
+ }
+ function decorate(tip,old){
+  if(!tip||tip.querySelector('.tip0')||!SEL?.it||tip.querySelector('.read637'))return;
+  const it=SEL.it;
+  if(SEL.src==='inv'&&it.kind==='gear'){
+   if(it.unid||it.cls&&it.cls!==P.cls){
+    const txt=it.unid?tr('Kuşanmak için önce eşyayı tanımla.','Identify this item before equipping it.'):
+     tr('Gerekli sınıf: ','Required class: ')+(CLASSES[it.cls]?.n||it.cls);
+    tip.querySelector(':scope>.tih')?.after(make('p','rule637',txt));
+   }else summary(tip);
+  }
+  const source=tip.querySelector(':scope>.acts'),buttons=source?[...source.querySelectorAll('button[data-act^="eq:"],button[data-act="charm"],button[data-act="uneq"],button[data-act="unch"]')]:[];
+  const read=make('div','read637');read.tabIndex=0;
+  read.setAttribute('aria-label',tr('Eşya bilgisi','Item information'));
+  const bar=buttons.length?make('div','act637'):null;
+  if(bar)bar.append(...buttons);
+  for(const n of [...tip.children]){if(n===source&&!n.childElementCount){n.remove();continue;}read.append(n);}
+  tip.append(read);if(bar)tip.append(bar);
+  const pane=tip.closest('.tipw');if(pane)pane.classList.add('item637');
+  if(old?.item===it){
+   const f=read.querySelector('.fold637');if(f&&old.fold)f.open=true;
+   read.scrollTop=old.read;
+  }
+ }
+ renderPanel=function(){
+  const yes=bagMode(),old=(!yes?null:{
+   owner:P,filter:ITAB,item:previousItem,
+   list:body.querySelector('.bagw')?.scrollTop||0,body:body.scrollTop,
+   read:body.querySelector('.read637')?.scrollTop||0,fold:!!body.querySelector('details.fold637[open]')
+  });
+  const result=prev.apply(this,arguments);
+  if(yes&&bagMode()){
+   decorate(body.querySelector('.inv5>.tipw #tip'),old);
+   // Preserve bag position while examining or equipping within the same filter.
+   if(old.owner===P&&old.filter===ITAB&&body.dataset.lastTab637===ITAB){
+    const list=body.querySelector('.bagw');if(list)list.scrollTop=old.list;
+    if(body.scrollTop!==old.body)body.scrollTop=old.body;
+   }
+   body.dataset.lastTab637=ITAB;previousItem=SEL?.it||null;
+  }else {delete body.dataset.lastTab637;previousItem=null;}
   return result;
  };
 });
