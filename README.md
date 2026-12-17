@@ -7,7 +7,7 @@
 
 <p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
 
-<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="docs/wiki/">World wiki</a></p>
+<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/ash-studio/README.md">Ash Studio</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="docs/wiki/">World wiki</a></p>
 
 <p align="center"><img src="docs/readme/ozet-en.png" width="100%" alt="250 floors across 50 realms · 8 classes and 48 ascension paths · parties of four and the Ash Arena · browser and Android, with touch, keyboard and gamepad."></p>
 
@@ -17,7 +17,13 @@
 - **[Owner preview](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: separate, private preview for the owner.
 - **[Public demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: the first two dungeons are open without an account. Finish the second dungeon to request access by email in the game.
 - **[Approval dashboard](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: the owner manages tester access and can revoke it without deleting saves.
-- **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop, wiki and Android releases link to the private repository and require repository access.
+- **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop and wiki have separate documentation; the Android package is linked above.
+
+## Ash Studio
+
+[Studio index](docs/ash-studio/README.md) · [Asset and decision catalog](docs/ash-studio/registry.json) · [Agent integration](tools/ash-integration/README.md)
+
+Game runtime, studio tools and releases stay separate. Start with the index, and use the existing file claims for parallel work.
 
 ## AshEngine
 

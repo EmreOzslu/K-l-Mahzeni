@@ -7,7 +7,7 @@
 
 <p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
 
-<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a> &nbsp;·&nbsp; <a href="docs/wiki/">Dünya vikisi</a></p>
+<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/ash-studio/README.md">Ash Studio</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a> &nbsp;·&nbsp; <a href="docs/wiki/">Dünya vikisi</a></p>
 
 <p align="center"><img src="docs/readme/ozet-tr.png" width="100%" alt="50 diyara yayılan 250 kat · 8 sınıf ve 48 yükseliş yolu · dört kişilik parti ve Kül Arenası · tarayıcı ve Android; dokunmatik ekran, klavye ve kumanda."></p>
 
@@ -17,7 +17,13 @@
 - **[Sahip önizlemesi](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: oyun sahibine özel, ayrı önizleme.
 - **[Herkese açık demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: ilk iki mahzen hesap açmadan oynanır. İkinciyi bitirince oyun içinden e-posta ile erişim istenir.
 - **[Onay paneli](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: oyun sahibi testçi izinlerini yönetir; erişimi kaldırmak kayıtları silmez.
-- **[Yayın raporu ve ajan devir notu](docs/WEB_RELEASE.md)**: dağıtım, yetkiler, testler ve bilinen sınırlar. Eski GitHub Pages kapalı. Atölye, viki ve Android sürümü bağlantıları gizli depoya gider ve depo erişimi ister.
+- **[Yayın raporu ve ajan devir notu](docs/WEB_RELEASE.md)**: dağıtım, yetkiler, testler ve bilinen sınırlar. Eski GitHub Pages kapalı. Atölye ve viki ayrı belgelenir; Android paketi yukarıda bağlantılıdır.
+
+## Ash Studio
+
+[Stüdyo dizini](docs/ash-studio/README.md) · [Varlık ve karar kataloğu](docs/ash-studio/registry.json) · [Ajan entegrasyonu](tools/ash-integration/README.md)
+
+Oyun, atölye ve yayın hattı birbirinden ayrı. Geliştirmeye dizinden başla; paralel işler mevcut dosya kilitleriyle ayrı dallarda yürür.
 
 ## Demir kafes
 

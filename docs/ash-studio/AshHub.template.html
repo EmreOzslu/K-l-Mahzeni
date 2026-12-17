@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AshHub · Ash Studio</title>
+<style>
+:root{color-scheme:dark;--back:#171412;--panel:#231e1a;--text:#f3ecdf;--muted:#c0b6a6;--gold:#f0bd81;--edge:#514133}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#382a21,var(--back) 53%);color:var(--text);font:16px/1.52 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:30px 16px 40px}header{margin-bottom:24px}.eyebrow{font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--gold)}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15;margin:5px 0 12px}h1{font-size:clamp(3rem,10vw,5.5rem)}h2{font-size:1.5rem}p{margin:.5rem 0;color:var(--muted)}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}button,input{border:1px solid var(--edge);background:var(--panel);color:var(--text);font:inherit;border-radius:8px;min-height:44px}button{padding:8px 13px;cursor:pointer}button[aria-pressed=true]{background:#5a3d2a;border-color:#a67549;color:#fff3e3}input{padding:8px 11px;width:100%}a{color:var(--gold);text-underline-offset:3px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:16px;min-width:0}.status{font-size:.77rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}.row{font-size:.89rem}.count{margin:10px 0}.small{font-size:.84rem;color:var(--muted)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}code{overflow-wrap:anywhere}footer{margin-top:24px}
+</style></head>
+<body><main><header><div class="eyebrow">Ash Studio · Atölye dizini / 01</div><h1>AshHub</h1><p>Oyunu açmadan işin nereye gittiğini, varlıkların nerede kullanıldığını ve hangi denemenin niye elendiğini gör.</p></header>
+<label for="find" class="eyebrow">Dizinde ara</label><input id="find" type="search" placeholder="Örnek: Kıyamet, lisans, ikon…">
+<nav class="bar" aria-label="Bölüm seç"><button data-tab="modules" aria-pressed="true">Modüller</button><button data-tab="assets" aria-pressed="false">Varlıklar</button><button data-tab="lessons" aria-pressed="false">Dersler</button></nav>
+<p class="count small" id="count" aria-live="polite"></p><div class="cards" id="cards"></div>
+<footer class="small">Mevcut: ayrı çıktısı var. Pilot: bu pakette kullanılabilir çekirdek. Plan: henüz kurulmadı. Katalog oyun dosyası, kayıt veya yayın yetkisi içermez.</footer>
+</main>
+<script id="data" type="application/json">__REGISTRY__</script>
+<script>
+const db=JSON.parse(document.querySelector('#data').textContent),cards=document.querySelector('#cards'), search=document.querySelector('#find');
+const labels={mevcut:'Mevcut',pilot:'Pilot',plan:'Plan',inceleme:'Hak incelemesi'};
+let active='modules';
+const put=(p,tag,s,cls)=>{const x=document.createElement(tag);x.textContent=s;if(cls)x.className=cls;p.append(x);return x;};
+const link=(p,u,t)=>{const attachment=db.files?.[u];if(attachment){
+ const x=put(p,'a',u.endsWith('.html')?'Önizlemeyi indir':'GDD’yi indir');
+ x.href='data:'+attachment.mime+';base64,'+attachment.data;x.download=u.split('/').at(-1);return;
+}if(!u||!/^(https:\/\/github\.com\/|artifacts\/)/.test(u))return;const x=put(p,'a',t);x.href=u;if(u.startsWith('https:'))x.rel='noopener noreferrer';};
+const render=()=>{
+ cards.replaceChildren();
+ const norm=x=>x.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
+ const q=norm(search.value.trim());
+ const rows=db[active].filter(x=>norm(Object.values(x).join(' ')).includes(q));
+ document.querySelector('#count').textContent=rows.length+' kayıt'+(q?' · arama sonucu':'');
+ for(const x of rows){
+  const c=put(cards,'article','','card');
+  put(c,'div',labels[x.state||x.rights]||(active==='lessons'?'Test notu':'Kayıt'),'status');
+  put(c,'h2',x.title||x.id);
+  if(active==='modules'){
+   put(c,'p',x.role);put(c,'p','Girdi: '+x.input,'row');put(c,'p','Çıktı: '+x.output,'row');link(c,x.link,'Aç ↗');
+  }else if(active==='assets'){
+   put(c,'p',x.type+' · '+x.usage);put(c,'p',x.rightsNote,'row');put(c,'code',x.id,'small');put(c,'p',x.bytes.toLocaleString('tr-TR')+' bayt','row');link(c,x.source,'Kaynağı aç ↗');
+  }else{
+   put(c,'p',x.decision);put(c,'p',x.evidence,'row');put(c,'p','Tekrar kullan: '+x.reuse,'row');link(c,x.link,'Kanıtı aç ↗');
+  }
+ }
+ if(!rows.length)put(cards,'p','Bu aramayla eşleşen kayıt yok.');
+};
+search.addEventListener('input',render);
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+ active=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));render();
+}));
+render();
+</script></body></html>
