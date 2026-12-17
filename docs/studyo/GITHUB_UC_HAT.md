@@ -80,3 +80,13 @@ Sabit sürüm sayfası 200 ve eski indirme URL’si 302 döndürdü; CDN bağlan
 Canlı demo HTML’inin yerel kopyası ve tam oyun derlemesi (`111d556`), 851×393/DPR2 Chromium: Çanta açıkken Zincir Zırh atlasına tek geçici 404 uygulandı. İlk açılışta iki sürümde de yedek çizim kaldı. 1,5 saniyeyi aştıktan sonra çantayı yeniden açınca mevcut demo **1 toplam istekle** yedekte kaldı, tam oyun ve [paket adayı](https://github.com/EmreOzslu/K-l-Mahzeni/commit/4852ff05e964fac967d9c02e5f3327e1f5f6cde2) **2 toplam istekle** doğru 556 kesitini geri getirdi. Kapalı çantada ve erken açılışta ek istek yok. Yanındaki kılıç ve eşya kayıtları aynı. Adayın 556 modülü test edilen HTML ile paketleyicinin çıktısında birebir eşleşti.
 
 Paketleyici sadece 556’nın yükleme bloğunu kamu derlemesinde eşliyor. Üretilmiş `demo/index.html` dosyasına, form/erişim akışına, PNG setine veya beta derleyicisine dokunulmadı. 5 paketleme ve 5 Node regresyonu geçti. Gerçek demo allowlist paketleme ve ayrı beta assemble yerelde çalıştı. Ana dal/canlı değişmedi; fiziksel telefon testi yok. İki gerçek önizleme sahnesi ayrıca giriş gerektirmeyen yerel HTML olarak Emre’ye teslim edildi.
+
+## 18 Aralık 00.15 · Üç hat
+
+| Hat | Doğrulama | Sonraki adım |
+| --- | --- | --- |
+| Açık araç / ses | [Ses paketlerinin kaynak ve yayın ayrımı](https://github.com/EmreOzslu/K-l-Mahzeni/commit/4d4fd421d681264be107ddd8699d130adfc24366): 1.338 varlıkta 250 eksik belge eşlemesi. Bunların hepsi lisanssız demek değil. İki eski Suno parçası yerel beta paketinde var, açık demoda yok. | Ticari paket kesilmeden iki kaydın üretim planını belgele veya onları paketten çıkar. Kaynak doğrulaması olmadan yeni kayıt ekleme. |
+| Ash Engine | [Kişisel onay koşulları](https://github.com/EmreOzslu/K-l-Mahzeni/commit/252bbdc9e7b3d5e5acd0aaf7321b9352a9af2129): “Beğenirsem uygula” doğrudan uygulama ya da teslim sayılmıyor. Sekiz onay koşulu önceki sürümde 0/8, adayda 8/8; üç olumlu komut, bir yalnız koşullu uygulama ve önceki testler geçti. | Diğer farklı Türkçe olumsuz/koşullu kalıpları ayrı örneklerle dene. Araç Git veya yayın izni vermez. |
+| Depo bakımı | Ash Studio ana dal c0119a4 için [AshIntegration](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50148805509), [derleme](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50148805630) ve [web](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50148805560) sonuçları başarılı. | Açık demo ikon düzeltmesi ve Android yayın denetimi ayrı bakım dalında; Studio yayını bunları içermez. Yeni APK çalıştırılmadı. |
+
+Bu turda ana dal, canlı ayarlar ve varlık dosyaları değişmedi.
