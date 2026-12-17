@@ -2,17 +2,29 @@ name: Derleme kontrolü
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'tools/**', 'vendor/**', 'index.html', '.github/workflows/check.yml']
+    paths: ['src/**', 'tools/**', 'vendor/**', 'assets/snd/**', 'assets/boss_music.mp3', 'assets/dungeon_music.mp3', 'index.html', 'README.md', 'README.tr.md', 'AGENTS.md', 'editor/README.md', 'docs/AGENT_QUICK.md', 'docs/WEB_RELEASE.md', 'docs/studyo/GITHUB_BAKIM.md', 'docs/studyo/GITHUB_UC_HAT.md', '.github/workflows/check.yml']
   pull_request:
   workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: derleme-kontrolu-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
-      - name: Sözdizimi
-        run: python3 tools/build.py --check
-      - name: index.html kaynakla aynı mı
-        run: git diff --exit-code --stat index.html || (echo "::error::index.html güncel değil — python3 tools/build.py çalıştırıp commit et" && exit 1)
+      - name: Oyun ve editör sözdizimi, güncel HTML ve ses dosyaları
+        run: python3 tools/build.py --verify --check
+      - name: Derleme ve belge kurallarının regresyon testleri
+        run: |
+          python3 tools/tests/build_verify_test.py
+          python3 tools/tests/repo_links_test.py
+      - name: Başlangıç ve yayın belgelerinin yerel bağlantıları
+        run: python3 tools/repo_links.py

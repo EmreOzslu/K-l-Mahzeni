@@ -1,0 +1,82 @@
+# Ashbelow · GitHub çalışmaları
+
+Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
+
+| Hat | Doğrulanan son durum | Sıradaki karar |
+| --- | --- | --- |
+| Açık kaynak pilotları | [Kabul defteri](https://github.com/EmreOzslu/K-l-Mahzeni/blob/codex/acik-repolar-mobil-qa/docs/ACIK_ARAC_KABUL.md): mobil QA, GLB, kapı/kayıt sırası, WebGL ve KTX2. Beş dokuda toplu KTX2 dönüşümü reddedildi. | Küçük mocap/rig aktarımı; lisans, eklem eşlemesi ve oyun içi duruş doğrulanmadan entegrasyon yok. |
+| Ash Engine | [Görev Atölyesi](https://github.com/EmreOzslu/K-l-Mahzeni/blob/codex/ash-engine-gorev-atolyesi/tools/ash-brief/README.md): 100 kural, çevrimdışı arayüz ve CLI. [Karma Türkçe görev testi](https://github.com/EmreOzslu/K-l-Mahzeni/commit/68c27a0c6db0dada9d861f4b7f39a9b36184af3b): 8/19 → 19/19; eski 24 örnek ve 100 tetik testi geçti. | Üzerinde hiç çalışılmamış isteklerden kör değerlendirme; 8× hız iddiası yok. |
+| Depo bakımı | [Bakım rehberi](GITHUB_BAKIM.md): salt okunur derleme, yayın tetikleri, APK imzası koruması ve belge bağlantı kapısı: 8 belgede 76 yerel hedef doğrulandı, 45 dış hedefe istekte bulunulmadı; 7 regresyon testi geçti. | Yayımdan bağımsız doğrulama kapıları; gerçek Android güncellemesi ve imza taşıması ayrı. |
+
+## Açık repo örnekleri ve alınacak fikir
+
+| Kaynak | Ashbelow’a uyarlama ve kabul koşulu | Almıyoruz |
+| --- | --- | --- |
+| [dorny/paths-filter](https://github.com/dorny/paths-filter#outputs) · MIT | Değişikliğin alanına göre ağır PR işlerini seç. Belge, HUD, Android, web, karma değişiklik, silme ve yeniden adlandırma test edilir. Belirsiz farkta geniş kontrol çalışır. | Hızlı zorunlu işin bütünüyle atlanması, gereksiz üçüncü taraf action veya ek yetki. |
+| [lycheeverse/lychee](https://github.com/lycheeverse/lychee#license) · MIT/Apache-2.0 | Göreli belge bağlantısını yerelde kontrol et. Türkçe yol, kodlanmış boşluk, yanlış harf, silinen görsel ve Markdown başlığı için test. **Bu dalda, üçüncü taraf eklenti olmadan uygulandı.** | Dış sitenin 429/403 hatasını PR engeline çevirmek, beta bağlantılarını başka servise göndermek. |
+| [GoogleChrome/web-vitals](https://github.com/GoogleChrome/web-vitals/blob/main/src/types/inp.ts) · Apache-2.0 | Ayar, çanta ve harita girişlerinde bekleme, işleme ve sonraki çizime kadar geçen süreyi yerel QA’da ayrı ölç. Yerel 100 ms yük testinde doğru aşamayı gösterebilmeli; destek yoksa bunu söylemeli. | Üretim telemetrisi veya giriş tepkisini fiziksel FPS saymak. |
+| [KhronosGroup/glTF-Blender-IO](https://github.com/KhronosGroup/glTF-Blender-IO#continuous-integration-tests) · Apache-2.0 | Örnek aksesuarı dışa aktar, glTF’i doğrula, kemik/yuva, ölçek, bind matrisi, malzeme ve üç r147 referans karesini karşılaştır. Kasıtlı pelvis ya da bind bozulması testi düşürmeli. | Blender eklentisini fork etme, yeni formatları topluca oyuna alma veya mevcut animasyonu/kollizyonu değiştirerek testi geçme. |
+
+Dallar birbirinden bağımsızdır. Raporda **aday**, **doğrulandı**, **reddedildi** ve **yayında** farklı durumlar olarak kaydedilir. Bu turda ana dal veya canlı sürüm değişmedi.
+
+## 17 Aralık · İkinci tur doğrulama
+
+| Hat | Kanıt | Sonraki adım |
+| --- | --- | --- |
+| Ash Engine | [f42d110](https://github.com/EmreOzslu/K-l-Mahzeni/commit/f42d11057955e2109e634ff0e46d025c713500d5): Devam maddelerinin görev fişinde korunması 2/14 → 14/14. 100 tetik, 24 temel ve 19 karma örnek ile çevrimdışı derleme geçti. | Bu ölçüm model hızını veya genel doğruluğu temsil etmez. Yeni örnekler korunur. |
+| Mocap/rig | [5b22c7b](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5b22c7b7b532488f756185212bb4668ee75beee6): 2 gerçek GLB, 17 sınıfa özgü klip kaydı (16 kaynak hareket), 119 poz. Kök ve dokuz alt gövde kemiği sabit; Şövalye bot manşetinde en çok 0,000829 sahne birimi sapma, Cadı’da sıfır. | Görsel oyun içi kabul, gerçek beceri tetikleri ve fiziksel performans ayrı. |
+| APK | Yerel sahte GitHub CLI ile dört senaryo: yeni yükleme başarısızsa mevcut akış önceki paketi kaldırmış olabiliyor; benzersiz sürüm etiketi eskiyi korudu ve yayın etiketini derlenen commit’e bağladı. [GitHub CLI](https://cli.github.com/manual/gh_release_create). | Sabit apk-latest bağlantısını bozmayan geçiş, APK/AAB eşleşmesi ve gerçek cihaz yükseltmesi doğrulanmadan workflow değiştirilmez. |
+
+Bu teslim yalnız görev/test dallarına ve bakım raporuna aittir. Ana dal veya canlı yayın değiştirilmedi.
+
+## Android bakım düzeltmesi · 17 Aralık 21.32
+
+İmza aramasının önceki Bash satırı tırnakları yutarak gerçek jq’da derleme hatası veriyordu; sahte CLI önceki testi yanlış geçirmişti. Yeni ad araması `jq --arg` kullanır, tüm sayfaları eşler ve iki dosya da benzersiz doğrulanmadan indirmez. Yok, çift, geçersiz kimlik, ağ/komut ve parola hataları güvenli şekilde durur; **9 yerel regresyon**, YAML ve Bash sözdizimi geçti. `python3 tools/tests/android_signing_lookup_test.py`. Gerçek imza bilgisi, donanım veya canlı yayın kullanılmadı. Sabit APK bağlantısının güncellenmesi hâlâ üretim dışı doğrulama gerektirir; mevcut dağıtım adımları değiştirilmedi.
+
+### Sabit APK bağlantısı ve cihaz provası
+
+Sabit sürüm sayfası 200 ve eski indirme URL’si 302 döndürdü; CDN bağlantısı zaman aşımına uğradığından tam APK dosyası ve sertifika yeniden doğrulanmadı. Ayrı bir prova modeli on hata/başarı senaryosunda hiçbir arşiv dosyasını silmedi. Ancak GitHub aynı sürümde iki eş adlı dosyaya izin vermediğinden art arda iki ad değiştirme atomik değil; geçici 404 ve geri yükleme hatası mümkün. [GitHub varlık API’si](https://docs.github.com/en/rest/releases/assets). Bu nedenle sabit canlı bağlantı, etiket ve yayın adımları değiştirilmedi.
+
+1. Onaylı eski paket ve aday için `apksigner verify --print-certs` ile aynı SHA-256 imzacıyı; `apkanalyzer manifest application-id` ile aynı uygulamayı ve `manifest version-code` ile adayın daha yüksek olduğunu doğrula. Kaynağın indirme özeti ve paket özeti eşleşmeli. [apksigner](https://developer.android.com/tools/apksigner) · [apkanalyzer](https://developer.android.com/tools/apkanalyzer).
+2. Kişisel kaydı olmayan, ayrılmış Android test profilinde eski sürümde çevrimdışı QA karakteri oluştur; bir eşya tak, bir ayarı değiştir. Sonra `adb install -r aday.apk` ile üstüne kur; uygulamayı silme, veriyi temizleme, sürümü zorla düşürme. [ADB](https://developer.android.com/tools/adb).
+3. Sürüm kodu artmalı, QA karakteri/eşyası/ayarları açılış ve ikinci yeniden başlatma sonrası korunmalı. Hata olursa dur. Eski dağıtım dosyasını geri açmak, yeni paketi zaten yükleyen cihazı geri almaz; bu cihazlar için daha yüksek kodlu düzeltme gerekir.
+
+## 17 Aralık 21.45 · Üç hat
+
+| Hat | Doğrulama | Açık sınır |
+| --- | --- | --- |
+| Ash Engine | [310b272](https://github.com/EmreOzslu/K-l-Mahzeni/commit/310b272b23d34fd5ad77190d7bc8443b57060ccd): “Testler geçerse / onay verirsem / kota yenilenince” gibi önkoşullu talepler hemen ana dala/yayına alınacak iş sayılmıyor. Ayrı 17 örnekte 7/17 → 17/17, önceki 100 tetik ve 57 regresyon ile çevrimdışı üretim geçti. | Görev fişi önkoşulu kendi gerçekleştirmez veya doğrulamaz; model hızı ölçümü değil. |
+| Açık araç | [2865694](https://github.com/EmreOzslu/K-l-Mahzeni/commit/2865694972b316e5bb20b2f12d565f3782fc7db9): gerçek HUD tuşuna dokunma dahil 7 tarayıcı testi; Yuka bağımlılığı 60 düşmanlı yerel karşılaştırmada reddedildi. | 76/1048 geçersiz çapraz yön için yerel aday var; gerçek mahzen ve fiziksel FPS ayrı. |
+| Depo bakımı | [5ae9326](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5ae9326d6c028edc51b1c11a9833b9ddfaa7b21a): Android imza aramasının dokuz sentetik testi, kimlik bilgisi alınmadan önce çalışan adım olarak iş akışında. Yerel çalıştırma, adım sırası ve sözdizimi geçti. | Canlı GitHub Actions, APK değişimi, fiziksel yükseltme ve ana dal bu turda çalıştırılmadı. |
+
+## 17 Aralık 22.15 · Üç hat
+
+| Hat | Doğrulama ve karar | Kalan sınır |
+| --- | --- | --- |
+| Açık araç | [c76b918](https://github.com/EmreOzslu/K-l-Mahzeni/commit/c76b9186c1be7291fbc45417e7870292a2219c54): Mahzen 1, 2 ve 4’ün gerçek haritalarında 16.510 yön kararı ve 180 seçili takip denemesi. Basit köşe kontrolü 538 geçersiz öneriyi giderdi; Mahzen 2’de 28 → 26 varışla geriledi, bu nedenle aday oyuna alınmadı. | Aynı sabit örneklerde yaratık genişliğine göre ara hedef, sonra doğal savaş gözlemi. Yuka ve basit yama devre dışı. |
+| Ash Engine | [0c62e8d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/0c62e8da745d9599e24eddb1e0c99487cee92c59): README örneğindeki “main’e pushla” ve komut tanımı soruları, gerçek yayın isteği olarak işaretlenmiyor. 23 yeni örnek 10/23 → 23/23, 100 tetik ve önceki 74 örnek, yerel HTML üretimi geçti. | Türkçe kalıp testi; bir ajana, Git’e veya gerçek yayına izin vermez. |
+| Android bakım | [cf92d44](https://github.com/EmreOzslu/K-l-Mahzeni/commit/cf92d44390b54c2df308bff9e0043afea347d491): APK açılış dosyası ve oyun varlıkları yayın adımından önce kaynakla bayt bayt karşılaştırılıyor. 8 içerik senaryosu ve 9 imza arama regresyonu; gerçek kaynak ağacından hazırlanan test ZIP’inde 1.385 oyun dosyası eşleşti. | Test ZIP’i imzalı APK değildir. GitHub Actions, gerçek paket yükseltmesi ve canlı yayın çalıştırılmadı. Kontrol eski APK’nın silindiği adımı yeniden tasarlamaz; o adımı bozuk pakette çalıştırmaz. |
+
+İki doğrulama ve bir kabul edilmeyen oyun adayı; üç görev dalında raporlandı. Ana dal ve canlı web/APK değişmedi.
+
+## 17 Aralık 22.45 · Üç hat
+
+| Hat | Doğrulama ve karar | Kalan sınır |
+| --- | --- | --- |
+| Açık araç | [9f72691](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9f72691a0a778f2426c1e4929139b372d61f9dc3): 15 atlas, 1.235 geçerli hücre; mevcut 554 sağlam/404 tarayıcı testi geçti. Kayıpsız WebP denemesinde 5.203.992 → 3.956.374 B (%24); 15/15 çözülmüş RGBA eşit. | Yeni format oyuna alınmadı. Açılmış piksel alanı aynı; FPS iddiası yok. Gerçek CSS görünümü ve hata akışı sonraki kabul kapısı. |
+| Ash Engine | [ef96fc8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ef96fc8017169074b5331f4f2c28e36864491dbb): “Minimap, ayarlar ve FPS raporuna dokunma” gibi kısa listelerde ortak koruma fiili tüm alanlara uygulanıyor. Altı yeni senaryo, mevcut 100 modül ve önceki regresyonlar, yerel HTML üretimi geçti. | Kısa ve tanınan koruma kalıpları; genel Türkçe anlam garantisi değil. |
+| Android depo bakımı | [29bf067](https://github.com/EmreOzslu/K-l-Mahzeni/commit/29bf0670107e8ca5aca99a3d02eff758dccb0251): Play AAB dosyası da yüklemeden önce denetleniyor. 16 çevrimdışı vakada bozuk/eksik/farklı içerik reddedildi; bozuk AAB sahte GitHub CLI’ye hiç ulaşmadı. APK adımları aynı kaldı. | Yama yalnız görev dalında. Bir başkasının ürettiği mevcut paketleri doğruladık; yeni dağıtım tetiklenmedi. |
+
+### Gerçek mevcut yayın kanıtı
+
+- **Ana dal `111d556`:** [Derleme](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50117789496), [açık web](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50117789579) ve [Android 819](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50117789896) çalışma kayıtları başarılı. Açık web HTML sürüm dizgisi ve `version.json` aynı SHA’yı döndürdü.
+- [Mevcut Android sürümünün](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) APK ve AAB dosyaları indirildi. İkisi de GitHub SHA-256 özetine karşı doğrulandı. Her paketteki **1.385 oyun dosyası**, farklı arşiv yollarına rağmen `111d556` kaynakla bayt bayt aynı. Bu kontrol paket içeriği içindir; imza/cihaz yükseltmesi, fiziksel FPS ve kapalı beta teyidi değildir.
+- Ana dal ve canlı web/APK bu turda değiştirilmedi.
+
+[Açık demo ve tarayıcı ek doğrulaması](https://github.com/EmreOzslu/K-l-Mahzeni/commit/722d9d6351087f4ffb24efb1684ba56973830a5b): 15 atlasın ham RGBA’sı eşit, fakat Chromium 151 Canvas kompozit piksel eşitliği geçmedi. **WebP oyuna alınmadı.** Aynı PNG yolu açık webde bulunsa da 556 tekrar-deneme satırı açık demo HTML’inde yok; doğal oyuncu etkisi henüz doğrulanmadı.
+
+## 17 Aralık 23.06 · Açık demo ikon toparlanması
+
+Canlı demo HTML’inin yerel kopyası ve tam oyun derlemesi (`111d556`), 851×393/DPR2 Chromium: Çanta açıkken Zincir Zırh atlasına tek geçici 404 uygulandı. İlk açılışta iki sürümde de yedek çizim kaldı. 1,5 saniyeyi aştıktan sonra çantayı yeniden açınca mevcut demo **1 toplam istekle** yedekte kaldı, tam oyun ve [paket adayı](https://github.com/EmreOzslu/K-l-Mahzeni/commit/4852ff05e964fac967d9c02e5f3327e1f5f6cde2) **2 toplam istekle** doğru 556 kesitini geri getirdi. Kapalı çantada ve erken açılışta ek istek yok. Yanındaki kılıç ve eşya kayıtları aynı. Adayın 556 modülü test edilen HTML ile paketleyicinin çıktısında birebir eşleşti.
+
+Paketleyici sadece 556’nın yükleme bloğunu kamu derlemesinde eşliyor. Üretilmiş `demo/index.html` dosyasına, form/erişim akışına, PNG setine veya beta derleyicisine dokunulmadı. 5 paketleme ve 5 Node regresyonu geçti. Gerçek demo allowlist paketleme ve ayrı beta assemble yerelde çalıştı. Ana dal/canlı değişmedi; fiziksel telefon testi yok. İki gerçek önizleme sahnesi ayrıca giriş gerektirmeyen yerel HTML olarak Emre’ye teslim edildi.
