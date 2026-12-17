@@ -161,6 +161,17 @@
         "src/css/637_canta_karar.css",
         "tools/tests/canta637_web.py"
       ]
+    },
+    "DOT-BILDIRIM-638": {
+      "agent": "codex",
+      "base": "956dd3879af9024c37dee9491506ccdb80e4a7f8",
+      "branch": "codex/mobil-panel-hud636",
+      "id": "dot-bildirim-638-20261217",
+      "paths": [
+        "src/js/x/638_mobil_bildirim.js",
+        "src/js/x/261_kanca.js",
+        "tools/tests/bildirim638_web.py"
+      ]
     }
   },
   "version": 1
