@@ -39,5 +39,19 @@ Mahzen 1, tohum 101; 851×393, DPR 1, Chromium/SwiftShader. Tezgâh oyun döngü
 
 Dört örnekte yerel varlık isteği hatası ve JavaScript sayfa hatası yoktu. Orta kalitede ana sahne dışındaki ara hedeflere her iki örnekte de 13 çizim var. Bu akışta `renderer.info.render.calls` yalnız son geçişi (1) gösterdi; tam kare hesabı için WebGL çağrılarını say. Kalabalıkta ek çağrıların büyük çoğunluğu karışım kapalıyken geliyor. İlk optimizasyon deneyi düşman modeli çizimlerinin gruplanması olmalı; çağrı sayısı, shader maliyetini veya saydam katmanların piksel yükünü tek başına göstermez. FPS ve gerçek GPU süresi **ölçülmedi**. Bu dalda oyun ve varsayılan kalite değişmedi.
 
-## 6. Sonraki kabul kapıları
-fast-check@4.3.0: boss kapısında 1.200 sabit tohumlu vaka ve 16 mevcut senaryo geçti (09e8f4a). Kapı açılması, yerinden oynatmama, mükâfat/portal üretmeme ve tekrar kapanmama denetlendi. Kayıt sıralaması: iki yerel sekme simülasyonunda 128 eşzamanlı yazma/eski tekrar ve 32 silme sonrası yeniden yazma vakası geçti; canlı hesaba yazma yok. Sırada KTX2: mevcut doku yükleyicisi, boyut ve görsel eşdeğerlik; oyun paketine geçmeden önce cihaz desteği. Rig aktarımı ve Yuka: mevcut hareket/AI davranışı korunarak küçük deney. Recast, BVH ve Rapier: mevcut araçların yetmediği ölçülürse prototip. İkon/atlas, materyal ve ses: mevcut sanat dili ve dosya lisansı doğrulanır, kısıtlı ham ses public repoya eklenmez. Cloudflare yerel testleri önce gelir; Colyseus/Nakama, mevcut Brorest altyapısının eşdeğeri olmadan onun yerine konmaz.
+## 6. KTX2: doku pilotu
+[Khronos KTX-Software 4.4.2](https://github.com/KhronosGroup/KTX-Software/releases/tag/v4.4.2) ve ayrı [Three.js r147 yükleyici](https://github.com/mrdoob/three.js/blob/r147/examples/jsm/loaders/KTX2Loader.js) ile taş zemin (renk, normal, pürüzlülük), deri ve saydam efekt örneği denendi. Renk sRGB, normal/pürüzlülük lineer. Kodlar: ETC1S Q255/C2 ve UASTC Q2 + Zstd 18. Beş WebP toplamı 445.552 bayt.
+
+| Aday | Üst seviye toplam | Alt seviye zinciriyle toplam |
+| --- | ---: | ---: |
+| ETC1S | 510.475 B | 673.269 B |
+| UASTC | 2.122.086 B | 2.900.596 B |
+
+20 aday KTX doğrulamasından geçti. Chromium/SwiftShader’da r147, alt seviyeleri olan 10 dosyayı yükleyip çizdi; WebGL hatası yok. Bu, oyuna bağlı bütün bir sahne testi değil: aynı boyutta bir düzleme çizim, en üst seviye RGBA karşılaştırması yapıldı. Düzlem çizimindeki 8 bit RGB RMS hatası ETC1S için 1,43–6,77, UASTC için 0,34–3,00. Saydam örneğin alfa RMS hatası 1,90 / 1,10. CPU çözümlemesinde normal yönünün p95 hatası 10,57° / 4,70°. Görüntüler birebir değil. WebP çalışma anında alt seviyeler üretebildiği için yükleme boyutu ile GPU belleği aynı metrik değildir.
+
+**Karar:** Bu beş dokuyu topluca dönüştürme. En küçük zincir bile dosya boyutunu yaklaşık %51 artırdı. Zincirsiz ETC1S, normal ve saydam örnekte dosya avantajı sağladı ama normal yönleri ve alfa değişti. Uygulamayı değiştirmedik. Ancak gerçek bir cihazda doku belleği baskısı ölçülürse, tek sahnede GPU belleği ve görüntü karşılaştırmasıyla yeniden değerlendir. Fiziksel FPS/bellek ölçülmedi. Aday dosyalar depoya eklenmedi.
+
+Tekrar: `python3 tools/perf101/ktx_pilot.py --toktx /yol/toktx --ktx /yol/ktx --out /tmp/yeni-ktx-denemesi`. Python Pillow ve NumPy gerekir; çıktı yalnız yeni geçici dizine yazılır.
+
+## 7. Sonraki kabul kapıları
+fast-check@4.3.0: boss kapısında 1.200 sabit tohumlu vaka ve 16 mevcut senaryo geçti (09e8f4a). Kapı açılması, yerinden oynatmama, mükâfat/portal üretmeme ve tekrar kapanmama denetlendi. Kayıt sıralaması: iki yerel sekme simülasyonunda 128 eşzamanlı yazma/eski tekrar ve 32 silme sonrası yeniden yazma vakası geçti; canlı hesaba yazma yok. KTX2 toplu değişim adayı reddedildi; sırada mocap/rig. Rig aktarımı ve Yuka: mevcut hareket/AI davranışı korunarak küçük deney. Recast, BVH ve Rapier: mevcut araçların yetmediği ölçülürse prototip. İkon/atlas, materyal ve ses: mevcut sanat dili ve dosya lisansı doğrulanır, kısıtlı ham ses public repoya eklenmez. Cloudflare yerel testleri önce gelir; Colyseus/Nakama, mevcut Brorest altyapısının eşdeğeri olmadan onun yerine konmaz.
