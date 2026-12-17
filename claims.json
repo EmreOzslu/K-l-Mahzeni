@@ -324,19 +324,6 @@
         "docs/fikir/ESYA424.md",
         "docs/fikir/DURUM424.md"
       ]
-    },
-    "ASH-DESCENT-01": {
-      "agent": "codex",
-      "branch": "ash/ASH-DESCENT-01",
-      "base": "c35bf27589e7e0590ce25c954d244437b6ea69b1",
-      "paths": [
-        "docs/ash-studio/descent-brief.md",
-        "ops/cloudflare/account/descent-mastery.mjs",
-        "ops/cloudflare/account/descent-mastery-checks.mjs",
-        "ops/cloudflare/account/patch-game.mjs",
-        "tools/ash-descent"
-      ],
-      "id": "ash-descent-01-c35bf27589e7"
     }
   },
   "version": 1
