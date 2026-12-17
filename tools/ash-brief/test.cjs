@@ -195,3 +195,15 @@ for(const prompt of ['Beğendim, mainle pushla ve yayınla.','Uygun buldum. Main
  assert.deepEqual([r.flags.reviewFirst,r.flags.mainRequested,r.flags.publishRequested],[false,true,true],prompt);
 }
 console.log('PASS: 12 personal-review boundaries.');
+for(const prompt of ['Sadece planı hazırla; mainle pushla.', 'Yalnız bir taslak çıkar, canlıya al.', 'Yalnızca rapor yaz; maine al ve yayınla.']){
+ const r=e.route(prompt);
+ assert.deepEqual([r.flags.reviewFirst,r.flags.mainRequested,r.flags.publishRequested],[true,false,false],prompt);
+}
+for(const prompt of ['Ana dala geçme. Mainle pushla.','Ana dala geçmeyin; mainle pushla.']){
+ const r=e.route(prompt);
+ assert.equal(r.flags.mainRequested,false,prompt);
+}
+for(const prompt of ['Planı hazırla ve mainle pushla.', 'Ana dala al ve yayınla.']){
+ assert.equal(e.route(prompt).flags.mainRequested,true,prompt);
+}
+console.log('PASS: 7 plan-only and main restriction boundaries.');

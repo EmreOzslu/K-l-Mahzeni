@@ -21,13 +21,13 @@ const AshBrief = (() => {
  const cleanPath=x=>/^(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+$/i.test(x)&&!x.split('/').some(p=>p==='..'||p==='.'||!p);
  const explicitFiles=text=>uniq((text.match(/(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+/gi)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
  const protect=/\b(dokunma|bozma|koru|degistirme|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
- const onlyPlan=/\b(sadece|yalniz|once)\s+(oner|listele|tasarla|goster|onizleme|gorsel|incele)\b/;
+ const onlyPlan=/\b(?:(?:sadece|yalniz|once)\s+(?:oner|listele|tasarla|goster|onizleme|gorsel|incele)|(?:sadece|yalniz|yalnizca)\s+(?:bir\s+)?(?:plan(?:i|lama)?|taslak|rapor)\s+(?:hazirla|cikar|yaz|sun|olustur))\b/;
  const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|olustur|hazirla|yerlestir|yayinla|pushla|iyilestir)\b/;
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
  const noLive=/\b(?:canliya|prod|production|web) (?:\w+ ){0,3}(?:yayinlama(?:yin)?|deploy etme(?:yin)?|alma(?:yin)?|cikarma(?:yin)?)(?: lutfen)?$|(?:^| )yayinlama(?:yin)?(?: lutfen)?$/;
- const noMain=/\b(?:pushlama|birlestirme|gonderme|yayinlama|alma|dokunma|degistirme)(?:yin)?(?: lutfen)?$/;
+ const noMain=/\b(?:pushlama|birlestirme|gonderme|yayinlama|alma|gecme|dokunma|degistirme)(?:yin)?(?: lutfen)?$/;
  const deniesMain=p=>mainTarget.test(p)&&noMain.test(p);
  const guarded=p=>protect.test(p)||noLive.test(p)||deniesMain(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|her sey yolundaysa)\b/;
