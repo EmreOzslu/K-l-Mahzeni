@@ -39,6 +39,9 @@ def emit(name, png):
         buf = io.BytesIO(); im.resize((640, int(640 * im.height / im.width))).save(buf, 'JPEG', quality=60)
         print('@@IMG', name, base64.b64encode(buf.getvalue()).decode(), flush=True)
 
+BOX = r"""(()=>{const B=new THREE.Box3(),v=new THREE.Vector3(),W=innerWidth,H=innerHeight;function bx(o){if(!o)return null;B.setFromObject(o);if(B.isEmpty())return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ok=false;for(let i=0;i<8;i++){v.set(i&1?B.max.x:B.min.x,i&2?B.max.y:B.min.y,i&4?B.max.z:B.min.z).project(camera);if(v.z>1)continue;ok=true;const X=(v.x*.5+.5)*W,Y=(-v.y*.5+.5)*H;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);}return ok&&x1>0&&y1>0&&x0<W&&y0<H?[x0,y0,x1,y1].map(n=>Math.round(n)):null;}
+ return {W,H,pl:bx(P.rig&&P.rig.root),en:(Z&&Z.enemies||[]).filter(e=>!e.dead&&e.hp>0).map(e=>bx(e.rig&&e.rig.root)).filter(Boolean).slice(0,12)};})()"""
+
 SHOT = """(n=>{updateCamera(0,true);camera.updateMatrixWorld();const t=[];let calls=0,tri=0;renderer.info.autoReset=false;
  for(let i=0;i<4;i++)drawRest628();
  for(let i=0;i<n;i++){renderer.info.reset();const a=performance.now();drawRest628();t.push(performance.now()-a);calls=renderer.info.render.calls;tri=renderer.info.render.triangles;}
@@ -85,6 +88,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 m = ev(SHOT + "(16)"); m.update(name=f'{cls}_{name}', cls=cls, at=[round(x, 2), round(z, 2)])
                 metrics.append(m); print('@@M', json.dumps(m, ensure_ascii=False), flush=True)
                 emit(f'{cls}_{name}', p.screenshot(type='png', timeout=90000, animations='disabled'))
+                try: print('@@BOX', f'{cls}_{name}', json.dumps(ev(BOX)), flush=True)  # P061 ölçümü: oyuncu/düşman ekran kutuları
+                except Exception as e: print('@@BOX', f'{cls}_{name}', 'hata', str(e)[:120], flush=True)
             if not ONLY or 't' in ONLY.split(','):
                 if cls == 'sovalye':
                     print('@@TOWN', json.dumps(ev("TOWN.inter.map(i=>[i.kind,i.id||i.npc||i.n||'',+i.x.toFixed(1),+i.z.toFixed(1)])"), ensure_ascii=False), flush=True)
