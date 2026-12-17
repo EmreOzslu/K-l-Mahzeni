@@ -48,3 +48,13 @@ Sabit sürüm sayfası 200 ve eski indirme URL’si 302 döndürdü; CDN bağlan
 | Ash Engine | [310b272](https://github.com/EmreOzslu/K-l-Mahzeni/commit/310b272b23d34fd5ad77190d7bc8443b57060ccd): “Testler geçerse / onay verirsem / kota yenilenince” gibi önkoşullu talepler hemen ana dala/yayına alınacak iş sayılmıyor. Ayrı 17 örnekte 7/17 → 17/17, önceki 100 tetik ve 57 regresyon ile çevrimdışı üretim geçti. | Görev fişi önkoşulu kendi gerçekleştirmez veya doğrulamaz; model hızı ölçümü değil. |
 | Açık araç | [2865694](https://github.com/EmreOzslu/K-l-Mahzeni/commit/2865694972b316e5bb20b2f12d565f3782fc7db9): gerçek HUD tuşuna dokunma dahil 7 tarayıcı testi; Yuka bağımlılığı 60 düşmanlı yerel karşılaştırmada reddedildi. | 76/1048 geçersiz çapraz yön için yerel aday var; gerçek mahzen ve fiziksel FPS ayrı. |
 | Depo bakımı | [5ae9326](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5ae9326d6c028edc51b1c11a9833b9ddfaa7b21a): Android imza aramasının dokuz sentetik testi, kimlik bilgisi alınmadan önce çalışan adım olarak iş akışında. Yerel çalıştırma, adım sırası ve sözdizimi geçti. | Canlı GitHub Actions, APK değişimi, fiziksel yükseltme ve ana dal bu turda çalıştırılmadı. |
+
+## 17 Aralık 22.15 · Üç hat
+
+| Hat | Doğrulama ve karar | Kalan sınır |
+| --- | --- | --- |
+| Açık araç | [c76b918](https://github.com/EmreOzslu/K-l-Mahzeni/commit/c76b9186c1be7291fbc45417e7870292a2219c54): Mahzen 1, 2 ve 4’ün gerçek haritalarında 16.510 yön kararı ve 180 seçili takip denemesi. Basit köşe kontrolü 538 geçersiz öneriyi giderdi; Mahzen 2’de 28 → 26 varışla geriledi, bu nedenle aday oyuna alınmadı. | Aynı sabit örneklerde yaratık genişliğine göre ara hedef, sonra doğal savaş gözlemi. Yuka ve basit yama devre dışı. |
+| Ash Engine | [0c62e8d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/0c62e8da745d9599e24eddb1e0c99487cee92c59): README örneğindeki “main’e pushla” ve komut tanımı soruları, gerçek yayın isteği olarak işaretlenmiyor. 23 yeni örnek 10/23 → 23/23, 100 tetik ve önceki 74 örnek, yerel HTML üretimi geçti. | Türkçe kalıp testi; bir ajana, Git’e veya gerçek yayına izin vermez. |
+| Android bakım | [cf92d44](https://github.com/EmreOzslu/K-l-Mahzeni/commit/cf92d44390b54c2df308bff9e0043afea347d491): APK açılış dosyası ve oyun varlıkları yayın adımından önce kaynakla bayt bayt karşılaştırılıyor. 8 içerik senaryosu ve 9 imza arama regresyonu; gerçek kaynak ağacından hazırlanan test ZIP’inde 1.385 oyun dosyası eşleşti. | Test ZIP’i imzalı APK değildir. GitHub Actions, gerçek paket yükseltmesi ve canlı yayın çalıştırılmadı. Kontrol eski APK’nın silindiği adımı yeniden tasarlamaz; o adımı bozuk pakette çalıştırmaz. |
+
+İki doğrulama ve bir kabul edilmeyen oyun adayı; üç görev dalında raporlandı. Ana dal ve canlı web/APK değişmedi.
