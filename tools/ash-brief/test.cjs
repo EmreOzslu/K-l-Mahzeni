@@ -114,6 +114,12 @@ assert.ok(longFollowUps.unresolved.some(x=>x.includes('kısaltıldı')));
 assert.equal(e.route('!!!').summary,'!!!');
 console.log('PASS: '+heldOut.length+' held-out Turkish follow-up requests.');
 
+const deliveryCases=[
+['Testler geçerse ana dala al ve canlıya al.',0,0,1],['Onay verirsem web sürümünü yayınla.',0,0,1],["Raporu yaz, CI yeşilse main'e pushla.",0,0,1],['Ana dala al ama sadece cihaz testi başarılı olursa.',0,0,1],['Kota yenilenince canlıya al.',0,0,1],['Önce test et; sonra web sürümünü yayınla.',0,0,1],["Önce doğrula, sonra main'e pushla.",0,0,1],['Smoke test başarılı. Ana dala al ve canlıya al.',1,1,0],['Onayı verdim. Web sürümünü yayınla.',1,0,0],['Testler geçmedi. Ana dala al ve canlıya yayınla.',0,0,1],['Panel düzelt, testler geçerse canlıya çık.',0,0,1],['Pelerin performansını test et; yalnız deney dalına pushla.',0,0,0],['Testler geçerse yerel raporu güncelle; canlıya yayınlama.',0,0,0],['Testler geçti, canlıya çık.',1,0,0],['Önce test et; dur. Ana dala al.',0,0,0],['Önce görsel göster; onaydan sonra canlıya al.',0,0,0],["Ayrı dalda paneli düzelt; main'e pushlama.",0,0,0]];
+const actualDelivery=(e,raw)=>{const r=e.route(raw);return [r.flags.publishRequested,r.flags.mainRequested,r.unresolved.some(x=>x.includes('bir önkoşula bağlı'))];};
+for(const [raw,p,m,d] of deliveryCases)assert.deepEqual(actualDelivery(e,raw),[!!p,!!m,!!d],raw);
+console.log('PASS: '+deliveryCases.length+' conditional release requests.');
+
 const start=performance.now();for(let i=0;i<6000;i++)e.route(examples[i%examples.length][0]);
 console.log('PASS: 100 module triggers, '+examples.length+' regression prompts and bounded local output.');
 console.log('Local router benchmark: '+((performance.now()-start)/6000).toFixed(3)+' ms/prompt (not ChatGPT response time).');
