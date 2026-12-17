@@ -128,6 +128,17 @@
       ],
       "id": "6291712a75ab4c459efc1a28320be9f",
       "base": "852240fe243e435f32e9f0a9b0cba8cde90e5814"
+    },
+    "DOT-BESTIYAR-635": {
+      "agent": "codex",
+      "branch": "codex/bestiyar-tam-prova",
+      "paths": [
+        "src/js/x/634_darbe_boyut.js",
+        "src/js/x/635_bestiyar_modelleri.js",
+        "tools/tests/bestiyar635.cjs"
+      ],
+      "id": "6351712cbe7e4a458cfc1a2832b9e3d",
+      "base": "852240fe243e435f32e9f0a9b0cba8cde90e5814"
     }
   },
   "version": 1
