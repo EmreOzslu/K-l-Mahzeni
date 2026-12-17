@@ -150,6 +150,17 @@
         "tools/tests/hud_panel636_web.py",
         "docs/qa/mobil-hud-arastirma636.md"
       ]
+    },
+    "DOT-CANTA-637": {
+      "agent": "codex",
+      "base": "0c0e12dc3f58ab952945a5d517238274730db00a",
+      "branch": "codex/mobil-panel-hud636",
+      "id": "dot-canta-637-20261217",
+      "paths": [
+        "src/js/x/637_canta_karar.js",
+        "src/css/637_canta_karar.css",
+        "tools/tests/canta637_web.py"
+      ]
     }
   },
   "version": 1
