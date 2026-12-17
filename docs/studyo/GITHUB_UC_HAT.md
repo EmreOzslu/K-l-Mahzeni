@@ -58,3 +58,17 @@ Sabit sürüm sayfası 200 ve eski indirme URL’si 302 döndürdü; CDN bağlan
 | Android bakım | [cf92d44](https://github.com/EmreOzslu/K-l-Mahzeni/commit/cf92d44390b54c2df308bff9e0043afea347d491): APK açılış dosyası ve oyun varlıkları yayın adımından önce kaynakla bayt bayt karşılaştırılıyor. 8 içerik senaryosu ve 9 imza arama regresyonu; gerçek kaynak ağacından hazırlanan test ZIP’inde 1.385 oyun dosyası eşleşti. | Test ZIP’i imzalı APK değildir. GitHub Actions, gerçek paket yükseltmesi ve canlı yayın çalıştırılmadı. Kontrol eski APK’nın silindiği adımı yeniden tasarlamaz; o adımı bozuk pakette çalıştırmaz. |
 
 İki doğrulama ve bir kabul edilmeyen oyun adayı; üç görev dalında raporlandı. Ana dal ve canlı web/APK değişmedi.
+
+## 17 Aralık 22.45 · Üç hat
+
+| Hat | Doğrulama ve karar | Kalan sınır |
+| --- | --- | --- |
+| Açık araç | [9f72691](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9f72691a0a778f2426c1e4929139b372d61f9dc3): 15 atlas, 1.235 geçerli hücre; mevcut 554 sağlam/404 tarayıcı testi geçti. Kayıpsız WebP denemesinde 5.203.992 → 3.956.374 B (%24); 15/15 çözülmüş RGBA eşit. | Yeni format oyuna alınmadı. Açılmış piksel alanı aynı; FPS iddiası yok. Gerçek CSS görünümü ve hata akışı sonraki kabul kapısı. |
+| Ash Engine | [ef96fc8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ef96fc8017169074b5331f4f2c28e36864491dbb): “Minimap, ayarlar ve FPS raporuna dokunma” gibi kısa listelerde ortak koruma fiili tüm alanlara uygulanıyor. Altı yeni senaryo, mevcut 100 modül ve önceki regresyonlar, yerel HTML üretimi geçti. | Kısa ve tanınan koruma kalıpları; genel Türkçe anlam garantisi değil. |
+| Android depo bakımı | [29bf067](https://github.com/EmreOzslu/K-l-Mahzeni/commit/29bf0670107e8ca5aca99a3d02eff758dccb0251): Play AAB dosyası da yüklemeden önce denetleniyor. 16 çevrimdışı vakada bozuk/eksik/farklı içerik reddedildi; bozuk AAB sahte GitHub CLI’ye hiç ulaşmadı. APK adımları aynı kaldı. | Yama yalnız görev dalında. Bir başkasının ürettiği mevcut paketleri doğruladık; yeni dağıtım tetiklenmedi. |
+
+### Gerçek mevcut yayın kanıtı
+
+- **Ana dal `111d556`:** [Derleme](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50117789496), [açık web](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50117789579) ve [Android 819](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50117789896) çalışma kayıtları başarılı. Açık web HTML sürüm dizgisi ve `version.json` aynı SHA’yı döndürdü.
+- [Mevcut Android sürümünün](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) APK ve AAB dosyaları indirildi. İkisi de GitHub SHA-256 özetine karşı doğrulandı. Her paketteki **1.385 oyun dosyası**, farklı arşiv yollarına rağmen `111d556` kaynakla bayt bayt aynı. Bu kontrol paket içeriği içindir; imza/cihaz yükseltmesi, fiziksel FPS ve kapalı beta teyidi değildir.
+- Ana dal ve canlı web/APK bu turda değiştirilmedi.
