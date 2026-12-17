@@ -22,7 +22,7 @@ XTICK.push(()=>{
  if(p.dead){if(z.sealed){clearBossSeal57(z);z.sealRecover57=1;}return;}
  const now=performance.now(),a=z.arena,inA=dist(p.x,p.z,a.x,a.z)<a.r-2.2;
  if(z.lordArena&&z.lordWait&&inA){
-  z.lordWait=0;bossSeal(z);const L=z.lord.L;
+  z.lordWait=0;const L=z.lord.L;
   bossCard(L.n,'Kat Lordu · '+(LD_ARCH[L.k]?LD_ARCH[L.k].n:''),L.c);z.lordAt57=now+1600;
  }
  if(z.boss&&!z.lordArena&&z.bossOn&&z.bossE&&!z.bossE.dead&&inA){
@@ -92,16 +92,19 @@ function sealRoute57(z,b,x,y,tx,ty,r){
  }
  return false;
 }
+function ashInsideSeal018(a,x,z,margin){
+ if(!Number.isFinite(x)||!Number.isFinite(z)||!(a.r>margin))return false;
+ const dx=x-a.x,dz=z-a.z,r=a.r-margin;
+ return dx*dx+dz*dz<r*r;
+}
 function sealSafe57(z,b){
- const A=z.arena,l=z.lordArena?z.lord:null,e=l?.e||z.bossE||z.g557?.e;
- if(!A||P.dead||sealParty57())return false;
- if(b&&Math.hypot(P.x-A.x,P.z-A.z)>=A.r-.65)return false;
- if(!e&&!l)return false;
- // Check the actual player-to-target path after applying the proposed walls,
- // not just distance to the room's center. Keep protected phase totems in reach.
- const q=e||l;
- if(q.dead||!sealRoute57(z,b,P.x,P.z,q.x,q.z,.32))return false;
- for(const t of e?.ltot||[])if(!t.dead&&!sealRoute57(z,b,P.x,P.z,t.x,t.z,.32))return false;
+ const A=z.arena,e=z.lordArena?z.lord?.e:(z.bossE||z.g557?.e);
+ if(!A||!P||P.dead||sealParty57()||!e||e.dead||e.gone||e.hidden)return false;
+ // A planned spawn coordinate is not an actual required enemy. Both
+ // participants (and phase objectives) must remain inside the active arena.
+ if(!ashInsideSeal018(A,P.x,P.z,.65)||!ashInsideSeal018(A,e.x,e.z,Math.max(.32,Math.min(.9,e.r||.32))))return false;
+ if(!sealRoute57(z,b,P.x,P.z,e.x,e.z,.32))return false;
+ for(const t of e.ltot||[])if(!t.dead&&(!ashInsideSeal018(A,t.x,t.z,.2)||!sealRoute57(z,b,P.x,P.z,t.x,t.z,.32)))return false;
  return true;
 }
 function bossSeal(z){
