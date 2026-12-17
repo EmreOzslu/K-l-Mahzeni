@@ -282,6 +282,16 @@
         "ops/cloudflare/account/hask-rhythm.mjs",
         "ops/cloudflare/account/hask-rhythm-checks.mjs"
       ]
+    },
+    "DOT-JACK-CHECKPOINT": {
+      "agent": "codex",
+      "branch": "ash/DOT-JACK-CHECKPOINT",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "id": "jack-20261218-dot-jack-checkpoint",
+      "paths": [
+        "ops/cloudflare/account/well-lock-help.mjs",
+        "ops/cloudflare/account/well-lock-help-checks.mjs"
+      ]
     }
   },
   "version": 1
