@@ -215,19 +215,6 @@
         "ops/cloudflare/test_demo_atlas.py",
         "tools/test_item_atlas_retry.cjs"
       ]
-    },
-    "DOT-ASH-STUDIO": {
-      "agent": "codex",
-      "base": "111d556ba9c2296ab4262ee3a5fce8bca9c06079",
-      "branch": "ash/DOT-ASH-STUDIO",
-      "id": "ash-studio-integration-20261217",
-      "paths": [
-        "docs/ash-studio",
-        "tools/ash-integration",
-        ".github/workflows/ash-integration.yml",
-        "README.md",
-        "README.tr.md"
-      ]
     }
   },
   "version": 1
