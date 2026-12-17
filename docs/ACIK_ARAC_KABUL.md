@@ -25,5 +25,19 @@ Duvar zaten Meshopt; yeniden kodlama 15.316 → 15.988 B, reddedildi. Ham küç�
 ## 4. Perfetto
 Android cihazda, sahip kullanıcı izin verdikten sonra, [resmî yöntemle](https://perfetto.dev/docs/quickstart/android-tracing) yerel kayıt al. Boş koridor ve kalabalık dövüşte aynı cihaz ve ayarlar, 30 saniye. p95/p99 ve 33 ms üstü kareleri karşılaştır. Kayıt paylaşımı gerekmez. Fiziksel kayıt bu çalışma sırasında alınmadı.
 
-## 5. Sonraki kabul kapıları
-Spector.js: render çağrısı ve saydam geçiş, yerel bir sahne. fast-check@4.3.0: boss kapısında 1.200 sabit tohumlu vaka ve 16 mevcut senaryo geçti (09e8f4a). Kapı açılması, yerinden oynatmama, mükâfat/portal üretmeme ve tekrar kapanmama denetlendi. Kayıt sıralaması: iki yerel sekme simülasyonunda 128 eşzamanlı yazma/eski tekrar ve 32 silme sonrası yeniden yazma vakası geçti; canlı hesaba yazma yok. Sıradaki ölçüm Spector/WebGL. Rig aktarımı ve Yuka: mevcut hareket/AI davranışı korunarak küçük deney. Recast, BVH ve Rapier: mevcut araçların yetmediği ölçülürse prototip. İkon/atlas, materyal ve ses: mevcut sanat dili ve dosya lisansı doğrulanır, kısıtlı ham ses public repoya eklenmez. Cloudflare yerel testleri önce gelir; Colyseus/Nakama, mevcut Brorest altyapısının eşdeğeri olmadan onun yerine konmaz.
+## 5. WebGL: çağrı ve geçiş izi
+Yerel tezgâh: `python3 tools/perf101/webgl_profile.py --chromium /tam/yol/chromium`. Playwright ve derlenmiş oyun gerekir. Geçici profil, dış ağ ve servis çalışanı kapalı; yerel dosyalar sadece oyun derlemesi ve varlıklardan okunur. Çıktı JSON satırlarıdır.
+
+Mahzen 1, tohum 101; 851×393, DPR 1, Chromium/SwiftShader. Tezgâh oyun döngüsünü durdurur, başlangıç bölgesini hazırlar ve ikinci örneğe 40 yapay rakip ekler. 43 / 83 bölgedeki rakip sayısıdır, tamamı kamera içinde değildir. Her hücre bir kare örneği; sahne dekorasyonu oturumda birkaç çağrı oynatabilir.
+
+| Profil | Giriş çizimleri | +40 rakip | Karışım açık çizimler, giriş → kalabalık | Çizim hedefine geçiş |
+| --- | ---: | ---: | ---: | ---: |
+| Düşük | 215 | 584 | 14 → 19 | 2 |
+| Orta | 239 | 623 | 17 → 23 | 25 |
+
+İsteğe bağlı [Spector.js](https://github.com/BabylonJS/Spector.js) 0.9.30 yerel paketi `--spector /tam/yol/spector.bundle.js` ile kullanılır; projeye bağımlılık eklenmez. Düşük profilde giriş ve kalabalık çekimlerinde **aynı kare** çekiminde yerel sayaçla 217 ve 606 çizimde birebir uyuştu. Ayrı çekimler olduğu için tablodaki sayılarla birebir aynı olmaları beklenmez. Spector izlerken ek GL durum okumaları yaptığı için hedef geçişleri sadece Spector kapalıyken ölçüldü.
+
+Dört örnekte yerel varlık isteği hatası ve JavaScript sayfa hatası yoktu. Orta kalitede ana sahne dışındaki ara hedeflere her iki örnekte de 13 çizim var. Bu akışta `renderer.info.render.calls` yalnız son geçişi (1) gösterdi; tam kare hesabı için WebGL çağrılarını say. Kalabalıkta ek çağrıların büyük çoğunluğu karışım kapalıyken geliyor. İlk optimizasyon deneyi düşman modeli çizimlerinin gruplanması olmalı; çağrı sayısı, shader maliyetini veya saydam katmanların piksel yükünü tek başına göstermez. FPS ve gerçek GPU süresi **ölçülmedi**. Bu dalda oyun ve varsayılan kalite değişmedi.
+
+## 6. Sonraki kabul kapıları
+fast-check@4.3.0: boss kapısında 1.200 sabit tohumlu vaka ve 16 mevcut senaryo geçti (09e8f4a). Kapı açılması, yerinden oynatmama, mükâfat/portal üretmeme ve tekrar kapanmama denetlendi. Kayıt sıralaması: iki yerel sekme simülasyonunda 128 eşzamanlı yazma/eski tekrar ve 32 silme sonrası yeniden yazma vakası geçti; canlı hesaba yazma yok. Sırada KTX2: mevcut doku yükleyicisi, boyut ve görsel eşdeğerlik; oyun paketine geçmeden önce cihaz desteği. Rig aktarımı ve Yuka: mevcut hareket/AI davranışı korunarak küçük deney. Recast, BVH ve Rapier: mevcut araçların yetmediği ölçülürse prototip. İkon/atlas, materyal ve ses: mevcut sanat dili ve dosya lisansı doğrulanır, kısıtlı ham ses public repoya eklenmez. Cloudflare yerel testleri önce gelir; Colyseus/Nakama, mevcut Brorest altyapısının eşdeğeri olmadan onun yerine konmaz.
