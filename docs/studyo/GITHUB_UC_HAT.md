@@ -40,3 +40,11 @@ Sabit sürüm sayfası 200 ve eski indirme URL’si 302 döndürdü; CDN bağlan
 1. Onaylı eski paket ve aday için `apksigner verify --print-certs` ile aynı SHA-256 imzacıyı; `apkanalyzer manifest application-id` ile aynı uygulamayı ve `manifest version-code` ile adayın daha yüksek olduğunu doğrula. Kaynağın indirme özeti ve paket özeti eşleşmeli. [apksigner](https://developer.android.com/tools/apksigner) · [apkanalyzer](https://developer.android.com/tools/apkanalyzer).
 2. Kişisel kaydı olmayan, ayrılmış Android test profilinde eski sürümde çevrimdışı QA karakteri oluştur; bir eşya tak, bir ayarı değiştir. Sonra `adb install -r aday.apk` ile üstüne kur; uygulamayı silme, veriyi temizleme, sürümü zorla düşürme. [ADB](https://developer.android.com/tools/adb).
 3. Sürüm kodu artmalı, QA karakteri/eşyası/ayarları açılış ve ikinci yeniden başlatma sonrası korunmalı. Hata olursa dur. Eski dağıtım dosyasını geri açmak, yeni paketi zaten yükleyen cihazı geri almaz; bu cihazlar için daha yüksek kodlu düzeltme gerekir.
+
+## 17 Aralık 21.45 · Üç hat
+
+| Hat | Doğrulama | Açık sınır |
+| --- | --- | --- |
+| Ash Engine | [310b272](https://github.com/EmreOzslu/K-l-Mahzeni/commit/310b272b23d34fd5ad77190d7bc8443b57060ccd): “Testler geçerse / onay verirsem / kota yenilenince” gibi önkoşullu talepler hemen ana dala/yayına alınacak iş sayılmıyor. Ayrı 17 örnekte 7/17 → 17/17, önceki 100 tetik ve 57 regresyon ile çevrimdışı üretim geçti. | Görev fişi önkoşulu kendi gerçekleştirmez veya doğrulamaz; model hızı ölçümü değil. |
+| Açık araç | [2865694](https://github.com/EmreOzslu/K-l-Mahzeni/commit/2865694972b316e5bb20b2f12d565f3782fc7db9): gerçek HUD tuşuna dokunma dahil 7 tarayıcı testi; Yuka bağımlılığı 60 düşmanlı yerel karşılaştırmada reddedildi. | 76/1048 geçersiz çapraz yön için yerel aday var; gerçek mahzen ve fiziksel FPS ayrı. |
+| Depo bakımı | [5ae9326](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5ae9326d6c028edc51b1c11a9833b9ddfaa7b21a): Android imza aramasının dokuz sentetik testi, kimlik bilgisi alınmadan önce çalışan adım olarak iş akışında. Yerel çalıştırma, adım sırası ve sözdizimi geçti. | Canlı GitHub Actions, APK değişimi, fiziksel yükseltme ve ana dal bu turda çalıştırılmadı. |
