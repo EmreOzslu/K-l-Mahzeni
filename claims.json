@@ -119,16 +119,6 @@
         "docs/fikir/DURUM424.md"
       ]
     },
-    "DOT-MAHZEN-ADIM": {
-      "agent": "codex",
-      "branch": "codex/mahzen-ayak-adimi",
-      "paths": [
-        "src/js/x/629_mahzen_adim.js",
-        "tools/tests/mahzen_adim629.cjs"
-      ],
-      "id": "6291712a75ab4c459efc1a28320be9f",
-      "base": "852240fe243e435f32e9f0a9b0cba8cde90e5814"
-    },
     "DOT-BESTIYAR-636": {
       "agent": "codex",
       "base": "0b9b2d7d3d854a7a3d6b6b7b081dc073872e425d",
@@ -291,6 +281,22 @@
       "paths": [
         "ops/cloudflare/account/well-lock-help.mjs",
         "ops/cloudflare/account/well-lock-help-checks.mjs"
+      ]
+    },
+    "DOT-JACK-PAKET5": {
+      "agent": "codex",
+      "branch": "ash/DOT-JACK-PAKET5",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "id": "jack-20261218-dot-jack-paket5",
+      "paths": [
+        "src/js/x/437_dusman_tepkisi.js",
+        "ops/cloudflare/account/gear-compare.mjs",
+        "ops/cloudflare/account/gear-compare-checks.mjs",
+        "ops/cloudflare/account/boss-identity.mjs",
+        "ops/cloudflare/account/boss-identity-checks.mjs",
+        "src/js/x/629_mahzen_adim.js",
+        "tools/tests/mahzen_adim629.cjs",
+        "src/js/x/220_kuyu_isaret.js"
       ]
     }
   },
