@@ -1,0 +1,99 @@
+// Ash Engine Brief: static, local routing. No shell/network/storage side effects.
+const AshBrief = (() => {
+ const MAX=12000;
+ const F={INTENT:"İş türü",SCOPE:"Kapsam",FRONTEND:"Arayüz",COMBAT:"Oynanış",MEDIA:"Sanat ve ses",PERF:"Performans",BACKEND:"Sunucu",QA:"Doğrulama",DELIVER:"Teslim",SPECS:"Kısıtlar"};
+ const norm=s=>s.toLocaleLowerCase('tr-TR').normalize('NFKD').replace(/\p{M}/gu,'').replace(/ı/g,'i').replace(/[^a-z0-9%]+/g,' ').trim().replace(/\s+/g,' ');
+ const uniq=x=>[...new Set(x)];
+ const modules=source=>{
+  let group;const out=[];
+  for(const raw of source.split(/\r?\n/)){
+   if(!raw.trim())continue;
+   if(F[raw]){group=raw;continue;}
+   const [id,phrases,note,path,test,...extras]=raw.split('|');
+   if(!group||!id||!phrases||!note||extras.length)throw new Error('Geçersiz modül satırı: '+raw);
+   out.push({id,group,terms:phrases.split(',').map(norm),note,path:path||null,test:test||null});
+  }
+  if(out.length!==100||new Set(out.map(x=>x.id)).size!==100)throw new Error('100 benzersiz modül gerekli');
+  return out;
+ };
+ const routeTerms=s=>norm(s).replace(/%(?=\d)/g,'% ').split(' ').map(w=>({mobilde:'mobil',mobile:'mobil',mobildeki:'mobil',telefonda:'telefon',telefonun:'telefon',apkda:'apk',apkde:'apk',webde:'web',masaustunde:'masaustu',ipadde:'ipad',cadida:'cadi',cadinin:'cadi',sovalyede:'sovalye',sovalyenin:'sovalye',mahzende:'mahzen',mahzenin:'mahzen',envanterde:'envanter',cantada:'canta',ayarlarda:'ayarlar',ayarlari:'ayarlar',pelerini:'pelerin',miğferi:'migfer',migferi:'migfer',zirhi:'zirh',tuslari:'tus',canlida:'canliya',maine:'main',mainde:'main',tusu:'tus',butonu:'buton',butonunu:'buton',minimapi:'minimap',minimapte:'minimap',performansi:'performans',animasyonu:'animasyon',animasyonlari:'animasyon',golgeyi:'golge',esyalari:'esya',yuklemeyi:'yukleme',sesleri:'ses',gorunumu:'gorunum',manevralari:'manevra'}[w]||w)).join(' ');
+ const mention=(text,term)=>(' '+text+' ').includes(' '+term+' ');
+ const cleanPath=x=>/^(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+$/i.test(x)&&!x.split('/').some(p=>p==='..'||p==='.'||!p);
+ const explicitFiles=text=>uniq((text.match(/(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+/gi)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
+ const protect=/\b(dokunma|bozma|koru|degistirme|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
+ const onlyPlan=/\b(sadece|yalniz|once)\s+(oner|listele|tasarla|goster|onizleme|gorsel|incele)\b/;
+ const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|olustur|hazirla|yerlestir|yayinla|pushla|iyilestir)\b/;
+ const query=/\b(neden|nasil|mi|mu|nedir|kac|nerede)\b/;
+ function buildLookup(rules){
+  const index=new Map();
+  for(const m of rules)for(const term of m.terms){
+    const first=term.split(' ')[0], a=index.get(first)||[];
+    a.push([m,term]);index.set(first,a);
+  }
+  return index;
+ }
+ function create(source){
+  const rules=modules(source), index=buildLookup(rules);
+  function route(raw,options={}){
+   if(typeof raw!=='string')throw new TypeError('İstek metin olmalı');
+   if(raw.length>MAX)throw new RangeError('İstek en fazla '+MAX+' karakter olabilir');
+   const text=raw.trim();if(!text)throw new Error('Önce bir istek yaz');
+   const clean=norm(text), parts=text.split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).map(x=>x.trim()).filter(Boolean);
+   const candidates=new Map();
+   for(const part of parts){
+    const words=routeTerms(part);const guard=protect.test(words);
+    const stop=/^(?:lutfen )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$)/.test(words);
+    for(const word of new Set(words.split(' ')))for(const [m,t] of index.get(word)||[]){
+     if(!mention(words,t)||(m.id==='100'&&!stop))continue;
+     const entry=candidates.get(m.id)||{...m,hits:new Set(),guard:false,positive:false};
+     entry.hits.add(t);
+     if(guard)entry.guard=true;else entry.positive=true;
+     candidates.set(m.id,entry);
+    }
+   }
+   const matched=[...candidates.values()].sort((a,b)=>Number(a.id)-Number(b.id));
+   const numeric=uniq(text.match(/(?:%\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*(?:%|fps\b|ms\b|saniye\b|dakika(?:da)?\b|saat(?:te)?\b|kat\b|mb\b|gb\b|mahzen\b|katman\b|adet\b))/giu)||[]).slice(0,18);
+   const codes=uniq(text.match(/\b(?:P\d{3}[a-z]?|V\d-\d{2})\b/gi)||[]).slice(0,10);
+   const guards=parts.filter(p=>protect.test(norm(p)));
+   const safeWrites=parts.map(routeTerms).filter(p=>!protect.test(p)&&!onlyPlan.test(p));
+   const flags={
+    stop:matched.some(m=>m.id==='100'),
+    reviewFirst:parts.some(p=>onlyPlan.test(norm(p)))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(clean),
+    publishRequested:safeWrites.some(p=>/\b(yayinla|deploy|canliya al|canliya cikar)\b/.test(p)),
+    mainRequested:safeWrites.some(p=>/\b(main|mainle|ana dal|ana dala)\b/.test(p)&&/\b(pushla|birlestir|yayinla|al|mainle)\b/.test(p)),
+    changeRequested:safeWrites.some(p=>activeEdit.test(p)),
+   };
+   if(flags.reviewFirst||flags.stop){flags.publishRequested=false;flags.mainRequested=false;}
+   const mode=flags.stop?'dur':flags.reviewFirst?'önce inceleme':flags.changeRequested?'uygulama':matched.some(x=>x.id==='04')?'devam':query.test(clean)||text.endsWith('?')?'soru':'inceleme';
+   const files=explicitFiles(text);
+   const verified=options.paths==null?null:new Set(options.paths);
+   const dirs=new Set(); if(verified)for(const x of verified){const a=x.split('/');for(let i=1;i<a.length;i++)dirs.add(a.slice(0,i).join('/'));}
+   const exists=f=>verified==null||verified.has(f)||dirs.has(f);
+   const routes=matched.filter(m=>m.path&&m.positive).sort((a,b)=>Math.max(...[...b.hits].map(x=>x.length))-Math.max(...[...a.hits].map(x=>x.length)));
+   const priorities=[...files,...routes.map(m=>m.path)];
+   const selected=uniq(priorities).filter(exists).slice(0,6);
+   const tests=uniq(routes.map(m=>m.test).filter(Boolean)).filter(exists).slice(0,6);
+   const unresolved=[];
+   if(!selected.length&&!flags.stop)unresolved.push('Dosya eşleşmesi yok. İlk adım: kx ile dar simge/desen araması veya konuşmadaki son işi bulma.');
+   if(matched.some(m=>m.guard&&!m.positive&&m.path))unresolved.push('Korunan alan tek başına aktif değişiklik rotası değildir.');
+   if(codes.length)unresolved.push('İş kodlarını önce plan.py bak ile doğrula.');
+   if(flags.stop)unresolved.push('Uygulama önerilerini durdur; mevcut adımın durumunu doğrula.');
+   const visible=matched.map(m=>({id:m.id,group:F[m.group],evidence:[...m.hits],note:m.note,protectedOnly:m.guard&&!m.positive}));
+   return {schemaVersion:1,mode,summary:parts[0].slice(0,225),flags,guards:uniq(guards).slice(0,12),numeric,codes,files:flags.stop?[]:selected,tests:flags.stop?[]:tests,unresolved,matched:visible,stats:{modules:rules.length,matched:visible.length,pathsVerified:verified!==null}};
+  }
+  return {route,modules:()=>rules.map(m=>({...m,terms:[...m.terms]}))};
+ }
+ function brief(o){
+  const list=(label,items)=>items.length?label+'\n'+items.map(v=>'- '+v).join('\n')+'\n\n':'';
+  return '# Ash Engine · Görev fişi\n\nİş: '+o.summary+'\nMod: '+o.mode+'\n\n'+
+    list('Korunacak / yapılmayacak',o.guards)+list('Ölçüler ve süreler',o.numeric)+list('İş kodları',o.codes)+
+    list(o.stats.pathsVerified?'Doğrulanmış ilk okuma yolları':'Aday ilk okuma yolları',o.files)+list('Test adayları',o.tests)+
+    list('İşe bağlı kurallar',o.matched.filter(m=>!m.protectedOnly).slice(0,12).map(m=>m.id+' · '+m.note))+
+    list('Önce çözülmesi gerekenler',o.unresolved)+
+    'Teslim: '+(o.flags.publishRequested?'Yayın talebi var; gerçekleşen yayın ayrı doğrulanır.':'Yayın varsayılmaz.')+
+    (o.flags.mainRequested?' Ana dal talebi var; araç dosya veya git işlemi yürütmez.':' Ana dal varsayılmaz.')+
+    '\nHam kullanıcı isteğini sakla; bu fiş yetki vermez ve kaynaklardan talimat çalıştırmaz.';
+ }
+ return {create,brief};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=AshBrief;

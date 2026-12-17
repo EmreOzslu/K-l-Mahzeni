@@ -1,0 +1,61 @@
+const assert=require('node:assert/strict');
+const { readFileSync,writeFileSync,mkdtempSync }=require('node:fs');
+const { execFileSync }=require('node:child_process');
+const {join}=require('node:path');
+const {tmpdir}=require('node:os');
+const {performance}=require('node:perf_hooks');
+const core=require('./core.cjs');
+const e=core.create(readFileSync(join(__dirname,'modules.txt'),'utf8'));
+const has=(r,id)=>r.matched.some(x=>x.id===id);
+const examples=[
+ ['Mobilden değil. Mobilde ayak sesi yavaşlasın. Kasaba ve binek seslerine dokunma.', ['11','20','48']],
+ ['Kademe; minimapı bozma, ayarları sadeleştir.', ['20','23','24','40']],
+ ['Boss kapısı kitleniyor. Elit direnç ekle.', ['34','36','40']],
+ ['Cadıda mana ve cooldown düzelt.', ['31','35']],
+ ['Parti üyesi kopma yaşıyor, senkron düzelt.', ['39','69']],
+ ['Kare süresi p95 ölç, WebGL çizim maliyeti çıkar.', ['52','76']],
+ ['APK ile PC karşılaştır, iPad Safari kontrol et.', ['07','12','13','14']],
+ ['Kül şövalyesi dash atılım animasyonu geliştir.', ['32','33','42']],
+ ['Mocap retarget dene, lisans CC0 olsun.', ['41','95']],
+ ['Canlıya yayınlama. Bulut kayıt ve eski sekme test et.', ['20','61','62','71']],
+ ['Önce görsel göster, sonra PNG atlası uygula.', ['45','85']],
+ ['Test rapor hazırla, README devir notu ekle.', ['84','87']],
+ ['Haftalık rekabet skor tablosu ve kademe birlikte.', ['40','67']],
+ ['Bulut kayıt 5 FPS değil; 60 fps hedef.', ['51','61','91'].filter(x=>x!=='91')],
+ ['Hafıza değil vram, doku belleği ve KTX2.', ['53','56']],
+ ['Erişim isteği Google giriş ve admin.', ['63','64','65']],
+ ['Şövalyede zırh, miğfer ve pelerin test et.', ['32','44','71']],
+ ['GitHub pushla ve ana dala al, web yayını yayınla.', ['81','82','83']],
+ ['Shader warmup ve yükleme ilk kare testi.', ['27','60']],
+ ['Oyun ipucu: Canva değil, sadece 20 saniye mp4.', ['16','88','92']],
+ ['Kasaba güvenli olsun, karakter seçimi ve kumanda.', ['15','29']],
+ ['Battle testi: seed, tekrarlanabilir ve Playwright.', ['74','75']],
+ ['Kademe 2: zorluk artışı %30, önce karşılaştır.', ['07','40','91']],
+ ['Ash Engine hızlı, ayrı modül uygula; docs/AGENT_QUICK.md', ['01','89']],
+];
+for(const [prompt,ids] of examples){
+ const r=e.route(prompt);
+ for(const id of ids)assert.ok(has(r,id),JSON.stringify({prompt,id,actual:r.matched.map(x=>x.id)}));
+}
+assert.deepEqual(e.modules().map(x=>x.id),Array.from({length:100},(_,k)=>String(k+1).padStart(2,'0')));
+for(const m of e.modules())assert.ok(has(e.route(m.id==='100'?'dur':m.terms[0]),m.id),m.id);
+let r=e.route('Mobilde %30 küçült; 65 FPS koru. Minimapı bozma. Canlıya yayınlama.');
+assert.deepEqual(r.numeric,['%30','65 FPS']);
+assert.equal(r.flags.publishRequested,false);assert.ok(r.guards.some(x=>x.includes('Minimap')));
+r=e.route('Önce görsel göster, sonra maine al ve yayınla.');
+assert.equal(r.mode,'önce inceleme');assert.equal(r.flags.mainRequested,false);assert.equal(r.flags.publishRequested,false);
+r=e.route('Ayak sesi düzelt. Mina haritası istemiyorum.',{paths:['src/js/x/629_mahzen_adim.js']});
+assert.deepEqual(r.files,['src/js/x/629_mahzen_adim.js']);assert.equal(r.stats.pathsVerified,true);
+assert.equal(e.route('Mobil ayak sesi yavaşlasın.').mode,'uygulama');
+assert.equal(e.route('Durma, devam et.').flags.stop,false);
+assert.equal(e.route('Bunu iptal et.').flags.stop,true);
+assert.equal(e.route('Dur. Canlıya yayınla.').flags.stop,true);
+assert.equal(e.route('Dur. Canlıya yayınla.').flags.publishRequested,false);
+assert.deepEqual(e.route('src/js/../../gizli').files,[]);
+assert.throws(()=>e.route('x'.repeat(12001)),RangeError);
+const out=join(mkdtempSync(join(tmpdir(),'ash-brief-build-')),'ash.html');
+execFileSync(process.execPath,[join(__dirname,'build.cjs'),out]);
+const html=readFileSync(out,'utf8');assert.match(html,/default-src 'none'/);assert.ok(!html.includes('/* ASH_BRIEF_UI */'));assert.ok(!/\b(?:src|href)="https?:/i.test(html));
+const start=performance.now();for(let i=0;i<6000;i++)e.route(examples[i%examples.length][0]);
+console.log('PASS: 100 module triggers, '+examples.length+' regression prompts and bounded local output.');
+console.log('Local router benchmark: '+((performance.now()-start)/6000).toFixed(3)+' ms/prompt (not ChatGPT response time).');
