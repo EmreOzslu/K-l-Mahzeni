@@ -86,3 +86,18 @@ fast-check@4.3.0: boss kapısında 1.200 sabit tohumlu vaka ve 16 mevcut senaryo
 - **Mocap:** Mevcut tarayıcı testine `--touch-only` ve `--keyboard-only` seçenekleri eklendi. 851×393 mobil Chromium emülasyonunda gerçek HUD Ateş Topu düğmesine dokunma, tek beceri ve 7 mocap örneği üretti; maliyet 9 mana, süre 0,483 s. Bağımsız klavye ve dokunma koşuları toplam **7/7**, 147 WebGL çizimi. Fiziksel cihaz ve tam kullanıcı yolu değil.
 - **Yuka (reddedilen bağımlılık):** [AStar uygulaması](https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/graph/search/AStar.js) · [MIT](https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/LICENSE). 41×37 sentetik harita, 1.119 yürünebilir düğüm, 1.048 başlangıç, eşit rota maliyeti. 60 düşmanda mevcut paylaşılan alanın p50’si 0,031 ms, Yuka ile düşman başına aramanın p50’si 4,38 ms; yerel Node denemesi, FPS veya tüm algoritmalar için genelleme değil. İki yöntem aynı en kısa uzunlukları üretti.
 - **Somut iyileştirme adayı:** Mevcut yön seçici 1.048 başlangıcın 76’sında engelli köşeye çapraz adım önerdi. Yerel sınır/köşe kontrolü prototipi 1.048/1.048 geçerli en kısa adım verdi. Çarpışma bugün duvardan geçirmiyor; gerçek mahzende takılma etkisi ve yama ayrı doğrulanacak. Kilitli oyun kaynağına, canlıya ve yeni bağımlılıklara dokunulmadı.
+
+## 17 Aralık 22.15 · Gerçek mahzenlerde köşe kontrolü (reddedildi)
+
+Ana dal `111d556` derlemesi, Chromium/Playwright. Mahzen 1, 2, 4; her katta beş gerçek oda merkezi. **16.510** erişilebilir başlangıç/yön kararından **538** geçersiz çapraz adım önerisi, basit köşe kontrolüyle sıfır. Gerçek düşman konumu bulunan hücrelerde, merkezden denenen 227 kararın 10’u köşe hatalıydı. Duvar geçme tespit edilmedi; yön önerisi çarpışmadan ayrıdır.
+
+| Mahzen | Geçersiz adım önce → aday | 8 saniyede varış | Sıfır ilerlemeli takip karesi |
+| --- | --- | --- | --- |
+| 1 · 101 | 177/6.803 → 0 | 34/60 → 34/60 | 477 → 0 |
+| 2 · 202 | 139/4.946 → 0 | 28/60 → 26/60 | 249 → 256 |
+| 4 · 303 | 222/4.761 → 0 | 16/60 → 17/60 | 564 → 606 |
+| Toplam | 538/16.510 → 0 | 78/180 → 77/180 | 1.290 → 862 |
+
+Sentetik başlangıç konumları geçersiz karar üreten örneklerden seçildi (kat başına 60, akış uzunluğu en çok 22). Mevcut `losClear/chase/moveEnt` yürütüldü; sabit 60 adım/saniye. Durma ölçütü: hedefe 0,65 birimden uzakken bir takip adımında 1e-8 birimden az hareket. **Tam savaş, genel oyuncu oranı veya fiziksel FPS ölçümü değil.** Kat 2’de iki varış kaybedildiği için toplam durma düzelmesi adayın kabulü sayılmadı. Yuka kütüphanesi de eklenmedi. Bir sonraki aday, yaratık yarıçapına göre geçilebilir ara nokta seçimi: aynı örneklerde hiçbir katta varış kaybı olmadan yeniden dene.
+
+`python3 tools/perf101/yuka_world_web.py <111d556-derlenmiş-oyun-dizini> <chromium>` · `index.html` SHA-256: `e3c21202af0e9862d1497b4ccd0e591fb5ab5a43c603f015bc6c5514b0027439`. Kod, oyun döngüsünü ve ağ isteklerini ayıran yerel tarayıcı testidir; oyun kodu değişmedi.
