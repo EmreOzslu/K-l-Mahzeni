@@ -335,7 +335,8 @@
         "ops/cloudflare/account/saves.mjs",
         "ops/cloudflare/account/brorest.mjs",
         "ops/cloudflare/account/patch-game.mjs",
-        "ops/cloudflare/account/descent-network-checks.mjs"
+        "ops/cloudflare/account/descent-network-checks.mjs",
+        "ops/cloudflare/account/client.mjs"
       ],
       "id": "ash-descent-02-225b8d286ba3"
     }
