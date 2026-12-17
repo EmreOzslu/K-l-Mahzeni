@@ -26,6 +26,197 @@
         "tools/tests/grid_visibility339.cjs"
       ]
     },
+    "DOT-ASH-BRIEF-FOLLOWUPS": {
+      "agent": "codex",
+      "base": "68c27a0c6db0dada9d861f4b7f39a9b36184af3b",
+      "branch": "codex/ash-engine-gorev-atolyesi",
+      "id": "b52690ee8122c202041614d4337e7f7b",
+      "paths": [
+        "tools/ash-brief/core.cjs",
+        "tools/ash-brief/test.cjs",
+        "tools/ash-brief/README.md"
+      ]
+    },
+    "DOT-ASH-RELEASE-AUDIT": {
+      "agent": "codex",
+      "base": "99d240a0fa6de043df829670c8224bab024edc33",
+      "branch": "codex/github-depo-bakimi",
+      "id": "55680897c34ef9e967031e030dd87ce3",
+      "paths": [
+        "docs/studyo/GITHUB_UC_HAT.md",
+        ".github/workflows/android.yml",
+        "tools/tests/android_signing_lookup_test.py",
+        "tools/tests/android_apk_assets.py",
+        "ops/cloudflare/package-release.py",
+        "ops/cloudflare/demo_atlas.py",
+        "ops/cloudflare/test_demo_atlas.py",
+        "tools/test_item_atlas_retry.cjs"
+      ]
+    },
+    "DOT-ASH-RIG-455": {
+      "agent": "codex",
+      "base": "2df2bbe806c50a11f4c778fe690eb97ecc340bc9",
+      "branch": "codex/acik-repolar-mobil-qa",
+      "id": "8e8569287ad9a4bc4909bea8d354673d",
+      "paths": [
+        "tools/perf101/mocap_skin455.cjs",
+        "docs/ACIK_ARAC_KABUL.md",
+        "src/js/x/632_kare_olcum.js",
+        "tools/perf101/kare632_isolation.cjs",
+        "tools/perf101/mocap_skill_web.py",
+        "tools/perf101/yuka_world_web.py",
+        "tools/perf101/atlas_lossless2245.py"
+      ]
+    },
+    "DOT-BESTIYAR-636": {
+      "agent": "codex",
+      "base": "0b9b2d7d3d854a7a3d6b6b7b081dc073872e425d",
+      "branch": "codex/bestiyar-kontrast636",
+      "id": "dot-bestiyar-kontrast636-20261217",
+      "paths": [
+        "src/js/x/635_bestiyar_modelleri.js",
+        "tools/tests/bestiyar635.cjs"
+      ]
+    },
+    "DOT-BILDIRIM-638": {
+      "agent": "codex",
+      "base": "956dd3879af9024c37dee9491506ccdb80e4a7f8",
+      "branch": "codex/mobil-panel-hud636",
+      "id": "dot-bildirim-638-20261217",
+      "paths": [
+        "src/js/x/638_mobil_bildirim.js",
+        "src/js/x/261_kanca.js",
+        "tools/tests/bildirim638_web.py",
+        "src/js/x/142_zarif.js"
+      ]
+    },
+    "DOT-CANTA-637": {
+      "agent": "codex",
+      "base": "0c0e12dc3f58ab952945a5d517238274730db00a",
+      "branch": "codex/mobil-panel-hud636",
+      "id": "dot-canta-637-20261217",
+      "paths": [
+        "src/js/x/637_canta_karar.js",
+        "src/css/637_canta_karar.css",
+        "tools/tests/canta637_web.py"
+      ]
+    },
+    "DOT-HUD-636": {
+      "agent": "codex",
+      "base": "0b9b2d7d3d854a7a3d6b6b7b081dc073872e425d",
+      "branch": "codex/mobil-panel-hud636",
+      "id": "dot-hud-panel-636-20261217",
+      "paths": [
+        "src/js/x/636_hud_panel_atolye.js",
+        "src/css/636_hud_panel_atolye.css",
+        "tools/tests/hud_panel636_web.py",
+        "docs/qa/mobil-hud-arastirma636.md"
+      ]
+    },
+    "DOT-INVENTORY-PORTRAIT": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-INVENTORY-PORTRAIT",
+      "id": "716b26e320fb4647a8ce7489696066c5",
+      "paths": [
+        "ops/cloudflare/account/inventory-stage.js"
+      ]
+    },
+    "DOT-JACK-CHECKPOINT": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-JACK-CHECKPOINT",
+      "id": "jack-20261218-dot-jack-checkpoint",
+      "paths": [
+        "ops/cloudflare/account/well-lock-help.mjs",
+        "ops/cloudflare/account/well-lock-help-checks.mjs"
+      ]
+    },
+    "DOT-JACK-COMBAT": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-JACK-COMBAT",
+      "id": "jack-20261218-dot-jack-combat",
+      "paths": [
+        "src/js/x/589_storm.js"
+      ]
+    },
+    "DOT-JACK-CONTRAST": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-JACK-CONTRAST",
+      "id": "jack-20261218-dot-jack-contrast",
+      "paths": [
+        "src/js/x/217_tehlike_isareti.js"
+      ]
+    },
+    "DOT-JACK-FRAME-IMPACT": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-JACK-FRAME-IMPACT",
+      "id": "jack-20261218-frame-impact",
+      "paths": [
+        "src/js/x/604_darbe_yarasi.js",
+        "src/js/x/297_yukleme.js",
+        "ops/cloudflare/account/loading-first-frame.mjs"
+      ]
+    },
+    "DOT-JACK-GATE": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-JACK-GATE",
+      "id": "jack-20261218-dot-jack-gate",
+      "paths": [
+        "src/js/oynanis/57_bossroom.js",
+        "ops/cloudflare/account/boss-gate.mjs",
+        "ops/cloudflare/account/boss-gate-checks.mjs"
+      ]
+    },
+    "DOT-JACK-HASK": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-JACK-HASK",
+      "id": "jack-20261218-dot-jack-hask",
+      "paths": [
+        "ops/cloudflare/account/hask-rhythm.mjs",
+        "ops/cloudflare/account/hask-rhythm-checks.mjs"
+      ]
+    },
+    "DOT-JACK-ONBOARD": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-JACK-ONBOARD",
+      "id": "jack-20261218-dot-jack-onboard",
+      "paths": [
+        "ops/cloudflare/account/first-five/floor1.js",
+        "ops/cloudflare/account/first-five/floor1.test.mjs"
+      ]
+    },
+    "DOT-JACK-PAKET5": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-JACK-PAKET5",
+      "id": "jack-20261218-dot-jack-paket5",
+      "paths": [
+        "src/js/x/437_dusman_tepkisi.js",
+        "ops/cloudflare/account/gear-compare.mjs",
+        "ops/cloudflare/account/gear-compare-checks.mjs",
+        "ops/cloudflare/account/boss-identity.mjs",
+        "ops/cloudflare/account/boss-identity-checks.mjs",
+        "src/js/x/629_mahzen_adim.js",
+        "tools/tests/mahzen_adim629.cjs",
+        "src/js/x/220_kuyu_isaret.js"
+      ]
+    },
+    "DOT-TARGET-HUD": {
+      "agent": "codex",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "branch": "ash/DOT-TARGET-HUD",
+      "id": "354593e6517f407eac8b2d9165e49c22",
+      "paths": [
+        "ops/cloudflare/account/target-resistance.mjs"
+      ]
+    },
     "KM-379-KOSU": {
       "agent": "codex",
       "base": "86b07457293eb07b9e16828962685579edf1b3c5",
@@ -117,186 +308,6 @@
         "tools/tests/game_esya424.py",
         "docs/fikir/ESYA424.md",
         "docs/fikir/DURUM424.md"
-      ]
-    },
-    "DOT-BESTIYAR-636": {
-      "agent": "codex",
-      "base": "0b9b2d7d3d854a7a3d6b6b7b081dc073872e425d",
-      "branch": "codex/bestiyar-kontrast636",
-      "id": "dot-bestiyar-kontrast636-20261217",
-      "paths": [
-        "src/js/x/635_bestiyar_modelleri.js",
-        "tools/tests/bestiyar635.cjs"
-      ]
-    },
-    "DOT-HUD-636": {
-      "agent": "codex",
-      "base": "0b9b2d7d3d854a7a3d6b6b7b081dc073872e425d",
-      "branch": "codex/mobil-panel-hud636",
-      "id": "dot-hud-panel-636-20261217",
-      "paths": [
-        "src/js/x/636_hud_panel_atolye.js",
-        "src/css/636_hud_panel_atolye.css",
-        "tools/tests/hud_panel636_web.py",
-        "docs/qa/mobil-hud-arastirma636.md"
-      ]
-    },
-    "DOT-CANTA-637": {
-      "agent": "codex",
-      "base": "0c0e12dc3f58ab952945a5d517238274730db00a",
-      "branch": "codex/mobil-panel-hud636",
-      "id": "dot-canta-637-20261217",
-      "paths": [
-        "src/js/x/637_canta_karar.js",
-        "src/css/637_canta_karar.css",
-        "tools/tests/canta637_web.py"
-      ]
-    },
-    "DOT-BILDIRIM-638": {
-      "agent": "codex",
-      "base": "956dd3879af9024c37dee9491506ccdb80e4a7f8",
-      "branch": "codex/mobil-panel-hud636",
-      "id": "dot-bildirim-638-20261217",
-      "paths": [
-        "src/js/x/638_mobil_bildirim.js",
-        "src/js/x/261_kanca.js",
-        "tools/tests/bildirim638_web.py",
-        "src/js/x/142_zarif.js"
-      ]
-    },
-    "DOT-ASH-BRIEF-FOLLOWUPS": {
-      "agent": "codex",
-      "branch": "codex/ash-engine-gorev-atolyesi",
-      "base": "68c27a0c6db0dada9d861f4b7f39a9b36184af3b",
-      "id": "b52690ee8122c202041614d4337e7f7b",
-      "paths": [
-        "tools/ash-brief/core.cjs",
-        "tools/ash-brief/test.cjs",
-        "tools/ash-brief/README.md"
-      ]
-    },
-    "DOT-ASH-RIG-455": {
-      "agent": "codex",
-      "branch": "codex/acik-repolar-mobil-qa",
-      "base": "2df2bbe806c50a11f4c778fe690eb97ecc340bc9",
-      "id": "8e8569287ad9a4bc4909bea8d354673d",
-      "paths": [
-        "tools/perf101/mocap_skin455.cjs",
-        "docs/ACIK_ARAC_KABUL.md",
-        "src/js/x/632_kare_olcum.js",
-        "tools/perf101/kare632_isolation.cjs",
-        "tools/perf101/mocap_skill_web.py",
-        "tools/perf101/yuka_world_web.py",
-        "tools/perf101/atlas_lossless2245.py"
-      ]
-    },
-    "DOT-ASH-RELEASE-AUDIT": {
-      "agent": "codex",
-      "branch": "codex/github-depo-bakimi",
-      "base": "99d240a0fa6de043df829670c8224bab024edc33",
-      "id": "55680897c34ef9e967031e030dd87ce3",
-      "paths": [
-        "docs/studyo/GITHUB_UC_HAT.md",
-        ".github/workflows/android.yml",
-        "tools/tests/android_signing_lookup_test.py",
-        "tools/tests/android_apk_assets.py",
-        "ops/cloudflare/package-release.py",
-        "ops/cloudflare/demo_atlas.py",
-        "ops/cloudflare/test_demo_atlas.py",
-        "tools/test_item_atlas_retry.cjs"
-      ]
-    },
-    "DOT-TARGET-HUD": {
-      "agent": "codex",
-      "branch": "ash/DOT-TARGET-HUD",
-      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
-      "id": "354593e6517f407eac8b2d9165e49c22",
-      "paths": [
-        "ops/cloudflare/account/target-resistance.mjs"
-      ]
-    },
-    "DOT-INVENTORY-PORTRAIT": {
-      "agent": "codex",
-      "branch": "ash/DOT-INVENTORY-PORTRAIT",
-      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
-      "id": "716b26e320fb4647a8ce7489696066c5",
-      "paths": [
-        "ops/cloudflare/account/inventory-stage.js"
-      ]
-    },
-    "DOT-JACK-ONBOARD": {
-      "branch": "ash/DOT-JACK-ONBOARD",
-      "agent": "codex",
-      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
-      "id": "jack-20261218-dot-jack-onboard",
-      "paths": [
-        "ops/cloudflare/account/first-five/floor1.js",
-        "ops/cloudflare/account/first-five/floor1.test.mjs"
-      ]
-    },
-    "DOT-JACK-COMBAT": {
-      "branch": "ash/DOT-JACK-COMBAT",
-      "agent": "codex",
-      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
-      "id": "jack-20261218-dot-jack-combat",
-      "paths": [
-        "src/js/x/589_storm.js"
-      ]
-    },
-    "DOT-JACK-GATE": {
-      "branch": "ash/DOT-JACK-GATE",
-      "agent": "codex",
-      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
-      "id": "jack-20261218-dot-jack-gate",
-      "paths": [
-        "src/js/oynanis/57_bossroom.js",
-        "ops/cloudflare/account/boss-gate.mjs",
-        "ops/cloudflare/account/boss-gate-checks.mjs"
-      ]
-    },
-    "DOT-JACK-CONTRAST": {
-      "agent": "codex",
-      "branch": "ash/DOT-JACK-CONTRAST",
-      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
-      "id": "jack-20261218-dot-jack-contrast",
-      "paths": [
-        "src/js/x/217_tehlike_isareti.js"
-      ]
-    },
-    "DOT-JACK-HASK": {
-      "agent": "codex",
-      "branch": "ash/DOT-JACK-HASK",
-      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
-      "id": "jack-20261218-dot-jack-hask",
-      "paths": [
-        "ops/cloudflare/account/hask-rhythm.mjs",
-        "ops/cloudflare/account/hask-rhythm-checks.mjs"
-      ]
-    },
-    "DOT-JACK-CHECKPOINT": {
-      "agent": "codex",
-      "branch": "ash/DOT-JACK-CHECKPOINT",
-      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
-      "id": "jack-20261218-dot-jack-checkpoint",
-      "paths": [
-        "ops/cloudflare/account/well-lock-help.mjs",
-        "ops/cloudflare/account/well-lock-help-checks.mjs"
-      ]
-    },
-    "DOT-JACK-PAKET5": {
-      "agent": "codex",
-      "branch": "ash/DOT-JACK-PAKET5",
-      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
-      "id": "jack-20261218-dot-jack-paket5",
-      "paths": [
-        "src/js/x/437_dusman_tepkisi.js",
-        "ops/cloudflare/account/gear-compare.mjs",
-        "ops/cloudflare/account/gear-compare-checks.mjs",
-        "ops/cloudflare/account/boss-identity.mjs",
-        "ops/cloudflare/account/boss-identity-checks.mjs",
-        "src/js/x/629_mahzen_adim.js",
-        "tools/tests/mahzen_adim629.cjs",
-        "src/js/x/220_kuyu_isaret.js"
       ]
     }
   },
