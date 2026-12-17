@@ -43,6 +43,11 @@ def check(browser,code,width,height,mobile,active):
   original=p.evaluate(coords,targets)
   assert any(original.get(id) and original[id][0][2]>0 for id in ['s0','mmc']),original
   if not active:return original
+  if mobile and height>width:
+   # The shipped phone deliberately guards portrait; compare it untouched above.
+   # Then expose only the test fixture's panel to exercise future portrait reflow.
+   assert p.locator('#kmRotate87').is_visible()
+   p.add_style_tag(content='#kmRotate87{display:none!important}')
   assert ev("openNpc('smith');PANEL==='npc'")
   panel=p.locator('#panel');tabs=panel.locator('#pTabs > .tab')
   assert tabs.count()==5,(tabs.all_text_contents(),panel.locator('#pBody').inner_text()[:350])
