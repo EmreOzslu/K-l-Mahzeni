@@ -119,6 +119,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         info = ev(INF); info['derin628'] = mod
                         print('@@DERIN', f, json.dumps(info, ensure_ascii=False), flush=True)
                         spot(f'd{f}_giris{ek}', *info['start'])
+                    if f in (20, 27):  # P061: aynı sahnede düşman kenar ışığı kapalı/açık
+                        for mod in (False, True):
+                            kr = ev(f"(SET.s628kontrast={'true' if mod else 'false'},window.__s628&&__s628.kontrast?__s628.kontrast({'true' if mod else 'false'}):null)")
+                            print('@@KONTRAST', f, mod, json.dumps(kr, ensure_ascii=False), flush=True)
+                            spot(f"d{f}_kontrast_{'acik' if mod else 'kapali'}", *info['start'])
                     if f in (8, 20, 27, 41):  # P059 duvar üstü: aynı sahnede yalnız üst taş parlama/öz ışık
                         for mod in (False, True):
                             dv = ev(f"(SET.s628duvar={'true' if mod else 'false'},window.__s628&&__s628.duvar?__s628.duvar({'true' if mod else 'false'}):null)")
@@ -135,6 +140,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 spot(f'm{f}_giris', info['start'][0], info['start'][1])
                 rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
                 if rm: spot(f'm{f}_orta', *rm)
+                if rm and f in (3, 4):  # P061: aynı sahnede düşman kenar ışığı kapalı/açık
+                    for mod in (False, True):
+                        kr = ev(f"(SET.s628kontrast={'true' if mod else 'false'},window.__s628&&__s628.kontrast?__s628.kontrast({'true' if mod else 'false'}):null)")
+                        print('@@KONTRAST', f, mod, json.dumps(kr, ensure_ascii=False), flush=True)
+                        spot(f"m{f}_kontrast_{'acik' if mod else 'kapali'}", *rm)
                 if info['exit']: spot(f'm{f}_cikis', info['exit'][0], info['exit'][1] + 2.5)
                 if f == 4:  # P056: aynı tohumla kat yeniden kurulur, 628 kan kapalı/açık; yanına bir düşman ateş havuzu (main'de ikisi de taban)
                     for mod in (False, True):
