@@ -23,6 +23,13 @@ const AshBrief = (() => {
  const protect=/\b(dokunma|bozma|koru|degistirme|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
  const onlyPlan=/\b(sadece|yalniz|once)\s+(oner|listele|tasarla|goster|onizleme|gorsel|incele)\b/;
  const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|olustur|hazirla|yerlestir|yayinla|pushla|iyilestir)\b/;
+ const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
+ const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
+ const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
+ const noLive=/\b(?:canliya|prod|production|web) (?:\w+ ){0,3}(?:yayinlama(?:yin)?|deploy etme(?:yin)?|alma(?:yin)?|cikarma(?:yin)?)(?: lutfen)?$|(?:^| )yayinlama(?:yin)?(?: lutfen)?$/;
+ const noMain=/\b(?:pushlama|birlestirme|gonderme|yayinlama|alma|dokunma|degistirme)(?:yin)?(?: lutfen)?$/;
+ const deniesMain=p=>mainTarget.test(p)&&noMain.test(p);
+ const guarded=p=>protect.test(p)||noLive.test(p)||deniesMain(p);
  const query=/\b(neden|nasil|mi|mu|nedir|kac|nerede)\b/;
  function buildLookup(rules){
   const index=new Map();
@@ -38,10 +45,10 @@ const AshBrief = (() => {
    if(typeof raw!=='string')throw new TypeError('İstek metin olmalı');
    if(raw.length>MAX)throw new RangeError('İstek en fazla '+MAX+' karakter olabilir');
    const text=raw.trim();if(!text)throw new Error('Önce bir istek yaz');
-   const clean=norm(text), parts=text.split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).map(x=>x.trim()).filter(Boolean);
+   const clean=norm(text), parts=text.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).map(x=>x.trim()).filter(Boolean);
    const candidates=new Map();
    for(const part of parts){
-    const words=routeTerms(part);const guard=protect.test(words);
+    const words=routeTerms(part);const guard=guarded(words);
     const stop=/^(?:lutfen )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$)/.test(words);
     for(const word of new Set(words.split(' ')))for(const [m,t] of index.get(word)||[]){
      if(!mention(words,t)||(m.id==='100'&&!stop))continue;
@@ -54,16 +61,21 @@ const AshBrief = (() => {
    const matched=[...candidates.values()].sort((a,b)=>Number(a.id)-Number(b.id));
    const numeric=uniq(text.match(/(?:%\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*(?:%|fps\b|ms\b|saniye\b|dakika(?:da)?\b|saat(?:te)?\b|kat\b|mb\b|gb\b|mahzen\b|katman\b|adet\b))/giu)||[]).slice(0,18);
    const codes=uniq(text.match(/\b(?:P\d{3}[a-z]?|V\d-\d{2})\b/gi)||[]).slice(0,10);
-   const guards=parts.filter(p=>protect.test(norm(p)));
-   const safeWrites=parts.map(routeTerms).filter(p=>!protect.test(p)&&!onlyPlan.test(p));
+   const guards=parts.filter(p=>guarded(routeTerms(p)));
+   const normalized=parts.map(routeTerms);
+   const safeWrites=normalized.filter(p=>!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p));
+   const denyLive=normalized.some(p=>noLive.test(p));
+   const denyMain=normalized.some(deniesMain);
    const flags={
     stop:matched.some(m=>m.id==='100'),
-    reviewFirst:parts.some(p=>onlyPlan.test(norm(p)))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(clean),
+    reviewFirst:normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(clean),
     publishRequested:safeWrites.some(p=>/\b(yayinla|deploy|canliya al|canliya cikar)\b/.test(p)),
-    mainRequested:safeWrites.some(p=>/\b(main|mainle|ana dal|ana dala)\b/.test(p)&&/\b(pushla|birlestir|yayinla|al|mainle)\b/.test(p)),
+    mainRequested:safeWrites.some(p=>mainTarget.test(p)&&/\b(pushla|birlestir|yayinla|al|mainle)\b/.test(p)),
     changeRequested:safeWrites.some(p=>activeEdit.test(p)),
    };
-   if(flags.reviewFirst||flags.stop){flags.publishRequested=false;flags.mainRequested=false;}
+   const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
+   if(denyLive||flags.reviewFirst||flags.stop)flags.publishRequested=false;
+   if(denyMain||flags.reviewFirst||flags.stop)flags.mainRequested=false;
    const mode=flags.stop?'dur':flags.reviewFirst?'önce inceleme':flags.changeRequested?'uygulama':matched.some(x=>x.id==='04')?'devam':query.test(clean)||text.endsWith('?')?'soru':'inceleme';
    const files=explicitFiles(text);
    const verified=options.paths==null?null:new Set(options.paths);
@@ -76,6 +88,7 @@ const AshBrief = (() => {
    const unresolved=[];
    if(!selected.length&&!flags.stop)unresolved.push('Dosya eşleşmesi yok. İlk adım: kx ile dar simge/desen araması veya konuşmadaki son işi bulma.');
    if(matched.some(m=>m.guard&&!m.positive&&m.path))unresolved.push('Korunan alan tek başına aktif değişiklik rotası değildir.');
+   if(contradictory)unresolved.push('Aynı teslim hedefi için hem izin hem yasak var; yasak önceliklidir.');
    if(codes.length)unresolved.push('İş kodlarını önce plan.py bak ile doğrula.');
    if(flags.stop)unresolved.push('Uygulama önerilerini durdur; mevcut adımın durumunu doğrula.');
    const visible=matched.map(m=>({id:m.id,group:F[m.group],evidence:[...m.hits],note:m.note,protectedOnly:m.guard&&!m.positive}));

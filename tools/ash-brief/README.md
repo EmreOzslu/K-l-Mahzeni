@@ -30,7 +30,7 @@ Bir kuralın kaydı: **sabit kimlik · Türkçe eşleşme · uygulama notu · il
 
 Fiş iş türünü, kapsamı, korunan davranışları, sayıları, ilgili okuma yollarını, test adaylarını ve teslim sinyalini ayırır. En çok altı okuma yolu ve altı test önerir. Kullanıcının verdiği dosya yolu öne gelir. “Önce görsel” ve “dur” gibi ifadeler yayın sinyalini bastırır.
 
-**Ham istek geçerlidir.** Adayları ve özellikle olumsuzlamaları gözden geçir. CLI yalnız Git’in takip ettiği yol adlarını doğrular; Git erişimi yoksa yollar aday kalır. Araç istemdeki komutları çalıştırmaz, internete veri göndermez, geçmiş tutmaz ve Git dalını değiştirmez. Uygulama için [ajan rehberini](../../docs/AGENT_QUICK.md) izle.
+**Ham istek geçerlidir.** Adayları ve özellikle olumsuzlamaları gözden geçir. Aynı yayın hedefi için hem izin hem yasak varsa fiş yasağı korur; ana dal ve canlı yayın ayrı değerlendirilir. CLI yalnız Git’in takip ettiği yol adlarını doğrular; Git erişimi yoksa yollar aday kalır. Araç istemdeki komutları çalıştırmaz, internete veri göndermez, geçmiş tutmaz ve Git dalını değiştirmez. Uygulama için [ajan rehberini](../../docs/AGENT_QUICK.md) izle.
 
 ## Doğrula
 
@@ -38,4 +38,4 @@ Fiş iş türünü, kapsamı, korunan davranışları, sayıları, ilgili okuma 
 node tools/ash-brief/test.cjs
 ```
 
-Testler 100 kural tetiklemesini, 24 örnek istemi ve çevrimdışı HTML derlemesini kapsar. **8× bir hedef, doğrulanmış sonuç değil.** Uçtan uca kıyas için aynı görevleri fişli ve fişsiz çöz: ilk doğru dosyaya kadar geçen süreyi, açılan dosya sayısını, yanlış yönlendirmeyi, düzeltme turlarını ve kabul testlerinin sonucunu ayrı kaydet.
+Testler 100 kural tetiklemesini, 24 mevcut örnek istemi, 19 karma izin ve kapsam örneğini ve çevrimdışı HTML derlemesini kapsar. **8× bir hedef, doğrulanmış sonuç değil.** Uçtan uca kıyas için aynı görevleri fişli ve fişsiz çöz: ilk doğru dosyaya kadar geçen süreyi, açılan dosya sayısını, yanlış yönlendirmeyi, düzeltme turlarını ve kabul testlerinin sonucunu ayrı kaydet.

@@ -56,6 +56,33 @@ assert.throws(()=>e.route('x'.repeat(12001)),RangeError);
 const out=join(mkdtempSync(join(tmpdir(),'ash-brief-build-')),'ash.html');
 execFileSync(process.execPath,[join(__dirname,'build.cjs'),out]);
 const html=readFileSync(out,'utf8');assert.match(html,/default-src 'none'/);assert.ok(!html.includes('/* ASH_BRIEF_UI */'));assert.ok(!/\b(?:src|href)="https?:/i.test(html));
+const compound=[
+["Canlıya yayınla. Ama bu tur canlıya yayınlama.","p0m0c1u1"],
+["Main'e pushla. Ana dala dokunma.","p0m0c1u1"],
+["Ana dala al. Main'e alma.","p0m0u1"],
+["Oyunu canlıya al. Prod deploy etme.","p0m0u1"],
+["Önce test raporunu göster, sonra main'e pushla ve canlıya al.","p0m0r1"],
+["Önce iki seçenek için bana sor. Web sürümünü yayınla.","p0m0r1"],
+["Minimapı bozma ve paneli düzelt.","c1u0","Minimapı bozma"],
+["Sosyal butona dokunma ve ayarları sadeleştir; tema değiştir.","c1u0","Sosyal butona dokunma"],
+["Main'e pushlama ve deney dalına pushla. Canlıya yayınlama.","m0p0c1u0","Main'e pushlama"],
+["Main'e pushlama. Onaylı paketi canlıya yayınla.","m0p1"],
+["Canlıya yayınlama. Ayrı dalda düzelt.","m0p0c1"],
+["Canlıya yayınlama. Ana dala al.","m1p0"],
+["Minimapı bozma. Web sürümünü açıkça yayınla.","m0p1"],
+["GitHub'a pushla ve ana dala al; web sürümünü canlıya yayınla.","m1p1"],
+["Canlıya yayınla! Dur.","m0p0s1"],
+["Durma; sadece görsel göster, sonra canlıya yayınla.","m0p0r1s0"],
+["Prod deploy etme.","m0p0u0","Prod deploy etme"],
+["Canlıya almayın lütfen.","m0p0u0","Canlıya almayın lütfen"],
+["Önce düzenle sonra göster, paneli düzelt.","p0m0c1r0"]];
+function checkCompound(r,wants,guard){
+ const values={p:r.flags.publishRequested,m:r.flags.mainRequested,c:r.flags.changeRequested,r:r.flags.reviewFirst,s:r.flags.stop,u:r.unresolved.some(x=>x.includes('yasak önceliklidir'))};
+ return [...wants.matchAll(/([a-z])([01])/g)].every(([,key,want])=>values[key]===(want==='1'))&&(!guard||r.guards.includes(guard));
+}
+for(const [prompt,wants,guard] of compound)assert.ok(checkCompound(e.route(prompt),wants,guard),prompt);
+console.log('PASS: '+compound.length+' compound permission and routing prompts.');
+
 const start=performance.now();for(let i=0;i<6000;i++)e.route(examples[i%examples.length][0]);
 console.log('PASS: 100 module triggers, '+examples.length+' regression prompts and bounded local output.');
 console.log('Local router benchmark: '+((performance.now()-start)/6000).toFixed(3)+' ms/prompt (not ChatGPT response time).');
