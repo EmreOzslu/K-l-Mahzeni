@@ -215,6 +215,24 @@
         "ops/cloudflare/test_demo_atlas.py",
         "tools/test_item_atlas_retry.cjs"
       ]
+    },
+    "DOT-TARGET-HUD": {
+      "agent": "codex",
+      "branch": "ash/DOT-TARGET-HUD",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "id": "354593e6517f407eac8b2d9165e49c22",
+      "paths": [
+        "ops/cloudflare/account/target-resistance.mjs"
+      ]
+    },
+    "DOT-INVENTORY-PORTRAIT": {
+      "agent": "codex",
+      "branch": "ash/DOT-INVENTORY-PORTRAIT",
+      "base": "c0119a492a394d8fcb7c261dd493c8f9b2be1127",
+      "id": "716b26e320fb4647a8ce7489696066c5",
+      "paths": [
+        "ops/cloudflare/account/inventory-stage.js"
+      ]
     }
   },
   "version": 1
