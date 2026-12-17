@@ -9,7 +9,7 @@ Playwright ve uyumlu Chromium gerektirir. Yerel, seri koşar; canlı hesap yok.
 İlk kat testi artık eski haritanın mutlak x konumunu değil, giriş odasının içinde ve geçilebilir hücrede başlamayı denetler.
 
 ## 2. axe-core
-4.14.1 ile Türkçe çanta paneli: iki görünür düğmede erişilebilir ad uyuşmazlığı (data-upo, data-upk). Deneysel düzeltme, dekoratif okları yardımcı teknolojiden gizleyip basılı durumu bildirince aynı taramada 2 → 0. Bu dalda oyun değişikliği yok; uygulama için Türkçe/İngilizce etiket, buton davranışı ve üretilen index farkı birlikte doğrulanmalı. Ayarlar taraması tamamlanmadı.
+4.14.1 ile Türkçe çanta paneli: iki görünür düğmede erişilebilir ad uyuşmazlığı (data-upo, data-upk). Deneysel düzeltme, dekoratif okları yardımcı teknolojiden gizleyip basılı durumu bildirince aynı taramada 2 → 0. İkinci koşu: Türkçe 2 → 0, İngilizce 1 → 0; dokununca aria-pressed değişiyor. Yerel üretim derlemesi ve index doğrulaması geçti. Bu dalda oyun değişikliği yok. Ayarlar taraması tamamlanmadı.
 
 ## 3. GLB / Meshopt
 Khronos Validator: üç karakter/zırh örneğinde 0 yapısal hata. glTF Transform 4.5.1'in normal meshopt işlemi görsel iskeleti parçalara ayırdığı için reddedildi. Mevcut Meshopt çözücüsüyle ayrı bufferView denemesi özgün veri baytlarını korudu; tek iskelet değişmedi.
