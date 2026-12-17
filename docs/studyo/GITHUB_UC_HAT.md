@@ -32,3 +32,11 @@ Bu teslim yalnız görev/test dallarına ve bakım raporuna aittir. Ana dal veya
 ## Android bakım düzeltmesi · 17 Aralık 21.32
 
 İmza aramasının önceki Bash satırı tırnakları yutarak gerçek jq’da derleme hatası veriyordu; sahte CLI önceki testi yanlış geçirmişti. Yeni ad araması `jq --arg` kullanır, tüm sayfaları eşler ve iki dosya da benzersiz doğrulanmadan indirmez. Yok, çift, geçersiz kimlik, ağ/komut ve parola hataları güvenli şekilde durur; **9 yerel regresyon**, YAML ve Bash sözdizimi geçti. `python3 tools/tests/android_signing_lookup_test.py`. Gerçek imza bilgisi, donanım veya canlı yayın kullanılmadı. Sabit APK bağlantısının güncellenmesi hâlâ üretim dışı doğrulama gerektirir; mevcut dağıtım adımları değiştirilmedi.
+
+### Sabit APK bağlantısı ve cihaz provası
+
+Sabit sürüm sayfası 200 ve eski indirme URL’si 302 döndürdü; CDN bağlantısı zaman aşımına uğradığından tam APK dosyası ve sertifika yeniden doğrulanmadı. Ayrı bir prova modeli on hata/başarı senaryosunda hiçbir arşiv dosyasını silmedi. Ancak GitHub aynı sürümde iki eş adlı dosyaya izin vermediğinden art arda iki ad değiştirme atomik değil; geçici 404 ve geri yükleme hatası mümkün. [GitHub varlık API’si](https://docs.github.com/en/rest/releases/assets). Bu nedenle sabit canlı bağlantı, etiket ve yayın adımları değiştirilmedi.
+
+1. Onaylı eski paket ve aday için `apksigner verify --print-certs` ile aynı SHA-256 imzacıyı; `apkanalyzer manifest application-id` ile aynı uygulamayı ve `manifest version-code` ile adayın daha yüksek olduğunu doğrula. Kaynağın indirme özeti ve paket özeti eşleşmeli. [apksigner](https://developer.android.com/tools/apksigner) · [apkanalyzer](https://developer.android.com/tools/apkanalyzer).
+2. Kişisel kaydı olmayan, ayrılmış Android test profilinde eski sürümde çevrimdışı QA karakteri oluştur; bir eşya tak, bir ayarı değiştir. Sonra `adb install -r aday.apk` ile üstüne kur; uygulamayı silme, veriyi temizleme, sürümü zorla düşürme. [ADB](https://developer.android.com/tools/adb).
+3. Sürüm kodu artmalı, QA karakteri/eşyası/ayarları açılış ve ikinci yeniden başlatma sonrası korunmalı. Hata olursa dur. Eski dağıtım dosyasını geri açmak, yeni paketi zaten yükleyen cihazı geri almaz; bu cihazlar için daha yüksek kodlu düzeltme gerekir.
