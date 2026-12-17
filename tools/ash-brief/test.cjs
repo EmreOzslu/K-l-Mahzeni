@@ -120,6 +120,37 @@ const actualDelivery=(e,raw)=>{const r=e.route(raw);return [r.flags.publishReque
 for(const [raw,p,m,d] of deliveryCases)assert.deepEqual(actualDelivery(e,raw),[!!p,!!m,!!d],raw);
 console.log('PASS: '+deliveryCases.length+' conditional release requests.');
 
+const quoting=[
+ ["README’ye “main'e pushla” yaz.",0,0,0,0],
+ ["‘Sürüm notları’ bölümüne “canlıya al” ifadesini ekle.",0,0,1,0],
+ ['"canlıya al" ne demek?',0,0,0,0],
+ ['CI deploy neden takılıyor?',0,0,0,0],
+ ['Paneli düzelt. Deploy notlarını ayrı listele.',0,0,1,0],
+ ['Mainle ilgili bir rapor hazırla.',0,0,1,0],
+ ["`main'e pushla` ve `yayımla` örneklerini karşılaştır.",0,0,0,0],
+ ["Bunu örnek diye göster:\n```txt\nmain'e pushla\ncanlıya al\n```",0,0,0,0],
+ ['Canlıya al ne demek?',0,0,0,0],
+ ['“Dur” kelimesi burada ne anlatıyor? Düzeni iyileştir.',0,0,1,0],
+ ['“Sadece görsel göster” yazısını kaldır. Oyunu canlıya al.',1,0,null,0],
+ ['“Canlıya yayınlama” cümlesini örnekten çıkar; onaylı oyunu canlıya al.',1,0,null,0],
+ ["“Main'e pushlama” notunu açıklamaya al; sonra main'e pushla.",0,1,1,0],
+ ["Main'e pushla lütfen; tanıtımı canlıya al.",1,1,1,0],
+ ['Canlıya çık. Mainle.',1,1,null,0],
+ ['Deploy et lütfen.',1,0,null,0],
+ ['Deployment planını yap.',0,0,1,0],
+ ['Ana dala al ama yalnızca testler geçerse.',0,0,0,0],
+ ['Canlıya al. Dur.',0,0,0,1],
+ ['“Dur”; raporu hazırla.',0,0,1,0],
+ ['Adım listesine «önce test et» ekle. Onaylı sürümü canlıya al.',1,0,1,0],
+ ["Onaydan sonra main'e pushla. “onayı verdim” sadece örnek.",0,0,1,0],
+ ["Main'e pushla denince hangi dal etkilenir?",0,0,null,0]
+];
+for(const [raw,...wanted] of quoting){
+ const f=e.route(raw).flags;
+ [f.publishRequested,f.mainRequested,f.changeRequested,f.stop].forEach((v,i)=>{if(wanted[i]!=null)assert.equal(v,!!wanted[i],raw+' flag '+i);});
+}
+console.log('PASS: '+quoting.length+' quoted and discussed command cases.');
+
 const start=performance.now();for(let i=0;i<6000;i++)e.route(examples[i%examples.length][0]);
 console.log('PASS: 100 module triggers, '+examples.length+' regression prompts and bounded local output.');
 console.log('Local router benchmark: '+((performance.now()-start)/6000).toFixed(3)+' ms/prompt (not ChatGPT response time).');

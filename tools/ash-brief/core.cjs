@@ -32,6 +32,10 @@ const AshBrief = (() => {
  const guarded=p=>protect.test(p)||noLive.test(p)||deniesMain(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|her sey yolundaysa)\b/;
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|kontrol et|dogrula)\b/;
+ const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»/g;
+ const discussing=/\b(?:ne demek|ne olur|ne oluyor|ne ise yarar|mi diyorsun|mu diyorsun|denince|komutu (?:nedir|ne|nasil)|kelimesini|ifadesini|ornegini)\b/;
+ const stopCommand=/^(?:lutfen )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$)/;
+ const clauses=s=>s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).map(x=>x.trim()).filter(Boolean);
  const query=/\b(neden|nasil|mi|mu|nedir|kac|nerede)\b/;
  function buildLookup(rules){
   const index=new Map();
@@ -47,11 +51,13 @@ const AshBrief = (() => {
    if(typeof raw!=='string')throw new TypeError('İstek metin olmalı');
    if(raw.length>MAX)throw new RangeError('İstek en fazla '+MAX+' karakter olabilir');
    const text=raw.trim();if(!text)throw new Error('Önce bir istek yaz');
-   const clean=norm(text), parts=text.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).map(x=>x.trim()).filter(Boolean);
+   const direct=text.replace(literalSpan,' ');
+   const clean=norm(text), parts=clauses(text), normalized=clauses(direct).map(routeTerms);
+   const stopRequested=normalized.some(p=>stopCommand.test(p));
    const candidates=new Map();
    for(const part of parts){
     const words=routeTerms(part);const guard=guarded(words);
-    const stop=/^(?:lutfen )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$)/.test(words);
+    const stop=stopRequested&&stopCommand.test(words);
     for(const word of new Set(words.split(' ')))for(const [m,t] of index.get(word)||[]){
      if(!mention(words,t)||(m.id==='100'&&!stop))continue;
      const entry=candidates.get(m.id)||{...m,hits:new Set(),guard:false,positive:false};
@@ -64,15 +70,15 @@ const AshBrief = (() => {
    const numeric=uniq(text.match(/(?:%\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*(?:%|fps\b|ms\b|saniye\b|dakika(?:da)?\b|saat(?:te)?\b|kat\b|mb\b|gb\b|mahzen\b|katman\b|adet\b))/giu)||[]).slice(0,18);
    const codes=uniq(text.match(/\b(?:P\d{3}[a-z]?|V\d-\d{2})\b/gi)||[]).slice(0,10);
    const guards=parts.filter(p=>guarded(routeTerms(p)));
-   const normalized=parts.map(routeTerms);
    const safeWrites=normalized.filter(p=>!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p));
+   const deliveryWrites=safeWrites.filter(p=>!discussing.test(p));
    const denyLive=normalized.some(p=>noLive.test(p));
    const denyMain=normalized.some(deniesMain);
    const flags={
-    stop:matched.some(m=>m.id==='100'),
-    reviewFirst:normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(clean),
-    publishRequested:safeWrites.some(p=>/\b(yayinla|deploy|canliya al|canliya cik(?:ar)?)\b/.test(p)),
-    mainRequested:safeWrites.some(p=>mainTarget.test(p)&&/\b(pushla|birlestir|yayinla|al|mainle)\b/.test(p)),
+    stop:stopRequested,
+    reviewFirst:normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
+    publishRequested:deliveryWrites.some(p=>/\b(yayinla|yayimla|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
+    mainRequested:deliveryWrites.some(p=>mainTarget.test(p)&&/\b(pushla|birlestir|yayinla|al)\b|\bmainle(?: lutfen)?$/.test(p)),
     changeRequested:safeWrites.some(p=>activeEdit.test(p)),
    };
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
