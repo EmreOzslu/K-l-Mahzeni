@@ -116,7 +116,8 @@ const AshBrief = (() => {
    const deliveryWrites=safeWrites.filter(p=>eligibleDelivery.has(p)&&!discussing.test(p));
    // Binding a delivery verb to a different conjunct must not turn a
    // read-only main reference into a write, or a preview into a live release.
-   const releaseActions=deliveryWrites.flatMap(p=>p.split(/ ve /));
+   const negatedReport=/\b(?:pushla(?:yalim)?|birlestir|al|yayinla(?:yalim)?|yayimla(?:yalim)?|deploy(?: et)?|canliya cik(?:ar)?) (?:diye )?de(?:miyorum|medim|miyoruz|medik)\b/;
+   const releaseActions=deliveryWrites.flatMap(p=>p.split(/ ve /)).filter(p=>!negatedReport.test(p));
    const previewTarget=/\b(?:onizleme(?:yi|ye|de|si(?:ni|ne|nde)?)?|preview|test dal(?:i(?:na|nda|nin)?|ina|inda)?|gorev dal(?:i(?:na|nda|nin)?|ina|inda)?)\b/;
    const explicitProduction=/\b(?:canliya|uretime|production|prod)\b/;
    const denyLive=normalized.some(p=>noLive.test(p)||[...p.matchAll(inlineLive)].length>0);
