@@ -106,13 +106,18 @@ const AshBrief = (() => {
    const eligibleDelivery=new Set(deliverySegments.flatMap((segment,i)=>
     i%2===0&&!deliverySegments[i+1]?.includes('?')?clauses(segment).map(routeTerms):[]));
    const deliveryWrites=safeWrites.filter(p=>eligibleDelivery.has(p)&&!discussing.test(p));
+   // Binding a delivery verb to a different conjunct must not turn a
+   // read-only main reference into a write, or a preview into a live release.
+   const releaseActions=deliveryWrites.flatMap(p=>p.split(/ ve /));
+   const previewTarget=/\b(?:onizleme(?:yi|ye|de)?|preview|test dal(?:ina|inda)?|gorev dal(?:ina|inda)?)\b/;
+   const explicitProduction=/\b(?:canliya|uretime|production|prod)\b/;
    const denyLive=normalized.some(p=>noLive.test(p));
    const denyMain=normalized.some(deniesMain);
    const flags={
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
-    publishRequested:deliveryWrites.some(p=>/\b(yayinla|yayimla|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
-    mainRequested:deliveryWrites.some(p=>mainTarget.test(p)&&/\b(pushla|birlestir|yayinla|al)\b|\bmainle(?: lutfen)?$/.test(p)),
+    publishRequested:releaseActions.some(p=>(!previewTarget.test(p)||explicitProduction.test(p))&&/\b(yayinla|yayimla|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
+    mainRequested:releaseActions.some(p=>mainTarget.test(p)&&/\b(pushla(?:yalim)?|birlestir|yayinla|al)\b|\bmainle(?: lutfen)?$/.test(p)),
     changeRequested:safeWrites.some(p=>activeEdit.test(p)),
    };
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
