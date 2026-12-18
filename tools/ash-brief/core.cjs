@@ -26,8 +26,8 @@ const AshBrief = (() => {
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
- const noLive=/\b(?:canliya|uretime|prod|production|web) (?:\w+ ){0,3}(?:yayinlama(?:yin|yalim)?|deploy etme(?:yin|yelim)?|alma(?:yin|yalim)?|cik(?:ma(?:yin|yalim)?|arma(?:yin|yalim)?)|gonderme(?:yin|yelim)?|tasima(?:yin|yalim)?)(?: lutfen)?$|(?:^| )yayinlama(?:yin|yalim)?(?: lutfen)?$|\b(?:yayin|deploy) (?:yapma(?:yin|yalim)?|acma(?:yin|yalim)?)(?: lutfen)?$/;
- const noMain=/\b(?:pushlama|birlestirme|gonderme|yayinlama|alma|gecme|dokunma|degistirme)(?:yin)?(?: lutfen)?$/;
+ const noLive=/\b(?:canliya|uretime|dagitima|prod|production|web) (?:\w+ ){0,3}(?:yayinlama(?:yin|yalim)?|deploy etme(?:yin|yelim)?|alma(?:yin|yalim)?|cik(?:ma(?:yin|yalim)?|arma(?:yin|yalim)?)|gonderme(?:yin|yelim)?|tasima(?:yin|yalim)?)(?: lutfen)?$|(?:^| )yayinlama(?:yin|yalim)?(?: lutfen)?$|\b(?:yayin|deploy) (?:yapma(?:yin|yalim)?|acma(?:yin|yalim)?)(?: lutfen)?$/;
+ const noMain=/\b(?:pushlama|birlestirme|gonderme|yayinlama|alma|gecme|dokunma|degistirme)(?:yin|yalim|yelim)?(?: lutfen)?$/;
  const deniesMain=p=>mainTarget.test(p)&&noMain.test(p);
  const guarded=p=>protect.test(p)||noLive.test(p)||deniesMain(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|her sey yolundaysa)\b/;
