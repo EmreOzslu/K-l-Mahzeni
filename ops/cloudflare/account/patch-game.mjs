@@ -1,3 +1,4 @@
+import {patchAshRigBeta} from './ashrig-bundle.mjs';
 import {patchGreatswordImpact098} from './greatsword-impact-098.mjs';
 import {patchDescentNine} from './descent-nine.mjs';
 import {patchDescentMastery} from './descent-mastery.mjs';
@@ -458,5 +459,6 @@ s=patchBestiaryPortraits(s,JSON.parse(fs.readFileSync(new URL('./bestiary-portfo
 s=patchDescentMastery(s);
 s=patchDescentNine(s);
 s=patchGreatswordImpact098(s);
+s=patchAshRigBeta(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
