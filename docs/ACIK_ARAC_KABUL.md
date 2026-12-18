@@ -147,3 +147,7 @@ Yayımlanmış `920c207` APK ve AAB’de `boss_music.mp3` (1.717.132 B) ve `dung
 ## 18 Aralık 06.15 · Satış öncesi iki parça için tanımlayıcılar
 
 Arşivden salt okunur ffprobe kontrolü: parça süreleri 199,656 s (`boss_music.mp3`, SHA-256 `0ac356f85f86605278ce251af85fe9756271738e60bbb1f1a9471c3f2db60427`) ve 178,008 s (`dungeon_music.mp3`, SHA-256 `a8facca90392e47e7246c4625bbb248cba30c9f12336147dd557458d8885a6b6`). İkisi de 48 kHz stereo MP3; APK oyun HTML’i iki dosyaya doğrudan atıf taşıyor. Karmalar belgeyi veya ilerideki ikame dosyasını eşleştirmek içindir, lisans ya da çalma testi değildir. Dosya, müzik ayarı veya yayın değiştirilmedi.
+
+## 18 Aralık 06.45 · Model sıkıştırma hedefi
+
+`920c207` Android arşivinde 1.384 oyun dosyasının 1.384 ayrı SHA-256 değeri var; birebir yinelenen varlık yok. Büyük sekiz kahraman GLB’si 29.661.476 B; gömülü WebP doku aralıkları 13.387.232 B (%45). Sekizinin GLB JSON’u da `EXT_texture_webp` gösteriyor. Mevcut dokuları sırf WebP’ye çevirmek ya da tam kopya silmek burada kazanç vaat etmiyor. Sırada Şövalye ve Cadı’nın geometri/animasyon aralıklarını ayırıp tek modelde açılış, rig pozu ve boyutla A/B ölçmek var. Bu turda oyun varlığı veya bağımlılık değiştirilmedi.
