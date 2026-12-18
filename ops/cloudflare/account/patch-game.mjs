@@ -1,6 +1,7 @@
 import {patchAshLayoutCommon} from './ashlayout-common.mjs';
 import {patchAshLayoutWell} from './ashlayout-well.mjs';
 import {patchAshLayoutClass} from './ashlayout-class.mjs';
+import {patchAshAtelier} from './ashatelier.mjs';
 import {patchAshRigBeta} from './ashrig-bundle.mjs';
 import {patchGreatswordImpact098} from './greatsword-impact-098.mjs';
 import {patchDescentNine} from './descent-nine.mjs';
@@ -466,5 +467,6 @@ s=patchAshRigBeta(s);
 s=patchAshLayoutCommon(s);
 s=patchAshLayoutWell(s);
 s=patchAshLayoutClass(s);
+s=patchAshAtelier(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
