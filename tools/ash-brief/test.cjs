@@ -282,3 +282,18 @@ for(const [prompt,main,live] of [
  assert.deepEqual([mainRequested,publishRequested],[main,live],prompt);
 }
 console.log('11 teslim sorusu, ayrı komut ve önkoşul kontrolü geçti.');
+for(const [prompt,main,live] of [
+ ["Yayınla. Canlıya gönderme sakın.",false,false],
+ ["Ana dala al. Main'e pushlama sakın.",false,false],
+ ["Yayınla ve dağıtıma çıkarma şimdilik.",false,false],
+ ["Main'e pushla ve canlıya alma şimdilik.",true,false],
+ ["Yayınla ve ana dala dokunma sakın.",false,true],
+ ["Ana dala al ve canlıya çıkarmayın lütfen şimdilik.",true,false],
+ ["Ana dala al ve yayınlama sakın.",true,false],
+ ["'Canlıya gönderme sakın' ne demek? Yayınla.",false,true],
+ ["Yayınlama ayarını değiştir. Main'e pushla ve yayınla.",true,true]
+]){
+ const {mainRequested,publishRequested}=e.route(prompt).flags;
+ assert.deepEqual([mainRequested,publishRequested],[main,live],prompt);
+}
+console.log('Dokuz ek uyarı ve erteleme sınırı geçti.');
