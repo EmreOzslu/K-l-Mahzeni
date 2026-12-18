@@ -160,3 +160,40 @@ if(html)test('regional generators: single and multi-part routes across five acts
  }
  console.log('Regional routes',count,'vaults',rooms);assert.ok(count>100&&rooms>10);
 });
+import {descentBlend,descentRadius,descentDecode,descentSync} from './descent-nine.mjs';
+test('movement radius is stable across rotation and capped on tablets',()=>{
+ for(const [w,h] of [[320,690],[375,812],[412,915],[768,1024],[1024,1366]]){
+  const r=descentRadius(w,h);assert.ok(r>=38&&r<=52);assert.equal(r,descentRadius(h,w));
+  assert.equal(nineStick(r/r,.15,false),1);
+ }
+});
+test('out of order damage counts once, state snapshots only advance',()=>{
+ const peer={},z={id:7,kind:'dungeon',exitIt:{hidden:true,g:{}},seal:{visible:true}};
+ for(const n of [3,1,2,5,4,36])assert.ok(nineFresh(peer,z,'hit',n));
+ for(const n of [1,2,3,4,5,36])assert.ok(!nineFresh(peer,z,'hit',n));
+ for(const n of [5,4,2])if(nineFresh(peer,z,'snap',n))descentSync(z,{nine:n,gate:n===5});
+ assert.ok(z.exitIt.g.visible&&!z.exitIt.hidden&&!z.seal.visible);
+});
+test('interrupted casts blend briefly without leaking poses to another zone',()=>{
+ const THREE=createRequire(import.meta.url)('../../../vendor/three-r147/build/three.min.js');
+ const K={},B=[new THREE.Bone()],q=B[0].quaternion;
+ descentBlend(K,B,1,1,10,.6,1);q.set(0,1,0,0);descentBlend(K,B,2,1,10.01,.01,1);
+ assert.ok(q.w>.9);q.set(0,1,0,0);descentBlend(K,B,2,1,10.08,.08,1);assert.equal(q.w,0);
+ q.identity();descentBlend(K,B,3,2,10.09,.01,1);assert.equal(q.w,1);
+});
+if(html&&process.env.ASH_MOTION_BIN)test('both captured banks use continuous normalized rotations',()=>{
+ const buf=fs.readFileSync(process.env.ASH_MOTION_BIN);
+ const data=new Int16Array(buf.buffer,buf.byteOffset,buf.byteLength/2);
+ const bank=JSON.parse(between('const MOCAP588_IDX=', ';').split('=')[1]);
+ const bones=JSON.parse(between('const MOCAP455_DATA={keys:12,bones:','],').split('bones:')[1]+']');
+ let count=0;
+ for(const clip of Object.values(bank).flat()){
+  const f=descentDecode(data,clip[5],clip[4],bones.length);count++;
+  for(let i=0;i<f.length;i+=4){
+   assert.ok(Math.abs(Math.hypot(f[i],f[i+1],f[i+2],f[i+3])-1)<1e-6);
+   const b=i-4*bones.length;
+   if(b>=0)assert.ok(f[i]*f[b]+f[i+1]*f[b+1]+f[i+2]*f[b+2]+f[i+3]*f[b+3]>=-1e-6);
+  }
+ }
+ assert.equal(count,200);
+});
