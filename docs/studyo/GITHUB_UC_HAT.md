@@ -246,3 +246,13 @@ Bu turda ana dal, canlı ayarlar ve varlık dosyaları değişmedi.
 - Açık araçlar `6169792`: Acemi malzemesi doğal olarak üç ayrı ağda (göğüslük, çizme, eldiven). Yalnız bu renk verisini değiştiren yerel adayda GLB 5.794.064 → 5.136.956 bayt. Önceki sahne Acemi ağını göstermiyordu; görsel eşdeğerlik veya cihaz FPS’si kabul edilmedi.
 - AshBrief `8fa126a`: “Şimdilik dur” ile belirli bir işi durdurmayı ayıran yerel aday 11 yeni kapsam denemesi ve 10 önceki cümleyi geçti; ana dala/canlıya dokunulmadı, görev dalındaki çekirdek değişmedi.
 - Yayın `efd47fb`: derleme `50286501235`, web `50286501004` ve Android `50286501147` başarılı; sanat kapısı `50286505937` iptal. Android koşumunun dosya listesi boş; APK/AAB’nin aynı koşuma ait olduğu kanıtlanmadı. Canlı ayar değiştirilmedi.
+
+## 18 Aralık 16.45 · Üç hat
+
+| Hat | Kanıt | Sınır / sonraki adım |
+| --- | --- | --- |
+| Açık kaynak ve model QA | Önceki [kayıpsız geometri pilotu](https://github.com/EmreOzslu/K-l-Mahzeni/commit/6169792ef537ec70bc408fe650e7e89cb8054ec3) kararı değişmedi. Ayrı giyilmiş ekipman provasındaki 96 px yerel ölçümde Pul–Ejder ve Pul–Zincir dış hatları sırasıyla %99,7 ve %99,5 örtüştü. | Bu karşılaştırma eski görsellerdeki benzerliği belgeliyor; kalite/FPS skoru değil. Yeni model provası ayrı iş. |
+| Ash Engine | [Durdurma kapsamı düzeltmesi](https://github.com/EmreOzslu/K-l-Mahzeni/commit/d89a479b4b9e4d2a4574c4f3ce4694d3ff52678a) yalnız Görev Atölyesi dalında. Yeni yedi global durdurma, yerel iş kapsamı ve alıntı gerilemesi mevcut çevrimdışı pakette geçti. | Bu bir yönlendirme yardımcısı; yürütme, yayın izni veya model hızı değil. |
+| Depo bakımı | [Mobil panel yayını](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50306224110): `0c17b94` derleme ve beta aşaması başarılı. GitHub blob özeti test edilen tek CSS dosyasıyla eş. | Kapalı web görünüm değişikliği fiziksel Android veya APK sürüm kanıtı değil. |
+
+Ana dal ve canlı dağıtım bu arka plan turunda değiştirilmedi.
