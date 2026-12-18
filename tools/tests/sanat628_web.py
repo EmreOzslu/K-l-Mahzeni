@@ -42,6 +42,22 @@ def emit(name, png):
 BOX = r"""(()=>{const B=new THREE.Box3(),v=new THREE.Vector3(),W=innerWidth,H=innerHeight;function bx(o){if(!o)return null;B.setFromObject(o);if(B.isEmpty())return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ok=false;for(let i=0;i<8;i++){v.set(i&1?B.max.x:B.min.x,i&2?B.max.y:B.min.y,i&4?B.max.z:B.min.z).project(camera);if(v.z>1)continue;ok=true;const X=(v.x*.5+.5)*W,Y=(-v.y*.5+.5)*H;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y);}return ok&&x1>0&&y1>0&&x0<W&&y0<H?[x0,y0,x1,y1].map(n=>Math.round(n)):null;}
  return {W,H,pl:bx(P.rig&&P.rig.root),en:(Z&&Z.enemies||[]).filter(e=>!e.dead&&e.hp>0).map(e=>bx(e.rig&&e.rig.root)).filter(Boolean).slice(0,12)};})()"""
 
+# P080: kasabadaki düz renkli (dokusuz) malzemelerin sayımı; sarı-pembe-beyaz yer tutucu ailesi işaretlenir
+CENSUS = r"""(()=>{const H=new THREE.Color(),hsl={},out={},fam={sari:0,pembe:0,beyaz:0,diger:0};
+ const sinif=c=>{c.getHSL(hsl);const h=hsl.h*360,s=hsl.s,l=hsl.l;if(s<.18&&l>.72)return 'beyaz';if(h>=35&&h<=70&&s>.35&&l>.45)return 'sari';if((h>=290||h<15)&&s>.25&&l>.6)return 'pembe';return 'diger';};
+ scene.traverse(o=>{if(!o.isMesh||!o.visible)return;let v=o;while(v){if(v.visible===false)return;v=v.parent;}
+  for(const m of [].concat(o.material)){if(!m||!m.color||m.map||m.isShaderMaterial||m.isMeshBasicMaterial&&m.transparent)continue;
+   const k=m.uuid;let r=out[k];const tri=o.geometry&&o.geometry.index?o.geometry.index.count/3:(o.geometry&&o.geometry.attributes.position?o.geometry.attributes.position.count/3:0);const n=o.isInstancedMesh?o.count:1;
+   if(!r){r=out[k]={renk:m.color.getHexString(),aile:sinif(m.color),tip:m.type,ad:m.name||'',vc:!!m.vertexColors,em:m.emissive?m.emissive.getHexString():null,adet:0,tri:0,ornek:[]};}
+   r.adet+=n;r.tri+=tri*n;if(r.ornek.length<3)r.ornek.push((o.name||'?')+'<'+(o.parent&&o.parent.name||'?')+' @'+Math.round(o.getWorldPosition(new THREE.Vector3()).x)+','+Math.round(o.getWorldPosition(new THREE.Vector3()).z));}});
+ const a=Object.values(out);for(const r of a)fam[r.aile]+=r.adet;a.sort((x,y)=>y.adet-x.adet);
+ return {malzeme:a.length,aile:fam,ilk:a.filter(r=>r.aile!=='diger').slice(0,25),genel:a.slice(0,10)};})()"""
+# P080: aile malzemelerini kısa süre macentaya boyar (yalnız kanıt karesi), sonra geri alır
+BOYA = r"""(on=>{window.__b080=window.__b080||new Map();const hsl={};
+ const sinif=c=>{c.getHSL(hsl);const h=hsl.h*360,s=hsl.s,l=hsl.l;return (s<.18&&l>.72)||(h>=35&&h<=70&&s>.35&&l>.45)||((h>=290||h<15)&&s>.25&&l>.6);};
+ if(on){scene.traverse(o=>{if(!o.isMesh)return;for(const m of [].concat(o.material)){if(!m||!m.color||m.map||__b080.has(m)||!sinif(m.color))continue;__b080.set(m,m.color.getHex());m.color.setHex(0xff00ff);}});}
+ else{for(const [m,c] of __b080)m.color.setHex(c);__b080.clear();}return __b080.size;})"""
+
 SHOT = """(n=>{updateCamera(0,true);camera.updateMatrixWorld();const t=[];let calls=0,tri=0;renderer.info.autoReset=false;
  for(let i=0;i<4;i++)drawRest628();
  for(let i=0;i<n;i++){renderer.info.reset();const a=performance.now();drawRest628();t.push(performance.now()-a);calls=renderer.info.render.calls;tri=renderer.info.render.triangles;}
@@ -115,6 +131,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         ms = ev("(()=>{updateCamera(0,true);drawRest628();return Math.round(performance.now())})()") - t0
                         emit(f'cadi_b_{ad}_{faz}', p.screenshot(type='jpeg', quality=85, timeout=60000, animations='disabled'))
                         print('@@BUYU', ad, faz, json.dumps({'ok': ok, 'ms': round(ms)}), flush=True)
+            if cls == 'sovalye' and (not ONLY or 'p' in ONLY.split(',')):  # P080 kasaba malzeme sayımı
+                print('@@P080', json.dumps(ev(CENSUS), ensure_ascii=False), flush=True)
+                for ad, xz in [('giris', (30, 32.8))] + [(a, ev(f"(()=>{{const i=TOWN.inter.find(i=>i.kind==='{k}'||i.id==='{k}'||i.npc==='{k}'||i.n==='{k}');return i?[i.x,i.z+3]:null}})()")) for a, k in [('kuyu', 'xs_kuyu'), ('demirci', 'smith'), ('ahir', 'stab')]]:
+                    if not xz: continue
+                    print('@@P080B', ad, ev(BOYA + '(true)'), flush=True); spot('p080_' + ad + '_boyali', *xz)
+                    ev(BOYA + '(false)')
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
