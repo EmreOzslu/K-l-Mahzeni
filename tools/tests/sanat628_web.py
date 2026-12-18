@@ -176,7 +176,22 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         ev(f"SET.s628uyari={'true' if mod else 'false'};if(window.__s628&&__s628.uyari)__s628.uyari();true"); p.wait_for_timeout(250)
                         k = 'acik' if mod else 'kapali'
                         print('@@P088', ad, 'yogun_' + k, json.dumps(ev(OVL), ensure_ascii=False), flush=True); spot('q_' + ad + '_yogun_' + k, *xz)
-                    p.wait_for_timeout(3800)
+                    SAY = """(()=>{const g=e=>{let q=e,o=1;while(q&&q!==document.body){const c=getComputedStyle(q);if(c.display==='none'||c.visibility==='hidden')return 0;o*=+c.opacity;q=q.parentElement;}return o;};
+                      const hud=[...document.querySelectorAll('#ctx,#lootlog .ll,#lootlog .ll9,#msgs>*,#banner')].filter(e=>(e.textContent.trim()||e.id==='ctx')&&g(e)>.05).map(e=>e.getBoundingClientRect()).filter(r=>r.width>2);
+                      let n=0,v=0;for(const e of document.querySelectorAll('#labels .lbl:not(.pl)')){if(g(e)<.05)continue;v++;const r=e.getBoundingClientRect();if(hud.some(h=>r.left<h.right-2&&h.left<r.right-2&&r.top<h.bottom-2&&h.top<r.bottom-2))n++;}return [n,v,hud.length];})()"""
+                    seri = {False: [], True: []}
+                    ev("msg('Nadir: Kül Kılıcı');msg('+120 altın');msg('Kül yükü 3/5');true")
+                    for i in range(16):  # aynı sahnede 200 ms arayla kapalı/açık dönüşümlü
+                        mod = bool(i % 2); ev(f"SET.s628uyari={'true' if mod else 'false'};__s628.uyari&&__s628.uyari();true"); p.wait_for_timeout(120); seri[mod].append(ev(SAY))
+                    print('@@P088SERI', ad, json.dumps({'kapali': seri[False], 'acik': seri[True]}), flush=True)
+                    p.wait_for_timeout(3500)
+                SYN = """((mod)=>{SET.s628uyari=mod;const h=document.createElement('div');h.textContent='Kül yükü 3/5';h.style.cssText='position:fixed;left:40%;top:40%;width:120px;height:20px;z-index:99';
+                  const kap=[document.getElementById('msgs'),document.getElementById('lootlog')].find(e=>e&&getComputedStyle(e).display!=='none');(kap.id==='lootlog'&&(h.className='ll'),kap.appendChild(h));
+                  const mk=(c,t)=>{const e=document.createElement('div');e.className='lbl '+c;e.textContent='deneme';e.style.cssText='position:fixed;left:'+t+';top:40%;transform:none';document.getElementById('labels').appendChild(e);return e;};
+                  const a=mk('x','42%'),b=mk('pl','42%'),c=mk('x','10%');const r=__s628.uyari();const op=e=>+getComputedStyle(e).opacity;
+                  const o={kap:kap.id,gizli:r.gizli,ust:op(a),sosyal:op(b),uzak:op(c)};for(const e of [h,a,b,c])e.remove();return o;})"""
+                for mod in ('false', 'true'):
+                    print('@@P088SYN', mod, json.dumps(ev(SYN + f'({mod})')), flush=True)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
