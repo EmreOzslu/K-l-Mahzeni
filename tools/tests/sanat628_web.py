@@ -193,6 +193,40 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                   const o={kap:kap.id,gizli:r.gizli,dun:typeof Z!=='undefined'&&Z&&Z.kind,hzin:zin(h),hr:h.getBoundingClientRect().width,ust:op(a),sosyal:op(b),uzak:op(c)};for(const e of [h,a,b,c])e.remove();return o;})"""
                 for mod in ('false', 'true'):
                     print('@@P088SYN', mod, json.dumps(ev(SYN + f'({mod})')), flush=True)
+            if cls == 'sovalye' and ONLY and 'g' in ONLY.split(','):  # P089 taban: boss, kat bekçisi ve elit ölümünden sonra ekran
+                KAYIT = """(()=>{const W=innerWidth,H=innerHeight,G={t0:performance.now(),ek:[]};window.__g628=G;
+                  const mo=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1&&n.nodeType!==3)continue;const t=(n.textContent||'').trim();if(!t)continue;
+                   const el=n.nodeType===1?n:n.parentElement;G.ek.push([Math.round(performance.now()-G.t0),(el.id?'#'+el.id:'')+(typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+'<'+(el.parentElement&&el.parentElement.id||'')+'>',t.slice(0,40)]);}});
+                  mo.observe(document.body,{childList:true,subtree:true,characterData:false});G.mo=mo;return true;})()"""
+                ORTA = """(()=>{const W=innerWidth,H=innerHeight,c=[W*.35,H*.3,W*.65,H*.7],out=[];
+                  for(const el of document.querySelectorAll('body *')){if(el.closest('canvas,svg,script,style,#labels'))continue;const r=el.getBoundingClientRect();
+                   const w=Math.min(r.right,c[2])-Math.max(r.left,c[0]),h=Math.min(r.bottom,c[3])-Math.max(r.top,c[1]);if(w<=0||h<=0||w*h<(c[2]-c[0])*(c[3]-c[1])*.06)continue;
+                   let o=1,q=el,vis=true;while(q&&q!==document.body){const cs=getComputedStyle(q);if(cs.display==='none'||cs.visibility==='hidden'){vis=false;break;}o*=+cs.opacity;q=q.parentElement;}
+                   if(!vis||o<.3)continue;const cs=getComputedStyle(el);const dolu=cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.backgroundImage!=='none';if(!dolu&&!(el.textContent||'').trim())continue;
+                   out.push([(el.id?'#'+el.id:'')+(typeof el.className==='string'?'.'+el.className.split(' ')[0]:''),Math.round(w*h/((c[2]-c[0])*(c[3]-c[1]))*100),(el.innerText||'').trim().slice(0,30)]);}
+                  return out;})()"""
+                def akis(ad, bul, hazirla=None):
+                    e = ev(f"(()=>{{const e={bul};if(!e)return null;P.x=e.x+1.5;P.z=e.z+1.5;return [e.x,e.z,e.name||e.t,!!e.boss,!!e.guard,e.rar]}})()")
+                    if not e: print('@@P089', ad, 'yok', flush=True); return
+                    p.wait_for_timeout(900); ev(KAYIT)
+                    ev(f"(()=>{{const e={bul};e.hp=0;killEnemy(e);return true}})()")
+                    for t in (300, 1000, 2000, 3500):
+                        p.wait_for_timeout(t - (0 if t == 300 else {1000: 300, 2000: 1000, 3500: 2000}[t]))
+                        print('@@P089', ad, 'orta', t, json.dumps(ev(ORTA), ensure_ascii=False), flush=True)
+                        if t == 1000: spot('g_' + ad, e[0], e[1])
+                    print('@@P089', ad, 'bilgi', json.dumps(e, ensure_ascii=False), 'ek', json.dumps(ev("(()=>{const G=__g628;G.mo.disconnect();return G.ek})()"), ensure_ascii=False), flush=True)
+                    p.wait_for_timeout(2500)
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;true"); p.wait_for_timeout(1500)
+                ev("(()=>{const e=spawnEnemy(Z,'zombie',P.x+3,P.z,2);if(e){e.elite628=1;e.stun=1e9}return !!e})()")
+                akis('elit', "Z.enemies.find(e=>e.elite628&&!e.dead)")
+                akis('bekci', "Z.enemies.find(e=>e.guard&&!e.dead)")
+                for f in (5, 10, 15, 20):
+                    ev(f"enterFloor({f},{SEED});true"); ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
+                    ev("P.ifr=1e9;true"); p.wait_for_timeout(1500)
+                    if ev("!!Z.enemies.find(e=>e.boss&&!e.dead)"):
+                        akis('boss' + str(f), "Z.enemies.find(e=>e.boss&&!e.dead)"); break
+                else: print('@@P089 boss yok', flush=True)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
