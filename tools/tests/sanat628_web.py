@@ -270,7 +270,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     seri(mod + '_az', .28); seri(mod + '_kritik', .10); seri(mod + '_geri', 1.0, n=6)
                     print('@@H87 durum', mod, json.dumps(ev("window.__s628&&__s628.can?__s628.can():null")), flush=True)
                     print('@@H87 yerxp', mod, json.dumps(ev("(()=>{const r=document.getElementById('xpb').getBoundingClientRect(),n=document.getElementById('lvN').getBoundingClientRect(),q=document.getElementById('plate').getBoundingClientRect();return {xpb:[r.left,r.top,r.width,r.height].map(Math.round),ad:[n.left,n.top,n.width].map(Math.round),plaka:[q.left,q.top,q.width,q.height].map(Math.round)}})()")), flush=True)
-                    ev("P.hp=ST.maxHp;P.ifr=0;try{enemyHitPlayer(null,Math.max(1,ST.maxHp*.05),'phys')}catch(e){};true"); p.wait_for_timeout(60)
+                    ev("P.hp=ST.maxHp;P.ifr=0;P.shield=0;P.es=0;P.buff.koruma=0;try{enemyHitPlayer(null,Math.max(1,ST.maxHp*.05),'phys','dot')}catch(e){};true"); p.wait_for_timeout(60)
                     v1 = ev(OR); p.wait_for_timeout(500); v2 = ev(OR); ev("P.ifr=1e9;P.hp=ST.maxHp;true")
                     print('@@H87 vurus', mod, json.dumps({'60ms': v1['low'], '560ms': v2['low']}), flush=True)
                 ev("SET.s628can=true;true")
