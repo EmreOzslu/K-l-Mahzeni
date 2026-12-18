@@ -22,7 +22,7 @@ const AshBrief = (() => {
  const explicitFiles=text=>uniq((text.match(/(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+/gi)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
  const protect=/\b(dokunma|bozma|koru|degistirme|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
  const onlyPlan=/\b(?:(?:sadece|yalniz|once)\s+(?:oner|listele|tasarla|goster|onizleme|gorsel|incele)|(?:sadece|yalniz|yalnizca)\s+(?:bir\s+)?(?:plan(?:i|lama)?|taslak|rapor)\s+(?:hazirla|cikar|yaz|sun|olustur))\b/;
- const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|olustur|hazirla|yerlestir|yayinla|pushla|iyilestir)\b/;
+ const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla|pushla|iyilestir)\b/;
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
@@ -168,5 +168,6 @@ const AshBrief = (() => {
  return {create,brief};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=AshBrief;
+
 
 
