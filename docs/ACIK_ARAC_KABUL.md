@@ -135,3 +135,7 @@ Canlı yapı numarası 920c207 doğrulandı. Aynı kaynaktan üretilmiş korumal
 ## 18 Aralık 04.15 · Vuruş sınırı: dört şekil
 
 920c207 kaynak HTML ve aynı kaynaktan korumalı HTML üzerinde daire, halka, koni ve çizgi modelleri, beş farklı yön ve 131.220 merkez örneğiyle karşılaştırıldı. Yerel ve korumalı hasar sorgusu ile hesaplanan uyarı sınırı örneklenen noktalarda aynı sonucu verdi. Bu matematiksel eşleşmedir; poligon rasteri, ekran kontrastı, sesli/sessiz algılama veya fiziksel cihaz FPS'si hakkında sonuç vermez. Yeni bağımlılık ve oyun dosyası değişikliği yok.
+
+## 18 Aralık 05.15 · Android varlıkları ve kaynak notu eşliği
+
+Yayımlanmış `920c207` APK ve AAB içindeki oyun varlıkları (sırasıyla `assets/assets/` ve `base/assets/assets/`) yol ve açılmış dosya baytlarıyla karşılaştırıldı: **1.384/1.384 eşit**, tek pakette kalan dosya yok. Ash580, Heavy589, Live583 ve SFX12 kaynak notları iki pakette de var ve eş. Bu sonuç daha önceki web paketlerindeki not farkını giderilmiş saymaz; seslerin ticari haklarını veya cihaz performansını da doğrulamaz. Yeni ses, görsel veya bağımlılık eklenmedi.
