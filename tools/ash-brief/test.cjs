@@ -569,3 +569,18 @@ assert.equal(e.route('Test dalı önizlemesini yayınlayalım.').flags.publishRe
 assert.equal(e.route('Ana dal önizlemesini yayınlayalım.').flags.mainRequested,false);
 assert.equal(e.route('Canlıya yayınlamayalım.').flags.publishRequested,false);
 assert.equal(e.route('CI başarılı olursa canlıya yayınlayalım.').flags.publishRequested,false);
+
+for(const prompt of [
+ 'Canlıya al ama önce testi tamamla.',
+ 'Testler geçtikten sonra canlıya al.',
+ 'CI kontrolleri geçildikten sonra main’e pushla.',
+ 'Önce mobil testleri çalıştır, ardından canlıya al.',
+ 'Main’e pushla, önce smoke testi bitir.'
+]){
+ const r=e.route(prompt);
+ assert.equal(r.flags.mainRequested,false,prompt);
+ assert.equal(r.flags.publishRequested,false,prompt);
+}
+assert.equal(e.route('Testler geçti. Şimdi canlıya al.').flags.publishRequested,true);
+assert.equal(e.route('Şimdi main’e pushla.').flags.mainRequested,true);
+console.log('7 test koşulu ve tamamlanmış test denetimi geçti.');
