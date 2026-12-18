@@ -75039,8 +75039,8 @@ if(typeof mode132==='function'){const _m=mode132;mode132=function(){const m=_m.a
   return m==='ultra'&&SET.netlik!=='ultra'&&!autoAndroid132()?'dengeli':m;};
  try{netInit31();fgApply();}catch(e){}}
 
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe / s628uyari = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088, P087) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe / s628uyari / s628can = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -75208,6 +75208,36 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
   S628.n.uyari=n;return n;}
  setInterval(()=>{try{tur628();}catch(e){}},200);
  window.__s628.uyari=()=>({gizli:tur628()});}
+
+/* --- can (P087): düşük canda sürekli nabız atan kızıl kenar yerine eşik geçişinde tek kısa parlama (az %30, kritik %15;
+ %40 üstüne çıkınca yeniden kurulur). Vuruş parlaması (07_combat .9) korunur. Kalp titreşimi (584, 6 kez) bölüm başına bire iner.
+ Azaltılmış hareket (SET.motion180=false, SET.nf12, sistem ayarı): parlama yok; şekil + KRİTİK yazısı (582) kalır.
+ EXP çizgisi (ekranın 0,0 köşesine düşüyordu, konumsuz) sol üstte ad/ikon plakasının altına, ad sütunu hizasında. --- */
+{const st=document.createElement('style');st.textContent=
+ 'html.c628 body:has(#oH) #lowhp{opacity:0!important}html.c628 body:has(#oH) #lowhp.h628{opacity:.9!important;transition:none!important}'+
+ '#lo628{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(170,20,10,.5) 100%)}'+
+ 'html.c628:not(.r628) #lo628.f{animation:lo628 .45s ease-out 1}@keyframes lo628{0%{opacity:0}25%{opacity:.6}100%{opacity:0}}'+
+ 'html.c628 body.hud-mob #hud #xpb{position:fixed!important;left:var(--x628,8px)!important;top:var(--y628,66px)!important;bottom:auto!important;width:var(--w628,120px)!important;height:2px!important;translate:none!important;z-index:4}'+
+ 'html.c628 body.hud-mob #hud #xpb::before{display:none!important}';
+ document.head.appendChild(st);
+ let lv=0,el=null,ht=0;const R=document.documentElement;
+ const az=()=>{try{return (typeof SET!=='undefined'&&(SET.motion180===false||SET.nf12))||matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+ if(typeof enemyHitPlayer==='function'){const base=enemyHitPlayer;enemyHitPlayer=function(){const c=R.classList.contains('c628'),L=document.getElementById('lowhp');if(c&&L)L.style.opacity='';const r=base.apply(this,arguments);
+  try{if(c&&L&&L.style.opacity==='0.9'){{L.classList.add('h628');clearTimeout(ht);ht=setTimeout(()=>L.classList.remove('h628'),120);}}}catch(e){}return r;};}
+ function can628(){
+  const on=on628('can')&&typeof P!=='undefined'&&P&&typeof ST!=='undefined'&&typeof MODE!=='undefined'&&MODE==='play';
+  R.classList.toggle('c628',!!on);R.classList.toggle('r628',!!on&&az());
+  if(!on){lv=0;return 0;}
+  if(!el){el=document.createElement('div');el.id='lo628';el.setAttribute('aria-hidden','true');document.body.appendChild(el);}
+  const r=P.dead?1:P.hp/Math.max(1,ST.maxHp||1),n=r<=.15?2:r<.3?1:0;
+  if(r>.4)lv=0;
+  if(n>lv){lv=n;el.classList.remove('f');void el.offsetWidth;el.classList.add('f');S628.n.parla=(S628.n.parla||0)+1;}
+  try{const S=MR584.S;if(S.beatLow&&S.beatN>=1&&S.beatN<6)S.beatN=6;}catch(e){}
+  const a=document.getElementById('lvN')?.getBoundingClientRect(),b=document.getElementById('plate')?.getBoundingClientRect();
+  if(a&&b&&b.width>0&&a.width>0){R.style.setProperty('--x628',Math.round(a.left)+'px');R.style.setProperty('--y628',Math.round(b.bottom+2)+'px');R.style.setProperty('--w628',Math.max(40,Math.round(b.right-a.left-4))+'px');}
+  return lv;}
+ setInterval(()=>{try{can628();}catch(e){}},150);
+ window.__s628.can=()=>({esik:can628(),parla:S628.n.parla||0,az:az()});}
 
 /* Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. */
 (()=>{

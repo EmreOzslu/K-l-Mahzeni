@@ -6,7 +6,7 @@ Yazılım çizici (swiftshader): süreler yalnız aynı makinedeki önce/sonra i
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import base64, io, json, os, sys, threading
+import base64, io, json, os, sys, threading, time
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -72,7 +72,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
             ctx = browser.new_context(viewport={'width': W, 'height': H}, has_touch=True, is_mobile=True, service_workers='block')
             ctx.route_web_socket('**/*', lambda _: None)
             ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) else r.abort())
-            p = ctx.new_page(); errors = []; p.on('pageerror', lambda e: errors.append(str(e)))
+            p = ctx.new_page(); errors = []; p.on('pageerror', lambda e: errors.append(str(e) + ' | ' + (getattr(e, 'stack', '') or '')[:500]))
             p.route(url + '?lang=tr', lambda r: r.fulfill(body=page_html, content_type='text/html; charset=utf-8'))
             p.add_init_script("""Math.random=(()=>{let s=628;return()=>(s=(s*16807)%2147483647)/2147483647})();
              localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');
@@ -193,6 +193,102 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                   const o={kap:kap.id,gizli:r.gizli,dun:typeof Z!=='undefined'&&Z&&Z.kind,hzin:zin(h),hr:h.getBoundingClientRect().width,ust:op(a),sosyal:op(b),uzak:op(c)};for(const e of [h,a,b,c])e.remove();return o;})"""
                 for mod in ('false', 'true'):
                     print('@@P088SYN', mod, json.dumps(ev(SYN + f'({mod})')), flush=True)
+            if cls == 'sovalye' and ONLY and 'g' in ONLY.split(','):  # P089 taban: boss, kat bekçisi ve elit ölümünden sonra ekran
+                KAYIT = """(()=>{const W=innerWidth,H=innerHeight,G={t0:performance.now(),ek:[]};window.__g628=G;
+                  const mo=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1&&n.nodeType!==3)continue;const t=(n.textContent||'').trim();if(!t)continue;
+                   const el=n.nodeType===1?n:n.parentElement;if(!el)continue;G.ek.push([Math.round(performance.now()-G.t0),(el.id?'#'+el.id:'')+(typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+'<'+(el.parentElement&&el.parentElement.id||'')+'>',t.slice(0,40)]);}});
+                  mo.observe(document.body,{childList:true,subtree:true,characterData:false});G.mo=mo;return true;})()"""
+                ORTA = """(()=>{const W=innerWidth,H=innerHeight,c=[W*.35,H*.3,W*.65,H*.7],out=[];
+                  for(const el of document.querySelectorAll('body *')){if(el.closest('canvas,svg,script,style,#labels'))continue;const r=el.getBoundingClientRect();
+                   const w=Math.min(r.right,c[2])-Math.max(r.left,c[0]),h=Math.min(r.bottom,c[3])-Math.max(r.top,c[1]);if(w<=0||h<=0||w*h<(c[2]-c[0])*(c[3]-c[1])*.06)continue;
+                   let o=1,q=el,vis=true;while(q&&q!==document.body){const cs=getComputedStyle(q);if(cs.display==='none'||cs.visibility==='hidden'){vis=false;break;}o*=+cs.opacity;q=q.parentElement;}
+                   if(!vis||o<.3)continue;const cs=getComputedStyle(el);const dolu=cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.backgroundImage!=='none';if(!dolu&&!(el.textContent||'').trim())continue;
+                   out.push([(el.id?'#'+el.id:'')+(typeof el.className==='string'?'.'+el.className.split(' ')[0]:''),Math.round(w*h/((c[2]-c[0])*(c[3]-c[1]))*100),(el.innerText||'').trim().slice(0,30)]);}
+                  return out;})()"""
+                def akis(ad, bul, hazirla=None):
+                    e = ev(f"(()=>{{const e={bul};if(!e)return null;P.x=e.x+1.5;P.z=e.z+1.5;return [e.x,e.z,e.name||e.t,!!e.boss,!!e.guard,e.rar]}})()")
+                    if not e: print('@@P089', ad, 'yok', flush=True); return
+                    p.wait_for_timeout(900); ev(KAYIT)
+                    ev(f"(()=>{{const e={bul};e.hp=0;killEnemy(e);return true}})()")
+                    for t in (300, 1000, 2000, 3500):
+                        p.wait_for_timeout(t - (0 if t == 300 else {1000: 300, 2000: 1000, 3500: 2000}[t]))
+                        print('@@P089', ad, 'orta', t, json.dumps(ev(ORTA), ensure_ascii=False), flush=True)
+                        if t == 1000: spot('g_' + ad, e[0], e[1])
+                    print('@@P089', ad, 'bilgi', json.dumps(e, ensure_ascii=False), 'ek', json.dumps(ev("(()=>{const G=__g628;G.mo.disconnect();return G.ek})()"), ensure_ascii=False), flush=True)
+                    p.wait_for_timeout(2500)
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;true"); p.wait_for_timeout(1500)
+                ev("(()=>{const e=spawnEnemy(Z,'zombie',P.x+3,P.z,2);if(e){e.elite628=1;e.stun=1e9}return !!e})()")
+                akis('elit', "Z.enemies.find(e=>e.elite628&&!e.dead)")
+                akis('bekci', "Z.enemies.find(e=>e.guard&&!e.dead)")
+                for f in (50,):  # bölge patronu her bölümün 50. katında
+                    ev(f"enterFloor({f},{SEED});true"); ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
+                    ev("P.ifr=1e9;true"); p.wait_for_timeout(1500)
+                    print('@@P089 kat', f, ev("[!!Z.boss,!!(Z.arena&&typeof Z.arena==='object'),Z.act]"), flush=True)
+                    if ev("!!(Z.boss&&Z.arena&&typeof Z.arena==='object')"):
+                        ev("P.x=Z.arena.x;P.z=Z.arena.z;true"); p.wait_for_timeout(2500)
+                    if ev("!!Z.enemies.find(e=>e.boss&&!e.dead)"):
+                        akis('boss' + str(f), "Z.enemies.find(e=>e.boss&&!e.dead)"); break
+                else: print('@@P089 boss yok', flush=True)
+            if cls == 'sovalye' and ONLY and 'k' in ONLY.split(','):  # P096: yükleme kartı, hazır / eksik görsel / asılı görsel, 628 kart kapalı/açık
+                p.route('**/assets/artbook/g-07.webp', lambda r: r.fulfill(status=404, body=''))  # eksik görsel
+                p.route('**/assets/artbook/g-08.webp', lambda r: None)  # hiç cevap gelmeyen görsel (yavaş bölge)
+                KART = """(()=>{const c=document.getElementById('kmWellLoad297');if(!c)return null;const q=c.querySelector('.loadCopy297');
+                  return {gizli:c.hidden,hedef:c.dataset.destination,baslik:q.querySelector('h2').textContent,etiket:q.querySelector('small').textContent,
+                   not:q.querySelector('p').hidden?'':q.querySelector('p').textContent.slice(0,60),kaynak:q.querySelector('cite').hidden?'':q.querySelector('cite').textContent,
+                   gorsel:c.style.getPropertyValue('--load-art297')||'',durum:(q.querySelector('[role=status] em')||{}).textContent};})()"""
+                for mod in ('false', 'true'):
+                    for ad, git in (('kat51', f"enterFloor(51,{SEED})"), ('kat101_eksik', f"enterFloor(101,{SEED})"), ('kat151_asili', f"enterFloor(151,{SEED})"), ('kasaba', "goTown()")):
+                        ev(f"SET.s628kart={mod};if(window.__s628&&__s628.kart)__s628.kart({mod});{git};true")
+                        p.wait_for_timeout(1200)
+                        k1 = ev(KART); emit(f'k_{ad}_{"acik" if mod == "true" else "kapali"}', p.screenshot())
+                        t0 = time.time()
+                        try: p.wait_for_function("()=>{const c=document.getElementById('kmWellLoad297');return !c||c.hidden}", timeout=20000); kalk = round(time.time() - t0 + 1.2, 2)
+                        except Exception: kalk = None
+                        print('@@P096', ad, 'acik' if mod == 'true' else 'kapali', json.dumps({'kart': k1, 'kalkis_sn': kalk}, ensure_ascii=False), flush=True)
+                        p.wait_for_timeout(800)
+                p.unroute('**/assets/artbook/g-07.webp'); p.unroute('**/assets/artbook/g-08.webp')
+            if cls == 'sovalye' and ONLY and 'h' in ONLY.split(','):  # P087 taban: düşük can / mana yok / EXP çizgisi
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;playerDie=function(){P.hp=Math.max(1,P.hp)};window.__h87={vib:[],beat:0,sfx:{}};const v0=navigator.vibrate;navigator.vibrate=function(p){__h87.vib.push([Math.round(performance.now()),JSON.stringify(p)]);try{return v0?v0.apply(navigator,arguments):true}catch(e){return true}};const s0=sfx;sfx=function(k){__h87.sfx[k]=(__h87.sfx[k]||0)+1;return s0.apply(this,arguments)};true")
+                rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                spot('h_tam', *rm)
+                OR = """(()=>{const o=id=>{const e=document.getElementById(id);return e?+(+getComputedStyle(e).opacity).toFixed(2):null};
+                  const b=document.getElementById('mbH');return {low:o('lowhp'),ed:o('ed590'),crit:o('critfx'),cls:b?b.className:'',em:(b?.querySelector('em')||{}).textContent||'',
+                  pot:document.body.classList.contains('pot590'),f0:getComputedStyle(document.getElementById('f0')).animationName,lo:o('lo628')}})()"""
+                def seri(ad, frac, n=20, dt=150):
+                    ev(f"__h87.vib=[];__h87.sfx={{}};P.hp=Math.max(1,ST.maxHp*{frac});true"); t = []
+                    for _ in range(n):
+                        ev("document.body.classList.add('cbt67');for(const k in P.ail)P.ail[k]=0;P.ifr=1e9;true")  # 584 kalp titreşimi yalnız savaşta; düşmanlar uzakta, savaş hali elle tutulur
+                        t.append(ev(OR)); p.wait_for_timeout(dt)
+                    lows = [x['low'] for x in t]; eds = [x['ed'] for x in t]; los = [x.get('lo') or 0 for x in t]
+                    print('@@H87', ad, json.dumps({'son': t[-1], 'low_min': min(lows), 'low_max': max(lows), 'low_ort': round(sum(lows)/len(lows), 3),
+                          'ed_max': max(eds), 'lo628_max': max(los), 'lo628_ust': sum(1 for v in los if v > .05), 'titresim': ev("__h87.vib"), 'sfx': ev("__h87.sfx"), 'sure_ms': n*dt}, ensure_ascii=False), flush=True)
+                    emit('sovalye_h_' + ad, p.screenshot(type='png', timeout=90000))
+                for mod in ('kapali', 'acik'):  # P087 kapalı/açık: aynı oturum, SET.s628can
+                    ev(f"SET.s628can={'false' if mod == 'kapali' else 'true'};P.hp=ST.maxHp;true"); p.wait_for_timeout(900)
+                    seri(mod + '_az', .28); seri(mod + '_kritik', .10); seri(mod + '_geri', 1.0, n=6)
+                    print('@@H87 durum', mod, json.dumps(ev("window.__s628&&__s628.can?__s628.can():null")), flush=True)
+                    print('@@H87 yerxp', mod, json.dumps(ev("(()=>{const r=document.getElementById('xpb').getBoundingClientRect(),n=document.getElementById('lvN').getBoundingClientRect(),q=document.getElementById('plate').getBoundingClientRect();return {xpb:[r.left,r.top,r.width,r.height].map(Math.round),ad:[n.left,n.top,n.width].map(Math.round),plaka:[q.left,q.top,q.width,q.height].map(Math.round)}})()")), flush=True)
+                    ev("P.hp=ST.maxHp;P.ifr=0;P.shield=0;P.es=0;P.buff.koruma=0;try{enemyHitPlayer(null,Math.max(1,ST.maxHp*.05),'phys','dot')}catch(e){};true"); p.wait_for_timeout(60)
+                    v1 = ev(OR); p.wait_for_timeout(500); v2 = ev(OR); ev("P.ifr=1e9;P.hp=ST.maxHp;true")
+                    print('@@H87 vurus', mod, json.dumps({'60ms': v1['low'], '560ms': v2['low']}), flush=True)
+                ev("SET.s628can=true;true")
+                ev("P.fl=P.fl||[];true"); print('@@H87 iksir', json.dumps(ev("({fl:P.fl,f0:document.getElementById('f0').innerText.trim(),dis:document.getElementById('f0').disabled})")), flush=True)
+                seri('tam_geri', 1.0, n=8)
+                ev("P.mp=0;P.noMana=0;P.cds={};P.busy=0;P.pend=0;__h87.sfx={};true")
+                ok = [ev(f"(()=>{{try{{return useSkill({i})}}catch(e){{return 'hata '+e.message}}}})()") for i in (1, 2, 3)]
+                p.wait_for_timeout(250)
+                print('@@H87 mana', json.dumps({'ok': ok, 'noMana': ev("P.noMana"), 'msgs': ev("[...document.querySelectorAll('#msgs>*')].map(e=>e.textContent).slice(-3)"),
+                      'nm590': ev("(()=>{const e=document.getElementById('nm590');return e?{o:getComputedStyle(e).opacity,t:e.textContent}:null})()"),
+                      'mbM': ev("document.getElementById('mbM')?.className"), 'sfx': ev("__h87.sfx")}, ensure_ascii=False), flush=True)
+                emit('sovalye_h_mana', p.screenshot(type='png', timeout=90000))
+                R = "(id=>{const e=document.getElementById(id);if(!e)return null;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),c.display,c.visibility]})"
+                print('@@H87 yer', json.dumps({k: ev(R + f"('{k}')") for k in ('plate', 'lvN', 'mbH', 'mbM', 'xpb', 'xpF', 'hgm', 'f0')}), flush=True)
+                w0 = ev("document.getElementById('xpF').style.width"); ev("gainXp(Math.ceil(xpNeed(P.lvl)*.3));true"); p.wait_for_timeout(300)
+                print('@@H87 xp', json.dumps({'once': w0, 'sonra': ev("document.getElementById('xpF').style.width"), 'gecis': ev("getComputedStyle(document.getElementById('xpF')).transition")}), flush=True)
+                p.emulate_media(reduced_motion='reduce'); ev("P.hp=ST.maxHp;true"); p.wait_for_timeout(700); seri('acik_kritik_azhareket', .10, n=10); p.emulate_media(reduced_motion='no-preference')
+                ev("P.hp=ST.maxHp;true")
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
