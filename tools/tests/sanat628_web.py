@@ -182,14 +182,15 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     seri = {False: [], True: []}
                     ev("msg('Nadir: Kül Kılıcı');msg('+120 altın');msg('Kül yükü 3/5');true")
                     for i in range(16):  # aynı sahnede 200 ms arayla kapalı/açık dönüşümlü
-                        mod = bool(i % 2); ev(f"SET.s628uyari={'true' if mod else 'false'};__s628.uyari&&__s628.uyari();true"); p.wait_for_timeout(120); seri[mod].append(ev(SAY))
+                        mod = bool(i % 2); ev(f"SET.s628uyari={'true' if mod else 'false'};if(window.__s628&&__s628.uyari)__s628.uyari();true"); p.wait_for_timeout(120); seri[mod].append(ev(SAY))
                     print('@@P088SERI', ad, json.dumps({'kapali': seri[False], 'acik': seri[True]}), flush=True)
                     p.wait_for_timeout(3500)
                 SYN = """((mod)=>{SET.s628uyari=mod;const h=document.createElement('div');h.textContent='Kül yükü 3/5';h.style.cssText='position:fixed;left:40%;top:40%;width:120px;height:20px;z-index:99';
                   const kap=[document.getElementById('msgs'),document.getElementById('lootlog')].find(e=>e&&getComputedStyle(e).display!=='none');(kap.id==='lootlog'&&(h.className='ll'),kap.appendChild(h));
                   const mk=(c,t)=>{const e=document.createElement('div');e.className='lbl '+c;e.textContent='deneme';e.style.cssText='position:fixed;left:'+t+';top:40%;transform:none';document.getElementById('labels').appendChild(e);return e;};
-                  const a=mk('x','42%'),b=mk('pl','42%'),c=mk('x','10%');const r=__s628.uyari();const op=e=>+getComputedStyle(e).opacity;
-                  const o={kap:kap.id,gizli:r.gizli,ust:op(a),sosyal:op(b),uzak:op(c)};for(const e of [h,a,b,c])e.remove();return o;})"""
+                  const a=mk('x','42%'),b=mk('pl','42%'),c=mk('x','10%');const r=window.__s628&&__s628.uyari?__s628.uyari():{};const op=e=>+getComputedStyle(e).opacity;
+                  const zin=e=>{const z=[];let q=e;while(q&&q!==document.body){const c=getComputedStyle(q);z.push((q.id||q.className||q.tagName)+':'+c.display+'/'+c.visibility+'/'+c.opacity);q=q.parentElement;}return z;};
+                  const o={kap:kap.id,gizli:r.gizli,dun:typeof Z!=='undefined'&&Z&&Z.kind,hzin:zin(h),hr:h.getBoundingClientRect().width,ust:op(a),sosyal:op(b),uzak:op(c)};for(const e of [h,a,b,c])e.remove();return o;})"""
                 for mod in ('false', 'true'):
                     print('@@P088SYN', mod, json.dumps(ev(SYN + f'({mod})')), flush=True)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
