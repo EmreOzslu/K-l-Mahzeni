@@ -293,11 +293,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 spot('c_sehir', 30, 32.8)
                 KUR = """(()=>{const mk=(slot,mods,cl)=>{const it=makeGear(20,1,slot);it.mods=mods.map(([k,v])=>({k,v}));if(cl!==undefined)it.cls=cl;it.unid=false;it.asp=null;nameItem(it);return it;};
                   P.inv=P.inv.filter(i=>i.kind!=='gear');
-                  P.eq.weapon=mk('weapon',[['physFlat',4]],P.cls);P.eq.body=mk('body',[['life',20]]);P.eq.boots=mk('boots',[['move',5]]);P.eq.gloves=mk('gloves',[['mana',10]]);
+                  P.eq.weapon=mk('weapon',[['physFlat',4]],P.cls);P.eq.armor=mk('armor',[['life',20]]);P.eq.boots=mk('boots',[['move',5]]);P.eq.gloves=mk('gloves',[['mana',10]]);
                   window.__c84={
                    fiz:mk('weapon',[['physFlat',14],['physP',20]],P.cls),
-                   dir:mk('body',[['fireRes',30],['coldRes',12],['life',5]]),
-                   can:mk('body',[['life',60],['lifeP',8]]),
+                   dir:mk('armor',[['fireRes',30],['coldRes',12],['life',5]]),
+                   can:mk('armor',[['life',60],['lifeP',8]]),
                    hiz:mk('boots',[['move',-6],['life',35],['allRes',10]]),
                    mana:mk('gloves',[['mana',-10],['aspd',10],['critM',15]])};
                   for(const k in __c84)P.inv.push(__c84[k]);calcStats();return Object.keys(__c84).length})()"""
