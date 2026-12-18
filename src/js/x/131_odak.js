@@ -84,6 +84,7 @@ function kart131(){const t=document.getElementById('tut25');if(t&&t.getClientRec
 function kartGec131(){const k=kart131();if(!k)return false;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return false;b.click();try{sfx('ui_close');}catch(e){}return true;}
 function kartIp131(){const k=kart131();if(!k)return;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return;const d=dev131();const t=d==='pad'?'▲':d==='kb'?'Esc':'';let q=k.querySelector('.og131k');if(!t){if(q)q.remove();return;}if(!q){q=document.createElement('kbd');q.className='og131k';b.appendChild(q);}if(q.textContent!==t)q.textContent=t;}
 /* kart kendi bloğunda çizilir (sarmalanamaz): 0,4 sn'de bir denetle, yalnız eksikse yaz */
-{let t=0;XTICK.push(()=>{const n=performance.now();if(n-t<400)return;t=n;kartIp131();});}
+/* KM-PC-AKICI: getClientRects kare içinde zorunlu yerleşim yaptırıyordu (~4 ms, 0,4 sn'de bir takılma); boş zamanda (çizimden sonra, yerleşim temizken) bakılır */
+{let t=0,q=0;const run=()=>{q=0;kartIp131();};XTICK.push(()=>{const n=performance.now();if(q||n-t<400)return;t=n;q=1;if(typeof requestIdleCallback==='function')requestIdleCallback(run,{timeout:250});else setTimeout(run,0);});}
 {const _ds=dev131set;dev131set=function(d){const was=OG131.dev;const r=_ds.apply(this,arguments);if(was!==OG131.dev)kartIp131();return r;};}
 {const _up=updatePad;updatePad=function(dt){if(!dlgCtx131()&&MODE==='play'&&!PANEL){const g=PG131();const k=g&&g.buttons[12];const dn=!!k&&(k.pressed||k.value>.5)&&!PAD.prev[12];if(dn&&kart131()&&!(typeof nearestInter==='function'&&nearestInter())){kartGec131();PAD.prev[12]=true;}}return _up.apply(this,arguments);};}

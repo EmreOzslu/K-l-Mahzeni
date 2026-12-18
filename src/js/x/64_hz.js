@@ -7,22 +7,30 @@
       önce kalite geri gelir, sonra hız. Oto'da en çok 2 kez, 75 sn arayla yeniden denenir (ısınma/kısma sınırı); titreşim olmaz.
    3) three.js her shader derlemesinde hata günlüğünü senkron okur (getProgramInfoLog) → yeni malzeme ilk görüldüğünde GPU beklenir, kare takılır.
       Yayında kapalı; QA (webdriver) ve ?dbg ile açık kalır ki shader hataları yakalansın. */
-const HZ64={disp:60,d:[],tgt:60,low:0,fall:0,tryT:0,last:0,meas:0};
+const HZ64={disp:60,vs:0,d:[],tgt:60,r:0,low:0,fall:0,tryT:0,last:0,meas:0};
 try{if(!navigator.webdriver&&!/[?&]dbg\b/.test(location.search))renderer.debug.checkShaderErrors=false;}catch(e){}
+/* KM-PC-AKICI: hedef basamakları ekran hızının TAM bölenleri (144 → 144·72, 165 → 165·82,5, 240 → 240·120·80·60); kare aralığı hep eşit kalır.
+   Eskiden 135 Hz üstü "144" sayılıyordu: 165/240 Hz monitörde 144 hedefi düzensiz kare atlatıyor, 144'te 60'a düşüş 2,4 oranıyla sarsıyordu.
+   60 altı basamak yok (yönetici 56,5 altında kaliteyi düşürür); bölen yoksa (90 → 45) son çare eskisi gibi 60. Telefonda (85 Hz altı, 474 otomatiği yoksa) eskisi gibi 60. */
+const HZL64=[48,50,60,72,75,85,90,100,110,120,144,155,160,165,170,175,180,200,240,280,300,360];
+function hzLadder64(){const d=HZ64.disp,out=[];if(LOW||(typeof MOBILE==='undefined'||MOBILE)&&d<(typeof auto474==='function'&&auto474()?70:85))return d<=61?[60]:[];
+ for(let k=1;k<=6;k++){const t=Math.round(d/k*10)/10;if(t<59.5)break;out.push(t);}return out;}
 function hzPick64(){const s=SET.hz64||'oto';let t;
- if(SET.bat||SET.bat14||HZ64.fall>=2)t=60;else if(s==='oto')t=(LOW||HZ64.disp<(typeof auto474==='function'&&auto474()?70:85))?60:HZ64.disp;else t=+s||60;
+ if(SET.bat||SET.bat14)t=60;else if(s==='oto'){const L=hzLadder64();t=HZ64.r<L.length?L[HZ64.r]:60;}else t=+s||60;
  if(t!==HZ64.tgt){HZ64.tgt=t;HZ64.low=0;}FGOV.hz=HZ64.tgt;FGOV.next=0;}
-/* ham rAF aralıkları: kare sınırlayıcının dışında, en dış sarmalayıcıda */
+function hzDown64(now){HZ64.fall++;HZ64.tryT=now+75000;HZ64.r++;HZ64.low=0;HZ64.tgt=0;hzPick64();}
+/* ham rAF aralıkları: kare sınırlayıcının dışında, en dış sarmalayıcıda. vs = gerçek yenileme aralığı (ms), sınırlayıcı (69) karesini buna göre sayar */
 {const _l=loop;loop=function(now){const d=now-HZ64.last;HZ64.last=now;
-  if(HZ64.meas<90&&d>4&&d<40){HZ64.d.push(d);if(++HZ64.meas===90){const a=HZ64.d.sort((x,y)=>x-y),m=a[45],hz=1000/m;
-    HZ64.disp=hz>=135?144:hz>=110?120:hz>=85?90:(hz>=70&&typeof auto474==='function'&&auto474()?Math.round(hz):60);HZ64.d=[];hzPick64();}}
+  if(HZ64.meas<90&&d>2.5&&d<40){HZ64.d.push(d);if(++HZ64.meas===90){const a=HZ64.d.sort((x,y)=>x-y),m=(a[40]+a[45]+a[50])/3,hz=1000/m;
+    let best=0;for(const c of HZL64)if(Math.abs(hz-c)<c*.03&&(!best||Math.abs(hz-c)<Math.abs(hz-best)))best=c;
+    HZ64.vs=m;HZ64.disp=best||Math.round(hz);HZ64.d=[];HZ64.r=0;hzPick64();}}
   return _l.apply(this,arguments);};}
-/* hedef tutmuyorsa 60'a in (kalite korunur); Oto'da sonra bir kez daha dene */
+/* hedef tutmuyorsa bir alt basamağa in (kalite korunur); Oto'da en çok 2 kez, 75 sn sonra yeniden dene */
 setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden)return;const now=performance.now();if(now<FGOV.grace||!FGOV.hz)return;
  const fps=1000/FGOV.ema;
- if(FGOV.hz>60&&FGOV.lv>0){HZ64.fall++;HZ64.tryT=now+75000;FGOV.hz=HZ64.tgt=60;FGOV.next=0;HZ64.low=0;return;}/* önce kalite */
- if(FGOV.hz>60){if(fps<FGOV.hz*.93){if(++HZ64.low>=6){HZ64.fall++;HZ64.tryT=now+75000;FGOV.hz=HZ64.tgt=60;FGOV.next=0;HZ64.low=0;}}else HZ64.low=0;}
- else if((SET.hz64||'oto')!=='60'&&HZ64.fall&&HZ64.fall<2&&now>HZ64.tryT&&FGOV.lv===0&&fps>=59.5){HZ64.tgt=0;hzPick64();}},400);
+ if(FGOV.hz>60&&FGOV.lv>0){hzDown64(now);return;}/* önce kalite */
+ if(FGOV.hz>60){if(fps<FGOV.hz*.93){if(++HZ64.low>=6)hzDown64(now);}else HZ64.low=0;}
+ else if((SET.hz64||'oto')==='oto'&&HZ64.r>0&&HZ64.fall<2&&now>HZ64.tryT&&FGOV.lv===0&&fps>=FGOV.hz*.99){HZ64.r=0;HZ64.tgt=0;hzPick64();}},400);
 /* sekme dönüşü / ekran değişimi (harici monitör): yeniden ölç */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){HZ64.meas=0;HZ64.d=[];}});
 /* Ayarlar → Oyun: kare hızı hedefi */
