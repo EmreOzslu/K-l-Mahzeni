@@ -126,7 +126,7 @@ const AshBrief = (() => {
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
     publishRequested:releaseActions.some(p=>(!previewTarget.test(p)||explicitProduction.test(p))&&/\b(yayinla|yayimla|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
-    mainRequested:releaseActions.some(p=>mainTarget.test(p)&&/\b(pushla(?:yalim)?|birlestir|yayinla|al)\b|\bmainle(?: lutfen)?$/.test(p)),
+    mainRequested:releaseActions.some(p=>mainTarget.test(p)&&(/\b(pushla(?:yalim)?|birlestir|al)\b|\bmainle(?: lutfen)?$/.test(p)||(!previewTarget.test(p)&&/\byayinla\b/.test(p)))),
     changeRequested:!stopRequested&&safeWrites.some(p=>activeEdit.test(p)||politeEdit.test(p)),
    };
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
