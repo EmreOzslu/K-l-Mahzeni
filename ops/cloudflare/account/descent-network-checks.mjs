@@ -8,7 +8,7 @@ import {createRequire} from 'node:module';
 import {createSavesWorker} from './saves.mjs';
 import {createAccountSaves} from './client.mjs';
 import {BrorestPresence} from './brorest.mjs';
-import {nineFresh} from './descent-nine.mjs';
+import {nineFresh,descentSync} from './descent-nine.mjs';
 
 function sandbox(){
  const db=new DatabaseSync(':memory:');
@@ -104,7 +104,7 @@ test('loopback: two WebSockets, town, instance, reordered HP, duplicate damage, 
  '\n'+source.slice(source.indexOf('function netES(m){'),source.indexOf('function puppetStep(e,dt)'));
  const sessions=clients.map((web,i)=>{
   const peer={},enemy={nid:9,hp:100,max:100,x:1,z:1},s={NET:{host:i===0,peers:[peer]},Z:{id:1,kind:'dungeon',enemies:[enemy]},ACTC:[null],
-   P:{x:1,z:1},performance,rcRecv:()=>false,zoneKey:()=> 'f3:7',aggro(){},nineFresh,kills:0,
+   P:{x:1,z:1},performance,rcRecv:()=>false,zoneKey:()=> 'f3:7',aggro(){},nineFresh,descentSync,kills:0,
    killEnemy(e){e.dead=1;e.hp=0;s.kills++;}};
   vm.runInNewContext(code,s);web.onmessage=ev=>s.netRecv(peer,JSON.parse(ev.data));return s;
  });
@@ -122,3 +122,16 @@ test('loopback: two WebSockets, town, instance, reordered HP, duplicate damage, 
  assert.equal(host.kills,1);assert.equal(guest.kills,1);
 });
 
+test('offline exit retries the exact save once on relaunch and respects newer cloud revisions',async t=>{
+ const {db,put,read,fetchFn}=sandbox(),old=globalThis.window;
+ t.after(()=>{db.close();globalThis.window=old;});
+ await put(0,first);let exit,playing=false,data=won;
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+ globalThis.window={__kmCloudSaveGame:{playingId:()=>1,inPlay:()=>playing,working:()=>JSON.stringify(data)},addEventListener(k,cb){if(k==='pagehide')exit=cb;}};
+ const start=()=>createAccountSaves({keyForSlot:String,storage,fetchFn:(p,i)=>i.keepalive?Promise.reject(Error('offline')):fetchFn(p,i)});
+ let api=await start();await api.load(1);playing=true;exit({persisted:false});playing=false;
+ api=await start();assert.equal((await api.load(1)).rev,2);assert.deepEqual(JSON.parse((await read()).data),won);
+ assert.equal((await api.load(1)).rev,2);
+ playing=true;data={...won,gold:101};exit({persisted:false});playing=false;
+ await put(2,{...won,gold:300});api=await start();assert.equal(JSON.parse((await api.load(1)).data).gold,300);
+});
