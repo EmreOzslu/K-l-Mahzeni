@@ -313,21 +313,6 @@
         "docs/fikir/ESYA424.md",
         "docs/fikir/DURUM424.md"
       ]
-    },
-    "DOT-ASH-ATELIER-300": {
-      "agent": "codex",
-      "base": "0c17b94f2f57afd3784460f257ebc6da39b026ca",
-      "branch": "ash/ash-atelier-300",
-      "id": "dot-ash-atelier-300-20261218-1704",
-      "paths": [
-        "ops/cloudflare/account/patch-game.mjs",
-        "ops/cloudflare/account/ashatelier.mjs",
-        "ops/cloudflare/account/ashatelier-runtime.js",
-        "ops/cloudflare/account/ashatelier-knight.js",
-        "ops/cloudflare/account/ashatelier-witch.js",
-        "ops/cloudflare/account/ashatelier-witch-fit.js",
-        "docs/studyo/ASHATELIER.md"
-      ]
     }
   },
   "version": 1
