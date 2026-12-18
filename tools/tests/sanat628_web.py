@@ -172,7 +172,10 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     ev(f"P.x={xz[0]};P.z={xz[1]};true"); p.wait_for_timeout(700)
                     print('@@P088', ad, 'yalin', json.dumps(ev(OVL), ensure_ascii=False), flush=True); spot('q_' + ad + '_yalin', *xz)
                     ev("msg('Nadir: Kül Kılıcı');msg('+120 altın');msg('Kül yükü 3/5');try{banner('Kat 3','Mezar Galerisi')}catch(e){};true"); p.wait_for_timeout(350)
-                    print('@@P088', ad, 'yogun', json.dumps(ev(OVL), ensure_ascii=False), flush=True); spot('q_' + ad + '_yogun', *xz)
+                    for mod in (False, True):  # P088: aynı anda 628 uyarı kapalı/açık
+                        ev(f"SET.s628uyari={'true' if mod else 'false'};if(window.__s628&&__s628.uyari)__s628.uyari();true"); p.wait_for_timeout(250)
+                        k = 'acik' if mod else 'kapali'
+                        print('@@P088', ad, 'yogun_' + k, json.dumps(ev(OVL), ensure_ascii=False), flush=True); spot('q_' + ad + '_yogun_' + k, *xz)
                     p.wait_for_timeout(3800)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
