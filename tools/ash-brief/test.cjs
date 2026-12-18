@@ -487,3 +487,13 @@ for(const [request,change,main,live,n] of [
  assert.equal(r.guards.length,n,request);
 }
 console.log('6 inline-scope/delivery regressions passed');
+
+for(const [prompt,change,publish] of [
+ ['Tamam ama daha hareketli daha vuruş hissini kuvvetlendir %98.',true,false],
+ ['Tamam bu halini skillere temel saldırıya en uygun şekilde oyuna entegre et canlıya al jet hızı',true,true],
+ ['Darbe hissini güçlendir; canlıya alma.',true,false],
+ ['“entegre et” örnek komutu.',false,false],
+ ['Vuruş hissini kuvvetlendirme. Canlıya alma.',false,false],
+ ['Vazgeçtim. Şu animasyonu güçlendir.',false,false],
+]){const a=e.route(prompt);assert.deepEqual([a.flags.changeRequested,a.flags.publishRequested],[change,publish],prompt);}
+console.log('6 actual Turkish visual/implementation phrases passed');
