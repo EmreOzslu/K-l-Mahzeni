@@ -203,7 +203,7 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
  Sıralama: göreli büyüklük; dirençler 75 tavanına göre (sıfırdan başlayınca öne fırlamasın). Eski özet şeridi (15_big) ve tam liste "Tüm değişimler" katlanır bölümüne iner. Yüzük (iki sütunlu tablo) dokunulmaz. --- */
 {const st=document.createElement('style');st.textContent=
  '.k628{margin:5px 0 6px;padding:5px 7px;border:1px solid #7a624466;border-radius:5px;background:#120f0ccc;font-size:12px;line-height:1.35}'+
- '.k628 p{margin:0;display:flex;gap:6px;align-items:baseline}.k628 p>i{flex:0 0 3.6em;font-style:normal;color:#bca98c;letter-spacing:.03em}'+
+ '.k628 p{margin:0;display:flex;gap:6px;align-items:baseline}.k628 p>i{flex:0 0 4.8em;white-space:nowrap;font-style:normal;color:#bca98c;letter-spacing:.03em}'+
  '.k628 .u{color:#9fd49a}.k628 .d{color:#f0a08a}.k628 .n{color:#cdbfa8}'+
  'details.kd628{margin:4px 0}details.kd628>summary{cursor:pointer;color:#e1c69d;min-height:30px;align-content:center;font-size:12px}';
  document.head.appendChild(st);
