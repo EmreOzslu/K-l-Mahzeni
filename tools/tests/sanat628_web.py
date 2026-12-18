@@ -72,7 +72,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
             ctx = browser.new_context(viewport={'width': W, 'height': H}, has_touch=True, is_mobile=True, service_workers='block')
             ctx.route_web_socket('**/*', lambda _: None)
             ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith(url) else r.abort())
-            p = ctx.new_page(); errors = []; p.on('pageerror', lambda e: errors.append(str(e)))
+            p = ctx.new_page(); errors = []; p.on('pageerror', lambda e: errors.append(str(e) + ' | ' + (getattr(e, 'stack', '') or '')[:500]))
             p.route(url + '?lang=tr', lambda r: r.fulfill(body=page_html, content_type='text/html; charset=utf-8'))
             p.add_init_script("""Math.random=(()=>{let s=628;return()=>(s=(s*16807)%2147483647)/2147483647})();
              localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');
@@ -224,6 +224,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 for f in (5, 10, 15, 20):
                     ev(f"enterFloor({f},{SEED});true"); ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
                     ev("P.ifr=1e9;true"); p.wait_for_timeout(1500)
+                    print('@@P089 kat', f, ev("[!!Z.boss,!!(Z.arena&&typeof Z.arena==='object'),Z.act]"), flush=True)
+                    if ev("!!(Z.boss&&Z.arena&&typeof Z.arena==='object')"):
+                        ev("P.x=Z.arena.x;P.z=Z.arena.z;true"); p.wait_for_timeout(2500)
                     if ev("!!Z.enemies.find(e=>e.boss&&!e.dead)"):
                         akis('boss' + str(f), "Z.enemies.find(e=>e.boss&&!e.dead)"); break
                 else: print('@@P089 boss yok', flush=True)
