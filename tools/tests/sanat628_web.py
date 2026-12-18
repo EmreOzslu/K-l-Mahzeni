@@ -250,7 +250,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 p.unroute('**/assets/artbook/g-07.webp'); p.unroute('**/assets/artbook/g-08.webp')
             if cls == 'sovalye' and ONLY and 'h' in ONLY.split(','):  # P087 taban: düşük can / mana yok / EXP çizgisi
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
-                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;window.__h87={vib:[],beat:0,sfx:{}};const v0=navigator.vibrate;navigator.vibrate=function(p){__h87.vib.push([Math.round(performance.now()),JSON.stringify(p)]);try{return v0?v0.apply(navigator,arguments):true}catch(e){return true}};const s0=sfx;sfx=function(k){__h87.sfx[k]=(__h87.sfx[k]||0)+1;return s0.apply(this,arguments)};true")
+                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;playerDie=function(){P.hp=Math.max(1,P.hp)};window.__h87={vib:[],beat:0,sfx:{}};const v0=navigator.vibrate;navigator.vibrate=function(p){__h87.vib.push([Math.round(performance.now()),JSON.stringify(p)]);try{return v0?v0.apply(navigator,arguments):true}catch(e){return true}};const s0=sfx;sfx=function(k){__h87.sfx[k]=(__h87.sfx[k]||0)+1;return s0.apply(this,arguments)};true")
                 rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
                 spot('h_tam', *rm)
                 OR = """(()=>{const o=id=>{const e=document.getElementById(id);return e?+(+getComputedStyle(e).opacity).toFixed(2):null};
@@ -259,7 +259,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 def seri(ad, frac, n=20, dt=150):
                     ev(f"__h87.vib=[];__h87.sfx={{}};P.hp=Math.max(1,ST.maxHp*{frac});true"); t = []
                     for _ in range(n):
-                        ev("document.body.classList.add('cbt67');true")  # 584 kalp titreşimi yalnız savaşta; düşmanlar uzakta, savaş hali elle tutulur
+                        ev("document.body.classList.add('cbt67');for(const k in P.ail)P.ail[k]=0;P.ifr=1e9;true")  # 584 kalp titreşimi yalnız savaşta; düşmanlar uzakta, savaş hali elle tutulur
                         t.append(ev(OR)); p.wait_for_timeout(dt)
                     lows = [x['low'] for x in t]; eds = [x['ed'] for x in t]; los = [x.get('lo') or 0 for x in t]
                     print('@@H87', ad, json.dumps({'son': t[-1], 'low_min': min(lows), 'low_max': max(lows), 'low_ort': round(sum(lows)/len(lows), 3),
