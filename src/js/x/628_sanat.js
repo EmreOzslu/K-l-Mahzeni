@@ -1,5 +1,5 @@
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -124,3 +124,31 @@ function kenarE628(e){try{const r=e&&e.rig&&e.rig.root;if(!r)return;const pm=new
 {const base=spawnEnemy;spawnEnemy=function(){const e=base.apply(this,arguments);if(e)kenarE628(e);return e;};}
 XTICK.push(()=>{const v=on628('kontrast')?1:0;if(v!==KR628.on){KR628.on=v;KR628.u.value.setHex(v?0x2a3a52:0);}});
 window.__s628.kontrast=(ac)=>{KR628.on=ac?1:0;KR628.u.value.setHex(ac?0x2a3a52:0);let n=0;for(const e of (Z&&Z.enemies)||[]){kenarE628(e);n++;}return {acik:!!ac,dusman:n,renk:KR628.u.value.getHexString()};};
+
+/* --- darbe (P094): yakın dövüş temas sesinin yüzey ailesi (265 metal/sert/yumuşak, 580 metal/kemik).
+ İki dosya da aynı kaba kuralı kullanıyor: res.phys>=17 ya da adında golem/knight/iron/smelter varsa metal,
+ iskelet donanımı sert/kemik, gerisi yumuşak et. Sayım (ENEMY+BOSS): hayaletler (Hayalet, Kül Korosu,
+ Boğulmuş Rahibe Ilse) metal çalıyor; Taş Gargoyl ve Lav Ağzı metal; Kemik Sürüngen ve Kemik Yılanı et.
+ Burada yalnız sınıflama düzeltilir: FOLEY281.contact çağrısı boyunca e.res/e.d geçici kopyayla değişir,
+ dönüşte (finally) aynı nesneler geri konur. Ses dosyası, hasar, direnç, bağışıklık, kamera değişmez.
+ Taş ve kemik için ayrı kayıt yok; ikisi de iskelet yolundan geçer (265 sert kayıt, 580 kemik kırılması).
+ Yalnız mahzen. Kapatma: SET.s628darbe=false. --- */
+const DR628={ruh:new Set(['wraith','choir','nun','siren','dryad']),tas:new Set(['gargoyle','magmaw']),kemik:new Set(['crawler','eel'])};
+function eskiAile628(e){return e.armorT>0||(e.res&&e.res.phys||0)>=17||/knight|smelter|golem|iron/.test(e.t||'')?'metal':
+ e.d&&(e.d.rig==='skel'||e.d.rig==='construct')?'sert':'yumusak';}
+function yeniAile628(e){const t=e.t||'';if(e.armorT>0)return 'metal';
+ if(DR628.ruh.has(t))return 'yumusak';if(DR628.tas.has(t))return 'sert';if(DR628.kemik.has(t))return 'kemik';
+ const o=eskiAile628(e);return o==='sert'&&e.d&&e.d.rig==='skel'?'kemik':o;}
+function darbeGorunum628(e){const y=yeniAile628(e),o=eskiAile628(e);if(y===o||(y==='kemik'&&o==='sert'))return null;
+ const v={};if(o==='metal'){v.res=Object.assign({},e.res,{phys:0});}
+ if(y==='sert'||y==='kemik')v.d=Object.assign({},e.d,{rig:'skel'});
+ else if(y==='yumusak'&&e.d&&(e.d.rig==='skel'||e.d.rig==='construct'))v.d=Object.assign({},e.d,{rig:'hum'});
+ return v;}
+{const base=FOLEY281.contact;FOLEY281.contact=function(e){
+  let v=null,res,d;try{if(e&&on628('darbe')&&dun628()&&!/knight|smelter|golem|iron/.test(e.t||''))v=darbeGorunum628(e);}catch(_){v=null;}
+  if(!v)return base.apply(this,arguments);
+  res=e.res;d=e.d;if(v.res)e.res=v.res;if(v.d)e.d=v.d;
+  try{return base.apply(this,arguments);}finally{e.res=res;e.d=d;}};}
+window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||!d.rig)return;const e={t:k,d,res:d.res||{},armorT:0};
+  L.push({k,n:d.n,rig:d.rig,boss:!!boss,eski:eskiAile628(e),yeni:yeniAile628(e),gorunum:!!darbeGorunum628(e)});};
+ for(const k in ENEMY)at(ENEMY,k);for(const k in BOSS)at(BOSS,k,1);return L;};

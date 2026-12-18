@@ -137,6 +137,20 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     if not xz: continue
                     print('@@P080B', ad, ev(BOYA + '(true)'), flush=True); spot('p080_' + ad + '_boyali', *xz)
                     ev(BOYA + '(false)')
+            if cls == 'sovalye' and ONLY and 'v' in ONLY.split(','):  # P094 darbe yüzeyi: sayım + gerçek FOLEY281.contact çağrısının başlattığı kayıtlar
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                print('@@P094', json.dumps(ev("__s628.darbe()"), ensure_ascii=False), flush=True)
+                ev("SET.sound=true;SET.impact=1;try{auInit()}catch(e){};window.B628=[];const pr=AudioBufferSourceNode.prototype;if(!pr.b628){const o=pr.start;pr.b628=1;pr.start=function(){if(this.buffer)B628.push(+this.buffer.duration.toFixed(3));return o.apply(this,arguments)}};P.ifr=1e9;true")
+                p.wait_for_timeout(1500)
+                for t in ('zombie', 'wraith', 'choir', 'gargoyle', 'magmaw', 'crawler', 'eel', 'archer', 'knight', 'golem'):
+                    for mod in (False, True):
+                        r = ev(f"""(()=>{{SET.s628darbe={'true' if mod else 'false'};const e=spawnEnemy(Z,'{t}',P.x+1.2,P.z,0);if(!e)return null;e.stun=1e9;B628.length=0;
+                          const s={{key:'s_kes',sk:{{tags:['attack','melee'],a:'arc'}},combo:0}};let r=null,err=null;
+                          try{{r=FOLEY281.contact(e,s,{{cue262:1,local272:true,kb:1}},false,'phys')}}catch(x){{err=String(x).slice(0,120)}}
+                          const res=e.res,d=e.d;e.dead=true;e.hp=0;try{{scene.remove(e.rig.root)}}catch(_){{}}
+                          return {{ok:r,err,kayit:B628.slice(),ctx:AU.ctx?AU.ctx.state:null,ayni:res===e.res&&d===e.d}}}})()""")
+                        print('@@P094C', t, 'acik' if mod else 'kapali', json.dumps(r), flush=True)
+                        p.wait_for_timeout(250)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
