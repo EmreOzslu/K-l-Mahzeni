@@ -139,3 +139,7 @@ Canlı yapı numarası 920c207 doğrulandı. Aynı kaynaktan üretilmiş korumal
 ## 18 Aralık 05.15 · Android varlıkları ve kaynak notu eşliği
 
 Yayımlanmış `920c207` APK ve AAB içindeki oyun varlıkları (sırasıyla `assets/assets/` ve `base/assets/assets/`) yol ve açılmış dosya baytlarıyla karşılaştırıldı: **1.384/1.384 eşit**, tek pakette kalan dosya yok. Ash580, Heavy589, Live583 ve SFX12 kaynak notları iki pakette de var ve eş. Bu sonuç daha önceki web paketlerindeki not farkını giderilmiş saymaz; seslerin ticari haklarını veya cihaz performansını da doğrulamaz. Yeni ses, görsel veya bağımlılık eklenmedi.
+
+## 18 Aralık 05.45 · Android eski müzik kontrolü
+
+Yayımlanmış `920c207` APK ve AAB’de `boss_music.mp3` (1.717.132 B) ve `dungeon_music.mp3` (1.665.902 B) mevcut; iki pakette de baytları aynı. Bu dosyalar depodaki eski Suno kayıtlarıdır; ticari kullanıma ilişkin belge doğrulanmadı. Dosyanın pakette yer alması, hangi ayarda çalacağını göstermez. Mevcut sürüm değiştirilmedi. Ticari yayın paketinin kabul şartı: iki dosya için kullanım belgesi ya da iki dosyanın da dağıtım girdilerinden çıkarıldığını gösteren arşiv denetimi.
