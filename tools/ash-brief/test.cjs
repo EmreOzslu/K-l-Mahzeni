@@ -563,3 +563,9 @@ for(const prompt of ['Main önizlemesini yayınla.','Main dalının önizlemesin
 for(const prompt of ['Önizlemeyi main’e pushla.','Main önizlemesini göster ve mainle pushla.','Main’i yayınla.']){
   assert.equal(e.route(prompt).flags.mainRequested,true,prompt);
 }
+assert.equal(e.route('Canlıya yayınlayalım.').flags.publishRequested,true);
+assert.equal(e.route('Ana dala yayımlayalım.').flags.mainRequested,true);
+assert.equal(e.route('Test dalı önizlemesini yayınlayalım.').flags.publishRequested,false);
+assert.equal(e.route('Ana dal önizlemesini yayınlayalım.').flags.mainRequested,false);
+assert.equal(e.route('Canlıya yayınlamayalım.').flags.publishRequested,false);
+assert.equal(e.route('CI başarılı olursa canlıya yayınlayalım.').flags.publishRequested,false);

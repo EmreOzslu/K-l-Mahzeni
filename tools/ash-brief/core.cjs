@@ -22,7 +22,7 @@ const AshBrief = (() => {
  const explicitFiles=text=>uniq((text.match(/(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+/gi)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
  const protect=/\b(dokunma|bozma|koru|degistirme|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
  const onlyPlan=/\b(?:(?:sadece|yalniz|once)\s+(?:oner|listele|tasarla|goster|onizleme|gorsel|incele)|(?:sadece|yalniz|yalnizca)\s+(?:bir\s+)?(?:plan(?:i|lama)?|taslak|rapor)\s+(?:hazirla|cikar|yaz|sun|olustur))\b/;
- const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla|pushla|iyilestir|kuvvetlendir|guclendir|entegre et|sadelestir|sadelestirelim|uret|uretelim|detaylandir|detaylandiralim)\b/;
+ const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla(?:yalim)?|pushla|iyilestir|kuvvetlendir|guclendir|entegre et|sadelestir|sadelestirelim|uret|uretelim|detaylandir|detaylandiralim)\b/;
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
@@ -125,8 +125,8 @@ const AshBrief = (() => {
    const flags={
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
-    publishRequested:releaseActions.some(p=>(!previewTarget.test(p)||explicitProduction.test(p))&&/\b(yayinla|yayimla|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
-    mainRequested:releaseActions.some(p=>mainTarget.test(p)&&(/\b(pushla(?:yalim)?|birlestir|al)\b|\bmainle(?: lutfen)?$/.test(p)||(!previewTarget.test(p)&&/\byayinla\b/.test(p)))),
+    publishRequested:releaseActions.some(p=>(!previewTarget.test(p)||explicitProduction.test(p))&&/\b(yayinla(?:yalim)?|yayimla(?:yalim)?|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
+    mainRequested:releaseActions.some(p=>mainTarget.test(p)&&(/\b(pushla(?:yalim)?|birlestir|al)\b|\bmainle(?: lutfen)?$/.test(p)||(!previewTarget.test(p)&&/\b(?:yayinla|yayimla)(?:yalim)?\b/.test(p)))),
     changeRequested:!stopRequested&&safeWrites.some(p=>activeEdit.test(p)||politeEdit.test(p)),
    };
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
@@ -138,7 +138,7 @@ const AshBrief = (() => {
    // but the requested preview must be delivered before that step starts.
    const artifact=/\b(?:onizleme(?:yi|yi de)?|nihai (?:sonucu|surumu|versiyonu|halini)|son hali(?:ni)?|katalogu|sonuclari)\b/;
    const showArtifact=/\b(?:ver|goster|paylas|gonder|sun)\b/;
-   const laterRelease=/\b(?:pushla(?:yalim)?|birlestir|yayinla|yayimla|deploy|canliya al|canliya cik)\b/;
+   const laterRelease=/\b(?:pushla(?:yalim)?|birlestir|yayinla(?:yalim)?|yayimla(?:yalim)?|deploy|canliya al|canliya cik)\b/;
    const orderedClauses=normalized.map(stripInline);
    const beforeIndex=orderedClauses.findIndex(p=>eligibleDelivery.has(p)&&!guarded(p)&&!deliveryExample.test(p)&&!quotedNote.test(p)&&/\bonce\b/.test(p)&&artifact.test(p)&&showArtifact.test(p));
    const previewBeforeDelivery=!flags.stop&&!denyLive&&!denyMain&&!deliveryDeferred&&beforeIndex>=0&&
