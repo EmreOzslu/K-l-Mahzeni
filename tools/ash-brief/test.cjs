@@ -515,3 +515,15 @@ console.log('6 actual Turkish visual/implementation phrases passed');
  }
  console.log('7 global durdurma, yerel kapsam ve alıntı testi geçti.');
 }
+
+{
+ const one=e.route("300 ekipman daha üret. İlahi eşyaları bu tura ekleme. Main'e alma.");
+ assert.equal(one.flags.changeRequested,true);assert.equal(one.flags.stop,false);assert.equal(one.flags.mainRequested,false);assert.equal(one.flags.publishRequested,false);
+ for(const t of ['Botları detaylandır, şapkaları olduğu gibi bırak.','Yalnız silahı şimdilik durdur, botları detaylandıralım.']){
+  const d=e.route(t);assert.equal(d.flags.changeRequested,true);assert.equal(d.flags.stop,false);assert.equal(d.flags.publishRequested,false);
+ }
+ for(const t of ['Şimdilik dur. Yeni parça üret.','Eşyaları üretme.','“Üret” kelimesini sadece not et.']){
+  assert.equal(e.route(t).flags.changeRequested,false,t);
+ }
+ console.log('6 model üretimi, detaylandırma, alıntı ve duraklatma regresyonu geçti.');
+}
