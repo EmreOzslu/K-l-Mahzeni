@@ -21284,8 +21284,13 @@ const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,g
   if(typeof SHIP176!=='undefined'&&SHIP176.active)SHIP176.active.prev=now;
   return;
  }
- const I=1000/(SET.bat?30:(FGOV.hz||60));/* FGOV.hz: 64_hz yüksek yenilemede 90/120 */if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
- if(now<FGOV.next-3){requestAnimationFrame(loop);return;}FGOV.next=Math.max(FGOV.next+I,now+I*.75);
+ const I=1000/(SET.bat?30:(FGOV.hz||60));/* FGOV.hz: 64_hz ekran hızı ya da tam böleni */
+ /* KM-PC-AKICI: hedef ekran aralığının tam katıysa (144→72, 60 Hz'de 60) zamanla değil yenileme sayarak çiz: eşit aralık, sürüklenme yok.
+    Eskiden 60,05 Hz gibi biraz hızlı ekranda hedef zamanı öne kayıp birkaç saniyede bir kare atlıyordu (periyodik mikro takılma). */
+ const vs=typeof HZ64!=='undefined'?HZ64.vs:0,k=vs?I/vs:0,kr=Math.round(k);
+ if(kr>=1&&Math.abs(k-kr)<.04){if(kr>1&&FGOV.vr&&Math.round((now-FGOV.vr)/vs)<kr&&now-FGOV.vr<I*3){requestAnimationFrame(loop);return;}FGOV.vr=now;FGOV.next=0;}
+ else{if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
+ if(now<FGOV.next-3){requestAnimationFrame(loop);return;}FGOV.next=Math.max(FGOV.next+I,now+I*.75);}
  if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;if(d<400)FGOV.ema+=(Math.min(d,120)-FGOV.ema)*.08;/* çok yavaş kareler de sayılır (eskiden 120+ ms hiç sayılmıyordu → ağır yükte yönetici kör kalıyordu); 400+ ms sekme/yükleme takılmasıdır */}FGOV.last=now;return _lp(now);};}
 /* 2) eski çakışan çözünürlük ayarlayıcıyı devre dışı bırak — tek yönetici */
 try{drsTick=function(){};}catch(e){}
@@ -32429,22 +32434,30 @@ try{for(const c of HUB26)if(c[0]==='mac'){if(!c[2].some(it=>it[0]==='x:sig63'))c
       önce kalite geri gelir, sonra hız. Oto'da en çok 2 kez, 75 sn arayla yeniden denenir (ısınma/kısma sınırı); titreşim olmaz.
    3) three.js her shader derlemesinde hata günlüğünü senkron okur (getProgramInfoLog) → yeni malzeme ilk görüldüğünde GPU beklenir, kare takılır.
       Yayında kapalı; QA (webdriver) ve ?dbg ile açık kalır ki shader hataları yakalansın. */
-const HZ64={disp:60,d:[],tgt:60,low:0,fall:0,tryT:0,last:0,meas:0};
+const HZ64={disp:60,vs:0,d:[],tgt:60,r:0,low:0,fall:0,tryT:0,last:0,meas:0};
 try{if(!navigator.webdriver&&!/[?&]dbg\b/.test(location.search))renderer.debug.checkShaderErrors=false;}catch(e){}
+/* KM-PC-AKICI: hedef basamakları ekran hızının TAM bölenleri (144 → 144·72, 165 → 165·82,5, 240 → 240·120·80·60); kare aralığı hep eşit kalır.
+   Eskiden 135 Hz üstü "144" sayılıyordu: 165/240 Hz monitörde 144 hedefi düzensiz kare atlatıyor, 144'te 60'a düşüş 2,4 oranıyla sarsıyordu.
+   60 altı basamak yok (yönetici 56,5 altında kaliteyi düşürür); bölen yoksa (90 → 45) son çare eskisi gibi 60. Telefonda (85 Hz altı, 474 otomatiği yoksa) eskisi gibi 60. */
+const HZL64=[48,50,60,72,75,85,90,100,110,120,144,155,160,165,170,175,180,200,240,280,300,360];
+function hzLadder64(){const d=HZ64.disp,out=[];if(LOW||(typeof MOBILE==='undefined'||MOBILE)&&d<(typeof auto474==='function'&&auto474()?70:85))return d<=61?[60]:[];
+ for(let k=1;k<=6;k++){const t=Math.round(d/k*10)/10;if(t<59.5)break;out.push(t);}return out;}
 function hzPick64(){const s=SET.hz64||'oto';let t;
- if(SET.bat||SET.bat14||HZ64.fall>=2)t=60;else if(s==='oto')t=(LOW||HZ64.disp<(typeof auto474==='function'&&auto474()?70:85))?60:HZ64.disp;else t=+s||60;
+ if(SET.bat||SET.bat14)t=60;else if(s==='oto'){const L=hzLadder64();t=HZ64.r<L.length?L[HZ64.r]:60;}else t=+s||60;
  if(t!==HZ64.tgt){HZ64.tgt=t;HZ64.low=0;}FGOV.hz=HZ64.tgt;FGOV.next=0;}
-/* ham rAF aralıkları: kare sınırlayıcının dışında, en dış sarmalayıcıda */
+function hzDown64(now){HZ64.fall++;HZ64.tryT=now+75000;HZ64.r++;HZ64.low=0;HZ64.tgt=0;hzPick64();}
+/* ham rAF aralıkları: kare sınırlayıcının dışında, en dış sarmalayıcıda. vs = gerçek yenileme aralığı (ms), sınırlayıcı (69) karesini buna göre sayar */
 {const _l=loop;loop=function(now){const d=now-HZ64.last;HZ64.last=now;
-  if(HZ64.meas<90&&d>4&&d<40){HZ64.d.push(d);if(++HZ64.meas===90){const a=HZ64.d.sort((x,y)=>x-y),m=a[45],hz=1000/m;
-    HZ64.disp=hz>=135?144:hz>=110?120:hz>=85?90:(hz>=70&&typeof auto474==='function'&&auto474()?Math.round(hz):60);HZ64.d=[];hzPick64();}}
+  if(HZ64.meas<90&&d>2.5&&d<40){HZ64.d.push(d);if(++HZ64.meas===90){const a=HZ64.d.sort((x,y)=>x-y),m=(a[40]+a[45]+a[50])/3,hz=1000/m;
+    let best=0;for(const c of HZL64)if(Math.abs(hz-c)<c*.03&&(!best||Math.abs(hz-c)<Math.abs(hz-best)))best=c;
+    HZ64.vs=m;HZ64.disp=best||Math.round(hz);HZ64.d=[];HZ64.r=0;hzPick64();}}
   return _l.apply(this,arguments);};}
-/* hedef tutmuyorsa 60'a in (kalite korunur); Oto'da sonra bir kez daha dene */
+/* hedef tutmuyorsa bir alt basamağa in (kalite korunur); Oto'da en çok 2 kez, 75 sn sonra yeniden dene */
 setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden)return;const now=performance.now();if(now<FGOV.grace||!FGOV.hz)return;
  const fps=1000/FGOV.ema;
- if(FGOV.hz>60&&FGOV.lv>0){HZ64.fall++;HZ64.tryT=now+75000;FGOV.hz=HZ64.tgt=60;FGOV.next=0;HZ64.low=0;return;}/* önce kalite */
- if(FGOV.hz>60){if(fps<FGOV.hz*.93){if(++HZ64.low>=6){HZ64.fall++;HZ64.tryT=now+75000;FGOV.hz=HZ64.tgt=60;FGOV.next=0;HZ64.low=0;}}else HZ64.low=0;}
- else if((SET.hz64||'oto')!=='60'&&HZ64.fall&&HZ64.fall<2&&now>HZ64.tryT&&FGOV.lv===0&&fps>=59.5){HZ64.tgt=0;hzPick64();}},400);
+ if(FGOV.hz>60&&FGOV.lv>0){hzDown64(now);return;}/* önce kalite */
+ if(FGOV.hz>60){if(fps<FGOV.hz*.93){if(++HZ64.low>=6)hzDown64(now);}else HZ64.low=0;}
+ else if((SET.hz64||'oto')==='oto'&&HZ64.r>0&&HZ64.fall<2&&now>HZ64.tryT&&FGOV.lv===0&&fps>=FGOV.hz*.99){HZ64.r=0;HZ64.tgt=0;hzPick64();}},400);
 /* sekme dönüşü / ekran değişimi (harici monitör): yeniden ölç */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){HZ64.meas=0;HZ64.d=[];}});
 /* Ayarlar → Oyun: kare hızı hedefi */
@@ -38702,7 +38715,8 @@ function kart131(){const t=document.getElementById('tut25');if(t&&t.getClientRec
 function kartGec131(){const k=kart131();if(!k)return false;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return false;b.click();try{sfx('ui_close');}catch(e){}return true;}
 function kartIp131(){const k=kart131();if(!k)return;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return;const d=dev131();const t=d==='pad'?'▲':d==='kb'?'Esc':'';let q=k.querySelector('.og131k');if(!t){if(q)q.remove();return;}if(!q){q=document.createElement('kbd');q.className='og131k';b.appendChild(q);}if(q.textContent!==t)q.textContent=t;}
 /* kart kendi bloğunda çizilir (sarmalanamaz): 0,4 sn'de bir denetle, yalnız eksikse yaz */
-{let t=0;XTICK.push(()=>{const n=performance.now();if(n-t<400)return;t=n;kartIp131();});}
+/* KM-PC-AKICI: getClientRects kare içinde zorunlu yerleşim yaptırıyordu (~4 ms, 0,4 sn'de bir takılma); boş zamanda (çizimden sonra, yerleşim temizken) bakılır */
+{let t=0,q=0;const run=()=>{q=0;kartIp131();};XTICK.push(()=>{const n=performance.now();if(q||n-t<400)return;t=n;q=1;if(typeof requestIdleCallback==='function')requestIdleCallback(run,{timeout:250});else setTimeout(run,0);});}
 {const _ds=dev131set;dev131set=function(d){const was=OG131.dev;const r=_ds.apply(this,arguments);if(was!==OG131.dev)kartIp131();return r;};}
 {const _up=updatePad;updatePad=function(dt){if(!dlgCtx131()&&MODE==='play'&&!PANEL){const g=PG131();const k=g&&g.buttons[12];const dn=!!k&&(k.pressed||k.value>.5)&&!PAD.prev[12];if(dn&&kart131()&&!(typeof nearestInter==='function'&&nearestInter())){kartGec131();PAD.prev[12]=true;}}return _up.apply(this,arguments);};}
 

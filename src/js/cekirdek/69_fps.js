@@ -8,8 +8,13 @@ const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,g
   if(typeof SHIP176!=='undefined'&&SHIP176.active)SHIP176.active.prev=now;
   return;
  }
- const I=1000/(SET.bat?30:(FGOV.hz||60));/* FGOV.hz: 64_hz yüksek yenilemede 90/120 */if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
- if(now<FGOV.next-3){requestAnimationFrame(loop);return;}FGOV.next=Math.max(FGOV.next+I,now+I*.75);
+ const I=1000/(SET.bat?30:(FGOV.hz||60));/* FGOV.hz: 64_hz ekran hızı ya da tam böleni */
+ /* KM-PC-AKICI: hedef ekran aralığının tam katıysa (144→72, 60 Hz'de 60) zamanla değil yenileme sayarak çiz: eşit aralık, sürüklenme yok.
+    Eskiden 60,05 Hz gibi biraz hızlı ekranda hedef zamanı öne kayıp birkaç saniyede bir kare atlıyordu (periyodik mikro takılma). */
+ const vs=typeof HZ64!=='undefined'?HZ64.vs:0,k=vs?I/vs:0,kr=Math.round(k);
+ if(kr>=1&&Math.abs(k-kr)<.04){if(kr>1&&FGOV.vr&&Math.round((now-FGOV.vr)/vs)<kr&&now-FGOV.vr<I*3){requestAnimationFrame(loop);return;}FGOV.vr=now;FGOV.next=0;}
+ else{if(!FGOV.next||now-FGOV.next>I*3)FGOV.next=now;
+ if(now<FGOV.next-3){requestAnimationFrame(loop);return;}FGOV.next=Math.max(FGOV.next+I,now+I*.75);}
  if(FGOV.last&&now>FGOV.grace){const d=now-FGOV.last;if(d<400)FGOV.ema+=(Math.min(d,120)-FGOV.ema)*.08;/* çok yavaş kareler de sayılır (eskiden 120+ ms hiç sayılmıyordu → ağır yükte yönetici kör kalıyordu); 400+ ms sekme/yükleme takılmasıdır */}FGOV.last=now;return _lp(now);};}
 /* 2) eski çakışan çözünürlük ayarlayıcıyı devre dışı bırak — tek yönetici */
 try{drsTick=function(){};}catch(e){}
