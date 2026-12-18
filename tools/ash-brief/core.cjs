@@ -33,7 +33,7 @@ const AshBrief = (() => {
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  const personalReview=/\b(?:begenirsem|begendiysem|icime sinerse|istedigim gibiyse|oldu dersem|tamam dersem|uygun bulursam)\b/;
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|kontrol et|dogrula)\b/;
- const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»/g;
+ const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»|(?<![\p{L}\p{N}])'[^'\r\n]+'(?![\p{L}\p{N}])/gu;
  const discussing=/\b(?:ne demek|ne olur|ne oluyor|ne ise yarar|mi diyorsun|mu diyorsun|denince|komutu (?:nedir|ne|nasil)|kelimesini|ifadesini|ornegini)\b/;
  const stopCommand=/^(?:lutfen )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$)/;
  const clauses=s=>s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
@@ -99,7 +99,8 @@ const AshBrief = (() => {
    const codes=uniq(text.match(/\b(?:P\d{3}[a-z]?|V\d-\d{2})\b/gi)||[]).slice(0,10);
    const guards=parts.filter(p=>guarded(routeTerms(p)));
    const userReview=normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
-   const safeWrites=normalized.filter(p=>!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
+   const deliveryExample=/\b(?:(?:yayin|dagitim|deploy|push) komutu ornegi|ornek (?:yayin|dagitim|deploy|push) komutu)\b/;
+   const safeWrites=normalized.filter(p=>!deliveryExample.test(p)&&!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
    // Preserve the interrogative boundary for release flags only; an actual
    // command later in the same message still counts as a separate request.
    const deliverySegments=direct.split(/([?!;\n]+|(?<!\d)\.(?:\s+|$))/);
