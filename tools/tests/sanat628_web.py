@@ -151,6 +151,29 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                           return {{ok:r,err,kayit:B628.slice(),ctx:AU.ctx?AU.ctx.state:null,ayni:res===e.res&&d===e.d}}}})()""")
                         print('@@P094C', t, 'acik' if mod else 'kapali', json.dumps(r), flush=True)
                         p.wait_for_timeout(250)
+            if cls == 'sovalye' and ONLY and 'q' in ONLY.split(','):  # P088 taban: merkezdeki HUD yazıları ve çakışmaları
+                OVL = """(()=>{const W=innerWidth,H=innerHeight,out=[];
+                  for(const el of document.querySelectorAll('body *')){if(el.closest('canvas,svg,script,style'))continue;
+                   const own=[...el.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent.trim()).join(' ');
+                   if(!own&&el.id!=='ctx')continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)continue;
+                   const r=el.getBoundingClientRect();if(r.width<2||r.height<2||r.right<W*.2||r.left>W*.8||r.bottom<H*.15||r.top>H*.85)continue;
+                   let o=1,q=el;while(q&&q!==document.body){o*=+getComputedStyle(q).opacity;q=q.parentElement;}if(o<.05)continue;
+                   out.push({ad:(el.id?'#'+el.id:'')+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+'<'+(el.parentElement&&el.parentElement.id||'')+'>',
+                    yazi:own.slice(0,28),r:[r.left,r.top,r.right,r.bottom].map(v=>Math.round(v))});}
+                  const cak=[];for(let i=0;i<out.length;i++)for(let j=i+1;j<out.length;j++){const a=out[i].r,b=out[j].r;
+                   const w=Math.min(a[2],b[2])-Math.max(a[0],b[0]),h=Math.min(a[3],b[3])-Math.max(a[1],b[1]);
+                   if(w>2&&h>2&&!(a[0]<=b[0]&&a[1]<=b[1]&&a[2]>=b[2]&&a[3]>=b[3])&&!(b[0]<=a[0]&&b[1]<=a[1]&&b[2]>=a[2]&&b[3]>=a[3]))cak.push([out[i].yazi||out[i].ad,out[j].yazi||out[j].ad,w*h]);}
+                  return {W,H,n:out.length,ogeler:out,cakisma:cak};})()"""
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(1500)
+                for ad, sec in (('sandik', "Z.inter.find(i=>/chest|sandik/.test(i.kind||'')&&!i.used)"), ('portal', "Z.exitIt")):
+                    xz = ev(f"(()=>{{const it={sec};return it?[it.x+.4,it.z+.4]:null}})()")
+                    if not xz: print('@@P088', ad, 'yok', flush=True); continue
+                    ev(f"P.x={xz[0]};P.z={xz[1]};true"); p.wait_for_timeout(700)
+                    print('@@P088', ad, 'yalin', json.dumps(ev(OVL), ensure_ascii=False), flush=True); spot('q_' + ad + '_yalin', *xz)
+                    ev("msg('Nadir: Kül Kılıcı');msg('+120 altın');msg('Kül yükü 3/5');try{banner('Kat 3','Mezar Galerisi')}catch(e){};true"); p.wait_for_timeout(350)
+                    print('@@P088', ad, 'yogun', json.dumps(ev(OVL), ensure_ascii=False), flush=True); spot('q_' + ad + '_yogun', *xz)
+                    p.wait_for_timeout(3800)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
