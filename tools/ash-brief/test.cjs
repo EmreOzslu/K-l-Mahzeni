@@ -436,3 +436,15 @@ console.log('Dokuz hedef bağlama ve önizleme sınırı geçti.');
  assert.deepEqual(flags("Mainle pushla ve yayınla."),[true,true,true]);
  console.log('16 açıklama sorusu ve gerçek komut kontrolü geçti.');
 }
+
+
+{
+ const flags=s=>{const {flags:f}=e.route(s);return [f.changeRequested,f.mainRequested,f.publishRequested];};
+ for(const lead of ["Not düş", "Not al", "Not et", "Not olarak sakla", "Örnek komut", "Komut örneği"]){
+  const s=lead+': mainle pushla ve yayınla';
+  assert.deepEqual(flags(s),[false,false,false],s);
+  assert.deepEqual(flags(s+'\nŞimdi gerçekten mainle pushla ve yayınla.'),[true,true,true],s);
+ }
+ assert.deepEqual(flags("Notları düzelt, sonra ayarları yayınla."),[true,false,true]);
+ console.log('13 not ve ayrı komut kontrolü geçti.');
+}
