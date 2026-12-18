@@ -4,7 +4,7 @@ import re
 
 LAYERS = (
     '579_kor_ofkesi.js', '585_ashengine.js', '586_duello.js',
-    '587_momentum.js', '588_mocap_yuz.js', '589_storm.js', '594_ashfive.js',
+    '587_momentum.js', '588_mocap_yuz.js', '589_storm.js', '594_ashfive.js', '670_kor_baskisi.js',
 )
 
 
