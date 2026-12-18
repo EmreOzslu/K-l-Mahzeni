@@ -196,7 +196,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
             if cls == 'sovalye' and ONLY and 'g' in ONLY.split(','):  # P089 taban: boss, kat bekçisi ve elit ölümünden sonra ekran
                 KAYIT = """(()=>{const W=innerWidth,H=innerHeight,G={t0:performance.now(),ek:[]};window.__g628=G;
                   const mo=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1&&n.nodeType!==3)continue;const t=(n.textContent||'').trim();if(!t)continue;
-                   const el=n.nodeType===1?n:n.parentElement;G.ek.push([Math.round(performance.now()-G.t0),(el.id?'#'+el.id:'')+(typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+'<'+(el.parentElement&&el.parentElement.id||'')+'>',t.slice(0,40)]);}});
+                   const el=n.nodeType===1?n:n.parentElement;if(!el)continue;G.ek.push([Math.round(performance.now()-G.t0),(el.id?'#'+el.id:'')+(typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+'<'+(el.parentElement&&el.parentElement.id||'')+'>',t.slice(0,40)]);}});
                   mo.observe(document.body,{childList:true,subtree:true,characterData:false});G.mo=mo;return true;})()"""
                 ORTA = """(()=>{const W=innerWidth,H=innerHeight,c=[W*.35,H*.3,W*.65,H*.7],out=[];
                   for(const el of document.querySelectorAll('body *')){if(el.closest('canvas,svg,script,style,#labels'))continue;const r=el.getBoundingClientRect();
@@ -221,7 +221,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 ev("(()=>{const e=spawnEnemy(Z,'zombie',P.x+3,P.z,2);if(e){e.elite628=1;e.stun=1e9}return !!e})()")
                 akis('elit', "Z.enemies.find(e=>e.elite628&&!e.dead)")
                 akis('bekci', "Z.enemies.find(e=>e.guard&&!e.dead)")
-                for f in (5, 10, 15, 20):
+                for f in (50,):  # bölge patronu her bölümün 50. katında
                     ev(f"enterFloor({f},{SEED});true"); ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000)
                     ev("P.ifr=1e9;true"); p.wait_for_timeout(1500)
                     print('@@P089 kat', f, ev("[!!Z.boss,!!(Z.arena&&typeof Z.arena==='object'),Z.act]"), flush=True)
