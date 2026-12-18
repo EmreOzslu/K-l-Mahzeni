@@ -36,7 +36,7 @@ function hud09BossName(t){`);
  "(res?\x60 <small style=\"color:#eed6a6;font-size:.82em\" title=\"\$\{tr?'Yalnız temel saldırı hasarını azaltır.':'Reduces basic attack damage only.'}\">\$\{ashResistanceCopy009(res,tr)}</small>\x60:'');");
  once("tot=Math.max(1,Math.round(tot));e.hp-=tot;if(NET.on", "tot=Math.max(1,Math.round(tot));e.hp-=tot;if(!s.call&&!s.cosm&&!o.remote&&(ashBasicEligible642(Z)||e.dummy||e.dummy10)){seenTarget009.p=P;seenTarget009.z=Z;seenTarget009.e=e;seenTarget009.until=T+1.65;}if(NET.on");
  once("const it=nearestInter();if(it&&it.label){setT('#ctx',it.label);setS('#ctx','display','block');}else setS('#ctx','display','none');",
- `const it=nearestInter(),shown009=it?.label?null:resistanceTarget009();
+ `const it=nearestInter(),shown009=it?.label?null:(resistanceTarget009()||((typeof ashShieldRule013==='function'&&ashShieldRule013(tg,SET.lang!=='en'))?tg:null));
  drawTargetReadout009(shown009&&(shown009!==tg||shown009.dummy||shown009.dummy10)?shown009:null,!!tg);
  if(it&&it.label){setT('#ctx',it.label);setS('#ctx','display','block');}else setS('#ctx','display','none');`);
  once("</head>",`<style>
@@ -55,8 +55,8 @@ function hud09BossName(t){`);
 @media(max-width:1000px){#hud #ashTargetReadout009.under-boss{top:calc(var(--st,0px) + 166px)}}
 html body.mob #hud #ashTargetReadout009,html body.hud-mob #hud #ashTargetReadout009{top:calc(var(--st,0px) + 38px)}
 html body.mob #hud #ashTargetReadout009.under-boss,html body.hud-mob #hud #ashTargetReadout009.under-boss{top:calc(var(--st,0px) + 108px)}
-html body #hud.port #ashTargetReadout009{max-width:min(88vw,32rem);top:calc(var(--st,0px) + 112px)}
-html body #hud.port #ashTargetReadout009.under-boss{top:calc(var(--st,0px) + 182px)}
+html body #hud.port #ashTargetReadout009{max-width:min(88vw,32rem);top:calc(var(--t-st,0px) + var(--t-mt,48px) + var(--t-mm,106px) + 66px)}
+html body #hud.port #ashTargetReadout009.under-boss{top:calc(var(--t-st,0px) + var(--t-mt,48px) + var(--t-mm,106px) + 130px)}
 @media(max-height:360px){#hud #ashTargetReadout009 b{font-size:11px}#hud #ashTargetReadout009 small{font-size:10px}}
 </style></head>`);
  return s;
