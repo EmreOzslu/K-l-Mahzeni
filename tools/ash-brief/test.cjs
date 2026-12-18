@@ -611,3 +611,19 @@ for (const p of [
 assert.equal(e.route('Yayına alma; main’e pushla.').flags.mainRequested,true);
 assert.equal(e.route('Şimdi canlıya al.').flags.publishRequested,true);
 console.log('6 yayın reddi ve bağımsız teslim regresyonu geçti.');
+
+for(const p of [
+ 'Canlıya alınmasın. Canlıya al.',
+ 'Canlıya çıkmasın; canlıya al.',
+ 'Web yayınını yapmayalım; canlıya al.',
+ 'Yayınlanmasın; canlıya al.',
+ 'Üretime gönderilmesin. Canlıya al.',
+])assert.equal(e.route(p).flags.publishRequested,false,p);
+for(const p of [
+ 'Ana dala alınmasın. Main’e pushla.',
+ 'Main’e pushlanmasın; main’e pushla.',
+])assert.equal(e.route(p).flags.mainRequested,false,p);
+assert.equal(e.route('Yayınlanmasın; main’e pushla.').flags.mainRequested,true);
+assert.equal(e.route('Yayınlanmasın ne demek? Şimdi canlıya al.').flags.publishRequested,true);
+assert.equal(e.route('Şimdi canlıya al.').flags.publishRequested,true);
+console.log('10 edilgen yayın/ana dal koruması ve olumlu kontrol geçti.');
