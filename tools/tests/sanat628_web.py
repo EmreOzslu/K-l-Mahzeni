@@ -121,9 +121,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     ev(f"P.x={rm[0]};P.z={rm[1]};P.face=0;const L=(Z.enemies||[]).filter(e=>!e.dead).slice(0,4);L.forEach((e,i)=>{{e.x=P.x+(i-1.5)*1.6;e.z=P.z+4.5+(i%2)*1.2;e.stun=1e9;if(e.rig)e.rig.root.position.set(e.x,e.rig.root.position.y,e.z)}});true")
                 kur(); p.wait_for_timeout(900)
                 spot('b_taban', *rm)
-                for mod, (i, (k, ad)) in [(m_, x_) for m_ in (False, True) for x_ in enumerate([('c_atestopu', 'ates'), ('c_buzhalka', 'buz'), ('c_zincir', 'zincir'), ('c_isin', 'isin'), ('c_kar', 'kar')])]:
-                    print('@@BUYUSET', ad, json.dumps(ev(f"(SET.s628buyu={'true' if mod else 'false'},window.__s628&&__s628.buyu?__s628.buyu({'true' if mod else 'false'}):null)")), flush=True)
-                    ad = ad + ('_acik' if mod else '_kapali')
+                for i, (k, ad) in enumerate([('c_atestopu', 'ates'), ('c_buzhalka', 'buz'), ('c_zincir', 'zincir'), ('c_isin', 'isin'), ('c_kar', 'kar')]):
                     kur(); p.wait_for_timeout(700)
                     ok = ev(f"(()=>{{P.load[{i}]='{k}';P.cds={{}};P.busy=0;P.pend=0;P.mp=Math.max(P.mp,999);P.face=0;return useSkill({i})}})()")
                     t0 = ev("performance.now()")

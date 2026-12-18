@@ -75039,8 +75039,8 @@ if(typeof mode132==='function'){const _m=mode132;mode132=function(){const m=_m.a
   return m==='ultra'&&SET.netlik!=='ultra'&&!autoAndroid132()?'dengeli':m;};
  try{netInit31();fgApply();}catch(e){}}
 
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P095) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628buyu = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -75165,39 +75165,6 @@ function kenarE628(e){try{const r=e&&e.rig&&e.rig.root;if(!r)return;const pm=new
 {const base=spawnEnemy;spawnEnemy=function(){const e=base.apply(this,arguments);if(e)kenarE628(e);return e;};}
 XTICK.push(()=>{const v=on628('kontrast')?1:0;if(v!==KR628.on){KR628.on=v;KR628.u.value.setHex(v?0x2a3a52:0);}});
 window.__s628.kontrast=(ac)=>{KR628.on=ac?1:0;KR628.u.value.setHex(ac?0x2a3a52:0);let n=0;for(const e of (Z&&Z.enemies)||[]){kenarE628(e);n++;}return {acik:!!ac,dusman:n,renk:KR628.u.value.getHexString()};};
-
-/* --- buyu (P095): mahzende buz/şimşek büyüleri krem-beyaz okunuyordu.
- Ölçüm (CI 50272481481): beş büyüde soğuk tonlu piksel binde 0-1,3; değişen piksellerin tonu ~40°.
- Yalnız paleti maviye çekmek yetmedi (CI 50273146201, binde 0-3): soluk soğuk renkler toplamalı
- karışım + ACES altında üst üste binip beyaza doyuyor, zincir/ışının asıl çizgi ve ışığı sabit renkli.
- Burada sunum katmanı sarılır, oyun mantığı değişmez: kıvılcım (C_ICE/C_LIT öğeleri), addFx ağları,
- boltFx, addLight ve yer halkası. Soluk soğuk renk (mavi baskın, en düşük kanal > .5) aynı tonda
- doygun ve daha koyu yapılır; sıcak/nötr renklere dokunulmaz. Palet ortak olduğu için düşmanların
- buz/şimşek efektleri de aynı rengi alır. Yalnız mahzen. Kapatma: SET.s628buyu=false. --- */
-const BY628={hsl:{h:0,s:0,l:0},
- ice:[[.1,.36,.85],[.22,.52,.95],[.06,.26,.78]],lit:[[.34,.3,.95],[.5,.44,1],[.28,.24,.85]],map:null};
-function soguk628(c){return c&&c.b>=c.r+.03&&Math.min(c.r,c.g,c.b)>.5;}
-function doyur628(c,l){c.getHSL(BY628.hsl);c.setHSL(BY628.hsl.h,Math.max(BY628.hsl.s,.82),Math.min(BY628.hsl.l,l));return c;}
-function byAcik628(){return on628('buyu')&&dun628();}
-function byMap628(){if(BY628.map||typeof C_ICE==='undefined')return BY628.map;const m=new Map();
- for(let i=0;i<3;i++){m.set(C_ICE[i],BY628.ice[i]);m.set(C_LIT[i],BY628.lit[i]);}return BY628.map=m;}
-{const base=PA.emit;PA.emit=function(x,y,z,vx,vy,vz,life,size,col){
-  if(col&&byAcik628()){const r=(byMap628()||new Map()).get(col);if(r)arguments[8]=r;}
-  return base.apply(this,arguments);};}
-function byMat628(m){if(!m||!m.color)return;
- if(m.blending===THREE.AdditiveBlending&&soguk628(m.color))doyur628(m.color,.42);}
-{const base=addFx;addFx=function(mesh){try{if(mesh&&byAcik628()){
-  if(mesh.name==='spell282-ice-shards'){if(mesh.material&&mesh.material.color)mesh.material.color.setHex(0x6c9cf0);}
-  else mesh.traverse(o=>{if(o.material)[].concat(o.material).forEach(byMat628);});}}catch(e){}
- return base.apply(this,arguments);};}
-{const c=new THREE.Color(),base=boltFx;boltFx=function(pts,col){try{if(col!=null&&byAcik628()){c.set(col);if(soguk628(c))arguments[1]=doyur628(c,.5).getHex();}}catch(e){}
- return base.apply(this,arguments);};}
-{const c=new THREE.Color(),base=addLight;addLight=function(x,y,z,col){try{if(col!=null&&byAcik628()){c.set(col);if(soguk628(c))arguments[3]=doyur628(c,.5).getHex();}}catch(e){}
- return base.apply(this,arguments);};}
-{const c=new THREE.Color(),base=ringFx;ringFx=function(x,z,col){const m=base.apply(this,arguments);
- try{if(m&&m.material&&col!=null&&byAcik628()){c.set(col);if(c.b>c.r+.03)m.material.color.copy(doyur628(c,.45));}}catch(e){}
- return m;};}
-window.__s628.buyu=(ac)=>{SET.s628buyu=!!ac;return {acik:byAcik628(),buz:byMap628()?BY628.ice[0]:null};};
 
 /* Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. */
 (()=>{
