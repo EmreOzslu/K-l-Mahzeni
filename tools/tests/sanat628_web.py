@@ -185,7 +185,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         mod = bool(i % 2); ev(f"SET.s628uyari={'true' if mod else 'false'};if(window.__s628&&__s628.uyari)__s628.uyari();true"); p.wait_for_timeout(120); seri[mod].append(ev(SAY))
                     print('@@P088SERI', ad, json.dumps({'kapali': seri[False], 'acik': seri[True]}), flush=True)
                     p.wait_for_timeout(3500)
-                SYN = """((mod)=>{SET.s628uyari=mod;const h=document.createElement('div');h.textContent='Kül yükü 3/5';h.style.cssText='position:fixed;left:40%;top:40%;width:120px;height:20px;z-index:99';
+                SYN = """((mod)=>{SET.s628uyari=mod;const h=document.createElement('div');h.textContent='Kül yükü 3/5';h.style.cssText='position:fixed;left:40%;top:40%;width:120px;height:20px;z-index:99;opacity:1!important;animation:none!important';
                   const kap=[document.getElementById('msgs'),document.getElementById('lootlog')].find(e=>e&&getComputedStyle(e).display!=='none');(kap.id==='lootlog'&&(h.className='ll'),kap.appendChild(h));
                   const mk=(c,t)=>{const e=document.createElement('div');e.className='lbl '+c;e.textContent='deneme';e.style.cssText='position:fixed;left:'+t+';top:40%;transform:none';document.getElementById('labels').appendChild(e);return e;};
                   const a=mk('x','42%'),b=mk('pl','42%'),c=mk('x','10%');const r=window.__s628&&__s628.uyari?__s628.uyari():{};const op=e=>+getComputedStyle(e).opacity;
