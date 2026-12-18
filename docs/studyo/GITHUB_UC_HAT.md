@@ -289,3 +289,8 @@ Ana dal ve canlı dağıtım bu arka plan turunda değiştirilmedi.
 - **A:** Gerçek katalog paketi Chromium’da 360×740, 390×844, 640×360, 851×393 ve 1280×800 ölçülerinde yatay taşma yapmadı. İlk ekrana giren kart sayıları sırasıyla 3, 3, 0, 4 ve 28. Dolayısıyla sabit 16 kartlık parça masaüstünü bütünüyle karşılamıyor; mobilde ise çoğu ilk anda gereksiz. Sayfa başına 48 kart düzenine dokunmadan görüntü boyutuna göre yükleme adayı düşünülmeli.
 - **B:** `01f6113` kaynak dosyasıyla yerel dosya birebir karşılaştırıldı; mevcut paket ve ek yedi olumsuzluk/sıra/soru kontrolü geçti. Bu tur yeni yönlendirme değişikliği yok.
 - **C:** Android iş akışı kaynak `assets/` dizinini APK’ye kopyalıyor. Bu, katalog dosyalarının paketleme yolunu gösterir; beta opt-in bağlantısının Android’de çalıştığına ya da fiziksel cihaz kurulumuna kanıt değildir. Canlı ayar ve yayın değişmedi.
+
+### 18 Aralık · 20.45 · Görünüm alanına göre atlas yükleme provası
+- **A:** Yerel Chromium ağ tekrarında, görünür kartları yükleyen aday 640×360'ta ilk istekleri iki prestij atlasından tek atlasa (903.070 → 445.028 bayt) indirdi ve 36. kart kaydırılınca çizildi. 390×844 ve 1280×800'de seçili eşya ile görünen kartlar iki atlasa yine ihtiyaç duydu. Ortak bir kazanım yok; aday oyuna ve test dalına eklenmedi. Rakamlar yerel dosya boyutu, fiziksel hız ölçümü değil.
+- **B:** Ash Brief mevcut paketi ve altı ek Türkçe ifade geçti. “Önizlemeyi main’e pushla ama canlıya alma” yalnız ana dal isteğini; “Canliya yayinlayalim” açık canlı isteğini işaretledi. Yeni kaynak değişikliği yok.
+- **C:** Tek atlas kazancı cihaza göre değiştiği için CI eşik kuralı yapılmadı. Bu not dışında repo veya canlı dağıtım değiştirilmedi.
