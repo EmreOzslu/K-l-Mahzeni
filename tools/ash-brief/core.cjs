@@ -117,7 +117,7 @@ const AshBrief = (() => {
    // Binding a delivery verb to a different conjunct must not turn a
    // read-only main reference into a write, or a preview into a live release.
    const releaseActions=deliveryWrites.flatMap(p=>p.split(/ ve /));
-   const previewTarget=/\b(?:onizleme(?:yi|ye|de)?|preview|test dal(?:ina|inda)?|gorev dal(?:ina|inda)?)\b/;
+   const previewTarget=/\b(?:onizleme(?:yi|ye|de|si(?:ni|ne|nde)?)?|preview|test dal(?:i(?:na|nda|nin)?|ina|inda)?|gorev dal(?:i(?:na|nda|nin)?|ina|inda)?)\b/;
    const explicitProduction=/\b(?:canliya|uretime|production|prod)\b/;
    const denyLive=normalized.some(p=>noLive.test(p)||[...p.matchAll(inlineLive)].length>0);
    const denyMain=normalized.some(p=>deniesMain(p)||[...p.matchAll(inlineMain)].length>0);

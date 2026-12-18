@@ -543,3 +543,15 @@ console.log('6 actual Turkish visual/implementation phrases passed');
  ])assert.equal(e.route(prompt).previewBeforeDelivery,false,prompt);
  console.log('6 sıralı önizleme/yayın senaryosu geçti.');
 }
+
+{
+ for(const prompt of [
+  'Yalnız test dalı önizlemesini yayınla.',
+  'Görev dalının önizlemesini yayımla.',
+  'Envanter önizlemesini yayınla.',
+  'Test dalında ekipmanı yayınla.'
+ ])assert.equal(e.route(prompt).flags.publishRequested,false,prompt);
+ for(const prompt of ['Test dalından sonra canlıya al.','Görev dalını birleştir ve üretime deploy et.'])
+  assert.equal(e.route(prompt).flags.publishRequested,true,prompt);
+ console.log('6 iyelik eki, prova yayını ve açık canlı yayını testi geçti.');
+}
