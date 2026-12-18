@@ -2,6 +2,12 @@
 
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
+## 19 Aralık 02.45 TRT · Model yükleme ve çift Android paketi
+
+- **A · GLB:** [Gerçek r147 WebGL provası](https://github.com/EmreOzslu/K-l-Mahzeni/commit/e680f69dd20572f547246b8bffac69810185835e): İki gerçek modelde toplam 12 yazılım çizimi; HTTP gzip aktarımda toplam 2.475.929 B azalttı, rig/çizim sayıları aynı. Yerel kısa örnek hız artışı kanıtlamadı. Daha önceki Python gzip dosya boyutları farklı uygulama çıktısı olduğundan bu tabloyla karıştırılmamalı. Yeni format ve canlı ayar yok.
+- **B · Ash Brief:** [Edilgen Türkçe teslim kısıtları](https://github.com/EmreOzslu/K-l-Mahzeni/commit/c3748df872c571f48c7d5018fb6b0e5f40b9a3a9). “Canlıya alınmasın”, “yayınlanmasın” ve “ana dala alınmasın” korunuyor. 10 yeni örnek ve mevcut testler geçti; araç yetki üretmez.
+- **C · Bakım:** `python3 tools/tests/android_release_pair.py --apk <apk> --aab <aab> --root <kaynak> --commit <SHA>` iki paketin de aynı kaynak ağacıyla eşleşmesini doğrulamadan özet çıkarmaz. 7 çift, 16 paket, 9 imza arama ve 7 bağlantı testi geçti. Kaynak SHA operatör girdisidir; yayın imzası ve cihaz kurulumu ayrı. Yeni doğrulayıcı CI'a bağlanmadı, sabit `apk-latest` değişmedi.
+
 ## 19 Aralık 02.15 TRT · Üç hat kontrolü
 
 - **A · Model aktarımı:** [Tam GLB deneyi](https://github.com/EmreOzslu/K-l-Mahzeni/commit/d31483533d157dfc9eaec4e3815e4f924073c278): gzip-6, Şövalye ve Cadı toplamında Zstandard -8’den 109.878 B daha küçük. İki model eş baytlarla açılıyor ve kaynak rig testi aynı. Oyun biçimi değişmedi; sonraki adım soğuk tarayıcı yüklemesini ayrı ölçmek.
