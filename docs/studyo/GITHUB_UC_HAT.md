@@ -299,3 +299,8 @@ Ana dal ve canlı dağıtım bu arka plan turunda değiştirilmedi.
 - **A:** Gerçek katalog verisinde ilk 48 kartın sıkıştırılmış atlas toplamı: filtresiz/İlahi/Mitik 903.070 B; yalnız Şövalye 445.028 B; yalnız Cadı 458.042 B; Nadir 779.302 B. Bu, altı katalog diliminin dosya boyutu hesabı; cihaz hızı veya ağ süresi ölçülmedi. Genel bir ön yükleme eşiği yerine filtre ve görünür alan birlikte ölçülmeli.
 - **B:** Ash Brief mevcut paketi, README bağlantısı ve sürüm yasağı içeren altı Türkçe örnekte çalıştırıldı. Hepsi otomatik ana dal/canlı işareti vermedi. “Main’e gönder, canlıya yayınlama” ifadesindeki “gönder” belirsiz kaldı; açık Git terimi olmadan üretim amacı çıkarılmadı. Kaynak değişmedi.
 - **C:** İlk 48 kart bütçesinin filtreye göre 445–903 KB aralığı belgeleniyor; üretim eşiği, CI ve dağıtım ayarları değiştirilmedi.
+
+### 18 Aralık · 21.45 · Katalog sıkıştırması ve koşullu komut
+- **A:** Yayındaki katalog JS’si 326.398 bayt. Aynı genel dosya gzip ile 27.820, Brotli ile 25.547 bayt döndü; ikisi de açılınca düz yanıtla aynı baytları verdi. 1.200 kart ve sekiz atlas korunuyor. Yerel Brotli Q6 provası 21.793 bayt; canlı Brotli’ye göre fark yalnız 3.754 bayt. Özel sıkıştırma, bu ölçekte ek dağıtım karmaşıklığına değmiyor.
+- **B:** Ash Brief mevcut paket ve yedi yayın/önizleme cümlesinde güvenlik sınırları korunarak çalıştı. Açık “Main’e pushla, canlıya alma” ana dal isteğini canlı talepten ayırıyor; “test dalı tamamlanınca” koşullu ifadesinde otomatik işaret yükselmedi. Kod değişmedi.
+- **C:** Üç katalog isteğinin CDN yanıtı HIT; istemci politikası `public, max-age=0, must-revalidate`. Kod daha önceki doğrulamada aynı dosya üzerinden geldi. Cache ya da yayın ayarı değiştirilmedi; farklı hızlar veya cihazlar ölçülmedi.
