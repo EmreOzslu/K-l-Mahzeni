@@ -1,0 +1,86 @@
+/* AshLayout. Real controls remain where native handlers expect them. */
+html body #panel#panel#panel.panel[data-ashlayout-common]:not(.hide){
+ --al-ink:#171510;--al-panel:#1d1812;--al-line:#806241;--al-fine:#604c34;
+ --al-gold:#ddbb85;--al-pale:#f4e4cb;--al-muted:#b9a995;--al-u:calc(9px / var(--pz,1));--al-t:calc(44px / var(--pz,1));
+ display:flex!important;flex-direction:column;box-sizing:border-box;overflow:hidden!important;
+ position:fixed!important;inset:auto!important;left:max(6px,env(safe-area-inset-left),calc((100vw - 1240px)/2))!important;top:max(7px,env(safe-area-inset-top),calc((100dvh - 810px)/2))!important;right:auto!important;bottom:auto!important;
+ transform:none!important;translate:none!important;scale:none!important;margin:0!important;
+ zoom:1!important;--pz:1!important;width:min(calc(100vw - max(12px, env(safe-area-inset-left) + env(safe-area-inset-right) + 8px)),1240px)!important;
+ height:min(calc(100dvh - max(14px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 8px)),810px)!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ background:radial-gradient(ellipse at left top,#30241855,transparent 57%),linear-gradient(155deg,#211b14 3%,#171510 62%,#1a1711)!important;
+ border:1px solid #a48356!important;border-radius:7px!important;box-shadow:0 18px 58px #080807b8,inset 0 0 0 3px #100f0d!important;color:var(--al-pale);
+}
+html body #panel.panel#panel[data-ashlayout-common]>.ph{
+ flex:0 0 auto;min-width:0;position:relative;margin:0!important;padding:calc(5px / var(--pz,1)) var(--al-u)!important;
+ background:#171510;border-bottom:1px solid var(--al-line)!important;gap:calc(4px / var(--pz,1)) var(--al-u)!important;
+ grid-template-columns:auto minmax(0,1fr) auto auto var(--al-t) var(--al-t)!important;
+}
+html body #panel[data-ashlayout-common]>.ph::after{display:none!important}
+html body #panel.panel#panel[data-ashlayout-common]>.ph>#pTitle{
+ min-width:0;max-width:none!important;font:700 calc(clamp(17px,2vw,26px) / var(--pz,1))/1.05 var(--ft76,Cinzel),Georgia,serif!important;
+ color:var(--al-pale)!important;text-transform:none!important;letter-spacing:.01em!important;white-space:normal!important;overflow:visible!important;text-shadow:none;
+}
+html body #panel[data-ashlayout-common] #pTitle::before{
+ content:attr(data-al-kicker);display:block;margin-bottom:calc(3px / var(--pz,1));font:650 calc(9px / var(--pz,1))/1.05 system-ui,sans-serif;letter-spacing:.10em;color:var(--al-gold);text-transform:uppercase;overflow-wrap:anywhere;
+}
+html body #panel.panel#panel[data-ashlayout-common]>.ph>#pTabs{
+ min-width:0;max-width:32vw;justify-self:end;scrollbar-width:thin;scrollbar-color:var(--al-line) transparent;
+}
+html body #panel.panel#panel[data-ashlayout-common]>.ph>#pTabs:empty{display:none!important}
+html body #panel.panel#panel[data-ashlayout-common]>.ph>:is(#pClose,#pHome149){
+ min-width:var(--al-t)!important;min-height:var(--al-t)!important;width:var(--al-t)!important;height:var(--al-t)!important;box-sizing:border-box;
+ background:#282016!important;border:1px solid var(--al-line)!important;border-radius:4px!important;
+}
+html body #panel.panel#panel[data-ashlayout-common]>#pBody{flex:1 1 auto;min-height:0!important;min-width:0!important;scrollbar-color:#765d3e transparent}
+html body #panel.panel#panel[data-ashlayout-common]:not([data-ashlayout-common=inv])>#pBody{
+ overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;
+}
+html body #panel[data-ashlayout-common] :is(.clw,.tip,.ilCard,.skCard,.wcard){border-color:#6f573877!important}
+html body #panel[data-ashlayout-common] #pBody :is(.c0,.clw.n26,.cmpStats,.inv5>.bagw,.inv5>.dollw,.inv5>.tipw){
+ background-color:#191611!important;border-color:#695236aa!important;border-radius:5px;min-width:0;
+}
+html body #panel[data-ashlayout-common] #pBody :is(h3,h4,.sub){color:#e5c696!important}
+html body #panel[data-ashlayout-common] #pBody :is(.ihint,.muted,.dim,.lb26,small){overflow-wrap:anywhere}
+html body #panel[data-ashlayout-common] #pBody input[type=range]{accent-color:#d2a46d}
+html body #panel[data-ashlayout-common] #pBody .ic5:not(.e){border-radius:4px;background-color:#292217}
+html body #panel[data-ashlayout-common] #pBody .ic5.sel{box-shadow:inset 0 0 0 1px #e2ab6a,0 0 0 1px #87694b!important}
+html body #panel[data-ashlayout-common] .alSharedFoot{
+ display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:var(--al-u);
+ padding:calc(3px / var(--pz,1)) var(--al-u);border-top:1px solid var(--al-line);background:#171510;
+}
+html body #panel[data-ashlayout-common] .alSharedFoot[hidden]{display:none!important}
+html body #panel[data-ashlayout-common] .alSharedFoot>span{font:600 calc(11px / var(--pz,1))/1.2 var(--ft76,Cinzel),serif;color:var(--al-gold);min-width:0;white-space:normal}
+html body #panel[data-ashlayout-common] .alSharedFoot button.btn{
+ min-inline-size:calc(74px / var(--pz,1));min-block-size:var(--al-t);padding:0 calc(12px / var(--pz,1));flex:none;border-radius:4px!important;
+}
+html body #panel[data-ashlayout-common=set] .alSharedFoot button.btn:not(:disabled){background:linear-gradient(#bc7848,#924623)!important;color:#fff1d7!important;border-color:#be8e5b!important}
+html body #panel[data-ashlayout-common] .alSharedFoot button:focus-visible,html body #slotO :focus-visible{outline:2px solid #f0ca8b;outline-offset:-2px}
+html body #slotO>.slotArchive{background:linear-gradient(155deg,#241c13,#171510 60%,#1b1711)!important;border-color:#9c7950!important;border-radius:7px!important}
+html body #slotO .slotArchiveHead{align-items:center;border-bottom:1px solid #75593a99;padding-bottom:5px;margin-bottom:6px}
+html body #slotO .slotArchiveHead::after{display:none!important}
+html body #slotO .slotArchiveHead h2{color:#f4e4cb!important;text-align:left!important}
+html body #slotO .slotArchiveCard{border-color:#795e40aa!important;border-radius:5px!important;background:radial-gradient(ellipse at 45% 0%,#47332477,#211911)!important}
+html body #slotO .slotArchiveCard.cur{border-color:#e5aa66!important;background:radial-gradient(ellipse at 50% 0%,#79513777,#291c12)!important}
+html body #slotO .slotArchiveCard .slotName{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html body #slotO .slotArchiveFoot{border-top:1px solid #806241;padding-top:5px}
+html body #kmBrorestPlayers{background:linear-gradient(155deg,#231b14,#161510 70%)!important;border-color:#926f49!important;border-radius:5px!important}
+html body #kmBrorestPlayers :is(input,select,button){min-height:44px!important;border-color:#755b3c!important}
+html body #kmBrorestPlayers>div:first-of-type{gap:4px}
+@media(max-width:920px), (max-height:500px){
+ html body #panel.panel#panel[data-ashlayout-common]>.ph{
+  grid-template-columns:auto minmax(0,1fr) auto var(--al-t) var(--al-t)!important;
+ }
+ html body #panel.panel#panel[data-ashlayout-common]>.ph>#pBack26{grid-area:1/1}
+ html body #panel.panel#panel[data-ashlayout-common]>.ph>#pTitle{grid-area:1/2}
+ html body #panel.panel#panel[data-ashlayout-common]>.ph>#pGold{grid-area:1/3;margin-right:calc(3px / var(--pz,1))!important;font-size:calc(10px / var(--pz,1))}
+ html body #panel.panel#panel[data-ashlayout-common]>.ph>#pHome149{grid-area:1/4}
+ html body #panel.panel#panel[data-ashlayout-common]>.ph>#pClose{grid-area:1/5}
+ html body #panel.panel#panel[data-ashlayout-common]>.ph>#pTabs:not(:empty){grid-area:2/1/2/-1;justify-self:stretch;max-width:100%;padding-block:calc(2px / var(--pz,1))}
+ html body #panel.panel#panel[data-ashlayout-common]>.ph>#pTabs .tab{min-height:var(--al-t)}
+ html body #panel.panel#panel[data-ashlayout-common]>.ph>:not(:is(#pBack26,#pTitle,#pTabs,#pGold,#pHome149,#pClose)){grid-row:auto}
+}
+/* Short screens: keep the content window tall by not duplicating the upper Close. */
+@media(max-height:410px) and (orientation:landscape){
+ html body #panel.panel#panel[data-ashlayout-common]:not([data-ashlayout-common=set]) .alSharedFoot{display:none!important}
+}
