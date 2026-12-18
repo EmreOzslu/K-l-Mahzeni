@@ -100,7 +100,9 @@ const AshBrief = (() => {
    const guards=parts.filter(p=>guarded(routeTerms(p)));
    const userReview=normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
    const deliveryExample=/\b(?:(?:yayin|dagitim|deploy|push) komutu ornegi|ornek (?:yayin|dagitim|deploy|push) komutu)\b/;
-   const safeWrites=normalized.filter(p=>!deliveryExample.test(p)&&!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
+   // A question about what was said, or what a command means, is not a task.
+   const intentQuestion=/\b(?:m[ui] (?:dedim|demisim|yazdim|yazmisim|soyledim|istemisim|istedim)|ne ise yarar|ne anlama gelir|ne demek)\b/;
+   const safeWrites=normalized.filter(p=>!deliveryExample.test(p)&&!intentQuestion.test(p)&&!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
    // Preserve the interrogative boundary for release flags only; an actual
    // command later in the same message still counts as a separate request.
    const deliverySegments=direct.split(/([?!;\n]+|(?<!\d)\.(?:\s+|$))/);
@@ -114,12 +116,13 @@ const AshBrief = (() => {
    const explicitProduction=/\b(?:canliya|uretime|production|prod)\b/;
    const denyLive=normalized.some(p=>noLive.test(p));
    const denyMain=normalized.some(deniesMain);
+   const politeEdit=/\b(?:duzeltir|degistirir|yapar|uygular|ekler|hizlandirir|gunceller|gelistirir|hazirlar) m[ui]s[iu]n(?:[ui]z)?\b/;
    const flags={
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
     publishRequested:releaseActions.some(p=>(!previewTarget.test(p)||explicitProduction.test(p))&&/\b(yayinla|yayimla|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
     mainRequested:releaseActions.some(p=>mainTarget.test(p)&&/\b(pushla(?:yalim)?|birlestir|yayinla|al)\b|\bmainle(?: lutfen)?$/.test(p)),
-    changeRequested:safeWrites.some(p=>activeEdit.test(p)),
+    changeRequested:safeWrites.some(p=>activeEdit.test(p)||politeEdit.test(p)),
    };
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
    if(denyLive||flags.reviewFirst||flags.stop)flags.publishRequested=false;
@@ -164,3 +167,4 @@ const AshBrief = (() => {
  return {create,brief};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=AshBrief;
+
