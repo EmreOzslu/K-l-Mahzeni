@@ -312,3 +312,19 @@ for(const [prompt,main,live] of [
  assert.deepEqual([mainRequested,publishRequested],[main,live],prompt);
 }
 console.log('Dokuz hedef bağlama ve önizleme sınırı geçti.');
+
+{
+ const cases=[
+ ['Ben söyleyince mainle pushla ve yayınla.',false,false],
+ ['Ben haber verince yayına alma. Sonra ben haber verdiğimde mainle pushla.',false,false],
+ ['Başla dediğimde mainle pushla ve canlıya al.',false,false],
+ ['Yayınla dediğimde canlıya al.',false,false],
+ ['İstediğimde ana dala al.',false,false],
+ ['Dün ne söylediğimi kontrol et. Şimdi mainle pushla ve yayınla.',true,true],
+ ['Mainle pushla ve yayınla lütfen.',true,true],
+ ['Ana dala al, canlıya yayınlama.',true,false],
+ ['Onay gelince yayınla.',false,false],
+ ];
+ for(const [s,m,p] of cases){const {flags:f}=e.route(s);assert.deepEqual([f.mainRequested,f.publishRequested],[m,p],s);}
+ console.log('Dokuz açık ve ertelenmiş teslim isteği geçti.');
+}
