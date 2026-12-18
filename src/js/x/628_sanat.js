@@ -200,7 +200,7 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
 
 /* --- kiyas (P084): çantadaki eşya ayrıntısında karar üç satırda, adın hemen altında: Kazanç / Kayıp / Özel.
  Değerler 09_ui compareHTML ile aynı hesaptan (statSnap ve previewStats09, gerçek takma farkı) gelir; ▲/▼ + işaret + sayı, yalnız renk değil.
- Eski özet şeridi (15_big) ve tam liste "Tüm değişimler" katlanır bölümüne iner. Yüzük (iki sütunlu tablo) dokunulmaz. --- */
+ Sıralama: göreli büyüklük; dirençler 75 tavanına göre (sıfırdan başlayınca öne fırlamasın). Eski özet şeridi (15_big) ve tam liste "Tüm değişimler" katlanır bölümüne iner. Yüzük (iki sütunlu tablo) dokunulmaz. --- */
 {const st=document.createElement('style');st.textContent=
  '.k628{margin:5px 0 6px;padding:5px 7px;border:1px solid #7a624466;border-radius:5px;background:#120f0ccc;font-size:12px;line-height:1.35}'+
  '.k628 p{margin:0;display:flex;gap:6px;align-items:baseline}.k628 p>i{flex:0 0 3.6em;font-style:normal;color:#bca98c;letter-spacing:.03em}'+
@@ -209,7 +209,7 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
  document.head.appendChild(st);
  const fm=(k,d)=>{const g=k==='move'||Math.abs(d)<.1?2:Math.abs(d)<1?1:0;return (d>0?'+':'\u2212')+(+Math.abs(d).toFixed(g));};
  function satir628(it,sl){const a=statSnap(),b=previewStats09(it,sl,statSnap),L=T16(SNN,SNNEN09),r=[];
-  for(const k in a){const d=b[k]-a[k];if(!Number.isFinite(d)||Math.abs(d)<.05)continue;r.push({k,d,o:Math.abs(d)/Math.max(1,Math.abs(a[k])),t:(L[k]||k)});}
+  for(const k in a){const d=b[k]-a[k];if(!Number.isFinite(d)||Math.abs(d)<.05)continue;r.push({k,d,o:Math.abs(d)/(/^(fire|cold|light|chaos)$/.test(k)?75:Math.max(1,Math.abs(a[k]))),t:(L[k]||k)});}
   const up=r.filter(x=>x.d>0).sort((x,y)=>y.o-x.o),dn=r.filter(x=>x.d<0).sort((x,y)=>y.o-x.o);
   const yaz=(A,c,s)=>A.length?A.slice(0,2).map(x=>`<span class="${c}">${s} ${fm(x.k,x.d)} ${esc(x.t)}</span>`).join(', ')+(A.length>2?` <span class="n">(+${A.length-2})</span>`:''):'';
   let oz='';if(it.asp&&typeof ASP!=='undefined'&&ASP[it.asp.k])oz=esc(ASP[it.asp.k].n);else if(it.rar===4)oz=T16('Eşsiz etki (aşağıda)','Unique effect (below)');
