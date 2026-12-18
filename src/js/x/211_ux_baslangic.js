@@ -48,6 +48,13 @@
   },true);
  }
  if(colors)new MutationObserver(swatch211).observe(colors,{childList:true});
+ const archive211=$('#slotO'),back211=$('#cBack');
+ function titleFocus211(...ids){
+  if(MODE!=='title'||$('#startO')?.classList.contains('hide'))return;
+  for(const id of ids){const b=$(id);if(b&&!b.disabled&&b.getClientRects().length){b.focus({preventScroll:true});return;}}
+ }
+ back211?.addEventListener('click',e=>{if(e.detail===0)queueMicrotask(()=>titleFocus211('#bNew','#bSlots'));});
+ archive211?.addEventListener('click',e=>{if(e.detail===0&&e.target.closest?.('[data-sl="x"]'))queueMicrotask(()=>{if(archive211.classList.contains('hide'))titleFocus211('#bSlots','#bNew');});});
  const ship=shipShow176;
  shipShow176=function(){
   const out=ship.apply(this,arguments),b=$('#shipIntro176 .shipSkip176');

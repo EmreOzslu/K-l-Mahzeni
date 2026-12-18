@@ -1,0 +1,61 @@
+/* 666 · Dar yatay ekranda kitapları başlık, eylemler ve ayrı sekme alanına ayır.
+   Paylaşılan panel dışında HUD/kontrol geometrisini değiştirme. */
+@media (orientation:landscape) and (max-height:480px) and (max-width:1000px){
+ html body.duz593 #panel:is([data-k02="pas"],[data-d593="pas"])>.ph{
+  grid-template-columns:auto minmax(0,1fr) var(--t593) var(--t593);
+  grid-template-rows:auto auto;row-gap:calc(3px / var(--pz,1));align-items:center
+ }
+ html body.duz593 #panel:is([data-k02="pas"],[data-d593="pas"])>.ph>#pTitle{
+  max-width:none;min-width:0;grid-column:2;grid-row:1;line-height:1.15;padding-block:calc(1px / var(--pz,1))
+ }
+ html body.duz593 #panel:is([data-k02="pas"],[data-d593="pas"])>.ph>#pHome149{grid-column:3;grid-row:1}
+ html body.duz593 #panel:is([data-k02="pas"],[data-d593="pas"])>.ph>#pClose{grid-column:4;grid-row:1}
+ html body.duz593 #panel:is([data-k02="pas"],[data-d593="pas"])>.ph>#pTabs{
+  grid-column:1/-1;grid-row:2;justify-self:stretch;justify-content:flex-start;min-width:0;width:100%;
+  border-top:1px solid #3e3229;overflow-x:auto;overflow-y:hidden;padding-block:calc(2px / var(--pz,1));
+  scrollbar-width:thin;scrollbar-color:#8f6b48 transparent;scroll-padding-inline:calc(6px / var(--pz,1))
+ }
+ html body.duz593 #panel:is([data-k02="pas"],[data-d593="pas"])>.ph>#pTabs::-webkit-scrollbar{display:block;height:3px}
+ html body.duz593 #panel:is([data-k02="pas"],[data-d593="pas"])>.ph>#pTabs::-webkit-scrollbar-thumb{background:#8f6b48}
+ html body.duz593 #panel:is([data-k02="pas"],[data-d593="pas"])>.ph>#pTabs>.tab{
+  flex:none;min-height:var(--t593)!important;line-height:1.2!important;white-space:nowrap;padding-block:calc(5px / var(--pz,1))!important
+ }
+ html body.duz593 #panel:is([data-k02="pas"],[data-d593="pas"])>.ph>#pTabs>.tab:focus-visible{outline:2px solid #efbd80;outline-offset:-3px}
+}
+
+/* Beta adds a word label to the fixed-square Home control. A half word
+   is not a label; preserve the icon, click target and accessible name. */
+@media (max-height:420px) and (orientation:landscape) and (max-width:900px){
+ html body.duz593 #panel:is([data-k02="set"],[data-d593="set"])>.ph>#pHome149.ashMenuHome.on>span{
+  display:none!important
+ }
+}
+
+/* The three skill tabs already fit side by side. Enlarge their targets
+   without adding a redundant second header row. */
+@media (orientation:landscape) and (max-height:480px) and (max-width:1000px){
+ html body.duz593 #panel:is([data-k02="skills"],[data-d593="skills"])>.ph>#pTabs>.tab{
+  min-height:var(--t593)!important;line-height:1.2!important
+ }
+ html body.duz593 #panel:is([data-k02="skills"],[data-d593="skills"])>.ph>#pTabs>.tab:focus-visible{
+  outline:2px solid #efbd80;outline-offset:-3px
+ }
+}
+
+/* Confirmed at the Well in initial and checkpoint routes. No change
+   to route options, segment buttons, unlock meanings or the HUD. */
+@media (pointer:coarse) {
+ html body #panel.well626 .w627route [data-w626-go]{
+  min-height:44px!important;min-width:44px;font-size:13px!important
+ }
+}
+
+/* The compact panel already gives both controls their own 44px hit area. */
+html body.duz593 #panel>.ph>:is(#pHome149,#pClose)::after{pointer-events:none}
+
+@media(max-height:510px) and (orientation:landscape){
+ html body #panel.well626 .w627route [data-w626-act]{height:44px!important;min-height:44px!important}
+ html body.duz593 #panel.well626:not(.hide)>.ph>:is(#pClose,#pHome149){
+  height:44px!important;min-height:44px!important
+ }
+}

@@ -5,7 +5,7 @@ const SETTINGS616=(()=>{
  const names={
   oyun:['Oynanış','Gameplay','Ganimet, iksir ve rehber','Loot, potions and guide'],
   gorsel:['Görüntü','Display','Kalite, FPS ve efektler','Quality, FPS and effects'],
-  ses:['Ses','Audio','Müzik ve efektler','Music and effects'],
+  ses:['Ses ayarları','Audio settings','Müzik ve efektler','Music and effects'],
   kontrol:['Kontroller','Controls','Tuşlar ve titreşim','Keys and vibration'],
   erisim:['Dil ve erişim','Accessibility','Yazı, dil ve renkler','Text, language and colour'],
   hesap:['Kayıtlar','Saves','Karakter ve yedekler','Character and backups']
@@ -91,6 +91,9 @@ const SETTINGS616=(()=>{
  @ .ashSettingsQuick button[aria-pressed=true] i{justify-content:end;background:#29594f;border-color:#7abbaf}
  @ .ashSettingsQuick button[aria-pressed=true] i::before{background:#caf8ea}
  @ .ashSettingsQuick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+ @ .ashSettingsQuick .qNote616{display:block!important;grid-column:1/-1;font:500 calc(12 * var(--u616))/1.22 KMCinzel,serif!important;color:#d2c2a7!important}
+ @ .ashSettingsNav strong{white-space:normal}
+ @ .resultVoice616{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  @ .ashSettingsQuick label output::after{content:' ▾'}
  @ :is(.ashSettingsNav,.ashSettingsQuick,.ashSettingsCards,.pane616) :is(button,label,summary,input):focus-within,
  @ :is(.ashSettingsQuick,.ashSettingsCards,.pane616) :is(button,label,summary):hover{outline:2px solid #e8c48b!important;outline-offset:-2px}
@@ -136,7 +139,19 @@ const SETTINGS616=(()=>{
   @ :is(.ashSettingsQuick,.ashSettingsCards){grid-template-columns:repeat(2,minmax(0,1fr))!important}
   @ .ashSettingsQuick label{grid-column:1/-1}
  }
- `.replaceAll('@ ',scope+' ');
+ /* Compact touch settings: readable route and actual finger target sizes. */
+ @ .ashSettingsNav>button{align-self:flex-start;min-height:calc(44 * var(--u616))!important;height:auto!important;padding-block:calc(6 * var(--u616))!important}
+ @ .pane616 input[type="range"]{min-height:calc(44 * var(--u616))!important}
+ @media(max-height:360px),(max-width:640px){
+  @.categoryOverride .ashSettingsNav strong,@.searchOverride .ashSettingsNav strong{
+   display:block!important;color:#f4dfb7;line-height:1.15;font-size:calc(13 * var(--u616));min-width:0
+  }
+ }
+ @media(max-width:465px){
+  @.categoryOverride .ashSettingsNav,@.searchOverride .ashSettingsNav{display:grid;grid-template-columns:auto minmax(0,1fr)}
+  @.categoryOverride .ashSettingsNav .sq26,@.searchOverride .ashSettingsNav .sq26{grid-column:1/-1}
+ }
+ `.replaceAll('@ ',scope+' ').replaceAll('@.categoryOverride',scope+'[data-ash-settings="category"]').replaceAll('@.searchOverride',scope+'[data-ash-settings="search"]');
  document.head.append(css);
  const tr=T16,el=(name,text)=>{const n=document.createElement(name);if(text!=null)n.textContent=text;return n;};
  const fold=s=>String(s||'').toLowerCase().replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -155,8 +170,8 @@ const SETTINGS616=(()=>{
    sync();
    b.onclick=()=>{body.querySelector(selector)?.click();if(b.isConnected)sync();current(k)?.focus({preventScroll:true});};
   }
-  toggle('sound',tr('Ses','Sound'),()=>!!SET.sound,'[data-set="sound"]');
-  toggle('type',tr('Büyük yazı','Larger text'),()=>SET.ok109===true,'[data-ok109]');
+  toggle('sound',tr('Ana ses','Master sound'),()=>!!SET.sound,'[data-set="sound"]');
+  toggle('type',tr('Küçük yazıyı büyüt','Enlarge small text'),()=>SET.ok109===true,'[data-ok109]');
   const label=el('label'),choice=el('select'),name=tr('Grafik kalitesi','Graphics quality');
   choice.dataset.quick616='quality';choice.setAttribute('aria-label',name);
   for(const key of Object.keys(qNames)){
@@ -167,8 +182,9 @@ const SETTINGS616=(()=>{
    choice.value=SET.q;
    choice.onchange=()=>{body.querySelector('[data-set="q:'+choice.value+'"]')?.click();current('quality')?.focus({preventScroll:true});};
    const note=tr('Yeniden açınca','On restart');
-   label.title=note;choice.setAttribute('aria-description',note);
-   label.append(el('b',name),el('output',choice.selectedOptions[0]?.textContent),el('small',note),choice);box.append(label);
+   const timing=el('small',note);timing.className='qNote616';timing.id='graphicsNote616';
+   choice.setAttribute('aria-describedby',timing.id);
+   label.append(el('b',name),el('output',choice.selectedOptions[0]?.textContent),timing,choice);box.append(label);
   }
   return box;
  }
@@ -223,9 +239,10 @@ const SETTINGS616=(()=>{
   return words.every(w=>data.includes(w));
  }
  function show(body,query){
-  const {nav,bar,quick,pane,rows,groups}=state.get(body),q=fold(query).trim(),words=q.split(/\s+/),home=!page&&!q;
+  const st=state.get(body),{nav,bar,quick,pane,rows,groups,disclosures}=st,q=fold(query).trim(),words=q.split(/\s+/),home=!page&&!q;
   body.dataset.ashSettings=q?'search':home?'home':'category';body.classList.toggle('srch26',!!q);
   nav.firstElementChild.hidden=home;
+  nav.firstElementChild.setAttribute('aria-label',q?tr('Aramayı temizle','Clear search'):tr('Ayarlar ana sayfasına dön','Back to settings home'));
   nav.querySelector('strong').textContent=q?tr('Sonuçlar','Results'):page?tr(...names[page]):tr('Hızlı ayarlar','Quick settings');
   bar.hidden=quick.hidden=!home;pane.hidden=home;
   for(const b of bar.querySelectorAll('[data-st]'))b.setAttribute('aria-pressed',String(!q&&page===b.dataset.st));
@@ -234,10 +251,10 @@ const SETTINGS616=(()=>{
    const found=q?(matches(row,words)||words.every(w=>fold(sections[bucket]?.slice(1).join(' ')).includes(w))):page===cat;
    row.hidden=!found;
    if(found){visible.add(bucket);n++;}
-   if(row.matches('details[data-mechanics18]')){
-    if(q&&!SEARCH_ADV26.has(row))SEARCH_ADV26.set(row,row.open);
-    if(q)row.open=found;
-    else if(SEARCH_ADV26.has(row)){row.open=SEARCH_ADV26.get(row);SEARCH_ADV26.delete(row);}
+   for(const d of [ ...(row.matches('details')?[row]:[]), ...row.querySelectorAll('details') ]){
+    if(q&&!disclosures.has(d))disclosures.set(d,d.open);
+    if(q)d.open=found&&matches(d,words);
+    else if(disclosures.has(d)){d.open=disclosures.get(d);disclosures.delete(d);}
    }
    // Keep matching rows within the two very large mobile blocks accessible
    // without displaying dozens of unrelated buttons in the result list.
@@ -249,16 +266,29 @@ const SETTINGS616=(()=>{
   }
   for(const [k,d] of groups){d.hidden=!visible.has(k);d.open=q?!d.hidden:opened.has(k);}
   const nf=nav.querySelector('.nf26');if(nf)nf.style.display=q&&!n?'':'none';
+  const voice=nav.querySelector('.resultVoice616');if(voice){
+   clearTimeout(st.announce);
+   if(!q){voice.textContent='';return;}
+   st.announce=setTimeout(()=>{
+    if(!voice.isConnected||state.get(body)!==st)return;
+    voice.textContent=tr(n+' ayar grubu bulundu',n+' settings groups found');
+   },180);
+  }
  }
  function mount(body){
   const bar=body.querySelector('.tabs15'),search=body.querySelector('.sq26 input');
   if(!bar||!search||body.querySelector('.pane616'))return;
   const nav=el('div');nav.className='ashSettingsNav';
   const back=el('button',tr('‹ Ayarlar','‹ Settings'));back.type='button';
-  const nf=body.querySelector('.nf26');if(nf)nf.textContent=tr('Eşleşen ayar yok','No matching setting');
+  const nf=body.querySelector('.nf26');if(nf){
+   nf.textContent=tr('Sonuç yok. Ses, FPS veya dil yazmayı dene.','No results. Try sound, FPS or language.');
+   nf.removeAttribute('role');nf.removeAttribute('aria-live');
+  }
   search.type='search';search.placeholder=tr('Ayar ara: ses, FPS, dil…','Find settings: sound, FPS, language…');
   const quick=quickControls(body),index=indexRows(body);
-  nav.append(back,el('strong'),search.parentNode);body.prepend(nav,quick,bar);
+  const heading=el('strong');heading.setAttribute('role','heading');heading.setAttribute('aria-level','2');
+  const voice=el('span');voice.className='resultVoice616';voice.setAttribute('role','status');voice.setAttribute('aria-live','polite');voice.setAttribute('aria-atomic','true');
+  nav.append(back,heading,search.parentNode,voice);body.prepend(nav,quick,bar);
   bar.classList.add('ashSettingsCards');
   for(const t of bar.querySelectorAll('[data-st]')){
    const k=t.dataset.st,L=names[k];if(!L)continue;
@@ -266,12 +296,16 @@ const SETTINGS616=(()=>{
    const icon=el('i','›');icon.setAttribute('aria-hidden','true');
    t.replaceChildren(el('b',tr(...L)),el('small',tr(...L.slice(2))),icon);
   }
-  state.set(body,{bar,nav,quick,...index});body.dataset.settings616='';
+  state.set(body,{bar,nav,quick,disclosures:new WeakMap(),announce:0,...index});body.dataset.settings616='';
   bar.addEventListener('click',ev=>{
    const k=ev.target.closest('[data-st]')?.dataset.st;if(!names[k])return;
    page=k;SQ26.q=search.value='';show(body,'');body.scrollTop=0;back.focus({preventScroll:true});
   });
   back.onclick=()=>{
+   if(search.value.trim()){
+    SQ26.q=search.value='';show(body,'');body.scrollTop=0;
+    (page?back:search).focus({preventScroll:true});return;
+   }
    const old=page;page='';SQ26.q=search.value='';show(body,'');body.scrollTop=0;
    (bar.querySelector('[data-st="'+old+'"]')||search).focus({preventScroll:true});
   };
@@ -285,7 +319,7 @@ const SETTINGS616=(()=>{
  };
  function reset(body){
   inside=false;page='';opened.clear();
-  if(body){state.delete(body);delete body.dataset.settings616;delete body.dataset.ashSettings;body.classList.remove('srch26');}
+  if(body){clearTimeout(state.get(body)?.announce);state.delete(body);delete body.dataset.settings616;delete body.dataset.ashSettings;body.classList.remove('srch26');}
  }
  renderPanel=function(){
   const setting=PANEL==='set',body=document.getElementById('pBody');

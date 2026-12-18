@@ -215,8 +215,22 @@ function achCheck(){X0();for(const a of ACHS){if(P.ach[a[0]])continue;let ok=fal
   const el=document.createElement('div');el.className='achT';el.innerHTML=`<small>BAŞARIM</small><b>${esc(a[1])}</b><span>${esc(a[2])}</span><i>Ödül: ${Object.entries(rw).map(([k,v])=>k==='title'?'Unvan "'+v+'"':k==='cloak'?'Pelerin rengi':k==='glow'?'Silah parıltısı: '+COS.glow[v]:k==='trail'?'Ayak izi: '+COS.trail[v]:'Zırh rengi: '+COS.tint[v]).join(', ')}</i>`;document.body.appendChild(el);setTimeout(()=>el.remove(),5200);sfx('myth');save();}}
 let ACHT=0;XTICK.push(dt=>{ACHT-=dt;if(ACHT<=0){ACHT=2;achCheck();qEnsure();}});
 {const _di=dropItem;dropItem=function(it,x,z){if(it&&it.rar===5)stat('mythic');return _di(it,x,z);};}
-XP.board={t:'Görev Panosu',tabs:[['q','Günlük Görevler'],['a','Başarımlar']],html(){X0();qEnsure();if((PTAB||'q')==='q')return `<div class="xq"><p class="xnote">Her gün yenilenir. Ödül: altın, tecrübe ve iki para birimi.</p>${P.qd.L.map(q=>`<div class="xqi${q.done?' done':''}"><b>${esc(q.n.replace('{x}',q.x))}</b><div class="xqb"><i style="width:${Math.round(q.p/q.x*100)}%"></i></div><span>${q.done?'✔ Tamamlandı':q.p+' / '+q.x}</span></div>`).join('')}</div>`;
- const n=ACHS.filter(a=>P.ach[a[0]]).length;return `<div class="xa"><p class="xnote">${n} / ${ACHS.length} başarım · ödüller Gardırop'ta</p>${ACHS.map(a=>{const ok=P.ach[a[0]];return `<div class="xai${ok?' ok':''}"><i>${ok?'★':'☆'}</i><b>${esc(a[1])}</b><small>${esc(a[2])}</small></div>`;}).join('')}</div>`;}};
+/* Görev Panosu: hedef ve ilerleme ilk bakışta; ödülün işleyişi isteğe bağlı. */
+function dailyQuestBoard13(){
+ const en={kill:'Defeat {x} enemies',elite:'Defeat {x} rare or elite enemies',floor:'Descend {x} floors',chest:'Open {x} floor guardian chests',cast:'Use {x} skills',rescue:'Rescue {x} lost adventurers',kuyu:'Descend {x} depths in the Ash Well'};
+ const done=T16('Tamamlandı','Completed');
+ const rows=P.qd.L.map((q,i)=>{
+  const title=esc(T16(q.n,QPOOL.some(x=>x.k===q.k&&x.n===q.n)?(en[q.k]||q.n):q.n).replace('{x}',q.x));
+  const id='quest13-title-'+i,max=Number(q.x),progress=Number(q.p),count=progress+' / '+max;
+  return `<div class="xqi${q.done?' done':''}"><b id="${id}">${title}</b><span class="quest13count" aria-hidden="true">${q.done?done:count}</span><div class="xqb" role="progressbar" aria-labelledby="${id}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${progress}" aria-valuetext="${q.done?done+' · ':''}${count}"><i style="width:${Math.round(progress/max*100)}%"></i></div></div>`;
+ }).join('');
+ return `<div class="xq quest13"><section class="quest13list" aria-label="${T16('Günlük görevler','Daily quests')}">${rows}</section><div class="quest13info"><button type="button" aria-expanded="false" aria-controls="quest13-rules">${T16('Ödüller ve yenilenme','Rewards and reset')}</button><p class="xnote" id="quest13-rules" hidden>${T16('Görevler her gün yenilenir. Tamamlayınca altın ve tecrübe otomatik eklenir; iki para birimi yere düşer.','Quests reset daily. When you finish one, gold and experience are added automatically; two currency items drop at your feet.')}</p></div></div>`;
+}
+XP.board={t:'Görev Panosu',get tabs(){return [['q',T16('Günlük Görevler','Daily Quests')],['a',T16('Başarımlar','Achievements')]];},html(){X0();qEnsure();if((PTAB||'q')==='q')return dailyQuestBoard13();
+ const n=ACHS.filter(a=>P.ach[a[0]]).length;return `<div class="xa"><p class="xnote">${n} / ${ACHS.length} başarım · ödüller Gardırop'ta</p>${ACHS.map(a=>{const ok=P.ach[a[0]];return `<div class="xai${ok?' ok':''}"><i>${ok?'★':'☆'}</i><b>${esc(a[1])}</b><small>${esc(a[2])}</small></div>`;}).join('')}</div>`;},
+ bind(body){const b=body.querySelector('.quest13info button'),note=body.querySelector('#quest13-rules');if(!b||!note)return;
+  b.onclick=()=>{note.hidden=!note.hidden;b.setAttribute('aria-expanded',String(!note.hidden));};
+ }};
 
 /* ===================== 10) KOZMETİK / GARDIROP ===================== */
 function cosUn(k,v){return v===0||P.cos.un[k+':'+v];}
