@@ -51,6 +51,14 @@ assert.equal(e.route('Durma, devam et.').flags.stop,false);
 assert.equal(e.route('Bunu iptal et.').flags.stop,true);
 assert.equal(e.route('Dur. Canlıya yayınla.').flags.stop,true);
 assert.equal(e.route('Dur. Canlıya yayınla.').flags.publishRequested,false);
+for(const prompt of ['Yayınla. Vazgeçtim, yayınlama.','Hud’u küçült. Vazgeçtim!','Vazgeçtim; ana dala pushla.']){
+ const result=e.route(prompt);
+ assert.equal(result.mode,'dur',prompt);
+ assert.deepEqual([result.flags.changeRequested,result.flags.mainRequested,result.flags.publishRequested],[false,false,false],prompt);
+ assert.deepEqual(result.files,[]);assert.deepEqual(result.tests,[]);
+}
+assert.equal(e.route('Büyük panelden vazgeçtim, küçük panel tasarla.').flags.stop,false);
+assert.equal(e.route('“Vazgeçtim” örnek cümlesi. HUD’u küçült.').flags.stop,false);
 assert.deepEqual(e.route('src/js/../../gizli').files,[]);
 assert.throws(()=>e.route('x'.repeat(12001)),RangeError);
 const out=join(mkdtempSync(join(tmpdir(),'ash-brief-build-')),'ash.html');
