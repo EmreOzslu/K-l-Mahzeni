@@ -166,3 +166,14 @@ Arşivden salt okunur ffprobe kontrolü: parça süreleri 199,656 s (`boss_music
 | Cadı | 3.147.832 B | 2.310.981 B | 2.364.061 B |
 
 Her iki biçim de baytları eşit döndürdü. Yeniden açılan iki GLB'nin Three.js r147 kaynak rig testindeki poz ve deri ağı sonuçları aynıydı. Önceki sadece-geometri deneyi, tam dosyada yeni çözücü gerektiğini göstermiyor: burada gzip toplam 109.878 B daha küçük. **Karar:** Test aracı kabul; yeni çözücü, yeniden paketleme ve ek bağımlılık reddedildi. Ağ, fiziksel cihaz ve tarayıcı bellek/p95 ölçülmedi. Sonraki karar, gerçek soğuk yüklemede öncelikli GLB isteğinin ağ ve parse süresini ayırmak.
+
+## 19 Aralık 02.45 · HTTP aktarımı ile GLB ayrıştırmasını ayrı ölç
+
+`PLAYWRIGHT_PATH=/yol/playwright CHROMIUM_PATH=/yol/chromium node tools/perf101/hero_browser_codecs.cjs` · Chromium/SwiftShader, localhost, r147 GLTFLoader/MeshoptDecoder, her kodlama/model için 3 yeni sekme, önbellek devre dışı. Telefon ve canlı CDN testi değil.
+
+| Model | HTTP ham → gzip-6 | Aktarım p50 ham → gzip | GLB parse p50 ham → gzip | Çizim ve iskelet eşliği |
+| --- | --- | --- | --- | --- |
+| Şövalye | 5.794.064 → 4.136.210 B | 24,5 → 28,2 ms | 108,3 → 130,3 ms | 17 çizim, 49.567 üçgen, 53 kemik |
+| Cadı | 3.147.832 → 2.329.757 B | 16,7 → 21,1 ms | 111,0 → 116,2 ms | 7 çizim, 32.000 üçgen, 53 kemik |
+
+12/12 yazılım WebGL çizimi hatasız; çözülmüş bayt sayısı, çizim, üçgen ve kemik sayıları değişmedi. Yerel gecikmeler tek kısa deneme; parse farkı gzip maliyetinin kanıtı değil (parse sayaçları ağ/HTTP çözümü bittikten sonra başlıyor). **Karar:** Ölçüm betiği kabul, yeni çözücü/varlık yayını yok. Oyundaki ilk istek zinciri ve gerçek cihaz ayrı doğrulanmalı.
