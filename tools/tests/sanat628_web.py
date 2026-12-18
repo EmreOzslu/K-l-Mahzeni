@@ -255,16 +255,24 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 spot('h_tam', *rm)
                 OR = """(()=>{const o=id=>{const e=document.getElementById(id);return e?+(+getComputedStyle(e).opacity).toFixed(2):null};
                   const b=document.getElementById('mbH');return {low:o('lowhp'),ed:o('ed590'),crit:o('critfx'),cls:b?b.className:'',em:(b?.querySelector('em')||{}).textContent||'',
-                  pot:document.body.classList.contains('pot590'),f0:getComputedStyle(document.getElementById('f0')).animationName}})()"""
+                  pot:document.body.classList.contains('pot590'),f0:getComputedStyle(document.getElementById('f0')).animationName,lo:o('lo628')}})()"""
                 def seri(ad, frac, n=20, dt=150):
                     ev(f"__h87.vib=[];__h87.sfx={{}};P.hp=Math.max(1,ST.maxHp*{frac});true"); t = []
                     for _ in range(n):
                         t.append(ev(OR)); p.wait_for_timeout(dt)
-                    lows = [x['low'] for x in t]; eds = [x['ed'] for x in t]
+                    lows = [x['low'] for x in t]; eds = [x['ed'] for x in t]; los = [x.get('lo') or 0 for x in t]
                     print('@@H87', ad, json.dumps({'son': t[-1], 'low_min': min(lows), 'low_max': max(lows), 'low_ort': round(sum(lows)/len(lows), 3),
-                          'ed_max': max(eds), 'titresim': ev("__h87.vib"), 'sfx': ev("__h87.sfx"), 'sure_ms': n*dt}, ensure_ascii=False), flush=True)
+                          'ed_max': max(eds), 'lo628_max': max(los), 'lo628_ust': sum(1 for v in los if v > .05), 'titresim': ev("__h87.vib"), 'sfx': ev("__h87.sfx"), 'sure_ms': n*dt}, ensure_ascii=False), flush=True)
                     emit('sovalye_h_' + ad, p.screenshot(type='png', timeout=90000))
-                seri('az', .28); seri('kritik', .10)
+                for mod in ('kapali', 'acik'):  # P087 kapalı/açık: aynı oturum, SET.s628can
+                    ev(f"SET.s628can={'false' if mod == 'kapali' else 'true'};P.hp=ST.maxHp;true"); p.wait_for_timeout(900)
+                    seri(mod + '_az', .28); seri(mod + '_kritik', .10); seri(mod + '_geri', 1.0, n=6)
+                    print('@@H87 durum', mod, json.dumps(ev("window.__s628&&__s628.can?__s628.can():null")), flush=True)
+                    print('@@H87 yerxp', mod, json.dumps(ev("(()=>{const r=document.getElementById('xpb').getBoundingClientRect(),n=document.getElementById('lvN').getBoundingClientRect(),q=document.getElementById('plate').getBoundingClientRect();return {xpb:[r.left,r.top,r.width,r.height].map(Math.round),ad:[n.left,n.top,n.width].map(Math.round),plaka:[q.left,q.top,q.width,q.height].map(Math.round)}})()")), flush=True)
+                    ev("P.hp=ST.maxHp;P.ifr=0;try{enemyHitPlayer(null,Math.max(1,ST.maxHp*.05),'phys')}catch(e){};true"); p.wait_for_timeout(60)
+                    v1 = ev(OR); p.wait_for_timeout(500); v2 = ev(OR); ev("P.ifr=1e9;P.hp=ST.maxHp;true")
+                    print('@@H87 vurus', mod, json.dumps({'60ms': v1['low'], '560ms': v2['low']}), flush=True)
+                ev("SET.s628can=true;true")
                 ev("P.fl=P.fl||[];true"); print('@@H87 iksir', json.dumps(ev("({fl:P.fl,f0:document.getElementById('f0').innerText.trim(),dis:document.getElementById('f0').disabled})")), flush=True)
                 seri('tam_geri', 1.0, n=8)
                 ev("P.mp=0;P.noMana=0;P.cds={};P.busy=0;P.pend=0;__h87.sfx={};true")
@@ -278,7 +286,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 print('@@H87 yer', json.dumps({k: ev(R + f"('{k}')") for k in ('plate', 'lvN', 'mbH', 'mbM', 'xpb', 'xpF', 'hgm', 'f0')}), flush=True)
                 w0 = ev("document.getElementById('xpF').style.width"); ev("gainXp(Math.ceil(xpNeed(P.lvl)*.3));true"); p.wait_for_timeout(300)
                 print('@@H87 xp', json.dumps({'once': w0, 'sonra': ev("document.getElementById('xpF').style.width"), 'gecis': ev("getComputedStyle(document.getElementById('xpF')).transition")}), flush=True)
-                p.emulate_media(reduced_motion='reduce'); seri('kritik_azhareket', .10, n=10); p.emulate_media(reduced_motion='no-preference')
+                p.emulate_media(reduced_motion='reduce'); ev("P.hp=ST.maxHp;true"); p.wait_for_timeout(700); seri('acik_kritik_azhareket', .10, n=10); p.emulate_media(reduced_motion='no-preference')
                 ev("P.hp=ST.maxHp;true")
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
