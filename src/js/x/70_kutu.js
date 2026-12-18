@@ -21,7 +21,7 @@ function kbText70(){const S=KB70.sec,now=performance.now();if(!S.length)return '
  const fs=S.map(s=>s.f).sort((a,b)=>a-b),avg=fs.reduce((a,b)=>a+b,0)/fs.length,lo=fs[Math.floor(fs.length*.01)],tgt=S[S.length-1].hz;
  const bad=S.filter(s=>s.f<tgt-2).length,j=S.reduce((a,s)=>a+s.j33,0),ago=t=>Math.round((now-t)/1000)+' sn önce';
  let gpu='';try{gpu=(HZ64.gpu||'').replace(/ANGLE \(|\)$/g,'').slice(0,70);}catch(e){}
- const L=[`Kül Mahzeni FPS kara kutusu · sürüm ${typeof KMVER!=='undefined'?KMVER:'?'} · ${new Date().toLocaleString('tr-TR')}`,
+ const L=[`Ashbelow FPS kara kutusu · sürüm ${typeof KMVER!=='undefined'?KMVER:'?'} · ${new Date().toLocaleString('tr-TR')}`,
   `Cihaz: ${navigator.userAgent.replace(/^Mozilla\/5\.0 /,'').slice(0,110)}`,`GPU: ${gpu||'?'} · ekran ${innerWidth}×${innerHeight} · DPR ${devicePixelRatio} · kalite ${typeof QL!=='undefined'?QL:'?'} · hedef ${tgt}`,
   `Son ${S.length} sn: ortalama ${avg.toFixed(1)} · en düşük %1 ${lo} · en düşük ${fs[0]} · hedefin altında ${bad} sn · 33 ms üstü kare ${j}`,'',
   'Takılmalar (50 ms üstü, en yeniler):'];
@@ -31,10 +31,19 @@ function kbText70(){const S=KB70.sec,now=performance.now();if(!S.length)return '
  for(const s of B)L.push(`  ${ago(s.t).padEnd(11)} ${String(s.f).padStart(3)} FPS · en uzun kare ${s.mx} ms · ${s.zone} · ${s.en} düşman · ${s.calls} çizim · kademe ${s.lv}`);
  return L.join('\n');}
 function kbShow70(){const t=kbText70();modal(`<div class="kb70" style="max-width:min(94vw,720px)"><h3 style="margin:0 0 8px">FPS kara kutusu</h3>
- <pre style="white-space:pre-wrap;font:12px/1.45 ui-monospace,monospace;max-height:58vh;overflow:auto;background:#0006;padding:8px;border-radius:6px">${esc(t)}</pre>
- <div class="row" style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn" data-k70="c">Kopyala</button><button class="btn" data-k70="d">İndir</button><button class="btn pri" data-k70="x">Kapat</button></div></div>`,o=>{
+ <pre style="white-space:pre-wrap;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:pan-y;font:12px/1.45 ui-monospace,monospace;max-height:58vh;overflow:auto;background:#0006;padding:8px;border-radius:6px">${esc(t)}</pre>
+ <small data-k70-status role="status"></small><div class="row" style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn" data-k70="c">Kopyala</button><button class="btn" data-k70="d">İndir</button><button class="btn pri" data-k70="x">Kapat</button></div></div>`,o=>{
  o.querySelector('[data-k70="x"]').onclick=()=>modalClose();
- o.querySelector('[data-k70="c"]').onclick=ev=>{try{navigator.clipboard.writeText(t);ev.target.textContent='Kopyalandı';}catch(e){}};
+ const status=o.querySelector('[data-k70-status]');
+ o.querySelector('[data-k70="c"]').onclick=async()=>{
+  status.textContent='';
+  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(t);status.textContent='Kopyalandı';return;}}catch(e){}
+  if(!status.isConnected||o.classList.contains('hide'))return;
+  try{const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(o.querySelector('pre'));sel.removeAllRanges();sel.addRange(r);
+   if(document.execCommand?.('copy')){sel.removeAllRanges();status.textContent='Kopyalandı';return;}
+  }catch(e){}
+  status.textContent='Otomatik kopyalanamadı. Seçili metni kopyala veya İndir’e dokun.';
+ };
  o.querySelector('[data-k70="d"]').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t+'\nKMKUTU '+JSON.stringify({sec:KB70.sec.slice(-120),ev:KB70.ev})+'\n'],{type:'text/plain'}));
   a.download='km-kutu-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}catch(e){msg('İndirilemedi');}};});}
 /* Ayarlar → Oyun */

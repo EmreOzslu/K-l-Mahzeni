@@ -39,7 +39,7 @@ XTICK.push(()=>{const now=performance.now();if(now<XF15.t||!P||!P.eq||MODE!=='pl
  const cur={};for(const s in P.eq)cur[s]=P.eq[s];if(!XF15.m){XF15.m=cur;return;}
  for(const s in cur){const nu=cur[s],old=XF15.m[s];if(nu&&old&&nu!==old&&nu.kind==='gear'&&(old.q||0)>(nu.q||0)&&!old.cor&&!nu.cor&&(P.inv.includes(old)||(P.stash||[]).includes(old))&&!ARM15.busy){xfShow15(old,nu);break;}}XF15.m=cur;});
 /* --- #16 · Cephanelik: 4 yuva (kuşanım kimlikleri + beceri dizilimi); çanta ve (kasabada) zuladan kuşanır --- */
-const ARM15={save:false,busy:0};
+const ARM15={save:false,busy:0,open:false,shown:false};
 function armSave15(i){if(!P.arm15)P.arm15=[null,null,null,null];const eq={};for(const s in P.eq)if(P.eq[s])eq[s]=P.eq[s].id;P.arm15[i]={eq,load:(P.load||[]).slice(),t:Date.now()};msg(`Cephanelik ${i+1} kaydedildi`);try{save();}catch(e){}}
 function armLoad15(i){const a=P.arm15&&P.arm15[i];if(!a){msg(`Cephanelik ${i+1} boş · önce “Kaydet” seç`);return;}ARM15.busy=1;let miss=0,n=0;
  const src=()=>P.inv.concat(Z&&Z.kind==='town'&&P.stash?P.stash:[]);
@@ -48,8 +48,79 @@ function armLoad15(i){const a=P.arm15&&P.arm15[i];if(!a){msg(`Cephanelik ${i+1} 
  if(Array.isArray(a.load)&&a.load.every(k=>!k||SKILLS[k]))P.load=a.load.slice();
  calcStats();UPC.sig='';P.hp=Math.min(P.hp,ST.maxHp);XF15.m=null;ARM15.busy=0;try{eqLook();}catch(e){}try{save();}catch(e){}
  sfx('ui_tab');msg(`Cephanelik ${i+1} yüklendi · ${n} parça${miss?` · <b style="color:#ffb060">${miss} parça bulunamadı</b>`:''}`);renderPanel();}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-arm15]');if(!b||!P)return;e.stopPropagation();const v=b.dataset.arm15;
- if(v==='s'){ARM15.save=!ARM15.save;renderPanel();return;}const i=+v;if(ARM15.save){ARM15.save=false;armSave15(i);renderPanel();}else armLoad15(i);},true);
-{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='inv'){const pb=document.getElementById('pBody');if(pb&&!pb.querySelector('.arm15')){const d=document.createElement('div');d.className='arm15';
-  let h=`<span>Cephanelik</span>`;for(let i=0;i<4;i++){const a=P.arm15&&P.arm15[i];h+=`<button class="btn${a?' on':''}" data-arm15="${i}">${i+1}${a?'':' ·'}</button>`;}
-  h+=`<button class="btn${ARM15.save?' sv':''}" data-arm15="s">${ARM15.save?'Yuva seç…':'Kaydet'}</button>`;d.innerHTML=h;pb.prepend(d);}}}catch(e){}return r;};}
+function armMode15(d){
+ const b=d.querySelector('#arm15save');
+ b.classList.toggle('sv',ARM15.save);b.setAttribute('aria-pressed',String(ARM15.save));
+ b.textContent=ARM15.save?T16('Vazgeç','Cancel'):T16('Kaydet','Save');
+ d.querySelector('#arm15hint').textContent=ARM15.save?T16('Kaydetmek için bir yuva seç.','Choose a slot to save to.'):T16('Ekipman ve beceri dizilimleri','Equipment and skill presets');
+ for(const b of d.querySelectorAll('.arm15slots [data-arm15]')){
+  const i=+b.dataset.arm15+1,filled=b.classList.contains('on');
+  b.setAttribute('aria-label',ARM15.save?T16(i+'. yuvaya kaydet','Save to slot '+i):
+   T16('Yuva '+i+' · '+(filled?'Kayıtlı':'Boş'),'Slot '+i+' · '+(filled?'Saved':'Empty')));
+ }
+}
+function armOpen15(d,on){
+ ARM15.open=on;
+ if(!on)ARM15.save=false;
+ if(!d)return;
+ d.classList.toggle('armOpen15',on);d.querySelector('#arm15toggle').setAttribute('aria-expanded',String(on));
+ d.querySelector('#arm15pop').hidden=!on;armMode15(d);
+}
+function armClose15(restore=false){
+ if(!ARM15.open)return false;
+ const b=$('#arm15toggle');armOpen15(b?.parentElement,false);
+ if(restore&&PANEL==='inv')b?.focus({preventScroll:true});
+ return true;
+}
+const armFocused15=()=>!!document.activeElement?.closest('.arm15');
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('#arm15pop [data-arm15]');
+ if(!b||PANEL!=='inv'||!P||!ARM15.open)return;
+ e.stopPropagation();const v=b.dataset.arm15;
+ if(v==='s'){ARM15.save=!ARM15.save;armMode15(b.closest('.arm15'));return;}
+ const i=+v;if(!(i>=0&&i<4&&Number.isInteger(i)))return;
+ if(ARM15.save){ARM15.save=false;armSave15(i);renderPanel();}else armLoad15(i);
+},true);
+document.addEventListener('pointerdown',e=>{
+ if(ARM15.open&&!e.target.closest?.('.arm15'))armClose15(armFocused15());
+},true);
+function armScroll15(e){
+ if(ARM15.open&&e.target.closest?.('#panel')&&!e.target.closest('#arm15pop'))armClose15(armFocused15());
+}
+document.addEventListener('scroll',armScroll15,{capture:true,passive:true});
+document.addEventListener('wheel',armScroll15,{capture:true,passive:true});
+addEventListener('resize',()=>armClose15(armFocused15()),{passive:true});
+addEventListener('keydown',e=>{
+ if(PANEL!=='inv')return;
+ if(e.key==='Escape'&&armClose15(true)){e.preventDefault();e.stopImmediatePropagation();}
+ // Preserve focus traversal instead of the game's Tab-to-swap-panels binding.
+ else if(e.key==='Tab'&&e.target.closest?.('.arm15'))e.stopImmediatePropagation();
+},true);
+{const _cp=closePanel;closePanel=function(){
+ armClose15();ARM15.shown=false;return _cp.apply(this,arguments);
+};}
+{const _rp=renderPanel;renderPanel=function(){
+ const a=document.activeElement,keep=a?.closest('.arm15')?a.id:null,first=!ARM15.shown;
+ const r=_rp.apply(this,arguments);
+ if(PANEL!=='inv'){ARM15.open=ARM15.save=ARM15.shown=false;return r;}
+ const pb=$('#pBody');if(!pb||pb.querySelector('.arm15'))return r;
+ const d=document.createElement('div');d.className='arm15';
+ const title=T16('Cephanelik','Armory'),dot=kdxDot15()?' dot15':'';
+ let h=`<button type="button" class="btn${dot}" id="arm15toggle" aria-expanded="false" aria-controls="arm15pop"><span>${title}</span><span aria-hidden="true">▾</span></button>
+  <div id="arm15pop" role="group" aria-labelledby="arm15toggle" hidden><p id="arm15hint" role="status"></p><div class="arm15slots">`;
+ for(let i=0;i<4;i++){
+  const a=P.arm15?.[i],status=a?T16('Kayıtlı','Saved'):T16('Boş','Empty');
+  h+=`<button type="button" class="btn${a?' on':''}" id="arm15slot${i}" data-arm15="${i}"><b>${i+1}</b><small>${status}</small></button>`;
+ }
+ h+=`</div><div class="arm15actions"><button type="button" class="btn" id="arm15save" data-arm15="s">${T16('Kaydet','Save')}</button>
+   <button type="button" class="btn${dot}" id="arm15codex" data-kdxo15="1">${T16('Kodex','Codex')}</button></div></div>`;
+ d.innerHTML=h;pb.prepend(d);ARM15.shown=true;
+ const trigger=d.querySelector('#arm15toggle');
+ trigger.onclick=()=>armOpen15(d,!ARM15.open);
+ d.addEventListener('focusout',e=>{if(e.relatedTarget instanceof Node&&!d.contains(e.relatedTarget))armClose15();});
+ armOpen15(d,ARM15.open);
+ const old=keep&&document.getElementById(keep);
+ if(old&&(ARM15.open||old===trigger))old.focus({preventScroll:true});
+ else if(first&&document.activeElement===document.body&&typeof dev131==='function'&&dev131()==='kb')trigger.focus({preventScroll:true});
+ return r;
+};}

@@ -1,0 +1,101 @@
+name: Kül Mahzeni web release
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: km-cloudflare-beta-stage
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: cloudflare-beta
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test protected beta and version notice
+        run: |
+          set -euo pipefail
+          node ops/cloudflare/account/checks.mjs
+          node ops/cloudflare/account/firebase-checks.mjs
+          node ops/cloudflare/account/scope-checks.mjs
+          (cd ops/cloudflare && node smoke-version.cjs)
+          node ops/cloudflare/assemble.mjs "$PWD" "$PWD/ops/cloudflare/account" "$GITHUB_SHA"
+      - name: Stage authenticated game only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.KM_CLOUDFLARE_BETA_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: a2f5f875d455792bb2af089a33589cfe
+          WRANGLER_SEND_METRICS: "false"
+          KM_OWNER_UID: ${{ vars.KM_OWNER_UID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          npx --yes wrangler@4.173.1 deploy --config ops/cloudflare/beta.wrangler.jsonc
+          base='https://kul-mahzeni-beta.shy-hat-b0af.workers.dev'
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          npx --yes wrangler@4.173.1 secret list --config ops/cloudflare/beta.wrangler.jsonc --format json > "$tmp/keys.json"
+          node ops/cloudflare/init-beta-config.mjs "$tmp/keys.json" > "$tmp/values.json"
+          if test "$(jq length "$tmp/values.json")" -gt 0; then
+            npx --yes wrangler@4.173.1 secret bulk "$tmp/values.json" --config ops/cloudflare/beta.wrangler.jsonc
+          fi
+          for i in $(seq 1 10); do
+            login=$(curl -sS --max-time 8 -o "$tmp/login" -w '%{http_code}' "$base/signin.html") || login=000
+            root=$(curl -sS --max-time 8 -o "$tmp/root" -w '%{http_code}' "$base/") || root=000
+            asset=$(curl -sS --max-time 8 -o "$tmp/asset" -w '%{http_code}' "$base/assets/hero/sovalye.glb") || asset=000
+            cfg=$(curl -sS --max-time 8 -o "$tmp/config" -w '%{http_code}' "$base/api/auth/config") || cfg=000
+            if test "$login/$root/$asset/$cfg" = 200/302/401/200 && grep -q 'Ashbelow' "$tmp/login" && jq -e '(.apiKey|test("^AIza"))' "$tmp/config" >/dev/null; then
+              echo 'Protected deployment and authentication configuration verified'
+              exit 0
+            fi
+            printf '%s\n' "Waiting: sign-in/root/asset/config $login/$root/$asset/$cfg"
+            sleep 5
+          done
+          exit 1
+  demo:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: cloudflare-beta
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Assemble reviewed public demo only
+        env:
+          KM_BETA_URL: https://kul-mahzeni-beta.shy-hat-b0af.workers.dev
+        run: |
+          set -euo pipefail
+          python ops/cloudflare/package-release.py "$PWD" ops/cloudflare/out-demo ops/cloudflare/demo.assets demo "$GITHUB_SHA"
+          test ! -e ops/cloudflare/out-demo/assets/snd
+          test ! -e ops/cloudflare/out-demo/assets/vo
+          test ! -e ops/cloudflare/out-demo/assets/varlik
+          grep -q 'd2v1:' ops/cloudflare/out-demo/index.html
+      - name: Publish only the public demo and test the application endpoint
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.KM_CLOUDFLARE_DEMO_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: a2f5f875d455792bb2af089a33589cfe
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          npx --yes wrangler@4.173.1 deploy --config ops/cloudflare/demo.wrangler.jsonc
+          base='https://kul-mahzeni.shy-hat-b0af.workers.dev'
+          for i in $(seq 1 12); do
+            if curl -fsS --max-time 10 "$base/version.json" | jq -e --arg sha "$GITHUB_SHA" '.release == $sha' >/dev/null &&
+              test "$(curl -fsS --max-time 10 "$base/request/ready")" = ready; then
+              break
+            fi
+            test "$i" != 12 || exit 1
+            sleep 5
+          done
+          status=$(curl -sS --max-time 10 -o /tmp/km-demo-request -w '%{http_code}' "$base/request" -H "Origin: $base" --data 'email=invalid')
+          test "$status" = 400
+          jq -e '.accepted == false' /tmp/km-demo-request >/dev/null
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/assets/vo/not-distributed.mp3")" = 404

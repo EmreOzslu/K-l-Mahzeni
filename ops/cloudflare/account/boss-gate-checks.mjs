@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {ashInsideSeal018 as inside, patchBossGate018 as patch} from './boss-gate.mjs';
+const a={x:15,z:15,r:6};assert.equal(inside(a,15,15,.65),true);
+assert.equal(inside(a,20.34,15,.65),true);assert.equal(inside(a,20.36,15,.65),false);
+assert.equal(inside(a,Infinity,15,.65),false);assert.equal(inside(a,19,19,.65),false);
+console.log('PASS arena participant envelope policy');
+const native=fs.readFileSync(process.argv[2]||new URL('../../../src/js/oynanis/57_bossroom.js',import.meta.url),'utf8');
+assert.match(native,/function ashInsideSeal018\(/,'native source must carry the guard');
+{
+ assert.equal(patch(native),native);
+ assert.throws(()=>patch(native.replace('z.lordWait=0;const L=z.lord.L;','z.lordWait=0;bossSeal(z);const L=z.lord.L;')),/partial native gate/);
+ const end=native.indexOf('\n}',native.indexOf('function sealSafe57(',native.indexOf('function ashInsideSeal018(')))+2;
+ const P={x:15,z:15,dead:false}, state={split:false,route:true};
+ const ctx={P,sealParty57:()=>state.split,sealRoute57:()=>state.route};
+ vm.createContext(ctx);
+ vm.runInContext(native.slice(native.indexOf('function ashInsideSeal018('),end)+'\nthis.safe=sealSafe57;',ctx);
+ const unit=(x=15,z=15,extras={})=>({x,z,r:.55,...extras});
+ const arena={arena:{x:15,z:15,r:6},lordArena:true,lord:{x:15,z:15}};
+ assert.equal(ctx.safe(arena,null),false,'planned spawn must not seal');
+ arena.lord.e=unit();
+ assert.equal(ctx.safe(arena,null),true,'eligible participants can seal');
+ P.x=22;assert.equal(ctx.safe(arena,null),false,'player outside');P.x=15;
+ arena.lord.e=unit(21,15);assert.equal(ctx.safe(arena,null),false,'required enemy outside');
+ arena.lord.e=unit(15,15,{ltot:[unit(21,15)]});assert.equal(ctx.safe(arena,null),false,'live objective outside');
+ arena.lord.e.ltot[0].dead=true;assert.equal(ctx.safe(arena,null),true,'dead objective ignored');
+ state.split=true;assert.equal(ctx.safe(arena,null),false,'split party');state.split=false;
+ state.route=false;assert.equal(ctx.safe(arena,new Set([381])),false,'blocking proposed route');
+ console.log('PASS native gate participant checks (8) and idempotent/partial packaging (2)');
+}

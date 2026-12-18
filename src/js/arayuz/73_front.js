@@ -6,9 +6,9 @@
  const wrap=document.createElement('div');wrap.className='fr5w';
  wrap.innerHTML=`<div class="fr5ash">${ash}</div><div class="fr5l"><div class="fr5logo"></div><div class="fr5tag"><span></span>BİR İNİŞ HİKÂYESİ · SEZON 1<span></span></div><div class="fr5m"></div><div class="fr5hint">Dokunmatik: solda joystick, sağda beceriler · Klavye: WASD, Space, 1–4, Shift, Q/E</div></div>
  <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">${typeof KMLBL!=='undefined'?KMLBL.toLocaleUpperCase('tr-TR'):''}</div>`;
- if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Kül Mahzeni</h1>';
+ if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Ashbelow</h1>';
  const m=wrap.querySelector('.fr5m');const item=(b,ic,sub)=>{b.classList.add('fr5i');b.dataset.ic=ic;if(sub)b.dataset.sub=sub;m.appendChild(b);};
- item(cont,'▶');item(nw,'✦',WEB_CLASS_PREVIEW406?'Kül Şövalyesi veya Fırtına Cadısı ile başla':'Sekiz sınıftan birini seç');item(sl,'❖','Tüm karakterlerin');
+ item(cont,'▶');item(nw,'✦','Kül Şövalyesi veya Fırtına Cadısı ile başla');item(sl,'❖','Tüm karakterlerin');
  const ab=document.createElement('button');ab.className='btn';ab.id='bAcc';ab.textContent='Hesap';item(ab,'☁','Kayıtların her cihazda');ab.onclick=()=>accOpen();
  box.style.display='none';st.appendChild(wrap);
  const acc=document.createElement('div');acc.id='accO';acc.className='hide';document.body.appendChild(acc);
@@ -52,7 +52,7 @@ function accPanelRender(){const o=$('#accO');let h=`<div class="acc5"><button cl
  const n=$('#cName');if(n)n.addEventListener('input',()=>crSteps());})();
 function crSteps(){const s=$$('.cr5h i');if(!s.length)return;const nm=(($('#cName')||{}).value||'').trim().length>=2;s[1].classList.toggle('on',nm);s[2].classList.toggle('on',nm&&SELCLOAK>0);}
 {const _rc=renderCreate;renderCreate=function(){const r=_rc.apply(this,arguments);try{const C=CLASSES[SELCLS];const c=$('#createO');c.style.setProperty('--cc5',C.rc);
- const dif=C.stars&&C.stars.diff||1;$('#cr5p').innerHTML=`<small>${esc(C.res||'')} · ${C.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(' · ')}</small><b>${C.n}</b><em>Zorluk ${'◆'.repeat(dif)}<u>${'◆'.repeat(5-dif)}</u></em>`;
+ const dif=C.stars&&C.stars.diff||1;$('#cr5p').innerHTML=`<small>${esc(C.res||'')} · ${C.wpn.map(creatorWeapon178).join(' · ')}</small><b>${C.n}</b><em>Zorluk ${'◆'.repeat(dif)}<u>${'◆'.repeat(5-dif)}</u></em>`;
  const p=$('#cr5p');p.classList.remove('in');void p.offsetWidth;p.classList.add('in');crSteps();}catch(e){}return r;};}
 {const _pt=previewTick;previewTick=function(dt){const r=_pt.apply(this,arguments);try{if(MODE==='create'&&P&&P.rig){const ph=innerHeight<500;camera.position.set(30.2,ph?1.95:2.1,33.4+(ph?5.0:5.4));camera.lookAt(30.2,ph?1.1:1.2,33.4);torch.intensity=1.25;}}catch(e){}return r;};}
 /* açılış: wrapper'lar kurulmadan önce çizilen başlığı yenile; başlık/yaratma ekranında dünya etiketlerini gizle */

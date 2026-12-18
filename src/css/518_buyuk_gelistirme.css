@@ -1,0 +1,10 @@
+/* 518 · silahın anısı (ipucu) ve Kül Günlüğü paneli */
+.mem518{margin:5px 0;padding:3px 0;border-block:1px solid #8069475e;color:#dcccaa;font-size:11px;line-height:1.35}
+.mem518 b{font-family:Cinzel,KMCinzel,serif;color:var(--brs2,#D4BA8A);font-weight:600}
+.mem518 small{color:#6B9494}
+.mem518 p{margin:2px 0 0}
+.kg518{list-style:none;margin:0;padding:0}
+.kg518 li{padding:7px 2px;border-bottom:1px solid var(--line,#3D3731)}
+.kg518 b{font-family:Cinzel,KMCinzel,serif;font-size:11px;color:var(--brs1,#B89B6A)}
+.kg518 p{margin:3px 0 0;color:#dcccaa;line-height:1.4}
+.kg518e{color:#a8987c}

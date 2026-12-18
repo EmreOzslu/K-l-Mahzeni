@@ -3,7 +3,7 @@ const GFX69={lost:false,node:null,retry:null,timer:0};
 const FGOV={next:0,lv:0,ema:16.7,bad:0,good:0,lockUp:0,base:0,comp:null,last:0,grace:0,need:20,upT:0,pb0:null};
 /* 1) 90/120 Hz ekranlarda oyunu 60'a sabitle: gereksiz işi kes, ısınma/kısma olmasın */
 {const _lp=loop;loop=function(now){
- if(GFX69.lost&&!NET.on){
+ if((GFX69.lost||wake10.native)&&!NET.on){
   requestAnimationFrame(loop);last=now;
   if(typeof SHIP176!=='undefined'&&SHIP176.active)SHIP176.active.prev=now;
   return;
@@ -26,11 +26,22 @@ function fgApply(){try{FGOV.base=renderSafe03?Math.min(dprBase10(),1):dprBase10(
   try{if(typeof TX12!=='undefined'&&TX12.qb!=null)TX12.q.value=Math.min(TX12.qb,[1,1,.5,0,0,0][FGOV.lv]);if(typeof FX13!=='undefined'){if(FX13.max0==null)FX13.max0=FX13.max;FX13.max=FGOV.lv>=3?Math.min(FX13.max0,35):FX13.max0;}}catch(e){}
   renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight,false);if(composer){composer.setPixelRatio&&composer.setPixelRatio(pr);composer.setSize(innerWidth,innerHeight);}
  if(typeof PBUD!=='undefined'){if(FGOV.pb0==null)FGOV.pb0=PBUD;PBUD=FGOV.lv>=2?Math.min(FGOV.pb0,.6):FGOV.pb0;}}catch(e){}}
+/* Two automatic Android decisions can become ready during one display
+ frame. Keep their hysteresis independent, but resize only once. */
+let qualityFrame69=0;
+function queueQuality69(){
+ if(typeof auto474!=='function'||!auto474())return fgApply();
+ if(qualityFrame69)return;
+ qualityFrame69=requestAnimationFrame(()=>{
+  qualityFrame69=0;
+  if(MODE==='play'&&!document.hidden&&!wake10.native&&!GFX69.lost)fgApply();
+ });
+}
 /* 3) karar: belirgin düşüşte in, 8 sn kesintisiz 55+ FPS'te geri çık; kısa sürede yine düşerse bekleme ikiye katlanır (titreşim yok) */
-setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden||GFX69.lost)return;const now=performance.now();if(now<FGOV.grace){FGOV.bad=0;FGOV.good=0;return;}
+setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden||wake10.native||GFX69.lost)return;const now=performance.now();if(now<FGOV.grace){FGOV.bad=0;FGOV.good=0;return;}
  const fps=1000/FGOV.ema*(SET.bat?2:1);
- if(fps<56.5){FGOV.good=0;if(++FGOV.bad>=(fps<48?1:2)&&FGOV.lv<FG_PR.length-1){if(now-FGOV.upT<20000)FGOV.need=Math.min(80,FGOV.need*2);FGOV.lv++;FGOV.bad=0;FGOV.lockUp=now+6000;fgApply();}}
- else{FGOV.bad=0;if(fps>=59&&now>FGOV.lockUp&&FGOV.lv>0){if(++FGOV.good>=FGOV.need){FGOV.lv--;FGOV.good=0;FGOV.upT=now;FGOV.lockUp=now+2000;fgApply();}}else FGOV.good=0;
+ if(fps<56.5){FGOV.good=0;if(++FGOV.bad>=(fps<48?1:2)&&FGOV.lv<FG_PR.length-1){if(now-FGOV.upT<20000)FGOV.need=Math.min(80,FGOV.need*2);FGOV.lv++;FGOV.bad=0;FGOV.lockUp=now+6000;queueQuality69();}}
+ else{FGOV.bad=0;if(fps>=59&&now>FGOV.lockUp&&FGOV.lv>0){if(++FGOV.good>=FGOV.need){FGOV.lv--;FGOV.good=0;FGOV.upT=now;FGOV.lockUp=now+2000;queueQuality69();}}else FGOV.good=0;
   if(FGOV.lv===0&&now-FGOV.upT>120000)FGOV.need=20;}},400);
 addEventListener('resize',()=>{setTimeout(fgApply,60);});
 /* 4) sekme/arka plan dönüşü: ölçümü dondur, 3,5 sn ısınma koruması, bir kare sonra çözünürlüğü yeniden kur */
@@ -42,7 +53,7 @@ addEventListener('focus',()=>{if(FGOV.grace===Infinity||performance.now()<FGOV.g
 /* 5) Kayıp canvas altında tek oyunculu dövüş veya sinematik ilerlememeli.
    Çevrimiçi simülasyon korunur; sahne geri geldiğinde yeniden yükleme gerekmez. */
 function releaseGfx69(){
- try{relAll9('graphics context');INP.keys={};INP.mv.x=INP.mv.z=0;INP.auto0=false;INP.pad=null;INP.padAim=false;IN9.ptr.clear();CLK.kind=null;}catch(_){}
+ try{resetTransient9('graphics context');}catch(_){}
 }
 function showGfx69(e){
  e.preventDefault();

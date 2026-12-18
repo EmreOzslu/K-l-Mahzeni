@@ -50,6 +50,7 @@ addEventListener('keydown',e=>{if(!e.__kb12&&(!tch131()||e.isTrusted&&e.key!=='U
  if(c==='Escape'){if(txt)t.blur();return;}
  const k=e.key;const ar={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[k];
  if(txt){if(k==='Tab'){e.preventDefault();e.stopImmediatePropagation();gezSeq131(root,e.shiftKey?-1:1);}else if(ar&&tg==='INPUT'&&ar[1]){e.preventDefault();e.stopImmediatePropagation();gezDir131(root,0,ar[1]);}return;}
+ if(ar&&ar[0]&&!e.altKey&&PANEL==='set'&&t?.closest?.('#pBody[data-settings537] .tabs15 [data-st]'))return; // scoped category keys
  if(ar){if(tg==='SELECT'&&ar[1]||tg==='INPUT'&&t.type==='range'&&ar[0]){e.stopImmediatePropagation();return;}e.preventDefault();e.stopImmediatePropagation();gez131(true);gezDir131(root,ar[0],ar[1]);return;}
  if(k==='Tab'){e.preventDefault();e.stopImmediatePropagation();gez131(true);gezSeq131(root,e.shiftKey?-1:1);return;}
  if(c==='Enter'||c==='NumpadEnter'||c==='Space'){e.stopImmediatePropagation();gez131(true);

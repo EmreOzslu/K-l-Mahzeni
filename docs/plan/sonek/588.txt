@@ -1,0 +1,3 @@
+dal: claude/mocap-yuz
+tarih: 2026-12-15
+modül: src/js/x/588_mocap_yuz.js

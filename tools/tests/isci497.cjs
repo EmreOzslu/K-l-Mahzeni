@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const C={T16:(tr,en)=>en,P:{cls:'sovalye',eq:{}},tipFull:()=>'<div class="acts"></div>'};
+vm.createContext(C);
+const read=p=>fs.readFileSync(p,'utf8');
+const runtime=read('src/js/oynanis/05_items.js').split('const finish424=')[1].split('function tip424')[0];
+vm.runInContext('const finish424='+runtime+read('src/js/x/497_isci_rotasi.js'),C);
+const item=(il,props={})=>({kind:'gear',slot:'weapon',cls:'sovalye',il,...props});
+const check=(it,eq)=>{C.it=it;C.eq=eq;return vm.runInContext('journeyHTML497(it,eq)',C);};
+assert.match(check(item(100),item(10)),/Item lv 10 → Item lv 100 \(\+90\).*1\/6 → 6\/6.*\+1 → \+100/);
+assert.match(check(item(10),item(100)),/\(-90\).*6\/6 → 1\/6/);
+assert.doesNotMatch(check(item(100),item(10,{unid:true})),/Equipped →/);
+assert.doesNotMatch(check(item(100),item(10,{cls:'cadi'})),/Equipped →/);
+assert.doesNotMatch(check(item(100),item(10,{m:'wand'})),/Same craftsmanship bonus/);
+assert.doesNotMatch(check(item(100),item(10,{slot:'armor'})),/Equipped →/);
+assert.equal(check(item(100,{unid:true}),item(10)), '');
+assert.equal(check(item(Infinity),item(10)), '');
+console.log('İşçilik kıyaslaması: 8/8; gizli veya farklı türde değer açılmaz.');

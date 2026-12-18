@@ -29,7 +29,11 @@ let MODE='play',PANEL=null,P={x:3,z:6,busy:0,dead:false,load:['bow','rain','ward
 const INP={padAim:false,joy:{id:8},hold:[0,0,0,0,0]},camera={};
 const SKILLS={bow:{a:'proj'},rain:{a:'rain',p:{r:3}},ward:{a:'buff'},chain:{a:'chain'}},ARCH_RANGE={proj:14,rain:12,chain:11};
 const renderer={domElement:make()};
-const T16=x=>x,auInit=()=>{},toScreen=()=>[300,180],sfx=()=>{},losClear=()=>true,dist=Math.hypot,TLOCK=null;
+let aimArrays=0,aimProjections=0,aimOut=null;
+const toScreen=(x,y,z,out)=>{if(!out){aimArrays++;return [300,180,true];}
+ if(aimOut&&aimOut!==out)throw new Error('Nişan projeksiyonu yeni tampon kullandı');
+ aimOut=out;aimProjections++;out[0]=300;out[1]=180;out[2]=true;return out;};
+const T16=x=>x,auInit=()=>{},sfx=()=>{},losClear=()=>true,dist=Math.hypot,TLOCK=null;
 let casts=[];
 function aimTarget(){return {x:3,z:11,e:{kind:'auto'}};}
 function useSkill(i){const lock=INP.padAim,flag=INP.skillAim311,t=aimTarget(ARCH_RANGE[SKILLS[P.load[i]].a]);P.actStamp++;casts.push({i,t,lock,flag});return true;}
@@ -71,4 +75,5 @@ ok("now+=80;move(620,180);AIM311.tick();casts.length===old+3&&casts.at(-1).t.z<-
 ok("up(620,180);now+=800;AIM311.tick();casts.length===old+3&&!AIMO.queue");
 ok("down(0);now+=125;move(AIMO.grab.cancelX,AIMO.grab.cancelY);AIM311.tick();casts.length===old+3");
 ok("trigger(bus,'pointercancel',ev('pointercancel',780,100));now+=500;AIM311.tick();casts.length===old+3");
+ok("aimProjections>0&&aimArrays===0");
 console.log('AIM313: tap, delayed drag, two pointers, direction, snap override, queue, cancel, scene and panel, ground range, chain target, mouse guards passed');

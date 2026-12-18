@@ -24,7 +24,7 @@ function w4Story(a,k){X3();P.story=P.story||{};const id=a+':'+k;if(P.story[id])r
 /* --- 13) Sinematik açılış (yalnızca yeni karakter) --- */
 function w4Intro(done){let o=document.getElementById('w4intro');if(!o){o=document.createElement('div');o.id='w4intro';document.body.appendChild(o);}
  const L=['Kül ilk yağdığında kimse korkmadı.','Sıcaktı. Çocuklar avuçlarına aldı.','Sonra ateş aşağıdan konuşmaya başladı.'];
- o.innerHTML='<div class="rain"></div>'+L.map((t,i)=>`<p style="animation-delay:${.6+i*2.4}s">${t}</p>`).join('')+'<h1 style="animation-delay:8s">KÜL MAHZENİ</h1><button class="sk">Geç ›</button>';o.classList.add('on');
+ o.innerHTML='<div class="rain"></div>'+L.map((t,i)=>`<p style="animation-delay:${.6+i*2.4}s">${t}</p>`).join('')+'<h1 style="animation-delay:8s">ASHBELOW</h1><button class="sk">Geç ›</button>';o.classList.add('on');
  try{sfx('bell');setTimeout(()=>sfx('thunder'),5200);}catch(e){}
  let fin=false;const end=()=>{if(fin)return;fin=true;o.classList.add('out');setTimeout(()=>{o.remove();done&&done();},900);};o.querySelector('.sk').onclick=end;o.onclick=e=>{if(e.target===o)end();};setTimeout(end,11500);}
 {const _sg=startGame;startGame=function(p,fresh){_sg.apply(this,arguments);if(fresh){X3();P.tut={mv:0,k:0,pot:0,sa:0,boss:0,ox:P.x,oz:P.z};w4Intro(()=>{say('Demirci Aldrek',['Uyandın demek. Mahzenin kapısı yine açık. Kasabanın güneyindeki portal seni doğrudan girişe götürür.','Yanına iksir al. Aşağıda kimse sana su vermez.'],'#ffb060');});}};}

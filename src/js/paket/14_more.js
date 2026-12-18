@@ -10,7 +10,7 @@ function xhud(dt){XH_T-=dt;if(XH_T>0)return;XH_T=.2;let el=$('#xhud');if(!el){el
   if(a===4){extra=RULE.bell>0?`<small style="color:#c070ff">ÇILGIN ${Math.ceil(RULE.bell)}</small>`:`<small>${Math.max(0,Math.ceil(15+RULE.bell))} sn</small>`;}
   c.push(`<span class="xc r${a}" title="${esc(ACTRULE[a].d)}">${markSVG16(RULEIC[a])} ${ACTRULE[a].n}${extra}</span>`);
   if(PACT&&PACT.z===Z)c.push(`<span class="xc pc" title="${esc(PACT.d)}">${markSVG16('rune')} ${esc(PACT.n)}</span>`);
-  const b=Z.enemies.find(e=>e.boss&&!e.dead&&e.bm&&e.bm.pil&&e.shieldT>0);if(b){const al=b.bm.pil.filter(p=>!p.dead).length;c.push(`<span class="xc bs">${markSVG16('cache')} Sütunlar ${3-al}/3</span>`);}
+  const b=Z.enemies.find(e=>e.boss&&!e.dead&&e.bm&&e.bm.pil&&e.shieldT>0&&!(Z.lordArena&&Z.lord?.e===e));if(b){const al=b.bm.pil.filter(p=>!p.dead).length;c.push(`<span class="xc bs">${markSVG16('cache')} Sütunlar ${3-al}/3</span>`);}
   const g=Z.enemies.find(e=>e.gob&&!e.dead);if(g)c.push(`<span class="xc gb">${markSVG16('coin')} Goblin ${Math.ceil(g.gob)} sn</span>`);
   if(Z.clrN&&!Z.clrDone&&!Z.boss)c.push(`<span class="xc cl" title="Katın %90'ını temizle → ödül">${markSVG16('banner')} Temizlik %${Math.floor(Z.clr*100)}<i class="xm" style="width:${Math.min(100,Z.clr/.9*100)}%"></i></span>`);
   if(Z.ft!=null){const best=(P.ftime||{})[Z.kuyu?'k'+Z.kuyu:Z.floor];c.push(`<span class="xc ti">${markSVG16('clock')} ${fmtT(Z.ft)}${best?`<small>en iyi ${fmtT(best)}</small>`:''}</span>`);}

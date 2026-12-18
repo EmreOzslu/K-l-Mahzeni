@@ -332,7 +332,7 @@ function cmd95(raw){const s=trl95(raw);if(!s)return'';DV95.cmdLog.push(raw);cons
  return'Anlaşılmadı. Çıktı sekmesinde komut listesi var.';}
 /* ---- Claude'a Kopyala: tek temiz istem ---- */
 function prompt95(){const L=[],now=new Date(),ver=typeof KMVER!=='undefined'?KMVER:'?';const v3=s=>s?`(${fmt95(s.x)}, ${fmt95(s.y)}, ${fmt95(s.z)})`:'';
- L.push('# Kül Mahzeni · Geliştirici Stüdyosu çıktısı','',`Tarih: ${now.toLocaleString('tr-TR')} · sürüm ${ver} · bölge: ${zoneTag95()} · ekran ${innerWidth}×${innerHeight} @${devicePixelRatio||1}x · ${/iPad|Macintosh.*Mobile|Mac OS.*Touch/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))?'iPad':/Android/.test(navigator.userAgent)?'Android':'masaüstü'}`,'',
+ L.push('# Ashbelow · Geliştirici Stüdyosu çıktısı','',`Tarih: ${now.toLocaleString('tr-TR')} · sürüm ${ver} · bölge: ${zoneTag95()} · ekran ${innerWidth}×${innerHeight} @${devicePixelRatio||1}x · ${/iPad|Macintosh.*Mobile|Mac OS.*Touch/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))?'iPad':/Android/.test(navigator.userAgent)?'Android':'masaüstü'}`,'',
  '## Korunacak kurallar','- Oyun motoru, fizik/çarpışma kodu, beceri sistemi, ekonomi, ganimet tabloları, anlatı ve oyun içi yardım metinleri DEĞİŞMEZ; yalnız aşağıda istenen yerleşim/görünüş/veri düzeltmeleri yapılır.',
  '- 60 FPS şiarı: tools/perf.py kapısı geçmeli; kare başına yeni iş ve yeni dinamik ışık yok.','- Sarmala, üzerine yazma; yeni global için tools/plan.py sonek; yeni modül src/js/x/, yeni stil src/css/.',
  '- Koordinatlar dünya birimi (1 = 1 m; X doğu, Z güney, Y yukarı). Kasaba ızgarası = dünya X/Z. HUD değerleri CSS pikseli (translate/scale/rotate/opacity).','');

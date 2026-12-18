@@ -49,11 +49,12 @@
   k.setIndex(ix.map(i=>i<2866?i:i-(end-2866)));k.boundingSphere=g.boundingSphere;k.boundingBox=g.boundingBox;
   hemCuts.set(g,k);hemCuts.set(k,k);return k;
  }
- function cloth(old,key,base){
+ function cloth(old,key,base,chest){
   if(!old?.isMeshStandardMaterial||!old.map||plainSet.has(old))return old;
-  const list=plainMats.get(old)||Object.create(null),slot=key+(base?'/base':'/cloth');
+  const mobileChest=MOBILE&&key==='sovalye'&&chest&&old.userData.ashChest170===true;
+  const list=plainMats.get(old)||Object.create(null),slot=key+(base?'/base':'/cloth')+(mobileChest?'/slate':'');
   if(list[slot])return list[slot];
-  const [hex,side,patchY]=colors[key],m=old.clone(),tint=new THREE.Color(hex).convertSRGBToLinear();
+  const [hex,side,patchY]=colors[key],m=old.clone(),tint=new THREE.Color(mobileChest?0x585c66:hex).convertSRGBToLinear();
   m.userData.rim170=old.userData.rim170;m.userData.kafesTint=old.userData.kafesTint;
   if(!base){m.metalness=0;m.roughness=.96;m.emissiveMap=null;m.emissive.setHex(0);}
   m.onBeforeCompile=function(sh,r){
@@ -78,6 +79,11 @@
      vec3 worn225=tone225*(.44+.68*sqrt(y225)*2.0)+.30*y225*min(vec3(1.26),a225/divisor225);
      worn225*=1.-.15*patchIn225;
      worn225+=vec3(.038,.030,.022)*thread225;
+     ${mobileChest?`
+     float clothFold225=smoothstep(.19,.64,y225);
+     worn225*=mix(.91,1.16,clothFold225);
+     worn225+=vec3(.029,.022,.011)*thread225;
+     `:''}
      diffuseColor.rgb=mix(a225,worn225,${base?'.83':'.96'}*fabric225);
      `)
     .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor*=1.-fabric225;')
@@ -98,7 +104,7 @@
   if(!E.helm&&pt.kg_helm)pt.kg_helm.visible=false;
   for(const m of [base,start,pt.kg_start_gloves,pt.kg_start_boots,pt.kg_shoes]){
    if(!m?.visible)continue;
-   const next=cloth(m.material,key,m===base);
+   const next=cloth(m.material,key,m===base,m===start);
    if(next!==m.material){if(remember&&!remember.mats.has(m))remember.mats.set(m,m.material);m.material=next;}
   }
  }
@@ -116,8 +122,7 @@
  };
  const equip=eq170;
  eq170=function(r,K){
-  const on=P?.rig===r&&MODE!=='create'&&(starter(P)||r.kgc==='sovalye'&&
-   (!P.eq.armor||P.eq.armor.il===1&&P.eq.armor.rar===0&&!P.eq.armor.km222)),old=K.restore225;
+  const on=P?.rig===r&&MODE!=='create'&&(starter(P)||r.kgc==='sovalye'&&!P.eq.armor),old=K.restore225;
   if(old&&!on){
    for(const [m,t] of old.mats)m.material=t;
    if(old.geo)K.parts.kg_start_armor.geometry=old.geo;

@@ -1,15 +1,39 @@
 <p align="right"><strong>English</strong> &nbsp;·&nbsp; <a href="README.tr.md">Türkçe</a></p>
 
-<p align="center"><a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="og-beta1.jpg" width="100%" alt="Kül Mahzeni · Beta 1. A lone knight carries a lantern into the flooded vault."></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Closed beta cover."></a></p>
 
 <p align="center"><strong>Season I &nbsp; / &nbsp; Ashfall</strong><br>
 <em>A dark fantasy action RPG by Emre Can Özuslu</em></p>
 
-<p align="center"><a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="docs/readme/play-en.svg" width="230" height="48" alt="Play in browser"></a></p>
 
-<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/">World wiki</a></p>
+<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Asset Workshop</a> &nbsp;·&nbsp; <a href="docs/ash-studio/README.md">Ash Studio</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Patch notes</a> &nbsp;·&nbsp; <a href="docs/wiki/">World wiki</a></p>
 
 <p align="center"><img src="docs/readme/ozet-en.png" width="100%" alt="250 floors across 50 realms · 8 classes and 48 ascension paths · parties of four and the Ash Arena · browser and Android, with touch, keyboard and gamepad."></p>
+
+## Current web release
+
+- **[Play in browser](https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html)**: Ashbelow’s full closed beta. Use an approved Google account; progress syncs to the Brorest server. No invite code is needed.
+- **[Owner preview](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: separate, private preview for the owner.
+- **[Public demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: the first two dungeons are open without an account. Finish the second dungeon to request access by email in the game.
+- **[Approval dashboard](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: the owner manages tester access and can revoke it without deleting saves.
+- **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop and wiki have separate documentation; the Android package is linked above.
+
+## Ash Studio
+
+[Studio index](docs/ash-studio/README.md) · [Asset and decision catalog](docs/ash-studio/registry.json) · [Agent integration](tools/ash-integration/README.md)
+
+Game runtime, studio tools and releases stay separate. Start with the index, and use the existing file claims for parallel work.
+
+## AshEngine
+
+[Open AshEngine locally](http://127.0.0.1:8080/editor/ashengine.html) · [Workshop guide and screenshots](editor/README.md)
+
+AshEngine brings the 3D animation studio and ten workshops together. To open it, run the following command from the repository root and keep the server running while you use the link above.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
 
 ## The iron cage
 
@@ -69,18 +93,18 @@ Many of these changes are new and still being tuned. The [patch notes](docs/oto/
 
 ## The world of Ostrel
 
-The **[Kül Mahzeni wiki](https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/)** is a player's guide to the story and the world, written in Turkish. It has a clickable map of the West Coast and Ash Keep, a cross-section of the well with all 50 realms, the five chapter bosses, the eight classes, the factions and the main characters. Story secrets stay hidden until you choose to reveal them, so you can read it before you play.
+The **[Ashbelow wiki](docs/wiki/)** is a player's guide to the story and the world, written in Turkish. It has a clickable map of the West Coast and Ash Keep, a cross-section of the well with all 50 realms, the five chapter bosses, the eight classes, the factions and the main characters. Story secrets stay hidden until you choose to reveal them, so you can read it before you play.
 
 ## Start playing
 
-**[Open the web game](https://emreozslu.github.io/K-l-Mahzeni/)** on desktop or turn your phone or tablet to landscape. On iPhone or iPad, open Safari and choose **Share → Add to Home Screen** for a shortcut. For Android, the [APK release](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) includes the installer, `KulMahzeni.apk`. The APK and web builds can update at different times.
+**[Open the web game](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)** on desktop or turn your phone or tablet to landscape. On iPhone or iPad, open Safari and choose **Share → Add to Home Screen** for a shortcut. For Android, the [APK release](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) includes the installer, `KulMahzeni.apk`. The APK and web builds can update at different times.
 
 **Keyboard** &nbsp; `WASD` move · `Shift` dodge · `Space` and `1–4` skills · `Q` / `E` potions. Touch and gamepad controls are also available. Use the in-game language switch to change the game’s language.
 
 <details>
 <summary><strong>Development</strong> · Source, tools and roadmap</summary>
 
-Kül Mahzeni runs on vanilla JavaScript and three.js r147. Edit the [source](src/README.md), then regenerate the web entry point with the [build tool](tools/build.py).
+Ashbelow runs on vanilla JavaScript and three.js r147. Edit the [source](src/README.md), then regenerate the web entry point with the [build tool](tools/build.py).
 
 The [Asset Workshop](editor/README.md) runs in the browser. It holds a 3D pose studio for the eight heroes, a library of 900 motion-capture previews and a reference board for animation feedback.
 
@@ -92,6 +116,6 @@ The [Asset Workshop](editor/README.md) runs in the browser. It holds a 3D pose s
 
 ### Credits and rights
 
-Emre Can Özuslu created Kül Mahzeni with AI assistance on parts of the code, artwork, sound effects and voice-over. The [asset credits](assets/CREDITS.md) list documented sources and terms for third-party material. Some character and workshop motion is adapted from the [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) at The Ohio State University under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Emre Can Özuslu created Ashbelow with AI assistance on parts of the code, artwork, sound effects and voice-over. The [asset credits](assets/CREDITS.md) list documented sources and terms for third-party material. Some character and workshop motion is adapted from the [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) at The Ohio State University under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 <sub>© 2025–2026 Emre Can Özuslu. All rights reserved. Public access does not grant an open-source license. See the [project license](LICENSE) and the [three.js MIT notice](vendor/three-r147/LICENSE). Third-party materials retain their own terms. No affiliation or endorsement is implied.</sub>

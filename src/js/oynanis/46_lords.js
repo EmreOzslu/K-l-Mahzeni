@@ -32,15 +32,42 @@ const lordOf=(a,ff)=>LD_LORDS.find(L=>L.a===a&&L.ff===ff);
 function lordRec(){X3();P.lords=P.lords||{};return P.lords;}
 /* dünya kademesi → güç çarpanı: %70'e kadar ölçülü (1→1,7), sonrası bereket (→8) */
 function lordMag(t){const f=clamp((t||0)/Math.max(1,TIERS.length-1),0,1);return f<=.7?1+f:1.7+(f-.7)/.3*6.3;}
-function lordActive(){const R0=lordRec();return LD_LORDS.filter(L=>R0[L.id]).map(L=>({L,m:lordMag(R0[L.id].t)}));}
+/* Optimizasyon: lordActive her karede ve her vuruşta (dealHit sarmalayıcısı) çağrılıyordu; her çağrı 32 lordu süzüp yeni dizi kuruyordu.
+   Aynı oyun anı, aynı oyuncu ve aynı lord kaydı için sonuç aynıdır: önbellekten döner. Lord kaydı yalnız lord ölümünde (killEnemy sarmalayıcısı) yazılır, orada sıfırlanır. */
+const LDA={a:null,t:-1,p:null,r:null};
+function lordActive(){if(LDA.a&&LDA.t===T&&LDA.p===P&&P&&LDA.r===P.lords)return LDA.a;const R0=lordRec();
+ LDA.t=T;LDA.p=P;LDA.r=R0;return LDA.a=LD_LORDS.filter(L=>R0[L.id]).map(L=>({L,m:lordMag(R0[L.id].t)}));}
 XSTAT.push(add=>{for(const{L,m}of lordActive())for(const k in L.pw.st)add(k,L.pw.st[k]*m);});
+/* Kapı yazısı, yön işareti ve gerçek iniş engeli aynı durumu okur. */
+function lordStopsDescent46(z){return !!(z?.lord&&!z.lord.dead);}
+function lordExitBlocked46(z,it){return it?.kind==='portal'&&it.pk==='exit'&&lordStopsDescent46(z);}
+function lordGateStep46(z){const n=z.lord.L.n;return T16('Mühürlü Kapı’ya git · '+n,'Go to the Sealed Door · '+n);}
+function lordExitNotice46(z){
+ const l=z.lord,now=performance.now();
+ if(now<(l.noticeAt46||0))return;
+ l.noticeAt46=now+1900;
+ const text=z.lordArena?T16('Önce Kat Lordu’nu yen: ','Defeat the Floor Lord first: ')+l.L.n:lordGateStep46(z);
+ msg('<b style="color:#e6b791">'+esc(text)+'</b>');sfx('ui_err');
+}
+function lordPillars46(e){
+ if(!e||e.dead||!(e.shieldT>0)||!e.bm?.pil)return 0;
+ let alive=0;for(const p of e.bm.pil)if(!p.dead)alive++;
+ return alive;
+}
 /* --- lord doğuşu --- */
 function lordSetup(z){if(!realFloor(z)||z.boss||z.mid||z.ff%5!==0||z.ff===25||z.ff===50)return;const L=lordOf(z.act,z.ff);if(!L)return;const r=z.exitRoom;const p=freeSpot(z,r.cx+.5,r.cy+.5);
- z.lord={L,x:p.x,z:p.z,started:false,dead:false};const M=propMats();const rn=new THREE.Mesh(FXG.plane,M.rune.clone());rn.material.color.setHex(L.c);rn.material.opacity=.5;rn.rotation.x=-Math.PI/2;rn.position.set(p.x,.04,p.z);rn.scale.setScalar(8);z.group.add(rn);z.anim.push({t:'rot',o:rn});
+ z.lord={L,x:p.x,z:p.z,started:false,dead:false};
+ if(z.exitIt){
+  const it=z.exitIt;let label=it.label;
+  Object.defineProperty(it,'label',{enumerable:true,configurable:true,
+   get(){return lordExitBlocked46(z,it)?T16('İniş mühürlü · Önce Mühürlü Kapı','Descent sealed · Use the Sealed Door first'):label==='Alt kata in'?T16(label,'Descend'):label;},
+   set(v){label=v;}});
+ }
+ const M=propMats();const rn=new THREE.Mesh(FXG.plane,M.rune.clone());rn.material.color.setHex(L.c);rn.material.opacity=.5;rn.rotation.x=-Math.PI/2;rn.position.set(p.x,.04,p.z);rn.scale.setScalar(8);z.group.add(rn);z.anim.push({t:'rot',o:rn});
  for(let i=0;i<6;i++){const a=i/6*6.283;z.lights.push({x:p.x+Math.cos(a)*5,y:2.4,z:p.z+Math.sin(a)*5,c:L.c,i:1,r:4});}
  const R0=lordRec();z.labels.push({x:p.x,y:3.6,z:p.z,t:'Kat Lordu · '+L.n,sub:R0[L.id]?'yenildi · kademe '+(R0[L.id].t+1):LD_ARCH[L.k].n});}
 {const _efl=enterFloor;enterFloor=function(f,s){const b=Z;_efl(f,s);if(Z!==b&&Z&&!guestNet())try{lordSetup(Z);}catch(e){console.warn('lord',e);}};}
-{const _dl3=descend;descend=function(){const l=Z&&Z.lord;if(l&&!l.dead){msg('<b style="color:#ff6a3a">Önce Kat Lordu\'nu yen</b>');sfx('ui_err');return;}_dl3.apply(this,arguments);};}
+{const _dl3=descend;descend=function(){if(lordStopsDescent46(Z)){lordExitNotice46(Z);return;}_dl3.apply(this,arguments);};}
 const LD_LBOSS=['king','nun','kok','smith','bishop'];
 function lordSpawn(z){const l=z.lord;const L=l.L;const t=LD_LBOSS[(L.a+LD_LFL.indexOf(L.ff))%LD_LBOSS.length];const e=spawnEnemy(z,t,l.x,l.z,3,{boss:1,aggro:1,mid:1});if(!e)return;
  e.lord=L;e.mid=0;e.ph2=1;e.ph3=1;e.name=L.n;e.champ=L.n;const tk=1+.12*(z.ff/5);e.max*=2.6*tk;e.hp=e.max;e.dmg*=1.05;e.aggro=true;l.e=e;
@@ -72,7 +99,7 @@ XTICK.push(dt=>{const l=Z&&Z.lord;if(!l||l.dead||guestNet()||!P||P.dead)return;
  if(e.hp/e.max<.25&&!e.lenr){e.lenr=1;e.spd=(e.spd||1)*1.25;e.dmg*=1.2;bigMsg('LORD ÇILDIRDI','#ff3a1a');}});
 /* --- zafer: güç + kademe bazlı ödül --- */
 {const _kl=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kl(e,s,i);if(!e||w||!e.lord||!Z||!Z.lord||Z.lord.e!==e)return;const L=e.lord;Z.lord.dead=true;
- const R0=lordRec();const t=P.tier||0;const first=!R0[L.id];const prev=R0[L.id]?R0[L.id].t:-1;R0[L.id]={t:Math.max(prev,t),n:(R0[L.id]?R0[L.id].n:0)+1};const m=lordMag(t),f=t/Math.max(1,TIERS.length-1);
+ const R0=lordRec();const t=P.tier||0;const first=!R0[L.id];const prev=R0[L.id]?R0[L.id].t:-1;R0[L.id]={t:Math.max(prev,t),n:(R0[L.id]?R0[L.id].n:0)+1};LDA.a=null;const m=lordMag(t),f=t/Math.max(1,TIERS.length-1);
  SLOW=Math.max(SLOW||0,1);hitstop(.5);shake(1);sfx('elitekill');after(.6,()=>sfx('vo_win'));
  w1Title(L.n+' düştü',(first?'Yeni yetenek: ':t>prev?'Yetenek güçlendi: ':'')+L.pw.n);
  banner(L.pw.n+' · ×'+m.toFixed(1),L.pw.d+(t>prev&&!first?' · daha yüksek kademede yenildi':''));

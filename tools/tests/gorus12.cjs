@@ -51,17 +51,18 @@ console.log('Görüş, renk, dönüş, gölge, değişen malzeme ve çizim hatas
 // A saved quality or anti-aliasing choice beats the mobile default.
 const engine=read('03_engine'),net=fs.readFileSync(path.join(__dirname,'../../src/js/x/132_netlik.js'),'utf8');
 const profile=new Function('MOBILE','SET','QREQUEST03',`
- const TV10=false,HIGH=QREQUEST03==='high';
+ const TV10=false,HIGH=QREQUEST03==='high',ANDROID296=false,LOW=false,renderSafe03=false;
  ${engine.slice(engine.indexOf('const autoMobile03='),engine.indexOf('let renderSafe03='))}
- ${net.slice(net.indexOf('function mode132()'),net.indexOf('function lbl132('))}
+ ${net.slice(net.indexOf('function autoAndroid132()'),net.indexOf('function lbl132('))}
  return [autoMobile03,AA10,mode132()];
 `);
-assert.deepEqual(profile(true,{},'mid'),[true,false,'dengeli']);
+assert.deepEqual(profile(true,{},'mid'),[false,true,'ultra']); // V8-15: mobilde varsayılan Ultra
+assert.deepEqual(profile(true,{netlik:'dengeli'},'mid'),[true,false,'dengeli']); // Dengeli yalnız elle
 assert.deepEqual(profile(false,{},'mid'),[false,true,'ultra']);
 assert.deepEqual(profile(true,{},'high'),[false,true,'ultra']);
 assert.deepEqual(profile(true,{netlik:'ultra'},'mid'),[false,true,'ultra']);
 assert.deepEqual(profile(true,{net31:false},'mid'),[false,true,'pil']);
-assert.deepEqual(profile(true,{aa10:true},'mid'),[false,true,'dengeli']);
+assert.deepEqual(profile(true,{aa10:true,netlik:'dengeli'},'mid'),[false,true,'dengeli']);
 assert.deepEqual(profile(true,{netlik:'ultra',aa10:false},'mid'),[false,false,'ultra']);
 
 const lod=read('70_perf'),rootA=new T.Group(),rootB=new T.Group();

@@ -112,8 +112,10 @@ function upTex17(set){for(const t of set){try{renderer.initTexture(t);}catch(e){
 function warmRig17(r){/* yalnız bu iskelet: sahnenin ışıklarıyla geçici sahne (ebeveyn değişmez) */
  try{if(!renderer||!scene||!camera||!r||!r.root)return;const ts=FPS17.ts||(FPS17.ts=new THREE.Scene());ts.fog=scene.fog;ts.environment=scene.environment;ts.background=null;
   ts.children=(FPS17.lights||lights17()).concat([r.root]);renderer.compile(ts,camera);ts.children=[];const s=new Set();tex17(r.root,s);upTex17(s);}catch(e){if(FPS17.ts)FPS17.ts.children=[];}}
-function warm17(){try{if(!renderer||!scene||!camera)return;lights17();const hid=[];scene.traverse(o=>{if(o.visible===false&&o!==scene){hid.push(o);o.visible=true;}});
-  const fc=[];scene.traverse(o=>{if(o.frustumCulled&&(o.isMesh||o.isPoints||o.isLine||o.isSprite)){fc.push(o);o.frustumCulled=false;}});
+function warm17(){try{if(!renderer||!scene||!camera)return;lights17();const hid=[],fc=[];scene.traverse(o=>{
+   if(o.visible===false&&o!==scene){hid.push(o);o.visible=true;}
+   if(o.frustumCulled&&(o.isMesh||o.isPoints||o.isLine||o.isSprite)){fc.push(o);o.frustumCulled=false;}
+  });
   const s=new Set();try{renderer.compile(scene,camera);tex17(scene,s);upTex17(s);renderer.setScissorTest(true);renderer.setScissor(0,0,1,1);renderer.render(scene,camera);}
   finally{renderer.setScissorTest(false);for(const o of hid)o.visible=false;for(const o of fc)o.frustumCulled=true;}if(typeof warm5==='function')warm5();}catch(e){console.warn('warm17',e);}}
 {const _br=buildRig;buildRig=function(o){const r=_br.apply(this,arguments);if(r&&!r.gm){sk17(r);if(MODE==='play')warmRig17(r);}return r;};}

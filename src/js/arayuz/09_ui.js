@@ -34,7 +34,7 @@ function updateDN(dt){
   const x=n.x+n.vx*t,z=n.z+n.vz*t;
   DNpoint.set(x,n.y+t*3.2-t*t*3.4+(typeof gY10==='function'?gY10(n.x,n.z):0),z).project(camera);
   n.visible=false;n.ndc=DNpoint.z;
-  const fs=n.crit?(tiny?13:18):rank===2?(tiny?11:15):n.size===1?(tiny?9:11):(tiny?10:13);
+  const fs=(n.crit?(tiny?13:18):rank===2?(tiny?11:15):n.size===1?(tiny?9:11):(tiny?10:13))*(tiny?.8:1);
   const sc=quiet?1:n.crit?1+Math.max(0,.26-n.t*2):1+Math.max(0,.16-n.t*2);
   n.fs=fs;n.scale=sc;
   if(n.appliedFS!==fs){n.el.style.setProperty('font-size',fs+'px','important');n.appliedFS=fs;}
@@ -254,7 +254,7 @@ function bindPas(B){const svg=B.querySelector('#treeSvg');
 /* ---------- settings ---------- */
 let RESET2=false;
 function setHTML(){return`<div class="list">
- <div class="li"><span>Grafik kalitesi <small style="color:var(--dim)">(yeniden yüklemede uygulanır)</small></span><div class="row">${[['auto','Otomatik'],['high','Yüksek (güçlü ekran kartı)'],['mid','Orta'],['low','Düşük']].map(([k,n])=>`<button class="btn sm${SET.q===k?' pri':''}" data-set="q:${k}">${n}</button>`).join('')}</div></div>
+ <div class="li"><span>Grafik kalitesi <small style="color:var(--dim)">(yeniden yüklemede uygulanır)</small></span><div class="row">${[['auto',ANDROID296&&!TV10?T16('Otomatik (Android)','Auto (Android)'):T16('Otomatik','Auto')],['high','Yüksek (güçlü ekran kartı)'],['mid','Orta'],['low','Düşük']].map(([k,n])=>`<button class="btn sm${SET.q===k?' pri':''}" data-set="q:${k}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Ses</span><button class="btn sm" data-set="sound">${SET.sound?'Açık':'Kapalı'}</button></div>
  <div class="li"><span>Ganimet filtresi</span><div class="row">${[['0','Hepsi'],['1','Büyülü+'],['2','Nadir+']].map(([k,n])=>`<button class="btn sm${(SET.filt||0)==+k?' pri':''}" data-set="filt:${k}">${n}</button>`).join('')}</div></div>
  <div class="li"><span>Kumanda titreşimi</span><button class="btn sm" data-set="rumble">${SET.rumble===false?'Kapalı':'Açık'}</button></div>

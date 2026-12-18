@@ -38,14 +38,20 @@ MAP114.cur={x:P.x,z:P.z}
 MAP114.el.classList.add('on')
 MAP114.el.classList.toggle('pad',!!MAP114.pad)
 document.body.classList.add('map114')
- const sz=Math.round(Math.min(innerWidth*.9,innerHeight*.78,560)),dpr=Math.min(2,devicePixelRatio||1)
-MAP114.cv.style.width=MAP114.cv.style.height=sz+'px'
-MAP114.cv.width=MAP114.cv.height=Math.round(sz*dpr)
-mapDraw114()
 try{const t=MAP114.el.querySelector('.m114t')
 t.innerHTML=typeof tkRows115==='function'?tkRows115().h:''}catch(e){}
+mapSize114()
+mapDraw114()
 try{sfx('ui_open')}catch(e){}
 }
+function mapSize114(){
+ const cv=MAP114.cv
+ const px=Math.max(1,Math.round(cv.getBoundingClientRect().width*Math.min(2,devicePixelRatio||1)))
+ if(cv.width===px&&cv.height===px)return false
+ cv.width=cv.height=px
+ return true
+}
+addEventListener('resize',()=>{if(MAP114.on&&mapSize114())mapDraw114()})
 function mapClose114(){if(!MAP114.on)return
 MAP114.on=false
 MAP114.el.classList.remove('on')

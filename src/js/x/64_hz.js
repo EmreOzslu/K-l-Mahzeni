@@ -10,12 +10,12 @@
 const HZ64={disp:60,d:[],tgt:60,low:0,fall:0,tryT:0,last:0,meas:0};
 try{if(!navigator.webdriver&&!/[?&]dbg\b/.test(location.search))renderer.debug.checkShaderErrors=false;}catch(e){}
 function hzPick64(){const s=SET.hz64||'oto';let t;
- if(SET.bat||SET.bat14||HZ64.fall>=2)t=60;else if(s==='oto')t=(LOW||HZ64.disp<85)?60:HZ64.disp;else t=+s||60;
+ if(SET.bat||SET.bat14||HZ64.fall>=2)t=60;else if(s==='oto')t=(LOW||HZ64.disp<(typeof auto474==='function'&&auto474()?70:85))?60:HZ64.disp;else t=+s||60;
  if(t!==HZ64.tgt){HZ64.tgt=t;HZ64.low=0;}FGOV.hz=HZ64.tgt;FGOV.next=0;}
 /* ham rAF aralıkları: kare sınırlayıcının dışında, en dış sarmalayıcıda */
 {const _l=loop;loop=function(now){const d=now-HZ64.last;HZ64.last=now;
   if(HZ64.meas<90&&d>4&&d<40){HZ64.d.push(d);if(++HZ64.meas===90){const a=HZ64.d.sort((x,y)=>x-y),m=a[45],hz=1000/m;
-    HZ64.disp=hz>=135?144:hz>=110?120:hz>=85?90:60;HZ64.d=[];hzPick64();}}
+    HZ64.disp=hz>=135?144:hz>=110?120:hz>=85?90:(hz>=70&&typeof auto474==='function'&&auto474()?Math.round(hz):60);HZ64.d=[];hzPick64();}}
   return _l.apply(this,arguments);};}
 /* hedef tutmuyorsa 60'a in (kalite korunur); Oto'da sonra bir kez daha dene */
 setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden)return;const now=performance.now();if(now<FGOV.grace||!FGOV.hz)return;
@@ -28,7 +28,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){HZ64.meas
 /* Ayarlar → Oyun: kare hızı hedefi */
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL!=='set')return r;const b=$('#pBody');if(!b||b.querySelector('.hz64'))return r;
  const d=document.createElement('div');d.className='clw hz64';d.dataset.t14='oyun';const O=[['oto','Oto'],['60','60'],['90','90'],['120','120']];
- const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef · GPU: ${esc((HZ64.gpu||'?').replace(/ANGLE \(|\)$/g,'').slice(0,60))}. Oto = ekran 90+ Hz ise onun hızını dener; tutturamazsa ya da kalite kademesi inerse görüntüden önce hızı bırakıp 60'a döner (en çok 2 deneme).</small>`;};
+ const f=()=>{const s=SET.hz64||'oto';return `Kare hızı hedefi ${O.map(([k,l])=>`<button type="button" class="btn sm${s===k?' pri':''}" data-hz="${k}">${l}</button>`).join(' ')}<small style="display:block;color:#8a7a5a">Ekran ${HZ64.disp} Hz · şu an ${FGOV.hz||60} FPS hedef · GPU: ${esc((HZ64.gpu||'?').replace(/ANGLE \(|\)$/g,'').slice(0,60))}. Oto = desteklenen yüksek yenilemede ekranın hızını dener; tutturamazsa ya da kalite kademesi inerse görüntüden önce hızı bırakıp 60'a döner (en çok 2 deneme).</small>`;};
  d.innerHTML=f();d.onclick=ev=>{const t=ev.target.closest('[data-hz]');if(!t)return;SET.hz64=t.dataset.hz;saveSet();HZ64.fall=0;HZ64.tgt=0;hzPick64();d.innerHTML=f();};
  const p=b.querySelector('.bat14');if(p)p.after(d);else{const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}}catch(e){}return r;};}
 /* ===== tek geçişli çift yüz ·

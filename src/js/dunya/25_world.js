@@ -110,8 +110,10 @@ XTICK.push(dt=>{if(!Z||!Z.world)return;const z=Z;WT.t+=dt;WT.sp-=dt;
   if(chance(.08+(night?.06:0))){const fp=freeSpot(z,x,y);const e=spawnEnemy(z,main,fp.x,fp.z,2,{});if(e)e.name='Gezgin '+e.name;}break;}});
 /* gece-gündüz (8 dk döngü) + ateşböcekleri + kuşlar */
 const BIRDS=[];
+/* Optimizasyon: gece-gündüz rengi her karede iki yeni THREE.Color kuruyordu; aynı iki renk nesnesi yeniden kullanılır. */
+const WTC25={d:new THREE.Color(),n:new THREE.Color(0x060a18)};
 XTICK.push(dt=>{if(!Z||!Z.world)return;const ph=(WT.t%480)/480;const n=clamp((Math.cos(ph*6.283)+.2)/1.2,0,1);WT.night=n;const A=ACTS[2];
- hemi.intensity=A.hemi[2]*lerp(1.15,.42,n);const day=new THREE.Color(A.fog),nt=new THREE.Color(0x060a18);const c=day.lerp(nt,n*.85);scene.fog.color.copy(c);scene.background.copy(c);
+ hemi.intensity=A.hemi[2]*lerp(1.15,.42,n);const c=WTC25.d.set(A.fog).lerp(WTC25.n,n*.85);scene.fog.color.copy(c);scene.background.copy(c);
  if(n>.5&&chance(dt*8))PA.emit(P.x+R(-9,9),R(.4,1.6),P.z+R(-9,9),R(-.3,.3),R(-.1,.2),R(-.3,.3),2.2,.07,[[.8,1,.3],[1,.9,.4]],0,1,0);
  if(BIRDS.length<3&&chance(dt*.2)&&n<.6){const g=new THREE.Group();const m=new THREE.MeshBasicMaterial({color:0x101010,side:THREE.DoubleSide});for(let i=0;i<RI(4,7);i++){const b=new THREE.Mesh(new THREE.PlaneGeometry(.35,.12),m);b.position.set(R(-2,2),R(-.4,.4),R(-2,2));g.add(b);}
   const a=R(0,6.28);g.position.set(P.x-Math.cos(a)*30,R(5,8),P.z-Math.sin(a)*30);Z.group.add(g);BIRDS.push({g,vx:Math.cos(a)*6,vz:Math.sin(a)*6,t:0,z:Z});}

@@ -1,4 +1,9 @@
 'use strict';
+// acorn kurulu değilse node'un kendi kopyasıyla yeniden çalış (CI'da ve temiz kopyada kırılmasın).
+{let ok=true;try{require.resolve('acorn');}catch(_){ok=false;}
+ if(!ok&&!process.execArgv.includes('--expose-internals')){
+  const r=require('node:child_process').spawnSync(process.execPath,['--expose-internals',...process.execArgv,__filename,...process.argv.slice(2)],{stdio:'inherit'});
+  process.exit(r.status==null?1:r.status);}}
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {previewDamage,previewEhp}=require('../lib/combat_preview.cjs');
 const {parse}=require('../combat_wrap_audit.cjs');

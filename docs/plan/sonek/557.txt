@@ -1,0 +1,3 @@
+dal: claude/el-yapimi-mahzen
+tarih: 2026-12-14
+modül: src/js/x/557_el_mahzen.js

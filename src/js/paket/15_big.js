@@ -17,12 +17,12 @@ XP.codex={t:'Kodeks',tabs:[['c','Karakter'],['p','Yol'],['s','Sistemler'],['b','
  if(t==='s')return `<div class="xsys">${SYSL.map(s=>`<div><i>${s[0]}</i><b>${esc(s[1])}</b><small>${esc(s[2])}</small>${s[3]?`<button class="btn sm" data-guide="${s[3]}">Yol göster</button>`:''}</div>`).join('')}</div>`;
  if(t==='b'){const ks=Object.keys(P.bk).sort((a,b)=>P.bk[b]-P.bk[a]);return ks.length?`<div class="xbst">${ks.map(k=>{const d=ENEMY[k]||BOSS[k]||{};return `<div><b>${esc(d.n||k)}</b><small>${P.bk[k]} öldürüldü · ${({fire:'Ateş',cold:'Buz',light:'Şimşek',phys:'Fiziksel'})[d.el]||'—'} saldırı${d.res?' · direnç: '+Object.keys(d.res).map(r=>r+' %'+d.res[r]).join(', '):''}</small></div>`;}).join('')}</div>`:'<p class="xnote">Henüz kayıt yok.</p>';}
  return storyHTML();},
- bind(B){B.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{const it=TOWN.inter.find(i=>i.kind===b.dataset.guide);if(!it)return;GUIDE={x:it.x,z:it.z};closePanel();msg('Haritada ok gösteriliyor'+(Z!==TOWN?' · kasabaya dön':''));});bindPath(B);}};
-{const _mx=mmX;mmX=function(ox,oy,s){_mx(ox,oy,s);if(GUIDE&&Z===TOWN){const X=ox+GUIDE.x*s,Y=oy+GUIDE.z*s,dx=X-100,dy=Y-100,d=Math.hypot(dx,dy);if(d<3){GUIDE=null;return;}const k=Math.min(1,80/d);mmc.save();mmc.translate(100+dx*k,100+dy*k);mmc.rotate(Math.atan2(dy,dx));mmc.fillStyle='#ffd060';mmc.strokeStyle='#000';mmc.beginPath();mmc.moveTo(9,0);mmc.lineTo(-6,-6);mmc.lineTo(-6,6);mmc.closePath();mmc.fill();mmc.stroke();mmc.restore();}};}
+ bind(B){B.querySelectorAll('[data-guide]').forEach(b=>b.onclick=()=>{const it=TOWN.inter.find(i=>i.kind===b.dataset.guide);if(!it)return;GUIDE={x:it.x,z:it.z};closePanel();msg(T16('Mini haritada noktalı rota','Dotted route on the minimap')+(Z!==TOWN?T16(' · kasabaya dön',' · return to town'):''));});bindPath(B);}};
+
 addEventListener('keydown',e=>{if(MODE!=='play'||e.repeat)return;const t=e.target;if(t&&/INPUT|TEXTAREA/.test(t.tagName))return;if(e.key==='c'||e.key==='C'){if(PANEL==='x'&&XK==='codex')closePanel();else openX('codex','c');}});
 (function(){const b=document.createElement('button');b.id='bCodex';b.className='xdia';b.innerHTML='❧';b.title='Kodeks (C)';b.onclick=()=>openX('codex','c');$('#hud').appendChild(b);})();
 {let hold=0;XTICK.push(dt=>{try{const g=padGet();if(!g)return;const b=g.buttons[9]&&g.buttons[9].pressed;hold=b?hold+dt:0;if(hold>.6&&hold<.6+dt*1.5){openX('codex','c');}}catch(e){}});}
-{const _kb=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kb(e,s,i);if(!e||w)return;X1();const k=e.boss?ACTS[Z.act].boss:e.t;if(k&&k!=='kulsutun')P.bk[k]=(P.bk[k]||0)+1;};}
+/* 15_big:25 bestiary kill sayacı 527 ON.add('kill') ile taşındı */
 
 /* ===================== 2) ENVANTER: karşılaştırma, puan, filtre, düşme kartı ===================== */
 const CMP={c:{},sig:''};
@@ -54,7 +54,7 @@ function finisher(e,s){e.hp=0;hitstop(.22);camPunch(Math.sin(P.face),Math.cos(P.
  const el=$('#cmbfx');if(el){el.innerHTML='<b style="color:#ff5a3a">İNFAZ</b>';el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}killEnemy(e,s);stat('finish');}
 XTICK.push(dt=>{if(!inDungeon())return;for(const e of Z.enemies){if(e.lift>0&&e.rig){e.lift-=dt;e.rig.root.position.y=Math.max(0,Math.sin((1-e.lift/.35)*Math.PI)*.7);}
   if(!e.dead&&!e.boss&&e.rar>=2&&e.hp<e.max*.1&&e.hp>0&&chance(dt*8))PA.emit(e.x,2.4,e.z,0,.3,0,.4,.25,[[1,.2,.1]],0,1,0);}});
-{const _kd=killEnemy;killEnemy=function(e,s,info){const w=e&&e.dead;_kd(e,s,info);if(!e||w||!e.rig)return;try{deathStyle(e);}catch(x){}};}
+/* 15_big:57 deathStyle 527 ON.add('kill') ile taşındı */
 function deathStyle(e){const el=e.lastEl||'phys',x=e.x,z=e.z;const over=e.hp<-e.max*2;
  const tint=c=>e.rig.root.traverse(m=>{if(m.material&&m.material.color){m.material=m.material.clone();m.material.color.setHex(c);if(m.material.emissive)m.material.emissive.setHex(0);}});
  if(el==='fire'){tint(0x1a1210);for(let i=0;i<qn(16);i++)PA.emit(x+R(-.4,.4),R(.3,1.6),z+R(-.4,.4),R(-.5,.5),R(.5,2),R(-.5,.5),R(.6,1.2),R(.06,.12),[[1,.45,.1],[1,.7,.2]],-.4,1,0);}
@@ -143,7 +143,7 @@ function seasonId(){const d=new Date();return d.getFullYear()+'-'+(Math.floor(d.
 const STRACK=Array.from({length:40},(_,i)=>{const t=i%5;return t===4?{n:'Sezon sandığı',chest418:1,f:()=>{for(let k=0;k<2;k++)dropItem(makeGear(P.lvl+2,3),P.x+R(-1,1),P.z+1);}}:t===0?{n:'Altın',f:()=>{P.gold+=Math.round(400*(1+P.lvl*.6));}}:t===1?{n:'3 para birimi',f:()=>{for(let k=0;k<3;k++)dropCur(rollCurrency(),P.x,P.z+1);}}:t===2?{n:'50 ruh kırıntısı',f:()=>{P.shards+=50;}}:{n:'Rün taşı',f:()=>{const k=pick(Object.keys(RSTONE));P.rst[k]=(P.rst[k]||0)+1;}};});
 STRACK[39]={n:'Sezon unvanı «Kül Sezonu» + mitik parça ×10',f:()=>{P.cos.un['t:Kül Sezonu']=1;P.mparts+=10;}};
 function seasPts(n){X1();if(P.seas.id!==seasonId())P.seas={id:seasonId(),pts:0,cl:{}};P.seas.pts+=n;}
-{const _kS=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kS(e,s,i);if(!e||w)return;seasPts(e.boss?60:e.rar>=2?4:1);if(inDungeon()&&chance(e.rar>=2?.5:.06)){P.shards=(P.shards||0)+(e.rar>=2?3:1);}};}
+/* 15_big:146 sezon puanı 527 ON.add('kill') ile taşındı */
 {const _qr=qReward;qReward=function(q){_qr(q);seasPts(80);};}
 XP.seas={t:'Sezon',tabs:[['y','Sezon Yolu'],['m','Kırıntı Tüccarı']],html(){X1();seasPts(0);const lv=Math.floor(P.seas.pts/150),pr=P.seas.pts%150;
  if((PTAB||'y')==='y')return `<div class="xsh"><b>Sezon ${esc(P.seas.id)}</b><span>Seviye ${Math.min(40,lv)} / 40</span><div class="xqb"><i style="width:${pr/150*100}%"></i></div><small>Puan: öldürme, elit, patron ve görevlerden. Sezon bitince yol sıfırlanır; kozmetikler kalır.</small></div>
@@ -155,7 +155,7 @@ XP.seas={t:'Sezon',tabs:[['y','Sezon Yolu'],['m','Kırıntı Tüccarı']],html()
 /* ===================== 10) ZANAAT 2.0 — EFSUN MASASI ===================== */
 const GEMT={yakut:{n:'Yakut',c:'#e0303a',st:'lifeP',v:4,d:'can'},kehribar:{n:'Kehribar',c:'#ff9a2a',st:'allMore',v:3,d:'hasar'},safir:{n:'Safir',c:'#3a7aff',st:'allRes',v:4,d:'direnç'},zumrut:{n:'Zümrüt',c:'#3ad070',st:'crit',v:1.5,d:'kritik'}};
 function gemGive(t,l){X1();t=t||pick(Object.keys(GEMT));l=l||1;const k=t+l;P.gems[k]=(P.gems[k]||0)+1;msg(`<b style="color:${GEMT[t].c}">◆ ${GEMT[t].n} ${l}</b> kazandın`);}
-{const _kg=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kg(e,s,i);if(!e||w||guestNet())return;if(inDungeon()&&chance(e.boss?1:e.rar>=2?.1:.006))gemGive();};}
+/* 15_big:158 mücevher düşüşü 527 ON.add('kill') ile taşındı */
 XSTAT.push(add=>{for(const sl in P.eq){const it=P.eq[sl];if(!it||!it.sock)continue;for(const g of it.sock){if(!g)continue;const G=GEMT[g.t];add(G.st,G.v*g.l);}}});
 {const _sv=salvage;salvage=function(it){const leg=it&&it.kind==='gear'&&it.rar>=3&&!it.lock;_sv(it);if(leg&&chance(it.rar===4?.12:.06)){X1();P.mparts++;msg(`<b style="color:#3dffd0">✦ Mitik parça</b> (${P.mparts}/50)`);sfx('curr_x');}};}
 let ENS=null;

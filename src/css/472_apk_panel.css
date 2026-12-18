@@ -1,0 +1,17 @@
+html.native-apk472 body #xtip,
+/* 591: #reh96 burada değil; ilk kattaki rehber adımları (saldır, bekçi, sandık, portal) mahzende görünür kalır */
+html body.dun60 :is(#xtip,#tut25) { display:none!important; }
+#res6 { display:none!important; }
+html body #banner.show[data-note230].compact-marker472 { scale:.6!important; transform-origin:top right; }
+html body #cmbfx > b.compact-marker472 { scale:.42!important; }
+html body #hud #ctx.compact-marker472 {
+ background:none!important;border-color:transparent!important;box-shadow:none!important;
+}
+html body #hud #ctx.compact-marker472::after {
+ content:"";position:absolute;inset:19%;margin:0;
+ background:radial-gradient(circle at 38% 30%, #2c2218ef, #100d0bef)!important;
+ border:1px solid var(--brs1,#B89B6A);border-radius:3px;opacity:1!important;
+ animation:none!important;transform:none!important;box-shadow:0 2px 9px #0008;
+ pointer-events:none;z-index:0;
+}
+html body #hud #ctx.compact-marker472 :is(.ic146,.key146) { scale:.6;z-index:1; }

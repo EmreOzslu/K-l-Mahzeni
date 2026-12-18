@@ -1,11 +1,12 @@
 /* ================= KOLLA HER ŞEY =================
    her pencere/panel/seçim ekranı D-pad + analogla gezilir · ✕ seç · ○ geri/kapat · START basılı tut: Komuta Menüsü (bütün işlevler) */
 const OV_IDS=['#cmdO','#kmnew','#rcO','#slotO','#boonO','#deadO','#createO','#startO'];
-const OV_SKIP=new Set(['panel','hud','sabar','padbar','padhint','vcur','tip','xhud','grain','dlg','kmver','sarad','minimap','mm']);
+const OV_SKIP=new Set(['panel','rest457','hud','sabar','padbar','padhint','vcur','tip','xhud','grain','dlg','kmver','sarad','minimap','mm']);
 function ovVisible(el){if(!el||el.classList.contains('hide'))return false;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return false;const r=el.getBoundingClientRect();return r.width>40&&r.height>40;}
 let OVC={t:0,el:null};
 function padOverlay(){const now=performance.now();if(now-OVC.t<120)return OVC.el&&document.body.contains(OVC.el)?OVC.el:null;OVC.t=now;let found=null;
  for(const id of OV_IDS){const e=$(id);if(e&&ovVisible(e)&&e.querySelector('button,[data-door],[data-sl],[data-bc]')){found=e;break;}}
+ if(!found&&!PANEL){const rest=$('#rest457');if(rest?.classList.contains('on'))found=rest;}
  if(!found){const vw=innerWidth*innerHeight;for(const e of document.body.children){if(OV_SKIP.has(e.id)||e.tagName==='CANVAS'||e.tagName==='SCRIPT')continue;const cs=getComputedStyle(e);if(cs.position!=='fixed'&&cs.position!=='absolute')continue;if(!ovVisible(e))continue;const r=e.getBoundingClientRect();if(r.width*r.height<vw*.12)continue;if(!e.querySelector('button,[data-door],input,select'))continue;if((+cs.zIndex||0)<15)continue;found=e;}}
  OVC.el=found;return found;}
 function navCands(root){const sel='button,a[href],input,select,textarea,[data-node],.ic5[data-i],.ic5[data-eq],[role=button],[tabindex]:not([tabindex="-1"]),[data-door],[data-sl],[data-bc]';const L=[...root.querySelectorAll(sel)];
@@ -21,6 +22,7 @@ function navCands(root){const sel='button,a[href],input,select,textarea,[data-no
  _pc();OVC.t=0;};}
 /* geri: kapat düğmesi → yoksa bilinen kapatma */
 function padBack(){const ov=padOverlay();if(!ov)return;sfx('ui_close');
+ if(ov.id==='rest457'){if(PANEL)closePanel();else DIN457.rise(false);OVC={t:0,el:null};if(PFE){PFE.classList.remove('pfoc');PFE=null;}return;}
  const btns=[...ov.querySelectorAll('button,[data-sl="x"]')];const cl=btns.find(b=>/^(✕|×|x|kapat|geri|iptal|vazgeç|tamam|mahzene in|devam)$/i.test((b.textContent||'').trim())||b.matches('.x,.close,.cls,[data-close],[data-sl="x"],#kmnewok,[aria-label="Kapat"]'));
  if(ov.id==='rcO'){if(ov.querySelector('[data-door]')){msg('Bir kapı seç (✕)');return;}modalClose();BOON_OPEN=false;}
  else if(ov.id==='boonO'||ov.id==='deadO'||ov.id==='createO'||ov.id==='startO'){if(ov.id==='createO'&&typeof backToTitle==='function')backToTitle();return;}

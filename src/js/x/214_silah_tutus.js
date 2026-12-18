@@ -143,9 +143,16 @@ let basicGrip267=()=>{};
   arrow.visible=false;arrow.frustumCulled=false;w.add(arrow);
   return w.string214={a,x,z,drawn:false,arrow,line};
  }
+ // 224'ün yayları kirişi kendisi kurar (ok ve çizgi alanı yok): eksik ok bir kez eklenir.
+ function fill298(w,s){
+  arrowMat298||=new THREE.MeshBasicMaterial({color:0xd9c5a0});
+  const arrow=new THREE.Mesh(RG.box,arrowMat298.clone());arrow.scale.set(.013,.013,.69);
+  arrow.visible=false;arrow.frustumCulled=false;w.add(arrow);
+  s.arrow=arrow;s.line||=w.getObjectByName('kiris224')||null;return s;
+ }
  function resetBow298(s){
   if(!s)return;
-  s.arrow.visible=false;
+  if(s.arrow)s.arrow.visible=false;
   if(s.drawn){s.a.setXYZ(1,s.x,0,s.z);s.a.needsUpdate=true;s.drawn=false;}
  }
  function bow214(r,w,R,L){
@@ -161,8 +168,8 @@ let basicGrip267=()=>{};
     if(BW79.b===stock)BW79.s1.visible=BW79.s2.visible=BW79.arrow.visible=false;
    }
    s=string214(w,model||stockTip298);
-  }
-  s.line.visible=true;
+  }else if(!s.arrow)fill298(w,s);
+  if(s.line)s.line.visible=true;
   const staged=BOW341.ok(r,P),tagged=SKILLPOSE279.release(P.cls,P.actSk);
   const act=P.act&&P.actDur>0&&(staged||(tagged??shootAct10(P.act)));
   if(!act||P.hurt>.24||P.ail?.frozen||P.dashS||P.leap||SET.nf12||KOR182.reduce.matches){resetBow298(s);wrist(L,w,true);return;}
@@ -325,7 +332,8 @@ let basicGrip267=()=>{};
   const cord=r?.weapon?.string214;
   if(cord&&(!P?.act||P.rig!==r||MODE!=='play'||Z?.kind!=='dungeon'||P.dead||P.riding||P.jump||P.roll>0||r.roll10))resetBow298(cord);
   if(!P||P.rig!==r||MODE!=='play'||(Z?.kind!=='dungeon'&&Z?.kind!=='town')||!P.eq?.weapon||P.dead||P.riding||P.jump||P.roll>0||r.roll10)return result;
-  const spear=P.cls==='rahibe'&&r.wm10==='spear',cross=P.cls==='arbalet'&&r.wm10==='xbow';
+  // Şövalye mızrağı da iki elle (kalkan takılı değilse), rahibe mızrağıyla aynı destek noktası.
+  const spear=(P.cls==='rahibe'||P.cls==='sovalye'&&!r.shield?.visible)&&r.wm10==='spear',cross=P.cls==='arbalet'&&r.wm10==='xbow';
   const m=r.wm10,knight=P.cls==='sovalye'&&(m==='great'||m==='axe'||m==='hammer');
   const named=EPIC266.hand(r),heavy=named!==null||knight||(P.cls==='rahip'&&m==='scythe');
   if(heavy&&(r.shield?.visible||r.book2?.visible||r.weaponL10?.visible))return result;
@@ -343,6 +351,8 @@ let basicGrip267=()=>{};
   if(bow){if(W.parent===r.handL)bow214(r,W,R,L);return result;}
   wrist(R,W,false);
   if(m==='blades')wrist(L,r.weaponL10,false);
+  // Cadının çifte değneğinde ikinci değnek de avuç eksenine otursun.
+  if(r.weaponL498?.visible&&r.weaponL498.parent===r.handL)wrist(L,r.weaponL498,false);
   if(heavy||spear)wrist(L,W,false,true);
   if(!spear&&!cross&&!heavy||W.parent!==r.handR)return result;
   const t=P.act&&P.actDur>0?clamp(P.actT/P.actDur,0,1):0;

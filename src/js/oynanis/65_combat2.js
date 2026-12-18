@@ -21,7 +21,6 @@ const OFK={v:0,btn:null};
 function ofkAdd(n){if(P.buff.ofke>0||P.lvl<32)return;OFK.v=Math.min(100,OFK.v+n);}
 {const _dh=dealHit;dealHit=function(e,s,m,o){const h0=e&&e.hp;const r=_dh.apply(this,arguments);try{if(e&&h0>e.hp&&!(s&&s.cosm))ofkAdd(Math.min(2,(h0-e.hp)/(e.max||1)*6));}catch(x){}return r;};}
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,d,el,k){const h0=P.hp;const r=_eh.apply(this,arguments);try{if(P.hp<h0)ofkAdd((h0-P.hp)/ST.maxHp*60);}catch(e){}return r;};}
-{const _ke=killEnemy;killEnemy=function(e){const was=e&&!e.dead;const r=_ke.apply(this,arguments);try{if(was){if(P.buff.ofke>0)P.buff.ofke=Math.min(14,P.buff.ofke+.5);else ofkAdd(e.rar>=2?6:1.2);}}catch(x){}return r;};}
 function ofkGo(){if(OFK.v<100||P.dead||!Z||Z.kind==='town')return;OFK.v=0;buff('ofke',8,'ÖFKE','#ff4a2a');calcStats();sfx('roar');sfx('phase');shake(.9);hitstop(.12);ringFx(P.x,P.z,0xff4a2a,.5,7,.8);flashFx(P.x,1.4,P.z,0xff6a3a,3,.5);if(P.rig&&!P.rig.gm)vPlay(P.rig,'v_nara',.6,true);
  inv5Toast('ÖFKE','8 sn · saldırı hızı +%60, hasar +%25, her öldürme süreyi uzatır','#ff4a2a');try{cam.zoomT=.88;setTimeout(()=>{cam.zoomT=1;},500);}catch(e){}}
 addEventListener('keydown',e=>{if(MODE==='play'&&!e.repeat&&e.code==='KeyR')ofkGo();});
@@ -35,14 +34,13 @@ let OFK5=-1;XTICK.push(dt=>{if(!P||!P.rig)return;const on=P.buff.ofke>0;const sx
 {let lastFight=0,wasNear=false;XTICK.push(dt=>{if(!Z||Z.kind==='town'||!P||P.dead||typeof FLW==='undefined')return;if(FLW.near){wasNear=true;lastFight=performance.now();return;}
  if(wasNear&&performance.now()-lastFight>1200){wasNear=false;P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.06);document.body.classList.add('breath5');setTimeout(()=>document.body.classList.remove('breath5'),1800);try{for(const o of Z.ground||[])if(o.kind==='item'&&o.g)flashFx(o.x,.6,o.z,0xfff0c0,.6,.4);}catch(e){}
   try{if(DMG)DMG.gain.setTargetAtTime(.22,AU.ctx.currentTime,.3);setTimeout(()=>{try{if(!BMON&&dmusWant())DMG.gain.setTargetAtTime(.4,AU.ctx.currentTime,1);}catch(e){}},2200);}catch(e){}}});}
-/* 8) Element sesleri: vuruşa element katmanı */
-{let lt=0;const _dh=dealHit;dealHit=function(e,s,m,o){const r=_dh.apply(this,arguments);try{const now=performance.now();if(now-lt>90&&s&&s.sk&&(!o||!cue262.handled(s,o))){const el=s.sk.el;if(el==='fire'){sfx('fire');lt=now;}else if(el==='cold'){sfx('ice');lt=now;}else if(el==='light'){sfx('zap');lt=now;}}}catch(x){}return r;};}
+/* 8) Element sesleri 527 ON.add('hit') ile taşındı */
 /* ===== ÇAKIŞMA ÖNLEME ===== */
 /* büyük yazılar tek sırada: aynı anda en fazla 1 büyük ortalı yazı, diğerleri yukarı kayar */
 /* V7-39: üst üste dizme kaldırıldı; merkez-üst bildirimler x/142_zarif.js kuyruğunda tek tek çıkar */
 
-/* panel açıkken oyun duraklıyor: R ve ganimet şeridi panelin üstünde kalmasın */
-setInterval(()=>{const pan=!!PANEL;const b=document.getElementById('ofk5');if(b&&pan)b.style.display='none';const l=document.getElementById('lootlog');if(l)l.style.visibility=pan?'hidden':'';},150);
+/* panel açıkken ganimet şeridi panelin üstünde kalmasın (kirli-bayraklı; ofk5 zaten XTICK'te yönetilir) */
+{let _pan65=null;setInterval(()=>{const pan=!!PANEL;if(pan===_pan65)return;_pan65=pan;const l=document.getElementById('lootlog');if(l)l.style.visibility=pan?'hidden':'';},200);}
 /* ===== ÇANTA 2.0: nadirlik filtresi, sıralama, hızlı işlemler ===== */
 let BAGF=-1,BAGS='rar';
 {const _io=itabOk;itabOk=it=>{if(!_io(it))return false;if(BAGF<0||!it||it.kind!=='gear')return true;return BAGF===3?it.rar>=3:it.rar===BAGF;};}

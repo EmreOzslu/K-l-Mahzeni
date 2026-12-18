@@ -22,9 +22,9 @@ XSTAT.push(add=>{add('allMore',mir('dmg')*5);add('lifeP',mir('hp')*5);add('rares
 {const _dg3=dropGold;dropGold=function(n,x,z){return _dg3(n*(1+mir('gold')*.1),x,z);};}
 let DDLEFT=0;
 {const _pd2=playerDie;playerDie=function(){if(DDLEFT>0&&inDungeon()&&!P.dead){DDLEFT--;P.hp=ST.maxHp*.5;P.ifr=2.5;hitstop(.4);shake(.9);flashFx(P.x,1.2,P.z,0xff2040,5,.5);ringFx(P.x,P.z,0xff2040,.3,7,.8);const s=uS();if(s)hitArea(P.x,P.z,6,s,3,{kb:10});bigMsg('ÖLÜME MEYDAN OKUMA','#ff4060');sfx('myth');msg(`Kalan hak: ${DDLEFT}`);return;}_pd2();};}
-{const _sz3=switchZone;switchZone=function(z,pos){const from=Z;_sz3(z,pos);if(from===TOWN&&z&&z.kind==='dungeon'){DDLEFT=mir('dd');RUNHP=0;runStart();calcStats();}if(z===TOWN&&from&&from.kind==='dungeon')runEnd();};}
+{const _sz3=switchZone;switchZone=function(z,pos){const from=Z;_sz3(z,pos);if(from===TOWN&&z&&z.kind==='dungeon'){DDLEFT=mir('dd');RUNHP=0;calcStats();}};}
 
-{const _ef6=enterFloor;enterFloor=function(f,s){const b=Z;_ef6(f,s);if(Z!==b&&inDungeon()){P.kara=(P.kara||0)+2;doorOffer();RUN&&RUN.floors++;chaosFloor();barrels();if(chance(.12))after(2,()=>EV.charon(Z,Z.start.x+R(-3,3),Z.start.z+R(-3,3)));}};}
+{const _ef6=enterFloor;enterFloor=function(f,s){const b=Z;_ef6(f,s);if(Z!==b&&inDungeon()){P.kara=(P.kara||0)+2;doorOffer();chaosFloor();barrels();if(chance(.12))after(2,()=>EV.charon(Z,Z.start.x+R(-3,3),Z.start.z+R(-3,3)));}};}
 const KEEPS={smith:{n:'Örsten Kıvılcım',d:'+%15 zırh, +%5 hasar',st:{armP:15,allMore:5}},alch:{n:'Boş Şişe',d:'+%30 iksir etkisi, +%2 can yenileme',st:{flaskP:30,regen:20}},occ:{n:'Mühürlü Göz',d:'+%5 kritik şansı',st:{crit:5}},gam:{n:'Hileli Zar',d:'+%20 eşya nadirliği, +%15 altın',st:{rares:20}},stab:{n:'Nal Tılsımı',d:'+%12 hareket hızı',st:{move:12}}};
 XSTAT.push(add=>{const k=P.keep&&KEEPS[P.keep];if(k)for(const s in k.st)add(s,k.st[s]);});
 XP.mirror={t:'Gece Aynası',tabs:[['m','Ayna'],['k','Emanetler']],html(){X2();if((PTAB||'m')==='m')return `<div class="xsh"><b style="color:#b080ff">☾ Karanlık: ${P.kara}</b><small>Katlardan, elitlerden ve patronlardan kazanılır. Güçlendirmeler kalıcıdır.</small></div><div class="xmc">${Object.keys(MIRROR).map(k=>{const M2=MIRROR[k],l=mir(k),c=M2.c[l];return `<div class="xmcc"><b>${M2.n}</b><div class="xtl">${Array.from({length:M2.max},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</div><small>${M2.d}</small>${l>=M2.max?'<div class="xtm">TAMAM</div>':`<button class="btn${P.kara>=c?' pri':''}" data-mir="${k}" ${P.kara>=c?'':'disabled'}>☾ ${c}</button>`}</div>`;}).join('')}</div>`;
@@ -44,7 +44,7 @@ function godCall(){if(CALL<100||!inDungeon()||P.dead)return;CALL=0;const fams={}
  for(let i=0;i<5;i++)after(i*.12,()=>{ringFx(P.x,P.z,col,.4,3+i*2,.5);vSprite(P.x,1.5,P.z,'flare_01',col,4+i,.4);if(s){const s2=Object.assign({},s,{call:1});hitArea(P.x,P.z,3+i*1.6,s2,1.4,{kb:6});}});
  for(let i=0;i<qn(60);i++)PA.emit(P.x,1,P.z,R(-8,8),R(2,7),R(-8,8),R(.6,1.2),R(.12,.26),hexArr(col),-2,1,0);}
 addEventListener('keydown',e=>{if(MODE!=='play'||e.repeat)return;const k=e.key.toLowerCase();if(k==='y')godCall();else if(k==='v')castSpear();else if(k==='b')reinforce();});
-{let pv=[];XTICK.push(dt=>{try{const g=padGet();if(!g)return;const b=i=>g.buttons[i]&&g.buttons[i].pressed;if(b(4)&&b(5)&&!(pv[4]&&pv[5]))godCall();if(b(8)&&!pv[8]&&b(6))reinforce();pv=g.buttons.map(x=>x&&x.pressed);}catch(e){}});}
+{let pv=[];XTICK.push(dt=>{try{const g=padGet();if(!g)return;const b=i=>g.buttons[i]&&g.buttons[i].pressed;if(b(4)&&b(5)&&!(pv[4]&&pv[5]))godCall();if(b(8)&&!pv[8]&&b(6))reinforce();pv.length=g.buttons.length;for(let i=0;i<g.buttons.length;i++)pv[i]=!!(g.buttons[i]&&g.buttons[i].pressed);}catch(e){}});}
 function actBtns(){let w=$('#xact');if(!w){w=document.createElement('div');w.id='xact';w.innerHTML=`<button id="bCall" title="Tanrı Çağrısı (Y · L1+R1)"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="tr"/><circle cx="18" cy="18" r="15" class="fl"/></svg><b>✦</b><small>Y</small></button><button id="bSpear" title="Kül Mızrağı (V · R3)"><b>➶</b><small>V</small></button><button id="bReinf" title="Takviye (B)"><b>⚑</b><small>B</small></button>`;$('#hud').appendChild(w);$('#bCall').onclick=godCall;$('#bSpear').onclick=castSpear;$('#bReinf').onclick=reinforce;}
  const fl=w.querySelector('.fl');if(fl)fl.style.strokeDashoffset=String(94.2*(1-CALL/100));w.querySelector('#bCall').classList.toggle('rdy',CALL>=100);w.querySelector('#bSpear').classList.toggle('cd',!!SPEAR.out);w.querySelector('#bReinf').classList.toggle('cd',REIN.cd>0||!P.merc);w.classList.toggle('hide',!inDungeon());}
 
@@ -72,13 +72,6 @@ let RCH2=2,RCHT2=0;
 {const _dr=doRoll;doRoll=function(){const max=2+mir('dash');if(P.roll>0||P.dead)return;if(P.rollCd>0){if(RCH2<=0)return;P.rollCd=0;}if(RCH2<=0)return;const x0=P.x,z0=P.z;_dr();if(P.roll>0){RCH2--;RCHT2=1.2;after(.3,()=>{if(!inDungeon())return;const s=uS();if(!s)return;for(const e of Z.enemies){if(e.dead)continue;const d=distSeg(e.x,e.z,x0,z0,P.x,P.z);if(d<1.1)dealHit(e,Object.assign({},s,{call:1}),.35,{kb:2});}});}};}
 function distSeg(px,pz,ax,az,bx,bz){const vx=bx-ax,vz=bz-az,l=vx*vx+vz*vz||1;let t=((px-ax)*vx+(pz-az)*vz)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(px-(ax+vx*t),pz-(az+vz*t));}
 XTICK.push(dt=>{const max=2+mir('dash');if(RCH2<max){RCHT2-=dt;if(RCHT2<=0){RCH2++;RCHT2=1.2;}}});
-
-/* ===== 8) KOŞU ÖZETİ ===== */
-let RUN=null;
-function runStart(){RUN={t0:performance.now(),k0:P.stt.kills||0,g0:P.gold,f0:P.maxFloor,floors:0,best:null};}
-{const _di3=dropItem;dropItem=function(it,x,z){if(RUN&&it&&it.kind==='gear'&&(!RUN.best||it.rar>RUN.best.rar))RUN.best=it;return _di3(it,x,z);};}
-function runEnd(){if(!RUN||RUN.floors<1){RUN=null;return;}const r=RUN;RUN=null;const tm=(performance.now()-r.t0)/1000;const k=(P.stt.kills||0)-r.k0;const g=P.gold-r.g0;
- after(1.2,()=>modal(`<div class="rcw xrun2"><small>KOŞU ÖZETİ</small><h3>${r.floors} kat · ${fmtT(tm)}</h3><div class="xrg"><div><b>${k}</b><small>öldürme</small></div><div><b>${g>=0?'+':''}${fmtN(g)}</b><small>altın</small></div><div><b>${fmtN(P.dpsBest||0)}</b><small>DPS rekoru</small></div><div><b>${activeBoons().length}</b><small>ruh kartı</small></div></div>${r.best?`<div class="xrb2"><small>En iyi ganimet</small><b class="${rarCls(r.best)}">${esc(labelText(r.best))}</b></div>`:''}<button class="btn pri" data-rx="1">Devam</button></div>`,o=>o.querySelector('[data-rx]').onclick=modalClose));}
 
 /* ===== 9) ELİT AFFIX'LERİ ===== */
 const AFX={hiz:{n:'Hızlı',c:'#9fe07a'},kalkan:{n:'Kalkanlı',c:'#7fd8ff'},ates:{n:'Ateş İzli',c:'#ff6a20'},isin:{n:'Işınlanan',c:'#c070ff'},cagir:{n:'Çağırıcı',c:'#c8b090'},patla:{n:'Patlayan',c:'#ffb040'},dev:{n:'Dev',c:'#ff5a5a'}};

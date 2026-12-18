@@ -49,7 +49,7 @@ function glObj76(it,z){if(it._g76!==undefined)return it._g76;let o=it.g||null;
  it._g76=H;return H;}
 function glSet76(H,v){for(const h of H)h.visible=v;}
 XTICK.push(()=>{if(!P||!Z||MODE!=='play')return;const now=performance.now();
- if(GL76.mat)GL76.mat.uniforms.op.value=.22+.2*(.5+.5*Math.sin(now*.0028));
+ if(GL76.mat)GL76.mat.uniforms.op.value=1.2*(.22+.2*(.5+.5*Math.sin(now*.0028)));
  if(now<GL76.t)return;GL76.t=now+250;const L=Z.inter||[];const near=[];
  for(const it of L){if(!it||it.used||it.hidden)continue;const d=(it.x-P.x)*(it.x-P.x)+(it.z-P.z)*(it.z-P.z);if(d<36)near.push([d,it]);}
  near.sort((a,b)=>a[0]-b[0]);const want=near.slice(0,2).map(n=>n[1]);

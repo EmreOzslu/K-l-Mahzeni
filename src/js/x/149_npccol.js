@@ -93,7 +93,7 @@ function tpSnd149(kind){try{if(typeof auInit==='function')auInit();if(!AU.ctx||S
   if((P.tpCast>0&&!a)||(P.tpBack>0&&!b)){TP149.col=P.tpBack>0?0xffa040:0x3fe0cc;TP149.t=2.5;TP149.pulse=0;TP149.beam=tpBeam149(P.x,P.z,TP149.col,2.5,1);tpSnd149('cast');}
   else if(!(P.tpCast>0)&&!(P.tpBack>0)&&TP149.beam){TP149.beam.visible=false;TP149.beam=null;TP149.t=0;}return r;};}
 XTICK.push(dt=>{if(!TP149.t)return;const on=P.tpCast>0||P.tpBack>0;if(!on){if(TP149.beam){TP149.beam.visible=false;TP149.beam=null;}TP149.t=0;return;}
- dt=dt||.016;TP149.t=Math.max(0,TP149.t-dt);const k=1-TP149.t/2.5,C=new THREE.Color(TP149.col),c=[C.r,C.g,C.b],w=[1,1,1];
+ dt=dt||.016;TP149.t=Math.max(0,TP149.t-dt);const k=1-TP149.t/2.5,C=TP149.C||(TP149.C=new THREE.Color());C.set(TP149.col);const c=[C.r,C.g,C.b],w=TP149.W||(TP149.W=[1,1,1]);
  if(TP149.beam)TP149.beam.position.set(P.x,3.5,P.z);
  for(let i=0;i<2+(k*3|0);i++){const a=performance.now()*.006+i*2.1,r=.75-k*.35;PA.emit(P.x+Math.cos(a)*r,.15,P.z+Math.sin(a)*r,-Math.sin(a)*.9,2.2+k*2.5,Math.cos(a)*.9,.9,.09+k*.05,Math.random()<.3?w:c,-.5,1.5,0);}
  TP149.pulse-=dt;if(TP149.pulse<=0){TP149.pulse=.5-k*.3;ringFx(P.x,P.z,TP149.col,1.4,.4,.45,.07,.8);}});

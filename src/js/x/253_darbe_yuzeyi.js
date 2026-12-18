@@ -84,9 +84,9 @@ const surface265=(()=>{
    if(!quiet)play('ward');
    try{return mark('ward',e,o.fx??P.x,o.fz??P.z);}catch(_){return false;}
   },
-  absorb(src,broken){
+  absorb(src,broken,quiet=false){
    if(MODE!=='play'||Z?.kind!=='dungeon'||!(+SET.impact>0))return 0;
-   const id=broken?'shatter':'absorb',v=play(id);let visible=false;
+   const id=broken?'shatter':'absorb',v=quiet||play(id);let visible=false;
    try{visible=mark(id,P,src?.x??P.x,src?.z??P.z);}catch(_){}
    return (v?1:0)|(visible?2:0);
   }

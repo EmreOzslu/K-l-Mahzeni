@@ -73,6 +73,6 @@ function shareCard80(){try{const D=dpX17(),rk=rank17(D.all);const c=document.cre
  g.fillStyle='#A7A096';g.font='500 26px Inter, sans-serif';g.fillText(`${P.maxFloor||0} · ${P.sv80?(P.sv80.c===1?T76('c1'):T76('c2')):''}`,56,456);
  g.fillStyle='#4A9BA1';g.font='500 22px Inter, sans-serif';g.fillText('emreozslu.github.io/K-l-Mahzeni',56,556);
  c.toBlob(b=>{if(!b)return;const f=new File([b],'kul-mahzeni.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Kül Mahzeni'}).catch(()=>{});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Ashbelow'}).catch(()=>{});
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kul-mahzeni.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}});}catch(e){console.warn(e);}}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='npc'&&NPCK==='wp'&&PTAB==='rk'){const row=$('#pBody .rk17 .row');if(row&&!row.querySelector('[data-sh80]')){const b=document.createElement('button');b.className='btn';b.dataset.sh80='1';b.textContent=T76('share');b.onclick=shareCard80;row.appendChild(b);}}}catch(e){}return r;};}

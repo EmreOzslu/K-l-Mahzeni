@@ -22,7 +22,21 @@ const EL8=['Burası benim mezarım; seninki değil.','Kaçanları sayarım. Sen 
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&rar>=1&&!e.boss&&!e.nem&&!e.ally&&!e.duel7){const nm=pick(EN8a)+pick(EN8b);e.title8=pick(ET8);e.name=nm+', '+e.title8;if(rar>=2)e.line8=pick(EL8);}}catch(x){}return e;};}
 {const _ag=aggro;aggro=function(e){const was=e&&e.aggro;const r=_ag.apply(this,arguments);try{if(e&&!was&&e.line8&&!e.said8){e.said8=1;llPush(`☠ <b>${esc(e.name)}</b>: “${esc(e.line8)}”`);}}catch(x){}return r;};}
 /* ---- 3) BOSS GANİMETİ ÖNİZLEMESİ: boss kartında yalnızca o boss'un düşürdüğü eşsiz ---- */
-{const _bc=bossCard;bossCard=function(n,sub,col){const r=_bc.apply(this,arguments);try{const bu=Z&&BUNI.find(b=>b.boss===Z.act);if(bu){const d=$('#bossin');if(d){const x=document.createElement('div');x.className='bl8';const fx=bu.fx&&UEFF[bu.fx]?UEFF[bu.fx].d:'';x.innerHTML=`<small>YALNIZCA BU BOSS DÜŞÜRÜR</small><b>${esc(bu.name)}</b>${fx?`<em>${esc(fx)}</em>`:''}`;d.appendChild(x);}}}catch(e){}return r;};}
+{const _bc=bossCard;bossCard=function(n,sub,col,e){
+ const r=_bc.apply(this,arguments),z=Z,a=ACTS[z?.act];
+ // Wardens also fill bossE for the health bar. Only the story arena passes
+ // its actual enemy here; require the area boss definition, not the card text.
+ if(!z?.boss||z.lordArena||!realFloor(z)||!a||!e?.boss||e!==z.bossE||e.t!==a.boss||
+    e.guard||e.lord||e.mid||e.mapBoss||e.practice10||e.heart||e.wboss||e.sea)return r;
+ const bu=BUNI.find(b=>b.boss===z.act),d=$('#bossin');
+ if(bu&&d){
+  const x=document.createElement('div');x.className='bl8';
+  const fx=bu.fx&&UEFF[bu.fx]?UEFF[bu.fx].d:'';
+  x.innerHTML=`<small>${T16('YALNIZCA BU BOSS DÜŞÜRÜR','ONLY THIS BOSS DROPS IT')}</small><b>${esc(trItemName12(bu.name))}</b>${fx?`<em>${esc(fx)}</em>`:''}`;
+  d.appendChild(x);
+ }
+ return r;
+};}
 /* ---- 4) YANKI RUHLARI: hesabı olan oyuncuların öldüğü kat, diğer oyuncularda ruh olarak görünür ---- */
 const ECH8={cache:{},busy:0};
 async function echoPost8(msg){if(!accOn()||!accReady()||SET.echo7===false)return;try{const t=await accTok();const f={uid:{stringValue:ACC.uid},u:{stringValue:String(ACC.user||'?').slice(0,20)},c:{stringValue:P.cls},l:{integerValue:String(P.lvl)},f:{integerValue:String(Z.floor||1)},m:{stringValue:String(msg).slice(0,80)},t:{integerValue:String(Date.now())}};

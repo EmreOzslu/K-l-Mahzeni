@@ -32,7 +32,7 @@ import androidx.webkit.WebViewAssetLoader
 import android.webkit.WebViewClient
 
 /**
- * Kül Mahzeni — Android kabuğu.
+ * Ashbelow — Android kabuğu.
  * Oyun APK'nın içindeki assets/ klasöründen, gerçek bir https adresi gibi sunulur
  * (https://appassets.androidplatform.net/index.html) → modeller/dokular internetsiz yüklenir,
  * kayıtlar (localStorage) cihazda kalır. Online oda sistemi için internet kullanılır.
@@ -165,13 +165,61 @@ class MainActivity : AppCompatActivity() {
 
     private fun KeyEvent.isGamepadButton() = KeyEvent.isGamepadButton(keyCode)
 
+    private fun vibrator(): Vibrator? = try {
+        if (Build.VERSION.SDK_INT >= 31)
+            (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
+        else getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+    } catch (_: Exception) { null }
+
     inner class Bridge {
+        /** App/system locale order, not the WebView's potentially different Accept-Language. */
+        @JavascriptInterface
+        fun systemLocales(): String = resources.configuration.locales.toLanguageTags()
+
         @JavascriptInterface
         fun vibrate(ms: Long) {
             val v = if (Build.VERSION.SDK_INT >= 31)
                 (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
             else getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
             v.vibrate(VibrationEffect.createOneShot(ms.coerceIn(5, 600), VibrationEffect.DEFAULT_AMPLITUDE))
+        }
+
+        /** 590 · kısa, net dokunsal tık: t = tık, c = tuş, h = ağır. s = güç 0..1.
+         *  API 30+: sistemin hazır tık parçaları; 29: hazır etkiler; eski: genlikli kısa titreşim. */
+        @JavascriptInterface
+        fun haptic(kind: String, s: Double) {
+            try {
+                val v = vibrator() ?: return
+                if (!v.hasVibrator()) return
+                val k = s.coerceIn(0.0, 1.0).toFloat()
+                if (k <= 0f) return
+                if (Build.VERSION.SDK_INT >= 30) {
+                    val p = when (kind) {
+                        "h" -> if (Build.VERSION.SDK_INT >= 31) VibrationEffect.Composition.PRIMITIVE_THUD else VibrationEffect.Composition.PRIMITIVE_CLICK
+                        "c" -> VibrationEffect.Composition.PRIMITIVE_CLICK
+                        else -> VibrationEffect.Composition.PRIMITIVE_TICK
+                    }
+                    if (v.areAllPrimitivesSupported(p)) {
+                        v.vibrate(VibrationEffect.startComposition().addPrimitive(p, k).compose())
+                        return
+                    }
+                }
+                if (Build.VERSION.SDK_INT >= 29 && k >= .55f) {
+                    val e = when (kind) { "h" -> VibrationEffect.EFFECT_HEAVY_CLICK; "c" -> VibrationEffect.EFFECT_CLICK; else -> VibrationEffect.EFFECT_TICK }
+                    v.vibrate(VibrationEffect.createPredefined(e))
+                    return
+                }
+                val ms = when (kind) { "h" -> 32L; "c" -> 20L; else -> 12L }
+                val amp = if (v.hasAmplitudeControl()) (40 + 215 * k).toInt().coerceIn(1, 255) else VibrationEffect.DEFAULT_AMPLITUDE
+                v.vibrate(VibrationEffect.createOneShot(ms, amp))
+            } catch (_: Exception) {}
+        }
+
+        /** 590 · ayar ekranı için: titreşim motoru var mı. */
+        @JavascriptInterface
+        fun hapticCaps(): String {
+            val v = vibrator()
+            return if (v == null || !v.hasVibrator()) "" else if (Build.VERSION.SDK_INT >= 30) "comp" else if (Build.VERSION.SDK_INT >= 29) "pre" else "amp"
         }
 
         /** Mobil oyun yalnız yatay; eski web istemcilerinin port isteği de yataya düşer. */

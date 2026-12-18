@@ -27,7 +27,7 @@ function rotaNext260(){ROTA260.i++;const s=ROTA260_ST[ROTA260.i];
 ROTA260.cur=s.k;}
 {const _sh2=prfShow25;prfShow25=function(R){if(R&&ROTA260.on&&ROTA260.cur)R.stage=ROTA260.cur;return _sh2.apply(this,arguments);};}
 function rotaText260(){const S=ROTA260.st,ver=typeof KMVER!=='undefined'?KMVER:'?',t=new Date().toISOString();
- let s=`Kül Mahzeni ölçüm rotası · ${t.slice(0,16)} · KMVER ${ver}\n${navigator.userAgent.slice(0,120)}\n`;
+ let s=`Ashbelow ölçüm rotası · ${t.slice(0,16)} · KMVER ${ver}\n${navigator.userAgent.slice(0,120)}\n`;
  for(const R of S)s+=`\n== ${R.stage} ==\n`+prfText25(R);
  for(const R of S)s+='KMJSON '+JSON.stringify(Object.assign({},R,{rows:undefined,ver,w:innerWidth,h:innerHeight,t,rota:1}))+'\n';return s;}
 function rotaShow260(){const S=ROTA260.st;if(!S.length)return;const txt=rotaText260();

@@ -95,7 +95,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   return o;
  }
  /* Ambar: dalga ile birlikte kayan kavisli omurga, döşeme, kirişler ve yük. */
- const floor=[],cargo=[],holdSide=[];
+ const floor=[],cargo=[];
  const roomWidth=3.16,stern=-6.32,aft=4.04;
  for(let ix=-7;ix<=7;ix++){
   const cuts=[stern,-4.24,-1.80,.62,2.65,aft];
@@ -104,7 +104,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    const lo=cuts[iz],hi=cuts[iz+1];floor.push([ix*.42,-.063,(lo+hi)*.5,.413,.12,hi-lo-.018,0,0,0,stain()]);
   }
  }
- // The overhead camera sees a real envelope and lower planking, not a room on an infinite black plane.
+
  const outline=new T.Shape(),shapePoints=[];
  for(const n of [-1,1])for(let i=0;i<17;i++){
   const z=n*(i/16*14.60-7.30),w=(.13+3.39*Math.pow(Math.max(0,1-(z/7.43)**4),.46));
@@ -126,7 +126,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  inst(hold,box,hwood,bulk);inst(hold,box,oiled,stringers);
  for(const n of [-1,1]){
   const side=group(hold),slats=[],joints=[];
-  holdSide.push(side);
+
   for(let j=0;j<12;j++){
    const y=.13+j*.207,x=n*(2.29+.75*Math.sin(y*.65));
    slats.push([x,y,-1.12,.16,.208,10.3,0,0,-n*.24,stain()]);
@@ -137,7 +137,7 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   }
   inst(side,box,hwood,slats);inst(side,box,oiled,joints);
  }
- // Tavan çizilmez: oyundaki kesit kamera açısı için kiriş ve döşeme göz hizasını kapatmaz.
+ // Kıç yükü ve sancaktaki sandıklar.
  for(const [x,y,z,a] of [[-2.10,0,2.63,.81],[-2.59,0,.18,.91],[-2.28,0,-1.8,.84],[2.65,0,-.35,.95],[2.54,.95,-.32,.64],[-2,0,-5,.82],[2.1,0,-5.2,.85]])panel(cargo,x,y,z,a,a*.94,a*.83);
  inst(hold,box,hwood,floor);inst(hold,box,hwood,cargo);
  // The continuous stair uses the same trajectory as the actors. Eight open
@@ -157,11 +157,101 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  bx(stair,oiled,0,1.548,-2.18,1.48,.10,.56);
 
- const bunk=group(hold,-.76,0,1.05);
- bx(bunk,trim,0,.15,0,.85,.23,2.04);bx(bunk,quilt,0,.267,0,.82,.10,1.94);
- mesh(bunk,ball,linen,0,.32,.77,.351,.086,.24);
- for(const x of [-.33,.33])for(const z of [-.83,.83])bx(bunk,keel,x,.12,z,.14,.25,.13);
- const holdLight=lantern(hold,-1.70,1.37,-.55,1.14);
+ // Üst sahanlık. Kapı sağ menteşesinden dışarı açılır.
+ const portal=group(hold,.86,1.6,-5.38),door=group(portal,.78);
+ door.name='Güverte kapısı';
+ const battens=[],wall=[],joists=[];
+ for(let i=0;i<8;i++)battens.push([-.096-i*.194,1.09,0,.191,2.19,.09,0,0,0,stain()]);
+ inst(door,box,hwood,battens);
+ for(const y of [.21,1.1,1.99])bx(door,iron,-.77,y,.058,1.52,.079,.035);
+ mesh(door,ball,bronze,-1.32,1.1,.14,.077);
+ for(let i=0;i<19;i++){
+  wall.push([-2.29,-1.5+i*.21,0,2.99,.205,.16],[1.49,-1.5+i*.21,0,1.42,.205,.16]);
+ }
+ for(const n of [-1,1])bx(portal,oiled,n*.84,1.11,.09,.15,2.31,.27);
+ bx(portal,trim,0,2.29,.07,2.01,.19,.29);
+ inst(portal,box,hwood,wall);
+ for(const z of [-4.7,-3.2,-1.4,.46,2.5,3.85]){
+  joists.push([0,3.86,z,6,.24,.26]);
+  for(const n of [-1,1])joists.push([n*2.66,1.91,z,.19,3.85,.23],[n*2.13,3.26,z,.2,1.69,.22,0,0,n*.76]);
+ }
+ inst(hold,box,oiled,joists);
+ bx(hold,hwood,0,3.99,-.72,6.3,.13,9.65);
+ bx(hold,hwood,0,2.05,4.12,6.28,4.1,.12);
+ for(const n of [-1,1])bx(hold,hwood,n*2.94,3.14,-.72,.18,1.78,9.65);
+ const daylight=basic(0xfde4af,{toneMapped:false,fog:false});
+ bx(portal,daylight,0,1.12,-.87,3.2,2.6,.02);
+ const opening={value:0};
+ // Eğimli toz perdesi ve kirişlerin arasından döşemeye uzanan ışık.
+ const shafts=M(new T.ShaderMaterial({uniforms:{open:opening},transparent:true,depthWrite:false,
+  side:T.DoubleSide,blending:T.AdditiveBlending,
+  vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;uniform float open;
+   void main(){
+    float edge=smoothstep(.0,.17,v.x)*(1.-smoothstep(.75,1.,v.x));
+    float haze=.75+.15*sin(43.*v.x)+.10*sin(74.*v.x);
+    gl_FragColor=vec4(1.,.83,.56,open*edge*haze*pow(v.y,1.7)*.32);
+   }`}));
+ const lightFan=group(portal);
+ for(let i=0;i<4;i++){
+  const ray=mesh(lightFan,plate,shafts,-.46,-.1+i*.27,3.34,1.45,3.68,1);
+  ray.rotation.order='YXZ';ray.rotation.set(-1.05+i*.025,-.14,0);
+ }
+ const pool=M(new T.ShaderMaterial({uniforms:{open:opening},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;uniform float open;void main(){
+   float u=v.x-.5+.18*(v.y-.5);
+   float sun=(1.-smoothstep(.23,.29,abs(u)))*smoothstep(.0,.42,v.y);
+   sun*=.36+.64*smoothstep(.06,.1,abs(u-.042));
+   gl_FragColor=vec4(1.,.73,.38,.48*open*sun);
+  }`}));
+ const spill=mesh(hold,plate,pool,-.06,.006,-.33,2.05,2.96,1);spill.rotation.x=-Math.PI/2;
+ const stools=[],bands=[],staves=[];
+ const castSeats=[[-1.83,-.45,1.46],[-1.69,1.46,2.38],[.85,1.94,3.45],[1.84,.42,-1.81]];
+ for(const [x,z,yaw] of [[-.76,1.10,2.93],...castSeats]){
+  stools.push([x,.327,z,.572,.046,.504]);
+  const X=x-Math.sin(yaw)*.61,Z=z-Math.cos(yaw)*.61;
+  staves.push([X,.57,Z,.392,1.14,.392]);
+  for(const y of [.065,.24,.89,1.082])bands.push([X,y,Z,.406,.051,.406]);
+ }
+ inst(hold,box,quilt,stools);inst(hold,round,hwood,staves);inst(hold,round,iron,bands);
+ // Yük ambarı. Fıçı başları, ipler ve takozlar tekil çizimler yerine
+ // malzeme başına tek seferde çizilir.
+ const lids=[],hoops=[],timber=[],ties=[],rivets=[];
+ const ropeRing=G(new T.TorusGeometry(1,.044,5,24));
+ for(const [x,,z] of staves){
+  lids.push([x,1.143,z,.365,.016,.365]);
+  for(let i=0;i<10;i++){
+   const angle=i*Math.PI/5;
+   rivets.push([x+.405*Math.sin(angle),.89,z+.405*Math.cos(angle),.016,.016,.016]);
+  }
+  for(let i=0;i<3;i++)hoops.push([x,.53+i*.034,z,.404,.404,.404,Math.PI*.5]);
+ }
+ for(const [x,z] of [[-.76,1.1],...castSeats]){
+  for(const d of [-1,1]){
+   timber.push([x,.17,z+d*.253,.62,.34,.038,0,0,0,stain()]);
+   timber.push([x+d*.29,.17,z,.036,.34,.48,0,0,0,stain()]);
+   ties.push([x+d*.207,.178,z,.033,.355,.552]);
+  }
+ }
+ for(const z of [-4.21,-3.35,-2.55]){
+  const h=z===-3.35?2:1;
+  for(let j=0;j<h;j++){
+   timber.push([-1.42,.38+j*.755,z,.89,.75,.77,0,0,0,0x95785e]);
+   for(const dx of [-.32,.32])ties.push([-1.42+dx,.38+j*.755,z,.05,.768,.785]);
+  }
+ }
+ inst(hold,round,hwood,lids);inst(hold,box,plank,timber);inst(hold,box,iron,ties);
+ inst(hold,ropeRing,hemp,hoops);inst(hold,ball,bronze,rivets);
+ // Arka bölmedeki yük ağı ve üst kotta asılı gemici halatları.
+ const net=[];
+ for(const d of [-1,1])for(let i=-4;i<=4;i++){
+  const x=i*.44;
+  net.push([x,1.81,3.88+d*.012,.022,2.64,.022,0,0,d*.61]);
+ }
+ inst(hold,box,hemp,net);
+ for(const d of [-1,1])pipe(hold,[[d*2.4,3.4,3.5],[d*2.18,2.22,1.6],[d*2.45,3.45,-1.45],[d*2.18,2.34,-3.1],[d*2.4,3.36,-4.7]],.032,hemp,28);
+ const holdLight=lantern(hold,-1.94,1.66,-.98,.92);
  const endLight=lantern(hold,2.29,2.22,-3.98,.74);
  function barrel(p,x,y,z,k){
   mesh(p,taper,hwood,x,y+.23*k,z,.24*k,.45*k,.24*k);tube(p,hwood,x,y+.49*k,z,.23*k,.07*k);
@@ -194,7 +284,12 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const deck=[],balusters=[],nails=[],dCargo=[];
  for(let i=0;i<57;i++){
   const z=(i-28)*.285,w=breadth(z)*1.012;
-  deck.push([0,-.053+.095*Math.pow(Math.abs(z/8.1),4),z,w*2,.11,.278,0,0,0,stain()]);
+  for(const offset of [-.095,0,.095]){
+   const across=breadth(z+offset)*1.012;
+   const join=across*(.5+.16*Math.sin(i*2.24+offset*17));
+   for(const n of [-1,1])deck.push([n<0?join-across:join,-.053+.095*Math.pow(Math.abs(z/8.1),4),z+offset,
+    (n<0?join:across-join)*2-.004,.11,.092,0,0,0,stain()]);
+  }
   if(i%3===0)for(const n of [-1,1])nails.push([n*Math.min(w*.8,1.60),.011,z,.022,.021,.022]);
  }
  for(const n of [-1,1])for(let i=0;i<21;i++){
@@ -203,16 +298,29 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   if(i%4===0)balusters.push([x,.51+y,z,.114,.044,.115]);
  }
  inst(ship,box,plank,deck);inst(ship,box,trim,balusters);inst(ship,round,iron,nails);
+ ship.name='Kül kalyonu';ship.scale.set(3,1.6,3);ship.position.z=10;
+ const inlays=[],fasteners=[];
+ for(let j=0;j<48;j++){
+  const z=(j-23.5)*.318,w=breadth(z);
+  for(const n of [-1,1]){
+   const y=.19*Math.pow(Math.abs(z/8.16),4);
+   const yaw=Math.atan2(n*(breadth(z+.08)-breadth(z-.08)),.16);
+   inlays.push([n*w*.985,.298+y,z,.035,.037,.329/Math.cos(yaw),0,yaw]);
+   fasteners.push([n*w*.985,.535+y,z,.039,.047,.052]);
+  }
+ }
+ inst(ship,box,trim,inlays);inst(ship,round,bronze,fasteners);
  const mizzen=group(ship,0,0,3.6),mast=group(ship,0,0,.44);
  mesh(mast,taper,oiled,0,2.67,0,.156,5.74,.155);tube(mast,iron,0,.29,0,.186,.30);
  bx(mast,oiled,0,4.70,0,4.46,.124,.125);tube(mast,iron,0,4.8,0,.197,.105);
+ mast.scale.y=1.84;mizzen.scale.y=1.84;
  const sail=sheet(mast,linen,0,3.29,-.06,4.12,2.91,.51,true);
  mesh(mizzen,taper,trim,0,1.49,0,.103,3.21,.103);bx(mizzen,trim,0,2.55,0,2.31,.094,.086);
  const aftSail=sheet(mizzen,linen,0,1.94,-.01,2.11,1.21,.21);
  for(const n of [-1,1]){
-  for(const off of [1.55,2.5])pipe(ship,[[0,5.40,.44],[n*1.29,1.86,off*.74],[n*(2.13-off*.08),.47,off]],.012,hemp,8);
-  pipe(ship,[[n*2.16,4.70,.44],[n*1.72,2.64,-.28],[n*1.10,.63,-3.41]],.012,hemp,8);
-  pipe(ship,[[0,5.42,.46],[n*.67,1.84,-4.66],[n*.47,.64,-7.66]],.015,hemp,10);
+  for(const off of [1.55,2.5])pipe(ship,[[0,9.94,.44],[n*1.29,1.86,off*.74],[n*(2.13-off*.08),.47,off]],.012,hemp,8);
+  pipe(ship,[[n*2.16,8.65,.44],[n*1.72,2.64,-.28],[n*1.10,.63,-3.41]],.012,hemp,8);
+  pipe(ship,[[0,9.97,.46],[n*.67,1.84,-4.66],[n*.47,.64,-7.66]],.015,hemp,10);
   for(let i=0;i<2;i++)pipe(ship,Array.from({length:23},(_,j)=>{const v=j/22*6.25,rr=.24-j*.002;return [n*1.39+rr*Math.cos(v),.026+i*.017,1.17+rr*Math.sin(v)];}),.013,hemp,23);
  }
  // The stem closes both rails. The low forecastle hatch has metal straps and pin handles.
@@ -225,9 +333,31 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
    mesh(ship,round,iron,n*.54,.32,z,.055,.36,.055);
   }
  }
- const deckLamp=lantern(ship,-1.64,.59,-3.94,.88);
- lantern(ship,1.12,.54,-5.83,.76);lantern(ship,-1.90,.73,1.95,.82);
+ const fittings=group(ship);fittings.scale.set(1/3,1/1.6,1/3);
+ // Rıhtıma bağlanmaya hazır halat, bocurgat ve ambar ağzı.
+ const pins=[],coils=[],braces=[];
+ for(const n of [-1,1]){
+  for(let i=0;i<3;i++){
+   const x=n*(3.12+.26*i),z=-16.57+i*1.13;
+   pins.push([x,.31,z,.11,.58,.11],[x,.65,z,.164,.11,.164]);
+   for(let j=0;j<3;j++)coils.push([x,.08+j*.05,z,.27+j*.02,.27+j*.02,.27,-Math.PI/2]);
+  }
+  for(let j=0;j<11;j++)braces.push([n*1.11,.146,-8.3+j*.21,.091,.085,.17]);
+ }
+ inst(fittings,round,iron,pins);inst(fittings,G(new T.TorusGeometry(1,.111,5,20)),hemp,coils);
+ inst(fittings,box,bronze,braces);
+ bx(fittings,oiled,0,.082,-7.2,2.54,.149,2.57);
+ const deckLamp=lantern(fittings,-4.87,.98,-11.82,.88);
+ lantern(fittings,3.23,.87,-17.49,.92);lantern(fittings,-5.7,1.05,5.85,.96);
  for(const [x,z,a] of [[1.59,1.96,.64],[1.71,2.72,.58],[-1.53,3.33,.62]])panel(dCargo,x,0,z,a,a*.78,a*.98);
+ for(const side of [-1,1]){
+  for(let i=0;i<8;i++){
+   const z=-2.87+i*.67,x=side*(breadth(z)-.43);
+   panel(dCargo,x,0,z,.46,.49,.58);
+   if(i%3===1)panel(dCargo,x,.49,z,.39,.37,.49);
+  }
+  for(let i=0;i<4;i++)pipe(ship,[[0,9.2,.44],[side*1.32,4.25,.36+i*.48],[side*2.41,.51,.20+i*.72]],.009,hemp,9);
+ }
  inst(ship,box,hwood,dCargo);
  barrel(ship,-1.81,0,.4,1);barrel(ship,1.83,0,-.41,.92);barrel(ship,-1.62,0,3.5,1.24);
  /* Yakın liman, uzak kasaba mat resmin önünde gerçek 3D iskele. */
@@ -272,6 +402,13 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const harbor=basic(0xffffff,{fog:false,toneMapped:false,transparent:true,depthWrite:false,opacity:0});
  const seawall=basic(0xffffff,{fog:false,toneMapped:false,transparent:true,depthWrite:false,opacity:0});
  texture(sky,'assets/intro/ship2-sky.webp');texture(harbor,'assets/intro/ship2-harbor.webp');texture(seawall,'assets/intro/ship2-quay.webp');
+ // Ufuk sisini kamera eğiminden bağımsız, dünya yönünde hesapla.
+ sky.onBeforeCompile=sh=>{
+  sh.vertexShader='varying float altitude;\n'+sh.vertexShader.replace('#include <begin_vertex>',
+   '#include <begin_vertex>\naltitude=normalize((modelMatrix*vec4(position,1.)).xyz-cameraPosition).y;');
+  sh.fragmentShader='varying float altitude;\n'+sh.fragmentShader.replace('#include <encodings_fragment>',
+   '#include <encodings_fragment>\ngl_FragColor.rgb=mix(vec3(.37,.46,.50),gl_FragColor.rgb,smoothstep(-.015,.22,altitude));');
+ };
  const skyPlane=mesh(cam,plate,sky,0,0,-131);
  skyPlane.material.depthWrite=false;skyPlane.renderOrder=-2;skyPlane.frustumCulled=false;
  const harborPlane=mesh(dock,plate,harbor,0,3.05,-4.7,14.4,4.8,1);
@@ -288,43 +425,48 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  }
  const exterior=new T.Group();world.add(exterior);
  const clockUniform={value:0},seaMood={value:1};
+ const low=typeof LOW!=='undefined'&&LOW;
  const ocean=M(new T.ShaderMaterial({uniforms:{t:clockUniform,mood:seaMood},vertexShader:`
- uniform float t;varying vec2 P;varying float D;
+ uniform float t;varying vec3 P;
  void main(){
-  P=position.xz;
-  float a=sin(P.y*.86+P.x*.31+t*1.12),b=sin(P.y*1.17-P.x*.55+t*.63);
-  vec3 k=position;k.y+=a*.095+b*.045;
-  vec4 q=modelViewMatrix*vec4(k,1.0); D=length(q.xyz);gl_Position=projectionMatrix*q;
+  vec3 k=position;
+  k.y+=(1.-smoothstep(38.,78.,length(k.xz)))*(.23*sin(k.z*.51+k.x*.31-t*1.12)+.12*sin(k.z*.81-k.x*.49-t*.93)+.055*sin(k.x*1.42+k.z*.38-t*1.63));
+  P=(modelMatrix*vec4(k,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
  }`,
  fragmentShader:`
- uniform float t;uniform float mood;varying vec2 P;varying float D;
+ uniform float t,mood;varying vec3 P;
+ float hash(vec2 v){vec3 p=fract(vec3(v.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+ float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
+ }
  void main(){
-  vec2 q=P;
-  float skew=sin(q.x*.32-q.y*.19+t*.2);
-  float a=sin(q.y*1.05+q.x*.31+t*1.12+skew*.87);
-  float b=sin(q.y*1.88-q.x*.48+t*.64+sin(q.x*.29+q.y*.48)*.83);
-  float r=sin(q.y*8.31+q.x*.98+t*1.93+sin(q.x*.94-q.y*.23)*1.55);
-  float s=sin(q.y*14.90-q.x*2.51+t*1.52+skew*.99);
-  float distant=smoothstep(25.,81.,D);
-  float shade=.50+.22*a+.13*b+.055*r+.021*s;
-  vec3 ink=mix(vec3(.045,.092,.122),vec3(.14,.234,.249),shade);
-  // A low broad moving reflection, not point highlights arranged in a repeat grid.
-  float sheen=.057*(r*.5+.5)*(.41+.59*smoothstep(-.3,.83,a+b*.44))*(1.-distant);
-  float span=exp(-abs(q.x+q.y*.30+7.)*.15);
-  ink+=vec3(.39,.55,.57)*sheen*(.42+.58*span);
-  float bowZ=clamp(q.y/8.32,-1.,1.);
-  float flared=2.59*pow(max(.003,1.-pow(abs(bowZ),1.70)),.68);
-  float along=1.-smoothstep(6.7,8.4,abs(q.y));
-  float rim=exp(-abs(abs(q.x)-flared-.20-.090*r)*6.9)*along;
-  float fringe=exp(-abs(abs(q.x)-flared-.40-.13*r)*4.1)*along;
-  float wakeWidth=1.42+max(0.,q.y-5.1)*.16;
-  float wake=exp(-abs(abs(q.x)-wakeWidth+.12*r)*3.6)*smoothstep(3.9,8.9,q.y)*(1.-smoothstep(12.,21.,q.y));
-  float lace=smoothstep(-.57,.66,.69*r+.22*s+.27*b);
-  ink+=vec3(.27,.39,.39)*lace*(rim*.55+fringe*.18+wake*.26);
-  ink=mix(ink,vec3(.128,.180,.206),distant*.82);
-  gl_FragColor=vec4(mix(vec3(.048,.061,.071),ink,mood),1.);
+  vec3 V=normalize(cameraPosition-P);
+  float d=length(cameraPosition-P);
+  vec2 q=P.xz;
+  float a=cos(dot(q,vec2(.31,.51))-t*1.12),b=cos(dot(q,vec2(-.49,.81))-t*.93),c=cos(dot(q,vec2(1.42,.38))-t*1.63);
+  vec2 slope=vec2(.071,.117)*a+vec2(-.059,.097)*b+vec2(.078,.021)*c;
+  vec2 flow=q*vec2(1.6,4.1)-vec2(.48,1.86)*t;
+  float warp=noise(q*.69-t*.35),foam=noise(flow*.67+2.*warp);
+  slope+=(vec2(foam,noise(flow.yx*1.84+warp*3.))-.5)*.42*(1.-smoothstep(18.,70.,d));
+  vec3 N=normalize(vec3(-slope.x,1.,-slope.y)),R=reflect(-V,N);
+  float fres=.055+.945*pow(1.-max(dot(N,V),0.),4.);
+  vec3 sky=mix(vec3(.69,.75,.75),vec3(.16,.29,.39),smoothstep(.0,.74,R.y));
+  vec3 water=mix(vec3(.023,.082,.115),vec3(.083,.29,.31),clamp(.42+a*.24+b*.16+warp*.19,0.,1.));
+  float z=(q.y-10.)/24.96;
+  float beam=7.65*pow(max(.001,1.-pow(abs(z),1.70)),.68);
+  float edge=abs(q.x)-beam*.87;
+  float side=1.-smoothstep(.91,1.04,abs(z));
+  vec3 col=mix(water,sky,fres);
+  col*=1.-.57*exp(-max(edge,0.)*.39)*side;
+  float glint=max(0.,dot(R,normalize(vec3(-.44,.31,-.84))));
+  col+=vec3(1.,.81,.53)*(.28*pow(glint,24.)+1.5*pow(glint,220.));
+  float wake=abs(abs(q.x)-max(0.,q.y+15.)*.295);
+  float lace=exp(-abs(edge-.37+warp*.68)*1.22)*side+exp(-wake*.94)*smoothstep(-15.,-7.,q.y);
+  col=mix(col,vec3(.8,.91,.9),smoothstep(.21,.88,lace*(foam+.55*warp))*.94);
+  gl_FragColor=vec4(mix(col,vec3(.37,.46,.50),smoothstep(42.,94.,d))*mood,1.);
  }`}));
- const oceanG=G(new T.PlaneGeometry(185,170,45,40).rotateX(-Math.PI/2).translate(0,0,-32));
+ const oceanG=G(new T.PlaneGeometry(210,210,low?64:124,low?64:124).rotateX(-Math.PI/2));
  const oceanSurface=mesh(exterior,oceanG,ocean,0,-.91,0);
  // İnce yağmur tek çizim: cam alanında görülebilir, yüzleri örtmez.
  if(!reduce){
@@ -361,32 +503,34 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
  const motes=new T.Points(airG,motesMat);hold.add(motes);
  /* Gerçek rigler 177'de; sahnenin blokajı 175'te. */
  const actors=group(world);
- const cast=typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce}):null;
+ const cast=typeof makeShipActors177==='function'?makeShipActors177({heroClass,player,reducedMotion:reduce,seats:castSeats}):null;
  if(cast){
+  if(cast.extras)actors.add(cast.extras);
   if(cast.hero)actors.add(cast.hero);
   if(cast.thyra)actors.add(cast.thyra);
  }
- const view=new T.Vector4(),look=new T.Vector3(),berthUp=new T.Vector3();
+ const view=new T.Vector4(),look=new T.Vector3();
  // Continuous blocking in scene time; camera cuts and viewport never move an actor.
  // Seconds are locked to the Turkish/English narrative clock in 176 (not shot-local time).
  const heroPath=[
   [0,-.16,.94,2.93], [14.15,-.16,.94,2.93], [15.83,.56,-2.13,2.89],
   [16.63,.86,-3.16,Math.PI], [19.14,.86,-5.05,Math.PI], [19.72,.87,-5.19,3.46],
   [21.65,.67,-4.92,-1.13+Math.PI*2], [24.30,.70,-3.92,-1.90+Math.PI*2],
-  [66.9,.70,-3.92,-1.90+Math.PI*2], [69.2,.70,-3.92,3.06], [75.2,.68,-5.04,3.06],
-  [78.3,.68,-5.04,-1.88+Math.PI*2], [100,.68,-5.04,-1.88+Math.PI*2],
+  [72.4,.70,-3.92,-1.90+Math.PI*2], [74.7,.70,-3.92,3.06], [77.4,.68,-5.04,3.06],
+  [79.7,.68,-5.04,-1.88+Math.PI*2], [100,.68,-5.04,-1.88+Math.PI*2],
   [107,.47,-5.62,3.39]
  ];
  const thyraPath=[
-  [0,.43,-1.50,-.43], [5,.43,-1.50,-.43], [6.55,-.02,-.01,-.62], [11.45,-.02,-.01,-.62],
-  [12.65,.11,-.48,-2.83], [15.11,.86,-3.16,-Math.PI], [17.62,.86,-5.05,-Math.PI],
+  [0,.66,-5.87,0], [4.32,.66,-5.87,0], [5.88,.85,-5.05,-.31], [11.45,.85,-5.05,-.31],
+  [12.65,.79,-5.06,-2.93], [13.63,.84,-5.28,-Math.PI], [17.62,.86,-5.29,-Math.PI],
   [18.50,.06,-5.30,-1.78], [21.4,-.40,-4.62,1.24-Math.PI*2], [24.30,-.44,-4.31,1.24-Math.PI*2],
-  [66.9,-.44,-4.31,1.24-Math.PI*2], [68.4,-.44,-4.31,-3.02], [73.7,-.55,-5.44,-3.02],
-  [76.15,-.55,-5.44,1.26-Math.PI*2], [100,-.55,-5.44,1.26-Math.PI*2],
+  [72.4,-.44,-4.31,1.24-Math.PI*2], [73.9,-.44,-4.31,-3.02], [76.8,-.55,-5.44,-3.02],
+  [79.15,-.55,-5.44,1.26-Math.PI*2], [100,-.55,-5.44,1.26-Math.PI*2],
   [105.8,-.85,-5.91,-3.23]
  ];
  function stairProgress175(time,guide){
-  const at=guide?15.11:16.63;
+  if(guide)return 1;
+  const at=16.63;
   return ease((time-at)/2.51);
  }
  function stairHeight175(p){
@@ -405,57 +549,91 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   actor.rotation.y=a[3]+da*v;
   return reduce||d<.05?0:Math.sin((time-5)*7.6)*Math.min(1,d/(b[0]-a[0])*1.45)*Math.sin(Math.PI*p);
  }
- // Aynı rig: sırtüstü → dirsek desteği → oturuş → ayaklar zeminde.
+ // Otururken ağırlığı oturağa, kalkarken ayakların üzerine taşı.
  function wakeActor175(actor,time){
   if(!actor||time>=14.15)return 0;
-  const brace=ease((time-10.4)/1.45),sit=ease((time-11.85)/1.05),stand=ease((time-13.02)/1.13);
-  const hip=cast.heroPelvis||.88;
-  const pitch=Math.PI*.5-.49*brace-1.08*sit+.14*Math.sin(Math.PI*stand);
-  const yaw=mix(Math.PI,2.93,sit);
-  actor.rotation.set(Math.max(0,pitch),yaw,-.13*brace*(1-sit),'XYZ');
-  berthUp.set(0,hip,0).applyQuaternion(actor.quaternion);
-  const x=mix(-.76,-.16,sit),y=mix(mix(.52,.72,sit),hip,stand),z=mix(1.10,.94,sit);
-  actor.position.set(x-berthUp.x,floorY175+y-berthUp.y,z-berthUp.z);
-  return (brace+.7*sit)*(1-stand);
+  const lean=ease((time-11.7)/1.16),rise=ease((time-12.86)/1.29);
+  actor.position.set(mix(-.76,-.16,rise),floorY175-.49*(1-rise),1.1-.16*lean);
+  return lean*(1-rise);
  }
- let last='',start=0;
- /* Oyun kamerasıyla aynı 40° lens ve eğim; oynanış uzaklığı / 1.5.
-    Here rows are stage aim points, yaw offsets and dolly duration, not close-up cameras. */
+ // Plan başına göz, bakış, son göz ve bakış, lens. Kesimler oyuncuyu taşımaz.
  const shots={
-  establish:[0,-1.4,.15,.50,-2.15,.23,-.46,-.36,5],
-  hold:[-.32,.22,.30,-.10,-.18,.29,.30,.36,5.5],
-  call:[-.23,-.65,.35,.02,-1.21,.32,.31,.26,6.8],
-  rise:[-.30,.35,.43,.75,-4.60,.51,.31,.22,6.0],
-  stairs:[.75,-4.60,.51,.75,-4.71,.67,.22,.20,1.14],
-  deck:[.35,-4.88,.64,.13,-3.84,.42,.20,.26,8.5],
-  look:[.04,-3.70,.64,.14,-3.88,.48,.22,.18,9],
-  sea:[1.40,-5.01,.23,2.21,-5.49,.17,.43,.51,10],
-  lee:[-1.38,-3.61,.21,-2.19,-4.24,.20,-.36,-.45,10],
-  thyra:[-.18,-3.56,.52,-.02,-3.95,.45,.15,.22,10],
-  hero:[.40,-3.66,.51,.28,-3.94,.43,.29,.22,10],
-  harbor:[.05,-5.7,.44,.17,-6.55,.37,.27,.23,9],
-  lighthouse:[-5.77,-1.14,1.40,-5.64,-1.64,1.52,.24,.31,9,1],
-  mooring:[-1.62,6.55,.41,-1.46,6.01,.29,-.20,-.13,10,1],
-  portHero:[.51,-5.18,.45,.26,-5.60,.37,.19,.25,9],
-  land:[.13,-6.66,.41,.11,-7.49,.28,.20,.15,7]
+  hold:[1.04,-.38,-2.45,-.23,-.87,.95,.31,-.68,-1.07,-.7,-.68,1.1,38],
+  call:[-.11,.18,.22,.85,.68,-5.26,.29,.68,-2.39,.86,1.2,-5.18,39],
+  reaction:[.18,-.59,-1.74,-.45,-.81,1.1,.03,-.44,-1.29,-.55,-.65,1.13,37],
+  rise:[.77,-.78,-.45,-.74,-.82,1.09,1.27,.07,-1.9,-.16,-.44,.94,43],
+  stairs:[-1.04,.25,2.32,.41,-.68,-.68,-.75,1.22,-1.87,.76,.57,-4.87,48],
+  deck:[-26,15,-28,0,3,6,-20,6,-21,0,2.1,1,46],
+  look:[3.9,2.3,-8.9,0,1,-4.2,2.7,1.75,-7.5,0,1.2,-4.22,39],
+  sea:[-8.6,1.04,-15,-3.8,.2,-5.1,-10.7,1.6,-9,-5.1,.61,-1,42],
+  lee:[-1.65,1.95,-1.61,-.2,1.11,-5.81,-1.29,1.65,-2.45,.01,1.35,-5.4,39],
+  name:[.74,1.48,-6.2,-.12,1.14,-4.22,.44,1.56,-6.78,-.11,1.21,-4.86,39],
+  thyra:[1.81,1.61,-6.07,-.34,1.33,-4.24,1.26,1.52,-5.45,-.42,1.35,-4.32,37],
+  hero:[-1.44,1.57,-5.73,.59,1.32,-3.95,-1.03,1.66,-5.08,.68,1.45,-3.92,37],
+  harbor:[0,4,2,0,1,-5,1,3,1,0,1,-5,40],
+  lighthouse:[-1.43,1.1,9.6,-6.18,2.37,-1.74,-3.87,2.7,5.46,-6.4,3.24,-1.91,44],
+  mooring:[7.63,3.24,10.73,-2,.34,-.92,2.91,1.88,9.16,-2.8,.49,-.88,40],
+  portHero:[-1.73,1.57,-6.9,.6,1.31,-5.07,-.87,1.44,-6.33,.66,1.39,-5.06,39],
+  land:[.24,1.97,-2.16,-.5,1.34,-7,.58,4.55,.6,-1,1.18,-11.8,41]
  };
+ // Sabit kare kenarı kararması, altyazı ve arayüz bunun üstünde kalır.
+ const edgeMat=M(new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,
+  vertexShader:`varying vec2 v;void main(){v=position.xy;gl_Position=vec4(v,0.,1.);}`,
+  fragmentShader:`varying vec2 v;void main(){
+   float edge=smoothstep(.24,1.89,dot(v,v));
+   gl_FragColor=vec4(.012,.018,.04,edge*.48);
+  }`}));
+ const vignette=mesh(cam,plate,edgeMat);vignette.frustumCulled=false;vignette.renderOrder=100;
+ const shadeMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,
+  vertexShader:`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;void main(){gl_FragColor=vec4(.015,.009,.005,.76*(1.-smoothstep(.04,1.,length(v))));}`}));
+ const stainMat=M(new T.ShaderMaterial({transparent:true,depthWrite:false,
+  vertexShader:`varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;void main(){gl_FragColor=vec4(.018,.009,.001,.71*(1.-smoothstep(.27,1.,dot(v,v))));}`}));
+ const ambientOcclusion=[];
+ for(const [x,y,z] of staves)ambientOcclusion.push([x,.009,z,.83,.73,1,-Math.PI/2]);
+ for(const [x,y,z,w,h,d] of timber)if(y>.3&&y<.6)ambientOcclusion.push([x,.012,z,w,.86*d,1,-Math.PI/2]);
+ inst(hold,plate,stainMat,ambientOcclusion);
+ // Omuzdan başlayıp başın altında daralan izdüşüm. Aydınlıkla beraber yön değiştirir.
+ const castShadow=M(new T.ShaderMaterial({transparent:true,depthWrite:false,
+  vertexShader:`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;void main(){
+   float u=v.x-.085*sin(v.y*3.);
+   float chest=length(vec2(u/.63,(v.y+.05)/.76));
+   float crown=length(vec2((u+.045)/.38,(v.y+.72)/.24));
+   float legs=length(vec2((abs(u)-.26)/.22,(v.y-.57)/.51));
+   float ink=1.-smoothstep(.47,1.17,min(min(crown,chest),legs));
+   gl_FragColor=vec4(.014,.009,.007,.36*ink);
+  }`}));
+ const feet=[],silhouettes=[];
+ if(cast)for(let i=0;i<6;i++){
+  const mark=mesh(actors,plate,shadeMat,0,0,0,.46,.65,1);
+  mark.rotation.x=-Math.PI/2;feet.push(mark);
+  const body=mesh(actors,plate,castShadow);body.rotation.x=-Math.PI/2;silhouettes.push(body);
+ }
  function render({time=0,beat='hold',shot,index=0,elapsed=0,speaking=false,mouth=0,phase,voiced}={}){
   if(dead)return;
   const b=beat==='wake'?'hold':beat==='arrival'?'harbor':shot==='rise'?'rise':beat;
   const inside=time<19.14,port=b==='harbor'||b==='land';
-  const airY=floorY175*(1-ease((time-16.20)/2.94));
-  const take=inside?(b==='deck'?'stairs':b):shot==='sea'&&index>6?'lee':shot==='hero'&&port?'portHero':shot==='arrival'?'land':shots[shot]?shot:b;
-  const q=shots[take]||shots.hold,tag=take+index;
-  if(tag!==last){last=tag;start=time-elapsed;}
-  const clock=Math.max(elapsed,time-start),t=reduce?0:time,slide=reduce?.50:ease(clock/q[8]),wind=Math.sin(t*1.36),tilt=Math.sin(t*.89);
+  const open=ease((time-3.77)/1.56),t=reduce?0:time,wind=Math.sin(t*1.36),tilt=Math.sin(t*.89);
+  opening.value=open;door.rotation.y=-open*1.52;
+  lightFan.visible=spill.visible=open>.001;
+  lightFan.scale.x=.1+.9*open;lightFan.position.x=-.61*(1-open);
+  const take=index===8?'name':inside?(time<3.46?'hold':time<9.62?'call':time<12?'reaction':time<14.15?'rise':'stairs'):
+   shot==='sea'&&index>6?'lee':shot==='hero'&&port?'portHero':shot==='arrival'?'land':
+   index===3&&time>24?'look':shots[shot]?shot:b;
+  const q=shots[take]||shots.hold;
+  const slide=reduce?.5:ease(inside?(time<3.46?time/3.46:time<9.62?(time-3.46)/6.16:time<12?(time-9.62)/2.38:time<14.15?(time-12)/2.15:(time-14.15)/4.99):
+   index===3?(time>24?(time-24)/3:(time-19.14)/4.86):phase||0);
+  const clock=elapsed;
   hold.visible=inside;ship.visible=!inside;dock.visible=port;
-  seaMood.value=inside?.50:1;oceanSurface.position.y=inside?floorY175-.86:-.91;
+  exterior.visible=!inside;oceanSurface.position.y=-1.27;
   if(exterior.userData.rain)exterior.userData.rain.visible=!inside;
   skyPlane.visible=!inside&&!!sky.map;
   const matte=take==='mooring'&&seawall.map?seawall:harbor;
   harborPlane.material=matte;harborPlane.visible=port&&!!matte.map;
   matte.opacity=.76;
-  dock.position.z=port?mix(-30,-12,clamp((Math.max(0,index-9)+slide)/4)):-30;
+  dock.position.z=port?mix(-42,-20.15,clamp((time-77)/35)):-30;
   if(port){const k=reduce?1:.89+.18*(Math.exp(-Math.pow((clock%6-1.2)*3.3,2))+Math.exp(-Math.pow((clock%6-2.75)*3.8,2)));beacon.scale.set(.42*k,.57*k,.42*k);}
   clockUniform.value=t;
   ship.position.y=wind*.043;ship.rotation.set(wind*.013,0,tilt*.037);
@@ -464,28 +642,30 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   motes.position.y=Math.sin(t*.24)*.48;motes.position.x=Math.sin(t*.4)*.51;
   world.background.setHex(inside?0x19191c:0x324750);
   world.fog.color.setHex(inside?0x211d1b:0x607275);
-  /* Fog ranges are reset after calculating the isometric distance. */
-  key.color.setHex(inside?0xfdd2a8:0xc9e1ec);key.intensity=inside?.93:1.11;
-  rim.intensity=inside?.58:1.05;
-  ambient.intensity=inside?.69:.80;
-  lamp.intensity=(inside?2.25:1.05)*(1+.064*Math.sin(t*6.1)+.061*Math.sin(t*17.4));
-  lamp.position.set(inside?-.98:-1.68,inside?1.60+floorY175:.83,inside?.59:-4.0);
-  fill.intensity=inside?(b==='call'?1.25:.74):.64;fill.position.set(1.8,2.30+(inside?floorY175:0),inside?-2.14:-5.8);
+  key.color.setHex(inside?0xabc9fb:0xd3e7ff);key.intensity=inside?.22:.67;
+  rim.color.setHex(inside?0xffebc2:0xffdeb4);rim.intensity=inside?.19+1.88*open:1.76;
+  rim.position.set(inside?1:-4,inside?2.6:2,-5);
+  ambient.intensity=inside?.39:.58;
+  lamp.intensity=(inside?2.03:1.12)*(1+.064*Math.sin(t*6.1)+.061*Math.sin(t*17.4));
+  lamp.position.set(inside?-1.31:-1.68,inside?-.23:.83,inside?-.27:-4.0);
+  fill.color.setHex(inside?0xffedcf:0x99b0b6);
+  fill.intensity=inside?.14+1.1*open:.83;fill.position.set(inside?.79:1.8,inside?1.77:2.3,inside?-5.96:-5.8);
+  motesMat.opacity=.31+.54*open;
   renderer.getViewport(view);
   const aspect=Math.max(.05,view.z/Math.max(1,view.w)),narrow=ease((1.14-aspect)/.67);
-  const mobile=typeof document!=='undefined'&&document.body?.classList.contains('mob');
-  const portrait=aspect<1/1.05,period=mobile?.81:1.35;
-  const portraitScale=portrait?1.24*1.2:1,scale=period*portraitScale/1.5;
-  const height=(portrait?19:13.8)*scale,back=(portrait?9:7.6)*scale;
-  const yaw=mix(q[6],q[7],slide)*(1-.60*narrow);
-  const tx=mix(q[0],q[3],slide),tz=mix(q[1],q[4],slide)+(q[9]?dock.position.z:0),ty=mix(q[2],q[5],slide);
-  const distance=Math.hypot(height,back);
-  look.set(tx,ty+airY,tz);
-  cam.position.set(tx+Math.sin(yaw)*back,ty+airY+height,tz+Math.cos(yaw)*back);
-  // Preserve the far side of the cutaway and the ribs, hide only the near-side wall.
-  holdSide[0].visible=yaw>=0;holdSide[1].visible=yaw<0;
-  world.fog.near=distance+(inside?3.0:4.8);world.fog.far=distance+(inside?17:54);
-  const fov=40;
+  const offset=take==='lighthouse'||take==='mooring'?dock.position.z:0;
+  look.set(mix(q[3],q[9],slide),mix(q[4],q[10],slide),mix(q[5],q[11],slide)+offset);
+  cam.position.set(mix(q[0],q[6],slide),mix(q[1],q[7],slide),mix(q[2],q[8],slide)+offset);
+  // Geniş planlarda düşey açıyı yataya doğru %20 azalt.
+  const back=Math.hypot(cam.position.x-look.x,cam.position.z-look.z);
+  cam.position.y=look.y+back*Math.tan(Math.atan2(cam.position.y-look.y,back)*.80);
+  // Optik açıyı koru. Dar ekran telafisinden sonra odağa uzaklığı %40 artır.
+  cam.position.lerp(look,1-1.4*(1+.24*narrow));
+  // Dikey ekranda kıç duvarının arkasına geçme.
+  if(inside)cam.position.z=Math.min(3.64,cam.position.z);
+  const distance=cam.position.distanceTo(look);
+  world.fog.near=inside?3.72:Math.max(7,distance*.67);world.fog.far=inside?17:Math.max(74,distance+46);
+  const fov=q[12]+narrow*18;
   if(cam.aspect!==aspect||cam.fov!==fov){cam.aspect=aspect;cam.fov=fov;cam.updateProjectionMatrix();}
   cam.lookAt(look);
   const farH=Math.tan(fov*Math.PI/360)*132;
@@ -494,23 +674,39 @@ function shipScene175({renderer,heroClass,player,reducedMotion}={}){
   if(port){
    harborPlane.position.x=take==='lighthouse'?-2.5:0;
    harborPlane.position.z=take==='mooring'?-2.9:-4.5;
-   harborPlane.rotation.x=-.73;
+   harborPlane.rotation.x=0;harborPlane.scale.set(28,8,1);harborPlane.position.y=6;
   }
   if(cast){
    const blend=ease((time-18.8)/.78);
-   actors.position.y=ship.position.y*blend;
+   actors.position.y=(ship.position.y+10*Math.sin(ship.rotation.x))*blend;
    actors.rotation.set(ship.rotation.x*blend,0,mix(hold.rotation.z,ship.rotation.z,blend));
    const th=cast.thyra,h=cast.hero;
    if(h)h.visible=true;
-   if(th)th.visible=time>=5;
+   if(th)th.visible=!inside||time>=3.76&&time<14.15;
    if(h)h.rotation.set(0,0,0);
    const heroStep=placeActor175(h,heroPath,time),thyraStep=placeActor175(th,thyraPath,time,true);
    const bracing=wakeActor175(h,time),hStair=stairProgress175(time,false),tStair=stairProgress175(time,true);
    const stairGait=p=>p>0&&p<1?Math.sin(Math.PI*p*stair175.n)*ease(p*8)*ease((1-p)*8):0;
    cast.update?.({beat:b,shot,index,time,elapsed,speaking,mouth,phase,voiced,heroStep,thyraStep,bracing,hClimb:stairGait(hStair),tClimb:stairGait(tStair)});
+   for(let i=0;i<feet.length;i++){
+    const a=i===0?h:i===1?th:cast.extras?.children[i-2],shadow=feet[i];
+    shadow.visible=!!a?.visible&&!(inside&&(i===1||i===0&&time>16.63));
+    const body=silhouettes[i];
+    body.visible=shadow.visible&&!low&&(!inside||open>.005);
+    if(!shadow.visible)continue;
+    if(body.visible){
+     const reach=inside?open*(i===0&&time>14?.97:.54):.87;
+     const angle=inside?Math.atan2(a.position.x-.86,a.position.z+5.4):.78;
+     body.rotation.z=angle;body.scale.set(.52,reach,1);
+     body.position.set(a.position.x+Math.sin(angle)*reach,inside?floorY175+.012:.028,a.position.z+Math.cos(angle)*reach);
+    }
+    const stretch=inside?open:.57;
+    shadow.position.set(a.position.x+(inside?-.09:.24)*stretch,inside?floorY175+.013:.026,a.position.z+stretch*.35);
+    shadow.scale.y=.47+stretch*.82;shadow.rotation.z=inside?-.16:.62;
+   }
   }
   const exposure=renderer.toneMappingExposure;
-  try{renderer.toneMappingExposure=inside?1.09:1.17;renderer.render(world,cam);}
+  try{renderer.toneMappingExposure=inside?.89:1.05;renderer.render(world,cam);}
   finally{renderer.toneMappingExposure=exposure;}
  }
  function dispose(){

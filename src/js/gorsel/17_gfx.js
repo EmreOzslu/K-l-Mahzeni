@@ -41,11 +41,12 @@ let GRD='';XTICK.push(dt=>{const f=SET.q==='low'?'':Z===TOWN?'contrast(1.06) sat
 const RANKS=[['D','#9a8a7a',0],['C','#c8b090',.1],['B','#7fd8ff',.2],['A','#ffd060',.35],['S','#ff8a3a',.5],['SS','#ff4a6a',.75],['SSS','#e070ff',1]];
 const STY={p:0,r:0,t:0};
 function styAdd(v){STY.p=Math.min(700,STY.p+v);STY.t=3.5;const nr=Math.min(6,Math.floor(STY.p/100));if(nr>STY.r){STY.r=nr;const el=$('#stylR');if(el){el.classList.remove('up');void el.offsetWidth;el.classList.add('up');}if(nr>=4)sfx('crit');}}
-{const _sk=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_sk(e,s,i);if(!e||w||!inDungeon())return;styAdd(e.boss?120:e.rar>=2?28:9);};}
-{const _sh=dealHit;dealHit=function(e,s,m,o){const r=_sh(e,s,m,o);if(e&&r&&inDungeon()&&s&&!s.cosm)styAdd(1.2);return r;};}
 {const _se=enemyHitPlayer;enemyHitPlayer=function(src,d,el,k){const h0=P.hp;const r=_se(src,d,el,k);if(P.hp<h0&&inDungeon()){STY.p=Math.max(0,STY.p-80);STY.r=Math.min(STY.r,Math.floor(STY.p/100));}return r;};}
-XTICK.push(dt=>{if(!inDungeon()){STY.p=0;STY.r=0;}STY.t-=dt;if(STY.t<=0)STY.p=Math.max(0,STY.p-dt*45);STY.r=Math.min(STY.r,Math.floor(STY.p/100));
- let el=$('#styl');if(!el){el=document.createElement('div');el.id='styl';el.innerHTML='<b id="stylR"></b><i><u></u></i><small></small>';$('#hud').appendChild(el);}const R2=RANKS[STY.r];el.classList.toggle('hide',STY.p<15);const b=el.querySelector('b');if(b.textContent!==R2[0]){b.textContent=R2[0];b.style.color=R2[1];b.style.textShadow=`0 0 18px ${R2[1]}`;}el.querySelector('u').style.width=(STY.p%100)+'%';el.querySelector('u').style.background=R2[1];el.querySelector('small').textContent=R2[2]?'+%'+Math.round(R2[2]*100)+' ganimet & tecrübe':'';});
+{let el=null,b=null,u=null,sm=null,lh=null,lw=-1,lr=-1;XTICK.push(dt=>{if(!inDungeon()){STY.p=0;STY.r=0;}STY.t-=dt;if(STY.t<=0)STY.p=Math.max(0,STY.p-dt*45);STY.r=Math.min(STY.r,Math.floor(STY.p/100));
+ if(!el){el=$('#styl');if(!el){el=document.createElement('div');el.id='styl';el.innerHTML='<b id="stylR"></b><i><u></u></i><small></small>';$('#hud').appendChild(el);}b=el.querySelector('b');u=el.querySelector('u');sm=el.querySelector('small');}
+ const hid=STY.p<15;if(hid!==lh){lh=hid;el.classList.toggle('hide',hid);}if(hid)return;
+ const R2=RANKS[STY.r];if(lr!==STY.r){lr=STY.r;b.textContent=R2[0];b.style.color=R2[1];b.style.textShadow=`0 0 18px ${R2[1]}`;u.style.background=R2[1];sm.textContent=R2[2]?'+%'+Math.round(R2[2]*100)+' ganimet & tecrübe':'';}
+ const w=Math.round(STY.p%100);if(w!==lw){lw=w;u.style.width=w+'%';}});}
 {const _gx2=gainXp;gainXp=function(n){return _gx2(n*(1+RANKS[STY.r][2]));};}
 {const _rr3=rollRarity;rollRarity=function(b){return _rr3((b||0)+RANKS[STY.r][2]*.6);};}
 /* ---------- M2: KUSURSUZ KAÇIŞ ---------- */
@@ -55,9 +56,8 @@ XTICK.push(dt=>{if(PDC>0)PDC-=dt;if(P.pdBuff>0){P.pdBuff-=dt;if(chance(dt*20))PA
 {const _pdh=dealHit;dealHit=function(e,s,m,o){if(P.pdBuff>0&&s&&!s.cosm){m=(m||1)*2;o=Object.assign({},o||{},{cr:1});P.pdBuff=0;}return _pdh(e,s,m,o);};}
 /* ---------- M3: DUVARA ÇARPMA ---------- */
 XTICK.push(dt=>{if(!inDungeon()||guestNet())return;for(const e of Z.enemies){if(e.dead||!e.kb||e.boss)continue;const sp=Math.hypot(e.kb[0],e.kb[1]);if(sp<5.5||e.wsT>0){if(e.wsT>0)e.wsT-=dt;continue;}const nx=e.x+e.kb[0]/sp*(e.r+.35),nz=e.z+e.kb[1]/sp*(e.r+.35);
-  if(blocked(nx,nz,.05)){e.wsT=1;e.kb[0]=e.kb[1]=0;const s=uS();if(s)dealHit(e,Object.assign({},s,{call:1}),.8+sp*.06,{});e.ail.stunned=Math.max(e.ail.stunned||0,1.4);smoke(nx,.8,nz,6,[.4,.35,.3],.6,.8);shake(.25);sfx('slam');camPunch(e.kb[0],e.kb[1],.1);const L=document.createElement('div');}
+  if(blocked(nx,nz,.05)){e.wsT=1;e.kb[0]=e.kb[1]=0;const s=uS();if(s)dealHit(e,Object.assign({},s,{call:1}),.8+sp*.06,{});e.ail.stunned=Math.max(e.ail.stunned||0,1.4);smoke(nx,.8,nz,6,[.4,.35,.3],.6,.8);shake(.25);sfx('slam');camPunch(e.kb[0],e.kb[1],.1);}
   else{for(const o of Z.enemies){if(o===e||o.dead||o.wsT>0)continue;if(Math.hypot(o.x-nx,o.z-nz)<o.r+.2){o.wsT=.8;e.wsT=.8;const s=uS();if(s){dealHit(o,Object.assign({},s,{call:1}),.6,{kb:3});dealHit(e,Object.assign({},s,{call:1}),.4,{});}sparks(o.x,1,o.z,[[1,.9,.6]],8,3,.3,.08);sfx('punchH');break;}}}}});
-{const _dhw=dealHit;dealHit=function(e,s,m,o){const r=_dhw(e,s,m,o);if(e&&e.wsT===1){e.wsT=.99;}return r;};}
 /* ---------- M4: ZAYIF NOKTA ---------- */
 XTICK.push(dt=>{if(!inDungeon()||guestNet())return;for(const e of Z.enemies){if(e.dead||!(e.boss||e.rar>=2||e.champ)||!e.aggro||!e.rig)continue;e.wpT=(e.wpT==null?R(3,6):e.wpT)-dt;
   if(e.wpT<=0&&!e.wp){e.wp=3;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:VT&&VT.flare_01||null,color:0xffe060,transparent:true,depthTest:false,blending:THREE.AdditiveBlending}));sp.scale.setScalar(.9);sp.position.y=(e.d.sc||1)*2.4+(e.boss?.8:0);e.rig.root.add(sp);e.wpS=sp;sfx('ui_tab');}

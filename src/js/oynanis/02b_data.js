@@ -101,7 +101,7 @@ const SKILLS={
  // Kül Şövalyesi
  s_yarma:{n:'Yarma',lvl:1,el:'phys',a:'arc',ic:'arc',cost:0,gen:9,mult:1.05,tags:['attack','melee','area'],p:{r:2.4,arc:2.4},anim:'swing',d:'Önündeki yaydaki düşmanları yarar. Öfke üretir.'},
  s_ezici:{n:'Ezici Darbe',lvl:1,el:'phys',a:'line',ic:'line',cost:16,mult:2.0,tags:['attack','melee','area'],p:{len:4.6,w:2.2},stun:2.5,vuln:1,anim:'slam',d:'Yeri döverek önündeki hattı yarar, savunmasız bırakır.'},
- s_nara:{n:'Savaş Narası',lvl:2,el:'phys',a:'buff',ic:'buff',cost:10,cd:14,tags:['warcry'],p:{key:'nara',dur:8,r:4},anim:'cast',d:'8 sn %30 daha fazla hasar ve %25 zırh. Yakındakileri sersemletir.'},
+ s_nara:{n:'Savaş Narası',lvl:2,el:'phys',a:'buff',ic:'buff',cost:10,cd:48,tags:['warcry'],p:{key:'nara',dur:30,r:4},anim:'cast',d:'Köz Öfkesi · 30 sn boyunca saldırı hasarı ateşle 3 katına çıkar, diğer hasar %30, zırh %25 artar. Yakındakileri sersemletir.'},
  s_hamle:{n:'Kül Hamlesi',lvl:3,el:'fire',a:'leap',ic:'leap',cost:18,cd:5,mult:1.7,tags:['attack','melee','area'],p:{range:8,r:2.7},ign:.3,anim:'slam',d:'Havaya sıçrar ve alevle yere çakılır.'},
  s_kasirga:{n:'Kasırga',lvl:4,el:'phys',a:'whirl',ic:'whirl',cost:22,cd:6,mult:.5,tags:['attack','melee','area'],p:{dur:2.4,r:2.5},anim:'swing',d:'Kılıcıyla dönerek ilerler, değdiği her şeyi doğrar.'},
  s_alev:{n:'Alev Yarığı',lvl:6,el:'fire',a:'cone',ic:'cone',cost:16,mult:1.5,tags:['attack','area'],p:{r:4.8,arc:1.3},ign:.35,anim:'swing',d:'Kılıcından önüne yayılan bir alev dalgası savurur.'},

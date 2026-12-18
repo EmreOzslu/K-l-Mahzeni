@@ -23,12 +23,13 @@
   3,6,14,-17,-15,-6,
  ]),segments=stride.length/6-1,tau=Math.PI*2;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),stock=pose29;
- let old=null;
+ /* 519: aynı yürüyüş ritmi diğer erkek muhafızlara da; durum kişi başı (o.w362) */
+ const who=new Set(['Haldor','Corvin','Rolf','Tobin','Ulf','Geir']);
  pose29=function(o,dt){
-  if(Z!==TOWN||o!==HK29.by.Haldor||!o?.rig)return stock.apply(this,arguments);
+  if(Z!==TOWN||!o||!who.has(o.n)||HK29.by[o.n]!==o||!o.rig||SET.k519===false&&o.n!=='Haldor')return stock.apply(this,arguments);
   const r=o.rig,c=r.chest,h=r.head;
-  if(!old||old.r!==r)old={r,w:0,c:new THREE.Quaternion(),h:new THREE.Quaternion(),on:false};
-  const q=old;
+  if(!o.w362||o.w362.r!==r)o.w362={r,w:0,c:new THREE.Quaternion(),h:new THREE.Quaternion(),on:false};
+  const q=o.w362;
   if(q.on){c.quaternion.copy(q.c);h.quaternion.copy(q.h);q.on=false;}
   const result=stock.apply(this,arguments);
   if(!dt||!P||P.dead||MODE!=='play'||!o.vis||o.talk||o.sz28||o.carry||DLG.on||PANEL||

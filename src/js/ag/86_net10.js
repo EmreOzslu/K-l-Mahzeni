@@ -21,14 +21,13 @@ function lkMerge10(a,b){const o=Object.assign({},a||{});for(const k in b){const 
 /* uzak modelde PvP sıkış-uza */
 {const _rn=render;render=function(){try{for(const k in NET.remote){const r=NET.remote[k];if(!(r.sqP10>0)||!r.rig)continue;r.sqPT10+=1/60;const k2=Math.max(0,1-r.sqPT10/.12),s=r.sqP10*k2*Math.sin(Math.min(1,r.sqPT10/.12)*Math.PI);r.rig.root.scale.set(1+s,1-s,1+s);if(k2<=0){r.sqP10=0;r.rig.root.scale.set(1,1,1);}}}catch(e){}return _rn.apply(this,arguments);};}
 /* arena şeridi: raunt, skor, rakip can */
-XTICK.push(()=>{let h=$('#arh10');if(!Z||!Z.pvp){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='arh10';document.body.appendChild(h);}const rs=Object.values(NET.remote).filter(r=>r.zk===zoneKey());
- const sc=ARENA.score||{};const html=`<b>Raunt ${ARENA.round||1}/3</b><span>${esc(P.name)} ${sc[P.name]||0}</span>`+rs.map(r=>`<span>${esc(r.name||'?')} ${sc[r.name]||0} <i style="--h:${Math.round((r.hp||0)*100)}%"></i></span>`).join('');if(h._h!==html){h._h=html;h.innerHTML=html;}});
+/* Optimizasyon: arena tablosu her karede (arena dışında da) DOM'da aranıyordu; öğe referansı tutulur, yalnız bağlantısı koptuysa yeniden aranır. */
+{let arh10=null;XTICK.push(()=>{if(!Z||!Z.pvp){if(arh10){arh10.remove();arh10=null;}return;}let h=arh10&&arh10.isConnected?arh10:$('#arh10');if(!h){h=document.createElement('div');h.id='arh10';document.body.appendChild(h);}arh10=h;const rs=Object.values(NET.remote).filter(r=>r.zk===zoneKey());
+ const sc=ARENA.score||{};const html=`<b>Raunt ${ARENA.round||1}/3</b><span>${esc(P.name)} ${sc[P.name]||0}</span>`+rs.map(r=>`<span>${esc(r.name||'?')} ${sc[r.name]||0} <i style="--h:${Math.round((r.hp||0)*100)}%"></i></span>`).join('');if(h._h!==html){h._h=html;h.innerHTML=html;}});}
 /* maç sonu özeti */
 {const _ap=arenaApply;arenaApply=function(m){const r=_ap.apply(this,arguments);try{if(m&&m.done){const S=FEEL10.pvp;setTimeout(()=>{msg(`<b style="color:#ffd890">Arena özeti</b> · verilen hasar ${fmtN(Math.round(S.d))} · isabet ${S.h} · en yüksek vuruş ${fmtN(Math.round(S.mx))} · alınan ${fmtN(Math.round(S.tk))}`);},1200);}}catch(e){}return r;};}
 /* isim yanında bağlantı noktası */
 XTICK.push(()=>{if(!NET.on)return;for(const k in NET.remote){const r=NET.remote[k];if(!r.el)continue;const ping=NET.host?((NET.peers.find(p=>p.pid===r.i)||{}).ping):(NET.pings&&NET.pings[r.i]!=null?NET.pings[r.i]:(r.i===0?NET.ping:null));const c=ping==null?'':ping<90?'g':ping<180?'y':'r';if(r.el.dataset.pq!==c){r.el.dataset.pq=c;}}});
-/* geç gelen misafir: mühürlü patron arenasının dışında kalmasın */
-XTICK.push(dt=>{if(!NET.on||!Z||!Z.boss||!Z.arena||!Z.bossOn||P.dead)return;FEEL10.bt=(FEEL10.bt||0)-dt;if(FEEL10.bt>0)return;FEEL10.bt=1;const A=Z.arena;if(dist(P.x,P.z,A.x,A.z)>A.r+1.5&&Z.sealed&&Z.sealed.length){const a=Math.atan2(P.z-A.z,P.x-A.x);const fp=freeSpot(Z,A.x+Math.cos(a)*(A.r-2.5),A.z+Math.sin(a)*(A.r-2.5));if(fp){P.x=fp.x;P.z=fp.z;msg('Patron arenasına alındın');}}});
 /* ağ hataları oyunu durduran kutu yerine rozet */
 function netBadge10(t){let b=$('#nb10');if(!b){b=document.createElement('div');b.id='nb10';document.body.appendChild(b);}b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');}
 window.addEventListener('error',e=>{const m=String(e.message||'');if(NET&&NET.on&&/RTC|ICE|DataChannel|WebSocket|mqtt|SDP|peer/i.test(m)){e.preventDefault&&e.preventDefault();e.stopImmediatePropagation&&e.stopImmediatePropagation();netBadge10('Bağlantı dalgalandı · onarılıyor');}},true);

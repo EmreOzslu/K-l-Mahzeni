@@ -7,14 +7,14 @@
 const RK17={mult:t=>1+t*.75,ranks:[[0,'Bakır','#b87a4a'],[100,'Tunç','#c8945a'],[300,'Gümüş','#d8dce8'],[700,'Altın','#ffd070'],[1500,'Elmas','#8fe8ff'],[3000,'Kül Lordu','#ff7040']],
  pix:{high:3.7e6,mid:1.6e6,low:1.0e6},lbMs:60000};
 PERSIST.push('dp17');
-function dpX17(){if(!P)return null;const w='w'+weekNo();P.dp17=P.dp17||{w,best:0,all:0,f:0,t:0};if(P.dp17.w!==w){P.dp17.w=w;P.dp17.best=0;}return P.dp17;}
+function dpX17(){if(!P)return null;const w='w'+weekNo();P.dp17=P.dp17||{w,best:0,all:0,f:0,t:0};if(P.dp17.w!==w){P.dp17.w=w;P.dp17.best=0;delete P.dp17.wf;delete P.dp17.wt;}return P.dp17;}
 function dpOf17(z){if(!z||z.kind!=='dungeon'||!z.floor)return 0;return Math.round(z.floor*RK17.mult(P.tier||0)*10);}
 function rank17(s){let r=RK17.ranks[0];for(const x of RK17.ranks)if(s>=x[0])r=x;return r;}
 function mahzen17(z,sh){if(!z)return'';if(z.kind==='town')return'Kül Kalesi';if(z.kind!=='dungeon')return z.name||'';const a=!sh&&ACTS&&ACTS[z.act]?ACTS[z.act].n:'';return `${a?a+' · ':''}Mahzen ${((z.floor-1)%50)+1}`;}
 function tierN17(){try{return (TIERS[P.tier||0].n||'').split('·')[0].trim();}catch(e){return'';}}
 /* yeni kat → puan, rekor */
 const DP17={lb:0};
-function dpCheck17(z){try{if(!z||z.kind!=='dungeon'||(NET&&NET.on&&!NET.host)||z.kuyu)return;const D=dpX17(),s=dpOf17(z);if(s<=D.best)return;const first=!D.all&&z.floor===1,r0=rank17(D.all);D.best=s;
+function dpCheck17(z){try{if(!z||z.kind!=='dungeon'||(NET&&NET.on&&!NET.host)||z.kuyu)return;const D=dpX17(),s=dpOf17(z);if(s<=D.best)return;const first=!D.all&&z.floor===1,r0=rank17(D.all);D.best=s;D.wf=z.floor;D.wt=P.tier||0;
  if(s>D.all){D.all=s;D.f=z.floor;D.t=P.tier||0;const r1=rank17(D.all);
   if(!first){if(r1!==r0){banner('Yeni Rütbe: '+r1[1],`${s} Derinlik Puanı`);try{sfx('drop4');}catch(e){}}
   else{banner('Yeni Derinlik Rekoru',`${s} DP · ${mahzen17(z)} · Kademe ${tierN17()}`);try{sfx('streak');}catch(e){}}
@@ -25,7 +25,7 @@ function dpCheck17(z){try{if(!z||z.kind!=='dungeon'||(NET&&NET.on&&!NET.host)||z
 /* haftalık tablo (MQTT, sunucusuz; kul kuyusu tablosuyla aynı yol, ayrı konu) */
 const DPLB17={rows:[],busy:false,t:0};
 function dpTopic17(){return'kulmahzeni/v1/dp/'+weekNo()+'/';}
-async function dpPush17(s){if(NET.room||typeof mqConnect!=='function'||!P.lbid)return;try{await mqConnect();MQ.onmsg=()=>{};const D=dpX17();const t=dpTopic17()+P.lbid,pl=JSON.stringify({n:P.name,c:P.cls,s,f:D.f,t:D.t,l:P.lvl,a:D.all,ic:(P.dp18||{}).ic||0,th:(P.dp18||{}).th||0});
+async function dpPush17(s){if(NET.room||typeof mqConnect!=='function'||!P.lbid)return;try{await mqConnect();MQ.onmsg=()=>{};const D=dpX17();const t=dpTopic17()+P.lbid,pl=JSON.stringify({n:P.name,c:P.cls,s,f:D.f,t:D.t,sf:D.best===s?D.wf:undefined,st:D.best===s?D.wt:undefined,l:P.lvl,a:D.all,ic:(P.dp18||{}).ic||0,th:(P.dp18||{}).th||0});
  const tb=mqStr(t),pb=_te.encode(pl);const body=new Uint8Array(tb.length+pb.length);body.set(tb,0);body.set(pb,tb.length);mqSend(mqPkt(0x31|1,body));setTimeout(mqClose,800);}catch(e){}}
 async function dpFetch17(){if(DPLB17.busy)return;if(NET.room){msg('Odadayken tablo yenilenmez');return;}DPLB17.busy=true;renderPanel();const rows={};
  try{await mqConnect();MQ.onmsg=(t,pl)=>{try{rows[t]=JSON.parse(pl);}catch(e){}};mqSub(dpTopic17()+'+');await new Promise(r=>setTimeout(r,2200));mqClose();DPLB17.rows=Object.values(rows).sort((a,b)=>b.s-a.s).slice(0,20);DPLB17.t=Date.now();}catch(e){}

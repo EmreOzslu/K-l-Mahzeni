@@ -5,19 +5,30 @@ function updateTimers(dt){for(let i=TIMERS.length-1;i>=0;i--){const o=TIMERS[i];
 function zoneMul(z){const a=z.alvl-1,Ti=TIERS[P.tier],m=z.mods||{},dp=z.depth||1,pm=typeof partyMul==='function'?partyMul():1;return{hp:(1+.3*a+.02*a*a)*Ti.hp*(1+(m.mlife||0)/100)*dp*pm,dmg:(1+.17*a+.005*a*a)*Ti.dmg*(1+(m.mdmg||0)/100)*Math.pow(dp,.62)*Math.sqrt(pm),spd:1+(m.mspd||0)/100};}
 
 /* ---------- flow field ---------- */
-let FLOW=null,flowT=0;
+let FLOW=null,flowT=0,flowQueue07=null;
+const flowDX07=[1,-1,0,0,1,1,-1,-1],flowDZ07=[0,0,1,-1,1,-1,1,-1];
 function updateFlow(dt){flowT-=dt;if(flowT>0||!Z||Z.kind==='town')return;flowT=.4;const W=Z.W,H=Z.H;if(!FLOW||FLOW.length!==W*H)FLOW=new Int16Array(W*H);FLOW.fill(9999);
- const sx=Math.floor(P.x),sy=Math.floor(P.z);if(cellAt(Z,sx,sy)!==0)return;const q=new Int32Array(W*H);let h=0,t=0;q[t++]=sy*W+sx;FLOW[sy*W+sx]=0;
+ const sx=Math.floor(P.x),sy=Math.floor(P.z);if(cellAt(Z,sx,sy)!==0)return;if(!flowQueue07||flowQueue07.length!==W*H)flowQueue07=new Int32Array(W*H);const q=flowQueue07;let h=0,t=0;q[t++]=sy*W+sx;FLOW[sy*W+sx]=0;
  while(h<t){const c=q[h++],cx=c%W,cy=(c/W)|0,d=FLOW[c];if(d>40)continue;
-  for(let k=0;k<8;k++){const ax=[1,-1,0,0,1,1,-1,-1][k],ay=[0,0,1,-1,1,-1,1,-1][k];const nx=cx+ax,ny=cy+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(Z.grid[n]!==0||FLOW[n]<=d+1)continue;
+  for(let k=0;k<8;k++){const ax=flowDX07[k],ay=flowDZ07[k];const nx=cx+ax,ny=cy+ay;if(nx<0||ny<0||nx>=W||ny>=H)continue;const n=ny*W+nx;if(Z.grid[n]!==0||FLOW[n]<=d+1)continue;
    if(ax&&ay&&(Z.grid[cy*W+nx]!==0||Z.grid[ny*W+cx]!==0))continue;FLOW[n]=d+1;q[t++]=n;}}}
 function flowDir(e){const W=Z.W,cx=Math.floor(e.x),cy=Math.floor(e.z);let best=FLOW?FLOW[cy*W+cx]:9999,bx=0,by=0;
- for(let k=0;k<8;k++){const ax=[1,-1,0,0,1,1,-1,-1][k],ay=[0,0,1,-1,1,-1,1,-1][k];const n=(cy+ay)*W+cx+ax;if(n<0||n>=FLOW.length)continue;if(FLOW[n]<best){best=FLOW[n];bx=ax;by=ay;}}
+ for(let k=0;k<8;k++){const ax=flowDX07[k],ay=flowDZ07[k];const n=(cy+ay)*W+cx+ax;if(n<0||n>=FLOW.length)continue;if(FLOW[n]<best){best=FLOW[n];bx=ax;by=ay;}}
  if(!bx&&!by)return null;const tx=cx+bx+.5,ty=cy+by+.5,l=Math.hypot(tx-e.x,ty-e.z)||1;return[(tx-e.x)/l,(ty-e.z)/l];}
 
 /* ---------- enemies ---------- */
 const barGeo=new THREE.PlaneGeometry(1,.08).translate(.5,0,0),barBg=new THREE.MeshBasicMaterial({color:0x140000,depthTest:false,transparent:true,opacity:.85});
 const barMats={0:new THREE.MeshBasicMaterial({color:0xc82020,depthTest:false,transparent:true}),1:new THREE.MeshBasicMaterial({color:0x5a6aff,depthTest:false,transparent:true}),2:new THREE.MeshBasicMaterial({color:0xe8c020,depthTest:false,transparent:true}),3:new THREE.MeshBasicMaterial({color:0xff6020,depthTest:false,transparent:true}),stun:new THREE.MeshBasicMaterial({color:0xf0e8c0,depthTest:false,transparent:true})};
+// Solo story encounters: length comes from life, not more damage or shorter tells.
+function paceLife07(z,rar,o={},role=''){
+ if(NET.on||!realFloor(z)||!Number.isInteger(z.floor)||z.floor<1||z.prolog10||
+    o.summon||o.ally||o.breach||o.ev||z.drill416||z.trial||z.wave)return 1;
+ if(role==='handGuard')return z.hand557&&(P.tier||0)>0?(z.floor===1?1.20:z.floor===2?1.23:1):1;
+ if(z.hand557||(!o.boss&&rar!==2))return 1;
+ if(o.boss)return z.floor<=5?1.42:1.50;
+ return role==='guard'?1.35:(z.floor<=5?1.22:1.30);
+}
+function controlLife07(e){return e.paceLife07?e.max/e.paceLife07:e.max;}
 function spawnEnemy(z,t,x,y,rar,o){o=o||{};const d=o.boss?BOSS[t]:ENEMY[t];if(!d)return null;const zm=zoneMul(z);const sz=rar===2?1.15:rar===1?1.06:1;
  const rig=buildRig({rig:d.rig,col:d.col,skin:d.skin,eye:d.eye,sc:(d.sc||1)*sz,pose:d.pose,horns:d.horns,bow:d.bow,crown:d.crown,bloat:d.bloat,tusks:d.tusks,antlers:d.antlers,wpn:d.wpn==='sword'?'great':d.wpn||(t==='caster'||t==='shade'?'staff':(t==='brute'?'mace':null)),wcol:d.eye});
  if(d.wpn==='staff'||t==='caster'||t==='shade')rig.holdStaff=1;rig.root.position.set(x,0,y);z.group.add(rig.root);
@@ -25,6 +36,8 @@ function spawnEnemy(z,t,x,y,rar,o){o=o||{};const d=o.boss?BOSS[t]:ENEMY[t];if(!d
  const e={t,d,rig,x,z:y,r:.32*(d.sc||1)*sz,hp:d.hp*zm.hp*hpm*(o.hpMul||1),dmg:d.dmg*zm.dmg*(rar===2?1.35:rar===1?1.12:1),spd:d.spd*zm.spd*R(.92,1.08),rar,aff:[],name:d.n,
   res:Object.assign({phys:0,fire:0,cold:0,light:0},d.res||{}),ail:{ign:0,ignD:0,frz:0,frozen:0,shock:0,stunB:0,stunned:0,vuln:0},aggro:!!o.aggro,cd:R(.5,1.5),act:null,actT:0,actDur:0,
   face:R(0,6),flash:0,hurt:0,dead:0,boss:!!o.boss,breach:!!o.breach,ev:!!o.ev,summon:!!o.summon,xpm:o.xpm==null?1:o.xpm,tm:{sk:R(2,5),lane:z.enemies.length%2?1:-1},kb:[0,0]};
+ const pace=t==='pvpd'?1:paceLife07(z,rar,o,o.paceGuard07?'guard':'');
+ if(pace!==1){e.hp*=pace;e.paceLife07=pace;}
  e.max=e.hp;
  if(rar===1&&o.aff)e.aff=o.aff.slice();
  if(rar===2){e.aff=shuffle(Object.keys(ELITE)).slice(0,RI(2,3));e.name=pick(RN1)+' '+pick(RN2);}
@@ -44,7 +57,7 @@ function spawnZone(z){if(z.kind==='town'||z.boss)return;const A=ACTS[z.act],m=z.
  const nr=RI(1,2)+(m.rares||0)+(z.alvl>10?1:0);
  for(let i=0;i<nr;i++){const r=pick(z.rooms.slice(1)),p=randIn(z,r);if(!p)continue;const t=pick(A.mobs);spawnEnemy(z,t,p.x,p.z,2);for(let k=0;k<2;k++){const q=randIn(z,r);if(q)spawnEnemy(z,t,q.x,q.z,1,{aff:['hiz']});}}
  if(z.kind==='dungeon'){const er=z.exitRoom;const p=randIn(z,er,1.5)||{x:er.cx+.5,z:er.cy+.5};const big=A.mobs.filter(m=>ENEMY[m]&&(ENEMY[m].sc||1)>=1.1);const t=pick(big.length?big:A.mobs);
-  const g=spawnEnemy(z,t,p.x,p.z,2,{hpMul:2.2+(z.ff||1)*.04});if(g){g.guard=1;g.name='Kat Bekçisi · '+g.name;g.rig.root.scale.setScalar(1.3);g.r*=1.3;g.dmg*=1.15;g.xpm=(g.xpm||1)*3;}
+  const g=spawnEnemy(z,t,p.x,p.z,2,{hpMul:2.2+(z.ff||1)*.04,paceGuard07:true});if(g){g.guard=1;g.name='Kat Bekçisi · '+g.name;g.rig.root.scale.setScalar(1.3);g.r*=1.3;g.dmg*=1.15;g.xpm=(g.xpm||1)*3;}
   for(let k=0;k<3;k++){const q=randIn(z,er);if(q)spawnEnemy(z,t,q.x,q.z,1);}}
  if(z.kind==='map'){const er=z.exitRoom,bk=ACTS[z.act].boss;const p=randIn(z,er,2)||{x:er.cx+.5,z:er.cy+.5};const b=spawnEnemy(z,bk,p.x,p.z,3,{boss:true,hpMul:.55});b.mapBoss=1;}
 }
@@ -214,9 +227,9 @@ function dealHit(e,s,mult,o){if(!e||e.dead||NET.cosm||(s&&s.cosm))return 0;o=o||
  {const fx0=o.fx!=null?o.fx:P.x,fz0=o.fz!=null?o.fz:P.z,l0=Math.hypot(e.x-fx0,e.z-fz0)||1;dmgNum(e.x,e.z,tot,top,crit,0,(e.x-fx0)/l0,(e.z-fz0)/l0);}
  e.sq=1;const melee=s.sk&&s.sk.tags&&s.sk.tags.includes('melee');if(!o.local272&&s.key&&(melee||crit))camPunch(e.x-P.x,e.z-P.z,(crit?.16:.06)*feel());if(crit&&s.key){critFlash();vSprite(e.x,1.2,e.z,'star_06',0xfff0b0,2.2,.25,1.5);}if(melee){if(!o.local272)hitstop(Math.min(.075,(crit?.065:.04)*feel()));rumble(crit?.7:.15,crit?.5:.35,crit?120:45);if(navigator.vibrate&&MOBILE)try{navigator.vibrate(crit?25:10);}catch(_){}}
  if(p.fire>0&&chance(s.ign+(crit?.25:0))){const dps=p.fire*.28,dur=4*(1+ST.igniteDur/100);if(dps*dur>A.ignD*A.ign){A.ignD=dps;A.ign=dur;}}
- if(p.cold>0)A.frz+=p.cold/(e.max*(e.boss?1.3:.4))*s.frz;
+ if(p.cold>0)A.frz+=p.cold/(controlLife07(e)*(e.boss?1.3:.4))*s.frz;
  if(p.light>0&&chance(s.shk+(crit?.2:0)))A.shock=4;
- if(p.phys>0)A.stunB+=p.phys/(e.max*(e.boss?1.4:.55))*s.stun;
+ if(p.phys>0)A.stunB+=p.phys/(controlLife07(e)*(e.boss?1.4:.55))*s.stun;
  if(s.vuln)A.vuln=4;
  const lc=(s.leech||0)+(P.buff.vamp||0);if(lc&&p.phys)P.hp=Math.min(ST.maxHp,P.hp+p.phys*lc);
  if(!o.noLuck)luckyHit(e,s);
@@ -250,15 +263,22 @@ function killEnemy(e,s,info){if(e.dead)return;if(NET.on&&!NET.host&&e.nid!=null&
  else if(e.summon&&!e.noDrop12&&chance(.15))dropGold(RI(2,6),e.x,e.z);
  if(e.boss)bossDefeated(e);
  mOnKill(e,info);uKill(e);
- if(e.guard)after(.7,()=>addGuardChest(Z,e.x,e.z));
+ // This chest opens the exit. Place it in the owning floor before a town warp can clear timers.
+ if(e.guard)addGuardChest(Z,e.x,e.z);
 }
 function bossDefeated(e){shake(1);hitstop(.25);sfx('boss');after(.9,()=>sfx('vo_win'));for(let i=0;i<4;i++)after(i*.15,()=>fireBurst(e.x+R(-1,1),1,e.z+R(-1,1),1.2));
  dropLoot(e.x,e.z,3,true);
  for(const o of Z.enemies)if(o.summon&&!o.dead)killEnemy(o);
- if(e.mapBoss){Z.cleared=true;banner('Harita Tamamlandı',esc(e.name)+' yenildi');const n=RI(1,2);for(let i=0;i<n;i++)dropItem(makeWaystone(Math.min(16,(Z.tier||1)+(chance(.4)?1:0)),RI(0,2)),e.x+R(-1,1),e.z+R(-1,1));
+ if(e.mapBoss){Z.cleared=true;msg(t18('Harita tamamlandı.','Map cleared.'));const n=RI(1,2);for(let i=0;i<n;i++)dropItem(makeWaystone(Math.min(16,(Z.tier||1)+(chance(.4)?1:0)),RI(0,2)),e.x+R(-1,1),e.z+R(-1,1));
   addExit(Z,e.x,e.z+2.5,'town');P.mapsDone=(P.mapsDone||0)+1;save();return;}
- const act=Z.act;banner(e.name+' yenildi',ACTS[act].n+' temizlendi');
- {const bu=BUNI.find(b=>b.boss===act),first=P.acts<act+1;if(bu)after(.6,()=>{const u=makeUnique(Z.alvl,null,bu.id);u.bound=1;const tell=()=>banner(bu.name,'Yalnızca '+e.name+' düşürür');if(first){CAD418.fixed(u,e.x,e.z+1.2);tell();}else CAD418.announce(u,e.x,e.z+1.2,tell);});
+ const act=Z.act;
+ {const bu=BUNI.find(b=>b.boss===act),first=P.acts<act+1;
+  if(bu){
+   const reward=()=>{const u=makeUnique(Z.alvl,null,bu.id);u.bound=1;const tell=()=>banner(bu.name,'Yalnızca '+e.name+' düşürür');
+    if(first){CAD418.fixed(u,e.x,e.z+1.2,true);after(.6,tell);}else CAD418.announce(u,e.x,e.z+1.2,tell);};
+   // Place the first guaranteed item before saving victory; changing zone clears timers.
+   if(first)reward();else after(.6,reward);
+  }
   dropGold(Math.round(400*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x-1,e.z);for(let i=0;i<4;i++)after(.2+i*.1,()=>dropCur(rollCurrency(),e.x+R(-1.5,1.5),e.z+R(-1.5,1.5)));}
  if(Z.floor===MAXFLOOR&&P.tier===3&&!P.mythic){P.mythic=true;after(3,()=>{sfx('myth');banner('MİTİK','Kül Mahzeni İşkence zorluğunda fethedildi');sfx('vo_win');shake(.6);msg('<b class="myt">MİTİK</b> rozeti kazanıldı · adın artık parlıyor');});}if(act+1<ACTS.length)after(4,()=>msg(`Sıradaki bölge: <b>${ACTS[act+1].n}</b>`));
  if(P.acts<act+1){P.acts=act+1;P.ascPts+=2;
@@ -320,7 +340,7 @@ function teleHits(o,x,z,r){const dx=x-o.x,dz=z-o.z,d=Math.hypot(dx,dz);r=r||.3;
 function updateTele(dt){for(let i=Z.tele.length-1;i>=0;i--){const o=Z.tele[i];o.t+=dt;const k=Math.min(1,o.t/o.delay);
   if(o.shape==='circle'||o.shape==='cone')o.fill.scale.setScalar(Math.max(.01,o.r*k));else if(o.shape==='ring')o.fill.scale.setScalar(lerp(o.r2,o.r,k));else o.fill.scale.set(o.w,Math.max(.01,o.len*k),1);
   if(o.t>=o.delay){Z.tele.splice(i,1);Z.group.remove(o.g);o.g.traverse(m=>{if(m.material)m.material.dispose();if(m.userData.own&&m.geometry)m.geometry.dispose();});
-   if(o.own==='e'){if(!(o.src&&o.src.dead&&o.cancelOnDeath)&&teleHits(o,P.x,P.z))enemyHitPlayer(o.src,o.dmg,o.el,'aoe');}
+   if(o.own==='e'){if(!(o.src&&o.src.dead&&o.cancelOnDeath)&&teleHits(o,P.x,P.z)&&(!o.los545||KMYAR545.clearHit(o,P.x,P.z)))enemyHitPlayer(o.src,o.dmg,o.el,'aoe');}
    else{for(const e of Z.enemies.slice())if(!e.dead&&teleHits(o,e.x,e.z,e.r))dealHit(e,o.s,o.mult||1,{fx:o.x,fz:o.z,kb:4,cue262:o.cue262});breakAt(o.x,o.z,o.r||1);}
    if(o.onRes)o.onRes();}}}
 function hazard(o){o.tick=0;o.age=0;if((o.kind==='fire'||o.kind==='pool')&&Z.hazards.length<60){decal(o.kind==='pool'?TEX.rune:TEX.scorch,o.x,o.z,o.r*2.2,o.kind==='pool'?({cold:0x60c0ff,light:0xc060ff,fire:0xff6020}[o.el]||0x9020c0):0xffffff,.7,o.t+1,o.kind==='pool');}Z.hazards.push(o);return o;}
@@ -473,9 +493,9 @@ function tpos(t,d){if(t)return[t.x,t.z];const[f1,f2]=fwd();return[P.x+f1*d,P.z+f
 function hitBreakable(x,z,r){for(const b of Z.brk)if(!b.dead&&dist(b.x,b.z,x,z)<b.r+r){breakProp(b);return true;}return false;}
 function breakAt(x,z,r){for(const b of Z.brk)if(!b.dead&&dist(b.x,b.z,x,z)<b.r+r)breakProp(b);}
 function chainFrom(x,z,y,s,hit,proc,first){let cur=first||null;if(!cur){let bd=6;for(const e of Z.enemies){if(e.dead||hit.has(e))continue;const d=dist(e.x,e.z,x,z);if(d<bd){bd=d;cur=e;}}}if(!cur)return;
- const pts=[[x,y,z]];let n=s.chains+1;while(cur&&n-->0){hit.add(cur);pts.push([cur.x,1,cur.z]);dealHit(cur,s,1,{noLuck:proc||n<s.chains-1});sparks(cur.x,1,cur.z,C_LIT,8,3,.35,.08,2);
+ const pts=[[x,y,z]],imp=[];let n=s.chains+1;while(cur&&n-->0){hit.add(cur);pts.push([cur.x,1,cur.z]);const hp=cur.hp,land=dealHit(cur,s,1,{noLuck:proc||n<s.chains-1});imp.push(land>0&&cur.hp<hp);sparks(cur.x,1,cur.z,C_LIT,8,3,.35,.08,2);
   let nx=null,bd=5.5;for(const e of Z.enemies){if(e.dead||hit.has(e))continue;const d=dist(e.x,e.z,cur.x,cur.z);if(d<bd){bd=d;nx=e;}}cur=nx;}
- boltFx(pts,0xb8a8ff,null,true);addLight(pts[1][0],1.5,pts[1][2],0xa090ff,2,.12);}
+ boltFx(pts,0xb8a8ff,null,true,ZINCIR459.play(s,proc,pts,imp));addLight(pts[1][0],1.5,pts[1][2],0xa090ff,2,.12);}
 function doRoll(){if(P.dead||P.roll>0||P.rollCd>0||P.ail.frozen>0)return;let dx=INP.mv.x,dz=INP.mv.z;if(Math.hypot(dx,dz)<.1){dx=Math.sin(P.face);dz=Math.cos(P.face);}const l=Math.hypot(dx,dz);
  mOnRoll();uRoll();ilahRoll();P.rdx=dx/l;P.rdz=dz/l;P.roll=.34;P.ifr=.3;P.rollCd=.6;P.busy=0;P.act=null;P.face=Math.atan2(P.rdx,P.rdz);sfx('roll');smoke(P.x,.1,P.z,4,[.12,.1,.08],.5,.8);}
 

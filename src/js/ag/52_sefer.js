@@ -36,7 +36,7 @@ async function sfGH(path,opt={}){const h={'Accept':'application/vnd.github+json'
  if(!r.ok)throw new Error(r.status===403||r.status===404?'anahtarda "public_repo" izni yok ya da sınır aşıldı':'GitHub '+r.status);return r.json();}
 const SFI={};async function sfIssue(w,create){if(SFI[w])return SFI[w];const L=await sfGH(`/repos/${SF_REPO}/issues?state=all&per_page=100&labels=sefer`,{auth:false}).catch(()=>sfGH(`/repos/${SF_REPO}/issues?state=all&per_page=100&labels=sefer`));
  const t='Haftalık Sefer · Hafta '+w;const f=L.find(i=>i.title===t);if(f)return SFI[w]=f.number;if(!create)return null;
- const n=await sfGH(`/repos/${SF_REPO}/issues`,{method:'POST',body:JSON.stringify({title:t,body:'Kül Mahzeni haftalık sefer skorları. Oyun içinden otomatik yazılır.',labels:['sefer']})});return SFI[w]=n.number;}
+ const n=await sfGH(`/repos/${SF_REPO}/issues`,{method:'POST',body:JSON.stringify({title:t,body:'Ashbelow haftalık sefer skorları. Oyun içinden otomatik yazılır.',labels:['sefer']})});return SFI[w]=n.number;}
 async function sfSubmit(s,run){const n=await sfIssue(run.w,true);const o={v:1,w:run.w,n:P.name,c:P.cls,l:P.lvl,sc:s.sc,t:Math.round(s.t),clr:Math.round(s.clr*100),dps:Math.round(s.dps),d:run.deaths,b:(typeof sfBuild8==='function'?sfBuild8():null)};
  await sfGH(`/repos/${SF_REPO}/issues/${n}/comments`,{method:'POST',body:JSON.stringify({body:'```kmsefer\n'+JSON.stringify(o)+'\n```'})});}
 const SFLB={t:0,w:0,rows:[],err:'',last:null};

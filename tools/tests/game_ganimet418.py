@@ -33,7 +33,7 @@ def check(ev):
   ok418(count418(3)===6&&count418(4)===2,'no stacked allowance');
   return ['10h: 5 + 1, extra 80ks: 1 + 1',count418(3),count418(4),P.tempo418];""")
  test("""const original=rollRarity;
-  function chest(){return {x:P.x,z:P.z,g:chestMesh(false)};}
+  function chest(){const it={x:P.x,z:P.z,g:chestMesh(false)};Z.inter.push(it);return it;}
   const from=[count418(3),count418(4)];const initialKeys=P.keys;
   for(const r of [3,4]){
    rollRarity=()=>r;

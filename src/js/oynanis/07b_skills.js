@@ -1,5 +1,7 @@
 /* ================= SKILL ARCHETYPES / ALLIES / GORE / MOUNTS ================= */
 const ELFX={phys:0xffd0a0,fire:0xff8030,cold:0x8fe0ff,light:0xc0b0ff};
+/* Kıyamet Çanı geometrisi paylaşılır: updateFx yalnız malzemeyi atar, her vuruşta yeni geometri GPU'da kalıyordu. */
+const BELLGEO07b={};
 function elBurst(x,y,z,el,r){if(el==='fire')fireBurst(x,y,z,r);else if(el==='cold')frostBurst(x,y,z,r);else if(el==='light'){sparks(x,y,z,C_LIT,18*r,6*r,.4,.12,2);addLight(x,y+.5,z,0xa090ff,2,.12);}
  else{sparks(x,y,z,[[.8,.7,.6]],10*r,4*r,.4,.08,9);smoke(x,.1,z,4*r,[.12,.1,.08],.7*r,1);}}
 function hitArea(x,z,r,s,mult,o){let n=0;for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,x,z)<r+e.r)dealHit(e,s,mult,Object.assign({fx:x,fz:z,kb:2.5,noLuck:n++>3},o||{}));breakAt(x,z,r);return n;}
@@ -15,17 +17,21 @@ const ARCH={
  line(s){const[fx,fz]=fwd(),len=s.p.len*Math.sqrt(s.area),w=s.p.w*Math.sqrt(s.area);
   after(firstSkillImpact07(s),()=>{if(!cue262.phase(s))sfx(s.sk===SKILLS[P.load[0]]?'swing':'slam');let n=0;
    for(const e of Z.enemies.slice()){if(e.dead)continue;const dx=e.x-P.x,dz=e.z-P.z,al=dx*fx+dz*fz,pe=Math.abs(dx*fz-dz*fx);if(al>-.5&&al<len+e.r&&pe<w/2+e.r)dealHit(e,s,1,{fx:P.x,fz:P.z,kb:5,noLuck:n++>3,local272:true,cue262:true});}
-   if(s.key==='s_ezici')TEMAS272.land(s,P.x+fx*Math.min(len,1.7),P.z+fz*Math.min(len,1.7));
-   for(let k=.8;k<len;k+=1.1){const x=P.x+fx*k,z=P.z+fz*k;impactDecal(TEX.crack,x,z,R(1.4,2),0xffffff,.8,10);elBurst(x,.2,z,s.sk.el,.5);breakAt(x,z,1);}});},
+   let yarik=false;
+   if(s.key==='s_ezici'){
+    const contact=Math.min(len,1.7),cx=P.x+fx*contact,cz=P.z+fz*contact;
+    TEMAS272.land(s,cx,cz);yarik=YARIK460.draw(s,cx,cz,fx,fz,len-contact);
+   }
+   for(let k=.8;k<len;k+=1.1){const x=P.x+fx*k,z=P.z+fz*k,d=impactDecal(TEX.crack,x,z,R(1.4,2),0xffffff,.8,10);if(yarik&&d?.m)d.m.visible=false;elBurst(x,.2,z,s.sk.el,.5);breakAt(x,z,1);}});},
  circle(s){after(firstSkillImpact07(s),()=>circleAt(P.x,P.z,s,s.p.r*Math.sqrt(s.area),1,true));},
  proj(s){const p=s.p,n=s.proj,sp=p.spread||.17;const k=p.kind;const sounds=k.startsWith('arrow')?'arrow':k==='fireball'?'fire':k==='bolt'?'zap':k==='ice'?'ice':'swing';
   const fire=()=>{if(!(cue262.tracked(s)?cue262.phase(s):FOLEY281.release(s,k)))sfx(sounds);for(let i=0;i<n;i++){const a=P.face+(i-(n-1)/2)*sp;spawnProj({kind:k,x:P.x+Math.sin(a)*.6,z:P.z+Math.cos(a)*.6,y:1.1,ang:a,spd:p.spd||14,life:p.life||1.3,own:'p',s,r:k==='arrowbig'?.4:.28,pierce:s.pierce,bounce:s.bounce,expl:p.expl});}};
   if(s.sk.anim==='shoot')after(firstSkillImpact07(s),fire);else fire();if(k==='fireball')addLight(P.x,1.5,P.z,0xff8030,2,.15);},
- chain(s,t){sfx('zap');if(!t||!t.e){const[x,z]=tpos(null,6);boltFx([[P.x,1.2,P.z],[x,.3,z]],ELFX[s.sk.el]);return;}chainFrom(P.x,P.z,1.2,s,new Set(),false,t.e);},
+ chain(s,t){sfx('zap');if(!t||!t.e){const[x,z]=tpos(null,6);boltFx([[P.x,1.2,P.z],[x,.3,z]],ELFX[s.sk.el],null,false,ZINCIR459.air(s,x,z));return;}chainFrom(P.x,P.z,1.2,s,new Set(),false,t.e);},
  ground(s,t){const p=s.p;const[x,z]=p.self?[P.x,P.z]:tpos(t,6),r=p.r*Math.sqrt(s.area);
   if(p.meteor){const m=new THREE.Mesh(FXG.sph,new THREE.MeshBasicMaterial({color:0xffb060}));m.scale.setScalar(.5);
    addFx(m,p.delay,(o,k)=>{o.position.set(lerp(x-4,x,k),lerp(14,0,k*k),lerp(z-2,z,k));PA.emit(o.position.x,o.position.y,o.position.z,R(-.5,.5),R(0,1),R(-.5,.5),.5,.7,pick(C_FIRE),0,2,1);});}
-  if(p.bell){const b=new THREE.Group();mesh(new THREE.CylinderGeometry(.5,1.3,1.8,16,1,true),mkMat(0x8a7a5a,{m:.8,r:.35,ds:1}),b,0,.9,0);b.position.set(x,12,z);
+  if(p.bell){const b=new THREE.Group();mesh(BELLGEO07b.g||(BELLGEO07b.g=new THREE.CylinderGeometry(.5,1.3,1.8,16,1,true)),mkMat(0x8a7a5a,{m:.8,r:.35,ds:1}),b,0,.9,0);b.position.set(x,12,z);
    addFx(b,p.delay+1.2,(o,k)=>{const tt=k*(p.delay+1.2);o.position.y=tt<p.delay?lerp(12,0,easeIn(tt/p.delay)):0;o.scale.setScalar(tt<p.delay?1:1+(tt-p.delay)*.1);o.traverse(m=>{if(m.material)m.material.opacity=1;});});}
   const col=p.cloud?0x9fe07a:p.blood?0xc02020:p.bell?0x8fe0ff:s.sk.el==='fire'?0xff8a30:0xffd090;
   const powder=BARUT330.is(s);
@@ -34,9 +40,9 @@ const ARCH={
    else if(p.bell){sfx('bell');shake(.7);frostBurst(x,.5,z,2.5);ringFx(x,z,0x9fdcff,.5,r*1.6,.6);for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,x,z)<r*1.3)e.ail.frz+=1.2;}
    else if(p.cloud){sfx('fire');for(let i=0;i<qn(26);i++)PN.emit(x+R(-r,r)*.7,.3,z+R(-r,r)*.7,R(-.3,.3),R(.1,.5),R(-.3,.3),R(2,3.5),R(1,1.6),[.25,.35,.15],0,.3,1);}
    else if(p.blood){sfx('gib');decal(pick(TEX.blood),x,z,r*2.2,0xffffff,.9,5);blood(x,.3,z,20);}
-   else{if(s.key==='z_cakma')TEMAS272.land(s,x,z);if(!cue262.phase(s))sfx('slam');shake(.45);impactDecal(TEX.crack,x,z,r*1.6,0xffffff,powder?.24:.85,powder?3:14);elBurst(x,.3,z,s.sk.el,1.4);ringFx(x,z,col,.4,powder?r:r*1.2,powder?.28:.35);}
+   else{if(s.key==='z_cakma')TEMAS272.land(s,x,z);if(!cue262.phase(s))sfx('slam');shake(.45);const d=impactDecal(TEX.crack,x,z,r*1.6,0xffffff,powder?.24:.85,powder?3:14);elBurst(x,.3,z,s.sk.el,1.4);const legacy=ringFx(x,z,col,.4,powder?r:r*1.2,powder?.28:.35);if(DEPREM461.show(s,x,z,r,false)){if(d?.m)d.m.visible=false;if(legacy)legacy.visible=false;}}
    if(p.haz)hazard({x,z,r:r*.8,t:p.cloud?4:p.blood?4:3,s,mult:p.cloud||p.blood?1:.35,own:'p',kind:p.cloud?'cloud':p.blood?'blood':'fire'});
-   if(p.after)tele({shape:'ring',x,z,r:r*1.8,r2:r*.9,delay:.7,own:'p',s,mult:.8,col,onRes:()=>{shake(.3);if(!cue262.phase(s,'wave'))sfx('slam');ringFx(x,z,col,r,r*1.9,.3);}});}});
+   if(p.after)tele({shape:'ring',x,z,r:r*1.8,r2:r*.9,delay:.7,own:'p',s,mult:.8,col,onRes:()=>{shake(.3);if(!cue262.phase(s,'wave'))sfx('slam');const legacy=ringFx(x,z,col,r,r*1.9,.3);if(DEPREM461.show(s,x,z,r,true)&&legacy)legacy.visible=false;}});}});
   if(powder)BARUT330.flight(target);},
  wall(s,t){const p=s.p;const n=Math.round(p.n*Math.sqrt(s.area));const el=s.sk.el,kind=el==='fire'?'fire':'spike';const T2=(p.t||3)*s.dur;
   let pts=[];if(p.ring){const[x,z]=tpos(t,5);for(let i=0;i<n;i++){const a=i/n*6.283;pts.push([x+Math.sin(a)*p.ring,z+Math.cos(a)*p.ring]);}}
@@ -70,7 +76,7 @@ const ARCH={
    for(let k=0;k<5;k++)spawnDebris(c.x,.5,c.z,R(-6,6),R(4,9),R(-6,6),'gore',c.col);
    let n=0;for(const e of Z.enemies.slice())if(!e.dead&&dist(e.x,e.z,c.x,c.z)<r+e.r){const sc=Object.assign({},s,{pk:{phys:s.pk.phys+c.max*.12,fire:s.pk.fire,cold:s.pk.cold,light:s.pk.light}});dealHit(e,sc,1,{fx:c.x,fz:c.z,kb:5,noLuck:n++>2});}}));},
  buff(s){const k=s.p.key;sfx(k==='nara'?'roar':'buff');
-  if(k==='nara'){buff('nara',8*s.dur,'Savaş Narası','#ff6a3a');ringFx(P.x,P.z,0xff5020,.4,s.p.r,.5);shake(.3);for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<s.p.r){e.ail.stunB+=.7;aggro(e);}}
+  if(k==='nara'){buff('nara',s.p.dur*s.dur,T16('Köz Öfkesi','Ember Rage'),'#ff7935');ringFx(P.x,P.z,0xff5020,.4,s.p.r,.5);shake(.3);for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<s.p.r){e.ail.stunB+=.7;aggro(e);}}
   else if(k==='demir'){buff('demir',6*s.dur,'Demir Deri','#c0c0c8');P.hp=Math.min(ST.maxHp,P.hp+ST.maxHp*.15);ringFx(P.x,P.z,0xc0c0d0,.3,2,.5);}
   else if(k==='buzk'){P.shield=ST.maxHp*.3;P.shieldT=8*s.dur;P.shieldC=0x8fe0ff;frostBurst(P.x,1,P.z,1.5);for(const e of Z.enemies)if(!e.dead&&dist(e.x,e.z,P.x,P.z)<s.p.r)e.ail.frz+=1;}
   else if(k==='barut'){sfx('reload');buff('barut',7*s.dur,'Barut Ateşi','#ffb040');fireBurst(P.x,1,P.z,1.2);ringFx(P.x,P.z,0xffa030,.3,s.p.r,.45);shake(.2);}

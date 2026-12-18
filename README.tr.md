@@ -1,15 +1,29 @@
 <p align="right"><a href="README.md">English</a> &nbsp;·&nbsp; <strong>Türkçe</strong></p>
 
-<p align="center"><a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="og-beta1.jpg" width="100%" alt="Kül Mahzeni · Beta 1. Elinde fenerle su basmış mahzene inen bir şövalye."></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="og-beta1.jpg" width="100%" alt="Ashbelow · Beta 1. Kapalı beta kapağı."></a></p>
 
 <p align="center"><strong>Sezon I &nbsp; / &nbsp; Kül Yağmurları</strong><br>
 <em>Emre Can Özuslu’nun karanlık fantezi dünyasında geçen aksiyon RPG’si</em></p>
 
-<p align="center"><a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
+<p align="center"><a href="https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
 
-<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/">Dünya vikisi</a></p>
+<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="editor/README.md">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/ash-studio/README.md">Ash Studio</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a> &nbsp;·&nbsp; <a href="docs/wiki/">Dünya vikisi</a></p>
 
 <p align="center"><img src="docs/readme/ozet-tr.png" width="100%" alt="50 diyara yayılan 250 kat · 8 sınıf ve 48 yükseliş yolu · dört kişilik parti ve Kül Arenası · tarayıcı ve Android; dokunmatik ekran, klavye ve kumanda."></p>
+
+## Güncel web yayını
+
+- **[Tarayıcıda oyna](https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html)**: Ashbelow’un tam kapalı betası. Onaylı Google hesabınla gir; karakter ilerlemesi Brorest sunucusuna eşitlenir. Davet kodu gerekmez.
+- **[Sahip önizlemesi](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: oyun sahibine özel, ayrı önizleme.
+- **[Herkese açık demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: ilk iki mahzen hesap açmadan oynanır. İkinciyi bitirince oyun içinden e-posta ile erişim istenir.
+- **[Onay paneli](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: oyun sahibi testçi izinlerini yönetir; erişimi kaldırmak kayıtları silmez.
+- **[Yayın raporu ve ajan devir notu](docs/WEB_RELEASE.md)**: dağıtım, yetkiler, testler ve bilinen sınırlar. Eski GitHub Pages kapalı. Atölye ve viki ayrı belgelenir; Android paketi yukarıda bağlantılıdır.
+
+## Ash Studio
+
+[Stüdyo dizini](docs/ash-studio/README.md) · [Varlık ve karar kataloğu](docs/ash-studio/registry.json) · [Ajan entegrasyonu](tools/ash-integration/README.md)
+
+Oyun, atölye ve yayın hattı birbirinden ayrı. Geliştirmeye dizinden başla; paralel işler mevcut dosya kilitleriyle ayrı dallarda yürür.
 
 ## Demir kafes
 
@@ -69,18 +83,18 @@ Bu değişikliklerin çoğu yeni ve ince ayarı sürüyor. Yayınlanan her sür�
 
 ## Ostrel dünyası
 
-**[Kül Mahzeni vikisi](https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/)**, oyunun hikâyesine ve dünyasına oyuncu gözüyle bir rehberdir. Batı Kıyı ile Kül Kalesi'nin tıklanabilir haritası, 50 diyarın tamamını gösteren kuyu kesiti, beş bölüm patronu, sekiz sınıf, fraksiyonlar ve ana karakterler burada. Hikâyenin sırları sen açana kadar gizli kalır; oynamadan önce de rahatça okuyabilirsin.
+**[Ashbelow vikisi](docs/wiki/)**, oyunun hikâyesine ve dünyasına oyuncu gözüyle bir rehberdir. Batı Kıyı ile Kül Kalesi'nin tıklanabilir haritası, 50 diyarın tamamını gösteren kuyu kesiti, beş bölüm patronu, sekiz sınıf, fraksiyonlar ve ana karakterler burada. Hikâyenin sırları sen açana kadar gizli kalır; oynamadan önce de rahatça okuyabilirsin.
 
 ## Oyuna başla
 
-**[Tarayıcıda oyna](https://emreozslu.github.io/K-l-Mahzeni/)**. Telefon veya tablet kullanıyorsan cihazı yatay çevir. iPhone ve iPad’de kısayol eklemek için Safari’de **Paylaş → Ana Ekrana Ekle** seçeneğini kullan. Android için [APK sürümünden](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) `KulMahzeni.apk` dosyasını indir. APK ve tarayıcı sürümleri farklı zamanlarda güncellenebilir.
+**[Tarayıcıda oyna](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**. Telefon veya tablet kullanıyorsan cihazı yatay çevir. iPhone ve iPad’de kısayol eklemek için Safari’de **Paylaş → Ana Ekrana Ekle** seçeneğini kullan. Android için [APK sürümünden](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) `KulMahzeni.apk` dosyasını indir. APK ve tarayıcı sürümleri farklı zamanlarda güncellenebilir.
 
 **Klavye** &nbsp; `WASD` hareket · `Shift` kaçış · `Boşluk` ve `1–4` beceriler · `Q` / `E` iksirler. Dokunmatik ekran ve kumanda da desteklenir. Oyunun dilini oyun içindeki dil düğmesinden değiştir.
 
 <details>
 <summary><strong>Geliştirme</strong> · Kaynak, araçlar ve yol haritası</summary>
 
-Kül Mahzeni, yalın JavaScript ve three.js r147 kullanır. [Kaynak dosyalarını](src/README.md) düzenledikten sonra web girişini [derleme aracıyla](tools/build.py) yeniden oluştur.
+Ashbelow, yalın JavaScript ve three.js r147 kullanır. [Kaynak dosyalarını](src/README.md) düzenledikten sonra web girişini [derleme aracıyla](tools/build.py) yeniden oluştur.
 
 [Varlık Atölyesi](editor/README.md) tarayıcıda çalışır. Sekiz kahraman için 3B poz stüdyosu, 900 hareket yakalama önizlemesinden oluşan bir kitaplık ve animasyon geri bildirimi için bir referans panosu içerir.
 
@@ -92,6 +106,6 @@ Kül Mahzeni, yalın JavaScript ve three.js r147 kullanır. [Kaynak dosyaların�
 
 ### Emeği geçenler ve haklar
 
-Emre Can Özuslu, Kül Mahzeni’ni geliştirirken kodun, görsellerin, ses efektlerinin ve seslendirmelerin bir bölümünde yapay zekâ araçlarından yararlandı. Üçüncü taraf içeriklerin belgelenmiş kaynakları ve kullanım koşulları [varlık kredilerinde](assets/CREDITS.md) yer alıyor. Karakter ve atölye hareketlerinin bir bölümü, The Ohio State University bünyesindeki [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) kayıtlarından [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) lisansıyla uyarlandı.
+Emre Can Özuslu, Ashbelow’ni geliştirirken kodun, görsellerin, ses efektlerinin ve seslendirmelerin bir bölümünde yapay zekâ araçlarından yararlandı. Üçüncü taraf içeriklerin belgelenmiş kaynakları ve kullanım koşulları [varlık kredilerinde](assets/CREDITS.md) yer alıyor. Karakter ve atölye hareketlerinin bir bölümü, The Ohio State University bünyesindeki [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) kayıtlarından [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) lisansıyla uyarlandı.
 
 <sub>© 2025–2026 Emre Can Özuslu. Tüm hakları saklıdır. Deponun herkese açık olması oyuna açık kaynak lisansı vermez. [Proje lisansı](LICENSE) ve [three.js MIT bildirimi](vendor/three-r147/LICENSE) için ilgili bağlantılara bak. Üçüncü tarafların kendi koşulları geçerlidir. Ortaklık veya onay ima edilmez.</sub>

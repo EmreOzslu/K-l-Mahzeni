@@ -20,14 +20,19 @@ function realDun(){return Z&&Z.kind==='dungeon'&&!Z.boss&&!Z.sefer&&!Z.kuyu;}
   if(false&&!e.dead&&e.hp>0&&e.hp<e.max*.12&&e.rar<2&&!e.boss&&!e.lord&&!e.gob&&h0>e.hp){killEnemy(e,s,{dx:e.x-P.x,dz:e.z-P.z,big:1,over:1,el:el||'phys'});v5c('exec');STY5.add(25);hitstop(.04);shake(.18);
    sparks(e.x,1.1,e.z,[[1,.95,.8],[1,.6,.3]],12,6,.3,.07);v5Float(e.x,e.z,'İNFAZ','#ffd070');if(chance(.25))dropOrb(e.x,e.z,'life');}}catch(x){}return r;};}
 /* ---------- 5) Stil sayacı ---------- */
-const STY5={p:0,idle:0,best:0,rk:-1,el:null,add(n){this.p=Math.min(700,this.p+n);this.idle=0;}};
+const STY5={p:0,idle:0,best:0,rk:-1,el:null,add(n){
+ this.p=Math.min(700,this.p+n);this.idle=0;
+ // The recap measures the peak even if the meter is hidden or the player
+ // leaves the floor before another frame has had a chance to draw.
+ this.best=Math.max(this.best,styRank());
+}};
 const RKS=[['D',0,'#8a8a8a'],['C',60,'#7fe0ff'],['B',150,'#5fef6a'],['A',300,'#ffb040'],['S',500,'#ff4a6a']];
 function styRank(){let r=0;for(let i=0;i<RKS.length;i++)if(STY5.p>=RKS[i][1])r=i;return r;}
-XTICK.push(dt=>{if(!P||MODE!=='play')return;STY5.idle+=dt;if(STY5.idle>2)STY5.p=Math.max(0,STY5.p-dt*(18+STY5.p*.05));const r=styRank();
+XTICK.push(dt=>{if(!P||MODE!=='play')return;STY5.idle+=dt;if(STY5.idle>2)STY5.p=Math.max(0,STY5.p-dt*(18+STY5.p*.05));
  if(!STY5.el){STY5.el=document.createElement('div');STY5.el.id='sty5';STY5.el.innerHTML='<b></b><i><u></u></i><small></small>';document.body.appendChild(STY5.el);}
  const show=false,dv=show?'flex':'none';if(STY5.el.style.display!==dv)STY5.el.style.display=dv;/* her kare aynı değeri yazmasın */if(!show){STY5.rk=-1;return;}
- const R0=RKS[r],nx=RKS[r+1];STY5.el.style.setProperty('--c',R0[2]);STY5.el.querySelector('b').textContent=R0[0];STY5.el.querySelector('u').style.width=(nx?(STY5.p-R0[1])/(nx[1]-R0[1])*100:100)+'%';STY5.el.querySelector('small').textContent='ganimet +%'+Math.round(r*6.25);
- if(r>STY5.rk&&STY5.rk>=0){STY5.el.classList.remove('up');void STY5.el.offsetWidth;STY5.el.classList.add('up');if(r===4){sfx('streak');document.body.classList.add('srank');setTimeout(()=>document.body.classList.remove('srank'),600);}}STY5.rk=r;STY5.best=Math.max(STY5.best,r);});
+ const r=styRank(),R0=RKS[r],nx=RKS[r+1];STY5.el.style.setProperty('--c',R0[2]);STY5.el.querySelector('b').textContent=R0[0];STY5.el.querySelector('u').style.width=(nx?(STY5.p-R0[1])/(nx[1]-R0[1])*100:100)+'%';STY5.el.querySelector('small').textContent='ganimet +%'+Math.round(r*6.25);
+ if(r>STY5.rk&&STY5.rk>=0){STY5.el.classList.remove('up');void STY5.el.offsetWidth;STY5.el.classList.add('up');if(r===4){sfx('streak');document.body.classList.add('srank');setTimeout(()=>document.body.classList.remove('srank'),600);}}STY5.rk=r;});
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,d,el,k){const h0=P.hp;const r=_eh.apply(this,arguments);try{if(P.hp<h0)STY5.p*=.6;if(src&&src.t)P.lastKT={t:src.t,n:src.name||''};}catch(e){}return r;};}
 {const _bm=bigMsg;bigMsg=function(t){try{if(/KUSURSUZ/.test(t))STY5.add(40);}catch(e){}return _bm.apply(this,arguments);};}
 /* ---------- ortak öldürme kancası: stil, ganimet bonusu, hırsız, intikam, ödül, son vuruş ---------- */
@@ -41,7 +46,7 @@ const FST={t0:performance.now(),kills:0,maxHit:0,g0:0,best:null,f:0};
  }catch(x){}return r;};}
 /* ---------- 3) Kül Hırsızı · 4) İntikamcı · 6) Lanet Sunağı · 7) Lanetli Sandık · 16) Kan Avı ---------- */
 function nearFree(d0,d1){for(let i=0;i<20;i++){const a=R(0,6.28),d=R(d0,d1);const x=P.x+Math.cos(a)*d,z=P.z+Math.sin(a)*d;if(!blocked(x,z,.4))return{x,z};}return null;}
-function v5Floor(z){if(!realDun())return;FST.t0=performance.now();FST.kills=0;FST.maxHit=0;FST.g0=P.gold;FST.best=null;FST.f=z.floor;STY5.best=0;AMB5.n=0;AMB5.calm=0;
+function v5Floor(z){if(!realDun())return;FST.t0=performance.now();FST.kills=0;FST.maxHit=0;FST.g0=P.gold;FST.best=null;FST.f=z.floor;STY5.p=STY5.idle=STY5.best=0;STY5.rk=-1;AMB5.n=0;AMB5.calm=0;
  setTimeout(()=>{if(Z!==z)return;
   if(false){const r=pick(z.rooms.slice(2))||z.rooms[1];const p=r&&randIn(z,r);if(p){const e=spawnEnemy(z,pick(mobs()),p.x,p.z,1,{});if(e){e.gob=performance.now();e.dmg=0;e.name='Kül Hırsızı';e.max*=2.2;e.hp=e.max;e.spd*=1.5;try{e.rig.root.traverse(m=>{if(m.material&&m.material.emissive){m.material=m.material.clone();m.material.emissive.setHex(0xffc040);m.material.emissiveIntensity=.6;}});}catch(_){}
    const sp=v5Spr('$','#ffd040',.9);sp.position.y=2.4;e.rig.root.add(sp);banner('Kül Hırsızı!','Altın torbalı bir hırsız katta · kaçmadan yakala');sfx('cackle');}}}
@@ -53,7 +58,7 @@ function v5Floor(z){if(!realDun())return;FST.t0=performance.now();FST.kills=0;FS
   if(false){const r=pick(z.rooms.slice(1));const p=r&&randIn(z,r);if(p){const g=new THREE.Group();mesh(RG.box,new THREE.MeshStandardMaterial({color:0x140c08,emissive:0x400a04,emissiveIntensity:.6}),g,0,.45,0,1.1,.9,.75);g.position.set(p.x,0,p.z);z.group.add(g);
    const it={kind:'cchest5',x:p.x,z:p.z,r:1.6,label:'Lanetli Sandık · 20 sn hayatta kal',g,act(){z.inter.splice(z.inter.indexOf(it),1);cchestRun(z,p,g);}};z.inter.push(it);z.labels.push({x:p.x,y:1.8,z:p.z,t:'Lanetli Sandık',sub:'dalga etkinliği'});}}
  },1800);}
-{const _ef=enterFloor;enterFloor=function(){const pz=Z;try{if(pz&&pz.kind==='dungeon'&&FST.f===pz.floor&&!P.dead)floorCard(pz);}catch(e){}const r=_ef.apply(this,arguments);try{if(Z!==pz)v5Floor(Z);}catch(e){console.warn(e);}return r;};}
+{const _ef=enterFloor;enterFloor=function(){const pz=Z;try{if(pz&&pz.kind==='dungeon'&&FST.f===pz.floor&&!P.dead)recordFloor5();}catch(e){}const r=_ef.apply(this,arguments);try{if(Z!==pz)v5Floor(Z);}catch(e){console.warn(e);}return r;};}
 XTICK.push(dt=>{if(!Z||!Z.enemies||!P)return;const now=performance.now();for(const e of Z.enemies){if(!e.gob||e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<10){if(!e.seen)e.seen=now;const ax=(e.x-P.x)/d,az=(e.z-P.z)/d;moveEnt(e,ax*e.spd*1.25*dt,az*e.spd*1.25*dt,e.r);e.rig.root.position.set(e.x,0,e.z);e.face=Math.atan2(ax,az);if(chance(dt*3))dropGold(R(3,8),e.x,e.z);}
  if(e.seen&&now-e.seen>14000){e.dead=.001;e.gone=true;e.gob=0;smoke(e.x,.4,e.z,20,null,1.4,1.2);sfx('tele');msg('Kül Hırsızı kaçtı…');}}});
 {const _pd=playerDie;playerDie=function(){const was=P.dead;const r=_pd.apply(this,arguments);try{if(!was&&P.dead&&P.lastKT&&Z&&Z.kind==='dungeon')P.nem={t:P.lastKT.t,n:P.lastKT.n,f:Z.floor};}catch(e){}return r;};}
@@ -114,10 +119,13 @@ setTimeout(function dly(){
  }
  dailyReward230();
 },5000);
-/* ---------- 14) Kat özeti kartı ---------- */
-function floorCard(z){const t=(performance.now()-FST.t0)/1000;if(t<8||FST.kills<3)return;const g=Math.max(0,P.gold-FST.g0);const rk=RKS[STY5.best]||RKS[0];P.rec5=P.rec5||{};const rec=(k,v)=>{const nb=v>(P.rec5[k]||0);if(nb)P.rec5[k]=v;return nb;};
- const rows=[['Süre',`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`,false],['Öldürme',FST.kills,rec('k',FST.kills)],['En yüksek vuruş',Math.round(FST.maxHit),rec('h',Math.round(FST.maxHit))],['Altın',g,rec('g',g)],['Stil',rk[0],false]];
- const d=document.createElement('div');d.id='fcard5';d.className=z.boss||z.lordArena?'boss':'';d.innerHTML=`<small>${esc(z.name||'')}</small><b>KAT ÖZETİ</b>${rows.map(r=>`<div class="${r[2]?'rec':''}"><span>${r[0]}</span><em>${r[1]}${r[2]?' ★':''}</em></div>`).join('')}`;document.body.appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>d.classList.add('out'),2500);setTimeout(()=>d.remove(),3000);}
+/* ---------- 14) Kat rekorları (otomatik sonuç kartı yok) ---------- */
+function recordFloor5(){const t=(performance.now()-FST.t0)/1000;if(t<8||FST.kills<3)return;
+ const rec=P.rec5||(P.rec5={});const g=Math.max(0,P.gold-FST.g0),h=Math.round(FST.maxHit);
+ if(FST.kills>(rec.k||0))rec.k=FST.kills;
+ if(h>(rec.h||0))rec.h=h;
+ if(g>(rec.g||0))rec.g=g;
+}
 {const _dh=dealHit;dealHit=function(e,s,m,o){const h0=e&&e.hp;const r=_dh.apply(this,arguments);try{if(e&&h0>e.hp){const d=h0-Math.max(0,e.hp);if(d>FST.maxHit&&d<1e9)FST.maxHit=d;}}catch(x){}return r;};}
 /* ---------- 15) Seviye aurası ---------- */
 // Four tapered arcs and compass studs, one draw with no additive bloom.

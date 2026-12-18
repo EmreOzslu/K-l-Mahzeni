@@ -1,0 +1,23 @@
+{
+  "name": "kul-mahzeni",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "preview_urls": false,
+  "main": "./request.mjs",
+  "assets": {
+    "directory": "./out-demo",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/request",
+      "/request/*"
+    ],
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "ASKS",
+      "database_name": "kul-mahzeni-basvurular",
+      "database_id": "589f4ebb-e130-4964-b021-b6074c731508"
+    }
+  ]
+}

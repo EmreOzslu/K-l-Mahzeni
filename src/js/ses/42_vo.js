@@ -14,7 +14,9 @@ try{const S=STORY[0];S.pro=[['Anlatıcı',VO.a1pro.t,'a1pro'],['Demirci Aldrek',
 const VOV='v2';const VOB={};let VOCUR=null;
 function voBuf(k){if(VOB[k])return VOB[k];const v=VO[k];if(!v||!AU.ctx)return Promise.reject();return VOB[k]=fetch(ASSET_BASE+'vo/'+v.f+'_'+VOV+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AU.ctx.decodeAudioData(b,ok,no)));}
 function voStop(){if(VOCUR){try{VOCUR.src.stop();}catch(e){}VOCUR=null;}}
-function voPlay(k,onDur,isCurrent){if(!SET.sound||!AU.ctx){onDur&&onDur(0);return;}voBuf(k).then(buf=>{if(isCurrent&&!isCurrent())return;voStop();const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=buf;g.gain.value=1.25;s.connect(g);g.connect(AU.out||c.destination);
+// Only spoken in-world characters in the crypt. Narration and standalone cinematic audio stay unchanged.
+const VO_CRYPT_NPC=new Set(['ozan0','a1ozan','hask','a1pre','a1epi']);
+function voPlay(k,onDur,isCurrent,voiceScale=1){if(!SET.sound||!AU.ctx){onDur&&onDur(0);return;}voBuf(k).then(buf=>{if(isCurrent&&!isCurrent())return;voStop();const c=AU.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=buf;g.gain.value=1.25*voiceScale;s.connect(g);g.connect(AU.out||c.destination);
  /* hafif yankı: ayrı küçük bir gönderim */if(AU.rv){const sg=c.createGain();sg.gain.value=.18;g.connect(sg);sg.connect(AU.rv);}
  if(AU.m){const m=AU.m.gain;m.setTargetAtTime(.2,c.currentTime,.25);s.onended=()=>{m.setTargetAtTime(.34,c.currentTime,.6);if(VOCUR&&VOCUR.src===s)VOCUR=null;};}
  s.start();VOCUR={src:s,k};onDur&&onDur(buf.duration);}).catch(()=>{if(!isCurrent||isCurrent())onDur&&onDur(0);});}
@@ -30,7 +32,7 @@ function voPre(){['intro','ozan0','a1pro','a1ozan','hask'].forEach(k=>voBuf(k).c
  const p=el.querySelector('p');
  if(!d?.vo||!p)return ret;
  const current=()=>seq===epoch&&DLG.on&&el.isConnected&&el.classList.contains('on')&&p.isConnected;
- voPlay(d.vo,dur=>{if(current()&&dur>0)DLG.t=Math.max(DLG.t,dur+1.2);},current);
+ voPlay(d.vo,dur=>{if(current()&&dur>0)DLG.t=Math.max(DLG.t,dur+1.2);},current,Z?.kind==='dungeon'&&VO_CRYPT_NPC.has(d.vo)?.70:1);
  return ret;
 };}
 /* hikâye: satırın 3. öğesi ses anahtarı */

@@ -1,0 +1,3 @@
+dal: claude/perf-p101-p150
+tarih: 2026-12-16
+modül: src/js/x/633_motor_dayanim.js

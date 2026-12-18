@@ -190,6 +190,8 @@ const TRACE271=(()=>{
   },
   frame(r,stamp){
    if(stamp===frame)return;frame=stamp;
+   // Tutuş ve IK sonrasında aynı uç örneğini alev ve iz birlikte kullanır.
+   if(typeof KOR579!=='undefined')KOR579.blade(r,samplingBox);
    if(!good()||!r||!armed(r)){if(current){current=null;for(const a of rails)reset(a);}return;}
    const q=currentCast271;
    if(q&&q!==current&&q.stamp===P.actStamp&&q.r===r&&q.z===Z){

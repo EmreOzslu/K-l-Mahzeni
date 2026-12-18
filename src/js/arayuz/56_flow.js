@@ -8,17 +8,17 @@ setInterval(()=>{const b=document.getElementById('s1btn'),pl=document.getElement
 const IBUF={i:-1,t:0};
 {const _us=useSkill;useSkill=function(i){const busy=P&&P.busy>0;const r=_us.apply(this,arguments);if(r===false&&busy&&!IBUF.run&&!(i===0&&INP.hold&&INP.hold[0])){IBUF.i=i;IBUF.t=performance.now();}return r;};}
 XTICK.push(()=>{if(IBUF.i<0||!P||P.dead)return;const now=performance.now();if(now-IBUF.t>150+Math.max(0,(P.busy||0)*1000)&&now-IBUF.t>400){IBUF.i=-1;return;}if(P.busy<=0){const i=IBUF.i;IBUF.i=-1;IBUF.run=1;try{useSkill(i);}finally{IBUF.run=0;}}});
-/* 3) Bekleme bitince parlama + %8 sıçrama + kısa titreşim; son 3 sn ondalıklı */
-{const prev={};XTICK.push(()=>{if(!P||!P.load)return;for(let i=0;i<5;i++){const k=P.load[i];if(!k)continue;const c=P.cds[k]||0;const was=prev[k]||0;prev[k]=c;const b=document.getElementById('s'+i);if(!b)continue;
+/* 3) Bekleme bitince parlama + %8 sıçrama + kısa titreşim; son 3 sn ondalıklı (önbellekli + kirli-bayraklı) */
+{const prev={},btnC=[],cdC=[],txtC=[],nmC=[];XTICK.push(()=>{if(!P||!P.load)return;for(let i=0;i<5;i++){const k=P.load[i];if(!k)continue;const c=P.cds[k]||0;const was=prev[k]||0;prev[k]=c;let b=btnC[i];if(!b||!b.isConnected){b=btnC[i]=document.getElementById('s'+i);cdC[i]=null;txtC[i]='';nmC[i]=null;}if(!b)continue;
  if(was>0&&c<=0){b.classList.remove('rdy');void b.offsetWidth;b.classList.add('rdy');if(i>0)hap(10);}
- let t=b.querySelector('.cd3');if(c>0&&c<3){if(!t){t=document.createElement('em');t.className='cd3';b.appendChild(t);}t.textContent=c.toFixed(1);}else if(t)t.remove();
+ const tx=(c>0&&c<3)?c.toFixed(1):'';
+ if(tx!==txtC[i]){txtC[i]=tx;let t=cdC[i];if(tx){if(!t||t.parentNode!==b){t=b.querySelector('.cd3');if(!t){t=document.createElement('em');t.className='cd3';b.appendChild(t);}cdC[i]=t;}t.textContent=tx;}else if(t){t.remove();cdC[i]=null;}}
  const sk=SKILLS[k];b.classList.toggle('nomana',!!(sk&&sk.cost&&!ST.bloodMagic&&!ST.rage&&P.mp<(sk.cost||0)*(ST.costMul||1)));}});}
 {const _fl=flask;flask=function(i){const a=P.fl&&P.fl[i];const r=_fl.apply(this,arguments);if(P.fl&&P.fl[i]<a)hap(18);return r;};}
 /* 4) Akış: kesintisiz öldürmede 3 sn %12 hareket; savaş dışı koridorlarda %22 tempo */
-const FLW={t:0,calm:0,ck:0,near:false};
-{const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if((P.streak||0)>=3)FLW.t=3;}catch(x){}return r;};}
-XTICK.push(dt=>{if(!P||MODE!=='play')return;if(FLW.t>0)FLW.t-=dt;FLW.ck-=dt;if(FLW.ck<=0){FLW.ck=.4;let n=false;const rr=FLW.near?16:13;/* histerezis: sınırda açık/kapalı titremesin */if(Z&&Z.enemies)for(const e of Z.enemies){if(!e.dead&&Math.abs(e.x-P.x)<rr&&Math.abs(e.z-P.z)<rr){n=true;break;}}FLW.near=n;}
- FLW.calm=(!FLW.near&&(P.lastHit||0)>3&&Z&&Z.kind!=='town')?Math.min(1,FLW.calm+dt*.8):Math.max(0,FLW.calm-dt*3);if(document.body.classList.contains('calm')===FLW.near)document.body.classList.toggle('calm',!FLW.near);});
+const FLW={t:0,calm:0,ck:0,near:false,calmDom:null};
+XTICK.push(dt=>{if(!P||MODE!=='play')return;if(FLW.t>0)FLW.t-=dt;FLW.ck-=dt;if(FLW.ck<=0){FLW.ck=.4;let n=false;const rr=FLW.near?16:13;if(Z&&Z.enemies)for(let i=0;i<Z.enemies.length;i++){const e=Z.enemies[i];if(!e.dead&&Math.abs(e.x-P.x)<rr&&Math.abs(e.z-P.z)<rr){n=true;break;}}FLW.near=n;}
+ FLW.calm=(!FLW.near&&(P.lastHit||0)>3&&Z&&Z.kind!=='town')?Math.min(1,FLW.calm+dt*.8):Math.max(0,FLW.calm-dt*3);const cm=!FLW.near;if(FLW.calmDom!==cm){FLW.calmDom=cm;document.body.classList.toggle('calm',cm);}});
 {const _ms=mSpeed;mSpeed=function(){return _ms()*(FLW.t>0?1.12:1)*(1+.22*FLW.calm);};}
 /* 5) Köşe düzeltme: köşeye sürtünce açık tarafa kay */
 {const _me=moveEnt;moveEnt=function(o,dx,dz,r){if(o!==P)return _me.apply(this,arguments);const x0=o.x,z0=o.z;const hit=_me.apply(this,arguments);try{if(hit){const mvd=Math.hypot(o.x-x0,o.z-z0),want=Math.hypot(dx,dz);if(want>1e-4&&mvd<want*.35){
@@ -26,8 +26,8 @@ XTICK.push(dt=>{if(!P||MODE!=='play')return;if(FLW.t>0)FLW.t-=dt;FLW.ck-=dt;if(F
 /* 6) Akıllı hedefleme (dokunmatik/kol): düşük can yüzdesi > yakınlık > seçkin */
 /* hedef yapışkanlığı: sürü içinde her vuruşta başka düşmana dönüp fırıl fırıl dönmesin (son hedef 1.5 sn tercih edilir) */
 const STK17={e:null,t:0};
-{const _at=aimTarget;aimTarget=function(range){if(INP.lockE&&!INP.lockE.dead)return _at.apply(this,arguments);if(INP.mouse&&INP.mAim)return _at.apply(this,arguments);let best=null,bs=1e9;
- for(const e of Z.enemies){if(e.dead||!e.rig.root.visible)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>range)continue;if(d>=2.5&&!losClear(P.x,P.z,e.x,e.z))continue;const sc=d*.55+(e.hp/Math.max(1,e.max))*2.2-(e.rar>=2||e.boss?.4:0)-(e===STK17.e&&performance.now()-STK17.t<1500?2.6:0);if(sc<bs){bs=sc;best=e;}}
+{const _at=aimTarget;aimTarget=function(range){if(INP.lockE&&!INP.lockE.dead)return _at.apply(this,arguments);if(INP.mouse&&INP.mAim)return _at.apply(this,arguments);let best=null,bs=1e9;const r2=range*range,now=performance.now();
+ for(let i=0;i<Z.enemies.length;i++){const e=Z.enemies[i];if(e.dead||!e.rig.root.visible)continue;const dx=e.x-P.x,dz=e.z-P.z,d2=dx*dx+dz*dz;if(d2>r2)continue;const d=Math.sqrt(d2);if(d>=2.5&&!losClear(P.x,P.z,e.x,e.z))continue;const sc=d*.55+(e.hp/Math.max(1,e.max))*2.2-(e.rar>=2||e.boss?.4:0)-(e===STK17.e&&now-STK17.t<1500?2.6:0);if(sc<bs){bs=sc;best=e;}}
  if(best){STK17.e=best;STK17.t=performance.now();}return best?{x:best.x,z:best.z,e:best}:null;};}
 /* 7) Vuruş duraksaması bütçesi: küçük duraksamalar 250 ms'de bir */
 {let last=0;const _hs=hitstop;hitstop=function(t){const now=performance.now();if(t<.07&&now-last<140)return;last=now;return _hs.call(this,Math.min(t,.11));};}
@@ -48,7 +48,8 @@ function pfoToggle(){PFO.on=!PFO.on;if(!PFO.on&&PFO.el){PFO.el.remove();PFO.el=n
 addEventListener('keydown',e=>{if(e.code==='F3'){e.preventDefault();pfoToggle();}});
 setTimeout(function bench(){try{if(localStorage.getItem('km_bench'))return;if(MODE!=='play'||!Z||Z.kind==='town'){setTimeout(bench,4000);return;}
  PFO.ft=[];setTimeout(()=>{const S=pfoStats();if(!S)return;localStorage.setItem('km_bench',JSON.stringify({fps:Math.round(S.fps),low:Math.round(S.low)}));
-  if((SET.q||'auto')==='auto'&&S.fps<38){SET.q=S.fps<24?'low':'mid';saveSet();msg(`<b style="color:#7fe0ff">Cihaz profili</b> · ortalama ${Math.round(S.fps)} FPS ölçüldü, kalite “${SET.q==='low'?'düşük':'orta'}” yapıldı (sonraki açılışta). Ayarlardan değiştirebilirsin.`);}},8000);}catch(e){}},6000);
+  // Keep the observed sample as diagnostics, never as a saved graphics preference.
+ },8000);}catch(e){}},6000);
 /* 11) Ayarlar: sarsıntı, titreşim, ileri görüş, performans katmanı */
 {const _sh2=setHTML;setHTML=function(){return _sh2.apply(this,arguments)+`<div class="sub">Akış ve his</div><div class="clw"><div class="row">Ekran sarsıntısı ${[0,.5,1].map(v=>`<button class="btn sm${SET.shkM===v?' pri':''}" data-flw="shk:${v}">%${v*100}</button>`).join('')}</div>
  <div class="row"><button class="btn sm${SET.hap?' pri':''}" data-flw="hap">Titreşim: ${SET.hap?'açık':'kapalı'}</button><button class="btn sm${CLA.m>0?' pri':''}" data-flw="la">İleri görüş kamerası: ${CLA.m>0?'açık':'kapalı'}</button><button class="btn sm${PFO.on?' pri':''}" data-flw="pfo">Performans katmanı (F3)</button></div></div>`;};}

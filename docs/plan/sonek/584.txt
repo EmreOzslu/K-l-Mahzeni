@@ -1,0 +1,3 @@
+dal: claude/mobil-rahatlik
+tarih: 2026-12-14
+modül: src/js/x/584_mobil_rahat.js

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AshEngine · Ashbelow</title>
+<link rel="stylesheet" href="ashengine.css">
+<script defer src="../vendor/three-r147/build/three.min.js"></script>
+<script defer src="../vendor/three-r147/examples/js/loaders/GLTFLoader.min.js"></script>
+<script defer src="../src/js/x/585_ashengine.js"></script>
+<script defer src="ashengine.js"></script></head>
+<body>
+<header><button id="menu" aria-label="Atölyeleri aç" aria-expanded="false">☰</button>
+<svg width="33" height="36" viewBox="0 0 36 36" fill="none" stroke="#efbd80" stroke-width="2"><path d="M3 30 18 3l15 27-15-8zM12 26l6-12 6 12M18 27v7"/></svg>
+<strong>Ash<span>Engine</span></strong><b id="title">Geçiş stüdyosu</b><small id="save">Yerel çalışma</small><button id="help">Yardım</button></header>
+<nav id="tools" aria-label="Atölyeler"></nav>
+<main id="studio">
+<section id="stage"><div class="overlay"><span class="live">●</span> <span id="heroName"></span></div>
+<div id="load" role="status">İskelet yükleniyor…</div>
+<div id="camera"><button id="front">Ön</button><button id="side">Yan</button><button id="home">¾</button><button id="out" aria-label="Uzaklaş">−</button><button id="in" aria-label="Yaklaş">+</button></div>
+<div id="motion"></div></section>
+<aside>
+<h1>Hareket geçişi</h1>
+<p>İki klip seç. Geçişi zaman çizgisinde izle.</p>
+<label>Karakter<select id="hero"><option value="sovalye">Kül Şövalyesi</option><option value="cadi">Fırtına Cadısı</option></select></label>
+<div class="pair"><button data-pair="run heavy">Koş → Vur</button><button data-pair="walk run">Hızlan</button><button data-pair="hit_f recover">Toparlan</button></div>
+<label class="a">A · Başlangıç<select id="a"></select></label>
+<label class="b">B · Hedef<select id="b"></select></label>
+<div class="pair"><button id="swap">A ⇄ B</button><button id="compare" aria-pressed="false">Keskin geçiş</button></div>
+<label>Geçiş süresi <output id="ms"></output><input id="duration" type="range" min="20" max="600" step="5"></label>
+<details open><summary>İnce ayar</summary>
+<label>Eğri<select id="curve"><option value="smooth">Yumuşak giriş ve çıkış</option><option value="quick">Hızlı temas</option><option value="linear">Doğrusal</option></select></label>
+<label>Eklem grubu<select id="mask"><option value="upper">Üst gövde · oyun</option><option value="all">Tüm gövde · prova</option></select></label>
+<label>A klibinden çıkış <output id="pct"></output><input type="range" id="cut" min="10" max="100"></label>
+<label class="check"><input type="checkbox" id="bones"> İskeleti göster</label>
+</details>
+<div class="pair"><button id="export">JSON indir</button><button id="import">İçe aktar</button></div>
+<input hidden id="file" type="file" accept=".json">
+<p id="note" role="status">Ayarlar bu tarayıcıda saklanır. Canlı oyunu değiştirmez.</p>
+</aside>
+<section id="timeline">
+<div class="row"><button id="play" aria-label="Oynat veya duraklat">Duraklat</button><button id="prev" aria-label="Önceki kare">−1</button><button id="next" aria-label="Sonraki kare">+1</button><button id="join">Geçişe git</button><select id="rate" aria-label="Hız"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="1.5">1,5×</option></select><output id="time"></output></div>
+<div id="track"><div id="ta"></div><div id="tb"></div><i id="mix"></i><input type="range" aria-label="Zaman çizgisi" id="seek" min="0" step=".001" max="1"></div>
+<div class="row foot"><span id="info"></span><span>Sürükle · Döndür &nbsp; / &nbsp; Tekerlek · Yaklaş</span></div></section>
+</main>
+<section id="work" hidden><div class="row"><span>Çıkmadan önce çalışmanı kaydet.</span><a id="direct" target="_blank" rel="noopener">Ayrı sekmede aç ↗</a></div><iframe id="frame" title="Atölye"></iframe></section>
+<dialog id="guide"><form method="dialog"><button>Kapat</button></form><h1>AshEngine rehberi</h1>
+<p>1. Karakter ve bir hazır geçiş seç. Sarı şerit ilk hareketi, turkuaz ikinciyi gösterir. Taralı bölümde iki poz birleşir.</p>
+<p>2. Geçişe git, ardından ok tuşlarıyla kare kare ilerle. Boşluk oynatır. Keskin geçiş ile yumuşatmayı aynı anda karşılaştırabilirsin.</p>
+<p>3. Üst gövde seçiliyken bacaklar doğrudan hedef klibe geçer. Oyunda ayaklar mevcut zemin ve temas sisteminde kalır. Tüm gövde seçimi yalnızca provaya aittir.</p>
+<p>4. JSON ile geçiş tarifini paylaş. Özel bir darbe, eklem veya zaman çizgisi için soldaki Hareket ve Poz araçlarını kullan. Her atölyenin kendi kayıt biçimi vardır.</p></dialog>
+</body></html>

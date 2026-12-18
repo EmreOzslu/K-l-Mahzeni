@@ -18,6 +18,55 @@ const ORBS=[];
 XTICK.push(dt=>{for(let i=ORBS.length-1;i>=0;i--){const o=ORBS[i];if(o.zz!==Z){ORBS.splice(i,1);continue;}o.t+=dt;o.g.position.y=.5+Math.sin(o.t*4)*.15;o.g.rotation.y+=dt*2;const d=Math.hypot(P.x-o.x,P.z-o.z);if(d<4){o.x=lerp(o.x,P.x,dt*4);o.z=lerp(o.z,P.z,dt*4);o.g.position.x=o.x;o.g.position.z=o.z;}
   if(d<.9){Z.group.remove(o.g);ORBS.splice(i,1);try{o.onPick();}catch(e){}sfx('pick');continue;}if(o.t>o.life){Z.group.remove(o.g);ORBS.splice(i,1);}}});
 function inter(z,x,y,kind,label,col,act,mk){const g=new THREE.Group();g.position.set(x,0,y);if(mk)mk(g);else{mesh(new THREE.CylinderGeometry(.3,.45,1.4,6),propMats().stoneD,g,0,.7,0);const c=mesh(RG.oct,mkMat(col,{e:col,ei:1.6,nomap:1}),g,0,1.7,0,.25,.38,.25);z.anim.push({t:'spin',o:c});}z.group.add(g);z.lights.push({x,y:1.6,z:y,c:col,i:1.1,r:4});const it={kind,x,z:y,r:1.8,label,g,act};z.inter.push(it);return it;}
+/* 533 · Explicit dungeon interaction props. Do not recolor generic markers, puzzles or loot. */
+const dungeonPropMats533=Object.create(null);
+let decorSeed533=0x533a0;
+function legacyProp533(g,k){
+ // r147 constructors consume four random words per UUID. Preserve the
+ // pre-existing seed position; new mesh construction uses a private seed.
+ if(k==='die'||k==='altar')propMats();
+ for(let i=0,n=k==='keg'?8:16;i<n;i++)Math.random();
+ return seeded(decorSeed533++,()=>dungeonProp533(g,k));
+}
+function dungeonProp533(g,k){
+ const M=(key,col,opt)=>dungeonPropMats533[key]||(dungeonPropMats533[key]=mkMat(col,opt));
+ const b=(geo,mat,x,y,z,sx,sy,sz)=>mesh(geo,mat,g,x,y,z,sx,sy,sz);
+ const stone=M('stone',0x514d47,{r:.96}),rim=M('rim',0x746758,{m:.46,r:.59}),
+  recess=M('recess',0x302c29,{r:.96,nomap:1}),iron=M('iron',0x423f3c,{m:.54,r:.66});
+ g.userData.dungeonProp533=k;
+ if(k==='pad'){
+  const lichen=M('lichen',0x726b47,{r:.84,nomap:1}),cap=M('cap',0x665646,{r:.92,nomap:1});
+  b(RG.cyl,stone,0,.06,0,.67,.12,.61);
+  const stem=b(RG.cyl,M('stem',0x524b39,{r:.94,nomap:1}),0,.28,0,.21,.48,.18);stem.rotation.z=.09;
+  const crown=b(RG.sph,cap,0,.57,0,.57,.22,.50);crown.rotation.z=-.07;
+  // One offset shelf, gills and muted spore patches distinguish it from a solid rock.
+  b(RG.sph,lichen,.15,.43,.01,.34,.12,.30);
+  for(let j=0;j<5;j++){const a=j*Math.PI*.4,l=b(RG.box,recess,Math.cos(a)*.21,.46,Math.sin(a)*.18,.18,.018,.025);l.rotation.y=-a;}
+ }else if(k==='keg'){
+  const wood=M('kegwood',0x3b3028,{r:.89});
+  b(RG.cyl,wood,0,.44,0,.78,.84,.78);
+  for(const y of [.16,.69])b(RG.cyl,iron,0,y,0,.83,.09,.83);
+  b(RG.cyl,wood,0,.875,0,.74,.04,.74);
+  b(RG.box,rim,0,.47,.40,.19,.15,.026);
+  b(RG.oct,M('bronze',0x93743d,{m:.63,r:.54,nomap:1}),0,.47,.43,.048,.055,.024);
+ }else if(k==='die'){
+  const bone=M('bone',0x9c8b70,{r:.84,nomap:1}),d=new THREE.Group();g.add(d);d.position.set(0,.73,0);d.rotation.y=.32;
+  b(RG.cyl,stone,0,.24,0,.63,.48,.63);
+  b(RG.box,stone,0,.493,0,.61,.065,.61);
+  mesh(RG.box,bone,d,0,0,0,.33,.33,.33);
+  for(const [x,y] of [[-.09,-.09],[0,0],[.09,.09],[-.09,.09],[.09,-.09]])mesh(RG.sph,recess,d,x,y,.166,.032,.032,.012);
+  for(const [x,z] of [[-.077,-.077],[.077,.077]])mesh(RG.sph,recess,d,x,.166,z,.031,.010,.031);
+  for(const y of [-.083,.083])mesh(RG.sph,recess,d,.166,y,0,.010,.034,.034);
+ }else if(k==='altar'){
+  b(RG.box,stone,0,.09,0,1.02,.18,.72);
+  b(RG.box,stone,0,.43,0,.79,.57,.52);
+  b(RG.box,rim,0,.75,0,.96,.10,.65);
+  b(RG.box,recess,0,.81,0,.66,.044,.39);
+  for(const x of [-.35,.35])b(RG.box,iron,x,.47,.29,.068,.46,.042);
+  const mark=b(RG.oct,mkMat(0x7a382a,{e:0x572114,ei:.3,r:.65,nomap:1}),0,.51,.289,.11,.16,.035);
+  mark.rotation.z=.11;
+ }
+}
 function rndSpot(z){const r=pick(z.rooms.slice(1).length?z.rooms.slice(1):z.rooms);return randIn(z,r,1.4);}
 /* ===== HER ZAMAN AÇIK MEKANİKLER ===== */
 const KT=[];let PINT=0;
@@ -35,9 +84,9 @@ const POOLS=[];XTICK.push(dt=>{for(let i=POOLS.length-1;i>=0;i--){const p=POOLS[
 /*10 tutuşan düşman ölünce ateş yayar (domino)*/ {const _kd2=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead,ign=e&&e.ail&&e.ail.ign>0;_kd2(e,s,i);if(!e||w||!ign||!inDungeon())return;for(const o of Z.enemies)if(!o.dead&&Math.hypot(o.x-e.x,o.z-e.z)<3){o.ail.ign=Math.max(o.ail.ign||0,3);o.ail.ignD=Math.max(o.ail.ignD||0,(e.max||100)*.02);}fireBurst(e.x,.4,e.z,.6);};}
 /* ===== KAT OLAYLARI (her katta 1-3 tanesi) ===== */
 const FEV={
- /*11*/ altinFici(z){for(let i=0;i<3;i++){const p=rndSpot(z);if(!p)continue;inter(z,p.x,p.z,'gbar','Altın Fıçı · kır',0xffd040,function(){this.used=true;this.g.visible=false;sfx('break');for(let k=0;k<10;k++)after(k*.04,()=>dropGold(Math.round(R(15,30)*(1+z.alvl*.4)),p.x+R(-1.5,1.5),p.z+R(-1.5,1.5)));},g=>{mesh(RG.cyl,mkMat(0xc89020,{e:0x604000,nomap:1}),g,0,.5,0,.45,1,.45);});}},
+ /*11*/ altinFici(z){for(let i=0;i<3;i++){const p=rndSpot(z);if(!p)continue;inter(z,p.x,p.z,'gbar','Altın Fıçı · kır',0x8f7148,function(){this.used=true;this.g.visible=false;sfx('break');for(let k=0;k<10;k++)after(k*.04,()=>dropGold(Math.round(R(15,30)*(1+z.alvl*.4)),p.x+R(-1.5,1.5),p.z+R(-1.5,1.5)));},g=>legacyProp533(g,'keg'));}},
  /*12*/ kurban(z){const p=rndSpot(z);if(p)inter(z,p.x,p.z,'sac','Kurban Taşı · canının %15\'i',0xc01030,function(){this.used=true;P.hp=Math.max(1,P.hp-ST.maxHp*.15);const B=pick([{n:'Kan Gücü',st:{allMore:60}},{n:'Kan Hızı',st:{aspd:50,cspd:50,move:25}},{n:'Kan Derisi',st:{lifeP:50,allRes:20}}]);BUFF.sac={t:45,st:B.st};calcStats();bigMsg(B.n+' · 45 sn','#ff3a5a');sfx('myth');});},
- /*13*/ zar(z){const p=rndSpot(z);if(p)inter(z,p.x,p.z,'dice','Kader Zarı · at',0xffffff,function(){this.used=true;const r=RI(1,6);bigMsg('ZAR: '+r,'#fff');sfx('craft');after(.6,()=>{if(r===1){for(let k=0;k<5;k++){const fp=freeSpot(Z,P.x+R(-4,4),P.z+R(-4,4));spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,1,{aggro:1});}banner('1 · Pusu!','');}else if(r===2){P.hp=Math.max(1,P.hp*.5);banner('2 · Lanet','Canın yarıya indi');}else if(r===3){dropGold(Math.round(300*(1+Z.alvl*.5)),P.x,P.z+1);banner('3 · Kese','');}else if(r===4){buffOn('red',20);banner('4 · Kızıl güç','20 sn');}else if(r===5){dropItem(makeGear(Z.alvl+1,3),P.x,P.z+1);banner('5 · Efsanevi şansı','');}else{for(let k=0;k<3;k++)dropItem(makeGear(Z.alvl+2,k?3:4),P.x+R(-1,1),P.z+1);banner('6 · JACKPOT!','');sfx('mythdrop');}});});},
+ /*13*/ zar(z){const p=rndSpot(z);if(p)inter(z,p.x,p.z,'dice','Kader Zarı · at',0x877963,function(){this.used=true;const r=RI(1,6);bigMsg('ZAR: '+r,'#fff');sfx('craft');after(.6,()=>{if(r===1){for(let k=0;k<5;k++){const fp=freeSpot(Z,P.x+R(-4,4),P.z+R(-4,4));spawnEnemy(Z,pick(ACTS[Z.act].mobs),fp.x,fp.z,1,{aggro:1});}banner('1 · Pusu!','');}else if(r===2){P.hp=Math.max(1,P.hp*.5);banner('2 · Lanet','Canın yarıya indi');}else if(r===3){dropGold(Math.round(300*(1+Z.alvl*.5)),P.x,P.z+1);banner('3 · Kese','');}else if(r===4){buffOn('red',20);banner('4 · Kızıl güç','20 sn');}else if(r===5){dropItem(makeGear(Z.alvl+1,3),P.x,P.z+1);banner('5 · Efsanevi şansı','');}else{for(let k=0;k<3;k++)dropItem(makeGear(Z.alvl+2,k?3:4),P.x+R(-1,1),P.z+1);banner('6 · JACKPOT!','');sfx('mythdrop');}});},g=>legacyProp533(g,'die'));},
  /*14*/ ayna(z){after(3,()=>{if(Z!==z)return;const p=rndSpot(z);if(!p)return;const e=spawnEnemy(z,'brute',p.x,p.z,2,{});if(!e)return;e.max*=4;e.hp=e.max;e.dmg*=1.3;e.name='Ayna Yansıman · '+P.name;e.mirror=1;if(e.rig){Z.group.remove(e.rig.root);disposeRig(e.rig);e.rig=buildRig(eqLook());e.rig.root.position.set(p.x,0,p.z);Z.group.add(e.rig.root);e.rig.root.traverse(m=>{if(m.material&&m.material.color&&!m.material.isMeshBasicMaterial){m.material=m.material.clone();m.material.color.multiplyScalar(.35);}});}msg('<b style="color:#c0c0ff">Ayna yansıman</b> bu katta seni bekliyor');});},
  /*15*/ kosanSandik(z){const p=rndSpot(z);if(!p)return;const e=spawnEnemy(z,'goblin',p.x,p.z,2,{});if(!e)return;e.gob=25;e.max*=4;e.hp=e.max;e.name='Koşan Sandık';e.chestRun=1;if(e.rig){const g=chestMesh(false);g.scale.setScalar(1.3);g.position.set(0,1.1,-.35);e.rig.root.add(g);}msg('<b style="color:#ffd040">Koşan Sandık</b> görüldü!');},
  /*16*/ totem(z){const p=rndSpot(z);if(!p)return;const it=inter(z,p.x,p.z,'totem','Öfke Totemi · yakınında kal',0xff6a20,function(){});it.totem=1;},
@@ -51,7 +100,7 @@ const FEV={
  /*24*/ gokkusagi(z){if(!chance(.25))return;after(2,()=>{if(Z!==z)return;EV.goblin(z,z.start.x+R(-4,4),z.start.z+R(-4,4));const e=z.enemies[z.enemies.length-1];if(e&&e.gob){e.rainbow=1;e.name='Gökkuşağı Goblini';e.max*=2;e.hp=e.max;}});},
  /*25*/ duello(z){after(4,()=>{if(Z!==z)return;const L=z.enemies.filter(e=>!e.dead&&e.champ);const e=L[0]||pick(z.enemies.filter(e=>!e.dead&&!e.boss));if(!e)return;e.duel=1;if(!e.champ){e.max*=5;e.hp=e.max;e.name='Meydan Okuyan '+(e.d.n);}msg(`<b style="color:#ff8a3a">⚔ ${esc(e.name)}</b> seni düelloya çağırıyor: yenersen 3 kat ganimet`);});},
  /*26*/ hirsiz(z){after(5,()=>{if(Z!==z)return;const p=rndSpot(z);if(!p)return;const e=spawnEnemy(z,'goblin',p.x,p.z,2,{});if(!e)return;e.gob=30;e.thief=1;e.name='Cüzdan Hırsızı';const st=Math.min(P.gold,Math.round(P.gold*.05));P.gold-=st;e.stolen=st;msg(`<b style="color:#ff6a6a">Cüzdan Hırsızı</b> ${st} altınını çaldı! Yakala, 2 katını al.`);sfx('coins');});},
- /*27*/ mantar(z){for(let i=0;i<3;i++){const p=rndSpot(z);if(!p)continue;const g=new THREE.Group();g.position.set(p.x,0,p.z);mesh(RG.cyl,mkMat(0xe0d0b0,{nomap:1}),g,0,.3,0,.15,.6,.15);mesh(RG.sph,mkMat(0xd03050,{e:0x400010,nomap:1}),g,0,.7,0,.6,.35,.6);z.group.add(g);PADS.push({x:p.x,z:p.z,zz:z,cd:0,g});}},
+ /*27*/ mantar(z){for(let i=0;i<3;i++){const p=rndSpot(z);if(!p)continue;const g=new THREE.Group();g.position.set(p.x,0,p.z);legacyProp533(g,'pad');z.group.add(g);PADS.push({x:p.x,z:p.z,zz:z,cd:0,g});}},
  /*28*/ bombaBocek(z){after(1.5,()=>{if(Z!==z)return;for(let i=0;i<6;i++){const p=rndSpot(z);if(!p)continue;const e=spawnEnemy(z,ENEMY.bomber?'bomber':pick(ACTS[z.act].mobs),p.x,p.z,0,{});if(e){e.bug=1;e.name='Kül Böceği';e.max=Math.max(1,e.max*.3);e.hp=e.max;}}});}};
 const TRAPS=[],PADS=[];
 XTICK.push(dt=>{if(!inDungeon())return;

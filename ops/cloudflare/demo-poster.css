@@ -1,0 +1,96 @@
+#kmDemo2.kmPoster{
+ --kmGold:#dfbd87;--kmFaint:#aa997c;--kmInk:#131412;
+ display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:stretch;
+ width:min(85vw,1400px);max-width:none;height:min(85dvh,820px);max-height:min(85dvh,var(--demoHeight,85dvh));
+ padding:0;overflow:hidden;text-align:left;background:#141511;border:1px solid #9f815a;
+ box-shadow:0 0 0 4px #0a0b09cc,0 0 0 5px #5d4d3655,0 25px 85px #000b;
+}
+#kmDemo2.kmPoster:not([open]){display:none}
+#kmDemo2.kmPoster::backdrop{background:#060906b5}
+#kmDemo2.kmPoster:has(#kmDemoEmail:focus){max-height:min(85dvh,var(--demoHeight,85dvh))}
+#kmDemo2.kmPoster .kmPosterHero{
+ position:relative;isolation:isolate;min-width:0;overflow:hidden;border-right:1px solid #a8905d62;
+ background:linear-gradient(180deg,#140f0c58 0%,transparent 45%,#0a0c0bea 100%),url(assets/artbook/g-05.webp) center 48%/cover no-repeat #1c1713;
+}
+#kmDemo2.kmPoster .kmPosterHero::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(90deg,#0b0d0b54,transparent 20% 79%,#0b0d0c48),linear-gradient(0deg,#0c0e0d 0%,#0c0e0dec 16%,#0c0e0d42 44%,transparent 67%,#14110a70 100%);
+}
+#kmDemo2.kmPoster .kmPosterArt{display:block;position:absolute;inset:0;z-index:0;margin:0}
+#kmDemo2.kmPoster .kmPosterFig{position:absolute;height:104%;top:0;width:49%;object-fit:cover;object-position:50% 0;margin:0;user-select:none;pointer-events:none}
+#kmDemo2.kmPoster .kmPosterFig--knight{left:2%;mask-image:linear-gradient(90deg,transparent,black 17% 80%,transparent)}
+#kmDemo2.kmPoster .kmPosterFig--witch{right:2%;mask-image:linear-gradient(90deg,transparent,black 22% 83%,transparent)}
+#kmDemo2.kmPoster .kmPosterSigil{
+ position:absolute;z-index:2;left:clamp(15px,3vw,49px);top:clamp(12px,3.2vh,40px);
+ display:flex;align-items:center;gap:9px;margin:0;padding:5px 8px;
+ color:#f9e4bb;background:#14120f91;border:1px solid #c0a47870;
+ font:650 clamp(10px,1.07vw,13px)/1.4 system-ui,sans-serif;letter-spacing:.17em;max-width:calc(100% - 32px);
+}
+#kmDemo2.kmPoster .kmPosterSigil span:first-child{color:#e5a46b;font-size:.74em}
+#kmDemo2.kmPoster .kmPosterStory{
+ display:block;position:absolute;z-index:2;left:clamp(16px,3vw,50px);right:clamp(14px,2.7vw,42px);bottom:clamp(10px,3.6vh,42px);
+}
+#kmDemo2.kmPoster .kmPosterRule{display:block;width:clamp(26px,4vw,58px);height:2px;background:#cc9564;margin-bottom:8px}
+#kmDemo2.kmPoster .kmPosterHeadline{
+ color:#fff0d2;margin:0;max-width:none;line-height:1.03;font-weight:700;
+ font-size:clamp(24px,4vw,66px);font-family:Cinzel,Georgia,serif;text-wrap:balance;text-shadow:0 3px 16px #000;
+}
+#kmDemo2.kmPoster .kmPosterClasses{color:#f1d4a3;margin:8px 0 10px;max-width:none;font:600 clamp(11px,1.15vw,15px)/1.3 system-ui,sans-serif;letter-spacing:.065em;text-transform:none}
+#kmDemo2.kmPoster .kmPosterFeatures{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0;padding:0;list-style:none;color:#e7dfcd;font:500 clamp(10px,1vw,13px)/1.4 system-ui,sans-serif}
+#kmDemo2.kmPoster .kmPosterFeatures li::before{content:"◆";color:#c99562;margin-right:6px;font-size:.52em;vertical-align:middle}
+#kmDemo2.kmPoster .kmPosterAccess{
+ min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;
+ justify-content:safe center;padding:clamp(8px,2.7vh,28px) clamp(13px,3vw,42px);
+ background:radial-gradient(ellipse at 85% 0,#2a2119 0,transparent 68%),linear-gradient(180deg,#191b18,#111310);
+}
+#kmDemo2.kmPoster .kmPosterRibbon{margin:0 0 8px;color:var(--kmGold);font:650 clamp(10px,1vw,12px)/1.25 system-ui,sans-serif;letter-spacing:.16em}
+#kmDemo2.kmPoster h2{font-size:clamp(21px,2.84vw,38px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+#kmDemo2.kmPoster h2:focus{outline:none}
+#kmDemo2.kmPoster #kmDemoNote{max-width:none;margin:0 0 12px;line-height:1.36;color:#e3d6c1;font:400 14px/1.36 system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+#kmDemo2.kmPoster form{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 11px}
+#kmDemo2.kmPoster label{position:static;clip-path:none;width:auto;height:auto;overflow:visible;color:#eee0c6;font:600 13px/1.2 system-ui,sans-serif}
+#kmDemo2.kmPoster #kmDemoSend{min-height:43px;background:linear-gradient(180deg,#ebcd99,#bf945f);color:#1d130a;border-color:#e0b77e;text-transform:none}
+#kmDemo2.kmPoster #kmDemoFeedback{text-align:left}
+#kmDemo2.kmPoster .kmPosterActions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#kmDemo2.kmPoster .kmPosterActions :is(button,a){min-width:0;min-height:38px;padding:5px;background:#191c19;color:#ebddc6;border-color:#65573f;font:550 clamp(11px,1.03vw,13px)/1.2 system-ui,sans-serif;text-align:center;text-transform:none}
+#kmDemo2.kmPoster .kmPosterActions a{grid-column:1/-1;background:none;border-color:#8f7553;color:#f0d5aa}
+#kmDemo2.kmPoster .kmPosterActions button[hidden]{display:none}
+#kmDemo2.kmPoster .kmPosterActions button:only-child{grid-column:1/-1}
+@media(max-height:470px) and (min-width:671px){
+ #kmDemo2.kmPoster .kmPosterAccess{padding:clamp(10px,2.15vw,24px)}
+ #kmDemo2.kmPoster h2{font-size:clamp(19px,2.8vw,30px);margin-bottom:6px}
+ #kmDemo2.kmPoster #kmDemoNote{font-size:12px;margin-bottom:9px}
+ #kmDemo2.kmPoster form{gap:4px;margin-bottom:7px}
+ #kmDemo2.kmPoster :is(#kmDemoEmail,#kmDemoSend){min-height:37px;padding-block:5px}
+ #kmDemo2.kmPoster .kmPosterActions :is(button,a){min-height:34px}
+ #kmDemo2.kmPoster .kmPosterClasses{margin:5px 0}
+}
+@media(max-width:670px){
+ #kmDemo2.kmPoster{width:88vw;grid-template-columns:1fr;grid-template-rows:minmax(175px,39%) auto;overflow:auto}
+ #kmDemo2.kmPoster .kmPosterHero{border-right:0;border-bottom:1px solid #a8905d62}
+ #kmDemo2.kmPoster .kmPosterAccess{padding:15px;overflow:visible}
+ #kmDemo2.kmPoster .kmPosterHeadline{font-size:clamp(23px,5.6vw,37px)}
+ #kmDemo2.kmPoster .kmPosterClasses{margin:5px 0}
+ #kmDemo2.kmPoster .kmPosterSigil{font-size:9px;top:8px;left:12px}
+ #kmDemo2.kmPoster .kmPosterRule{margin-bottom:5px}
+}
+@media(max-height:360px) and (min-width:671px){
+ #kmDemo2.kmPoster .kmPosterAccess{justify-content:flex-start}
+}
+
+#kmDemo2.kmPoster .kmPosterGoogle{display:block;flex:none;width:100%;padding:8px;text-align:center;background:#202523;border:1px solid #9ba698;border-radius:5px;text-decoration:none;color:#f4f0df;font:600 13px system-ui,sans-serif}
+#kmDemo2.kmPoster .kmPosterGoogle:hover,#kmDemo2.kmPoster .kmPosterGoogle:focus-visible{background:#303a35;border-color:#e5d1a2}
+
+/* Same ornamental system as the game; hero art, dialog behavior and Google button remain unchanged. */
+#kmDemo2.kmPoster{
+ border-color:var(--ka-line,#a37248);border-radius:2px;
+ background-color:#180f0c;
+ box-shadow:inset 0 0 0 3px #110b08,inset 0 0 0 4px #6c482a,0 25px 80px #000b;
+}
+#kmDemo2.kmPoster .kmPosterAccess{
+ background-image:var(--ka-corner),var(--ka-tr),var(--ka-bl),var(--ka-br),var(--ka-surface);
+ background-repeat:no-repeat;
+ background-size:42px auto,42px auto,42px auto,42px auto,100% 100%;
+ background-position:left 5px top 5px,right 5px top 5px,left 5px bottom 5px,right 5px bottom 5px,center;
+}
+#kmDemo2.kmPoster :is(h1,h2,h3,p,label,input,small,.kmPosterSigil,.kmPosterKicker){font-family:var(--ka-font,Cinzel,Georgia,serif)}

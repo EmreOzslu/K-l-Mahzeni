@@ -1,0 +1,7 @@
+// Web loot readability; preserve pickup and the native drop3/drop4 sounds.
+const prior="function groundLabel(o,text,cls){const el=document.createElement('div');el.className='lbl '+cls;el.textContent=text;",next="function groundLabel(o,text,cls){const el=document.createElement('div');el.className='lbl '+cls;el.textContent=text;\n if(o.kind==='item'&&o.it?.kind==='gear'&&(o.it.rar===3||o.it.rar===4)){\n  const unique=o.it.rar===4;\n  el.dataset.ashRarity=unique?'unique':'legendary';\n  el.title=unique?T16('Eşsiz','Unique'):T16('Efsanevi','Legendary');\n }",css="<style id=\"ash-drop-rarity\">\n#labels .lbl[data-ash-rarity]{border-color:#e6d4ae;outline:1px solid #1d1712}\n#labels .lbl[data-ash-rarity]::before{content:\"\";display:inline-block;width:.65em;height:.64em;margin-right:.37em;background:#f8e9ca;pointer-events:none}\n#labels .lbl[data-ash-rarity=\"legendary\"]::before{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}\n#labels .lbl[data-ash-rarity=\"unique\"]{outline:3px double #e6d4ae;outline-offset:-1px}\n#labels .lbl[data-ash-rarity=\"unique\"]::before{clip-path:polygon(0 5%,29% 35%,50% 3%,71% 35%,100% 5%,83% 94%,17% 94%)}\n</style>";
+export function patchDropRarity(source){
+ if(source.split(prior).length!==2||source.split('</head>').length!==2||source.includes('id="ash-drop-rarity"'))
+  throw new Error('Drop rarity HUD hook changed or already applied');
+ return source.replace(prior,()=>next).replace('</head>',()=>css+'</head>');
+}

@@ -4,7 +4,7 @@
    Mesaj ağda dizin olarak gider (alıcı kendi dilinde görür); "Buraya" bir de yer işareti bırakır. Gönderim 4 sn'de bir.
    Çevrimiçi değilken de kendi ekranında görünür (deneme için). Kare maliyeti: yalnız çark açıkken; DOM bir kez kurulur. */
 const QM122={el:null,on:false,sel:-1,cd:0,src:'',t0:0,ox:0,oy:0,k:0,pd:0,
- L:[['📍','Buraya','Here'],['✚','Yardım!','Help!'],['⚗','İksirim yok','Out of potions'],['☠','Patron!','Boss!']],
+ L:[['◎','Buraya','Here'],['✚','Yardım!','Help!'],['⚗','İksirim yok','Out of potions'],['☠','Patron!','Boss!']],
  col:['#7fe0ff','#7fe07f','#ff8a8a','#ffb24a']}
 function qmTxt122(i){const m=QM122.L[i]
 return m?(typeof LANG12!=='undefined'&&LANG12==='en'?m[2]:m[1]):''}
@@ -129,4 +129,4 @@ try{OV_IDS.unshift('#qm122')}catch(e){}
 {const _sr=saRing
 saRing=function(){if(QM122.on||performance.now()<QM122.cd-3500)return
 return _sr.apply(this,arguments)}}
-try{CMDS.splice(2,0,['💬','Hızlı mesaj','◀ basılı',()=>qmOpen122('cmd')])}catch(e){}
+try{CMDS.splice(2,0,['❝','Hızlı mesaj','◀ basılı',()=>qmOpen122('cmd')])}catch(e){}

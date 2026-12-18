@@ -1,0 +1,8 @@
+/* 489 · Slop C2 · yalnız body.s489 (SET.slop489=false kapatır) */
+/* #16 kasaba haritasındaki sahte "Çok Yakında" düğmesi */
+body.s489 [data-soon221]{display:none!important}
+/* #14 bulanık cam yerine düz koyu zemin */
+body.s489 #panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(180deg,#1a110af5,#0a0705f7)!important}
+body.s489 #door146{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(16,13,11,.9)!important}
+/* #17 alt mesaj şeridi: aynı anda en çok 2 satır */
+body.s489 #msgs>.msg:not(:nth-last-child(-n+2)){display:none!important}

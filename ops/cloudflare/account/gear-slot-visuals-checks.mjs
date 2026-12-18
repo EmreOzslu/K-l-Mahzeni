@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {ashVisualSlot031 as mesh,ashVisualOccupancy031 as show} from './gear-slot-visuals.mjs';
+for(const [a,b] of [['kg_helm','kg_helm'],['kg_helm.002','kg_helm'],['kg_armor_01','kg_armor'],['kg_start_armor.001','kg_start_armor'],['kg_helm_ridge',null],['kg_body',null],['armor',null],['kg_armor_55555',null]])assert.equal(mesh(a),b);
+const armor={kind:'gear',slot:'armor',cls:'sovalye'};
+assert.equal(show(armor,'helm','sovalye',true),false);
+assert.equal(show(armor,'armor','sovalye',true),true);
+assert.equal(show(armor,'armor','cadi',true),false);
+assert.equal(show({kind:'gear',slot:'helm'},'helm','cadi',true),true);
+assert.equal(show(null,'helm','cadi',true),false);
+assert.equal(show(1,'helm','cadi',false),true);
+assert.equal(show({il:1,rar:0},'armor','cadi',false),true);
+console.log('PASS exact slot, class fallback, projected remote/prologue occupancy');

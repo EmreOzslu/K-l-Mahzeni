@@ -1,0 +1,3 @@
+dal: codex/dovus-akisi
+tarih: 2026-12-14
+modül: src/js/x/586_duello.js

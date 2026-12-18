@@ -2,11 +2,14 @@
 /* 1) Sağ başparmak: dokun = bir atış; tut = hazır oldukça; sürükle = nişan. */
 const AIMO={on:false,i:-1,id:null,fire:false,mesh:null,el:null,stick:null,grab:null,queue:null};
 const AIM311=(()=>{
- const thresh=10,neutral=7,ttl=450,holdDelay=115;
+ const thresh=10,neutral=7,ttl=450,holdDelay=115,staffChargeMs=950;
+ const staffKeys=new Set(['c_kivilcim','c_atestopu']);
+ let staffRelease=null;
+ const isStaffCast=k=>P?.cls==='cadi'&&staffKeys.has(k)&&['staff','wand','orb'].includes(P.rig?.wm10);
  const directional=new Set(['arc','line','cone','proj','chain','dash','leap','ground','rain','wall','trap','totem','curse','corpse']);
  const placed=new Set(['leap','ground','rain','wall','trap','totem','curse','corpse']);
  const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
- const aimNdc=new THREE.Vector2(),aWorld=new THREE.Vector3(),bWorld=new THREE.Vector3();
+ const aimNdc=new THREE.Vector2(),aWorld=new THREE.Vector3(),bWorld=new THREE.Vector3(),aimScreen311=[0,0,false];
  const clamp01=x=>Math.max(0,Math.min(1,x));
  const locOK=()=>MODE==='play'&&!PANEL&&P&&!P.dead&&Z&&Z.kind!=='town'&&!document.hidden;
  const valid=q=>locOK()&&q.p===P&&q.zone===Z&&q.key===P.load[q.i];
@@ -24,7 +27,8 @@ const AIM311=(()=>{
   return screenRay.ray.intersectPlane(ground,out);
  }
  function heading(dx,dy){
-  const [cx,cy]=toScreen(P.x,0,P.z),l=Math.hypot(dx,dy),f=Math.min(l,58)/(l||1);
+  toScreen(P.x,0,P.z,aimScreen311);
+  const cx=aimScreen311[0],cy=aimScreen311[1],l=Math.hypot(dx,dy),f=Math.min(l,58)/(l||1);
   if(point(cx,cy,aWorld)&&point(cx+dx*f,cy+dy*f,bWorld)){
    const x=bWorld.x-aWorld.x,z=bWorld.z-aWorld.z,n=Math.hypot(x,z);
    if(n>.0001&&Number.isFinite(n))return [x/n,z/n];
@@ -122,13 +126,28 @@ const AIM311=(()=>{
   if(!ready(q))return;
   AIMO.queue=null;cast(q,q.aim);
  }
+ function staffCast(){
+  const q=AIMO.grab;
+  if(!q?.staff||!valid(q)||q.cancel||!isStaffCast(q.key)||P.roll>0||P.dashS||P.leap||P.riding||P.ail?.frozen>0)return null;
+  return {key:q.key,charge:q.chargeAt==null?0:clamp01((performance.now()-q.chargeAt)/staffChargeMs)};
+ }
+ function staffShot(q,aim,now){
+  const charge=staffCast()?.charge||0;
+  const used=cast(q,aim);
+  if(used){
+   staffRelease={p:P,zone:Z,key:q.key,stamp:P.actStamp,charge};
+   if(q.chargeAt==null||charge>=.96)q.chargeAt=now;
+  }
+  return used;
+ }
  function repeat(q,now){
   if(now<q.holdAt)return;
   q.repeating=true;
   if(q.cancel||now<(q.retryAt||0)||!ready(q))return;
   // Native useSkill still owns resources, cooldowns and active animations.
   // A refused cast (e.g. insufficient resource) is not retried each frame.
-  q.retryAt=now+(cast(q,q.drag?q.aim:null)?38:145);
+  const aim=q.drag?q.aim:null;
+  q.retryAt=now+((q.staff?staffShot(q,aim,now):cast(q,aim))?38:145);
  }
  function press(e,i,b){
   if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;
@@ -141,12 +160,19 @@ const AIM311=(()=>{
   const r=b.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.5;
   const available=Math.min(cx,innerWidth-cx,cy,innerHeight-cy)-8;
   const padR=Math.max(33,Math.min(64,r.width*.55+22,available));
-  const q={p:P,zone:Z,key:k,i,b,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
+  const staff=isStaffCast(k)&&!P.riding;
+  const q={p:P,zone:Z,key:k,i,b,staff,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
    cancelX:innerWidth-38,cancelY:Math.max(44,Math.min(cy-padR-26,innerHeight*.38))};
   AIMO.grab=q;
   if(q.model)q.timer=setTimeout(()=>{if(AIMO.grab===q&&valid(q))preview(q);},105);
   AIMO.i=i;AIMO.id=e.pointerId;b.classList.add('on');
   try{b.setPointerCapture(e.pointerId);}catch(_){}
+  // Witch staff fires on contact when ready; release won't duplicate that cast.
+  if(staff&&ready(q)){
+   const now=performance.now();
+   if(staffShot(q,null,now))q.repeating=true;
+   else q.retryAt=now+145;
+  }
  }
  function move(e){
   const q=AIMO.grab;if(!q||q.id!==e.pointerId)return;
@@ -195,6 +221,7 @@ const AIM311=(()=>{
   if(!still)setTimeout(()=>{if(AIMO.grab===q)cancelAll();},0);
  },{capture:true,passive:true});
  function tick(){
+  if(staffRelease&&(staffRelease.p!==P||staffRelease.zone!==Z||staffRelease.stamp!==P.actStamp))staffRelease=null;
   const q=AIMO.grab;
   if(q){
    if(!valid(q))cancelAll();
@@ -204,7 +231,11 @@ const AIM311=(()=>{
  }
  XTICK.push(tick);
  renderer.domElement.addEventListener('webglcontextlost',cancelAll);
- return {targeted,tick,cancel:cancelAll};
+ function staffShotStage(key){
+  const r=staffRelease;
+  return r&&r.p===P&&r.zone===Z&&r.key===key&&r.stamp===P.actStamp?r.charge:0;
+ }
+ return {targeted,tick,staffCast,staffShotStage,cancel:cancelAll};
 })();
 function aimShow(on){if(!on)AIM311.cancel();}
 {const _at=aimTarget;aimTarget=function(range){
@@ -247,6 +278,6 @@ setInterval(()=>{let n=0;try{if(MODE==='play'&&Z&&Z.kind!=='town'&&P&&!P.dead&&!
  const alive=Z.enemies.filter(e=>!e.dead&&!e.summon).length;const clr=EDG.tot?1-alive/EDG.tot:0;const W2=VP03.w/2,H2=VP03.h/2;
  const put=(x,z,cls,txt)=>{const vx=x-P.x,vz=z-P.z;if(Math.abs(vx)<11&&Math.abs(vz)<6.5)return;const a=Math.atan2(vz,vx);const r=Math.min(W2,H2)-34;const el=edgeEl(n++);el.className='edg '+cls;el.style.display='block';
   el.style.left=(W2+Math.cos(a)*(W2-40))+'px';el.style.top=(H2+Math.sin(a)*(H2-40))+'px';el.style.transform=`translate(-50%,-50%) rotate(${a}rad)`;el.dataset.t=txt||'';};
- if(clr>=.7){const ex=Z.inter.find(i=>(i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit'))||i.kind==='bossdoor');if(ex)put(ex.x,ex.z,'ex','');}
+ if(clr>=.7&&!lordStopsDescent46(Z)){const ex=Z.inter.find(i=>(i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit'))||i.kind==='bossdoor');if(ex)put(ex.x,ex.z,'ex','');}
  let k=0;for(const e of Z.enemies){if(k>=4)break;if(e.dead||!(e.boss||e.lord||e.rar>=2)||!e.aggro)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>26)continue;put(e.x,e.z,'th','');k++;}}}catch(e){}
  for(let i=n;i<EDG.pool.length;i++)EDG.pool[i].style.display='none';},120);

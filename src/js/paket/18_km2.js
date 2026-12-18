@@ -126,13 +126,11 @@ XSTAT.push(add=>{if(P.hc&&!P.hcDead)add('rares',30);});
 {const _pd4=playerDie;playerDie=function(){const was=P.dead;_pd4();if(!was&&P.dead&&P.hc&&!P.hcDead&&!(Z&&Z.pvp)){P.hcDead=1;save();after(1,()=>modal(`<div class="rcw" style="border-color:#ff3a3a"><small style="color:#ff6a6a">KÜL DEFTERİ</small><h3>☠ ${esc(P.name)} düştü</h3><span>Sv ${P.lvl} · ${P.stt.kills||0} öldürme · en derin kat ${P.maxFloor}</span><p class="xnote">Tek Can karakterin artık bir hayalet: normal karakter olarak devam eder.</p><button class="btn pri" data-hcx="1">Anlaşıldı</button></div>`,o=>o.querySelector('[data-hcx]').onclick=modalClose));}};}
 {const _hd=hud;hud=function(dt){_hd(dt);const n=$('#lvN');if(n&&P&&P.hc){const want=(P.hcDead?'☽ ':'☠ ')+P.name;if(n.textContent!==want)n.textContent=want;}};}
 
-/* ===== 7) DESTAN PATRON KARNESİ + İMZA SALDIRISI ===== */
+/* ===== 7) DESTAN PATRON İMZA SALDIRISI ===== */
 const BREP={};
-{const _se2=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se2(z,t,x,y,rar,o);if(e&&o&&o.boss){BREP.t0=performance.now();BREP.hp0=0;BREP.e=e;}return e;};}
-{const _eh7=enemyHitPlayer;enemyHitPlayer=function(s,d,el,k){const h0=P.hp;const r=_eh7(s,d,el,k);if(BREP.e&&!BREP.e.dead)BREP.hp0+=Math.max(0,h0-P.hp);return r;};}
+{const _se2=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se2(z,t,x,y,rar,o);if(e&&o&&o.boss){BREP.e=e;}return e;};}
 XTICK.push(dt=>{const e=BREP.e;if(!e||e.dead||guestNet()||!inDungeon())return;e.sig=(e.sig==null?7:e.sig)-dt;if(e.sig<=0&&e.aggro){e.sig=R(8,11);banner(e.name||'Patron','İMZA SALDIRISI');sfx('bgrowl');for(let i=0;i<4;i++){const an=i*Math.PI/2+R(-.2,.2);tele({shape:'line',x:e.x,z:e.z,ang:an,len:14,w:2.2,delay:1.2,dmg:e.dmg*2.2,el:e.d.el||'fire',own:'e',src:e,col:0xff2a40});}}});
-{const _kB=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kB(e,s,i);if(!e||w||!e.boss||BREP.e!==e)return;const tm=(performance.now()-BREP.t0)/1000;const rk=RANKS[STY.r][0];const dmgP=Math.round(BREP.hp0/Math.max(1,ST.maxHp)*100);
- after(2,()=>modal(`<div class="rcw xrun2"><small>PATRON KARNESİ</small><h3>${esc(e.name||e.d.n)}</h3><div class="xrg"><div><b>${fmtT(tm)}</b><small>süre</small></div><div><b>%${dmgP}</b><small>alınan hasar (can)</small></div><div><b style="color:${RANKS[STY.r][1]}">${rk}</b><small>stil</small></div><div><b>${TIERS[P.tier].n.split(' · ')[0]}</b><small>kademe</small></div></div><button class="btn pri" data-bk="1">Devam</button></div>`,o=>o.querySelector('[data-bk]').onclick=modalClose));BREP.e=null;};}
+{const _kB=killEnemy;killEnemy=function(e,s,i){const w=e&&e.dead;_kB(e,s,i);if(e&&!w&&e.boss&&BREP.e===e)BREP.e=null;};}
 
 /* ===== 8) YENİ DESTEK TAŞLARI ===== */
 Object.assign(SUPP,{
