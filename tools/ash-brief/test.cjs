@@ -448,3 +448,21 @@ console.log('Dokuz hedef bağlama ve önizleme sınırı geçti.');
  assert.deepEqual(flags("Notları düzelt, sonra ayarları yayınla."),[true,false,true]);
  console.log('13 not ve ayrı komut kontrolü geçti.');
 }
+
+
+{
+ const jobs=[
+  ["Müzik sesini %20 azalt ama kasaba ve binek seslerini değiştirme." ,'%20', /binek/],
+  ["Mob kontrastını %30 arttır. Minimap ve sosyal butona dokunma.",'%30', /sosyal/],
+  ["Panel boşluğunu %10 kısalt; kombat tuşlarına dokunma.",'%10', /kombat/],
+  ["Mahzen yükleme animasyonunu 2 saniye uzat. Canlıya alma.",'2 saniye', /Canlı/],
+  ["Kül Kuyusu ekranın %90'ını kaplasın. Ana dala dokunma.",'%90', /Ana dal/]
+ ];
+ for(const [s,n,g] of jobs){
+   const r=e.route(s);assert.equal(r.mode,'uygulama',s);
+   assert.deepEqual([r.flags.changeRequested,r.flags.mainRequested,r.flags.publishRequested],[true,false,false],s);
+   assert.ok(r.numeric.includes(n)&&r.guards.some(x=>g.test(x)),s);
+ }
+ assert.equal(e.route("Müzik sesini azaltma. Ana dala dokunma.").flags.changeRequested,false);
+ console.log('6 sayısal talep, koruma ve olumsuz komut kontrolü geçti.');
+}
