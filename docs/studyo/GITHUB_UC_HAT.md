@@ -2,6 +2,12 @@
 
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
+## 19 Aralık 01.45 TRT · Üç hat kontrolü
+
+- **A · Açık repo:** `6169792` hâlâ mevcut. [Kabul kaydındaki kayıpsız alt aralık deneyi](https://github.com/EmreOzslu/K-l-Mahzeni/blob/6169792ef537ec70bc408fe650e7e89cb8054ec3/docs/ACIK_ARAC_KABUL.md) bir üretim GLB değişikliği değil. Sıradaki geçiş gerçek açılış, bellek ve rig A/B.
+- **B · Görev Atölyesi:** [74004b5](https://github.com/EmreOzslu/K-l-Mahzeni/commit/74004b5bcac11a2e7c2b24a52315e7fc71b63112) üçüncü şahıs korumalarını fişe taşıyor: “HUD değişmesin”, “Minimap bozulmasın” ve paylaşılan virgüllü listeler. Beş olumsuz ve bir olumlu örnek ile mevcut Node testleri geçti; ana dal/yayın yetkisi değişmedi.
+- **C · Depo bakımı:** Üç dalın uzak başları ve rapor hedefleri doğrulandı. Bu turun bakım değişikliği yalnız bu kayıttır; yayın workflow’ları ve üretim ayarları değiştirilmedi.
+
 | Hat | Doğrulanan son durum | Sıradaki karar |
 | --- | --- | --- |
 | Açık kaynak pilotları | [Kabul defteri](https://github.com/EmreOzslu/K-l-Mahzeni/blob/codex/acik-repolar-mobil-qa/docs/ACIK_ARAC_KABUL.md): mobil QA, GLB, kapı/kayıt sırası, WebGL ve KTX2. Beş dokuda toplu KTX2 dönüşümü reddedildi. | Küçük mocap/rig aktarımı; lisans, eklem eşlemesi ve oyun içi duruş doğrulanmadan entegrasyon yok. |
