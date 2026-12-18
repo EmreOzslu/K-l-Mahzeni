@@ -16,6 +16,7 @@
 - **[Play in browser](https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html)**: Ashbelow’s full closed beta. Use an approved Google account; progress syncs to the Brorest server. No invite code is needed.
 - **[Owner preview](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: separate, private preview for the owner.
 - **[Public demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: the first two dungeons are open without an account. Finish the second dungeon to request access by email in the game.
+- **[Ashbelow equipment catalogue](https://kul-mahzeni.shy-hat-b0af.workers.dev/assets/ashcatalog/)**: browse all 1,200 class-slot designs with model-derived icons, rarity and existing drop rules.
 - **[Approval dashboard](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: the owner manages tester access and can revoke it without deleting saves.
 - **[Release report and agent handoff](docs/WEB_RELEASE.md)**: deployment, permissions, tests and known limits. The old GitHub Pages site is retired. The workshop and wiki have separate documentation; the Android package is linked above.
 

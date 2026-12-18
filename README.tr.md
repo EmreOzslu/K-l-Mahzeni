@@ -16,6 +16,7 @@
 - **[Tarayıcıda oyna](https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html)**: Ashbelow’un tam kapalı betası. Onaylı Google hesabınla gir; karakter ilerlemesi Brorest sunucusuna eşitlenir. Davet kodu gerekmez.
 - **[Sahip önizlemesi](https://kul-mahzeni-kapali-beta.emreco.chatgpt.site/)**: oyun sahibine özel, ayrı önizleme.
 - **[Herkese açık demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/)**: ilk iki mahzen hesap açmadan oynanır. İkinciyi bitirince oyun içinden e-posta ile erişim istenir.
+- **[Ashbelow Ekipman Kataloğu](https://kul-mahzeni.shy-hat-b0af.workers.dev/assets/ashcatalog/)**: 1.200 tasarımı kendi modelinden alınmış ikon, nadirlik ve mevcut düşüş kurallarıyla incele.
 - **[Onay paneli](https://ashbelow-beta.shy-hat-b0af.workers.dev/yonetim)**: oyun sahibi testçi izinlerini yönetir; erişimi kaldırmak kayıtları silmez.
 - **[Yayın raporu ve ajan devir notu](docs/WEB_RELEASE.md)**: dağıtım, yetkiler, testler ve bilinen sınırlar. Eski GitHub Pages kapalı. Atölye ve viki ayrı belgelenir; Android paketi yukarıda bağlantılıdır.
 
