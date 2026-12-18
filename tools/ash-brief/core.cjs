@@ -100,7 +100,12 @@ const AshBrief = (() => {
    const guards=parts.filter(p=>guarded(routeTerms(p)));
    const userReview=normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
    const safeWrites=normalized.filter(p=>!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
-   const deliveryWrites=safeWrites.filter(p=>!discussing.test(p));
+   // Preserve the interrogative boundary for release flags only; an actual
+   // command later in the same message still counts as a separate request.
+   const deliverySegments=direct.split(/([?!;\n]+|(?<!\d)\.(?:\s+|$))/);
+   const eligibleDelivery=new Set(deliverySegments.flatMap((segment,i)=>
+    i%2===0&&!deliverySegments[i+1]?.includes('?')?clauses(segment).map(routeTerms):[]));
+   const deliveryWrites=safeWrites.filter(p=>eligibleDelivery.has(p)&&!discussing.test(p));
    const denyLive=normalized.some(p=>noLive.test(p));
    const denyMain=normalized.some(deniesMain);
    const flags={
