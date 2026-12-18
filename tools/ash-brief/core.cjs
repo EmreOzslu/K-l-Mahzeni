@@ -134,6 +134,16 @@ const AshBrief = (() => {
    if(denyMain||flags.reviewFirst||flags.stop)flags.mainRequested=false;
    const deliveryDeferred=(flags.publishRequested||flags.mainRequested)&&normalized.some(p=>deliveryGate.test(p)||verifyBefore.test(p));
    if(deliveryDeferred){flags.publishRequested=false;flags.mainRequested=false;}
+   // Ordering is not approval. An explicit later release can still be planned,
+   // but the requested preview must be delivered before that step starts.
+   const artifact=/\b(?:onizleme(?:yi|yi de)?|nihai (?:sonucu|surumu|versiyonu|halini)|son hali(?:ni)?|katalogu|sonuclari)\b/;
+   const showArtifact=/\b(?:ver|goster|paylas|gonder|sun)\b/;
+   const laterRelease=/\b(?:pushla(?:yalim)?|birlestir|yayinla|yayimla|deploy|canliya al|canliya cik)\b/;
+   const orderedClauses=normalized.map(stripInline);
+   const beforeIndex=orderedClauses.findIndex(p=>eligibleDelivery.has(p)&&!guarded(p)&&!deliveryExample.test(p)&&!quotedNote.test(p)&&/\bonce\b/.test(p)&&artifact.test(p)&&showArtifact.test(p));
+   const previewBeforeDelivery=!flags.stop&&!denyLive&&!denyMain&&!deliveryDeferred&&beforeIndex>=0&&
+    orderedClauses.slice(beforeIndex+1).some(p=>deliveryWrites.includes(p)&&/\b(?:sonra|ardindan)\b/.test(p)&&laterRelease.test(p));
+
    const mode=flags.stop?'dur':flags.reviewFirst?'önce inceleme':flags.changeRequested?'uygulama':matched.some(x=>x.id==='04')?'devam':query.test(clean)||text.endsWith('?')?'soru':'inceleme';
    const files=explicitFiles(text);
    const verified=options.paths==null?null:new Set(options.paths);
@@ -149,12 +159,13 @@ const AshBrief = (() => {
     if(continuations.length>MAX_FOLLOW_UPS||continuations.slice(0,MAX_FOLLOW_UPS).some(p=>p.length>MAX_CLAUSE))unresolved.push('İsteğin bazı devam maddeleri kısaltıldı; ham metni kontrol et.');
    if(!selected.length&&!flags.stop)unresolved.push('Dosya eşleşmesi yok. İlk adım: kx ile dar simge/desen araması veya konuşmadaki son işi bulma.');
    if(matched.some(m=>m.guard&&!m.positive&&m.path))unresolved.push('Korunan alan tek başına aktif değişiklik rotası değildir.');
+   if(previewBeforeDelivery)unresolved.push('Teslim sırası: Önce önizlemeyi kullanıcıya gönder; sonra ayrı yayın adımını ve varsa onay koşulunu doğrula.');
    if(deliveryDeferred)unresolved.push('Yayın veya ana dal talebi bir önkoşula bağlı; gerçekleştiğini doğrulamadan teslimi varsayma.');
    if(contradictory)unresolved.push('Aynı teslim hedefi için hem izin hem yasak var; yasak önceliklidir.');
    if(codes.length)unresolved.push('İş kodlarını önce plan.py bak ile doğrula.');
    if(flags.stop)unresolved.push('Uygulama önerilerini durdur; mevcut adımın durumunu doğrula.');
    const visible=matched.map(m=>({id:m.id,group:F[m.group],evidence:[...m.hits],note:m.note,protectedOnly:m.guard&&!m.positive}));
-   return {schemaVersion:1,mode,summary:(parts[0]||text).slice(0,MAX_CLAUSE),followUps,flags,guards:uniq(guards).slice(0,12),numeric,codes,files:flags.stop?[]:selected,tests:flags.stop?[]:tests,unresolved,matched:visible,stats:{modules:rules.length,matched:visible.length,pathsVerified:verified!==null}};
+   return {schemaVersion:1,mode,summary:(parts[0]||text).slice(0,MAX_CLAUSE),followUps,flags,previewBeforeDelivery,guards:uniq(guards).slice(0,12),numeric,codes,files:flags.stop?[]:selected,tests:flags.stop?[]:tests,unresolved,matched:visible,stats:{modules:rules.length,matched:visible.length,pathsVerified:verified!==null}};
   }
   return {route,modules:()=>rules.map(m=>({...m,terms:[...m.terms]}))};
  }
@@ -172,6 +183,3 @@ const AshBrief = (() => {
  return {create,brief};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=AshBrief;
-
-
-

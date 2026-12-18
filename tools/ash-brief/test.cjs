@@ -527,3 +527,19 @@ console.log('6 actual Turkish visual/implementation phrases passed');
  }
  console.log('6 model üretimi, detaylandırma, alıntı ve duraklatma regresyonu geçti.');
 }
+
+{
+ for(const prompt of [
+  'Nihai önizlemeyi önce ver. Sonra main ile pushla ve yayınla.',
+  'Önce nihai versiyonu göster. Ardından canlıya al.'
+ ]){
+  const x=e.route(prompt);assert.equal(x.previewBeforeDelivery,true,prompt);
+  assert.equal(x.flags.publishRequested,!x.flags.reviewFirst,prompt);assert.match(core.brief(x),/Önce önizlemeyi kullanıcıya gönder/);
+ }
+ for(const prompt of [
+  'Hadi yayınla.','Önizlemeyi sonra göster. Main ile pushla ve yayınla.',
+  'Önce önizlemeyi ver. Beğenirsem canlıya al.',
+  'Önce önizlemeyi ver. Sonra canlıya alma.'
+ ])assert.equal(e.route(prompt).previewBeforeDelivery,false,prompt);
+ console.log('6 sıralı önizleme/yayın senaryosu geçti.');
+}
