@@ -155,3 +155,14 @@ Arşivden salt okunur ffprobe kontrolü: parça süreleri 199,656 s (`boss_music
 ## 18 Aralık 07.15 · Kahraman geometrisinde kayıpsız sıkıştırma deneyi
 
 Şövalye ve Cadı GLB’lerinde yalnız geometri ve iskelet baytlarını ayrı topladım. Dokulara dokunmadan Zstandard -8 denemesinde Şövalye 3.130.892 → 1.496.267 B, Cadı 1.671.568 → 877.200 B. Açılmış parçalar kaynakla bayt bayt aynı; iki GLB’nin içinde animasyon aralığı yok. Bu, paketli GLB değişikliği değil, ham alt aralık deneyi. Üretim yükleyicisine kod eklemedim. Tarayıcı açılış süresi, bellek ve çalışan rig A/B değerlendirilmeden kabul yok.
+
+## 19 Aralık 02.15 · Tam GLB ve rig için kayıpsız karşılaştırma
+
+`python3 tools/perf101/hero_codecs.py` · Python gzip-6 ve sistem Zstandard -8, iki gerçek GLB'nin tamamı:
+
+| Model | Ham | gzip-6 | Zstandard -8 |
+| --- | ---: | ---: | ---: |
+| Şövalye | 5.794.064 B | 4.095.471 B | 4.152.269 B |
+| Cadı | 3.147.832 B | 2.310.981 B | 2.364.061 B |
+
+Her iki biçim de baytları eşit döndürdü. Yeniden açılan iki GLB'nin Three.js r147 kaynak rig testindeki poz ve deri ağı sonuçları aynıydı. Önceki sadece-geometri deneyi, tam dosyada yeni çözücü gerektiğini göstermiyor: burada gzip toplam 109.878 B daha küçük. **Karar:** Test aracı kabul; yeni çözücü, yeniden paketleme ve ek bağımlılık reddedildi. Ağ, fiziksel cihaz ve tarayıcı bellek/p95 ölçülmedi. Sonraki karar, gerçek soğuk yüklemede öncelikli GLB isteğinin ağ ve parse süresini ayırmak.
