@@ -1,5 +1,5 @@
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe / s628uyari = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -152,3 +152,18 @@ function darbeGorunum628(e){const y=yeniAile628(e),o=eskiAile628(e);if(y===o||(y
 window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||!d.rig)return;const e={t:k,d,res:d.res||{},armorT:0};
   L.push({k,n:d.n,rig:d.rig,boss:!!boss,eski:eskiAile628(e),yeni:yeniAile628(e),gorunum:!!darbeGorunum628(e)});};
  for(const k in ENEMY)at(ENEMY,k);for(const k in BOSS)at(BOSS,k,1);return L;};
+/* ================= P088 · merkezdeki yazılar üst üste binmesin (anahtar: SET.s628uyari) =================
+ Bir dünya etiketi (.lbl) HUD yazısının (#ctx, ganimet kaydı, mesaj, afiş) üstüne düşerse o an gizlenir, çakışma bitince geri gelir.
+ Oyuncu/sosyal işaretleri (.pl) dokunulmaz. Hedefleme, etkileşim mesafesi ve HUD yerleşimi değişmez. */
+{const st=document.createElement('style');st.textContent='#labels .lbl.u628{opacity:0!important;pointer-events:none!important;transition:opacity .15s}';document.head.appendChild(st);
+ const gor=el=>{if(!el||!el.isConnected||!(el.textContent||'').trim()&&el.id!=='ctx')return null;const r=el.getBoundingClientRect();if(r.width<2||r.height<2)return null;
+  let q=el,o=1;while(q&&q!==document.body){const cs=getComputedStyle(q);if(cs.display==='none'||cs.visibility==='hidden')return null;o*=+cs.opacity;q=q.parentElement;}return o<.05?null:r;};
+ const kes=(a,b)=>a.left<b.right-2&&b.left<a.right-2&&a.top<b.bottom-2&&b.top<a.bottom-2;
+ function tur628(){const L=document.querySelectorAll('#labels .lbl');let n=0;
+  if(!on628('uyari')||!dun628()){for(const e of L)e.classList.remove('u628');S628.n.uyari=0;return 0;}
+  const hud=[];for(const e of document.querySelectorAll('#ctx,#lootlog .ll,#lootlog .ll9,#msgs>*,#banner')){const r=gor(e);if(r)hud.push(r);}
+  for(const e of L){if(e.classList.contains('pl')){e.classList.remove('u628');continue;}
+   const r=e.getBoundingClientRect();const ust=r.width>1&&hud.some(h=>kes(r,h));e.classList.toggle('u628',ust);if(ust)n++;}
+  S628.n.uyari=n;return n;}
+ setInterval(()=>{try{tur628();}catch(e){}},200);
+ window.__s628.uyari=()=>({gizli:tur628()});}

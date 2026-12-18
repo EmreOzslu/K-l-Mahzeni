@@ -151,6 +151,48 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                           return {{ok:r,err,kayit:B628.slice(),ctx:AU.ctx?AU.ctx.state:null,ayni:res===e.res&&d===e.d}}}})()""")
                         print('@@P094C', t, 'acik' if mod else 'kapali', json.dumps(r), flush=True)
                         p.wait_for_timeout(250)
+            if cls == 'sovalye' and ONLY and 'q' in ONLY.split(','):  # P088 taban: merkezdeki HUD yazıları ve çakışmaları
+                OVL = """(()=>{const W=innerWidth,H=innerHeight,out=[];
+                  for(const el of document.querySelectorAll('body *')){if(el.closest('canvas,svg,script,style'))continue;
+                   const own=[...el.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent.trim()).join(' ');
+                   if(!own&&el.id!=='ctx')continue;const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05)continue;
+                   const r=el.getBoundingClientRect();if(r.width<2||r.height<2||r.right<W*.2||r.left>W*.8||r.bottom<H*.15||r.top>H*.85)continue;
+                   let o=1,q=el;while(q&&q!==document.body){o*=+getComputedStyle(q).opacity;q=q.parentElement;}if(o<.05)continue;
+                   out.push({ad:(el.id?'#'+el.id:'')+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:'')+'<'+(el.parentElement&&el.parentElement.id||'')+'>',
+                    yazi:own.slice(0,28),r:[r.left,r.top,r.right,r.bottom].map(v=>Math.round(v))});}
+                  const cak=[];for(let i=0;i<out.length;i++)for(let j=i+1;j<out.length;j++){const a=out[i].r,b=out[j].r;
+                   const w=Math.min(a[2],b[2])-Math.max(a[0],b[0]),h=Math.min(a[3],b[3])-Math.max(a[1],b[1]);
+                   if(w>2&&h>2&&!(a[0]<=b[0]&&a[1]<=b[1]&&a[2]>=b[2]&&a[3]>=b[3])&&!(b[0]<=a[0]&&b[1]<=a[1]&&b[2]>=a[2]&&b[3]>=a[3]))cak.push([out[i].yazi||out[i].ad,out[j].yazi||out[j].ad,w*h]);}
+                  return {W,H,n:out.length,ogeler:out,cakisma:cak};})()"""
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(1500)
+                for ad, sec in (('sandik', "Z.inter.find(i=>/chest|sandik/.test(i.kind||'')&&!i.used)"), ('portal', "Z.exitIt")):
+                    xz = ev(f"(()=>{{const it={sec};return it?[it.x+.4,it.z+.4]:null}})()")
+                    if not xz: print('@@P088', ad, 'yok', flush=True); continue
+                    ev(f"P.x={xz[0]};P.z={xz[1]};true"); p.wait_for_timeout(700)
+                    print('@@P088', ad, 'yalin', json.dumps(ev(OVL), ensure_ascii=False), flush=True); spot('q_' + ad + '_yalin', *xz)
+                    ev("msg('Nadir: Kül Kılıcı');msg('+120 altın');msg('Kül yükü 3/5');try{banner('Kat 3','Mezar Galerisi')}catch(e){};true"); p.wait_for_timeout(350)
+                    for mod in (False, True):  # P088: aynı anda 628 uyarı kapalı/açık
+                        ev(f"SET.s628uyari={'true' if mod else 'false'};if(window.__s628&&__s628.uyari)__s628.uyari();true"); p.wait_for_timeout(250)
+                        k = 'acik' if mod else 'kapali'
+                        print('@@P088', ad, 'yogun_' + k, json.dumps(ev(OVL), ensure_ascii=False), flush=True); spot('q_' + ad + '_yogun_' + k, *xz)
+                    SAY = """(()=>{const g=e=>{let q=e,o=1;while(q&&q!==document.body){const c=getComputedStyle(q);if(c.display==='none'||c.visibility==='hidden')return 0;o*=+c.opacity;q=q.parentElement;}return o;};
+                      const hud=[...document.querySelectorAll('#ctx,#lootlog .ll,#lootlog .ll9,#msgs>*,#banner')].filter(e=>(e.textContent.trim()||e.id==='ctx')&&g(e)>.05).map(e=>e.getBoundingClientRect()).filter(r=>r.width>2);
+                      let n=0,v=0;for(const e of document.querySelectorAll('#labels .lbl:not(.pl)')){if(g(e)<.05)continue;v++;const r=e.getBoundingClientRect();if(hud.some(h=>r.left<h.right-2&&h.left<r.right-2&&r.top<h.bottom-2&&h.top<r.bottom-2))n++;}return [n,v,hud.length];})()"""
+                    seri = {False: [], True: []}
+                    ev("msg('Nadir: Kül Kılıcı');msg('+120 altın');msg('Kül yükü 3/5');true")
+                    for i in range(16):  # aynı sahnede 200 ms arayla kapalı/açık dönüşümlü
+                        mod = bool(i % 2); ev(f"SET.s628uyari={'true' if mod else 'false'};if(window.__s628&&__s628.uyari)__s628.uyari();true"); p.wait_for_timeout(120); seri[mod].append(ev(SAY))
+                    print('@@P088SERI', ad, json.dumps({'kapali': seri[False], 'acik': seri[True]}), flush=True)
+                    p.wait_for_timeout(3500)
+                SYN = """((mod)=>{SET.s628uyari=mod;const h=document.createElement('div');h.textContent='Kül yükü 3/5';h.style.cssText='position:fixed;left:40%;top:40%;width:120px;height:20px;z-index:99;opacity:1!important;animation:none!important';
+                  const kap=[document.getElementById('msgs'),document.getElementById('lootlog')].find(e=>e&&getComputedStyle(e).display!=='none');(kap.id==='lootlog'&&(h.className='ll'),kap.appendChild(h));
+                  const mk=(c,t)=>{const e=document.createElement('div');e.className='lbl '+c;e.textContent='deneme';e.style.cssText='position:fixed;left:'+t+';top:40%;transform:none';document.getElementById('labels').appendChild(e);return e;};
+                  const a=mk('x','42%'),b=mk('pl','42%'),c=mk('x','10%');const r=window.__s628&&__s628.uyari?__s628.uyari():{};const op=e=>+getComputedStyle(e).opacity;
+                  const zin=e=>{const z=[];let q=e;while(q&&q!==document.body){const c=getComputedStyle(q);z.push((q.id||q.className||q.tagName)+':'+c.display+'/'+c.visibility+'/'+c.opacity);q=q.parentElement;}return z;};
+                  const o={kap:kap.id,gizli:r.gizli,dun:typeof Z!=='undefined'&&Z&&Z.kind,hzin:zin(h),hr:h.getBoundingClientRect().width,ust:op(a),sosyal:op(b),uzak:op(c)};for(const e of [h,a,b,c])e.remove();return o;})"""
+                for mod in ('false', 'true'):
+                    print('@@P088SYN', mod, json.dumps(ev(SYN + f'({mod})')), flush=True)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
