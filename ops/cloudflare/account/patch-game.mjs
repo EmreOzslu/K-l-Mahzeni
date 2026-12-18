@@ -1,3 +1,4 @@
+import {patchGreatswordImpact098} from './greatsword-impact-098.mjs';
 import {patchDescentNine} from './descent-nine.mjs';
 import {patchDescentMastery} from './descent-mastery.mjs';
 import {patchBestiaryPortraits} from './bestiary-portfolio.mjs';
@@ -456,5 +457,6 @@ s=patchAscensionArt(s);
 s=patchBestiaryPortraits(s,JSON.parse(fs.readFileSync(new URL('./bestiary-portfolio.json',import.meta.url),'utf8')));
 s=patchDescentMastery(s);
 s=patchDescentNine(s);
+s=patchGreatswordImpact098(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
