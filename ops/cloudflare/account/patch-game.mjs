@@ -1,3 +1,4 @@
+import {patchAshCatalogLooks1200} from './ashcatalog/ashcatalog-looks.mjs';
 import {patchAshLayoutCommon} from './ashlayout-common.mjs';
 import {patchAshLayoutWell} from './ashlayout-well.mjs';
 import {patchAshLayoutClass} from './ashlayout-class.mjs';
@@ -466,5 +467,6 @@ s=patchAshRigBeta(s);
 s=patchAshLayoutCommon(s);
 s=patchAshLayoutWell(s);
 s=patchAshLayoutClass(s);
+s=patchAshCatalogLooks1200(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
