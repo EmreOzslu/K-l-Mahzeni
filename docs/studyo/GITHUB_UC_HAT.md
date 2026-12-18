@@ -108,3 +108,9 @@ Bu turda ana dal, canlı ayarlar ve varlık dosyaları değişmedi.
 - **Açık araç:** 920c207 için korumalı yerel HTML ile Descent kabulü 26/26; iki gerçek localhost WebSocket, sentetik maç durumu ve yeniden bağlanma. Canlı oyuncu veya fiziksel cihaz testi değil.
 - **Ash Engine:** Canlı sürümü göndermeme ve çıkmama yönündeki konuşma dili kalıpları altı olumsuz ve dört olumlu/bağlam örneğiyle denetlendi. Ana dal talebi, canlı yayın talebinden ayrı kalır; araç işlem yürütmez.
 - **Bakım:** Bağımsız yayın işi 920c207 için [AshIntegration](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50192937068), [derleme](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50192936635), [web](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50192936714) ve [Android](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50192936589) başarılı. Açık demoda version.json aynı commit. Eski açık araç dalının üretilen index farkı ayrı dal sorunu; bu kontrolde yeniden derlenmiş dosya veya ana dal yazılmadı.
+
+## 18 Aralık 04.15 · Üç hat
+
+- **Açık araç:** 920c207 için 131.220 örnekte yerel ve korumalı saldırı alanı sorgusu, aynı analitik uyarı sınırıyla eşleşti. Bu sonuç görsel veya fiziksel performans testi değildir.
+- **Ash Engine:** “Üretime alma”, “deploy yapma” ve “canlıya taşımayın” dahil yedi koruma/olumlu/alıntı sınırı geçti. Ana dal talebi canlıdan ayrı değerlendiriliyor.
+- **Bakım:** Köz Baskısı 920c207 sürümü için GitHub yayın metaverisindeki ikili karmalar kaydedildi. APK: `a60e30d470fa42ec07321fd126e3706a14c1987163ce18e12c4bc395ea14c69d` (119.589.694 B), AAB: `a848c1821f47f55cd0f76bdae0de334fb6c9dce52d1e24a5e113a04ff38493e6` (100.530.163 B). Bunlar yayın sağlayıcısının SHA-256 değerleri, bağımsız indirme/imza veya cihaz kurulumu değil. Ana dal ve canlı ayarlar değiştirilmedi.
