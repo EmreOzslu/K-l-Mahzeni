@@ -48,7 +48,7 @@
 
 | Dosya | Ne yapar | KB |
 |---|---|---:|
-| `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 39 |
+| `13_content.js` | İÇERİK PAKETİ: 10 büyük geliştirme | 40 |
 | `14_more.js` | GÖRSEL CİLA + 10 YENİ ÖZELLİK | 16 |
 | `15_big.js` | BÜYÜK PAKET 2: 10 öneri | 39 |
 | `16_fun.js` | EĞLENCE PAKETİ: Hades / PoE / D4 esintili 20 özellik | 28 |
@@ -414,7 +414,7 @@
 | `x/208_km20_silah_a.js` | 208 · Mahzen alametleri. Yedi eski tabanın yalnız eldeki görünüşü; | 9 |
 | `x/209_km20_silah_b.js` | 209 · Dört sınıfın tılsımları. Yalnız kayıtlı tabanlar, 182'nin kimlik ve temas süzgeci. | 13 |
 | `x/210_sunum.js` | Ön yüz ve yolcu kaydı: olayla çalışır, oyun döngüsüne iş eklemez. | 3 |
-| `x/211_ux_baslangic.js` | 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. | 2 |
+| `x/211_ux_baslangic.js` | 211 · Başlangıç: tek can yalnız bilinçli seçimdir. Olay bazlı, kayıt biçimini değiştirmez. | 3 |
 | `x/212_ux_canta.js` | 212 · Çanta ve demircide nadirliğe göre toplu satış: kilitli eşyayı koru. | 1 |
 | `x/213_pelerin_akisi.js` | 213 · GLB'de ayrı pelerin kemiği yok. Sırt yüzeyini skinning'den önce | 15 |
 | `x/214_silah_tutus.js` | 214 • İki elle taşıma. Prosedürel pozun ardından görünen GLB'nin avuçları | 20 |
@@ -422,7 +422,7 @@
 | `x/216_savas_imzasi.js` | 216 · İlk doğrulanmış temasta sınıf izi. 182'nin silah motifinden ayrı, | 9 |
 | `x/217_tehlike_isareti.js` | 217 · Düşman yer uyarıları. Sabit sınır = tehlike alanı, dolan bölüm = süre. | 5 |
 | `x/219_darbe_sesi.js` | 219 · Teyitli temasta 8 silah ailesi × 3 ses yüzeyi. | 4 |
-| `x/220_kuyu_isaret.js` | x220 · Kül Kuyusu / meydan yön bulma. Tek mat atlas; ışık, çarpışma ve kare kancası yok. | 3 |
+| `x/220_kuyu_isaret.js` | x220 · Kül Kuyusu / meydan yön bulma. Tek mat atlas; ışık, çarpışma ve kare kancası yok. | 5 |
 | `x/221_mahzen_odagi.js` | x221 · Mahzen odağı: yan bölgelerin yeni seferlerini kapat, kayıtlarına/aktif seferlerine dokunma. | 4 |
 | `x/222_yeni_ganimet.js` | 222 · Yol kıyafetinden mahzen ustalığına: sekiz sınıf için 160 yeni ekipman. | 7 |
 | `x/223_yeni_zirh.js` | 223 · Kül İşliği: eight Blender bind poses, six distinct signed silhouettes per armor and head slot. | 29 |
@@ -554,7 +554,7 @@
 | `x/434_akrobatik_vurgu.js` | 434 · Atölyedeki "Akrobatik Dövüş" provaları oyunda (editor/akrobatik361.js, elle işlenmiş özgün vurgular). | 10 |
 | `x/435_guclu_beceri.js` | 435 · Beceri çıkışı: Kül Şövalyesi ve Fırtına Cadısı becerileri ses, ışık ve gövdeyle "güç toplar". | 4 |
 | `x/436_ofke_zinciri.js` | 436 · Öfke zinciri ve dövüş zevki (Emre, 13 Ara: "temel vuruş 3 kombolu ya onu kesilmeden 8 kere ard arda yapınca | 14 |
-| `x/437_dusman_tepkisi.js` | 437 · Düşman tepkisi ve ses tasarımı (Emre, 13 Ara: "düşman reaksiyonu da çok önemli: uzuvları parçalanıp bedenleri | 13 |
+| `x/437_dusman_tepkisi.js` | 437 · Düşman tepkisi ve ses tasarımı (Emre, 13 Ara: "düşman reaksiyonu da çok önemli: uzuvları parçalanıp bedenleri | 14 |
 | `x/438_hareket_canlisi.js` | 438 · Hareket canlılığı (Emre, 13 Ara, animasyon önerileri 6, 8 ve 10). | 4 |
 | `x/439_akici_dovus.js` | 439 · Akıcı dövüş: düşmandan düşmana kısa atılma (Emre, 13 Ara: "Spider-Man ve Batman'deki gibi çoklu düşmanda | 7 |
 | `x/441_ozgun_beceri.js` | 441 · Beceri hareketleri, özgün: Kül Şövalyesi ve Fırtına Cadısı için elle yazılmış üst gövde eğrileri. | 4 |
@@ -639,7 +639,7 @@
 | `x/586_duello.js` | 586 · Düello. Yalnız yerel, tek oyunculu mahzen. Kayıt ve düşman şeması değişmez. | 9 |
 | `x/587_momentum.js` | AshEngine · yük aktarımı. Son GLB pozu ile el/iz örneklemesi arasında. | 5 |
 | `x/588_mocap_yuz.js` | 588 · Kül Şövalyesi ve Fırtına Cadısı için 100'er hareket kaydı: 70 dövüş, 30 diğer. | 27 |
-| `x/589_storm.js` | 589 · Asa salımı: yükü elde değil odak ucunda göster. Görsel salım konumu | 17 |
+| `x/589_storm.js` | 589 · Asa salımı: yükü elde değil odak ucunda göster. Görsel salım konumu | 19 |
 | `x/590_mobil_his.js` | 590 · Mobil his: titreşim, tuş geri bildirimi ve HUD rahatlığı (40 madde, yalnız dokunmatik). | 21 |
 | `x/591_ilk3.js` | 591 · İlk üç dakika: Thyra rehberi (96) numaralı tek adım gösterir: "Adım 3/6 · Düşmana yaklaş." Can yarının altına düşünce | 2 |
 | `x/592_ses_miks.js` | 592 · Ses miksi (V8-18): eşzamanlı ses bütçesi + önem sırası, konuşmada müzik/efekt kısma. | 5 |
@@ -653,7 +653,7 @@
 | `x/601_kul_unutus.js` | 601 · Kül Yükü: unutan arayüz (Opus · 5 büyük gelişim, 3/5) | 3 |
 | `x/602_tepkili_patron.js` | 602 · Tepkili patronlar: dövüşte konuşan ve seni hatırlayan patronlar (Opus · 5 büyük gelişim, 4/5) | 6 |
 | `x/603_katmanli_muzik.js` | 603 · Katmanlı dinamik zindan müziği (Opus · 5 büyük gelişim, 5/5) | 6 |
-| `x/604_darbe_yarasi.js` | 604 · Enemy reaction direction, material and wound recovery. Presentation only. | 9 |
+| `x/604_darbe_yarasi.js` | 604 · Enemy reaction direction, material and wound recovery. Presentation only. | 10 |
 | `x/605_koz_arsivi.js` | 605 · Köz Arşivi: group optional mechanics without changing saved preferences. | 1 |
 | `x/606_fener_hud.js` | 606 · Sağ başparmak yayı; gerçek dokunma alanları ve kişisel düzen korunur. | 6 |
 | `x/607_su_rotasi.js` | 607 · Su rotası: noktalı mini harita ve tek uçlu şeffaf yön halkası. | 4 |
@@ -664,7 +664,7 @@
 | `x/613_mobile_skill_shades.js` | 613 · Mobile skill states and optional in-scene stone-shadow comparison. | 5 |
 | `x/614_desktop_workspace.js` | 614 · Masaüstü çalışma alanı: sabit başlık, görünür sekmeler, tek ana kaydırma. | 3 |
 | `x/615_inventory_clarity.js` | 615 · Envanter: kuşanılanlar, çanta ve karşılaştırma; seyrek işlemler tek açılır bölümde. | 3 |
-| `x/616_settings_quick_start.js` | 616 · Ayarlar: three direct actions, six destinations and a searchable index. | 20 |
+| `x/616_settings_quick_start.js` | 616 · Ayarlar: three direct actions, six destinations and a searchable index. | 22 |
 | `x/617_clear_game_home.js` | 617 · Oyun menüsü: bir sonraki hedef ve dört doğrudan iş, tam katalog ikinci görünümde. | 6 |
 | `x/618_skill_panel_layers.js` | 618 · Önce takılı beceriler, destekler ve açılmamış seçenekler gerektiğinde. | 3 |
 | `x/619_mobile_prop_focus.js` | 619 · Identify unopened loot by the lid and its catch, not a floating glow. | 4 |
@@ -677,9 +677,10 @@
 | `x/626_ash_well_route.js` | 626 · Kül Kuyusu: taş mühürlerle iniş, dünya kademesi ve haftalık Rekabet. | 60 |
 | `x/626_panel_sade.js` | 626 · Panel sadeliği: sekme şeridi taşmaz, telefonda okunur yazı, düzgün ayar satırları, | 5 |
 | `x/627_fps_kokten.js` | 627 · FPS kökten: yerinden oynamayan nesnenin matrisi her kare yeniden kurulmaz. | 1 |
-| `x/628_sanat.js` | 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059) | 9 |
+| `x/628_sanat.js` | 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061) | 12 |
 | `x/629_mahzen_adim.js` | Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. | 1 |
 | `x/632_kare_olcum.js` | 632 · Kare süresi tezgâhı (P101, P103, P108, P113, P119, P123, P124, P144) | 13 |
 | `x/633_motor_dayanim.js` | 633 motor dayanımı (P102): sekmeye ya da uygulamaya dönüşte ilk karenin süresini tek yenileme aralığına indirir. | 3 |
 | `x/634_darbe_boyut.js` | Düşman tepkisinde root/body ölçeği dövüşe ait kalır; yalnız eski sıkışma zamanlayıcısı atlanır. | 0 |
 | `x/635_bestiyar_modelleri.js` | Bestiyar prototipi: yalnız üç normal türün görünümü. Mevcut iskelet/animasyon korunur. | 94 |
+| `x/670_kor_baskisi.js` | 670 · Hostile PvE impact +35%; no change to drops, HP pools, warning windows or save schema. | 2 |

@@ -75025,8 +75025,8 @@ if(typeof mode132==='function'){const _m=mode132;mode132=function(){const m=_m.a
   return m==='ultra'&&SET.netlik!=='ultra'&&!autoAndroid132()?'dengeli':m;};
  try{netInit31();fgApply();}catch(e){}}
 
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -75132,6 +75132,25 @@ function duvar628(z,ac){const M=typeof ACTMAT!=='undefined'&&ACTMAT[z.act];const
  m.specular.setHex(ac?0:u.s628s);m.emissive.setHex(ac?0:u.s628e);u.s628on=ac;u.s628ss=m.specular.getHex();u.s628es=m.emissive.getHex();return m;}
 XTICK.push(()=>{const z=Z;if(!z||z.kind!=='dungeon'||z.world||(ACTS[z.act]&&ACTS[z.act].outdoor))return;try{duvar628(z,on628('duvar'));}catch(e){}});
 window.__s628.duvar=(ac)=>{const z=Z;if(!z)return null;const m=duvar628(z,ac);return m?{acik:m.userData.s628on,par:m.specular.getHexString(),oz:m.emissive.getHexString(),renk:m.color.getHexString()}:null;};
+
+/* ================= P061 (kısmi) · düşmanlara soğuk, ince kenar ışığı (anahtar: SET.s628kontrast) =================
+ Ölçüm (CI 50010041625, iki sınıf, Mahzen 1–5 ve kat 12–41, 46 kare; sRGB parlaklık, 0–255): oyuncu 162, düşman 124, oyuncu
+ çevresindeki aydınlık zemin lekeleri (p90) 119, zemin ortası 44, arka plan 20. Oyuncu her karede en parlak; düşman ise 29
+ düşmanlı karenin 11'inde aydınlık zeminin altında kalıyor, sıcak meşale zemininde eriyor. Genel keskinlik/doygunluk artırılmaz;
+ yalnız düşman gövdesinin görüşe yan bakan kenarına soğuk, kısık bir öz ışık eklenir (yüzey ortası, doku, karanlık noktalar
+ değişmez). Oyuncu ve NPC'ler hariç. Malzeme başına bir kez gölgelendirici eki; kapatınca çarpan 0 olur, yeniden derleme yok.
+ İlk kez görülen düşman türünde bir kez derleme maliyeti olabilir (cihazda ölçülmedi). */
+const KR628={u:{value:new THREE.Color(0x2a3a52)},on:0,set:new WeakSet()};
+function kenar628(m){if(!m||KR628.set.has(m)||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshToonMaterial))return;
+ KR628.set.add(m);const prev=m.onBeforeCompile,key=m.customProgramCacheKey;
+ m.onBeforeCompile=function(sh,r){if(typeof prev==='function')prev.call(this,sh,r);sh.uniforms.uRim628=KR628.u;
+  sh.fragmentShader='uniform vec3 uRim628;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n {float k628=1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.);totalEmissiveRadiance+=uRim628*(k628*k628*k628);}');};
+ m.customProgramCacheKey=function(){return (key?key.call(this):'')+'|kr628';};m.needsUpdate=true;}
+function kenarE628(e){try{const r=e&&e.rig&&e.rig.root;if(!r)return;const pm=new Set();if(P&&P.rig&&P.rig.root)P.rig.root.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>pm.add(m));});
+ r.traverse(o=>{if(!o.isMesh||!o.material)return;for(const m of [].concat(o.material))if(!pm.has(m))kenar628(m);});}catch(err){}}
+{const base=spawnEnemy;spawnEnemy=function(){const e=base.apply(this,arguments);if(e)kenarE628(e);return e;};}
+XTICK.push(()=>{const v=on628('kontrast')?1:0;if(v!==KR628.on){KR628.on=v;KR628.u.value.setHex(v?0x2a3a52:0);}});
+window.__s628.kontrast=(ac)=>{KR628.on=ac?1:0;KR628.u.value.setHex(ac?0x2a3a52:0);let n=0;for(const e of (Z&&Z.enemies)||[]){kenarE628(e);n++;}return {acik:!!ac,dusman:n,renk:KR628.u.value.getHexString()};};
 
 /* Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. */
 (()=>{
