@@ -84,3 +84,50 @@ html body #kmBrorestPlayers>div:first-of-type{gap:4px}
 @media(max-height:410px) and (orientation:landscape){
  html body #panel.panel#panel[data-ashlayout-common]:not([data-ashlayout-common=set]) .alSharedFoot{display:none!important}
 }
+/* AshLayout compact: preserve hitboxes; reduce only visual density. */
+@media (max-width: 600px), (max-height: 430px) and (orientation: landscape) {
+ html body #panel#panel.panel[data-ashlayout-common]>.ph{--al-u:6px;grid-template-columns:auto minmax(0,1fr) minmax(0,25%) 44px 44px!important;gap:2px 4px!important}
+ html body #panel#panel#panel.panel[data-ashlayout-common]>.ph>#pTitle{font-size:clamp(13px,2.2vw,18px)!important;line-height:1.1!important;overflow-wrap:anywhere}
+ html body #panel#panel.panel[data-ashlayout-common]>.ph>#pGold{min-width:0;white-space:normal!important;overflow-wrap:anywhere}
+ html body #panel#panel.panel[data-ashlayout-common]>.ph>#pTabs:not(:empty){display:flex!important;flex-flow:row nowrap!important;overflow:auto hidden!important}
+ html body #panel#panel.panel[data-ashlayout-common]>.ph>#pTabs .tab{min-height:44px!important;flex:none;white-space:nowrap!important}
+ html body #panel#panel.panel[data-ashlayout-common] #pBody :is(h3,h4,.sub,.lb26,.ilCard,.skCard,.cmpStats) {min-inline-size:0;overflow-wrap:anywhere}
+ html body #panel#panel.panel[data-ashlayout-common] #pBody :is(.lb26,.ihint,.cmpStats small){white-space:normal!important}
+ html body #panel#panel.panel[data-ashlayout-common] #pBody :is(.clw.n26,.ilCard,.skCard) :is(.btn,summary){max-inline-size:100%;white-space:normal!important;overflow-wrap:anywhere}
+ html body #panel#panel.panel[data-ashlayout-common] .alSharedFoot{padding-block:2px;gap:5px}
+ html body #panel#panel.panel[data-ashlayout-common] .alSharedFoot>span{overflow-wrap:anywhere}
+ html body #panel#panel.well626.awWell #pTitle.awHeadline{font-size:clamp(13px,2.2vw,19px)!important;padding-inline-start:27px!important;background-size:18px 18px!important;overflow-wrap:anywhere}
+ html body #panel#panel.well626.awWell #pTitle.awHeadline::before{left:27px}
+ html body #panel#panel.well626.awWell .w626 .w626header{min-width:0;flex-wrap:wrap!important}
+ html body #panel#panel.well626.awWell .w626 .w626header h3{min-width:0;overflow-wrap:anywhere}
+ html body #panel#panel.well626.awWell :is(.w626refresh,[data-w626-act]){max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere}
+ html body #panel#panel.well626.awWell :is(.awTierLabel,.awFooterDesc,.w626row>*){min-width:0;overflow-wrap:anywhere}
+ html body #panel#panel.well626.awWell .awFooter{gap:4px;padding-inline:4px}
+ html body #panel#panel.well626.awWell .awFooter .w626go{min-inline-size:88px!important;padding-inline:6px;white-space:normal!important}
+ html body #createO#createO.alClass .aclTitle{font-size:clamp(13px,2.5vw,19px)!important;overflow-wrap:anywhere}
+ html body #createO#createO.alClass .aclHeroName{font-size:clamp(17px,3.3vw,26px)!important}
+ html body #createO#createO.alClass :is(.aclHead,.aclFoot,.aclNameForm)>*{min-inline-size:0}
+ html body #createO#createO.alClass :is(.aclHead,.aclFoot) button{min-inline-size:44px!important;min-block-size:44px!important;white-space:normal!important}
+ html body #createO#createO.alClass :is(.aclSocial svg,.aclPager svg){inline-size:14px;block-size:14px}
+ html body #createO#createO.alClass .aclFootNote{overflow-wrap:anywhere}
+}
+@media (max-width:370px) and (orientation:portrait) {
+ html body #panel#panel.panel[data-ashlayout-common]>.ph{padding-inline:4px!important;column-gap:3px!important}
+ html body #panel#panel.panel[data-ashlayout-common]>.ph>#pTitle::before{font-size:8px;letter-spacing:.04em;line-height:1.15}
+ html body #panel#panel.well626.awWell .w626race .w626row{column-gap:2px!important}
+}
+@media (max-width: 600px), (max-height: 430px) and (orientation: landscape) {
+ html body #panel#panel.panel[data-ashlayout-common=skills] #pBody :is(.skd,.skg){min-width:0;max-width:100%;box-sizing:border-box}
+ html body #panel#panel.panel[data-ashlayout-common=skills] #pBody .skd>*{min-width:0;overflow-wrap:anywhere}
+ html body #panel#panel.panel[data-ashlayout-common=skills] #pBody .skg{grid-template-columns:repeat(auto-fill,minmax(min(68px,100%),1fr));gap:5px}
+ html body #slotO#slotO .slotArchiveHead{grid-template-columns:minmax(0,1fr) 44px;gap:5px}
+ html body #slotO#slotO .slotArchiveHead h2{font-size:clamp(13px,2.2vw,19px)!important;overflow-wrap:anywhere;grid-column:1}
+ html body #slotO#slotO .slotArchiveHead button{grid-column:2;min-width:44px;min-height:44px}
+ html body #slotO#slotO .slotArchiveFoot{flex-wrap:wrap}
+ html body #slotO#slotO .slotArchiveFoot>*{max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+}
+@media (max-height:430px) and (orientation:landscape){
+ html body #panel#panel.well626.awWell .w626core .w626art{align-self:start!important;min-height:145px!important;gap:16px!important;padding:6px!important}
+ html body #panel#panel.well626.awWell .w626core .w626art strong{font-size:clamp(14px,3vw,21px)!important}
+ html body #panel#panel.well626.awWell .w626core .w626art .w626crumb{font-size:10px!important}
+}
