@@ -97,6 +97,24 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 for ad, k in [('kuyu', 'xs_kuyu'), ('demirci', 'smith'), ('simya', 'alch'), ('ahir', 'stab'), ('portal', 'portal')]:
                     xz = ev(f"(()=>{{const i=TOWN.inter.find(i=>i.kind==='{k}'||i.id==='{k}'||i.npc==='{k}'||i.n==='{k}');return i?[i.x,i.z+3]:null}})()")
                     if xz: spot('sehir_' + ad, *xz)
+            if cls == 'cadi' and ONLY and 'b' in ONLY.split(','):  # P095 taban: beş büyü, şarj/temas/kalıntı kareleri (yalnız elle tetiklemede)
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2000)
+                rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                def kur():
+                    ev(f"P.x={rm[0]};P.z={rm[1]};P.face=0;const L=(Z.enemies||[]).filter(e=>!e.dead).slice(0,4);L.forEach((e,i)=>{{e.x=P.x+(i-1.5)*1.6;e.z=P.z+4.5+(i%2)*1.2;e.stun=1e9;if(e.rig)e.rig.root.position.set(e.x,e.rig.root.position.y,e.z)}});true")
+                kur(); p.wait_for_timeout(900)
+                spot('b_taban', *rm)
+                for i, (k, ad) in enumerate([('c_atestopu', 'ates'), ('c_buzhalka', 'buz'), ('c_zincir', 'zincir'), ('c_isin', 'isin'), ('c_kar', 'kar')]):
+                    kur(); p.wait_for_timeout(700)
+                    ok = ev(f"(()=>{{P.load[{i}]='{k}';P.cds={{}};P.busy=0;P.pend=0;P.mp=Math.max(P.mp,999);P.face=0;return useSkill({i})}})()")
+                    t0 = ev("performance.now()")
+                    for faz, bek in (('sarj', 60), ('temas', 380), ('kalinti', 1100)):
+                        dt = bek - (ev("performance.now()") - t0)
+                        if dt > 0: p.wait_for_timeout(dt)
+                        ms = ev("(()=>{updateCamera(0,true);drawRest628();return Math.round(performance.now())})()") - t0
+                        emit(f'cadi_b_{ad}_{faz}', p.screenshot(type='jpeg', quality=85, timeout=60000, animations='disabled'))
+                        print('@@BUYU', ad, faz, json.dumps({'ok': ok, 'ms': round(ms)}), flush=True)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
