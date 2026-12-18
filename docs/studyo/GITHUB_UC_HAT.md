@@ -262,3 +262,9 @@ Ana dal ve canlı dağıtım bu arka plan turunda değiştirilmedi.
 - **A, görsel kabul:** İki eski koleksiyondaki 600 parçada 64 piksellik renksiz WebGL silüet çıktısı; önden, çapraz ve yandan. Yeni modelin yakın komşusunu bulmak için kesişim/birleşim hesabı uygulandı. Bu bir sanat puanı veya oyun performansı ölçümü değil. Yeni koleksiyonun aktif art provası ayrı.
 - **B, Ash Engine:** [Türkçe üretim ve detay isteği](https://github.com/EmreOzslu/K-l-Mahzeni/commit/be54ca3c426fbdce72255d992be5605961ea656e) artık görev tipi olarak tanınıyor; duraklatma, alıntı, izin ve olumsuz komutlar dahil yeni altı regresyon geçti. Yalnız görev dalı güncellendi.
 - **C, oyuncu paketiyle ayrım:** [İlk 300 ekipman yerel prova dalı](https://github.com/EmreOzslu/K-l-Mahzeni/commit/8f17700418a7637d8b1c56c5ca5a6234719d28c0) ayrı, bayraklı ve kayıt yazmıyor. Sekme/kuşanma örneği iki sınıfta doğrulandı; doğrudan canlı sürüme geçiş ölçütü değil. Güncel ana dal `0c17b94`; canlıya müdahale edilmedi.
+
+## 18 Aralık 18.15 · Üç hat
+
+- **A, ikon okunabilirliği:** Yalnız kadrajı değişen eldiven adayı 42 px’de ölçüldü. 240 çiftte ortalama alfa ≥128 alanı 108 → 584 piksel; kalan 960 ikonun aynı fondaki RGBA görüntüsü eş. Geometri, eşya kimliği ve canlı atlas değişmedi. Bu bir okunabilirlik karşılaştırması; cihaz FPS testi değil.
+- **B, Ash Engine:** [Önce önizleme, sonra yayın sırası](https://github.com/EmreOzslu/K-l-Mahzeni/commit/a49cfb65f29c78a5919d8e79fa621e16ba369077) görev fişinde ayrı gösteriliyor; altı Türkçe senaryo ve eski test paketi geçti. Onay koşulları kaldırılmadı; yalnızca test dalı güncellendi.
+- **C, yayın kabulü:** [Ekipman web yayınının](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50318407532) kapalı beta ve açık demo işleri başarılı. Önceki doğrudan kabul testinde canlı `af1da0c` sürümü, 1.200 kayıt ve sekiz atlas dosyası eşleşti. Bu arka plan turundan canlıya yeni bir işlem yok.
