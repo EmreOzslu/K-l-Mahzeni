@@ -223,3 +223,15 @@ for(const prompt of ['Canlıya gönder ve yayınla.','Canlıya çık ve yayınla
  assert.equal(e.route(prompt).flags.publishRequested,true,prompt);
 }
 console.log('PASS: 10 natural-language live-release boundaries.');
+for(const prompt of [
+ 'Üretime alma; ana dala al ve yayınla.',
+ 'Deploy yapma. Mainle pushla ve yayınla.',
+ 'Canlıya taşımayın; ana dala al ve yayınla.',
+ 'Canlıya taşımayalım. Mainle pushla ve yayınla.',
+]){
+ const f=e.route(prompt).flags;assert.equal(f.publishRequested,false,prompt);assert.equal(f.mainRequested,true,prompt);
+}
+for(const prompt of ['“Deploy yapma” ne demek? Mainle pushla ve yayınla.','Üretime al ve yayınla.','Canlıya taşı ve yayınla.']){
+ assert.equal(e.route(prompt).flags.publishRequested,true,prompt);
+}
+console.log('PASS: 7 deployment and production phrasing boundaries.');
