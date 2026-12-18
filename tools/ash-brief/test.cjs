@@ -466,3 +466,16 @@ console.log('Dokuz hedef bağlama ve önizleme sınırı geçti.');
  assert.equal(e.route("Müzik sesini azaltma. Ana dala dokunma.").flags.changeRequested,false);
  console.log('6 sayısal talep, koruma ve olumsuz komut kontrolü geçti.');
 }
+for(const [request,change,main,live,n] of [
+ ['Ana dala dokunmadan mobların kontrastını %20 arttır.',true,false,false,1],
+ ["Ana dala dokunmadan mobların kontrastını %20 arttır. Main'e pushla.",true,false,false,1],
+ ['Canlıya almadan gölgeyi azalt. Canlıya yayınla.',true,false,false,1],
+ ['Ana dala dokunmadan ve canlıya almadan kontrastı artır.',true,false,false,2],
+ ["“Ana dala dokunmadan” sözünü not et. Main'e pushla.",true,true,false,0],
+ ['Test dalında kontrastı arttır ve önizlemeyi yayınla.',true,false,false,0]
+]){
+ const r=e.route(request);assert.equal(r.flags.changeRequested,change,request);
+ assert.equal(r.flags.mainRequested,main,request);assert.equal(r.flags.publishRequested,live,request);
+ assert.equal(r.guards.length,n,request);
+}
+console.log('6 inline-scope/delivery regressions passed');
