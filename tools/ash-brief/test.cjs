@@ -207,3 +207,19 @@ for(const prompt of ['Planı hazırla ve mainle pushla.', 'Ana dala al ve yayın
  assert.equal(e.route(prompt).flags.mainRequested,true,prompt);
 }
 console.log('PASS: 7 plan-only and main restriction boundaries.');
+const colloquialRelease=[
+ 'Canlıya gönderme. Mainle pushla ve yayınla.',
+ 'Canlıya göndermeyelim. Mainle pushla ve yayınla.',
+ 'Yayın yapma. Mainle pushla ve yayınla.',
+ 'Yayın yapmayalım. Mainle pushla ve yayınla.',
+ 'Canlıya çıkmayalım. Mainle pushla ve yayınla.',
+ 'Prod deploy etmeyelim. Mainle pushla ve yayınla.',
+];
+for(const prompt of colloquialRelease){
+ assert.equal(e.route(prompt).flags.publishRequested,false,prompt);
+ assert.equal(e.route(prompt).flags.mainRequested,true,prompt);
+}
+for(const prompt of ['Canlıya gönder ve yayınla.','Canlıya çık ve yayınla.','Yayın yapma metnini değiştir. Mainle pushla ve yayınla.','“Canlıya gönderme” ne demek? Mainle pushla ve yayınla.']){
+ assert.equal(e.route(prompt).flags.publishRequested,true,prompt);
+}
+console.log('PASS: 10 natural-language live-release boundaries.');

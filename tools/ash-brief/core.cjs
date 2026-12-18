@@ -26,7 +26,7 @@ const AshBrief = (() => {
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
- const noLive=/\b(?:canliya|prod|production|web) (?:\w+ ){0,3}(?:yayinlama(?:yin)?|deploy etme(?:yin)?|alma(?:yin)?|cikarma(?:yin)?)(?: lutfen)?$|(?:^| )yayinlama(?:yin)?(?: lutfen)?$/;
+ const noLive=/\b(?:canliya|prod|production|web) (?:\w+ ){0,3}(?:yayinlama(?:yin|yalim)?|deploy etme(?:yin|yelim)?|alma(?:yin|yalim)?|cik(?:ma(?:yin|yalim)?|arma(?:yin|yalim)?)|gonderme(?:yin|yelim)?)(?: lutfen)?$|(?:^| )yayinlama(?:yin|yalim)?(?: lutfen)?$|\byayin (?:yapma(?:yin|yalim)?|acma(?:yin|yalim)?)(?: lutfen)?$/;
  const noMain=/\b(?:pushlama|birlestirme|gonderme|yayinlama|alma|gecme|dokunma|degistirme)(?:yin)?(?: lutfen)?$/;
  const deniesMain=p=>mainTarget.test(p)&&noMain.test(p);
  const guarded=p=>protect.test(p)||noLive.test(p)||deniesMain(p);
