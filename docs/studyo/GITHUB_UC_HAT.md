@@ -144,3 +144,9 @@ Bu turda ana dal, canlı ayarlar ve varlık dosyaları değişmedi.
 - **Açık araç:** [1.384 varlıkta birebir tekrar bulunmadı](https://github.com/EmreOzslu/K-l-Mahzeni/commit/dbd969e07b66f71a7af1d64814cd26e6dd33ce49). En büyük sekiz kahraman modeli zaten gömülü WebP kullanıyor. Bir sonraki sıkıştırma denemesi Şövalye/Cadı modelinin geometri ve animasyon aralıklarını ayrı ölçmeli; bu turda kaynak varlık değişmedi.
 - **Ash Engine:** [Dokuz ek uyarı vakası](https://github.com/EmreOzslu/K-l-Mahzeni/commit/406105fd9a64a7ce76f57b5ecd6481788176302d) ve önceki testler geçti; “Canlıya gönderme sakın” ile “ana dala dokunma şimdilik” önceki olumlu ifadeleri ilgili hedefte bastırıyor.
 - **Bakım:** Yayımlanan `920c207` APK ve AAB’nin DEX dosyası (588.152 B) birebir aynı: SHA‑256 `da9539e940bbc9739e5feac4a26d50d7bab20c4b9e7e4a825ca18296f32b3fce`. İki arşivde de ayrıca paketlenmiş `.so` yok. Bu, cihaz veya mağaza kabul testi değildir; main ve canlı değişmedi.
+
+## 18 Aralık 07.15 · Üç hat
+
+- **Açık araç:** [İki kahraman için Zstandard ham parça deneyi](https://github.com/EmreOzslu/K-l-Mahzeni/commit/6169792ef537ec70bc408fe650e7e89cb8054ec3): doku hariç Şövalye %52, Cadı %48 küçüldü. Açılan baytlar aynıdır; GLB/oyun yüklemesi ve fiziksel cihaz ölçülmedi, yeni bağımlılık yok.
+- **Ash Engine:** [Dokuz yeni hedef vakası](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9e86a7b6ae5e74cbc30aee54bf1934eeca6270e3) ve önceki testler geçti. Ana dalı yalnız kontrol etmek test dalına göndermeyi ana dal işlemi saydırmıyor; açıkça önizleme istenirse canlı yayın işareti konmuyor.
+- **Bakım:** `920c207` APK ve AAB’nin Gradle ve Kotlin paket metadata dosyaları ile iki Android başlangıç profil dosyası **4/4 bayt eş**. Arşivde Gradle eklentisi 8.6.1 görünüyor; profilin cihazda yüklenmesi veya performans artışı doğrulanmadı. Main ve canlı değişmedi.
