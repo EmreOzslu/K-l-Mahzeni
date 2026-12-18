@@ -256,3 +256,9 @@ Bu turda ana dal, canlı ayarlar ve varlık dosyaları değişmedi.
 | Depo bakımı | [Mobil panel yayını](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50306224110): `0c17b94` derleme ve beta aşaması başarılı. GitHub blob özeti test edilen tek CSS dosyasıyla eş. | Kapalı web görünüm değişikliği fiziksel Android veya APK sürüm kanıtı değil. |
 
 Ana dal ve canlı dağıtım bu arka plan turunda değiştirilmedi.
+
+## 18 Aralık 17.15 · Üç hat
+
+- **A, görsel kabul:** İki eski koleksiyondaki 600 parçada 64 piksellik renksiz WebGL silüet çıktısı; önden, çapraz ve yandan. Yeni modelin yakın komşusunu bulmak için kesişim/birleşim hesabı uygulandı. Bu bir sanat puanı veya oyun performansı ölçümü değil. Yeni koleksiyonun aktif art provası ayrı.
+- **B, Ash Engine:** [Türkçe üretim ve detay isteği](https://github.com/EmreOzslu/K-l-Mahzeni/commit/be54ca3c426fbdce72255d992be5605961ea656e) artık görev tipi olarak tanınıyor; duraklatma, alıntı, izin ve olumsuz komutlar dahil yeni altı regresyon geçti. Yalnız görev dalı güncellendi.
+- **C, oyuncu paketiyle ayrım:** [İlk 300 ekipman yerel prova dalı](https://github.com/EmreOzslu/K-l-Mahzeni/commit/8f17700418a7637d8b1c56c5ca5a6234719d28c0) ayrı, bayraklı ve kayıt yazmıyor. Sekme/kuşanma örneği iki sınıfta doğrulandı; doğrudan canlı sürüme geçiş ölçütü değil. Güncel ana dal `0c17b94`; canlıya müdahale edilmedi.
