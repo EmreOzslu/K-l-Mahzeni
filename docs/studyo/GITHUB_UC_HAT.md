@@ -294,3 +294,8 @@ Ana dal ve canlı dağıtım bu arka plan turunda değiştirilmedi.
 - **A:** Yerel Chromium ağ tekrarında, görünür kartları yükleyen aday 640×360'ta ilk istekleri iki prestij atlasından tek atlasa (903.070 → 445.028 bayt) indirdi ve 36. kart kaydırılınca çizildi. 390×844 ve 1280×800'de seçili eşya ile görünen kartlar iki atlasa yine ihtiyaç duydu. Ortak bir kazanım yok; aday oyuna ve test dalına eklenmedi. Rakamlar yerel dosya boyutu, fiziksel hız ölçümü değil.
 - **B:** Ash Brief mevcut paketi ve altı ek Türkçe ifade geçti. “Önizlemeyi main’e pushla ama canlıya alma” yalnız ana dal isteğini; “Canliya yayinlayalim” açık canlı isteğini işaretledi. Yeni kaynak değişikliği yok.
 - **C:** Tek atlas kazancı cihaza göre değiştiği için CI eşik kuralı yapılmadı. Bu not dışında repo veya canlı dağıtım değiştirilmedi.
+
+### 18 Aralık · 21.15 · Filtreye göre atlas ve belge komutu
+- **A:** Gerçek katalog verisinde ilk 48 kartın sıkıştırılmış atlas toplamı: filtresiz/İlahi/Mitik 903.070 B; yalnız Şövalye 445.028 B; yalnız Cadı 458.042 B; Nadir 779.302 B. Bu, altı katalog diliminin dosya boyutu hesabı; cihaz hızı veya ağ süresi ölçülmedi. Genel bir ön yükleme eşiği yerine filtre ve görünür alan birlikte ölçülmeli.
+- **B:** Ash Brief mevcut paketi, README bağlantısı ve sürüm yasağı içeren altı Türkçe örnekte çalıştırıldı. Hepsi otomatik ana dal/canlı işareti vermedi. “Main’e gönder, canlıya yayınlama” ifadesindeki “gönder” belirsiz kaldı; açık Git terimi olmadan üretim amacı çıkarılmadı. Kaynak değişmedi.
+- **C:** İlk 48 kart bütçesinin filtreye göre 445–903 KB aralığı belgeleniyor; üretim eşiği, CI ve dağıtım ayarları değiştirilmedi.
