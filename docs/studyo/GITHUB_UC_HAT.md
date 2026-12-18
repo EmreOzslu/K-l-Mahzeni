@@ -2,6 +2,12 @@
 
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
+## 19 Aralık 02.15 TRT · Üç hat kontrolü
+
+- **A · Model aktarımı:** [Tam GLB deneyi](https://github.com/EmreOzslu/K-l-Mahzeni/commit/d31483533d157dfc9eaec4e3815e4f924073c278): gzip-6, Şövalye ve Cadı toplamında Zstandard -8’den 109.878 B daha küçük. İki model eş baytlarla açılıyor ve kaynak rig testi aynı. Oyun biçimi değişmedi; sonraki adım soğuk tarayıcı yüklemesini ayrı ölçmek.
+- **B · Ash Brief:** [Türkçe yayın reddi](https://github.com/EmreOzslu/K-l-Mahzeni/commit/c9d35f498a6f5c215120394ad29ff4f858187ef3): “Yayına alma” ve “yayımlama” açık canlı komutu ile çelişse bile korunuyor. Altı yeni kontrol ile mevcut paket geçti; yalnız görev dalı değişti.
+- **C · Android kabulü:** İmza dosyası seçimi 9/9, arşiv içeriği 16/16 çevrimdışı test geçti. Bunlar sahte imza seçimi ve yerel denetimler; APK/AAB yayın atomikliği veya cihaz kurulumu değil. Sabit yayın bağlantısını değiştirmeden, iki paketin doğrulamasını dağıtımın önüne alma konusu açık. CI, ana dal ve canlı sürüm değişmedi.
+
 ## 19 Aralık 01.45 TRT · Üç hat kontrolü
 
 - **A · Açık repo:** `6169792` hâlâ mevcut. [Kabul kaydındaki kayıpsız alt aralık deneyi](https://github.com/EmreOzslu/K-l-Mahzeni/blob/6169792ef537ec70bc408fe650e7e89cb8054ec3/docs/ACIK_ARAC_KABUL.md) bir üretim GLB değişikliği değil. Sıradaki geçiş gerçek açılış, bellek ve rig A/B.
