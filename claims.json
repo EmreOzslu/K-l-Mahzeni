@@ -324,16 +324,6 @@
         "docs/fikir/ESYA424.md",
         "docs/fikir/DURUM424.md"
       ]
-    },
-    "DOT-GREAT-098": {
-      "agent": "codex",
-      "base": "4e9b193916010184ac861eebe9784830eba15467",
-      "branch": "ash/DOT-GREAT-098",
-      "id": "dot-great-098",
-      "paths": [
-        "ops/cloudflare/account/greatsword-impact-098.mjs",
-        "ops/cloudflare/account/patch-game.mjs"
-      ]
     }
   },
   "version": 1
