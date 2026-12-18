@@ -114,3 +114,9 @@ Bu turda ana dal, canlı ayarlar ve varlık dosyaları değişmedi.
 - **Açık araç:** 920c207 için 131.220 örnekte yerel ve korumalı saldırı alanı sorgusu, aynı analitik uyarı sınırıyla eşleşti. Bu sonuç görsel veya fiziksel performans testi değildir.
 - **Ash Engine:** “Üretime alma”, “deploy yapma” ve “canlıya taşımayın” dahil yedi koruma/olumlu/alıntı sınırı geçti. Ana dal talebi canlıdan ayrı değerlendiriliyor.
 - **Bakım:** Köz Baskısı 920c207 sürümü için GitHub yayın metaverisindeki ikili karmalar kaydedildi. APK: `a60e30d470fa42ec07321fd126e3706a14c1987163ce18e12c4bc395ea14c69d` (119.589.694 B), AAB: `a848c1821f47f55cd0f76bdae0de334fb6c9dce52d1e24a5e113a04ff38493e6` (100.530.163 B). Bunlar yayın sağlayıcısının SHA-256 değerleri, bağımsız indirme/imza veya cihaz kurulumu değil. Ana dal ve canlı ayarlar değiştirilmedi.
+
+## 18 Aralık 04.45 · Bağımsız Android paket doğrulaması
+
+- **Açık araç:** Köz Baskısı kaynak işareti APK ve AAB'deki oyun HTML'inde birer kez bulundu. İki oyun HTML'inin SHA-256 değeri aynı; kapalı beta Bestiyer folyoları iki Android arşivinde de bulunmadı.
+- **Ash Engine:** Son yerel regresyon kontrolünde 7 plan/ana dal, 10 canlı yayın dili ve 7 üretim dili sınırı yeniden geçti. Yeni yönlendirme kuralı eklenmedi.
+- **Bakım:** 920c207 yayınındaki yayımlanmış APK ve AAB ayrı indirildi. Önceden not edilen iki GitHub SHA-256 değeriyle birebir eşleşti, ZIP bütünlük kontrolü geçti. Cihaza kurulmadı ve imza zinciri için ayrı bir doğrulama yapılmadı. Ana dal veya canlı ayarlar değiştirilmedi.
