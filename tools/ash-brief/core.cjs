@@ -36,7 +36,12 @@ const AshBrief = (() => {
  const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»/g;
  const discussing=/\b(?:ne demek|ne olur|ne oluyor|ne ise yarar|mi diyorsun|mu diyorsun|denince|komutu (?:nedir|ne|nasil)|kelimesini|ifadesini|ornegini)\b/;
  const stopCommand=/^(?:lutfen )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$)/;
- const clauses=s=>s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).map(x=>x.trim()).filter(Boolean);
+ const clauses=s=>s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
+  const list=sentence.split(/\s+ve\s+/i);
+  if(list.length<2)return [sentence];
+  const guardedDelivery=p=>noLive.test(routeTerms(p))||deniesMain(routeTerms(p));
+  return list.some(guardedDelivery)?list:[sentence];
+ }).map(x=>x.trim()).filter(Boolean);
  // Commas in a shared-object protection list are not separate change requests.
  // Keep the real command boundaries and do not modify delivery authorization parsing.
  const protectedListTail=/\b(?:dokunma|bozma|koru|degistirme|kaldirma|silme|ekleme|gonderme)(?: lutfen)?$/;
