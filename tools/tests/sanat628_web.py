@@ -6,7 +6,7 @@ Yazılım çizici (swiftshader): süreler yalnız aynı makinedeki önce/sonra i
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import base64, io, json, os, sys, threading
+import base64, io, json, os, sys, threading, time
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -230,6 +230,24 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     if ev("!!Z.enemies.find(e=>e.boss&&!e.dead)"):
                         akis('boss' + str(f), "Z.enemies.find(e=>e.boss&&!e.dead)"); break
                 else: print('@@P089 boss yok', flush=True)
+            if cls == 'sovalye' and ONLY and 'k' in ONLY.split(','):  # P096: yükleme kartı, hazır / eksik görsel / asılı görsel, 628 kart kapalı/açık
+                p.route('**/assets/artbook/g-07.webp', lambda r: r.fulfill(status=404, body=''))  # eksik görsel
+                p.route('**/assets/artbook/g-08.webp', lambda r: None)  # hiç cevap gelmeyen görsel (yavaş bölge)
+                KART = """(()=>{const c=document.getElementById('kmWellLoad297');if(!c)return null;const q=c.querySelector('.loadCopy297');
+                  return {gizli:c.hidden,hedef:c.dataset.destination,baslik:q.querySelector('h2').textContent,etiket:q.querySelector('small').textContent,
+                   not:q.querySelector('p').hidden?'':q.querySelector('p').textContent.slice(0,60),kaynak:q.querySelector('cite').hidden?'':q.querySelector('cite').textContent,
+                   gorsel:c.style.getPropertyValue('--load-art297')||'',durum:(q.querySelector('[role=status] em')||{}).textContent};})()"""
+                for mod in ('false', 'true'):
+                    for ad, git in (('kat51', f"enterFloor(51,{SEED})"), ('kat101_eksik', f"enterFloor(101,{SEED})"), ('kat151_asili', f"enterFloor(151,{SEED})"), ('kasaba', "goTown()")):
+                        ev(f"SET.s628kart={mod};if(window.__s628&&__s628.kart)__s628.kart({mod});{git};true")
+                        p.wait_for_timeout(1200)
+                        k1 = ev(KART); emit(f'k_{ad}_{"acik" if mod == "true" else "kapali"}', p.screenshot())
+                        t0 = time.time()
+                        try: p.wait_for_function("()=>{const c=document.getElementById('kmWellLoad297');return !c||c.hidden}", timeout=20000); kalk = round(time.time() - t0 + 1.2, 2)
+                        except Exception: kalk = None
+                        print('@@P096', ad, 'acik' if mod == 'true' else 'kapali', json.dumps({'kart': k1, 'kalkis_sn': kalk}, ensure_ascii=False), flush=True)
+                        p.wait_for_timeout(800)
+                p.unroute('**/assets/artbook/g-07.webp'); p.unroute('**/assets/artbook/g-08.webp')
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
