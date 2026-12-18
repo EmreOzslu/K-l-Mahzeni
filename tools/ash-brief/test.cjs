@@ -328,3 +328,18 @@ console.log('Dokuz hedef bağlama ve önizleme sınırı geçti.');
  for(const [s,m,p] of cases){const {flags:f}=e.route(s);assert.deepEqual([f.mainRequested,f.publishRequested],[m,p],s);}
  console.log('Dokuz açık ve ertelenmiş teslim isteği geçti.');
 }
+
+{
+ const cases=[
+ ['Eğer ben istersem mainle pushla ve yayınla.',false,false],
+ ['Ben talep edersem canlıya al.',false,false],
+ ['Tekrar istersem ana dala al.',false,false],
+ ['Ben yayına izin verirsem canlıya al.',false,false],
+ ['Ben istemeden canlıya çıkarma, sadece test et.',false,false],
+ ['Yayını ben açacağım, önizleme ver.',false,false],
+ ['İzin veriyorum. Mainle pushla ve yayınla.',true,true],
+ ['Tekrar yayınla, ana dala dokunma.',false,true],
+ ];
+ for(const [s,m,p] of cases){const {flags:f}=e.route(s);assert.deepEqual([f.mainRequested,f.publishRequested],[m,p],s);}
+ console.log('Sekiz açık izin, yasak ve varsayımsal talep testi geçti.');
+}
