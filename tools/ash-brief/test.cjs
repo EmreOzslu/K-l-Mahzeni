@@ -297,3 +297,18 @@ for(const [prompt,main,live] of [
  assert.deepEqual([mainRequested,publishRequested],[main,live],prompt);
 }
 console.log('Dokuz ek uyarı ve erteleme sınırı geçti.');
+for(const [prompt,main,live] of [
+ ["Ana dalı kontrol et ve görev dalına al.",false,false],
+ ["Main'i kontrol et ve görev dalına pushla.",false,false],
+ ["Ana dalı kontrol et ve önizlemeyi yayınla.",false,false],
+ ["Main ile karşılaştır ve test dalına pushla.",false,false],
+ ["Ana dala al, sadece önizlemeyi yayınla.",true,false],
+ ["Önizlemeyi yayınla ve main'e pushla.",true,false],
+ ["Main'e pushla ve yayınla.",true,true],
+ ["Önizlemeyi incele ve canlıya çık.",false,true],
+ ["Önizlemeyi canlıya al.",false,true]
+]){
+ const {mainRequested,publishRequested}=e.route(prompt).flags;
+ assert.deepEqual([mainRequested,publishRequested],[main,live],prompt);
+}
+console.log('Dokuz hedef bağlama ve önizleme sınırı geçti.');
