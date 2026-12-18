@@ -28,6 +28,10 @@ const AshBrief = (() => {
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
  const noLive=/\b(?:canliya|uretime|dagitima|prod|production|web) (?:\w+ ){0,3}(?:yayinlama(?:yin|yalim)?|deploy etme(?:yin|yelim)?|alma(?:yin|yalim)?|cik(?:ma(?:yin|yalim)?|arma(?:yin|yalim)?)|gonderme(?:yin|yelim)?|tasima(?:yin|yalim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$|(?:^| )yayinlama(?:yin|yalim)?(?: (?:lutfen|sakin|simdilik)){0,2}$|\b(?:yayin|deploy) (?:yapma(?:yin|yalim)?|acma(?:yin|yalim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$/;
  const noMain=/\b(?:pushlama|birlestirme|gonderme|yayinlama|alma|gecme|dokunma|degistirme)(?:yin|yalim|yelim)?(?: (?:lutfen|sakin|simdilik)){0,2}$/;
+ const inlineMain=/\b(?:main(?: e)?|ana dal(?:a|da|i)?) (?:dokunmadan|degistirmeden|pushlamadan|birlestirmeden|almadan)\b/g;
+ const inlineLive=/\b(?:canliya|uretime|prod(?:uction)?|dagitima) (?:almadan|yayinlamadan|cikmadan|cikarmadan|gondermeden|deploy etmeden)\b/g;
+ const inlineGuards=p=>[...p.matchAll(inlineMain),...p.matchAll(inlineLive)].map(x=>x[0]);
+ const stripInline=p=>p.replace(inlineMain,' ').replace(inlineLive,' ').trim().replace(/ {2,}/g,' ');
  const deniesMain=p=>mainTarget.test(p)&&noMain.test(p);
  const guarded=p=>protect.test(p)||noLive.test(p)||deniesMain(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
@@ -84,7 +88,7 @@ const AshBrief = (() => {
    const stopRequested=normalized.some(p=>stopCommand.test(p));
    const candidates=new Map();
    for(const part of parts){
-    const words=routeTerms(part);const guard=guarded(words);
+    const words=stripInline(routeTerms(part));const guard=guarded(words);
     const stop=stopRequested&&stopCommand.test(words);
     for(const word of new Set(words.split(' ')))for(const [m,t] of index.get(word)||[]){
      if(!mention(words,t)||(m.id==='100'&&!stop))continue;
@@ -97,26 +101,26 @@ const AshBrief = (() => {
    const matched=[...candidates.values()].sort((a,b)=>Number(a.id)-Number(b.id));
    const numeric=uniq(text.match(/(?:%\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s*(?:%|fps\b|ms\b|saniye\b|dakika(?:da)?\b|saat(?:te)?\b|kat\b|mb\b|gb\b|mahzen\b|katman\b|adet\b))/giu)||[]).slice(0,18);
    const codes=uniq(text.match(/\b(?:P\d{3}[a-z]?|V\d-\d{2})\b/gi)||[]).slice(0,10);
-   const guards=parts.filter(p=>guarded(routeTerms(p)));
+   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards)]);
    const userReview=normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
    const deliveryExample=/\b(?:(?:yayin|dagitim|deploy|push) komutu ornegi|ornek (?:yayin|dagitim|deploy|push) komutu)\b/;
    // A question about what was said, or what a command means, is not a task.
    const quotedNote=/^(?:not dus|not al|not et|not olarak sakla|ornek komut|komut ornegi)\b/;
    const intentQuestion=/\b(?:m[ui] (?:dedim|demisim|yazdim|yazmisim|soyledim|istemisim|istedim)|ne ise yarar|ne anlama gelir|ne demek)\b/;
-   const safeWrites=normalized.filter(p=>!deliveryExample.test(p)&&!quotedNote.test(p)&&!intentQuestion.test(p)&&!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
+   const safeWrites=normalized.map(stripInline).filter(p=>!deliveryExample.test(p)&&!quotedNote.test(p)&&!intentQuestion.test(p)&&!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
    // Preserve the interrogative boundary for release flags only; an actual
    // command later in the same message still counts as a separate request.
    const deliverySegments=direct.split(/([?!;\n]+|(?<!\d)\.(?:\s+|$))/);
    const eligibleDelivery=new Set(deliverySegments.flatMap((segment,i)=>
-    i%2===0&&!deliverySegments[i+1]?.includes('?')?clauses(segment).map(routeTerms):[]));
+    i%2===0&&!deliverySegments[i+1]?.includes('?')?clauses(segment).map(routeTerms).map(stripInline):[]));
    const deliveryWrites=safeWrites.filter(p=>eligibleDelivery.has(p)&&!discussing.test(p));
    // Binding a delivery verb to a different conjunct must not turn a
    // read-only main reference into a write, or a preview into a live release.
    const releaseActions=deliveryWrites.flatMap(p=>p.split(/ ve /));
    const previewTarget=/\b(?:onizleme(?:yi|ye|de)?|preview|test dal(?:ina|inda)?|gorev dal(?:ina|inda)?)\b/;
    const explicitProduction=/\b(?:canliya|uretime|production|prod)\b/;
-   const denyLive=normalized.some(p=>noLive.test(p));
-   const denyMain=normalized.some(deniesMain);
+   const denyLive=normalized.some(p=>noLive.test(p)||[...p.matchAll(inlineLive)].length>0);
+   const denyMain=normalized.some(p=>deniesMain(p)||[...p.matchAll(inlineMain)].length>0);
    const politeEdit=/\b(?:duzeltir|degistirir|yapar|uygular|ekler|hizlandirir|gunceller|gelistirir|hazirlar) m[ui]s[iu]n(?:[ui]z)?\b/;
    const flags={
     stop:stopRequested,
