@@ -1,5 +1,5 @@
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P095) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628buyu = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -124,3 +124,28 @@ function kenarE628(e){try{const r=e&&e.rig&&e.rig.root;if(!r)return;const pm=new
 {const base=spawnEnemy;spawnEnemy=function(){const e=base.apply(this,arguments);if(e)kenarE628(e);return e;};}
 XTICK.push(()=>{const v=on628('kontrast')?1:0;if(v!==KR628.on){KR628.on=v;KR628.u.value.setHex(v?0x2a3a52:0);}});
 window.__s628.kontrast=(ac)=>{KR628.on=ac?1:0;KR628.u.value.setHex(ac?0x2a3a52:0);let n=0;for(const e of (Z&&Z.enemies)||[]){kenarE628(e);n++;}return {acik:!!ac,dusman:n,renk:KR628.u.value.getHexString()};};
+
+/* P095 · Büyü rengi. Ölçüm (CI 50272481481, Mahzen 3, beş cadı büyüsü × şarj/temas/kalıntı):
+   soğuk tonlu piksel binde 0–1,3, temas karesinde beyaz binde 8–10; beşi de aynı krem-beyaz patlama.
+   İki kaynak: mahzende yer halkası (ringFx) rengi ne olursa olsun beyaza çevriliyor (334 kuralı),
+   buz ve şimşek kıvılcım paleti beyaza çok yakın, toplamalı karışımda beyaza doyuyor.
+   Açıkken: yalnız soğuk renkli (mavi>kırmızı) yer halkaları kendi rengine %70 yaklaşır, saydamlık
+   tavanı (334) aynı; sıcak/kırmızı halkalar beyaz kalır, tehlike işaretine benzemesin.
+   Buz ve şimşek paleti doygunlaşır (beyaz çekirdek bir tonda kalır). Hasar, menzil, süre aynı.
+   Kapatma: SET.s628buyu=false. Not: palet ortak; düşmanların buz/şimşek kıvılcımı da aynı tonu alır. */
+const BY628={on:null,org:null,
+ ice:[[.32,.74,1],[.78,.93,1],[.2,.52,1]],
+ lit:[[.62,.74,1],[.9,.93,1],[.48,.56,1]]};
+function buyuPal628(ac){
+ if(typeof C_ICE==='undefined'||typeof C_LIT==='undefined')return;
+ if(!BY628.org)BY628.org={ice:C_ICE.map(c=>c.slice()),lit:C_LIT.map(c=>c.slice())};
+ const s=ac?BY628:BY628.org;
+ for(let i=0;i<3;i++){C_ICE[i].splice(0,3,...s.ice[i]);C_LIT[i].splice(0,3,...s.lit[i]);}
+ BY628.on=ac;}
+XTICK.push(()=>{const v=on628('buyu');if(v!==BY628.on)try{buyuPal628(v);}catch(e){}});
+{const base=ringFx,c628=new THREE.Color();
+ ringFx=function(x,z,col,r0,r1,life,y,op){const m=base.apply(this,arguments);
+  try{if(on628('buyu')&&m&&m.material&&Z&&Z.kind==='dungeon'&&(y??.06)<=.18&&col!=null){c628.set(col);
+   if(c628.b>c628.r+.08)m.material.color.set(0xffffff).lerp(c628,.7);}}catch(e){}
+  return m;};}
+window.__s628.buyu=(ac)=>{buyuPal628(!!ac);return {acik:!!ac,buz:C_ICE[0].map(n=>+n.toFixed(2)),simsek:C_LIT[0].map(n=>+n.toFixed(2))};};
