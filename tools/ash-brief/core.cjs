@@ -26,7 +26,7 @@ const AshBrief = (() => {
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|de[gğ][iı][sş]mesin|bozulmas[ıi]n|kald[ıi]r[ıi]lmas[ıi]n|silinmesin|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
- const noLive=/\b(?:canliya|uretime|dagitima|prod|production|web) (?:\w+ ){0,3}(?:yayinlama(?:yin|yalim)?|deploy etme(?:yin|yelim)?|alma(?:yin|yalim)?|cik(?:ma(?:yin|yalim)?|arma(?:yin|yalim)?)|gonderme(?:yin|yelim)?|tasima(?:yin|yalim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$|(?:^| )yayinlama(?:yin|yalim)?(?: (?:lutfen|sakin|simdilik)){0,2}$|\b(?:yayin|deploy) (?:yapma(?:yin|yalim)?|acma(?:yin|yalim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$/;
+ const noLive=/\b(?:canliya|uretime|dagitima|yayina|prod|production|web) (?:\w+ ){0,3}(?:yay(?:in|im)lama(?:yin|yalim)?|deploy etme(?:yin|yelim)?|alma(?:yin|yalim)?|cik(?:ma(?:yin|yalim)?|arma(?:yin|yalim)?)|gonderme(?:yin|yelim)?|tasima(?:yin|yalim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$|(?:^| )yay(?:in|im)lama(?:yin|yalim)?(?: (?:lutfen|sakin|simdilik)){0,2}$|\b(?:yayin|deploy) (?:yapma(?:yin|yalim)?|acma(?:yin|yalim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$/;
  const noMain=/\b(?:pushlama|birlestirme|gonderme|yayinlama|alma|gecme|dokunma|degistirme)(?:yin|yalim|yelim)?(?: (?:lutfen|sakin|simdilik)){0,2}$/;
  const inlineMain=/\b(?:main(?: e)?|ana dal(?:a|da|i)?) (?:dokunmadan|degistirmeden|pushlamadan|birlestirmeden|almadan)\b/g;
  const inlineLive=/\b(?:canliya|uretime|prod(?:uction)?|dagitima) (?:almadan|yayinlamadan|cikmadan|cikarmadan|gondermeden|deploy etmeden)\b/g;

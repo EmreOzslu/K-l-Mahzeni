@@ -600,3 +600,14 @@ for (const p of [
 }
 assert.equal(e.route('HUD değişsin.').guards.length,0);
 console.log('6 üçüncü şahıs koruma ve olumlu karşı örnek geçti.');
+
+// A user's refusal is not overridden by a contradictory bare release command.
+for (const p of [
+ 'Yayına alma; canlıya al.',
+ 'Yayına çıkmayalım. Canlıya al.',
+ 'Canlıya yayımlamayalım. Canlıya al.',
+ 'Yayımlama. Canlıya al.',
+]) assert.equal(e.route(p).flags.publishRequested,false,p);
+assert.equal(e.route('Yayına alma; main’e pushla.').flags.mainRequested,true);
+assert.equal(e.route('Şimdi canlıya al.').flags.publishRequested,true);
+console.log('6 yayın reddi ve bağımsız teslim regresyonu geçti.');
