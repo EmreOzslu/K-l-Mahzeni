@@ -343,3 +343,64 @@ console.log('Dokuz hedef bağlama ve önizleme sınırı geçti.');
  for(const [s,m,p] of cases){const {flags:f}=e.route(s);assert.deepEqual([f.mainRequested,f.publishRequested],[m,p],s);}
  console.log('Sekiz açık izin, yasak ve varsayımsal talep testi geçti.');
 }
+
+{
+ const cases=[
+  [
+    "'Mainle pushla ve yayınla'",
+    false,
+    false,
+    false
+  ],
+  [
+    "'Canlıya al' örnek metni",
+    false,
+    false,
+    false
+  ],
+  [
+    "Bir örnek: 'canlıya al'",
+    false,
+    false,
+    false
+  ],
+  [
+    "Yayın komutu örneği: canlıya al.",
+    false,
+    false,
+    false
+  ],
+  [
+    "Dökümana 'ana dala al ve canlıya çık' metnini ekle.",
+    false,
+    false,
+    true
+  ],
+  [
+    "Ashbelow'un ayarını düzelt. Maine pushla ve yayınla.",
+    true,
+    true,
+    true
+  ],
+  [
+    "'Yayınla' ifadesini not et. Şimdi mainle pushla.",
+    true,
+    false,
+    true
+  ],
+  [
+    "Örnek yayın komutu: mainle pushla. Şimdi gerçekten canlıya al.",
+    false,
+    true,
+    false
+  ],
+  [
+    "Canlıya al. Ashbelow'un notunu oku.",
+    false,
+    true,
+    false
+  ]
+];
+ for(const [s,m,p,c] of cases){const {flags:f}=e.route(s);assert.deepEqual([f.mainRequested,f.publishRequested,f.changeRequested],[m,p,c],s);}
+ console.log('Dokuz alıntı, örnek ve gerçek teslim isteği geçti.');
+}
