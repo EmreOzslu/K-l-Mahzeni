@@ -289,6 +289,35 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 print('@@H87 xp', json.dumps({'once': w0, 'sonra': ev("document.getElementById('xpF').style.width"), 'gecis': ev("getComputedStyle(document.getElementById('xpF')).transition")}), flush=True)
                 p.emulate_media(reduced_motion='reduce'); ev("P.hp=ST.maxHp;true"); p.wait_for_timeout(700); seri('acik_kritik_azhareket', .10, n=10); p.emulate_media(reduced_motion='no-preference')
                 ev("P.hp=ST.maxHp;true")
+            if cls == 'sovalye' and ONLY and 'c' in ONLY.split(','):  # P084 taban: eşya karşılaştırma ekranı (sabit veri) ve fark = oyun hesabı
+                spot('c_sehir', 30, 32.8)
+                KUR = """(()=>{const mk=(slot,mods,cl)=>{const it=makeGear(20,1,slot);it.mods=mods.map(([k,v])=>({k,v}));if(cl!==undefined)it.cls=cl;it.unid=false;it.asp=null;nameItem(it);return it;};
+                  P.inv=P.inv.filter(i=>i.kind!=='gear');
+                  P.eq.weapon=mk('weapon',[['physFlat',4]],P.cls);P.eq.body=mk('body',[['life',20]]);P.eq.boots=mk('boots',[['move',5]]);P.eq.gloves=mk('gloves',[['mana',10]]);
+                  window.__c84={
+                   fiz:mk('weapon',[['physFlat',14],['physP',20]],P.cls),
+                   dir:mk('body',[['fireRes',30],['coldRes',12],['life',5]]),
+                   can:mk('body',[['life',60],['lifeP',8]]),
+                   hiz:mk('boots',[['move',-6],['life',35],['allRes',10]]),
+                   mana:mk('gloves',[['mana',-10],['aspd',10],['critM',15]])};
+                  for(const k in __c84)P.inv.push(__c84[k]);calcStats();return Object.keys(__c84).length})()"""
+                print('@@C84 kur', ev(KUR), flush=True)
+                OKU = """(k=>{const it=__c84[k];SEL={src:'inv',it};openPanel('inv');renderPanel();const pb=document.querySelector('#panel');
+                  const box=[...document.querySelectorAll('#panel .xcmp,#panel .cmpStats,#panel .tip,#panel .tipw,#panel [class*=tip]')].find(e=>e.offsetParent)||pb;
+                  const sat=[];for(const el of pb.querySelectorAll('*')){if(!el.offsetParent)continue;const own=[...el.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent.trim()).join(' ');if(own)sat.push(own);}
+                  const cmp=[...pb.querySelectorAll('.cmpStats>div')].map(d=>d.innerText.replace(/\\s+/g,' ').trim());
+                  const xc=pb.querySelector('.xcmp');
+                  const a=statSnap(),sl=slotFor(it);const old=P.eq[sl];P.eq[sl]=it;P.inv.splice(P.inv.indexOf(it),1);calcStats();const b=statSnap();P.eq[sl]=old;P.inv.push(it);calcStats();
+                  const gercek={};for(const q in a){const d=b[q]-a[q];if(Number.isFinite(d)&&Math.abs(d)>=.05)gercek[q]=+d.toFixed(2);}
+                  const r=(pb.querySelector('.cmpStats')||pb).getBoundingClientRect();
+                  return {ad:it.name,mods:it.mods.map(m=>m.k+':'+m.v),ilk_satirlar:sat.slice(0,14),cmp,ozet:xc?xc.innerText.replace(/\\s+/g,' '):null,gercek,cmp_ust:Math.round(r.top),cmp_alt:Math.round(r.bottom),panel_h:Math.round(pb.getBoundingClientRect().height),kaydir:pb.scrollHeight>pb.clientHeight+2}})"""
+                for k in ('fiz', 'dir', 'can', 'hiz', 'mana'):
+                    try:
+                        r = ev(OKU + f"('{k}')"); print('@@C84', k, json.dumps(r, ensure_ascii=False), flush=True)
+                    except Exception as e: print('@@C84', k, 'hata', str(e)[:300], flush=True)
+                    p.wait_for_timeout(400)
+                    emit('sovalye_c_' + k, p.screenshot(type='png', timeout=90000))
+                ev("closePanel();true")
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
