@@ -259,6 +259,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 def seri(ad, frac, n=20, dt=150):
                     ev(f"__h87.vib=[];__h87.sfx={{}};P.hp=Math.max(1,ST.maxHp*{frac});true"); t = []
                     for _ in range(n):
+                        ev("document.body.classList.add('cbt67');true")  # 584 kalp titreşimi yalnız savaşta; düşmanlar uzakta, savaş hali elle tutulur
                         t.append(ev(OR)); p.wait_for_timeout(dt)
                     lows = [x['low'] for x in t]; eds = [x['ed'] for x in t]; los = [x.get('lo') or 0 for x in t]
                     print('@@H87', ad, json.dumps({'son': t[-1], 'low_min': min(lows), 'low_max': max(lows), 'low_ort': round(sum(lows)/len(lows), 3),
