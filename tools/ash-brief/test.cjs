@@ -418,3 +418,21 @@ console.log('Dokuz hedef bağlama ve önizleme sınırı geçti.');
  }
  console.log(count+' tırnak biçimi ve ayrı teslim komutu kontrolü geçti.');
 }
+
+
+{
+ const flags=s=>{const {flags:f}=e.route(s);return [f.changeRequested,f.mainRequested,f.publishRequested];};
+ const cases=[
+   "Test dalına pushla mı dedim?",
+   "Ana dala pushla mı istemişim?",
+   "HUD'u hemen düzelt mi yazmışım?",
+   "Sence main'e pushla demek ne işe yarar?",
+   "Canlıya yayınla ne anlama gelir?",
+   "Sadece değiştir ne demek?"
+ ];
+ for(const s of cases)assert.deepEqual(flags(s),[false,false,false],s);
+ for(const s of cases)assert.deepEqual(flags(s+' Şimdi ayak sesini düzelt.'),[true,false,false],s);
+ for(const s of ["Tuşu düzeltir misin?", "HUD’u düzelt.", "Ayak sesini değiştir lütfen."])assert.deepEqual(flags(s),[true,false,false],s);
+ assert.deepEqual(flags("Mainle pushla ve yayınla."),[true,true,true]);
+ console.log('16 açıklama sorusu ve gerçek komut kontrolü geçti.');
+}
