@@ -139,7 +139,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     ev(BOYA + '(false)')
             if cls == 'sovalye' and ONLY and 'v' in ONLY.split(','):  # P094 darbe yüzeyi: sayım + gerçek FOLEY281.contact çağrısının başlattığı kayıtlar
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
-                print('@@P094', json.dumps(ev("__s628.darbe()"), ensure_ascii=False), flush=True)
+                print('@@P094', json.dumps(ev("typeof __s628!=='undefined'&&__s628.darbe?__s628.darbe():null"), ensure_ascii=False), flush=True)
                 ev("SET.sound=true;SET.impact=1;try{auInit()}catch(e){};window.B628=[];const pr=AudioBufferSourceNode.prototype;if(!pr.b628){const o=pr.start;pr.b628=1;pr.start=function(){if(this.buffer)B628.push(+this.buffer.duration.toFixed(3));return o.apply(this,arguments)}};P.ifr=1e9;true")
                 p.wait_for_timeout(1500)
                 for t in ('zombie', 'wraith', 'choir', 'gargoyle', 'magmaw', 'crawler', 'eel', 'archer', 'knight', 'golem'):
