@@ -310,13 +310,15 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                   const a=statSnap(),sl=slotFor(it);const old=P.eq[sl];P.eq[sl]=it;P.inv.splice(P.inv.indexOf(it),1);calcStats();const b=statSnap();P.eq[sl]=old;P.inv.push(it);calcStats();
                   const gercek={};for(const q in a){const d=b[q]-a[q];if(Number.isFinite(d)&&Math.abs(d)>=.05)gercek[q]=+d.toFixed(2);}
                   const r=(pb.querySelector('.cmpStats')||pb).getBoundingClientRect();
-                  return {ad:it.name,mods:it.mods.map(m=>m.k+':'+m.v),ilk_satirlar:sat.slice(0,14),cmp,ozet:xc?xc.innerText.replace(/\\s+/g,' '):null,gercek,cmp_ust:Math.round(r.top),cmp_alt:Math.round(r.bottom),panel_h:Math.round(pb.getBoundingClientRect().height),kaydir:pb.scrollHeight>pb.clientHeight+2}})"""
-                for k in ('fiz', 'dir', 'can', 'hiz', 'mana'):
-                    try:
-                        r = ev(OKU + f"('{k}')"); print('@@C84', k, json.dumps(r, ensure_ascii=False), flush=True)
-                    except Exception as e: print('@@C84', k, 'hata', str(e)[:300], flush=True)
-                    p.wait_for_timeout(400)
-                    emit('sovalye_c_' + k, p.screenshot(type='png', timeout=90000))
+                  return {ad:it.name,mods:it.mods.map(m=>m.k+':'+m.v),ilk_satirlar:sat.slice(0,14),cmp,ozet:xc?xc.innerText.replace(/\\s+/g,' '):null,gercek,karar:(pb.querySelector('.k628')||{}).innerText||null,karar_ust:pb.querySelector('.k628')?Math.round(pb.querySelector('.k628').getBoundingClientRect().top):null,ad_ust:Math.round((pb.querySelector('.tih')||pb).getBoundingClientRect().top),katli:(pb.querySelector('details.kd628>summary')||{}).innerText||null,cmp_ust:Math.round(r.top),cmp_alt:Math.round(r.bottom),panel_h:Math.round(pb.getBoundingClientRect().height),kaydir:pb.scrollHeight>pb.clientHeight+2}})"""
+                for mod in ('kapali', 'acik'):  # P084 kapalı/açık: SET.s628kiyas
+                    ev(f"SET.s628kiyas={'false' if mod == 'kapali' else 'true'};true")
+                    for k in ('fiz', 'dir', 'can', 'hiz', 'mana'):
+                        try:
+                            r = ev(OKU + f"('{k}')"); r.pop('ilk_satirlar', None); print('@@C84', mod, k, json.dumps(r, ensure_ascii=False), flush=True)
+                        except Exception as e: print('@@C84', mod, k, 'hata', str(e)[:300], flush=True)
+                        p.wait_for_timeout(400)
+                        if k in ('fiz', 'hiz', 'mana'): emit(f'sovalye_c_{mod}_{k}', p.screenshot(type='png', timeout=90000))
                 ev("closePanel();true")
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
