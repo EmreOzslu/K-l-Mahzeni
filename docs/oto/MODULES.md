@@ -522,7 +522,7 @@
 | `x/385_sovalye_omuz_yuruyus.js` | 385 · Omuzlu yürüyüş. swagger.bvh, frame 250–374, original ACCAD. | 15 |
 | `x/386_sovalye_yurukosu.js` | 386 · Knight walk to run. ACCAD / The Ohio State University. | 20 |
 | `x/387_sovalye_kosu_fren.js` | 387 · ACCAD Male1_C02_RunToStand.bvh (59–87), CC BY 3.0. | 9 |
-| `x/388_sovalye_sirt_kalkani.js` | 388 · Şehirde Kül Şövalyesi kalkanını sırtında taşır. | 2 |
+| `x/388_sovalye_sirt_kalkani.js` | 388 · Kül Şövalyesi kalkanını şehirde, mahzende ise kılıcı iki elle tuttuğu sürece sırtında taşır. | 3 |
 | `x/389_sovalye_uzun_kosu.js` | 389 · Aynı Heavyset_FR (826–883) kaydının adım kalibrasyonu, CC BY 4.0. | 13 |
 | `x/393_isabet.js` | 393 · Düşman üzerinde temas: yaşayan hedefte yönlü darbe, ölümde tek | 7 |
 | `x/396_sovalye_yarma.js` | 396 · Kül Şövalyesi, Yarma'nın doğrulanmış son vuruşundan geri dönüş. | 5 |
@@ -543,5 +543,8 @@
 | `x/422_sovalye_kalkan.js` | 422 · Kalkan Hücumu — örtülü çıkış (Atölye 358, özgün elle yazılmış prova). | 6 |
 | `x/423_kayit_donemi.js` | 423 · Pause legacy save sync in the new local-only epoch. Existing | 0 |
 | `x/424_esya_kademesi.js` | İşçilik, mevcut eşya modeli üzerinde ayrı katmandır. Kalıp, iskelet, | 6 |
-| `x/426_esya_gorunum.js` | 426 · Giyilen her zırh ve miğfer görünür. | 1 |
-| `x/427_cadi_mocap.js` | 427 · Fırtına Cadısı: kadın hareket kaydıyla duruş, yürüyüş ve koşu. | 44 |
+| `x/426_omuz_kusagi.js` | 426 · Omuz kuşağı: GLB kahramanda köprücük kemikleri kolu izler (kürek-kol ritmi). | 3 |
+| `x/427_cadi_durus.js` | 427 · Fırtına Cadısı tam duruşu: atölyedeki gerçek mocap (şövalyenin 375 duruşunun cadı karşılığı). | 27 |
+| `x/428_vurus_agirligi.js` | 428 · Vuruş ağırlığı: Kül Şövalyesi ve Fırtına Cadısı (web sürümündeki iki sınıf). | 4 |
+| `x/429_esya_gorunum.js` | 429 · Giyilen her zırh ve miğfer görünür. | 1 |
+| `x/430_cadi_mocap.js` | 430 · Fırtına Cadısı: kadın hareket kaydıyla yürüyüş ve koşu (duruş 427_cadi_durus'ta; o kapalıysa yedek duruş burada). | 45 |

@@ -1,4 +1,4 @@
-# 426 · Giyilen her zırh ve miğfer görünür
+# 429 · Giyilen her zırh ve miğfer görünür
 
 ## Sorun
 
@@ -12,7 +12,7 @@ Geri kalan her parça aynı varsayılan GLB zırhını gösterdi. Ölçüm: sın
 
 ## Çözüm
 
-`x/426_esya_gorunum.js`, `eq170` zincirinde çalışır. Kuşanılan tasarımsız zırh/miğfere bir kez `km222` görünüş etiketi verir (`vis426:1`).
+`x/429_esya_gorunum.js`, `eq170` zincirinde çalışır. Kuşanılan tasarımsız zırh/miğfere bir kez `km222` görünüş etiketi verir (`vis429:1`).
 
 - **Kademe seviyeye göre:** 2/4/7/11/17/24.
 - **Nadirlik tavanı:** sıradan 1, büyülü 3, nadir 4, efsanevi 5.
@@ -22,11 +22,11 @@ Geri kalan her parça aynı varsayılan GLB zırhını gösterdi. Ölçüm: sın
   - ad ve temel aynı kalır;
   - `km222.from` eşyanın kendi temelidir, savunma aynı temelden hesaplanır.
 - **Dokunulmayanlar:** ilk kıyafet (il 1, 225) ve başka sınıfın parçası.
-- **Maliyet:** kare başına yalnız WeakSet bakışı. Kapatma: `SET.gor426=false`.
+- **Maliyet:** kare başına yalnız WeakSet bakışı. Kapatma: `SET.gor429=false`.
 
 ## Test
 
-`tools/tests/esya426.py`:
+`tools/tests/esya429.py`:
 
 - Kül Şövalyesi ve Fırtına Cadısı; il 1 / 3 / 12 / 60.
 - Kontroller:

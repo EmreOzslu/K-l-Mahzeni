@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kül Mahzeni vikisi</title>
+<meta name="claude:search" content="Karanlık bir fantastik oyun dünyası için Türkçe viki ve etkileşimli rehber. Tıklanabilir bölge haritası, elli diyarlık kuyu kesiti, birbirine bağlı maddeler, sır katmanları ve artbook için görsel yerleri ile görsel istemleri içerir. Kül grisi ve kor kırmızısı tonlarda, ansiklopedi ve oyun rehberi karışımı bir sayfa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15110e;--panel:#201a16;--panel2:#2a221c;--ink:#ece4d8;--mute:#a99d8f;--line:#3b322b;--ember:#e5533a;--ember2:#ff8a5b;--sea:#1b2a2b;--land:#2b231d;--b1:#7a6a5e;--b2:#2f6a6e;--b3:#8a9a72;--b4:#b23e22;--b5:#d8ccb2}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ember2);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#ffb08f}
+h1,h2,h3,h4{font-family:Spectral,Georgia,serif;line-height:1.1;font-weight:700;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:clamp(21px,2.4vw,26px);margin-top:1.8em}
+p{margin:0 0 1em}
+blockquote{margin:0 0 1.4em;padding:.2em 0 .2em 1em;border-left:3px solid var(--ember);font-family:Spectral,Georgia,serif;font-size:1.15em;color:#f3d9c9}
+blockquote p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ember2);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:rgba(21,17,14,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
+.bar{display:flex;gap:14px;align-items:center;max-width:1240px;margin:0 auto;padding:10px max(16px,4vw) 6px}
+.brand{font-family:Spectral,serif;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember);margin-right:8px;font-style:normal}
+.sx{position:relative;flex:1;max-width:420px;margin-left:auto}
+#q{width:100%;font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+#res{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px;max-height:60vh;overflow:auto;z-index:30}
+#res a{display:block;padding:8px 10px;border-radius:6px;color:var(--ink);text-decoration:none}
+#res a:hover,#res a:focus{background:#3a2e26}
+#res small{color:var(--mute);margin-left:6px}
+nav.scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 8px;overflow-x:auto;scrollbar-width:thin}
+nav.scroll a{flex:none;padding:7px 11px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:15px;white-space:nowrap}
+nav.scroll a.on{background:var(--ember);color:#1a0f0b;font-weight:700}
+main{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 64px}
+.art{padding-top:28px}
+.art[hidden]{display:none}
+article.art{max-width:860px}
+article.art>h2{padding-bottom:.3em;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:center;padding-top:10px}
+.hero p.lead{font-size:19px;color:#e4d4c4}
+.mapbox{position:relative;background:var(--sea);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mapbox svg{display:block;width:100%;height:auto}
+.note{font-size:14px;color:var(--mute)}
+.tog{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.tog .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--mute)}
+.tog[aria-pressed=true]{border-color:var(--ember)}
+.tog[aria-pressed=true] .dot{background:var(--ember);border-color:var(--ember)}
+.rg{cursor:pointer}
+.rg:hover .hl,.rg:focus .hl{stroke:var(--ember2);stroke-width:3}
+.rg:focus{outline:none}
+.lb{font:700 24px Spectral,Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:#100c0a;stroke-width:5px}
+.ls{font:500 19px "Alegreya Sans",sans-serif;fill:#d9cbbb;paint-order:stroke;stroke:#100c0a;stroke-width:4px}
+.lsea{font:italic 400 20px Spectral,serif;fill:#8fb2b0}
+.dipm{display:none}
+body.dip .dipm{display:inline}
+h2.sec{margin-top:56px}
+.well{display:grid;gap:10px}
+.bnd{display:grid;grid-template-columns:72px minmax(0,1fr);background:var(--panel);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.gauge{background:var(--c);color:#120d0a;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px 4px;font-weight:700;font-size:14px;text-align:center}
+.gauge span:nth-child(2){writing-mode:vertical-rl;transform:rotate(180deg);font-family:Spectral,serif;font-size:17px}
+.bin{padding:14px 16px}
+.bin h3{margin:0 0 4px;font-size:22px}
+.bin .meta{color:var(--mute);font-size:15px;margin:0 0 10px}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.dl button{width:100%;text-align:left;min-height:44px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.dl button:hover{border-color:var(--c)}
+.dl b{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:500;flex:none;width:1.8em}
+.dl em{font-style:normal;color:var(--mute);font-size:14px;display:block}
+.dl .mu{border-color:var(--c)}
+.dl .pa{background:var(--c);color:#120d0a}
+.dl .pa b,.dl .pa em{color:#2a1a12}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--ember)}
+.card b{font-family:Spectral,serif;font-size:21px;display:block;margin-bottom:4px}
+.card span{color:var(--mute);font-size:15px}
+.tw{overflow-x:auto;margin:0 0 1.4em}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500;background:var(--panel)}
+ul,ol{padding-left:1.3em}
+li{margin-bottom:.45em}
+a.k{font-size:.78em;font-weight:700;padding:1px 6px;border-radius:5px;background:#3b2219;color:#ffb49a;text-decoration:none;white-space:nowrap}
+.spoil{filter:blur(6px);cursor:pointer;transition:filter .2s}
+.spoil.shown,body.dip .spoil{filter:none;cursor:auto}
+details.gate{margin:0 0 1.4em;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+details.gate>summary{cursor:pointer;min-height:44px;padding:12px 16px;color:var(--ember2);font-weight:700;list-style-position:inside}
+details.gate[open]>summary{border-bottom:1px solid var(--line)}
+details.gate>*:not(summary){margin-left:16px;margin-right:16px}
+details.gate>:nth-child(2){margin-top:14px}
+.warn{padding:10px 14px;border-radius:8px;background:#3b2219;color:#ffd4c4}
+figure.slot{margin:1.2em 0 1.6em;border:2px dashed #6b5a4c;border-radius:12px;padding:0;overflow:hidden}
+figure.slot div{aspect-ratio:16/7;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:18px;background:repeating-linear-gradient(135deg,#1d1814 0 14px,#211b17 14px 28px)}
+figure.slot b{color:var(--ember2);font-size:15px}
+figure.slot span{color:#cfc1b2;font-size:15px}
+figure.slot figcaption{padding:8px 14px;font-size:14px;color:var(--mute);border-top:1px solid #3b322b}
+ol.pr{list-style:none;padding:0;display:grid;gap:12px}
+ol.pr li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ph{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.cp{min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--ember);background:transparent;color:var(--ember2);cursor:pointer}
+.pop{position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:var(--panel2);border:1px solid #5a4638;border-radius:14px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.pop[hidden]{display:none}
+.pop h4{font-size:22px;margin:0 36px 4px 0}
+.pop .meta{color:var(--mute);font-size:15px;margin-bottom:8px}
+.pop .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:8px;border:0;background:transparent;cursor:pointer;font-size:22px;color:var(--mute)}
+.pop .go{display:flex;gap:16px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px max(16px,4vw);text-align:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.dl{grid-template-columns:minmax(0,1fr)}.bnd{grid-template-columns:46px minmax(0,1fr)}.gauge span:nth-child(2){font-size:15px}.sx{max-width:none}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="bar">
+<a class="brand" href="#rehber"><i></i><span>Kül Mahzeni vikisi</span></a>
+<div class="sx"><label for="q" class="note" hidden>Ara</label><input id="q" type="search" placeholder="Vikide ara: Vorh, Kaynak, 1066…" autocomplete="off"><ul id="res" hidden></ul></div>
+</div>
+<nav class="scroll" id="nav"><a href="#rehber">Rehber ve harita</a><a href="#kozmoloji">Kozmoloji</a><a href="#tarih">Tarih</a><a href="#kale">Kül Kalesi</a><a href="#mahzen">Mahzen</a><a href="#lordlar">Lordlar ve patronlar</a><a href="#siniflar">Sınıflar</a><a href="#fraksiyonlar">Fraksiyonlar</a><a href="#karakterler">Karakterler</a><a href="#gizemler">Gizemler</a><a href="#anlati">Anlatı yayı</a><a href="#gorseller">Görseller</a></nav>
+</header>
+<main>
+<section id="rehber" class="art">
+<div class="hero">
+<div>
+<h1>Kül Mahzeni</h1>
+<p class="lead">Ostrel'de, Batı Kıyı'nın kuzey ucunda, otuz yıl önce su için bir kuyu açıldı. Matkabın ucu geri gelmedi. Yerine sıcak bir nefes, sonra kafesler, sonra kül geldi. Bu viki o kuyunun ve onun altındaki elli diyarın rehberidir.</p>
+<p>Haritada bir yere ya da aşağıdaki kesitte bir diyara dokun. Her biri ilgili maddeye açılır.</p>
+<p><button type="button" class="tog" id="dip" aria-pressed="false"><span class="dot"></span>Tüm sırları göster</button></p>
+<p class="note">Bulanık yazılar ve kapalı kutular hikâyenin sırlarıdır. Dokununca tek tek açılır. Oyunu bitirmediysen kapalı bırakmanı öneririz.</p>
+</div>
+<div class="mapbox" id="harita">
+<svg viewBox="0 0 1000 680" role="img" aria-label="Batı Kıyı ve Ak Dağlar şematik haritası">
+<defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#ff8a5b" stop-opacity=".9"/><stop offset="1" stop-color="#e5533a" stop-opacity="0"/></radialGradient>
+<linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#5b4c40"/><stop offset="1" stop-color="#3a2f27"/></linearGradient>
+<linearGradient id="ash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7f76" stop-opacity=".55"/><stop offset="1" stop-color="#8a7f76" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1000" height="680" fill="var(--land)"/>
+<path d="M0 0H430C400 70 440 130 395 190C350 250 385 320 345 395C312 465 340 535 300 600C282 640 305 662 292 680H0Z" fill="var(--sea)"/>
+<path d="M430 0C400 70 440 130 395 190C350 250 385 320 345 395C312 465 340 535 300 600C282 640 305 662 292 680" fill="none" stroke="#6f8f8b" stroke-width="2.5" stroke-dasharray="1 0"/>
+<g fill="#24312f" stroke="#4d6763" stroke-width="1.5"><ellipse cx="250" cy="260" rx="28" ry="12"/><ellipse cx="205" cy="300" rx="16" ry="8"/><ellipse cx="230" cy="470" rx="34" ry="13"/><ellipse cx="180" cy="505" rx="14" ry="7"/></g>
+<g class="rg" data-k="kiyi" tabindex="0" role="button" aria-label="Batı Kıyı ve takımadalar">
+<rect class="hl" x="140" y="220" width="170" height="320" rx="20" fill="transparent" stroke="transparent"/>
+<text class="lsea" x="150" y="410">Batı Kıyı</text><text class="lsea" x="150" y="436">ve adalar</text>
+</g>
+<g class="rg" data-k="sessiz" tabindex="0" role="button" aria-label="Sessiz Kıyı">
+<rect class="hl" x="12" y="600" width="210" height="56" rx="12" fill="transparent" stroke="transparent"/>
+<text class="lsea" x="24" y="636">← Sessiz Kıyı</text>
+</g>
+<g class="rg" data-k="akdaglar" tabindex="0" role="button" aria-label="Ak Dağlar">
+<path class="hl" d="M445 210L470 120L520 40L560 0H1000V200L930 230L860 215L790 238L720 222L640 240L560 222Z" fill="#30271f" stroke="transparent"/>
+<g fill="url(#mt)"><path d="M470 220L525 95L585 220Z"/><path d="M540 225L610 70L690 225Z"/><path d="M650 230L715 110L780 230Z"/><path d="M730 235L800 90L870 235Z"/><path d="M500 120L545 20L590 120Z"/><path d="M600 110L660 10L720 110Z"/></g>
+<g fill="#241d18"><path d="M525 95L585 220H540Z"/><path d="M610 70L690 225H640Z"/><path d="M715 110L780 230H742Z"/><path d="M800 90L870 235H825Z"/></g>
+<text class="lb" x="600" y="200">Ak Dağlar</text>
+</g>
+<g class="rg" data-k="inn" tabindex="0" role="button" aria-label="Karlı zirveler, Inn toprakları">
+<rect class="hl" x="840" y="10" width="155" height="150" rx="14" fill="transparent" stroke="transparent"/>
+<g><path d="M850 150L905 30L960 150Z" fill="#6e655e"/><path d="M905 30L930 85L918 78L905 92L892 80L880 85Z" fill="#e9e3da"/><path d="M915 160L960 60L1000 160Z" fill="#5d554f"/><path d="M960 60L980 104L970 100L960 110L950 101L942 104Z" fill="#e9e3da"/></g>
+<text class="ls" x="846" y="186">Karlı zirveler</text>
+</g>
+<g class="rg" data-k="pkye" tabindex="0" role="button" aria-label="Pkye yamaçları">
+<path class="hl" d="M430 240C480 235 560 240 640 250L650 340C590 350 500 345 420 335C410 300 420 270 430 240Z" fill="#3a2f25" stroke="transparent"/>
+<g stroke="#5f4d3c" stroke-width="2" fill="none"><path d="M440 262C510 256 580 262 635 268"/><path d="M432 290C510 284 580 290 640 296"/><path d="M428 318C505 312 585 318 645 324"/></g>
+<text class="ls" x="450" y="312">Pkye yamaçları</text>
+</g>
+<path d="M690 245C700 310 640 360 660 430C680 500 600 560 560 680" fill="none" stroke="#3f6866" stroke-width="5" stroke-linecap="round"/>
+<g class="rg" data-k="kale" tabindex="0" role="button" aria-label="Kül Kalesi">
+<path d="M398 172C380 120 420 90 400 40C390 20 420 8 430 0H470C450 30 430 60 445 100C455 135 425 150 420 172Z" fill="url(#ash)"/>
+<circle cx="408" cy="178" r="44" fill="url(#glow)"/>
+<circle class="hl" cx="408" cy="178" r="12" fill="#e5533a" stroke="#ffd2bf" stroke-width="2"/>
+<text class="lb" x="434" y="166">Kül Kalesi</text>
+<text class="ls" x="436" y="190">Brorest</text>
+</g>
+<g class="rg" data-k="ollum" tabindex="0" role="button" aria-label="Ollum limanı">
+<circle class="hl" cx="368" cy="300" r="9" fill="#9fc3bf" stroke="#0e1615" stroke-width="2"/>
+<text class="ls" x="250" y="306">Ollum</text>
+</g>
+<g class="rg" data-k="brenmor" tabindex="0" role="button" aria-label="Brenmor ve Devik">
+<circle class="hl" cx="333" cy="455" r="8" fill="#cbbba8" stroke="#100c0a" stroke-width="2"/>
+<circle class="hl" cx="306" cy="575" r="8" fill="#cbbba8" stroke="#100c0a" stroke-width="2"/>
+<text class="ls" x="348" y="461">Brenmor</text><text class="ls" x="322" y="581">Devik</text>
+</g>
+<g class="rg" data-k="tornhal" tabindex="0" role="button" aria-label="Tornhal ve Vorr klanı">
+<rect class="hl" x="664" y="262" width="12" height="12" fill="#cbbba8" stroke="#100c0a" stroke-width="2" transform="rotate(45 670 268)"/>
+<path d="M770 238l14 12h-28z" fill="#cbbba8" stroke="#100c0a" stroke-width="2"/>
+<text class="ls" x="686" y="290">Tornhal</text><text class="ls" x="792" y="262">Vorr klanı</text>
+</g>
+<g class="rg" data-k="kazi" tabindex="0" role="button" aria-label="Kot Sırtı ve kazı yeri">
+<circle class="hl" cx="820" cy="190" r="8" fill="#1b1512" stroke="#e5533a" stroke-width="3"/>
+<text class="ls" x="835" y="214">Kazı yeri</text>
+</g>
+<g class="rg" data-k="ostrahal" tabindex="0" role="button" aria-label="Ostrahal">
+<circle class="hl" cx="662" cy="440" r="13" fill="#d8ccb2" stroke="#100c0a" stroke-width="3"/>
+<text class="lb" x="684" y="448">Ostrahal</text>
+<text class="ls" x="684" y="474">Ostra ovaları</text>
+</g>
+<g class="rg" data-k="orman" tabindex="0" role="button" aria-label="Sıcak Ormanlar">
+<rect class="hl" x="800" y="560" width="200" height="120" fill="#22301f" stroke="transparent"/>
+<g fill="#3c5a35"><circle cx="830" cy="600" r="14"/><circle cx="862" cy="620" r="16"/><circle cx="900" cy="596" r="13"/><circle cx="940" cy="622" r="17"/><circle cx="975" cy="598" r="14"/><circle cx="850" cy="655" r="15"/><circle cx="915" cy="652" r="16"/><circle cx="968" cy="660" r="13"/></g>
+<text class="ls" x="812" y="578">Sıcak Ormanlar</text>
+</g>
+<g class="rg" data-k="dogu" tabindex="0" role="button" aria-label="Doğu, bozkır ve ateş dağı">
+<rect class="hl" x="820" y="320" width="176" height="110" rx="12" fill="transparent" stroke="transparent"/>
+<text class="ls" x="986" y="360" text-anchor="end">Bozkır, ötesinde</text>
+<text class="ls" x="986" y="386" text-anchor="end">ateş dağı →</text>
+<g class="dipm"><circle cx="900" cy="412" r="11" fill="none" stroke="#e5533a" stroke-width="2.5" stroke-dasharray="4 3"/><text class="ls" x="986" y="418" text-anchor="end">Kasvetli Kazı?</text></g>
+</g>
+</svg>
+</div>
+</div>
+<p class="note">Harita şematiktir ve ölçeksizdir. Yerlerin kesin konumu Ostrel Dünya Rehberi'nin haritasındadır.</p>
+<h2 class="sec" id="kesit">Kuyunun kesiti</h2>
+<p>İki yüz elli kat, elli diyar, beş bölüm. Her diyarın beşinci katı dönüm katıdır; orada diyarın bekçisi durur. Çerçeveli diyarlar bölüm muhafızının, dolu olanlar patronun diyarıdır.</p>
+<div class="well" id="well"></div>
+<h2 class="sec">Maddeler</h2>
+<div class="cards"><a class="card" href="#kozmoloji"><b>Kozmoloji</b><span>Kaynak tükenmiyor. Kanıyor.</span></a><a class="card" href="#tarih"><b>Tarih</b><span>Herkes bir parça kapıyı açtı. Kimse tamamını değil.</span></a><a class="card" href="#kale"><b>Kül Kalesi</b><span>Haritada hâlâ Brorest yazar. Kimse öyle demez.</span></a><a class="card" href="#mahzen"><b>Mahzen</b><span>Kapı içeriden açılır, evlat. (Kapı Bekçisi Hask)</span></a><a class="card" href="#lordlar"><b>Lordlar ve patronlar</b><span>Bedeli. Ilse affedilmek istemez, çünkü affetmek de bir çeşit unutmaktır. Oyunun bütün yükü bu cümlededir. Oyuncu bunu ancak sonda anlar.</span></a><a class="card" href="#siniflar"><b>Sınıflar</b><span>Kül Kalesi&#x27;ne gelen herkes bir sürgündür. Kimisi bir efendiden, kimisi bir tarikattan, kimisi kendi hatırasından sürülmüştür. Sekiz sınıf, Ostrel&#x27;in sekiz ayrı…</span></a><a class="card" href="#fraksiyonlar"><b>Fraksiyonlar</b><span>Kül Kalesi&#x27;nde her fraksiyon kuyudan bir şey ister ve hepsi kuyunun ne olduğunu yanlış bilir. Her birinin yanlışı başka bir yöne doğrudur.</span></a><a class="card" href="#karakterler"><b>Karakterler</b><span>Her karakterin bir yüzü (kasabanın bildiği), bir sırrı (oyunun açtığı) ve kimilerinin bir dibi (yalnız ipucu) vardır.</span></a><a class="card" href="#gizemler"><b>Gizemler</b><span>Gizli gerçekler ancak kazanılarak açılır.</span></a><a class="card" href="#anlati"><b>Anlatı yayı</b><span>Hatırlamak ağırdır. Unutmak yakar.</span></a></div>
+</section>
+<article id="kozmoloji" class="art" hidden><h2>Kozmoloji: Kaynak, kuyu yasası ve iki kül</h2><blockquote>
+<p><em>Kaynak tükenmiyor. Kanıyor.</em></p>
+</blockquote>
+<h3 id="kaynak">Kaynak</h3>
+<p>Bilindiği gibi: Ak Dağlar'ın altında görünmeyen bir yoğunluk vardır. Büyüyü o tutar. Bir Kot'u dönüştüren şeylerden biri odur. İnn ve Kot ona <strong>kardeş</strong> der ve bu adı başka türlerin yanında söylemez. Yüzyıllardır incelmektedir.</p>
+<p><a href="#kale">Kül Kalesi</a>'nde kimse Kaynak'ın adını bilmez. Kasaba ona "aşağıdaki nefes" der. Kafesçiler ona "sıcak" der. Çocuklar ona hiçbir şey demez, çünkü çocuklar onu duymaz; yalnız büyükler duyar, ve büyükler duyduklarını söylemez.</p>
+<p>Kuyu açıldığından beri Kaynak'ın incelmesi hızlandı. İnn bunu bir acı olarak hisseder: dağın içinde, çok derinde, birinin yavaşça kanadığı bir acı. Yük ölçeğinde bir dağın ağırlığı yoktur. Bu yüzden İnn rahipleri o acıya bir sayı veremez ve sayı veremedikleri şeyden korkarlar.</p>
+<h3 id="kuyu-yasasi">Kuyu yasası</h3>
+<p>Yüzeyde büyü bir yalandır. Ostrel'in kuralı burada da geçerlidir: ateş topu yoktur. Bir cadı yüzeyde ancak bir adamın yanındığına inanmasını sağlayabilir; adam bağırır, ama yanmaz.</p>
+<p>Derinde yalan doğru olur. Kaynak'ın yoğunlaştığı yerde algı ile beden arasındaki ince zar yırtılır. Aşağıda inanılan ateş yakar, korkulan karanlık boğar, hatırlanan yer duvar olur. Mahzene inen her sınıf bu yüzden güçlüdür: kılıç yine kılıçtır, ama arkasındaki öfke artık bir ağırlıktır.</p>
+<p>Kuyunun ağzında, meydanın taşlarında ve eski bir şaftın üstüne kurulan Kül Arenası'nda Kaynak'ın nefesi hâlâ yeterince kalındır. Kasaba bu daireye <strong>nefes halkası</strong> der ve içinde dövüşmeyi kutsal sayar. Halkanın dışına çıkan ilah bir adım sonra yalnızca yorgun bir insandır.</p>
+<p>Bedeli Ostrel'in her yerindeki bedeldir: büyü bağımlılık yapar. Ama aşağıda bağımlılık bir alışkanlık değil, bir çekimdir. Derine inen geri çıkmak istemez. Kafesçiler bu yüzden yolcuyu zincirle bağlamaz, zinciri yolcunun kendisine tutturur.</p>
+<h3 id="iki-kul">İki kül</h3><figure class="slot" id="g-03"><div><b>Görsel yeri (ChatGPT) · G-03</b><span>İki kül: aşağıdan gelen sıcak, hafif parlayan kül ile gökten yağan soğuk, ölü kül yan yana; bir avuçta ikisi birden.</span></div><figcaption>Sıcak kül ve soğuk kül · <a href="#p-g-03">ChatGPT istemi</a></figcaption></figure>
+<p>Kül Kalesi'ne iki ayrı kül yağar ve kasaba ikisini ayırmayı ancak bu yıl öğrendi.</p>
+<ul>
+<li id="kuyunun-kulu"><strong>Kuyunun külü.</strong> 1057'den beri yalnız koya yağar. Sıcaktır, hafiftir, avuçta erimez. Kuyunun nefesiyle yükselir, rüzgârla yayılır, ama Brorest burnunu hiç geçmez.</li>
+<li id="dagin-kulu"><strong>Dağın külü.</strong> 1079'da doğunun ötesinde bir ateş dağı patladı. Onun külü soğuktur, ağırdır, bütün Ostrel'e yağar. <a href="#pkye-evleri-phkelk-vkarn-tsaex">Tsaex</a> evi kül yıllarının altı ile on yıl süreceğini hesapladı. Kimse bu hesabı yüksek sesle okumaz.</li>
+</ul>
+<p>Ambar 1083'ün sonunda iki kül ilk kez aynı gece yağdı. Kasaba buna <strong>Kara Yağış</strong> dedi. Oyun bu yağışın üçüncü gününde açılır. Kuyu dağa cevap veriyor gibidir; aslında ikisi de aynı derinlikten konuşur. 548'deki çürümenin sebebi de oydu.</p>
+<h3 id="kul-unutturur">Kül unutturur</h3><details class="gate"><summary>Bu kısım hikâyenin sırlarını açar. Göster</summary>
+<p>Kaynak yanar. Yanan her şey gibi geride bir şey bırakır. O kalıntı küldür ve kül, Kaynak'ın değdiği zihinlerden bir şey taşır. Soluyan unutur. Önce küçük şeyleri: bir sokak adını, bir ninninin üçüncü dizesini. Sonra büyük şeyleri: neden geldiğini, kimin için indiğini. En son kendi adını.</p>
+<p>Kayıp Yüzyıl'dan hiçbir kayıt kalmamasının sebebi budur. Yazacak el vardı. Hatırlayacak akıl kalmamıştı. Gri Yıllar'da Boş Köyler'in insanları kapılarını açık bırakıp yürüdüler, çünkü neden kaldıklarını unutmuşlardı. Duyanların Yürüyüşü masalı onların masalıdır.</p>
+<p>Kül Kalesi bunu bilmeden yaşar. Hancı <a href="#hanci-brann">Brann</a> bir müşterinin üçüncü gelişinde adını yeniden sorar ve bunu ihtiyarlığa verir. Kâhin <a href="#kahin-sigrun">Sigrun</a> yazdığı her şeyi iki kez yazar. Rehber <a href="#rehber-thyra">Thyra</a> denizi bir daha geçmez: her geçişte bir şey eksik çıkar.</p>
+<blockquote>
+<p><em>Kül, unuttuğunuz her şeydir.</em> (Aurel)</p>
+</blockquote>
+</details><h3 id="oluler-ilahlar-ve-hatiradan-diyarlar">Ölüler, ilahlar ve hatıradan diyarlar</h3><details class="gate"><summary>Bu kısım hikâyenin sırlarını açar. Göster</summary>
+<p>Mahzende ölüler kalkmaz. <strong>Öldüklerini unuturlar.</strong> Bir iskelet kılıcını kaldırır, çünkü elinin son hatırladığı şey kılıç tutmaktı. Bir rahibe hâlâ dua eder, çünkü duanın sonunu hatırlamaz ve başa döner. Kan Rahibi onları diriltmez; onlara ne olduklarını hatırlatır ve hatırlatılan şey itaat eder.</p>
+<p>Aşağıdan dönenlerin bazılarının başında ışık durur, sırtında kanat biçiminde bir sıcaklık görünür. Kasaba onlara <strong>ilah</strong> der. Kilise onlara hiçbir şey demez, çünkü kilise onları görmemeyi seçmiştir. İlahlık bir ödül değildir; Kaynak'a fazla yaklaşmış bir bedenin, Kaynak'ın biçimini almaya başlamasıdır. Halenin kenarı her gün biraz daha geniştir.</p>
+<p>Aşağıda görülen manastırlar, ormanlar, köyler ve saraylar ise ikiye ayrılır. Bazıları gerçektir: kilisenin beş yüz yıllık kazısı, <a href="#kul-kalesi-konseyi">Konsey</a>'in dökümhanesi, Gri Yıllar'ın gömülü köyleri. Bazıları Kaynak'ın yoğunlukta biçime soktuğu hatıralardır: Ostrel'in unuttuğu yerler, dibe çökmüş, birinin aklında son bir kez durmuş. Mahzene inen her oyuncu bu soruyu en az bir kez sorar. Oyun cevabını vermez.</p>
+<blockquote>
+<p><em>Aşağıda gördüğün her şey bir zamanlar birinin hatırasıydı. Bazıları hâlâ birinin hatırası.</em></p>
+</blockquote>
+</details></article><article id="tarih" class="art" hidden><h2>Tarih: Ostrel&#x27;in çağları ve kuyunun otuz yılı</h2><blockquote>
+<p><em>Herkes bir parça kapıyı açtı. Kimse tamamını değil.</em></p>
+</blockquote>
+<h3 id="uzun-tarih-kuyunun-goremedigi-caglar">Uzun tarih: kuyunun göremediği çağlar</h3><details class="gate"><summary>Bu kısım hikâyenin sırlarını açar. Göster</summary>
+<p></p>
+<ul>
+<li id="ayrik-cag"><strong>Ayrık Çağ.</strong> Altı tür ayrı yaşar. Taş Merdiven oyması bu çağın sonundan kalmadır: bir Kot ve bir İnn, silinmiş bir şeye uzanır. Oymada yedi el vardır. Yedinci el kazınmıştır, ama kazıyan el titremiştir.</li>
+<li id="kayip-yuzyil-a-o-100-0"><strong>Kayıp Yüzyıl (A.Ö. ~100 – 0).</strong> Kayıt yoktur. Kilisenin tek cümlesi vardır: <em>Ve sustular.</em> <span class="spoil dx">Dip katmanda bu, külün çağıdır. Bir tür kardeşe fazla yaklaştı ve yedinci oldu; yanan <a href="#kaynak">Kaynak</a>'ın külü yüz yıl boyunca dünyanın aklını yedi.</span></li>
+<li id="0-antlasma"><strong>0 · Antlaşma.</strong> Altı tür dağın altındaki şeyi mühürler ve susmaya yemin eder. Mühür bir tutucu ister. Vorr klanının ilk atası olan bir Kot aşağıda kalır. Klan bugün hâlâ meclisinde bir yeri boş tutar ve kimin için olduğunu bilmez.</li>
+<li id="antlasma-cagi-ve-yollar-0-561"><strong>Antlaşma Çağı ve Yollar (0 – 561).</strong> ~295'te Derin Sefer: İnn ve Kot, Kaynak'ın incelmesini görmek için iner ve solgun bir ormana varır. ~300'de İnn dünyadan çekilir. Kimse sebebini sormaz, çünkü İnn'in sebebini sormak, İnn'in acısını sormaktır.</li>
+<li id="gri-yillar-548-579"><strong>Gri Yıllar (548 – 579).</strong> 548'de çürüme gelir, sebebi bugünkü ateş dağıyla aynıdır. 553'te Dağ Fermanı ve Kasvetli Kazı. Kilise kazıyı bozkırda açar, yerini kimseye söylemez. 554–560 arasında Boş Köyler: insanlar kapılarını açık bırakıp yürür. 577'de Sessizlik Konsili kiliseyi kurar. Kilisenin yazılı olmayan ilk görevi kazıyı sürdürmek, ikincisi susmaktır.</li>
+<li id="konsil-senet-ve-osric-cagi-579-bugun"><strong>Konsil, Senet ve Osric Çağı (579 – bugün).</strong> 1053'te para ayarı düşürülür. Aynı yıl Batı Kıyı'da su kurur.</li>
+</ul>
+</details><h3 id="kuyunun-otuz-yili-1053-1083">Kuyunun otuz yılı (1053 – 1083)</h3><figure class="slot" id="g-04"><div><b>Görsel yeri (ChatGPT) · G-04</b><span>Taşkın Gecesi, 1066: katakomblarda yükselen ateş, savağı açan Rahibe Ilse, su altında kalan dua eden rahibeler, yukarıda kilitlenen kapılar.</span></div><figcaption>Taşkın Gecesi, 1066 · <a href="#p-g-04">ChatGPT istemi</a></figcaption></figure><details class="gate"><summary>Bu kısım hikâyenin sırlarını açar. Göster</summary>
+<table>
+<thead>
+<tr class="header">
+<th>Yıl</th>
+<th>Kuyuda olan</th>
+
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1053</td>
+<td>Kuraklık. Brorest'in efendisi <a href="#pkye-evleri-phkelk-vkarn-tsaex">Phkelk</a> evinden borç alıp su kuyusu açtırır. Matkabın ucunu on dokuz yaşında bir çırak döver; damgasında Ozan yazar. Uç geri gelmez. Yerine sıcak bir nefes gelir.</td>
+</tr>
+<tr class="even">
+<td>1054 – 1056</td>
+<td>İlk eserler: soğuk yanan taşlar, kendini kuran saatler. İlk kafes iner ve geri gelir. Kafes kuyruğu başlar.</td>
+</tr>
+<tr class="odd">
+<td>1057</td>
+<td>İlk kül yağmuru. Sıcaktır, çocuklar avuçlarına alır. Tsaex evi külü torbayla satın almaya başlar.</td>
+</tr>
+<tr class="even">
+<td>1059</td>
+<td>Kuyudan ilk kez bir mektup çıkar. Mühürsüzdür. İmzası tek harftir: A. Gözcü <a href="#gozcu-aldis">Aldis</a> onu okur ve yakar.</td>
+</tr>
+<tr class="odd">
+<td>1060</td>
+<td><a href="#demirci-aldrek">Aldrek</a>'in dövdüğü Büyük Kapak kuyuya oturtulur. Üç ay sonra içeriden çatlar. Aynı yıl Tsaex'ten barut sızar.</td>
+</tr>
+<tr class="even">
+<td>1061 – 1064</td>
+<td>Kırmızı Ova. Kül barutunun ilk savaşı. Kasaba zenginleşir.</td>
+</tr>
+<tr class="odd">
+<td>1062</td>
+<td><a href="#kale">Kül Kalesi</a> <a href="#kul-kalesi-konseyi">Konsey</a>i kurulur: eser payı, kafes sırası, ölüm defteri. Defteri Phkelk evinin kâtipleri tutar.</td>
+</tr>
+<tr class="even">
+<td>1063</td>
+<td>Tsaex parasıyla derinde <a href="#kizil-dokumhane-katlar-151-200">Kızıl Dökümhane</a> açılır. <a href="#patron-iv-demirci-ana-kethra">Kethra</a> Ana gelir. Aldrek ona çırak girer.</td>
+</tr>
+<tr class="odd">
+<td>1066</td>
+<td><strong>Taşkın Gecesi.</strong> Bir yıl önce Batık Piskopos Edvar rahibelere külün merhamet olduğunu vaaz etmiştir. Ateş katakomblarda yükselir. Rahibe <a href="#patron-ii-bogulmus-rahibe-ilse">Ilse</a> suyu salar, kardeşlerini boğar. Konsey kapıları üstüne kilitler. Kilidin altında Aldis'in işareti vardır.</td>
+</tr>
+<tr class="even">
+<td>1067</td>
+<td>Sigvald, Brenna ve kafes çocuğu Kolbein iner. Kolbein on altı yaşındadır, Kafesçi Njal'ın kardeşidir. Kırk gün sonra yalnız biri çıkar. Otuz yedinci kata kadar inilmiştir. O güne kadar on beşinci kattan öteye inen yoktu.</td>
+</tr>
+<tr class="odd">
+<td>1071</td>
+<td>Dökümhanenin söndürülmesi. Konsey ocağı kapatır, Kethra içeride kalır. Aldrek mahzen kapısını ilk kez mühürler.</td>
+</tr>
+<tr class="even">
+<td>1074</td>
+<td>Aldis bozkırda yedi gün yedi gece fırtınayı sayar ve bir kervanı yönlendirir. Kervanda kimin olduğunu kimse sormaz.</td>
+</tr>
+<tr class="odd">
+<td>1079</td>
+<td>Doğunun ötesinde ateş dağı patlar. Gökten soğuk kül yağmaya başlar.</td>
+</tr>
+<tr class="even">
+<td>1080 – 1082</td>
+<td>Kaynak sırrı bir Kefty dedikodusuyla sızar. Vorr'un Kot'u ve bir İnn kasabaya gelir. <a href="#kapakcilar">Kapakçılar</a> güçlenir. Aldrek kapıyı ikinci ve üçüncü kez mühürler.</td>
+</tr>
+<tr class="odd">
+<td>1083 Ambar sonu</td>
+<td><a href="#iki-kul">Kara Yağış</a>'ın üçüncü günü. Mahzenin kapısı her sabah biraz daha açık bulunur. Limana bir gemi yanaşır. Karşılık gününe bir ay vardır.</td>
+</tr>
+</tbody>
+</table>
+</details><h3 id="kasabanin-unuttugu">Kasabanın unuttuğu</h3><details class="gate"><summary>Bu kısım hikâyenin sırlarını açar. Göster</summary>
+<p>Bu tablodaki satırların yarısını Kül Kalesi'nde kimse sırayla anlatamaz. 1059 mektubunu yalnız Aldis hatırlar. 1066 kilidini Konsey defterinde arayan, o sayfanın yırtıldığını görür. 1074 kervanı hiçbir deftere girmemiştir. Oyunun işi bu satırları tek tek geri vermektir, ve her biri geri geldiğinde bir yerli bir adı omzunda taşımaz olur.</p>
+<blockquote>
+<p><em>Kuyu kazılmadı. Kapı çalındı.</em></p>
+</blockquote>
+</details></article><article id="kale" class="art" hidden><h2>Kül Kalesi ve Batı Kıyı</h2><figure class="slot" id="g-01"><div><b>Görsel yeri (ChatGPT) · G-01</b><span>Kül Kalesi&#x27;nin panoraması: koyun üstündeki kayalıkta Brorest&#x27;in eski surları, etrafında dört halka halinde büyümüş kasaba, ortada kuyunun ağzından yükselen sıcak nefes, gökten yağan gri kül.</span></div><figcaption>Kül Kalesi, Kara Yağış&#x27;ın üçüncü günü · <a href="#p-g-01">ChatGPT istemi</a></figcaption></figure><blockquote>
+<p><em>Haritada hâlâ Brorest yazar. Kimse öyle demez.</em></p>
+</blockquote>
+<h3 id="yer">Yer</h3>
+<p>Batı Kıyı'nın kuzey ucunda Ak Dağlar denize diz çöker. Kayalar suya dik iner, aralarında tek bir koy açılır. Brorest Kalesi o koyun üstündeki kayalıkta, eski haritalardaki yerinde durur. Güneyde Toffin limanı Ollum bir günlük kürek mesafesindedir. Doğuda, sisin üstünde, Pkye evlerinin yamaçları başlar. Kuzeyde kar, batıda Sessiz Kıyı'ya açılan gri deniz.</p>
+<p>Kuyu açıldığında Brorest bir garnizon ve iki sokaktı. Bugün yedi bin kişi yaşar, ve bunların üç bini aslen buralı değildir. Kasaba kuyunun etrafında dört halka halinde büyüdü, tıpkı bir yaranın etrafında kızaran deri gibi.</p>
+<h3 id="dort-halka">Dört halka</h3><figure class="slot" id="g-02"><div><b>Görsel yeri (ChatGPT) · G-02</b><span>Meydan ve kuyu: Büyük Kapak&#x27;ın çatlak kalıntısı, onun yerine kurulan demir kafes, zincir ve ırgatı sessizce çeviren dört adam.</span></div><figcaption>Meydan, kafes ve ırgat · <a href="#p-g-02">ChatGPT istemi</a></figcaption></figure>
+<ul>
+<li id="meydan-ve-kuyu"><strong>Meydan ve kuyu.</strong> Meydanın ortasında kuyunun ağzı açılır. Üstünde Büyük Kapak'ın çatlak kalıntısı ve onun yerine kurulan demir kafes durur. Kafes bir zincire, zincir bir ırgata bağlıdır. Irgatı dört adam çevirir ve bu dört adam şarkı söylemez. Meydanın taşları kışın bile ılıktır. Burası nefes halkasının içidir.</li>
+<li id="konsey-halkasi"><strong>Konsey halkası.</strong> <a href="#kul-kalesi-konseyi">Konsey</a> Evi, eser ambarı, değerleme odası ve kafes sırasının yazıldığı uzun masa. Kapıların üstünde <a href="#pkye-evleri-phkelk-vkarn-tsaex">Phkelk</a> evinin küçük mührü vardır: bir defter ve bir kalem. Kimse onu süs sanmaz.</li>
+<li id="kazanc-halkasi"><strong>Kazanç halkası.</strong> Han, demirci, simyacı, kumarhane, ahırlar, eser satıcıları. Hancı <a href="#hanci-brann">Brann</a>'ın lambaları mavi camlıdır. Brann'ın babası onları değiştirmişti, çünkü bir zamanlar köşedeki bir adamın gölgesi ışığa doğru düşüyordu. Sebebini Brann bilmez, lambaları da değiştirmez.</li>
+<li id="rihtim-halkasi"><strong>Rıhtım halkası.</strong> Liman, gemi ambarları, kaçakçı iskeleleri ve <a href="#kapakcilar">Kapakçılar</a>ın çadırları. Burada kül denize karışır ve su gri akar. Rehber <a href="#rehber-thyra">Thyra</a> yeni gelenleri burada karşılar, bir daha gemiye binmez.</li>
+</ul>
+<p>Kasabanın dışında, eski bir şaftın üstüne kurulmuş <strong>Kül Arenası</strong> vardır. Nefes halkasının ikinci ve son noktasıdır. Orada dövüşen, aşağıdaki gibi dövüşür.</p>
+<h3 id="kafesin-ekonomisi">Kafesin ekonomisi</h3>
+<p>Kül Kalesi tek bir şeyi satar: iniş. Geri kalan her şey o satışın gölgesidir.</p>
+<ul>
+<li id="kafes-ucreti"><strong>Kafes ücreti.</strong> Bir iniş için gümüşle ödenir. Fiyat derinliğe göre değil, sıraya göre artar. Erken inen az öder, çünkü erken inen sık ölür.</li>
+<li id="eser-payi"><strong>Eser payı.</strong> Aşağıdan çıkan her eserin beşte biri Konsey'indir. Konsey'in payının yarısı Phkelk evine, oradan da Vkarn evinin tuttuğu imparatorluk borcuna akar. Kuyunun külü Ostrahal'in faizini öder.</li>
+<li id="degerleme"><strong>Değerleme.</strong> Değerleyiciler eserin ne olduğunu değil, ne kadar ettiğini söyler. Bir mitik eser bir gemi alır. Değerleyiciler aşağı inmez.</li>
+<li id="tasiyicilar"><strong>Taşıyıcılar.</strong> Ganimeti kafese kadar taşıyan ama kafese binmeyen adamlar. Ücretleri ganimetin onda biridir.</li>
+<li id="olum-defteri"><strong>Ölüm defteri.</strong> Konsey her inişi yazar: kim indi, kaç kat, kim döndü. Dönmeyenlerin adının yanına bir halka çizilir. Defterin son sayfalarında halkalar adlardan fazladır.</li>
+<li id="kacakcilar"><strong>Kaçakçılar.</strong> Konsey'e pay vermeden eser çıkaranlar. Kaçakçı Vesla'nın iskelesi rıhtımın en karanlık ucundadır. Toffin gemileri gece gelir, sabah gitmiş olur.</li>
+</ul>
+<p>Para imparatorluğun parasıdır: bir altın yirmi gümüş, bir gümüş on bakır. Dünyada bir kafes yılda kırk kişi yutar ve kasaba bunu iyi bir yıl sayar.</p>
+<h3 id="halk">Halk</h3>
+<p>Kül Kalesi'nde altı türün beşi yaşar. İnsanlar çoğunluktadır: Batı Kıyı'nın balıkçıları, Kırmızı Ova'nın gazileri, borçlular, sürgünler. Ollum'dan gelen Toffin denizciler rıhtımda kalır, kasabaya çıkmaz. Pkye kâtipler Konsey Evi'nin üst katında yaşar ve kırk yaşına gelmeden ölür; yerlerine hep aynı yaşta yeni bir kâtip gelir. Lisanslı iki Kefty kasabadadır ve kimse onlara yakın oturmaz. Barkot az görülür; bu yıl ilk kez, Vorr klanından biri gelmiştir. İnn yoktu; şimdi bir tane var ve kasaba onun yanında sesini alçaltır.</p>
+<p>Kasaba iki şeye inanır: kuyunun zenginlik olduğuna ve kuyunun kapatılması gerektiğine. Çoğu insan ikisine birden inanır.</p>
+<h3 id="kasabanin-kurallari">Kasabanın kuralları</h3>
+<ul>
+<li>Kafesten çıkan kişiye adı sorulur. Doğru söylerse kafes defterine yazılır.</li>
+<li>Meydanda ateş yakılmaz. Ateş zaten aşağıdadır.</li>
+<li>Kuyunun sesini duyan, duyduğunu kimseye söylemez. Söylerse sırası iki gün geri alınır.</li>
+<li>Ölüler denize verilir, toprağa değil. Toprak aşağıya gider.</li>
+<li>Çanlar imparatorluğun saatlerini çalar. <a href="#iki-kul">Kara Yağış</a>'tan beri kimsenin çalmadığı bir çan daha duyulur.</li>
+</ul>
+</article><article id="mahzen" class="art" hidden><h2>Mahzen: beş bölüm, elli diyar</h2><blockquote>
+<p><em>Kapı içeriden açılır, evlat.</em> (Kapı Bekçisi Hask)</p>
+</blockquote>
+<h3 id="mahzenin-bicimi">Mahzenin biçimi</h3>
+<p>Kuyu düz bir deliktir. Mahzen düz değildir. Kuyunun gövdesinden, matkabın deldiği her derinlikte yanlara basamaklar açılır. Bunlara <strong>kat</strong> denir. Beş kat bir <strong>diyar</strong> eder, on diyar bir <strong>bölüm</strong>. İki yüz elli kat, elli diyar, beş bölüm. Kafesin zinciri bu katların hepsine yetişmez; kasaba derin işliklerine zincirle indi, ama katları yürüyen ancak Sigvald'dan sonra çıktı.</p>
+<p>Oyunun mekanikleri dünyada böyle görünür:</p>
+<ul>
+<li id="donum-kati"><strong>Dönüm katı.</strong> Her diyarın beşinci katı. Diyar burada döner, yani bir hatıra başka bir hatıraya geçer. Kat devasadır, iki ya da üç bölümden oluşur. Diyarın bekçisi, iki muhafızı ve sandığı buradadır.</li>
+<li id="guvenli-oda"><strong>Güvenli oda.</strong> Külün çökmediği nefes cepleri. Kafesçiler bu odaların duvarına tebeşirle kendi adlarını yazar, çıkarken okumak için.</li>
+<li id="derinlik-serisi"><strong>Derinlik serisi.</strong> <a href="#kaynak">Kaynak</a>, dönmeden inene her katta biraz daha verir: gücü, şansı, ışığı. Kafesçiler buna derin sarhoşluğu der. Yüzde altmışın üstüne çıkan olmadı, çünkü oraya gelen artık dönmeyi düşünmez.</li>
+<li id="senet-baglamak"><strong>Senet bağlamak.</strong> Bir Pkye evinin seneti bir inişe bağlanır. İniş ganimetle dönerse borç kapanır. Dönmezse senet yine kapanır; Pkye hesabında ölü de bir ödemedir.</li>
+<li id="tek-can"><strong>Tek Can.</strong> Tek Can'la inen ölürse hayalet olur. Hayalet, öldüğünü unutmuş olanın adıdır.</li>
+<li id="ruh-yoldasi"><strong>Ruh Yoldaşı.</strong> Yirmi beşinci katta, her bölümün ortasında, mahzende ölmüş biri inişe eşlik etmeyi kabul eder. Kim olduğunu kendisi de hatırlamaz.</li>
+</ul>
+<h3 id="kul-mahzeni-katlar-1-50-kulun-on-muhru">Kül Mahzeni · katlar 1–50 · Külün On Mührü</h3><figure class="slot" id="g-05"><div><b>Görsel yeri (ChatGPT) · G-05</b><span>Bölüm I, Kül Mahzeni: eski, mühürlü taş koridorlar, zincirler, mumlar, en dipte bir kapının önüne kurulmuş taht.</span></div><figcaption>Kül Mahzeni, katlar 1–50 · <a href="#p-g-05">ChatGPT istemi</a></figcaption></figure>
+<p>Antlaşma'nın mahzeni. Burada her şey eskidir ve her şey bir kapıyı tutmak için yapılmıştır. Bu bölümün on bekçisi, Kâhin <a href="#kahin-sigrun">Sigrun</a>'un saydığı on mühürdür.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Diyar</th>
+<th>Katlar</th>
+<th>Bekçi</th>
+<th>Diyarın hatırası</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Kafes Ağzı</td>
+<td>1–5</td>
+<td>Tırnakçı Vesta</td>
+<td>İlk inenlerden biri. Günleri duvara tırnağıyla saydı, günler bitmeyince kendini saymaya başladı. Kafesin indiği kapıyı <a href="#kapi-bekcisi-hask">Hask</a> tutar.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Zincirli Manastır</td>
+<td>6–10</td>
+<td>Zincirli Abbot Kerrick</td>
+<td>Gri Yıllar'dan bir manastır. Abbot, kardeşlerinin kapıyı açıp yürüyüp gitmemesi için hepsini, sonra kendini zincirledi.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Mum Galerisi</td>
+<td>11–15</td>
+<td>Mum Yiyen Saro</td>
+<td>Işık gölge yapar. Saro ışığı yer ki kimse gölgesini görmesin. On beşinci kat Sigvald'dan önceki son sınırdı.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Kurak Sarnıç</td>
+<td>16–20</td>
+<td>Yağmursuz Reis</td>
+<td>Boş Köyler'den birinin muhtarı. Köyü yağmuru unuttu, Reis hâlâ bulut bekler.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Mühür Avlusu</td>
+<td>21–25</td>
+<td>Kapak Muhafızı Ulfar</td>
+<td>Büyük Kapak'ın ilk muhafızı, 1060'ta kapağın altında kaldı. Yirmi dördüncü katta Sigvald'ın işaretinin üstünde küçük bir avuç izi vardır.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Akordu Bozuk Salonlar</td>
+<td>26–30</td>
+<td>Kör Kemancı Ilvar</td>
+<td><a href="#patron-i-mezar-krali-vorh">Vorh</a>'un salonları. Kemancının teli mührün titreşimini tutar; tel koparsa duvarlar aynı notayı söyler.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Islak Taş</td>
+<td>31–35</td>
+<td>Islak Taşın Annesi</td>
+<td>Katakomb suyunun sızdığı ilk yer. Taşlar ağlar. <a href="#patron-ii-bogulmus-rahibe-ilse">Ilse</a>'nin habercisi.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Üç Çizgi Bir Halka</td>
+<td>36–40</td>
+<td>Son Mühürcü Dagan</td>
+<td>Sigvald'ın kırk gün kaldığı otuz yedinci kat buradadır. Dagan, Antlaşma mühürcülerinin sonuncusudur.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Kâtipler Mezarı</td>
+<td>41–45</td>
+<td>Kemik Kâtip Orrin</td>
+<td>Antlaşma'nın tanıklarının adları kemiğe yazılı. Kayıp metnin tek parçası Orrin'in elindedir.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Tutulan Kapı</td>
+<td>46–50</td>
+<td>Mezar Kralı Vorh</td>
+<td>Bin yıldır tutulan kapı. Taht bir kapının önüne kurulmuştur.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="boguk-katakomblar-katlar-51-100">Boğuk Katakomblar · katlar 51–100</h3><figure class="slot" id="g-06"><div><b>Görsel yeri (ChatGPT) · G-06</b><span>Bölüm II, Boğuk Katakomblar: su basmış manastır mezarlığı, suyun altında çalan çan, ağlayan taşlar.</span></div><figcaption>Boğuk Katakomblar, katlar 51–100 · <a href="#p-g-06">ChatGPT istemi</a></figcaption></figure>
+<p>Gerçek bir yer: Brorest'in eski mezarlıkları ve Sessizlik rahibelerinin manastır altı, kasaba tarafından derinleştirilmiş. 1066'da su bastı. Duvarlardaki çatlaklar denize açılır. Toffin gemileri suyun altından gelen bir çan sesi duyduğunu anlatır.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Diyar</th>
+<th>Katlar</th>
+<th>Bekçi</th>
+<th>Diyarın hatırası</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>11</td>
+<td>Çan Boğazı</td>
+<td>51–55</td>
+<td>Boğulmuş Çan Tora</td>
+<td>Manastırın çanı, suyun altında çalmayı sürdürür. Kasabada kimsenin çalmadığı çan odur.</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Gelin Havuzu</td>
+<td>56–60</td>
+<td>Su Gelini Maelis</td>
+<td><a href="#kuyunun-otuz-yili-1053-1083">Taşkın Gecesi</a> evlenmek için manastıra gelen gelin. Damat yukarıda kaldı ve başkasıyla evlendi.</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Kayıkçı Geçidi</td>
+<td>61–65</td>
+<td>Sessiz Kayıkçı</td>
+<td>Boğulanları bir kemerden ötekine taşır. Kasabadaki Kayıkçı Bjorn her ay rıhtıma bir bakır bırakır.</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Taşkın Kilisesi</td>
+<td>66–70</td>
+<td>Taşkın Rahibe Hild</td>
+<td>Savak çarkını Ilse'yle birlikte çeviren rahibe. Son anda durmak istedi.</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Kilit Odası</td>
+<td>71–75</td>
+<td>Kilit Muhafızı Sölve</td>
+<td><a href="#kul-kalesi-konseyi">Konsey</a>'in kapıyı kilitleyen bekçisi. Kilidin üstünde Konsey'in adı, altında <a href="#gozcu-aldis">Aldis</a>'in işareti.</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Midye Tahtı</td>
+<td>76–80</td>
+<td>Midye Kral Ottar</td>
+<td>Denizdeki çatlaktan ganimet için giren bir Toffin korsan. Kabuktan bir taç giydi ve çıkmayı unuttu. Gessul'ün adamıydı.</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Koro Çukuru</td>
+<td>81–85</td>
+<td>Dipteki Koro</td>
+<td>Boğulan rahibeler hâlâ ilahinin ilk dizesini söyler. İkinci dizeyi kimse hatırlamaz.</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Yosun Bahçesi</td>
+<td>86–90</td>
+<td>Yosun Taçlı Senna</td>
+<td>Manastırın bahçıvanı ve çömezlerin hocası. Taç bahçenin son bitkisidir.</td>
+</tr>
+<tr class="odd">
+<td>19</td>
+<td>Batık Kürsü</td>
+<td>91–95</td>
+<td>Batık Piskopos Edvar</td>
+<td>Kendine piskopos diyen ilk adam. 1065'te aşağıdan çıkıp rahibelere külün merhamet olduğunu vaaz etti. Ateş vaazından sonra yükseldi.</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>Ilse'nin Sessizliği</td>
+<td>96–100</td>
+<td>Boğulmuş Rahibe Ilse</td>
+<td>Suyun en derin yeri. Islak taşa basma; ağlayan onlardır.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="solgun-orman-katlar-101-150">Solgun Orman · katlar 101–150</h3><figure class="slot" id="g-07"><div><b>Görsel yeri (ChatGPT) · G-07</b><span>Bölüm III, Solgun Orman: yerin altında renksiz bir orman, kök tavanlar, sporlar, beyaz bir geyik, köklerin arasından sızan kızıl Kaynak ışığı.</span></div><figcaption>Solgun Orman, katlar 101–150 · <a href="#p-g-07">ChatGPT istemi</a></figcaption></figure>
+<p>Kaynak'ın en kalın olduğu yer. Ak Dağlar'ın köklerinden büyümüş, ışıksız, renksiz bir orman. Ağaçların kabuğuna dokunan kendi kalp atışını duyar, ama yavaşlamış olarak. Derin Sefer buraya kadar inmişti. Burada her şey yaşar ve hiçbir şey büyümez.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Diyar</th>
+<th>Katlar</th>
+<th>Bekçi</th>
+<th>Diyarın hatırası</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>21</td>
+<td>Beyaz Eşik</td>
+<td>101–105</td>
+<td>Solgun Avcı Heid</td>
+<td><a href="#kapakcilar">Kapakçılar</a>ın ilk gönderdiği iz sürücü. Rengini burada bıraktı.</td>
+</tr>
+<tr class="even">
+<td>22</td>
+<td>Uyuyan Kökler</td>
+<td>106–110</td>
+<td>Kökler Arasında Uyuyan</td>
+<td>Derin Sefer'den bir İnn. 295'ten beri uyur ve ormanın her acısını rüyasında taşır.</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>Spor Tapınağı</td>
+<td>111–115</td>
+<td>Mantar Rahibi Oddny</td>
+<td>Seferin kurduğu İnn tapınağı. Rahibi ona mantar olarak kaldı.</td>
+</tr>
+<tr class="even">
+<td>24</td>
+<td>Geyik Yolu</td>
+<td>116–120</td>
+<td>Beyaz Geyik</td>
+<td>Mahzenin tek canlı hayvanı. Gözü yoktur, Kaynak'ın akışını izler.</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>Sefer Kampı</td>
+<td>121–125</td>
+<td>Kök Muhafızı Ansgar</td>
+<td>Derin Sefer'in bekleyen çadırları. Ansgar Kapakçıların adına bekler ve bir sır taşır.</td>
+</tr>
+<tr class="even">
+<td>26</td>
+<td>Kabuk Köy</td>
+<td>126–130</td>
+<td>Kabuk Giyen Arnulf</td>
+<td>Boş Köyler'den yürüyüp aşağı inen bir köy. Evleri kabuktan, insanları da.</td>
+</tr>
+<tr class="odd">
+<td>27</td>
+<td>Kansız Bahçe</td>
+<td>131–135</td>
+<td>Kansız Bahçıvan Tova</td>
+<td>1074 kervanından kaçan hissetmeyen bir kız. Ormanda büyüdü, acı nedir öğrenmedi.</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>Kör Balta</td>
+<td>136–140</td>
+<td>Kör Ağaçkesen Folke</td>
+<td>Konsey'in dökümhane ateşi için odun kesmeye gönderdiği adam. Kestiği her ağaç bir gözünü aldı.</td>
+</tr>
+<tr class="odd">
+<td>29</td>
+<td>Kardeş Rahmi</td>
+<td>141–145</td>
+<td>Kardeş Taşıyan Brynja</td>
+<td>Seferden bir Kot. Sekiz yüz yıldır içinde Kaynak'ı taşır ve doğurmaz.</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>Kök Ana'nın Kalbi</td>
+<td>146–150</td>
+<td>Kök Ana <a href="#patron-iii-kok-ana-verdra">Verdra</a></td>
+<td>Ormanın kalbi ağır atar. Her atış dağın kanını yukarı iter.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kizil-dokumhane-katlar-151-200">Kızıl Dökümhane · katlar 151–200</h3><figure class="slot" id="g-08"><div><b>Görsel yeri (ChatGPT) · G-08</b><span>Bölüm IV, Kızıl Dökümhane: yerin altında dev örsler, cüruf gölü, külü eriten ocaklar, pas tutmuş zırh askıları.</span></div><figcaption>Kızıl Dökümhane, katlar 151–200 · <a href="#p-g-08">ChatGPT istemi</a></figcaption></figure>
+<p>Gerçek bir yer: Konsey'in <a href="#pkye-evleri-phkelk-vkarn-tsaex">Tsaex</a> parasıyla 1063'te kurduğu işlik ve onun altında bulunan, Antlaşma'dan kalma daha eski ocaklar. Kül burada eritildi; zırha, kılıca ve kasabanın zenginliğine döküldü. 1071'de söndürüldü. Ocak sönmedi.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Diyar</th>
+<th>Katlar</th>
+<th>Bekçi</th>
+<th>Diyarın hatırası</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>31</td>
+<td>Kızıl Örs</td>
+<td>151–155</td>
+<td>Kızıl Örsçü Borr</td>
+<td><a href="#patron-iv-demirci-ana-kethra">Kethra</a>'nın ilk kalfası. Örsünü bırakmadı, örs de onu.</td>
+</tr>
+<tr class="even">
+<td>32</td>
+<td>Cüruf Gölü</td>
+<td>156–160</td>
+<td>Cüruf Ana Hekla</td>
+<td>Dökümden artan her şeyin döküldüğü göl. Hekla artıkları toplayan kadındı.</td>
+</tr>
+<tr class="odd">
+<td>33</td>
+<td>Pas Kışlası</td>
+<td>161–165</td>
+<td>Pas Şövalyesi Tolvar</td>
+<td>Dökümhaneyi korumaya gelen bir Kırmızı Ova gazisi. Zırhı içinden paslanır.</td>
+</tr>
+<tr class="even">
+<td>34</td>
+<td>Erimiş Şapel</td>
+<td>166–170</td>
+<td>Erimiş Gelin Asta</td>
+<td>1071'de işlik şapelinde evlenirken ocak taştı. Yüzük parmağına kaynıyla kaldı.</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>Çekiç Kapısı</td>
+<td>171–175</td>
+<td>Çekiç Muhafızı Torvik</td>
+<td><a href="#demirci-aldrek">Aldrek</a>'in çekici onun elindedir. Kapıyı açan da kapatan da Aldrek'tir.</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>Körük</td>
+<td>176–180</td>
+<td>Körük Devi Ymar</td>
+<td>Ocaklara nefes veren dev. Kaynak'ın nefesini soluyup ateşe üfler.</td>
+</tr>
+<tr class="odd">
+<td>37</td>
+<td>Kardeş Örsler</td>
+<td>181–185</td>
+<td>Çekiç Kardeşler</td>
+<td>Aynı örse aynı anda vuran iki kardeş. Biri susarsa öteki duyar.</td>
+</tr>
+<tr class="even">
+<td>38</td>
+<td>Dökme Kanatlar</td>
+<td>186–190</td>
+<td>Dökme Melek Lilja</td>
+<td>İlahların kanatlarını demirden dökmeye çalıştı. Kanatlar tuttu, Lilja tutmadı.</td>
+</tr>
+<tr class="odd">
+<td>39</td>
+<td>Son Ocak</td>
+<td>191–195</td>
+<td>Ocak Bekçisi Eskil</td>
+<td>Konsey'in söndürme emrini getiren adam. Emri okuyamadan ocak onu okudu.</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>Ana Ocak</td>
+<td>196–200</td>
+<td>Demirci Ana Kethra</td>
+<td>Kasabanın zenginliğinin döküldüğü kalp. Örsün altında bir merdiven kemiğe iner.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kemik-katedrali-katlar-201-250">Kemik Katedrali · katlar 201–250</h3><figure class="slot" id="g-09"><div><b>Görsel yeri (ChatGPT) · G-09</b><span>Bölüm V, Kemik Katedrali: kemikten sütunlar, kemik org, bozkır kumu dökülen merdivenler, en dipte Unutuş Mihrabı.</span></div><figcaption>Kemik Katedrali, katlar 201–250 · <a href="#p-g-09">ChatGPT istemi</a></figcaption></figure>
+<p>Gerçek bir yer, ve en eski gerçek. Kilisenin 553'te bozkırda açtığı Kasvetli Kazı beş yüz yıl boyunca aşağı indi ve burada durdu. Katedral, kazıya gönderilen hissetmeyen gençlerin emeklerinden ve kemiklerinden yapıldı. Kül'ün ilk vaazı burada verildi.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Diyar</th>
+<th>Katlar</th>
+<th>Bekçi</th>
+<th>Diyarın hatırası</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>41</td>
+<td>Korist Basamakları</td>
+<td>201–205</td>
+<td>Kemik Korist Ruven</td>
+<td>Katedrale inen ilk merdiven. Ruven her basamağa bir nota koydu.</td>
+</tr>
+<tr class="even">
+<td>42</td>
+<td>Çan Kulesi</td>
+<td>206–210</td>
+<td>Çan Kulesi Hayaleti</td>
+<td>Aşağıya doğru inşa edilmiş bir kule. Çanı yukarıya çalar.</td>
+</tr>
+<tr class="odd">
+<td>43</td>
+<td>Mezmur Galerisi</td>
+<td>211–215</td>
+<td>Mezmurcu Selwyn</td>
+<td>Duvarlara kazınmış mezmurlar. Hepsinin son dizesi silinmiştir.</td>
+</tr>
+<tr class="even">
+<td>44</td>
+<td>Haç Yolu</td>
+<td>216–220</td>
+<td>Haç Taşıyan Sitra</td>
+<td>Boynundaki kemik haçı aşağı taşıyan bir Barkot. Klanını aramaya inmişti.</td>
+</tr>
+<tr class="odd">
+<td>45</td>
+<td>Fırtına Sayacı</td>
+<td>221–225</td>
+<td>Fırtına Muhafızı Torsten</td>
+<td>1074 kervanını yeraltında karşılayan muhafız. Aldis'in saydığı yedi günün öbür ucu.</td>
+</tr>
+<tr class="even">
+<td>46</td>
+<td>Kül Ayini</td>
+<td>226–230</td>
+<td>Kül Ayini Ustası</td>
+<td>Unutmanın törenini yöneten. Ayin, hatırlanan bir şeyi küle yazmaktır.</td>
+</tr>
+<tr class="odd">
+<td>47</td>
+<td>Org Salonu</td>
+<td>231–235</td>
+<td>Kemik Org Çalan</td>
+<td>Org boruları kemiktir. Çalınan her nota bir adı siler.</td>
+</tr>
+<tr class="even">
+<td>48</td>
+<td>Son Vaaz</td>
+<td>236–240</td>
+<td>Son Vaiz Hilmar</td>
+<td><a href="#patron-v-kul-piskoposu-aurel">Aurel</a>'den önce kürsüye çıkan son vaiz. Vaazını bitiremedi, hâlâ bitirmeye çalışır.</td>
+</tr>
+<tr class="odd">
+<td>49</td>
+<td><a href="#golge">Gölge</a> Kürsüsü</td>
+<td>241–245</td>
+<td>Piskoposun Gölgesi</td>
+<td>Aurel'in kendinden ayırdığı hatıralar. Bir kişiye benzer ve o kişi değildir.</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>Unutuş Mihrabı</td>
+<td>246–250</td>
+<td>Kül Piskoposu Aurel</td>
+<td>Kül'ün ilk vaazının verildiği yer. Mihrabın arkasında, en dipte, kimsenin kazmadığı bir kapı vardır.</td>
+</tr>
+</tbody>
+</table>
+</article><article id="lordlar" class="art" hidden><h2>Lordlar, muhafızlar ve patronlar</h2><blockquote>
+<p><em>Su beni affetti. Sen etme.</em> (Ilse)</p>
+</blockquote>
+<h3 id="kat-lordlari">Kat lordları</h3>
+<p>Bir lord, mahzende en uzun kalmış olandır. <a href="#kaynak">Kaynak</a>, yoğunlukta bir hatırayı bedene çevirir; lord, tek bir hatıraya o kadar uzun tutunmuş biridir ki hatıra onun bedeni olmuştur. Lordu öldürmek, o hatırayı serbest bırakmaktır. Lordun düştüğü katta duvarlar bir süre başka bir yeri gösterir.</p>
+<p>Her bölümün lordları bir ateşin rengini taşır: Kül Mahzeni'nde <strong>Kor</strong>, <a href="#boguk-katakomblar-katlar-51-100">Boğuk Katakomblar</a>'da <strong>Ayaz</strong>, <a href="#kizil-dokumhane-katlar-151-200">Kızıl Dökümhane</a>'de <strong>Cüruf</strong>, <a href="#kemik-katedrali-katlar-201-250">Kemik Katedrali</a>'nde <strong>Kutsal</strong>. <a href="#solgun-orman-katlar-101-150">Solgun Orman</a>'ın lordları <strong>Spor</strong> rengini alır.</p>
+<p>Lordların sekiz kudreti de birer hatıradır:</p>
+<ul>
+<li id="ates-halkasi"><strong>Ateş Halkası:</strong> unutan birinin çevresinde yanan Kaynak.</li>
+<li id="muhur-totemleri"><strong>Mühür Totemleri:</strong> Antlaşma mühürlerinin kırık parçaları, hâlâ bir şeyi tutmaya çalışır.</li>
+<li id="hucum"><strong>Hücum:</strong> son koşunun hatırası. Lord, ölmeden önce kaçtığı yöne saldırır.</li>
+<li id="golge-ikizler"><strong>Gölge İkizler:</strong> aynı kişinin hatırladığı ve unuttuğu yarıları, yan yana.</li>
+<li id="tas-yagmuru"><strong>Taş Yağmuru:</strong> tavan matkabı hatırlar.</li>
+<li id="zincir"><strong>Zincir:</strong> kafesin zinciri. Mahzende her zincir aynı zincirdir.</li>
+<li id="ayna-kalkani"><strong>Ayna Kalkanı:</strong> algının kendine dönmesi. Vurduğun şey seni görür.</li>
+<li id="zehir-bahcesi"><strong>Zehir Bahçesi:</strong> Solgun Orman'ın sporları. Soluyan, başkasının hatırasını solur.</li>
+</ul>
+<h3 id="kapi-bekcisi-hask">Kapı Bekçisi Hask</h3><figure class="slot" id="g-10"><div><b>Görsel yeri (ChatGPT) · G-10</b><span>Kapı Bekçisi Hask: kafesin indiği ilk kapıyı tutan, yaşlı, iri bir bekçi; elinde fener, yüzü gölgede.</span></div><figcaption>Kapı Bekçisi Hask · <a href="#p-g-10">ChatGPT istemi</a></figcaption></figure>
+<p>Kafesin indiği ilk kapıyı tutan, Vorh'un yukarıdaki son hizmetkârı. Bin yıl önce kapıyı tutacak olan Vorh'tu; kapının nerede olduğunu bilmeyenlere yolu göstermek Hask'ındı. İnen ilk sürgüne aynı cümleyi söyler ve cümlenin ne anlama geldiğini kimse oyunun sonuna kadar anlamaz.</p>
+<blockquote>
+<p><em>Kapı içeriden açılır, evlat.</em></p>
+</blockquote>
+<h3 id="bolum-muhafizlari-ve-bes-ihanet">Bölüm muhafızları ve beş ihanet</h3><details class="gate"><summary>Bu kısım hikâyenin sırlarını açar. Göster</summary>
+<p>Her bölümün ortasında, yirmi beşinci katında, bir muhafız durur. Muhafız düştüğünde <a href="#golge">Gölge</a> konuşur ve kasabanın unuttuğu bir suçu söyler. Beş muhafız, beş ihanet.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Bölüm</th>
+<th>Muhafız</th>
+<th>Gölge'nin söylediği</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kül Mahzeni</td>
+<td>Kapak Muhafızı Ulfar</td>
+<td>Muhafızın küllerinde bir mühür parçası: Ozan'ın damgası. Kapıyı ilk açan oydu. Matkabın ucunu döven çırak, Demirci <a href="#demirci-aldrek">Aldrek</a>.</td>
+</tr>
+<tr class="even">
+<td>Boğuk Katakomblar</td>
+<td>Kilit Muhafızı Sölve</td>
+<td>Kasaba Ilse'nin üstüne kapıları kilitledi. Kilidin üstünde <a href="#kul-kalesi-konseyi">Konsey</a>'in adı, altında küçük, Gözcü <a href="#gozcu-aldis">Aldis</a>'in işareti.</td>
+</tr>
+<tr class="odd">
+<td>Solgun Orman</td>
+<td>Kök Muhafızı Ansgar</td>
+<td><a href="#kapakcilar">Kapakçılar</a> seni kuyuyu kapatmak için değil, kapının arkasında kalmak için yolladı. Antlaşma bir tutucu ister. Sana bunu söylemediler.</td>
+</tr>
+<tr class="even">
+<td>Kızıl Dökümhane</td>
+<td>Çekiç Muhafızı Torvik</td>
+<td>Aldrek'in çekici muhafızın elinde. Kapıyı açan da kapatan da oydu: 1071'de ocağın kapısını Kethra içerideyken kapatan el. Kasaba seni ocağı yeniden yakman için gönderdi.</td>
+</tr>
+<tr class="odd">
+<td>Kemik Katedrali</td>
+<td>Fırtına Muhafızı Torsten</td>
+<td>Aldis bozkırda yedi gün yedi gece fırtınayı saydı, Aurel'in emriyle. Kervanları o yönlendirdi. Herkes bir parça kapıyı açtı. Kimse tamamını değil.</td>
+</tr>
+</tbody>
+</table>
+</details><h3 id="patron-i-mezar-krali-vorh">Patron I · Mezar Kralı Vorh</h3><figure class="slot" id="g-11"><div><b>Görsel yeri (ChatGPT) · G-11</b><span>Mezar Kralı Vorh: bir kapının önüne kurulmuş tahtında, bin yıldır kapıyı sırtıyla tutan iri, Barkot soylu bir kral.</span></div><figcaption>Mezar Kralı Vorh · <a href="#p-g-11">ChatGPT istemi</a></figcaption></figure><details class="gate"><summary>Patronun hikâyesini göster</summary>
+<p id="kimdi"><strong>Kimdi.</strong> Vorr klanının ilk atası bir Barkot Kot'u. Antlaşma'nın günü, mühür bir tutucu istediğinde öne çıkan oydu. Kot'lar klanın geleceğini bedenlerinde taşır; Vorh, klanının geleceğini yukarıda bırakıp kendi bedenini kapıya verdi. Başındaki taç bir taç değil, mührün halkasıdır. Kasaba onu bir iskelet kral sandı, çünkü kasaba yalnız kralların taç taktığını bilir.</p>
+<p id="ne-yapti"><strong>Ne yaptı.</strong> Bin yıl kapıyı tuttu. Kül ona her şeyi unutturdu: adını, klanını, yağmuru. Yalnız tutmayı unutmadı. Kuyu açıldığında kapı yukarıdan sarsıldı ve Vorh ilk kez bir ses duydu: matkap. O günden beri her sabah kapı biraz daha açık bulunur, çünkü Vorh'un elleri yorulmaktadır.</p>
+<p id="ne-soyler"><strong>Ne söyler.</strong></p>
+<blockquote>
+<p><em>Yukarıda hâlâ yağmur yağıyor mu? Ben unuttum. Kül her şeyi unutturur.</em><br />
+<em>Ben… kapıyı tutuyordum. Şimdi kim tutacak?</em></p>
+</blockquote>
+<p id="bedeli"><strong>Bedeli.</strong> Vorh düşünce taht boşalır ve kül durmaz. Oyuncu kapıyı açan son eldir. Vorr klanının meclisindeki boş yer o gece, kimsenin nedenini bilmediği bir sebeple, yıkılır.</p>
+</details><h3 id="patron-ii-bogulmus-rahibe-ilse">Patron II · Boğulmuş Rahibe Ilse</h3><figure class="slot" id="g-12"><div><b>Görsel yeri (ChatGPT) · G-12</b><span>Boğulmuş Rahibe Ilse: suyun içinde duran, başörtüsü dalgalanan, gözleri kapalı bir rahibe.</span></div><figcaption>Boğulmuş Rahibe Ilse · <a href="#p-g-12">ChatGPT istemi</a></figcaption></figure><details class="gate"><summary>Patronun hikâyesini göster</summary>
+<p><strong>Kimdi.</strong> Brorest'teki Sessizlik rahibelerinin başı. Akıllı, sert, kasabanın sevmediği ama güvendiği kadın.</p>
+<p><strong>Ne yaptı.</strong> 1065'te aşağıdan bir adam çıktı, kendine piskopos dedi ve rahibelere külün merhamet olduğunu vaaz etti. Bazı rahibeler unutmaya başladı. Bir yıl sonra ateş katakomblardan yukarı, kasabaya doğru yükseldi. Ilse savağı açtı. Su ateşi boğmadı; altta dua eden kardeşlerini boğdu. Konsey suyun kasabaya taşmaması için kapıları kilitledi. Ilse henüz içerideydi.</p>
+<p><strong>Ne söyler.</strong></p>
+<blockquote>
+<p><em>Ateşi boğmak için kardeşlerimi boğdum. Su yetmedi. Hiçbir zaman yetmez.</em><br />
+<em>Islak taşa basma. Ağlayan biziz.</em><br />
+<em>Su beni affetti. Sen etme.</em></p>
+</blockquote>
+<p><strong>Bedeli.</strong> Ilse affedilmek istemez, çünkü affetmek de bir çeşit unutmaktır. Oyunun bütün yükü bu cümlededir. Oyuncu bunu ancak sonda anlar.</p>
+</details><h3 id="patron-iii-kok-ana-verdra">Patron III · Kök Ana Verdra</h3><figure class="slot" id="g-13"><div><b>Görsel yeri (ChatGPT) · G-13</b><span>Kök Ana Verdra: köklerin içinde büyümüş, karnında doğmamış bir kardeş taşıyan, renksiz ormanın annesi.</span></div><figcaption>Kök Ana Verdra · <a href="#p-g-13">ChatGPT istemi</a></figcaption></figure><details class="gate"><summary>Patronun hikâyesini göster</summary>
+<p><strong>Kimdi.</strong> Derin Sefer'le 295'te inen bir Kot. Solgun Orman'ın kalbinde Kaynak'ın en kalın akışına dokundu ve dönüşümü durmadı. Bugün ormanın kalbidir; ormanın her kökü onun damarıdır.</p>
+<p><strong>Ne yaptı.</strong> Sekiz yüz yıldır karnında bir şey taşır. Kot'lar klanın geleceğini taşır; Verdra Kaynak'ın geleceğini taşır. Kaynak bir bedene kavuşursa yanmayı bırakır. Verdra karından bir kardeş doğurmaya çalışıyor. Kapakçılar bunun ne demek olduğunu bilir: yeni bir yedinci.</p>
+<p><strong>Ne söyler.</strong></p>
+<blockquote>
+<p><em>Toprağın kalbi ağır atar.</em><br />
+<em>Karnımdaki, senin de kardeşin.</em><br />
+<em>Doğmayan da büyür. Yalnız içeriye doğru.</em></p>
+</blockquote>
+<p><strong>Bedeli.</strong> Verdra düşünce Kaynak'ın kuyuya akışı yavaşlar ve kasabadaki İnn bir gece boyunca durmadan ağlar. Oyuncu kasabayı kurtarmak için bir doğumu durdurmuştur. Kimse ona teşekkür etmez, çünkü kimse ne olduğunu bilmez.</p>
+</details><h3 id="patron-iv-demirci-ana-kethra">Patron IV · Demirci Ana Kethra</h3><figure class="slot" id="g-14"><div><b>Görsel yeri (ChatGPT) · G-14</b><span>Demirci Ana Kethra: içinde kapatıldığı ocağın önünde, cürufla kaplı ama dimdik duran yaşlı demirci kadın.</span></div><figcaption>Demirci Ana Kethra · <a href="#p-g-14">ChatGPT istemi</a></figcaption></figure><details class="gate"><summary>Patronun hikâyesini göster</summary>
+<p><strong>Kimdi.</strong> <a href="#pkye-evleri-phkelk-vkarn-tsaex">Tsaex</a> evinin ocaklarında yetişmiş bir insan demirci. 1063'te Konsey'in parasıyla aşağı indi. Kasabanın en zengin olduğu yıllar onun yıllarıdır. Aldrek ondan öğrendi.</p>
+<p><strong>Ne yaptı.</strong> Külü dövdü. Kül çeliği hafiftir, kırılmaz ve soğuk tutar. Bir bedeli vardır: külün taşıdığı hatıra çeliğe geçer. Zırhın her halkası birinin unuttuğu bir duadır. Dökümhanenin işçileri ailelerini unutmaya başladığında Konsey ocağı söndürmeye karar verdi. Ocağın kapısını Aldrek kapattı. Kethra içerideydi ve çıkmak istemedi.</p>
+<p><strong>Ne söyler.</strong></p>
+<blockquote>
+<p><em>Gel evlat. Senin de içinde biraz kül var. Hepimizin var.</em><br />
+<em>Ocağı söndürebilirsin. Ama yaktığı şeyi geri getiremezsin.</em></p>
+</blockquote>
+<p><strong>Bedeli.</strong> Oyuncunun kuşandığı zırhın büyük ihtimalle Kethra'nın ocağından çıktığını öğrenir. Ocak söner. Kasabadaki kül çeliği o gece soğur ve sahipleri bir anlığına unuttukları bir yüzü hatırlar.</p>
+</details><h3 id="patron-v-kul-piskoposu-aurel">Patron V · Kül Piskoposu Aurel</h3><figure class="slot" id="g-15"><div><b>Görsel yeri (ChatGPT) · G-15</b><span>Kül Piskoposu Aurel: Unutuş Mihrabı&#x27;nın önünde, kül cübbeli, yüzü sakin, gözleri boş bir piskopos.</span></div><figcaption>Kül Piskoposu Aurel · <a href="#p-g-15">ChatGPT istemi</a></figcaption></figure><details class="gate"><summary>Patronun hikâyesini göster</summary>
+<p><strong>Kimdi.</strong> <a href="#sessizlik-kilisesi">Sessizlik Kilisesi</a>'nin bozkır kazısına gönderilmiş bir rahip. Kazının dibinde, beş yüz yılda kemikten örülmüş katedralin sonunda, kapıyı buldu ve kilisenin söylenmeyen sırrını anladı: kilise unutturarak mühürler. Susmak, kapıyı kapalı tutmaktır.</p>
+<p><strong>Ne yaptı.</strong> Kiliseden bir adım öteye gitti. Unutmak mühürlüyorsa, herkes unutmalıydı. Kendine piskopos dedi ve Kül'ün ilk vaazını verdi. 1059'da kuyudan Aldis'e ilk mektubu yazdı. Aldis'e bir şey vaat etti: unutmayı. Kendi hatıralarını kendinden ayırıp bir kürsüye oturttu, ki sesi titremesin.</p>
+<p><strong>Ne söyler.</strong></p>
+<blockquote>
+<p><em>Sizi korkutmak istemedim. Hatırlatmak istedim. Kül, unuttuğunuz her şeydir.</em><br />
+<em>Son kez soruyorum: hatırlamak mı istiyorsun, yoksa yeniden unutmak mı?</em><br />
+<em>Ateş sönüyor… ve ben hatırlıyorum. Hepsini. Ne kadar ağırmış.</em></p>
+</blockquote>
+<p><strong>Bedeli.</strong> Aurel'in yanıldığı yer tek bir kelimedir. Unutmak kapıyı kapatmaz. Unutmak, kapının arkasındaki ateşe odun taşır. Aurel hatırladığında ateş söner. <a href="#kale">Kül Kalesi</a>'ne gerçek yağmur yağar. Taşlar ıslaktır ve bu kez kimsenin gözyaşı değildir.</p>
+<blockquote>
+<p><em>Kapıyı tutan el değildi. Hafızaydı.</em></p>
+</blockquote>
+</details></article><article id="siniflar" class="art" hidden><h2>Sekiz sınıf ve kırk sekiz yol</h2><figure class="slot" id="g-16"><div><b>Görsel yeri (ChatGPT) · G-16</b><span>Sekiz sınıf yan yana: Kül Şövalyesi, Fırtına Cadısı, Gölge Avcısı, Kan Rahibi, Demir Arbaletçi, Kül Mızrakçısı, Zincir Bekçisi, Ayna Dansçısı.</span></div><figcaption>Sekiz sürgün · <a href="#p-g-16">ChatGPT istemi</a></figcaption></figure><blockquote>
+<p><em>Yolu yok, yönü var.</em> (Sürgün)</p>
+</blockquote>
+<p><a href="#kale">Kül Kalesi</a>'ne gelen herkes bir sürgündür. Kimisi bir efendiden, kimisi bir tarikattan, kimisi kendi hatırasından sürülmüştür. Sekiz sınıf, Ostrel'in sekiz ayrı kıyısından gelen sekiz çeşit sürgündür. Her biri aşağıda başka bir şeye tutunur ve oyunun kaynak çubuğu o tutunmanın adıdır.</p>
+<p>Yükselişin düzeni oyunun düzenidir: ellinci seviyede iki yoldan biri, yüzüncü seviyede o yolun iki ilahından biri. Kasaba ilahlığı dokuz basamakla sayar. Dokuzuncunun üstüne bir ad daha koymuştur ve onu yüksek sesle söylemez: <strong>Kül Tanrısı.</strong> Kilise için bu adın kendisi bir günahtır. <span class="spoil dx">Dipte bu ad, yedinciye verilen eski adlardan biridir.</span></p>
+<p>Ostrel'de herkes ateş topu olmadığını bilir. Yüzeyde gerçekten yoktur. Ateş İlahı'nın eldiveninin adı Ateş Topu Eldiveni'dir ve bu ad aşağıda bir şakadır, yukarıda bir yalan.</p>
+<h3 id="kul-sovalyesi-ofke">Kül Şövalyesi · Öfke</h3>
+<p>Kırmızı Ova'nın gazileri. Efendileri yeminlerini Vkarn evinin alacaklılarına sattığında yeminsiz kalan şövalyeler. Kılıçları çentikli, borçları temizdir, çünkü artık kimseye borçları yoktur. Yüzeyde öfke bir histir. Aşağıda öfke ağırlıktır ve şövalye onu kılıcının arkasına koyar.</p>
+<ul>
+<li id="muhafiz"><strong>Muhafız</strong> · <em>Geri adım yok.</em> Kalkanı kale kapısıdır. Büyük Kapak'ın altında kalan Ulfar bu yolun ilk ölüsüdür.
+<ul>
+<li>Demir İlah · <em>Örs onun kalbidir.</em> Göğsünde <a href="#patron-iv-demirci-ana-kethra">Kethra</a>'nın ocağına benzeyen bir ocak yanar.</li>
+<li>Kudret İlah · <em>Dağlar eğilir.</em></li>
+</ul></li>
+<li id="barbar"><strong>Barbar</strong> · <em>Öfke de bir silahtır.</em>
+<ul>
+<li>Kan İlah · <em>Kan kanı çağırır.</em></li>
+<li>Savrucu İlah · <em>Rüzgâr onun kılıcıdır.</em></li>
+</ul></li>
+</ul>
+<h3 id="firtina-cadisi-mana">Fırtına Cadısı · Mana</h3>
+<p>Ostrel'in algı büyücüleri. Yüzeyde bir köylüye yağmur yağdığını inandırırlar ve bunun için asılırlar. Mana, <a href="#kaynak">Kaynak</a>'tan ödünç alınan şeyin adıdır, ve her ödünç bir bağımlılıktır. Cadılar kuyuya ilk gelenlerdendi, çünkü aşağıda bir kez olsun yalan söylemeden fırtına çağırmak istiyorlardı.</p>
+<ul>
+<li id="elementalist"><strong>Elementalist</strong> · <em>Doğa üç dil konuşur.</em>
+<ul>
+<li>Ateş İlah · <em>Kül de bir zaferdir.</em></li>
+<li>Buz İlah · <em>Kış hiç bitmez.</em></li>
+</ul></li>
+<li id="arkanist"><strong>Arkanist</strong> · <em>Her harf bir kapı.</em> Rün çemberleri Antlaşma mühürlerinin kopyalarıdır. Arkanist kapıları okuyabilir, kapatamaz.
+<ul>
+<li>Yıldırım İlah · <em>Gök gürler, o konuşur.</em></li>
+<li>Kozmos İlah · <em>Evren bir nefestir.</em></li>
+</ul></li>
+</ul>
+<h3 id="golge-avcisi-odak">Gölge Avcısı · Odak</h3>
+<p>Ak Dağlar eteklerinin iz sürücüleri ve Pkye'nin Kalemler'inden kaçan birkaç çırak. Odak, külün silemediği tek şeydir: bir izi bırakmamak. Avcı unutmamak için avlanır.</p>
+<ul>
+<li id="kusatma-avcisi"><strong>Kuşatma Avcısı</strong> · <em>Sur da bir hedeftir.</em>
+<ul>
+<li>Rüzgâr İlahı · <em>Gökyüzü onun sadağıdır.</em></li>
+<li>Yırtıcı İlah · <em>Ay doğunca av başlar.</em></li>
+</ul></li>
+<li id="golge-gezgini"><strong>Gölge Gezgini</strong> · <em>Ayak izi bırakmayan ölümdür.</em>
+<ul>
+<li>Hayalet İlah · <em>Ölüm onu ıskaladı.</em> Tek Can'la inip hayalet olan avcıların kendine verdiği ad.</li>
+<li><a href="#golge">Gölge</a> İlah · <em>Işık da bir gün söner.</em></li>
+</ul></li>
+</ul>
+<h3 id="kan-rahibi-ruh">Kan Rahibi · Ruh</h3>
+<p><a href="#sessizlik-kilisesi">Sessizlik Kilisesi</a>'nden kovulmuş rahipler ve Barkot ölü törenlerini bilenler. Ölüleri diriltmezler. Ölülere ne olduklarını hatırlatırlar, ve hatırlatılan şey itaat eder. Ruh, rahibin kendi hatıralarından harcadığı şeydir. İyi bir Kan Rahibi yaşlanınca kendi adını unutur.</p>
+<ul>
+<li id="kan-rahibi"><strong>Kan Rahibi</strong> · <em>Bir yudum daha.</em>
+<ul>
+<li>Vampir İlah · <em>Susuzluk hiç bitmez.</em></li>
+<li>Veba İlah · <em>Çanlar onun için çalar.</em></li>
+</ul></li>
+<li id="olum-buyucusu"><strong>Ölüm Büyücüsü</strong> · <em>Toprak borcunu öder.</em>
+<ul>
+<li>İskelet İlah · <em>Her kemik bir yemin.</em> Kemikten tahtı <a href="#patron-i-mezar-krali-vorh">Vorh</a>'unkine benzer; rahip bunu bilmez.</li>
+<li>Gölge İlah · <em>Boşluk da açtır.</em></li>
+</ul></li>
+</ul>
+<h3 id="demir-arbaletci-barut">Demir Arbaletçi · Barut</h3>
+<p><a href="#pkye-evleri-phkelk-vkarn-tsaex">Tsaex</a> evinin ateşli silah okullarında yetişmiş insanlar. Pkye teknolojisini saklar, ama 1060'ta barut sızdığında arbaletçiler ilk müşteriydi. Kullandıkları barut kuyunun külüyle yapılır. Her atış biraz unutturur; iyi arbaletçi kaç kişi öldürdüğünü bilmez.</p>
+<ul>
+<li id="arbaletci"><strong>Arbaletçi</strong> · <em>Bir atış, bir ölü.</em>
+<ul>
+<li>Mekanik İlah · <em>Tik tak.</em> Kalbi kuyunun ilk eserleri gibi kendini kuran bir saattir.</li>
+<li>Mermi İlah · <em>Her mermi adını bilir.</em></li>
+</ul></li>
+<li id="tuzakci"><strong>Tuzakçı</strong> · <em>Sabır da bir silahtır.</em>
+<ul>
+<li>Yağma İlah · <em>Kilitli kapı yoktur.</em> Bu yolun ilahı kuyunun en tehlikeli sözünü söyler.</li>
+<li>Ateş İlah · <em>Barut asla susmaz.</em></li>
+</ul></li>
+</ul>
+<h3 id="kul-mizrakcisi-odak">Kül Mızrakçısı · Odak</h3>
+<p><a href="#patron-ii-bogulmus-rahibe-ilse">Ilse</a>'nin manastırından sağ çıkan rahibeler ve çömezler. <a href="#kuyunun-otuz-yili-1053-1083">Taşkın Gecesi</a>'nden sonra dua etmeyi bıraktılar ve mızrak tuttular. Sınıfın eski adı, Kül Rahibesi, hâlâ kasabanın ağzındadır. Mızrakçılar Ilse'yi affetmez. Ilse de bunu ister.</p>
+<ul>
+<li id="mizrak-ustasi"><strong>Mızrak Ustası</strong> · <em>Uç asla titremez.</em>
+<ul>
+<li>Rüzgâr İlah · <em>Gök onun yoludur.</em></li>
+<li>Çelik İlah · <em>Çelik dua etmez.</em></li>
+</ul></li>
+<li id="hucumcu"><strong>Hücumcu</strong> · <em>İlk giren, son çıkar.</em>
+<ul>
+<li>Savaş İlah · <em>Zafer onun gölgesidir.</em></li>
+<li>Yıldırım İlah · <em>Gök iki kez vurur.</em></li>
+</ul></li>
+</ul>
+<h3 id="zincir-bekcisi-gerilim">Zincir Bekçisi · Gerilim</h3>
+<p>Ak Dağlar'ın eski şaftlarında, nedenini bilmeden zincir tutan aileler. Babadan oğula, anadan kıza tek bir söz geçer: zinciri gevşetme. Taşıdıkları eşyaların bir kısmına Yedinci Kapı denir ve kimse adın nereden geldiğini bilmez. Gerilim, zincirin ucunda bir şeyin hâlâ çektiği hissidir.</p>
+<ul>
+<li id="paladin"><strong>Paladin</strong> · <em>Işık önden yürür.</em>
+<ul>
+<li>Işık İlah · <em>Şafak hep gelir.</em></li>
+<li>Bariyer İlah · <em>Buradan geçilmez.</em></li>
+</ul></li>
+<li id="surgun"><strong>Sürgün</strong> · <em>Yolu yok, yönü var.</em>
+<ul>
+<li>İnanç İlah · <em>Görmeden bilir.</em></li>
+<li>Adalet İlah · <em>Hüküm verildi.</em></li>
+</ul></li>
+</ul>
+<h3 id="ayna-danscisi-ritim">Ayna Dansçısı · Ritim</h3>
+<p>Ollum'un Toffin dans okullarında yetişmiş insanlar. Toffin derisi renk değiştirir; Ayna Dansçısı bunu bir maskeyle ve iki hilal bıçakla yapar. Bu dans bir algı büyüsüdür: rakip, dansçının nerede olduğunu değil, nerede olduğuna inandığını görür. Yüzeyde bu bir numaradır. Aşağıda yansıma keser.</p>
+<ul>
+<li id="suikastci"><strong>Suikastçı</strong> · <em>Ses yok, iz yok.</em>
+<ul>
+<li>Cam İlah · <em>Kırık cam da keser.</em></li>
+<li>Yansıma İlah · <em>Ayna yalan söylemez.</em></li>
+</ul></li>
+<li id="klon-ustasi"><strong>Klon Ustası</strong> · <em>Hangisi gerçek?</em>
+<ul>
+<li>Gölge İlah · <em>Karanlık da yansır.</em></li>
+<li>Kandırıcı İlah · <em>Şaka sende.</em></li>
+</ul></li>
+</ul>
+</article><article id="fraksiyonlar" class="art" hidden><h2>Fraksiyonlar</h2><figure class="slot" id="g-17"><div><b>Görsel yeri (ChatGPT) · G-17</b><span>Fraksiyon armaları sayfası: Konsey, Phkelk (defter ve kalem), Vkarn, Tsaex, Kapakçılar (beyaz yün), Kafes Loncası, Sessizlik Kilisesi, Kül Vaazcıları, Kaçakçılar.</span></div><figcaption>Fraksiyonların işaretleri · <a href="#p-g-17">ChatGPT istemi</a></figcaption></figure><blockquote>
+<p><em>Biz gideriz, defter kalır.</em> (Pkye sözü)</p>
+</blockquote>
+<p><a href="#kale">Kül Kalesi</a>'nde her fraksiyon kuyudan bir şey ister ve hepsi kuyunun ne olduğunu yanlış bilir. Her birinin yanlışı başka bir yöne doğrudur.</p>
+<h3 id="kul-kalesi-konseyi">Kül Kalesi Konseyi</h3>
+<p id="ne-ister"><strong>Ne ister:</strong> kuyunun açık, kasabanın sessiz, defterin düzgün kalmasını.</p>
+<p>1062'de kuruldu. Beş koltuk: Brorest'in efendisi (Ostrahal'de, borçlarını çevirmekle meşgul, hiç gelmez), liman reisi, değerleyiciler loncasının başı, kafes ustası ve Phkelk evinin kâtibi. Kâtip oy kullanmaz. Oy kullanmasına gerek yoktur. Konsey'in üç defteri vardır: eser payı, kafes sırası, ölüm defteri. Ölüm defterinin 1066 yılına ait sayfası yırtıktır.</p>
+<p id="sirri"><strong>Sırrı:</strong> <a href="#patron-ii-bogulmus-rahibe-ilse">Ilse</a>'yi kilitledi. <a href="#patron-iv-demirci-ana-kethra">Kethra</a>'yı kilitledi. Her seferinde kasabayı kurtardığına inandı ve her seferinde haklıydı. Konsey kötü değildir. Konsey, birinin kapıyı kapatması gerektiğinde elini kaldıran kurumdur.</p>
+<h3 id="pkye-evleri-phkelk-vkarn-tsaex">Pkye evleri: Phkelk, Vkarn, Tsaex</h3>
+<p><strong>Ne ister:</strong> deftere yazılmayı.</p>
+<p>Ostrel'in bildiği Pkye: kırk yıl yaşayan, kendi isteğiyle tükenen, Defter planını yürüten bankacılar. Kül Kalesi'nde üç ev görünür. Phkelk Konsey'in parasını tutar ve ölüm defterini yazar. Vkarn imparatorluğun borcunu tutar ve eser payının yarısı ona akar. Tsaex külü satın alır, barut yapar, 1063'te dökümhaneyi finanse etti ve 1071'de tek satırlık bir mektupla geri çekildi.</p>
+<p><strong>Sırrı:</strong> Pkye külün unutturduğunu bilir. Tsaex'in kül yılları hesabının arkasında ikinci bir hesap vardır: altı ile on yıl arasında Ostrel'in ne kadarını unutacağı. Defter planı bu hesabın cevabıdır. Pkye gidiyor, çünkü dünyanın hatırasını taşıyacak şey bir tür değil, bir kitap olmalı. Kalemler suikastçıları bu yüzden yalnız defterden sayfa koparanları öldürür. 1066 sayfasını koparanın adı hâlâ bilinmez ve Kalemler hâlâ aramaktadır.</p>
+<p>Pkye'nin çelişkisi oyunun en soğuk ironisidir: dünyayı unutturan kuyudan para kazanırlar, ve o parayla unutmaya karşı bir kitap yazarlar.</p>
+<h3 id="kapakcilar">Kapakçılar</h3>
+<p><strong>Ne ister:</strong> kuyunun kapanmasını.</p>
+<p>Başlangıçta korkmuş annelerden, işini kaybeden balıkçılardan ve Ilse'nin hayatta kalan çömezlerinden oluşan bir halk hareketiydi. 1080'den sonra iki yabancı başlarına geçti: Vorr klanından bir Kot ve bir İnn. Kapakçılar rıhtımda çadırlarda yaşar, kafese binenlere beyaz yün ip bağlar ve dönenlerden adını sorar.</p>
+<p><strong>Sırrı:</strong> Vorr'un Kot'u Antlaşma'nın şartını bilir: kapı bir tutucu ister. Kuyu yalnız kapatmakla kapanmaz; kapının arkasında biri kalmalıdır. Kapakçılar oyuncuya yardım eder, onu besler, zincirini kontrol eder. Oyuncunun güçlenmesini isterler. Yeni tutucunun güçlü olması gerekir.</p>
+<h3 id="kafes-loncasi">Kafes Loncası</h3>
+<p><strong>Ne ister:</strong> sıranın işlemesini.</p>
+<p>Irgatçılar, taşıyıcılar, zincir ustaları ve kayda geçmeyen rehberler. Kuyunun en eski ve en batıl insanlarıdır. Irgat çevrilirken şarkı söylemezler, çünkü 1056'da şarkı söyleyen bir ekibin kafesi boş geldi. Güvenli odaların duvarlarına tebeşirle ad yazma geleneği onlarındır. Sigvald'ın işaretlerini ilk okuyan da onlardı: üç çizgi ve bir halka, her biri bir sonraki merdiveni gösterir.</p>
+<h3 id="sessizlik-kilisesi">Sessizlik Kilisesi</h3>
+<p><strong>Ne ister:</strong> susmayı.</p>
+<p>Kül Kalesi'nde kilisenin bugün yalnızca yıkık manastırı ve bir bekçi rahibi vardır. Ostrahal'de Başrahip Anselm ve kilisenin bütün ağırlığı durur. Kilise kuyu hakkında resmen hiçbir şey söylemedi. Resmen hiçbir şey söylememek, kilisenin en eski dilidir.</p>
+<p><strong>Sırrı:</strong> bozkır kazısı beş yüz yıldır sürüyor ve kuyu o kazının dibine yukarıdan açıldı. Rahibe Corva'nın bildiği kesindir.</p>
+<h3 id="kul-vaazcilari">Kül Vaazcıları</h3>
+<p><strong>Ne ister:</strong> unutmayı.</p>
+<p><a href="#patron-v-kul-piskoposu-aurel">Aurel</a>'in yukarıdaki küçük cemaati. Kimse sayılarını bilmez, çünkü üyeleri birbirini unutur. Kapı eşiklerine bir avuç kül bırakırlar ve sabah külü süpüren ev sahibi, o gece gördüğü rüyayı hatırlamaz. Gözcü <a href="#gozcu-aldis">Aldis</a> yirmi dört yıldır bu cemaatin tek bilinen üyesidir ve bunu yalnız kendisi bilmez.</p>
+<h3 id="kacakcilar-ve-toffin">Kaçakçılar ve Toffin</h3>
+<p><strong>Ne ister:</strong> pay vermeden çıkarmayı.</p>
+<p>Kaçakçı Vesla'nın iskelesi ve gece gelen Toffin gemileri. Ollum'un korsanları, Gessul'ün bayrağı altında, kuyunun eserlerini Sessiz Kıyı'nın ötesine taşır. <a href="#boguk-katakomblar-katlar-51-100">Boğuk Katakomblar</a>'ın denize açılan çatlaklarını ilk bulan onlardır ve Midye Kral Ottar onların kayıp kaptanıdır. Gessul'ün ganimeti hakkında rıhtımda tek bir söz dolaşır: yaşlı korsan, denizden çıkan sıcak bir demir parçasını gömülmek üzere sandığına koymuş.</p>
+<h3 id="imparatorluk">İmparatorluk</h3>
+<p><strong>Ne ister:</strong> borcu ödemeyi. Bir de, kimsenin bilmediği bir şeyi.</p>
+<p>Ostrahal uzaktır ve kuyuyu bir gelir kalemi olarak bilir. Ama VII. Osric Aschen yirmi iki yaşındadır, kekeler ve arşivlerde okur. Kayıp Antlaşma metnini arıyor. Oyunun başında Konsey'e imzasız bir istek ulaşır: Kemik Kâtip Orrin'in elindeki parça kimin eline geçerse, Ostrahal'e gönderilecektir. İsteğin mührü tahtın değil, arşivin mührüdür.</p>
+</article><article id="karakterler" class="art" hidden><h2>Karakterler</h2><blockquote>
+<p><em>Dönen hikâyeyi anlatır. Anlatan da kahraman olur. Kuyu adaletsiz değil, hikâye adaletsiz.</em> (Handa duyulan)</p>
+</blockquote>
+<p>Her karakterin bir <strong>yüzü</strong> (kasabanın bildiği), bir <strong>sırrı</strong> (oyunun açtığı) ve kimilerinin bir <strong>dibi</strong> (yalnız ipucu) vardır.</p>
+<h3 id="rihtimda-ve-kasabada">Rıhtımda ve kasabada</h3>
+<p id="rehber-thyra"><strong>Rehber Thyra.</strong> <em>Yüzü:</em> gemileri karşılar, kaleye çıkan yolu gösterir, kararı yolcuya bırakır. Ağabeyinden kalan bir kalkan taşır. <em>Sırrı:</em><span class="spoil"> ağabeyi Hakon, 1060'ta Büyük Kapak'ın altında Ulfar'la birlikte kalan kapak muhafızlarından biridir. Thyra denizi bir daha geçmez, çünkü her geçişte ağabeyinin yüzünden bir çizgi eksik çıkar. </span></p><figure class="slot" id="g-18"><div><b>Görsel yeri (ChatGPT) · G-18</b><span>Rehber Thyra: rıhtımda, ağabeyinden kalan kalkanı sırtında, gemileri karşılayan kadın.</span></div><figcaption>Rehber Thyra · <a href="#p-g-18">ChatGPT istemi</a></figcaption></figure>
+<blockquote>
+<p><em>Kalkanı taşıyorum, çünkü yüzünü artık taşıyamıyorum.</em></p>
+</blockquote>
+<p id="demirci-aldrek"><strong>Demirci Aldrek.</strong> <em>Yüzü:</em> kasabanın ustası, ilk uğrak. Mahzen kapısını üç kez mühürlediğini söyler. <em>Sırrı:</em><span class="spoil"> 1053'te matkabın ucunu döven çırak odur; damgasında gençlik adı yazar, Ozan. 1060'ta Büyük Kapak'ı dövdü. 1063'te <a href="#patron-iv-demirci-ana-kethra">Kethra</a>'ya çırak girdi, 1071'de ocağın kapısını ustası içerideyken kapattı. Kapıyı açan da kapatan da odur. </span></p><figure class="slot" id="g-19"><div><b>Görsel yeri (ChatGPT) · G-19</b><span>Demirci Aldrek: örsünün başında, çekicinde eski bir &#x27;Ozan&#x27; damgası olan, elleri yanık yaşlı usta.</span></div><figcaption>Demirci Aldrek · <a href="#p-g-19">ChatGPT istemi</a></figcaption></figure>
+<blockquote>
+<p><em>Kuyunun önce neyi aldığını ona sor, ne verdiğini değil.</em> (Thyra, Aldrek'i anlatırken)</p>
+</blockquote>
+<p id="gozcu-aldis"><strong>Gözcü Aldis.</strong> <em>Yüzü:</em> kafes sırasının ve havanın bekçisi; kasabanın en dürüst adamı sayılır. <em>Sırrı:</em><span class="spoil"> 1056'da şarkı söyleyen ekibin kafesi boş geldiğinde kızı o kafesteydi. 1059'da kuyudan A. imzalı bir mektup aldı: unutmanı sağlayabilirim. O günden beri <a href="#patron-v-kul-piskoposu-aurel">Aurel</a>'in elidir. <a href="#patron-ii-bogulmus-rahibe-ilse">Ilse</a>'nin kilidini o işaretledi, 1074'te fırtınayı o saydı. Kızını hâlâ unutamadı. </span></p>
+<p id="kahin-sigrun"><strong>Kâhin Sigrun.</strong> <em>Yüzü:</em> <a href="#kul-mahzeni-katlar-1-50-kulun-on-muhru">Külün On Mührü</a>'nü sayan, görevi veren kadın. Her şeyi iki kez yazar. <em>Sırrı:</em><span class="spoil"> Sigvald'ın kız kardeşidir. Ağabeyi döndüğünde onu tanımadı, ağabeyi de onu tanımadı. Mühürlerin sayısını Sigvald'ın döndüğü gece uykusunda saydığı sayılardan çıkardı. </span></p>
+<p id="hanci-brann"><strong>Hancı Brann.</strong> <em>Yüzü:</em> kasabanın kulak verdiği masa. Lambaları mavi camlıdır. <em>Sırrı:</em><span class="spoil"> lambaları babası değiştirdi, çünkü köşedeki adamın gölgesi ışığa doğru düşüyordu. Mavi ışıkta düşmüyor. Brann bir müşterinin adını üçüncü gelişinde yeniden sorar.</span></p>
+<p id="kosedeki-adam-sig"><strong>Köşedeki adam, Sig.</strong> <em>Yüzü:</em> on altı yıldır hanın köşesinde oturan, Sigvald olduğu söylenen adam. <em>Sırrı:</em><span class="spoil"> kendisi de bilmez. "Ben kalanım" der, "Sigvald çıktı, öldü. Ben onun kalan yarısıyım." Bir mektup Sigvald'ın güneyde öldüğünü söyler; imzasız, mavi mürekkeple. </span><em>Dibi:</em><span class="spoil dx"> yarısı aşağıda kaldı. Otuz yedinci kattaki kampın duvarında aynı el yazısıyla "kırk gün" yazılıdır, ama yazı tazedir.</span></p><figure class="slot" id="g-20"><div><b>Görsel yeri (ChatGPT) · G-20</b><span>Hanın köşesindeki adam: mavi camlı lambaların altında oturan Sig; gölgesi ışığa doğru düşüyor.</span></div><figcaption>Köşedeki adam · <a href="#p-g-20">ChatGPT istemi</a></figcaption></figure>
+<p id="brenna-nin-kizi"><strong>Brenna'nın kızı.</strong> <em>Yüzü:</em> oyunun başından bir gün önce kafesten çıkan genç bir kadın. Brenna'nın yaşında, Brenna'nın gözleriyle. Konuşmaz. <em>Sırrı:</em><span class="spoil"> Brenna'nın bir kızı olup olmadığı kasabada tartışmalıdır. </span><em>Dibi:</em><span class="spoil dx"> Gölge'nin sesi her muhafız düştüğünde biraz daha bu kızın sesine benzer.</span></p>
+<p id="kumarbaz-ziska"><strong>Kumarbaz Ziska.</strong> <em>Yüzü:</em> kasabanın bahis defterini tutan. <em>Sırrı:</em><span class="spoil"> babasının defterinde 1067'den kalma bir satır: "Sigvald: kırk gün. Döner." Bahsi kazananın adı silinmiştir.</span></p>
+<p id="simyaci-wenna"><strong>Simyacı Wenna.</strong> <em>Yüzü:</em> iksirler, kül arıtma, kafesçilere tuz pastilleri. <em>Sırrı:</em><span class="spoil"> tuz külün unutturduğunu yavaşlatır. Wenna bunu bir Toffin'den öğrendi ve bunun kimsenin tam bilmediği Tuz Barışı'yla bir ilgisi olduğundan şüphelenir. </span></p>
+<p id="okultist-morwen"><strong>Okültist Morwen.</strong> <em>Yüzü:</em> fal, kül okuma, eski oymaların kopyaları. <em>Sırrı:</em><span class="spoil"> Taş Merdiven oymasının bir kopyası Morwen'in duvarında asılıdır. Yedi eli o saydı. Kimsenin çalmadığı çanın saatlerini yazar ve bir düzen arar.</span></p>
+<p id="seyis-halvard"><strong>Seyis Halvard.</strong> <em>Yüzü:</em> binekleri tutar: Kül Atı, Kemik Kurdu, Gölge Aygırı. <em>Sırrı:</em><span class="spoil"> bu hayvanların hiçbiri yukarıda doğmadı. Halvard onları aşağıdan çıkan kafeslerden satın alır ve hiçbirinin gölgesi yoktur.</span></p>
+<p id="kayikci-bjorn-ve-kacakci-vesla"><strong>Kayıkçı Bjorn ve Kaçakçı Vesla.</strong> Biri her ay rıhtıma bir bakır bırakır, Sessiz Kayıkçı için. Öteki o bakırı her ay alır ve bir kez olsun harcamaz.</p>
+<h3 id="yeni-gelenler">Yeni gelenler</h3>
+<p id="vorr-un-kot-u"><strong>Vorr'un Kot'u.</strong> <a href="#kapakcilar">Kapakçılar</a>ın başı. Klanının meclisindeki boş yerin kimin için olduğunu bilen tek kişi. <a href="#patron-i-mezar-krali-vorh">Vorh</a>'u eve götürmeye geldi ve bunun ne demek olduğunu bilerek geldi: kapı bir tutucu ister, Vorh çıkarsa yerine biri girer. </p>
+<p id="sennu-kapakcilarin-inn-i"><strong>Sennu, Kapakçıların İnn'i.</strong> Yük ölçeğinde dokuz taşıyan bir İnn. Kuyunun ağzında durup <a href="#kaynak">Kaynak</a>'ın acısını dinler. Merhamet yasasına göre oyuncuya yük verir değil, yükünü söyler. <a href="#patron-iii-kok-ana-verdra">Verdra</a> düştüğü gece ağlayan odur. </p>
+<p id="katip-ylth"><strong>Kâtip Ylth.</strong> <a href="#pkye-evleri-phkelk-vkarn-tsaex">Phkelk</a> evinin <a href="#kul-kalesi-konseyi">Konsey</a>'deki kâtibi. Otuz bir yaşında, yani yaşlı. Ölüm defterinin yırtık 1066 sayfasını Kalemler'e bildiren odur. Oyuncuya hiç yalan söylemez ve hiçbir şeyi tamamen söylemez. </p>
+<h3 id="mahzende">Mahzende</h3>
+<p id="golge"><strong>Gölge.</strong> Her bölümün ortasında konuşan ses. Kasabanın suçlarını tek tek sayar ve oyuncuyu hiç suçlamaz. <em>Dibi:</em><span class="spoil dx"> Brenna'dır. 1067'de kendi isteğiyle kaldı ve Sigvald'a "sen anlat" dedi. Sigvald anlatmadı. Gölge, anlatılmayan hikâyeyi anlatır. Adı oyunda hiç söylenmez.</span></p>
+<p id="ruh-yoldaslari"><strong>Ruh Yoldaşları.</strong> Yirmi beşinci katlarda inişe katılan ölüler. Kim olduklarını hatırlamazlar, ama oyuncuyu bir yerden tanıdıklarını söylerler.</p>
+<p id="sigvald-in-isaretleri"><strong>Sigvald'ın işaretleri.</strong> Üç çizgi ve bir halka. Her biri bir sonraki merdiveni gösterir. Yirmi dördüncü katta işaretin üstüne küçük bir el izi basılmıştır ve kasaba onun Brenna'nın eli olduğunu söyler.</p>
+<h3 id="ostrel-den-sahne-disinda">Ostrel'den, sahne dışında</h3>
+<ul>
+<li id="vii-osric-aschen"><strong>VII. Osric Aschen:</strong> arşivde Antlaşma'yı arıyor; Orrin'in parçasını istiyor.</li>
+<li id="basrahip-anselm-ve-rahibe-corva"><strong>Başrahip Anselm ve Rahibe Corva:</strong> kilisenin susan ağzı ve onu dinleyen kulağı.</li>
+<li id="vellanne"><strong>Vellanne:</strong> sarayda Kaynak sırrını sızdıran Kefty dedikodusunun kaynağı olabilir.</li>
+<li id="gessul"><strong>Gessul:</strong> Ollum'un yaşlı korsanı; Ottar onun kaptanıydı, ganimeti onun sandığındadır.</li>
+</ul>
+</article><article id="gizemler" class="art" hidden><h2>Gizemler ve ekilmiş ipuçları</h2><figure class="slot" id="g-21"><div><b>Görsel yeri (ChatGPT) · G-21</b><span>Sigvald&#x27;ın işareti: taşa kazınmış üç çizgi ve bir halka; üstünde küçük bir el izi.</span></div><figcaption>Üç çizgi ve bir halka · <a href="#p-g-21">ChatGPT istemi</a></figcaption></figure><blockquote>
+<p><em>Gizli gerçekler ancak kazanılarak açılır.</em></p>
+</blockquote>
+<h3 id="ekme-kurali">Ekme kuralı</h3>
+<p>Her gizem açılmadan önce en az üç ipucu ekilir: biri kasabada, biri mahzende, biri bir eşyanın üstünde. İpuçları birbirini doğrulamaz, yalnız aynı yöne bakar. Cevap geldiğinde oyuncu şaşırmamalı, "tabii ya" demelidir. Dip katmandaki gizemlerin cevabı hiç gelmez; ipuçları yeterince biriktiğinde oyuncu kendi cevabını kurar.</p>
+<h3 id="gizemler-2">Gizemler</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Gizem</th>
+<th>Ekilen ipuçları</th>
+<th>Cevap</th>
+<th>Katman</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kapıyı ilk kim açtı?</td>
+<td><a href="#rehber-thyra">Thyra</a>: "neyi aldığını sor, ne verdiğini değil." <a href="#demirci-aldrek">Aldrek</a>'in "üç kez" mühürlemesi. Eşyalarda Ozan damgası.</td>
+<td>Aldrek, matkabın ucuyla. Ve herkes, birer parça.</td>
+<td>Derinlik, 25. kat</td>
+</tr>
+<tr class="even">
+<td><a href="#patron-i-mezar-krali-vorh">Vorh</a> neyi tutuyor?</td>
+<td><a href="#golge">Gölge</a>: "Kapıyı tutuyor." Vorr klanının boş koltuğu. <a href="#okultist-morwen">Morwen</a>'in duvarındaki oyma kopyası.</td>
+<td>Antlaşma'nın mühürlediği kapı.</td>
+<td>Derinlik, 50. kat</td>
+</tr>
+<tr class="odd">
+<td>Kül nedir?</td>
+<td><a href="#hanci-brann">Brann</a> adları yeniden sorar. <a href="#kahin-sigrun">Sigrun</a> her şeyi iki kez yazar. Thyra denizi geçmez. Vorh: "Ben unuttum."</td>
+<td>Unutuş. Yanan <a href="#kaynak">Kaynak</a>'ın hatıra taşıyan artığı.</td>
+<td>Derinlik, 250. kat</td>
+</tr>
+<tr class="even">
+<td><a href="#patron-ii-bogulmus-rahibe-ilse">Ilse</a>'yi kim kilitledi?</td>
+<td>Ölüm defterinde yırtık 1066 sayfası. <a href="#gozcu-aldis">Aldis</a> katakomb kapısının önünden geçmez. Mızrakçılar <a href="#kul-kalesi-konseyi">Konsey</a>'e selam vermez.</td>
+<td>Konsey. Kilidin altında Aldis'in işareti.</td>
+<td>Derinlik, 75. kat</td>
+</tr>
+<tr class="odd">
+<td>Aldis kime çalışıyor?</td>
+<td>Aldis'in masasında tek harfli bir mühür. Eşiklerde kül. 1074'te kaybolan yedi gün.</td>
+<td><a href="#patron-v-kul-piskoposu-aurel">Aurel</a>'e. Unutmak için.</td>
+<td>Derinlik, 225. kat</td>
+</tr>
+<tr class="even">
+<td><a href="#kapakcilar">Kapakçılar</a> neden yardım ediyor?</td>
+<td>Zinciri her inişte kontrol ederler. Vorr'un Kot'u oyuncunun adını iki kez sorar. Beyaz yün ip.</td>
+<td>Antlaşma yeni bir tutucu ister.</td>
+<td>Derinlik, 125. kat</td>
+</tr>
+<tr class="odd">
+<td><a href="#kemik-katedrali-katlar-201-250">Kemik Katedrali</a> nereden geldi?</td>
+<td>200. kattan sonra bozkır kumu. Kansız Bahçıvan Tova acı bilmez. Duvarlarda kilisenin çocuk adları.</td>
+<td>Kilisenin beş yüz yıllık bozkır kazısı.</td>
+<td>Derinlik, 201. kat</td>
+</tr>
+<tr class="even">
+<td>Kimsenin çalmadığı çan</td>
+<td>Morwen çanın saatlerini yazar. Toffin denizciler suyun altından çan duyar.</td>
+<td>Boğulmuş Çan Tora, manastırın çanı.</td>
+<td>Derinlik, 55. kat</td>
+</tr>
+<tr class="odd">
+<td>Hanın köşesindeki adam kim?</td>
+<td>Gölgesi ışığa doğru düşer. Mavi lambalar. Mavi mürekkepli mektup. 37. katta taze bir yazı.</td>
+<td>Söylenmez. Bir yarısı aşağıda kaldı.</td>
+<td>Dip</td>
+</tr>
+<tr class="even">
+<td>Gölge kim?</td>
+<td>24. kattaki küçük el izi. Brenna'nın kızının sesi. "Sen anlat."</td>
+<td>Söylenmez. Brenna.</td>
+<td>Dip</td>
+</tr>
+<tr class="odd">
+<td>Brenna'nın kızı</td>
+<td>Brenna'nın yaşında. Konuşmaz. Kafesten çıktığı gün <a href="#iki-kul">Kara Yağış</a> başladı.</td>
+<td>Söylenmez.</td>
+<td>Dip</td>
+</tr>
+<tr class="even">
+<td>Yedinci</td>
+<td>Oymada yedi el. İnn ve Kot'un "kardeş" sözü. "Kül Tanrısı" adı. <a href="#patron-iii-kok-ana-verdra">Verdra</a>'nın karnı. Mihrabın arkasındaki kazılmamış kapı.</td>
+<td>Söylenmez. Kaynak'ı fazla içenin sonu.</td>
+<td>Dip</td>
+</tr>
+<tr class="odd">
+<td>Sessiz Olan neden susar?</td>
+<td>Cevapsız dua kabul sayılır. Aurel: "susmak kapıyı kapalı tutmaktır." Kemik orgun tek notası.</td>
+<td>Söylenmez.</td>
+<td>Dip</td>
+</tr>
+<tr class="even">
+<td>Matkabın ucu nerede?</td>
+<td>Gessul'ün sandığı. Denizden çıkan sıcak demir. Midye Kral Ottar'ın tahtında bir oyuk.</td>
+<td>Söylenmez.</td>
+<td>Dip</td>
+</tr>
+<tr class="odd">
+<td>Osric ne arıyor?</td>
+<td>Arşiv mührü. Orrin'in elindeki parça.</td>
+<td>Kayıp Antlaşma metni.</td>
+<td>Sezon II</td>
+</tr>
+</tbody>
+</table>
+<h3 id="kucuk-ipuclari-bahcesi">Küçük ipuçları bahçesi</h3>
+<p>Oyunun her yerine serpilecek, tek başına hiçbir şey söylemeyen ayrıntılar:</p>
+<ul>
+<li>Güvenli odalardaki tebeşir adlarının bazıları oyuncunun kendi el yazısıyla yazılmıştır.</li>
+<li>Kafesçiler zinciri sayarken hep bir halka eksik sayar ve düzeltmez.</li>
+<li>Kül çeliğinden bir yüzük takılınca sahibi bir ninninin üçüncü dizesini hatırlar, çıkarınca unutur.</li>
+<li>Pkye kâtiplerin kalemleri hiç kül değmemiş bir mürekkeple yazar. Mürekkebin içinde tuz vardır.</li>
+<li>Vorh'un tahtının arkasında altı çivi ve bir çivi deliği vardır.</li>
+<li>Kemik Katedrali'nin mezmurlarının hepsi "ve" ile biter.</li>
+<li>Oyunun hiçbir yerinde göğü gösteren bir pencere yoktur. Son sahnenin ilk görüntüsü göktür.</li>
+</ul>
+</article><article id="anlati" class="art" hidden><h2>Anlatı yayı: beş perde ve son</h2><details class="gate"><summary>Hikâyenin sonunu oku. Oynamadıysan sürprizi bozar.</summary><blockquote>
+<p><em>Hatırlamak ağırdır. Unutmak yakar.</em></p>
+</blockquote>
+<h3 id="omurga">Omurga</h3>
+<p>Bir sürgün, kül yağan bir kasabaya gemiyle gelir ve neden sürüldüğünü tam hatırlamaz. Kasaba ona kuyunun bir zenginlik olduğunu söyler. Mahzen ona kuyunun bir kapı olduğunu söyler. Her bölümde kasabanın unuttuğu bir suç geri gelir, ve her suç kapının bir parçasını açmış bir elin hikâyesidir. Oyuncu, bin yıldır kapıyı tutanı öldürerek başlar ve kapıyı kimin tutacağı sorusunu çözerek bitirir. Cevap bir kişi değil, bir eylemdir: <strong>hatırlamak.</strong></p>
+<p>Büyük soru: <em>Şimdi kim tutacak?</em> (<a href="#patron-i-mezar-krali-vorh">Vorh</a>, 50. kat)<br />
+Büyük yanılgı: unutmak mühürler. (Antlaşma, kilise, <a href="#patron-v-kul-piskoposu-aurel">Aurel</a>)<br />
+Büyük gerçek: unutmak ateşe odun taşır. (Son)</p>
+<h3 id="prolog-gemi-ve-kapi">Prolog · Gemi ve kapı</h3>
+<p>Geminin ambarında uyanış. <a href="#rehber-thyra">Thyra</a>: "Uyandın mı? Haydi, güverteye gel." Suda kül. Kuyunun ve dönenlerin öyküsü. Thyra ağabeyinden kalan kalkanı anlatır ama ağabeyinin adını söylemez. Rıhtım, <a href="#demirci-aldrek">Aldrek</a>'in örsü, yolun yukarısında kale. <a href="#iki-kul">Kara Yağış</a>'ın üçüncü günü. Kale düşmek üzere, mahzenler uyanıyor. İlk çürümüş, ilk dev, ilk kapı ve <a href="#kapi-bekcisi-hask">Hask</a>.</p>
+<blockquote>
+<p><em>Hoş geldin, sürgün. Burada nefes alabilirsin… şimdilik.</em><br />
+<em>Kapı içeriden açılır, evlat.</em></p>
+</blockquote>
+<h3 id="perde-i-kul-mahzeni-kapi-calindi">Perde I · Kül Mahzeni · "Kapı çalındı"</h3>
+<ul>
+<li id="acilis"><strong>Açılış:</strong> külün ilk yağışının hikâyesi. Aldrek: "O kapıyı ben mühürledim. Üç kez." <a href="#kahin-sigrun">Sigrun</a> on mührü sayar. Oyuncu Sigvald'ın işaretlerini izler.</li>
+<li id="orta-25-kat"><strong>Orta (25. kat):</strong> Ulfar düşer. <a href="#golge">Gölge</a> ilk kez konuşur: "Vorh tahtını korumuyor. Kapıyı tutuyor." Küllerde Ozan'ın damgası. Kapıyı ilk açan oydu.</li>
+<li id="patron"><strong>Patron:</strong> Vorh. "Yukarıda hâlâ yağmur yağıyor mu?"</li>
+<li id="kapanis"><strong>Kapanış:</strong> taht boşalır, kül durmaz. Aşağıdan boğuk bir çan. Yukarıda Vorr'un Kot'u ilk kez ağlar ve neden ağladığını söylemez.</li>
+<li id="oyuncunun-ogrendigi"><strong>Oyuncunun öğrendiği:</strong> kuyu bir delik değil, bir kapıdır. Ve o kapıyı kendisi açmıştır.</li>
+</ul>
+<blockquote>
+<p><em>Kuyu kazılmadı. Kapı çalındı.</em></p>
+</blockquote>
+<h3 id="perde-ii-boguk-katakomblar-su-yetmedi">Perde II · Boğuk Katakomblar · "Su yetmedi"</h3>
+<ul>
+<li><strong>Açılış:</strong> kazancıların ateşi söndürmek için suyu saldığı yer. <a href="#patron-ii-bogulmus-rahibe-ilse">Ilse</a>'nin sesi: "Ateşi boğmak için kardeşlerimi boğdum." Batık Kürsü'de Edvar'ın vaazının kalıntısı: Aurel'in adı ilk kez, suya batmış bir duvar yazısı olarak geçer.</li>
+<li id="orta-75-kat"><strong>Orta (75. kat):</strong> Sölve düşer. "Kasaban ona ne yaptı, biliyor musun? Kapıları üstüne kilitledi." Kilidin altında <a href="#gozcu-aldis">Aldis</a>'in işareti.</li>
+<li><strong>Patron:</strong> Ilse. "Islak taşa basma. Ağlayan biziz."</li>
+<li><strong>Kapanış:</strong> "Su beni affetti. Sen etme." Dip kızıl ışıkla yanar. Yukarıda Mızrakçılar oyuncuya ilk kez selam verir.</li>
+<li><strong>Oyuncunun öğrendiği:</strong> kasaba masum değildir. Affetmek de bir unutmaktır.</li>
+</ul>
+<h3 id="perde-iii-solgun-orman-kardes-yeni">Perde III · Solgun Orman · "Kardeş"</h3>
+<ul>
+<li><strong>Açılış:</strong> katakombun dibindeki kızıl ışık, köklerin arasından sızan <a href="#kaynak">Kaynak</a>'ın ışığı çıkar. Renksiz bir orman. <a href="#sennu-kapakcilarin-inn-i">Sennu</a> yukarıda ilk kez konuşur: "Aşağıda biri kanıyor."</li>
+<li id="orta-125-kat"><strong>Orta (125. kat):</strong> Derin Sefer kampı. Ansgar düşer. Gölge: "<a href="#kapakcilar">Kapakçılar</a> seni kuyuyu kapatmak için yollamadı. Kapının arkasında kalman için yolladı."</li>
+<li><strong>Patron:</strong> <a href="#patron-iii-kok-ana-verdra">Verdra</a>. "Karnımdaki, senin de kardeşin."</li>
+<li><strong>Kapanış:</strong> "Doğmayan da büyür. Yalnız içeriye doğru." Kaynak'ın akışı yavaşlar. Sennu bütün gece ağlar. Kasaba ilk kez bir gece boyunca külsüz uyur ve bunun neye mal olduğunu bilmez.</li>
+<li><strong>Oyuncunun öğrendiği:</strong> kurtarmak da öldürmektir. Kapakçılar da masum değildir.</li>
+</ul>
+<h3 id="perde-iv-kizil-dokumhane-senin-de-icinde-kul-var">Perde IV · Kızıl Dökümhane · "Senin de içinde kül var"</h3>
+<ul>
+<li><strong>Açılış:</strong> külün eritildiği yer. Aldrek: "Ben de burada çıraktım. Bilmiyordum demeyeceğim."</li>
+<li id="orta-175-kat"><strong>Orta (175. kat):</strong> Torvik düşer. Aldrek'in çekici. "Kuşandığın zırhın her halkası bir yakarıştan. Kasaba seni bunun için gönderdi: ocağı yeniden yakman için."</li>
+<li><strong>Patron:</strong> <a href="#patron-iv-demirci-ana-kethra">Kethra</a>. "Gel evlat. Senin de içinde biraz kül var. Hepimizin var."</li>
+<li><strong>Kapanış:</strong> "Ocağı söndürebilirsin. Ama yaktığı şeyi geri getiremezsin." Örsün altında kemikten bir merdiven. Yukarıda kasabanın kül çeliği soğur; Aldrek dökümhaneden çıktığından beri ilk kez dövmeyi bırakır.</li>
+<li><strong>Oyuncunun öğrendiği:</strong> kasabanın zenginliği, satılmış hatıralardır. Ve oyuncu onları giyiyordur.</li>
+</ul>
+<h3 id="perde-v-kemik-katedrali-hatirlamak-mi">Perde V · Kemik Katedrali · "Hatırlamak mı?"</h3>
+<ul>
+<li><strong>Açılış:</strong> Kül'ün ilk vaazının verildiği yer. Aurel: "Sizi korkutmak istemedim. Hatırlatmak istedim."</li>
+<li id="orta-225-kat"><strong>Orta (225. kat):</strong> Torsten düşer. "Aldis bozkırda fırtınayı saydı: yedi gün, yedi gece. Aurel'in emriyle." "Herkes bir parça kapıyı açtı. Kimse tamamını değil. Asıl soru şu: kim kapatacak?"</li>
+<li><strong>Patron:</strong> Aurel. "Son kez soruyorum: hatırlamak mı istiyorsun, yoksa yeniden unutmak mı?" Oyuncunun cevabı savaştır. Savaşmak, unutmayı reddetmektir.</li>
+<li><strong>Kapanış:</strong> "Ateş sönüyor… ve ben hatırlıyorum. Hepsini. Ne kadar ağırmış."</li>
+</ul>
+<h3 id="son-gercek-yagmur">Son · Gerçek yağmur</h3><figure class="slot" id="g-22"><div><b>Görsel yeri (ChatGPT) · G-22</b><span>Son: Kül Kalesi&#x27;ne ilk kez gerçek yağmur yağıyor; ıslak taşlar, gökyüzüne bakan insanlar.</span></div><figcaption>Gerçek yağmur · <a href="#p-g-22">ChatGPT istemi</a></figcaption></figure>
+<p>Aurel hatırladığı anda ateş söner. Kapıyı bin yıl bir el tuttu; şimdi bir hafıza tutar. Aurel mihrabın önünde kalır, unuttuğu her şeyi birer birer hatırlayarak. Kapı o hatırladıkça kapalı kalır.</p>
+<p>Yukarıda kül yağmuru durur. Kasabada ilk kez gerçek bir yağmur yağar. Taşlar ıslaktır. Bu kez kimsenin gözyaşı değildir.</p>
+<p>Sonra küçük şeyler olur. <a href="#hanci-brann">Brann</a> bir müşterinin adını ikinci kez sormaz. Sigrun bir sayfayı tek kez yazar. Aldis <a href="#kul-kalesi-konseyi">Konsey</a> Evi'ne yürür ve yırtık 1066 sayfasını kendi el yazısıyla yeniden yazar. Thyra bir gemiye bakar, binmez. Hanın köşesindeki adamın gölgesi, mavi lambaların altında, ilk kez doğru yöne düşer.</p>
+<blockquote>
+<p><em>Kapıyı tutan el değildi. Hafızaydı.</em></p>
+</blockquote>
+<h3 id="sonun-siniri-ve-sezon-ii">Sonun sınırı ve Sezon II</h3>
+<p><a href="#kale">Kül Kalesi</a>'nde kül durdu. Ostrel'de durmadı. Doğunun ötesindeki ateş dağının soğuk külü bütün imparatorluğa yağmaya devam ediyor ve imparatorluk unutmaya devam ediyor. Açık kalan kancalar:</p>
+<ul>
+<li>Aurel ölümlüdür. O öldüğünde kim hatırlayacak?</li>
+<li>Orrin'in parçası Ostrahal'e gidecek mi? Osric okursa ne olur?</li>
+<li>Mihrabın arkasındaki kazılmamış kapı. Kimse kazmadı, ama kapının öbür yüzünde kül yoktur.</li>
+<li>Güvenli odalardaki tebeşir adlarının bazıları oyuncunun el yazısıyla. Sürgün neyi unuttu?</li>
+<li>Brenna'nın kızı ilk kez konuşur. Tek bir kelime: "Kırk."</li>
+</ul>
+</details></article>
+<section id="gorseller" class="art" hidden>
+<h2>Görsel yerleri ve ChatGPT istemleri</h2>
+<p>Vikideki her kesikli çerçeve, artbook için bir görselin yeridir. Aşağıdaki istemler aynı sırayla o yerlere karşılık gelir. Hepsi aynı palette çalışır: kül grisi, kor kırmızısı ve kemik beyazı, yazısız.</p>
+<ol class="pr"><li id="p-g-01"><div class="ph"><b>G-01 · Kül Kalesi, Kara Yağış&#x27;ın üçüncü günü</b><button type="button" class="cp" data-i="0">Kopyala</button></div><p>Geniş açılı fantastik manzara konsept sanatı. Karlı dağların denize dik indiği dar bir koyun üstündeki kayalıkta eski bir taş kale. Kalenin çevresinde dört halka halinde büyümüş kalabalık, çarpık bir kasaba: ortada meydan, en dışta rıhtım ve gemiler. Meydanın ortasında demir kafesli büyük bir kuyu ağzı, içinden sıcak, titreyen bir nefes yükseliyor. Gökten yoğun, gri bir kül yağıyor, deniz gri akıyor. Akşam, tek yönden alçak ve soğuk ışık. Karanlık, ressamsı dijital boyama; kül grisi, kor kırmızısı ve kemik beyazı palet; düşük doygunluk. Yazı, logo ve filigran yok. 16:9.</p><a href="#g-01">Yerini gör</a></li><li id="p-g-02"><div class="ph"><b>G-02 · Meydan, kafes ve ırgat</b><button type="button" class="cp" data-i="1">Kopyala</button></div><p>Karanlık fantastik konsept sanatı, göz hizasından. Taş bir meydanın ortasında kocaman yuvarlak bir kuyu ağzı. Ağzın kenarında çatlamış dev bir dökme demir kapağın parçaları. Üstünde zincire asılı, insan boyunda demir bir kafes. Dört kambur adam ağır bir ahşap ırgatı çeviriyor, ağızları kapalı. Taşlarda ince kül tabakası, kuyunun çevresinde kül erimiş ve taş ılık görünüyor. Mavi camlı lambalar uzakta. Kül grisi, kor kırmızısı, kemik beyazı palet. Yazı yok. 3:2.</p><a href="#g-02">Yerini gör</a></li><li id="p-g-03"><div class="ph"><b>G-03 · Sıcak kül ve soğuk kül</b><button type="button" class="cp" data-i="2">Kopyala</button></div><p>Yakın plan, dramatik ışıkla bir çocuğun açık avucu. Avucun bir yarısında içten hafif kor gibi parlayan, sıcak, ince bir kül; öbür yarısında soğuk, mat, gri bir kül. Arka planda bulanık bir kasaba ve gökten yağan kül. Sessiz, hüzünlü atmosfer. Ressamsı dijital boyama, düşük doygunluk, kül grisi ve kor kırmızısı. Yazı yok. 4:5.</p><a href="#g-03">Yerini gör</a></li><li id="p-g-04"><div class="ph"><b>G-04 · Taşkın Gecesi, 1066</b><button type="button" class="cp" data-i="3">Kopyala</button></div><p>Karanlık dramatik tarih resmi tarzında fantastik sahne. Yeraltında taş kemerli bir manastır mahzeni. Bir rahibe büyük bir ahşap savağın kolunu çekiyor, yüzü acıyla kaskatı. Aşağıdaki salona su dolarken, diz çökmüş beyaz başörtülü rahibeler hâlâ dua ediyor. Salonun dibinde kızıl bir ateş ışığı suyun altından görünüyor. Yukarıda, merdiven başında demir bir kapı kapanıyor ve kilitleniyor. Barok ışık, derin gölgeler, kül grisi, su yeşili ve kor kırmızısı. Yazı yok. 16:9.</p><a href="#g-04">Yerini gör</a></li><li id="p-g-05"><div class="ph"><b>G-05 · Kül Mahzeni, katlar 1–50</b><button type="button" class="cp" data-i="4">Kopyala</button></div><p>Yeraltı zindanı konsept sanatı. Çok eski taş koridorlar, duvarlarda kırık mühür taşları ve kazınmış antlaşma yazıları, tavandan sarkan paslı zincirler, eriyen mumlar. Koridorun sonunda, dev mühürlü bir kapının önüne kurulmuş kemik ve taştan bir taht. Havada asılı kül. Sıcak kor ışığı ile soğuk karanlık karşıtlığı. Yazı yok. 16:9.</p><a href="#g-05">Yerini gör</a></li><li id="p-g-06"><div class="ph"><b>G-06 · Boğuk Katakomblar, katlar 51–100</b><button type="button" class="cp" data-i="5">Kopyala</button></div><p>Su basmış yeraltı katakombu konsept sanatı. Bel hizasına kadar siyah, durgun su. Sudan yükselen mezar nişleri ve kafatasları. Taş duvarlardan damla damla su sızıyor, taşlar ağlıyormuş gibi. Suyun altında, derinde, büyük bronz bir çanın soluk silueti. En dipten kızıl bir ışık sızıyor. Soğuk yeşil-gri ton, tek kızıl vurgu. Yazı yok. 16:9.</p><a href="#g-06">Yerini gör</a></li><li id="p-g-07"><div class="ph"><b>G-07 · Solgun Orman, katlar 101–150</b><button type="button" class="cp" data-i="6">Kopyala</button></div><p>Yerin altında, devasa bir mağarada büyümüş renksiz bir orman. Ağaçlar kül beyazı, yaprakları kağıt gibi soluk. Tavanı kökler örüyor. Havada süzülen ince sporlar. Uzakta beyaz bir geyik siluet halinde duruyor. Köklerin arasından kalp atışı gibi atan koyu kızıl bir ışık sızıyor. Neredeyse tek renkli, soluk yeşil-beyaz ve tek kızıl vurgu. Ürkütücü, sessiz. Yazı yok. 16:9.</p><a href="#g-07">Yerini gör</a></li><li id="p-g-08"><div class="ph"><b>G-08 · Kızıl Dökümhane, katlar 151–200</b><button type="button" class="cp" data-i="7">Kopyala</button></div><p>Yeraltında devasa bir dökümhane konsept sanatı. Dev örsler, zincirle asılı pota kazanları, eriyik akan oluklar, ortada parlayan bir cüruf gölü. Duvarlarda sıra sıra paslı zırh askıları. Havada kıvılcım ve kül. Turuncu-kızıl ocak ışığı ile kapkara gölgeler. Endüstriyel ve kutsal arası bir atmosfer. Yazı yok. 16:9.</p><a href="#g-08">Yerini gör</a></li><li id="p-g-09"><div class="ph"><b>G-09 · Kemik Katedrali, katlar 201–250</b><button type="button" class="cp" data-i="8">Kopyala</button></div><p>Yerin altında, insan kemiklerinden örülmüş görkemli bir katedral iç mekânı. Kemik sütunlar, kafataslarından gül pencere, borular yerine uzun kemiklerden bir org. Basamaklardan ince bozkır kumu dökülüyor. Sahnenin sonunda sade, taş bir mihrap ve arkasında hiç kazılmamış kapalı bir kapı izi. Soğuk kemik beyazı, solgun altın ışık, ince kül. Yazı yok. 16:9.</p><a href="#g-09">Yerini gör</a></li><li id="p-g-10"><div class="ph"><b>G-10 · Kapı Bekçisi Hask</b><button type="button" class="cp" data-i="9">Kopyala</button></div><p>Karakter portresi, belden yukarı. Yaşlı, çok iri, omuzları kemerli bir kapı bekçisi. Kalın deri ve demirden eski bir kıyafet, elinde düşük yanan bir fener. Yüzünün yarısı gölgede, bakışı sakin ve bilmiş. Arkasında demir bir kafes ve taş bir kapı. Kül grisi, kor ışığı. Ressamsı. Yazı yok. 4:5.</p><a href="#g-10">Yerini gör</a></li><li id="p-g-11"><div class="ph"><b>G-11 · Mezar Kralı Vorh</b><button type="button" class="cp" data-i="10">Kopyala</button></div><p>Karanlık fantastik patron portresi. Taştan bir tahtta oturan, çok iri, yarı insan yarı dev bir kral; kalın kemikli, gri tenli, uzun dişli. Kafasında paslı bir taç, omuzlarında kül birikmiş. Tahtın sırtı, arkasındaki dev mühürlü kapıya dayanıyor. Gözleri yorgun, bir şeyi unutmaya çalışıyor gibi. Tahtın arkasında altı çivi ve boş bir çivi deliği. Yazı yok. 4:5.</p><a href="#g-11">Yerini gör</a></li><li id="p-g-12"><div class="ph"><b>G-12 · Boğulmuş Rahibe Ilse</b><button type="button" class="cp" data-i="11">Kopyala</button></div><p>Karanlık fantastik patron portresi. Göğsüne kadar siyah suyun içinde duran solgun bir rahibe. Islak beyaz başörtüsü suyun üstünde dalgalanıyor, gözleri kapalı, dudakları dua eder gibi. Elleri hâlâ bir savak kolunu tutar biçimde. Arkasında suyun altından görünen dua eden siluetler. Soğuk yeşil-gri ton, tek kızıl ışık dipte. Yazı yok. 4:5.</p><a href="#g-12">Yerini gör</a></li><li id="p-g-13"><div class="ph"><b>G-13 · Kök Ana Verdra</b><button type="button" class="cp" data-i="12">Kopyala</button></div><p>Karanlık fantastik patron portresi. Ağaç köklerinin içine gömülmüş, yarı kadın yarı ağaç devasa bir figür. Teni soluk kabuk gibi, saçları beyaz kökler. Karnı yuvarlak ve içinden kalp atışı gibi atan koyu kızıl bir ışık sızıyor. Yüzünde şefkat ile acı bir arada. Çevrede süzülen sporlar. Neredeyse renksiz palet, tek kızıl vurgu. Yazı yok. 4:5.</p><a href="#g-13">Yerini gör</a></li><li id="p-g-14"><div class="ph"><b>G-14 · Demirci Ana Kethra</b><button type="button" class="cp" data-i="13">Kopyala</button></div><p>Karanlık fantastik patron portresi. Yaşlı, güçlü kollu bir demirci kadın, devasa bir ocağın önünde dimdik duruyor. Teni ve önlüğü yer yer soğumuş cüruf gibi kararmış, çatlaklarından kor sızıyor. Elinde ağır bir çekiç. Bakışı bir çırağa bakan ustanın bakışı, hem şefkatli hem yargılayıcı. Turuncu-kızıl ocak ışığı. Yazı yok. 4:5.</p><a href="#g-14">Yerini gör</a></li><li id="p-g-15"><div class="ph"><b>G-15 · Kül Piskoposu Aurel</b><button type="button" class="cp" data-i="14">Kopyala</button></div><p>Karanlık fantastik patron portresi. Kemikten bir katedralde, sade taş bir mihrabın önünde duran uzun boylu bir piskopos. Cübbesi külden dokunmuş gibi, kenarları dağılıyor. Yüzü sakin ve nazik, gözleri boş, hiçbir şey hatırlamıyor gibi. Bir elini kaldırmış, kutsar gibi. Soğuk kemik beyazı ve solgun altın ışık. Yazı yok. 4:5.</p><a href="#g-15">Yerini gör</a></li><li id="p-g-16"><div class="ph"><b>G-16 · Sekiz sürgün</b><button type="button" class="cp" data-i="15">Kopyala</button></div><p>Sekiz fantastik karakterin yan yana durduğu tam boy dizilim, karanlık konsept sanatı. Soldan sağa: ağır zırhlı yaşlı bir savaş gazisi şövalye; rüzgârda saçları dağılan bir cadı; kapüşonlu, iz süren bir avcı; kanlı eldivenli, cüppesi yırtık bir eski rahip; omzunda arbalet ve barut torbaları olan bir nişancı; beyaz başörtülü, uzun mızraklı savaşçı bir rahibe; kolları zincirli bir bekçi; ince, ayna parçalarıyla süslü bir dansçı. Arka planda kül yağan bir rıhtım. Tutarlı ışık, kül grisi ve kor kırmızısı. Yazı yok. 21:9.</p><a href="#g-16">Yerini gör</a></li><li id="p-g-17"><div class="ph"><b>G-17 · Fraksiyonların işaretleri</b><button type="button" class="cp" data-i="16">Kopyala</button></div><p>Artbook sayfası düzeninde dokuz fantastik arma ve işaret, eski parşömen üstünde mürekkep ve sulu boya. Bir defter ve kalem mührü; bir terazi; bir barut boynuzu; beyaz yünden bir düğüm; bir demir kafes; kapalı bir ağız; avuçta kül; bir tuz kristali ve halat; beş koltuklu bir masa. Her biri tek renk mürekkeple, sade. Yazı, harf ve sayı yok. 3:2.</p><a href="#g-17">Yerini gör</a></li><li id="p-g-18"><div class="ph"><b>G-18 · Rehber Thyra</b><button type="button" class="cp" data-i="17">Kopyala</button></div><p>Karakter portresi, belden yukarı. Gri, kül yağan bir rıhtımda duran otuzlarında bir kadın rehber. Sırtında eski, çizik, kendisine büyük gelen yuvarlak bir kalkan. Yüzü rüzgârdan sertleşmiş, bakışı denize değil kaleye dönük. Arkada yanaşan bir gemi. Düşük doygunluk, soğuk ışık. Yazı yok. 4:5.</p><a href="#g-18">Yerini gör</a></li><li id="p-g-19"><div class="ph"><b>G-19 · Demirci Aldrek</b><button type="button" class="cp" data-i="18">Kopyala</button></div><p>Karakter portresi. Ellili yaşlarında, elleri ve kolları eski yanık izleriyle dolu bir demirci, örsünün başında. Çekicinin sapında aşınmış eski bir damga. Gözleri suçlu ama dimdik. Ocağın turuncu ışığı yüzünün bir yarısında. Yazı yok. 4:5.</p><a href="#g-19">Yerini gör</a></li><li id="p-g-20"><div class="ph"><b>G-20 · Köşedeki adam</b><button type="button" class="cp" data-i="19">Kopyala</button></div><p>Loş bir han içi, köşede masada tek başına oturan zayıf, yaşlanmış bir adam. Tavandan mavi camlı lambalar sarkıyor, her şey soğuk mavi ışıkta. Adamın gölgesi fizik kurallarına aykırı biçimde lambaya doğru düşüyor. Önünde dokunulmamış bir kupa. Arka planda bulanık müşteriler. Sessiz, tekinsiz. Yazı yok. 4:5.</p><a href="#g-20">Yerini gör</a></li><li id="p-g-21"><div class="ph"><b>G-21 · Üç çizgi ve bir halka</b><button type="button" class="cp" data-i="20">Kopyala</button></div><p>Yakın plan, yeraltında kaba bir taş duvar. Taşa kazınmış basit bir işaret: üç dikey çizgi ve yanında bir halka. İşaretin tam üstüne, külün içine basılmış küçük, ince parmaklı bir el izi. Tek bir fenerin sıcak ışığı yandan vuruyor, gerisi karanlık. Yazı yok. 1:1.</p><a href="#g-21">Yerini gör</a></li><li id="p-g-22"><div class="ph"><b>G-22 · Gerçek yağmur</b><button type="button" class="cp" data-i="21">Kopyala</button></div><p>Fantastik bir kasaba meydanında ilk gerçek yağmur. Taşlar ıslak ve parlak, kül çamura dönüp oluklardan akıyor. İnsanlar başlarını kaldırmış göğe bakıyor; biri ağlıyor ama yüzü huzurlu. Gökyüzü ilk kez görünüyor, bulutlar arasında soluk bir ışık. Kül grisinden temiz griye geçen palet, tek sıcak ışık. Yazı yok. 16:9.</p><a href="#g-22">Yerini gör</a></li></ol>
+</section>
+</main>
+<footer>Kül Mahzeni oyun vikisi. Hikâye Ostrel dünyasında geçer.</footer>
+<div class="pop" id="pop" hidden role="dialog" aria-labelledby="popt">
+<button type="button" class="x" id="popx" aria-label="Kapat">×</button>
+<h4 id="popt"></h4><p class="meta" id="popm"></p><p id="popb"></p><div class="go" id="popg"></div>
+</div>
+<script>
+{
+const DIYAR=[{"n": 1, "name": "Kafes Ağzı", "kat": "1–5", "bekci": "Tırnakçı Vesta", "mem": "İlk inenlerden biri. Günleri duvara tırnağıyla saydı, günler bitmeyince kendini saymaya başladı. Kafesin indiği kapıyı Hask tutar.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 2, "name": "Zincirli Manastır", "kat": "6–10", "bekci": "Zincirli Abbot Kerrick", "mem": "Gri Yıllar'dan bir manastır. Abbot, kardeşlerinin kapıyı açıp yürüyüp gitmemesi için hepsini, sonra kendini zincirledi.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 3, "name": "Mum Galerisi", "kat": "11–15", "bekci": "Mum Yiyen Saro", "mem": "Işık gölge yapar. Saro ışığı yer ki kimse gölgesini görmesin. On beşinci kat Sigvald'dan önceki son sınırdı.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 4, "name": "Kurak Sarnıç", "kat": "16–20", "bekci": "Yağmursuz Reis", "mem": "Boş Köyler'den birinin muhtarı. Köyü yağmuru unuttu, Reis hâlâ bulut bekler.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 5, "name": "Mühür Avlusu", "kat": "21–25", "bekci": "Kapak Muhafızı Ulfar", "mem": "Büyük Kapak'ın ilk muhafızı, 1060'ta kapağın altında kaldı. Yirmi dördüncü katta Sigvald'ın işaretinin üstünde küçük bir avuç izi vardır.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 6, "name": "Akordu Bozuk Salonlar", "kat": "26–30", "bekci": "Kör Kemancı Ilvar", "mem": "Vorh'un salonları. Kemancının teli mührün titreşimini tutar; tel koparsa duvarlar aynı notayı söyler.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 7, "name": "Islak Taş", "kat": "31–35", "bekci": "Islak Taşın Annesi", "mem": "Katakomb suyunun sızdığı ilk yer. Taşlar ağlar. Ilse'nin habercisi.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 8, "name": "Üç Çizgi Bir Halka", "kat": "36–40", "bekci": "Son Mühürcü Dagan", "mem": "Sigvald'ın kırk gün kaldığı otuz yedinci kat buradadır. Dagan, Antlaşma mühürcülerinin sonuncusudur.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 9, "name": "Kâtipler Mezarı", "kat": "41–45", "bekci": "Kemik Kâtip Orrin", "mem": "Antlaşma'nın tanıklarının adları kemiğe yazılı. Kayıp metnin tek parçası Orrin'in elindedir.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 10, "name": "Tutulan Kapı", "kat": "46–50", "bekci": "Mezar Kralı Vorh", "mem": "Bin yıldır tutulan kapı. Taht bir kapının önüne kurulmuştur.", "bolum": "Kül Mahzeni", "bid": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"n": 11, "name": "Çan Boğazı", "kat": "51–55", "bekci": "Boğulmuş Çan Tora", "mem": "Manastırın çanı, suyun altında çalmayı sürdürür. Kasabada kimsenin çalmadığı çan odur.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 12, "name": "Gelin Havuzu", "kat": "56–60", "bekci": "Su Gelini Maelis", "mem": "Taşkın Gecesi evlenmek için manastıra gelen gelin. Damat yukarıda kaldı ve başkasıyla evlendi.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 13, "name": "Kayıkçı Geçidi", "kat": "61–65", "bekci": "Sessiz Kayıkçı", "mem": "Boğulanları bir kemerden ötekine taşır. Kasabadaki Kayıkçı Bjorn her ay rıhtıma bir bakır bırakır.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 14, "name": "Taşkın Kilisesi", "kat": "66–70", "bekci": "Taşkın Rahibe Hild", "mem": "Savak çarkını Ilse'yle birlikte çeviren rahibe. Son anda durmak istedi.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 15, "name": "Kilit Odası", "kat": "71–75", "bekci": "Kilit Muhafızı Sölve", "mem": "Konsey'in kapıyı kilitleyen bekçisi. Kilidin üstünde Konsey'in adı, altında Aldis'in işareti.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 16, "name": "Midye Tahtı", "kat": "76–80", "bekci": "Midye Kral Ottar", "mem": "Denizdeki çatlaktan ganimet için giren bir Toffin korsan. Kabuktan bir taç giydi ve çıkmayı unuttu. Gessul'ün adamıydı.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 17, "name": "Koro Çukuru", "kat": "81–85", "bekci": "Dipteki Koro", "mem": "Boğulan rahibeler hâlâ ilahinin ilk dizesini söyler. İkinci dizeyi kimse hatırlamaz.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 18, "name": "Yosun Bahçesi", "kat": "86–90", "bekci": "Yosun Taçlı Senna", "mem": "Manastırın bahçıvanı ve çömezlerin hocası. Taç bahçenin son bitkisidir.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 19, "name": "Batık Kürsü", "kat": "91–95", "bekci": "Batık Piskopos Edvar", "mem": "Kendine piskopos diyen ilk adam. 1065'te aşağıdan çıkıp rahibelere külün merhamet olduğunu vaaz etti. Ateş vaazından sonra yükseldi.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 20, "name": "Ilse'nin Sessizliği", "kat": "96–100", "bekci": "Boğulmuş Rahibe Ilse", "mem": "Suyun en derin yeri. Islak taşa basma; ağlayan onlardır.", "bolum": "Boğuk Katakomblar", "bid": "boguk-katakomblar-katlar-51-100"}, {"n": 21, "name": "Beyaz Eşik", "kat": "101–105", "bekci": "Solgun Avcı Heid", "mem": "Kapakçıların ilk gönderdiği iz sürücü. Rengini burada bıraktı.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 22, "name": "Uyuyan Kökler", "kat": "106–110", "bekci": "Kökler Arasında Uyuyan", "mem": "Derin Sefer'den bir İnn. 295'ten beri uyur ve ormanın her acısını rüyasında taşır.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 23, "name": "Spor Tapınağı", "kat": "111–115", "bekci": "Mantar Rahibi Oddny", "mem": "Seferin kurduğu İnn tapınağı. Rahibi ona mantar olarak kaldı.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 24, "name": "Geyik Yolu", "kat": "116–120", "bekci": "Beyaz Geyik", "mem": "Mahzenin tek canlı hayvanı. Gözü yoktur, Kaynak'ın akışını izler.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 25, "name": "Sefer Kampı", "kat": "121–125", "bekci": "Kök Muhafızı Ansgar", "mem": "Derin Sefer'in bekleyen çadırları. Ansgar Kapakçıların adına bekler ve bir sır taşır.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 26, "name": "Kabuk Köy", "kat": "126–130", "bekci": "Kabuk Giyen Arnulf", "mem": "Boş Köyler'den yürüyüp aşağı inen bir köy. Evleri kabuktan, insanları da.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 27, "name": "Kansız Bahçe", "kat": "131–135", "bekci": "Kansız Bahçıvan Tova", "mem": "1074 kervanından kaçan hissetmeyen bir kız. Ormanda büyüdü, acı nedir öğrenmedi.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 28, "name": "Kör Balta", "kat": "136–140", "bekci": "Kör Ağaçkesen Folke", "mem": "Konsey'in dökümhane ateşi için odun kesmeye gönderdiği adam. Kestiği her ağaç bir gözünü aldı.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 29, "name": "Kardeş Rahmi", "kat": "141–145", "bekci": "Kardeş Taşıyan Brynja", "mem": "Seferden bir Kot. Sekiz yüz yıldır içinde Kaynak'ı taşır ve doğurmaz.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 30, "name": "Kök Ana'nın Kalbi", "kat": "146–150", "bekci": "Kök Ana Verdra", "mem": "Ormanın kalbi ağır atar. Her atış dağın kanını yukarı iter.", "bolum": "Solgun Orman", "bid": "solgun-orman-katlar-101-150"}, {"n": 31, "name": "Kızıl Örs", "kat": "151–155", "bekci": "Kızıl Örsçü Borr", "mem": "Kethra'nın ilk kalfası. Örsünü bırakmadı, örs de onu.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 32, "name": "Cüruf Gölü", "kat": "156–160", "bekci": "Cüruf Ana Hekla", "mem": "Dökümden artan her şeyin döküldüğü göl. Hekla artıkları toplayan kadındı.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 33, "name": "Pas Kışlası", "kat": "161–165", "bekci": "Pas Şövalyesi Tolvar", "mem": "Dökümhaneyi korumaya gelen bir Kırmızı Ova gazisi. Zırhı içinden paslanır.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 34, "name": "Erimiş Şapel", "kat": "166–170", "bekci": "Erimiş Gelin Asta", "mem": "1071'de işlik şapelinde evlenirken ocak taştı. Yüzük parmağına kaynıyla kaldı.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 35, "name": "Çekiç Kapısı", "kat": "171–175", "bekci": "Çekiç Muhafızı Torvik", "mem": "Aldrek'in çekici onun elindedir. Kapıyı açan da kapatan da Aldrek'tir.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 36, "name": "Körük", "kat": "176–180", "bekci": "Körük Devi Ymar", "mem": "Ocaklara nefes veren dev. Kaynak'ın nefesini soluyup ateşe üfler.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 37, "name": "Kardeş Örsler", "kat": "181–185", "bekci": "Çekiç Kardeşler", "mem": "Aynı örse aynı anda vuran iki kardeş. Biri susarsa öteki duyar.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 38, "name": "Dökme Kanatlar", "kat": "186–190", "bekci": "Dökme Melek Lilja", "mem": "İlahların kanatlarını demirden dökmeye çalıştı. Kanatlar tuttu, Lilja tutmadı.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 39, "name": "Son Ocak", "kat": "191–195", "bekci": "Ocak Bekçisi Eskil", "mem": "Konsey'in söndürme emrini getiren adam. Emri okuyamadan ocak onu okudu.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 40, "name": "Ana Ocak", "kat": "196–200", "bekci": "Demirci Ana Kethra", "mem": "Kasabanın zenginliğinin döküldüğü kalp. Örsün altında bir merdiven kemiğe iner.", "bolum": "Kızıl Dökümhane", "bid": "kizil-dokumhane-katlar-151-200"}, {"n": 41, "name": "Korist Basamakları", "kat": "201–205", "bekci": "Kemik Korist Ruven", "mem": "Katedrale inen ilk merdiven. Ruven her basamağa bir nota koydu.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}, {"n": 42, "name": "Çan Kulesi", "kat": "206–210", "bekci": "Çan Kulesi Hayaleti", "mem": "Aşağıya doğru inşa edilmiş bir kule. Çanı yukarıya çalar.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}, {"n": 43, "name": "Mezmur Galerisi", "kat": "211–215", "bekci": "Mezmurcu Selwyn", "mem": "Duvarlara kazınmış mezmurlar. Hepsinin son dizesi silinmiştir.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}, {"n": 44, "name": "Haç Yolu", "kat": "216–220", "bekci": "Haç Taşıyan Sitra", "mem": "Boynundaki kemik haçı aşağı taşıyan bir Barkot. Klanını aramaya inmişti.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}, {"n": 45, "name": "Fırtına Sayacı", "kat": "221–225", "bekci": "Fırtına Muhafızı Torsten", "mem": "1074 kervanını yeraltında karşılayan muhafız. Aldis'in saydığı yedi günün öbür ucu.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}, {"n": 46, "name": "Kül Ayini", "kat": "226–230", "bekci": "Kül Ayini Ustası", "mem": "Unutmanın törenini yöneten. Ayin, hatırlanan bir şeyi küle yazmaktır.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}, {"n": 47, "name": "Org Salonu", "kat": "231–235", "bekci": "Kemik Org Çalan", "mem": "Org boruları kemiktir. Çalınan her nota bir adı siler.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}, {"n": 48, "name": "Son Vaaz", "kat": "236–240", "bekci": "Son Vaiz Hilmar", "mem": "Aurel'den önce kürsüye çıkan son vaiz. Vaazını bitiremedi, hâlâ bitirmeye çalışır.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}, {"n": 49, "name": "Gölge Kürsüsü", "kat": "241–245", "bekci": "Piskoposun Gölgesi", "mem": "Aurel'in kendinden ayırdığı hatıralar. Bir kişiye benzer ve o kişi değildir.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}, {"n": 50, "name": "Unutuş Mihrabı", "kat": "246–250", "bekci": "Kül Piskoposu Aurel", "mem": "Kül'ün ilk vaazının verildiği yer. Mihrabın arkasında, en dipte, kimsenin kazmadığı bir kapı vardır.", "bolum": "Kemik Katedrali", "bid": "kemik-katedrali-katlar-201-250"}];
+const INDEX=[{"t": "Anlatı yayı", "a": "anlati", "id": "anlati"}, {"t": "Gizemler", "a": "gizemler", "id": "gizemler"}, {"t": "Karakterler", "a": "karakterler", "id": "karakterler"}, {"t": "Fraksiyonlar", "a": "fraksiyonlar", "id": "fraksiyonlar"}, {"t": "Sınıflar", "a": "siniflar", "id": "siniflar"}, {"t": "Lordlar ve patronlar", "a": "lordlar", "id": "lordlar"}, {"t": "Mahzen", "a": "mahzen", "id": "mahzen"}, {"t": "Kül Kalesi", "a": "kale", "id": "kale"}, {"t": "Tarih", "a": "tarih", "id": "tarih"}, {"t": "Kozmoloji", "a": "kozmoloji", "id": "kozmoloji"}, {"t": "Kaynak", "a": "kozmoloji", "id": "kaynak"}, {"t": "Kuyu yasası", "a": "kozmoloji", "id": "kuyu-yasasi"}, {"t": "İki kül", "a": "kozmoloji", "id": "iki-kul"}, {"t": "Kül unutturur", "a": "kozmoloji", "id": "kul-unutturur"}, {"t": "Ölüler, ilahlar ve hatıradan diyarlar", "a": "kozmoloji", "id": "oluler-ilahlar-ve-hatiradan-diyarlar"}, {"t": "Kuyunun külü", "a": "kozmoloji", "id": "kuyunun-kulu"}, {"t": "Dağın külü", "a": "kozmoloji", "id": "dagin-kulu"}, {"t": "Uzun tarih: kuyunun göremediği çağlar", "a": "tarih", "id": "uzun-tarih-kuyunun-goremedigi-caglar"}, {"t": "Kuyunun otuz yılı (1053 – 1083)", "a": "tarih", "id": "kuyunun-otuz-yili-1053-1083"}, {"t": "Kasabanın unuttuğu", "a": "tarih", "id": "kasabanin-unuttugu"}, {"t": "Ayrık Çağ", "a": "tarih", "id": "ayrik-cag"}, {"t": "Kayıp Yüzyıl (A.Ö. ~100 – 0)", "a": "tarih", "id": "kayip-yuzyil-a-o-100-0"}, {"t": "0 · Antlaşma", "a": "tarih", "id": "0-antlasma"}, {"t": "Antlaşma Çağı ve Yollar (0 – 561)", "a": "tarih", "id": "antlasma-cagi-ve-yollar-0-561"}, {"t": "Gri Yıllar (548 – 579)", "a": "tarih", "id": "gri-yillar-548-579"}, {"t": "Konsil, Senet ve Osric Çağı (579 – bugün)", "a": "tarih", "id": "konsil-senet-ve-osric-cagi-579-bugun"}, {"t": "Yer", "a": "kale", "id": "yer"}, {"t": "Dört halka", "a": "kale", "id": "dort-halka"}, {"t": "Kafesin ekonomisi", "a": "kale", "id": "kafesin-ekonomisi"}, {"t": "Halk", "a": "kale", "id": "halk"}, {"t": "Kasabanın kuralları", "a": "kale", "id": "kasabanin-kurallari"}, {"t": "Meydan ve kuyu", "a": "kale", "id": "meydan-ve-kuyu"}, {"t": "Konsey halkası", "a": "kale", "id": "konsey-halkasi"}, {"t": "Kazanç halkası", "a": "kale", "id": "kazanc-halkasi"}, {"t": "Rıhtım halkası", "a": "kale", "id": "rihtim-halkasi"}, {"t": "Kafes ücreti", "a": "kale", "id": "kafes-ucreti"}, {"t": "Eser payı", "a": "kale", "id": "eser-payi"}, {"t": "Değerleme", "a": "kale", "id": "degerleme"}, {"t": "Taşıyıcılar", "a": "kale", "id": "tasiyicilar"}, {"t": "Ölüm defteri", "a": "kale", "id": "olum-defteri"}, {"t": "Kaçakçılar", "a": "kale", "id": "kacakcilar"}, {"t": "Mahzenin biçimi", "a": "mahzen", "id": "mahzenin-bicimi"}, {"t": "Kül Mahzeni · katlar 1–50 · Külün On Mührü", "a": "mahzen", "id": "kul-mahzeni-katlar-1-50-kulun-on-muhru"}, {"t": "Boğuk Katakomblar · katlar 51–100", "a": "mahzen", "id": "boguk-katakomblar-katlar-51-100"}, {"t": "Solgun Orman · katlar 101–150", "a": "mahzen", "id": "solgun-orman-katlar-101-150"}, {"t": "Kızıl Dökümhane · katlar 151–200", "a": "mahzen", "id": "kizil-dokumhane-katlar-151-200"}, {"t": "Kemik Katedrali · katlar 201–250", "a": "mahzen", "id": "kemik-katedrali-katlar-201-250"}, {"t": "Dönüm katı", "a": "mahzen", "id": "donum-kati"}, {"t": "Güvenli oda", "a": "mahzen", "id": "guvenli-oda"}, {"t": "Derinlik serisi", "a": "mahzen", "id": "derinlik-serisi"}, {"t": "Senet bağlamak", "a": "mahzen", "id": "senet-baglamak"}, {"t": "Tek Can", "a": "mahzen", "id": "tek-can"}, {"t": "Ruh Yoldaşı", "a": "mahzen", "id": "ruh-yoldasi"}, {"t": "Kat lordları", "a": "lordlar", "id": "kat-lordlari"}, {"t": "Kapı Bekçisi Hask", "a": "lordlar", "id": "kapi-bekcisi-hask"}, {"t": "Bölüm muhafızları ve beş ihanet", "a": "lordlar", "id": "bolum-muhafizlari-ve-bes-ihanet"}, {"t": "Patron I · Mezar Kralı Vorh", "a": "lordlar", "id": "patron-i-mezar-krali-vorh"}, {"t": "Patron II · Boğulmuş Rahibe Ilse", "a": "lordlar", "id": "patron-ii-bogulmus-rahibe-ilse"}, {"t": "Patron III · Kök Ana Verdra", "a": "lordlar", "id": "patron-iii-kok-ana-verdra"}, {"t": "Patron IV · Demirci Ana Kethra", "a": "lordlar", "id": "patron-iv-demirci-ana-kethra"}, {"t": "Patron V · Kül Piskoposu Aurel", "a": "lordlar", "id": "patron-v-kul-piskoposu-aurel"}, {"t": "Ateş Halkası:", "a": "lordlar", "id": "ates-halkasi"}, {"t": "Mühür Totemleri:", "a": "lordlar", "id": "muhur-totemleri"}, {"t": "Hücum:", "a": "lordlar", "id": "hucum"}, {"t": "Gölge İkizler:", "a": "lordlar", "id": "golge-ikizler"}, {"t": "Taş Yağmuru:", "a": "lordlar", "id": "tas-yagmuru"}, {"t": "Zincir:", "a": "lordlar", "id": "zincir"}, {"t": "Ayna Kalkanı:", "a": "lordlar", "id": "ayna-kalkani"}, {"t": "Zehir Bahçesi:", "a": "lordlar", "id": "zehir-bahcesi"}, {"t": "Kimdi", "a": "lordlar", "id": "kimdi"}, {"t": "Ne yaptı", "a": "lordlar", "id": "ne-yapti"}, {"t": "Ne söyler", "a": "lordlar", "id": "ne-soyler"}, {"t": "Bedeli", "a": "lordlar", "id": "bedeli"}, {"t": "Kül Şövalyesi · Öfke", "a": "siniflar", "id": "kul-sovalyesi-ofke"}, {"t": "Fırtına Cadısı · Mana", "a": "siniflar", "id": "firtina-cadisi-mana"}, {"t": "Gölge Avcısı · Odak", "a": "siniflar", "id": "golge-avcisi-odak"}, {"t": "Kan Rahibi · Ruh", "a": "siniflar", "id": "kan-rahibi-ruh"}, {"t": "Demir Arbaletçi · Barut", "a": "siniflar", "id": "demir-arbaletci-barut"}, {"t": "Kül Mızrakçısı · Odak", "a": "siniflar", "id": "kul-mizrakcisi-odak"}, {"t": "Zincir Bekçisi · Gerilim", "a": "siniflar", "id": "zincir-bekcisi-gerilim"}, {"t": "Ayna Dansçısı · Ritim", "a": "siniflar", "id": "ayna-danscisi-ritim"}, {"t": "Muhafız", "a": "siniflar", "id": "muhafiz"}, {"t": "Barbar", "a": "siniflar", "id": "barbar"}, {"t": "Elementalist", "a": "siniflar", "id": "elementalist"}, {"t": "Arkanist", "a": "siniflar", "id": "arkanist"}, {"t": "Kuşatma Avcısı", "a": "siniflar", "id": "kusatma-avcisi"}, {"t": "Gölge Gezgini", "a": "siniflar", "id": "golge-gezgini"}, {"t": "Kan Rahibi", "a": "siniflar", "id": "kan-rahibi"}, {"t": "Ölüm Büyücüsü", "a": "siniflar", "id": "olum-buyucusu"}, {"t": "Arbaletçi", "a": "siniflar", "id": "arbaletci"}, {"t": "Tuzakçı", "a": "siniflar", "id": "tuzakci"}, {"t": "Mızrak Ustası", "a": "siniflar", "id": "mizrak-ustasi"}, {"t": "Hücumcu", "a": "siniflar", "id": "hucumcu"}, {"t": "Paladin", "a": "siniflar", "id": "paladin"}, {"t": "Sürgün", "a": "siniflar", "id": "surgun"}, {"t": "Suikastçı", "a": "siniflar", "id": "suikastci"}, {"t": "Klon Ustası", "a": "siniflar", "id": "klon-ustasi"}, {"t": "Kül Kalesi Konseyi", "a": "fraksiyonlar", "id": "kul-kalesi-konseyi"}, {"t": "Pkye evleri: Phkelk, Vkarn, Tsaex", "a": "fraksiyonlar", "id": "pkye-evleri-phkelk-vkarn-tsaex"}, {"t": "Kapakçılar", "a": "fraksiyonlar", "id": "kapakcilar"}, {"t": "Kafes Loncası", "a": "fraksiyonlar", "id": "kafes-loncasi"}, {"t": "Sessizlik Kilisesi", "a": "fraksiyonlar", "id": "sessizlik-kilisesi"}, {"t": "Kül Vaazcıları", "a": "fraksiyonlar", "id": "kul-vaazcilari"}, {"t": "Kaçakçılar ve Toffin", "a": "fraksiyonlar", "id": "kacakcilar-ve-toffin"}, {"t": "İmparatorluk", "a": "fraksiyonlar", "id": "imparatorluk"}, {"t": "Ne ister:", "a": "fraksiyonlar", "id": "ne-ister"}, {"t": "Sırrı:", "a": "fraksiyonlar", "id": "sirri"}, {"t": "Rıhtımda ve kasabada", "a": "karakterler", "id": "rihtimda-ve-kasabada"}, {"t": "Yeni gelenler", "a": "karakterler", "id": "yeni-gelenler"}, {"t": "Mahzende", "a": "karakterler", "id": "mahzende"}, {"t": "Ostrel'den, sahne dışında", "a": "karakterler", "id": "ostrel-den-sahne-disinda"}, {"t": "Rehber Thyra", "a": "karakterler", "id": "rehber-thyra"}, {"t": "Demirci Aldrek", "a": "karakterler", "id": "demirci-aldrek"}, {"t": "Gözcü Aldis", "a": "karakterler", "id": "gozcu-aldis"}, {"t": "Kâhin Sigrun", "a": "karakterler", "id": "kahin-sigrun"}, {"t": "Hancı Brann", "a": "karakterler", "id": "hanci-brann"}, {"t": "Köşedeki adam, Sig", "a": "karakterler", "id": "kosedeki-adam-sig"}, {"t": "Brenna'nın kızı", "a": "karakterler", "id": "brenna-nin-kizi"}, {"t": "Kumarbaz Ziska", "a": "karakterler", "id": "kumarbaz-ziska"}, {"t": "Simyacı Wenna", "a": "karakterler", "id": "simyaci-wenna"}, {"t": "Okültist Morwen", "a": "karakterler", "id": "okultist-morwen"}, {"t": "Seyis Halvard", "a": "karakterler", "id": "seyis-halvard"}, {"t": "Kayıkçı Bjorn ve Kaçakçı Vesla", "a": "karakterler", "id": "kayikci-bjorn-ve-kacakci-vesla"}, {"t": "Vorr'un Kot'u", "a": "karakterler", "id": "vorr-un-kot-u"}, {"t": "Sennu, Kapakçıların İnn'i", "a": "karakterler", "id": "sennu-kapakcilarin-inn-i"}, {"t": "Kâtip Ylth", "a": "karakterler", "id": "katip-ylth"}, {"t": "Gölge", "a": "karakterler", "id": "golge"}, {"t": "Ruh Yoldaşları", "a": "karakterler", "id": "ruh-yoldaslari"}, {"t": "Sigvald'ın işaretleri", "a": "karakterler", "id": "sigvald-in-isaretleri"}, {"t": "VII. Osric Aschen:", "a": "karakterler", "id": "vii-osric-aschen"}, {"t": "Başrahip Anselm ve Rahibe Corva:", "a": "karakterler", "id": "basrahip-anselm-ve-rahibe-corva"}, {"t": "Vellanne:", "a": "karakterler", "id": "vellanne"}, {"t": "Gessul:", "a": "karakterler", "id": "gessul"}, {"t": "Ekme kuralı", "a": "gizemler", "id": "ekme-kurali"}, {"t": "Gizemler", "a": "gizemler", "id": "gizemler-2"}, {"t": "Küçük ipuçları bahçesi", "a": "gizemler", "id": "kucuk-ipuclari-bahcesi"}, {"t": "Omurga", "a": "anlati", "id": "omurga"}, {"t": "Prolog · Gemi ve kapı", "a": "anlati", "id": "prolog-gemi-ve-kapi"}, {"t": "Perde I · Kül Mahzeni · \"Kapı çalındı\"", "a": "anlati", "id": "perde-i-kul-mahzeni-kapi-calindi"}, {"t": "Perde II · Boğuk Katakomblar · \"Su yetmedi\"", "a": "anlati", "id": "perde-ii-boguk-katakomblar-su-yetmedi"}, {"t": "Perde III · Solgun Orman · \"Kardeş\"", "a": "anlati", "id": "perde-iii-solgun-orman-kardes-yeni"}, {"t": "Perde IV · Kızıl Dökümhane · \"Senin de içinde kül var\"", "a": "anlati", "id": "perde-iv-kizil-dokumhane-senin-de-icinde-kul-var"}, {"t": "Perde V · Kemik Katedrali · \"Hatırlamak mı?\"", "a": "anlati", "id": "perde-v-kemik-katedrali-hatirlamak-mi"}, {"t": "Son · Gerçek yağmur", "a": "anlati", "id": "son-gercek-yagmur"}, {"t": "Sonun sınırı ve Sezon II", "a": "anlati", "id": "sonun-siniri-ve-sezon-ii"}, {"t": "Açılış:", "a": "anlati", "id": "acilis"}, {"t": "Orta (25. kat):", "a": "anlati", "id": "orta-25-kat"}, {"t": "Patron:", "a": "anlati", "id": "patron"}, {"t": "Kapanış:", "a": "anlati", "id": "kapanis"}, {"t": "Oyuncunun öğrendiği:", "a": "anlati", "id": "oyuncunun-ogrendigi"}, {"t": "Orta (75. kat):", "a": "anlati", "id": "orta-75-kat"}, {"t": "Orta (125. kat):", "a": "anlati", "id": "orta-125-kat"}, {"t": "Orta (175. kat):", "a": "anlati", "id": "orta-175-kat"}, {"t": "Orta (225. kat):", "a": "anlati", "id": "orta-225-kat"}];
+const PROMPTS=["Geniş açılı fantastik manzara konsept sanatı. Karlı dağların denize dik indiği dar bir koyun üstündeki kayalıkta eski bir taş kale. Kalenin çevresinde dört halka halinde büyümüş kalabalık, çarpık bir kasaba: ortada meydan, en dışta rıhtım ve gemiler. Meydanın ortasında demir kafesli büyük bir kuyu ağzı, içinden sıcak, titreyen bir nefes yükseliyor. Gökten yoğun, gri bir kül yağıyor, deniz gri akıyor. Akşam, tek yönden alçak ve soğuk ışık. Karanlık, ressamsı dijital boyama; kül grisi, kor kırmızısı ve kemik beyazı palet; düşük doygunluk. Yazı, logo ve filigran yok. 16:9.", "Karanlık fantastik konsept sanatı, göz hizasından. Taş bir meydanın ortasında kocaman yuvarlak bir kuyu ağzı. Ağzın kenarında çatlamış dev bir dökme demir kapağın parçaları. Üstünde zincire asılı, insan boyunda demir bir kafes. Dört kambur adam ağır bir ahşap ırgatı çeviriyor, ağızları kapalı. Taşlarda ince kül tabakası, kuyunun çevresinde kül erimiş ve taş ılık görünüyor. Mavi camlı lambalar uzakta. Kül grisi, kor kırmızısı, kemik beyazı palet. Yazı yok. 3:2.", "Yakın plan, dramatik ışıkla bir çocuğun açık avucu. Avucun bir yarısında içten hafif kor gibi parlayan, sıcak, ince bir kül; öbür yarısında soğuk, mat, gri bir kül. Arka planda bulanık bir kasaba ve gökten yağan kül. Sessiz, hüzünlü atmosfer. Ressamsı dijital boyama, düşük doygunluk, kül grisi ve kor kırmızısı. Yazı yok. 4:5.", "Karanlık dramatik tarih resmi tarzında fantastik sahne. Yeraltında taş kemerli bir manastır mahzeni. Bir rahibe büyük bir ahşap savağın kolunu çekiyor, yüzü acıyla kaskatı. Aşağıdaki salona su dolarken, diz çökmüş beyaz başörtülü rahibeler hâlâ dua ediyor. Salonun dibinde kızıl bir ateş ışığı suyun altından görünüyor. Yukarıda, merdiven başında demir bir kapı kapanıyor ve kilitleniyor. Barok ışık, derin gölgeler, kül grisi, su yeşili ve kor kırmızısı. Yazı yok. 16:9.", "Yeraltı zindanı konsept sanatı. Çok eski taş koridorlar, duvarlarda kırık mühür taşları ve kazınmış antlaşma yazıları, tavandan sarkan paslı zincirler, eriyen mumlar. Koridorun sonunda, dev mühürlü bir kapının önüne kurulmuş kemik ve taştan bir taht. Havada asılı kül. Sıcak kor ışığı ile soğuk karanlık karşıtlığı. Yazı yok. 16:9.", "Su basmış yeraltı katakombu konsept sanatı. Bel hizasına kadar siyah, durgun su. Sudan yükselen mezar nişleri ve kafatasları. Taş duvarlardan damla damla su sızıyor, taşlar ağlıyormuş gibi. Suyun altında, derinde, büyük bronz bir çanın soluk silueti. En dipten kızıl bir ışık sızıyor. Soğuk yeşil-gri ton, tek kızıl vurgu. Yazı yok. 16:9.", "Yerin altında, devasa bir mağarada büyümüş renksiz bir orman. Ağaçlar kül beyazı, yaprakları kağıt gibi soluk. Tavanı kökler örüyor. Havada süzülen ince sporlar. Uzakta beyaz bir geyik siluet halinde duruyor. Köklerin arasından kalp atışı gibi atan koyu kızıl bir ışık sızıyor. Neredeyse tek renkli, soluk yeşil-beyaz ve tek kızıl vurgu. Ürkütücü, sessiz. Yazı yok. 16:9.", "Yeraltında devasa bir dökümhane konsept sanatı. Dev örsler, zincirle asılı pota kazanları, eriyik akan oluklar, ortada parlayan bir cüruf gölü. Duvarlarda sıra sıra paslı zırh askıları. Havada kıvılcım ve kül. Turuncu-kızıl ocak ışığı ile kapkara gölgeler. Endüstriyel ve kutsal arası bir atmosfer. Yazı yok. 16:9.", "Yerin altında, insan kemiklerinden örülmüş görkemli bir katedral iç mekânı. Kemik sütunlar, kafataslarından gül pencere, borular yerine uzun kemiklerden bir org. Basamaklardan ince bozkır kumu dökülüyor. Sahnenin sonunda sade, taş bir mihrap ve arkasında hiç kazılmamış kapalı bir kapı izi. Soğuk kemik beyazı, solgun altın ışık, ince kül. Yazı yok. 16:9.", "Karakter portresi, belden yukarı. Yaşlı, çok iri, omuzları kemerli bir kapı bekçisi. Kalın deri ve demirden eski bir kıyafet, elinde düşük yanan bir fener. Yüzünün yarısı gölgede, bakışı sakin ve bilmiş. Arkasında demir bir kafes ve taş bir kapı. Kül grisi, kor ışığı. Ressamsı. Yazı yok. 4:5.", "Karanlık fantastik patron portresi. Taştan bir tahtta oturan, çok iri, yarı insan yarı dev bir kral; kalın kemikli, gri tenli, uzun dişli. Kafasında paslı bir taç, omuzlarında kül birikmiş. Tahtın sırtı, arkasındaki dev mühürlü kapıya dayanıyor. Gözleri yorgun, bir şeyi unutmaya çalışıyor gibi. Tahtın arkasında altı çivi ve boş bir çivi deliği. Yazı yok. 4:5.", "Karanlık fantastik patron portresi. Göğsüne kadar siyah suyun içinde duran solgun bir rahibe. Islak beyaz başörtüsü suyun üstünde dalgalanıyor, gözleri kapalı, dudakları dua eder gibi. Elleri hâlâ bir savak kolunu tutar biçimde. Arkasında suyun altından görünen dua eden siluetler. Soğuk yeşil-gri ton, tek kızıl ışık dipte. Yazı yok. 4:5.", "Karanlık fantastik patron portresi. Ağaç köklerinin içine gömülmüş, yarı kadın yarı ağaç devasa bir figür. Teni soluk kabuk gibi, saçları beyaz kökler. Karnı yuvarlak ve içinden kalp atışı gibi atan koyu kızıl bir ışık sızıyor. Yüzünde şefkat ile acı bir arada. Çevrede süzülen sporlar. Neredeyse renksiz palet, tek kızıl vurgu. Yazı yok. 4:5.", "Karanlık fantastik patron portresi. Yaşlı, güçlü kollu bir demirci kadın, devasa bir ocağın önünde dimdik duruyor. Teni ve önlüğü yer yer soğumuş cüruf gibi kararmış, çatlaklarından kor sızıyor. Elinde ağır bir çekiç. Bakışı bir çırağa bakan ustanın bakışı, hem şefkatli hem yargılayıcı. Turuncu-kızıl ocak ışığı. Yazı yok. 4:5.", "Karanlık fantastik patron portresi. Kemikten bir katedralde, sade taş bir mihrabın önünde duran uzun boylu bir piskopos. Cübbesi külden dokunmuş gibi, kenarları dağılıyor. Yüzü sakin ve nazik, gözleri boş, hiçbir şey hatırlamıyor gibi. Bir elini kaldırmış, kutsar gibi. Soğuk kemik beyazı ve solgun altın ışık. Yazı yok. 4:5.", "Sekiz fantastik karakterin yan yana durduğu tam boy dizilim, karanlık konsept sanatı. Soldan sağa: ağır zırhlı yaşlı bir savaş gazisi şövalye; rüzgârda saçları dağılan bir cadı; kapüşonlu, iz süren bir avcı; kanlı eldivenli, cüppesi yırtık bir eski rahip; omzunda arbalet ve barut torbaları olan bir nişancı; beyaz başörtülü, uzun mızraklı savaşçı bir rahibe; kolları zincirli bir bekçi; ince, ayna parçalarıyla süslü bir dansçı. Arka planda kül yağan bir rıhtım. Tutarlı ışık, kül grisi ve kor kırmızısı. Yazı yok. 21:9.", "Artbook sayfası düzeninde dokuz fantastik arma ve işaret, eski parşömen üstünde mürekkep ve sulu boya. Bir defter ve kalem mührü; bir terazi; bir barut boynuzu; beyaz yünden bir düğüm; bir demir kafes; kapalı bir ağız; avuçta kül; bir tuz kristali ve halat; beş koltuklu bir masa. Her biri tek renk mürekkeple, sade. Yazı, harf ve sayı yok. 3:2.", "Karakter portresi, belden yukarı. Gri, kül yağan bir rıhtımda duran otuzlarında bir kadın rehber. Sırtında eski, çizik, kendisine büyük gelen yuvarlak bir kalkan. Yüzü rüzgârdan sertleşmiş, bakışı denize değil kaleye dönük. Arkada yanaşan bir gemi. Düşük doygunluk, soğuk ışık. Yazı yok. 4:5.", "Karakter portresi. Ellili yaşlarında, elleri ve kolları eski yanık izleriyle dolu bir demirci, örsünün başında. Çekicinin sapında aşınmış eski bir damga. Gözleri suçlu ama dimdik. Ocağın turuncu ışığı yüzünün bir yarısında. Yazı yok. 4:5.", "Loş bir han içi, köşede masada tek başına oturan zayıf, yaşlanmış bir adam. Tavandan mavi camlı lambalar sarkıyor, her şey soğuk mavi ışıkta. Adamın gölgesi fizik kurallarına aykırı biçimde lambaya doğru düşüyor. Önünde dokunulmamış bir kupa. Arka planda bulanık müşteriler. Sessiz, tekinsiz. Yazı yok. 4:5.", "Yakın plan, yeraltında kaba bir taş duvar. Taşa kazınmış basit bir işaret: üç dikey çizgi ve yanında bir halka. İşaretin tam üstüne, külün içine basılmış küçük, ince parmaklı bir el izi. Tek bir fenerin sıcak ışığı yandan vuruyor, gerisi karanlık. Yazı yok. 1:1.", "Fantastik bir kasaba meydanında ilk gerçek yağmur. Taşlar ıslak ve parlak, kül çamura dönüp oluklardan akıyor. İnsanlar başlarını kaldırmış göğe bakıyor; biri ağlıyor ama yüzü huzurlu. Gökyüzü ilk kez görünüyor, bulutlar arasında soluk bir ışık. Kül grisinden temiz griye geçen palet, tek sıcak ışık. Yazı yok. 16:9."];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BANDS=[['Kül Mahzeni','var(--b1)'],['Boğuk Katakomblar','var(--b2)'],['Solgun Orman','var(--b3)'],['Kızıl Dökümhane','var(--b4)'],['Kemik Katedrali','var(--b5)']];
+const PAT={10:'patron-i-mezar-krali-vorh',20:'patron-ii-bogulmus-rahibe-ilse',30:'patron-iii-kok-ana-verdra',40:'patron-iv-demirci-ana-kethra',50:'patron-v-kul-piskoposu-aurel'};
+const REG={
+kale:['Kül Kalesi','Brorest Kalesi · Batı Kıyı\'nın kuzey ucu','Ak Dağlar\'ın denize diz çöktüğü koyda, kuyunun çevresinde dört halka halinde büyümüş yedi bin kişilik kasaba. Haritada hâlâ Brorest yazar.',[['kale','Maddeyi oku'],['k-01','Karar K-01']]],
+kiyi:['Batı Kıyı ve adalar','Toffin kıyısı','Kayalık kıyı, yosun tarlaları ve takımadalar. Toffin limanları yarı bağımsızdır. Kül buradan denize karışır ve su gri akar.',[['kacakcilar-ve-toffin','Kaçakçılar ve Toffin'],['kale','Kül Kalesi']]],
+sessiz:['Sessiz Kıyı','Denizin ötesi','Toffin\'lerin bilip sakladığı kıyı. Yaşlı kaptanlar adını anar ve konuyu değiştirir. Hikâyelerinin son cümlesi hep renksiz biter.',[['gizemler','Gizemler']]],
+akdaglar:['Ak Dağlar','Barkot toprakları','On üç Barkot klanının yaylaları ve demir madenleri. Vorr klanının meclisinde bin yıldır boş duran bir yer vardır.',[['patron-i-mezar-krali-vorh','Mezar Kralı Vorh'],['kapakcilar','Kapakçılar']]],
+inn:['Karlı zirveler','Inn toprakları','Inn tapınakları ve teraslar. Inn\'ler acıyı duyar; kuyunun ağzında duran Sennu, Kaynak\'ın acısını dinlemek için buradan indi.',[['sennu-kapakcilarin-inn-i','Sennu'],['kaynak','Kaynak']]],
+pkye:['Pkye yamaçları','Yedi saray','Dağların batı eteğinde ovaya ve denize bakan saraylar. Kuyuyu Phkelk evinin borcu açtı; külü Tsaex evi satın aldı.',[['pkye-evleri-phkelk-vkarn-tsaex','Pkye evleri'],['katip-ylth','Kâtip Ylth']]],
+ollum:['Ollum','Büyük Toffin limanı','Tuz Evi\'nde Gessul kaptanları toplar; Phkelk vekili buradadır. Matkabın ucunun bir sandıkta olduğu söylenir.',[['kacakcilar-ve-toffin','Kaçakçılar ve Toffin'],['k-18','Karar K-18']]],
+brenmor:['Brenmor ve Devik','Batı Kıyı eyaleti','Toffin ile iç içe insan kasabaları. Liman ticareti ve melezleşen kıyı kültürü. Kül Kalesi\'nin sürgünlerinin çoğu bu yoldan gelir.',[['siniflar','Sekiz sınıf']]],
+tornhal:['Tornhal ve Vorr klanı','Dağın ilk basamağı','Gri taş sınır kasabası. Yarım gün ötede Vorr klanının rüzgârsız çanağı. Vorr\'un Kot\'u oradan Kül Kalesi\'ne indi.',[['vorr-un-kot-u','Vorr\'un Kot\'u'],['kapakcilar','Kapakçılar']]],
+kazi:['Kot Sırtı ve kazı yeri','Kilisenin kazısı','Rahiplerin hissetmeyen gençleri taşıdığı yer; gidenler dönmez. Kilise toprağı kazmayı uzun zamandır bilir.',[['sessizlik-kilisesi','Sessizlik Kilisesi'],['k-16','Karar K-16']]],
+ostrahal:['Ostrahal','Başkent','Nehrin kıvrımındaki tepede saray ve Sessiz Olan\'ın baş tapınağı. VII. Osric arşivde kayıp Antlaşma metnini arıyor.',[['imparatorluk','İmparatorluk'],['k-04','Karar K-04']]],
+orman:['Sıcak Ormanlar','Kefty toprakları','Nemli, çiçekli, sık ormanlar. Kaynak sırrını saraya sızdıran dedikodunun buradan geldiği söylenir.',[['ostrel-den-sahne-disinda','Sahne dışındakiler']]],
+dogu:['Doğu','Bozkır ve ateş dağı','Eski bozulmada ıssızlaşmış bozkır. Ötesindeki ateş dağı 1079\'da patladı; gökten yağan soğuk kül oradan gelir.',[['iki-kul','İki kül'],['kemik-katedrali-katlar-201-250','Kemik Katedrali']]]
+};
+const pop=$('#pop');
+function show(t,m,b,links){$('#popt').textContent=t;$('#popm').textContent=m;$('#popb').textContent=b;$('#popg').innerHTML=links.filter(l=>document.getElementById(l[0])).map(l=>'<a href="#'+esc(l[0])+'">'+esc(l[1])+'</a>').join('');pop.hidden=false;}
+$('#popx').addEventListener('click',()=>{pop.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pop.hidden=true});
+$('#popg').addEventListener('click',()=>{pop.hidden=true});
+document.querySelectorAll('.rg').forEach(g=>{
+ const f=()=>{const r=REG[g.dataset.k];if(r)show(r[0],r[1],r[2],r[3])};
+ g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
+});
+const well=$('#well');
+well.innerHTML=BANDS.map((b,i)=>{
+ const ds=DIYAR.slice(i*10,i*10+10);
+ return '<div class="bnd" style="--c:'+b[1]+'"><div class="gauge"><span>'+(i*50+1)+'</span><span>'+esc(b[0])+'</span><span>'+(i*50+50)+'</span></div><div class="bin"><h3><a href="#'+esc(ds[0].bid)+'">'+esc(ds[0].bolum)+'</a></h3><p class="meta">Katlar '+(i*50+1)+'–'+(i*50+50)+'</p><ol class="dl">'+ds.map(d=>'<li><button type="button" data-n="'+d.n+'" class="'+(d.n%10===0?'pa':d.n%10===5?'mu':'')+'"><b>'+d.n+'</b><span>'+esc(d.name)+'<em>'+esc(d.bekci)+'</em></span></button></li>').join('')+'</ol></div></div>';
+}).join('');
+well.addEventListener('click',e=>{const bt=e.target.closest('button[data-n]');if(!bt)return;const d=DIYAR[+bt.dataset.n-1];const L=[[d.bid,'Bölümü oku']];if(PAT[d.n])L.push([PAT[d.n],'Patronu oku']);if(d.n%10===5)L.push(['bolum-muhafizlari-ve-bes-ihanet','Muhafızın ihaneti']);show('Diyar '+d.n+' · '+d.name,'Katlar '+d.kat+' · Bekçi: '+d.bekci,d.mem,L)});
+// spoilers
+const dipB=$('#dip');
+function setDip(on){document.body.classList.toggle('dip',on);document.querySelectorAll('details.gate').forEach(d=>d.open=on);dipB.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('km-dip',on?'1':'0')}catch(e){}}
+let dip0=false;try{dip0=localStorage.getItem('km-dip')==='1'}catch(e){}
+setDip(dip0);
+dipB.addEventListener('click',()=>setDip(!document.body.classList.contains('dip')));
+document.addEventListener('click',e=>{const s=e.target.closest('.spoil');if(s&&!s.classList.contains('shown')&&!document.body.classList.contains('dip')){s.classList.add('shown');e.preventDefault()}});
+// tables scroll
+document.querySelectorAll('article table').forEach(t=>{const w=document.createElement('div');w.className='tw';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+// copy
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{const t=PROMPTS[+b.dataset.i];const done=()=>{b.textContent='Kopyalandı';setTimeout(()=>b.textContent='Kopyala',1600)};try{navigator.clipboard.writeText(t).then(done,()=>{sel(b)})}catch(e){sel(b)}}));
+function sel(b){const p=b.closest('li').querySelector('p');const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seçildi, kopyala'}
+// routing
+const arts=[...document.querySelectorAll('.art')];
+const navA=[...document.querySelectorAll('#nav a')];
+function go(){
+ let h=decodeURIComponent(location.hash.slice(1))||'rehber';
+ let el=h?document.getElementById(h):null;let art=el&&el.closest('.art');
+ if(!art){art=$('#rehber');el=null}
+ arts.forEach(a=>a.hidden=a!==art);
+ navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+art.id));
+ const on=navA.find(a=>a.classList.contains('on'));if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
+ pop.hidden=true;
+ let d=el&&el.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}
+ if(el&&el!==art){requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}else window.scrollTo(0,0);
+}
+addEventListener('hashchange',go);go();
+// search
+const q=$('#q'),res=$('#res');
+const low=s=>s.toLocaleLowerCase('tr');
+const texts=arts.map(a=>[a.id,low(a.textContent)]);
+const AT={};arts.forEach(a=>{const h=a.querySelector('h2,h1');AT[a.id]=h?h.textContent:a.id});AT.rehber='Rehber';
+q.addEventListener('input',()=>{
+ const v=low(q.value.trim());if(v.length<2){res.hidden=true;return}
+ let hits=INDEX.filter(e=>low(e.t).includes(v)).slice(0,10).map(e=>[e.id,e.t,AT[e.a]||'']);
+ if(hits.length<6)texts.forEach(([id,t])=>{if(t.includes(v)&&!hits.some(h=>h[0]===id))hits.push([id,AT[id],'metinde geçiyor'])});
+ res.innerHTML=hits.length?hits.slice(0,12).map(h=>'<li><a href="#'+esc(h[0])+'">'+esc(h[1])+'<small>'+esc(h[2])+'</small></a></li>').join(''):'<li><a href="#rehber">Sonuç yok</a></li>';
+ res.hidden=false;
+});
+res.addEventListener('click',()=>{res.hidden=true;q.value=''});
+document.addEventListener('click',e=>{if(!e.target.closest('.sx'))res.hidden=true});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=res.querySelector('a');if(a){location.hash=a.getAttribute('href');res.hidden=true;q.blur()}}});
+}
+</script>
+</body>
+</html>

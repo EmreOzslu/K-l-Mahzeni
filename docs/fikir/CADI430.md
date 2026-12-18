@@ -1,4 +1,6 @@
-# 427 · Fırtına Cadısı: kadın mocap ile duruş, yürüyüş, koşu
+# 430 · Fırtına Cadısı: kadın mocap ile yürüyüş ve koşu
+
+Duruş main'deki `427_cadi_durus` (IDLE427, aynı Female1_A02_Sway) ile oynar; 430 durunca söner ve duruşu ona bırakır. `SET.durus427=false` olursa 430'daki duruş klibi yedek olarak devreye girer.
 
 ## Kaynak
 
@@ -14,7 +16,7 @@ ACCAD Open Motion Project, The Ohio State University. Lisans CC BY 3.0. Atölye 
 
 ## Pişirme
 
-`tools/mocap_cadi427.py` (`--write` ile yeniden pişirir, argümansız doğrular).
+`tools/mocap_cadi430.py` (`--write` ile yeniden pişirir, argümansız doğrular).
 
 - **İskelet:** cadi.glb'den okunur. Şövalyedeki 375 (duruş: iki kemik IK, sabit ayak) ve 379 (adım: düzleştirilmiş yol, kapalı dikiş) ile aynı yöntem.
 - **Kadın tabanı:** ayaklar kalça genişliğinde, bir ayak hafif önde. Kollara cüppe payı verildi.
@@ -25,7 +27,7 @@ ACCAD Open Motion Project, The Ohio State University. Lisans CC BY 3.0. Atölye 
 
 ## Oynatma
 
-`src/js/x/427_cadi_mocap.js`:
+`src/js/x/430_cadi_mocap.js`:
 
 - **Kemik sahipliği:** 20 yerel kemik kayda geçer. Yalnız çizilen model kayar; dünya konumu, hız, çarpışma ve girdi değişmez.
 - **Evre:**
@@ -40,11 +42,11 @@ ACCAD Open Motion Project, The Ohio State University. Lisans CC BY 3.0. Atölye 
   - büyü, saldırı, yuvarlanma, sersemleme, binek;
   - zindanda 9 m içinde düşman;
   - pil tasarrufu, LOW profil, hareket azaltma tercihi.
-- **Kapatma:** `SET.cadi427=false`.
+- **Kapatma:** `SET.cadi430=false`.
 
 ## Test
 
-`tools/tests/cadi427.py`:
+`tools/tests/cadi430.py`:
 
 - Kliplerin çözülmesi.
 - Yarım çubukla yürüyüş ve tam çubukla koşu ağırlığının 1'e çıkması.

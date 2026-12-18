@@ -7,26 +7,69 @@
 
 <p align="center"><a href="https://emreozslu.github.io/K-l-Mahzeni/"><img src="docs/readme/play-tr.svg" width="230" height="48" alt="Tarayıcıda oyna"></a></p>
 
-<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a></p>
+<p align="center"><a href="https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest">Android APK</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/editor/">Varlık Atölyesi</a> &nbsp;·&nbsp; <a href="docs/oto/CHANGELOG.md">Sürüm notları</a> &nbsp;·&nbsp; <a href="https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/">Dünya vikisi</a></p>
+
+<p align="center"><img src="docs/readme/ozet-tr.png" width="100%" alt="50 diyara yayılan 250 kat · 8 sınıf ve 48 yükseliş yolu · dört kişilik parti ve Kül Arenası · tarayıcı ve Android; dokunmatik ekran, klavye ve kumanda."></p>
 
 ## Demir kafes
 
 Kül Kalesi’nin meydanında, kuyunun ağzında demir bir kafes asılı. İster tek başına bin, ister dört kişilik bir ekiple. Aşağıda 250 kat var. Her beş katta bir başka diyara geçersin. Heyben doldukça karar zorlaşır: Ganimetle kaleye mi döneceksin, bir kat daha mı ineceksin?
 
-<p align="center"><img src="assets/intro/class-sovalye.webp" width="12%" alt="Kül Şövalyesi" title="Kül Şövalyesi"><img src="assets/intro/class-avci.webp" width="12%" alt="Gölge Avcısı" title="Gölge Avcısı"><img src="assets/intro/class-cadi.webp" width="12%" alt="Fırtına Cadısı" title="Fırtına Cadısı"><img src="assets/intro/class-bekci.webp" width="12%" alt="Zincir Bekçisi" title="Zincir Bekçisi"><img src="assets/intro/class-rahip.webp" width="12%" alt="Kan Rahibi" title="Kan Rahibi"><img src="assets/intro/class-dansci.webp" width="12%" alt="Ayna Dansçısı" title="Ayna Dansçısı"><img src="assets/intro/class-rahibe.webp" width="12%" alt="Kül Mızrakçısı" title="Kül Mızrakçısı"><img src="assets/intro/class-arbalet.webp" width="12%" alt="Demir Arbaletçi" title="Demir Arbaletçi"></p>
+<p align="center"><img src="docs/readme/kasaba.jpg" width="100%" alt="Kül Kalesi’nin merkezindeki kafes asansörünün oyun içi görüntüsü."><br><sub>Kül Kalesi &nbsp; / &nbsp; Meydandaki asansör · Önceki beta sürümü</sub></p>
 
-**Zincir Bekçisi** düşmanlarını kendine çeker. **Ayna Dansçısı** gözden kaybolur, ardında bir yansıma bırakır. Sekiz sınıf ve 48 yükseliş yolu arasından kendi tarzını seç. İlk bulduğun parçalardan en nadir ganimetlere kadar her sınıfa özgü 20 ekipman görünümü var.
+## Sekiz sınıf
 
-<details>
-<summary><strong>Mahzen notları</strong> · Dövüş, senetler ve Tek Can</summary>
+<p align="center"><img src="docs/readme/siniflar-tr.jpg" width="100%" alt="Sekiz sınıf: Kül Şövalyesi (Öfke), Fırtına Cadısı (Mana), Gölge Avcısı (Odak), Kan Rahibi (Ruh), Demir Arbaletçi (Barut), Kül Mızrakçısı (Odak), Zincir Bekçisi (Gerilim) ve Ayna Dansçısı (Ritim). Kül Şövalyesi ve Fırtına Cadısı web önizlemesinde açık olarak işaretli."></p>
 
-- Zayıf noktayı kolla, son anda sıyrıl ve elit düşmanın dengesini boz.
-- Daha büyük risk almak için senetle in. Tek Can modunda ölürsen karakterin hayalete dönüşür.
+**Zincir Bekçisi** düşmanlarını kendine çeker. **Ayna Dansçısı** gözden kaybolur, ardında bir yansıma bırakır. Sekiz sınıf ve 48 yükseliş yolu arasından kendi tarzını seç: 50. seviyede bir yol, 100. seviyede bir ilahlık; her birinin oynayışı değiştiren kendi kuralı var. İlk bulduğun parçalardan en nadir ganimetlere kadar her sınıfa özgü 20 ekipman görünümü var.
+
+Web önizlemesinde **Kül Şövalyesi** ve **Fırtına Cadısı** açık; diğer altı sınıf orada *çok yakında* olarak görünüyor.
+
+## İniş
+
+<p align="center"><img src="docs/readme/inis-tr.png" width="100%" alt="Bir diyarın şeması: Kül Kalesi’ndeki kafes asansörden birinci ile beşinci kat arasına iniş, güvenli oda ve dönüm katı; ×1,00’dan ×1,60’a yükselen derinlik serisi göstergesi."></p>
+
+Beş katlık her diyarın bir ritmi var. Katlardan biri **dönüm katı**: Diyar Bekçisi, iki muhafızı ve arkalarında bir sandık. Bir başkasında **güvenli oda** var; yakında düşman yokken can ve mana dolar. İkisi de kat numarasından belirlendiği için partideki herkes aynı diyarla karşılaşır.
+
+Kaleye uğramadan indikçe **derinlik serisi** büyür: her katta ganimet miktarına %8 eklenir, en çok %60’a kadar. Daha büyük risk almak için inişe bir **senet** bağla. **Tek Can** modunda ölürsen karakterin hayalete dönüşür.
+
+## Dövüş
+
+<p align="center"><img src="docs/readme/dovus-tr.png" width="100%" alt="Dört dövüş notu: kusursuz kaçış, kırılma, elemente göre renklenen uyarılar ve isabet."></p>
+
+- **Kusursuz kaçışı** tuttur: zaman bir an yavaşlar, ardından garanti kritik karşı vuruş gelir.
+- Zayıf noktayı kolla ve elit düşmanın dengesini **kır**; her kırılma bir sonrakini zorlaştırır.
+- **Uyarıyı oku**: yer işaretleri elementinin rengini taşır, tehlikeli vuruşlar inmeden hemen önce parlar.
 - Birlikte oynamak için oda kodunu paylaş ya da arenada başka bir oyuncuyla karşılaş.
 
-</details>
+## Ekipman ve ganimet
 
-<p align="center"><img src="docs/readme/kasaba.jpg" width="100%" alt="Kül Kalesi’nin merkezindeki kafes asansörünün oyun içi görüntüsü."><br><sub>Kül Kalesi &nbsp; / &nbsp; Meydandaki asansör · Önceki beta sürümü</sub></p>
+<p align="center"><img src="docs/readme/iscilik-tr.png" width="100%" alt="10, 25, 40, 60, 80 ve 100. eşya seviyelerinde +1, +6, +16, +36, +64 ve +100 katkı veren altı işçilik kademesinin grafiği."></p>
+
+<p align="center"><img src="docs/readme/ganimet-tr.png" width="100%" alt="Normal’den İlahi’ye yedi nadirlik. Efsanevi iki saatlik, Eşsiz on saatlik aktif oyun sayacına bağlı."></p>
+
+Ekipmanın **işçiliği** eşya seviyesiyle birlikte artar; en nadir renkler yalnız şansa değil, düzenli bir tempoya bağlı gelir. Standart patronlar artık Nadir, Efsanevi ve Eşsiz eşyaları yağdırmak yerine belirli olasılıkları hedefler.
+
+## Son gelişmeler
+
+<p align="center"><img src="docs/readme/mahzen-oncesonra-tr.jpg" width="100%" alt="Aralık 2026’daki duvar, sis, temas gölgesi ve mobil savaş göstergesi güncellemesinden önce ve sonra aynı mahzen odası."></p>
+
+| Alan | Aralık 2026’da ne değişti? |
+| --- | --- |
+| **Web önizlemesi** | Kül Şövalyesi ve Fırtına Cadısı tarayıcıda açık. |
+| **Kül Şövalyesi** | Hareket yakalama kayıtlarından uyarlanan yürüyüş, koşu, dönüş ve duruşlar; yenilenen Kalkan Hücumu, Kül Hamlesi ve Savaş Narası; zırhın üstüne oturan pelerin. |
+| **Dövüş** | Darbenin değdiği yerde kıvılcım, darbe yönüne göre geri sekme, elemente göre renklenen uyarılar ve tehlikeli vuruştan önce parıltı. |
+| **Arayüz** | Can azalınca uyaran can haznesi, ince tecrübe çubuğu ve telefonda varsayılan olarak elle kuşanma. |
+| **Ekipman** | Eşya seviyesine göre altı işçilik kademesi; iki web sınıfında kademeyle büyüyen süsler. |
+| **Ganimet** | Patronlar için belirli ganimet hedefleri; Efsanevi ve Eşsiz düşüşler için aktif oyun sayaçları. |
+| **Mahzen** | Her diyarda dönüm katı ve güvenli oda, derinlik serisi; yenilenen duvarlar, sis ve temas gölgeleri. |
+| **Performans** | Telefonlar Ultra netlik ayarıyla açılır. 90 Hz ve üstü ekranlarda Oto kare hızı ekranın kendi hızını dener, görüntü kalitesini düşürmeden önce 60’a döner. |
+
+Bu değişikliklerin çoğu yeni ve ince ayarı sürüyor. Yayınlanan her sürüm [sürüm notlarında](docs/oto/CHANGELOG.md) yer alıyor.
+
+## Ostrel dünyası
+
+**[Kül Mahzeni vikisi](https://emreozslu.github.io/K-l-Mahzeni/docs/wiki/)**, oyunun hikâyesine ve dünyasına oyuncu gözüyle bir rehberdir. Batı Kıyı ile Kül Kalesi'nin tıklanabilir haritası, 50 diyarın tamamını gösteren kuyu kesiti, beş bölüm patronu, sekiz sınıf, fraksiyonlar ve ana karakterler burada. Hikâyenin sırları sen açana kadar gizli kalır; oynamadan önce de rahatça okuyabilirsin.
 
 ## Oyuna başla
 
@@ -39,6 +82,8 @@ Kül Kalesi’nin meydanında, kuyunun ağzında demir bir kafes asılı. İster
 
 Kül Mahzeni, yalın JavaScript ve three.js r147 kullanır. [Kaynak dosyalarını](src/README.md) düzenledikten sonra web girişini [derleme aracıyla](tools/build.py) yeniden oluştur.
 
+[Varlık Atölyesi](editor/README.md) tarayıcıda çalışır. Sekiz kahraman için 3B poz stüdyosu, 900 hareket yakalama önizlemesinden oluşan bir kitaplık ve animasyon geri bildirimi için bir referans panosu içerir.
+
 [Repo haritası](docs/README.md) · [Geliştirici rehberi](docs/AGENT_QUICK.md) · [Yol haritası](docs/plan/README.md) · [Tasarım sistemi](docs/tasarim/README.md) · [Sorun bildir](https://github.com/EmreOzslu/K-l-Mahzeni/issues)
 
 </details>
@@ -47,6 +92,6 @@ Kül Mahzeni, yalın JavaScript ve three.js r147 kullanır. [Kaynak dosyaların�
 
 ### Emeği geçenler ve haklar
 
-Emre Can Özuslu, Kül Mahzeni’ni geliştirirken kodun, görsellerin, ses efektlerinin ve seslendirmelerin bir bölümünde yapay zekâ araçlarından yararlandı. Üçüncü taraf içeriklerin belgelenmiş kaynakları ve kullanım koşulları [varlık kredilerinde](assets/CREDITS.md) yer alıyor.
+Emre Can Özuslu, Kül Mahzeni’ni geliştirirken kodun, görsellerin, ses efektlerinin ve seslendirmelerin bir bölümünde yapay zekâ araçlarından yararlandı. Üçüncü taraf içeriklerin belgelenmiş kaynakları ve kullanım koşulları [varlık kredilerinde](assets/CREDITS.md) yer alıyor. Karakter ve atölye hareketlerinin bir bölümü, The Ohio State University bünyesindeki [ACCAD Open Motion Project](https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data) kayıtlarından [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) lisansıyla uyarlandı.
 
 <sub>© 2025–2026 Emre Can Özuslu. Tüm hakları saklıdır. Deponun herkese açık olması oyuna açık kaynak lisansı vermez. [Proje lisansı](LICENSE) ve [three.js MIT bildirimi](vendor/three-r147/LICENSE) için ilgili bağlantılara bak. Üçüncü tarafların kendi koşulları geçerlidir. Ortaklık veya onay ima edilmez.</sub>

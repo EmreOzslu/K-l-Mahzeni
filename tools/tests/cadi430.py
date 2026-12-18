@@ -1,4 +1,4 @@
-"""427: Fırtına Cadısı kadın mocap duruş/yürüyüş/koşu: klipler çözülür, girdiyle devreye girer, kapatılınca söner."""
+"""430: Fırtına Cadısı kadın mocap duruş/yürüyüş/koşu: klipler çözülür, girdiyle devreye girer, kapatılınca söner."""
 import os,threading,json,base64
 from pathlib import Path
 from functools import partial
@@ -13,18 +13,20 @@ class Handler(SimpleHTTPRequestHandler):
         except (BrokenPipeError, ConnectionError): pass
 
 def probe(page,ev):
-    st=lambda:ev("(()=>{const s=P.rig.kg170.c427;return s?[s.wi,s.ww,s.wr]:[0,0,0]})()")
-    assert ev("['idle','walk','run'].every(k=>CADI427.dec(k)&&CADI427.dec(k).every(Number.isFinite))")
+    st=lambda:ev("(()=>{const s=P.rig.kg170.c430;return s?[s.wi,s.ww,s.wr]:[0,0,0]})()")
+    assert ev("['idle','walk','run'].every(k=>CADI430.dec(k)&&CADI430.dec(k).every(Number.isFinite))")
     ev("FGOV.grace=Infinity;P.z+=6;window.__jv=setInterval(()=>{INP.joy={vx:0,vy:-.42};},5);true")
-    page.wait_for_function("()=>__ev('(P.rig.kg170.c427?.ww||0)>.99')",polling=100,timeout=20000)
+    page.wait_for_function("()=>__ev('(P.rig.kg170.c430?.ww||0)>.99')",polling=100,timeout=20000)
     ev("clearInterval(window.__jv);INP.joy=null;window.__jv=setInterval(()=>{INP.joy={vx:0,vy:-1};},5);true")
-    page.wait_for_function("()=>__ev('(P.rig.kg170.c427?.wr||0)>.99')",polling=100,timeout=20000)
+    page.wait_for_function("()=>__ev('(P.rig.kg170.c430?.wr||0)>.99')",polling=100,timeout=20000)
     ev("clearInterval(window.__jv);INP.joy=null;true")
-    page.wait_for_function("()=>__ev('(P.rig.kg170.c427?.wi||0)>.99')",polling=150,timeout=40000)
-    ev("SET.cadi427=false;true")
-    page.wait_for_function("()=>__ev('(P.rig.kg170.c427?.wi||0)===0')",polling=100,timeout=10000)
-    ev("SET.cadi427=true;true")
-    return 'yürüyüş, koşu, duruş, kapatma: tamam'
+    # durunca yürüyüş/koşu söner, duruşu 427 devralır
+    page.wait_for_function("()=>__ev('(P.rig.kg170.c430?.ww||0)+(P.rig.kg170.c430?.wr||0)===0&&(P.rig.kg170.idle427?.weight||0)>.99')",polling=150,timeout=40000)
+    ev("SET.cadi430=false;window.__jv=setInterval(()=>{INP.joy={vx:0,vy:-.42};},5);true")
+    page.wait_for_timeout(1500)
+    assert ev("(P.rig.kg170.c430?.ww||0)===0"), 'kapatma'
+    ev("clearInterval(window.__jv);INP.joy=null;SET.cadi430=true;true")
+    return 'yürüyüş, koşu, 427 duruşa devir, kapatma: tamam'
 def run(browser,origin,cls):
     ctx=browser.new_context(viewport={'width':851,'height':393},has_touch=True,is_mobile=True,service_workers='block')
     ctx.route_web_socket('**/*',lambda ws:None)
@@ -55,7 +57,7 @@ def run(browser,origin,cls):
     result=probe(page,ev)
     print(cls,result,flush=True)
     if False:
-        (Path(os.environ['KM_SHOTS'])/(cls+'426.png')).write_bytes(base64.b64decode(result['plate'].split(',')[1]))
+        (Path(os.environ['KM_SHOTS'])/(cls+'430.png')).write_bytes(base64.b64decode(result['plate'].split(',')[1]))
     assert not errors,errors[:4]
     ctx.close()
 
