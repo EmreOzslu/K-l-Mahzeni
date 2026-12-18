@@ -235,3 +235,18 @@ for(const prompt of ['“Deploy yapma” ne demek? Mainle pushla ve yayınla.','
  assert.equal(e.route(prompt).flags.publishRequested,true,prompt);
 }
 console.log('PASS: 7 deployment and production phrasing boundaries.');
+for(const [prompt,main,live] of [
+ ["Main'e pushla ve canlıya çıkmayalım",true,false],
+ ["Main'e pushla ve üretime alma lütfen",true,false],
+ ["Canlıya çıkarmayın ve main'e pushla",true,false],
+ ["Üretime alma ve deploy et",false,false],
+ ["Bunu canlıya çıkarma ve yayınla",false,false],
+ ["Yayınla ve main'e pushlamayın",false,true],
+ ["Main'e pushla ve yayınla",true,true],
+ ["'Üretime alma ve deploy et' ifadesini yaz",false,false],
+ ["Üretime alma ve testler geçerse main'e pushla",false,false]
+]){
+ const {mainRequested,publishRequested}=e.route(prompt).flags;
+ assert.deepEqual([mainRequested,publishRequested],[main,live],prompt);
+}
+console.log('Yayın bağlacı: 9 olumsuz, olumlu ve koşullu sınır geçti.');
