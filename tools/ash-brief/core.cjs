@@ -22,7 +22,7 @@ const AshBrief = (() => {
  const explicitFiles=text=>uniq((text.match(/(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+/gi)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
  const protect=/\b(dokunma|bozma|koru|degistirme|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
  const onlyPlan=/\b(?:(?:sadece|yalniz|once)\s+(?:oner|listele|tasarla|goster|onizleme|gorsel|incele)|(?:sadece|yalniz|yalnizca)\s+(?:bir\s+)?(?:plan(?:i|lama)?|taslak|rapor)\s+(?:hazirla|cikar|yaz|sun|olustur))\b/;
- const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla|pushla|iyilestir|kuvvetlendir|guclendir|entegre et)\b/;
+ const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla|pushla|iyilestir|kuvvetlendir|guclendir|entegre et|sadelestir|sadelestirelim)\b/;
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
@@ -39,7 +39,7 @@ const AshBrief = (() => {
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|kontrol et|dogrula)\b/;
  const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»|(?<![\p{L}\p{N}])'[^'\r\n]+'(?![\p{L}\p{N}])/gu;
  const discussing=/\b(?:ne demek|ne olur|ne oluyor|ne ise yarar|mi diyorsun|mu diyorsun|denince|komutu (?:nedir|ne|nasil)|kelimesini|ifadesini|ornegini)\b/;
- const stopCommand=/^(?:lutfen )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$|vazgectim$)/;
+ const stopCommand=/^(?:lutfen )?(?:simdilik )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$|vazgectim$)/;
  const clauses=s=>s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
   const list=sentence.split(/\s+ve\s+/i);
   if(list.length<2)return [sentence];

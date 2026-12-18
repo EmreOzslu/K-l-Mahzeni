@@ -497,3 +497,21 @@ for(const [prompt,change,publish] of [
  ['Vazgeçtim. Şu animasyonu güçlendir.',false,false],
 ]){const a=e.route(prompt);assert.deepEqual([a.flags.changeRequested,a.flags.publishRequested],[change,publish],prompt);}
 console.log('6 actual Turkish visual/implementation phrases passed');
+
+{
+ const casos=[
+  ['Şimdilik dur.',false,true],
+  ['Şimdilik dur; ama bug listesini raporla.',false,true],
+  ["Şimdilik dur, main'e pushla.",false,true],
+  ['Lütfen şimdilik bekle, canlıya al.',false,true],
+  ['Müziği şimdilik durdur, görev panelini sadeleştir.',true,false],
+  ['Yalnız animasyon işini durdur ve diğerlerine devam et.',false,false],
+  ['“Şimdilik dur” metnini kayda ekle.',true,false]
+ ];
+ for(const [text,changeRequested,stop] of casos){
+  const x=e.route(text);assert.equal(x.flags.changeRequested,changeRequested,text);
+  assert.equal(x.flags.stop,stop,text);
+  assert.equal(x.flags.mainRequested,false,text);assert.equal(x.flags.publishRequested,false,text);
+ }
+ console.log('7 global durdurma, yerel kapsam ve alıntı testi geçti.');
+}
