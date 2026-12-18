@@ -30,7 +30,7 @@ const AshBrief = (() => {
  const noMain=/\b(?:pushlama|birlestirme|gonderme|yayinlama|alma|gecme|dokunma|degistirme)(?:yin|yalim|yelim)?(?: (?:lutfen|sakin|simdilik)){0,2}$/;
  const deniesMain=p=>mainTarget.test(p)&&noMain.test(p);
  const guarded=p=>protect.test(p)||noLive.test(p)||deniesMain(p);
- const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|her sey yolundaysa)\b/;
+ const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|her sey yolundaysa)\b/;
  const personalReview=/\b(?:begenirsem|begendiysem|icime sinerse|istedigim gibiyse|oldu dersem|tamam dersem|uygun bulursam)\b/;
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|kontrol et|dogrula)\b/;
  const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»/g;
