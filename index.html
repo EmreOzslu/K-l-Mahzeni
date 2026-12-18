@@ -75039,8 +75039,8 @@ if(typeof mode132==='function'){const _m=mode132;mode132=function(){const m=_m.a
   return m==='ultra'&&SET.netlik!=='ultra'&&!autoAndroid132()?'dengeli':m;};
  try{netInit31();fgApply();}catch(e){}}
 
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088, P096) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe / s628uyari / s628kart = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe / s628uyari = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -75208,24 +75208,6 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
   S628.n.uyari=n;return n;}
  setInterval(()=>{try{tur628();}catch(e){}},200);
  window.__s628.uyari=()=>({gizli:tur628()});}
-/* ================= P096 · kasaba ve derin bölümlerin yükleme kartı (anahtar: SET.s628kart) =================
- 514 yalnız 1–50. katlara kart bağlıyordu; kasaba ve 51–250 (II–V. bölüm) kartı görselsiz, notsuz geliyordu.
- Burada repodaki Artbook levhaları (assets/artbook/g-01, g-06…g-09) ve resmî vikinin herkese açık yer notları bağlanır.
- Patron adı ve gizli gerçek yok. Görsel gelmezse ya da geç gelirse 297'nin düz arka yüzü kalır; kart kalkışı yine 297'nin hazır sinyaline bağlı. */
-{const K628={
-  town:{art:'assets/artbook/g-01.webp',credit:['Kül Kalesi · Kara Yağış’ın üçüncü günü','Ash Keep · third day of the Black Fall'],
-   lore:['Haritada hâlâ Brorest yazar. Kimse öyle demez.','The map still says Brorest. Nobody calls it that.']},
-  'act-1':{art:'assets/artbook/g-06.webp',credit:['Boğuk Katakomblar · Eşik','Muffled Catacombs · Threshold'],
-   lore:['Brorest’in eski mezarlıkları ve Sessizlik rahibelerinin manastır altı. Toffin gemileri suyun altından gelen bir çan sesi duyduğunu anlatır.','Brorest’s old graveyards and the vaults beneath the Silence nuns’ monastery. Toffin ships tell of a bell ringing under the water.']},
-  'act-2':{art:'assets/artbook/g-07.webp',credit:['Solgun Orman · İz','Pale Forest · Trail'],
-   lore:['Ak Dağlar’ın köklerinden büyümüş, ışıksız, renksiz bir orman. Burada her şey yaşar ve hiçbir şey büyümez.','A lightless, colourless forest grown from the roots of the White Mountains. Here everything lives and nothing grows.']},
-  'act-3':{art:'assets/artbook/g-08.webp',credit:['Kızıl Dökümhane · Söndürülmüş ocak','Crimson Foundry · Banked hearth'],
-   lore:['Konsey’in 1063’te kurduğu işlik ve altındaki daha eski ocaklar. 1071’de söndürüldü. Ocak sönmedi.','The Council’s foundry, founded in 1063, and the older hearths beneath it. It was put out in 1071. The hearth was not.']},
-  'act-4':{art:'assets/artbook/g-09.webp',credit:['Kemik Katedrali · Sessiz nef','Bone Cathedral · Silent nave'],
-   lore:['Kilisenin 553’te bozkırda açtığı Kasvetli Kazı beş yüz yıl boyunca aşağı indi ve burada durdu.','The Grim Dig the Church opened on the steppe in 553 went down for five hundred years and stopped here.']}};
- const kur=on=>{if(typeof LOADCARD297==='undefined')return 0;let n=0;for(const k in K628)if(LOADCARD297.register(k,on?K628[k]:{}))n++;return n;};
- try{kur(on628('kart'));}catch(e){}
- window.__s628.kart=on=>kur(on!==false);}
 
 /* Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. */
 (()=>{
