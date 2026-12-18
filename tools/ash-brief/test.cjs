@@ -404,3 +404,17 @@ console.log('Dokuz hedef bağlama ve önizleme sınırı geçti.');
  for(const [s,m,p,c] of cases){const {flags:f}=e.route(s);assert.deepEqual([f.mainRequested,f.publishRequested,f.changeRequested],[m,p,c],s);}
  console.log('Dokuz alıntı, örnek ve gerçek teslim isteği geçti.');
 }
+
+{
+ const wraps=[["'","'"],["‘","’"],['"','"'],['“','”'],['«','»'],['`','`'],['```','```']];
+ let count=0;
+ for(const [l,r] of wraps)for(const sample of ['mainle pushla ve yayınla','ana dala al ve canlıya çık','üretime deploy et','canlıya al!']){
+  const quoted=l+sample+r,example='Not olarak sakla: '+quoted;
+  const a=e.route(example).flags;
+  assert.deepEqual([a.mainRequested,a.publishRequested],[false,false],quoted);
+  const b=e.route(example+'\nŞimdi gerçekten mainle pushla ve yayınla.').flags;
+  assert.deepEqual([b.mainRequested,b.publishRequested],[true,true],quoted);
+  count+=2;
+ }
+ console.log(count+' tırnak biçimi ve ayrı teslim komutu kontrolü geçti.');
+}
