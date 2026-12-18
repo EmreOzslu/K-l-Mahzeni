@@ -120,3 +120,9 @@ Bu turda ana dal, canlı ayarlar ve varlık dosyaları değişmedi.
 - **Açık araç:** Köz Baskısı kaynak işareti APK ve AAB'deki oyun HTML'inde birer kez bulundu. İki oyun HTML'inin SHA-256 değeri aynı; kapalı beta Bestiyer folyoları iki Android arşivinde de bulunmadı.
 - **Ash Engine:** Son yerel regresyon kontrolünde 7 plan/ana dal, 10 canlı yayın dili ve 7 üretim dili sınırı yeniden geçti. Yeni yönlendirme kuralı eklenmedi.
 - **Bakım:** 920c207 yayınındaki yayımlanmış APK ve AAB ayrı indirildi. Önceden not edilen iki GitHub SHA-256 değeriyle birebir eşleşti, ZIP bütünlük kontrolü geçti. Cihaza kurulmadı ve imza zinciri için ayrı bir doğrulama yapılmadı. Ana dal veya canlı ayarlar değiştirilmedi.
+
+## 18 Aralık 05.15 · Üç hat
+
+- **Açık araç:** Yayımlanmış APK ve AAB'de oyun varlıklarının tamamı yol ve dosya baytı olarak aynı (**1.384/1.384**). Dört mevcut ses kaynak notu iki pakette de var; bu, web paketlerine veya ticari lisansa ilişkin yeni bir doğrulama değil.
+- **Ash Engine:** [Dokuz yeni bağlaç senaryosu](https://github.com/EmreOzslu/K-l-Mahzeni/commit/853ff60fcf46b624854d3853190ee663d9f9f1be) ve mevcut testlerin tamamı yerelde geçti. “Main'e pushla ve canlıya çıkmayalım” yalnız ana dalı işaretliyor; “üretime alma ve deploy et” çelişkisinde yayın işaretlenmiyor. Araç işlem yapmaz.
+- **Bakım:** Bir önceki turda indirilen `920c207` AAB, Java JarFile doğrulaması açıkken tüm META-INF dışı dosyalar okunarak sınandı: **1.719 imzalı, 0 imzasız**. İmzacı sertifika SHA-256: `7ad506d4605cac98ed1b29e38e0b38d9db3dca2bb2f98672f164972a92315654`. Bu, arşiv imzasının kendi sertifikasıyla doğrulanmasıdır; sertifikanın Google Play'de kayıtlı beklenen anahtar olduğu, APK imzası ve cihaz kurulumu henüz doğrulanmadı. Ana dal ve canlı dağıtım değiştirilmedi.
