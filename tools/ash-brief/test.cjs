@@ -250,3 +250,18 @@ for(const [prompt,main,live] of [
  assert.deepEqual([mainRequested,publishRequested],[main,live],prompt);
 }
 console.log('Yayın bağlacı: 9 olumsuz, olumlu ve koşullu sınır geçti.');
+for(const [prompt,main,live] of [
+ ["Ana dala almayalım ve main'e pushla",false,false],
+ ["Yayınla ve ana dala almayalım",false,true],
+ ["Main'e pushla ve ana dala dokunmayalım",false,false],
+ ["Önizleme ver, dağıtıma çıkarma ve yayınla",false,false],
+ ["Dağıtıma taşımayalım ve main'e pushla",true,false],
+ ["Dağıtıma çıkar ve yayınla",false,true],
+ ["Ana dala göndermeyelim ama görev dalına pushla",false,false],
+ ["Ana dala pushlayalım ve yayınla",true,true],
+ ["Ana dala al ve yayınla",true,true]
+]){
+ const {mainRequested,publishRequested}=e.route(prompt).flags;
+ assert.deepEqual([mainRequested,publishRequested],[main,live],prompt);
+}
+console.log('Dokuz ek dağıtım ve kibar ana dal yasağı sınırı geçti.');
