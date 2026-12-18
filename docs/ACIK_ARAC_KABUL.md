@@ -127,3 +127,7 @@ Aynı kaynakla yerelde hazırlanmış açık demo ve kapalı beta paketlerinin i
 `111d556` kaynak ve mevcut yerel beta paketiyle 15 Brorest çevrimiçi durum, 18 çevrimiçi eşleme, 10 kayıt izolasyonu, 8 geri yükleme testi geçti; otomatik kaydın çakışma ve silme koruması ile yerel parti oylaması da geçti. Kaynak HTML parti testine açık yol olarak verildi; geçici /tmp varsayılan girdisi kullanılmadı.
 
 P041 testinde yerel paket zaten yama taşıdığı için önceki geliştirme betiğinin yamayı yeniden uygulaması doğru girdi değildi. Betiğin sadece yeniden yama adımı yerel kopyada kaldırılıp paket içindeki fonksiyonlar doğrudan çalıştırıldı: Şövalye → Cadı ve Cadı → Şövalye yönleri, 120 ms sıra değişimi/tekrar/kayıp, normal dash ile geri taklanın ayrımı **2/2** geçti. Bunlar sentetik taşıma ve yerel testtir; canlı iki oyuncu testi, fiziksel FPS veya gerçek gecikme ölçümü değil. Colyseus/Nakama eklenmedi.
+
+## 18 Aralık 03.45 · Güncel sürümde gerçek yerel WebSocket taşıması
+
+Canlı yapı numarası 920c207 doğrulandı. Aynı kaynaktan üretilmiş korumalı HTML ve mevcut Playwright WebSocket taşımasıyla Descent kabul paketi **26/26**, atlanan yok. Önceki sentetik taşıma notundan farklı olarak iki WebSocket gerçekten localhost üzerinde açıldı; giriş ve mahzen, sıra dışı HP, tekrarlı hasar mesajı, doğrulanmış ölüm ve yeniden bağlanma aynı yerel testte çalıştı. Sahte Worker bağı ve test oyuncu durumları kullanıldı. Bu, canlı iki oyuncu, fiziksel cihaz veya gerçek ağ gecikmesi ölçümü değil. Yeni bağımlılık eklenmedi.
