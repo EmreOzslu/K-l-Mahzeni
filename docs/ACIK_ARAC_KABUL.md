@@ -151,3 +151,7 @@ Arşivden salt okunur ffprobe kontrolü: parça süreleri 199,656 s (`boss_music
 ## 18 Aralık 06.45 · Model sıkıştırma hedefi
 
 `920c207` Android arşivinde 1.384 oyun dosyasının 1.384 ayrı SHA-256 değeri var; birebir yinelenen varlık yok. Büyük sekiz kahraman GLB’si 29.661.476 B; gömülü WebP doku aralıkları 13.387.232 B (%45). Sekizinin GLB JSON’u da `EXT_texture_webp` gösteriyor. Mevcut dokuları sırf WebP’ye çevirmek ya da tam kopya silmek burada kazanç vaat etmiyor. Sırada Şövalye ve Cadı’nın geometri/animasyon aralıklarını ayırıp tek modelde açılış, rig pozu ve boyutla A/B ölçmek var. Bu turda oyun varlığı veya bağımlılık değiştirilmedi.
+
+## 18 Aralık 07.15 · Kahraman geometrisinde kayıpsız sıkıştırma deneyi
+
+Şövalye ve Cadı GLB’lerinde yalnız geometri ve iskelet baytlarını ayrı topladım. Dokulara dokunmadan Zstandard -8 denemesinde Şövalye 3.130.892 → 1.496.267 B, Cadı 1.671.568 → 877.200 B. Açılmış parçalar kaynakla bayt bayt aynı; iki GLB’nin içinde animasyon aralığı yok. Bu, paketli GLB değişikliği değil, ham alt aralık deneyi. Üretim yükleyicisine kod eklemedim. Tarayıcı açılış süresi, bellek ve çalışan rig A/B değerlendirilmeden kabul yok.
