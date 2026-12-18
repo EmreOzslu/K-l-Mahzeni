@@ -10,10 +10,27 @@ export async function createAccountSaves({fetchFn=fetch,keyForSlot,storage=local
  if(typeof user.accountId!=='string')throw new Error('Account unavailable');
  const pocket=(slot)=>'km-cf-v1:'+encodeURIComponent(user.accountId)+':'+slot;
  async function checkUser(){const now=await request('/api/account');if(now.accountId!==user.accountId)throw new Error('Account changed; switch from the title screen');}
+ // Use the same compare-and-swap endpoint on final unload. Never replay a
+ // local draft into a newly loaded revision, account or restored bfcache tab.
+ const game=globalThis.window?.__kmCloudSaveGame;
+ if(game&&globalThis.window?.addEventListener){
+  window.addEventListener('pagehide',event=>{
+   if(event.persisted||!game.inPlay())return;
+   const slot=game.playingId(),base=snapshots.get(slot),data=game.working();
+   if(!base?.data||!data||data===base.data||!Number.isSafeInteger(base.rev))return;
+   try{
+    const before=JSON.parse(base.data),after=JSON.parse(data);
+    if(!before.createdAt||before.createdAt!==after.createdAt||before.cls!==after.cls||before.name!==after.name)return;
+    const body=JSON.stringify({rev:base.rev,data});
+    if(new TextEncoder().encode(body).length>64000)return;
+    void request('/api/saves/'+slot,{method:'PUT',keepalive:true,headers:{'Content-Type':'application/json','X-KM-Save-Account':user.accountId},body}).catch(()=>{});
+   }catch{}
+  });
+ }
  return Object.freeze({
   email:user.email, isAdmin:user.isAdmin, accountId:user.accountId,
-  async load(slot){const r=await request('/api/saves/'+slot,{headers:{'X-KM-Save-Account':user.accountId}},user.accountId);snapshots.set(slot,r);return r;},
-  async push(slot,revision,data){await checkUser();const r=await request('/api/saves/'+slot,{method:'PUT',headers:{'Content-Type':'application/json','X-KM-Save-Account':user.accountId},body:JSON.stringify({rev:revision,data})});snapshots.set(slot,{rev:r.rev,data});if(data===null)storage.removeItem(pocket(slot));else storage.setItem(pocket(slot),data);return r;},
+  async load(slot){const r=await request('/api/saves/'+slot,{headers:{'X-KM-Save-Account':user.accountId}},user.accountId);if(!game?.inPlay())snapshots.set(slot,r);return r;},
+  async push(slot,revision,data){await checkUser();const r=await request('/api/saves/'+slot,{method:'PUT',headers:{'Content-Type':'application/json','X-KM-Save-Account':user.accountId},body:JSON.stringify({rev:revision,data})});snapshots.set(slot,{rev:r.rev,data});try{if(data===null)storage.removeItem(pocket(slot));else storage.setItem(pocket(slot),data);}catch{}return r;},
   async pullToGame(slot,{overwrite=false,expectedRevision,expectedLocal}={}){
    const r=await this.load(slot); const k=keyForSlot(slot); const current=storage.getItem(k);
    if((expectedRevision!==undefined&&r.rev!==expectedRevision)||(expectedLocal!==undefined&&current!==expectedLocal)||(!overwrite&&current!==null&&current!==r.data)) return {applied:false,conflict:true,revision:r.rev};

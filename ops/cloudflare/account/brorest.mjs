@@ -56,6 +56,10 @@ export class BrorestPresence {
    rows.push(this.public(p));
    if(this.near(a,p))poses.push({...p.state,pose:this.poses.get(p.id),i:p.id,s:p.seq});
   }
+  for(const v of this.retained.values()){
+   if(rows.length>=CAP)break;
+   if(now-v.left<=6500&&v.state.id!==a.id)rows.push(this.public(v.state));
+  }
   poses.sort((p,q)=>Math.hypot(p.x-a.state.x,p.z-a.state.z)-Math.hypot(q.x-a.state.x,q.z-a.state.z));
   this.send(ws,{k:'snapshot',i:a.id,rows,poses:poses.slice(0,20)});
  }
@@ -64,9 +68,10 @@ export class BrorestPresence {
   const key=req.headers.get('x-brorest-private-id'), exp=Number(req.headers.get('x-brorest-lease'));
   if(req.headers.get('Upgrade')?.toLowerCase()!=='websocket'||!key||!Number.isFinite(exp)||exp<=Date.now())return new Response(null,{status:403});
   const now=Date.now(),all=this.sockets();
+  // Expire before looking up a returning player. Never revive an old pose.
+  this.prune(now);
   let last=this.retained.get(key)?.state;
-  for(const [k,v] of this.retained)if(now-v.left>6500){this.retained.delete(k);this.poses.delete(v.state.id);}
-  if(!this.retained.has(key))last=null;
+
   for(const ws of all){
    const a=ws.deserializeAttachment();
    if(a?.key===key){
@@ -84,6 +89,11 @@ export class BrorestPresence {
   this.snapshot(ws,a);this.publish(ws,a,true);
   return new Response(null,{status:101,webSocket:client});
  }
+ prune(now){
+  for(const [key,v] of this.retained)if(now-v.left>6500){
+   this.retained.delete(key);this.gone(null,v.state);
+  }
+ }
  webSocketMessage(ws,message){
   const a=ws.deserializeAttachment(), now=Date.now();if(!a)return;
   if(now>=a.exp){this.webSocketClose(ws,1000,'renew');ws.close(1000,'renew');return;}
@@ -94,14 +104,14 @@ export class BrorestPresence {
   if(m.pose)this.poses.set(a.id,m.pose);else this.poses.delete(a.id);
   delete m.pose;a.state=m;a.seq++;
   ws.serializeAttachment(a);
-  if(zone||a.seq===1||now-(a.lastSnap||0)>2500){a.lastSnap=now;ws.serializeAttachment(a);this.snapshot(ws,a);}
+  if(zone||a.seq===1||now-(a.lastSnap||0)>2500){this.prune(now);a.lastSnap=now;ws.serializeAttachment(a);this.snapshot(ws,a);}
   this.publish(ws,a,changed);
  }
  webSocketClose(ws,code,reason){
   const a=ws.deserializeAttachment();if(!a)return;ws.serializeAttachment(null);
   if(reason==='renew'||reason==='stale'||code===1006){
-   for(const [k,v] of this.retained)if(Date.now()-v.left>6500){this.retained.delete(k);this.poses.delete(v.state.id);}
-   if(this.retained.size>=CAP){const k=this.retained.keys().next().value;this.poses.delete(this.retained.get(k).state.id);this.retained.delete(k);}
+   this.prune(Date.now());
+   if(this.retained.size>=CAP){const k=this.retained.keys().next().value;this.gone(null,this.retained.get(k).state);this.retained.delete(k);}
    this.retained.set(a.key,{state:a,left:Date.now()});
    return;
   }
