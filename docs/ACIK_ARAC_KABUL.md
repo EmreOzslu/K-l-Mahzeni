@@ -143,3 +143,7 @@ Yayımlanmış `920c207` APK ve AAB içindeki oyun varlıkları (sırasıyla `as
 ## 18 Aralık 05.45 · Android eski müzik kontrolü
 
 Yayımlanmış `920c207` APK ve AAB’de `boss_music.mp3` (1.717.132 B) ve `dungeon_music.mp3` (1.665.902 B) mevcut; iki pakette de baytları aynı. Bu dosyalar depodaki eski Suno kayıtlarıdır; ticari kullanıma ilişkin belge doğrulanmadı. Dosyanın pakette yer alması, hangi ayarda çalacağını göstermez. Mevcut sürüm değiştirilmedi. Ticari yayın paketinin kabul şartı: iki dosya için kullanım belgesi ya da iki dosyanın da dağıtım girdilerinden çıkarıldığını gösteren arşiv denetimi.
+
+## 18 Aralık 06.15 · Satış öncesi iki parça için tanımlayıcılar
+
+Arşivden salt okunur ffprobe kontrolü: parça süreleri 199,656 s (`boss_music.mp3`, SHA-256 `0ac356f85f86605278ce251af85fe9756271738e60bbb1f1a9471c3f2db60427`) ve 178,008 s (`dungeon_music.mp3`, SHA-256 `a8facca90392e47e7246c4625bbb248cba30c9f12336147dd557458d8885a6b6`). İkisi de 48 kHz stereo MP3; APK oyun HTML’i iki dosyaya doğrudan atıf taşıyor. Karmalar belgeyi veya ilerideki ikame dosyasını eşleştirmek içindir, lisans ya da çalma testi değildir. Dosya, müzik ayarı veya yayın değiştirilmedi.
