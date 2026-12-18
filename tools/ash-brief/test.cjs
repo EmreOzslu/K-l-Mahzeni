@@ -584,3 +584,19 @@ for(const prompt of [
 assert.equal(e.route('Testler geçti. Şimdi canlıya al.').flags.publishRequested,true);
 assert.equal(e.route('Şimdi main’e pushla.').flags.mainRequested,true);
 console.log('7 test koşulu ve tamamlanmış test denetimi geçti.');
+
+// Third-person Turkish protection phrasing does not imply any delivery action.
+for (const p of [
+ 'HUD değişmesin, yalnız pazar kıyafetinin görsel kıyasını hazırla. Main’e pushla demiyorum.',
+ 'Minimap bozulmasın ve mahzen panelini sadeleştir.',
+ 'Kombo yazısı kısalsın. Orijinal kayıt silinmesin.',
+ 'Sosyal buton kaldırılmasın; zırhı detaylandır.',
+ 'Minimap, sosyal ve kombat tuşları değişmesin. Yalnız kuyu kartını küçült.',
+]){
+ const r=e.route(p);
+ assert.ok(r.guards.length,p);
+ assert.equal(r.flags.mainRequested,false,p);
+ assert.equal(r.flags.publishRequested,false,p);
+}
+assert.equal(e.route('HUD değişsin.').guards.length,0);
+console.log('6 üçüncü şahıs koruma ve olumlu karşı örnek geçti.');

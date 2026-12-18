@@ -20,10 +20,10 @@ const AshBrief = (() => {
  const mention=(text,term)=>(' '+text+' ').includes(' '+term+' ');
  const cleanPath=x=>/^(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+$/i.test(x)&&!x.split('/').some(p=>p==='..'||p==='.'||!p);
  const explicitFiles=text=>uniq((text.match(/(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+/gi)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
- const protect=/\b(dokunma|bozma|koru|degistirme|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
+ const protect=/\b(dokunma|bozma|koru|degistirme|degismesin|bozulmasin|kaldirilmasin|silinmesin|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
  const onlyPlan=/\b(?:(?:sadece|yalniz|once)\s+(?:oner|listele|tasarla|goster|onizleme|gorsel|incele)|(?:sadece|yalniz|yalnizca)\s+(?:bir\s+)?(?:plan(?:i|lama)?|taslak|rapor)\s+(?:hazirla|cikar|yaz|sun|olustur))\b/;
  const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla(?:yalim)?|pushla|iyilestir|kuvvetlendir|guclendir|entegre et|sadelestir|sadelestirelim|uret|uretelim|detaylandir|detaylandiralim)\b/;
- const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
+ const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|de[gğ][iı][sş]mesin|bozulmas[ıi]n|kald[ıi]r[ıi]lmas[ıi]n|silinmesin|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
  const noLive=/\b(?:canliya|uretime|dagitima|prod|production|web) (?:\w+ ){0,3}(?:yayinlama(?:yin|yalim)?|deploy etme(?:yin|yelim)?|alma(?:yin|yalim)?|cik(?:ma(?:yin|yalim)?|arma(?:yin|yalim)?)|gonderme(?:yin|yelim)?|tasima(?:yin|yalim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$|(?:^| )yayinlama(?:yin|yalim)?(?: (?:lutfen|sakin|simdilik)){0,2}$|\b(?:yayin|deploy) (?:yapma(?:yin|yalim)?|acma(?:yin|yalim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$/;
@@ -48,7 +48,7 @@ const AshBrief = (() => {
  }).map(x=>x.trim()).filter(Boolean);
  // Commas in a shared-object protection list are not separate change requests.
  // Keep the real command boundaries and do not modify delivery authorization parsing.
- const protectedListTail=/\b(?:dokunma|bozma|koru|degistirme|kaldirma|silme|ekleme|gonderme)(?: lutfen)?$/;
+ const protectedListTail=/\b(?:dokunma|bozma|koru|degistirme|degismesin|bozulmasin|kaldirilmasin|silinmesin|kaldirma|silme|ekleme|gonderme)(?: lutfen)?$/;
  const separateCommand=/\b(?:tasarla|yenile|ac|kapat|incele|denetle|bak|sil|kaldir|goster|oner|listele|aktar|baslat|bitir|duzelsin|degissin|artir|azalt|olsun|kalmasin|kalacak|mi|mu|nasil|neden|lutfen|canliya|main|deploy|dur|bekle|iptal|sonra|once)\b/;
  function targetClauses(s){
   return s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
@@ -184,4 +184,5 @@ const AshBrief = (() => {
  return {create,brief};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=AshBrief;
+
 
