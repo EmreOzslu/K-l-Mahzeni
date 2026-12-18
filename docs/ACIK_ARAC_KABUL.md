@@ -131,3 +131,7 @@ P041 testinde yerel paket zaten yama taşıdığı için önceki geliştirme bet
 ## 18 Aralık 03.45 · Güncel sürümde gerçek yerel WebSocket taşıması
 
 Canlı yapı numarası 920c207 doğrulandı. Aynı kaynaktan üretilmiş korumalı HTML ve mevcut Playwright WebSocket taşımasıyla Descent kabul paketi **26/26**, atlanan yok. Önceki sentetik taşıma notundan farklı olarak iki WebSocket gerçekten localhost üzerinde açıldı; giriş ve mahzen, sıra dışı HP, tekrarlı hasar mesajı, doğrulanmış ölüm ve yeniden bağlanma aynı yerel testte çalıştı. Sahte Worker bağı ve test oyuncu durumları kullanıldı. Bu, canlı iki oyuncu, fiziksel cihaz veya gerçek ağ gecikmesi ölçümü değil. Yeni bağımlılık eklenmedi.
+
+## 18 Aralık 04.15 · Vuruş sınırı: dört şekil
+
+920c207 kaynak HTML ve aynı kaynaktan korumalı HTML üzerinde daire, halka, koni ve çizgi modelleri, beş farklı yön ve 131.220 merkez örneğiyle karşılaştırıldı. Yerel ve korumalı hasar sorgusu ile hesaplanan uyarı sınırı örneklenen noktalarda aynı sonucu verdi. Bu matematiksel eşleşmedir; poligon rasteri, ekran kontrastı, sesli/sessiz algılama veya fiziksel cihaz FPS'si hakkında sonuç vermez. Yeni bağımlılık ve oyun dosyası değişikliği yok.
