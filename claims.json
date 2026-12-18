@@ -313,15 +313,6 @@
         "docs/fikir/ESYA424.md",
         "docs/fikir/DURUM424.md"
       ]
-    },
-    "DOT-ASHLAYOUT-FIT": {
-      "agent": "codex",
-      "base": "e425dd7adb3c76c7d86a4bcd551e3922d185b394",
-      "branch": "ash/ashlayout-mobile-fit",
-      "id": "dot-ashlayout-mobile-fit-20261218-1634",
-      "paths": [
-        "ops/cloudflare/account/ashlayout-common.css"
-      ]
     }
   },
   "version": 1
