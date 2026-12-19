@@ -755,3 +755,19 @@ for(const prompt of [
 }
 assert.equal(e.route('Önce HUD’u düzelt ve rapor hazırla.').mode,'uygulama');
 assert.equal(e.route('Rapor hazır. Şimdi canlıya al.').flags.publishRequested,true);
+
+// “A değil, B” is scope exclusion, not a request to edit both assets.
+for(const [prompt,guard] of [
+ ['Minimapı değil, mobil HUD’u sadeleştir.','Minimapı değil'],
+ ['Animasyonu değil, ayak sesini değiştir.','Animasyonu değil'],
+ ['PNG ikonu değil, kuyu panelini sadeleştir.','PNG ikonu değil'],
+]){
+ const r=e.route(prompt);
+ assert.equal(r.mode,'uygulama',prompt);
+ assert.ok(r.guards.includes(guard),prompt);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],prompt);
+}
+assert.ok(!e.route('Animasyonu değil, ayak sesini değiştir.').files.includes('src/js/x/585_ashengine.js'));
+assert.equal(e.route('Animasyon değil mi?').guards.length,0);
+assert.deepEqual(e.route('60 değil 75 FPS hedefle.').guards,[]);
+assert.deepEqual(e.route('Animasyonu değil, ayak sesini değiştir.').files,['src/js/x/629_mahzen_adim.js']);

@@ -16,7 +16,7 @@ const AshBrief = (() => {
   if(out.length!==100||new Set(out.map(x=>x.id)).size!==100)throw new Error('100 benzersiz modül gerekli');
   return out;
  };
- const routeTerms=s=>norm(s).replace(/%(?=\d)/g,'% ').split(' ').map(w=>({mobilde:'mobil',mobile:'mobil',mobildeki:'mobil',telefonda:'telefon',telefonun:'telefon',apkda:'apk',apkde:'apk',webde:'web',masaustunde:'masaustu',ipadde:'ipad',cadida:'cadi',cadinin:'cadi',sovalyede:'sovalye',sovalyenin:'sovalye',mahzende:'mahzen',mahzenin:'mahzen',envanterde:'envanter',cantada:'canta',ayarlarda:'ayarlar',ayarlari:'ayarlar',pelerini:'pelerin',miğferi:'migfer',migferi:'migfer',zirhi:'zirh',tuslari:'tus',canlida:'canliya',maine:'main',mainde:'main',tusu:'tus',butonu:'buton',butonunu:'buton',minimapi:'minimap',minimapte:'minimap',performansi:'performans',animasyonu:'animasyon',animasyonlari:'animasyon',golgeyi:'golge',esyalari:'esya',yuklemeyi:'yukleme',sesleri:'ses',gorunumu:'gorunum',manevralari:'manevra'}[w]||w)).join(' ');
+ const routeTerms=s=>norm(s).replace(/%(?=\d)/g,'% ').split(' ').map(w=>({mobilde:'mobil',mobile:'mobil',mobildeki:'mobil',telefonda:'telefon',telefonun:'telefon',apkda:'apk',apkde:'apk',webde:'web',masaustunde:'masaustu',ipadde:'ipad',cadida:'cadi',cadinin:'cadi',sovalyede:'sovalye',sovalyenin:'sovalye',mahzende:'mahzen',mahzenin:'mahzen',envanterde:'envanter',cantada:'canta',ayarlarda:'ayarlar',ayarlari:'ayarlar',pelerini:'pelerin',miğferi:'migfer',migferi:'migfer',zirhi:'zirh',tuslari:'tus',canlida:'canliya',maine:'main',mainde:'main',tusu:'tus',butonu:'buton',butonunu:'buton',minimapi:'minimap',minimapte:'minimap',performansi:'performans',animasyonu:'animasyon',animasyonlari:'animasyon',golgeyi:'golge',esyalari:'esya',yuklemeyi:'yukleme',sesleri:'ses',gorunumu:'gorunum',manevralari:'manevra'}[w]||w)).join(' ').replace(/\b(ayak|adim|yurume) sesini\b/g,'$1 sesi');
  const mention=(text,term)=>(' '+text+' ').includes(' '+term+' ');
  const cleanPath=x=>/^(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+$/i.test(x)&&!x.split('/').some(p=>p==='..'||p==='.'||!p);
  const explicitFiles=text=>uniq((text.match(/(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+/gi)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
@@ -49,7 +49,10 @@ const AshBrief = (() => {
  const noNeedMain=/\b(?:ana dala|main(?: e| a)?)(?: (?:almaya|birlestirmeye|pushlamaya|gondermeye))? (?:gerek|ihtiyac) yok(?: (?:lutfen|simdilik))?$/;
  const deniesLive=p=>noLive.test(p)||passiveLive.test(p)||noNeedLive.test(p);
  const deniesMain=p=>noNeedMain.test(p)||(mainTarget.test(p)&&noMain.test(p));
- const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p);
+ // Protect an excluded asset in short “A değil, B’yi yap” lists.
+ // Exact suffix keeps questions (“değil mi?”) and numeric comparisons out.
+ const assetContrast=/^(?:sadece )?(?:harita ikonu|mobil hud|kontrol tusu|karakter modeli|envanter|animasyon|minimap|hud|(?:png )?ikon(?:u|lari)?|model(?:i)?) degil$/;
+ const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  // Colloquial approval gates can stand alone after “ama” and must not
  // let a previous positive delivery clause pass.
