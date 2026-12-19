@@ -937,3 +937,21 @@ for(const p of [
  'FPS ölçümü yap ve test kodunu ekle.',
  'Yeni test senaryosu oluştur.',
 ])assert.equal(e.route(p).flags.changeRequested,true,p);
+
+// Workflow paths must be explicit local files, not clipped from external paths.
+for(const p of [
+ '`.github/workflows/android-release.yml` içindeki işi düzelt.',
+ '.github/workflows/android-release.yml dosyasını kontrol et.',
+]){
+ const r=e.route(p,{paths:['.github/workflows/android-release.yml']});
+ assert.deepEqual(r.files,['.github/workflows/android-release.yml'],p);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+}
+assert.deepEqual(e.route('`src/js/arayuz/09_ui.js` dosyasını düzelt.').files,['src/js/arayuz/09_ui.js']);
+for(const p of [
+ '/tmp/src/js/gizli.js dosyasını düzelt.',
+ 'C:\\tmp\\src/js/gizli.js dosyasını düzelt.',
+ 'https://example.org/src/js/gizli.js dosyasını incele.',
+ 'https://example.org/.github/workflows/android-release.yml dosyasını incele.',
+ '.github/workflows/../../gizli.yml dosyasını incele.',
+])assert.deepEqual(e.route(p).files,[],p);
