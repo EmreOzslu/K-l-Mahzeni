@@ -515,3 +515,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · CSS derleme kontrolü:** `d13c87d` denetleyicisi kontrollü örneklerde tırnak içindeki parantezleri kod saydı: dört geçerli parçayı reddetti, bir gerçek kapanış hatasını kaçırdı. Tırnak/kaçış/yorum ayrımı yapan yerel aday sekiz örneği doğru ayırdı. Mevcut stil dosyalarının bozuk olduğuna dair bulgu yok; derleyici ve CI değiştirilmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 15.45 TRT · Üç hat kontrolü
+
+- **A · Cadı pelerin yakası:** `9aa4c8d` gerçek Cadı GLB'sinde (`4f2c956`) mevcut uygulama yeniden hesaplandı. Yaka yakınındaki 85 ölçümde ortanca arka yüz boşluğu 0,077264'ten 0,002500 model birimine indi. 160 eşleşmede yeni arka yüz geçişi yok; 47 noktada yüz eşleştirmesi yok. Başlangıç pozu, hareket sırasında çarpışma veya tarayıcı sonucu değil. Oyun değişmedi.
+- **B · Ash Brief:** [`b507cb3`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b507cb3281e279faca12d535c240050d5fd1332c) kombo yazısının konumunu ve süresini değiştiren talepleri HUD denetimine bağlıyor. %15 ve 2 saniye ayrı korunuyor. Minimap ve yayın istisnaları ile altı hedefli kontrol ve mevcut 100 modül paketi geçti. Yalnız görev dalı.
+- **C · Mevcut CSS için karşı kontrol:** `3f0d9b1` kayıtlı oyun ve demo HTML'sinden alınan 597.758 ve 555.549 JS kod birimlik CSS bloklarında önceki tırnak/parantez örüntüsü bulunmadı. Mevcut ve aday denetim ikisini de dengeli buldu. Yeni derleme veya CI çalıştırılmadı.
+
+Ana dal ve web/APK yayını değiştirilmedi.
