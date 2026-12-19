@@ -164,6 +164,7 @@ const AshBrief = (() => {
    const negatedReport=/\b(?:pushla(?:yalim)?|birlestir|al|yayinla(?:yalim)?|yayimla(?:yalim)?|deploy(?: et)?|canliya cik(?:ar)?) (?:diye )?de(?:miyorum|medim|miyoruz|medik)\b/;
    const releaseActions=deliveryWrites.flatMap(p=>p.split(/ ve /)).filter(p=>!negatedReport.test(p));
    const previewTarget=/\b(?:onizleme(?:yi|ye|de|si(?:ni|ne|nde)?)?|preview|test dal(?:i(?:na|nda|nin)?|ina|inda)?|gorev dal(?:i(?:na|nda|nin)?|ina|inda)?)\b/;
+   const closedBetaTarget=/\bkapali (?:web )?(?:beta(?:ya|da|sina|sinda)|beta ortam(?:ina|inda))\b/;
    const explicitProduction=/\b(?:canliya|uretime|production|prod)\b/;
    const denyLive=normalized.some(p=>deniesLive(p)||[...p.matchAll(inlineLive)].length>0);
    const denyMain=normalized.some(p=>deniesMain(p)||[...p.matchAll(inlineMain)].length>0);
@@ -171,7 +172,7 @@ const AshBrief = (() => {
    const flags={
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||onlyReport(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
-    publishRequested:releaseActions.some(p=>(!previewTarget.test(p)||explicitProduction.test(p))&&/\b(yayinla(?:yalim)?|yayimla(?:yalim)?|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
+    publishRequested:releaseActions.some(p=>((!previewTarget.test(p)&&!closedBetaTarget.test(p))||explicitProduction.test(p))&&/\b(yayinla(?:yalim)?|yayimla(?:yalim)?|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
     mainRequested:releaseActions.some(p=>mainTarget.test(p)&&(/\b(pushla(?:yalim)?|birlestir|al)\b|\bmainle(?: lutfen)?$/.test(p)||(!previewTarget.test(p)&&/\b(?:yayinla|yayimla)(?:yalim)?\b/.test(p)))),
     changeRequested:!stopRequested&&safeWrites.some(p=>activeEdit.test(p)||politeEdit.test(p)||(restoreBehavior.test(p)&&!discussing.test(p))),
    };
@@ -227,6 +228,8 @@ const AshBrief = (() => {
     if(continuations.length>MAX_FOLLOW_UPS||continuations.slice(0,MAX_FOLLOW_UPS).some(p=>p.length>MAX_CLAUSE))unresolved.push('İsteğin bazı devam maddeleri kısaltıldı; ham metni kontrol et.');
    if(!selected.length&&!flags.stop)unresolved.push('Dosya eşleşmesi yok. İlk adım: kx ile dar simge/desen araması veya konuşmadaki son işi bulma.');
    if(matched.some(m=>m.guard&&!m.positive&&m.path))unresolved.push('Korunan alan tek başına aktif değişiklik rotası değildir.');
+   if(!flags.stop&&releaseActions.some(p=>closedBetaTarget.test(p)&&/\b(?:al|gonder|yayinla|yayimla|deploy et)\b/.test(p)))
+    unresolved.push('Kapalı beta ayrı teslim hedefidir; kapalı beta hedefini doğrula, canlı yayın izni varsayma.');
    if(previewBeforeDelivery)unresolved.push('Teslim sırası: Önce önizlemeyi kullanıcıya gönder; sonra ayrı yayın adımını ve varsa onay koşulunu doğrula.');
    if(deliveryDeferred)unresolved.push('Yayın veya ana dal talebi bir önkoşula bağlı; gerçekleştiğini doğrulamadan teslimi varsayma.');
    if(contradictory)unresolved.push('Aynı teslim hedefi için hem izin hem yasak var; yasak önceliklidir.');

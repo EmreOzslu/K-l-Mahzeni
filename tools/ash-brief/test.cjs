@@ -903,3 +903,20 @@ for(const p of [
 ]){
  assert.equal(e.route(p).previewBeforeDelivery,false,p);
 }
+
+// Closed beta is not production, even when “yayınla” is used colloquially.
+for(const p of [
+ 'Yalnızca kapalı betaya yayınla.',
+ 'Kapalı web betasında yayınla.',
+ 'Yalnızca kapalı betaya al, canlıya çıkma.',
+ 'Bunu kapalı beta ortamına yayınla, ana dala dokunma.',
+]){
+ const r=e.route(p);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+ assert.ok(r.unresolved.some(x=>x.includes('Kapalı beta ayrı teslim hedefidir')),p);
+}
+for(const p of [
+ 'Kapalı betaya yayınla ve canlıya yayınla.',
+ 'Kapalı beta test edildi. Şimdi canlıya yayınla.',
+])assert.equal(e.route(p).flags.publishRequested,true,p);
+assert.equal(e.route('Dur. Kapalı betaya yayınla.').unresolved.some(x=>x.includes('Kapalı beta ayrı teslim hedefidir')),false);
