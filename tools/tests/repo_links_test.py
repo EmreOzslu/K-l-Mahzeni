@@ -64,6 +64,12 @@ class RepoLinksTest(unittest.TestCase):
 ''', [("docs/a(b).md", "# Var")])
         self.assertEqual((code, err), (0, ""))
 
+    def test_html_fragments(self):
+        files = [("help.html", "<h1 id='başlık'>Hi</h1><a name='old'></a>")]
+        for fragment in ("ba%C5%9Fl%C4%B1k", "old", ":~:text=Hi"):
+            self.assertEqual(self.run_case(f"[Link](help.html#{fragment})", files)[0], 0)
+        self.assertEqual(self.run_case("[Broken](help.html#none)", files)[0], 1)
+
     def test_does_not_escape_repo(self):
         code, _, err = self.run_case("[dış](../something.md)")
         self.assertEqual(code, 1)
