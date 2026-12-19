@@ -883,3 +883,23 @@ assert.equal(e.route('Devam et, neler kaldı?').mode,'devam');
 assert.equal(e.route('Neler kaldı? HUD’u düzelt.').mode,'uygulama');
 assert.equal(e.route('Dur. Kaldığın yer neresi?').mode,'dur');
 assert.equal(e.route('Kaldığımız yerde devam et.').mode,'devam');
+
+// Punctuation is optional in a clearly ordered preview + delivery request.
+for(const p of [
+ 'Nihai sonucu önce ver ardından ana dala al ve canlıya yayınla.',
+ 'Önizlemeyi önce paylaş sonra canlıya al.',
+ 'Önce nihai sonucu ver ardından main’e pushla.',
+ 'Nihai sonucu önce ver ardından ana dala al.',
+]){
+ const r=e.route(p);
+ assert.equal(r.previewBeforeDelivery,true,p);
+ assert.ok(core.brief(r).includes('Önce önizlemeyi kullanıcıya gönder'),p);
+}
+for(const p of [
+ 'Önce paneli düzelt ardından canlıya al.',
+ 'Önizlemeyi önce paylaş sonra canlıya alma.',
+ 'Önizlemeyi önce paylaş sonra canlıya al mı dedim?',
+ 'Önce nihai sonucu ver ardından test et.',
+]){
+ assert.equal(e.route(p).previewBeforeDelivery,false,p);
+}

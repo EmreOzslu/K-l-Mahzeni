@@ -186,9 +186,17 @@ const AshBrief = (() => {
    const showArtifact=/\b(?:ver|goster|paylas|gonder|sun)\b/;
    const laterRelease=/\b(?:pushla(?:yalim)?|birlestir|yayinla(?:yalim)?|yayimla(?:yalim)?|deploy|canliya al|canliya cik)\b/;
    const orderedClauses=normalized.map(stripInline);
-   const beforeIndex=orderedClauses.findIndex(p=>eligibleDelivery.has(p)&&!guarded(p)&&!deliveryExample.test(p)&&!quotedNote.test(p)&&/\bonce\b/.test(p)&&artifact.test(p)&&showArtifact.test(p));
-   const previewBeforeDelivery=!flags.stop&&!denyLive&&!denyMain&&!deliveryDeferred&&beforeIndex>=0&&
-    orderedClauses.slice(beforeIndex+1).some(p=>deliveryWrites.includes(p)&&/\b(?:sonra|ardindan)\b/.test(p)&&laterRelease.test(p));
+   const preReleasePreview=p=>!guarded(p)&&!deliveryExample.test(p)&&!quotedNote.test(p)&&/\bonce\b/.test(p)&&artifact.test(p)&&showArtifact.test(p);
+   const beforeIndex=orderedClauses.findIndex(p=>eligibleDelivery.has(p)&&preReleasePreview(p));
+   const intraClauseOrder=deliveryWrites.some(p=>{
+    const order=p.match(/^(.+?)\s+(?:sonra|ardindan)\s+(.+)$/);
+    return order!=null&&preReleasePreview(order[1])&&
+     (laterRelease.test(order[2])||(mainTarget.test(order[2])&&/\bal\b/.test(order[2])));
+   });
+   const previewBeforeDelivery=!flags.stop&&!denyLive&&!denyMain&&!deliveryDeferred&&
+    (intraClauseOrder||(beforeIndex>=0&&orderedClauses.slice(beforeIndex+1).some(p=>
+     deliveryWrites.includes(p)&&/\b(?:sonra|ardindan)\b/.test(p)&&laterRelease.test(p))));
+
 
    const askingStatus=normalized.some(p=>statusQuery.test(p));
    const explicitContinue=safeWrites.some(p=>/\b(?:devam et|devam edelim|kaldigin yerden devam|kaldigimiz yerden devam)\b/.test(p));
