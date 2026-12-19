@@ -1116,3 +1116,20 @@ assert.equal(capAsk.flags.changeRequested,false);assert.equal(capAsk.guards.leng
 const uiLimit=e.route('HUD ekranı %92’yi geçmesin.');
 assert.ok(!has(uiLimit,'34'));assert.equal(uiLimit.flags.changeRequested,false);
 assert.equal(e.route('Elitlerin direnci %50 olsun.').guards.length,0);
+
+// Equal requested factors don't collapse two distinct balancing knobs.
+for(const [q,a,b] of [
+ ['Skillerin cooldown süreleri iki kat uzasın iki kat fazla mana harcatsın. Temel saldırıyı değiştirme.','iki kat','iki kat'],
+ ['Cooldown 2×, mana 2× olsun; temel saldırıya dokunma.','2×','2×'],
+ ['Cooldown 2× uzasın ve mana 3× olsun. Temel saldırıyı değiştirme.','2×','3×'],
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.ok(r.numeric.includes('Bekleme süresi: '+a),q);
+ assert.ok(r.numeric.includes('Mana: '+b),q);
+ assert.ok(r.tests.includes('tools/tests/beceri279.cjs'),q);
+ assert.equal(r.matched.find(x=>x.id==='34')?.protectedOnly,true,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+}
+assert.equal(e.route('Cooldown 2×, mana 2× olsun mu?').flags.changeRequested,false);
+assert.ok(!e.route('Mana 2× olsun.').numeric.includes('Bekleme süresi: 2×'));
+assert.equal(e.route('“Cooldown 2× uzasın, mana 2× olsun” ne demek?').flags.changeRequested,false);
