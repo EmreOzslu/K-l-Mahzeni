@@ -375,3 +375,11 @@ Ana dal, GitHub ayarları ve web/APK yayını değiştirilmedi.
 - **C · Paketleme:** [`cfbce37`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/cfbce378f8d3ae871e7ea1cc75a47459cfb09d18) demo veya beta manifesti giriş sayfasını içermiyorsa çıktı klasörü açmadan durur. Dört hatalı ve iki geçerli senaryo yerel dosya sistemi benzetiminde geçti; gerçek paket veya yayın çalıştırılmadı. Önceki bakım commitinin [GitHub derleme ve belge adımları](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50433736855) geçti; yeni paketleyicinin CI sonucu henüz doğrulanmadı.
 
 Ana dal, GitHub ayarları ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 06.45 TRT
+
+- **A · İkon atlası:** `9aa4c8d` üstündeki kaynakta, 552’den ayrı iki yol yeniden üretildi: demirci kataloğu 548 ve yüzük/malzeme/para ayrıntıları 550. Bir görsel yükleme hatası ve beş yeniden çizimden sonra her hatalı sayfa yalnız bir istek yapmıştı; SVG yedeği kaldı ve sağlıklı ayrı 548 sayfası açıldı. Gerçek girişlerin çalıştırıldığı kaynak simülasyonudur, paketli tarayıcı testi değildir. Önceki üretilen HTML kapsamı açılmadığı için oyun kaynaklarına ek düzeltme gönderilmedi.
+- **B · Ash Brief:** [`5646b9c`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5646b9cc106d4a8f104944c1e530c8828b4c6047) “yalnızca envanter hakkında hata raporu hazırla” benzeri isteklerde oyun düzenlemesi başlatmıyor; açık “HUD’u düzelt ve raporu hazırla” çalışmaya devam ediyor. Rapor önceliğindeyken yayın tetiklenmez. Altı yeni senaryo ve 100 modüllü tam test geçti.
+- **C · Paketleme ve CI:** [`ce7c7a9`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ce7c7a92f02660aedbd18cc8824a6e331093f3b5) manifesti, giriş HTML’ini ve sürüm çıktısını açıkça UTF‑8 işler. ASCII ortamında önceki okuma/yazma hataları tekrarlandı; aday gerçek Python dosya işlemlerinin beşini geçerek Türkçe dosya adını ve başlığı korudu. [Derleme #906](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50436749784), önceki paketleyici düzeltmesini içeren ve arada yalnız rapor dosyası değişen `cf52fd5` üstünde geçti; bu, yeni `ce7c7a9` veya gerçek paket/yayın çalışması değil.
+
+Ana dal, GitHub ayarları ve web/APK yayını değiştirilmedi.
