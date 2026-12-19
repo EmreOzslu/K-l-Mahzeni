@@ -725,3 +725,18 @@ for(const prompt of [
 }
 assert.notEqual(e.route('“PNG ikonlarını güzelleştir” ne demek?').mode,'uygulama');
 assert.equal(e.route('Önce görsel göster, sonra PNG ikonlarını güzelleştir.').mode,'önce inceleme');
+
+// A topical report request must not imply editing the described gameplay.
+for(const prompt of [
+ 'Yalnızca envanter hakkında hata raporu hazırla.',
+ 'Sadece performans hakkında raporu hazırla.',
+ 'Sadece teknik raporu hazırla, oyuna dokunma.',
+ 'Sadece raporu yaz, sonra ayarları düzelt ve canlıya al.',
+]){
+ const a=e.route(prompt);
+ assert.equal(a.mode,'önce inceleme',prompt);
+ assert.deepEqual([a.flags.mainRequested,a.flags.publishRequested],[false,false],prompt);
+ if(!prompt.includes('sonra')) assert.equal(a.flags.changeRequested,false,prompt);
+}
+assert.equal(e.route('Sadece HUD’u düzelt ve raporu hazırla.').mode,'uygulama');
+assert.equal(e.route('HUD’u düzelt ve raporu hazırla.').mode,'uygulama');

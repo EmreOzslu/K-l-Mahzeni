@@ -23,6 +23,11 @@ const AshBrief = (() => {
  const protect=/\b(dokunma|bozma|koru|degistirme|degismesin|bozulmasin|kaldirilmasin|silinmesin|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
  const onlyPlan=/\b(?:(?:sadece|yalniz|once)\s+(?:oner|listele|tasarla|goster|onizleme|gorsel|incele)|(?:sadece|yalniz|yalnizca)\s+(?:bir\s+)?(?:plan(?:i|lama)?|taslak|rapor)\s+(?:hazirla|cikar|yaz|sun|olustur))\b/;
  const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla(?:yalim)?|pushla|iyilestir|guzellestir|guzellestirelim|kuvvetlendir|guclendir|entegre et|sadelestir|sadelestirelim|uret|uretelim|detaylandir|detaylandiralim)\b/;
+ // “Yalnızca envanter hakkında hata raporu hazırla” asks for an
+ // artifact, not an edit to inventory. Permit subjects between the scope
+ // limiter and its object, but never jump across an independent edit.
+ const reportOnly=/\b(?:sadece|yalniz|yalnizca)\s+((?:[a-z0-9]+\s+){0,6}?)rapor(?:u|unu)?\s+(?:hazirla|cikar|yaz|sun|olustur)\b/;
+ const onlyReport=p=>{const m=p.match(reportOnly);return m!=null&&!activeEdit.test(m[1]);};
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|de[gğ][iı][sş]mesin|bozulmas[ıi]n|kald[ıi]r[ıi]lmas[ıi]n|silinmesin|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
@@ -119,7 +124,7 @@ const AshBrief = (() => {
    // A question about what was said, or what a command means, is not a task.
    const quotedNote=/^(?:not dus|not al|not et|not olarak sakla|sadece not|yalniz not|kenar notu|ornek komut|komut ornegi)\b/;
    const intentQuestion=/\b(?:m[ui] (?:dedim|demisim|yazdim|yazmisim|soyledim|istemisim|istedim)|ne ise yarar|ne anlama gelir|ne demek)\b/;
-   const safeWrites=normalized.map(stripInline).filter(p=>!deliveryExample.test(p)&&!quotedNote.test(p)&&!intentQuestion.test(p)&&!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
+   const safeWrites=normalized.map(stripInline).filter(p=>!deliveryExample.test(p)&&!quotedNote.test(p)&&!intentQuestion.test(p)&&!guarded(p)&&!onlyPlan.test(p)&&!onlyReport(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
    // Preserve the interrogative boundary for release flags only; an actual
    // command later in the same message still counts as a separate request.
    const deliverySegments=direct.split(/([?!;\n]+|(?<!\d)\.(?:\s+|$))/);
@@ -137,7 +142,7 @@ const AshBrief = (() => {
    const politeEdit=/\b(?:duzeltir|degistirir|yapar|uygular|ekler|hizlandirir|gunceller|gelistirir|guzellestirir|hazirlar) m[ui]s[iu]n(?:[ui]z)?\b/;
    const flags={
     stop:stopRequested,
-    reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
+    reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||onlyReport(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
     publishRequested:releaseActions.some(p=>(!previewTarget.test(p)||explicitProduction.test(p))&&/\b(yayinla(?:yalim)?|yayimla(?:yalim)?|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
     mainRequested:releaseActions.some(p=>mainTarget.test(p)&&(/\b(pushla(?:yalim)?|birlestir|al)\b|\bmainle(?: lutfen)?$/.test(p)||(!previewTarget.test(p)&&/\b(?:yayinla|yayimla)(?:yalim)?\b/.test(p)))),
     changeRequested:!stopRequested&&safeWrites.some(p=>activeEdit.test(p)||politeEdit.test(p)),
