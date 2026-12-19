@@ -1149,3 +1149,24 @@ for(const q of [
 }
 for(const q of ['Boss zorluğunu artır.','Boss kapısı kitleniyor.','Boss temel saldırı direncini düşür.'])assert.ok(!has(e.route(q),'47'),q);
 assert.equal(e.route('Bossların görüntüsünü yeniden revize et mi dedim?').flags.changeRequested,false);
+
+// Load cards must wait for real scene readiness, not a fixed decorative pause.
+for(const q of [
+ 'Loading ekranları boş loadingler olmasın gerçekten bölgeyi yüklesin ve bu sayede FPS düşüşlerinin önüne geçelim.',
+ 'Yükleme ekranı yalnız animasyon göstermesin; bölgeyi gerçekten yüklesin.',
+ 'Yükleme ekranı bölge yüklenene kadar kapanmasın. Canlıya yayınlama.',
+ 'Loading ekranı ilk kare çizilene kadar kalsın.',
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.ok(r.files.includes('src/js/cekirdek/10_main.js'),q);
+ assert.ok(r.tests.includes('tools/tests/loadcard297.cjs'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('yayınlama'))assert.ok(r.guards.includes('Canlıya yayınlama'),q);
+}
+for(const q of [
+ 'Yükleme ekranı bölge yüklenene kadar kapanmasın mı?',
+ 'Yükleme ekranı 2 saniye kalsın mı?',
+ '“Loading ekranı ilk kare çizilene kadar kalsın” ne demek?',
+ 'Demirci paneli ilk kare çizilene kadar kalsın.',
+])assert.equal(e.route(q).flags.changeRequested,false,q);
+assert.equal(e.route('Önce yükleme ekranını göster; sonra bölgeyi gerçekten yüklesin.').flags.reviewFirst,true);

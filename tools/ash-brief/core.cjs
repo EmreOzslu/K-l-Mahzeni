@@ -206,12 +206,16 @@ const AshBrief = (() => {
    const stepCadenceEdit=p=>/\b(?:ayak|adim|yurume) sesi\b/.test(p)&&/\b(?:yavas yur\u0075\w*|yuruyus hizi\w*|yurume hizi\w*|hizima|hareket hizi\w*)\b/.test(p)&&/\b(?:uyarla|yavaslamali|hizlanmali)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
    const enemyArtEdit=p=>/\bbestiyar\b/.test(p)&&/\b(?:revize et|tasarla|yenile|gorseli lazim|gorselleri lazim)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
    const wantsEdit=p=>activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||stepCadenceEdit(p)||attackResPolicy(p)||enemyArtEdit(p)||(restoreBehavior.test(p)&&!discussing.test(p));
+   // Readiness requests are implementation even when phrased as desired behavior.
+   const loadCard=p=>/\b(?:loading|yukleme (?:ekran\w*|kart\w*|panel\w*))\b/.test(p);
+   const waitsForRegion=p=>/\b(?:bolgeyi (?:gercekten )?yuklesin|(?:bolge yuklenene|ilk kare (?:cizilene|gorunene|hazir olana)) kadar (?:kapanmasin|kalsin|gorunsun))\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
+   const loadReadinessRequested=safeWrites.some((p,i)=>waitsForRegion(p)&&(loadCard(p)||(i>0&&loadCard(safeWrites[i-1])&&/^(?:bolgeyi|bolge|ilk kare)\b/.test(p))));
    const flags={
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||onlyReport(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
     publishRequested:releaseActions.some(p=>((!previewTarget.test(p)&&!closedBetaTarget.test(p))||explicitProduction.test(p))&&/\b(yayinla(?:yalim)?|yayimla(?:yalim)?|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
     mainRequested:releaseActions.some(p=>mainTarget.test(p)&&(/\b(pushla(?:yalim)?|birlestir|al)\b|\bmainle(?: lutfen)?$/.test(p)||(!previewTarget.test(p)&&/\b(?:yayinla|yayimla)(?:yalim)?\b/.test(p)))),
-    changeRequested:!stopRequested&&(safeWrites.some(wantsEdit)||(pairedSkillTuning&&safeWrites.some(p=>/\b(?:cooldown|bekleme suresi|soguma suresi|mana)\b/.test(p)&&/\b(?:uzasin|harcatsin|harcasin|olsun)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p)))),
+    changeRequested:!stopRequested&&(loadReadinessRequested||safeWrites.some(wantsEdit)||(pairedSkillTuning&&safeWrites.some(p=>/\b(?:cooldown|bekleme suresi|soguma suresi|mana)\b/.test(p)&&/\b(?:uzasin|harcatsin|harcasin|olsun)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p)))),
    };
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
    if(denyLive||flags.reviewFirst||flags.stop)flags.publishRequested=false;
