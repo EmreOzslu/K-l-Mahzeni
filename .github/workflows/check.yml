@@ -1,7 +1,7 @@
 name: Derleme kontrolü
 on:
   push:
-    branches: [main]
+    branches: [main, codex/github-depo-bakimi]
     paths: ['src/**', 'tools/**', 'vendor/**', 'assets/snd/**', 'assets/boss_music.mp3', 'assets/dungeon_music.mp3', 'index.html', 'README.md', 'README.tr.md', 'AGENTS.md', 'editor/README.md', 'docs/AGENT_QUICK.md', 'docs/WEB_RELEASE.md', 'docs/studyo/GITHUB_BAKIM.md', 'docs/studyo/GITHUB_UC_HAT.md', '.github/workflows/check.yml']
   pull_request:
   workflow_dispatch:
