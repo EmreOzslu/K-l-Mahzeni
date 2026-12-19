@@ -359,3 +359,11 @@ Ana dal ve canlı dağıtım bu arka plan turunda değiştirilmedi.
 - **A:** `3264e1b` üstünde ek yükleyici testi: taşıma henüz hazır değilken 12 bekleyen iş birikti, hiç ağ isteği olmadı. Taşıma gelince tek istek 12 eski bildirimi çağırdı. 04.45 düzeltme adayı bu kuyruğu önlüyor; DOT-ASH-RIG-455 kapsamı hâlâ kaynak dosyayı içermiyor. Dal değişmedi.
 - **B:** [`6801a25`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/6801a2576c065d40f6656531b1017a35afa7b507) olumsuz boyut/hedef emirlerini koruyor (minimap boyutu veya FPS hedefi), aynı cümledeki bağımsız isteği saklıyor. Dokuz yeni senaryo ve tam yerel paket geçti.
 - **C:** [`a93a3dd`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/a93a3dd) HTML bölüm hedeflerini denetler, sekiz regresyon geçti. GitHub Actions çalışması veya birleşik durum sinyali 04.45 bakım commitleri için görülmedi. Ana dal ve canlı sürüm değişmedi.
+
+## 19 Aralık • 05.45 TRT
+
+- **A · Kategori ikonları:** [`9aa4c8d`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9aa4c8d43da822aeb43b6e78f5cf527f3afa97ed). 552 kategori portresinde ilk HTTP 503, simgeyi tekrar yüklenmez hâlde bırakıyordu. Aday, kategori yeniden görünür olduğunda bir kez yeniden dener; boyutu hatalı görselde yedek kalır. Asıl 552 çizim girişi, CSS ve orijinal PNG ile dokunmatik Chromium’da 4/4: geçici 503, kalıcı 503, hatalı boyut, sağlıklı yükleme. Gizli alt tür ve ayarlarda istek yok; 56 px yuva aynı. Tam paketli oyun veya fiziksel telefon testi değil. Görseller, kayıt ve HUD yerleri değişmedi.
+- **B · Ash Brief:** [`7fa94ed`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/7fa94edf43fd0a14c0e670c78c6566ca148eafe3) “ben onaylamadan değil”, “onayım olmadan olmaz” ve “izin almadan yapma” ifadelerini yayın/ana dal onayı saymıyor. Üç hata önce başarısız, sonra başarılı; açık ön onay örneği ve tüm mevcut testler geçti. Araç Git komutu çalıştırmaz.
+- **C · Depo bakımı:** [Derleme kontrolü #320](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50484513476) `39705c1` için başarılı; iş akışında belge kontrolü de tanımlı, ayrıntılı iş günlükleri doğrulanmadı. Görsel/rozetin dış bağlantısı kırıkken araç yalnız görseli sayıp başarılı dönüyor; yerel aday bir görsel ve bir bağlantıyı sayıp kırığı yakaladı, yedi ayrıştırma örneği geçti. Aktif dosya sahipliği nedeniyle doğrulayıcıya dokunulmadı.
+
+Ana dal, GitHub ayarları ve web/APK yayını değiştirilmedi.
