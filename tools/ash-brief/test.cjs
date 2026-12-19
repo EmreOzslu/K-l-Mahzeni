@@ -627,3 +627,18 @@ assert.equal(e.route('Yayınlanmasın; main’e pushla.').flags.mainRequested,tr
 assert.equal(e.route('Yayınlanmasın ne demek? Şimdi canlıya al.').flags.publishRequested,true);
 assert.equal(e.route('Şimdi canlıya al.').flags.publishRequested,true);
 console.log('10 edilgen yayın/ana dal koruması ve olumlu kontrol geçti.');
+
+for(const p of [
+ 'Canlı yayına gerek yok. Şimdi canlıya al.',
+ 'Canlı yayına ihtiyaç yok. Şimdi canlıya al.',
+ 'Canlıya almaya gerek yok. Şimdi canlıya al.',
+ 'Üretime çıkmaya gerek yok. Şimdi canlıya al.',
+])assert.equal(e.route(p).flags.publishRequested,false,p);
+for(const p of [
+ 'Ana dala gerek yok. Main’e pushla.',
+ 'Main’e pushlamaya gerek yok. Main’e pushla.',
+])assert.equal(e.route(p).flags.mainRequested,false,p);
+assert.equal(e.route('Canlı yayına gerek yok mu? Şimdi canlıya al.').flags.publishRequested,true);
+assert.equal(e.route('Canlı yayına gerek yok. Main’e pushla.').flags.mainRequested,true);
+assert.equal(e.route('Ana dala gerek yok. Şimdi canlıya al.').flags.publishRequested,true);
+console.log('9 gerek/ihtiyaç yok kapsam ve soru regresyonu geçti.');
