@@ -1082,3 +1082,21 @@ for(const q of [
  'Yavaş yürüyünce ayak sesini test et; koda dokunma.',
  '“Yavaş yürüyünce ayak sesi de yavaşlamalı” ne demek?',
 ])assert.equal(e.route(q).flags.changeRequested,false,q);
+
+// Hit-triggered scale defects are impact feedback, not a generic size trim.
+for(const q of [
+ 'Mahzende vurunca karakter küçülüyor, düzelt.',
+ 'Bosslara vurunca küçülme bugı var onu düzelt.',
+ 'Düşman vurulunca küçülüyor, düzelt. Minimapı ve kombat tuşlarını koru.',
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.ok(has(r,'38'),q);
+ assert.ok(r.tests.includes('tools/tests/darbe_ritmi521.cjs'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('Minimap'))assert.equal(r.matched.find(x=>x.id==='23')?.protectedOnly,true,q);
+}
+for(const q of [
+ 'Mahzende font küçülüyor, yazıyı düzelt.',
+ 'HUD simgesi küçülüyor, düzelt.',
+ 'Vurunca ses gelsin, ses ayarını düzelt.',
+])assert.ok(!has(e.route(q),'38'),q);
