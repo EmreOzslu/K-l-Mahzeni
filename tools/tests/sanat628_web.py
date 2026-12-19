@@ -359,7 +359,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                             ev("for(let i=0;i<8;i++)drawRest628();true")  # rig, 170'te yalnız gerçek çizimde güncellenir (render boşta)
                             o = ev(OLC); o['faz'] = ph; o['s628'] = ev("window.__s628&&__s628.dinlen?__s628.dinlen():null")
                             print('@@R77', cls, mod, json.dumps(o), flush=True)
-                            if ph in (1.3, 'dongu'): ev("updateCamera(0,true);const a=P.face||0;camera.position.set(P.x+Math.sin(a+1.4)*2.2,1.1,P.z+Math.cos(a+1.4)*2.2);camera.lookAt(P.x,.45,P.z);camera.updateMatrixWorld();drawRest628();true"); emit(f'{cls}_r77_{mod}_{ph}', p.screenshot(type='png', timeout=90000))
+                            if mod == 'acik' and ph in (1.3, 'dongu'):  # aynı kamera, aynı an: önce kapalı sonra açık
+                                for m2 in ('kapali', 'acik'):
+                                    ev(f"SET.s628dinlen={'false' if m2 == 'kapali' else 'true'};for(let i=0;i<8;i++)drawRest628();true"); ev("updateCamera(0,true);const a=P.face||0;camera.position.set(P.x+Math.sin(a+1.4)*2.2,1.1,P.z+Math.cos(a+1.4)*2.2);camera.lookAt(P.x,.45,P.z);camera.updateMatrixWorld();drawRest628();true"); emit(f'{cls}_r77_cift_{m2}_{ph}', p.screenshot(type='png', timeout=90000))
                     print('@@R77', cls, 'konsol', json.dumps(konsol[-5:]), flush=True)
                     ev("__r77.frz=0;DIN457.st=2;true")
                     ev("DIN457.rise(false);true"); t0 = ev("performance.now()")
