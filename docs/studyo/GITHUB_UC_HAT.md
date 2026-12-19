@@ -539,3 +539,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Yayın belgeleri:** `800f44d` üzerinde 7 belgede 44 yerel bağlantı tarandı, 21 benzersiz hedef sabit committe doğrulandı. Belgelerin kanonik beta adresi `ashbelow-beta…`, beta workflow'unun doğruladığı ve demoya aktardığı adres `kul-mahzeni-beta…`. Bu kaynak farkı, canlı adresin bozuk olduğunu göstermiyor; olası yönlendirme doğrulanmadı ve ayarlar değişmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 17.15 TRT · Üç hat kontrolü
+
+- **A · Mahzende ani dönüş:** `9aa4c8d` içindeki gerçek `applyStance180` kodu kontrollü hareket girdileriyle çalıştırıldı. Şövalye 180° döndüğünde eski iki ayak desteği aynı karede temizlendi; aynı zaman damgası yeniden çözüm üretmedi. Sonraki kararlı adımda tek yeni destek çözüldü. Yavaşlama ve bölge değişimi de eski desteği temizledi. Bu, sahte kemik matrisleriyle kaynak testi; gerçek ayak teması/poz ve GPU sınanmadı.
+- **B · Ash Brief:** [19f244e](https://github.com/EmreOzslu/K-l-Mahzeni/commit/19f244e5bc4e6aa094a0a853d1bce22528a60d52) yürüme hızına göre adım sesini ayarlama isteği tek başına geldiğinde artık uygulamaya yönlendiriyor. Eski sese dönme ve hız eşleme aynı istekteyse ikisi de korunuyor; kasaba ve binek sesi kapsam dışı kalabiliyor. Yedi odak testi ve mevcut 100 modül paketi geçti. Yalnız görev dalı.
+- **C · Android paket kapsamı:** `4802c11` kaynağında 5 doğrudan başlatma bağlantısı sınandı. İç dizindeki SVG ve iki font Android'e taşınıyor; site kökündeki `icon-192.png` ve `manifest.webmanifest` yerlide kopyalanmıyor. Manifest ayrıca `icon-512.png` kullanıyor. Bunlar PWA/web metadatası; Android'de oyun hatası veya gerçek ağ isteği görülmüş değil. APK derlenmedi, dosya değişmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
