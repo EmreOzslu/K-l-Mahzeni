@@ -415,3 +415,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Beta birleştiricisi:** `3ae3c512` üzerinde gerçek birleştirme akışı deneme dosya sistemi ve alt süreçlerle çalıştırıldı. Geç eksik varlık veya yama hatası 102 veya 135 yarım deneme dosyası bırakıyor; sonraki deneme klasör çakışmasıyla duruyor. Yerel aday yalnız yeni başarısız çıktıyı kaldırdı; eski klasörü korudu ve başarılı denemede 138 yazım değişmedi. Dört senaryo geçti. İlgili dosyada görev sahipliği bulunmadığından yama gönderilmedi; gerçek beta yayını sınanmadı.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 09.15 TRT
+
+- **A · Mahzen etiketleri:** `6ea4561` üzerindeki P088 gerçek kaynak işlevi sekiz yapay DOM geometrisinde çalıştırıldı. Çakışan dünya etiketleri gizlendi, oyuncu adları kaldı; etkileşim düğmesi kaybolduğunda, Mahzen kapanınca veya seçenek kapatılınca gizleme temizlendi. 1 px kenar örtüşmesi tetiklemedi. 200 ms kontrol aralığı doğrulandı. Görsel ve cihaz testi değil; kod değişmedi.
+- **B · Ash Brief:** [`0e1672f`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/0e1672f1a7740c915c6e5846b647518edaf687db) “Selam, bir şey rica edeceğim. Mobil HUD’u sadeleştir” isteğinde selamı değil gerçek görevi başlığa çıkarıyor. Baştaki 60 FPS ve ana dal şartları ayrı korunuyor; önizleme ve durma emirleri korunuyor. Altı ek kontrol ve 100 modüllü tam test geçti.
+- **C · Dosya envanteri:** `3cdae6e` üzerindeki 4.027 girdilik eksiksiz GitHub ağacı, 857 demo kaynağının ve 1.381 beta kaynağının mevcut olduğunu gösterdi. Eksik, sembolik bağlantı, beklenmeyen dosya modu veya 25 MiB üstü dosya bulunmadı. Bu envanter karşılaştırmasıdır; tam paket, giriş ve dağıtım çalıştırılmadı. Önceki yarım çıktı hatasının durumu değişmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
