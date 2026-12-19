@@ -955,3 +955,18 @@ for(const p of [
  'https://example.org/.github/workflows/android-release.yml dosyasını incele.',
  '.github/workflows/../../gizli.yml dosyasını incele.',
 ])assert.deepEqual(e.route(p).files,[],p);
+
+// Aligning UI controls is an implementation ask; checking alignment is not.
+for(const [p,mode,ids] of [
+['Ayarlar panelindeki butonları hizala.', 'uygulama', ['24','28']],
+['Mobil HUD’daki üst barı hizalar mısın?', 'uygulama', ['21']],
+['Sağdaki butonları hizalayalım; minimapı bozma.', 'uygulama', ['28','23']],
+['Butonların hizalama testini yap, kodu değiştirme.', 'inceleme', ['28']],
+['“Hizala” ne demek?', 'soru', []],
+['Önce görsel göster, sonra panel butonlarını hizala.', 'önce inceleme', ['28']]
+]){
+ const r=e.route(p); assert.equal(r.mode,mode,p);
+ for(const id of ids)assert.ok(has(r,id),p+' '+id);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+ if(p.includes('minimap'))assert.equal(r.matched.find(x=>x.id==='23').protectedOnly,true,p);
+}
