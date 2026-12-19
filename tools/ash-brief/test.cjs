@@ -771,3 +771,16 @@ assert.ok(!e.route('Animasyonu değil, ayak sesini değiştir.').files.includes(
 assert.equal(e.route('Animasyon değil mi?').guards.length,0);
 assert.deepEqual(e.route('60 değil 75 FPS hedefle.').guards,[]);
 assert.deepEqual(e.route('Animasyonu değil, ayak sesini değiştir.').files,['src/js/x/629_mahzen_adim.js']);
+
+// Restore an existing behavior but never turn rollback advice into Git action.
+for(const prompt of [
+ 'Ayak seslerini eski haline getir.',
+ 'Yeni mobil HUD değişikliğini geri al.',
+ 'HUD’u eski haline döndür. Canlıya yayınlama.',
+]){
+ const r=e.route(prompt);
+ assert.equal(r.mode,'uygulama',prompt);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],prompt);
+}
+assert.deepEqual(e.route('Ayak seslerini eski haline getir.').files,['src/js/x/629_mahzen_adim.js']);
+for(const p of ['Değişiklikleri geri almalı mıyız?','“Geri al” ne demek?','HUD değişikliğini geri alma.']) assert.equal(e.route(p).flags.changeRequested,false,p);

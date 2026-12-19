@@ -16,7 +16,7 @@ const AshBrief = (() => {
   if(out.length!==100||new Set(out.map(x=>x.id)).size!==100)throw new Error('100 benzersiz modül gerekli');
   return out;
  };
- const routeTerms=s=>norm(s).replace(/%(?=\d)/g,'% ').split(' ').map(w=>({mobilde:'mobil',mobile:'mobil',mobildeki:'mobil',telefonda:'telefon',telefonun:'telefon',apkda:'apk',apkde:'apk',webde:'web',masaustunde:'masaustu',ipadde:'ipad',cadida:'cadi',cadinin:'cadi',sovalyede:'sovalye',sovalyenin:'sovalye',mahzende:'mahzen',mahzenin:'mahzen',envanterde:'envanter',cantada:'canta',ayarlarda:'ayarlar',ayarlari:'ayarlar',pelerini:'pelerin',miğferi:'migfer',migferi:'migfer',zirhi:'zirh',tuslari:'tus',canlida:'canliya',maine:'main',mainde:'main',tusu:'tus',butonu:'buton',butonunu:'buton',minimapi:'minimap',minimapte:'minimap',performansi:'performans',animasyonu:'animasyon',animasyonlari:'animasyon',golgeyi:'golge',esyalari:'esya',yuklemeyi:'yukleme',sesleri:'ses',gorunumu:'gorunum',manevralari:'manevra'}[w]||w)).join(' ').replace(/\b(ayak|adim|yurume) sesini\b/g,'$1 sesi');
+ const routeTerms=s=>norm(s).replace(/%(?=\d)/g,'% ').split(' ').map(w=>({mobilde:'mobil',mobile:'mobil',mobildeki:'mobil',telefonda:'telefon',telefonun:'telefon',apkda:'apk',apkde:'apk',webde:'web',masaustunde:'masaustu',ipadde:'ipad',cadida:'cadi',cadinin:'cadi',sovalyede:'sovalye',sovalyenin:'sovalye',mahzende:'mahzen',mahzenin:'mahzen',envanterde:'envanter',cantada:'canta',ayarlarda:'ayarlar',ayarlari:'ayarlar',pelerini:'pelerin',miğferi:'migfer',migferi:'migfer',zirhi:'zirh',tuslari:'tus',canlida:'canliya',maine:'main',mainde:'main',tusu:'tus',butonu:'buton',butonunu:'buton',minimapi:'minimap',minimapte:'minimap',performansi:'performans',animasyonu:'animasyon',animasyonlari:'animasyon',golgeyi:'golge',esyalari:'esya',yuklemeyi:'yukleme',sesleri:'ses',gorunumu:'gorunum',manevralari:'manevra'}[w]||w)).join(' ').replace(/\b(ayak|adim|yurume) ses(?:ini|lerini)\b/g,'$1 sesi');
  const mention=(text,term)=>(' '+text+' ').includes(' '+term+' ');
  const cleanPath=x=>/^(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+$/i.test(x)&&!x.split('/').some(p=>p==='..'||p==='.'||!p);
  const explicitFiles=text=>uniq((text.match(/(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+/gi)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
@@ -30,6 +30,9 @@ const AshBrief = (() => {
  const reportOnly=/\b(?:sadece|yalniz|yalnizca)\s+((?:[a-z0-9]+\s+){0,6}?)rapor(?:u|unu)?\s+(?:hazirla|cikar|yaz|sun|olustur)\b/;
  const firstReport=/\bonce\s+((?:[a-z0-9]+\s+){0,6}?)rapor(?:u|unu)?\s+(?:hazirla|cikar|yaz|sun|olustur|gelsin)\b/;
  const onlyReport=p=>{const m=p.match(reportOnly)||p.match(firstReport);return m!=null&&!activeEdit.test(m[1]);};
+ // Restore an existing behavior; do not equate “geri al” with a Git
+ // reset, delivery permission, or questions about whether to revert.
+ const restoreBehavior=/\b(?:geri al|eski haline (?:getir|dondur))(?:(?: lutfen| tekrar)){0,2}$/;
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|de[gğ][iı][sş]mesin|bozulmas[ıi]n|kald[ıi]r[ıi]lmas[ıi]n|silinmesin|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
@@ -150,7 +153,7 @@ const AshBrief = (() => {
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||onlyReport(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
     publishRequested:releaseActions.some(p=>(!previewTarget.test(p)||explicitProduction.test(p))&&/\b(yayinla(?:yalim)?|yayimla(?:yalim)?|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
     mainRequested:releaseActions.some(p=>mainTarget.test(p)&&(/\b(pushla(?:yalim)?|birlestir|al)\b|\bmainle(?: lutfen)?$/.test(p)||(!previewTarget.test(p)&&/\b(?:yayinla|yayimla)(?:yalim)?\b/.test(p)))),
-    changeRequested:!stopRequested&&safeWrites.some(p=>activeEdit.test(p)||politeEdit.test(p)),
+    changeRequested:!stopRequested&&safeWrites.some(p=>activeEdit.test(p)||politeEdit.test(p)||(restoreBehavior.test(p)&&!discussing.test(p))),
    };
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
    if(denyLive||flags.reviewFirst||flags.stop)flags.publishRequested=false;
