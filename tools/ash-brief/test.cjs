@@ -697,3 +697,16 @@ assert.ok(noun0515.matched.some(x=>x.evidence.includes('minimap')&&!x.protectedO
 assert.equal(e.route('Minimap’i küçültme mi dedim? Şimdi minimap’i büyüt.').guards.length,0);
 assert.equal(e.route('Minimap’i küçültme. Şimdi canlıya al.').flags.publishRequested,true);
 console.log('9 ölçü hedefi, ortak koruma, olumlu isim/soru ve bağımsız yayın testi geçti.');
+
+// Turkish approval conditions after a positive release clause are a veto, not consent.
+for(const prompt of [
+ 'HUD’u sadeleştir. Canlıya al ama ben onaylamadan değil.',
+ 'Envanter ikonlarını düzelt, main’e pushla fakat onayım olmadan olmaz.',
+ 'Beceri görselini güncelle; ana dala al, canlıya yayınla ancak izin almadan yapma.',
+]) {
+ const a=e.route(prompt);
+ assert.equal(a.flags.changeRequested,true,prompt);
+ assert.equal(a.flags.mainRequested,false,prompt);
+ assert.equal(a.flags.publishRequested,false,prompt);
+}
+assert.equal(e.route('Açıkça onay verdim, canlıya yayınla.').flags.publishRequested,true);

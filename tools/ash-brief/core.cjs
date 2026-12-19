@@ -44,6 +44,9 @@ const AshBrief = (() => {
  const deniesMain=p=>noNeedMain.test(p)||(mainTarget.test(p)&&noMain.test(p));
  const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
+ // Colloquial approval gates can stand alone after “ama” and must not
+ // let a previous positive delivery clause pass.
+ const approvalWithheld=/\b(?:onaylamadan|onay (?:almadan|vermeden)|izin (?:almadan|vermeden)) (?:degil|olmaz|yapma|yay(?:in|im)lama|alma)\b|\b(?:onay(?:im)?|iznim) olmadan (?:degil|olmaz|yapma|yay(?:in|im)lama|alma)\b/;
  const personalReview=/\b(?:begenirsem|begendiysem|icime sinerse|istedigim gibiyse|oldu dersem|tamam dersem|uygun bulursam)\b/;
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|test(?:i|leri)? (?:tamamla|bitir|calistir|yap)|kontrol et|dogrula)\b/;
  const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»|(?<![\p{L}\p{N}])'[^'\r\n]+'(?![\p{L}\p{N}])/gu;
@@ -142,7 +145,7 @@ const AshBrief = (() => {
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
    if(denyLive||flags.reviewFirst||flags.stop)flags.publishRequested=false;
    if(denyMain||flags.reviewFirst||flags.stop)flags.mainRequested=false;
-   const deliveryDeferred=(flags.publishRequested||flags.mainRequested)&&normalized.some(p=>deliveryGate.test(p)||verifyBefore.test(p));
+   const deliveryDeferred=(flags.publishRequested||flags.mainRequested)&&normalized.some(p=>deliveryGate.test(p)||verifyBefore.test(p)||approvalWithheld.test(p));
    if(deliveryDeferred){flags.publishRequested=false;flags.mainRequested=false;}
    // Ordering is not approval. An explicit later release can still be planned,
    // but the requested preview must be delivered before that step starts.
