@@ -812,3 +812,18 @@ for(const [p,summary,guard] of [
 }
 assert.deepEqual(e.route('Selam. Mobil HUD’u sadeleştir. Kare süresini ayrıca ölç.').followUps,['Kare süresini ayrıca ölç']);
 assert.equal(e.route('Dur. Sonra rota notunu yaz.').summary,'Dur');
+
+// Device routing works with ordinary Turkish case/conjunction suffixes.
+for(const [p,activeIds,protectedIds] of [
+ ['Kumandayla gezinmeyi düzelt, minimapı bozma.',['15'],['23']],
+ ['Telefonda ve bilgisayarda test et.',['11','12','71'],[]],
+ ['Androiddeki ayar panelini düzelt fakat masaüstündeki HUD’a dokunma.',['14'],['12','21']],
+ ['Tablette menü açılışını test et; kumandayla odak geçişini düzelt, canlıya yayınlama.',['13','15','71'],['83']],
+ ['Webviewda ayarları düzelt; kontrolcüyle odak geçişini de düzelt.',['14','15'],[]],
+]){
+ const r=e.route(p);
+ for(const id of activeIds)assert.equal(r.matched.find(m=>m.id===id)?.protectedOnly,false,p+' '+id);
+ for(const id of protectedIds)assert.equal(r.matched.find(m=>m.id===id)?.protectedOnly,true,p+' '+id);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+}
+assert.ok(!has(e.route('Kumandalı oyuncak tasarımı için bilgi ver.'),'15'));
