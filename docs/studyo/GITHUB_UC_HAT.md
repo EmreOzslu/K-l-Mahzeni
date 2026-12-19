@@ -547,3 +547,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Android paket kapsamı:** `4802c11` kaynağında 5 doğrudan başlatma bağlantısı sınandı. İç dizindeki SVG ve iki font Android'e taşınıyor; site kökündeki `icon-192.png` ve `manifest.webmanifest` yerlide kopyalanmıyor. Manifest ayrıca `icon-512.png` kullanıyor. Bunlar PWA/web metadatası; Android'de oyun hatası veya gerçek ağ isteği görülmüş değil. APK derlenmedi, dosya değişmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 17.45 TRT · Üç hat kontrolü
+
+- **A · Şehirde 90° üst gövde dönüşü:** `9aa4c8d` içindeki `402_sovalye_dikdonus.js` ve gerçek gömülü ACCAD klibi kontrollü iskeletle çalıştırıldı. Yalnız 7/20 kanal (1–5, 18–19) etkilendi; leğen ve bacaklar değişmedi. Aynı karede ilave kemik veya matris yazımı yok. 0,52 radyan yeniden yönlendirme 145 ms bırakma başlattı, 160 ms örneğinde temizlendi. Mahzende şehir katmanı kaldırılıyor. Gerçek ekran duruşu ve cihaz performansı ölçülmedi.
+- **B · Ash Brief:** [40032e3](https://github.com/EmreOzslu/K-l-Mahzeni/commit/40032e32f891007d2aa8eb7376b23d33eb075e22) “vurunca karakter küçülüyor” isteğini darbe geri bildirimi ve mevcut `darbe_ritmi521.cjs` kontrolüne yöneltiyor. Yazı, simge ve yalnız ses istekleri ayrı. Üç olumlu, üç olumsuz örnek ve 100 modüllük mevcut paket geçti. Oyundaki küçülme hatasına bir yama uygulanmadı.
+- **C · Android PWA metadatası:** `e7ac90d` ağacında üç kök dosyanın (manifest ve iki PNG, toplam 9.695 bayt) paketlenmesi eksik bağlantıları kapatıyor ve aynı oyun HTML'sini koruyor. Etiketleri ayıklamak 152 kod birimi çıkaran, Android'e özel ikinci bir HTML çıktısı gerektiriyor. Öneri: üç dosyayı paketleme ve APK/AAB doğrulamasına birlikte eklemek. Yerel başlatıcı simgesi Android kaynaklarından geliyor; cihaz davranışı doğrulanmadı, paket/CI değiştirilmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
