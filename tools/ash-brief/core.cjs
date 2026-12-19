@@ -181,7 +181,19 @@ const AshBrief = (() => {
    const priorities=[...files,...routes.map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
    const tests=uniq(routes.map(m=>m.test).filter(Boolean)).filter(exists).slice(0,6);
-   const continuations=flags.stop?[]:uniq(parts.slice(1).filter(p=>!guarded(routeTerms(p))));
+   // A short greeting or pure restriction is context, not the task title.
+   // Only promote a later clause already recognized as an actual task.
+   const preamble=/^(?:selam|merhaba|hey|kanka|dostum|selam kanka|merhaba kanka|bir sey (?:soracagim|rica edecegim)|bir ricam var|ash engine icin)$/;
+   let headline=0;
+   if(!flags.stop&&(mode==='uygulama'||mode==='önce inceleme')&&parts.length>1){
+    const at=parts.findIndex(p=>!guarded(routeTerms(p))&&!preamble.test(routeTerms(p)));
+    if(at>0){
+     const h=routeTerms(parts[at].replace(literalSpan,' '));
+     if(mode==='önce inceleme'?(onlyPlan.test(h)||onlyReport(h)||reviewClause.test(h)):
+      safeWrites.includes(stripInline(h))&&(activeEdit.test(h)||politeEdit.test(h)||restoreBehavior.test(h)))headline=at;
+    }
+   }
+   const continuations=flags.stop?[]:uniq(parts.filter((p,i)=>i!==headline&&!guarded(routeTerms(p))&&(headline===0||!preamble.test(routeTerms(p)))));
     const followUps=continuations.slice(0,MAX_FOLLOW_UPS).map(p=>p.length>MAX_CLAUSE?p.slice(0,MAX_CLAUSE-1)+'…':p);
     const unresolved=[];
     if(continuations.length>MAX_FOLLOW_UPS||continuations.slice(0,MAX_FOLLOW_UPS).some(p=>p.length>MAX_CLAUSE))unresolved.push('İsteğin bazı devam maddeleri kısaltıldı; ham metni kontrol et.');
@@ -193,7 +205,7 @@ const AshBrief = (() => {
    if(codes.length)unresolved.push('İş kodlarını önce plan.py bak ile doğrula.');
    if(flags.stop)unresolved.push('Uygulama önerilerini durdur; mevcut adımın durumunu doğrula.');
    const visible=matched.map(m=>({id:m.id,group:F[m.group],evidence:[...m.hits],note:m.note,protectedOnly:m.guard&&!m.positive}));
-   return {schemaVersion:1,mode,summary:(parts[0]||text).slice(0,MAX_CLAUSE),followUps,flags,previewBeforeDelivery,guards:uniq(guards).slice(0,12),numeric,codes,files:flags.stop?[]:selected,tests:flags.stop?[]:tests,unresolved,matched:visible,stats:{modules:rules.length,matched:visible.length,pathsVerified:verified!==null}};
+   return {schemaVersion:1,mode,summary:(parts[headline]||text).slice(0,MAX_CLAUSE),followUps,flags,previewBeforeDelivery,guards:uniq(guards).slice(0,12),numeric,codes,files:flags.stop?[]:selected,tests:flags.stop?[]:tests,unresolved,matched:visible,stats:{modules:rules.length,matched:visible.length,pathsVerified:verified!==null}};
   }
   return {route,modules:()=>rules.map(m=>({...m,terms:[...m.terms]}))};
  }

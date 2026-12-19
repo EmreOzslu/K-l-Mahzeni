@@ -795,3 +795,20 @@ for(const [prompt,expected] of [
 ]){
  assert.deepEqual(e.route(prompt).numeric,expected,prompt);
 }
+
+// Render the recognized task, not a greeting or protected constraint, as İş.
+for(const [p,summary,guard] of [
+ ['Selam, bir şey rica edeceğim. Mobil HUD’u sadeleştir. Kare süresini ayrıca ölç.','Mobil HUD’u sadeleştir',null],
+ ['60 FPS koru. Mahzen girişini sadeleştir.','Mahzen girişini sadeleştir','60 FPS koru'],
+ ['Main’e dokunma. Mobil ayak sesini değiştir.','Mobil ayak sesini değiştir','Main’e dokunma'],
+ ['Ash Engine için. Önce görsel göster, sonra HUD’u küçült.','Önce görsel göster',null],
+]){
+ const r=e.route(p);
+ assert.equal(r.summary,summary,p);
+ assert.ok(core.brief(r).includes('İş: '+summary+'\n'),p);
+ assert.ok(!r.followUps.includes(summary),p);
+ if(guard)assert.ok(r.guards.includes(guard),p);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+}
+assert.deepEqual(e.route('Selam. Mobil HUD’u sadeleştir. Kare süresini ayrıca ölç.').followUps,['Kare süresini ayrıca ölç']);
+assert.equal(e.route('Dur. Sonra rota notunu yaz.').summary,'Dur');
