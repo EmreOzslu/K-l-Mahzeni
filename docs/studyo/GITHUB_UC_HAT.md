@@ -563,3 +563,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · PWA dosyaları için yerel paket adayı:** `aabeea3` tabanlı aday, üç kök dosyasını kopyalayan paketleme komutunu ve APK/AAB doğrulayıcısını kapsıyor. 22 ZIP testi geçti; eksik, yinelenen ve farklı baytlı dosyalar reddedildi. Ek üç tetikleyici yolu ve kopyalama argümanları kontrol edildi. Aday gerçek Gradle/CI ve cihaz testinden geçmedi; workflow değiştirilmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 18.45 TRT · Üç hat kontrolü
+
+- **A · Cadı'nın bekleme katmanı:** `9aa4c8d` içindeki `427_cadi_durus.js` ve gerçek 112 karelik ACCAD Sway verisi kontrollü iskeletle çözülüp çalıştırıldı. Duruşta ağırlık 300 ms'de 0,542, 600 ms'de 1; hareket başlayınca 167 ms içinde sıfır. Beceri katmanı hemen temizliyor. Aynı zaman damgası zorla yeniden çağrılırsa ikinci matris güncellemesi ve 0,00089 yerel Y farkı görüldü; normal oyunda tekrarlandığı kanıtlanmadı. Görsel poz ya da fiziksel cihaz ölçülmedi; oyun değişmedi.
+- **B · Ash Brief:** [90c34ea](https://github.com/EmreOzslu/K-l-Mahzeni/commit/90c34ea27ca076cd262cc61a48c8319fd309c40f) “bekleme süresi iki kat, mana iki kat” isteğini iki ayrı sayısal hedefle uygulamaya yöneltiyor. Temel saldırı korununca yalnız koruma olarak işaretleniyor; mevcut beceri testi seçiliyor. Altı odak vakası ve 100 modüllük paket geçti. Oyun değerleri ve yayın yetkisi değişmedi.
+- **C · Android hazırlama ve yayın sırası:** Manifest ve iki gerçek PNG (toplam 9.695 bayt), geçici gerçek klasöre aday kabuk komutuyla kopyalandı; baytlar, manifestin iki hedefi ve sentetik index/alt varlık değişmedi. Gradle veya APK/AAB üretilmedi. Mevcut workflow bakım dalında yayın çalıştırmaz; APK kendi yayını öncesinde, AAB kendi yüklemesi öncesinde doğrulanır fakat APK yeni AAB hazır olmadan değiştirilebilir. Bu iki paket birlikte ve bölünmez yayımlanıyor demek değildir.
+
+Ana dal ve web/APK yayını değiştirilmedi.
