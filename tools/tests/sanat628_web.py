@@ -321,7 +321,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         if k in ('fiz', 'hiz', 'mana'): emit(f'sovalye_c_{mod}_{k}', p.screenshot(type='png', timeout=90000))
                 ev("closePanel();true")
             if ONLY and 'r' in ONLY.split(','):  # P077 taban: Dinlenme Taşı diz çökme -> bağdaş, kemik ve deri yüksekliği (zemine göre)
-                ev("window.__r77={K:null};const d0=DIN457.draw;DIN457.draw=function(K,r){__r77.K=K;__r77.r=r;return d0.apply(this,arguments)};playerDie=function(){P.hp=Math.max(1,P.hp)};true")
+                ev("window.__r77={K:null,frz:0};const t0=DIN457.tick;DIN457.tick=function(dt){if(__r77.frz){this.w=this.posed()?1:0;return;}return t0.apply(this,arguments)};const d0=DIN457.draw;DIN457.draw=function(K,r){__r77.K=K;__r77.r=r;return d0.apply(this,arguments)};playerDie=function(){P.hp=Math.max(1,P.hp)};true")
                 kat = None
                 for f in (2, 3, 4, 5, 6, 7, 8, 9):
                     ev(f"enterFloor({f},{SEED});true"); ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000); p.wait_for_timeout(800)
@@ -337,7 +337,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                       if(B&&B.length)for(const n of ['pelvis','calf_l','calf_r','foot_l','foot_r','ball_l','ball_r']){const b=B[names.indexOf(n)];o[n]=+(b.getWorldPosition(new V()).y-g).toFixed(3);}
                       let mn=1e9,mnb='',n=0;Ks.traverse(m=>{if(!m.isSkinnedMesh||!m.visible)return;const pos=m.geometry.attributes.position,v=new V(),si=m.geometry.attributes.skinIndex,sw=m.geometry.attributes.skinWeight;const step=Math.max(1,Math.floor(pos.count/3000));
                        for(let i=0;i<pos.count;i+=step){v.fromBufferAttribute(pos,i);m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);n++;if(v.y<mn){mn=v.y;let bi=0,bw=0;const W=[sw.getX(i),sw.getY(i),sw.getZ(i),sw.getW(i)],I=[si.getX(i),si.getY(i),si.getZ(i),si.getW(i)];for(let k=0;k<4;k++){if(W[k]>bw){bw=W[k];bi=I[k];}}mnb=(m.skeleton.bones[bi]||{}).name||'';}}});
-                      o.min=+(mn-g).toFixed(3);o.minKemik=mnb;o.n=n;return o;})()"""
+                      o.min=+(mn-g).toFixed(3);o.minKemik=mnb;o.n=n;o.g=+g.toFixed(3);o.minMutlak=+mn.toFixed(3);return o;})()"""
+                    ev("typeof modalClose==='function'&&modalClose();document.getElementById('atl7')?.remove();const b=document.getElementById('boonO');if(b)b.classList.add('hide');true")
                     print('@@R77', cls, 'ayakta', json.dumps(ev(OLC)), flush=True)
                     ok = ev("DIN457.sit();DIN457.st")
                     print('@@R77', cls, 'oturdu', ok, flush=True)
@@ -349,6 +350,15 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         if hedef in (550, 1350, 3200):
                             ev("updateCamera(0,true);drawRest628();true"); emit(f'{cls}_r77_{hedef}', p.screenshot(type='png', timeout=90000))
                     for o in seri: print('@@R77', cls, 'otur', json.dumps(o), flush=True)
+                    ev("__r77.frz=1;DIN457.st=1;true")  # sabit faz taraması: kare hızından bağımsız
+                    for ph in (0.2, 0.4, 0.6, 0.8, 0.95, 1.05, 1.2, 1.4, 1.6, 1.75):
+                        ev(f"DIN457.st=1;DIN457.ph={ph};true"); p.wait_for_timeout(260)
+                        o = ev(OLC); o['faz'] = ph; print('@@R77', cls, 'faz', json.dumps(o), flush=True)
+                        if ph in (0.6, 1.05, 1.75): ev("updateCamera(0,true);drawRest628();true"); emit(f'{cls}_r77_faz{ph}', p.screenshot(type='png', timeout=90000))
+                    for lc in (0.7, 1.4, 2.1):
+                        ev(f"DIN457.st=2;DIN457.ph=1.75;DIN457.lc={lc};true"); p.wait_for_timeout(260)
+                        o = ev(OLC); o['dongu'] = lc; print('@@R77', cls, 'dongu', json.dumps(o), flush=True)
+                    ev("__r77.frz=0;DIN457.st=2;true")
                     ev("DIN457.rise(false);true"); t0 = ev("performance.now()")
                     for hedef in (200, 500, 800, 1100, 1500):
                         dt = hedef - (ev("performance.now()") - t0)
