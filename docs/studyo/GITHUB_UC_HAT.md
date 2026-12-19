@@ -507,3 +507,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Modül adı tekilliği:** `e481ac4` ağacında 656 numaralı JS modülünün dosya adları benzersiz. Üç kontrollü çakışma senaryosunda aynı adın farklı klasörlere gelmesi seçimi/derleme sırasını belirsizleştirebildi; aday kontrol çakışmaları iki tarama sırasında da reddetti. Bugünkü ağaçta kusur yok; derleme aracı değiştirilmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 15.15 TRT · Üç hat kontrolü
+
+- **A · Gerçek pelerin modelleri:** `9aa4c8d` tabanındaki Şövalye, Cadı, Ejder ve Kıyamet GLB dosyalarının gerçek köşe ve üçgenleriyle 5 pelerin bölgesi sınandı. Hiçbir üçgen kumaşı zırha bağlamıyor; Ejder'in katı orta bölümü kumaş dışında. Dört model 53 eklemli. Sonraki aşama: animasyon sırasında zırha girme için önden ve arkadan tarayıcı testi. GPU süresi ya da fiziksel cihaz ölçülmedi; oyun dalı değişmedi.
+- **B · Ash Brief:** [`71fbe23`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/71fbe230d83dde53841567129e769473a885d068) ikon küçültme isteğini dokunma alanını koruma şartından ayırıyor ve mobil dokunma testini öneriyor. Açıkça dokunma alanını büyütme isteği çalışmaya devam ediyor. Beş yeni örnek ve 100 modüllük mevcut test paketi geçti; yalnız görev dalı güncellendi.
+- **C · CSS derleme kontrolü:** `d13c87d` denetleyicisi kontrollü örneklerde tırnak içindeki parantezleri kod saydı: dört geçerli parçayı reddetti, bir gerçek kapanış hatasını kaçırdı. Tırnak/kaçış/yorum ayrımı yapan yerel aday sekiz örneği doğru ayırdı. Mevcut stil dosyalarının bozuk olduğuna dair bulgu yok; derleyici ve CI değiştirilmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
