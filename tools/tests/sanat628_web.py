@@ -353,7 +353,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     konsol = []; p.on('console', lambda m: konsol.append(m.text[:200]) if m.type == 'error' else None)
                     for mod in ('kapali', 'acik'):  # P077 kapalı/açık: SET.s628dinlen, sabit faz taraması
                         ev(f"SET.s628dinlen={'false' if mod == 'kapali' else 'true'};__r77.frz=1;DIN457.st=1;DIN457.ph=0;true")
-                        for ph in (0.6, 1.05, 1.3, 1.75, 'dongu'):
+                        for ph in (0.6, 1.05, 1.15, 1.3, 1.45, 1.6, 1.75, 'dongu'):
                             if ph == 'dongu': ev("DIN457.st=2;DIN457.ph=1.75;DIN457.lc=1.4;true")
                             else: ev(f"DIN457.st=1;DIN457.ph={ph};true")
                             ev("for(let i=0;i<8;i++)drawRest628();true")  # rig, 170'te yalnız gerçek çizimde güncellenir (render boşta)

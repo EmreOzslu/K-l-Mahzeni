@@ -253,8 +253,25 @@ function dzYaz628(K,d){/* dünya Y farkını K.s ebeveyninin yerel uzayına çev
  K.s.position.add(new THREE.Vector3(0,d,0).applyQuaternion(q.invert()).divideScalar(Math.max(1e-6,sc.y)));K.s.updateMatrixWorld(true);}
 if(typeof DIN457!=='undefined'){
  const sit0=DIN457.sit;DIN457.sit=function(){const r=sit0.apply(this,arguments);try{DZ628.c0=null;DZ628.dy=0;DZ628.k=0;}catch(e){}return r;};
+ /* Harman sırası: 457 diz çökmenin son pozundan bağdaşa tüm kemikleri ve leğen yüksekliğini aynı eğriyle geçiriyordu; leğen
+    inerken bacaklar henüz katlanmadığı için ikisi de 35–43 cm zemine giriyordu. Açıkken önce bacaklar katlanır (ilk %60),
+    gövde aynı eğriyle döner, leğen yüksekliği bacaklar katlandıktan sonra iner (son %70). Diz çökme ve bağdaş döngüsü aynen kalır. */
+ const LEG628=new Set(['thigh_l','calf_l','foot_l','ball_l','thigh_r','calf_r','foot_r','ball_r']);
+ function draw628(K,r){const T=this,B=T.bones(K),m=B.length;if(!m||!T.posed())return;
+  const A=T.clip(P.cls,'otur'),C=T.clip(P.cls,'bagdas');if(!A||!C)return;const w=T.w;if(w<=0)return;
+  const pel=B[0],v=T.v,ys=pel.getWorldPosition(v).y,g=r.root.getWorldPosition(T.v2).y;
+  const ph=T.ph,loop=T.st===2,uC=loop?.5-.5*Math.cos(T.lc/C.dur*Math.PI):T.uB,u=(ph-T.A)/T.B,names=DIN457_DATA.bones;let hr=1;
+  for(let j=0;j<m;j++){let h;
+   if(loop||ph>=T.A+T.B)h=T.at(C,uC,j,T.qa);
+   else if(ph<=T.A)h=T.at(A,ph/T.A,j,T.qa);
+   else{const kq=LEG628.has(names[j])?T.sm(u/.6):T.sm(u),kh=T.sm((u-.3)/.7),h1=T.at(A,1,j,T.qa),h2=T.at(C,uC,j,T.qb);T.qa.slerp(T.qb,kq);h=h1+(h2-h1)*kh;}
+   if(j===0)hr=h+.05*(1-h);B[j].quaternion.slerp(T.qa,w);}
+  T.hr=hr;K.s.updateMatrixWorld(true);
+  const yc=pel.getWorldPosition(v).y,yd=g+(ys-g)*(1+(hr-1)*w),pa=K.s.parent;
+  if(Math.abs(yd-yc)>1e-4&&pa){pa.matrixWorld.decompose(T.v2,T.qp,T.dv);const sc=Math.max(1e-6,T.dv.y);T.dv.set(0,yd-yc,0).applyQuaternion(T.qp.invert()).divideScalar(sc);K.s.position.add(T.dv);K.s.updateMatrixWorld(true);}}
  const dr0=DIN457.draw;DIN457.draw=function(K,r){
-  const out=dr0.apply(this,arguments);
+  const harman=on628('dinlen')&&this.st!==2&&this.ph>this.A&&this.ph<this.A+this.B;
+  const out=harman?draw628.call(this,K,r):dr0.apply(this,arguments);
   try{if(!on628('dinlen')||!K||!K.s||!r||!this.posed()){DZ628.u.on.value=0;return out;}
    const g=r.root.getWorldPosition(new THREE.Vector3()).y;
    if(DZ628.c0==null)DZ628.c0=-.04;
