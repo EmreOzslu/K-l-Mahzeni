@@ -407,3 +407,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Beta kuru paket:** `c6654588` üzerindeki Python paketleyicisi beta modunda yedi çıktı üretti. İki gerçek karakter GLB'si ve mocap dosyası bayt düzeyinde korundu; 8.051.441 baytlık HTML'e yalnız bir sürüm betiği eklendi. Sürüm SHA'sı ve önbelleksiz başlık doğrulandı. Bu sınırlı denemede gerçek bayt okuma/yazma ve uyarlanmış dizin/Git envanteri kullanıldı; indeks ayrı eklendi. Üretim beta birleştiricisi, giriş ve Worker sınanmadı.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 08.45 TRT
+
+- **A · Yarma temas sesi:** `6ea4561` üzerinde 580/628 kaynak kodu 16 seçim senaryosunda çalıştırıldı. Zırhsız hayalet, gargoyle ve kemik yılanında yeni uygun ses örnekleri seçildi; zırhlı hayalet, kasaba ve kapalı ayarda eski seçim korundu. Ses hatası benzetiminde bile düşman verisi eski referanslarına döndü. Bu ses seçimi testidir; dinleme veya cihaz testi değildir. Kaynak değişmedi.
+- **B · Ash Brief:** [`ac79b5c`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ac79b5c34a9edac512e339d1a30e2048e0d78764) “yüzde otuz küçült, yüzde kırk saydamlaştır” gibi yazıyla söylenen sayısal şartları artık düşürmüyor. Bağımsız 2× ve 1,5 x katsayıları çözünürlük ve ikon boyutundan ayrıldı. Beş yeni test ve 100 modüllü tam test geçti.
+- **C · Beta birleştiricisi:** `3ae3c512` üzerinde gerçek birleştirme akışı deneme dosya sistemi ve alt süreçlerle çalıştırıldı. Geç eksik varlık veya yama hatası 102 veya 135 yarım deneme dosyası bırakıyor; sonraki deneme klasör çakışmasıyla duruyor. Yerel aday yalnız yeni başarısız çıktıyı kaldırdı; eski klasörü korudu ve başarılı denemede 138 yazım değişmedi. Dört senaryo geçti. İlgili dosyada görev sahipliği bulunmadığından yama gönderilmedi; gerçek beta yayını sınanmadı.
+
+Ana dal ve web/APK yayını değiştirilmedi.
