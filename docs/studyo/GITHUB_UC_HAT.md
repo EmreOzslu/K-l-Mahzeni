@@ -423,3 +423,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Dosya envanteri:** `3cdae6e` üzerindeki 4.027 girdilik eksiksiz GitHub ağacı, 857 demo kaynağının ve 1.381 beta kaynağının mevcut olduğunu gösterdi. Eksik, sembolik bağlantı, beklenmeyen dosya modu veya 25 MiB üstü dosya bulunmadı. Bu envanter karşılaştırmasıdır; tam paket, giriş ve dağıtım çalıştırılmadı. Önceki yarım çıktı hatasının durumu değişmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 09.45 TRT
+
+- **A · Çıkış rotası:** `6ea4561` üzerindeki gerçek hedef seçimi ve yerel A* kodu 9×8 karo denemesinde çalıştı. Doğrudan yol kapalıyken dolanma rotası bulundu; tam engelde hayalet ok çıkmadı, yol açılınca döndü. Gizli sandık hedefi çalmadı; görünür sandık ve açılmış çıkış sırasıyla devreye girdi. Manuel harita işareti korundu. Sentetik harita testi; ekran veya cihaz testi değil. Kod değişmedi.
+- **B · Ash Brief:** [`4f946e1`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/4f946e11334ce34c60486882b678606a45c78822) “Kumandayla gezinmeyi düzelt, minimapı bozma” isteğinde kumanda testini seçiyor ve minimapı koruyor. “Telefonda ve bilgisayarda test et” her iki platformu seçiyor; özellikle korunması istenen masaüstü, kapsamdan ayrı tutuluyor. Altı yeni kontrol ve tam 100 modül testi geçti.
+- **C · Giriş ve Bestiyar varlıkları:** `47fede9` üzerinde GitHub’daki gerçek 18 WebP dosyasının RIFF yapısı, boyutu ve dosya sınırları ile bir SVG logonun kök öğesi doğrulandı. En büyük Bestiyar portresi 219.192 B (sınır 600.000); en büyük giriş varlığı 37.652 B (sınır 100.000). Tam piksel açılımı, tarayıcı ve yayın sınanmadı. Kaynak değişmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
