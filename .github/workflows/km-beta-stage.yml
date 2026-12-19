@@ -105,4 +105,5 @@ jobs:
           status=$(curl -sS --max-time 10 -o /tmp/km-demo-request -w '%{http_code}' "$base/request" -H "Origin: $base" --data 'email=invalid')
           test "$status" = 400
           jq -e '.accepted == false' /tmp/km-demo-request >/dev/null
-          test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/assets/vo/not-distributed.mp3")" = 404
+          status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "$base/assets/vo/not-distributed.mp3") || exit 1
+          test "$status" = 404
