@@ -209,7 +209,10 @@ const AshBrief = (() => {
    // Footstep cadence follows movement speed; keep it distinct from changing volume.
    const stepCadenceEdit=p=>/\b(?:ayak|adim|yurume) sesi\b/.test(p)&&/\b(?:yavas yur\u0075\w*|yuruyus hizi\w*|yurume hizi\w*|hizima|hareket hizi\w*)\b/.test(p)&&/\b(?:uyarla|yavaslamali|hizlanmali)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
    const enemyArtEdit=p=>/\bbestiyar\b/.test(p)&&/\b(?:revize et|tasarla|yenile|gorseli lazim|gorselleri lazim)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
-   const wantsEdit=p=>activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||stepCadenceEdit(p)||attackResPolicy(p)||enemyArtEdit(p)||(restoreBehavior.test(p)&&!discussing.test(p));
+   const ashLoadAppearance=p=>/\bkul yuk(?:u|unu) (?:panel\w*|gosterge\w*|rozet\w*)\b/.test(p)&&/\b(?:kucult|kuculsun|buyut|buyusun|saydamlas(?:sin|tir)|seffaflas(?:sin|tir)|opaklik\w*|hizala|yerlestir)\b/.test(p);
+   const ashLoadEdit=p=>ashLoadAppearance(p)&&!query.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
+   const ashLoadLayoutRequested=safeWrites.some(ashLoadEdit);
+   const wantsEdit=p=>ashLoadAppearance(p)?ashLoadEdit(p):activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||stepCadenceEdit(p)||attackResPolicy(p)||enemyArtEdit(p)||(restoreBehavior.test(p)&&!discussing.test(p));
    // Readiness requests are implementation even when phrased as desired behavior.
    const loadCard=p=>/\b(?:loading|yukleme (?:ekran\w*|kart\w*|panel\w*))\b/.test(p);
    const waitsForRegion=p=>/\b(?:bolgeyi (?:gercekten )?yuklesin|(?:bolge yuklenene|ilk kare (?:cizilene|gorunene|hazir olana)) kadar (?:kapanmasin|kalsin|gorunsun))\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
@@ -271,9 +274,10 @@ const AshBrief = (() => {
     return pager&&/\b(?:boyut\w*|kucult\w*|yerlestir\w*|konum\w*|hizala\w*|buyuk)\b/.test(v)&&!guarded(v)&&!query.test(v);
    });
    const classPagerPaths=classPagerLayoutRequested?['src/css/99_zz192_sunum.css','src/css/99_zz213_esik.css','src/js/x/210_sunum.js']:[];
-   const priorities=[...files,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
+   const ashLoadPaths=ashLoadLayoutRequested?['src/js/x/609_social_top.js','src/css/522_slop_gelistirme.css']:[];
+   const priorities=[...files,...ashLoadPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
-   const tests=uniq([...(classPagerLayoutRequested?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
+   const tests=uniq([...(ashLoadLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(classPagerLayoutRequested?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
    // A short greeting or pure restriction is context, not the task title.
    // Only promote a later clause already recognized as an actual task.
    const preamble=/^(?:selam|merhaba|hey|kanka|dostum|selam kanka|merhaba kanka|bir sey (?:soracagim|rica edecegim)|bir ricam var|ash engine icin)$/;

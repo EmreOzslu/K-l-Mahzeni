@@ -1260,3 +1260,21 @@ for(const p of [
 for(const p of ['Sınıf seçme ekranındaki sayfa panelini küçültme.','Envanterdeki iki oklu sayfa panelini küçült.','Sınıf seçme ekranındaki sayfa paneli çok büyük mü?']){
  assert.ok(!e.route(p).files.includes('src/css/99_zz192_sunum.css'),p);
 }
+
+// Ash Load presentation must not redirect to its reward, save or rarity rules.
+for(const [q,numeric] of [
+ ['Kül yükü paneli %30 küçülsün %40 saydamlaşsın.',['%30','%40']],
+ ['Mobilde Kül Yükü göstergesini %40 saydamlaştır. Minimapı ve kombat tuşlarını koru. Canlıya yayınlama.',['%40']],
+]){
+ const r=e.route(q);
+ assert.equal(r.mode,'uygulama',q);
+ assert.deepEqual(r.numeric,numeric,q);
+ assert.equal(r.files[0],'src/js/x/609_social_top.js',q);
+ assert.ok(r.files.includes('src/css/522_slop_gelistirme.css'),q);
+ assert.ok(!r.files.includes('src/js/x/522_slop_gelistirme.js'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('Minimap'))assert.equal(r.matched.find(x=>x.id==='23')?.protectedOnly,true,q);
+}
+for(const p of ['Kül Yükü ganimet bonusunu %40 düşür.','Kül Yükü paneli küçülsün mü?','Kül Yükü panelini küçültme.','Envanter paneli %40 saydamlaşsın.']){
+ assert.ok(!e.route(p).files.includes('src/js/x/609_social_top.js'),p);
+}
