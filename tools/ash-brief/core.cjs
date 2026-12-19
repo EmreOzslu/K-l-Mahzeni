@@ -209,6 +209,8 @@ const AshBrief = (() => {
    // Footstep cadence follows movement speed; keep it distinct from changing volume.
    const stepCadenceEdit=p=>/\b(?:ayak|adim|yurume) sesi\b/.test(p)&&/\b(?:yavas yur\u0075\w*|yuruyus hizi\w*|yurume hizi\w*|hizima|hareket hizi\w*)\b/.test(p)&&/\b(?:uyarla|yavaslamali|hizlanmali)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
    const enemyArtEdit=p=>/\bbestiyar\b/.test(p)&&/\b(?:revize et|tasarla|yenile|gorseli lazim|gorselleri lazim)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
+   const equippedVisualCollision=p=>/\b(?:tak(?:tigim|tim|inca)|giy(?:digim|dim|iyorum|ince)|kusandigim|kusandim)\b/.test(p)&&/\b(?:item\w*|esya\w*|zirh\w*|migfer\w*)\b/.test(p)&&/\b(?:karakter\w*|sovalye\w*|cadi\w*)\b/.test(p)&&/\b(?:gozukmuyor|gorunmuyor|siyah (?:zirh|migfer)\w*|migfer de ekliyor|ust uste biniyor)\b/.test(p);
+   const equippedVisualRequested=safeWrites.some(p=>equippedVisualCollision(p)&&!query.test(p));
    const wellFloorReadability=p=>/\bmahzen sec(?:me)?\b/.test(p)&&/\b(?:yazi\w*|metin\w*|etiket\w*)\b/.test(p)&&/\b(?:okunmuyor|okunabilir\w*|tasm\w*)\b/.test(p);
    const wellFloorEdit=p=>wellFloorReadability(p)&&!query.test(p)&&/\b(?:duzelt|iyilestir|cozum bul)\b/.test(p);
    const wellFloorRequested=safeWrites.some(wellFloorEdit);
@@ -279,9 +281,9 @@ const AshBrief = (() => {
    });
    const classPagerPaths=classPagerLayoutRequested?['src/css/99_zz192_sunum.css','src/css/99_zz213_esik.css','src/js/x/210_sunum.js']:[];
    const ashLoadPaths=ashLoadLayoutRequested?['src/js/x/609_social_top.js','src/css/522_slop_gelistirme.css']:[];
-   const priorities=[...files,...(wellFloorRequested?['ops/cloudflare/account/readable-well-floors.mjs']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake.js']:[]),...ashLoadPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
+   const priorities=[...files,...(equippedVisualRequested?['ops/cloudflare/account/gear-slot-visuals.mjs','src/js/x/170_sovalye.js']:[]),...(wellFloorRequested?['ops/cloudflare/account/readable-well-floors.mjs']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake.js']:[]),...ashLoadPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
-   const tests=uniq([...(wellFloorRequested?['tools/tests/mobile_touch_qa.py']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake-checks.mjs','ops/cloudflare/test_demo_audio.py']:[]),...(ashLoadLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(classPagerLayoutRequested?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
+   const tests=uniq([...(equippedVisualRequested?['tools/tests/gear_binding_web.py']:[]),...(wellFloorRequested?['tools/tests/mobile_touch_qa.py']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake-checks.mjs','ops/cloudflare/test_demo_audio.py']:[]),...(ashLoadLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(classPagerLayoutRequested?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
    // A short greeting or pure restriction is context, not the task title.
    // Only promote a later clause already recognized as an actual task.
    const preamble=/^(?:selam|merhaba|hey|kanka|dostum|selam kanka|merhaba kanka|bir sey (?:soracagim|rica edecegim)|bir ricam var|ash engine icin)$/;

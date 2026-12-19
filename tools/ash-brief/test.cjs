@@ -1291,3 +1291,10 @@ for(const q of ['Sekme değişince ses gidiyor mu?','Darbe sesini güçlendir.']
 for(const q of ['Mahzen seç kısmındaki yazılar asla iyi okunmuyor ona çözüm bul.','Mahzen seçme ekranındaki etiketler taşmış düzelt.']){const r=e.route(q);assert.equal(r.mode,'uygulama');assert.equal(r.files[0],'ops/cloudflare/account/readable-well-floors.mjs');assert.ok(r.tests.includes('tools/tests/mobile_touch_qa.py'));assert.equal(r.flags.publishRequested,false);}
 for(const q of ['Mahzen seç kısmındaki yazılar okunmuyor mu?','Mahzen seç kısmında düşme oranını düzelt.']) assert.ok(!e.route(q).files.includes('ops/cloudflare/account/readable-well-floors.mjs'));
 console.log('Mahzen seçimi: 4 vaka geçti.');
+
+for(const q of ['Taktığım item karakterimde gözükmüyor siyah bir zırh takımı gözüküyor o kadar onları düzelt.','Zırh giyiyorum şövalyede başlık olarak miğfer de ekliyor siyah.']){
+ const r=e.route(q);assert.deepEqual(r.files.slice(0,2),['ops/cloudflare/account/gear-slot-visuals.mjs','src/js/x/170_sovalye.js'],q);
+ assert.equal(r.tests[0],'tools/tests/gear_binding_web.py',q);assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+}
+for(const q of ['Taktığım item karakterimde gözükmüyor mu?','Şövalyede zırhın hasar direncini düzenle.']) assert.ok(!e.route(q).files.includes('ops/cloudflare/account/gear-slot-visuals.mjs'),q);
+console.log('Giyilen model görünürlüğü: 4 regresyon geçti.');
