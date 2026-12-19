@@ -62,6 +62,32 @@ def self_test():
                 for kind, p in (("apk", apk), ("aab", aab)):
                     assert result["artifacts"][kind]["sha256"] == hashlib.sha256(p.read_bytes()).hexdigest()
             passed += 1
+        # Simulate a concurrent builder replacing either output after its
+        # game payload has passed validation. A matching payload is not
+        # enough if the ZIP reported in the manifest was not the ZIP tested.
+        from unittest.mock import patch
+
+        real_verify = verify
+        for victim in (apk, aab):
+            packed(apk, "assets/")
+            packed(aab, "base/assets/")
+
+            def validate_then_replace(path, root, **kw):
+                count = real_verify(path, root, **kw)
+                if path == victim:
+                    replacement = path.with_suffix(".new")
+                    packed(replacement, "base/assets/" if kw.get("aab") else "assets/")
+                    replacement.replace(path)
+                return count
+
+            with patch(__name__ + ".verify", side_effect=validate_then_replace):
+                try:
+                    preflight(apk, aab, d, "a"*40)
+                except ValueError as error:
+                    assert "Doğrulama sırasında" in str(error), str(error)
+                else:
+                    raise AssertionError(f"Replacement was accepted: {victim.name}")
+            passed += 1
         print(f"{passed} APK + AAB hazırlık testi geçti.")
 
 
