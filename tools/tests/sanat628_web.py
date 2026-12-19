@@ -336,7 +336,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                       const B=K&&K.din457,names=DIN457_DATA.bones;
                       if(B&&B.length)for(const n of ['pelvis','calf_l','calf_r','foot_l','foot_r','ball_l','ball_r']){const b=B[names.indexOf(n)];o[n]=+(b.getWorldPosition(new V()).y-g).toFixed(3);}
                       let mn=1e9,mnb='',n=0;Ks.traverse(m=>{if(!m.isSkinnedMesh||!m.visible)return;const pos=m.geometry.attributes.position,v=new V(),si=m.geometry.attributes.skinIndex,sw=m.geometry.attributes.skinWeight;const step=Math.max(1,Math.floor(pos.count/3000));
-                       for(let i=0;i<pos.count;i+=step){v.fromBufferAttribute(pos,i);m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);n++;if(v.y<mn){mn=v.y;let bi=0,bw=0;for(let k=0;k<4;k++){const w=sw.getComponent(i,k);if(w>bw){bw=w;bi=si.getComponent(i,k);}}mnb=(m.skeleton.bones[bi]||{}).name||'';}}});
+                       for(let i=0;i<pos.count;i+=step){v.fromBufferAttribute(pos,i);m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);n++;if(v.y<mn){mn=v.y;let bi=0,bw=0;const W=[sw.getX(i),sw.getY(i),sw.getZ(i),sw.getW(i)],I=[si.getX(i),si.getY(i),si.getZ(i),si.getW(i)];for(let k=0;k<4;k++){if(W[k]>bw){bw=W[k];bi=I[k];}}mnb=(m.skeleton.bones[bi]||{}).name||'';}}});
                       o.min=+(mn-g).toFixed(3);o.minKemik=mnb;o.n=n;return o;})()"""
                     print('@@R77', cls, 'ayakta', json.dumps(ev(OLC)), flush=True)
                     ok = ev("DIN457.sit();DIN457.st")
