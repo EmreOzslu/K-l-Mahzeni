@@ -367,3 +367,11 @@ Ana dal ve canlı dağıtım bu arka plan turunda değiştirilmedi.
 - **C · Depo bakımı:** [Derleme kontrolü #320](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50484513476) `39705c1` için başarılı; iş akışında belge kontrolü de tanımlı, ayrıntılı iş günlükleri doğrulanmadı. Görsel/rozetin dış bağlantısı kırıkken araç yalnız görseli sayıp başarılı dönüyor; yerel aday bir görsel ve bir bağlantıyı sayıp kırığı yakaladı, yedi ayrıştırma örneği geçti. Aktif dosya sahipliği nedeniyle doğrulayıcıya dokunulmadı.
 
 Ana dal, GitHub ayarları ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 06.15 TRT
+
+- **A · Kategori ikonları / derleme:** [Derleme kontrolü #903](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50433703808), `9aa4c8d` için sözdiziminde geçti, “index.html kaynakla aynı mı” adımında durdu. Daldaki `index.html` ve `demo/index.html` birer eski 552 kaynak parçası taşıyor; yeni parça ikisinde de yok. Bu yüzden dört bileşen testi, paketli sürüme geçtiği anlamına gelmiyor. Üretilen dosyalar bu turun aktif sahiplik kapsamına dahil olmadığı için depoda değiştirilmedi. Sonraki kapı: denetimli yerel yeniden derleme ve gerçek envanterde 503 testi.
+- **B · Ash Brief:** [`2edd34b`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/2edd34b206c0b8b0026b535b90ee1bfac1a01317) “PNG ikonları güzelleştir, main’e asla dokunma” gibi görsel uygulama emirlerini inceleme yerine uygulamaya yönlendiriyor; ana dal ve yayın vetoları korunuyor. Dört yeni Türkçe regresyon ve 100 modüllü tam test geçti.
+- **C · Paketleme:** [`cfbce37`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/cfbce378f8d3ae871e7ea1cc75a47459cfb09d18) demo veya beta manifesti giriş sayfasını içermiyorsa çıktı klasörü açmadan durur. Dört hatalı ve iki geçerli senaryo yerel dosya sistemi benzetiminde geçti; gerçek paket veya yayın çalıştırılmadı. Önceki bakım commitinin [GitHub derleme ve belge adımları](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50433736855) geçti; yeni paketleyicinin CI sonucu henüz doğrulanmadı.
+
+Ana dal, GitHub ayarları ve web/APK yayını değiştirilmedi.
