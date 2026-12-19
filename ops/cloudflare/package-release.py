@@ -13,6 +13,9 @@ assert kind in {'demo','beta'} and re.fullmatch('[a-f0-9]{40}',release)
 assert not out.exists(), 'Output directory must be fresh'
 tracked=set(subprocess.check_output(['git','-C',str(root),'ls-files','-z']).decode().split('\0'))
 rows=allow.read_text().splitlines()
+entry='demo/index.html' if kind=='demo' else 'index.html'
+if entry not in rows:
+ raise ValueError(f'{kind}: required entry missing from allowlist: {entry}')
 permitted=('.glb','.gltf','.bin','.webp','.png','.jpg','.svg','.woff2','.mp3','.ogg','.wav','.js','.json','.wasm','.md','.txt','.webm','.mp4')
 assert rows and len(set(rows))==len(rows)
 assert not any('/' in n and n not in tracked for n in rows), 'Manifest has untracked path'
