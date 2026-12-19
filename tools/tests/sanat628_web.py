@@ -335,8 +335,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                       const g=r.root.getWorldPosition(new V()).y;Ks.updateMatrixWorld(true);
                       const B=K&&K.din457,names=DIN457_DATA.bones;
                       if(B&&B.length)for(const n of ['pelvis','calf_l','calf_r','foot_l','foot_r','ball_l','ball_r']){const b=B[names.indexOf(n)];o[n]=+(b.getWorldPosition(new V()).y-g).toFixed(3);}
-                      let mn=1e9,mnb='',n=0;Ks.traverse(m=>{if(!m.isSkinnedMesh||!m.visible)return;const pos=m.geometry.attributes.position,v=new V(),si=m.geometry.attributes.skinIndex,sw=m.geometry.attributes.skinWeight;const step=Math.max(1,Math.floor(pos.count/3000));
-                       for(let i=0;i<pos.count;i+=step){v.fromBufferAttribute(pos,i);m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);n++;if(v.y<mn){mn=v.y;let bi=0,bw=0;const W=[sw.getX(i),sw.getY(i),sw.getZ(i),sw.getW(i)],I=[si.getX(i),si.getY(i),si.getZ(i),si.getW(i)];for(let k=0;k<4;k++){if(W[k]>bw){bw=W[k];bi=I[k];}}mnb=(m.skeleton.bones[bi]||{}).name||'';}}});
+                      let mn=1e9,mnb='',n=0;const per={};Ks.traverse(m=>{if(!m.isSkinnedMesh||!m.visible)return;let mm=1e9;const pos=m.geometry.attributes.position,v=new V(),si=m.geometry.attributes.skinIndex,sw=m.geometry.attributes.skinWeight;const step=Math.max(1,Math.floor(pos.count/3000));
+                       for(let i=0;i<pos.count;i+=step){v.fromBufferAttribute(pos,i);m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);n++;if(v.y<mm)mm=v.y;if(v.y<mn){mn=v.y;let bi=0,bw=0;const W=[sw.getX(i),sw.getY(i),sw.getZ(i),sw.getW(i)],I=[si.getX(i),si.getY(i),si.getZ(i),si.getW(i)];for(let k=0;k<4;k++){if(W[k]>bw){bw=W[k];bi=I[k];}}mnb=(m.skeleton.bones[bi]||{}).name||'';o.mesh=(m.name||m.material?.name||m.uuid.slice(0,6));}}per[(m.name||m.material?.name||m.uuid.slice(0,6))]=+(mm-g).toFixed(3);});o.per=per;
                       o.min=+(mn-g).toFixed(3);o.minKemik=mnb;o.n=n;o.g=+g.toFixed(3);o.minMutlak=+mn.toFixed(3);return o;})()"""
                     ev("typeof modalClose==='function'&&modalClose();document.getElementById('atl7')?.remove();const b=document.getElementById('boonO');if(b)b.classList.add('hide');true")
                     print('@@R77', cls, 'ayakta', json.dumps(ev(OLC)), flush=True)
@@ -354,10 +354,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     for ph in (0.2, 0.4, 0.6, 0.8, 0.95, 1.05, 1.2, 1.4, 1.6, 1.75):
                         ev(f"DIN457.st=1;DIN457.ph={ph};true"); p.wait_for_timeout(260)
                         o = ev(OLC); o['faz'] = ph; print('@@R77', cls, 'faz', json.dumps(o), flush=True)
-                        if ph in (0.6, 1.05, 1.75): ev("updateCamera(0,true);drawRest628();true"); emit(f'{cls}_r77_faz{ph}', p.screenshot(type='png', timeout=90000))
+                        if ph in (0.6, 1.05, 1.75): ev("updateCamera(0,true);const a=P.face||0;camera.position.set(P.x+Math.sin(a+1.4)*2.2,1.1,P.z+Math.cos(a+1.4)*2.2);camera.lookAt(P.x,.45,P.z);camera.updateMatrixWorld();drawRest628();true"); emit(f'{cls}_r77_faz{ph}', p.screenshot(type='png', timeout=90000))
                     for lc in (0.7, 1.4, 2.1):
                         ev(f"DIN457.st=2;DIN457.ph=1.75;DIN457.lc={lc};true"); p.wait_for_timeout(260)
                         o = ev(OLC); o['dongu'] = lc; print('@@R77', cls, 'dongu', json.dumps(o), flush=True)
+                        if lc == 1.4: p.wait_for_timeout(500); ev("updateCamera(0,true);const a=P.face||0;camera.position.set(P.x+Math.sin(a+1.4)*2.2,1.1,P.z+Math.cos(a+1.4)*2.2);camera.lookAt(P.x,.45,P.z);camera.updateMatrixWorld();drawRest628();true"); emit(f'{cls}_r77_dongu', p.screenshot(type='png', timeout=90000))
                     ev("__r77.frz=0;DIN457.st=2;true")
                     ev("DIN457.rise(false);true"); t0 = ev("performance.now()")
                     for hedef in (200, 500, 800, 1100, 1500):
