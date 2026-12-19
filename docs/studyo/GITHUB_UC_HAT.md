@@ -555,3 +555,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Android PWA metadatası:** `e7ac90d` ağacında üç kök dosyanın (manifest ve iki PNG, toplam 9.695 bayt) paketlenmesi eksik bağlantıları kapatıyor ve aynı oyun HTML'sini koruyor. Etiketleri ayıklamak 152 kod birimi çıkaran, Android'e özel ikinci bir HTML çıktısı gerektiriyor. Öneri: üç dosyayı paketleme ve APK/AAB doğrulamasına birlikte eklemek. Yerel başlatıcı simgesi Android kaynaklarından geliyor; cihaz davranışı doğrulanmadı, paket/CI değiştirilmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 18.15 TRT · Üç hat kontrolü
+
+- **A · Cadı'nın yürüme/koşu geçişi:** `9aa4c8d` içinde gerçek 48 anahtarlı yürüyüş ve 44 anahtarlı koşu verisiyle 20 kanal çözüldü. Kontrollü iskelette 1,8→4,0 hız geçişi 60 Hz'de 183 ms ve 30 Hz'de 200 ms; duruşta katman iki senaryoda yaklaşık 133 ms'de söndü. Aynı zaman damgası ikinci kez ilerlemedi. Gerçek GLB çizimi, ayak teması ve cihaz performansı doğrulanmadı.
+- **B · Ash Brief:** [696d1fd](https://github.com/EmreOzslu/K-l-Mahzeni/commit/696d1fd1ba29145f9b749cfc7c2820a35dbf769d) temel saldırı direnci için %92 tavanını %80 eşiği ve %50 elit değerinden ayrı tutuyor. İstek artık düzeltme olarak doğru denge testine gidiyor. Altı odak vakası ve 100 modüllük paket geçti. Oyun dengesi ve yayın yetkisi değişmedi.
+- **C · PWA dosyaları için yerel paket adayı:** `aabeea3` tabanlı aday, üç kök dosyasını kopyalayan paketleme komutunu ve APK/AAB doğrulayıcısını kapsıyor. 22 ZIP testi geçti; eksik, yinelenen ve farklı baytlı dosyalar reddedildi. Ek üç tetikleyici yolu ve kopyalama argümanları kontrol edildi. Aday gerçek Gradle/CI ve cihaz testinden geçmedi; workflow değiştirilmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
