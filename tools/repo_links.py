@@ -88,6 +88,10 @@ def slug(title):
 
 
 def anchors(path):
+    if path.suffix.lower() in {".html", ".htm"}:
+        parser = HtmlLinks()
+        parser.feed(path.read_text(encoding="utf-8"))
+        return parser.ids
     lines, _, parser = parse(path.read_text(encoding="utf-8"))
     headings = []
     for i, line in enumerate(lines):
@@ -148,8 +152,9 @@ def make_checker(root):
                     return "depo dışına çıkıyor"
         if not target.exists():
             return "hedef yok"
-        if uri.fragment and target.is_file() and target.suffix.lower() in {".md", ".markdown"}:
-            if unquote(uri.fragment) not in cached_anchors(target):
+        if uri.fragment and target.is_file() and target.suffix.lower() in {".md", ".markdown", ".html", ".htm"}:
+            anchor = unquote(uri.fragment).split(":~:", 1)[0]
+            if anchor and anchor not in cached_anchors(target):
                 return "başlık veya bağlantı işareti bulunamadı"
         return None
     return check
