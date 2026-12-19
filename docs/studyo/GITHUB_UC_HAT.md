@@ -337,3 +337,8 @@ Ana dal ve canlı dağıtım bu arka plan turunda değiştirilmedi.
 - **A · Açık kaynak pilotu:** `e680f69` ve oradaki yerel HTTP/GLB eşliği kanıtı korundu. Yeni fiziksel cihaz ya da ağ verisi ölçülmedi; varlık ve yükleyici değişmedi.
 - **B · Ash Brief:** `c3748df` kaynaklarıyla tam çevrimdışı test paketi geçti; 56 tırnak, 16 soru, 13 not ve 10 edilgen yayın/ana dal vakası dahil. Yönlendirme kodu değişmedi.
 - **C · Yayın hazırlığı:** [`2c3c2d9`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/2c3c2d9268e6730e2f70cde10c187d4d46ec5919) APK ve AAB için toplam iki yeni dosya değiştirme regresyonu ekledi. İkisi de paket içeriği doğrulandıktan sonra dosyayı eşdeğer başka bir ZIP’le değiştirip hazırlığın bunu reddettiğini gösterir. 9 çift paket ve 16 içerik testi geçti. Bu yerel simülasyon; gerçek Android imzası, CI yayını veya cihaz kurulumu değil. Üretim akışı hâlâ sabit etiketi yeniden oluşturuyor; bu tur etikete, ana dala veya canlıya dokunulmadı.
+
+### 19 Aralık · 03.45 · “Gerek yok” teslim kapsamı
+- **A · Açık kaynak pilotu:** `e680f69` aynen duruyor; önceki GLB eşliği geçerli, yeni fiziksel cihaz/ağ ölçümü veya varlık değişikliği yok.
+- **B · Ash Brief:** [`fc6c343`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/fc6c3439698cfee798c3299a5dfb5a718b81b844). Açık “gerek/ihtiyaç yok” ifadesi ilgili teslim hedefini kapatır. Ayrı hedef ve gerçek soru korunur. Önceki çevrimdışı paket ve dokuz yeni Türkçe regresyon geçti; bu, otomatik yayın izni değildir.
+- **C · Yayın hazırlığı:** `1b7a9af` kapsamındaki çift dosya kanıtı korunuyor. Bu tur üretim akışı, ana dal ve canlı sürüm değiştirilmedi; gerçek sürümlü taslak açılmadı.
