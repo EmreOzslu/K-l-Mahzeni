@@ -1208,3 +1208,18 @@ for(const q of [
  'Mobilde basılı tutunca şarj olsun ve ateş etsin.',
  'Asası basılı tutunca şarj oluyor mu? Test et; koda dokunma.',
 ])assert.equal(e.route(q).flags.changeRequested,false,q);
+
+// Selective enemy contrast and canine silhouette are visual, not combat tuning.
+for(const p of [
+ 'Seçici kontrastı geliştir özellikle düşmanlarda bazıları çok belirsiz olmuş. Köpekler mesela çok kötü olmuş onları düzelt daha büyük daha belirgin yap.',
+ 'Köpekler çok ufak, modeli büyüt ve karanlıkta daha belirgin olsun.',
+ 'Düşmanlarda seçici kontrastı artır, köpek silüetini büyüt. Minimapı ve kombat tuşlarını koru. Canlıya yayınlama.',
+]){
+ const r=e.route(p);assert.equal(r.mode,'uygulama',p);
+ assert.equal(r.files[0],'src/js/x/635_bestiyar_modelleri.js',p);
+ assert.equal(r.tests[0],'tools/tests/bestiyar635.cjs',p);
+ assert.ok(!has(r,'34')&&!has(r,'40'),p);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+ if(p.includes('Minimap'))assert.equal(r.matched.find(x=>x.id==='23')?.protectedOnly,true,p);
+}
+for(const p of ['Kasaba köpekleri oyuncuyu takip etmesin.','Köpeklerin hitbox boyutunu büyüt.','HUD kontrastı daha belirgin olsun.'])assert.ok(!e.route(p).files.includes('src/js/x/635_bestiyar_modelleri.js'),p);
