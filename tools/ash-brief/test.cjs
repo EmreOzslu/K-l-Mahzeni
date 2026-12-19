@@ -784,3 +784,14 @@ for(const prompt of [
 }
 assert.deepEqual(e.route('Ayak seslerini eski haline getir.').files,['src/js/x/629_mahzen_adim.js']);
 for(const p of ['Değişiklikleri geri almalı mıyız?','“Geri al” ne demek?','HUD değişikliğini geri alma.']) assert.equal(e.route(p).flags.changeRequested,false,p);
+
+// Real size/difficulty instructions may spell out their targets.
+for(const [prompt,expected] of [
+ ['Paneli yüzde otuz küçült, yüzde kırk saydamlaştır.',['yüzde otuz','yüzde kırk']],
+ ['Kademe zorluğunu yüzde yirmi beş artır. 60 FPS koru.',['yüzde yirmi beş','60 FPS']],
+ ['Zırhın detayını 2× artır, 1920×1080 ve 1920 x 1080 önizlemeleri göster.',['2×']],
+ ['NPC animasyon sayısını 1,5 x artır, yüzde 12,5 hız farkı kalsın.',['1,5 x','yüzde 12,5']],
+ ['16x16 ikon çözünürlüğünü koru, arka planı 2px kaydır.',[]],
+]){
+ assert.deepEqual(e.route(prompt).numeric,expected,prompt);
+}
