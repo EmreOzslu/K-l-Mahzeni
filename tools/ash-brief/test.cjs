@@ -920,3 +920,20 @@ for(const p of [
  'Kapalı beta test edildi. Şimdi canlıya yayınla.',
 ])assert.equal(e.route(p).flags.publishRequested,true,p);
 assert.equal(e.route('Dur. Kapalı betaya yayınla.').unresolved.some(x=>x.includes('Kapalı beta ayrı teslim hedefidir')),false);
+
+// Running a test/measurement is not permission to edit the implementation.
+for(const p of [
+ 'Sadece FPS ölçümü yap, kodu değiştirme.',
+ 'Karakter kayıt testini yap, oyuna dokunma.',
+ 'Kademe 2’de sadece deneme yap, oyunu değiştirme.',
+ 'Steamdeck’te açılış testi yapar mısın?',
+]){
+ const r=e.route(p);
+ assert.equal(r.flags.changeRequested,false,p);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+}
+for(const p of [
+ 'HUD’u düzelt ve kayıt testini yap.',
+ 'FPS ölçümü yap ve test kodunu ekle.',
+ 'Yeni test senaryosu oluştur.',
+])assert.equal(e.route(p).flags.changeRequested,true,p);

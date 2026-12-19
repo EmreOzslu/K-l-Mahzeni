@@ -169,12 +169,16 @@ const AshBrief = (() => {
    const denyLive=normalized.some(p=>deniesLive(p)||[...p.matchAll(inlineLive)].length>0);
    const denyMain=normalized.some(p=>deniesMain(p)||[...p.matchAll(inlineMain)].length>0);
    const politeEdit=/\b(?:duzeltir|degistirir|yapar|uygular|ekler|hizlandirir|gunceller|gelistirir|guzellestirir|hazirlar) m[ui]s[iu]n(?:[ui]z)?\b/;
+   // “Kayıt testini yap” runs verification, unlike “test kodunu ekle”.
+   // Remove only the verification predicate; independent edits still count.
+   const editText=p=>p.replace(/\b(?:test(?:i|ini|leri|lerini)?|olcum(?:u|unu|leri|lerini)?|deneme(?:yi|sini)?|kontrol(?:u|unu|leri|lerini)?) (?:yap|yapin|yapalim|yapar m[ui]s[iu]n(?:[ui]z)?)\b/g,' ');
+   const wantsEdit=p=>activeEdit.test(editText(p))||politeEdit.test(editText(p))||(restoreBehavior.test(p)&&!discussing.test(p));
    const flags={
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||onlyReport(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
     publishRequested:releaseActions.some(p=>((!previewTarget.test(p)&&!closedBetaTarget.test(p))||explicitProduction.test(p))&&/\b(yayinla(?:yalim)?|yayimla(?:yalim)?|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
     mainRequested:releaseActions.some(p=>mainTarget.test(p)&&(/\b(pushla(?:yalim)?|birlestir|al)\b|\bmainle(?: lutfen)?$/.test(p)||(!previewTarget.test(p)&&/\b(?:yayinla|yayimla)(?:yalim)?\b/.test(p)))),
-    changeRequested:!stopRequested&&safeWrites.some(p=>activeEdit.test(p)||politeEdit.test(p)||(restoreBehavior.test(p)&&!discussing.test(p))),
+    changeRequested:!stopRequested&&safeWrites.some(wantsEdit),
    };
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
    if(denyLive||flags.reviewFirst||flags.stop)flags.publishRequested=false;
@@ -219,7 +223,7 @@ const AshBrief = (() => {
     if(at>0){
      const h=routeTerms(parts[at].replace(literalSpan,' '));
      if(mode==='önce inceleme'?(onlyPlan.test(h)||onlyReport(h)||reviewClause.test(h)):
-      safeWrites.includes(stripInline(h))&&(activeEdit.test(h)||politeEdit.test(h)||restoreBehavior.test(h)))headline=at;
+      safeWrites.includes(stripInline(h))&&wantsEdit(h))headline=at;
     }
    }
    const continuations=flags.stop?[]:uniq(parts.filter((p,i)=>i!==headline&&!guarded(routeTerms(p))&&(headline===0||!preamble.test(routeTerms(p)))));
