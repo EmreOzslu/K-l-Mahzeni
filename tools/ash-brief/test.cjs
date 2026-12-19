@@ -872,3 +872,14 @@ for(const [p,n] of [
 ]){
  assert.deepEqual(e.route(p).numeric,n,p);
 }
+
+// Read-only progress questions do not grant continuation, even without “?”.
+for(const p of ['Neler kaldı söyle','Ne kadar yaptın','Hangileri bitti','Kaldığın yer neresi?','Kaldığımız yerde ne kaldı?']){
+ const r=e.route(p);
+ assert.equal(r.mode,'soru',p);
+ assert.deepEqual([r.flags.changeRequested,r.flags.mainRequested,r.flags.publishRequested],[false,false,false],p);
+}
+assert.equal(e.route('Devam et, neler kaldı?').mode,'devam');
+assert.equal(e.route('Neler kaldı? HUD’u düzelt.').mode,'uygulama');
+assert.equal(e.route('Dur. Kaldığın yer neresi?').mode,'dur');
+assert.equal(e.route('Kaldığımız yerde devam et.').mode,'devam');

@@ -108,6 +108,8 @@ const AshBrief = (() => {
    return result;
   });
  }
+ // A request for the state of a previous job is not permission to resume it.
+ const statusQuery=/\b(?:ne(?:ler)? (?:kaldi|yaptin|bitti|tamamlandi)|ne kadar (?:yaptin|ilerledin|kaldi)|hangileri (?:bitti|kaldi|tamamlandi)|nerede kaldik|kaldigin yer neresi|su an ne durumdayiz|is ne durumda)\b/;
  const query=/\b(neden|nasil|mi|mu|nedir|kac|nerede)\b/;
  function buildLookup(rules){
   const index=new Map();
@@ -188,7 +190,9 @@ const AshBrief = (() => {
    const previewBeforeDelivery=!flags.stop&&!denyLive&&!denyMain&&!deliveryDeferred&&beforeIndex>=0&&
     orderedClauses.slice(beforeIndex+1).some(p=>deliveryWrites.includes(p)&&/\b(?:sonra|ardindan)\b/.test(p)&&laterRelease.test(p));
 
-   const mode=flags.stop?'dur':flags.reviewFirst?'önce inceleme':flags.changeRequested?'uygulama':matched.some(x=>x.id==='04')?'devam':query.test(clean)||text.endsWith('?')?'soru':'inceleme';
+   const askingStatus=normalized.some(p=>statusQuery.test(p));
+   const explicitContinue=safeWrites.some(p=>/\b(?:devam et|devam edelim|kaldigin yerden devam|kaldigimiz yerden devam)\b/.test(p));
+   const mode=flags.stop?'dur':flags.reviewFirst?'önce inceleme':flags.changeRequested?'uygulama':askingStatus&&!explicitContinue?'soru':matched.some(x=>x.id==='04')?'devam':query.test(clean)||text.endsWith('?')?'soru':'inceleme';
    const files=explicitFiles(text);
    const verified=options.paths==null?null:new Set(options.paths);
    const dirs=new Set(); if(verified)for(const x of verified){const a=x.split('/');for(let i=1;i<a.length;i++)dirs.add(a.slice(0,i).join('/'));}
