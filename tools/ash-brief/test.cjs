@@ -1100,3 +1100,19 @@ for(const q of [
  'HUD simgesi küçülüyor, düzelt.',
  'Vurunca ses gelsin, ses ayarını düzelt.',
 ])assert.ok(!has(e.route(q),'38'),q);
+
+// Boss resistance ceilings are active balance requirements, not target values.
+for(const [q,n,cap] of [
+ ['Boss temel saldırı dirençleri %92’yi geçmesin.',['%92'],'Boss temel saldırı dirençleri %92’yi geçmesin'],
+ ['Bossların temel saldırı dirençleri %80’in üzerine çıkabilsin, %92 limit olsun.',['%80','%92'],'%92 limit olsun'],
+ ['Elitlerin direnci %50 olsun. Boss temel saldırı dirençleri %92’yi geçmesin.',['%50','%92'],'Boss temel saldırı dirençleri %92’yi geçmesin'],
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);assert.deepEqual(r.numeric,n,q);
+ assert.ok(r.guards.includes(cap),q);assert.ok(r.tests.includes('tools/denge.py'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+}
+const capAsk=e.route('Boss temel saldırı direnci %92’yi geçmesin mi?');
+assert.equal(capAsk.flags.changeRequested,false);assert.equal(capAsk.guards.length,0);
+const uiLimit=e.route('HUD ekranı %92’yi geçmesin.');
+assert.ok(!has(uiLimit,'34'));assert.equal(uiLimit.flags.changeRequested,false);
+assert.equal(e.route('Elitlerin direnci %50 olsun.').guards.length,0);

@@ -23,6 +23,10 @@ const AshBrief = (() => {
  // an absolute disk path must never be clipped into a local source path.
  const cleanPath=x=>/^(?:(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+|\.github\/workflows\/[a-z0-9_.-]+\.ya?ml)$/i.test(x)&&!x.split('/').some(p=>p==='..'||p==='.'||!p);
  const explicitFiles=text=>uniq((text.match(/(?<![\p{L}\p{N}_./:\\-])(?:(?:src|tools|docs|vendor|assets|editor|ops|android)\/|\.github\/workflows\/)[a-z0-9_./-]+/giu)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
+ // Keep a specified cap distinct from an assigned value on the existing combat route.
+ const attackResScope=p=>/\b(?:boss\w*|elit\w*|temel saldiri)\b/.test(p)&&/\bdirenc\w*\b/.test(p)&&/(?:%|\byuzde\b)\s*\d/.test(p);
+ const attackResCap=p=>/\b(?:gecmesin|asmasin|limit olsun|tavan olsun|ust sinir olsun)\b/.test(p);
+ const attackResPolicy=p=>attackResScope(p)&&(attackResCap(p)||/\b(?:olsun|cikabilsin|arasinda tut)\b/.test(p))&&!/\b(?:mi|mu|mudur|midir)\b/.test(p);
  const protect=/\b(dokunma|bozma|koru|degistirme|degismesin|bozulmasin|kaldirilmasin|silinmesin|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
  const onlyPlan=/\b(?:(?:sadece|yalniz|once)\s+(?:oner|listele|tasarla|goster|onizleme|gorsel|incele)|(?:sadece|yalniz|yalnizca)\s+(?:bir\s+)?(?:plan(?:i|lama)?|taslak|rapor)\s+(?:hazirla|cikar|yaz|sun|olustur))\b/;
  const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|hizala|hizalayalim|yayinla(?:yalim)?|pushla|iyilestir|guzellestir|guzellestirelim|kuvvetlendir|guclendir|entegre et|sadelestir|sadelestirelim|uret|uretelim|detaylandir|detaylandiralim)\b/;
@@ -157,6 +161,10 @@ const AshBrief = (() => {
    const numeric=uniq(text.match(/(?:%\s*\d+(?:[.,]\d+)?|(?<![\p{L}\p{N}])yüzde\s+(?:\d+(?:[.,]\d+)?|(?:yüz|doksan|seksen|yetmiş|altmış|elli|kırk|otuz|yirmi|on)(?:\s+(?:dokuz|sekiz|yedi|altı|beş|dört|üç|iki|bir))?|dokuz|sekiz|yedi|altı|beş|dört|üç|iki|bir|sıfır)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])\d+(?:[.,]\d+)?\s*[×x](?!\s*\d|[\p{L}\p{N}])|(?<![\p{L}\p{N}.,])(?<!\d\s*[×x]\s*)\d+\s+(?:(?:(?:mitik|ilahi|nadir)(?:\s+(?:model|eşya|item))?)|miğfer|silah|zırh|ayakkabı|eldiven|pelerin|boss|düşman|görsel|ikon|model|eşya|item|set)(?![\p{L}\p{N}])|\d+(?:[.,]\d+)?\s*(?:%|fps\b|ms\b|saniye\b|dakika(?:da)?\b|saat(?:te)?\b|kat\b|mb\b|gb\b|mahzen\b|katman\b|adet\b))/giu)||[]).slice(0,18);
    const codes=uniq(text.match(/\b(?:P\d{3}[a-z]?|V\d-\d{2})\b/gi)||[]).slice(0,10);
    const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards)]);
+   const combatParts=parts.map(routeTerms);
+   for(const [n,p] of combatParts.entries()){
+    if(attackResPolicy(p)&&attackResCap(p)||n>0&&attackResScope(combatParts[n-1])&&/^(?:%|yuzde) \d+(?: \d+)? (?:limit|tavan|ust sinir) olsun$/.test(p))guards.push(parts[n]);
+   }
    const userReview=normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
    const deliveryExample=/\b(?:(?:yayin|dagitim|deploy|push) komutu ornegi|ornek (?:yayin|dagitim|deploy|push) komutu)\b/;
    // A question about what was said, or what a command means, is not a task.
@@ -188,7 +196,7 @@ const AshBrief = (() => {
    const inventoryPortraitEdit=p=>/\benvanter\b/.test(p)&&/\b(?:3b|3d|uc boyutlu)\b/.test(p)&&/\b(?:gorsel|portre)\b/.test(p)&&/\b(?:karizmatik|temsili|temsilen|temsil|durus\w*|poz\w*|ayri)\b/.test(p)&&/\b(?:olarak dursun|olsun|gosterilsin)\b/.test(p)&&!/\b(?:mi|mu|mudur|midir)\b/.test(p);
    // Footstep cadence follows movement speed; keep it distinct from changing volume.
    const stepCadenceEdit=p=>/\b(?:ayak|adim|yurume) sesi\b/.test(p)&&/\b(?:yavas yur\u0075\w*|yuruyus hizi\w*|yurume hizi\w*|hizima|hareket hizi\w*)\b/.test(p)&&/\b(?:uyarla|yavaslamali|hizlanmali)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
-   const wantsEdit=p=>activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||stepCadenceEdit(p)||(restoreBehavior.test(p)&&!discussing.test(p));
+   const wantsEdit=p=>activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||stepCadenceEdit(p)||attackResPolicy(p)||(restoreBehavior.test(p)&&!discussing.test(p));
    const flags={
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||onlyReport(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
