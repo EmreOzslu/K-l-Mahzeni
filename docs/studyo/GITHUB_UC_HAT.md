@@ -439,3 +439,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Paket dosyası başvuruları:** `b7c37fa` üzerinde demo, beta ve giriş HTML/CSS’i, PWA simgeleri ve demo dönüştürmelerinden 40 statik başvuru, gerçek çıktı yolu eşlemesiyle denetlendi. Eksik hedef yok. Dinamik adresler ve gerçek dağıtım çalıştırılmadı; kod değişmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 10.45 TRT
+
+- **A · İki parmak ve koşu:** `9aa4c8d` üzerindeki gerçek dokunmatik giriş kodunun Node olay testinde ikinci parmak joystick’i devralmadı. Koşu 259 ms’de kapalı, 260 ms’de açık; yalnız doğru parmak bırakıldığında, panel açıldığında veya odak kaybolduğunda durdu. Dokunma temizliği klavyeden basılı tutulan Space’i bozmadı. Simüle edilmiş olay testi; fiziksel Safari ve canlı oyun değişmedi.
+- **B · Ash Brief:** [`66adaba`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/66adababb76acb710eac3913d80e103df42a830b) “Minimap hariç tüm panelleri sadeleştir” ifadesini bir istisna olarak okuyor. Minimap, üst bar ve ayar paneli korumalarının örnekleri ile önizleme/yayın vetosu sınandı. Dört regresyon, iki sınır ve 100 modüllük test geçti. Yalnız görev dalı güncellendi.
+- **C · Android arşivi:** `8ccf807` üzerindeki denetleyici 12 APK/AAB senaryosunu gerçek ZIP akışlarında geçti. Türkçe ad ve doğru dosya tutulurken yanlış kök, farklı Unicode yazımı, eğik çizgi farkı, dizin kayması ve 2 MiB sonrasında aynı uzunlukta bozulma reddedildi. Yayımlanmış paket, imza ve fiziksel cihaz sınanmadı; kod değişmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
