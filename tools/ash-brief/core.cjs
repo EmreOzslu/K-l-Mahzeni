@@ -33,8 +33,11 @@ const AshBrief = (() => {
  const inlineLive=/\b(?:canliya|uretime|prod(?:uction)?|dagitima) (?:almadan|yayinlamadan|cikmadan|cikarmadan|gondermeden|deploy etmeden)\b/g;
  const inlineGuards=p=>[...p.matchAll(inlineMain),...p.matchAll(inlineLive)].map(x=>x[0]);
  const stripInline=p=>p.replace(inlineMain,' ').replace(inlineLive,' ').trim().replace(/ {2,}/g,' ');
- const deniesMain=p=>mainTarget.test(p)&&noMain.test(p);
- const guarded=p=>protect.test(p)||noLive.test(p)||passiveLive.test(p)||deniesMain(p);
+ const noNeedLive=/\b(?:canli yayina|web yayini(?:na)?|canliya (?:almaya|cikmaya|cikarmaya|yayinlamaya)|uretime (?:almaya|cikmaya|yayinlamaya|gondermeye)) (?:gerek|ihtiyac) yok(?: (?:lutfen|simdilik))?$/;
+ const noNeedMain=/\b(?:ana dala|main(?: e| a)?)(?: (?:almaya|birlestirmeye|pushlamaya|gondermeye))? (?:gerek|ihtiyac) yok(?: (?:lutfen|simdilik))?$/;
+ const deniesLive=p=>noLive.test(p)||passiveLive.test(p)||noNeedLive.test(p);
+ const deniesMain=p=>noNeedMain.test(p)||(mainTarget.test(p)&&noMain.test(p));
+ const guarded=p=>protect.test(p)||deniesLive(p)||deniesMain(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  const personalReview=/\b(?:begenirsem|begendiysem|icime sinerse|istedigim gibiyse|oldu dersem|tamam dersem|uygun bulursam)\b/;
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|test(?:i|leri)? (?:tamamla|bitir|calistir|yap)|kontrol et|dogrula)\b/;
@@ -44,7 +47,7 @@ const AshBrief = (() => {
  const clauses=s=>s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
   const list=sentence.split(/\s+ve\s+/i);
   if(list.length<2)return [sentence];
-  const guardedDelivery=p=>noLive.test(routeTerms(p))||deniesMain(routeTerms(p));
+  const guardedDelivery=p=>deniesLive(routeTerms(p))||deniesMain(routeTerms(p));
   return list.some(guardedDelivery)?list:[sentence];
  }).map(x=>x.trim()).filter(Boolean);
  // Commas in a shared-object protection list are not separate change requests.
@@ -121,7 +124,7 @@ const AshBrief = (() => {
    const releaseActions=deliveryWrites.flatMap(p=>p.split(/ ve /)).filter(p=>!negatedReport.test(p));
    const previewTarget=/\b(?:onizleme(?:yi|ye|de|si(?:ni|ne|nde)?)?|preview|test dal(?:i(?:na|nda|nin)?|ina|inda)?|gorev dal(?:i(?:na|nda|nin)?|ina|inda)?)\b/;
    const explicitProduction=/\b(?:canliya|uretime|production|prod)\b/;
-   const denyLive=normalized.some(p=>noLive.test(p)||passiveLive.test(p)||[...p.matchAll(inlineLive)].length>0);
+   const denyLive=normalized.some(p=>deniesLive(p)||[...p.matchAll(inlineLive)].length>0);
    const denyMain=normalized.some(p=>deniesMain(p)||[...p.matchAll(inlineMain)].length>0);
    const politeEdit=/\b(?:duzeltir|degistirir|yapar|uygular|ekler|hizlandirir|gunceller|gelistirir|hazirlar) m[ui]s[iu]n(?:[ui]z)?\b/;
    const flags={
