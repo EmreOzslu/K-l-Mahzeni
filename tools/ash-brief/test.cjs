@@ -1004,3 +1004,20 @@ const touchChange=e.route('Kombat butonunun tıklama alanını büyüt.');
 assert.equal(touchChange.flags.changeRequested,true);
 assert.ok(!touchChange.guards.some(x=>x.includes('tıklama alanını')));
 assert.equal(e.route('Dokunma alanı aynı kalsın mı?').flags.changeRequested,false);
+
+// Combo feedback text isn't combo balance, and its time/position are edits.
+for(const q of [
+ 'Kombo yazılarını yüzde on beş yukarı al ve maksimum 2 saniye dursun.',
+ 'Kombo etiketi en çok 2 saniye görünsün. Minimapı, sosyal ve kademe düğmelerini koru.',
+ 'Kombo bildirimini aşağı al. Savaş tuşlarına dokunma. Canlıya yayınlama.',
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.ok(has(r,'21'),q);
+ assert.ok(r.tests.includes('tools/hud.py'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('Minimapı'))assert.equal(r.matched.find(x=>x.id==='23')?.protectedOnly,true,q);
+}
+const comboPreview=e.route('Kombo yazısına bak, ne kadar kaldığını ölç.');
+assert.equal(comboPreview.flags.changeRequested,false);
+assert.equal(e.route('Düşmanı 2 saniye sersemlet.').matched.some(x=>x.id==='21'),false);
+assert.deepEqual(e.route('Kombo yazılarını yüzde on beş yukarı al ve maksimum 2 saniye dursun.').numeric,['yüzde on beş','2 saniye']);
