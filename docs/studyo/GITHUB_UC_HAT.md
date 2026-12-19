@@ -499,3 +499,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **A · Saldırı zamanlaması:** `9aa4c8d` gerçek savaş kodunun kontrollü testlerinde uzak düşman menzile girer girmez saldırıya başladı. Tekrar uzaklaşınca başlamış saldırı yavaşlamadı; mermi 30 ve 60 Hz'de 0,40 saniyede bir kez çıktı. Düşman sersemletildiğinde ve çevrimiçi misafir senaryosunda zaman birikimi temizlendi. Çizim, ağ ve cihaz sınanmadı; oyun kodu değişmedi.
 - **B · Ash Brief:** [`cf92fd0`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/cf92fd05568ee6944ddfa2ec34a2e04c8d7e26ea) “butonları hizala” ve “üst barı hizalar mısın?” isteklerini inceleme yerine uygulamaya yönlendiriyor. Yalnız kontrol, önce önizleme ve minimap koruması ayrımı korunuyor. Altı hedefli senaryo ve mevcut 100 modül test paketi geçti. Yalnız görev dalı güncellendi.
 - **C · Sürüm notları:** `7513d00` kaynak üreticisi takip edilen 27 bölüm ve 185 maddeyi iki kez birebir üretti. Kontrollü başlık biçimi değişikliğinde araç hata vermeden 0 bölüm döndürdü. Aday kural: sonuç boşsa mevcut dosyayı ezmeden dur. Mevcut notlar sağlam; derleyici değiştirilmedi ve hiçbir yayın tetiklenmedi.
+
+## 19 Aralık 14.45 TRT · Üç hat kontrolü
+
+- **A · Cadı pelerini:** `9aa4c8d` içindeki gerçek akış kodu 5.763 köşeli kontrollü geometride çalıştırıldı. Karışık zırh/pelerin topolojisi ve yanlış model imzası reddedildi; geçerli kopyanın omuz dikişi sabit kaldı. Aynı zaman damgasında ikinci güncelleme yok; bir sonraki adım 17.289 konum değerinin 2.940'ını güncelleme aralığına aldı. Gerçek model, GPU veya fiziksel cihaz ölçümü değil; oyun değişmedi.
+- **B · Ash Brief:** [`37cc242`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/37cc242de653cbad17f8943dccd100017f9b45a2) “font taşmalarını gider” ve “taşan yazıları sığdır” isteklerini HUD okunabilirlik denetimine yöneltiyor. Salt test ve alıntı değişiklik yetkisi vermiyor; minimap koruması yerinde. 5 hedefli test ve mevcut 100 modül paketi geçti. Yalnız görev dalı güncellendi.
+- **C · Modül adı tekilliği:** `e481ac4` ağacında 656 numaralı JS modülünün dosya adları benzersiz. Üç kontrollü çakışma senaryosunda aynı adın farklı klasörlere gelmesi seçimi/derleme sırasını belirsizleştirebildi; aday kontrol çakışmaları iki tarama sırasında da reddetti. Bugünkü ağaçta kusur yok; derleme aracı değiştirilmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
