@@ -109,7 +109,7 @@ const AshBrief = (() => {
    const userReview=normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
    const deliveryExample=/\b(?:(?:yayin|dagitim|deploy|push) komutu ornegi|ornek (?:yayin|dagitim|deploy|push) komutu)\b/;
    // A question about what was said, or what a command means, is not a task.
-   const quotedNote=/^(?:not dus|not al|not et|not olarak sakla|ornek komut|komut ornegi)\b/;
+   const quotedNote=/^(?:not dus|not al|not et|not olarak sakla|sadece not|yalniz not|kenar notu|ornek komut|komut ornegi)\b/;
    const intentQuestion=/\b(?:m[ui] (?:dedim|demisim|yazdim|yazmisim|soyledim|istemisim|istedim)|ne ise yarar|ne anlama gelir|ne demek)\b/;
    const safeWrites=normalized.map(stripInline).filter(p=>!deliveryExample.test(p)&&!quotedNote.test(p)&&!intentQuestion.test(p)&&!guarded(p)&&!onlyPlan.test(p)&&!reviewClause.test(p)&&(!userReview||!personalReview.test(p)));
    // Preserve the interrogative boundary for release flags only; an actual
