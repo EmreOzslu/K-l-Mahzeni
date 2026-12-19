@@ -1170,3 +1170,23 @@ for(const q of [
  'Demirci paneli ilk kare çizilene kadar kalsın.',
 ])assert.equal(e.route(q).flags.changeRequested,false,q);
 assert.equal(e.route('Önce yükleme ekranını göster; sonra bölgeyi gerçekten yüklesin.').flags.reviewFirst,true);
+
+// Arena defects can be described by what closes and who is stranded.
+for(const q of [
+ 'Mahzene girince kapılar yanlış yerde kapanıyor, öldürmemiz gereken düşman dışarıda kalıyor. Düzelt.',
+ "Boss'a girdiğimiz mahzenlerde kapı yanlış yerde kapanıyor, biz dışarıda kalıyoruz. Buna çözüm bul.",
+ 'Mahzen kapısı yanlış yerde kapanıyor, çözüme bak ve düzelt. Minimapı ve kombat tuşlarını koru. Canlıya yayınlama.',
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.ok(has(r,'36'),q);
+ assert.ok(r.files.includes('src/js/oynanis/57_bossroom.js'),q);
+ assert.ok(r.tests.includes('tools/tests/arena_kapisi.cjs'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('Minimap'))assert.ok(r.guards.join(' ').includes('kombat tuşlarını koru'),q);
+}
+for(const q of [
+ 'Ayarlar paneli yanlış yerde kapanıyor, düzelt.',
+ 'Köy sandık kapısı yanlış yerde kapanıyor, düzelt.',
+ 'Mahzende menü düğmesi yanlış yerde, düzelt.',
+])assert.ok(!has(e.route(q),'36'),q);
+assert.equal(e.route('Mahzen kapısı yanlış yerde kapanıyor mu?').flags.changeRequested,false);
