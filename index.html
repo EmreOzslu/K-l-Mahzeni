@@ -75039,8 +75039,8 @@ if(typeof mode132==='function'){const _m=mode132;mode132=function(){const m=_m.a
   return m==='ultra'&&SET.netlik!=='ultra'&&!autoAndroid132()?'dengeli':m;};
  try{netInit31();fgApply();}catch(e){}}
 
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088, P087, P084) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe / s628uyari / s628can / s628kiyas = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088, P087, P084, P077) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe / s628uyari / s628can / s628kiyas / s628dinlen = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -75267,6 +75267,45 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
    const kb=document.createElement('template');kb.innerHTML=k.h;const hd=R.querySelector('.tih');if(hd)hd.after(kb.content);else R.prepend(kb.content);
    return T.innerHTML;}catch(e){return h;}};}
  window.__s628.kiyas=it=>satir628(it,slotFor(it));}
+
+/* --- dinlen (P077): Dinlenme Taşı temas düzeltmesi. Ölçüm (CI 50431693884, zemin y=0, ayakta taban temas düzeyi ~−0,04):
+ şövalye bağdaşta gövde 2–5 cm havada, başlangıç zırhının eteği (pelvise bağlı) 30 cm zeminin altında; cadı diz çökme→bağdaş
+ harmanında cübbe/diz 10 cm gömülü. Klipler değişmez (457 ve aracı dokunulmaz). İki parça:
+ 1) Gövde teması: oturuş boyunca gövde+ayakkabı derisinin en alt noktası CPU'da seyrek örnekle ölçülür; ayaktaki temas düzeyinin
+    üstünde kalıyorsa iskelet o kadar indirilir (yalnız indirir, en çok 12 cm, yumuşatılır). K.s konumu her karede 170'te kalçadan yeniden kurulduğu için birikmez.
+ 2) Yere serilme: dinlenirken oyuncu malzemelerinde dünya y'si temas düzeyinin altına inen tepe noktaları zemine yatırılır
+    (etek/cübbe yere serilir, diz zemine değer, zeminin altına giren parça görünmez kesilmez). Gölge derinliği değişmez.
+ Yalnız dinlenme ağırlığı (DIN457.w) > 0 iken; kapalıyken tek uniform 0 olur, yeniden derleme yok. --- */
+const DZ628={u:{on:{value:0},y:{value:-.04}},set:new WeakSet(),dy:0,ap:0,c0:null,k:0,hedef:0,n:0};
+function dzMat628(m){if(!m||DZ628.set.has(m)||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshToonMaterial||m.isMeshBasicMaterial))return;
+ DZ628.set.add(m);const prev=m.onBeforeCompile,key=m.customProgramCacheKey;
+ m.onBeforeCompile=function(sh,r){if(typeof prev==='function')prev.call(this,sh,r);sh.uniforms.uDzOn628=DZ628.u.on;sh.uniforms.uDzY628=DZ628.u.y;
+  sh.vertexShader='uniform float uDzOn628;uniform float uDzY628;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n if(uDzOn628>.5){vec4 w628=modelMatrix*vec4(transformed,1.);if(w628.y<uDzY628){w628.y=uDzY628;mvPosition=viewMatrix*w628;gl_Position=projectionMatrix*mvPosition;}}');};
+ m.customProgramCacheKey=function(){return (key?key.call(this):'')+'|dz628';};m.needsUpdate=true;}
+function dzAlt628(Ks){/* gövde/ayakkabı/çizme derisinin seyrek örnekli en alt dünya y'si (zırh/etek/eldiven hariç) */
+ const V=dzAlt628.v||(dzAlt628.v=new THREE.Vector3());let mn=1e9;
+ Ks.traverse(o=>{if(!o.isSkinnedMesh||!o.visible||!/base|shoe|boot/i.test(o.name||''))return;const p=o.geometry.attributes.position,st=Math.max(1,Math.floor(p.count/1200));
+  for(let i=0;i<p.count;i+=st){V.fromBufferAttribute(p,i);o.boneTransform(i,V);V.applyMatrix4(o.matrixWorld);if(V.y<mn)mn=V.y;}});
+ return mn<1e8?mn:null;}
+function dzYaz628(K,d){/* dünya Y farkını K.s ebeveyninin yerel uzayına çevirip uygula */
+ const pa=K.s.parent;if(!pa||!d)return;const q=new THREE.Quaternion(),t=new THREE.Vector3(),sc=new THREE.Vector3();pa.matrixWorld.decompose(t,q,sc);
+ K.s.position.add(new THREE.Vector3(0,d,0).applyQuaternion(q.invert()).divideScalar(Math.max(1e-6,sc.y)));K.s.updateMatrixWorld(true);}
+if(typeof DIN457!=='undefined'){
+ const sit0=DIN457.sit;DIN457.sit=function(){const r=sit0.apply(this,arguments);try{DZ628.c0=null;DZ628.dy=0;DZ628.k=0;}catch(e){}return r;};
+ const dr0=DIN457.draw;DIN457.draw=function(K,r){
+  const out=dr0.apply(this,arguments);
+  try{if(!on628('dinlen')||!K||!K.s||!r||!this.posed()){DZ628.u.on.value=0;return out;}
+   const g=r.root.getWorldPosition(new THREE.Vector3()).y;
+   if(DZ628.c0==null)DZ628.c0=-.04;
+   if((DZ628.k++%3)===0){const mn=dzAlt628(K.s);if(mn!=null){DZ628.hedef=Math.max(-.12,Math.min(0,(g+DZ628.c0)-mn));DZ628.n++;}}
+   DZ628.dy+=(DZ628.hedef-DZ628.dy)*.5;const a=DZ628.dy*this.w;
+   if(Math.abs(a)>1e-4){dzYaz628(K,a);DZ628.ap=a;}
+   DZ628.u.y.value=g+DZ628.c0;DZ628.u.on.value=this.w>0?1:0;
+   K.s.traverse(o=>{if(o.isMesh&&o.material)for(const m of [].concat(o.material))dzMat628(m);});
+  }catch(e){DZ628.u.on.value=0;}
+  return out;};
+ XTICK.push(()=>{try{if(!(DIN457.w>0)||!on628('dinlen')){DZ628.u.on.value=0;if(!(DIN457.w>0)){DZ628.ap=0;DZ628.dy=0;DZ628.hedef=0;}}}catch(e){}});
+ window.__s628.dinlen=()=>({acik:on628('dinlen'),zemin:DZ628.u.on.value,indir:+DZ628.dy.toFixed(3),uygulanan:+DZ628.ap.toFixed(3),olcum:DZ628.n});}
 
 /* Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. */
 (()=>{

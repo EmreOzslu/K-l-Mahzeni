@@ -350,15 +350,17 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         if hedef in (550, 1350, 3200):
                             ev("updateCamera(0,true);drawRest628();true"); emit(f'{cls}_r77_{hedef}', p.screenshot(type='png', timeout=90000))
                     for o in seri: print('@@R77', cls, 'otur', json.dumps(o), flush=True)
-                    ev("__r77.frz=1;DIN457.st=1;true")  # sabit faz taraması: kare hızından bağımsız
-                    for ph in (0.2, 0.4, 0.6, 0.8, 0.95, 1.05, 1.2, 1.4, 1.6, 1.75):
-                        ev(f"DIN457.st=1;DIN457.ph={ph};true"); p.wait_for_timeout(260)
-                        o = ev(OLC); o['faz'] = ph; print('@@R77', cls, 'faz', json.dumps(o), flush=True)
-                        if ph in (0.6, 1.05, 1.75): ev("updateCamera(0,true);const a=P.face||0;camera.position.set(P.x+Math.sin(a+1.4)*2.2,1.1,P.z+Math.cos(a+1.4)*2.2);camera.lookAt(P.x,.45,P.z);camera.updateMatrixWorld();drawRest628();true"); emit(f'{cls}_r77_faz{ph}', p.screenshot(type='png', timeout=90000))
-                    for lc in (0.7, 1.4, 2.1):
-                        ev(f"DIN457.st=2;DIN457.ph=1.75;DIN457.lc={lc};true"); p.wait_for_timeout(260)
-                        o = ev(OLC); o['dongu'] = lc; print('@@R77', cls, 'dongu', json.dumps(o), flush=True)
-                        if lc == 1.4: p.wait_for_timeout(500); ev("updateCamera(0,true);const a=P.face||0;camera.position.set(P.x+Math.sin(a+1.4)*2.2,1.1,P.z+Math.cos(a+1.4)*2.2);camera.lookAt(P.x,.45,P.z);camera.updateMatrixWorld();drawRest628();true"); emit(f'{cls}_r77_dongu', p.screenshot(type='png', timeout=90000))
+                    konsol = []; p.on('console', lambda m: konsol.append(m.text[:200]) if m.type == 'error' else None)
+                    for mod in ('kapali', 'acik'):  # P077 kapalı/açık: SET.s628dinlen, sabit faz taraması
+                        ev(f"SET.s628dinlen={'false' if mod == 'kapali' else 'true'};__r77.frz=1;DIN457.st=1;DIN457.ph=0;true")
+                        for ph in (0.6, 1.05, 1.3, 1.75, 'dongu'):
+                            if ph == 'dongu': ev("DIN457.st=2;DIN457.ph=1.75;DIN457.lc=1.4;true")
+                            else: ev(f"DIN457.st=1;DIN457.ph={ph};true")
+                            p.wait_for_timeout(1600 if mod == 'acik' else 700)
+                            o = ev(OLC); o['faz'] = ph; o['s628'] = ev("window.__s628&&__s628.dinlen?__s628.dinlen():null")
+                            print('@@R77', cls, mod, json.dumps(o), flush=True)
+                            if ph in (1.3, 'dongu'): ev("updateCamera(0,true);const a=P.face||0;camera.position.set(P.x+Math.sin(a+1.4)*2.2,1.1,P.z+Math.cos(a+1.4)*2.2);camera.lookAt(P.x,.45,P.z);camera.updateMatrixWorld();drawRest628();true"); emit(f'{cls}_r77_{mod}_{ph}', p.screenshot(type='png', timeout=90000))
+                    print('@@R77', cls, 'konsol', json.dumps(konsol[-5:]), flush=True)
                     ev("__r77.frz=0;DIN457.st=2;true")
                     ev("DIN457.rise(false);true"); t0 = ev("performance.now()")
                     for hedef in (200, 500, 800, 1100, 1500):
