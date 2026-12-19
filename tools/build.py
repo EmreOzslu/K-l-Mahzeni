@@ -348,9 +348,9 @@ def main():
     js, html = build(write_audio=not verify)
     if syntax:
         check(js)
-    if verify:
-        if syntax and (ejs := build_editor(write=False)):
+        if (ejs := build_editor(write=False)):
             node_check(ejs)
+    if verify:
         verify_outputs(html)
         return
     with open(OUT, 'w', encoding='utf-8') as f:
@@ -358,9 +358,7 @@ def main():
     changelog()
     modules_doc()
     build_katalog()
-    ejs = build_editor()
-    if ejs and syntax:
-        node_check(ejs)
+    build_editor()
     snd = len(glob.glob(os.path.join(SND, '*.mp3')))
     print(f'index.html · {len(html)/1e6:.1f} MB · {len(modules())} modül · {snd} harici ses')
 
