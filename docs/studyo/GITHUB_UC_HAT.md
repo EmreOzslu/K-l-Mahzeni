@@ -487,3 +487,9 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Ses dosyası bütünlüğü:** `cdb0a79` gerçek derleme kontrolü boyutu değişmeyen bozukluğu kaçırdı. Dosya adındaki mevcut içerik kodunu doğrulayan yerel aday üç gerçek örneği kabul edip üç bozuk örneği reddetti. İsimli boss/mahzen müzikleri bu pilotun dışında. Tam 397 dosya veya CI sınanmadı; aday gönderilmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 13.45 TRT · Üç hat kontrolü
+
+- **A · Uzak menzilli hareket:** [Kaynak `9aa4c8d`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9aa4c8d43da822aeb43b6e78f5cf527f3afa97ed). `basicAI → chase → moveEnt` 24 kontrollü kaynak senaryosunda denendi. Gerçek kare süresi yalnız örneklenmiş menzilli görüş-dışı yürüyüşe, birikimli süre karar/saldırı zamanlamasına. 30/60 Hz'de 3,20/3,27 → 2,00 birim/s; duvar geçilmedi, yakın menzil ve saldırı zamanlaması korunuyor. Dosya sahipliği kesinleşmeden aday kaynak yazılmadı.
+- **B · Ash Brief:** [`b882f26`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b882f26acedf9294917b08caf9ae6b3e723ffe15). Depo içi `.github/workflows/android.yml` hedef olarak korunuyor; harici URL, mutlak disk yolu ve traversal içindeki sahte kaynak yolları dosya hedefi olarak alınmıyor. 8 odak testi ve mevcut paket geçti; 100 modül ve yetki etiketleri aynı. Yalnız görev dalı.
+- **C · Atölye çıktısı:** [Bakım başı `5900745`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5900745faccc290dc570aaf18edfe344360f93b6). Gerçek Atölye şablonuyla `--verify --check` simülasyonu, kasten eski/eksik dört HTML ve manifest örneğini kabul etti; üretilen HTML ve manifesti dosyalarla karşılaştıran salt okunur aday dördünü de yakaladı. Canlı dosyanın yanlış olduğu iddiası yok. Derleyici, workflow, ana dal ve yayın değişmedi.
