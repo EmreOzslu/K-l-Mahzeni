@@ -259,9 +259,14 @@ const AshBrief = (() => {
    const enemyPanelRequested=parts.some(p=>{const text=routeTerms(p.replace(literalSpan,' '));return targetEnemyPanel.test(text)&&!guarded(text);});
    const enemyPanelPaths=enemyPanelRequested?['src/js/arayuz/09b_hud.js','ops/cloudflare/account/target-resistance.mjs']:[];
    const enemyVisibilityRequested=parts.some(p=>{const v=routeTerms(p.replace(literalSpan,' '));return enemyVisibility(v)&&!guarded(v);});
-   const priorities=[...files,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
+   const gearToastLayoutRequested=parts.some(p=>{
+    const v=routeTerms(p.replace(literalSpan,' '));
+    return /\b(?:ekipman|esya) yukseltme (?:panel\w*|kart\w*|bildirim\w*)\b/.test(v)&&/\b(?:ortada|boyut\w*|kucult\w*|yerlestir\w*|konum\w*|hizala\w*|buyuk)\b/.test(v)&&!guarded(v);
+   });
+   const gearToastPaths=gearToastLayoutRequested?['src/css/235_ilk_yukseltme.css','src/js/x/235_ilk_yukseltme.js']:[];
+   const priorities=[...files,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
-   const tests=uniq([...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
+   const tests=uniq([...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
    // A short greeting or pure restriction is context, not the task title.
    // Only promote a later clause already recognized as an actual task.
    const preamble=/^(?:selam|merhaba|hey|kanka|dostum|selam kanka|merhaba kanka|bir sey (?:soracagim|rica edecegim)|bir ricam var|ash engine icin)$/;

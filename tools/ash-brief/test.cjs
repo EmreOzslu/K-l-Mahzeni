@@ -1223,3 +1223,24 @@ for(const p of [
  if(p.includes('Minimap'))assert.equal(r.matched.find(x=>x.id==='23')?.protectedOnly,true,p);
 }
 for(const p of ['Kasaba köpekleri oyuncuyu takip etmesin.','Köpeklerin hitbox boyutunu büyüt.','HUD kontrastı daha belirgin olsun.'])assert.ok(!e.route(p).files.includes('src/js/x/635_bestiyar_modelleri.js'),p);
+
+ 
+// First-gear coaching layout is separate from equipment progression and equip rules.
+for(const p of [
+ 'Ekipman yükseltme paneli ekranın çok ortada ve çok büyük onu düzelt güzel yere yerleştir.',
+ 'Ekipman yükseltme panelini küçült. Kuşanma kurallarını değiştirme. Minimapı ve kombat tuşlarını koru. Canlıya yayınlama.',
+]){
+ const r=e.route(p);
+ assert.equal(r.mode,'uygulama',p);
+ assert.equal(r.files[0],'src/css/235_ilk_yukseltme.css',p);
+ assert.ok(r.files.includes('src/js/x/235_ilk_yukseltme.js'),p);
+ assert.ok(r.tests.includes('tools/tests/mobile_touch_qa.py'),p);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+ if(p.includes('Kuşanma')){
+  assert.ok(r.guards.includes('Kuşanma kurallarını değiştirme'),p);
+  assert.equal(r.matched.find(x=>x.id==='23')?.protectedOnly,true,p);
+ }
+}
+for(const p of ['Ekipman yükseltme maliyetini düşür.','Ayar panelini küçült.','Ekipman yükseltme panelini küçültme.']){
+ assert.ok(!e.route(p).files.includes('src/css/235_ilk_yukseltme.css'),p);
+}
