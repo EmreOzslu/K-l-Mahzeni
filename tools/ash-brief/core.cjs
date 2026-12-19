@@ -72,7 +72,10 @@ const AshBrief = (() => {
   if(!/^(?:tum|butun|geri kalan|kalan|diger)\b/.test(work)||!(activeEdit.test(work)||/\byenile\b/.test(work)))return [part];
   return [part.slice(0,part.length-m[2].length).replace(/[,\s]+$/g,''),m[2]];
  }
- const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||excludedScope(p);
+ // Visual scaling does not waive the existing interactive hit area.
+ const hitArea=/\b(?:dokunma|tiklama|etkilesim) alan(?:i|ini|lari|larini)\b/;
+ const preserveHitArea=p=>hitArea.test(p)&&/\b(?:(?:ayni|sabit|oldugu gibi|yerinde) (?:kalsin|birak)|degismesin|koru)\b$/.test(p);
+ const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||excludedScope(p)||preserveHitArea(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  // Colloquial approval gates can stand alone after “ama” and must not
  // let a previous positive delivery clause pass.
@@ -86,12 +89,16 @@ const AshBrief = (() => {
   const list=sentence.split(/\s+ve\s+/i);
   if(list.length<2)return [sentence];
   const guardedDelivery=p=>deniesLive(routeTerms(p))||deniesMain(routeTerms(p));
-  return list.some(guardedDelivery)?list:[sentence];
+  return list.some(guardedDelivery)||splitHitArea(sentence).length>1?list:[sentence];
  }).map(x=>x.trim()).filter(Boolean);
  // Commas in a shared-object protection list are not separate change requests.
  // Keep the real command boundaries and do not modify delivery authorization parsing.
  const protectedListTail=/\b(?:dokunma|bozma|koru|degistirme|degismesin|bozulmasin|kaldirilmasin|silinmesin|kaldirma|silme|ekleme|gonderme)(?: lutfen)?$/;
  const separateCommand=/\b(?:tasarla|yenile|ac|kapat|incele|denetle|bak|sil|kaldir|goster|oner|listele|aktar|baslat|bitir|duzelsin|degissin|artir|azalt|olsun|kalmasin|kalacak|mi|mu|nasil|neden|lutfen|canliya|main|deploy|dur|bekle|iptal|sonra|once)\b/;
+ function splitHitArea(fragment){
+  const m=fragment.match(/^(.+?)\s+ve\s+(.+)$/iu);
+  return m&&activeEdit.test(routeTerms(m[1]))&&preserveHitArea(routeTerms(m[2]))?[m[1],m[2]]:[fragment];
+ }
  function targetClauses(s){
   return guardAndBoundaries(s).split(/[\n;!?]+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
    const fragments=splitException(sentence).flatMap(p=>p.split(/,\s+/)).map(x=>x.trim()).filter(Boolean),result=[];
@@ -105,7 +112,7 @@ const AshBrief = (() => {
       list.unshift(result.pop());
      }
      result.push(list.join(', '));
-    }else result.push(fragment);
+    }else result.push(...splitHitArea(fragment));
    }
    return result;
   });
@@ -216,7 +223,7 @@ const AshBrief = (() => {
    const routes=matched.filter(m=>m.path&&m.positive).sort((a,b)=>Math.max(...[...b.hits].map(x=>x.length))-Math.max(...[...a.hits].map(x=>x.length)));
    const priorities=[...files,...routes.map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
-   const tests=uniq(routes.map(m=>m.test).filter(Boolean)).filter(exists).slice(0,6);
+   const tests=uniq([...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
    // A short greeting or pure restriction is context, not the task title.
    // Only promote a later clause already recognized as an actual task.
    const preamble=/^(?:selam|merhaba|hey|kanka|dostum|selam kanka|merhaba kanka|bir sey (?:soracagim|rica edecegim)|bir ricam var|ash engine icin)$/;

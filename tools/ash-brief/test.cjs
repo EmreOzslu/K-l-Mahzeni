@@ -988,3 +988,19 @@ for(const [p,changes] of [
  }
  if(p.includes('minimap'))assert.equal(r.matched.find(x=>x.id==='23').protectedOnly,true,p);
 }
+
+// Shrinking a visual does not shrink its tap target unless separately asked.
+for(const q of [
+ 'İkonu yüzde otuz küçült ama dokunma alanı aynı kalsın.',
+ 'Sosyal butonu küçült ve tıklama alanını sabit bırak.',
+ 'Mobil panelin ikonunu küçült, etkileşim alanı değişmesin.',
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.ok(r.guards.some(x=>/alan/.test(x)),q);
+ assert.ok(r.tests.includes('tools/tests/mobile_touch_qa.py'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+}
+const touchChange=e.route('Kombat butonunun tıklama alanını büyüt.');
+assert.equal(touchChange.flags.changeRequested,true);
+assert.ok(!touchChange.guards.some(x=>x.includes('tıklama alanını')));
+assert.equal(e.route('Dokunma alanı aynı kalsın mı?').flags.changeRequested,false);
