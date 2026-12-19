@@ -1244,3 +1244,19 @@ for(const p of [
 for(const p of ['Ekipman yükseltme maliyetini düşür.','Ayar panelini küçült.','Ekipman yükseltme panelini küçültme.']){
  assert.ok(!e.route(p).files.includes('src/css/235_ilk_yukseltme.css'),p);
 }
+
+// Class folio pager density is separate from the launcher flow and protected combat HUD.
+for(const p of [
+ 'Soldaki sayfa 1/8 8/8 falan yazan iki okun olduğu panel çok büyük.',
+ 'Mobilde sınıf seçme ekranındaki iki oklu sayfa panelini küçült. Minimapı ve kombat tuşlarını koru. Canlıya yayınlama.',
+]){
+ const r=e.route(p);
+ assert.equal(r.files[0],'src/css/99_zz192_sunum.css',p);
+ assert.ok(r.files.includes('src/js/x/210_sunum.js'),p);
+ assert.ok(r.tests.includes('tools/tests/game_sinif406.py'),p);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+ if(p.includes('Minimap'))assert.equal(r.matched.find(x=>x.id==='23')?.protectedOnly,true,p);
+}
+for(const p of ['Sınıf seçme ekranındaki sayfa panelini küçültme.','Envanterdeki iki oklu sayfa panelini küçült.','Sınıf seçme ekranındaki sayfa paneli çok büyük mü?']){
+ assert.ok(!e.route(p).files.includes('src/css/99_zz192_sunum.css'),p);
+}

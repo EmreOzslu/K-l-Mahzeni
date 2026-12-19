@@ -264,9 +264,16 @@ const AshBrief = (() => {
     return /\b(?:ekipman|esya) yukseltme (?:panel\w*|kart\w*|bildirim\w*)\b/.test(v)&&/\b(?:ortada|boyut\w*|kucult\w*|yerlestir\w*|konum\w*|hizala\w*|buyuk)\b/.test(v)&&!guarded(v);
    });
    const gearToastPaths=gearToastLayoutRequested?['src/css/235_ilk_yukseltme.css','src/js/x/235_ilk_yukseltme.js']:[];
-   const priorities=[...files,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
+   const classPagerLayoutRequested=parts.some(p=>{
+    const v=routeTerms(p.replace(literalSpan,' '));
+    const pageEnds=/(?:^|\s)0?1\s*\/\s*0?8\b/.test(p)&&/\b0?8\s*\/\s*0?8\b/.test(p);
+    const pager=/\b(?:sayfa\w*|gezinme\w*)\b/.test(v)&&(/\b(?:sinif sec\w*|siniflar\w*)\b/.test(v)||(pageEnds&&/\b(?:okun|oklu|oklar\w*)\b/.test(v)));
+    return pager&&/\b(?:boyut\w*|kucult\w*|yerlestir\w*|konum\w*|hizala\w*|buyuk)\b/.test(v)&&!guarded(v)&&!query.test(v);
+   });
+   const classPagerPaths=classPagerLayoutRequested?['src/css/99_zz192_sunum.css','src/css/99_zz213_esik.css','src/js/x/210_sunum.js']:[];
+   const priorities=[...files,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
-   const tests=uniq([...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
+   const tests=uniq([...(classPagerLayoutRequested?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
    // A short greeting or pure restriction is context, not the task title.
    // Only promote a later clause already recognized as an actual task.
    const preamble=/^(?:selam|merhaba|hey|kanka|dostum|selam kanka|merhaba kanka|bir sey (?:soracagim|rica edecegim)|bir ricam var|ash engine icin)$/;
