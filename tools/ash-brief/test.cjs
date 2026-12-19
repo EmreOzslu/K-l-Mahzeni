@@ -740,3 +740,18 @@ for(const prompt of [
 }
 assert.equal(e.route('Sadece HUD’u düzelt ve raporu hazırla.').mode,'uygulama');
 assert.equal(e.route('HUD’u düzelt ve raporu hazırla.').mode,'uygulama');
+
+// An explicitly first report is a review gate, even without "sadece".
+for(const prompt of [
+ 'Önce raporu hazırla, ben görmeden dokunma.',
+ 'Önce performans raporunu hazırla, sonra canlıya al.',
+ 'Önce performans raporunu hazırla. Sonra canlıya al.',
+ 'Ana dala al, ama önce rapor gelsin.',
+]){
+ const a=e.route(prompt);
+ assert.equal(a.mode,'önce inceleme',prompt);
+ assert.deepEqual([a.flags.mainRequested,a.flags.publishRequested],[false,false],prompt);
+ if(prompt.includes('dokunma')) assert.equal(a.flags.changeRequested,false,prompt);
+}
+assert.equal(e.route('Önce HUD’u düzelt ve rapor hazırla.').mode,'uygulama');
+assert.equal(e.route('Rapor hazır. Şimdi canlıya al.').flags.publishRequested,true);

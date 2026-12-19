@@ -24,10 +24,12 @@ const AshBrief = (() => {
  const onlyPlan=/\b(?:(?:sadece|yalniz|once)\s+(?:oner|listele|tasarla|goster|onizleme|gorsel|incele)|(?:sadece|yalniz|yalnizca)\s+(?:bir\s+)?(?:plan(?:i|lama)?|taslak|rapor)\s+(?:hazirla|cikar|yaz|sun|olustur))\b/;
  const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla(?:yalim)?|pushla|iyilestir|guzellestir|guzellestirelim|kuvvetlendir|guclendir|entegre et|sadelestir|sadelestirelim|uret|uretelim|detaylandir|detaylandiralim)\b/;
  // “Yalnızca envanter hakkında hata raporu hazırla” asks for an
- // artifact, not an edit to inventory. Permit subjects between the scope
+ // artifact, not an edit to inventory. “Önce rapor” also holds release.
+ // Permit subjects between the scope
  // limiter and its object, but never jump across an independent edit.
  const reportOnly=/\b(?:sadece|yalniz|yalnizca)\s+((?:[a-z0-9]+\s+){0,6}?)rapor(?:u|unu)?\s+(?:hazirla|cikar|yaz|sun|olustur)\b/;
- const onlyReport=p=>{const m=p.match(reportOnly);return m!=null&&!activeEdit.test(m[1]);};
+ const firstReport=/\bonce\s+((?:[a-z0-9]+\s+){0,6}?)rapor(?:u|unu)?\s+(?:hazirla|cikar|yaz|sun|olustur|gelsin)\b/;
+ const onlyReport=p=>{const m=p.match(reportOnly)||p.match(firstReport);return m!=null&&!activeEdit.test(m[1]);};
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|de[gğ][iı][sş]mesin|bozulmas[ıi]n|kald[ıi]r[ıi]lmas[ıi]n|silinmesin|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
