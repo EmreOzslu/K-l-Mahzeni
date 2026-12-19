@@ -1060,3 +1060,25 @@ for(const q of [
  'Düşmana kitlendiğinde hareket kilitleniyor, düşmanın temel direncini düzelt.',
  'Hedef paneline dokunma, ayarlar panelini düzelt.',
 ])assert.ok(!e.route(q).files.includes('ops/cloudflare/account/target-resistance.mjs'),q);
+
+// Standalone cadence changes remain actionable even without a prior restore request.
+const stepRestore=e.route('Mahzendeki yürüme sesi hiç hoş değil onu eski haline getir. Ayrıca yavaş yürüyünce ayak sesi de yavaşlamalı onu da uyarla.');
+assert.equal(stepRestore.mode,'uygulama');
+assert.equal(stepRestore.summary,'Mahzendeki yürüme sesi hiç hoş değil onu eski haline getir');
+assert.deepEqual(stepRestore.followUps,['Ayrıca yavaş yürüyünce ayak sesi de yavaşlamalı onu da uyarla']);
+for(const q of [
+ 'Yavaş yürüyünce ayak sesi de yavaşlamalı onu da uyarla.',
+ 'Yavaş yürüdüğümde adım sesini de hızıma uyarla.',
+ 'Ayak sesi yürüyüş hızına göre yavaşlamalı. Kasaba ve binek seslerine dokunma.',
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.deepEqual(r.files,['src/js/x/629_mahzen_adim.js'],q);
+ assert.ok(r.tests.includes('tools/tests/mahzen_adim629.cjs'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('Kasaba'))assert.ok(r.guards.includes('Kasaba ve binek seslerine dokunma'),q);
+}
+for(const q of [
+ 'Ayak sesi yürüyüş hızına göre yavaşlamalı mı?',
+ 'Yavaş yürüyünce ayak sesini test et; koda dokunma.',
+ '“Yavaş yürüyünce ayak sesi de yavaşlamalı” ne demek?',
+])assert.equal(e.route(q).flags.changeRequested,false,q);

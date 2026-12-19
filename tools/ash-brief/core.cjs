@@ -186,7 +186,9 @@ const AshBrief = (() => {
    const comboOverlayEdit=p=>/\bkombo yazisi hud\b/.test(p)&&/\b(?:yukari al|asagi al|(?:\d+(?: \d+)? )?saniye (?:dursun|gorunsun)|kaybolsun)\b/.test(p);
    // An in-inventory representation is a distinct visual request, not a world model replacement.
    const inventoryPortraitEdit=p=>/\benvanter\b/.test(p)&&/\b(?:3b|3d|uc boyutlu)\b/.test(p)&&/\b(?:gorsel|portre)\b/.test(p)&&/\b(?:karizmatik|temsili|temsilen|temsil|durus\w*|poz\w*|ayri)\b/.test(p)&&/\b(?:olarak dursun|olsun|gosterilsin)\b/.test(p)&&!/\b(?:mi|mu|mudur|midir)\b/.test(p);
-   const wantsEdit=p=>activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||(restoreBehavior.test(p)&&!discussing.test(p));
+   // Footstep cadence follows movement speed; keep it distinct from changing volume.
+   const stepCadenceEdit=p=>/\b(?:ayak|adim|yurume) sesi\b/.test(p)&&/\b(?:yavas yur\u0075\w*|yuruyus hizi\w*|yurume hizi\w*|hizima|hareket hizi\w*)\b/.test(p)&&/\b(?:uyarla|yavaslamali|hizlanmali)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
+   const wantsEdit=p=>activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||stepCadenceEdit(p)||(restoreBehavior.test(p)&&!discussing.test(p));
    const flags={
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||onlyReport(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
