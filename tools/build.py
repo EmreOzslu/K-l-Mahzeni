@@ -329,6 +329,8 @@ def verify_outputs(html):
 
 
 def main():
+    if '--single' in sys.argv and '--verify' in sys.argv:
+        sys.exit('--single and --verify cannot be combined; --verify does not write output.')
     if '--single' in sys.argv:
         out = sys.argv[sys.argv.index('--single') + 1]
         js, html = build(single=True)
