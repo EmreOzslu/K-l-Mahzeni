@@ -658,3 +658,20 @@ memoDelivery=e.route('Kenar notu: main’e pushla. Şimdi canlıya al.').flags;
 assert.equal(memoDelivery.mainRequested,false);
 assert.equal(memoDelivery.publishRequested,true);
 console.log('5 salt not ve ayrı teslim regresyonu geçti.');
+
+for(const prompt of [
+ 'Canlıya geçirmeden web sürümünü yayınla.',
+ 'Canlıya geçirmeyelim. Web sürümünü yayınla.',
+ 'Canlıya geçirme, web sürümünü yayınla.',
+ 'Canlıya geçirmeye gerek yok. Web sürümünü yayınla.',
+ 'Üretime geçirilmesin. Web sürümünü yayınla.',
+])assert.equal(e.route(prompt).flags.publishRequested,false,prompt);
+const remain0445=e.route('Canlıya geçirmeden HUD’u düzelt. Main’e pushla.');
+assert.equal(remain0445.flags.changeRequested,true);
+assert.equal(remain0445.flags.mainRequested,true);
+assert.equal(remain0445.flags.publishRequested,false);
+assert.ok(remain0445.guards.some(g=>g.includes('gecirmeden')));
+assert.equal(e.route('Canlıya geçirmeye gerek yok mu? Şimdi canlıya al.').flags.publishRequested,true);
+assert.equal(e.route('Önizleme dalına geçirmeden web sürümünü canlıya al.').flags.publishRequested,true);
+assert.equal(e.route('Şimdi web sürümünü canlıya al.').flags.publishRequested,true);
+console.log('9 canlıya geçirme ve bağımsız kapsam doğrulaması geçti.');
