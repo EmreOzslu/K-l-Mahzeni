@@ -455,3 +455,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Oyun güncellemesi:** `1f3a6f0` üzerindeki gerçek sürüm bildirimi kodu, izole DOM ve saatle dokuz kontrolü geçti. Eşzamanlı olaylar tek istek başlatıyor; yükleme veya pencere açıkken yenilenmiyor, onay sırasında kayıt başlarsa ikinci kontrol yenilemeyi durduruyor, güvenli ana menüde bir kere yeniliyor. “Sonra” seçeneği bu vakada 135 sn erteledi. Uygulama politikası testi; canlı CDN veya fiziksel cihaz sınanmadı.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 11.45 TRT
+
+- **A · Android görüntü kalitesi:** `9aa4c8d` üzerindeki kaynak testinde tekrarlanan 640×360 boyut değişimleri piksel oranını 1,275’in altına biriktirerek düşürmedi. Alt kalite 1,125’e ve efekt sınırı 35’e inerken, normal ayar 1,5’e ve önceki efektlerine döndü. Ardışık üç talep aynı kareye toplandı. Taklit çizici kullanıldı; fiziksel cihaz ve FPS ölçülmedi.
+- **B · Ash Brief:** [`44a7b4d`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/44a7b4db418bb1f78a9e931fd70adc8666f31ee7) “Kaldığın yer neresi?” ve “Hangileri bitti?” sorularını işlem komutu saymıyor. “Devam et, neler kaldı?” işin devam etmesini istiyor; açık dur talimatı öncelikli kalıyor. Dokuz yeni kontrol ve tam 100 modül testi geçti. Yalnız görev dalı güncellendi.
+- **C · Yayın tetikleyicileri:** `237606d` üzerindeki üç gerçek workflow filtresi 11 senaryoda karşılaştırıldı. Ana dalda yalnız web yayın belgesi, Android test dosyası veya Gradle değişirse dahi web yayın akışı tetiklenmeye uygun; iş koşulları ve onaylar ayrıca geçerli. Rapor ya da README değişikliği tek başına web akışını tetiklemiyor. Öneri: web dağıtım filtresini daraltmak, doğrulama ve yayını ayırmak. İş akışı çalıştırılmadı veya değiştirilmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
