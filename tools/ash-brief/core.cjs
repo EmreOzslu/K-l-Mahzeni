@@ -22,7 +22,7 @@ const AshBrief = (() => {
  const explicitFiles=text=>uniq((text.match(/(?:src|tools|docs|vendor|assets|editor|ops|android)\/[a-z0-9_./-]+/gi)||[]).map(x=>x.replace(/[.]+$/,''))).filter(cleanPath).slice(0,12);
  const protect=/\b(dokunma|bozma|koru|degistirme|degismesin|bozulmasin|kaldirilmasin|silinmesin|kaldirma|silme|pushlama|yayinlama|ekleme|gonderme)\b/;
  const onlyPlan=/\b(?:(?:sadece|yalniz|once)\s+(?:oner|listele|tasarla|goster|onizleme|gorsel|incele)|(?:sadece|yalniz|yalnizca)\s+(?:bir\s+)?(?:plan(?:i|lama)?|taslak|rapor)\s+(?:hazirla|cikar|yaz|sun|olustur))\b/;
- const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla(?:yalim)?|pushla|iyilestir|kuvvetlendir|guclendir|entegre et|sadelestir|sadelestirelim|uret|uretelim|detaylandir|detaylandiralim)\b/;
+ const activeEdit=/\b(yap|yapin|yapalim|uygula|duzelt|duzeltelim|ekle|ekleyelim|hizlandir|degistir|ayarla|guncelle|toparla|gelistir|buyut|buyusun|kucult|kuculsun|yavaslasin|seyreklessin|azalt|artir|arttir|uzat|kisalt|kaplasin|olustur|hazirla|yerlestir|yayinla(?:yalim)?|pushla|iyilestir|guzellestir|guzellestirelim|kuvvetlendir|guclendir|entegre et|sadelestir|sadelestirelim|uret|uretelim|detaylandir|detaylandiralim)\b/;
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|de[gğ][iı][sş]mesin|bozulmas[ıi]n|kald[ıi]r[ıi]lmas[ıi]n|silinmesin|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
@@ -134,7 +134,7 @@ const AshBrief = (() => {
    const explicitProduction=/\b(?:canliya|uretime|production|prod)\b/;
    const denyLive=normalized.some(p=>deniesLive(p)||[...p.matchAll(inlineLive)].length>0);
    const denyMain=normalized.some(p=>deniesMain(p)||[...p.matchAll(inlineMain)].length>0);
-   const politeEdit=/\b(?:duzeltir|degistirir|yapar|uygular|ekler|hizlandirir|gunceller|gelistirir|hazirlar) m[ui]s[iu]n(?:[ui]z)?\b/;
+   const politeEdit=/\b(?:duzeltir|degistirir|yapar|uygular|ekler|hizlandirir|gunceller|gelistirir|guzellestirir|hazirlar) m[ui]s[iu]n(?:[ui]z)?\b/;
    const flags={
     stop:stopRequested,
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),

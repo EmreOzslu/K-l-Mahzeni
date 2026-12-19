@@ -710,3 +710,18 @@ for(const prompt of [
  assert.equal(a.flags.publishRequested,false,prompt);
 }
 assert.equal(e.route('Açıkça onay verdim, canlıya yayınla.').flags.publishRequested,true);
+
+// Independent Turkish visual command must not be swallowed by a shipping guard.
+for(const prompt of [
+ 'PNG ikonları güzelleştir, main’e asla dokunma.',
+ 'Kül portresini güzelleştirelim, canlıya yayınlama.',
+ 'PNG atlasını güzelleştirir misin? Canlıya alma lütfen.',
+ 'Ana dala dokunmadan PNG ikonlarını güzelleştir.',
+]){
+ const out=e.route(prompt);
+ assert.equal(out.mode,'uygulama',prompt);
+ assert.equal(out.flags.changeRequested,true,prompt);
+ assert.deepEqual([out.flags.mainRequested,out.flags.publishRequested],[false,false],prompt);
+}
+assert.notEqual(e.route('“PNG ikonlarını güzelleştir” ne demek?').mode,'uygulama');
+assert.equal(e.route('Önce görsel göster, sonra PNG ikonlarını güzelleştir.').mode,'önce inceleme');
