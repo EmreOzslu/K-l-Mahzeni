@@ -1021,3 +1021,23 @@ const comboPreview=e.route('Kombo yazısına bak, ne kadar kaldığını ölç.'
 assert.equal(comboPreview.flags.changeRequested,false);
 assert.equal(e.route('Düşmanı 2 saniye sersemlet.').matched.some(x=>x.id==='21'),false);
 assert.deepEqual(e.route('Kombo yazılarını yüzde on beş yukarı al ve maksimum 2 saniye dursun.').numeric,['yüzde on beş','2 saniye']);
+
+// Preview portrait in inventory is not the character model in the runtime world.
+for(const q of [
+ 'Envanterde görünen 3B görsel dünyadaki oyundaki görselden ziyade karakterin karizmatik bir duruşunun temsili olarak dursun.',
+ 'Envanterdeki 3D portre ayrı bir pozda olsun. Dünya modeline dokunma.',
+ 'Envanterde üç boyutlu görsel duruş temsili olarak dursun. Minimapı koru.',
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.ok(r.files.includes('src/js/arayuz/99zzzzz_inv14.js'),q);
+ assert.ok(r.tests.includes('tools/tests/inv_a7_web.py'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('Minimap'))assert.equal(r.matched.find(x=>x.id==='23')?.protectedOnly,true,q);
+ if(q.includes('dokunma'))assert.ok(r.guards.includes('Dünya modeline dokunma'),q);
+}
+for(const q of [
+ 'Envanterde 3B portre karizmatik olsun mu?',
+ 'Dünyadaki 3B görsel karizmatik duruş olarak dursun.',
+ 'Envanterde 3B görseli incele, temsili bir duruş gibi mi duruyor?',
+])assert.equal(e.route(q).flags.changeRequested,false,q);
+assert.equal(e.route('Önce envanterdeki 3B portreyi göster, sonra ayrı duruşta olsun.').flags.reviewFirst,true);
