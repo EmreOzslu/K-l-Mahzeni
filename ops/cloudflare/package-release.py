@@ -19,7 +19,7 @@ out.mkdir(parents=True)
 for name in rows:
  p=PurePosixPath(name)
  assert not p.is_absolute() and '..' not in p.parts and all(not c.startswith('.') for c in p.parts)
- assert name in tracked and ((name in {'demo/index.html','index.html','icon-192.png','icon-512.png','og-beta1.jpg','manifest.webmanifest'}) or (p.parts[0]=='assets' and p.suffix.lower() in permitted))
+ assert name in tracked and ((name in {'demo/index.html','index.html','icon-192.png','icon-512.png','og-beta1.jpg','manifest.webmanifest','assets/ashcatalog/index.html'}) or (p.parts[0]=='assets' and p.suffix.lower() in permitted))
  if kind=='demo':
   assert name != 'index.html' and not name.startswith(('assets/vo/','assets/snd/','assets/varlik/')),name
  else: assert name!='demo/index.html'

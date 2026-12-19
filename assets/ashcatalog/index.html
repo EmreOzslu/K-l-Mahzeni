@@ -1,0 +1,90 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ashbelow · Ekipman Arşivi</title><style>
+:root{color-scheme:dark;background:#141311;color:#eee8d8;font:16px system-ui,sans-serif;--line:#423b31;--gold:#dcbd8e;--quiet:#bab09e}
+*{box-sizing:border-box}body{margin:0}main{max-width:1280px;margin:auto;padding:clamp(14px,4vw,44px)}h1,h2{font-family:Georgia,serif;font-weight:normal;margin:0}.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.23em;color:var(--gold);margin:0 0 10px}h1{font-size:clamp(2rem,5vw,3.4rem)}header>p:last-child{color:var(--quiet);margin:8px 0 20px}.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:8px;padding:12px;background:#1e1b16;border:1px solid var(--line);border-radius:9px}.filters label{display:grid;gap:4px;color:var(--quiet);font-size:.8rem}.filters :is(input,select), button{background:#151410;color:#f0e7d6;border:1px solid #675843;border-radius:5px;font:inherit;min-height:44px;padding:8px;width:100%}button{cursor:pointer}button:not(:disabled):hover{border-color:var(--gold)}:focus-visible{outline:2px solid #f3ce93;outline-offset:2px}.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,280px);gap:16px;align-items:start;margin-top:14px}.list{min-width:0}#summary{margin:5px 0 10px;color:var(--quiet);font-size:.85rem}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(113px,1fr));gap:7px}.item{min-width:0;display:grid;grid-template-rows:54px auto auto;justify-items:center;gap:4px;border-color:#484032;border-top:2px solid var(--rar);padding:6px;text-align:center;background:#1f1c17}.item[aria-pressed=true]{background:#2b251c;border-color:var(--rar)}.item span{overflow-wrap:anywhere;font-size:.81rem}.item small{color:var(--rar);font-size:.7rem}.item canvas{width:52px;height:52px;object-fit:contain}.paging{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0;color:var(--quiet);font-size:.85rem}.paging button:disabled{opacity:.43}.detail{position:sticky;top:14px;border:1px solid var(--line);border-radius:9px;background:#1e1b16;padding:14px;min-width:0}.picture{display:grid;place-items:center;height:144px;background:radial-gradient(ellipse at center,#2f2920,#171511 72%);border:1px solid #514638;border-radius:5px;margin:0 0 12px;overflow:hidden}.picture canvas{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 0 var(--halo,0px) var(--rar));}.picture[data-pulse=true] canvas{animation:glow 2.6s ease-in-out infinite alternate}@keyframes glow{to{filter:drop-shadow(0 0 calc(var(--halo,0px) * 2) var(--rar))}}@media(prefers-reduced-motion:reduce){.picture canvas{animation:none!important}}.detail h2{color:#fbefda;font-size:1.35rem;overflow-wrap:anywhere}.detail p{overflow-wrap:anywhere}.meta{color:var(--quiet);font-size:.84rem}.rarity{color:var(--rar)}.rule{border-top:1px solid var(--line);padding-top:10px}.pulse{display:flex;align-items:center;gap:8px;font-size:.79rem;color:var(--quiet)}.pulse input{height:22px;width:22px;accent-color:var(--gold)}#empty{color:var(--quiet)}[hidden]{display:none!important}
+@media(max-width:730px){.body{grid-template-columns:1fr}.detail{position:static;order:-1;display:grid;grid-template-columns:minmax(82px,126px) minmax(0,1fr);column-gap:12px}.detail>.picture{grid-row:1 / span 5;height:108px;margin:0}.picture canvas{width:90px;height:90px}.detail :is(p,h2){margin:0 0 5px}.rule{padding-top:5px}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.filters label:first-child{grid-column:1/-1}}
+@media(max-width:375px){.grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.filters{gap:5px;padding:8px}.detail{padding:10px}.detail h2{font-size:1.1rem}}
+
+.picture{position:relative;isolation:isolate}
+.picture:before,.picture:after{content:"";position:absolute;pointer-events:none;inset:auto;opacity:0}
+.picture[data-rarity=legendary]:after,.picture[data-rarity=unique]:after{opacity:.72;width:134px;height:124px;border:1px solid var(--rar);clip-path:polygon(0 0,20% 0,0 20%,0 0,100% 0,100% 20%,80% 0,100% 0,100% 100%,80% 100%,100% 80%,100% 100%,0 100%,0 80%,20% 100%,0 100%)}
+.picture[data-rarity=unique]:after{border:3px double var(--rar)}
+.picture[data-rarity=mythic]:before,.picture[data-rarity=mythic]:after,.picture[data-rarity=divine]:before,.picture[data-rarity=divine]:after{opacity:.74;width:6px;height:23px;background:linear-gradient(0deg,transparent 0%,#fff8f1 26%,#fff 58%,#ffe3e0 78%,#c45858 94%,transparent 100%);border-radius:65% 20% 49% 51%;filter:drop-shadow(0 0 5px #ffe9df);top:16%;left:calc(50% - 47px);transform:rotate(-23deg)}
+.picture[data-rarity=mythic]:before,.picture[data-rarity=mythic]:after{width:4px;height:19px;background:linear-gradient(0deg,transparent,#4ec78d 26%,#adffc9 70%,transparent);filter:drop-shadow(0 0 3px #48c791)}
+.picture[data-rarity=mythic]:after,.picture[data-rarity=divine]:after{left:calc(50% + 43px);top:61%;transform:rotate(17deg)}
+.picture[data-pulse=true]:before,.picture[data-pulse=true]:after{animation:ashcorner 1.3s ease-in-out infinite alternate}
+.picture[data-pulse=true]:after{animation-delay:-.7s}
+@keyframes ashcorner{from{opacity:.45;scale:.88}to{opacity:.86;scale:1.08}}
+@media(prefers-reduced-motion:reduce){.picture:before,.picture:after{animation:none!important}}
+</style></head><body><main><header><p class="eyebrow">ASHBELOW / VARLIK ATÖLYESİ</p><h1>Ekipman Arşivi</h1><p id="intro">Sınıfa, yuvaya veya nadirliğe göre tasarımları incele.</p></header>
+<section class="filters" aria-label="Ekipman filtreleri"><label>Ad veya kimlik<input id="search" type="search" placeholder="Eşyaları ara…" autocomplete="off"></label><label>Sınıf<select id="cls"></select></label><label>Yuva<select id="slot"></select></label><label>Nadirlik<select id="rar"></select></label></section>
+<div class="body"><section class="list" aria-label="Ekipman sonuçları"><p id="summary" role="status" aria-live="polite"></p><div id="items" class="grid"></div><p id="empty" hidden>Eşleşen ekipman yok. Başka bir ad dene veya filtreleri gevşet.</p><nav class="paging" aria-label="Sonuç sayfaları"><button type="button" id="prev">Önceki</button><span id="page"></span><button type="button" id="next">Sonraki</button></nav></section>
+<aside class="detail" aria-label="Seçili ekipman"><div class="picture" id="stage"><canvas id="large" aria-label="Modelden alınan eşya görseli" role="img"></canvas></div><h2 id="title">Bir eşya seç</h2><p id="meta" class="meta"></p><p id="rule" class="meta rule">Modelden alınan eşya görseli burada görünür.</p><p class="meta" id="effect"></p><label class="pulse" id="pulseLabel" hidden><input type="checkbox" id="pulse">Parıltıyı hareketlendir</label></aside></div></main>
+<script>
+</script><script src="./catalog.js"></script><script>
+(()=>{
+'use strict';
+const {items=[],atlases={},rarities={}}=window.ASH||{},$=s=>document.getElementById(s);
+const classes={knight:'Kül Şövalyesi',witch:'Fırtına Cadısı'},slots={helm:'Başlık',weapon:'Silah',armor:'Zırh',boots:'Çizme',gloves:'Eldiven'};
+const f=['search','cls','slot','rar'].map($),grid=$('items'),size=48,cache=new Map();
+let p=0, selected=null, filtered=[];
+const fold=s=>String(s??'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const text=(e,s)=>{e.textContent=s};
+function choices(el,values){el.add(new Option('Tümü',''));for(const [k,v] of Object.entries(values))el.add(new Option(typeof v==='string'?v:v.label||k,k))}
+choices(f[1],classes);choices(f[2],slots);choices(f[3],rarities);
+$('intro').textContent=items.length.toLocaleString('tr')+' tasarım. Sınıfa, yuvaya veya nadirliğe göre incele.';
+function getAtlas(n){
+ if(cache.has(n))return cache.get(n);
+ const src=atlases[n],img=new Image();
+ const wait=new Promise(resolve=>{if(!src){resolve(null);return;}img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=src;});
+ cache.set(n,wait);return wait;
+}
+async function icon(c,it){
+ c.dataset.item=it?.id??'';c.width=112;c.height=112;
+ const desc=it?.icon;if(!Array.isArray(desc)||desc.length!==5)return;
+ const [name,x,y,w,h]=desc,im=await getAtlas(name);
+ if(!im||c.dataset.item!==String(it.id)||!(w>0&&h>0))return;
+ const scale=Math.min(112/w,112/h),a=w*scale,b=h*scale;
+ c.getContext('2d').drawImage(im,x,y,w,h,(112-a)/2,(112-b)/2,a,b);
+}
+const rarity=it=>rarities[it.rarity]||{};
+const color=it=>rarity(it).color||'#d4c5a6';
+function select(it){
+ selected=it||null;const stage=$('stage'),r=it?rarity(it):{},g=r.glow;
+ const fallback={common:0,magic:1,rare:2,legendary:4,unique:5,mythic:7,divine:9}[it?.rarity]||0;
+ const halo=typeof g==='number'?Math.min(12,Math.max(0,g)):g===false?0:fallback;
+ for(const b of grid.children)b.setAttribute('aria-pressed',String(!!it&&b.dataset.id===String(it.id)));
+ stage.dataset.rarity=it?.rarity||''; stage.style.setProperty('--rar',it?color(it):'#ddc7a1');stage.style.setProperty('--halo',halo+'px');
+ $('pulseLabel').hidden=!halo;stage.dataset.pulse=String(!!halo&&$('pulse').checked);
+ text($('title'),it?.name||'Bir eşya seç');
+ const info=[it&&(classes[it.cls]||it.cls),it&&(slots[it.slot]||it.slot),it&&(r.label||it.rarity),(it?.seriesLabel||it?.series),it?.id].filter(Boolean).join(' · ');
+ text($('meta'),info); text($('effect'),it?(r.fx||''):'');text($('rule'),it?(r.dropText||'Bu tasarım için düşüş koşulu gösterilmiyor.'):'Modelden alınan eşya görseli burada görünür.');
+ icon($('large'),it);
+}
+function render(){
+ const end=Math.min(filtered.length,(p+1)*size),start=p*size;
+ const fragment=document.createDocumentFragment();
+ for(const it of filtered.slice(start,end)){
+  const b=document.createElement('button');b.type='button';b.className='item';b.dataset.id=it.id; b.setAttribute('aria-controls','title');b.style.setProperty('--rar',color(it));
+  const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');const name=document.createElement('span'),r=document.createElement('small');
+  text(name,it.name);text(r,rarity(it).label||it.rarity);
+  b.append(c,name,r);b.addEventListener('click',()=>select(it));fragment.append(b);icon(c,it);
+ }
+ grid.replaceChildren(fragment);
+ if(!filtered.slice(start,end).includes(selected))select(filtered[start]);else select(selected);
+ $('empty').hidden=!!filtered.length;
+ text($('summary'),filtered.length?(start+1)+'–'+end+' / '+filtered.length.toLocaleString('tr')+' tasarım':'0 tasarım');
+ text($('page'),(p+1)+' / '+Math.max(1,Math.ceil(filtered.length/size)));
+ $('prev').disabled=p===0;$('next').disabled=end>=filtered.length;
+}
+function filter(){
+ const [q,c,s,r]=f.map(x=>x.value), terms=fold(q).trim().split(/\s+/).filter(Boolean);
+ filtered=items.filter(it=>(!c||it.cls===c)&&(!s||it.slot===s)&&(!r||it.rarity===r)&&terms.every(t=>fold([it.name,it.id,it.series].join(' ')).includes(t)));
+ p=0; render();
+}
+for(const e of f)e.addEventListener(e.tagName==='INPUT'?'input':'change',filter);
+function turn(delta){p+=delta;render();$('summary').scrollIntoView({block:'nearest'});grid.firstElementChild?.focus({preventScroll:true})}
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+$('pulse').onchange=()=>{$('stage').dataset.pulse=String(!$('pulseLabel').hidden&&$('pulse').checked)};
+filter();
+})();
+</script></body></html>
