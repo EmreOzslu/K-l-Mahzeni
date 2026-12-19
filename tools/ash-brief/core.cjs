@@ -58,7 +58,19 @@ const AshBrief = (() => {
  // Passive save-preservation wording still protects the backend when
  // the neighboring executable command touches a different surface.
  const preserveSave=/\b(?:bulut|sunucu) kayit\b.*\b(?:aynen|oldugu gibi) (?:kalsin|kalacak)\b\s*$/;
- const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p);
+ // A named surface followed by “hariç” is excluded when a broader
+ // executable instruction follows. The route-only split does not grant delivery.
+ const excludedSurface=/^(?:minimap|harita ikonu|hud|mobil hud|ust bar|ayar paneli|ayarlar|envanter|kontrol tusu|kombat tuslari)$/;
+ const excludedList=s=>s.split(' ve ').every(x=>excludedSurface.test(x));
+ const excludedScope=p=>p.endsWith(' haric')&&excludedList(p.slice(0,-6));
+ function splitException(part){
+  const m=part.match(/^(.{1,100}?)\s+hari[cç]\s*,?\s+(.+)$/iu);
+  if(!m||!excludedList(routeTerms(m[1])))return [part];
+  const work=routeTerms(m[2]);
+  if(!/^(?:tum|butun|geri kalan|kalan|diger)\b/.test(work)||!(activeEdit.test(work)||/\byenile\b/.test(work)))return [part];
+  return [part.slice(0,part.length-m[2].length).replace(/[,\s]+$/g,''),m[2]];
+ }
+ const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||excludedScope(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  // Colloquial approval gates can stand alone after “ama” and must not
  // let a previous positive delivery clause pass.
@@ -80,7 +92,7 @@ const AshBrief = (() => {
  const separateCommand=/\b(?:tasarla|yenile|ac|kapat|incele|denetle|bak|sil|kaldir|goster|oner|listele|aktar|baslat|bitir|duzelsin|degissin|artir|azalt|olsun|kalmasin|kalacak|mi|mu|nasil|neden|lutfen|canliya|main|deploy|dur|bekle|iptal|sonra|once)\b/;
  function targetClauses(s){
   return guardAndBoundaries(s).split(/[\n;!?]+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
-   const fragments=sentence.split(/,\s+/).map(x=>x.trim()).filter(Boolean),result=[];
+   const fragments=splitException(sentence).flatMap(p=>p.split(/,\s+/)).map(x=>x.trim()).filter(Boolean),result=[];
    for(const fragment of fragments){
     const p=routeTerms(fragment);
     if((protectedListTail.test(p)||sizeGuard.test(p))&&!activeEdit.test(p)){

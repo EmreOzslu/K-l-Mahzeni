@@ -846,3 +846,17 @@ for(const [p,also] of [
 const changedSave=e.route('Bulut kayıtlarının senkronunu düzelt.');
 assert.equal(changedSave.matched.find(m=>m.id==='61')?.protectedOnly,false);
 assert.ok(changedSave.files.includes('ops/cloudflare/account/saves.mjs'));
+
+// “X hariç tüm …” keeps the explicitly excluded panels out of edit scope.
+for(const [p,excluded] of [
+ ['Minimap hariç tüm panelleri sadeleştir.',['23']],
+ ['Minimap ve üst bar hariç bütün panelleri sadeleştir.',['23','21']],
+ ['Ayar paneli hariç, tüm panelleri yenile; envanter ikonlarını da güncelle.',['24']],
+ ['Önce görsel göster. Minimap hariç tüm panelleri sadeleştir. Canlıya yayınlama.',['23']],
+]){
+ const r=e.route(p); assert.ok(r.guards.some(x=>x.includes('hariç')),p);
+ for(const id of excluded)assert.equal(r.matched.find(m=>m.id===id)?.protectedOnly,true,p+' '+id);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+}
+assert.equal(e.route('Minimap hariç mi?').guards.length,0);
+assert.equal(e.route('Ayar paneli tasarla.').matched.find(m=>m.id==='24')?.protectedOnly,false);
