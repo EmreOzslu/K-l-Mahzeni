@@ -1133,3 +1133,19 @@ for(const [q,a,b] of [
 assert.equal(e.route('Cooldown 2×, mana 2× olsun mu?').flags.changeRequested,false);
 assert.ok(!e.route('Mana 2× olsun.').numeric.includes('Bekleme süresi: 2×'));
 assert.equal(e.route('“Cooldown 2× uzasın, mana 2× olsun” ne demek?').flags.changeRequested,false);
+
+// Bestiary portraits and boss appearance are not combat balancing requests.
+for(const q of [
+ 'Bu bossların görüntüsünü genel sanat tasarımına uygun şekilde yeniden revize et.',
+ 'Bossların görünüşünü oyunun genel sanat tasarımına uygun şekilde yeniden tasarla. Düşman dengesini bozma.',
+ 'Bestiyerdeki bütün moblardan tut bosslara kadar hepsinin görseli lazım.',
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.ok(has(r,'47'),q);assert.ok(!has(r,'40'),q);
+ assert.ok(r.files.includes('ops/cloudflare/account/bestiary-portfolio.json'),q);
+ assert.ok(r.tests.includes('tools/enemy_audit.py'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('dengesini'))assert.ok(r.guards.includes('Düşman dengesini bozma'),q);
+}
+for(const q of ['Boss zorluğunu artır.','Boss kapısı kitleniyor.','Boss temel saldırı direncini düşür.'])assert.ok(!has(e.route(q),'47'),q);
+assert.equal(e.route('Bossların görüntüsünü yeniden revize et mi dedim?').flags.changeRequested,false);
