@@ -642,3 +642,19 @@ assert.equal(e.route('Canlı yayına gerek yok mu? Şimdi canlıya al.').flags.p
 assert.equal(e.route('Canlı yayına gerek yok. Main’e pushla.').flags.mainRequested,true);
 assert.equal(e.route('Ana dala gerek yok. Şimdi canlıya al.').flags.publishRequested,true);
 console.log('9 gerek/ihtiyaç yok kapsam ve soru regresyonu geçti.');
+
+for (const p of [
+ 'Sadece not: canlıya al.',
+ 'Yalnız not: canlıya al.',
+ 'Kenar notu: main’e pushla.',
+]) {
+ assert.equal(e.route(p).flags.publishRequested,false,p);
+ assert.equal(e.route(p).flags.mainRequested,false,p);
+}
+let memoDelivery=e.route('Sadece not: canlıya al. Şimdi main’e pushla.').flags;
+assert.equal(memoDelivery.publishRequested,false);
+assert.equal(memoDelivery.mainRequested,true);
+memoDelivery=e.route('Kenar notu: main’e pushla. Şimdi canlıya al.').flags;
+assert.equal(memoDelivery.mainRequested,false);
+assert.equal(memoDelivery.publishRequested,true);
+console.log('5 salt not ve ayrı teslim regresyonu geçti.');
