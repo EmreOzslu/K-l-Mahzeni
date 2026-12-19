@@ -860,3 +860,15 @@ for(const [p,excluded] of [
 }
 assert.equal(e.route('Minimap hariç mi?').guards.length,0);
 assert.equal(e.route('Ayar paneli tasarla.').matched.find(m=>m.id==='24')?.protectedOnly,false);
+
+// Counts in asset allocations are meaningful even when “adet” is omitted.
+for(const [p,n] of [
+ ['Şövalye ve cadıya 30 miğfer, 30 silah, 30 zırh, 30 ayakkabı ve 30 eldiven ekle.',['30 miğfer','30 silah','30 zırh','30 ayakkabı','30 eldiven']],
+ ['Her yuva için 20 mitik ve 10 ilahi model üret.',['20 mitik','10 ilahi model']],
+ ['3 boss, 6 düşman ve 50 görsel oluştur.',['3 boss','6 düşman','50 görsel']],
+ ['30 ikon üret. 60 FPS koru.',['30 ikon','60 FPS']],
+ ['50 adet PNG üret.',['50 adet']],
+ ['V2 modelinde 1920×1080 ve 1920 x 1080 set önizlemesi göster.',[]],
+]){
+ assert.deepEqual(e.route(p).numeric,n,p);
+}

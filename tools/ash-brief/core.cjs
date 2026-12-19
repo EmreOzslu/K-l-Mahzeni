@@ -140,8 +140,9 @@ const AshBrief = (() => {
    }
    const matched=[...candidates.values()].sort((a,b)=>Number(a.id)-Number(b.id));
    // Keep spoken Turkish percentages and standalone multipliers verbatim.
+   // Attach counts to named game assets or rarity tiers when “adet” is omitted.
    // A resolution such as 1920×1080 or 1920 x 1080 is not a factor.
-   const numeric=uniq(text.match(/(?:%\s*\d+(?:[.,]\d+)?|(?<![\p{L}\p{N}])yüzde\s+(?:\d+(?:[.,]\d+)?|(?:yüz|doksan|seksen|yetmiş|altmış|elli|kırk|otuz|yirmi|on)(?:\s+(?:dokuz|sekiz|yedi|altı|beş|dört|üç|iki|bir))?|dokuz|sekiz|yedi|altı|beş|dört|üç|iki|bir|sıfır)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])\d+(?:[.,]\d+)?\s*[×x](?!\s*\d|[\p{L}\p{N}])|\d+(?:[.,]\d+)?\s*(?:%|fps\b|ms\b|saniye\b|dakika(?:da)?\b|saat(?:te)?\b|kat\b|mb\b|gb\b|mahzen\b|katman\b|adet\b))/giu)||[]).slice(0,18);
+   const numeric=uniq(text.match(/(?:%\s*\d+(?:[.,]\d+)?|(?<![\p{L}\p{N}])yüzde\s+(?:\d+(?:[.,]\d+)?|(?:yüz|doksan|seksen|yetmiş|altmış|elli|kırk|otuz|yirmi|on)(?:\s+(?:dokuz|sekiz|yedi|altı|beş|dört|üç|iki|bir))?|dokuz|sekiz|yedi|altı|beş|dört|üç|iki|bir|sıfır)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])\d+(?:[.,]\d+)?\s*[×x](?!\s*\d|[\p{L}\p{N}])|(?<![\p{L}\p{N}.,])(?<!\d\s*[×x]\s*)\d+\s+(?:(?:(?:mitik|ilahi|nadir)(?:\s+(?:model|eşya|item))?)|miğfer|silah|zırh|ayakkabı|eldiven|pelerin|boss|düşman|görsel|ikon|model|eşya|item|set)(?![\p{L}\p{N}])|\d+(?:[.,]\d+)?\s*(?:%|fps\b|ms\b|saniye\b|dakika(?:da)?\b|saat(?:te)?\b|kat\b|mb\b|gb\b|mahzen\b|katman\b|adet\b))/giu)||[]).slice(0,18);
    const codes=uniq(text.match(/\b(?:P\d{3}[a-z]?|V\d-\d{2})\b/gi)||[]).slice(0,10);
    const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards)]);
    const userReview=normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
