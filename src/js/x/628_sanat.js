@@ -231,7 +231,8 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
  şövalye bağdaşta gövde 2–5 cm havada, başlangıç zırhının eteği (pelvise bağlı) 30 cm zeminin altında; cadı diz çökme→bağdaş
  harmanında cübbe/diz 10 cm gömülü. Klipler değişmez (457 ve aracı dokunulmaz). İki parça:
  1) Gövde teması: oturuş boyunca gövde+ayakkabı derisinin en alt noktası CPU'da seyrek örnekle ölçülür; ayaktaki temas düzeyinin
-    üstünde kalıyorsa iskelet o kadar indirilir (yalnız indirir, en çok 12 cm, yumuşatılır). K.s konumu her karede 170'te kalçadan yeniden kurulduğu için birikmez.
+    üstünde kalıyorsa iskelet indirilir (en çok 12 cm). Diz çökme→bağdaş harmanında bacak ve ayak birlikte 30–40 cm zemine giriyordu:
+    ayak da temasın altındaysa kaldırılır (en çok 40 cm, ayak temasın 2 cm üstünü geçmez). Yumuşatılır. K.s konumu her karede 170'te kalçadan yeniden kurulduğu için birikmez.
  2) Yere serilme: dinlenirken oyuncu malzemelerinde dünya y'si temas düzeyinin altına inen tepe noktaları zemine yatırılır
     (etek/cübbe yere serilir, diz zemine değer, zeminin altına giren parça görünmez kesilmez). Gölge derinliği değişmez.
  Yalnız dinlenme ağırlığı (DIN457.w) > 0 iken; kapalıyken tek uniform 0 olur, yeniden derleme yok. --- */
@@ -239,13 +240,14 @@ const DZ628={u:{on:{value:0},y:{value:-.04}},set:new WeakSet(),dy:0,ap:0,c0:null
 function dzMat628(m){if(!m||DZ628.set.has(m)||!(m.isMeshStandardMaterial||m.isMeshPhongMaterial||m.isMeshLambertMaterial||m.isMeshToonMaterial||m.isMeshBasicMaterial))return;
  DZ628.set.add(m);const prev=m.onBeforeCompile,key=m.customProgramCacheKey;
  m.onBeforeCompile=function(sh,r){if(typeof prev==='function')prev.call(this,sh,r);sh.uniforms.uDzOn628=DZ628.u.on;sh.uniforms.uDzY628=DZ628.u.y;
-  sh.vertexShader='uniform float uDzOn628;uniform float uDzY628;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n if(uDzOn628>.5){vec4 w628=modelMatrix*vec4(transformed,1.);if(w628.y<uDzY628){w628.y=uDzY628;mvPosition=viewMatrix*w628;gl_Position=projectionMatrix*mvPosition;}}');};
+  if(sh.vertexShader.includes('uDzOn628'))return;sh.vertexShader='uniform float uDzOn628;uniform float uDzY628;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n if(uDzOn628>.5){vec4 w628=modelMatrix*vec4(transformed,1.);if(w628.y<uDzY628){w628.y=uDzY628;mvPosition=viewMatrix*w628;gl_Position=projectionMatrix*mvPosition;}}');};
  m.customProgramCacheKey=function(){return (key?key.call(this):'')+'|dz628';};m.needsUpdate=true;}
-function dzAlt628(Ks){/* gövde/ayakkabı/çizme derisinin seyrek örnekli en alt dünya y'si (zırh/etek/eldiven hariç) */
- const V=dzAlt628.v||(dzAlt628.v=new THREE.Vector3());let mn=1e9;
- Ks.traverse(o=>{if(!o.isSkinnedMesh||!o.visible||!/base|shoe|boot/i.test(o.name||''))return;const p=o.geometry.attributes.position,st=Math.max(1,Math.floor(p.count/1200));
-  for(let i=0;i<p.count;i+=st){V.fromBufferAttribute(p,i);o.boneTransform(i,V);V.applyMatrix4(o.matrixWorld);if(V.y<mn)mn=V.y;}});
- return mn<1e8?mn:null;}
+function dzAlt628(Ks){/* gövde (base) ve ayakkabı/çizme derisinin seyrek örnekli en alt dünya y'leri (zırh/etek/eldiven hariç) */
+ const V=dzAlt628.v||(dzAlt628.v=new THREE.Vector3());let gv=1e9,ay=1e9;
+ Ks.traverse(o=>{if(!o.isSkinnedMesh||!o.visible)return;const nm=o.name||'',ayak=/shoe|boot/i.test(nm);if(!ayak&&!/base/i.test(nm))return;
+  const p=o.geometry.attributes.position,st=Math.max(1,Math.floor(p.count/1200));
+  for(let i=0;i<p.count;i+=st){V.fromBufferAttribute(p,i);o.boneTransform(i,V);V.applyMatrix4(o.matrixWorld);if(ayak){if(V.y<ay)ay=V.y;}else if(V.y<gv)gv=V.y;}});
+ if(gv>1e8&&ay>1e8)return null;return {gv:Math.min(gv,ay),ay:ay<1e8?ay:gv};}
 function dzYaz628(K,d){/* dünya Y farkını K.s ebeveyninin yerel uzayına çevirip uygula */
  const pa=K.s.parent;if(!pa||!d)return;const q=new THREE.Quaternion(),t=new THREE.Vector3(),sc=new THREE.Vector3();pa.matrixWorld.decompose(t,q,sc);
  K.s.position.add(new THREE.Vector3(0,d,0).applyQuaternion(q.invert()).divideScalar(Math.max(1e-6,sc.y)));K.s.updateMatrixWorld(true);}
@@ -256,7 +258,9 @@ if(typeof DIN457!=='undefined'){
   try{if(!on628('dinlen')||!K||!K.s||!r||!this.posed()){DZ628.u.on.value=0;return out;}
    const g=r.root.getWorldPosition(new THREE.Vector3()).y;
    if(DZ628.c0==null)DZ628.c0=-.04;
-   if((DZ628.k++%3)===0){const mn=dzAlt628(K.s);if(mn!=null){DZ628.hedef=Math.max(-.12,Math.min(0,(g+DZ628.c0)-mn));DZ628.n++;}}
+   if((DZ628.k++%3)===0){const m=dzAlt628(K.s);if(m){const c=g+DZ628.c0;let h=c-m.gv;
+     /* kaldırma yalnız ayak da temasın altındaysa (diz çökme→bağdaş harmanı); cübbe/etek tek başına aşağıdaysa kaldırılmaz, yere serilir */
+     if(h>0)h=Math.min(h,Math.max(0,c+.02-m.ay));DZ628.hedef=Math.max(-.12,Math.min(.4,h));DZ628.n++;}}
    DZ628.dy+=(DZ628.hedef-DZ628.dy)*.5;const a=DZ628.dy*this.w;
    if(Math.abs(a)>1e-4){dzYaz628(K,a);DZ628.ap=a;}
    DZ628.u.y.value=g+DZ628.c0;DZ628.u.on.value=this.w>0?1:0;
