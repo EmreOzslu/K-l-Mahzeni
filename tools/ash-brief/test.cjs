@@ -1287,3 +1287,7 @@ for(const q of ['Oyunu aşağıya alıp yan sekmeye alıp açınca ses gidiyor b
  assert.equal(r.flags.publishRequested,false,q);
 }
 for(const q of ['Sekme değişince ses gidiyor mu?','Darbe sesini güçlendir.']) assert.ok(!e.route(q).tests.includes('ops/cloudflare/test_demo_audio.py'),q);
+
+for(const q of ['Mahzen seç kısmındaki yazılar asla iyi okunmuyor ona çözüm bul.','Mahzen seçme ekranındaki etiketler taşmış düzelt.']){const r=e.route(q);assert.equal(r.mode,'uygulama');assert.equal(r.files[0],'ops/cloudflare/account/readable-well-floors.mjs');assert.ok(r.tests.includes('tools/tests/mobile_touch_qa.py'));assert.equal(r.flags.publishRequested,false);}
+for(const q of ['Mahzen seç kısmındaki yazılar okunmuyor mu?','Mahzen seç kısmında düşme oranını düzelt.']) assert.ok(!e.route(q).files.includes('ops/cloudflare/account/readable-well-floors.mjs'));
+console.log('Mahzen seçimi: 4 vaka geçti.');
