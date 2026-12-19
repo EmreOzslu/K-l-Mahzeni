@@ -675,3 +675,25 @@ assert.equal(e.route('Canlıya geçirmeye gerek yok mu? Şimdi canlıya al.').fl
 assert.equal(e.route('Önizleme dalına geçirmeden web sürümünü canlıya al.').flags.publishRequested,true);
 assert.equal(e.route('Şimdi web sürümünü canlıya al.').flags.publishRequested,true);
 console.log('9 canlıya geçirme ve bağımsız kapsam doğrulaması geçti.');
+
+for(const [prompt,term] of [
+ ['Minimap’i küçültme, ayrı envanter panelini sadeleştir.','minimap'],
+ ['HUD’u büyütmeyelim ve envanter panelini düzelt.','hud'],
+ ['FPS hedefini düşürmeyin. Gölgeleri azalt.','fps'],
+ ['Minimap, HUD ve FPS hedefini büyütme lütfen. Envanter panelini düzelt.','minimap'],
+ ['FPS hedefini arttırma; envanter panelini güncelle.','fps'],
+]){
+ const r=e.route(prompt), m=r.matched.find(x=>x.evidence.includes(term));
+ assert.ok(m?.protectedOnly,prompt+' matched protection');
+ assert.ok(r.guards.length,prompt+' guard emitted');
+ assert.equal(r.flags.changeRequested,true,prompt+' independent work');
+ assert.equal(r.flags.publishRequested,false,prompt+' no live intent');
+}
+const group0515=e.route('Minimap, HUD, FPS hedefini küçültme. Envanter panelini düzelt.');
+for(const term of ['minimap','hud','fps'])assert.ok(group0515.matched.some(x=>x.evidence.includes(term)&&x.protectedOnly),term);
+const noun0515=e.route('Minimap küçültme ayarını düzelt.');
+assert.equal(noun0515.flags.changeRequested,true);
+assert.ok(noun0515.matched.some(x=>x.evidence.includes('minimap')&&!x.protectedOnly));
+assert.equal(e.route('Minimap’i küçültme mi dedim? Şimdi minimap’i büyüt.').guards.length,0);
+assert.equal(e.route('Minimap’i küçültme. Şimdi canlıya al.').flags.publishRequested,true);
+console.log('9 ölçü hedefi, ortak koruma, olumlu isim/soru ve bağımsız yayın testi geçti.');

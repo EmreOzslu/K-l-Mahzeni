@@ -33,18 +33,23 @@ const AshBrief = (() => {
  const inlineLive=/\b(?:canliya|uretime|prod(?:uction)?|dagitima) (?:almadan|yayinlamadan|cikmadan|cikarmadan|gondermeden|gecirmeden|deploy etmeden)\b/g;
  const inlineGuards=p=>[...p.matchAll(inlineMain),...p.matchAll(inlineLive)].map(x=>x[0]);
  const stripInline=p=>p.replace(inlineMain,' ').replace(inlineLive,' ').trim().replace(/ {2,}/g,' ');
+ // Size words such as "küçültme" are also nouns; only a clause-ending
+ // negative (or its explicit conjunction boundary) protects that surface.
+ const sizeGuard=/\b(?:buyut|kucult|dusur|yukselt|azalt|arttir|artir)me(?:yin|yelim)?(?: (?:lutfen|sakin|simdilik)){0,2}$|\b(?:azalt|arttir|artir)ma(?:yin|yalim)?(?: (?:lutfen|sakin|simdilik)){0,2}$/;
+ const sizeAnd=/\b((?:b[uü]y[uü]t|k[uü][cç][uü]lt|d[uü][sş][uü]r|y[uü]kselt)me(?:yin|yelim)?|(?:azalt|artt[ıi]r|art[ıi]r)ma(?:y[ıi]n|yal[ıi]m)?)(\s+(?:l[uü]tfen|sak[ıi]n|[sş]imdilik))?\s+ve\s+(?=[^.;!?,\n]{1,140}\b(?:yap|d[uü]zelt|sadele[sş]tir|k[uü][cç][uü]lt|b[uü]y[uü]t|azalt|artt[ıi]r|art[ıi]r|g[uü]ncelle|a[cç]|kapat)\b)/gi;
+ const guardAndBoundaries=s=>s.replace(guardedAnd,'$1\n').replace(sizeAnd,'$1$2\n');
  const noNeedLive=/\b(?:canli yayina|web yayini(?:na)?|canliya (?:almaya|cikmaya|cikarmaya|yayinlamaya|gecirmeye)|uretime (?:almaya|cikmaya|yayinlamaya|gondermeye|gecirmeye)) (?:gerek|ihtiyac) yok(?: (?:lutfen|simdilik))?$/;
  const noNeedMain=/\b(?:ana dala|main(?: e| a)?)(?: (?:almaya|birlestirmeye|pushlamaya|gondermeye))? (?:gerek|ihtiyac) yok(?: (?:lutfen|simdilik))?$/;
  const deniesLive=p=>noLive.test(p)||passiveLive.test(p)||noNeedLive.test(p);
  const deniesMain=p=>noNeedMain.test(p)||(mainTarget.test(p)&&noMain.test(p));
- const guarded=p=>protect.test(p)||deniesLive(p)||deniesMain(p);
+ const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  const personalReview=/\b(?:begenirsem|begendiysem|icime sinerse|istedigim gibiyse|oldu dersem|tamam dersem|uygun bulursam)\b/;
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|test(?:i|leri)? (?:tamamla|bitir|calistir|yap)|kontrol et|dogrula)\b/;
  const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»|(?<![\p{L}\p{N}])'[^'\r\n]+'(?![\p{L}\p{N}])/gu;
  const discussing=/\b(?:ne demek|ne olur|ne oluyor|ne ise yarar|mi diyorsun|mu diyorsun|denince|komutu (?:nedir|ne|nasil)|kelimesini|ifadesini|ornegini)\b/;
  const stopCommand=/^(?:lutfen )?(?:simdilik )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$|vazgectim$)/;
- const clauses=s=>s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
+ const clauses=s=>guardAndBoundaries(s).split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
   const list=sentence.split(/\s+ve\s+/i);
   if(list.length<2)return [sentence];
   const guardedDelivery=p=>deniesLive(routeTerms(p))||deniesMain(routeTerms(p));
@@ -55,11 +60,11 @@ const AshBrief = (() => {
  const protectedListTail=/\b(?:dokunma|bozma|koru|degistirme|degismesin|bozulmasin|kaldirilmasin|silinmesin|kaldirma|silme|ekleme|gonderme)(?: lutfen)?$/;
  const separateCommand=/\b(?:tasarla|yenile|ac|kapat|incele|denetle|bak|sil|kaldir|goster|oner|listele|aktar|baslat|bitir|duzelsin|degissin|artir|azalt|olsun|kalmasin|kalacak|mi|mu|nasil|neden|lutfen|canliya|main|deploy|dur|bekle|iptal|sonra|once)\b/;
  function targetClauses(s){
-  return s.replace(guardedAnd,'$1\n').split(/[\n;!?]+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
+  return guardAndBoundaries(s).split(/[\n;!?]+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
    const fragments=sentence.split(/,\s+/).map(x=>x.trim()).filter(Boolean),result=[];
    for(const fragment of fragments){
     const p=routeTerms(fragment);
-    if(protectedListTail.test(p)&&!activeEdit.test(p)){
+    if((protectedListTail.test(p)||sizeGuard.test(p))&&!activeEdit.test(p)){
      const list=[fragment];
      while(result.length){
       const previous=routeTerms(result.at(-1));
