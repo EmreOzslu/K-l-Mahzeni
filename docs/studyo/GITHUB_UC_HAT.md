@@ -479,3 +479,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Sezon görselleri:** `29fcf35` tabanında gerçek dört dosya (banner, duman, ana çizim, logo; toplam 204.522 B) hem demo hem beta listeleriyle eşleşti. Gerçek gömme kodu her dosyada aynı içeriği üretti; dört ayrı tek bayt bozma kontrolü doğru dosyada durdu. Tam paket veya CDN sınanmadı; kod değişmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 13.15 TRT
+
+- **A · Düşman hız sapması:** `9aa4c8d` gerçek menzilli AI ve karar bütçesi kodunun koridor testinde, hızı 2 olan uzaktaki düşman 1 sn’de 3,20 (30 Hz) ve 3,27 (60 Hz) birim yürüdü; bütçe kapalıyken her ikisinde 2,00. Ara hareket ve birikmiş karar süresi hareketi iki kez sayıyor. Karar zamanını azaltmak saldırıyı da etkileyebileceğinden koridor/yakın/temas regresyon testleri olmadan düzeltme yapılmadı. Simüle edilmiş koridor; fiziksel ölçüm veya yayın değil.
+- **B · Ash Brief:** [`c12ffa9`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/c12ffa9816c57c91c96434fe67531bc0a41ec818) “Sadece FPS ölçümü yap, kodu değiştirme” ve kayıt kontrolü gibi talepleri değişiklik izni saymıyor. Açıkça yeni test yazma veya düzeltme istenirse bunlar hâlâ değişiklik. Yedi hedefli kontrol ve 100 modüllük tam test geçti. Yalnız görev dalı güncellendi.
+- **C · Ses dosyası bütünlüğü:** `cdb0a79` gerçek derleme kontrolü boyutu değişmeyen bozukluğu kaçırdı. Dosya adındaki mevcut içerik kodunu doğrulayan yerel aday üç gerçek örneği kabul edip üç bozuk örneği reddetti. İsimli boss/mahzen müzikleri bu pilotun dışında. Tam 397 dosya veya CI sınanmadı; aday gönderilmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
