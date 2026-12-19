@@ -332,7 +332,10 @@ def main():
     if '--single' in sys.argv and '--verify' in sys.argv:
         sys.exit('--single and --verify cannot be combined; --verify does not write output.')
     if '--single' in sys.argv:
-        out = sys.argv[sys.argv.index('--single') + 1]
+        pos = sys.argv.index('--single') + 1
+        if pos >= len(sys.argv) or sys.argv[pos].startswith('-'):
+            sys.exit('--single requires an output path.')
+        out = sys.argv[pos]
         js, html = build(single=True)
         if '--check' in sys.argv:
             check(js)
