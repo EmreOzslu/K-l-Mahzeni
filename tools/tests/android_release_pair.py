@@ -22,6 +22,10 @@ def preflight(apk, aab, root, commit):
         raise ValueError("Paketler aynı oyun dosyası sayısını taşımıyor.")
     result = {"source_commit": commit, "game_files": count_a, "artifacts": {}}
     for kind, file, prior in zip(("apk", "aab"), (apk, aab), before):
+        with ZipFile(file) as archive:
+            corrupt = archive.testzip()
+            if corrupt is not None:
+                raise ValueError(f"{kind.upper()} arşiv üyesi okunamadı: {corrupt}")
         with file.open("rb") as src:
             digest = hashlib.file_digest(src, "sha256").hexdigest()
         after = file.stat()
@@ -43,20 +47,29 @@ def self_test():
             with ZipFile(path, "w") as z:
                 z.writestr(prefix+"index.html", body)
                 z.writestr(prefix+"assets/cue.wav", b"sound")
+                z.writestr("classes.dex" if prefix == "assets/" else "base/dex/classes.dex",
+                           b"non_game_payload_marker")
 
         passed = 0
-        for mode in ("valid", "stale_aab", "stale_apk", "missing_aab", "same_file", "bad_commit", "broken_aab"):
+        for mode in ("valid", "stale_aab", "stale_apk", "missing_aab", "same_file", "bad_commit", "broken_aab", "broken_apk_entry", "broken_aab_entry"):
             packed(apk, "assets/", b"stale!!" if mode == "stale_apk" else b"current")
             packed(aab, "base/assets/", b"stale!!" if mode == "stale_aab" else b"current")
             if mode == "missing_aab":
                 aab.unlink()
             if mode == "broken_aab":
                 aab.write_bytes(b"not an archive")
+            if mode in ("broken_apk_entry", "broken_aab_entry"):
+                victim = apk if mode == "broken_apk_entry" else aab
+                packed_bytes = victim.read_bytes()
+                assert packed_bytes.count(b"non_game_payload_marker") == 1
+                victim.write_bytes(packed_bytes.replace(b"non_game_payload_marker", b"mon_game_payload_marker"))
             try:
                 result = preflight(apk, apk if mode == "same_file" else aab,
                                    d, "short" if mode == "bad_commit" else "a"*40)
-            except (ValueError, OSError, BadZipFile):
+            except (ValueError, OSError, BadZipFile) as error:
                 assert mode != "valid", mode
+                if mode in ("broken_apk_entry", "broken_aab_entry"):
+                    assert "arşiv üyesi okunamadı" in str(error), (mode, str(error))
             else:
                 assert mode == "valid" and result["game_files"] == 2
                 for kind, p in (("apk", apk), ("aab", aab)):
