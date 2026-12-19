@@ -1278,3 +1278,12 @@ for(const [q,numeric] of [
 for(const p of ['Kül Yükü ganimet bonusunu %40 düşür.','Kül Yükü paneli küçülsün mü?','Kül Yükü panelini küçültme.','Envanter paneli %40 saydamlaşsın.']){
  assert.ok(!e.route(p).files.includes('src/js/x/609_social_top.js'),p);
 }
+
+// Foreground recovery is a lifecycle check, not merely a mix check.
+for(const q of ['Oyunu aşağıya alıp yan sekmeye alıp açınca ses gidiyor bunu düzelt.','Arka plandan dönünce müzik kesiliyor bunu düzelt.']){
+ const r=e.route(q);
+ assert.equal(r.files[0],'ops/cloudflare/account/audio-wake.js',q);
+ assert.deepEqual(r.tests.slice(0,2),['ops/cloudflare/account/audio-wake-checks.mjs','ops/cloudflare/test_demo_audio.py'],q);
+ assert.equal(r.flags.publishRequested,false,q);
+}
+for(const q of ['Sekme değişince ses gidiyor mu?','Darbe sesini güçlendir.']) assert.ok(!e.route(q).tests.includes('ops/cloudflare/test_demo_audio.py'),q);

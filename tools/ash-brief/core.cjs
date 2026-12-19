@@ -211,6 +211,7 @@ const AshBrief = (() => {
    const enemyArtEdit=p=>/\bbestiyar\b/.test(p)&&/\b(?:revize et|tasarla|yenile|gorseli lazim|gorselleri lazim)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
    const ashLoadAppearance=p=>/\bkul yuk(?:u|unu) (?:panel\w*|gosterge\w*|rozet\w*)\b/.test(p)&&/\b(?:kucult|kuculsun|buyut|buyusun|saydamlas(?:sin|tir)|seffaflas(?:sin|tir)|opaklik\w*|hizala|yerlestir)\b/.test(p);
    const ashLoadEdit=p=>ashLoadAppearance(p)&&!query.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
+   const audioResumeRequested=safeWrites.some(p=>/\b(?:ses(?:i|ler)?|muzik)\b/.test(p)&&/\b(?:sekme\w*|arka plan\w*|asagiya alip)\b/.test(p)&&/\b(?:gidiyor|kesiliyor|gelmiyor|donmuyor|kayboluyor)\b/.test(p)&&activeEdit.test(p)&&!query.test(p));
    const ashLoadLayoutRequested=safeWrites.some(ashLoadEdit);
    const wantsEdit=p=>ashLoadAppearance(p)?ashLoadEdit(p):activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||stepCadenceEdit(p)||attackResPolicy(p)||enemyArtEdit(p)||(restoreBehavior.test(p)&&!discussing.test(p));
    // Readiness requests are implementation even when phrased as desired behavior.
@@ -275,9 +276,9 @@ const AshBrief = (() => {
    });
    const classPagerPaths=classPagerLayoutRequested?['src/css/99_zz192_sunum.css','src/css/99_zz213_esik.css','src/js/x/210_sunum.js']:[];
    const ashLoadPaths=ashLoadLayoutRequested?['src/js/x/609_social_top.js','src/css/522_slop_gelistirme.css']:[];
-   const priorities=[...files,...ashLoadPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
+   const priorities=[...files,...(audioResumeRequested?['ops/cloudflare/account/audio-wake.js']:[]),...ashLoadPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
-   const tests=uniq([...(ashLoadLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(classPagerLayoutRequested?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
+   const tests=uniq([...(audioResumeRequested?['ops/cloudflare/account/audio-wake-checks.mjs','ops/cloudflare/test_demo_audio.py']:[]),...(ashLoadLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(classPagerLayoutRequested?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
    // A short greeting or pure restriction is context, not the task title.
    // Only promote a later clause already recognized as an actual task.
    const preamble=/^(?:selam|merhaba|hey|kanka|dostum|selam kanka|merhaba kanka|bir sey (?:soracagim|rica edecegim)|bir ricam var|ash engine icin)$/;
