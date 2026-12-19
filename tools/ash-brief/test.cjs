@@ -970,3 +970,21 @@ for(const [p,mode,ids] of [
  assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
  if(p.includes('minimap'))assert.equal(r.matched.find(x=>x.id==='23').protectedOnly,true,p);
 }
+
+// Mobile text overflow needs typography/contrast checks, not a control rewrite.
+for(const [p,changes] of [
+ ['Ayarlar panelinde font taşmalarını gider.',true],
+ ['Mobil HUD’da metin taşmasını önle; minimapı bozma.',true],
+ ['Kuyu panelindeki taşan yazıları sığdır.',true],
+ ['Panelde yazı taşmasını test et, oyuna dokunma.',false],
+ ['“Font taşmasını gider” ne demek?',false],
+]){
+ const r=e.route(p);
+ assert.equal(r.flags.changeRequested,changes,p);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+ if(!p.startsWith('“')){
+  assert.ok(has(r,'30'),p);
+  assert.ok(r.tests.includes('tools/hud.py'),p);
+ }
+ if(p.includes('minimap'))assert.equal(r.matched.find(x=>x.id==='23').protectedOnly,true,p);
+}
