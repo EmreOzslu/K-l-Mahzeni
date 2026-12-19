@@ -531,3 +531,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · 3B Atölye derleme eşitliği:** `3fc8fd1` için [CI](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50489527745) oyun/atölye derleme denetimini geçti. Ayrı salt okunur yeniden oluşturma, saklanan Atölye HTML'sini 749.500, manifesti 399 kod biriminde birebir eşledi. CI'nın kendisi saklanan çıktıları karşılaştırmıyor. Oyun ve Atölye tarayıcıda açılmadı; derleme aracı değiştirilmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 16.45 TRT · Üç hat kontrolü
+
+- **A · Yürüyüş ve dönüş kaynakları:** `9aa4c8d` üzerinde 12 çalışma zamanı modülü incelendi. Şövalyede 12 ayrı hareket kaynağı doğrulandı; aynı koşu kaynağı iki kez sayılmadı, bazı dönüşler kasaba ve kalkanla sınırlı. Cadıda kasaba ve mahzende çalışan 48 anahtarlı yürüyüş ve 44 anahtarlı koşu var; 5 ACCAD geçişi üst gövdeyle sınırlı. Olağan ölüm yolu modeli gizliyor; bu kaynaklarda ayrı ölüm klibi gösterilmedi. Kaynak denetimi, poz/tarayıcı testi değil; dal değişmedi.
+- **B · Ash Brief:** `f5a0378` tabanında hedefe kilitlenme paneli isteği için doğrulama sürüyor. Tam test sonucu gelmeden görev dalına yazılmadı.
+- **C · Yayın belgeleri:** `800f44d` üzerinde 7 belgede 44 yerel bağlantı tarandı, 21 benzersiz hedef sabit committe doğrulandı. Belgelerin kanonik beta adresi `ashbelow-beta…`, beta workflow'unun doğruladığı ve demoya aktardığı adres `kul-mahzeni-beta…`. Bu kaynak farkı, canlı adresin bozuk olduğunu göstermiyor; olası yönlendirme doğrulanmadı ve ayarlar değişmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
