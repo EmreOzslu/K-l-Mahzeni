@@ -523,3 +523,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Mevcut CSS için karşı kontrol:** `3f0d9b1` kayıtlı oyun ve demo HTML'sinden alınan 597.758 ve 555.549 JS kod birimlik CSS bloklarında önceki tırnak/parantez örüntüsü bulunmadı. Mevcut ve aday denetim ikisini de dengeli buldu. Yeni derleme veya CI çalıştırılmadı.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 16.15 TRT · Üç hat kontrolü
+
+- **A · Hareket bankası:** `9aa4c8d` içindeki çalışma zamanı indeksi, kaynak manifesti ve `mocap588.bin` karşılaştırıldı. 200/200 klip kimliği, yuvası, kaynak kodu, süresi ve ağırlığı eşleşti; 4.648 anahtar karedelik ikili pakette aralıklar boşluksuz ve çakışmasız. 134 CMU kesiti 93 kaynaktan, 66 Mesh2Motion kesiti 65 kaynaktan geliyor; ikincisi insan çekimi diye sayılmadı. Bu bankada yürüyüş/koşu yuvası yok; 13 kanal üst gövdeyle sınırlı. Hareketli pelerin ve tarayıcı görüntüsü sınanmadı; oyun dalı değişmedi.
+- **B · Ash Brief:** [`f5a0378`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/f5a03783c9a641b7a83ee7e9af2e958fe2f38efc) envanterdeki 3B karakteri ayrı pozda gösterme isteğini inceleme değil uygulama olarak sınıflandırıyor. Dünya modelini ve minimapı koruma, önce önizleme ve yayın istememe kuralları geçerli. Yedi yeni kontrol ve mevcut 100 modül paketi geçti. Yalnız görev dalı güncellendi.
+- **C · 3B Atölye derleme eşitliği:** `3fc8fd1` için [CI](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50489527745) oyun/atölye derleme denetimini geçti. Ayrı salt okunur yeniden oluşturma, saklanan Atölye HTML'sini 749.500, manifesti 399 kod biriminde birebir eşledi. CI'nın kendisi saklanan çıktıları karşılaştırmıyor. Oyun ve Atölye tarayıcıda açılmadı; derleme aracı değiştirilmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
