@@ -431,3 +431,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Giriş ve Bestiyar varlıkları:** `47fede9` üzerinde GitHub’daki gerçek 18 WebP dosyasının RIFF yapısı, boyutu ve dosya sınırları ile bir SVG logonun kök öğesi doğrulandı. En büyük Bestiyar portresi 219.192 B (sınır 600.000); en büyük giriş varlığı 37.652 B (sınır 100.000). Tam piksel açılımı, tarayıcı ve yayın sınanmadı. Kaynak değişmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 10.15 TRT
+
+- **A · Geçici zemin izleri:** `6ea4561` kaynak testi, dekoratif beyaz mahzen izini .75→.375, darbe izini .85→.425 opaklıkta doğruladı. Darbe izi söndükten sonra kaldırılıyor, kalıcı izin ömrü değişmiyor. İyileştirme izi, şehir, el yapımı katlar, ilgisiz doku ve kapalı ayar etkilenmiyor. Tarayıcı veya fiziksel cihaz testi değil; kod değişmedi.
+- **B · Ash Brief:** [`2b2e7cd`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/2b2e7cd019caccc6c6a41f1010cdd858157793a2) “Bulut kaydı ve eski sekme davranışı aynen kalsın, menü ikonlarını düzelt” isteğinde ikon görevini koruyor, kayıt ve eski sekme davranışını değişiklik kapsamından çıkarıyor. Açık kayıt senkronizasyonu isteği doğru modüle gidiyor. Dört koruma, bir pozitif ve 100 modüllük tam test geçti. Yalnız test dalı güncellendi.
+- **C · Paket dosyası başvuruları:** `b7c37fa` üzerinde demo, beta ve giriş HTML/CSS’i, PWA simgeleri ve demo dönüştürmelerinden 40 statik başvuru, gerçek çıktı yolu eşlemesiyle denetlendi. Eksik hedef yok. Dinamik adresler ve gerçek dağıtım çalıştırılmadı; kod değişmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
