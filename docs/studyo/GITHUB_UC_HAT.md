@@ -471,3 +471,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Web yayın filtresi adayı:** `7636585` tabanlı yerel simülasyonda 21 senaryo geçti. Altı belge/Android değişikliği gereksiz web yayınına gitmezken 15 web veya karma senaryo yayın yolunu korudu. Android ve build workflow’ları ile manuel web tetikleyicisi, yayın/giriş adımları kapsam dışı. Gerçek Actions, büyük diff ve yeniden adlandırma metaverisi sınanmadı. Akış değiştirilmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 12.45 TRT
+
+- **A · Düşman model detayı:** `9aa4c8d` kaynak testinde 10 düşman, mesafeye göre 4 tam/5 sade/1 kapalı duruma ayrıldı. Ayrı parçalı model uzakta 11→8, yaklaşınca 8→11 görünür parçaya döndü; birleşik model değişmedi. Zorlanmış çizim hatasından sonra görünürlük geri geldi, boss gizlenmedi. Taklit sahne testi; fiziksel FPS ölçülmedi.
+- **B · Ash Brief:** [`780c01e`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/780c01e5cf3dbc4ceabd421f28f4111036589023) “Yalnızca kapalı betaya yayınla” ifadesini herkese açık yayın veya ana dal izni saymıyor. Ayrı ve açık bir canlı yayın komutu farklı kalıyor, durdurma talimatı öncelikli. Yedi hedefli kontrol ve tam 100 modül testi geçti. Yalnız görev dalı güncellendi; beta yayını da yapılmadı.
+- **C · Sezon görselleri:** `29fcf35` tabanında gerçek dört dosya (banner, duman, ana çizim, logo; toplam 204.522 B) hem demo hem beta listeleriyle eşleşti. Gerçek gömme kodu her dosyada aynı içeriği üretti; dört ayrı tek bayt bozma kontrolü doğru dosyada durdu. Tam paket veya CDN sınanmadı; kod değişmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
