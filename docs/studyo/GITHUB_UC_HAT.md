@@ -571,3 +571,9 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Android hazırlama ve yayın sırası:** Manifest ve iki gerçek PNG (toplam 9.695 bayt), geçici gerçek klasöre aday kabuk komutuyla kopyalandı; baytlar, manifestin iki hedefi ve sentetik index/alt varlık değişmedi. Gradle veya APK/AAB üretilmedi. Mevcut workflow bakım dalında yayın çalıştırmaz; APK kendi yayını öncesinde, AAB kendi yüklemesi öncesinde doğrulanır fakat APK yeni AAB hazır olmadan değiştirilebilir. Bu iki paket birlikte ve bölünmez yayımlanıyor demek değildir.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık 19.15 TRT · Üç hat kontrolü
+
+- **A · Cadı eşya alma:** `9aa4c8d` üzerindeki ACCAD PickUpBox katmanında sekiz kontrollü vaka geçti. Yerel toplama her vakada bir kez çağrıldı; yalnız başarılı, önden ve tekli elle toplama eğilmeyi başlattı. Hareket 120 ms sönüş başlattı; tekrar durmak katmanı canlandırmadı. Gerçek iskelet çizimi ve fiziksel cihaz denenmedi.
+- **B · Ash Brief:** [30b1c1d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/30b1c1d1e4de268099055e98d960a1ffd5d7d199) boss/bestiyer görseli revizyonlarını mevcut sanat portföyü ve düşman görünümü testine yönlendiriyor; denge/kapı ve salt soru ayrı kaldı. Üç eski hata giderildi, dört olumsuz örnek ve 100 modüllük paket geçti. Oyun görselleri değiştirilmedi.
+- **C · Android tetikleyici kapsamı:** Bakım dalındaki workflow iki doğrulayıcıyı çalıştırıyor ancak testlerin kendi yolları `push.paths` içinde yok. Yalnız bu dosyalara dokunan bir değişiklik, bu workflow ana dala taşınırsa otomatik Android turu başlatmaz. İki kesin yol ekleyen yerel aday altı tetikleme vakasını geçti; 16 APK/AAB içerik birim testi de geçti. Ana dalda aynı yol filtresi var, fakat ana daldaki workflow bu doğrulayıcıları henüz çağırmıyor. Workflow, imza ve yayın değiştirilmedi.
