@@ -391,3 +391,11 @@ Ana dal, GitHub ayarları ve web/APK yayını değiştirilmedi.
 - **C · CI kapsamı:** [Derleme #907](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50439469441) `df008df` üzerinde derleme, regresyon ve belge adımlarını geçti. Bu commit UTF‑8 paketleyicisini içeriyor, ancak `ops/cloudflare/**` tek başına bu CI’ı tetiklemiyor ve bu iş paket üretmiyor. Gerçek paket komutu ana dalın dağıtım işinde; sıradaki adım yayın tetiklemeden ayrı bir kuru paket üretimi. İş akışına ve yayın ayarlarına dokunulmadı.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 07.45 TRT
+
+- **A · Eşya ikonları:** `9aa4c8d` üzerindeki gerçek 556 kaynak işlevi çalıştırıldı. Aynı taban ve seviyede iki farklı kılıç örneği aynı 64 px hücreyi, 100. seviye ise farklı hücreyi aldı. Tanımsız, özel görünümlü veya tip uyuşmazlığı olan eşyaya çizim zorlanmadı; tanımlı ilahi eşyada nadirlik işareti korundu. Manifestteki dört eski dosya boyutu oyun kodunda kullanılmıyor. Kaynak testi; tarayıcı ve fiziksel cihaz testi değil. Değişiklik yapılmadı.
+- **B · Ash Brief:** [`e128ba0`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/e128ba0271822113e2b2f6271df8dae3c6403ce5) “Animasyonu değil, ayak sesini değiştir” isteğini yalnız adım sesi modülüne yönlendiriyor ve animasyonu koruyor. Minimap ve PNG ikonu için de “değil” ayrımı doğrulandı. Üç regresyon, üç kontrol ve 100 modüllü tam yerel test geçti.
+- **C · Demo kuru paket:** `a89e85a` üzerindeki gerçek paketleyici ve dört demo dönüşümü, depodaki demo HTML’i, yedi oyun modülü ve dört varlıkla çalıştı. 857 girdilik manifest yerine beş girdilik alt küme kullanıldı; sekiz çıktı üretildi. Sürüm, demo erişim sınırı ve dört varlığın bayt eşitliği doğrulandı. Dosya içeriği gerçek I/O ile, dizin ve Git envanteri deneme uyarlamasıyla çalıştı. Tam manifest, beta ve canlı dağıtım test edilmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
