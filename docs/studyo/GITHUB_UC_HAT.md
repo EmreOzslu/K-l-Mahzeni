@@ -399,3 +399,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Demo kuru paket:** `a89e85a` üzerindeki gerçek paketleyici ve dört demo dönüşümü, depodaki demo HTML’i, yedi oyun modülü ve dört varlıkla çalıştı. 857 girdilik manifest yerine beş girdilik alt küme kullanıldı; sekiz çıktı üretildi. Sürüm, demo erişim sınırı ve dört varlığın bayt eşitliği doğrulandı. Dosya içeriği gerçek I/O ile, dizin ve Git envanteri deneme uyarlamasıyla çalıştı. Tam manifest, beta ve canlı dağıtım test edilmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 08.15 TRT
+
+- **A · Düşük can uyarısı:** `6ea4561` üzerindeki P087 kaynak işlevi DOM/zamanlayıcı denemesinde çalıştırıldı. %30 altı ve %15 kritik eşiğinde birer uyarı; aynı seviyede tekrar yok, yalnız %40 üstüne çıkınca yeniden hazır. Ölüm yeni uyarı üretmedi, menü mevcut efekti temizledi, azaltılmış hareket sınıfı devreye girdi. Görsel, tarayıcı ve fiziksel cihaz testi değil; değişiklik yok.
+- **B · Ash Brief:** [`1479ad6`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/1479ad64a30c1e427db99e410acce84f134cf5fe) “Ayak seslerini eski haline getir” ve eşdeğer HUD taleplerini inceleme yerine hedefli değişiklik olarak planlıyor; Git reset, ana dal veya yayın işlemi yok. Üç geri alma komutu, bir dosya yönlendirme kontrolü, üç yanlış eşleşme kontrolü ve 100 modüllü tam test geçti.
+- **C · Beta kuru paket:** `c6654588` üzerindeki Python paketleyicisi beta modunda yedi çıktı üretti. İki gerçek karakter GLB'si ve mocap dosyası bayt düzeyinde korundu; 8.051.441 baytlık HTML'e yalnız bir sürüm betiği eklendi. Sürüm SHA'sı ve önbelleksiz başlık doğrulandı. Bu sınırlı denemede gerçek bayt okuma/yazma ve uyarlanmış dizin/Git envanteri kullanıldı; indeks ayrı eklendi. Üretim beta birleştiricisi, giriş ve Worker sınanmadı.
+
+Ana dal ve web/APK yayını değiştirilmedi.
