@@ -447,3 +447,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Android arşivi:** `8ccf807` üzerindeki denetleyici 12 APK/AAB senaryosunu gerçek ZIP akışlarında geçti. Türkçe ad ve doğru dosya tutulurken yanlış kök, farklı Unicode yazımı, eğik çizgi farkı, dizin kayması ve 2 MiB sonrasında aynı uzunlukta bozulma reddedildi. Yayımlanmış paket, imza ve fiziksel cihaz sınanmadı; kod değişmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 11.15 TRT
+
+- **A · Dil tercihi:** `9aa4c8d` üzerinde on kaynak testi geçti. URL tercihi kayıtlı değerden, kayıtlı değer cihaz dilinden önce geliyor; Android köprüsü hata verirse tarayıcı diline dönülüyor. Dil değişikliği diğer URL ayarları ve konumu koruyor. 552 atlas adayının tam derleme/tarayıcı doğrulaması hâlâ açık; bu turda kod değişmedi.
+- **B · Ash Brief:** [`82319b9`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/82319b92a9fa98a50395dc983048973251110bcc) “30 miğfer, 30 silah, 30 zırh, 30 ayakkabı ve 30 eldiven” gibi isteklerde sayıları artık isimleriyle saklıyor. Mitik/ilahi miktarları da ayrılıyor; ekran çözünürlüğü adet diye okunmuyor. Altı yeni istek ve tam 100 modül testi geçti. Yalnız görev dalı güncellendi.
+- **C · Oyun güncellemesi:** `1f3a6f0` üzerindeki gerçek sürüm bildirimi kodu, izole DOM ve saatle dokuz kontrolü geçti. Eşzamanlı olaylar tek istek başlatıyor; yükleme veya pencere açıkken yenilenmiyor, onay sırasında kayıt başlarsa ikinci kontrol yenilemeyi durduruyor, güvenli ana menüde bir kere yeniliyor. “Sonra” seçeneği bu vakada 135 sn erteledi. Uygulama politikası testi; canlı CDN veya fiziksel cihaz sınanmadı.
+
+Ana dal ve web/APK yayını değiştirilmedi.
