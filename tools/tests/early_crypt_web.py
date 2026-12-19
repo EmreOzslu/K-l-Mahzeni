@@ -31,7 +31,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=assets)) as server,
   for original in filter(lambda x:x is not None,[old,fixed]):
    baseline=original is old
    end=original.rfind('})();');page=original[:end]+"window.firstQA=s=>eval(s);"+original[end:]
-   with browser.new_context(viewport={'width':851,'height':393},has_touch=True,is_mobile=True,service_workers='block') as c:
+   with browser.new_context(viewport={'width':851,'height':393},has_touch=True,is_mobile=True,user_agent='Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36',service_workers='block') as c:
     c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) and ('/assets/' not in r.request.url or '/assets/hero/' in r.request.url or '/assets/anim/' in r.request.url or '/assets/artbook/' in r.request.url) else r.abort())
     c.route_web_socket('**/*',lambda _:None)
     p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
@@ -56,7 +56,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=assets)) as server,
      p.wait_for_function("s=>firstQA(s)",arg=expr,polling=80,timeout=timeout)
     floor(1)
     ready("Z.kind==='dungeon'&&Z.floor===1")
-    assert ev("(Z.start.x===2.5||Z.start.x===3.25)&&Z.grid[Math.floor(Z.start.z)*Z.W+Math.floor(Z.start.x)]===0"), ev("({start:Z.start,room:Z.rooms[0],reg:Z.reg9,layout:Z.layout,W:Z.W,ff:Z.ff,noVar:Z.noVar})")
+    assert ev("Z.start.x>=Z.rooms[0].x&&Z.start.x<Z.rooms[0].x+Z.rooms[0].w&&Z.start.z>=Z.rooms[0].y&&Z.start.z<Z.rooms[0].y+Z.rooms[0].h&&Z.grid[Math.floor(Z.start.z)*Z.W+Math.floor(Z.start.x)]===0"), ev("({start:Z.start,room:Z.rooms[0],reg:Z.reg9,layout:Z.layout,W:Z.W,ff:Z.ff,noVar:Z.noVar})")
     assert ev("""(()=>{updateCamera(0,true);camera.updateMatrixWorld();
      const pt=toScreen(P.x,1,P.z);
      const atSpawn=Math.abs(cam.x-P.x)<2&&pt[2]&&pt[0]>0&&pt[0]<VP03.w&&pt[1]>0&&pt[1]<VP03.h&&!blocked(P.x,P.z,.35);
@@ -86,6 +86,6 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=assets)) as server,
      p.wait_for_timeout(370)
      p.locator('#ctx').tap(timeout=8000)
      ready("Z.kind==='dungeon'&&Z.floor===2")
-     assert ev("loadSave()?.maxFloor===2&&(Z.start.x===2.5||Z.start.x===3.25)")
+     assert ev("loadSave()?.maxFloor===2&&Z.grid[Math.floor(Z.start.z)*Z.W+Math.floor(Z.start.x)]===0")
      print('candidate: floor 1, chest survives town, portal touch reaches floor 2',flush=True)
     assert not errors,errors

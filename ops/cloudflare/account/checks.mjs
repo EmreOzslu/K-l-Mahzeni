@@ -34,3 +34,39 @@ assert.equal((await api.pullToGame(0)).conflict,true);
 assert.equal((await api.pushFromGame(0)).rev,1);
 active=admin;await assert.rejects(api.pushFromGame(0),/Account changed/);
 console.log('15 Node checks passed; no live requests or account data');
+
+
+// Two isolated game tabs, same mock account and real Worker/client code.
+// Map implements the D1 revision guard locally; no live account or save is touched.
+active=p;
+const oldStore=new Map();
+const oldTab=await createAccountSaves({fetchFn:(path,init)=>req(path,p,init),keyForSlot:i=>'slot-'+i,
+ storage:{getItem:k=>oldStore.get(k)??null,setItem:(k,v)=>oldStore.set(k,v),removeItem:k=>oldStore.delete(k)}});
+assert.equal(oldTab.accountId,api.accountId);
+const cloud=()=>api.load(0);
+let optimisticCases=0;
+for(let i=0;i<128;i++){
+ const snapshotA=await cloud(),snapshotB=await oldTab.load(0);
+ assert.deepEqual(snapshotA,snapshotB);
+ // Distinct payloads identify exactly which compare-and-swap won.
+ const changes=[JSON.stringify({lvl:5+i,from:'A'}),JSON.stringify({lvl:5+i,from:'B'})];
+ const writers=[api,oldTab];
+ const order=i%2?[1,0]:[0,1];
+ const results=await Promise.allSettled(order.map(k=>writers[k].push(0,snapshotA.rev,changes[k])));
+ assert.equal(results.filter(x=>x.status==='fulfilled').length,1);
+ const winner=results.findIndex(x=>x.status==='fulfilled');
+ const accepted=changes[order[winner]],rev=snapshotA.rev+1;
+ assert.equal(results[winner].value.rev,rev);
+ assert.equal(results[1-winner].reason.status,409);
+ assert.deepEqual(await cloud(),{rev,data:accepted});
+ assert.equal((await put(p,snapshotA.rev,snapshotB.data)).status,409);
+ assert.deepEqual(await cloud(),{rev,data:accepted});
+ optimisticCases++;
+ if(i%4===0){
+   assert.equal((await api.push(0,rev,null)).rev,rev+1);
+   await assert.rejects(oldTab.push(0,rev,accepted),e=>e.status===409);
+   assert.deepEqual(await oldTab.load(0),{rev:rev+1,data:null});
+   optimisticCases++;
+ }
+}
+console.log(optimisticCases+' local concurrent-write, stale-replay and deletion checks passed.');

@@ -45,7 +45,7 @@ function koStart632(o){o=o||{};if(KO632.on)return false;if(typeof MODE==='undefi
  koGpuInit632();if(K.gpu.ok){const f=render;const g=function(){const G=K.gpu,gl=G.gl;let q=null;try{q=gl.createQuery();gl.beginQuery(G.ext.TIME_ELAPSED_EXT,q);}catch(e){q=null;}
    try{return f.apply(this,arguments);}finally{if(q){try{gl.endQuery(G.ext.TIME_ELAPSED_EXT);G.q.push({q,i:K.i});}catch(e){}}}};g.__ko632=1;K.orig.push(['render',f,g]);try{eval('render=g');}catch(e){}}
  /* kare: en dış sarmalayıcı (tüm diğer loop katmanlarından sonra kurulur, ölçüm bitince söküler) */
- {const f=loop;const g=function(now){const a=koNow632();const r=f.apply(this,arguments);const b=koNow632();koFrame632(now,a,b);return r;};g.__ko632=1;K.orig.push(['loop',f,g]);try{eval('loop=g');}catch(e){}}
+ {const f=loop;const g=function(now){const C=K.cur;C.lg=C.pr=C.dm=C.rd=C.r=0;const a=koNow632();const r=f.apply(this,arguments);const b=koNow632();koFrame632(now,a,b);return r;};g.__ko632=1;K.orig.push(['loop',f,g]);try{eval('loop=g');}catch(e){}}
  /* bölge kurulumları (P108) */
  for(const n of ['enterFloor','goTown','switchZone']){let f;try{f=eval(n);}catch(e){continue;}if(typeof f!=='function')continue;
   const g=function(){const t=koNow632();const outer=!K.zoneOpen;if(outer)K.zoneOpen={fn:n,t,setup:0,first:null,ten:[],arg:typeof arguments[0]==='number'?arguments[0]:null};
