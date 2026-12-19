@@ -463,3 +463,11 @@ Ana dal ve web/APK yayını değiştirilmedi.
 - **C · Yayın tetikleyicileri:** `237606d` üzerindeki üç gerçek workflow filtresi 11 senaryoda karşılaştırıldı. Ana dalda yalnız web yayın belgesi, Android test dosyası veya Gradle değişirse dahi web yayın akışı tetiklenmeye uygun; iş koşulları ve onaylar ayrıca geçerli. Rapor ya da README değişikliği tek başına web akışını tetiklemiyor. Öneri: web dağıtım filtresini daraltmak, doğrulama ve yayını ayırmak. İş akışı çalıştırılmadı veya değiştirilmedi.
 
 Ana dal ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 12.15 TRT
+
+- **A · Yükleme kartı:** `9aa4c8d` üzerindeki gerçek geçiş kodunda isteğe bağlı görsel gelmezse geçiş devam etti, önceki bölgeden geç gelen görsel yeni kartı değiştirmedi. Kart boyunca hasar durdu, kapanınca devam etti. Bir bölge tek kez işlendi. Deterministik zamanlayıcı/DOM testi; gerçek GPU veya cihaz hızı ölçümü değil.
+- **B · Ash Brief:** [`a570346`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/a570346c3449ae0d70131824eecbac1742ca1101) “Nihai sonucu önce ver ardından ana dala al ve canlıya yayınla” talebinde virgül olmasa da sonucu yayından önce vermeyi işaretliyor; mevcut yayın izni ve veto yorumunu değiştirmiyor. Sekiz yeni sıra/sınır kontrolü ve tam 100 modül testi geçti. Yalnız görev dalı güncellendi.
+- **C · Web yayın filtresi adayı:** `7636585` tabanlı yerel simülasyonda 21 senaryo geçti. Altı belge/Android değişikliği gereksiz web yayınına gitmezken 15 web veya karma senaryo yayın yolunu korudu. Android ve build workflow’ları ile manuel web tetikleyicisi, yayın/giriş adımları kapsam dışı. Gerçek Actions, büyük diff ve yeniden adlandırma metaverisi sınanmadı. Akış değiştirilmedi.
+
+Ana dal ve web/APK yayını değiştirilmedi.
