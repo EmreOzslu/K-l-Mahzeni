@@ -1041,3 +1041,22 @@ for(const q of [
  'Envanterde 3B görseli incele, temsili bir duruş gibi mi duruyor?',
 ])assert.equal(e.route(q).flags.changeRequested,false,q);
 assert.equal(e.route('Önce envanterdeki 3B portreyi göster, sonra ayrı duruşta olsun.').flags.reviewFirst,true);
+
+// Enemy target cards belong to the lock-on HUD, not creature art or balance.
+for(const q of [
+ 'Düşmana kitlendiğinde mobların paneli sağda saçma sapan bir karede gözüküyor onu düzelt.',
+ 'Mobların paneli sağda saçma sapan bir karede gözüküyor onu düzelt.',
+ 'Kilitli düşman kartını daha okunur yap; minimapı, sosyal ve kademe düğmelerini koru. Canlıya yayınlama.',
+]){
+ const r=e.route(q);
+ assert.equal(r.mode,'uygulama',q);
+ assert.deepEqual(r.files.slice(0,2),['src/js/arayuz/09b_hud.js','ops/cloudflare/account/target-resistance.mjs'],q);
+ assert.ok(r.tests.includes('tools/hud.py'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('minimap'))assert.equal(r.matched.find(x=>x.id==='23')?.protectedOnly,true,q);
+}
+for(const q of [
+ 'Düşman modelini büyüt, HUD’a dokunma.',
+ 'Düşmana kitlendiğinde hareket kilitleniyor, düşmanın temel direncini düzelt.',
+ 'Hedef paneline dokunma, ayarlar panelini düzelt.',
+])assert.ok(!e.route(q).files.includes('ops/cloudflare/account/target-resistance.mjs'),q);
