@@ -12,7 +12,7 @@ root, out, allow=map(Path,(root,out,allow))
 assert kind in {'demo','beta'} and re.fullmatch('[a-f0-9]{40}',release)
 assert not out.exists(), 'Output directory must be fresh'
 tracked=set(subprocess.check_output(['git','-C',str(root),'ls-files','-z']).decode().split('\0'))
-rows=allow.read_text().splitlines()
+rows=allow.read_text(encoding='utf-8').splitlines()
 entry='demo/index.html' if kind=='demo' else 'index.html'
 if entry not in rows:
  raise ValueError(f'{kind}: required entry missing from allowlist: {entry}')
@@ -33,7 +33,7 @@ for name in rows:
  dest=out/('index.html' if name=='demo/index.html' else name);dest.parent.mkdir(parents=True,exist_ok=True)
  shutil.copyfile(source,dest)
 main=out/'index.html'
-page=main.read_text()
+page=main.read_text(encoding='utf-8')
 if kind=='demo':
  assert 'const KM2D=' in page and 'd2v1:' in page, 'Demo gating marker missing'
  page=page.replace('<base href="/K-l-Mahzeni/">','<base href="/">')
@@ -57,7 +57,7 @@ if kind=='demo':
  page=apply_demo_audio(page,audio.read_text(encoding='utf-8'))
 
 assert page.count('</body>')==1
-main.write_text(page.replace('</body>',f'<script defer src="/km-version.js" data-release="{release}"></script>\n</body>'))
+main.write_text(page.replace('</body>',f'<script defer src="/km-version.js" data-release="{release}"></script>\n</body>'),encoding='utf-8')
 shutil.copyfile(Path(__file__).with_name('km-version.js'),out/'km-version.js')
-(out/'version.json').write_text(json.dumps({'release':release})+'\n')
-(out/'_headers').write_text('/version.json\n  Cache-Control: no-store\n/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n')
+(out/'version.json').write_text(json.dumps({'release':release})+'\n',encoding='utf-8')
+(out/'_headers').write_text('/version.json\n  Cache-Control: no-store\n/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n',encoding='utf-8')
