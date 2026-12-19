@@ -75272,7 +75272,7 @@ window.__s628.darbe=()=>{const L=[];const at=(tb,k,boss)=>{const d=tb[k];if(!d||
  şövalye bağdaşta gövde 2–5 cm havada, başlangıç zırhının eteği (pelvise bağlı) 30 cm zeminin altında; cadı diz çökme→bağdaş
  harmanında cübbe/diz 10 cm gömülü. Klipler değişmez (457 ve aracı dokunulmaz). İki parça:
  1) Gövde teması: oturuş boyunca gövde+ayakkabı derisinin en alt noktası CPU'da seyrek örnekle ölçülür; ayaktaki temas düzeyinin
-    üstünde kalıyorsa iskelet indirilir (en çok 12 cm). Diz çökme→bağdaş harmanında bacak ve ayak birlikte 30–40 cm zemine giriyordu:
+    üstünde kalıyorsa iskelet indirilir (en çok 12 cm; harmanda bacaklar önce katlandığı için 35 cm). Diz çökme→bağdaş harmanında bacak ve ayak birlikte 30–40 cm zemine giriyordu:
     ayak da temasın altındaysa kaldırılır (en çok 40 cm, ayak temasın 2 cm üstünü geçmez). Yumuşatılır. K.s konumu her karede 170'te kalçadan yeniden kurulduğu için birikmez.
  2) Yere serilme: dinlenirken oyuncu malzemelerinde dünya y'si zeminin altına inen tepe noktaları zeminin 6 mm üstüne yatırılır
     (etek/cübbe yere serilir, diz zemine değer, zeminin altına giren parça görünmez kesilmez). Gölge derinliği değişmez.
@@ -75318,7 +75318,7 @@ if(typeof DIN457!=='undefined'){
    if(DZ628.c0==null)DZ628.c0=-.04;
    if((DZ628.k++%3)===0){const m=dzAlt628(K.s);if(m){const c=g+DZ628.c0;let h=c-m.gv;
      /* kaldırma yalnız ayak da temasın altındaysa (diz çökme→bağdaş harmanı); cübbe/etek tek başına aşağıdaysa kaldırılmaz, yere serilir */
-     if(h>0)h=Math.min(h,Math.max(0,c+.02-m.ay));DZ628.hedef=Math.max(-.12,Math.min(.4,h));DZ628.n++;}}
+     if(h>0)h=Math.min(h,Math.max(0,c+.02-m.ay));const alt=this.st!==2&&this.ph>this.A&&this.ph<this.A+this.B?-.35:-.12;DZ628.hedef=Math.max(alt,Math.min(.4,h));DZ628.n++;}}
    DZ628.dy+=(DZ628.hedef-DZ628.dy)*.5;const a=DZ628.dy*this.w;
    if(Math.abs(a)>1e-4){dzYaz628(K,a);DZ628.ap=a;}
    DZ628.u.y.value=g+.006;DZ628.u.on.value=this.w>0?1:0;
