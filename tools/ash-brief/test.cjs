@@ -1190,3 +1190,21 @@ for(const q of [
  'Mahzende menü düğmesi yanlış yerde, düzelt.',
 ])assert.ok(!has(e.route(q),'36'),q);
 assert.equal(e.route('Mahzen kapısı yanlış yerde kapanıyor mu?').flags.changeRequested,false);
+
+// Staff charging is implemented as casting while preserving combat controls.
+for(const q of [
+ 'Şu asası sopayla vuruyormuş gibi duruyor. Mobilde basılı tutunca şarj olsun ve ateş etsin.',
+ 'Cadının asası sopayla vuruyor gibi; basılı tutunca şarj olup ateş etsin. Kombat tuşlarına dokunma.',
+ 'Asası şarj biriktirip ateş etsin, buton düzenini koru. Canlıya yayınlama.',
+]){
+ const r=e.route(q);assert.equal(r.mode,'uygulama',q);
+ assert.ok(has(r,'31'),q);
+ assert.ok(r.tests.includes('tools/tests/staff_hold_smoke.cjs'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ if(q.includes('dokunma'))assert.ok(r.guards.includes('Kombat tuşlarına dokunma'),q);
+}
+for(const q of [
+ 'Asası basılı tutunca şarj olsun ve ateş etsin mi?',
+ 'Mobilde basılı tutunca şarj olsun ve ateş etsin.',
+ 'Asası basılı tutunca şarj oluyor mu? Test et; koda dokunma.',
+])assert.equal(e.route(q).flags.changeRequested,false,q);
