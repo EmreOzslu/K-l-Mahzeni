@@ -320,6 +320,41 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         p.wait_for_timeout(400)
                         if k in ('fiz', 'hiz', 'mana'): emit(f'sovalye_c_{mod}_{k}', p.screenshot(type='png', timeout=90000))
                 ev("closePanel();true")
+            if ONLY and 'r' in ONLY.split(','):  # P077 taban: Dinlenme Taşı diz çökme -> bağdaş, kemik ve deri yüksekliği (zemine göre)
+                ev("window.__r77={K:null};const d0=DIN457.draw;DIN457.draw=function(K,r){__r77.K=K;__r77.r=r;return d0.apply(this,arguments)};playerDie=function(){P.hp=Math.max(1,P.hp)};true")
+                kat = None
+                for f in (2, 3, 4, 5, 6, 7, 8, 9):
+                    ev(f"enterFloor({f},{SEED});true"); ready(f"Z.kind==='dungeon'&&Z.floor==={f}", 40000); p.wait_for_timeout(800)
+                    if ev("DIN457.camps(Z).length>0"): kat = f; break
+                print('@@R77', cls, 'kat', kat, flush=True)
+                if kat:
+                    st = ev("(()=>{const s=DIN457.camps(Z)[0];return [s.x,s.y,!!s.corner]})()")
+                    ev(f"P.ifr=1e9;for(const e of Z.enemies||[]){{e.x=P.x+400;e.z=P.z+400;e.stun=1e9}};P.x={st[0]}+1.3;P.z={st[1]}+.9;true"); p.wait_for_timeout(900)
+                    OLC = """(()=>{const V=THREE.Vector3;const K=__r77.K||P.rig.K||null,r=P.rig;const o={st:DIN457.st,ph:+(DIN457.ph||0).toFixed(2),w:+(DIN457.w||0).toFixed(2)};
+                      let Ks=K&&K.s;if(!Ks){r.root.traverse(m=>{if(!Ks&&m.isSkinnedMesh)Ks=m.parent;});}if(!Ks)return o;
+                      const g=r.root.getWorldPosition(new V()).y;Ks.updateMatrixWorld(true);
+                      const B=K&&K.din457,names=DIN457_DATA.bones;
+                      if(B&&B.length)for(const n of ['pelvis','calf_l','calf_r','foot_l','foot_r','ball_l','ball_r']){const b=B[names.indexOf(n)];o[n]=+(b.getWorldPosition(new V()).y-g).toFixed(3);}
+                      let mn=1e9,mnb='',n=0;Ks.traverse(m=>{if(!m.isSkinnedMesh||!m.visible)return;const pos=m.geometry.attributes.position,v=new V(),si=m.geometry.attributes.skinIndex,sw=m.geometry.attributes.skinWeight;const step=Math.max(1,Math.floor(pos.count/3000));
+                       for(let i=0;i<pos.count;i+=step){v.fromBufferAttribute(pos,i);m.boneTransform(i,v);v.applyMatrix4(m.matrixWorld);n++;if(v.y<mn){mn=v.y;let bi=0,bw=0;for(let k=0;k<4;k++){const w=sw.getComponent(i,k);if(w>bw){bw=w;bi=si.getComponent(i,k);}}mnb=(m.skeleton.bones[bi]||{}).name||'';}}});
+                      o.min=+(mn-g).toFixed(3);o.minKemik=mnb;o.n=n;return o;})()"""
+                    print('@@R77', cls, 'ayakta', json.dumps(ev(OLC)), flush=True)
+                    ok = ev("DIN457.sit();DIN457.st")
+                    print('@@R77', cls, 'oturdu', ok, flush=True)
+                    t0 = ev("performance.now()"); seri = []
+                    for hedef in (150, 350, 550, 750, 950, 1150, 1350, 1550, 1800, 2400, 3200):
+                        dt = hedef - (ev("performance.now()") - t0)
+                        if dt > 0: p.wait_for_timeout(dt)
+                        o = ev(OLC); o['t'] = hedef; seri.append(o)
+                        if hedef in (550, 1350, 3200):
+                            ev("updateCamera(0,true);drawRest628();true"); emit(f'{cls}_r77_{hedef}', p.screenshot(type='png', timeout=90000))
+                    for o in seri: print('@@R77', cls, 'otur', json.dumps(o), flush=True)
+                    ev("DIN457.rise(false);true"); t0 = ev("performance.now()")
+                    for hedef in (200, 500, 800, 1100, 1500):
+                        dt = hedef - (ev("performance.now()") - t0)
+                        if dt > 0: p.wait_for_timeout(dt)
+                        o = ev(OLC); o['t'] = hedef; print('@@R77', cls, 'kalk', json.dumps(o), flush=True)
+                        if hedef == 500: ev("updateCamera(0,true);drawRest628();true"); emit(f'{cls}_r77_kalk500', p.screenshot(type='png', timeout=90000))
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
