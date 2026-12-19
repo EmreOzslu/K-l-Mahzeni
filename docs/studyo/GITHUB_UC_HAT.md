@@ -383,3 +383,11 @@ Ana dal, GitHub ayarları ve web/APK yayını değiştirilmedi.
 - **C · Paketleme ve CI:** [`ce7c7a9`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ce7c7a92f02660aedbd18cc8824a6e331093f3b5) manifesti, giriş HTML’ini ve sürüm çıktısını açıkça UTF‑8 işler. ASCII ortamında önceki okuma/yazma hataları tekrarlandı; aday gerçek Python dosya işlemlerinin beşini geçerek Türkçe dosya adını ve başlığı korudu. [Derleme #906](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50436749784), önceki paketleyici düzeltmesini içeren ve arada yalnız rapor dosyası değişen `cf52fd5` üstünde geçti; bu, yeni `ce7c7a9` veya gerçek paket/yayın çalışması değil.
 
 Ana dal, GitHub ayarları ve web/APK yayını değiştirilmedi.
+
+## 19 Aralık • 07.15 TRT
+
+- **A · Eşya kıyası:** `6ea4561` kaynaklarından P084’ün Türkçe/İngilizce özet görünümü ve tam tablosu karşılaştırıldı. +1,49 hasar ve +3,20 ateş direnci her ikisinde de aynı yuvarlanıyor; eşikler ve basamak kuralları eşleşiyor. Ayrıntılı tabloda istatistik türleri ve saldırı/büyü için göreli yüzde bulunuyor. Yeni bir regresyon doğrulanmadı, değişiklik yapılmadı. Kaynak işlev testi; tarayıcı ve cihaz testi değil.
+- **B · Ash Brief:** [`f4d91eb`](https://github.com/EmreOzslu/K-l-Mahzeni/commit/f4d91eb4069016c612e6f0f94cee9672ad621e98) “Önce raporu hazırla, ben görmeden dokunma”, “önce rapor, sonra canlıya al” ve ana dal öncesi rapor şartını koruyor; “Rapor hazır. Şimdi canlıya al.” gibi açık talebi engellemiyor. Dört hata senaryosu, iki olumlu kontrol ve tam yerel test geçti; 100 modül korunuyor.
+- **C · CI kapsamı:** [Derleme #907](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50439469441) `df008df` üzerinde derleme, regresyon ve belge adımlarını geçti. Bu commit UTF‑8 paketleyicisini içeriyor, ancak `ops/cloudflare/**` tek başına bu CI’ı tetiklemiyor ve bu iş paket üretmiyor. Gerçek paket komutu ana dalın dağıtım işinde; sıradaki adım yayın tetiklemeden ayrı bir kuru paket üretimi. İş akışına ve yayın ayarlarına dokunulmadı.
+
+Ana dal ve web/APK yayını değiştirilmedi.
