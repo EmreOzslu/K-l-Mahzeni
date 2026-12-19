@@ -177,3 +177,7 @@ Her iki biçim de baytları eşit döndürdü. Yeniden açılan iki GLB'nin Thre
 | Cadı | 3.147.832 → 2.329.757 B | 16,7 → 21,1 ms | 111,0 → 116,2 ms | 7 çizim, 32.000 üçgen, 53 kemik |
 
 12/12 yazılım WebGL çizimi hatasız; çözülmüş bayt sayısı, çizim, üçgen ve kemik sayıları değişmedi. Yerel gecikmeler tek kısa deneme; parse farkı gzip maliyetinin kanıtı değil (parse sayaçları ağ/HTTP çözümü bittikten sonra başlıyor). **Karar:** Ölçüm betiği kabul, yeni çözücü/varlık yayını yok. Oyundaki ilk istek zinciri ve gerçek cihaz ayrı doğrulanmalı.
+
+## 19 Aralık 05.45 · Kategori ikonunda tek ağ kurtarması
+
+Tam oyun paketi değil, gerçek 552 ikon işlevi ve mevcut CSS/PNG ile çalıştırılan 390 px dokunmatik Chromium kabulü: `python3 tools/perf101/category_retry_web.py <kaynak-dizini> <chromium>`. `3264e1b` ilk 503'ten sonra aynı portreyi bir daha istemedi. Aday, bir sonraki görünür çizimde 1,5 saniyelik beklemeden sonra en çok bir kez dener; zamanlayıcıyla kendi kendine istek yok. Sağlıklı yüklemede 1, geçici 503 / yinelenen 503 halinde en çok 2 istek. Yanlış ölçülü görselde eski ikon kalır; tanımsız eşya alt türünü açığa çıkarmaz ve yuva ölçüsü aynı. Dört senaryo geçti. Varlık, lisans veya tam oyun sürümü değişmedi; fiziksel cihaz ve canlı dağıtım test edilmedi.
