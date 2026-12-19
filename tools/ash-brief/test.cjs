@@ -827,3 +827,22 @@ for(const [p,activeIds,protectedIds] of [
  assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
 }
 assert.ok(!has(e.route('Kumandalı oyuncak tasarımı için bilgi ver.'),'15'));
+
+// Turkish possessive/plural saves remain protected during unrelated edits.
+for(const [p,also] of [
+ ['Bulut kayıtlarını koru, envanter ikonlarını güzelleştir.',null],
+ ['Bulut kaydı ve eski sekme davranışı aynen kalsın, menü ikonlarını düzelt.','62'],
+ ['Sunucudaki kayıtlar olduğu gibi kalsın; HUD’u küçült.',null],
+ ['Bulut kaydına dokunma, ikonları güncelle.',null],
+]){
+ const r=e.route(p);
+ assert.equal(r.mode,'uygulama',p);
+ assert.equal(r.matched.find(m=>m.id==='61')?.protectedOnly,true,p);
+ if(also)assert.equal(r.matched.find(m=>m.id===also)?.protectedOnly,true,p);
+ assert.ok(r.guards.length,p);
+ assert.ok(!r.files.some(f=>f.startsWith('ops/cloudflare/account/')),p);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],p);
+}
+const changedSave=e.route('Bulut kayıtlarının senkronunu düzelt.');
+assert.equal(changedSave.matched.find(m=>m.id==='61')?.protectedOnly,false);
+assert.ok(changedSave.files.includes('ops/cloudflare/account/saves.mjs'));
