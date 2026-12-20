@@ -3,6 +3,14 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 21 Aralık 01.45 TRT · Parıltı, yazı taşması ve yayın paketi
+
+- **A · Cadı parıltısı:** [9b61364](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9b61364f6fc0738bfc62ece623c5a7e32464b670), gerçek r147 ile 12 poz, ışık ve açı karşılaştırması. Aynı boyutta 2K kontrolünde piksel farkı sıfır. 1K WebP 13.904→5.418 bayt, ancak görünür kenarlarda en kötü RMS 32,60 (8 bit); yalnız ölçekleme de fark üretti. Aday reddedildi; 2K dokusu korundu. Fiziksel cihaz veya FPS ölçülmedi. Tekrar: `mocap_skin455.cjs --browser-emissive-1k`.
+- **B · Ash Brief:** [6427953](https://github.com/EmreOzslu/K-l-Mahzeni/commit/6427953f3e734553af934769d8fc530ca9571ae0), “Ayarlar panelindeki yazılar taşıyor, çöz” gibi işlem isteklerini CSS düzenine yönlendiriyor; salt metin taşmasında girdi işleyicilerini ve yayın niyetini eklemiyor. Sekiz yeni vaka ve 100 modüllük Node paketi geçti.
+- **C · Yayın paketi:** [b386282](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b386282279af87a0dbcd908d7fdee2005358ddd3) hatalı HTML yüzünden yarım çıktı klasörü bırakılmasını engelliyor. Yerel komutla eski hata, temiz geri alma ve aynı hedefe başarılı tekrar doğrulandı. Gerçek dağıtım, gerçek imza ve tam demo üretimi yapılmadı.
+
+Ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 00.45 TRT · Doku yükü, eski düzen istekleri ve bozuk Android arşivi
 
 - **A · Doku envanteri:** [e99f9e7](https://github.com/EmreOzslu/K-l-Mahzeni/commit/e99f9e7206f8d11f99fc85240cdd6efae6123cf8) gerçek modellerde dokuz benzersiz WebP ve Chromium yazılımsal WebGL2’de 5 Şövalye / 4 Cadı renk-veri dokusu doğruladı. Boyut ve format üzerinden azalan çözünürlük katmanları dahil hesaplanan yük 100.663.292 / 89.478.480 bayt; fiziksel GPU belleği veya FPS ölçümü değil. Cadı 2K parıltı dokusu aktarımda yalnız 13.904 bayt, açılmış mip yükü yaklaşık 22,4 MB. `mocap_skin455.cjs --browser-texture-inventory`; sonraki adım 1K sürümün parıltı ve kenar görünümünü karşılaştırmak. Dosyalar değişmedi.
