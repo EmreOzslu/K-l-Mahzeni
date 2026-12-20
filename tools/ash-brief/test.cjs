@@ -1577,3 +1577,21 @@ for(const [q,change] of [
  if(change){assert.equal(r.mode,'uygulama',q);assert.equal(r.files[0],'src/css',q);assert.ok(!r.files.includes('src/js/arayuz/79_input.js'),q);}
 }
 console.log('Oyun arayüzünde metin taşması: 8 vaka geçti.');
+
+for(const [q,change] of [
+ ["Gereksizleri sat paneli kapanmıyor, bunu çöz.",true],
+ ["Gereksizi sat onayı açık kalmasın.",true],
+ ["3B karaktere tıklayınca envanter kapanmasın.",true],
+ ["Envanterde 3B karaktere tıklayınca panel kapanıyor, çöz.",true],
+ ["Gereksizleri sat paneli kapanmıyor mu?",false],
+ ["Envanterde 3B karaktere tıklayınca önizleme kapanmasın mı?",false],
+ ["Dış cephe paneli açık kalsın.",false],
+ ["Sadece not düş: gereksizleri sat paneli kapanmasın.",false],
+]){
+ const r=e.route(q);
+ assert.equal(r.flags.changeRequested,change,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+ if(change){ assert.equal(r.mode,'uygulama',q); assert.equal(r.files[0],'src/js/arayuz/99zzzzz_inv14.js',q);assert.ok(r.tests.includes('tools/tests/inv_a7_web.py'),q); }
+}
+console.log('Envanter paneli açma-kapama: 8 vaka geçti.');
