@@ -99,7 +99,7 @@ function koReport632(){const K=KO632,n=Math.min(K.i,K.N),bounds=K.stages.length?
   girdi:{ornek:K.inp,reddedilen:K.inpRej,kabul:koStats632(K.inp.map(x=>x.kabul)),sunum:koStats632(K.inp.map(x=>x.sunum))},
   ses:{cozulen:K.aud.n,ms:koStats632(K.aud.ms),eszamanliTepe:K.aud.peak}};}
 function koCsv632(){const K=KO632,n=Math.min(K.i,K.N),names=K.stages.map(s=>s.name);const L=['kare,asama,aralik_ms,islemci_ms,mantik_ms,hazirlik_ms,dom_ms,cizim_ms,gpu_ms'];
- for(let i=0;i<n;i++){const s=K.st[i]?names[K.st[i]-1]:(K.stage||'');L.push([i,s,K.dt[i].toFixed(3),K.cpu[i].toFixed(3),K.lg[i].toFixed(3),K.pr[i].toFixed(3),K.dm[i].toFixed(3),K.rd[i].toFixed(3),K.gp[i]?K.gp[i].toFixed(3):''].join(','));}
+ for(let i=0;i<n;i++){const name=K.st[i]?(names[K.st[i]-1]||''):'';const s=/[",\r\n]/.test(name)?'"'+name.replace(/"/g,'""')+'"':name;L.push([i,s,K.dt[i].toFixed(3),K.cpu[i].toFixed(3),K.lg[i].toFixed(3),K.pr[i].toFixed(3),K.dm[i].toFixed(3),K.rd[i].toFixed(3),K.gp[i]?K.gp[i].toFixed(3):''].join(','));}
  return L.join('\n');}
 window.KO632={get on(){return KO632.on;},start:koStart632,stop:koStop632,stage:koStage632,csv:koCsv632,report:koReport632,pct:koPct632,stats:koStats632,miss:koMiss632,redact:koRedact632};
 /* ?kare: oyuna girince 15 sn ölç, CSV + JSON indir (yalnız bu cihazda, gönderim yok) */
