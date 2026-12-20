@@ -32,13 +32,14 @@ for page in pages:
     print(json.dumps(page,indent=2))
 """
 FAKE_KEYTOOL = """#!/bin/sh
+printf '%s\\n' called >> keytool.log
 [ "$1" = '-list' ] && [ "$KM_KS_PASS" = fixture-pass ] && [ "$(cat android/km.keystore)" = fixture-key ]
 """
 RELEASE={"id":71,"draft":True,"tag_name":"km-signing-key","name":"km-signing"}
 KEY={"id":81,"name":"km.keystore"}
 PASSWORD={"id":82,"name":"ks.txt"}
 class SigningLookup(unittest.TestCase):
-    def run_step(self, releases, assets, password="fixture-pass", fail_list=False, fail_download=""):
+    def run_step(self, releases, assets, password="fixture-pass", fail_list=False, fail_download="", inspect_keytool=False):
         with tempfile.TemporaryDirectory() as p:
             root=Path(p)
             (root/"android").mkdir()
@@ -52,7 +53,8 @@ class SigningLookup(unittest.TestCase):
                      GITHUB_ENV=str(root/"github_env"),MOCK_RELEASES=json.dumps(releases),
                      MOCK_ASSETS=json.dumps(assets),MOCK_PASSWORD=password,FAIL_LIST="1" if fail_list else "0", FAIL_DOWNLOAD=fail_download)
             result=subprocess.run(["bash","-c",step()],cwd=root,env=env,capture_output=True,text=True)
-            return result.returncode,(root/"download.log").exists(),(root/"github_env").exists()
+            status = result.returncode,(root/"download.log").exists(),(root/"github_env").exists()
+            return (*status, (root/"keytool.log").exists()) if inspect_keytool else status
     def test_paged_exact_names(self):
         self.assertEqual(self.run_step([[dict(RELEASE, draft=False)],[RELEASE]],
                          [[dict(KEY,name="km.keystore.old")],[KEY],[PASSWORD]]),(0,True,True))
@@ -80,10 +82,15 @@ class SigningLookup(unittest.TestCase):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],password=""),(1,True,False))
 
     def test_multiline_or_carriage_return_password_is_not_exported(self):
-        for suffix in ("\\nshadow=fixture", "\\rshadow=fixture"):
+        for suffix in ("\nshadow=fixture", "\rshadow=fixture"):
             with self.subTest(suffix=repr(suffix)):
                 self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],
-                                              password="fixture-pass"+suffix),(1,True,False))
+                                              password="fixture-pass"+suffix,
+                                              inspect_keytool=True),(1,True,False,False))
+
+    def test_single_file_ending_lf_is_accepted(self):
+        self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],password="fixture-pass\n",
+                                      inspect_keytool=True),(0,True,True,True))
 
     def test_release_name_and_tag_must_both_match(self):
         decoys=[dict(RELEASE,name="other"),dict(RELEASE,tag_name="other")]
