@@ -80,7 +80,34 @@ def self_test() -> None:
                     assert expected and expected in str(error), (expected, str(error))
                 else:
                     assert expected is None and result == 2, (expected, result)
-        print(f"{len(cases)*2} APK/AAB içerik testi geçti.")
+        # The previous fixtures all fit in the first comparison block. Exercise
+        # a nested path and a same-size mutation after two complete blocks.
+        nested = base / "assets" / "sahne" / "ışık.bin"
+        nested.parent.mkdir()
+        payload = b"0123456789abcdef" * (128 * 1024) + b"son!"
+        nested.write_bytes(payload)
+        nested_member = "assets/assets/sahne/ışık.bin"
+        for is_aab in (False, True):
+            prefix = "base/" if is_aab else ""
+            for mode in ("match", "tail", "wrong_prefix"):
+                with ZipFile(apk, "w") as archive:
+                    for name, value in game:
+                        archive.writestr(prefix + name, value)
+                    if mode != "wrong_prefix":
+                        name = prefix + nested_member
+                    else:
+                        name = nested_member if is_aab else "base/" + nested_member
+                    archive.writestr(name, payload[:-1] + b"?" if mode == "tail" else payload)
+                try:
+                    result = verify(apk, base, aab=is_aab)
+                except ValueError as error:
+                    if mode == "match":
+                        raise
+                    expected = "içeriği farklı" if mode == "tail" else "eksik 1"
+                    assert expected in str(error) and nested_member in str(error), str(error)
+                else:
+                    assert mode == "match" and result == 3, (mode, result)
+        print(f"{len(cases)*2 + 6} APK/AAB içerik testi geçti.")
 
 
 def main() -> None:
