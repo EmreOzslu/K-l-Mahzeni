@@ -3,6 +3,14 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 21.45 TRT · GPU örnekleri, HUD yerleşimi ve Android denetimi
+
+- **A · GPU kare raporu:** [69d6d76](https://github.com/EmreOzslu/K-l-Mahzeni/commit/69d6d7633b2a3098a510973bac5803b9eba37406) geçerli GPU sonucu olmayan kayda artık ölçüldü demez; aynı karedeki geçerli çizim sürelerini toplar. Görev dalından tekrar alınan kodla yedi sentetik kontrol geçti. Fiziksel cihaz süresi ölçülmedi.
+- **B · AshBrief:** [b243454](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b2434544ca8669f5553e29d557891df9eb4106ce) tuş, minimap ve sosyal düğme konumunu koruma taleplerini anlar; ilgisiz değişiklikleri durdurmaz. Yedi yeni durum ve mevcut 100 modül paketi geçti.
+- **C · Android imza testleri:** [e16fd21](https://github.com/EmreOzslu/K-l-Mahzeni/commit/e16fd2165fc4d7334c96cd8c07ee74aa66236cd9) boş veya geçersiz anahtar dosyasının işleme devam etmemesini ve başarılı örnekte tek satır ortam çıktısını denetler. 17 sentetik vaka geçti. Önceki genel depo [CI denetimi](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50661929495) başarılı; bu bir APK testi değil.
+
+Ana dal, canlı sürüm ve APK değişmedi.
+
 ## 20 Aralık 21.15 TRT · Isınma kareleri, ölçüm dili ve Android testleri
 
 - **A · Kare raporu:** [8cb0c02](https://github.com/EmreOzslu/K-l-Mahzeni/commit/8cb0c02649d01866c6e8475a54a2c062e91a06b9) ilk adlandırılmış aşamadan önceki ölçümleri artık JSON'da da tutar. Altı kareli V8 testinde iki kayıp örnek geri döndü; sonraki aşama ve tek aşamalı özet değişmedi.
