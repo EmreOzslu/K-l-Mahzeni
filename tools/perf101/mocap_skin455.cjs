@@ -137,7 +137,7 @@ function quantizePilot(mesh,bits){
         assert.equal(row.reduce((t,x)=>t+x.n,0),max);
     }
     const normalized=Float32Array.from(packed,v=>v/max);
-    return {bits,raw:source.byteLength,packed:packed.byteLength,samples:0,worst:0,worstClip:'',
+    return {bits,packedData:packed,raw:source.byteLength,packed:packed.byteLength,samples:0,worst:0,worstClip:'',
        apply(){w.array.set(normalized);},restore(){w.array.set(source);}};
 }
 function maxDrift(a,b) {
@@ -151,7 +151,8 @@ const ctx = {THREE,atob:s=>Buffer.from(s,'base64').toString('latin1'),BECERI435:
 const {m,d,skills} = runInNewContext(get('src/js/x/455_mocap_beceri.js').toString('utf8')+
     '\n;({m:MOCAP455,d:MOCAP455_DATA,skills:MOCAP455_SKILL})',ctx);
 const pilot=process.argv.includes('--two-weight-pilot'),quant=process.argv.includes('--quantize-weights-pilot');
-for(const cls of ['sovalye','cadi']) {
+if(process.argv.includes('--browser-weight-pilot')) browserWeightPilot().catch(e=>{console.error(e);process.exitCode=1;});
+else for(const cls of ['sovalye','cadi']) {
     const K=makeRig('assets/hero/'+cls+'.glb');
     const {s,meshes,bones}=K;
     const trial=pilot?twoWeightPilot(meshes.kg_base):null;
@@ -221,4 +222,137 @@ for(const cls of ['sovalye','cadi']) {
         sampledBodyVertices:original.kg_base.length/3,
         checkedBootVertices:Object.keys(meshes).filter(n=>n.includes('boots')).reduce((a,n)=>a+original[n].length/3,0),
         maxBody,maxBoot,maxEnd,...(quant?{normalizedIntegerWeightPilot:cases.map(({bits,raw,packed,samples,worst,worstClip})=>({bits,raw,packed,samples,worst,worstClip,tolerance:.001,parity:worst<.001}))}:{}),...(trial?{twoWeightPilot:{affectedVertices:trial.affected,samples,worst,worstClip,tolerance:.001,parity:worst<.001}}:{})}));
+}
+
+function ushortCandidate(source,cls){
+    const {doc,bin}=unpack('assets/hero/'+cls+'.glb');
+    const node=doc.nodes.find(n=>n.name==='kg_base');
+    const a=doc.accessors[doc.meshes[node.mesh].primitives[0].attributes.WEIGHTS_0], view=doc.bufferViews[a.bufferView];
+    const begin=view.byteOffset||0,end=begin+view.byteLength;
+    assert.equal(a.componentType,5126);assert.equal(a.type,'VEC4');
+    assert.equal(a.byteOffset||0,0);assert.equal(view.byteLength,a.count*16);
+    assert.ok(!view.byteStride&&!view.extensions&&!a.sparse&&view.buffer===0&&doc.buffers.length===1);
+    assert.equal(doc.accessors.filter(x=>x.bufferView===a.bufferView).length,1);
+    assert.ok(!doc.bufferViews.some(x=>x.extensions));
+    const packed=quantizePilot(makeRig('assets/hero/'+cls+'.glb').meshes.kg_base,16).packedData;
+    const weights=Buffer.alloc(packed.length*2);for(let i=0;i<packed.length;i++)weights.writeUInt16LE(packed[i],i*2);
+    const delta=view.byteLength-weights.length;
+    assert.equal(delta%4,0);
+    for(const x of doc.bufferViews){
+        if(x===view)continue;
+        const at=x.byteOffset||0;
+        assert.ok(at+x.byteLength<=begin||at>=end,'A view aliases WEIGHTS_0');
+        if(at>=end)x.byteOffset=at-delta;
+    }
+    view.byteLength=weights.length;a.componentType=5123;a.normalized=true;
+    if(a.min||a.max)throw Error('Weight bounds are unexpected');
+    doc.buffers[0].byteLength-=delta;
+    const outBin=Buffer.concat([bin.subarray(0,begin),weights,bin.subarray(end)]);
+    assert.ok(bin.subarray(0,begin).equals(outBin.subarray(0,begin)));
+    assert.ok(bin.subarray(end).equals(outBin.subarray(begin+weights.length)));
+    const j=Buffer.from(JSON.stringify(doc)),pj=Buffer.alloc((j.length+3)&~3,32);j.copy(pj);
+    const h=Buffer.alloc(20),bh=Buffer.alloc(8);
+    h.write('glTF');h.writeUInt32LE(2,4);h.writeUInt32LE(28+pj.length+outBin.length,8);
+    h.writeUInt32LE(pj.length,12);h.write('JSON',16);bh.writeUInt32LE(outBin.length);bh.write('BIN\0',4);
+    assert.equal(source.length,bin.length+28+source.readUInt32LE(12));
+    return Buffer.concat([h,pj,bh,outBin]);
+}
+async function browserWeightPilot(){
+    const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+    const {gzipSync}=require('node:zlib');
+    const paths=['vendor/three-r147/build/three.min.js','vendor/three-r147/examples/js/loaders/GLTFLoader.min.js','src/js/x/455_mocap_beceri.js'];
+    const names=['sovalye','cadi'],models=Object.fromEntries(names.map(cls=>{
+        const raw=get('assets/hero/'+cls+'.glb');return [cls,{raw,pilot:ushortCandidate(raw,cls)}];
+    }));
+    const files=paths.map(get);
+    const page='<!doctype html><canvas></canvas><script src="/lib/0"></script><script src="/lib/1"></script><script src="/lib/2"></script>';
+    const server=require('node:http').createServer((req,res)=>{
+        if(req.url==='/'){res.setHeader('Content-Type','text/html');res.end(page);return;}
+        const l=/^\/lib\/([012])$/.exec(req.url);
+        if(l){res.setHeader('Content-Type','application/javascript');const x=files[+l[1]];
+            res.end(+l[1]===2?'let P;const BECERI435={cast(){}};function applyStance180(){};\n'+x.toString('utf8')+'\nwindow.qaMocap=({m:MOCAP455,set(p){P=p;}});':x);return;}
+        const m=/^\/(sovalye|cadi)\/(raw|pilot)$/.exec(req.url);
+        if(m){res.setHeader('Content-Type','model/gltf-binary');res.end(models[m[1]][m[2]]);return;}
+        res.writeHead(204).end();
+    });
+    let browser;
+    try{
+        await new Promise((done,bad)=>{server.on('error',bad);server.listen(0,'127.0.0.1',done);});
+        browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,
+            args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--use-gl=angle']});
+        const origin='http://127.0.0.1:'+server.address().port;
+        for(const name of names){
+            const p=await browser.newPage(), errors=[];
+            p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+            await p.goto(origin);
+            const r=await p.evaluate(async cls=>{
+                const W=256,H=256,loader=new THREE.GLTFLoader();
+                const load=async k=>{
+                    const buf=await (await fetch('/'+cls+'/'+k)).arrayBuffer();
+                    return (await new Promise((ok,no)=>loader.parse(buf,'',ok,no))).scene;
+                };
+                const a=await load('raw'),b=await load('pilot');
+                const find=s=>s.getObjectByName('kg_base'),boneCount=s=>{let n=0;s.traverse(o=>{if(o.isBone)n++;});return n;};
+                const A=find(a),B=find(b),wa=A.geometry.getAttribute('skinWeight'),wb=B.geometry.getAttribute('skinWeight');
+                const joints=A.geometry.getAttribute('skinIndex'),jointsB=B.geometry.getAttribute('skinIndex');
+                const boundsA=A.geometry.getAttribute('position'),boundsB=B.geometry.getAttribute('position');
+                const pose=K=>K.s.updateMatrixWorld(true);
+                if(THREE.REVISION!=='147'||wa.array.constructor!==Float32Array||wb.array.constructor!==Uint16Array||!wb.normalized||
+                   boneCount(a)!==53||boneCount(b)!==53||joints.array.some((x,i)=>x!==jointsB.array[i])||
+                   boundsA.array.some((x,i)=>x!==boundsB.array[i])||wa.count!==wb.count)throw Error('loader/rig contract');
+                let active=0;for(let i=0;i<wb.count;i++){let sum=0;for(let j=0;j<4;j++){
+                    const k=i*4+j;
+                    if((wb.array[k]>0)!==(wa.array[k]>0))throw Error('changed influence '+k);
+                    if(wb.array[k]>0)active++;sum+=wb.array[k];
+                }if(sum!==65535)throw Error('invalid weight sum '+i);}
+                const groups=[a,b].map(s=>new THREE.Group().add(s));
+                const re=new THREE.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:false,preserveDrawingBuffer:true});
+                re.setSize(W,H,false);
+                const sc=new THREE.Scene();sc.background=new THREE.Color('#343339');sc.add(...groups,new THREE.AmbientLight(0xffffff,.8));
+                const li=new THREE.DirectionalLight(0xffedda,1.5);li.position.set(2,3,3);sc.add(li);
+                const C=new THREE.PerspectiveCamera(34,1,.01,100),gl=re.getContext(),frames=[],K=[{s:a},{s:b}];
+                const bones=[A,B].map(x=>x.skeleton.bones),rest=bones.map(bb=>bb.map(x=>x.quaternion.clone()));
+                const kList=cls==='sovalye'?['s_kanli','s_kilic']:['c_alevduvar','c_buzmizrak'];
+                const render=index=>{
+                    groups[0].visible=index===0;groups[1].visible=index===1;
+                    re.render(sc,C);const rgba=new Uint8Array(W*H*4);
+                    gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,rgba);
+                    const calls=re.info.render.calls,triangles=re.info.render.triangles;
+                    if(!calls||!triangles||gl.getError())throw Error('render failed');
+                    return {rgba,calls,triangles};
+                };
+                for(const xyz of [[2.5,1.55,3],[-2.6,1.35,3]]){
+                    C.position.set(...xyz);C.lookAt(0,.91,0);
+                    for(const id of kList)for(const phase of [0,.25,.5,.75,1]){
+                        window.qaMocap.set({cls,rig:{shield:{visible:false}}});
+                        const mo=window.qaMocap.m;mo.cur=mo.move(cls,id);
+                        for(let j=0;j<2;j++){bones[j].forEach((x,i)=>x.quaternion.copy(rest[j][i]));pose(K[j]);mo.draw(K[j],phase);}
+                        const x=render(0),y=render(1);
+                        if(x.calls!==y.calls||x.triangles!==y.triangles)throw Error('draw count or bounds changed');
+                        let sq=0,changed=0,bad=0,above=0,nonbg=0;
+                        for(let i=0;i<x.rgba.length;i+=4){
+                            const d=Math.max(Math.abs(x.rgba[i]-y.rgba[i]),Math.abs(x.rgba[i+1]-y.rgba[i+1]),Math.abs(x.rgba[i+2]-y.rgba[i+2]));
+                            const bg=Math.abs(x.rgba[i]-x.rgba[0])+Math.abs(x.rgba[i+1]-x.rgba[1])+Math.abs(x.rgba[i+2]-x.rgba[2]);
+                            sq+=d*d;if(d)changed++;if(d>3)above++;if(d>32)bad++;if(bg>8)nonbg++;
+                        }
+                        if(nonbg<200)throw Error('empty render');
+                        frames.push({id,phase,xyz,rms:Math.sqrt(sq/(W*H)),changed,above,bad,nonbg,calls:x.calls,triangles:x.triangles});
+                    }
+                }
+                re.dispose();
+                const max=k=>Math.max(...frames.map(f=>f[k]));
+                return {revision:THREE.REVISION,pairs:frames.length,baseVertices:wa.count,active,maxRms:max('rms'),
+                    maxChanged:max('changed'),maxAbove3:max('above'),maxAbove32:max('bad'),maxPixels:max('nonbg'),
+                    calls:frames[0].calls,triangles:frames[0].triangles};
+            },name);
+            await p.close();
+            assert.deepEqual(errors,[]);
+            assert.equal(r.pairs,20);
+            assert.ok(r.maxRms<2&&r.maxAbove32<65,'Pixel tolerance exceeded: '+JSON.stringify(r));
+            const {raw,pilot}=models[name];
+            const zipped=b=>gzipSync(b,{level:6}).length;
+            console.log(JSON.stringify({cls:name,...r,raw:raw.length,pilot:pilot.length,gzipRaw:zipped(raw),gzipPilot:zipped(pilot)}));
+        }
+    }finally{await browser?.close();server.close();}
 }
