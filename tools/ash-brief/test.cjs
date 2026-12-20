@@ -1448,3 +1448,21 @@ for(const [q,w] of [["Mahzen FPS ölçümünü yap, fiziksel cihaz testi gibi su
  assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Ölçüm raporunun sınırları: 7 vaka geçti.');
+
+for(const [q,w] of [
+ ["Ayarlar menüsünde taşan yazıları düzelt; tuşların yerini oynatma.","tuşların yerini oynatma"],
+ ["Panel yazılarını küçült, tuşların konumu sabit kalsın.","tuşların konumu sabit kalsın"],
+ ["Panel yazılarını düzelt, sosyal butonun yeri aynı kalsın.","sosyal butonun yeri aynı kalsın"],
+ ["Mobil HUD yazılarını düzelt, minimap yerinde kalsın.","minimap yerinde kalsın"],
+ ["Gölgeyi iyileştir; kombat tuşlarının yerlerini kaydırma.","kombat tuşlarının yerlerini kaydırma"],
+ ["Minimap yerinde kalsın mı?",null],
+ ["Kasanın yeri aynı kalsın.",null]
+]){
+ const r=e.route(q);
+ assert.deepEqual(r.guards,w?[w]:[],q);
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+ if(w){assert.equal(r.flags.changeRequested,true,q);assert.equal(r.mode,'uygulama',q);}
+ if(/sosyal/.test(q)) assert.ok(!r.files.includes('ops/cloudflare/account/brorest.mjs'),q);
+}
+console.log('HUD sabit konum ve kaydırmama: 7 vaka geçti.');

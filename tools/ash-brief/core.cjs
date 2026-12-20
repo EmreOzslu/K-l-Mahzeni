@@ -88,7 +88,11 @@ const AshBrief = (() => {
  // Visual scaling does not waive the existing interactive hit area.
  const hitArea=/\b(?:dokunma|tiklama|etkilesim) alan(?:i|ini|lari|larini)\b/;
  const preserveHitArea=p=>hitArea.test(p)&&/\b(?:(?:ayni|sabit|oldugu gibi|yerinde) (?:kalsin|birak)|degismesin|koru)\b$/.test(p);
- const preserveHudPosition=p=>/\b(?:minimap|sosyal|kademe(?:si|yi|yiyle)?|kombat|hud|tus duzen\w*|tuslar\w*)\b/.test(p)&&/\b(?:aynen|oldugu (?:gibi|yerde)) (?:birak|kalsin)\b/.test(p)&&!/\b(?:mi|mu|miyim|muyum|mali mi|mali miyim)\b/.test(p);
+ // Position-only requests leave the protected HUD geometry intact without
+ // protecting a matching but unrelated item, room, or world object.
+ const hudSurface=/\b(?:minimap|sosyal|kademe(?:si|yi|yiyle)?|kombat|hud|tus(?:un|lar(?:in|i)?)?|tus duzen\w*)\b/;
+ const passiveHudPosition=/\b(?:(?:(?:yeri|yerleri|konumu|konumlari) )?(?:sabit|ayni|yerinde) kalsin|(?:yerini|yerlerini|konumunu|konumlarini) (?:oynatma|kaydirma))$/;
+ const preserveHudPosition=p=>hudSurface.test(p)&&(/\b(?:aynen|oldugu (?:gibi|yerde)) (?:birak|kalsin)\b/.test(p)||passiveHudPosition.test(p))&&!/\b(?:mi|mu|miyim|muyum|mali mi|mali miyim)\b/.test(p);
  const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||excludedScope(p)||preserveHitArea(p)||preserveHudPosition(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  // Colloquial approval gates can stand alone after “ama” and must not
