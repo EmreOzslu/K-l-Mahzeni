@@ -18,7 +18,8 @@ function koNow632(){return performance.now();}
 /* yüzdelik: sıralı kopyada en yakın sıra (perf_compare60 ile aynı tanım: ceil(n*p)-1) */
 function koPct632(a,p){const n=a.length;if(!n)return null;const s=Array.from(a).sort((x,y)=>x-y);return +s[Math.max(0,Math.ceil(n*p)-1)].toFixed(3);}
 function koStats632(a){const n=a.length;if(!n)return{n:0};let sum=0,mx=0;for(const v of a){sum+=v;if(v>mx)mx=v;}
- return{n,p50:koPct632(a,.5),p95:koPct632(a,.95),p99:koPct632(a,.99),max:+mx.toFixed(3),mean:+(sum/n).toFixed(3)};}
+ const sorted=Array.from(a).sort((x,y)=>x-y),q=p=>+sorted[Math.ceil(n*p)-1].toFixed(3);
+ return{n,p50:q(.5),p95:q(.95),p99:q(.99),max:+mx.toFixed(3),mean:+(sum/n).toFixed(3)};}
 /* ardışık kaçan yenileme: aralık/ekran aralığı - 1 kare kaçtı sayılır; en uzun kesintisiz dizi */
 function koMiss632(a,ref){let run=0,best=0,miss=0;for(const v of a){const k=Math.max(0,Math.round(v/ref)-1);if(v>ref*1.5){miss+=k;run+=k;if(run>best)best=run;}else run=0;}return{missed:miss,maxRun:best};}
 /* P144: rapora giren her yazı süzülür; e-posta, uzun anahtar/jeton, adres ve yol parçası kalmaz */
