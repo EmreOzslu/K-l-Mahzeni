@@ -24,7 +24,7 @@ elif args==["api","repos/fixture/repo/releases/71/assets?per_page=100","--pagina
 elif args in [["api","-H","Accept: application/octet-stream","repos/fixture/repo/releases/assets/"+i] for i in ["81","82"]]:
     with pathlib.Path("download.log").open("a") as f: f.write(args[-1]+"\\n")
     if args[-1].rsplit("/",1)[-1]==os.environ.get("FAIL_DOWNLOAD"): sys.exit(11)
-    sys.stdout.write("fixture-key" if args[-1].endswith("81") else os.environ["MOCK_PASSWORD"])
+    sys.stdout.write(os.environ["MOCK_KEY"] if args[-1].endswith("81") else os.environ["MOCK_PASSWORD"])
     sys.exit(0)
 else:
     sys.exit(9)
@@ -33,13 +33,15 @@ for page in pages:
 """
 FAKE_KEYTOOL = """#!/bin/sh
 printf '%s\\n' called >> keytool.log
-[ "$1" = '-list' ] && [ "$KM_KS_PASS" = fixture-pass ] && [ "$(cat android/km.keystore)" = fixture-key ]
+[ "$#" -eq 7 ] && [ "$1" = '-list' ] && [ "$2" = '-keystore' ] && [ "$3" = 'android/km.keystore' ] && [ "$4" = '-alias' ] && [ "$5" = 'km' ] && [ "$6" = '-storepass:env' ] && [ "$7" = 'KM_KS_PASS' ] &&
+ [ "$KM_KS_PASS" = fixture-pass ] && [ "$(cat android/km.keystore)" = fixture-key ]
 """
 RELEASE={"id":71,"draft":True,"tag_name":"km-signing-key","name":"km-signing"}
 KEY={"id":81,"name":"km.keystore"}
 PASSWORD={"id":82,"name":"ks.txt"}
 class SigningLookup(unittest.TestCase):
-    def run_step(self, releases, assets, password="fixture-pass", fail_list=False, fail_download="", inspect_keytool=False):
+    def run_step(self, releases, assets, password="fixture-pass", fail_list=False, fail_download="", inspect_keytool=False,
+                 key="fixture-key", inspect_export=False):
         with tempfile.TemporaryDirectory() as p:
             root=Path(p)
             (root/"android").mkdir()
@@ -51,9 +53,12 @@ class SigningLookup(unittest.TestCase):
             keytool.chmod(0o700)
             env=dict(os.environ,PATH=p+":"+os.environ["PATH"],GITHUB_REPOSITORY="fixture/repo",
                      GITHUB_ENV=str(root/"github_env"),MOCK_RELEASES=json.dumps(releases),
-                     MOCK_ASSETS=json.dumps(assets),MOCK_PASSWORD=password,FAIL_LIST="1" if fail_list else "0", FAIL_DOWNLOAD=fail_download)
+                     MOCK_ASSETS=json.dumps(assets),MOCK_PASSWORD=password,MOCK_KEY=key,FAIL_LIST="1" if fail_list else "0", FAIL_DOWNLOAD=fail_download)
             result=subprocess.run(["bash","-c",step()],cwd=root,env=env,capture_output=True,text=True)
             status = result.returncode,(root/"download.log").exists(),(root/"github_env").exists()
+            if inspect_export:
+                return (*status, (root/"github_env").read_bytes(),
+                        result.stdout.splitlines())
             return (*status, (root/"keytool.log").exists()) if inspect_keytool else status
     def test_paged_exact_names(self):
         self.assertEqual(self.run_step([[dict(RELEASE, draft=False)],[RELEASE]],
@@ -95,6 +100,21 @@ class SigningLookup(unittest.TestCase):
     def test_release_name_and_tag_must_both_match(self):
         decoys=[dict(RELEASE,name="other"),dict(RELEASE,tag_name="other")]
         self.assertEqual(self.run_step([decoys],[[KEY,PASSWORD]]),(1,False,False))
+
+    def test_zero_byte_keystore_response_stops_before_keytool_and_export(self):
+        self.assertEqual(self.run_step([[RELEASE]], [[KEY, PASSWORD]], key="",
+                                       inspect_keytool=True), (1, True, False, False))
+
+    def test_wrong_nonempty_keystore_stops_after_keytool_without_export(self):
+        self.assertEqual(self.run_step([[RELEASE]], [[KEY, PASSWORD]], key="not-the-fixture-key",
+                                       inspect_keytool=True), (1, True, False, True))
+
+    def test_success_exports_only_the_expected_environment_line(self):
+        code, downloaded, exported, body, stdout = self.run_step(
+            [[RELEASE]], [[KEY, PASSWORD]], inspect_export=True)
+        self.assertEqual((code, downloaded, exported), (0, True, True))
+        self.assertEqual(body, b"KM_KS_PASS=fixture-pass\n")
+        self.assertEqual(stdout, ["::add-mask::fixture-pass"])
 
     def test_invalid_password_fails(self):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],password="not-the-fixture"),(1,True,False))
