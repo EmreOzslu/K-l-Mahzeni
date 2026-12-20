@@ -237,6 +237,11 @@ const AshBrief = (() => {
    // Remove only the verification predicate; independent edits still count.
    const editText=p=>p.replace(/\b(?:test(?:i|ini|leri|lerini)?|olcum(?:u|unu|leri|lerini)?|deneme(?:yi|sini)?|kontrol(?:u|unu|leri|lerini)?) (?:yap|yapin|yapalim|yapar m[ui]s[iu]n(?:[ui]z)?)\b/g,' ');
    const overflowEdit=/\byazi tasmasi okunabilirlik (?:gider|onle|sigdir)\b/;
+   // "Taşıyor, bunu çöz" is an edit for game interface text, not a
+   // keyboard binding change or a read-only fit check.
+   const overflowComplaint=p=>/\b(?:hud\w*|panel\w*|buton\w*|ayar\w*|ekran\w*|envanter\w*|menu\w*|mobil\w*|kutu\w*|yazi tasmasi okunabilirlik)\b/.test(p)&&/\b(?:yazi\w*|font\w*|metin\w*|etiket\w*|punto\w*|tasan)\b/.test(p)&&/\b(?:tasi(?:yor|yorlar)|sigmiyor\w*|tasmasi|tasan|tasiyor|tasiyorlar)\b/.test(p)&&!query.test(p);
+   const solveOverflow=p=>/\b(?:coz|cozelim|cozun|cozum bul)\b(?: (?:lutfen|artik))?$/.test(p)&&!query.test(p);
+   const clearOverflow=safeWrites.some((p,i)=>solveOverflow(p)&&(overflowComplaint(p)||(i>0&&overflowComplaint(safeWrites[i-1]))));
    const comboOverlayEdit=p=>/\bkombo yazisi hud\b/.test(p)&&/\b(?:yukari al|asagi al|(?:\d+(?: \d+)? )?saniye (?:dursun|gorunsun)|kaybolsun)\b/.test(p);
    // An in-inventory representation is a distinct visual request, not a world model replacement.
    const inventoryPortraitEdit=p=>/\benvanter\b/.test(p)&&/\b(?:3b|3d|uc boyutlu)\b/.test(p)&&/\b(?:gorsel|portre)\b/.test(p)&&/\b(?:karizmatik|temsili|temsilen|temsil|durus\w*|poz\w*|ayri)\b/.test(p)&&/\b(?:olarak dursun|olsun|gosterilsin)\b/.test(p)&&!/\b(?:mi|mu|mudur|midir)\b/.test(p);
@@ -266,7 +271,7 @@ const AshBrief = (() => {
     reviewFirst:userReview||normalized.some(p=>onlyPlan.test(p)||onlyReport(p)||reviewClause.test(p))||/\bonce (?:bir )?(?:gorsel|liste|goster|sor)\b/.test(norm(direct)),
     publishRequested:releaseActions.some(p=>((!previewTarget.test(p)&&!closedBetaTarget.test(p))||explicitProduction.test(p))&&/\b(yayinla(?:yalim)?|yayimla(?:yalim)?|deploy et|canliya al|canliya cik(?:ar)?)\b|\bdeploy(?: lutfen)?$/.test(p)),
     mainRequested:releaseActions.some(p=>mainTarget.test(p)&&(/\b(pushla(?:yalim)?|birlestir|al)\b|\bmainle(?: lutfen)?$/.test(p)||(!previewTarget.test(p)&&/\b(?:yayinla|yayimla)(?:yalim)?\b/.test(p)))),
-    changeRequested:!stopRequested&&(staffChargeRequested||arenaGateFixRequested||loadReadinessRequested||safeWrites.some(wantsEdit)||(pairedSkillTuning&&safeWrites.some(p=>/\b(?:cooldown|bekleme suresi|soguma suresi|mana)\b/.test(p)&&/\b(?:uzasin|harcatsin|harcasin|olsun)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p)))),
+    changeRequested:!stopRequested&&(clearOverflow||staffChargeRequested||arenaGateFixRequested||loadReadinessRequested||safeWrites.some(wantsEdit)||(pairedSkillTuning&&safeWrites.some(p=>/\b(?:cooldown|bekleme suresi|soguma suresi|mana)\b/.test(p)&&/\b(?:uzasin|harcatsin|harcasin|olsun)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p)))),
    };
    const contradictory=denyLive&&flags.publishRequested||denyMain&&flags.mainRequested;
    if(denyLive||flags.reviewFirst||flags.stop)flags.publishRequested=false;
@@ -322,7 +327,7 @@ const AshBrief = (() => {
    const classFooterPaths=classFooterLayoutRequested?['src/css/99_zz174_secim.css','src/css/99_zzzz406_yakinda.css']:[];
    const classPagerPaths=classPagerLayoutRequested?['src/css/99_zz192_sunum.css','src/css/99_zz213_esik.css','src/js/x/210_sunum.js']:[];
    const ashLoadPaths=ashLoadLayoutRequested?['src/js/x/609_social_top.js','src/css/522_slop_gelistirme.css']:[];
-   const priorities=[...files,...(equippedVisualRequested?['ops/cloudflare/account/gear-slot-visuals.mjs','src/js/x/170_sovalye.js']:[]),...(wellFloorRequested?['ops/cloudflare/account/readable-well-floors.mjs']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake.js']:[]),...ashLoadPaths,...classFooterPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.filter(m=>!classFooterLayoutRequested||m.path!=='src/js/arayuz/79_input.js'||safeWrites.some(p=>/\b(?:kombat|temel saldiri|klavye|hitbox|gamepad|tus atamasi|dokunma alani)\b/.test(p))).map(m=>m.path)];
+   const priorities=[...files,...(clearOverflow?['src/css']:[]),...(equippedVisualRequested?['ops/cloudflare/account/gear-slot-visuals.mjs','src/js/x/170_sovalye.js']:[]),...(wellFloorRequested?['ops/cloudflare/account/readable-well-floors.mjs']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake.js']:[]),...ashLoadPaths,...classFooterPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.filter(m=>(!classFooterLayoutRequested&&!clearOverflow)||m.path!=='src/js/arayuz/79_input.js'||safeWrites.some(p=>/\b(?:kombat|temel saldiri|klavye|hitbox|gamepad|tus atamasi|dokunma alani)\b/.test(p))).map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
    const tests=uniq([...(equippedVisualRequested?['tools/tests/gear_binding_web.py']:[]),...(wellFloorRequested?['tools/tests/mobile_touch_qa.py']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake-checks.mjs','ops/cloudflare/test_demo_audio.py']:[]),...(ashLoadLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...((classPagerLayoutRequested||classFooterLayoutRequested)?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
    // A short greeting or pure restriction is context, not the task title.

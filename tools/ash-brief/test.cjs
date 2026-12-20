@@ -1559,3 +1559,21 @@ for(const [q,change] of [
  if(change)assert.equal(r.mode,'uygulama',q);
 }
 console.log('Oyundaki görünümü geri getirme: 8 vaka geçti.');
+
+for(const [q,change] of [
+ ["Ayarlar panelindeki yazılar taşıyor, çöz.",true],
+ ["Mobilde buton yazıları kutuya sığmıyor, bunu çöz.",true],
+ ["HUD yazı taşmalarını çöz.",true],
+ ["HUD’da taşan yazılar var, bunu çözelim.",true],
+ ["Panelde font taşıyor. Çözüm bul.",true],
+ ["Ayar panelinde yazı taşıyor mu?",false],
+ ["Font taşmaları var, taşma olup olmadığını kontrol et.",false],
+ ["Word belgesindeki yazılar taşıyor, bunu çöz.",false]
+]){
+ const r=e.route(q);
+ assert.equal(r.flags.changeRequested,change,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+ if(change){assert.equal(r.mode,'uygulama',q);assert.equal(r.files[0],'src/css',q);assert.ok(!r.files.includes('src/js/arayuz/79_input.js'),q);}
+}
+console.log('Oyun arayüzünde metin taşması: 8 vaka geçti.');
