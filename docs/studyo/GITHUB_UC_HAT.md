@@ -3,6 +3,12 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 20.45 TRT · Örnek sınırı, APK koruması ve indirme hatası
+
+- **A · Kare raporu:** [12b1fd8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/12b1fd887e526932bebde9a90b406e18ffb8ebc1) kayıt sınırından sonra başlayan aşamaları ölçülmemiş olarak gösterir. 36.050 karelik yerel testte iki sahte 31ms değeri kaldırıldı, geçerli önceki örnek değişmedi. Oyun FPS’si ölçülmedi.
+- **B · Ash Brief:** [bcc1353](https://github.com/EmreOzslu/K-l-Mahzeni/commit/bcc1353ce5e4e03aa6d5d1d22741aa734aa9ef95) APK ve kapalı beta için doğal Türkçe dağıtım korumalarını görev fişine taşır. 100 modül tetikleyicisi, çevrimdışı HTML/CSP ve yedi koruma vakası geçti.
+- **C · Android CI testi:** [d4fd9ee](https://github.com/EmreOzslu/K-l-Mahzeni/commit/d4fd9ee6d418f929b95dd1dfae8f2459aae987e6) anahtar veya parola indirme hatasında imzalama adımlarına geçilmediğini test eder. Gerçek jq, yerel Bash ve sahte servisle üç vaka geçti. Canlı imzalar/sırlar, ana dal ve dağıtım değiştirilmedi.
+
 ## 20 Aralık 20.15 TRT · Kare raporu ve Android imza testleri
 
 - **A · Rapor hesaplaması:** [11d4da7](https://github.com/EmreOzslu/K-l-Mahzeni/commit/11d4da7dbc5a6404a78f9f0f406d9b178eac88f7) p50/p95/p99 için aynı örnekleri bir kez sıralıyor. Ajanın 155 eşdeğerlik vakası ve koordinatörün 104 doğrulaması geçti; 36.000 değer ve Float32 dahil. Bu rapor hesaplamasıdır, fiziksel cihaz FPS’si değildir.
