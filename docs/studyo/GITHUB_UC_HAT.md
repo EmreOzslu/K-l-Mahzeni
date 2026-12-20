@@ -3,6 +3,14 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 21 Aralık 02.15 TRT · Parıltı katmanları, envanter ve paket denetimi
+
+- **A · Cadı parıltısında tam boy doku, tek çözünürlük seviyesi:** [5eb536f](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5eb536fd3160fe2741e0b4a125e4597fc68da37e), Chromium ve sabit r147 ile 36 karşılaştırma. Aynı çözülmüş 2K görüntüde seviyeler 12→1; hesaplanan doku yükü 5.592.404 bayt azaldı, ağ kazancı yok. Etkili kenar RMS farkı en kötü 63,39; 0,37 piksellik kamera hareketinde 64,19. Özgün çözünürlük zinciri korundu. Test: `mocap_skin455.cjs --browser-emissive-no-mip`. Fiziksel GPU ve FPS ölçülmedi.
+- **B · Envanter davranışı yönlendirmesi:** [c7e55cf](https://github.com/EmreOzslu/K-l-Mahzeni/commit/c7e55cfe418bd0261799280f08c5d7a394d3e652), “Gereksizleri sat paneli kapanmıyor” ve “3B karaktere tıklayınca envanter kapanmasın” isteklerini oyun arayüzünün ilgili kodu ve mevcut envanter testine yönlendiriyor. Sekiz yeni vaka ve 100 modülün Node paketi geçti. Oyun arayüzü değişmedi.
+- **C · Paket kontrolünün açık kaldığının doğrulanması:** [5dc5019](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5dc50193570bb5d37979ed76b04cf5b8b54167cb), zorunlu kontrolleri kapatan Python çalıştırma seçeneklerinde hedefe yazmadan duruyor. Yerel sentetik depoda üç ret ve aynı hedefe normal çalıştırmada birebir dört çıktı doğrulandı. Gerçek dağıtım veya tam demo derlemesi yapılmadı.
+
+Ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 01.45 TRT · Parıltı, yazı taşması ve yayın paketi
 
 - **A · Cadı parıltısı:** [9b61364](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9b61364f6fc0738bfc62ece623c5a7e32464b670), gerçek r147 ile 12 poz, ışık ve açı karşılaştırması. Aynı boyutta 2K kontrolünde piksel farkı sıfır. 1K WebP 13.904→5.418 bayt, ancak görünür kenarlarda en kötü RMS 32,60 (8 bit); yalnız ölçekleme de fark üretti. Aday reddedildi; 2K dokusu korundu. Fiziksel cihaz veya FPS ölçülmedi. Tekrar: `mocap_skin455.cjs --browser-emissive-1k`.
