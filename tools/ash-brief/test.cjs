@@ -1397,3 +1397,32 @@ for(const [q,change] of [
  if(q.includes('sosyal'))assert.ok(r.guards.includes('Minimap, sosyal ve kombat tuşlarına dokunma'),q);
 }
 console.log('Sınıf alt düğmeleri hizası: 8 regresyon geçti.');
+
+// Named HUD preservation: shared comma list and explicit conjunction boundaries.
+const keepCases1915=[
+ "Ayar menüsünde taşan yazıları düzelt. Minimap ikonunu, sosyal butonu, kademeyi ve kombat tuşlarını aynen bırak.",
+ "Mobil HUD’u toparla, tuş düzenlerini olduğu gibi bırak.",
+ "Mahzen seç ekranındaki yazıları düzelt; kombat tuşları olduğu yerde kalsın. Canlıya alma.",
+ "Kombat tuşlarını aynen bırak, önizleme göster.",
+ "Pedala basınca eşyayı olduğu yere bırak.",
+ "Kombat tuşlarını aynen bırakma, daha belirgin yap.",
+ "Sosyal buton olduğu gibi kalsın. Canlıya alma.",
+ "Minimapı aynen bırakalım mı?",
+ "Kombat tuşlarını aynen bırak mı dedin?",
+ "Tuş düzenini olduğu yerde bırak. Yazı taşmalarını düzelt.",
+ "Minimap ikonunu aynen bırak ve ayar menüsündeki yazıyı düzelt.",
+ "Pedala basınca eşyayı olduğu yere bırak ve kapıyı aç."
+];
+for(const [i,q] of keepCases1915.entries()){
+ const r=e.route(q),guard=[0,1,2,3,6,9,10].includes(i);
+ assert.equal(r.guards.some(x=>/aynen bırak|olduğu gibi bırak|olduğu yerde bırak|olduğu yerde kalsın|olduğu gibi kalsın/i.test(x)),guard,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+ if(i===0){
+  assert.equal(r.guards[0],'Minimap ikonunu, sosyal butonu, kademeyi ve kombat tuşlarını aynen bırak');
+  assert.deepEqual(r.files,['src/css']);
+  for(const id of ['22','23','28'])assert.equal(r.matched.find(x=>x.id===id)?.protectedOnly,true,q);
+ }
+ if(i===10){assert.equal(r.flags.changeRequested,true,q);assert.equal(r.summary,'ayar menüsündeki yazıyı düzelt',q);}
+}
+console.log('HUD konumunu koruma: 12 regresyon geçti.');

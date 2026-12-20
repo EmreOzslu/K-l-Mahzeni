@@ -61,7 +61,8 @@ const AshBrief = (() => {
  // negative (or its explicit conjunction boundary) protects that surface.
  const sizeGuard=/\b(?:buyut|kucult|dusur|yukselt|azalt|arttir|artir)me(?:yin|yelim)?(?: (?:lutfen|sakin|simdilik)){0,2}$|\b(?:azalt|arttir|artir)ma(?:yin|yalim)?(?: (?:lutfen|sakin|simdilik)){0,2}$/;
  const sizeAnd=/\b((?:b[uü]y[uü]t|k[uü][cç][uü]lt|d[uü][sş][uü]r|y[uü]kselt)me(?:yin|yelim)?|(?:azalt|artt[ıi]r|art[ıi]r)ma(?:y[ıi]n|yal[ıi]m)?)(\s+(?:l[uü]tfen|sak[ıi]n|[sş]imdilik))?\s+ve\s+(?=[^.;!?,\n]{1,140}\b(?:yap|d[uü]zelt|sadele[sş]tir|k[uü][cç][uü]lt|b[uü]y[uü]t|azalt|artt[ıi]r|art[ıi]r|g[uü]ncelle|a[cç]|kapat)\b)/gi;
- const guardAndBoundaries=s=>s.replace(guardedAnd,'$1\n').replace(sizeAnd,'$1$2\n');
+ const hudKeepAnd=/([^.;!?\n]{1,175}?\b(?:aynen|oldu[gğ]u (?:gibi|yerde)) (?:b[ıi]rak|kals[ıi]n))\s+ve\s+(?=[^.;!?,\n]{1,130}\b(?:d[uü]zelt|sadele[sş]tir|k[uü][cç][uü]lt|b[uü]y[uü]t|a[cç]|kapat|hizala)\b)/giu;
+ const guardAndBoundaries=s=>s.replace(guardedAnd,'$1\n').replace(sizeAnd,'$1$2\n').replace(hudKeepAnd,(whole,left)=>preserveHudPosition(routeTerms(left))?left+'\n':whole);
  const noNeedLive=/\b(?:canli yayina|web yayini(?:na)?|canliya (?:almaya|cikmaya|cikarmaya|yayinlamaya|gecirmeye)|uretime (?:almaya|cikmaya|yayinlamaya|gondermeye|gecirmeye)) (?:gerek|ihtiyac) yok(?: (?:lutfen|simdilik))?$/;
  const noNeedMain=/\b(?:ana dala|main(?: e| a)?)(?: (?:almaya|birlestirmeye|pushlamaya|gondermeye))? (?:gerek|ihtiyac) yok(?: (?:lutfen|simdilik))?$/;
  const deniesLive=p=>noLive.test(p)||passiveLive.test(p)||noNeedLive.test(p);
@@ -87,7 +88,8 @@ const AshBrief = (() => {
  // Visual scaling does not waive the existing interactive hit area.
  const hitArea=/\b(?:dokunma|tiklama|etkilesim) alan(?:i|ini|lari|larini)\b/;
  const preserveHitArea=p=>hitArea.test(p)&&/\b(?:(?:ayni|sabit|oldugu gibi|yerinde) (?:kalsin|birak)|degismesin|koru)\b$/.test(p);
- const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||excludedScope(p)||preserveHitArea(p);
+ const preserveHudPosition=p=>/\b(?:minimap|sosyal|kademe(?:si|yi|yiyle)?|kombat|hud|tus duzen\w*|tuslar\w*)\b/.test(p)&&/\b(?:aynen|oldugu (?:gibi|yerde)) (?:birak|kalsin)\b/.test(p)&&!/\b(?:mi|mu|miyim|muyum|mali mi|mali miyim)\b/.test(p);
+ const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||excludedScope(p)||preserveHitArea(p)||preserveHudPosition(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  // Colloquial approval gates can stand alone after “ama” and must not
  // let a previous positive delivery clause pass.
@@ -116,7 +118,7 @@ const AshBrief = (() => {
    const fragments=splitException(sentence).flatMap(p=>p.split(/,\s+/)).map(x=>x.trim()).filter(Boolean),result=[];
    for(const fragment of fragments){
     const p=routeTerms(fragment);
-    if((protectedListTail.test(p)||sizeGuard.test(p))&&!activeEdit.test(p)){
+    if((protectedListTail.test(p)||sizeGuard.test(p)||preserveHudPosition(p))&&!activeEdit.test(p)){
      const list=[fragment];
      while(result.length){
       const previous=routeTerms(result.at(-1));
