@@ -3,6 +3,12 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 18.45 TRT · Dağıtım izni ve eksiksiz paket
+
+- **A · Lisans denetimi:** Mevcut trafik dışı `python3 tools/lisans.py --kati --yol-farki` deneyi, kaynakları bilinmeyen iki sentetik `snd/` ve `vo/` dosyasını doğru dizin genel kuralıyla kayıtlı saydı. Bu kaynak veya ticari dağıtım izni ispatı değildir; gerçek seslerin lisanssız olduğuna dair bulgu yok. Sırada yayıma giren her ses için dosya/özet, izin ve kaynak kaydı. A dalı değişmedi.
+- **B · Ash Brief:** [c952f51](https://github.com/EmreOzslu/K-l-Mahzeni/commit/c952f51b7cee2d740698bfb214697b58fef78766) Geri ve Çok Yakında dizilim isteklerini gerçek sınıf seçimi CSS dosyalarına yönlendirir; 3 olumlu, 5 karşı örnek ve bütün Node paketi geçti. Oyun CSS’si, 100 modül, kilitli HUD ve yayın korumaları değişmedi.
+- **C · Depo bakımı:** [fd78e0e](https://github.com/EmreOzslu/K-l-Mahzeni/commit/fd78e0ef87141efc610cee0136c534ec9aabab97) beta paketi için bütün izlenen girdileri çıktı klasörünü oluşturmadan doğrular. 25 MiB + 1 bayt sentetik son dosya hata verince artık yarım `index.html` kalmadı; geçerli örnek dört beklenen dosyayı üretti. Yalnız ön doğrulama; sonradan yazma hatası atomikliği ve canlı CI çalışması doğrulanmadı. Main ve canlı sürüm değişmedi.
+
 ## 20 Aralık 18.15 TRT · Lisans deseni ve görev yönlendirmesi
 
 - **A · Lisans denetimi:** [8e3b7b2](https://github.com/EmreOzslu/K-l-Mahzeni/commit/8e3b7b2920002d1d8c2b76a80433e7c1ee6fd9d3) isteğe bağlı `python3 tools/lisans.py --yol-farki -v` ekler. Kök `*.glb` deseni eski `fnmatch` ile alt klasörlere taşarken, yeni teşhis bölüm sınırlarını ayrı sayar. 10 eşleme + 3 örnek dosya kontrolü; mevcut çıktı ve `--kati` sonucu eş. Tam depo lisans kapsamı ve ticari haklar bu örnekten çıkarılmaz; krediler ve yayın kapısı değişmedi.
