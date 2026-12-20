@@ -14,13 +14,18 @@ def verify(root: Path) -> None:
         raw.replace(OLD_FETCH, OLD_FETCH.replace('img.src=p.src', 'img.src=p.alt'), 1),
         raw.replace('const KMART556=(()=>{', 'const KMART557=(()=>{', 1),
         raw + "\nconst KMART556=(()=>{",
+        raw.replace(OLD_FETCH, NEW_FETCH, 1),
+        raw.replace(OLD_STATE, NEW_STATE, 1),
+        raw.replace(OLD_FETCH, OLD_FETCH + NEW_FETCH, 1),
+        candidate.replace(NEW_FETCH, NEW_FETCH + OLD_FETCH, 1),
+        candidate.replace(NEW_STATE, NEW_STATE + OLD_STATE, 1),
     ):
         try:
             apply_demo_atlas(broken, root)
         except ValueError:
             continue
         raise AssertionError('Unexpected template must fail closed')
-    print('5 demo packaging checks passed: exact scope, idempotence and 3 drift cases.')
+    print('10 demo packaging checks passed: exact scope, idempotence and 8 drift cases.')
 
 
 if __name__ == "__main__":
