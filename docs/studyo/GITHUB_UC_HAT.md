@@ -3,6 +3,14 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 22.45 TRT · Gerçek rig deneyi, yayın onayı ve demo paket koruması
+
+- **A · Gerçek animasyon ağı:** [b386585](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b38658551d07466ef02e926094ba1f9b9c2a6672) iki kemik etkisine düşürmeyi 119 poz ve 1.200.535 tepe/poz karşılaştırmasında denedi. En büyük yer değiştirme Şövalye 0,04848, Cadı 0,03029 sahne birimi (kabul eşiği 0,001); aday reddedildi, varlıklar değişmedi. Tekrar: `node tools/perf101/mocap_skin455.cjs --two-weight-pilot`. Fiziksel hız kazanımı ölçülmedi.
+- **B · AshBrief:** [32ecdcf](https://github.com/EmreOzslu/K-l-Mahzeni/commit/32ecdcfa4e110f39de2f0e5c138602c3fd5be508) “onayım gelene kadar bekle” ve “önizlemeyi beğendikten sonra” gibi önkoşulları doğrudan yayın talebinden ayırıyor. Sekiz yeni vaka ve 100 modüllük Node paketi geçti.
+- **C · Demo paketleyici:** [228bf37](https://github.com/EmreOzslu/K-l-Mahzeni/commit/228bf374a0d3bd162f0b95e0cf643c1f6297666b) eski ve yeni atlas biçimleri karıştığında paketi durduruyor, temiz güncellemeyi bir kez uyguluyor. `python3 ops/cloudflare/test_demo_atlas.py` ile 10 sentetik kontrol geçti. Gerçek demo paketi ve dağıtım çalıştırılmadı.
+
+Ana dal ve canlı sürüm değişmedi.
+
 ## 20 Aralık 22.15 TRT · Bölge geçişleri, ana dal koruması ve paket testi
 
 - **A · Kare ölçümü:** [0277fa8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/0277fa89d9a54ed7753862378a404b1b743d5811) peş peşe bölge geçişlerini ayrı raporluyor; yarım, iç içe ve başarısız yüklemeleri uydurma ilk kare olmadan işaretliyor. Görev dalından tekrar alınan dosyalarla sekiz Node kontrolü geçti. Fiziksel cihaz ölçümü yok.
