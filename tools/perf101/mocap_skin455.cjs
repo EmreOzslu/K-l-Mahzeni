@@ -151,7 +151,7 @@ const ctx = {THREE,atob:s=>Buffer.from(s,'base64').toString('latin1'),BECERI435:
 const {m,d,skills} = runInNewContext(get('src/js/x/455_mocap_beceri.js').toString('utf8')+
     '\n;({m:MOCAP455,d:MOCAP455_DATA,skills:MOCAP455_SKILL})',ctx);
 const pilot=process.argv.includes('--two-weight-pilot'),quant=process.argv.includes('--quantize-weights-pilot');
-const cold=process.argv.includes('--browser-weight-cold'),tex=process.argv.includes('--browser-texture-inventory'),emissive=process.argv.includes('--browser-emissive-1k');
+const cold=process.argv.includes('--browser-weight-cold'),tex=process.argv.includes('--browser-texture-inventory'),emissive=process.argv.includes('--browser-emissive-no-mip')?'no-mip':process.argv.includes('--browser-emissive-1k');
 if(emissive||tex||cold||process.argv.includes('--browser-weight-pilot')) browserWeightPilot(cold,tex,emissive).catch(e=>{console.error(e);process.exitCode=1;});
 else for(const cls of ['sovalye','cadi']) {
     const K=makeRig('assets/hero/'+cls+'.glb');
@@ -288,7 +288,7 @@ async function browserWeightPilot(cold,tex,emissive){
         const origin='http://127.0.0.1:'+server.address().port;
         if(cold){await coldWeights(browser,origin,models);return;}
         if(tex){await textureInventory(browser,origin,names);return;}
-        if(emissive){await emissivePilot(browser,origin);return;}
+        if(emissive){await (emissive==='no-mip'?emissiveNoMipPilot:emissivePilot)(browser,origin);return;}
         for(const name of names){
             const p=await browser.newPage(), errors=[];
             p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -587,4 +587,108 @@ async function emissivePilot(browser,origin){
     const maxRatio=Math.max(...sample.rows.map(x=>x.edgeAbove3/Math.max(1,x.edge)));
     const pass=sample.maxControlRms<=1.8&&sample.maxRms<=1.8&&sample.maxEdgeRms<=3&&maxRatio<=.13;
     console.log(JSON.stringify({sourceWebp:view.byteLength,...sample,maxEdgeAbove3Ratio:maxRatio,pass}));
+}
+
+/*
+ * --browser-emissive-no-mip: isolate mip allocation from the prior 1K re-encode.
+ * Existing CC0/project-authored Witch asset: assets/CREDITS.md; pinned Three r147 MIT.
+ * 9b61364 control: software WebGL rejected 12→1 levels (36 pairs, max static/edge/
+ * shifted RMS 55.91/63.39/64.19). Estimated payload delta 5,592,404 B, zero network delta.
+ * Keep production mips; this opt-in test creates no images, models, or production paths.
+ */
+async function emissiveNoMipPilot(browser,origin){
+    const p=await browser.newPage({serviceWorkers:'block'}),errors=[];
+    p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
+    await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+    await p.goto(origin);
+    const sample=await p.evaluate(async()=>{
+        if(THREE.REVISION!=='147')throw Error('loader');
+        const data=await(await fetch('/cadi/raw')).arrayBuffer(),loader=new THREE.GLTFLoader();
+        const model=(await new Promise((ok,no)=>loader.parse(data,'',ok,no))).scene;
+        const mats=new Set();model.traverse(x=>{if(x.isMesh)for(const m of [x.material].flat())if(m?.emissiveMap)mats.add(m);});
+        const maps=[...new Set([...mats].map(m=>m.emissiveMap))];
+        if(maps.length!==1)throw Error('Expected one source emissive map');
+        const original=maps[0], originalImage=original.image;
+        if(originalImage.width!==2048||originalImage.height!==2048||!original.generateMipmaps||
+           ![THREE.LinearMipmapLinearFilter,THREE.NearestMipmapLinearFilter,THREE.LinearMipmapNearestFilter,THREE.NearestMipmapNearestFilter].includes(original.minFilter))
+            throw Error('Expected mipmapped 2K ingress texture');
+        const candidate=original.clone();
+        // Deliberately share the decoded pixels, but not Three's storage cache key.
+        candidate.source=new THREE.Source(originalImage);candidate.generateMipmaps=false;
+        candidate.minFilter=THREE.LinearFilter;candidate.needsUpdate=true;
+        const c=document.createElement('canvas');c.width=c.height=2048;const ctx=c.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(originalImage,0,0);const pixels=ctx.getImageData(0,0,2048,2048).data;
+        const roi=[];
+        for(const threshold of [0,8,32]){
+            let l=2048,t=2048,r=0,b=0,n=0;
+            for(let y=0;y<2048;y++)for(let x=0;x<2048;x++){const i=(y*2048+x)*4;
+                if(Math.max(pixels[i],pixels[i+1],pixels[i+2])<=threshold)continue;
+                l=Math.min(l,x);t=Math.min(t,y);r=Math.max(r,x+1);b=Math.max(b,y+1);n++;
+            }
+            roi.push({threshold,rect:[l,t,r,b],n,area:(r-l)*(b-t)});
+        }
+        const W=384,H=384,canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{antialias:false});
+        if(!gl)throw Error('WebGL2 absent');
+        const allocations=[],store=gl.texStorage2D.bind(gl);
+        gl.texStorage2D=function(target,levels,format,w,h){if(target===gl.TEXTURE_2D&&w===2048&&h===2048)allocations.push({levels,format});return store(...arguments);};
+        const renderer=new THREE.WebGLRenderer({canvas,context:gl,antialias:false,preserveDrawingBuffer:true});
+        renderer.setSize(W,H,false);
+        const sc=new THREE.Scene(),A=new THREE.AmbientLight(0xffffff),D=new THREE.DirectionalLight(0xffe0c2);
+        sc.background=new THREE.Color('#1b1b23');D.position.set(2,3,3);sc.add(model,A,D);
+        const camera=new THREE.PerspectiveCamera(35,1,.05,70),K={s:model};
+        const bones=model.getObjectByName('kg_base').skeleton.bones,rest=bones.map(x=>x.quaternion.clone());
+        const values=[...mats].map(m=>[m,m.emissiveIntensity]);
+        const pose=(id,u)=>{const M=window.qaMocap.m;window.qaMocap.set({cls:'cadi',rig:{shield:{visible:false}}});
+            bones.forEach((bone,i)=>bone.quaternion.copy(rest[i]));model.updateMatrixWorld(true);M.cur=M.move('cadi',id);M.draw(K,u);};
+        const capture=(tex,enabled,sub=0)=>{
+            for(const [m,v] of values){m.emissiveMap=tex;m.emissiveIntensity=enabled?v:0;}
+            camera.setViewOffset(W,H,sub,0,W,H);
+            renderer.render(sc,camera);if(!renderer.info.render.calls||gl.getError())throw Error('render error');
+            const a=new Uint8Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,a);return a;
+        };
+        const diff=(a,b,i)=>Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));
+        const rows=[];
+        for(const scene of [{light:'dark',a:.16,d:.22},{light:'warm',a:.74,d:1.2}]){
+            A.intensity=scene.a;D.intensity=scene.d;
+            for(const v of [{id:'front',eye:[1.6,1.12,2.1]},{id:'side',eye:[-1.18,1.11,1.66]}])for(const dist of [1,1.75,2.7]){
+                camera.position.set(v.eye[0]*dist,.90+(v.eye[1]-.90)*dist,v.eye[2]*dist);camera.lookAt(0,.90,0);
+                for(const action of [{id:'c_alevduvar',u:.25},{id:'c_buzmizrak',u:.50},{id:'c_atesyag',u:.75}]){
+                    pose(action.id,action.u);
+                    const a=capture(original,true), b=capture(candidate,true), back=capture(original,false);
+                    const a1=capture(original,true,.37), b1=capture(candidate,true,.37), back1=capture(original,false,.37);
+                    let n=0,sum=0,edge=0,edgeSum=0,above3=0,temporal=0,over8=0;
+                    for(let j=0;j<a.length;j+=4){
+                        const now=diff(a,back,j),next=diff(a1,back1,j);
+                        if(Math.max(now,next,diff(b,back,j),diff(b1,back1,j))<2)continue;
+                        const delta=diff(a,b,j);
+                        const flicker=Math.max(...[0,1,2].map(k=>Math.abs((b1[j+k]-b[j+k])-(a1[j+k]-a[j+k]))));
+                        n++;sum+=delta**2;temporal+=flicker**2;if(flicker>8)over8++;
+                        const dx=(j/4)%W?Math.abs(now-diff(a,back,j-4)):0,
+                            dy=j>=W*4?Math.abs(now-diff(a,back,j-4*W)):0;
+                        if(Math.max(dx,dy)>3){edge++;edgeSum+=delta**2;if(delta>3)above3++;}
+                    }
+                    rows.push({light:scene.light,view:v.id,dist,skill:action.id,n,edge,
+                        rms:Math.sqrt(sum/Math.max(1,n)),edgeRms:Math.sqrt(edgeSum/Math.max(1,edge)),
+                        temporalRms:Math.sqrt(temporal/Math.max(1,n)),above3,over8});
+                }
+            }
+        }
+        for(const [m,v] of values){m.emissiveMap=original;m.emissiveIntensity=v;}
+        candidate.dispose();renderer.dispose();
+        const selected=allocations.find(x=>x.levels===1),control=allocations.find(x=>x.levels===12&&x.format===selected?.format);
+        if(!control||!selected)throw Error('Missing paired same-format 2048 allocations');
+        const max=k=>Math.max(...rows.map(row=>row[k]));
+        return {roi,control,candidate:selected,format:control.format,pairs:rows.length,
+            maxRms:max('rms'),maxEdgeRms:max('edgeRms'),maxTemporalRms:max('temporalRms'),
+            active:rows.reduce((a,b)=>a+b.n,0),edges:rows.reduce((a,b)=>a+b.edge,0),
+            maxAbove3:Math.max(...rows.map(r=>r.above3/Math.max(1,r.edge))),rows};
+    });
+    await p.close();
+    assert.deepEqual(errors,[]);
+    assert.equal(sample.pairs,36);assert.ok(sample.active>100&&sample.edges>20);
+    const nominalBytes=levels=>4*Array.from({length:levels},(_,i)=>(2048>>i)**2).reduce((a,b)=>a+b,0);
+    assert.ok([35907,32856].includes(sample.format),'Known 4-byte texture format required');
+    const passes=sample.maxRms<=1.8&&sample.maxEdgeRms<=3&&sample.maxAbove3<=.13&&sample.maxTemporalRms<=3;
+    console.log(JSON.stringify({mode:'same-resolution-no-mip',unchangedDecodedTexels:true,transferSavings:0,
+      estimatedMipPayloadSaved:nominalBytes(12)-nominalBytes(1),pass:passes,...sample}));
 }
