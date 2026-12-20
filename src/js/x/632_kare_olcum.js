@@ -84,12 +84,12 @@ function koStop632(){const K=KO632;if(!K.on)return null;koGpuStop632();
  removeEventListener('keydown',K.onKey,true);removeEventListener('pointerdown',K.onKey,true);try{ON.off('skill','ko632');}catch(e){}
  koMem632('bitis');K.on=false;const R=koReport632();K.lastR=R;return R;}
 /* rapor: aşama başına özet; ilk kare (her aşamanın 0. karesi geçiş karesidir) ayrı tutulur */
-function koReport632(){const K=KO632,n=Math.min(K.i,K.N),bounds=K.stages.length?K.stages.map((s,j)=>({name:s.name,a:s.i,b:j+1<K.stages.length?K.stages[j+1].i:n})):[{name:K.stage||'tum',a:0,b:n}];
+function koReport632(){const K=KO632,n=Math.min(K.i,K.N),bounds=K.stages.length?K.stages.map((s,j)=>({name:s.name,a:Math.min(n,s.i),b:j+1<K.stages.length?Math.min(n,K.stages[j+1].i):n})):[{name:K.stage||'tum',a:0,b:n}];
  const sec=(arr,a,b)=>Array.from(arr.subarray(Math.min(a+1,b),b));
  const stages=bounds.map(B=>{const dt=sec(K.dt,B.a,B.b).filter(v=>v>0),gp=sec(K.gp,B.a,B.b).filter(v=>v>0);
   return{asama:B.name,kare:dt.length,aralik:koStats632(dt),islemci:koStats632(sec(K.cpu,B.a,B.b)),mantik:koStats632(sec(K.lg,B.a,B.b)),hazirlik:koStats632(sec(K.pr,B.a,B.b)),
    dom:koStats632(sec(K.dm,B.a,B.b)),cizim:koStats632(sec(K.rd,B.a,B.b)),gpu:gp.length?koStats632(gp):null,
-   ust16:dt.filter(v=>v>16.67).length,ust33:dt.filter(v=>v>33.3).length,ust50:dt.filter(v=>v>50).length,kacan:koMiss632(dt,K.refresh),gecisKaresi:+(K.dt[Math.min(B.a,K.N-1)]||0).toFixed(2)};});
+   ust16:dt.filter(v=>v>16.67).length,ust33:dt.filter(v=>v>33.3).length,ust50:dt.filter(v=>v>50).length,kacan:koMiss632(dt,K.refresh),gecisKaresi:B.a<n?+(K.dt[B.a]||0).toFixed(2):null};});
  const ownPer=n?K.own/n:0,hs=K.heap;let gcDrops=0;for(let j=1;j<hs.length;j++)if(hs[j]<hs[j-1]-1048576)gcDrops++;
  let gpuName='';try{gpuName=typeof HZ64!=='undefined'?HZ64.gpu:'';}catch(e){}
  return{surum:typeof KMVER!=='undefined'?KMVER:'',etiket:K.tag,ekranAraligi:+K.refresh.toFixed(3),kareSayisi:n,atlananTur:K.skip||0,
