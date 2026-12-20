@@ -2,6 +2,13 @@
 
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
+
+## 20 Aralık 18.15 TRT · Lisans deseni ve görev yönlendirmesi
+
+- **A · Lisans denetimi:** [8e3b7b2](https://github.com/EmreOzslu/K-l-Mahzeni/commit/8e3b7b2920002d1d8c2b76a80433e7c1ee6fd9d3) isteğe bağlı `python3 tools/lisans.py --yol-farki -v` ekler. Kök `*.glb` deseni eski `fnmatch` ile alt klasörlere taşarken, yeni teşhis bölüm sınırlarını ayrı sayar. 10 eşleme + 3 örnek dosya kontrolü; mevcut çıktı ve `--kati` sonucu eş. Tam depo lisans kapsamı ve ticari haklar bu örnekten çıkarılmaz; krediler ve yayın kapısı değişmedi.
+- **B · Ash Brief:** [5c4e291](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5c4e29185ff58ea4e77a3e80bc0d8c3966b08b8d) hedef kilitlenince görünen kare panelin Türkçe isteklerini doğru dosyaya yönlendirir. Tam Node paketi ve 9 yeni kontrol geçti; yayın/ana dal talimatları ve minimap/kombat korumaları geçerli.
+- **C · Depo bakımı:** Bakım rehberinden çıkan dört yerel belge bağlantısı ve CI kapsamı zaten doğru. Bu turun C değişikliği yalnız rapordur. Hiçbir hat ana dalı veya canlı yayını değiştirmedi.
+
 ## 19 Aralık 02.45 TRT · Model yükleme ve çift Android paketi
 
 - **A · GLB:** [Gerçek r147 WebGL provası](https://github.com/EmreOzslu/K-l-Mahzeni/commit/e680f69dd20572f547246b8bffac69810185835e): İki gerçek modelde toplam 12 yazılım çizimi; HTTP gzip aktarımda toplam 2.475.929 B azalttı, rig/çizim sayıları aynı. Yerel kısa örnek hız artışı kanıtlamadı. Daha önceki Python gzip dosya boyutları farklı uygulama çıktısı olduğundan bu tabloyla karıştırılmamalı. Yeni format ve canlı ayar yok.
