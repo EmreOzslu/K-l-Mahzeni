@@ -1298,3 +1298,54 @@ for(const q of ['Taktığım item karakterimde gözükmüyor siyah bir zırh tak
 }
 for(const q of ['Taktığım item karakterimde gözükmüyor mu?','Şövalyede zırhın hasar direncini düzenle.']) assert.ok(!e.route(q).files.includes('ops/cloudflare/account/gear-slot-visuals.mjs'),q);
 console.log('Giyilen model görünürlüğü: 4 regresyon geçti.');
+
+// A positional descriptor must not hide the locked-target panel behind generic geometry.
+for(const [q,change] of [
+ [
+  "Düşmana kitlendiğinde sağdaki kare paneli düzelt. Öncesi sonrasını aynı kameradan ekran görüntüsü olarak göster. Minimap ve kombat tuşlarına dokunma.",
+  true
+ ],
+ [
+  "Düşmana kitlendiğinde mobların paneli sağda saçma sapan bir karede gözüküyor onu düzelt.",
+  true
+ ],
+ [
+  "Düşmana kitlendiğinde sağdaki ufak kare paneli düzelt, main’e asla dokunma.",
+  true
+ ],
+ [
+  "Düşmana kitlendiğinde sağdaki kare paneli düzeltme, envanterdeki başlığı düzelt.",
+  false
+ ],
+ [
+  "Sağdaki kare paneli düzelt, hedef davranışına dokunma.",
+  false
+ ],
+ [
+  "Düşmana kilitlendiğinde sağdaki kare paneli düzelt.",
+  true
+ ],
+ [
+  "Soldaki sayfa paneli çok büyük, düzelt; minimap dokunma.",
+  false
+ ],
+ [
+  "Düşmana kitlendiğinde sağdaki kare paneli nasıl açılıyor?",
+  false
+ ],
+ [
+  "Düşmana kitlendiğinde sağdaki kare paneli göster ama asla yayınlama.",
+  false
+ ]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('ops/cloudflare/account/target-resistance.mjs'),change,q);
+ if(change)assert.ok(r.files.includes('src/js/arayuz/09b_hud.js'),q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+ if(q.includes('Minimap ve kombat')){
+  assert.ok(r.guards.includes('Minimap ve kombat tuşlarına dokunma'),q);
+  assert.ok(r.followUps.includes('Öncesi sonrasını aynı kameradan ekran görüntüsü olarak göster'),q);
+ }
+}
+console.log('Kilitli hedef paneli: 9 senaryo geçti.');
