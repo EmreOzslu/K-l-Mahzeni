@@ -56,3 +56,18 @@ test('556 preserves explicitly chosen armor, helm and weapon without requesting 
   assert.match(x.c.iconSVG({...gear,slot,base}),/km556-portrait/);
  assert.ok(x.attempts.length>0);
 });
+
+for(const file of files){
+ test(file+' decoded atlas of wrong width or height never replaces the fallback',()=>{
+  const height=file.startsWith('554')?256:640;
+  for(const [naturalWidth,naturalHeight] of [[639,height],[640,height-1]]){
+   const x=setup(file);x.c.PANEL='inv';
+   const markup=x.c.iconSVG(gear);assert.match(markup,/data-older/);
+   assert.equal(x.attempts.length,1);
+   Object.assign(x.attempts[0],{naturalWidth,naturalHeight});x.attempts[0].onload();
+   x.tick(10000);assert.equal(x.c.iconSVG(gear),markup);
+   assert.equal(x.classes.size,0);
+   assert.equal(x.attempts.length,1);
+  }
+ });
+}
