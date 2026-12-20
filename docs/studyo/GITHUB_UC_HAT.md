@@ -3,6 +3,12 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 19.15 TRT · Ölçüm sonu ve HUD korumaları
+
+- **A · GPU ölçümü:** [37d2d00](https://github.com/EmreOzslu/K-l-Mahzeni/commit/37d2d009c78318466348d9d488e9e46022988fd0) kapanışta kalan GPU sorgularını temizler ve atılan sayısına ekler; hazır ölçümü muhafaza eder, hazır olmayana süre uydurmaz. Üç hazır olmayan sorgu, karma hazır/bekleyen, disjoint, uzantı yokluğu ve tekrarlanan duruş VM testinde geçti. Fiziksel GPU performansı ölçülmedi.
+- **B · Ash Brief:** [accc81c](https://github.com/EmreOzslu/K-l-Mahzeni/commit/accc81c0296e1d891ee3e985df65fbd33958355f) “Minimap ikonunu, sosyal butonu, kademeyi ve kombat tuşlarını aynen bırak” gibi ortak korumaları planın değişiklik kapsamından çıkarır. Tam Node paketi ve 12 yeni regresyon geçti. 100 modül ve yayın korumaları değişmedi.
+- **C · Yayın paketi:** [27bb293](https://github.com/EmreOzslu/K-l-Mahzeni/commit/27bb293c3c18302383c152fe6e28587a190a2d5f) için `python3 tools/tests/package_release_preflight.py` çalıştırılabilir. Büyük izli dosya reddedildiğinde çıktı oluşmaz; varlık küçültülünce aynı hedefte kaynak işareti, sürüm JSON ve dosya baytları doğrulandı. Test CI’a bağlanmadı; main ve canlı sürüm değişmedi.
+
 ## 20 Aralık 18.45 TRT · Dağıtım izni ve eksiksiz paket
 
 - **A · Lisans denetimi:** Mevcut trafik dışı `python3 tools/lisans.py --kati --yol-farki` deneyi, kaynakları bilinmeyen iki sentetik `snd/` ve `vo/` dosyasını doğru dizin genel kuralıyla kayıtlı saydı. Bu kaynak veya ticari dağıtım izni ispatı değildir; gerçek seslerin lisanssız olduğuna dair bulgu yok. Sırada yayıma giren her ses için dosya/özet, izin ve kaynak kaydı. A dalı değişmedi.
