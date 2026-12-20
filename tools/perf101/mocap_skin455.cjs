@@ -151,7 +151,8 @@ const ctx = {THREE,atob:s=>Buffer.from(s,'base64').toString('latin1'),BECERI435:
 const {m,d,skills} = runInNewContext(get('src/js/x/455_mocap_beceri.js').toString('utf8')+
     '\n;({m:MOCAP455,d:MOCAP455_DATA,skills:MOCAP455_SKILL})',ctx);
 const pilot=process.argv.includes('--two-weight-pilot'),quant=process.argv.includes('--quantize-weights-pilot');
-if(process.argv.includes('--browser-weight-pilot')) browserWeightPilot().catch(e=>{console.error(e);process.exitCode=1;});
+const cold=process.argv.includes('--browser-weight-cold');
+if(cold||process.argv.includes('--browser-weight-pilot')) browserWeightPilot(cold).catch(e=>{console.error(e);process.exitCode=1;});
 else for(const cls of ['sovalye','cadi']) {
     const K=makeRig('assets/hero/'+cls+'.glb');
     const {s,meshes,bones}=K;
@@ -257,12 +258,13 @@ function ushortCandidate(source,cls){
     assert.equal(source.length,bin.length+28+source.readUInt32LE(12));
     return Buffer.concat([h,pj,bh,outBin]);
 }
-async function browserWeightPilot(){
+async function browserWeightPilot(cold){
     const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
     const {gzipSync}=require('node:zlib');
     const paths=['vendor/three-r147/build/three.min.js','vendor/three-r147/examples/js/loaders/GLTFLoader.min.js','src/js/x/455_mocap_beceri.js'];
     const names=['sovalye','cadi'],models=Object.fromEntries(names.map(cls=>{
-        const raw=get('assets/hero/'+cls+'.glb');return [cls,{raw,pilot:ushortCandidate(raw,cls)}];
+        const raw=get('assets/hero/'+cls+'.glb'),pilot=ushortCandidate(raw,cls);
+        return [cls,{raw,pilot,gz:cold?{raw:gzipSync(raw,{level:6}),pilot:gzipSync(pilot,{level:6})}:null}];
     }));
     const files=paths.map(get);
     const page='<!doctype html><canvas></canvas><script src="/lib/0"></script><script src="/lib/1"></script><script src="/lib/2"></script>';
@@ -273,6 +275,9 @@ async function browserWeightPilot(){
             res.end(+l[1]===2?'let P;const BECERI435={cast(){}};function applyStance180(){};\n'+x.toString('utf8')+'\nwindow.qaMocap=({m:MOCAP455,set(p){P=p;}});':x);return;}
         const m=/^\/(sovalye|cadi)\/(raw|pilot)$/.exec(req.url);
         if(m){res.setHeader('Content-Type','model/gltf-binary');res.end(models[m[1]][m[2]]);return;}
+        const g=/^\/(sovalye|cadi)\/(raw|pilot)\.gz$/.exec(req.url);
+        if(g&&cold){const data=models[g[1]].gz[g[2]];res.setHeader('Content-Type','application/gzip');res.setHeader('Content-Length',data.length);
+            res.setHeader('Cache-Control','no-store');res.end(data);return;}
         res.writeHead(204).end();
     });
     let browser;
@@ -281,6 +286,7 @@ async function browserWeightPilot(){
         browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,
             args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--use-gl=angle']});
         const origin='http://127.0.0.1:'+server.address().port;
+        if(cold){await coldWeights(browser,origin,models);return;}
         for(const name of names){
             const p=await browser.newPage(), errors=[];
             p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -355,4 +361,59 @@ async function browserWeightPilot(){
             console.log(JSON.stringify({cls:name,...r,raw:raw.length,pilot:pilot.length,gzipRaw:zipped(raw),gzipPilot:zipped(pilot)}));
         }
     }finally{await browser?.close();server.close();}
+}
+
+async function coldWeights(browser,origin,models){
+    const metric=['transfer','read','decode','parse','bytes','weights','geometry'],round=x=>Math.round(x*100)/100;
+    const summary=(v,select)=>{const a=v.map(x=>x[select]).sort((a,b)=>a-b);
+        return [round(a[0]),round((a[2]+a[3])*.5),round(a[5])];};
+    for(const cls of Object.keys(models)){
+        const out={raw:[],pilot:[]};let pair=[];
+        const seen=[];
+        for(const k of ['raw','pilot','pilot','raw','raw','pilot','pilot','raw','raw','pilot','pilot','raw']){
+            const p=await browser.newPage({serviceWorkers:'block'}),errors=[];
+            p.on('pageerror',e=>errors.push(e.message));
+            p.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
+            try{
+                await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+                await p.goto(origin);
+                const v=await p.evaluate(async({cls,k})=>{
+                    if(THREE.REVISION!=='147')throw Error('Unexpected loader version');
+                    const url=new URL('/'+cls+'/'+k+'.gz',location.href).href;
+                    const start=performance.now(),res=await fetch(url,{cache:'no-store'}),zipped=await res.arrayBuffer(),read=performance.now()-start;
+                    const measure=performance.getEntriesByName(url).at(-1);
+                    if(!res.ok||!measure||measure.encodedBodySize!==zipped.byteLength)throw Error('Missing transfer timing');
+                    const t=performance.now(),stream=new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
+                    const data=await new Response(stream).arrayBuffer(),decode=performance.now()-t;
+                    const loader=new THREE.GLTFLoader(),t1=performance.now();
+                    const scene=(await new Promise((ok,no)=>loader.parse(data,'',ok,no))).scene,parse=performance.now()-t1;
+                    const body=scene.getObjectByName('kg_base'),w=body.geometry.getAttribute('skinWeight'),buffers=new Set();
+                    scene.traverse(o=>{
+                        if(!o.isMesh)return;
+                        for(const a of [...Object.values(o.geometry.attributes),o.geometry.index]){
+                            const array=a?.isInterleavedBufferAttribute?a.data.array:a?.array;
+                            if(array)buffers.add(array.buffer);
+                        }
+                    });
+                    return {transfer:measure.responseEnd-measure.responseStart,read,decode,parse,unpacked:data.byteLength,bytes:zipped.byteLength,
+                        weights:w.array.byteLength,geometry:[...buffers].reduce((n,b)=>n+b.byteLength,0),normalized:w.normalized,
+                        type:w.array.constructor.name};
+                },{cls,k});
+                assert.deepEqual(errors,[]);
+                assert.equal(v.unpacked,models[cls][k].length);
+                assert.equal(v.bytes,models[cls].gz[k].length);
+                assert.equal(v.type,k==='raw'?'Float32Array':'Uint16Array');
+                if(k==='pilot')assert.equal(v.normalized,true);
+                for(const m of metric)assert.ok(Number.isFinite(v[m])&&v[m]>=0,m);
+                out[k].push(v);pair.push([k,v]);if(pair.length===2){seen.push(pair);pair=[];}
+            }finally{await p.close();}
+        }
+        assert.equal(out.raw.length,6);assert.equal(out.pilot.length,6);
+        assert.equal(out.pilot[0].weights*2,out.raw[0].weights);
+        const metrics=Object.fromEntries(Object.entries(out).map(([k,v])=>[k,Object.fromEntries(metric.map(m=>[m,summary(v,m)]))]));
+        const delta=Object.fromEntries(['transfer','read','decode','parse'].map(m=>[m,seen.map(rows=>{
+            const a=Object.fromEntries(rows);return round(a.pilot[m]-a.raw[m]);
+        })]));
+        console.log(JSON.stringify({cls,modelVersions:'raw vs normalized16',instancesPerVersion:6,minMedianMax:metrics,pairDeltasMs:delta}));
+    }
 }
