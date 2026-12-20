@@ -69,6 +69,19 @@ class SigningLookup(unittest.TestCase):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,dict(PASSWORD,id=81)]]),(1,False,False))
     def test_fetch_failure(self):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],fail_list=True),(8,False,False))
+    def test_empty_password_content_is_not_exported(self):
+        self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],password=""),(1,True,False))
+
+    def test_multiline_or_carriage_return_password_is_not_exported(self):
+        for suffix in ("\\nshadow=fixture", "\\rshadow=fixture"):
+            with self.subTest(suffix=repr(suffix)):
+                self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],
+                                              password="fixture-pass"+suffix),(1,True,False))
+
+    def test_release_name_and_tag_must_both_match(self):
+        decoys=[dict(RELEASE,name="other"),dict(RELEASE,tag_name="other")]
+        self.assertEqual(self.run_step([decoys],[[KEY,PASSWORD]]),(1,False,False))
+
     def test_invalid_password_fails(self):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],password="not-the-fixture"),(1,True,False))
 
