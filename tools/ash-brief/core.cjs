@@ -66,7 +66,8 @@ const AshBrief = (() => {
  const noNeedLive=/\b(?:canli yayina|web yayini(?:na)?|canliya (?:almaya|cikmaya|cikarmaya|yayinlamaya|gecirmeye)|uretime (?:almaya|cikmaya|yayinlamaya|gondermeye|gecirmeye)) (?:gerek|ihtiyac) yok(?: (?:lutfen|simdilik))?$/;
  const noNeedMain=/\b(?:ana dala|main(?: e| a)?)(?: (?:almaya|birlestirmeye|pushlamaya|gondermeye))? (?:gerek|ihtiyac) yok(?: (?:lutfen|simdilik))?$/;
  const deniesLive=p=>noLive.test(p)||passiveLive.test(p)||noNeedLive.test(p);
- const deniesMain=p=>noNeedMain.test(p)||(mainTarget.test(p)&&noMain.test(p));
+ const holdMainTransfer=/\b(?:ana dal(?:a|i)|main(?: e| i|e)?) (?:aktar(?:ma(?:yin|yalim)?|ilmasin)|tasi(?:ma(?:yin|yalim)?|nmasin))(?: (?:lutfen|sakin|simdilik)){0,2}$/;
+ const deniesMain=p=>noNeedMain.test(p)||holdMainTransfer.test(p)||(mainTarget.test(p)&&noMain.test(p));
  // Protect an excluded asset in short “A değil, B’yi yap” lists.
  // Exact suffix keeps questions (“değil mi?”) and numeric comparisons out.
  const assetContrast=/^(?:sadece )?(?:harita ikonu|mobil hud|kontrol tusu|karakter modeli|envanter|animasyon|minimap|hud|(?:png )?ikon(?:u|lari)?|model(?:i)?) degil$/;
@@ -119,7 +120,9 @@ const AshBrief = (() => {
  }
  function targetClauses(s){
   return guardAndBoundaries(s).split(/[\n;!?]+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
-   const fragments=splitException(sentence).flatMap(p=>p.split(/,\s+/)).map(x=>x.trim()).filter(Boolean),result=[];
+   const fragments=splitException(sentence).flatMap(p=>p.split(/,\s+/)).flatMap(p=>{
+    const parts=p.split(/\s+ve\s+/i);return parts.length>1&&parts.some(x=>holdMainTransfer.test(routeTerms(x)))?parts:[p];
+   }).map(x=>x.trim()).filter(Boolean),result=[];
    for(const fragment of fragments){
     const p=routeTerms(fragment);
     if((protectedListTail.test(p)||sizeGuard.test(p)||preserveHudPosition(p))&&!activeEdit.test(p)){
@@ -354,5 +357,3 @@ const AshBrief = (() => {
  return {create,brief};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=AshBrief;
-
-

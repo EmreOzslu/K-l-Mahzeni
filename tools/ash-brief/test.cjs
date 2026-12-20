@@ -1466,3 +1466,6 @@ for(const [q,w] of [
  if(/sosyal/.test(q)) assert.ok(!r.files.includes('ops/cloudflare/account/brorest.mjs'),q);
 }
 console.log('HUD sabit konum ve kaydırmama: 7 vaka geçti.');
+
+for(const [q,g,change] of [["Ayarları düzelt ve ana dala aktarma.","ana dala aktarma",true],["Paneli sadeleştir; main’e aktarmayın lütfen.","main’e aktarmayın lütfen",true],["Ayarları düzelt; ana dala taşıma.","ana dala taşıma",true],["Ayarları düzelt; ana dala aktarılmasın.","ana dala aktarılmasın",true],["Ayarları düzelt; ana dala aktarma. Main’e pushla.","ana dala aktarma",true],["Ana dala aktarma mı dedin?",null,false],["Paneli düzelt; ana dalı aktarma hedefi yap.",null,true],["Ana dalı incele ve logu taşıma.",null,false]]){const r=e.route(q);assert.equal(r.guards.some(x=>/(?:ana dal[ai]|main[’']e).*(?:aktar|taşı)/iu.test(x)),!!g,q);if(g)assert.ok(r.guards.includes(g),q);assert.equal(r.flags.changeRequested,change,q);assert.equal(r.flags.mainRequested,false,q);assert.equal(r.flags.publishRequested,false,q);assert.equal(r.stats.modules,100,q);}
+console.log('Ana dala aktarma yasağı: 8 vaka geçti.');
