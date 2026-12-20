@@ -17,9 +17,11 @@ def apply_demo_atlas(page: str, root: Path) -> str:
     start = page.index(MARKER)
     end = page.index("\n})();", start)
     segment = page[start:end]
-    if segment.count(NEW_STATE) == 1 and segment.count(NEW_FETCH) == 1:
+    old = (segment.count(OLD_STATE), segment.count(OLD_FETCH))
+    reviewed = (segment.count(NEW_STATE), segment.count(NEW_FETCH))
+    if reviewed == (1, 1) and old == (0, 0):
         return page
-    if segment.count(OLD_STATE) != 1 or segment.count(OLD_FETCH) != 1:
+    if old != (1, 1) or reviewed != (0, 0):
         raise ValueError("Unexpected 556 demo loader; recheck reviewed scope")
     segment = segment.replace(OLD_STATE, NEW_STATE, 1).replace(OLD_FETCH, NEW_FETCH, 1)
     return page[:start] + segment + page[end:]
