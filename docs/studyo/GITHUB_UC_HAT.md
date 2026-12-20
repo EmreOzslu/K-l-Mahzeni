@@ -3,6 +3,14 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 22.15 TRT · Bölge geçişleri, ana dal koruması ve paket testi
+
+- **A · Kare ölçümü:** [0277fa8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/0277fa89d9a54ed7753862378a404b1b743d5811) peş peşe bölge geçişlerini ayrı raporluyor; yarım, iç içe ve başarısız yüklemeleri uydurma ilk kare olmadan işaretliyor. Görev dalından tekrar alınan dosyalarla sekiz Node kontrolü geçti. Fiziksel cihaz ölçümü yok.
+- **B · AshBrief:** [1ed699d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/1ed699dc642cb37e11352cf76edd12f4bbb4069e) “ana dala aktarma” ve “main’e aktarmayın” gibi kısıtları koruyor; bağımsız düzenlemeleri engellemiyor ve sonraki çelişkili push ifadesini onay saymıyor. Sekiz yeni vaka ve mevcut 100 modül paketi geçti.
+- **C · Android paket denetimi:** [59c7570](https://github.com/EmreOzslu/K-l-Mahzeni/commit/59c7570aa97f77d77087251e9e8ce1d6a146b11d) 22 sentetik APK/AAB testi geçti. Alt dizindeki Türkçe/Unicode dosya yolu, aynı boyutta içeriği değişmiş dosya ve yanlış paket öneki ayrı ayrı denetlendi. Gerçek APK, AAB veya imzalama çalıştırılmadı.
+
+Ana dal ve canlı sürüm değiştirilmedi. Sırada test dallarındaki doğrulanabilir bir sonraki dar kapsamlı aday.
+
 ## 20 Aralık 21.45 TRT · GPU örnekleri, HUD yerleşimi ve Android denetimi
 
 - **A · GPU kare raporu:** [69d6d76](https://github.com/EmreOzslu/K-l-Mahzeni/commit/69d6d7633b2a3098a510973bac5803b9eba37406) geçerli GPU sonucu olmayan kayda artık ölçüldü demez; aynı karedeki geçerli çizim sürelerini toplar. Görev dalından tekrar alınan kodla yedi sentetik kontrol geçti. Fiziksel cihaz süresi ölçülmedi.
