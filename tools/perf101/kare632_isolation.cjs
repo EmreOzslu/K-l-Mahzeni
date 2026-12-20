@@ -24,3 +24,37 @@ assert.equal(count,2,'only actual play draws belong to measured frame intervals'
 assert.equal(gaps.p50,16);
 assert.equal(gaps.p95,16);
 console.log('PASS: covered out-of-loop draw + skipped RAFs cannot inflate active draw count or interval.');
+
+// Synthetic timer API: no hardware or FPS measurement.
+function load(src,name) {
+ return new Function(`
+ let window={},location={search:''},MODE='play',Z={kind:'kale'},clock=0,draw=true,ready=false,disjoint=false,elapsed=1200000,deleted=0,created=0,repeat=1;
+ let render=()=>{},loop=t=>{if(draw)for(let i=0;i<repeat;i++)render();};
+ const performance={now:()=>++clock/10}; const addEventListener=()=>{},removeEventListener=()=>{};
+ const gl={QUERY_RESULT_AVAILABLE:1,QUERY_RESULT:2,getExtension:()=>${name!=='unsupported'}?{TIME_ELAPSED_EXT:3,GPU_DISJOINT_EXT:4}:null,
+   createQuery:()=>{created++;return {};},beginQuery:()=>{},endQuery:()=>{},deleteQuery:()=>deleted++,getParameter:()=>disjoint,getQueryParameter:(_,flag)=>flag===1?ready:elapsed};
+ const renderer={info:{memory:{}},getContext:()=>gl};
+ ${src}
+ window.KO632.start({stage:'pilot'});
+ switch (${JSON.stringify(name)}) {
+ case 'outside': render();ready=true;draw=false;loop(16);break;
+ case 'pending': loop(16);loop(32);break;
+ case 'valid': loop(16);repeat=2;loop(32);ready=true;break;
+ case 'disjoint': loop(16);disjoint=true;ready=true;break;
+ case 'invalid': elapsed=NaN;loop(16);ready=true;break;
+ case 'unsupported': loop(16);break;
+ }
+ const r=window.KO632.stop();
+ return {gpu:r.gpu,k:r.kareSayisi,st:r.asamalar[0].gpu,created,deleted};
+ `)();
+}
+for(const name of ['outside','pending','valid','disjoint','invalid','unsupported']){
+  const b=load(src,name);
+  if(name==='valid'){assert.equal(b.gpu.olculdu,true);assert.equal(b.gpu.ornek,2);assert.equal(b.st.p50,2.4);}
+  else {assert.equal(b.gpu.olculdu,false);assert.equal(b.gpu.ornek,0);assert.ok(b.gpu.neden);}
+  if(name==='outside')assert.equal(b.created,0);
+  if(name==='pending')assert.equal(b.gpu.atilan,2);
+  if(name==='disjoint'||name==='invalid')assert.equal(b.gpu.atilan,1);
+  assert.equal(b.created,b.deleted);
+  console.log('PASS: GPU timer sample test ('+name+').');
+}
