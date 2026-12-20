@@ -3,6 +3,14 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 21.15 TRT · Isınma kareleri, ölçüm dili ve Android testleri
+
+- **A · Kare raporu:** [8cb0c02](https://github.com/EmreOzslu/K-l-Mahzeni/commit/8cb0c02649d01866c6e8475a54a2c062e91a06b9) ilk adlandırılmış aşamadan önceki ölçümleri artık JSON'da da tutar. Altı kareli V8 testinde iki kayıp örnek geri döndü; sonraki aşama ve tek aşamalı özet değişmedi.
+- **B · Ash Brief:** [57f8cd5](https://github.com/EmreOzslu/K-l-Mahzeni/commit/57f8cd5c4037fa15fe1807d33cc5ff39691438f9) emülasyonu fiziksel cihaz testi olarak sunmama ve sabit FPS garantisi vermeme şartlarını ölçüm görevinde korur. Yedi yeni senaryo ve 100 modülün tam testi geçti.
+- **C · Android CI testi:** [fc88ee6](https://github.com/EmreOzslu/K-l-Mahzeni/commit/fc88ee601613c7804b844a6e19552272ef47a895) gerçek LF/CR karakterli hatalı parola girdisinin imza adımına veya ortam değişkenlerine ulaşmadığını yerel örneklerle sınar. 14 test geçti; kontrol kaldırıldığında iki vaka beklenen biçimde düştü. Gerçek kimlik bilgileri kullanılmadı.
+
+Fiziksel FPS ölçülmedi. Varsayılan dal, canlı oyun ve dağıtım ayarları değişmedi.
+
 ## 20 Aralık 20.45 TRT · Örnek sınırı, APK koruması ve indirme hatası
 
 - **A · Kare raporu:** [12b1fd8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/12b1fd887e526932bebde9a90b406e18ffb8ebc1) kayıt sınırından sonra başlayan aşamaları ölçülmemiş olarak gösterir. 36.050 karelik yerel testte iki sahte 31ms değeri kaldırıldı, geçerli önceki örnek değişmedi. Oyun FPS’si ölçülmedi.
