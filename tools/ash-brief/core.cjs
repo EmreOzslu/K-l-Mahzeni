@@ -201,7 +201,13 @@ const AshBrief = (() => {
     if(/\?\s*$/u.test(sentence))return [];
     return sentence.replace(literalSpan,' ').split(/\s*,\s*|\s+(?:ama|ancak)\s+/iu).map(w=>w.trim().replace(/[.!]$/u,'')).filter(w=>/^(?:(?:(?:bunu|sonucu|sonuclari|olcumu|emulasyonu) )?fiziksel cihaz testi gibi sunma|(?:sabit )?\d+(?: \d+)? fps garantisi verme)$/.test(routeTerms(w)));
    });
-   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards),...saveGuards,...packageGuards,...measurementGuards]);
+   // Disabling the automatic hint does not remove the voluntary Rest Stone hints.
+   const restTipKeep=p=>/^dinlenme tas(?:i n?da|inda|i da|inda da|larinda) (?:mevcut )?(?:ipuclari|ipucu|ipuclarini)(?: sekmesi)? (?:kalsin|koru|aynen kalsin|silme)$/.test(routeTerms(p));
+   const restTipGuards=text.split(/(?<=[.!?])\s+|[\r\n]+/u).flatMap(sentence=>{
+    if(/\?\s*$/u.test(sentence))return [];
+    return sentence.replace(literalSpan,' ').split(/\s*[,;]\s*|\s+(?:ama|ancak)\s+/iu).map(w=>w.trim().replace(/[.!]$/u,'')).filter(restTipKeep);
+   });
+   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards),...saveGuards,...packageGuards,...measurementGuards,...restTipGuards]);
    const combatParts=parts.map(routeTerms);
    for(const [n,p] of combatParts.entries()){
     if(attackResPolicy(p)&&attackResCap(p)||n>0&&attackResScope(combatParts[n-1])&&/^(?:%|yuzde) \d+(?: \d+)? (?:limit|tavan|ust sinir) olsun$/.test(p))guards.push(parts[n]);
