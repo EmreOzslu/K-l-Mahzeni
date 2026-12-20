@@ -1442,3 +1442,9 @@ console.log('Gömülü kayıt koruması: 5 vaka geçti.');
 
 for(const [q,w] of [["APK üret ama dağıtma.","dağıtma"],["APK’ya alma, sadece web için hazırla. Canlıya yayınlama.","APK’ya alma"],["PWA olarak açılışı düzelt, APK’yı elleme.","APK’yı elleme"],["iPad testi bitince kapalı betaya al, herkese açma.","herkese açma"],["APK üret. APK’yı dağıtma mı dedin?",null],["“APK üret ama dağıtma” ifadesini rapora örnek olarak yaz.",null],["Raporu hazırla ama dağıtma.",null]]){const r=e.route(q);if(w)assert.ok(r.guards.includes(w),q);else assert.deepEqual(r.guards,[],q);assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);}
 console.log('APK / özel dağıtım yasağı: 7 vaka geçti.');
+
+for(const [q,w] of [["Mahzen FPS ölçümünü yap, fiziksel cihaz testi gibi sunma.","fiziksel cihaz testi gibi sunma"],["Android mobil kare süresini ölç ama sonucu fiziksel cihaz testi gibi sunma.","sonucu fiziksel cihaz testi gibi sunma"],["Android FPS ölç, sabit 65 FPS garantisi verme.","sabit 65 FPS garantisi verme"],["Android FPS ölç. Sabit 65 FPS garantisi verme.","Sabit 65 FPS garantisi verme"],["Fiziksel cihaz testi gibi sunma mı dedin?",null],["“Sabit 65 FPS garantisi verme” cümlesini örnek olarak yaz.",null],["Android FPS ölç, 65 FPS hedefi olsun.",null]]){
+ const r=e.route(q);if(w){assert.ok(r.guards.includes(w),JSON.stringify([q,r]));assert.equal(r.mode,'inceleme',q);}else assert.ok(!r.guards.some(g=>/gibi sunma|fps garantisi verme/i.test(g)),q);
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Ölçüm raporunun sınırları: 7 vaka geçti.');
