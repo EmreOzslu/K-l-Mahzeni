@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { runInNewContext } = require('node:vm');
-const root = process.argv.slice(2).find(a=>a!=='--two-weight-pilot') || path.resolve(__dirname, '../..');
+const root = process.argv.slice(2).find(a=>!a.startsWith('--')) || path.resolve(__dirname, '../..');
 const get = file => fs.readFileSync(path.resolve(root, file));
 const THREE = require(path.resolve(root, 'vendor/three-r147/build/three.min.js'));
 assert.equal(THREE.REVISION, '147');
@@ -107,6 +107,39 @@ function twoWeightPilot(mesh){
     }
     return {affected, apply(){w.array.set(active);},restore(){w.array.set(source);}};
 }
+// Represent the same positive influence set as normalized integers. Exact
+// per-vertex integer sums model normalized glTF UBYTE/USHORT accessors.
+function quantizePilot(mesh,bits){
+    const w=mesh.geometry.getAttribute('skinWeight'), source=w.array.slice();
+    const max=2**bits-1, packed=new (bits===8?Uint8Array:Uint16Array)(source.length), row=[];
+    for(let i=0;i<source.length;i+=4){
+        row.length=0;
+        let sum=0;for(let j=0;j<4;j++)sum+=source[i+j];
+        assert.ok(sum>0);
+        let used=0;
+        for(let j=0;j<4;j++){
+            const v=source[i+j]/sum*max;
+            const minimum=v>0?1:0;
+            const n=Math.max(minimum,Math.floor(v));
+            row.push({j,v,minimum,n});used+=n;
+        }
+        while(used<max){
+            const x=row.reduce((a,b)=>b.v-b.n>a.v-a.n?b:a);x.n++;used++;
+        }
+        while(used>max){
+            const x=row.filter(v=>v.n>v.minimum).reduce((a,b)=>b.n-b.v>a.n-a.v?b:a);
+            x.n--;used--;
+        }
+        for(const x of row){
+            assert.equal(x.n>0,source[i+x.j]>0);
+            packed[i+x.j]=x.n;
+        }
+        assert.equal(row.reduce((t,x)=>t+x.n,0),max);
+    }
+    const normalized=Float32Array.from(packed,v=>v/max);
+    return {bits,raw:source.byteLength,packed:packed.byteLength,samples:0,worst:0,worstClip:'',
+       apply(){w.array.set(normalized);},restore(){w.array.set(source);}};
+}
 function maxDrift(a,b) {
     assert.equal(a.length,b.length);
     let max=0;
@@ -117,12 +150,13 @@ function maxDrift(a,b) {
 const ctx = {THREE,atob:s=>Buffer.from(s,'base64').toString('latin1'),BECERI435:{cast(){}},applyStance180(){}};
 const {m,d,skills} = runInNewContext(get('src/js/x/455_mocap_beceri.js').toString('utf8')+
     '\n;({m:MOCAP455,d:MOCAP455_DATA,skills:MOCAP455_SKILL})',ctx);
-const pilot=process.argv.includes('--two-weight-pilot');
+const pilot=process.argv.includes('--two-weight-pilot'),quant=process.argv.includes('--quantize-weights-pilot');
 for(const cls of ['sovalye','cadi']) {
     const K=makeRig('assets/hero/'+cls+'.glb');
     const {s,meshes,bones}=K;
     const trial=pilot?twoWeightPilot(meshes.kg_base):null;
     let worst=0, worstClip='', samples=0;
+    const cases=quant?[8,16].map(n=>quantizePilot(meshes.kg_base,n)):[];
     assert.equal(bones.length,53);
     assert.equal(m.bones(K).length,d.bones.length);
     const raw= Object.values(meshes).map(x=>x.name);
@@ -147,6 +181,16 @@ for(const cls of ['sovalye','cadi']) {
             m.draw(K,phase);
             assert.ok(s.matrixWorld.equals(rootMat),id+' changed world root');
             assert.ok(leg.every((b,j)=>b.matrixWorld.equals(legMat[j])),id+' changed leg motion');
+            if(cases.length){
+                const expected=snapshot(meshes.kg_base,true);
+                for(const c of cases){
+                    c.apply();
+                    try{const d=maxDrift(expected,snapshot(meshes.kg_base,true));
+                        if(d>c.worst){c.worst=d;c.worstClip=id+':'+phase;}
+                        c.samples+=expected.length/3;
+                    }finally{c.restore();}
+                }
+            }
             if(trial){
                 const expected=snapshot(meshes.kg_base,true);
                 trial.apply();
@@ -176,5 +220,5 @@ for(const cls of ['sovalye','cadi']) {
         skills:usedSkills.length,clips:active,sampledPoses:active*7,
         sampledBodyVertices:original.kg_base.length/3,
         checkedBootVertices:Object.keys(meshes).filter(n=>n.includes('boots')).reduce((a,n)=>a+original[n].length/3,0),
-        maxBody,maxBoot,maxEnd,...(trial?{twoWeightPilot:{affectedVertices:trial.affected,samples,worst,worstClip,tolerance:.001,parity:worst<.001}}:{})}));
+        maxBody,maxBoot,maxEnd,...(quant?{normalizedIntegerWeightPilot:cases.map(({bits,raw,packed,samples,worst,worstClip})=>({bits,raw,packed,samples,worst,worstClip,tolerance:.001,parity:worst<.001}))}:{}),...(trial?{twoWeightPilot:{affectedVertices:trial.affected,samples,worst,worstClip,tolerance:.001,parity:worst<.001}}:{})}));
 }
