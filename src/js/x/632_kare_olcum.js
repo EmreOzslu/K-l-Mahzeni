@@ -36,17 +36,17 @@ function koGpuInit632(){const G=KO632.gpu;G.q=[];G.drop=0;try{const gl=renderer.
 function koGpuPoll632(){const G=KO632.gpu;if(!G.ok||!G.q.length)return;const gl=G.gl,x=G.ext;let dis=false;try{dis=!!gl.getParameter(x.GPU_DISJOINT_EXT);}catch(e){}
  if(dis){for(const q of G.q)try{gl.deleteQuery(q.q);}catch(e){}G.drop+=G.q.length;G.q=[];return;}
  while(G.q.length){const q=G.q[0];let ready=false;try{ready=gl.getQueryParameter(q.q,gl.QUERY_RESULT_AVAILABLE);}catch(e){}if(!ready)break;G.q.shift();
-  try{const ns=gl.getQueryParameter(q.q,gl.QUERY_RESULT);if(q.i<KO632.N)KO632.gp[q.i]=ns/1e6;gl.deleteQuery(q.q);}catch(e){G.drop++;}}}
+  try{const ns=gl.getQueryParameter(q.q,gl.QUERY_RESULT);if(!Number.isFinite(ns)||ns<=0)G.drop++;else if(q.i<KO632.N)KO632.gp[q.i]+=ns/1e6;}catch(e){G.drop++;}finally{try{gl.deleteQuery(q.q);}catch(e){}}}}
 function koStart632(o){o=o||{};if(KO632.on)return false;if(typeof MODE==='undefined')return false;const K=KO632;
  if(!K.dt)koAlloc632();K.on=true;K.i=0;K.t0=koNow632();K.last=0;K.own=0;K.orig=[];K.zones=[];K.zoneOpen=null;K.inp=[];K.inpPend=[];K.inpRej=0;K.acc=null;
  K.aud={n:0,ms:[],live:0,peak:0};K.mem=[];K.heap=[];K.stages=o.stage?[{name:koRedact632(o.stage),i:0}]:[];K.stage=o.stage||'';K.tag=koRedact632(o.tag||'');K.last10=null;
- K.refresh=o.refresh||(typeof HZ64!=='undefined'&&HZ64.disp?1000/HZ64.disp:1000/60);K.cur={lg:0,pr:0,dm:0,rd:0,r:0};K.skip=0;K.gp.fill(0);
+ K.refresh=o.refresh||(typeof HZ64!=='undefined'&&HZ64.disp?1000/HZ64.disp:1000/60);K.cur={lg:0,pr:0,dm:0,rd:0,r:0};K.skip=0;K.inFrame=false;K.gp.fill(0);
  for(const k of Object.keys(KO632_GRP))koWrapGroup632(k);try{koWrapObj632(PA,'update','pr');koWrapObj632(PN,'update','pr');}catch(e){}
  /* çizim: GPU sorgusu render çevresinde */
- koGpuInit632();if(K.gpu.ok){const f=render;const g=function(){const G=K.gpu,gl=G.gl;let q=null;try{q=gl.createQuery();gl.beginQuery(G.ext.TIME_ELAPSED_EXT,q);}catch(e){q=null;}
-   try{return f.apply(this,arguments);}finally{if(q){try{gl.endQuery(G.ext.TIME_ELAPSED_EXT);G.q.push({q,i:K.i});}catch(e){}}}};g.__ko632=1;K.orig.push(['render',f,g]);try{eval('render=g');}catch(e){}}
+ koGpuInit632();if(K.gpu.ok){const f=render;const g=function(){const G=K.gpu,gl=G.gl;let q=null;if(K.inFrame&&K.i<K.N)try{q=gl.createQuery();gl.beginQuery(G.ext.TIME_ELAPSED_EXT,q);}catch(e){if(q)try{gl.deleteQuery(q);}catch(_){}q=null;G.drop++;}
+   try{return f.apply(this,arguments);}finally{if(q){try{gl.endQuery(G.ext.TIME_ELAPSED_EXT);G.q.push({q,i:K.i});}catch(e){G.drop++;try{gl.deleteQuery(q);}catch(_){} }}}};g.__ko632=1;K.orig.push(['render',f,g]);try{eval('render=g');}catch(e){}}
  /* kare: en dış sarmalayıcı (tüm diğer loop katmanlarından sonra kurulur, ölçüm bitince söküler) */
- {const f=loop;const g=function(now){const C=K.cur;C.lg=C.pr=C.dm=C.rd=C.r=0;const a=koNow632();const r=f.apply(this,arguments);const b=koNow632();koFrame632(now,a,b);return r;};g.__ko632=1;K.orig.push(['loop',f,g]);try{eval('loop=g');}catch(e){}}
+ {const f=loop;const g=function(now){const C=K.cur;C.lg=C.pr=C.dm=C.rd=C.r=0;const a=koNow632();let r;K.inFrame=true;try{r=f.apply(this,arguments);}finally{K.inFrame=false;}const b=koNow632();koFrame632(now,a,b);return r;};g.__ko632=1;K.orig.push(['loop',f,g]);try{eval('loop=g');}catch(e){}}
  /* bölge kurulumları (P108) */
  for(const n of ['enterFloor','goTown','switchZone']){let f;try{f=eval(n);}catch(e){continue;}if(typeof f!=='function')continue;
   const g=function(){const t=koNow632();const outer=!K.zoneOpen;if(outer)K.zoneOpen={fn:n,t,setup:0,first:null,ten:[],arg:typeof arguments[0]==='number'?arguments[0]:null};
@@ -92,10 +92,11 @@ function koReport632(){const K=KO632,n=Math.min(K.i,K.N),bounds=K.stages.length?
    dom:koStats632(sec(K.dm,B.a,B.b)),cizim:koStats632(sec(K.rd,B.a,B.b)),gpu:gp.length?koStats632(gp):null,
    ust16:dt.filter(v=>v>16.67).length,ust33:dt.filter(v=>v>33.3).length,ust50:dt.filter(v=>v>50).length,kacan:koMiss632(dt,K.refresh),gecisKaresi:B.a<n?+(K.dt[B.a]||0).toFixed(2):null};});
  const ownPer=n?K.own/n:0,hs=K.heap;let gcDrops=0;for(let j=1;j<hs.length;j++)if(hs[j]<hs[j-1]-1048576)gcDrops++;
+ let gpuCount=0;for(let i=0;i<n;i++)if(K.gp[i]>0)gpuCount++;
  let gpuName='';try{gpuName=typeof HZ64!=='undefined'?HZ64.gpu:'';}catch(e){}
  return{surum:typeof KMVER!=='undefined'?KMVER:'',etiket:K.tag,ekranAraligi:+K.refresh.toFixed(3),kareSayisi:n,atlananTur:K.skip||0,
   olcumMaliyeti:{toplamMs:+K.own.toFixed(2),kareBasiMs:+ownPer.toFixed(4)},
-  gpu:{olculdu:K.gpu.ok,neden:K.gpu.why,atilan:K.gpu.drop,cizici:koRedact632(gpuName).slice(0,80),yazilim:/SwiftShader|llvmpipe|Software/i.test(gpuName)},
+  gpu:{olculdu:gpuCount>0,ornek:gpuCount,neden:gpuCount?'':K.gpu.why||'Geçerli GPU örneği yok',atilan:K.gpu.drop,cizici:koRedact632(gpuName).slice(0,80),yazilim:/SwiftShader|llvmpipe|Software/i.test(gpuName)},
   asamalar:stages,bolgeler:K.zones.map(z=>({fn:z.fn,arg:z.arg,kurulumMs:+z.setup.toFixed(1),ilkKareMs:z.first==null?null:+z.first.toFixed(1),onKare:z.ten})),
   bellek:K.mem,yigin:{ornek:hs.length,tepeMB:hs.length?+(Math.max(...hs)/1048576).toFixed(1):null,gcTahmini:gcDrops,not:'yığın düşüşü >1 MB = tahmini GC'},
   girdi:{ornek:K.inp,reddedilen:K.inpRej,kabul:koStats632(K.inp.map(x=>x.kabul)),sunum:koStats632(K.inp.map(x=>x.sunum))},
