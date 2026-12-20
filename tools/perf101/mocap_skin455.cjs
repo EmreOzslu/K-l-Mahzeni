@@ -151,8 +151,8 @@ const ctx = {THREE,atob:s=>Buffer.from(s,'base64').toString('latin1'),BECERI435:
 const {m,d,skills} = runInNewContext(get('src/js/x/455_mocap_beceri.js').toString('utf8')+
     '\n;({m:MOCAP455,d:MOCAP455_DATA,skills:MOCAP455_SKILL})',ctx);
 const pilot=process.argv.includes('--two-weight-pilot'),quant=process.argv.includes('--quantize-weights-pilot');
-const cold=process.argv.includes('--browser-weight-cold');
-if(cold||process.argv.includes('--browser-weight-pilot')) browserWeightPilot(cold).catch(e=>{console.error(e);process.exitCode=1;});
+const cold=process.argv.includes('--browser-weight-cold'),tex=process.argv.includes('--browser-texture-inventory');
+if(tex||cold||process.argv.includes('--browser-weight-pilot')) browserWeightPilot(cold,tex).catch(e=>{console.error(e);process.exitCode=1;});
 else for(const cls of ['sovalye','cadi']) {
     const K=makeRig('assets/hero/'+cls+'.glb');
     const {s,meshes,bones}=K;
@@ -258,12 +258,12 @@ function ushortCandidate(source,cls){
     assert.equal(source.length,bin.length+28+source.readUInt32LE(12));
     return Buffer.concat([h,pj,bh,outBin]);
 }
-async function browserWeightPilot(cold){
+async function browserWeightPilot(cold,tex){
     const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
     const {gzipSync}=require('node:zlib');
     const paths=['vendor/three-r147/build/three.min.js','vendor/three-r147/examples/js/loaders/GLTFLoader.min.js','src/js/x/455_mocap_beceri.js'];
     const names=['sovalye','cadi'],models=Object.fromEntries(names.map(cls=>{
-        const raw=get('assets/hero/'+cls+'.glb'),pilot=ushortCandidate(raw,cls);
+        const raw=get('assets/hero/'+cls+'.glb'),pilot=tex?null:ushortCandidate(raw,cls);
         return [cls,{raw,pilot,gz:cold?{raw:gzipSync(raw,{level:6}),pilot:gzipSync(pilot,{level:6})}:null}];
     }));
     const files=paths.map(get);
@@ -287,6 +287,7 @@ async function browserWeightPilot(cold){
             args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--use-gl=angle']});
         const origin='http://127.0.0.1:'+server.address().port;
         if(cold){await coldWeights(browser,origin,models);return;}
+        if(tex){await textureInventory(browser,origin,names);return;}
         for(const name of names){
             const p=await browser.newPage(), errors=[];
             p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -416,4 +417,80 @@ async function coldWeights(browser,origin,models){
         })]));
         console.log(JSON.stringify({cls,modelVersions:'raw vs normalized16',instancesPerVersion:6,minMedianMax:metrics,pairDeltasMs:delta}));
     }
+}
+
+async function textureInventory(browser,origin,names){
+    const all=[];
+    for(const cls of names){
+        const {doc,bin}=unpack('assets/hero/'+cls+'.glb');
+        const images=doc.images.map((image,i)=>{
+            assert.equal(image.mimeType,'image/webp');
+            const v=doc.bufferViews[image.bufferView],off=v.byteOffset||0;
+            return {i,bytes:bin.subarray(off,off+v.byteLength),slots:new Set()};
+        });
+        const ref=(tag,tex)=>{
+            if(tex?.index==null)return;
+            const t=doc.textures[tex.index],i=t.extensions?.EXT_texture_webp?.source??t.source;
+            assert.ok(images[i]);images[i].slots.add(tag);
+        };
+        for(const mat of doc.materials){
+            ref('baseColor',mat.pbrMetallicRoughness?.baseColorTexture);
+            ref('metallicRoughness',mat.pbrMetallicRoughness?.metallicRoughnessTexture);
+            ref('normal',mat.normalTexture);ref('occlusion',mat.occlusionTexture);ref('emissive',mat.emissiveTexture);
+        }
+        const p=await browser.newPage({serviceWorkers:'block'}),errors=[];
+        p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
+        await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+        await p.goto(origin);
+        const result=await p.evaluate(async ({cls,indices})=>{
+            if(THREE.REVISION!=='147')throw Error('unexpected loader revision');
+            const glb=await(await fetch('/'+cls+'/raw')).arrayBuffer(),l=new THREE.GLTFLoader();
+            const m=await new Promise((a,b)=>l.parse(glb,'',a,b));
+            const c=document.querySelector('canvas'),gl=c.getContext('webgl2',{antialias:false});
+            if(!gl)throw Error('WebGL2 unavailable');
+            const uploads=[],store=gl.texStorage2D.bind(gl);
+            gl.texStorage2D=function(target,levels,format,w,h){
+                if(target===gl.TEXTURE_2D&&w>1&&h>1)uploads.push({levels,format,w,h});
+                return store(...arguments);
+            };
+            try{
+                const re=new THREE.WebGLRenderer({canvas:c,context:gl});re.setSize(256,256,false);
+                const s=new THREE.Scene().add(m.scene,new THREE.AmbientLight(0xffffff,1));
+                const cam=new THREE.PerspectiveCamera(35,1,.01,100);cam.position.set(2.5,1.3,3);cam.lookAt(0,.9,0);re.render(s,cam);
+                if(gl.getError()||!re.info.render.calls)throw Error('texture draw failed');
+                const textures=await Promise.all(indices.map(i=>m.parser.getDependency('texture',i)));
+                const dims=textures.map(t=>{const a=m.parser.associations.get(t);return {texture:a?.textures??null,w:t.image.width,h:t.image.height,mips:t.generateMipmaps};});
+                const stats={dims,uploads,textures:re.info.memory.textures,calls:re.info.render.calls};
+                re.dispose();return stats;
+            }finally{gl.texStorage2D=store;}
+        },{cls,indices:doc.textures.map((_,i)=>i)});
+        await p.close();assert.deepEqual(errors,[]);
+        const rows=result.dims.map((d,i)=>{
+            assert.ok(d.w>0&&d.h>0);
+            const t=doc.textures[i],k=t.extensions?.EXT_texture_webp?.source??t.source,s=images[k];
+            return {image:k,w:d.w,h:d.h,bytes:s.bytes.length,slots:[...s.slots],mips:d.mips};
+        });
+        assert.ok(result.uploads.length>0,'No actual texture uploads observed');
+        const perPixel={32856:4,35907:4,32849:3,35905:3,33321:1,33323:2};
+        const uploads=result.uploads.filter(x=>Object.hasOwn(perPixel,x.format));
+        const other=result.uploads.filter(x=>!Object.hasOwn(perPixel,x.format));
+        const formats=new Set(uploads.map(v=>v.format));
+        const estimate=(q,block)=>{
+            let bytes=0,w=q.w,h=q.h;
+            for(let level=0;level<q.levels;level++){
+                bytes+=block?Math.ceil(w/4)*Math.ceil(h/4)*16:w*h*perPixel[q.format];
+                w=Math.max(1,w>>1);h=Math.max(1,h>>1);
+            }
+            return bytes;
+        };
+        assert.ok(uploads.length>0,'no 8-bit color/data texture allocations: '+JSON.stringify(other));
+        all.push(...images.map(o=>({...o,cls})));
+        console.log(JSON.stringify({cls,embeddedImages:images.length,embeddedBytes:images.reduce((s,x)=>s+x.bytes.length,0),
+            largest:rows.sort((a,b)=>b.bytes-a.bytes).slice(0,4),uploads:uploads.length,formats:[...formats],other,
+            rendererTextures:result.textures,calls:result.calls,estimatedColorMipBytes:uploads.reduce((s,x)=>s+estimate(x,false),0),
+            modeled16ByteBlockMipBytes:uploads.reduce((s,x)=>s+estimate(x,true),0)}));
+    }
+    const unique=[];
+    for(const im of all){const other=unique.find(j=>j.bytes.equals(im.bytes));if(other)other.copies++;else unique.push({...im,copies:1});}
+    console.log(JSON.stringify({images:all.length,unique:unique.length,exactRepeatPayloadBytes:unique.reduce((s,x)=>s+x.bytes.length*(x.copies-1),0)}));
 }
