@@ -23,6 +23,7 @@ elif args==["api","repos/fixture/repo/releases/71/assets?per_page=100","--pagina
     pages=json.loads(os.environ["MOCK_ASSETS"])
 elif args in [["api","-H","Accept: application/octet-stream","repos/fixture/repo/releases/assets/"+i] for i in ["81","82"]]:
     with pathlib.Path("download.log").open("a") as f: f.write(args[-1]+"\\n")
+    if args[-1].rsplit("/",1)[-1]==os.environ.get("FAIL_DOWNLOAD"): sys.exit(11)
     sys.stdout.write("fixture-key" if args[-1].endswith("81") else os.environ["MOCK_PASSWORD"])
     sys.exit(0)
 else:
@@ -37,7 +38,7 @@ RELEASE={"id":71,"draft":True,"tag_name":"km-signing-key","name":"km-signing"}
 KEY={"id":81,"name":"km.keystore"}
 PASSWORD={"id":82,"name":"ks.txt"}
 class SigningLookup(unittest.TestCase):
-    def run_step(self, releases, assets, password="fixture-pass", fail_list=False):
+    def run_step(self, releases, assets, password="fixture-pass", fail_list=False, fail_download=""):
         with tempfile.TemporaryDirectory() as p:
             root=Path(p)
             (root/"android").mkdir()
@@ -49,7 +50,7 @@ class SigningLookup(unittest.TestCase):
             keytool.chmod(0o700)
             env=dict(os.environ,PATH=p+":"+os.environ["PATH"],GITHUB_REPOSITORY="fixture/repo",
                      GITHUB_ENV=str(root/"github_env"),MOCK_RELEASES=json.dumps(releases),
-                     MOCK_ASSETS=json.dumps(assets),MOCK_PASSWORD=password,FAIL_LIST="1" if fail_list else "0")
+                     MOCK_ASSETS=json.dumps(assets),MOCK_PASSWORD=password,FAIL_LIST="1" if fail_list else "0", FAIL_DOWNLOAD=fail_download)
             result=subprocess.run(["bash","-c",step()],cwd=root,env=env,capture_output=True,text=True)
             return result.returncode,(root/"download.log").exists(),(root/"github_env").exists()
     def test_paged_exact_names(self):
@@ -69,6 +70,12 @@ class SigningLookup(unittest.TestCase):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,dict(PASSWORD,id=81)]]),(1,False,False))
     def test_fetch_failure(self):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],fail_list=True),(8,False,False))
+    def test_failed_download_is_not_exported(self):
+        for asset in ("81", "82"):
+            with self.subTest(asset=asset):
+                self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],
+                                               fail_download=asset),(11,True,False))
+
     def test_empty_password_content_is_not_exported(self):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],password=""),(1,True,False))
 
