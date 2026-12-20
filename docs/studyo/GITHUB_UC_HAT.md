@@ -3,6 +3,12 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 20.15 TRT · Kare raporu ve Android imza testleri
+
+- **A · Rapor hesaplaması:** [11d4da7](https://github.com/EmreOzslu/K-l-Mahzeni/commit/11d4da7dbc5a6404a78f9f0f406d9b178eac88f7) p50/p95/p99 için aynı örnekleri bir kez sıralıyor. Ajanın 155 eşdeğerlik vakası ve koordinatörün 104 doğrulaması geçti; 36.000 değer ve Float32 dahil. Bu rapor hesaplamasıdır, fiziksel cihaz FPS’si değildir.
+- **B · Ash Brief:** kayıtları koruma kalıplarının yedi odaklı doğrulaması daha önce geçti. Tam test veri setinin kontrolü sürüyor; bu kayıt yazılırken dal değişmedi.
+- **C · Android imza koruma testi:** [755325b](https://github.com/EmreOzslu/K-l-Mahzeni/commit/755325b9c8e82f1f2978adf9e6df4610f12238dc) yanlış varlık adı/etiketi ve boş veya satır sonu içeren parola vakalarını kapsar. Repo ile eşleşen workflow kopyasında `python3 tools/tests/android_signing_lookup_test.py` 12/12 geçti. Üretim workflow'u ve gizli bilgiler değiştirilmedi.
+
 ## 20 Aralık 19.45 TRT · CSV, kayıt koruması ve yayın öncesi paket
 
 - **A · Kare ölçüm CSV’si:** [65f74da](https://github.com/EmreOzslu/K-l-Mahzeni/commit/65f74da6427300d6331788f230f49ed7b4579c13) başlangıç aşaması öncesindeki satırın sonradan gelen başlığı almasını engeller; virgül, tırnak ve satır sonu içeren adları geçerli CSV olarak kaçırır. Exact kaynakta beş satırın dokuz sütunu ve boş GPU alanı doğrulandı; sayısal ölçüm yöntemi ve canlı sürüm değişmedi.
