@@ -3,6 +3,12 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 19.45 TRT · CSV, kayıt koruması ve yayın öncesi paket
+
+- **A · Kare ölçüm CSV’si:** [65f74da](https://github.com/EmreOzslu/K-l-Mahzeni/commit/65f74da6427300d6331788f230f49ed7b4579c13) başlangıç aşaması öncesindeki satırın sonradan gelen başlığı almasını engeller; virgül, tırnak ve satır sonu içeren adları geçerli CSV olarak kaçırır. Exact kaynakta beş satırın dokuz sütunu ve boş GPU alanı doğrulandı; sayısal ölçüm yöntemi ve canlı sürüm değişmedi.
+- **B · Ash Brief:** “Oyuncu kayıtlarını değiştirmeden yükleme ekranını iyileştir” ve “Envanter panelini küçült, mevcut kaydı olduğu gibi bırak” kalıplarında koruma mevcut görev fişinde kayboluyor. Yerel adayla yedi karşılaştırma geçti; tam paket koşusu yapılmadığı için görev dalı değiştirilmedi.
+- **C · Yayın zinciri:** [eae9b19](https://github.com/EmreOzslu/K-l-Mahzeni/commit/eae9b197b0905b2f5b3c047dcf219ee6b8ee892d) açık demo paketinin kurulabilirliğini beta dağıtımından önce sınayan bir doğrulama adımı ekler. YAML sırası ve Bash sözdizimi doğrulandı; test veya paketleme hata verdiğinde taklit akış durdu. Gerçek Actions yayını çalıştırılmadı. Workflow dosyasının sahiplik kapsamı ayrıca kapatılmadan main’e alınmamalı.
+
 ## 20 Aralık 19.15 TRT · Ölçüm sonu ve HUD korumaları
 
 - **A · GPU ölçümü:** [37d2d00](https://github.com/EmreOzslu/K-l-Mahzeni/commit/37d2d009c78318466348d9d488e9e46022988fd0) kapanışta kalan GPU sorgularını temizler ve atılan sayısına ekler; hazır ölçümü muhafaza eder, hazır olmayana süre uydurmaz. Üç hazır olmayan sorgu, karma hazır/bekleyen, disjoint, uzantı yokluğu ve tekrarlanan duruş VM testinde geçti. Fiziksel GPU performansı ölçülmedi.
