@@ -34,6 +34,19 @@ jobs:
           node ops/cloudflare/account/scope-checks.mjs
           (cd ops/cloudflare && node smoke-version.cjs)
           node ops/cloudflare/assemble.mjs "$PWD" "$PWD/ops/cloudflare/account" "$GITHUB_SHA"
+      - name: Preflight the public package before either publishing step
+        env:
+          KM_BETA_URL: https://kul-mahzeni-beta.shy-hat-b0af.workers.dev
+        run: |
+          set -euo pipefail
+          python3 tools/tests/package_release_preflight.py
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          python3 ops/cloudflare/package-release.py "$PWD" "$tmp/demo" ops/cloudflare/demo.assets demo "$GITHUB_SHA"
+          test ! -e "$tmp/demo/assets/snd"
+          test ! -e "$tmp/demo/assets/vo"
+          test ! -e "$tmp/demo/assets/varlik"
+          grep -q 'd2v1:' "$tmp/demo/index.html"
       - name: Stage authenticated game only
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.KM_CLOUDFLARE_BETA_TOKEN }}
