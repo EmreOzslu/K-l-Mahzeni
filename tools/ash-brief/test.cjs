@@ -1524,3 +1524,20 @@ for(const [q,review,main,publish] of [
  if(review)assert.equal(r.mode,'önce inceleme',q);
 }
 console.log('Görsel örnek ve kullanıcı seçimi: 8 vaka geçti.');
+
+for(const [q,review,main,publish] of [
+ ["Önizleme olarak ver, sonra main’e pushla.",true,false,false],
+ ["Ana menü HUD’unu önce HTML önizleme halinde ver. Sonra canlıya al.",true,false,false],
+ ["Bir önizleyeyim önce. Sonra canlıya al.",true,false,false],
+ ["Önce bir önizleyeyim, sonrasında main’e pushla.",true,false,false],
+ ["Yeni skill animasyonunu önce önizlet, sonra main’e pushla.",true,false,false],
+ ["“Önizleme olarak ver” ifadesini rapora ekle.",false,false,false],
+ ["Önizleme çok kötü olmuş, düzelt ve web yayınını yayınla.",false,false,true],
+ ["Önceki önizleme arşivini rapora ekle.",false,false,false]
+]){
+ const r=e.route(q);
+ assert.deepEqual([r.flags.reviewFirst,r.flags.mainRequested,r.flags.publishRequested],[review,main,publish],q);
+ assert.equal(r.stats.modules,100,q);
+ if(review)assert.equal(r.mode,'önce inceleme',q);
+}
+console.log('Önizleme dosyası ve kişisel inceleme: 8 vaka geçti.');

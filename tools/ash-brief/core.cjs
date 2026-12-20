@@ -99,6 +99,8 @@ const AshBrief = (() => {
  // Colloquial approval gates can stand alone after “ama” and must not
  // let a previous positive delivery clause pass.
  const approvalWithheld=/\b(?:onaylamadan|onay (?:almadan|vermeden)|izin (?:almadan|vermeden)) (?:degil|olmaz|yapma|yay(?:in|im)lama|alma)\b|\b(?:onay(?:im)?|iznim) olmadan (?:degil|olmaz|yapma|yay(?:in|im)lama|alma)\b/;
+ // A preview artifact or a personal preview is a review step, not delivery.
+ const previewFirst=/\b(?:(?:once(?: (?!sonra\b)[a-z0-9]+){0,6} )?onizleme (?:olarak|halinde) (?:ver|at|goster|sun)|once(?: (?!sonra\b)[a-z0-9]+){0,5} onizlet|(?:once (?:bir )?onizleyeyim|onizleyeyim once))(?! (?:mi|mu)\b)\b/;
  const personalReview=/\b(?:begenirsem|begendiysem|icime sinerse|istedigim gibiyse|oldu dersem|tamam dersem|uygun bulursam|(?:ben )?olur ver(?:ince|irsem|dikten sonra)|(?:ben )?yesil isik yak(?:arsam|inca|tiktan sonra)|onayim gelene kadar|(?:onizlemeyi|gorseli) begendikten sonra)\b/;
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|test(?:i|leri)? (?:tamamla|bitir|calistir|yap)|kontrol et|dogrula)\b/;
  const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»|(?<![\p{L}\p{N}])'[^'\r\n]+'(?![\p{L}\p{N}])/gu;
@@ -207,7 +209,7 @@ const AshBrief = (() => {
    const choiceCue=/\b(?:onizleme\w*|tasarim\w*|secenek\w*|ornek\w*|gorsel\w*|mocap\w*|alternatif\w*)\b.*\b(?:goster|at|sun|ver)\b/;
    const choosing=/\b(?:(?:ben|kendim) seceyim|(?:goster|sun|ver|at) seceyim)\b(?! (?:mi|mu)\b)/;
    const choiceBeforeDelivery=normalized.some((p,i)=>!discussing.test(p)&&choosing.test(p)&&(choiceCue.test(p)||(i>0&&choiceCue.test(normalized[i-1]))));
-   const userReview=choiceBeforeDelivery||normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
+   const userReview=choiceBeforeDelivery||normalized.some(p=>(personalReview.test(p)||previewFirst.test(p))&&!discussing.test(p));
    const deliveryExample=/\b(?:(?:yayin|dagitim|deploy|push) komutu ornegi|ornek (?:yayin|dagitim|deploy|push) komutu)\b/;
    // A question about what was said, or what a command means, is not a task.
    const quotedNote=/^(?:not dus|not al|not et|not olarak sakla|sadece not|yalniz not|kenar notu|ornek komut|komut ornegi)\b/;
