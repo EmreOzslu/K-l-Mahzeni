@@ -55,9 +55,20 @@ jobs:
           echo "KM_KS_PASS=$P" >> "$GITHUB_ENV"
       - name: Oyun dosyalarını APK'ya koy
         run: |
-          mkdir -p android/app/src/main/assets
-          cp index.html android/app/src/main/assets/index.html
-          cp -r assets android/app/src/main/assets/assets
+          set -euo pipefail
+          target=android/app/src/main/assets
+          if [[ -L "$target" || -n "$(git ls-files -- "$target")" ]]; then
+            echo "::error::Oyun varlığı dizini bağlı veya Git izlemeli; otomatik değiştirilmedi."
+            exit 1
+          fi
+          mkdir -p "$(dirname "$target")"
+          stage=$(mktemp -d "$(dirname "$target")/.game-assets.XXXXXX")
+          trap 'rm -rf -- "$stage"' EXIT
+          cp -- index.html "$stage/index.html"
+          cp -R -- assets "$stage/assets"
+          # A reused workspace must not nest assets or retain removed files.
+          rm -rf -- "$target"
+          mv -- "$stage" "$target"
       - name: Derle
         run: gradle -p android assembleRelease --no-daemon --stacktrace
       - name: APK içeriğini yayın öncesi doğrula
