@@ -3,6 +3,12 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 21 Aralık 00.45 TRT · Doku yükü, eski düzen istekleri ve bozuk Android arşivi
+
+- **A · Doku envanteri:** [e99f9e7](https://github.com/EmreOzslu/K-l-Mahzeni/commit/e99f9e7206f8d11f99fc85240cdd6efae6123cf8) gerçek modellerde dokuz benzersiz WebP ve Chromium yazılımsal WebGL2’de 5 Şövalye / 4 Cadı renk-veri dokusu doğruladı. Boyut ve format üzerinden azalan çözünürlük katmanları dahil hesaplanan yük 100.663.292 / 89.478.480 bayt; fiziksel GPU belleği veya FPS ölçümü değil. Cadı 2K parıltı dokusu aktarımda yalnız 13.904 bayt, açılmış mip yükü yaklaşık 22,4 MB. `mocap_skin455.cjs --browser-texture-inventory`; sonraki adım 1K sürümün parıltı ve kenar görünümünü karşılaştırmak. Dosyalar değişmedi.
+- **B · Eski düzen talebi:** [b701552](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b70155245a76f9a933e3fe0ad77d460c4e59837b) “HUD eskisi gibi olsun” benzeri adlandırılmış oyun yüzeylerini düzenleme olarak ayırıyor; Git geri alımı veya yayın anlamı çıkarmıyor. Sekiz yeni vaka ve 100 modülün Node paketi geçti.
+- **C · Bozuk Android arşivi:** [5c0ec11](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5c0ec111666cbcadf84528fb9bc02651c1ee8a4f), arşiv dizini okunabildiği halde bir sıkıştırılmış oyun dosyası bozuksa APK/AAB denetimini anlaşılır hata ile durduruyor. 24 yerel sentetik test; gerçek APK, imza veya CI yayını çalıştırılmadı.
+
 ## 21 Aralık 00.15 TRT · İlk yükleme, önizleme dili ve Android imza testi
 
 - **A · İlk yükleme ölçümü:** [9abfc99](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9abfc99ef178df84d9d57fc7cae93bb69b333c15), yerel Chromium’da 24 yeni bağlam, model/sürüm başına altı örnek. Gövde aktarımı, tarayıcıda gzip çözme ve r147 ayrıştırma ayrı ölçüldü. Ayrıştırma ortancası Şövalye 240,15→269,60 ms, Cadı 196,40→180,05 ms; sonuçlar gürültülü ve birbirini desteklemiyor. Tam geometri öznitelik arabellekleri toplam 173.792 bayt azaldı; toplam tarayıcı/GPU belleği değil. `mocap_skin455.cjs --browser-weight-cold`; hız artışı veya fiziksel FPS kanıtı yok, canlı aday değil. Bir sonraki açık kaynak pilotunu ölçülmüş daha büyük maliyetten seç.
