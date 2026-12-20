@@ -72,7 +72,13 @@ function koFrame632(now,a,b){const K=KO632;if(!K.on)return;const o0=koNow632();
 function koMem632(why){try{const m=renderer.info.memory,pg=renderer.info.programs;KO632.mem.push({why,t:+(koNow632()-KO632.t0).toFixed(0),geo:m.geometries,tex:m.textures,prog:pg?pg.length:null,zone:typeof Z!=='undefined'&&Z?(Z.kind+(Z.floor!=null?':'+Z.floor:'')):''});}catch(e){}}
 /* aşama etiketi: tezgâh rota adımlarını ayırır (kale/mahzen1/mahzen5) */
 function koStage632(name){const K=KO632;if(!K.on)return;K.stages.push({name:koRedact632(name),i:K.i});K.stage=name;}
-function koStop632(){const K=KO632;if(!K.on)return null;koGpuPoll632();
+/* Ölçüm biterken henüz hazır olmayan GPU sorguları sahte süreye çevrilmez. */
+function koGpuStop632(){
+ koGpuPoll632();const G=KO632.gpu,gl=G.gl,pending=G.q.splice(0);
+ for(const entry of pending)try{gl?.deleteQuery(entry.q);}catch(e){}
+ G.drop+=pending.length;
+}
+function koStop632(){const K=KO632;if(!K.on)return null;koGpuStop632();
  for(let j=K.orig.length-1;j>=0;j--){const r=K.orig[j];try{if(r.length===3){const [n,f,g]=r;if(eval(n)===g)eval(n+'=f');}else{const [o,m,f,g]=r;if(o[m]===g)o[m]=f;}}catch(e){}}
  removeEventListener('keydown',K.onKey,true);removeEventListener('pointerdown',K.onKey,true);try{ON.off('skill','ko632');}catch(e){}
  koMem632('bitis');K.on=false;const R=koReport632();K.lastR=R;return R;}
