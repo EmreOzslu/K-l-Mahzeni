@@ -1541,3 +1541,21 @@ for(const [q,review,main,publish] of [
  if(review)assert.equal(r.mode,'önce inceleme',q);
 }
 console.log('Önizleme dosyası ve kişisel inceleme: 8 vaka geçti.');
+
+for(const [q,change] of [
+ ["HUD eskisi gibi olsun.",true],
+ ["Ayar paneli eski haline dönsün.",true],
+ ["Mahzen ışığı bir önceki hâline dönsün.",true],
+ ["Kombo yazıları eskisi gibi dursun.",true],
+ ["Dış cephe eskisi gibi olsun önce.",true],
+ ["Yeni HUD eski hali gibi mi olsun?",false],
+ ["‘HUD eskisi gibi olsun’ ifadesini not al.",false],
+ ["Git commitindeki HUD bir önceki haline dönsün.",false]
+]){
+ const r=e.route(q);
+ assert.equal(r.flags.changeRequested,change,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+ if(change)assert.equal(r.mode,'uygulama',q);
+}
+console.log('Oyundaki görünümü geri getirme: 8 vaka geçti.');

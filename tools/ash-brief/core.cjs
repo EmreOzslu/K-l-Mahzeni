@@ -47,6 +47,8 @@ const AshBrief = (() => {
  // Restore an existing behavior; do not equate “geri al” with a Git
  // reset, delivery permission, or questions about whether to revert.
  const restoreBehavior=/\b(?:geri al|eski haline (?:getir|dondur))(?:(?: lutfen| tekrar)){0,2}$/;
+ // Restore a named game surface, not a Git branch, deployment, or save.
+ const restoreGamePresentation=p=>/\b(?:hud|panel\w*|menu\w*|buton\w*|tus\w*|yazi\w*|golge\w*|isi[kg]\w*|animasyon\w*|cephe\w*|hareket\w*|doku\w*)\b/.test(p)&&!/\b(?:git|reset|commit|branch|dal|repo|kaydi|surum|sunucu)\b/.test(p)&&/\b(?:eski(?:si| hali) gibi (?:olsun|dursun|gorunsun|calissin)|(?:eski haline|bir onceki haline) donsun)(?: (?:lutfen|once))?$/.test(p);
  const guardedAnd=/\b(dokunma|bozma|koru|de[gğ][iı][sş]tirme|de[gğ][iı][sş]mesin|bozulmas[ıi]n|kald[ıi]r[ıi]lmas[ıi]n|silinmesin|kald[ıi]rma|silme|pushlama|yay[ıi]nlama|ekleme|g[oö]nderme)\s+ve\s+/gi;
  const reviewClause=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,7} (?:goster|sor|onizle)\b/;
  const mainTarget=/\b(main|mainle|ana dal(?:a|i|da)?)\b/;
@@ -250,7 +252,7 @@ const AshBrief = (() => {
    const ashLoadEdit=p=>ashLoadAppearance(p)&&!query.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
    const audioResumeRequested=safeWrites.some(p=>/\b(?:ses(?:i|ler)?|muzik)\b/.test(p)&&/\b(?:sekme\w*|arka plan\w*|asagiya alip)\b/.test(p)&&/\b(?:gidiyor|kesiliyor|gelmiyor|donmuyor|kayboluyor)\b/.test(p)&&activeEdit.test(p)&&!query.test(p));
    const ashLoadLayoutRequested=safeWrites.some(ashLoadEdit);
-   const wantsEdit=p=>ashLoadAppearance(p)?ashLoadEdit(p):activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||wellFloorEdit(p)||stepCadenceEdit(p)||attackResPolicy(p)||enemyArtEdit(p)||(restoreBehavior.test(p)&&!discussing.test(p));
+   const wantsEdit=p=>ashLoadAppearance(p)?ashLoadEdit(p):activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||inventoryPortraitEdit(p)||wellFloorEdit(p)||stepCadenceEdit(p)||attackResPolicy(p)||enemyArtEdit(p)||((restoreBehavior.test(p)||restoreGamePresentation(p))&&!discussing.test(p));
    // Readiness requests are implementation even when phrased as desired behavior.
    const loadCard=p=>/\b(?:loading|yukleme (?:ekran\w*|kart\w*|panel\w*))\b/.test(p);
    const waitsForRegion=p=>/\b(?:bolgeyi (?:gercekten )?yuklesin|(?:bolge yuklenene|ilk kare (?:cizilene|gorunene|hazir olana)) kadar (?:kapanmasin|kalsin|gorunsun))\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
