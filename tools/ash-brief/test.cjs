@@ -1595,3 +1595,18 @@ for(const [q,change] of [
  if(change){ assert.equal(r.mode,'uygulama',q); assert.equal(r.files[0],'src/js/arayuz/99zzzzz_inv14.js',q);assert.ok(r.tests.includes('tools/tests/inv_a7_web.py'),q); }
 }
 console.log('Envanter paneli açma-kapama: 8 vaka geçti.');
+
+for(const [q,w,active] of [
+ ['Mahzende çıkan ipucu panelini düzelt, Dinlenme Taşı’nda ipuçları kalsın.','Dinlenme Taşı’nda ipuçları kalsın',true],
+ ['APK’da otomatik ipucu panelini düzelt ama dinlenme taşında ipuçları aynen kalsın.','dinlenme taşında ipuçları aynen kalsın',true],
+ ['Dinlenme taşında ipuçları kalsın.','Dinlenme taşında ipuçları kalsın',false],
+ ['Dinlenme taşında ipuçları kalsın mı?',null,false],
+ ['“Dinlenme taşında ipuçları kalsın” cümlesini not al.',null,false],
+ ['Açık dünyada ipuçları kalsın.',null,false],
+ ['Dinlenme taşında ipuçları güncelle.',null,true]
+]){const r=e.route(q);
+ if(w)assert.ok(r.guards.includes(w),JSON.stringify([q,r.guards]));else assert.ok(!r.guards.some(x=>/dinlenme taş.*ipuçları.*kalsın/i.test(x)),q);
+ assert.equal(r.flags.changeRequested,active,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Dinlenme Taşı’ndaki isteğe bağlı ipuçlarını koruma: 7 vaka geçti.');
