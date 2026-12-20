@@ -280,11 +280,18 @@ const AshBrief = (() => {
     const pager=/\b(?:sayfa\w*|gezinme\w*)\b/.test(v)&&(/\b(?:sinif sec\w*|siniflar\w*)\b/.test(v)||(pageEnds&&/\b(?:okun|oklu|oklar\w*)\b/.test(v)));
     return pager&&/\b(?:boyut\w*|kucult\w*|yerlestir\w*|konum\w*|hizala\w*|buyuk)\b/.test(v)&&!guarded(v)&&!query.test(v);
    });
+   const classFooterLayoutRequested=parts.some((p,i)=>{
+    const raw=p.replace(literalSpan,' '),x=routeTerms(raw),next=routeTerms((parts[i+1]||'').replace(literalSpan,' '));
+    if(guarded(x)||raw.includes('?')||query.test(x)||!/\bgeri\b/.test(x)||!/\bcok yakinda\b/.test(x)||!/\b(?:hizala|hizalayin|hizala(?:n|ya)miyor|hizada|hizasi|hizali|yasla|yasli)\b/.test(x))return false;
+    if(/\b(?:hizalama|yaslama|degistirme|elleme)\b/.test(x))return false;
+    return /\b(?:hizala|yasla)\b/.test(x)||/^(?:ikisini|onlari|bu ikisini) (?:hizala|yasla)$/.test(next)&&!guarded(next);
+   });
+   const classFooterPaths=classFooterLayoutRequested?['src/css/99_zz174_secim.css','src/css/99_zzzz406_yakinda.css']:[];
    const classPagerPaths=classPagerLayoutRequested?['src/css/99_zz192_sunum.css','src/css/99_zz213_esik.css','src/js/x/210_sunum.js']:[];
    const ashLoadPaths=ashLoadLayoutRequested?['src/js/x/609_social_top.js','src/css/522_slop_gelistirme.css']:[];
-   const priorities=[...files,...(equippedVisualRequested?['ops/cloudflare/account/gear-slot-visuals.mjs','src/js/x/170_sovalye.js']:[]),...(wellFloorRequested?['ops/cloudflare/account/readable-well-floors.mjs']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake.js']:[]),...ashLoadPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.map(m=>m.path)];
+   const priorities=[...files,...(equippedVisualRequested?['ops/cloudflare/account/gear-slot-visuals.mjs','src/js/x/170_sovalye.js']:[]),...(wellFloorRequested?['ops/cloudflare/account/readable-well-floors.mjs']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake.js']:[]),...ashLoadPaths,...classFooterPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.filter(m=>!classFooterLayoutRequested||m.path!=='src/js/arayuz/79_input.js'||safeWrites.some(p=>/\b(?:kombat|temel saldiri|klavye|hitbox|gamepad|tus atamasi|dokunma alani)\b/.test(p))).map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);
-   const tests=uniq([...(equippedVisualRequested?['tools/tests/gear_binding_web.py']:[]),...(wellFloorRequested?['tools/tests/mobile_touch_qa.py']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake-checks.mjs','ops/cloudflare/test_demo_audio.py']:[]),...(ashLoadLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(classPagerLayoutRequested?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
+   const tests=uniq([...(equippedVisualRequested?['tools/tests/gear_binding_web.py']:[]),...(wellFloorRequested?['tools/tests/mobile_touch_qa.py']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake-checks.mjs','ops/cloudflare/test_demo_audio.py']:[]),...(ashLoadLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...((classPagerLayoutRequested||classFooterLayoutRequested)?['tools/tests/game_sinif406.py']:[]),...(gearToastLayoutRequested?['tools/tests/mobile_touch_qa.py']:[]),...(enemyVisibilityRequested?['tools/tests/bestiyar635.cjs']:[]),...routes.map(m=>m.test).filter(Boolean),...(guards.some(g=>preserveHitArea(routeTerms(g)))?['tools/tests/mobile_touch_qa.py']:[])]).filter(exists).slice(0,6);
    // A short greeting or pure restriction is context, not the task title.
    // Only promote a later clause already recognized as an actual task.
    const preamble=/^(?:selam|merhaba|hey|kanka|dostum|selam kanka|merhaba kanka|bir sey (?:soracagim|rica edecegim)|bir ricam var|ash engine icin)$/;

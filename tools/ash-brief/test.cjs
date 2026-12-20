@@ -1349,3 +1349,51 @@ for(const [q,change] of [
  }
 }
 console.log('Kilitli hedef paneli: 9 senaryo geçti.');
+
+// Geri / Çok Yakında geometry is the class-selection footer rather than protected combat input.
+for(const [q,change] of [
+ [
+  "Sağdaki Geri ve Çok Yakında kısmı alt alta aynı hizada değil, ikisini hizala. Minimap, sosyal ve kombat tuşlarına dokunma.",
+  true
+ ],
+ [
+  "Geri ve Çok Yakında butonlarını aynı sağ kenara hizala. Minimapı ve kombat tuşlarını koru. Canlıya yayınlama.",
+  true
+ ],
+ [
+  "Sınıf seçiminde Geri ile Çok Yakında butonlarını aynı sağ kenara hizala.",
+  true
+ ],
+ [
+  "Geri ve Çok Yakında butonları aynı hizada mı?",
+  false
+ ],
+ [
+  "Geri ve Çok Yakında butonlarını hizalama, envanter başlığını düzenle.",
+  false
+ ],
+ [
+  "Mahzen panelinde Geri tuşunu sağa hizala.",
+  false
+ ],
+ [
+  "Çok Yakında sınıfları aç, geri tuşuna dokunma.",
+  false
+ ],
+ [
+  "Soldaki sayfa 1/8 8/8 falan yazan iki okun olduğu panel çok büyük.",
+  false
+ ]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/css/99_zz174_secim.css'),change,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+ if(change){
+  assert.deepEqual(r.files.slice(0,2),['src/css/99_zz174_secim.css','src/css/99_zzzz406_yakinda.css'],q);
+  assert.ok(!r.files.includes('src/js/arayuz/79_input.js'),q);
+  assert.ok(r.tests.includes('tools/tests/game_sinif406.py'),q);
+ }
+ if(q.includes('sosyal'))assert.ok(r.guards.includes('Minimap, sosyal ve kombat tuşlarına dokunma'),q);
+}
+console.log('Sınıf alt düğmeleri hizası: 8 regresyon geçti.');
