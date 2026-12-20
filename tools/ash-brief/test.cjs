@@ -1426,3 +1426,16 @@ for(const [i,q] of keepCases1915.entries()){
  if(i===10){assert.equal(r.flags.changeRequested,true,q);assert.equal(r.summary,'ayar menüsündeki yazıyı düzelt',q);}
 }
 console.log('HUD konumunu koruma: 12 regresyon geçti.');
+
+for(const [q,want] of [
+ ['Oyuncu kayıtlarını değiştirmeden yükleme ekranını iyileştir.','Oyuncu kayıtlarını değiştirmeden'],
+ ['Envanter panelini küçült, mevcut kaydı olduğu gibi bırak.','mevcut kaydı olduğu gibi bırak'],
+ ['Altyazıda “oyuncu kayıtlarını değiştirmeden” yaz.',null],
+ ['Oyuncu kayıtlarını değiştirmeden yapabilir miyiz?',null],
+ ['Karakter kayıtlarını sil.',null],
+]) {
+ const r=e.route(q);
+ if(want) {assert.ok(r.guards.includes(want),q);assert.equal(r.mode,'uygulama',q);assert.equal(r.flags.publishRequested,false,q);}
+ else assert.ok(!r.guards.some(g=>/kayıtlarını değiştirmeden/.test(g)),q);
+}
+console.log('Gömülü kayıt koruması: 5 vaka geçti.');
