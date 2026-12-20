@@ -178,7 +178,11 @@ const AshBrief = (() => {
    // Keep embedded save-preservation language visible without suppressing its parent task.
    const inlineSave=/\b(?:(?:oyuncu|mevcut|karakter|bulut|sunucu)\s+)?(?:kayd[ıi](?:n[ıi])?|kay[ıi]t(?:lar[ıi]n[ıi]|lar[ıi]|[ıi]n[ıi])?)\s+(?:de[gğ]i[sş]tirmeden|oldu[gğ]u gibi b[ıi]rak|aynen koru)(?![\p{L}\p{N}])/giu;
    const saveGuards=text.split(/(?<=[.!?])\s+|[\r\n]+/u).flatMap(p=>/\?\s*$/u.test(p)?[]:[...p.replace(literalSpan,' ').matchAll(inlineSave)].map(m=>m[0].trim()));
-   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards),...saveGuards]);
+   const packageGuards=text.split(/(?<=[.!?])\s+|[\r\n]+/u).flatMap(sentence=>{
+    if(/\?\s*$/u.test(sentence)||!/\b(?:apk|kapali beta(?:ya|da)?)\b/.test(routeTerms(sentence.replace(literalSpan,' '))))return [];
+    return sentence.replace(literalSpan,' ').split(/\s*,\s*|\s+ama\s+/iu).map(w=>w.trim().replace(/[.!]$/u,'')).filter(w=>/^(?:apk\s*(?:yai|ya|yi)?\s+(?:alma|elleme|dagitma)|dagitma|herkese acma)$/.test(routeTerms(w)));
+   });
+   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards),...saveGuards,...packageGuards]);
    const combatParts=parts.map(routeTerms);
    for(const [n,p] of combatParts.entries()){
     if(attackResPolicy(p)&&attackResCap(p)||n>0&&attackResScope(combatParts[n-1])&&/^(?:%|yuzde) \d+(?: \d+)? (?:limit|tavan|ust sinir) olsun$/.test(p))guards.push(parts[n]);
