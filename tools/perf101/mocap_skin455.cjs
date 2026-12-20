@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { runInNewContext } = require('node:vm');
-const root = process.argv[2] || path.resolve(__dirname, '../..');
+const root = process.argv.slice(2).find(a=>a!=='--two-weight-pilot') || path.resolve(__dirname, '../..');
 const get = file => fs.readFileSync(path.resolve(root, file));
 const THREE = require(path.resolve(root, 'vendor/three-r147/build/three.min.js'));
 assert.equal(THREE.REVISION, '147');
@@ -92,6 +92,21 @@ function snapshot(mesh, full=false) {
     return out;
 }
 
+// Pilot only: keep the two highest source influences, renormalize, and restore
+// the original attributes after measurement. No GLB write or GPU patch.
+function twoWeightPilot(mesh){
+    const w=mesh.geometry.getAttribute('skinWeight');
+    const source=w.array.slice(), active=new Float32Array(source.length), order=[0,1,2,3];
+    let affected=0;
+    for(let i=0;i<source.length;i+=4){
+        order.sort((x,y)=>source[i+y]-source[i+x]||x-y);
+        const [a,b]=order, sum=source[i+a]+source[i+b];
+        assert.ok(sum>0);
+        active[i+a]=source[i+a]/sum;active[i+b]=source[i+b]/sum;
+        if(source[i+order[2]]>0)affected++;
+    }
+    return {affected, apply(){w.array.set(active);},restore(){w.array.set(source);}};
+}
 function maxDrift(a,b) {
     assert.equal(a.length,b.length);
     let max=0;
@@ -102,9 +117,12 @@ function maxDrift(a,b) {
 const ctx = {THREE,atob:s=>Buffer.from(s,'base64').toString('latin1'),BECERI435:{cast(){}},applyStance180(){}};
 const {m,d,skills} = runInNewContext(get('src/js/x/455_mocap_beceri.js').toString('utf8')+
     '\n;({m:MOCAP455,d:MOCAP455_DATA,skills:MOCAP455_SKILL})',ctx);
+const pilot=process.argv.includes('--two-weight-pilot');
 for(const cls of ['sovalye','cadi']) {
     const K=makeRig('assets/hero/'+cls+'.glb');
     const {s,meshes,bones}=K;
+    const trial=pilot?twoWeightPilot(meshes.kg_base):null;
+    let worst=0, worstClip='', samples=0;
     assert.equal(bones.length,53);
     assert.equal(m.bones(K).length,d.bones.length);
     const raw= Object.values(meshes).map(x=>x.name);
@@ -129,6 +147,15 @@ for(const cls of ['sovalye','cadi']) {
             m.draw(K,phase);
             assert.ok(s.matrixWorld.equals(rootMat),id+' changed world root');
             assert.ok(leg.every((b,j)=>b.matrixWorld.equals(legMat[j])),id+' changed leg motion');
+            if(trial){
+                const expected=snapshot(meshes.kg_base,true);
+                trial.apply();
+                try{
+                    const d=maxDrift(expected,snapshot(meshes.kg_base,true));
+                    if(d>worst){worst=d;worstClip=id+':'+phase;}
+                    samples+=expected.length/3;
+                }finally{trial.restore();}
+            }
             for(const [n,x] of Object.entries(meshes)) {
                 const delta=maxDrift(original[n],snapshot(x,n!=='kg_base'));
                 if (phase===0||phase===1)maxEnd=Math.max(maxEnd,delta);
@@ -149,5 +176,5 @@ for(const cls of ['sovalye','cadi']) {
         skills:usedSkills.length,clips:active,sampledPoses:active*7,
         sampledBodyVertices:original.kg_base.length/3,
         checkedBootVertices:Object.keys(meshes).filter(n=>n.includes('boots')).reduce((a,n)=>a+original[n].length/3,0),
-        maxBody,maxBoot,maxEnd}));
+        maxBody,maxBoot,maxEnd,...(trial?{twoWeightPilot:{affectedVertices:trial.affected,samples,worst,worstClip,tolerance:.001,parity:worst<.001}}:{})}));
 }
