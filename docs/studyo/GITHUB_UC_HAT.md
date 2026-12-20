@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 02.45 TRT · Üç test dalı
+
+- **A · CSV dışa aktarma:** [4888c3e](https://github.com/EmreOzslu/K-l-Mahzeni/commit/4888c3e37a40d24e6c823bfc47b476b42b08a0b9) aşama adını kare başına değil, aşama başına biçimliyor. 36.000 satır Türkçe/virgül/tırnak denemesi bayt bayt eşit; yerel V8 denemesinde yaklaşık %23 daha kısa. Oyun FPS’i ölçülmedi.
+- **B · Ash Brief:** [b22c03a](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b22c03a3d77c61012f840c3829f349ea34463ca7) otomatik ipucu paneli düzenlemesiyle Dinlenme Taşı’ndaki isteğe bağlı ipucunu ayrı tutuyor. 100 mevcut modül ve 7 yeni örnek geçti; oyun koduna uygulanmadı.
+- **C · Android varlık hazırlığı:** [60f30de](https://github.com/EmreOzslu/K-l-Mahzeni/commit/60f30de4391d5df688d573b0a4e7b6a9398491ac) tekrar hazırlamada iç içe veya eski varlıkları bırakmıyor. Yerel fark, tekrarlanabilirlik, eksik kaynağın önceki ağacı koruması, izlenen hedef ve sembolik bağ sınırları doğrulandı; Gradle/imzalama çalıştırılmadı. Main ve canlı yayın değişmedi.
+
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
