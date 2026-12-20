@@ -71,3 +71,21 @@ for(const file of files){
   }
  });
 }
+
+test('556 independently tracks readiness and retry deadlines for separate atlas pages',()=>{
+ const x=setup(files[1]);x.c.PANEL='inv';
+ const axe={...gear,m:'axe',base:'fixture-axe'};
+ x.c.baseOf=base=>({m:base===axe.base?'axe':'sword',cls:'sovalye',t:0});
+ const swordMarkup=x.c.iconSVG(gear);assert.match(swordMarkup,/km556-p1/);
+ x.attempts[0].onerror();
+ x.tick(700);const axeMarkup=x.c.iconSVG(axe);assert.match(axeMarkup,/km556-p2/);
+ assert.notEqual(x.attempts[0].url,x.attempts[1].url);
+ Object.assign(x.attempts[1],{naturalWidth:640,naturalHeight:640});x.attempts[1].onload();
+ assert.deepEqual([...x.classes],['km556-ready-2']);
+ x.tick(1499);assert.equal(x.c.iconSVG(gear),swordMarkup);assert.equal(x.attempts.length,2);
+ x.tick(1500);assert.equal(x.c.iconSVG(gear),swordMarkup);assert.equal(x.attempts.length,3);
+ assert.equal(x.attempts[2].url,x.attempts[0].url);
+ Object.assign(x.attempts[2],{naturalWidth:640,naturalHeight:640});x.attempts[2].onload();
+ assert.deepEqual([...x.classes],['km556-ready-2','km556-ready-1']);
+ x.tick(9000);assert.equal(x.c.iconSVG(axe),axeMarkup);assert.equal(x.attempts.length,3);
+});
