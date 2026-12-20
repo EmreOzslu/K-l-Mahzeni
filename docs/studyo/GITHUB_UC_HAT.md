@@ -3,6 +3,14 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 23.15 TRT · Kemik ağırlıkları, durdurma isteği ve ikon atlası testi
+
+- **A · Rig ölçümü:** [ef363d1](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ef363d1df14c1ffdb33eff688a002fa3bcd77c86) gerçek Şövalye/Cadı modellerinde tüm pozitif kemik etkileri korunarak 8/16 bit deneniyor. Bit derinliği başına 119 poz / 1.200.535 tepe-poz karşılaştırması. 16 bit geçer: en büyük sapma 0,00000548 / 0,00000280 sahne birimi; ham ağırlık verisi 347.584 → 173.792 bayt. 8 bit, 0,001 eşiğini aşar (0,001318 / 0,001063) ve reddedildi. `node tools/perf101/mocap_skin455.cjs --quantize-weights-pilot`. Sonraki kapı, aday GLB’nin gerçek r147 tarayıcı yükleyicisi ve görüntü karşılaştırması. Oyuna veya varlıklara uygulanmadı; ağ boyutu, FPS ve cihaz testi yok.
+- **B · AshBrief:** [2f9c6da](https://github.com/EmreOzslu/K-l-Mahzeni/commit/2f9c6da1c20abe995f6caf7385a4fffd6817e49d) doğal “devam etme” isteğinde düzenleme ve yayın önerilerini durduruyor; soru, alıntı ve olumsuzluğun kapsamı ayrı. Sekiz yeni vaka ve 100 modüllük Node paketi geçti.
+- **C · Eşya atlası:** [f6f5b76](https://github.com/EmreOzslu/K-l-Mahzeni/commit/f6f5b76812f99344488ea2230d6f5e77be55c6dd) yanlış genişlik veya yükseklik dönen atlasın mevcut ikonu silmediğini, hazır işareti koymadığını ve otomatik tekrar başlatmadığını ölçüyor. 7/7 sentetik Node kontrolü. Oyun çalışma zamanı ve canlı dağıtım değiştirilmedi.
+
+Ana dal ve canlı sürüm değişmedi.
+
 ## 20 Aralık 22.45 TRT · Gerçek rig deneyi, yayın onayı ve demo paket koruması
 
 - **A · Gerçek animasyon ağı:** [b386585](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b38658551d07466ef02e926094ba1f9b9c2a6672) iki kemik etkisine düşürmeyi 119 poz ve 1.200.535 tepe/poz karşılaştırmasında denedi. En büyük yer değiştirme Şövalye 0,04848, Cadı 0,03029 sahne birimi (kabul eşiği 0,001); aday reddedildi, varlıklar değişmedi. Tekrar: `node tools/perf101/mocap_skin455.cjs --two-weight-pilot`. Fiziksel hız kazanımı ölçülmedi.
