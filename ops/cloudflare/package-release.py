@@ -19,7 +19,7 @@ if entry not in rows:
 permitted=('.glb','.gltf','.bin','.webp','.png','.jpg','.svg','.woff2','.mp3','.ogg','.wav','.js','.json','.wasm','.md','.txt','.webm','.mp4')
 assert rows and len(set(rows))==len(rows)
 assert not any('/' in n and n not in tracked for n in rows), 'Manifest has untracked path'
-out.mkdir(parents=True)
+copies=[]
 for name in rows:
  p=PurePosixPath(name)
  assert not p.is_absolute() and '..' not in p.parts and all(not c.startswith('.') for c in p.parts)
@@ -30,6 +30,9 @@ for name in rows:
  source=root/name
  assert not source.is_symlink() and source.is_file() and source.resolve().is_relative_to(root.resolve()),name
  assert source.stat().st_size<=25*1024*1024,name
+ copies.append((name,source))
+out.mkdir(parents=True)
+for name,source in copies:
  dest=out/('index.html' if name=='demo/index.html' else name);dest.parent.mkdir(parents=True,exist_ok=True)
  shutil.copyfile(source,dest)
 main=out/'index.html'
