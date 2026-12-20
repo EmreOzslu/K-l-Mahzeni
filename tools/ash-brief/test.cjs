@@ -1507,3 +1507,20 @@ for(const [q,stop,release] of [
  if(stop){assert.equal(r.mode,'dur',q);assert.equal(r.flags.changeRequested,false,q);}
 }
 console.log('Devamı durdurma: 8 vaka geçti.');
+
+for(const [q,review,main,publish] of [
+ ["Envanter panellerinden üç tasarım göster, ben seçeyim.",true,false,false],
+ ["Önce yeni HUD önizlemesini at, ben seçeyim; sonra canlıya al.",true,false,false],
+ ["Mahzen düğmelerinin örneklerini göster ben seçeyim sonra main’e pushla.",true,false,false],
+ ["Önce 10 tane farklı tasarım göster seçeyim.",true,false,false],
+ ["Karakter mocap örneklerini sun, kendim seçeyim.",true,false,false],
+ ["“Tasarım göster, ben seçeyim” ifadesini rapora ekle.",false,false,false],
+ ["Tasarım göster; ben seçeyim mi dedin?",false,false,false],
+ ["Paneli düzelt. Web yayınını yayınla.",false,false,true]
+]){
+ const r=e.route(q);
+ assert.deepEqual([r.flags.reviewFirst,r.flags.mainRequested,r.flags.publishRequested],[review,main,publish],q);
+ assert.equal(r.stats.modules,100,q);
+ if(review)assert.equal(r.mode,'önce inceleme',q);
+}
+console.log('Görsel örnek ve kullanıcı seçimi: 8 vaka geçti.');

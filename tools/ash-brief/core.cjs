@@ -202,7 +202,12 @@ const AshBrief = (() => {
    for(const [n,p] of combatParts.entries()){
     if(attackResPolicy(p)&&attackResCap(p)||n>0&&attackResScope(combatParts[n-1])&&/^(?:%|yuzde) \d+(?: \d+)? (?:limit|tavan|ust sinir) olsun$/.test(p))guards.push(parts[n]);
    }
-   const userReview=normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
+   // A visual shortlist remains in review until the person chooses, even if
+   // the same request also names the eventual delivery step.
+   const choiceCue=/\b(?:onizleme\w*|tasarim\w*|secenek\w*|ornek\w*|gorsel\w*|mocap\w*|alternatif\w*)\b.*\b(?:goster|at|sun|ver)\b/;
+   const choosing=/\b(?:(?:ben|kendim) seceyim|(?:goster|sun|ver|at) seceyim)\b(?! (?:mi|mu)\b)/;
+   const choiceBeforeDelivery=normalized.some((p,i)=>!discussing.test(p)&&choosing.test(p)&&(choiceCue.test(p)||(i>0&&choiceCue.test(normalized[i-1]))));
+   const userReview=choiceBeforeDelivery||normalized.some(p=>personalReview.test(p)&&!discussing.test(p));
    const deliveryExample=/\b(?:(?:yayin|dagitim|deploy|push) komutu ornegi|ornek (?:yayin|dagitim|deploy|push) komutu)\b/;
    // A question about what was said, or what a command means, is not a task.
    const quotedNote=/^(?:not dus|not al|not et|not olarak sakla|sadece not|yalniz not|kenar notu|ornek komut|komut ornegi)\b/;
