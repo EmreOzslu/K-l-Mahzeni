@@ -3,6 +3,10 @@
 import json, os, re, shutil, subprocess, sys, tempfile
 from urllib.parse import urlsplit
 from pathlib import Path, PurePosixPath
+# The manifest and demo transforms use assertions as mandatory checks. Refuse
+# interpreters configured to omit them rather than producing unchecked output.
+if not __debug__:
+ raise SystemExit('Release packaging requires Python assertions; unset PYTHONOPTIMIZE and omit -O/-OO.')
 from demo_poster import apply_demo_poster
 from demo_audio import apply_demo_audio
 from demo_combat import apply_demo_combat
