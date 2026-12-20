@@ -3,6 +3,12 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 21 Aralık 00.15 TRT · İlk yükleme, önizleme dili ve Android imza testi
+
+- **A · İlk yükleme ölçümü:** [9abfc99](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9abfc99ef178df84d9d57fc7cae93bb69b333c15), yerel Chromium’da 24 yeni bağlam, model/sürüm başına altı örnek. Gövde aktarımı, tarayıcıda gzip çözme ve r147 ayrıştırma ayrı ölçüldü. Ayrıştırma ortancası Şövalye 240,15→269,60 ms, Cadı 196,40→180,05 ms; sonuçlar gürültülü ve birbirini desteklemiyor. Tam geometri öznitelik arabellekleri toplam 173.792 bayt azaldı; toplam tarayıcı/GPU belleği değil. `mocap_skin455.cjs --browser-weight-cold`; hız artışı veya fiziksel FPS kanıtı yok, canlı aday değil. Bir sonraki açık kaynak pilotunu ölçülmüş daha büyük maliyetten seç.
+- **B · Önizleme dili:** [59ce9dd](https://github.com/EmreOzslu/K-l-Mahzeni/commit/59ce9ddf5f5099f2fb7f834f4799026d95298b83) “önizleme olarak ver / bir önizleyeyim önce / önce önizlet” ifadelerini şimdiki aşama olarak ayırıyor. Sonraki yayın sözleri erken izin sayılmaz. Sekiz yeni vaka ve 100 modüllü Node paketi geçti; bağımsız yeni bir gerçek ifade çıkarsa doğrula.
+- **C · İmza sayfalaması:** [7def302](https://github.com/EmreOzslu/K-l-Mahzeni/commit/7def3026db7483b7f7af4b9ee2e83850c0ff9cff), geçerli görünen yayın veya imza dosyası listelenirken ikinci adım hata verirse indirme, keytool ve ortam değişkeni yazımı olmadığını kanıtlıyor. Gerçek iş akışının Bash bloğu ve sentetik yanıtlarla 18/18 test; gerçek imza anahtarı ve CI yayın koşusu yok. Öncelik sonraki kanıtlanmış paket riski.
+
 ## 20 Aralık 23.45 TRT · Tarayıcıda rig adayı, önizleme onayı ve bağımsız atlas sayfaları
 
 - **A · Rig tarayıcı pilotu:** [9e37ca8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9e37ca8ee9f8387ea2e1982ad914da4165dbfebc) gerçek Three.js r147 yükleyicisi ve Chromium yazılımsal WebGL ile 40 poz/kamera çiftini karşılaştırdı. 256×256 karede en kötü fark Şövalye 17, Cadı 1 piksel; pozisyon ve kemik bağları aynı, çizim ve üçgen sayıları değişmedi. İki geçici GLB toplam 173.896 bayt ham ve gzip sonrası 44.294 bayt küçüldü. `mocap_skin455.cjs --browser-weight-pilot`; oyun dosyası değişmedi, fiziksel cihaz veya FPS ölçülmedi. Sonraki: ilk yükleme senaryosunda bu küçük ağ kazancı ile çözme maliyetini beraber ölç.
