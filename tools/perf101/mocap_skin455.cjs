@@ -151,8 +151,8 @@ const ctx = {THREE,atob:s=>Buffer.from(s,'base64').toString('latin1'),BECERI435:
 const {m,d,skills} = runInNewContext(get('src/js/x/455_mocap_beceri.js').toString('utf8')+
     '\n;({m:MOCAP455,d:MOCAP455_DATA,skills:MOCAP455_SKILL})',ctx);
 const pilot=process.argv.includes('--two-weight-pilot'),quant=process.argv.includes('--quantize-weights-pilot');
-const cold=process.argv.includes('--browser-weight-cold'),tex=process.argv.includes('--browser-texture-inventory');
-if(tex||cold||process.argv.includes('--browser-weight-pilot')) browserWeightPilot(cold,tex).catch(e=>{console.error(e);process.exitCode=1;});
+const cold=process.argv.includes('--browser-weight-cold'),tex=process.argv.includes('--browser-texture-inventory'),emissive=process.argv.includes('--browser-emissive-1k');
+if(emissive||tex||cold||process.argv.includes('--browser-weight-pilot')) browserWeightPilot(cold,tex,emissive).catch(e=>{console.error(e);process.exitCode=1;});
 else for(const cls of ['sovalye','cadi']) {
     const K=makeRig('assets/hero/'+cls+'.glb');
     const {s,meshes,bones}=K;
@@ -258,12 +258,12 @@ function ushortCandidate(source,cls){
     assert.equal(source.length,bin.length+28+source.readUInt32LE(12));
     return Buffer.concat([h,pj,bh,outBin]);
 }
-async function browserWeightPilot(cold,tex){
+async function browserWeightPilot(cold,tex,emissive){
     const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
     const {gzipSync}=require('node:zlib');
     const paths=['vendor/three-r147/build/three.min.js','vendor/three-r147/examples/js/loaders/GLTFLoader.min.js','src/js/x/455_mocap_beceri.js'];
     const names=['sovalye','cadi'],models=Object.fromEntries(names.map(cls=>{
-        const raw=get('assets/hero/'+cls+'.glb'),pilot=tex?null:ushortCandidate(raw,cls);
+        const raw=get('assets/hero/'+cls+'.glb'),pilot=tex||emissive?null:ushortCandidate(raw,cls);
         return [cls,{raw,pilot,gz:cold?{raw:gzipSync(raw,{level:6}),pilot:gzipSync(pilot,{level:6})}:null}];
     }));
     const files=paths.map(get);
@@ -288,6 +288,7 @@ async function browserWeightPilot(cold,tex){
         const origin='http://127.0.0.1:'+server.address().port;
         if(cold){await coldWeights(browser,origin,models);return;}
         if(tex){await textureInventory(browser,origin,names);return;}
+        if(emissive){await emissivePilot(browser,origin);return;}
         for(const name of names){
             const p=await browser.newPage(), errors=[];
             p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
@@ -493,4 +494,97 @@ async function textureInventory(browser,origin,names){
     const unique=[];
     for(const im of all){const other=unique.find(j=>j.bytes.equals(im.bytes));if(other)other.copies++;else unique.push({...im,copies:1});}
     console.log(JSON.stringify({images:all.length,unique:unique.length,exactRepeatPayloadBytes:unique.reduce((s,x)=>s+x.bytes.length*(x.copies-1),0)}));
+}
+
+async function emissivePilot(browser,origin){
+    const {doc,bin}=unpack('assets/hero/cadi.glb');
+    const used=doc.materials.flatMap(o=>o.emissiveTexture?[o.emissiveTexture.index]:[]);
+    const ids=[...new Set(used.map(i=>doc.textures[i].extensions?.EXT_texture_webp?.source??doc.textures[i].source))];
+    assert.equal(ids.length,1,'Expected exactly one source emissive image');
+    const image=doc.images[ids[0]],view=doc.bufferViews[image.bufferView];
+    assert.equal(image.mimeType,'image/webp');
+    assert.ok(bin.subarray(view.byteOffset,view.byteOffset+view.byteLength).length===view.byteLength);
+    const p=await browser.newPage({serviceWorkers:'block'}),errors=[];
+    p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
+    await p.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+    await p.goto(origin);
+    const sample=await p.evaluate(async()=>{
+        if(THREE.REVISION!=='147')throw Error('loader');
+        const data=await(await fetch('/cadi/raw')).arrayBuffer(),l=new THREE.GLTFLoader();
+        const model=(await new Promise((ok,no)=>l.parse(data,'',ok,no))).scene;
+        const mats=new Set();model.traverse(x=>{if(x.isMesh)for(const m of [x.material].flat())if(m?.emissiveMap)mats.add(m);});
+        const originals=[...new Set([...mats].map(m=>m.emissiveMap))];
+        if(originals.length!==1)throw Error('different emissive resources');
+        const original=originals[0];if(original.image.width!==2048||original.image.height!==2048)throw Error('not a 2K map');
+        const scaled=document.createElement('canvas');scaled.width=scaled.height=1024;
+        const ctx=scaled.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(original.image,0,0,1024,1024);
+        const payload=await new Promise(ok=>scaled.toBlob(ok,'image/webp',.90));
+        if(!payload||payload.type!=='image/webp')throw Error('no WebP encoder');
+        const decoded=await createImageBitmap(payload,{premultiplyAlpha:'none',colorSpaceConversion:'none'});
+        const candidate=original.clone();candidate.source=new THREE.Source(decoded);candidate.needsUpdate=true;
+        const controlCanvas=document.createElement('canvas');controlCanvas.width=controlCanvas.height=2048;
+        controlCanvas.getContext('2d').drawImage(original.image,0,0);
+        const sameSize=original.clone();sameSize.source=new THREE.Source(controlCanvas);sameSize.needsUpdate=true;
+        const scaleOnly=original.clone();scaleOnly.source=new THREE.Source(scaled);scaleOnly.needsUpdate=true;
+        if(original.image===decoded||candidate.image.width!==1024||candidate.encoding!==original.encoding||
+            candidate.flipY!==original.flipY||candidate.minFilter!==original.minFilter||candidate.generateMipmaps!==original.generateMipmaps||
+            candidate.wrapS!==original.wrapS||candidate.wrapT!==original.wrapT||!candidate.matrix.equals(original.matrix))throw Error('texture parity');
+        const W=384,H=384,canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{antialias:false}),uploads=[];
+        if(!gl)throw Error('WebGL2 absent');
+        const store=gl.texStorage2D.bind(gl);
+        gl.texStorage2D=function(target,levels,format,w,h){if(target===gl.TEXTURE_2D)uploads.push({levels,format,w,h});return store(...arguments);};
+        const re=new THREE.WebGLRenderer({canvas,context:gl,antialias:false,preserveDrawingBuffer:true});re.setSize(W,H,false);
+        const sc=new THREE.Scene(),A=new THREE.AmbientLight(0xffffff),D=new THREE.DirectionalLight(0xffe0c2);
+        sc.background=new THREE.Color('#1b1b23');D.position.set(2,3,3);sc.add(model,A,D);
+        const camera=new THREE.PerspectiveCamera(35,1,.05,70),K={s:model};
+        const baseSkin=model.getObjectByName('kg_base'),bones=baseSkin.skeleton.bones,rest=bones.map(x=>x.quaternion.clone());
+        const values=[...mats].map(m=>[m,m.emissiveIntensity]);
+        const pose=(id,u)=>{const M=window.qaMocap.m;window.qaMocap.set({cls:'cadi',rig:{shield:{visible:false}}});
+            bones.forEach((bone,i)=>bone.quaternion.copy(rest[i]));model.updateMatrixWorld(true);M.cur=M.move('cadi',id);M.draw(K,u);};
+        const capture=(tex,enabled)=>{
+            for(const [m,v] of values){m.emissiveMap=tex;m.emissiveIntensity=enabled?v:0;}
+            re.render(sc,camera);if(!re.info.render.calls||gl.getError())throw Error('emissive render error');
+            const a=new Uint8Array(W*H*4);gl.readPixels(0,0,W,H,gl.RGBA,gl.UNSIGNED_BYTE,a);return a;
+        };
+        const pixDiff=(a,b,i)=>Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));
+        const rows=[];
+        for(const scene of [{light:'dark',a:.16,d:.22},{light:'warm',a:.74,d:1.2}]){
+            A.intensity=scene.a;D.intensity=scene.d;
+            for(const view of [{id:'front',eye:[1.6,1.12,2.1],look:.88},{id:'side',eye:[-1.18,1.11,1.66],look:.96}]){
+                camera.position.set(...view.eye);camera.lookAt(0,view.look,0);
+                for(const action of [{id:'c_alevduvar',u:.25},{id:'c_buzmizrak',u:.50},{id:'c_atesyag',u:.75}]){
+                    pose(action.id,action.u);
+                    const x=capture(original,true),y=capture(candidate,true),control=capture(sameSize,true),scale=capture(scaleOnly,true),back=capture(original,false);
+                    let sum=0,n=0,edge=0,edgeSum=0,edgeAbove3=0,over8=0,max=0,controlSum=0,scaleSum=0,cn=0;
+                    for(let j=0;j<x.length;j+=4){
+                        const visible=Math.max(pixDiff(x,back,j),pixDiff(y,back,j));
+                        const delta=pixDiff(x,y,j);
+                        const check=Math.max(visible,pixDiff(control,back,j),pixDiff(scale,back,j));if(check>=2){cn++;controlSum+=pixDiff(control,x,j)**2;scaleSum+=pixDiff(scale,x,j)**2;}
+                        if(visible<2)continue;
+                        n++;sum+=delta*delta;max=Math.max(max,delta);if(delta>8)over8++;
+                        const step=W*4, row=Math.floor(j/step),col=(j%step)/4;
+                        const here=pixDiff(x,back,j), dx=col>0?Math.abs(here-pixDiff(x,back,j-4)):0,
+                          dy=row>0?Math.abs(here-pixDiff(x,back,j-step)):0;
+                        if(Math.max(dx,dy)>3){edge++;edgeSum+=delta*delta;if(delta>3)edgeAbove3++;}
+                    }
+                    rows.push({light:scene.light,view:view.id,skill:action.id,phase:action.u,n,edge,
+                      rms:n?Math.sqrt(sum/n):0,edgeRms:edge?Math.sqrt(edgeSum/edge):0,edgeAbove3,over8,max,controlRms:cn?Math.sqrt(controlSum/cn):0,scaleRms:cn?Math.sqrt(scaleSum/cn):0});
+                }
+            }
+        }
+        for(const [m,v] of values){m.emissiveMap=original;m.emissiveIntensity=v;}
+        candidate.dispose();sameSize.dispose();scaleOnly.dispose();decoded.close();re.dispose();
+        const actualAlloc=uploads.filter(o=>(o.w===1024||o.w===2048)&&o.w===o.h);
+        const texCount=r=>actualAlloc.filter(x=>x.w===r);
+        if(!texCount(1024).some(x=>x.levels===11&&[35907,32856].includes(x.format)))throw Error('missing real 1K mip storage');
+        const max=k=>Math.max(...rows.map(r=>r[k]));
+        return {pairs:rows.length,webp1k:payload.size,alloc1k:texCount(1024),alloc2k:texCount(2048),maxRms:max('rms'),
+          maxEdgeRms:max('edgeRms'),maxControlRms:max('controlRms'),maxScaleRms:max('scaleRms'),maxEdgeAbove3:max('edgeAbove3'),maxOver8:max('over8'),visible:rows.reduce((s,r)=>s+r.n,0),
+          edgeSamples:rows.reduce((s,r)=>s+r.edge,0),rows};
+    });
+    await p.close();
+    assert.deepEqual(errors,[]);assert.equal(sample.pairs,12);assert.ok(sample.visible>100&&sample.edgeSamples>10,'No meaningful visible emissive samples');
+    const maxRatio=Math.max(...sample.rows.map(x=>x.edgeAbove3/Math.max(1,x.edge)));
+    const pass=sample.maxControlRms<=1.8&&sample.maxRms<=1.8&&sample.maxEdgeRms<=3&&maxRatio<=.13;
+    console.log(JSON.stringify({sourceWebp:view.byteLength,...sample,maxEdgeAbove3Ratio:maxRatio,pass}));
 }
