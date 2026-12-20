@@ -175,7 +175,10 @@ const AshBrief = (() => {
    const pairedSkillTuning=!!(cooldownFactor&&manaFactor);
    const numeric=uniq([...(text.match(/(?:%\s*\d+(?:[.,]\d+)?|(?<![\p{L}\p{N}])yüzde\s+(?:\d+(?:[.,]\d+)?|(?:yüz|doksan|seksen|yetmiş|altmış|elli|kırk|otuz|yirmi|on)(?:\s+(?:dokuz|sekiz|yedi|altı|beş|dört|üç|iki|bir))?|dokuz|sekiz|yedi|altı|beş|dört|üç|iki|bir|sıfır)(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])\d+(?:[.,]\d+)?\s*[×x](?!\s*\d|[\p{L}\p{N}])|(?<![\p{L}\p{N}.,])(?<!\d\s*[×x]\s*)\d+\s+(?:(?:(?:mitik|ilahi|nadir)(?:\s+(?:model|eşya|item))?)|miğfer|silah|zırh|ayakkabı|eldiven|pelerin|boss|düşman|görsel|ikon|model|eşya|item|set)(?![\p{L}\p{N}])|\d+(?:[.,]\d+)?\s*(?:%|fps\b|ms\b|saniye\b|dakika(?:da)?\b|saat(?:te)?\b|kat\b|mb\b|gb\b|mahzen\b|katman\b|adet\b))/giu)||[]),...(pairedSkillTuning?['Bekleme süresi: '+cooldownFactor,'Mana: '+manaFactor]:[])]).slice(0,18);
    const codes=uniq(text.match(/\b(?:P\d{3}[a-z]?|V\d-\d{2})\b/gi)||[]).slice(0,10);
-   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards)]);
+   // Keep embedded save-preservation language visible without suppressing its parent task.
+   const inlineSave=/\b(?:(?:oyuncu|mevcut|karakter|bulut|sunucu)\s+)?(?:kayd[ıi](?:n[ıi])?|kay[ıi]t(?:lar[ıi]n[ıi]|lar[ıi]|[ıi]n[ıi])?)\s+(?:de[gğ]i[sş]tirmeden|oldu[gğ]u gibi b[ıi]rak|aynen koru)(?![\p{L}\p{N}])/giu;
+   const saveGuards=text.split(/(?<=[.!?])\s+|[\r\n]+/u).flatMap(p=>/\?\s*$/u.test(p)?[]:[...p.replace(literalSpan,' ').matchAll(inlineSave)].map(m=>m[0].trim()));
+   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards),...saveGuards]);
    const combatParts=parts.map(routeTerms);
    for(const [n,p] of combatParts.entries()){
     if(attackResPolicy(p)&&attackResCap(p)||n>0&&attackResScope(combatParts[n-1])&&/^(?:%|yuzde) \d+(?: \d+)? (?:limit|tavan|ust sinir) olsun$/.test(p))guards.push(parts[n]);
