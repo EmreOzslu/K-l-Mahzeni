@@ -103,6 +103,8 @@ const AshBrief = (() => {
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|test(?:i|leri)? (?:tamamla|bitir|calistir|yap)|kontrol et|dogrula)\b/;
  const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»|(?<![\p{L}\p{N}])'[^'\r\n]+'(?![\p{L}\p{N}])/gu;
  const discussing=/\b(?:ne demek|ne olur|ne oluyor|ne ise yarar|mi diyorsun|mu diyorsun|denince|komutu (?:nedir|ne|nasil)|kelimesini|ifadesini|ornegini)\b/;
+ // A standalone negative continuation is a halt, unlike "main'e devam etme".
+ const stopContinuation=/^(?:(?:lutfen|simdilik|artik) ){0,2}(?:(?:bu ise|bu goreve|buna) )?devam etme(?:yin|yelim)?(?: (?:lutfen|simdilik|artik))?$/;
  const stopCommand=/^(?:lutfen )?(?:simdilik )?(?:(?:dur|bekle)(?:$| (?:simdi|artik|biraz|burada|sakin)$)|(?:bunu |gorevi |isi )?iptal(?: et)?$|vazgectim$)/;
  const clauses=s=>guardAndBoundaries(s).split(/[\n;!?]+|,\s+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
   const list=sentence.split(/\s+ve\s+/i);
@@ -157,7 +159,8 @@ const AshBrief = (() => {
    const text=raw.trim();if(!text)throw new Error('Önce bir istek yaz');
    const direct=text.replace(literalSpan,' ');
    const clean=norm(text), parts=targetClauses(text), normalized=clauses(direct).map(routeTerms);
-   const stopRequested=normalized.some(p=>stopCommand.test(p));
+   const commands=direct.split(/([?!;\n]+|(?<!\d)\.(?:\s+|$))/);
+   const stopRequested=normalized.some(p=>stopCommand.test(p))||commands.some((p,i)=>i%2===0&&!commands[i+1]?.includes('?')&&clauses(p).some(q=>stopContinuation.test(routeTerms(q))));
    const candidates=new Map();
    for(const part of parts){
     const words=stripInline(routeTerms(part));const guard=guarded(words);

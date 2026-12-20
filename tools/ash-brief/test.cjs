@@ -1488,3 +1488,22 @@ for(const [q,review,release] of [
  if(review)assert.equal(r.mode,'önce inceleme',q);
 }
 console.log('Kişisel onay deyimleri: 8 vaka geçti.');
+
+for(const [q,stop,release] of [
+ ["Devam etme, son durumu söyle.",true,false],
+ ["Şimdilik devam etmeyelim.",true,false],
+ ["Buna devam etme lütfen. Ayar panelini canlıya al.",true,false],
+ ["Devam etme mi dedin?",false,false],
+ ["Devam etme?",false,false],
+ ["“Devam etme” ifadesini not al.",false,false],
+ ["Bu konuda ana dala devam etme.",false,false],
+ ["Devam etme demiyorum; paneli düzelt. Web yayınını yayınla.",false,true]
+]){
+ const r=e.route(q);
+ assert.equal(r.flags.stop,stop,q);
+ assert.equal(r.flags.publishRequested,release,q);
+ assert.equal(r.flags.mainRequested,false,q);
+ assert.equal(r.stats.modules,100,q);
+ if(stop){assert.equal(r.mode,'dur',q);assert.equal(r.flags.changeRequested,false,q);}
+}
+console.log('Devamı durdurma: 8 vaka geçti.');
