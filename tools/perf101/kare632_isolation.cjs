@@ -58,3 +58,40 @@ for(const name of ['outside','pending','valid','disjoint','invalid','unsupported
   assert.equal(b.created,b.deleted);
   console.log('PASS: GPU timer sample test ('+name+').');
 }
+
+
+function zoneRoute(src,scenario) {
+ return new Function(`
+ let window={},location={search:''},MODE='play',Z={kind:'kale'},time=0,fail=false;
+ let render=()=>{},loop=t=>render(),switchZone=()=>{if(fail)throw new Error('set-up failed');},enterFloor=f=>switchZone(),goTown=()=>switchZone();
+ const performance={now:()=>++time/10},addEventListener=()=>{},removeEventListener=()=>{};
+ const renderer={info:{memory:{}},getContext:()=>({})};
+ ${src}
+ window.KO632.start({stage:'route'});
+ switch (${JSON.stringify(scenario)}) {
+ case 'rapid': enterFloor(1);loop(16);loop(32);enterFloor(2);for(let i=3;i<=13;i++)loop(i*16);break;
+ case 'unfinished': goTown();break;
+ case 'error': fail=true;try{enterFloor(1);}catch(e){if(e.message!=='set-up failed')throw e;}
+    fail=false;enterFloor(2);loop(16);break;
+ }
+ return window.KO632.stop().bolgeler;
+ `)();
+}
+const route=zoneRoute(src,'rapid');
+assert.deepEqual(route.map(z=>[z.fn,z.arg,z.durum,z.onKare.length]),[
+ ['enterFloor',1,'yeni-gecis',1],['enterFloor',2,'tamam',10],
+]);
+assert.ok(route.every(z=>z.kurulumMs>0 && z.ilkKareMs>0));
+assert.deepEqual(route[0].onKare,[16]);
+assert.ok(route[1].onKare.every(n=>n===16));
+const unfinished=zoneRoute(src,'unfinished');
+assert.equal(unfinished.length,1);
+assert.equal(unfinished[0].fn,'goTown');
+assert.equal(unfinished[0].ilkKareMs,null);
+assert.deepEqual(unfinished[0].onKare,[]);
+assert.equal(unfinished[0].durum,'olcum-bitti');
+const recovered=zoneRoute(src,'error');
+assert.deepEqual(recovered.map(z=>[z.arg,z.durum]),[[1,'kurulum-hatasi'],[2,'olcum-bitti']]);
+assert.equal(recovered[0].ilkKareMs,null);
+assert.ok(recovered[1].ilkKareMs>0);
+console.log('PASS: independent zone transitions, nested switch, unfinished stop and setup failure.');
