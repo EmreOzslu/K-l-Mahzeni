@@ -3,6 +3,12 @@
 Bu sayfa üç hattın giriş noktasıdır. Sonuçların kanıtı, test komutları ve geçmişi bağlı dallarda durur. Bir aday kaynak olarak incelenmiş olabilir; bu, oyuna eklendiği anlamına gelmez.
 
 
+## 20 Aralık 23.45 TRT · Tarayıcıda rig adayı, önizleme onayı ve bağımsız atlas sayfaları
+
+- **A · Rig tarayıcı pilotu:** [9e37ca8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9e37ca8ee9f8387ea2e1982ad914da4165dbfebc) gerçek Three.js r147 yükleyicisi ve Chromium yazılımsal WebGL ile 40 poz/kamera çiftini karşılaştırdı. 256×256 karede en kötü fark Şövalye 17, Cadı 1 piksel; pozisyon ve kemik bağları aynı, çizim ve üçgen sayıları değişmedi. İki geçici GLB toplam 173.896 bayt ham ve gzip sonrası 44.294 bayt küçüldü. `mocap_skin455.cjs --browser-weight-pilot`; oyun dosyası değişmedi, fiziksel cihaz veya FPS ölçülmedi. Sonraki: ilk yükleme senaryosunda bu küçük ağ kazancı ile çözme maliyetini beraber ölç.
+- **B · Önizlemenin yetki sınırı:** [b65abe6](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b65abe6e0f024b2a5bd2c78876917b9476b7a6b8), “göster seçeyim” isteğini sonraki yayın komutundan ayırıyor; kullanıcı seçmeden yayın yetkisi üretmiyor. Sekiz yeni vaka ve 100 modülün mevcut Node paketi geçti. Sonraki: yeni gerçek ifadelerde karışan aşamaları gerileme testleriyle ayır.
+- **C · İkon atlasında sayfa yalıtımı:** [52da67e](https://github.com/EmreOzslu/K-l-Mahzeni/commit/52da67e0892710487c5657eb99af68eb348d9e40) iki sayfadan biri başarısızken diğerinin hazır kaldığını, yalnız ilk sayfanın kendi süresinde tekrar denendiğini doğruluyor. 8/8 Node testi; yapay görsel olayları, gerçek ağ veya cihaz testi değil. Sonraki: gerçek ağ hatası gözlemi olmadan çalışma kodunu değiştirme.
+
 ## 20 Aralık 23.15 TRT · Kemik ağırlıkları, durdurma isteği ve ikon atlası testi
 
 - **A · Rig ölçümü:** [ef363d1](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ef363d1df14c1ffdb33eff688a002fa3bcd77c86) gerçek Şövalye/Cadı modellerinde tüm pozitif kemik etkileri korunarak 8/16 bit deneniyor. Bit derinliği başına 119 poz / 1.200.535 tepe-poz karşılaştırması. 16 bit geçer: en büyük sapma 0,00000548 / 0,00000280 sahne birimi; ham ağırlık verisi 347.584 → 173.792 bayt. 8 bit, 0,001 eşiğini aşar (0,001318 / 0,001063) ve reddedildi. `node tools/perf101/mocap_skin455.cjs --quantize-weights-pilot`. Sonraki kapı, aday GLB’nin gerçek r147 tarayıcı yükleyicisi ve görüntü karşılaştırması. Oyuna veya varlıklara uygulanmadı; ağ boyutu, FPS ve cihaz testi yok.
