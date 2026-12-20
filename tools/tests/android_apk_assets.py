@@ -3,9 +3,13 @@
 import argparse
 from collections import Counter
 from pathlib import Path
+import struct
+import subprocess
+import sys
 import tempfile
 import warnings
-from zipfile import BadZipFile, ZipFile
+from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile
+from zlib import error as DeflateError
 
 
 def verify(package_path: Path, root: Path, *, aab: bool = False) -> int:
@@ -107,7 +111,30 @@ def self_test() -> None:
                     assert expected in str(error) and nested_member in str(error), str(error)
                 else:
                     assert mode == "match" and result == 3, (mode, result)
-        print(f"{len(cases)*2 + 6} APK/AAB içerik testi geçti.")
+        # A ZIP may have a readable directory and still contain broken DEFLATE
+        # data. Exercise the CLI error path without requiring a real build.
+        for is_aab in (False, True):
+            prefix = "base/" if is_aab else ""
+            nested.unlink(missing_ok=True)
+            corrupted = prefix + game[1][0]
+            with ZipFile(apk, "w", compression=ZIP_DEFLATED) as archive:
+                for name, value in game:
+                    archive.writestr(prefix + name, value)
+                offset = archive.getinfo(corrupted).header_offset
+            content = bytearray(apk.read_bytes())
+            name_len, extra_len = struct.unpack_from("<HH", content, offset + 26)
+            start = offset + 30 + name_len + extra_len
+            # The reserved block type makes this synthetic stream undecodable.
+            content[start] = (content[start] & 0xf8) | 0x07
+            apk.write_bytes(content)
+            args = [sys.executable, __file__, str(apk), "--root", str(base)]
+            if is_aab:
+                args.append("--aab")
+            run = subprocess.run(args, capture_output=True, text=True, check=False)
+            label = "AAB" if is_aab else "APK"
+            assert run.returncode == 1 and run.stderr.startswith(f"{label} yayın kontrolü:"), run.stderr
+            assert "Traceback" not in run.stderr and not run.stdout, run.stderr
+        print(f"{len(cases)*2 + 8} APK/AAB içerik testi geçti.")
 
 
 def main() -> None:
@@ -126,7 +153,7 @@ def main() -> None:
     label = "AAB" if args.aab else "APK"
     try:
         count = verify(args.package, args.root, aab=args.aab)
-    except (ValueError, OSError, BadZipFile, RuntimeError) as error:
+    except (ValueError, OSError, BadZipFile, RuntimeError, DeflateError) as error:
         parser.exit(1, f"{label} yayın kontrolü: {error}\n")
     print(f"{label} yayın kontrolü: {count} oyun dosyası kaynakla birebir.")
 
