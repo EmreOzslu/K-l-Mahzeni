@@ -30,6 +30,10 @@ else:
     sys.exit(9)
 for page in pages:
     print(json.dumps(page,indent=2))
+phase = "assets" if "/assets?" in args[1] else "releases"
+if phase == os.environ.get("FAIL_AFTER_PAGE"):
+    sys.stdout.flush()
+    sys.exit(13)
 """
 FAKE_KEYTOOL = """#!/bin/sh
 printf '%s\\n' called >> keytool.log
@@ -41,7 +45,7 @@ KEY={"id":81,"name":"km.keystore"}
 PASSWORD={"id":82,"name":"ks.txt"}
 class SigningLookup(unittest.TestCase):
     def run_step(self, releases, assets, password="fixture-pass", fail_list=False, fail_download="", inspect_keytool=False,
-                 key="fixture-key", inspect_export=False):
+                 key="fixture-key", inspect_export=False, fail_after_page=""):
         with tempfile.TemporaryDirectory() as p:
             root=Path(p)
             (root/"android").mkdir()
@@ -53,7 +57,7 @@ class SigningLookup(unittest.TestCase):
             keytool.chmod(0o700)
             env=dict(os.environ,PATH=p+":"+os.environ["PATH"],GITHUB_REPOSITORY="fixture/repo",
                      GITHUB_ENV=str(root/"github_env"),MOCK_RELEASES=json.dumps(releases),
-                     MOCK_ASSETS=json.dumps(assets),MOCK_PASSWORD=password,MOCK_KEY=key,FAIL_LIST="1" if fail_list else "0", FAIL_DOWNLOAD=fail_download)
+                     MOCK_ASSETS=json.dumps(assets),MOCK_PASSWORD=password,MOCK_KEY=key,FAIL_LIST="1" if fail_list else "0", FAIL_DOWNLOAD=fail_download, FAIL_AFTER_PAGE=fail_after_page)
             result=subprocess.run(["bash","-c",step()],cwd=root,env=env,capture_output=True,text=True)
             status = result.returncode,(root/"download.log").exists(),(root/"github_env").exists()
             if inspect_export:
@@ -77,6 +81,13 @@ class SigningLookup(unittest.TestCase):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,dict(PASSWORD,id=81)]]),(1,False,False))
     def test_fetch_failure(self):
         self.assertEqual(self.run_step([[RELEASE]],[[KEY,PASSWORD]],fail_list=True),(8,False,False))
+    def test_pagination_failure_after_valid_pages_blocks_all_signing_side_effects(self):
+        for phase in ("releases", "assets"):
+            with self.subTest(phase=phase):
+                self.assertEqual(self.run_step([[RELEASE]], [[KEY, PASSWORD]],
+                                               fail_after_page=phase, inspect_keytool=True),
+                                 (13, False, False, False))
+
     def test_failed_download_is_not_exported(self):
         for asset in ("81", "82"):
             with self.subTest(asset=asset):
