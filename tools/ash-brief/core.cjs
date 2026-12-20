@@ -99,7 +99,7 @@ const AshBrief = (() => {
  // Colloquial approval gates can stand alone after “ama” and must not
  // let a previous positive delivery clause pass.
  const approvalWithheld=/\b(?:onaylamadan|onay (?:almadan|vermeden)|izin (?:almadan|vermeden)) (?:degil|olmaz|yapma|yay(?:in|im)lama|alma)\b|\b(?:onay(?:im)?|iznim) olmadan (?:degil|olmaz|yapma|yay(?:in|im)lama|alma)\b/;
- const personalReview=/\b(?:begenirsem|begendiysem|icime sinerse|istedigim gibiyse|oldu dersem|tamam dersem|uygun bulursam)\b/;
+ const personalReview=/\b(?:begenirsem|begendiysem|icime sinerse|istedigim gibiyse|oldu dersem|tamam dersem|uygun bulursam|(?:ben )?olur ver(?:ince|irsem|dikten sonra)|(?:ben )?yesil isik yak(?:arsam|inca|tiktan sonra)|onayim gelene kadar|(?:onizlemeyi|gorseli) begendikten sonra)\b/;
  const verifyBefore=/\bonce(?: (?!sonra\b)[a-z0-9]+){0,5} (?:test et|test(?:i|leri)? (?:tamamla|bitir|calistir|yap)|kontrol et|dogrula)\b/;
  const literalSpan=/\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\r\n]+\x60|"[^"\r\n]*"|“[^”\r\n]*”|‘[^’\r\n]*’|«[^»\r\n]*»|(?<![\p{L}\p{N}])'[^'\r\n]+'(?![\p{L}\p{N}])/gu;
  const discussing=/\b(?:ne demek|ne olur|ne oluyor|ne ise yarar|mi diyorsun|mu diyorsun|denince|komutu (?:nedir|ne|nasil)|kelimesini|ifadesini|ornegini)\b/;
