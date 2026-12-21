@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 16.45 TRT · Ölçüm kuyruğu, Kül Kuyusu tabelası ve ana ekran simgeleri
+
+- **A · Ölçüm kuyruğu:** [bc2e35c](https://github.com/EmreOzslu/K-l-Mahzeni/commit/bc2e35c72af896292f272eda8a67ca8aea97bd20), dolu ölçüm kuyruğundan düşen girdiyi raporda gecikmeden ayrı sayıyor. 7/8/9/18 girdi senaryosunda sırasıyla 0/0/1/10; 8 geri dönüş testi de geçti. Ölçüm aracı değişti, oyun girdisi ve FPS sonucu değil.
+- **B · Kuyu tabelası:** [12cdc8b](https://github.com/EmreOzslu/K-l-Mahzeni/commit/12cdc8bded4ec8843ecc6c6ad7bea1f3b6f5917b), Kül Kuyusu dünya tabelası taleplerini işaretin kendi modülüne yönlendiriyor. Harita işareti, panel ve kuyu malzemesi farklı. 8 odak testi, 100 modül ve bağımsız derleme geçti. Oyun görünümü değişmedi.
+- **C · Ana ekran simgeleri:** Açık demonun PNG başlıkları manifestteki 192×192 ve 512×512 boyutlarla eşleşti; iki ikon ve manifest dağıtım listesinde. [CI #1037](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50809188773) yeşil. Fiziksel cihazda ana ekrana ekleme denenmedi, canlıya dokunulmadı.
+
 ## 21 Aralık 16.15 TRT · Sabit ölçüm raporu, yürüyüş geçişi ve dağıtım listeleri
 
 - **A · Ölçüm raporu:** [5ae76fb](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5ae76fb46b3c5db7fed4c02deb5bbe2a6b39f5c3) ile kaydedilmiş ölçüm raporu sonradan gelen örneklerle değişmiyor, dışarıda düzenlenen satırlar da sonraki ölçümleri bozmuyor. V8 senaryosunda doğrulandı; kopya yalnız rapor istenince alınıyor. Oyun veya cihaz FPS sonucu değil.
