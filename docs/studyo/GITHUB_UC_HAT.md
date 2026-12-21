@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 16.15 TRT · Sabit ölçüm raporu, yürüyüş geçişi ve dağıtım listeleri
+
+- **A · Ölçüm raporu:** [5ae76fb](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5ae76fb46b3c5db7fed4c02deb5bbe2a6b39f5c3) ile kaydedilmiş ölçüm raporu sonradan gelen örneklerle değişmiyor, dışarıda düzenlenen satırlar da sonraki ölçümleri bozmuyor. V8 senaryosunda doğrulandı; kopya yalnız rapor istenince alınıyor. Oyun veya cihaz FPS sonucu değil.
+- **B · Şövalye geçişi:** [6a3f66e](https://github.com/EmreOzslu/K-l-Mahzeni/commit/6a3f66edbc7531c0b08869206d955344661b5e21) Şövalyenin yürüyüşe başlama ve durma yönergelerini gerçek animasyon modülüne yönlendiriyor. Koşu, Cadı, soru ve salt not ayrılıyor. 8 odak testi, 100 modül ve bağımsız derleme geçti. Oyun animasyonu değişmedi.
+- **C · Dağıtım listeleri:** Demoda 857, betada 1.376 benzersiz yol; 852 ortak ve 524 yalnız betada. Betaya ayrılmış üç ses/varlık dizininin demo listesinde yolu yok. [CI #1035](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50804142692) yeşil. Bu depo listesi testi, canlı paket testi değil.
+
 ## 21 Aralık 15.45 TRT · Gölge maskesi, mobil kamera ve demo dövüş paketi
 
 - **A · Gölge maskesi:** Chromium 136 ile Canvas2D’de 15 senaryo, 938.640 bayt birebir aynı; izole WebGL2’de üç ölçekte 45 karşılaştırma, 3.456.000 görüntü baytı birebir aynı. SwiftShader ve ayrı test sahnesi kullanıldı; oyun içi FPS ölçülmedi. Kaynak dal değişmedi.
