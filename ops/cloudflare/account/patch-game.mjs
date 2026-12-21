@@ -1,3 +1,9 @@
+import {patchAshCatalogLooks1200} from './ashcatalog/ashcatalog-looks.mjs';
+import {patchAshLayoutCommon} from './ashlayout-common.mjs';
+import {patchAshLayoutWell} from './ashlayout-well.mjs';
+import {patchAshLayoutClass} from './ashlayout-class.mjs';
+import {patchAshRigBeta} from './ashrig-bundle.mjs';
+import {patchGreatswordImpact098} from './greatsword-impact-098.mjs';
 import {patchDescentNine} from './descent-nine.mjs';
 import {patchDescentMastery} from './descent-mastery.mjs';
 import {patchBestiaryPortraits} from './bestiary-portfolio.mjs';
@@ -456,5 +462,11 @@ s=patchAscensionArt(s);
 s=patchBestiaryPortraits(s,JSON.parse(fs.readFileSync(new URL('./bestiary-portfolio.json',import.meta.url),'utf8')));
 s=patchDescentMastery(s);
 s=patchDescentNine(s);
+s=patchGreatswordImpact098(s);
+s=patchAshRigBeta(s);
+s=patchAshLayoutCommon(s);
+s=patchAshLayoutWell(s);
+s=patchAshLayoutClass(s);
+s=patchAshCatalogLooks1200(s);
 fs.writeFileSync(output,s,{flag:'wx'});
 
