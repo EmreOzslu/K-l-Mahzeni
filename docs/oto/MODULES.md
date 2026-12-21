@@ -688,3 +688,4 @@
 | `x/672_gorsel_beden.js` | 672 · Kahraman bedeni (20 maddelik görsel paket: 1, 2, 3, 5, 6, 7, 8) · yalnız yerel oyuncunun GLB iskeleti, görsel | 10 |
 | `x/673_yatay_ui.js` | 673 · Panel dili ve yatay telefon düzeni. Heybe (çanta), yanık kitap (beceriler), demir pano (ayarlar): malzeme 673_yatay_ui.css'te. | 5 |
 | `x/674_perf_akis.js` | 674 · Savaşta takılma: gölgelendirici savaşın ortasında derlenmez, ekran boyu her karede yerleşim hesaplatmaz. Kapatma: ?p674=0 | 6 |
+| `x/675_motionstudy.js` | AshEngine · contact-relative visual motion, evaluated after the body layers. | 5 |
