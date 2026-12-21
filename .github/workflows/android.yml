@@ -82,7 +82,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk KulMahzeni.apk
+          set -euo pipefail
+          cp -T -- android/app/build/outputs/apk/release/app-release.apk KulMahzeni.apk
+          test -s KulMahzeni.apk
           gh release delete apk-latest -y --cleanup-tag || true
           gh release create apk-latest KulMahzeni.apk --latest \
             --title "Ashbelow · Android (son sürüm #${GITHUB_RUN_NUMBER})" \
