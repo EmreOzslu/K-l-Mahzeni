@@ -370,6 +370,81 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         if dt > 0: p.wait_for_timeout(dt)
                         o = ev(OLC); o['t'] = hedef; print('@@R77', cls, 'kalk', json.dumps(o), flush=True)
                         if hedef == 500: ev("updateCamera(0,true);drawRest628();true"); emit(f'{cls}_r77_kalk500', p.screenshot(type='png', timeout=90000))
+            if cls == 'sovalye' and ONLY and 'l' in ONLY.split(','):  # P069 taban: yerdeki ganimetin boyut/saydamlık/ışık okuması
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;playerDie=function(){P.hp=Math.max(1,P.hp)};for(const e of Z.enemies||[]){e.x=P.x+400;e.z=P.z+400;e.stun=1e9};true")
+                rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                ev(f"P.x={rm[0]};P.z={rm[1]};true"); p.wait_for_timeout(800)
+                ISIK = "(()=>{let n=0,g=0;scene.traverse(o=>{if(o.isPointLight&&o.visible&&o.intensity>0){n++;if(o.intensity>=1.5)g++;}});return {nokta:n,guclu:g,zl:(Z.lights||[]).length}})()"
+                i0 = ev(ISIK)
+                KUR = """(()=>{const out=[];const L=[];const il=Z.alvl||5;
+                  SET.gn66='all';const add=(ad,fn)=>{L.push([ad,fn()]);};
+                  const pos=i=>{const a=i/14*Math.PI*2;return [P.x+Math.cos(a)*5,P.z+Math.sin(a)*5];};let i=0;window.__l69i=P.inv.length;window.__l69g=Z.ground.length;
+                  for(const r of [0,1,2,3,4]){const [x,z]=pos(i++);add('zirh_r'+r,()=>{const it=makeGear(il,r,'armor');it.unid=false;dropItem(it,x,z);return {it};});}
+                  for(const k of ['wis','trans','alch','chaos','exalt','divine']){const [x,z]=pos(i++);add('cur_'+k,()=>{dropCur(k,x,z);return {ck:k,x,z};});}
+                  {const [x,z]=pos(i++);add('destek',()=>{const it=makeSupport();dropItem(it,x,z);return {it};});}
+                  {const [x,z]=pos(i++);add('tilsim',()=>{const it=makeCharm(il);dropItem(it,x,z);return {it};});}
+                  window.__l69=L;return L.length})()"""
+                print('@@L69 kur', ev(KUR), flush=True)
+                p.wait_for_timeout(3500)
+                OLC = """(()=>{const B=new THREE.Box3(),S=new THREE.Vector3();return __l69.map(([ad,k])=>{const o=Z.ground.find(g=>k.it?g.it===k.it:(g.ck===k.ck&&Math.abs(g.x-k.x)<.01&&Math.abs(g.z-k.z)<.01));if(!o)return {ad,yok:1};let op=1,em=0,isik=0;const core=new THREE.Box3();
+                  o.g.updateMatrixWorld(true);o.g.traverse(m=>{if(m.isPointLight)isik++;if(!m.isMesh||m===o.g.userData.bm||m.userData.own)return;core.expandByObject(m);for(const q of [].concat(m.material)){if(q.transparent)op=Math.min(op,q.opacity);if(q.emissiveIntensity!=null&&q.emissive)em=Math.max(em,q.emissiveIntensity*(q.emissive.r+q.emissive.g+q.emissive.b)/3);}});
+                  core.getSize(S);const bm=o.g.userData.bm;
+                  return {ad,boyut:[+S.x.toFixed(2),+S.y.toFixed(2),+S.z.toFixed(2)],hacim:+(S.x*S.y*S.z).toFixed(4),saydam:+op.toFixed(2),isima:+em.toFixed(2),isik,sutun:bm?+(bm.scale.x).toFixed(1)+'x'+(bm.geometry.parameters.height):null,
+                   etiket:o.el?o.el.className+' '+getComputedStyle(o.el).fontSize:null};})})()"""
+                for r in ev(OLC): print('@@L69', json.dumps(r, ensure_ascii=False), flush=True)
+                print('@@L69 sayac', json.dumps(ev("({inv:P.inv.length-__l69i,yer:Z.ground.length-__l69g,eslesen:__l69.filter(([a,k])=>k.it&&P.inv.includes(k.it)).map(([a])=>a)})")), flush=True)
+                print('@@L69 isik', json.dumps({'once': i0, 'sonra': ev(ISIK)}), flush=True)
+                ev("(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true;typeof modalClose==='function'&&modalClose();return true})()")
+                ev("updateCamera(0,true);camera.position.set(P.x,9,P.z+6.5);camera.lookAt(P.x,0,P.z);camera.updateMatrixWorld();drawRest628();true")
+                emit('sovalye_l69_ust', p.screenshot(type='png', timeout=90000))
+                spot('l69_oyun', P_x := ev("P.x"), ev("P.z"))
+            if ONLY and 'm' in ONLY.split(',') and (cls == 'cadi' or 'M' in ONLY.split(',')):  # P064 taban: başlık/saç, hayalet miğfer, kafa taşması
+                M64 = """(ad=>{const r=P.rig,K=r&&r.kg170;if(!K)return {ad,yok:'K'};eq170(r,K);K.s.updateMatrixWorld(true);r.root.updateMatrixWorld(true);
+                  const vis=o=>{let q=o;while(q){if(!q.visible)return false;q=q.parent;}return o.layers.mask!==0;};
+                  const gor=[];r.root.traverse(o=>{if(o.isMesh&&vis(o))gor.push(o.name||o.parent?.name||'?');});
+                  const bas=gor.filter(n=>/helm|hood|crown|hair|sac|kask|baslik|emanet520|km-helm540|Headwear/i.test(n));
+                  const H=KMHELM540.head(K);let tas=null,oran=null;
+                  if(H){const hm=[];r.root.traverse(o=>{if(o.isMesh&&vis(o)&&(/helm|hood|crown|kask|baslik|emanet520/i.test(o.name||'')||/km-helm540/.test(o.parent?.name||'')||/km-helm540/.test(o.parent?.parent?.name||'')))hm.push(o);});
+                   if(hm.length){const hb=new THREE.Box3();for(const m of hm){m.updateMatrixWorld(true);hb.expandByObject(m);}const e=hb.clone().expandByScalar(.01);
+                    const mesh=H.skin,p=mesh.geometry.attributes.position,si=mesh.geometry.attributes.skinIndex,sw=mesh.geometry.attributes.skinWeight,bi=mesh.skeleton.bones.indexOf(H.bone),v=new THREE.Vector3();let n=0,d=0;
+                    const hs=new THREE.Vector3();const hbx=new THREE.Box3();
+                    for(let i=0;i<p.count;i+=2){let q=0;if(si.getX(i)===bi)q+=sw.getX(i);if(si.getY(i)===bi)q+=sw.getY(i);if(si.getZ(i)===bi)q+=sw.getZ(i);if(si.getW(i)===bi)q+=sw.getW(i);if(q<.7)continue;
+                     v.fromBufferAttribute(p,i);mesh.boneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);hbx.expandByPoint(v);n++;if(!e.containsPoint(v))d++;}
+                    tas=n?+(d/n).toFixed(3):null;const a=hb.getSize(new THREE.Vector3()),b=hbx.getSize(hs);oran=[+(a.x/b.x).toFixed(2),+(a.y/b.y).toFixed(2),+(a.z/b.z).toFixed(2)];}}
+                  return {ad,helm:P.eq.helm?(P.eq.helm.base||'?'):null,secim:P.eq.helm?KMHELM540.currentId(P.eq.helm):null,bas,disari:tas,boyOrani:oran};})"""
+                def yakin(ad):
+                    for yon, sz in (('on', 1), ('arka', -1)):
+                        ev(f"P.face=0;for(let i=0;i<4;i++)drawRest628();updateCamera(0,true);const H=KMHELM540.head(P.rig.kg170);const c=H?H.bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(P.x,1.5,P.z);camera.position.set(c.x+.35*{sz},c.y+.08,c.z+.95*{sz});camera.lookAt(c.x,c.y+.02,c.z);camera.near=.05;camera.updateProjectionMatrix();camera.updateMatrixWorld();drawRest628();true")
+                        emit(f'{cls}_m64_{ad}_{yon}', p.screenshot(type='png', timeout=90000))
+                ev("(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true;typeof modalClose==='function'&&modalClose();return true})()")
+                ev("SET.s628baslik=false;P.x=30;P.z=32.8;P.face=0;P.eq.helm=null;P.eq.armor=null;calcStats();true"); p.wait_for_timeout(800)
+                print('@@M64', cls, json.dumps(ev(M64 + "('ciplak')"), ensure_ascii=False), flush=True)
+                yakin('ciplak')
+                ev("P.eq.armor=makeGear(20,2,'armor');P.eq.armor.unid=false;calcStats();true")
+                print('@@M64', cls, json.dumps(ev(M64 + "('yalniz_govde')"), ensure_ascii=False), flush=True)
+                yakin('yalniz_govde')
+                goruldu = set()
+                for i in range(14):  # her başlık parça türünden (kg_helm, km223_helm) birer örnek
+                    ev("P.eq.helm=makeGear(20,2,'helm');P.eq.helm.unid=false;calcStats();true")
+                    o = ev(M64 + f"('varsayilan{i}')"); tur = ','.join(sorted(set(o.get('bas') or [])))
+                    if tur in goruldu: continue
+                    goruldu.add(tur); print('@@M64', cls, json.dumps(o, ensure_ascii=False), flush=True)
+                    yakin(f'varsayilan{i}')
+                    if 'kg_helm' in tur:  # P064 kapalı/açık: SET.s628baslik
+                        ev("SET.s628baslik=true;eq170(P.rig,P.rig.kg170);true")
+                        oa = ev(M64 + f"('acik{i}')"); oa['s628'] = ev("window.__s628&&__s628.baslik?__s628.baslik():null")
+                        print('@@M64', cls, json.dumps(oa, ensure_ascii=False), flush=True); yakin(f'acik{i}')
+                        ev("SET.s628baslik=false;eq170(P.rig,P.rig.kg170);true")
+                        print('@@M64', cls, json.dumps(ev(M64 + f"('geri{i}')"), ensure_ascii=False), flush=True)
+                ids = [i for i in (ev("KMHELM540.options(P.cls,P.eq.helm).map(d=>d.id)") or []) if i.endswith(('-0', '-1'))][:0]
+                print('@@M64', cls, 'secenek', json.dumps(ids), flush=True)
+                for k, hid in enumerate(ids):
+                    ev(f"KMHELM540.select(P.cls,P.eq.helm,'{hid}');true")
+                    o = ev(M64 + f"('{hid}')"); print('@@M64', cls, json.dumps(o, ensure_ascii=False), flush=True)
+                    yakin(hid)
+                ev("KMHELM540.select(P.cls,P.eq.helm,'');P.eq.helm=null;true")
+                print('@@M64', cls, json.dumps(ev(M64 + "('cikarildi')"), ensure_ascii=False), flush=True)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)

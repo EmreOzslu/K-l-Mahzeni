@@ -75039,8 +75039,8 @@ if(typeof mode132==='function'){const _m=mode132;mode132=function(){const m=_m.a
   return m==='ultra'&&SET.netlik!=='ultra'&&!autoAndroid132()?'dengeli':m;};
  try{netInit31();fgApply();}catch(e){}}
 
-/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088, P087, P084, P077) =================
- Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe / s628uyari / s628can / s628kiyas / s628dinlen = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
+/* ================= 628 · Opus A sanat/ses dilimleri (brif P092, P057, P056, P060, P059, P061, P094, P088, P087, P084, P077, P064) =================
+ Kapatma: SET.s628adim / s628esik / s628kan / s628derin / s628duvar / s628kontrast / s628darbe / s628uyari / s628can / s628kiyas / s628dinlen / s628baslik = false (+saveSet()), ya da adreste ?s628=0 (oturumluk, hepsi). Yeni asset, ışık, ağ isteği yok.
  adim: mahzende her adımda iki ayrı ses çalıyordu: 10_main'in zaman tabanlı sfx('step') (kayıtlı stepS örneği)
  ve 77_r2'nin mesafe tabanlı stepSnd7 (sentetik gürültü). Mahzende yalnız kayıtlı örnek kalır; üstüne
  ince sınıf katmanı eklenir: Şövalye/Arbaletçi'ye metal şıkırtı, diğerlerine yumuşak kumaş. Sağ/sol adım
@@ -75327,6 +75327,26 @@ if(typeof DIN457!=='undefined'){
   return out;};
  XTICK.push(()=>{try{if(!(DIN457.w>0)||!on628('dinlen')){DZ628.u.on.value=0;if(!(DIN457.w>0)){DZ628.ap=0;DZ628.dy=0;DZ628.hedef=0;}}}catch(e){}});
  window.__s628.dinlen=()=>({acik:on628('dinlen'),zemin:DZ628.u.on.value,indir:+DZ628.dy.toFixed(3),uygulanan:+DZ628.ap.toFixed(3),olcum:DZ628.n});}
+
+/* --- baslik (P064): cadının kendi başlık parçası (kg_helm) kafanın içinde kalıyor: ölçümde kafa derisinin %84–87'si başlık kutusunun
+ dışında, başlık kafanın yarı boyunda (CI 50870356221); önden ve arkadan kafa çıplak görünüyor (CI 50874509722). Açıkken bu durumda
+ 540'ın kafaya oturtulan koleksiyon başlığından aynı türü seçilir: taç/hale → aile 6, kukuleta/kapüşon/post → 1, miğfer/kask → 5,
+ başlık → 2; varyant eşya seviyesinden. Gücü değişmez (yalnız görünüm). Kullanıcının elle seçtiği başlık korunur; kapatınca yalnız
+ bizim seçtiğimiz geri alınır. Şövalye ve cadının iyi oturan başlıkları (km223 vb.) dokunulmaz. --- */
+const BS628=new WeakSet();
+function bsAile628(it){const n=String(it.base||it.name||'').toLocaleLowerCase('tr');
+ return /taç|tac|hale/.test(n)?6:/kukule|kapüşon|kapuson|post/.test(n)?1:/miğfer|migfer|kask/.test(n)?5:2;}
+if(typeof eq170==='function'&&typeof KMHELM540!=='undefined'){const e0=eq170;eq170=function(r,K){const out=e0.apply(this,arguments);
+ try{const it=typeof P!=='undefined'&&P&&P.eq&&P.eq.helm;if(!it||r!==P.rig)return out;
+  if(!(on628('baslik')&&P.cls==='cadi')){if(BS628.has(it)){BS628.delete(it);KMHELM540.select(P.cls,it,'');e0.apply(this,arguments);}return out;}
+  if(KMHELM540.currentId(it))return out;
+  const kg=K&&K.parts&&K.parts.kg_helm;if(!kg||!kg.visible)return out;
+  const ops=KMHELM540.options(P.cls,it);if(!ops.length)return out;
+  const f=bsAile628(it),g=Math.max(1,Math.min(5,Math.floor((it.il||1)/20)+1));
+  const d=ops.find(q=>q.id==='witch-helm-'+f+'-'+g)||ops.find(q=>q.id.startsWith('witch-helm-'+f+'-'))||ops[0];
+  if(KMHELM540.select(P.cls,it,d.id)){BS628.add(it);S628.n.baslik=(S628.n.baslik||0)+1;e0.apply(this,arguments);}
+ }catch(e){}return out;};
+ window.__s628.baslik=()=>({acik:on628('baslik'),secim:P&&P.eq&&P.eq.helm?KMHELM540.currentId(P.eq.helm):null,bizim:!!(P&&P.eq&&P.eq.helm&&BS628.has(P.eq.helm)),n:S628.n.baslik||0});}
 
 /* Mahzen ayak sesi: eski kayıt ve zemin sesi, aynı gerçek adımda. */
 (()=>{
