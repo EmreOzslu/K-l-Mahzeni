@@ -424,9 +424,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 ev("P.eq.armor=makeGear(20,2,'armor');P.eq.armor.unid=false;calcStats();true")
                 print('@@M64', cls, json.dumps(ev(M64 + "('yalniz_govde')"), ensure_ascii=False), flush=True)
                 yakin('yalniz_govde')
-                for i in range(3):
+                goruldu = set()
+                for i in range(14):  # her başlık parça türünden (kg_helm, km223_helm) birer örnek
                     ev("P.eq.helm=makeGear(20,2,'helm');P.eq.helm.unid=false;calcStats();true")
-                    o = ev(M64 + f"('varsayilan{i}')"); print('@@M64', cls, json.dumps(o, ensure_ascii=False), flush=True)
+                    o = ev(M64 + f"('varsayilan{i}')"); tur = ','.join(sorted(set(o.get('bas') or [])))
+                    if tur in goruldu: continue
+                    goruldu.add(tur); print('@@M64', cls, json.dumps(o, ensure_ascii=False), flush=True)
                     yakin(f'varsayilan{i}')
                 ids = [i for i in (ev("KMHELM540.options(P.cls,P.eq.helm).map(d=>d.id)") or []) if i.endswith(('-0', '-1'))][:1]
                 print('@@M64', cls, 'secenek', json.dumps(ids), flush=True)
