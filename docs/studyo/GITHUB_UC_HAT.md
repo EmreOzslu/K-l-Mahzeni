@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 05.15 TRT · Kare aralığı, ekipman paneli ve demo atlası
+
+- **A · Kare ölçümü:** [90c6b78](https://github.com/EmreOzslu/K-l-Mahzeni/commit/90c6b78c35fdd552993d6ed7399d437e80447628) negatif veya geçersiz kare süresi ile ekran Hz girdilerini güvenli değere çeviriyor. Yedi V8 vakası geçti, geçerli 120 Hz ve açık 8,33 ms değeri korunuyor. Oyun veya fiziksel cihaz FPS’i ölçülmedi.
+- **B · Ash Brief:** [f07e988](https://github.com/EmreOzslu/K-l-Mahzeni/commit/f07e9889c4cd3704b5477d5dfb166e75cc96b827) “Ekipman yükseltmedi paneli ... çok büyük” sesli yazım hatasını ilgili CSS/JS ve mobil teste yönlendiriyor; başarısız yükseltme ve alıntı anlamları ayrılıyor. Altı yeni vaka ile 100 modül paketi geçti. Oyun arayüzü değişmedi.
+- **C · Demo atlası:** [91895ae](https://github.com/EmreOzslu/K-l-Mahzeni/commit/91895ae1168a30b85f5c299519afbd284f4a40b6) iki incelenmiş yeniden deneme bloğunu 556 modülünde arıyor. Taşınmış ve çift blokları beş yerel sentetik denetimde ayırıp geçerli çalışmayı tekrar üretebildi. Tam demo derlemesi ve dağıtım yapılmadı. Ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 04.45 TRT · Girdi ölçümü, Mahzen Seç ve APK hazırlığı
 
 - **A · Ölçüm eşlemesi:** [477616d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/477616dcf23752a5ca4583a390011160c64cd554) 500 ms’yi aşmış girdileri ölçüm kuyruğundan çıkarıyor. Kaydedilen eski 810 ms dokunma yerine doğru 10 ms klavye girdisi bulundu; sınır, taze ve boş kuyruk vakaları geçti. Oyunun girdi işleyişi ve fiziksel FPS değişimi ölçülmedi.
