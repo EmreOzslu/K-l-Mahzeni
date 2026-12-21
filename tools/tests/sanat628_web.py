@@ -370,6 +370,33 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         if dt > 0: p.wait_for_timeout(dt)
                         o = ev(OLC); o['t'] = hedef; print('@@R77', cls, 'kalk', json.dumps(o), flush=True)
                         if hedef == 500: ev("updateCamera(0,true);drawRest628();true"); emit(f'{cls}_r77_kalk500', p.screenshot(type='png', timeout=90000))
+            if cls == 'sovalye' and ONLY and 'l' in ONLY.split(','):  # P069 taban: yerdeki ganimetin boyut/saydamlık/ışık okuması
+                ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
+                ev("P.ifr=1e9;playerDie=function(){P.hp=Math.max(1,P.hp)};for(const e of Z.enemies||[]){e.x=P.x+400;e.z=P.z+400;e.stun=1e9};true")
+                rm = ev("(()=>{const r=Z.rooms||[];const m=r[Math.floor(r.length/2)];return m?[m.cx+.5,m.cy+.5]:null})()")
+                ev(f"P.x={rm[0]};P.z={rm[1]};true"); p.wait_for_timeout(800)
+                ISIK = "(()=>{let n=0,g=0;scene.traverse(o=>{if(o.isPointLight&&o.visible&&o.intensity>0){n++;if(o.intensity>=1.5)g++;}});return {nokta:n,guclu:g,zl:(Z.lights||[]).length}})()"
+                i0 = ev(ISIK)
+                KUR = """(()=>{const out=[];const L=[];const il=Z.alvl||5;
+                  const add=(ad,fn)=>{const n0=Z.ground.length;fn();const o=Z.ground[Z.ground.length-1];if(Z.ground.length>n0)L.push([ad,o]);};
+                  const pos=i=>{const a=i/14*Math.PI*2;return [P.x+Math.cos(a)*2.6,P.z+Math.sin(a)*2.6];};let i=0;
+                  for(const r of [0,1,2,3,4]){const [x,z]=pos(i++);add('zirh_r'+r,()=>dropItem(makeGear(il,r,'armor'),x,z));}
+                  for(const k of ['wis','trans','alch','chaos','exalt','divine']){const [x,z]=pos(i++);add('cur_'+k,()=>dropCur(k,x,z));}
+                  {const [x,z]=pos(i++);add('destek',()=>dropItem(makeSupport(),x,z));}
+                  {const [x,z]=pos(i++);add('tilsim',()=>dropItem(makeCharm(il),x,z));}
+                  window.__l69=L;return L.length})()"""
+                print('@@L69 kur', ev(KUR), flush=True)
+                p.wait_for_timeout(1500)
+                OLC = """(()=>{const B=new THREE.Box3(),S=new THREE.Vector3();return __l69.map(([ad,o])=>{let op=1,em=0,isik=0;const core=new THREE.Box3();
+                  o.g.updateMatrixWorld(true);o.g.traverse(m=>{if(m.isPointLight)isik++;if(!m.isMesh||m===o.g.userData.bm||m.userData.own)return;core.expandByObject(m);for(const q of [].concat(m.material)){if(q.transparent)op=Math.min(op,q.opacity);if(q.emissiveIntensity!=null&&q.emissive)em=Math.max(em,q.emissiveIntensity*(q.emissive.r+q.emissive.g+q.emissive.b)/3);}});
+                  core.getSize(S);const bm=o.g.userData.bm;const lb=o.lbl||o.label||null;
+                  return {ad,boyut:[+S.x.toFixed(2),+S.y.toFixed(2),+S.z.toFixed(2)],hacim:+(S.x*S.y*S.z).toFixed(4),saydam:+op.toFixed(2),isima:+em.toFixed(2),isik,sutun:bm?+(bm.scale.x).toFixed(1)+'x'+(bm.geometry.parameters.height):null,
+                   etiket:lb&&lb.className?lb.className:null};})})()"""
+                for r in ev(OLC): print('@@L69', json.dumps(r, ensure_ascii=False), flush=True)
+                print('@@L69 isik', json.dumps({'once': i0, 'sonra': ev(ISIK)}), flush=True)
+                ev("updateCamera(0,true);camera.position.set(P.x,9,P.z+6.5);camera.lookAt(P.x,0,P.z);camera.updateMatrixWorld();drawRest628();true")
+                emit('sovalye_l69_ust', p.screenshot(type='png', timeout=90000))
+                spot('l69_oyun', P_x := ev("P.x"), ev("P.z"))
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
