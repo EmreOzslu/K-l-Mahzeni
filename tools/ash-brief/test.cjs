@@ -1735,3 +1735,21 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Kademe seçiminin belirginliği: 7 vaka geçti.');
+
+for(const [q,w] of [
+ ['Kül şövalyesinde koşuş animasyonu geliştir.',true],
+ ['Kül şövalyesi koşu animasyonunu geliştir.',true],
+ ['Kül şövalyesine koşma animasyonu ekle.',true],
+ ['Fırtına Cadısında koşu animasyonu geliştir.',false],
+ ['Kül şövalyesi koşu animasyonunu geliştir mi?',false],
+ ['Kül şövalyesi koşu animasyonuna dokunma.',false],
+ ['“Kül şövalyesi koşu animasyonunu geliştir” ifadesini not al.',false],
+ ['Kül şövalyesi koşu hızını artır.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/x/379_sovalye_tam_kosu.js'),w,JSON.stringify([q,r.files]));
+ assert.equal(r.tests.includes('tools/tests/kosu379.cjs'),w,JSON.stringify([q,r.tests]));
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Şövalye koşu animasyonu sahipliği: 8 vaka geçti.');
