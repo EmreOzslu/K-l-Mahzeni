@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 06.15 TRT · Atlas raporu, adım sesi ve paket testi
+
+- **A · Atlas denetimi:** [5e77048](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5e77048ebd4e93b079c2cb2f1dfde9a881af51d3) sağlıklı atlas verisini raporda tutarken RGB, bozuk ve eksik sayfaları ayrı ayrı bildiriyor. Karışık Python/Pillow yerel örneği gerçek hataları topluyor ve başarısız çıkıyor. Gerçek atlas, oyun ve fiziksel cihaz ölçümü değişmedi.
+- **B · Ash Brief:** [ef860c8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ef860c84fe06e5d87ffd77eb061681652c2c36ef) çoğul “adım sesleri” isteğini Mahzen adım sesi modülüne ve testine bağlıyor, genel ortamla müzikten ayrı tutuyor. Altı yeni vaka ve 100 modül paketi geçti; oyun davranışı değişmedi.
+- **C · Android paket testi:** [e81c1cb](https://github.com/EmreOzslu/K-l-Mahzeni/commit/e81c1cbf0d531a1eaf274b1992c13674ef4723dd) Python optimizasyonu fixture kontrollerini kapatırsa başarı yazmadan duruyor. Normal kipte 24 test geçti, optimizasyon 1 ve 2 reddedildi. Gerçek Android derlemesi/yayın yapılmadı. Ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 05.45 TRT · Profil ortalaması, canlı sınırı ve paket girdileri
 
 - **A · Kare ölçümü:** [38a33b6](https://github.com/EmreOzslu/K-l-Mahzeni/commit/38a33b6eb4185cd95521dd117e862683d047eb07) ölçüm maliyetini saklanan örnek sayısına değil, toplam çizim sayısına bölüyor. Altı V8 vakası geçti; 72.000 çizim örneğinde yanlış 0,2 ms ortalama 0,1 ms oldu. Fiziksel cihaz FPS’i ölçülmedi.
