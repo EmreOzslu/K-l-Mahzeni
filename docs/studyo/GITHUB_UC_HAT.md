@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 14.45 TRT · Efektin geri gelmesi, Kül Kuyusu dokusu ve sesin devamı
+
+- **A · Efekt dokusu:** Oyunun Three r147 sürümü ve gerçek efekt dokusuyla izole Chromium WebGL karşılaştırması 4/4 geçti. Geçici hata sonrası tek yeniden deneme aynı doku nesnesini korudu; 20.736 RGBA baytı sağlıklı görüntüyle birebir eşleşti. Kalıcı hatada 600’ü aşan kullanıma rağmen iki istekten fazlası yapılmadı. Tam mahzen ve donanım sınanmadı; aday oyun koduna alınmadı.
+- **B · Kül Kuyusu:** [40b4bec](https://github.com/EmreOzslu/K-l-Mahzeni/commit/40b4bec0e11642ab73ba4f86c1cc2f6cfc845be7) kuyunun taş ve demir dokusu taleplerini panel ve kilitten ayırarak doğru görsel modüle yönlendiriyor. 8 yeni vaka, 100 modül ve bağımsız derleme geçti. Oyun dokuları değişmedi.
+- **C · Demo sesi:** Tarayıcıda simüle edilen gizlenme ve dönüş sırasında gerçek ses motoru durdu, yeniden dokunma gerektirmeden geri geldi; gizliyken odaklanma sesi açmadı. Masaüstü ve mobil emülasyon geçti. [CI #1032](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50789062200) yeşil. Gerçek sekme/cihaz yaşam döngüsü ve canlı demo sınanmadı.
+
 ## 21 Aralık 14.15 TRT · Efekt kurtarma, tehlike işaretleri ve ilk etkileşimde ses
 
 - **A · Efekt kurtarma:** `7eb376a` tabanında izole oyun modülü denemesinde, ilk yüklemesi başarısız doku yalnızca bir kez tekrar istendi. Geçici hata toparlandı; kalıcı hata 300 çağrıda yeniden istek yağdırmadı. Sağlıklı yükleme ve efektler kapalıyken davranış değişmedi (4/4). Tarayıcıda gerçek doku çizimi sınanmadı; aday oyun dalına alınmadı.
