@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 07.45 TRT · Ses ölçümü, açık Mahzen kuralı ve Android CI kapsamı
+
+- **A · Ölçüm:** [614ab1c](https://github.com/EmreOzslu/K-l-Mahzeni/commit/614ab1ce4124fafde8eccd711de616db912dcb67) eski oturumdan tamamlanan ses çözümlemelerini yeni profil oturumuna yazmıyor. V8 senaryosunda hatalı üç tamamlanma ve bir bekleyen kaydı yerine bir ve sıfır elde edildi; yerel ses geri çağrılarının davranışı korundu. Fiziksel ses ve FPS ölçülmedi.
+- **B · Ash Brief:** [0be4cde](https://github.com/EmreOzslu/K-l-Mahzeni/commit/0be4cdec61af7728a55c16c2d21cf83e9f178cee) ilk iki Mahzen’in herkese açık kalma talebini, ayrı bir UI düzeltmesiyle birlikte verilse de, koruma kuralı olarak işliyor. Yedi yeni vaka, 100 modül ve ayrı paket derlemesi geçti. Oyun erişim ayarı değişmedi.
+- **C · Android kapsamı:** [CI #1010](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50727067024) geçti. Genel CI Android test dosyaları değişince tetiklenebiliyor fakat iki Android paketi çalıştırmıyor. Aynı commit’in testleri çevrimdışı ayrıca geçti: 24 APK/AAB içerik kontrolü ve 18 imza seçimi testi (sahte komut uçları; gerçek yayın/imza değil). Öneri: yayın yetkisi kullanmayan Android test adımı. İş akışı, main ve canlı sürüm değişmedi.
+
 ## 21 Aralık 07.15 TRT · WebGL boyutu, şövalye koşusu ve yayın denetimi
 
 - **A · Ölçüm:** [4ca0d73](https://github.com/EmreOzslu/K-l-Mahzeni/commit/4ca0d7389ed4f9103e3bbc5281fca1893892cb3e) seyrek rapor örneklerinde WebGL çizim tamponunun gerçek genişlik/yüksekliğini kaydediyor. Yeniden boyut, kayıp ve eksik bağlam dahil beş V8 vaka geçti. Görüntü, oyun arayüzü ve fiziksel FPS değişmedi.
