@@ -1719,3 +1719,19 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Adım sesleri çoğul yönlendirmesi: 6 vaka geçti.');
+
+for(const [q,w] of [
+ ['Kademe seçimi çok daha belirgin olmalı.',true],
+ ['Mahzen seçimi daha okunaklı olmalı.',true],
+ ['Kademe seçimi okunur olmalı.',true],
+ ['Kademe seçimi daha belirgin olmalı mı?',false],
+ ['“Kademe seçimi daha belirgin olmalı” cümlesini not al.',false],
+ ['Kademe zorluğu daha belirgin olmalı.',false],
+ ['Kademe seçimi ödül farkı daha belirgin olmalı.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.flags.changeRequested,w,JSON.stringify([q,r]));
+ if(w){assert.ok(r.files.includes('src/js/x/626_ash_well_route.js'),q);assert.ok(r.tests.includes('tools/tests/mobile_touch_qa.py'),q);}
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Kademe seçiminin belirginliği: 7 vaka geçti.');
