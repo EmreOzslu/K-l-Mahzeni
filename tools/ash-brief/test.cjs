@@ -1610,3 +1610,27 @@ for(const [q,w,active] of [
  assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Dinlenme Taşı’ndaki isteğe bağlı ipuçlarını koruma: 7 vaka geçti.');
+
+for(const [q,w,change] of [
+ ['Envanter panelini sadeleştir, karakter kayıtları aynı kalsın.','karakter kayıtları aynı kalsın',true],
+ ['Karakter slotları aynı kalsın ve ayar menüsünü sadeleştir.','Karakter slotları aynı kalsın',true],
+ ['Gölgeyi düzelt ve mevcut karakter slotları olduğu gibi kalsın.','mevcut karakter slotları olduğu gibi kalsın',true],
+ ['Bakım planını hazırla; kayıtlı karakterler aynen kalsın.','kayıtlı karakterler aynen kalsın',true],
+ ['Karakter slotları sıfırlanmasın.','Karakter slotları sıfırlanmasın',false],
+ ['Karakter slotları aynı kalsın mı?',null,false],
+ ['Karakter slotları aynı kalsın?',null,false],
+ ['“Karakter kayıtları aynı kalsın” ifadesini not al.',null,false],
+ ['Karakter modelleri olduğu gibi kalsın.',null,false],
+ ['Envanter slotları aynı kalsın.',null,false],
+ ['Karakter kayıtlarını test et ve raporla.',null,false],
+]){
+ const r=e.route(q);
+ if(w)assert.ok(r.guards.includes(w),JSON.stringify([q,r.guards]));
+ else assert.ok(!r.guards.some(x=>/karakter .*slot|karakter kay[ıi]t/i.test(x)),JSON.stringify([q,r.guards]));
+ assert.equal(r.flags.changeRequested,change,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+ if(change&&w)assert.ok(!r.summary.includes(w),JSON.stringify([q,r.summary]));
+ if(w)assert.ok(!r.followUps.some(x=>JSON.stringify(x).includes(w)),q);
+}
+console.log('Kayıtlı karakter ve slotların korunması: 11 vaka geçti.');
