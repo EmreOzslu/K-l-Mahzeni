@@ -59,8 +59,8 @@ function koStart632(o){o=o||{};if(KO632.on)return false;if(typeof MODE==='undefi
  try{ON.add('skill',idx=>{const now=koNow632();koExpireInput632(K,now);const p=K.inpPend.shift();if(p&&!K.acc)K.acc={ts:p.ts,kind:p.kind,acc:now,idx,cls:typeof P!=='undefined'&&P?P.cls:null};},-1000,'ko632');}catch(e){}
  /* ses (P123) */
  try{const C=(window.BaseAudioContext||window.AudioContext);if(C&&C.prototype.decodeAudioData&&!C.prototype.decodeAudioData.__ko632){const f=C.prototype.decodeAudioData;
-  const g=function(buf,ok,bad){const t=koNow632();K.aud.live++;if(K.aud.live>K.aud.peak)K.aud.peak=K.aud.live;const done=()=>{K.aud.live=Math.max(0,K.aud.live-1);K.aud.n++;if(K.aud.ms.length<500)K.aud.ms.push(koNow632()-t);};
-   const p=f.call(this,buf,b=>{done();ok&&ok(b);},err=>{done();bad&&bad(err);});return p;};g.__ko632=1;C.prototype.decodeAudioData=g;K.orig.push([C.prototype,'decodeAudioData',f,g]);}}catch(e){}
+  const g=function(buf,ok,bad){const t=koNow632(),aud=K.aud;let pending=true;aud.live++;if(aud.live>aud.peak)aud.peak=aud.live;const done=()=>{if(!pending)return;pending=false;aud.live=Math.max(0,aud.live-1);aud.n++;if(aud.ms.length<500)aud.ms.push(koNow632()-t);};
+   try{return f.call(this,buf,b=>{done();ok&&ok(b);},err=>{done();bad&&bad(err);});}catch(e){if(pending){pending=false;aud.live=Math.max(0,aud.live-1);}throw e;}};g.__ko632=1;C.prototype.decodeAudioData=g;K.orig.push([C.prototype,'decodeAudioData',f,g]);}}catch(e){}
  koMem632('basla');return true;}
 function koFrame632(now,a,b){const K=KO632;if(!K.on)return;const o0=koNow632();
  /* kare sınırlayıcının atladığı rAF turları (çizim yok) kare sayılmaz; aralık bir önceki çizilen kareden ölçülür */
