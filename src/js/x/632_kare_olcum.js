@@ -43,7 +43,7 @@ function koStart632(o){o=o||{};if(KO632.on)return false;if(typeof MODE==='undefi
  K.refresh=o.refresh||(typeof HZ64!=='undefined'&&HZ64.disp?1000/HZ64.disp:1000/60);K.cur={lg:0,pr:0,dm:0,rd:0,r:0};K.skip=0;K.inFrame=false;K.gp.fill(0);
  for(const k of Object.keys(KO632_GRP))koWrapGroup632(k);try{koWrapObj632(PA,'update','pr');koWrapObj632(PN,'update','pr');}catch(e){}
  /* çizim: GPU sorgusu render çevresinde */
- koGpuInit632();if(K.gpu.ok){const f=render;const g=function(){const G=K.gpu,gl=G.gl;let q=null;if(K.inFrame&&K.i<K.N)try{q=gl.createQuery();gl.beginQuery(G.ext.TIME_ELAPSED_EXT,q);}catch(e){if(q)try{gl.deleteQuery(q);}catch(_){}q=null;G.drop++;}
+ koGpuInit632();if(K.gpu.ok){const f=render;const g=function(){const G=K.gpu,gl=G.gl;let q=null;if(K.inFrame&&K.i<K.N&&G.q.length>=48)G.drop++;else if(K.inFrame&&K.i<K.N)try{q=gl.createQuery();gl.beginQuery(G.ext.TIME_ELAPSED_EXT,q);}catch(e){if(q)try{gl.deleteQuery(q);}catch(_){}q=null;G.drop++;}
    try{return f.apply(this,arguments);}finally{if(q){try{gl.endQuery(G.ext.TIME_ELAPSED_EXT);G.q.push({q,i:K.i});}catch(e){G.drop++;try{gl.deleteQuery(q);}catch(_){} }}}};g.__ko632=1;K.orig.push(['render',f,g]);try{eval('render=g');}catch(e){}}
  /* kare: en dış sarmalayıcı (tüm diğer loop katmanlarından sonra kurulur, ölçüm bitince söküler) */
  {const f=loop;const g=function(now){const C=K.cur;C.lg=C.pr=C.dm=C.rd=C.r=0;const a=koNow632();let r;K.inFrame=true;try{r=f.apply(this,arguments);}finally{K.inFrame=false;}const b=koNow632();koFrame632(now,a,b);return r;};g.__ko632=1;K.orig.push(['loop',f,g]);try{eval('loop=g');}catch(e){}}
