@@ -84,15 +84,20 @@ jobs:
             --notes "Telefonda bu sayfayı aç → KulMahzeni.apk → indir → kur. İlk kurulumda 'bilinmeyen kaynaklara izin ver' iste. Güncellemeler aynı imzayla gelir; eskisinin üstüne kurulur, kayıtlar silinmez."
       # Google Play yalnız AAB kabul eder: aynı imzayla paket üret (APK yayınını bozmasın diye hata durdurmaz)
       - name: Play paketi (AAB)
+        id: bundle_release
         continue-on-error: true
         run: |
+          set -euo pipefail
+          bundle=android/app/build/outputs/bundle/release/app-release.aab
+          rm -f -- "$bundle" KulMahzeni.aab
           gradle -p android bundleRelease --no-daemon --stacktrace
-          cp android/app/build/outputs/bundle/release/app-release.aab KulMahzeni.aab
+          test -s "$bundle"
+          cp -- "$bundle" KulMahzeni.aab
       # Actions dosya kotası dolmasın diye APK ve AAB artifact olarak değil, sürüme (apk-latest) eklenir.
       - name: Play paketini sürüme ekle
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        if: ${{ hashFiles('KulMahzeni.aab') != '' }}
+        if: ${{ steps.bundle_release.outcome == 'success' && hashFiles('KulMahzeni.aab') != '' }}
         continue-on-error: true
         run: |
           set -e
