@@ -1926,3 +1926,21 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Cadı asası basılı tutma ve şarj: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Itemlerin görüntü açısından özgünlükleri giyildiğinde anlaşılmıyor.',true],
+ ['Eşyanın görsel farkı kuşandığımda belli olmuyor.',true],
+ ['Zırhın görünümü takıldığında ayırt edilmiyor, düzelt.',true],
+ ['Eşyanın görünümü kuşandığımda belli olmuyor mu?',false],
+ ['“Eşyanın görsel farkı kuşandığımda belli olmuyor” cümlesini not al.',false],
+ ['Eşyanın görsel farkı kuşandığımda belli olmuyor ama görünümü değiştirme.',false],
+ ['Eşya ikonu giyildiğinde görsel olarak belli olmuyor.',false],
+ ['Eşyanın istatistik farkı giyildiğinde anlaşılmıyor.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('ops/cloudflare/account/gear-slot-visuals.mjs'),w,JSON.stringify([q,r.files,r.guards]));
+ if(w){assert.ok(r.flags.changeRequested,q);assert.ok(r.tests.includes('tools/tests/gear_binding_web.py'),q);}
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Kuşanılan eşyanın görsel ayrımı: 8 vaka geçti.');
