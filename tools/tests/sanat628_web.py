@@ -399,7 +399,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 ev("updateCamera(0,true);camera.position.set(P.x,9,P.z+6.5);camera.lookAt(P.x,0,P.z);camera.updateMatrixWorld();drawRest628();true")
                 emit('sovalye_l69_ust', p.screenshot(type='png', timeout=90000))
                 spot('l69_oyun', P_x := ev("P.x"), ev("P.z"))
-            if ONLY and 'm' in ONLY.split(','):  # P064 taban: başlık/saç, hayalet miğfer, kafa taşması
+            if ONLY and 'm' in ONLY.split(',') and (cls == 'cadi' or 'M' in ONLY.split(',')):  # P064 taban: başlık/saç, hayalet miğfer, kafa taşması
                 M64 = """(ad=>{const r=P.rig,K=r&&r.kg170;if(!K)return {ad,yok:'K'};eq170(r,K);K.s.updateMatrixWorld(true);r.root.updateMatrixWorld(true);
                   const vis=o=>{let q=o;while(q){if(!q.visible)return false;q=q.parent;}return o.layers.mask!==0;};
                   const gor=[];r.root.traverse(o=>{if(o.isMesh&&vis(o))gor.push(o.name||o.parent?.name||'?');});
@@ -414,8 +414,9 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     tas=n?+(d/n).toFixed(3):null;const a=hb.getSize(new THREE.Vector3()),b=hbx.getSize(hs);oran=[+(a.x/b.x).toFixed(2),+(a.y/b.y).toFixed(2),+(a.z/b.z).toFixed(2)];}}
                   return {ad,helm:P.eq.helm?(P.eq.helm.base||'?'):null,secim:P.eq.helm?KMHELM540.currentId(P.eq.helm):null,bas,disari:tas,boyOrani:oran};})"""
                 def yakin(ad):
-                    ev("P.face=0;for(let i=0;i<4;i++)drawRest628();updateCamera(0,true);const hb=new THREE.Box3().setFromObject(P.rig.root),hy=hb.max.y-.18;camera.position.set(P.x+.55,hy+.05,P.z+1.15);camera.lookAt(P.x,hy,P.z);camera.updateMatrixWorld();drawRest628();true")
-                    emit(f'{cls}_m64_{ad}', p.screenshot(type='png', timeout=90000))
+                    for yon, sz in (('on', 1), ('arka', -1)):
+                        ev(f"P.face=0;for(let i=0;i<4;i++)drawRest628();updateCamera(0,true);const H=KMHELM540.head(P.rig.kg170);const c=H?H.bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(P.x,1.5,P.z);camera.position.set(c.x+.35*{sz},c.y+.08,c.z+.95*{sz});camera.lookAt(c.x,c.y+.02,c.z);camera.near=.05;camera.updateProjectionMatrix();camera.updateMatrixWorld();drawRest628();true")
+                        emit(f'{cls}_m64_{ad}_{yon}', p.screenshot(type='png', timeout=90000))
                 ev("(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true;typeof modalClose==='function'&&modalClose();return true})()")
                 ev("P.x=30;P.z=32.8;P.face=0;P.eq.helm=null;P.eq.armor=null;calcStats();true"); p.wait_for_timeout(800)
                 print('@@M64', cls, json.dumps(ev(M64 + "('ciplak')"), ensure_ascii=False), flush=True)
@@ -427,7 +428,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     ev("P.eq.helm=makeGear(20,2,'helm');P.eq.helm.unid=false;calcStats();true")
                     o = ev(M64 + f"('varsayilan{i}')"); print('@@M64', cls, json.dumps(o, ensure_ascii=False), flush=True)
                     yakin(f'varsayilan{i}')
-                ids = [i for i in (ev("KMHELM540.options(P.cls,P.eq.helm).map(d=>d.id)") or []) if i.endswith(('-0', '-1'))][:6]
+                ids = [i for i in (ev("KMHELM540.options(P.cls,P.eq.helm).map(d=>d.id)") or []) if i.endswith(('-0', '-1'))][:1]
                 print('@@M64', cls, 'secenek', json.dumps(ids), flush=True)
                 for k, hid in enumerate(ids):
                     ev(f"KMHELM540.select(P.cls,P.eq.helm,'{hid}');true")
