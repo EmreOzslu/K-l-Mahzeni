@@ -30,6 +30,7 @@ var tone=cnt('tone'),nz=cnt('nz'),playS=()=>false,sfx=cnt('sfx'),vPlay=cnt('vPla
 var afterQ=[];function after(t,f){afterQ.push(f)}
 var hitArea=(...a)=>{calls.hitArea=(calls.hitArea||0)+1;calls.hitAreaArgs=a;};
 var skillInst=k=>({key:k,stun:1});
+var spawnProj=cnt('spawnProj');
 var hitstop=cnt('hitstop'),slowmo=cnt('slowmo'),shake=cnt('shake'),rumble=cnt('rumble'),critFlash=cnt('critFlash'),flashFx=cnt('flashFx'),ringFx=cnt('ringFx');
 var decal=cnt('decal'),impactDecal=cnt('impactDecal'),smoke=cnt('smoke'),sparks=cnt('sparks'),fireBurst=cnt('fireBurst'),boltFx=cnt('boltFx'),blood=cnt('blood');
 var PA={emit:cnt('PA')},PN={emit:cnt('PN')};
