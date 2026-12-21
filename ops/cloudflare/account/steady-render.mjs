@@ -113,12 +113,14 @@ export function patchSteadyRender(html){
   ashFlashes.set(el,name);
  }
  let CFT=0;function critFlash()`);
- for(const [el,token] of [['document.body','imp'],['STY5.el','up'],['b','rdy'],['el','up']]){
+ // 674 already restarts these two without forcing layout; route them through the same batch.
+ edit("tazele674($('#vig'),'imp');","ashRestart($('#vig'),'imp');");
+ for(const [el,token] of [['STY5.el','up'],['b','rdy'],['el','up']]){
   const old=el+".classList.remove('"+token+"');void "+el+".offsetWidth;"+el+".classList.add('"+token+"');";
   if(html.indexOf(old)===html.lastIndexOf(old))edit(old,"ashRestart("+el+",'"+token+"');");
  }
  const crit="const el=$('#critfx');if(!el)return;";
- edit(crit+"el.classList.remove('on');void el.offsetWidth;el.classList.add('on');",crit+"ashRestart(el,'on');");
+ edit(crit+"tazele674(el,'on');",crit+"ashRestart(el,'on');");
 
  // During synchronous zone construction the destination scene is warmed
  // once with its own lights. Keep live reinforcements on the normal path.

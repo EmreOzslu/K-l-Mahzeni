@@ -77381,8 +77381,8 @@ document.addEventListener('pointerdown',e=>{if(PANEL&&e.target.closest?.('#panel
 /* 674 · Savaşta takılma: gölgelendirici savaşın ortasında derlenmez, ekran boyu her karede yerleşim hesaplatmaz. Kapatma: ?p674=0 */
 const P674={off:/[?&]p674=0\b/.test(location.search),tut:0,isin:0,z:null,t:0,gor:new Set(),bekle:0,ms:0,bir:0,yeni:0};
 /* 0 · CSS animasyonunu baştan oynatır. Eski kalıp (sınıfı sil, offsetWidth oku, sınıfı ekle) her vuruşta bütün sayfanın stil ve yerleşimini
-   o anda hesaplatıyordu (body üzerinde vuruş başına ~13 ms). Burada silme bu karenin, ekleme sonraki karenin olağan hesabına girer. */
-function tazele674(el,c){if(!el)return;if(!el.classList.contains(c)){el.classList.add(c);return;}el.classList.remove(c);requestAnimationFrame(()=>el.classList.add(c));}
+   o anda hesaplatıyordu (body üzerinde vuruş başına ~13 ms). Burada silme bu karenin, ekleme sonraki karenin olağan hesabına girer (çift rAF: zamanlayıcıdan çağrılınca da silme önce işlensin). */
+function tazele674(el,c){if(!el)return;if(!el.classList.contains(c)){el.classList.add(c);return;}el.classList.remove(c);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add(c)));}
 /* 1 · innerWidth/innerHeight okuması bekleyen yerleşimi zorla hesaplatır; değer yalnız ekran değişince ya da saniyede bir tazelenir */
 if(!P674.off)for(const ad of ['innerWidth','innerHeight']){try{
  const d=Object.getOwnPropertyDescriptor(window,ad);if(!d||!d.get||!d.configurable)continue;
