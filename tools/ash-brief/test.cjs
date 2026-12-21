@@ -2048,3 +2048,44 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Mobil oyun kamerası çerçevesi: 8 vaka geçti.');
+
+for(const [q,w] of [
+ [
+  "Kül Şövalyesinin duruştan yürüyüşe geçişini düzelt.",
+  true
+ ],
+ [
+  "Kül Şövalyesinin yürüyüşten duruşa geçişini yumuşat.",
+  true
+ ],
+ [
+  "Kül Şövalyesi yürümeye başlayınca animasyonu yumuşat.",
+  true
+ ],
+ [
+  "Kül Şövalyesinin duruştan yürüyüşe geçişini düzeltmek gerekir mi?",
+  false
+ ],
+ [
+  "“Kül Şövalyesinin duruştan yürüyüşe geçişini düzelt” ifadesini not al.",
+  false
+ ],
+ [
+  "Kül Şövalyesinin duruştan yürüyüşe geçişine dokunma.",
+  false
+ ],
+ [
+  "Fırtına Cadısının duruştan yürüyüşe geçişini düzelt.",
+  false
+ ],
+ [
+  "Kül Şövalyesinin koşu animasyonunu düzelt.",
+  false
+ ]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/x/381_sovalye_gecis.js'),w,JSON.stringify([q,r.files]));
+ if(w){assert.equal(r.flags.changeRequested,true,q);assert.ok(!r.files.includes('src/js/x/379_sovalye_tam_kosu.js'),q);}
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Şövalye yürüyüş başlangıç ve duruş geçişi: 8 vaka geçti.');
