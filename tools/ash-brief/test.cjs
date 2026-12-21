@@ -2031,3 +2031,20 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Geçişte tek yükleme görseli: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Mobilde kamerayı %15 yakınlaştır.',true],
+ ['Kamera mobilde yüzde on beş daha yakın olsun.',true],
+ ['Mobilde kamera açısını yüzde on azalt.',true],
+ ['Mobilde kamerayı yakınlaştırmak gerekli mi?',false],
+ ['“Mobilde kamerayı yakınlaştır” ifadesini not al.',false],
+ ['Mobilde kamerayı yakınlaştırma.',false],
+ ['Mobilde envanter portresinin kamerasını yakınlaştır.',false],
+ ['Masaüstünde kamerayı yakınlaştır.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/cekirdek/03_engine.js'),w,JSON.stringify([q,r.files]));
+ if(w)assert.equal(r.flags.changeRequested,true,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Mobil oyun kamerası çerçevesi: 8 vaka geçti.');
