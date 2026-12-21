@@ -125,6 +125,10 @@ def test(browser, origin, cls, skill, mode, input_kind='keyboard'):
     assert all(v>0 for v in out['drawCalls']) and not out['skinErr'] and not errors,(out['drawCalls'],errors)
     assert not out['clip'] and not out['act'],(cls,mode,out['clip'],out['act'])
     max_angle=max((r['delta'] for r in t['draws']),default=0)
+    if mode=='fallback':
+        expected={('sovalye','s_ezici'):'ezici',('cadi','c_atestopu'):'firlat'}[(cls,skill)]
+        if t['hits'][0]['clip']!=expected or any(r['key']!=expected for r in t['draws']):
+            raise AssertionError((cls,skill,'wrong fallback clip',expected,t['hits'][0]['clip']))
     if mode=='off': assert not t['draws'] and not t['hits'][0]['clip'],t
     else:
         assert t['draws'] and all(r['bones']==13 for r in t['draws']) and max_angle>0.01,t
