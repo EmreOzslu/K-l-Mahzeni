@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 05.45 TRT · Profil ortalaması, canlı sınırı ve paket girdileri
+
+- **A · Kare ölçümü:** [38a33b6](https://github.com/EmreOzslu/K-l-Mahzeni/commit/38a33b6eb4185cd95521dd117e862683d047eb07) ölçüm maliyetini saklanan örnek sayısına değil, toplam çizim sayısına bölüyor. Altı V8 vakası geçti; 72.000 çizim örneğinde yanlış 0,2 ms ortalama 0,1 ms oldu. Fiziksel cihaz FPS’i ölçülmedi.
+- **B · Ash Brief:** [75af810](https://github.com/EmreOzslu/K-l-Mahzeni/commit/75af81010d00c2e97f60cd11d28e19ffaa9b487c) “canlıya dokunmadan test dalına pushla” gibi Türkçe kısıtları çelişkili yayın sinyaline üstün tutuyor; yalnızca HUD korunuyorsa yayın isteğini yanlış engellemiyor. Altı yeni vaka ve 100 modül paketi geçti; yayın çalıştırılmadı.
+- **C · Paket hazırlığı:** [7e7b410](https://github.com/EmreOzslu/K-l-Mahzeni/commit/7e7b4100c82135dc6e4758ef92a9b57c9eba6fcc) incelenen girdi dosyası boşsa hazırlığa başlamadan türü ve yolu ile duruyor. Yerel küçük beta paketi geçersiz çıktı bırakmadı, girdi düzeltildikten sonra aynı hedefte kontrollü tekrar geçti. Tam üretim paketi ve dağıtım yapılmadı. Ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 05.15 TRT · Kare aralığı, ekipman paneli ve demo atlası
 
 - **A · Kare ölçümü:** [90c6b78](https://github.com/EmreOzslu/K-l-Mahzeni/commit/90c6b78c35fdd552993d6ed7399d437e80447628) negatif veya geçersiz kare süresi ile ekran Hz girdilerini güvenli değere çeviriyor. Yedi V8 vakası geçti, geçerli 120 Hz ve açık 8,33 ms değeri korunuyor. Oyun veya fiziksel cihaz FPS’i ölçülmedi.
