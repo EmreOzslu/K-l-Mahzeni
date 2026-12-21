@@ -2014,3 +2014,20 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Kül Kuyusu dünya malzemesi: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Bölge geçişinde tek arka plan görseli yüklensin.',true],
+ ['Mahzen geçişinde yalnızca bir arka plan görseli yükle.',true],
+ ['Kasaba geçişinde bir tane görsel iste.',true],
+ ['Bölge geçişinde tek arka plan görseli yüklensin mi?',false],
+ ['“Bölge geçişinde tek arka plan görseli yüklensin” ifadesini not al.',false],
+ ['Bölge geçişinde tek arka plan görseli yükleme.',false],
+ ['Envanter galerisinde tek görsel yüklensin.',false],
+ ['Bölge geçişinde tüm harita dokuları yüklensin.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/x/297_yukleme.js'),w,JSON.stringify([q,r.files]));
+ if(w){assert.equal(r.flags.changeRequested,true,q);assert.ok(r.tests.includes('tools/tests/loadcard297.cjs'),q);assert.ok(!r.files.includes('ops/cloudflare/account/loading-first-frame.mjs'),q);}
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Geçişte tek yükleme görseli: 8 vaka geçti.');
