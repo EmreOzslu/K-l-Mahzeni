@@ -1837,3 +1837,20 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Ayar araması için yerel sahiplik: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Envanterde görünen 3B görsel dünyadaki oyundaki görselden ziyade karakterin karizmatik bir duruşunun temsili olarak dursun.',true],
+ ['Envanterdeki 3D portre ayrı bir pozda olsun.',true],
+ ['Envanterdeki 3D portre ayrı bir pozda olsun mu?',false],
+ ['“Envanterdeki 3D portre ayrı bir pozda olsun” ifadesini not al.',false],
+ ['Envanterdeki 3D portreyi değiştirme.',false],
+ ['Envanterde 3B karaktere tıklayınca panel kapanmasın.',false],
+ ['Dünyadaki 3B görsel karizmatik bir duruşta olsun.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('ops/cloudflare/account/inventory-stage.js'),w,JSON.stringify([q,r.files]));
+ if(w)assert.equal(r.files[0],'ops/cloudflare/account/inventory-stage.js',q);
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Envanter 3B vitrin duruşu sahipliği: 7 vaka geçti.');
