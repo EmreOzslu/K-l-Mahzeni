@@ -48,6 +48,7 @@ def audit(root, encode=False):
     errors=[]
     notices={}
     art={}
+    invalid_pages=set()
     encoded={}
     for u,(pages,cells) in declarations.items():
         occupied={}
@@ -64,12 +65,21 @@ def audit(root, encode=False):
             if not re.fullmatch(r"assets/equip547/[a-z0-9.-]+\.png",rel):
                 errors.append((u,rel,'unexpected route'));continue
             expected=p['width'],p['height']
+            if rel in invalid_pages:
+                continue
             if rel not in art:
-                png=(root/rel).read_bytes()
-                image=Image.open(io.BytesIO(png))
-                image.load()
+                try:
+                    png=(root/rel).read_bytes()
+                    image=Image.open(io.BytesIO(png))
+                    image.load()
+                except OSError as exc:
+                    errors.append((u,rel,'unreadable PNG',type(exc).__name__))
+                    invalid_pages.add(rel)
+                    continue
                 if image.mode!='RGBA' or image.format!='PNG':
                     errors.append((u,rel,'unexpected format',image.format,image.mode))
+                    invalid_pages.add(rel)
+                    continue
                 art[rel]=image
                 files[rel]=dict(width=image.width,height=image.height,png=len(png),
                                 routes=[s for s,l in route_sets.items() if rel in l],
@@ -112,7 +122,7 @@ def audit(root, encode=False):
                               distinct_rgba=len(crop_digests),edge_opaque=len(boundary),
                               edge_examples=boundary[:3],
                               file_cells=by_file),ensure_ascii=False))
-    extras=set(p.relative_to(root).as_posix() for p in (root/'assets/equip547').glob('*.png'))-set(files)
+    extras=set(p.relative_to(root).as_posix() for p in (root/'assets/equip547').glob('*.png'))-set(files)-invalid_pages
     for rel,data in sorted(files.items()):
         print(json.dumps(dict(file=rel,**data),ensure_ascii=False))
     print(json.dumps(dict(pages=len(files),cells=sum(len(c) for p,c in declarations.values()),
