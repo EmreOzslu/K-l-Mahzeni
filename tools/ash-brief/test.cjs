@@ -1654,3 +1654,22 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Mahzen karnesi otomatik açılan paneller: 10 vaka geçti.');
+
+for(const [q,w] of [
+ ['Mahzen seç yazıları okunmuyor.',true],
+ ['Kül Kuyusu panelinin yazıları okunmuyor, düzelt.',true],
+ ['Mahzen seçiminde yazılar taşıyor, iyileştir.',true],
+ ['Mahzen seç yazıları okunmuyor mu?',false],
+ ['“Mahzen seç yazıları okunmuyor” cümlesini not al.',false],
+ ['Mahzen seç yazıları okunmuyor ifadesini not al, paneli değiştirme.',false],
+ ['Kuyunun taş halkası kötü görünüyor, düzelt.',false],
+ ['Kül Kuyusu paneli açılmıyor.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('ops/cloudflare/account/readable-well-floors.mjs'),w,JSON.stringify([q,r]));
+ assert.equal(r.tests.includes('tools/tests/mobile_touch_qa.py'),w,JSON.stringify([q,r.tests]));
+ if(w)assert.equal(r.flags.changeRequested,true,q);
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Kuyu kat seçimi okunurluğu: 8 vaka geçti.');

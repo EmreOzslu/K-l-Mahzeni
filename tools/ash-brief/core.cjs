@@ -273,8 +273,8 @@ const AshBrief = (() => {
    const enemyArtEdit=p=>/\bbestiyar\b/.test(p)&&/\b(?:revize et|tasarla|yenile|gorseli lazim|gorselleri lazim)\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
    const equippedVisualCollision=p=>/\b(?:tak(?:tigim|tim|inca)|giy(?:digim|dim|iyorum|ince)|kusandigim|kusandim)\b/.test(p)&&/\b(?:item\w*|esya\w*|zirh\w*|migfer\w*)\b/.test(p)&&/\b(?:karakter\w*|sovalye\w*|cadi\w*)\b/.test(p)&&/\b(?:gozukmuyor|gorunmuyor|siyah (?:zirh|migfer)\w*|migfer de ekliyor|ust uste biniyor)\b/.test(p);
    const equippedVisualRequested=safeWrites.some(p=>equippedVisualCollision(p)&&!query.test(p));
-   const wellFloorReadability=p=>/\bmahzen sec(?:me)?\b/.test(p)&&/\b(?:yazi\w*|metin\w*|etiket\w*)\b/.test(p)&&/\b(?:okunmuyor|okunabilir\w*|tasm\w*)\b/.test(p);
-   const wellFloorEdit=p=>wellFloorReadability(p)&&!query.test(p)&&/\b(?:duzelt|iyilestir|cozum bul)\b/.test(p);
+   const wellFloorReadability=p=>/\b(?:mahzen sec(?:me|im(?:i|inde|inin)?)?|(?:kul )?kuyu(?:su)? (?:secim\w*|panel\w*))\b/.test(p)&&/\b(?:yazi\w*|metin\w*|etiket\w*)\b/.test(p)&&/\b(?:okunmuyor|okunabilir\w*|tasm\w*|tasiyor)\b/.test(p);
+   const wellFloorEdit=p=>wellFloorReadability(p)&&!query.test(p)&&(/\b(?:duzelt|iyilestir|cozum bul)\b/.test(p)||/\b(?:okunmuyor|tasiyor)$/.test(p))&&!/\b(?:duzeltme|dokunma|degistirme|elleme)\b/.test(p);
    const wellFloorRequested=safeWrites.some(wellFloorEdit);
    const ashLoadAppearance=p=>/\bkul yuk(?:u|unu) (?:panel\w*|gosterge\w*|rozet\w*)\b/.test(p)&&/\b(?:kucult|kuculsun|buyut|buyusun|saydamlas(?:sin|tir)|seffaflas(?:sin|tir)|opaklik\w*|hizala|yerlestir)\b/.test(p);
    const ashLoadEdit=p=>ashLoadAppearance(p)&&!query.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
