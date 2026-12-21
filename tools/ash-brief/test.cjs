@@ -1673,3 +1673,19 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Kuyu kat seçimi okunurluğu: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Ekipman yükseltmedi paneli ekranın çok ortada ve çok büyük onu düzelt güzel yere yerleştir.',true],
+ ['Eşya yükseltmedi bildirimi çok büyük, bunu düzelt.',true],
+ ['Ekipman yükseltmedi paneli çok büyük mü?',false],
+ ['Ekipman yükseltmedi panelini küçültme.',false],
+ ['Ekipman yükseltmedi, maliyeti düşür.',false],
+ ['“Ekipman yükseltmedi paneli çok büyük” cümlesini not al.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/css/235_ilk_yukseltme.css'),w,JSON.stringify([q,r]));
+ if(w)assert.ok(r.tests.includes('tools/tests/mobile_touch_qa.py'),q);
+ assert.equal(r.stats.modules,100,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+}
+console.log('Ekipman yükseltme panelinin doğal yazım varyantları: 6 vaka geçti.');

@@ -332,7 +332,7 @@ const AshBrief = (() => {
    const enemyVisibilityRequested=parts.some(p=>{const v=routeTerms(p.replace(literalSpan,' '));return enemyVisibility(v)&&!guarded(v);});
    const gearToastLayoutRequested=parts.some(p=>{
     const v=routeTerms(p.replace(literalSpan,' '));
-    return /\b(?:ekipman|esya) yukseltme (?:panel\w*|kart\w*|bildirim\w*)\b/.test(v)&&/\b(?:ortada|boyut\w*|kucult\w*|yerlestir\w*|konum\w*|hizala\w*|buyuk)\b/.test(v)&&!guarded(v);
+    return /\b(?:ekipman|esya) yukseltme(?:di)? (?:panel\w*|kart\w*|bildirim\w*)\b/.test(v)&&/\b(?:ortada|boyut\w*|kucult\w*|yerlestir\w*|konum\w*|hizala\w*|buyuk)\b/.test(v)&&!guarded(v)&&!query.test(v)&&!p.includes('?');
    });
    const gearToastPaths=gearToastLayoutRequested?['src/css/235_ilk_yukseltme.css','src/js/x/235_ilk_yukseltme.js']:[];
    const classPagerLayoutRequested=parts.some(p=>{
