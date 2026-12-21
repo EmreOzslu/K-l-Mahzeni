@@ -1997,3 +1997,20 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Zemindeki saldırı uyarıları: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Kül Kuyusu taş dokusu daha belirgin olsun.',true],
+ ['Kül Kuyusunun demir malzemesini iyileştir.',true],
+ ['Kül Kuyusunun taş dokusu daha doğal dursun.',true],
+ ['Kül Kuyusu taş dokusu daha belirgin olsun mu?',false],
+ ['“Kül Kuyusu taş dokusu daha belirgin olsun” ifadesini not al.',false],
+ ['Kül Kuyusu taş dokusuna dokunma.',false],
+ ['Kül Kuyusu panelindeki taş dokusunu iyileştir.',false],
+ ['Kül Kuyusunun kilit koşullarını iyileştir.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/x/157_kuyu3.js'),w,JSON.stringify([q,r.files]));
+ if(w)assert.equal(r.flags.changeRequested,true,q);
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Kül Kuyusu dünya malzemesi: 8 vaka geçti.');
