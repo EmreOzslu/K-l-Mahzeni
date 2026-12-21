@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 12.15 TRT · Portre aktarımı, asa şarjı yönergesi ve derleme doğrulaması
+
+- **A · Portre aktarımı:** 144 × 176 Barlas portresinin yerel kayıpsız WebP adayı 17.424 bayttan 11.710 bayta düştü (%32,8). Alfa dâhil RGBA verisi ve dokuz yerel birleştirme aynı. Tarayıcıda oyun içi eşdeğerlik sınanamadığı için dosya değiştirilmedi; sonraki adım aynı adayla gerçek arayüz karşılaştırması.
+- **B · Ash Brief:** [239302b](https://github.com/EmreOzslu/K-l-Mahzeni/commit/239302bff981d76e8abfd8ef7105a50975cd64e6) Fırtına Cadısı'nın mobilde basılı tutarak asa şarjı isteğini ilgili kaynağa yönlendiriyor. Sekiz vaka, 100 modül ve ayrı derleme geçti. Oyun içi kontroller değiştirilmedi; var olan oyun testleri yeniden çalıştırılmadı.
+- **C · Derleme doğrulaması:** `build_verify_test.py` 5/5 geçti. Eksik veya boş ses dosyası ve eski HTML reddedildi, doğrulama dosya yazmadı. Ayrı [CI #1027](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50763417069) başarılı. Yerel sentetik örnekler kullanıldı; yayın ve gerçek cihaz sınanmadı.
+
 ## 21 Aralık 11.45 TRT · Doku bütçesi, sınıf seçimi ve belge bağlantıları
 
 - **A · Doku bütçesi:** [7eb376a](https://github.com/EmreOzslu/K-l-Mahzeni/commit/7eb376a9e93d7d241b60e3a052965bc455be8a16) üzerinde beş WebP dosyasının başlıkları ve paket listeleri karşılaştırıldı. Taş normal haritası 231.694 bayt ve örnek toplamının %52’si. KTX2 yükleyici/dönüştürücüleri pakette yok; dönüştürme, ışık altında eşdeğerlik veya performans sonucu yok. Sonraki adım yalnız bu tek dokuyu karşılaştırmak; doku ve bağımlılıklara dokunulmadı.
