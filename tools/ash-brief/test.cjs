@@ -1854,3 +1854,21 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Envanter 3B vitrin duruşu sahipliği: 7 vaka geçti.');
+
+for(const [q,w,guard] of [
+ ['Mobilde ikonları %30 küçült ama dokunma alanı aynı kalsın.',true,'dokunma alanı aynı kalsın'],
+ ['Mobilde ikonlar küçülsün ama butonlara basmak zorlaşmasın.',true,'butonlara basmak zorlaşmasın'],
+ ['Mobilde ikon ve yazı boyutu %30 küçülsün.',true,null],
+ ['Mobilde ikonları küçültmek gerekiyor mu?',false,null],
+ ['“Mobilde ikonları küçült” ifadesini not al.',false,null],
+ ['Mobilde ikonları küçültme.',false,null],
+ ['Mobilde envanter ikonlarını küçült.',false,null],
+ ['Masaüstünde ikonları küçült.',false,null]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/css/99_n141_hudtek.css'),w,JSON.stringify([q,r.files]));
+ if(w){assert.ok(r.tests.includes('tools/tests/mobile_touch_qa.py'),q);assert.ok(!r.files.includes('src/js/arayuz/79_input.js'),q);}
+ if(guard)assert.ok(r.guards.includes(guard),JSON.stringify([q,r.guards]));
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Mobil ikon ölçeği ve dokunma alanı: 8 vaka geçti.');
