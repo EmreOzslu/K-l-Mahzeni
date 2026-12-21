@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 10.15 TRT · Kare atfı, envanter pozu ve çevrimdışı paket kontrolü
+
+- **A · Ölçüm:** [7b8f973](https://github.com/EmreOzslu/K-l-Mahzeni/commit/7b8f9738bc9bb00ce64e6dd3be31f9c9887a92bc) bir kareyi çizim yapılmayan ara aşamaya yanlış yazmıyor. 32 ms kontrollü örnekte boş aşama boş kaldı; sekiz regresyon ve diğer verilerle CSV eşliği geçti. Oyun FPS’i ölçülmedi.
+- **B · Ash Brief:** [52591f6](https://github.com/EmreOzslu/K-l-Mahzeni/commit/52591f626e72f571f079e4e4771210dbf41aabd1) 3B envanter portresi pozu isteklerini oyun içi rig veya panel kapatmaya değil, ilgili envanter portresi çizimine yönlendiriyor. Yedi yeni vaka, 100 modül ve ayrı derleme geçti. Oyun varlıkları değişmedi.
+- **C · Çevrimdışı paket:** [CI #1020](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50745855670) ayrı geçti. Ön kontrol 1/1: sınırı bir bayt aşan sentetik dosya reddedildi ve çıktı üretilmedi; düzeltilince aynı hedefe yazılan dosyalar ve sürüm kimliği eşleşti. Bu gerçek paket kodu üzerinde yerel sentetik beta denemesi; tam demo, gerçek giriş veya yayın değil. Ana dal ve canlı değişmedi.
+
 ## 21 Aralık 09.45 TRT · Yedek mocap, ayar araması ve paket testi
 
 - **A · Mocap QA:** [b1241c5](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b1241c5dc87bc7fa5e6db3439c7b6f20b069a645) şövalye ve cadının beklenen yerel yedek animasyonunu ayrı doğruluyor. Dört yanlış/karışık klip izi reddedildi ve altı olumlu/koruma vakası geçti. İzler izole test girdisi; tam tarayıcı/oyun tekrar koşmadı, animasyon değişmedi.
