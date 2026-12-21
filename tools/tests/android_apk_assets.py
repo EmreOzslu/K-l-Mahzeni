@@ -50,6 +50,8 @@ def verify(package_path: Path, root: Path, *, aab: bool = False) -> int:
 
 
 def self_test() -> None:
+    if not __debug__:
+        raise SystemExit('APK/AAB self-test requires assertions; unset PYTHONOPTIMIZE and omit -O/-OO.')
     with tempfile.TemporaryDirectory() as temp:
         base = Path(temp)
         (base / "assets").mkdir()
