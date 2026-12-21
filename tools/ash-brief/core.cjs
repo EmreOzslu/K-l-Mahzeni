@@ -76,6 +76,9 @@ const AshBrief = (() => {
  // Passive save-preservation wording still protects the backend when
  // the neighboring executable command touches a different surface.
  const preserveSave=/\b(?:bulut|sunucu) kayit\b.*\b(?:aynen|oldugu gibi) (?:kalsin|kalacak)\b\s*$/;
+ // A saved character/slot is not a character model or an inventory position.
+ const characterSaveKeep=p=>/^(?:lutfen )?(?:(?:oyuncularin |mevcut )?karakter (?:kayitlar(?:i|imiz)?|slotlar(?:i|imiz)?|kaydi)|(?:mevcut )?kayitli karakter(?:ler|lerimiz)?) (?:(?:ayni|aynen|oldugu gibi|yerinde) (?:kalsin|kalacak)|sifirlanmasin|silinmesin)(?: lutfen)?$/.test(p);
+
  // A named surface followed by “hariç” is excluded when a broader
  // executable instruction follows. The route-only split does not grant delivery.
  const excludedSurface=/^(?:minimap|harita ikonu|hud|mobil hud|ust bar|ayar paneli|ayarlar|envanter|kontrol tusu|kombat tuslari)$/;
@@ -96,7 +99,7 @@ const AshBrief = (() => {
  const hudSurface=/\b(?:minimap|sosyal|kademe(?:si|yi|yiyle)?|kombat|hud|tus(?:un|lar(?:in|i)?)?|tus duzen\w*)\b/;
  const passiveHudPosition=/\b(?:(?:(?:yeri|yerleri|konumu|konumlari) )?(?:sabit|ayni|yerinde) kalsin|(?:yerini|yerlerini|konumunu|konumlarini) (?:oynatma|kaydirma))$/;
  const preserveHudPosition=p=>hudSurface.test(p)&&(/\b(?:aynen|oldugu (?:gibi|yerde)) (?:birak|kalsin)\b/.test(p)||passiveHudPosition.test(p))&&!/\b(?:mi|mu|miyim|muyum|mali mi|mali miyim)\b/.test(p);
- const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||excludedScope(p)||preserveHitArea(p)||preserveHudPosition(p);
+ const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||characterSaveKeep(p)||excludedScope(p)||preserveHitArea(p)||preserveHudPosition(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  // Colloquial approval gates can stand alone after “ama” and must not
  // let a previous positive delivery clause pass.
@@ -114,15 +117,17 @@ const AshBrief = (() => {
   const list=sentence.split(/\s+ve\s+/i);
   if(list.length<2)return [sentence];
   const guardedDelivery=p=>deniesLive(routeTerms(p))||deniesMain(routeTerms(p));
-  return list.some(guardedDelivery)||splitHitArea(sentence).length>1?list:[sentence];
+  return list.some(guardedDelivery)||splitPreservation(sentence).length>1?list:[sentence];
  }).map(x=>x.trim()).filter(Boolean);
  // Commas in a shared-object protection list are not separate change requests.
  // Keep the real command boundaries and do not modify delivery authorization parsing.
  const protectedListTail=/\b(?:dokunma|bozma|koru|degistirme|degismesin|bozulmasin|kaldirilmasin|silinmesin|kaldirma|silme|ekleme|gonderme)(?: lutfen)?$/;
  const separateCommand=/\b(?:tasarla|yenile|ac|kapat|incele|denetle|bak|sil|kaldir|goster|oner|listele|aktar|baslat|bitir|duzelsin|degissin|artir|azalt|olsun|kalmasin|kalacak|mi|mu|nasil|neden|lutfen|canliya|main|deploy|dur|bekle|iptal|sonra|once)\b/;
- function splitHitArea(fragment){
+ function splitPreservation(fragment){
   const m=fragment.match(/^(.+?)\s+ve\s+(.+)$/iu);
-  return m&&activeEdit.test(routeTerms(m[1]))&&preserveHitArea(routeTerms(m[2]))?[m[1],m[2]]:[fragment];
+  if(!m)return [fragment];
+  const a=routeTerms(m[1]),b=routeTerms(m[2]);
+  return activeEdit.test(a)&&(preserveHitArea(b)||characterSaveKeep(b))||characterSaveKeep(a)&&activeEdit.test(b)?[m[1],m[2]]:[fragment];
  }
  function targetClauses(s){
   return guardAndBoundaries(s).split(/[\n;!?]+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
@@ -139,7 +144,7 @@ const AshBrief = (() => {
       list.unshift(result.pop());
      }
      result.push(list.join(', '));
-    }else result.push(...splitHitArea(fragment));
+    }else result.push(...splitPreservation(fragment));
    }
    return result;
   });
@@ -207,7 +212,9 @@ const AshBrief = (() => {
     if(/\?\s*$/u.test(sentence))return [];
     return sentence.replace(literalSpan,' ').split(/\s*[,;]\s*|\s+(?:ama|ancak)\s+/iu).map(w=>w.trim().replace(/[.!]$/u,'')).filter(restTipKeep);
    });
-   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))),...normalized.flatMap(inlineGuards),...saveGuards,...packageGuards,...measurementGuards,...restTipGuards]);
+   const slotGuards=direct.split(/([?!;\n]+|(?<!\d)\.(?:\s+|$))/u).flatMap((p,i,a)=>i%2||a[i+1]?.includes('?')?[]:
+     p.split(/\s*[,;]\s*|\s+(?:ama|ancak|fakat)\s+/iu).flatMap(splitPreservation).map(x=>x.trim()).filter(x=>characterSaveKeep(routeTerms(x))));
+   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))&&!characterSaveKeep(routeTerms(p))),...normalized.flatMap(inlineGuards),...saveGuards,...packageGuards,...measurementGuards,...restTipGuards,...slotGuards]);
    const combatParts=parts.map(routeTerms);
    for(const [n,p] of combatParts.entries()){
     if(attackResPolicy(p)&&attackResCap(p)||n>0&&attackResScope(combatParts[n-1])&&/^(?:%|yuzde) \d+(?: \d+)? (?:limit|tavan|ust sinir) olsun$/.test(p))guards.push(parts[n]);
