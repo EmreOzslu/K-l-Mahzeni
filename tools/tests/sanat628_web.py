@@ -418,7 +418,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                         ev(f"P.face=0;for(let i=0;i<4;i++)drawRest628();updateCamera(0,true);const H=KMHELM540.head(P.rig.kg170);const c=H?H.bone.getWorldPosition(new THREE.Vector3()):new THREE.Vector3(P.x,1.5,P.z);camera.position.set(c.x+.35*{sz},c.y+.08,c.z+.95*{sz});camera.lookAt(c.x,c.y+.02,c.z);camera.near=.05;camera.updateProjectionMatrix();camera.updateMatrixWorld();drawRest628();true")
                         emit(f'{cls}_m64_{ad}_{yon}', p.screenshot(type='png', timeout=90000))
                 ev("(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true;typeof modalClose==='function'&&modalClose();return true})()")
-                ev("P.x=30;P.z=32.8;P.face=0;P.eq.helm=null;P.eq.armor=null;calcStats();true"); p.wait_for_timeout(800)
+                ev("SET.s628baslik=false;P.x=30;P.z=32.8;P.face=0;P.eq.helm=null;P.eq.armor=null;calcStats();true"); p.wait_for_timeout(800)
                 print('@@M64', cls, json.dumps(ev(M64 + "('ciplak')"), ensure_ascii=False), flush=True)
                 yakin('ciplak')
                 ev("P.eq.armor=makeGear(20,2,'armor');P.eq.armor.unid=false;calcStats();true")
@@ -431,7 +431,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     if tur in goruldu: continue
                     goruldu.add(tur); print('@@M64', cls, json.dumps(o, ensure_ascii=False), flush=True)
                     yakin(f'varsayilan{i}')
-                ids = [i for i in (ev("KMHELM540.options(P.cls,P.eq.helm).map(d=>d.id)") or []) if i.endswith(('-0', '-1'))][:6]
+                    if 'kg_helm' in tur:  # P064 kapalı/açık: SET.s628baslik
+                        ev("SET.s628baslik=true;eq170(P.rig,P.rig.kg170);true")
+                        oa = ev(M64 + f"('acik{i}')"); oa['s628'] = ev("window.__s628&&__s628.baslik?__s628.baslik():null")
+                        print('@@M64', cls, json.dumps(oa, ensure_ascii=False), flush=True); yakin(f'acik{i}')
+                        ev("SET.s628baslik=false;eq170(P.rig,P.rig.kg170);true")
+                        print('@@M64', cls, json.dumps(ev(M64 + f"('geri{i}')"), ensure_ascii=False), flush=True)
+                ids = [i for i in (ev("KMHELM540.options(P.cls,P.eq.helm).map(d=>d.id)") or []) if i.endswith(('-0', '-1'))][:0]
                 print('@@M64', cls, 'secenek', json.dumps(ids), flush=True)
                 for k, hid in enumerate(ids):
                     ev(f"KMHELM540.select(P.cls,P.eq.helm,'{hid}');true")
