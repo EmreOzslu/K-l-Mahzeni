@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 12.45 TRT · Portre kontrolü, kuşanılan eşya ve Android yükseltme
+
+- **A · Portre:** Yerel Chromium 136 karşılaştırmasında WebP adayı alfa kanalını korudu ancak renk pikselleri birebir eşleşmedi. 144 × 176 saydam örnekte 25.344 pikselin 133'ü farklıydı; opak zeminlerde kanal başına en çok 1 fark ölçüldü. Oyun arayüzü sınanmadı, aday pakete alınmadı.
+- **B · Ash Brief:** [19543d6](https://github.com/EmreOzslu/K-l-Mahzeni/commit/19543d6734cfe79a2bd761571c2584e5b9d5a0a8) kuşanılan eşyanın üzerinde ayırt edilebilir görünmesi isteğini ekipman görseli ve karakter çizimine gönderiyor; envanter ikonu veya istatistiklere değil. Sekiz yeni vaka, 100 modül ve ayrı derleme geçti. Oyun tarayıcı testi yalnız belirlendi, yeniden çalıştırılmadı.
+- **C · Android yükseltme:** [CI #1028](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50768337174) başarılı. Kaynak incelemesinde paket kimliği sabit, ancak yeni sürüm kodunu önceki imzalı APK ile karşılaştıran bir kontrol bulunmadı. Bir paketin doğru dosyaları taşıması yükseltilebilir olduğunu tek başına göstermiyor. Fiziksel cihaz, mevcut kayıtların taşınması ve canlı yayın sınanmadı.
+
 ## 21 Aralık 12.15 TRT · Portre aktarımı, asa şarjı yönergesi ve derleme doğrulaması
 
 - **A · Portre aktarımı:** 144 × 176 Barlas portresinin yerel kayıpsız WebP adayı 17.424 bayttan 11.710 bayta düştü (%32,8). Alfa dâhil RGBA verisi ve dokuz yerel birleştirme aynı. Tarayıcıda oyun içi eşdeğerlik sınanamadığı için dosya değiştirilmedi; sonraki adım aynı adayla gerçek arayüz karşılaştırması.
