@@ -14,9 +14,16 @@ from playwright.sync_api import sync_playwright
 
 root = Path(sys.argv[1]).resolve()
 chrome = sys.argv[2]
+def check_outcome(outcome, floor, seed):
+    if (outcome['floor'], outcome['zone']) != (floor, 'dungeon'):
+        raise RuntimeError(f"seed={seed}: expected dungeon floor {floor}, got {outcome['zone']}:{outcome['floor']}")
+    if outcome['scenarios'] != 5 or outcome['results']['cases'] <= 0:
+        raise RuntimeError(f"floor={floor} seed={seed}: expected 5 scenarios and positive case count, got {outcome['scenarios']} scenarios / {outcome['results']['cases']} cases")
+
 html = (root / 'index.html').read_text(encoding='utf-8')
 i = html.rfind('})();')
-assert i >= 0
+if i < 0:
+    raise SystemExit('Cannot instrument compiled game: missing IIFE end in index.html')
 html = html[:i] + '\nwindow.__ka455=s=>eval(s);window.__qaNoGameLoop=f=>f===loop;\n' + html[i:]
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -113,8 +120,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=root)) as srv,s
         ev(f"P=newPlayer('sovalye','Yuka QA');MODE='play';SET.k21cin=false;buildPlayerRig();enterFloor({floor},{seed});true")
         page.wait_for_function("""()=>window.__ka455("Z?.kind==='dungeon'") && (document.querySelector('#kmWellLoad297')?.hidden ?? true)""",polling=100,timeout=40000)
         outcome=ev(AUDIT)
-        assert outcome['floor']==floor and outcome['zone']=='dungeon'
-        assert outcome['scenarios']==5 and outcome['results']['cases']>0
+        check_outcome(outcome, floor, seed)
         print(json.dumps({'seed':seed,**outcome}),flush=True)
         context.close()
     browser.close()
