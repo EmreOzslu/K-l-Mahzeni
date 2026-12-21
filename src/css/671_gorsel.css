@@ -1,0 +1,14 @@
+/* 671 · tek arayüz dili: dal seçimi (kartlar çerçevenin içinde kalır, aynı pirinç/kül belirteçleri) */
+html body #atl7 .atl7{box-sizing:border-box;padding:18px 20px 14px;max-height:calc(100dvh - 24px);overflow:auto}
+html body #atl7 .atl7 small{display:block;color:var(--brs1,#b89b6a);letter-spacing:.2em}
+html body #atl7 .atl7 h2{color:var(--brs2,#d4ba8a);letter-spacing:.02em;margin:6px 0 4px}
+html body #atl7 .atl7 .rg9{display:block;margin:0 0 14px;color:#b9ae9c}
+html body #atl7 .atl7r{gap:10px}
+html body #atl7 .atl7r button{box-sizing:border-box;min-width:0;padding:14px;border-radius:3px;border:1px solid var(--line,#3d3731);background:linear-gradient(180deg,#1f1a16,#14110e)}
+html body #atl7 .atl7r button:is(:hover,:active,:focus-visible){border-color:var(--brs1,#b89b6a);transform:translateY(-2px)}
+html body #atl7 .atl7r button:focus-visible{outline:2px solid var(--brs2,#d4ba8a);outline-offset:2px}
+html body #atl7 .atl7r b{color:#e8dcc4}
+html body #atl7 .atl7r .r{color:#d58a72}
+html body #atl7 .atl7r .g{color:#a3b98a}
+html body #atl7 .atl7 p{color:#9a8d79;margin:12px 0 0}
+@media(max-height:500px){html body #atl7 .atl7{padding:12px 14px 10px}html body #atl7 .atl7r button{padding:10px}html body #atl7 .atl7 .rg9{margin-bottom:8px}}

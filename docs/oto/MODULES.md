@@ -119,7 +119,7 @@
 | `74_alpha.js` | ALFA 0.9.3 · ince işçilik: kahraman detayları, Android web, kodeks eşya seviyesi rehberi, arayüz cilası | 8 |
 | `75_biomes.js` | ALFA 0.9.3 · BİYOMLAR: her katta başka bir dünya | 27 |
 | `76_r1.js` | ALFA 0.9.4 · TUR 1: performans + rahatlık | 15 |
-| `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 25 |
+| `77_r2.js` | ALFA 0.9.4 · TUR 2: içerik + akıcılık | 26 |
 | `78_r3.js` | ALFA 0.9.4 · TUR 3: eğlence + online | 14 |
 | `79_input.js` | KONTROL SAĞLAMLAŞTIRMA: takılı kalan tuş/joystick/beceri yok | 6 |
 | `80_mobile.js` | MOBİL RAHATLIK: sade HUD + bağımsız otomatik kuşanma | 6 |
@@ -684,3 +684,5 @@
 | `x/634_darbe_boyut.js` | Düşman tepkisinde root/body ölçeği dövüşe ait kalır; yalnız eski sıkışma zamanlayıcısı atlanır. | 0 |
 | `x/635_bestiyar_modelleri.js` | Bestiyar prototipi: yalnız üç normal türün görünümü. Mevcut iskelet/animasyon korunur. | 94 |
 | `x/670_kor_baskisi.js` | 670 · Hostile PvE impact +35%; no change to drops, HP pools, warning windows or save schema. | 2 |
+| `x/671_gorsel.js` | 671 · Dünya görünüşü tek elden (20 maddelik görsel paket: 6, 9–17, 20) | 13 |
+| `x/672_gorsel_beden.js` | 672 · Kahraman bedeni (20 maddelik görsel paket: 1, 2, 3, 5, 6, 7, 8) · yalnız yerel oyuncunun GLB iskeleti, görsel | 10 |

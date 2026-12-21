@@ -57,19 +57,19 @@ const UNI7IDS=new Set();
  try{UCACHE.sig='';}catch(e){}}
 /* ---- 3) İNİŞ DALLARI: her 5 katlık bölüm için 3 daldan birini seç (biyom + risk + ödül) ---- */
 const ATL7=[{k:'kor',n:'Kor Dalı',b:'Demir Dökümhane',risk:'Düşman hasarı +%25',rew:'Ganimet +%40',dm:1.25,hp:1,wq:40,xp:0},
- {k:'kemik',n:'Kemik Dalı',b:'Kemik Ossuaryumu',risk:'Düşman canı +%30',rew:'Tecrübe +%35',dm:1,hp:1.3,wq:0,xp:35},
- {k:'kristal',n:'Kristal Dalı',b:'Kristal Damarı',risk:'Düşman canı ve hasarı +%15',rew:'Ganimet +%20, tecrübe +%20',dm:1.15,hp:1.15,wq:20,xp:20},
- {k:'golge',n:'Gölge Dalı',b:'Batık Türbe',risk:'Düşman hasarı +%40',rew:'Ganimet +%60',dm:1.4,hp:1,wq:60,xp:0},
- {k:'buz',n:'Buz Dalı',b:'Buz Mahzeni',risk:'Düşman canı +%20',rew:'Tecrübe +%20, ganimet +%15',dm:1,hp:1.2,wq:15,xp:20},
- {k:'katedral',n:'Katedral Dalı',b:'Çökmüş Katedral',risk:'Risk yok',rew:'Dengeli yolculuk',dm:1,hp:1,wq:0,xp:0}];
+ {k:'kemik',en:['Bone Branch','Enemy life +30%','Experience +35%'],n:'Kemik Dalı',b:'Kemik Ossuaryumu',risk:'Düşman canı +%30',rew:'Tecrübe +%35',dm:1,hp:1.3,wq:0,xp:35},
+ {k:'kristal',en:['Crystal Branch','Enemy life and damage +15%','Loot +20%, experience +20%'],n:'Kristal Dalı',b:'Kristal Damarı',risk:'Düşman canı ve hasarı +%15',rew:'Ganimet +%20, tecrübe +%20',dm:1.15,hp:1.15,wq:20,xp:20},
+ {k:'golge',en:['Shadow Branch','Enemy damage +40%','Loot +60%'],n:'Gölge Dalı',b:'Batık Türbe',risk:'Düşman hasarı +%40',rew:'Ganimet +%60',dm:1.4,hp:1,wq:60,xp:0},
+ {k:'buz',en:['Ice Branch','Enemy life +20%','Experience +20%, loot +15%'],n:'Buz Dalı',b:'Buz Mahzeni',risk:'Düşman canı +%20',rew:'Tecrübe +%20, ganimet +%15',dm:1,hp:1.2,wq:15,xp:20},
+ {k:'katedral',en:['Cathedral Branch','No risk','A steady descent'],n:'Katedral Dalı',b:'Çökmüş Katedral',risk:'Risk yok',rew:'Dengeli yolculuk',dm:1,hp:1,wq:0,xp:0}];
 function atlSeg7(f){return Math.floor((f-1)/5);}
 function atlCur7(){if(!P||!Z||Z.kind!=='dungeon'||!Z.floor)return null;const k=(P.atl7||{})[atlSeg7(Z.floor)];return ATL7.find(a=>a.k===k)||null;}
 function atlOpts7(seg){const r=mulberry(seg*131+7);const L=ATL7.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]];}return L.slice(0,3);}
 {const _bo=biomeOf;biomeOf=function(z){const B=_bo.apply(this,arguments);try{if(B&&P&&P.atl7&&z.floor&&!z.reg9){const k=P.atl7[atlSeg7(z.floor)];const a=ATL7.find(x=>x.k===k);if(a){const bb=BIOMES.find(x=>x.n===a.b);if(bb&&((z.floor||1)%2===1))return bb;}}}catch(e){}return B;};}
 {const _ef=enterFloor;enterFloor=function(f){const r=_ef.apply(this,arguments),zone=Z,owner=P;setTimeout(()=>{try{if(!P||P!==owner||P.dead||Z!==zone||!Z||Z.kind!=='dungeon'||!Z.floor)return;const seg=atlSeg7(Z.floor);P.atl7=P.atl7||{};
   if(Z.floor>=6&&P.atl7[seg]==null&&!$('#atl7'))atlShow7(seg);const a=atlCur7();if(a){Z.wq=(Z.wq||0)+a.wq;Z.atl7=a;}}catch(e){}},700);return r;};}
-function atlShow7(seg){const O=atlOpts7(seg);const d=document.createElement('div');d.id='atl7';
- d.innerHTML=`<div class="atl7"><small>İNİŞ DALLARI · ${seg*5+1}–${seg*5+5}. katlar</small><h2>Hangi dala ineceksin?</h2>${(()=>{try{const T=THEMES9[(seg*5+5)%THEMES9.length];return '<em class="rg9">Diyar: '+T.n+'</em>';}catch(e){return '';}})()}<div class="atl7r">${O.map(a=>`<button data-a="${a.k}"><b>${a.n}</b><span class="r">⚠ ${a.risk}</span><span class="g">✦ ${a.rew}</span></button>`).join('')}</div><p>Seçim bu 5 katlık diyar boyunca geçerli; risk ve ödül birlikte gelir. 5. kat devasadır.</p></div>`;
+function atlShow7(seg){const E7=typeof LANG12!=='undefined'&&LANG12==='en',O=atlOpts7(seg).map(a=>E7?Object.assign({},a,{n:a.en[0],risk:a.en[1],rew:a.en[2]}):a);const d=document.createElement('div');d.id='atl7';
+ d.innerHTML=`<div class="atl7"><small>${E7?`DESCENT BRANCHES · FLOORS ${seg*5+1}–${seg*5+5}`:`İNİŞ DALLARI · ${seg*5+1}–${seg*5+5}. KATLAR`}</small><h2>${E7?'Which branch will you take?':'HANGİ DALA İNECEKSİN?'}</h2>${(()=>{try{const T=THEMES9[(seg*5+5)%THEMES9.length];return '<em class="rg9">'+(E7?'Realm: ':'Diyar: ')+T.n+'</em>';}catch(e){return '';}})()}<div class="atl7r">${O.map(a=>`<button data-a="${a.k}"><b>${a.n}</b><span class="r">⚠ ${a.risk}</span><span class="g">✦ ${a.rew}</span></button>`).join('')}</div><p>${E7?'Your choice lasts for this five-floor realm; risk and reward come together. The fifth floor is colossal.':'Seçim bu 5 katlık diyar boyunca geçerli; risk ve ödül birlikte gelir. 5. kat devasadır.'}</p></div>`;
  document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;P.atl7[seg]=b.dataset.a;const a=ATL7.find(x=>x.k===b.dataset.a);if(Z){Z.wq=(Z.wq||0)+a.wq;Z.atl7=a;}d.remove();save();llPush(`⌖ ${a.n} seçildi · ${a.rew}`);sfx('click');};}
 {const _se=spawnEnemy;spawnEnemy=function(z){const e=_se.apply(this,arguments);try{const a=z&&z.atl7;if(e&&a&&!e.ally){e.hp*=a.hp;e.max*=a.hp;e.dmg*=a.dm;if(a.xp)e.xpm=(e.xpm||1)*(1+a.xp/100);}}catch(x){}return e;};}
 /* ---- 4) YAŞAYAN SİLAH: her silah öldürdükçe uyanır (500 / 2000 / 6000) ---- */
