@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 13.45 TRT · Efekt dokusu, kasabaya dönüş ve demo sesi
+
+- **A · Efekt dokuları:** Kaynak izolasyonunda 26 doku birer kez istendi; 250 ek çağrı önbelleği kullandı. Yükleme hatası simüle edildiğinde tamamlanmamış doku oturum boyunca yeniden denenmedi. Gerçek ağ hatası, tarayıcı süresi veya FPS ölçülmedi. Oyun kodu değiştirilmedi; sonraki uygun adım tek sınırlı yeniden deneme veya görünür yedek efekt.
+- **B · AshBrief:** [b5bfc71](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b5bfc7127d0394e2783a3a23fe502ed138126f41) Mahzenden kasabaya dönüşte kapanmayan yükleme ekranı taleplerini mevcut geçiş kartına ve ilgili ilk çizim testine yönlendiriyor. Sekiz yeni vaka, 100 modül ve bağımsız derleme geçti. Oyun geçişi değiştirilmedi; ilgili oyun testi yeniden çalıştırılmadı.
+- **C · Açık demo sesi:** `test_demo_audio.py` çevrimdışı 3/3 geçti; yalnız beklenen bölüm değişti, ikinci çalıştırma aynı çıktı verdi, beklenmeyen yapı reddedildi. [CI #1030](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50778734560) ayrıca geçti. Gerçek WebAudio, tarayıcı ve canlı yayın sınanmadı.
+
 ## 21 Aralık 13.15 TRT · PNG denemesi, mobil yön bırakma ve APK sürüm kontrolü
 
 - **A · Aldis portresi:** 144 × 176 PNG'nin en küçük kayıpsız adayı 47.840 bayttan 49.836 bayta çıktı (%4,2 büyüme). RGBA aynı kaldı; daha büyük aday elendi ve oyun dosyası değişmedi.
