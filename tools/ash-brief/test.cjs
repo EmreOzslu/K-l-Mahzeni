@@ -1890,3 +1890,21 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Mahzen kontrol noktası seçimi: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Sınıf seçerken ikon yerine sınıf görselleri göster.',true],
+ ['Sınıf seçiminde ikonlar yerine portre kullan.',true],
+ ['Sınıf seçimi ekranında ikon yerine görsel olsun.',true],
+ ['Sınıf seçiminde ikon yerine portre olsun mu?',false],
+ ['“Sınıf seçerken ikon yerine görsel göster” ifadesini not al.',false],
+ ['Sınıf seçerken ikon yerine görsel kullanma.',false],
+ ['Envanterde ikon yerine portre göster.',false],
+ ['Sınıf seçerken kilitli sınıfları aç.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/css/99_zz174_secim.css'),w,JSON.stringify([q,r.files]));
+ if(w){assert.equal(r.flags.changeRequested,true,q);assert.ok(r.tests.includes('tools/tests/game_sinif406.py'),q);}
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Sınıf seçimindeki görsel folyo: 8 vaka geçti.');
