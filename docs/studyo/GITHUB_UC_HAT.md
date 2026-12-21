@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 11.45 TRT · Doku bütçesi, sınıf seçimi ve belge bağlantıları
+
+- **A · Doku bütçesi:** [7eb376a](https://github.com/EmreOzslu/K-l-Mahzeni/commit/7eb376a9e93d7d241b60e3a052965bc455be8a16) üzerinde beş WebP dosyasının başlıkları ve paket listeleri karşılaştırıldı. Taş normal haritası 231.694 bayt ve örnek toplamının %52’si. KTX2 yükleyici/dönüştürücüleri pakette yok; dönüştürme, ışık altında eşdeğerlik veya performans sonucu yok. Sonraki adım yalnız bu tek dokuyu karşılaştırmak; doku ve bağımlılıklara dokunulmadı.
+- **B · Ash Brief:** [131a3c3](https://github.com/EmreOzslu/K-l-Mahzeni/commit/131a3c3e650ee33be87440875aa0df64b81b7556) sınıf seçiminde ikon yerine sınıf görseli isteğini mevcut sınıf folyosuna yönlendiriyor. Sekiz yeni vaka, 100 modül ve ayrı derleme geçti. Sınıf kayıtlarına ve oyun arayüzüne dokunulmadı; tarayıcı testi yalnızca belirlendi.
+- **C · Belge bağlantıları:** [Bakım sürümü](https://github.com/EmreOzslu/K-l-Mahzeni/commit/2c4e5e6c1cc18b71f03b0252ac62c5e48a681439) üzerinde `repo_links_test.py` yerel sekiz senaryoda geçti; Türkçe karakter, bölüm işaretleri ve eksik dosyalar kapsandı. [CI #1026](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50758744528) ayrı geçti. Dış bağlantılar, ana dal ve canlı sürüm kapsam dışı.
+
 ## 21 Aralık 11.15 TRT · Arka plan ölçümü, Mahzen seçimi ve ilk envanter açılışı
 
 - **A · Kare ölçümü:** [7eb376a](https://github.com/EmreOzslu/K-l-Mahzeni/commit/7eb376a9e93d7d241b60e3a052965bc455be8a16) sayfa arka plandayken oluşan yapay takılmaları ayırıyor; aynı bir saniyelik ön plan takılması raporda duruyor. Üç simüle senaryo ve sekiz regresyon geçti. Gerçek cihaz FPS’i ölçülmedi.
