@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 07.15 TRT · WebGL boyutu, şövalye koşusu ve yayın denetimi
+
+- **A · Ölçüm:** [4ca0d73](https://github.com/EmreOzslu/K-l-Mahzeni/commit/4ca0d7389ed4f9103e3bbc5281fca1893892cb3e) seyrek rapor örneklerinde WebGL çizim tamponunun gerçek genişlik/yüksekliğini kaydediyor. Yeniden boyut, kayıp ve eksik bağlam dahil beş V8 vaka geçti. Görüntü, oyun arayüzü ve fiziksel FPS değişmedi.
+- **B · Ash Brief:** [d7a5979](https://github.com/EmreOzslu/K-l-Mahzeni/commit/d7a5979e923338258ee9342999b40d8ac7116657) Kül Şövalyesi koşu animasyonu isteklerini ilgili 379 dosyası ve koşu testine yönlendiriyor. Cadı, hareket hızı, soru, korunacak alan ve alıntı ayrı. Sekiz yeni vaka, 100 modül ve bağımsız paket derlemesi geçti.
+- **C · Yayın denetimi:** #1008 genel CI yeşil, Android iş akışını çalıştırmadı. Sabit apk-latest varlığında silme yerine yüklemeyi zorlamak da hata durumunda eski indirmeyi garanti etmiyor; korunması kanıtlanmadığı için yayın dosyaları değiştirilmedi. Web paketine yazılan sürüm kimliğinin kaynak commit ilişkisi ayrıca doğrulanmalı. Ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 06.45 TRT · Atlas şeması, kademe seçimi ve Android yayın riski
 
 - **A · Atlas şeması:** [4573687](https://github.com/EmreOzslu/K-l-Mahzeni/commit/457368732986422fda2c4131cb5ec41ce49f79fc) şema denetimini optimize Python’da da uyguluyor; sayıyla karışan JSON true dahil dört geçersiz örnek iki kipte reddedildi. Geçerli beş banka işlendi. Oyun dokuları ve fiziksel cihaz performansı değişmedi.
