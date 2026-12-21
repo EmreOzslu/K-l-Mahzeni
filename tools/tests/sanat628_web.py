@@ -399,6 +399,41 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 ev("updateCamera(0,true);camera.position.set(P.x,9,P.z+6.5);camera.lookAt(P.x,0,P.z);camera.updateMatrixWorld();drawRest628();true")
                 emit('sovalye_l69_ust', p.screenshot(type='png', timeout=90000))
                 spot('l69_oyun', P_x := ev("P.x"), ev("P.z"))
+            if ONLY and 'm' in ONLY.split(','):  # P064 taban: başlık/saç, hayalet miğfer, kafa taşması
+                M64 = """(ad=>{const r=P.rig,K=r&&r.kg170;if(!K)return {ad,yok:'K'};eq170(r,K);K.s.updateMatrixWorld(true);r.root.updateMatrixWorld(true);
+                  const vis=o=>{let q=o;while(q){if(!q.visible)return false;q=q.parent;}return o.layers.mask!==0;};
+                  const gor=[];r.root.traverse(o=>{if(o.isMesh&&vis(o))gor.push(o.name||o.parent?.name||'?');});
+                  const bas=gor.filter(n=>/helm|hood|crown|hair|sac|kask|baslik|emanet520|km-helm540|Headwear/i.test(n));
+                  const H=KMHELM540.head(K);let tas=null,oran=null;
+                  if(H){const hm=[];r.root.traverse(o=>{if(o.isMesh&&vis(o)&&(/helm|hood|crown|kask|baslik|emanet520/i.test(o.name||'')||/km-helm540/.test(o.parent?.name||'')||/km-helm540/.test(o.parent?.parent?.name||'')))hm.push(o);});
+                   if(hm.length){const hb=new THREE.Box3();for(const m of hm){m.updateMatrixWorld(true);hb.expandByObject(m);}const e=hb.clone().expandByScalar(.01);
+                    const mesh=H.skin,p=mesh.geometry.attributes.position,si=mesh.geometry.attributes.skinIndex,sw=mesh.geometry.attributes.skinWeight,bi=mesh.skeleton.bones.indexOf(H.bone),v=new THREE.Vector3();let n=0,d=0;
+                    const hs=new THREE.Vector3();const hbx=new THREE.Box3();
+                    for(let i=0;i<p.count;i+=2){let q=0;if(si.getX(i)===bi)q+=sw.getX(i);if(si.getY(i)===bi)q+=sw.getY(i);if(si.getZ(i)===bi)q+=sw.getZ(i);if(si.getW(i)===bi)q+=sw.getW(i);if(q<.7)continue;
+                     v.fromBufferAttribute(p,i);mesh.boneTransform(i,v);v.applyMatrix4(mesh.matrixWorld);hbx.expandByPoint(v);n++;if(!e.containsPoint(v))d++;}
+                    tas=n?+(d/n).toFixed(3):null;const a=hb.getSize(new THREE.Vector3()),b=hbx.getSize(hs);oran=[+(a.x/b.x).toFixed(2),+(a.y/b.y).toFixed(2),+(a.z/b.z).toFixed(2)];}}
+                  return {ad,helm:P.eq.helm?(P.eq.helm.base||'?'):null,secim:P.eq.helm?KMHELM540.currentId(P.eq.helm):null,bas,disari:tas,boyOrani:oran};})"""
+                def yakin(ad):
+                    ev("for(let i=0;i<4;i++)drawRest628();updateCamera(0,true);const a=P.face||0;camera.position.set(P.x+Math.sin(a)*1.25,1.75,P.z+Math.cos(a)*1.25);camera.lookAt(P.x,1.55,P.z);camera.updateMatrixWorld();drawRest628();true")
+                    emit(f'{cls}_m64_{ad}', p.screenshot(type='png', timeout=90000))
+                ev("(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true;typeof modalClose==='function'&&modalClose();return true})()")
+                ev("P.eq.helm=null;P.eq.armor=null;calcStats();true")
+                print('@@M64', cls, json.dumps(ev(M64 + "('ciplak')"), ensure_ascii=False), flush=True)
+                ev("P.eq.armor=makeGear(20,2,'armor');P.eq.armor.unid=false;calcStats();true")
+                print('@@M64', cls, json.dumps(ev(M64 + "('yalniz_govde')"), ensure_ascii=False), flush=True)
+                yakin('yalniz_govde')
+                for i in range(3):
+                    ev("P.eq.helm=makeGear(20,2,'helm');P.eq.helm.unid=false;calcStats();true")
+                    o = ev(M64 + f"('varsayilan{i}')"); print('@@M64', cls, json.dumps(o, ensure_ascii=False), flush=True)
+                    if i == 0: yakin('varsayilan')
+                ids = ev("KMHELM540.options(P.cls,P.eq.helm).map(d=>d.id)") or []
+                print('@@M64', cls, 'secenek', json.dumps(ids), flush=True)
+                for k, hid in enumerate(ids):
+                    ev(f"KMHELM540.select(P.cls,P.eq.helm,'{hid}');true")
+                    o = ev(M64 + f"('{hid}')"); print('@@M64', cls, json.dumps(o, ensure_ascii=False), flush=True)
+                    if k in (0, len(ids) - 1): yakin(hid)
+                ev("KMHELM540.select(P.cls,P.eq.helm,'');P.eq.helm=null;true")
+                print('@@M64', cls, json.dumps(ev(M64 + "('cikarildi')"), ensure_ascii=False), flush=True)
             if not ONLY or 's' in ONLY.split(','):  # P061 sınaması: eski tohumda "Sisli" ruh hali (açık gri boşluk)
                 ev(f"enterFloor(3,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===3", 40000)
                 ev("P.ifr=1e9;for(const e of Z.enemies||[])e.stun=1e9;true"); p.wait_for_timeout(2500)
