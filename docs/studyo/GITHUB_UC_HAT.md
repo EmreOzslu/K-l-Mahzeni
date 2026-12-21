@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 17.15 TRT · Atlas denetimi, minimap işareti ve beta paketleyicisi
+
+- **A · Atlas denetimi:** [437ca30](https://github.com/EmreOzslu/K-l-Mahzeni/commit/437ca308a7893efa16ddfe19ef068e0046c3a45f), atlas denetiminin dosyaları açıkça UTF-8 olarak okumasını sağlıyor. Gerçek 550 modülünün 44 kırpma kaydı iki dil ayarında aynı çıktı. Oyun değişmedi.
+- **B · Minimap işareti:** [1e6f82b](https://github.com/EmreOzslu/K-l-Mahzeni/commit/1e6f82b35e3fbc24a73612326c9039742ca754a9), minimap geçit işareti yönergesini çizim sahibi ve testine yönlendiriyor, dünya işareti ve erişim kilidini ayırıyor. 8 odak testi, 100 modül, bağımsız derleme ve değiştirilmemiş 240 karelik minimap testi geçti. Oyun görünümü değişmedi.
+- **C · Kapalı beta paketleyicisi:** Sentetik senaryoda boş WebP çıktı klasörüne kopyalandı; sonraki eksik dosya hatası yarım klasör bıraktı. Canlıda bozuk varlık saptanmadı; bu kapsamdaki kaynak değiştirilmedi. [CI #1039](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50814466203) yeşil. Ön kontrol ve atomik çıktı için kontrollü regresyon ayrı iş.
+
 ## 21 Aralık 16.45 TRT · Ölçüm kuyruğu, Kül Kuyusu tabelası ve ana ekran simgeleri
 
 - **A · Ölçüm kuyruğu:** [bc2e35c](https://github.com/EmreOzslu/K-l-Mahzeni/commit/bc2e35c72af896292f272eda8a67ca8aea97bd20), dolu ölçüm kuyruğundan düşen girdiyi raporda gecikmeden ayrı sayıyor. 7/8/9/18 girdi senaryosunda sırasıyla 0/0/1/10; 8 geri dönüş testi de geçti. Ölçüm aracı değişti, oyun girdisi ve FPS sonucu değil.
