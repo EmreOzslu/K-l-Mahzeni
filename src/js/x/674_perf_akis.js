@@ -1,0 +1,65 @@
+/* 674 · Savaşta takılma: gölgelendirici savaşın ortasında derlenmez, ekran boyu her karede yerleşim hesaplatmaz. Kapatma: ?p674=0 */
+const P674={off:/[?&]p674=0\b/.test(location.search),tut:0,isin:0,z:null,t:0,gor:new Set(),bekle:0,ms:0,bir:0,yeni:0};
+/* 0 · CSS animasyonunu baştan oynatır. Eski kalıp (sınıfı sil, offsetWidth oku, sınıfı ekle) her vuruşta bütün sayfanın stil ve yerleşimini
+   o anda hesaplatıyordu (body üzerinde vuruş başına ~13 ms). Burada silme bu karenin, ekleme sonraki karenin olağan hesabına girer. */
+function tazele674(el,c){if(!el)return;if(!el.classList.contains(c)){el.classList.add(c);return;}el.classList.remove(c);requestAnimationFrame(()=>el.classList.add(c));}
+/* 1 · innerWidth/innerHeight okuması bekleyen yerleşimi zorla hesaplatır; değer yalnız ekran değişince ya da saniyede bir tazelenir */
+if(!P674.off)for(const ad of ['innerWidth','innerHeight']){try{
+ const d=Object.getOwnPropertyDescriptor(window,ad);if(!d||!d.get||!d.configurable)continue;
+ let v=d.get.call(window),son=performance.now();const yeni=()=>{v=d.get.call(window);son=performance.now();};
+ for(const e of ['resize','orientationchange','pageshow'])addEventListener(e,()=>{son=-1e9;},{capture:true,passive:true});
+ document.addEventListener('fullscreenchange',()=>{son=-1e9;},true);window.visualViewport?.addEventListener('resize',()=>{son=-1e9;},{passive:true});
+ Object.defineProperty(window,ad,{configurable:true,enumerable:true,get(){if(performance.now()-son>1000)yeni();return v;},set:d.set?x=>d.set.call(window,x):undefined});
+}catch(e){}}
+/* 2 · Son düşman ölünce program siliniyor, sonraki düşmanda baştan derleniyordu: derlenen program oturum boyunca tutulur */
+function tut674(){const L=renderer.info.programs;if(!L)return;for(const p of L)if(!p.tut674&&P674.tut<420){p.tut674=1;p.usedTimes++;P674.tut++;}}
+/* Ön ısıtma programı ekrana çizim için derliyordu; sahne ise birleştiricinin ara hedefine çiziliyor (başka renk uzayı = başka program).
+   Hazırlanan sürüm hiç kullanılmıyor, asıl sürüm savaşta derleniyordu. Birleştirici açıkken onun hedefine göre derlenir. */
+if(!P674.off&&typeof renderer!=='undefined'&&renderer){const C0=renderer.compile;
+ renderer.compile=function(){const h=typeof composer!=='undefined'&&composer&&composer.renderTarget1;if(!h)return C0.apply(this,arguments);
+  const eski=renderer.getRenderTarget();renderer.setRenderTarget(h);try{return C0.apply(this,arguments);}finally{renderer.setRenderTarget(eski);}};}
+/* 3 · Ölürken saydamlaşan düşman yeni program ister: iki hali de kata girişte derlenir */
+const SC674=new THREE.Scene();SC674.matrixAutoUpdate=false;
+function isit674(cok){
+ if(typeof lights17!=='function')return;const t0=performance.now();let n=0,isik=null;
+ for(const e of Z.enemies){const r=e.rig&&e.rig.root;if(!r||e.dead)continue;
+  r.traverse(o=>{if(n>=cok||!o.isMesh||!o.material||Array.isArray(o.material))return;const m=o.material;if(m.transparent)return;
+   const k=[m.type,m.customProgramCacheKey?.().length>90?m.customProgramCacheKey().slice(0,90):m.customProgramCacheKey?.(),!!m.map,!!m.normalMap,!!m.emissiveMap,!!m.roughnessMap,m.vertexColors,m.side,m.flatShading,!!o.isSkinnedMesh,!!o.receiveShadow].join('|');
+   if(P674.gor.has(k))return;P674.gor.add(k);n++;if(!isik){isik=lights17();SC674.fog=scene.fog;SC674.environment=scene.environment;}
+   const yer=o.children;o.children=[];SC674.children=isik.concat([o]);
+   try{m.transparent=true;renderer.compile(SC674,camera);tut674();}catch(x){}finally{m.transparent=false;try{renderer.compile(SC674,camera);}catch(x){}o.children=yer;SC674.children=[];}
+   P674.isin++;});
+  if(n>=cok)break;}
+ if(n)P674.ms+=performance.now()-t0;}
+/* 4 · Vuruş, düello ve ölüm efektlerinin düz malzemeleri: ilk vuruşta değil girişte derlenir */
+function efekt674(){if(typeof lights17!=='function')return;const t0=performance.now(),g=new THREE.PlaneGeometry(1,1),L=[],at=[];
+ g.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(12).fill(1),3));
+ const doku=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);doku.needsUpdate=true;
+ const ek=(m,k)=>{at.push(m);let o;if(k==='I'){o=new THREE.InstancedMesh(g,m,1);o.setColorAt(0,new THREE.Color(1,1,1));}else o=k==='S'?new THREE.Sprite(m):k==='L'?new THREE.Line(g,m):new THREE.Mesh(g,m);L.push(o);};
+ for(const transparent of [true,false])for(const side of [THREE.FrontSide,THREE.DoubleSide]){
+  for(const map of [null,doku])ek(new THREE.MeshBasicMaterial({transparent,side,map}));
+  ek(new THREE.MeshBasicMaterial({transparent,side}),'I');ek(new THREE.MeshLambertMaterial({transparent,side}));}
+ for(const map of [null,doku])ek(new THREE.SpriteMaterial({map}),'S');
+ for(const vertexColors of [false,true])ek(new THREE.LineBasicMaterial({transparent:true,vertexColors}),'L');
+ SC674.fog=scene.fog;SC674.environment=scene.environment;SC674.children=lights17().concat(L);
+ try{renderer.compile(SC674,camera);tut674();}finally{SC674.children=[];for(const m of at)m.dispose();for(const o of L)o.isInstancedMesh&&o.dispose();g.dispose();doku.dispose();}
+ P674.ms+=performance.now()-t0;}
+/* 5 · Bestiyar (635) birleşik gövdeyi söküp yeni parçalar takıyor, geri birleştirmiyordu: düşman başına 6-54 çizim.
+   Görünüm oturunca parçalar yine malzeme başına tek ağa iner; seçkin/patron dış hattı aynı renk ve kalınlıkla yeniden kurulur. */
+function birles674(r){r.p674=(r.p674||0)+1;const kab=[];let kal=0;
+ r.root.traverse(o=>{if(o.isMesh&&!o.isSkinnedMesh&&o.userData.ol===1&&o.material&&o.material.side===THREE.BackSide&&o.material.isMeshBasicMaterial){kab.push(o);kal=o.scale.x-1;}});
+ const yer=kab.map(o=>o.parent),renk=r.ol;for(const o of kab)o.parent.remove(o);
+ sk17(r);if(!r.sk17){kab.forEach((o,i)=>yer[i].add(o));return;}
+ P674.bir++;if(kab.length){r.ol=null;outline(r,renk,kal);}
+ if(MODE==='play'&&typeof warmRig17==='function')warmRig17(r);}
+function birlesT674(){if(!Z||!Z.enemies||typeof sk17!=='function')return;const t0=performance.now();
+ for(const e of Z.enemies){const r=e.rig;if(!r||r.sk17||r.gm||e.dead||(r.p674|0)>2||!r.root.parent||(typeof e.wound==='object'&&e.wound))continue;
+  if(r.z674!==1){r.z674=1;continue;}/* en az bir kare bekle: doğuş zinciri görünümü bitirsin */
+  birles674(r);if(performance.now()-t0>(P674.yeni>0?8:2.5))break;}
+ if(P674.yeni>0)P674.yeni--;}
+if(!P674.off){
+ XTICK.push(()=>{try{birlesT674();}catch(e){P674.err=String(e);}});
+ XTICK.push(()=>{if(!Z||!Z.enemies)return;const t=performance.now();
+  try{if(P674.z!==Z){P674.z=Z;P674.gor.clear();P674.bekle=3;P674.yeni=90;P674.t=t+500;return;}
+   if(P674.bekle>0){if(--P674.bekle===0){tut674();efekt674();isit674(24);tut674();}return;}/* yükleme perdesi arkasında, girişten 3 kare sonra */
+   if(t<P674.t)return;P674.t=t+500;tut674();isit674(1);}catch(e){P674.err=String(e);}});}

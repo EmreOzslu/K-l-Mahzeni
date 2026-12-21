@@ -34,15 +34,15 @@ function feelFrame10(dt){if(!Z||!Z.enemies)return;for(const e of Z.enemies){cons
 
 /* ---------------- hasar alma ---------------- */
 function hitArcEl10(){let a=$('#harc10');if(!a){a=document.createElement('div');a.id='harc10';document.body.appendChild(a);}return a;}
-function dirArc10(sx,sz){try{const v=new THREE.Vector3(sx,1,sz).project(camera);const p=new THREE.Vector3(P.x,1,P.z).project(camera);const ang=Math.atan2(-(v.y-p.y),v.x-p.x);const a=hitArcEl10();a.style.setProperty('--a',(ang*180/Math.PI+90)+'deg');a.classList.remove('on');void a.offsetWidth;a.classList.add('on');}catch(e){}}
-function orbTrail10(){const o=$('#oH');if(!o)return;o.classList.remove('jolt10');void o.offsetWidth;o.classList.add('jolt10');}
+function dirArc10(sx,sz){try{const v=new THREE.Vector3(sx,1,sz).project(camera);const p=new THREE.Vector3(P.x,1,P.z).project(camera);const ang=Math.atan2(-(v.y-p.y),v.x-p.x);const a=hitArcEl10();a.style.setProperty('--a',(ang*180/Math.PI+90)+'deg');tazele674(a,'on');}catch(e){}}
+function orbTrail10(){const o=$('#oH');if(!o)return;tazele674(o,'jolt10');}
 function takenFx10(a,el,src,o){o=o||{};if(!(a>0)||P.dead&&!o.kill)return;const now=performance.now();const frac=a/Math.max(1,ST.maxHp);const quiet=now-FEEL10.lastTaken<140;FEEL10.lastTaken=now;
  /* oyuncu irkilmesi (yalnız üst gövde, hareket kilitlenmez) */P.flin10=.12;const sx=src&&src.x!=null?src.x:(o.fx!=null?o.fx:P.x+Math.sin(P.face||0)),sz=src&&src.z!=null?src.z:(o.fz!=null?o.fz:P.z+Math.cos(P.face||0));P.flinDx10=P.x-sx;P.flinDz10=P.z-sz;
  const col=el==='fire'?[[1,.5,.15]]:el==='cold'?[[.7,.9,1]]:el==='light'?[[.85,.75,1]]:el==='chaos'?[[.5,1,.4]]:[[1,.25,.18],[.7,.05,.05]];try{sparks(P.x,1.1,P.z,col,quiet?3:7,2.4,.3,.08);}catch(x){}
  if(src||o.fx!=null)dirArc10(sx,sz);orbTrail10();
  if(frac>.15&&!quiet){hitstop(.025);try{camPunch(P.x-sx,P.z-sz,.32);}catch(x){}try{sfx('slam');}catch(x){}try{rumble(.8,.6,35);}catch(x){}}
  else if(!quiet&&frac>.05)try{rumble(.35,.25,20);}catch(x){}}
-function esFx10(ab,broke){const now=performance.now();if(now-(FEEL10.esT||0)<120&&!broke)return;FEEL10.esT=now;try{sparks(P.x,1.2,P.z,[[.5,.95,1],[.8,1,1]],broke?16:5,broke?4:2.2,.3,.07);}catch(x){}const r=$('#esR');if(r){r.classList.remove('hit10');void r.offsetWidth;r.classList.add('hit10');}
+function esFx10(ab,broke){const now=performance.now();if(now-(FEEL10.esT||0)<120&&!broke)return;FEEL10.esT=now;try{sparks(P.x,1.2,P.z,[[.5,.95,1],[.8,1,1]],broke?16:5,broke?4:2.2,.3,.07);}catch(x){}const r=$('#esR');if(r){tazele674(r,'hit10');}
  if(broke){try{ringFx(P.x,P.z,0x7fe0ff,.2,2.4,.15,.95,.9);}catch(x){}try{sfx('shatter');}catch(x){try{sfx('ice');}catch(y){}}msg('<b style="color:#7fe0ff">Enerji kalkanı kırıldı</b>');}else{try{sfx('ui_tab');}catch(x){}}}
 {const _eh=enemyHitPlayer;enemyHitPlayer=function(src,dmg,el,kind){if(Z&&Z.pvp)return _eh.apply(this,arguments);const h0=P.hp,e0=P.es||0,if0=P.ifr>0&&!P.dead;const r=_eh.apply(this,arguments);try{
  const dh=Math.max(0,h0-P.hp),de=Math.max(0,e0-(P.es||0));if(if0&&dh===0&&de===0&&P.roll>0){const now=performance.now();if(now-(FEEL10.sy||0)>500){FEEL10.sy=now;dmgNum(P.x,P.z,'SIYRILDI','evade',false,1.6);try{sfx('evade');}catch(x){}}}

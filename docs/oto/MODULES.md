@@ -100,7 +100,7 @@
 | `59b_bossmusic.js` | GÖMÜLÜ MÜZİK: patron teması (BMUS64; web derlemesinde assets/boss_music.mp3) | 1 |
 | `60_final.js` | v1.4 · ON YÖNERGE | 17 |
 | `61_v15.js` | v1.5 · KÜL VE ÖFKE · 20 yönerge | 23 |
-| `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 5 |
+| `62_impact.js` | VURUŞ HİSSİ 8× · ağırlık, savrulma, yönlü saçılma, kamera, ses katmanı | 4 |
 | `63_innov.js` | YENİLİKÇİ 5: İkinci Nefes · Yankı · Uyum · Zincir · Kader Zarı | 8 |
 | `64_anim.js` | v1.6 · 15 OYUNCU + 15 DÜŞMAN ANİMASYONU (anahtar kareli, ANIMS biçiminde) | 7 |
 | `65_combat2.js` | v1.6 · combat derinliği: duvara çarptırma, aşırı öldürme, arkadan vuruş, kritik zinciri, ruh emme, Öfke Kalbi, nefes anı | 10 |
@@ -687,3 +687,4 @@
 | `x/671_gorsel.js` | 671 · Dünya görünüşü tek elden (20 maddelik görsel paket: 6, 9–17, 20) | 13 |
 | `x/672_gorsel_beden.js` | 672 · Kahraman bedeni (20 maddelik görsel paket: 1, 2, 3, 5, 6, 7, 8) · yalnız yerel oyuncunun GLB iskeleti, görsel | 10 |
 | `x/673_yatay_ui.js` | 673 · Panel dili ve yatay telefon düzeni. Heybe (çanta), yanık kitap (beceriler), demir pano (ayarlar): malzeme 673_yatay_ui.css'te. | 5 |
+| `x/674_perf_akis.js` | 674 · Savaşta takılma: gölgelendirici savaşın ortasında derlenmez, ekran boyu her karede yerleşim hesaplatmaz. Kapatma: ?p674=0 | 6 |

@@ -14,7 +14,7 @@ function impSpray(x,z,dx,dz,el,n,spd,big){const cols=IMPC[el]||IMPC.phys;const l
  /* 3) ağırlıklı duraksama + kamera itişi */const accent=big&&now-IMP.big>160;
  if(accent){IMP.big=now;if(!o||!cue262.handled(s,o))sfx('slam');}
  if(!o?.local272){const hs=e.dead?(heavy?.1:.055):big?.045:.022;hitstop(hs);camPunch(dx,dz,(big?.32:.12)*SET.impact);if(big)shake(heavy?.28:.16);
- if(accent){document.body.classList.remove('imp');void document.body.offsetWidth;document.body.classList.add('imp');try{cam.zoomT=.95;setTimeout(()=>{cam.zoomT=1;},90);}catch(_){}}
+ if(accent){tazele674($('#vig'),'imp');try{cam.zoomT=.95;setTimeout(()=>{cam.zoomT=1;},90);}catch(_){}}
  }
  /* 4) ölüm: havaya savrulma, dönerek düşme, kemik/kan patlaması */if(e.dead&&!e.fling&&!heavy&&!e.gone&&!e.ash&&!e.shock277&&!SET.nf12&&!KOR182.reduce.matches){
   const fin=s?.combo>=2,force=clamp((o?.kb||3)*.14,.3,1),side=s?.combo===1?-1:1;

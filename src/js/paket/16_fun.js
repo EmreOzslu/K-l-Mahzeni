@@ -2,7 +2,7 @@
 PERSIST.push('kara','mir','keep','hearts','keepUn','mercXp','pets','petSel','chaos','rch');
 function X2(){X1();P.mir=P.mir||{};P.hearts=P.hearts||{};P.keepUn=P.keepUn||{};P.mercXp=P.mercXp||{};P.pets=P.pets||{isik:1};P.kara=P.kara||0;}
 function mir(k){X2();return P.mir[k]||0;}
-function bigMsg(t,c){const el=$('#cmbfx');if(!el)return;el.innerHTML=`<b style="color:${c||'#fff2c0'}">${t}</b>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}
+function bigMsg(t,c){const el=$('#cmbfx');if(!el)return;el.innerHTML=`<b style="color:${c||'#fff2c0'}">${t}</b>`;tazele674(el,'on');}
 function modal(html,bind){let o=$('#rcO');if(!o){o=document.createElement('div');o.id='rcO';document.body.appendChild(o);}o.innerHTML=html;o.classList.remove('hide');if(bind)bind(o);return o;}
 function modalClose(){const o=$('#rcO');if(o)o.classList.add('hide');}
 
