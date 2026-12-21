@@ -399,6 +399,38 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 ev("updateCamera(0,true);camera.position.set(P.x,9,P.z+6.5);camera.lookAt(P.x,0,P.z);camera.updateMatrixWorld();drawRest628();true")
                 emit('sovalye_l69_ust', p.screenshot(type='png', timeout=90000))
                 spot('l69_oyun', P_x := ev("P.x"), ev("P.z"))
+            if cls == 'sovalye' and ONLY and 'y' in ONLY.split(','):  # P053 taban: Mahzen 1 ışık sırası, kemer/zemin ipucu, çıkış/sunak etiket-ikon
+                ev(f"enterFloor(1,{SEED});true"); ready("Z.kind==='dungeon'&&Z.floor===1", 40000)
+                ev("P.ifr=1e9;playerDie=function(){P.hp=Math.max(1,P.hp)};for(const e of Z.enemies||[]){e.x=P.x+400;e.z=P.z+400;e.stun=1e9};(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true})();typeof modalClose==='function'&&modalClose();true")
+                p.wait_for_timeout(1500)
+                print('@@Y53 kat', json.dumps(ev("({el:!!Z.hand557,ad:Z.fl557&&Z.fl557.n,isik:Z.lights.length,start:Z.start,exit:Z.exitIt&&[Z.exitIt.x,Z.exitIt.z,Z.exitIt.hidden,Z.exitIt.label],sunak:Z.inter.filter(i=>i.kind==='shrine').map(i=>[i.x,i.z,i.label]),odalar:(Z.rooms||[]).map(r=>[r.k557,r.n||r.name||'',r.x,r.y,r.w,r.h])})"), ensure_ascii=False), flush=True)
+                print('@@Y53 isiklar', json.dumps(ev("Z.lights.map(l=>[+l.x.toFixed(1),+l.z.toFixed(1),+(l.i||0).toFixed(2),l.r,(l.c||0).toString(16)])")), flush=True)
+                POI = [('giris', 35.5, 78.2), ('koridor_b', 35.5, 66), ('kavsak', 35.5, 59.5), ('kamp_c', 16, 62.5), ('nis_d', 52.5, 53), ('kapievi_e', 35.5, 46.5),
+                       ('karanlik_kor', 33.5, 34.5), ('bekci_h', 35.5, 20.5), ('kemer_gate', 35.5, 9.5), ('cikis_k', 35.5, 4.8), ('sunak_f', 12.5, 32.6), ('bonus_g', 56, 29)]
+                SKOR = "(([x,z])=>{let s=0,n=0;for(const l of Z.lights){const d=Math.hypot(l.x-x,l.z-z),r=l.r||6;if(d<r){s+=(l.i||1)*Math.pow(1-d/r,2);n++;}}return [+s.toFixed(2),n];})"
+                def ust(ad, x, z, hy=11):
+                    ev(f"P.x={x};P.z={z};true"); p.wait_for_timeout(500)
+                    ev(f"(()=>{{lightSort=0;const R=P.rig&&P.rig.root;if(R)R.visible=false;updateCamera(0,true);for(let i=0;i<3;i++)drawRest628();camera.position.set({x},{hy},{z}+4);camera.lookAt({x},0,{z});camera.updateMatrixWorld();drawRest628();drawRest628();return true}})()")
+                    png = p.screenshot(type='png', timeout=90000)
+                    ev("(()=>{const R=P.rig&&P.rig.root;if(R)R.visible=true;return true})()")
+                    im = Image.open(io.BytesIO(png)).convert('L'); cx, cy = im.width // 2, im.height // 2
+                    c = im.crop((cx - 90, cy - 70, cx + 90, cy + 70)); px = list(c.getdata()); px.sort()
+                    m = {'ad': ad, 'at': [x, z], 'ort': round(sum(px) / len(px), 1), 'p90': px[int(.9 * len(px))], 'parlak%': round(100 * sum(1 for v in px if v > 120) / len(px), 1), 'skor': ev(SKOR + f"([{x},{z}])")}
+                    print('@@Y53', json.dumps(m, ensure_ascii=False), flush=True)
+                    emit('sovalye_y53_' + ad, png)
+                for ad, x, z in POI: ust(ad, x, z)
+                # çıkış açılınca (test durumu: 557 yedek yolu ile aynı) ve sunak başında bağlam düğmesi
+                ev("(()=>{if(Z.exitIt){Z.exitIt.hidden=false;Z.exitIt.g.visible=true;}if(Z.seal)Z.seal.visible=false;Z.gateShut557=0;for(const i of Z.gate557||[])Z.grid[i]=0;return true})()")
+                ust('cikis_acik', 35.5, 4.8)
+                CTX = """(()=>{const el=document.getElementById('ctx');const it=typeof nearestInter==='function'?nearestInter():null;if(!el)return {yok:1};const cs=getComputedStyle(el),r=el.getBoundingClientRect();
+                  const sr=el.querySelector('.sr146');const gor=[...el.querySelectorAll('*')].filter(n=>n.childElementCount===0&&n.textContent.trim()&&n.getBoundingClientRect().width>2).map(n=>n.textContent.trim());
+                  const lab=(Z.labels||[]).filter(L=>it&&Math.hypot(L.x-it.x,L.z-it.z)<2.5).map(L=>[L.t,L.el?getComputedStyle(L.el).display:'?']);
+                  return {it:it&&[it.kind,it.label],ikon:el.dataset.k146||null,gor,etiketGizli:!!sr&&sr.getBoundingClientRect().width<2,kutu:[r.x,r.y,r.width,r.height].map(Math.round),disp:cs.display,aria:el.getAttribute('aria-label'),dunyaEtiket:lab};})()"""
+                for ad, (x, z) in (('cikis', (35.5, 5.6)), ('sunak', (12.5, 32.9))):
+                    ev(f"P.x={x};P.z={z};P.face=Math.PI;true"); p.wait_for_timeout(900)
+                    ev("typeof hud==='function'&&hud();true"); p.wait_for_timeout(300)
+                    print('@@Y53 ctx', ad, json.dumps(ev(CTX), ensure_ascii=False), flush=True)
+                    spot('y53_' + ad + '_yakin', x, z, 3.1416)
             if ONLY and 'm' in ONLY.split(',') and (cls == 'cadi' or 'M' in ONLY.split(',')):  # P064 taban: başlık/saç, hayalet miğfer, kafa taşması
                 M64 = """(ad=>{const r=P.rig,K=r&&r.kg170;if(!K)return {ad,yok:'K'};eq170(r,K);K.s.updateMatrixWorld(true);r.root.updateMatrixWorld(true);
                   const vis=o=>{let q=o;while(q){if(!q.visible)return false;q=q.parent;}return o.layers.mask!==0;};
