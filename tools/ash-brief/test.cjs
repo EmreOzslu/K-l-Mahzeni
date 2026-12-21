@@ -1634,3 +1634,23 @@ for(const [q,w,change] of [
  if(w)assert.ok(!r.followUps.some(x=>JSON.stringify(x).includes(w)),q);
 }
 console.log('Kayıtlı karakter ve slotların korunması: 11 vaka geçti.');
+
+for(const [q,w] of [
+ ['Mahzen karnesi/boss düştü panellerini kaldır.',true],
+ ['Mahzen karnesi ve Boss düştü paneli kendiliğinden açılmasın.',true],
+ ['Sefer özeti paneli otomatik açılmasın; kayıtlı karakterler aynı kalsın.',true],
+ ['Mahzen karnesi çıkmasın.',true],
+ ['Boss düştü diye gelen ekranı kaldır.',true],
+ ['Boss düştü panelini kaldırma.',false],
+ ['Mahzen karnesi otomatik açılmasın mı?',false],
+ ['“Mahzen karnesi otomatik açılmasın” ifadesini not al.',false],
+ ['Boss’u kaldır.',false],
+ ['Yalnızca sefer özeti panelinin raporunu hazırla.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.flags.changeRequested,w,JSON.stringify([q,r]));
+ if(w){assert.ok(r.files.includes('src/js/arayuz'),JSON.stringify([q,r.files]));assert.ok(r.tests.includes('tools/hud.py'),JSON.stringify([q,r.tests]));}
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Mahzen karnesi otomatik açılan paneller: 10 vaka geçti.');
