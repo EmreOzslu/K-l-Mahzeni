@@ -378,22 +378,23 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 ISIK = "(()=>{let n=0,g=0;scene.traverse(o=>{if(o.isPointLight&&o.visible&&o.intensity>0){n++;if(o.intensity>=1.5)g++;}});return {nokta:n,guclu:g,zl:(Z.lights||[]).length}})()"
                 i0 = ev(ISIK)
                 KUR = """(()=>{const out=[];const L=[];const il=Z.alvl||5;
-                  const add=(ad,fn)=>{const n0=Z.ground.length;fn();const o=Z.ground[Z.ground.length-1];if(Z.ground.length>n0)L.push([ad,o]);};
+                  SET.gn66='all';const add=(ad,fn)=>{L.push([ad,fn()]);};
                   const pos=i=>{const a=i/14*Math.PI*2;return [P.x+Math.cos(a)*2.6,P.z+Math.sin(a)*2.6];};let i=0;
-                  for(const r of [0,1,2,3,4]){const [x,z]=pos(i++);add('zirh_r'+r,()=>dropItem(makeGear(il,r,'armor'),x,z));}
-                  for(const k of ['wis','trans','alch','chaos','exalt','divine']){const [x,z]=pos(i++);add('cur_'+k,()=>dropCur(k,x,z));}
-                  {const [x,z]=pos(i++);add('destek',()=>dropItem(makeSupport(),x,z));}
-                  {const [x,z]=pos(i++);add('tilsim',()=>dropItem(makeCharm(il),x,z));}
+                  for(const r of [0,1,2,3,4]){const [x,z]=pos(i++);add('zirh_r'+r,()=>{const it=makeGear(il,r,'armor');it.unid=false;dropItem(it,x,z);return {it};});}
+                  for(const k of ['wis','trans','alch','chaos','exalt','divine']){const [x,z]=pos(i++);add('cur_'+k,()=>{dropCur(k,x,z);return {ck:k,x,z};});}
+                  {const [x,z]=pos(i++);add('destek',()=>{const it=makeSupport();dropItem(it,x,z);return {it};});}
+                  {const [x,z]=pos(i++);add('tilsim',()=>{const it=makeCharm(il);dropItem(it,x,z);return {it};});}
                   window.__l69=L;return L.length})()"""
                 print('@@L69 kur', ev(KUR), flush=True)
-                p.wait_for_timeout(1500)
-                OLC = """(()=>{const B=new THREE.Box3(),S=new THREE.Vector3();return __l69.map(([ad,o])=>{let op=1,em=0,isik=0;const core=new THREE.Box3();
+                p.wait_for_timeout(3500)
+                OLC = """(()=>{const B=new THREE.Box3(),S=new THREE.Vector3();return __l69.map(([ad,k])=>{const o=Z.ground.find(g=>k.it?g.it===k.it:(g.ck===k.ck&&Math.abs(g.x-k.x)<.01&&Math.abs(g.z-k.z)<.01));if(!o)return {ad,yok:1};let op=1,em=0,isik=0;const core=new THREE.Box3();
                   o.g.updateMatrixWorld(true);o.g.traverse(m=>{if(m.isPointLight)isik++;if(!m.isMesh||m===o.g.userData.bm||m.userData.own)return;core.expandByObject(m);for(const q of [].concat(m.material)){if(q.transparent)op=Math.min(op,q.opacity);if(q.emissiveIntensity!=null&&q.emissive)em=Math.max(em,q.emissiveIntensity*(q.emissive.r+q.emissive.g+q.emissive.b)/3);}});
-                  core.getSize(S);const bm=o.g.userData.bm;const lb=o.lbl||o.label||null;
+                  core.getSize(S);const bm=o.g.userData.bm;
                   return {ad,boyut:[+S.x.toFixed(2),+S.y.toFixed(2),+S.z.toFixed(2)],hacim:+(S.x*S.y*S.z).toFixed(4),saydam:+op.toFixed(2),isima:+em.toFixed(2),isik,sutun:bm?+(bm.scale.x).toFixed(1)+'x'+(bm.geometry.parameters.height):null,
-                   etiket:lb&&lb.className?lb.className:null};})})()"""
+                   etiket:o.el?o.el.className+' '+getComputedStyle(o.el).fontSize:null};})})()"""
                 for r in ev(OLC): print('@@L69', json.dumps(r, ensure_ascii=False), flush=True)
                 print('@@L69 isik', json.dumps({'once': i0, 'sonra': ev(ISIK)}), flush=True)
+                ev("(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true;typeof modalClose==='function'&&modalClose();return true})()")
                 ev("updateCamera(0,true);camera.position.set(P.x,9,P.z+6.5);camera.lookAt(P.x,0,P.z);camera.updateMatrixWorld();drawRest628();true")
                 emit('sovalye_l69_ust', p.screenshot(type='png', timeout=90000))
                 spot('l69_oyun', P_x := ev("P.x"), ev("P.z"))
