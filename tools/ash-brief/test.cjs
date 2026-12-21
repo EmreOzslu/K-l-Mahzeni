@@ -1962,3 +1962,21 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Bırakılmayan mobil hareket girişi: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Mahzenden kasabaya dönünce yükleme ekranı kapanmıyor.',true],
+ ['Kasabaya dönünce yükleme kartı ekranda kalıyor.',true],
+ ['Şehre döndüğümde yükleme ekranı takılı kalıyor.',true],
+ ['Kasabaya dönünce yükleme kartı ekranda kalıyor mu?',false],
+ ['“Kasabaya dönünce yükleme kartı ekranda kalıyor” ifadesini not al.',false],
+ ['Kasabaya dönünce yükleme kartı ekranda kalıyor ama dokunma.',false],
+ ['Başka uygulamaya dönünce yükleme kartı kapanmıyor.',false],
+ ['Kasabaya dönünce envanter kapanmıyor.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/x/297_yukleme.js'),w,JSON.stringify([q,r.files,r.flags]));
+ assert.equal(r.files.includes('ops/cloudflare/account/loading-first-frame.mjs'),w,q);
+ if(w){assert.ok(r.tests.includes('tools/tests/loadcard297.cjs'),q);assert.equal(r.flags.changeRequested,true,q);}
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Kasabaya dönüşte takılı yükleme: 8 vaka geçti.');
