@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 15.15 TRT · Mahzen gölgesi, tek geçiş görseli ve demo afişi
+
+- **A · Mahzen gölge maskesi:** Aynı rasterı koruyan aday, 15 izole kat senaryosunda 938.640 baytı birebir eşledi. 64² örneğinde JavaScript hücre döngüsü sayısı 12.544’ten 4.096’ya indi; Node süreleri dalgalandığı için oyun/GPU kazancı olarak yorumlanmadı. Tam mahzen denenmedi; aday kaynak dala alınmadı.
+- **B · Geçiş resmi:** [6ae21b5](https://github.com/EmreOzslu/K-l-Mahzeni/commit/6ae21b564ec6fcfc60a06980859ba4b4269bf104), tek hedef arka planı isteğini ilgili bölge geçiş modülüne yönlendiriyor, envanter/harita ve ilk çizim sorununu ayırıyor. 8 yeni vaka, 100 modül ve bağımsız derleme geçti. Oyun değişmedi.
+- **C · Demo afişi:** Paketleyici beklenen afiş alanını değiştirip başlığa odağı geri verdi; 8 eksik/bozuk girdi reddedildi. Üç görsel yolu dağıtım listesinde bulundu. [CI #1033](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50793825700) yeşil; görseller tarayıcıda açılmadı ve canlıya dokunulmadı.
+
 ## 21 Aralık 14.45 TRT · Efektin geri gelmesi, Kül Kuyusu dokusu ve sesin devamı
 
 - **A · Efekt dokusu:** Oyunun Three r147 sürümü ve gerçek efekt dokusuyla izole Chromium WebGL karşılaştırması 4/4 geçti. Geçici hata sonrası tek yeniden deneme aynı doku nesnesini korudu; 20.736 RGBA baytı sağlıklı görüntüyle birebir eşleşti. Kalıcı hatada 600’ü aşan kullanıma rağmen iki istekten fazlası yapılmadı. Tam mahzen ve donanım sınanmadı; aday oyun koduna alınmadı.
