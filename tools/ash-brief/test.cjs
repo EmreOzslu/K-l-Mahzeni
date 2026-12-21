@@ -1820,3 +1820,20 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('FPS ve ganimet drop ayrımı: 6 vaka geçti.');
+
+for(const [q,w] of [
+ ['Ayarlar kapalı bölümleri de aramada bulsun.',true],
+ ['Ayarlar menüsüne arama ekle.',true],
+ ['Ayar aramasını düzelt.',true],
+ ['Ayarlar aramada kapalı bölümleri de bulsun mu?',false],
+ ['“Ayar aramasını düzelt” ifadesini not al.',false],
+ ['Ayar aramasına dokunma.',false],
+ ['Envanter aramasını düzelt.',false],
+ ['Grafik ayarını değiştir.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/arayuz/99zzzzzzzzzzzz_ux26.js'),w,JSON.stringify([q,r.files]));
+ if(w){assert.ok(r.flags.changeRequested,q);assert.ok(r.tests.includes('tools/tests/settings_ux26.cjs'),q);}
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Ayar araması için yerel sahiplik: 8 vaka geçti.');
