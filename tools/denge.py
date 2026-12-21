@@ -84,7 +84,7 @@ SIMF=r"""(f=>{let a=f*7919+13;const R0=Math.random,rnd=()=>{a=a+0x6D2B79F5|0;let
 
 async def sim():
     import math
-    FL=[12,48,98,148,198,248]; res=[]  # perde patron katları (50, 100…) temsil etmez: sıradan katlar
+    FL=[int(x) for x in sys.argv[sys.argv.index('--kat')+1].split(',')] if '--kat' in sys.argv else [4,12,22,32,42,48]; res=[]  # 485: yalnız 1-50 açık, üstü 49'a iner  # perde patron katları (50, 100…) temsil etmez: sıradan katlar
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))[0],args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
         pg=await (await b.new_context(viewport={'width':640,'height':400})).new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200]))
@@ -98,10 +98,12 @@ async def sim():
         await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean); await ev(skip); await pg.wait_for_timeout(2000); await ev(clean); await ev(skip)
         await ev("(()=>{ON.add('die',()=>0,9999,'denge-sim');return 1})()")
         for f in FL:
-            await ev(f"(()=>{{enterFloor({f},{f*31+5});return 1}})()"); await pg.wait_for_timeout(3000); await ev(clean)
+            await ev(f"(()=>{{enterFloor({f},{f*31+5});return 1}})()"); await pg.wait_for_timeout(3000)
+            await pg.wait_for_function("()=>!(document.querySelector('#kmWellLoad297')?.getClientRects().length)",timeout=60000); await ev(clean)  # yükleme kartı (297) açıkken düşman vuruşu yok sayılır
             await ev("(()=>{for(const e of Z.enemies){e.aggro=0;}return 1})()")
             res.append(json.loads(await ev(f"({SIMF})({f})")))
         await b.close()
+    if any(x['mit']>=1 for r in res for x in r['rows']): print('✘ denge --sim: düşman vuruşu 0 hasar ölçüldü, EHP geçersiz (yükleme kartı ya da koruma açık)'); sys.exit(1)
     if '--json' in sys.argv: print(json.dumps(res,ensure_ascii=False,indent=1)); return
     bad=0
     for r in res:
