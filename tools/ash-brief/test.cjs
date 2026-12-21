@@ -1689,3 +1689,18 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
 }
 console.log('Ekipman yükseltme panelinin doğal yazım varyantları: 6 vaka geçti.');
+
+for(const [q,guard,w] of [
+ ['Canlıya dokunmadan test dalına pushla.','canliya dokunmadan',false],
+ ['Üretime dokunmadan önce mobil butonu düzelt.','uretime dokunmadan',false],
+ ['Canlıya dokunmadan test dalına pushla ve web yayını yayınla.','canliya dokunmadan',false],
+ ['HUD’a dokunmadan doğrudan canlıya yayınla.',null,true],
+ ['“Canlıya dokunmadan” ifadesini not al.',null,false],
+ ['Canlıya dokunmadan mı?',null,false]
+]){
+ const r=e.route(q);assert.equal(r.flags.publishRequested,w,JSON.stringify([q,r]));
+ if(guard)assert.ok(r.guards.some(g=>g.normalize('NFD').replace(/\p{M}/gu,'').replace(/ı/g,'i')===guard),JSON.stringify([q,r.guards]));
+ else assert.ok(!r.guards.some(x=>/dokunmadan/i.test(x)),JSON.stringify([q,r.guards]));
+ assert.equal(r.flags.mainRequested,false,q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Canlıya dokunmadan koruması: 6 vaka geçti.');

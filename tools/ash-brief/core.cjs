@@ -58,7 +58,7 @@ const AshBrief = (() => {
  const noLive=/\b(?:canliya|uretime|dagitima|yayina|prod|production|web) (?:\w+ ){0,3}(?:yay(?:in|im)lama(?:yin|yalim)?|deploy etme(?:yin|yelim)?|alma(?:yin|yalim)?|cik(?:ma(?:yin|yalim)?|arma(?:yin|yalim)?)|gonderme(?:yin|yelim)?|tasima(?:yin|yalim)?|gecirme(?:yin|yelim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$|(?:^| )yay(?:in|im)lama(?:yin|yalim)?(?: (?:lutfen|sakin|simdilik)){0,2}$|\b(?:yayin|deploy) (?:yapma(?:yin|yalim)?|acma(?:yin|yalim)?)(?: (?:lutfen|sakin|simdilik)){0,2}$/;
  const noMain=/\b(?:alinmasin|birlestirilmesin|gonderilmesin|pushlanmasin|pushlama|birlestirme|gonderme|yayinlama|alma|gecme|dokunma|degistirme)(?:yin|yalim|yelim)?(?: (?:lutfen|sakin|simdilik)){0,2}$/;
  const inlineMain=/\b(?:main(?: e)?|ana dal(?:a|da|i)?) (?:dokunmadan|degistirmeden|pushlamadan|birlestirmeden|almadan)\b/g;
- const inlineLive=/\b(?:canliya|uretime|prod(?:uction)?|dagitima) (?:almadan|yayinlamadan|cikmadan|cikarmadan|gondermeden|gecirmeden|deploy etmeden)\b/g;
+ const inlineLive=/\b(?:canliya|uretime|prod(?:uction)?|dagitima) (?:almadan|yayinlamadan|cikmadan|cikarmadan|gondermeden|gecirmeden|deploy etmeden|dokunmadan(?! (?:mi|mu)\b))\b/g;
  const inlineGuards=p=>[...p.matchAll(inlineMain),...p.matchAll(inlineLive)].map(x=>x[0]);
  const stripInline=p=>p.replace(inlineMain,' ').replace(inlineLive,' ').trim().replace(/ {2,}/g,' ');
  // Size words such as "küçültme" are also nouns; only a clause-ending
