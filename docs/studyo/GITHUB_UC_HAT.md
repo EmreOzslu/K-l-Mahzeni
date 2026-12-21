@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 15.45 TRT · Gölge maskesi, mobil kamera ve demo dövüş paketi
+
+- **A · Gölge maskesi:** Chromium 136 ile Canvas2D’de 15 senaryo, 938.640 bayt birebir aynı; izole WebGL2’de üç ölçekte 45 karşılaştırma, 3.456.000 görüntü baytı birebir aynı. SwiftShader ve ayrı test sahnesi kullanıldı; oyun içi FPS ölçülmedi. Kaynak dal değişmedi.
+- **B · Mobil kamera:** [09edf99](https://github.com/EmreOzslu/K-l-Mahzeni/commit/09edf990226d449fcdd371430dcce2d2929b7166), mobil oyun kamerası yakınlaştırma ve açı taleplerini ilgili kamera modülüne yönlendiriyor. Portre, ara sahne, masaüstü ve yalnızca soru olan istekler ayrılıyor. 8 odak testi, 100 modül ve bağımsız derleme geçti. Oyun kamerası değişmedi.
+- **C · Açık demo dövüş paketi:** Yedi bölüm doğru sırada eklendi, yedi hatalı girdi reddedildi. Sentetik dosyalarla paketleyici sınandı, gerçek oyun animasyonu değil. [CI #1034](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50798655297) geçti. Canlıya dokunulmadı.
+
 ## 21 Aralık 15.15 TRT · Mahzen gölgesi, tek geçiş görseli ve demo afişi
 
 - **A · Mahzen gölge maskesi:** Aynı rasterı koruyan aday, 15 izole kat senaryosunda 938.640 baytı birebir eşledi. 64² örneğinde JavaScript hücre döngüsü sayısı 12.544’ten 4.096’ya indi; Node süreleri dalgalandığı için oyun/GPU kazancı olarak yorumlanmadı. Tam mahzen denenmedi; aday kaynak dala alınmadı.
