@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 08.45 TRT · Yuka kabul denetimi, eşya kıyası ve beta bağlantıları
+
+- **A · Yuka:** [e8124c3](https://github.com/EmreOzslu/K-l-Mahzeni/commit/e8124c300cb6f6dba0238a3b8a91a87da6223b53) geçerli senaryoyu kabul ediyor; dört geçersiz rota test girdisi artık standart ve optimize Python’da reddediliyor. Yalnız test aracının kontrolü değişti; oyun rotası ve tarayıcı performansı değişmedi, tam oyun senaryosu yeniden koşulmadı.
+- **B · Ash Brief:** [f5110d6](https://github.com/EmreOzslu/K-l-Mahzeni/commit/f5110d67416273a366bd76564430bcdfd62e3d08) “Eşya kıyasını sadeleştir” isteğini gerçek kıyas dosyasına ve önizleme testine yönlendiriyor. Sekiz yeni vaka, 100 modül ve bağımsız paket derlemesi geçti; market ve ganimet istekleri ayrı. Oyundaki kıyas paneli değişmedi.
+- **C · Belgeler:** [CI #1014](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50734086391) yeşil. İki README de sürüm belgesindeki Cloudflare beta girişini ve daha aşağıda aynı başlıkla eski Sites beta adresini taşıyor. Yerel link denetimi bunu yakalamıyor. Eski son CTA'lar doğrulanmadı/değiştirilmedi; ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 08.15 TRT · GLB ölçüm sınırı, Rekabet sayfası ve Android test maliyeti
 
 - **A · Model denetimi:** [c2d2b18](https://github.com/EmreOzslu/K-l-Mahzeni/commit/c2d2b189f941e7eea6ac4ac34c8367cd3fb99b6d) yerel rig denetiminin GLB ikili parçası dışında kalan baytları saymamasını sağlıyor. Geçerli örneğin sonucu aynı; artıklı örnek 12 yerine beyan edilen 8 bayt, hizasız ve aşan uzunluk reddedildi. Oyun içi yükleyici veya varlıklar değişmedi; tam oyun testi yapılmadı.
