@@ -431,6 +431,18 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     ev("typeof hud==='function'&&hud();true"); p.wait_for_timeout(300)
                     print('@@Y53 ctx', ad, json.dumps(ev(CTX), ensure_ascii=False), flush=True)
                     spot('y53_' + ad + '_yakin', x, z, 3.1416)
+                if ev("!!(window.__s628&&__s628.isik)"):
+                    print('@@Y53 durum', json.dumps(ev("__s628.isik()")), flush=True)
+                    ev("SET.s628isik=false;true"); p.wait_for_timeout(600)
+                    print('@@Y53 durum_kapali', json.dumps(ev("__s628.isik()")), flush=True)
+                    for ad, x, z in POI:
+                        if ad in ('bonus_g', 'kemer_gate', 'bekci_h'): ust(ad + '_kapali', x, z)
+                    for ad, (x, z) in (('cikis', (35.5, 5.6)), ('sunak', (12.5, 32.9))):
+                        ev(f"P.x={x};P.z={z};P.face=Math.PI;true"); p.wait_for_timeout(900)
+                        print('@@Y53 ctx_kapali', ad, json.dumps(ev(CTX), ensure_ascii=False), flush=True)
+                        spot('y53_' + ad + '_yakin_kapali', x, z, 3.1416)
+                    ev("SET.s628isik=true;true"); p.wait_for_timeout(600)
+                    print('@@Y53 durum_geri', json.dumps(ev("__s628.isik()")), flush=True)
             if ONLY and 'm' in ONLY.split(',') and (cls == 'cadi' or 'M' in ONLY.split(',')):  # P064 taban: başlık/saç, hayalet miğfer, kafa taşması
                 M64 = """(ad=>{const r=P.rig,K=r&&r.kg170;if(!K)return {ad,yok:'K'};eq170(r,K);K.s.updateMatrixWorld(true);r.root.updateMatrixWorld(true);
                   const vis=o=>{let q=o;while(q){if(!q.visible)return false;q=q.parent;}return o.layers.mask!==0;};
