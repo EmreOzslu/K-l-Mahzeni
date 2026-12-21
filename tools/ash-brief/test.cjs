@@ -1786,3 +1786,21 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Haftalık rekabet ve kademe ortak ekranı: 7 vaka geçti.');
+
+for(const [q,w] of [
+ ['Eşya kıyasını sadeleştir.',true],
+ ['Ekipman karşılaştırma panelini düzelt.',true],
+ ['Yüzük karşılaştırmasını iyileştir.',true],
+ ['Eşya kıyasını sadeleştirmek gerekli mi?',false],
+ ['Eşya karşılaştırmasını değiştirme.',false],
+ ['“Eşya kıyasını sadeleştir” ifadesini not al.',false],
+ ['Pazar eşya kıyasını sadeleştir.',false],
+ ['Eşya düşme oranlarını düzelt.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('ops/cloudflare/account/gear-compare.mjs'),w,JSON.stringify([q,r.files]));
+ assert.equal(r.tests.includes('ops/cloudflare/account/gear-compare-checks.mjs'),w,JSON.stringify([q,r.tests]));
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Envanter eşya karşılaştırma sahipliği: 8 vaka geçti.');
