@@ -1944,3 +1944,21 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Kuşanılan eşyanın görsel ayrımı: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Oyuna dönünce joystick basılı kalıyor.',true],
+ ['Mobilde yön tuşu elim kalkınca takılı kalıyor.',true],
+ ['Joystiği bıraktığımda joystick takılı kalıyor, düzelt.',true],
+ ['Joystick basılı kalıyor mu?',false],
+ ['“Joystick basılı kalıyor” ifadesini not al.',false],
+ ['Joystick basılı kalıyor ama dokunma.',false],
+ ['Masaüstünde yön tuşu takılı kalıyor.',false],
+ ['Kapı takılı kalıyor.',false]
+]){
+ const r=e.route(q);
+ if(w){assert.ok(r.files.includes('src/js/arayuz/79_input.js'),JSON.stringify([q,r.files]));assert.ok(r.tests.includes('tools/tests/mobile_touch_qa.py'),q);assert.equal(r.flags.changeRequested,true,q);}
+ else assert.ok(!r.files.includes('src/js/arayuz/79_input.js'),JSON.stringify([q,r.files]));
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Bırakılmayan mobil hareket girişi: 8 vaka geçti.');
