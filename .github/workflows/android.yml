@@ -70,7 +70,12 @@ jobs:
           rm -rf -- "$target"
           mv -- "$stage" "$target"
       - name: Derle
-        run: gradle -p android assembleRelease --no-daemon --stacktrace
+        run: |
+          set -euo pipefail
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          rm -f -- "$apk"
+          gradle -p android assembleRelease --no-daemon --stacktrace
+          test -s "$apk"
       - name: APK içeriğini yayın öncesi doğrula
         run: python3 tools/tests/android_apk_assets.py --self-test android/app/build/outputs/apk/release/app-release.apk
       - name: Yayınla
