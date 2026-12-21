@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 14.15 TRT · Efekt kurtarma, tehlike işaretleri ve ilk etkileşimde ses
+
+- **A · Efekt kurtarma:** `7eb376a` tabanında izole oyun modülü denemesinde, ilk yüklemesi başarısız doku yalnızca bir kez tekrar istendi. Geçici hata toparlandı; kalıcı hata 300 çağrıda yeniden istek yağdırmadı. Sağlıklı yükleme ve efektler kapalıyken davranış değişmedi (4/4). Tarayıcıda gerçek doku çizimi sınanmadı; aday oyun dalına alınmadı.
+- **B · Tehlike işareti:** [6b2f731](https://github.com/EmreOzslu/K-l-Mahzeni/commit/6b2f731a570d8208a22ccb481bae0f96280bfbd2), okunmayan zemin saldırı halkası ve kontrast taleplerini kaynak efekt modülüne yönlendiriyor. 8 yeni vaka, 100 modül ve bağımsız derleme geçti. Grafik ve hasar değişmedi; oyun sahnesi çalıştırılmadı.
+- **C · Demo sesi:** `a9d27ae` tabanında çevrimdışı Chromium ses düzeneği, sentetik olayda sessiz kaldı; gerçek masaüstü tıklaması ve mobil dokunma emülasyonu sesi açtı. Sesi kapatıp açma her iki profilde geçti. [CI #1031](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50783645303) yeşil. Tam oyun müziği, iOS, fiziksel cihaz ve canlı sürüm sınanmadı.
+
 ## 21 Aralık 13.45 TRT · Efekt dokusu, kasabaya dönüş ve demo sesi
 
 - **A · Efekt dokuları:** Kaynak izolasyonunda 26 doku birer kez istendi; 250 ek çağrı önbelleği kullandı. Yükleme hatası simüle edildiğinde tamamlanmamış doku oturum boyunca yeniden denenmedi. Gerçek ağ hatası, tarayıcı süresi veya FPS ölçülmedi. Oyun kodu değiştirilmedi; sonraki uygun adım tek sınırlı yeniden deneme veya görünür yedek efekt.
