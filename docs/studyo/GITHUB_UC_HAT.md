@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 04.45 TRT · Girdi ölçümü, Mahzen Seç ve APK hazırlığı
+
+- **A · Ölçüm eşlemesi:** [477616d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/477616dcf23752a5ca4583a390011160c64cd554) 500 ms’yi aşmış girdileri ölçüm kuyruğundan çıkarıyor. Kaydedilen eski 810 ms dokunma yerine doğru 10 ms klavye girdisi bulundu; sınır, taze ve boş kuyruk vakaları geçti. Oyunun girdi işleyişi ve fiziksel FPS değişimi ölçülmedi.
+- **B · Ash Brief:** [ce8018d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ce8018d5ec20b296dacbc79413e14af98a018709) “Mahzen seç yazıları okunmuyor” ve Kül Kuyusu paneli yazı hatasını ilgili okunabilirlik aracı ve mobil teste bağlıyor. Açılmayan paneli, fiziksel kuyuyu ve alıntı/soruları ayrı tutuyor. Sekiz yeni vaka ve 100 modül paketi geçti; arayüz kodu değişmedi.
+- **C · APK hazırlığı:** [1d0904e](https://github.com/EmreOzslu/K-l-Mahzeni/commit/1d0904efef60405b187e8724524272d264efe162) yeni APK yayına kopyalanamazsa, boşsa veya hedef dosya yerine dizinse mevcut sürüme dokunmadan duruyor. Dört yerel Bash senaryosu geçti; gerçek yayın çalıştırılmadı. Ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 04.15 TRT · Uzun ölçüm, sonuç panelleri ve APK tazeliği
 
 - **A · Bellek ölçümü:** [231ea5b](https://github.com/EmreOzslu/K-l-Mahzeni/commit/231ea5b9b3f5e385fede3745106836a2246ce618) örnek dizisi yerine dört sayaç tutuyor. 0, 1, 1.200 ve 250.000 örnekte sayaç sonuçları eskiyle eşleşti. Fiziksel cihaz ve FPS ölçülmedi. Sırada uzun tarayıcı oturumunda iz bütçesini doğrulamak var.
