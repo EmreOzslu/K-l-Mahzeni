@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 10.45 TRT · Dokunma ölçümü, ince ikon ve güvenli sürüm bildirimi
+
+- **A · Dokunma ölçümü:** [ffa470d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ffa470d99873471d7e864bab9b95dd2debdcf95e) iptal edilen dokunuşu veya pencere odak kaybı öncesindeki girdiyi sonraki beceriyle eşleştirmiyor. Beş sentetik olay dizisi ve sekiz mevcut regresyon geçti. Oyun girdisi ve gerçek cihaz ölçümü değişmedi.
+- **B · Ash Brief:** [bdfa8d9](https://github.com/EmreOzslu/K-l-Mahzeni/commit/bdfa8d97d4df2756facb543a2d8f06c23a45c8bb) mobil ikon küçültme isteğini doğru CSS dosyasına yönlendiriyor, dokunma alanını koruyor. Sekiz karşılaştırmalı vaka, 100 modül ve ayrı derleme geçti. Oyun HUD’u değişmedi.
+- **C · Sürüm bildirimi:** Tam sürüm betiğinin sekiz çevrimdışı senaryosu geçti: daha yeni geçerli yanıtta uyarı, görünmeyen sekmede istek yok, bozuk yanıtta uyarı yok; güvenli durumda yeniden yükleme yalnız açık tıklamayla. [CI #1022](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50749924128) ayrıca geçti. Canlı veya fiziksel cihaz denemesi değil; ana dala dokunulmadı.
+
 ## 21 Aralık 10.15 TRT · Kare atfı, envanter pozu ve çevrimdışı paket kontrolü
 
 - **A · Ölçüm:** [7b8f973](https://github.com/EmreOzslu/K-l-Mahzeni/commit/7b8f9738bc9bb00ce64e6dd3be31f9c9887a92bc) bir kareyi çizim yapılmayan ara aşamaya yanlış yazmıyor. 32 ms kontrollü örnekte boş aşama boş kaldı; sekiz regresyon ve diğer verilerle CSV eşliği geçti. Oyun FPS’i ölçülmedi.
