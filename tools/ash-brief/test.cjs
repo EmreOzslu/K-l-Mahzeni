@@ -1872,3 +1872,21 @@ for(const [q,w,guard] of [
  assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Mobil ikon ölçeği ve dokunma alanı: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['İlk 5 Mahzenden sonra kontrol noktası seçimi olsun.',true],
+ ['Kül Kuyusu checkpoint menüsü olsun.',true],
+ ['Mahzende kontrol noktası seçimini düzelt.',true],
+ ['Mahzende kontrol noktası seçimi olsun mu?',false],
+ ['“Mahzende kontrol noktası seçimi olsun” cümlesini not al.',false],
+ ['Mahzende kontrol noktası seçimini değiştirme.',false],
+ ['Mahzende kontrol noktası kayıtlarını sıfırlama.',false],
+ ['Mahzende kontrol noktası seçimini kilitle.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/x/626_ash_well_route.js'),w,JSON.stringify([q,r.files]));
+ if(w){assert.equal(r.flags.changeRequested,true,q);assert.ok(r.tests.includes('tools/tests/game_checkpoint470.py'),q);}
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Mahzen kontrol noktası seçimi: 8 vaka geçti.');
