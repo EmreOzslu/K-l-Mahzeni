@@ -1704,3 +1704,18 @@ for(const [q,guard,w] of [
  assert.equal(r.flags.mainRequested,false,q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Canlıya dokunmadan koruması: 6 vaka geçti.');
+
+for(const [q,w] of [
+ ['Kül Mahzeni için adım sesleri güncellemesi yap.',true],
+ ['Mahzenlerde adım seslerini güncelle.',true],
+ ['Yürüme seslerinin ses düzeyini düzelt.',true],
+ ['Kül Mahzeni için adım sesi güncellemesi yap.',true],
+ ['Mahzenlerde ortam seslerini güncelle.',false],
+ ['Arka plandan dönünce müzik kesiliyor, düzelt.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/x/629_mahzen_adim.js'),w,JSON.stringify([q,r.files]));
+ assert.equal(r.tests.includes('tools/tests/mahzen_adim629.cjs'),w,JSON.stringify([q,r.tests]));
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Adım sesleri çoğul yönlendirmesi: 6 vaka geçti.');
