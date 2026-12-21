@@ -34,7 +34,10 @@ for name in rows:
  else: assert name!='demo/index.html'
  source=root/name
  assert not source.is_symlink() and source.is_file() and source.resolve().is_relative_to(root.resolve()),name
- assert source.stat().st_size<=25*1024*1024,name
+ size=source.stat().st_size
+ if size == 0:
+  raise ValueError(f'{kind}: reviewed release input is empty: {name}')
+ assert size<=25*1024*1024,name
  copies.append((name,source))
 # Render generated files off to the side. A failed transform must not leave
 # an output path that appears ready or blocks a corrected retry.
