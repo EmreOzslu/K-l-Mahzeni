@@ -29,7 +29,9 @@ def schemas(root):
     result = {}
     for n, binding in [('548','manifest'),('550','manifest'),('552','m'),('556','album')]:
         a = manifest(mods[n], binding)
-        assert a['version'] == 1, (n, 'version')
+        version = a.get('version')
+        if type(version) is not int or version != 1:
+            raise ValueError(f'Unsupported atlas manifest version ({n}): {version!r}')
         v = a['icons'].items() if 'icons' in a else (
             (f'{group}/{i}', v) for group, variants in a['groups'].items() for i,v in enumerate(variants)
         )
