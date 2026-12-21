@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 08.15 TRT · GLB ölçüm sınırı, Rekabet sayfası ve Android test maliyeti
+
+- **A · Model denetimi:** [c2d2b18](https://github.com/EmreOzslu/K-l-Mahzeni/commit/c2d2b189f941e7eea6ac4ac34c8367cd3fb99b6d) yerel rig denetiminin GLB ikili parçası dışında kalan baytları saymamasını sağlıyor. Geçerli örneğin sonucu aynı; artıklı örnek 12 yerine beyan edilen 8 bayt, hizasız ve aşan uzunluk reddedildi. Oyun içi yükleyici veya varlıklar değişmedi; tam oyun testi yapılmadı.
+- **B · Ash Brief:** [974d85d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/974d85d4ec95a2a6910ebdd7923fa8bf87bd0731) “Kademe ve haftalık rekabet aynı sayfada dursun” talebini ilgili arayüz ve mobil QA'ya yönlendiriyor. Yedi yeni vaka, 100 modül ve ayrı paket derlemesi geçti; oyundaki panel yerleşimi değişmedi.
+- **C · CI:** [#1011](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50730556116) geçti fakat Android testlerini çalıştırmadı. Önceki 42 yerel testin girdileri bu sürümle eşleşiyor; sıfır gerçek anahtar, ağ ve Gradle gerektiren yaklaşık 1,8 sn. kapsam. Olası sonraki adım yalnız çevrimdışı denetim ve Android YAML'ını da izleme; iş akışı, main ve canlı sürüm değişmedi.
+
 ## 21 Aralık 07.45 TRT · Ses ölçümü, açık Mahzen kuralı ve Android CI kapsamı
 
 - **A · Ölçüm:** [614ab1c](https://github.com/EmreOzslu/K-l-Mahzeni/commit/614ab1ce4124fafde8eccd711de616db912dcb67) eski oturumdan tamamlanan ses çözümlemelerini yeni profil oturumuna yazmıyor. V8 senaryosunda hatalı üç tamamlanma ve bir bekleyen kaydı yerine bir ve sıfır elde edildi; yerel ses geri çağrılarının davranışı korundu. Fiziksel ses ve FPS ölçülmedi.
