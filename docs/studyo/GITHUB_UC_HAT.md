@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 04.15 TRT · Uzun ölçüm, sonuç panelleri ve APK tazeliği
+
+- **A · Bellek ölçümü:** [231ea5b](https://github.com/EmreOzslu/K-l-Mahzeni/commit/231ea5b9b3f5e385fede3745106836a2246ce618) örnek dizisi yerine dört sayaç tutuyor. 0, 1, 1.200 ve 250.000 örnekte sayaç sonuçları eskiyle eşleşti. Fiziksel cihaz ve FPS ölçülmedi. Sırada uzun tarayıcı oturumunda iz bütçesini doğrulamak var.
+- **B · Ash Brief:** [33c5b64](https://github.com/EmreOzslu/K-l-Mahzeni/commit/33c5b64ba8cec17d2da5d31f4425109a556ca664) Mahzen Karnesi, Boss Düştü ve Sefer Özeti panellerini kaldırma veya otomatik açmama isteklerini HUD planına yönlendiriyor; boss silme, salt soru, alıntı ve kayıt koruma davranışları değişmedi. On yeni vaka ve 100 modüllük paket geçti. Oyun arayüzü değişmedi.
+- **C · Android APK:** [56a8d57](https://github.com/EmreOzslu/K-l-Mahzeni/commit/56a8d57efe230a33aef33da6042f5efb980e7e30) eski Gradle APK’sını temizliyor; taze ve boş olmayan APK çıkmazsa doğrulama/yayın duruyor. Dört yerel sahte Gradle koşulu geçti. Gerçek imzalı derleme veya yayın yok. Ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 03.45 TRT · Profil kuyruğu, kayıt niyeti ve Play paketi
 
 - **A · GPU ölçümü:** [126a075](https://github.com/EmreOzslu/K-l-Mahzeni/commit/126a0752746d3a0af0d77ba62456862de1d72b7a) yanıt gecikince 48 sorgu sınırında kalıyor. Kontrollü WebGL sarmalayıcı testinde 120 çizim korunarak 72 ölçüm ayrı atlandı; kuyruk boşalınca ölçüm döndü. Cihaz FPS’i ölçülmedi.
