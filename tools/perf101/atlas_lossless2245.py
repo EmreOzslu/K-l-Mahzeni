@@ -24,7 +24,7 @@ def manifest(src, name):
     return json.JSONDecoder(object_pairs_hook=strict_object).raw_decode(src[match.end():])[0]
 
 def schemas(root):
-    mods = {n:next((root/'src/js/x').glob(n+'_*.js')).read_text()
+    mods = {n:next((root/'src/js/x').glob(n+'_*.js')).read_text(encoding='utf-8')
             for n in ('548','550','552','554','556')}
     result = {}
     for n, binding in [('548','manifest'),('550','manifest'),('552','m'),('556','album')]:
@@ -45,7 +45,7 @@ def schemas(root):
 
 def audit(root, encode=False):
     declarations=schemas(root)
-    route_sets={k:set((root/f'ops/cloudflare/{k}.assets').read_text().splitlines()) for k in ('demo','beta')}
+    route_sets={k:set((root/f'ops/cloudflare/{k}.assets').read_text(encoding='utf-8').splitlines()) for k in ('demo','beta')}
     files={}
     errors=[]
     notices={}
