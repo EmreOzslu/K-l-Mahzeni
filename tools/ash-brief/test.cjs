@@ -2130,3 +2130,44 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Kül Kuyusu dünya yön tabelası: 8 vaka geçti.');
+
+for(const [q,w] of [
+ [
+  "Mini haritadaki portal işaretini daha belirgin yap.",
+  true
+ ],
+ [
+  "Minimapta portal işaretinin kontrastını artır.",
+  true
+ ],
+ [
+  "Mini haritadaki portal işaretini düzelt, dünyadaki işaretçiye dokunma.",
+  true
+ ],
+ [
+  "Mini haritadaki portal işaretini düzeltmek gerekir mi?",
+  false
+ ],
+ [
+  "“Mini haritadaki portal işaretini düzelt” ifadesini not al.",
+  false
+ ],
+ [
+  "Mini haritadaki portal işaretine dokunma.",
+  false
+ ],
+ [
+  "Dünyadaki portal işaretini düzelt.",
+  false
+ ],
+ [
+  "Mini haritadaki portal kilidini düzelt.",
+  false
+ ]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/arayuz/09b_hud.js'),w,JSON.stringify([q,r.files]));
+ if(w){assert.equal(r.flags.changeRequested,true,q);assert.ok(r.tests.includes('tools/tests/minimap_qa.cjs'),q);assert.ok(!r.files.includes('src/js/x/220_kuyu_isaret.js'),q);}
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Mini harita portal işareti: 8 vaka geçti.');
