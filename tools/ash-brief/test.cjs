@@ -1804,3 +1804,19 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Envanter eşya karşılaştırma sahipliği: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Mahzenlerde +20 FPS ve 0 drop.',false],
+ ['FPS drop oluyor, ölç ve raporla.',false],
+ ['FPS dropu 0’a insin.',false],
+ ['Sarı drop oranı yüzde otuz olsun.',true],
+ ['FPS drop oluyor; efsanevi drop oranını da raporla.',true],
+ ['20 FPS hedefle ve eşya drop oranını raporla.',true]
+]){
+ const r=e.route(q);
+ assert.equal(has(r,'37'),w,JSON.stringify([q,r.matched,r.files]));
+ if(/FPS/.test(q))assert.ok(has(r,'51'),q);
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('FPS ve ganimet drop ayrımı: 6 vaka geçti.');
