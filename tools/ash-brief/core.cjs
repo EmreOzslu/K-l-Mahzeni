@@ -283,7 +283,8 @@ const AshBrief = (() => {
    const audioResumeRequested=safeWrites.some(p=>/\b(?:ses(?:i|ler)?|muzik)\b/.test(p)&&/\b(?:sekme\w*|arka plan\w*|asagiya alip)\b/.test(p)&&/\b(?:gidiyor|kesiliyor|gelmiyor|donmuyor|kayboluyor)\b/.test(p)&&activeEdit.test(p)&&!query.test(p));
    const ashLoadLayoutRequested=safeWrites.some(ashLoadEdit);
    const floorPickerClarity=p=>/\b(?:kademe secimi|mahzen secimi)\b/.test(p)&&/\b(?:daha )?(?:belirgin|okunakli|okunur) olmali$/.test(p)&&!/\b(?:mi|mu|zorluk|odul|kilit)\b/.test(p);
-   const wantsEdit=p=>ashLoadAppearance(p)?ashLoadEdit(p):activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||resultOverlayEdit(p)||inventoryPortraitEdit(p)||wellFloorEdit(p)||floorPickerClarity(p)||stepCadenceEdit(p)||attackResPolicy(p)||enemyArtEdit(p)||((restoreBehavior.test(p)||restoreGamePresentation(p))&&!discussing.test(p));
+   const weeklyFloorLayout=p=>/\bkademe(?: secimi)?\b/.test(p)&&/\bhaftalik rekabet\b/.test(p)&&/\b(?:ayni|tek) (?:sayfada|ekranda|panelde) (?:dursun|olsun|yer alsin)$/.test(p)&&!query.test(p);
+   const wantsEdit=p=>ashLoadAppearance(p)?ashLoadEdit(p):activeEdit.test(editText(p))||politeEdit.test(editText(p))||overflowEdit.test(p)||comboOverlayEdit(p)||resultOverlayEdit(p)||inventoryPortraitEdit(p)||wellFloorEdit(p)||floorPickerClarity(p)||weeklyFloorLayout(p)||stepCadenceEdit(p)||attackResPolicy(p)||enemyArtEdit(p)||((restoreBehavior.test(p)||restoreGamePresentation(p))&&!discussing.test(p));
    // Readiness requests are implementation even when phrased as desired behavior.
    const loadCard=p=>/\b(?:loading|yukleme (?:ekran\w*|kart\w*|panel\w*))\b/.test(p);
    const waitsForRegion=p=>/\b(?:bolgeyi (?:gercekten )?yuklesin|(?:bolge yuklenene|ilk kare (?:cizilene|gorunene|hazir olana)) kadar (?:kapanmasin|kalsin|gorunsun))\b/.test(p)&&!/\b(?:mi|mu|midir|mudur)\b/.test(p);
@@ -354,7 +355,7 @@ const AshBrief = (() => {
    const classPagerPaths=classPagerLayoutRequested?['src/css/99_zz192_sunum.css','src/css/99_zz213_esik.css','src/js/x/210_sunum.js']:[];
    const ashLoadPaths=ashLoadLayoutRequested?['src/js/x/609_social_top.js','src/css/522_slop_gelistirme.css']:[];
    const resultOverlayRequested=safeWrites.some(resultOverlayEdit);
-   const clarityRequested=safeWrites.some(floorPickerClarity);
+   const clarityRequested=safeWrites.some(p=>floorPickerClarity(p)||weeklyFloorLayout(p));
    const knightRunRequested=safeWrites.some(p=>/\b(?:kul )?sovalye(?:si|sinin|sinde|sine)?\b/.test(p)&&/\b(?:kosu|kosus|kosma) animasyon\w*\b/.test(p)&&activeEdit.test(p)&&!query.test(p)&&!/\b(?:kademe|hiz carpani|yuruyus)\b/.test(p));
    const priorities=[...files,...(knightRunRequested?['src/js/x/379_sovalye_tam_kosu.js']:[]),...(clarityRequested?['src/js/x/626_ash_well_route.js']:[]),...(resultOverlayRequested?['src/js/arayuz']:[]),...(inventoryDismissRequested?['src/js/arayuz/99zzzzz_inv14.js']:[]),...(clearOverflow?['src/css']:[]),...(equippedVisualRequested?['ops/cloudflare/account/gear-slot-visuals.mjs','src/js/x/170_sovalye.js']:[]),...(wellFloorRequested?['ops/cloudflare/account/readable-well-floors.mjs']:[]),...(audioResumeRequested?['ops/cloudflare/account/audio-wake.js']:[]),...ashLoadPaths,...classFooterPaths,...classPagerPaths,...gearToastPaths,...enemyPanelPaths,...(enemyVisibilityRequested?['src/js/x/635_bestiyar_modelleri.js']:[]),...routes.filter(m=>(!classFooterLayoutRequested&&!clearOverflow)||m.path!=='src/js/arayuz/79_input.js'||safeWrites.some(p=>/\b(?:kombat|temel saldiri|klavye|hitbox|gamepad|tus atamasi|dokunma alani)\b/.test(p))).map(m=>m.path)];
    const selected=uniq(priorities).filter(exists).slice(0,6);

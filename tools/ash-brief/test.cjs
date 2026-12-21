@@ -1771,3 +1771,18 @@ for(const [q,w,edit] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('İlk iki Mahzen erişim koruması: 7 vaka geçti.');
+
+for(const [q,w] of [
+ ['Kademe ve haftalık rekabet aynı sayfada dursun.',true],
+ ['Haftalık rekabet ve kademe seçimi tek ekranda olsun.',true],
+ ['Kademe ile haftalık rekabet aynı panelde yer alsın.',true],
+ ['Kademe ve haftalık rekabet aynı sayfada dursun mu?',false],
+ ['“Kademe ve haftalık rekabet aynı sayfada dursun” ifadesini not al.',false],
+ ['Haftalık rekabet ödülleri aynı sayfada dursun.',false],
+ ['Kademe ve haftalık rekabet aynı sayfada kalmasın.',false]
+]){
+ const r=e.route(q);assert.equal(r.flags.changeRequested,w,q);
+ if(w){assert.equal(r.files[0],'src/js/x/626_ash_well_route.js',q);assert.ok(r.tests.includes('tools/tests/mobile_touch_qa.py'),q);}
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Haftalık rekabet ve kademe ortak ekranı: 7 vaka geçti.');
