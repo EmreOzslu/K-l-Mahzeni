@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 13.15 TRT · PNG denemesi, mobil yön bırakma ve APK sürüm kontrolü
+
+- **A · Aldis portresi:** 144 × 176 PNG'nin en küçük kayıpsız adayı 47.840 bayttan 49.836 bayta çıktı (%4,2 büyüme). RGBA aynı kaldı; daha büyük aday elendi ve oyun dosyası değişmedi.
+- **B · AshBrief:** [84cfdf8](https://github.com/EmreOzslu/K-l-Mahzeni/commit/84cfdf83820294324ae589102e4cc4615a46565a) mobilden parmak kaldırıldıktan sonra hareketin sürmesi taleplerini mevcut giriş modülüne ve ilgili test tanımına yönlendiriyor. Sekiz vaka, 100 modül ve ayrı derleme geçti. Oyun kontrol kodu değiştirilmedi; gerçek mobil giriş testi çalıştırılmadı.
+- **C · Android sürüm sırası:** Yerel taslak, iki paket metadata metnini karşılaştıran sekiz sentetik testten geçti. Daha büyük sürüm kodu kabul edildi; eşit, eski, başka paket kimliği ve geçersiz veriler reddedildi. `aapt2` yoktu: gerçek APK, imza veya cihaz yükseltmesi sınanmadı. Kontrol yayın akışına eklenmedi; ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 12.45 TRT · Portre kontrolü, kuşanılan eşya ve Android yükseltme
 
 - **A · Portre:** Yerel Chromium 136 karşılaştırmasında WebP adayı alfa kanalını korudu ancak renk pikselleri birebir eşleşmedi. 144 × 176 saydam örnekte 25.344 pikselin 133'ü farklıydı; opak zeminlerde kanal başına en çok 1 fark ölçüldü. Oyun arayüzü sınanmadı, aday pakete alınmadı.
