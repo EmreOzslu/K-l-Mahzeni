@@ -308,19 +308,16 @@ if(typeof eq170==='function'&&typeof KMHELM540!=='undefined'){const e0=eq170;eq1
  window.__s628.baslik=()=>({acik:on628('baslik'),secim:P&&P.eq&&P.eq.helm?KMHELM540.currentId(P.eq.helm):null,bizim:!!(P&&P.eq&&P.eq.helm&&BS628.has(P.eq.helm)),n:S628.n.baslik||0});}
 
 /* --- isik (P053): Mahzen 1 (Kafes Ağzı) yol işareti. Ölçüm (CI 50880606893): giriş<kavşak<bekçi<çıkış sırası
- zaten artıyordu ama Hazine Mahzeni (bonus) bekçi avlusu kadar parlak, parmaklık kemeri avludan karanlıktı;
- çıkış ve sunağın bağlam düğmesinde etiket gizliydi (yalnız ikon). Açıkken: bonus odadaki ışıklar %55'e iner,
- kemerin avlu tarafına tek sıcak nokta ışığı eklenir (zemin üstüne ışık havuzu), çıkış/sunak düğmesinin altında
- kısa görünür etiket çıkar. Seçim, tetik ve mesafe değişmez; kapatınca ışıklar eski değerine döner. --- */
-{const IS628={bon:[50,24,12,10],kem:{x:35.5,y:2.2,z:10.7,c:0xffc27a,i:1.7,r:6.2,a628:1}};
- function isik628(z,on){if(!z||!z.hand557||z.floor!==1||!z.lights)return;const was=!!z.is628;if(was===on)return;z.is628=on;
-  const[bx,by,bw,bh]=IS628.bon;
-  for(const l of z.lights){if(l.a628)continue;const ic=l.x>=bx&&l.x<=bx+bw&&l.z>=by&&l.z<=by+bh;if(!ic)continue;
-   if(on){l.i0628=l.i;l.i=l.i*.55;}else if(l.i0628!=null){l.i=l.i0628;delete l.i0628;}}
+ zaten artıyor; parmaklık kemeri avludan karanlık, çıkış ve sunağın bağlam düğmesinde etiket gizli (yalnız ikon).
+ Açıkken: kemerin avlu tarafına tek sıcak nokta ışığı (zemine ışık havuzu), çıkış/sunak düğmesinin üstünde kısa
+ görünür etiket. Bonus oda (Hazine Mahzeni) parlaklığı odadaki ışıklardan gelmiyor (%55 kısmak ekranda 0 fark),
+ bu yüzden dokunulmadı. Seçim, tetik ve mesafe değişmez; kapatınca ek ışık kalkar. --- */
+{const IS628={kem:{x:35.5,y:2.2,z:10.7,c:0xffc27a,i:1.7,r:6.2,a628:1}};
+ function isik628(z,on){if(!z||!z.hand557||z.floor!==1||!z.lights)return;if(!!z.is628===on)return;z.is628=on;
   const k=z.lights.indexOf(IS628.kem);if(on&&k<0)z.lights.push(IS628.kem);if(!on&&k>=0)z.lights.splice(k,1);
   try{lightSort=0;}catch(e){}S628.n.isik=(S628.n.isik||0)+1;}
  XTICK.push(()=>{const z=Z;if(z&&z.hand557&&z.floor===1)try{isik628(z,on628('isik'));}catch(e){}});
- const st=document.createElement('style');st.textContent='#ctx .c628{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;padding:1px 6px;border-radius:2px;background:#171412e6;border:1px solid #8c734b;color:#d4ba8a;font:600 10px/14px var(--ft76,Cinzel,serif);pointer-events:none;letter-spacing:.02em}';
+ const st=document.createElement('style');st.textContent='#ctx .c628{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;padding:1px 6px;border-radius:2px;background:#171412e6;border:1px solid #8c734b;color:#d4ba8a;font:600 10px/14px var(--ft76,Cinzel,serif);pointer-events:none;letter-spacing:.02em}';
  document.head.appendChild(st);
  XTICK.push(()=>{const el=document.getElementById('ctx');if(!el)return;let c=el.querySelector('.c628');
   const it=on628('isik')&&typeof nearestInter==='function'?nearestInter():null;
