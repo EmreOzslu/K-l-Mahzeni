@@ -101,7 +101,9 @@ const AshBrief = (() => {
  const hudSurface=/\b(?:minimap|sosyal|kademe(?:si|yi|yiyle)?|kombat|hud|tus(?:un|lar(?:in|i)?)?|tus duzen\w*)\b/;
  const passiveHudPosition=/\b(?:(?:(?:yeri|yerleri|konumu|konumlari) )?(?:sabit|ayni|yerinde) kalsin|(?:yerini|yerlerini|konumunu|konumlarini) (?:oynatma|kaydirma))$/;
  const preserveHudPosition=p=>hudSurface.test(p)&&(/\b(?:aynen|oldugu (?:gibi|yerde)) (?:birak|kalsin)\b/.test(p)||passiveHudPosition.test(p))&&!/\b(?:mi|mu|miyim|muyum|mali mi|mali miyim)\b/.test(p);
- const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||characterSaveKeep(p)||excludedScope(p)||preserveHitArea(p)||preserveHudPosition(p);
+ const demoAccessKeep=p=>/^(?:lutfen )?(?:ilk (?:iki|2) mahzen|mahzen 1(?: ve)? (?:mahzen )?2) (?:herkese acik|giris istemeden acik) (?:kalsin|kalacak)(?: lutfen)?$/.test(p);
+ const persistentScopeKeep=p=>characterSaveKeep(p)||demoAccessKeep(p);
+ const guarded=p=>protect.test(p)||sizeGuard.test(p)||deniesLive(p)||deniesMain(p)||assetContrast.test(p)||preserveSave.test(p)||persistentScopeKeep(p)||excludedScope(p)||preserveHitArea(p)||preserveHudPosition(p);
  const deliveryGate=/\b(?:onay (?:verirsem|verirsen|gelirse|gelince|cikarsa|verilirse|alininca)|(?:onaydan|testten|dogrulamadan|kontrolden) sonra|(?:kota|limit) (?:yenilenince|acilinca|duzelince)|(?:ci|test(?:ler|i|leri)?|smoke|derleme|kontroller?)(?: [a-z0-9]+){0,4} (?:gecerse|gecerlerse|gecince|gec(?:tikten|ildikten) sonra|basarili(?:ysa| olursa| olunca)|yesil(?:se| olursa| olunca)|bitince|tamamlaninca|gecmedi|basarisiz|fail|hata verdi)|(?:ben )?(?:soyleyince|soyledigimde|istedigimde|haber verince|haber verdigimde)|(?:basla|yayinla) dedigimde|(?:ben |tekrar |eger (?:ben )?)(?:istersem|talep edersem|izin verirsem|(?:yayina|ana dala) izin verirsem)|her sey yolundaysa)\b/;
  // Colloquial approval gates can stand alone after “ama” and must not
  // let a previous positive delivery clause pass.
@@ -129,7 +131,7 @@ const AshBrief = (() => {
   const m=fragment.match(/^(.+?)\s+ve\s+(.+)$/iu);
   if(!m)return [fragment];
   const a=routeTerms(m[1]),b=routeTerms(m[2]);
-  return activeEdit.test(a)&&(preserveHitArea(b)||characterSaveKeep(b))||characterSaveKeep(a)&&activeEdit.test(b)?[m[1],m[2]]:[fragment];
+  return activeEdit.test(a)&&(preserveHitArea(b)||persistentScopeKeep(b))||persistentScopeKeep(a)&&activeEdit.test(b)?[m[1],m[2]]:[fragment];
  }
  function targetClauses(s){
   return guardAndBoundaries(s).split(/[\n;!?]+|\s+(?:ama|fakat|ancak)\s+|(?<!\d)\.(?:\s+|$)/i).flatMap(sentence=>{
@@ -215,8 +217,8 @@ const AshBrief = (() => {
     return sentence.replace(literalSpan,' ').split(/\s*[,;]\s*|\s+(?:ama|ancak)\s+/iu).map(w=>w.trim().replace(/[.!]$/u,'')).filter(restTipKeep);
    });
    const slotGuards=direct.split(/([?!;\n]+|(?<!\d)\.(?:\s+|$))/u).flatMap((p,i,a)=>i%2||a[i+1]?.includes('?')?[]:
-     p.split(/\s*[,;]\s*|\s+(?:ama|ancak|fakat)\s+/iu).flatMap(splitPreservation).map(x=>x.trim()).filter(x=>characterSaveKeep(routeTerms(x))));
-   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))&&!characterSaveKeep(routeTerms(p))),...normalized.flatMap(inlineGuards),...saveGuards,...packageGuards,...measurementGuards,...restTipGuards,...slotGuards]);
+     p.split(/\s*[,;]\s*|\s+(?:ama|ancak|fakat)\s+/iu).flatMap(splitPreservation).map(x=>x.trim()).filter(x=>persistentScopeKeep(routeTerms(x))));
+   const guards=uniq([...parts.filter(p=>guarded(stripInline(routeTerms(p)))&&!persistentScopeKeep(routeTerms(p))),...normalized.flatMap(inlineGuards),...saveGuards,...packageGuards,...measurementGuards,...restTipGuards,...slotGuards]);
    const combatParts=parts.map(routeTerms);
    for(const [n,p] of combatParts.entries()){
     if(attackResPolicy(p)&&attackResCap(p)||n>0&&attackResScope(combatParts[n-1])&&/^(?:%|yuzde) \d+(?: \d+)? (?:limit|tavan|ust sinir) olsun$/.test(p))guards.push(parts[n]);

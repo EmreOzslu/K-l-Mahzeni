@@ -1753,3 +1753,21 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Şövalye koşu animasyonu sahipliği: 8 vaka geçti.');
+
+for(const [q,w,edit] of [
+ ['Mahzen 1 ve 2 herkese açık kalsın.','Mahzen 1 ve 2 herkese açık kalsın',false],
+ ['Giriş panelini düzelt, Mahzen 1–2 herkese açık kalsın.','Mahzen 1–2 herkese açık kalsın',true],
+ ['Ayarları sadeleştir ve ilk iki mahzen herkese açık kalsın.','ilk iki mahzen herkese açık kalsın',true],
+ ['İlk iki mahzen herkese açık kalsın mı?',null,false],
+ ['“Mahzen 1 ve 2 herkese açık kalsın” ifadesini not al.',null,false],
+ ['Mahzen 3 ve 4 herkese açık kalsın.',null,false],
+ ['Mahzen 1 ve 2 için erişim metnini güncelle.',null,true]
+]){
+ const r=e.route(q);
+ if(w)assert.ok(r.guards.includes(w),JSON.stringify([q,r.guards]));
+ else assert.ok(!r.guards.some(g=>/herkese açık kalsın/i.test(g)),q);
+ assert.equal(r.flags.changeRequested,edit,q);
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('İlk iki Mahzen erişim koruması: 7 vaka geçti.');
