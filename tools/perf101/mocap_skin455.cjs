@@ -17,8 +17,10 @@ function unpack(file) {
     const size = buf.readUInt32LE(12);
     assert.equal(buf.toString('ascii',16,20), 'JSON');
     const doc = JSON.parse(buf.toString('utf8',20,20+size));
-    const bin = buf.subarray(28+size);
     assert.equal(buf.toString('ascii',24+size,28+size), 'BIN\0');
+    const binSize = buf.readUInt32LE(20+size), start = 28+size;
+    assert.ok(binSize % 4 === 0 && start + binSize <= buf.length, 'GLB BIN chunk out of bounds or unaligned');
+    const bin = buf.subarray(start,start+binSize);
     return {doc, bin};
 }
 
