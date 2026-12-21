@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 06.45 TRT · Atlas şeması, kademe seçimi ve Android yayın riski
+
+- **A · Atlas şeması:** [4573687](https://github.com/EmreOzslu/K-l-Mahzeni/commit/457368732986422fda2c4131cb5ec41ce49f79fc) şema denetimini optimize Python’da da uyguluyor; sayıyla karışan JSON true dahil dört geçersiz örnek iki kipte reddedildi. Geçerli beş banka işlendi. Oyun dokuları ve fiziksel cihaz performansı değişmedi.
+- **B · Ash Brief:** [b433371](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b43337107e68c618556a6c7e74073ce86d57d20f) “Kademe seçimi çok daha belirgin olmalı” ifadesini 626 arayüzü ve mobil teste yönlendiriyor; zorluk, ödül, alıntı ve sorulardan ayrılıyor. Yedi yeni vaka, 100 modül ve bağımsız paket derlemesi geçti.
+- **C · Android risk denetimi:** Android iş akışı mevcut apk-latest’i yenisi hazır olmadan silebiliyor; sonraki oluşturma/yükleme hata verirse sabit indirme bağlantısı etkilenebilir. #1006 genel CI Android yayını yapmadı. Ölçülmüş güvenli atama/geri dönüş yok, yayın düzeneği değiştirilmedi. Ana dal ve canlı sürüm değişmedi.
+
 ## 21 Aralık 06.15 TRT · Atlas raporu, adım sesi ve paket testi
 
 - **A · Atlas denetimi:** [5e77048](https://github.com/EmreOzslu/K-l-Mahzeni/commit/5e77048ebd4e93b079c2cb2f1dfde9a881af51d3) sağlıklı atlas verisini raporda tutarken RGB, bozuk ve eksik sayfaları ayrı ayrı bildiriyor. Karışık Python/Pillow yerel örneği gerçek hataları topluyor ve başarısız çıkıyor. Gerçek atlas, oyun ve fiziksel cihaz ölçümü değişmedi.
