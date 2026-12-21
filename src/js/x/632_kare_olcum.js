@@ -108,9 +108,9 @@ function koReport632(){const K=KO632,n=Math.min(K.i,K.N),bounds=K.stages.length?
  return{surum:typeof KMVER!=='undefined'?KMVER:'',etiket:K.tag,ekranAraligi:+K.refresh.toFixed(3),kareSayisi:n,toplamCizimKaresi:K.i,atlananTur:K.skip||0,
   olcumMaliyeti:{toplamMs:+K.own.toFixed(2),kareBasiMs:+ownPer.toFixed(4)},
   gpu:{olculdu:gpuCount>0,ornek:gpuCount,neden:gpuCount?'':K.gpu.why||'Geçerli GPU örneği yok',atilan:K.gpu.drop,cizici:koRedact632(gpuName).slice(0,80),yazilim:/SwiftShader|llvmpipe|Software/i.test(gpuName)},
-  asamalar:stages,bolgeler:K.zones.map(z=>({fn:z.fn,arg:z.arg,kurulumMs:+z.setup.toFixed(1),ilkKareMs:z.first==null?null:+z.first.toFixed(1),onKare:z.ten,durum:z.reason})),
-  bellek:K.mem,yigin:{ornek:hs.n,tepeMB:hs.n?+(hs.max/1048576).toFixed(1):null,gcTahmini:hs.drops,not:'yığın düşüşü >1 MB = tahmini GC'},
-  girdi:{ornek:K.inp,reddedilen:K.inpRej,iptal:K.inpCancel,kabul:koStats632(K.inp.map(x=>x.kabul)),sunum:koStats632(K.inp.map(x=>x.sunum))},
+  asamalar:stages,bolgeler:K.zones.map(z=>({fn:z.fn,arg:z.arg,kurulumMs:+z.setup.toFixed(1),ilkKareMs:z.first==null?null:+z.first.toFixed(1),onKare:z.ten.slice(),durum:z.reason})),
+  bellek:K.mem.map(m=>({...m,cizimTamponu:m.cizimTamponu?{...m.cizimTamponu}:null})),yigin:{ornek:hs.n,tepeMB:hs.n?+(hs.max/1048576).toFixed(1):null,gcTahmini:hs.drops,not:'yığın düşüşü >1 MB = tahmini GC'},
+  girdi:{ornek:K.inp.map(x=>({...x})),reddedilen:K.inpRej,iptal:K.inpCancel,kabul:koStats632(K.inp.map(x=>x.kabul)),sunum:koStats632(K.inp.map(x=>x.sunum))},
   ses:{cozulen:K.aud.n,ms:koStats632(K.aud.ms),eszamanliTepe:K.aud.peak}};}
 function koCsv632(){const K=KO632,n=Math.min(K.i,K.N),names=K.stages.map(({name})=>/[",\r\n]/.test(name)?'"'+name.replace(/"/g,'""')+'"':name);const L=['kare,asama,aralik_ms,islemci_ms,mantik_ms,hazirlik_ms,dom_ms,cizim_ms,gpu_ms'];
  for(let i=0;i<n;i++){const s=K.st[i]?(names[K.st[i]-1]||''):'';L.push([i,s,K.dt[i].toFixed(3),K.cpu[i].toFixed(3),K.lg[i].toFixed(3),K.pr[i].toFixed(3),K.dm[i].toFixed(3),K.rd[i].toFixed(3),K.gp[i]?K.gp[i].toFixed(3):''].join(','));}
