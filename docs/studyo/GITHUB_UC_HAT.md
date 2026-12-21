@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 09.15 TRT · Doku kaynağı, FPS yönergesi ve web dağıtım sırası
+
+- **A · Doku kökeni:** [03a8749](https://github.com/EmreOzslu/K-l-Mahzeni/commit/03a8749e4da26eeb407c0987863588c4d6f63ba7) atlas denetiminde gerçek PNG kaynağının özetini kaydediyor. Aynı boyutlu fakat farklı kaynaklar ayırt edildi; eski kalite sayaçları ve oyun dosyaları değişmedi.
+- **B · Ash Brief:** [9ce6e15](https://github.com/EmreOzslu/K-l-Mahzeni/commit/9ce6e15755c5fb061b2cb02a3b74d68c71271d54) “+20 FPS ve 0 drop” gibi performans taleplerini ganimet sıklığıyla karıştırmıyor. İki anlam birlikte yazılırsa ikisi ayrı yönlendiriliyor. Altı yeni vaka, 100 modül ve bağımsız paket geçti; FPS ölçülmedi.
+- **C · Web yayın sırası:** [CI #1016](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50737870764) geçti. İş akışında beta Worker açık demodan önce dağıtılıyor; ikinci yükleme başarısızsa sürümler ayrışabilir. Mevcut açık demo sürüm kontrolü iki dağıtımı karşılaştırmıyor. Canlıda ayrışma gözlenmiş değil; iki ayrı dağıtım kimliğini doğrulama ve kısmi yayın dönüş adımı önerilir. Belgelenen manuel derleme ve iş akışı kaynak commit kimliğini paketleyiciye iletiyor. Main ve canlı değişmedi.
+
 ## 21 Aralık 08.45 TRT · Yuka kabul denetimi, eşya kıyası ve beta bağlantıları
 
 - **A · Yuka:** [e8124c3](https://github.com/EmreOzslu/K-l-Mahzeni/commit/e8124c300cb6f6dba0238a3b8a91a87da6223b53) geçerli senaryoyu kabul ediyor; dört geçersiz rota test girdisi artık standart ve optimize Python’da reddediliyor. Yalnız test aracının kontrolü değişti; oyun rotası ve tarayıcı performansı değişmedi, tam oyun senaryosu yeniden koşulmadı.
