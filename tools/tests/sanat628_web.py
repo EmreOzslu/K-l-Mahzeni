@@ -431,7 +431,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                     if tur in goruldu: continue
                     goruldu.add(tur); print('@@M64', cls, json.dumps(o, ensure_ascii=False), flush=True)
                     yakin(f'varsayilan{i}')
-                ids = [i for i in (ev("KMHELM540.options(P.cls,P.eq.helm).map(d=>d.id)") or []) if i.endswith(('-0', '-1'))][:1]
+                ids = [i for i in (ev("KMHELM540.options(P.cls,P.eq.helm).map(d=>d.id)") or []) if i.endswith(('-0', '-1'))][:6]
                 print('@@M64', cls, 'secenek', json.dumps(ids), flush=True)
                 for k, hid in enumerate(ids):
                     ev(f"KMHELM540.select(P.cls,P.eq.helm,'{hid}');true")
