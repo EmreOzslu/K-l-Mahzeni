@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 03.45 TRT · Profil kuyruğu, kayıt niyeti ve Play paketi
+
+- **A · GPU ölçümü:** [126a075](https://github.com/EmreOzslu/K-l-Mahzeni/commit/126a0752746d3a0af0d77ba62456862de1d72b7a) yanıt gecikince 48 sorgu sınırında kalıyor. Kontrollü WebGL sarmalayıcı testinde 120 çizim korunarak 72 ölçüm ayrı atlandı; kuyruk boşalınca ölçüm döndü. Cihaz FPS’i ölçülmedi.
+- **B · Ash Brief:** [68a12b1](https://github.com/EmreOzslu/K-l-Mahzeni/commit/68a12b16917ef4c28b7cdf7fa3650e895721b07a) karakter kayıtlarını koruyan Türkçe ifadeyi bağımsız düzenleme isteğinden ayırıyor. 11 yeni vaka ve tam test paketi geçti. Oyun veya kayıt verisi değişmedi.
+- **C · Android Play paketi:** [81b4ab3](https://github.com/EmreOzslu/K-l-Mahzeni/commit/81b4ab32e456dcaf4bcebe73abe099f7871a8b6f) önceki çalışmadan kalan AAB dosyasını yeni derleme diye yüklemiyor. Yerelde başarısız, boş, eksik ve taze çıktı sınandı. Gerçek Gradle/imza veya yayın çalıştırılmadı. Ana dal ve canlı değişmedi.
+
 ## 21 Aralık 02.45 TRT · Üç test dalı
 
 - **A · CSV dışa aktarma:** [4888c3e](https://github.com/EmreOzslu/K-l-Mahzeni/commit/4888c3e37a40d24e6c823bfc47b476b42b08a0b9) aşama adını kare başına değil, aşama başına biçimliyor. 36.000 satır Türkçe/virgül/tırnak denemesi bayt bayt eşit; yerel V8 denemesinde yaklaşık %23 daha kısa. Oyun FPS’i ölçülmedi.
