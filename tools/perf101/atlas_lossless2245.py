@@ -84,6 +84,7 @@ def audit(root, encode=False):
                     continue
                 art[rel]=image
                 files[rel]=dict(width=image.width,height=image.height,png=len(png),
+                                png_sha256=hashlib.sha256(png).hexdigest(),
                                 routes=[s for s,l in route_sets.items() if rel in l],
                                 icc=bool(image.info.get('icc_profile')),
                                 png_metadata=sorted(image.info))
