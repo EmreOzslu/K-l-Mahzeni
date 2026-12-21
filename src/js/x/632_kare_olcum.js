@@ -37,6 +37,7 @@ function koGpuPoll632(){const G=KO632.gpu;if(!G.ok||!G.q.length)return;const gl=
  if(dis){for(const q of G.q)try{gl.deleteQuery(q.q);}catch(e){}G.drop+=G.q.length;G.q=[];return;}
  while(G.q.length){const q=G.q[0];let ready=false;try{ready=gl.getQueryParameter(q.q,gl.QUERY_RESULT_AVAILABLE);}catch(e){}if(!ready)break;G.q.shift();
   try{const ns=gl.getQueryParameter(q.q,gl.QUERY_RESULT);if(!Number.isFinite(ns)||ns<=0)G.drop++;else if(q.i<KO632.N)KO632.gp[q.i]+=ns/1e6;}catch(e){G.drop++;}finally{try{gl.deleteQuery(q.q);}catch(e){}}}}
+function koExpireInput632(K,now){while(K.inpPend.length&&now-K.inpPend[0].ts>500){K.inpPend.shift();K.inpRej++;}}
 function koStart632(o){o=o||{};if(KO632.on)return false;if(typeof MODE==='undefined')return false;const K=KO632;
  if(!K.dt)koAlloc632();K.on=true;K.i=0;K.t0=koNow632();K.last=0;K.own=0;K.orig=[];K.zones=[];K.zoneOpen=null;K.zoneDepth=0;K.inp=[];K.inpPend=[];K.inpRej=0;K.acc=null;
  K.aud={n:0,ms:[],live:0,peak:0};K.mem=[];K.heap={n:0,max:0,prev:0,drops:0};K.stages=o.stage?[{name:koRedact632(o.stage),i:0}]:[];K.stage=o.stage||'';K.tag=koRedact632(o.tag||'');K.last10=null;
@@ -55,7 +56,7 @@ function koStart632(o){o=o||{};if(KO632.on)return false;if(typeof MODE==='undefi
  /* girdi (P119): olay alındı → kabul (ON skill) → ilk çizim */
  K.onKey=e=>{if(e.repeat)return;K.inpPend.push({ts:e.timeStamp||koNow632(),kind:e.type==='keydown'?'tus':'dokunma'});if(K.inpPend.length>8)K.inpPend.shift();};
  addEventListener('keydown',K.onKey,true);addEventListener('pointerdown',K.onKey,true);
- try{ON.add('skill',idx=>{const p=K.inpPend.shift();if(p&&!K.acc)K.acc={ts:p.ts,kind:p.kind,acc:koNow632(),idx,cls:typeof P!=='undefined'&&P?P.cls:null};},-1000,'ko632');}catch(e){}
+ try{ON.add('skill',idx=>{const now=koNow632();koExpireInput632(K,now);const p=K.inpPend.shift();if(p&&!K.acc)K.acc={ts:p.ts,kind:p.kind,acc:now,idx,cls:typeof P!=='undefined'&&P?P.cls:null};},-1000,'ko632');}catch(e){}
  /* ses (P123) */
  try{const C=(window.BaseAudioContext||window.AudioContext);if(C&&C.prototype.decodeAudioData&&!C.prototype.decodeAudioData.__ko632){const f=C.prototype.decodeAudioData;
   const g=function(buf,ok,bad){const t=koNow632();K.aud.live++;if(K.aud.live>K.aud.peak)K.aud.peak=K.aud.live;const done=()=>{K.aud.live=Math.max(0,K.aud.live-1);K.aud.n++;if(K.aud.ms.length<500)K.aud.ms.push(koNow632()-t);};
@@ -68,7 +69,7 @@ function koFrame632(now,a,b){const K=KO632;if(!K.on)return;const o0=koNow632();
  const gap=K.last?now-K.last:0;K.cur.lg=K.cur.pr=K.cur.dm=K.cur.rd=K.cur.r=0;K.last=now;K.i++;
  const Z0=K.zoneOpen;if(Z0&&Z0.wait){if(Z0.first==null){Z0.first=b-Z0.t;Z0.fi=i;}else{Z0.ten.push(+gap.toFixed(2));if(Z0.ten.length>=10){koZoneEnd632('tamam');koMem632('bolge');}}}
  if(K.acc){const s=K.acc;K.acc=null;K.inp.push({kind:s.kind,cls:s.cls,idx:s.idx,kabul:+(s.acc-s.ts).toFixed(2),sunum:+(b-s.ts).toFixed(2)});}
- if(K.inpPend.length&&a-K.inpPend[0].ts>500){K.inpPend.shift();K.inpRej++;}
+ koExpireInput632(K,a);
  if(!(i%30)){koGpuPoll632();try{const m=performance.memory;if(m){const h=K.heap,v=m.usedJSHeapSize;if(h.n&&v<h.prev-1048576)h.drops++;h.max=h.n?Math.max(h.max,v):v;h.prev=v;h.n++;}}catch(e){}}
  K.own+=koNow632()-o0;}
 function koZoneEnd632(reason){const K=KO632,z=K.zoneOpen;if(z){z.reason=reason;K.zones.push(z);K.zoneOpen=null;}}
