@@ -1908,3 +1908,21 @@ for(const [q,w] of [
  assert.equal(r.stats.modules,100,q);
 }
 console.log('Sınıf seçimindeki görsel folyo: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Fırtına Cadısı mobilde basılı tutunca asayı şarj etsin.',true],
+ ['Cadı basılı tutulduğunda asasını şarj biriktirsin.',true],
+ ['Fırtına Cadısı mobilde basılı tutunca asayı şarj etsin mi?',false],
+ ['“Fırtına Cadısı mobilde basılı tutunca asayı şarj etsin” ifadesini not al.',false],
+ ['Fırtına Cadısı basılı tutunca asayı şarj etmesin.',false],
+ ['Kül Şövalyesi mobilde basılı tutunca kalkanı şarj etsin.',false],
+ ['Mobilde basılı tutunca şarj etsin.',false],
+ ['Şu asası sopayla vuruyormuş gibi duruyor. Mobilde basılı tutunca şarj olsun ve ateş etsin.',true]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('ops/cloudflare/account/staff-charge.mjs'),w,JSON.stringify([q,r.files]));
+ if(w){assert.equal(r.flags.changeRequested,true,q);assert.ok(r.tests.includes('ops/cloudflare/account/staff-charge-checks.mjs'),q);assert.ok(!r.files.includes('src/js/arayuz/79_input.js'),q);}
+ assert.deepEqual([r.flags.mainRequested,r.flags.publishRequested],[false,false],q);
+ assert.equal(r.stats.modules,100,q);
+}
+console.log('Cadı asası basılı tutma ve şarj: 8 vaka geçti.');
