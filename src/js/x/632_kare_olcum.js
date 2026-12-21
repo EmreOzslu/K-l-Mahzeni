@@ -10,7 +10,7 @@
 const KO632={on:false,v:1,N:36000,i:0,t0:0,last:0,refresh:1000/60,stage:'',tag:'',
  dt:null,cpu:null,lg:null,pr:null,dm:null,rd:null,gp:null,st:null,cur:null,
  own:0,orig:null,zones:[],zoneOpen:null,inp:[],inpPend:[],inpRej:0,acc:null,aud:{n:0,ms:[],live:0,peak:0},gpu:{ok:false,why:'',q:[],ext:null,gl:null,drop:0},
- mem:[],heap:[],stages:[],last10:null,last:null};
+ mem:[],heap:{n:0,max:0,prev:0,drops:0},stages:[],last10:null,last:null};
 const KO632_GRP={lg:['updatePlayer','updateFlow','updateEnemies','updateAllies','updateOrbits','updateProj','updateTele','updateHaz','updateEvents','updateTimers','updatePickups','updateDebris','updateDecals','ambTick'],
  pr:['updateZoneAnim','updateFx','updateLights','updateCamera','updatePlayerVisual'],
  dm:['updateLabels','updateDN','hud','drawMap'],rd:['render']};
@@ -39,7 +39,7 @@ function koGpuPoll632(){const G=KO632.gpu;if(!G.ok||!G.q.length)return;const gl=
   try{const ns=gl.getQueryParameter(q.q,gl.QUERY_RESULT);if(!Number.isFinite(ns)||ns<=0)G.drop++;else if(q.i<KO632.N)KO632.gp[q.i]+=ns/1e6;}catch(e){G.drop++;}finally{try{gl.deleteQuery(q.q);}catch(e){}}}}
 function koStart632(o){o=o||{};if(KO632.on)return false;if(typeof MODE==='undefined')return false;const K=KO632;
  if(!K.dt)koAlloc632();K.on=true;K.i=0;K.t0=koNow632();K.last=0;K.own=0;K.orig=[];K.zones=[];K.zoneOpen=null;K.zoneDepth=0;K.inp=[];K.inpPend=[];K.inpRej=0;K.acc=null;
- K.aud={n:0,ms:[],live:0,peak:0};K.mem=[];K.heap=[];K.stages=o.stage?[{name:koRedact632(o.stage),i:0}]:[];K.stage=o.stage||'';K.tag=koRedact632(o.tag||'');K.last10=null;
+ K.aud={n:0,ms:[],live:0,peak:0};K.mem=[];K.heap={n:0,max:0,prev:0,drops:0};K.stages=o.stage?[{name:koRedact632(o.stage),i:0}]:[];K.stage=o.stage||'';K.tag=koRedact632(o.tag||'');K.last10=null;
  K.refresh=o.refresh||(typeof HZ64!=='undefined'&&HZ64.disp?1000/HZ64.disp:1000/60);K.cur={lg:0,pr:0,dm:0,rd:0,r:0};K.skip=0;K.inFrame=false;K.gp.fill(0);
  for(const k of Object.keys(KO632_GRP))koWrapGroup632(k);try{koWrapObj632(PA,'update','pr');koWrapObj632(PN,'update','pr');}catch(e){}
  /* çizim: GPU sorgusu render çevresinde */
@@ -69,7 +69,7 @@ function koFrame632(now,a,b){const K=KO632;if(!K.on)return;const o0=koNow632();
  const Z0=K.zoneOpen;if(Z0&&Z0.wait){if(Z0.first==null){Z0.first=b-Z0.t;Z0.fi=i;}else{Z0.ten.push(+gap.toFixed(2));if(Z0.ten.length>=10){koZoneEnd632('tamam');koMem632('bolge');}}}
  if(K.acc){const s=K.acc;K.acc=null;K.inp.push({kind:s.kind,cls:s.cls,idx:s.idx,kabul:+(s.acc-s.ts).toFixed(2),sunum:+(b-s.ts).toFixed(2)});}
  if(K.inpPend.length&&a-K.inpPend[0].ts>500){K.inpPend.shift();K.inpRej++;}
- if(!(i%30)){koGpuPoll632();try{const m=performance.memory;if(m)K.heap.push(m.usedJSHeapSize);}catch(e){}}
+ if(!(i%30)){koGpuPoll632();try{const m=performance.memory;if(m){const h=K.heap,v=m.usedJSHeapSize;if(h.n&&v<h.prev-1048576)h.drops++;h.max=h.n?Math.max(h.max,v):v;h.prev=v;h.n++;}}catch(e){}}
  K.own+=koNow632()-o0;}
 function koZoneEnd632(reason){const K=KO632,z=K.zoneOpen;if(z){z.reason=reason;K.zones.push(z);K.zoneOpen=null;}}
 function koMem632(why){try{const m=renderer.info.memory,pg=renderer.info.programs;KO632.mem.push({why,t:+(koNow632()-KO632.t0).toFixed(0),geo:m.geometries,tex:m.textures,prog:pg?pg.length:null,zone:typeof Z!=='undefined'&&Z?(Z.kind+(Z.floor!=null?':'+Z.floor:'')):''});}catch(e){}}
@@ -93,14 +93,14 @@ function koReport632(){const K=KO632,n=Math.min(K.i,K.N),bounds=K.stages.length?
   return{asama:B.name,kare:dt.length,aralik:koStats632(dt),islemci:koStats632(sec(K.cpu,B.a,B.b)),mantik:koStats632(sec(K.lg,B.a,B.b)),hazirlik:koStats632(sec(K.pr,B.a,B.b)),
    dom:koStats632(sec(K.dm,B.a,B.b)),cizim:koStats632(sec(K.rd,B.a,B.b)),gpu:gp.length?koStats632(gp):null,
    ust16:dt.filter(v=>v>16.67).length,ust33:dt.filter(v=>v>33.3).length,ust50:dt.filter(v=>v>50).length,kacan:koMiss632(dt,K.refresh),gecisKaresi:B.a<n?+(K.dt[B.a]||0).toFixed(2):null};});
- const ownPer=n?K.own/n:0,hs=K.heap;let gcDrops=0;for(let j=1;j<hs.length;j++)if(hs[j]<hs[j-1]-1048576)gcDrops++;
+ const ownPer=n?K.own/n:0,hs=K.heap;
  let gpuCount=0;for(let i=0;i<n;i++)if(K.gp[i]>0)gpuCount++;
  let gpuName='';try{gpuName=typeof HZ64!=='undefined'?HZ64.gpu:'';}catch(e){}
  return{surum:typeof KMVER!=='undefined'?KMVER:'',etiket:K.tag,ekranAraligi:+K.refresh.toFixed(3),kareSayisi:n,atlananTur:K.skip||0,
   olcumMaliyeti:{toplamMs:+K.own.toFixed(2),kareBasiMs:+ownPer.toFixed(4)},
   gpu:{olculdu:gpuCount>0,ornek:gpuCount,neden:gpuCount?'':K.gpu.why||'Geçerli GPU örneği yok',atilan:K.gpu.drop,cizici:koRedact632(gpuName).slice(0,80),yazilim:/SwiftShader|llvmpipe|Software/i.test(gpuName)},
   asamalar:stages,bolgeler:K.zones.map(z=>({fn:z.fn,arg:z.arg,kurulumMs:+z.setup.toFixed(1),ilkKareMs:z.first==null?null:+z.first.toFixed(1),onKare:z.ten,durum:z.reason})),
-  bellek:K.mem,yigin:{ornek:hs.length,tepeMB:hs.length?+(Math.max(...hs)/1048576).toFixed(1):null,gcTahmini:gcDrops,not:'yığın düşüşü >1 MB = tahmini GC'},
+  bellek:K.mem,yigin:{ornek:hs.n,tepeMB:hs.n?+(hs.max/1048576).toFixed(1):null,gcTahmini:hs.drops,not:'yığın düşüşü >1 MB = tahmini GC'},
   girdi:{ornek:K.inp,reddedilen:K.inpRej,kabul:koStats632(K.inp.map(x=>x.kabul)),sunum:koStats632(K.inp.map(x=>x.sunum))},
   ses:{cozulen:K.aud.n,ms:koStats632(K.aud.ms),eszamanliTepe:K.aud.peak}};}
 function koCsv632(){const K=KO632,n=Math.min(K.i,K.N),names=K.stages.map(({name})=>/[",\r\n]/.test(name)?'"'+name.replace(/"/g,'""')+'"':name);const L=['kare,asama,aralik_ms,islemci_ms,mantik_ms,hazirlik_ms,dom_ms,cizim_ms,gpu_ms'];
