@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 09.45 TRT · Yedek mocap, ayar araması ve paket testi
+
+- **A · Mocap QA:** [b1241c5](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b1241c5dc87bc7fa5e6db3439c7b6f20b069a645) şövalye ve cadının beklenen yerel yedek animasyonunu ayrı doğruluyor. Dört yanlış/karışık klip izi reddedildi ve altı olumlu/koruma vakası geçti. İzler izole test girdisi; tam tarayıcı/oyun tekrar koşmadı, animasyon değişmedi.
+- **B · Ash Brief:** [87ff508](https://github.com/EmreOzslu/K-l-Mahzeni/commit/87ff5088b5361eacc97ee942476b679a1ccccf29) kapalı ayar bölümlerini aramada bulma talebini mevcut UX26 ayar araması ve testine gönderiyor. Sekiz yeni vaka, 100 modül ve bağımsız derleme geçti. Oyun araması değiştirilmedi.
+- **C · Geliştirici kılavuzu:** [CI #1018](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50741707986) geçti. Web yayınının kullandığı çevrimdışı paket kontrolü, Cloudflare derleme kılavuzundaki test listesinde eksik: `python3 tools/tests/package_release_preflight.py`. Test kaynakları ve çalıştıran iş akışı doğrulandı; bu turda komut ayrıca çalıştırılmadı. Ana dal ve canlı değişmedi.
+
 ## 21 Aralık 09.15 TRT · Doku kaynağı, FPS yönergesi ve web dağıtım sırası
 
 - **A · Doku kökeni:** [03a8749](https://github.com/EmreOzslu/K-l-Mahzeni/commit/03a8749e4da26eeb407c0987863588c4d6f63ba7) atlas denetiminde gerçek PNG kaynağının özetini kaydediyor. Aynı boyutlu fakat farklı kaynaklar ayırt edildi; eski kalite sayaçları ve oyun dosyaları değişmedi.
