@@ -1980,3 +1980,20 @@ for(const [q,w] of [
  assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
 }
 console.log('Kasabaya dönüşte takılı yükleme: 8 vaka geçti.');
+
+for(const [q,w] of [
+ ['Tehlike işaretlerinin kontrastını artır.',true],
+ ['Düşmanın saldırı uyarı halkası zeminde seçilmiyor.',true],
+ ['Düşman yer uyarılarının kontrastını iyileştir.',true],
+ ['Tehlike işaretlerinin kontrastını artırmak gerekir mi?',false],
+ ['“Tehlike işaretlerinin kontrastını artır” ifadesini not al.',false],
+ ['Tehlike işaretlerinin kontrastını değiştirme.',false],
+ ['Harita üzerindeki tehlike işaretlerinin kontrastını artır.',false],
+ ['Saldırı uyarısı bitince hasarı artır.',false]
+]){
+ const r=e.route(q);
+ assert.equal(r.files.includes('src/js/x/217_tehlike_isareti.js'),w,JSON.stringify([q,r.files]));
+ if(w)assert.equal(r.flags.changeRequested,true,q);
+ assert.deepEqual([r.flags.publishRequested,r.flags.mainRequested],[false,false],q);assert.equal(r.stats.modules,100,q);
+}
+console.log('Zemindeki saldırı uyarıları: 8 vaka geçti.');
