@@ -1,5 +1,11 @@
 # Ashbelow · GitHub çalışmaları
 
+## 21 Aralık 11.15 TRT · Arka plan ölçümü, Mahzen seçimi ve ilk envanter açılışı
+
+- **A · Kare ölçümü:** [7eb376a](https://github.com/EmreOzslu/K-l-Mahzeni/commit/7eb376a9e93d7d241b60e3a052965bc455be8a16) sayfa arka plandayken oluşan yapay takılmaları ayırıyor; aynı bir saniyelik ön plan takılması raporda duruyor. Üç simüle senaryo ve sekiz regresyon geçti. Gerçek cihaz FPS’i ölçülmedi.
+- **B · Ash Brief:** [b640dce](https://github.com/EmreOzslu/K-l-Mahzeni/commit/b640dcef4060860b7cb7bc6bbb9e38fffcd5ddb1) Mahzen kontrol noktası seçimi talebini mevcut arayüze ve ilgili teste yönlendiriyor; kayıt/kilit kuralları değişmiyor. Sekiz yeni vaka, 100 modül ve ayrı derleme geçti.
+- **C · İlk envanter açılışı:** Sekiz izole çevrimdışı test ve ayrı [CI #1024](https://github.com/EmreOzslu/K-l-Mahzeni/actions/runs/50754330835) geçti. Görsel isteği ilk envanter açılışında başlıyor; hatada yedek korunuyor, yeniden deneme sınırlı, özel ekipman ikonu değişmiyor. Canlı CDN veya gerçek telefon denenmedi. Ana dal ve canlı değişmedi.
+
 ## 21 Aralık 10.45 TRT · Dokunma ölçümü, ince ikon ve güvenli sürüm bildirimi
 
 - **A · Dokunma ölçümü:** [ffa470d](https://github.com/EmreOzslu/K-l-Mahzeni/commit/ffa470d99873471d7e864bab9b95dd2debdcf95e) iptal edilen dokunuşu veya pencere odak kaybı öncesindeki girdiyi sonraki beceriyle eşleştirmiyor. Beş sentetik olay dizisi ve sekiz mevcut regresyon geçti. Oyun girdisi ve gerçek cihaz ölçümü değişmedi.
