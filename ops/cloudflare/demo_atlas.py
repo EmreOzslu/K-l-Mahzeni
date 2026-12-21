@@ -10,7 +10,13 @@ NEW_FETCH = "  const first=!pending.has(row.page), retry=retryAt.get(row.page);\
 def apply_demo_atlas(page: str, root: Path) -> str:
     # No whole-module replacement: the public demo keeps its own item gates.
     source = (root / "src/js/x/556_yeni_esya_resimleri.js").read_text(encoding="utf-8")
-    if source.count(NEW_STATE) != 1 or source.count(NEW_FETCH) != 1:
+    if source.count(MARKER) != 1:
+        raise ValueError("Expected exactly one reviewed 556 source module")
+    source_start = source.index(MARKER)
+    source_end = source.index("\n})();", source_start)
+    reviewed_source = source[source_start:source_end]
+    if any(source.count(block) != 1 or reviewed_source.count(block) != 1
+           for block in (NEW_STATE, NEW_FETCH)):
         raise ValueError("Reviewed 556 source changed; recheck demo atlas sync")
     if page.count(MARKER) != 1:
         raise ValueError("Expected exactly one 556 demo module")
