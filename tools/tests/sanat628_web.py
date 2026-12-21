@@ -379,7 +379,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                 i0 = ev(ISIK)
                 KUR = """(()=>{const out=[];const L=[];const il=Z.alvl||5;
                   SET.gn66='all';const add=(ad,fn)=>{L.push([ad,fn()]);};
-                  const pos=i=>{const a=i/14*Math.PI*2;return [P.x+Math.cos(a)*2.6,P.z+Math.sin(a)*2.6];};let i=0;
+                  const pos=i=>{const a=i/14*Math.PI*2;return [P.x+Math.cos(a)*5,P.z+Math.sin(a)*5];};let i=0;window.__l69i=P.inv.length;window.__l69g=Z.ground.length;
                   for(const r of [0,1,2,3,4]){const [x,z]=pos(i++);add('zirh_r'+r,()=>{const it=makeGear(il,r,'armor');it.unid=false;dropItem(it,x,z);return {it};});}
                   for(const k of ['wis','trans','alch','chaos','exalt','divine']){const [x,z]=pos(i++);add('cur_'+k,()=>{dropCur(k,x,z);return {ck:k,x,z};});}
                   {const [x,z]=pos(i++);add('destek',()=>{const it=makeSupport();dropItem(it,x,z);return {it};});}
@@ -393,6 +393,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Hd, directory=root)) as serve
                   return {ad,boyut:[+S.x.toFixed(2),+S.y.toFixed(2),+S.z.toFixed(2)],hacim:+(S.x*S.y*S.z).toFixed(4),saydam:+op.toFixed(2),isima:+em.toFixed(2),isik,sutun:bm?+(bm.scale.x).toFixed(1)+'x'+(bm.geometry.parameters.height):null,
                    etiket:o.el?o.el.className+' '+getComputedStyle(o.el).fontSize:null};})})()"""
                 for r in ev(OLC): print('@@L69', json.dumps(r, ensure_ascii=False), flush=True)
+                print('@@L69 sayac', json.dumps(ev("({inv:P.inv.length-__l69i,yer:Z.ground.length-__l69g,eslesen:__l69.filter(([a,k])=>k.it&&P.inv.includes(k.it)).map(([a])=>a)})")), flush=True)
                 print('@@L69 isik', json.dumps({'once': i0, 'sonra': ev(ISIK)}), flush=True)
                 ev("(()=>{const c=document.getElementById('kmWellLoad297');if(c)c.hidden=true;typeof modalClose==='function'&&modalClose();return true})()")
                 ev("updateCamera(0,true);camera.position.set(P.x,9,P.z+6.5);camera.lookAt(P.x,0,P.z);camera.updateMatrixWorld();drawRest628();true")
