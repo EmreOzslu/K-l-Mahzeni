@@ -26,6 +26,7 @@ const BOT739=acik710(739)?(()=>{
   halt();if(P.dead)return;
   if(BOON_OPEN){BOON_OPEN=false;pickBoon(0);return;}
   if(P.hp<ST.maxHp*.45&&S.flask<=0&&P.fl[0]>0){flask(0);S.flask=3;}
+  if(PRD715.S&&(PRD715.bad(P.x,P.z)||PRD715.soon(P.x,P.z))){const q=PRD715.nearSafe(P.x,P.z,PRD715.soon(P.x,P.z));mv(q[0]-P.x,q[1]-P.z);return;}
   const L=live(),dg=danger(P.x,P.z);
   if(dg){let best=null,bs=1e9;for(let r=1.2;r<=4.2;r+=1)for(let i=0;i<12;i++){const a=i*.5236,x=P.x+Math.cos(a)*r,z=P.z+Math.sin(a)*r;if(blocked(x,z,.32)||!losClear(P.x,P.z,x,z))continue;const s=danger(x,z)*10+r+(L.length?Math.max(0,3-Math.min(...L.map(e=>dist(e.x,e.z,x,z))))*.4:0);if(s<bs){bs=s;best=[x,z];}}
    if(best&&bs<dg*10+1){mv(best[0]-P.x,best[1]-P.z);if(S.roll<=0&&dist(best[0],best[1],P.x,P.z)>1.8){doRoll();S.roll=1.2;}return;}}

@@ -703,4 +703,7 @@
 | `x/712_diyar_yasalari.js` | 712 · V9-B03 · Diyar yasaları: beş diyarın her birinde oynayışı değiştiren TEK kural (3. kattan başlar, patron katında yok). | 8 |
 | `x/713_on_kat.js` | 713 · V9-B04 · On kat elle: birinci bölümün 5, 10, 15 … 50. katları. Her katın planı elle yazıldı, her katta tek unutulmaz sahne var. | 36 |
 | `x/714_gizli_patron.js` | 714 · V9-B05 · Üç gizli patron. Haritada yok, defterde yok: dokuz iz okunur, ne yapılacağı oradan çıkarılır. | 16 |
+| `x/715_ikinci_perde.js` | 715 · V9-B06 · Bölge patronlarında ikinci perde: can yarıya inince meydan değişir. | 6 |
+| `x/716_uc_soy.js` | 716 · V9-B07 · Üç yeni düşman soyu, her biri üç üye. | 8 |
+| `x/717_dusman_kavgasi.js` | 717 · V9-B08 · Birbirine düşman iki grup. 11–50 arası her üç katta en az bir oda. | 5 |
 | `x/739_oto_oyuncu.js` | 739 · V9-B30 · Otomatik oyuncu. Zindanı kendi oynar: yol bulur, uyarıdan kaçar, beceri ve iksir kullanır, eşya kuşanır, çıkışa iner. | 9 |
