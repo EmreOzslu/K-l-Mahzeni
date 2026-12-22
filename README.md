@@ -28,9 +28,11 @@ Game runtime, studio tools and releases stay separate. Start with the index, and
 
 ## AshEngine
 
-[Open AshEngine locally](http://127.0.0.1:8080/editor/ashengine.html) · [Workshop guide and screenshots](editor/README.md)
+[3D workshop](editor/README.md) · [Prompt workbench](tools/ash-brief/README.md) · [Developer guide](docs/AGENT_QUICK.md)
 
-AshEngine brings the 3D animation studio and ten workshops together. To open it, run the following command from the repository root and keep the server running while you use the link above.
+The workshop edits animations and assets. The workbench turns long requests into short task briefs; it does not modify the game.
+
+AshEngine brings the 3D animation studio and ten workshops together. To open it, run this command from the repository root, then [open the local editor](http://127.0.0.1:8080/editor/ashengine.html).
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1

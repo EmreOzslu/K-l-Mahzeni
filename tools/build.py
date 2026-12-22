@@ -8,7 +8,8 @@ satır içine gömer ve depo kökündeki index.html'i (çevrimdışı tek dosya)
 Kullanım:
   python3 tools/build.py            # index.html üret
   python3 tools/build.py --check    # ayrıca JS sözdizimini node ile denetle
-  python3 tools/build.py --verify   # üretmeden, mevcut index.html güncel mi bak
+  python3 tools/build.py --verify   # dosya yazmadan index.html ve bağlantılı sesleri doğrula
+  python3 tools/build.py --verify --check  # ayrıca oyun ve editör sözdizimini denetle
   python3 tools/build.py --single YOL  # her şey gömülü tek dosya (Claude artifact / çevrimdışı paylaşım)
 
 Web/APK çıktısında (index.html) ses örnekleri ve müzikler gömülmez: assets/snd/ altına
@@ -42,7 +43,7 @@ SND = os.path.join(ROOT, 'assets', 'snd')
 B64_MP3 = re.compile(r'(["\'])((?:SUQz|//[s-u])[A-Za-z0-9+/=]{1500,})\1')
 
 
-def externalize(name, text, written):
+def externalize(name, text, written, *, write=True):
     """Gömülü mp3 base64 dizgilerini assets/snd/<özet>.mp3 dosyalarına taşır, yerine "@yol" koyar."""
     import base64
     if name not in AUDIO_MODULES:
@@ -58,7 +59,7 @@ def externalize(name, text, written):
         raw = base64.b64decode(m.group(2))
         h = hashlib.sha1(raw).hexdigest()
         rel = known.get(h) or 'assets/snd/' + h[:16] + '.mp3'
-        if rel.startswith('assets/snd/') and rel not in written:
+        if write and rel.startswith('assets/snd/') and rel not in written:
             os.makedirs(SND, exist_ok=True)
             fp = os.path.join(ROOT, rel)
             if not os.path.exists(fp):
@@ -147,12 +148,12 @@ def vendor_script(m):
     return '<script>' + read(os.path.join(VENDOR, rel)).replace('</script', '<\\/script') + '</script>'
 
 
-def build(single=False):
+def build(single=False, *, write_audio=True):
     written = set()
     def module(path):
         name, text = os.path.basename(path), read(path)
         if not single:
-            return gorsel_surum(name, externalize_images(name, externalize(name, text, written)))
+            return gorsel_surum(name, externalize_images(name, externalize(name, text, written, write=write_audio)))
         if name == '49z_s1img.js':
             return inline_season(text)
         if name == '265_kayitli_darbe_sesi.js':
@@ -256,8 +257,12 @@ def modules_doc():
 def check(js):
     css_check()
     dup_check(js)
+    node_check('(function(){' + js + '})();')
+
+
+def node_check(text):
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as t:
-        t.write('(function(){' + js + '})();')
+        t.write(text)
     try:
         subprocess.run(['node', '--check', t.name], check=True)
     finally:
@@ -319,7 +324,7 @@ def build_katalog():
             fh.write(txt)
 
 
-def build_editor():
+def build_editor(*, write=True):
     """editor/index.html: bağımsız Varlık Atölyesi sayfası (three.js + 72_varlik + 73_atolye + stil)."""
     if not os.path.isdir(ED):
         return None
@@ -332,6 +337,8 @@ def build_editor():
     css = '\n'.join(read(f) for f in pick('css/*_atolye.css'))
     three = read(os.path.join(VENDOR, 'build/three.min.js'))
     html = read(os.path.join(ED, 'template.html')).replace('/*CSS*/', css).replace('/*JS*/', js.replace('</script', '<\\/script')).replace('/*THREE*/', three.replace('</script', '<\\/script'))
+    if not write:
+        return js
     os.makedirs(ED_OUT, exist_ok=True)
     with open(os.path.join(ED_OUT, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(html)
@@ -343,9 +350,34 @@ def build_editor():
     return js
 
 
+def verify_outputs(html):
+    """Check without recreating files: CI must detect missing outputs, not hide them."""
+    refs = set(re.findall(r'@(assets/(?:snd/[0-9a-f]{16}|(?:boss|dungeon)_music)\.mp3)', html))
+    missing = []
+    for rel in sorted(refs):
+        path = os.path.join(ROOT, rel)
+        if not os.path.isfile(path) or os.path.getsize(path) == 0:
+            missing.append(rel)
+    stale = not os.path.isfile(OUT) or read(OUT) != html
+    if stale:
+        print('index.html kaynakla uyuşmuyor: python3 tools/build.py çalıştır', file=sys.stderr)
+    if missing:
+        print(f'Eksik veya boş ses dosyası: {len(missing)}', file=sys.stderr)
+        for rel in missing[:20]:
+            print(f'  {rel}', file=sys.stderr)
+    if stale or missing:
+        sys.exit(1)
+    print(f'index.html güncel · {len(refs)} bağlantılı ses mevcut')
+
+
 def main():
+    if '--single' in sys.argv and '--verify' in sys.argv:
+        sys.exit('--single and --verify cannot be combined; --verify does not write output.')
     if '--single' in sys.argv:
-        out = sys.argv[sys.argv.index('--single') + 1]
+        pos = sys.argv.index('--single') + 1
+        if pos >= len(sys.argv) or sys.argv[pos].startswith('-'):
+            sys.exit('--single requires an output path.')
+        out = sys.argv[pos]
         js, html = build(single=True)
         if '--check' in sys.argv:
             check(js)
@@ -353,26 +385,22 @@ def main():
             f.write(html)
         print(f'{out} · {len(html)/1e6:.1f} MB (tek dosya, her şey gömülü)')
         return
-    js, html = build()
-    if '--verify' in sys.argv:
-        same = os.path.exists(OUT) and read(OUT) == html
-        print('index.html güncel' if same else 'index.html kaynakla uyuşmuyor: python3 tools/build.py çalıştır')
-        sys.exit(0 if same else 1)
-    if '--check' in sys.argv:
+    verify = '--verify' in sys.argv
+    syntax = '--check' in sys.argv
+    js, html = build(write_audio=not verify)
+    if syntax:
         check(js)
+        if (ejs := build_editor(write=False)):
+            node_check(ejs)
+    if verify:
+        verify_outputs(html)
+        return
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(html)
     changelog()
     modules_doc()
     build_katalog()
-    ejs = build_editor()
-    if ejs and '--check' in sys.argv:
-        with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as t:
-            t.write(ejs)
-        try:
-            subprocess.run(['node', '--check', t.name], check=True)
-        finally:
-            os.unlink(t.name)
+    build_editor()
     snd = len(glob.glob(os.path.join(SND, '*.mp3')))
     print(f'index.html · {len(html)/1e6:.1f} MB · {len(modules())} modül · {snd} harici ses')
 

@@ -3,6 +3,13 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'README.md'
+      - 'README.tr.md'
+      - 'AGENTS.md'
+      - 'docs/AGENT_QUICK.md'
+      - 'docs/studyo/GITHUB_BAKIM.md'
+      - 'docs/studyo/GITHUB_UC_HAT.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +34,19 @@ jobs:
           node ops/cloudflare/account/scope-checks.mjs
           (cd ops/cloudflare && node smoke-version.cjs)
           node ops/cloudflare/assemble.mjs "$PWD" "$PWD/ops/cloudflare/account" "$GITHUB_SHA"
+      - name: Preflight the public package before either publishing step
+        env:
+          KM_BETA_URL: https://kul-mahzeni-beta.shy-hat-b0af.workers.dev
+        run: |
+          set -euo pipefail
+          python3 tools/tests/package_release_preflight.py
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          python3 ops/cloudflare/package-release.py "$PWD" "$tmp/demo" ops/cloudflare/demo.assets demo "$GITHUB_SHA"
+          test ! -e "$tmp/demo/assets/snd"
+          test ! -e "$tmp/demo/assets/vo"
+          test ! -e "$tmp/demo/assets/varlik"
+          grep -q 'd2v1:' "$tmp/demo/index.html"
       - name: Stage authenticated game only
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.KM_CLOUDFLARE_BETA_TOKEN }}
@@ -98,4 +118,5 @@ jobs:
           status=$(curl -sS --max-time 10 -o /tmp/km-demo-request -w '%{http_code}' "$base/request" -H "Origin: $base" --data 'email=invalid')
           test "$status" = 400
           jq -e '.accepted == false' /tmp/km-demo-request >/dev/null
-          test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/assets/vo/not-distributed.mp3")" = 404
+          status=$(curl -sS --max-time 10 -o /dev/null -w '%{http_code}' "$base/assets/vo/not-distributed.mp3") || exit 1
+          test "$status" = 404

@@ -3,6 +3,7 @@ const root=path.resolve(__dirname,'../..'),f=p=>fs.readFileSync(path.join(root,p
 const mobs=JSON.parse(f('ops/cloudflare/account/bestiary-portfolio.json')).flat();
 const boss=['king','nun','kok','smith','bishop','ash_hask','ash_gisli'];
 const want=[...mobs,...boss].sort();
+const canine={hound:1.24,gravedog:1.24,wolf:1.19,lavahound12:1.22,shadowolf12:1.22};
 const source=f('src/js/x/635_bestiyar_modelleri.js'),hitFix=f('src/js/x/634_darbe_boyut.js'),native=f('src/js/gorsel/04_rig.js');
 const upto=(k,marker)=>f(k).split(marker)[0];
 const data=upto('src/js/oynanis/02b_data.js','/* ---------- icons ---------- */');
@@ -40,6 +41,10 @@ for(const HIGH of [true,false]){
   const beforeHP=e.hp;
   assert(a.BESTIARY635.apply(e),key);assert(!a.BESTIARY635.apply(e),key);assert(!a.BESTIARY635.apply(e,'unknown'),key);
   assert.deepEqual(nodes.map(k=>r[k]),prev);assert.equal(e.hp,beforeHP);
+  const grow=canine[key.replace(/^v_/,'')];
+  if(grow){assert.equal(r.hips.parent,r.dogVisual635);assert.equal(r.dogVisual635.parent,r.body);assert.deepEqual(r.dogVisual635.scale.toArray(),[grow-.03,grow,grow-.03]);}
+  else assert.equal(r.dogVisual635,undefined,key);
+  assert.deepEqual(r.yaw.scale.toArray(),[1,1,1]);
   const h=crypto.createHash('sha256');let count=0,n=0;
   r.body.traverseVisible(o=>{
    if(!o.isMesh||existing.has(o))return;

@@ -11,7 +11,7 @@
 /* 16_fun.js:91 */ON.add('kill',e=>{if(!e.afx||!e.afx.includes('patla'))return;const x=e.x,z=e.z;tele({shape:'circle',x,z,r:2.4,delay:.9,dmg:e.dmg*1.6,el:'fire',own:'e',src:null,net:1,col:0xffb040,onRes:()=>{fireBurst(x,.5,z,1.3);sfx('boom');}});},100,'fun16-patlayan');
 /* 16_fun.js:99 */ON.add('kill',e=>{if(!e.legion||guestNet())return;if(chance(.35))dropItem(makeGear(Z.alvl,rollRarity(.8)),e.x,e.z);else if(chance(.4))dropCur(rollCurrency(),e.x,e.z);},100,'fun16-lejyon');
 /* 16_fun.js:105 */ON.add('kill',e=>{if(!inDungeon()||!Z.storm)return;Z.cin=(Z.cin||0)+(e.rar>=2?3:1);},100,'fun16-firtina');
-/* 16_fun.js:120 */ON.add('kill',e=>{if(!P.merc)return;const b=mLv(P.merc);P.mercXp[P.merc]=(P.mercXp[P.merc]||0)+(e.rar>=2?6:1);if(mLv(P.merc)>b){banner(MERCS[P.merc].n,'Seviye '+mLv(P.merc));sfx('lvl');}},100,'fun16-parali');
+/* 16_fun.js:120 */ON.add('kill',e=>{if(!P.merc)return;const b=mLv(P.merc);P.mercXp[P.merc]=(P.mercXp[P.merc]||0)+(e.rar>=2?6:1);if(mLv(P.merc)>b){NOTICE638.routine('merc-level',MERCS[P.merc].n,'Seviye '+mLv(P.merc));sfx('lvl');}},100,'fun16-parali');
 /* 16_fun.js:138 */ON.add('kill',e=>{X2();if((e.boss||e.champ)&&chance(.12)){const lk=Object.keys(PETS).filter(k=>!P.pets[k]);if(lk.length){const k=pick(lk);P.pets[k]=1;banner('Yeni evcil: '+PETS[k].n,'Gardıroptan seç');sfx('myth');}}},100,'fun16-evcil');
 /* 16_fun.js:145 */ON.add('kill',e=>{if(!inDungeon())return;const now=performance.now();KC.push(now);while(KC.length&&now-KC[0]>6000)KC.shift();
  if(KC.length>=5&&!Z.enemies.some(o=>!o.dead&&o!==e&&Math.hypot(o.x-P.x,o.z-P.z)<14)){KC.length=0;hitstop(.25);camPunch(0,0,.3);bigMsg('TEMİZ!','#ffe0a8');sfx('elitekill');}},100,'fun16-seri');

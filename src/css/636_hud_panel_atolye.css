@@ -1,0 +1,71 @@
+/* 636 · A smaller visual footprint without a smaller touch target. No protected HUD selectors. */
+@media (pointer:coarse){
+ html body.duz593 #panel#panel[data-ui636]{
+  --u636:calc(1px / var(--pz,1));
+ }
+ html body.duz593 #panel#panel[data-ui636]>.ph{
+  padding-inline:calc(8 * var(--u636))!important;
+  background:#201912;
+  border-bottom-color:#755d3f;
+ }
+ html body.duz593 #panel#panel[data-ui636]>.ph>#pTitle{
+  font-size:calc(16 * var(--u636))!important;
+  color:#f4e1b9!important;
+  letter-spacing:.025em;
+ }
+ html body.duz593 #panel#panel[data-ui636]>.ph>#pGold{
+  font-size:calc(12 * var(--u636))!important;
+  color:#e8ca91!important;
+  padding-inline:calc(4 * var(--u636))!important;
+ }
+ html body.duz593 #panel#panel[data-ui636]>.ph>:is(#pClose,#pHome149,#pBack26),
+ html body.duz593 #panel#panel[data-ui636] #pTabs>.tab{
+  height:auto!important;
+  min-height:calc(45 * var(--u636))!important;
+  min-width:calc(45 * var(--u636))!important;
+  border-color:#765e41!important;
+  touch-action:manipulation;
+ }
+ /* Real 44px hit boxes; legacy pseudo-elements must not extend over the next control. */
+ html body.duz593 #panel#panel[data-ui636] :is(#pClose,#pHome149,#pBack26,#pTabs>.tab)::after{pointer-events:none}
+ html body.duz593 #panel#panel[data-ui636] #pTabs>.tab{
+  color:#dbc8a8!important;
+  font:600 calc(13 * var(--u636))/1.18 var(--ft76,Cinzel),serif!important;
+  background:#2b2219;
+ }
+ html body.duz593 #panel#panel[data-ui636] #pTabs>.tab[aria-pressed="true"]{
+  color:#fff0cf!important;background:#46321d!important;
+  border-color:#b2905e!important;box-shadow:inset 0 -2px #b2905e!important;
+ }
+ html body.duz593 #panel#panel[data-ui636] :is(#pTabs>.tab,#pClose,#pHome149,#pBack26):focus-visible{
+  outline:2px solid #fae1af!important;outline-offset:-3px;
+ }
+ html body.duz593 #panel#panel[data-ui636] #pBody{overscroll-behavior-y:contain;scroll-padding-block:12px;}
+ html body.duz593 #panel#panel[data-ui636] #pBody :is(.tip0,.bagEmpty615){
+  color:#e0d0b7!important;line-height:1.45;
+ }
+ /* Narrow HUD notices remain mouse-through, legible, and visually subordinate to combat. */
+ html body.hud-mob #banner.show[data-note230]{
+  gap:2px!important;flex-direction:column!important;align-items:flex-start!important;
+  max-width:min(39vw,250px)!important;padding:5px 8px!important;
+  background:#1b1614f2!important;border-color:#92744e!important;
+ }
+ html body.hud-mob #banner.show[data-note230]>h2{font-size:12px!important;color:#ffedcb!important}
+ html body.hud-mob #banner.show[data-note230]>p{font-size:11px!important;color:#e8d7b8!important}
+}
+/* Narrow panels: use the full width for real controls instead of a horizontal carousel. */
+@media(pointer:coarse) and (max-width:720px){
+ html body.duz593 #panel#panel[data-ui636]>.ph:has(#pTabs>.tab){
+  grid-template-columns:auto minmax(0,1fr) 0 auto var(--t593) var(--t593);
+ }
+ html body.duz593 #panel#panel[data-ui636]>.ph:has(#pTabs>.tab)>#pTitle{max-width:none}
+ html body.duz593 #panel#panel[data-ui636]>.ph>#pTabs:has(>.tab):not(:has(>.tab:nth-child(6))){
+  grid-column:1/-1;grid-row:2;justify-self:stretch;
+  display:flex!important;flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-start!important;
+  gap:calc(5 * var(--u636));padding-block:calc(4 * var(--u636));
+  -webkit-mask-image:none!important;mask-image:none!important;
+ }
+ html body.duz593 #panel#panel[data-ui636]>.ph>#pTabs:has(>.tab):not(:has(>.tab:nth-child(6)))>.tab{
+  flex:1 1 15%;min-width:calc(45 * var(--u636))!important;margin:0;
+ }
+}

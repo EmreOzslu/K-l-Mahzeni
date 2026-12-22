@@ -9,7 +9,7 @@ Kurulum:  oturum başı kancası (.claude/hooks/basla.sh) kendiliğinden kurar; 
 Kullanım: python3 tools/qa.py [--quick: yalnız yatay mobil]           (kökte derlenmiş index.html'i kendi sunucusuyla test eder)
 Çıkış kodu: hata varsa 1. Ekran görüntüleri: qa_out/
 """
-import asyncio, functools, http.server, os, socketserver, sys, threading
+import asyncio, functools, http.server, os, sys, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'qa_out')
@@ -23,7 +23,7 @@ def serve():
         def log_message(self, *a):
             pass
     h = functools.partial(Quiet, directory=ROOT)
-    s = socketserver.TCPServer(('127.0.0.1', 0), h)
+    s = http.server.ThreadingHTTPServer(('127.0.0.1', 0), h)
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return s, s.server_address[1]
 
@@ -39,7 +39,7 @@ async def run(p, port, name, w, h, mob):
     pg.on('console', lambda m: errs.append('konsol: ' + m.text[:200]) if m.type == 'error' and not ('WebSocket connection' in m.text and '/mqtt' in m.text) else None)
     pg.on('response', lambda r: errs.append(f'HTTP {r.status}: {r.url[-90:]}') if r.status >= 400 else None)
     await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')")
-    await pg.goto(f'http://127.0.0.1:{port}/index.html')
+    await pg.goto(f'http://127.0.0.1:{port}/index.html',timeout=90000)
     await pg.wait_for_timeout(4000)
     ev = lambda c: pg.evaluate('c=>window.__ev(c)', c)
     clean = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
