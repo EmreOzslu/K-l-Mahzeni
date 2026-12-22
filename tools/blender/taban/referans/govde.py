@@ -21,6 +21,29 @@ def V(*a):return Vector(a)
 for v in body.data.vertices:v.co=bur(v.co)
 for b_ in J:J[b_]=(bur(J[b_][0]),bur(J[b_][1]))
 EYES={q:bur(Vector(EYES[q])) for q in EYES}
+# yüz ölçüsü: göz, kaş, ağız ve çene referanstan ölçülen yere çekilir
+ES,EK=(1.10,.0) if KN else (1.24,.0026)
+_e=(EYES['l'],EYES['r']);_ez=_e[0].z;_ey=_e[0].y
+def yuzw(c):
+    o=c.copy()
+    if c.z<_ez-.16 or c.z>_ez+.09 or c.y>_ey+.06:return o
+    for q,s_ in zip(_e,(1,-1)):
+        w=1-sst(.017,.036,(c-q).length);o+=(c-q)*(ES-1)*w
+        if w>0:
+            r_=o-q;dx=r_.x*s_;r_.z=r_.z*(1-(.10 if KN else (.05 if r_.z>0 else .06))*w)+(.05 if KN else .11)*dx*w;L0=(c-q).length*(1+(ES-1)*w);rm=.0126*ES
+            if (c-q).length<.0142 and r_.y<0:
+                h2=r_.x**2+r_.z**2;r_.y=min(r_.y,-math.sqrt(max(1e-9,max(rm,min(L0,rm*1.06))**2-h2)))
+            o=q+r_
+        o+=V(s_*EK*w,0,0)
+    dz=c.z-_ez;ax=abs(c.x)
+    k=math.exp(-((dz-.021)/.0085)**2)*(1-sst(.040,.062,ax))*(.35+.65*sst(.004,.016,ax));o.z-=(.0045 if KN else .0040)*k;o.y-=(.0022 if KN else .0006)*k
+    mz=-.0655 if KN else -.0615
+    k=math.exp(-((dz-mz)/.013)**2)*(1-sst(.018,.042,ax));o.x+=c.x*(.04 if KN else .15)*k
+    if not KN:o.z+=(dz-mz)*.14*k+.0016*k*sst(.012,.025,ax)
+    k=sst(-.050,-.095,dz)*sst(-.15,-.125,dz);o.x*=1-(.03 if KN else .075)*k
+    return o
+for v in body.data.vertices:v.co=yuzw(v.co)
+EYES={'l':_e[0]+V(EK,0,0),'r':_e[1]-V(EK,0,0)}
 e,er=EYES['l'],EYES['r'];hh,ht=J['head'];hy=(hh.y+ht.y)/2+.005;nz=J['neck_01'][0].z;pz=J['pelvis'][0].z
 # omuz: T-pozda deri bükülmesi sivriltir; eklem çevresini yumuşak geçişle toparla
 bm=bmesh.new();bm.from_mesh(body.data);bm.verts.ensure_lookup_table();W_=[1-sst(.05,.17,min((v.co-J['upperarm_l'][0]).length,(v.co-J['upperarm_r'][0]).length)) for v in bm.verts]
@@ -50,7 +73,8 @@ BASE=body;body=hi(BASE,2);BASE.hide_render=True;body.name='Beden'
 BV1=BVHTree.FromObject(BASE,C.evaluated_depsgraph_get())
 def yz(x,dz):return BV1.ray_cast(V(x,-.6,e.z+dz),V(0,1,0))[0]
 CZ=[]  # (noktalar, genişlik, derinlik)
-CZ+=[([yz(.0062,.014),yz(.0070,.026)],.0022,.0005 if KN else .00012)]
+CZ+=[([yz(.0062,.010),yz(.0066,.018),yz(.0056,.027)],.0021,.0009 if KN else .00012)]
+if KN:CZ+=[([yz(-.0068,.011),yz(-.0072,.018),yz(-.0060,.025)],.0021,.0008),([yz(-.030,.040),yz(-.010,.0385),yz(.012,.039),yz(.030,.041)],.0022,.00035),([yz(.0185,-.036),yz(.0255,-.048),yz(.029,-.058)],.0026,.0006),([yz(-.0185,-.036),yz(-.0255,-.048),yz(-.029,-.058)],.0026,.0006)]
 if KN:YARA=[[yz(.024,.043),yz(.0275,.030),yz(.0305,.0175)],[yz(.0375,-.017),yz(.0415,-.027),yz(.0465,-.036)]]
 else:YARA=[[yz(.050,-.026),yz(.044,-.031)]]
 for i_,y_ in enumerate(YARA):CZ.append((y_,.0021 if i_<2 and KN else .0016,.0007 if i_<2 and KN else .0003))
@@ -65,12 +89,19 @@ for pts,w,dp in CZ:
     d=segd(co[hd],pts)/w;D_[hd]+=-dp*np.exp(-d*d)+dp*.38*np.exp(-((d-1.7)/.7)**2)
 co=co+no*D_[:,None];body.data.vertices.foreach_set('co',co.ravel());body.data.update()
 BV0=BVHTree.FromObject(body,C.evaluated_depsgraph_get())
+_c=np.empty(N_*3,'f');body.data.vertices.foreach_get('co',_c);_c=_c.reshape(-1,3);rim=np.zeros(N_,'f')
+for q,s_ in((e,1),(er,-1)):
+    r_=_c-np.array(tuple(q),'f');dd=np.linalg.norm(r_,axis=1)/(.0123*ES);ust=np.clip((r_[:,2]+.13*0+.002)/.004,0,1);dis_=np.clip(r_[:,0]*s_/.012+.75,0,1)
+    k=np.clip((1.16-dd)/.07,0,1)*(r_[:,1]<-.002)*(.35+.65*ust)*(.45+.55*dis_);rim=np.maximum(rim,k.astype('f'))
+_a=body.data.attributes.new('rim','FLOAT','POINT');_a.data.foreach_set('value',rim)
 g=G('Ten')
+def attr(n):
+    a=g.N.new('ShaderNodeAttribute');a.attribute_name=n;return a.outputs['Fac']
 def rgb(p):
     t=g.N.new('ShaderNodeTexImage');t.image=bpy.data.images.load(p,check_existing=True);u=g.N.new('ShaderNodeUVMap');u.uv_map='UVMap';g.L.new(u.outputs[0],t.inputs[0]);return t.outputs[0]
 A,Y=rgb(tx),rgb(ty);col=g.mix(A,Y,AGE);bc=g.N.new('ShaderNodeBrightContrast');bc.inputs['Contrast'].default_value=.12 if KN else .16;bc.inputs['Bright'].default_value=-.02;g.L.new(col,bc.inputs[0]);col=bc.outputs[0]
 bw=g.N.new('ShaderNodeRGBToBW');g.L.new(col,bw.inputs[0])
-hs=g.N.new('ShaderNodeHueSaturation');hs.inputs['Saturation'].default_value=.92 if KN else .90;hs.inputs['Value'].default_value=.44 if KN else .54;g.L.new(col,hs.inputs['Color']);col=g.mix(hs.outputs[0],(1.,.83,.71,1),.75,'MULTIPLY')
+hs=g.N.new('ShaderNodeHueSaturation');hs.inputs['Saturation'].default_value=.80 if KN else .82;hs.inputs['Value'].default_value=.44 if KN else .54;g.L.new(col,hs.inputs['Color']);col=g.mix(hs.outputs[0],(1.,.83,.71,1),.75,'MULTIPLY')
 col=g.mix(col,(.62,.22,.17,1),g.math('MULTIPLY',g.ramp(g.noise(13,5,rough=.65),.48,.75),.13));col=g.mix(col,(.34,.34,.42,1),g.math('MULTIPLY',g.ramp(g.noise(6,4),.5,.75),.07))
 fk=g.ramp(g.noise(330,2,rough=.6),.70,.76);reg=g.math('MAXIMUM',g.sph((0,e.y,e.z-.03),.10,.3),g.math('MULTIPLY',g.ramp(g.noise(3,2),.45,.6),.6));col=g.mix(col,(.22,.09,.045,1),g.math('MULTIPLY',g.math('MULTIPLY',fk,reg),.30))
 sc=None
@@ -87,10 +118,9 @@ for sg in(1,-1):
     q_=e if sg>0 else er;col=g.mix(col,(.10,.05,.045,1) if KN else (.035,.022,.030,1),g.math('MULTIPLY',g.sph((q_.x+(0 if KN else sg*.004),q_.y-.010,q_.z+(.003 if KN else .0045)),.024,.15,(.85,.4,1.45)),.26 if KN else .62))
 if not KN:
     for sg,q_ in((1,e),(-1,er)):
-        for kx,kz,rr,kk in((.012,.0058,.0062,.8),(.017,.0062,.0052,.8),(.0215,.0085,.0040,.75),(.0045,.0068,.0060,.6),(-.004,.0062,.0052,.5),(.010,-.0068,.0056,.45),(.003,-.0074,.0052,.35)):col=g.mix(col,(.018,.012,.013,1),g.math('MULTIPLY',g.sph((q_.x+sg*kx,q_.y-.010,q_.z+kz),rr,.1,(.7,.3,1.25)),kk))
+        for kx,kz,rr,kk in((.012,.0058,.0062,.8),(.017,.0062,.0052,.8),(.0215,.0085,.0040,.75),(.0045,.0068,.0060,.6),(-.004,.0062,.0052,.5),(.010,-.0068,.0056,.45),(.003,-.0074,.0052,.35)):col=g.mix(col,(.018,.012,.013,1),g.math('MULTIPLY',g.sph((q_.x+sg*kx*ES,q_.y-.012,q_.z+kz*ES),rr*1.12,.1,(.7,.3,1.25)),kk))
+col=g.mix(col,(.030,.016,.014,1) if KN else (.010,.007,.008,1),g.math('MULTIPLY',attr('rim'),.55 if KN else .96))
 lp=g.ramp(g.img(MD+'/textures/mpfb_lips.jpg'),.1,.7);col=g.mix(col,(.30,.115,.09,1) if KN else (.24,.075,.060,1),g.math('MULTIPLY',lp,.22 if KN else .60))
-def attr(n):
-    a=g.N.new('ShaderNodeAttribute');a.attribute_name=n;return a.outputs['Fac']
 col=g.mix(col,(.016,.011,.010,1),g.math('MULTIPLY',attr('sacd'),.86));col=g.mix(col,(.075,.055,.052,1),g.math('MULTIPLY',attr('sakd'),.42))
 isn=g.math('MULTIPLY',g.ramp(g.noise(38,7,rough=.72),.50,.66),g.math('MAXIMUM',g.sph((.052,e.y+.02,e.z-.045),.042,.2),g.math('MAXIMUM',g.sph((-.056,e.y+.02,e.z-.028),.036,.2),g.sph((.012,e.y,e.z+.050),.030,.2))));col=g.mix(col,(.035,.028,.026,1),g.math('MULTIPLY',isn,.26 if KN else .07))
 po=g.N.new('ShaderNodeTexVoronoi');po.inputs['Scale'].default_value=950;g.L.new(g.o,po.inputs['Vector']);p2=g.ramp(po.outputs[0],0,.5)
@@ -103,10 +133,10 @@ body.data.materials.clear();body.data.materials.append(g.end(col,r,0.,g.bump(h,.
 GZ=(-.0008,-.0012)
 def eye(q,irc):
     g=G('Goz');c=g.N.new('ShaderNodeVectorMath');c.operation='SUBTRACT';g.L.new(g.o,c.inputs[0]);c.inputs[1].default_value=(q.x+GZ[0],q.y,q.z+GZ[1]);s=g.N.new('ShaderNodeSeparateXYZ');g.L.new(c.outputs[0],s.inputs[0]);X,Z_=s.outputs[0],s.outputs[2]
-    d=g.math('MULTIPLY',g.math('SQRT',g.math('ADD',g.math('MULTIPLY',X,X),g.math('MULTIPLY',Z_,Z_))),.90 if KN else .85);an=g.math('ARCTAN2',X,Z_);cb=g.N.new('ShaderNodeCombineXYZ');g.L.new(g.math('MULTIPLY',an,3.5),cb.inputs[0]);g.L.new(g.math('MULTIPLY',d,45.),cb.inputs[1]);f=g.noise(5,4,cb.outputs[0])
+    d=g.math('MULTIPLY',g.math('SQRT',g.math('ADD',g.math('MULTIPLY',X,X),g.math('MULTIPLY',Z_,Z_))),(.90 if KN else .80)/ES);an=g.math('ARCTAN2',X,Z_);cb=g.N.new('ShaderNodeCombineXYZ');g.L.new(g.math('MULTIPLY',an,3.5),cb.inputs[0]);g.L.new(g.math('MULTIPLY',d,45.),cb.inputs[1]);f=g.noise(5,4,cb.outputs[0])
     ir=g.mix(lin(irc,.35),lin(irc,1.5),g.ramp(f,.3,.7));ir=g.mix(lin(0x5a4020),ir,g.ramp(d,.0022,.0036));ir=g.mix(ir,lin(irc,.05),g.ramp(d,.0046,.0057));ir=g.mix((.001,.001,.001,1),ir,g.ramp(d,.0020,.0024))
     vn=g.ramp(g.math('ABSOLUTE',g.math('SUBTRACT',g.noise(170,3,dist=1.5),.5)),0,.035,(1,1,1,1),(0,0,0,1));w=g.mix(lin(0xc3b8ac),lin(0xa8685c),g.ramp(d,.0065,.013));w=g.mix(w,lin(0x9a4038),g.math('MULTIPLY',g.math('MULTIPLY',vn,g.ramp(d,.006,.011)),.45))
-    k=g.math('MULTIPLY',g.ramp(d,.0053,.0060,(1,1,1,1),(0,0,0,1)),g.math('LESS_THAN',s.outputs[1],0.));return prim('uv_sphere',tuple(q),(.0123,)*3,m=g.end(g.mix(w,ir,k),.12,0.,Coat_Weight=1.,Coat_Roughness=.03,Subsurface_Weight=.05),segments=48,ring_count=32)
+    k=g.math('MULTIPLY',g.ramp(d,.0053,.0060,(1,1,1,1),(0,0,0,1)),g.math('LESS_THAN',s.outputs[1],0.));return prim('uv_sphere',tuple(q),(.0123*ES,)*3,m=g.end(g.mix(w,ir,k),.12,0.,Coat_Weight=1.,Coat_Roughness=.03,Subsurface_Weight=.05),segments=48,ring_count=32)
 for q in(e,er):eye(q,0x5a4632 if KN else 0x86887e)
 C.view_layer.update();bv=BVHTree.FromObject(body,C.evaluated_depsgraph_get())
 def onface(x,z):
@@ -114,9 +144,9 @@ def onface(x,z):
 R=random
 br=[]
 for s in(1,-1):
-    for i in range(760 if KN else 640):
-        t=R.random();th=.0050 if KN else .0036;w=th*(1-.35*max(0,.18-t)/.18)*(1 if t<.55 else max(.12,1-(t-.55)/.5));x=s*((.0100 if KN else .0095)+t*(.043 if KN else .044))+R.gauss(0,.0005)
-        z=e.z+(.0112+.0068*sst(0,.62,t)-.0070*sst(.62,1,t) if KN else .0135+.0088*sst(0,.70,t)-.0062*sst(.70,1,t))+R.uniform(-1,1)*w
+    for i in range(1000 if KN else 900):
+        t=R.random();th=.0038 if KN else .0036;w=th*(1-.35*max(0,.18-t)/.18)*(1 if t<.55 else max(.12,1-(t-.55)/.5));x=s*((.0100 if KN else .0095)+t*(.043 if KN else .044))+R.gauss(0,.0005)
+        z=e.z+(.0092+.0058*sst(0,.60,t)-.0062*sst(.62,1,t) if KN else .0136+.0076*sst(0,.74,t)-.0062*sst(.74,1,t))+R.uniform(-1,1)*w
         p,n=onface(x,z)
         if p is None:continue
         if KN and s>0 and abs(p.x-.0290)<.0013:continue
@@ -129,11 +159,11 @@ for q,s in((e,1),(er,-1)):
         for i in range(N_):
             t=(i+R.uniform(-.4,.4))/(N_-1);inn=t if s>0 else 1-t
             if inn<.20:continue
-            x=q.x+(t-.5)*.0275;best=None
-            for k in range(60):
-                z=q.z+up*(.0145-k*.00025);p,n=onface(x,z)
+            x=q.x+(t-.5)*.0275*ES;best=None
+            for k in range(80):
+                z=q.z+up*(.0145*ES-k*.00025);p,n=onface(x,z)
                 if p is None:continue
-                if (p-q).length<.0145:break
+                if (p-q).length<.0145*ES:break
                 best=(p,n)
             if not best:continue
             p,n=best;o=V((t-.5)*.9+R.gauss(0,.1),-1,0).normalized();L=((.0062 if KN else .0066+.0052*inn) if up>0 else (.0034 if KN else .0042))*R.uniform(.7,1.15);ls.append([tuple(p+o*L*u+V(0,0,up)*L*(.75*u*u)*(1 if up>0 else .5)) for u in(0,.3,.6,.85,1)])

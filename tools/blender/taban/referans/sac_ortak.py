@@ -3,9 +3,10 @@ me=body.data;me.calc_loop_triangles();vc=np.empty(len(me.vertices)*3,'f');me.ver
 def samp(n,mask):
     k=np.where(mask(cen))[0];w=ar_[k]/ar_[k].sum();c=np.random.choice(k,n,p=w);a=np.sqrt(np.random.rand(n,1));b=np.random.rand(n,1);p=TC[c,0]*(1-a)+TC[c,1]*a*(1-b)+TC[c,2]*a*b;return [(Vector(p[i]),Vector(nr[c[i]])) for i in range(n)]
 def hl(P):
-    f=(hy-P[:,1])/.1;a=np.abs(P[:,0])/.075;b0=.053 if KN else .061;j=np.array([MN.noise(Vector(q)*70) for q in P])*.004;rec=(.001*np.exp(-((a-.62)/.22)**2) if KN else 0)
+    f=(hy-P[:,1])/.1;a=np.abs(P[:,0])/.075;b0=.053 if KN else .067;j=np.array([MN.noise(Vector(q)*70) for q in P])*.004;rec=(.001*np.exp(-((a-.62)/.22)**2) if KN else 0)
     ln=np.where(f>.35,e.z+b0-.014*a*a+rec,e.z+b0-.014*a*a-(.35-f)*(.125 if KN else .150))+j*(1 if KN else 1.6)
-    ear=(np.abs(P[:,0])>.066)&(P[:,2]<e.z+.014)&(P[:,1]<hy+.016)&(P[:,1]>hy-.03);wp=0 if KN else .0;return (P[:,2]>np.maximum(ln-(0 if KN else .012*np.exp(-(P[:,0]/.012)**2)*(P[:,1]<hy-.05)),e.z-(.112 if KN else .108)))&~ear
+    if not KN:ln=ln-.11*np.maximum(0,np.minimum(a,1)-.25)**1.6*(f>.2)
+    ear=(np.abs(P[:,0])>.066)&(P[:,2]<e.z+.014)&(P[:,1]<hy+.016)&(P[:,1]>hy-.03);wp=0 if KN else .0;return (P[:,2]>np.maximum(ln-(0 if KN else .013*np.exp(-(np.abs(P[:,0])/.016)**1.5)*(P[:,1]<hy-.05)),e.z-(.112 if KN else .108)))&~ear
 def hm(c):
     m=(c[:,2]>e.z-.09)&(np.abs(c[:,0])<.1);r=np.zeros(len(c),bool);r[m]=hl(c[m]);return r
 def spl(P,n):

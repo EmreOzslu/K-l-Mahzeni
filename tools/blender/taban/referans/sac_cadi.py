@@ -1,16 +1,22 @@
 exec(open(BU+'sac_ortak.py').read())
-boya('sacd',hm)
-BAG=V(0,hy+.060,e.z+.098)  # tepe düğümü
+boya('sacd',hm,14)
+BAG=V(0,hy+.052,e.z+.100)  # tepe düğümü
 def yol(p,n,rn,off,son=None):
     """kafa yüzeyini izleyerek düğüme taranmış tel"""
     B_=son or BAG;L=(B_-p).length;K=max(8,int(L/.007));Q=[]
     for i in range(K+1):
-        t=i/K;q=p.lerp(B_,t);h_,nn,_,ds=bv.find_nearest(q);w=sst(.80,1,t);o=off*math.sin(min(1,t*5)*1.57);Q.append((h_+nn*(o+.0012)).lerp(q,w) if (q-h_).dot(nn)<o or t<.8 else q)
+        t=i/K;q=p.lerp(B_,t);h_,nn,_,ds=bv.find_nearest(q);w=sst(.80,1,t);o=off*sst(0,.60,t);Q.append((h_+nn*(o+.0007+.0008*min(1,t*6))).lerp(q,w) if (q-h_).dot(nn)<o or t<.8 else q)
     return smo(Q,3)
-def akmi(p):return .006<p.x<.024 and p.y<hy-.045
+def akmi(p):return .003+.10*max(0,p.z-e.z-.060)<p.x<.021+.35*max(0,p.z-e.z-.060) and p.y<hy-.030
 A=[];W=[]
-for k,(p,n) in enumerate(samp(1900,hm)):
-    rn=random.Random(k);pts=spl([tuple(q) for q in yol(p,n,rn,rn.uniform(.002,.009))],30);(W if akmi(p) else A).extend(tutam(pts,rn,34,rn.uniform(.0012,.0024),.75,5,.0006))
+for k,(p,n) in enumerate(samp(3400,hm)):
+    rn=random.Random(k);kn_=not hm(np.array([tuple(p+V(0,-.004,-.009))]))[0] and p.y<hy-.02
+    if kn_ and rn.random()<.72:continue
+    u_=.5+.5*MN.noise(V(math.atan2(p.x,p.z-e.z)*7,1.7,0))*1.6;pts=spl([tuple(q) for q in yol(p,n,rn,max(.0015,.0032+.0060*u_+rn.gauss(0,.0008)))],34);(W if akmi(p) else A).extend(tutam(pts,rn,20,rn.uniform(.0008,.0017),.8,5,.0005))
+# alın çizgisinde ince bebek saçları: kesik kâkül kenarını eritir
+for k,(p,n) in enumerate(samp(26000,hm)):
+    if p.y>hy-.035 or hm(np.array([tuple(p+V(0,-.004,-.007))]))[0]:continue
+    rn=random.Random(20000+k);q0=p+V(0,-.001,-abs(rn.gauss(0,.0032)));pts=yol(q0,n,rn,rn.uniform(.0006,.0042));A.append(np.array(spl([tuple(q) for q in pts[:max(4,int(len(pts)*rn.uniform(.35,.9)))]],18)))
 def orgu(path,R_,rb,per,tur,mlz,uc_=1.,ak=None,taper=None,sd=0,al=.55):
     """üç kollu gerçek örgü: kollar sekiz çizerek birbirinin üstünden geçer"""
     P=ornek(path,.0035);K=len(P);T=[(P[min(i+1,K-1)]-P[max(i-1,0)]).normalized() for i in range(K)];N=[bv.find_nearest(p)[1] for p in P];N=smo([(n-t*n.dot(t)).normalized() for n,t in zip(N,T)],12);out=[[],[],[]];L=(K-1)*.0035
@@ -30,7 +36,7 @@ for sg in(1,-1):
         for i,b in enumerate(o):(W if r_==0 and sg>0 and i==0 else A).extend(b)
 # tepe düğümü: üst üste iki kıvrım
 for k in range(3):
-    c=[BAG+V(math.cos(a)*(.024-.005*k),math.sin(a)*(.022-.004*k)+.004*k,.004+.013*k+.004*math.sin(a*2+k)) for a in np.linspace(0,6.6,44)];o=orgu(c,.0085,.0072,160,.055,None,sd=60+k);[A.extend(b) for b in o]
+    c=[BAG+V(math.cos(a)*(.031-.008*k),math.sin(a)*(.025-.006*k)+.004*k,.002+.013*k+.004*math.sin(a*2+k)) for a in np.linspace(0,6.6,44)];o=orgu(c,.0105,.0092,300,.060,None,sd=60+k);[A.extend(b) for b in o]
 # ana örgü: düğümden arkaya, bele kadar
 wy=lambda y:(GY-y)/KP;zz=[wy(16),wy(12),wy(24),wy(48),wy(80),wy(140),wy(200),wy(250),wy(300)];y0=BAG.y;yy=[y0+.002,y0+.018,y0+.036,y0+.046,y0+.050,y0+.052,y0+.054,y0+.056,y0+.056]
 path=[V(.002*math.sin(i*1.3),y,z) for i,(y,z) in enumerate(zip(yy,zz))];path=[Vector(q) for q in spl([tuple(p) for p in path],120)]
