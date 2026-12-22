@@ -65,7 +65,7 @@ if(d678[3].x>0.){
  /* seçici doygunluk: sönük soğuk renk toprağa döner, parlak büyü ve sıcak renk kalır */
  float pr6=smoothstep(.22,.6,max(c6.x,max(c6.y,c6.z))),so=max(0.,c6.z-c6.x*.82)*(1.-pr6);
  c6=vec3(c6.x+so*.3,c6.y+so*.06,c6.z-so*.8);
- float ye=max(0.,c6.y-max(c6.x,c6.z)*1.04)*(1.-pr6);c6.xy+=vec2(.34,-.52)*ye;
+ float ye=max(0.,c6.y-max(c6.x,c6.z)*1.04)*(1.-smoothstep(.5,.95,max(c6.x,max(c6.y,c6.z))));c6*=1.-min(.45,ye*3.5);c6.xy+=vec2(.18,-.62)*ye;
  c6=mix(vec3(Y),c6,d678[5].w);
  c6=mix(c6,Y*d678[4].xyz,(1.-smoothstep(.02,.34,Y))*d678[4].w*(1.-.55*kL));
  c6*=mix(vec3(1.),d678[5].xyz*mix(vec3(1.),mL/max(eL,.001)+.35,.32),kL*(1.-.6*pr6));
