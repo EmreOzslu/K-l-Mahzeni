@@ -41,6 +41,7 @@ with sync_playwright() as w,w.chromium.launch(**opts) as b:
    p.goto(url,wait_until='domcontentloaded',timeout=50000);p.wait_for_function("typeof bagQA637==='function'")
    ev=lambda s:p.evaluate('s=>bagQA637(s)',s)
    assert ev(setup)
+   p.locator('#panel').evaluate("e=>Promise.all(e.getAnimations().filter(a=>a.effect.getTiming().iterations===1).map(a=>a.finished))")
    tip=p.locator('.inv5 #tip')
    p.locator('.bag5 [data-i="0"]').tap()
    assert ev('SEL.it===items637[0]&&P.eq.armor===eq637&&JSON.stringify([P.hp,P.mp,P.es])===JSON.stringify(health637)')

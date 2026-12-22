@@ -49,6 +49,7 @@ def check(browser,code,width,height,mobile,active):
    return original
   assert ev("openNpc('smith');PANEL==='npc'")
   panel=p.locator('#panel');tabs=panel.locator('#pTabs > .tab')
+  p.locator('#panel').evaluate("e=>Promise.all(e.getAnimations().filter(a=>a.effect.getTiming().iterations===1).map(a=>a.finished))")
   assert tabs.count()==5,(tabs.all_text_contents(),panel.locator('#pBody').inner_text()[:350])
   assert panel.get_attribute('data-ui636')=='npc'
   assert tabs.first.get_attribute('aria-pressed')=='true'
