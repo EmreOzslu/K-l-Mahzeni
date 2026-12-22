@@ -38,7 +38,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(1500)
         if OUT: pg.screenshot(path=f'{OUT}_{yer}b.png')
         if acik:
-            ok('fener yansıması ve tehdit silueti besleniyor',bek("CEHRE678.S.lit.length>0&&CEHRE678.S.el.length>0",10))
+            ok('fener yansıması ve tehdit silueti besleniyor',bek("CEHRE678.S.lit.some(q=>q.l&&q.w>.3)&&CEHRE678.S.el.length>0",10))
             ev("(()=>{const e=Z.enemies.find(e=>!e.dead&&!e.boss&&Math.hypot(e.x-P.x,e.z-P.z)<9);killEnemy(e);return 1})()");ok('ölüm yerde ışık halkası bırakıyor',ev("CEHRE678.S.imp.some(i=>i.p>0&&i.a<i.l)"))
         ev("P.mp=1e4;useSkill(0);1");pg.wait_for_timeout(300)
         if OUT: pg.screenshot(path=f'{OUT}_{yer}c.png')

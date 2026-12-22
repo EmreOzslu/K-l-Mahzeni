@@ -35,3 +35,9 @@
 - Emre'nin onayıyla terk edilmiş DOT-JACK-FRAME-IMPACT kilidi kaldırıldı (604, 297, loading-first-frame.mjs serbest).
 - 297: sahne hazırsa kart en az 0,9 sn; dokular iniyorsa (`DOKUQ.n>0`) eski üst sınır 3,15 sn. 12 sn'lik oyun açılışı aynen. Yazılımsal çizimde iniş 4,3 → 1,7–2,9 sn; cihazda ölçülmedi. Test `inis297.py`.
 - `loadcard297.cjs` bundan önce de kırıktı (`IN27` tanımsız) ve sabit 3150 ms bekliyor; yerini `inis297.py` aldı.
+
+## Işık dili (2026-12-22, Emre: mavi yerine sarımsı loşluk, seçici kontrast, gerçekçi ışık dağılımı)
+- Tek sahip `678_cehre.js`. Mavi gölge çifti kalktı. En yakın 8 fener + meşale piksel başına hesaplanır (ters kare sönüm, yüzey yönü, yumuşak yuva geçişi); kontrast ve doygunluk ışık miktarına bağlı. Gerçek ışık eklenmedi, duvar arkası gölgeleme yok.
+- Ortam (sis, fon, gök, ay, uçurum tabanı, büyük sis düzlemleri) kaynağı değiştikçe bir kez ısıtılır; bölge türü `z.pr678` ile girişte belirlenir.
+- PC birleştirici tamponu 8 bit doğrusaldan 16 bit yarım kayana geçti: loşlukta basamaklanma ve yeşile kayma vardı.
+- Test: `isik678.py [ön ek] [yer]`. Yazılımsal çizimde +%2–7 (katlar birebir aynı değil). Cihazda ölçülmedi. LOW'da 678 kapalı.
