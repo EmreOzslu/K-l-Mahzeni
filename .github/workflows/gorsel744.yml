@@ -20,6 +20,5 @@ jobs:
           pip install -q playwright
           python -m playwright install --with-deps ${{ matrix.t }}
       - run: |
-          cp index.html /tmp/yeni.html
-          git fetch -q --depth=1 origin 03bbfca585de188aa0e154fc122f3ce5ab31ee9c && git show FETCH_HEAD:index.html > /tmp/eski.html
-          timeout 500 python3 -u tools/tests/_ses_web_gecici.py ${{ matrix.t }}
+          if [ "${{ matrix.t }}" = webkit ]; then python3 -u tools/tests/_ses_web_gecici.py; else
+          export KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1); cd tools/tests && timeout 540 python3 -u ad736.py; fi
