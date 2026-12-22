@@ -68,3 +68,23 @@
 - [ ] 4 · Malzeme: tek renk yüzey yok; malzemeye göre pürüzlülük ve aşınma; ayak zeminde, temas gölgesi var.
 - [ ] 5 · Tür: düşmanda arketip beden ve okunur hazırlık/vuruş/toparlanma; patronda aksesuarlar kemikte; hayvanda adım fazı.
 - [ ] 6 · Bütçe: `tools/beden.py --kapi` (çizim çağrısı, üçgen, kutu sayısı, ayak teması) ve `tools/perf.py` geçer; `--foto` yakın çekimi bakıldı; LOW kalitede sade.
+
+## Sınıf kimliği: beden değil, eşya (Emre kararı, 2026-12-11)
+Sınıflar arası farkı **ağırlıklı olarak eşyadan** al: zırh parçalarının biçimi, malzemesi, süsü, katmanları, silah ve aksesuar. Beden tipi (kas/kilo) yalnız hafif bir taban farkı; asıl iş üstüne giyilende.
+- **Taban gövde:** cinsiyet başına ortak, kas/kilo farkı ölçülü (nekromant zayıf, şövalye yapılı yeter; uç değerlere gitme). `tools/blender/mh.py` kas/kilo ızgarası buna yeter.
+- **Kimlik eşyada:** her sınıfın yuva parçaları (kg_helm/armor/gloves/boots/belt) kendi dilinde: şövalye plaka + pirinç + tabard; bekçi demir + zincir + turkuaz; nekromant deri korse + kemik + kukuleta. Yeni sınıf = yeni parça seti, aynı gövde boru hattı.
+- **Gelecek adım:** parçalar nadirlik/eşya türüne göre çeşitlensin (aynı yuvaya birden çok model ya da renk/süs varyantı); karakter eşya topladıkça görünüşü değişsin (Diablo/PoE yolu).
+- **Destek katmanları:** duruş ve yürüyüş (CLS17, 171) silueti tamamlar; beden farkı bunlardan sonra gelir.
+
+## Bekleyen: prosedürel rig mirasını Blender modellerine taşı (Emre notu, 2026-12-11 · yeri sonra kararlaşacak)
+Kodla kurulan rig üzerinde yapılan duruş işleri (silah tutuşları, yere basış, sınıf postürleri, dövüş pozları: `DOVUS_POSE.md`, CLS17, 04_rig pozları) Blender GLB'lerine (src/js/x/170_sovalye.js) eksiksiz geçmeli. Görülen sorunlar ve olası nedenler:
+- **Baş farklı görünüyor:** GLB yalnız `head` kemiğini izliyor; boyun (`neck_01`) eşlenmemiş, prosedürel başın ölçek/konum ayarları (ör. baş büyütme, baş öne itme) GLB'ye aktarılmıyor.
+- **Gövde bükülmesi:** yalnız `pelvis` ve `spine_03` eşli; `spine_01/02` dinlenmede kalıyor → eğilme/kamburda gövde kırık görünebilir (bükülmeyi üç omura dağıt).
+- **Tutuşlar:** el grubu GLB avucuna taşınıyor ama parmak kemikleri sabit yumruk; asa/arbalet/yay gibi iki elli tutuşlar ve sol el pozları ayrıca denetlenmeli.
+- **Yere basış:** GLB tabanı ilk karedeki ayak yüksekliğine sabit + kalça ofseti; diz bükülmesi/çömelme/süzülmede ayak yerden kopabilir ya da gömülebilir (ayak kemiği ↔ zemin denetimi gerek).
+- **Ölçek/oran:** GLB boyu prosedürel boydan ölçekleniyor (×1.08); sınıf oranları (BEDEN_ANAYASA kütle akışı) GLB'de ayrıca doğrulanmalı.
+Kontrol: `beden.py --kapi` + yaratma ekranı ve oyunda yan yana (prosedürel ↔ GLB, SET.kg170=false ile) görüntü karşılaştırması.
+
+### Blender kahramanları: sekiz sınıf tamam (2026-12-11)
+sovalye, bekci, rahip, cadi, avci, arbalet, rahibe, dansci → `assets/hero/<sınıf>.glb` (32K üçgen, 2048 doku), betikler `tools/blender/<sınıf>.py` (kadın gövde: `mh_build(g='female')`).
+Ölçek artık baş kemiğinden: `sc = prosedürel baş yüksekliği / GLB baş yüksekliği × KG170.HK (1.17)`. Eski kutu-boyu ölçeği cadının şapkası yüzünden modeli %30 büyütüyordu.

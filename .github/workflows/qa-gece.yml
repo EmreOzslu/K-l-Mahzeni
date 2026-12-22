@@ -1,0 +1,40 @@
+name: QA dal (gece)
+on:
+  push:
+    branches: ['claude/gece-**']
+  workflow_dispatch:
+concurrency:
+  group: qa-gece-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: Sözdizimi
+        run: python3 tools/build.py --check
+      - name: index.html kaynakla aynı mı
+        run: git diff --exit-code --stat index.html
+      - name: QA (yatay mobil, dikey mobil, masaüstü)
+        run: timeout 600 python3 tools/qa.py --quick
+      - name: Gece sondası (bilgi, engellemez)
+        if: always()
+        continue-on-error: true
+        run: timeout 1500 python3 -u tools/tests/gece_sonda.py
+        env:
+          SONDA_KAPSAM: sovalye:yatay,cadi:yatay
+      # Actions depolama kotası dolunca yükleme düşer; QA sonucu bu adıma bağlı kalmasın.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with: { name: qa_out, path: qa_out/, retention-days: 3 }

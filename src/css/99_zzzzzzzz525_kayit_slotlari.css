@@ -1,0 +1,58 @@
+/* Touch layout: the shell fits the safe viewport; only the list may scroll. */
+@media (pointer:coarse) and (max-height:580px), (max-width:700px) {
+ #slotO {
+  --slotPad:6px;
+  display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);
+  box-sizing:border-box;
+  padding:max(var(--slotPad),env(safe-area-inset-top)) max(var(--slotPad),env(safe-area-inset-right))
+          max(var(--slotPad),env(safe-area-inset-bottom)) max(var(--slotPad),env(safe-area-inset-left));
+ }
+ #slotO.hide{display:none}
+ #slotO>.slw {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr);
+  width:min(1040px,100%);height:100%;min-width:0;min-height:0;
+  padding:6px;box-sizing:border-box;overflow:hidden;
+ }
+ #slotO .slh {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  min-width:0;gap:7px;margin:0 0 4px;padding:0 3px;
+ }
+ #slotO .slh h2{font-size:clamp(14px,2.3vw,18px);line-height:1.12;white-space:nowrap}
+ #slotO .slh span{font-size:11px;line-height:1.18;overflow-wrap:anywhere}
+ #slotO .slh button{align-self:center;min-height:44px;min-width:52px;padding:3px 7px;white-space:nowrap}
+ #slotO .slg {
+  grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:5px;
+  min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;
+  padding:3px;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+ }
+ #slotO .slc{min-width:0;min-height:62px;display:grid}
+ #slotO .slp {
+  min-width:0;min-height:60px;padding:5px 4px;gap:2px;
+  font-size:11px;line-height:1.12;
+ }
+ #slotO .slp b{font-size:12px;width:100%;line-height:1.1}
+ #slotO .slp small,#slotO .slp i{max-width:100%;font-size:10px;overflow-wrap:anywhere}
+ #slotO .slp i:empty{display:none}
+ #slotO .slp svg{width:19px;height:19px;flex:none}
+ #slotO .slplus{font-size:22px}
+ #slotO .slc.on {
+  grid-template-columns:minmax(0,1fr) 44px;
+ }
+ #slotO .slc.on .slp{grid-column:1;grid-row:1;padding-inline-start:12px;}
+ #slotO .sld {
+  grid-column:2;grid-row:1;position:static;min-width:44px;min-height:44px;align-self:start;
+  padding:0 2px;margin:0;box-sizing:border-box;line-height:1.08;white-space:normal;overflow-wrap:anywhere;
+ }
+ #slotO .slc em{top:3px;left:4px;font-size:9px;pointer-events:none}
+}
+@media (max-width:660px) and (orientation:landscape) {
+ #slotO .slg{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:700px) and (orientation:portrait) {
+ #slotO .slg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:370px) {
+ #slotO .slh{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto}
+ #slotO .slh span{grid-column:1;grid-row:2}
+ #slotO .slh button{grid-column:2;grid-row:1/span 2}
+}

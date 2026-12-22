@@ -9,7 +9,12 @@ function resOf12(root,S){root.traverse(o=>{if(o.geometry)S.g.add(o.geometry);con
 function freeZone12(z){if(!z||z===TOWN||z===Z)return;try{const keep=resOf12(TOWN.group,{g:new Set(),m:new Set(),t:new Set()});if(Z&&Z.group)resOf12(Z.group,keep);if(P&&P.rig)resOf12(P.rig.root,keep);
   const RGs=new Set(Object.values(typeof RG!=='undefined'?RG:{}));const S=resOf12(z.group,{g:new Set(),m:new Set(),t:new Set()});for(const e of z.enemies||[])if(e&&e.rig&&e.rig.root)resOf12(e.rig.root,S);for(const o of z.ground||[])if(o&&o.g&&o.g.isObject3D)resOf12(o.g,S);let n=0;
   for(const g of S.g)if(!keep.g.has(g)&&!RGs.has(g)){g.dispose();n++;}for(const m of S.m)if(!keep.m.has(m)){m.dispose();n++;}for(const t of S.t)if(!keep.t.has(t)&&!(t.userData&&t.userData.cache12)&&!(t.image&&(t.image.src||t.image instanceof (window.ImageBitmap||Object)))){t.dispose();n++;}PF12.stats.freed=(PF12.stats.freed||0)+n;}catch(e){console.warn('free12',e);}}
-{const _dz=disposeZone;disposeZone=function(z){const r=_dz.apply(this,arguments);if(z&&z!==TOWN)setTimeout(()=>freeZone12(z),1200);return r;};}
+{const _dz=disposeZone;disposeZone=function(z){const r=_dz.apply(this,arguments);if(z&&z!==TOWN){
+ CUL12.L=CUL12.L.filter(im=>im.parent&&im.parent!==z.group);
+ z.group?.traverse(o=>{if(o.isInstancedMesh)o.dispose();});
+ z.fine12=null;
+ setTimeout(()=>freeZone12(z),1200);
+}return r;};}
 /* --- r128'de InstancedMesh sınır küresi yok: örnek konumlarından küre hesapla, kare başına elle kamera elemesi --- */
 const CUL12={L:[],fr:new THREE.Frustum(),pm:new THREE.Matrix4(),s:new THREE.Sphere()};
 /* r128: aynı malzemeyi paylaşan örneklerden biri instanceColor taşıyıp diğeri taşımazsa program paylaşımı yüzünden null özniteliğe takılır
@@ -19,8 +24,99 @@ function icFixAll12(root){if(root)root.traverse(icFix12);}
 function sph12(im){icFix12(im);const m=new THREE.Matrix4(),p=new THREE.Vector3(),b=new THREE.Box3();if(!im.geometry.boundingSphere)im.geometry.computeBoundingSphere();const gr=im.geometry.boundingSphere.radius;
  for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);p.setFromMatrixPosition(m);b.expandByPoint(p);}const c=new THREE.Vector3();b.getCenter(c);let r=0;for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);p.setFromMatrixPosition(m);const sc=m.getMaxScaleOnAxis();r=Math.max(r,p.distanceTo(c)+gr*sc);}
  im.userData.sph12=new THREE.Sphere(c,r);im.frustumCulled=false;CUL12.L.push(im);}
-{const _rn=render;render=function(){try{if(CUL12.L.length){CUL12.pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);CUL12.fr.setFromProjectionMatrix(CUL12.pm);let w=0;
-  for(const im of CUL12.L){if(!im.parent)continue;CUL12.L[w++]=im;const sp=im.userData.sph12;CUL12.s.copy(sp).applyMatrix4(im.parent.matrixWorld);im.visible=CUL12.fr.intersectsSphere(CUL12.s);}CUL12.L.length=w;}}catch(e){}return _rn.apply(this,arguments);};}
+/* Görüşe giren bir hücrenin içindeki örnekler hâlâ bütün katı çizebiliyor.
+   Yalnız statik grupları süz. Tam diziler oyun kodunda kalır, GPU için
+   görünür sıra değişince sadece değişen aralığı yükle. */
+function fineList12(z){
+ const list=[];
+ for(const o of z.group.children){
+  if(!o.isInstancedMesh||!o.instanceColor||o.count<2||o.material.transparent||
+     !(o.userData.fine12||o.userData.ch12)||o.geometry.parameters?.radialSegments===4)continue;
+  const g=o.geometry;
+  if((g.index||g.attributes.position).count*o.count<2400)continue;
+  list.push({o,n:o.count,ids:null,used:0,active:false});
+ }
+ return z.fine12=list;
+}
+function fineInit12(b){
+ const o=b.o,g=o.geometry,n=o.count,m=new THREE.Matrix4(),box=new THREE.Box3(),s=new THREE.Sphere();
+ if(!g.boundingBox)g.computeBoundingBox();
+ b.bounds=new Float32Array(n*4);
+ for(let i=0;i<n;i++){
+  o.getMatrixAt(i,m);
+  box.copy(g.boundingBox).applyMatrix4(m).getBoundingSphere(s);
+  s.center.toArray(b.bounds,i*4);b.bounds[i*4+3]=s.radius+.04;
+ }
+ b.ids=new Int32Array(n).fill(-1);
+ b.matrix=o.instanceMatrix.array;b.color=o.instanceColor.array;
+ b.drawM=new Float32Array(b.matrix.length);b.drawC=new Float32Array(b.color.length);
+ b.mv=o.instanceMatrix.version;b.cv=o.instanceColor.version;b.used=0;
+}
+const FINE12={local:new THREE.Matrix4(),fr:new THREE.Frustum()};
+function fineDraw12(b,pm){
+ const o=b.o;
+ if(!o.visible||!o.parent)return;
+ const M=o.instanceMatrix,C=o.instanceColor;
+ if(o.count!==b.n||(o.castShadow&&renderer.shadowMap.enabled)){
+  // Shadow maps and resized sets need the complete, original GPU buffers.
+  if(b.ids){
+   b.ids=null;
+   M.updateRange.count=C.updateRange.count=-1;
+   M.needsUpdate=C.needsUpdate=true;
+  }
+  return;
+ }
+ if(!b.ids||M.version!==b.mv||C.version!==b.cv)fineInit12(b);
+ const planes=FINE12.fr.setFromProjectionMatrix(FINE12.local.multiplyMatrices(pm,o.matrixWorld)).planes;
+ const A=b.bounds,ids=b.ids;
+ let n=0,lo=b.n,hi=-1;
+ outer:for(let i=0,j=0;i<b.n;i++,j+=4){
+  const x=A[j],y=A[j+1],z=A[j+2],r=-A[j+3];
+  for(let p=0;p<6;p++){
+   const f=planes[p],v=f.normal;
+   if(v.x*x+v.y*y+v.z*z+f.constant<r)continue outer;
+  }
+  if(n>=b.used||ids[n]!==i){
+   ids[n]=i;if(n<lo)lo=n;hi=n;
+   for(let l=0;l<16;l++)b.drawM[16*n+l]=b.matrix[16*i+l];
+   for(let l=0;l<3;l++)b.drawC[3*n+l]=b.color[3*i+l];
+  }
+  n++;
+ }
+ b.used=n;b.active=true;o.count=n;
+ if(!n){o.visible=false;return;}
+ M.array=b.drawM;C.array=b.drawC;
+ if(hi>=lo){
+  M.updateRange.offset=lo*16;M.updateRange.count=(hi-lo+1)*16;M.needsUpdate=true;
+  C.updateRange.offset=lo*3;C.updateRange.count=(hi-lo+1)*3;C.needsUpdate=true;
+  b.mv=M.version;b.cv=C.version;
+ }
+}
+function fineRestore12(b){
+ if(!b.active)return;
+ const o=b.o;o.count=b.n;o.visible=true;
+ o.instanceMatrix.array=b.matrix;o.instanceColor.array=b.color;b.active=false;
+}
+{const _rn=render;render=function(){
+ const list=Z?.kind==='dungeon'?(Z.fine12||fineList12(Z)):null;
+ try{
+  if(CUL12.L.length||list){
+   camera.updateMatrixWorld();
+   CUL12.pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);CUL12.fr.setFromProjectionMatrix(CUL12.pm);
+   let w=0;
+   for(const im of CUL12.L){
+    if(!im.parent)continue;
+    CUL12.L[w++]=im;
+    if(im.parent!==Z?.group)continue;
+    CUL12.s.copy(im.userData.sph12).applyMatrix4(im.parent.matrixWorld);
+    im.visible=CUL12.fr.intersectsSphere(CUL12.s);
+   }
+   CUL12.L.length=w;
+   if(list)for(const b of list)fineDraw12(b,CUL12.pm);
+  }
+  return _rn.apply(this,arguments);
+ }finally{if(list)for(const b of list)fineRestore12(b);}
+};}
 /* --- parçalı InstancedMesh --- */
 function chunkInst12(z){if(!z||!z.group)return;const C=PF12.chunk;const m=new THREE.Matrix4(),p=new THREE.Vector3(),c=new THREE.Color();
  for(const o of z.group.children.slice()){if(!o.isInstancedMesh||o.count<300||o.userData.ch12||o.userData.keep12)continue;const B=new Map();
@@ -47,16 +143,55 @@ function instDecor12(z){if(!z||!z.group||z===TOWN)return;z.group.updateMatrixWor
  try{icFixAll12(scene);if(TOWN)icFixAll12(TOWN.group);}catch(e){}}
 /* kumaş/sancak dokusu her prop için yeniden üretiliyordu (her katta ~15 yeni doku + 64×128 fbm döngüsü): renk başına 8 desenle önbellek */
 const CLOTH12=new Map();{const _ct=clothTex;clothTex=function(col,emb){const k=col+'|'+((emb|0)%8);let t=CLOTH12.get(k);if(!t){t=_ct.call(this,col,(emb|0)%8);t.userData=Object.assign(t.userData||{},{cache12:1});CLOTH12.set(k,t);}return t;};}
-/* WebGL hasar sayıları: mevcut tüm süzgeç/biçim sarmalayıcıları aynen çalışır; en dışta DOM öğesi gizlenir, aynı yörüngeyi sprite izler (Ayarlar → "Hasar sayıları: WebGL") */
-const DN12={pool:[],act:[]};
-function dnSprite12(){let s=DN12.pool.pop();if(s)return s;const c=document.createElement('canvas');c.width=128;c.height=48;const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.userData={cache12:1};
- const m=new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false});s=new THREE.Sprite(m);s.renderOrder=999;s.userData.c=c;return s;}
-{const _dn=dmgNum;dmgNum=function(){const n0=DNS.length,last=DNS[n0-1];const r=_dn.apply(this,arguments);try{{const o0=DNS[DNS.length-1];if(o0&&o0!==last&&o0.el&&typeof LANG12!=='undefined'&&LANG12==='en'&&/^\d{4,}$/.test(o0.el.textContent))o0.el.textContent=o0.el.textContent.replace(/\B(?=(\d{3})+(?!\d))/g,',');}if(SET.dnGL12===false)return r;const o=DNS[DNS.length-1];if(!o||o===last||!o.el)return r;
-  const el=o.el,txt=el.textContent,col=el.style.color||'#fff',fs=parseFloat(el.style.fontSize)||15;el.style.visibility='hidden';
-  const s=dnSprite12(),c=s.userData.c,x=c.getContext('2d');x.clearRect(0,0,128,48);x.font=`900 ${Math.round(fs*1.9)}px Cinzel,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.85)';x.strokeText(txt,64,25);x.fillStyle=col;x.fillText(txt,64,25);
-  s.material.map.needsUpdate=true;s.material.opacity=1;const k=fs/15;s.scale.set(1.5*k,.56*k,1);scene.add(s);DN12.act.push({s,o});}catch(e){}return r;};}
-XTICK.push(dt=>{const A=DN12.act;for(let i=A.length-1;i>=0;i--){const a=A[i],n=a.o;const gone=!n.el.isConnected||n.t>1.2;if(gone){scene.remove(a.s);DN12.pool.push(a.s);A.splice(i,1);continue;}
- a.s.position.set(n.x+n.vx*n.t,n.y+n.t*3.2-n.t*n.t*3.4+(typeof gY10==='function'?gY10(n.x,n.z):0),n.z+(n.vz||0)*n.t);const sc=n.crit?(n.t<.12?1.8-n.t*6.6:1):(n.t<.08?1.3:1);a.s.material.opacity=Math.max(0,1-Math.max(0,n.t-.55)/.5);
- if(!a.s.userData.b)a.s.userData.b=a.s.scale.x;a.s.scale.set(a.s.userData.b*sc,a.s.userData.b*sc*.375,1);}});
+/* WebGL numbers use the same placement and current text as their DOM equivalent.
+   Repaint the recycled canvas only when its visible content actually changes. */
+const DN12={pool:[],act:[],at:new THREE.Vector3(),font:'KMCinzel, Cinzel, Georgia, serif',fontVersion:0};
+if(document.fonts)document.fonts.load('800 18px KMCinzel','0123456789!İÜŞĞ').then(()=>{DN12.fontVersion++;}).catch(()=>{});
+function dnMatches12(p,text,col,fs){
+ return p.paintText===text&&p.paintColor===col&&p.paintFS===fs&&p.paintFont===DN12.fontVersion;
+}
+function dnSprite12(text,col,fs){
+ // Only idle sprites are eligible. Keep the original pool bound and draw order.
+ const pool=DN12.pool;
+ for(let i=pool.length-1;i>=0;i--){
+  const sprite=pool[i];if(!dnMatches12(sprite.userData,text,col,fs))continue;
+  pool[i]=pool[pool.length-1];pool.pop();return sprite;
+ }
+ let s=pool.pop();if(s)return s;
+ const c=document.createElement('canvas');c.width=256;c.height=48;
+ const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.encoding=THREE.sRGBEncoding;t.userData={cache12:1};
+ s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false,toneMapped:false}));
+ s.renderOrder=999;s.userData.c=c;s.userData.ctx=c.getContext('2d');return s;
+}
+function drawDn12(w,h){
+ const gl=SET.dnGL12!==false,A=DN12.act;
+ for(let i=A.length-1;i>=0;i--){
+  const a=A[i];if(gl&&a.el.isConnected)continue;
+  scene.remove(a.sprite);DN12.pool.push(a.sprite);a.sprite=null;A.splice(i,1);
+ }
+ if(!gl)return;
+ for(const n of DNS){
+  if(n.el.style.visibility!=='hidden')n.el.style.visibility='hidden';
+  let s=n.sprite;
+  if(!n.visible||!n.alpha){if(s)s.visible=false;continue;}
+  const text=n.el.textContent,col=n.el.style.color||'#fff',fs=n.fs;
+  if(!s){n.sprite=s=dnSprite12(text,col,fs);scene.add(s);A.push(n);}
+  const paint=s.userData;
+  if(!dnMatches12(paint,text,col,fs)){
+   const ctx=paint.ctx;
+   let fp=Math.round(fs*1.65);ctx.font=`800 ${fp}px ${DN12.font}`;
+   const width=ctx.measureText(text).width;
+   if(width>246)fp=Math.max(9,Math.floor(246*fp/width));
+   ctx.clearRect(0,0,256,48);ctx.font=`800 ${fp}px ${DN12.font}`;
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.92)';
+   ctx.strokeText(text,128,25);ctx.fillStyle=col;ctx.fillText(text,128,25);
+   s.material.map.needsUpdate=true;paint.paintText=text;paint.paintColor=col;paint.paintFS=fs;paint.paintFont=DN12.fontVersion;
+  }
+  s.position.set(n.sx/w*2-1,1-n.sy/h*2,n.ndc).unproject(camera);
+  const depth=-DN12.at.copy(s.position).applyMatrix4(camera.matrixWorldInverse).z;
+  const px=2*depth/(h*camera.projectionMatrix.elements[5])*n.scale/1.65;
+  s.scale.set(256*px,48*px,1);s.material.opacity=n.alpha;s.visible=true;
+ }
+}
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Hasar sayıları <button class="btn sm" data-dn12="1">${SET.dnGL12===false?'DOM':'WebGL'}</button></div></div>`;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dn12]');if(!b)return;SET.dnGL12=SET.dnGL12===false;saveSet();b.textContent=SET.dnGL12===false?'DOM':'WebGL';});

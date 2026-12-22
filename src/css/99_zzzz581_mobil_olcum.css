@@ -1,0 +1,3 @@
+/* Diagnostic readability on landscape phones/tablets; gameplay HUD remains untouched. */
+#rcO .prf25{box-sizing:border-box;max-width:min(94vw,760px);max-height:calc(100dvh - 12px);overflow:auto;overscroll-behavior:contain}
+#rcO .prf25 pre{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}

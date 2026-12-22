@@ -21,12 +21,13 @@ function rallyShow10(m,mine){if(!Z||m.zk!==zoneKey())return;const col=0x7fe0ff;t
 {const _nr=netRecv;netRecv=function(p,m){if(m&&m.k==='rp10'){rallyShow10(m,false);if(NET.host)try{bcast(m,false,p);}catch(e){}return true;}return _nr.apply(this,arguments);};}
 /* yer işareti sütunu + ekran dışındaysa kenar oku */
 const RPV10=new THREE.Vector3();
-XTICK.push(dt=>{if(!NTF10.pings.length){if(NTF10.arrow)NTF10.arrow.style.display='none';return;}let best=null;for(let i=NTF10.pings.length-1;i>=0;i--){const p=NTF10.pings[i];p.t-=dt;if(p.t<=0){NTF10.pings.splice(i,1);continue;}if(!best)best=p;
+XTICK.push(dt=>{const hideArrow=()=>{if(NTF10.arrow&&NTF10.ashow){NTF10.ashow=0;NTF10.arrow.style.display='none';}};
+ if(!NTF10.pings.length||PANEL||MODE!=='play'){hideArrow();return;}let best=null;for(let i=NTF10.pings.length-1;i>=0;i--){const p=NTF10.pings[i];p.t-=dt;if(p.t<=0){NTF10.pings.splice(i,1);continue;}if(!best)best=p;
   if((p.pt=(p.pt||0)-dt)<=0){p.pt=.5;try{ringFx(p.x,p.z,0x7fe0ff,.4,1.2,.5,.06,.6);}catch(e){}}}
- if(!NTF10.arrow){const a=document.createElement('div');a.id='rpa10';a.textContent='➤';document.body.appendChild(a);NTF10.arrow=a;}const a=NTF10.arrow;if(!best){a.style.display='none';return;}
+ if(!NTF10.arrow){const a=document.createElement('div');a.id='rpa10';a.textContent='➤';document.body.appendChild(a);NTF10.arrow=a;NTF10.ashow=0;}const a=NTF10.arrow;if(!best){hideArrow();return;}
  RPV10.set(best.x,1,best.z).project(camera);const sx=(RPV10.x+1)/2*innerWidth,sy=(1-RPV10.y)/2*innerHeight,m=28;const off=RPV10.z>1||sx<m||sy<m||sx>innerWidth-m||sy>innerHeight-m;
- if(!off){a.style.display='none';return;}const cx=innerWidth/2,cy=innerHeight/2;let dx=sx-cx,dy=sy-cy;if(RPV10.z>1){dx=-dx;dy=-dy;}const k=Math.min((cx-m)/Math.max(1,Math.abs(dx)),(cy-m)/Math.max(1,Math.abs(dy)));
- a.style.display='block';a.style.left=(cx+dx*k)+'px';a.style.top=(cy+dy*k)+'px';a.style.transform=`translate(-50%,-50%) rotate(${Math.atan2(dy,dx)}rad)`;});
+ if(!off){hideArrow();return;}const cx=innerWidth/2,cy=innerHeight/2;let dx=sx-cx,dy=sy-cy;if(RPV10.z>1){dx=-dx;dy=-dy;}const k=Math.min((cx-m)/Math.max(1,Math.abs(dx)),(cy-m)/Math.max(1,Math.abs(dy)));
+ if(!NTF10.ashow){NTF10.ashow=1;a.style.display='block';}a.style.left=(cx+dx*k)+'px';a.style.top=(cy+dy*k)+'px';a.style.transform=`translate(-50%,-50%) rotate(${Math.atan2(dy,dx)}rad)`;});
 /* girişler: klavye V · kumanda D-pad sol (eski süper çarkı) · dokunmatik: partideyken harita altındaki küçük düğme */
 addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||PANEL||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))return;if(e.code==='KeyV')rallyPing10();});
 saRing=function(){if(MODE==='play'&&!PANEL&&Z&&Z.kind!=='town')rallyPing10();};

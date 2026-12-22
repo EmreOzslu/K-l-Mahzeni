@@ -2,8 +2,6 @@
 const MOBQ=()=>document.body.classList.contains('mob');
 /* ilk açılışta telefona uygun varsayılanlar (kullanıcı değiştirmediyse) */
 setTimeout(()=>{if(!MOBQ()||SET.mobInit)return;SET.mobInit=1;SET.hideNormal=true;if(SET.filt==null||SET.filt===0)SET.filt=2;try{saveSet();}catch(e){}},1500);
-/* hasar sayıları: telefonda yalnız kritik ve büyük vuruşlar */
-{const _dn=dmgNum;dmgNum=function(x,z,v,type,crit,size,dx,dz){if(MOBQ()){if(typeof v==='string'&&!/^\+/.test(v))return;if(!crit&&type!=='heal'&&type!=='player')return;}return _dn(x,z,v,type,crit,size,dx,dz);};}
 /* düşman can barı: telefonda sıradan düşmanlarda sadece vurulduktan sonra 1.5 sn, ince */
 {const _dh6=dealHit;dealHit=function(e,s,m,o){if(e)e.lhT=performance.now();return _dh6(e,s,m,o);};}
 {const _ue=updateEnemies;updateEnemies=function(dt){_ue(dt);if(!MOBQ()||!Z)return;const now=performance.now();for(const e of Z.enemies){if(!e.bar||!e.bar.visible)continue;if(!e.boss&&!e.champ&&(e.rar||0)<2&&now-(e.lhT||0)>1500)e.bar.visible=false;if(!e.mbS){e.mbS=1;e.bar.scale.y=.55;}}};}
@@ -17,8 +15,6 @@ setInterval(()=>{if(MOBQ()&&renderer.toneMappingExposure<1.45)renderer.toneMappi
 /* doku keskinliği: telefonda en yüksek anizotropi */
 setTimeout(()=>{if(!MOBQ())return;const mx=renderer.capabilities.getMaxAnisotropy();for(const k in PBRT)PBRT[k].anisotropy=mx;},3000);
 /* ===== telefon: en sade mod ===== */
-/* hasar sayıları tamamen kapalı (aldığın hasar ve iyileşme hariç) */
-{const _dn2=dmgNum;dmgNum=function(x,z,v,type,crit,size,dx,dz){if(MOBQ()&&type!=='player'&&type!=='heal')return;return _dn2(x,z,v,type,crit,size,dx,dz);};}
 /* büyük yazılar sadece önemli anlarda */
 {const _bm2=bigMsg;bigMsg=function(t,c){if(MOBQ()&&!/İLAHİ|MİTİK|TANRI|ÖLMEZ|SEVİYE|GÖREV|TEMİZLENDİ|BÖLÜNDÜ|KALKAN|ÖFKE/i.test(String(t)))return;return _bm2(t,c);};}
 /* süper sütun + yan tuşlar: yakında düşman yokken neredeyse görünmez */

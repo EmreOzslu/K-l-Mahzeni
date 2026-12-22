@@ -15,7 +15,7 @@ if(typeof netRevived==='function'){const _nr=netRevived;netRevived=function(){co
 /* açık dünya müziği: mahzen müziği susar, bozkır teması çalar (müzik kanalından, ses ayarına uyar) */
 {const _dw=dmusWant;dmusWant=function(){return _dw.apply(this,arguments)&&!(Z&&Z.world);};}
 setInterval(()=>{try{const c=AU.ctx;if(!c)return;const want=MODE==='play'&&Z&&Z.world&&SET.sound&&!(typeof BMON!=='undefined'&&BMON);
- if(want&&!SN12.mus){const el=new Audio(SN12.b+'battle_theme_a.mp3');el.loop=true;el.preload='auto';el.crossOrigin='anonymous';const n=c.createMediaElementSource(el);SN12.mg=c.createGain();SN12.mg.gain.value=0;n.connect(SN12.mg);
+ if(want&&!SN12.mus){const el=mel6('@'+SN12.b+'battle_theme_a.mp3'),n=el.output;SN12.mg=c.createGain();SN12.mg.gain.value=0;n.connect(SN12.mg);
   SN12.mg.connect(AU.mus10||AU.m);SN12.mus=el;try{dmusSync();}catch(e){}}
  if(!SN12.mus)return;if(want){if(SN12.mus.paused)SN12.mus.play().catch(()=>{});SN12.mg.gain.setTargetAtTime(.42,c.currentTime,1.2);clearTimeout(SN12.pt);SN12.pt=0;}
  else{SN12.mg.gain.setTargetAtTime(0,c.currentTime,.6);if(!SN12.mus.paused&&!SN12.pt)SN12.pt=setTimeout(()=>{SN12.pt=0;if(!(Z&&Z.world))SN12.mus.pause();},2500);}

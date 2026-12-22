@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121518">
+<title>Beş Ocak · Kül Şövalyesi</title>
+<style>
+*{box-sizing:border-box}body{color:#eee6d7;background:#121518;margin:0;font:14px/1.45 system-ui,sans-serif;--gold:#dfbc85;--muted:#aba699}
+main{max-width:1050px;margin:auto;padding:20px clamp(12px,3vw,36px)}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{border-bottom:1px solid #6b6251;padding-bottom:10px;margin-bottom:13px}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.2}
+h1{font-size:clamp(22px,3.2vw,36px)}h2{font-size:24px}
+small,label,header span{font-size:11px;color:var(--muted);letter-spacing:.08em}
+header span{color:var(--gold)}a{color:var(--gold);text-underline-offset:4px}
+button,select{background:#20242a;color:#f1e5d2;border:1px solid #454340;padding:8px 9px;font:inherit;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:#f8d8a0;border-color:var(--gold);background:#392d23}
+button:focus-visible,select:focus-visible{outline:2px solid #fff;outline-offset:2px}
+nav{display:grid;gap:5px;grid-template-columns:repeat(5,1fr);margin-bottom:10px}
+section{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}
+#stage{position:relative;touch-action:none;min-height:300px;background:radial-gradient(ellipse at 52% 39%,#414044 0%,#28292d 39%,#131619 81%);overflow:hidden;border:1px solid #3e3832}
+#stage canvas{width:100%;height:100%;position:absolute;display:block}
+#legend{position:absolute;top:10px;left:11px;font:12px Georgia,serif;color:var(--gold);pointer-events:none}
+#reset{position:absolute;bottom:9px;right:10px;background:#15171bd9;font-size:12px}
+#load{position:absolute;inset:43% 15% auto;text-align:center;color:var(--gold);pointer-events:none}
+aside{display:grid;gap:11px;padding:5px 0}
+#levels{display:grid;gap:5px;grid-template-columns:repeat(5,1fr)}
+#cards{display:grid;gap:5px}
+#cards button{display:grid;grid-template-columns:64px 1fr;align-items:baseline;text-align:left;gap:8px;color:#f2e3c3;font:17px Georgia,serif}
+#cards small{font:11px system-ui;letter-spacing:.03em}
+select{max-width:69%}
+footer{color:#a8a89f;font-size:12px;border-top:1px solid #47423a;margin-top:14px;padding-top:10px}
+@media(max-width:670px) and (orientation:portrait){section{grid-template-columns:1fr;gap:7px}nav button{padding:8px 2px;font-size:12px}#stage{height:40svh;min-height:245px}aside{gap:8px}main{padding-top:12px}h1{font-size:24px}h2{font-size:21px}}
+@media(max-height:460px){main{padding-block:6px}header{padding-bottom:4px;margin-bottom:5px}header span{display:none}h1,h2{font-size:19px}section{gap:10px}nav{margin-bottom:5px}button,select{padding-block:5px}aside{gap:5px}#stage{min-height:243px}footer{margin-top:6px;padding-top:2px;font-size:10px}}
+</style>
+<script defer src="../vendor/three-r147/build/three.min.js"></script>
+<script defer src="../vendor/three-r147/examples/js/loaders/GLTFLoader.min.js"></script>
+<script defer src="../src/js/x/451_sovalye_ocak.js"></script>
+</head>
+<body>
+<main>
+<header><div><span>KÜL ŞÖVALYESİ &nbsp; / &nbsp; 150 İŞÇİLİK</span><h1>Beş Ocak</h1></div><a href="./">Varlık Atölyesi</a></header>
+<nav id="houses" aria-label="Ocak"></nav>
+<section>
+<div id="stage"><canvas id="view" aria-label="Modeli döndürmek için sürükle"></canvas><div id="legend"></div><button id="reset" type="button">Takımı göster</button><div id="load" role="status">Şövalye hazırlanıyor…</div></div>
+<aside>
+<div class="row"><h2 id="title"></h2><small id="alloy"></small></div>
+<div class="row"><label for="rar">NADİRLİK</label><select id="rar"><option>Normal</option><option>Büyülü</option><option selected>Nadir</option><option>Efsanevi</option><option>Eşsiz</option><option>Mitik</option><option>İlahi</option></select></div>
+<div id="levels" aria-label="Eşya seviyesi"></div>
+<div id="cards" aria-label="Parçayı yakından incele"></div>
+<div class="row"><small id="detail"></small><button id="share">Bağlantıyı kopyala</button></div>
+</aside>
+</section>
+<footer>Parçaya dokun, modeli sürükle. Kask ve zırh oyunun temel modeli üstünde; silahın ek işçiliği tek başına gösterilir. Nadirlik seçimi bir malzeme provasıdır. Oyundaki eşyayı, ganimet oranını veya kaydını değiştirmez.</footer>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const $=id=>document.getElementById(id),G=OCAK451,V=THREE;
+ const query=new URLSearchParams(location.hash.slice(1));
+ function read(k,max,def){const v=Number(query.get(k));return query.has(k)&&Number.isInteger(v)&&v>=0&&v<=max?v:def;}
+ let f=read('o',4,0),r=read('s',9,9)+1,slot=read('p',3,3),ra=read('n',6,2),yaw=.23,pitch=.11,drag;
+ const row=[1.055,1.512,1.72,.043];
+ const stage=$('stage'),canvas=$('view'),model=new V.Group(),s=new V.Scene(),cam=new V.PerspectiveCamera(31,1,.02,15);
+ let renderer;
+ try{renderer=new V.WebGLRenderer({canvas,alpha:true,antialias:true});}
+ catch(e){$('load').textContent='3B önizleme için WebGL gerekli.';return;}
+ renderer.outputEncoding=V.sRGBEncoding;renderer.setPixelRatio(Math.min(1.65,devicePixelRatio||1));
+ s.add(model);s.add(new V.HemisphereLight(0xfff6e2,0x8c93b0,.89));
+ function lamp(c,k,x,y,z){const l=new V.DirectionalLight(c,k);l.position.set(x,y,z);s.add(l);}
+ lamp(0xffe3bf,1.33,3,4,2);lamp(0xb3ceff,1.08,-3,2,-1);lamp(0xe8d6c2,.41,-2,.3,3);
+ const labels=['Zırh','Silah','Miğfer'];
+ function buttons(id,n,name,current,click){
+  const box=$(id);for(let j=0;j<n;j++){
+   const b=document.createElement('button');b.type='button';
+   b.addEventListener('click',()=>{click(j);sync();});box.appendChild(b);
+  }
+  return ()=>[...box.children].forEach((b,i)=>{b.innerHTML=name(i);b.setAttribute('aria-pressed',String(current()===i));});
+ }
+ const houses=buttons('houses',5,i=>G.at('armor',r,i).house,()=>f,i=>f=i);
+ const levels=buttons('levels',10,i=>(i+1)*10,()=>r-1,i=>r=i+1);
+ const cards=buttons('cards',3,i=>'<small>'+labels[i]+'</small>'+G.at(G.slots[i],r,f).name,()=>slot,i=>{slot=i===slot?3:i;yaw=.2;pitch=.1;});
+ const pieces=[],stock={};let ready=false;
+ function render(){
+  if(!ready)return;
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(!(w>0&&h>0))return;
+  renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  const weapon=slot===1;
+  model.visible=!weapon;pieces[1].visible=weapon;
+  const y=[1.439,.09,1.78,1.5][slot],dim=[.89,.32,.69,1.28][slot],wid=[1.12,.57,.62,1.47][slot];
+  const dist=Math.max(dim,wid/cam.aspect)/(2*Math.tan(cam.fov*Math.PI/360));
+  cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,y+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
+  cam.lookAt(0,y,0);renderer.render(s,cam);
+ }
+ function sync(){
+  const d=G.at('armor',r,f);houses();levels();cards();$('rar').selectedIndex=ra;
+  $('title').textContent=d.house+' · '+(r*10);$('alloy').textContent=G.alloys[ra];
+  $('legend').textContent=slot===3?'Takım / üst gövde':slot===1?'Silah / ek işçilik':labels[slot];
+  $('detail').textContent=d.form;
+  $('share').textContent='Bağlantıyı kopyala';
+  history.replaceState(null,'','#o='+f+'&s='+(r-1)+'&p='+slot+'&n='+ra);
+  if(!ready)return;
+  for(const [i,key] of G.slots.entries()){
+   const m=pieces[i],part=G.at(key,r,f),g=G.build(part,ra,stock[key],row);
+   if(m.geometry.name.startsWith('sovalye-'))m.geometry.dispose();
+   m.geometry=g;m.material.shininess=12+r*2.5+ra*3;
+  }
+  render();
+ }
+ $('reset').onclick=()=>{slot=3;yaw=.23;pitch=.11;sync();};
+ $('rar').onchange=e=>{ra=e.target.selectedIndex;sync();};
+ $('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('share').textContent='Kopyalandı';}catch{$('share').textContent='Adres çubuğundan kopyala';}};
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch];};
+ canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]-(e.clientX-drag[0])*.013;pitch=Math.min(1.3,Math.max(-.75,drag[3]+(e.clientY-drag[1])*.01));render();};
+ canvas.onlostpointercapture=()=>drag=null;
+ new ResizeObserver(render).observe(stage);
+ sync();
+ new V.GLTFLoader().load('../assets/hero/sovalye.glb',g=>{
+  const hero=g.scene;model.add(hero);hero.traverse(o=>{if(o.isMesh&&(/^(kg_start_|Sphere)/.test(o.name)||o.name==='kg_shoes'))o.visible=false;});
+  hero.updateMatrixWorld(true);
+  for(const [i,key] of G.slots.entries()){
+   const ref=stock[key]=hero.getObjectByName('kg_'+key),m=i===1?new V.Mesh():ref.clone(false);
+   m.material=new V.MeshPhongMaterial({vertexColors:true,flatShading:true,side:V.DoubleSide});m.frustumCulled=false;
+   if(i===1){m.rotation.x=-Math.PI/2;s.add(m);}else{m.bind(ref.skeleton,ref.bindMatrix);ref.parent.add(m);}
+   pieces.push(m);
+  }
+  ready=true;sync();$('load').hidden=true;
+ },undefined,()=>{$('load').textContent='Şövalye yüklenemedi. Sayfayı yenile.';});
+});
+</script></body></html>

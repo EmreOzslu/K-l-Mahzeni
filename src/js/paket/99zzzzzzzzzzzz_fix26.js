@@ -1,19 +1,24 @@
 /* ================= FIX26 · Emre'nin bildirdikleri (oynanış hissi) =================
    S1  Beceri basışı kaybolmasın: kısa dokunuş/tık/tuş 450 ms kuyrukta bekler; karakter vuruş animasyonunda,
        takla atarken ya da bekleme bitmek üzereyken basılsa bile hazır olur olmaz çıkar (yarım saniye basılı tutmak gerekmez).
-       Dokunmatikte basılı tutma eşiği 110 → 70 ms. */
+       Dokunmatik sürükleme-bırakma için 60_final tek girdi sahibi. */
 /* ---------- S1 beceri kuyruğu ---------- */
 const TQ26={i:-1,t:0};
-function tq26(i){TQ26.i=i;TQ26.t=performance.now();}
-{const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);if(r!==false&&r!=null&&i===TQ26.i)TQ26.i=-1;return r;};}
-XTICK.push(()=>{if(TQ26.i<0||!P||P.dead)return;if(performance.now()-TQ26.t>450){TQ26.i=-1;return;}if(PANEL||Z.kind==='town'){TQ26.i=-1;return;}const i=TQ26.i;try{if(useSkill(i))TQ26.i=-1;}catch(e){TQ26.i=-1;}});
-{const D={};
- addEventListener('pointerdown',e=>{const b=e.target&&e.target.closest&&e.target.closest('#s0,#s1,#s2,#s3,#s4');if(!b)return;const i=+b.id.slice(1);D[e.pointerId]={i,x:e.clientX,y:e.clientY,t:performance.now()};
-  if(e.pointerType==='mouse')tq26(i);
-  else if(i>0)setTimeout(()=>{if(D[e.pointerId]&&typeof AIMO!=='undefined'&&AIMO.i===i&&!AIMO.on&&!INP.hold[i]){INP.hold[i]=true;b.classList.add('on');}},70);},true);
- const up=e=>{const d=D[e.pointerId];if(!d)return;delete D[e.pointerId];if(e.type==='pointercancel')return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<18&&performance.now()-d.t<400)tq26(d.i);};
- addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);}
-addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||PANEL)return;const t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;const i={Digit1:1,Digit2:2,Digit3:3,Digit4:4}[e.code];if(i)tq26(i);});
+function tq26(i){
+ if(MODE!=='play'||PANEL||!P||P.dead||!Z||Z.kind==='town'||!P.load[i])return;
+ TQ26.i=i;TQ26.t=performance.now();TQ26.p=P;TQ26.z=Z;TQ26.key=P.load[i];
+}
+{const _us=useSkill;useSkill=function(i){const r=_us.apply(this,arguments);if(r!==false&&r!=null&&i===TQ26.i){TQ26.i=-1;if(typeof INB10!=='undefined'&&INB10.sk===i)INB10.sk=-1;}return r;};}
+XTICK.push(()=>{if(TQ26.i<0)return;if(!P||P.dead||TQ26.p!==P||TQ26.z!==Z||TQ26.key!==P.load[TQ26.i]||performance.now()-TQ26.t>450){TQ26.i=-1;return;}if(PANEL||Z.kind==='town'){TQ26.i=-1;return;}const i=TQ26.i;try{if(useSkill(i))TQ26.i=-1;}catch(e){TQ26.i=-1;}});
+// Touch skill gestures are owned by 60_final. No timed hold or second touch queue.
+addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse')return;
+ const b=e.target?.closest?.('#s0,#s1,#s2,#s3,#s4');
+ if(b)tq26(+b.id.slice(1));
+},true);
+addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||PANEL)return;const t=e.target&&e.target.tagName;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t)||e.target?.isContentEditable)return;const i={Space:0,Digit1:1,Digit2:2,Digit3:3,Digit4:4}[e.code];if(i!=null)tq26(i);});
+addEventListener('blur',()=>{TQ26.i=-1;});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)TQ26.i=-1;});
 /* ---------- S2 düşmana bakış: gövde değil yalnız kafa (±80°, arkaya dönmez) ----------
    cmb23 yakın düşman varken tüm gövdeyi ona çeviriyordu. Artık yürürken gövde hareket yönüne bakar;
    kilitli düşmana yalnız kafa döner, en çok 80° (1,4 rad). Düşman tam arkadaysa kafa öne döner. Animasyonun yazdığı değerin üstüne eklenir. */
@@ -77,7 +82,7 @@ body.smp26 #createO #clsCards>*{flex:0 0 150px;scroll-snap-align:start}
 body.smp26 #createO .cr{width:auto!important;flex:0 1 auto;max-height:48vh!important;margin:auto 0 0!important}
 body.smp26 #createO .cl{overflow:hidden}body.smp26 #createO .cl{padding-top:8px!important;margin-top:30px!important}`;document.head.appendChild(st);}
 /* dikey ekranda karakter sahnesi: kamera biraz geri ve yukarı, model kartların arasında bütün görünsün */
-{const _rr=renderer.render;renderer.render=function(sc,cam){try{if(MODE==='create'&&document.body.classList.contains('smp26')&&cam===camera){camera.position.set(23.2,2.0,16.5+7.5);camera.lookAt(23.2,.12,16.5);}}catch(e){}return _rr.apply(this,arguments);};}
+{const _rr=renderer.render;renderer.render=function(sc,cam){try{if(MODE==='create'&&!window.CR150&&document.body.classList.contains('smp26')&&cam===camera){camera.position.set(30.2,2.0,33.4+7.5);camera.lookAt(30.2,.12,33.4);}}catch(e){}return _rr.apply(this,arguments);};}
 /* ---------- S6 ekonomi: daha az bonkör, 30. seviyeden sonra yavaş yavaş açılır; mitik iki kat nadir ----------
    eco26: sıradan/büyülü düşman ganimeti (eşya, para birimi, altın yığını) düşme olasılığı: Sv ≤ 30 → %60, 70'te %100 (doğrusal).
           Nadir/elit düşmanlar %80'den başlar; patronlar kısılmaz.

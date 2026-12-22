@@ -47,7 +47,7 @@ if(n&&n.nodeType===3&&TRD12.has(n))TRV111.set(n,n.nodeValue)
 return r
 }}
 /* 2) uzun metin: tam sözlük eşleşmesi ya da aşağıdaki uzun kalıplar */
-const LRX111=[[/^Ekran (\d+) Hz · şu an (\d+) FPS hedef · GPU: ([\s\S]*?)\. Oto = 60'a kilitli[\s\S]*$/,'Display $1 Hz · now $2 FPS target · GPU: $3. Auto = locked to 60 (no heating, the 60 floor is safe). 90/120 experimental: may heat up; if it cannot hold, it drops to 60 without degrading the image.']]
+const LRX111=[[/^Ekran (\d+) Hz · şu an (\d+) FPS hedef · GPU: ([\s\S]*?)\. Oto = [\s\S]*$/,'Display $1 Hz · now $2 FPS target · GPU: $3. Auto = on a 90+ Hz display it tries the display rate; if it cannot hold it, or the quality level drops, it gives up speed before image and returns to 60 (at most 2 tries).']]
 if(typeof trStr12==='function'){const _ts=trStr12
 trStr12=function(t){const k=t&&t.trim()
 if(k&&k.length>140){if(EN12D.ui[k])return t.replace(k,EN12D.ui[k])

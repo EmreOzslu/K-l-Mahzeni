@@ -9,6 +9,7 @@ aynı YZ rolündeki (ai) eski düşmanların ortancasıyla kıyaslar (perde öl�
 Aykırı: ehp oranı > 1.6 ya da < 0.6, tehdit oranı > 1.6, xp/ehp oranı > 1.6 ya da < 0.55.
 
 Kullanım: python3 tools/enemy_audit.py [--json]
+          python3 tools/enemy_audit.py --rol   perde başına rol dağılımı (V8-07): ön saf / arka / destek / kamikaze; tek rollü perde aykırı
 Krom yolu: KM_CHROME ya da /opt/pw-browsers/chromium-*/chrome-linux64/chrome
 """
 import asyncio, functools, glob, http.server, json, os, socketserver, statistics, sys, threading
@@ -80,8 +81,33 @@ def audit(d):
     return rows
 
 
+ROL = {'on': ('melee', 'flank', 'slammer', 'charger', 'leaper', 'blink'), 'arka': ('ranged',), 'destek': ('summoner',), 'kamikaze': ('exploder',)}
+
+
+def roller(d):
+    """V8-07: src/js/x/266_rol.js ile aynı eşleme. Paket %35 payını ana türün rolünden farklı rolden seçer; havuzda o rol yoksa seçemez."""
+    M = d['mobs']
+    rol = lambda k: next((r for r, a in ROL.items() if M.get(k, {}).get('ai') in a), 'on')
+    print('| perde | havuz | ön saf | arka | destek | kamikaze | not |')
+    print('|---|---:|---:|---:|---:|---:|---|')
+    bad = 0
+    for A in d['acts']:
+        c = {r: sum(1 for k in A['mobs'] if rol(k) == r) for r in ROL}
+        n = len(A['mobs'])
+        note = []
+        if sum(1 for v in c.values() if v) < 2:
+            note.append('tek rol'); bad += 1
+        if not c['arka'] and not c['destek']:
+            note.append('arka/destek yok')
+        print(f"| {A['n']} | {n} | {c['on']} | {c['arka']} | {c['destek']} | {c['kamikaze']} | {', '.join(note) or '—'} |")
+    print(f"\n{len(d['acts'])} perde, {bad} tek rollü.")
+    return bad
+
+
 def main():
     d = asyncio.run(grab())
+    if '--rol' in sys.argv:
+        sys.exit(1 if roller(d) else 0)
     rows = audit(d)
     if '--json' in sys.argv:
         print(json.dumps(rows, ensure_ascii=False, indent=1))

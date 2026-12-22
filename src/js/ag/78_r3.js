@@ -22,7 +22,21 @@ const EL8=['Burası benim mezarım; seninki değil.','Kaçanları sayarım. Sen 
 {const _se=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const e=_se.apply(this,arguments);try{if(e&&rar>=1&&!e.boss&&!e.nem&&!e.ally&&!e.duel7){const nm=pick(EN8a)+pick(EN8b);e.title8=pick(ET8);e.name=nm+', '+e.title8;if(rar>=2)e.line8=pick(EL8);}}catch(x){}return e;};}
 {const _ag=aggro;aggro=function(e){const was=e&&e.aggro;const r=_ag.apply(this,arguments);try{if(e&&!was&&e.line8&&!e.said8){e.said8=1;llPush(`☠ <b>${esc(e.name)}</b>: “${esc(e.line8)}”`);}}catch(x){}return r;};}
 /* ---- 3) BOSS GANİMETİ ÖNİZLEMESİ: boss kartında yalnızca o boss'un düşürdüğü eşsiz ---- */
-{const _bc=bossCard;bossCard=function(n,sub,col){const r=_bc.apply(this,arguments);try{const bu=Z&&BUNI.find(b=>b.boss===Z.act);if(bu){const d=$('#bossin');if(d){const x=document.createElement('div');x.className='bl8';const fx=bu.fx&&UEFF[bu.fx]?UEFF[bu.fx].d:'';x.innerHTML=`<small>YALNIZCA BU BOSS DÜŞÜRÜR</small><b>${esc(bu.name)}</b>${fx?`<em>${esc(fx)}</em>`:''}`;d.appendChild(x);}}}catch(e){}return r;};}
+{const _bc=bossCard;bossCard=function(n,sub,col,e){
+ const r=_bc.apply(this,arguments),z=Z,a=ACTS[z?.act];
+ // Wardens also fill bossE for the health bar. Only the story arena passes
+ // its actual enemy here; require the area boss definition, not the card text.
+ if(!z?.boss||z.lordArena||!realFloor(z)||!a||!e?.boss||e!==z.bossE||e.t!==a.boss||
+    e.guard||e.lord||e.mid||e.mapBoss||e.practice10||e.heart||e.wboss||e.sea)return r;
+ const bu=BUNI.find(b=>b.boss===z.act),d=$('#bossin');
+ if(bu&&d){
+  const x=document.createElement('div');x.className='bl8';
+  const fx=bu.fx&&UEFF[bu.fx]?UEFF[bu.fx].d:'';
+  x.innerHTML=`<small>${T16('YALNIZCA BU BOSS DÜŞÜRÜR','ONLY THIS BOSS DROPS IT')}</small><b>${esc(trItemName12(bu.name))}</b>${fx?`<em>${esc(fx)}</em>`:''}`;
+  d.appendChild(x);
+ }
+ return r;
+};}
 /* ---- 4) YANKI RUHLARI: hesabı olan oyuncuların öldüğü kat, diğer oyuncularda ruh olarak görünür ---- */
 const ECH8={cache:{},busy:0};
 async function echoPost8(msg){if(!accOn()||!accReady()||SET.echo7===false)return;try{const t=await accTok();const f={uid:{stringValue:ACC.uid},u:{stringValue:String(ACC.user||'?').slice(0,20)},c:{stringValue:P.cls},l:{integerValue:String(P.lvl)},f:{integerValue:String(Z.floor||1)},m:{stringValue:String(msg).slice(0,80)},t:{integerValue:String(Date.now())}};
@@ -40,13 +54,13 @@ function echoMsg8(){let boss=null,elite=null;for(const e of Z.enemies){if(e.dead
    const h=new THREE.Mesh(new THREE.ConeGeometry(.28,.9,10,1,true),new THREE.MeshBasicMaterial({color:0x4aa8ff,transparent:true,opacity:.25,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));h.position.y=.6;g.add(h);g.position.set(q.x,0,q.z);Z.group.add(g);
    const o={kind:'echo8',x:q.x,z:q.z,r:1.5,label:'✧ Yankı ruhu',g,act:function(){if(this.used)return;this.used=true;g.visible=false;llPush(`✧ <b>${esc(e.u)}</b> (${esc((CLASSES[e.c]||{}).n||'')} · Sv ${e.l}): “${esc(e.m)}”`);gainXp(Math.round(xpNeed(P.lvl)*.02));sfx('click');}};Z.inter.push(o);XTICK7.push(dt=>{m.position.y=1.1+Math.sin(performance.now()/500+q.x)*.12;});}
   llPush(`✧ Bu katta ${L.length} yankı ruhu var`);}catch(e){}},1600);return r;};}
-/* ---- 5) GÖREV ZİNCİRLERİ: Demirci Garrod ve Kâhya Nedim · her adım bir seçim, seçimin kalıcı sonucu var ---- */
+/* ---- 5) GÖREV ZİNCİRLERİ: Demirci Garrod ve Kâhya Velkren · her adım bir seçim, seçimin kalıcı sonucu var ---- */
 const QC8={
  smith:{n:'Demirci Garrod',s:[
   {t:'Paslı Örs',d:'“Babamın örsü çatladı. 40 yaratık kes, kanlarıyla dövülmüş demir lazım.”',goal:{kills:40},a:['Örsü onar','Kalıcı +%4 artırılmış zırh',{armP:4}],b:['Hurdaya sat','+400 altın',{gold:400}]},
   {t:'Kor Kömürü',d:'“Ocak sönüyor. İki kat daha derine in, kor kömürü getir.”',goal:{floors:2},a:['Ocağa ver','Kalıcı +%5 ateş hasarı',{fireP:5}],b:['Kendine sakla','+%5 ateş direnci ve 250 altın',{fireRes:5,gold:250}]},
   {t:'Ustanın Mührü',d:'“Bir elit ya da şampiyon devir. Mührünü bana getir.”',goal:{elite:1},a:['Garrod\'a öğret','Kalıcı +%6 fiziksel hasar',{physP:6}],b:['Mührü kendin tak','Kalıcı +%2 kritik şansı',{crit:2}]}]},
- kahya:{n:'Kâhya Nedim',s:[
+ kahya:{n:'Kâhya Velkren',s:[
   {t:'Eski Defter',d:'“Önceki efendinin defteri iki kat aşağıda kaldı. Bul, ama okuma.”',goal:{floors:2},a:['Defteri yak','Kalıcı +%5 tecrübe',{xpP8:5}],b:['Defteri sat','+600 altın',{gold:600}]},
   {t:'Kayıp Kâtip',d:'“Kâtibim bir boss\'un inine sürüklendi. O boss\'u devir.”',goal:{boss:1},a:['Kâtibi kurtar','Kalıcı +%4 can',{lifeP:4}],b:['Ödülü al','1 efsanevi eşya',{leg:1}]},
   {t:'Kâhyanın Sırrı',d:'“200 düşman daha… sonra sana bu evin sırrını anlatırım.”',goal:{kills:200},a:['Sırrı sakla','Kalıcı +%3 hareket hızı',{move:3}],b:['Sırrı ifşa et','Kalıcı +%8 ganimet bulma',{wq8:8}]}]}};

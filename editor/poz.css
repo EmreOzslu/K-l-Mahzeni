@@ -1,0 +1,27 @@
+.pose-layout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:1rem;align-items:start}
+.pose-export{grid-column:1/-1}
+#view{height:clamp(290px,51vh,540px);position:relative;overflow:hidden;border-radius:12px;background:#202530;margin-top:.8rem;border:1px solid #4a5463}
+#view>canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#view>canvas:active{cursor:grabbing}
+#joint-layer{position:absolute;inset:0;z-index:1;pointer-events:none}
+#joint-layer button{background:transparent;border:0;padding:0;width:40px;height:40px;min-height:40px;position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center}
+#joint-layer button::before{content:"";width:10px;height:10px;border:1px solid #caffff;background:#61d9c9;border-radius:50%;box-shadow:0 0 0 2px #172c35a0}
+#joint-layer button[aria-pressed="true"]::before{width:14px;height:14px;background:#ffd386;border-color:#fff7d4}
+#joint-layer button:focus-visible{outline:1px solid #fff4d6;outline-offset:-8px}
+.timeline{display:grid;grid-template-columns:auto auto minmax(2rem,1fr) auto;gap:.35rem;align-items:center}
+.timeline button{padding-inline:.67rem}
+.joint-sliders{margin:.85rem 0}
+.joint-sliders label{display:flex;justify-content:space-between;gap:8px}
+.joint-sliders output{color:#edc682;font-variant-numeric:tabular-nums}
+input[type=range]{padding:0 .25rem;accent-color:var(--cyan);cursor:ew-resize}
+#model-status{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.pose-layout{grid-template-columns:minmax(0,1fr)}#view{height:clamp(290px,47vh,470px)}}
+@media(max-width:380px){#view{height:290px}}
+.foot-lock{display:flex;align-items:center;gap:.55rem;font-size:.91rem}.foot-lock input{width:21px;height:21px;min-height:21px;accent-color:var(--cyan)}
+
+#clip-count{display:block;margin:.18rem 0 0;color:#9ee6db}
+.studio-path{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}.combat-brief{background:#26303c;border:1px solid #526071;padding:.62rem .75rem;border-radius:9px;color:#ecdfc7}
+.pose-layout > .card,.pose-layout .row > div,.pose-layout select,.pose-layout textarea{min-width:0}
+.timeline > input{min-width:0;width:100%}
+#clip-count{max-width:100%;overflow-wrap:anywhere}
+.pose-view > .row > :last-child{overflow:hidden;padding:3px;margin:-3px}

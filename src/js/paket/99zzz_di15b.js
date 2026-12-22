@@ -42,7 +42,7 @@ XTICK.push(()=>{if(!P||P.dead||!(P.busy>0)||!(P.busyMax>0)||P.whirl||P.leap||P.d
 const TG15={e:null,t:0,ring:null,x:0,z:0};
 function pri15(e){const p=DI15B.pri;return e.boss?p.boss:e.rar>=2?p.elite:e.ai==='summoner'?p.summoner:e.ai==='ranged'?p.ranged:0;}
 {const _at=aimTarget;aimTarget=function(range){const r=_at.apply(this,arguments);
- try{if(!r||(INP.lockE&&!INP.lockE.dead)||(INP.mouse&&INP.mAim)||INP.padAim||AIMO.fire||AU9.aim||!Z||!Z.enemies)return r;
+ try{if(!r||(INP.lockE&&!INP.lockE.dead)||(INP.mouse&&INP.mAim)||INP.padAim||AIMO.fire||!Z||!Z.enemies)return r;
   const R0=range||8,p0=r.e?pri15(r.e):0;if(r.e&&dist(r.e.x,r.e.z,P.x,P.z)<3)return r;/* yakındaki düşmandan karakteri çevirme */let best=null,bs=1e9;
   for(const e of Z.enemies){if(e.dead||e===r.e)continue;const p=pri15(e);if(p<=p0)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>Math.min(R0*.6,7))continue;
    const sc=d*.5-p-(e.max?(1-e.hp/e.max):0);if(sc<bs&&(d<2.5||losClear(P.x,P.z,e.x,e.z))){bs=sc;best=e;}}

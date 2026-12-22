@@ -12,7 +12,7 @@
         android:icon="@mipmap/ic_launcher"
         android:banner="@drawable/tv_banner"
         android:roundIcon="@mipmap/ic_launcher"
-        android:label="Kül Mahzeni"
+        android:label="Ashbelow"
         android:hardwareAccelerated="true"
         android:largeHeap="true"
         android:isGame="true"
@@ -21,7 +21,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:screenOrientation="fullUser"
+            android:screenOrientation="sensorLandscape"
             android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|smallestScreenSize|density"
             android:launchMode="singleTask"
             android:resizeableActivity="true">

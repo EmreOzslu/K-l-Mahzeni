@@ -3,12 +3,13 @@ let NORIG=false;
 let UID=(Date.now()%1e8)|0;
 const tierM=(il,p)=>p?Math.sqrt(1+(il-1)*.12):1+(il-1)*.15;
 function rollAff(a,il){const v=R(a.a,a.b)*tierM(il,a.p);return a.f?Math.round(v*10)/10:Math.max(1,Math.round(v));}
-const baseOf=n=>{for(const s in BASES)for(const b of BASES[s])if(b.n===n)return b;return null;};
+const GEARBASE222=new Map();
+const baseOf=n=>{if(GEARBASE222.has(n))return GEARBASE222.get(n);for(const s in BASES)for(const b of BASES[s])if(b.n===n)return b;return null;};
 function rarCls(it){if(it.kind==='support')return'rs';if(it.kind==='charm')return'rch';if(it.kind==='waystone')return'r'+it.rar;return'r'+it.rar;}
 function affPool(it){if(it.kind==='waystone')return WMODS.filter(a=>!it.mods.some(m=>m.k===a.k));const sl=it.slot;return AFF.filter(a=>(!a.sl||a.sl.includes(sl))&&!it.mods.some(m=>m.k===a.k));}
 function addRandMod(it){const pool=affPool(it);if(!pool.length)return false;const a=wpick(pool,x=>x.w||5);
  const v=it.kind==='waystone'?RI(a.a,a.b):rollAff(a,it.il);it.mods.push({k:a.k,v});return true;}
-function setDefs(it){const b=baseOf(it.base);it.def={};if(!b||!b.d)return;const m=(DEFM[it.slot]||0)*(1+(b.t||0)*.18),il=it.il;
+function setDefs(it){const b=baseOf(it.km222?.from||it.base);it.def={};if(!b||!b.d)return;const m=(DEFM[it.slot]||0)*(1+(b.t||0)*.18),il=it.il;
  const arm=Math.round((12+il*4)*m*R(.85,1.15)),eva=Math.round((12+il*4)*m*R(.85,1.15)),es=Math.round((6+il*1.7)*m*R(.85,1.15));
  if(b.d==='arm')it.def.armor=arm;else if(b.d==='eva')it.def.eva=eva;else if(b.d==='es')it.def.es=es;else if(b.d==='armes'){it.def.armor=Math.round(arm*.6);it.def.es=Math.round(es*.6);}}
 function nameItem(it){if(it.kind!=='gear'||it.rar===4)return;
@@ -37,15 +38,45 @@ function makeWaystone(tier,rar){const it={id:UID++,kind:'waystone',tier,rar:rar|
 function modText(k,v){const a=AFFK[k];if(a){const t=a.t;return v<0?t.replace('artırılmış','azaltılmış').replace('{v}',fmt(-v)):t.replace('{v}',fmt(v));}
  if(SPT[k])return SPT[k].replace('{v}',fmt(v));const w=WMODS.find(x=>x.k===k);if(w)return w.t.replace('{v}',fmt(v));return k+' '+v;}
 function itemValue(it){if(it.kind==='support')return 25;if(it.kind==='charm')return 15;if(it.kind==='waystone')return 30*it.tier;return Math.round([1,4,10,22,30,400][it.rar]*(1+it.il*.25));}
+/* İşçilik, eşya seviyesinden okunur. Kayda, zar havuzuna ve satış değerine yazılmaz. */
+const finish424=[10,25,40,60,80,100];
+function rank424(it){
+ if(!it||it.kind!=='gear'||it.unid||!Number.isFinite(it.il))return 0;
+ let i=0;while(i<finish424.length&&it.il>=finish424[i])i++;
+ return i;
+}
+function bonus424(it){
+ if(!rank424(it))return 0;
+ return Math.round(Math.min(100,it.il)**2/100);
+}
+function trait424(it){
+ switch(it.slot){
+  case 'weapon':return it.cls==='cadi'||it.m==='wand'||it.m==='staff'?'spellBase424':'weaponBase424';
+  case 'helm':case 'armor':case 'gloves':case 'boots':
+   return it.def?.armor?'armor':it.def?.eva?'eva':it.def?.es?'es':'life';
+  case 'belt':case 'amulet':case 'ring':case 'ring1':case 'ring2':return 'life';
+  default:return '';
+ }
+}
+function tip424(it){
+ const rank=rank424(it),key=rank&&trait424(it);if(!key)return '';
+ const title=T16(['Dövme','Su verilmiş','İşlemeli','Mühürlü','Taçlı','Ustalık'][rank-1],
+                 ['Forged','Tempered','Engraved','Sealed','Crowned','Masterwork'][rank-1]);
+ const names={armor:['Zırh','Armour'],eva:['Kaçınma','Evasion'],es:['Enerji kalkanı','Energy shield'],
+  life:['Can','Life'],weaponBase424:['Temel saldırı','Base attack'],spellBase424:['Temel büyü','Base spell']};
+ return '<div class="work424 w'+rank+'"><span>'+title+'</span><i aria-hidden="true">'+
+  '<b></b>'.repeat(rank)+'</i><strong>+'+bonus424(it)+' '+T16(...names[key])+'</strong></div>';
+}
 function tipHTML(it){
  if(!it)return'';let h=`<div class="tih" style="--rc:${itemCol(it)}"><div class="tic">${iconSVG(it)}</div><h3 class="${rarCls(it)}">${esc(it.unid?(it.rar===4?'Tanımlanmamış Eşsiz':it.base):it.name)}</h3></div>`;
  if(it.kind==='support'){const s=SUPP[it.sk];return h+`<div class="bs">Destek Taşı · ${s.req.length?s.req.map(t=>({projectile:'mermi',area:'alan',chain:'zincir',spell:'büyü'})[t]).join('/')+' becerileri':'tüm beceriler'}</div><div class="md">${esc(s.d)}</div><div class="fl">Beceriler panelinden bir beceriye yerleştir.</div>`;}
  if(it.kind==='charm'){const c=CHARMS[it.ck];return h+`<div class="bs">Tılsım · ${it.uses} kullanım</div><div class="md">${esc(c.d)}</div>${it.dur?`<div class="md">%${it.dur} daha uzun etki</div>`:''}<div class="fl">Öldürdükçe dolar, koşul oluşunca kendiliğinden tetiklenir.</div>`;}
  if(it.kind==='waystone'){const q=wayQuant(it);return h+`<div class="bs">${RARN[it.rar]} · Alan seviyesi ${it.il}</div>${it.mods.length?`<div class="md">${it.mods.map(m=>esc(modText(m.k,m.v))).join('<br>')}</div>`:''}<div class="im">Eşya miktarı +%${q}</div>${it.cor?'<div class="cor">Bozulmuş</div>':''}<div class="fl">Kasabadaki Harita Cihazına yerleştir.</div>`;}
  h+=`<div class="bs">${it.rar>=2&&!it.unid?esc(it.base)+' · ':''}${SLN[it.slot]}${it.bt?' · Kademe '+['I','II','III','IV','V'][it.bt]:''} · Eşya sv ${it.il}${it.q?` · Kalite %${it.q}`:''}</div>`;
+ h+=tip424(it);
  if(it.cls)h+=`<div class="bs" style="color:${it.cls===P.cls?'#9fe07a':'#ff6a5a'}">${CLASSES[it.cls].n} silahı</div>`;if(it.bound)h+=`<div class="bs" style="color:#7fe0ff">◆ Sana bağlı ganimet</div>`;
- const im=[];if(it.def){if(it.def.armor)im.push(`Zırh: ${Math.round(it.def.armor*(1+(it.q||0)/100))}`);if(it.def.eva)im.push(`Kaçınma: ${Math.round(it.def.eva*(1+(it.q||0)/100))}`);if(it.def.es)im.push(`Enerji Kalkanı: ${Math.round(it.def.es*(1+(it.q||0)/100))}`);}
- for(const k in it.imp)if(k==='charm')im.push(`+${it.imp[k]} tılsım yuvası`);else im.push(modText(k,k==='physFlat'&&it.slot==='weapon'?Math.round(it.imp[k]*(1+(it.q||0)/100)):it.imp[k]));
+ const im=[];if(it.def){if(it.def.armor)im.push(`Zırh: ${Math.round(it.def.armor*(1+(it.q||0)/100)*upMul160(it))}`);if(it.def.eva)im.push(`Kaçınma: ${Math.round(it.def.eva*(1+(it.q||0)/100)*upMul160(it))}`);if(it.def.es)im.push(`Enerji Kalkanı: ${Math.round(it.def.es*(1+(it.q||0)/100)*upMul160(it))}`);}
+ for(const k in it.imp)if(k==='charm')im.push(`+${it.imp[k]} tılsım yuvası`);else im.push(modText(k,k==='physFlat'&&it.slot==='weapon'?Math.round(it.imp[k]*(1+(it.q||0)/100)*upMul160(it)):it.imp[k]));
  if(im.length)h+=`<div class="im">${im.map(esc).join('<br>')}</div>`;
  if(it.vi)h+=`<div class="vi">${esc(modText(it.vi.k,it.vi.v))}</div>`;
  if(it.unid)return h+`<div class="cor" style="color:#f88">Tanımlanmamış</div>`;{const ue=uEffOf(it);if(ue&&UEFF[ue])h+=`<div class="ueff">✦ ${esc(UEFF[ue].d)}</div>`;const mf=myFxOf(it);if(mf)h+=`<div class="myfx"><b>✦ ${esc(mf.n)} ✦</b>${esc(mf.d)}</div><div class="mytag">MİTİK · ${esc((CLASSES[it.mcls]||{}).n||'')}</div>`;}
@@ -85,7 +116,8 @@ function rollCurrency(){const ks=Object.keys(CURR).filter(k=>CURR[k].w>0);return
 
 /* ================= STATS ================= */
 function gatherStats(){const s={},add=(k,v)=>{s[k]=(s[k]||0)+v;};s.wPhys=0;
- for(const sl of EQS){const it=P.eq[sl];if(!it||it.unid)continue;const q=1+(it.q||0)/100;
+ for(const sl of EQS){const it=P.eq[sl];if(!it||it.unid)continue;const q=(1+(it.q||0)/100)*upMul160(it);
+  const bonus=bonus424(it);if(bonus){const key=trait424(it);if(key)add(key,bonus);}
   if(it.def){if(it.def.armor)add('armor',it.def.armor*q);if(it.def.eva)add('eva',it.def.eva*q);if(it.def.es)add('es',it.def.es*q);}
   for(const k in it.imp){if(sl==='weapon'&&k==='physFlat')add('wPhys',it.imp[k]*q);else add(k,it.imp[k]);}
   for(const m of it.mods){if(sl==='weapon'&&m.k==='physFlat')add('wPhys',m.v*q);else add(m.k,m.v);}
@@ -110,7 +142,7 @@ function calcStats(){const s=gatherStats(),L=P.lvl,g=k=>s[k]||0;
   rage,regen:g('soulShield')?0:(1+L*.15+g('regen'))*(Z&&Z.mods&&Z.mods.lessRegen?1-Z.mods.lessRegen/100:1),mregen:rage?0:(2.4+maxMp*.018)*(1+g('manaRegen')/100),
   aspd:Math.max(.3,1+(g('aspd')+(P.buff.barut?35:0))/100),cspd:Math.max(.3,1+g('cspd')/100),move:4.2*Math.max(.4,1+g('move')/100),
   crit:g('crit'),critM:1.5+g('critM')/100,leech:(g('leech')+g('asp_vampir'))/100,
-  atkBase:Math.max(3,g('wPhys'))+L*1.3+g('physFlat'),spBase:6+L*2.4,
+  atkBase:Math.max(3,g('wPhys'))+L*1.3+g('physFlat')+g('weaponBase424'),spBase:6+L*2.4+g('spellBase424'),
   flat:{fire:g('fireFlat'),cold:g('coldFlat'),light:g('lightFlat')},
   inc:{phys:g('physP'),fire:g('fireP'),cold:g('coldP'),light:g('lightP'),spell:g('spellP')},
   more:{phys:1+g('physMore')/100,fire:1+(g('fireMore')+(P.buff.barut?20:0))/100,cold:1+g('coldMore')/100,light:1+g('lightMore')/100,all:(1+g('allMore')/100)*(g('glass')?1.4:1)*(1-g('selfLess')/100)*(P.buff.nara?1.3:1)*(P.buff.avatar?1.4:1)},minionP:g('minionP'),minionLife:g('minionLife'),minionMax:g('minionMax'),
@@ -130,7 +162,7 @@ function skillInst(key){const sk=SKILLS[key];const atk=sk.tags.includes('attack'
   speed:1,cost:(sk.cost||0)*ST.costMul,extra:{phys:0,fire:0,cold:0,light:0},ign:(sk.ign||0)+ST.ign,frz:(sk.frz||1)*ST.frz,stun:(sk.stun||1)*ST.stun*(sk.tags.includes('melee')?1.5:1),shk:(sk.shk||0)+ST.shk,
   leech:ST.leech+(sk.leech||0),vuln:sk.vuln||0,echo:0,critHalf:0,coef:sk.coef||ARCH_COEF[sk.a]||.5,dur:1,minMax:0,range:ARCH_RANGE[sk.a]||10};
  if(sk.a==='circle'&&ST.asp.cig)s.area*=1+ST.asp.cig/100;
- for(const it of (P.sup[key]||[])){if(!it)continue;const sp=SUPP[it.sk];if(sp&&(!sp.req.length||sp.req.some(t=>sk.tags.includes(t))))sp.f(s);}
+ for(const it of (P.sup[key]||[]).slice(0,supN155(key))){if(!it)continue;const sp=SUPP[it.sk];if(sp&&(!sp.req.length||sp.req.some(t=>sk.tags.includes(t))))sp.f(s);}
  if(P.buff.kanal)s.cost=0;
  if(typeof skPre==='function')skPre(s,sk);
  const base=(atk?ST.atkBase:ST.spBase)*(sk.mult||0);const pk={phys:0,fire:0,cold:0,light:0};pk[sk.el]+=base;
@@ -143,5 +175,5 @@ function skillInst(key){const sk=SKILLS[key];const atk=sk.tags.includes('attack'
  const castT=sk.anim==='slam'?.6:sk.anim==='shoot'?.4:.42;
  s.rate=atk?ST.aspd*(sk.rate||1)*s.speed:ST.cspd*s.speed/castT;
  return s;}
-function minionInst(kind){const s=skillInst(kind==='skelM'?'r_buyucu':kind==='golem'?'r_golem':'r_iskelet');const b=ST.spBase*(1+(ST.minionP+ST.inc.spell*.3)/100)*ST.more.all;
+function minionInst(kind){const s=skillInst(kind==='skelM'?'r_buyucu':kind==='golem'?'r_golem':'r_iskelet');const b=ST.spBase*(1+(ST.minionP+ST.inc.spell*.3)/100)*ST.more.all*(ST.minMore164||1);
  const m={skelW:.55,skelM:.5,golem:1.3}[kind]||.5;s.pk={phys:0,fire:0,cold:0,light:0};s.pk[kind==='skelM'?'cold':'phys']=b*m;s.atk=true;s.coef=.2;s.crit=5;s.ign=0;s.stun=ST.stun;return s;}

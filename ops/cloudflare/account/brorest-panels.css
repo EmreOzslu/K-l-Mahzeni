@@ -1,0 +1,82 @@
+/* Keep the original Köz Arşivi palette, painted surfaces and class art.
+   Use only the existing copper and brass tokens for ornamental details. */
+@layer brorestDetail {
+ /* One fine inner rule instead of stacked bevels. Scale down the original engravings. */
+ :is(#panel:not(.well626),#rest457,#slotO>.slotArchive,#createO>.cl,#createO>.cr,
+ #deadO>div,#boonO>.bo-t,#rcO>:is(.rcw,.rcCard,.rcbox,.panel,.y18m,.ct63,.sv80,.kb70),
+ #rcV>.rcw,#cmdO>.cw,#map114>.m114,#kmnew>.in,#s1intro>.in,#sfres>.in,
+ #dly5>.in,#ex77>.in,#atl7>div,#accO>div,#oz121>.oz121c,#kmCloudSaveDialog[open]>form){
+  --ka-size:clamp(26px,4.6vmin,48px)!important;
+  --ka-inset:4px!important;
+  box-shadow:inset 0 0 0 3px #120c09,inset 0 0 0 4px #68452b,0 10px 26px #0006!important
+ }
+ :is(#kdx15,#drw10,#kmBrorestPlayers){
+  --ka-size:23px!important;
+  box-shadow:inset 0 0 0 1px var(--ka-copper),0 6px 16px #0005!important
+ }
+ /* The panel already paints its four engraved corners. Retire the second set. */
+ #panel:not(.well626)::after{background-image:none!important}
+
+ /* Engraved arch and three steps on the existing non-interactive header divider.
+    Leave the well's own full-bleed artwork and medals alone. */
+ #panel:not(.well626)>.ph::after,#slotO .slotArchiveHead::after{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 172 20' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23a37248' stop-opacity='0'/%3E%3Cstop offset='.46' stop-color='%23d4ba8a'/%3E%3Cstop offset='.54' stop-color='%23d4ba8a'/%3E%3Cstop offset='1' stop-color='%23a37248' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath stroke='url(%23g)' d='M0 10H54L62 7L70 10L62 13L54 10M70 10H76L86 1L96 10H102L110 7L118 10L110 13L102 10M118 10H172'/%3E%3Cpath fill='%23120c09' stroke='%23b89b6a' d='M76 10L86 1L96 10L86 19Z'/%3E%3Cpath stroke='%23d4ba8a' stroke-width='1.2' d='M82 12V9Q82 7 86 5Q90 7 90 9V12M85 9H87M84 11H88M83 13H89'/%3E%3C/svg%3E")!important;
+  width:clamp(80px,15vw,146px)!important;height:clamp(10px,1.8vw,17px)!important;
+  bottom:0!important;transform:translate(-50%,50%)!important;pointer-events:none!important
+ }
+
+ /* Keep Cinzel for headings. Short descriptions use a quieter reading face. */
+ :is(#pTitle,#slotArchiveTitle,#rest457 .hd b,#rcO h3,#rcV h3,#cmdO .ch,
+ #panel .home617 h3,#kmCloudSaveDialog h2,#map114 .m114h b,#kdx15 .kh){
+  font-family:var(--ka-font)!important;font-weight:600!important;
+  letter-spacing:.035em!important;font-kerning:normal!important
+ }
+ #pTitle[data-sub]::before,.ashMenuHeading,.ashSetHeading,#slotO .slotGlobalSeason{
+  font-family:system-ui,sans-serif!important;letter-spacing:.095em!important;font-weight:600!important
+ }
+ :is(#panel,#rest457,#rcO,#rcV,#slotO,#cmdO,#oz121,#kmnew,#kmCloudSaveDialog,
+ #halk29,#dlg,#accO,#s1intro,#map114,#createO,#deadO,#kmBrorestPlayers)
+ :is(p,.xnote,.aciklama132,.detail,.record,.slotClass,.summary530,.w626sub,
+ .hk26 small,.links617 small,.ashSettingsCards small,.ashSettingsQuick small,
+ .pane616 small,.skt small,.xmcc small,.s1q small,.tx p,.tip .sub,.w626crumb){
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  letter-spacing:normal!important;font-kerning:normal!important
+ }
+ :is(#panel,#rest457,#slotO,#rcO) :is(.w626row,.w626stats,.record,.cmpStats,#pGold,.xrc){
+  font-variant-numeric:tabular-nums!important
+ }
+
+ /* Selection stays legible without a second frame or a different fill. */
+ :is(#panel #pTabs,#panel .tabs15,#panel .bt5,#rest457 .restTabs457) .tab,
+ #rest457 .restTabs457 button{
+  border-radius:2px!important;font-weight:500!important
+ }
+ :is(#panel #pTabs,#panel .tabs15,#panel .bt5,#rest457 .restTabs457) .tab.on,
+ #rest457 .restTabs457 button.on,#panel .pane616 .bg26 .btn.pri{
+  box-shadow:inset 0 -2px var(--brs2,#d4ba8a)!important;font-weight:600!important
+ }
+ #panel :is(.links617 button,.ashSettingsCards button,.ashSettingsQuick label,.ashSettingsQuick button,
+ .guide617,.ashQuietMenu details,.hk26,.pane616 details,.skillPart618,.ashGearCmp,.ashGearPair>div),
+ #cmdO .cg button,#rcO .tile530,#halk29 nav button{
+  border-radius:3px!important
+ }
+ #panel :is(.hk26,.links617 button,.ashSettingsCards button) b{
+  font-weight:600!important;letter-spacing:.015em!important
+ }
+ :is(#panel,#rest457,#slotO,#rcO,#rcV,#cmdO,#drw10,#map114,#createO,#deadO,
+ #kmCloudSaveDialog,#kmBrorestPlayers,#accO,#oz121,#kdx15,#halk29)
+ :is(button,summary,select,input,a):is(:focus-visible,.pfoc){
+  outline:2px solid var(--brs2,#d4ba8a)!important;outline-offset:-2px!important
+ }
+ @media(hover:hover) and (pointer:fine){
+  #panel :is(.hk26,.links617 button,.ashSettingsCards button,.ashSettingsQuick button,
+  .tab,.w626pile button):hover:not(:disabled,.lk,[aria-disabled=true]),
+  #rest457 .restTabs457 button:hover:not(:disabled),#cmdO .cg button:hover:not(:disabled){
+   border-color:var(--brs1,#b89b6a)!important
+  }
+ }
+ @media(max-height:460px),(max-width:640px){
+  #pTitle,#slotArchiveTitle,#rest457 .hd b,#pTitle[data-sub]::before{letter-spacing:normal!important}
+  #panel:not(.well626)>.ph::after,#slotO .slotArchiveHead::after{width:86px!important;height:10px!important}
+ }
+}

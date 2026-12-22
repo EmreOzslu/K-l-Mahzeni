@@ -1,0 +1,3 @@
+dal: codex/ashengine
+tarih: 2026-12-14
+modül: src/js/x/585_ashengine.js

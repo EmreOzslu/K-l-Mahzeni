@@ -2,21 +2,50 @@
 /* Kök neden (0.9.3): Android web'de html/body touch-action:manipulation → tarayıcı kaydırma jesti başlatıp pointercancel atıyordu; joystick ve basılı beceriler kopuyordu. Düzeltildi (none).
    Ek güvenlik: aktif parmak takibi, parmak kalmayınca her şeyi bırak, odak kaybında sıfırla, düğmelerde pointer capture. */
 const IN9={ptr:new Set(),last:0};
-function relAll9(why){try{for(let i=0;i<INP.hold.length;i++)INP.hold[i]=false;for(let i=0;i<5;i++){const b=$('#s'+i);if(b)b.classList.remove('on');}
+const inputHoldKeys9=['Space','Digit1','Digit2','Digit3','Digit4'];
+function relAll9(why,touchOnly=false){try{for(let i=0;i<INP.hold.length;i++){
+ // All-fingers-up must not cancel a live keyboard or gamepad hold.
+ if(!touchOnly||!INP.pad&&!INP.keys?.[inputHoldKeys9[i]])INP.hold[i]=false;
+ }for(let i=0;i<5;i++){const b=$('#s'+i);if(b)b.classList.remove('on');}
  if(INP.joy){INP.joy=null;const j=$('#joy');if(j)j.style.display='none';}if(typeof AIMO!=='undefined'&&AIMO.i>=0){clearTimeout(AIMO.t);if(AIMO.on)try{aimShow(false);}catch(e){}AIMO.on=false;AIMO.i=-1;AIMO.fire=false;}
- INP.mDown=false;INP.rDown=false;INP.forceAtk=false;}catch(e){}}
+ if(!touchOnly){INP.mDown=false;INP.rDown=false;INP.forceAtk=false;}}catch(e){}}
+// A context interruption invalidates held input, not the character or casts
+// that were already accepted by the simulation.
+function resetTransient9(reason){
+ relAll9(reason);
+ IN9.ptr.clear();INP.keys={};
+ INP.mv.x=INP.mv.z=0;INP.auto0=false;INP.lockE=null;
+ INP.pad=null;INP.padAim=false;CLK.kind=null;
+}
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')IN9.ptr.add(e.pointerId);IN9.last=performance.now();},true);
 const up9=e=>{IN9.ptr.delete(e.pointerId);};addEventListener('pointerup',up9,true);addEventListener('pointercancel',up9,true);
-addEventListener('touchend',e=>{if(e.touches.length===0){IN9.ptr.clear();setTimeout(()=>{if(IN9.ptr.size===0)relAll9('touchend');},140);}},{capture:true,passive:true});
-addEventListener('touchcancel',e=>{if(e.touches.length===0){IN9.ptr.clear();relAll9('touchcancel');}},{capture:true,passive:true});
-addEventListener('blur',()=>{INP.keys={};relAll9('blur');});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){INP.keys={};IN9.ptr.clear();relAll9('hidden');}});
-document.addEventListener('fullscreenchange',()=>{IN9.ptr.clear();relAll9('fs');});
-addEventListener('orientationchange',()=>{IN9.ptr.clear();relAll9('rot');});
+addEventListener('touchend',e=>{if(e.touches.length===0){IN9.ptr.clear();setTimeout(()=>{if(IN9.ptr.size===0)relAll9('touchend',true);},140);}},{capture:true,passive:true});
+addEventListener('touchcancel',e=>{if(e.touches.length===0){IN9.ptr.clear();relAll9('touchcancel',true);}},{capture:true,passive:true});
+/* Mouse releases sent outside the page can be lost. Verify the actual
+   buttons from the next trusted mouse event; don't touch other input devices. */
+function reconcileMouse9(e){
+ if(!e.isTrusted||e.pointerType!=='mouse')return;
+ const buttons=e.type==='pointercancel'?0:e.buttons;
+ if(!Number.isInteger(buttons))return;
+ if(INP.mDown&&!(buttons&1)){INP.mDown=false;INP.forceAtk=false;}
+ if(INP.rDown&&!(buttons&2))INP.rDown=false;
+}
+addEventListener('pointermove',reconcileMouse9,{capture:true,passive:true});
+addEventListener('pointercancel',reconcileMouse9,true);
+addEventListener('blur',()=>resetTransient9('blur'));
+addEventListener('pagehide',()=>resetTransient9('pagehide'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)resetTransient9('hidden');});
+document.addEventListener('fullscreenchange',()=>resetTransient9('fs'));
+addEventListener('orientationchange',()=>resetTransient9('rot'));
 /* düğmelerde pointer capture: parmak kaysa da bırakma olayı aynı düğmeye gelir */
 for(const id of['s0','s1','s2','s3','s4','sR','sT','oH','oM','f0','f1','ctx']){const b=document.getElementById(id);if(!b)continue;b.style.touchAction='none';
  b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;try{b.setPointerCapture(e.pointerId);}catch(x){}},{capture:true});}
-{const t=$('#touch');if(t){t.style.touchAction='none';t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')try{t.setPointerCapture(e.pointerId);}catch(x){}});}}
+{const t=$('#touch');if(t){t.style.touchAction='none';t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&INP.joy?.id===e.pointerId)try{t.setPointerCapture(e.pointerId);}catch(x){}});
+ // Losing the movement finger's capture can precede or replace pointerup/cancel.
+ // Do not release a second finger's skill/interact button, or a newer joystick.
+ t.addEventListener('lostpointercapture',e=>{if(e.target!==t||e.pointerType==='mouse'||INP.joy?.id!==e.pointerId||t.hasPointerCapture(e.pointerId))return;
+  IN9.ptr.delete(e.pointerId);INP.joy=null;joyEl.style.display='none';
+ });}}
 /* bekçi: parmak yokken basılı kalan beceri/joystick bırakılır (klavye ve kumanda hariç) */
 setInterval(()=>{try{if(IN9.ptr.size)return;const kb=Object.values(INP.keys||{}).some(Boolean);if(kb||INP.pad||(typeof padGet==='function'&&padGet())||INP.mouse&&INP.mDown)return;
  const stuck=INP.joy||INP.hold.some(Boolean)||(typeof AIMO!=='undefined'&&AIMO.i>=0);if(stuck&&performance.now()-IN9.last>400)relAll9('watchdog');}catch(e){}},300);

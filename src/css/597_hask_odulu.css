@@ -1,0 +1,52 @@
+/* 597 · Quiet bronze wayfinding: one status, no hit targets or panel. */
+#hask-payoff597{
+ position:fixed;z-index:7;pointer-events:none;left:50%;top:max(14vh,calc(env(safe-area-inset-top) + 34px));
+ transform:translateX(-50%);width:min(365px,62vw);box-sizing:border-box;padding:11px 16px 11px 48px;
+ border:1px solid #876747;border-block-color:#a67c4e #624729;border-radius:2px;
+ background:linear-gradient(100deg,#251910f7,#141113f9 62%,#20170ff5);
+ box-shadow:0 5px 18px #090504a0,inset 0 0 0 2px #21160e;
+ color:#f2dfbf;text-align:left;
+}
+#hask-payoff597[hidden],#hask-payoff597 [hidden]{display:none!important}
+#hask-payoff597::after{
+ content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;
+ background:linear-gradient(transparent,#e5a568,transparent);
+}
+#hask-payoff597 .hp597Seal{
+ position:absolute;top:12px;left:10px;width:29px;height:29px;color:#c79362;
+}
+#hask-payoff597 .hp597Seal svg{display:block;width:100%;height:100%}
+#hask-payoff597 .hp597Copy{min-width:0}
+#hask-payoff597 .hp597Eyebrow{
+ display:block;font:700 9px/1.2 var(--fb76,system-ui),sans-serif;letter-spacing:.17em;color:#d5af82;
+}
+#hask-payoff597 b{
+ display:block;margin-top:3px;color:#ffe3b6;font:700 clamp(17px,2vw,23px)/1.15 var(--ft76,Georgia),serif;
+}
+#hask-payoff597 .hp597Hint{
+ display:block;margin-top:3px;font:500 12px/1.25 var(--fb76,system-ui),sans-serif;color:#efd8bb;
+}
+#hask-payoff597 .hp597Loot{
+ display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;column-gap:8px;
+ margin-top:7px;padding-top:6px;border-top:1px solid #a77948a0;
+}
+#hask-payoff597 .hp597Loot i{
+ display:grid;place-items:center;width:28px;height:28px;border-radius:2px;
+ border:1px solid var(--hp597Rarity,#d5af82);color:var(--hp597Rarity,#d5af82);background:#100d0c;
+}
+#hask-payoff597 .hp597Loot i :is(svg,img){display:block;width:24px;height:24px;object-fit:contain}
+#hask-payoff597 :is(strong,small){display:block;font:600 12px/1.2 var(--fb76,system-ui),sans-serif;overflow-wrap:anywhere}
+#hask-payoff597 strong{color:#fff1da}
+#hask-payoff597 small{margin-top:2px;font-size:10px;font-weight:500;color:#e3c5a1}
+#hask-payoff597[data-phase][data-quiet="0"]{animation:hp597In .26s ease-out both}
+@keyframes hp597In{from{opacity:.12;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}
+body:is(.pan14,.pnlo10,.cin27,.shipTake176,.km-landscape-blocked) #hask-payoff597{visibility:hidden}
+@media(max-height:450px),(max-width:760px){
+ #hask-payoff597{width:min(272px,56vw);top:max(12vh,calc(env(safe-area-inset-top) + 26px));padding:7px 10px 7px 36px}
+ #hask-payoff597 .hp597Seal{top:8px;left:7px;width:22px;height:22px}
+ #hask-payoff597 b{font-size:15px}
+ #hask-payoff597 .hp597Eyebrow{font-size:8px}
+ #hask-payoff597 .hp597Hint,#hask-payoff597 strong{font-size:11px}
+ #hask-payoff597 .hp597Loot{margin-top:5px;padding-top:4px}
+}
+@media(prefers-reduced-motion:reduce){#hask-payoff597[data-phase]{animation:none!important}}

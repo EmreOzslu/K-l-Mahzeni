@@ -1,12 +1,14 @@
 /* ================= Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları)
    Eşya (taban/kademe/nadirlik/türev renk varyantı), beceri (sınıf başına), sınıf amblemi, para/malzeme, görev işaretleri, patron portreleri,
    düşman bestiyeri, dünya haritası, envanter nadirlik çerçeveleri, panel dokusu. Görsel yüklenemezse eski vektör ikonlara düşer. ================= */
-const IC12={b:'assets/ic12/',u:'assets/ui12/',on:SET.ic12!==false,
+const IC12={b:'assets/ic12/',u:'assets/ui12/',on:true,/* Emre 2026-12-10: görsel ikonlar her yerde (APK dahil) açık; eski kayıttaki SET.ic12=false yok sayılır */
  m:{w:[4,4],a:[4,4],cur:[4,4],u1:[4,4],sk1:[4,4],sp:[4,4],misc:[4,4],wp2:[5,5],skm:[5,5],skd:[5,5],gem:[5,6],acc:[5,6],ban:[4,5],en:[5,5],st:[3,4],cls:[2,4],poi:[3,4],set:[3,4],pas:[5,5],u2:[5,5],craft:[5,5]}};
 function h12(s){s=String(s||'');let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
-function ic12Svg(sh,i,f,sz){const d=IC12.m[sh];if(!d)return'';const[R,C]=d,r=Math.floor(i/C),c=i%C,S=sz||24;
- return`<svg x="0" y="0" width="${S}" height="${S}" viewBox="0 0 24 24" overflow="hidden"><image href="${IC12.b+sh}.webp" x="${-c*24}" y="${-r*24}" width="${C*24}" height="${R*24}" preserveAspectRatio="none"/></svg>`;}/* not: filtre büyük atlas <image>'ına değil dış küçük svg'ye uygulanır (atlasın tamamına filtre her ikonda dev ara bellek açıp sayfayı çökertiyordu) */
-function ic12Css(sh,i){const[R,C]=IC12.m[sh],r=Math.floor(i/C),c=i%C;return`background-image:url(${IC12.b+sh}.webp);background-size:${C*100}% ${R*100}%;background-position:${C>1?c/(C-1)*100:0}% ${R>1?r/(R-1)*100:0}%;background-repeat:no-repeat`;}
+/* sayfaya gömülü beyaz kenar (24'lük hücrede): yalnız sk1, 7/128 */
+const KP12={sk1:1.45};
+function ic12Svg(sh,i,f,sz){const d=IC12.m[sh];if(!d)return'';const[R,C]=d,r=Math.floor(i/C),c=i%C,S=sz||24,K=KP12[sh]||0;
+ return`<svg x="0" y="0" width="${S}" height="${S}" viewBox="${K} ${K} ${24-2*K} ${24-2*K}" overflow="hidden"><image href="${IC12.b+sh}.webp" x="${-c*24}" y="${-r*24}" width="${C*24}" height="${R*24}" preserveAspectRatio="none"/></svg>`;}/* not: filtre büyük atlas <image>'ına değil dış küçük svg'ye uygulanır (atlasın tamamına filtre her ikonda dev ara bellek açıp sayfayı çökertiyordu) */
+function ic12Css(sh,i){const[R,C]=IC12.m[sh],r=Math.floor(i/C),c=i%C,k=24/(24-2*(KP12[sh]||0)),q=(c,C)=>C*k>1?(c*k+(k-1)/2)/(C*k-1)*100:0;return`background-image:url(${IC12.b+sh}.webp);background-size:${C*k*100}% ${R*k*100}%;background-position:${q(c,C)}% ${q(r,R)}%;background-repeat:no-repeat`;}
 const P12=(sh,...ix)=>ix.map(i=>[sh,i]);
 /* --- eşya havuzları (kademe sırasıyla: düşük → yüksek) --- */
 const IP12={sword:[['w',0],['w',1],['w',3],['w',2]],great:[['w',3],['w',0],['w',2]],axe:P12('w',4,5),mace:P12('w',6),hammer:P12('w',15),dagger:[['w',7],...P12('wp2',12,15,18)],
@@ -92,8 +94,8 @@ addEventListener('keydown',e=>{if(e.repeat||MODE!=='play'||(document.activeEleme
 body.ic12 .ic5.r1{background-image:url(${u}slot1.webp)}body.ic12 .ic5.r2,body.ic12 .ic5.r4{background-image:url(${u}slot2.webp)}body.ic12 .ic5.r3{background-image:url(${u}slot3.webp)}body.ic12 .ic5.r5{background-image:url(${u}slot4.webp)}
 body.ic12 .ic5.r0,body.ic12 .ic5.e{background-image:url(${u}slot0.webp)}body.ic12 .ic5{background-size:100% 100%;background-repeat:no-repeat}
 body.ic12 #panel{background-image:linear-gradient(rgba(14,10,8,.9),rgba(10,7,6,.94)),url(${u}tex_leather.webp);background-size:auto,256px}`;document.head.appendChild(st);if(IC12.on)document.body.classList.add('ic12');})();
-{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Çizim ikonlar <button class="btn sm" data-ic12="1">${IC12.on?'Açık':'Kapalı (vektör)'}</button></div><small style="opacity:.7">Kapatınca eski vektör ikonlara döner (yeniden açılışta tam uygulanır).</small></div>`;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ic12]');if(!b)return;IC12.on=!IC12.on;SET.ic12=IC12.on;saveSet();document.body.classList.toggle('ic12',IC12.on);b.textContent=IC12.on?'Açık':'Kapalı (vektör)';});
+/* ikon seçeneği kaldırıldı: görsel ikonlar sabit */
+
 /* --- Kül Kalesi sancakları: kumaş dokulu sancaklara arma paketi (ban atlası ilk 10: kurt, oraklar, mızraklar, taç, boğa, anka, tutulma, eldiven, yılan, ayna) --- */
 function banTex12(i){const t=new THREE.TextureLoader().load(IC12.b+'ban.webp');t.repeat.set(1/5,1/4);t.offset.set((i%5)/5,1-(Math.floor(i/5)+1)/4);t.encoding=THREE.sRGBEncoding;return t;}
 function townBanners12(){if(!IC12.on||!TOWN||TOWN.ban12)return;TOWN.ban12=1;let n=0;TOWN.group.traverse(o=>{const mp=o.material&&o.material.map;if(!o.isMesh||!mp||!((mp.userData&&mp.userData.cache12)||(mp.image&&mp.image.width===64&&mp.image.height===128)))return;

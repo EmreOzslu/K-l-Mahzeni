@@ -17,9 +17,17 @@ function spr13(k,x,y,z,sc,life,o){if(!FX13.on||FX13.live>=FX13.max||typeof scene
 setInterval(()=>{try{if(typeof fxl!=='undefined')FX13.live=fxl.filter(f=>f.mesh&&f.mesh.isSprite).length;}catch(e){}},1000);
 /* ---- yere kalıcı leke (kan, kırağı) ---- */
 const DGEO13=new THREE.PlaneGeometry(1,1);DGEO13.rotateX(-Math.PI/2);
-function decal13(k,x,z,sc,life,o){if(!FX13.on||!Z)return;o=o||{};const m=new THREE.MeshBasicMaterial({map:fxt13(k,o.i),transparent:true,depthWrite:false,opacity:o.op||.85,polygonOffset:true,polygonOffsetFactor:-2,color:o.col!=null?o.col:0xffffff,blending:ADD13[k]&&k!=='frost'?THREE.AdditiveBlending:THREE.NormalBlending});
+function decal13(k,x,z,sc,life,o){if(!FX13.on||!Z)return;o=o||{};
+ const white=Z.kind==='dungeon'&&(k==='rune'||k==='frost'),raw=(o.op||.85)*(k==='blood'||k==='frost'?SURFACE_HAZE276:1);
+ const op=white?groundAlpha334(raw):raw;
+ const m=new THREE.MeshBasicMaterial({map:fxt13(k,o.i),transparent:true,depthWrite:false,opacity:op,polygonOffset:true,polygonOffsetFactor:-2,color:white?0xffffff:(o.col??0xffffff),blending:!white&&ADD13[k]&&k!=='frost'?THREE.AdditiveBlending:THREE.NormalBlending});
+ // Keep the texture alpha but ignore its dark RGB. No change to airborne sprites.
+ if(white){
+  m.customProgramCacheKey=()=>'ground-mark-white334';
+  m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb=vec3(1.0);');};
+ }
  const d=new THREE.Mesh(DGEO13,m);const gy=typeof gY10==='function'?gY10(x,z):0;d.position.set(x,gy+.025+FX13.dec.length*.0004,z);d.rotation.y=R(0,6.28);d.scale.set(sc,1,sc*R(.8,1.2));d.renderOrder=2;d.userData.z13=Z;Z.group.add(d);
- FX13.dec.push({d,t:life||22,op:o.op||.85,spin:o.spin||0});while(FX13.dec.length>48){const q=FX13.dec.shift();if(q.d.parent)q.d.parent.remove(q.d);q.d.material.dispose();}}
+ FX13.dec.push({d,t:life||22,op,spin:o.spin||0});while(FX13.dec.length>48){const q=FX13.dec.shift();if(q.d.parent)q.d.parent.remove(q.d);q.d.material.dispose();}}
 XTICK.push(dt=>{for(let i=FX13.dec.length-1;i>=0;i--){const q=FX13.dec[i];q.t-=dt;if(q.spin)q.d.rotation.y+=q.spin*dt;if(q.t<3)q.d.material.opacity=q.op*Math.max(0,q.t/3);if(q.t<=0||q.d.userData.z13!==Z){if(q.d.parent)q.d.parent.remove(q.d);q.d.material.dispose();FX13.dec.splice(i,1);}}});
 /* ---- kan ---- */
 function gore13(e){const r=e&&e.d&&e.d.rig;return r==='skel'?'smoke':r==='wraith'?'dsmoke':r==='golem'?'ember':'blood';}

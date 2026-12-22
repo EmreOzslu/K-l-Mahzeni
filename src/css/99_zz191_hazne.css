@@ -1,0 +1,45 @@
+/* Cam hazneler. Sıvı seviyesi hem PC hem dokunmatikte aynı HUD değerini izler. */
+body #hud :is(#mbH,#oH,#hgbH){
+ --glint:#ffab89;--mid:#cc2631;--deep:#600d24;--base:#290614}
+body #hud :is(#mbM,#oM,#hgbM){
+ --glint:#9df6ff;--mid:#147baf;--deep:#233979;--base:#0b1434}
+html body.hud-mob{--cup:clamp(52px,13.5vmin,64px);--t-mbw:calc(2 * var(--cup) + 31px)}
+html body.hud-mob #hud #hgm.hg-mbar{
+ display:flex;flex-direction:row;justify-content:space-between;align-items:center;
+ width:var(--t-mbw);height:var(--cup);padding:0!important;gap:0;overflow:visible;
+ background:none!important;box-shadow:none!important;border:none!important;opacity:1!important}
+html body.hud-mob #hud #hgm.hg-mbar::before{
+ display:block;content:"";position:absolute;inset:0;margin:0;width:100%;height:100%;
+ background:var(--raven190) center/160% 94% no-repeat;transform:none;box-shadow:none}
+html body.hud-mob #hud #hgm .hg-row{
+ box-sizing:border-box;width:var(--cup);height:var(--cup);display:flex;flex-direction:column;
+ align-items:center;justify-content:center;isolation:isolate;gap:1px}
+html body.hud-mob #hud #hgm .hg-row,html body.hud-pc #hud .hg-orb{
+ border-radius:50%;border:2px solid transparent;
+ background:linear-gradient(#16171f,#08090d) padding-box,
+ conic-gradient(#fff0bd,#896035 14%,#e9c282 25%,#674629 38%,#c5a775 50%,#513420 62%,#caa363 76%,#796044 86%,#fff0bd) border-box;
+ box-shadow:0 0 0 1px #080707,0 0 0 3px #594433,0 0 0 4px #100d0bf2,0 3px 7px #000c}
+html body.hud-mob #hud #hgm .hg-row>i,html body.hud-pc #hud .hg-orb .hg-liq{
+ transform:translateY(calc((1 - var(--hg-lv,0)) * 100%));transition:transform .16s ease-out;
+ background:radial-gradient(ellipse at 50% 108%,var(--glint),transparent 43%),
+ radial-gradient(ellipse at 35% 15%,var(--mid),var(--deep) 64%,var(--base))!important;
+ box-shadow:inset 0 2px var(--glint),inset 0 5px 9px var(--mid)!important}
+html body.hud-mob #hud #hgm .hg-row::after,html body.hud-pc #hud .hg-orb::after{
+ content:"";position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse 32% 11% at 40% 11%,#fffb,transparent 90%),
+ radial-gradient(ellipse 19% 8% at 68% 87%,#fff5,transparent),
+ radial-gradient(circle,#07071180 16%,transparent 68%);
+ box-shadow:inset 0 0 0 1px #100b0a,inset 0 -2px 3px #ffffff57,inset 0 3px 6px #0009}
+html body.hud-mob #hud #hgm .hg-row>:is(span,em),html body.hud-pc #hud .hg-orb :is(b,em){
+ position:relative;z-index:4;color:#fffaeb!important;font-family:system-ui,sans-serif!important;
+ font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000,0 0 4px #000;letter-spacing:0}
+html body.hud-mob #hud #hgm .hg-row>span{font-size:calc(var(--cup)*.286)!important;line-height:1.1;font-weight:800}
+html body.hud-mob #hud #hgm .hg-row>em{font:700 calc(var(--cup)*.19)/1.1 system-ui,sans-serif}
+html body.hud-mob #hud #hgm #mbH.low,html body.hud-pc #hud #oH.low{
+ box-shadow:0 0 0 2px #41060b,0 0 0 4px #ff7257,0 0 11px #eb2519}
+html body.hud-pc #hud .hg-bar>i{background:linear-gradient(var(--glint),var(--mid) 38%,var(--deep))}
+html body.hud-pc #hud .hg-bar::after{
+ content:"";display:block;position:absolute;inset:0;
+ background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#130d0cbb calc(25% - 1px) 25%)}
+@media(prefers-reduced-motion:reduce){
+ html body.hud-mob #hud #hgm .hg-row>i,html body.hud-pc #hud .hg-orb .hg-liq{transition:none}}

@@ -1,17 +1,15 @@
 /* x115 · V3-12 görev takibi (src/js/x/115_takip.js); #xqt tabanı style.css 786–790 */
-#xqt [data-tk115]{cursor:pointer;border-radius:4px;transition:background .15s}
-#xqt [data-tk115]:hover,#xqt [data-tk115].hit{background:rgba(127,224,255,.12)}
-#xqt .tk115.g{color:#7fe0ff}
-#xqt .tk115.g small{color:#7fe0ff}
+
+
+
+
 /* mobil: eski "gizli" kuralı yerine küçük, haritanın altında 3 satır */
-body.mob #xqt{display:block!important;width:150px;padding:4px 6px;font-size:10px;transform:none;opacity:.88}
-body.mob #xqt>div{margin-top:3px;padding-bottom:3px}
-body.mob #xqt b{font-size:9.5px}
-body.mob.port #xqt{top:calc(var(--st) + 168px)}
 /* küçük yatay telefon: yer yok (beceri sütunu) → eskisi gibi gizli; aynı satırlar büyük haritada (x114 .m114t) */
-@media (max-height:500px){body.mob #xqt{display:none!important}}
 .m114t{display:none}
 @media (max-height:500px){.m114t{display:block;max-width:100%}}
 .m114t>div{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;margin-bottom:3px;border:1px solid #2c241e;border-radius:2px;color:#e0ccaa;font-size:12px;cursor:pointer}
 .m114t>div.g{color:#7fe0ff}.m114t i{display:none}
 @media (max-height:500px){.m114{display:grid;grid-template-columns:200px auto;grid-template-areas:"h h" "t c" "f f";column-gap:8px}.m114h{grid-area:h}.m114t{grid-area:t}.m114 canvas{grid-area:c}.m114f{grid-area:f}}
+
+/* V7-35: üst hedef/görev yazısı (#xqt: Geçit Taşı + sayaç) ekrana çizilmez; veri mantığı kalır */
+

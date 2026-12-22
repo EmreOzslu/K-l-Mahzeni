@@ -18,27 +18,66 @@ function mergeRig6(r){const refs=new Set();for(const k in r){const v=r[k];if(v&&
 {const _br=buildRig;buildRig=function(o){const r=_br.apply(this,arguments);try{if(r&&!(o&&o.hero)&&!r.hero&&SET.merge6!==false)mergeRig6(r);}catch(e){console.warn('mergeRig6',e);}return r;};}
 {const _dr=disposeRig;disposeRig=function(r){try{r.root.traverse(o=>{if(o.geometry&&o.geometry.userData&&o.geometry.userData.own6)o.geometry.dispose();});}catch(e){}return _dr.apply(this,arguments);};}
 /* ---- 2) Konum ızgarası: düşman ayrışması O(n²) yerine komşu hücreler ---- */
-const SG6={on:false,m:new Map(),out:[]};
+const SG6={on:false,m:new Map(),out:[],pool:[]};
 function sgKey6(x,z){return((x>>1)+512)*4096+((z>>1)+512);}
-function sgNear6(e){const o=SG6.out;o.length=0;const cx=Math.floor(e.x)>>1,cz=Math.floor(e.z)>>1;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=SG6.m.get(((cx+a)+512)*4096+((cz+b)+512));if(L)for(const q of L)o.push(q);}return o.slice();}
-{const _ue=updateEnemies;updateEnemies=function(){try{const L=Z&&Z.enemies;if(L&&L.length>24){SG6.m.clear();for(const e of L){if(e.dead)continue;const k=sgKey6(Math.floor(e.x),Math.floor(e.z));let a=SG6.m.get(k);if(!a)SG6.m.set(k,a=[]);a.push(e);}SG6.on=true;}else SG6.on=false;}catch(e){SG6.on=false;}return _ue.apply(this,arguments);};}
+/* Yalnız updateEnemies'in iç döngüsü tüketir; sonraki sorgu aynı listeyi kullanır. */
+function sgNear6(e){const o=SG6.out;let n=0;const cx=Math.floor(e.x)>>1,cz=Math.floor(e.z)>>1;
+ for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=SG6.m.get(((cx+a)+512)*4096+((cz+b)+512));if(L)for(let i=0;i<L.length;i++)o[n++]=L[i];}o.length=n;return o;}
+{const _ue=updateEnemies;updateEnemies=function(){
+ const {m,pool,out}=SG6;let used=0;
+ try{const L=Z&&Z.enemies;if(L&&L.length>24){for(const e of L){if(e.dead)continue;const k=sgKey6(Math.floor(e.x),Math.floor(e.z));let a=m.get(k);
+  if(!a){a=pool[used]||(pool[used]=[]);used++;m.set(k,a);}a.push(e);}SG6.on=true;}}catch(e){SG6.on=false;}
+ try{return _ue.apply(this,arguments);}finally{
+  /* Seyrek kata veya kasabaya geçince eski düşmanları bellekte tutma. */
+  SG6.on=false;if(used){m.clear();out.length=0;for(let i=0;i<used;i++)pool[i].length=0;}
+ }};}
 /* ---- 3) HUD: mobilde saniyede 30 kez (kare başına iş yarıya) ---- */
 {let hc=0;const _h=hud;hud=function(){if(document.body.classList.contains('mob')&&(++hc&1)&&!P.dead)return;return _h.apply(this,arguments);};}
 /* ---- 4) Müzik akış olarak: 2 parçanın ~170 MB'lık çözülmüş hâli yerine sıkıştırılmış akış ---- */
-function mel6(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const el=new Audio(URL.createObjectURL(new Blob([u],{type:'audio/mpeg'})));el.loop=true;el.preload='auto';el.crossOrigin='anonymous';return el;}
+// Müzik de efektler gibi aynı Web Audio grafiğinde. Durunca büyük PCM tamponunu bırak.
+function mel6(path){
+ const c=AU.ctx,output=c.createGain();
+ let source=null,offset=0,start=0,rate=1,pending=null,wanted=false,retry=0;
+ function position(){return source?(offset+(c.currentTime-start)*rate)%source.buffer.duration:offset;}
+ function stop(){if(source){offset=position();source.stop();source.disconnect();source=null;}}
+ return {
+  output,get paused(){return !wanted;},
+  set playbackRate(v){offset=position();start=c.currentTime;rate=v;if(source)source.playbackRate.value=v;},
+  set currentTime(v){offset=v;start=c.currentTime;if(source){const buffer=source.buffer;stop();offset=v;begin(buffer);}},
+  pause(){wanted=false;stop();},
+  async play(){
+   if(Date.now()<retry)return;
+   wanted=true;
+   if(source||pending)return pending;
+   pending=fetch(path.startsWith('@')?path.slice(1):'data:audio/mpeg;base64,'+path)
+    .then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer();})
+    .then(data=>wanted?c.decodeAudioData(data):null)
+    .then(buffer=>{if(wanted&&buffer)begin(buffer);else wanted=false;})
+    .catch(e=>{wanted=false;retry=Date.now()+10000;throw e;})
+    .finally(()=>{pending=null;});
+   return pending;
+  }
+ };
+ function begin(buffer){
+  source=c.createBufferSource();source.buffer=buffer;source.loop=true;
+  source.playbackRate.value=rate;source.connect(output);start=c.currentTime;
+  source.start(0,offset%buffer.duration);
+ }
+}
+
 const MU6={d:null,dn:null,b:null,bn:null,bg:null,bOn:false,pT:0};
 dmusLoad=function(){};bmusLoad=function(){};
 dmusSync=function(){if(!AU.ctx)return;const c=AU.ctx,want=dmusWant();
- if(want&&!MU6.d){try{MU6.d=mel6(DMUS64);MU6.dn=c.createMediaElementSource(MU6.d);DMG=c.createGain();DMG.gain.value=0;DMF=c.createBiquadFilter();DMF.type='lowpass';DMF.frequency.value=18000;MU6.dn.connect(DMF);DMF.connect(DMG);DMG.connect(AU.m);}catch(e){return;}}
+ if(want&&!MU6.d){try{MU6.d=mel6(DMUS64);MU6.dn=MU6.d.output;DMG=c.createGain();DMG.gain.value=0;DMF=c.createBiquadFilter();DMF.type='lowpass';DMF.frequency.value=18000;MU6.dn.connect(DMF);DMF.connect(DMG);DMG.connect(AU.m);}catch(e){return;}}
  if(!MU6.d)return;const on=want&&!MU6.bOn;if(on){clearTimeout(MU6.pT);MU6.pT=0;if(MU6.d.paused)MU6.d.play().catch(()=>{});}
  DMG.gain.setTargetAtTime(on?.4:0,c.currentTime,on?.8:.5);if(!on&&!MU6.d.paused&&!MU6.pT)MU6.pT=setTimeout(()=>{MU6.pT=0;if(!(dmusWant()&&!MU6.bOn))MU6.d.pause();},2500);
  if(typeof BGMG!=='undefined'&&BGMG)BGMG.gain.setTargetAtTime(want?0:(SET.sound?.3:0),c.currentTime,.6);};
 setInterval(()=>{try{if(!AU.ctx)return;const c=AU.ctx,on=bossFightOn();
- if(on&&!MU6.bOn){if(!MU6.b){MU6.b=mel6(BMUS64);MU6.bn=c.createMediaElementSource(MU6.b);MU6.bg=c.createGain();MU6.bg.gain.value=0;MU6.bn.connect(MU6.bg);MU6.bg.connect(AU.m);}
+ if(on&&!MU6.bOn){if(!MU6.b){MU6.b=mel6(BMUS64);MU6.bn=MU6.b.output;MU6.bg=c.createGain();MU6.bg.gain.value=0;MU6.bn.connect(MU6.bg);MU6.bg.connect(AU.m);}
   MU6.bOn=true;BMON=true;MU6.b.currentTime=0;MU6.b.play().catch(()=>{});MU6.bg.gain.setTargetAtTime(.5,c.currentTime,.5);dmusSync();}
  else if(!on&&MU6.bOn){MU6.bOn=false;BMON=false;MU6.bg.gain.setTargetAtTime(0,c.currentTime,1.2);setTimeout(()=>{if(!MU6.bOn)MU6.b.pause();},5000);dmusSync();}}catch(e){}},400);
 /* ---- 5) PWA: GitHub Pages'te çevrimdışı önbellek + ana ekrana ekle (her açılışta önce ağ, yoksa önbellek) ---- */
-if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});});
 /* ---- 6) Ayarlar: pil modu, hazır profiller, bildirim yoğunluğu, ganimet profilleri ---- */
 function setPreset6(k){if(k==='akici'){SET.bat=false;SET.q='mid';SET.shake=true;SET.ntf=1;}else if(k==='guzel'){SET.bat=false;SET.q='high';SET.shake=true;SET.ntf=2;}else if(k==='pil'){SET.bat=true;SET.q='low';SET.ntf=0;}batApply6();}
 function batApply6(){try{if(typeof FGOV!=='undefined'){FGOV.next=0;if(SET.bat&&FGOV.lv<2){FGOV.lv=2;fgApply();}}}catch(e){}}
@@ -86,4 +125,4 @@ function quick6(){if(!Z||Z.kind!=='town'){msg('Hızlı Mahzen kasabadan başlar'
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if(QK6.on&&!QK6.done&&e&&!e.ally){QK6.k++;if(QK6.n0&&QK6.k>=Math.ceil(QK6.n0*.6)){QK6.done=true;const it=makeGear(Z.alvl||P.lvl,chance(.25)?3:2);dropItem(it,P.x+.6,P.z);P.gold+=200+P.lvl*20;sfx('lvl');llPush('ϟ Hızlı Mahzen tamam! Garantili ödül düştü · +'+(200+P.lvl*20)+' altın');}}}catch(x){}return r;};}
 XTICK.push(dt=>{if(!QK6.on)return;if(!Z||Z.kind==='town'){QK6.on=false;$('#qk6')&&$('#qk6').remove();return;}QK6.t-=dt;let el=$('#qk6');if(!el){el=document.createElement('div');el.id='qk6';document.body.appendChild(el);}
  const m=Math.max(0,QK6.t);el.innerHTML=`ϟ ${QK6.done?'Tamamlandı':`${Math.floor(m/60)}:${String(Math.floor(m%60)).padStart(2,'0')} · ${QK6.k}/${Math.ceil(QK6.n0*.6)}`}`;if(QK6.t<=0&&!QK6.done){QK6.on=false;el.remove();llPush('ϟ Hızlı Mahzen süresi doldu');}});
-setInterval(()=>{try{let b=$('#qkb6');const show=MODE==='play'&&Z&&Z.kind==='town'&&!PANEL&&(P.maxFloor||0)>=2;if(show&&!b){b=document.createElement('button');b.id='qkb6';b.className='btn';b.innerHTML='ϟ Hızlı Mahzen<small>5 dk · garantili ödül</small>';b.onclick=quick6;document.body.appendChild(b);}else if(!show&&b)b.remove();}catch(e){}},600);
+setInterval(()=>{try{let b=$('#qkb6');const show=!(typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches)&&!document.body.classList.contains('hud-mob')&&!document.body.classList.contains('mob')&&MODE==='play'&&Z&&Z.kind==='town'&&!PANEL&&(P.maxFloor||0)>=2;if(show&&!b){b=document.createElement('button');b.id='qkb6';b.className='btn';b.innerHTML='ϟ Hızlı Mahzen<small>5 dk · garantili ödül</small>';b.onclick=quick6;document.body.appendChild(b);}else if(!show&&b)b.remove();}catch(e){}},600);

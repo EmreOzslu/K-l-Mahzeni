@@ -1,14 +1,14 @@
 /* ================= 1.0.6+ · Silah tutuşları: dik asa, yay çekişi/bırakış, iki elli arbalet nişanı + geri tepme + kurma, iki elli silahta sol el sapta; Ateş Topu şarjı ================= */
 const GRIP10={k:{staffTilt:.22,twoX:.92,twoZ:.62,twoE:.55}};
 {const _sw=setWeapon;setWeapon=function(r,m,col){_sw.apply(this,arguments);try{r.wm10=m||'sword';if(r.weapon)r.weapon.userData.rx10=r.weapon.rotation.x;if(r.knee10&&r.bowHand)r.bowHand=false;/* 10_main beklemede sol kolu ezmesin; tutuşu 94 yönetir */}catch(e){}};}
-const TWOH10={great:1,axe:1,scythe:1,hammer:1};
+const TWOH10={great:1,axe:1,scythe:1,hammer:1,spear:1};
 /* iki kemikli düzlemsel IK: göğüs-yerel hedef [x,y,z] → omuz eğimi (x), yana açılım (z), dirsek bükümü; kol 0,3 + ön kol 0,3 */
 function ik10(r,arm,elb,T){if(!T||!arm||!elb)return;const sx=arm.position.x,sy=arm.position.y,sz=arm.position.z;const lx=T[0]-sx,f=T[2]-sz,d=sy-T[1];
  const D=Math.min(.595,Math.max(.12,Math.hypot(f,d,lx))),a=.3,b=.3;const eps=Math.acos(clamp((a*a+b*b-D*D)/(2*a*b),-1,1)),al=Math.acos(clamp((a*a+D*D-b*b)/(2*a*D),-1,1));
  const beta=Math.atan2(f,Math.max(.001,Math.hypot(d,0)))+(d<0?0:0);const phi=Math.atan2(f,d)-al;arm.rotation.set(-phi,0,Math.asin(clamp(lx/D,-.9,.9)));elb.rotation.set(-(Math.PI-eps),0,0);}
 /* silahın dünya yönünü göğse kilitle: kol nasıl dönerse dönsün arbalet yatay/ileri, yay dik kalır */
 const GQ10={c:new THREE.Quaternion(),p:new THREE.Quaternion(),w0:new THREE.Quaternion(),e:new THREE.Euler()};
-function gripLock10(r,W){if(!W.parent)return;r.root.updateMatrixWorld(true);r.chest.getWorldQuaternion(GQ10.c);W.parent.getWorldQuaternion(GQ10.p);
+function gripLock10(r,W){if(!W.parent)return;/* r147 getWorldQuaternion iki üst zinciri zaten günceller. */r.chest.getWorldQuaternion(GQ10.c);W.parent.getWorldQuaternion(GQ10.p);
  GQ10.w0.setFromEuler(GQ10.e.set(W.userData.rx10||0,0,0));W.quaternion.copy(GQ10.p.invert().multiply(GQ10.c).multiply(GQ10.w0));}
 function shootAct10(a){return a==='shoot'||a==='xfire'||/^k_[ab]_/.test(a||'');}
 {const _ar=animRig;animRig=function(r,dt,s){_ar.apply(this,arguments);if(!r||!r.knee10||!r.weapon||!r.wm10)return;try{
@@ -24,7 +24,8 @@ function shootAct10(a){return a==='shoot'||a==='xfire'||/^k_[ab]_/.test(a||'');}
  /* --- yay ve arbalet: silahın yönü kola değil gövdeye (göğüs) kilitli; eller iki kemikli IK ile hedef noktaya gider (beklerken, yürürken, atarken) --- */
  else if(m==='bow'||m==='xbow'){const sw=s.spd>0?Math.sin(r.ph||0):0,a2=clamp((s.spd||0)/2.4,0,1);let L,Rt;
   if(m==='xbow'){/* dipçik sağ omuz boşluğunda, sağ el kabzada, sol el kundağın altında; atışta omuz tepmesi, sonra sol elle kurma */
-   const kick=act&&t>.3&&t<.55?Math.sin((t-.3)/.25*Math.PI):0,rl=act&&t>.6&&t<.95?Math.sin((t-.6)/.35*Math.PI):0,low=act?0:.06+a2*.04;
+   const release=act&&(!local||MODE!=='play'||SKILLPOSE279.release(P.cls,P.actSk)!==false);
+   const kick=release&&t>.3&&t<.55?Math.sin((t-.3)/.25*Math.PI):0,rl=release&&t>.6&&t<.95?Math.sin((t-.6)/.35*Math.PI):0,low=act?0:.06+a2*.04;
    Rt=[.15,.5-low+kick*.05,.16-kick*.06];L=rl>0?[.02,.34-rl*.12,.3]:[.07,.48-low+kick*.05,.44-kick*.06];r.chest.rotation.x-=kick*.14;}
   else{/* sol kol yayı ileri uzatır; atışta sağ el kirişi çene hizasına çeker, bırakışta geri teper */
    const draw=act&&shootAct10(act)?(t<.3?smooth(t/.3):t<.36?1:Math.max(0,1-(t-.36)/.2)):0,rel=act&&t>=.36&&t<.6?Math.sin((t-.36)/.24*Math.PI):0;

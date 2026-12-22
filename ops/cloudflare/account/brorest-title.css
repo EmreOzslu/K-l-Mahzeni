@@ -1,0 +1,198 @@
+/* The waiting view belongs to the original boot box. 73_front hides that
+   box once the title is built. A WebGL failure must still offer Retry. */
+html body #startO{
+ --gold:#d6b782;--paper:#f7e9ce;
+ --edge:max(3.5vw,env(safe-area-inset-left),env(safe-area-inset-right));
+ --rim:max(2.8vh,env(safe-area-inset-top),12px);
+ --base:max(3vh,env(safe-area-inset-bottom),12px);
+ --title: 'Cinzel','KMCinzel',Georgia,serif;
+ background:linear-gradient(90deg,#050c10c9,transparent 74%),url(assets/ui/esik.webp) 54% center/cover no-repeat,#0a1013;
+}
+html body #startO.ov>div{
+ background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important
+}
+#startO:not(.fr5)>div:first-child{width:100%;max-width:none;display:grid;place-items:center}
+#startO:not(.fr5)>div:first-child>:not(#ashEntry,#webglBoot03){display:none}
+#startO:has(#webglBoot03) #ashEntry,#startO.fr5 #ashEntry{display:none}
+#ashEntry{
+ position:absolute;top:50%;left:max(5vw,env(safe-area-inset-left));transform:translateY(-50%);
+ width:40vw;display:grid;justify-items:center;color:var(--paper);text-shadow:0 2px 8px #000
+}
+#ashEntry svg{width:min(85%,35vh,350px);overflow:visible}
+#ashEntry strong{margin:2.6vh 0 1.6vh;font:500 clamp(25px,min(5vw,8vh),76px)/1.12 var(--title);text-transform:uppercase;letter-spacing:.16em;padding-left:.16em}
+html body #startO #ashEntry span{font:500 clamp(12px,1vw,17px)/1.4 system-ui,sans-serif!important;letter-spacing:.07em;color:#cfddda}
+.ashSpark{animation:ashLight 1.8s ease-in-out infinite alternate}
+@keyframes ashLight{from{opacity:.35}to{opacity:1}}
+/* The original blanket parchment rule also targeted the full-screen wrapper. */
+html body #startO.fr5{
+ background:linear-gradient(90deg,#050a0fde,#0610158c 30%,transparent 59%),
+ linear-gradient(#03060b88,transparent 18%,transparent 73%,#03060bc9),
+ url(assets/ui/brorest-fener.webp) 58% 15%/cover no-repeat,#0a1013
+}
+html body #startO.fr5>.fr5w{inset:0;width:100%;height:100%;max-width:none;padding:0;margin:0}
+#startO#startO.fr5 .fr5w:after{
+ inset:1.45vmin;box-shadow:none;border:1px solid #c6a97638;
+ --cut:linear-gradient(#e1c18bbf 0 0);
+ background:var(--cut) left top,var(--cut) right top,var(--cut) left bottom,var(--cut) right bottom,
+ var(--cut) left top,var(--cut) right top,var(--cut) left bottom,var(--cut) right bottom;
+ background-size:3vmin 1px,3vmin 1px,3vmin 1px,3vmin 1px,1px 3vmin,1px 3vmin,1px 3vmin,1px 3vmin;
+ background-repeat:no-repeat
+}
+#startO.fr5 .fr5ash{pointer-events:none;opacity:.35}
+#startO .fr5ash i:nth-child(even){display:none}
+#startO .fr5ash i{width:2px;height:2px;box-shadow:0 0 5px #ffb164}
+html body #startO#startO.fr5 .fr5w .fr5l{
+ left:calc(var(--edge) + 3.5vw);top:50%;transform:translateY(-50%);bottom:auto;
+ width:min(36vw,600px);padding:6px;gap:0;
+ max-height:calc(100dvh - 125px - var(--rim) - var(--base));overscroll-behavior:contain;touch-action:pan-y
+}
+html body #startO#startO.fr5 .fr5w .fr5l>*{flex:none}
+html body #startO#startO.fr5 .fr5w .fr5logo{padding:0;margin:0;max-width:none}
+#startO#startO.fr5 .fr5w .fr5logo:after{content:none}
+html body #startO#startO.fr5 .fr5w .fr5logo .kmMark210{margin:0;line-height:1;text-align:left}
+#startO#startO.fr5 .fr5w .fr5tag{
+ display:flex;justify-content:center;gap:1.4em;color:var(--gold);
+ font:500 clamp(10px,.82vw,14px)/1.3 var(--title);letter-spacing:.32em;margin:1.7vh 0 5.4vh;
+ white-space:nowrap;text-shadow:0 1px 6px #000
+}
+#startO .fr5tag span{background:linear-gradient(90deg,transparent,#b79863);position:relative}
+#startO .fr5tag span:last-child{transform:scaleX(-1)}
+#startO .fr5tag span:after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;background:#cfad76;transform:rotate(45deg)}
+html body #startO#startO.fr5 .fr5w .fr5m{
+ display:flex;flex-direction:column;gap:clamp(3px,.7vh,9px);padding:3px 0;
+ --new:url("data:image/svg+xml,%3Csvg viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23e3c18b' stroke-width='1.4'%3E%3Cpath d='M5 29V15Q5 9 18 2Q31 9 31 15V29M9 27V16Q9 11 18 6Q27 11 27 16V27M13 24H23M10 28H26M6 32H30'/%3E%3Cpath d='M18 11L21 16L18 21L15 16Z' fill='%239dd2c6' stroke='none'/%3E%3C/svg%3E");
+ --slots:url("data:image/svg+xml,%3Csvg viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23d5b689' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M18 4Q10 5 12 14L14 20L9 23L4 25L3 31H33L32 25L27 23L22 20L24 14Q26 5 18 4ZM9 10Q2 11 6 19L2 21M27 10Q34 11 30 19L34 21M12 22L18 27L24 22'/%3E%3C/svg%3E");
+ --cloud:url("data:image/svg+xml,%3Csvg viewBox='0 0 36 36' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23d5b689' stroke-width='1.55'%3E%3Cpath d='M12 26H9a7 7 0 010-14a10 10 0 0119 2a6 6 0 010 12H24M18 14L23 22L18 31L13 22Z'/%3E%3C/svg%3E")
+}
+#startO #bNew{--sigil:var(--new)}
+#startO #bSlots{--sigil:var(--slots)}
+#startO #bAcc{--sigil:var(--cloud)}
+/* Preserve the actual buttons, listeners, translated labels and gamepad order. */
+html body #startO#startO.fr5 .fr5w .fr5m button.fr5i:not(.hide):not(.fr5c){
+ display:flex;align-items:center;outline-offset:-2px;gap:clamp(13px,1.4vw,26px);
+ min-height:clamp(48px,8vh,84px);padding:8px 6% 8px 5%;letter-spacing:.055em;
+ font:500 clamp(17px,1.6vw,28px)/1.2 var(--title);text-align:left;
+ color:#e3d8c4!important;background:linear-gradient(90deg,#101b2099,transparent)!important;
+ border:0!important;border-radius:0;box-shadow:none!important;
+ border-image:linear-gradient(90deg,#c2aa7c80,transparent) 1!important;border-bottom:1px solid transparent!important;
+ transform:none
+}
+html body #startO#startO.fr5 .fr5w .fr5m button.fr5i:not(.hide):not(.fr5c):before{
+ content:"";display:block;flex:none;width:clamp(23px,2vw,34px);height:auto;aspect-ratio:1;
+ background:var(--sigil) center/contain no-repeat;border:0;box-shadow:none;border-radius:0
+}
+html body #startO#startO.fr5 .fr5w .fr5m button.fr5i[data-sub]:after{
+ content:"";display:block;position:static;width:7px;height:7px;margin-left:auto;flex:none;
+ border:solid #dec599;border-width:1px 1px 0 0;transform:rotate(45deg);opacity:.6
+}
+html body #startO#startO.fr5 .fr5w .fr5m #bCont.fr5c:not(.hide),
+html body #startO#startO.fr5 .fr5w .fr5m:not(:has(#bCont:not(.hide))) #bNew.fr5i:not(.hide):not(:disabled),
+html body #startO#startO.fr5 .fr5w .fr5m button.fr5i:not(.hide):not(:disabled):is(:hover,:focus-visible,.gp){
+ color:#fff3d9!important;background:linear-gradient(105deg,#244340eb,#17282ae6 65%,#112020aa)!important;
+ border:1px solid #caac76!important;border-image:none!important;
+ box-shadow:inset 0 0 0 3px #0b1113,inset 0 0 0 4px #b79a634d!important;
+ border-radius:2px;transform:none
+}
+#startO#startO.fr5 .fr5w .fr5m #bCont.fr5c:not(.hide){min-height:clamp(66px,10vh,100px);gap:1.2vw;padding:9px 5%}
+#startO#startO.fr5 .fr5w .fr5m #bCont.fr5c em{font:500 clamp(11px,.95vw,16px)/1.35 system-ui,sans-serif!important;color:#d2dfd9}
+#startO#startO.fr5 .fr5w .fr5m #bCont.fr5c b{margin:3px 0}
+#startO .fr5m p[role=status]{margin:0;font:500 12px/1.3 system-ui,sans-serif!important;color:#abe0ce}
+html body #startO#startO.fr5 .fr5w .fr5hint{
+ display:block;margin:3vh 0 0;color:#b9c4bc!important;font:400 clamp(11px,.91vw,15px)/1.5 system-ui,sans-serif;
+ letter-spacing:.03em;text-shadow:0 2px 5px #03070a
+}
+#startO #kmBrorest,#startO#startO .fr5w .fr5ver{
+ position:absolute;display:flex;z-index:3;align-items:center;gap:14px;
+ letter-spacing:.17em;color:var(--gold);font:600 clamp(10px,.78vw,14px)/1.3 var(--title)
+}
+#startO #kmBrorest{left:var(--edge);top:var(--rim);height:44px}
+#startO #kmBrorest:before{content:"";width:7px;height:7px;background:#8fcdc2;transform:rotate(45deg);outline:1px solid #c6aa75;outline-offset:3px}
+#startO#startO .fr5w .fr5ver{left:var(--edge);bottom:var(--base);right:auto;text-transform:uppercase;color:#b9aa90}
+#startO .ashNotes,body:has(#startO.fr5:not(.hide)) #lang12{
+ cursor:pointer;min-height:44px;min-width:44px;padding:0;background:transparent;color:#ede1c7;
+ font:600 clamp(12px,.9vw,16px)/1.2 var(--title);border:0;border-radius:0;letter-spacing:.07em;text-shadow:0 1px 4px #000
+}
+#startO .ashNotes:after{content:"";display:inline-block;height:12px;vertical-align:middle;margin-left:14px;border-right:1px solid #aa8e60}
+#startO .ashNotes:hover,#startO .ashNotes:focus-visible{color:#9fdace}
+#startO#startO.fr5 .fr5w #fr5acc{
+ top:var(--rim);right:var(--edge);padding:0 0 0 16px;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;
+ min-height:44px;max-width:145px;text-align:right;background:none;box-shadow:none;text-shadow:0 1px 5px #000
+}
+#startO .fr5w #fr5acc b{font:600 13px/1.4 var(--title);color:#f5e8cb}
+#startO .fr5w #fr5acc small{font:500 11px/1.4 system-ui,sans-serif!important;color:#d2cfbf}
+#startO .fr5w #fr5acc i{display:none}
+body:has(#startO.fr5:not(.hide)) #lang12{
+ left:auto;top:max(2.8vh,env(safe-area-inset-top),12px);
+ right:calc(max(3.5vw,env(safe-area-inset-right),env(safe-area-inset-left)) + 265px);
+ background:#081115bb;border:1px solid #a98c5c77
+}
+body:has(#startO.fr5:not(.hide)) #kmBrorestRoster{
+ top:max(2.8vh,env(safe-area-inset-top),12px)!important;
+ right:calc(max(3.5vw,env(safe-area-inset-right),env(safe-area-inset-left)) + 160px)!important
+}
+body:has(#startO.fr5:not(.hide)) #kmBrorestBadge{
+ transform:none!important;opacity:1!important;height:36px!important;border-radius:1px!important;background:#091215dc!important
+}
+body:has(#startO.fr5:not(.hide)) #kmBrorestPlayers{top:46px!important}
+body:has(#startO.fr5:not(.hide)) :is(#alfa,#kmver){display:none!important}
+body:has(#slotO:not(.hide)) :is(#lang12,#kmBrorestRoster){visibility:hidden!important}
+#startO#startO.fr5 .fr5w>#s1title{
+ display:block;position:absolute;right:var(--edge);bottom:var(--base);margin:0;
+ width:min(24vw,330px,45vh);max-width:none;filter:drop-shadow(0 2px 5px #030509);animation:none
+}
+html body #slotO{
+ background:linear-gradient(#050c11b8,#060a0df5),url(assets/ui/brorest-fener.webp) 60% 15%/cover no-repeat
+}
+html body #slotO>.slotArchive{
+ --ka-surface:linear-gradient(135deg,#162223f7,#0d1215fa 60%,#181916f7);
+ --ka-line:#aa8b57;--ka-inner:inset 0 0 0 4px #080e11,inset 0 0 0 5px #b69a653e;
+ --ka-dim:#c4c6b9
+}
+html body #slotO .slotArchiveCard{background:linear-gradient(145deg,#1e2829,#101417);border-color:#766548}
+html body #slotO .slotArchiveCard.empty{background:#0b12158c;border:1px solid #8b7a554f}
+html body #slotO .slotArchiveCard:is(.pick,.cur,:focus-within,:hover){
+ border-color:#d3b37e;box-shadow:inset 0 0 0 3px #0f1819,inset 0 0 0 4px #9e875850;background:linear-gradient(115deg,#264341,#111c1e)
+}
+html body #slotO .slotArchiveFoot .btn.hot:not(:disabled){background:linear-gradient(#284a46,#182927)!important;border-color:#d7b980!important}
+@media(max-height:560px),(max-width:850px){
+ html body #startO.fr5{--rim:max(7px,env(safe-area-inset-top));--base:max(6px,env(safe-area-inset-bottom))}
+ html body #startO#startO.fr5 .fr5w .fr5l{
+  left:calc(var(--edge) + 1.4vw);width:min(46vw,410px);
+  max-height:calc(100dvh - var(--rim) - var(--base) - 88px)
+ }
+ #startO#startO.fr5 .fr5w .fr5tag{margin:1.3vh 0 3vh;font-size:9px;letter-spacing:.2em}
+ html body #startO#startO.fr5 .fr5w .fr5m{gap:2px}
+ html body #startO#startO.fr5 .fr5w .fr5m button.fr5i:not(.hide):not(.fr5c){min-height:44px;padding-block:5px;font-size:15px}
+ #startO#startO.fr5 .fr5w .fr5m #bCont.fr5c:not(.hide){min-height:56px;padding-block:5px}
+ #startO#startO.fr5 .fr5w .fr5m #bCont.fr5c b{margin:1px 0;font-size:16px}
+ html body #startO#startO.fr5 .fr5w .fr5hint{display:none}
+ body:has(#startO.fr5:not(.hide)) :is(#lang12,#kmBrorestRoster){top:max(7px,env(safe-area-inset-top))!important}
+ #startO#startO.fr5 .fr5w>#s1title{width:min(26vw,38vh)}
+}
+@media(max-height:430px){
+ #startO#startO.fr5 .fr5w .fr5tag{display:none}
+ html body #startO#startO.fr5 .fr5w .fr5logo{width:min(100%,78vh);margin-bottom:2vh}
+ html body #startO#startO.fr5 .fr5w .fr5m #bAcc.fr5i:not(.hide):not(.fr5c){display:none}
+ #startO#startO.fr5 .fr5w #fr5acc{border-bottom:1px solid #d3b77b99;padding-left:0}
+}
+@media(max-width:570px){
+ #startO #kmBrorest{font-size:9px;letter-spacing:.05em;gap:8px}
+ #startO#startO.fr5 .fr5w #fr5acc{max-width:110px;padding:0}
+ #startO .fr5w #fr5acc b{font-size:11px}
+ body:has(#startO.fr5:not(.hide)) #kmBrorestRoster{right:calc(4vw + 110px)!important}
+ body:has(#startO.fr5:not(.hide)) #lang12{top:auto!important;bottom:max(6px,env(safe-area-inset-bottom));right:4vw}
+ #startO#startO.fr5 .fr5w>#s1title{right:calc(4vw + 54px)}
+}
+@media(orientation:portrait){
+ html body #startO.fr5{background:linear-gradient(#07101488,transparent 22%,#05090bec 57%,#070e10),url(assets/ui/brorest-fener.webp) 80% 0/auto 62% no-repeat,#070e10}
+ html body #startO#startO.fr5 .fr5w .fr5l{top:auto!important;bottom:calc(var(--base) + 61px);max-height:calc(100dvh - 150px);left:50%!important;transform:translateX(-50%)!important}
+ #startO#startO.fr5 .fr5w>#s1title{display:none}
+ #ashEntry{left:5%;width:90%;background:radial-gradient(ellipse,#060b0ec9,transparent 72%)}
+}
+@media(prefers-reduced-motion:reduce){#ashEntry .ashSpark,#startO .fr5w *{animation:none!important;transition:none!important}}
+/* On a phone the helm occupies the upper right. Keep the two utility
+   targets beside the server name and leave the account at the edge. */
+@media(orientation:landscape) and (min-width:571px) and (max-width:1180px){
+ body:has(#startO.fr5:not(.hide)) #lang12{left:calc(max(3.5vw,env(safe-area-inset-left)) + 166px);right:auto}
+ body:has(#startO.fr5:not(.hide)) #kmBrorestRoster{right:auto!important;left:calc(max(3.5vw,env(safe-area-inset-left)) + 221px)}
+}

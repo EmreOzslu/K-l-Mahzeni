@@ -8,8 +8,9 @@
    Kare başına iş yok: birikim ON('hit') ile, sönüm ve çubuk 4 Hz. Yeni ışık/malzeme yok; efektler mevcut havuzdan.
    Kapatma: SET.dovus62=false. */
 const DV62={on:!(typeof SET!=='undefined'&&SET.dovus62===false),pdT:-1e9,buff:0,used:0,t:0,last:null,bw:-1,el:null};
+const labelScreen62=[0,0,false];
 function lbl62(txt,col,x,z){try{let el=DV62.el;if(!el){el=document.createElement('div');el.id='pd62';document.body.appendChild(el);DV62.el=el;}
- const[sx,sy,v]=toScreen(x==null?P.x:x,2.6,z==null?P.z:z);if(!v)return;el.textContent=txt;el.style.color=col;el.style.left=(sx|0)+'px';el.style.top=(sy|0)+'px';el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}catch(e){}}
+ toScreen(x==null?P.x:x,2.6,z==null?P.z:z,labelScreen62);const sx=labelScreen62[0],sy=labelScreen62[1];if(!labelScreen62[2])return;el.textContent=txt;el.style.color=col;el.style.left=(sx|0)+'px';el.style.top=(sy|0)+'px';el.classList.remove('on');void el.offsetWidth;el.classList.add('on');}catch(e){}}
 function perfect62(){const n=performance.now();if(n-DV62.pdT<900)return;DV62.pdT=n;DV62.buff=2;DV62.used=0;P.rollCd=0;
  try{slowmo(.28);ringFx(P.x,P.z,0x7fe0ff,.4,2.4,.35);flashFx(P.x,1,P.z,0x9ff0ff,1.2,.14);sparks(P.x,1,P.z,[[.6,.95,1],[1,1,1]],10,3,.3,.08);sfx('shield');if(typeof rumble==='function')rumble(.3,.5,60);}catch(e){}
  lbl62('KUSURSUZ KAÇIŞ','#7fe0ff');}

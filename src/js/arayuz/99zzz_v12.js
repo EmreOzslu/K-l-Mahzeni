@@ -32,7 +32,7 @@ setInterval(()=>{try{if(MODE!=='play'||!P||!ST){if(HB12)HB12.style.display='none
  const hp=Math.max(0,P.hp)/(ST.maxHp||1),mp=ST.rage?(P.mp/(ST.maxMp||100)):(Math.max(0,P.mp)/(ST.maxMp||1));const[h,m]=HB12.children;h.firstChild.style.width=(hp*100).toFixed(1)+'%';m.firstChild.style.width=(clamp(mp,0,1)*100).toFixed(1)+'%';
  h.lastChild.textContent=Math.ceil(P.hp)+' / '+Math.round(ST.maxHp);m.lastChild.textContent=Math.floor(P.mp)+' / '+Math.round(ST.maxMp||0);h.classList.toggle('low',hp<.3);}catch(e){}},90);
 /* --- 5) yenilikler rozeti haritanın altında --- */
-setInterval(()=>{try{const t=$('#kmver'),m=$('#mmw');if(!t)return;t.style.visibility=(PANEL||(typeof BOON_OPEN!=='undefined'&&BOON_OPEN))?'hidden':'';if(m&&m.offsetParent){const r=m.getBoundingClientRect();t.style.top=Math.round(r.bottom+4)+'px';t.style.right=Math.max(6,Math.round(innerWidth-r.right))+'px';}else{t.style.top='6px';t.style.right='6px';}}catch(e){}},1500);
+setInterval(()=>{try{const t=$('#kmver'),m=$('#mmw');if(!t)return;t.style.visibility=(PANEL||(typeof BOON_OPEN!=='undefined'&&BOON_OPEN))?'hidden':'';}catch(e){}},1500);
 /* --- 6) çatı saydamlığı --- */
 const RF12F={L:[],ghost:null,hid:new Map(),fm:new Map(),t:0};
 function roofNear12(x,y,w,h){return P.x>x-1.2&&P.x<x+w+1.2&&P.z>y-1.2&&P.z<y+h+3.6;}
@@ -74,4 +74,4 @@ XTICK.push(dt=>{if(!Z||!Z.world){if(ST12.on)ST12.on=0;return;}if(NET.on&&!NET.ho
 {const _sh=setHTML;setHTML=function(){const v=SET.hb12||'auto';return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Klasik can/mana çubuğu ${['auto','on','off'].map(k=>`<button class="btn sm${v===k?' pri':''}" data-hb12="${k}">${{auto:'Otomatik',on:'Hep',off:'Kapalı'}[k]}</button>`).join('')}</div></div>`;};}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hb12]');if(!b)return;SET.hb12=b.dataset.hb12;saveSet();b.parentNode.querySelectorAll('[data-hb12]').forEach(x=>x.classList.toggle('pri',x===b));});
 /* şimşek efekti: tanımsız hedef yüksekliği (y) NaN köşe üretip her karede "computeBoundingSphere NaN" uyarısı veriyordu → sonlu olmayan noktaları düzelt */
-{const _bf=boltFx;boltFx=function(pts,col,w){try{if(!Array.isArray(pts))return;const q=[];for(const p of pts){if(!p)continue;const x=+p[0],y=+p[1],z=+p[2];if(!isFinite(x)||!isFinite(z))continue;q.push([x,isFinite(y)?y:1,z]);}if(q.length<2)return;return _bf.call(this,q,col,w);}catch(e){}};}
+{const _bf=boltFx;boltFx=function(pts,col,w,fork){try{if(!Array.isArray(pts))return;const q=[];for(const p of pts){if(!p)continue;const x=+p[0],y=+p[1],z=+p[2];if(!isFinite(x)||!isFinite(z))continue;q.push([x,isFinite(y)?y:1,z]);}if(q.length<2)return;return _bf.call(this,q,col,w,fork);}catch(e){}};}

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {ashChargeAdvance006 as move,ashChargeEntry006 as hit} from './shield-lane.mjs';
+const a=move(0,0,2,0,.3,(x,z,r)=>x+r>=1.5);
+assert(a.stop&&a.x<1.2&&a.x>1);
+assert.deepEqual(move(0,0,2,0,.3,()=>false),{x:2,z:0,stop:false});
+assert(hit(0,0,a.x,a.z,.5,.19,.3,()=>true)!==null);
+assert.equal(hit(0,0,a.x,a.z,-.18,0,.3,()=>true),null);
+assert.equal(hit(0,0,a.x,a.z,1,0,.3,()=>false),null);
+assert.equal(hit(0,0,0,0,.01,0,.3,()=>true),null);
+assert(hit(0,0,2,0,.7,0,.4,()=>true)<hit(0,0,2,0,.85,.2,.4,()=>true));
+console.log('PASS P006 ordered sweep, stop, zero-length and wall/behind limits');

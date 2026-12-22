@@ -8,6 +8,5 @@ if ! python3 -c "import playwright" 2>/dev/null; then
 fi
 git config --get merge.regen.driver >/dev/null || bash tools/setup.sh >/dev/null 2>&1
 echo "Kül Mahzeni · dal: $(git branch --show-current 2>/dev/null) · son commit: $(git log -1 --format='%h %s' 2>/dev/null | cut -c1-90)"
-echo "Kurallar: docs/AGENT_QUICK.md (yalnız onu oku). Uzmanlar: /teknik /gorsel /arayuz /testci. Koruma kancası: .claude/hooks/koru.py"
-echo "Sıradaki işler:"; python3 tools/plan.py siradaki -n 3 2>/dev/null | grep -E '^[A-Z][0-9]' | cut -c1-110
+echo "Başlangıç: CLAUDE.md · Görev kodu varsa: python3 tools/plan.py bak KOD"
 exit 0

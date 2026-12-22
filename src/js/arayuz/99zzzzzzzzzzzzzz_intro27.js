@@ -15,7 +15,7 @@ PERSIST.push('intro27');
 const IN27={on:false,b:0,bt:0,bgo:0,ship:null,guide:null,zoom:1,done:null,legend:false,path:null,pi:0,gx:0,gz:0,trail:null,look:null,gy:0,leave:0,
  onShip:false,follow:false,sail:0,shot:null,st:0,sd:1,dt:.016,line:null,src:null,vo:{},eatSay:0,tp:null,tl:null};
 const EN27i=typeof LANG12!=='undefined'&&LANG12==='en';const ti27=(a,b)=>EN27i?b:a;
-const DOCK27={sx:104,ex:56.5,z:64.6,qx:56.5,qz:62.0,plaza:[23.5,27.2]};
+const DOCK27={sx:132,ex:74.5,z:84.6,qx:74.5,qz:81.8,plaza:[30,34.5]};
 /* renk adları (KB21.col) */
 const BCOL27={han:ti27('hardal','mustard'),demir:ti27('pas turuncusu','rust'),simya:ti27('adaçayı yeşili','sage'),muhur:ti27('mor','violet'),carsi:ti27('çivit mavisi','indigo'),talim:ti27('bordo','oxblood')};
 const BTXT27={
@@ -27,8 +27,8 @@ const BTXT27={
  talim:ti27('Talimhane ve ahır. Kuklaya vurup gücünü ölç, kendine bir binek seç. Kardeşliğinin sancağı da burada kalkar.','Barracks and stable. Strike the dummy to measure your strength, pick yourself a mount. Your brotherhood\'s banner is raised here too.')};
 function hex27(c){return '#'+(c>>>0).toString(16).padStart(6,'0');}
 function b27(id){return KB21.find(b=>b.id===id);}
-function bc27(id){const b=b27(id);if(!b)return[23,20];return[(b.r[0]+b.r[2])/2+.5,(b.r[1]+b.r[3])/2+.5];}
-function door27(id){const b=b27(id);if(!b)return[23,20];const K=typeof cor21==='function'?cor21(b):null;if(K)return[K.mx+K.nx*1.2,K.mz+K.nz*1.2];const[s,a,c]=b.door,[x0,y0,x1,y1]=b.r,m=(a+c)/2+.5;return s==='s'?[m,y1+1.2]:s==='n'?[m,y0-.2]:s==='e'?[x1+1.2,m]:[x0-.2,m];}
+function bc27(id){const b=b27(id);if(!b)return[30,26];return[(b.r[0]+b.r[2])/2+.5,(b.r[1]+b.r[3])/2+.5];}
+function door27(id){const b=b27(id);if(!b)return[30,26];const K=typeof cor21==='function'?cor21(b):null;if(K)return[K.mx+K.nx*1.2,K.mz+K.nz*1.2];const[s,a,c]=b.door,[x0,y0,x1,y1]=b.r,m=(a+c)/2+.5;return s==='s'?[m,y1+1.2]:s==='n'?[m,y0-.2]:s==='e'?[x1+1.2,m]:[x0-.2,m];}
 /* ---------- gemi (kalıcı) ---------- */
 function ship27(z){if(IN27.ship&&IN27.ship.parent)return IN27.ship;const M=mats21(),g=new THREE.Group();const W=new Bag21(),S=new Bag21();
  W.box(0,.25,0,6.2,.7,2.1,0x3a2a1c);W.box(3.3,.35,0,.9,.5,1.3,0x3a2a1c,0);W.box(-3.2,.55,0,.6,1.0,1.9,0x34261a);W.box(0,.62,0,6.0,.06,1.9,0x6a5038);
@@ -90,8 +90,8 @@ function trailTgt27(){const T=IN27.trail,g=IN27.guide;if(!T||!T.length||!g)retur
 {const _cs=clickSteer;clickSteer=function(dt){if(IN27.on&&IN27.follow&&IN27.trail){const t=trailTgt27();if(!t)return null;const dx=t[0]-P.x,dz=t[1]-P.z,d=Math.hypot(dx,dz);if(d<.12)return null;const k=Math.min(1,d/.5);return[dx/d*k,dz/d*k];}return _cs.apply(this,arguments);};}
 function gIdle27(){const L=IN27.path;return!L||IN27.pi>=L.length;}
 /* açık deniz: kasaba 80 birim genişlikte, kanal x 45–75; doğudaki düz zemin yerine sinematik boyunca tek karanlık su düzlemi (1 çizim, ışık yok; bitişte silinir) */
-function sea27(on){const z=TOWN;if(on){if(IN27.sea||!z)return;const m=new THREE.Mesh(new THREE.PlaneGeometry(140,110),new THREE.MeshLambertMaterial({color:0x0a1d22}));
-  m.rotation.x=-Math.PI/2;m.position.set(80.4+70,-.01,62);m.userData.k21=1;m.userData.dyn17=1;z.group.add(m);IN27.sea=m;}
+function sea27(on){const z=TOWN;if(on){if(IN27.sea||!z)return;const m=new THREE.Mesh(new THREE.PlaneGeometry(160,140),new THREE.MeshLambertMaterial({color:0x0a1d22}));
+  m.rotation.x=-Math.PI/2;m.position.set(104.4+80,-.01,78);m.userData.k21=1;m.userData.dyn17=1;z.group.add(m);IN27.sea=m;}
  else if(IN27.sea){const m=IN27.sea;IN27.sea=null;try{m.parent&&m.parent.remove(m);m.geometry.dispose();m.material.dispose();}catch(_){}}}
 /* görüş mesafesi: serbest kamera bütün kasabayı görür (çizim 190→850); sinematikte uzak düzlem 36 birim, sis 16–34 ile kesik görünmez */
 function clip27(on){try{if(on){if(IN27.clip)return;const f=scene.fog;IN27.clip={far:camera.far,fn:f&&f.near,ff:f&&f.far};camera.far=36;camera.updateProjectionMatrix();}
@@ -229,14 +229,14 @@ const BEATS27=[
    /* önce çatısıyla bütün bina, meydan tarafından geniş açı (2 sn); sonra çatı solar, kapı yönünden dik açıyla içeri süzülür (4 sn) */
    const ext=orb27([cx,2.6,cz],[az+s*24,30,v?21:19,36],[az+s*12,27,v?18:16.5,33]),TE=2,TI=4,inn=orb27([cx,.4,cz],[az+s*8,66,14,42],[az+s*2,58,11,40]);
    cut27(k=>{const t=k*(TE+TI);if(t<TE){K21.cinIn=null;return ext(t/TE);}K21.cinIn=b.id;return inn((t-TE)/TI);},TE+TI);
-   try{ringFx(dx,dz,b.col,.4,2.6,1.6);flashFx(dx,1.2,dz,b.col,2.5,.8);}catch(_){}plate27(b,id);
+   try{ringFx(dx,dz,0xffd45a,.65,2.5,1.35,.12,.75);}catch(_){}plate27(b,id);
    if(v){if(EN27i)say27({who:GD27,col:0x3e5a5a,tr:BTXT27[id],en:BTXT27[id]});else say27({who:GD27,col:0x3e5a5a,vo:id,hold:.5});}else stopLine27(1);},
-  tick(){IN27.pt=(IN27.pt||0)+IN27.dt;if(IN27.pt>1.1){IN27.pt=0;const[dx,dz]=door27(id),b=b27(id);try{b&&ringFx(dx,dz,b.col,.4,2.2,1.0);}catch(_){}}},
+  tick(){IN27.pt=(IN27.pt||0)+IN27.dt;if(IN27.pt>1.1){IN27.pt=0;const[dx,dz]=door27(id),b=b27(id);try{b&&ringFx(dx,dz,0xffd45a,.65,2.3,1.0,.12,.75);}catch(_){}}},
   until(){return v?lineDone27()&&IN27.bt>=6:IN27.bt>=6;},max:v?16:6.4})),
  /* 15 · kuyu: tepeden içine bakış */
  {go(){plate27(null);stopLine27(1);const cx=K21.cx,cz=K21.cz;place27(cx-1.6,cz+3.9,cx+1.4,cz+4.6);IN27.look=[cx,cz];
    chap27(4,ti27('Kuyu','The Well'),ti27('meydanın ortası','heart of the square'));cut27(dolly27([cx+.25,13,cz+1.8,cx,-4,cz],[cx+.12,4.8,cz+.8,cx,-4,cz],[46,32],1),8.2);title27(ti27('KÜL KUYUSU','THE ASH WELL'),ti27('dibini gören olmadı','no one has seen the bottom'));
-   try{ringFx(cx,cz,0xff7a30,.6,3.4,1.4);}catch(_){}IN27.kq=0;},
+   try{ringFx(cx,cz,0xffd45a,.6,3.4,1.4);}catch(_){}IN27.kq=0;},
   tick(){if(!IN27.kq&&IN27.bt>1.6){IN27.kq=1;title27(null);say27({who:GD27,col:0x3e5a5a,vo:'kuyu',hold:.4,en:'This is the Ash Well. The cage takes you a little deeper every time… No one has seen the bottom.'});}
    if(IN27.kq&&!IN27.iq&&lineDone27()){IN27.iq=1;IN27.it=IN27.bt;iris27();}},
   /* kesme irisin tam kapandığı anda (2,4 sn'lik animasyonun ~%50'si) */
@@ -267,12 +267,12 @@ function end27(){if(!IN27.on)return;IN27.on=false;if(typeof K21!=='undefined')K2
  if(camera.fov!==40){camera.fov=40;camera.updateProjectionMatrix();}cam.x=P.x;cam.z=P.z;cam.px=0;cam.pz=0;try{updateCamera(0,true);camera.updateMatrixWorld();}catch(_){}
  hideHud27(false);const d=document.getElementById('cin27');if(d)d.remove();const f=fadeEl21();f.className='on';f.style.transition='';f.style.opacity='1';setTimeout(()=>fade27(0,.9),30);
  /* rehber Han'a çekilir ve kaybolur */
- const r=IN27.guide;if(r){gWalk27(23.5,12.2);IN27.leave=8;}
+ const r=IN27.guide;if(r){gWalk27(30,15.5);IN27.leave=8;}
  P.prolog10=1;P.intro27=1;try{save();}catch(_){}try{banner(ti27('Kül Kalesi','Ash Keep'),ti27('Kuyu seni bekliyor','The well awaits'));}catch(_){}
  const cb=IN27.done;IN27.done=null;if(cb)try{cb();}catch(_){}}
 function skip27(){if(!IN27.on)return;if(IN27.legend){const b=document.querySelector('.lg27 button');if(b){b.click();return;}}
  stopLine27(1);title27(null);plate27(null);try{mo27(null);route27(0);chap27(0);}catch(_){}try{IN27.ship.position.x=DOCK27.ex;IN27.ship.rotation.z=0;IN27.ship.position.y=0;}catch(_){}IN27.sail=SAIL27;IN27.onShip=false;IN27.follow=false;furl27();
- const cx=K21.cx,cz=K21.cz;place27(cx-1.6,cz+3.9,cx+1.4,cz+4.6);fade27(1,.01);setTimeout(()=>fade27(0,.6),60);IN27.b=18;IN27.bgo=0;}
+ const cx=K21.cx,cz=K21.cz;place27(cx-2.2,cz+6.4,cx+1.8,cz+6.8);fade27(1,.01);setTimeout(()=>fade27(0,.6),60);IN27.b=18;IN27.bgo=0;}
 /* ---------- kancalar ---------- */
 XTICK.push(dt=>{if(IN27.leave>0&&IN27.guide){IN27.leave-=dt;gTick27(dt);if(IN27.leave<=0||gIdle27()){const r=IN27.guide;try{r.root.parent&&r.root.parent.remove(r.root);const z=TOWN;const i=z.anim.findIndex(a=>a.r===r);if(i>=0)z.anim.splice(i,1);}catch(_){}IN27.guide=null;IN27.leave=0;}}
  if(!IN27.on)return;if(Z!==TOWN){end27();return;}const d=Math.min(dt,.1);IN27.dt=d;
@@ -302,7 +302,7 @@ proStart10=function(){if(!P)return;P.prolog10=1;if(!P.intro27&&MODE==='play'&&!(
 /* açılış yazısı yerine giriş: yeni karakter */
 {const _wi=w4Intro;w4Intro=function(done){if(P&&!P.intro27&&P.lvl<=1&&!(P.xp>0)&&!(typeof NET!=='undefined'&&NET.on)){P.prolog10=1;setTimeout(()=>{if(!intro27Start(done)&&done)done();},120);return;}return _wi.apply(this,arguments);};}
 /* yeni karakterde eski "Uyandın demek…" konuşması girişle çelişir: ilk say() çağrısı yutulur */
-{const _sy=say;say=function(name,lines){if(IN27.eatSay&&name==='Demirci Ozan'){IN27.eatSay=0;return;}return _sy.apply(this,arguments);};}
+{const _sy=say;say=function(name,lines){if(IN27.eatSay&&name==='Demirci Aldrek'){IN27.eatSay=0;return;}return _sy.apply(this,arguments);};}
 {const _sg=startGame;startGame=function(p,fresh){if(fresh)IN27.eatSay=1;return _sg.apply(this,arguments);};}
 {const st=document.createElement('style');st.textContent=`
 body.cin27>*:not(#wrap):not(canvas):not(#cin27):not(#k21fade):not(script):not(style):not(#rcO),body.cin27 #wrap>*:not(canvas):not(#k21fade){visibility:hidden!important}

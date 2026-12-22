@@ -29,8 +29,8 @@ function khRun(focus){const F=KH_FOC[focus],w=F.w;if(P.gold<KH_COST){msg('Kâhya
   for(let i=1;i<5;i++)P.load[i]=pick[i-1]||null;for(let i=0;i<5;i++)if(P.load[i]!==old[i]&&P.load[i])rep.sk.push(SKILLS[P.load[i]].n);
   /* B) destek taşları: hepsini topla, en çok kazandıran yuvaya ata */
   const pool=P.inv.filter(it=>it.kind==='support');for(const k in P.sup)for(const it of P.sup[k]||[])if(it)pool.push(it);P.inv=P.inv.filter(it=>it.kind!=='support');for(const k in P.sup)P.sup[k]=[];
-  const nS=P.lvl>=20?3:2;const live=P.load.filter(Boolean);const pri=[...new Set(live)].sort((a,b)=>khSk(b)-khSk(a));
-  for(const k of pri){P.sup[k]=P.sup[k]||[];for(let j=0;j<nS;j++){let best=null,bv=khSk(k);for(const it of pool){const sp=SUPP[it.sk];if(!sp||(sp.req.length&&!sp.req.some(t=>SKILLS[k].tags.includes(t))))continue;if((P.sup[k]||[]).some(x=>x&&x.sk===it.sk))continue;P.sup[k][j]=it;const v=khSk(k);P.sup[k][j]=null;if(v>bv*1.01){bv=v;best=it;}}
+  const live=P.load.filter(Boolean);const pri=[...new Set(live)].sort((a,b)=>khSk(b)-khSk(a));
+  for(const k of pri){const nS=supN155(k);P.sup[k]=P.sup[k]||[];for(let j=0;j<nS;j++){let best=null,bv=khSk(k);for(const it of pool){const sp=SUPP[it.sk];if(!sp||(sp.req.length&&!sp.req.some(t=>SKILLS[k].tags.includes(t))))continue;if((P.sup[k]||[]).some(x=>x&&x.sk===it.sk))continue;P.sup[k][j]=it;const v=khSk(k);P.sup[k][j]=null;if(v>bv*1.01){bv=v;best=it;}}
    if(best){P.sup[k][j]=best;pool.splice(pool.indexOf(best),1);rep.sup++;}}}
   for(const it of pool)P.inv.push(it);
   /* C) yükseliş: seçilmemişse en iyi sınıfı dene, puanları dağıt */
@@ -64,7 +64,7 @@ function khRun(focus){const F=KH_FOC[focus],w=F.w;if(P.gold<KH_COST){msg('Kâhya
  const m1=measure();rep.dd=before.d?(m1.d-before.d)/before.d:0;rep.dh=before.h?(m1.h-before.h)/before.h:0;rep.da=(m1.a-before.a)/Math.max(1,before.a);rep.f=F.n;
  sfx('smart');KH_LAST=rep;try{save();}catch(e){}return rep;}
 const khPct=v=>`<b class="${v>.001?'up':v<-.001?'dn':''}">${v>0?'+':''}${(v*100).toFixed(0)}%</b>`;
-XP.kahya={t:'Kâhya Nedim · Build Ustası',html(){let h=`<div class="khw"><p class="khq">"Siz nasıl dövüşmek istediğinizi söyleyin, gerisini ben hallederim. Eşyaya bakarım, rengine değil. Bazen sarı bir yüzük, efsane bir kılıçtan iyidir."</p><div class="khc">`;
+XP.kahya={t:'Kâhya Velkren · Build Ustası',html(){let h=`<div class="khw"><p class="khq">"Siz nasıl dövüşmek istediğinizi söyleyin, gerisini ben hallederim. Eşyaya bakarım, rengine değil. Bazen sarı bir yüzük, efsane bir kılıçtan iyidir."</p><div class="khc">`;
  for(const k in KH_FOC){const F=KH_FOC[k];h+=`<button class="khf${KH_SEL===k?' on':''}" data-khf="${k}"><b>${F.n}</b><small>${F.d}</small></button>`;}
  h+=`</div><div class="khr"><button class="btn pri" data-khgo="1" ${P.gold<KH_COST?'disabled':''}>Buildimi kur · ${KH_COST} altın</button><small>Eşyalar, beceriler, destek taşları, auralar, pasif ağaç ve yükseliş puanları. Kilitli eşyalara, efsanevi ve üstüne dokunmaz.</small></div>`;
  const r=KH_LAST;if(r)h+=`<div class="khrep"><b>Son kurulum · ${r.f}</b><div class="khd"><span>DPS ${khPct(r.dd)}</span><span>Can ${khPct(r.dh)}</span><span>Savunma ${khPct(r.da)}</span></div>
@@ -73,8 +73,8 @@ XP.kahya={t:'Kâhya Nedim · Build Ustası',html(){let h=`<div class="khw"><p cl
   <div>${r.sold} eşya satıldı (+${r.gold} altın) · ${r.salv} eşya söküldü${Object.keys(r.mats).length?' ('+Object.entries(r.mats).map(([k,v])=>Math.round(v)+' '+k).join(', ')+')':''}</div></div>`;
  return h+'</div>';},
  bind(B){B.querySelectorAll('[data-khf]').forEach(b=>b.onclick=()=>{KH_SEL=b.dataset.khf;sfx('ui_tab');renderPanel();});const g=B.querySelector('[data-khgo]');if(g)g.onclick=()=>{const r=khRun(KH_SEL);if(r)msg(`Kâhya buildi kurdu · DPS ${(r.dd*100).toFixed(0)}% · Can ${(r.dh*100).toFixed(0)}%`);renderPanel();};}};
-/* 3) Kasabaya Kâhya Nedim */
+/* 3) Kasabaya Kâhya Velkren */
 function khSpawn(z){if(!z||z.khN)return;z.khN=1;const fp=freeSpot(z,46,46);const rig=buildRig({rig:'hum',col:0x2a2238,skin:0xc89a78,eye:0x222222,cloak:0x3a2a18});rig.root.position.set(fp.x,0,fp.z);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
- z.labels.push({x:fp.x,y:2.2,z:fp.z,t:'Kâhya Nedim',sub:'Build Ustası'});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:'Kâhya Nedim · buildini kur',g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);sfx('ui_tab');openX('kahya');}});}
+ z.labels.push({x:fp.x,y:2.2,z:fp.z,t:'Kâhya Velkren',sub:'Build Ustası'});z.inter.push({kind:'npc3',x:fp.x,z:fp.z,r:1.8,label:'Kâhya Velkren · buildini kur',g:rig.root,act(){rig.yaw.rotation.y=Math.atan2(P.x-fp.x,P.z-fp.z);sfx('ui_tab');openX('kahya');}});}
 try{if(typeof TOWN!=='undefined'&&TOWN)khSpawn(TOWN);}catch(e){console.error(e);}
 {const _wn=w6Npcs;w6Npcs=function(z){const r=_wn.apply(this,arguments);try{khSpawn(z);}catch(e){}return r;};}

@@ -4,6 +4,7 @@
 Kaynak satırları çok uzun (1600+ satır >2000 karakter), düz grep tüm satırı basar.
 Bu araç yalnız eşleşmenin çevresini, dosya:satır ile verir; veri dosyalarını (ses/görsel base64) atlar.
 
+  kx.py --kisa {g,d,s,m} ...                         dar arama; çıktı en çok 2400 karakter
   kx.py plan                                        tek sayfa plan: durum, sıradaki iş, bekleyen hatalar (docs/PLAN.md)
   kx.py g  DESEN [-w 80] [-n 40] [-f dosya_parcasi]   regex ara, ±w karakter bağlam, en çok n sonuç
   kx.py d  AD                                       AD nerede tanımlı + kimler sarmalıyor/üzerine yazıyor
@@ -13,6 +14,7 @@ Bu araç yalnız eşleşmenin çevresini, dosya:satır ile verir; veri dosyalar�
   kx.py m  DESEN                                    modül haritasından eşleşen dosyalar (docs/oto/MODULES.md)
 """
 import os, re, sys, glob, signal
+from contextlib import redirect_stdout
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import srcmap
 signal.signal(signal.SIGPIPE, signal.SIG_DFL)
@@ -72,7 +74,7 @@ def define(a):
 
 def show(a):
     c = opt(a, '-c', 600); o = opt(a, '-o', 0)
-    fp, ln = a[0].rsplit(':', 1)
+    fp, ln = a[0].rstrip(':').rsplit(':', 1)
     if '@' in ln:
         ln, o = ln.split('@'); o = max(0, int(o) - 100)
     p = fp if os.path.isabs(fp) else os.path.join(ROOT, fp)
@@ -143,8 +145,51 @@ def mods(a):
             print(l.rstrip()[:220])
 
 
+SHORT_LIMIT = 2400
+SHORT_NOTE = '\n[Çıktı sınırı. Dosya, desen veya kesiti daralt.]\n'
+
+
+class ShortLimit(Exception):
+    pass
+
+
+class ShortOutput:
+    def __init__(self, target):
+        self.target = target
+        self.left = SHORT_LIMIT - len(SHORT_NOTE)
+
+    def write(self, value):
+        if len(value) > self.left:
+            self.target.write(value[:self.left])
+            self.target.write(SHORT_NOTE)
+            raise ShortLimit
+        self.target.write(value)
+        self.left -= len(value)
+        return len(value)
+
+
+def short(args):
+    if len(args) < 2 or args[0] not in ('g', 'd', 's', 'm'):
+        sys.exit('kullanım: kx.py --kisa {g,d,s,m} DESEN [seçenek]')
+    cmd, rest = args[0], args[1:]
+    if cmd == 'g':
+        if '-n' not in rest:
+            rest += ['-n', '8']
+        if '-w' not in rest:
+            rest += ['-w', '50']
+    if cmd == 's' and '-c' not in rest:
+        rest += ['-c', '450']
+    try:
+        with redirect_stdout(ShortOutput(sys.stdout)):
+            {'g': grep, 'd': define, 's': show, 'm': mods}[cmd](rest)
+    except ShortLimit:
+        pass
+
+
 def main():
     a = sys.argv[1:]
+    if a and a[0] == '--kisa':
+        short(a[1:]); return
     if not a or a[0] in ('-h', '--help'):
         print(__doc__); return
     cmd, rest = a[0], a[1:]

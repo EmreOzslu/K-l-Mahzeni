@@ -7,8 +7,8 @@
    6) Ekonomi: zor → nefes → zor ritmi (her 5. kat "nefes" katı: +%20 TP, az kesinti); diğer katlarda %20 daha az TP, sıradan düşmandan eşya düşüşü seyrek
    Merkezi sözlük: T76(k) → LANG12'ye göre EN/TR. */
 const T76D={
- font:['Yazı tipi','Typeface'],kadim:['Kadim Yazıt','Ancient Inscription'],parsomen:['Karanlık Parşömen','Dark Parchment'],kronik:['Kül Kronikleri','Ash Chronicles'],saf:['Saf Okunurluk','Pure Legibility'],
- fontd:['Başlıklar Cinzel, sayılar sabit genişlikte.','Titles in Cinzel, numbers in tabular figures.'],
+ font:['Yazı stili','Type style'],kadim:['Kadim Yazıt','Ancient Inscription'],parsomen:['Karanlık Parşömen','Dark Parchment'],kronik:['Kül Kronikleri','Ash Chronicles'],saf:['Saf Okunurluk','Pure Legibility'],
+ fontd:['Cinzel sabit; ön ayarlar yalnızca boyu, ağırlığı ve aralığı değiştirir.','Cinzel stays the same; presets change size, weight and spacing only.'],
  relief:['Nefes katı','Breather floor'],reliefd:['Bu katta daha çok deneyim ve ganimet.','More experience and loot on this floor.']};
 function T76(k){const r=T76D[k];if(!r)return k;return (typeof LANG12!=='undefined'&&LANG12==='en')?r[1]:r[0];}
 /* ---------- 1) font önayarları ---------- */
@@ -49,7 +49,7 @@ function glObj76(it,z){if(it._g76!==undefined)return it._g76;let o=it.g||null;
  it._g76=H;return H;}
 function glSet76(H,v){for(const h of H)h.visible=v;}
 XTICK.push(()=>{if(!P||!Z||MODE!=='play')return;const now=performance.now();
- if(GL76.mat)GL76.mat.uniforms.op.value=.22+.2*(.5+.5*Math.sin(now*.0028));
+ if(GL76.mat)GL76.mat.uniforms.op.value=1.2*(.22+.2*(.5+.5*Math.sin(now*.0028)));
  if(now<GL76.t)return;GL76.t=now+250;const L=Z.inter||[];const near=[];
  for(const it of L){if(!it||it.used||it.hidden)continue;const d=(it.x-P.x)*(it.x-P.x)+(it.z-P.z)*(it.z-P.z);if(d<36)near.push([d,it]);}
  near.sort((a,b)=>a[0]-b[0]);const want=near.slice(0,2).map(n=>n[1]);
@@ -69,7 +69,7 @@ const DROP76={on:0,boss:0,rar:0};
 {const _di=dropItem;dropItem=function(it){if(DROP76.on&&!DROP76.boss&&DROP76.rar<2&&it&&(it.rar||0)<3){const skip=pace76()>1?.1:.4;if(chance(skip))return;}return _di.apply(this,arguments);};}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{if(z&&z.kind==='dungeon'&&z.floor&&z.floor%5===0)setTimeout(()=>{try{msg(`<b style="color:#d4ba8a">${T76('relief')}</b> · ${T76('reliefd')}`);}catch(e){}},2200);}catch(e){}return r;};}
 /* ---------- 7) kat listesi gizli: yalnız ulaşılan kontrol noktaları; sonrası "?"; hedef 37. Singvar ---------- */
-Object.assign(T76D,{deep:['Kuyunun dibinde biri bekliyor: <b>37. Singvar</b>. Kat sayıları indikçe açılır.','Someone waits at the bottom of the well: <b>the 37th Singvar</b>. Floors reveal themselves as you descend.'],
+Object.assign(T76D,{deep:['Kuyunun dibinde biri bekliyor: <b>37 Singvar</b>. Kat sayıları indikçe açılır.','Someone waits at the bottom of the well: <b>the 37th Singvar</b>. Floors reveal themselves as you descend.'],
  sealed:['Mühürlü','Sealed']});
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{if(PANEL==='npc'&&NPCK==='wp'&&(!PTAB||PTAB==='g')){const B=$('#pBody');if(B){
  B.querySelectorAll('.wpl').forEach(l=>{let first=true;l.querySelectorAll('.wpn.lk').forEach(b=>{if(first){first=false;const s=b.querySelector('span');if(s)s.textContent='?';}else b.style.display='none';});});

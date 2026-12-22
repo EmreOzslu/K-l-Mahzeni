@@ -101,7 +101,7 @@ function seal18(z){if(!z||z.kind!=='dungeon'||z.kuyu||!z.floor)return;const H=h1
    if(NET&&NET.on&&!NET.host)setTimeout(()=>dpClient18(z),1250);}
   else if(z&&z.kind==='town'&&H.run&&prev&&prev.kind==='dungeon'){const R=H.run;H.run=null;setTimeout(()=>runSum18(R),900);}}catch(e){}return r;};}
 /* oda sahibi olmayan parti üyesi: dpCheck17 onları atlıyor; aynı kuralla puanı burada yaz */
-function dpClient18(z){try{if(!z||z.kind!=='dungeon'||z.kuyu||Z!==z)return;const D=dpX17(),s=dpOf17(z);if(s<=D.best)return;D.best=s;
+function dpClient18(z){try{if(!z||z.kind!=='dungeon'||z.kuyu||Z!==z)return;const D=dpX17(),s=dpOf17(z);if(s<=D.best)return;D.best=s;D.wf=z.floor;D.wt=P.tier||0;
  if(s>D.all){D.all=s;D.f=z.floor;D.t=P.tier||0;banner('Yeni Derinlik Rekoru',`${s} DP · ${mahzen17(z)} · parti ile`);try{sfx('streak');}catch(e){}}
  else msg(`<b style="color:#ffd070">Haftalık rekor</b> · ${s} DP`);try{save();}catch(e){}}catch(e){}}
 function runSum18(R){const D=dpX17();const da=D.all-R.a0,db=D.best-R.b0,min=Math.max(1,Math.round((Date.now()-R.t0)/60000));
@@ -122,7 +122,7 @@ function remRing18(r){const d=remDp18(r);if(!d||!r.ring18||r.ring18.userData.c==
   rs.forEach((r,i)=>{const d=remDp18(r),k=kids[i];if(!d||!k)return;const b=k.querySelector('.pfi');if(!b)return;
    b.insertAdjacentHTML('beforeend',`<small class="d18" style="color:${d.col}"><i>${d.em}</i> ${esc(d.ti)}<span class="dp18">${d.b} DP</span>${i===who?' · <b style="color:#ffd070">⬇ En Derin</b>':''}</small>`);});}catch(e){}return out;};}
 /* ---- (18) paylaşım ---- */
-function share18(){const D=dpX17();const t=`Kül Mahzeni · ${P.name} · ${myEm18()} ${tiN18(D.all)} · ${rank17(D.all)[1]}\nTüm zamanlar ${D.all} DP (kat ${D.f||'-'}, Kademe ${tierN17()}) · Bu hafta ${D.best} DP\nBeni geçebilir misin?`;
+function share18(){const D=dpX17();const t=`Ashbelow · ${P.name} · ${myEm18()} ${tiN18(D.all)} · ${rank17(D.all)[1]}\nTüm zamanlar ${D.all} DP (kat ${D.f||'-'}, Kademe ${tierN17()}) · Bu hafta ${D.best} DP\nBeni geçebilir misin?`;
  const ok=()=>msg('Derinlik kartı panoya kopyalandı');try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>msg(esc(t).replace(/\n/g,'<br>')));return;}}catch(e){}msg(esc(t).replace(/\n/g,'<br>'));}
 /* ---- (19) son tablo yerelde ---- */
 try{const c=JSON.parse(localStorage.getItem('km_dplb18')||'null');if(c&&c.w===weekNo()&&Array.isArray(c.rows)&&!DPLB17.rows.length){DPLB17.rows=c.rows;DPLB17.t=c.t||0;}}catch(e){}

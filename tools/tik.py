@@ -23,6 +23,9 @@ const C=[...root.querySelectorAll('button,.btn,[data-act],[data-set],[data-door]
 const out=[];const seen=new Set();
 for(const e of C){if(seen.has(e))continue;seen.add(e);if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.width<6||r.height<6)continue;
  const x=r.left+r.width/2,y=r.top+r.height/2;if(x<1||y<1||x>W-1||y>H-1)continue;
+ /* kaydirmali bir ata tuşun ortasini kırpıyorsa tuş görünmez (kaydırınca gelir): yanlış alarm değil, denetim dışı */
+ let clip=false;for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){const q=getComputedStyle(a);if(q.overflowX!=='visible'||q.overflowY!=='visible'){const ar=a.getBoundingClientRect();if(x<ar.left||x>ar.right||y<ar.top||y>ar.bottom){clip=true;break;}}}
+ if(clip)continue;
  const h=document.elementFromPoint(x,y);if(!h||h===e||e.contains(h)||h.contains(e))continue;
  /* tuşun içindeki bir etiket ya da aynı tıklama ailesi sorun değil */
  if(h.closest&&h.closest('button,.btn,[data-act],[data-set]')===e)continue;

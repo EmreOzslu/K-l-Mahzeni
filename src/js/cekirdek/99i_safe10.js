@@ -4,7 +4,7 @@ function errPush10(kind,m){try{const s=String(m&&m.stack||m&&m.message||m).slice
 addEventListener('error',e=>errPush10('hata',e.error||e.message));
 addEventListener('unhandledrejection',e=>errPush10('söz',e.reason));
 {const _w=console.warn,_e=console.error;console.warn=function(){errPush10('uyarı',[...arguments].map(String).join(' '));return _w.apply(console,arguments);};console.error=function(){errPush10('hata',[...arguments].map(x=>x&&x.stack||String(x)).join(' '));return _e.apply(console,arguments);};}
-function errReport10(){return['Kül Mahzeni v'+KMVER+' · '+navigator.userAgent,'profil '+QL+' · FGOV '+(typeof FGOV!=='undefined'?FGOV.lv:'-')+' · DPR '+renderer.getPixelRatio().toFixed(2)+' · ekran '+innerWidth+'×'+innerHeight+' · online '+(NET.on?(NET.host?'ev sahibi':'konuk'):'kapalı'),
+function errReport10(){return['Ashbelow v'+KMVER+' · '+navigator.userAgent,'profil '+QL+' · FGOV '+(typeof FGOV!=='undefined'?FGOV.lv:'-')+' · DPR '+renderer.getPixelRatio().toFixed(2)+' · ekran '+innerWidth+'×'+innerHeight+' · online '+(NET.on?(NET.host?'ev sahibi':'konuk'):'kapalı'),
  ...ERR10.map(e=>`[${e.t}] ${e.k}${e.n>1?' ×'+e.n:''} (${e.z}) ${e.m}`)].join('\n');}
 {const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Hata kaydı <button class="btn sm" data-err10="1">Kopyala (${ERR10.length})</button></div><small style="opacity:.7">Bir sorun yaşarsan bunu kopyalayıp geliştiriciye gönder.</small></div>`;};}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-err10]');if(!a)return;const t=errReport10();const ok=()=>msg('Hata kaydı panoya kopyalandı');

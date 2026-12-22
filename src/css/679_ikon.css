@@ -1,0 +1,34 @@
+/* 679 · Eşya bildirimi, kilitli yuva ve yön oku: tek resim, yerinde kutu, tek satır düğme */
+html body #upq#upq{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:max-content;max-width:min(74vw,460px);min-height:52px;padding:6px 8px 6px 6px;
+ border:0!important;border-radius:4px;background:linear-gradient(180deg,#231a12f5,#110d0af5)!important;
+ box-shadow:inset 0 0 0 1px #8d6f45,inset 0 1px 0 1px #f5dda31f,0 4px 14px #000a!important}
+html body #upq#upq>i{width:40px;height:40px;flex:none;border-radius:3px;overflow:hidden;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 40%,#3a2c20,#120d09);box-shadow:inset 0 0 0 1.5px var(--rc,#8d6f45)}
+html body #upq#upq>i :is(.km554-portrait,.km556-portrait,.km548,.km550-jewel,.km552){width:34px!important;height:34px!important}
+html body #upq#upq>i>svg{width:32px;height:32px}
+html body #upq#upq>span{flex:1 1 auto;gap:2px}
+html body #upq#upq>span b{font-size:11px!important;line-height:1.2!important;color:#c9ab74!important;white-space:nowrap}
+html body #upq#upq>span small{font-size:13.5px!important;line-height:1.15!important;color:#fbeed3;white-space:normal;overflow:hidden;
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:230px;width:max-content}
+html body #upq#upq>u{flex:none;max-width:none;white-space:nowrap;text-align:center;font-size:12.5px!important;line-height:1!important;padding:11px 12px;border-radius:3px;
+ color:#221308;background:linear-gradient(180deg,#f0c987,#b98142);box-shadow:inset 0 1px 0 #fff3,0 1px 3px #0009;text-shadow:none}
+/* düşen eşya kartı: sağdaki toplama düğmesinin üstüne binmez */
+body.hud-mob .xdc.xdc{right:calc(var(--sr) + 62px);border-radius:4px}
+.xdc.xdc i{width:34px;height:34px;flex:none;overflow:hidden;border-radius:3px;background:#0c0805}
+.xdc.xdc i :is(.km554-portrait,.km556-portrait){width:30px;height:30px}
+@layer km218{
+/* Kilitli yuva da diğerleri gibi yuvarlak: üstte kilit, altta açılacağı seviye */
+html body.hud-mob #hud #slots#slots .hs.empty:has(.lkv){border:0!important;border-radius:50%!important;
+ background:radial-gradient(circle at 50% 38%,#2a221bd9,#0d0a08d9)!important;box-shadow:inset 0 0 0 1px #8d6f4580,0 2px 6px #0007!important}
+html body.hud-mob #hud #slots#slots .hs.empty:has(.lkv) .lkv{inset:0!important;transform:none!important;width:auto!important;height:auto!important;padding:0!important;
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0!important;border-radius:50%;background:none!important;box-shadow:none!important;
+ color:#d8c39b!important;font-size:11px!important;line-height:1!important}
+html body.hud-mob #hud #slots#slots .hs.empty:has(.lkv) .lkv::before{margin:0!important;position:static!important;flex:none}
+}
+/* yön oku: halkanın içindeki sabit ok yanlış yönü gösteriyordu; yönü yalnız halkaya bitişik uç söyler */
+.eo113.goal b{font-size:0}
+.eo113.goal b::after{content:'';width:9px;height:9px;transform:rotate(45deg);background:var(--eo);border-radius:1px}
+.eo113.eo113 i::after{right:-9px;margin-top:-8px;border-width:8px;border-right-width:0;border-left-width:11px}
+body.eo679 .edg.ex{display:none!important}
+/* beceri resmi yuvarlağın içini köşe bırakmadan doldurur */
+body.hud-mob #hud #slots#slots .hs:not(.empty) .ic>svg:has(>svg>image){transform:scale(1.14)}

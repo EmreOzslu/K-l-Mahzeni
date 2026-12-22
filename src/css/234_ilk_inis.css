@@ -1,0 +1,4 @@
+/* Kuyu başlangıcındaki tek görev, kilitli katların arasında kaybolmasın. */
+.firstWell234{display:grid;justify-items:start;gap:8px;margin:4px 0 10px;padding:10px;border:1px solid #68523c;border-radius:3px;background:#201811}
+.firstWell234>.firstWellGo234{min-height:44px;min-width:44px;touch-action:manipulation}
+.firstWell234>p{margin:0;color:#d8c6ae;font:13px/1.4 system-ui,sans-serif}

@@ -8,7 +8,7 @@ function ctx131(){const ov=typeof padOverlay==='function'?padOverlay():null;if(o
  if(PANEL){const p=$('#panel');if(p&&ovVisible(p))return p;}
  if(typeof BOON_OPEN!=='undefined'&&BOON_OPEN){const b=$('#boonO');if(b&&!b.classList.contains('hide'))return b;}
  const m=[...document.querySelectorAll('.modal')].filter(ovVisible).pop();return m||null;}
-function dlgCtx131(){return typeof DLG!=='undefined'&&DLG.on&&MODE==='play'&&!PANEL&&!P.dead&&!(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)&&!ctx131();}
+function dlgCtx131(){return typeof DLG!=='undefined'&&DLG.on&&!dlgPassive146()&&MODE==='play'&&!PANEL&&!P.dead&&!(typeof BOON_OPEN!=='undefined'&&BOON_OPEN)&&!ctx131();}
 /* uzamsal gezinme: yöndeki en yakın öğe */
 function gezDir131(root,dx,dy){const L=navCands(root);if(!L.length)return;const ae=document.activeElement;const cur=L.includes(ae)?ae:(PFE&&L.includes(PFE)?PFE:null);
  if(!cur){padMark(L[0]);return;}
@@ -21,25 +21,36 @@ function gezSonra131(root,rect){setTimeout(()=>{const c=ctx131();if(!c)return;co
 /* padMark: gerçek DOM odağı da taşınır (klavye Enter/Space doğal çalışır); kumanda kullanıldığında halka görünür */
 {const _pm=padMark;padMark=function(b){const r=_pm.apply(this,arguments);gez131(true);if(b&&b!==document.activeElement&&!(b.tagName==='INPUT'&&b.type!=='checkbox'&&b.type!=='range'||b.tagName==='TEXTAREA'))try{b.focus({preventScroll:true});}catch(e){}return r;};}
 /* ---- diyalog: atla + ipucu ---- */
-function skip131(){if(!DLG.on)return;DLG.q.length=0;DLG.t=0;dlgNext();sfx('ui_close');}
+function skip131(quiet=false){
+ if(!DLG.on)return;
+ const el=$('#dlg'),focus=document.activeElement;
+ if(el&&focus&&el.contains(focus))focus.blur();
+ DLG.q.length=0;DLG.t=0;dlgNext();
+ if(!quiet)sfx('ui_close');
+}
 function ipucu131(){const el=$('#dlg');if(!el||!DLG.on)return;let h=el.querySelector('.og131');const d=dev131();
- const html=d==='pad'?`<kbd>A</kbd>${T16('İleri','Next')}<kbd>B</kbd>${T16('Atla','Skip')}`:d==='kb'?`<kbd>Enter</kbd>${T16('İleri','Next')}<kbd>Esc</kbd>${T16('Atla','Skip')}`:`<button type="button" class="og131s">${T16('Atla','Skip')}</button>`;
+ const passive=dlgPassive146();
+ const html=passive?'<button type="button" class="d146-dlg-x" aria-label="'+T16('Diyaloğu kapat','Close dialogue')+'" title="'+T16('Diyaloğu kapat','Close dialogue')+'">×</button>':d==='pad'?`<kbd>A</kbd>${T16('İleri','Next')}<kbd>B</kbd>${T16('Atla','Skip')}`:d==='kb'?`<kbd>Enter</kbd>${T16('İleri','Next')}<kbd>Esc</kbd>${T16('Atla','Skip')}`:`<button type="button" class="og131s">${T16('Atla','Skip')}</button>`;
  if(!h){h=document.createElement('div');h.className='og131';el.appendChild(h);}
- if(h.dataset.d!==d){h.dataset.d=d;h.innerHTML=html;const b=h.querySelector('button');if(b)b.onclick=e=>{e.stopPropagation();skip131();};}}
-{const _dn=dlgNext;dlgNext=function(){const was=DLG.on;const r=_dn.apply(this,arguments);if(DLG.on){if(!was){for(let i=0;i<5;i++)INP.hold[i]=false;INP.mDown=false;}ipucu131();}return r;};}
+ const key=passive?'ambient':d;
+ if(h.dataset.d!==key){h.dataset.d=key;h.innerHTML=html;const b=h.querySelector('button');if(b){b.onpointerdown=e=>e.stopPropagation();b.onclick=e=>{e.stopPropagation();skip131();};}}}
+{const _dn=dlgNext;dlgNext=function(){const was=DLG.on;const r=_dn.apply(this,arguments);if(DLG.on){if(!was&&!dlgPassive146()){for(let i=0;i<5;i++)INP.hold[i]=false;INP.mDown=false;}ipucu131();}return r;};}
 function dev131set(d){if(OG131.dev===d)return;OG131.dev=d;if(typeof DLG!=='undefined'&&DLG.on)ipucu131();}
 /* klavye */
 addEventListener('keydown',e=>{if(!e.__kb12&&(!tch131()||e.isTrusted&&e.key!=='Unidentified'&&!/^(INPUT|TEXTAREA)$/.test((e.target&&e.target.tagName)||'')))dev131set('kb');
  const t=e.target,tg=t&&t.tagName||'',c=e.code;const txt=tg==='TEXTAREA'||(tg==='INPUT'&&!/^(checkbox|radio|range|button|submit)$/.test(t.type));
  const root=ctx131();
+ if(!root&&c==='Escape'&&!txt&&MODE==='play'&&!(typeof DLG!=='undefined'&&DLG.on)&&kartGec131()){e.preventDefault();e.stopImmediatePropagation();return;}
  if(!root){if(!(typeof DLG!=='undefined'&&DLG.on)||MODE!=='play'||txt)return;
   if(typeof IN27!=='undefined'&&IN27.on)return;
+  if(dlgPassive146()&&c!=='Escape')return;
   if(c==='Enter'||c==='NumpadEnter'||c==='Space'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)dlgNext();return;}
   if(c==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)skip131();return;}
   if(/^Digit[1-9]$/.test(c))e.stopImmediatePropagation();return;}
  if(c==='Escape'){if(txt)t.blur();return;}
  const k=e.key;const ar={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[k];
  if(txt){if(k==='Tab'){e.preventDefault();e.stopImmediatePropagation();gezSeq131(root,e.shiftKey?-1:1);}else if(ar&&tg==='INPUT'&&ar[1]){e.preventDefault();e.stopImmediatePropagation();gezDir131(root,0,ar[1]);}return;}
+ if(ar&&ar[0]&&!e.altKey&&PANEL==='set'&&t?.closest?.('#pBody[data-settings537] .tabs15 [data-st]'))return; // scoped category keys
  if(ar){if(tg==='SELECT'&&ar[1]||tg==='INPUT'&&t.type==='range'&&ar[0]){e.stopImmediatePropagation();return;}e.preventDefault();e.stopImmediatePropagation();gez131(true);gezDir131(root,ar[0],ar[1]);return;}
  if(k==='Tab'){e.preventDefault();e.stopImmediatePropagation();gez131(true);gezSeq131(root,e.shiftKey?-1:1);return;}
  if(c==='Enter'||c==='NumpadEnter'||c==='Space'){e.stopImmediatePropagation();gez131(true);
@@ -53,7 +64,7 @@ addEventListener('keydown',e=>{if(e.code!=='Escape'||e.defaultPrevented)return;c
  if(root.id==='panel'&&PANEL)closePanel();else if(root.classList.contains('modal')||root.querySelector('.modal'))modalClose();else if(typeof padBack==='function')padBack();});
 /* fare/dokunma: halka gizlenir; diyalogda dünyaya fare tıkı saldırı olmaz */
 addEventListener('pointerdown',e=>{gez131(false);dev131set(e.pointerType==='mouse'?'kb':'ptr');
- if(typeof DLG!=='undefined'&&DLG.on&&e.pointerType==='mouse'&&e.target&&e.target.id==='touch'&&!ctx131())e.stopImmediatePropagation();},true);
+ if(typeof DLG!=='undefined'&&DLG.on&&!dlgPassive146()&&e.pointerType==='mouse'&&e.target&&e.target.id==='touch'&&!ctx131())e.stopImmediatePropagation();},true);
 /* kumanda: diyalogda A ileri, B atla; saldırı/takla/iksir düğmeleri maskelenir (padGet kare başına yeniden doldurulan tek nesne) */
 const PG131=padGet;
 {const _pg=PG131;padGet=function(){const g=_pg.apply(this,arguments);if(!g||!OG131.mask)return g;const m=OG131.mg;for(let i=0;i<4;i++)m.axes[i]=g.axes[i]||0;
@@ -68,3 +79,12 @@ const PG131=padGet;
   for(let i=0;i<5;i++)INP.hold[i]=false;PAD.cross=false;
   PAD.prev=g.buttons.map(x=>x&&(x.pressed||x.value>.5));
   if(a)dlgNext();else if(b)skip131();};}
+/* ---- rehber kartları (İlk adımlar #tut25, Hızlı rehber #reh96): zindanda da klavye Esc, kumanda ▲ (yakında etkileşim yoksa), dokunma Geç ---- */
+function kart131(){const t=document.getElementById('tut25');if(t&&t.getClientRects().length)return t;const r=document.getElementById('reh96');if(r&&!r.hidden&&!r.classList.contains('q60')&&r.getClientRects().length&&typeof REH96!=='undefined'&&REH96.on)return r;return null;}
+function kartGec131(){const k=kart131();if(!k)return false;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return false;b.click();try{sfx('ui_close');}catch(e){}return true;}
+function kartIp131(){const k=kart131();if(!k)return;const b=k.querySelector('[data-tx25],[data-reh96x]');if(!b)return;const d=dev131();const t=d==='pad'?'▲':d==='kb'?'Esc':'';let q=k.querySelector('.og131k');if(!t){if(q)q.remove();return;}if(!q){q=document.createElement('kbd');q.className='og131k';b.appendChild(q);}if(q.textContent!==t)q.textContent=t;}
+/* kart kendi bloğunda çizilir (sarmalanamaz): 0,4 sn'de bir denetle, yalnız eksikse yaz */
+/* KM-PC-AKICI: getClientRects kare içinde zorunlu yerleşim yaptırıyordu (~4 ms, 0,4 sn'de bir takılma); boş zamanda (çizimden sonra, yerleşim temizken) bakılır */
+{let t=0,q=0;const run=()=>{q=0;kartIp131();};XTICK.push(()=>{const n=performance.now();if(q||n-t<400)return;t=n;q=1;if(typeof requestIdleCallback==='function')requestIdleCallback(run,{timeout:250});else setTimeout(run,0);});}
+{const _ds=dev131set;dev131set=function(d){const was=OG131.dev;const r=_ds.apply(this,arguments);if(was!==OG131.dev)kartIp131();return r;};}
+{const _up=updatePad;updatePad=function(dt){if(!dlgCtx131()&&MODE==='play'&&!PANEL){const g=PG131();const k=g&&g.buttons[12];const dn=!!k&&(k.pressed||k.value>.5)&&!PAD.prev[12];if(dn&&kart131()&&!(typeof nearestInter==='function'&&nearestInter())){kartGec131();PAD.prev[12]=true;}}return _up.apply(this,arguments);};}

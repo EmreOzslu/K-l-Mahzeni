@@ -1,0 +1,3 @@
+dal: claude/sleepy-euler-yn14sb
+tarih: 2026-12-12
+modül: src/js/x/265_uyari.js

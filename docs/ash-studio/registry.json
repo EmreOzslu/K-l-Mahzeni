@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "studio": "Ash Studio",
+  "modules": [
+    {
+      "id": "AshHub",
+      "state": "pilot",
+      "role": "Tüm araçların gezilebilir ana dizini.",
+      "input": "Modül, varlık ve deney kayıtları",
+      "output": "Aranabilir tek ekran",
+      "link": null
+    },
+    {
+      "id": "AshEngine",
+      "state": "mevcut",
+      "role": "İsteği korunan alanlar ve kabul testleriyle görev fişine çevirir.",
+      "input": "Türkçe istek + repo bağlamı",
+      "output": "Görev fişi; yetki veya yayın vermez",
+      "link": "https://github.com/EmreOzslu/K-l-Mahzeni/tree/codex/ash-engine-gorev-atolyesi/tools/ash-brief"
+    },
+    {
+      "id": "AshGDD",
+      "state": "mevcut",
+      "role": "Sürümlü oyun tasarım belgesi. Çalışma kopyası özel paylaşımda; kanon referansı docs/fikir/HIKAYE_KUYU.md.",
+      "input": "Tasarım kararı + kaynak",
+      "output": "Sürüm numaralı tasarım belgesi",
+      "link": null
+    },
+    {
+      "id": "AshPreview",
+      "state": "mevcut",
+      "role": "Özel paylaşılan gerçek önce/sonra kareleri; oyunu başlatmak gerekmez. Kanıtlar ve özel önizleme HTML’i açık depoya kopyalanmaz.",
+      "input": "Aynı sahne + iki test karesi",
+      "output": "Çevrimdışı karşılaştırma",
+      "link": null
+    },
+    {
+      "id": "AshVault",
+      "state": "pilot",
+      "role": "Model, ikon, hareket ve ses kayıtlarını kaynak, izin ve kullanım yerine göre bulur.",
+      "input": "Varlık kaynağı + hak durumu + parmak izi",
+      "output": "Kopya değil tekil katalog kaydı",
+      "link": null
+    },
+    {
+      "id": "AshLog",
+      "state": "pilot",
+      "role": "Başarılı ve reddedilmiş deneyleri başka projelerde tekrar kullanılabilir notlara çevirir.",
+      "input": "Sonuç + kanıt + geçerli koşullar",
+      "output": "Karar kaydı ve tekrar kontrolü",
+      "link": null
+    },
+    {
+      "id": "AshProof",
+      "state": "plan",
+      "role": "Tek bir kontrol listesinde görsel kabul, oyun testi ve gerçek cihaz ölçümü.",
+      "input": "Sahne + beklenen davranış",
+      "output": "Geçti / beklemede / reddedildi",
+      "link": null
+    },
+    {
+      "id": "AshMotion",
+      "state": "plan",
+      "role": "Klipleri eklem eşlemesi ve ayak/kök kayması kontrolüyle taşınabilir hale getirir.",
+      "input": "Rig + kaynak klip + lisans",
+      "output": "Doğrulanmış animasyon paketi",
+      "link": null
+    },
+    {
+      "id": "AshForge",
+      "state": "plan",
+      "role": "Varlık dönüştürme ve paketleme; AshVault’un kaydını kullanır, onu kopyalamaz.",
+      "input": "Kaynak dosya + hedef bütçe",
+      "output": "GLB/PNG/WebP/OGG aday çıktısı",
+      "link": null
+    },
+    {
+      "id": "AshLore",
+      "state": "plan",
+      "role": "Kanon, terimler ve dünya tasarımının yayınlanabilir parçaları.",
+      "input": "Hikâye kararı + kaynak",
+      "output": "Çelişki kontrolü ve lore kartı",
+      "link": null
+    },
+    {
+      "id": "AshShip",
+      "state": "plan",
+      "role": "Yayından önce varlık, paket ve sürüm kontrolü. Tek başına canlıya çıkmaz.",
+      "input": "Onaylı commit + test kanıtı",
+      "output": "Yayın kontrol fişi",
+      "link": null
+    },
+    {
+      "id": "AshIntegration",
+      "state": "pilot",
+      "role": "Ajan dalı, dosya sahipliği ve birleşim ön kontrolleri.",
+      "input": "Güncel main, görev dalı, kilit kaydı",
+      "output": "Geçti veya çakışan yollar; otomatik birleştirme yapmaz",
+      "link": null
+    }
+  ],
+  "assets": [
+    {
+      "id": "armor.kiyamet",
+      "title": "Kıyamet Plakası",
+      "type": "Model",
+      "source": "https://github.com/EmreOzslu/K-l-Mahzeni/blob/111d556ba9c2296ab4262ee3a5fce8bca9c06079/assets/hero/kiyamet.glb",
+      "path": "assets/hero/kiyamet.glb",
+      "bytes": 197896,
+      "sha256": "be5391e1bfad1f0ac91d762e0173ad8730a48fdff92d432b4783bd72e01fd7f2",
+      "rights": "inceleme",
+      "rightsNote": "Tekrar kullanım kapsamı doğrulanmadı.",
+      "usage": "Şövalye zırhı · rig düzeni korunmalı."
+    },
+    {
+      "id": "icon.painterly.00",
+      "title": "El boyaması eşya atlası 00",
+      "type": "İkon",
+      "source": "https://github.com/EmreOzslu/K-l-Mahzeni/blob/111d556ba9c2296ab4262ee3a5fce8bca9c06079/assets/equip547/painterly-400-00.png",
+      "path": "assets/equip547/painterly-400-00.png",
+      "bytes": 547444,
+      "sha256": "298c9ae79fcf8c386d18217dbb375f4f8f6fb529e15e1a8c149939a8b0219d01",
+      "rights": "inceleme",
+      "rightsNote": "Başka projeye taşıma hakkı doğrulanmadı.",
+      "usage": "Çanta · 556 boyalı eşya kaynağı."
+    },
+    {
+      "id": "motion.skills.588",
+      "title": "Beceri hareket bankası 588",
+      "type": "Hareket",
+      "source": "https://github.com/EmreOzslu/K-l-Mahzeni/blob/111d556ba9c2296ab4262ee3a5fce8bca9c06079/assets/hareket/mocap588.bin",
+      "path": "assets/hareket/mocap588.bin",
+      "bytes": 483392,
+      "sha256": "be197571f781a443a7e0ad281122ff453dba49b75776c4fa033550110db5ee71",
+      "rights": "inceleme",
+      "rightsNote": "Klip bazında kaynak ve atıf kontrolü gerekir.",
+      "usage": "Şövalye/Cadı beceri hareketleri; ham klip olarak paylaşma."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ATLAS-001",
+      "title": "Küçük dosya, birebir görüntü demek değil",
+      "decision": "WebP’yi üretime ekleme.",
+      "evidence": "15 atlas %24 küçüldü. PNG kontrolleri aynı kaldı; WebP çanta çiziminde en çok 1/255 kanal farkı verdi.",
+      "reuse": "Sabit DOM + PNG→PNG kontrolü + ekran A/B + gerçek cihaz.",
+      "link": "https://github.com/EmreOzslu/K-l-Mahzeni/commit/722d9d6351087f4ffb24efb1684ba56973830a5b"
+    },
+    {
+      "id": "ROUTE-001",
+      "title": "Toplam düzelirken bir kat gerileyebilir",
+      "decision": "Basit köşe korumasını reddet.",
+      "evidence": "Geçersiz adımlar giderildi; Mahzen 2 varışları 28/60’tan 26/60’a düştü.",
+      "reuse": "Kabul ölçütünü harita ve hedef bazında kur; toplamla yetinme.",
+      "link": "https://github.com/EmreOzslu/K-l-Mahzeni/commit/c76b9186c1be7291fbc45417e7870292a2219c54"
+    },
+    {
+      "id": "DEMO-001",
+      "title": "Aynı varlık yolu, aynı yükleyici demek değil",
+      "decision": "Demoda yalnız 556 atlasının bir kez yeniden denenmesini doğrula.",
+      "evidence": "Geçici 404’te doğru ikon döndü; kalıcı hatada yedek kaldı. Aday test dalında.",
+      "reuse": "Açık demo ve tam paketi ayrı sınayıp kalıcı hata tavanını ölç.",
+      "link": "https://github.com/EmreOzslu/K-l-Mahzeni/commit/4852ff05e964fac967d9c02e5f3327e1f5f6cde2"
+    }
+  ]
+}

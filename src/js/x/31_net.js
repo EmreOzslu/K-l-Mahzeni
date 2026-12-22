@@ -9,12 +9,14 @@
  2) Öğrenilen tavan: 45 sn sorunsuz oyundan sonraki tavan saklanır, sonraki açılış oradan başlar (açılışta takılma olmasın).
  3) Masaüstü bloom zincirinin hedeflerine 4× MSAA; MSAA varsa FXAA kapalı (dokuları yumuşatmasın).
  SET.net31===false eski tavanlara döner (Ayarlar). Kare başına iş yok: 400 ms'lik bir kontrol. */
+/* Ultra kilidi (138_kilit): tavan inmez, km_net31 okunmaz/yazılmaz */
+function lk138(){try{return typeof lock138==='function'&&lock138();}catch(e){return false;}}
 const NET31={nat:1,min:1,cap:1,need:40,good:0,downT:0,upT:0,saveT:0,saved:false};
 function natDpr31(){let d=devicePixelRatio||1;if(TV10)return null;return Math.min(d,3);}
 function oldCap31(){let m=HIGH?1.75:MID?1.5:1.15;try{if(typeof AND_WEB!=='undefined'&&AND_WEB)m=Math.min(m,1.5);}catch(e){}return m;}
 function netOn31(){return SET.net31!==false&&!TV10&&!LOW;}
 function netInit31(){const n=natDpr31();NET31.min=Math.min(n||1,oldCap31());NET31.nat=netOn31()&&n?Math.max(NET31.min,n):NET31.min;
- let c=NET31.nat;try{const v=+localStorage.getItem('km_net31');if(v>0)c=Math.max(NET31.min,Math.min(NET31.nat,v));}catch(e){}NET31.cap=c;}
+ let c=NET31.nat;try{const v=lk138()?0:+localStorage.getItem('km_net31');if(v>0)c=Math.max(NET31.min,Math.min(NET31.nat,v));}catch(e){}NET31.cap=c;}
 netInit31();
 /* taban DPR artık tavana bağlı (69_fps dprBase10'u sarmalama; düz tavan değeri döner) */
 {const _db=dprBase10;dprBase10=function(){if(!netOn31())return _db.apply(this,arguments);return Math.min(devicePixelRatio||1,NET31.cap);};}
@@ -28,10 +30,10 @@ setInterval(()=>{if(typeof MODE==='undefined'||MODE!=='play'||document.hidden||!
  const fps=1000/FGOV.ema*(SET.bat?2:1);
  if(FGOV.lv===0&&fps>=59&&now>FGOV.lockUp&&NET31.cap<NET31.nat-.01){if(++NET31.good>=NET31.need){NET31.good=0;NET31.cap=Math.min(NET31.nat,NET31.cap+.25);NET31.upT=now;FGOV.lockUp=now+3000;fgApply();}}
  else NET31.good=0;
- if(!NET31.saved){NET31.saveT+=.4;if(NET31.saveT>45){NET31.saved=true;try{localStorage.setItem('km_net31',String(NET31.cap));}catch(e){}}}
+ if(!NET31.saved){NET31.saveT+=.4;if(NET31.saveT>45){NET31.saved=true;try{if(!lk138())localStorage.setItem('km_net31',String(NET31.cap));}catch(e){}}}
  if(now-NET31.downT>180000&&now-NET31.upT>180000)NET31.need=40;},400);
 /* öğrenilen değer düşüşten sonra güncellensin: 45 sn'lik kayıt bir kez, sonra her tavan değişiminde */
-{const _fa=fgApply;fgApply=function(){const r=_fa.apply(this,arguments);try{if(NET31.saved)localStorage.setItem('km_net31',String(NET31.cap));}catch(e){}return r;};}
+{const _fa=fgApply;fgApply=function(){const r=_fa.apply(this,arguments);try{if(NET31.saved&&!lk138())localStorage.setItem('km_net31',String(NET31.cap));}catch(e){}return r;};}
 /* masaüstü bloom zinciri: 4× MSAA hedef, FXAA kapalı */
 function msaa31(){try{const c=composer||FGOV.comp;if(!c||c.msaa31||!renderer.capabilities.isWebGL2||SET.aa10===false)return;
  for(const t of [c.renderTarget1,c.renderTarget2])if(t){t.samples=4;t.dispose();}c.msaa31=1;if(c.fx10)c.fx10.enabled=false;c.setSize(innerWidth,innerHeight);}catch(e){console.warn('msaa31',e);}}

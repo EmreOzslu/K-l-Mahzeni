@@ -1,23 +1,248 @@
 /* ================= v1.4 · ON YÖNERGE ================= */
-/* 1) Sürükle-nişan + iptal bölgesi (dokunmatik beceri tuşları 1–4) */
-const AIMO={on:false,i:-1,dx:0,dz:0,cancel:false,mesh:null,el:null,t:null,sx:0,sy:0,id:null};
-function aimMesh(){if(AIMO.mesh)return AIMO.mesh;const g=new THREE.Group();const m=new THREE.Mesh(new THREE.PlaneGeometry(.5,1).translate(0,.5,0),new THREE.MeshBasicMaterial({color:0xffd070,transparent:true,opacity:.55,depthWrite:false}));m.rotation.x=-Math.PI/2;g.add(m);
- const h=new THREE.Mesh(new THREE.RingGeometry(.7,.95,28),new THREE.MeshBasicMaterial({color:0xffd070,transparent:true,opacity:.7,depthWrite:false,side:THREE.DoubleSide}));h.rotation.x=-Math.PI/2;h.position.z=6;g.add(h);g.userData={m,h};AIMO.mesh=g;return g;}
-function aimShow(on){const g=aimMesh();if(on){if(g.parent!==Z.group)Z.group.add(g);g.visible=true;}else if(g.parent)g.parent.remove(g);
- if(!AIMO.el){AIMO.el=document.createElement('div');AIMO.el.id='aimx';AIMO.el.textContent='✕ İptal';document.body.appendChild(AIMO.el);}AIMO.el.style.display=on?'grid':'none';}
-for(let i=1;i<5;i++){const b=document.getElementById('s'+i);if(!b)continue;
- b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;e.stopImmediatePropagation();e.preventDefault();auInit&&auInit();Object.assign(AIMO,{i,sx:e.clientX,sy:e.clientY,id:e.pointerId,on:false,cancel:false});
-  clearTimeout(AIMO.t);AIMO.t=setTimeout(()=>{if(!AIMO.on&&AIMO.i===i){INP.hold[i]=true;b.classList.add('on');}},110);},true);}
-addEventListener('pointermove',e=>{if(AIMO.i<0||e.pointerId!==AIMO.id)return;const dx=e.clientX-AIMO.sx,dy=e.clientY-AIMO.sy;if(!AIMO.on&&Math.hypot(dx,dy)>18&&!INP.hold[AIMO.i]){AIMO.on=true;clearTimeout(AIMO.t);aimShow(true);}
- if(AIMO.on){const l=Math.hypot(dx,dy)||1;AIMO.dx=dx/l;AIMO.dz=dy/l;const g=aimMesh();g.position.set(P.x,.06,P.z);g.rotation.y=Math.atan2(AIMO.dx,AIMO.dz);const r=AIMO.el.getBoundingClientRect();
-  AIMO.cancel=e.clientX>r.left-20&&e.clientY<r.bottom+20;AIMO.el.classList.toggle('hot',AIMO.cancel);g.userData.m.material.color.setHex(AIMO.cancel?0xff4030:0xffd070);g.userData.h.material.color.setHex(AIMO.cancel?0xff4030:0xffd070);}},true);
-const aimEnd=e=>{if(AIMO.i<0||e.pointerId!==AIMO.id)return;const i=AIMO.i;clearTimeout(AIMO.t);const b=document.getElementById('s'+i);
- if(AIMO.on){aimShow(false);if(!AIMO.cancel){AIMO.fire=true;setTimeout(()=>{INP.hold[i]=true;setTimeout(()=>{INP.hold[i]=false;AIMO.fire=false;},90);},0);}else{sfx('ui_close');}}
- else if(!INP.hold[i]){setTimeout(()=>{INP.hold[i]=true;setTimeout(()=>{INP.hold[i]=false;},90);},0);}else{INP.hold[i]=false;}
- if(b)b.classList.remove('on');AIMO.on=false;AIMO.i=-1;};
-addEventListener('pointerup',aimEnd,true);addEventListener('pointercancel',aimEnd,true);
-{const _at=aimTarget;aimTarget=function(range){if(AIMO.fire){const R0=range||8;let best=null,bs=1e9;for(const e of Z.enemies){if(e.dead)continue;const vx=e.x-P.x,vz=e.z-P.z,d=Math.hypot(vx,vz);if(d>R0||d<.01)continue;const c=(vx*AIMO.dx+vz*AIMO.dz)/d;if(c<.86)continue;const s=d*(2-c);if(s<bs){bs=s;best=e;}}
- return best?{x:best.x,z:best.z,e:best}:{x:P.x+AIMO.dx*R0*.8,z:P.z+AIMO.dz*R0*.8};}const T=TLOCK;if(T&&!T.dead&&dist(T.x,T.z,P.x,P.z)<(range||8)*1.6)return{x:T.x,z:T.z,e:T};return _at.apply(this,arguments);};}
+/* 1) Sağ başparmak: dokun = bir atış; tut = hazır oldukça; sürükle = nişan. */
+const AIMO={on:false,i:-1,id:null,fire:false,mesh:null,el:null,stick:null,grab:null,queue:null};
+const AIM311=(()=>{
+ const thresh=10,neutral=7,ttl=450,holdDelay=115,staffChargeMs=950;
+ const staffKeys=new Set(['c_kivilcim','c_atestopu']);
+ let staffRelease=null;
+ const isStaffCast=k=>P?.cls==='cadi'&&staffKeys.has(k)&&['staff','wand','orb'].includes(P.rig?.wm10);
+ const directional=new Set(['arc','line','cone','proj','chain','dash','leap','ground','rain','wall','trap','totem','curse','corpse']);
+ const placed=new Set(['leap','ground','rain','wall','trap','totem','curse','corpse']);
+ const screenRay=new THREE.Raycaster(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+ const aimNdc=new THREE.Vector2(),aWorld=new THREE.Vector3(),bWorld=new THREE.Vector3(),aimScreen311=[0,0,false];
+ const clamp01=x=>Math.max(0,Math.min(1,x));
+ const locOK=()=>MODE==='play'&&!PANEL&&P&&!P.dead&&Z&&Z.kind!=='town'&&!document.hidden;
+ const valid=q=>locOK()&&q.p===P&&q.zone===Z&&q.key===P.load[q.i];
+ function shape(sk){
+  if(!sk||!directional.has(sk.a)||sk.a==='ground'&&sk.p?.self)return null;
+  const p=sk.p||{},kind=sk.a,grounded=(placed.has(kind)&&!(kind==='wall'&&p.line))||kind==='dash'&&p.blink;
+  const range=kind==='leap'&&p.range||kind==='dash'&&p.dist||ARCH_RANGE[kind]||10;
+  const length=kind==='line'&&p.len||kind==='arc'&&p.r||kind==='cone'&&p.r||range;
+  const a=typeof ST==='undefined'?1:Math.sqrt(ST.area||1);
+  return {kind,grounded,range,length:kind==='arc'||kind==='cone'||kind==='line'?length*a:length,r:(p.r||p.ring||p.nova||.85)*a};
+ }
+ function point(cx,cy,out){
+  aimNdc.set(cx/innerWidth*2-1,1-cy/innerHeight*2);
+  screenRay.setFromCamera(aimNdc,camera);
+  return screenRay.ray.intersectPlane(ground,out);
+ }
+ function heading(dx,dy){
+  toScreen(P.x,0,P.z,aimScreen311);
+  const cx=aimScreen311[0],cy=aimScreen311[1],l=Math.hypot(dx,dy),f=Math.min(l,58)/(l||1);
+  if(point(cx,cy,aWorld)&&point(cx+dx*f,cy+dy*f,bWorld)){
+   const x=bWorld.x-aWorld.x,z=bWorld.z-aWorld.z,n=Math.hypot(x,z);
+   if(n>.0001&&Number.isFinite(n))return [x/n,z/n];
+  }
+  return [dx/(l||1),dy/(l||1)];
+ }
+ function mesh311(){
+  if(AIMO.mesh)return AIMO.mesh;
+  const g=new THREE.Group(),mat=op=>new THREE.MeshBasicMaterial({color:0xbceee8,transparent:true,opacity:op,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide});
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.91,1,40),mat(.88));
+  const range=new THREE.Mesh(new THREE.RingGeometry(.988,1,72),mat(.36));
+  ring.rotation.x=range.rotation.x=Math.PI/2;ring.position.y=.012;
+  g.add(range,ring);g.userData={ring,range};AIMO.mesh=g;return g;
+ }
+ function show(on,q){
+  const g=AIMO.mesh;
+  if(!on){g?.parent?.remove(g);if(AIMO.el)AIMO.el.style.display='none';if(AIMO.stick)AIMO.stick.hidden=true;return;}
+  if(q.model.grounded){const m=mesh311();if(m.parent!==Z.group)Z.group.add(m);}
+  if(!AIMO.el){
+   AIMO.el=document.createElement('div');AIMO.el.id='aimx';AIMO.el.classList.add('aimCancel312');
+   AIMO.el.setAttribute('aria-hidden','true');document.body.appendChild(AIMO.el);
+  }
+  if(!AIMO.stick){
+   const e=document.createElement('div');e.id='skillstick312';e.innerHTML='<i></i>';
+   e.setAttribute('aria-hidden','true');document.body.appendChild(e);AIMO.stick=e;
+  }
+  const cs=AIMO.el.style,ss=AIMO.stick.style;
+  cs.left=q.cancelX+'px';cs.top=q.cancelY+'px';cs.display='grid';
+  AIMO.el.textContent='×';AIMO.el.title=T16('İptal','Cancel');
+  ss.left=q.cx+'px';ss.top=q.cy+'px';ss.width=ss.height=q.padR*2+'px';
+  AIMO.stick.hidden=false;
+ }
+ function clear(){
+  const q=AIMO.grab;
+  AIMO.grab=null;AIMO.on=false;AIMO.i=-1;AIMO.id=null;INP.skillAim311=false;
+  show(false);if(q){clearTimeout(q.timer);q.b.classList.remove('on');}
+ }
+ function cancelAll(){clear();AIMO.queue=null;}
+ function preview(q){
+  if(q.preview||!q.model)return;
+  q.preview=true;show(true,q);draw(q);
+ }
+ function draw(q){
+  if(!q.preview)return;
+  const a=q.aim,t=q.model,len=a?.distance||0,cancelled=!!q.cancel;
+  AIMO.el.classList.toggle('hot',cancelled);
+  AIMO.stick.classList.toggle('cancel',cancelled);
+  if(t.grounded){
+   const g=mesh311(),{ring,range}=g.userData;
+   g.position.set(P.x,.102,P.z);g.rotation.y=a?Math.atan2(a.dx,a.dz):0;
+   ring.visible=!!a;ring.position.z=len;ring.scale.set(t.r,t.r,1);
+   range.scale.set(t.range,t.range,1);
+   if(q.shownCancel!==cancelled){
+    q.shownCancel=cancelled;
+    const col=cancelled?0xff7365:0xbceee8;
+    ring.material.color.setHex(col);range.material.color.setHex(col);
+   }
+  }
+  const k=AIMO.stick.firstElementChild;
+  if(k&&(q.dx!==q.prevX||q.dy!==q.prevY)){
+   q.prevX=q.dx;q.prevY=q.dy;
+   k.style.transform='translate('+Math.round(q.dx||0)+'px,'+Math.round(q.dy||0)+'px)';
+  }
+ }
+ function updateDrag(q,e){
+  const dx=e.clientX-q.x,dy=e.clientY-q.y,d=Math.hypot(dx,dy);
+  if(!q.model||(!q.drag&&d<thresh))return;
+  if(!q.drag){q.drag=true;AIMO.on=true;INP.skillAim311=true;preview(q);}
+  const cancel=Math.hypot(e.clientX-q.cancelX,e.clientY-q.cancelY)<=27;
+  q.cancel=d<neutral||cancel;
+  const cap=Math.min(1,q.padR/(d||1));
+  q.dx=dx*cap;q.dy=dy*cap;
+  if(d>=neutral){
+   const [x,z]=heading(dx,dy),m=q.model;
+   const scale=clamp01((d-neutral)/(q.padR-neutral));
+   q.aim={dx:x,dz:z,distance:m.grounded?m.range*scale:(m.kind==='dash'&&SKILLS[q.key].p.back?-m.length:m.length),kind:m.kind};
+  }
+  draw(q);
+ }
+ function ready(q){
+  return !(P.busy>0||P.pend||P.roll>0||P.whirl||P.leap||P.dashS||P.ail?.frozen>0||(P.cds[q.key]||0)>0);
+ }
+ function cast(q,a){
+  const prevPad=INP.padAim,stamp=P.actStamp;
+  try{
+   if(a){AIMO.fire=a;INP.skillAim311=true;INP.padAim=true;}
+   const used=useSkill(q.i);
+   if(used&&a&&P.actStamp!==stamp)P.skillAimStamp311=P.actStamp;
+   return !!used;
+  }finally{AIMO.fire=false;INP.padAim=prevPad;INP.skillAim311=!!AIMO.grab?.drag;}
+ }
+ function runTap(){
+  const q=AIMO.queue;if(!q)return;
+  if(!valid(q)||performance.now()>q.until){AIMO.queue=null;return;}
+  if(!ready(q))return;
+  AIMO.queue=null;cast(q,q.aim);
+ }
+ function staffCast(){
+  const q=AIMO.grab;
+  if(!q?.staff||!valid(q)||q.cancel||!isStaffCast(q.key)||P.roll>0||P.dashS||P.leap||P.riding||P.ail?.frozen>0)return null;
+  return {key:q.key,charge:q.chargeAt==null?0:clamp01((performance.now()-q.chargeAt)/staffChargeMs)};
+ }
+ function staffShot(q,aim,now){
+  const charge=staffCast()?.charge||0;
+  const used=cast(q,aim);
+  if(used){
+   staffRelease={p:P,zone:Z,key:q.key,stamp:P.actStamp,charge};
+   if(q.chargeAt==null||charge>=.96)q.chargeAt=now;
+  }
+  return used;
+ }
+ function repeat(q,now){
+  if(now<q.holdAt)return;
+  q.repeating=true;
+  if(q.cancel||now<(q.retryAt||0)||!ready(q))return;
+  // Native useSkill still owns resources, cooldowns and active animations.
+  // A refused cast (e.g. insufficient resource) is not retried each frame.
+  const aim=q.drag?q.aim:null;
+  q.retryAt=now+((q.staff?staffShot(q,aim,now):cast(q,aim))?38:145);
+ }
+ function press(e,i,b){
+  if(e.pointerType!=='touch'&&e.pointerType!=='pen')return;
+  if(!locOK())return;
+  e.stopImmediatePropagation();e.preventDefault();
+  if(AIMO.grab)return;
+  const k=P.load[i],sk=SKILLS[k];if(!sk)return;
+  auInit();
+  AIMO.queue=null;
+  const r=b.getBoundingClientRect(),cx=r.left+r.width*.5,cy=r.top+r.height*.5;
+  const available=Math.min(cx,innerWidth-cx,cy,innerHeight-cy)-8;
+  const padR=Math.max(33,Math.min(64,r.width*.55+22,available));
+  const staff=isStaffCast(k)&&!P.riding;
+  const q={p:P,zone:Z,key:k,i,b,staff,model:P.riding?null:shape(sk),x:e.clientX,y:e.clientY,id:e.pointerId,cx,cy,padR,holdAt:performance.now()+holdDelay,
+   cancelX:innerWidth-38,cancelY:Math.max(44,Math.min(cy-padR-26,innerHeight*.38))};
+  AIMO.grab=q;
+  if(q.model)q.timer=setTimeout(()=>{if(AIMO.grab===q&&valid(q))preview(q);},105);
+  AIMO.i=i;AIMO.id=e.pointerId;b.classList.add('on');
+  try{b.setPointerCapture(e.pointerId);}catch(_){}
+  // Witch staff fires on contact when ready; release won't duplicate that cast.
+  if(staff&&ready(q)){
+   const now=performance.now();
+   if(staffShot(q,null,now))q.repeating=true;
+   else q.retryAt=now+145;
+  }
+ }
+ function move(e){
+  const q=AIMO.grab;if(!q||q.id!==e.pointerId)return;
+  e.preventDefault();if(!valid(q)){clear();return;}updateDrag(q,e);
+ }
+ function end(e){
+  const q=AIMO.grab;if(!q||q.id!==e.pointerId)return;
+  if(e.type!=='pointerup'||!valid(q)){cancelAll();return;}
+  e.preventDefault();updateDrag(q,e);
+  const cancelled=q.drag&&q.cancel,aim=q.drag?q.aim:null;
+  clear();if(cancelled){sfx('ui_close');return;}
+  if(!q.repeating){AIMO.queue={...q,aim,until:performance.now()+ttl};runTap();}
+ }
+ function targeted(range){
+  const a=AIMO.fire;if(!a)return null;
+  const d=Math.min(Math.abs(a.distance),range||12);
+  // A backstep's actual displacement is behind its facing direction.
+  const pos={x:P.x+a.dx*d,z:P.z+a.dz*d};
+  if(a.kind==='chain'){
+   let n=Infinity,best=null;
+   for(const e of Z.enemies){
+    if(e.dead||e.ally||e.rig?.root?.visible===false)continue;
+    const x=e.x-P.x,z=e.z-P.z,l=Math.hypot(x,z);
+    if(l<.02||l>(range||12)||!losClear(P.x,P.z,e.x,e.z))continue;
+    const c=(x*a.dx+z*a.dz)/l;
+    if(c<.97)continue;
+    const score=(1-c)*16+l*.06;if(score<n){n=score;best=e;}
+   }
+   if(best)pos.e=best;
+  }
+  return pos;
+ }
+ for(let i=0;i<5;i++){
+  const b=document.getElementById('s'+i);if(!b)continue;
+  b.addEventListener('pointerdown',e=>press(e,i,b),true);
+  b.addEventListener('lostpointercapture',end);
+ }
+ addEventListener('pointermove',move,{capture:true,passive:false});
+ addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);
+ for(const evt of ['blur','pagehide','orientationchange','resize'])addEventListener(evt,cancelAll);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAll();});
+ document.addEventListener('fullscreenchange',cancelAll);
+ for(const evt of ['touchend','touchcancel'])addEventListener(evt,e=>{
+  const q=AIMO.grab;if(!q)return;
+  const touches=Array.from(e.touches),still=touches.some(t=>q.b===t.target||q.b.contains(t.target));
+  if(!still)setTimeout(()=>{if(AIMO.grab===q)cancelAll();},0);
+ },{capture:true,passive:true});
+ function tick(){
+  if(staffRelease&&(staffRelease.p!==P||staffRelease.zone!==Z||staffRelease.stamp!==P.actStamp))staffRelease=null;
+  const q=AIMO.grab;
+  if(q){
+   if(!valid(q))cancelAll();
+   else{if(q.preview)draw(q);repeat(q,performance.now());}
+  }
+  runTap();
+ }
+ XTICK.push(tick);
+ renderer.domElement.addEventListener('webglcontextlost',cancelAll);
+ function staffShotStage(key){
+  const r=staffRelease;
+  return r&&r.p===P&&r.zone===Z&&r.key===key&&r.stamp===P.actStamp?r.charge:0;
+ }
+ return {targeted,tick,staffCast,staffShotStage,cancel:cancelAll};
+})();
+function aimShow(on){if(!on)AIM311.cancel();}
+{const _at=aimTarget;aimTarget=function(range){
+ if(AIMO.fire)return AIM311.targeted(range);
+ const T=TLOCK;if(T&&!T.dead&&dist(T.x,T.z,P.x,P.z)<(range||8)*1.6)return{x:T.x,z:T.z,e:T};
+ return _at.apply(this,arguments);
+};}
 /* 2) Hedef kilidi: sağ yarıda çift dokunuş en yakın düşmana kilitlenir; kilitli hedefin altında parlak halka */
 {let lt=0;document.getElementById('touch').addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.clientX<innerWidth*.58||MODE!=='play')return;const now=performance.now();if(now-lt<300){mouseWorld(e.clientX,e.clientY);let best=null,bd=3;for(const en of Z.enemies){if(en.dead)continue;const d=dist(en.x,en.z,INP.mw.x,INP.mw.z);if(d<bd){bd=d;best=en;}}
  TLOCK=best;if(best){sfx('ui_tab');hap(10);}}lt=now;});}
@@ -50,9 +275,9 @@ function dupMelt(){const seen=new Set();for(const s of EQS){const it=P.eq[s];if(
 const EDG={pool:[],tot:0,zid:null};
 function edgeEl(i){while(EDG.pool.length<=i){const d=document.createElement('div');d.className='edg';document.body.appendChild(d);EDG.pool.push(d);}return EDG.pool[i];}
 setInterval(()=>{let n=0;try{if(MODE==='play'&&Z&&Z.kind!=='town'&&P&&!P.dead&&!PANEL){if(EDG.zid!==Z.id){EDG.zid=Z.id;EDG.tot=Z.enemies.filter(e=>!e.dead&&!e.summon).length;}
- const alive=Z.enemies.filter(e=>!e.dead&&!e.summon).length;const clr=EDG.tot?1-alive/EDG.tot:0;const W2=innerWidth/2,H2=innerHeight/2;
+ const alive=Z.enemies.filter(e=>!e.dead&&!e.summon).length;const clr=EDG.tot?1-alive/EDG.tot:0;const W2=VP03.w/2,H2=VP03.h/2;
  const put=(x,z,cls,txt)=>{const vx=x-P.x,vz=z-P.z;if(Math.abs(vx)<11&&Math.abs(vz)<6.5)return;const a=Math.atan2(vz,vx);const r=Math.min(W2,H2)-34;const el=edgeEl(n++);el.className='edg '+cls;el.style.display='block';
   el.style.left=(W2+Math.cos(a)*(W2-40))+'px';el.style.top=(H2+Math.sin(a)*(H2-40))+'px';el.style.transform=`translate(-50%,-50%) rotate(${a}rad)`;el.dataset.t=txt||'';};
- if(clr>=.7){const ex=Z.inter.find(i=>(i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit'))||i.kind==='bossdoor');if(ex)put(ex.x,ex.z,'ex','');}
+ if(clr>=.7&&!lordStopsDescent46(Z)){const ex=Z.inter.find(i=>(i.kind==='portal'&&(i.pk==='exit'||i.pk==='bossexit'))||i.kind==='bossdoor');if(ex)put(ex.x,ex.z,'ex','');}
  let k=0;for(const e of Z.enemies){if(k>=4)break;if(e.dead||!(e.boss||e.lord||e.rar>=2)||!e.aggro)continue;const d=dist(e.x,e.z,P.x,P.z);if(d>26)continue;put(e.x,e.z,'th','');k++;}}}catch(e){}
  for(let i=n;i<EDG.pool.length;i++)EDG.pool[i].style.display='none';},120);

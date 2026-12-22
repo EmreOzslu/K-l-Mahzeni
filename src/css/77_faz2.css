@@ -1,16 +1,15 @@
 /* ===== x77 · FAZ 2 · HUD ve kontroller (tasarım: mobil yatay/dikey HUD) ===== */
-#tl77{position:fixed;z-index:9;display:flex;align-items:center;gap:6px;padding:2px 6px;border:1px solid rgba(61,55,49,.6);border-radius:2px;background:rgba(13,11,9,.7);
- font:500 10px/14px var(--fb76);color:#D9D2CA;font-variant-numeric:tabular-nums;pointer-events:none}
-body.pnlo10 #tl77,body.pan14 #tl77{display:none!important}
+
+
 /* çekmece/menü düğmesi: yalnız simge, %15 daha saydam */
-#bMenu26 span{display:none!important}
-#bMenu26,#drwb10{opacity:.72}
+
+
 /* kademe etiketi taşmasın */
 #ml17{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* parti ad etiketi: küçük ve %60 saydam */
 .pfi b{font-size:10px!important;opacity:.6!important;font-weight:500!important}
 /* sürükleme kipi */
-body.drag77 #s0,body.drag77 #s1,body.drag77 #s2,body.drag77 #s3,body.drag77 #s4,body.drag77 #sR,body.drag77 #sT,body.drag77 #mpot,body.drag77 #mpot2,body.drag77 #bInv{outline:1px dashed var(--brs1);outline-offset:2px;cursor:grab;touch-action:none}
+body.drag77 #s0,body.drag77 #s1,body.drag77 #s2,body.drag77 #s3,body.drag77 #s4,body.drag77 #sR,body.drag77 #sT,body.drag77 #bInv{outline:1px dashed var(--brs1);outline-offset:2px;cursor:grab;touch-action:none}
 #bt77{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:80;display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
 #bt77 small{color:var(--dim);font:500 11px var(--fb76)}
 /* mobil diyalog altta */

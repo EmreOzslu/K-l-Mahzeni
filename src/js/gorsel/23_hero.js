@@ -154,9 +154,11 @@ function heroBuild(r,o){const H=hg(),S=HSTY[o.cls]||HSTY.merc,mats=[];
  r.hero=1;r.hairM=hairM;r.mats.push(...mats.filter(m=>m&&m.emissive&&!m.alphaMap));r.heroT=0;r.capeV=0;
  return r;}
 {const _br2=buildRig;buildRig=function(o){const r=_br2(o);if(!o||!o.hero||o.rig!=='hum')return r;/* düşük kalitede de kahraman gövdesi: eski basit karakter görünmesin */try{heroBuild(r,o);if(o.cls)heroShield(r,o.cls);}catch(e){console.warn('hero',e);}return r;};}
+/* Yalnız takılı GLB'nin arkasında gizlenen eski pelerin ağı. */
+function hiddenCape23(r){const s=r.kg170?.s;return s&&s.parent===r.body&&s.visible&&r.cape.visible===false&&MODE==='play'&&P&&r===P.rig;}
 /* ikincil hareket: pelerin rüzgârı, tabard salınımı, saç */
 {const _ar=animRig;animRig=function(r,dt,s){_ar(r,dt,s);if(!r.hero)return;r.heroT+=dt;const sp=clamp(s.spd/2.4,0,1),T=r.heroT;r.capeV=lerp(r.capeV,sp,Math.min(1,dt*3));const lL=r.legL?r.legL.rotation.x:0,lR=r.legR?r.legR.rotation.x:0;
- if(r.cape){const g=r.cape.geometry,P=g.attributes.position,B=r.cape.userData.base;for(let i=0;i<P.count;i++){const y=B[i*3+1],x=B[i*3],t=-y/1.06;const lift=r.capeV*.55*t*t+(.04+r.capeV*.06)*t*Math.sin(T*(3+r.capeV*5)+x*6+t*4);P.array[i*3+2]=B[i*3+2]-lift-t*.06;P.array[i*3+1]=y+lift*.25*t;P.array[i*3]=x+Math.sin(T*2.3+t*3)*.02*t;}P.needsUpdate=true;g.computeVertexNormals();}
+ if(r.cape&&!hiddenCape23(r)){const g=r.cape.geometry,P=g.attributes.position,B=r.cape.userData.base;for(let i=0;i<P.count;i++){const y=B[i*3+1],x=B[i*3],t=-y/1.06;const lift=r.capeV*.55*t*t+(.04+r.capeV*.06)*t*Math.sin(T*(3+r.capeV*5)+x*6+t*4);P.array[i*3+2]=B[i*3+2]-lift-t*.06;P.array[i*3+1]=y+lift*.25*t;P.array[i*3]=x+Math.sin(T*2.3+t*3)*.02*t;}P.needsUpdate=true;g.computeVertexNormals();}
  if(r.cloth)r.cloth.forEach((m,k)=>{const g=m.geometry,P=g.attributes.position,B=m.userData.base;const sw=k===0?-lR*.55:k===1?lL*.45:k===2?(lR-lL)*.25:(lL-lR)*.25;for(let i=0;i<P.count;i++){const y=B[i*3+1],t=-y/.62;P.array[i*3+2]=B[i*3+2]+(sw*t*.42+Math.sin(T*4+B[i*3]*9+t*3)*.012*t)*(k<2?1:.6)+(k===1?-sp*.12*t*t:0);}P.needsUpdate=true;});
  if(r.skirt){r.skirt.rotation.x=(lR-lL)*.06-sp*.08;r.skirt.rotation.z=Math.sin(T*2)*.02;}
  if(r.hairM){r.hairM.rotation.x=-sp*.08+Math.sin(T*9)*.012*sp;}};}

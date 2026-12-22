@@ -1,0 +1,28 @@
+#kmWellLoad297[hidden],#kmWellLoad297 [hidden]{display:none!important}
+#kmWellLoad297{
+ position:fixed;z-index:9001;inset:0;display:grid;place-items:center;box-sizing:border-box;
+ padding:max(18px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+ overflow:hidden;background:#100d0c;color:#f2e3ca;outline:none;touch-action:none;
+ font-family:KMCinzel,Georgia,serif;
+}
+#kmWellLoad297 .loadArt297{
+ position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#100d0cfa 0%,#100d0ce0 36%,#100d0c80 74%,#100d0ca8 100%),
+  linear-gradient(0deg,#100d0ced,transparent 55%),var(--load-art297, radial-gradient(ellipse at 74% 39%,#463326,#14100d 66%)) center / cover;
+}
+#kmWellLoad297 .loadCopy297{
+ position:relative;width:min(42rem,100%);box-sizing:border-box;
+ padding:clamp(.9rem,3.8vh,2.2rem) clamp(.95rem,3vw,2.3rem);
+ border-inline-start:1px solid #b6855a;text-shadow:0 2px 9px #070504;
+}
+#kmWellLoad297 small{display:block;color:#d8ab7a;font-size:clamp(.63rem,2.6vh,.83rem);font-weight:650;letter-spacing:.16em;text-transform:uppercase}
+#kmWellLoad297 h2{margin:.25em 0 .15em;color:#f3e5cd;font-size:clamp(1.32rem,5.7vh,3.2rem);font-weight:650;line-height:1.12}
+#kmWellLoad297 p{margin:.5em 0 0;max-inline-size:42ch;font:400 clamp(.75rem,3.4vh,1.05rem)/1.44 Georgia,serif;color:#ddd0b9}
+#kmWellLoad297 cite{display:block;margin-top:.55em;color:#bba58a;font:italic .75rem/1.32 Georgia,serif}
+#kmWellLoad297 [role=status]{display:flex;align-items:center;gap:.66em;margin-top:clamp(.75rem,4vh,1.7rem);color:#d0ad88;font-size:clamp(.68rem,2.8vh,.84rem)}
+#kmWellLoad297 [role=status] b{width:.45em;height:.45em;flex:none;border:1px solid #cf9967;background:#76462e;transform:rotate(45deg)}
+#kmWellLoad297 [role=status] em{font-style:normal}
+#kmWellLoad297[data-start="1"] [role=status]::after{
+ content:"";display:block;width:clamp(4rem,18vw,9rem);height:3px;margin-inline-start:.55rem;
+ background:linear-gradient(90deg,#e0b783 var(--start-progress297,0%),#705d4b var(--start-progress297,0%));border-radius:2px;
+}

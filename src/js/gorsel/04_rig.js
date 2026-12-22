@@ -2,7 +2,14 @@
 const RG={box:new THREE.BoxGeometry(1,1,1),sph:new THREE.SphereGeometry(1,14,10),cyl:new THREE.CylinderGeometry(1,1,1,10),cone:new THREE.ConeGeometry(1,1,10),
  coneO:new THREE.ConeGeometry(1,1,12,1,true),torso:new THREE.CylinderGeometry(.27,.21,.62,10),oct:new THREE.OctahedronGeometry(1,0),blob:new THREE.CircleGeometry(.5,20),
  bow:new THREE.TorusGeometry(.42,.025,4,14,Math.PI),tor:new THREE.TorusGeometry(1,.12,6,18)};
-const blobMat=new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.5,depthWrite:false});
+/* Tek, ortak temas gölgesi. Merkez koyu, kenar zemine karışır. */
+const blobMat=(()=>{
+ const cv=document.createElement('canvas');cv.width=cv.height=64;
+ const c=cv.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);
+ g.addColorStop(0,'#000');g.addColorStop(.42,'rgba(0,0,0,.84)');g.addColorStop(.76,'rgba(0,0,0,.36)');g.addColorStop(1,'transparent');
+ c.fillStyle=g;c.fillRect(0,0,64,64);
+ return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,opacity:.71,depthWrite:false});
+})();
 function mkMat(col,o){o=o||{};if(!HIGH)return new THREE.MeshLambertMaterial({color:col,map:o.nomap?null:TEX.grime,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});return new THREE.MeshStandardMaterial({color:col,map:o.nomap?null:TEX.grime,roughness:o.r!=null?o.r:.82,metalness:o.m||0,emissive:o.e||0,emissiveIntensity:o.ei!=null?o.ei:1,transparent:!!o.t,opacity:o.op!=null?o.op:1,side:o.ds?THREE.DoubleSide:THREE.FrontSide});}
 function mesh(g,m,par,x,y,z,sx,sy,sz){const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);if(sx!=null)o.scale.set(sx,sy==null?sx:sy,sz==null?sx:sz);par.add(o);return o;}
 function weaponMesh(m,col){
@@ -84,6 +91,7 @@ function buildRig(o){
  body.scale.setScalar(sc);r.sc=sc;
  return r;
 }
+const buildNativeRig545=buildRig; // isolated creature paint must not warm the stock spawn caches
 function setWeapon(r,m,col){if(r.weapon){r.weapon.parent&&r.weapon.parent.remove(r.weapon);r.weapon.traverse(o=>o.material&&o.material.dispose());}r.weapon=weaponMesh(m,col);(m==='bow'||m==='orb'?r.handL:r.handR).add(r.weapon);r.bowHand=m==='bow';r.xbow=m==='xbow';}
 function animRig(r,dt,s){
  r.ph+=dt*Math.max(s.spd,0)*2.5;const a=clamp(s.spd/2.4,0,1),sw=Math.sin(r.ph),cw=Math.cos(r.ph);
@@ -99,8 +107,9 @@ function animRig(r,dt,s){
   else if(s.act==='cast'){const k=Math.sin(t*Math.PI);aL=aR=-1.25-k*.7;aLz=.3;aRz=-.3;chX-=.12*k;}
   else if(s.act==='slam'){if(t<.45){const e=easeOut(t/.45);aL=aR=lerp(0,-3,e);chX=lerp(chX,-.25,e);}else{const k=easeOut((t-.45)/.55);aL=aR=lerp(-3,.5,k);chX=lerp(-.25,.55,k);}}
   else if(s.act==='shoot'){aL=-1.55;aR=-1.45+t*.25;aRz=.35;aLz=-.05;}
-  else if(ANIMS[s.act]){const p=poseAt(ANIMS[s.act],t);if(p.aL!==undefined)aL=p.aL;if(p.aR!==undefined)aR=p.aR;if(p.aLz!==undefined)aLz=.08+p.aLz;if(p.aRz!==undefined)aRz=-.08+p.aRz;
-   chX+=p.chX;chY=p.chY;chZ=p.chZ;bY=p.y;bSp=p.sp;bFw=p.fw;kn=p.lg;kk=p.lk;hdX=p.hd;}
+  else if(ANIMS[s.act]){const keys=ANIMS[s.act],p=poseAt(keys,t),f=Number.isFinite(s.actFeetT)?clamp(s.actFeetT/s.actDur,0,1):t;
+   const lower=Math.abs(t-f)>.0001?poseAt(keys,f):p;if(p.aL!==undefined)aL=p.aL;if(p.aR!==undefined)aR=p.aR;if(p.aLz!==undefined)aLz=.08+p.aLz;if(p.aRz!==undefined)aRz=-.08+p.aRz;
+   chX+=p.chX;chY=p.chY;chZ=p.chZ;bY=lower.y;bSp=lower.sp;bFw=lower.fw;kn=lower.lg;kk=lower.lk;hdX=p.hd;}
  }
  chX-=s.hurt*.55;
  r.armL.rotation.set(aL,0,aLz);r.armR.rotation.set(aR,0,aRz);r.chest.rotation.set(chX,chY,chZ);

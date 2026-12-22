@@ -23,10 +23,20 @@ let ZK60='';XTICK.push(()=>{const k=!Z?'':Z.kind==='town'?'town':'dun';if(k===ZK
 /* Orta-üst kart sırası: konuşma, "yeni açıldı", başarım, ipucu ve eğitim kartı aynı bölgede üst üste biniyordu (ölçüm: üç kart
    sahneyi örtüyordu). Aynı anda yalnız biri görünür; sıradaki, öndeki kaybolunca çıkar. Geçici kartlar kalıcı eğitim kartının önündedir.
    İpucu gizli beklediyse göründüğü an 6 sn yeniden sayar. 5 Hz denetim, DOM'a yalnız değişince yazılır. */
-const Q60=['#dlg.on','#gate27','.achT','.ach5','#xtip.on','#tut25'];let QT60=0,QV60=null;
+const Q60=['#dlg.on','#gate27','.achT','.ach5','#xtip.on','#tut25'];
+const QD60=new Set(['#xtip.on','#tut25','#reh96']);let QT60=0,QV60=null,QD_ACTIVE60=false;
 function qVis60(el){if(!el||!el.isConnected)return false;const cs=getComputedStyle(el);return cs.display!=='none'&&(el.classList.contains('q60')||cs.visibility!=='hidden')&&+cs.opacity>.02;}
-XTICK.push(()=>{const now=performance.now();if(now<QT60)return;QT60=now+200;try{let shown=null;
- for(const s of Q60){const el=document.querySelector(s);if(!el)continue;const q=el.classList.contains('q60');const v=qVis60(el);
+XTICK.push(()=>{const now=performance.now();if(now<QT60)return;QT60=now+400;try{let shown=null;
+ /* perf: tek aday varken ve gizlenmemişken sıralanacak bir şey yok; getComputedStyle'ın zorladığı stil hesabını atla */
+ const dungeon=ZK60==='dun';
+ if(dungeon&&!QD_ACTIVE60){
+  // These cards are CSS-hidden in the dungeon. Drop stale queue flags once so
+  // the separate waypoint can stay visible and the town has no stale flags.
+  for(const e of document.querySelectorAll('#xtip.q60,#tut25.q60,#reh96.q60'))e.classList.remove('q60');
+ }
+ QD_ACTIVE60=dungeon;
+ const F60=[];for(const s of Q60){if(dungeon&&QD60.has(s))continue;const el=document.querySelector(s);if(el)F60.push(el);}if(F60.length<2&&!(F60[0]&&F60[0].classList.contains('q60'))){QV60=F60[0]||null;return;}
+ for(const el of F60){const q=el.classList.contains('q60');const v=qVis60(el);
   if(!shown&&v){shown=el;if(q){el.classList.remove('q60');if(el.id==='xtip'){clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),6000);}}continue;}
   if(v&&!q)el.classList.add('q60');else if(!v&&q)el.classList.remove('q60');}
  QV60=shown;}catch(e){}});

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {ashRouteBypass022 as has} from './floor2-routes.mjs';
+const W=7,H=7,g=new Uint8Array(W*H).fill(1);
+const put=(x,z,v=0)=>{g[z*W+x]=v;};
+for(let x=1;x<=5;x++)put(x,3);
+put(3,2);put(3,1);
+const a={x:1.5,z:3.5},b={x:5.5,z:3.5},optional={x:3,y:1,w:1,h:2};
+assert.equal(has(g,W,H,a,b,optional),true);
+assert.equal(has(g,W,H,a,{x:3.5,z:1.5},null),true);
+assert.equal(has(g,W,H,a,b,{x:3,y:3,w:1,h:1}),false);
+put(4,3,1);assert.equal(has(g,W,H,a,b,optional),false);
+const projected=g.slice();projected[3*W+4]=0;
+assert.equal(has(projected,W,H,a,b,optional),true);
+assert.equal(g[3*W+4],1);
+console.log('PASS mandatory path, optional branch, and planned gate projection');

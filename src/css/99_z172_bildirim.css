@@ -1,0 +1,9 @@
+/* Emre 2026-12-11 (yatay mobil, ekran görüntüsünde işaretli yer): bildirim günlüğü ortada değil, sağ altta beceri kümesinin solunda/üstünde;
+   yatayda dar, küçük punto, %35 saydam zemin. Kapsayıcıya opacity verilmez (solma animasyonu ezilirdi, bkz. 99_n141_hudtek.css notu). */
+@media (min-aspect-ratio:1/1){
+ html:root body.hud-mob #lootlog#lootlog{zoom:1!important;top:auto!important;left:auto!important;bottom:calc(var(--t-cy) + var(--t-D)*1.2)!important;right:calc(var(--t-cx) + var(--t-D)*2.3)!important;
+  width:max-content!important;max-width:min(128px,12vw)!important;max-height:7.2vh!important;overflow:hidden!important;margin:0!important;
+  align-items:flex-end!important;justify-content:flex-end!important;gap:1px!important}
+ html:root body.hud-mob #lootlog#lootlog :is(.ll,.ll9){font-size:8.5px!important;line-height:1.25!important;letter-spacing:.01em;text-align:right!important;
+  background:rgba(16,13,11,.65)!important;padding:1px 5px!important;margin:0 0 1px!important;border-radius:2px;white-space:normal!important}
+}

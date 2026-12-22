@@ -1,0 +1,12 @@
+html body.hud-mob #upq.first-up235{
+ top:clamp(91px,30vh,126px)!important;zoom:1!important;min-height:44px;max-width:min(62vw,392px)
+}
+html body #upq.first-up235 b,html body #upq.first-up235 small,html body #upq.first-up235 u{
+ font:600 12px/1.15 system-ui,sans-serif!important;font-variant:normal;text-transform:none;letter-spacing:normal
+}
+html body #upq.first-up235 u{white-space:normal;text-align:right;max-width:104px}
+#equipped235{display:none;position:fixed;top:clamp(91px,30vh,126px);left:50%;transform:translateX(-50%);z-index:39;
+ max-width:70vw;padding:7px 10px;background:#171910f2;border:1px solid #90845a;border-radius:5px;color:#ffebc4;
+ font:600 13px/1.2 system-ui,sans-serif;pointer-events:none;text-align:center}
+#equipped235.on{display:block}
+body.pnlo10 #equipped235,body.pan14 #equipped235{display:none}

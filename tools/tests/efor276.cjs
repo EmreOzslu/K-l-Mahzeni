@@ -1,0 +1,16 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const clips=[],q=[],end=[];
+const audio={state:'running',currentTime:0,createBuffer(_,n){const a=new Float32Array(n);return{getChannelData:()=>a}},createGain(){return{gain:{},connect(){},disconnect(){}}},createBufferSource(){return{connect(){},disconnect(){},start(){clips.push(this.buffer.getChannelData(0));end.push(this.onended)}}}};
+const P={cls:'sovalye',act:'swing',rig:{kg170:{}},actStamp:1,actContact07:.31};
+const w={P,Z:{kind:'dungeon'},MODE:'play',NET:{},AU:{ctx:audio,m:{}},SET:{sfxVol:1},VOL10:{ok:true},audible10:()=>true,after(t,f){q.push([t,f])},clamp:(v,a,b)=>Math.min(b,Math.max(a,v)),cue262:{stage:()=>0}};
+const x=vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../src/js/x/260_efor_sesi.js'),'utf8')+';EFFORT276',w);
+const accept=key=>x.accept({key,atk:true,combo:2,sk:{a:'arc',tags:['attack']}},0);
+accept('s_yarma');assert.equal(q[0][0],.18);
+q.shift()[1]();assert.equal(clips.length,1);end.shift()();
+audio.currentTime=.7;P.cls='dansci';P.actStamp++;accept('y_kesik');q.shift()[1]();assert.equal(clips.length,2);end.shift()();
+const peak=a=>Math.max(...Array.from(a,Math.abs));
+assert(peak(clips[0])>.61&&peak(clips[0])<.63);assert(peak(clips[1])>.61&&peak(clips[1])<.63);
+assert.notDeepEqual(clips[0],clips[1]);
+audio.currentTime=1.5;accept('y_kesik');P.actStamp++;q.shift()[1]();assert.equal(clips.length,2);
+w.SET.sfxVol=0;accept('y_kesik');q.shift()[1]();assert.equal(clips.length,2);
+console.log('Distinct authored-body voices, bounded waveforms, timing, canceled cast and mute passed.');

@@ -1,0 +1,10 @@
+/* Web önizleme: kapalı sınıflar görünür ve okunur, seçilebilir görünmez. */
+html body #createO #clsCards .clsc.soon406:disabled{cursor:default;opacity:1!important}
+html body #createO #clsCards .clsc.soon406:disabled::before{filter:saturate(.52) brightness(.83);opacity:.92!important}
+html body #createO #clsCards .clsc .classSoon406{
+ position:absolute;top:4px;right:4px;z-index:1;margin:0;padding:2px 4px;
+ border:1px solid #aa8a648c;border-radius:3px;background:#181714eb;color:#ffedce;
+ font:700 9px/1.15 system-ui,sans-serif!important;white-space:nowrap;pointer-events:none;
+}
+#slotO .slp:disabled{cursor:default;opacity:.79}
+#slotO .slp:disabled i{color:#e5bc83}

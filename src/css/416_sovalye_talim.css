@@ -1,0 +1,5 @@
+.talim416{max-width:540px;margin:auto;text-align:left}
+.talim416 select,.talim416 label{display:block;width:100%;max-width:100%;margin:.4em 0}
+.talim416 select,.talim416 button,#talimDock416 button{min-height:39px}
+#talimDock416{position:fixed;z-index:2500;top:calc(46px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:min(84vw,560px);display:flex;align-items:center;gap:8px;padding:4px 10px;color:#f4e5c2;background:#181513e8;border:1px solid #b49767;border-radius:8px;box-shadow:0 3px 15px #0007}
+#talimDock416 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

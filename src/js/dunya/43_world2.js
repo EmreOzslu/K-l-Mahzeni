@@ -15,9 +15,9 @@ let CRK=null;function crackTex(){if(CRK)return CRK;const c=document.createElemen
  for(let k=0;k<3;k++)br(128,128,R(0,6.28),R(40,70),R(3,4.5),0);CRK=new THREE.CanvasTexture(c);return CRK;}
 /* --- moloz: tek InstancedMesh ile yüzlerce taş --- */
 function w5Rubble(z,pts){if(!pts.length)return;const M=propMats();const geo=new THREE.DodecahedronGeometry(1,0);const im=new THREE.InstancedMesh(geo,M.stoneD||M.stone,pts.length);const o=new THREE.Object3D();
- pts.forEach((p,i)=>{o.position.set(p[0],p[2]*.4,p[1]);o.rotation.set(R(0,3),R(0,3),R(0,3));o.scale.set(p[2]*R(.8,1.3),p[2]*R(.5,.9),p[2]*R(.8,1.3));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.instanceMatrix.needsUpdate=true;z.group.add(im);}
+ pts.forEach((p,i)=>{o.position.set(p[0],p[2]*.4,p[1]);o.rotation.set(R(0,3),R(0,3),R(0,3));o.scale.set(p[2]*R(.8,1.3),p[2]*R(.5,.9),p[2]*R(.8,1.3));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.userData.fine12=1;im.instanceMatrix.needsUpdate=true;z.group.add(im);}
 function w5Bones(z,pts){if(!pts.length)return;const geo=new THREE.CylinderGeometry(.025,.03,.32,5);const im=new THREE.InstancedMesh(geo,mkMat(0xd8ccb0,{nomap:1}),pts.length);const o=new THREE.Object3D();
- pts.forEach((p,i)=>{o.position.set(p[0],.03,p[1]);o.rotation.set(Math.PI/2,0,R(0,6.28));o.scale.setScalar(R(.7,1.4));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.instanceMatrix.needsUpdate=true;z.group.add(im);}
+ pts.forEach((p,i)=>{o.position.set(p[0],.03,p[1]);o.rotation.set(Math.PI/2,0,R(0,6.28));o.scale.setScalar(R(.7,1.4));o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.userData.fine12=1;im.instanceMatrix.needsUpdate=true;z.group.add(im);}
 const free=(z,x,y)=>cellAt(z,Math.floor(x),Math.floor(y))===0;
 const nearWall=(z,x,y)=>!free(z,x+.7,y)||!free(z,x-.7,y)||!free(z,x,y+.7)||!free(z,x,y-.7);
 /* --- çukur: kenarı kırık taşlı, içi zifiri; geçilmez --- */
@@ -37,7 +37,7 @@ function w5Dais(z,r){const s=edgeSpot(z,r);if(!s)return;const M=propMats();const
  if(chance(.5))placeGLB(top,pick(['gothic_statue','marble_bust_01','horse_statue_01','brass_vase_03']),{h:chance(.5)?1.3:.6,ry:Math.atan2(-s.nx,-s.nz)});else{brazier(z,fx+.5+s.nx*.15,fy+.5+s.nz*.15,0xff8a3a);top.position.y=0;}
  z.lights.push({x:fx+.5,y:1.6,z:fy+.5,c:0xffa050,i:.9,r:4});}
 /* --- zindan giydirme --- */
-const CLUT=['moon_rock_01','moon_rock_02','moon_rock_03','moon_rock_04','moon_rock_05','stone_01','sand_rocks_small_01','rock_moss_set_02','coast_rocks_01','dry_branches_medium_01','bark_debris_01','can_rusted','old_gas_mask','CheeseBox_01','wooden_bucket_02','brass_candleholders','wicker_basket_02','ceramic_vase_04','brass_vase_04','seadogs_compass','fishermans_hat','rubber_boots','small_oil_can_01','oil_tin','crowbar_01','rusted_hacksaw','wooden_hammer_01'];
+const CLUT=['moon_rock_01','moon_rock_02','moon_rock_03','moon_rock_04','moon_rock_05','stone_01','sand_rocks_small_01','rock_moss_set_02','coast_rocks_01','dry_branches_medium_01','bark_debris_01','wooden_candlestick','brass_diya_lantern','Lantern_01','wooden_bucket_02','brass_candleholders','wicker_basket_01','wicker_basket_02','ceramic_vase_01','ceramic_vase_04','brass_vase_04','seadogs_compass','fishermans_hat','ornate_medieval_dagger','hatchet','antique_ceramic_vase_01','wooden_hammer_01'];
 const CLH={moon_rock_01:.35,moon_rock_02:.3,moon_rock_03:.4,moon_rock_04:.25,moon_rock_05:.3,stone_01:.2,sand_rocks_small_01:.15,rock_moss_set_02:.3,coast_rocks_01:.35,dry_branches_medium_01:.3,bark_debris_01:.1};
 function w5Dress(z){if(!z||z.w5||z.kind!=='dungeon'||!z.rooms)return;z.w5=1;const lite=typeof P2L==='function'&&P2L();const W=z.W,H=z.H;
  /* çatlaklar: zemine ve duvar diplerine onlarca */
@@ -57,21 +57,18 @@ function w5Dress(z){if(!z||z.w5||z.kind!=='dungeon'||!z.rooms)return;z.w5=1;cons
 const NPC2={
  murat:{n:'Fener Bekçisi Mord',col:0x2a3a4a,skin:0xb08060,lines:['Fenerleri ben yakarım, kül söndürür. Yirmi yıldır aynı kavga.','Gece portalın yanında bir gölge gördüm. Sana benziyordu… ama daha yorgun.','Turkuaz ışık mı? O fener değil evlat. Ona bakma.']},
  leman:{n:'Çamaşırcı Lenna',col:0x6a4a5a,skin:0xc89a78,lines:['Çamaşırlar asla kurumuyor. Yağmur yok, ama her şey ıslak.','Kocam mahzene indi. Gömleğini hâlâ yıkıyorum, dönerse temiz olsun.','Ozan\'a güvenme. Ellerinde hep kurum vardı, örse dokunmadığı günlerde bile.']},
- tavsan:{n:'Sokak Çocuğu Tavşan',col:0x5a4a2a,skin:0xd0a080,lines:['Bir altın ver, sana sırrı söyleyeyim: çatlak duvarlar parlar!','Fareler aşağıdan geliyor. Onlar da kaçıyor bence.','Büyüyünce senin gibi olacağım. Ya da… hiç büyümeyeceğim.']},
+ tavsan:{n:'Sokak Ulağı Rillik',col:0x5a4a2a,skin:0xd0a080,lines:['Bir altın ver, sana sırrı söyleyeyim: çatlak duvarlar parlar!','Fareler aşağıdan geliyor. Onlar da kaçıyor bence.','Büyüyünce senin gibi olacağım. Ya da… hiç büyümeyeceğim.']},
  kemal:{n:'Emekli Muhafız Kell',col:0x4a4a40,skin:0xa87858,lines:['Ağır düşman yere vurmadan önce omzunu kaldırır. Gördüğün an çekil.','Şamanı ilk sen indir. Yoksa sürü bitmez.','Kırmızı fıçıların yanında savaşma. Ya da… tam onların yanında savaş.']},
  aras:{n:'Gezgin Ozan Aric',col:0x3a2a5a,skin:0xc8a080,lines:['Bir türkü yazıyorum: "Kül yağdı, kimse korkmadı…" Sonunu bulamadım.','Kemik Katedrali\'nde çanlar kendi kendine çalarmış. Ben buna şarkı derim.','Bana bir hikâye getir, sana bir şarkı vereyim. Adil değiş tokuş.']}};
 function w5Town(z){if(!z||z.w5t||z.kind!=='town')return;z.w5t=1;const lite=typeof P2L==='function'&&P2L();
  /* çatlak + su birikintisi + moloz */
- for(let i=0;i<(lite?25:45);i++){const x=R(4,42),y=R(4,36);if(!free(z,x,y))continue;decal(crackTex(),x,y,R(1,2.2),0xffffff,.6,9999);}
- for(let i=0;i<(lite?10:18);i++){const x=R(5,41),y=R(5,35);if(!free(z,x,y))continue;const m=new THREE.Mesh(new THREE.CircleGeometry(R(.4,.9),14),new THREE.MeshStandardMaterial({color:0x0a1418,roughness:.05,metalness:.6,transparent:true,opacity:.75}));m.rotation.x=-Math.PI/2;m.scale.y=R(.6,1);m.position.set(x,.015,y);z.group.add(m);}
- const rub=[];for(let t=0;t<800&&rub.length<(lite?150:300);t++){const x=R(3,43),y=R(3,37);if(!free(z,x,y)||!nearWall(z,x,y))continue;for(let i=0;i<RI(2,4);i++)rub.push([x+R(-.3,.3),y+R(-.3,.3),R(.04,.12)]);}w5Rubble(z,rub);
- /* sokak eşyaları */
- const SP=[['street_lamp_01',2.8],['street_lamp_02',2.8],['wooden_crate_02',.6],['barrel_03',.9],['painted_wooden_bench',.45],['planter_pot_clay',.45],['fire_hydrant',.8],['wooden_picnic_table',.75],['metal_jerrycan',.45],['wicker_basket_02',.3],['wooden_bucket_02',.35],['wooden_ladder',2.2],['cement_bag',.25],['brass_diya_lantern',.4],['propane_tank',1.1],['painted_wooden_stool',.45]];
- let n=0;for(let t=0;t<600&&n<(lite?35:70);t++){const x=R(4,42),y=R(4,36);if(!free(z,x,y)||dist(x,y,23,20)<5)continue;const lamp=chance(.18);if(!lamp&&!nearWall(z,x,y)&&chance(.7))continue;const it=lamp?pick(SP.slice(0,2)):pick(SP.slice(2));const g=new THREE.Group();g.position.set(x,0,y);placeGLB(g,it[0],{h:it[1],ry:R(0,6.28)});z.group.add(g);if(lamp)z.lights.push({x,y:2.6,z:y,c:0xffc070,i:1.2,r:6});n++;}
+ for(let i=0;i<(lite?14:24);i++){const x=R(4,56),y=R(4,48);if(!free(z,x,y))continue;decal(crackTex(),x,y,R(1,2.2),0xffffff,.6,9999);}
+ for(let i=0;i<(lite?6:10);i++){const x=R(6,54),y=R(6,46);if(!free(z,x,y)||dist(x,y,30,26)<8)continue;const m=new THREE.Mesh(new THREE.CircleGeometry(R(.4,.9),12),new THREE.MeshStandardMaterial({color:0x0a1418,roughness:.05,metalness:.6,transparent:true,opacity:.75}));m.rotation.x=-Math.PI/2;m.scale.y=R(.6,1);m.position.set(x,.015,y);z.group.add(m);}
+ const rub=[];for(let t=0;t<600&&rub.length<(lite?120:220);t++){const x=R(3,57),y=R(3,49);if(!free(z,x,y)||!nearWall(z,x,y))continue;for(let i=0;i<RI(2,4);i++)rub.push([x+R(-.3,.3),y+R(-.3,.3),R(.04,.12)]);}w5Rubble(z,rub);
  /* yeni NPC'ler */
- for(const k in NPC2){const N=NPC2[k];let p=null;for(let t=0;t<200;t++){const x=R(8,38),y=R(8,32);if(free(z,x,y)&&free(z,x+.6,y)&&free(z,x,y+.6)&&dist(x,y,23,20)>4){p={x,y};break;}}if(!p)continue;
+ for(const k in NPC2){const N=NPC2[k];let p=null;for(let t=0;t<200;t++){const x=R(16,44),y=R(16,38);if(free(z,x,y)&&free(z,x+.6,y)&&free(z,x,y+.6)&&dist(x,y,30,26)>8.5){p={x,y};break;}}if(!p)continue;
   const rig=buildRig({rig:'hum',col:N.col,skin:N.skin,eye:0x222222,hood:k==='aras'?0x3a2a5a:null,cloak:k==='murat'?0x1a2a3a:k==='aras'?0x2a1a3a:null,pads:k==='kemal'?0x5a5a60:null,wpn:k==='kemal'?'sword':k==='murat'?'staff':null});
-  if(k==='tavsan')rig.root.scale.setScalar(.72);rig.root.position.set(p.x,0,p.y);rig.yaw.rotation.y=R(0,6.28);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
+  if(k==='tavsan')rig.root.scale.setScalar(.72);rig.root.position.set(p.x,0,p.y);rig.yaw.rotation.y=Math.atan2(30-p.x,26-p.y);z.group.add(rig.root);z.anim.push({t:'npc',r:rig});
   if(k==='murat'){const L={x:p.x+.4,y:1.8,z:p.y,c:0xffc060,i:1.3,r:5};z.lights.push(L);}
   z.labels.push({x:p.x,y:2.2,z:p.y,t:N.n,sub:''});let li=0;
   z.inter.push({kind:'npc2',x:p.x,z:p.y,r:1.8,label:N.n+' · konuş',g:rig.root,act(){say(N.n,[N.lines[li%N.lines.length]],'#e8c890');li++;rig.yaw.rotation.y=Math.atan2(P.x-p.x,P.z-p.y);sfx('ui_tab');}});}}

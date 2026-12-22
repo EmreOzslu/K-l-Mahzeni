@@ -40,6 +40,13 @@ android {
     lint { checkReleaseBuilds = false; abortOnError = false }
 }
 
+// Oyun dosyası APK'ya web beta dengesiyle girer (android/denge.mjs). Yama tutmazsa derleme durur.
+val webBetaDengesi by tasks.registering(Exec::class) {
+    workingDir = rootDir
+    commandLine("node", "denge.mjs", file("src/main/assets/index.html").path)
+}
+tasks.named("preBuild") { dependsOn(webBetaDengesi) }
+
 dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")

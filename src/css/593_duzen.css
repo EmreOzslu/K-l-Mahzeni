@@ -1,0 +1,119 @@
+/* 593 · Panel düzeni. Yakınlık (eylem eşyanın yanında), her panelde aynı başlık şeridi, 8 px ritim, dokunmada 44 px.
+   Yalnız body.duz593 altında çalışır; Ayarlar · Panel düzeni (SET.duzen593=false) eski düzene döner. */
+html body.duz593 #panel{--g593:calc(8px / var(--pz,1));--t593:calc(44px / var(--pz,1))}
+
+/* 1 · Başlık şeridi: başlık | sekmeler | bağlam | ev | kapat. Kapat her panelde aynı köşede. */
+html body.duz593 #panel>.ph{display:grid!important;grid-template-columns:auto auto minmax(0,1fr) auto var(--t593) var(--t593);grid-auto-rows:auto;align-items:center;column-gap:var(--g593);row-gap:0}
+html body.duz593 #panel>.ph>*{position:static!important;margin:0!important;transform:none!important;grid-row:2;grid-column:1/-1}
+html body.duz593 #panel>.ph>:is(#pBack26,#pTitle,#pTabs,#pGold,#pHome149,#pClose){grid-row:1}
+html body.duz593 #panel>.ph>#pBack26{grid-column:1}
+html body.duz593 #panel>.ph>#pTitle{grid-column:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+html body.duz593 #panel>.ph>#pTabs{grid-column:3;justify-self:center;display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;gap:calc(4px / var(--pz,1))}
+html body.duz593 #panel>.ph>#pTabs::-webkit-scrollbar{display:none}
+html body.duz593 #panel>.ph>#pGold{grid-column:4;white-space:nowrap}
+html body.duz593 #panel>.ph>#pHome149{grid-column:5}
+html body.duz593 #panel>.ph>#pClose{grid-column:6}
+html body.duz593 #panel>.ph>:is(#pClose,#pHome149){position:static!important;inset:auto!important;margin:0!important;transform:none!important;translate:none!important;scale:none!important;line-height:1!important;overflow:hidden;width:var(--t593)!important;height:var(--t593)!important;min-width:var(--t593)!important;padding:0!important;display:grid;place-items:center}
+/* Altın yalnız alışverişin olduğu yerde: çanta ve NPC. */
+html body.duz593 #panel:is([data-k02="set"],[data-k02="skills"],[data-k02="pas"],[data-k02="net"],[data-d593="set"],[data-d593="skills"],[data-d593="pas"],[data-d593="net"])>.ph>#pGold{display:none!important}
+
+/* 2 · Çanta: arama çantanın, cephanelik bebeğin, araçlar ayrıntının üstünde. Her sütun kendi içinde kayar. */
+html body.duz593 #panel[data-k02="inv"] #pBody{
+ --c1:clamp(200px,20%,250px);--c3:clamp(240px,28%,360px);
+ grid-template-columns:var(--c1) minmax(0,1fr) var(--c3)!important;
+ grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"arm srch bar" "doll bag tip";
+ align-items:start!important;gap:var(--g593)!important;overflow:hidden!important}
+html body.duz593 #panel[data-k02="inv"] #pBody>.inv5{display:contents!important}
+html body.duz593 #panel[data-k02="inv"] #pBody>.sr120{grid-area:srch!important;align-self:center}
+html body.duz593 #panel[data-k02="inv"] #pBody>.arm15{grid-area:arm!important;align-self:center;justify-content:flex-start}
+html body.duz593 #panel[data-k02="inv"] #pBody>.bar14{grid-area:bar!important;align-self:center;justify-content:flex-end;display:flex}
+html body.duz593 #panel[data-k02="inv"] #pBody .inv5>.dollw{grid-area:doll!important}
+html body.duz593 #panel[data-k02="inv"] #pBody .inv5>.bagw{grid-area:bag!important}
+html body.duz593 #panel[data-k02="inv"] #pBody .inv5>.tipw{grid-area:tip!important;position:relative!important;top:auto!important}
+html body.duz593 #panel[data-k02="inv"] #pBody .inv5>:is(.dollw,.bagw,.tipw){min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html body.duz593 #panel[data-k02="inv"] #pBody>*:not(.inv5):not(.sr120):not(.arm15):not(.bar14){grid-column:1/-1}
+html body.duz593 #panel[data-k02="inv"] #pBody .inv5 .bag5{grid-template-columns:repeat(auto-fill,minmax(calc(44px / var(--pz,1)),1fr))!important}
+html body.duz593 #panel[data-k02="inv"] #pBody .inv5 .bag5>.ic5{width:auto!important;height:auto!important;aspect-ratio:1}
+html body.duz593 #panel[data-k02="inv"] #pBody>.bar14 .ib14{width:var(--t593)!important;height:var(--t593)!important}
+html body.duz593 #panel[data-k02="inv"] #pBody>.arm15 .btn{min-height:var(--t593)!important;min-width:calc(38px / var(--pz,1))!important}
+html body.duz593 #panel[data-k02="inv"] #pBody .inv5 .bt5 .tab{min-height:var(--t593)!important}
+/* Açıklama yazıları dokunmatikte gizli: bilgi ayrıntı panelinde zaten var. */
+@media (pointer:coarse){html body.duz593 #panel[data-k02="inv"] #pBody :is(.ihint,.xflt>small){display:none!important}}
+html body.duz593 #panel[data-k02="inv"] .x593{display:none}
+
+/* 3 · Kısa yatay ekran (telefon): bebek | çanta tam genişlik, ayrıntı seçilince sağdan katman. */
+@media (orientation:landscape) and (max-height:540px){
+ html body.duz593 #panel[data-k02="inv"] #pBody{--c1:clamp(150px,22%,190px);grid-template-columns:var(--c1) minmax(0,1fr) auto!important;grid-template-areas:"srch arm bar" "doll bag bag";position:relative}
+ html body.duz593 #panel[data-k02="inv"] #pBody>.arm15{overflow-x:auto;flex-wrap:nowrap}
+ html body.duz593 #panel[data-k02="inv"] #pBody .inv5>.tipw{grid-area:auto!important;position:absolute!important;top:var(--g593)!important;right:var(--g593);bottom:var(--g593);width:min(320px,44%);z-index:5;
+  max-height:none!important;background:#14110fF2;border:1px solid #5d4c38;border-radius:4px;box-shadow:-10px 0 28px #000b;animation:in593 .16s ease-out}
+ html body.duz593 #panel[data-k02="inv"] #pBody .inv5>.tipw:has(.tip0){display:none!important}
+ html body.duz593 #panel[data-k02="inv"] .x593{display:grid;place-items:center;position:sticky;top:0;margin-left:auto;width:var(--t593);height:var(--t593);z-index:2;background:transparent;border:0;color:#d8c4a2;font:600 20px/1 system-ui,sans-serif}
+}
+/* 4 · Dikey (iPad dikey, ileride telefon dikey): tek sütun, ayrıntı alttan sayfa. */
+@media (orientation:portrait){
+ html body.duz593 #panel[data-k02="inv"] #pBody{display:block!important;overflow:auto!important}
+ html body.duz593 #panel[data-k02="inv"] #pBody>:is(.sr120,.arm15,.bar14){margin-bottom:var(--g593)!important}
+ html body.duz593 #panel[data-k02="inv"] #pBody>.inv5{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important;gap:var(--g593)}
+ html body.duz593 #panel[data-k02="inv"] #pBody .inv5>:is(.dollw,.bagw,.tipw,*){grid-area:auto!important;grid-column:1!important;max-height:none!important;overflow:visible!important}
+ html body.duz593 #panel[data-k02="inv"] #pBody .inv5>.tipw{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;max-height:56dvh!important;overflow:auto!important;z-index:30;
+  background:#14110fF5;border-top:1px solid #6a573f;border-radius:10px 10px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -12px 30px #000c;animation:up593 .18s ease-out}
+ html body.duz593 #panel[data-k02="inv"] #pBody .inv5>.tipw:has(.tip0){display:none!important}
+ html body.duz593 #panel[data-k02="inv"] .x593{display:grid;place-items:center;position:sticky;top:0;margin-left:auto;width:var(--t593);height:var(--t593);z-index:2;background:transparent;border:0;color:#d8c4a2;font:600 20px/1 system-ui,sans-serif}
+}
+@keyframes in593{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes up593{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* 5 · Ayarlar: arama üstte, kategori şeridi yapışık, geliştirici bağlantıları en altta; etiket–denetim yakın, düğmeler metne göre. */
+html body.duz593 #panel #pBody[data-settings537]{display:flex!important;flex-direction:column!important;align-items:stretch}
+html body.duz593 #panel #pBody[data-settings537]>*{flex:none!important}
+html body.duz593 #panel #pBody[data-settings537]>.sq26{order:-2}
+html body.duz593 #panel #pBody[data-settings537]>.tabs15{order:-1;position:sticky;top:0;z-index:3;background:#151210;padding-block:calc(4px / var(--pz,1));display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap!important;overflow-x:auto!important;width:100%;max-width:calc(780px / var(--pz,1));margin-inline:auto!important;box-sizing:border-box;scrollbar-width:none}
+html body.duz593 #panel #pBody[data-settings537]>.tabs15 .tab{min-height:var(--t593)!important;flex:0 0 auto!important;width:auto!important;white-space:nowrap!important;padding-inline:calc(14px / var(--pz,1))!important}
+html body.duz593 #panel #pBody[data-settings537]>div:first-child:not([class]){order:90;opacity:.72;margin-top:calc(16px / var(--pz,1));padding-top:var(--g593);border-top:1px solid #3d3731}
+html body.duz593 #panel #pBody[data-settings537]>div:first-child:not([class])>button{min-height:var(--t593);padding-inline:calc(10px / var(--pz,1))}
+html body.duz593 #panel #pBody[data-settings537]>:is(.clw,.sub,.sq26,.li){width:100%;max-width:calc(780px / var(--pz,1));margin-inline:auto!important;box-sizing:border-box}
+html body.duz593 #panel #pBody[data-settings537] .clw.n26{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:calc(16px / var(--pz,1));row-gap:calc(4px / var(--pz,1));align-items:center;padding-block:calc(10px / var(--pz,1))!important;height:auto!important;max-height:none!important;overflow:visible!important}
+html body.duz593 #panel #pBody[data-settings537] .clw.n26>*:not(.lb26):not(.bg26){grid-column:1/-1}
+html body.duz593 #panel #pBody[data-settings537] .clw.n26>.lb26{position:static!important;display:block;height:auto!important;font:600 calc(13.5px / var(--pz,1))/1.3 system-ui,sans-serif!important;color:#e6dac6;white-space:normal}
+html body.duz593 #panel #pBody[data-settings537] .clw.n26>.bg26{position:static!important;display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:calc(4px / var(--pz,1));height:auto!important}
+html body.duz593 #panel #pBody[data-settings537] .clw.n26>.bg26>.btn{width:auto!important;min-width:var(--t593)!important;min-height:var(--t593)!important;padding:0 calc(12px / var(--pz,1))!important;white-space:nowrap}
+html body.duz593 #panel #pBody[data-settings537] .clw.n26>small{font:500 calc(12px / var(--pz,1))/1.4 system-ui,sans-serif!important;color:#a7a096;height:auto!important}
+html body.duz593 #panel #pBody[data-settings537] .sub{margin-top:calc(16px / var(--pz,1))!important;color:#b89b6a;letter-spacing:.08em;text-transform:uppercase;font-size:calc(11.5px / var(--pz,1))}
+/* Geniş ekranda şerit yatay kalır, içerik 780 px sütunda ortalanır (ray denendi: 2. turda satırları ezdi). */
+
+/* 6 · HUD üst kümesi: küçük bilgi düğmesine 44 px dokunma alanı; sosyal rozet sabit kayma yerine minimap'e bağlı (JS). */
+html body.duz593 #hud #info::after{content:"";position:absolute;inset:calc(-12px / var(--pz,1))}
+html body.duz593 #kmBrorestBadge{transform:none!important}
+
+/* Cephanelik: tek giriş; açılan yuvalar aramadan ve toplu işlemlerden ayrı. */
+html body #panel[data-k02="inv"] #pBody>.arm15{
+ --a15:calc(1px / var(--pz,1));position:relative;min-width:0;overflow:visible!important;touch-action:manipulation!important}
+html body #panel[data-k02="inv"] #pBody>.arm15.armOpen15{z-index:12}
+html body #panel #pBody .arm15 #arm15toggle{
+ width:min(100%,calc(132 * var(--a15)));min-width:0!important;display:flex;justify-content:space-between;align-items:center;gap:calc(5 * var(--a15));white-space:nowrap}
+#panel #arm15toggle>span:first-child{overflow:hidden;text-overflow:ellipsis}
+#panel #arm15toggle[aria-expanded="true"]{border-color:#d7aa67;background:#35291c}
+#panel #arm15toggle[aria-expanded="true"]>span:last-child{transform:rotate(180deg)}
+html body #panel #pBody .arm15 #arm15pop{
+ display:grid;gap:calc(8 * var(--a15));position:absolute;top:calc(100% + 6 * var(--a15));left:0;
+ width:min(calc(284 * var(--a15)),calc((100vw - 24px) / var(--pz,1)));box-sizing:border-box;
+ max-height:calc((100vh - 108px) / var(--pz,1));max-height:calc((100dvh - 108px) / var(--pz,1));overflow:auto;
+ padding:calc(9 * var(--a15));border:1px solid #8d6d47;border-radius:7px;
+ background:linear-gradient(#29211a,#161310);color:#efd9b5;box-shadow:0 8px 24px #000b;overscroll-behavior:contain;z-index:2}
+html body #panel #pBody .arm15 #arm15pop[hidden]{display:none!important}
+#panel #arm15hint{margin:0;font:600 calc(12 * var(--a15))/1.3 system-ui,sans-serif;color:#e3cba1}
+#panel #arm15pop :is(.arm15slots,.arm15actions){display:grid;gap:calc(4 * var(--a15))}
+#panel #arm15pop .arm15slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+#panel #arm15pop .arm15actions{grid-template-columns:1fr 1fr}
+html body #panel #pBody .arm15 :is(#arm15toggle,#arm15pop .btn){
+ min-height:calc(44 * var(--a15))!important;min-width:0!important;
+ padding:calc(4 * var(--a15)) calc(7 * var(--a15))!important;font:650 calc(12 * var(--a15))/1.16 system-ui,sans-serif!important}
+html body #panel #pBody #arm15pop .arm15slots .btn{padding-inline:calc(2 * var(--a15))!important}
+#panel #arm15pop .arm15slots .btn :is(b,small){display:block}
+#panel #arm15pop .arm15slots small{font:500 calc(10 * var(--a15))/1.2 system-ui,sans-serif;color:#c5b59a}
+#panel #arm15pop .arm15slots .on small{color:#c6e9cb}
+html body #panel #pBody .arm15 .btn.dot15::after{
+ inset:calc(3 * var(--a15)) calc(3 * var(--a15)) auto auto!important;
+ width:calc(6 * var(--a15));height:calc(6 * var(--a15))}
+#panel .arm15 .btn:focus-visible{outline:2px solid #ffda96;outline-offset:-2px}

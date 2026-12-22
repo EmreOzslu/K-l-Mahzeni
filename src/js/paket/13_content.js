@@ -2,7 +2,11 @@
 PERSIST.push('runes','town','qd','ach','stt','cos','kuyuBest','lbid','seenAct','kuyuMax');
 function X0(){P.runes=P.runes||{};P.town=P.town||{dem:0,sim:0,kis:0,haz:0};P.stt=P.stt||{};P.ach=P.ach||{};P.cos=P.cos||{title:'',glow:0,trail:0,tint:0,un:{}};P.cos.un=P.cos.un||{};P.seenAct=P.seenAct||{};P.kuyuBest=P.kuyuBest||{};if(!P.lbid)P.lbid=Math.random().toString(36).slice(2,8);}
 function stat(k,n){X0();P.stt[k]=(P.stt[k]||0)+(n||1);}
-const XTICK=[];{const _mU=mUpdate;mUpdate=function(dt){_mU(dt);if(MODE!=='play'||!P)return;X0();for(const f of XTICK)try{f(dt);}catch(e){console.error(e);}};}
+const XTICK=[];{const _mU=mUpdate;mUpdate=function(dt){_mU(dt);if(MODE!=='play'||!P)return;X0();for(const f of XTICK)try{f(dt);}catch(e){xtickErr13(f,e);}};}
+/* Optimizasyon: her karede hata atan bir kare işi konsolu saniyede 60 yığın izleriyle dolduruyordu (Android WebView'da kare başına ms'ler).
+   İlk hata aynen yazılır; aynı işin sonraki hataları sayılır ve 10 sn'de bir özet geçilir. Oyun akışı değişmez. */
+function xtickErr13(f,e){const n=(f.err13=(f.err13||0)+1),now=performance.now();if(n===1){f.errT13=now;console.error(e);return;}
+ if(now-f.errT13>=10000){f.errT13=now;console.error('XTICK işi '+n+' kez hata verdi:',e);}}
 const XSTAT=[];{const _uS=uStats;uStats=function(add){_uS(add);if(!P)return;X0();for(const f of XSTAT)try{f(add);}catch(e){}};}
 function guestNet(){return NET.on&&!NET.host;}
 function inDungeon(){return Z&&Z.kind==='dungeon';}
@@ -19,7 +23,8 @@ XTICK.push(dt=>{if(DLG.on){DLG.t-=dt;if(DLG.t<=0)dlgNext();}});
 function townStation(key,x,y,col,title,sub,act){const z=TOWN;const M=propMats();const p=freeSpot(z,x,y);const g=new THREE.Group();g.position.set(p.x,0,p.z);
  mesh(new THREE.CylinderGeometry(.32,.5,1.9,6),M.stoneD,g,0,.95,0);const cr=mesh(RG.oct,mkMat(col,{e:col,ei:1.6,nomap:1}),g,0,2.25,0,.26,.4,.26);z.anim.push({t:'spin',o:cr});
  const rn=new THREE.Mesh(FXG.plane,M.rune.clone());rn.material.color.setHex(col);rn.material.opacity=.5;rn.rotation.x=-Math.PI/2;rn.position.y=.04;rn.scale.setScalar(2.2);g.add(rn);z.anim.push({t:'rot',o:rn});z.group.add(g);
- z.lights.push({x:p.x,y:2.2,z:p.z,c:col,i:1.2,r:5});z.inter.push({kind:'xs_'+key,x:p.x,z:p.z,r:2,label:title,act});z.labels.push({x:p.x,y:2.9,z:p.z,t:title,sub});}
+ const stationLight={x:p.x,y:2.2,z:p.z,c:col,i:1.2,r:5},stationLabel={x:p.x,y:2.9,z:p.z,t:title,sub};
+ z.lights.push(stationLight);z.inter.push({kind:'xs_'+key,x:p.x,z:p.z,r:2,label:title,act,stationVisual:g,stationLight,stationLabel});z.labels.push(stationLabel);}
 
 /* ===================== 1) BÖLGE KİMLİĞİ ===================== */
 const ACTRULE=[
@@ -140,14 +145,16 @@ const EV={
    say('Kayıp Maceracı',[pick(['Sağ ol, yabancı. Aşağıda daha kötüleri var.','Kurtardın beni! Al, bunu bulmuştum.','Kül her şeyi yutar... ama seni değil, belli.'])],'#9fe07a');sfx('unlock');stat('rescues');qProg('rescue',1);
    gainXp(Math.round(40*(1+Z.alvl*1.2)));dropGold(Math.round(R(40,80)*(1+Z.alvl*.5)),x,y+1);after(.3,()=>dropItem(makeGear(Z.alvl+1,Math.max(2,rollRarity(1.2))),x+.8,y+.8));if(chance(.4))after(.5,()=>dropCur(rollCurrency(),x-.8,y+.8));save();}});},
  pact(z,x,y){const g=new THREE.Group();g.position.set(x,0,y);mesh(RG.box,propMats().stoneD,g,0,.5,0,1.2,1,.8);const f=mesh(RG.sph,mkMat(0x8a0a2a,{e:0xff1040,ei:1.6,nomap:1}),g,0,1.3,0,.25,.25,.25);z.anim.push({t:'spin',o:f});z.group.add(g);z.lights.push({x,y:1.4,z:y,c:0xff1040,i:1.4,r:5});
-  z.inter.push({kind:'shrine',x,z:y,r:1.8,label:'Şeytan Sunağı',g,act:function(){pactOpen(this);}});}};
+  z.inter.push({kind:'shrine',pactAltar13:true,x,z:y,r:1.8,label:'Şeytan Sunağı',g,act:function(){pactOpen(this);}});}};
 XTICK.push(dt=>{if(!inDungeon()||guestNet())return;for(const e of Z.enemies){if(!e.gob||e.dead)continue;e.gob-=dt;const dx=e.x-P.x,dz=e.z-P.z,d=Math.hypot(dx,dz)||1;
   if(d<11){const sp=(d<5?5.2:3.6)*dt;moveEnt(e,dx/d*sp,dz/d*sp,e.r||.4);e.face=Math.atan2(dx,dz);if(chance(dt*6))dropGold(2,e.x,e.z);}
   if(e.gob<=0){flashFx(e.x,1,e.z,0xffd040,2,.3);sfx('portal');msg('Goblin kaçtı!');e.dead=3.9;e.hp=0;if(e.rig)e.rig.root.visible=false;}}});
 function xOnKill(e){if(e.gobLoot&&inDungeon()){for(let i=0;i<10;i++)after(i*.05,()=>dropGold(Math.round(R(15,35)*(1+Z.alvl*.4)),e.x+R(-1.2,1.2),e.z+R(-1.2,1.2)));for(let i=0;i<3;i++)after(.2+i*.15,()=>dropItem(makeGear(Z.alvl+1,Math.max(2,rollRarity(1.5))),e.x+R(-1,1),e.z+R(-1,1)));after(.6,()=>dropCur(rollCurrency(),e.x,e.z));sfx('coins');banner('Goblin yakalandı','Ganimet yağmuru!');stat('goblins');}}
 const PACTS=[{n:'Kan Anlaşması',d:'Bu katta %60 daha fazla hasar; canın %30 daha az.',st:{allMore:60,lifeP:-30}},{n:'Açgözlü Anlaşma',d:'Bu katta 2 kat ganimet; düşmanlar %60 daha güçlü.',loot:2,emul:1.6},{n:'Hız Anlaşması',d:'Bu katta %40 hız ve saldırı hızı; dirençlerin -%30.',st:{move:40,aspd:40,cspd:40,allRes:-30}},{n:'Kader Anlaşması',d:'Bu katta kritik şansı +%15; her darbe sana %50 fazla vurur.',st:{crit:15},hurt:1.5}];
 let PACT=null;
-function pactOpen(it){const opts=[...PACTS].sort(()=>Math.random()-.5).slice(0,2);let o=$('#rcO');if(!o){o=document.createElement('div');o.id='rcO';document.body.appendChild(o);}o.classList.remove('hide');
+function pactOpen(it){if(it.used)return;
+// Read the same offer again after declining; roll only for a new altar.
+ const opts=it.pactOffers13??=([...PACTS].sort(()=>Math.random()-.5).slice(0,2));let o=$('#rcO');if(!o){o=document.createElement('div');o.id='rcO';document.body.appendChild(o);}o.classList.remove('hide');
  o.innerHTML=`<div class="rcw" style="border-color:#ff1040aa;box-shadow:0 0 30px #ff104044"><small style="color:#ff5a7a">ŞEYTAN SUNAĞI</small><h3>Bir anlaşma seç — ya da yürü git</h3><div class="xpc">${opts.map((p,i)=>`<button class="btn" data-pc="${i}"><b>${p.n}</b><small>${p.d}</small></button>`).join('')}</div><button class="btn sm" data-pc="x">Reddet</button></div>`;
  o.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{o.classList.add('hide');if(b.dataset.pc==='x')return;const p=opts[+b.dataset.pc];it.used=true;PACT={z:Z,...p};if(p.emul)for(const e of Z.enemies)if(!e.dead){e.dmg*=p.emul;e.max*=p.emul;e.hp*=p.emul;}calcStats();sfx('myth');flashFx(P.x,1,P.z,0xff1040,3,.4);banner(p.n,'Anlaşma bu kat boyunca geçerli');stat('pacts');});}
 XSTAT.push(add=>{if(PACT&&PACT.z===Z&&PACT.st)for(const k in PACT.st)add(k,PACT.st[k]);});
@@ -208,8 +215,22 @@ function achCheck(){X0();for(const a of ACHS){if(P.ach[a[0]])continue;let ok=fal
   const el=document.createElement('div');el.className='achT';el.innerHTML=`<small>BAŞARIM</small><b>${esc(a[1])}</b><span>${esc(a[2])}</span><i>Ödül: ${Object.entries(rw).map(([k,v])=>k==='title'?'Unvan "'+v+'"':k==='cloak'?'Pelerin rengi':k==='glow'?'Silah parıltısı: '+COS.glow[v]:k==='trail'?'Ayak izi: '+COS.trail[v]:'Zırh rengi: '+COS.tint[v]).join(', ')}</i>`;document.body.appendChild(el);setTimeout(()=>el.remove(),5200);sfx('myth');save();}}
 let ACHT=0;XTICK.push(dt=>{ACHT-=dt;if(ACHT<=0){ACHT=2;achCheck();qEnsure();}});
 {const _di=dropItem;dropItem=function(it,x,z){if(it&&it.rar===5)stat('mythic');return _di(it,x,z);};}
-XP.board={t:'Görev Panosu',tabs:[['q','Günlük Görevler'],['a','Başarımlar']],html(){X0();qEnsure();if((PTAB||'q')==='q')return `<div class="xq"><p class="xnote">Her gün yenilenir. Ödül: altın, tecrübe ve iki para birimi.</p>${P.qd.L.map(q=>`<div class="xqi${q.done?' done':''}"><b>${esc(q.n.replace('{x}',q.x))}</b><div class="xqb"><i style="width:${Math.round(q.p/q.x*100)}%"></i></div><span>${q.done?'✔ Tamamlandı':q.p+' / '+q.x}</span></div>`).join('')}</div>`;
- const n=ACHS.filter(a=>P.ach[a[0]]).length;return `<div class="xa"><p class="xnote">${n} / ${ACHS.length} başarım · ödüller Gardırop'ta</p>${ACHS.map(a=>{const ok=P.ach[a[0]];return `<div class="xai${ok?' ok':''}"><i>${ok?'★':'☆'}</i><b>${esc(a[1])}</b><small>${esc(a[2])}</small></div>`;}).join('')}</div>`;}};
+/* Görev Panosu: hedef ve ilerleme ilk bakışta; ödülün işleyişi isteğe bağlı. */
+function dailyQuestBoard13(){
+ const en={kill:'Defeat {x} enemies',elite:'Defeat {x} rare or elite enemies',floor:'Descend {x} floors',chest:'Open {x} floor guardian chests',cast:'Use {x} skills',rescue:'Rescue {x} lost adventurers',kuyu:'Descend {x} depths in the Ash Well'};
+ const done=T16('Tamamlandı','Completed');
+ const rows=P.qd.L.map((q,i)=>{
+  const title=esc(T16(q.n,QPOOL.some(x=>x.k===q.k&&x.n===q.n)?(en[q.k]||q.n):q.n).replace('{x}',q.x));
+  const id='quest13-title-'+i,max=Number(q.x),progress=Number(q.p),count=progress+' / '+max;
+  return `<div class="xqi${q.done?' done':''}"><b id="${id}">${title}</b><span class="quest13count" aria-hidden="true">${q.done?done:count}</span><div class="xqb" role="progressbar" aria-labelledby="${id}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${progress}" aria-valuetext="${q.done?done+' · ':''}${count}"><i style="width:${Math.round(progress/max*100)}%"></i></div></div>`;
+ }).join('');
+ return `<div class="xq quest13"><section class="quest13list" aria-label="${T16('Günlük görevler','Daily quests')}">${rows}</section><div class="quest13info"><button type="button" aria-expanded="false" aria-controls="quest13-rules">${T16('Ödüller ve yenilenme','Rewards and reset')}</button><p class="xnote" id="quest13-rules" hidden>${T16('Görevler her gün yenilenir. Tamamlayınca altın ve tecrübe otomatik eklenir; iki para birimi yere düşer.','Quests reset daily. When you finish one, gold and experience are added automatically; two currency items drop at your feet.')}</p></div></div>`;
+}
+XP.board={t:'Görev Panosu',get tabs(){return [['q',T16('Günlük Görevler','Daily Quests')],['a',T16('Başarımlar','Achievements')]];},html(){X0();qEnsure();if((PTAB||'q')==='q')return dailyQuestBoard13();
+ const n=ACHS.filter(a=>P.ach[a[0]]).length;return `<div class="xa"><p class="xnote">${n} / ${ACHS.length} başarım · ödüller Gardırop'ta</p>${ACHS.map(a=>{const ok=P.ach[a[0]];return `<div class="xai${ok?' ok':''}"><i>${ok?'★':'☆'}</i><b>${esc(a[1])}</b><small>${esc(a[2])}</small></div>`;}).join('')}</div>`;},
+ bind(body){const b=body.querySelector('.quest13info button'),note=body.querySelector('#quest13-rules');if(!b||!note)return;
+  b.onclick=()=>{note.hidden=!note.hidden;b.setAttribute('aria-expanded',String(!note.hidden));};
+ }};
 
 /* ===================== 10) KOZMETİK / GARDIROP ===================== */
 function cosUn(k,v){return v===0||P.cos.un[k+':'+v];}
@@ -237,4 +258,4 @@ townStation('ward',34,31,0xb070ff,'Gardırop','Kozmetik · unvan',()=>openX('war
 
 window.__x={enterKuyu,openX,EV,say,makeUnique,BFX,runeSet,achCheck,qEnsure,get Z(){return Z},get P(){return P},spawnEnemy,bossMech,skillInst,PACTS,pactOpen,netRevived};
 
-{const _pd=playerDie;playerDie=function(){_pd();try{const b=$('#bCk');if(b)b.classList.toggle('hide',!!(Z&&Z.kuyu));}catch(e){}};}
+{const _pd=playerDie;playerDie=function(){_pd();try{const b=$('#bCk');if(b&&Z?.kuyu)b.classList.add('hide');}catch(e){}};}

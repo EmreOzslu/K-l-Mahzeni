@@ -48,6 +48,7 @@ async def run(p, port, name, w, h, mob):
     await pg.wait_for_timeout(1500)
     await pg.wait_for_selector('#cName', state='visible', timeout=120000); await pg.fill('#cName', 'QA')
     await pg.evaluate("()=>document.querySelector('#cGo').click()")
+    await pg.locator('#shipIntro176 .shipSkip176').click(timeout=60000)
     await pg.wait_for_timeout(5000)
     await ev(clean)
     os.makedirs(OUT, exist_ok=True)

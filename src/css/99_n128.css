@@ -1,6 +1,8 @@
 /* V7-18 · ilk adım hapı + yeni oyuncu kasabasında kalabalığı gizle */
-#ilk128{position:fixed;left:50%;top:calc(var(--st,0px) + 6px);transform:translateX(-50%);z-index:30;display:none;align-items:center;padding:3px 12px;background:#171412;border:1px solid var(--brs1,#B89B6A);border-radius:3px;pointer-events:none;white-space:nowrap;max-width:50vw;overflow:hidden;text-overflow:ellipsis}
-#ilk128.on{display:flex}
-#ilk128 b{font:700 13px var(--ft76,'KMCinzel'),serif;color:var(--brs2,#D4BA8A);letter-spacing:.04em}
-body.ilk128 #gl14,body.ilk128 #xqt,body.ilk128 #xhud .xtut,body.ilk128 #tut25{display:none!important}
+
+
+
+
 #labels .lbl.h128{opacity:0!important}
+/* V7-35: ilk adim ipucu seridi (#ilk128) kaldirildi; ayni konuyu anlatan eski ipuclari gizli kalir */
+body.ilk128 #gl14,body.ilk128 #xqt,body.ilk128 #xhud .xtut,body.ilk128 #tut25{display:none!important}

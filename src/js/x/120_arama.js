@@ -8,12 +8,13 @@ const SR120={it:[],q:{},min:5}
 function srNorm120(s){return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/â/g,'a').replace(/î/g,'i')}
 function srKey120(){return (PANEL||'')+':'+(PANEL==='npc'?NPCK||'':PANEL==='x'?XK||'':'')+':'+(PTAB||'')}
 function srText120(it){if(!it)return''
- const a=[it.name,it.base,it.kind,it.desc]
+ const hidden=it.kind==='gear'&&it.unid;
+ const a=hidden?[it.base,it.kind]:[it.name,it.base,it.kind,it.desc]
 try{if(it.slot&&typeof SLN!=='undefined')a.push(SLN[it.slot],it.slot)
 if(it.rar!=null&&typeof RARN!=='undefined')a.push(RARN[it.rar])
 if(it.kind==='gear'&&!it.unid)for(const m of it.mods||[])a.push(modText(m.k,m.v))
 if(it.unid)a.push('tanımsız','unidentified')
-if(it.asp&&typeof ASP!=='undefined'&&ASP[it.asp.k])a.push(ASP[it.asp.k].n)
+if(!hidden&&it.asp&&typeof ASP!=='undefined'&&ASP[it.asp.k])a.push(ASP[it.asp.k].n)
 if(it.k&&typeof CURR!=='undefined'&&CURR[it.k])a.push(CURR[it.k].n)
 if(it.k&&typeof MATS!=='undefined'&&MATS[it.k])a.push(MATS[it.k].n)}catch(e){}return srNorm120(a.filter(Boolean).join(' '))}
 /* hücreleri işaretle */
@@ -21,7 +22,7 @@ if(it.k&&typeof MATS!=='undefined'&&MATS[it.k])a.push(MATS[it.k].n)}catch(e){}re
 cellHTML=function(it,attr,sel){if(it&&SR120.it.length<4000){SR120.it.push(it)
 attr=(attr||'')+` data-sr120="${SR120.it.length-1}"`}return _c.call(this,it,attr,sel)}}
 function srHTML120(q){const en=typeof LANG12!=='undefined'&&LANG12==='en'
-return `<div class="sr120"><input type="search" data-sr120q="1" value="${esc(q||'')}" placeholder="${en?'Search: name, type, mod… (e.g. ring, fire)':'Ara: ad, tür, özellik… (örn. yüzük, ateş)'}" aria-label="${en?'Search items':'Eşya ara'}" maxlength="30" enterkeyhint="search"><b class="sr120n"></b><button type="button" class="sr120x" aria-label="${en?'Clear':'Temizle'}">✕</button></div>`}
+return `<div class="sr120"><input type="search" data-sr120q="1" value="${esc(q||'')}" placeholder="${PANEL==='inv'?(en?'Search items…':'Eşya ara…'):(en?'Search: name, type, mod… (e.g. ring, fire)':'Ara: ad, tür, özellik… (örn. yüzük, ateş)')}" aria-label="${en?'Search items':'Eşya ara'}" maxlength="30" enterkeyhint="search"><b class="sr120n"></b><button type="button" class="sr120x" aria-label="${en?'Clear':'Temizle'}">✕</button></div>`}
 function srApply120(){const B=$('#pBody')
 if(!B)return
  const q=srNorm120(SR120.q[srKey120()]||'').trim(),box=B.querySelector('.sr120')

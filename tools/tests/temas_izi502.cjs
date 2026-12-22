@@ -1,0 +1,37 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const source=process.argv[2]||path.join(__dirname,'../../src/js/x/502_kilic_ejder_temasi.js');
+const out=[];let hit;
+const enemy={x:2,z:3,r:.48,d:{sc:1.2},hp:41,ail:{}};
+const sword={key:'s_kilic',pk:{fire:41}},breath={key:'c_ejder',pk:{fire:41}};
+const player={cls:'sovalye',face:.2,hp:57};
+const optsSword={cue262:true,arrow281:'sword',kb:3,fx:2,fz:1},optsBreath={cue262:true,kb:3,noLuck:false,fx:2,fz:1};
+const ctx={MODE:'play',Z:{kind:'dungeon'},P:player,NET:{},FX13:{on:true},SET:{},KOR182:{reduce:{matches:false}},
+ PA:{n:1200,alive:1,emit(...args){out.push(args);}},LOW:false,Math:Object.create(Math),
+ ON:{add(k,cb,p,id){assert.equal(k,'hit');assert.equal(id,'temas502');hit=cb;}}};
+ctx.Math.random=()=>{throw Error('Gameplay RNG touched')};
+vm.runInNewContext(fs.readFileSync(source,'utf8'),ctx);
+const old=JSON.stringify([enemy,sword,player,optsSword]);
+hit(enemy,sword,0,false,optsSword);
+hit(enemy,sword,25,false,{...optsSword,arrow281:'bolt'});
+hit(enemy,sword,25,false,{...optsSword,cue262:false});assert.equal(out.length,0);
+hit(enemy,sword,25,false,optsSword);
+assert.equal(JSON.stringify([enemy,sword,player,optsSword]),old);
+assert.equal(out.length,8);
+assert(out.some(x=>x[4]<0)&&out.some(x=>x[4]>0)&&out.some(x=>x[3]<0)&&out.some(x=>x[3]>0));
+assert(out.every(x=>x[9]===1.9));
+out.length=0;
+hit({...enemy},sword,25,false,optsSword);assert.equal(out.length,0);
+player.cls='cadi';
+hit(enemy,breath,25,false,{...optsBreath,noLuck:undefined});
+hit(enemy,breath,25,false,{...optsBreath,arrow281:'sword'});assert.equal(out.length,0);
+hit(enemy,breath,25,false,optsBreath);assert.equal(out.length,7);assert(out.every(x=>x[4]>=2.35&&x[9]===7.2));
+out.length=0;
+ctx.LOW=true;hit(enemy,{...breath},25,false,optsBreath);assert.equal(out.length,4);
+out.length=0;
+const attempt=()=>hit(enemy,{...breath},25,false,optsBreath);
+ctx.PA.alive=800;attempt();assert.equal(out.length,0);ctx.PA.alive=1;
+ctx.KOR182.reduce.matches=true;attempt();assert.equal(out.length,0);ctx.KOR182.reduce.matches=false;
+ctx.SET.nf12=true;attempt();assert.equal(out.length,0);ctx.SET.nf12=false;
+ctx.FX13.on=false;attempt();assert.equal(out.length,0);ctx.FX13.on=true;
+ctx.NET.cosm=true;attempt();assert.equal(out.length,0);
+console.log('PASS 502: sword X & breath crown, direct hit only, once per cast, no writes/RNG, LOW + accessibility/budget gates');

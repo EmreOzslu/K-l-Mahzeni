@@ -4,18 +4,18 @@
    2) Sağ üst bölge satırı (#ml17): tasarımdaki gibi "Kademe" ayrı pirinç rozet; bölge/DP ince yazı; dikeyde rekor kuyruğu gizli (üç nokta kalmasın).
    Renkler tasarım sistemi: primary #A8916A (eskimiş pirinç), outline-variant #3D3731, surface-container-low #171412. */
 body.mob.port #bb{top:calc(var(--st,0px) + 58px)!important}
-body.mob.port #buffs{top:calc(var(--st,0px) + 58px)!important}
-body.mob.port.bb01 #buffs{top:calc(var(--st,0px) + 104px)!important}
-body.mob.land #buffs{top:calc(var(--st,0px) + 40px)!important}
-body.mob.land.bb01 #buffs{top:calc(var(--st,0px) + 86px)!important}
+
+
+
+
 #ml17 .k17{display:inline-block;font:600 10px/1 Cinzel,serif;letter-spacing:.06em;color:#c9ae7c;padding:3px 6px 2px;margin-left:3px;border:1px solid rgba(61,55,49,.9);border-radius:2px;background:rgba(23,20,18,.8);text-shadow:none;vertical-align:1px}
 #ml17 .z17{color:#d2cabd}
-body.mob #ml17{opacity:.9}
-body.mob #ml17 .k17{font-size:9px;padding:2px 5px 1px}
-body.mob #ml17 .r18{display:none}
+
+
+
 /* dikey: harita halkası (sağ üst ~98 px) ile sayaçlar arasında yalnız kademe rozeti; bölge/kat zaten karakter levhasında */
-body.mob.port #ml17{right:calc(var(--sr,0px) + 104px)!important;left:auto!important;max-width:min(84px,calc(100vw - 318px))!important;overflow:hidden!important;text-overflow:ellipsis}
-body.mob.port #ml17 .z17,body.mob.port #ml17>i{display:none}
+
+
 /* 3) dinlenen kumanda izi (tasarım: sol altta soluk halka + düğme): dokunmatikte, kumanda görünmüyorken; dokununca gerçek kumanda çıkar */
 body.mob.tch68:not(.joy01):not(.pan14) #touch::before{content:"";position:fixed;width:72px;height:72px;border-radius:50%;pointer-events:none;
  left:calc(var(--sl,0px) + 18px);bottom:calc(var(--sb,0px) + 18px);border:1px solid rgba(61,55,49,.75);opacity:.55;

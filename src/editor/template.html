@@ -9,13 +9,35 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../icon-192.png" type="image/png"><link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Alegreya+Sans:wght@500;700&display=swap" rel="stylesheet">
-<title>Kül Mahzeni · Varlık Atölyesi</title>
+<title>Ashbelow · Varlık Atölyesi</title>
 <!-- Bu dosya tools/build.py tarafından üretilir (src/editor + src/js/x/*_varlik.js + *_atolye.js + src/css/*_atolye.css); elle düzenleme. -->
 <style>html,body{margin:0;height:100%;background:#15110e}
-/*CSS*/</style>
+/*CSS*/
+body > #at-ref-link{position:fixed;z-index:9001;top:calc(7px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
+#at-ref-link{display:flex;gap:5px;flex:none}
+.at-reference{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px;padding:6px 10px;white-space:nowrap;border:1px solid #709991;border-radius:9px;background:#233d38;color:#e0fff5;font-weight:700;text-decoration:none;touch-action:manipulation}
+.at-reference:focus-visible{outline:2px solid #c9fff2;outline-offset:2px}
+@media(max-width:760px){#at73 .at-top .at-reference{font-size:13px;padding-inline:7px}}
+</style>
 </head>
 <body>
 <script>/*THREE*/</script>
 <script>/*JS*/</script>
+<div id="at-ref-link"><a class="at-reference" href="ashengine.html" target="_top">AshEngine</a> <a class="at-reference" href="referans.html">Referans / Not</a> <a class="at-reference" href="poz.html">3B Poz</a> <a class="at-reference" href="mocap.html">Mocap</a> <a class="at-reference" href="hiz.html">Üretim Masası</a></div>
+<script>
+{
+ const link=document.getElementById('at-ref-link');
+ const intoToolbar=()=>{
+  const bar=document.querySelector('#at73 .at-top');
+  if(!bar)return false;
+  if(link.parentNode!==bar)bar.prepend(link);
+  return true;
+ };
+ if(!intoToolbar()){
+  const waiting=new MutationObserver(()=>{if(intoToolbar())waiting.disconnect();});
+  waiting.observe(document.body,{childList:true,subtree:true});
+ }
+}
+</script>
 </body>
 </html>

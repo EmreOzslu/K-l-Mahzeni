@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16171a">
+<title>NPC Hareket Provası · Kül Mahzeni</title>
+<style>
+:root{color-scheme:dark;--bg:#16171a;--panel:#1e2024;--line:#414147;--paper:#efede7;--muted:#bcb9b2;--brass:#e1bc83;--ice:#91c4c6}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.54 system-ui,sans-serif}
+main{width:min(100% - 32px,1000px);margin:0 auto;padding-bottom:58px}
+header{padding:32px 0 22px;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-bottom:24px}
+a{color:var(--brass);text-underline-offset:4px}
+nav a,summary{display:inline-flex;align-items:center;min-height:44px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:3px}
+h1,h2,h3,p,figure{margin:0} h1{font:600 clamp(2.25rem,6vw,3.5rem)/1.05 Georgia,serif;letter-spacing:-.035em}
+h2{font:600 clamp(1.5rem,3vw,2rem)/1.17 Georgia,serif;margin-bottom:.65rem}
+h3{font-size:.95rem} p,figcaption{overflow-wrap:anywhere}
+.eyebrow{margin-bottom:8px;color:var(--brass);font-size:.76rem;letter-spacing:.12em;font-weight:700}
+.intro{max-width:58ch;color:var(--muted);margin-top:12px}
+section{padding-top:28px}
+.pair,.frames,.scope{display:grid;gap:12px}
+.pair,.scope{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frames{grid-template-columns:repeat(4,minmax(0,1fr))}
+figure,.state{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel)}
+img{display:block;width:100%;height:auto}
+.pair .close img{width:100%;background:#27282b}
+figcaption,.state{padding:11px 12px}
+figcaption span,.state p,.note{display:block;color:var(--muted);font-size:.91rem}
+.pilot{border-color:#597477}.pilot strong{color:var(--ice)}
+.note{margin-top:10px;max-width:76ch}
+.pill{display:inline-block;margin-right:4px;padding:.12rem .5rem;border:1px solid #6f6250;color:var(--brass);border-radius:999px;font-size:.73rem;font-weight:750;letter-spacing:.03em}
+details{margin-top:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 10px 7px}
+summary{cursor:pointer;font-weight:650;color:var(--brass);display:list-item;padding:10px 0 8px}
+details .pair{padding-bottom:6px}
+.meta{margin:.25rem 0 .75rem;color:var(--muted);max-width:82ch}
+code{color:#efc995}
+@media(min-width:620px){.pair .close img{max-height:300px;object-fit:contain}}
+@media(max-width:560px){header{padding-top:18px}nav{margin-bottom:17px}.frames{grid-template-columns:repeat(2,minmax(0,1fr))}.scope{grid-template-columns:1fr}.pair{gap:7px}figcaption{padding:8px}.pair figcaption span{font-size:.82rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<nav aria-label="Stüdyo"><a href="./index.html">Hareket stüdyosu</a><a href="./mocap.html">Hareket kütüphanesi</a><a href="./myrwen-prova.html?v=358">Myrwen Provası</a></nav>
+<p class="eyebrow">KÜL KALESİ / NPC HAREKET PROVASI</p>
+<h1>Sur Komutanı Vardek</h1>
+<p class="intro">Ayakları sabitken çevresine bakıyor. Orijinal oyun pozu, kayıtla uyarlanan poz ve kaynak iskelet aşağıda ayrı gösteriliyor.</p>
+</header>
+<section aria-labelledby="ab">
+<h2 id="ab">A/B · Aynı kare, iki poz</h2>
+<div class="pair">
+<figure class="close"><img src="./npc-prova/vardek-yakin-once.webp" width="348" height="328" alt="Vardek’in oyundaki temel nöbet pozu, mobil görüntüden büyütülmüş kesit">
+<figcaption><strong>A · Temel poz</strong><span>Yeni hareket katmanı kapalı.</span></figcaption></figure>
+<figure class="close pilot"><img src="./npc-prova/vardek-yakin-mocap.webp" width="348" height="328" alt="ACCAD kaydından uyarlanan pozda Vardek başını ve üst gövdesini yana çeviriyor">
+<figcaption><strong>B · ACCAD taraması</strong><span>Baş ve üst gövde yana açılıyor.</span></figcaption></figure>
+</div>
+<p class="note">Aynı 851 × 393 mobil emülasyon karesinden, aynı ışık ve kamera. Yukarıdaki kesitler 4 kat büyütülmüş. Fark, Vardek’in çevresindeki 208 pikselde kaldı.</p>
+<details>
+<summary>Tam oyun kadrajlarını karşılaştır</summary>
+<div class="pair">
+<figure><img src="./npc-prova/vardek-saha-once.webp" width="680" height="314" loading="lazy" alt="Kül Kalesi’nde Vardek ve iki nöbetçi, temel poz"><figcaption>A · Kale kadrajı</figcaption></figure>
+<figure><img src="./npc-prova/vardek-saha-mocap.webp" width="680" height="314" loading="lazy" alt="Aynı kale sahnesi, Vardek’in hareket kaydından uyarlanan pozu"><figcaption>B · Kale kadrajı</figcaption></figure>
+</div>
+</details>
+</section>
+<section aria-labelledby="source">
+<h2 id="source">Ham kayıt · Dört örnek kare</h2>
+<p class="meta">Bunlar oyun modeli değil, kaynak BVH iskeletinin 30 Hz kaydından alınan kareler. Açık sarı çizgi baş yönünü, tabandaki noktalar ayak uçlarını gösteriyor.</p>
+<div class="frames">
+<figure><img src="./npc-prova/accad-015.webp" width="240" height="242" loading="lazy" alt="Kaynak iskelet nötr duruşta"><figcaption><strong>Kare 15</strong><span>Başlangıç · 0,50 sn</span></figcaption></figure>
+<figure><img src="./npc-prova/accad-045.webp" width="240" height="242" loading="lazy" alt="Ayaklar basılı, kaynak iskelet ilk yana bakıyor"><figcaption><strong>Kare 45</strong><span>İlk bakış · 1,50 sn</span></figcaption></figure>
+<figure><img src="./npc-prova/accad-120.webp" width="240" height="242" loading="lazy" alt="Ayaklar basılı, kaynak iskelet karşı yana bakıyor"><figcaption><strong>Kare 120</strong><span>Karşı bakış · 4,00 sn</span></figcaption></figure>
+<figure><img src="./npc-prova/accad-153.webp" width="240" height="242" loading="lazy" alt="Kaynak iskelet nötr duruşa dönüyor"><figcaption><strong>Kare 153</strong><span>Dönüş · 5,10 sn</span></figcaption></figure>
+</div>
+<p class="note">Kaynak: <a href="https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data">ACCAD, The Ohio State University</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · <code>Male1_A4_LookAround.bvh</code>. Pilot için 15–153 aralığı 10 Hz’e indirildi; yalnız baş ve göğüs dönüşleri kullanıldı.</p>
+</section>
+<section aria-labelledby="coverage">
+<h2 id="coverage">Neyi doğruladık?</h2>
+<div class="scope">
+<article class="state"><h3><span class="pill">PROTOTİP</span> Oyunda doğrulandı</h3><p>Dokununca Vardek’in gerçek diyaloğu açıldı ve görev 0’dan 1’e geçti. Yakındaki NPC değişmedi. Azaltılmış hareket ayarı yalnız yeni taramayı kapattı.</p></article>
+<article class="state"><h3><span class="pill">ÖNERİ</span> Henüz uygulanmadı</h3><p>Diğer NPC’lere yayma, yürüyüş ve ayak adımları, konuşma jestleri. Her biri ayrı oyun içi karşılaştırma gerektirir.</p></article>
+</div>
+<details><summary>Test ve kaynak ayrıntıları</summary>
+<p class="meta">Kontrol: <code>8f77347</code> temel yapı. B: aynı yapıda <code>354_npc_mocap.js</code>. Mobil Chromium, SwiftShader, 851 × 393. Alt gövde dünya koordinatlarındaki ölçülen en büyük fark 0,0056 oyun birimi; kök konumu aynen kaldı. Fiziksel telefonda FPS ve dağıtım durumu bu provanın kapsamı değil.</p>
+<p class="meta">Yeniden üretmek için kale oturumunda Vardek’i çağırın, karakteri 5,25 oyun birimi önüne konumlayın ve aynı nöbet karesinde yeni katmanın kapalı/açık görüntüsünü alın. Sonra konuşma menziline girip dokunarak diyalog ve görev geçişini kontrol edin.</p>
+</details>
+</section>
+</main>
+</body>
+</html>

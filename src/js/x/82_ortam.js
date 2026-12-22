@@ -9,7 +9,7 @@ const HZ82={};
 function hzBuild82(z){if(!z||z.hz82||z.kind!=='dungeon'||!z.rooms||z.rooms.length<3)return;z.hz82=[];
  const rooms=z.rooms.slice(1);const n=Math.min(5,2+Math.floor(rooms.length/3));
  for(let i=0;i<n;i++){const r=rooms[(i*7+3)%rooms.length];const p=randIn(z,r,1.5);if(!p)continue;const k=i%3===2?'water':'oil';const sz=k==='oil'?2.6:3;
-  try{decal(k==='oil'?TEX.scorch:TEX.water,p.x,p.z,sz,k==='oil'?0x2a2018:0x2A6F75,k==='oil'?.85:.55,1e9,false,z);}catch(e){}
+  try{decal(k==='oil'?TEX.scorch:(TEX.dot||TEX.water),p.x,p.z,sz,k==='oil'?0x2a2018:0x2A6F75,k==='oil'?.85:.55,1e9,false,z);}catch(e){}
   z.hz82.push({x:p.x,z:p.z,r:sz*.5,k,used:0});}}
 {const _sz=switchZone;switchZone=function(z){const r=_sz.apply(this,arguments);try{hzBuild82(z);}catch(e){}return r;};}
 function hzNear82(x,z,k){const L=Z&&Z.hz82;if(!L)return null;for(const h of L)if(h.k===k&&!h.used&&(h.x-x)*(h.x-x)+(h.z-z)*(h.z-z)<(h.r+1.2)*(h.r+1.2))return h;return null;}

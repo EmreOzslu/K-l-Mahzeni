@@ -36,8 +36,8 @@ const CR14={col:new THREE.Color(),base:null};
 {const _pt=previewTick;previewTick=function(dt){const r=_pt.apply(this,arguments);try{if(MODE==='create'&&P&&P.rig){
    const ph=innerHeight<500,nar=innerWidth<760;const d=nar?5:ph?4:3.8;
    P.rig.yaw.rotation.y-=dt*.38;/* temel .6 rad/sn → ~.22: ağır, vitrin dönüşü */
-   camera.position.set(23.2,ph?1.55:1.5,16.5+d);camera.lookAt(23.2,ph?1:.95,16.5);
-   if(!CR14.base)CR14.base=torch.color.clone();const C=CLASSES[SELCLS];if(C){CR14.col.set(C.rc);torch.color.lerp(CR14.col,1-Math.exp(-dt*3));}torch.intensity=1.7;torch.position.set(22.4,2.4,18.4);
+   camera.position.set(30.2,ph?1.55:1.5,33.4+d);camera.lookAt(30.2,ph?1:.95,33.4);
+   if(!CR14.base)CR14.base=torch.color.clone();const C=CLASSES[SELCLS];if(C){CR14.col.set(C.rc).lerp(CR14.base,.68);torch.color.lerp(CR14.col,1-Math.exp(-dt*3));}torch.intensity=1.7;torch.position.set(28.95,2.95,35.1);
    document.getElementById('createO')&&document.getElementById('createO').style.setProperty('--cc5',C?C.rc:'#ff8a3a');}
   else if(CR14.base){torch.color.copy(CR14.base);CR14.base=null;}}catch(e){}return r;};}
 
@@ -82,8 +82,8 @@ if(typeof llPush==='function'){const _lp=llPush;llPush=function(){if(SET.mute14)
  d.onclick=ev=>{if(!ev.target.closest('button'))return;SET.mute14=!SET.mute14;saveSet();d.innerHTML=f();};const bar=b.querySelector('.tabs15');(bar?bar.nextSibling:b.firstChild).before(d);}catch(e){}return r;};}
 
 /* ---------- B28 · İngilizce diyaloglar (say) ---------- */
-const EN14S={n:{'Anlatıcı':'Narrator','Batık Amiral Oskar':'Sunken Admiral Oskar','Demirci Ozan':'Ozan the Smith','Gözcü Aldis':'Aldis the Watcher','Ilsa':'Ilsa','Kapı Bekçisi Hask':'Hask the Gatekeeper','Kâhin Sigrun':'Sigrun the Seer','Kâhya Nedim':'Steward Nedim',
-  'Sur Komutanı Barlas':'Wall Commander Barlas','Kör Ozan İlyas':'Blind Bard İlyas','Yaralı İzci Mira':'Mira the Wounded Scout'},
+const EN14S={n:{'Anlatıcı':'Narrator','Batık Amiral Oskar':'Sunken Admiral Oskar','Demirci Aldrek':'Aldrek the Smith','Gözcü Aldis':'Aldis the Watcher','Ilsa':'Ilsa','Kapı Bekçisi Hask':'Hask the Gatekeeper','Kâhin Sigrun':'Sigrun the Seer','Kâhya Velkren':'Steward Velkren',
+  'Sur Komutanı Vardek':'Wall Commander Vardek','Kör Ozan Edrun':'Blind Bard Edrun','Yaralı İzci Myrwen':'Myrwen the Wounded Scout'},
  l:{'...teşekkürler. Kül diner. Ama başka bir kalp hep vardır.':'...thank you. The ash settles. But there is always another heart.',
   'Bozkır artık senin, hükümdar. Yine de gözünü açık tut.':'The steppe is yours now, ruler. Still, keep your eyes open.',
   'Bu yalnızca başlangıçtı. Daha ağır adımlar duyuluyor…':'That was only the beginning. Heavier footsteps echo below…',
@@ -122,9 +122,9 @@ const EN14S={n:{'Anlatıcı':'Narrator','Batık Amiral Oskar':'Sunken Admiral Os
 function en14(l){if(typeof l!=='string')return l;const D=EN14S.l;if(D[l])return D[l];
  let m=l.match(/^Görev: (\d+) (.+)\.$/);if(m)return`Task: ${m[1]} ${EN14S.g[m[2]]||m[2]}.`;
  m=l.match(/^(.*) \((\d+)\/(\d+)\)$/);if(m&&D[m[1]])return`${D[m[1]]} (${m[2]}/${m[3]})`;return l;}
-{const _s=say;say=function(name,lines,col,vk){if(typeof SET!=='undefined'&&SET.lang==='en'){try{name=EN14S.n[name]||name;lines=(lines||[]).map(en14);}catch(e){}}return _s.call(this,name,lines,col,vk);};}
+{const _s=say;say=function(name,lines,col,vk){if(LANG12==='en'){try{name=EN14S.n[name]||name;lines=(lines||[]).map(en14);}catch(e){}}return _s.call(this,name,lines,col,vk);};}
 /* seslendirme yolu satırı VO[vk].t'den alır: dlgNext'te çevir */
-if(typeof dlgNext==='function'){const _dn=dlgNext;dlgNext=function(){try{if(SET.lang==='en'&&DLG.q.length){const q=DLG.q[0];q.l=en14(q.l);q.n=EN14S.n[q.n]||q.n;}}catch(e){}return _dn.apply(this,arguments);};}
+if(typeof dlgNext==='function'){const _dn=dlgNext;dlgNext=function(){try{if(LANG12==='en'&&DLG.q.length){const q=DLG.q[0];q.l=en14(q.l);q.n=EN14S.n[q.n]||q.n;}}catch(e){}return _dn.apply(this,arguments);};}
 
 /* ---------- I19 · Çöp önerisi: açıkça daha kötü (uygunluk ≤ 30, nadir altı, kilitsiz) eşyada ⌫ ; F15 · sayı önizlemesi ---------- */
 {const _ch=cellHTML;cellHTML=function(it,attr,sel){let h=_ch(it,attr,sel);try{if(it&&it.kind==='gear'&&!it.unid&&!it.lock&&PANEL==='inv'&&(it.rar||0)<=2){const c=CMP.c[it.id];if(c&&c.sc>0&&c.sc<=30)h=h.replace(/<\/button>$/,`<i class="trash14" title="Açıkça daha kötü · satılabilir">⌫</i></button>`);}}catch(e){}return h;};}

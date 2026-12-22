@@ -48,7 +48,7 @@ function stGam116(){const c=gambleCost(),L=GSLOTS.map(s=>({k:s,n:SLN[s],s:c+' '+
  <div class="st116o">${t18('Nadir ve üstü şansı yüksek · seviye','High chance of rare or better · level')} ${P.lvl}</div>
  ${stEq116(cur)}
  <div class="st116k">${stHave116(c,P.gold,t18('Altın','Gold'),'#f1c15a')}<span class="st116c">${t18('Çanta','Bag')} <b>${invCnt()}/${INV_MAX}</b></span></div>`
- const act=`<button type="button" class="btn pri" data-gam="${cur}"${ok?'':' disabled'}>🎲 ${t18('Zar at','Roll')} · ${c} ${t18('altın','gold')}</button>`
+ const act=`<button type="button" class="btn pri" data-gam="${cur}"${ok?'':' disabled'}>⚃ ${t18('Zar at','Roll')} · ${c} ${t18('altın','gold')}</button>`
 return stTpl116('gam',L,cur,prev,act)}
 {const _nh=npcHTML
 npcHTML=function(){try{if(SET.st116!==false&&P){const k=NPCK

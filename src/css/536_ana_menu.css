@@ -1,0 +1,89 @@
+/* Ana menü · mevcut Kül Kalesi görselinin önünde eskitilmiş pirinç ve koyu taş. */
+html body #startO#startO.fr5 .fr5l{
+ box-sizing:border-box;left:calc(var(--sl,0px) + clamp(18px,5.8vw,96px));width:min(42vw,424px);
+ gap:clamp(10px,2.3dvh,22px);padding:5px 5px 6px 4px;scroll-padding-block:8px;
+}
+#startO#startO.fr5 .fr5logo{position:relative;margin:0;max-width:100%;padding-block:3px 10px;}
+#startO#startO.fr5 .fr5logo::after{
+ content:"";position:absolute;inset:auto 0 0 0;height:1px;
+ background:linear-gradient(90deg,#bc995a, #b5935732 66%,transparent);pointer-events:none
+}
+html body #startO#startO.fr5 .fr5logo .kmMark210{
+ font-size:clamp(28px,4vw,55px);line-height:1.02;letter-spacing:.035em;
+ text-align:left;text-shadow:0 3px 16px #060608;color:#fff0d2;
+}
+html body #startO#startO.fr5 .fr5logo #s1title{width:min(70%,238px,46dvh);margin:8px 0 0;filter:drop-shadow(0 4px 10px #000)}
+html body #startO#startO.fr5 .fr5m{gap:6px;min-width:0}
+html body #startO#startO.fr5 .fr5m .fr5i:not(.hide):not(.fr5c){
+ min-width:0;min-height:54px;padding:7px 12px;
+ grid-template-columns:29px minmax(0,1fr);grid-template-rows:auto;
+ gap:2px 9px;border-radius:2px;border-color:#8c744f80;
+ background:linear-gradient(107deg,#201d19f5,#111518e6);box-shadow:inset 0 1px #fee3a711;
+ font:700 clamp(14px,1.4vw,18px)/1.25 var(--ft76),Georgia,serif;
+ white-space:normal;overflow-wrap:anywhere;touch-action:manipulation
+}
+html body #startO#startO.fr5 .fr5m .fr5i:not(.hide):not(.fr5c)::before{
+ width:24px;height:24px;border-radius:2px;background:#211b15;border-color:#a486565c;color:#e8c58c;
+ font-size:14px;grid-column:1;grid-row:1/span 2
+}
+html body #startO#startO.fr5 .fr5m .fr5i[data-sub]::after{
+ min-width:0;overflow-wrap:anywhere;line-height:1.25;color:#cbbda6;
+}
+html body #startO#startO.fr5 .fr5m #bNew.fr5i:not(.hide):not(:disabled):not(.fr5c){
+ border-color:#a28455;background:linear-gradient(105deg,#332719f5,#171516f2);
+}
+html body #startO#startO.fr5 .fr5m:not(:has(#bCont:not(.hide))) #bNew.fr5i:not(:disabled){
+ background:linear-gradient(105deg,#513c25fa,#221a15f2);border-color:#caad75;
+ box-shadow:inset 2px 0 #e0bf85,inset 0 1px #fff2d522;
+}
+html body #startO#startO.fr5 .fr5m #bCont.fr5c:not(.hide){
+ display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:9px;align-items:center;
+ min-width:0;min-height:75px;padding:7px 13px;border-radius:2px;
+ background:linear-gradient(105deg,#49402cf5,#1b1c1af2)!important;
+ border-color:#c3a36b!important;
+ box-shadow:inset 2px 0 #e0bf85,inset 0 1px #f3dfb42b;
+ transform:none;touch-action:manipulation
+}
+html body #startO#startO.fr5 .fr5m #bCont.fr5c svg{width:38px;height:38px;filter:none}
+html body #startO#startO.fr5 .fr5m #bCont.fr5c b{font-size:clamp(16px,1.75vw,22px);line-height:1.15}
+html body #startO#startO.fr5 .fr5m #bCont.fr5c small{color:#e9cc99!important;font-size:10px;letter-spacing:.12em}
+html body #startO#startO.fr5 .fr5m #bCont.fr5c em{font:500 11px/1.25 system-ui,sans-serif;color:#e0d3ba}
+html body #startO#startO.fr5 .fr5m .fr5i:not(.hide):not(:disabled):is(:focus-visible,:hover){
+ border-color:#e7c386!important;box-shadow:inset 2px 0 #e7c386,inset 0 1px #e7c38622;transform:none
+}
+html body #startO#startO.fr5 :is(.fr5m .fr5i,#fr5acc):focus-visible{outline:2px solid #f9dfa9;outline-offset:1px}
+html body #startO#startO.fr5 #fr5acc{
+ min-height:44px;max-width:min(42vw,260px);border-radius:3px;border-color:#967b52;box-sizing:border-box;
+ background:#111315f0;touch-action:manipulation
+}
+#startO#startO.fr5 #fr5acc span{min-width:0}
+#startO#startO.fr5 #fr5acc i{flex:none}
+#startO#startO.fr5 #fr5acc b,#startO#startO.fr5 #fr5acc small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#startO#startO.fr5 .fr5ver{color:#bdad91;letter-spacing:.12em}
+#startO#startO.fr5 .fr5ash{opacity:.62;pointer-events:none}
+@media (orientation:landscape) and (max-height:475px){
+ html body #startO#startO.fr5 .fr5l{
+  left:calc(var(--sl,0px) + clamp(12px,4.2vw,60px));width:min(62vw,404px);gap:7px;
+  max-height:calc(100dvh - 62px - var(--st,0px) - var(--sb,0px));
+ }
+ html body #startO#startO.fr5 .fr5m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ html body #startO#startO.fr5 .fr5m :is(#bCont,#bAcc){grid-column:1/-1}
+ html body #startO#startO.fr5 .fr5logo{padding:1px 0 7px}
+ html body #startO#startO.fr5 .fr5logo .kmMark210{font-size:clamp(25px,7dvh,34px)}
+ html body #startO#startO.fr5 .fr5logo #s1title{width:min(38%,126px);margin-top:4px}
+ html body #startO#startO.fr5 .fr5m #bCont.fr5c:not(.hide){min-height:58px}
+ html body #startO#startO.fr5 .fr5m .fr5i:not(.hide):not(.fr5c){min-height:48px;padding:5px 8px}
+ html body #startO#startO.fr5 .fr5m .fr5i[data-sub]::after{font-size:10px}
+}
+@media (orientation:portrait){
+ html body #startO#startO.fr5 .fr5l{
+  width:min(91vw,420px)!important;max-height:calc(100dvh - 92px - var(--st,0px) - var(--sb,0px));
+  padding:5px 7px;gap:9px;
+ }
+ html body #startO#startO.fr5 .fr5logo .kmMark210{font-size:clamp(28px,8vw,43px)}
+ html body #startO#startO.fr5 .fr5logo #s1title{width:min(69%,198px,28dvh)}
+}
+@media(prefers-reduced-motion:reduce){
+ #startO#startO.fr5 .fr5ash{display:none}
+ html body #startO#startO.fr5 .fr5m .fr5i{transition:none!important}
+}

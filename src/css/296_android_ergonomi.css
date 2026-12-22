@@ -1,0 +1,15 @@
+/* Android: oyun kamerası ayrı; beceri yelpazesi diğer dokunma hedeflerini ölçeklemez. */
+@media (orientation:landscape){
+ html.android296 body.hud-mob #hud #slots :is(#s0,#s1,#s2,#s3,#s4){
+  --hg-d:calc(1.18 * max(44px,calc(var(--t-D)*var(--k))));
+ }
+ /* Ekran kısaldığında büyüyen halkalar arasındaki payı koru. */
+ html.android296 body.hud-mob #hud #s2{--dy:1.75}
+ html.android296 body.hud-mob #hud #s4{--dy:-.41}
+ html.android296 body.hud-mob #hud #sR{--dx:-2.39}
+ /* Yalnız ikincil metin. Etkileşim kutusu/ikonları aynı boyutta kalır. */
+ html.android296 body.hud-mob #cmbfx b{font-size:clamp(12px,3vw,15px)!important}
+ html.android296 body.hud-mob #cmbfx small{font-size:8px!important}
+ html.android296 body.hud-mob #pd62{font-size:9px!important}
+ html.android296 body.hud-mob #hud #ctx{font-size:8.5px!important}
+}

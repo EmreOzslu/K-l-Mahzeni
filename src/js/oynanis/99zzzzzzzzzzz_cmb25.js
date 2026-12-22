@@ -64,7 +64,7 @@ const PB25=[['kan','Kan','#c83a3a',[['life',8,'+8 can'],['lifeP',2,'+%2 can'],['
  ['demir','Demir','#a8b4c0',[['armP',4,'+%4 zırh'],['allRes',2,'+%2 tüm direnç'],['es',6,'+6 enerji kalkanı']]]];
 function parPts25(){return Math.max(0,(P.lvl||1)-59)+(P.ilah||0)*5;}
 function parUsed25(){const p=p25();let n=0;for(const k in p.b)n+=p.b[k];return n;}
-function parAdd25(f){if(!P||!P.par25)return;const p=P.par25;for(const [k,,,N] of PB25){const n=p.b[k]||0;if(!n)continue;const gl=1+(p.g[k]?.1*Math.min(10,1+(p.gx[k]||0)/25|0):0);for(let i=0;i<n;i++){const [st,v]=N[i%3];f(st,v*gl);}}}
+function parAdd25(f){if(!P||!P.par25)return;const p=P.par25;for(const [k,,,N] of PB25){const n=p.b[k]||0;if(!n)continue;const gl=1+(p.g[k]?.1*(typeof glSv165==='function'?glSv165(k):Math.min(10,1+(p.gx[k]||0)/25|0)):0);for(let i=0;i<n;i++){const [st,v]=N[i%3];f(st,v*gl);}}}
 /* mod anahtarları gatherStats'a girer (eşyalarla aynı yol); allP yalnız calcStats'ta ST.more.all çarpanı */
 {const _g=gatherStats;gatherStats=function(){const s=_g.apply(this,arguments);try{parAdd25((k,v)=>{if(k!=='allP')s[k]=(s[k]||0)+v;});}catch(e){}return s;};}
 function parStats25(){let m=1;parAdd25((k,v)=>{if(k==='allP')m*=1+v/100;});if(m!==1)ST.more.all*=m;}
@@ -99,7 +99,7 @@ XP.dp25={t:'Derinlik',tabs:[['par','Paragon'],['asp','Güç Kodeksi'],['frg','Ta
  bind(B){const on=(sel,f)=>B.querySelectorAll(sel).forEach(b=>b.onclick=()=>{f(b);renderPanel();});
   on('[data-pb25]',b=>{const p=p25(),k=b.dataset.pb25;if(parPts25()-parUsed25()>0&&(p.b[k]||0)<15){p.b[k]=(p.b[k]||0)+1;calcStats();save();sfx('ui_tick');}});
   on('[data-pg25]',b=>{const p=p25(),k=b.dataset.pg25;if(!p.g[k]){p.g[k]=1;calcStats();save();sfx('myth');}});
-  on('[data-pr25]',()=>{const c=2000+parUsed25()*150;if(P.gold<c){msg('Altın yetmiyor');return;}P.gold-=c;P.par25={b:{},g:{},gx:P.par25.gx};calcStats();save();});
+  on('[data-pr25]',()=>{const c=2000+parUsed25()*150;if(P.gold<c){msg('Altın yetmiyor');return;}P.gold-=c;P.par25={b:{},g:{},gx:P.par25.gx,gl165:P.par25.gl165};calcStats();save();});
   B.querySelectorAll('[data-as25]').forEach(s=>s.onchange=()=>{const sl=s.value,k=s.dataset.as25,it=P.eq[sl];if(!it)return;if(P.gold<1500){msg('Altın yetmiyor');return;}P.gold-=1500;it.asp25=k;calcStats();save();sfx('myth');renderPanel();});
   on('[data-tp25]',b=>temper25(P.eq[b.dataset.tp25]));on('[data-mw25]',b=>mw25(P.eq[b.dataset.mw25]));
   on('[data-br25]',b=>{const [k,v]=b.dataset.br25.split('|');if(P.br25[k]&&P.br25[k]!==v){if(P.gold<500){msg('Altın yetmiyor');return;}P.gold-=500;}P.br25[k]=v;save();});

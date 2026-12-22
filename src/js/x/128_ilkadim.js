@@ -16,7 +16,7 @@ if(!el128){el128=document.createElement('div');el128.id='ilk128';el128.setAttrib
 if(!wp128||wp128.z!==Z)wp128={z:Z,w:Z.inter&&Z.inter.find(i=>i.kind==='wp')};
 const wg128=wp128.w;if(!wg128){el128.classList.remove('on');return;}
 const d=Math.round(Math.hypot(P.x-wg128.x,P.z-wg128.z));
-const s=d<=4?T16('Geçit Taşı\'na dokun','Touch the Waystone'):T16('Geçit Taşı\'na git · '+d+' m','Go to Waystone · '+d+' m');
+const s=wellNear21(P.x,P.z)?T16('Kül Kuyusu ile etkileş','Interact with the Ash Well'):T16('Kül Kuyusu’na yaklaş · '+d+' m','Approach the Ash Well · '+d+' m');
 if(s!==txt128){txt128=s;el128.innerHTML='<b>'+s+'</b>';}
 if(!el128.classList.contains('on'))el128.classList.add('on');
 lbl128();

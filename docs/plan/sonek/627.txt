@@ -1,0 +1,3 @@
+dal: claude/fps-kokten
+tarih: 2026-12-15
+modül: src/js/x/627_fps_kokten.js

@@ -1,0 +1,3 @@
+dal: claude/kat-tasarimi
+tarih: 2026-12-14
+modül: src/js/x/499_kat_tasarimi.js

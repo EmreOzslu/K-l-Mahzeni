@@ -26,7 +26,7 @@ function r2Book(r){if(r.book2||LOW||!r.handL)return;if(!R2BK){const cv=new THREE
  try{
   const wm=r.wm10;
   /* Y10: iki elli silahta kalkan yok */
-  if(r.shield)r.shield.visible=!GRIP15.two[wm];
+  if(r.shield)r.shield.visible=!GRIP15.two[wm]&&EPIC266.hand(r)===null;
   const local=typeof P!=='undefined'&&P&&r===P.rig;if(LOW&&!local)return;
   const K=r2Key(r),cw=R2.cr[wm];if(!K&&!cw)return;
   const st=r.r2||(r.r2={cb:0,act:0,on:1});
@@ -86,7 +86,10 @@ R2.fxSoft=48;R2.fxMax=110;R2.minion=false;
 if(typeof updateAllies==='function'){const _ua=updateAllies;updateAllies=function(){R2.minion=true;try{return _ua.apply(this,arguments);}finally{R2.minion=false;}};}
 /* Düşman yer uyarısı renk kodu (öğeye göre; kenar açık, dolgu koyu) + %45 daha saydam */
 const TELEC2={phys:[0xff3a24,0xa01208],fire:[0xff8a1c,0xc03a00],cold:[0x5cd0ff,0x0a5a9a],light:[0xfff060,0xb09000],boss:[0xff3a8a,0x8a0838]};
-{const _t=tele;tele=function(o){const r=_t.apply(this,arguments);try{if(o&&o.own==='e'&&o.g){const C=o.col?null:(TELEC2[o.el]||(o.src&&o.src.d&&o.src.d.boss?TELEC2.boss:TELEC2.phys));o.g.renderOrder=900;o.g.traverse(m=>{if(m.material){const M=m.material;M.depthTest=false;m.renderOrder=900;M.opacity*=.55;if(C)M.color.setHex(m===o.fill?C[1]:C[0]);}});}}catch(e){}return r;};}
+{const _t=tele;tele=function(o){const r=_t.apply(this,arguments);try{if(o&&o.own==='e'&&o.g){const C=o.col?null:(TELEC2[o.el]||(o.src&&o.src.d&&o.src.d.boss?TELEC2.boss:TELEC2.phys));
+ // Normal ağır darbenin kısa uyarısında özgün çember/dolgu opaklığını koru.
+ const slam=C&&o.shape==='circle'&&o.src?.d?.ai==='slammer'&&o.src.rar===0&&!o.src.boss&&!o.src.lord;
+ o.g.renderOrder=900;o.g.traverse(m=>{if(m.material){const M=m.material;M.depthTest=false;m.renderOrder=900;if(!slam)M.opacity*=.55;if(C)M.color.setHex(m===o.fill?C[1]:C[0]);}});}}catch(e){}return r;};}
 
 /* ================= F7 · Mükemmel kaçınma penceresi ayarı (Oyun sekmesi) =================
    Takla başladıktan sonra pencere süresi içinde vuruş/telgraf patlaması gelirse kusursuz kaçış (≤60 ms duraksama, sonraki vuruş kritik). Mantık 17_gfx.js'te. */
@@ -120,7 +123,7 @@ setTimeout(ph34Mk,1500);
 /* ================= I34 · Yerde tehlike alanı: dolan kırmızı çember, bitince patlar =================
    Tüm düşman telgrafları (tele) bitince patlama efekti verir; dangerZone34() hazır yardımcı: dolan çember + hasar + patlama. */
 {const _t=tele;tele=function(o){if(o&&o.own==='e'&&(o.shape==='circle'||o.shape==='ring')&&!o.burst34){o.burst34=1;const _r=o.onRes;
-   o.onRes=function(){try{if(Z&&Z.kind!=='town'){ringFx(o.x,o.z,0xff5a30,.3,(o.r||2)*1.1,.35,.07,.7);flashFx(o.x,.5,o.z,0xff8a40,Math.min(2.4,(o.r||2)*.55),.2);if(o.r>=2)shake(.12*Math.min(3,o.r/2));}}catch(e){}if(_r)_r.apply(this,arguments);};}
+   o.onRes=function(){try{if(Z&&Z.kind!=='town'){ringFx(o.x,o.z,0xff5a30,.3,(o.r||2)*1.1,.35,.07,.11);flashFx(o.x,.5,o.z,0xff8a40,Math.min(2.4,(o.r||2)*.55),.2);if(o.r>=2)shake(.12*Math.min(3,o.r/2));}}catch(e){}if(_r)_r.apply(this,arguments);};}
   return _t.apply(this,arguments);};}
 function dangerZone34(x,z,r,delay,dmg,src,el){return tele({shape:'circle',x,z,r,delay:delay||1.2,own:'e',src:src||null,dmg:dmg||0,el:el||'fire'});}
 

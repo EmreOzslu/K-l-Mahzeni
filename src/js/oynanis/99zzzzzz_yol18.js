@@ -101,7 +101,7 @@ function yolCombo18(p,god){const s=uS();if(!s)return;const n=p.cb.length,gap=god
  bigMsg(p.sk,hexC18(p.c));sfx(god?'mythdrop':'myth');if(god){cine(1.6);yolFlash18(p.c,.5);}
  for(let i=0;i<n;i++)after(i*gap,()=>{if(!P||P.dead||!Z)return;const m={arch:p.cb[i],n:p.sk,ic:'✦',c:p.c,k:base*(i===n-1?1.5:1),cd:0,s};
   let b=null,bd=11;for(const e of Z.enemies){if(e.dead)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<bd){bd=d;b=e;}}if(b&&m.arch!=='dash')P.face=Math.atan2(b.x-P.x,b.z-P.z);
-  CAP10.ok=1;try{SA_ARCH[m.arch](m);}catch(e){console.warn('yol18',e);}finally{CAP10.ok=0;}
+  CAP10.ok=1;try{SA_ARCH[m.arch](m);ULPOSE280.start(m.arch,i,god,true);}catch(e){console.warn('yol18',e);}finally{CAP10.ok=0;}
   if(i===n-1){after(.25,()=>yolFinale18(p,god,s));}});}
 function yolFinale18(p,god,s){if(!P||!Z)return;const x=P.x,z=P.z,c=p.c,k=vfxLv10();
  flashFx(x,1,z,c,god?6:3.5,.35);vRune(x,z,'magic_05',c,god?10:6,god?1.6:1,2);if(god)vRune(x,z,'magic_02',0xffffff,7,1.4,-3);
@@ -138,7 +138,7 @@ function yolQ18(god){const Y=yolS18();return god?{L:YOL18.q100,i:Y.qg||0,c:Y.c.g
 function yolQTick18(god,kind){const Y=yolS18();const Q=yolQ18(god);if(Q.i>=Q.L.length)return;const st=Q.L[Q.i];if(st.k!==kind)return;
  const ck=god?'g':'a';Y.c[ck]=(Y.c[ck]||0)+1;if(Y.c[ck]<st.n)return;Y.c[ck]=0;const p=god?yolG18():yolA18();if(god)Y.qg=Q.i+1;else Y.q=Q.i+1;
  const done=(god?Y.qg:Y.q)>=Q.L.length;banner((god?t18('İlahi Görev','Divine Quest'):t18('Yol Görevi','Path Quest'))+t18(' tamam: ',' complete: ')+st.t,p.n+(done?t18(' · zincir tamamlandı!',' · chain complete!'):t18(' · sıradaki: ',' · next: ')+Q.L[Q.i+1].t));sfx('myth');
- if(Q.i===1||done){const it=makeUnique(Math.max(P.lvl,god?100:50),null,'y18_'+p.id);if(it){it.unid=false;dropItem(it,P.x+R(-1,1),P.z+R(-1,1));msg('<span style="color:'+hexC18(p.c)+'">'+t18('Yol eşyası düştü: ','Path item dropped: ')+esc(it.name)+'</span>');}}
+ if(Q.i===1||done){const it=makeUnique(Math.max(P.lvl,god?100:50),null,'y18_'+p.id);if(it){it.unid=false;CAD418.fixed(it,P.x+R(-1,1),P.z+R(-1,1));msg('<span style="color:'+hexC18(p.c)+'">'+t18('Yol eşyası düştü: ','Path item dropped: ')+esc(it.name)+'</span>');}}
  else{P.gold+=Math.round((god?4000:900)*(1+P.lvl/40));}
  if(done){calcStats();vRune(P.x,P.z,'magic_05',p.c,8,1.4,2);yolAura18(1);if(!god&&P.lvl>=100)after(2.5,()=>yolOpen18(1));}save();}
 ON.add('kill',e=>{try{if(P&&!e.summon&&!e.ally&&P.yol18){const Y=P.yol18;const kind=e.boss?'boss':e.rar>=2?'elite':'kill';

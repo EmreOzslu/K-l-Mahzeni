@@ -3,13 +3,14 @@
    2) Arayüz: metin düğümleri ve düğme/başlık nitelikleri; tam eşleşme sözlüğü + sayılı kalıplar (oyun ekonomisinin gözlemcisiyle aynı yöntem)
    3) Eşya adları kayıtta Türkçe durur; gösterimde çevrilir (eşsiz eşyaların özel adları Türkçe kalır)
    Dil değişince sayfa yeniden yüklenir (veri tabloları açılışta çevrilir). Kapsam dışı: uzun anlatı diyalogları, kodeks metinleri, sürüm notları. ================= */
-const LANG12=(()=>{try{const u=new URL(location.href).searchParams.get('lang');if(u==='en'||u==='tr')return u;}catch(e){}if(SET.lang==='tr'||SET.lang==='en')return SET.lang;try{const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);for(const l of ls){const b=String(l||'').toLowerCase().split(/[-_]/)[0];if(b==='tr'||b==='en')return b;}}catch(e){}return 'en';})();
+const LANG12=gameLanguage489();
+function langMode489(){return SET.lang==='tr'||SET.lang==='en'?SET.lang:'auto';}
 const EN12D={
  cls:{sovalye:['Ash Knight','Heavy-armored brawler. Fuelled by rage; crushes, burns, staggers.','Rage'],cadi:['Storm Witch','Fragile but devastating. Wipes areas with ice, fire and lightning.','Mana'],
   avci:['Shadow Hunter','Fast, deadly marksman. Rains arrows, sets traps, vanishes into shadow.','Focus'],rahip:['Blood Priest','Raises the dead and casts with blood. Fights behind an army.','Spirit'],
   arbalet:['Iron Arbalist','Siege soldier reeking of gunpowder. Pierces, blasts, recoils.','Powder'],rahibe:['Ash Lancer','Long-spear war master. Pierces, sweeps, leaps; throws from afar, charges like a phalanx.','Focus'],
   bekci:['Chain Warden','Hooks, swings and slams foes with a giant chain flail; weaves walls and cages of chain.','Tension'],dansci:['Mirror Dancer','Masked dancer with twin crescent blades. Teleports leaving reflections, flows in a blade dance, bends moonlight.','Rhythm']},
- sk:{s_yarma:['Cleave','Cleaves enemies in an arc. Generates Rage.'],s_ezici:['Crushing Blow','Pounds the ground in a line, leaving foes vulnerable.'],s_nara:['War Cry','8 s: 30% more damage and 25% armor. Stuns nearby foes.'],s_hamle:['Ash Leap','Leaps up and crashes down in flame.'],
+ sk:{s_yarma:['Cleave','Cleaves enemies in an arc. Generates Rage.'],s_ezici:['Crushing Blow','Pounds the ground in a line, leaving foes vulnerable.'],s_nara:['War Cry','Ember Rage · For 30 s, fire triples attack damage. Other damage rises by 30% and armor by 25%. Stuns nearby foes.'],s_hamle:['Ash Leap','Leaps up and crashes down in flame.'],
   s_kasirga:['Whirlwind','Spins forward with the sword, shredding everything.'],s_alev:['Flame Rift','Sweeps a wave of fire ahead.'],s_kalkan:['Shield Charge','Dashes forward, crushing and stunning.'],s_deprem:['Earthquake','Splits the ground; an aftershock follows.'],
   s_kanli:['Bloody Rift','A wide rift that leeches part of its damage as life.'],s_demir:['Iron Skin','6 s: 40% physical damage reduction and 15% life instantly.'],s_kilic:['Sword Throw','Throws a spinning flaming sword that pierces all.'],s_yeryarigi:['Fissure','Rends the earth; lava erupts from the rift.'],
   s_totem:['War Totem','Plants a totem that pounds its surroundings.'],s_gok:['Thunderclap','Drives the sword down; a ring of lightning bursts.'],s_zincir:['Hellchain','A chain of fire leaping between foes.'],s_kiyamet:['Ash Apocalypse','Calls down a huge mass of embers.'],
@@ -123,6 +124,7 @@ const EN12D={
 /* --- çeviri motoru --- */
 const ADJV12=new Set(Object.values(EN12D.adj));
 function trItemName12(n){if(LANG12!=='en'||!n)return n;const D=EN12D;let s=String(n);const star=s.startsWith('★ ')?'★ ':'';if(star)s=s.slice(2);
+ const tome=D.tomeName?.[s];if(tome)return star+tome;
  const sp=s.split(' ');if(sp.length===2&&D.rn1[sp[0]]&&D.rn2[sp[1]])return star+D.rn1[sp[0]]+' '+D.rn2[sp[1]];
  let adj='';if(sp.length>=2&&(D.adj[sp[0]]||ADJV12.has(sp[0]))&&!D.itW[sp[0]]||(sp.length>2&&D.adj[sp[0]])){adj=(D.adj[sp[0]]||sp[0])+' ';sp.shift();}
  const num=/^\d+$/.test(sp[sp.length-1])?' '+sp.pop():'';const w=sp.map(x=>D.itW[x]);if(w.some(x=>x==null))return star+(adj?adj+sp.join(' '):s);
@@ -156,9 +158,9 @@ if(LANG12==='en'){document.documentElement.lang='en';const run=()=>{trNode12(doc
  if(document.body)run();else addEventListener('DOMContentLoaded',run);
  /* oyun içi metinlerde eşya adı */{const _lt=labelText;labelText=function(it){return trItemName12(_lt.apply(this,arguments));};}}
 /* --- dil seçimi --- */
-function setLang12(l){SET.lang=l;saveSet();try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);}catch(e){}location.reload();}
-{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Dil / Language <button class="btn sm${LANG12==='tr'?' pri':''}" data-lang12="tr">Türkçe</button><button class="btn sm${LANG12==='en'?' pri':''}" data-lang12="en">English</button></div><small style="opacity:.7">${LANG12==='en'?'Reloads the game. Long story texts stay Turkish for now.':'Oyunu yeniden yükler.'}</small></div>`;};}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang12]');if(!b)return;if(b.dataset.lang12!==LANG12)setLang12(b.dataset.lang12);});
+function setLang12(l){if(!['auto','en','tr'].includes(l))return;SET.lang=l;saveSet();try{const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);}catch(e){}location.reload();}
+{const _sh=setHTML;setHTML=function(){return _sh.apply(this,arguments)+`<div class="clw"><div class="row">Dil / Language <button class="btn sm${langMode489()==='auto'?' pri':''}" data-lang12="auto">${LANG12==='en'?'System language':'Sistem dili'}</button><button class="btn sm${langMode489()==='tr'?' pri':''}" data-lang12="tr">Türkçe</button><button class="btn sm${langMode489()==='en'?' pri':''}" data-lang12="en">English</button></div><small style="opacity:.7">${LANG12==='en'?'Reloads the game. Long story texts stay Turkish for now.':'Oyunu yeniden yükler.'}</small></div>`;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-lang12]');if(!b)return;if(b.dataset.lang12!==langMode489()||new URLSearchParams(location.search).has('lang'))setLang12(b.dataset.lang12);});
 /* başlık ekranında küçük TR/EN anahtarı */
 setTimeout(()=>{try{const t=document.createElement('button');t.id='lang12';t.type='button';t.textContent=LANG12==='en'?'TR':'EN';t.title=LANG12==='en'?'Türkçe':'English';t.onclick=()=>setLang12(LANG12==='en'?'tr':'en');document.body.appendChild(t);
  const st=document.createElement('style');st.textContent='#lang12{position:fixed;left:8px;top:8px;z-index:40;background:rgba(20,14,10,.75);border:1px solid #6a4a2a;color:#e8c890;font:600 11px Cinzel,Georgia,serif;border-radius:6px;padding:4px 8px;cursor:pointer}body.playing #lang12{display:none}';document.head.appendChild(st);

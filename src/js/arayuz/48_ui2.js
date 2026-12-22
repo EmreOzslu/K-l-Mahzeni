@@ -24,7 +24,4 @@ document.addEventListener('pointerdown',e=>{const x=e.target.closest&&e.target.c
 /* 5) elit/düşman can barları daha ince */
 try{barGeo.scale(1,.55,1);}catch(e){}
 /* 6) alt bar: boyut aynı, parçalar iki yana açılır (%5 genişlik) ve biraz aşağı (%3) */
-{const _hl=hudLayout;hudLayout=function(){const r=_hl.apply(this,arguments);try{if(HMODE==='bar'){const vw=innerWidth,vh=innerHeight,dx=vw*.025,dy=vh*.01;
- const L=$('#hL'),C=$('#hC'),R=$('#hR');const mv=(el,x)=>{el.style.left=(parseFloat(el.style.left)+x)+'px';el.style.bottom=(parseFloat(el.style.bottom)-dy)+'px';};mv(L,-dx);mv(R,dx);mv(C,0);
- document.documentElement.style.setProperty('--hudH',Math.max(0,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hudH'))-dy).toFixed(0)+'px');}}catch(e){}return r;};}
 try{hudLayout();}catch(e){}

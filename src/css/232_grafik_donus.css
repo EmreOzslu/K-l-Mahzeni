@@ -1,0 +1,9 @@
+/* HTML remains available while the GPU canvas cannot draw. */
+#gfxRepair69{
+ position:fixed;z-index:2147483646;inset:0;display:grid;place-content:center;justify-items:center;
+ gap:10px;padding:24px;text-align:center;background:#100e0cec;color:#f1ddbc;pointer-events:auto;
+}
+#gfxRepair69 h2,#gfxRepair69 p{margin:0;max-width:34rem}
+#gfxRepair69 h2{font-size:clamp(20px,5vw,32px)}
+#gfxRepair69 p{font:15px/1.5 system-ui,sans-serif}
+#gfxRepair69 button[hidden]{display:none}

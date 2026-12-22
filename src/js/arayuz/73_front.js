@@ -6,9 +6,9 @@
  const wrap=document.createElement('div');wrap.className='fr5w';
  wrap.innerHTML=`<div class="fr5ash">${ash}</div><div class="fr5l"><div class="fr5logo"></div><div class="fr5tag"><span></span>BİR İNİŞ HİKÂYESİ · SEZON 1<span></span></div><div class="fr5m"></div><div class="fr5hint">Dokunmatik: solda joystick, sağda beceriler · Klavye: WASD, Space, 1–4, Shift, Q/E</div></div>
  <button class="fr5acc" id="fr5acc"></button><div class="fr5ver">${typeof KMLBL!=='undefined'?KMLBL.toLocaleUpperCase('tr-TR'):''}</div>`;
- if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Kül Mahzeni</h1>';
+ if(logo)wrap.querySelector('.fr5logo').appendChild(logo);else wrap.querySelector('.fr5logo').innerHTML='<h1>Ashbelow</h1>';
  const m=wrap.querySelector('.fr5m');const item=(b,ic,sub)=>{b.classList.add('fr5i');b.dataset.ic=ic;if(sub)b.dataset.sub=sub;m.appendChild(b);};
- item(cont,'▶');item(nw,'✦','Sekiz sınıftan birini seç');item(sl,'❖','Tüm karakterlerin');
+ item(cont,'▶');item(nw,'✦','Kül Şövalyesi veya Fırtına Cadısı ile başla');item(sl,'❖','Tüm karakterlerin');
  const ab=document.createElement('button');ab.className='btn';ab.id='bAcc';ab.textContent='Hesap';item(ab,'☁','Kayıtların her cihazda');ab.onclick=()=>accOpen();
  box.style.display='none';st.appendChild(wrap);
  const acc=document.createElement('div');acc.id='accO';acc.className='hide';document.body.appendChild(acc);
@@ -52,14 +52,14 @@ function accPanelRender(){const o=$('#accO');let h=`<div class="acc5"><button cl
  const n=$('#cName');if(n)n.addEventListener('input',()=>crSteps());})();
 function crSteps(){const s=$$('.cr5h i');if(!s.length)return;const nm=(($('#cName')||{}).value||'').trim().length>=2;s[1].classList.toggle('on',nm);s[2].classList.toggle('on',nm&&SELCLOAK>0);}
 {const _rc=renderCreate;renderCreate=function(){const r=_rc.apply(this,arguments);try{const C=CLASSES[SELCLS];const c=$('#createO');c.style.setProperty('--cc5',C.rc);
- const dif=C.stars&&C.stars.diff||1;$('#cr5p').innerHTML=`<small>${esc(C.res||'')} · ${C.wpn.map(w=>({sword:'kılıç',axe:'balta',mace:'gürz',great:'çift el',staff:'asa',wand:'değnek',orb:'küre',bow:'yay',dagger:'hançer',scythe:'tırpan',xbow:'arbalet'})[w]||w).join(' · ')}</small><b>${C.n}</b><em>Zorluk ${'◆'.repeat(dif)}<u>${'◆'.repeat(5-dif)}</u></em>`;
+ const dif=C.stars&&C.stars.diff||1;$('#cr5p').innerHTML=`<small>${esc(C.res||'')} · ${C.wpn.map(creatorWeapon178).join(' · ')}</small><b>${C.n}</b><em>Zorluk ${'◆'.repeat(dif)}<u>${'◆'.repeat(5-dif)}</u></em>`;
  const p=$('#cr5p');p.classList.remove('in');void p.offsetWidth;p.classList.add('in');crSteps();}catch(e){}return r;};}
-{const _pt=previewTick;previewTick=function(dt){const r=_pt.apply(this,arguments);try{if(MODE==='create'&&P&&P.rig){const ph=innerHeight<500;camera.position.set(23.2,ph?1.9:2.05,16.5+(ph?5.2:5.5));camera.lookAt(23.2,ph?1.05:1.15,16.5);torch.intensity=1.25;}}catch(e){}return r;};}
+{const _pt=previewTick;previewTick=function(dt){const r=_pt.apply(this,arguments);try{if(MODE==='create'&&P&&P.rig){const ph=innerHeight<500;camera.position.set(30.2,ph?1.95:2.1,33.4+(ph?5.0:5.4));camera.lookAt(30.2,ph?1.1:1.2,33.4);torch.intensity=1.25;}}catch(e){}return r;};}
 /* açılış: wrapper'lar kurulmadan önce çizilen başlığı yenile; başlık/yaratma ekranında dünya etiketlerini gizle */
 setTimeout(()=>{try{if(MODE==='title')showTitle(true);frAccChip();}catch(e){}},0);
 setInterval(()=>{try{document.body.classList.toggle('m5menu',MODE==='title'||MODE==='create');}catch(e){}},250);
 /* yaratma sahnesi: kamera ile karakter arasından geçen NPC/obje görüntüyü kapatmasın */
 const CRH5=new Set();
 setInterval(()=>{try{const on=MODE==='create'&&P&&P.rig;const L=on?[...(Z&&Z.group?Z.group.children:[]),...scene.children]:[];
- if(on){for(const o of L){if(o===P.rig.root||!o.visible||o.isLight||o.isCamera)continue;const p=o.position;if(p.x>20.6&&p.x<25.8&&p.z>17.2&&p.z<23.5&&!(o.geometry&&o.isInstancedMesh)){o.visible=false;CRH5.add(o);}}}
+ if(on){for(const o of L){if(o===P.rig.root||!o.visible||o.isLight||o.isCamera)continue;const p=o.position;if(p.x>27.6&&p.x<32.8&&p.z>33.8&&p.z<40.0&&!(o.geometry&&o.isInstancedMesh)){o.visible=false;CRH5.add(o);}}}
  else if(CRH5.size){CRH5.forEach(o=>o.visible=true);CRH5.clear();}}catch(e){}},120);

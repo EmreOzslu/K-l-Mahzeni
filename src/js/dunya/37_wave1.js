@@ -3,7 +3,7 @@ PERSIST.push('lore');
 const LORE=[
  'Kül ilk yağdığında kimse korkmadı. Sıcaktı. Çocuklar avuçlarına aldı.',
  'Mahzeni kazanlar kral için değil, sıcaklık için kazdı. Aşağıda ateş hâlâ yanıyor diyorlardı.',
- 'Demirci Ozan bu kapıyı üç kez mühürledi. Üçünde de sabah açık buldu.',
+ 'Demirci Aldrek bu kapıyı üç kez mühürledi. Üçünde de sabah açık buldu.',
  'Ziyafet bitmeden ışıklar söndü. Tabaklar hâlâ dolu, misafirler hâlâ oturuyor.',
  'Turkuaz alev yakmaz; hatırlatır. Unuttuğun her şeyi, tek tek.',
  'Zincirler aşağıyı tutmak için değildi. Yukarıdakileri aşağı çekmek içindi.',
@@ -47,7 +47,7 @@ function w1Gen(z){if(!realFloor(z)||z.w1)return;z.w1=1;const s=z.rooms[0];
  for(const r of z.rooms){if(r===s||!chance(.35))continue;for(let k=0;k<RI(1,2);k++){const p=randIn(z,r,1.3);if(!p)continue;const g=propMesh('barrel',z,p.x,p.z);g.traverse(m=>{if(m.material&&m.material.color){m.material=m.material.clone();m.material.color.multiplyScalar(.7).add(new THREE.Color(0x401008));}});const c=mesh(RG.cyl,mkMat(0xff3a10,{e:0xff3010,ei:1.4,nomap:1}),g,0,.8,0,.12,.06,.12);z.brk.push({x:p.x,z:p.z,r:.4,g,kind:'barrel',boom:1});}}
 }
 {const _bp=breakProp;breakProp=function(b){const was=b.dead;_bp(b);if(was||!b.boom||!Z)return;const x=b.x,y=b.z;after(.12,()=>{fireBurst(x,.5,y,1.6);ringFx(x,y,0xff7020,.3,3.2,.45);flashFx(x,1,y,0xffa040,4,.25);shake(.35);sfx('boom');
- const s=uS();if(s)hitArea(x,y,3,Object.assign({},s,{call:1}),2.2,{kb:8});if(dist(P.x,P.z,x,y)<2.6)enemyHitPlayer(null,ST.maxHp*.12,'fire','aoe');for(const o of Z.brk)if(!o.dead&&o.boom&&dist(o.x,o.z,x,y)<3.2)after(.18,()=>breakProp(o));decal(TEX.scorch,x,y,3,0xffffff,.8,30);});};}
+ const s=uS();if(s)hitArea(x,y,3,Object.assign({},s,{call:1}),2.2,{kb:8});if(dist(P.x,P.z,x,y)<2.6)enemyHitPlayer(null,ST.maxHp*.12,'fire','aoe');for(const o of Z.brk)if(!o.dead&&o.boom&&dist(o.x,o.z,x,y)<3.2)after(.18,()=>breakProp(o));impactDecal(TEX.scorch,x,y,3,0xffffff,.8,30);});};}
 {const _efw=enterFloor;enterFloor=function(f,s){const b=Z;_efw(f,s);if(Z!==b&&Z&&!guestNet())try{w1Gen(Z);}catch(e){console.warn('w1Gen',e);}};}
 /* oda olayları + nefes + tuzaklar + roller + patron sahnesi */
 let W1T=0;
@@ -63,7 +63,7 @@ XTICK.push(dt=>{if(!Z||!Z.w1||!P||P.dead||guestNet())return;W1T+=dt;
  if(W1T<.25)return;const step=W1T;W1T=0;
  for(const e of Z.enemies){if(e.dead||!e.aggro||e.ally)continue;const d=dist(e.x,e.z,P.x,P.z);
   /* ağır gövde: okunabilir yer sarsıntısı */
-  if(!e.boss&&((e.d.sc||1)>=1.25||e.d.ai==='slammer'||e.rar>=2)&&d<4.5){e.w1s=(e.w1s==null?R(2,4):e.w1s)-step;if(e.w1s<=0&&!(e.ail&&(e.ail.frozen>0||e.ail.stunned>0))){e.w1s=R(6,8);const tx=e.x+(P.x-e.x)*.55,tz=e.z+(P.z-e.z)*.55;tele({shape:'circle',x:tx,z:tz,r:2.2,delay:.95,dmg:e.dmg*1.7,el:e.d.el||'phys',own:'e',src:e,col:0xff6a20,cancelOnDeath:1,onRes:()=>{shake(.25);smoke(tx,.2,tz,10,[.25,.2,.15],1,.8);sfx('slam');}});}}
+  if(!haskOwns557(Z,e)&&!e.boss&&((e.d.sc||1)>=1.25||e.d.ai==='slammer'||e.rar>=2)&&d<4.5){e.w1s=(e.w1s==null?R(2,4):e.w1s)-step;if(e.w1s<=0&&!(e.ail&&(e.ail.frozen>0||e.ail.stunned>0))){e.w1s=R(6,8);const tx=e.x+(P.x-e.x)*.55,tz=e.z+(P.z-e.z)*.55;tele({shape:'circle',x:tx,z:tz,r:2.2,delay:.95,dmg:e.dmg*1.7,el:e.d.el||'phys',own:'e',src:e,col:0xff6a20,cancelOnDeath:1,onRes:()=>{shake(.25);smoke(tx,.2,tz,10,[.25,.2,.15],1,.8);sfx('slam');}});}}
   /* şaman: yakındakileri iyileştirir, önce onu öldür */
   if(e.role==='saman'){e.w1h=(e.w1h==null?3:e.w1h)-step;if(e.w1h<=0){e.w1h=5;ringFx(e.x,e.z,0x6aff8a,.3,6,.6);let k=0;for(const o of Z.enemies)if(!o.dead&&o!==e&&dist(o.x,o.z,e.x,e.z)<6&&o.hp<o.max){o.hp=Math.min(o.max,o.hp+o.max*.1);k++;sparks(o.x,1.4,o.z,[[.4,1,.5]],5,2,.4,.1);}if(k&&chance(.4))msg('<b style="color:#6aff8a">Şaman</b> sürüyü iyileştiriyor — önce onu indir');}}}
  /* patron sahnesi */

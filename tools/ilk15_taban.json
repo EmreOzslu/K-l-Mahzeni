@@ -1,0 +1,38 @@
+{
+ "tab": {
+  "acilis": {
+   "modal": 0,
+   "banner": 0,
+   "msg": 0,
+   "say": 0,
+   "tip": 0,
+   "ntf": 0
+  },
+  "kale": {
+   "modal": 0,
+   "banner": 1,
+   "msg": 0,
+   "say": 0,
+   "tip": 0,
+   "ntf": 0
+  },
+  "kat1": {
+   "modal": 0,
+   "banner": 5,
+   "msg": 8,
+   "say": 1,
+   "tip": 1,
+   "ntf": 0
+  },
+  "kat2": {
+   "modal": 0,
+   "banner": 4,
+   "msg": 7,
+   "say": 0,
+   "tip": 1,
+   "ntf": 0
+  }
+ },
+ "toplam": 28,
+ "not": "2026-12-12 V8-12 sonrası; önce 34"
+}

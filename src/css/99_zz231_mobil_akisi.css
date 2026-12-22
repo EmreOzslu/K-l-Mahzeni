@@ -1,0 +1,33 @@
+/* Kısa yatay dokunmatik ekranlarda iki gerçek, bağımsız kaydırma alanı. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ html body #startO.fr5 .fr5l{
+  box-sizing:border-box;min-height:0;margin-block:0;
+  max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
+  justify-content:flex-start;touch-action:pan-y;overscroll-behavior-y:contain;
+  scroll-padding-block:8px
+ }
+ html body #startO.fr5 .fr5l>*{flex-shrink:0}
+ html body #createO.cr5.folio178 .cr{
+  box-sizing:border-box;top:max(7px,env(safe-area-inset-top))!important;
+  bottom:max(7px,env(safe-area-inset-bottom))!important;
+  right:max(var(--pad178),env(safe-area-inset-right))!important;
+  height:auto!important;min-height:0!important;overflow-y:auto!important;
+  max-height:calc(100dvh - max(7px,env(safe-area-inset-top)) - max(7px,env(safe-area-inset-bottom)))!important;
+  align-content:start;justify-content:flex-start;touch-action:pan-y;
+  overscroll-behavior-y:contain;scroll-padding-block:6px 54px
+ }
+ html body #createO.cr5.folio178 .cr>*{flex-shrink:0}
+ html body #createO.cr5.folio178 .cr .row.cgo{
+  position:sticky!important;bottom:0!important;z-index:2;
+  padding:3px 0 5px!important;margin:0!important
+ }
+ html body #createO.cr5.folio178 #cCloak{touch-action:auto;flex-wrap:wrap!important}
+}
+/* Savaş alanında açılış/ödül/seviye bildiriminin yalnız bir satırı görünür. */
+html body.hud-mob #banner.show[data-note230]{
+ top:calc(var(--t-st,0px) + 4px)!important;
+ max-width:min(34vw,184px)!important;gap:4px!important;padding:2px 5px!important;
+ white-space:nowrap!important;overflow:hidden!important
+}
+html body.hud-mob #banner.show[data-note230] h2{flex:none;max-width:100%;overflow:hidden;white-space:nowrap!important;text-overflow:ellipsis!important}
+html body.hud-mob #banner.show[data-note230] p{min-width:0;overflow:hidden;white-space:nowrap!important;text-overflow:ellipsis!important}

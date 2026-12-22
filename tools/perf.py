@@ -24,7 +24,7 @@ async def one(FLOOR):
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path=os.environ.get('KM_CHROME') or sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux64/chrome'))[0],args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
         mob=W<1000
-        ctx=await b.new_context(viewport={'width':W,'height':H},is_mobile=mob,has_touch=mob,user_agent='Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36' if mob else None)
+        ctx=await b.new_context(viewport={'width':W,'height':H},is_mobile=mob,device_scale_factor=float(os.environ.get('KM_DPR','1')),has_touch=mob,user_agent='Mozilla/5.0 (Linux; Android 14; SM-S721B) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36' if mob else None)
         pg=await ctx.new_page(); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:200]))
         await pg.add_init_script("localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');"+PRE)
         await pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'); await pg.wait_for_timeout(4000)
@@ -32,7 +32,9 @@ async def one(FLOOR):
         clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
         await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
         await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
-        await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
+        await pg.evaluate("()=>document.querySelector('#cGo').click()")
+        if FLOOR!='intro': await pg.locator('#shipIntro176 .shipSkip176').click(timeout=60000)
+        await pg.wait_for_timeout(5000); await ev(clean)
         if FLOOR!='intro': await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)  # kale = gerçek oynanış (giriş sinematiği ayrı senaryo: intro)
         if FLOOR not in('town','intro'):
             await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(6000); await ev(clean)

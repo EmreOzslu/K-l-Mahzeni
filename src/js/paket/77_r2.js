@@ -29,7 +29,7 @@ const RN7={t:0,kan:0};
   if(ru==='patla'&&e.dead&&!e.p7){e.p7=1;fireBurst&&fireBurst(e.x,.8,e.z,.9);hitArea(e.x,e.z,2.2,s,.6,{r7:1,kb:3});}}catch(x){}return r;};}
 /* ---- 2) KURAL DEĞİŞTİREN 20 EŞSİZ ---- */
 const UNI7=[
- ['yarik','weapon','Yarık Açan','Her beceri önünde ilerleyen bir yer yarığı açar (%60).',{cast(s){const f=P.face,sx=Math.sin(f),cz=Math.cos(f);const t=uS();if(!t)return;for(let i=1;i<=3;i++)after(i*.09,()=>{const x=P.x+sx*i*1.4,z=P.z+cz*i*1.4;decal&&decal(TEX.crack,x,z,1.6,0xffffff,.7,3);hitArea(x,z,1.2,t,.6,{kb:2});});}},{physP:30,aspd:8}],
+ ['yarik','weapon','Yarık Açan','Her beceri önünde ilerleyen bir yer yarığı açar (%60).',{cast(s){const f=P.face,sx=Math.sin(f),cz=Math.cos(f);const t=uS();if(!t)return;for(let i=1;i<=3;i++)after(i*.09,()=>{const x=P.x+sx*i*1.4,z=P.z+cz*i*1.4;impactDecal(TEX.crack,x,z,1.6,0xffffff,.7,3);hitArea(x,z,1.2,t,.6,{kb:2});});}},{physP:30,aspd:8}],
  ['kuzgun','boots','Kuzgun Taklası','Takla attığın yerde 0,3 sn sonra hayalet bıçaklar patlar (%90).',{roll(){const x=P.x,z=P.z;after(.3,()=>{const s=uS();if(s){hitArea(x,z,2.2,s,.9,{kb:3});ringFx(x,z,0x9a7aff,.2,2.2,.35);}});}},{move:12,eva:40}],
  ['ruhhasat','amulet','Ruh Hasadı','Her öldürme etrafında dönen bir ruh küresi ekler (en fazla 6); küreler değdiği düşmana vurur.',{kill(){P.orb7=Math.min(6,(P.orb7||0)+1);P.orbT7=8;},tick(dt){if(!P.orb7)return;P.orbT7-=dt;if(P.orbT7<=0){P.orb7=0;return;}P.orbA7=(P.orbA7||0)+dt*3;if((P.orbH7=(P.orbH7||0)-dt)<=0){P.orbH7=.3;const s=uS();if(!s)return;for(let i=0;i<P.orb7;i++){const a=P.orbA7+i/P.orb7*6.28,x=P.x+Math.sin(a)*1.6,z=P.z+Math.cos(a)*1.6;if(chance(.5))sparks(x,1,z,[[.6,.8,1]],2,1,.3,.06);const e=near7(x,z,.8);if(e)dealHit(e,s,.25,{noLuck:1});}}}},{spellP:25,es:30}],
  ['buzkalp','armor','Buz Kalbi','Kritik vuruşların düşmanı 1 sn dondurur.',{hit(e,s,t,cr){if(cr&&!e.boss)e.ail.frozen=Math.max(e.ail.frozen||0,1);}},{coldRes:25,life:40}],
@@ -57,19 +57,19 @@ const UNI7IDS=new Set();
  try{UCACHE.sig='';}catch(e){}}
 /* ---- 3) İNİŞ DALLARI: her 5 katlık bölüm için 3 daldan birini seç (biyom + risk + ödül) ---- */
 const ATL7=[{k:'kor',n:'Kor Dalı',b:'Demir Dökümhane',risk:'Düşman hasarı +%25',rew:'Ganimet +%40',dm:1.25,hp:1,wq:40,xp:0},
- {k:'kemik',n:'Kemik Dalı',b:'Kemik Ossuaryumu',risk:'Düşman canı +%30',rew:'Tecrübe +%35',dm:1,hp:1.3,wq:0,xp:35},
- {k:'kristal',n:'Kristal Dalı',b:'Kristal Damarı',risk:'Düşman canı ve hasarı +%15',rew:'Ganimet +%20, tecrübe +%20',dm:1.15,hp:1.15,wq:20,xp:20},
- {k:'golge',n:'Gölge Dalı',b:'Batık Türbe',risk:'Düşman hasarı +%40',rew:'Ganimet +%60',dm:1.4,hp:1,wq:60,xp:0},
- {k:'buz',n:'Buz Dalı',b:'Buz Mahzeni',risk:'Düşman canı +%20',rew:'Tecrübe +%20, ganimet +%15',dm:1,hp:1.2,wq:15,xp:20},
- {k:'katedral',n:'Katedral Dalı',b:'Çökmüş Katedral',risk:'Risk yok',rew:'Dengeli yolculuk',dm:1,hp:1,wq:0,xp:0}];
+ {k:'kemik',en:['Bone Branch','Enemy life +30%','Experience +35%'],n:'Kemik Dalı',b:'Kemik Ossuaryumu',risk:'Düşman canı +%30',rew:'Tecrübe +%35',dm:1,hp:1.3,wq:0,xp:35},
+ {k:'kristal',en:['Crystal Branch','Enemy life and damage +15%','Loot +20%, experience +20%'],n:'Kristal Dalı',b:'Kristal Damarı',risk:'Düşman canı ve hasarı +%15',rew:'Ganimet +%20, tecrübe +%20',dm:1.15,hp:1.15,wq:20,xp:20},
+ {k:'golge',en:['Shadow Branch','Enemy damage +40%','Loot +60%'],n:'Gölge Dalı',b:'Batık Türbe',risk:'Düşman hasarı +%40',rew:'Ganimet +%60',dm:1.4,hp:1,wq:60,xp:0},
+ {k:'buz',en:['Ice Branch','Enemy life +20%','Experience +20%, loot +15%'],n:'Buz Dalı',b:'Buz Mahzeni',risk:'Düşman canı +%20',rew:'Tecrübe +%20, ganimet +%15',dm:1,hp:1.2,wq:15,xp:20},
+ {k:'katedral',en:['Cathedral Branch','No risk','A steady descent'],n:'Katedral Dalı',b:'Çökmüş Katedral',risk:'Risk yok',rew:'Dengeli yolculuk',dm:1,hp:1,wq:0,xp:0}];
 function atlSeg7(f){return Math.floor((f-1)/5);}
 function atlCur7(){if(!P||!Z||Z.kind!=='dungeon'||!Z.floor)return null;const k=(P.atl7||{})[atlSeg7(Z.floor)];return ATL7.find(a=>a.k===k)||null;}
 function atlOpts7(seg){const r=mulberry(seg*131+7);const L=ATL7.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]];}return L.slice(0,3);}
 {const _bo=biomeOf;biomeOf=function(z){const B=_bo.apply(this,arguments);try{if(B&&P&&P.atl7&&z.floor&&!z.reg9){const k=P.atl7[atlSeg7(z.floor)];const a=ATL7.find(x=>x.k===k);if(a){const bb=BIOMES.find(x=>x.n===a.b);if(bb&&((z.floor||1)%2===1))return bb;}}}catch(e){}return B;};}
-{const _ef=enterFloor;enterFloor=function(f){const r=_ef.apply(this,arguments);setTimeout(()=>{try{if(!Z||Z.kind!=='dungeon'||!Z.floor)return;const seg=atlSeg7(Z.floor);P.atl7=P.atl7||{};
+{const _ef=enterFloor;enterFloor=function(f){const r=_ef.apply(this,arguments),zone=Z,owner=P;setTimeout(()=>{try{if(!P||P!==owner||P.dead||Z!==zone||!Z||Z.kind!=='dungeon'||!Z.floor)return;const seg=atlSeg7(Z.floor);P.atl7=P.atl7||{};
   if(Z.floor>=6&&P.atl7[seg]==null&&!$('#atl7'))atlShow7(seg);const a=atlCur7();if(a){Z.wq=(Z.wq||0)+a.wq;Z.atl7=a;}}catch(e){}},700);return r;};}
-function atlShow7(seg){const O=atlOpts7(seg);const d=document.createElement('div');d.id='atl7';
- d.innerHTML=`<div class="atl7"><small>İNİŞ DALLARI · ${seg*5+1}–${seg*5+5}. katlar</small><h2>Hangi dala ineceksin?</h2>${(()=>{try{const T=THEMES9[(seg*5+5)%THEMES9.length];return '<em class="rg9">Diyar: '+T.n+'</em>';}catch(e){return '';}})()}<div class="atl7r">${O.map(a=>`<button data-a="${a.k}"><b>${a.n}</b><span class="r">⚠ ${a.risk}</span><span class="g">✦ ${a.rew}</span></button>`).join('')}</div><p>Seçim bu 5 katlık diyar boyunca geçerli; risk ve ödül birlikte gelir. 5. kat devasadır.</p></div>`;
+function atlShow7(seg){const E7=typeof LANG12!=='undefined'&&LANG12==='en',O=atlOpts7(seg).map(a=>E7?Object.assign({},a,{n:a.en[0],risk:a.en[1],rew:a.en[2]}):a);const d=document.createElement('div');d.id='atl7';
+ d.innerHTML=`<div class="atl7"><small>${E7?`DESCENT BRANCHES · FLOORS ${seg*5+1}–${seg*5+5}`:`İNİŞ DALLARI · ${seg*5+1}–${seg*5+5}. KATLAR`}</small><h2>${E7?'Which branch will you take?':'HANGİ DALA İNECEKSİN?'}</h2>${(()=>{try{const T=THEMES9[(seg*5+5)%THEMES9.length];return '<em class="rg9">'+(E7?'Realm: ':'Diyar: ')+T.n+'</em>';}catch(e){return '';}})()}<div class="atl7r">${O.map(a=>`<button data-a="${a.k}"><b>${a.n}</b><span class="r">⚠ ${a.risk}</span><span class="g">✦ ${a.rew}</span></button>`).join('')}</div><p>${E7?'Your choice lasts for this five-floor realm; risk and reward come together. The fifth floor is colossal.':'Seçim bu 5 katlık diyar boyunca geçerli; risk ve ödül birlikte gelir. 5. kat devasadır.'}</p></div>`;
  document.body.appendChild(d);d.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;P.atl7[seg]=b.dataset.a;const a=ATL7.find(x=>x.k===b.dataset.a);if(Z){Z.wq=(Z.wq||0)+a.wq;Z.atl7=a;}d.remove();save();llPush(`⌖ ${a.n} seçildi · ${a.rew}`);sfx('click');};}
 {const _se=spawnEnemy;spawnEnemy=function(z){const e=_se.apply(this,arguments);try{const a=z&&z.atl7;if(e&&a&&!e.ally){e.hp*=a.hp;e.max*=a.hp;e.dmg*=a.dm;if(a.xp)e.xpm=(e.xpm||1)*(1+a.xp/100);}}catch(x){}return e;};}
 /* ---- 4) YAŞAYAN SİLAH: her silah öldürdükçe uyanır (500 / 2000 / 6000) ---- */
@@ -83,7 +83,7 @@ function besLv7(t){const n=((P.bk7||{})[t])||0;return n>=1000?15:n>=500?10:n>=10
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if(e&&e.t&&!e.ally&&!e.boss){P.bk7=P.bk7||{};const t=String(e.t).replace(/^v_/,'');const b0=besLv7(t);P.bk7[t]=(P.bk7[t]||0)+1;const b1=besLv7(t);if(b1>b0)llPush(`❧ Araştırma: ${(ENEMY[t]&&ENEMY[t].n)||t} türüne +%${b1} hasar`);}}catch(x){}return r;};}
 {const _dh=dealHit;dealHit=function(e,s,mult,o){try{if(e&&e.t&&P.bk7){const b=besLv7(String(e.t).replace(/^v_/,''));if(b)mult=(mult==null?1:mult)*(1+b/100);}}catch(x){}return _dh.call(this,e,s,mult,o);};}
 /* ---- 6) BOSS AŞAMALARI: %66 ve %33'te öfke + çağrı + işaretli ezme ---- */
-function tele7(x,z,r,t,fn,col){const g=new THREE.Group();const rg=new THREE.Mesh(new THREE.RingGeometry(r*.92,r,48),new THREE.MeshBasicMaterial({color:col||0xff4020,transparent:true,opacity:.85,depthWrite:false}));const fl=new THREE.Mesh(new THREE.CircleGeometry(r,48),new THREE.MeshBasicMaterial({color:col||0xff4020,transparent:true,opacity:.22,depthWrite:false}));
+function tele7(x,z,r,t,fn,col){const g=new THREE.Group();const rg=new THREE.Mesh(new THREE.RingGeometry(r*.92,r,48),new THREE.MeshBasicMaterial({color:col||0xff4020,transparent:true,opacity:WARN_GROUND390.edge,depthWrite:false}));const fl=new THREE.Mesh(new THREE.CircleGeometry(r,48),new THREE.MeshBasicMaterial({color:col||0xff4020,transparent:true,opacity:WARN_GROUND390.fill,depthWrite:false}));
  rg.rotation.x=fl.rotation.x=-Math.PI/2;g.add(rg,fl);g.position.set(x,.06,z);fl.scale.set(.01,.01,.01);Z.group.add(g);const z0=Z;let a=0;const st=()=>{if(Z!==z0){return;}a+=1/30;const k=Math.min(1,a/t);fl.scale.setScalar(Math.max(.01,k));if(k<1)after(1/30,st);else{Z.group.remove(g);fn&&fn();}};st();}
 /* ---- 7) MAHZEN OLAYLARI: rehine · gezgin tüccar · lanetli düello · çöken tavan ---- */
 function evRoom7(){const L=(Z.rooms||[]).filter((r,i)=>i>0&&r!==Z.exitRoom&&dist(r.cx,r.cy,P.x,P.z)>10);return L.length?pick(L):null;}
@@ -108,8 +108,27 @@ const BURN7=[];
 {const _ke=killEnemy;killEnemy=function(e){const r=_ke.apply(this,arguments);try{if(e&&e.rig&&e.rig.mats&&!e.boss&&BURN7.length<40&&!(typeof FGOV!=='undefined'&&FGOV.lv>=3))BURN7.push({e,t:0,ms:e.rig.mats.filter(m=>m&&m.emissive)});}catch(x){}return r;};}
 XTICK.push(dt=>{for(let i=BURN7.length-1;i>=0;i--){const b=BURN7[i];b.t+=dt;const k=Math.min(1,b.t/.7);for(const m of b.ms){m.emissive.setRGB(1,.35*(1-k)+.1,.05);m.emissiveIntensity=Math.sin(k*Math.PI)*1.8;}
  if(chance(dt*18)&&b.e.rig)PA.emit(b.e.x+R(-.3,.3),R(.3,1.4),b.e.z+R(-.3,.3),R(-.3,.3),R(.8,1.8),R(-.3,.3),.7,.12,[[1,.6,.2],[1,.3,.05]]);if(k>=1)BURN7.splice(i,1);}});
-const CAM7={m:1};XTICK.push(dt=>{if(!ok7())return;let n=0,boss=false;for(const e of Z.enemies){if(e.dead||e.ally)continue;const d=dist(e.x,e.z,P.x,P.z);if(d<9)n++;if(e.boss&&e.aggro&&d<14)boss=true;}
- const want=boss?.93:n>=12?1.12:n>=7?1.05:1;const zt=cam.zoomT||1;if(zt>.8&&zt<1.3){const base=zt/CAM7.m;CAM7.m+= (want-CAM7.m)*Math.min(1,dt*1.5);cam.zoomT=base*CAM7.m;}});
+// Keep the player's own zoom intact. Follow the closest engaged boss,
+ // with a bounded offset even in portrait and when it teleports.
+const CAM7={m:1,x:0,z:0,zone:null};
+XTICK.push(dt=>{
+ const c=CAM7;
+ if(!ok7()||c.zone!==Z||SET.nf12||KOR182.reduce.matches){
+  c.zone=Z;c.x=c.z=0;c.m=1;return;
+ }
+ let n=0,best=196,dx=0,dz=0;
+ for(const e of Z.enemies){
+  if(e.dead||e.ally)continue;
+  const x=e.x-P.x,z=e.z-P.z,d=x*x+z*z;
+  if(d<81)n++;
+  if(e.boss&&e.aggro&&d<best){best=d;dx=x;dz=z;}
+ }
+ const range=Math.sqrt(best),boss=best<196;
+ const pull=boss?Math.min(.22,(innerWidth<innerHeight?.65:1.15)/Math.max(1,range)):0;
+ const target=Math.max(n>=12?1.12:n>=7?1.05:1,boss?1.025+Math.min(.14,range*.016):1);
+ const k=1-Math.exp(-dt*3.4);
+ c.x+=(dx*pull-c.x)*k;c.z+=(dz*pull-c.z)*k;c.m+=(target-c.m)*(1-Math.exp(-dt*1.9));
+});
 {const _dm=drawMap;drawMap=function(){const r=_dm.apply(this,arguments);try{if(!Z||Z.kind==='town'||!Z.grid)return r;if(!Z.fog7){const c=document.createElement('canvas');c.width=Z.W;c.height=Z.H;Z.fog7=c;Z.fogx7=c.getContext('2d');Z.fogx7.fillStyle='#fff';}
   const fx=Z.fogx7,R7=7;fx.beginPath();fx.arc(P.x,P.z,R7,0,7);fx.fill();const cw=200,s=Math.min(cw/30,4.2)*(cam.zoom>1.1?.8:1),ox=cw/2-P.x*s,oy=cw/2-P.z*s;
   mmc.save();mmc.globalCompositeOperation='destination-in';mmc.imageSmoothingEnabled=true;mmc.drawImage(Z.fog7,ox,oy,Z.W*s,Z.H*s);mmc.restore();mmc.save();mmc.globalCompositeOperation='destination-over';mmc.fillStyle='rgba(10,6,4,.85)';mmc.fillRect(0,0,cw,cw);mmc.restore();}catch(e){}return r;};}

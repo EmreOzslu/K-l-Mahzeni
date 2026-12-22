@@ -1,0 +1,3 @@
+dal: main
+tarih: 2026-12-10
+modül: src/js/x/145_sehir.js

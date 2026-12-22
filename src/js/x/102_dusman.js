@@ -65,6 +65,67 @@ function feat10(r,x,o,B){const{M,S,D}=B,E=r.eyeM99||r.eye,met=typeof metal99==='
   else if(f==='chain'){P(PG99.chain('e-chn'+q99(B.w),[[-.17*B.w,.55,.07],[0,.36,.15],[.17*B.w,.55,.07]],.014),met,r.chest,[0,0,0]);}
   else if(f==='wings'){const g=PG99.strip('e-wng',.11,.78,4);const m=dbl('wng',0x17121a);for(const sd of[-1,1])for(let i=0;i<4;i++)P(g,m,r.chest,[sd*.07,.56-i*.02,-.13],[-.25-i*.12,sd*(.5+i*.08),sd*(.55+i*.32)]);}
  }}
+/* 547 · İlk iki Mahzen: mevcut deri/kumaş siluetini doğuşta şekillendir.
+   Orijinal rig ve birleştirme aynen yürür; oyun RNG'si ve çizim sayısı değişmez. */
+const SHAPE547=new WeakMap();
+let seed547=0x54700;
+function earlyStock547(z,t){
+ return z?.kind==='dungeon'&&z.act===0&&(z.floor===1||z.floor===2)&&!z.boss&&!z.world&&!z.kuyu&&!z.sea&&!z.train&&!z.pvp&&
+  (t==='caster'||t==='brute');
+}
+function dressStock547(r,t){
+ const hood=t==='caster',used=new WeakSet(),v=new THREE.Vector3(),inv=new THREE.Matrix4();
+ const process=(group,cut,side=1)=>{
+  if(!group||used.has(group))return;used.add(group);
+  for(const o of group.children){
+   if(!o.isMesh||!o.visible||o.isSkinnedMesh||o.isInstancedMesh||o===r.weapon||
+     Array.isArray(o.material)||o.material?.isMeshBasicMaterial||!o.geometry?.attributes?.position)continue;
+   o.updateMatrix();const m=o.matrix,src=o.geometry,
+     key=cut+side+'|'+m.elements.map(x=>Math.round(x*500)).join(',');
+   let store=SHAPE547.get(src);if(!store){store=new Map();SHAPE547.set(src,store);}
+   let fitted=store.get(key);
+   if(!fitted){
+    fitted=src.clone();inv.copy(m).invert();const pos=fitted.attributes.position;
+    for(let j=0;j<pos.count;j++){
+     v.fromBufferAttribute(pos,j).applyMatrix4(m);
+     const a=Math.atan2(v.z,v.x);
+     if(cut==='hem'){
+      // Belt-to-hem weight, vertical pleats, flattened scalloped trailing edge.
+      const u=Math.max(0,Math.min(1,(-v.y+.02)/.63)),p=u*(.095*Math.cos(a*5+.4*u)+.062*Math.cos(a*3-.28));
+      v.x*=.87+.12*u+p;v.z*=.77+.09*u+p;v.x+=.047*u*u;
+      v.y+=u*u*(.053*Math.sin(a*3+.40)+.024*Math.sin(a*5+.9));v.z-=.045*u*u;
+     }else if(cut==='stole'){
+      const h=Math.max(0,Math.min(1,(v.y-.13)/.45));
+      v.x*=.84+.19*h;v.z*=.91+.07*Math.cos(v.x*8);v.x+=.025*h*h;
+     }else if(cut==='sleeve'){
+      const u=Math.min(1,Math.abs(v.y)*1.9);
+      v.x*=.84+.10*Math.sin(6*u)+.09*Math.cos(a*4+.6);
+      v.z*=.76+.12*Math.cos(a*3+.2);v.x+=side*.032*u;
+      v.y+=Math.min(.021,u*.035)*Math.sin(a*3);
+     }else if(cut==='slab'){
+      const u=Math.max(0,Math.min(1,(v.y+.09)/.72));
+      v.x*=.90+.22*u;v.x+=.032*Math.sin(u*2.1);
+      v.z*=.88+.11*Math.sin(a*2+.6)*u;v.z-=.030*u;
+     }else{
+      const u=Math.min(1,Math.abs(v.y)*2.65),bulk=.87+.19*Math.sin(u*3.1);
+      v.x*=bulk*(1+.074*Math.cos(a*3+side*.7));v.z*=bulk*(.91+.10*Math.sin(a*2));
+      v.x+=side*.022*Math.sin(u*2.8);
+     }
+     v.applyMatrix4(inv);pos.setXYZ(j,v.x,v.y,v.z);
+    }
+    fitted.computeVertexNormals();fitted.computeBoundingBox();fitted.computeBoundingSphere();
+    fitted.name='stock547_'+cut;if(store.size<32){fitted.dispose=function(){};store.set(key,fitted);}else fitted.userData.own6=1;
+   }
+   o.geometry=fitted;
+  }
+ };
+ if(hood)process(r.skirt99,'hem');
+ process(r.hips,hood?'hem':'slab');process(r.chest,hood?'stole':'slab');
+ for(const [side,suffix] of [[-1,'L'],[1,'R']]){
+  for(const k of hood?['arm','elbow']:['arm','elbow','leg','knee'])process(r[k+suffix],hood?'sleeve':'sinew',side);
+ }
+ r.stock547=t;
+}
 function foe10(r,o,t){const A=arkOf10(t);if(!A||!r||!r.chest||!r.head||r.b99||r.gm||(typeof SET!=='undefined'&&SET.foe10===false))return 0;
  const sk=!!r.sk17;if(sk&&typeof unsk17==='function')unsk17(r);
  /* tür başına 4 beden çeşidi: birleşik geometri (fps17 G önbelleği) ve parça geometrileri tekrar kullanılır; doğuş ~2 ms ucuzlar, GPU belleği şişmez */
@@ -73,9 +134,10 @@ function foe10(r,o,t){const A=arkOf10(t);if(!A||!r||!r.chest||!r.head||r.b99||r.
  r.foe10=A.arch;r.ark10=A;r.base.chX=A.hunch;if(r.pose==='hunch')r.pose=null;
  if(typeof bsock99==='function')bsock99(r);/* imza parçaları kemiğe bağlı: kemik soket sayılır (tools/beden.py denetler) */
  feat10(r,AR10.T[t].x,o,Object.assign({w:A.w,belly:A.belly||0,gut:A.gut||0},r.bd99));
+ if(AR10.early547)seeded(seed547++,()=>dressStock547(r,t));
  /* V6-08 aşınma sıradan düşmanda yok (101_malzeme rig08: kalabalık maliyeti) */
  r.root.updateMatrixWorld(true);if(typeof sk17==='function'){r.sk17=null;sk17(r);if(typeof warmRig17==='function'&&MODE==='play')warmRig17(r);}return 1;}
-{const _s=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){AR10.t=o&&o.boss?null:t;let e;try{e=_s.apply(this,arguments);}finally{AR10.t=null;}if(e&&e.rig&&e.rig.foe10)e.rig.e10=e;return e;};}
+{const _s=spawnEnemy;spawnEnemy=function(z,t,x,y,rar,o){const had=AR10.early547;AR10.early547=earlyStock547(z,t);AR10.t=o&&o.boss?null:t;let e;try{e=_s.apply(this,arguments);}finally{AR10.t=null;AR10.early547=had;}if(e&&e.rig&&e.rig.foe10)e.rig.e10=e;return e;};}
 /* eski beden birleştirilip ısıtılmasın: foe10 zaten söküp yeni bedeni birleştirir ve ısıtır (doğuş başına bir sk17 + bir warmRig17; savaş ölçümü: takılma kaynağı) */
 {const _s=sk17;sk17=function(r){return AR10.hold?r:_s.apply(this,arguments);};const _w=warmRig17;warmRig17=function(r){if(!AR10.hold)return _w.apply(this,arguments);};}
 {const _b=buildRig;buildRig=function(o){const t=AR10.t;if(!(t&&o&&(o.rig==='hum'||o.rig==='robe')&&arkOf10(t)&&!(typeof SET!=='undefined'&&SET.foe10===false)))return _b.apply(this,arguments);

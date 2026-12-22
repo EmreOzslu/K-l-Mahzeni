@@ -11,6 +11,7 @@ Oyunun yapılacaklarının **tek kaynağı** burası. Eski listeler (D4_POE2, DI
 | `V5_saglam_temel.md` | performans, mühendislik, yayın |
 | `V6_canli_beden.md` | anatomi, duruş, giysi, malzeme (✅ tamam) |
 | `V7_istekler.md` | Emre'nin istekleri (eski N kodları + açık hata istekleri; eşleme tablosu dosyanın başında) |
+| `V8_yol_haritasi.md` | 20 kritik geliştirme (2026-12-12 denetimi); sırayla yapılır, ChatGPT/Codex kuralları dosya başında |
 | `sahip/` `bitti/` `sonek/` | madde başına durum dosyaları (elle düzenleme; `plan.py` yazar) |
 
 ## 5 faz · önerilen çalışma sırası (2026-12-07)

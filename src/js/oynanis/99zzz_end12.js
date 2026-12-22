@@ -1,6 +1,6 @@
 /* ================= Alfa 1.2 · Oyun sonu döngüsü
    • Uber kademe: 250. katı bir kez geçen, Kül Kalesi'ndeki Uber Sunağı'ndan son patronu ×3 can, ×1,6 hasar ile çağırır; garanti mitik + Uber Nişanı
-   • Haftalık rotasyon: her hafta bir bölge patronu "haftanın patronu"; o hafta ilk yenişte ek ödül (eşsiz + kor + altın)
+   • Haftalık rotasyon: her hafta bir bölge patronu "haftanın patronu"; o hafta ilk yenişte ek ödül (eşsiz şansı + kor + altın)
    • ★T1 yer etiketi 60_final.js'te zaten vardı (burada tekrar eklenmez)
    • Kademe kırpması: 20+ eşya seviyesinde, en yüksek kademenin 2 altındaki tabanlar artık düşmez
    • Üretim tezgâhında seçili etiketin isabet olasılığı tablosu (merhamet: 5 Parıltı → garanti, zaten vardı) ================= */
@@ -15,12 +15,12 @@ function enterUber12(){if(!uberOk12()){msg('Uber Sunağı 250. katı geçince a�
 {const _bd=bossDefeated;bossDefeated=function(e){const r=_bd.apply(this,arguments);try{
   if(e&&e.uber12){P.uber12=(P.uber12||0)+1;UB12.on=false;for(let i=0;i<2;i++)after(.8+i*.3,()=>{try{dropItem(makeMythic(Z.alvl+5,null,P.cls),e.x+R(-1,1),e.z+1.5);}catch(x){}});banner('UBER YENİLDİ','Uber Nişanı ×'+P.uber12);try{ntfCrit10('◆ UBER PATRON DÜŞTÜ','#3dffd0','uber');}catch(x){}}
   const wk='w'+weekNo();P.wk12=P.wk12||{};if(e&&!e.mapBoss&&Z&&Z.act===weekBoss12()&&!P.wk12[wk]&&!(typeof NET!=='undefined'&&NET.on&&!NET.host)){P.wk12={[wk]:1};
-   after(1.4,()=>{try{const u=makeUnique(Z.alvl+2);u.unid=false;dropItem(u,e.x+1,e.z+1);P.mats.kor=(P.mats.kor||0)+10;dropGold(Math.round(1200*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x+1,e.z-1);banner('HAFTANIN PATRONU','Haftalık ödül: eşsiz eşya · +10 Kor Özü · altın');}catch(x){}});}
+   after(1.4,()=>{try{const u=makeUnique(Z.alvl+2);u.unid=false;dropItem(u,e.x+1,e.z+1);P.mats.kor=(P.mats.kor||0)+10;dropGold(Math.round(1200*(1+Z.alvl*.6)*TIERS[P.tier].drop),e.x+1,e.z-1);banner('HAFTANIN PATRONU','Haftalık ödül: eşsiz şansı · +10 Kor Özü · altın');}catch(x){}});}
   save();}catch(x){console.warn('end12',x);}return r;};}
 try{townStation('uber12',15,27,0xff3a7a,'Uber Sunağı','oyun sonu · haftanın patronu',()=>openUber12());}catch(e){console.warn('uber12 st',e);}
 function openUber12(){const wb=weekBoss12(),done=P.wk12&&P.wk12['w'+weekNo()];const nx=7-((Date.now()/864e5+3)%7);
  modal(`<div class="rcw" style="border-color:#ff3a7a88;max-width:520px"><small>UBER SUNAĞI</small><h3>Oyun sonu</h3>
- <div style="text-align:left;line-height:1.6;font-size:13px"><b>Haftanın patronu:</b> ${esc(ACTS[wb].n)} bölge patronu (${(wb+1)*50}. kat) · ${done?'<span style="color:#7f7">bu hafta alındı</span>':'ilk yenişte eşsiz eşya + 10 Kor + altın'} · yenilenmeye ${Math.ceil(nx)} gün<br>
+ <div style="text-align:left;line-height:1.6;font-size:13px"><b>Haftanın patronu:</b> ${esc(ACTS[wb].n)} bölge patronu (${(wb+1)*50}. kat) · ${done?'<span style="color:#7f7">bu hafta alındı</span>':'ilk yenişte eşsiz şansı + 10 Kor + altın'} · yenilenmeye ${Math.ceil(nx)} gün<br>
  <b>Uber kademe:</b> son patron ×3 can, ×1,6 hasar · 2 garanti mitik · yenilen: ${P.uber12||0}<br>${uberOk12()?'':'<span style="color:#ffb060">Açılması için 250. katı geç.</span>'}</div>
  <div class="row" style="gap:8px;margin-top:12px;justify-content:center"><button class="btn pri" data-u12 ${uberOk12()?'':'disabled'}>Uber'e gir</button><button class="btn" data-u12x>Kapat</button></div></div>`,o=>{o.querySelector('[data-u12]').onclick=()=>{modalClose();enterUber12();};o.querySelector('[data-u12x]').onclick=modalClose;});}
 /* ---- ★T1 ---- */

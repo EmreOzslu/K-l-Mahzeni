@@ -17,7 +17,10 @@ function capsPush12(px,py,pz,A,B,rad,out){const abx=B.x-A.x,aby=B.y-A.y,abz=B.z-
  const cx=A.x+abx*t,cy=A.y+aby*t,cz=A.z+abz*t,dx=px-cx,dy=py-cy,dz=pz-cz,d=Math.hypot(dx,dy,dz);if(d>=rad||d<1e-5)return false;const s=rad/d;out[0]=cx+dx*s;out[1]=cy+dy*s;out[2]=cz+dz*s;return true;}
 const CLV12={A:[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],o:[0,0,0],chI:new THREE.Matrix4()};
 function clothStep12(r,dt){const cp=r.cape;if(!cp||!cp.parent)return;const S=r.cl12||clothInit12(r);const C=CL12.C,R=CL12.R,n=C*R,p=S.p,o=S.o;
- cp.rotation.set(.05,0,0);r.root.updateMatrixWorld(true);const M=cp.matrixWorld;const e=M.elements;
+ cp.rotation.set(.05,0,0);r.root.updateMatrixWorld(true);
+ /* Kaynak iskelet güncel kalır. Pelerin geri gelirse eski ataleti değil yeni pozu kullan. */
+ if(hiddenCape23(r)){S.ok=false;return;}
+ const M=cp.matrixWorld;const e=M.elements;
  const tw=(i,out)=>{const x=S.rest[i*3],y=S.rest[i*3+1],z=S.rest[i*3+2];out[0]=e[0]*x+e[4]*y+e[8]*z+e[12];out[1]=e[1]*x+e[5]*y+e[9]*z+e[13];out[2]=e[2]*x+e[6]*y+e[10]*z+e[14];};
  const w=[0,0,0];r.root.getWorldPosition(BD12.a);
  if(!S.ok||BD12.a.distanceTo(S.lp)>3){for(let k=0;k<n;k++){tw(k,w);p[k*3]=o[k*3]=w[0];p[k*3+1]=o[k*3+1]=w[1];p[k*3+2]=o[k*3+2]=w[2];}

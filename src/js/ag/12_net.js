@@ -120,8 +120,8 @@ function netOnSpawn(z,e){if(z.nidC==null)z.nidC=0;if(!z.netReady){e.nid=z.nidC++
 function netFX(m){const o=m.o;o.own='e';o.src=null;o.net=1;if(m.t==='tele')tele(o);else if(m.t==='proj')spawnProj(o);}
 function netEmitFX(t,o){if(!NET.on||!NET.host||o.net||o.own!=='e'||NET.cosm)return;const c={};for(const k in o){const v=o[k];if(v==null||typeof v==='function'||typeof v==='object'&&!Array.isArray(v))continue;c[k]=v;}bcast({k:'fx',z:zoneKey(),t,o:c});}
 /* ---- remote skills: cosmetic replay ---- */
-function netSkill(m){if(m.i===NET.pid)return;const r=NET.remote[m.i];if(!r||r.zk!==zoneKey()||!SKILLS[m.key])return;const sk=SKILLS[m.key];if(['dash','leap','whirl','buff'].includes(sk.a)){if(r.rig)ringFx(r.x,r.z,0x7fe0ff,.3,1.6,.35);return;}
- if(!r.v2){r.la=sk.anim||'cast';r.lt=0;r.ld=.45;}if(r.rig)flashFx(r.x,1,r.z,0x7fe0ff,.8,.12);const sv={x:P.x,z:P.z,f:P.face};P.x=r.x;P.z=r.z;P.face=m.f;NET.cosm=true;try{const s=skillInst(m.key);s.cosm=1;ARCH[sk.a](s,{x:m.tx,z:m.tz});}catch(e){}finally{NET.cosm=false;P.x=sv.x;P.z=sv.z;P.face=sv.f;}}
+function netSkill(m){if(m.i===NET.pid)return;const r=NET.remote[m.i];if(!r||r.zk!==zoneKey()||!SKILLS[m.key])return;const sk=SKILLS[m.key];if(['dash','leap','whirl','buff'].includes(sk.a)){if(r.rig)ringFx(r.x,r.z,remCol429(r),.3,1.6,.35);return;}
+ if(!r.v2){r.la=sk.anim||'cast';r.lt=0;r.ld=.45;}if(r.rig)flashFx(r.x,1,r.z,remCol429(r),.8,.12);const sv={x:P.x,z:P.z,f:P.face};P.x=r.x;P.z=r.z;P.face=m.f;NET.cosm=true;try{const s=skillInst(m.key);s.cosm=1;ARCH[sk.a](s,{x:m.tx,z:m.tz});}catch(e){}finally{NET.cosm=false;P.x=sv.x;P.z=sv.z;P.face=sv.f;}}
 function netUseSkill(key,t){if(!NET.on)return;bcast({k:'sk',i:NET.pid,key,f:P.face,tx:t?t.x:P.x+Math.sin(P.face)*4,tz:t?t.z:P.z+Math.cos(P.face)*4});}
 /* ---- per-frame ---- */
 function netTick(dt){partyFrames(dt);if(!NET.on)return;updateRemotes(dt);rcTick(dt);pingTick();const now=performance.now();
@@ -151,6 +151,6 @@ function bindNet(){$$('[data-net]').forEach(b=>b.onclick=async()=>{const k=b.dat
   else if(k==='share'){const t=$('#nOut').value;if(navigator.share)navigator.share({text:t}).catch(()=>{});else{try{await navigator.clipboard.writeText(t);msg('Kopyalandı');}catch(e){}}}
   else if(k==='rhost'){NETUI.busy=true;renderPanel();await roomHost();sfx('bell');}
   else if(k==='rjoin'){const v=($('#nCode')||{}).value;NETUI.busy=true;renderPanel();await roomJoin(v);}
-  else if(k==='rcopy'||k==='rshare'){const t=NET.code;if(k==='rshare'&&navigator.share)navigator.share({text:'Kül Mahzeni oda kodu: '+t}).catch(()=>{});else{try{await navigator.clipboard.writeText(t);msg('Kopyalandı: '+t);}catch(e){msg('Kod: '+t);}}}
+  else if(k==='rcopy'||k==='rshare'){const t=NET.code;if(k==='rshare'&&navigator.share)navigator.share({text:'Ashbelow oda kodu: '+t}).catch(()=>{});else{try{await navigator.clipboard.writeText(t);msg('Kopyalandı: '+t);}catch(e){msg('Kod: '+t);}}}
   else if(k==='leave'){netLeave();NETUI={code:'',ans:'',err:'',busy:false};}}
  catch(e){NETUI.err=(e.message||String(e));}NETUI.busy=false;renderPanel();});const ci=$('#nCode');if(ci){ci.addEventListener('input',()=>{ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'');});ci.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('[data-net=rjoin]');b&&b.click();}});}}

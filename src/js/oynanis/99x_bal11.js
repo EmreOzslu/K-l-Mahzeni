@@ -8,8 +8,18 @@ function earlyMul11(){const l=P?P.lvl||1:30;return l>=30?1:.6+.4*(l-1)/29;}
 {const _dh=dealHit;dealHit=function(e,s,m,o){if(e&&!e.dummy10&&!e.pvp&&P&&P.lvl<30&&s&&!(s.cosm))m=(m==null?1:m)*earlyMul11();return _dh.call(this,e,s,m,o);};}
 /* 3) 15. kata kadar tempo: düşman sayısı yarı, akış hız bonusları kapalı */
 const TEMPO11=f=>f>0&&f<=15;
+const firstVault11=z=>z&&z.floor===1&&!z.boss&&!z.prolog10&&realFloor(z);
+const tempoMob11=e=>!(e.boss||e.lord||e.mid||(e.rar||0)>=2||e.amb10||e.dummy10||e.w4gate);
 {const _sz=spawnZone;spawnZone=function(z){const r=_sz.apply(this,arguments);try{if(!z||z.kind!=='dungeon'||!TEMPO11(z.floor)||z.boss||z.prolog10||z.train||(NET.on&&!NET.host))return r;let k=0;
-  for(const e of z.enemies.slice()){if(e.boss||e.lord||e.mid||(e.rar||0)>=2||e.amb10||e.dummy10||e.w4gate)continue;if((k++)%2===0){e.dead=true;e.hp=0;if(e.rig&&e.rig.root.parent)e.rig.root.parent.remove(e.rig.root);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);const i=z.enemies.indexOf(e);if(i>=0)z.enemies.splice(i,1);}}}catch(e){console.warn('tempo11',e);}return r;};}
+  const first=firstVault11(z);const base=z.enemies.slice(),extra=first?new Set():null;
+  if(first){/* Mevcut yarı tempodan kalan kadrodan %30 daha az. Elitleri ve geçitleri koru. */
+    const normal=base.filter(tempoMob11),survivors=Math.floor(normal.length/2);
+    const cuts=Math.min(survivors,Math.round((base.length-normal.length+survivors)*.3));
+    for(let j=0;j<cuts;j++)extra.add(normal[2*Math.floor((j+.5)*survivors/cuts)+1]);
+  }
+  for(const e of base){if(!tempoMob11(e))continue;if((k++)%2===0||(extra&&extra.has(e))){e.dead=true;e.hp=0;if(e.rig&&e.rig.root.parent)e.rig.root.parent.remove(e.rig.root);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);const i=z.enemies.indexOf(e);if(i>=0)z.enemies.splice(i,1);}}}catch(e){console.warn('tempo11',e);}return r;};}
+/* İlk mahzende düşman canı ve taban hasarı ×0,8; ödül ve savaş zamanlaması aynı. */
+{const _zm=zoneMul;zoneMul=function(z){const m=_zm.apply(this,arguments);if(firstVault11(z)){m.hp*=.8;m.dmg*=.8;}return m;};}
 XTICK.push(()=>{if(Z&&Z.kind==='dungeon'&&TEMPO11(Z.floor)&&typeof FLW!=='undefined'){FLW.t=0;FLW.calm=0;}});
 /* 4) 25. kata kadar düşmandan eşya düşüşü yarı (sandık, görev, etkinlik ödülleri etkilenmez) */
 let KILL11=0;{const _ke=killEnemy;killEnemy=function(){KILL11++;try{return _ke.apply(this,arguments);}finally{KILL11--;}};}

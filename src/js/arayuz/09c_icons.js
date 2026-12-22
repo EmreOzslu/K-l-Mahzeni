@@ -32,12 +32,12 @@ const SLOTICON={weapon:'sword',helm:'helm',amulet:'amulet',gloves:'gloves',armor
 const UPC={sig:'',m:{}};
 function upScore(s){return s.maxHp*.6+s.maxEs*.6+s.maxMp*.15+s.armor*.15+s.eva*.15+s.atk*2+s.spell*2+(s.fire+s.cold+s.light)*.8+s.move*20;}
 function isUpgrade(it){if(it.kind!=='gear'||it.unid||(it.cls&&it.cls!==P.cls))return 0;const sig=DOLL.map(s=>P.eq[s]?P.eq[s].id:'-').join(',')+P.lvl;if(UPC.sig!==sig){UPC.sig=sig;UPC.m={};}
- if(UPC.m[it.id]!==undefined)return UPC.m[it.id];const sl=it.slot==='ring'?(P.eq.ring1?(P.eq.ring2?'ring1':'ring2'):'ring1'):it.slot;NORIG=true;const a=statSnap();const old=P.eq[sl];P.eq[sl]=it;calcStats();const b=statSnap();P.eq[sl]=old;calcStats();NORIG=false;
+ if(UPC.m[it.id]!==undefined)return UPC.m[it.id];const sl=it.slot==='ring'?(P.eq.ring1?(P.eq.ring2?'ring1':'ring2'):'ring1'):it.slot;const a=statSnap(),b=previewStats09(it,sl,statSnap);
  const d=upScore(b)-upScore(a);return UPC.m[it.id]=d>2?1:d<-2?-1:0;}
 
 /* ---- convenience: smart equip / junk sell (pad + touch friendly) ---- */
 function smartEquip(){let n=0;for(let pass=0;pass<2;pass++){const ups=P.inv.filter(it=>it.kind==='gear'&&isUpgrade(it)>0);if(!ups.length)break;
-  const best={};for(const it of ups){const sl=it.slot==='ring'?(P.eq.ring1?(P.eq.ring2?'ring1':'ring2'):'ring1'):it.slot;NORIG=true;const a=statSnap();const o=P.eq[sl];P.eq[sl]=it;calcStats();const b=statSnap();P.eq[sl]=o;calcStats();NORIG=false;const d=upScore(b)-upScore(a);if(!best[sl]||d>best[sl].d)best[sl]={it,d};}
+  const best={};for(const it of ups){const sl=it.slot==='ring'?(P.eq.ring1?(P.eq.ring2?'ring1':'ring2'):'ring1'):it.slot;const a=statSnap(),b=previewStats09(it,sl,statSnap);const d=upScore(b)-upScore(a);if(!best[sl]||d>best[sl].d)best[sl]={it,d};}
   for(const sl in best){const it=best[sl].it;const old=P.eq[sl];P.eq[sl]=it;P.inv.splice(P.inv.indexOf(it),1);if(old)P.inv.push(old);n++;}UPC.sig='';}
  calcStats();if(n){sfx('smart');msg(`<b style="color:#5fef6a">▲ ${n} eşya kuşanıldı</b>`);rumble(.4,.3,120);}else msg('Daha iyi eşya yok');SEL=null;if(PANEL)renderPanel();}
 function sellJunk(){let g=0,n=0;P.inv=P.inv.filter(it=>{if(it.kind==='gear'&&!it.unid&&it.rar<3&&!it.bound&&!it.lock&&isUpgrade(it)<=0){g+=itemValue(it);n++;return false;}return true;});P.gold+=g;
