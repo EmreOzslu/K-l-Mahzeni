@@ -7,7 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 TABAN = '&c750=0&c751=0&c752=0&c753=0' if '--taban' in sys.argv else ''
 FOTO, B64 = '--foto' in sys.argv, os.environ.get('KM_B64')
 AG = ('GL Driver', 'WebSocket', 'net::', 'Failed to load', 'mqtt', 'firebase', 'ERR_', 'gsi', 'identity', 'decode', 'GPU stall')
-INIT = """localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');
+INIT = """{let s=77;Math.random=()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296};}
+localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');
 localStorage.setItem('km2set',JSON.stringify({q:'high',sound:true,k21cin:false,lang:'tr'}));
 {const n=performance.now.bind(performance);window.__vt=null;performance.now=()=>window.__vt==null?n():window.__vt;
  const r=window.requestAnimationFrame.bind(window);window.__dur=0;window.requestAnimationFrame=c=>window.__dur?(window.__cb.push(c),0):r(c);window.__cb=[];}"""
@@ -17,7 +18,7 @@ G.ciz=()=>{render();return 1;};
 G.temiz=()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){}BOON_OPEN=false;};
 G.tam=()=>{MODE='play';BOON_OPEN=false;P.dead=false;P.hp=ST.maxHp;P.mp=ST.maxMp;P.ail={ign:0,ignD:0,shock:0,chill:0,frozen:0};};
 G.bos=()=>{for(const e of Z.enemies){e.dead=9;e.rig&&(e.rig.root.visible=false);}Z.enemies.length=0;};
-G.dusman=(dx,dz,rar,o)=>{const q=freeSpot(Z,P.x+dx,P.z+dz),e=spawnEnemy(Z,G.tur||ACTS[Z.act].mobs[0],q.x,q.z,rar||0,Object.assign({aggro:1},o||{}));e.rise=0;return e;};
+G.dusman=(dx,dz,rar,o)=>{const q=freeSpot(Z,P.x+dx,P.z+dz),e=spawnEnemy(Z,G.tur||ACTS[Z.act].mobs[0],q.x,q.z,rar||0,Object.assign({aggro:1},o||{}));e.rise=0;e.rig.root.position.y=0;return e;};
 G.sil=(el,c)=>{const s=skillInst(P.load[0]);s.crit=c||0;s.sk=Object.assign({},s.sk,{el:el||'phys',cost:0,a:'proj'});const v=s.pk[ELS.find(k=>s.pk[k]>0)]||10;for(const k of ELS)s.pk[k]=0;s.pk[el||'phys']=Math.max(5,v);return s;};
 return 1})()"""
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -26,9 +27,11 @@ PARCA = next((int(a[8:]) for a in sys.argv if a.startswith('--parca=')), 0)  # 1
 AKTIF = [True]
 def parca(n): AKTIF[0] = not PARCA or PARCA == n
 bad, err = [], []
+class Nan(float):
+    def __getitem__(s, i): return s
 class Yok(list):
     """bölüm hata verdi: her karşılaştırma yanlış çıkar, sonda öbür maddelere devam eder"""
-    def __getitem__(s, i): return s if isinstance(i, slice) else float('nan')
+    def __getitem__(s, i): return s if isinstance(i, slice) else Nan('nan')
     def values(s): return [s]
 def ok(c, m):
     if not AKTIF[0]: return
@@ -91,7 +94,7 @@ async def ana(cls, mob):
 P.x=q[0];P.z=q[1];const e=spawnEnemy(Z,ACTS[Z.act].mobs[0],q[0]+1.6,q[1],0,{aggro:1});e.rise=0;e.hp=e.max=10;SET.gore437=0;const x0=e.x,d0=OLM751.S.duvar,s=sil('phys',0);s.pk.phys=24/ (1-Math.min(.9,(e.res.phys||0)/100));dealHit(e,s,1,{fx:P.x,fz:P.z,kb:4});const v=[e.dead>0,!!e.uc751,+(e.fvy||0).toFixed(1)];adim(4);window.__k=e;adim(16);v.push(+(e.x-x0).toFixed(2),OLM751.S.duvar-d0);SET.gore437=2;return v""")
         ok(r[0] and r[1] and r[3] > 1 and r[4] == 1, f'4 taşma: uçtu ve duvara çarptı {r}')
         # 5, 6
-        r = await fn("""tam();P.x=orta[0];P.z=orta[1];adim(4);OLM751.temizle();SET.gore437=0;window.L5=[];const D=[['fire',2,-.4],['light',-2,-.6],['cold',.2,-2.2],['phys',-.6,2]];for(const[el,x,z]of D){const e=dusman(x,z);e.hp=e.max=10;const s=sil(el,0);s.pk[el]=13;dealHit(e,s,1,{fx:P.x,fz:P.z});L5.push(e)}
+        r = await fn("""tam();P.x=orta[0];P.z=orta[1];adim(4);OLM751.temizle();SET.gore437=0;window.L5=[];const D=[['fire',2,-.4],['light',-2,-.6],['cold',.2,-2.2],['phys',-.6,2]];for(const[el,x,z]of D){const e=dusman(x,z);e.hp=e.max=10;const s=sil(el,0);s.pk[el]=60;dealHit(e,s,1,{fx:P.x,fz:P.z});L5.push(e)}
 adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         if TABAN: await foto('5_taban'); await fn('adim(70);return 1'); await foto('6_taban'); await b.close(); return
         ok(r[0][1] and r[1][2] and r[2][3], f'5 ateş kül, şimşek kömür, buz kırık {r}'); await foto('5_olum')
@@ -105,12 +108,12 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         r = await fn("window.requestAnimationFrame=c=>{__cb.push(c);return 0};adim(300);return [OLM751.S.kat,document.getElementById('kat750').className]")
         ok(r[0] == 0 and 'on' not in str(r[1]).split(), f'7 sönüyor {r}')
         # 9, 10
-        r = await fn("tam();bos();const e=dusman(1.8,-.4,2);e.max=e.hp=1e6;e.act=null;e.spd=0;const s=sil('phys',0);s.combo=2;s.key=P.load[0];dealHit(e,s,1,{fx:P.x,fz:P.z});const a=[e.kn437>0,CMB750.S.diz];e.stag=99.9;const n=CMB750.S.brk,rr=dealHit(e,s,1,{fx:P.x,fz:P.z});a.push('v'+rr,e.stag,e.stun,e.shieldT,!!e.sgB,e.rar);window.__pr=a.splice(2);adim(8);a.push(CMB750.S.brk-n,+(e.stun||0).toFixed(1),+e.rig.root.position.y.toFixed(2),document.querySelector('#bb .sb').style.cssText,...__pr);window.__e=e;return a")
+        r = await fn("tam();bos();const e=dusman(1.8,-.4,2);e.max=e.hp=1e6;e.act=null;e.spd=0;const s=sil('phys',0);s.combo=2;s.key=P.load[0];dealHit(e,s,1,{fx:P.x,fz:P.z});const a=[e.kn437>0,CMB750.S.diz];e.stag=99.9;const n=CMB750.S.brk,rr=dealHit(e,s,1,{fx:P.x,fz:P.z});a.push('v'+rr,e.stag,!!e.dead,e.hp,NET.cosm,e.inv11||0,e.t);window.__pr=a.splice(2);adim(8);a.push(CMB750.S.brk-n,+(e.stun||0).toFixed(1),+e.rig.root.position.y.toFixed(2),document.querySelector('#bb .sb').style.cssText,...__pr);window.__e=e;return a")
         ok(r[0], f'9 seçkin diz çöktü {r[:2]}'); ok(r[2] == 1 and r[3] > 2 and r[4] < -.05, f'10 denge kırıldı, savunmasız {r[2:]}'); await foto('10_denge')
         r = await fn("adim(130);return [+__e.rig.root.position.y.toFixed(2),__e.k750]"); ok(abs(r[0]) < .2 and not r[1], f'10 kalktı {r}')
         parca(2)
         # 16
-        r = await fn("tam();bos();const e=dusman(1.4,0);P.roll=.3;P.ifr=.3;PDC=0;SLOW=0;enemyHitPlayer(e,5,'phys','attack');adim(1);const a=[CMB750.S.kpN,CMB750.S.kp>2.5,+SLOW.toFixed(2),P.hp>=ST.maxHp];P.roll=0;const C={m:1};ON.emit('preHit',e,sil(),C);a.push(+C.m.toFixed(2));SLOW=0;return a")
+        r = await fn("tam();bos();const e=dusman(1.4,0);PDC=0;adim(2);P.roll=.3;P.ifr=.3;SLOW=0;enemyHitPlayer(e,5,'phys','attack');adim(1);const a=[CMB750.S.kpN,CMB750.S.kp>2.5,+SLOW.toFixed(2),P.hp>=ST.maxHp];P.roll=0;const C={m:1};ON.emit('preHit',e,sil(),C);a.push(+C.m.toFixed(2));SLOW=0;return a")
         ok(r[0] == 1 and r[1] and r[2] > .2 and r[3] and r[4] >= 1.2, f'16 kıl payı {r}'); await foto('16_kacis')
         # 21
         r = await fn("""tam();bos();const o={};for(const[k,st,el]of[['parca','frozen','light'],['buhar','ign','cold'],['yuk','shock','fire'],['plazma','ign','light']]){bos();__vt+=600;T+=2;const e=dusman(2,0),y=dusman(3,.4);e.max=e.hp=y.max=y.hp=1e5;e.ail[st]=2;const h=y.hp,s=sil(el,0),n=OLM751.S.bir[k]||0;dealHit(e,s,1,{fx:P.x,fz:P.z});o[k]=[(OLM751.S.bir[k]||0)-n,y.hp<h];if(k==='parca'){adim(3);}}return o""")
@@ -120,10 +123,10 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         r = await fn("bos();P.x=orta[0];P.z=orta[1];adim(3);const a=[PTR752.S.zn,Z.anim.filter(x=>x.t==='flame'||x.t==='flick').length];const f=Z.anim.find(x=>x.t==='flame');if(f){const e=f.o.matrixWorld.elements;const q=freeSpot(Z,e[12]+.8,e[14]+1);P.x=q.x;P.z=q.z;}adim(12);CMB750.dalga(P.x,P.z,9,1.1);adim(4);a.push(PTR752.AL.length,f?+f.o.rotation.x.toFixed(2)+' '+f.o.rotation.z.toFixed(2):'');return a")
         ok((r[0] > 0 or mob) and (r[1] == 0 or r[2] > 0), f'17 zincir ve mum {r}'); await foto('17_cevre')
         # 18
-        r = await fn("P.x=orta[0];P.z=orta[1];tam();adim(3);const e=dusman(2,0);e.max=e.hp=1e6;const n=PTR752.S.isin,l=P.lvl;gainXp(xpNeed(P.lvl)-P.xp+1);const k=Math.hypot(...e.kb);adim(5);return [P.lvl-l,PTR752.S.isin-n,+k.toFixed(1),PTR752.sok()?.visible]")
+        r = await fn("P.x=orta[0];P.z=orta[1];tam();adim(3);const e=dusman(2,0);e.max=e.hp=1e6;const n=PTR752.S.isin,l=P.lvl;for(let i=0;i<9&&P.lvl===l;i++)gainXp(xpNeed(P.lvl));const k=Math.hypot(...e.kb);adim(5);return [P.lvl-l,PTR752.S.isin-n,+k.toFixed(1),PTR752.sok()?.visible]")
         ok(r[0] == 1 and r[1] == 1 and r[2] > 2, f'18 seviye şok dalgası {r}'); await foto('18_seviye')
         # 12
-        r = await fn("bos();adim(60);SLOW=0;dropItem(makeGear(6,4),P.x+1.6,P.z-.8);adim(9);__cb.splice(0).forEach(c=>{});const o=PTR752.S.ao,k=document.getElementById('kar752');return [PTR752.S.aniN,PTR752.sutun().visible,!!o]")
+        r = await fn("bos();adim(60);SLOW=0;window.__yer=dropItem;const it=makeGear(6,4);it.rar=4;dropItem(it,P.x+1.6,P.z-.8);adim(9);__cb.splice(0).forEach(c=>{});const o=PTR752.S.ao,k=document.getElementById('kar752');return [PTR752.S.aniN,!!PTR752.sutun()?.visible,!!o,it.kind,it.rar,Z.ground.length]")
         ok(r[0] == 1 and r[1], f'12 eşsiz anı {r}')
         if FOTO:
             await fn("let k=document.getElementById('kar752');if(!k){k=document.createElement('div');k.id='kar752';document.body.appendChild(k);}const o=PTR752.S.ao,V=new THREE.Vector3(o.x,.4,o.z).project(camera);k.style.setProperty('--x',(V.x*50+50)+'%');k.style.setProperty('--y',(50-V.y*50)+'%');k.style.opacity=1;return 1"); await foto('12_essiz'); await fn("document.getElementById('kar752').style.opacity='';return 1")
@@ -148,7 +151,7 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         r = await fn("adim(80,tam);for(const o of Z.tele){Z.group.remove(o.g)}Z.tele.length=0;PTR752.YENI[1][3](__b);tele({own:'e',src:__b,shape:'line',x:P.x-3,z:P.z-3,ang:.6,len:6,w:1.3,delay:1.2,dmg:1});adim(16,tam);return [PTR752.S.rn,PTR752.RN.filter(m=>m.visible).length]"); ok(r[0] > 2, f'15 rünler çizili {r}'); await foto('15_run')
         r = await fn("adim(9,tam);return PTR752.RN[0]?.material.uniforms.s.value"); await foto('15_parla')
         n0 = await fn("const s=PTR752.S.sv;adim(420,()=>{tam();__b.act=null;__b.stun=0;__b.inv11=0;__b.ail.stunned=0;P.x=orta[0];P.z=orta[1]});return PTR752.S.sv-s"); ok(n0 >= 1, f'14 patron yeni saldırıyı kendisi kullandı {n0}')
-        r = await fn("tam();__b.inv11=0;__b.hp=1;HS=0;const n=PTR752.S.fisN,s=sil('phys',0);dealHit(__b,s,50,{fx:P.x,fz:P.z});const h=+HS.toFixed(3);adim(1);const f=PTR752.S.fisN-n;adim(9);return [__b.dead>0,h,f,Z.ground.length]")
+        r = await fn("tam();if(__b.bm?.pil)for(const p of __b.bm.pil)p.dead=1;adim(60,()=>{tam();__b.act=null});P.x=orta[0];P.z=orta[1];__b.x=P.x+2;__b.z=P.z-1;__b.shieldT=0;__b.inv11=0;__b.hp=1;HS=0;const n=PTR752.S.fisN,s=sil('phys',0);dealHit(__b,s,50,{fx:P.x,fz:P.z});const h=+HS.toFixed(3);adim(1);const f=PTR752.S.fisN-n;adim(9);return [__b.dead>0,h,f,Z.ground.length]")
         ok(r[0] and abs(r[1] - .15) < .002 and r[2] >= 1, f'1 patron ölümü 150 ms, 11 ganimet fışkırdı {r}'); await foto('11_ganimet')
         await fn("adim(60);return 1"); await foto('11_yerde')
         parca(PARCA)

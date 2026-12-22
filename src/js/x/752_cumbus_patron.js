@@ -97,14 +97,14 @@ const PTR752=(()=>{
  /* ---------- 15 · rünle dolan uyarı ---------- */
  const RN=[];let rdoku=null;
  function runDoku(){if(rdoku)return rdoku;const n=256,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),h=n/2;x.strokeStyle='#fff';x.lineCap='square';
-  const cem=(r,w)=>{x.lineWidth=w;x.beginPath();x.arc(h,h,r,0,7);x.stroke();};cem(h*.93,2);cem(h*.72,2);cem(h*.36,2);cem(h*.31,1);
-  vb(()=>{for(const[r,m,b]of[[h*.825,18,10],[h*.54,10,12]])for(let i=0;i<m;i++){const a=i/m*6.283;x.save();x.translate(h+Math.cos(a)*r,h+Math.sin(a)*r);x.rotate(a+1.571);x.lineWidth=2.4;x.beginPath();x.moveTo(0,-b);x.lineTo(0,b);const k=1+(rnd()*3|0);for(let j=0;j<k;j++){const y=rr(-b,b*.5),s=rnd()<.5?-1:1;x.moveTo(0,y);x.lineTo(s*b*.62,y+(rnd()<.5?-1:1)*b*.5);}x.stroke();x.restore();}});
-  x.lineWidth=1.6;for(let i=0;i<3;i++){x.beginPath();for(let k=0;k<4;k++){const a=k*2.0944+i*.698;x[k?'lineTo':'moveTo'](h+Math.cos(a)*h*.7,h+Math.sin(a)*h*.7);}x.stroke();}
+  const cem=(r,w)=>{x.lineWidth=w;x.beginPath();x.arc(h,h,r,0,7);x.stroke();};cem(h*.93,3.4);cem(h*.72,3);cem(h*.36,3);cem(h*.31,2);
+  vb(()=>{for(const[r,m,b]of[[h*.825,18,10],[h*.54,10,12]])for(let i=0;i<m;i++){const a=i/m*6.283;x.save();x.translate(h+Math.cos(a)*r,h+Math.sin(a)*r);x.rotate(a+1.571);x.lineWidth=3.6;x.beginPath();x.moveTo(0,-b);x.lineTo(0,b);const k=1+(rnd()*3|0);for(let j=0;j<k;j++){const y=rr(-b,b*.5),s=rnd()<.5?-1:1;x.moveTo(0,y);x.lineTo(s*b*.62,y+(rnd()<.5?-1:1)*b*.5);}x.stroke();x.restore();}});
+  x.lineWidth=2.4;for(let i=0;i<3;i++){x.beginPath();for(let k=0;k<4;k++){const a=k*2.0944+i*.698;x[k?'lineTo':'moveTo'](h+Math.cos(a)*h*.7,h+Math.sin(a)*h*.7);}x.stroke();}
   return rdoku=new THREE.CanvasTexture(c);}
  const RFS=`uniform sampler2D x;uniform float k,s,r2,ar,tp;uniform vec3 c;varying vec2 p;
   void main(){float r=length(p);vec2 q=p;float d;if(tp>1.5){if(abs(p.x)>1.||abs(p.y)>1.)discard;d=p.y*.5+.5;q=vec2(p.x,fract((p.y*.5+.5)*ar)*2.-1.);}else{if(r>1.||r<r2)discard;if(tp>.5&&abs(atan(p.x,p.y))>ar)discard;d=(r-r2)/max(.05,1.-r2);}
   float g=texture2D(x,q*.5+.5).a;float on=smoothstep(k,k-.05,d),uc=smoothstep(.09,0.,abs(d-k))*step(k,.995);
-  float a=on*g*(.30+.55*s)+uc*(.16+.3*g)+s*.17;gl_FragColor=vec4(mix(c,vec3(1.,.95,.8),.25+.75*s),min(.9,a));
+  float a=on*(.07+g*(.62+.38*s))+uc*(.34+.4*g)+s*.2;gl_FragColor=vec4(mix(c*1.25,vec3(1.,.86,.6),clamp(.72*s+.35*uc,0.,1.)),min(.94,a));
 #include <encodings_fragment>
 }`;
  function runKur(){const m=new THREE.Mesh(PL,new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:VS,fragmentShader:RFS,uniforms:{x:{value:runDoku()},k:{value:0},s:{value:0},r2:{value:0},ar:{value:0},tp:{value:0},c:{value:new THREE.Color()}}}));
@@ -112,7 +112,7 @@ const PTR752=(()=>{
  function runTik(){let n=0;const T0=Z&&Z.tele,az=calmRun(),mx=LOW?4:mob()?8:12;
   if(on()&&T0&&C.zindan())for(const o of T0){if(n>=mx)break;if(o.own!=='e'||!(o.delay>0)||(o.shape!=='circle'&&o.shape!=='ring'&&o.shape!=='cone'&&o.shape!=='line'))continue;
    const X=o.x-P.x,Y=o.z-P.z;if(X*X+Y*Y>400)continue;const m=RN[n]||runKur(),U=m.material.uniforms,k=Math.min(1,o.t/o.delay),kalan=o.delay-o.t;n++;
-   m.visible=true;U.k.value=az?1:k;U.s.value=kalan<.2?(az?.35:1-kalan/.2*.55):0;U.c.value.setHex(o.col||0xff3020);
+   m.visible=true;U.k.value=az?1:k;U.s.value=kalan<.2?(az?.35:1-kalan/.2*.55):0;U.c.value.setHex(o.col||0xff3020).convertSRGBToLinear();
    if(o.shape==='line'){U.tp.value=2;U.ar.value=Math.max(1,Math.round(o.len/o.w));U.r2.value=0;m.scale.set(o.w/2,o.len/2,1);m.position.set(o.x+Math.sin(o.ang)*o.len/2,.052,o.z+Math.cos(o.ang)*o.len/2);m.rotation.set(-Math.PI/2,o.ang+Math.PI,0);}
    else{U.tp.value=o.shape==='cone'?1:0;U.ar.value=o.shape==='cone'?o.arc/2:0;U.r2.value=o.shape==='ring'?o.r2/o.r:0;m.scale.set(o.r,o.r,1);m.position.set(o.x,.052,o.z);m.rotation.set(-Math.PI/2,o.shape==='cone'?o.ang+Math.PI:az?0:o.t*.35,0);}}
   S.rn=n;for(let i=n;i<RN.length;i++)RN[i].visible=false;}

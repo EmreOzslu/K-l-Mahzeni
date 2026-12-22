@@ -17,6 +17,8 @@ const OLM751=(()=>{
  function kur(){if(im)return;vb(()=>{
   const g=new THREE.PlaneGeometry(1,1,6,6).rotateX(-Math.PI/2),p=g.attributes.position;
   for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),r=Math.hypot(x,z)*2;p.setY(i,Math.max(0,1-r*r)*.16*(.75+.5*rnd()));}g.computeVertexNormals();
+  /* normaller yukarı yaslanır: yığın tek yandan kararmaz, zeminle aynı ışığı alır */
+  {const q=g.attributes.normal;for(let i=0;i<q.count;i++){v1.set(q.getX(i)*.35,1,q.getZ(i)*.35).normalize();q.setXYZ(i,v1.x,v1.y,v1.z);}}
   im=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial({map:doku(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}),N);});
   im.name='kul751';im.frustumCulled=false;im.renderOrder=1;im.count=0;im.userData.keep12=1;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(im);}
  function yaz(i){const s=ps[i];if(s<=.02)im4.makeScale(0,0,0);else im4.compose(v1.set(px[i],.02+(i%12)*.0012,pz[i]),q4.setFromAxisAngle(UP,pr[i]),v2.set(s,ph[i]*Math.min(1,s),s));im.setMatrixAt(i,im4);im.instanceMatrix.needsUpdate=true;}

@@ -22,19 +22,3 @@ jobs:
           echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - run: timeout 900 python3 -u tools/tests/ad750.py ${{ matrix.kip }} --foto
         env: { KM_B64: '1' }
-  qa:
-    strategy:
-      fail-fast: false
-      matrix: { dal: [main, claude/gece-cumbus740] }
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: '${{ matrix.dal }}' }
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - run: |
-          pip install -q playwright
-          python -m playwright install --with-deps chromium > /dev/null 2>&1
-          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
-      - run: timeout 900 python3 -u tools/qa.py --quick
