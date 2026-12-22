@@ -121,19 +121,26 @@ const YONTU760=(()=>{
  let DOKU=null;function doku(){if(DOKU)return DOKU;const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='#b6b6b6';x.fillRect(0,0,4,4);DOKU=new THREE.Texture(c);DOKU.encoding=THREE.sRGBEncoding;DOKU.anisotropy=2;DOKU.needsUpdate=true;
   const im=new Image();im.onload=()=>{DOKU.image=im;DOKU.needsUpdate=true;};im.src='assets/tex/portre760.webp';return DOKU;}
  function kanca760(s){s.vertexShader='attribute float aG;varying float vG760;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG760=aG;');
-  s.fragmentShader='varying float vG760;\n'+s.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nfloat m760=clamp(-vG760,0.,1.);metalnessFactor=m760*.62;roughnessFactor=mix(roughnessFactor,.40,m760);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*max(0.,vG760);').replace('#include <output_fragment>','if(vG760<.05){float L7=dot(outgoingLight,vec3(.3,.59,.11));if(L7>.26)outgoingLight*=(.26+(L7-.26)*.38)/L7;}\n#include <output_fragment>');}
+  s.fragmentShader='varying float vG760;\n'+s.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nfloat m760=clamp(-vG760,0.,1.);metalnessFactor=m760*.62;roughnessFactor=mix(roughnessFactor,.40,m760);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*max(0.,vG760);').replace('#include <output_fragment>','if(vG760<.05&&dot(emissive,vec3(1.))<.05){float L7=dot(outgoingLight,vec3(.3,.59,.11));if(L7>.26)outgoingLight*=(.26+(L7-.26)*.38)/L7;}\n#include <output_fragment>');}
  const ANA={};function malzeme(tul){const k=tul?1:0;if(!ANA[k]){const m=ANA[k]=new THREE.MeshStandardMaterial({color:0xffffff,map:doku(),vertexColors:true,roughness:.9,metalness:0,side:THREE.DoubleSide,transparent:!!tul,opacity:1,depthWrite:true,alphaTest:tul?.04:0});m.onBeforeCompile=kanca760;m.customProgramCacheKey=()=>'yontu760';}
-  const m=ANA[k].clone();m.onBeforeCompile=kanca760;m.customProgramCacheKey=()=>'yontu760';m.emissiveIntensity=.3;return m;}
+  const m=ANA[k].clone();m.onBeforeCompile=kanca760;m.customProgramCacheKey=()=>'yontu760';m.emissiveIntensity=.38;m.clone=kopya760;return m;}
+ /* başka modüller (lord, goblin, uyum) malzemeyi kopyalar: kanca kopyaya da geçsin */
+ function kopya760(){const c=THREE.Material.prototype.clone.call(this);c.onBeforeCompile=kanca760;c.customProgramCacheKey=()=>'yontu760';c.clone=kopya760;return c;}
+ /* kopan uzuv: 393 ve 604 parçanın altındaki görünür ağları koparır. Her uzuv için görünmez katmanda (31) duran, aynı geometriden süzülmüş vekil ağ */
+ const PAR={armL:['armL','elbL','handL'],armR:['armR','elbR','handR'],head:['head']};
+ function vekil(K){const o={},G=K.G,ix=G.index.array,si=G.attributes.skinIndex.array,sw=G.attributes.skinWeight.array,P=G.attributes.position.array;for(const n in PAR){const S0=new Set(PAR[n].map(b=>K.B.indexOf(b)).filter(i=>i>=0)),m=new Map(),I=[],ve=[];const ic=v=>{let t=0;for(let k=0;k<4;k++)if(S0.has(si[v*4+k]))t+=sw[v*4+k];return t>.5;};for(let t=0;t<ix.length;t+=3){if(!ic(ix[t])||!ic(ix[t+1])||!ic(ix[t+2]))continue;for(let k=0;k<3;k++){const v=ix[t+k];if(!m.has(v)){m.set(v,ve.length);ve.push(v);}I.push(m.get(v));}}
+   if(I.length<30)continue;const g=new THREE.BufferGeometry(),j=K.J[n];for(const[a,w]of[['position',3],['normal',3],['uv',2],['color',4],['aG',1]]){const A=G.attributes[a].array,B=new A.constructor(ve.length*w);for(let i=0;i<ve.length;i++)for(let c=0;c<w;c++)B[i*w+c]=A[ve[i]*w+c]-(a==='position'?j[c]:0);g.setAttribute(a,new THREE.BufferAttribute(B,w));}g.setIndex(I);g.dispose=function(){};o[n]=g;}return o;}
  /* ---------- takma ---------- */
  const V0=new THREE.Matrix4();
  function tak(e,t){const r=e&&e.rig,T=TAR.get(t);if(!T||!ac()||!r||!r.body||r.p760===t||r.gm||e.ally||e.dummy||e.pvp!=null||e.dead)return false;const t0=performance.now();
   const eski=[];let sm=null;try{
    for(const k of['y760','yo760'])if(r[k]){if(r[k].parent)r[k].parent.remove(r[k]);r[k]=null;}r.mats=(r.mats||[]).filter(m=>!r.m760||m!==r.m760);
    if(r.sk17&&typeof unsk17==='function')unsk17(r);const q=typeof LOW!=='undefined'&&LOW?0:1,B=T.iskelet(r,T);
-   const key=t+'|'+q;let K=GEO.get(key);if(!K){const J={};for(const n in B.J)J[n]=B.J[n];const Y=new Yontu(J,q,T.no*31+7);T.yap(Y,T.id.startsWith('v_'));K=Y.bitir(T);K.J=J;K.dn=B.dn||{};GEO.set(key,K);S.uret=(S.uret||0)+performance.now()-t0;}
+   const key=t+'|'+q;let K=GEO.get(key);if(!K){const J={};for(const n in B.J)J[n]=B.J[n];const Y=new Yontu(J,q,T.no*31+7);T.yap(Y,T.id.startsWith('v_'));K=Y.bitir(T);K.J=J;K.dn=B.dn||{};if(T.isk!=='dort'&&!T.tul)K.V=vekil(K);GEO.set(key,K);S.uret=(S.uret||0)+performance.now()-t0;}
    r.root.traverse(o=>{if(o.isMesh&&o.parent!==r.root&&o.material!==blobMat){eski.push([o,o.visible]);}});for(const[o]of eski)o.visible=false;
    const M=malzeme(T.tul);sm=new THREE.SkinnedMesh(K.G,M);const bones=K.B.map(n=>B.N[n]),inv=K.B.map(n=>{const j=K.J[n],d=K.dn[n];V0.makeTranslation(j[0],j[1],j[2]);if(d)V0.multiply(d);return V0.clone().invert();});
    sm.userData.p760=1;sm.userData.ol=1;sm.name='yontu760';sm.castShadow=!!(typeof HIGH!=='undefined'&&HIGH)&&!T.tul;sm.receiveShadow=false;if(T.tul)sm.renderOrder=2;
+   if(K.V&&!e.boss)for(const n in K.V){const v=new THREE.Mesh(K.V[n],M);v.layers.set(31);v.userData.noOl=1;v.name='vekil760';v.frustumCulled=false;v.castShadow=false;B.N[n].add(v);eski.push([v,false]);}
    r.root.add(sm);r.root.updateMatrixWorld(true);sm.bind(new THREE.Skeleton(bones,inv),V1);sm.updateMatrixWorld(true);
    r.mats=(r.mats||[]).filter(m=>m&&!m.p635);r.mats.push(M);r.m760=M;if(typeof G671!=='undefined')G671.seen.set(M,'760');r.p760=t;r.bestiary635=t;r.y760=sm;r.B760=B;r.T760=T;r.p674=9;if(r.kind==='skel')e.gmTry=1;if(r.ol!=null){const c=r.ol;r.ol=null;try{outline(r,c,.07);}catch(x){}}
    S.n++;S.ms+=performance.now()-t0;return true;
@@ -180,7 +187,7 @@ const YONTU760=(()=>{
   puskul(Y,n,F){const q=Math.round(n*(Y.q<1?.5:1));for(let i=0;i<q;i++){const a=F(i,q,Y.R);Y.serit(...a);}return Y;},
   silah(Y,b,F){Y.k(b);F(Y);return Y;}};
  /* ---------- canlandırma: 04_rig zincirinin SONUNDA (ilk karede kurulur) ---------- */
- const QA=new THREE.Quaternion();
+ const QA=new THREE.Quaternion(),KOP=['armL','armR','head'];
  const gun=(r,dt,s)=>{const B=r.B760,T=r.T760;if(!B||!s)return;const t=s.T||0,f=r.f760??(r.f760=(T.no*1.7+S.n*.37)%6.28),sp=Math.max(0,s.spd||0),a=Math.min(1,sp/2.2),k=dt?Math.min(1,dt*6):1;r.h760=(r.h760||0)+(a-(r.h760||0))*k;const N=B.N,h=r.h760;let ak=0;if(s.act){const u=cl(s.actT/(s.actDur||1),0,1);ak=Math.sin(u*PI);}
   if(T.isk!=='dort'){
    if(!r.foe10){const ph=r.ph||0,sw=Math.sin(ph),L=N.kneL,R=N.kneR,b1=-(T.dirsek??.28);if(L){L.rotation.x=.08+a*(.25+.55*Math.max(0,Math.cos(ph)));R.rotation.x=.08+a*(.25+.55*Math.max(0,-Math.cos(ph)));}N.elbL.rotation.set(b1-.25*a-ak*.45,0,0);N.elbR.rotation.set(b1-.25*a-ak*.45,0,0);}
@@ -188,6 +195,7 @@ const YONTU760=(()=>{
    const D=T.durus;if(D){N.handL.rotation.set(0,0,0);N.handR.rotation.set(0,0,0);const hd=s.act?0:mix(1,T.yk??.4,sm(.15,1.6,sp))*(1-cl((s.hurt||0)*3,0,1));r.w760=(r.w760??1)+(hd-(r.w760??1))*(dt?Math.min(1,dt*(s.act?16:5)):1);const v=r.w760;if(v>.01){const br=Math.sin(t*1.6+f);for(const n in D){const o=N[n],d=D[n];if(!o)continue;const q=o.rotation;q.set(mix(q.x,d[0]+br*(d[3]||.015),v),mix(q.y,d[1]||0,v),mix(q.z,d[2]||0,v));}}}
    const hz=s.hurt||0,wv=Math.sin(t*1.9+f),w2=Math.sin(t*1.35+f*2);N.pel1.rotation.set(.05+.24*h+.025*wv+ak*.12-hz*.1,0,.025*w2);N.pel2.rotation.set(.04+.36*h+.05*Math.sin(t*2.3+f+1)+ak*.2,0,.05*wv);N.etek.rotation.set(.02*wv-.06*h+ak*.05,.03*w2,.018*w2);}
   if(T.anim)T.anim(r,N,{t,dt,s,f,a,h,ak});
+  if(T.isk!=='dort')for(const n of KOP){const o=N[n],q=o.visible?1:.0001;if(o.scale.x!==q&&(q<1||o.scale.x<.01))o.scale.setScalar(q);}/* kopan uzuv */
   /* asılı parçalar (fener, çan, zincir, geniş yen): üst kemik ne yaparsa yapsın aşağı sarkar */
   if(T.asili)for(let i=0;i<T.asili.length;i++){const o=N[T.asili[i]];QA.identity();for(let p=o.parent;p&&p!==r.body;p=p.parent)QA.premultiply(p.quaternion);o.quaternion.copy(QA.invert());o.rotateZ(.07*Math.sin(t*1.5+f+i)+.3*ak*Math.sin(t*13));o.rotateX(.05*Math.sin(t*1.9+f+i)+.18*h);}};
  function kur(){if(S.kur)return;S.kur=1;const _a=animRig;animRig=function(r,dt,s){const o=_a.apply(this,arguments);if(r&&r.B760)try{gun(r,dt,s);}catch(e){if(!S.err){S.err='anim '+(e.stack||e);console.warn('760 anim',e);}}return o;};}

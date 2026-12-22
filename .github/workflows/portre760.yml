@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [sonra-1, sonra-2, sonra-3]
+        is: [sonra-1, sonra-2, sonra-3, onc-3, savas, dusuk, qa, perf-onc, perf-sonra]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -31,4 +31,9 @@ jobs:
           case "$I" in
             onc-*) git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/oyun.html && timeout 1000 python3 -u tools/tests/portre760_web.py /tmp/oyun.html qa_out --onc --log --parca=${I#onc-}/3 ;;
             sonra-*) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --parca=${I#sonra-}/3 ;;
+            savas) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --savas ;;
+            dusuk) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --savas --q=low ;;
+            qa) node tools/tests/bestiyar635.cjs && python3 tools/qa.py --quick; python3 tools/beden.py ;;
+            perf-onc) git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > index.html && python3 -u tools/perf.py --war || true ;;
+            perf-sonra) python3 -u tools/perf.py --war || true ;;
           esac

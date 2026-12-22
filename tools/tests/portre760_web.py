@@ -4,7 +4,7 @@ Kullanım: portre760_web.py oyun.html çıktı [--onc] [--parca=1/3] [--log]   (
 --log: kareleri günlüğe küçük JPEG olarak yazar (paket indirilemeyen ortam için)."""
 import base64,functools,glob,http.server,io,json,os,sys,threading,time
 from playwright.sync_api import sync_playwright
-KOK=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'));HTML=open(sys.argv[1],'rb').read();OUT=sys.argv[2];ONC='--onc' in sys.argv;LOG='--log' in sys.argv;os.makedirs(OUT,exist_ok=True);hata=[]
+KOK=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'));HTML=open(sys.argv[1],'rb').read();OUT=sys.argv[2];ONC='--onc' in sys.argv;LOG='--log' in sys.argv;SAVAS='--savas' in sys.argv;Q=next((a[4:] for a in sys.argv if a.startswith('--q=')),'high');os.makedirs(OUT,exist_ok=True);hata=[]
 PC=next((a[8:] for a in sys.argv if a.startswith('--parca=')),'1/1').split('/')
 IDS=[x for x in sum(json.load(open(KOK+'/ops/cloudflare/account/bestiary-portfolio.json')),[])];BOS=['king','nun','kok','smith','bishop','ash_hask','ash_gisli']
 GR=[BOS[i:i+3] for i in range(0,7,3)]+[IDS[i:i+6] for i in range(0,len(IDS),6)]
@@ -16,8 +16,9 @@ def ok(ad,v,ek=''):
     if not v and not ONC: hata.append(ad)
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));srv.handle_error=lambda *a:None;threading.Thread(target=srv.serve_forever,daemon=True).start()
 INIT="""{let s=77;Math.random=()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296};}
-localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');localStorage.setItem('km2set',JSON.stringify({q:'high',sound:false,k21cin:false,lang:'tr'}));
+localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');localStorage.setItem('km2set',JSON.stringify({q:'%Q%',sound:false,k21cin:false,lang:'tr'}));
 {const n=performance.now.bind(performance);window.__vt=null;performance.now=()=>window.__vt==null?n():window.__vt;const r=window.requestAnimationFrame.bind(window);window.__dur=0;window.__cb=[];window.requestAnimationFrame=c=>window.__dur?(window.__cb.push(c),0):r(c);}"""
+INIT=INIT.replace("%Q%",Q)
 KUR="""(()=>{const G=window;
 G.adim=n=>{const R0=render;render=()=>{};try{for(let i=0;i<n;i++){__vt+=33;__cb.length=0;loop(__vt);}}finally{render=R0;}__cb.length=0;return 1;};
 G.temiz=()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){}BOON_OPEN=false;MODE='play';P.dead=false;P.hp=ST.maxHp;};
@@ -54,6 +55,21 @@ with sync_playwright() as p:
         if LOG:
             v=base64.b64encode(open(y,'rb').read()).decode()
             for i in range(0,len(v),6000): print(f'@@{ad}@@{v[i:i+6000]}',flush=True)
+    if SAVAS:
+        GR=[]
+        r=ev("temiz();diz(['zombie','knight','wolf','golem','necro','wraith'],2.3);Z.enemies.forEach((e,i)=>{if(i<4)outline(e.rig,[0x5a8cff,0xffc040,0xff7a2a,0xffc040][i],.07);});Z.enemies.map(e=>[e.qa,!!e.rig.yo760])");ok('seçkin dış hattı',all(x[1] for x in r[:4]),str(r))
+        ev("yakin(Z.enemies.map(e=>e.qa),2.3,2.4)");cek('savas_seckin_yakin');ev('render();1');cek('savas_seckin_oyun')
+        r=ev("temiz();diz(['zombie','brute','drowned','golem','fiend','archer'],2.3);{const E=Z.enemies;E[0].rig.armL.visible=false;E[1].rig.head.visible=false;E[2].rig.armR.visible=false;for(const m of E[3].rig.mats)if(m.emissive)m.emissive.setHex(0xffffff);for(let i=0;i<3;i++)animRig(E[i].rig,.016,{T:9,spd:0});}Z.enemies.map(e=>[e.qa,e.rig.armL.scale.x,e.rig.head.scale.x,e.rig.armR.scale.x])");ok('kopan uzuv küçülür',r[0][1]<.01 and r[1][2]<.01 and r[2][3]<.01,str(r))
+        ev("yakin(Z.enemies.map(e=>e.qa),2.3,2.4)");cek('savas_uzuv_yakin')
+        r=ev("(()=>{const t=Z.enemies[0].rig,v=[];for(const n of['armL','armR','head'])t[n].traverse(o=>{if(o.name==='vekil760')v.push([n,o.geometry.index.count/3]);});return v})()");ok('uzuv vekilleri',len(r)==3,str(r))
+        r=ev("temiz();diz(['zombie','knight','wolf','golem','necro','serpent12'],2.3);const L7=Z.enemies.slice();L7.forEach((e,i)=>{e.hp=1;killEnemy(e,null,{dx:1,dz:.3,force:1+i%2});});const y7=[];for(let k=0;k<4;k++){adim(5);y7.push(L7.map(e=>+(e.dead||0).toFixed(2)));}y7");print('ölüm',r,flush=True)
+        ev("yakin(['a','a','a','a','a','a'],2.3,2.4)");cek('savas_olum_yakin');ev('render();1');cek('savas_olum_oyun')
+        r=ev("adim(60);[YONTU760.S.n,YONTU760.S.hata,YONTU760.S.err,+YONTU760.S.uret.toFixed(0),YONTU760.GEO.size]");ok('yontu hatasız',r[1]==0,str(r))
+        for kat,act in((2,0),(12,1),(25,2)):
+            try: r=ev(f"temiz();enterFloor({kat},{kat*7});1")
+            except Exception as e: ok('kat',False,str(e)[:200]);continue
+            r=ev("adim(20);temiz();[Z.floor,Z.enemies.length,Z.enemies.filter(e=>e.rig&&e.rig.p760).length,[...new Set(Z.enemies.filter(e=>e.rig&&!e.rig.p760).map(e=>e.t))],YONTU760.S.hata]");ok('kat doğumu',r[4]==0 and r[2]>0,str(r))
+            ev("{let b=null,m=1e9;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(Math.hypot(e.x-f.x,e.z-f.z)<7)n++;if(-n<m){m=-n;b=e;}}P.x=b.x;P.z=b.z+3.5;temiz();adim(24);}render();1");cek(f'savas_kat{kat}_oyun')
     for g in GR:
         bs=g[0] in BOS;ara=4.6 if bs else 2.3;boy=5 if bs else 2.4;t0=time.time()
         try: r=ev(f"temiz();diz({json.dumps(g)},{ara})")
