@@ -2,7 +2,7 @@ import {brorestTitle} from './account/brorest-title.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 const ops=path.dirname(fileURLToPath(import.meta.url));
 const cfg=JSON.parse(fs.readFileSync(path.join(ops,'beta.wrangler.jsonc')));
 if(!cfg.assets.run_worker_first||cfg.preview_urls!==false||cfg.assets.html_handling!=='none')throw Error('Private asset gate misconfigured');
@@ -45,12 +45,23 @@ for(const [from,to] of [['assets/ashbelow-wordmark.svg','wordmark.svg'],
  if(!fs.realpathSync(f).startsWith(source+path.sep)||!fs.lstatSync(f).isFile()||fs.statSync(f).size>100000)throw Error('Unsafe sign-in art: '+from);
  fs.copyFileSync(f,path.join(signInArt,to));
 }
+// V9-A27: only comments and whitespace go; names stay, because the game evaluates globals by name.
+// Runs after every source patch. If the tool is unavailable, the readable build ships unchanged.
+function compact(html){
+ const open='<script>',end='</script>';let best=null;
+ for(let i=html.indexOf(open);i>=0;i=html.indexOf(open,i+1)){const from=i+open.length,to=html.indexOf(end,from);if(to<0)break;if(!best||to-from>best[1]-best[0])best=[from,to];}
+ if(!best||best[1]-best[0]<1e6)throw Error('Game script not found');
+ const r=spawnSync('npx',['--yes','esbuild@0.25.0','--minify-whitespace','--charset=utf8','--loader=js','--log-level=error'],{input:html.slice(...best),encoding:'utf8',maxBuffer:64<<20,timeout:120000});
+ if(r.status!==0||!(r.stdout?.length>1e6)){console.warn('Compact step skipped:',String(r.stderr||r.error).slice(0,300));return html;}
+ console.log('Compact game script:',best[1]-best[0],'->',r.stdout.length);
+ return html.slice(0,best[0])+r.stdout+html.slice(best[1]);
+}
 const output=path.join(candidate,'index.html');
 execFileSync(process.execPath,[path.join(account,'patch-game.mjs'),game,output]);
 const html=brorestTitle(fs.readFileSync(output,'utf8'));
 if(!html.includes('KM_PRIVATE_SAVE_BOOTSTRAP')||html.includes('d2v1:')||!html.includes('</body>'))throw Error('Wrong private game artifact');
 fs.copyFileSync(path.join(ops,'km-version.js'),path.join(candidate,'km-version.js'));
-fs.writeFileSync(output,html.replace('<!--KM_PRIVATE_SAVE_BOOTSTRAP-->',`<meta name="km-release" content="${release}"><!--KM_PRIVATE_SAVE_BOOTSTRAP-->`).replace('</body>',`<script defer src="/km-version.js" data-release="${release}"></script>\n</body>`));
+fs.writeFileSync(output,compact(html).replace('<!--KM_PRIVATE_SAVE_BOOTSTRAP-->',`<meta name="km-release" content="${release}"><!--KM_PRIVATE_SAVE_BOOTSTRAP-->`).replace('</body>',`<script defer src="/km-version.js" data-release="${release}"></script>\n</body>`));
 fs.writeFileSync(path.join(candidate,'version.json'),JSON.stringify({release})+'\n');
 console.log('Verified private asset set:',list.length);
 

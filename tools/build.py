@@ -69,6 +69,28 @@ def externalize(name, text, written):
     return B64_MP3.sub(rep, text)
 
 
+GORSEL_MODULES = ('09a_hudimg.js', '03b_vfxtex.js')
+B64_WEBP = re.compile(r'(["\'])data:image/webp;base64,([A-Za-z0-9+/=]{200,})\1')
+
+
+def externalize_images(name, text):
+    """V9-A27: gömülü arayüz ve efekt resimleri assets/ui/gomulu/<özet>.webp olur; oyun metniyle yarışmadan iner, önbellekte kalır."""
+    import base64
+    if name not in GORSEL_MODULES:
+        return text
+
+    def rep(m):
+        raw = base64.b64decode(m.group(2))
+        rel = 'assets/ui/gomulu/' + hashlib.sha1(raw).hexdigest()[:16] + '.webp'
+        fp = os.path.join(ROOT, rel)
+        if not os.path.exists(fp):
+            os.makedirs(os.path.dirname(fp), exist_ok=True)
+            with open(fp, 'wb') as fh:
+                fh.write(raw)
+        return m.group(1) + rel + m.group(1)
+    return B64_WEBP.sub(rep, text)
+
+
 def inline_audio(name, text):
     """Restore original MP3 bytes only for standalone offline exports."""
     import base64
@@ -110,7 +132,7 @@ def build(single=False):
     def module(path):
         name, text = os.path.basename(path), read(path)
         if not single:
-            return externalize(name, text, written)
+            return externalize_images(name, externalize(name, text, written))
         if name == '49z_s1img.js':
             return inline_season(text)
         if name == '265_kayitli_darbe_sesi.js':
