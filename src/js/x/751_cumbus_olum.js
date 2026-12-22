@@ -25,7 +25,7 @@ const OLM751=(()=>{
   im.name='kul751';im.frustumCulled=false;im.renderOrder=1;im.count=0;im.userData.keep12=1;im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(im);}
  function yaz(i){const s=ps[i];if(s<=.02)im4.makeScale(0,0,0);else im4.compose(v1.set(px[i],.02+(i%12)*.0012,pz[i]),q4.setFromAxisAngle(UP,pr[i]),v2.set(s,ph[i]*Math.min(1,s),s));im.setMatrixAt(i,im4);im.instanceMatrix.needsUpdate=true;}
  function ekle(x,z,b){kur();
-  for(let i=0;i<canli;i++)if(pt[i]>.3&&(px[i]-x)**2+(pz[i]-z)**2<1.2){pt[i]=Math.min(2.3,pt[i]+b*.32);ph[i]=Math.min(2.2,ph[i]+.28);return i;}
+  for(let i=0;i<canli;i++)if(pt[i]>.3&&(px[i]-x)**2+(pz[i]-z)**2<1.2){pt[i]=Math.min(2.9,pt[i]+b*.32);ph[i]=Math.min(2.2,ph[i]+.28);return i;}
   const i=canli<N?canli++:(sira=(sira+1)%N);px[i]=x;pz[i]=z;ps[i]=.05;pt[i]=b;pr[i]=rnd()*6.283;ph[i]=.8+rnd()*.5;im.count=canli;yaz(i);S.n++;return i;}
  function savur(i,dx,dz,g){const s=ps[i],n=Math.round((LOW?4:mob()?7:13)*Math.min(1.6,s)*g);S.savur++;
   if(C.fxOk())for(let k=0;k<n;k++){const a=rnd()*6.283,r=rnd()*s*.42,yan=rr(-1.3,1.3);PN.emit(px[i]+Math.cos(a)*r,rr(.05,.3),pz[i]+Math.sin(a)*r,dx*rr(.8,2.6)-dz*yan,rr(.5,1.9),dz*rr(.8,2.6)+dx*yan,rr(.7,1.5),rr(.07,.17),GRI[k%3],.5,1.5,1.4,.6);}
@@ -83,7 +83,7 @@ const OLM751=(()=>{
    }
    if(o.t>=(e.gone?.45:e.ash?1.55:1.75)){S.ol.splice(i,1);
     if(e.boss||e.lord){for(let k=0;k<5;k++)ekle(o.x+Math.cos(k*1.26)*.9*(k?1:0),o.z+Math.sin(k*1.26)*.9*(k?1:0),1.9);}
-    else ekle(o.x,o.z,(e.ash?1.45:1.12)*Math.min(1.5,.75+.25*sc)*(e.rar>=2?1.35:1));}
+    else ekle(o.x,o.z,(e.ash?1.9:1.5)*Math.min(1.5,.75+.25*sc)*(e.rar>=2?1.35:1));}
   }
   /* yığınlar: büyüme, içinden geçince savrulma, dalgada kalkma */
   if(!canli)return;S.scan-=dt;const bak=S.scan<=0;if(bak)S.scan=.07;
