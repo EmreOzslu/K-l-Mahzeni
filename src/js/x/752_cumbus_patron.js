@@ -1,10 +1,10 @@
-/* 742 · Cümbüş 21 · patron, ganimet, uyarı ve çevre
+/* 752 · Cümbüş 21 · patron, ganimet, uyarı ve çevre
    11 patron ganimeti yay çizerek fışkırır · 12 eşsiz eşyada dünya yarım saniye kararır, gökten ışık iner · 13 girişte zemin çatlar
    14 evre geçişinde tavan dökülür, çatlak büyür, patron yeni saldırı kazanır · 15 yer uyarısının içi rünle dolar, son anda parlar
    17 mum, avize ve duvar zincirleri dalgayla sallanır · 18 seviye atlayınca altın şok dalgası.
-   Çizim: çatlak 1, rün en çok 10 (yalnız uyarı varken), zincir 1. Yeni ışık yok. Kapatma: ?c742=0 ya da SET.cumbus740=0 */
-const PTR742=(()=>{
- const C=CMB740,AK=acik710(742),{rr,rnd,vb,mob}=C,on=()=>AK&&C.lv()>0,VS='varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+   Çizim: çatlak 1, rün en çok 10 (yalnız uyarı varken), zincir 1. Yeni ışık yok. Kapatma: ?c752=0 ya da SET.cumbus750=0 */
+const PTR752=(()=>{
+ const C=CMB750,AK=acik710(752),{rr,rnd,vb,mob}=C,on=()=>AK&&C.lv()>0,VS='varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
  const S={b:null,ph:0,at:0,n:0,z:null,fis:null,fisN:0,ani:0,aniN:0,cat:0,sv:0,isin:0,rn:0,sal:0,zn:0};
  const PL=new THREE.PlaneGeometry(2,2);PL.dispose=()=>{};
 
@@ -23,7 +23,7 @@ const PTR742=(()=>{
    float al=max(k*.88,g*.30*isi)*ac*o*smoothstep(1.,.82,r);if(al<.01)discard;gl_FragColor=vec4(col,al);
 #include <encodings_fragment>
 }`});
-  ck=new THREE.Mesh(PL,m);ck.name='catlak742';ck.rotation.x=-Math.PI/2;ck.position.y=.035;ck.renderOrder=2;ck.frustumCulled=false;ck.visible=false;scene.add(ck);return ck;}
+  ck=new THREE.Mesh(PL,m);ck.name='catlak752';ck.rotation.x=-Math.PI/2;ck.position.y=.035;ck.renderOrder=2;ck.frustumCulled=false;ck.visible=false;scene.add(ck);return ck;}
  const RENK={fire:0xff6a1c,cold:0x62c8ff,light:0xb09cff,phys:0xff7a2c,chaos:0x9be060};
  function catla(x,z,r,isi,el){if(!on())return;catlakKur();const U=ck.material.uniforms;ck.position.x=x;ck.position.z=z;ck.scale.setScalar(r);U.c.value.setHex(RENK[el]||RENK.phys);
   CK.t=0;CK.isi=isi;CK.a0=S.cat&&ck.visible?U.a.value*.55:0;ck.visible=true;S.cat++;S.cz=Z;}
@@ -38,9 +38,9 @@ const PTR742=(()=>{
   for(let i=0;i<n;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*r,X=x+Math.cos(a)*d,Y=z+Math.sin(a)*d;after(rr(0,.9),()=>{vb(()=>spawnDebris(X,rr(4.5,6.5),Y,rr(-.6,.6),-2,rr(-.6,.6),'chunk',rnd()<.5?0x5d564d:0x3f3a34));if(rnd()<.5)smoke(X,.15,Y,2,[.26,.23,.2],.6,1,.5);});}
  }
  function giris(b){S.at=6.5;const sc=b.d?.sc||1;catla(b.x,b.z,Math.min(7.5,3.8+sc*1.6),1,b.d?.el);
-  after(.12,()=>{if(b.dead)return;C.sars(.35);C.dalga(b.x,b.z,14,1.2);dokul(b.x,b.z,6,14);if(typeof SES743!=='undefined')SES743.giris();});}
+  after(.12,()=>{if(b.dead)return;C.sars(.35);C.dalga(b.x,b.z,14,1.2);dokul(b.x,b.z,6,14);if(typeof SES753!=='undefined')SES753.giris();});}
  function evre(b,n){S.n++;S.at=2.6;const A=Z.arena,x=A?A.x:b.x,z=A?A.z:b.z;catla(b.x,b.z,Math.min(11,(A?A.r:7)*(.72+.16*n)),1,b.d?.el);C.agir(.3);C.yakin(.86,.5);C.dalga(b.x,b.z,16,1.4);dokul(x,z,A?A.r*.9:7,18+8*n);
-  if(typeof SES743!=='undefined')SES743.evre(n);
+  if(typeof SES753!=='undefined')SES753.evre(n);
   if(C.fxOk())for(let i=0;i<(mob()?16:30);i++){const a=i*.42;PN.emit(b.x+Math.cos(a),.15,b.z+Math.sin(a),Math.cos(a)*rr(4,7),rr(.2,.8),Math.sin(a)*rr(4,7),rr(.6,1),rr(.2,.36),[.3,.27,.24],0,2.4,1.8,.45);}
   if(!guestNet())msg(`<b style="color:#ff9a5a">${T16(YENI[secim(b,n-1)][1],YENI[secim(b,n-1)][2])}</b>`);}
  /* evreyle gelen saldırılar: hepsi rünlü uyarıyla, kaçış yolu hep açık. Patronun adına göre ikisi seçilir. */
@@ -66,32 +66,32 @@ const PTR742=(()=>{
  });
 
  /* ---------- 11 · ganimet fışkırması ---------- */
- ON.add('kill',e=>{if(!on()||!e||!(e.boss||e.lord)||!Z)return;S.fis={x:e.x,z:e.z,t:2.6,i:0,zz:Z};fiskir();if(typeof SES743!=='undefined')SES743.zafer();
-  if(C.fxOk()){for(let i=0;i<(mob()?22:46);i++){const a=rnd()*6.283,v=rr(1,4);PA.emit(e.x,.6,e.z,Math.cos(a)*v,rr(5,10),Math.sin(a)*v,rr(.8,1.4),rr(.08,.16),[1,rr(.6,.85),.25],11,.6,0);}}},-50,'ptr742k');
+ ON.add('kill',e=>{if(!on()||!e||!(e.boss||e.lord)||!Z)return;S.fis={x:e.x,z:e.z,t:2.6,i:0,zz:Z};fiskir();if(typeof SES753!=='undefined')SES753.zafer();
+  if(C.fxOk()){for(let i=0;i<(mob()?22:46);i++){const a=rnd()*6.283,v=rr(1,4);PA.emit(e.x,.6,e.z,Math.cos(a)*v,rr(5,10),Math.sin(a)*v,rr(.8,1.4),rr(.08,.16),[1,rr(.6,.85),.25],11,.6,0);}}},-50,'ptr752k');
  function fiskir(){const F=S.fis;if(!F||F.zz!==Z)return;
-  for(const o of Z.ground){if(o.f742||o.t>.12||!o.g||dist(o.sx!=null?o.sx:o.x,o.sz!=null?o.sz:o.z,F.x,F.z)>3.4)continue;o.f742=1;
+  for(const o of Z.ground){if(o.f752||o.t>.12||!o.g||dist(o.sx!=null?o.sx:o.x,o.sz!=null?o.sz:o.z,F.x,F.z)>3.4)continue;o.f752=1;
    const i=F.i++;for(let k=0;k<7;k++){const a=i*2.4+k*.9,d=1.5+(i%5)*.52-k*.12,x=F.x+Math.cos(a)*d,z=F.z+Math.sin(a)*d;if(blocked(x,z,.3)||blocked((x+F.x)/2,(z+F.z)/2,.3))continue;
     o.x=x;o.z=z;o.sx=F.x;o.sz=F.z;o.t=0;o.y=.9;o.vy=7.4+(i%4)*1.1;o.uc=(o.vy+Math.sqrt(o.vy*o.vy+36*o.y))/18;if(o.it&&o.it.kind==='gear')o.sek=o.it.rar>=3?2:1;S.fisN++;break;}}}
  XTICK.push(dt=>{const F=S.fis;if(!F)return;F.t-=dt;if(F.t<=0||F.zz!==Z){S.fis=null;return;}fiskir();
-  if(C.fxOk())for(const o of Z.ground)if(o.f742&&o.vy!=null&&o.it&&o.it.rar>=2&&rnd()<dt*40)PA.emit(o.g.position.x,o.y+.15,o.g.position.z,0,.2,0,.45,.1,hexArr(RCOL[Math.min(5,o.it.rar)]),0,1,0);});
- {const _c=carp08;carp08=function(o){const ilk=o.sek>0;const r=_c.apply(this,arguments);try{if(on()&&ilk&&o.it){if(typeof SES743!=='undefined')SES743.dusus(o.it.rar|0);if(o.it.rar>=2)C.dalga(o.x,o.z,2.5,.4);}}catch(e){}return r;};}
+  if(C.fxOk())for(const o of Z.ground)if(o.f752&&o.vy!=null&&o.it&&o.it.rar>=2&&rnd()<dt*40)PA.emit(o.g.position.x,o.y+.15,o.g.position.z,0,.2,0,.45,.1,hexArr(RCOL[Math.min(5,o.it.rar)]),0,1,0);});
+ {const _c=carp08;carp08=function(o){const ilk=o.sek>0;const r=_c.apply(this,arguments);try{if(on()&&ilk&&o.it){if(typeof SES753!=='undefined')SES753.dusus(o.it.rar|0);if(o.it.rar>=2)C.dalga(o.x,o.z,2.5,.4);}}catch(e){}return r;};}
 
  /* ---------- 12 · eşsiz anı ---------- */
  let kr=null,su=null;const V=new THREE.Vector3();
  function sutunKur(){if(su)return su;const c=document.createElement('canvas');c.width=64;c.height=128;const x=c.getContext('2d'),im=x.createImageData(64,128);
   for(let j=0;j<128;j++)for(let i=0;i<64;i++){const u=Math.abs(i-31.5)/31.5,v=j/127,a=(Math.exp(-u*u*16)+.34*Math.exp(-u*u*3.4))*(1-u*u)*Math.min(1,v*2.2+.12),k=(j*64+i)*4;im.data[k]=im.data[k+1]=im.data[k+2]=255;im.data[k+3]=Math.min(255,a*255);}x.putImageData(im,0,0);
   const t=new THREE.CanvasTexture(c),g=new THREE.PlaneGeometry(1,1).translate(0,.5,0);g.dispose=()=>{};
-  su=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false}));su.name='sutun742';su.frustumCulled=false;su.renderOrder=950;su.visible=false;su.userData.t=9;scene.add(su);return su;}
+  su=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false}));su.name='sutun752';su.frustumCulled=false;su.renderOrder=950;su.visible=false;su.userData.t=9;scene.add(su);return su;}
  function essiz(o){if(!on()||!o.it||o.it.rar<4)return;S.aniN++;S.ani=1.9;S.ao=o;S.az=Z;sutunKur();su.material.color.setHex(o.it.rar>=5?0x7dffe0:0xffd48a);
-  if(typeof SES743!=='undefined')SES743.essiz(o.it.rar);rumble(.4,.9,260);
-  if(C.lv()>=2&&!C.calm()){if(!kr){kr=document.createElement('div');kr.id='kar742';kr.setAttribute('aria-hidden','true');document.body.appendChild(kr);}
+  if(typeof SES753!=='undefined')SES753.essiz(o.it.rar);rumble(.4,.9,260);
+  if(C.lv()>=2&&!C.calm()){if(!kr){kr=document.createElement('div');kr.id='kar752';kr.setAttribute('aria-hidden','true');document.body.appendChild(kr);}
    requestAnimationFrame(()=>{V.set(o.x,.4,o.z).project(camera);kr.style.setProperty('--x',((V.x*.5+.5)*100).toFixed(1)+'%');kr.style.setProperty('--y',((-V.y*.5+.5)*100).toFixed(1)+'%');tazele674(kr,'on');});}}
  {const _y=yayla08;yayla08=function(o){const r=_y.apply(this,arguments);try{if(o.it.kind==='gear')essiz(o);}catch(e){}return r;};}
  let son=0;XTICK.push(()=>{const now=performance.now()/1000,dt=Math.min(.05,now-son);son=now;if(!(S.ani>0)||!su)return;S.ani-=dt;const o=S.ao;
   if(S.ani<=0||S.az!==Z||!o.g){su.visible=false;S.ani=0;return;}const t=1.9-S.ani,in_=Math.min(1,t/.16),k=1-Math.pow(1-in_,3),x=o.g.position.x,z=o.g.position.z;
   su.visible=true;su.position.set(x,0,z);su.rotation.y=Math.atan2(camera.position.x-x,camera.position.z-z);const w=(t<.16?2.4-1.2*k:1.2+.12*Math.sin(t*22))*(t>1.2?Math.max(.02,1-(t-1.2)/.7):1);
   su.scale.set(w,9,1);su.position.y=9*(1-k);su.material.opacity=t>1.2?Math.max(0,1-(t-1.2)/.7):1;
-  if(t<.2&&!o.v742){o.v742=1;}if(t>=.16&&o.v742===1){o.v742=2;C.sars(.28);C.dalga(x,z,9,1.2);if(C.fxOk()){ringFx(x,z,su.material.color.getHex(),.3,3.6,.6);for(let i=0;i<(mob()?16:34);i++){const a=i*.37;PA.emit(x+Math.cos(a)*.2,.1,z+Math.sin(a)*.2,Math.cos(a)*rr(1,4),rr(.6,4),Math.sin(a)*rr(1,4),rr(.6,1.2),rr(.06,.13),hexArr(su.material.color.getHex()),2,1.4,0);}}}
+  if(t<.2&&!o.v752){o.v752=1;}if(t>=.16&&o.v752===1){o.v752=2;C.sars(.28);C.dalga(x,z,9,1.2);if(C.fxOk()){ringFx(x,z,su.material.color.getHex(),.3,3.6,.6);for(let i=0;i<(mob()?16:34);i++){const a=i*.37;PA.emit(x+Math.cos(a)*.2,.1,z+Math.sin(a)*.2,Math.cos(a)*rr(1,4),rr(.6,4),Math.sin(a)*rr(1,4),rr(.6,1.2),rr(.06,.13),hexArr(su.material.color.getHex()),2,1.4,0);}}}
   if(C.fxOk()&&t<1.3&&rnd()<dt*40)PA.emit(x+rr(-.45,.45),rr(2,5),z+rr(-.45,.45),0,-rr(1,2.4),0,rr(.6,1),.07,hexArr(su.material.color.getHex()),0,0,0);});
 
  /* ---------- 15 · rünle dolan uyarı ---------- */
@@ -108,7 +108,7 @@ const PTR742=(()=>{
 #include <encodings_fragment>
 }`;
  function runKur(){const m=new THREE.Mesh(PL,new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:VS,fragmentShader:RFS,uniforms:{x:{value:runDoku()},k:{value:0},s:{value:0},r2:{value:0},ar:{value:0},tp:{value:0},c:{value:new THREE.Color()}}}));
-  m.name='run742';m.rotation.order='YXZ';m.renderOrder=902;m.frustumCulled=false;m.visible=false;scene.add(m);RN.push(m);return m;}
+  m.name='run752';m.rotation.order='YXZ';m.renderOrder=902;m.frustumCulled=false;m.visible=false;scene.add(m);RN.push(m);return m;}
  function runTik(){let n=0;const T0=Z&&Z.tele,az=calmRun(),mx=LOW?4:mob()?8:12;
   if(on()&&T0&&C.zindan())for(const o of T0){if(n>=mx)break;if(o.own!=='e'||!(o.delay>0)||(o.shape!=='circle'&&o.shape!=='ring'&&o.shape!=='cone'&&o.shape!=='line'))continue;
    const X=o.x-P.x,Y=o.z-P.z;if(X*X+Y*Y>400)continue;const m=RN[n]||runKur(),U=m.material.uniforms,k=Math.min(1,o.t/o.delay),kalan=o.delay-o.t;n++;
@@ -124,40 +124,40 @@ const PTR742=(()=>{
  function zincirGeo(){if(zg)return zg;const P0=[],N0=[],t=new THREE.TorusGeometry(.07,.022,3,6).toNonIndexed(),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),n=t.attributes.normal,p=t.attributes.position;
   for(let i=0;i<17;i++){e.set(0,i%2?1.571:0,0);q.setFromEuler(e);m.compose(new THREE.Vector3(0,-i*.112,0),q,new THREE.Vector3(.8,1.15,.8));for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).applyMatrix4(m);P0.push(v.x,v.y,v.z);v.fromBufferAttribute(n,k).applyQuaternion(q);N0.push(v.x,v.y,v.z);}}
   zg=new THREE.BufferGeometry();zg.setAttribute('position',new THREE.Float32BufferAttribute(P0,3));zg.setAttribute('normal',new THREE.Float32BufferAttribute(N0,3));return zg;}
- function zincirMat(){const m=new THREE.MeshLambertMaterial({color:0x6d675f});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{t740:ZU.t,w740:ZU.w0,v740:ZU.w1});
-   s.vertexShader='uniform float t740;uniform vec4 w740,v740;\nfloat it740(vec4 w,vec2 b,out vec2 d){vec2 q=b-w.xy;float l=length(q);d=q/max(l,.01);float a=t740-w.z-l*.055;return a<0.||a>4.?0.:w.w*smoothstep(15.,2.,l)*exp(-a*1.25)*sin(a*7.5);}\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-   {vec3 b7=vec3(instanceMatrix[3]);vec2 d7;float dn=-position.y;vec2 ef=vec2(sin(t740*.9+b7.x*3.),cos(t740*.7+b7.z*2.))*.03;ef+=it740(w740,b7.xz,d7)*d7;ef+=it740(v740,b7.xz,d7)*d7;
+ function zincirMat(){const m=new THREE.MeshLambertMaterial({color:0x6d675f});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{t750:ZU.t,w750:ZU.w0,v750:ZU.w1});
+   s.vertexShader='uniform float t750;uniform vec4 w750,v750;\nfloat it750(vec4 w,vec2 b,out vec2 d){vec2 q=b-w.xy;float l=length(q);d=q/max(l,.01);float a=t750-w.z-l*.055;return a<0.||a>4.?0.:w.w*smoothstep(15.,2.,l)*exp(-a*1.25)*sin(a*7.5);}\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   {vec3 b7=vec3(instanceMatrix[3]);vec2 d7;float dn=-position.y;vec2 ef=vec2(sin(t750*.9+b7.x*3.),cos(t750*.7+b7.z*2.))*.03;ef+=it750(w750,b7.xz,d7)*d7;ef+=it750(v750,b7.xz,d7)*d7;
     float bk=dn*(.45+.35*dn);transformed.xz+=ef*bk;transformed.y+=dot(ef,ef)*dn*.35;}`);};
-  m.customProgramCacheKey=()=>'zincir742';return m;}
+  m.customProgramCacheKey=()=>'zincir752';return m;}
  function zincirDiz(z){if(zi){if(zi.parent)zi.parent.remove(zi);zi=null;}if(LOW||!z.W||!z.grid)return;
   const L=[],mx=mob()?26:48;let a=(z.seed||1)*48271%2147483647||7;const R1=()=>(a=a*48271%2147483647)/2147483647;
   for(let i=0;i<2600&&L.length<mx;i++){const x=1+Math.floor(R1()*(z.W-2)),y=1+Math.floor(R1()*(z.H-2));if(cellAt(z,x,y)!==0||cellAt(z,x,y-1)!==1||cellAt(z,x,y+1)!==0)continue;/* yalnız arka duvar: önü kapatmaz */
    const X=x+.2+R1()*.6,Y=y+.16;if(L.some(q=>(q[0]-X)**2+(q[1]-Y)**2<.35)||z.inter&&z.inter.some(q=>dist(q.x,q.z,X,Y)<1.5))continue;L.push([X,Y,.7+R1()*.55]);if(R1()<.6&&L.length<mx&&cellAt(z,x+1,y)===0&&cellAt(z,x+1,y-1)===1)L.push([X+.32+R1()*.2,Y,.5+R1()*.5]);}
-  S.zn=L.length;if(!L.length)return;zi=new THREE.InstancedMesh(zincirGeo(),zincirMat.m||(zincirMat.m=zincirMat()),L.length);zi.name='zincir742';zi.frustumCulled=false;zi.userData.dyn=1;zi.userData.keep12=1;
+  S.zn=L.length;if(!L.length)return;zi=new THREE.InstancedMesh(zincirGeo(),zincirMat.m||(zincirMat.m=zincirMat()),L.length);zi.name='zincir752';zi.frustumCulled=false;zi.userData.dyn=1;zi.userData.keep12=1;
   const m=new THREE.Matrix4();L.forEach(([x,y,k],i)=>{m.makeScale(1,k,1);m.setPosition(x,2.55,y);zi.setMatrixAt(i,m);});z.group.add(zi);}
  function alevTik(){const D=C.S.dalga,now=performance.now()/1000;ZU.t.value=now%1000;
   for(const w of D){if(!w.yeni)continue;w.yeni=0;S.sal++;const u=wv[S.sal%2].value;u.set(w.x,w.z,now%1000,Math.min(.95,.34*w.g));if(!Z||!Z.anim)continue;
-   for(const a of Z.anim){if(a.t!=='flame'&&a.t!=='flick'||!a.o||AL.length>40&&!a.w742)continue;if(!a.p742){a.o.updateWorldMatrix(true,false);const e=a.o.matrixWorld.elements;a.p742=[e[12],e[14]];}
-    const dx=a.p742[0]-w.x,dz=a.p742[1]-w.z,d=Math.hypot(dx,dz)||1;if(d>w.r+3)continue;if(!a.w742)AL.push(a);a.w742={t:now+d*.05,x:dx/d,z:dz/d,g:w.g*Math.max(.25,1-d/(w.r+4))};}
-   if(Z.brk)for(const b of Z.brk)if(b.kind==='avize718'&&!b.dead&&b.lamp&&dist(b.cx,b.cz,w.x,w.z)<w.r+4){b.s742={t:now,g:Math.min(.32,.13*w.g)};if(!S.av)S.av=[];if(!S.av.includes(b))S.av.push(b);}
+   for(const a of Z.anim){if(a.t!=='flame'&&a.t!=='flick'||!a.o||AL.length>40&&!a.w752)continue;if(!a.p752){a.o.updateWorldMatrix(true,false);const e=a.o.matrixWorld.elements;a.p752=[e[12],e[14]];}
+    const dx=a.p752[0]-w.x,dz=a.p752[1]-w.z,d=Math.hypot(dx,dz)||1;if(d>w.r+3)continue;if(!a.w752)AL.push(a);a.w752={t:now+d*.05,x:dx/d,z:dz/d,g:w.g*Math.max(.25,1-d/(w.r+4))};}
+   if(Z.brk)for(const b of Z.brk)if(b.kind==='avize718'&&!b.dead&&b.lamp&&dist(b.cx,b.cz,w.x,w.z)<w.r+4){b.s752={t:now,g:Math.min(.32,.13*w.g)};if(!S.av)S.av=[];if(!S.av.includes(b))S.av.push(b);}
   }
-  for(let i=AL.length-1;i>=0;i--){const a=AL[i],q=a.w742,u=now-q.t;if(u<0)continue;const k=u<1.5?Math.exp(-u*2.6)*q.g:0;if(!k){a.o.rotation.set(0,0,0);a.w742=null;AL.splice(i,1);continue;}
+  for(let i=AL.length-1;i>=0;i--){const a=AL[i],q=a.w752,u=now-q.t;if(u<0)continue;const k=u<1.5?Math.exp(-u*2.6)*q.g:0;if(!k){a.o.rotation.set(0,0,0);a.w752=null;AL.splice(i,1);continue;}
    const y=k*(1+.45*Math.sin(u*26));a.o.rotation.set(q.z*y*1.15,0,-q.x*y*1.15);a.o.scale.y*=1-.5*Math.min(1,k)*(u<.35?1:.4);}
-  if(S.av)for(let i=S.av.length-1;i>=0;i--){const b=S.av[i],u=now-b.s742.t;if(b.dead||u>5||S.avz!==undefined&&S.avz!==Z&&!Z.brk.includes(b)){if(!b.dead)b.lamp.rotation.z=b.lamp.rotation.x=0;S.av.splice(i,1);continue;}const k=b.s742.g*Math.exp(-u*.7);b.lamp.rotation.z=Math.sin(u*3.4)*k;b.lamp.rotation.x=Math.cos(u*2.9)*k*.6-k*.6;}
+  if(S.av)for(let i=S.av.length-1;i>=0;i--){const b=S.av[i],u=now-b.s752.t;if(b.dead||u>5||S.avz!==undefined&&S.avz!==Z&&!Z.brk.includes(b)){if(!b.dead)b.lamp.rotation.z=b.lamp.rotation.x=0;S.av.splice(i,1);continue;}const k=b.s752.g*Math.exp(-u*.7);b.lamp.rotation.z=Math.sin(u*3.4)*k;b.lamp.rotation.x=Math.cos(u*2.9)*k*.6-k*.6;}
  }
  {const _z=updateZoneAnim;updateZoneAnim=function(){const r=_z.apply(this,arguments);try{if(on()&&MODE==='play')alevTik();}catch(e){}return r;};}
- ON.add('floor',()=>{AL.length=0;S.av=null;try{if(on()&&Z&&Z.kind==='dungeon'&&!Z.world)zincirDiz(Z);}catch(e){console.warn('742 zincir',e);}
+ ON.add('floor',()=>{AL.length=0;S.av=null;try{if(on()&&Z&&Z.kind==='dungeon'&&!Z.world)zincirDiz(Z);}catch(e){console.warn('752 zincir',e);}
   /* gölgelendiriciler kat yüklenirken derlensin: bir kare görünmez boyda çizilir */
-  try{if(on()){catlakKur();sutunKur();if(!RN.length)runKur();for(const m of[ck,su,RN[0]])if(!m.i742){m.i742=1;m.visible=true;m.scale.setScalar(1e-4);setTimeout(()=>{if(m.scale.x<=1e-3)m.visible=false;},1500);}}}catch(e){}},-95,'ptr742f');
+  try{if(on()){catlakKur();sutunKur();if(!RN.length)runKur();for(const m of[ck,su,RN[0]])if(!m.i752){m.i752=1;m.visible=true;m.scale.setScalar(1e-4);setTimeout(()=>{if(m.scale.x<=1e-3)m.visible=false;},1500);}}}catch(e){}},-95,'ptr752f');
 
  /* ---------- 18 · seviye atlama ---------- */
  let sg=null;function sokKur(){if(sg)return sg;sg=new THREE.Mesh(PL,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:VS,uniforms:{k:{value:0}},
   fragmentShader:`uniform float k;varying vec2 p;void main(){float r=length(p);if(r>1.)discard;float e=1.-pow(1.-k,3.);float h=smoothstep(.10,0.,abs(r-e*.93))+.55*smoothstep(.05,0.,abs(r-e*.70));float iz=smoothstep(0.,e*.93,r)*step(r,e*.93)*.22;
    float is=.75+.25*sin(atan(p.x,p.y)*24.+k*9.);gl_FragColor=vec4(vec3(1.,.78,.34)*(h*is+iz)*(1.-k)*1.25,1.);
 #include <encodings_fragment>
-}`}));sg.rotation.x=-Math.PI/2;sg.position.y=.07;sg.renderOrder=3;sg.frustumCulled=false;sg.visible=false;sg.name='sok742';scene.add(sg);return sg;}
+}`}));sg.rotation.x=-Math.PI/2;sg.position.y=.07;sg.renderOrder=3;sg.frustumCulled=false;sg.visible=false;sg.name='sok752';scene.add(sg);return sg;}
  function seviye(){const now=performance.now();if(!on()||!C.zindan()||now-(S.svT||0)<1500)return;S.svT=now;S.isin++;sokKur();sg.userData.t=0;sg.position.x=P.x;sg.position.z=P.z;sg.visible=true;
-  C.agir(.3);C.yakin(.88,.4);C.sars(.3);C.dalga(P.x,P.z,9,1.1);if(typeof SES743!=='undefined')SES743.gong();
+  C.agir(.3);C.yakin(.88,.4);C.sars(.3);C.dalga(P.x,P.z,9,1.1);if(typeof SES753!=='undefined')SES753.gong();
   if(C.fxOk()){flashFx(P.x,1.1,P.z,0xffe0a0,1.9,.3);for(let i=0;i<(mob()?22:44);i++){const a=i*.31;PA.emit(P.x+Math.cos(a)*.55,rr(0,.4),P.z+Math.sin(a)*.55,Math.cos(a)*.5,rr(2.5,6),Math.sin(a)*.5,rr(.6,1.2),rr(.06,.14),[1,rr(.72,.9),.4],-.5,.8,0);}}
   if(!guestNet())for(const e of Z.enemies)if(!e.dead&&!e.boss&&!e.ally&&e.kb){const dx=e.x-P.x,dz=e.z-P.z,l=Math.hypot(dx,dz)||1;if(l<7){e.kb[0]+=dx/l*4;e.kb[1]+=dz/l*4;e.tilt=Math.max(e.tilt||0,.4);e.tdx=dx/l;e.tdz=dz/l;}}}
  {const _l=levelUpFx;levelUpFx=function(){const r=_l.apply(this,arguments);try{seviye();}catch(e){}return r;};}

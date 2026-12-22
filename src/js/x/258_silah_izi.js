@@ -155,7 +155,7 @@ const TRACE271=(()=>{
   a.m.visible=j>0;
   if(j){
    a.pos.needsUpdate=true;a.uv.needsUpdate=true;a.m.geometry.setDrawRange(0,j);
-   a.m.material.uniforms.tint.value.setHex(typeof CMB740==='undefined'?pigment[current.kind]:CMB740.izRengi(pigment[current.kind]));/* 740: nadirlik rengi */
+   a.m.material.uniforms.tint.value.setHex(typeof CMB750==='undefined'?pigment[current.kind]:CMB750.izRengi(pigment[current.kind]));/* 740: nadirlik rengi */
    a.m.material.uniforms.punch.value=current.confirmed?.38+(current.fin?.92:.58)*Math.max(0,1-(T-current.impact)/.16):.12;
   }
  }
@@ -163,7 +163,7 @@ const TRACE271=(()=>{
  return {
   sweep(s,r,h){
    const q=casts.get(s),side=(s.combo===1||h%2)?1:-1,face=P.face;
-   const mat=fadeMat(typeof CMB740==='undefined'?0xffffff:CMB740.izRengi(0xffffff),1);mat.vertexColors=true;
+   const mat=fadeMat(typeof CMB750==='undefined'?0xffffff:CMB750.izRengi(0xffffff),1);mat.vertexColors=true;
    const m=new THREE.Mesh(crescent(),mat);
    m.name='emberWake271';m.renderOrder=7;m.rotation.order='YXZ';
    m.position.set(P.x,1.05,P.z);

@@ -1,22 +1,22 @@
-/* 743 · Cümbüş 21 · ses ve müzik
+/* 753 · Cümbüş 21 · ses ve müzik
    19 her vuruşta üç katman (çarpma, malzeme, bas), perdesi her seferinde kayar · 20 kalabalık büyüdükçe davul ve yaylı katmanı girer,
    temizlenince ölçü başında çekilir (736'nın saatine ve akorlarına kilitli) · 7 boru, 11 nadirliğe göre düşme sesi, 12, 13, 14, 16, 18 (gong), 21.
    Hepsi oyun içinde sentezlenir, dosya ve dış örnek yok. Vuruş katmanları 592'nin toplam ses sınırından geçer; büyük anların sesi kendi
-   küçük bütçesinden (aynı anda en çok 40 düğüm). iPad ve telefonda aynı yol. Kapatma: ?c743=0 ya da SET.cumbus740=0 */
-const SES743=(()=>{
- const C=CMB740,AK=acik710(743),{rr,rnd}=C,S={n:0,son:{},kat:0,vur:0,duz:0,hedef:0,inis:0,nt:0,ad:0,saat:null,tr:0,tara:0,vurus:0,olc:-1};
+   küçük bütçesinden (aynı anda en çok 40 düğüm). iPad ve telefonda aynı yol. Kapatma: ?c753=0 ya da SET.cumbus750=0 */
+const SES753=(()=>{
+ const C=CMB750,AK=acik710(753),{rr,rnd}=C,S={n:0,son:{},kat:0,vur:0,duz:0,hedef:0,inis:0,nt:0,ad:0,saat:null,tr:0,tara:0,vurus:0,olc:-1};
  const acik=()=>AK&&C.lv()>0&&!!AU.ctx&&SET.sound&&AU.ctx.state==='running';
  const kapi=(k,ms)=>{const n=performance.now();if(n-(S.son[k]||0)<ms)return false;S.son[k]=n;return true;};
  const uzak=(x,z)=>P?Math.max(0,1-Math.hypot(x-P.x,z-P.z)/30):0;
  /* büyük anların kendi düğümleri: önem sınırına takılmaz ama sayılıdır */
- function bagla(s,g,t,d,rv){if(S.n>=40)return false;S.n++;s.onended=()=>{S.n--;try{g.disconnect();}catch(e){}};s.connect(s.f743||g);if(s.f743)s.f743.connect(g);g.connect(AU.m);if(rv&&AU.rv)g.connect(AU.rv);s.start(t);s.stop(t+d+.05);return true;}
+ function bagla(s,g,t,d,rv){if(S.n>=40)return false;S.n++;s.onended=()=>{S.n--;try{g.disconnect();}catch(e){}};s.connect(s.f753||g);if(s.f753)s.f753.connect(g);g.connect(AU.m);if(rv&&AU.rv)g.connect(AU.rv);s.start(t);s.stop(t+d+.05);return true;}
  function ton(f,d,tip,v,f2,ge,rv,at){const c=AU.ctx,t=c.currentTime+(ge||0),o=c.createOscillator(),g=c.createGain();o.type=tip||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(at||.006));g.gain.exponentialRampToValueAtTime(.0008,t+d);bagla(o,g,t,d,rv);}
- function gur(d,f,v,q,f2,tip,ge,rv,at){const c=AU.ctx,t=c.currentTime+(ge||0),s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.nb;s.loop=true;b.type=tip||'bandpass';b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+d);b.Q.value=q||1;s.f743=b;
+ function gur(d,f,v,q,f2,tip,ge,rv,at){const c=AU.ctx,t=c.currentTime+(ge||0),s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();s.buffer=AU.nb;s.loop=true;b.type=tip||'bandpass';b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+d);b.Q.value=q||1;s.f753=b;
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+(at||.004));g.gain.exponentialRampToValueAtTime(.0008,t+d);bagla(s,g,t,d,rv);}
  /* pirinç: testere dişi, açılan alçak geçiren süzgeç */
  function pirinc(f,d,v,ge){const c=AU.ctx,t=c.currentTime+(ge||0);for(const k of[1,1.006]){const o=c.createOscillator(),b=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*k*.985,t);o.frequency.linearRampToValueAtTime(f*k,t+.07);
-   b.type='lowpass';b.Q.value=1.1;b.frequency.setValueAtTime(f*1.4,t);b.frequency.linearRampToValueAtTime(f*5.5,t+Math.min(.22,d*.4));b.frequency.linearRampToValueAtTime(f*1.8,t+d);o.f743=b;
+   b.type='lowpass';b.Q.value=1.1;b.frequency.setValueAtTime(f*1.4,t);b.frequency.linearRampToValueAtTime(f*5.5,t+Math.min(.22,d*.4));b.frequency.linearRampToValueAtTime(f*1.8,t+d);o.f753=b;
    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.05);g.gain.setValueAtTime(v,t+d*.55);g.gain.linearRampToValueAtTime(.0001,t+d);bagla(o,g,t,d,true);}}
  const can=(f,d,v,ge)=>{for(const[k,a,b]of[[1,1,1],[2.01,.5,.6],[2.99,.26,.42],[4.16,.16,.28]])ton(f*k,d*b,'sine',v*a,null,ge,true,.003);};
  const dene=f=>function(){if(!acik())return;try{return f.apply(null,arguments);}catch(e){}};
@@ -36,7 +36,7 @@ const SES743=(()=>{
    tone((crit?70:84)*p,.12+.09*w,'sine',.21*v,36);                                      /* bas */
    if(crit)tone(1240*p,.13,'triangle',.03*v,1860*p,.012);
   }catch(x){}
- },-150,'ses743');
+ },-150,'ses753');
 
  /* ---------- anlar ---------- */
  const M={
@@ -93,6 +93,6 @@ const SES743=(()=>{
     if(i===0&&S.duz>=2){const A=AKOR[x.k]||AKOR.mahzen;S.olc=olcu%8;yayli(A[olcu%8],t,d.bar,S.duz===3?.13:.085,d.bpm/60*4);}}
    S.ad++;t+=ad16;}
  }
- XTICK.push(dt=>{if(!acik()||typeof MUZ736==='undefined')return;try{muzik(Math.min(.1,Math.max(dt,.004)));}catch(e){if(!S.hata){S.hata=1;console.warn('743',e);}}});
+ XTICK.push(dt=>{if(!acik()||typeof MUZ736==='undefined')return;try{muzik(Math.min(.1,Math.max(dt,.004)));}catch(e){if(!S.hata){S.hata=1;console.warn('753',e);}}});
  return Object.assign(M,{S,AKOR,RITIM,yogun,seviye,muzik,tampon,ton,gur,can,pirinc});
 })();
