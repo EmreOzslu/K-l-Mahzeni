@@ -19,7 +19,7 @@ const KM603=(()=>{
  const fn=f=>typeof f==='function';
  const mode=()=>typeof SET!=='undefined'&&SET&&SET.mus603==='klasik'?'klasik':'katmanli';
  const low=()=>typeof LOW!=='undefined'&&!!LOW;
- function active(){return mode()==='katmanli'&&!!S.bufs&&!low()&&!S.fail;}
+ function active(){return mode()==='katmanli'&&(!!S.bufs||!!S.ustOn)&&!low()&&!S.fail;}/* S.ust: 736 diyar müziği */
  function resting(){return typeof DIN457!=='undefined'&&DIN457&&(DIN457.st===1||DIN457.st===2);}
  function place(){return typeof MODE!=='undefined'&&MODE==='play'&&typeof Z!=='undefined'&&Z&&Z.kind!=='town'&&!Z.world&&typeof SET!=='undefined'&&SET.sound&&!resting();}
  /* ---- durum ---- */
@@ -87,7 +87,7 @@ const KM603=(()=>{
   ON.add('hit',()=>{S.lastAct=S.t;},-120,'km603');
   ON.add('hurt',()=>{S.lastAct=S.t;return undefined;},-999,'km603');
  }
- if(typeof XTICK!=='undefined')XTICK.push(dt=>{S.t+=dt;S.tick+=dt;if(S.tick<.15)return;const d=S.tick;S.tick=0;try{step(d);}catch(e){}});
+ if(typeof XTICK!=='undefined')XTICK.push(dt=>{S.t+=dt;S.tick+=dt;if(S.tick<.15)return;const d=S.tick;S.tick=0;try{S.ustOn=!!(S.ust&&S.ust(d));if(S.ustOn){if(S.src){mix('off');S.state='off';stop();}classicBoss(false);}else step(d);}catch(e){}});
  /* ---- ayar satırı ---- */
  if(typeof setHTML==='function'){const _sh=setHTML;setHTML=function(){
   const v=mode(),b=(x,t)=>`<button class="btn sm${v===x?' pri':''}" data-mus603="${x}">${t}</button>`;

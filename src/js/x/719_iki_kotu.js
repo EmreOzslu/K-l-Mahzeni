@@ -65,7 +65,7 @@ const IKI719=(()=>{
  ];
  const BY={};E.forEach(e=>BY[e[0]]=e);
  function open(it,e){BOON_OPEN=true;const c=(o,i)=>`<button class="iki719o" data-s="${i}"><b>${o[0]}</b><small>${o[1]}</small></button>`;
-  modal(`<div class="rcw iki719"><small>${T('İki yol','Two ways')}</small><h3>${e[1]}</h3><p>${e[2]}</p><div class="iki719s">${c(e[3],0)}${c(e[4],1)}</div></div>`,o=>{o.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(it.used)return;it.used=true;BOON_OPEN=false;modalClose();choose(e[0],+b.dataset.s);if(it.g)it.g.visible=false;});});sfx('ui_open');}
+  modal(`<div class="rcw iki719" data-dur><small>${T('İki yol','Two ways')}</small><h3>${e[1]}</h3><p>${e[2]}</p><div class="iki719s">${c(e[3],0)}${c(e[4],1)}</div></div>`,o=>{o.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(it.used)return;it.used=true;BOON_OPEN=false;modalClose();choose(e[0],+b.dataset.s);if(it.g)it.g.visible=false;});});sfx('ui_open');}
  function choose(id,s){const r=R7(),e=BY[id],o=e[3+s];if(!r.gor.includes(id))r.gor.push(id);o[2]();r.kuyruk.push({id,s,kat:P.floor+3});smoke(P.x,.4,P.z,LOW?2:4);save();
   after(1.5,()=>msg(`<i style="color:#b8a890">${T('Bunun devamı gelecek.','This is not finished.')}</i>`));}
  function place(z,id){const e=BY[id],L=z.rooms.filter(r=>r!==z.rooms[0]&&r!==z.exitRoom&&r.k713!=='v');const r=L[((z.seed||1)>>>4)%Math.max(1,L.length)];if(!r)return null;const p=randIn(z,r,1.8);if(!p)return null;

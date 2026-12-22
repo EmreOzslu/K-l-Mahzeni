@@ -15,6 +15,7 @@ setInterval(()=>{try{
  const boon=$('#boonO'),door=$('#rcO');
  if(boonChoiceVisible10(boon))return;
  if(boonChoiceVisible10(door)&&Array.from(door.querySelectorAll('[data-door]')).some(boonChoiceVisible10))return;
+ for(const d of document.querySelectorAll('[data-dur]'))if(boonChoiceVisible10(d))return;/* oyunu bilerek durduran kart ya da fotoğraf modu */
  BOON_OPEN=false;
 }catch(e){}},1000);
 /* menü ve kale müziği: web derlemesinde BGM64 dosya yoludur ("@assets/snd/…"); eski loadBgm onu base64 sanıp atob'da sessizce düşüyordu → hiç çalmıyordu */

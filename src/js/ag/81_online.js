@@ -9,7 +9,7 @@ roomHost=async function(fixed){if(NET.on)netLeave();let code=fixed&&/^[A-Z]{4}[1
  if(!code){for(let i=0;i<4;i++)code+=RCH[Math.random()*RCH.length|0];code+=String(bi+1);}
  NET.on=true;NET.host=true;NET.pid=0;NET.room=code.slice(0,4);NET.code=code;NET.peers=[];MQ.cid='h';
  MQ.onmsg=(t,pl)=>{let o;try{o=JSON.parse(pl);}catch(e){return;}if(!o||!o.c)return;let p=NET.peers.find(q=>q.cid===o.c);
-  if(o.j){if(!p){if(NET.peers.length>=3){mqPub(roomTopic('g/'+o.c),JSON.stringify({k:'full'}));return;}p={mq:1,cid:o.c,pid:[1,2,3].find(i=>!NET.peers.some(q=>q.pid===i)),open:true,last:performance.now()};NET.peers.push(p);onPeerOpen(p);setTimeout(()=>p2pOffer(p),300);}else{p.last=performance.now();try{onPeerOpen(p);}catch(e){}}return;}
+  if(o.j){if(!p){const vardi=KOLTUK733.H.has(o.c),yer=KOLTUK733.al(o.c);/* 733: kopan 60 sn yerini korur */if(yer<0||NET.peers.length>=3){mqPub(roomTopic('g/'+o.c),JSON.stringify({k:'full'}));return;}p={mq:1,cid:o.c,pid:yer,open:true,last:performance.now()};NET.peers.push(p);onPeerOpen(p);KOLTUK733.dondu(p,vardi);setTimeout(()=>p2pOffer(p),300);}else{p.last=performance.now();p.bye733=0;if(p.pc){try{p.pc.close();}catch(e){}p.pc=p.rel=p.st=null;p.p2p=false;}try{onPeerOpen(p);}catch(e){}setTimeout(()=>p2pOffer(p),300);}return;}
   if(!p)return;p.last=performance.now();if(o.m)netRecv(p,o.m);};
  mqSub(roomTopic('h'));mqPub(roomTopic('b'),JSON.stringify({k:'hostback'}));rm9Set(true);RM9.retry=0;rm9Pub();return code;};
 {const _rj=roomJoin;roomJoin=async function(code){const r=await _rj.apply(this,arguments);try{mqSub(roomTopic('b'));rm9Set(false);RM9.retry=0;}catch(e){}return r;};}

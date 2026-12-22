@@ -30,7 +30,7 @@ async function roomHost(){if(NET.on)netLeave();const bi=await mqConnect();let co
 /* guest */
 async function roomJoin(code){code=(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5||!/[1-9]/.test(code[4]))throw new Error('Oda kodu 5 haneli olmalı (ör. KXQP1)');
  if(NET.on)netLeave();const bi=(+code[4])-1;await mqConnect(BROKERS.length>1?bi:0);
- NET.on=true;NET.host=false;NET.room=code.slice(0,4);NET.code=code;MQ.cid=Math.random().toString(36).slice(2,9);const hp={mq:1,toHost:1,open:false,last:performance.now(),pid:0};NET.peers=[hp];
+ NET.on=true;NET.host=false;NET.room=code.slice(0,4);NET.code=code;MQ.cid=(typeof cid733==='function'&&cid733(code))||Math.random().toString(36).slice(2,9);const hp={mq:1,toHost:1,open:false,last:performance.now(),pid:0};NET.peers=[hp];
  MQ.onmsg=(t,pl)=>{let m;try{m=JSON.parse(pl);}catch(e){return;}hp.last=performance.now();if(m.k==='full'){NETUI.err='Oda dolu (4 kişi).';netLeave();renderPanelIf('net');return;}if(!hp.open){hp.open=true;onPeerOpen(hp);}netRecv(hp,m);};
  mqSub(roomTopic('g/'+MQ.cid));
  const hello=()=>mqPub(roomTopic('h'),JSON.stringify({c:MQ.cid,j:1,n:P.name}));hello();let n=0;const iv=setInterval(()=>{if(!NET.on||hp.open||n++>6){clearInterval(iv);if(NET.on&&!hp.open&&n>6){NETUI.err='Oda bulunamadı. Kodu kontrol et; oda sahibi oyunda ve parti panelinde odayı açık tutmalı.';netLeave();renderPanelIf('net');}return;}hello();},1200);

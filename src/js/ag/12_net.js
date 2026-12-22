@@ -47,7 +47,7 @@ function netRecv(p,m){
  switch(m.k){
   case'wel':NET.pid=m.pid;break;
   case'ps':netPS(p,m);break;
-  case'bye':dropRemote(m.i);break;
+  case'bye':if(NET.host&&p&&p.pid===m.i)p.bye733=1;dropRemote(m.i);break;
   case'fl':if(!NET.host){NET.hostKey='f'+m.f+':'+m.seed;if(P.dead)return;if(!(Z.kind==='dungeon'&&Z.floor===m.f&&Z.seed===m.seed)){NET.lock=1;enterFloor(m.f,m.seed);NET.lock=0;banner('Parti',esc(m.lead||'Lider')+' seni '+floorFF(m.f)+'. kata götürdü');}}break;
   case'rq':if(NET.host&&Z.kind==='dungeon'&&Z.exitIt&&!Z.exitIt.hidden)descend();else if(NET.host)msg('Bir parti üyesi aşağı inmek istiyor · önce kat mührünü kır');break;
   case'es':netES(m);break;

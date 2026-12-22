@@ -64,7 +64,7 @@ const INS720=(()=>{
     if(g>1){const c=z.inter.filter(i=>/chest/.test(i.kind||'')&&!i.used).length;if(c)n.push(c+' '+T('sandık','chests'));}
     if(g>2&&z.exitIt){const a=Math.atan2(z.exitIt.x-z.start.x,-(z.exitIt.z-z.start.z)),y=Math.round(a/(Math.PI/4)+8)%8;n.push(T('iniş ','way down ')+[T('kuzeyde','north'),T('kuzeydoğuda','northeast'),T('doğuda','east'),T('güneydoğuda','southeast'),T('güneyde','south'),T('güneybatıda','southwest'),T('batıda','west'),T('kuzeybatıda','northwest')][y]);}
     if(n.length)msg(`<b style="color:#d8c890">${T('Gözcü','Watch')}:</b> ${n.join(' · ')}`);});
-  if(!z.boss&&!guestNet()&&(z.ff||0)>=3&&!z.train&&!z.pvp)captive(z);},-95,'insa720');
+  if(!z.boss&&!guestNet()&&(z.ff||0)>=3&&!z.train&&!z.pvp)seeded((z.seed||1)+720,()=>captive(z));},-95,'insa720');
  ON.add('hurt',d=>kor>0&&lv('sur')?d*(1-[.2,.25,.3][lv('sur')-1]):undefined,0,'insa720');
  XTICK.push(dt=>{if(kor>0)kor-=dt;if(own!==P&&Z===TOWN&&P)sync();});
  {const _iv=itemValue;itemValue=function(it){const v=_iv.apply(this,arguments);const l=lv('carsi');return l&&v>0&&it&&!it.shop47&&!(typeof CIM47!=='undefined'&&CIM47.buy)?Math.round(v*[1.15,1.3,1.5][l-1]):v;};}
