@@ -37,7 +37,7 @@ function doll673(d){
  const k=heroKey673();d.prepend(Y673.cv);if(sil)sil.style.display=Y673.cizim?'none':'';
  if(k===Y673.anahtar)return;clearTimeout(Y673.t);
  /* kuşanınca modelin değişmesi birkaç kare sürer; panel açılışını da bekletmez */
- Y673.t=setTimeout(()=>{if(PANEL!=='inv'||!P)return;try{if(hero673(Y673.cv)){Y673.anahtar=k;const q=document.querySelector('#pBody .doll5 .sil');if(q)q.style.display='none';}}catch(e){Y673.err=String(e);console.warn('673',e);}},Y673.cizim?260:140);}
+ let n=0;const ciz=()=>{if(PANEL!=='inv'||!P)return;try{if(!hero673(Y673.cv)){/* model hâlâ iniyor: gelene dek yeniden dene */if(++n<80)Y673.t=setTimeout(ciz,400);}else{Y673.anahtar=k;const q=document.querySelector('#pBody .doll5 .sil');if(q)q.style.display='none';}}catch(e){Y673.err=String(e);console.warn('673',e);}};Y673.t=setTimeout(ciz,Y673.cizim?260:140);}
 function inv673(){
  const B=document.querySelector('#pBody'),d=B.querySelector('.doll5');if(d)doll673(d);
  const more=B.querySelector('.more615'),bar=B.querySelector('.bar14'),row=more?.querySelector(':scope>.row');

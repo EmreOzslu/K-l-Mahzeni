@@ -41,3 +41,5 @@
 - Ortam (sis, fon, gök, ay, uçurum tabanı, büyük sis düzlemleri) kaynağı değiştikçe bir kez ısıtılır; bölge türü `z.pr678` ile girişte belirlenir.
 - PC birleştirici tamponu 8 bit doğrusaldan 16 bit yarım kayana geçti: loşlukta basamaklanma ve yeşile kayma vardı.
 - Test: `isik678.py [ön ek] [yer]`. Yazılımsal çizimde +%2–7 (katlar birebir aynı değil). Cihazda ölçülmedi. LOW'da 678 kapalı.
+- 673: kahraman modeli inmeden çanta açılırsa resim çizilmiyor ve bir daha denenmiyordu; model gelene dek 0,4 sn'de bir dener.
+- Derleme süresi ve program sayısı artmadı (142 / 174 program).
