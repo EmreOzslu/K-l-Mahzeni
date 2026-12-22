@@ -40,7 +40,11 @@ vec3 yn671(){return normalize(cross(dFdx(vW671),dFdy(vW671)));}
  bitki:`{vec3 c=diffuseColor.rgb;c=mix(c,l671(c)*vec3(.72,.92,.7),.6);diffuseColor.rgb=c*mix(.3,.78,smoothstep(0.,2.6,vW671.y))*mix(.65,1.1,n671(vW671.xz*1.3+vW671.y));}`,
  ahsap:`{diffuseColor.rgb*=mix(.62,1.02,n671(vW671.xz*2.3+vW671.y*3.));}`,
  solgun:`{diffuseColor.rgb*=vec3(1.,.94,.82)*mix(.6,1.,n671(vW671.xz*4.+vW671.y*6.));}`,
- dusman:`{float L=l671(diffuseColor.rgb);diffuseColor.rgb*=mix(1.,.46,smoothstep(.16,.62,L))*mix(.55,1.,smoothstep(0.,.9,vW671.y));}`};
+ dusman:`
+#ifdef B678
+ b678=1.;/* 678 kontrast dili: bu piksel düşman bedeni */
+#endif
+{float L=l671(diffuseColor.rgb);diffuseColor.rgb*=mix(1.,.46,smoothstep(.16,.62,L))*mix(.55,1.,smoothstep(0.,.9,vW671.y));}`};
 /* çıkışta yumuşak tavan: ışık ne kadar vurursa vursun yüzey bu parlaklığın üstünde patlamaz */
 const TAVAN671={dusman:[.4,.15,.3],solgun:[.34,.11,.14],ust_tas:[.85,.05,.42],kaya:[.62,.07,.16],bitki:[.6,.05,.2],duvar:[1,.2,.2]};/* kazanç, diz, diz üstü eğim */
 /* ahşap: kutunun gerçek boyuna göre doku yinelenir, damar uzun kenarı izler (uzayan çizgi doku biter) */
