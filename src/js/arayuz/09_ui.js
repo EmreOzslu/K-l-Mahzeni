@@ -68,7 +68,7 @@ const TAGN={attack:'saldırı',spell:'büyü',melee:'yakın',area:'alan',project
 /* ---------- panels ---------- */
 let PANEL=null,SEL=null,PTAB=null,NPCK=null;
 const panelOpen=()=>!!PANEL;
-function openPanel(kind,tab){if(!PANEL)sfx('ui_open');PANEL=kind;PTAB=tab||PTAB;$('#panel').classList.remove('hide');renderPanel();}
+function openPanel(kind,tab){if(!PANEL){modalReleaseJoy9();sfx('ui_open');}PANEL=kind;PTAB=tab||PTAB;$('#panel').classList.remove('hide');renderPanel();}
 function closePanel(){if(PANEL)sfx('ui_close');PANEL=null;SEL=null;$('#panel').classList.add('hide');calcStats();refreshSkillBtns();}
 function togglePanel(k){if(PANEL===k)closePanel();else{SEL=null;PTAB=null;openPanel(k);}}
 function renderPanel(){const T2={inv:'Çanta',skills:'Beceriler',pas:'Gelişim',npc:'',set:'Ayarlar',net:'Parti · Çevrimiçi'};let title=T2[PANEL]||'';
