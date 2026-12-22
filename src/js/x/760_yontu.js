@@ -98,7 +98,7 @@ const YONTU760=(()=>{
    this.G=G;this.Eb=E;if(!ku&&!ka)for(const e of[-1,1]){const q=G(e*.105,.012,-.008);this.top(q[0],q[1],q[2],.012*s,.030*s,.02*s,{n:5,m:4,koyu:.8});}
    return this;}
   /* saç perdesi: kafatasının çevresinden n tel; uz boy; bos: yüz açıklığı (rad) */
-  sac(n,uz,o={}){const s=o.ol||1,q=Math.round(n*(this.q<1?.55:1));for(let i=0;i<q;i++){const a=(o.bos||.5)+(PI*2-2*(o.bos||.5))*((i+.5)/q)+(this.R()-.5)*.2,h=this.R(),y=.075+.09*h*(o.tepe??1),c=Math.sqrt(Math.max(0,1-Math.pow((y-.03)/.158,2))),p=(this.G||((x,y,z)=>[x*s,y*s,z*s]))(Math.sin(a)*.112*c,y,Math.cos(a)*.128*c),sv=o.sav||0;
+  sac(n,uz,o={}){const s=o.ol||1,q=Math.round(n*(this.q<1?.55:1));if(!o.kel){const G=this.G||((x,y,z)=>[x*s,y*s,z*s]),bo=o.bos||.5;this.yuz(12,4,(u,t)=>{const a=u*PI*2,f=sm(bo+.35,bo-.1,Math.min(a,PI*2-a)),b=1.57-t*mix(1.75,.72,f),c=Math.cos(b),w=1.05+.03*Math.sin(a*9+t*5);const q=G(Math.sin(a)*c*.112*w,.032+Math.sin(b)*.152*w,Math.cos(a)*c*.128*w);return[q[0],q[1],q[2],.25+.3*hs(u*12|0,3),.62+.35*Math.abs(Math.sin(a*6+t*2))];},{sar:1,uk:2,vk:1.2});}for(let i=0;i<q;i++){const a=(o.bos||.5)+(PI*2-2*(o.bos||.5))*((i+.5)/q)+(this.R()-.5)*.2,h=this.R(),y=.075+.09*h*(o.tepe??1),c=Math.sqrt(Math.max(0,1-Math.pow((y-.03)/.158,2))),p=(this.G||((x,y,z)=>[x*s,y*s,z*s]))(Math.sin(a)*.112*c,y,Math.cos(a)*.128*c),sv=o.sav||0;
      this.tel(p,[Math.sin(a)*.8+(o.ruz||0),.25+h*.3,Math.cos(a)*.8+(o.ruzz||0)],uz*(.6+.6*this.R()),(o.w||.014)*(.7+.6*this.R()),{dus:o.dus??1.25,s:o.s||4,W:o.W});}return this;}
   sakal(n,uz,o={}){const q=Math.round(n*(this.q<1?.55:1));for(let i=0;i<q;i++){const e=(i/(q-1)-.5)*2,x=e*.062,y=-.045-.05*(1-e*e)*this.R(),p=this.G(x,y,.088*(1-.55*e*e));this.tel(p,[e*.35,-.7,.55],uz*(.55+.5*this.R())*(1-.4*e*e),(o.w||.013),{dus:.5,s:o.s||4,W:o.W});}return this;}
   /* kukuleta: önü açık, tepesi sivri, kenarı kalın */
@@ -128,13 +128,14 @@ const YONTU760=(()=>{
  const V0=new THREE.Matrix4();
  function tak(e,t){const r=e&&e.rig,T=TAR.get(t);if(!T||!ac()||!r||!r.body||r.p760===t||r.gm||e.ally||e.dummy||e.pvp!=null||e.dead)return false;const t0=performance.now();
   const eski=[];let sm=null;try{
+   for(const k of['y760','yo760'])if(r[k]){if(r[k].parent)r[k].parent.remove(r[k]);r[k]=null;}r.mats=(r.mats||[]).filter(m=>!r.m760||m!==r.m760);
    if(r.sk17&&typeof unsk17==='function')unsk17(r);const q=typeof LOW!=='undefined'&&LOW?0:1,B=T.iskelet(r,T);
    const key=t+'|'+q;let K=GEO.get(key);if(!K){const J={};for(const n in B.J)J[n]=B.J[n];const Y=new Yontu(J,q,T.no*31+7);T.yap(Y,T.id.startsWith('v_'));K=Y.bitir(T);K.J=J;K.dn=B.dn||{};GEO.set(key,K);S.uret=(S.uret||0)+performance.now()-t0;}
    r.root.traverse(o=>{if(o.isMesh&&o.parent!==r.root&&o.material!==blobMat){eski.push([o,o.visible]);}});for(const[o]of eski)o.visible=false;
    const M=malzeme(T.tul);sm=new THREE.SkinnedMesh(K.G,M);const bones=K.B.map(n=>B.N[n]),inv=K.B.map(n=>{const j=K.J[n],d=K.dn[n];V0.makeTranslation(j[0],j[1],j[2]);if(d)V0.multiply(d);return V0.clone().invert();});
    sm.userData.p760=1;sm.userData.ol=1;sm.name='yontu760';sm.castShadow=!!(typeof HIGH!=='undefined'&&HIGH)&&!T.tul;sm.receiveShadow=false;if(T.tul)sm.renderOrder=2;
    r.root.add(sm);r.root.updateMatrixWorld(true);sm.bind(new THREE.Skeleton(bones,inv),V1);sm.updateMatrixWorld(true);
-   r.mats=(r.mats||[]).filter(m=>m&&!m.p635);r.mats.push(M);if(typeof G671!=='undefined')G671.seen.set(M,'760');r.p760=t;r.bestiary635=t;r.y760=sm;r.B760=B;r.T760=T;r.p674=9;if(r.kind==='skel')e.gmTry=1;if(r.ol!=null){const c=r.ol;r.ol=null;try{outline(r,c,.07);}catch(x){}}
+   r.mats=(r.mats||[]).filter(m=>m&&!m.p635);r.mats.push(M);r.m760=M;if(typeof G671!=='undefined')G671.seen.set(M,'760');r.p760=t;r.bestiary635=t;r.y760=sm;r.B760=B;r.T760=T;r.p674=9;if(r.kind==='skel')e.gmTry=1;if(r.ol!=null){const c=r.ol;r.ol=null;try{outline(r,c,.07);}catch(x){}}
    S.n++;S.ms+=performance.now()-t0;return true;
   }catch(x){S.hata++;S.err=t+' '+(x.stack||x);console.warn('760',t,x);if(sm&&sm.parent)sm.parent.remove(sm);for(const[o,v]of eski)o.visible=v;return false;}}
  const V1=new THREE.Matrix4();
@@ -179,13 +180,16 @@ const YONTU760=(()=>{
   puskul(Y,n,F){const q=Math.round(n*(Y.q<1?.5:1));for(let i=0;i<q;i++){const a=F(i,q,Y.R);Y.serit(...a);}return Y;},
   silah(Y,b,F){Y.k(b);F(Y);return Y;}};
  /* ---------- canlandırma: 04_rig zincirinin SONUNDA (ilk karede kurulur) ---------- */
+ const QA=new THREE.Quaternion();
  const gun=(r,dt,s)=>{const B=r.B760,T=r.T760;if(!B||!s)return;const t=s.T||0,f=r.f760??(r.f760=(T.no*1.7+S.n*.37)%6.28),sp=Math.max(0,s.spd||0),a=Math.min(1,sp/2.2),k=dt?Math.min(1,dt*6):1;r.h760=(r.h760||0)+(a-(r.h760||0))*k;const N=B.N,h=r.h760;let ak=0;if(s.act){const u=cl(s.actT/(s.actDur||1),0,1);ak=Math.sin(u*PI);}
   if(T.isk!=='dort'){
    if(!r.foe10){const ph=r.ph||0,sw=Math.sin(ph),L=N.kneL,R=N.kneR,b1=-(T.dirsek??.28);if(L){L.rotation.x=.08+a*(.25+.55*Math.max(0,Math.cos(ph)));R.rotation.x=.08+a*(.25+.55*Math.max(0,-Math.cos(ph)));}N.elbL.rotation.set(b1-.25*a-ak*.45,0,0);N.elbR.rotation.set(b1-.25*a-ak*.45,0,0);}
    if(r.bac760){const ph=t*2.2+f,m=.06+.22*a;r.bac760.L.rotation.x=Math.sin((r.ph||0))*m;r.bac760.R.rotation.x=-Math.sin((r.ph||0))*m;}
    const D=T.durus;if(D){N.handL.rotation.set(0,0,0);N.handR.rotation.set(0,0,0);const hd=s.act?0:mix(1,T.yk??.4,sm(.15,1.6,sp))*(1-cl((s.hurt||0)*3,0,1));r.w760=(r.w760??1)+(hd-(r.w760??1))*(dt?Math.min(1,dt*(s.act?16:5)):1);const v=r.w760;if(v>.01){const br=Math.sin(t*1.6+f);for(const n in D){const o=N[n],d=D[n];if(!o)continue;const q=o.rotation;q.set(mix(q.x,d[0]+br*(d[3]||.015),v),mix(q.y,d[1]||0,v),mix(q.z,d[2]||0,v));}}}
    const hz=s.hurt||0,wv=Math.sin(t*1.9+f),w2=Math.sin(t*1.35+f*2);N.pel1.rotation.set(.05+.24*h+.025*wv+ak*.12-hz*.1,0,.025*w2);N.pel2.rotation.set(.04+.36*h+.05*Math.sin(t*2.3+f+1)+ak*.2,0,.05*wv);N.etek.rotation.set(.02*wv-.06*h+ak*.05,.03*w2,.018*w2);}
-  if(T.anim)T.anim(r,N,{t,dt,s,f,a,h,ak});};
+  if(T.anim)T.anim(r,N,{t,dt,s,f,a,h,ak});
+  /* asılı parçalar (fener, çan, zincir, geniş yen): üst kemik ne yaparsa yapsın aşağı sarkar */
+  if(T.asili)for(let i=0;i<T.asili.length;i++){const o=N[T.asili[i]];QA.identity();for(let p=o.parent;p&&p!==r.body;p=p.parent)QA.premultiply(p.quaternion);o.quaternion.copy(QA.invert());o.rotateZ(.07*Math.sin(t*1.5+f+i)+.3*ak*Math.sin(t*13));o.rotateX(.05*Math.sin(t*1.9+f+i)+.18*h);}};
  function kur(){if(S.kur)return;S.kur=1;const _a=animRig;animRig=function(r,dt,s){const o=_a.apply(this,arguments);if(r&&r.B760)try{gun(r,dt,s);}catch(e){if(!S.err){S.err='anim '+(e.stack||e);console.warn('760 anim',e);}}return o;};}
  /* dış hat: aynı deri, GPU'da normal boyunca itilir */
  {const _o=outline;outline=function(rig,col,th){if(!rig||!rig.y760)return _o.apply(this,arguments);if(rig.ol===col)return;rig.ol=col;if(rig.yo760&&rig.yo760.parent)rig.yo760.parent.remove(rig.yo760);if(rig.T760.tul)return;const sm=rig.y760,h=new THREE.SkinnedMesh(sm.geometry,olSk17(col,Math.min(.022,Math.max(.01,(th||.07)*.2))));h.userData.ol=1;h.userData.ol17=1;h.name='yontu760h';h.bind(sm.skeleton,V1);h.renderOrder=-1;rig.root.add(h);rig.yo760=h;};}
