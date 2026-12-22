@@ -37,7 +37,7 @@ const BOT739=acik710(739)?(()=>{
   if(!pressing&&ex&&(Z.kills739>=S.need||!e)){S.goal=ex;}
   else S.goal=e;
   /* çıkış kapalıysa bölüm muhafızının odasına yürü (yaklaşınca uyanır) */
-  if(!S.goal&&!ex){const c=Z.inter.find(i=>i.kind==='gchest'&&!i.used&&near(i.x,i.z)>=0);if(c){S.goal=c;if(dist(c.x,c.z,P.x,P.z)<1.5){c.act();S.goal=null;return;}}}
+  if(!S.goal&&!ex){const c=Z.inter.find(i=>i.kind==='gchest'&&!i.used&&near(i.x,i.z)>=0);if(c){S.goal=c;if(dist(c.x,c.z,P.x,P.z)<Math.min(1.68,c.r||1.5)){c.act();S.goal=null;return;}}}
   if(!S.goal&&!ex&&Z.exitIt&&near(Z.exitIt.x,Z.exitIt.z)>=0)S.goal=Z.exitIt;
   /* patron katı: çanağın ortasına yürü, patron orada uyanır */
   if(!S.goal&&Z.boss&&Z.arena&&dist(Z.arena.x,Z.arena.z,P.x,P.z)>2)S.goal=S.ar||(S.ar={kind:'arena',x:Z.arena.x,z:Z.arena.z,hidden:1});
@@ -54,6 +54,8 @@ const BOT739=acik710(739)?(()=>{
     if(ranged()&&d<3.4){let bx=P.x-e.x,bz=P.z-e.z;const l=Math.hypot(bx,bz)||1;bx/=l;bz/=l;if(blocked(P.x+bx*1.2,P.z+bz*1.2,.35)){const t=bx;bx=-bz;bz=t;}mv(bx,bz);if(S.roll<=0&&d<2&&P.hp<ST.maxHp*.6){doRoll();S.roll=2;}}
     return;}
   }else if(d<1.5&&!g.hidden){S.out=1;return;}else if(d<1.2)return;
+  /* yakın ve açık hedefe düz yürü: hücre yolu sandığın önünde köşede sallanıyordu */
+  if(g!==e&&d<4&&losClear(P.x,P.z,g.x,g.z)&&S.t-S.wt<3){mv(g.x-P.x,g.z-P.z);return;}
   const R1=route(g.x,g.z);if(R1&&R1.length>1){const n=R1[Math.min(R1.length-1,1)],n2=R1[Math.min(R1.length-1,2)];const t=dist(P.x,P.z,n[0],n[1])<.3?n2:n;
    /* köşeye takıldıysan önce kendi hücrenin ortasına dön */
    if(S.t-S.wt>1.2&&S.t-S.wt<2.2){const cx=Math.floor(P.x)+.5,cz=Math.floor(P.z)+.5;mv(cx-P.x,cz-P.z);}else if(S.t-S.wt>4&&S.t-S.wt<4.8){const a=S.t*9;mv(Math.cos(a),Math.sin(a));}else mv(t[0]-P.x,t[1]-P.z);}
@@ -91,3 +93,8 @@ const BOT739=acik710(739)?(()=>{
   return r;}
  return{S,gir,begin,tick,end,sim,step,live,halt,spread,near,done,get base(){return R0;}};
 })():null;
+/* Botun 6. katta bulduğu hata: 672 cadı eteğinin gölgelendiricisini aynı malzemeye ikinci kez ekleyebiliyor ("lag672 redefinition") ve etek çizilmiyordu.
+   Bir malzeme yalnız bir kez değiştirilir. Kapatma: ?c739=0 */
+if(typeof etek672==='function'&&acik710(739)){const _e=etek672,G=new WeakSet();etek672=function(K){const m=K&&K.s&&K.s.getObjectByName('kg_base'),M=m&&(Array.isArray(m.material)?m.material[0]:m.material);if(M&&G.has(M)){G672.mesh=m;return;}const v=M&&M.version,r=_e.apply(this,arguments);if(M&&M.version!==v)G.add(M);return r;};}
+/* Botun 50. katta bulduğu hata: vuruşla patron ölünce ya da evre değişince düşman mermileri döngünün ortasında temizleniyor, döngü artık olmayan mermiyi silmeye kalkıyordu ("reading 'm'"). */
+if(typeof killProj==='function'&&acik710(739)){const _k=killProj;killProj=function(i){return PROJ[i]?_k.apply(this,arguments):undefined;};}

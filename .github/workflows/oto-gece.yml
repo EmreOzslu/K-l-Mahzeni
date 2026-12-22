@@ -1,0 +1,38 @@
+name: Otomatik oyuncu (gece)
+# V9-B30: bot 1-50'yi oynar; rapor işin özetinde ve ekinde. Takılma, çökme ya da sayfa hatası varsa iş kırmızı olur. Depoya yazmaz.
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oto-gece
+  cancel-in-progress: true
+jobs:
+  oto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Kurulum
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
+      - name: 1-50
+        run: timeout 4800 python3 -u tools/oto.py --is 3
+      - name: Özet
+        if: always()
+        run: cat docs/oto/OTO_OYUNCU.md >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: oto_oyuncu
+          retention-days: 7
+          path: |
+            docs/oto/OTO_OYUNCU.md
+            qa_out/oto.json
