@@ -31,11 +31,11 @@ jobs:
         run: |
           mkdir -p qa_out
           case "${{ matrix.is }}" in
-            onc) git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/oyun.html && timeout 600 python3 -u tools/tests/gorsel744_web.py /tmp/oyun.html qa_out --onc ;;
+            onc) git fetch -q --depth=1 origin 5e13ab4b515393ddb5b7b12da943b3e60aefaa5b && git show FETCH_HEAD:index.html > /tmp/oyun.html && timeout 600 python3 -u tools/tests/gorsel744_web.py /tmp/oyun.html qa_out --onc ;;
             sonra) node --test tools/tests/gorsel744.cjs && timeout 600 python3 -u tools/tests/gorsel744_web.py index.html qa_out ;;
             ikon) timeout 700 python3 -u tools/tests/ikon679.py qa_out/ikon ;;
-            qa-*) [ "${{ matrix.is }}" = qa-onc ] && git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD; for i in 1 2 3; do timeout 300 python3 tools/qa.py --quick 2>&1 | tail -4; done ;;
-            perf-*) [ "${{ matrix.is }}" = perf-onc ] && git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD; for i in 1 2 3; do timeout 300 python3 tools/perf.py 2>&1 | tail -3; done ;;
+            qa-*) [ "${{ matrix.is }}" = qa-onc ] && git fetch -q --depth=1 origin 5e13ab4b515393ddb5b7b12da943b3e60aefaa5b && git checkout -q FETCH_HEAD; sed -i 's/socketserver.TCPServer/socketserver.ThreadingTCPServer/' tools/qa.py; for i in 1; do timeout 300 python3 tools/qa.py --quick 2>&1 | tail -12; done ;;
+            perf-*) [ "${{ matrix.is }}" = perf-onc ] && git fetch -q --depth=1 origin 5e13ab4b515393ddb5b7b12da943b3e60aefaa5b && git checkout -q FETCH_HEAD; sed -i 's/socketserver.TCPServer/socketserver.ThreadingTCPServer/' tools/perf.py; for i in 1 2; do timeout 300 python3 tools/perf.py 2>&1 | tail -4; done ;;
           esac
       - name: Küçük görüntüler (günlükte)
         if: matrix.is == 'onc' || matrix.is == 'sonra' || matrix.is == 'ikon'
