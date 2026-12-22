@@ -14,3 +14,11 @@
 - Düzeltme: A14 1. dalgada çalışmıyordu (`P.bar` diye alan yok); `P.load` ile bağlandı, eşik beceri açıldıktan 10 ve 20 seviye sonra.
 - Ölçüm (20 Mbit taklidi): menü görsellerinin sonuncusu HTML'den sonra 2,6 sn → 1,0 sn. index.html hâlâ 8,2 MB (gzip 3,1 MB). Cihazda ölçülmedi.
 - Dosyalar: 684 (js/css), 681, 22_assets, `tools/tests/panel684.py`.
+
+## 3. dalga (2026-12-22)
+- Yapıldı: A29 (masaüstü), A23 ganimet yayı/sekmesi, A06 duvar arkasında seçkin ve patron çerçevesi (oyuncununki 149'da vardı), A25 çantada dönen, nefes alan kahraman, A04 kemik zar.
+- A29 iki kök neden: (1) `warm17` ısınma çizimini ekrana yapıyordu, sahne hiç kullanılmayan renk uzayıyla ikinci kez derleniyordu: 1. katta 214 → 144 program. (2) kademe düşünce `composer=null` oluyor, bütün sahne o anda yeniden derleniyordu: kademe 0→1'in ilk karesi 4779 → 683 ms. Yazılımsal çizim; cihazda ölçülmedi. Telefonda birleştirici zaten yok, bu iki kazanç masaüstüne özel.
+- Kademe ≥1: 4x örnekleme yerine FXAA (çizim maliyeti eskisiyle aynı: 646 / 650 ms).
+- Bekliyor: A28. `297_yukleme.js` DOT-JACK-FRAME-IMPACT kilidinde. Sahne hazır olsa da kart sabit 3,15 sn duruyor. `V9-A28.patch` en az 0,9 sn'ye indirir; uygulanmadı, denenmedi. 12 sn'lik oyun açılışı bilerek konmuş (473), dokunulmadı.
+- B oturumuna: `ad712.py` kart kapanmadan vuruyor (297 kart açıkken hasarı keser), hıza göre kırmızı/yeşil oynar; `kat()` kartın kapanmasını beklemeli. "bahçe" satırı main'de de 3'te 1 kırmızı (kese yeri rastgele).
+- Dosyalar: 674, 08_events, 149, 673, 63_innov, 684 css, `tools/tests/dalga3.py`, `panel684.py`.
