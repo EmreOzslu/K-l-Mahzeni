@@ -15,8 +15,15 @@ def apply_demo_atlas(page: str, root: Path) -> str:
     source_start = source.index(MARKER)
     source_end = source.index("\n})();", source_start)
     reviewed_source = source[source_start:source_end]
-    if any(source.count(block) != 1 or reviewed_source.count(block) != 1
-           for block in (NEW_STATE, NEW_FETCH)):
+    # Full game moved to the shared 744 loader. The public two-floor
+    # snapshot still needs the pinned 556 retry below. Never copy 744 into it.
+    legacy = all(source.count(block) == reviewed_source.count(block) == 1
+                 for block in (NEW_STATE, NEW_FETCH))
+    shared = "GORSEL744.kare(GORSEL744.sayfa(p.src,p.width,p.height),row,siluet,"
+    current = (source.count(shared) == reviewed_source.count(shared) == 1
+               and not any(block in reviewed_source
+                           for block in (OLD_STATE, OLD_FETCH, NEW_STATE, NEW_FETCH)))
+    if not (legacy or current):
         raise ValueError("Reviewed 556 source changed; recheck demo atlas sync")
     if page.count(MARKER) != 1:
         raise ValueError("Expected exactly one 556 demo module")
