@@ -23,7 +23,7 @@ G.sil=(el,c)=>{const s=skillInst(P.load[0]);s.crit=c||0;s.sk=Object.assign({},s.
 return 1})()"""
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-PARCA = next((int(a[8:]) for a in sys.argv if a.startswith('--parca=')), 0)  # 1 vuruş ve ölüm · 2 kaçış, çevre, ses · 3 patron; 0 hepsi
+PARCA = next((int(a[8:]) for a in sys.argv if a.startswith('--parca=')), 0)  # 1 vuruş ve ölüm · 2 kaçış, çevre, ses · 3 patron · 4 yük; 0 hepsi
 AKTIF = [True]
 def parca(n): AKTIF[0] = not PARCA or PARCA == n
 bad, err = [], []
@@ -154,6 +154,17 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         r = await fn("tam();if(__b.bm?.pil)for(const p of __b.bm.pil)p.dead=1;adim(60,()=>{tam();__b.act=null});P.x=orta[0];P.z=orta[1];__b.x=P.x+2;__b.z=P.z-1;__b.shieldT=0;__b.inv11=0;__b.hp=1;HS=0;const n=PTR752.S.fisN,s=sil('phys',0);dealHit(__b,s,50,{fx:P.x,fz:P.z});const h=+HS.toFixed(3);adim(1);const f=PTR752.S.fisN-n;adim(9);return [__b.dead>0,h,f,Z.ground.length]")
         ok(r[0] and abs(r[1] - .15) < .002 and r[2] >= 1, f'1 patron ölümü 150 ms, 11 ganimet fışkırdı {r}'); await foto('11_ganimet')
         await fn("adim(60);return 1"); await foto('11_yerde')
+        # yük: 40 düşmanlı kesintisiz ölüm sahnesi, gösteri kapalı/açık; render hariç oyun JS'i ve bir karenin çizim çağrısı
+        parca(4); L = {}
+        for tur in range(2):
+            for v in (0, 2):
+                await fn(f"SET.cumbus750={v};OLM751.temizle();adim(200);bos();P.x=orta[0];P.z=orta[1];tam();for(let i=0;i<40;i++)dusman(Math.sin(i*2.4)*(2+i%5),Math.cos(i*2.4)*(2+i%5));adim(30,tam);return 1")
+                t = time.time(); await fn("let k=0;const E=['fire','light','cold','phys'];adim(150,i=>{tam();if(i%5===0){const e=Z.enemies.find(e=>!e.dead);if(e){const el=E[k++%4],s=sil(el,k%3?0:100);s.pk[el]=e.hp*3+50;dealHit(e,s,1,{fx:P.x,fz:P.z});dusman(Math.sin(k)*4,Math.cos(k)*4)}}});return 1"); d = (time.time() - t) / 150 * 1000
+                c = await fn("const I=renderer.info,a=I.autoReset;I.autoReset=false;I.reset();render();const o=[I.render.calls,I.render.triangles];I.autoReset=a;return o")
+                L.setdefault(v, []).append((round(d, 2), c[0], c[1]))
+        if AKTIF[0]:
+            print('· yük (ms/kare, çağrı, üçgen) kapalı', L[0], 'açık', L[2])
+            ok(min(x[0] for x in L[2]) < min(x[0] for x in L[0]) + 2.5 and min(x[1] for x in L[2]) < min(x[1] for x in L[0]) + 60, 'yük farkı sınır içinde')
         parca(PARCA)
         # ayar: kapalı iken hiçbir şey çalışmaz
         r = await fn("SET.cumbus750=0;bos();adim(4);const a=[OLM751.S.n,CMB750.S.kpN],e=dusman(1.6,0);e.hp=1;killEnemy(e);adim(80);const v=[OLM751.S.n-a[0],CMB750.lv(),PTR752.S.rn];SET.cumbus750=2;return v"); ok(r == [0, 0, 0], f'ayar kapalıyken sessiz {r}')
