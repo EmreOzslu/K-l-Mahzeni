@@ -165,7 +165,8 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
                 L.setdefault(v, []).append((round(d, 2), c[0], c[1]))
         if AKTIF[0]:
             print('· yük (ms/kare, çağrı, üçgen) kapalı', L[0], 'açık', L[2])
-            ok(min(x[0] for x in L[2]) < min(x[0] for x in L[0]) + 2.5 and min(x[1] for x in L[2]) < min(x[1] for x in L[0]) + 60, 'yük farkı sınır içinde')
+            ort = lambda v, i: sum(x[i] for x in L[v]) / len(L[v])  # sahne her turda rastgele ±100 çağrı oynar: ortalamalar karşılaştırılır
+            ok(ort(2, 0) < ort(0, 0) + 2.5 and ort(2, 1) < ort(0, 1) + 60, f'yük farkı sınır içinde (JS {ort(2,0)-ort(0,0):+.2f} ms, çağrı {ort(2,1)-ort(0,1):+.0f})')
         parca(PARCA)
         # ayar: kapalı iken hiçbir şey çalışmaz
         r = await fn("SET.cumbus750=0;bos();adim(4);const a=[OLM751.S.n,CMB750.S.kpN],e=dusman(1.6,0);e.hp=1;killEnemy(e);adim(80);const v=[OLM751.S.n-a[0],CMB750.lv(),PTR752.S.rn];SET.cumbus750=2;return v"); ok(r == [0, 0, 0], f'ayar kapalıyken sessiz {r}')
