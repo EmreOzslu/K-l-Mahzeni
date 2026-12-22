@@ -170,7 +170,9 @@ void main(){vec3 B=vec3(26.,8.5,20.);vS=0.;vU=uv;
   if(c.r===q.r&&c.g===q.g&&c.b===q.b)continue;q.o.copy(c);ton(c,pr.e);q.r=c.r;q.g=c.g;q.b=c.b;}}
  /* soğuk renkli fenerler (turkuaz, mor alev) çoğunlukla sarıya döner, tınısı kalır */
  const SICAK=new THREE.Color(0xffa850);
- function isit(z){for(const l of z.lights||[]){if(l.c678||l.c==null)continue;l.c678=1;C.set(l.c);if(C.b>C.r*.8)l.c=C.lerp(SICAK,.72).getHex();}}
+ function isit(z){const g=S.pr===PR.kor?.5:.64;for(const l of z.lights||[]){if(l.c678||l.c==null)continue;l.c678=1;C.set(l.c);if(C.b>C.r*.8)C.lerp(SICAK,.72);
+  /* turuncu ve mor karışımı ton eşlemede pembeye kaçıyordu: yeşil tabanı, mavi tavanı */
+  C.g=Math.max(C.g,C.r*g);C.b=Math.min(C.b,C.g*.58);l.c=C.getHex();}}
  const boy=new THREE.Vector3();
  function buyuk(){const e=S.pr.e;scene.traverseVisible(o=>{const m=o.material;if(!o.isMesh||o.isSkinnedMesh||!m||!m.isMeshBasicMaterial||m.userData.c678||o.isInstancedMesh&&(o.userData.keep12||m.blending===THREE.AdditiveBlending))return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
   if(!o.isInstancedMesh&&o.geometry.boundingSphere.radius*boy.setFromMatrixScale(o.matrixWorld).x<11)return;const c=m.color,b=m.vertexColors||c.b>c.r*1.02||o.userData.vd34;if(!b)return;m.userData.c678=1;ton(c,e);if(o.userData.vd34)c.multiplyScalar(.62);});}
