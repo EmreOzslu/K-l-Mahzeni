@@ -691,7 +691,7 @@
 | `x/675_motionstudy.js` | AshEngine · contact-relative visual motion, evaluated after the body layers. | 5 |
 | `x/676_kul_yuku.js` | 676 · Kül Yükü görünür (522 sayacı üstüne) | 4 |
 | `x/677_hasim.js` | 677 · Hasım (61'deki intikamcı P.nem üstüne) | 4 |
-| `x/678_cehre.js` | 678 · Çehre: oyunun görüntüsü tek elden, on büyük parça | 16 |
+| `x/678_cehre.js` | 678 · Çehre: oyunun görüntüsü tek elden, on büyük parça | 21 |
 | `x/679_ikon.js` | x679 · Çıkışı tek ok gösterir | 0 |
 | `x/680_diyar.js` | 680 · Dünya dokunuşları (V9-A04, A05, A08) · tek sahip: Z.group içindeki var olan örnekli çizimler | 5 |
 | `x/681_his.js` | 681 · Dövüş hissi (V9-A09, A10, A14, A15, A16) · sarmalama yok: yalnız XTICK ve ON | 3 |
