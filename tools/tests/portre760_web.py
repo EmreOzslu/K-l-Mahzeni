@@ -44,8 +44,8 @@ with sync_playwright() as p:
     ev("FGOV.grace=Infinity;ON.add('die',()=>true,9999,'qa');P.lvl=12;calcStats();P.atl7={};for(let i=0;i<20;i++)P.atl7[i]='katedral';enterFloor(3,7);1")
     pg.wait_for_function("()=>__ev(\"Z?.kind==='dungeon'&&Z.floor===3\")&&"+W,timeout=120000);pg.wait_for_timeout(3500)
     ev('window.__dur=1,1');pg.wait_for_timeout(1000);ev(KUR)
-    ev("__vt=performance.now();temiz();bos();adim(3);{const r=Z.rooms.slice(1).sort((a,b)=>b.w*b.h-a.w*a.h)[0];const q=freeSpot(Z,r.x+r.w/2,r.y+r.h/2);window.orta=[q.x,q.z];P.x=q.x;P.z=q.z+1.6;}adim(30);document.querySelector('#hud')?.classList.add('hide');1")
-    pg.add_style_tag(content='#hud,.lbl,#banner,#msgs,#lootlog,#ctx,#bb,#bpc12,.dn,#kat750,#kar752{visibility:hidden!important}')
+    ev("__vt=performance.now();temiz();bos();adim(3);{let q=null,en=-1;for(let y=4;y<Z.H-4;y++)for(let x=7;x<Z.W-7;x++){let n=0;for(let i=-6;i<=6;i++)for(let j=-3;j<=3;j++)if(cellAt(Z,x+i,y+j)===0&&!blocked(x+i+.5,y+j+.5,.45))n+=Math.abs(i)<5?2:1;if(n>en){en=n;q=[x+.5,y+.5];}}window.orta=q;P.x=q[0];P.z=q[1]+1.6;}adim(30);document.querySelector('#hud')?.classList.add('hide');1")
+    pg.add_style_tag(content='#hud,.lbl,#zone,[id*=yuk],[class*=yuk],[class*=toast],#banner,#msgs,#lootlog,#ctx,#bb,#bpc12,.dn,#kat750,#kar752{visibility:hidden!important}')
     say=0
     def cek(ad):
         global say

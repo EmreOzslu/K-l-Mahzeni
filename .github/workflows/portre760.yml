@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [onc-1, onc-2, onc-3]
+        is: [sonra-1, sonra-2, sonra-3]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -30,4 +30,5 @@ jobs:
           mkdir -p qa_out; I="${{ matrix.is }}"
           case "$I" in
             onc-*) git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/oyun.html && timeout 1000 python3 -u tools/tests/portre760_web.py /tmp/oyun.html qa_out --onc --log --parca=${I#onc-}/3 ;;
+            sonra-*) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --parca=${I#sonra-}/3 ;;
           esac
