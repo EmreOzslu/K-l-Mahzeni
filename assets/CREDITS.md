@@ -39,6 +39,7 @@ Yalnız kaynağı yukarıda yazılı olan varlıklar. Desen bu klasöre göredir
 - `snd/*.mp3` · gömülü ses modülleri (Kenney CC0, Meta Open Sound CC0, ElevenLabs özel)
 - `vo/*.mp3` · ElevenLabs ile üretilmiş seslendirme
 - `fonts/cinzel-*.woff2` · Cinzel, SIL OFL 1.1
+- `tex/portre760.webp` · Projenin kendi bestiyar portrelerinden (ops/cloudflare/account/bestiary-art) kesilen kumaş, kemik, kürk, demir ve taş dokuları
 - `tex/nc_skin_e[0-3]_*.webp` · Emre'nin yüz atlaslarından tools/deri.py ile türetildi
 - `anim/*.json` · Quaternius adventurer kliplerinden tools/retarget.py ile türetildi, CC0
 - `tex/em_*.webp` · Emre'nin doku paketleri (renk + türetilmiş normal/pürüzlülük; bkz. 99zzz_tex12)

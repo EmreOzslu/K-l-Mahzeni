@@ -59,17 +59,26 @@ with sync_playwright() as p:
         GR=[]
         r=ev("temiz();diz(['zombie','knight','wolf','golem','necro','wraith'],2.3);Z.enemies.forEach((e,i)=>{if(i<4)outline(e.rig,[0x5a8cff,0xffc040,0xff7a2a,0xffc040][i],.07);});Z.enemies.map(e=>[e.qa,!!e.rig.yo760])");ok('seçkin dış hattı',all(x[1] for x in r[:4]),str(r))
         ev("yakin(Z.enemies.map(e=>e.qa),2.3,2.4)");cek('savas_seckin_yakin');ev('render();1');cek('savas_seckin_oyun')
-        r=ev("temiz();diz(['zombie','brute','drowned','golem','fiend','archer'],2.3);{const E=Z.enemies;E[0].rig.armL.visible=false;E[1].rig.head.visible=false;E[2].rig.armR.visible=false;for(const m of E[3].rig.mats)if(m.emissive)m.emissive.setHex(0xffffff);for(let i=0;i<3;i++)animRig(E[i].rig,.016,{T:9,spd:0});}Z.enemies.map(e=>[e.qa,e.rig.armL.scale.x,e.rig.head.scale.x,e.rig.armR.scale.x])");ok('kopan uzuv küçülür',r[0][1]<.01 and r[1][2]<.01 and r[2][3]<.01,str(r))
+        r=ev("temiz();diz(['zombie','brute','drowned','golem','fiend','archer'],2.3);{const E=Z.enemies;E[0].rig.armL.visible=false;E[1].rig.head.visible=false;E[2].rig.armR.visible=false;for(const m of E[3].rig.mats)if(m.emissive)m.emissive.setHex(0xffffff);for(let i=0;i<3;i++)animRig(E[i].rig,.016,{T:9,spd:0,act:null,actT:0,actDur:.8,hurt:0});}Z.enemies.map(e=>[e.qa,e.rig.armL.scale.x,e.rig.head.scale.x,e.rig.armR.scale.x])");ok('kopan uzuv küçülür',r[0][1]<.01 and r[1][2]<.01 and r[2][3]<.01,str(r))
         ev("yakin(Z.enemies.map(e=>e.qa),2.3,2.4)");cek('savas_uzuv_yakin')
         r=ev("(()=>{const t=Z.enemies[0].rig,v=[];for(const n of['armL','armR','head'])t[n].traverse(o=>{if(o.name==='vekil760')v.push([n,o.geometry.index.count/3]);});return v})()");ok('uzuv vekilleri',len(r)==3,str(r))
         r=ev("temiz();diz(['zombie','knight','wolf','golem','necro','serpent12'],2.3);const L7=Z.enemies.slice();L7.forEach((e,i)=>{e.hp=1;killEnemy(e,null,{dx:1,dz:.3,force:1+i%2});});const y7=[];for(let k=0;k<4;k++){adim(5);y7.push(L7.map(e=>+(e.dead||0).toFixed(2)));}y7");print('ölüm',r,flush=True)
         ev("yakin(['a','a','a','a','a','a'],2.3,2.4)");cek('savas_olum_yakin');ev('render();1');cek('savas_olum_oyun')
         r=ev("adim(60);[YONTU760.S.n,YONTU760.S.hata,YONTU760.S.err,+YONTU760.S.uret.toFixed(0),YONTU760.GEO.size]");ok('yontu hatasız',r[1]==0,str(r))
         for kat,act in((2,0),(12,1),(25,2)):
-            try: r=ev(f"temiz();enterFloor({kat},{kat*7});1")
-            except Exception as e: ok('kat',False,str(e)[:200]);continue
-            r=ev("adim(20);temiz();[Z.floor,Z.enemies.length,Z.enemies.filter(e=>e.rig&&e.rig.p760).length,[...new Set(Z.enemies.filter(e=>e.rig&&!e.rig.p760).map(e=>e.t))],YONTU760.S.hata]");ok('kat doğumu',r[4]==0 and r[2]>0,str(r))
+            try:
+                ev(f"window.__dur=0;__vt=null;temiz();requestAnimationFrame(loop);enterFloor({kat},{kat*7});1")
+                pg.wait_for_function(f"()=>__ev(\"Z?.kind==='dungeon'&&Z.floor==={kat}\")&&"+W,timeout=90000);pg.wait_for_timeout(1500)
+                ev('window.__dur=1,1');pg.wait_for_timeout(400);ev('__vt=performance.now();1')
+            except Exception as e: ok(f'kat {kat}',False,str(e)[:200]);continue
+            r=ev("adim(20);temiz();[Z.floor,Z.enemies.length,Z.enemies.filter(e=>e.rig&&e.rig.p760).length,Z.enemies.filter(e=>e.rig&&!e.rig.p760).map(e=>[e.t,e.name,!!e.rig.gm,e.dead,e.rig.bestiary635,e.rig.kind]),YONTU760.S.hata]");ok('kat doğumu',r[4]==0 and r[2]>0,str(r))
             ev("{let b=null,m=1e9;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(Math.hypot(e.x-f.x,e.z-f.z)<7)n++;if(-n<m){m=-n;b=e;}}P.x=b.x;P.z=b.z+3.5;temiz();adim(24);}render();1");cek(f'savas_kat{kat}_oyun')
+    if '--ton' in sys.argv:
+        GR=[]
+        for g,ara,boy in((['knight','cultist','treant','angel','lavahound12','hound'],2.3,2.4),(['king','smith','bishop'],4.6,5)):
+            ev(f"temiz();diz({json.dumps(g)},{ara})")
+            for i,t in enumerate(([.25,1.4,1.3,1],[.20,1.7,1.45,1],[.30,1.7,1.45,1.1],[.24,2.1,1.6,1.1])):
+                ev(f"YONTU760.U.value.set({t[0]},{t[1]},{t[2]},{t[3]});yakin({json.dumps(g)},{ara},{boy})");cek(f'ton{i}_{g[0]}_yakin');ev('render();1');cek(f'ton{i}_{g[0]}_oyun')
     for g in GR:
         bs=g[0] in BOS;ara=4.6 if bs else 2.3;boy=5 if bs else 2.4;t0=time.time()
         try: r=ev(f"temiz();diz({json.dumps(g)},{ara})")
