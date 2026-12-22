@@ -30,3 +30,8 @@
 - Hata: yanarak ölen oyuncuda "İkinci Nefes" kilitleniyordu (yanma her karede playerDie çağırıyor, `hitstop` yenileniyor, `updatePlayer` erken çıktığı için hayalet sayacı işlemiyordu). 63_innov ve 85_feel düzeltildi; test `onar685.py` son satırlar.
 - A28 bekliyor: 297 hâlâ DOT-JACK-FRAME-IMPACT kilidinde. Bekleme kapalı kapsamda, dışarıdan değiştirilmedi. Yama hazır, denenmedi.
 - 2. kat (713 elle kurulmuş) kare süresi öncekiyle aynı: 882/874 ve 878/881 ms, ~200 çizim. Cihazda ölçülmedi.
+
+## 5. dalga (2026-12-22): A28 kat inişi
+- Emre'nin onayıyla terk edilmiş DOT-JACK-FRAME-IMPACT kilidi kaldırıldı (604, 297, loading-first-frame.mjs serbest).
+- 297: sahne hazırsa kart en az 0,9 sn; dokular iniyorsa (`DOKUQ.n>0`) eski üst sınır 3,15 sn. 12 sn'lik oyun açılışı aynen. Yazılımsal çizimde iniş 4,3 → 1,7–2,9 sn; cihazda ölçülmedi. Test `inis297.py`.
+- `loadcard297.cjs` bundan önce de kırıktı (`IN27` tanımsız) ve sabit 3150 ms bekliyor; yerini `inis297.py` aldı.

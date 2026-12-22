@@ -52025,7 +52025,7 @@ const ASH274=(()=>{
 /* 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz.
    Kart görünürken oyun saati, girdiler, düşmanlar, süreli hasar ve XTICK durur. */
 const LOADCARD297=(()=>{
- const cards=new Map(),holdMs=3150,startMs=12000;
+ const cards=new Map(),enAz=900,holdMs=3150,startMs=12000;
  const startTips=[
   ['İlk mahzene Kül Kalesi meydanındaki Kül Kuyusu’ndan inersin.','Enter the first crypt from the Ash Well in the keep square.'],
   ['Kat Bekçisi’nin sandığı çıkışı açar. İpuçlarını dinlenme taşının defterinden de okuyabilirsin.','The Floor Guard’s chest unlocks the exit. Read more tips in the rest stone journal.'],
@@ -52100,7 +52100,10 @@ const LOADCARD297=(()=>{
   requestAnimationFrame(()=>{if(job===q&&q.ticket===ticket&&visible())retire(q);});
  }
  function waitVisible(q,ticket){
-  const remain=duration(q)-(q.elapsed+(q.liveAt==null?0:performance.now()-q.liveAt));
+  /* V9-A28: sahne hazırsa sabit süre beklenmez; dokular hâlâ iniyorsa en çok eski süre kadar durur */
+  const gecen=q.elapsed+(q.liveAt==null?0:performance.now()-q.liveAt),iner=typeof DOKUQ!=='undefined'&&DOKUQ.n>0;
+  if(!q.cut&&!q.start&&iner&&gecen<holdMs){q.timer=setTimeout(()=>{if(job===q&&q.ticket===ticket)waitVisible(q,ticket);},120);return;}
+  const remain=(!q.cut&&!q.start?enAz:duration(q))-gecen;
   q.timer=setTimeout(()=>uncover(q,ticket),Math.max(0,remain));
  }
  function finish(q){
