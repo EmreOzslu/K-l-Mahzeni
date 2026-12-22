@@ -23,7 +23,8 @@ def serve():
         def log_message(self, *a):
             pass
     h = functools.partial(Quiet, directory=ROOT)
-    s = socketserver.TCPServer(('127.0.0.1', 0), h)
+    # iş parçacıklı: Chrome'un boşta tuttuğu ön bağlantı tek iş parçacığını kilitleyip sayfayı 30 sn'de zaman aşımına düşürüyordu
+    s = socketserver.ThreadingTCPServer(('127.0.0.1', 0), h); s.daemon_threads = True
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return s, s.server_address[1]
 

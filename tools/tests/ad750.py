@@ -109,7 +109,7 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         r = await fn("window.requestAnimationFrame=c=>{__cb.push(c);return 0};adim(300);return [OLM751.S.kat,document.getElementById('kat750').className]")
         ok(r[0] == 0 and 'on' not in str(r[1]).split(), f'7 sönüyor {r}')
         # 9, 10
-        r = await fn("tam();bos();P.x=orta[0];P.z=orta[1];adim(2);const e=dusman(1.8,.4,2);e.max=e.hp=1e6;e.act=null;e.spd=0;const s=sil('phys',0);s.combo=2;s.key=P.load[0];dealHit(e,s,1,{fx:P.x,fz:P.z});const a=[e.kn437>0,CMB750.S.diz];e.stag=99.9;const n=CMB750.S.brk,rr=dealHit(e,s,1,{fx:P.x,fz:P.z});a.push('v'+rr,e.stag,!!e.dead,e.hp,NET.cosm,e.inv11||0,e.t);window.__pr=a.splice(2);adim(8);a.push(CMB750.S.brk-n,+(e.stun||0).toFixed(1),+e.rig.root.position.y.toFixed(2),document.querySelector('#bb .sb').style.cssText,...__pr);window.__e=e;return a")
+        r = await fn("tam();bos();P.x=orta[0];P.z=orta[1];adim(2);const e=dusman(1.8,.4,2);e.max=e.hp=1e6;e.act=null;e.spd=0;const s=sil('phys',0);s.combo=2;s.key=P.load[0];dealHit(e,s,1,{fx:P.x,fz:P.z});const a=[e.kn437>0,CMB750.S.diz];e.stag=99.9;const n=CMB750.S.brk,rr=dealHit(e,s,1,{fx:P.x,fz:P.z});a.push('v'+rr,e.stag,!!e.dead,e.hp,NET.cosm,e.inv11||0,e.t);window.__pr=a.splice(2);adim(16);a.push(CMB750.S.brk-n,+(e.stun||0).toFixed(1),+e.rig.root.position.y.toFixed(2),document.querySelector('#bb .sb').style.cssText,...__pr);window.__e=e;return a")
         ok(r[0], f'9 seçkin diz çöktü {r[:2]}'); ok(r[2] == 1 and r[3] > 2 and r[4] < -.05, f'10 denge kırıldı, savunmasız {r[2:]}'); await foto('10_denge')
         r = await fn("adim(130);return [+__e.rig.root.position.y.toFixed(2),__e.k750]"); ok(abs(r[0]) < .2 and not r[1], f'10 kalktı {r}')
         parca(2)
