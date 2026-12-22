@@ -81843,7 +81843,7 @@ const YONTU760=(()=>{
  let DOKU=null;function doku(){if(DOKU)return DOKU;const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='#b6b6b6';x.fillRect(0,0,4,4);DOKU=new THREE.Texture(c);DOKU.encoding=THREE.sRGBEncoding;DOKU.anisotropy=2;DOKU.needsUpdate=true;
   const im=new Image();im.onload=()=>{DOKU.image=im;DOKU.needsUpdate=true;};im.src='assets/tex/portre760.webp';return DOKU;}
  /* ton: x ışık tavanı, y koyu bölge eğrisi, z doygunluk, w ışıma gücü. Portreler koyu ve karşıtlıklı; sis ve renk derecesi soldurur, burada geri alınır */
- const U760={value:new THREE.Vector4(.25,1.4,1.3,1)};
+ const U760={value:new THREE.Vector4(.235,1.12,1.08,2)};
  function kanca760(s){s.uniforms.uT760=U760;s.vertexShader='attribute float aG;varying float vG760;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG760=aG;');
   s.fragmentShader='uniform vec4 uT760;varying float vG760;\n'+s.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nfloat m760=clamp(-vG760,0.,1.);metalnessFactor=m760*.62;roughnessFactor=mix(roughnessFactor,.40,m760);').replace('#include <output_fragment>','{float L7=dot(outgoingLight,vec3(.3,.59,.11));if(dot(emissive,vec3(1.))<.05){float K7=L7<uT760.x?uT760.x*pow(max(L7,1e-4)/uT760.x,uT760.y):uT760.x+(L7-uT760.x)*.32;outgoingLight=max(vec3(0.),mix(vec3(L7),outgoingLight,uT760.z))*(K7/max(L7,1e-4));}if(vG760>.05)outgoingLight=max(outgoingLight,diffuseColor.rgb*uT760.w*min(1.15,.45+.28*vG760));}\n#include <output_fragment>');}
  const ANA={};function malzeme(tul){const k=tul?1:0;if(!ANA[k]){const m=ANA[k]=new THREE.MeshStandardMaterial({color:0xffffff,map:doku(),vertexColors:true,roughness:.9,metalness:0,side:THREE.DoubleSide,transparent:!!tul,opacity:1,depthWrite:true,alphaTest:tul?.04:0});m.onBeforeCompile=kanca760;m.customProgramCacheKey=()=>'yontu760';}
@@ -81856,20 +81856,23 @@ const YONTU760=(()=>{
    if(I.length<30)continue;const g=new THREE.BufferGeometry(),j=K.J[n];for(const[a,w]of[['position',3],['normal',3],['uv',2],['color',4],['aG',1]]){const A=G.attributes[a].array,B=new A.constructor(ve.length*w);for(let i=0;i<ve.length;i++)for(let c=0;c<w;c++)B[i*w+c]=A[ve[i]*w+c]-(a==='position'?j[c]:0);g.setAttribute(a,new THREE.BufferAttribute(B,w));}g.setIndex(I);g.dispose=function(){};o[n]=g;}return o;}
  /* ---------- takma ---------- */
  const V0=new THREE.Matrix4();
+ /* örgü kademesi: oyun kamerasında düşman 40-60 piksel; sık örgü yalnız yüksek kalitede ve iri patronda */
+ const KADEME=(e,t)=>S.q!=null?S.q:typeof HIGH!=='undefined'&&HIGH&&!(typeof MOBILE!=='undefined'&&MOBILE)?1:(e.boss||e.k557)&&!(typeof LOW!=='undefined'&&LOW)?1:0;
  /* tohumlu bölge üretimi bozulmasın: üç.js kimlikleri ve yontu ayrı rastgele akıştan yer (635 ile aynı kural) */
  function tak(e,t){const R0=Math.random;let h=0x6d2b79f5;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),1664525);Math.random=()=>(h=(Math.imul(h,1664525)+1013904223)>>>0)/4294967296;try{return tak0(e,t);}finally{Math.random=R0;}}
  function tak0(e,t){const r=e&&e.rig,T=TAR.get(t);if(!T||!ac()||!r||!r.body||r.p760===t||r.gm||e.ally||e.dummy||e.pvp!=null||e.dead)return false;const t0=performance.now();
   const eski=[];let sm=null;try{
    for(const k of['y760','yo760'])if(r[k]){if(r[k].parent)r[k].parent.remove(r[k]);r[k]=null;}r.mats=(r.mats||[]).filter(m=>!r.m760||m!==r.m760);
    if(T.isk==='dort'&&!r.q12&&r.kind==='beast'&&typeof apply12==='function'){apply12(r,{t:null,antlers:false,tusks:false,long:false,mane:null,hi:false});if(r.q12)r.e12=e;}/* 545 ayna yavrusunu ham iskeletle kurar */
-   if(r.sk17&&typeof unsk17==='function')unsk17(r);const q=typeof LOW!=='undefined'&&LOW?0:1,B=T.iskelet(r,T);
+   if(r.sk17&&typeof unsk17==='function')unsk17(r);const q=KADEME(e,t),B=T.iskelet(r,T);
    const key=t+'|'+q;let K=GEO.get(key);if(!K){const J={};for(const n in B.J)J[n]=B.J[n];const Y=new Yontu(J,q,T.no*31+7);T.yap(Y,T.id.startsWith('v_'));K=Y.bitir(T);K.J=J;K.dn=B.dn||{};if(T.isk!=='dort'&&!T.tul)K.V=vekil(K);GEO.set(key,K);S.uret=(S.uret||0)+performance.now()-t0;}
-   r.root.traverse(o=>{if(o.isMesh&&o.parent!==r.root&&o.material!==blobMat){eski.push([o,o.visible]);}});for(const[o]of eski)o.visible=false;
+   r.body.traverse(o=>{if(o.isMesh&&o.material!==blobMat){eski.push([o,o.visible]);}});for(const[o]of eski)o.visible=false;
    const M=malzeme(T.tul);sm=new THREE.SkinnedMesh(K.G,M);const bones=K.B.map(n=>B.N[n]),inv=K.B.map(n=>{const j=K.J[n],d=K.dn[n];V0.makeTranslation(j[0],j[1],j[2]);if(d)V0.multiply(d);return V0.clone().invert();});
    sm.userData.p760=1;sm.userData.ol=1;sm.name='yontu760';sm.castShadow=!!(typeof HIGH!=='undefined'&&HIGH)&&!T.tul;sm.receiveShadow=false;if(T.tul)sm.renderOrder=2;
    if(K.V&&!e.boss)for(const n in K.V){const v=new THREE.Mesh(K.V[n],M);v.layers.set(31);v.userData.noOl=1;v.name='vekil760';v.frustumCulled=false;v.castShadow=false;B.N[n].add(v);eski.push([v,false]);}
    r.root.add(sm);r.root.updateMatrixWorld(true);sm.bind(new THREE.Skeleton(bones,inv),V1);sm.updateMatrixWorld(true);
    r.mats=(r.mats||[]).filter(m=>m&&!m.p635);r.mats.push(M);r.m760=M;if(typeof G671!=='undefined')G671.seen.set(M,'760');r.p760=t;r.bestiary635=t;r.y760=sm;r.B760=B;r.T760=T;r.p674=9;if(r.kind==='skel')e.gmTry=1;if(r.ol!=null){const c=r.ol;r.ol=null;try{outline(r,c,.07);}catch(x){}}
+   /* eski gövdenin gizli ağları ağaçtan çıkar: matris güncellemesi boşa dönmesin */for(const[o]of eski)if(o.parent&&!o.children.length&&o.name!=='vekil760')o.parent.remove(o);
    S.n++;S.ms+=performance.now()-t0;return true;
   }catch(x){S.hata++;S.err=t+' '+(x.stack||x);console.warn('760',t,x);if(sm&&sm.parent)sm.parent.remove(sm);for(const[o,v]of eski)o.visible=v;return false;}}
  const V1=new THREE.Matrix4();
@@ -81928,8 +81931,10 @@ const YONTU760=(()=>{
  function kur(){if(S.kur)return;S.kur=1;const _a=animRig;animRig=function(r,dt,s){const o=_a.apply(this,arguments);if(r&&r.B760)try{gun(r,dt,s);}catch(e){if(!S.err){S.err='anim '+(e.stack||e);console.warn('760 anim',e);}}return o;};}
  /* dış hat: aynı deri, GPU'da normal boyunca itilir */
  {const _o=outline;outline=function(rig,col,th){if(!rig||!rig.y760)return _o.apply(this,arguments);if(rig.ol===col)return;rig.ol=col;if(rig.yo760&&rig.yo760.parent)rig.yo760.parent.remove(rig.yo760);if(rig.T760.tul)return;const sm=rig.y760,h=new THREE.SkinnedMesh(sm.geometry,olSk17(col,Math.min(.022,Math.max(.01,(th||.07)*.2))));h.userData.ol=1;h.userData.ol17=1;h.name='yontu760h';h.bind(sm.skeleton,V1);h.renderOrder=-1;rig.root.add(h);rig.yo760=h;};}
+ /* 716 soylarının portresi yok: en yakın portrenin gövdesini giyerler (yumurta kendi ağını korur) */
+ const SOY={kulucka716:'bloat12',yavru716:'crawler',ayna716:'knight',cilaci716:'caster',kirik716:'archer',dikici716:'bloodweave12',yamali716:'bomber'};
  /* 635'in kapısından girer: aynı çağrı yerleri, aynı kimlik seçimi */
- {const _ap=BESTIARY635.apply;BESTIARY635.apply=function(e,t){const id=BESTIARY635.artId(e,t);if(ac()&&TAR.has(id)){if(e?.rig?.p760===id)return false;if(tak(e,id))return true;}return _ap.apply(this,arguments);};}
+ {const _ap=BESTIARY635.apply;BESTIARY635.apply=function(e,t){let id=BESTIARY635.artId(e,t);if(SOY[id])id=SOY[id];if(ac()&&TAR.has(id)){if(e?.rig?.p760===id)return false;if(tak(e,id))return true;}return _ap.apply(this,arguments);};}
  if(!kapali)XTICK.push(kur);
  return{tarif,LIB,TAR,GEO,S,U:U760,tak,kur,ac,Yontu,sm,mix,cl,hs,ga,PI};
 })();
@@ -82487,6 +82492,10 @@ const PORTRE761=(()=>{const{tarif,LIB:L,sm,mix,hs,PI}=YONTU760,LR=['L','R'];
  tarif('ayna_yavrusu',{...KU,yap(Y){const c=[0x15161a,0x8a929c],h=Y.J.head;const kr=(x,y,z,s,i,W)=>{Y.m('demir',...c,-.85);G(Y,'on',W||(()=>gW(z)));Y.kaya(x,y,z,s*(.8+.5*hs(i,1)),s*(.55+.4*hs(i,2)),s*(.9+.6*hs(i,3)),{az:1,puruz:.5,rx:hs(i,4)*2,ry:hs(i,5)*6,rz:hs(i,6)*2});};for(let i=0;i<46;i++){const z=mix(-.50,.46,(i+.5)/46),a=i*2.4,r=.125*Math.sin(.5+2.2*(z+.5));kr(Math.sin(a)*r,.60+Math.cos(a)*r*.9+.05*z,z,.085,i);}for(let i=0;i<9;i++){const z=mix(-.4,.4,i/8);G(Y,'on',()=>gW(z));Y.m('demir',...c,-.85).boru([[.02*Math.sin(i*3),.68+.05*z,z],[.04*Math.sin(i*2),.80+.05*hs(i),z-.05],[.05*Math.sin(i*2),.90+.06*hs(i),z-.14]],[.055,.035,.002],{n:4,s:2,tk:1});}kor(G(Y,'on',()=>['on',1]),[[-.10,.66,.30],[-.13,.58,.22],[-.10,.50,.12]],.015);kor(Y,[[.10,.68,.28],[.13,.60,.14],[.09,.52,.05]],.015);kor(Y,[[0,.50,.38],[.03,.46,.25],[0,.45,.1]],.018);
   /* uzun kristal kollar */for(const b of BC){const e=b[1]==='L'?-1:1,on=b[0]==='o',z=on?.30:-.32,f=on?1:-1,P=[[e*.10,.60,z],[e*.36,.62,z+f*.06],[e*.54,.30,z+f*.20],[e*.62,.05,z+f*.32]];for(let k=0;k<3;k++){const A=P[k],B=P[k+1];Y.m('demir',...c,-.85);G(Y,b+(k?'1':'0')).boru([A,[(A[0]+B[0])/2,(A[1]+B[1])/2+.02,(A[2]+B[2])/2],B],[.042,.060-.012*k,.026],{n:4,s:3,koyu:(t,a)=>.6+.6*Math.max(0,Math.cos(a+k))});}for(let i=0;i<5;i++){const q=(i-2)*.42+(f>0?0:PI)*0+e*.35;Y.m('demir',...c,-.85);G(Y,b+'1').boru([P[3],[P[3][0]+Math.sin(q)*.09,.07,P[3][2]+Math.cos(q)*.09],[P[3][0]+Math.sin(q)*.19,.0,P[3][2]+Math.cos(q)*.19]],[.018,.016,.001],{n:4,s:3,tk:1});}}
   /* çatlak beyaz maske */G(Y,'head');Y.m('demir',...c,-.85).top(0,h[1]+.0,h[2]-.01,.10,.12,.10,{n:8,m:6});Y.k('head').m('et',0x9a9486,0xf2ecdc,.08).bas({tip:'kadin',ag:.04,zayif:.05,ol:1.0,z:.015,cukur:0x050404});G(Y,'head');Y.m('kat',0x050404,0x050404);for(const K of[[[.02,.125,.125],[.045,.07,.135],[.03,.02,.140],[.06,-.03,.122]],[[-.06,.09,.115],[-.04,.05,.13]]])Y.boru(K.map(p=>[p[0],h[1]+p[1],h[2]+p[2]]),.0045,{n:3,s:6});Y.m('lav',0xff5a20,0xffb060,3);for(const e of[-1,1])Y.top(e*.042,h[1]+.036,h[2]+.112,.010,.006,.006,{n:5,m:3});}});
+ /* Kesik Kol (716): parmaklarının üstünde yürüyen dikişli kol */
+ tarif('kol716',{...KU,yap(Y){const c=[0x6d5848,0xc4a68a];Y.m('et',...c);G(Y,'on',()=>gW(.0)).boru([[0,.46,.30],[0,.52,.10],[0,.56,-.16],[0,.60,-.44],[0,.62,-.66]],[[.20,.10],[.19,.12],[.105,.10],[.135,.13],[.12,.12]],{n:10,s:14,puruz:.07});Y.m('et',0x5a1512,0x9c3a30).top(0,.62,-.67,.105,.105,.03,{n:9,m:4,puruz:.15});Y.m('kemik',0x9a8b6c,0xe8dcba).boru([[0,.62,-.62],[0,.63,-.80]],[.04,.034],{n:7,s:2});
+  const P=[['oL',-.17,.30,-.30,.62],['oL',-.06,.36,-.10,.74],['oR',.06,.36,.12,.74],['oR',.17,.30,.32,.60],['aL',-.18,.02,-.44,.18]];for(const[b,x,z,fx,fz]of P){Y.m('et',...c);G(Y,b+'0').boru([[x,.47,z],[(x+fx)/2*1.1,.56,(z+fz)/2],[fx,.26,fz-.02],[fx*1.05,.03,fz+.05]],[.062,.055,.046,.030],{n:7,s:10,puruz:.08});Y.m('kemik',0x2a1d16,0x8a745c).boru([[fx*1.05,.07,fz+.04],[fx*1.08,.0,fz+.11]],[.026,.003],{n:5,s:2});}
+  Y.m('damar',0x2a1812,0x6a4232);for(let i=0;i<9;i++){const a=-1.6+i*.4,z=-.16;G(Y,'on').boru([[Math.sin(a)*.112,.56+Math.cos(a)*.106,z-.045],[Math.sin(a)*.118,.56+Math.cos(a)*.112,z+.045]],.009,{n:4,s:1});}Y.m('damar',0x4a1f1c,0x9a5a50);for(let i=0;i<4;i++)Y.boru([[-.05+.03*i,.66,-.50],[.05-.04*i,.66,-.22],[-.09+.06*i,.63,.06],[-.12+.08*i,.57,.26]],.010,{n:4,s:7});}});
 }
 
 /* 763 · Yedi patronun bestiyar portresinden yontulan gövdesi (760). Ölçü ve yön kuralları 761 ile aynı; patronlar daha sık örgülü.

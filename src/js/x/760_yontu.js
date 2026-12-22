@@ -121,7 +121,7 @@ const YONTU760=(()=>{
  let DOKU=null;function doku(){if(DOKU)return DOKU;const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='#b6b6b6';x.fillRect(0,0,4,4);DOKU=new THREE.Texture(c);DOKU.encoding=THREE.sRGBEncoding;DOKU.anisotropy=2;DOKU.needsUpdate=true;
   const im=new Image();im.onload=()=>{DOKU.image=im;DOKU.needsUpdate=true;};im.src='assets/tex/portre760.webp';return DOKU;}
  /* ton: x ışık tavanı, y koyu bölge eğrisi, z doygunluk, w ışıma gücü. Portreler koyu ve karşıtlıklı; sis ve renk derecesi soldurur, burada geri alınır */
- const U760={value:new THREE.Vector4(.25,1.4,1.3,1)};
+ const U760={value:new THREE.Vector4(.235,1.12,1.08,2)};
  function kanca760(s){s.uniforms.uT760=U760;s.vertexShader='attribute float aG;varying float vG760;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG760=aG;');
   s.fragmentShader='uniform vec4 uT760;varying float vG760;\n'+s.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nfloat m760=clamp(-vG760,0.,1.);metalnessFactor=m760*.62;roughnessFactor=mix(roughnessFactor,.40,m760);').replace('#include <output_fragment>','{float L7=dot(outgoingLight,vec3(.3,.59,.11));if(dot(emissive,vec3(1.))<.05){float K7=L7<uT760.x?uT760.x*pow(max(L7,1e-4)/uT760.x,uT760.y):uT760.x+(L7-uT760.x)*.32;outgoingLight=max(vec3(0.),mix(vec3(L7),outgoingLight,uT760.z))*(K7/max(L7,1e-4));}if(vG760>.05)outgoingLight=max(outgoingLight,diffuseColor.rgb*uT760.w*min(1.15,.45+.28*vG760));}\n#include <output_fragment>');}
  const ANA={};function malzeme(tul){const k=tul?1:0;if(!ANA[k]){const m=ANA[k]=new THREE.MeshStandardMaterial({color:0xffffff,map:doku(),vertexColors:true,roughness:.9,metalness:0,side:THREE.DoubleSide,transparent:!!tul,opacity:1,depthWrite:true,alphaTest:tul?.04:0});m.onBeforeCompile=kanca760;m.customProgramCacheKey=()=>'yontu760';}
@@ -134,20 +134,23 @@ const YONTU760=(()=>{
    if(I.length<30)continue;const g=new THREE.BufferGeometry(),j=K.J[n];for(const[a,w]of[['position',3],['normal',3],['uv',2],['color',4],['aG',1]]){const A=G.attributes[a].array,B=new A.constructor(ve.length*w);for(let i=0;i<ve.length;i++)for(let c=0;c<w;c++)B[i*w+c]=A[ve[i]*w+c]-(a==='position'?j[c]:0);g.setAttribute(a,new THREE.BufferAttribute(B,w));}g.setIndex(I);g.dispose=function(){};o[n]=g;}return o;}
  /* ---------- takma ---------- */
  const V0=new THREE.Matrix4();
+ /* örgü kademesi: oyun kamerasında düşman 40-60 piksel; sık örgü yalnız yüksek kalitede ve iri patronda */
+ const KADEME=(e,t)=>S.q!=null?S.q:typeof HIGH!=='undefined'&&HIGH&&!(typeof MOBILE!=='undefined'&&MOBILE)?1:(e.boss||e.k557)&&!(typeof LOW!=='undefined'&&LOW)?1:0;
  /* tohumlu bölge üretimi bozulmasın: üç.js kimlikleri ve yontu ayrı rastgele akıştan yer (635 ile aynı kural) */
  function tak(e,t){const R0=Math.random;let h=0x6d2b79f5;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),1664525);Math.random=()=>(h=(Math.imul(h,1664525)+1013904223)>>>0)/4294967296;try{return tak0(e,t);}finally{Math.random=R0;}}
  function tak0(e,t){const r=e&&e.rig,T=TAR.get(t);if(!T||!ac()||!r||!r.body||r.p760===t||r.gm||e.ally||e.dummy||e.pvp!=null||e.dead)return false;const t0=performance.now();
   const eski=[];let sm=null;try{
    for(const k of['y760','yo760'])if(r[k]){if(r[k].parent)r[k].parent.remove(r[k]);r[k]=null;}r.mats=(r.mats||[]).filter(m=>!r.m760||m!==r.m760);
    if(T.isk==='dort'&&!r.q12&&r.kind==='beast'&&typeof apply12==='function'){apply12(r,{t:null,antlers:false,tusks:false,long:false,mane:null,hi:false});if(r.q12)r.e12=e;}/* 545 ayna yavrusunu ham iskeletle kurar */
-   if(r.sk17&&typeof unsk17==='function')unsk17(r);const q=typeof LOW!=='undefined'&&LOW?0:1,B=T.iskelet(r,T);
+   if(r.sk17&&typeof unsk17==='function')unsk17(r);const q=KADEME(e,t),B=T.iskelet(r,T);
    const key=t+'|'+q;let K=GEO.get(key);if(!K){const J={};for(const n in B.J)J[n]=B.J[n];const Y=new Yontu(J,q,T.no*31+7);T.yap(Y,T.id.startsWith('v_'));K=Y.bitir(T);K.J=J;K.dn=B.dn||{};if(T.isk!=='dort'&&!T.tul)K.V=vekil(K);GEO.set(key,K);S.uret=(S.uret||0)+performance.now()-t0;}
-   r.root.traverse(o=>{if(o.isMesh&&o.parent!==r.root&&o.material!==blobMat){eski.push([o,o.visible]);}});for(const[o]of eski)o.visible=false;
+   r.body.traverse(o=>{if(o.isMesh&&o.material!==blobMat){eski.push([o,o.visible]);}});for(const[o]of eski)o.visible=false;
    const M=malzeme(T.tul);sm=new THREE.SkinnedMesh(K.G,M);const bones=K.B.map(n=>B.N[n]),inv=K.B.map(n=>{const j=K.J[n],d=K.dn[n];V0.makeTranslation(j[0],j[1],j[2]);if(d)V0.multiply(d);return V0.clone().invert();});
    sm.userData.p760=1;sm.userData.ol=1;sm.name='yontu760';sm.castShadow=!!(typeof HIGH!=='undefined'&&HIGH)&&!T.tul;sm.receiveShadow=false;if(T.tul)sm.renderOrder=2;
    if(K.V&&!e.boss)for(const n in K.V){const v=new THREE.Mesh(K.V[n],M);v.layers.set(31);v.userData.noOl=1;v.name='vekil760';v.frustumCulled=false;v.castShadow=false;B.N[n].add(v);eski.push([v,false]);}
    r.root.add(sm);r.root.updateMatrixWorld(true);sm.bind(new THREE.Skeleton(bones,inv),V1);sm.updateMatrixWorld(true);
    r.mats=(r.mats||[]).filter(m=>m&&!m.p635);r.mats.push(M);r.m760=M;if(typeof G671!=='undefined')G671.seen.set(M,'760');r.p760=t;r.bestiary635=t;r.y760=sm;r.B760=B;r.T760=T;r.p674=9;if(r.kind==='skel')e.gmTry=1;if(r.ol!=null){const c=r.ol;r.ol=null;try{outline(r,c,.07);}catch(x){}}
+   /* eski gövdenin gizli ağları ağaçtan çıkar: matris güncellemesi boşa dönmesin */for(const[o]of eski)if(o.parent&&!o.children.length&&o.name!=='vekil760')o.parent.remove(o);
    S.n++;S.ms+=performance.now()-t0;return true;
   }catch(x){S.hata++;S.err=t+' '+(x.stack||x);console.warn('760',t,x);if(sm&&sm.parent)sm.parent.remove(sm);for(const[o,v]of eski)o.visible=v;return false;}}
  const V1=new THREE.Matrix4();
@@ -206,8 +209,10 @@ const YONTU760=(()=>{
  function kur(){if(S.kur)return;S.kur=1;const _a=animRig;animRig=function(r,dt,s){const o=_a.apply(this,arguments);if(r&&r.B760)try{gun(r,dt,s);}catch(e){if(!S.err){S.err='anim '+(e.stack||e);console.warn('760 anim',e);}}return o;};}
  /* dış hat: aynı deri, GPU'da normal boyunca itilir */
  {const _o=outline;outline=function(rig,col,th){if(!rig||!rig.y760)return _o.apply(this,arguments);if(rig.ol===col)return;rig.ol=col;if(rig.yo760&&rig.yo760.parent)rig.yo760.parent.remove(rig.yo760);if(rig.T760.tul)return;const sm=rig.y760,h=new THREE.SkinnedMesh(sm.geometry,olSk17(col,Math.min(.022,Math.max(.01,(th||.07)*.2))));h.userData.ol=1;h.userData.ol17=1;h.name='yontu760h';h.bind(sm.skeleton,V1);h.renderOrder=-1;rig.root.add(h);rig.yo760=h;};}
+ /* 716 soylarının portresi yok: en yakın portrenin gövdesini giyerler (yumurta kendi ağını korur) */
+ const SOY={kulucka716:'bloat12',yavru716:'crawler',ayna716:'knight',cilaci716:'caster',kirik716:'archer',dikici716:'bloodweave12',yamali716:'bomber'};
  /* 635'in kapısından girer: aynı çağrı yerleri, aynı kimlik seçimi */
- {const _ap=BESTIARY635.apply;BESTIARY635.apply=function(e,t){const id=BESTIARY635.artId(e,t);if(ac()&&TAR.has(id)){if(e?.rig?.p760===id)return false;if(tak(e,id))return true;}return _ap.apply(this,arguments);};}
+ {const _ap=BESTIARY635.apply;BESTIARY635.apply=function(e,t){let id=BESTIARY635.artId(e,t);if(SOY[id])id=SOY[id];if(ac()&&TAR.has(id)){if(e?.rig?.p760===id)return false;if(tak(e,id))return true;}return _ap.apply(this,arguments);};}
  if(!kapali)XTICK.push(kur);
  return{tarif,LIB,TAR,GEO,S,U:U760,tak,kur,ac,Yontu,sm,mix,cl,hs,ga,PI};
 })();

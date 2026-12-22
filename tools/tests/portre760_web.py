@@ -17,7 +17,7 @@ def ok(ad,v,ek=''):
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=KOK));srv.handle_error=lambda *a:None;threading.Thread(target=srv.serve_forever,daemon=True).start()
 INIT="""{let s=77;Math.random=()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296};}
 localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');localStorage.setItem('km2set',JSON.stringify({q:'%Q%',sound:false,k21cin:false,lang:'tr'}));
-{const n=performance.now.bind(performance);window.__vt=null;performance.now=()=>window.__vt==null?n():window.__vt;const r=window.requestAnimationFrame.bind(window);window.__dur=0;window.__cb=[];window.requestAnimationFrame=c=>window.__dur?(window.__cb.push(c),0):r(c);}"""
+{const n=performance.now.bind(performance);window.__vt=null;performance.now0=n;performance.now=()=>window.__vt==null?n():window.__vt;const r=window.requestAnimationFrame.bind(window);window.__dur=0;window.__cb=[];window.requestAnimationFrame=c=>window.__dur?(window.__cb.push(c),0):r(c);}"""
 INIT=INIT.replace("%Q%",Q)
 KUR="""(()=>{const G=window;
 G.adim=n=>{const R0=render;render=()=>{};try{for(let i=0;i<n;i++){__vt+=33;__cb.length=0;loop(__vt);}}finally{render=R0;}__cb.length=0;return 1;};
@@ -73,11 +73,20 @@ with sync_playwright() as p:
             except Exception as e: ok(f'kat {kat}',False,str(e)[:200]);continue
             r=ev("adim(20);temiz();[Z.floor,Z.enemies.length,Z.enemies.filter(e=>e.rig&&e.rig.p760).length,Z.enemies.filter(e=>e.rig&&!e.rig.p760).map(e=>[e.t,e.name,!!e.rig.gm,e.dead,e.rig.bestiary635,e.rig.kind]),YONTU760.S.hata]");ok('kat doğumu',r[4]==0 and r[2]>0,str(r))
             ev("{let b=null,m=1e9;for(const e of Z.enemies){let n=0;for(const f of Z.enemies)if(Math.hypot(e.x-f.x,e.z-f.z)<7)n++;if(-n<m){m=-n;b=e;}}P.x=b.x;P.z=b.z+3.5;temiz();adim(24);}render();1");cek(f'savas_kat{kat}_oyun')
+    if '--hiz' in sys.argv:
+        GR=[];R=[]
+        ev('''window.kur60=yeni=>{SET.portre760=yeni;temiz();bos();const ks=Object.keys(ENEMY).filter(k=>YONTU760.TAR.has(k));for(let i=0;i<60;i++){const a=i*2.4,r=2+(i%6)*.8;const e=spawnEnemy(Z,ks[(i*7)%ks.length],orta[0]+Math.cos(a)*r,orta[1]+Math.sin(a)*r,i%9===0?2:0);if(e){e.rise=e.rise35=0;e.rise10=null;e.cd=99;e.spd=0;}}for(const e of Z.enemies)e.d=Object.assign({},e.d);adim(8);render();return[Z.enemies.length,renderer.info.render.calls,renderer.info.render.triangles];};
+         window.olc=n=>{const gl=renderer.getContext(),px=new Uint8Array(4),R0=render;let js=0,ciz=0;for(let i=0;i<n;i++){__vt+=33;__cb.length=0;render=()=>{};let t=performance.now0();loop(__vt);js+=performance.now0()-t;render=R0;t=performance.now0();render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);ciz+=performance.now0()-t;}return[+(js/n).toFixed(1),+(ciz/n).toFixed(1)];};1''')
+        for tur in range(3):
+            for y in(0,1):
+                k=ev(f"kur60(!!{y})");o=ev("olc(8)");R.append((y,k,o));print('yeni' if y else 'eski','düşman/çağrı/üçgen',k,'JS ms, çizim ms',o,flush=True)
+        for y in(0,1):
+            L=sorted(o[0] for a,k,o in R if a==y);C=sorted(o[1] for a,k,o in R if a==y);print('ORTANCA','yeni' if y else 'eski','JS',L[1],'çizim',C[1],flush=True)
     if '--ton' in sys.argv:
         GR=[]
         for g,ara,boy in((['knight','cultist','treant','angel','lavahound12','hound'],2.3,2.4),(['king','smith','bishop'],4.6,5)):
             ev(f"temiz();diz({json.dumps(g)},{ara})")
-            for i,t in enumerate(([.25,1.4,1.3,1],[.20,1.7,1.45,1],[.30,1.7,1.45,1.1],[.24,2.1,1.6,1.1])):
+            for i,t in enumerate(([.235,1.12,1.08,2],[.20,1.2,1.12,3.2],[.28,1.0,1.1,2.2])):
                 ev(f"YONTU760.U.value.set({t[0]},{t[1]},{t[2]},{t[3]});yakin({json.dumps(g)},{ara},{boy})");cek(f'ton{i}_{g[0]}_yakin');ev('render();1');cek(f'ton{i}_{g[0]}_oyun')
     for g in GR:
         bs=g[0] in BOS;ara=4.6 if bs else 2.3;boy=5 if bs else 2.4;t0=time.time()
