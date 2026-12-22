@@ -30,6 +30,7 @@ bad, err = [], []
 class Nan(float):
     def __getitem__(s, i): return s
 class Yok(list):
+    __lt__ = __le__ = __gt__ = __ge__ = lambda s, o: False
     """bölüm hata verdi: her karşılaştırma yanlış çıkar, sonda öbür maddelere devam eder"""
     def __getitem__(s, i): return s if isinstance(i, slice) else Nan('nan')
     def values(s): return [s]
@@ -108,12 +109,12 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         r = await fn("window.requestAnimationFrame=c=>{__cb.push(c);return 0};adim(300);return [OLM751.S.kat,document.getElementById('kat750').className]")
         ok(r[0] == 0 and 'on' not in str(r[1]).split(), f'7 sönüyor {r}')
         # 9, 10
-        r = await fn("tam();bos();const e=dusman(1.8,-.4,2);e.max=e.hp=1e6;e.act=null;e.spd=0;const s=sil('phys',0);s.combo=2;s.key=P.load[0];dealHit(e,s,1,{fx:P.x,fz:P.z});const a=[e.kn437>0,CMB750.S.diz];e.stag=99.9;const n=CMB750.S.brk,rr=dealHit(e,s,1,{fx:P.x,fz:P.z});a.push('v'+rr,e.stag,!!e.dead,e.hp,NET.cosm,e.inv11||0,e.t);window.__pr=a.splice(2);adim(8);a.push(CMB750.S.brk-n,+(e.stun||0).toFixed(1),+e.rig.root.position.y.toFixed(2),document.querySelector('#bb .sb').style.cssText,...__pr);window.__e=e;return a")
+        r = await fn("tam();bos();P.x=orta[0];P.z=orta[1];adim(2);const e=dusman(1.8,.4,2);e.max=e.hp=1e6;e.act=null;e.spd=0;const s=sil('phys',0);s.combo=2;s.key=P.load[0];dealHit(e,s,1,{fx:P.x,fz:P.z});const a=[e.kn437>0,CMB750.S.diz];e.stag=99.9;const n=CMB750.S.brk,rr=dealHit(e,s,1,{fx:P.x,fz:P.z});a.push('v'+rr,e.stag,!!e.dead,e.hp,NET.cosm,e.inv11||0,e.t);window.__pr=a.splice(2);adim(8);a.push(CMB750.S.brk-n,+(e.stun||0).toFixed(1),+e.rig.root.position.y.toFixed(2),document.querySelector('#bb .sb').style.cssText,...__pr);window.__e=e;return a")
         ok(r[0], f'9 seçkin diz çöktü {r[:2]}'); ok(r[2] == 1 and r[3] > 2 and r[4] < -.05, f'10 denge kırıldı, savunmasız {r[2:]}'); await foto('10_denge')
         r = await fn("adim(130);return [+__e.rig.root.position.y.toFixed(2),__e.k750]"); ok(abs(r[0]) < .2 and not r[1], f'10 kalktı {r}')
         parca(2)
         # 16
-        r = await fn("tam();bos();const e=dusman(1.4,0);PDC=0;adim(2);P.roll=.3;P.ifr=.3;SLOW=0;enemyHitPlayer(e,5,'phys','attack');adim(1);const a=[CMB750.S.kpN,CMB750.S.kp>2.5,+SLOW.toFixed(2),P.hp>=ST.maxHp];P.roll=0;const C={m:1};ON.emit('preHit',e,sil(),C);a.push(+C.m.toFixed(2));SLOW=0;return a")
+        r = await fn("tam();bos();P.x=orta[0];P.z=orta[1];const e=dusman(1.4,0);PDC=0;adim(2);P.roll=.3;P.ifr=.3;SLOW=0;enemyHitPlayer(e,5,'phys','attack');adim(1);const a=[CMB750.S.kpN,CMB750.S.kp>2.5,+SLOW.toFixed(2),P.hp>=ST.maxHp];P.roll=0;const C={m:1};ON.emit('preHit',e,sil(),C);a.push(+C.m.toFixed(2));SLOW=0;return a")
         ok(r[0] == 1 and r[1] and r[2] > .2 and r[3] and r[4] >= 1.2, f'16 kıl payı {r}'); await foto('16_kacis')
         # 21
         r = await fn("""tam();bos();const o={};for(const[k,st,el]of[['parca','frozen','light'],['buhar','ign','cold'],['yuk','shock','fire'],['plazma','ign','light']]){bos();__vt+=600;T+=2;const e=dusman(2,0),y=dusman(3,.4);e.max=e.hp=y.max=y.hp=1e5;e.ail[st]=2;const h=y.hp,s=sil(el,0),n=OLM751.S.bir[k]||0;dealHit(e,s,1,{fx:P.x,fz:P.z});o[k]=[(OLM751.S.bir[k]||0)-n,y.hp<h];if(k==='parca'){adim(3);}}return o""")
@@ -126,7 +127,7 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         r = await fn("P.x=orta[0];P.z=orta[1];tam();adim(3);const e=dusman(2,0);e.max=e.hp=1e6;const n=PTR752.S.isin,l=P.lvl;for(let i=0;i<9&&P.lvl===l;i++)gainXp(xpNeed(P.lvl));const k=Math.hypot(...e.kb);adim(5);return [P.lvl-l,PTR752.S.isin-n,+k.toFixed(1),PTR752.sok()?.visible]")
         ok(r[0] == 1 and r[1] == 1 and r[2] > 2, f'18 seviye şok dalgası {r}'); await foto('18_seviye')
         # 12
-        r = await fn("bos();adim(60);SLOW=0;window.__yer=dropItem;const it=makeGear(6,4);it.rar=4;dropItem(it,P.x+1.6,P.z-.8);adim(9);__cb.splice(0).forEach(c=>{});const o=PTR752.S.ao,k=document.getElementById('kar752');return [PTR752.S.aniN,!!PTR752.sutun()?.visible,!!o,it.kind,it.rar,Z.ground.length]")
+        r = await fn("bos();adim(60);SLOW=0;window.__yer=dropItem;const it=makeGear(6,4);it.rar=4;it._k=1;dropItem(it,P.x+1.6,P.z-.8);adim(9);__cb.splice(0).forEach(c=>{});const o=PTR752.S.ao,k=document.getElementById('kar752');return [PTR752.S.aniN,!!PTR752.sutun()?.visible,!!o,it.kind,it.rar,Z.ground.map(o=>o.kind+(o.it?.rar??''))]")
         ok(r[0] == 1 and r[1], f'12 eşsiz anı {r}')
         if FOTO:
             await fn("let k=document.getElementById('kar752');if(!k){k=document.createElement('div');k.id='kar752';document.body.appendChild(k);}const o=PTR752.S.ao,V=new THREE.Vector3(o.x,.4,o.z).project(camera);k.style.setProperty('--x',(V.x*50+50)+'%');k.style.setProperty('--y',(50-V.y*50)+'%');k.style.opacity=1;return 1"); await foto('12_essiz'); await fn("document.getElementById('kar752').style.opacity='';return 1")

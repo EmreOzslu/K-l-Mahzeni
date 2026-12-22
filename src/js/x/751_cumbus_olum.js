@@ -11,8 +11,10 @@ const OLM751=(()=>{
  const N=LOW?24:mob()?48:90,px=new Float32Array(N),pz=new Float32Array(N),ps=new Float32Array(N),pt=new Float32Array(N),pr=new Float32Array(N),ph=new Float32Array(N);
  let im=null,im4=new THREE.Matrix4(),q4=new THREE.Quaternion(),v1=new THREE.Vector3(),v2=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0),sira=0,canli=0;
  function doku(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
-  for(let i=0;i<460;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.62)*54,g=132+rnd()*100|0,s=2+rnd()*9*(1-r/70);x.globalAlpha=(1-r/62)*.5+.04;x.fillStyle=`rgb(${g},${g-9},${g-22})`;x.beginPath();x.arc(64+Math.cos(a)*r,64+Math.sin(a)*r,s,0,7);x.fill();}
-  for(let i=0;i<42;i++){const a=rnd()*6.283,r=rnd()*44,g=rnd()<.6?34:240;x.globalAlpha=.6;x.fillStyle=`rgb(${g},${g-4},${g-12})`;x.fillRect(64+Math.cos(a)*r,64+Math.sin(a)*r,1.6,1.6);}
+  /* önce is lekesi (her zeminde kenarı okunur), üstüne ışığı sol üstten alan kül tepeciği, en son kömür ve kemik kırıntısı */
+  for(let i=0;i<150;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*50;x.globalAlpha=(1-r/58)*.2;x.fillStyle='#1d1916';x.beginPath();x.arc(64+Math.cos(a)*r,64+Math.sin(a)*r,3+rnd()*9,0,7);x.fill();}
+  for(let i=0;i<430;i++){const a=rnd()*6.283,r=Math.pow(rnd(),.7)*39,X=Math.cos(a)*r,Y=Math.sin(a)*r,g=Math.max(70,Math.min(214,146-(X*.6+Y)*1.15+rnd()*44-22))|0;x.globalAlpha=(1-r/46)*.5+.05;x.fillStyle=`rgb(${g},${g-7},${g-17})`;x.beginPath();x.arc(64+X,64+Y,1.5+rnd()*5.5*(1-r/50),0,7);x.fill();}
+  for(let i=0;i<54;i++){const a=rnd()*6.283,r=rnd()*47,g=rnd()<.65?26:226;x.globalAlpha=.75;x.fillStyle=`rgb(${g},${g-4},${g-12})`;x.fillRect(64+Math.cos(a)*r,64+Math.sin(a)*r,1.4+rnd()*1.6,1.4+rnd()*1.2);}
   const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
  function kur(){if(im)return;vb(()=>{
   const g=new THREE.PlaneGeometry(1,1,6,6).rotateX(-Math.PI/2),p=g.attributes.position;
@@ -81,7 +83,7 @@ const OLM751=(()=>{
    }
    if(o.t>=(e.gone?.45:e.ash?1.55:1.75)){S.ol.splice(i,1);
     if(e.boss||e.lord){for(let k=0;k<5;k++)ekle(o.x+Math.cos(k*1.26)*.9*(k?1:0),o.z+Math.sin(k*1.26)*.9*(k?1:0),1.9);}
-    else ekle(o.x,o.z,(e.ash?1.35:.95)*Math.min(1.5,.75+.25*sc)*(e.rar>=2?1.35:1));}
+    else ekle(o.x,o.z,(e.ash?1.45:1.12)*Math.min(1.5,.75+.25*sc)*(e.rar>=2?1.35:1));}
   }
   /* yığınlar: büyüme, içinden geçince savrulma, dalgada kalkma */
   if(!canli)return;S.scan-=dt;const bak=S.scan<=0;if(bak)S.scan=.07;
