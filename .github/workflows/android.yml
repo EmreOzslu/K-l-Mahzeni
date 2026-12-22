@@ -77,7 +77,11 @@ jobs:
           gradle -p android assembleRelease --no-daemon --stacktrace
           test -s "$apk"
       - name: APK içeriğini yayın öncesi doğrula
-        run: python3 tools/tests/android_apk_assets.py --self-test android/app/build/outputs/apk/release/app-release.apk
+        # Gradle, index.html'e web beta dengesini uygular (android/denge.mjs): beklenen dosya kaynaktan aynı yamayla üretilir
+        run: |
+          set -euo pipefail
+          node android/denge.mjs index.html "$RUNNER_TEMP/beklenen.html"
+          python3 tools/tests/android_apk_assets.py --self-test --index "$RUNNER_TEMP/beklenen.html" android/app/build/outputs/apk/release/app-release.apk
       - name: Yayınla
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -108,5 +112,6 @@ jobs:
         continue-on-error: true
         run: |
           set -e
-          python3 tools/tests/android_apk_assets.py --aab KulMahzeni.aab
+          node android/denge.mjs index.html "$RUNNER_TEMP/beklenen.html"
+          python3 tools/tests/android_apk_assets.py --aab --index "$RUNNER_TEMP/beklenen.html" KulMahzeni.aab
           gh release upload apk-latest KulMahzeni.aab --clobber

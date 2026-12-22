@@ -12,9 +12,9 @@ from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile
 from zlib import error as DeflateError
 
 
-def verify(package_path: Path, root: Path, *, aab: bool = False) -> int:
+def verify(package_path: Path, root: Path, *, aab: bool = False, index: Path | None = None) -> int:
     label, prefix = ("AAB", "base/assets/") if aab else ("APK", "assets/")
-    files = {prefix + "index.html": root / "index.html"}
+    files = {prefix + "index.html": index or root / "index.html"}
     for path in sorted((root / "assets").rglob("*")):
         if path.is_file():
             files[prefix + path.relative_to(root).as_posix()] = path
@@ -144,6 +144,7 @@ def main() -> None:
     parser.add_argument("package", type=Path, nargs="?")
     parser.add_argument("--aab", action="store_true", help="Play paketindeki base/assets/ dizinini doğrula.")
     parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--index", type=Path, help="Beklenen index.html (android/denge.mjs uygulanmış kopya).")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
@@ -154,7 +155,7 @@ def main() -> None:
         return
     label = "AAB" if args.aab else "APK"
     try:
-        count = verify(args.package, args.root, aab=args.aab)
+        count = verify(args.package, args.root, aab=args.aab, index=args.index)
     except (ValueError, OSError, BadZipFile, RuntimeError, DeflateError) as error:
         parser.exit(1, f"{label} yayın kontrolü: {error}\n")
     print(f"{label} yayın kontrolü: {count} oyun dosyası kaynakla birebir.")
