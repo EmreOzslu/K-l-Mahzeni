@@ -19,4 +19,4 @@ async def f(t):
     ok('hazır sahne belirgin erken açılır',a[0]<b[0]-500,[a[0],b[0]]);ok('kart açıkken hasar yok',a[1] is True and b[1] is True)
     ok('kart kalkınca oyun sürer',await t.fn("P.ifr=0;P.hp=ST.maxHp;P.roll=0;enemyHitPlayer(null,8,'light');return P.hp<ST.maxHp"))
     assert not bad,bad
-kos(f,raf=120)
+kos(f,raf=120,q='?c754=0')  # eski yol; yenisi ad754

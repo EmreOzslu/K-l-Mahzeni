@@ -4282,6 +4282,28 @@ html.at73lock body{position:fixed!important;inset:0;width:100%;height:100%}
 #bb .sb.k750{background-image:linear-gradient(90deg,#ffe060,#fff6c8)}
 @media (prefers-reduced-motion:reduce){#kat750.on{animation:none;opacity:.4}#kar752{display:none}}
 
+/* 755 · Yükleme ekranı: yer adı üstte, bilgi ortada, gerçek ilerleme altta */
+#kmWellLoad297.akici755{place-items:end start}
+#kmWellLoad297.akici755 .loadArt297{background:linear-gradient(0deg,#100d0cf7 0%,#100d0cd9 34%,#100d0c59 68%,#100d0c8c 100%),var(--load-art297, radial-gradient(ellipse at 74% 39%,#463326,#14100d 66%)) center / cover}
+#kmWellLoad297.akici755 .loadCopy297{width:min(46rem,100%);border:0;padding:clamp(.4rem,2.4vh,1.4rem) clamp(.4rem,2.4vw,2rem)}
+#kmWellLoad297.akici755 .loadCopy297>p{display:none!important}
+#kmWellLoad297.akici755 h2{font-size:clamp(1.3rem,6vh,2.7rem)}
+#kmWellLoad297.akici755 cite{margin-top:.1em}
+#kmWellLoad297 .ipucu755{margin-top:clamp(.6rem,3.4vh,1.6rem);min-height:clamp(5.6rem,23vh,9rem);opacity:0}
+#kmWellLoad297 .ipucu755.gel{opacity:1;transition:opacity .28s ease-out}
+#kmWellLoad297 .ipucu755 b{color:#d8ab7a;font-size:clamp(.72rem,2.7vh,.86rem);font-weight:650}
+#kmWellLoad297 .ipucu755[data-tur=m] b{color:#e08d72}#kmWellLoad297 .ipucu755[data-tur=k] b{color:#8fcfc6}#kmWellLoad297 .ipucu755[data-tur=l] b{color:#b9ad97}
+#kmWellLoad297 .ipucu755 h3{margin:.12em 0 .22em;color:#f6ead4;font-size:clamp(1.05rem,4.3vh,1.6rem);font-weight:650;line-height:1.2}
+#kmWellLoad297.akici755 .ipucu755 p{margin:0;max-inline-size:54ch;font-size:clamp(.92rem,3.7vh,1.14rem);line-height:1.46;color:#e9dcc4;text-wrap:pretty}
+#kmWellLoad297.akici755 [role=status]{margin-top:clamp(.5rem,2.6vh,1.2rem)}
+#kmWellLoad297.akici755 [role=status]::after{display:none!important}
+#kmWellLoad297 .yol755{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.8rem;margin-top:.5rem;position:relative}
+#kmWellLoad297 .yol755::before{content:"";grid-area:1/1;height:4px;border-radius:2px;background:#6b57467a}
+#kmWellLoad297 .yol755 i{grid-area:1/1;height:4px;border-radius:2px;background:#e2b27a;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s ease-out}
+#kmWellLoad297 .yol755 u{min-width:2.9em;text-align:end;text-decoration:none;color:#e6cfae;font-size:clamp(.72rem,2.7vh,.86rem);font-variant-numeric:tabular-nums}
+#kmWellLoad297 .dokun755{margin-top:.45rem;letter-spacing:0;text-transform:none;font-weight:400;color:#bcaa8f}
+@media (prefers-reduced-motion:reduce){#kmWellLoad297 .ipucu755.gel,#kmWellLoad297 .yol755 i{transition:none}}
+
 /* ===== x76 · FAZ 1 · Kül Mahzeni tasarım sistemi (kül taşı · soluk pirinç · kısık turkuaz) =====
    Kül #0E0E10 #18181B #27272A #A1A1AA · Kahve #1C1613 #2C221E #4A3B32 · Pirinç #8C734B #B89B6A #D4BA8A
    Turkuaz (yalnız mühür/ruh/derin kat) #1E4E52 #2A6F75 #4A9BA1 · Kor kırmızı #7F2923 #A8382F
@@ -52189,6 +52211,7 @@ const ASH274=(()=>{
 
 /* 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz.
    Kart görünürken oyun saati, girdiler, düşmanlar, süreli hasar ve XTICK durur. */
+const HAZIR297={};/* 754 buradan bağlanır; aşağıdaki dönüş satırı yayın yamasının çıpası */
 const LOADCARD297=(()=>{
  const cards=new Map(),enAz=900,holdMs=3150,startMs=12000;
  const startTips=[
@@ -52198,6 +52221,7 @@ const LOADCARD297=(()=>{
  ];
  const enActs=['Ash Crypt','Muffled Catacombs','Pale Forest','Crimson Foundry','Bone Cathedral'];
  let card,job=null,resumeFrame=false;
+ let prep=null;/* prep: 754'ın gerçek hazırlığı {isle(q,canli)→Promise, metin(q), dokun(), bitti()} */
  const text=(x)=>Array.isArray(x)?T16(x[0]||'',x[1]||x[0]||''):'';
  function register(id,data){
   if(!/^(town|dungeon|(?:act|boss|floor)-\d+)$/.test(id)||!data||typeof data!=='object')return false;
@@ -52227,6 +52251,7 @@ const LOADCARD297=(()=>{
   credit.textContent=text(m.credit);credit.hidden=!credit.textContent;
   status.lastElementChild.textContent=q.start?T16('Kül Kalesi hazırlanıyor…','Preparing Ash Keep…'):T16('Bölge hazırlanıyor…','Preparing the area…');
   n.style.setProperty('--start-progress297','0%');
+  if(prep)prep.metin(q,d,n);
   n.style.removeProperty('--load-art297');
   if(!m.art)return;
   // Only one destination image, and never leave the player waiting for it.
@@ -52239,7 +52264,7 @@ const LOADCARD297=(()=>{
  const canStart=()=>!NET.on&&!GFX69.lost&&(MODE==='title'||MODE==='create');
  const valid=q=>(q.start?(canStart()&&MODE===q.mode):eligible())&&P===q.p&&Z===q.z&&SLOT===q.slot;
  function startProgress(q,now=performance.now()){
-  if(!q.start)return;
+  if(!q.start||prep)return;
   const ms=Math.min(startMs,q.elapsed+(q.liveAt!=null?Math.max(0,now-q.liveAt):0));
   const tip=Math.min(startTips.length-1,Math.floor(ms/4000)),pct=Math.min(q.ready?100:95,Math.floor(ms/startMs*100));
   if(q.tip!==tip){q.tip=tip;node().lastElementChild.children[2].textContent=text(startTips[tip]);}
@@ -52247,11 +52272,11 @@ const LOADCARD297=(()=>{
  }
  const visible=()=>!document.hidden&&!(typeof landscapeBlock87==='function'&&landscapeBlock87());
  function retire(q,keepFocus=true){
-  clearTimeout(q.timer);clearTimeout(q.watch);job=null;if(card)card.hidden=true;
+  clearTimeout(q.timer);clearTimeout(q.watch);job=null;if(card)card.hidden=true;if(prep)prep.bitti(q);
   release();resumeFrame=true;
   if(keepFocus&&q.focus?.isConnected&&q.focus!==document.body&&!q.focus.closest('[hidden],.hide'))q.focus.focus({preventScroll:true});
  }
- function duration(q){return q.cut?0:q.start?startMs:holdMs;}
+ function duration(q){return q.cut?0:prep?(q.start?4200:2200):q.start?startMs:holdMs;}
  function status(q,tr,en){
   if(job===q)node().querySelector('[role="status"] em').textContent=T16(tr,en);
  }
@@ -52267,8 +52292,8 @@ const LOADCARD297=(()=>{
  function waitVisible(q,ticket){
   /* V9-A28: sahne hazırsa sabit süre beklenmez; dokular hâlâ iniyorsa en çok eski süre kadar durur */
   const gecen=q.elapsed+(q.liveAt==null?0:performance.now()-q.liveAt),iner=typeof DOKUQ!=='undefined'&&DOKUQ.n>0;
-  if(!q.cut&&!q.start&&iner&&gecen<holdMs){q.timer=setTimeout(()=>{if(job===q&&q.ticket===ticket)waitVisible(q,ticket);},120);return;}
-  const remain=(!q.cut&&!q.start?enAz:duration(q))-gecen;
+  if(!prep&&!q.cut&&!q.start&&iner&&gecen<holdMs){q.timer=setTimeout(()=>{if(job===q&&q.ticket===ticket)waitVisible(q,ticket);},120);return;}
+  const remain=(!prep&&!q.cut&&!q.start?enAz:duration(q))-gecen;
   q.timer=setTimeout(()=>uncover(q,ticket),Math.max(0,remain));
  }
  function finish(q){
@@ -52289,6 +52314,10 @@ const LOADCARD297=(()=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||ticket!==q.ticket||!visible())return;
    if(GFX69.lost){retire(q,false);return;}
+   if(prep&&!q.cut&&!q.hazir){/* gerçek hazırlık (754); bitince aynı akış ilk örtülü kareyle sürer */
+    const son=e=>{if(e)console.warn('Zone prepare',e);if(job===q&&ticket===q.ticket){q.hazir=true;finish(q);}};
+    prep.isle(q,()=>job===q&&ticket===q.ticket&&visible()&&!GFX69.lost).then(()=>son(),son);return;
+   }
    try{if(MODE==='play'||MODE==='ship176')render();}
    catch(e){
     q.drawRetry043=(q.drawRetry043||0)+1;
@@ -52318,7 +52347,7 @@ const LOADCARD297=(()=>{
   // Two painted frames keep the overlay visible even on a slow first build.
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||q.ticket!==ticket||!visible())return;
-   q.liveAt=performance.now();clearTimeout(q.watch);q.watch=setTimeout(watch,Math.max(0,duration(q)-q.elapsed)+8500);finish(q);
+   q.liveAt=performance.now();clearTimeout(q.watch);q.watch=setTimeout(watch,Math.max(0,duration(q)-q.elapsed)+(prep?60000:8500));finish(q);
   }));
  }
  function queue(d,work,startPlayer=null){
@@ -52352,6 +52381,7 @@ const LOADCARD297=(()=>{
  for(const type of ['keydown','keyup','pointerdown','pointerup','touchstart','touchend','click','wheel','contextmenu']){
   addEventListener(type,e=>{
    if(!paused())return;
+   if(prep&&(type==='pointerup'||type==='keydown'&&!e.repeat))prep.dokun();
    if(e.cancelable&&!e.ctrlKey&&!e.metaKey)e.preventDefault();e.stopImmediatePropagation();
   },{capture:true,passive:false});
  }
@@ -52400,6 +52430,7 @@ const LOADCARD297=(()=>{
    queue(d,()=>setup.apply(self,args),p);
   };
  }
+ HAZIR297.kur=p=>{prep=p;};HAZIR297.is=()=>job;
  return {register};
 })();
 
@@ -81002,7 +81033,7 @@ const CMB750=(()=>{
   const sc=e.d?.sc||1;agir(.3);yakin(.88,.35);sars(.35);dalga(e.x,e.z,8,1);
   if(typeof SES753!=='undefined')SES753.kirik();
   if(!fxOk())return;
-  for(let i=0;i<(LOW?6:mob()?10:16);i++){const a=i*2.4;vb(()=>spawnDebris(e.x+Math.cos(a)*.4,1.1*sc,e.z+Math.sin(a)*.4,Math.cos(a)*rr(3,6),rr(3,6),Math.sin(a)*rr(3,6),'chunk',i%2?0xd9a040:0x6a5a40));}
+  for(let i=0;i<(LOW?6:mob()?10:16);i++){const a=i*2.4;kirik(e.x+Math.cos(a)*.4,1.1*sc,e.z+Math.sin(a)*.4,Math.cos(a)*rr(3,6),rr(3,6),Math.sin(a)*rr(3,6),i%2?0xd9a040:0x6a5a40);}
   sparks(e.x,1.4*sc,e.z,[[1,.85,.4],[1,.6,.2]],22,7,.6,.11,3);flashFx(e.x,1.3*sc,e.z,0xffd070,1.7,.25);
  }
  ON.add('enemies',dt=>{
@@ -81031,6 +81062,21 @@ const CMB750=(()=>{
   S.pdc=PDC;if(S.kp>0){S.kp-=dt;if(fxOk()&&rnd()<dt*16)PA.emit(P.x+rr(-.3,.3),rr(.2,1.5),P.z+rr(-.3,.3),0,.9,0,.4,.08,[.7,.95,1],0,1,0);}
  });
 
+ /* ---- ortak kırık havuzu: taş ve buz parçaları iki InstancedMesh'te (en çok 2 çizim); spawnDebris her parçaya ayrı çizim açardı ---- */
+ const KN=LOW?18:mob()?40:72,KM=[null,null],KD=[[],[]],kq=new THREE.Quaternion(),ke=new THREE.Euler(),kp=new THREE.Vector3(),ks=new THREE.Vector3(),km=new THREE.Matrix4(),kc=new THREE.Color();
+ function kirikKur(){if(KM[0])return;[new THREE.DodecahedronGeometry(.62,0),new THREE.OctahedronGeometry(.7,0)].forEach((g,b)=>{
+   const m=KM[b]=new THREE.InstancedMesh(g,new THREE.MeshLambertMaterial(b?{color:0xffffff,emissive:0x2c5a78}:{color:0xffffff,flatShading:true}),KN);
+   m.name='kirik750';m.count=0;m.visible=false;m.frustumCulled=false;m.userData.keep12=1;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);for(let i=0;i<KN;i++)m.setColorAt(i,kc.setHex(0xffffff));scene.add(m);});}
+ function kirik(x,y,z,vx,vy,vz,col){kirikKur();const b=col==null?1:0,L=KD[b],d=L.length<KN?{}:L.shift(),s=rr(.08,.17);
+  d.x=x;d.y=y;d.z=z;d.vx=vx;d.vy=vy;d.vz=vz;d.a=rnd()*6;d.c=rnd()*6;d.ra=rr(-12,12);d.rc=rr(-12,12);d.t=0;d.o=rr(2.6,4.2);d.s=s;d.h=s*rr(.6,1.4);d.k=b?0xcfeaff:col;d.zz=Z;L.push(d);}
+ XTICK.push(dt=>{for(let b=0;b<2;b++){const L=KD[b],m=KM[b];if(!m)continue;if(!L.length){if(m.visible)m.visible=false;continue;}
+   for(let i=L.length-1;i>=0;i--){const d=L[i];d.t+=dt;if(d.t>d.o+.6||d.zz!==Z){L.splice(i,1);continue;}
+    if(d.vy||d.y>.05){d.vy-=20*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;d.a+=d.ra*dt;d.c+=d.rc*dt;
+     if(d.y<.05){d.y=.05;if(d.vy<-2.5){d.vy*=-.32;d.vx*=.55;d.vz*=.55;d.ra*=.5;d.rc*=.5;}else d.vx=d.vy=d.vz=0;}
+     if(Z&&projWall(d.x,d.z)){d.vx*=-.4;d.vz*=-.4;}}}
+   for(let i=0;i<L.length;i++){const d=L[i],k=d.t>d.o?Math.max(0,1-(d.t-d.o)/.6):1;m.setMatrixAt(i,km.compose(kp.set(d.x,d.y,d.z),kq.setFromEuler(ke.set(d.a,0,d.c)),ks.set(d.s*k,d.h*k,d.s*k)));m.setColorAt(i,kc.setHex(d.k));}
+   m.count=L.length;m.visible=L.length>0;m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;}});
+
  /* ---- ortak dalga: 752 mum, zincir ve avizeyi bununla sallar ---- */
  function dalga(x,z,r,g){if(!lv())return;const L=S.dalga;if(L.length>=4)L.shift();L.push({x,z,r,g,t:performance.now()/1000,yeni:1});}
  {const _f=fireBurst;fireBurst=function(x,y,z,r){if(r>=1.2)dalga(x,z,5+r*2,Math.min(1.2,.5*r));return _f.apply(this,arguments);};}
@@ -81042,7 +81088,7 @@ const CMB750=(()=>{
  <div class="row">${T16('Ağır çekim ve yakınlaşma','Slow motion and zoom')} ${b('agr750',1,T16('açık','on'),a)}${b('agr750',0,T16('kapalı','off'),!a)}</div></div>`;};}
  document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-cmb750],[data-agr750]');if(!t)return;
   if(t.dataset.cmb750!=null)SET.cumbus750=+t.dataset.cmb750;else SET.agir750=t.dataset.agr750==='1';saveSet();renderPanel();});
- return{S,lv,calm,fxOk,mob,zindan,rnd,rr,vb,agir,yakin,sars,dalga,izRengi,kirildi};
+ return{S,lv,calm,fxOk,mob,zindan,rnd,rr,vb,agir,yakin,sars,dalga,izRengi,kirildi,kirik,kirikKur,KD};
 })();
 
 /* 751 · Cümbüş 21 · ölüm ve kalabalık
@@ -81093,7 +81139,7 @@ const OLM751=(()=>{
   if(typeof SES753!=='undefined')SES753.duvar();
   if(!C.fxOk())return;
   smoke(x,.8,z,mob()?5:10,[.3,.27,.23],.75,1.1,.7);
-  const n=LOW?3:mob()?5:9;for(let i=0;i<n;i++)vb(()=>spawnDebris(x,rr(.5,1.7),z,-nx*rr(1,4)+rr(-2,2),rr(1.5,5),-nz*rr(1,4)+rr(-2,2),'chunk',i%2?0x6f675c:0x4d473f));
+  const n=LOW?3:mob()?5:9;for(let i=0;i<n;i++)C.kirik(x,rr(.5,1.7),z,-nx*rr(1,4)+rr(-2,2),rr(1.5,5),-nz*rr(1,4)+rr(-2,2),i%2?0x6f675c:0x4d473f);
   vb(()=>impactDecal(TEX.crack,x-nx*.3,z-nz*.3,2.1,0xffffff,.9,18));
  }
 
@@ -81179,14 +81225,14 @@ const OLM751=(()=>{
   dmgNum(x,z,T16(AD[k][0],AD[k][1]),AD[k][2],false,2);C.dalga(x,z,5,.9);C.sars(.2);
   if(typeof SES753!=='undefined')SES753.birlesim(k);
   if(!C.fxOk())return;const n=LOW?5:mob()?9:16;
-  if(k==='parca'){for(let i=0;i<n;i++){const a=i*2.4;vb(()=>spawnDebris(x,rr(.4,1.5),z,Math.cos(a)*rr(3,8),rr(2,7),Math.sin(a)*rr(3,8),'ice'));}sparks(x,1,z,C_LIT,n,7,.45,.1,4);flashFx(x,1.1,z,0xbfe4ff,1.8,.22);ringFx(x,z,0xaee2ff,.4,R0,.4);for(let i=0;i<3;i++){const a=i*2.1+rnd()*2;boltFx([[x,1.2,z],[x+Math.cos(a)*R0*.8,.1,z+Math.sin(a)*R0*.8]],0xd0e4ff);}}
+  if(k==='parca'){for(let i=0;i<n;i++){const a=i*2.4;C.kirik(x,rr(.4,1.5),z,Math.cos(a)*rr(3,8),rr(2,7),Math.sin(a)*rr(3,8));}sparks(x,1,z,C_LIT,n,7,.45,.1,4);flashFx(x,1.1,z,0xbfe4ff,1.8,.22);ringFx(x,z,0xaee2ff,.4,R0,.4);for(let i=0;i<3;i++){const a=i*2.1+rnd()*2;boltFx([[x,1.2,z],[x+Math.cos(a)*R0*.8,.1,z+Math.sin(a)*R0*.8]],0xd0e4ff);}}
   else if(k==='buhar'){for(let i=0;i<n+4;i++){const a=rnd()*6.283,v=rr(.8,3);PN.emit(x,rr(.2,1),z,Math.cos(a)*v,rr(.6,2),Math.sin(a)*v,rr(.8,1.5),rr(.35,.6),[.82,.86,.88],-.4,1.6,2.4,.3);}ringFx(x,z,0xe8f4ff,.3,R0,.45);}
   else if(k==='yuk'){vb(()=>fireBurst(x,.7,z,1.6));sparks(x,1,z,C_LIT,n,8,.4,.1,3);flashFx(x,1.1,z,0xffb060,2,.24);ringFx(x,z,0xffa040,.4,R0,.4);}
   else{flashFx(x,1.1,z,0xffc0a0,1.3,.18);sparks(x,1.1,z,[[1,.7,.5],[.85,.85,1]],n,6,.4,.09,2);}
  }
  return{S,ekle,temizle,savur,birles,katliam,kur,sayi:()=>{let n=0;for(let i=0;i<canli;i++)if(ps[i]>.2)n++;return n;},yigin:i=>[px[i],pz[i],ps[i],pt[i]],mesh:()=>im};
 })();
-ON.add('floor',()=>{try{OLM751.kur();}catch(e){}},-90,'olm751f');/* gölgelendirici ilk ölümde değil kat yüklenirken derlenir */
+ON.add('floor',()=>{try{OLM751.kur();CMB750.kirikKur();}catch(e){}},-90,'olm751f');/* gölgelendirici ilk ölümde değil kat yüklenirken derlenir */
 
 /* 752 · Cümbüş 21 · patron, ganimet, uyarı ve çevre
    11 patron ganimeti yay çizerek fışkırır · 12 eşsiz eşyada dünya yarım saniye kararır, gökten ışık iner · 13 girişte zemin çatlar
@@ -81225,7 +81271,7 @@ const PTR752=(()=>{
  /* ---------- 13 · giriş, 14 · evre ---------- */
  function dokul(x,z,r,n){/* tavandan taş ve toz: yalnız görüntü */
   if(!C.fxOk())return;n=LOW?Math.ceil(n*.35):mob()?Math.ceil(n*.6):n;
-  for(let i=0;i<n;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*r,X=x+Math.cos(a)*d,Y=z+Math.sin(a)*d;after(rr(0,.9),()=>{vb(()=>spawnDebris(X,rr(4.5,6.5),Y,rr(-.6,.6),-2,rr(-.6,.6),'chunk',rnd()<.5?0x5d564d:0x3f3a34));if(rnd()<.5)smoke(X,.15,Y,2,[.26,.23,.2],.6,1,.5);});}
+  for(let i=0;i<n;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*r,X=x+Math.cos(a)*d,Y=z+Math.sin(a)*d;after(rr(0,.9),()=>{C.kirik(X,rr(4.5,6.5),Y,rr(-.6,.6),-2,rr(-.6,.6),rnd()<.5?0x5d564d:0x3f3a34);if(rnd()<.5)smoke(X,.15,Y,2,[.26,.23,.2],.6,1,.5);});}
  }
  function giris(b){S.at=6.5;const sc=b.d?.sc||1;catla(b.x,b.z,Math.min(7.5,3.8+sc*1.6),1,b.d?.el);
   after(.12,()=>{if(b.dead)return;C.sars(.35);C.dalga(b.x,b.z,14,1.2);dokul(b.x,b.z,6,14);if(typeof SES753!=='undefined')SES753.giris();});}
@@ -81452,6 +81498,219 @@ const SES753=(()=>{
  }
  XTICK.push(dt=>{if(!acik()||typeof MUZ736==='undefined')return;try{muzik(Math.min(.1,Math.max(dt,.004)));}catch(e){if(!S.hata){S.hata=1;console.warn('753',e);}}});
  return Object.assign(M,{S,AKOR,RITIM,yogun,seviye,muzik,tampon,ton,gur,can,pirinc});
+})();
+
+/* 754 · Yükleme ekranı gerçek hazırlık yapar (Emre, 22 Ara: "boş bir yükleme ekranı değil, oyunu akıcı hale getirmenin yolu").
+   Ölçüm (7. kat, kart kalktıktan sonraki 14 sn): 31-33 gölgelendirici derleniyor, 86-97 doku yükleniyordu; 45 model hâlâ iniyordu. Sebep: ısınma işleri (674) XTICK'te,
+   XTICK ise kart açıkken donuk; hepsi ilk dövüşe kalıyordu. Ayrıca fps17 girişten 1,5 / 4 / 8 sn sonra bütün sahneyi yeniden tarayıp çiziyordu.
+   Şimdi aynı işler kartın altında, küçük dilimlerle: dosyalar → düşman bedenleri → efekt provası → dokular → sahne → ekran kartı → deneme kareleri.
+   Oyun sırasında yalnız yeni gelen malzeme ve doku, kare başına bir tane hazırlanır. Metinler 755'de. Yeni ışık yok, kayıt şeması değişmez. Kapatma: ?c754=0 */
+const AKICI754=(()=>{
+ const AK=!/[?&]c754=0\b/.test(location.search)&&typeof LOADCARD297!=='undefined'&&typeof renderer!=='undefined'&&!!renderer;
+ const S={on:0,pct:0,yazi:'',sicak:new WeakMap(),gor:new WeakSet(),kuy:[],fx:0,sayi:0,t:0,asama:[],inen:0,istek:0,son:0,kare:0};
+ const TS=AK?new THREE.Scene():null;if(TS)TS.matrixAutoUpdate=false;
+ const T=(a,b)=>T16(a,b),simdi=()=>performance.now(),kare=()=>new Promise(r=>requestAnimationFrame(r));
+ /* --- inen dosyalar: three.js'in bütün model ve resimleri bu yöneticiden geçer --- */
+ const LM=THREE.DefaultLoadingManager;
+ if(AK)for(const [ad,al] of [['itemStart','istek'],['itemEnd','inen']]){const f=LM[ad];LM[ad]=function(){S[al]++;S.son=simdi();return f.apply(this,arguments);};}
+ const bekleyen=()=>Math.max(0,S.istek-S.inen);
+ /* --- mahzende kullanılan modeller bir sonraki açılışta kale yüklenirken iner --- */
+ const KEY='km_glb754',ILK='Barrel_02 treasure_chest ceramic_vase_01 marble_bust_01 WoodenChair_01 rock_moss_set_01 lantern_chandelier_01 root_cluster_01 Chandelier_02 Lantern_01 stone_fire_pit wooden_lantern_01 dining_table drawer_cabinet moon_rock_01 moon_rock_02 moon_rock_03 stone_01'.split(' ');
+ const adlar=new Set();
+ function listeOku(){try{const L=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(L)&&L.length)return L.filter(x=>typeof x==='string'&&/^[\w/-]{2,60}$/.test(x)).slice(0,60);}catch(e){}return ILK;}
+ function listeYaz(){try{const L=[...adlar];if(L.length>8)localStorage.setItem(KEY,JSON.stringify(L.slice(-60)));}catch(e){}}
+ if(AK){const _l=loadGLB;loadGLB=function(ad){if(S.kat)adlar.add(ad);return _l.apply(this,arguments);};}
+ /* --- dokular --- */
+ const surum=t=>{try{return renderer.properties.get(t).__version;}catch(e){return -1;}};
+ const hazirDoku=t=>{const g=t.image;return !!g&&t.version>0&&surum(t)!==t.version&&!t.isRenderTargetTexture&&(g.complete===undefined||g.complete&&g.naturalWidth>0);};
+ function dokular(){const L=new Set(),kat=t=>{if(t&&t.isTexture&&hazirDoku(t))L.add(t);};const s=new Set();
+  try{tex17(scene,s);for(const k in GLBW)tex17(GLBW[k].scene,s);}catch(e){}
+  s.forEach(kat);for(const k in FX13.T)kat(FX13.T[k]);for(const k in VT)kat(VT[k]);return [...L];}
+ /* kuşanılan becerilerin görüntüsü, başka oyuncunun büyüsünü oynatan yolla (12_net, NET.cosm): hasar, mana ve bekleme yok; bu eşzamanlı blokta ses de başlamaz */
+ const yapildi=new Set();
+ function beceri(){const A=AudioScheduledSourceNode.prototype,B=AudioBufferSourceNode.prototype,a=A.start,b=B.start,h=HTMLMediaElement.prototype,pl=h.play,sv=[P.x,P.z,P.face,NET.cosm];
+  const sus=function(){};A.start=sus;B.start=sus;h.play=()=>Promise.resolve();NET.cosm=true;
+  const e0=Z.enemies.find(e=>!e.dead),boy=[];for(const k in Z)if(Array.isArray(Z[k]))boy.push([Z[k],Z[k].length]);if(e0){P.x=e0.x+2;P.z=e0.z;}const bx=P.x,bz=P.z;/* zincir ve halka efektleri yakında düşman ister */
+  try{for(const k of P.load){const sk=k&&SKILLS[k];if(!sk||yapildi.has(k)||/whirl|leap|dash|orbit|summon|corpse|totem|trap|buff/.test(sk.a))continue;yapildi.add(k);try{const s=skillInst(k);s.cosm=1;ARCH[sk.a](s,e0?{x:e0.x,z:e0.z}:{x:P.x+3,z:P.z});}catch(e){}P.x=bx;P.z=bz;}}
+  finally{for(const [L,n] of boy)if(L.length>n)L.length=n;A.start=a;B.start=b;h.play=pl;NET.cosm=sv[3];P.x=sv[0];P.z=sv[1];P.face=sv[2];}}
+ /* --- efekt provası: dövüşte ilk kez görünecek efektler yerin altında bir kez kurulup çizilir --- */
+ function prova(){const n0=fxl.length,x=P.x,y=-40,z=P.z,l=FX13.live;const dene=f=>{try{f();}catch(e){}};
+  dene(()=>flashFx(x,y,z,0xffffff,1,.2));dene(()=>ringFx(x,z,0xffffff,.4,1,.2,y));dene(()=>boltFx([[x,y,z],[x+1,y,z]],0xffffff,.1));
+  dene(()=>SPELL282.flare(x,y,z,1));dene(()=>SPELL282.wall(x,z,.2));
+  dene(()=>sparks(x,y,z,[[1,.9,.6]],6,1,.2,.05));dene(()=>smoke(x,y,z,2));dene(()=>YARIK460.draw({key:'s_ezici'},P.x,P.z,1,0,2));
+  const p0=PROJ.length,t0=TIMERS.length,m0=FX13.dec.length;
+  if(S.kat){dene(()=>decal13('rune',P.x,P.z,.01,1));dene(()=>decal13('frost',P.x,P.z,.01,1));beceri();}
+  const d0=DEB.length;for(const k of ['ice','gore','bone','stone','wood'])dene(()=>spawnDebris(x,y,z,0,0,0,k,0x777777));
+  /* aynı düşmandan dördü yan yana gelince kurulan toplu çizim (71) ve hedef dış hattı (fps17) */
+  if(S.kat&&SET.suru71!==false)dene(()=>suBuild71());
+  const e0=Z.enemies.find(e=>!e.dead&&e.rig&&e.rig.sk17&&e.rig.sk17[0]&&e.rig.sk17[0].skeleton);
+  if(e0)for(const kal of [.012,.015,.0175,.02])for(const say of [0,1])dene(()=>{const b=e0.rig.sk17[0],m=olSk17(0xffffff,kal);const h=new THREE.SkinnedMesh(b.geometry,m);h.bind(b.skeleton,b.bindMatrix);h.frustumCulled=false;TS.fog=scene.fog;TS.environment=scene.environment;TS.children=lights17().concat([h]);const o=m.transparent;m.transparent=!!say;try{renderer.compile(TS,camera);}finally{TS.children=[];m.transparent=o;}});
+  for(const k in FX13.n)dene(()=>spr13(k,x,y,z,1,.2));for(const k in VT){dene(()=>vSprite(x,y,z,k,0xffffff,1,.2));break;}
+  const ek=[];dene(()=>{for(let i=DN12.pool.length;i<24;i++){const s=dnSprite12('\u0000'+i,'#fff',0);ek.push(s);}});/* hasar sayılarının tuvalleri: ilk büyük dövüşte onlarcası birden kuruluyordu */
+  for(const s of ek){s.position.set(x,y,z);s.visible=true;scene.add(s);}
+  return ()=>{while(PROJ.length>p0){const p=PROJ.pop();scene.remove(p.m);if(p.fire282)p.fire282.material.dispose();}TIMERS.length=Math.min(TIMERS.length,t0);while(FX13.dec.length>m0){const q=FX13.dec.pop();if(q.d.parent)q.d.parent.remove(q.d);}while(DEB.length>d0)scene.remove(DEB.pop().m);if(S.kat)try{suOff71();}catch(e){}for(let i=fxl.length-1;i>=n0;i--){const m=fxl[i].mesh;scene.remove(m);if(m.name.startsWith('spell282-'))m.material.dispose();}fxl.length=n0;FX13.live=l;for(const s of ek){scene.remove(s);DN12.pool.push(s);}};}
+ /* --- ekran kartı gerçekten bitirdi mi --- */
+ async function kartBekle(canli,ms){const gl=renderer.getContext();if(!gl.fenceSync)return;const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0),t0=simdi();gl.flush();
+  while(canli()&&simdi()-t0<ms){const r=gl.clientWaitSync(f,0,0);if(r===gl.ALREADY_SIGNALED||r===gl.CONDITION_SATISFIED||r===gl.WAIT_FAILED)break;await kare();}gl.deleteSync(f);}
+ const birlesecek=()=>{let n=0;for(const e of Z.enemies){const r=e.rig;if(r&&!r.sk17&&!r.gm&&!e.dead&&(r.p674|0)<=2&&r.root.parent&&!(typeof e.wound==='object'&&e.wound))n++;}return n;};
+ /* bölge değişince oyun döngüsünde malzemeleri yeniden işaretleyen taramalar (671 görsel, 680 dekor): işaret değişince program da değişir, o yüzden derlemeden önce */
+ function tara(){const z=Z;try{if(on671()){G671.z=z;G671.scan=0;G671.t=.4;G671.win=null;ton671(z);alan671(z);tara671(z);bosluk671(z);for(const e of z.enemies)if(!e.g671&&!e.dead&&e.rig)dusman671(e);tara671(z);}}catch(e){S.hata=String(e);}
+  try{if(DIYAR680.S.z!==z&&DIYAR680.kur){DIYAR680.S.z=z;DIYAR680.S.t=-1;DIYAR680.kur(z);}}catch(e){S.hata=String(e);}}
+ /* örtülü tıklar: bu sırada çıkan bildirimler kartın arkasında kaybolmasın, perde kalkınca gösterilir */
+ const SOZ=[];
+ function tik(dt){const b=banner,m=msg;banner=function(){SOZ.push([1,arguments]);};msg=function(){SOZ.push([0,arguments]);};try{for(const f of XTICK)try{f(dt);}catch(e){}}finally{banner=b;msg=m;}}
+ const yaz=(p,m)=>{S.pct=Math.max(S.pct,Math.round(p));if(m)S.yazi=m;if(S.goster)S.goster(S.pct,S.yazi);};
+ const say=(ad,t0)=>S.asama.push([ad,Math.round(simdi()-t0)]);
+ async function dilim(n,is,canli,p0,p1){/* is(i): tek parça; kare başına ~14 ms */let i=0;while(i<n&&canli()){const t=simdi();do{is(i++);}while(i<n&&simdi()-t<14);yaz(p0+(p1-p0)*i/n);await kare();}}
+ /* bölgenin o katta bulunmayan türleri: takviye ya da pusu ilk kez dövüşün ortasında gelince derleniyordu. Oturumda tür başına bir kez, geçici olarak kurulur, perde kalkmadan silinir. */
+ const TUR=new Set(),GEC=[];
+ async function turler(canli){const z=Z,A=ACTS[z.act];if(!A||!A.mobs)return;
+  if(z.boss){/* patron sahneye sonradan iner: bedeni o anda derlenmesin */const k='P'+z.act;if(TUR.has(k)||z.enemies.some(e=>e.boss)||!BOSS[A.boss])return;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,A.boss,P.x,P.z,0,{boss:true});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();return;}for(const e of z.enemies)TUR.add(z.act+e.t);
+  for(const t of A.mobs){if(!canli()||Z!==z)return;const k=z.act+t;if(TUR.has(k)||!ENEMY[t])continue;TUR.add(k);try{const n=z.nidC,e=spawnEnemy(z,t,P.x,P.z,0,{});z.nidC=n;if(e){e.gecici754=1;GEC.push([z,e]);}}catch(e){}await kare();}}
+ function turSil(){for(const [z,e] of GEC){const i=z.enemies.indexOf(e);if(i>=0)z.enemies.splice(i,1);const r=e.rig&&e.rig.root;if(r&&r.parent)r.parent.remove(r);if(e.bar&&e.bar.parent)e.bar.parent.remove(e.bar);}GEC.length=0;}
+ async function isle(q,canli){try{await isle0(q,canli);}finally{turSil();}}
+ async function isle0(q,canli){
+  S.on=1;S.pct=0;S.asama=[];S.kat=Z&&Z.kind==='dungeon';let t=simdi();const z=Z,bas=t;
+  yaz(6,T('Yol açılıyor','Clearing the way'));
+  if(q.start&&!(typeof LOW!=='undefined'&&LOW))for(const ad of listeOku())try{loadGLB(ad);}catch(e){}
+  if(S.kat)for(const k in FX13.n)for(let i=0;i<FX13.n[k];i++)try{fxt13(k,i);}catch(e){}
+  /* 1 dosyalar: ilerleme oldukça bekle; 1,6 sn hiç dosya bitmezse ya da süre dolarsa geç */
+  {const cap=q.start?9000:5000,n0=S.inen,b0=Math.max(1,bekleyen());S.son=simdi();
+   while(canli()&&bekleyen()>0&&simdi()-t<cap&&simdi()-S.son<1600){yaz(8+32*Math.min(1,(S.inen-n0)/Math.max(b0,S.inen-n0+bekleyen())),T('Taşlar ve eşyalar yerine konuyor','Setting stone and furniture'));await kare();}}
+  try{METIN755.kat(Z);}catch(e){}
+  await kare();say('dosya',t);if(!canli()||Z!==z)return;
+  /* 2 düşman bedenleri */
+  t=simdi();if(S.kat)await turler(canli);
+  if(S.kat&&typeof birlesT674==='function'){const n=Math.max(1,birlesecek());P674.yeni=90;for(let i=0;i<60&&canli()&&birlesecek()>0;i++){yaz(40+12*(1-birlesecek()/n),T('Aşağıdakiler uyanıyor','Those below are stirring'));birlesT674();await kare();}}
+  if(S.kat){tara();await kare();}
+  say('beden',t);if(!canli()||Z!==z)return;
+  /* 3 efektler ve düşmanların saydam hâli */
+  t=simdi();yaz(54,T('Büyüler sınanıyor','Testing the spells'));await kare();let topla=null;
+  if(typeof efekt674==='function'){if(!S.fx){tut674();efekt674();S.fx=1;await kare();}
+   if(S.kat){P674.z=Z;P674.gor.clear();P674.bekle=0;P674.yeni=90;for(let i=0,o=-1;i<40&&canli()&&o!==P674.isin;i++){o=P674.isin;isit674(2);yaz(54+Math.min(12,i));await kare();}tut674();}}
+  say('efekt',t);if(!canli()||Z!==z)return;
+  /* 4 dekor birleştirme, dokular */
+  t=simdi();yaz(67,T('Duvarlar isleniyor','Dressing the walls'));if(S.kat){dec17(Z);await kare();}
+  /* bölge girişinde döngünün ilk yarım saniyesinde kurulanlar (toplu çizim 71, kalabalık 594, kapı ışığı 76, hava 678, gölge 680): kart altında kurulsun. Düşman ve oyuncu ilerlemez, hasar kapalıdır. */
+  {const x=P.x,y=P.z,h=P.hp;for(const dt of [.05,.25,.25]){tik(dt);await kare();if(!canli()||Z!==z)return;}P.x=x;P.z=y;P.hp=Math.max(P.hp,h);}
+  topla=prova();
+  try{
+   {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
+   say('doku',t);if(!canli()||Z!==z)return;
+   /* 5 bütün sahne, gizli parçalar ve provadaki efektlerle bir kez çizilir */
+   t=simdi();yaz(84,T('Meşaleler yakılıyor','Lighting the torches'));await kare();S.ben=1;try{warm17();}finally{S.ben=0;}gordum();if(typeof tut674==='function')tut674();
+  }finally{topla();}
+  await kartBekle(canli,5000);say('sahne',t);if(!canli()||Z!==z)return;
+  /* 6 deneme kareleri: üst üste üç kare düzgün akınca (ya da 1,8 sn) perde kalkar */
+  turSil();t=simdi();yaz(94,T('Kapı aralanıyor','The gate is opening'));let iyi=0,o=simdi();while(canli()&&iyi<3&&simdi()-t<1800){try{render();}catch(e){break;}await kartBekle(canli,900);await kare();const n=simdi();iyi=n-o<40?iyi+1:0;o=n;}
+  say('deneme',t);S.sicak.set(z,1);if(S.kat)listeYaz();S.toplam=Math.round(simdi()-bas);yaz(100,T('Hazır','Ready'));
+ }
+ /* --- oyun sırasında: sahnenin tamamı değil, yalnız yeni gelenler, kare başına bir iş --- */
+ function gordum(){scene.traverse(o=>{if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])S.gor.add(m);});}
+ function artim(){S.kuy.length=0;scene.traverse(o=>{if(!o.material||!(o.isMesh||o.isSprite||o.isPoints||o.isLine))return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(S.gor.has(m))continue;S.gor.add(m);for(const k in m){const v=m[k];if(v&&v.isTexture&&hazirDoku(v))S.kuy.push(v);}if(!m.isShaderMaterial)S.kuy.push(o);}});}
+ function birIs(){const o=S.kuy.shift();if(!o)return;if(o.isTexture){if(hazirDoku(o))renderer.initTexture(o);return;}
+  if(!o.parent)return;const c=o.children;o.children=[];TS.fog=scene.fog;TS.environment=scene.environment;TS.children=(FPS17.lights||lights17()).concat([o]);try{renderer.compile(TS,camera);}finally{TS.children=[];o.children=c;}}
+ if(AK){
+  const _w=warm17;warm17=function(){if(S.on&&!S.ben)return;/* kart açılırken istenen ilk ısınma: dosyalar gelmeden yapılırdı, isle() sonunda bir kez yapar */if(!S.on&&Z&&S.sicak.get(Z)){try{artim();}catch(e){}return;}const r=_w.apply(this,arguments);if(!S.on&&Z){S.sicak.set(Z,1);gordum();}return r;};
+  /* geç gelen dekor yoksa oyun ortasında yeniden birleştirme taraması yapılmaz */
+  const _d=dec17,dn=new WeakMap();dec17=function(z){if(z&&!S.on&&MODE==='play'&&S.sicak.get(z)&&dn.get(z)===S.inen)return;if(z)dn.set(z,S.inen);return _d.apply(this,arguments);};
+  /* doğan düşman, malzemesi işaretlendikten sonra bir kez derlenir (önce işaretsiz, sonra işaretli iki kez derleniyordu); kart altındaysa isle() yapar */
+  const _is=isit674;isit674=function(){if(on671()&&Z)for(const e of Z.enemies){const r=e.rig;if(r&&!e.dead&&e.m754!==(r.sk17||1)){e.m754=r.sk17||1;dusmanMat671(e);}}return _is.apply(this,arguments);};/* beden sonradan değişince (635) işaret derlemeden önce */
+  let dogum=0;const _wr=warmRig17;warmRig17=function(){if(dogum)return;return _wr.apply(this,arguments);};
+  const _se=spawnEnemy;spawnEnemy=function(){dogum++;let e;try{e=_se.apply(this,arguments);}finally{dogum--;}if(!dogum&&e&&e.rig&&!S.on&&MODE==='play'&&S.sicak.get(Z))warmRig17(e.rig);return e;};
+  XTICK.push(()=>{if(S.kuy.length&&!S.on)try{birIs();S.kare++;}catch(e){S.hata=String(e);}});
+  HAZIR297.kur({isle,metin:(q,d,n)=>{S.on=1;S.pct=0;try{METIN755.ac(q,d,n);}catch(e){console.warn('754 metin',e);}},dokun:()=>{try{METIN755.sonraki();}catch(e){}},
+   bitti:q=>{S.on=0;for(const [b,a] of SOZ.splice(0))try{(b?banner:msg).apply(null,a);}catch(e){}if(q&&q.start&&q.cut&&!(typeof LOW!=='undefined'&&LOW)){/* yeni oyun: açılış sahnesi oynarken mahzenin modelleri sırayla iner */const L=listeOku().slice();(function in_(){const ad=L.shift();if(!ad)return;const g=()=>setTimeout(in_,150);loadGLB(ad).then(g,g);})();}if(MODE==='play'&&Z&&!S.sicak.get(Z))requestAnimationFrame(warm17);try{METIN755.kapa();}catch(e){}FGOV.grace=Math.max(FGOV.grace,simdi()+2500);}});
+ }
+ return {S,AK,bekleyen,artim,dokular};
+})();
+
+/* 755 · Yükleme ekranının sözleri: nasıl oynanır, dövüş, düşman, eşya, Ostrel. 754'ın hazırlığı sürerken döner; dokununca sıradaki gelir.
+   Her bilgi oyunun kuralından alınmıştır (62, 436, 599, 712, 716, 717, 723, 725, 730-732, 07_combat). Kural değişirse burası da değişir.
+   Seçim: gidilen yer + sınıf + seviye + o kattaki düşmanlar; okunmamış olan önce gelir. Okunanlar km_ipucu755'de (kayıt şemasına girmez). */
+const METIN755=(()=>{
+ const T=(a,b)=>T16(a,b),KEY='km_ipucu755',AD={n:['Nasıl oynanır','How to play'],d:['Dövüş','Combat'],m:['Düşman','Enemy'],k:['Kat yasası','Floor law'],e:['Eşya ve kale','Gear and keep'],l:['Ostrel’den','From Ostrel']};
+ const dok=()=>MOBILE||document.body.matches('.mob,.tch68'),tus=(d,tr,en)=>dok()||PAD.glyph?T(tr,en):T('“'+kn12((SET.kb12||{})[d]||d)+'” tuşu','the “'+kn12((SET.kb12||{})[d]||d)+'” key');
+ /* [kimlik, tür, koşul, başlık tr, en, metin tr, en] · {takla} {can} {topla} {kusan} {portal} tuş adıyla dolar */
+ const L=[
+ ['ilk','n',c=>c.start,'Önce kuyuya','Start at the well','Kül Kalesi’nin meydanındaki Kül Kuyusu’na yürü. Kafes seni ilk mahzene indirir.','Walk to the Ash Well in the keep square. The cage takes you down to the first crypt.'],
+ ['bekci','n',c=>c.ff<50,'Çıkış kilitliyse','If the exit is locked','Kat Bekçisi’ni bul ve öldür. Bıraktığı sandık çıkışı açar.','Find the Floor Guard and kill it. The chest it leaves behind opens the exit.'],
+ ['takla','n',()=>1,'Takla','Rolling','Takla atarken darbe almazsın ({takla}). Kaçmak kadar düşmanın arkasına geçmek için de kullan.','You take no damage while rolling ({takla}). Use it to get behind enemies, not only to run.'],
+ ['iksir','n',()=>1,'İksirin nasıl dolar','How flasks refill','Düşman öldürdükçe iksirin dolar ({can}). Seçkin düşmanlar en çok dolduranlardır.','Kills refill your flasks ({can}). Elites refill the most.'],
+ ['kontrol','n',c=>c.lvl<20,'Her beş katta bir','Every five floors','Beş katta bir kontrol noktası var. Sonraki inişine oradan başlayabilirsin.','There is a checkpoint every five floors. Your next descent can start there.'],
+ ['portal','n',c=>c.lvl<15,'Eve dönüş','Going home','Çantan doldu ya da iksirin bitti mi? Kasaba portalı aç ({portal}); kaldığın kata geri dönebilirsin.','Bag full or out of flasks? Open a town portal ({portal}). You can come back to the same floor.'],
+ ['topla','n',c=>c.lvl<15,'Yerde kalmasın','Leave nothing behind','Yakındaki her şeyi tek hareketle toplarsın ({topla}).','Pick up everything nearby in one go ({topla}).'],
+ ['kusan','n',c=>c.lvl<18,'Akıllı kuşan','Smart equip','Yeni eşyalara bakmaya vaktin yoksa akıllı kuşan ({kusan}): daha güçlü olanı senin yerine giyer.','No time to compare gear? Smart equip ({kusan}) puts on whatever is stronger.'],
+ ['karsi','d',()=>1,'Karşı duruş','Counter stance','Yakın saldırıdan hemen önce düşmanda pirinç bir parıltı görürsün. O anda saldır: darbe savuşur, sıradaki vuruşun iki kat ve kritik olur.','A brass glint appears just before a melee strike. Attack at that moment: the blow is parried and your next hit is a double-damage crit.'],
+ ['kusursuz','d',()=>1,'Kusursuz kaçış','Perfect dodge','Darbeye son anda takla atarsan zaman yavaşlar. İki saniye içindeki ilk vuruşun kritik olur ve çok daha sert iner.','Roll at the last moment and time slows. Your first hit within two seconds is a much harder crit.'],
+ ['kirilma','d',()=>1,'Turkuaz çizgi','The turquoise line','Seçkinlerin ve patronların can çubuğundaki turkuaz çizgi dolunca duruşları kırılır: kısa süre sersemler, daha çok hasar alırlar.','When the turquoise line on an elite or boss fills, its stance breaks: it is stunned briefly and takes more damage.'],
+ ['ara','d',c=>c.lvl>=3,'Ara verme','Keep the pressure on','İki saniye vurmazsan düşmanın kırılma çizgisi sönmeye başlar. Patronda uzun ara verme.','Stop hitting for two seconds and the break line starts to fade. Do not leave a boss alone for long.'],
+ ['infaz','d',c=>c.lvl>=3,'Kül İnfazı','Ash Execution','Duruşu kırılan patrona ya da seçkine hemen yaklaş. Süre bitmeden vurduğun ilk darbe infaz olur.','Close in on a boss or elite whose stance breaks. Your first blow before time runs out becomes an execution.'],
+ ['zincir','d',()=>1,'Öfke zinciri','Rage chain','Temel saldırının son vuruşunu ara vermeden sekiz kez değdir. Sekizincide sınıfının ağır bitirişi gelir.','Land the last hit of your basic combo eight times without a break. The eighth unleashes your class finisher.'],
+ ['sok','d',c=>c.lvl>=2,'Şok','Shock','Şimşek hasarı düşmanı şoka sokabilir. Şoktaki düşman her vuruştan %20 fazla hasar alır.','Lightning can shock an enemy. Shocked enemies take 20% more damage from every hit.'],
+ ['sersem','d',c=>c.lvl>=2,'Sersemlet, sonra vur','Stun, then strike','Sersemlemiş düşman %30 fazla hasar alır. En güçlü becerini o âna sakla.','Stunned enemies take 30% more damage. Save your strongest skill for that moment.'],
+ ['buz','d',c=>c.lvl>=2&&c.cls!=='sovalye','Soğuk birikir','Cold builds up','Soğuk hasar her vuruşta birikir, dolunca düşman donar. Küçük ve hızlı vuruşlar da işe yarar.','Cold builds with every hit until the enemy freezes. Small, quick hits count too.'],
+ ['sov','d',c=>c.cls==='sovalye','Şövalyenin yeri','Where a knight stands','Kalabalığın içine dalma. Kapı ağzında dur, düşman sana sırayla gelsin.','Do not dive into the crowd. Hold a doorway and make them come to you one by one.'],
+ ['cad','d',c=>c.cls==='cadi','Cadının mesafesi','A witch’s distance','Vur, bir adım çekil, yine vur. Sana ulaşan her düşman geç kalmış bir takladır.','Cast, step back, cast again. Every enemy that reaches you is a roll you took too late.'],
+ ['okcu','d',c=>!c.town,'Önce uzaktakiler','Ranged ones first','Okçuyu ve rahibi arkada bırakma. Yanındaki devle uğraşırken canını asıl onlar bitirir.','Do not leave archers and priests at the back. They are what kills you while you fight the giant.'],
+ ['zombie','m',c=>c.t.has('zombie'),'Çürümüş','Rotten','Yavaştır ama yalnız gelmez. Geri çekilip hepsini bir araya topla, sonra vur.','Slow, but never alone. Back off, bunch them together, then strike.'],
+ ['fiend','m',c=>c.t.has('fiend'),'Kül İblisi','Ash Fiend','Önünden değil yanından gelir. Ateşe dayanıklıdır, başka bir element kullan.','It comes from the side, not the front. It resists fire, so bring another element.'],
+ ['caster','m',c=>c.t.has('caster'),'Kemik Rahip','Bone Priest','Uzaktan soğuk mermi atar ve soğuğa dayanıklıdır. Bir sütunun arkasından yaklaş.','Throws cold bolts from afar and resists cold. Approach from behind a pillar.'],
+ ['brute','m',c=>c.t.has('brute'),'Mezar Devi','Grave Giant','Kolunu kaldırdığında yere vuracak demektir. O sırada içeri değil, yana takla at.','When it raises its arm it is about to slam. Roll sideways, not in.'],
+ ['archer','m',c=>c.t.has('archer'),'İskelet Okçu','Skeleton Archer','Düz çizgide kaçarsan oku yersin. Yana git ve aradaki mesafeyi kapat; canı azdır.','Run in a straight line and the arrow finds you. Move sideways and close in; it has little health.'],
+ ['bomber','m',c=>c.t.has('bomber'),'Şişkin Ceset','Bloated Corpse','Yanına gelince patlar. Uzaktayken öldür ya da öbür düşmanların arasına çek.','It explodes next to you. Kill it at range or lure it into the others.'],
+ ['wraith','m',c=>c.t.has('wraith'),'Hayalet','Wraith','Fiziksel hasar ve soğuk ona az işler. Ateş ya da şimşek dene.','Physical and cold damage barely touch it. Try fire or lightning.'],
+ ['golem','m',c=>c.t.has('golem'),'Cüruf Golemi','Slag Golem','Ağırdır, ateşe dayanır. Vuruşunu bekle, boşa çıkınca arkasına geç.','Heavy and fire-resistant. Wait for the swing, then get behind it.'],
+ ['treant','m',c=>c.t.has('treant'),'Kök Bekçisi','Root Warden','Kökleri kurudur: ateş ona daha çok zarar verir, soğuk daha az.','Its roots are dry: fire hurts it more, cold less.'],
+ ['ghoul','m',c=>c.t.has('ghoul'),'Leş Yiyen','Ghoul','Üstüne sıçrar. Sıçradığı anda yana kay, düştüğü yerde vur.','It leaps at you. Slip aside as it jumps and hit it where it lands.'],
+ ['kulucka','m',c=>c.ff>=5,'Kuluçka','The Brood','Ana yumurta bırakır, yumurta beş saniyede çatlar. Önce yumurtaları kır.','The mother lays eggs that hatch in five seconds. Break the eggs first.'],
+ ['ayna','m',c=>c.ff>=5,'Ayna taşıyanlar','Mirror Bearers','Aynanın önünden vuramazsın. Arkaya geç ya da aynayı onaran Cilacı’yı önce indir.','You cannot hit through the mirror. Get behind it, or kill the Polisher who repairs it.'],
+ ['dikis','m',c=>c.ff>=5,'Dikiciler','The Stitchers','Dikici yerdeki ölüleri birleştirir. Onu cesetlerden uzakta öldür.','The Stitcher sews the dead together. Kill it away from the bodies.'],
+ ['kavga','m',c=>c.ff>=11,'Onların da kavgası var','They have their own feuds','Birbirine diş gösteren iki grup görürsen karışma. Bir taş at, gerisini onlar halleder.','If two groups are baring teeth at each other, stay out. Throw a stone and let them finish it.'],
+ ['ybuz','k',c=>c.yasa==='buz','Kayma','Slide','Zemin buz: hemen duramazsın. Takla hızıyla çarptığın düşman yere serilir.','The floor is ice: you cannot stop at once. Rolling into an enemy knocks it flat.'],
+ ['ymah','k',c=>c.yasa==='mahzen','Fener','Lantern','Fenerinin yağı azalır, karanlıktan gelen vuruş daha sert olur. Düşman öldürmek ve mangallar yağ verir.','Your lantern burns oil and blows out of the dark hit harder. Kills and braziers refill it.'],
+ ['ykor','k',c=>c.yasa==='kor','Isı','Heat','Isındıkça daha sert vurursun, dolunca yanarsın. Takla ısıyı atar.','The hotter you get, the harder you hit. At full you burn. Rolling vents the heat.'],
+ ['ybah','k',c=>c.yasa==='bahce','Spor','Spores','Spor keseleri büyür ve çoğalır. Keseyi kır, bulut da ölür.','Spore pods grow and spread. Break the pod and the cloud dies with it.'],
+ ['ybos','k',c=>c.yasa==='bosluk','Yankı','Echo','Her becerin bir buçuk saniye sonra durduğun yerde yankılanır ve seni de vurur. Vur, çekil, düşmanı içine çek.','Every skill echoes where you stood a moment later, and it can hit you too. Strike, step away, lure them in.'],
+ ['yoldas','e',c=>c.lvl>=5,'Düşen yoldaş','A fallen companion','Yoldaşın düşerse yirmi saniyen var. Yanında iki üç saniye durursan ayağa kalkar.','If your companion falls you have twenty seconds. Stand beside them for a few and they get up.'],
+ ['yuk','e',c=>c.lvl>=5,'Fazla yük','Extra load','Çantan dolunca sekiz eşyayı yoldaşın taşır. Kaybolursa yük de onunla gider; bulursan geri gelir.','When your bag is full your companion carries eight items. Lose them and you lose the load, until you find them again.'],
+ ['muhur','e',c=>c.lvl>=12,'Güç mührü','Power seal','Efsun Masası eşsiz bir eşyanın gücünü söküp başka eşyaya mühürler. Eşsiz eşya yok olur, geri dönüşü yoktur.','The Enchanting Table can tear out a unique’s power and seal it into another item. The unique is destroyed for good.'],
+ ['demirci','e',c=>c.lvl<20,'Demirci Aldrek','Aldrek the smith','İşine yaramayan ekipmanı Aldrek’e sök, çıkanla elindekini güçlendir.','Have Aldrek salvage gear you do not need, and use what you get to upgrade what you wear.'],
+ ['kosu','e',c=>c.lvl>=10,'Kendi hayaletin','Your own ghost','Hız koşusunda kat herkese aynı kurulur. Yanında koşan gölge, senin en iyi koşundur.','In a speed run the floors are the same for everyone. The shade beside you is your own best run.'],
+ ['sonsuz','e',c=>c.max>=45,'Dibin altı','Below the bottom','Ellinci kattan sonra iniş bitmez. Her beş katta bir lanet seçersin ve koşu boyunca taşırsın.','The descent does not end at floor fifty. Every five floors you choose a curse and carry it for the run.'],
+ ['lkul','l',()=>1,'İki kül','Two kinds of ash','Kuyudan çıkan kül sıcaktır, gökten inen soğuk. Kül Kalesi’nde ikisi aynı avuçta birikir.','Ash from the well is warm; ash from the sky is cold. In Ash Keep both settle in the same palm.'],
+ ['ltas','l',()=>1,'Meydanın taşları','The square’s stones','Meydanın taşları kışın bile ılıktır. Büyük Kapak’tan kalan çatlak parçalar hâlâ kafesin dibinde durur.','The square’s stones stay warm even in winter. Cracked pieces of the Great Lid still lie beneath the cage.'],
+ ['ladi','l',()=>1,'Brorest','Brorest','Rıhtımdaki yaşlılar Kül Kalesi’ne hâlâ Brorest der. Eski haritalar da onlardan yana.','The old-timers at the harbor still call Ash Keep Brorest. The old maps side with them.'],
+ ['liz','l',()=>1,'Duvardaki izler','Marks on the wall','Mahzene inen herkes duvara bir iz kazır. Dönerken kendi izini görmek iyiye yorulur.','Everyone who goes down scratches a mark on the wall. Seeing your own on the way back is a good sign.'],
+ ['lhalka','l',()=>1,'Dört halka','Four rings','Kale dört halkadır: ortada Meydan, sonra Konsey, Kazanç ve Rıhtım.','The keep is four rings: the Square at the center, then the Council, Fortune and the Harbor.'],
+ ['lkesis','l',c=>c.max>=5,'Zincirli Manastır','Chained Monastery','Gri Yıllar’da keşişler zincire vurulmuş; kimse manastırın kapısını açıp gitmesin diye.','During the Grey Years the monks were chained, so no one could open the monastery door and leave.'],
+ ['lmum','l',c=>c.max>=10,'Mum Galerisi','Candle Gallery','Eski kayıtlarda iniş on beşinci katta biter. Ondan aşağısını yazan olmamış.','In the old records the descent ends at the fifteenth floor. No one wrote down what lay below.'],
+ ['lkoy','l',c=>c.max>=15,'Boş Köyler','The Empty Villages','Boş Köyler yağmuru çoktan unuttu. Sarnıçta hâlâ birinin göğe baktığı söylenir.','The Empty Villages forgot the rain long ago. They say someone in the cistern still watches the sky.'],
+ ['lkeman','l',c=>c.max>=25,'Kör Kemancı','The Blind Fiddler','Kemancının teli mührün titreşimini tutar. Tel koparsa duvarlar aynı notayı söyler.','The fiddler’s string holds the seal’s vibration. If it breaks, the walls sing the same note.'],
+ ['lsig','l',c=>c.max>=35,'Sigvald','Sigvald','Antlaşma’nın son mühürcüsü Sigvald, otuz yedinci katta kırk gün kaldı.','Sigvald, last sealkeeper of the Covenant, spent forty days on the thirty-seventh floor.']
+ ];
+ const S={ix:-1,L:[],t:0,dt:0,zaman:0,yer:null,c:null,gordu:null,el:null,q:null};
+ const oku=()=>{if(S.gordu)return S.gordu;try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');S.gordu=Array.isArray(a)?a.filter(x=>typeof x==='string').slice(-90):[];}catch(e){S.gordu=[];}return S.gordu;};
+ const isaretle=()=>{const x=S.L[S.ix];if(!x||performance.now()-S.t<2200)return;/* okunacak kadar durmadıysa yine gelsin */const g=oku(),i=g.indexOf(x[0]);if(i>=0)g.splice(i,1);g.push(x[0]);try{localStorage.setItem(KEY,JSON.stringify(g));}catch(e){}};
+ const dol=s=>s.replace('{takla}',tus('ShiftLeft','takla düğmesi','the roll button')).replace('{can}',tus('KeyQ','can iksiri düğmesi','the health flask button')).replace('{topla}',tus('KeyZ','topla düğmesi','the pick-up button')).replace('{kusan}',tus('KeyG','akıllı kuşan düğmesi','the smart equip button')).replace('{portal}',tus('KeyT','portal düğmesi','the portal button'));
+ const uygun=()=>{const g=oku(),sira=x=>{const i=g.indexOf(x[0]);return i<0?-1:i;};return L.filter(x=>{try{return x[2](S.c);}catch(e){return 0;}}).sort((a,b)=>sira(a)-sira(b));};
+ function diz(bas){/* bilgi, söz, bilgi, söz… */const A=uygun(),b=A.filter(x=>x[1]!=='l'),l=A.filter(x=>x[1]==='l'),r=bas.slice();while(b.length||l.length){for(let i=0;i<2&&b.length;i++){const x=b.shift();if(!r.includes(x))r.push(x);}if(l.length){const x=l.shift();if(!r.includes(x))r.push(x);}}return r;}
+ function goster(){const x=S.L[S.ix],e=S.el;if(!x||!e)return;const m=dol(T(x[5],x[6]));e.dataset.tur=x[1];e.children[0].textContent=T(...AD[x[1]]);e.children[1].textContent=T(x[3],x[4]);e.children[2].textContent=m;
+  S.t=performance.now();S.sure=Math.max(4200,1500+m.length*52);e.classList.remove('gel');requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('gel')));}
+ function sonraki(){if(!S.q||performance.now()-S.t<180)return;isaretle();S.ix=(S.ix+1)%S.L.length;goster();}
+ function kur(n){if(S.el)return;const d=document.createElement('section');d.className='ipucu755';d.innerHTML='<b></b><h3></h3><p></p>';S.el=d;
+  const y=document.createElement('div');y.className='yol755';y.innerHTML='<i></i><u></u>';y.setAttribute('aria-hidden','true');S.yol=y;const c=n.querySelector('.loadCopy297');c.insertBefore(d,c.lastElementChild);c.append(y);const h=document.createElement('small');h.className='dokun755';c.append(h);S.dk=h;n.classList.add('akici755');}
+ function ac(q,d,n){kur(n);S.q=q;const f=+(/^floor-(\d+)/.exec(d.id)||[])[1]||0,p=q.p||P;
+  S.c={start:q.start,town:d.id==='town',ff:f?floorFF(f):0,act:d.act||0,boss:!!d.boss,cls:q.start?(typeof SELCLS!=='undefined'&&(!P||!P.cls)?SELCLS:P&&P.cls):P.cls,lvl:p&&p.lvl||1,max:p&&p.maxFloor||1,t:new Set(),yasa:null};
+  S.dk.textContent=dok()?T('Sıradaki için dokun','Tap for the next one'):T('Sıradaki için tıkla ya da bir tuşa bas','Click or press a key for the next one');
+  S.L=diz([]);S.ix=0;S.yuzde=-1;S.yaz='';ilerle(0,q.start?T('Kül Kalesi hazırlanıyor','Preparing Ash Keep'):T('Bölge hazırlanıyor','Preparing the area'));AKICI754.S.goster=ilerle;goster();
+  clearInterval(S.zaman);S.zaman=setInterval(()=>{if(performance.now()-S.t>S.sure)sonraki();},300);}
+ /* kat kurulunca: o katta gerçekten bulunan düşmanlar ve yasa sıraya girer; ekrandaki söz kesilmez */
+ function kat(z){if(!S.q||!z||z.kind!=='dungeon')return;for(const e of z.enemies)S.c.t.add(e.t);try{S.c.yasa=LAW712.realm(z);}catch(e){}
+  const su=S.L[S.ix],A=uygun(),one=[...A.filter(x=>x[1]==='k'),...A.filter(x=>x[1]==='m'&&S.c.t.has(x[0])).slice(0,2)];S.L=diz([su,...one.filter(x=>x!==su)]);S.ix=0;}
+ function ilerle(p,m){if(p!==S.yuzde){S.yuzde=p;S.yol.firstElementChild.style.transform='scaleX('+p/100+')';S.yol.lastElementChild.textContent=LANG12==='en'?p+'%':'%'+p;}if(m&&m!==S.yaz){S.yaz=m;const e=S.q&&document.querySelector('#kmWellLoad297 [role="status"] em');if(e)e.textContent=m;}}
+ function kapa(){if(!S.q)return;isaretle();clearInterval(S.zaman);S.q=null;}
+ return {L,S,ac,kat,sonraki,kapa};
 })();
 
 })();

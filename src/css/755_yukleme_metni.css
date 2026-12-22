@@ -1,0 +1,21 @@
+/* 755 · Yükleme ekranı: yer adı üstte, bilgi ortada, gerçek ilerleme altta */
+#kmWellLoad297.akici755{place-items:end start}
+#kmWellLoad297.akici755 .loadArt297{background:linear-gradient(0deg,#100d0cf7 0%,#100d0cd9 34%,#100d0c59 68%,#100d0c8c 100%),var(--load-art297, radial-gradient(ellipse at 74% 39%,#463326,#14100d 66%)) center / cover}
+#kmWellLoad297.akici755 .loadCopy297{width:min(46rem,100%);border:0;padding:clamp(.4rem,2.4vh,1.4rem) clamp(.4rem,2.4vw,2rem)}
+#kmWellLoad297.akici755 .loadCopy297>p{display:none!important}
+#kmWellLoad297.akici755 h2{font-size:clamp(1.3rem,6vh,2.7rem)}
+#kmWellLoad297.akici755 cite{margin-top:.1em}
+#kmWellLoad297 .ipucu755{margin-top:clamp(.6rem,3.4vh,1.6rem);min-height:clamp(5.6rem,23vh,9rem);opacity:0}
+#kmWellLoad297 .ipucu755.gel{opacity:1;transition:opacity .28s ease-out}
+#kmWellLoad297 .ipucu755 b{color:#d8ab7a;font-size:clamp(.72rem,2.7vh,.86rem);font-weight:650}
+#kmWellLoad297 .ipucu755[data-tur=m] b{color:#e08d72}#kmWellLoad297 .ipucu755[data-tur=k] b{color:#8fcfc6}#kmWellLoad297 .ipucu755[data-tur=l] b{color:#b9ad97}
+#kmWellLoad297 .ipucu755 h3{margin:.12em 0 .22em;color:#f6ead4;font-size:clamp(1.05rem,4.3vh,1.6rem);font-weight:650;line-height:1.2}
+#kmWellLoad297.akici755 .ipucu755 p{margin:0;max-inline-size:54ch;font-size:clamp(.92rem,3.7vh,1.14rem);line-height:1.46;color:#e9dcc4;text-wrap:pretty}
+#kmWellLoad297.akici755 [role=status]{margin-top:clamp(.5rem,2.6vh,1.2rem)}
+#kmWellLoad297.akici755 [role=status]::after{display:none!important}
+#kmWellLoad297 .yol755{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.8rem;margin-top:.5rem;position:relative}
+#kmWellLoad297 .yol755::before{content:"";grid-area:1/1;height:4px;border-radius:2px;background:#6b57467a}
+#kmWellLoad297 .yol755 i{grid-area:1/1;height:4px;border-radius:2px;background:#e2b27a;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s ease-out}
+#kmWellLoad297 .yol755 u{min-width:2.9em;text-align:end;text-decoration:none;color:#e6cfae;font-size:clamp(.72rem,2.7vh,.86rem);font-variant-numeric:tabular-nums}
+#kmWellLoad297 .dokun755{margin-top:.45rem;letter-spacing:0;text-transform:none;font-weight:400;color:#bcaa8f}
+@media (prefers-reduced-motion:reduce){#kmWellLoad297 .ipucu755.gel,#kmWellLoad297 .yol755 i{transition:none}}
