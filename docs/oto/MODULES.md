@@ -706,4 +706,8 @@
 | `x/715_ikinci_perde.js` | 715 · V9-B06 · Bölge patronlarında ikinci perde: can yarıya inince meydan değişir. | 6 |
 | `x/716_uc_soy.js` | 716 · V9-B07 · Üç yeni düşman soyu, her biri üç üye. | 8 |
 | `x/717_dusman_kavgasi.js` | 717 · V9-B08 · Birbirine düşman iki grup. 11–50 arası her üç katta en az bir oda. | 5 |
+| `x/718_kirilan_mahzen.js` | 718 · V9-B09 · Kırılan mahzen: her odada silaha dönen en az bir parça. | 9 |
+| `x/719_iki_kotu.js` | 719 · V9-B10 · İki kötü seçenek: 15 karşılaşma, sonucu üç kat sonra döner. | 20 |
+| `x/720_kale_insa.js` | 720 · V9-B11 · Kaleyi büyütme: mahzenden kurtardığın işçiler altı yapıyı üç katta yükseltir, kale gözle değişir. | 13 |
+| `x/721_yasayan_halk.js` | 721 · V9-B12 · Yaşayan halk: 29'un kadrosu (71 sakin, günlük program) hatırlamaya başlar. | 7 |
 | `x/739_oto_oyuncu.js` | 739 · V9-B30 · Otomatik oyuncu. Zindanı kendi oynar: yol bulur, uyarıdan kaçar, beceri ve iksir kullanır, eşya kuşanır, çıkışa iner. | 9 |

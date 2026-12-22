@@ -3,7 +3,7 @@ Kullanım: from ad710_ortak import kos;  kos(async_fn, cls='avci')  → fn(T) i�
 import asyncio, functools, glob, http.server, os, socketserver, sys, threading
 from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-AG = ('WebSocket', 'net::', 'Failed to load resource', 'mqtt', 'firebase', 'ERR_', 'gsi', 'identity')
+AG = ('GL Driver', 'WebSocket', 'net::', 'Failed to load resource', 'mqtt', 'firebase', 'ERR_', 'gsi', 'identity')
 CLEAN = "(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};try{if(typeof SHIP176!=='undefined'&&SHIP176.active)shipFinish176()}catch(e){};try{if(IN27.on)end27()}catch(e){};return 1})()"
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

@@ -1,0 +1,4 @@
+.iki719{max-width:min(560px,92vw)}.iki719 p{font:400 var(--fb76,15px)/1.5 inherit;color:#d8ccb8;margin:6px 0 14px}.iki719s{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.iki719o{display:flex;flex-direction:column;gap:6px;text-align:left;padding:13px 14px;min-height:88px;background:#14100c;border:1px solid #5a4630;color:#f0e2c8;border-radius:3px;cursor:pointer}
+.iki719o small{color:#d09078;line-height:1.35}.iki719o:hover,.iki719o:focus-visible{border-color:#d8a860;background:#1e1710}
+@media(max-width:520px){.iki719s{grid-template-columns:1fr}}
