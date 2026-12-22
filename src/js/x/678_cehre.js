@@ -89,26 +89,35 @@ if(d678[3].x>0.){
  ON.add('kill',e=>{if(!e||e.summon)return;const b=e.boss||e.lord;dalga(e.x,e.z,b?0xffc070:e.rar>=2?0xffa050:0x6fe0d0,b?2.6:e.rar>=2?1.5:.75,b?16:e.rar>=2?6.5:3.2,b?1.6:.6);},0,'cehre678k');
  /* ---- 9 · hava: konum GPU'da, kare başına yalnız iki uniform ---- */
  const HV={ /* renk, alfa, hız(x,y,z), en, boy, salınım, adet, toplamalı */
-  yagmur:[0xa8d4e4,.52,[-1.6,-15,.7],.075,1.35,0,260,0],kul:[0x9aa4a6,.5,[.35,-.55,.2],.1,.1,.6,130,0],spor:[0xc8f08a,.62,[.12,.22,.08],.1,.1,.9,90,1],
+  yagmur:[0xb4d6e6,.62,[-2.1,-17,.9],.016,1.5,0,460,0],kul:[0x9aa4a6,.5,[.35,-.55,.2],.1,.1,.6,130,0],spor:[0xc8f08a,.62,[.12,.22,.08],.1,.1,.9,90,1],
   kar:[0xe4f2ff,.62,[.5,-1.3,.3],.095,.095,.5,190,0],koz:[0xff7a2a,.9,[.3,1.15,.1],.07,.13,.7,120,1]};
  function havaKur(){
-  const g=new THREE.InstancedBufferGeometry(),q=new THREE.PlaneGeometry(1,1),n=260,a=new Float32Array(n*4);g.index=q.index;g.attributes.position=q.attributes.position;g.attributes.uv=q.attributes.uv;
+  const g=new THREE.InstancedBufferGeometry(),q=new THREE.PlaneGeometry(1,1),n=460,a=new Float32Array(n*4);g.index=q.index;g.attributes.position=q.attributes.position;g.attributes.uv=q.attributes.uv;
   for(let i=0;i<a.length;i++)a[i]=Math.random();g.setAttribute('se',new THREE.InstancedBufferAttribute(a,4));
-  const U={t:{value:0},me:{value:new THREE.Vector3()},vl:{value:new THREE.Vector3()},bo:{value:new THREE.Vector3()},col:{value:new THREE.Color()},al:{value:0}};
+  const U={t:{value:0},me:{value:new THREE.Vector3()},vl:{value:new THREE.Vector3()},bo:{value:new THREE.Vector3()},col:{value:new THREE.Color()},al:{value:0},ya:{value:0},px:{value:.002}};
   const m=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,
-   vertexShader:`attribute vec4 se;uniform float t;uniform vec3 me,vl,bo;varying vec2 vU;varying float vA;
-void main(){vec3 B=vec3(26.,8.5,20.),p=se.xyz*B+vl*t*(.75+se.w*.5);p.xz+=sin(t*(.6+se.w)+se.zx*40.)*bo.z;p=mod(p-me,B)-B*.5;p.y+=B.y*.5;
+   vertexShader:`attribute vec4 se;uniform float t;uniform vec3 me,vl,bo;uniform float ya,px;varying vec2 vU;varying float vA,vS;
+void main(){vec3 B=vec3(26.,8.5,20.);vS=0.;vU=uv;
+ /* yağmurun yarısı yere düşen damla: her turda yeni yerde açılıp sönen küçük halka */
+ if(ya>0.&&fract(se.y*37.7)<.36){float c=t*(1.5+se.w)+se.x*9.,k=floor(c),f=fract(c);vec2 h=fract(sin(vec2(k*12.99+se.x*78.2,k*39.35+se.z*47.1))*43758.5);
+  vec2 q=mod(h*B.xz-me.xz,B.xz)-B.xz*.5;float s=(.08+.26*sqrt(f))*(.6+.8*se.z);vS=1.+f*.99;vA=(1.-f)*(1.-f)*(1.-smoothstep(8.5,12.,abs(q.x)))*(.5+.5*se.w);
+  gl_Position=projectionMatrix*viewMatrix*vec4(me.x+q.x+position.x*s,.07,me.z+q.y-position.y*s,1.);return;}
+ vec3 p=se.xyz*B+vl*t*(.75+se.w*.5);p.xz+=sin(t*(.6+se.w)+se.zx*40.)*bo.z;p=mod(p-me,B)-B*.5;p.y+=B.y*.5;
  float a=smoothstep(0.,.8,p.y)*(1.-smoothstep(6.6,8.4,p.y))*(1.-smoothstep(9.,12.5,abs(p.x)));vec3 w=p+vec3(me.x,0.,me.z);
  vec4 v=viewMatrix*vec4(w,1.);vec3 d=(viewMatrix*vec4(normalize(vl),0.)).xyz;vec2 y=normalize(d.xy+.0001),x=vec2(y.y,-y.x);
- v.xy+=x*position.x*bo.x+y*position.y*bo.y;vU=uv;vA=a*(.55+.45*se.w);gl_Position=projectionMatrix*v;}`,
-   fragmentShader:`uniform vec3 col;uniform float al;varying vec2 vU;varying float vA;void main(){vec2 q=abs(vU-.5)*2.;float a=(1.-q.x)*(1.-q.y*q.y);gl_FragColor=vec4(col,a*al*vA);
+ /* çizgi: en az ~1.7 piksel, boyu ve parlaklığı damladan damlaya değişir */
+ float W=bo.x,L=bo.y,g=1.;if(ya>0.){float m=1.7*px*-v.z;W=max(bo.x,m);g=.4+.6*se.w*se.w;L*=(.45+.75*se.z)*max(.35,length(d.xy));}
+ v.xy+=x*position.x*W+y*position.y*L;vA=a*(ya>0.?g:.55+.45*se.w);gl_Position=projectionMatrix*v;}`,
+   fragmentShader:`uniform vec3 col;uniform float al,ya;varying vec2 vU;varying float vA,vS;void main(){vec2 q=abs(vU-.5)*2.;float a=(1.-q.x)*(1.-q.y*q.y);
+ if(ya>0.){if(vS>.5){float r=length(vU-.5)*2.,f=vS-1.;a=(1.-smoothstep(0.,.34,abs(r-.62)))*(.55+.45*sin(vU.x*5.+vU.y*3.))+(1.-smoothstep(0.,.42,r))*max(0.,1.-f*3.)*2.2;}else a=(1.-q.x*q.x)*vU.y*vU.y*(1.-smoothstep(.93,1.,vU.y));}
+ gl_FragColor=vec4(col,a*al*vA);
 #include <encodings_fragment>
 }`});
   const o=new THREE.Mesh(g,m);o.frustumCulled=false;o.renderOrder=6;o.name='hava678';o.userData.keep12=1;o.castShadow=false;return o;
  }
  function hava(ad){
   const h=HV[ad];if(!S.hava)S.hava=havaKur();const o=S.hava,u=o.material.uniforms;if(o.parent!==scene)scene.add(o);
-  u.col.value.set(h[0]).convertSRGBToLinear();u.al.value=h[1];u.vl.value.fromArray(h[2]);u.bo.value.set(h[3],h[4],h[5]);o.geometry.instanceCount=MOBILE?Math.ceil(h[6]*.6):h[6];
+  u.col.value.set(h[0]).convertSRGBToLinear();u.al.value=h[1];u.vl.value.fromArray(h[2]);u.bo.value.set(h[3],h[4],h[5]);u.ya.value=ad==='yagmur'?1:0;u.px.value=2*Math.tan(camera.fov*Math.PI/360)/Math.max(200,innerHeight);o.geometry.instanceCount=MOBILE?Math.ceil(h[6]*.6):h[6];
   o.material.blending=h[7]?THREE.AdditiveBlending:THREE.NormalBlending;
  }
  /* ---- 4 · huzme, leke, hale: bölge başına üç örnekli çizim ---- */
