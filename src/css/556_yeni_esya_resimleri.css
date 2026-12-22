@@ -1,20 +1,5 @@
-/* Thin real rarity accent, no baked frame or concurrent animation. Previous icon survives missing PNG. */
-.km556,.km556-fallback{display:contents}
-.km556>.km556-portrait{display:none;position:relative;background-repeat:no-repeat;vertical-align:middle;width:70%;height:70%;aspect-ratio:1;pointer-events:none}
-html #panel #pBody .inv5 button.ic5 .km556>.km556-portrait{width:76%;height:76%}
-html #panel #pBody .inv5 .tip .tih .tic .km556>.km556-portrait{width:80%;height:80%}
-html .tzi .km556>.km556-portrait{width:16px;height:16px}
-.km556>.km556-portrait::after{content:'';position:absolute;inset:0;border-radius:3px;pointer-events:none;box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--km556-rim) 77%,transparent),0 0 var(--km556-glow) color-mix(in srgb,var(--km556-rim) 42%,transparent)}
 /* Upper rarity: exact/unique art retained; only a noninteractive inset value cue, never unknown. */
 #panel .ic5[data-km556-rarity]{position:relative;--km556-edge:#d4a35a;--km556-halo:1.25px}
 #panel .ic5[data-km556-rarity="5"]{--km556-edge:#3dffd0;--km556-halo:1.6px}
 #panel .ic5[data-km556-rarity="6"]{--km556-edge:#ffffff;--km556-halo:2px}
 #panel .ic5[data-km556-rarity]::after{content:'';position:absolute;inset:2px;border:1px solid color-mix(in srgb,var(--km556-edge) 60%,transparent);border-radius:3px;box-shadow:0 0 var(--km556-halo) color-mix(in srgb,var(--km556-edge) 62%,transparent);pointer-events:none}
-html.km556-ready-0 .km556-p0>.km556-portrait{display:inline-block}
-html.km556-ready-0 .km556-p0>.km556-fallback{display:none}
-html.km556-ready-1 .km556-p1>.km556-portrait{display:inline-block}
-html.km556-ready-1 .km556-p1>.km556-fallback{display:none}
-html.km556-ready-2 .km556-p2>.km556-portrait{display:inline-block}
-html.km556-ready-2 .km556-p2>.km556-fallback{display:none}
-html.km556-ready-3 .km556-p3>.km556-portrait{display:inline-block}
-html.km556-ready-3 .km556-p3>.km556-fallback{display:none}

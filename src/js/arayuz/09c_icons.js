@@ -26,7 +26,7 @@ const IICON={
 const RARC=['#c8c8c8','#8f8fff','#ffe56a','#ff8a24','#d4a35a','#3dffd0'];
 function itemIconKey(it){if(!it)return'';if(it.kind==='gear')return it.slot==='weapon'?(it.m||'sword'):it.slot==='ring1'||it.slot==='ring2'?'ring':it.slot;return it.kind;}
 function itemCol(it){return it.kind==='support'?'#5fe0c8':it.kind==='charm'?'#9fe8ff':it.kind==='waystone'?'#b0c8d8':RARC[it.rar||0];}
-function iconSVG(it){return `<svg viewBox="0 0 24 24">${IICON[itemIconKey(it)]||IICON.charm}</svg>`;}
+function iconSVG(it){return esyaIkon744(it);}/* tek karar yeri: x/744_gorsel_ikon.js */
 const SLOTICON={weapon:'sword',helm:'helm',amulet:'amulet',gloves:'gloves',armor:'armor',ring1:'ring',ring2:'ring',boots:'boots',belt:'belt'};
 /* quick "is this an upgrade?" check, cached per item id for the current equipment */
 const UPC={sig:'',m:{}};

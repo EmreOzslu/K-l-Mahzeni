@@ -1,10 +1,11 @@
 /* Tekli ve çift ekipman · tek giydirme kancası. İsim, özellik ve kayıt üretilmez.
    Eşyanın sabit taban adı + nadirliği görünümü seçer; karışık çiftler de bağımsızdır. */
+let hazirla183=null;
 {
  const previous=eq170,gear183=Object.create(null);
  function pair183(prefix,url,armor,helm,min,max,cls='sovalye',strict=false){
   const slots=gear183[cls]||(gear183[cls]={armor:Object.create(null),helm:Object.create(null)});
-  const pack={prefix,url,armor,helm,min,max,strict,ready:null,loading:false,retry:0};
+  const pack={prefix,url,armor,helm,min,max,strict,ready:null,bad:false,asset:null,q:null};
   if(armor)slots.armor[armor]=pack;
   if(helm)slots.helm[helm]=pack;
  }
@@ -66,11 +67,13 @@
  pair183('km20_rahip_cenaze','assets/hero/km20_rahip_cenaze.glb?v=2b4f19cd','Ayin Zırhı','Demir Miğfer',0,1,'rahip',true);
  pair183('km20_rahip_yildiz','assets/hero/km20_rahip_yildiz.glb?v=e33f936b','Yıldız Örtüsü','Gece Kapüşonu',2,3,'rahip',true);
  pair183('km20_rahip_kizil','assets/hero/km20_rahip_kizil.glb?v=73669252','Kül Rahibi Cübbesi','Kül Tacı',2,3,'rahip',true);
- function request183(pack,reference){
+ // Tek indirme yolu 744: düşerse yeniden denenir, inene kadar üstteki önceki görünüm kalır.
+ function indir183(pack,cb){
   const loader=glbLoader();if(!loader)return;
-  pack.loading=true;
-  const fail=()=>{pack.loading=false;pack.retry=performance.now()+30000;};
-  loader.load(pack.url,asset=>{
+  if(!pack.q||pack.q.st===4||cb)pack.q=GORSEL744.iste('zirh:'+pack.prefix,(tm,no)=>loader.load(pack.url,tm,undefined,no),asset=>{pack.asset=asset;if(cb)cb();});
+ }
+ function kur183(pack,reference){
+  const asset=pack.asset,fail=()=>{pack.bad=true;pack.asset=null;console.warn('zirh183',pack.prefix);};
    const armor=pack.armor&&asset.scene.getObjectByName(pack.prefix+'_armor');
    const helm=pack.helm&&asset.scene.getObjectByName(pack.prefix+'_helm');
    if((pack.armor&&!armor)||(pack.helm&&!helm))return fail();
@@ -85,15 +88,24 @@
    const m=(armor||helm).material,base=reference.material;
    m.userData.rim170=base.userData.rim170;m.userData.kafesTint=base.userData.kafesTint;
    m.onBeforeCompile=base.onBeforeCompile;m.customProgramCacheKey=base.customProgramCacheKey;
-   pack.ready={armor:armor?.geometry,helm:helm?.geometry,material:m};pack.loading=false;
-  },undefined,fail);
+   pack.ready={armor:armor?.geometry,helm:helm?.geometry,material:m};pack.asset=null;
  }
+ const paket183=(table,item)=>{const pack=item&&table[item.base];return !pack||(pack.strict&&item.uid)||!(item.rar>=pack.min&&item.rar<=pack.max)?null:pack;};
+ // null: paket yok · undefined: paket yolda
  function select183(table,item,reference){
-  const pack=item&&table[item.base];
-  if(!pack||(pack.strict&&item.uid)||!(item.rar>=pack.min&&item.rar<=pack.max))return null;
-  if(!pack.ready&&!pack.loading&&performance.now()>=pack.retry)request183(pack,reference);
-  return pack.ready;
+  const pack=paket183(table,item);
+  if(!pack||pack.bad)return null;
+  if(!pack.ready){if(pack.asset)kur183(pack,reference);else indir183(pack);}
+  return pack.ready||(pack.bad?null:undefined);
  }
+ // Oyuncu kurulurken üstündeki paketler gövdeyle birlikte istenir; gövde açılmadan en çok 2,5 sn beklenir.
+ hazirla183=function(cls,cb){
+  const slots=gear183[cls],L=slots?[paket183(slots.armor,P?.eq?.armor),paket183(slots.helm,P?.eq?.helm)].filter(p=>p&&!p.ready&&!p.bad&&!p.asset):[];
+  if(!cb){for(const p of L)indir183(p);return;}
+  if(!L.length){cb();return;}
+  let n=L.length,t=0;const son=()=>{if(t===-1)return;clearTimeout(t);t=-1;cb();};
+  t=setTimeout(son,2500);for(const p of L)indir183(p,()=>{if(!--n)son();});
+ };
  eq170=function(r,K){
   const result=previous(r,K);
   const slots=gear183[r.kgc];
@@ -101,8 +113,10 @@
   const body=K.parts.kg_armor,head=K.parts.kg_helm;
   if(!body||!head)return result;
   const on=MODE!=='create'&&P.cls===r.kgc;
-  const armor=on?select183(slots.armor,P.eq?.armor,body):null;
-  const helm=on?select183(slots.helm,P.eq?.helm,head):null;
+  let armor=on?select183(slots.armor,P.eq?.armor,body):null;
+  let helm=on?select183(slots.helm,P.eq?.helm,head):null;
+  if(armor===undefined)armor=K.kiyamet183?.armor||null;
+  if(helm===undefined)helm=K.kiyamet183?.helm||null;
   if(!armor&&!helm&&!K.kiyamet183)return result;
   const orig=K.kiyamet183||(K.kiyamet183={body:body.geometry,head:head.geometry,bm:body.material,hm:head.material});
   if(armor){

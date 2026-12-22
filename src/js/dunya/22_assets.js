@@ -1,5 +1,6 @@
 /* ================= GERÇEK 3D VARLIKLAR (Poly Haven · CC0) =================
-   silahlar, eşyalar, dekor, kalıntılar + PBR zemin/duvar/karakter dokuları. yüklenemezse prosedürel hali kalır. */
+   silahlar, eşyalar, dekor, kalıntılar + PBR zemin/duvar/karakter dokuları. model inerken eşya kül silueti olarak durur (744), inmezse yeniden istenir.
+   LOW kalitede GLB yoktur; orada prosedürel eşya güncel tasarımdır. */
 const ASSET_BASE='assets/';
 const GLBC={},GLBW={};let GLTFL=null;
 function glbLoader(){if(GLTFL||!THREE.GLTFLoader)return GLTFL;GLTFL=new THREE.GLTFLoader();if(window.MeshoptDecoder)GLTFL.setMeshoptDecoder(MeshoptDecoder);return GLTFL;}
@@ -9,19 +10,19 @@ function fixMat(m){if(!m)return m;if(PHMAT.has(m))return PHMAT.get(m);let n=m;
  else{n.envMapIntensity=1.2;if(m.metalness>.6&&!scene.environment)n.metalness=.55;}
  if(n.map)n.map.anisotropy=4;PHMAT.set(m,n);return n;}
 function loadGLB(name){if(GLBC[name])return GLBC[name];const L=glbLoader();if(!L)return GLBC[name]=Promise.reject('noloader');
- GLBC[name]=new Promise((ok,no)=>L.load(ASSET_BASE+name+'.glb',g=>{const s=g.scene;s.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(fixMat):fixMat(o.material);o.castShadow=false;o.receiveShadow=false;}});
-  s.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(s);GLBW[name]={scene:s,box:b};ok(GLBW[name]);},undefined,e=>{console.warn('glb',name,e&&e.message||e);no(e);}));GLBC[name].catch(()=>{});return GLBC[name];}
+ GLBC[name]=new Promise(ok=>GORSEL744.iste('glb:'+name,(tm,no)=>L.load(GORSEL744.yol(ASSET_BASE+name+'.glb'),tm,undefined,no),g=>{const s=g.scene;s.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(fixMat):fixMat(o.material);o.castShadow=false;o.receiveShadow=false;}});
+  s.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(s);GLBW[name]={scene:s,box:b};ok(GLBW[name]);}));return GLBC[name];}
 /* bir GLB'yi g grubuna yerleştir: tabanı y=0'a, ortası 0,0'a; ölçek: 'h' hedef yükseklik ya da 'k' çarpan */
-function placeGLB(g,name,o,cb){o=o||{};const put=A=>{if(!g.parent&&!o.force&&g.userData.dropped)return;const c=A.scene.clone(true);const b=A.box,sz=new THREE.Vector3();b.getSize(sz);
+function placeGLB(g,name,o,cb){o=o||{};let geri=null;const put=A=>{if(geri)geri();if(!g.parent&&!o.force&&g.userData.dropped)return;const c=A.scene.clone(true);const b=A.box,sz=new THREE.Vector3();b.getSize(sz);
   const k=o.h?o.h/Math.max(.001,sz.y):o.len?o.len/Math.max(sz.x,sz.y,sz.z):(o.k||1);c.scale.setScalar(k);
   c.position.set(-(b.min.x+b.max.x)/2*k,-b.min.y*k+(o.y||0),-(b.min.z+b.max.z)/2*k);const w=new THREE.Group();w.add(c);if(o.ry!=null)w.rotation.y=o.ry;w.userData.glb=1;
   if(o.hide!==false)for(const ch of g.children)if(!ch.userData.glb&&!ch.userData.keep)ch.visible=false;g.add(w);if(cb)cb(w,c,k);};
- if(GLBW[name])put(GLBW[name]);else loadGLB(name).then(put).catch(()=>{});}
+ if(GLBW[name])put(GLBW[name]);else{if(o.hide!==false&&glbLoader()){const L=g.children.filter(ch=>!ch.userData.glb&&!ch.userData.keep);if(L.length)geri=GORSEL744.siluet3(L);}loadGLB(name).then(put).catch(()=>{});}}
 /* ---------- PBR doku kütüphanesi ---------- */
 const PBRT={};
 /* V9-A27: açılışta istenen dokular menü ve resmi gelene kadar bekler, sonra altışar altışar iner; oyuna girilince (MODE≠title) sıra beklemez */
 const DOKUQ={L:[],ac:false,n:0};
-function dokuAl(t,u){DOKUQ.n++;new THREE.ImageLoader().load(u,im=>{DOKUQ.n--;t.image=im;t.needsUpdate=true;dokuSira();},undefined,()=>{DOKUQ.n--;dokuSira();});}
+function dokuAl(t,u){DOKUQ.n++;let ilk=true;const say=()=>{if(ilk){ilk=false;DOKUQ.n--;dokuSira();}};GORSEL744.iste('doku:'+u,(tm,no)=>new THREE.ImageLoader().load(GORSEL744.yol(u),tm,undefined,no),im=>{t.image=im;t.needsUpdate=true;say();},say);}
 function dokuSira(){if(!DOKUQ.ac)return;const hep=typeof MODE!=='undefined'&&MODE!=='title';while(DOKUQ.L.length&&(hep||DOKUQ.n<6)){const q=DOKUQ.L.shift();dokuAl(q[0],q[1]);}}
 function dokuYukle(t,u){if(DOKUQ.ac&&!DOKUQ.L.length)dokuAl(t,u);else{DOKUQ.L.push([t,u]);dokuSira();}}
 {const ac=()=>{if(!DOKUQ.ac){DOKUQ.ac=true;dokuSira();}};const im=new Image();im.onload=im.onerror=()=>setTimeout(ac,60);im.src='assets/ui/esik.webp';setTimeout(ac,4000);addEventListener('pointerdown',ac,{once:true,capture:true});}
