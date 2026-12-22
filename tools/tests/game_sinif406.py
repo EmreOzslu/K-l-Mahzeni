@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two release classes across web and Android, with preserved saves."""
+"""Four release classes across web and Android, with preserved saves."""
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -25,22 +25,22 @@ with sync_playwright() as w:
    localStorage.setItem('km2set','{"q":"low","sound":false}');localStorage.setItem('km_exp77','3');localStorage.setItem('km_s1_seen','1');Element.prototype.requestFullscreen=()=>Promise.reject('test');""")
   p.goto(origin+'?lang='+lang,wait_until='domcontentloaded')
   ev=lambda s:p.evaluate('s=>test406(s)',s)
-  ev("SHIP176.pass=1;showCreate()")
+  ev("SHIP176.pass=1;SET.startLoad473=false;showCreate()")
   assert p.locator('#clsCards button').count()==8
   if browser in ('web','APK'):
-   assert p.locator('#clsCards button:disabled').count()==6
-   assert set(p.locator('#clsCards button:not(:disabled)').evaluate_all('buttons=>buttons.map(b=>b.dataset.cls)'))=={'sovalye','cadi'}
+   assert p.locator('#clsCards button.soon406').count()==4
+   assert set(p.locator('#clsCards button:not(.soon406)').evaluate_all('buttons=>buttons.map(b=>b.dataset.cls)'))=={'sovalye','cadi','avci','rahip'}
    assert set(p.locator('#clsCards .classSoon406').all_text_contents())=={('Çok yakında' if lang=='tr' else 'Coming soon')}
-   assert ev("""(()=>{const x=document.querySelector('[data-cls=avci]');x.onclick({detail:1});
-      return [SELCLS,MODE,x.disabled]})()""")==['sovalye','create',True]
-   assert ev("""(()=>{SELCLS='avci';document.querySelector('#cName').value='Avci';
+   assert ev("""(()=>{const x=document.querySelector('[data-cls=bekci]');x.onclick({detail:1});
+      return [SELCLS,MODE,x.disabled]})()""")==['bekci','create',False]
+   assert ev("""(()=>{SELCLS='bekci';document.querySelector('#cName').value='Avci';
       document.querySelector('#cGo').onclick();return [MODE,document.querySelector('#cErr').textContent]})()""")==['create',('Çok yakında' if lang=='tr' else 'Coming soon')]
-   assert ev("startGame(newPlayer('avci','Avci'),true);MODE")=='create'
-   assert ev("""(()=>{const a=JSON.stringify({...newPlayer('avci','Archer',0),floor:12}),k=JSON.stringify(newPlayer('sovalye','Knight',0));
+   assert ev("startGame(newPlayer('bekci','Avci'),true);MODE")=='create'
+   got=ev("""(()=>{const a=JSON.stringify({...newPlayer('bekci','Archer',0),floor:12}),k=JSON.stringify(newPlayer('sovalye','Knight',0));
      localStorage.setItem(slotKey(0),a);localStorage.setItem(slotKey(1),k);setSlot(0);showTitle();showSlots();
-     return [SLOT,document.querySelector('[data-sl=p0]').disabled,document.querySelector('[data-sl=p1]').disabled,
-      localStorage.getItem(slotKey(0))===a,localStorage.getItem(slotKey(1))===k]})()""")==[1,True,False,True,True]
-   p.locator('[data-sl=p1]').evaluate('el=>el.click()')
+     return [SLOT,document.querySelector('[data-sl=s0]').disabled,document.querySelector('[data-sl=s1]').disabled,
+      localStorage.getItem(slotKey(0))===a,localStorage.getItem(slotKey(1))===k]})()""");print(got);assert got==[1,True,False,True,True]
+   p.locator('[data-sl=s1]').evaluate('el=>el.click()');p.locator('[data-sl=p1]').evaluate('el=>el.click()')
    assert ev("[MODE,P.cls]")==['play','sovalye']
    ev("SHIP176.pass=1;setSlot(2);showCreate();true")
    p.locator('[data-cls=cadi]').evaluate('el=>el.onclick({detail:1})')
@@ -51,6 +51,6 @@ with sync_playwright() as w:
    assert ev("save();loadSave().cls")== 'cadi'
    ev("showTitle();document.querySelector('#bCont').click();true")
    assert ev("[MODE,P.cls]")==['play','cadi']
-  print(browser,lang,'eight visible, two playable, both save paths guarded',flush=True)
+  print(browser,lang,'eight visible, four playable, both save paths guarded',flush=True)
   c.close()
  b.close()
