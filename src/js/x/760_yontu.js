@@ -29,7 +29,7 @@ const YONTU760=(()=>{
   yuz(nu,nt,F,{sar=0,uk=1,vk=1,W,ters=0}={}){const R=[];for(let j=0;j<=nt;j++){const r=[];for(let i=0;i<=nu;i++){if(sar&&i===nu){/* uv dikişi yok: karo aynalı */r.push(r[0]);continue;}const q=F(i/nu,j/nt,i,j);r.push(this.v(q[0],q[1],q[2],i/nu*uk*(sar?2:1),j/nt*vk,q[3]||0,q[4]==null?1:q[4],W?W(q,i/nu,j/nt):q[5]));}R.push(r);}
    for(let j=0;j<nt;j++)for(let i=0;i<nu;i++){const a=R[j][i],b=R[j][i+1],c=R[j+1][i],d=R[j+1][i+1];if(ters){this.f(a,b,c);this.f(b,d,c);}else{this.f(a,c,b);this.f(b,c,d);}}return R;}
   /* noktalar boyunca boru. r: sayı | dizi | t=>r|[rx,rz]; o.bk: nokta başına ağırlık listesi */
-  boru(P,r,o={}){const n=Math.max(3,Math.round((o.n||6)*(this.q<1&&(o.n||6)>5?.75:1))),sg=Math.max(1,Math.round((o.s||(P.length-1)*2)*(this.q<1?.7:1))),L=P.length-1;
+  boru(P,r,o={}){const n=Math.max(3,Math.round((o.n||6)*(this.q<1?(o.n||6)>5?.7:.8:1))),sg=Math.max(1,Math.round((o.s||(P.length-1)*2)*(this.q<1?.55:1))),L=P.length-1;
    const at=t=>{const f=cl(t,0,1)*L,i=Math.min(L-1,Math.floor(f)),k=f-i,p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(L,i+2)],h=a=>.5*(2*p1[a]+(p2[a]-p0[a])*k+(2*p0[a]-5*p1[a]+4*p2[a]-p3[a])*k*k+(3*p1[a]-p0[a]-3*p2[a]+p3[a])*k*k*k);return[h(0),h(1),h(2)];};
    const rr=t=>{let a;if(typeof r==='function')a=r(t);else if(Array.isArray(r)){const f=t*(r.length-1),i=Math.min(r.length-2,Math.floor(f));const A=r[i],B=r[i+1]??A;a=r.length<2?A:Array.isArray(A)?[mix(A[0],B[0],f-i),mix(A[1],B[1],f-i)]:mix(A,B,f-i);}else a=r;return Array.isArray(a)?a:[a,a];};
    let N=null,pr=null;const rows=[],nz=o.puruz||0,sd=o.sd||this.R()*50;
@@ -121,7 +121,7 @@ const YONTU760=(()=>{
  let DOKU=null;function doku(){if(DOKU)return DOKU;const c=document.createElement('canvas');c.width=c.height=4;const x=c.getContext('2d');x.fillStyle='#b6b6b6';x.fillRect(0,0,4,4);DOKU=new THREE.Texture(c);DOKU.encoding=THREE.sRGBEncoding;DOKU.anisotropy=2;DOKU.needsUpdate=true;
   const im=new Image();im.onload=()=>{DOKU.image=im;DOKU.needsUpdate=true;};im.src='assets/tex/portre760.webp';return DOKU;}
  /* ton: x ışık tavanı, y koyu bölge eğrisi, z doygunluk, w ışıma gücü. Portreler koyu ve karşıtlıklı; sis ve renk derecesi soldurur, burada geri alınır */
- const U760={value:new THREE.Vector4(.235,1.12,1.08,2)};
+ const U760={value:new THREE.Vector4(.225,1.15,1.12,3)};
  function kanca760(s){s.uniforms.uT760=U760;s.vertexShader='attribute float aG;varying float vG760;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG760=aG;');
   s.fragmentShader='uniform vec4 uT760;varying float vG760;\n'+s.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nfloat m760=clamp(-vG760,0.,1.);metalnessFactor=m760*.62;roughnessFactor=mix(roughnessFactor,.40,m760);').replace('#include <output_fragment>','{float L7=dot(outgoingLight,vec3(.3,.59,.11));if(dot(emissive,vec3(1.))<.05){float K7=L7<uT760.x?uT760.x*pow(max(L7,1e-4)/uT760.x,uT760.y):uT760.x+(L7-uT760.x)*.32;outgoingLight=max(vec3(0.),mix(vec3(L7),outgoingLight,uT760.z))*(K7/max(L7,1e-4));}if(vG760>.05)outgoingLight=max(outgoingLight,diffuseColor.rgb*uT760.w*min(1.15,.45+.28*vG760));}\n#include <output_fragment>');}
  const ANA={};function malzeme(tul){const k=tul?1:0;if(!ANA[k]){const m=ANA[k]=new THREE.MeshStandardMaterial({color:0xffffff,map:doku(),vertexColors:true,roughness:.9,metalness:0,side:THREE.DoubleSide,transparent:!!tul,opacity:1,depthWrite:true,alphaTest:tul?.04:0});m.onBeforeCompile=kanca760;m.customProgramCacheKey=()=>'yontu760';}

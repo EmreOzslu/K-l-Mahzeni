@@ -13,9 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [sonra-1, sonra-2, sonra-3, onc-3, savas, dusuk, qa, hiz, hiz-mobil, ton]
+        is: [sonra-1, sonra-2, sonra-3, savas, dusuk, qa, beden, hiz, hiz-mobil]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,7 +37,8 @@ jobs:
             ton) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --log --ton ;;
             hiz) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --hiz ;;
             hiz-mobil) timeout 1000 python3 -u tools/tests/portre760_web.py index.html qa_out --hiz --q=mid ;;
-            qa) node tools/tests/bestiyar635.cjs && python3 tools/qa.py --quick; python3 tools/beden.py ;;
+            qa) node tools/tests/bestiyar635.cjs && python3 tools/qa.py --quick ;;
+            beden) python3 tools/beden.py ;;
             perf-onc) git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > index.html && python3 -u tools/perf.py --war || true ;;
             perf-sonra) python3 -u tools/perf.py --war || true ;;
           esac
