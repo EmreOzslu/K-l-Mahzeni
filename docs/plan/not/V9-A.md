@@ -23,3 +23,10 @@
 - B oturumuna: `ad712.py` kart kapanmadan vuruyor (297 kart açıkken hasarı keser), hıza göre kırmızı/yeşil oynar; `kat()` kartın kapanmasını beklemeli. "bahçe" satırı main'de de 3'te 1 kırmızı (kese yeri rastgele).
 - Dosyalar: 674, 08_events, 149, 673, 63_innov, 684 css, `tools/tests/dalga3.py`, `panel684.py`.
 - Yayın düzeltmesi: 711'deki dördüncü `P.noMana` satırı web paketleyicisini durduruyordu (`c00b2bcb` ve `d9fa1252` web yayını kırmızı). `action-cues.mjs` beklentisi 4 oldu. Göndermeden önce `ops/cloudflare/assemble.mjs` yerelde çalıştırılmalı.
+
+## 4. dalga (2026-12-22): kalanlar
+- A27 bitti: gömülü 20 arayüz/efekt resmi `assets/ui/gomulu/<özet>.webp` (build.py `externalize_images`; yayın listelerine eklendi). Web paketinde yorum ve boşluk ayıklanır (`assemble.mjs` `compact`, esbuild yalnız whitespace; isimler korunur çünkü oyun global adlarla `eval` yapıyor). İndirilen metin gzip ~3,15 → ~2,8 MB. esbuild yoksa ayıklanmamış sürüm çıkar.
+- A30 bitti: `10_main.js` kilitli olduğundan `685_akis.js` içinde; adım fonksiyonları yüklemeden sonra sarılır. `V9-A30.patch` artık gereksiz, ikisi birlikte uygulanmasın.
+- Hata: yanarak ölen oyuncuda "İkinci Nefes" kilitleniyordu (yanma her karede playerDie çağırıyor, `hitstop` yenileniyor, `updatePlayer` erken çıktığı için hayalet sayacı işlemiyordu). 63_innov ve 85_feel düzeltildi; test `onar685.py` son satırlar.
+- A28 bekliyor: 297 hâlâ DOT-JACK-FRAME-IMPACT kilidinde. Bekleme kapalı kapsamda, dışarıdan değiştirilmedi. Yama hazır, denenmedi.
+- 2. kat (713 elle kurulmuş) kare süresi öncekiyle aynı: 882/874 ve 878/881 ms, ~200 çizim. Cihazda ölçülmedi.

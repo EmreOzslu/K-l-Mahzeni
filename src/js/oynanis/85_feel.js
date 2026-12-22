@@ -56,7 +56,7 @@ XTICK.push(dt=>{if(!P||!P.ail)return;const o=$('#oH');if(!o)return;const dot=P.a
 /* oyuncu irkilmesi: yalnız üst gövde, animRig sonrasında */
 function playerFlinch10(dt){if(!P||!P.rig||!(P.flin10>0))return;P.flin10-=dt;const k=Math.max(0,P.flin10/.12),B=P.rig.body;if(!B)return;const yr=P.rig.yaw?P.rig.yaw.rotation.y:0;const lx=P.flinDx10||0,lz=P.flinDz10||0,l=Math.hypot(lx,lz)||1;const fw=(Math.sin(yr)*lx+Math.cos(yr)*lz)/l;B.rotation.x+=-.22*k*fw;}
 /* ölüm: kısa ağır çekim */
-{const _pd=playerDie;playerDie=function(){if(!(Z&&Z.pvp)){try{hitstop(.3);flashFx(P.x,1,P.z,0x601010,3,.35);}catch(e){}}return _pd.apply(this,arguments);};}
+{const _pd=playerDie;playerDie=function(){if(!(Z&&Z.pvp)&&!GHZ5){try{hitstop(.3);flashFx(P.x,1,P.z,0x601010,3,.35);}catch(e){}}return _pd.apply(this,arguments);};}
 {const _rn=render;render=function(){try{const now=performance.now(),dt=Math.min(.05,(now-(FEEL10.rl||now))/1000);FEEL10.rl=now;if(typeof MODE==='undefined'||MODE==='play'){feelFrame10(dt);playerFlinch10(dt);}}catch(e){}return _rn.apply(this,arguments);};}
 /* boss barı hasar izi */
 XTICK.push(()=>{const h=$('#bbH');if(!h)return;let t=$('#bbT10');if(!t){t=document.createElement('i');t.id='bbT10';h.parentNode.insertBefore(t,h);}const w=h.style.width;if(w!==FEEL10.bw){const now=performance.now();if(parseFloat(w)<parseFloat(FEEL10.bw||'100')){clearTimeout(FEEL10.bwT);FEEL10.bwT=setTimeout(()=>{t.style.width=h.style.width;},280);}else t.style.width=w;FEEL10.bw=w;}});

@@ -26,5 +26,7 @@ with sync_playwright() as p:
     ev("window.__pt={get dead(){throw Error('BOZUK')},get boss(){return true},get x(){throw Error('BOZUK')}};Z.enemies.push(__pt);window.__h=__hz;window.__n=ONAR685.n['düşman'];1");pg.wait_for_function("()=>__ev(\"ONAR685.n['düşman']>__n+14\")",timeout=60000)
     d=J("[Z.enemies.includes(__pt),__hz-__h,Z.enemies.length]");ok('patron kaldırılmaz, kare sürer',d[0] and d[1]>10,d);ev("Z.enemies.splice(Z.enemies.indexOf(__pt),1);1")
     pg.wait_for_timeout(1500);a=ev("ONAR685.n['düşman']");pg.wait_for_timeout(1500);ok('bozuk gidince hata durur',ev("ONAR685.n['düşman']")==a and ev("ONAR685.ust['düşman']")==0,a)
+    ev("Z.sw=0;P.ifr=0;P.es=0;P.hp=1;P.ail.ign=30;P.ail.ignD=ST.maxHp;window.__t1=T;1");pg.wait_for_function("()=>__ev('!!GHZ5')",timeout=30000);g=ev("GHZ5.t");ev("P.ail.ign=30;P.ail.ignD=ST.maxHp;1")
+    pg.wait_for_function("g=>__ev('GHZ5?GHZ5.t:0')<g-.3",arg=g,timeout=30000);d=J("[GHZ5&&GHZ5.t,P.ail.ign,HS,P.dead,P.hp]");ok('yanarak ölünce hayalet işler, oyun donmaz',d[0]<g-.3 and d[1]<=0 and not d[3] and d[4]==1,[g]+d)
     ok('sayfa hatası yok',not js,js[:3]);b.close()
 print('SONUÇ:','temiz' if not bad else 'HATA '+', '.join(bad));sys.exit(bool(bad))
