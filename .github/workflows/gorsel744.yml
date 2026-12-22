@@ -1,34 +1,21 @@
 name: Görsel 744 kabul
 on:
-  workflow_dispatch:
+  push:
+    branches: [claude/gorsel-standart]
 permissions:
   contents: read
 jobs:
-  kabul:
-    strategy:
-      fail-fast: false
-      matrix:
-        is: [gelmeyen, ikon]
+  ses:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '20' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - name: Kurulum
-        run: |
-          pip install -q playwright pillow
-          python -m playwright install --with-deps chromium
-      - name: Dene
-        run: |
-          mkdir -p qa_out
-          case "${{ matrix.is }}" in
-            gelmeyen) node --test tools/tests/gorsel744.cjs && timeout 600 python3 -u tools/tests/gorsel744_web.py index.html qa_out ;;
-            ikon) timeout 700 python3 -u tools/tests/ikon679.py qa_out/ikon ;;
-          esac
-      - uses: actions/upload-artifact@v4
-        if: always()
-        continue-on-error: true
-        with: { name: 'gorsel744-${{ matrix.is }}', path: 'qa_out/', retention-days: 3 }
+      - run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium webkit
+      - run: |
+          cp index.html /tmp/yeni.html
+          git fetch -q --depth=1 origin 03bbfca585de188aa0e154fc122f3ce5ab31ee9c && git show FETCH_HEAD:index.html > /tmp/eski.html
+          timeout 500 python3 -u tools/tests/_ses_web_gecici.py
