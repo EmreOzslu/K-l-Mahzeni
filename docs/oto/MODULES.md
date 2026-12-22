@@ -734,7 +734,7 @@
 | `x/739_oto_oyuncu.js` | 739 · V9-B30 · Otomatik oyuncu. Zindanı kendi oynar: yol bulur, uyarıdan kaçar, beceri ve iksir kullanır, eşya kuşanır, çıkışa iner. | 12 |
 | `x/740_combat.js` | AshEngine · combat direction. Visual poses only, before equipment sampling. | 17 |
 | `x/744_gorsel_ikon.js` | 744 · Eşya resmi, tek karar yeri. Aynı eşya çanta, tezgah, yer bildirimi ve HUD'da aynı resmi alır. | 1 |
-| `x/750_cumbus.js` | 750 · Cümbüş 21 · çekirdek ve vuruş (Emre, 22 Ara: 21 öneri, "en güzel halde yap") | 9 |
+| `x/750_cumbus.js` | 750 · Cümbüş 21 · çekirdek ve vuruş (Emre, 22 Ara: 21 öneri, "en güzel halde yap") | 11 |
 | `x/751_cumbus_olum.js` | 751 · Cümbüş 21 · ölüm ve kalabalık | 12 |
 | `x/752_cumbus_patron.js` | 752 · Cümbüş 21 · patron, ganimet, uyarı ve çevre | 21 |
 | `x/753_cumbus_ses.js` | 753 · Cümbüş 21 · ses ve müzik | 11 |

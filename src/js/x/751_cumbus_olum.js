@@ -46,7 +46,7 @@ const OLM751=(()=>{
   if(typeof SES753!=='undefined')SES753.duvar();
   if(!C.fxOk())return;
   smoke(x,.8,z,mob()?5:10,[.3,.27,.23],.75,1.1,.7);
-  const n=LOW?3:mob()?5:9;for(let i=0;i<n;i++)vb(()=>spawnDebris(x,rr(.5,1.7),z,-nx*rr(1,4)+rr(-2,2),rr(1.5,5),-nz*rr(1,4)+rr(-2,2),'chunk',i%2?0x6f675c:0x4d473f));
+  const n=LOW?3:mob()?5:9;for(let i=0;i<n;i++)C.kirik(x,rr(.5,1.7),z,-nx*rr(1,4)+rr(-2,2),rr(1.5,5),-nz*rr(1,4)+rr(-2,2),i%2?0x6f675c:0x4d473f);
   vb(()=>impactDecal(TEX.crack,x-nx*.3,z-nz*.3,2.1,0xffffff,.9,18));
  }
 
@@ -132,11 +132,11 @@ const OLM751=(()=>{
   dmgNum(x,z,T16(AD[k][0],AD[k][1]),AD[k][2],false,2);C.dalga(x,z,5,.9);C.sars(.2);
   if(typeof SES753!=='undefined')SES753.birlesim(k);
   if(!C.fxOk())return;const n=LOW?5:mob()?9:16;
-  if(k==='parca'){for(let i=0;i<n;i++){const a=i*2.4;vb(()=>spawnDebris(x,rr(.4,1.5),z,Math.cos(a)*rr(3,8),rr(2,7),Math.sin(a)*rr(3,8),'ice'));}sparks(x,1,z,C_LIT,n,7,.45,.1,4);flashFx(x,1.1,z,0xbfe4ff,1.8,.22);ringFx(x,z,0xaee2ff,.4,R0,.4);for(let i=0;i<3;i++){const a=i*2.1+rnd()*2;boltFx([[x,1.2,z],[x+Math.cos(a)*R0*.8,.1,z+Math.sin(a)*R0*.8]],0xd0e4ff);}}
+  if(k==='parca'){for(let i=0;i<n;i++){const a=i*2.4;C.kirik(x,rr(.4,1.5),z,Math.cos(a)*rr(3,8),rr(2,7),Math.sin(a)*rr(3,8));}sparks(x,1,z,C_LIT,n,7,.45,.1,4);flashFx(x,1.1,z,0xbfe4ff,1.8,.22);ringFx(x,z,0xaee2ff,.4,R0,.4);for(let i=0;i<3;i++){const a=i*2.1+rnd()*2;boltFx([[x,1.2,z],[x+Math.cos(a)*R0*.8,.1,z+Math.sin(a)*R0*.8]],0xd0e4ff);}}
   else if(k==='buhar'){for(let i=0;i<n+4;i++){const a=rnd()*6.283,v=rr(.8,3);PN.emit(x,rr(.2,1),z,Math.cos(a)*v,rr(.6,2),Math.sin(a)*v,rr(.8,1.5),rr(.35,.6),[.82,.86,.88],-.4,1.6,2.4,.3);}ringFx(x,z,0xe8f4ff,.3,R0,.45);}
   else if(k==='yuk'){vb(()=>fireBurst(x,.7,z,1.6));sparks(x,1,z,C_LIT,n,8,.4,.1,3);flashFx(x,1.1,z,0xffb060,2,.24);ringFx(x,z,0xffa040,.4,R0,.4);}
   else{flashFx(x,1.1,z,0xffc0a0,1.3,.18);sparks(x,1.1,z,[[1,.7,.5],[.85,.85,1]],n,6,.4,.09,2);}
  }
  return{S,ekle,temizle,savur,birles,katliam,kur,sayi:()=>{let n=0;for(let i=0;i<canli;i++)if(ps[i]>.2)n++;return n;},yigin:i=>[px[i],pz[i],ps[i],pt[i]],mesh:()=>im};
 })();
-ON.add('floor',()=>{try{OLM751.kur();}catch(e){}},-90,'olm751f');/* gölgelendirici ilk ölümde değil kat yüklenirken derlenir */
+ON.add('floor',()=>{try{OLM751.kur();CMB750.kirikKur();}catch(e){}},-90,'olm751f');/* gölgelendirici ilk ölümde değil kat yüklenirken derlenir */

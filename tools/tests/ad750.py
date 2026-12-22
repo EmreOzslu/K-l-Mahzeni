@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 TABAN = '&c750=0&c751=0&c752=0&c753=0' if '--taban' in sys.argv else ''
 FOTO, B64 = '--foto' in sys.argv, os.environ.get('KM_B64')
 AG = ('GL Driver', 'WebSocket', 'net::', 'Failed to load', 'mqtt', 'firebase', 'ERR_', 'gsi', 'identity', 'decode', 'GPU stall')
-INIT = """{let s=77;Math.random=()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296};}
+INIT = """{let s=77;window.__tohum=v=>{s=v};Math.random=()=>{s=Math.imul(s,48271)>>>0;s^=s>>>15;return(s>>>0)/4294967296};}
 localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');localStorage.setItem('km_exp77','3');
 localStorage.setItem('km2set',JSON.stringify({q:'high',sound:true,k21cin:false,lang:'tr'}));
 {const n=performance.now.bind(performance);window.__vt=null;performance.now=()=>window.__vt==null?n():window.__vt;
@@ -159,10 +159,10 @@ adim(13);return L5.map(e=>[!!e.dead,!!e.ash,!!e.km751,!!e.gone])""")
         parca(4); L = {}
         for tur in range(2):
             for v in (0, 2):
-                await fn(f"SET.cumbus750={v};OLM751.temizle();adim(200);bos();P.x=orta[0];P.z=orta[1];tam();for(let i=0;i<40;i++)dusman(Math.sin(i*2.4)*(2+i%5),Math.cos(i*2.4)*(2+i%5));adim(30,tam);return 1")
+                await fn(f"SET.cumbus750={v};OLM751.temizle();bos();adim(200);bos();clearDebris();__tohum(41+{tur});P.x=orta[0];P.z=orta[1];tam();for(let i=0;i<40;i++)dusman(Math.sin(i*2.4)*(2+i%5),Math.cos(i*2.4)*(2+i%5));adim(30,tam);return 1")
                 t = time.time(); await fn("let k=0;const E=['fire','light','cold','phys'];adim(150,i=>{tam();if(i%5===0){const e=Z.enemies.find(e=>!e.dead);if(e){const el=E[k++%4],s=sil(el,k%3?0:100);s.pk[el]=e.hp*3+50;dealHit(e,s,1,{fx:P.x,fz:P.z});dusman(Math.sin(k)*4,Math.cos(k)*4)}}});return 1"); d = (time.time() - t) / 150 * 1000
-                c = await fn("const I=renderer.info,a=I.autoReset;I.autoReset=false;I.reset();render();const o=[I.render.calls,I.render.triangles];I.autoReset=a;return o")
-                L.setdefault(v, []).append((round(d, 2), c[0], c[1]))
+                c = await fn("for(const e of Z.enemies)if(!e.dead&&(e.x-P.x)**2+(e.z-P.z)**2>1e4)e.rig.root.visible=false;const I=renderer.info,a=I.autoReset;I.autoReset=false;I.reset();render();const o=[I.render.calls,I.render.triangles,DEB.length,Z.enemies.length];I.autoReset=a;return o")
+                L.setdefault(v, []).append((round(d, 2), c[0], c[1], f'kırık {c[2]} beden {c[3]}'))
         if AKTIF[0]:
             print('· yük (ms/kare, çağrı, üçgen) kapalı', L[0], 'açık', L[2])
             ort = lambda v, i: sum(x[i] for x in L[v]) / len(L[v])  # sahne her turda rastgele ±100 çağrı oynar: ortalamalar karşılaştırılır

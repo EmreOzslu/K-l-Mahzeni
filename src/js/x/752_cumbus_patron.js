@@ -35,7 +35,7 @@ const PTR752=(()=>{
  /* ---------- 13 · giriş, 14 · evre ---------- */
  function dokul(x,z,r,n){/* tavandan taş ve toz: yalnız görüntü */
   if(!C.fxOk())return;n=LOW?Math.ceil(n*.35):mob()?Math.ceil(n*.6):n;
-  for(let i=0;i<n;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*r,X=x+Math.cos(a)*d,Y=z+Math.sin(a)*d;after(rr(0,.9),()=>{vb(()=>spawnDebris(X,rr(4.5,6.5),Y,rr(-.6,.6),-2,rr(-.6,.6),'chunk',rnd()<.5?0x5d564d:0x3f3a34));if(rnd()<.5)smoke(X,.15,Y,2,[.26,.23,.2],.6,1,.5);});}
+  for(let i=0;i<n;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*r,X=x+Math.cos(a)*d,Y=z+Math.sin(a)*d;after(rr(0,.9),()=>{C.kirik(X,rr(4.5,6.5),Y,rr(-.6,.6),-2,rr(-.6,.6),rnd()<.5?0x5d564d:0x3f3a34);if(rnd()<.5)smoke(X,.15,Y,2,[.26,.23,.2],.6,1,.5);});}
  }
  function giris(b){S.at=6.5;const sc=b.d?.sc||1;catla(b.x,b.z,Math.min(7.5,3.8+sc*1.6),1,b.d?.el);
   after(.12,()=>{if(b.dead)return;C.sars(.35);C.dalga(b.x,b.z,14,1.2);dokul(b.x,b.z,6,14);if(typeof SES753!=='undefined')SES753.giris();});}
