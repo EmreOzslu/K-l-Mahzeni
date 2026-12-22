@@ -25,14 +25,14 @@
 | Dosya | Ne yapar | KB |
 |---|---|---:|
 | `06_world.js` | DÜNYA: bölge (newZone), ızgara çarpışması ve görüş, zindan üretimi (genDungeon), kasaba, karo çizimi (buildTiles), dekor, portal/sandık/sunak | 32 |
-| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 54 |
+| `07_combat.js` | SAVAŞ: mermiler, düşman doğuşu (spawnEnemy/spawnZone), düşman yapay zekâsı, patron kalıpları, durum etkileri, beceri kullanımı (useSkill), vuruş (dealHit) | 55 |
 | `07b_skills.js` | SKILL ARCHETYPES / ALLIES / GORE / MOUNTS | 24 |
 | `07c_mastery.js` | Ustalık hareketleri — level-gated "cool moves" that make 1→30 feel escalating | 7 |
 | `07d_extra.js` | combos · unique green effects · chapter boon cards · enemy variants · item variety | 21 |
 | `07e_vfx.js` | Kenney Particle Pack (CC0) sprite VFX | 1 |
 | `07f_ilah.js` | Level 100 → İlah I–IX | 3 |
 | `07g_mythic.js` | MİTİK EŞYALAR (rar 5) | 5 |
-| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 23 |
+| `08_events.js` | GANİMET VE OLAYLAR: yere düşen eşya/altın/küre, etiketler, toplama, sandık/sunak, lanetli ve yarık olayları, etkileşim | 24 |
 | `09_ui.js` | ARAYÜZ: mesajlar, afiş, hasar sayıları, paneller (çanta, beceriler, ayarlar…), envanter ızgarası | 53 |
 | `09a_hudimg.js` | GÖMÜLÜ GÖRSEL: HUD çerçeve ve küre görselleri (HUDIMG, base64 webp) | 192 |
 | `09b_hud.js` |  | 21 |
@@ -464,7 +464,7 @@
 | `x/270_patron_hamle_silueti.js` | Boss tell artwork. Attack ownership, telegraphs, movement and damage remain | 3 |
 | `x/273_esya_imzasi.js` | 273 · Eşsiz silahların oynanış imzaları. Öz, ruh, görünüm ve aynı tabandaki | 3 |
 | `x/274_kul_sapagi.js` | 274 · İlk mahzende külün rüzgârı, var olan isteğe bağlı bir çatlak duvarı işaretler. | 2 |
-| `x/297_yukleme.js` | 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz. | 11 |
+| `x/297_yukleme.js` | 297 · Solo bölge geçişi: sahneyi kart altında kur, ısıt ve çiz. | 12 |
 | `x/300_ref_cekirdek.js` | REF800 · Edit authored posture accents only. Native contact, action clock, | 0 |
 | `x/301_ref_sovalye.js` | 301 · Kül Şövalyesi: on özgün vuruş aksanı. Aktör kökü, kılıç/avuçlar, | 5 |
 | `x/302_ref_bekci.js` | Zincir Bekçisi · Orta nokta gürzün; ağırlık hazırlık ve toparlanışta okunur. | 1 |
@@ -728,3 +728,6 @@
 | `x/737_mahzenin_sesi.js` | 737 · V9-B27 · Mahzenin sesi. | 7 |
 | `x/738_ses_ve_dil.js` | 738 · V9-B28 · Ana hikâyenin sesi ve eksik çeviriler. | 463 |
 | `x/739_oto_oyuncu.js` | 739 · V9-B30 · Otomatik oyuncu. Zindanı kendi oynar: yol bulur, uyarıdan kaçar, beceri ve iksir kullanır, eşya kuşanır, çıkışa iner. | 12 |
+| `x/740_combat.js` | AshEngine · combat direction. Visual poses only, before equipment sampling. | 17 |
+| `x/754_akici_yukleme.js` | 754 · Yükleme ekranı gerçek hazırlık yapar (Emre, 22 Ara: "boş bir yükleme ekranı değil, oyunu akıcı hale getirmenin yolu"). | 15 |
+| `x/755_yukleme_metni.js` | 755 · Yükleme ekranının sözleri: nasıl oynanır, dövüş, düşman, eşya, Ostrel. 754'ın hazırlığı sürerken döner; dokununca sıradaki gelir. | 18 |

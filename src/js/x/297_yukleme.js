@@ -9,7 +9,8 @@ const LOADCARD297=(()=>{
   ['Kül Şövalyesi yakın dövüşte, Fırtına Cadısı menzilde güçlü. İlk mahzende ikisinin de ritmini dene.','The Ash Knight excels up close; the Storm Witch at range. Try both styles in the first crypt.']
  ];
  const enActs=['Ash Crypt','Muffled Catacombs','Pale Forest','Crimson Foundry','Bone Cathedral'];
- let card,job=null,resumeFrame=false,prep=null;/* prep: 754'ın gerçek hazırlığı {isle(q,canli)→Promise, metin(q), dokun(), bitti()} */
+ let card,job=null,resumeFrame=false;
+ let prep=null;/* prep: 754'ın gerçek hazırlığı {isle(q,canli)→Promise, metin(q), dokun(), bitti()} */
  const text=(x)=>Array.isArray(x)?T16(x[0]||'',x[1]||x[0]||''):'';
  function register(id,data){
   if(!/^(town|dungeon|(?:act|boss|floor)-\d+)$/.test(id)||!data||typeof data!=='object')return false;
@@ -39,8 +40,8 @@ const LOADCARD297=(()=>{
   credit.textContent=text(m.credit);credit.hidden=!credit.textContent;
   status.lastElementChild.textContent=q.start?T16('Kül Kalesi hazırlanıyor…','Preparing Ash Keep…'):T16('Bölge hazırlanıyor…','Preparing the area…');
   n.style.setProperty('--start-progress297','0%');
-  n.style.removeProperty('--load-art297');
   if(prep)prep.metin(q,d,n);
+  n.style.removeProperty('--load-art297');
   if(!m.art)return;
   // Only one destination image, and never leave the player waiting for it.
   const image=new Image();image.decoding='async';image.fetchPriority='low';
@@ -102,6 +103,10 @@ const LOADCARD297=(()=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
    if(job!==q||ticket!==q.ticket||!visible())return;
    if(GFX69.lost){retire(q,false);return;}
+   if(prep&&!q.cut&&!q.hazir){/* gerçek hazırlık (754); bitince aynı akış ilk örtülü kareyle sürer */
+    const son=e=>{if(e)console.warn('Zone prepare',e);if(job===q&&ticket===q.ticket){q.hazir=true;finish(q);}};
+    prep.isle(q,()=>job===q&&ticket===q.ticket&&visible()&&!GFX69.lost).then(()=>son(),son);return;
+   }
    try{if(MODE==='play'||MODE==='ship176')render();}
    catch(e){
     q.drawRetry043=(q.drawRetry043||0)+1;
@@ -114,9 +119,7 @@ const LOADCARD297=(()=>{
     }
     return;
    }
-   const son=()=>{if(job!==q||ticket!==q.ticket)return;q.ready=true;status(q,'Bölge hazır','Area ready');waitVisible(q,ticket);};
-   if(prep&&!q.cut)prep.isle(q,()=>job===q&&ticket===q.ticket&&visible()&&!GFX69.lost).then(son,e=>{console.warn('Zone prepare',e);son();});
-   else son();
+   q.ready=true;status(q,'Bölge hazır','Area ready');waitVisible(q,ticket);
   })));
  }
  function schedule(q){

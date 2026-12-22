@@ -62,7 +62,7 @@ XTICK.push(()=>{if(!P||MODE!=='play'||typeof dayKey!=='function')return;const to
  if(!DLY76.done){DLY76.done=1;try{if(localStorage.getItem(DLY76.k())===today){P.daily=P.daily||{last:'',st:0};if(P.daily.last!==today)P.daily.last=today;}}catch(e){}}
  if(P.daily&&P.daily.last===today&&DLY76.saved!==today){DLY76.saved=today;try{if(localStorage.getItem(DLY76.k())!==today){localStorage.setItem(DLY76.k(),today);save();}}catch(e){}}});
 /* ---------- 6) ekonomi ritmi ---------- */
-function pace76(){try{if(!Z||Z.kind!=='dungeon'||!Z.floor)return 1;return Z.floor%5===0?1.2:.8;}catch(e){return 1;}}
+function pace76(){try{if(!Z||Z.kind!=='dungeon'||!Z.floor)return 1;return Z.floor%5===0?1.2:.95;/* denge-15 · 13: önce .8 (ortalama ×0,88) */}catch(e){return 1;}}
 {const _gx=gainXp;gainXp=function(n){if(typeof n==='number'&&n>0)n=Math.max(1,Math.round(n*pace76()));return _gx.call(this,n);};}
 const DROP76={on:0,boss:0,rar:0};
 {const _dl=dropLoot;dropLoot=function(x,z,rar,boss){DROP76.on=1;DROP76.boss=!!boss;DROP76.rar=rar||0;try{return _dl.apply(this,arguments);}finally{DROP76.on=0;}};}

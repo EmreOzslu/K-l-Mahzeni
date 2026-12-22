@@ -6,3 +6,4 @@ Dosyalar: `src/js/x/754_akici_yukleme.js`, `755_yukleme_metni.js` (+ css), bağl
 - 55 kısa bilgi: nasıl oynanır, dövüş, düşman, kat yasası, eşya, Ostrel. O katta bulunan düşmanlar öne gelir, okunmamış olan önce çıkar, dokununca sıradaki gelir. Kural değişirse 755 de değişir.
 - Kart süresi: kat en az 2,2 sn, oyuna giriş en az 4,2 sn; iş uzarsa bekler (üst sınır 60 sn).
 - Kalan: cihazda ölçülmedi. Patron katında patron inerken 9 program daha derleniyor. Çok oyunculuda kart yok, eski ısınma sürer. Sayfanın ilk açılışındaki (menüden önceki) yük değişmedi.
+- Yayın yaması (`patch-game.mjs`, `loading-art.mjs`, `loading-first-frame.mjs`) 297'deki satırları çıpa sayar; 754 bu yüzden `HAZIR297` üzerinden bağlanır. 297'ye dokunan herkes yamayı da denesin.

@@ -92,7 +92,7 @@ body.smp26 #createO .cl{overflow:hidden}body.smp26 #createO .cl{padding-top:8px!
    Bilinçli yollar etkilenmez: mitik parça ile üretim, görev/sezon/sefer ödülleri çantaya doğrudan girer (dropItem'dan geçmez). */
 function lv26(){return P?P.lvl||1:1;}
 function eco26(){const l=lv26();return l<=30?.6:Math.min(1,.6+.4*(l-30)/40);}
-function gold26(){const l=lv26();return l<=30?.7:Math.min(1,.7+.3*(l-30)/40);}
+function gold26(){const l=lv26();return l<=50?.7:Math.min(1,.7+.3*(l-50)/20);}/* denge-15 · 12: önce Sv 30'dan sonra artıyordu */
 function myKeep26(){const l=lv26();return l<30?.25:Math.min(.5,.25+.25*(l-30)/30);}
 {const _dl=dropLoot;dropLoot=function(x,z,rar,boss){if(!boss){const k=rar===2?Math.min(1,eco26()+.2):eco26();if(Math.random()>k)return;}return _dl.apply(this,arguments);};}
 {const _dg=dropGold;dropGold=function(n,x,z){return _dg.call(this,Math.max(1,Math.round(n*gold26())),x,z);};}

@@ -54,6 +54,9 @@ const AKICI754=(()=>{
  /* bölge değişince oyun döngüsünde malzemeleri yeniden işaretleyen taramalar (671 görsel, 680 dekor): işaret değişince program da değişir, o yüzden derlemeden önce */
  function tara(){const z=Z;try{if(on671()){G671.z=z;G671.scan=0;G671.t=.4;G671.win=null;ton671(z);alan671(z);tara671(z);bosluk671(z);for(const e of z.enemies)if(!e.g671&&!e.dead&&e.rig)dusman671(e);tara671(z);}}catch(e){S.hata=String(e);}
   try{if(DIYAR680.S.z!==z&&DIYAR680.kur){DIYAR680.S.z=z;DIYAR680.S.t=-1;DIYAR680.kur(z);}}catch(e){S.hata=String(e);}}
+ /* örtülü tıklar: bu sırada çıkan bildirimler kartın arkasında kaybolmasın, perde kalkınca gösterilir */
+ const SOZ=[];
+ function tik(dt){const b=banner,m=msg;banner=function(){SOZ.push([1,arguments]);};msg=function(){SOZ.push([0,arguments]);};try{for(const f of XTICK)try{f(dt);}catch(e){}}finally{banner=b;msg=m;}}
  const yaz=(p,m)=>{S.pct=Math.max(S.pct,Math.round(p));if(m)S.yazi=m;if(S.goster)S.goster(S.pct,S.yazi);};
  const say=(ad,t0)=>S.asama.push([ad,Math.round(simdi()-t0)]);
  async function dilim(n,is,canli,p0,p1){/* is(i): tek parça; kare başına ~14 ms */let i=0;while(i<n&&canli()){const t=simdi();do{is(i++);}while(i<n&&simdi()-t<14);yaz(p0+(p1-p0)*i/n);await kare();}}
@@ -87,7 +90,7 @@ const AKICI754=(()=>{
   /* 4 dekor birleştirme, dokular */
   t=simdi();yaz(67,T('Duvarlar isleniyor','Dressing the walls'));if(S.kat){dec17(Z);await kare();}
   /* bölge girişinde döngünün ilk yarım saniyesinde kurulanlar (toplu çizim 71, kalabalık 594, kapı ışığı 76, hava 678, gölge 680): kart altında kurulsun. Düşman ve oyuncu ilerlemez, hasar kapalıdır. */
-  {const x=P.x,y=P.z,h=P.hp;for(const dt of [.05,.25,.25]){for(const f of XTICK)try{f(dt);}catch(e){}await kare();if(!canli()||Z!==z)return;}P.x=x;P.z=y;P.hp=Math.max(P.hp,h);}
+  {const x=P.x,y=P.z,h=P.hp;for(const dt of [.05,.25,.25]){tik(dt);await kare();if(!canli()||Z!==z)return;}P.x=x;P.z=y;P.hp=Math.max(P.hp,h);}
   topla=prova();
   try{
    {const L=dokular();await dilim(L.length,i=>{try{renderer.initTexture(L[i]);}catch(e){}},canli,67,82);S.sayi+=L.length;}
@@ -115,7 +118,7 @@ const AKICI754=(()=>{
   const _se=spawnEnemy;spawnEnemy=function(){dogum++;let e;try{e=_se.apply(this,arguments);}finally{dogum--;}if(!dogum&&e&&e.rig&&!S.on&&MODE==='play'&&S.sicak.get(Z))warmRig17(e.rig);return e;};
   XTICK.push(()=>{if(S.kuy.length&&!S.on)try{birIs();S.kare++;}catch(e){S.hata=String(e);}});
   HAZIR297.kur({isle,metin:(q,d,n)=>{S.on=1;S.pct=0;try{METIN755.ac(q,d,n);}catch(e){console.warn('754 metin',e);}},dokun:()=>{try{METIN755.sonraki();}catch(e){}},
-   bitti:q=>{S.on=0;if(q&&q.start&&q.cut&&!(typeof LOW!=='undefined'&&LOW)){/* yeni oyun: açılış sahnesi oynarken mahzenin modelleri sırayla iner */const L=listeOku().slice();(function in_(){const ad=L.shift();if(!ad)return;const g=()=>setTimeout(in_,150);loadGLB(ad).then(g,g);})();}if(MODE==='play'&&Z&&!S.sicak.get(Z))requestAnimationFrame(warm17);try{METIN755.kapa();}catch(e){}FGOV.grace=Math.max(FGOV.grace,simdi()+2500);}});
+   bitti:q=>{S.on=0;for(const [b,a] of SOZ.splice(0))try{(b?banner:msg).apply(null,a);}catch(e){}if(q&&q.start&&q.cut&&!(typeof LOW!=='undefined'&&LOW)){/* yeni oyun: açılış sahnesi oynarken mahzenin modelleri sırayla iner */const L=listeOku().slice();(function in_(){const ad=L.shift();if(!ad)return;const g=()=>setTimeout(in_,150);loadGLB(ad).then(g,g);})();}if(MODE==='play'&&Z&&!S.sicak.get(Z))requestAnimationFrame(warm17);try{METIN755.kapa();}catch(e){}FGOV.grace=Math.max(FGOV.grace,simdi()+2500);}});
  }
  return {S,AK,bekleyen,artim,dokular};
 })();

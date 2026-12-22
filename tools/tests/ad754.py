@@ -19,6 +19,8 @@ async def f(t):
         t.ok(len(a[1])>=3 and all(len(x)>30 and '{' not in x and 'undefined' not in x for x in a[1]),f'dokununca bilgi değişir ({len(a[1])})')
         t.ok(a[2]==sorted(a[2]) and len(a[2])>4,f'ilerleme gerçek ve geri gitmez {a[2][:14]}')
         t.ok(a[4]['p']>0 and b['p']<=4 and b['d']<4e5,f"iş kartın altında: kart {a[4]['p']} program / {a[4]['d']/1e6:.1f} MP, sonraki 5 sn {b['p']} program / {b['d']/1e6:.2f} MP")
+    d=await t.ev("(()=>{const a=Z.enemies.filter(e=>!(e.hp<=e.max)||e.dead).length;return [a,Z.enemies.length,PROJ.length,NET.cosm]})()")
+    t.ok(d[0]==0 and not d[3],f'prova düşmana ve kayda dokunmaz {d}')
     r=await t.ev("(()=>{const M=METIN755,k=M.L.map(x=>x[0]);const kotu=M.L.filter(x=>x.length!==7||x.slice(3).some(y=>!y||/—|…/.test(y))||x[5].length>185||x[6].length>205).map(x=>x[0]);return [k.length,new Set(k).size,kotu]})()")
     t.ok(r[0]==r[1] and r[0]>45 and not r[2],f'{r[0]} bilgi, tekrar ve biçim hatası yok {r[2]}')
 import sys

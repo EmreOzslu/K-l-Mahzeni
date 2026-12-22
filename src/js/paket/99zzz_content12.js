@@ -23,7 +23,7 @@ setInterval(()=>{try{if(typeof MU6==='undefined'||!MU6.d||!AU.ctx)return;let r=1
 /* ---- beceri gücü tablosu ---- */
 {const _cx=XP.codex;_cx.tabs.push(['sk12','Beceri gücü']);const _h=_cx.html;_cx.html=function(){if((PTAB||'c')!=='sk12')return _h.apply(this,arguments);
  const L=[];for(const k of(CLASSES[P.cls].sk||[])){const sk=SKILLS[k];if(!sk)continue;let s;try{s=skillInst(k);}catch(e){continue;}let h=0;for(const el of ELS)h+=s.pk[el]||0;
-  const cr=Math.min(1,(s.crit||0)/100),hit=h*(1+cr*((ST.critM||1.5)-1));const per=s.atk?1/(1.45*s.rate):1/(s.rate||1);const cyc=Math.max(per,(sk.cd||0)*(s.cdM||1)*(1-(ST.cdr||0)/100));
+  const cr=Math.min(1,(s.crit||0)/100),hit=h*(1+cr*((ST.critM||1.5)-1));const per=s.atk?1/(1.6*s.rate):1/(s.rate||1);const cyc=Math.max(per,(sk.cd||0)*(s.cdM||1)*(1-(ST.cdr||0)/100));
   const area=/area|aoe/.test((sk.tags||[]).join(','))||['arc','circle','cone','ground','line'].includes(sk.a);L.push({n:sk.n,lv:sk.lvl||1,hit,dps:hit/cyc,cost:s.cost||0,area,own:P.load.includes(k)});}
  L.sort((a,b)=>b.dps-a.dps);const mx=L.length?L[0].dps:1;
  return`<div class="cdx10"><h3>Beceri gücü (mevcut donanım ve pasiflerle)</h3><p>Vuruş/sn = vuruş × kritik ortalaması ÷ max(saldırı süresi, bekleme). Alan becerileri kalabalıkta kat kat artar. Takılı olanlar ●.</p>

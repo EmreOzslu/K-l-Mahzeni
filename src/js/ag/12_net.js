@@ -3,7 +3,7 @@
 /* daha çok STUN → farklı ağlarda P2P (düşük ping) kurulma şansı artar; TURN yok, simetrik NAT'ta röle kullanılır */
 const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302']},{urls:['stun:stun.cloudflare.com:3478']},{urls:['stun:global.stun.twilio.com:3478']}];
 function partyN(){if(!NET.on)return 1;let n=1;for(const k in NET.remote)if(NET.remote[k].alive)n++;return Math.min(4,n);}
-function partyMul(){return[1,1,1.5,1.75,2][partyN()];}
+function partyMul(){return[1,1,1.8,2.5,3.1][partyN()];}/* denge-15 · 15: önce 1,5 / 1,75 / 2 */
 function zoneKey(z){z=z||Z;return!z?'':z.kind==='dungeon'?'f'+z.floor+':'+(z.seed||0):z.kind==='town'?'town':'x'+z.id;}
 /* seeded RNG for identical floors on every client */
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
