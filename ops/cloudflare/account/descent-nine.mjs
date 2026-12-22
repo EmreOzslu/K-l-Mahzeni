@@ -113,11 +113,72 @@ export function nineStick(l,dz,curve){
  const v=Math.min(1,(l-dz)/(1-dz));
  return .16+.84*(curve?v**1.35:v)*Math.min(1,v*5+.35);
 }
+// Retarget the existing captured animation bank. Normalize int16 quantization
+// once at decode, then keep neighbouring keyframes in the same hemisphere.
+export function descentDecode(raw,offset,n,m){
+ const step=m*4,len=step*n;
+ if(!Number.isInteger(offset)||offset<0||n<2||m<1||offset+len>raw.length)throw Error('motion bank bounds');
+ const f=new Float32Array(len);
+ for(let i=0;i<len;i+=4){
+  const j=offset+i,x=raw[j],y=raw[j+1],z=raw[j+2],w=raw[j+3],l=Math.sqrt(x*x+y*y+z*z+w*w);
+  if(!l){f[i+3]=1;continue;}
+  const b=i-step,k=b>=0&&x*f[b]+y*f[b+1]+z*f[b+2]+w*f[b+3]<0?-1/l:1/l;
+  f[i]=x*k;f[i+1]=y*k;f[i+2]=z*k;f[i+3]=w*k;
+ }
+ return f;
+}
+// Preserve contact timing. Only blend a direct interruption on the same rig,
+// in the same zone, for at most 65 ms before the next impact.
+export function descentBlend(K,B,stamp,zone,time,u,duration){
+ let state=K.nineBlend;
+ if(!state||state.bones!==B){
+  state=K.nineBlend={bones:B,stamp,zone,time,previous:B.map(b=>b.quaternion.clone()),from:B.map(b=>b.quaternion.clone()),mix:false};
+ }
+ if(state.stamp!==stamp){
+  state.mix=state.zone===zone&&time>=state.time&&time-state.time<.075;
+  if(state.mix)for(let j=0;j<B.length;j++)state.from[j].copy(state.previous[j]);
+  state.stamp=stamp;
+ }
+ const t=Math.min(1,Math.max(0,u*duration/Math.min(.065,duration*.16)));
+ if(t>=1||time<state.time||time-state.time>.09||state.zone!==zone)state.mix=false;
+ const weight=state.mix?1-t*t*(3-2*t):0;
+ for(let j=0;j<B.length;j++){
+  const q=B[j].quaternion;
+  if(weight)q.slerp(state.from[j],weight);
+  state.previous[j].copy(q);
+ }
+ state.time=time;state.zone=zone;
+}
+export function descentRadius(width,height){
+ const side=Math.min(width,height);
+ return Number.isFinite(side)&&side>0?Math.max(38,Math.min(52,Math.round(side*.117))):52;
+}
+export function descentReplay(peer,seq){
+ const hi=peer.hit||0;
+ if(seq>hi){
+  const step=seq-hi;
+  peer.mask=step>=32?1:((peer.mask||0)<<step)|1;
+  peer.hit=seq;return true;
+ }
+ const age=hi-seq;
+ if(age>=32||peer.mask&(1<<age))return false;
+ peer.mask|=1<<age;return true;
+}
+export function descentSync(z,m){
+ if(!z||z.kind!=='dungeon'||!Number.isSafeInteger(m.nine)||m.nine<1)return;
+ // Older clients have no exit flag. Never award items or checkpoints here.
+ if(typeof m.gate==='boolean'&&z.exitIt&&!z.exitIt.used&&!!z.exitIt.hidden===m.gate){
+  z.exitIt.hidden=!m.gate;
+  if(z.exitIt.g)z.exitIt.g.visible=m.gate;
+  if(z.seal)z.seal.visible=!m.gate;
+ }
+}
 export function nineFresh(peer,z,kind,n){
  if(n==null)return true; // older clients
  if(!Number.isSafeInteger(n)||n<1)return false;
  let state=peer.nineSeq;
  if(!state||state.z!==z.id)state=peer.nineSeq={z:z.id};
+ if(kind==='hit')return descentReplay(state,n);
  const prev=state[kind]||0;
  if(n<=prev)return false;
  state[kind]=n;return true;
@@ -183,7 +244,9 @@ export function nineInstall(){
  addEventListener('blur',release);
  addEventListener('pagehide',release);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
- addEventListener('lostpointercapture',e=>{if(INP.joy?.id===e.pointerId)endP(e);});
+ // The native #touch owner handles lost capture (including recapture).
+ // A stale bubbled event must never cancel the next finger.
+
  return key=>{
   const row=routes[P?.cls];
   if(!row||NET.on||!P.load.includes(row[0]))return '';
@@ -203,10 +266,17 @@ export function patchDescentNine(s){
  }
  const start='function genDungeon(z){';
  edit(start,'const descentThemes='+JSON.stringify(descentThemes)+';\n'+
- [nineSolo,nineShape,nineCarve,nineSound,nineCheckpoint,nineMonument,nineVault,nineRoster,nineTurn,nineStick,nineFresh,nineInstall].join('\n')+
+ [descentReplay,descentSync,descentDecode,descentBlend,descentRadius,nineSolo,nineShape,nineCarve,nineSound,nineCheckpoint,nineMonument,nineVault,nineRoster,nineTurn,nineStick,nineFresh,nineInstall].join('\n')+
  '\n'+start);
  edit('z.ff=ff;z.tactics026=P.tier;', 'z.ff=ff;z.tactics026=P.tier;if(nineSolo(z))nineShape(z);');
- edit("if(INP.joy||e.clientX>innerWidth*.58)return;INP.joy=", "if(INP.joy||e.clientX>innerWidth*.58)return;try{touchEl.setPointerCapture(e.pointerId);}catch{}INP.joy=");
+ edit('INP.joy={id:e.pointerId,x:e.clientX,y:e.clientY,vx:0,vy:0};','INP.joy={id:e.pointerId,x:e.clientX,y:e.clientY,vx:0,vy:0,travel:descentRadius(innerWidth,innerHeight)};');
+ const radius='const l=Math.hypot(dx,dy),mx=52;';
+ if(s.split(radius).length!==4)throw Error('Expected three stick paths');
+ s=s.replaceAll(radius,'const l=Math.hypot(dx,dy),mx=j.travel||52;');
+ edit('const n=r[4],m=MOCAP455_DATA.bones.length,o=r[5],f=new Float32Array(n*m*4),R=this.raw;\n  for(let i=0;i<f.length;i++)f[i]=R[o+i]/32767;',
+ 'const n=r[4],m=MOCAP455_DATA.bones.length,f=descentDecode(this.raw,r[5],n,m);');
+ const pose='this.qa.slerp(this.qb,t);B[j].quaternion.slerp(this.qa,j>4&&j<9?w*off:w);\n  }';
+ edit(pose,pose+"\n  if(!NET.on&&!NET.cosm&&!NET.tg&&!ashPressure.busy&&!KOR182.reduce.matches&&P.actDur>0)descentBlend(K,B,P.actStamp,Z.id,T,u,P.actDur);");
  edit('const PERSIST=[', "const PERSIST=['nineSeals','nineFirst',");
  s=s.replaceAll('w>=9&&h>=9&&chance(.3)','w>=9&&h>=9&&chance(z.nineTheme==null ? .3 : [.12,.55,.28,.08,.68][z.nineTheme])');
  s=s.replaceAll('rooms[i].cx,rooms[i].cy,chance(.4)?4:3','rooms[i].cx,rooms[i].cy,chance(z.nineTheme==null ? .4 : [.33,.75,.2,.87,.47][z.nineTheme])?4:3');
@@ -246,9 +316,9 @@ export function patchDescentNine(s){
   queueMicrotask(()=>{cloud145.nineTask=false;if(P===owner&&MODE==='play')nineCheckpoint();});
  }}
 function updatePickups`);
- edit("bcast({k:'es',z:zk,e:out},true);","Z.nineTick=(Z.nineTick||0)+1;bcast({k:'es',z:zk,e:out,nine:Z.kind==='dungeon'?Z.nineTick:undefined},true);");
- edit("case'es':netES(m);break;","case'es':if(m.nine==null)netES(m);else if(!NET.host&&p===NET.peers[0]&&zoneKey()===m.z&&nineFresh(p,Z,'snap',m.nine)){Z.nineAuthority=true;netES(m);}break;");
- edit("n:e.nid,v:tot});e.flash", "n:e.nid,v:tot,nine:(Z.nineDmg=(Z.nineDmg||0)+1)});e.flash");
+ edit("bcast({k:'es',z:zk,e:out},true);","Z.nineTick=(Z.nineTick||0)+1;bcast({k:'es',z:zk,e:out,nine:Z.kind==='dungeon'?Z.nineTick:undefined,gate:Z.kind==='dungeon'&&Z.exitIt?!Z.exitIt.hidden:undefined},true);");
+ edit("case'es':netES(m);break;","case'es':if(m.nine==null)netES(m);else if(!NET.host&&p===NET.peers[0]&&zoneKey()===m.z&&nineFresh(p,Z,'snap',m.nine)){Z.nineAuthority=true;netES(m);descentSync(Z,m);}break;");
+ edit("n:e.nid,v:tot});e.flash", "n:e.nid,v:tot,nine:Z.kind==='dungeon'?(Z.nineDmg=(Z.nineDmg||0)+1):undefined});e.flash");
  edit("case'dm':if(NET.host){const e=Z.enemies.find", "case'dm':if(NET.host&&m.z===zoneKey()&&Number.isFinite(m.v)&&m.v>0&&nineFresh(p,Z,'hit',m.nine)){const e=Z.enemies.find");
  edit("e.hp=Math.min(e.hp,Math.max(.01,hr*e.max));","e.hp=m.nine!=null?Math.max(.01,Math.min(1,hr)*e.max):Math.min(e.hp,Math.max(.01,hr*e.max));");
  // A reliable death confirmation complements the lossy position stream.

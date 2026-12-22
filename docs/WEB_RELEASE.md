@@ -9,10 +9,12 @@ Son doğrulama: **14 Aralık 2026**. İlk otomatik web yayını `02db8893`, [Git
 | [Herkese açık demo](https://kul-mahzeni.shy-hat-b0af.workers.dev/) | İlk iki mahzen; giriş gerekmez. İkinci mahzenin bitiminde oyun içi e-posta formu açılır. |
 | [Kapalı beta ve yönetici paneli](https://ashbelow-beta.shy-hat-b0af.workers.dev/signin.html?mode=owner) | Üçüncü mahzen ve sonrası yalnız elle onaylanmış hesaplara açık. Paneli yalnız doğrulanmış oyun sahibi görür. |
 | [Açık demo yayın kimliği](https://kul-mahzeni.shy-hat-b0af.workers.dev/version.json) | Canlı sürümün tam commit SHA’sı. |
-| [Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) | Ayrı yayın hattı; gizli repo erişimi gerekir. Bu web geçişi APK’yı güncellemedi. |
-| [Varlık Atölyesi](../editor/README.md) · [Dünya vikisi](wiki/) | Eski Pages adresleri kapalı. Bunlar gizli repodaki kaynak bağlantıları; yeni açık yayına taşınmadılar. |
+| [Android APK](https://github.com/EmreOzslu/K-l-Mahzeni/releases/tag/apk-latest) | Ayrı yayın hattı; bu web geçişi APK’yı güncellemedi. |
+| [Varlık Atölyesi](../editor/README.md) · [Dünya vikisi](wiki/) | Eski Pages adresleri kapalı. Bunlar GitHub’daki kaynak bağlantıları; oyun sunucusunda barındırılmazlar. |
 
 **Sunucu: Brorest.** Kül Kalesi’nin eski adı. Tek beta sunucusunun görünen adıdır; adresler, hesap kimlikleri ve kayıt anahtarları değişmez. Google erişim başvurusu ve onay değişikliği karakter kayıtlarına yazmaz. Demo kayıtları oyuncunun demo tarayıcısında kalır, betaya otomatik aktarılmaz.
+
+Depo doğrulaması, tetikler ve APK anahtarı için [GitHub bakım rehberi](studyo/GITHUB_BAKIM.md).
 
 ## Ana Tarayıcıda Oyna bağlantısı
 - README’nin iki dilindeki düğme aynı **Google girişli kapalı betaya** gider. Açık demo ve sahip önizlemesi ayrı adreslerde kalır.

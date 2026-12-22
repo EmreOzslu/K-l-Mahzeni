@@ -13,24 +13,67 @@ export async function createAccountSaves({fetchFn=fetch,keyForSlot,storage=local
  // Use the same compare-and-swap endpoint on final unload. Never replay a
  // local draft into a newly loaded revision, account or restored bfcache tab.
  const game=globalThis.window?.__kmCloudSaveGame;
+ // Only retry a final authenticated PUT against its original server revision.
+ // No legacy imports, no inventory merging and no replay over a newer slot.
+ const outbox=slot=>'ash-final-put:'+encodeURIComponent(user.accountId)+':'+slot;
+ const readPending=slot=>{try{return storage.getItem(outbox(slot));}catch{return null;}};
+ function clearPending(slot,raw){
+  try{if(raw&&readPending(slot)===raw)storage.removeItem(outbox(slot));}catch{}
+ }
+ function sameHero(a,b){
+  try{
+   const x=JSON.parse(a),y=JSON.parse(b);
+   return !!x.createdAt&&x.createdAt===y.createdAt&&x.cls===y.cls&&x.name===y.name;
+  }catch{return false;}
+ }
+ const send=(slot,body,keepalive=false)=>request('/api/saves/'+slot,{
+  method:'PUT',keepalive,headers:{'Content-Type':'application/json','X-KM-Save-Account':user.accountId},body
+ });
+ const readSlot=slot=>request('/api/saves/'+slot,{headers:{'X-KM-Save-Account':user.accountId}},user.accountId);
  if(game&&globalThis.window?.addEventListener){
   window.addEventListener('pagehide',event=>{
    if(event.persisted||!game.inPlay())return;
    const slot=game.playingId(),base=snapshots.get(slot),data=game.working();
-   if(!base?.data||!data||data===base.data||!Number.isSafeInteger(base.rev))return;
-   try{
-    const before=JSON.parse(base.data),after=JSON.parse(data);
-    if(!before.createdAt||before.createdAt!==after.createdAt||before.cls!==after.cls||before.name!==after.name)return;
-    const body=JSON.stringify({rev:base.rev,data});
-    if(new TextEncoder().encode(body).length>64000)return;
-    void request('/api/saves/'+slot,{method:'PUT',keepalive:true,headers:{'Content-Type':'application/json','X-KM-Save-Account':user.accountId},body}).catch(()=>{});
-   }catch{}
+   if(!base?.data||!data||data===base.data||!Number.isSafeInteger(base.rev)||!sameHero(base.data,data))return;
+   const body=JSON.stringify({rev:base.rev,data}),bytes=new TextEncoder().encode(body).length;
+   if(bytes>256*1024)return;
+   try{storage.setItem(outbox(slot),body);}catch{}
+   if(bytes<=64000)void send(slot,body,true).then(r=>{
+    if(r.rev===base.rev+1)clearPending(slot,body);
+   }).catch(()=>{});
   });
  }
+ async function load(slot){
+  let r=await readSlot(slot);
+  if(game?.inPlay())return r;
+  const raw=game&&readPending(slot);
+  if(raw){
+   let p;try{p=JSON.parse(raw);}catch{}
+   if(p&&r.rev===p.rev+1&&r.data===p.data)clearPending(slot,raw);
+   else if(p&&r.rev===p.rev&&r.rev>0&&sameHero(r.data,p.data)&&readPending(slot)===raw){
+    try{
+     const ack=await send(slot,raw);
+     if(ack.rev!==p.rev+1)throw Error('Invalid save acknowledgement');
+     r={rev:ack.rev,data:p.data};clearPending(slot,raw);
+    }catch(e){
+     if(e.status!==409)throw e;
+     r=await readSlot(slot);
+     if(r.rev===p.rev)throw e;
+    }
+   }
+  }
+  snapshots.set(slot,r);return r;
+ }
  return Object.freeze({
-  email:user.email, isAdmin:user.isAdmin, accountId:user.accountId,
-  async load(slot){const r=await request('/api/saves/'+slot,{headers:{'X-KM-Save-Account':user.accountId}},user.accountId);if(!game?.inPlay())snapshots.set(slot,r);return r;},
-  async push(slot,revision,data){await checkUser();const r=await request('/api/saves/'+slot,{method:'PUT',headers:{'Content-Type':'application/json','X-KM-Save-Account':user.accountId},body:JSON.stringify({rev:revision,data})});snapshots.set(slot,{rev:r.rev,data});try{if(data===null)storage.removeItem(pocket(slot));else storage.setItem(pocket(slot),data);}catch{}return r;},
+  email:user.email, isAdmin:user.isAdmin, accountId:user.accountId,load,
+  async push(slot,revision,data){
+   await checkUser();
+   const r=await send(slot,JSON.stringify({rev:revision,data}));
+   if(r.rev!==revision+1)throw Error('Invalid save acknowledgement');
+   snapshots.set(slot,{rev:r.rev,data});
+   try{if(data===null)storage.removeItem(pocket(slot));else storage.setItem(pocket(slot),data);}catch{}
+   return r;
+  },
   async pullToGame(slot,{overwrite=false,expectedRevision,expectedLocal}={}){
    const r=await this.load(slot); const k=keyForSlot(slot); const current=storage.getItem(k);
    if((expectedRevision!==undefined&&r.rev!==expectedRevision)||(expectedLocal!==undefined&&current!==expectedLocal)||(!overwrite&&current!==null&&current!==r.data)) return {applied:false,conflict:true,revision:r.rev};

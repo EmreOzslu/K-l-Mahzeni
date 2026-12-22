@@ -26,6 +26,12 @@
 
 Oyun, atölye ve yayın hattı birbirinden ayrı. Geliştirmeye dizinden başla; paralel işler mevcut dosya kilitleriyle ayrı dallarda yürür.
 
+## Ash Engine
+
+[3B Varlık Atölyesi](editor/README.md) · [Görev Atölyesi](tools/ash-brief/README.md) · [Geliştirici rehberi](docs/AGENT_QUICK.md)
+
+Varlık Atölyesi animasyon ve varlık düzenlemek içindir. Görev Atölyesi uzun istekleri kısa görev fişlerine çevirir; oyun kodunu değiştirmez.
+
 ## Demir kafes
 
 Kül Kalesi’nin meydanında, kuyunun ağzında demir bir kafes asılı. İster tek başına bin, ister dört kişilik bir ekiple. Aşağıda 250 kat var. Her beş katta bir başka diyara geçersin. Heyben doldukça karar zorlaşır: Ganimetle kaleye mi döneceksin, bir kat daha mı ineceksin?
