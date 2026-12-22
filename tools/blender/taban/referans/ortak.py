@@ -211,3 +211,23 @@ def canta(c,out,W_,H_,D_,m,bk):
     fy=D_*1.10+.012
     vs=[];
     o=grid(4,30,lambda u,v:M((u-.5)*.019,fy+.003-.008*max(0,v-.62)/.38,H_*.46-H_*.72*v),DKo,'Dil2');P_(temiz(o,.004,DKo,off=0));toka(M(0,fy+.004,H_*.02),out,V(0,0,-1),.028,.032,bk,.0026)
+
+def askilar(cc,n,H_,dxs,m,r=.0052):
+    """çantayı gerçekten kemere asar: askı kemerin üstünden döner"""
+    C.view_layer.update();T_=[]
+    for o in bpy.data.objects:
+        if o.name.startswith('Serit') and len(o.data.vertices)>200:
+            b=[V(*q) for q in o.bound_box];zz=[q.z for q in b];xx=[q.x for q in b]
+            if .95<min(zz) and max(zz)<1.30 and max(xx)-min(xx)>.2:T_.append(BVHTree.FromObject(o,dgn()))
+    t=V(0,0,1).cross(n).normalized();n=V(n.x,n.y,0).normalized()
+    for dx in dxs:
+        p=cc+t*dx+n*.020+V(0,0,H_*.5-.004);hit=[]
+        for k in range(90):
+            z=p.z+k*.002;q=V(p.x,p.y,z)
+            hs_=[h for h in(B_.ray_cast(q+n*.30,-n,.5) for B_ in T_) if h[0]]
+            if hs_:hit.append(max((h[0] for h in hs_),key=lambda h:h.dot(n)))
+            elif hit:break
+        if not hit:print('ASKI YOK',dx);continue
+        a,b=hit[0],hit[-1];P(tube(spl_yol([p-V(0,0,.012),p+n*.004,(p+a)/2+n*.004,a+n*.006,(a+b)/2+n*.0075,b+n*.005,b-n*.004+V(0,0,.004)]),r,m,4))
+def spl_yol(L):
+    q=ornek(L,.004);return smo(q,2)

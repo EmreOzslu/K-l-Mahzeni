@@ -151,7 +151,7 @@ for q in(1,-1):
             h=H.ray_cast(c+d*.6,-d,.5)
             if h[0] and(b is None or (h[0]-c).length>(b-c).length):b=h[0]+h[1]*.0010
         return b
-    for i,(a,b,r) in enumerate([((1.02,.06),(1.18,.40),.0019),((1.45,.12),(1.40,.50),.0021),((1.62,.05),(1.95,.20),.0017),((2.35,.03),(2.20,.40),.0021),((2.20,.22),(1.98,.62),.0021),((2.80,.03),(2.72,.26),.0018)]):simsek(lambda s_,L_:fs(s_/.22,L_),(a[0]*.22,a[1]),(b[0]*.22,b[1]),random.Random(i*11+(5 if q>0 else 77)),r,2,kv=9,yay=.17)
+    for i,(a,b,r) in enumerate([((1.02,.06),(1.18,.40),.0019),((1.45,.12),(1.40,.50),.0021),((1.62,.05),(1.95,.20),.0017),((2.35,.03),(2.20,.40),.0021),((2.20,.22),(1.98,.62),.0021),((2.80,.03),(2.72,.26),.0018)]):simsek(lambda s_,L_:fs(s_/.22,L_),(a[0]*.22,a[1]),(b[0]*.22,b[1]),random.Random(i*11+(5 if q>0 else 77)),r,2,kv=7,yay=.11)
 for zs_,zo,w,off,bx in((1.176,1.150,.023,.009,323),(1.142,1.106,.024,.021,322)):
     zf=lambda a:zs_-(zs_-zo)*max(0,math.cos(a))**1.0+.004*math.cos(a);A=halka2(Hk if zs_>1.15 else Hs,zf,cy0)
     if zs_<1.15:A=[p+(p-V(0,cy0,p.z)).normalized()*0 for p in A]
@@ -160,8 +160,7 @@ for zs_,zo,w,off,bx in((1.176,1.150,.023,.009,323),(1.142,1.106,.024,.021,322)):
     percin([(F[(i+fw*k)%len(F)][0],F[(i+fw*k)%len(F)][1]) for k in(-9,-14,-34,40,60,80,100)],GUM,.0026)
     j=(i+fw*14)%len(F);p,n,t=F[j];d=n.cross(t);P(tube([p+n*.008+d*w*.58,p+n*.009,p+n*.008-d*w*.58],.0034,KH,3))
 n=V(-.62,-.78,0).normalized();cc=etek(-.98,.145,.86,.016,0);canta(cc,n,.112,.122,.042,KH,GUM)
-for dx in(-.030,.030):
-    t=V(0,0,1).cross(n);p=cc+t*dx+n*.018;P(tube([p+V(0,0,.05),p+V(0,0,.080)+n*.010,p+V(0,0,.112)+n*.006],.0055,KH,4))
+askilar(cc,n,.122,(-.030,.030),KH)
 # --- tüy omuzluk
 def tuymat(name,base):
     g=G(name);u=g.N.new('ShaderNodeUVMap');u.uv_map='k';s=g.N.new('ShaderNodeSeparateXYZ');g.L.new(u.outputs[0],s.inputs[0]);U,T=s.outputs[0],s.outputs[1];a=g.math('ABSOLUTE',g.math('SUBTRACT',g.math('FRACT',U),.5))

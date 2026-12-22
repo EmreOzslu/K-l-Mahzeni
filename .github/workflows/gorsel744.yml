@@ -1,11 +1,6 @@
 name: Görsel 744 kabul
 on:
-  push:
-    branches: ['claude/gorsel-standart']
   workflow_dispatch:
-concurrency:
-  group: gorsel744-${{ github.ref }}
-  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -13,9 +8,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [onc, sonra, ikon, qa-onc, qa-sonra, perf-onc, perf-sonra]
+        is: [gelmeyen, ikon]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,20 +21,13 @@ jobs:
         run: |
           pip install -q playwright pillow
           python -m playwright install --with-deps chromium
-          echo "KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> $GITHUB_ENV
       - name: Dene
         run: |
           mkdir -p qa_out
           case "${{ matrix.is }}" in
-            onc) git fetch -q --depth=1 origin main && git show FETCH_HEAD:index.html > /tmp/oyun.html && timeout 600 python3 -u tools/tests/gorsel744_web.py /tmp/oyun.html qa_out --onc ;;
-            sonra) node --test tools/tests/gorsel744.cjs && timeout 600 python3 -u tools/tests/gorsel744_web.py index.html qa_out ;;
+            gelmeyen) node --test tools/tests/gorsel744.cjs && timeout 600 python3 -u tools/tests/gorsel744_web.py index.html qa_out ;;
             ikon) timeout 700 python3 -u tools/tests/ikon679.py qa_out/ikon ;;
-            qa-*) [ "${{ matrix.is }}" = qa-onc ] && git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD; timeout 900 python3 tools/qa.py --quick ;;
-            perf-*) [ "${{ matrix.is }}" = perf-onc ] && git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD; timeout 900 python3 tools/perf.py ;;
           esac
-      - name: Küçük görüntüler (günlükte)
-        if: matrix.is == 'onc' || matrix.is == 'sonra' || matrix.is == 'ikon'
-        run: python3 tools/tests/gorsel744_web.py --log qa_out
       - uses: actions/upload-artifact@v4
         if: always()
         continue-on-error: true

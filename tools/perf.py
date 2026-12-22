@@ -37,7 +37,8 @@ async def one(FLOOR):
         await pg.wait_for_timeout(5000); await ev(clean)
         if FLOOR!='intro': await ev("(()=>{try{if(typeof IN27!=='undefined'&&IN27.on)end27();}catch(e){}return 1})()"); await pg.wait_for_timeout(1500); await ev(clean)  # kale = gerçek oynanış (giriş sinematiği ayrı senaryo: intro)
         if FLOOR not in('town','intro'):
-            await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(6000); await ev(clean)
+            await ev("(()=>{enterFloor(2,55);return 1})()"); await pg.wait_for_timeout(1500)
+            await pg.wait_for_function("()=>{const k=document.querySelector('#kmWellLoad297');return !k||k.hidden}",timeout=90000); await pg.wait_for_timeout(4500); await ev(clean)  # oyun ölçülür, yükleme kartı değil
         if os.environ.get('KM_EV0'): await ev('(()=>{'+os.environ['KM_EV0']+';return 1})()')  # deney: savaş doğumundan önce (ör. SET.x=false)
         if FLOOR=='war':
             await ev("(()=>{const ks=Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).slice(0,6);for(let i=0;i<60;i++){const a=i*2.4,r=4+(i%6);try{spawnEnemy(Z,ks[i%ks.length],P.x+Math.cos(a)*r,P.z+Math.sin(a)*r,i%9===0?2:0);}catch(e){}}return Z.enemies.length})()"); await pg.wait_for_timeout(2500)

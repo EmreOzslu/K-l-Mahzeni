@@ -92,14 +92,15 @@ function makeShipActors177({heroClass,player,reducedMotion=false,seats=[]}={}){
   // göğüslük verir. Burada eşya üretmeden, kol ve ayaktaki başlangıç katmanlarını da seç.
   if(!guide&&(!preview||role==='passenger')){
    const pt={},kafes=[];
-   copy.traverse(o=>{if(o.isMesh){pt[o.name]=o;if(o.name.startsWith('kafes_'))kafes.push(o);}});
+   // 686'nın yeni bedeni yalnız oyuncunundur; yolcular eski gövdeyle kalır
+   copy.traverse(o=>{if(o.isMesh){if(role==='passenger'){if(o.name.startsWith('yg_')){o.visible=false;return;}o.layers.enable(0);}pt[o.name]=o;if(o.name.startsWith('kafes_'))kafes.push(o);}});
    look170(pt,kafes,{armor:{il:1,rar:0}},false);
   }
   copy.traverse(o=>{
    if(o.isBone){bones[o.name]=o;rest[o.name]=o.quaternion.clone();return;}
    if(!o.isMesh)return;
    if(o.skeleton)skeletons.add(o.skeleton);
-   if(guide)o.visible=allowedGuide.has(o.name);
+   if(guide){o.visible=allowedGuide.has(o.name);o.layers.enable(0);}/* 686 eski tabanı katmandan çıkarır; Thyra onu giyer */
    else if(role==='hero'&&parts.has(o.name))o.visible=parts.get(o.name);
 
    if(!o.visible)return;

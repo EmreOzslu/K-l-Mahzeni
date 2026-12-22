@@ -12,7 +12,11 @@ const VO={
 /* hikâye satırlarını seslendirilmiş metinle değiştir */
 try{const S=STORY[0];S.pro=[['Anlatıcı',VO.a1pro.t,'a1pro'],['Demirci Aldrek',VO.a1ozan.t,'a1ozan']];S.mid=[S.mid[0],['Anlatıcı',VO.a1mid.t,'a1mid']];S.pre=[['Mezar Kralı Vorh',VO.a1pre.t,'a1pre']];S.epi=[['Mezar Kralı Vorh',VO.a1epi.t,'a1epi'],['Anlatıcı',VO.a1epi2.t,'a1epi2']];}catch(e){}
 const VOV='v2';const VOB={};let VOCUR=null;
-function voBuf(k){if(VOB[k])return VOB[k];const v=VO[k];if(!v||!AU.ctx)return Promise.reject();return VOB[k]=fetch(ASSET_BASE+'vo/'+v.f+'_'+VOV+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AU.ctx.decodeAudioData(b,ok,no)));}
+/* Safari geri çağrı verilse de ayrıca bir söz döndürür ve o da düşer: ikisi de burada karşılanır, sahipsiz kalan söz hata kutusunu açar */
+function sesCoz10(c,ab){return new Promise((ok,no)=>{try{const p=c.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no);}catch(e){no(e);}});}
+/* gelmeyen kayıt (404, kopan bağlantı) sese çevrilmeye çalışılmaz ve akılda tutulmaz: satır yazıyla akar, sonraki istek yeniden dener */
+function voBuf(k){if(VOB[k])return VOB[k];const v=VO[k];if(!v||!AU.ctx)return Promise.reject();
+ const s=VOB[k]=fetch(ASSET_BASE+'vo/'+v.f+'_'+VOV+'.mp3').then(r=>{if(!r.ok)throw Error('ses '+r.status);return r.arrayBuffer();}).then(b=>sesCoz10(AU.ctx,b)).catch(e=>{if(VOB[k]===s)delete VOB[k];throw e;});return s;}
 function voStop(){if(VOCUR){try{VOCUR.src.stop();}catch(e){}VOCUR=null;}}
 // Only spoken in-world characters in the crypt. Narration and standalone cinematic audio stay unchanged.
 const VO_CRYPT_NPC=new Set(['ozan0','a1ozan','hask','a1pre','a1epi']);
