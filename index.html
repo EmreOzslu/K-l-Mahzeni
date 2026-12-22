@@ -77369,7 +77369,8 @@ queueMicrotask(()=>{
  const make=(name,cls,text)=>{const n=document.createElement(name);n.className=cls;if(text)n.textContent=text;return n;};
  const bagMode=()=>PANEL==='inv'&&touch.matches&&SET.duzen593!==false&&!!P;
  function summary(tip){
-  const cmp=tip.querySelector(':scope>.cmpStats');
+  const existing=tip.querySelector(':scope>details.kd628');
+  const cmp=(existing||tip).querySelector(':scope>.cmpStats');
   if(!cmp||cmp.querySelector('table'))return;
   const rows=Array.from(cmp.children).map((row,i)=>{
    const [label,values,diff]=row.children;
@@ -77389,6 +77390,12 @@ queueMicrotask(()=>{
    entry.append(make('span','',r.label),make('strong','',r.diff));list.append(entry);
   }
   tip.querySelector(':scope>.tih')?.after(block);
+  // Reuse the existing full comparison and show only one summary on touch.
+  if(existing){
+   tip.querySelector(':scope>.k628')?.remove();
+   existing.classList.add('fold637');
+   return;
+  }
   const fold=make('details','fold637');
   fold.append(make('summary','',tr('Tüm farklar','All differences')+' ('+rows.length+')'));
   cmp.before(fold);fold.append(cmp);
