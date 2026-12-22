@@ -70,7 +70,7 @@ const GORSEL744=(()=>{
  let FG=null;
  function figur(){
   if(!FG){const V=[[.3,0],[.27,.35],[.23,.8],[.27,1.12],[.24,1.28],[.12,1.38],[.15,1.5],[.13,1.62],[.02,1.7]].map(a=>new THREE.Vector2(a[0],a[1]));FG=new THREE.LatheGeometry(V,14);}
-  const m=new THREE.Mesh(FG,kulMat());m.name='siluet744';m.userData.g744=1;m.userData.ol=1;return m;
+  const m=new THREE.Mesh(FG,kulMat());m.material.color.setHex(0x1c1815);m.name='siluet744';m.userData.g744=1;m.userData.ol=1;return m;
  }
  return Object.freeze({yol,iste,resim,sayfa,indir,ac,kare,kesit,svgKare,doku,siluet3,figur,isler,sayfalar});
 })();
