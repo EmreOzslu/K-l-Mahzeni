@@ -6,6 +6,10 @@ permissions:
   contents: read
 jobs:
   ses:
+    strategy:
+      fail-fast: false
+      matrix:
+        t: [webkit, chromium]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -14,8 +18,8 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           pip install -q playwright
-          python -m playwright install --with-deps chromium webkit
+          python -m playwright install --with-deps ${{ matrix.t }}
       - run: |
           cp index.html /tmp/yeni.html
           git fetch -q --depth=1 origin 03bbfca585de188aa0e154fc122f3ce5ab31ee9c && git show FETCH_HEAD:index.html > /tmp/eski.html
-          timeout 500 python3 -u tools/tests/_ses_web_gecici.py
+          timeout 500 python3 -u tools/tests/_ses_web_gecici.py ${{ matrix.t }}

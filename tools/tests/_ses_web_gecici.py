@@ -4,7 +4,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory='.'));threading.Thread(target=srv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
-    for tar in ('webkit','chromium'):
+    for tar in (sys.argv[1],):
         for ad in ('eski','yeni'):
             html=open(f'/tmp/{ad}.html','rb').read()
             for hal in ('404','bozuk','normal'):
@@ -20,7 +20,7 @@ with sync_playwright() as p:
                             if hal=='404': return r.fulfill(status=404,body='{"error":"not_found"}',content_type='application/json')
                             if hal=='bozuk': return r.fulfill(status=200,body='ses degil',content_type='audio/mpeg')
                         return r.continue_()
-                    c.route('**/*',yol);pg=c.new_page()
+                    c.route('**/*',lambda r:yol(r));pg=c.new_page()
                     pg.add_init_script("try{localStorage.setItem('km2set',JSON.stringify({q:'low',sound:true,k21cin:false,startLoad473:false,lang:'tr'}));localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa')}catch(e){}")
                     pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html?lang=tr',wait_until='domcontentloaded',timeout=60000)
                     pg.wait_for_function("()=>typeof document.querySelector('#bNew')?.onclick==='function'",timeout=60000)
