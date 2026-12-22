@@ -48,6 +48,11 @@ async def run(p,port,name,w,h,mob,ua):
     ev=lambda c:pg.evaluate('c=>window.__ev(c)',c)
     clean="(()=>{document.querySelectorAll('#kmnew,#s1intro,#dly5,.modal,#w4intro,#atl7,.xdoor').forEach(x=>x.remove());try{modalClose()}catch(e){};return 1})()"
     await ev(clean); await pg.evaluate("()=>document.querySelector('#bNew').click()"); await pg.wait_for_timeout(1500)
+    if mob and h>w:  # telefon dikeyi bilerek kapalı (87_portrait.js): ölçülecek HUD yok, "yatay çevir" kartı tam ekran ve taşmadan durmalı
+        k=await pg.evaluate("()=>{const p=document.querySelector('#kmRotate87');if(!p||p.hidden||!document.body.classList.contains('km-landscape-blocked'))return null;const q=p.getBoundingClientRect();return [q.width>=innerWidth-1&&q.height>=innerHeight-1,[...p.querySelectorAll('h1,p,svg,small')].filter(e=>{const r=e.getBoundingClientRect();return r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight}).map(e=>e.tagName)]}")
+        await pg.screenshot(path=os.path.join(OUT,f'{name}-cevir.png'),timeout=90000); await b.close()
+        if not k or not k[0]: raise RuntimeError('dikeyde çevirme kartı yok ya da ekranı kaplamıyor')
+        return {'cevir':{'ov':[],'off':k[1],'boxes':[],'gec':[]}},errs
     await pg.wait_for_selector('#cName',state='visible',timeout=120000); await pg.fill('#cName','QA')
     await pg.evaluate("()=>document.querySelector('#cGo').click()"); await pg.wait_for_timeout(5000); await ev(clean)
     res={}
@@ -75,16 +80,16 @@ async def run(p,port,name,w,h,mob,ua):
     await b.close(); return res,errs
 async def main():
     from playwright.async_api import async_playwright
-    os.makedirs(OUT,exist_ok=True); s,port=serve(); allr={}
+    os.makedirs(OUT,exist_ok=True); s,port=serve(); allr={}; olmadi=[]
     async with async_playwright() as p:
         for v in VIEWS:
             if ONLY and v[0]!=ONLY: continue
             try: r,e=await run(p,port,*v)
-            except Exception as ex: print(v[0],'HATA',str(ex)[:120],flush=True); continue
+            except Exception as ex: print(v[0],'HATA',str(ex)[:120],flush=True); olmadi.append(v[0]); continue
             allr[v[0]]={'r':r,'e':e}
             for sc,x in r.items(): print(flush=True,*[]) or print(f"{v[0]:14} {sc:7} kalıcı {len(x['ov']):2} dışarıda {len(x['off'])} geçici {len(x['gec'])}  {x['ov'][:12]} {x['off'][:4]} {x['gec'][:4]}")
             if e: print('   hata:',e[:2])
     json.dump(allr,open(os.path.join(OUT,'res.json'),'w'),ensure_ascii=False,indent=0); s.shutdown()
-    bad=sum(len(x['ov'])+len(x['off']) for v in allr.values() for x in v['r'].values())
+    bad=sum(len(x['ov'])+len(x['off']) for v in allr.values() for x in v['r'].values())+len(olmadi)  # ölçülemeyen ekran geçmiş sayılmaz
     print('✔ HUD temiz' if not bad else f'✘ {bad} kalıcı sorun', '· görüntüler:', OUT); sys.exit(1 if bad else 0)
 if __name__=='__main__': asyncio.run(main())
