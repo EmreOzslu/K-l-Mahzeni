@@ -10,8 +10,9 @@ const KG170={HK:1.17,URL:{sovalye:'assets/hero/sovalye.glb?v=8d8de3cc',bekci:'as
 /* yuva parçaları (GLB düğüm adları): taban gövde+tunik her zaman; zırh parçaları P.eq yuvası doluysa; basit çizme metal çizme yokken; silah-kalkan silah kuşanılınca */
 const EQ170={kg_helm:'helm',kg_armor:'armor',kg_gloves:'gloves',kg_boots:'boots',kg_belt:'belt'};
 function on170(){return !(typeof SET!=='undefined'&&SET.kg170===false)&&!!THREE.GLTFLoader;}
-function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]});if(E.g){if(cb)cb();return;}if(cb)E.cb.push(cb);if(E.st)return;const L=glbLoader();if(!L)return;E.st=1;
- L.load(KG170.URL[cls],g=>{E.g=g;E.st=2;tune170(g.scene,cls);const c=E.cb;E.cb=[];c.forEach(f=>{try{f();}catch(e){console.warn('sovalye170',e);}});},null,e=>{E.st=3;console.warn('sovalye170 glb',e);});}
+/* st: 1 iniyor · 2 hazır · 3 bu deneme düştü, 744 yeniden deniyor */
+function load170(cls,cb){const E=KG170.C[cls]||(KG170.C[cls]={g:null,st:0,cb:[]});if(E.g){if(cb)cb();return;}if(cb)E.cb.push(cb);const L=KG170.URL[cls]&&glbLoader();if(!L)return;if(!E.st)E.st=1;
+ GORSEL744.iste('kahraman:'+cls,(tm,no)=>L.load(GORSEL744.yol(KG170.URL[cls]),tm,null,no),E.bag?null:(E.bag=g=>{E.g=g;E.st=2;tune170(g.scene,cls);const c=E.cb;E.cb=[];c.forEach(f=>{try{f();}catch(e){console.warn('sovalye170',e);}});}),()=>{E.st=3;});}
 /* dış hat (17_gfx outline) ve hayalet izi (ghostOf) iskeletsiz kopya üretir → A-pozda gölge hayalet kalırdı: GLB'yi ikisinden de muaf tut */
 {const _g=ghostOf;ghostOf=function(r){const K=r&&r.kg170;if(K)K.s.visible=false;try{return _g.apply(this,arguments);}finally{if(K)K.s.visible=true;}};}
 /* Sınıf kenarı yalnız öne bakan yüzlerde; teğette kesilmeden söner.
@@ -221,26 +222,30 @@ function u170(r){const K=r.kg170;if(!K||!K.s.parent)return;const T=KG170,qb=T.qb
      kemiklerinde eski bağlantı kalır. Her iki elde aynı yerel oran. */
   if(index&&ring){v2.setFromMatrixPosition(index.matrixWorld);v.lerp(v2,1/7);v2.setFromMatrixPosition(ring.matrixWorld);v.lerp(v2,1/8);}
   hd.position.copy(v.applyMatrix4(T.inv.copy(el.matrixWorld).invert()));hd.updateWorldMatrix(false,true);}}
-/* GLB yüklenirken prosedürel gövde bir an görünüp sonra GLB'ye atlamasın: yükleme bitene dek rig gizli (süresi dolarsa ya da hata oluşursa yalnız prosedürel yedek) */
-function wait170(r){const W=r.kgw;if(!W)return;r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&o.visible){o.visible=false;W.push(o);}});}
-function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;for(const o of W)o.visible=true;}
-{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{const c=P&&P.cls;if(P&&P.rig&&KG170.URL[c]&&on170()){const r=P.rig,E=KG170.C[c];r.kgc=c;
- if(!(E&&E.g)&&!(E&&E.st===3)){r.kgw=[];r.kgt=performance.now();wait170(r);}
- load170(c,()=>{unwait170(r);if(P&&P.rig===r&&P.cls===c)att170(r,c);});}}catch(e){console.warn('sovalye170',e);}return out;};}
+/* 744 · GLB gelene kadar eski prosedürel gövde hiç görünmez: kısa bekleyişte boş, .35 sn'den sonra kül silueti durur.
+   İndirme düşerse yeniden denenir; süre dolunca eski gövdeye dönülmez. */
+function wait170(r){const W=r.kgw;if(!W)return;r.root.traverse(o=>{if((o.isMesh||o.isSkinnedMesh)&&o.visible&&!o.userData.g744){o.visible=false;W.push(o);}});
+ if(!r.kgs&&performance.now()-r.kgt>350){r.kgs=GORSEL744.figur();(r.yaw||r.root).add(r.kgs);}}
+function unwait170(r){const W=r&&r.kgw;if(!W)return;r.kgw=null;if(r.kgs){r.kgs.removeFromParent();r.kgs.material.dispose();r.kgs=null;}for(const o of W)o.visible=true;}
+function bekle170(r,c){r.kgc=c;r.kgw=[];r.kgt=performance.now();wait170(r);}
+/* gövdeyi tak; takılamazsa eski gövde yerine siluete dön */
+function tak170(r,c){unwait170(r);try{att170(r,c);}catch(e){console.warn('sovalye170',e);}if(!r.kg170){r.kgw=[];r.kgt=-1e9;wait170(r);}}
+{const _bp=buildPlayerRig;buildPlayerRig=function(){const out=_bp.apply(this,arguments);try{const c=P&&P.cls;if(P&&P.rig&&KG170.URL[c]&&on170()){const r=P.rig;bekle170(r,c);
+ hazirla183(c);
+ load170(c,()=>hazirla183(c,()=>{if(P&&P.rig===r&&P.cls===c&&!r.kg170)tak170(r,c);}));}}catch(e){console.warn('sovalye170',e);}return out;};}
 {const _dr=disposeRig;disposeRig=function(r){try{if(r&&r.kg170&&r.kg170.s.parent)r.kg170.s.parent.remove(r.kg170.s);}catch(e){}return _dr.apply(this,arguments);};}
 {const _r=renderer.render;renderer.render=function(sc,cam){
  // Composer bloom/CAS quads and the separate ship scene do not draw this rig.
  // Keep alternate cameras that explicitly draw the game scene (showroom, capture).
  if(sc!==scene)return _r.apply(this,arguments);
- try{const r=P&&P.rig;if(r&&r.kgw){const E=KG170.C[r.kgc];if(performance.now()-r.kgt>14000||!E||E.st===3){
-   unwait170(r);
-   if(MODE==='play'&&!r.kgWaitNote){r.kgWaitNote=true;msg(LANG12==='en'?'The character model is not ready; using the temporary appearance.':'Karakter modeli hazır değil; geçici görünüm kullanılıyor.');}
-  }else wait170(r);}if(r&&r.kg170){rimm170();u170(r);}TRACE271.frame(r,last);}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
+ try{const r=P&&P.rig;if(r&&r.kgw){wait170(r);
+  if(performance.now()-r.kgt>14000){load170(r.kgc);if(MODE==='play'&&!r.kgWaitNote){r.kgWaitNote=true;msg(LANG12==='en'?'Your character model is still downloading. An ash silhouette stands in until it arrives.':'Karakter modeli hâlâ iniyor. Gelene kadar yerinde kül silueti durur.');}}}
+ if(r&&r.kg170){rimm170();u170(r);}TRACE271.frame(r,last);}catch(e){if(!KG170.err){KG170.err=1;console.warn('sovalye170',e);}}
  /* tutuş (dirsek/el grubunu GLB kemiğine taşıma) yalnız çizim süresince: kalıcı kalınca bir sonraki karede IK (grip15 ağır silah, ik10) GLB'nin kol boyuyla
     çözüyordu; vuruşta kol donup kalabiliyordu (ölçüm: kol −0.16'da sabit, dirsek −2.21 bükük; prosedürelde −1.85 → +0.83 savrulur). Çizimden sonra asıl konum */
  try{return _r.apply(this,arguments);}finally{const K=P&&P.rig&&P.rig.kg170;if(K?.drawBlade279){K.drawBlade279.quaternion.copy(K.original279);K.drawBlade279=null;}if(K&&K.gp0)for(const g of K.gp0)g[0].position.copy(g[1]);}};}
 /* No default class GLB on the title or class picker: requested only by gameplay,
    the cinematic or the dedicated workshop. */
 /* A managed hero never attaches the unrelated legacy KayKit player model as
-   an intermediate stage. A failed GLB still has the original procedural rig. */
+   an intermediate stage. A pending or failed GLB shows the 744 silhouette. */
 {const _gm=gmPlayer;gmPlayer=function(){const r=P?.rig;if(r&&(r.kgc||r.kg170))return;return _gm.apply(this,arguments);};}

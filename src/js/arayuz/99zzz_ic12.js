@@ -1,14 +1,14 @@
 /* ================= Alfa 1.2 · İkonografi: Emre'nin çizdiği görsel paketler (assets/ic12 atlasları, assets/ui12 arayüz parçaları)
    Eşya (taban/kademe/nadirlik/türev renk varyantı), beceri (sınıf başına), sınıf amblemi, para/malzeme, görev işaretleri, patron portreleri,
-   düşman bestiyeri, dünya haritası, envanter nadirlik çerçeveleri, panel dokusu. Görsel yüklenemezse eski vektör ikonlara düşer. ================= */
+   düşman bestiyeri, dünya haritası, envanter nadirlik çerçeveleri, panel dokusu. Eşya resmi seçimi: x/744_gorsel_ikon.js. ================= */
 const IC12={b:'assets/ic12/',u:'assets/ui12/',on:true,/* Emre 2026-12-10: görsel ikonlar her yerde (APK dahil) açık; eski kayıttaki SET.ic12=false yok sayılır */
  m:{w:[4,4],a:[4,4],cur:[4,4],u1:[4,4],sk1:[4,4],sp:[4,4],misc:[4,4],wp2:[5,5],skm:[5,5],skd:[5,5],gem:[5,6],acc:[5,6],ban:[4,5],en:[5,5],st:[3,4],cls:[2,4],poi:[3,4],set:[3,4],pas:[5,5],u2:[5,5],craft:[5,5]}};
 function h12(s){s=String(s||'');let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 /* sayfaya gömülü beyaz kenar (24'lük hücrede): yalnız sk1, 7/128 */
 const KP12={sk1:1.45};
 function ic12Svg(sh,i,f,sz){const d=IC12.m[sh];if(!d)return'';const[R,C]=d,r=Math.floor(i/C),c=i%C,S=sz||24,K=KP12[sh]||0;
- return`<svg x="0" y="0" width="${S}" height="${S}" viewBox="${K} ${K} ${24-2*K} ${24-2*K}" overflow="hidden"><image href="${IC12.b+sh}.webp" x="${-c*24}" y="${-r*24}" width="${C*24}" height="${R*24}" preserveAspectRatio="none"/></svg>`;}/* not: filtre büyük atlas <image>'ına değil dış küçük svg'ye uygulanır (atlasın tamamına filtre her ikonda dev ara bellek açıp sayfayı çökertiyordu) */
-function ic12Css(sh,i){const[R,C]=IC12.m[sh],r=Math.floor(i/C),c=i%C,k=24/(24-2*(KP12[sh]||0)),q=(c,C)=>C*k>1?(c*k+(k-1)/2)/(C*k-1)*100:0;return`background-image:url(${IC12.b+sh}.webp);background-size:${C*k*100}% ${R*k*100}%;background-position:${q(c,C)}% ${q(r,R)}%;background-repeat:no-repeat`;}
+ return GORSEL744.svgKare(IC12.b+sh+'.webp',(u,a)=>`<svg x="0" y="0" width="${S}" height="${S}" viewBox="${K} ${K} ${24-2*K} ${24-2*K}" overflow="hidden"><image${a} href="${u}" x="${-c*24}" y="${-r*24}" width="${C*24}" height="${R*24}" preserveAspectRatio="none"/></svg>`,S);}/* not: filtre büyük atlas <image>'ına değil dış küçük svg'ye uygulanır (atlasın tamamına filtre her ikonda dev ara bellek açıp sayfayı çökertiyordu) */
+function ic12Css(sh,i){const[R,C]=IC12.m[sh],r=Math.floor(i/C),c=i%C,k=24/(24-2*(KP12[sh]||0)),q=(c,C)=>C*k>1?(c*k+(k-1)/2)/(C*k-1)*100:0;return`background-image:url(${GORSEL744.yol(IC12.b+sh+'.webp')});background-size:${C*k*100}% ${R*k*100}%;background-position:${q(c,C)}% ${q(r,R)}%;background-repeat:no-repeat`;}
 const P12=(sh,...ix)=>ix.map(i=>[sh,i]);
 /* --- eşya havuzları (kademe sırasıyla: düşük → yüksek) --- */
 const IP12={sword:[['w',0],['w',1],['w',3],['w',2]],great:[['w',3],['w',0],['w',2]],axe:P12('w',4,5),mace:P12('w',6),hammer:P12('w',15),dagger:[['w',7],...P12('wp2',12,15,18)],
@@ -30,7 +30,6 @@ function itemIc12(it){if(!it)return null;try{
  if((it.rar||0)>=4){const L=IU12[key]||IP12[key];if(!L)return null;const u=String(it.uid||it.base||'');const echo=/_y(\d)$/.exec(u);const p=L[h12(u.replace(/_y\d$/,''))%L.length];if(echo)f=EF12[+echo[1]]+' '+f;return{s:p[0],i:p[1],f};}
  const L=IP12[key];if(!L)return null;const t=clamp((it.bt||0)-v,0,4);const base=Math.min(L.length-1,Math.floor(t/4*(L.length-1)+.5));const p=L[(base+(h12(it.base)%2&&L.length>2?1:0))%L.length];
  if(v)f=VF12[v]+' '+f;return{s:p[0],i:p[1],f};}catch(e){return null;}}
-{const _is=iconSVG;iconSVG=function(it){if(IC12.on){const m=itemIc12(it);if(m)return`<svg viewBox="0 0 24 24"${m.f?` style="filter:${m.f}"`:''}>${ic12Svg(m.s,m.i)}</svg>`;}return _is.apply(this,arguments);};}
 /* --- beceriler: sınıf başına kendi görsel dili; Mızrakçı ve Ayna Dansçısı kendi 25'lik paketleri --- */
 const SKP12={sovalye:[...P12('sk1',0,1,2,3,4,5,6,7),...P12('sp',13,14,15,8),...P12('st',0,8,11)],avci:[...P12('sk1',8,9,10,11,12),...P12('sp',4,5,7,6,1),...P12('st',9,6,7)],
  arbalet:[...P12('sk1',13,14,15,10,11,8,9),...P12('sp',7,1,2),...P12('st',7,0)],cadi:[...P12('sp',0,1,2,3,4,5,6,7,12,15),...P12('st',1,2,3)],
@@ -40,7 +39,7 @@ function skIc12(){if(!IC12.on)return;const used=new Set();for(const c in CLASSES
   ICON['ic12_'+k]=ic12Svg(p[0],p[1]);s.ic12o=s.ic;s.ic='ic12_'+k;});}}
 setTimeout(skIc12,0);
 /* --- sınıf amblemleri (karakter seçimi, HUD portresi) --- */
-{const CE={sovalye:0,avci:1,arbalet:2,cadi:3,rahip:4,rahibe:5,dansci:6,bekci:7};if(IC12.on&&typeof EMBLEM!=='undefined')for(const k in CE)EMBLEM[k]=`<svg x="0" y="0" width="48" height="48" viewBox="0 0 24 24"><image href="${IC12.b}cls.webp" x="${-(CE[k]%4)*24}" y="${-Math.floor(CE[k]/4)*24}" width="96" height="48" preserveAspectRatio="none"/></svg>`;}
+{const CE={sovalye:0,avci:1,arbalet:2,cadi:3,rahip:4,rahibe:5,dansci:6,bekci:7};if(IC12.on&&typeof EMBLEM!=='undefined')for(const k in CE)EMBLEM[k]=ic12Svg('cls',CE[k],'',48);}
 /* --- para birimi ve malzeme (panel üst şeridi) --- */
 const CUR12={wis:0,trans:1,aug:2,alch:3,regal:4,chaos:5,exalt:6,divine:7,vaal:8,whet:9,scrap:10,splinter:11};
 const MAT12={demir:['misc',4],ruh:['misc',5],kor:['misc',6],sir:['misc',7],keh:['misc',0],odun:['craft',9],tas:['gem',11]};
@@ -49,7 +48,7 @@ function curFix12(root){if(!IC12.on||!root)return;const box=root.querySelector('
   i.setAttribute('style',(i.getAttribute('style')||'')+';'+ic12Css(m[0],m[1])+';font-size:0;color:transparent;border:0;box-shadow:none;background-color:transparent');i.className='ic12i';});}
 {const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{curFix12($('#panel'));}catch(e){}return r;};}
 /* --- görev işaretleri: ! (verilebilir) ? (sürüyor) ✓ (teslim) --- */
-const QT12={};function qTex12(i){if(QT12[i])return QT12[i];const t=new THREE.TextureLoader().load(IC12.b+'craft.webp');t.repeat.set(1/5,1/5);t.offset.set((i%5)/5,1-(Math.floor(i/5)+1)/5);t.encoding=THREE.sRGBEncoding;return QT12[i]=t;}
+const QT12={};function qTex12(i){if(QT12[i])return QT12[i];const t=GORSEL744.doku(IC12.b+'craft.webp');t.repeat.set(1/5,1/5);t.offset.set((i%5)/5,1-(Math.floor(i/5)+1)/5);t.encoding=THREE.sRGBEncoding;return QT12[i]=t;}
 if(typeof qIcon10==='function'){const _qi=qIcon10;const QM={};qIcon10=function(s){if(!IC12.on)return _qi.apply(this,arguments);const i=s===0?20:s===1?21:22;if(QM[i])return QM[i];
  QM[i]=new THREE.SpriteMaterial({map:qTex12(i),transparent:true,depthWrite:false,opacity:s===1?.7:1});return QM[i];};}
 /* --- patron portresi: giriş kartı + patron çubuğu --- */
@@ -97,7 +96,7 @@ body.ic12 #panel{background-image:linear-gradient(rgba(14,10,8,.9),rgba(10,7,6,.
 /* ikon seçeneği kaldırıldı: görsel ikonlar sabit */
 
 /* --- Kül Kalesi sancakları: kumaş dokulu sancaklara arma paketi (ban atlası ilk 10: kurt, oraklar, mızraklar, taç, boğa, anka, tutulma, eldiven, yılan, ayna) --- */
-function banTex12(i){const t=new THREE.TextureLoader().load(IC12.b+'ban.webp');t.repeat.set(1/5,1/4);t.offset.set((i%5)/5,1-(Math.floor(i/5)+1)/4);t.encoding=THREE.sRGBEncoding;return t;}
+function banTex12(i){const t=GORSEL744.doku(IC12.b+'ban.webp');t.repeat.set(1/5,1/4);t.offset.set((i%5)/5,1-(Math.floor(i/5)+1)/4);t.encoding=THREE.sRGBEncoding;return t;}
 function townBanners12(){if(!IC12.on||!TOWN||TOWN.ban12)return;TOWN.ban12=1;let n=0;TOWN.group.traverse(o=>{const mp=o.material&&o.material.map;if(!o.isMesh||!mp||!((mp.userData&&mp.userData.cache12)||(mp.image&&mp.image.width===64&&mp.image.height===128)))return;
  const m=o.material.clone();m.map=banTex12(h12(o.uuid+n)%10);m.transparent=true;m.alphaTest=.25;m.side=THREE.DoubleSide;o.material=m;n++;});BAN12N=n;}
 let BAN12N=0;setTimeout(townBanners12,1500);

@@ -34,7 +34,7 @@ const KMI541=(()=>{
  const render=(slot,m=0,f=0)=>{const a=Object.hasOwn(art,slot)?art[slot]:null;if(!a)return '';m=(m%pal.length+pal.length)%pal.length;f=(f%6+6)%6;const key=slot+m+f;if(cache.has(key))return cache.get(key);const [edge,fill]=pal[m];const o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" aria-hidden="true" focusable="false" class="gear541"><path d="'+a[0]+'" fill="#121619" stroke="#0a0c0e" stroke-width="5" stroke-linejoin="round"/><path d="'+a[0]+'" fill="'+fill+'" stroke="'+edge+'" stroke-width="2.15" stroke-linejoin="round"/><path d="'+a[1]+'" fill="none" stroke="'+edge+'" opacity=".86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'+(['knight','witch'].includes(slot)?'<path d="'+pattern[f]+'" fill="none" stroke="'+edge+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>';cache.set(key,o);return o};
  const norm=x=>String(x??'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i');
  const hash=s=>[...String(s)].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,0);
- function pick(item,cls,fallback='',knownSlot){
+ function pick(item,cls,fallback='',knownSlot,bicim=false){
   const row=item||{}, raw=norm(knownSlot||row.slot||row.kind||row.type||row.tip),name=norm(row.ad||(row.unid?row.base:row.name)||row.base||row.isim||'');
   const model=/^(knight|witch)-(weapon|armor|helm)-(\d+)-\d+$/.exec(String(row.id||''));
   const series=model?Number(model[3])-(model[1]==='witch'?1:0):-1;
@@ -50,20 +50,11 @@ const KMI541=(()=>{
   if(shape==='armor')shape=mage?'witch':'knight';
   if(shape==='helm'&&mage)shape='hood';
   const material=/bakir|copper|deri|leather|pasli/.test(name)?1:/yosun|moss|orman/.test(name)?2:/firti|storm|buz|ice|kobalt|cobalt/.test(name)?3:/muska|gece|night|menekse/.test(name)?4:/bronz|altin|gold|bronze|kehribar/.test(name)?5:mage?[3,2,4,1,0,5][family]:[0,1,2,5,3,4][family];
+  if(bicim)return shape;
   return render(shape,material,family)||fallback;
  }
- return {render,pick};
+ /* 744: resim gelene kadar tek renk biçim. Parça, sınıf ve silah tipi okunur; eski renkli çizim görünmez. */
+ const yol541=s=>Object.hasOwn(art,s)?art[s][0]:'M27 7 43 27 27 47 11 27z';
+ const siluet=(it,cls,slot)=>'<svg viewBox="0 0 54 54" aria-hidden="true" focusable="false"><path d="'+yol541(pick(it,cls,'',slot,true))+'" fill="#3b342d" stroke="#6d5e4c" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+ return {render,pick,siluet};
 })();
-
-/* Install after prior custom/atlas layers. The custom etched weapon icons stay an opt-in branch. */
-{
- const before541=iconSVG;
- iconSVG=function(it){
-  const old=before541.apply(this,arguments);
-  if(it?.kind!=='gear'||!it.slot||/data-(?:spear241|bow242|dance245|storm246)=/.test(old))return old;
-  const q= !it.unid&&typeof CADI452!=='undefined'?CADI452.read(it):null;
-  const cls=q?'cadi':it.cls||(typeof P!=='undefined'?P?.cls:null);
-  const slot=it.slot==='ring1'||it.slot==='ring2'?'ring':it.slot;
-  return KMI541.pick(q?{...it,f:q.f}:it,cls,old,slot);
- };
-}

@@ -121,6 +121,26 @@ def inline_season(text):
     return pattern.sub(rep, text)
 
 
+GORSEL_KLASOR = ('', 'hero', 'equip547', 'ic12', 'ui12', 'fx13', 'tex')   # '' = assets/*.glb
+GORSEL_IM = '{}/*GORSEL_SURUM*/'
+
+
+def gorsel_surum(name, text):
+    """744: görsel adreslerine içerik özeti (?v=). Dosya değişince adres değişir; önbellekteki eski tasarım yeni oyunda açılamaz."""
+    import json
+    if name != '01d_gorsel744.js':
+        return text
+    if text.count(GORSEL_IM) != 1:
+        sys.exit('hata: 01d_gorsel744.js içinde sürüm işareti yok')
+    A, surum = os.path.join(ROOT, 'assets'), {}
+    for k in GORSEL_KLASOR:
+        for f in sorted(glob.glob(os.path.join(A, k, '*.*'))):
+            if f.endswith('.glb' if not k else ('.glb', '.webp', '.png')):
+                with open(f, 'rb') as fh:
+                    surum[os.path.relpath(f, ROOT).replace(os.sep, '/')] = hashlib.sha1(fh.read()).hexdigest()[:7]
+    return text.replace(GORSEL_IM, json.dumps(surum, separators=(',', ':')))
+
+
 def vendor_script(m):
     url = m.group(1)
     rel = 'build/three.min.js' if url.endswith('three.min.js') else re.split(r'three@[\d.]+/', url)[1]
@@ -132,7 +152,7 @@ def build(single=False):
     def module(path):
         name, text = os.path.basename(path), read(path)
         if not single:
-            return externalize_images(name, externalize(name, text, written))
+            return gorsel_surum(name, externalize_images(name, externalize(name, text, written)))
         if name == '49z_s1img.js':
             return inline_season(text)
         if name == '265_kayitli_darbe_sesi.js':

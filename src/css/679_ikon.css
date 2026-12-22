@@ -4,8 +4,7 @@ html body #upq#upq{display:flex;align-items:center;gap:10px;box-sizing:border-bo
  box-shadow:inset 0 0 0 1px #8d6f45,inset 0 1px 0 1px #f5dda31f,0 4px 14px #000a!important}
 html body #upq#upq>i{width:40px;height:40px;flex:none;border-radius:3px;overflow:hidden;display:grid;place-items:center;
  background:radial-gradient(circle at 50% 40%,#3a2c20,#120d09);box-shadow:inset 0 0 0 1.5px var(--rc,#8d6f45)}
-html body #upq#upq>i :is(.km554-portrait,.km556-portrait,.km548,.km550-jewel,.km552){width:34px!important;height:34px!important}
-html body #upq#upq>i>svg{width:32px;height:32px}
+html body #upq#upq>i .g744{width:34px!important;height:34px!important}
 html body #upq#upq>span{flex:1 1 auto;gap:2px}
 html body #upq#upq>span b{font-size:11px!important;line-height:1.2!important;color:#c9ab74!important;white-space:nowrap}
 html body #upq#upq>span small{font-size:13.5px!important;line-height:1.15!important;color:#fbeed3;white-space:normal;overflow:hidden;
@@ -15,7 +14,7 @@ html body #upq#upq>u{flex:none;max-width:none;white-space:nowrap;text-align:cent
 /* düşen eşya kartı: sağdaki toplama düğmesinin üstüne binmez */
 body.hud-mob .xdc.xdc{right:calc(var(--sr) + 62px);border-radius:4px}
 .xdc.xdc i{width:34px;height:34px;flex:none;overflow:hidden;border-radius:3px;background:#0c0805}
-.xdc.xdc i :is(.km554-portrait,.km556-portrait){width:30px;height:30px}
+.xdc.xdc i .g744{width:30px;height:30px}
 @layer km218{
 /* Kilitli yuva da diğerleri gibi yuvarlak: üstte kilit, altta açılacağı seviye */
 html body.hud-mob #hud #slots#slots .hs.empty:has(.lkv){border:0!important;border-radius:50%!important;
@@ -31,4 +30,4 @@ html body.hud-mob #hud #slots#slots .hs.empty:has(.lkv) .lkv::before{margin:0!im
 .eo113.eo113 i::after{right:-9px;margin-top:-8px;border-width:8px;border-right-width:0;border-left-width:11px}
 body.eo679 .edg.ex{display:none!important}
 /* beceri resmi yuvarlağın içini köşe bırakmadan doldurur */
-body.hud-mob #hud #slots#slots .hs:not(.empty) .ic>svg:has(>svg>image){transform:scale(1.14)}
+body.hud-mob #hud #slots#slots .hs:not(.empty) .ic>svg:has(svg>image){transform:scale(1.14)}

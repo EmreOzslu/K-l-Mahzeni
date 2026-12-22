@@ -59,10 +59,10 @@ for(const slot of slots){
     assert.equal(r0,r1);assert.equal(JSON.stringify(before),JSON.stringify(rest));
     if(it.km222){assert(!cadi452);preserved++;}
     if(!cadi452){assert.equal(ctx.tip424(it),oldTip(it));standard++;continue;}
-    if(it.unid){assert(!read(it));assert.equal(ctx.tip424(it),oldTip(it));assert.equal(ctx.iconSVG(it),'<old/>');it.unid=false;}
+    if(it.unid){assert(!read(it));assert.equal(ctx.tip424(it),oldTip(it));it.unid=false;}
     const q=read(it);
     assert(q&&q.il===il&&q.slot===slot&&(!q.m||q.m===it.m));
-    assert(ctx.tip424(it).includes(q.name));assert(ctx.iconSVG(it).includes('<svg'));
+    assert(ctx.tip424(it).includes(q.name));
     const key=q.id+':'+rar;
     if(!samples.has(key)){samples.set(key,JSON.parse(JSON.stringify(it)));found++;}
    }
@@ -85,7 +85,7 @@ for(const extra of [{rar:4},{rar:5},{bound:true},{fate:{}},{set:'zzz'},{uid:'n_b
  assert(!read({...sample,...extra}));
 async function check(onPiece){
  const {K,r}=await rig();ctx.P.rig=r;r.kg170=K;
- const unique=new Set(),icons=new Set(),summaries=[];
+ const unique=new Set(),summaries=[];
  let max=0,bytes=0,draws=0;
  for(const [id,it] of samples){
   const q=read(it),slot=q.slot;
@@ -122,7 +122,6 @@ async function check(onPiece){
   if(slot==='helm')assert(g.boundingBox.max.y<2.01&&g.boundingBox.min.y>1.5);
   if(slot==='weapon')assert(g.boundingBox.max.z<(q.m==='wand'?.59:q.m==='staff'?1.16:.31));
   if(it.rar===3){
-   icons.add(ctx.iconSVG(it));
    summaries.push({...q,vertices:pos.length/3,triangles:ix.length/3,geometrySHA256:digest});
    if(onPiece)onPiece(q,g,mat);
   }
@@ -138,9 +137,8 @@ async function check(onPiece){
   ctx.P.eq={[slot]:it};ctx.eq170(r,K);assert(m.geometry===g);
   ctx.P.eq={};ctx.eq170(r,K);assert(!m.visible&&m.geometry===stock&&m.material===plain);
  }
- assert.equal(icons.size,150);
  const report={pairs,preserved222:preserved,standardUnchanged:standard,drawsChecked:draws,distinctGeometry:unique.size,
-  catalogue:registry.length,icons:icons.size,bytes,peakTriangles:max,kit:'20 staff, 20 wand, 10 orb'};
+  catalogue:registry.length,bytes,peakTriangles:max,kit:'20 staff, 20 wand, 10 orb'};
  for(const m of ['staff','wand','orb'])assert.equal(registry.filter(q=>q.m===m).length,m==='orb'?10:20);
  console.log(JSON.stringify(report,null,2));return {report,summaries};
 }

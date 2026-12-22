@@ -84,9 +84,9 @@ def test(browser, cls, mobile):
       v.push({...v[0],unid:true});P.inv=v;const before=JSON.stringify(v);openPanel('inv');
       return before===JSON.stringify(v);
     })()""")
-    p.wait_for_function("()=>document.querySelectorAll('.km556-portrait').length===0||[...document.querySelectorAll('.km556-portrait')].every(x=>x.getBoundingClientRect().width>0)",timeout=12000)
+    p.wait_for_function("()=>document.querySelectorAll('.g744-r').length===0||[...document.querySelectorAll('.g744-r')].every(x=>x.getBoundingClientRect().width>0)",timeout=12000)
     png = p.evaluate("""()=>[...document.querySelectorAll('.bag5 button[data-i]')].map(e=>{
-      const art=e.querySelector('.km556-portrait'),old=e.querySelector('.km556-fallback');
+      const art=e.querySelector('.g744-r'),old=e.querySelector('.g744-b');
       return !!(art&&art.getBoundingClientRect().width>0&&getComputedStyle(art).backgroundImage.includes('painterly-400')&&old&&getComputedStyle(old).display==='none');
     })""")
     row = dict(cls=cls,mobile=mobile,starter=first,worn=worn,forged=forge,custom=custom,restored=restored,loan=loan,painted=sum(png),unid=png[-1],immutable=immutable,errors=errors)

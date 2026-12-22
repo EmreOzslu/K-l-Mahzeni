@@ -1,0 +1,3 @@
+dal: claude/gorsel-standart
+tarih: 2026-12-22
+modül: src/js/x/744_gorsel_ikon.js

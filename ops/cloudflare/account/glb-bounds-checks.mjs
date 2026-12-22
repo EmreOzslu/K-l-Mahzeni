@@ -95,7 +95,7 @@ assert.ok(pre>0);
 for(const hasCamera of [false,true]){
  const bytes=glbFixture(hasCamera);
  const patched=patchGlbBounds(src);
- const read=(code)=>Function('THREE','load','const LOW=false,HIGH=true,scene={environment:null};'+code.slice(0,code.indexOf('/* bir GLB'))+
+ const read=(code)=>Function('THREE','load','const LOW=false,HIGH=true,scene={environment:null},GORSEL744={yol:u=>u,iste:(k,run,done)=>run(done,e=>{throw e;})};'+code.slice(0,code.indexOf('/* bir GLB'))+
   'GLTFL={load};return {loadGLB,GLBW};')(THREE,(url,ok,progress,fail)=>{
    assert.equal(url,'assets/fixture.glb');new THREE.GLTFLoader().parse(bytes.slice(0),'',ok,fail);
   });
