@@ -1,0 +1,27 @@
+"""V9-B15 B16 B17 · miras, güç mührü, oynayış eşyaları."""
+import sys
+from ad710_ortak import kos
+G = "const wait=ms=>new Promise(r=>setTimeout(r,ms));const temiz=()=>{BOON_OPEN=false;P.dead=false;P.hp=ST.maxHp;document.querySelectorAll('.modal,#atl7').forEach(x=>x.remove());};const git=async f=>{enterFloor(f,77);for(let i=0;i<220&&!(Z.floor===f&&Z.kind==='dungeon');i++)await wait(120);temiz();};const bek=async(f,n=80)=>{for(let i=0;i<n;i++){if(f())return true;await wait(120)}return false};const tk=n=>{for(let i=0;i<n;i++)XTICK.forEach(x=>{try{x(.05)}catch(e){console.warn('726 tick',e)}})};"
+C = sys.argv[1] if len(sys.argv) > 1 else 'avci'
+async def f(t):
+    J = lambda js: t.pg.evaluate("s=>window.__ev(s)", "(async()=>{" + G + js + "})()")
+    if C == 'avci':
+        r = await J("""localStorage.removeItem(MIR724.K);P.lvl=20;calcStats();await git(9);P.hc=1;P.hcDead=0;tk(1);P.name='Ulf';P.hp=1;ON.run?0:0;P.hcDead=1;tk(1);await bek(()=>document.querySelector('[data-m724]'),60);const b=document.querySelector('[data-m724="yemin"]');if(!b)return 'seçim yok';b.click();const m=MIR724.oku();const q=newPlayer('avci','Yeni',0);MIR724.al(q);const k=MIR724.oku();P.hc=0;P.hcDead=0;return [m.ad,m.iz,q.miras724&&q.miras724.iz,k===null]""")
+        t.ok(r == ['Ulf', 'yemin', 'yemin', True], f'ölen Tek Can iz bıraktı, yeni karakter aldı, iz tükendi {r}')
+        r = await J("""P.miras724={ad:'Ulf',cls:'sovalye',iz:'yemin',f:9,kt:'zombie'};Z.enemies.length=0;const e=spawnEnemy(Z,'zombie',P.x+2,P.z,0,{});P.hp=ST.maxHp*.2;P.fl[0]=3;const h=P.hp;flask(0);const y=[P.hp-h,e.ail.stunned>0,P.hotA];P.miras724=null;P.hp=ST.maxHp*.2;P.hot=0;P.hotA=0;await wait(700);const h2=P.hp;flask(0);const n=[P.hp-h2,P.hotA];
+P.miras724={ad:'Ulf',cls:'sovalye',iz:'yara',f:9,kt:'zombie'};const e2=spawnEnemy(Z,'zombie',P.x+3,P.z,0,{});e2.aggro=1;tk(8);const s2=e2.ail.stunned;P.miras724={ad:'Ulf',cls:'sovalye',iz:'ad',f:10,kt:'zombie'};await git(10);const i=Z.inter.find(i=>i.kind==='mezar724');if(!i)return 'mezar yok';i.act();return [y,n,s2>0,Z.allies.some(a=>a.ad724),P.miras724.gor]""")
+        t.ok(isinstance(r, list) and r[0][1] and (r[0][0]+(r[0][2] or 0)) < (r[1][0]+(r[1][1] or 0))*.7 and r[2] and r[3] and r[4] == 1, f'yemin, yara, ad üçü de oynayışı değiştiriyor {r}')
+        r = await J("""P.miras724=null;P.inv.length=0;P.ess=[];const u=makeUnique(20,'ring');u.unid=0;const g=makeGear(20,2,'ring');g.cor=0;P.inv.push(u,g);P.gold=0;P.mats.kor=0;P.mats.ruh=0;const yok=MHR725.extract(u);P.gold=1e6;P.mats.kor=99;P.mats.ruh=99;const v=MHR725.src(u)?1:0;const uu=makeUnique(20,null,'e726_av_son');uu.unid=0;P.inv.push(uu);const a=MHR725.extract(uu);const n=g.mods.length,g0=P.gold,b=!!MHR725.seal(0,g);const iki=MHR725.dst(g);PTAB='o';const h=XP.ench.html().length;return [yok,a,P.inv.includes(uu),n-g.mods.length,b,g0-P.gold>0,iki||(()=>{g.unid=false;const o=P.eq.ring1;P.eq.ring1=g;UCACHE.sig='';const n=uList().filter(u=>u===UEFF.e726_av_son).length;P.eq.ring1=o;UCACHE.sig='';return n})(),uEffOf(g)||[g.essU,g.rar,uEffOf({rar:4,uid:g.essU})],TZA.imprint.ok(g),h>200]""")
+        t.ok(r == [False, True, False, 1, True, True, 1, 'e726_av_son', False, True], f'mühür: bedelsiz olmaz, eşsiz yok olur, özellik gider, ikinci kez olmaz {r}')
+        print(await J("const uu=makeUnique(20,null,'e726_av_son');uu.unid=0;P.inv.push(uu);return [uu.rar,uu.uid,uu.lock,uEffOf(uu),MHR725.src(uu),P.gold,P.mats]"))
+    r = await J("return [SET.yemin493,...['sovalye','cadi','avci','rahip'].map(c=>ESY726.count(c)),BUNI.filter(b=>b.fx&&b.fx.startsWith('e726')).every(b=>makeUnique(20,null,b.id).uid===b.id)]")
+    t.ok(r[0] is True and min(r[1:5]) >= 12 and r[5], f'sınıf başına en az 12 davranış eşyası {r}')
+    r = await J("""P.lvl=30;P.path=null;calcStats();const out=[];const keys={avci:['a_hizli','a_coklu','a_tuzak','a_yagmur','a_hizli'],rahip:['r_kesik','r_kanmizrak','r_kangolu','r_dalga','r_kesik']}[P.cls];P.load=keys.slice();await git(12);const E0=Object.assign({},P.eq);const olc=async id=>{Object.keys(P.eq).forEach(k=>P.eq[k]=E0[k]);if(id){const it=makeUnique(20,null,'e726_'+id);it.unid=0;it.mods=[];P.eq[it.slot==='ring'?'ring1':it.slot]=it;}UCACHE.sig='';calcStats();ESY726.refresh();tk(12);const on=!id||ESY726.has(id);Z.enemies.length=0;Z.allies.length=0;PROJ.length=0;const L=[];for(let i=0;i<5;i++){const e=spawnEnemy(Z,'zombie',P.x+Math.sin(i*1.26)*(1.6+i%2*1.6),P.z+Math.cos(i*1.26)*(1.6+i%2*1.6),0,{});e.max=e.hp=1e7;e.dmg=0;e.spd=0;e.aggro=1;L.push(e)}
+const X=P.x,Y=P.z;Math.random=mulberry(5);for(let r=0;r<4;r++)for(let i=0;i<5;i++){P.x=X;P.z=Y;P.hp=ST.maxHp;P.mp=ST.maxMp;P.dead=false;P.busy=0;P.act=null;P.cds={};P.face=Math.atan2(L[i].x-P.x,L[i].z-P.z);RAHIP711.S.ruh=60;try{useSkill(i)}catch(e){console.warn('726 '+id,e)}BOT739.S.think=1e9;BOT739.sim(.4)}for(const u of uList())if(u.roll)u.roll();BOT739.sim(3.5);Math.random=mr0;return [id||'yok',on,Math.round(L.reduce((a,e)=>a+1e7-e.hp,0))]};const mr0=Math.random;
+await olc(null);const M=ESY726.my().map(d=>d[0]),A=[];for(let i=0;i<M.length;i++){if(i%2===0)A.push(await olc(null));out.push(await olc(M[i]));}A.push(await olc(null));out.unshift(['yok',A.every(a=>a[1]),A.map(a=>a[2])]);Object.assign(P.eq,E0);return out""")
+    A = sorted(r[0][2]); b = sum(A) / len(A)
+    print('  taban', A)
+    o = {x[0]: round(x[2] / b, 2) for x in r[1:]}
+    t.ok(all(x[1] for x in r) and len(o) == 8, f'{C}: sekiz eşya da takılınca çalışıyor')
+    t.ok(all(.6 <= v <= 1.9 for v in o.values()), f'denge: aynı 10 beceride hasar oranı (eşyasız 1) {o}')
+kos(f, cls=C, q='?lang=tr', raf=16)

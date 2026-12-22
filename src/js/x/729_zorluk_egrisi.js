@@ -1,0 +1,10 @@
+/* 729 · V9-B19 · Birinci bölümün zorluk eğrisi. tools/tests/ad729.py ile ölçüldü (beklenen seviye, 4 sınıf × 3 takım).
+   Önce : 50. kat sıradan düşmanı komşularının 5 katı dayanıyor, Vorh 217 sn sürüyor ve vuruş başına canın %37'sini alıyordu; 20–49 ise 2. kattan üç kat yumuşaktı.
+   Sonra: 50. kat ×0,25 can, ×0,33 hasar. 12–49 arasına yumuşak artış (en çok ×1,35 can, ×1,25 hasar). 1. kat ×0,72 can.
+   Yalnız 1. bölge, gerçek katlar. Kapatma: ?c729=0 */
+const EGRI729=(()=>{
+ const AK=acik710(729);
+ const kat=(ff,boss)=>{if(boss&&ff>=50)return[.25,.33];if(ff<=1)return[.72,1];const k=smooth(clamp((ff-12)/37,0,1));return[1+.35*k,1+.25*k];};
+ if(AK){const _z=zoneMul;zoneMul=function(z){const m=_z.apply(this,arguments);if(m&&typeof m==='object'&&z&&(z.act||0)===0&&z.ff>0&&realFloor(z)&&!z.world&&!z.pvp&&!z.train&&!z.prolog10){const k=kat(z.ff,z.boss);m.hp*=k[0];m.dmg*=k[1];}return m;};}
+ return{kat};
+})();

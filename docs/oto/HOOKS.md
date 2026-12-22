@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-498 fonksiyon sarılıyor, toplam 1886 sarmalayıcı.
+500 fonksiyon sarılıyor, toplam 1901 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -17,6 +17,10 @@ Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşs
 | `dmusSync` | 59_music.js | 76_r1.js | — |
 | `drsTick` | 12c_party.js | 69_fps.js, 99zzzzzzzzzzzz_fix26.js | — |
 | `gBlocked` | 68_guard.js | 99zzzzzzzz_ui20.js | — |
+| `gFmt11` | 99zz_econ11.js | 728_okunur_para.js | — |
+| `gNode11` | 99zz_econ11.js | 728_okunur_para.js | — |
+| `gText11` | 99zz_econ11.js | 728_okunur_para.js | — |
+| `gWalk11` | 99zz_econ11.js | 728_okunur_para.js | — |
 | `loadBgm` | 01b_samples.js | 99e_fix10.js | — |
 | `loadSamples` | 01b_samples.js | 89_perf10.js | — |
 | `lock138` | 138_kilit.js | 153_ipad.js | — |
@@ -53,16 +57,16 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `cost` | rahip711 (20, 711_kan_rahibi) → yolk20 (0, 99zzzzzz_yolk20) |
 | `die` | yolk20 (0, 99zzzzzz_yolk20) → faz5die (0, 80_faz5) → autopsy522 (-50, 522_slop_gelistirme) → bk602 (-90, 602_tepkili_patron) → yz625d (-90, 625_yz_patron) → his590e (-200, 590_mobil_his) |
 | `enemies` | yz621 (5, 621_yz_temel) → yz622 (4, 622_yz_taktik) → yz623 (3, 623_yz_algi) → yz624 (2, 624_yz_uyum) → yz625 (1, 625_yz_patron) → up19 (0, 99zzzzzz_up19) → dyz40 (0, 40_dyz) → gore437 (0, 437_dusman_tepkisi) → yz621j (-100, 621_yz_temel) |
-| `floor` | el713-temiz (999999, 713_on_kat) → derin267 (0, 267_derinlik) → donum268 (0, 268_donum) → din457 (0, 457_dinlenme_tasi) → kapi490 (-5, 490_gece) → kat499 (-10, 499_kat_tasarimi) → g518f (-10, 518_buyuk_gelistirme) → k519f (-12, 519_kasaba_hikaye) → law712 (-20, 712_diyar_yasalari) → yz625f (-30, 625_yz_patron) → el713 (-30, 713_on_kat) → sir714 (-40, 714_gizli_patron) → kavga717 (-50, 717_dusman_kavgasi) → soy716 (-60, 716_uc_soy) → kirik718 (-80, 718_kirilan_mahzen) → iki719 (-90, 719_iki_kotu) → insa720 (-95, 720_kale_insa) → kor670-route (-670, 670_kor_baskisi) |
-| `hit` | elements594 (15, 594_ashfive) → yolk20 (0, 99zzzzzz_yolk20) → yarma17 (0, 99zzzzzzz_cls17) → an35 (0, 35_anim) → denge36 (0, 36_denge) → akis44 (0, 44_akis) → dovus62 (0, 62_dovus) → ortam82 (0, 82_ortam) → izi82h (0, 82_ortam) → reh96-contact (0, 96_rehber) → zincir436 (0, 436_ofke_zinciri) → gore437 (0, 437_dusman_tepkisi) → elem522 (0, 522_slop_gelistirme) → opt527-hit (0, 527_bugfix_opt) → g671 (0, 671_gorsel) → hasim677h (0, 677_hasim) → cehre678h (0, 678_cehre) → rahip711 (0, 711_kan_rahibi) → kavga717 (0, 717_dusman_kavgasi) → kor182 (-1, 182_yedinci_kor) → vurus428 (-1, 428_vurus_agirligi) → imza216 (-2, 216_savas_imzasi) → korHatti273 (-2, 273_esya_imzasi) → darbe219 (-3, 219_darbe_sesi) → cadi452 (-3, 452_cadi_gok_isligi) → temas496 (-3, 496_temasin_iki_izi) → temas502 (-3, 502_kilic_ejder_temasi) → temas508 (-3, 508_hamle_yorunge_temasi) → temas510 (-3, 510_yarik_firtina_temasi) → temas513 (-3, 513_kasirga_isin_temasi) → temas516 (-3, 516_gok_kar_temasi) → temas517 (-3, 517_ezici_atestopu_temasi) → kor579 (-3, 579_kor_ofkesi) → kat499faz (-20, 499_kat_tasarimi) → impact587 (-20, 587_momentum) → mocap588 (-20, 588_mocap_yuz) → tehdit621 (-20, 621_yz_temel) → storm589 (-21, 589_storm) → yz623c (-21, 623_yz_algi) → g518b (-30, 518_buyuk_gelistirme) → his590b (-50, 590_mobil_his) → duel586 (-80, 586_duello) → ash580 (-90, 580_ashbelow_ses) → hasar262 (-100, 262_hasar) → yara604 (-100, 604_darbe_yarasi) → km603 (-120, 603_katmanli_muzik) → bot739 (-900, 739_oto_oyuncu) |
-| `hurt` | rota260 (1000, 260_rota) → kor670-pve (350, 670_kor_baskisi) → yz624u (130, 624_yz_uyum) → kd599 (120, 599_karsi_durus) → nan527-hurt (99, 527_bugfix_opt) → avci710 (50, 710_golge_avcisi) → yolk20 (0, 99zzzzzz_yolk20) → faz5hu (0, 80_faz5) → zincir436 (0, 436_ofke_zinciri) → law712 (0, 712_diyar_yasalari) → soy716 (0, 716_uc_soy) → iki719 (0, 719_iki_kotu) → insa720 (0, 720_kale_insa) → g518h (-5, 518_buyuk_gelistirme) → ash_autopsy522 (-10, 522_slop_gelistirme) → yz625h (-55, 625_yz_patron) → mocap588 (-60, 588_mocap_yuz) → yz624l (-60, 624_yz_uyum) → his590d (-200, 590_mobil_his) → bot739 (-900, 739_oto_oyuncu) → km603 (-999, 603_katmanli_muzik) |
-| `kill` | lowpass (200, 436_ofke_zinciri) → fun16-kara (100, 261_kanca) → fun16-cagri (100, 261_kanca) → fun16-patlayan (100, 261_kanca) → fun16-lejyon (100, 261_kanca) → fun16-firtina (100, 261_kanca) → fun16-parali (100, 261_kanca) → fun16-evcil (100, 261_kanca) → fun16-seri (100, 261_kanca) → fun16-taklitci (100, 261_kanca) → ash_tac522 (10, 522_slop_gelistirme) → bolum43 (5, 43_bolum) → bolum485 (5, 485_bolum1) → big15-bk (5, 527_bugfix_opt) → sir714g (5, 714_gizli_patron) → weapon (3, 677_hasim) → yol18 (0, 99zzzzzz_yol18) → yolk20 (0, 99zzzzzz_yolk20) → kamera34 (0, 34_v1) → denge36 (0, 36_denge) → akis44 (0, 44_akis) → glif165 (0, 165_glif) → donum268 (0, 268_donum) → y493kapi (0, 493_yemin) → big15-style (0, 527_bugfix_opt) → big15-seas (0, 527_bugfix_opt) → big15-gem (0, 527_bugfix_opt) → gfx17-sty (0, 527_bugfix_opt) → flw56-kill (0, 527_bugfix_opt) → cmb65-ofk (0, 527_bugfix_opt) → ash580 (0, 580_ashbelow_ses) → kul676 (0, 676_kul_yuku) → cehre678k (0, 678_cehre) → avci710 (0, 710_golge_avcisi) → rahip711 (0, 711_kan_rahibi) → law712 (0, 712_diyar_yasalari) → sir714 (0, 714_gizli_patron) → soy716 (0, 716_uc_soy) → halk721 (0, 721_yasayan_halk) → vurus428k (-1, 428_vurus_agirligi) → his681 (-5, 681_his) → g518k (-10, 518_buyuk_gelistirme) → mocap588 (-20, 588_mocap_yuz) → yz622k (-25, 622_yz_taktik) → yz624k (-26, 624_yz_uyum) → yz625k (-27, 625_yz_patron) → kg600 (-40, 600_kadim_ganimet) → bk602 (-60, 602_tepkili_patron) → haskVictory597 (-68, 597_hask_odulu) → finish594 (-70, 594_ashfive) → live583 (-99, 583_canli_ses) → bot739 (-900, 739_oto_oyuncu) |
+| `floor` | el713-temiz (999999, 713_on_kat) → derin267 (0, 267_derinlik) → donum268 (0, 268_donum) → din457 (0, 457_dinlenme_tasi) → kapi490 (-5, 490_gece) → kat499 (-10, 499_kat_tasarimi) → g518f (-10, 518_buyuk_gelistirme) → k519f (-12, 519_kasaba_hikaye) → law712 (-20, 712_diyar_yasalari) → yz625f (-30, 625_yz_patron) → el713 (-30, 713_on_kat) → sir714 (-40, 714_gizli_patron) → kavga717 (-50, 717_dusman_kavgasi) → soy716 (-60, 716_uc_soy) → kirik718 (-80, 718_kirilan_mahzen) → miras724 (-86, 724_miras) → yol723 (-88, 723_yoldas) → iki719 (-90, 719_iki_kotu) → hik722 (-90, 722_kapiyi_tutan) → insa720 (-95, 720_kale_insa) → kor670-route (-670, 670_kor_baskisi) |
+| `hit` | elements594 (15, 594_ashfive) → yolk20 (0, 99zzzzzz_yolk20) → yarma17 (0, 99zzzzzzz_cls17) → an35 (0, 35_anim) → denge36 (0, 36_denge) → akis44 (0, 44_akis) → dovus62 (0, 62_dovus) → ortam82 (0, 82_ortam) → izi82h (0, 82_ortam) → reh96-contact (0, 96_rehber) → zincir436 (0, 436_ofke_zinciri) → gore437 (0, 437_dusman_tepkisi) → elem522 (0, 522_slop_gelistirme) → opt527-hit (0, 527_bugfix_opt) → g671 (0, 671_gorsel) → hasim677h (0, 677_hasim) → cehre678h (0, 678_cehre) → rahip711 (0, 711_kan_rahibi) → kavga717 (0, 717_dusman_kavgasi) → esya726 (0, 726_oynayis_esyasi) → kor182 (-1, 182_yedinci_kor) → vurus428 (-1, 428_vurus_agirligi) → imza216 (-2, 216_savas_imzasi) → korHatti273 (-2, 273_esya_imzasi) → darbe219 (-3, 219_darbe_sesi) → cadi452 (-3, 452_cadi_gok_isligi) → temas496 (-3, 496_temasin_iki_izi) → temas502 (-3, 502_kilic_ejder_temasi) → temas508 (-3, 508_hamle_yorunge_temasi) → temas510 (-3, 510_yarik_firtina_temasi) → temas513 (-3, 513_kasirga_isin_temasi) → temas516 (-3, 516_gok_kar_temasi) → temas517 (-3, 517_ezici_atestopu_temasi) → kor579 (-3, 579_kor_ofkesi) → kat499faz (-20, 499_kat_tasarimi) → impact587 (-20, 587_momentum) → mocap588 (-20, 588_mocap_yuz) → tehdit621 (-20, 621_yz_temel) → storm589 (-21, 589_storm) → yz623c (-21, 623_yz_algi) → g518b (-30, 518_buyuk_gelistirme) → his590b (-50, 590_mobil_his) → duel586 (-80, 586_duello) → ash580 (-90, 580_ashbelow_ses) → hasar262 (-100, 262_hasar) → yara604 (-100, 604_darbe_yarasi) → km603 (-120, 603_katmanli_muzik) → bot739 (-900, 739_oto_oyuncu) |
+| `hurt` | rota260 (1000, 260_rota) → kor670-pve (350, 670_kor_baskisi) → yz624u (130, 624_yz_uyum) → kd599 (120, 599_karsi_durus) → nan527-hurt (99, 527_bugfix_opt) → avci710 (50, 710_golge_avcisi) → miras724 (5, 724_miras) → yolk20 (0, 99zzzzzz_yolk20) → faz5hu (0, 80_faz5) → zincir436 (0, 436_ofke_zinciri) → law712 (0, 712_diyar_yasalari) → soy716 (0, 716_uc_soy) → iki719 (0, 719_iki_kotu) → insa720 (0, 720_kale_insa) → g518h (-5, 518_buyuk_gelistirme) → ash_autopsy522 (-10, 522_slop_gelistirme) → yz625h (-55, 625_yz_patron) → mocap588 (-60, 588_mocap_yuz) → yz624l (-60, 624_yz_uyum) → his590d (-200, 590_mobil_his) → bot739 (-900, 739_oto_oyuncu) → km603 (-999, 603_katmanli_muzik) |
+| `kill` | lowpass (200, 436_ofke_zinciri) → fun16-kara (100, 261_kanca) → fun16-cagri (100, 261_kanca) → fun16-patlayan (100, 261_kanca) → fun16-lejyon (100, 261_kanca) → fun16-firtina (100, 261_kanca) → fun16-parali (100, 261_kanca) → fun16-evcil (100, 261_kanca) → fun16-seri (100, 261_kanca) → fun16-taklitci (100, 261_kanca) → ash_tac522 (10, 522_slop_gelistirme) → bolum43 (5, 43_bolum) → bolum485 (5, 485_bolum1) → big15-bk (5, 527_bugfix_opt) → sir714g (5, 714_gizli_patron) → weapon (3, 677_hasim) → yol18 (0, 99zzzzzz_yol18) → yolk20 (0, 99zzzzzz_yolk20) → kamera34 (0, 34_v1) → denge36 (0, 36_denge) → akis44 (0, 44_akis) → glif165 (0, 165_glif) → donum268 (0, 268_donum) → y493kapi (0, 493_yemin) → big15-style (0, 527_bugfix_opt) → big15-seas (0, 527_bugfix_opt) → big15-gem (0, 527_bugfix_opt) → gfx17-sty (0, 527_bugfix_opt) → flw56-kill (0, 527_bugfix_opt) → cmb65-ofk (0, 527_bugfix_opt) → ash580 (0, 580_ashbelow_ses) → kul676 (0, 676_kul_yuku) → cehre678k (0, 678_cehre) → avci710 (0, 710_golge_avcisi) → rahip711 (0, 711_kan_rahibi) → law712 (0, 712_diyar_yasalari) → sir714 (0, 714_gizli_patron) → soy716 (0, 716_uc_soy) → halk721 (0, 721_yasayan_halk) → hik722 (0, 722_kapiyi_tutan) → vurus428k (-1, 428_vurus_agirligi) → his681 (-5, 681_his) → g518k (-10, 518_buyuk_gelistirme) → mocap588 (-20, 588_mocap_yuz) → yz622k (-25, 622_yz_taktik) → yz624k (-26, 624_yz_uyum) → yz625k (-27, 625_yz_patron) → kg600 (-40, 600_kadim_ganimet) → bk602 (-60, 602_tepkili_patron) → haskVictory597 (-68, 597_hask_odulu) → finish594 (-70, 594_ashfive) → live583 (-99, 583_canli_ses) → bot739 (-900, 739_oto_oyuncu) |
 | `postSkill` | akici439 (0, 439_akici_dovus) → silah498 (0, 498_silah_tarzi) |
-| `preFloor` | el713-isaret (999999, 713_on_kat) → bolum485 (50, 485_bolum1) → kat499cfg (-50, 499_kat_tasarimi) |
-| `preHit` | kd599 (40, 599_karsi_durus) → yz623h (12, 623_yz_algi) → yz622h (10, 622_yz_taktik) → yz624b (8, 624_yz_uyum) → dovus62 (5, 62_dovus) → elem522 (5, 522_slop_gelistirme) → yolk20 (0, 99zzzzzz_yolk20) → faz5ph (0, 80_faz5) → izi82p (0, 82_ortam) → zincir436 (0, 436_ofke_zinciri) → gore437 (0, 437_dusman_tepkisi) → hasim677 (0, 677_hasim) → avci710 (0, 710_golge_avcisi) → rahip711 (0, 711_kan_rahibi) → law712 (0, 712_diyar_yasalari) → sir714 (0, 714_gizli_patron) → sir714b (0, 714_gizli_patron) → iki719 (0, 719_iki_kotu) → kat499vur (-20, 499_kat_tasarimi) → g518p (-20, 518_buyuk_gelistirme) → his590a (-50, 590_mobil_his) → soy716 (-50, 716_uc_soy) → duel586 (-80, 586_duello) → kor579 (-90, 579_kor_ofkesi) → ash580 (-90, 580_ashbelow_ses) |
+| `preFloor` | el713-isaret (999999, 713_on_kat) → bolum485 (50, 485_bolum1) → para728 (0, 728_okunur_para) → kat499cfg (-50, 499_kat_tasarimi) |
+| `preHit` | kd599 (40, 599_karsi_durus) → yz623h (12, 623_yz_algi) → yz622h (10, 622_yz_taktik) → yz624b (8, 624_yz_uyum) → dovus62 (5, 62_dovus) → elem522 (5, 522_slop_gelistirme) → yolk20 (0, 99zzzzzz_yolk20) → faz5ph (0, 80_faz5) → izi82p (0, 82_ortam) → zincir436 (0, 436_ofke_zinciri) → gore437 (0, 437_dusman_tepkisi) → hasim677 (0, 677_hasim) → avci710 (0, 710_golge_avcisi) → rahip711 (0, 711_kan_rahibi) → law712 (0, 712_diyar_yasalari) → sir714 (0, 714_gizli_patron) → sir714b (0, 714_gizli_patron) → iki719 (0, 719_iki_kotu) → esya726 (0, 726_oynayis_esyasi) → kat499vur (-20, 499_kat_tasarimi) → g518p (-20, 518_buyuk_gelistirme) → his590a (-50, 590_mobil_his) → soy716 (-50, 716_uc_soy) → duel586 (-80, 586_duello) → kor579 (-90, 579_kor_ofkesi) → ash580 (-90, 580_ashbelow_ses) |
 | `preSkill` | silah498 (10, 498_silah_tarzi) → akici439 (0, 439_akici_dovus) → sir714 (0, 714_gizli_patron) |
 | `roll` | yolk20 (0, 99zzzzzz_yolk20) → tempo418 (0, 418_ganimet_temposu) → avci710 (0, 710_golge_avcisi) → law712 (0, 712_diyar_yasalari) → aynaYankisi273 (-2, 273_esya_imzasi) → yz624r (-20, 624_yz_uyum) → his590c (-50, 590_mobil_his) |
-| `skill` | yolk20 (0, 99zzzzzz_yolk20) → kor182 (0, 182_yedinci_kor) → imza216 (0, 216_savas_imzasi) → darbe219 (0, 219_darbe_sesi) → tempo418 (0, 418_ganimet_temposu) → zincir436 (0, 436_ofke_zinciri) → hareket438 (0, 438_hareket_canlisi) → his681s (0, 681_his) → law712 (0, 712_diyar_yasalari) → sir714 (0, 714_gizli_patron) → sir714c (0, 714_gizli_patron) → vurus428s (-1, 428_vurus_agirligi) → beceri435 (-1, 435_guclu_beceri) → kor579 (-3, 579_kor_ofkesi) → mocap588 (-5, 588_mocap_yuz) → tehdit621s (-20, 621_yz_temel) → yz623s (-20, 623_yz_algi) → focusRelease589 (-42, 589_storm) → his607 (-50, 590_mobil_his) → kg600 (-50, 600_kadim_ganimet) → akici439 (-1000, 439_akici_dovus) → ko632 (-1000, 632_kare_olcum) |
+| `skill` | yolk20 (0, 99zzzzzz_yolk20) → kor182 (0, 182_yedinci_kor) → imza216 (0, 216_savas_imzasi) → darbe219 (0, 219_darbe_sesi) → tempo418 (0, 418_ganimet_temposu) → zincir436 (0, 436_ofke_zinciri) → hareket438 (0, 438_hareket_canlisi) → his681s (0, 681_his) → law712 (0, 712_diyar_yasalari) → sir714 (0, 714_gizli_patron) → sir714c (0, 714_gizli_patron) → esya726 (0, 726_oynayis_esyasi) → vurus428s (-1, 428_vurus_agirligi) → beceri435 (-1, 435_guclu_beceri) → kor579 (-3, 579_kor_ofkesi) → mocap588 (-5, 588_mocap_yuz) → tehdit621s (-20, 621_yz_temel) → yz623s (-20, 623_yz_algi) → focusRelease589 (-42, 589_storm) → his607 (-50, 590_mobil_his) → kg600 (-50, 600_kadim_ganimet) → akici439 (-1000, 439_akici_dovus) → ko632 (-1000, 632_kare_olcum) |
 | `wardenChestOpen` | haskDescent597 (0, 597_hask_odulu) |
 
 ## En çok sarılanlar
@@ -72,7 +76,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `dealHit` | 07_combat.js | 69 | 14_more → 15_big → 16_fun → 16_fun → 17_gfx → 17_gfx → 17_gfx → 17_gfx → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 19_ascend → 29_godhood → 31_padnav → 32_more → 34_mobclean → 36_auto → 46_lords → 46_lords → 52_sefer → 53_design → 54_craft → 55_qol → 60_final → 61_v15 → 61_v15 → 62_impact → 63_innov → 63_innov → 64_anim → 65_combat2 → 65_combat2 → 65_combat2 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 66_combat3 → 77_r2 → 77_r2 → 85_feel → 86_net10 → 95_col10 → 99u_train10 → 99x_bal11 → 99z_boss11 → 99zzz_di15b → 99zzz_di15c → 99zzz_di15e → 99zzz_di15f → 99zzz_di15f → 99zzz_en12 → 99zzz_fx13 → 99zzz_v12 → 99zzzzzz_on → 99zzzzzzzz_fx18 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cnt25 → 67_okunur → 257_dusman_darbe_tepkisi → 454_kivilcim_temasi → 458_buz_halkasi → 557_el_mahzen → 634_darbe_boyut |
 | `killEnemy` | 07_combat.js | 67 | 13_content → 14_more → 15_big → 15_big → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 18_km2 → 19_ascend → 20_mid → 21_fun2 → 21_fun2 → 21_fun2 → 29_godhood → 31_padnav → 38_wave2 → 39_wave3 → 40_wave4 → 40_wave4 → 45_town3 → 46_lords → 46_lords → 50_season → 52_sefer → 54_craft → 55_qol → 61_v15 → 63_innov → 63_innov → 64_anim → 65_combat2 → 76_r1 → 77_r2 → 77_r2 → 77_r2 → 77_r2 → 78_r3 → 84_regions2 → 89_perf10 → 90_flow10 → 90_flow10 → 98_town10 → 99l_ilahgate10 → 99r_coop10 → 99u_train10 → 99u_train10 → 99x_bal11 → 99zzz_content12 → 99zzz_di15b → 99zzz_di15e → 99zzz_di15f → 99zzz_di15f → 99zzz_di15f → 99zzz_en12 → 99zzz_fx13 → 99zzz_ic12 → 99zzz_snd12 → 99zzz_v12 → 99zzzzzz_on → 99zzzzzz_r5k8 → 99zzzzzzz_cls17 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cnt25 → 415_ganimet_orani |
 | `renderPanel` | 09_ui.js | 65 | 47_fix → 49_kahya → 53_design → 54_craft → 54_craft → 55_qol → 65_combat2 → 76_r1 → 99zz_econ11 → 99zzz_di15c → 99zzz_di15e → 99zzz_ic12 → 99zzz_rk17 → 99zzzzz_inv14 → 99zzzzz_set15 → 99zzzzz_set15 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_r3 → 99zzzzzz_yol18 → 99zzzzzzzzzzz_ui25 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 → 33_ayar → 36_denge → 42_yuks → 44_akis → 64_hz → 66_ganimet → 67_okunur → 69_erisim → 70_kutu → 76_faz1 → 77_faz2 → 80_faz5 → 83_vitrin → 107_panel → 109_okunur → 110_efekt → 113_okyon → 120_arama → 126_cila → 129_kisa → 130_klipayar → 149_npccol → 156_mucevher → 158_tierikon → 159_efsmuc → 173_hareket → 181_web_yenile → 233_npc_diyalog → 416_sovalye_talim → 530_demirci_katalog → 537_ayarlar_paneli → 550_mucevher_tuketim → 605_koz_arsivi → 615_inventory_clarity → 616_settings_quick_start → 618_skill_panel_layers → 626_ash_well_route → 626_panel_sade |
-| `setHTML` | 09_ui.js | 54 | 18_km2 → 51_cloud → 56_flow → 61_v15 → 62_impact → 76_r1 → 78_r3 → 80_mobile → 89_perf10 → 99_vfx10 → 99i_safe10 → 99v_vol10 → 99zzz_a11y12 → 99zzz_body12 → 99zzz_fx13 → 99zzz_i18n12 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_v12 → 99zzzz_set14 → 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzz_prf25 → 99zzzzzzzzzzz_ui25 → 99zzzzzzzzzzzzzz_gate27 → 31_net → 73_atolye → 76_faz1 → 77_faz2 → 95_studyo → 109_okunur → 110_efekt → 113_okyon → 132_netlik → 138_kilit → 141_hudtek → 260_rota → 262_hasar → 263_kayit → 269_para → 437_dusman_tepkisi → 439_akici_dovus → 486_fps60 → 493_yemin → 499_kat_tasarimi → 584_mobil_rahat → 590_mobil_his → 591_ilk3 → 593_duzen → 599_karsi_durus → 601_kul_unutus → 602_tepkili_patron → 603_katmanli_muzik → 613_mobile_skill_shades → 620_mobile_scene_grade |
+| `setHTML` | 09_ui.js | 55 | 18_km2 → 51_cloud → 56_flow → 61_v15 → 62_impact → 76_r1 → 78_r3 → 80_mobile → 89_perf10 → 99_vfx10 → 99i_safe10 → 99v_vol10 → 99zzz_a11y12 → 99zzz_body12 → 99zzz_fx13 → 99zzz_i18n12 → 99zzz_perf12 → 99zzz_tex12 → 99zzz_v12 → 99zzzz_set14 → 99zzzzzzzzzzz_net25 → 99zzzzzzzzzzz_prf25 → 99zzzzzzzzzzz_ui25 → 99zzzzzzzzzzzzzz_gate27 → 31_net → 73_atolye → 76_faz1 → 77_faz2 → 95_studyo → 109_okunur → 110_efekt → 113_okyon → 132_netlik → 138_kilit → 141_hudtek → 260_rota → 262_hasar → 263_kayit → 269_para → 437_dusman_tepkisi → 439_akici_dovus → 486_fps60 → 493_yemin → 499_kat_tasarimi → 584_mobil_rahat → 590_mobil_his → 591_ilk3 → 593_duzen → 599_karsi_durus → 601_kul_unutus → 602_tepkili_patron → 603_katmanli_muzik → 613_mobile_skill_shades → 620_mobile_scene_grade → 722_kapiyi_tutan |
 | `applyStance180` | 180_oyun_hareket.js | 52 | 310_savas_yon_gecisi → 314_bekci_zincir_hatti → 318_cadi_salim → 319_sovalye_durus → 323_mizrak_destek → 342_avci_basisi → 349_avci_mocap_pickup → 371_kul_gecis → 375_sovalye_tam_durus → 377_sovalye_yuruyus_klip → 379_sovalye_tam_kosu → 380_sovalye_elden_alma → 381_sovalye_gecis → 382_sovalye_bakin → 384_sovalye_yon_gecisi → 385_sovalye_omuz_yuruyus → 386_sovalye_yurukosu → 387_sovalye_kosu_fren → 396_sovalye_yarma → 398_sovalye_kosudan_yuruyuse → 399_sovalye_durustan_kosu → 402_sovalye_dikdonus → 405_sovalye_yarma_acilis → 410_sovalye_ezici → 413_kul_hamlesi_inis → 414_kul_hamlesi_gard → 416_sovalye_talim → 417_sovalye_kosu_donus → 420_sovalye_nara → 426_omuz_kusagi → 427_cadi_durus → 428_vurus_agirligi → 429_mobil_online → 432_cadi_yuruyus → 434_akrobatik_vurgu → 434_akrobatik_vurgu → 435_guclu_beceri → 446_sovalye_donus → 455_mocap_beceri → 457_dinlenme_tasi → 465_sovalye_taban → 466_cadi_agirlik → 467_sovalye_garda_gecis → 566_cadi_bakis → 572_sovalye_nobet → 576_cadi_gecis → 579_kor_ofkesi → 585_ashengine → 587_momentum → 588_mocap_yuz → 589_storm → 675_motionstudy |
 | `enterFloor` | 10_main.js | 48 | 13_content → 13_content → 14_more → 15_big → 15_big → 16_fun → 18_km2 → 18_km2 → 20_mid → 21_fun2 → 24_layouts → 24b_regions → 37_wave1 → 38_wave2 → 39_wave3 → 39_wave3 → 40_wave4 → 41_props → 43_world2 → 46_lords → 61_v15 → 63_innov → 63_innov → 66_combat3 → 70_perf → 77_r2 → 77_r2 → 78_r3 → 78_r3 → 78_r3 → 84_regions2 → 86_net10 → 95_col10 → 98_town10 → 99r_coop10 → 99x_bal11 → 99zzzzzz_r5k8 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzzz_kale21 → 99zzzzzzzzzzzzzzz_fix28 → 63_inis → 151_kuyu2 → 152_decal → 154_isik → 261_kanca → 297_yukleme → 628_sanat |
 | `animRig` | 04_rig.js | 45 | 23_hero → 64_anim → 70_perf → 77_r2 → 88_look → 91_rig10 → 93_anim10 → 94_grip10 → 98_town10 → 98_town10 → 99p_sfx10 → 99q_netfx10 → 99x_bal11 → 99zzz_body12 → 99zzzzz_grip15 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 99zzzzzz_r2 → 99zzzzzz_y16 → 99zzzzzzz_cls17 → 99zzzzzzz_cls17 → 99zzzzzzz_dus35 → 99zzzzzzzzzz_pose24 → 99zzzzzzzzzzzzz_kale21 → 38_suslem → 99_beden → 99_canli → 99_canli → 99_canli → 99_patron → 102_dusman → 103_dort → 105_kahraman → 125_klip → 168_duru → 168_duru → 168_duru → 171_yuruyus → 172_boy → 215_savas_pozu → 257_dusman_darbe_tepkisi → 354_npc_mocap → 357_npc_myrwen → 589_storm → 635_bestiyar_modelleri |
@@ -86,11 +90,11 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `uCast` | 07d_extra.js | 21 | 13_content → 15_big → 186_kiyamet_asasi → 187_kiyamet_arbaleti → 189_ejder_mizragi → 190_golge_yayi → 194_ruh_kuresi → 195_kan_degnegi → 196_agir_arbalet → 197_kiyamet_disi → 198_falanks_kargisi → 201_kuzgun_yayi → 202_firtina_degnegi → 204_kul_mizragi → 205_ay_kanatlari → 206_cifte_arbalet → 207_kizil_gonder → 208_km20_silah_a → 209_km20_silah_b → 216_savas_imzasi → 219_darbe_sesi |
 | `playerDie` | 10_main.js | 21 | 13_content → 14_more → 16_fun → 18_km2 → 18_km2 → 31_padnav → 52_sefer → 55_qol → 61_v15 → 63_innov → 76_r1 → 78_r3 → 78_r3 → 85_feel → 99zzz_snd12 → 99zzzzzz_on → 99zzzzzzzzzzz_cnt25 → 63_inis → 96_rehber → 518_buyuk_gelistirme → 597_hask_odulu |
 | `dropItem` | 08_events.js | 19 | 08_events → 13_content → 15_big → 18_km2 → 18_km2 → 38_wave2 → 53_design → 60_final → 99h_ntf10 → 99x_bal11 → 99zzzzzz_dov16 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzz_fix26 → 34_v1 → 44_akis → 66_ganimet → 76_faz1 → 493_yemin → 518_buyuk_gelistirme |
+| `v` | 223_yeni_zirh.js | 17 | 262_hasar → 433_fare_kilit → 451_sovalye_ocak → 499_kat_tasarimi → 530_demirci_katalog → 590_mobil_his → 599_karsi_durus → 600_kadim_ganimet → 607_su_rotasi → 613_mobile_skill_shades → 632_kare_olcum → 671_gorsel → 679_ikon → 684_panel → 723_yoldas → 728_okunur_para → 739_oto_oyuncu |
+| `tipHTML` | 05_items.js | 16 | 13_content → 15_big → 18_km2 → 77_r2 → 99zzz_di15c → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_ui25 → 156_mucevher → 160_guclendir → 164_set6 → 273_esya_imzasi → 493_yemin → 498_silah_tarzi → 523_item_uretim → 600_kadim_ganimet → 725_guc_muhru |
 | `calcStats` | 05_items.js | 16 | 53_design → 54_craft → 65_combat2 → 65_combat2 → 66_combat3 → 99zzz_di15c → 99zzz_en12 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzz_cnt25 → 159_efsmuc → 164_set6 → 225_ilk_kiyafet → 436_ofke_zinciri → 522_slop_gelistirme → 711_kan_rahibi |
-| `tipHTML` | 05_items.js | 15 | 13_content → 15_big → 18_km2 → 77_r2 → 99zzz_di15c → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_ui25 → 156_mucevher → 160_guclendir → 164_set6 → 273_esya_imzasi → 493_yemin → 498_silah_tarzi → 523_item_uretim → 600_kadim_ganimet |
 | `gainXp` | 07_combat.js | 15 | 15_big → 17_gfx → 18_km2 → 21_fun2 → 99r_coop10 → 99zzz_di15b → 99zzz_di15f → 99zzzzzzzzzzzz_fix26 → 99zzzzzzzzzzzzzz_gate27 → 36_denge → 76_faz1 → 80_faz5 → 155_yuva → 583_canli_ses → 588_mocap_yuz |
 | `eq170` | 170_sovalye.js | 15 | 183_kiyamet → 213_pelerin_akisi → 223_yeni_zirh → 225_ilk_kiyafet → 424_esya_kademesi → 429_mobil_online → 451_sovalye_ocak → 452_cadi_gok_isligi → 520_bes_emanet → 531_koleksiyon_kusan → 539_zirh_oturusu → 540_migfer_uyumu → 546_alt_kusanis → 553_kusanilan_gorunum → 628_sanat |
-| `v` | 223_yeni_zirh.js | 15 | 262_hasar → 433_fare_kilit → 451_sovalye_ocak → 499_kat_tasarimi → 530_demirci_katalog → 590_mobil_his → 599_karsi_durus → 600_kadim_ganimet → 607_su_rotasi → 613_mobile_skill_shades → 632_kare_olcum → 671_gorsel → 679_ikon → 684_panel → 739_oto_oyuncu |
 | `setWeapon` | 04_rig.js | 14 | 22_assets → 94_grip10 → 99w_cls10 → 99zzz_tex13 → 38_suslem → 72_varlik → 191_tutulma_ciftesi → 199_hilal_bicaklari → 205_ay_kanatlari → 208_km20_silah_a → 224_yeni_silahlar → 498_silah_tarzi → 531_koleksiyon_kusan → 553_kusanilan_gorunum |
 | `sfx` | 01_util.js | 14 | 47_fix → 49_kahya → 90_flow10 → 99p_sfx10 → 99zzz_di15 → 99zzz_snd12 → 99zzzzzz_fix16 → 99zzzzzz_r2 → 97_studyo → 580_ashbelow_ses → 583_canli_ses → 592_ses_miks → 628_sanat → 629_mahzen_adim |
 | `dropLoot` | 08_events.js | 13 | 13_content → 15_big → 18_km2 → 28_balance → 39_wave3 → 45_town3 → 99zzzzzzzzzzz_cnt25 → 99zzzzzzzzzzzz_fix26 → 44_akis → 47_cimri → 66_ganimet → 76_faz1 → 415_ganimet_orani |
@@ -99,8 +103,8 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `dropGold` | 08_events.js | 12 | 13_content → 15_big → 16_fun → 16_fun → 18_km2 → 21_fun2 → 39_wave3 → 99zzz_v12 → 99zzzzzz_dov16 → 99zzzzzzzzzzzz_fix26 → 47_cimri → 66_ganimet |
 | `tipFull` | 09_ui.js | 12 | 13_content → 14_more → 15_big → 54_craft → 497_isci_rotasi → 518_buyuk_gelistirme → 520_bes_emanet → 531_koleksiyon_kusan → 539_zirh_oturusu → 540_migfer_uyumu → 546_alt_kusanis → 628_sanat |
 | `makeGear` | 05_items.js | 12 | 18_km2 → 54_craft → 55_qol → 99zzz_di15c → 99zzz_end12 → 47_cimri → 66_ganimet → 156_mucevher → 222_yeni_ganimet → 418_ganimet_temposu → 452_cadi_gok_isligi → 542_kalip_dengesi |
+| `startGame` | 10_main.js | 12 | 40_wave4 → 42_vo → 99zzz_a11y12 → 99zzzzzzzzzzzzzz_intro27 → 121_ozet → 155_yuva → 156_mucevher → 176_gemi_acilis → 225_ilk_kiyafet → 297_yukleme → 527_bugfix_opt → 724_miras |
 | `iconSVG` | 09c_icons.js | 12 | 99zzz_ic12 → 224_yeni_silahlar → 224_yeni_silahlar → 224_yeni_silahlar → 224_yeni_silahlar → 452_cadi_gok_isligi → 541_esya_ikonlari → 548_esya_portre → 550_mucevher_tuketim → 552_kategori_portre → 554_boyali_esya → 556_yeni_esya_resimleri |
-| `startGame` | 10_main.js | 11 | 40_wave4 → 42_vo → 99zzz_a11y12 → 99zzzzzzzzzzzzzz_intro27 → 121_ozet → 155_yuva → 156_mucevher → 176_gemi_acilis → 225_ilk_kiyafet → 297_yukleme → 527_bugfix_opt |
 | `dmgNum` | 09_ui.js | 11 | 56_flow → 61_v15 → 65_combat2 → 70_perf → 77_r2 → 99zzz_di15b → 99zzz_di15e → 99zzz_v12 → 99zzzzzz_on → 67_okunur → 76_faz1 |
 | `u170` | 170_sovalye.js | 11 | 213_pelerin_akisi → 214_silah_tutus → 386_sovalye_yurukosu → 388_sovalye_sirt_kalkani → 407_sovalye_pelerin → 416_sovalye_talim → 417_sovalye_kosu_donus → 422_sovalye_kalkan → 498_silah_tarzi → 577_sovalye_gecit → 589_storm |
 | `descend` | 10_main.js | 10 | 13_content → 18_km2 → 18_km2 → 20_mid → 21_fun2 → 45_town3 → 46_lords → 52_sefer → 99zzzzzzzzzzz_cnt25 → 485_bolum1 |
@@ -108,6 +112,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `buildTiles` | 06_world.js | 10 | 25_world → 30_tex → 75_biomes → 84_regions2 → 90_flow10 → 99j_terrain10 → 99yk_kasaba148 → 99zzz_perf12 → 99zzzzzz_r4b → 134_kk |
 | `showTitle` | 10_main.js | 10 | 73_front → 89_perf10 → 96_rehber → 121_ozet → 150_karakter → 211_ux_baslangic → 235_ilk_yukseltme → 540_migfer_uyumu → 553_kusanilan_gorunum → 597_hask_odulu |
 | `breakProp` | 08_events.js | 9 | 16_fun → 37_wave1 → 99zzzzzz_dov16 → 499_kat_tasarimi → 580_ashbelow_ses → 583_canli_ses → 712_diyar_yasalari → 713_on_kat → 718_kirilan_mahzen |
+| `flask` | 10_main.js | 9 | 40_wave4 → 56_flow → 583_canli_ses → 584_mobil_rahat → 588_mocap_yuz → 590_mobil_his → 602_tepkili_patron → 714_gizli_patron → 724_miras |
 | `gatherStats` | 05_items.js | 9 | 54_craft → 77_r2 → 78_r3 → 99zzzzzz_r5k8 → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzz_cnt25 → 36_denge → 164_set6 → 523_item_uretim |
 | `tele` | 07_combat.js | 9 | 61_v15 → 99zzz_fx13 → 99zzzzzz_r2 → 99zzzzzz_r2 → 217_tehlike_isareti → 265_uyari → 580_ashbelow_ses → 583_canli_ses → 611_mobile_combat_read |
 | `spawnZone` | 07_combat.js | 9 | 67_balance → 84_regions2 → 89_perf10 → 99x_bal11 → 499_kat_tasarimi → 545_mahzen_yaratiklari → 557_el_mahzen → 635_bestiyar_modelleri → 713_on_kat |
@@ -116,20 +121,20 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `eqLook` | 10_main.js | 8 | 13_content → 18_km2 → 23_hero → 99zzzzzz_yol18 → 35_gear → 36_zirh → 38_suslem → 225_ilk_kiyafet |
 | `hud` | 09b_hud.js | 8 | 13_content → 18_km2 → 18_km2 → 76_r1 → 99zz_econ11 → 96_rehber → 146_kuyu → 235_ilk_yukseltme |
 | `genDungeon` | 06_world.js | 8 | 24_layouts → 24b_regions → 67_balance → 75_biomes → 46_genis → 499_kat_tasarimi → 557_el_mahzen → 713_on_kat |
-| `flask` | 10_main.js | 8 | 40_wave4 → 56_flow → 583_canli_ses → 584_mobil_rahat → 588_mocap_yuz → 590_mobil_his → 602_tepkili_patron → 714_gizli_patron |
 | `dlgNext` | 13_content.js | 8 | 42_vo → 99zzzzzz_r3 → 28_soz → 127_odak → 131_odak → 146_kuyu → 149_npccol → 233_npc_diyalog |
 | `hudLayout` | 09b_hud.js | 8 | 47_fix → 80_mobile → 80_mobile → 87_portrait → 39_arena → 430_masaustu_hud → 593_duzen → 606_fener_hud |
+| `pickup` | 08_events.js | 8 | 47_fix → 63_inis → 121_ozet → 349_avci_mocap_pickup → 380_sovalye_elden_alma → 566_cadi_bakis → 583_canli_ses → 723_yoldas |
 | `updatePad` | 11_pad.js | 8 | 69_fps → 79_input → 99zzz_v12 → 99zzzzzz_fix16 → 99zzzzzz_fix16 → 99zzzzzzzzzzz_net25 → 131_odak → 131_odak |
 | `updateCamera` | 03_engine.js | 8 | 90_flow10 → 99zzz_di15f → 99zzzzzz_up19 → 99zzzzzzzzzzzzzz_intro27 → 34_v1 → 34_v1 → 151_kuyu2 → 457_dinlenme_tasi |
 | `doRoll` | 07_combat.js | 7 | 16_fun → 19_ascend → 90_flow10 → 99zzz_di15e → 99zzzzzz_on → 99zzzzzzzzzzz_cmb25 → 99zzzzzzzzzzzzzz_intro27 |
 | `bigMsg` | 16_fun.js | 7 | 34_mobclean → 34_mobclean → 61_v15 → 66_combat3 → 67_okunur → 76_faz1 → 472_apk_panel |
-| `pickup` | 08_events.js | 7 | 47_fix → 63_inis → 121_ozet → 349_avci_mocap_pickup → 380_sovalye_elden_alma → 566_cadi_bakis → 583_canli_ses |
 | `msg` | 09_ui.js | 7 | 47_fix → 48_ui2 → 49_kahya → 128_ilkadim → 270_ilk15 → 485_bolum1 → 739_oto_oyuncu |
 | `flashFx` | 03_engine.js | 7 | 65_combat2 → 99_vfx10 → 99zzz_a11y12 → 99zzz_fx13 → 99zzzzzz_r4b → 76_faz1 → 110_efekt |
 | `disposeRig` | 04_rig.js | 7 | 76_r1 → 99zzzzzzz_fps17 → 37_imza → 170_sovalye → 546_alt_kusanis → 553_kusanilan_gorunum → 594_ashfive |
 | `position` | 76_r1.js | 7 | 154_isik → 175_gemi_sahne → 177_gemi_oyuncu → 225_ilk_kiyafet → 594_ashfive → 619_mobile_prop_focus → 672_gorsel_beden |
 | `updateEnemies` | 07_combat.js | 6 | 13_content → 34_mobclean → 76_r1 → 99zzzzzz_on → 35_anim → 95_studyo |
 | `cellHTML` | 09_ui.js | 6 | 14_more → 15_big → 99zzzzzz_r3 → 120_arama → 160_guclendir → 556_yeni_esya_resimleri |
+| `zoneMul` | 07_combat.js | 6 | 15_big → 20_mid → 28_balance → 99x_bal11 → 99zzz_bal12 → 729_zorluk_egrisi |
 | `salvage` | 09_ui.js | 6 | 15_big → 35_sfxhooks → 45_town3 → 99zzzzzzzzzzz_cmb25 → 523_item_uretim → 527_bugfix_opt |
 | `shake` | 03_engine.js | 6 | 18_km2 → 56_flow → 99zzz_v12 → 99zzzzzz_yol18 → 39_arena → 67_okunur |
 | `say` | 13_content.js | 6 | 42_vo → 42_vo → 42_vo → 99zzzzzz_r3 → 99zzzzzzzzzzzzzz_intro27 → 149_npccol |
@@ -142,10 +147,10 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `openPanel` | 09_ui.js | 6 | 99zzzzzzzzzzzz_ux26 → 68_katman → 69_erisim → 127_odak → 608_touch_sprint → 684_panel |
 | `buildPlayerRig` | 10_main.js | 6 | 37_imza → 37_imza → 79_faz4 → 105_kahraman → 170_sovalye → 172_boy |
 | `bindPanel` | 09_ui.js | 6 | 520_bes_emanet → 531_koleksiyon_kusan → 539_zirh_oturusu → 540_migfer_uyumu → 546_alt_kusanis → 548_esya_portre |
+| `uEffOf` | 07d_extra.js | 5 | 13_content → 15_big → 77_r2 → 99zzzzzzzzzzz_cmb25 → 725_guc_muhru |
 | `rcRecv` | 12c_party.js | 5 | 13_content → 18_km2 → 86_net10 → 99zzzzzz_r5k8 → 99zzzzzz_r5k8 |
 | `eqSig` | 10_main.js | 5 | 13_content → 99zzzzzz_yol18 → 36_zirh → 38_suslem → 225_ilk_kiyafet |
 | `rollRarity` | 05_items.js | 5 | 15_big → 17_gfx → 28_balance → 99zzzzzz_dov16 → 522_slop_gelistirme |
-| `zoneMul` | 07_combat.js | 5 | 15_big → 20_mid → 28_balance → 99x_bal11 → 99zzz_bal12 |
 | `renderCreate` | 10_main.js | 5 | 18_km2 → 73_front → 28_kayd → 173_hareket → 178_yolcu_kaydi |
 | `bossDefeated` | 07_combat.js | 5 | 21_fun2 → 99zzz_di15e → 99zzz_di15f → 99zzz_end12 → 43_bolum |
 | `enterWorld` | 25_world.js | 5 | 32_more → 41_props → 95_col10 → 99t_world10 → 99zzz_net12 |
@@ -156,7 +161,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `spawnProj` | 07_combat.js | 5 | 99zzz_fx13 → 337_kivilcim_durusu → 437_dusman_tepkisi → 456_ates_topu → 589_storm |
 | `dprBase10` | 69_fps.js | 5 | 99zzz_rk17 → 31_net → 138_kilit → 153_ipad → 474_android_netlik |
 | `openX` | 13_content.js | 5 | 99zzz_v12 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 → 119_padmenu → 221_mahzen_odagi |
-| `uEffOf` | 07d_extra.js | 4 | 13_content → 15_big → 77_r2 → 99zzzzzzzzzzz_cmb25 |
 | `enterKuyu` | 13_content.js | 4 | 14_more → 21_fun2 → 99zzzzzz_r5k8 → 485_bolum1 |
 | `respawn` | 10_main.js | 4 | 14_more → 35_sfxhooks → 57_bossroom → 99zzzzzz_fix16 |
 | `openChest` | 08_events.js | 4 | 16_fun → 577_sovalye_gecit → 583_canli_ses → 588_mocap_yuz |
@@ -176,6 +180,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `banner` | 09_ui.js | 4 | 80_faz5 → 142_zarif → 472_apk_panel → 485_bolum1 |
 | `pose29` | 29_halk.js | 4 | 95_studyo → 362_npc_devriye → 519_kasaba_hikaye → 578_kasaba_kayitlari |
 | `skillsHTML` | 09_ui.js | 3 | 13_content → 39_wave3 → 586_duello |
+| `uActive` | 07d_extra.js | 3 | 15_big → 18_km2 → 725_guc_muhru |
 | `applyEnv` | 10_main.js | 3 | 18_km2 → 24_layouts → 99f_light10 |
 | `actMats` | 06_world.js | 3 | 22_assets → 30_tex → 99o_gfx10 |
 | `focusables` | 11_pad.js | 3 | 31_padnav → 99zzz_i18n12 → 119_padmenu |
@@ -197,6 +202,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `disposeZone` | 10_main.js | 3 | 99zzz_perf12 → 33_ayar → 633_motor_dayanim |
 | `dmusWant` | 59_music.js | 3 | 99zzz_snd12 → 457_dinlenme_tasi → 603_katmanli_muzik |
 | `modal` | 16_fun.js | 3 | 99zzzz_set14 → 68_katman → 127_odak |
+| `killAlly` | 07b_skills.js | 3 | 99zzzzzz_dov16 → 710_golge_avcisi → 723_yoldas |
 | `bossPhase` | 07_combat.js | 3 | 99zzzzzz_r2 → 580_ashbelow_ses → 625_yz_patron |
 | `mOnCombo` | 07c_mastery.js | 3 | 99zzzzzz_yol18 → 99zzzzzzz_cls17 → 182_yedinci_kor |
 | `mesh35` | 99zzzzzzz_dus35.js | 3 | 99zzzzzzz_dus35 → 35_town → 40_dyz |
@@ -207,6 +213,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `barkLine10` | 98_town10.js | 3 | 28_soz → 29_halk → 677_hasim |
 | `heroBuild` | 23_hero.js | 3 | 35_gear → 36_zirh → 38_suslem |
 | `rig29` | 29_halk.js | 3 | 35_town → 95_studyo → 99_beden |
+| `itemValue` | 05_items.js | 3 | 47_cimri → 720_kale_insa → 728_okunur_para |
 | `terGen10` | 99j_terrain10.js | 3 | 65_arazi → 557_el_mahzen → 713_on_kat |
 | `gY10` | 99j_terrain10.js | 3 | 65_arazi → 152_decal → 154_isik |
 | `makeChase` | 54_craft.js | 3 | 222_yeni_ganimet → 452_cadi_gok_isligi → 542_kalip_dengesi |
@@ -216,6 +223,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `prfText25` | 99zzzzzzzzzzz_prf25.js | 3 | 260_rota → 338_kare_tampon → 581_mobil_olcum |
 | `auInit` | 01_util.js | 3 | 265_kayitli_darbe_sesi → 580_ashbelow_ses → 583_canli_ses |
 | `pickAll` | 09c_icons.js | 3 | 380_sovalye_elden_alma → 566_cadi_bakis → 583_canli_ses |
+| `makeUnique` | 05_items.js | 3 | 418_ganimet_temposu → 493_yemin → 726_oynayis_esyasi |
 | `explode` | 07_combat.js | 3 | 456_ates_topu → 493_yemin → 580_ashbelow_ses |
 | `skillInst` | 05_items.js | 3 | 493_yemin → 498_silah_tarzi → 579_kor_ofkesi |
 | `talk29` | 29_halk.js | 3 | 519_kasaba_hikaye → 583_canli_ses → 721_yasayan_halk |
@@ -223,7 +231,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `bindSet` | 09_ui.js | 3 | 583_canli_ses → 613_mobile_skill_shades → 620_mobile_scene_grade |
 | `openGuardChest` | 08_events.js | 2 | 13_content → 583_canli_ses |
 | `invHTML` | 09_ui.js | 2 | 15_big → 99zzzzzz_r3 |
-| `uActive` | 07d_extra.js | 2 | 15_big → 18_km2 |
 | `clrTick` | 14_more.js | 2 | 16_fun → 99zzzzzzzzz_ui18 |
 | `netHTML` | 12_net.js | 2 | 18_km2 → 81_online |
 | `godCall` | 16_fun.js | 2 | 18_km2 → 99x_bal11 |
@@ -247,7 +254,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `boltFx` | 03_engine.js | 2 | 99zzz_fx13 → 99zzz_v12 |
 | `netRevived` | 13_content.js | 2 | 99zzz_snd12 → 99zzzzzz_fix16 |
 | `hMat` | 23_hero.js | 2 | 99zzz_tex12 → 100_deri |
-| `killAlly` | 07b_skills.js | 2 | 99zzzzzz_dov16 → 710_golge_avcisi |
 | `dropCur` | 08_events.js | 2 | 99zzzzzz_dov16 → 47_cimri |
 | `addFx` | 03_engine.js | 2 | 99zzzzzz_r2 → 99zzzzzz_r4b |
 | `upd` | ? | 2 | 99zzzzzz_r2 → 99zzzzzz_r4b |
@@ -265,7 +271,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `netSkill` | 12_net.js | 2 | 39_arena → 498_silah_tarzi |
 | `layoutMobileHud10` | 87_portrait.js | 2 | 39_arena → 98_mobilyay |
 | `addAlly` | 07b_skills.js | 2 | 40_dyz → 710_golge_avcisi |
-| `itemValue` | 05_items.js | 2 | 47_cimri → 720_kale_insa |
 | `modalClose` | 16_fun.js | 2 | 68_katman → 127_odak |
 | `loadGLB` | 22_assets.js | 2 | 72_varlik → 522_slop_gelistirme |
 | `pick28` | 28_soz.js | 2 | 74_rivayet → 75_soz_j |
@@ -279,7 +284,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `show29` | 29_halk.js | 2 | 233_npc_diyalog → 721_yasayan_halk |
 | `prfFrame25` | 99zzzzzzzzzzz_prf25.js | 2 | 260_rota → 338_kare_tampon |
 | `doPattern` | 07_combat.js | 2 | 270_patron_hamle_silueti → 625_yz_patron |
-| `makeUnique` | 05_items.js | 2 | 418_ganimet_temposu → 493_yemin |
 | `killFX` | 07b_skills.js | 2 | 437_dusman_tepkisi → 604_darbe_yarasi |
 | `tip424` | 05_items.js | 2 | 451_sovalye_ocak → 452_cadi_gok_isligi |
 | `storyHTML` | 15_big.js | 2 | 453_ostrel_kronigi → 522_slop_gelistirme |
@@ -567,3 +571,5 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `bindPas` | 09_ui.js | 1 | 684_panel |
 | `pathHTML` | 15_big.js | 1 | 710_golge_avcisi |
 | `hitTarget` | 07_combat.js | 1 | 717_dusman_kavgasi |
+| `rec269` | 269_para.js | 1 | 728_okunur_para |
+| `paraOpen269` | 269_para.js | 1 | 728_okunur_para |

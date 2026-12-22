@@ -20,7 +20,8 @@ class T:
         if not c: s.bad.append(m)
     async def foto(s, ad):
         d = os.path.join(ROOT, 'qa_out'); os.makedirs(d, exist_ok=True); p = f'{d}/{ad}.png'
-        await s.pg.screenshot(path=p); return p
+        await s.ev('window.__ciz&&(render=window.__ciz),1'); await s.bekle(1500)
+        await s.pg.screenshot(path=p); await s.ev('window.__ciz&&(render=()=>{}),1'); return p
 async def _kos(f, cls, w, h, q, mob, raf=0):
     srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), functools.partial(Q, directory=ROOT)); srv.daemon_threads = True
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -39,6 +40,7 @@ async def _kos(f, cls, w, h, q, mob, raf=0):
         if cls:
             await t.fn(f"SHIP176.pass=1;setSlot(0);SELCLS='{cls}';startGame(newPlayer('{cls}','Vael',0),true);SHIP176.pass=0;return 1")
             await pg.wait_for_timeout(3500); await t.temiz()
+        if raf: await t.ev('window.__ciz=render,render=()=>{},1')  # yazılım çizimi işlemciyi yutuyor: yalnız foto alırken çizilir
         try: await f(t)
         except Exception as e: t.ok(False, 'test çöktü: ' + str(e)[:400])
         for e in dict.fromkeys(t.err): print('  hata:', e)
