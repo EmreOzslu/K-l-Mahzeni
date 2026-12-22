@@ -47,7 +47,7 @@ MEDIA
 42|animasyon,iskelet,rig|Hareket ağırlıkları ve temas anında diğer sınıfı bozma.|src/js/x/585_ashengine.js|tools/tests/ashengine.cjs
 43|glb,model,three js|Aynı sahnede malzeme, kemik ve yükleyici uyumunu A/B dene.|src/js/dunya/22_assets.js|tools/gorsel.py
 44|zırh,miğfer,pelerin|Her slot tek başına görünmeli; çıkarınca eski görünüm geri gelmeli.|src/js|tools/tests/gear_binding_web.py
-45|png,ikonografi,atlas|Gerçek eşya kimliğinin doğru sprite’ı açtığını doğrula.|tools/gear_atlas.py|tools/test_item_atlas_retry.cjs
+45|png,ikonografi,atlas|Gerçek eşya kimliğinin doğru sprite’ı açtığını doğrula.|tools/gear_atlas.py|tools/tests/gorsel744.cjs
 46|zemin,doku,texture|Malzeme/doku yükleme hatasını ışık farkından ayır.|src/js/dunya|tools/texpack.py
 47|bestiyar,canavar,silüet|Küçük ekranda düşman silüetini oyun içi ışıkta karşılaştır.|ops/cloudflare/account/bestiary-portfolio.json|tools/enemy_audit.py
 48|ayak sesi,adım sesi,yürüme sesi|Adım ritmini hız ve gerçek mesafe ile ölç; duvar/şehir/binek ayrı.|src/js/x/629_mahzen_adim.js|tools/tests/mahzen_adim629.cjs

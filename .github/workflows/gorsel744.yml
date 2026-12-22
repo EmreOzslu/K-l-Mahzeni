@@ -1,7 +1,5 @@
 name: Görsel 744 kabul
 on:
-  push:
-    branches: [claude/gorsel-standart]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,11 +8,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        is: [z1, z2, z3]
+        is: [gelmeyen, ikon]
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Kurulum
@@ -23,8 +23,12 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Dene
         run: |
-          export KM_CHROME=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)
-          sed -i 's/socketserver.TCPServer/socketserver.ThreadingTCPServer/;s#/index.html.)#/index.html'"'"',wait_until="domcontentloaded")#;s/for f in (.town.,.dun.)+/for f in ("dun",)+/' tools/perf.py
-          git fetch -q --depth=1 origin 5e13ab4b515393ddb5b7b12da943b3e60aefaa5b && git show FETCH_HEAD:index.html > /tmp/eski.html
-          git fetch -q --depth=1 origin c2299a822ccd1a92adc573ea608b1a0d8676dfff && git show FETCH_HEAD:index.html > /tmp/yeni.html
-          for v in eski yeni yeni eski; do cp /tmp/$v.html index.html; echo "## $v"; timeout 150 python3 tools/perf.py -v > /tmp/o.txt 2>&1 || true; grep -E "ms/kare" /tmp/o.txt | sed -n '1,14p'; grep -E "✔|✘|Error" /tmp/o.txt | cut -c1-300; done
+          mkdir -p qa_out
+          case "${{ matrix.is }}" in
+            gelmeyen) node --test tools/tests/gorsel744.cjs && timeout 600 python3 -u tools/tests/gorsel744_web.py index.html qa_out ;;
+            ikon) timeout 700 python3 -u tools/tests/ikon679.py qa_out/ikon ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with: { name: 'gorsel744-${{ matrix.is }}', path: 'qa_out/', retention-days: 3 }
