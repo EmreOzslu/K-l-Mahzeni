@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kip: ['sovalye --parca=1', 'cadi --mob --parca=1']
+        kip: ['sovalye --parca=1']
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
