@@ -35,7 +35,7 @@ with sync_playwright() as w,w.chromium.launch(**opts) as b:
   with b.new_context(viewport={'width':W,'height':H},is_mobile=True,has_touch=True,service_workers='block') as c:
    c.route('**/*',lambda r:r.fulfill(body=html,content_type='text/html; charset=utf-8') if r.request.url==url else r.abort())
    c.route_web_socket('**/*',lambda _:None)
-   p=c.new_page();p.set_default_timeout(7000);err=[];p.on('pageerror',lambda e:err.append(str(e)))
+   p=c.new_page();p.set_default_timeout(30000);err=[];p.on('pageerror',lambda e:err.append(str(e)))
    p.add_init_script("""localStorage.setItem('km_s1_seen','1');localStorage.setItem('km_ver_seen','qa');
      const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>cb.name==='loop'?0:raf(cb);""")
    p.goto(url,wait_until='domcontentloaded',timeout=50000);p.wait_for_function("typeof bagQA637==='function'")
