@@ -1,9 +1,0 @@
-/* Same approved pixels, no baked borders. Fallback remains if the local PNG fails. */
-.km554,.km554-fallback{display:contents}
-.km554>.km554-portrait{display:none;background-repeat:no-repeat;pointer-events:none;position:relative}
-:is(html.km554-painted-0 .km554-p0,html.km554-painted-1 .km554-p1)>.km554-fallback{display:none}
-:is(html.km554-painted-0 .km554-p0,html.km554-painted-1 .km554-p1)>.km554-portrait{display:inline-block;vertical-align:middle;width:70%;height:70%;aspect-ratio:1}
-html #panel #pBody .inv5 button.ic5 .km554>.km554-portrait{width:76%;height:76%}
-html #panel #pBody .inv5 .tip .tih .tic .km554>.km554-portrait{width:80%;height:80%}
-html .tzi .km554>.km554-portrait{width:16px;height:16px}
-:is(html.km554-painted-0 .km554-p0,html.km554-painted-1 .km554-p1)>.km554-portrait::after{content:'';position:absolute;inset:0;border-radius:2px;box-shadow:inset 0 -1px 0 var(--km554-tint)}

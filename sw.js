@@ -30,6 +30,17 @@ async function obtain(r,key,name,html){
   return res;
  }catch(_){return (await cached(key,name))||unavailable();}
 }
+// İçerik özetli görsel adresleri (?v=): açılışta bir kez, aynı dosyanın en yeni kopyası dışındakiler silinir.
+let tidied=false;
+async function tidy(){
+ if(tidied)return;tidied=true;
+ try{
+  const c=await caches.open(A),last=new Map(),old=[];
+  for(const q of await c.keys()){const u=new URL(q.url);if(!u.searchParams.has('v'))continue;
+   if(last.has(u.pathname))old.push(last.get(u.pathname));last.set(u.pathname,q);}
+  for(const q of old)await c.delete(q);
+ }catch(_){}
+}
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  try{const x=await fetch(INDEX,{cache:'reload'});if(x.ok)await keep(INDEX,C,x);}catch(_){}
  await self.skipWaiting();
@@ -53,7 +64,7 @@ self.addEventListener('fetch',e=>{
  const path=u.pathname.slice(BASE.pathname.length);
  if(r.mode==='navigate'){
   if(path&&path!=='index.html')return;
-  checked.clear();e.respondWith(obtain(r,INDEX,C,true));return;
+  checked.clear();e.respondWith(obtain(r,INDEX,C,true));e.waitUntil(tidy());return;
  }
  if(!/^(assets|vendor)\//.test(path)&&!/^icon-(192|512)\.png$|^manifest\.webmanifest$/.test(path))return;
  // Keep the browser's Range/206 handling for Safari audio and other streaming media.
