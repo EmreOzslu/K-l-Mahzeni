@@ -2,6 +2,13 @@
 """744 · Görseller gelmezken ve geç gelirken oyunda eski tasarım çıkıyor mu? Kullanım: gorsel744_web.py oyun.html çıktı_klasörü [--onc]
 --onc: eski sürümde yalnız görüntü alır (kıyas), kural denetlemez."""
 import functools,http.server,json,os,sys,threading,time
+if sys.argv[1]=='--log':   # görüntüleri küçük JPEG olarak günlüğe yaz (yayın paketi indirilemeyen ortamlar için)
+    import base64,glob,io
+    from PIL import Image
+    for f in sorted(glob.glob(sys.argv[2]+'/*.png'))[:7]:
+        i=Image.open(f).convert('RGB');i.thumbnail((915,915));o=io.BytesIO();i.save(o,'JPEG',quality=62);t=base64.b64encode(o.getvalue()).decode()
+        for k in range(0,len(t),4000): print('IMG|'+os.path.basename(f)+'|'+t[k:k+4000])
+    sys.exit(0)
 from playwright.sync_api import sync_playwright
 KOK=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'));HTML=open(sys.argv[1],'rb').read();OUT=sys.argv[2];ONC='--onc' in sys.argv;os.makedirs(OUT,exist_ok=True);hata=[]
 class H(http.server.SimpleHTTPRequestHandler):
