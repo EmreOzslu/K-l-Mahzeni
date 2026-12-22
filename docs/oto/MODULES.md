@@ -684,7 +684,7 @@
 | `x/634_darbe_boyut.js` | Düşman tepkisinde root/body ölçeği dövüşe ait kalır; yalnız eski sıkışma zamanlayıcısı atlanır. | 0 |
 | `x/635_bestiyar_modelleri.js` | Bestiyar prototipi: yalnız üç normal türün görünümü. Mevcut iskelet/animasyon korunur. | 94 |
 | `x/670_kor_baskisi.js` | 670 · Hostile PvE impact +35%; no change to drops, HP pools, warning windows or save schema. | 2 |
-| `x/671_gorsel.js` | 671 · Dünya görünüşü tek elden (20 maddelik görsel paket: 6, 9–17, 20) | 13 |
+| `x/671_gorsel.js` | 671 · Dünya görünüşü tek elden (20 maddelik görsel paket: 6, 9–17, 20) | 17 |
 | `x/672_gorsel_beden.js` | 672 · Kahraman bedeni (20 maddelik görsel paket: 1, 2, 3, 5, 6, 7, 8) · yalnız yerel oyuncunun GLB iskeleti, görsel | 10 |
 | `x/673_yatay_ui.js` | 673 · Panel dili ve yatay telefon düzeni. Heybe (çanta), yanık kitap (beceriler), demir pano (ayarlar): malzeme 673_yatay_ui.css'te. | 5 |
 | `x/674_perf_akis.js` | 674 · Savaşta takılma: gölgelendirici savaşın ortasında derlenmez, ekran boyu her karede yerleşim hesaplatmaz. Kapatma: ?p674=0 | 6 |
@@ -693,3 +693,4 @@
 | `x/677_hasim.js` | 677 · Hasım (61'deki intikamcı P.nem üstüne) | 4 |
 | `x/678_cehre.js` | 678 · Çehre: oyunun görüntüsü tek elden, on büyük parça | 16 |
 | `x/679_ikon.js` | x679 · Çıkışı tek ok gösterir | 0 |
+| `x/680_diyar.js` | 680 · Dünya dokunuşları (V9-A04, A05, A08) · tek sahip: Z.group içindeki var olan örnekli çizimler | 4 |
