@@ -2,7 +2,7 @@
 
 Otomatik üretilir: `python3 tools/hooks.py`. Modüller dosya adı sırasıyla birleşir; listede **sonra gelen sarmalayıcı dışta** çalışır (önce o çağrılır).
 
-496 fonksiyon sarılıyor, toplam 1878 sarmalayıcı.
+497 fonksiyon sarılıyor, toplam 1880 sarmalayıcı.
 
 ## ⚠ Sarmalamadan üzerine yazma
 Bu atamalar kendinden ÖNCEKİ sarmalayıcıları siler. "Silinen" sütunu boşsa zararsızdır (öncesinde sarmalayıcı yok).
@@ -137,6 +137,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `playS` | 01b_samples.js | 6 | 56_flow → 90_flow10 → 431_kadin_sesi → 494_kadin_ses → 580_ashbelow_ses → 592_ses_miks |
 | `loop` | 10_main.js | 6 | 69_fps → 99zzzzz_set15 → 64_hz → 297_yukleme → 632_kare_olcum → 633_motor_dayanim |
 | `npcHTML` | 09_ui.js | 6 | 78_r3 → 99c_wpboss10 → 43_bolum → 116_istasyon → 485_bolum1 → 499_kat_tasarimi |
+| `fgApply` | 69_fps.js | 6 | 99o_gfx10 → 31_net → 132_netlik → 138_kilit → 145_sehir → 674_perf_akis |
 | `netBuildRemote` | 12_net.js | 6 | 99zzzzzz_yol18 → 99zzzzzzzzzzz_rk18 → 37_imza → 37_imza → 105_kahraman → 429_mobil_online |
 | `openPanel` | 09_ui.js | 6 | 99zzzzzzzzzzzz_ux26 → 68_katman → 69_erisim → 127_odak → 608_touch_sprint → 684_panel |
 | `buildPlayerRig` | 10_main.js | 6 | 37_imza → 37_imza → 79_faz4 → 105_kahraman → 170_sovalye → 172_boy |
@@ -152,7 +153,6 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `llPush` | 47_fix.js | 5 | 76_r1 → 80_mobile → 99zzz_di15f → 99zzzzzz_r3 → 68_katman |
 | `drawMap` | 09b_hud.js | 5 | 77_r2 → 99y_nav11 → 99zzzzzzz_mmic16 → 99zzzzzzzzzzzzz_kale21 → 30_son |
 | `loadSave` | 10_main.js | 5 | 99i_safe10 → 99w_cls10 → 99zzz_di15f → 99zzzzzzzzzzz_net25 → 263_kayit |
-| `fgApply` | 69_fps.js | 5 | 99o_gfx10 → 31_net → 132_netlik → 138_kilit → 145_sehir |
 | `spawnProj` | 07_combat.js | 5 | 99zzz_fx13 → 337_kivilcim_durusu → 437_dusman_tepkisi → 456_ates_topu → 589_storm |
 | `dprBase10` | 69_fps.js | 5 | 99zzz_rk17 → 31_net → 138_kilit → 153_ipad → 474_android_netlik |
 | `openX` | 13_content.js | 5 | 99zzz_v12 → 99zzzzzzzzzzzz_ux26 → 99zzzzzzzzzzzzzz_gate27 → 119_padmenu → 221_mahzen_odagi |
@@ -562,6 +562,7 @@ Yeni kodda sarmalama yerine `ON.add(olay,fn,öncelik,kimlik)` (bkz. src/js/cekir
 | `bark` | 635_bestiyar_modelleri.js | 1 | 635_bestiyar_modelleri |
 | `face` | 75_biomes.js | 1 | 635_bestiyar_modelleri |
 | `kenarE628` | 628_sanat.js | 1 | 671_gorsel |
+| `warm17` | 99zzzzzzz_fps17.js | 1 | 674_perf_akis |
 | `arcFx` | 07b_skills.js | 1 | 678_cehre |
 | `bindPas` | 09_ui.js | 1 | 684_panel |
 | `pathHTML` | 15_big.js | 1 | 710_golge_avcisi |
