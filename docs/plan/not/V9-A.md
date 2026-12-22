@@ -8,3 +8,9 @@
 - Bulgu: 20+ katların "kırık poligon kayaları" yukarıdan bakılan koni ağaçlardı (06_world); 680 bunları tek parça kayaya çevirir.
 - Ölçüm (yazılımsal çizim, kaba): 25. kat 407 → 328 ms, çağrı 327 → 291, üçgen 208 bin → 395 bin (sonra alt yüzler atıldı, yeniden ölçülmedi). 1. kat 864 → 886 ms. Cihazda ölçülmedi.
 - Dosyalar: 671, 678, 680, 681, 682 (js/css), 225, 09b_hud, `tools/tests/v9a.py KAT sovalye|cadi`.
+
+## 2. dalga (2026-12-22)
+- Yapıldı: A20 beceri ekranı dolu açılır, A21 pasif ağaçta öneri + yol + tek düğme, A24 ölüm kartında neden ve çare, A26 menüdeki yan şeritler, A27 (kısmen) dokular menü resminden sonra iner.
+- Düzeltme: A14 1. dalgada çalışmıyordu (`P.bar` diye alan yok); `P.load` ile bağlandı, eşik beceri açıldıktan 10 ve 20 seviye sonra.
+- Ölçüm (20 Mbit taklidi): menü görsellerinin sonuncusu HTML'den sonra 2,6 sn → 1,0 sn. index.html hâlâ 8,2 MB (gzip 3,1 MB). Cihazda ölçülmedi.
+- Dosyalar: 684 (js/css), 681, 22_assets, `tools/tests/panel684.py`.
